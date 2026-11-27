@@ -1419,7 +1419,7 @@ function skR(th,ph){const fi=(th+Math.PI)/(2*Math.PI)*SKNT-0.5,fj=ph/Math.PI*SKN
 function skullPt(dir,off){const th=Math.atan2(dir.x,dir.z),ph=Math.acos(clamp(dir.y,-1,1));const r=skR(th,ph)+off;return SKC.clone().addScaledVector(dir,r)}
 const skCut=(z)=>-2.2-0.13*(8-z);/* calvarium lower edge: orbital roof in front to below the inion behind */
 const FLAP=(p,s)=>p.x*s>1.5&&p.y>-3.1&&p.y<4.4&&p.z<6.0&&p.z>-4.9;
-const BONE=new THREE.MeshStandardMaterial({color:0xe6dcc6,roughness:0.75,transparent:true,opacity:0.32,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:CLIPS});
+const BONE=new THREE.MeshStandardMaterial({color:0xc49a5e,roughness:0.8,transparent:true,opacity:0.4,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:CLIPS});
 const BONEIN=new THREE.MeshStandardMaterial({color:0xcbb99a,roughness:0.85,transparent:true,opacity:0.22,depthWrite:false,side:THREE.BackSide,clippingPlanes:CLIPS});
 const SKM={};
 {const g=new THREE.SphereGeometry(1,SKNT*2,SKNP*2);const p=g.attributes.position;const keep={main:[],L:[],R:[]};
@@ -1557,17 +1557,20 @@ const MWIN=V(1,0.5,0.12).normalize();
 function shell(off,holeDeg,mat,name,info){const g=new THREE.SphereGeometry(1,160,110);const p=g.attributes.position;for(let i=0;i<p.count;i++){const d=V(p.getX(i),p.getY(i),p.getZ(i)).normalize();const q=skullPt(d,off);p.setXYZ(i,q.x,q.y,q.z)}
  const ix=g.index.array,keep=[];const ch=Math.cos(holeDeg*Math.PI/180);for(let i=0;i<ix.length;i+=3){let cy=0,cz=0,cx=0;for(let k=0;k<3;k++){cx+=p.getX(ix[i+k]);cy+=p.getY(ix[i+k]);cz+=p.getZ(ix[i+k])}cx/=3;cy/=3;cz/=3;if(cy<skCut(cz)+0.3)continue;const d=V(cx,cy,cz).sub(SKC).normalize();const dd=d.dot(MWIN);if(dd>ch||dd<Math.cos(58*Math.PI/180))continue;keep.push(ix[i],ix[i+1],ix[i+2])}
  g.setIndex(keep);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.userData={name,info};G.men.add(m);PICK.push(m);return m}
-const MM={bone:new THREE.MeshStandardMaterial({color:0xe9dfc9,roughness:0.8,side:THREE.DoubleSide,clippingPlanes:CLIPS}),
- dura:new THREE.MeshStandardMaterial({color:0xaeb9cc,roughness:0.55,transparent:true,opacity:0.9,side:THREE.DoubleSide,clippingPlanes:CLIPS}),
- arach:new THREE.MeshPhysicalMaterial({color:0xf2f6fa,roughness:0.3,transparent:true,opacity:0.38,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:CLIPS})};
+const MM={bone:new THREE.MeshStandardMaterial({color:0x9a6a36,roughness:0.9,side:THREE.DoubleSide,clippingPlanes:CLIPS}),
+ inner:new THREE.MeshStandardMaterial({color:0x8a5a30,roughness:0.9,side:THREE.DoubleSide,clippingPlanes:CLIPS}),
+ dura:new THREE.MeshStandardMaterial({color:0x2a5db5,roughness:0.6,transparent:true,opacity:0.9,side:THREE.DoubleSide,clippingPlanes:CLIPS}),
+ arach:new THREE.MeshPhysicalMaterial({color:0x6a3fc0,roughness:0.5,transparent:true,opacity:0.88,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:CLIPS}),
+ csf:new THREE.MeshStandardMaterial({color:0x1aa6d6,roughness:0.3,transparent:true,opacity:0.32,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:CLIPS})};
 shell(1.35,40,MM.bone,'Skull (outer table, diploe, inner table)','The rigid box. The middle meningeal artery runs in a groove on the inner table of the temporal bone, so a temporal fracture can tear it.');
-shell(0.95,40,MM.bone,'Skull, inner table','Inner surface of the skull. The dura is stuck firmly to it at the sutures.');
+shell(0.95,40,MM.inner,'Skull, inner table','Inner surface of the skull. The dura is stuck firmly to it at the sutures.');
 shell(0.78,31,MM.dura,'Dura mater','Tough outer meninx, two layers that split to form the venous sinuses, falx and tentorium. ABOVE it is the epidural space (normally closed): an epidural hematoma strips the dura off the bone, is lens shaped, stops at sutures, and is usually arterial (middle meningeal). BELOW it is the subdural space (normally closed): a subdural hematoma from torn bridging veins spreads as a crescent across sutures but stops at the falx.');
 shell(0.5,23,MM.arach,'Arachnoid mater','Thin cobweb-like membrane. Above it: the subdural space, crossed by bridging veins. Below it: the subarachnoid space, full of CSF, with the cerebral arteries and veins running through it. A ruptured aneurysm bleeds here (SAH): blood in the sulci and basal cisterns, meningism, hydrocephalus and vasospasm. Arachnoid granulations return CSF to the superior sagittal sinus.');
+shell(0.26,19,MM.csf,'Subarachnoid space (CSF)','Clear CSF between the arachnoid and the pia, with the cerebral arteries and veins running through it. A ruptured aneurysm fills it with blood (SAH); a lumbar puncture samples this fluid.');
 const MLAB=[];
 function menLab(t,deg,az,off,col){const u=V(0,1,0).cross(MWIN).normalize(),w=MWIN.clone().cross(u).normalize();const a=az*Math.PI/180,r=deg*Math.PI/180;const d=MWIN.clone().multiplyScalar(Math.cos(r)).addScaledVector(u,Math.sin(r)*Math.cos(a)).addScaledVector(w,Math.sin(r)*Math.sin(a)).normalize();
  const p=skullPt(d,off);const lp=p.clone().addScaledVector(MWIN,2.2+0.4*MLAB.length%3);const s=txt(t,lp,4.6,col);G.men.add(s);const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([p,lp]),new THREE.LineBasicMaterial({color:0x9fb0c0,transparent:true,opacity:0.7,depthTest:false}));ln.renderOrder=39;G.men.add(ln);MLAB.push(s)}
-menLab('Skull',44,95,1.15,'#f2e6cc');menLab('Epidural space (EDH here)',36,135,0.87,'#ffb3a8');menLab('Dura mater',33,175,0.78,'#c8d6ee');menLab('Subdural space (SDH here)',27,215,0.64,'#ffb3a8');menLab('Arachnoid mater',24,255,0.5,'#e8eef5');menLab('Subarachnoid space: CSF, vessels (SAH here)',18,300,0.25,'#9fe1ff');menLab('Pia mater on the cortex',10,340,0.02,'#e6d6cf');
+menLab('Skull',44,95,1.15,'#f0d29a');menLab('Epidural space (EDH here)',36,135,0.87,'#ffb3a8');menLab('Dura mater',33,175,0.78,'#8fb6f2');menLab('Subdural space (SDH here)',27,215,0.64,'#ffb3a8');menLab('Arachnoid mater',24,255,0.5,'#c9b2f5');menLab('Subarachnoid space: CSF, vessels (SAH here)',18,300,0.25,'#9fe1ff');menLab('Pia mater on the cortex',10,340,0.02,'#ff9fb8');
 /* turning meninges on swaps the translucent skull for the layered window */
 {const i=$(`#lay input[data-l="men"]`);if(i){const f=i.onchange;i.onchange=()=>{G.men.visible=i.checked;if(i.checked){setLayer('skull',false);setOpacity(1);fly(Math.atan2(MWIN.x,MWIN.z),Math.acos(MWIN.y)+0.15,26,V(0,0,0))}}}}
 /* ---------- epidural hematoma: biconvex lens under the temporal squama ---------- */
@@ -1891,6 +1894,12 @@ isolateCur=()=>isolateGroup(true);
  let la=0;setInterval(()=>{const a=camera.aspect;if(a===la)return;la=a;const f0=34,ref=1.25;camera.fov=a<ref?2*Math.atan(Math.tan(f0*Math.PI/360)*ref/a)*180/Math.PI:f0;camera.fov=Math.min(camera.fov,62);camera.updateProjectionMatrix()},250)})();
 (()=>{if(!window.matchMedia('(max-width:600px)').matches)return;const st=document.createElement('style');st.textContent='@media(max-width:600px){.stage{height:56vh!important;min-height:340px!important}}';document.head.appendChild(st);
  scene.traverse(o=>{if(o.isSprite&&Math.abs(o.position.y+1)<0.01&&(Math.abs(o.position.x)>10||Math.abs(o.position.z)>10)){o.position.x*=0.78;o.position.z*=0.78}})})();
+/* menu drawer in full view also carries the timeline and treatment buttons (EVD, surgery...) */
+(()=>{const tl=$('.tline');if(!tl)return;const mark=document.createComment('tline');tl.parentNode.insertBefore(mark,tl);
+ const st=document.createElement('style');st.textContent='.panel>.tline{background:#0f1820;color:#e6eef3;position:static;border-bottom:1px solid #2a3a46;padding:10px 12px;flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;height:auto!important}.panel>.tline .ivs{width:100%}.panel>.tline .tt,.panel>.tline select{color:#e6eef3!important;background:#16222c;border-color:#2e4555}.panel>.tline #time{flex:1;min-width:140px}.panel>.tline::before{content:"Timeline and treatments";width:100%;font-size:12px;color:#8fa3b5;text-transform:uppercase;letter-spacing:.05em}';document.head.appendChild(st);
+ const sync=()=>{const a=$('.app');const want=a.classList.contains('full')&&a.classList.contains('drawer');const p=$('.panel');
+  if(want&&tl.parentNode!==p){p.insertBefore(tl,p.querySelector('.tabs').nextSibling)}else if(!want&&tl.parentNode===p){mark.parentNode.insertBefore(tl,mark.nextSibling)}};
+ new MutationObserver(sync).observe($('.app'),{attributes:true,attributeFilter:['class']});sync()})();
 </script>
 <script>/* ===== proc.js: automatic close-up demo for every intervention ===== */
 function pview(op){tbase();setOpacity(op);cortVessels(false);setLayer('vein',false);setLayer('flow',false);setLayer('labels',false)}
