@@ -1,0 +1,190 @@
+import * as C from './core.js';
+import * as FX from './fx.js';
+import {buildIndex, search, esc, highlight} from './search.js';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js';
+import {INFO, infoFor} from './anatomy.js';
+import {initBuilder} from './builder.js';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const UI = {scn:null, side:'R', playing:false};
+window.MSK = {C, FX, UI, SC:SCENARIOS};
+
+// ---------- tabs ----------
+function tab(id) { $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.p === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); try { localStorage.setItem('msk.tab', id); } catch (e) {} }
+$$('.tab').forEach(b => b.onclick = () => tab(b.dataset.p));
+
+// ---------- search ----------
+const IX = buildIndex(SCENARIOS, [['t', 8], ['syn', 6], [d => REGION_NAMES[d.r], 3], [d => [TYPE_NAMES[d.k], ...(d.k2 || []).map(k => TYPE_NAMES[k])].join(' '), 3], ['sum', 2], [d => [d.mech, d.pres, d.exam, d.img, d.cls, d.mgmt, d.comp, d.pearl].join(' '), 0.6]]);
+const fR = $('#fR'), fK = $('#fK'), fA = $('#fA');
+fR.innerHTML = '<option value="">All regions</option>' + Object.entries(REGION_NAMES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+fK.innerHTML = '<option value="">All types</option>' + Object.entries(TYPE_NAMES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+const ACU = {E:'Emergency', U:'Urgent', R:'Routine'};
+function runSearch() {
+  const q = $('#q').value, r = fR.value, k = fK.value, a = fA.value;
+  const res = search(IX, q, d => (!r || d.r === r) && (!k || d.k === k || (d.k2 || []).includes(k)) && (!a || d.a === a));
+  if (!q.trim()) res.sort((x, y) => x.d.t.localeCompare(y.d.t));
+  $('#cnt').textContent = `${res.length} of ${SCENARIOS.length} scenarios` + (q.trim() ? ` for "${q.trim()}"` : '');
+  $('#res').innerHTML = res.slice(0, 200).map(({d}) => `<li><button data-id="${esc(d.id)}"><span class="t">${highlight(d.t, res.terms)}</span><span class="s"><span class="tag ${d.a}">${ACU[d.a] || ''}</span><span class="tag">${esc(REGION_NAMES[d.r] || '')}</span>${highlight(d.sum, res.terms)}</span></button></li>`).join('') || '<li class="note">No match. Try fewer words, a body part (knee, wrist) or a type (fracture, tear).</li>';
+}
+$('#q').addEventListener('input', runSearch); [fR, fK, fA].forEach(s => s.onchange = runSearch);
+$('#res').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) openScenario(SCENARIOS.find(s => s.id === b.dataset.id)); };
+
+// ---------- scenario view ----------
+const PRESET = {
+  bone:{skin:[false], muscle:[true, 0.16], connective:[true, 0.4], cartilage:[true, 1], bone:[true, 1]},
+  muscle:{skin:[false], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+  deep:{skin:[false], muscle:[true, 0.5], connective:[true, 0.9], cartilage:[true, 1], bone:[true, 1]},
+  skin:{skin:[true, 0.5], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+  all:{skin:[false], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+};
+function setPreset(name) {
+  const p = PRESET[name] || PRESET.all;
+  for (const [k, [on, op]] of Object.entries(p)) { C.S.layer[k].on = on; if (op !== undefined) C.S.layer[k].op = op; }
+  C.applyLayers(); renderLayers();
+}
+export function openScenario(s, opts = {}) {
+  if (!s) return;
+  UI.scn = s; UI.side = s.side || 'R';
+  C.showAll(); C.pick(null); stopPlay();
+  FX.state.t = 0; $('#tt').value = 0;
+  $('#tlab').textContent = 'Preparing the injury on the 3D body...';
+  $('#chip').innerHTML = `<b>${esc(s.t)}</b> · ${UI.side === 'L' ? 'left' : UI.side === 'R' ? 'right' : ''} ${esc(REGION_NAMES[s.r] || '').toLowerCase()}`;
+  renderDetail(s); $('#txbar').innerHTML = ''; $('#mon').innerHTML = '';
+  if (!opts.stay) tab('pD');
+  if (window.innerWidth < 960 && !opts.stay) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
+  const token = UI.token = (UI.token || 0) + 1;
+  if (!opts.sync) { setTimeout(() => { if (token === UI.token) finishOpen(s, opts); }, 40); return; }
+  finishOpen(s, opts);
+}
+function finishOpen(s, opts) {
+  FX.load(s, UI.side);
+  setPreset(s.layers || (s.k === 'fracture' || s.k === 'dislocation' ? 'bone' : 'muscle'));
+  if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
+  if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
+  if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
+  C.applyLayers();
+  if (s.isolate) C.isolate(C.S.parts.filter(p => new RegExp(s.isolate).test(p.base)).map(p => p.id));
+  C.focus(s.view || s.r, UI.side, s.dir);
+  renderTx(s);
+  $('#tlab').textContent = 'Uninjured. Drag the slider or press Play.';
+  try { if (s.id && !s.custom) history.replaceState(null, '', '#' + s.id); } catch (e) {}
+  if (opts.play !== false) setTimeout(() => play(), 250);
+}
+UI.open = openScenario;
+function sec(h, v) { if (!v) return ''; const items = Array.isArray(v) ? v : [v]; return `<h4>${esc(h)}</h4>` + (items.length > 1 ? '<ul>' + items.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(items[0])}</p>`); }
+function renderDetail(s) {
+  $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
+   <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recentre view</button>` : ''}</div>
+   ${sec('Mechanism', s.mech)}${sec('Presentation', s.pres)}${sec('Examination', s.exam)}${sec('Imaging and tests', s.img)}${sec('Classification', s.cls)}${sec('Management', s.mgmt)}${sec('Complications', s.comp)}
+   ${s.pearl ? `<div class="pearl"><b>ICU and NP pearl.</b> ${esc(s.pearl)}</div>` : ''}
+   ${s.related ? `<h4>Related</h4><div class="grid2">${s.related.map(id => SCENARIOS.find(x => x.id === id)).filter(Boolean).map(x => `<button class="btn" data-rel="${esc(x.id)}">${esc(x.t)}</button>`).join('')}</div>` : ''}
+   <p class="note" style="margin-top:14px">Deformation is illustrative. Drawn ligaments and nerve paths are approximate.</p>`;
+  const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
+  const rf = $('#refocus'); if (rf) rf.onclick = () => C.focus(s.view || s.r, UI.side, s.dir);
+  $$('[data-rel]').forEach(b => b.onclick = () => openScenario(SCENARIOS.find(x => x.id === b.dataset.rel)));
+  $('#pD').scrollTop = 0;
+}
+const TXN = {reduce:'Reduce', plate:'ORIF plate', nail:'IM nail', screws:'Screw fixation', kwire:'K-wires', exfix:'External fixator', cast:'Cast', splint:'Splint', boot:'Walking boot', sling:'Sling', arthro:'Hip replacement', rods:'Spinal fusion', kypho:'Kyphoplasty', fasciotomy:'Fasciotomy', repair:'Surgical repair', rest:'Rest, ice, elevation', drain:'Drain / washout', abx:'Antibiotics'};
+function renderTx(s) {
+  const tx = s.tx || [];
+  $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(TXN[k] || k)}</button>`).join('') : '';
+  $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1); stageText(); });
+}
+C.on('mon', vals => { $('#mon').innerHTML = vals.map(v => `<span class="m ${v.warn ? 'w' : ''}">${esc(v.l)} <b>${esc(v.v)}</b> ${esc(v.u)}</span>`).join(''); });
+function stageText() {
+  const t = FX.state.t, s = UI.scn; if (!s) return;
+  const st = s.stages || ['Uninjured', 'Injury developing', 'Full injury'];
+  let txt = t < 0.02 ? st[0] : t < 0.98 ? st[1] : st[2];
+  if (FX.state.tx.size) txt += '. Treatment shown: ' + [...FX.state.tx].map(k => TXN[k] || k).join(', ');
+  $('#tlab').textContent = txt;
+}
+function setT(t) { FX.setT(t); $('#tt').value = Math.round(t * 1000); stageText(); }
+$('#tt').oninput = e => { stopPlay(); setT(e.target.value / 1000); };
+let raf = 0;
+function play() {
+  if (!UI.scn) { tab('pS'); $('#q').focus(); return; }
+  stopPlay(); const t0 = performance.now(), from = FX.state.t >= 0.99 ? 0 : FX.state.t; UI.playing = true; $('#play').textContent = 'Pause';
+  const step = now => { const t = Math.min(1, from + (now - t0) / 2600); setT(t * t * (3 - 2 * t) * 0 + t); if (t < 1 && UI.playing) raf = requestAnimationFrame(step); else stopPlay(); };
+  raf = requestAnimationFrame(step);
+}
+function stopPlay() { UI.playing = false; cancelAnimationFrame(raf); $('#play').textContent = FX.state.t >= 0.99 ? 'Replay injury' : 'Play injury'; }
+$('#play').onclick = () => UI.playing ? stopPlay() : play();
+
+// ---------- view bar ----------
+$$('[data-v]').forEach(b => b.onclick = () => C.view(b.dataset.v));
+$('#bX').onclick = () => { C.setXray(!C.S.xray); $('#bX').setAttribute('aria-pressed', C.S.xray); };
+$('#bWhole').onclick = () => C.focus('whole');
+$('#bCut').onclick = () => { const on = !C.S.clip.on; C.setClip(on); $('#bCut').setAttribute('aria-pressed', on); renderLayers(); if (on && UI.scn) C.view(C.S.clip.axis === 'x' ? 'left' : C.S.clip.axis === 'z' ? 'front' : 'top'); };
+$('#bFull').onclick = () => {
+  const st = $('#stage'); const on = !st.classList.contains('full'); st.classList.toggle('full', on); $('#bFull').textContent = on ? 'Exit full screen' : 'Full screen';
+  if (on) { st.appendChild($('#viewbar')); $('#viewbar').style.cssText = 'position:absolute;left:8px;right:8px;bottom:8px;z-index:5'; }
+  else { $('.stagecol').insertBefore($('#viewbar'), $('.timeline')); $('#viewbar').style.cssText = ''; }
+  C.resizeNow();
+};
+
+// ---------- pick card ----------
+C.on('pick', obj => {
+  const el = $('#pick');
+  if (!obj) { el.style.display = 'none'; return; }
+  const p = obj.userData.part; const name = p ? p.name : obj.userData.label;
+  const inf = p ? infoFor(p) : (obj.userData.info && INFO[obj.userData.info]) || null;
+  const cat = p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nv' ? 'Nerve or vessel (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament (drawn, approximate)' : 'Injury marker';
+  el.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(name)}</h3><div class="k">${esc(cat)}</div>` +
+    (inf ? Object.entries(inf).map(([k, v]) => `<p><span class="k">${esc(k)}:</span> ${esc(v)}</p>`).join('') : '') +
+    (p ? `<div class="row"><button data-a="hide">Hide</button><button data-a="iso">Isolate</button><button data-a="all">Show all</button><button data-a="find">Find scenarios</button></div>` : '');
+  el.style.display = 'block';
+  el.querySelector('.x').onclick = () => C.pick(null);
+  el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === 'hide') C.hidePart(p.id);
+    if (a === 'iso') C.isolate([p.id]);
+    if (a === 'all') C.showAll();
+    if (a === 'find') { $('#q').value = p.base.replace(/ bone$/, '').replace(/^(set of|.* part of|.* head of) /, ''); runSearch(); tab('pS'); }
+  });
+});
+
+// ---------- anatomy pane ----------
+function renderLayers() {
+  const L = C.LAYERS.filter(l => l.id !== 'organ');
+  $('#pA').innerHTML = `<div class="sec" style="margin-top:0">Layers</div>` + L.map(l => `<div class="lay"><input type="checkbox" id="ly-${l.id}" ${C.S.layer[l.id].on ? 'checked' : ''}><label for="ly-${l.id}">${esc(l.name)}</label><input type="range" min="0" max="100" value="${Math.round(C.S.layer[l.id].op * 100)}" data-op="${l.id}" aria-label="${esc(l.name)} opacity"></div>`).join('') +
+   `<div class="bar2" style="margin-top:6px"><button class="btn" data-pre="muscle">Muscles</button><button class="btn" data-pre="deep">See-through muscles</button><button class="btn" data-pre="bone">Skeleton</button><button class="btn" data-pre="skin">With skin</button><button class="btn" id="showAll">Show hidden parts</button></div>
+   <div class="sec">Cutaway</div><div class="bar2"><button class="btn" data-ax="x" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'x'}">Sagittal</button><button class="btn" data-ax="z" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'z'}">Coronal</button><button class="btn" data-ax="y" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'y'}">Axial</button><button class="btn" data-ax="off">Off</button></div>
+   <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Cut position</span><input type="range" id="cutpos" min="-100" max="100" value="${Math.round(C.S.clip.pos * 100)}" aria-label="Cut position"></div>
+   <div class="sec">Go to a region</div><div class="grid2">${Object.entries(C.REGIONS).map(([k, r]) => `<button class="btn" data-reg="${k}">${esc(r.n)}</button>`).join('')}</div>
+   <div class="sec">Show joint ligaments</div><div class="grid2"><button class="btn" data-lg="knee">Knee</button><button class="btn" data-lg="ankle">Ankle</button><button class="btn" data-lg="shoulder">Shoulder</button><button class="btn" data-lg="elbow">Elbow</button><button class="btn" data-lg="hand">Wrist and thumb</button></div>
+   <div class="sec">Find a structure</div><input id="fq" type="search" placeholder="e.g. supraspinatus, talus, L4" style="width:100%;font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px"><ul class="res" id="fres" style="margin-top:8px"></ul>
+   <p class="note">Tap any structure in the viewer to name it. ${C.S.parts.length} real parts: ${C.S.parts.filter(p => p.c === 'bone').length} bones, ${C.S.parts.filter(p => p.c === 'muscle').length} muscles and muscle parts, plus discs, cartilage, tendons and fascia.</p>`;
+  $$('#pA input[type=checkbox]').forEach(cb => cb.onchange = () => { C.S.layer[cb.id.slice(3)].on = cb.checked; C.applyLayers(); });
+  $$('[data-op]').forEach(r => r.oninput = () => { C.S.layer[r.dataset.op].op = r.value / 100; if (r.value > 0) { C.S.layer[r.dataset.op].on = true; $('#ly-' + r.dataset.op).checked = true; } C.applyLayers(); });
+  $$('[data-pre]').forEach(b => b.onclick = () => setPreset(b.dataset.pre));
+  $('#showAll').onclick = () => C.showAll();
+  $$('[data-ax]').forEach(b => b.onclick = () => { const ax = b.dataset.ax; if (ax === 'off') C.setClip(false); else { C.setClip(true, ax); C.view(ax === 'x' ? 'left' : ax === 'z' ? 'front' : 'top'); } $('#bCut').setAttribute('aria-pressed', C.S.clip.on); renderLayers(); });
+  $('#cutpos').oninput = e => { if (!C.S.clip.on) { C.setClip(true); $('#bCut').setAttribute('aria-pressed', true); } C.setClip(true, undefined, e.target.value / 100); };
+  $$('[data-reg]').forEach(b => b.onclick = () => C.focus(b.dataset.reg, UI.side));
+  const LG = {knee:['ACL','PCL','MCL','LCL','PT','QT'], ankle:['ATFL','CFL','PTFL','DELT','SYND','PF'], shoulder:['AC','CC'], elbow:['UCLE','RCL'], hand:['SL','UCLT']};
+  $$('[data-lg]').forEach(b => b.onclick = () => { FX.showRegionLigs(LG[b.dataset.lg], UI.side); C.S.layer.lig.on = true; C.focus(b.dataset.lg === 'hand' ? 'wrist' : b.dataset.lg, UI.side); setPreset('deep'); });
+  const fq = $('#fq');
+  fq.oninput = () => {
+    const q = fq.value.toLowerCase().trim(); if (q.length < 2) { $('#fres').innerHTML = ''; return; }
+    const lv = q.match(/^([ctl])(\d{1,2})$/); const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+    let qq = q; if (lv) qq = (+lv[2] === 1 && lv[1] === 'c') ? 'atlas' : (+lv[2] === 2 && lv[1] === 'c') ? 'axis' : `${ORD[+lv[2]]} ${({c:'cervical', t:'thoracic', l:'lumbar'})[lv[1]]} vertebra`;
+    const hits = C.S.parts.filter(p => p.name.toLowerCase().includes(qq)).slice(0, 30);
+    $('#fres').innerHTML = hits.map(p => `<li><button data-pid="${p.id}"><span class="t">${esc(p.name)}</span><span class="s">${esc(p.c)}</span></button></li>`).join('') || '<li class="note">No structure with that name.</li>';
+    $$('[data-pid]').forEach(b => b.onclick = () => { const p = C.S.byId[b.dataset.pid]; C.S.layer[p.c].on = true; C.S.hidden.delete(p.id); C.applyLayers(); C.flyTo(p.center, Math.max(30, p.geo.boundingSphere.radius * 5), new C.THREE.Vector3(0, 0.1, 1)); C.pick(p.mesh); });
+  };
+}
+
+// ---------- boot ----------
+(async () => {
+  try {
+    await C.load(f => { $('#loadBar').style.width = (f * 100).toFixed(0) + '%'; });
+    C.build($('#cv'));
+    $('#load').style.display = 'none';
+    renderLayers(); runSearch(); initBuilder(openScenario);
+    let t0 = 'pS'; try { t0 = localStorage.getItem('msk.tab') || 'pS'; } catch (e) {}
+    const h = location.hash.slice(1); const s = h && SCENARIOS.find(x => x.id === h);
+    if (s) openScenario(s, {play:false}); else tab(t0 === 'pD' ? 'pS' : t0);
+  } catch (e) {
+    $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
+  }
+})();

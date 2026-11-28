@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musculoskeletal injury simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical and calm, an orthopaedic and trauma teaching instrument
+   IDEA: a radiology lightbox beside a dissection table: the real body on one side, the case file on the other
+   PICTURE: the full 3D skeleton and musculature fills the viewer; injuries happen to it as the slider moves
+   COLOUR and TYPE: near-black viewport, ivory bone, muscle red, cyan accent for selection, amber for warnings; Source Sans 3
+   LAYOUT: viewport left with view bar and injury timeline under it, tabbed panel right; stacked under 960px */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0d1117);--panel:light-dark(#ffffff,#121821);--ink:light-dark(#121820,#e6ebf1);--mute:light-dark(#5b6673,#93a0ae);--line:light-dark(#dde3e9,#232c37);--chip:light-dark(#f1f4f7,#1a222d);--acc:#1fb6d6;--warn:#f2a33a;--bad:#e0533c;--ok:#4fcf86}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:12px max(2vw,14px) 8px}
+header h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+header p{margin:0;color:var(--mute);font-size:15px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:12px;padding:0 max(2vw,14px) 14px;height:calc(100vh - 60px);min-height:560px}
+.stagecol{display:flex;flex-direction:column;gap:8px;min-height:0}
+#stage{position:relative;flex:1;min-height:300px;border-radius:12px;overflow:hidden;background:#0e1217;border:1px solid var(--line)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd8e1;background:#0e1217;z-index:3;text-align:center;padding:20px}
+#load .bar{width:min(320px,70vw);height:6px;border-radius:3px;background:#24303c;margin:12px auto 0;overflow:hidden}#load .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.chip{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);background:rgba(10,14,19,.78);color:#e6ebf1;border:1px solid #2a3542;border-radius:10px;padding:6px 10px;font-size:14px;z-index:2;pointer-events:none}
+.chip b{font-weight:600}.chip:empty{display:none}
+#pick{position:absolute;right:10px;top:10px;width:min(300px,calc(100% - 20px));background:rgba(10,14,19,.9);color:#e6ebf1;border:1px solid #2a3542;border-radius:12px;padding:10px 12px;font-size:14px;z-index:4;display:none;max-height:calc(100% - 20px);overflow:auto}
+#pick h3{margin:0 26px 4px 0;font-size:16px;line-height:1.25}#pick .k{color:#93a0ae}#pick p{margin:4px 0}
+#pick .x{position:absolute;right:6px;top:4px;background:none;border:0;color:#cfd8e1;font-size:20px;width:32px;height:32px;cursor:pointer}
+#pick .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#pick .row button{background:#1a222d;border:1px solid #2f3b49;color:#e6ebf1;border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;font-size:14px}
+.bar2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:7px 11px;min-height:40px;cursor:pointer;font-size:15px;line-height:1.2;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04222b;font-weight:600}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+.timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.timeline input[type=range]{width:100%;accent-color:var(--bad);height:32px}
+.timeline .lbl{font-size:14px;color:var(--mute);white-space:nowrap}
+#txbar{display:flex;gap:6px;flex-wrap:wrap}#txbar:empty{display:none}
+#mon{display:flex;gap:6px;flex-wrap:wrap}#mon:empty{display:none}
+.m{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:4px 10px;font-size:14px;line-height:1.25}.m b{font-size:16px;font-variant-numeric:tabular-nums}.m.w{border-color:var(--bad)}.m.w b{color:var(--bad)}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none}
+.tab{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;min-height:46px;cursor:pointer;font-weight:600;color:var(--mute);font-size:15px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.pane{flex:1;overflow:auto;padding:12px 14px 18px;display:none}.pane.on{display:block}
+.search{position:relative}
+.search input{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:46px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.filters select{font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--chip);min-height:40px;max-width:100%}
+.count{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.res button{width:100%;text-align:left;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;display:block}
+.res button:hover{border-color:var(--acc)}.res .t{font-weight:600;display:block;line-height:1.25}
+.res .s{font-size:14px;color:var(--mute);display:block;line-height:1.35;margin-top:2px}
+.tag{display:inline-block;font-size:13px;padding:0 7px;border-radius:6px;background:var(--line);margin-right:4px;line-height:1.6}
+.tag.E{background:#5a1d1d;color:#ffd9d3}.tag.U{background:#5a431d;color:#ffe9c7}
+mark{background:rgba(31,182,214,.28);color:inherit;border-radius:3px}
+.det h2{font-size:22px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.det h4{margin:14px 0 2px;font-size:15px;color:var(--acc)}
+.det p,.det li{margin:2px 0;font-size:15.5px}.det ul{margin:2px 0;padding-left:18px}
+.det .sum{color:var(--mute);margin-bottom:8px}
+.det .pearl{background:var(--chip);border-left:3px solid var(--warn);padding:8px 10px;border-radius:6px;margin-top:12px}
+.lay{display:grid;grid-template-columns:auto minmax(0,1fr) 110px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.lay input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.lay input[type=range]{width:100%;accent-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.grid2 .btn{white-space:normal;text-align:left}
+.sec{font-size:15px;font-weight:700;margin:16px 0 6px}
+.note{font-size:14px;color:var(--mute)}
+.bform label{display:block;font-size:14px;color:var(--mute);margin:10px 0 3px}
+.bform select,.bform input[type=range]{width:100%}
+.bform select{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--chip);min-height:44px}
+footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
+#stage.full{position:fixed;inset:0;z-index:50;border-radius:0}
+@media(max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr);height:auto}
+  .stagecol{position:relative}
+  #stage{height:min(62vh,560px);flex:none}
+  aside{min-height:70vh}
+  .pane{overflow:visible}
+}
+@media(max-width:600px){
+  header{padding:10px 12px 6px}header p{font-size:14px}
+  .wrap{padding:0 8px 10px;gap:8px}
+  #stage{height:58vh}
+  .btn{padding:6px 9px;font-size:14px;min-height:40px}
+  .sep{display:none}
+  .timeline{grid-template-columns:auto minmax(0,1fr);padding:6px 10px}.timeline .lbl{grid-column:1/-1;white-space:normal}
+  .lay{grid-template-columns:auto minmax(0,1fr) 84px}
+  #pick{top:auto;bottom:10px;max-height:45%}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header><h1>Musculoskeletal injury simulator</h1><p>Real 3D bones, muscles, tendons and ligaments. Search a scenario, then move the slider to watch the injury happen.</p></header>
+<div class="wrap">
+  <section class="stagecol">
+    <div id="stage"><canvas id="cv"></canvas>
+      <div id="load"><div><div id="loadTxt">Loading the 3D body (about 8 MB)</div><div class="bar"><i id="loadBar"></i></div></div></div>
+      <div class="chip" id="chip"></div>
+      <div id="pick" role="dialog" aria-label="Selected structure"></div>
+    </div>
+    <div class="bar2" id="viewbar">
+      <button class="btn" data-v="front">Front</button><button class="btn" data-v="back">Back</button><button class="btn" data-v="right">Right side</button><button class="btn" data-v="left">Left side</button><button class="btn" data-v="top">Top</button>
+      <span class="sep"></span>
+      <button class="btn" id="bX" aria-pressed="false">X-ray</button><button class="btn" id="bCut" aria-pressed="false">Cutaway</button><button class="btn" id="bWhole">Whole body</button><button class="btn" id="bFull">Full screen</button>
+    </div>
+    <div class="timeline">
+      <button class="btn" id="play">Play injury</button>
+      <input type="range" id="tt" min="0" max="1000" value="0" aria-label="Injury progression">
+      <span class="lbl" id="tlab">Choose a scenario to see it happen</span>
+    </div>
+    <div id="txbar"></div>
+    <div id="mon"></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="pS">Search</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="pD">Scenario</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="pA">Anatomy</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="pB">Build</button>
+    </div>
+    <div class="pane on" id="pS">
+      <div class="search"><input id="q" type="search" placeholder="Search, e.g. ACL, boxer's fracture, compartment, foot drop" autocomplete="off" aria-label="Search scenarios"></div>
+      <div class="filters"><select id="fR" aria-label="Region"></select><select id="fK" aria-label="Type"></select><select id="fA" aria-label="Urgency"><option value="">Any urgency</option><option value="E">Emergency</option><option value="U">Urgent</option><option value="R">Routine</option></select></div>
+      <div class="count" id="cnt"></div>
+      <ul class="res" id="res"></ul>
+    </div>
+    <div class="pane det" id="pD"><p class="note">Pick a scenario from Search, or build one in Build.</p></div>
+    <div class="pane" id="pA"></div>
+    <div class="pane bform" id="pB"></div>
+  </aside>
+</div>
+<footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
+<script type="module" src="ui.js"></script>
+</body></html>
