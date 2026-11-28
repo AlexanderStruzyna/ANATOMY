@@ -3,6 +3,7 @@ import * as FX from './fx.js';
 import {buildIndex, search, esc, highlight} from './search.js';
 import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js';
 import {INFO, infoFor} from './anatomy.js';
+import {describe, story, viewsFor} from './views.js';
 import {initBuilder} from './builder.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -49,7 +50,7 @@ export function openScenario(s, opts = {}) {
   FX.state.t = 0; $('#tt').value = 0;
   $('#tlab').textContent = 'Preparing the injury on the 3D body...';
   $('#chip').innerHTML = `<b>${esc(s.t)}</b> · ${UI.side === 'L' ? 'left' : UI.side === 'R' ? 'right' : ''} ${esc(REGION_NAMES[s.r] || '').toLowerCase()}`;
-  renderDetail(s); $('#txbar').innerHTML = ''; $('#mon').innerHTML = '';
+  renderDetail(s); $('#viewcap').hidden = true; $('#txbar').innerHTML = ''; $('#mon').innerHTML = '';
   if (!opts.stay) tab('pD');
   if (window.innerWidth < 960 && !opts.stay) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
   const token = UI.token = (UI.token || 0) + 1;
@@ -72,14 +73,35 @@ function finishOpen(s, opts) {
   if (opts.play !== false) setTimeout(() => play(), 250);
 }
 UI.open = openScenario;
+function applyView(s, v, btn) {
+  if (!v) return;
+  if (C.S.zone) { C.S.zone = null; C.S.iso = null; $('#zoneSel').value = ''; }
+  setPreset(v.layers === 'xray' ? 'bone' : v.layers);
+  const xr = !!v.xray || v.layers === 'xray';
+  if (xr !== C.S.xray) { C.setXray(xr); $('#bX').setAttribute('aria-pressed', xr); }
+  if (v.cut) { C.setClip(true, v.cut[0], v.cut[1]); $('#bCut').setAttribute('aria-pressed', true); }
+  else if (C.S.clip.on && !s.cut) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
+  if (v.ligs) { C.S.layer.lig.on = true; C.S.layer.lig.op = 1; }
+  C.applyLayers(); renderLayers();
+  C.focus(s.view || s.r, UI.side, v.dir, v.zoom || 1);
+  $('#viewcap').hidden = false; $('#viewcap').innerHTML = `<b>${esc(v.n)}.</b> ${esc(v.cap)}`;
+  $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  if (FX.state.t < 0.02) setT(1);
+  if (window.innerWidth < 960) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
+}
 function sec(h, v) { if (!v) return ''; const items = Array.isArray(v) ? v : [v]; return `<h4>${esc(h)}</h4>` + (items.length > 1 ? '<ul>' + items.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(items[0])}</p>`); }
 function renderDetail(s) {
   $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
    <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recentre view</button>` : ''}</div>
+   <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>
+   <ul class="res views">${viewsFor(s, UI.side).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
+   ${(() => { const d = describe(s); return d.length ? `<h4>What the 3D model shows</h4><ul>${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
    ${sec('Mechanism', s.mech)}${sec('Presentation', s.pres)}${sec('Examination', s.exam)}${sec('Imaging and tests', s.img)}${sec('Classification', s.cls)}${sec('Management', s.mgmt)}${sec('Complications', s.comp)}
    ${s.pearl ? `<div class="pearl"><b>ICU and NP pearl.</b> ${esc(s.pearl)}</div>` : ''}
    ${s.related ? `<h4>Related</h4><div class="grid2">${s.related.map(id => SCENARIOS.find(x => x.id === id)).filter(Boolean).map(x => `<button class="btn" data-rel="${esc(x.id)}">${esc(x.t)}</button>`).join('')}</div>` : ''}
    <p class="note" style="margin-top:14px">Deformation is illustrative. Drawn ligaments and nerve paths are approximate.</p>`;
+  const VW = viewsFor(s, UI.side);
+  $$('[data-view]').forEach(b => b.onclick = () => applyView(s, VW[+b.dataset.view], b));
   const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
   const rf = $('#refocus'); if (rf) rf.onclick = () => C.focus(s.view || s.r, UI.side, s.dir);
   $$('[data-rel]').forEach(b => b.onclick = () => openScenario(SCENARIOS.find(x => x.id === b.dataset.rel)));
@@ -94,6 +116,8 @@ function renderTx(s) {
 C.on('mon', vals => { $('#mon').innerHTML = vals.map(v => `<span class="m ${v.warn ? 'w' : ''}">${esc(v.l)} <b>${esc(v.v)}</b> ${esc(v.u)}</span>`).join(''); });
 function stageText() {
   const t = FX.state.t, s = UI.scn; if (!s) return;
+  const st0 = story(s, t, FX.state.tx); $('#story').hidden = false;
+  $('#story').innerHTML = `<b>${esc(st0.h)}.</b> ${esc(st0.p)}`;
   const st = s.stages || ['Uninjured', 'Injury developing', 'Full injury'];
   let txt = t < 0.02 ? st[0] : t < 0.98 ? st[1] : st[2];
   if (FX.state.tx.size) txt += '. Treatment shown: ' + [...FX.state.tx].map(k => TXN[k] || k).join(', ');

@@ -45,6 +45,11 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .swatches{display:flex;flex-wrap:wrap;gap:8px}
 .sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
 .sw[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.cap{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line);font-size:15px;line-height:1.45}
+.cap[hidden]{display:none}
+#story{border-left:3px solid var(--acc)}
+ul.views{padding:0;margin:0 0 6px}
+.views button[aria-pressed=true]{outline:2px solid var(--acc)}
 .zone h5{margin:10px 0 4px;font-size:14px}
 .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
 .timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
@@ -123,11 +128,13 @@ footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
       <label>Muscle colours <select id="mcolSel" aria-label="Muscle colours"><option value="natural">Natural</option><option value="distinct">Every muscle different</option><option value="group">By muscle group</option></select></label>
     </div>
     <div id="legend" hidden></div>
+    <div id="viewcap" class="cap" hidden></div>
     <div class="timeline">
       <button class="btn" id="play">Play injury</button>
       <input type="range" id="tt" min="0" max="1000" value="0" aria-label="Injury progression">
       <span class="lbl" id="tlab">Choose a scenario to see it happen</span>
     </div>
+    <div id="story" class="cap" hidden aria-live="polite"></div>
     <div id="txbar"></div>
     <div id="mon"></div>
   </section>

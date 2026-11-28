@@ -320,9 +320,9 @@ export const REGIONS = {
   ankle:{n:'Ankle', t:LM('talus','R',[0.5,0.5,0.5]), d:48},
   foot:{n:'Foot and toes', t:LM('second metatarsal bone','R',[0.5,0.5,0.5]), d:57},
 };
-export function focus(key, side = 'R', dir) {
+export function focus(key, side = 'R', dir, zoom = 1) {
   const r = REGIONS[key] || REGIONS.whole;
-  curRegion = {t:() => { const v = r.t(); if (side === 'L' && Math.abs(v.x) > 2) v.x = -v.x; return v; }, d:r.d};
+  curRegion = {t:() => { const v = r.t(); if (side === 'L' && Math.abs(v.x) > 2) v.x = -v.x; return v; }, d:r.d * zoom};
   view(dir || 'front');
 }
 
