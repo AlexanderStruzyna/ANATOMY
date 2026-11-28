@@ -1943,5 +1943,89 @@ const _ivP=intervene;intervene=function(k){const S=SC;const cnt=()=>SC?SC.events
  let st=[];try{st=procSteps(k)}catch(e){console.error(e)}if(!st.length)return;st.forEach(s=>s.proc=true);
  if(TOUR.on&&TOUR.steps.length){const i=TOUR.i+1;TOUR.steps.splice(i,0,...st);setTimeout(()=>tourGo(i),30)}else{TOUR.steps=st;TOUR.on=true;$('#tour').style.display='block';setTimeout(()=>tourGo(0),30)}};
 </script>
+<script>/* ===== cn.js: cranial nerve atlas view, colour-coded nerves, full visual pathway, one-tap isolation ===== */
+const CN={on:false,lab:new THREE.Group(),path:new THREE.Group(),sel:null};
+G.land.add(CN.path);scene.add(CN.lab);CN.lab.visible=false;
+const CNDEF=[
+ ['I','Olfactory',/olfactory/,'#9ad07a','Sensory: smell.','Lies in the olfactory groove under the frontal lobe. Frontal trauma or an olfactory groove meningioma causes anosmia (often with Foster Kennedy syndrome).','Ask about smell; test one nostril at a time with a non-irritant (coffee).'],
+ ['II','Optic',/Optic nerves|optic tract|geniculate|optic radiation|chiasm/i,'#f4efe2','Sensory: vision.','Retina, optic nerve, chiasm (nasal fibres cross), optic tract, lateral geniculate nucleus, optic radiations (Meyer loop through the temporal lobe), primary visual cortex at the calcarine sulcus.','Acuity, visual fields by confrontation, pupils (afferent limb of the light reflex), fundoscopy for papilledema.'],
+ ['III','Oculomotor',/oculomotor/,'#ffa04a','Motor: medial, superior and inferior rectus, inferior oblique, levator palpebrae. Parasympathetic: pupil constriction and accommodation.','Leaves the midbrain between the PCA and SCA, runs beside the PCom artery and under the uncus. Pupil fibres run on the outside, so compression (PCom aneurysm, uncal herniation) dilates the pupil first; ischemic (diabetic) palsy usually spares the pupil.','Pupil size and reaction, ptosis, eye "down and out" when the nerve is out.'],
+ ['IV','Trochlear',/trochlear/,'#ef7bbd','Motor: superior oblique (eye down and in).','The only nerve leaving the back of the brainstem; it crosses, then has the longest course around the midbrain along the tentorial edge, so it is easily stretched in head trauma.','Vertical double vision worse looking down (stairs, reading); head tilts away from the weak side.'],
+ ['V','Trigeminal',/trigeminal/,'#f2d36b','Sensory: face, cornea, mouth (V1, V2, V3). Motor: chewing muscles.','Leaves the lateral pons. Trigeminal neuralgia from a vascular loop (often the SCA). V1 is the afferent limb of the corneal reflex.','Facial sensation in all three divisions, corneal reflex, jaw clench.'],
+ ['VI','Abducens',/abducens/,'#5fc3e8','Motor: lateral rectus (eye out).','Long course up the clivus and through the cavernous sinus, so raised ICP or downward brainstem shift can stretch it: a "false localising sign".','Horizontal double vision, the eye cannot look outward.'],
+ ['VII','Facial',/facial nerve/,'#6fe0ad','Motor: facial expression. Also taste (front 2/3 of tongue), tears, saliva, stapedius.','Leaves the pontomedullary junction at the cerebellopontine angle with CN VIII. Lower motor neuron (Bell) palsy weakens the whole half face; a stroke (upper motor neuron) spares the forehead.','Raise eyebrows, close eyes tight, smile; efferent limb of the corneal reflex.'],
+ ['VIII','Vestibulocochlear',/vestibulocochlear/,'#b79cf0','Sensory: hearing and balance.','Enters the brainstem at the cerebellopontine angle. Vestibular schwannoma grows here (hearing loss, tinnitus, then facial numbness).','Hearing (finger rub, Weber and Rinne), nystagmus, head impulse test; oculocephalic and caloric reflexes in coma.'],
+ ['IX','Glossopharyngeal',/glossopharyngeal/,'#e8a07a','Sensory: gag reflex, taste (back 1/3 of tongue), carotid sinus and body. Motor: stylopharyngeus.','Leaves the medulla behind the olive and exits the skull through the jugular foramen with X and XI.','Gag reflex (sensory limb), swallow screen.'],
+ ['X','Vagus',/vagus/,'#ff6b6b','Motor: palate, pharynx, larynx. Parasympathetic to heart, lungs and gut. Sensory: pharynx and viscera.','Exits through the jugular foramen. Lateral medullary (Wallenberg) syndrome affects its nucleus ambiguus: hoarseness and dysphagia.','Uvula deviates away from the weak side, hoarse voice, cough and gag (motor limb), swallow screen before oral intake.'],
+ ['XI','Accessory',/accessory/,'#8fa8ff','Motor: sternocleidomastoid and trapezius.','Spinal root rises from the upper cervical cord through the foramen magnum and leaves through the jugular foramen.','Shrug shoulders, turn head against resistance.'],
+ ['XII','Hypoglossal',/hypoglossal/,'#c7e86b','Motor: tongue.','Leaves the medulla between the pyramid and olive (medial medullary syndrome) and exits through the hypoglossal canal.','Tongue deviates toward the weak side.']];
+const CNM=[];/* [def, mesh] */
+function cnDefOf(n){for(const d of CNDEF)if(d[2].test(n))return d;return null}
+/* fix: colliculi sit on the back of the midbrain near the midline */
+for(const m of G.land.children){const n=m.userData.name||'';if(!/colliculus/.test(n))continue;const s=n.startsWith('Left')?1:-1;const y=/superior/.test(n)?-1.55:-2.25;
+ let best=null;for(let i=0;i<BSP.count;i++){const vy=BSP.getY(i),vx=BSP.getX(i);if(Math.abs(vy-y)>0.2||Math.abs(vx-0.38*s)>0.3)continue;const z=BSP.getZ(i);if(!best||z<best.z)best=V(vx,vy,z)}
+ if(best){m.geometry.computeBoundingBox();const c=m.geometry.boundingBox.getCenter(V(0,0,0));m.geometry.translate(best.x-c.x,best.y-c.y,best.z-c.z+0.05);m.geometry.computeBoundingSphere()}}
+/* complete the visual pathway: optic tracts, lateral geniculate, optic radiations with Meyer loop */
+{const om=G.land.children.find(m=>m.userData.name==='Optic nerves and chiasm');const pa=om.geometry.attributes.position;let cx=0,cy=0,cz=0,k=0;for(let i=0;i<pa.count;i++)if(Math.abs(pa.getX(i))<0.2){cx+=pa.getX(i);cy+=pa.getY(i);cz+=pa.getZ(i);k++}
+ const CH=V(0,cy/k,cz/k);CN.chiasm=CH;
+ const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.45,clippingPlanes:CLIPS});
+ const add=(g,c,name,info,o)=>{const m=new THREE.Mesh(g,o||mat(c));m.userData={name,info};CN.path.add(m);PICK.push(m);if(typeof meshEntry==='function')meshEntry(m,'Cranial nerves and visual pathway',{inner:true});return m};
+ for(const[S,s]of SIDES){const Sd=SN[S];
+  const lgn=V(1.5*s,-0.95,-0.75);
+  add(vtube([CH.clone().add(V(0.35*s,0.02,-0.15)),V(0.95*s,CH.y+0.25,CH.z-0.9),V(1.55*s,CH.y+0.75,1.6),V(1.75*s,-1.9,0.45),lgn.clone().add(V(0,-0.05,0.25))],0.1,{n:40,r:10}),0xeee6d2,Sd+' optic tract','Carries the opposite visual field from both eyes (temporal fibres of this eye, nasal fibres of the other) around the cerebral peduncle to the lateral geniculate nucleus. A tract lesion gives a contralateral homonymous hemianopia.');
+  add(blob(lgn,[0.26,0.2,0.3],{seed:70+s}),0xe6d5b0,Sd+' lateral geniculate nucleus','Thalamic relay for vision, on the underside of the pulvinar. Fed by the anterior choroidal and posterior cerebral arteries.');
+  const rm=new THREE.MeshStandardMaterial({color:0xf1e9d8,roughness:0.5,transparent:true,opacity:0.8,clippingPlanes:CLIPS});
+  add(vtube([lgn.clone().add(V(0.15*s,-0.05,0.1)),V(2.35*s,-1.55,0.7),V(3.05*s,-2.05,0.1),V(3.15*s,-1.7,-1.6),V(2.85*s,-1.35,-4.2),V(2.1*s,-1.75,-6.7),V(1.0*s,-2.35,-8.5)],t=>0.12-0.04*t,{n:60,r:10}),0,Sd+' optic radiation, lower fibres (Meyer loop)','Loop forward around the temporal horn before running back to the lower bank of the calcarine sulcus. Carry the upper visual field: a temporal lobe lesion (or temporal lobectomy) gives a contralateral upper quadrant defect, "pie in the sky".',rm);
+  add(vtube([lgn.clone().add(V(0.15*s,0.05,-0.05)),V(2.3*s,-0.4,-1.6),V(2.55*s,0,-3.8),V(2.0*s,-0.6,-6.4),V(1.0*s,-1.6,-8.5)],t=>0.12-0.04*t,{n:50,r:10}),0,Sd+' optic radiation, upper fibres (parietal)','Run through the parietal lobe to the upper bank of the calcarine sulcus. Carry the lower visual field: a parietal lesion gives a contralateral lower quadrant defect, "pie on the floor".',rm.clone());
+  add(blob(V(0.85*s,-1.95,-8.65),[0.42,0.62,0.4],{seed:80+s}),0xffd9a8,Sd+' primary visual cortex (calcarine)','Striate cortex along the calcarine sulcus, PCA territory. An occipital stroke gives a contralateral homonymous hemianopia, often with macular sparing (the MCA supplies the occipital pole too).',new THREE.MeshStandardMaterial({color:0xffcf8f,roughness:0.6,transparent:true,opacity:0.55,depthWrite:false,clippingPlanes:CLIPS}))}}
+/* nerves were drawn thinner than real life: rebuild each tube along its own centreline at a truer thickness */
+{const F={I:1.0,II:1.1,III:2.3,IV:1.6,V:1.7,VI:1.8,VII:1.7,VIII:1.7,IX:1.7,X:1.8,XI:1.6,XII:1.8};
+ for(const m of G.land.children){if(!m.isMesh)continue;const d=cnDefOf(m.userData.name||'');if(!d||d[0]==='II')continue;const pa=m.geometry.attributes.position;const P=i=>V(pa.getX(i),pa.getY(i),pa.getZ(i));
+  let R=0;for(let k=3;k<=24;k++)if(P(k).distanceTo(P(0))<1e-5){R=k;break}if(!R||pa.count%(R+1))continue;
+  const C=[],RR=[];for(let i=0;i<pa.count;i+=R+1){const c=V(0,0,0);for(let j=0;j<R;j++)c.add(P(i+j));c.multiplyScalar(1/R);C.push(c);RR.push(P(i).distanceTo(c))}
+  const pts=C.filter((c,i)=>i===0||i===C.length-1||i%3===0);const f=F[d[0]]||1.5;
+  const g=vtube(pts,t=>{const x=t*(RR.length-1),i=Math.min(RR.length-2,Math.floor(x));return(RR[i]+(RR[i+1]-RR[i])*(x-i))*f},{n:Math.max(24,C.length),r:R});m.geometry.dispose();m.geometry=g;const N=g.attributes.position.count/(R+1)-1,t=new Float32Array(g.attributes.position.count);for(let i=0;i<t.length;i++)t[i]=Math.floor(i/(R+1))/N;
+  const e=m.userData.def;if(e){e.geo=g;e.base=new Float32Array(g.attributes.position.array);if(e.t)e.t=t}const xs=XS.find(x=>x.mesh===m);if(xs)xs.t=t}}
+/* colour every nerve and label it with its number */
+for(const m of[...G.land.children,...CN.path.children]){if(!m.isMesh)continue;const n=m.userData.name||'';const d=cnDefOf(n);if(!d)continue;
+ if(!/radiation|visual cortex/.test(n)){m.material=m.material.clone();m.material.color.set(d[3]);m.material.emissive=new THREE.Color(d[3]).multiplyScalar(0.12)}
+ CNM.push([d,m])}
+{const done=new Set();for(const[d,m]of CNM){const n=m.userData.name;if(/radiation|geniculate|visual cortex|optic tract/.test(n))continue;const side=n.startsWith('Right')?-1:1;const key=d[0]+(d[0]==='II'?'':side);if(done.has(key))continue;done.add(key);
+ const pa=m.geometry.attributes.position;let p;if(d[0]==='II')p=CN.chiasm.clone().add(V(0,-0.55,0.1));else{p=V(pa.getX(pa.count-1),pa.getY(pa.count-1),pa.getZ(pa.count-1));p.add(V(0.45*side,-0.3,0.15))}
+ const sp=txt(d[0]==='II'?'II chiasm':d[0],p,d[0]==='II'?4.4:3.4,d[3]);sp.userData.cn=d[0];CN.lab.add(sp)}}
+/* view, list and isolation */
+function cnShowOnly(code){CN.sel=code;for(const[d,m]of CNM)m.visible=!code||d[0]===code;for(const s of CN.lab.children)s.visible=!code||s.userData.cn===code;
+ $$('#cnlist .cni').forEach(b=>b.classList.toggle('on',b.dataset.cn===code));
+ const box=new THREE.Box3();for(const[d,m]of CNM)if(m.visible){m.geometry.computeBoundingBox();box.union(m.geometry.boundingBox)}
+ if(code&&innerWidth<=600)window.scrollTo({top:0,behavior:'smooth'});if(code){const d=CNDEF.find(x=>x[0]===code);$('#cninfo').innerHTML=`<b style="color:${d[3]}">CN ${d[0]}, ${d[1]}</b><br>${d[4]}<br><span class="note">${d[5]}</span><br><b>Bedside:</b> ${d[6]}`;
+  const c=box.getCenter(V(0,0,0)),r=clamp(box.getSize(V(0,0,0)).length()*1.2+7,10,20);
+  if(code==='II'){setLayer('cortex',true);setOpacity(0.12);fly(0.9,Math.PI-0.55,22,V(0,-2.4,-1.5))}else{setLayer('cortex',false);fly(code==='XI'?0.9:0.6,code==='IV'?1.45:1.9,r,c)}}
+ else{$('#cninfo').innerHTML='Tap a nerve to isolate it. Colours match the labels on the model.';setLayer('cortex',false);fly(0.45,1.95,21,V(0,-4.9,0.9))}}
+function cnBS(on){CN.bst=on;applyOpacity()}
+{const _ao=applyOpacity;applyOpacity=function(){_ao();if(CN.bst){const m=BS.mesh.material;m.transparent=true;m.opacity=Math.min(m.opacity,0.45);m.depthWrite=false;m.needsUpdate=true}}}
+function cnView(on){if(!on){cnBS(false);CN.on=false;CN.lab.visible=false;$('#cnwrap').style.display='none';for(const[,m]of CNM)m.visible=true;for(const s of CN.lab.children)s.visible=true;CN.sel=null;return}
+ viewReset();CN.on=true;CN.lab.visible=true;$('#cnwrap').style.display='block';cnBS(true);cortVessels(false);setLayer('cortex',false);setLayer('cbl',false);setLayer('deep',false);setLayer('vent',false);setLayer('vein',false);setLayer('flow',false);setLayer('land',true);setLayer('bs',true);setLayer('art',false);setOpacity(1);
+ cnShowOnly(null);return'Cranial nerves seen from below and in front, brain removed except the brainstem. Each nerve has its own colour and number; tap one in the list (or on the model) to isolate it. Turn arteries on to see CN III running between the PCA and SCA, next to the PCom.'}
+{const xv=$('#xviews');const b=document.createElement('button');b.className='chip';b.dataset.xv='cn';b.textContent='Cranial nerves (I to XII)';xv.insertBefore(b,xv.children[3]||null);
+ const b2=document.createElement('button');b2.className='chip';b2.dataset.xv='vis';b2.textContent='Visual pathway';xv.insertBefore(b2,b.nextSibling);
+ XV.cn=()=>cnView(true);
+ XV.vis=()=>{cnView(true);cnShowOnly('II');return'The whole visual pathway: optic nerves, chiasm (nasal fibres cross), optic tracts around the peduncles, lateral geniculate nuclei, optic radiations (Meyer loop in the temporal lobe, upper fibres in the parietal lobe) and the visual cortex at the calcarine sulcus. Cortex is see-through.'};
+ const w=document.createElement('div');w.id='cnwrap';w.style.display='none';
+ w.innerHTML='<div id="cnlist" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px"></div><div id="cninfo" style="margin-top:10px;font-size:14px;line-height:1.45"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="chip" id="cnall">Show all nerves</button><button class="chip" id="cnart">Arteries on/off</button><button class="chip" id="cnbrain">See-through brain on/off</button></div>';
+ $('#xvnote').after(w);
+ $('#cnlist').innerHTML=CNDEF.map(d=>`<button class="chip cni" data-cn="${d[0]}" style="text-align:left;display:flex;gap:8px;align-items:center;border-left:6px solid ${d[3]}"><b style="min-width:30px">${d[0]}</b><span>${d[1]}</span></button>`).join('');
+ const st=document.createElement('style');st.textContent='#cnlist .cni{font-size:13.5px;padding:6px 8px;border-radius:10px}#cnlist .cni.on{outline:2px solid var(--acc);background:var(--acc2,#0f3a46);color:#fff}';document.head.appendChild(st);
+ $$('#cnlist .cni').forEach(c=>c.onclick=()=>cnShowOnly(CN.sel===c.dataset.cn?null:c.dataset.cn));
+ $('#cnall').onclick=()=>cnShowOnly(null);$('#cnart').onclick=()=>setLayer('art',!G.art.visible);$('#cnbrain').onclick=()=>{const on=!G.cortex.visible;setLayer('cortex',on);if(on)setOpacity(0.12)};
+ $$('#xviews .chip').forEach(c=>c.onclick=()=>{$$('#xviews .chip').forEach(x=>x.classList.toggle('on',x===c));if(c.dataset.xv!=='cn'&&c.dataset.xv!=='vis'&&CN.on)cnView(false);$('#xvnote').textContent=XV[c.dataset.xv]()||''});
+ /* quick button in the view bar */
+ const vb=document.createElement('button');vb.className='vb';vb.id='cnBtn';vb.textContent='Nerves';vb.title='Cranial nerves I to XII, colour coded';vb.onclick=()=>{showTab('explore');const c=$('#xviews [data-xv=cn]');c.click();if(innerWidth<=600)setTimeout(()=>$('#cnwrap').scrollIntoView({behavior:'smooth',block:'start'}),300)};
+ const ab=$('#angBtn');$('#views').insertBefore(vb,ab?ab.nextSibling:null)}
+/* leaving the view through other controls brings everything back */
+{const _vr=viewReset;viewReset=function(){if(CN.on){cnBS(false);CN.on=false;CN.lab.visible=false;$('#cnwrap').style.display='none';for(const[,m]of CNM)m.visible=true;for(const s of CN.lab.children)s.visible=true;CN.sel=null}return _vr.apply(this,arguments)}}
+/* picking a nerve on the model while in the view isolates it */
+{const _st=selTarget;selTarget=function(T){_st(T);if(CN.on&&T&&T.objs){const m=T.objs[0];const e=CNM.find(x=>x[1]===m);if(e)cnShowOnly(e[0][0])}}}
+$('#op').oninput=()=>applyOpacity();
+</script>
 
 </body></html>
