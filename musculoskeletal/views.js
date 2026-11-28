@@ -1,6 +1,6 @@
 // Plain-language descriptions of what each scenario's 3D animation shows, the stage-by-stage story,
 // and the suggested camera views. Generated from the scenario's fx data, so every scenario gets them.
-import {LIGS, NVS} from './fx.js';
+import {LIGS, NVS} from './fx.js?v=5';
 
 const DIRW = {ant:'forward', post:'backward', lat:'outward (away from the midline)', med:'inward (toward the midline)', prox:'along the bone so the ends overlap (shortening)', dist:'away from the other end (distraction)', up:'upward', down:'downward', in:'inward'};
 const PAT = {
@@ -34,6 +34,13 @@ const TXD = {
   rest:'Rest, ice, compression and elevation, then a graded return to activity.',
   drain:'Drainage and washout: surgery removes pus or blood and cleans the area.',
   abx:'Antibiotics treat the infection, usually IV first, then by mouth.',
+  inject:'Injection: a needle places a steroid, local anaesthetic or other medicine right at the problem, often guided by ultrasound.',
+  arthroscopy:'Arthroscopy (keyhole surgery): a camera and small instruments go into the joint through two or three small cuts.',
+  brace:'Brace or orthosis: supports and protects the joint while still allowing some movement. Hinged braces control how far it bends.',
+  traction:'Traction: a pin through the bone and a hanging weight gently pull the limb out to length, easing pain and muscle spasm until surgery.',
+  harness:'Pavlik harness: soft straps hold a baby\'s hips bent and turned out so the ball settles into the socket while it grows.',
+  tkr:'Knee replacement: the worn ends of the femur and tibia are capped with metal, with a plastic spacer between them.',
+  factor:'Clotting factor: the missing factor (VIII or IX) is given by IV infusion to stop bleeding into the joint and prevent damage.',
 };
 export const TX_DESC = TXD;
 
@@ -140,6 +147,12 @@ export function viewsFor(s, side) {
     v.push({n:'X-ray mode', layers:def, xray:true, dir:s.dir || 'front', cap:'Bones glow like a radiograph and soft tissue fades. Follow the outer cortex of the bone: any step, gap or extra line is the fracture.'});
   }
   if (spine) v.push({n:'Cutaway through the spinal canal', layers:'bone', cut:['x', 0], dir:'left', cap:'A sagittal slice down the middle shows the vertebral bodies in front and the spinal canal behind them, so you can see if bone or disc is pushing toward the cord.'});
+  v.push({n:'Bones only', layers:'boneOnly', dir:s.dir || 'front', cap:'Every muscle, tendon and ligament hidden so you see just the skeleton: alignment, fracture lines, joint position and any hardware.'});
+  v.push({n:'Muscles only', layers:'muscleOnly', dir:s.dir || 'front', cap:'Bones hidden so the muscles stand alone. See which muscles cross the injury, how they are layered, and which ones swell, tear or pull fragments out of place.'});
+  v.push({n:'Tendons, ligaments and cartilage', layers:'tendon', dir:s.dir || 'front', cap:'Muscles almost transparent and bones faint, so the white connective tissue stands out: tendons, ligaments, fascia, joint cartilage and discs.'});
+  if (s.dir !== 'back') v.push({n:'From behind', layers:def, dir:'back', cap:'The back of the injury: hamstrings, calf, back muscles, the back of joints and structures you cannot see from the front.'});
+  else v.push({n:'From the front', layers:def, dir:'front', cap:'The front of the injury, to compare with the main view from behind.'});
+  v.push({n:'Inside side view', layers:def, dir:side === 'L' ? 'right' : 'left', cap:'The inner (medial) side of the limb, where many ligaments, nerves and vessels run.'});
   if (bony || soft) v.push({n:'Muscles around the injury', layers:'deep', dir:s.dir || 'front', cap:'See-through muscles show which muscles pull on the fragments (the deforming forces) and which tissues are squeezed or stretched.'});
   if (soft) v.push({n:'Muscle layer', layers:'muscle', dir:s.dir === 'back' ? 'front' : 'back', cap:'The opposite side of the limb with full muscles, to see the whole length of the affected muscles and tendons.'});
   if (hasLig) v.push({n:'Ligaments only', layers:'bone', ligs:true, dir:s.dir || 'front', cap:'Muscles hidden so the ligaments that hold the joint together stand out. A torn ligament turns red and its ends pull apart.'});

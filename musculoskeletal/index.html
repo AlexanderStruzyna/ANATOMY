@@ -48,8 +48,17 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .cap{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line);font-size:15px;line-height:1.45}
 .cap[hidden]{display:none}
 #story{border-left:3px solid var(--acc)}
-ul.views{padding:0;margin:0 0 6px}
+#pD ul.views,ul.views{padding:0;margin:0 0 6px}
 .views button[aria-pressed=true]{outline:2px solid var(--acc)}
+#inset{background:#0b0f14;border:1px solid var(--line);border-radius:12px;padding:6px;margin-top:8px;color:#e8edf2}
+#inset.over{position:absolute;right:8px;bottom:8px;width:min(340px,42%);margin:0;z-index:4;box-shadow:0 6px 24px #0008}
+#inset[hidden]{display:none}
+.ins-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.ins-tabs button{font-size:12.5px;padding:4px 8px;border-radius:999px;border:1px solid #2c3640;background:#151b22;color:#c9d3dc;cursor:pointer;min-height:30px}
+.ins-tabs button[aria-pressed=true]{background:#1f6f86;border-color:#1fb6d6;color:#fff}
+.ins-tabs .x{margin-left:auto;font-size:16px;line-height:1}
+.ins-svg svg{display:block;width:100%;height:auto;border-radius:8px}
+.ins-cap{font-size:13.5px;line-height:1.4;margin:6px 2px 2px;color:#d5dde5}
 .zone h5{margin:10px 0 4px;font-size:14px}
 .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
 .timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
@@ -117,11 +126,12 @@ footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
       <div id="load"><div><div id="loadTxt">Loading the 3D body (about 8 MB)</div><div class="bar"><i id="loadBar"></i></div></div></div>
       <div class="chip" id="chip"></div>
       <div id="pick" role="dialog" aria-label="Selected structure"></div>
+      <div id="inset" hidden><div class="ins-tabs"></div><div class="ins-svg"></div><p class="ins-cap"></p></div>
     </div>
     <div class="bar2" id="viewbar">
       <button class="btn" data-v="front">Front</button><button class="btn" data-v="back">Back</button><button class="btn" data-v="right">Right side</button><button class="btn" data-v="left">Left side</button><button class="btn" data-v="top">Top</button>
       <span class="sep"></span>
-      <button class="btn" id="bX" aria-pressed="false">X-ray</button><button class="btn" id="bCut" aria-pressed="false">Cutaway</button><button class="btn" id="bWhole">Whole body</button><button class="btn" id="bFull">Full screen</button>
+      <button class="btn" id="bX" aria-pressed="false">X-ray</button><button class="btn" id="bCut" aria-pressed="false">Cutaway</button><button class="btn" id="bWhole">Whole body</button><button class="btn" id="bIn" aria-pressed="true">Close-up</button><button class="btn" id="bFull">Full screen</button>
     </div>
     <div class="bar2 pickers" id="pickbar">
       <label>Show only <select id="zoneSel" aria-label="Show only one body part"></select></label>
@@ -157,5 +167,5 @@ footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
   </aside>
 </div>
 <footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
-<script type="module" src="ui.js"></script>
+<script type="module" src="ui.js?v=5"></script>
 </body></html>

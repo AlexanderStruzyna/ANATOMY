@@ -1,6 +1,6 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit} from './core.js';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit} from './core.js?v=5';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -352,7 +352,8 @@ function rebuildDrawn(L, t) {
   if (L.spec.mid) { const m = P[0].clone().lerp(P[P.length - 1], 0.5).add(V(...L.spec.mid)); P.splice(1, 0, m); }
   let geo;
   const mk = (arr, rad) => { if (arr.length === 2) { const m = arr[0].clone().lerp(arr[1], 0.5); arr = [arr[0], m, arr[1]]; } const c = new THREE.CatmullRomCurve3(arr); return new THREE.TubeGeometry(c, 24, rad, 8, false); };
-  if (L.g >= 3 && t > 0.02) {
+  const fixed = ST.tx.has('repair');
+  if (L.g >= 3 && t > 0.02 && !fixed) {
     const c = new THREE.CatmullRomCurve3(P.length === 2 ? [P[0], P[0].clone().lerp(P[1], 0.5), P[1]] : P);
     const k = 0.5 - 0.34 * t;
     const a = [], b = [];
@@ -368,7 +369,7 @@ function rebuildDrawn(L, t) {
   }
   L.mesh.geometry.dispose(); L.mesh.geometry = geo;
   const base = L.mesh.userData.mat.userData.base;
-  if (L.g) L.mesh.userData.mat.color.copy(base).lerp(new THREE.Color(L.g >= 3 ? '#c22a35' : L.g === 2 ? '#d4544f' : '#de8a74'), Math.min(1, t * 1.2));
+  if (L.g) L.mesh.userData.mat.color.copy(base).lerp(new THREE.Color(fixed ? '#f1e7c9' : L.g >= 3 ? '#c22a35' : L.g === 2 ? '#d4544f' : '#de8a74'), Math.min(1, t * 1.2));
 }
 function mergeGeos(gs) {
   let n = 0, ni = 0; for (const g of gs) { n += g.attributes.position.count; ni += g.index.count; }
@@ -559,11 +560,148 @@ export function load(scn, side) {
   for (const key of scn.ligs || []) if (!ST.ligs.find(l => l.key === key)) addDrawn(key, side, 'lig');
   applyLayers(); setT(ST.t);
 }
+
+// ---------- treatment visuals (second set) ----------
+const FABRIC = c => new THREE.MeshStandardMaterial({color:c, roughness:0.9, metalness:0, side:THREE.DoubleSide});
+const GLASS = (c, op = 0.45) => new THREE.MeshStandardMaterial({color:c, roughness:0.15, metalness:0, transparent:true, opacity:op, depthWrite:false, side:THREE.DoubleSide});
+function softMesh(geo, mat, label) { const m = hwMesh(geo, mat); m.userData.hw = false; m.userData.label = label || 'Treatment'; return m; }
+// where the treatment is aimed: first marker, else fracture site, tear, ligament, swollen or highlighted tissue
+function txTarget() {
+  const t = ST.t;
+  if (ST.marks.length) { const M = ST.marks[0]; return {p:xfPoint(M.base, M.p, t), part:M.p}; }
+  const fe = ST.effects.find(e => e.kind === 'rigid' && e.e.fr);
+  if (fe) { const fr = boneFrame(fe.p); return {p:fr.at(fe.e.f ?? 0.5), part:fe.p}; }
+  const te = ST.effects.find(e => e.kind === 'tear'); if (te) return {p:te.p.tear.P.clone(), part:te.p};
+  if (ST.ligs.length) { const L = ST.ligs[0]; const P = L.pts.map(x => xfPoint(x.base, x.p, t)); return {p:P[0].clone().lerp(P[P.length - 1], 0.5), part:L.pts[0].p}; }
+  const we = ST.effects.find(e => e.kind === 'wedge' || e.kind === 'swell' || e.kind === 'color' || e.kind === 'rigid');
+  if (we) return {p:we.p.box.getCenter(V()), part:we.p};
+  return null;
+}
+function skinArr() { const sk = S.parts.find(p => p.c === 'skin'); return sk ? (sk.geo.userData.base || sk.geo.attributes.position.array) : null; }
+// furthest skin point along a ray (the skin surface over the target)
+function skinHit(from, dir) {
+  const a = skinArr(); let best = -1; if (!a) return from.clone().addScaledVector(dir, 5);
+  for (let i = 0; i < a.length; i += 3) { const r = V(a[i] - from.x, a[i+1] - from.y, a[i+2] - from.z); const d = r.dot(dir); if (d <= 0 || d > 25) continue; if (r.addScaledVector(dir, -d).lengthSq() < 2.2) best = Math.max(best, d); }
+  return from.clone().addScaledVector(dir, best > 0 ? best : 5);
+}
+// skin radius around an axis through c (limb thickness)
+function limbRadius(c, ax, mx = 7.5) {
+  const a = skinArr(); let r = 0; if (!a) return 5;
+  for (let i = 0; i < a.length; i += 3) { const q = V(a[i] - c.x, a[i+1] - c.y, a[i+2] - c.z); const h = q.dot(ax); if (Math.abs(h) > 1) continue; const rr = q.addScaledVector(ax, -h).length(); if (rr < mx && rr > r) r = rr; }
+  return Math.max(2.5, Math.min(r, mx));
+}
+function outDir() { const s = ST.scn || {}; return s.dir === 'back' ? V(0, 0, -1) : V(0, 0, 1); }
+function band(c, ax, r, h, mat, label) { const m = softMesh(new THREE.CylinderGeometry(r, r, h, 36, 1, true), mat, label); m.position.copy(c); m.quaternion.setFromUnitVectors(V(0, 1, 0), ax); return m; }
+function tubeAlong(pts, r, mat, label) { const c = new THREE.CatmullRomCurve3(pts); return softMesh(new THREE.TubeGeometry(c, 40, r, 8, false), mat, label); }
+function limbAxis(part) { if (!part || part.c !== 'bone') return V(0, 1, 0); const ax = boneFrame(part).ax.clone(); return Math.abs(ax.y) > 0.6 ? ax : V(0, 1, 0); }
+function ivLine(color, label, side) {
+  const os = side === 'L' ? 'R' : 'L'; const mc = find1('third metacarpal bone', os); if (!mc) return;
+  const p = landmark(mc, os, {f:[0.5,0.6,0]}); const sg = os === 'L' ? 1 : -1;
+  const tip = p.clone().add(V(0, 0, -0.6)); const hub = tip.clone().add(V(0, 1.6, -0.8));
+  cyl(0.08, tip, hub); softMesh(new THREE.BoxGeometry(0.9, 0.6, 1.2), FABRIC('#e9ecef'), 'Dressing').position.copy(tip).add(V(0, 0.6, -0.4));
+  const bag = hub.clone().add(V(sg * 14, 48, -6));
+  tubeAlong([hub, hub.clone().add(V(sg * 3, 12, -4)), bag.clone().add(V(0, -18, 0)), bag.clone().add(V(0, -6, 0))], 0.09, GLASS('#dfe9f0', 0.7), 'IV line');
+  const b = softMesh(new THREE.BoxGeometry(6, 10, 2.2), GLASS(color, 0.6), label); b.position.copy(bag);
+}
+function buildTx2(kind, side) {
+  const T = txTarget(); const scn = ST.scn || {};
+  if (kind === 'inject') {
+    if (!T) return; const d = outDir().add(V(side === 'L' ? 0.35 : -0.35, 0.25, 0)).normalize(); const sk = skinHit(T.p, d);
+    const tip = T.p.clone().addScaledVector(d, 0.3); cyl(0.05, tip, sk.clone().addScaledVector(d, 1.5));
+    const b0 = sk.clone().addScaledVector(d, 1.5), b1 = sk.clone().addScaledVector(d, 6.5);
+    cyl(0.12, b0, b0.clone().addScaledVector(d, 0.6), new THREE.MeshStandardMaterial({color:'#3a7bd5', roughness:0.4}));
+    const barrel = cyl(0.48, b0.clone().addScaledVector(d, 0.6), b1, GLASS('#eef4f7', 0.5)); barrel.userData.label = 'Syringe';
+    cyl(0.4, b0.clone().addScaledVector(d, 1), b0.clone().addScaledVector(d, 3), GLASS('#f2f2e6', 0.8));
+    cyl(0.12, b1, b1.clone().addScaledVector(d, 2.5), new THREE.MeshStandardMaterial({color:'#e8e8e8'}));
+    cyl(0.7, b1.clone().addScaledVector(d, 2.5), b1.clone().addScaledVector(d, 2.7), new THREE.MeshStandardMaterial({color:'#e8e8e8'}));
+  } else if (kind === 'arthroscopy') {
+    if (!T) return; const lat = V(side === 'L' ? 1 : -1, 0, 0);
+    [0.55, -0.55].forEach((k, i) => {
+      const d = outDir().addScaledVector(lat, k).add(V(0, -0.15, 0)).normalize(); const sk = skinHit(T.p, d); const end = sk.clone().addScaledVector(d, 4);
+      cyl(i ? 0.14 : 0.22, T.p.clone().addScaledVector(d, 0.4), end).userData.label = i ? 'Arthroscopic probe' : 'Arthroscope (camera)';
+      if (!i) { const cam = hwMesh(new THREE.BoxGeometry(1.4, 1.4, 3), new THREE.MeshStandardMaterial({color:'#2b3440', roughness:0.5})); orient(cam, end, end.clone().addScaledVector(d, 3)); cam.scale.set(1, 3 / 3, 1); cam.userData.label = 'Camera head';
+        tubeAlong([end.clone().addScaledVector(d, 1.5), end.clone().addScaledVector(d, 3).add(V(0, 4, 0)), end.clone().addScaledVector(d, 6).add(V(0, 8, 0))], 0.15, new THREE.MeshStandardMaterial({color:'#222'}), 'Light cable'); }
+      else cyl(0.35, end, end.clone().addScaledVector(d, 3), new THREE.MeshStandardMaterial({color:'#3a7bd5', roughness:0.5}));
+    });
+  } else if (kind === 'brace') {
+    if (!T) return; const ax = limbAxis(T.part); const c = T.p.clone();
+    const r = limbRadius(c, ax) + 0.7; const navy = FABRIC('#24324a');
+    for (const s of [-8.5, 8.5]) { const cc = c.clone().addScaledVector(ax, s); band(cc, ax, limbRadius(cc, ax) + 0.7, 4.5, navy, 'Brace cuff'); }
+    const lat = V().crossVectors(ax, V(0, 0, 1)).normalize(); if (lat.lengthSq() < 0.1) lat.set(1, 0, 0);
+    for (const sg of [1, -1]) { const o = lat.clone().multiplyScalar(sg * (r + 0.4)); cyl(0.25, c.clone().add(o).addScaledVector(ax, -10.5), c.clone().add(o).addScaledVector(ax, 10.5));
+      const hinge = hwMesh(new THREE.CylinderGeometry(1.1, 1.1, 0.5, 24)); hinge.position.copy(c).add(o); hinge.quaternion.setFromUnitVectors(V(0, 1, 0), lat); hinge.userData.label = 'Brace hinge'; }
+  } else if (kind === 'traction') {
+    const tb = find1('tibia', side); if (!tb) return; const fr = boneFrame(tb); const pin = fr.at(0.12);
+    cyl(0.22, pin.clone().addScaledVector(fr.lat, 8), pin.clone().addScaledVector(fr.lat, -8)).userData.label = 'Traction pin';
+    const bow = pin.clone().addScaledVector(fr.ant, 7);
+    tubeAlong([pin.clone().addScaledVector(fr.lat, 7.5), bow.clone().addScaledVector(fr.lat, 4), bow, bow.clone().addScaledVector(fr.lat, -4), pin.clone().addScaledVector(fr.lat, -7.5)], 0.18, METAL(), 'Traction bow');
+    const low = bow.clone().add(V(0, -fr.len - 30, 0)); tubeAlong([bow, bow.clone().add(V(0, -12, 0)), low], 0.09, FABRIC('#d9c79b'), 'Traction cord');
+    const w = hwMesh(new THREE.CylinderGeometry(2.4, 2.4, 5, 24), new THREE.MeshStandardMaterial({color:'#4a4f57', metalness:0.6, roughness:0.4})); w.position.copy(low).add(V(0, -2.5, 0)); w.userData.label = 'Traction weight';
+  } else if (kind === 'harness') {
+    const st = find1('body of sternum', 'M'); if (!st) return; const c = landmark(st, 'M', {f:[0.5,0.3,0.5]}); c.z -= 4;
+    band(c, V(0, 1, 0), limbRadius(c, V(0, 1, 0)) + 0.6, 6, FABRIC('#4f86c6'), 'Pavlik harness chest strap');
+    for (const sd of ['R', 'L']) { const ta = find1('talus', sd); if (!ta) continue; const a = landmark(ta, sd, {f:[0.5,0.7,0.6]});
+      band(a, V(0, 1, 0), limbRadius(a, V(0, 1, 0)) + 0.5, 3, FABRIC('#4f86c6'), 'Pavlik harness stirrup');
+      const top = c.clone().add(V(sd === 'L' ? 6 : -6, 0, limbRadius(c, V(0, 1, 0)) + 0.7));
+      tubeAlong([top, top.clone().lerp(a, 0.5).add(V(0, 0, 6)), a.clone().add(V(0, 0, 4))], 0.45, FABRIC('#4f86c6'), 'Pavlik harness strap'); }
+  } else if (kind === 'tkr') {
+    const fe = find1('femur', side), tb = find1('tibia', side); if (!fe || !tb) return;
+    const ff = boneFrame(fe), tf = boneFrame(tb);
+    const fc = landmark(fe, side, {sl:[0, 0.05], f:[0.5, 0.5, 0.55]});
+    const shell = hwMesh(new THREE.CylinderGeometry(2.7, 2.7, 7.6, 32, 1, true, Math.PI * 0.15, Math.PI * 1.1)); shell.position.copy(fc).add(V(0, 0.6, 0));
+    shell.quaternion.setFromUnitVectors(V(0, 1, 0), ff.lat); shell.rotateY(Math.PI); shell.userData.label = 'Femoral component';
+    const tt = landmark(tb, side, {sl:[0.97, 1], f:[0.5, 1, 0.5]});
+    const tray = hwMesh(new THREE.CylinderGeometry(3.6, 3.6, 0.45, 32)); tray.position.copy(tt); tray.userData.label = 'Tibial tray';
+    const poly = softMesh(new THREE.CylinderGeometry(3.4, 3.4, 0.9, 32), new THREE.MeshStandardMaterial({color:'#f3f1ea', roughness:0.5}), 'Plastic insert'); poly.position.copy(tt).add(V(0, 0.65, 0));
+    cyl(0.6, tt, tt.clone().addScaledVector(tf.ax, 5));
+  } else if (kind === 'cup') {
+    const fe = find1('femur', side); if (!fe) return; const fr = boneFrame(fe);
+    const head = landmark(fe, side, scn.headAt || {sl:[0.9,1], f:[0.85,0.5,0.5]}); const d = V().subVectors(head, fr.at(0.42)).normalize();
+    const cup = hwMesh(new THREE.SphereGeometry(2.75, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2)); cup.material.side = THREE.DoubleSide; cup.position.copy(head); cup.quaternion.setFromUnitVectors(V(0, 1, 0), d); cup.userData.label = 'Acetabular cup';
+  } else if (kind === 'kyphoNeedles') {
+    const e = ST.effects.find(x => x.kind === 'wedge'); if (!e) return; const c = e.p.box.getCenter(V());
+    for (const sx of [-1.4, 1.4]) { const a = c.clone().add(V(sx * 0.6, 0, 0.4)), b = c.clone().add(V(sx * 3.2, 1.5, -10)); cyl(0.16, a, b).userData.label = 'Cement cannula'; cyl(0.45, b, b.clone().add(V(sx * 0.3, 0.2, -2)), new THREE.MeshStandardMaterial({color:'#3a7bd5'})); }
+  } else if (kind === 'sling') {
+    const ra = find1('radius', side), cl = find1('seventh cervical vertebra', 'M'); if (!ra) return; const fr = boneFrame(ra);
+    const a = fr.at(0.05), b = fr.at(0.97); const c = a.clone().lerp(b, 0.5); const r = limbRadius(c, fr.ax) + 0.9;
+    const pouch = softMesh(new THREE.CylinderGeometry(r, r * 0.9, a.distanceTo(b) * 1.1, 28, 1, true, Math.PI * 0.5, Math.PI * 1.15), FABRIC('#3b5f8a'), 'Arm sling'); pouch.position.copy(c); pouch.quaternion.setFromUnitVectors(V(0, 1, 0), fr.ax.clone().negate());
+    if (cl) { const nk = landmark(cl, 'M', {f:[0.5,0.5,0.5]}); const sg = side === 'L' ? 1 : -1;
+      tubeAlong([b.clone().add(V(0, 0, 3)), b.clone().lerp(nk, 0.5).add(V(-sg * 6, 0, 12)), nk.clone().add(V(-sg * 6, 2, 5)), nk.clone().add(V(0, 3, -4)), nk.clone().add(V(sg * 6, 2, 3)), a.clone().add(V(0, 2, 4))], 0.9, FABRIC('#3b5f8a'), 'Sling strap'); }
+  } else if (kind === 'boot') {
+    const tb = find1('tibia', side); if (!tb) return; const fr = boneFrame(tb); const shell = new THREE.MeshStandardMaterial({color:'#4a4f57', roughness:0.7, transparent:true, opacity:0.85, side:THREE.DoubleSide});
+    const prof = []; for (let i = 0; i <= 10; i++) { const f = 0.45 + 0.53 * i / 10; prof.push(new THREE.Vector2(limbRadius(fr.at(f), fr.ax) + 0.8, (f - 0.45) * fr.len)); }
+    const leg = softMesh(new THREE.LatheGeometry(prof, 36), shell, 'Walking boot'); leg.position.copy(fr.at(0.45)); leg.quaternion.setFromUnitVectors(V(0, 1, 0), fr.ax);
+    const ca = find1('calcaneus', side), mt = find1('second metatarsal bone', side);
+    if (ca && mt) { const h = landmark(ca, side, {f:[0.5,0,0.1]}), t2 = landmark(mt, side, {f:[0.5,0,1]}); const L = h.distanceTo(t2) + 5; const mid = h.clone().lerp(t2, 0.5).add(V(0, -1.6, 0));
+      const sole = softMesh(new THREE.BoxGeometry(9, 2.6, L), new THREE.MeshStandardMaterial({color:'#2a2d33', roughness:0.9}), 'Rocker sole'); sole.position.copy(mid); sole.lookAt(t2.clone().add(V(0, -1.6, 0))); }
+    for (const f of [0.55, 0.72, 0.88]) band(fr.at(f), fr.ax, limbRadius(fr.at(f), fr.ax) + 1.05, 2.2, FABRIC('#15181c'), 'Boot strap');
+  } else if (kind === 'repairStitches') {
+    const blue = new THREE.MeshStandardMaterial({color:'#2347b5', roughness:0.5});
+    for (const e of ST.effects) if (e.kind === 'tear') { const Tt = e.p.tear; for (let i = -2; i <= 2; i++) { const c = Tt.P.clone().addScaledVector(Tt.U, i * 0.7); const m = cyl(0.07, c.clone().addScaledVector(Tt.ax, -1.3), c.clone().addScaledVector(Tt.ax, 1.3), blue); m.userData.label = 'Sutures'; } }
+    for (const L of ST.ligs) if (L.g >= 3) { const P = L.pts.map(x => xfPoint(x.base, x.p, ST.t)); const A = P[0], B = P[P.length - 1]; const d = V().subVectors(B, A).normalize();
+      cyl(0.35, A.clone().addScaledVector(d, -1.6), A.clone().addScaledVector(d, 0.2)).userData.label = 'Graft fixation screw'; cyl(0.35, B.clone().addScaledVector(d, -0.2), B.clone().addScaledVector(d, 1.6)).userData.label = 'Graft fixation screw'; }
+  } else if (kind === 'rest') {
+    if (!T) return; const d = outDir(); const sk = skinHit(T.p, d);
+    const ice = softMesh(new THREE.BoxGeometry(7, 5, 1.6), GLASS('#bfe3f5', 0.75), 'Ice pack'); ice.position.copy(sk).addScaledVector(d, 1.4); ice.lookAt(sk.clone().addScaledVector(d, 10));
+    const ax = limbAxis(T.part); if (!/chest|spine|pelvis|head|whole/.test(scn.r || '')) band(T.p, ax, limbRadius(T.p, ax) + 0.5, 9, FABRIC('#d9c49b'), 'Compression bandage');
+  } else if (kind === 'drain') {
+    if (!T) return; const d = outDir().add(V(side === 'L' ? 0.5 : -0.5, -0.3, 0)).normalize(); const sk = skinHit(T.p, d); const end = sk.clone().addScaledVector(d, 8).add(V(0, -6, 0));
+    tubeAlong([T.p, sk, sk.clone().addScaledVector(d, 4), end], 0.2, GLASS('#f4f4f4', 0.75), 'Surgical drain');
+    const bulb = softMesh(new THREE.SphereGeometry(1.8, 20, 14), GLASS('#e8e8e8', 0.5), 'Drain bulb'); bulb.position.copy(end).add(V(0, -1.6, 0)); bulb.scale.set(1, 1.3, 1);
+    const fl = softMesh(new THREE.SphereGeometry(1.3, 16, 12), new THREE.MeshStandardMaterial({color:'#8e2b2b', roughness:0.4}), 'Drained fluid'); fl.position.copy(end).add(V(0, -2.3, 0)); fl.scale.set(1, 0.6, 1);
+  } else if (kind === 'abx') ivLine('#f3e7a6', 'IV antibiotic bag', side);
+  else if (kind === 'factor') ivLine('#f2c6cf', 'Clotting factor infusion', side);
+}
+const TX2 = new Set(['inject', 'arthroscopy', 'brace', 'traction', 'harness', 'tkr', 'sling', 'boot', 'rest', 'drain', 'abx', 'factor']);
+
 export function toggleTx(kind, on) {
   if (on) ST.tx.add(kind); else ST.tx.delete(kind);
   for (const m of ST.hw.splice(0)) { get().fxGroup.remove(m); m.geometry.dispose(); }
-  for (const k of ST.tx) if (!['reduce', 'repair', 'kypho', 'rest', 'drain', 'abx'].includes(k)) buildHardware(k, ST.side);
-  if (ST.tx.has('kypho')) buildCement();
+  for (const k of ST.tx) { if (TX2.has(k)) buildTx2(k, ST.side); else if (!['reduce', 'repair', 'kypho'].includes(k)) buildHardware(k, ST.side); }
+  if (ST.tx.has('arthro')) buildTx2('cup', ST.side);
+  if (ST.tx.has('repair')) buildTx2('repairStitches', ST.side);
+  if (ST.tx.has('kypho')) { buildCement(); buildTx2('kyphoNeedles', ST.side); }
+  applyLayers();
   setT(ST.t);
 }
 function buildCement() {
