@@ -35,6 +35,17 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .btn{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:7px 11px;min-height:40px;cursor:pointer;font-size:15px;line-height:1.2;white-space:nowrap}
 .btn:hover{border-color:var(--acc)}.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04222b;font-weight:600}
 .btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pickers{margin-top:6px}
+.pickers label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);flex:1 1 220px;min-width:0}
+.pickers select{flex:1;min-width:0;font-size:16px;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);min-height:44px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px;color:var(--mute)}
+#legend[hidden]{display:none}
+#legend button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:3px 2px;cursor:pointer;color:inherit;min-height:28px}
+#legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.sw[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.zone h5{margin:10px 0 4px;font-size:14px}
 .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
 .timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .timeline input[type=range]{width:100%;accent-color:var(--bad);height:32px}
@@ -107,6 +118,11 @@ footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
       <span class="sep"></span>
       <button class="btn" id="bX" aria-pressed="false">X-ray</button><button class="btn" id="bCut" aria-pressed="false">Cutaway</button><button class="btn" id="bWhole">Whole body</button><button class="btn" id="bFull">Full screen</button>
     </div>
+    <div class="bar2 pickers" id="pickbar">
+      <label>Show only <select id="zoneSel" aria-label="Show only one body part"></select></label>
+      <label>Muscle colours <select id="mcolSel" aria-label="Muscle colours"><option value="natural">Natural</option><option value="distinct">Every muscle different</option><option value="group">By muscle group</option></select></label>
+    </div>
+    <div id="legend" hidden></div>
     <div class="timeline">
       <button class="btn" id="play">Play injury</button>
       <input type="range" id="tt" min="0" max="1000" value="0" aria-label="Injury progression">

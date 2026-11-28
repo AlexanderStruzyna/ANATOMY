@@ -45,7 +45,7 @@ function setPreset(name) {
 export function openScenario(s, opts = {}) {
   if (!s) return;
   UI.scn = s; UI.side = s.side || 'R';
-  C.showAll(); C.pick(null); stopPlay();
+  C.showAll(); C.pick(null); stopPlay(); $('#zoneSel').value = '';
   FX.state.t = 0; $('#tt').value = 0;
   $('#tlab').textContent = 'Preparing the injury on the 3D body...';
   $('#chip').innerHTML = `<b>${esc(s.t)}</b> · ${UI.side === 'L' ? 'left' : UI.side === 'R' ? 'right' : ''} ${esc(REGION_NAMES[s.r] || '').toLowerCase()}`;
@@ -60,6 +60,7 @@ function finishOpen(s, opts) {
   FX.load(s, UI.side);
   setPreset(s.layers || (s.k === 'fracture' || s.k === 'dislocation' ? 'bone' : 'muscle'));
   if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
+  if (s.hideZones && C.S.zoneMap) { const tg = new Set(s.hideZones.map(z => z + '.' + UI.side)); for (const p of C.S.parts) if ((C.S.zoneMap[p.id] || []).some(t => tg.has(t))) C.S.hidden.add(p.id); }
   if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
   if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
   C.applyLayers();
@@ -113,7 +114,35 @@ $('#play').onclick = () => UI.playing ? stopPlay() : play();
 // ---------- view bar ----------
 $$('[data-v]').forEach(b => b.onclick = () => C.view(b.dataset.v));
 $('#bX').onclick = () => { C.setXray(!C.S.xray); $('#bX').setAttribute('aria-pressed', C.S.xray); };
-$('#bWhole').onclick = () => C.focus('whole');
+$('#bWhole').onclick = () => { if (C.S.zone) setZone(''); C.focus('whole'); };
+// ---------- body-part filter and muscle colours ----------
+function zoneOptions() {
+  return '<option value="">Whole body</option>' + C.ZONES.map(z => `<optgroup label="${esc(z.n)}">${z.subs.length > 1 ? `<option value="${z.k}">All of ${esc(z.n.toLowerCase())}</option>` : ''}${z.subs.map(s => `<option value="${z.k}${z.subs.length > 1 ? ':' + s[0] : ''}">${esc(s[1])}</option>`).join('')}</optgroup>`).join('');
+}
+function setZone(key) {
+  if (key && C.S.xray) { C.setXray(false); $('#bX').setAttribute('aria-pressed', false); }
+  C.showZone(key); $('#zoneSel').value = key || '';
+  if (key) $('#chip').innerHTML = `Showing only: <b>${esc(C.zoneLabel(key))}</b>`;
+  $$('[data-zone]').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === (key || '')));
+}
+UI.setZone = setZone;
+$('#zoneSel').innerHTML = zoneOptions();
+$('#zoneSel').onchange = e => setZone(e.target.value);
+function renderLegend() {
+  const el = $('#legend'); const m = C.S.mcol;
+  if (m !== 'group') { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = C.MGROUPS.map((g, i) => `<button data-mg="${i}" title="Show only this group"><i style="background:#${g[1].toString(16).padStart(6, '0')}"></i>${esc(g[0])}</button>`).join('') + '<button data-mg="-1"><b>Show all</b></button>';
+  $$('[data-mg]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.mg;
+    if (i < 0) { C.showAll(); setZone(''); return; }
+    C.isolate(C.S.parts.filter(p => p.c === 'bone' || (p.c === 'muscle' && C.groupOf(p) === i)).map(p => p.id));
+    $('#chip').innerHTML = `Showing: <b>${esc(C.MGROUPS[i][0])}</b> muscles`;
+  });
+}
+function setMcol(m) { C.setMuscleColors(m); $('#mcolSel').value = m; try { localStorage.setItem('msk.mcol', m); } catch (e) {} renderLegend(); $$('[data-mc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mc === m)); }
+UI.setMcol = setMcol;
+$('#mcolSel').onchange = e => setMcol(e.target.value);
 $('#bCut').onclick = () => { const on = !C.S.clip.on; C.setClip(on); $('#bCut').setAttribute('aria-pressed', on); renderLayers(); if (on && UI.scn) C.view(C.S.clip.axis === 'x' ? 'left' : C.S.clip.axis === 'z' ? 'front' : 'top'); };
 $('#bFull').onclick = () => {
   const st = $('#stage'); const on = !st.classList.contains('full'); st.classList.toggle('full', on); $('#bFull').textContent = on ? 'Exit full screen' : 'Full screen';
@@ -148,8 +177,13 @@ function renderLayers() {
   const L = C.LAYERS.filter(l => l.id !== 'organ');
   $('#pA').innerHTML = `<div class="sec" style="margin-top:0">Layers</div>` + L.map(l => `<div class="lay"><input type="checkbox" id="ly-${l.id}" ${C.S.layer[l.id].on ? 'checked' : ''}><label for="ly-${l.id}">${esc(l.name)}</label><input type="range" min="0" max="100" value="${Math.round(C.S.layer[l.id].op * 100)}" data-op="${l.id}" aria-label="${esc(l.name)} opacity"></div>`).join('') +
    `<div class="bar2" style="margin-top:6px"><button class="btn" data-pre="muscle">Muscles</button><button class="btn" data-pre="deep">See-through muscles</button><button class="btn" data-pre="bone">Skeleton</button><button class="btn" data-pre="skin">With skin</button><button class="btn" id="showAll">Show hidden parts</button></div>
+   <div class="sec">Skin tone</div><div class="swatches">${C.SKIN_TONES.map(([n, h]) => `<button class="sw" data-skin="${h}" aria-label="${esc(n)} skin" title="${esc(n)}" aria-pressed="${C.S.skin === h}" style="background:#${h.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
    <div class="sec">Cutaway</div><div class="bar2"><button class="btn" data-ax="x" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'x'}">Sagittal</button><button class="btn" data-ax="z" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'z'}">Coronal</button><button class="btn" data-ax="y" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'y'}">Axial</button><button class="btn" data-ax="off">Off</button></div>
    <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Cut position</span><input type="range" id="cutpos" min="-100" max="100" value="${Math.round(C.S.clip.pos * 100)}" aria-label="Cut position"></div>
+   <div class="sec">Show only one body part</div><p class="note" style="margin-top:0">Hides everything else so you can study one part at a time.</p><div class="bar2"><button class="btn" data-zone="" aria-pressed="${!C.S.zone}">Whole body</button></div>
+   ${C.ZONES.map(z => `<div class="zone"><h5>${esc(z.n)}</h5><div class="grid2">${z.subs.length > 1 ? `<button class="btn" data-zone="${z.k}" aria-pressed="${C.S.zone === z.k}">All</button>` : ''}${z.subs.map(s => { const k = z.k + (z.subs.length > 1 ? ':' + s[0] : ''); return `<button class="btn" data-zone="${k}" aria-pressed="${C.S.zone === k}">${esc(s[1])}</button>`; }).join('')}</div></div>`).join('')}
+   <div class="sec">Muscle colours</div><div class="bar2"><button class="btn" data-mc="natural" aria-pressed="${C.S.mcol === 'natural'}">Natural</button><button class="btn" data-mc="distinct" aria-pressed="${C.S.mcol === 'distinct'}">Every muscle different</button><button class="btn" data-mc="group" aria-pressed="${C.S.mcol === 'group'}">By group</button></div>
+   <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Muscle outlines</span><input type="range" id="rimR" min="0" max="100" value="${Math.round(C.RIM.value * 100)}" aria-label="Muscle outline strength"></div>
    <div class="sec">Go to a region</div><div class="grid2">${Object.entries(C.REGIONS).map(([k, r]) => `<button class="btn" data-reg="${k}">${esc(r.n)}</button>`).join('')}</div>
    <div class="sec">Show joint ligaments</div><div class="grid2"><button class="btn" data-lg="knee">Knee</button><button class="btn" data-lg="ankle">Ankle</button><button class="btn" data-lg="shoulder">Shoulder</button><button class="btn" data-lg="elbow">Elbow</button><button class="btn" data-lg="hand">Wrist and thumb</button></div>
    <div class="sec">Find a structure</div><input id="fq" type="search" placeholder="e.g. supraspinatus, talus, L4" style="width:100%;font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px"><ul class="res" id="fres" style="margin-top:8px"></ul>
@@ -160,6 +194,10 @@ function renderLayers() {
   $('#showAll').onclick = () => C.showAll();
   $$('[data-ax]').forEach(b => b.onclick = () => { const ax = b.dataset.ax; if (ax === 'off') C.setClip(false); else { C.setClip(true, ax); C.view(ax === 'x' ? 'left' : ax === 'z' ? 'front' : 'top'); } $('#bCut').setAttribute('aria-pressed', C.S.clip.on); renderLayers(); });
   $('#cutpos').oninput = e => { if (!C.S.clip.on) { C.setClip(true); $('#bCut').setAttribute('aria-pressed', true); } C.setClip(true, undefined, e.target.value / 100); };
+  $$('[data-zone]').forEach(b => b.onclick = () => { setZone(b.dataset.zone); if (window.innerWidth < 960) $('#stage').scrollIntoView({behavior:'smooth', block:'start'}); });
+  $$('[data-skin]').forEach(b => b.onclick = () => { const h = +b.dataset.skin; C.setSkinTone(h); try { localStorage.setItem('msk.skin', h); } catch (e) {} if (!C.S.layer.skin.on) setPreset('skin'); else renderLayers(); });
+  $$('[data-mc]').forEach(b => b.onclick = () => setMcol(b.dataset.mc));
+  $('#rimR').oninput = e => { C.RIM.value = e.target.value / 100; C.redraw(); };
   $$('[data-reg]').forEach(b => b.onclick = () => C.focus(b.dataset.reg, UI.side));
   const LG = {knee:['ACL','PCL','MCL','LCL','PT','QT'], ankle:['ATFL','CFL','PTFL','DELT','SYND','PF'], shoulder:['AC','CC'], elbow:['UCLE','RCL'], hand:['SL','UCLT']};
   $$('[data-lg]').forEach(b => b.onclick = () => { FX.showRegionLigs(LG[b.dataset.lg], UI.side); C.S.layer.lig.on = true; C.focus(b.dataset.lg === 'hand' ? 'wrist' : b.dataset.lg, UI.side); setPreset('deep'); });
@@ -177,8 +215,9 @@ function renderLayers() {
 // ---------- boot ----------
 (async () => {
   try {
-    await C.load(f => { $('#loadBar').style.width = (f * 100).toFixed(0) + '%'; });
-    C.build($('#cv'));
+    await Promise.all([C.load(f => { $('#loadBar').style.width = (f * 100).toFixed(0) + '%'; }), C.loadZones()]);
+    try { C.S.mcol = localStorage.getItem('msk.mcol') || 'natural'; } catch (e) {}
+    C.build($('#cv')); try { const sk = +localStorage.getItem('msk.skin'); if (sk) C.setSkinTone(sk); } catch (e) {} $('#mcolSel').value = C.S.mcol; renderLegend();
     $('#load').style.display = 'none';
     renderLayers(); runSearch(); initBuilder(openScenario);
     let t0 = 'pS'; try { t0 = localStorage.getItem('msk.tab') || 'pS'; } catch (e) {}

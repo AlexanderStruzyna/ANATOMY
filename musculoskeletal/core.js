@@ -36,6 +36,7 @@ function boneMat() {
   m.customProgramCacheKey = () => 'bone';
   return m;
 }
+export const RIM = {value:0.55};
 function muscleMat(axis, hue) {
   const c = new THREE.Color(COL.muscle); c.offsetHSL(hue, 0, hue * 0.6);
   const m = new THREE.MeshStandardMaterial({color:c, roughness:0.48, metalness:0, side:THREE.DoubleSide});
@@ -50,7 +51,12 @@ function muscleMat(axis, hue) {
        float a1 = dot(vOP,uU)*9.0, a2 = dot(vOP,uV)*9.0;
        float st = 0.5+0.5*sin(a1+1.7*sin(a2*0.37))*sin(a2*1.13+0.8*sin(a1*0.41));
        diffuseColor.rgb *= 0.86 + 0.2*st;
-       if(!gl_FrontFacing) diffuseColor.rgb *= 0.55;`);
+       if(!gl_FrontFacing) diffuseColor.rgb *= 0.55;`).replace('#include <normal_fragment_maps>',
+      `#include <normal_fragment_maps>
+       float rimK = 1.0 - abs(dot(normal, normalize(vViewPosition)));
+       diffuseColor.rgb *= 1.0 - uRim * smoothstep(0.55, 0.98, rimK);`);
+    sh.fragmentShader = 'uniform float uRim;\n' + sh.fragmentShader;
+    sh.uniforms.uRim = RIM;
   };
   m.customProgramCacheKey = () => 'muscle';
   return m;
@@ -161,6 +167,7 @@ export function build(canvas) {
     if (p.c === 'skin') m.renderOrder = 10;
     scene.add(m); S.meshes.push(m);
   }
+  setMuscleColors(S.mcol);
   applyLayers();
   resize();
   new ResizeObserver(resize).observe(canvas.parentElement);
@@ -346,4 +353,100 @@ export function pick(obj) {
 }
 export function hidePart(id) { S.hidden.add(id); if (S.picked && S.picked.userData.part?.id === id) pick(null); applyLayers(); }
 export function isolate(ids) { S.iso = ids ? new Set(ids) : null; applyLayers(); }
-export function showAll() { S.hidden.clear(); S.iso = null; applyLayers(); }
+export function showAll() { S.hidden.clear(); S.iso = null; S.zone = null; applyLayers(); }
+
+// ---------- muscle colour modes ----------
+export const MGROUPS = [
+  ['Face and jaw', 0xe7a33e, /(frontalis|occipitalis|temporoparietalis|orbicularis|nasalis|procerus|zygomaticus|levator labii|levator anguli|depressor|risorius|mentalis|buccinator|corrugator|masseter|temporalis|pterygoid)/],
+  ['Neck', 0x5fb3a1, /(platysma|sternocleidomastoid|scalen|hyoid|digastric|sternothyroid|longus colli|longus capitis|rectus capitis|obliquus capitis|splenius|semispinalis c|longissimus c|iliocostalis cervicis|spinalis cervicis|cervical rotator|levator scapulae)/],
+  ['Hand', 0xd979c4, /(of hand|(flexor|abductor) pollicis brevis|opponens pollicis|adductor pollicis|palmar interosse|dorsal interosse.*hand|lumbrical.*hand|palmaris brevis)/],
+  ['Foot', 0x9b7be0, /(of foot|hallucis brevis|abductor hallucis|adductor hallucis|digitorum brevis|flexor accessorius|quadratus plantae)/],
+  ['Shoulder and rotator cuff', 0xe0603a, /(deltoid|supraspinatus|infraspinatus|teres|subscapularis|coracobrachialis)/],
+  ['Chest', 0xc23b5a, /(pectoralis|subclavius|serratus anterior|intercostal|transversus thoracis|levator costarum)/],
+  ['Upper back', 0x3f8fd8, /(trapezius|latissimus|rhomboid|serratus posterior)/],
+  ['Spine (deep back)', 0x2f5fb0, /(iliocostalis|longissimus|spinalis|multifidus|rotator|semispinalis|interspinal|intertransvers)/],
+  ['Abdomen and core', 0xe3c44a, /(rectus abdominis|oblique|transversus abdominis|pyramidalis|quadratus lumborum|diaphragm|cremaster)/],
+  ['Pelvic floor', 0x8c6d5a, /(coccygeus|iliococcygeus|pubococcygeus|puborectalis|sphincter|levator ani|perine)/],
+  ['Arm flexors (biceps)', 0xf08a5d, /(biceps brachii|brachialis)/],
+  ['Arm extensors (triceps)', 0x4fb0e0, /(triceps|anconeus)/],
+  ['Forearm flexors', 0xd65b78, /(flexor carpi|flexor digitorum superficialis|flexor digitorum profundus|flexor pollicis longus|palmaris longus|pronator)/],
+  ['Forearm extensors', 0x47c08a, /(extensor carpi|extensor digitorum$|extensor digiti minimi|extensor indicis|extensor pollicis|abductor pollicis longus|brachioradialis|supinator)/],
+  ['Hip and gluteal', 0xb0559e, /(gluteus|piriformis|gemellus|obturator|quadratus femoris|tensor fasciae latae|iliacus|psoas)/],
+  ['Quadriceps', 0xe85c40, /(rectus femoris|vastus|articularis genus|sartorius)/],
+  ['Adductors', 0x6c9ee8, /(adductor (longus|brevis|magnus|minimus)|gracilis|pectineus)/],
+  ['Hamstrings', 0x3fb6b0, /(biceps femoris|semitendinosus|semimembranosus)/],
+  ['Calf', 0xd18a3c, /(gastrocnemius|soleus|plantaris|popliteus|tibialis posterior|flexor digitorum longus|flexor hallucis longus)/],
+  ['Front of shin', 0x7fbf4a, /(tibialis anterior|extensor digitorum longus|extensor hallucis longus|fibularis tertius)/],
+  ['Outer leg (fibularis)', 0xc9a227, /(fibularis (longus|brevis))/],
+];
+export function groupOf(p) { for (let i = 0; i < MGROUPS.length; i++) if (MGROUPS[i][2].test(p.base)) return i; return -1; }
+const mbase = p => p.base.replace(/^(.* (part|head|belly) of) /, '');
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
+S.mcol = 'natural';
+export function setMuscleColors(mode) {
+  S.mcol = mode;
+  const names = [...new Set(S.parts.filter(p => p.c === 'muscle').map(mbase))].sort();
+  const idx = new Map(names.map((n, i) => [n, i]));
+  for (const p of S.parts) {
+    if (p.c !== 'muscle') continue;
+    const c = new THREE.Color(), h = hash(p.base), j = idx.get(mbase(p));
+    if (mode === 'distinct') {
+      c.setHSL((j * 0.618034) % 1, 0.5 + ((h >>> 4) % 5) * 0.06, 0.44 + ((h >>> 9) % 5) * 0.035);
+      if (mbase(p) !== p.base) c.offsetHSL(0, 0, ((h >>> 13) % 3 - 1) * 0.06);   // heads/parts of one muscle: same hue, different shade
+    } else if (mode === 'group') {
+      const g = groupOf(p);
+      if (g < 0) c.setHex(0x9a8f88); else c.setHex(MGROUPS[g][1]);
+      c.offsetHSL(0, 0, ((h % 7) - 3) * 0.018);
+    } else {
+      c.setHex(COL.muscle); c.offsetHSL(((h % 21) - 10) / 380, ((h >>> 5) % 9 - 4) * 0.025, ((h >>> 10) % 11 - 5) * 0.016);
+    }
+    p.mat.userData.base = c;
+    if (!p.hl) p.mat.color.copy(c);
+  }
+  redraw();
+}
+
+// ---------- body-part zones ----------
+export const ZONES = [
+  {k:'head', n:'Head and face', subs:[['skull', 'Skull'], ['face', 'Face and jaw']]},
+  {k:'neck', n:'Neck', subs:[['neck', 'Neck']]},
+  {k:'trunk', n:'Trunk', subs:[['chest', 'Chest'], ['abdomen', 'Abdomen'], ['back', 'Back'], ['pelvis', 'Pelvis']]},
+  {k:'armR', n:'Right upper limb', side:'R', subs:[['shoulder', 'Shoulder'], ['arm', 'Upper arm'], ['forearm', 'Forearm'], ['hand', 'Hand']]},
+  {k:'armL', n:'Left upper limb', side:'L', subs:[['shoulder', 'Shoulder'], ['arm', 'Upper arm'], ['forearm', 'Forearm'], ['hand', 'Hand']]},
+  {k:'legR', n:'Right lower limb', side:'R', subs:[['hip', 'Hip and buttock'], ['thigh', 'Thigh'], ['leg', 'Lower leg'], ['foot', 'Foot']]},
+  {k:'legL', n:'Left lower limb', side:'L', subs:[['hip', 'Hip and buttock'], ['thigh', 'Thigh'], ['leg', 'Lower leg'], ['foot', 'Foot']]},
+];
+// keys: 'head' (whole zone) or 'armR:hand' (one sub-part) -> list of zone tags like 'hand.R'
+export function zoneTags(key) {
+  const [zk, sk] = key.split(':'); const z = ZONES.find(x => x.k === zk); if (!z) return [];
+  return z.subs.filter(s => !sk || s[0] === sk).map(s => s[0] + (z.side ? '.' + z.side : ''));
+}
+export function zoneLabel(key) {
+  const [zk, sk] = key.split(':'); const z = ZONES.find(x => x.k === zk); if (!z) return '';
+  const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
+}
+S.zoneMap = null; S.zone = null;
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json')).json(); } catch (e) { S.zoneMap = {}; } }
+export function showZone(key, dir) {
+  S.zone = key || null;
+  if (!key) { S.iso = null; applyLayers(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }
+  const tags = new Set(zoneTags(key)); const ids = [];
+  for (const p of S.parts) { const zs = S.zoneMap?.[p.id]; if (zs && zs.some(t => tags.has(t))) ids.push(p.id); }
+  S.iso = new Set(ids); applyLayers();
+  const box = new THREE.Box3(); for (const id of ids) box.union(S.byId[id].box);
+  if (!box.isEmpty()) {
+    const c = box.getCenter(new THREE.Vector3()), r = box.getBoundingSphere(new THREE.Sphere()).radius;
+    const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.0;
+    curRegion = {t:() => c.clone(), d};
+    const zk = key.split(':')[0];
+    view(dir || (zk === 'armR' || zk === 'legR' ? 'front' : 'front'));
+  }
+  emit('zone', key);
+}
+
+// ---------- skin tone ----------
+export const SKIN_TONES = [['Very light', 0xf1d3bf], ['Light', 0xe0b393], ['Medium', 0xc68e6b], ['Tan', 0xa26a48], ['Brown', 0x7a4a31], ['Deep brown', 0x4f3022]];
+export function setSkinTone(hex) {
+  const p = S.parts.find(q => q.c === 'skin'); if (!p) return;
+  p.mat.color.setHex(hex); p.mat.userData.base = p.mat.color.clone(); S.skin = hex; redraw();
+}
