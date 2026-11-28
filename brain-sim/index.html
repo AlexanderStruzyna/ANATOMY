@@ -2754,5 +2754,91 @@ const MYPROC=new Set(['surg','rev','bp','txa','aed','abx','psh','rtp','dex','res
   x:()=>{const e=S.events.filter(x=>x.type===k).pop();const last=[...S.log].reverse().find(l=>Math.abs(l[0]-(e?e.t:S.t))<1e-6);return(last?last[1]+' ':'')+(e&&e.noEff?'':'Now '+fmtT(S.t)+': '+trMetrics()+'. '+(tlook(k)||'')+' Tap Before / after to compare with no treatment at the same moment.')}}];
  st.forEach(s=>{s.pk=k;s.acts=()=>[{label:'⇄ Before / after',fn:trCompare},{label:'↺ Undo, try another',fn:trUndo},{label:'☰ All treatments',fn:()=>{const mi=TOUR.steps.findIndex(x=>x.menu);trEndCompare();setTimeout(()=>tourGo(mi),20);return''}}]});return st}}
 </script>
+<script>/* ===== fix.js: clean midline views, ICU options everywhere, visible treatment effects, global search ===== */
+/* ---------- 1. medial views: a true midline cut with solid cut faces, no vessel clutter ---------- */
+function midCut(S){viewReset();setOpacity(1);cortVessels(false);for(const k of['art','vein','flow','land','labels','dev','hern','dura','men','skull'])if(G[k])setLayer(k,false);setLayer('deep',true);setLayer('vent',true);
+ setCut('sag',0);if(S==='L')clipPlane.set(V(1,0,0),0.04);else clipPlane.set(V(-1,0,0),0.04);for(const f of FILLS)f.visible=true;
+ fly(S==='L'?-Math.PI/2:Math.PI/2,1.5,30,V(0,-1.6,-0.6));
+ return(S==='L'?'Left':'Right')+' hemisphere cut exactly in the midline, seen from the '+(S==='L'?'right':'left')+'. Front of the head is to the '+(S==='L'?'right':'left')+'. Look for the corpus callosum (the white arch), the cingulate gyrus above it, the fornix below, the thalamus and third ventricle, the midbrain, pons and medulla, and the cerebellum with its tree-like white matter. Tap any part to name it.'}
+XV.med=()=>midCut('L');XV.medR=()=>midCut('R');
+/* ---------- 2. ICU options always available in trauma and tumor scenarios ---------- */
+KIND.tumor.iv.push(['hob','HOB 30°, head midline'],['hts','23.4% saline'],['icp','ICP monitor (bolt)'],['dhc','Decompressive craniectomy'],['ld','Lumbar drain']);
+const ICU=['hob','osm','hts','hv','icp','evd','surg','dhc','cplasty','ld'];
+for(const g of['tra','onc'])for(const p of PRE[g]){const o=p[2];if(!o.ivk)continue;const K=KIND[o.kind];for(const k of ICU)if(!o.ivk.includes(k)&&K.iv.some(x=>x[0]===k)&&!(k==='surg'&&o.kind==='tumor'))o.ivk.push(k)}
+/* ---------- 3. every treatment shows its effect: jump to when it works, then show with vs without ---------- */
+let AUTOJ=true;
+iv=function(k,label,after,res){return act(label,()=>{AUTOJ=false;try{intervene(k)}finally{AUTOJ=true}if(after)setT(SC.t+after);return res?res():''})};
+(()=>{const d=document.createElement('div');d.id='fxBan';d.style.cssText='display:none;position:absolute;left:50%;top:auto;bottom:150px;transform:translateX(-50%);z-index:8;max-width:min(560px,92%);background:#0f1a14f2;border:1px solid #6fe0a0;color:#eafff2;border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 20px #000a';$('.stage').appendChild(d)})();
+let FXT=null;function fxShow(h){const d=$('#fxBan');d.innerHTML=h+'<div style="text-align:right;margin-top:4px"><button class="vb sm" id="fxX">OK</button></div>';d.style.display='block';$('#fxX').onclick=()=>{d.style.display='none'};clearTimeout(FXT);FXT=setTimeout(()=>{d.style.display='none'},14000)}
+function fxPairs(a,b){const A=a.split(', '),B=b.split(', ');const out=[];for(let i=0;i<Math.max(A.length,B.length);i++){if(A[i]!==B[i]&&A[i]&&B[i]){const la=A[i].match(/^[^0-9]*/)[0].trim();out.push(`<b>${esc(la||'')}</b> ${esc(A[i].slice(la.length).trim())} → ${esc(B[i].slice(la.length).trim())}`)}}return out}
+function effT(k){const S=SC;return(S.type==='bsf'&&k==='ld'?38*60:S.type==='bsf'&&k==='surg'?14*60:(TEFF[k]||30))/S.unitMin}
+{const _iv=intervene;intervene=function(k){const S=SC;if(!S)return _iv(k);const auto=AUTOJ;const ne=S.events.length+(S.dev?Object.keys(S.dev).length:0);const t0=S.t;_iv(k);if(!SC)return;
+ const ne2=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);if(ne2===ne||!auto||!TREAT.pre)return;
+ const t1=Math.min(S.tmax,t0+effT(k));const post=trSnap(),pre=TREAT.pre,LOG=S.log.slice();
+ S.t=t1;trLoad(pre);paint();applyMass(true);const m0=trMetrics();trLoad(post);S.log=LOG;setT(t1);const m1=trMetrics();
+ const ch=fxPairs(m0,m1);const name=TRN[k]||k;const lk=tlook(k)||'';
+ fxShow(`<div style="font-weight:700;margin-bottom:3px">${esc(name)}: ${fmtT(t0)===fmtT(t1)?'effect shown a few minutes later':'jumped '+esc(fmtT(t0))+' → '+esc(fmtT(t1))+' so the effect shows'}</div>${ch.length?'<div>Without → with treatment: '+ch.join(' · ')+'</div>':'<div>The numbers barely change.</div>'}<div style="color:#b9e8cf;margin-top:3px">${esc(lk)}</div>`);
+ trBadge('after');setTimeout(()=>{if(!TREAT.cmp)trBadge(null)},3500);CLDIRTY=DIRTY=true}}
+/* ---------- 4. global search ---------- */
+(()=>{const w=document.createElement('div');w.id='gs';w.innerHTML='<input id="gsq" type="search" placeholder="Search scenarios, structures, views, treatments…" autocomplete="off"><div id="gsr"></div>';const box=$('#sugbox');box.parentNode.insertBefore(w,box);
+ const st=document.createElement('style');st.textContent=`#gs{position:relative;margin:0 0 10px}#gsq{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:inherit;font:inherit;font-size:16px}
+#gsr{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:52vh;overflow:auto;background:var(--bg,light-dark(#fff,#111820));border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0006}
+#gsr button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;padding:9px 12px;cursor:pointer;min-height:40px}#gsr button:hover,#gsr button:focus{background:var(--chip)}#gsr small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}`;document.head.appendChild(st)})();
+const XVN={whole:'Whole brain',med:'Medial surface, midline cut (left)',medR:'Medial surface, midline cut (right)',base:'Base of the brain and cranial nerves',deep:'Deep structures',bscb:'Brainstem and cerebellum',vess:'Vessels and sinuses',hern:'Herniation view'};
+const GRPN={isch:'Ischemic stroke',hem:'Hemorrhage',hsy:'Herniation',oth:'Other',tra:'Trauma',onc:'Tumor',deg:'Degenerative'};
+function gsIndex(){const it=[];for(const g in PRE)for(const p of PRE[g])it.push({c:'Scenario · '+(GRPN[g]||g),n:p[1],go:()=>{$$('.chip[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p[0]));start(Object.assign({title:p[1]},JSON.parse(JSON.stringify(p[2]))))}});
+ for(const k in XVN)if(XV[k])it.push({c:'View',n:XVN[k],go:()=>{const n=XV[k]();const x=$('#xvnote');if(x)x.textContent=n;sugShowStage()}});
+ if(SC){TOUR.steps.forEach((s,i)=>it.push({c:'Suggested view (this scenario)',n:s.t.replace(/^Suggested view: /,''),go:()=>sugOpen(i)}));$$('#ivs .iv').forEach(b=>it.push({c:'Treatment (this scenario)',n:b.textContent,x:b.dataset.i+' '+(TRN[b.dataset.i]||''),go:()=>{intervene(b.dataset.i);sugShowStage()}}))}
+ XE.forEach((e,i)=>it.push({c:'Structure · '+e.cat,n:e.name.charAt(0).toUpperCase()+e.name.slice(1),x:e.info||'',go:()=>{const pane=$('#xq').closest('.pane');if(pane)showTab(pane.id.replace(/^p-/,''));selectX(i);sugShowStage()}}));
+ if(typeof CNDEF!=='undefined'&&window.cnView)it.push({c:'View',n:'Cranial nerves and eyes',go:()=>{cnView(true);sugShowStage()}});return it}
+function gsRun(){const q=$('#gsq').value.toLowerCase().trim();const r=$('#gsr');if(!q){r.style.display='none';return}const w=q.split(/\s+/);const it=gsIndex();
+ const sc=e=>{const n=e.n.toLowerCase(),c=e.c.toLowerCase(),x=(e.x||'').toLowerCase();if(!w.every(v=>n.includes(v)||c.includes(v)||x.includes(v)))return-1;let s=0;if(n.startsWith(q))s+=5;if(w.every(v=>n.includes(v)))s+=3;if(/^scenario/.test(c))s+=1;return s};
+ const hits=it.map(e=>[e,sc(e)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).slice(0,40);
+ r.innerHTML=hits.length?hits.map(([e],i)=>`<button data-g="${i}"><small>${esc(e.c)}</small>${esc(e.n)}</button>`).join(''):'<div style="padding:10px 12px" class="note">Nothing found.</div>';r.style.display='block';
+ r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=hits[+b.dataset.g][0];r.style.display='none';$('#gsq').blur();try{e.go()}catch(er){console.error(er)}})}
+$('#gsq').oninput=gsRun;$('#gsq').onfocus=gsRun;document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gs'))$('#gsr').style.display='none'});
+$('#gsq').onkeydown=e=>{if(e.key==='Enter'){const b=$('#gsr button');if(b)b.click()}if(e.key==='Escape'){$('#gsr').style.display='none'}};
+{const s=document.createElement('style');s.textContent='@media(max-width:960px){#fxBan{bottom:8px!important;font-size:12.5px!important;padding:7px 10px!important}}';document.head.appendChild(s)}
+/* ---------- 5. cleaner cut views (coronal, sagittal, axial): solid sections, no vessel clutter ---------- */
+const CUTC={on:false,fc:null,vc:null,vis:null,sides:new Map(),vm:[],fm:[]};const GMFILL=new THREE.MeshBasicMaterial({side:THREE.BackSide,color:0xb8918f});const WMC=new THREE.Color(0xf0e2d0);
+const SLAB=new THREE.Plane(V(0,0,1),100),SLABC=[clipPlane,SLAB];GMFILL.clippingPlanes=CLIPS;(function sl(){if(CUTC.on){SLAB.normal.copy(clipPlane.normal).negate();SLAB.constant=-clipPlane.constant+(CAPS.on?0.35:0.5)}requestAnimationFrame(sl)})();
+function cutClean(on){if(on===CUTC.on)return;CUTC.on=on;
+ if(on){CUTC.fc=FILLMAT.color.clone();CUTC.vc=FILLMAT.vertexColors;FILLMAT.vertexColors=false;FILLMAT.color.copy(WMC);FILLMAT.needsUpdate=true;
+  CUTC.vis=['art','vein','flow','labels'].map(k=>[k,G[k].visible]);CUTC.cv=E.filter(e=>e.vor||e.deco||/bv\d|TRO|LAB|SMCV/.test(e.id)).map(e=>[e,e.mesh.visible]);for(const k of['art','vein','flow','labels'])G[k].visible=false;
+  for(const k of['deep','vent','path','land'])G[k].traverse(o=>{if(o.isMesh&&o.material&&o.material!==FILLMAT&&!CUTC.sides.has(o.material)){const m=o.material;CUTC.sides.set(m,[m.side,m.clippingPlanes]);m.side=THREE.DoubleSide;m.clippingPlanes=SLABC;if(k==='vent'&&m.color){CUTC.vm.push([m,m.transparent,m.opacity,m.color.getHex(),m.emissive?m.emissive.getHex():null]);m.transparent=false;m.opacity=1;m.color.setHex(0x3a86c0);if(m.emissive)m.emissive.setHex(0x1d4f78)}m.needsUpdate=true}})
+  for(const f of FILLS){let p=f.parent,d=false;while(p){if(p===G.deep){d=true;break}p=p.parent}if(d){CUTC.fm.push(f);f.material=GMFILL}}}
+ else{FILLMAT.vertexColors=CUTC.vc;FILLMAT.color.copy(CUTC.fc);FILLMAT.needsUpdate=true;for(const[k,v]of CUTC.vis||[])G[k].visible=v;for(const[e,v]of CUTC.cv||[])e.mesh.visible=v;for(const[m,t,o,c,e]of CUTC.vm){m.transparent=t;m.opacity=o;m.color.setHex(c);if(e!=null)m.emissive.setHex(e)}CUTC.vm=[];for(const f of CUTC.fm)f.material=FILLMAT;CUTC.fm=[];for(const[m,s]of CUTC.sides){m.side=s[0];m.clippingPlanes=s[1];m.needsUpdate=true}CUTC.sides.clear()}}
+{const _ac=applyCut;applyCut=function(){_ac();cutClean(CUT==='cor'||CUT==='sag'||CUT==='ax')}}
+{const _vr=viewReset;viewReset=function(){cutClean(false);_vr()}}
+
+/* ---------- 6. solid section faces for coronal and axial cuts: white matter, gray nuclei, CSF, no see-through holes ---------- */
+const CAPMAT=new THREE.MeshBasicMaterial({color:0xf0e2d0,side:THREE.DoubleSide}),CAPGM=new THREE.MeshBasicMaterial({color:0xa98682,side:THREE.DoubleSide}),CAPCSF=new THREE.MeshBasicMaterial({color:0x2f78b0,side:THREE.DoubleSide});
+const CAP=new THREE.Group();scene.add(CAP);CAP.visible=false;const CAPS={on:false,mats:[],hid:[],key:''};
+function capPts(meshes,n,d0,u,w,lo,hi){const pts=[],v=new THREE.Vector3();for(const m of meshes){const a=m.geometry.attributes.position;m.updateMatrixWorld();const mw=m.matrixWorld;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(mw);const dd=v.dot(n)-d0;if(dd>lo&&dd<hi)pts.push(v.dot(u),v.dot(w))}}return pts}
+function capClusters(pts,h){const N=pts.length/2,cell=new Map(),key=(i,j)=>i*100003+j;for(let k=0;k<N;k++){const kk=key(Math.floor(pts[2*k]/h),Math.floor(pts[2*k+1]/h));let c=cell.get(kk);if(!c)cell.set(kk,c=[]);c.push(k)}
+ const seen=new Set(),out=[];for(const[kk,c0]of cell){if(seen.has(kk))continue;seen.add(kk);const q=[kk],cl=[];while(q.length){const c=q.pop();for(const k of cell.get(c))cl.push(pts[2*k],pts[2*k+1]);const i=Math.round(c/100003),j=c-i*100003;for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const nk=key(i+di,j+dj);if(cell.has(nk)&&!seen.has(nk)){seen.add(nk);q.push(nk)}}}out.push(cl)}return out}
+function capStar(pts,n,d0,u,w,off,mat){const N=pts.length/2;if(N<8)return null;let cx=0,cy=0;for(let i=0;i<N;i++){cx+=pts[2*i];cy+=pts[2*i+1]}cx/=N;cy/=N;const B=Math.max(32,Math.min(144,Math.round(N/3))),R=new Float32Array(B);
+ for(let i=0;i<N;i++){const x=pts[2*i]-cx,y=pts[2*i+1]-cy,r=Math.hypot(x,y);const b=Math.floor((Math.atan2(y,x)+Math.PI)/(2*Math.PI)*B)%B;if(r>R[b])R[b]=r}
+ let empty=0;for(let b=0;b<B;b++)if(!R[b])empty++;if(empty>B*0.7)return null;
+ for(let b=0;b<B;b++)if(!R[b]){let l=1,r=1;while(!R[(b-l+B)%B])l++;while(!R[(b+r)%B])r++;const a=R[(b-l+B)%B],c=R[(b+r)%B];R[b]=a+(c-a)*l/(l+r)}
+ const S=new Float32Array(B);for(let b=0;b<B;b++)S[b]=Math.min(R[b],(R[(b+B-1)%B]+R[b]*2+R[(b+1)%B])/4+0.05);
+ const ring=[];for(let b=0;b<B;b++){const t=(b+0.5)/B*2*Math.PI-Math.PI,r=Math.max(0.08,S[b]*0.985);ring.push(new THREE.Vector2(cx+Math.cos(t)*r,cy+Math.sin(t)*r))}
+ const o=n.clone().multiplyScalar(d0+off);const tri=THREE.ShapeUtils.triangulateShape(ring,[]);const pos=new Float32Array(B*3);for(let b=0;b<B;b++){const p=o.clone().addScaledVector(u,ring[b].x).addScaledVector(w,ring[b].y);pos[3*b]=p.x;pos[3*b+1]=p.y;pos[3*b+2]=p.z}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(tri.flat());return new THREE.Mesh(g,mat)}
+function capIsland(meshes,n,d0,u,w,off,mat,lo,hi,h,min){const out=[];for(const cl of capClusters(capPts(meshes,n,d0,u,w,lo,hi),h)){if(cl.length/2<min)continue;const m=capStar(cl,n,d0,u,w,off,mat);if(m)out.push(m)}return out}
+function capBuild(){while(CAP.children.length){const c=CAP.children.pop();c.geometry.dispose()}
+ const n=clipPlane.normal.clone().normalize(),d0=-clipPlane.constant,u=Math.abs(n.x)<0.9?V(1,0,0):V(0,0,1);u.addScaledVector(n,-n.dot(u)).normalize();const w=new THREE.Vector3().crossVectors(n,u);
+ const add=a=>{for(const m of a)CAP.add(m)};
+ for(const ms of[[SIM[0].mesh],[SIM[1].mesh],[SIM[2].mesh,SIM[3].mesh]]){if(ms.some(m=>!m.visible))continue;add(capIsland(ms,n,d0,u,w,0.33,CAPMAT,-0.05,0.4,0.6,40))}
+ if(G.deep.visible)for(const s of SIM.slice(4)){if(/capsule|callosum/i.test(s.n)||!s.mesh.visible)continue;add(capIsland([s.mesh],n,d0,u,w,0.2,CAPGM,-0.03,0.25,0.45,8))}
+ if(G.vent.visible)for(const m of VENT){if(/septum/i.test(m.name)||!m.visible)continue;add(capIsland([m],n,d0,u,w,0.16,CAPCSF,-0.03,0.25,0.45,8))}}
+function capMode(on){if(on===CAPS.on)return;CAPS.on=on;CAP.visible=on;
+ if(on){for(const s of SIM.slice(0,4)){const m=s.mesh.material;CAPS.mats.push([m,m.clippingPlanes,m.side]);m.clippingPlanes=SLABC;m.side=THREE.DoubleSide;m.needsUpdate=true}
+  const hide=new Set([GMFILL]);for(const k of['deep','vent','land'])G[k].traverse(o=>{if(o.isMesh&&o.material&&o.material!==FILLMAT)hide.add(o.material)});for(const m of hide){CAPS.hid.push([m,m.visible]);m.visible=false}CAPS.key=''}
+ else{for(const[m,c,sd]of CAPS.mats){m.clippingPlanes=c;m.side=sd;m.needsUpdate=true}CAPS.mats=[];for(const[m,v]of CAPS.hid)m.visible=v;CAPS.hid=[];while(CAP.children.length){const c=CAP.children.pop();c.geometry.dispose()}}}
+setInterval(()=>{if(!CAPS.on)return;const k=[clipPlane.normal.toArray().map(x=>x.toFixed(3)),clipPlane.constant.toFixed(3),G.deep.visible,G.vent.visible,typeof SC!=='undefined'&&SC?[SC.t,SC.log&&SC.log.length]:0].join('|');if(k!==CAPS.key){CAPS.key=k;try{capBuild();if(typeof renderNow==='function')renderNow()}catch(e){console.warn(e)}}},300);
+{const _ac=applyCut;applyCut=function(){_ac();capMode(CUT==='cor'||CUT==='ax');CAPS.key=''}}
+{const _vr=viewReset;viewReset=function(){capMode(false);_vr()}}
+</script>
 
 </body></html>
