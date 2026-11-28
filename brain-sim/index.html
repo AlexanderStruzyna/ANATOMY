@@ -1702,7 +1702,7 @@ const DSABG=new THREE.Color(0xd9d9d2);
  const vb=document.createElement('button');vb.className='vb';vb.id='angBtn';vb.textContent='Angiogram';vb.onclick=()=>setAngio(!ANG.on);$('#views').insertBefore(vb,$('#spin'))})();
 function angUI(){$$('#angbox [data-av]').forEach(x=>x.classList.toggle('on',x.dataset.av===ANG.view));$$('#angbox [data-ap]').forEach(x=>x.classList.toggle('on',x.dataset.ap===ANG.ph))}
 function setAngio(on,view,ph,inj){ANG.on=on;if(on&&view){ANG.inj=inj||'all';$('#anginj').value=ANG.inj}if(view)ANG.view=view;if(ph){ANG.ph=ph;ANG.t0=performance.now()}$('#angbox').style.display=on?'block':'none';$('#angBtn').classList.toggle('on',on);angUI()}
-function renderAngio(){if(!ANG.on)return;const st=$('.stage'),W=st.clientWidth,H=st.clientHeight;const left=SLICE==='off'&&!ANG.big;const vh=vbH()+22;const s=ANG.big?Math.round(Math.min(W-24,H-56)):Math.round(Math.min(W*0.34,left?H*0.42-30:(H-vh-60)*0.62,300));
+function renderAngio(){if(!ANG.on)return;const st=$('.stage'),W=st.clientWidth,H=st.clientHeight;const left=SLICE==='off'&&!ANG.big&&!(TOUR.on&&!$('#tour').classList.contains('tm'));const vh=vbH()+22;const s=ANG.big?Math.round(Math.min(W-24,H-56)):Math.round(Math.min(W*0.34,left?H*0.42-30:(H-vh-60)*0.62,300));
  let ph=ANG.ph;if(ph==='run'){const c=((performance.now()-ANG.t0)/1000)%7.5;ph=c<2.8?'art':c<4.1?'cap':'ven'}ANG.cur=ph;
  const kids=ROOT.children.map(c=>c.visible);ROOT.children.forEach(c=>c.visible=false);const sk=scene.children.map(c=>c.visible);scene.children.forEach(c=>{if(c!==ROOT&&!c.isLight)c.visible=false});ROOT.visible=true;
  const sv=E.map(e=>[e.mesh.visible,e.mesh.material]);const xs=[];for(const g of [G.art,G.vein])g.traverse(o=>{if(o.isMesh&&!(o.userData&&o.userData.edge)){xs.push([o,o.visible,o.material]);o.material=DSAM.a;if(ph==='art'&&g===G.vein||ph==='ven'&&g===G.art)o.visible=false}});
@@ -1996,11 +1996,11 @@ for(const m of[...G.land.children,...CN.path.children]){if(!m.isMesh)continue;co
 /* view, list and isolation */
 function cnShowOnly(code){CN.sel=code;for(const[d,m]of CNM)m.visible=!code||d[0]===code;for(const s of CN.lab.children)s.visible=!code||s.userData.cn===code;
  $$('#cnlist .cni').forEach(b=>b.classList.toggle('on',b.dataset.cn===code));
- const box=new THREE.Box3();for(const[d,m]of CNM)if(m.visible){m.geometry.computeBoundingBox();box.union(m.geometry.boundingBox)}
+ const box=new THREE.Box3();for(const[d,m]of CNM)if(m.visible&&!m.userData.nobox)box.union(new THREE.Box3().setFromObject(m))
  if(code&&innerWidth<=600)window.scrollTo({top:0,behavior:'smooth'});if(code){const d=CNDEF.find(x=>x[0]===code);$('#cninfo').innerHTML=`<b style="color:${d[3]}">CN ${d[0]}, ${d[1]}</b><br>${d[4]}<br><span class="note">${d[5]}</span><br><b>Bedside:</b> ${d[6]}`;
   const c=box.getCenter(V(0,0,0)),r=clamp(box.getSize(V(0,0,0)).length()*1.2+7,10,20);
   if(code==='II'){setLayer('cortex',true);setOpacity(0.12);fly(0.9,Math.PI-0.55,22,V(0,-2.4,-1.5))}else{setLayer('cortex',false);fly(code==='XI'?0.9:0.6,code==='IV'?1.45:1.9,r,c)}}
- else{$('#cninfo').innerHTML='Tap a nerve to isolate it. Colours match the labels on the model.';setLayer('cortex',false);fly(0.45,1.95,21,V(0,-4.9,0.9))}}
+ else{$('#cninfo').innerHTML='Tap a nerve to isolate it. Colours match the labels on the model.';setLayer('cortex',false);fly(0.5,1.9,27,V(0,-4.6,2.6))}}
 function cnBS(on){CN.bst=on;applyOpacity()}
 {const _ao=applyOpacity;applyOpacity=function(){_ao();if(CN.bst){const m=BS.mesh.material;m.transparent=true;m.opacity=Math.min(m.opacity,0.45);m.depthWrite=false;m.needsUpdate=true}}}
 function cnView(on){if(!on){cnBS(false);CN.on=false;CN.lab.visible=false;$('#cnwrap').style.display='none';for(const[,m]of CNM)m.visible=true;for(const s of CN.lab.children)s.visible=true;CN.sel=null;return}
@@ -2026,6 +2026,119 @@ function cnView(on){if(!on){cnBS(false);CN.on=false;CN.lab.visible=false;$('#cnw
 /* picking a nerve on the model while in the view isolates it */
 {const _st=selTarget;selTarget=function(T){_st(T);if(CN.on&&T&&T.objs){const m=T.objs[0];const e=CNM.find(x=>x[1]===m);if(e)cnShowOnly(e[0][0])}}}
 $('#op').oninput=()=>applyOpacity();
+
+/* ---------- eyes, extraocular muscles and the orbital course of II, III, IV, V and VI ---------- */
+CN.eye=new THREE.Group();G.land.add(CN.eye);CN.eye.visible=false;CN.globes={};
+{const def=c=>CNDEF.find(d=>d[0]===c);const endOf=m=>{const pa=m.geometry.attributes.position;const n=pa.count;let R=0;for(let k=3;k<=24;k++)if(Math.abs(pa.getX(k)-pa.getX(0))+Math.abs(pa.getY(k)-pa.getY(0))+Math.abs(pa.getZ(k)-pa.getZ(0))<1e-5){R=k;break}
+  const c=V(0,0,0);for(let j=0;j<R;j++)c.add(V(pa.getX(n-1-j),pa.getY(n-1-j),pa.getZ(n-1-j)));return R?c.multiplyScalar(1/R):V(pa.getX(n-1),pa.getY(n-1),pa.getZ(n-1))};
+ const nm=(re,S)=>G.land.children.find(m=>re.test(m.userData.name||'')&&(m.userData.name||'').startsWith(SN[S]));
+ const MUS=new THREE.MeshStandardMaterial({color:0xb4554f,roughness:0.55,clippingPlanes:CLIPS});
+ const addM=(g,code,name,info,mat,grp)=>{const m=new THREE.Mesh(g,mat||MUS);m.userData={name,info};(grp||CN.eye).add(m);PICK.push(m);CNM.push([def(code),m]);if(typeof meshEntry==='function')meshEntry(m,'Eye and orbit',{inner:true});return m};
+ const nerveExt=(pts,code,r,name,info)=>{const d=def(code);const mat=new THREE.MeshStandardMaterial({color:d[3],roughness:0.45,emissive:new THREE.Color(d[3]).multiplyScalar(0.12),clippingPlanes:CLIPS});return addM(vtube(pts,r,{n:Math.max(24,pts.length*10),r:8}),code,name,info,mat)};
+ const ml=(t,p,code)=>{const sp=txt(t,p,2.6,'#ffd2c8');sp.userData.cn=code;sp.userData.eye=1;CN.lab.add(sp)};
+ for(const[S,s]of SIDES){const Sd=SN[S];const C=V(3.0*s,-4.35,8.9),Rg=1.2;const apex=V(1.75*s,-4.1,6.85);const ax=C.clone().sub(apex).normalize();
+  const up=V(0,1,0),lat=V(s,0,0);const onG=(dirv,back)=>C.clone().addScaledVector(dirv.clone().normalize(),Rg*0.98).addScaledVector(ax,-back);
+  /* globe with sclera, iris and a pupil that follows the simulation */
+  const g=new THREE.Group();g.position.copy(C);CN.eye.add(g);
+  const sc=new THREE.Mesh(new THREE.SphereGeometry(Rg,40,28),new THREE.MeshStandardMaterial({color:0xe6ddd0,roughness:0.45,clippingPlanes:CLIPS}));sc.userData={name:Sd+' eye (globe)',info:'Eyeball, about 2.4 cm across. Six extraocular muscles move it: lateral rectus (CN VI), superior oblique (CN IV), the rest by CN III. The pupil here follows the simulated patient.'};g.add(sc);PICK.push(sc);CNM.push([def('II'),sc]);
+  const ir=new THREE.Mesh(new THREE.CircleGeometry(0.5,40),new THREE.MeshStandardMaterial({color:0x5a7a4a,roughness:0.6,side:THREE.DoubleSide}));ir.position.set(0,0,Rg+0.005);g.add(ir);
+  const pu=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:0x050505,side:THREE.DoubleSide}));pu.position.set(0,0,Rg+0.012);pu.scale.setScalar(0.16);g.add(pu);
+  CN.globes[S]={g,pu,s};
+  /* rectus muscles: from the tendinous ring at the apex to just behind the limbus */
+  const ins=(v)=>C.clone().addScaledVector(v,Rg*0.92).addScaledVector(ax,0.55);
+  const R4=[['superior rectus',up,'III','Elevates (and intorts) the eye. CN III superior division.','SR'],['inferior rectus',up.clone().negate(),'III','Depresses (and extorts) the eye. CN III inferior division.','IR'],['medial rectus',lat.clone().negate(),'III','Adducts the eye. CN III inferior division. Weak in internuclear ophthalmoplegia (MLF lesion).','MR'],['lateral rectus',lat,'VI','Abducts the eye. CN VI: the only muscle it supplies, so CN VI palsy = eye cannot look out.','LR']];
+  const RM={};for(const[n,v,code,inf,ab]of R4){const a0=apex.clone().addScaledVector(v,0.25);const a1=ins(v);const mid=a0.clone().lerp(a1,0.55).addScaledVector(v,0.35);
+   RM[ab]=addM(vtube([a0,mid,a1],t=>0.11+0.13*Math.sin(Math.PI*Math.min(1,t*1.15)),{n:30,r:10}),code,Sd+' '+n,inf);ml(ab,mid.clone().addScaledVector(v,0.45),code)}
+  /* levator above the superior rectus */
+  {const a0=apex.clone().addScaledVector(up,0.42),a1=C.clone().addScaledVector(up,Rg+0.32).addScaledVector(ax,0.95);addM(vtube([a0,a0.clone().lerp(a1,0.5).addScaledVector(up,0.5),a1],t=>0.07+0.06*Math.sin(Math.PI*t),{n:24,r:8}),'III',Sd+' levator palpebrae superioris','Raises the upper lid. CN III (plus a little sympathetic Müller muscle), so CN III palsy gives a complete ptosis and Horner syndrome a mild one.')}
+  /* superior oblique through the trochlea */
+  {const tro=C.clone().addScaledVector(up,1.05).addScaledVector(lat,-1.05).addScaledVector(ax,0.75);const a0=apex.clone().addScaledVector(up,0.3).addScaledVector(lat,-0.3);const insS=C.clone().addScaledVector(up.clone().multiplyScalar(0.8).addScaledVector(lat,0.6).normalize(),Rg*0.97).addScaledVector(ax,-0.3);
+   addM(vtube([a0,a0.clone().lerp(tro,0.5).addScaledVector(up,0.3).addScaledVector(lat,-0.25),tro,tro.clone().lerp(insS,0.5).addScaledVector(up,0.25),insS],t=>t<0.55?0.1:0.045,{n:40,r:8}),'IV',Sd+' superior oblique','Runs forward to the trochlea (a pulley at the upper inner orbit rim), then back to the top of the eye. Moves the eye down and in and intorts it. CN IV palsy: vertical double vision on looking down.');
+   const tr=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.04,8,16),new THREE.MeshStandardMaterial({color:0xe8e2d0,roughness:0.6}));tr.position.copy(tro);tr.lookAt(tro.clone().add(ax));tr.userData={name:Sd+' trochlea',info:'Cartilage pulley for the superior oblique tendon.'};CN.eye.add(tr);CNM.push([def('IV'),tr]);ml('SO',tro.clone().addScaledVector(up,0.45),'IV')}
+  /* inferior oblique from the medial floor */
+  {const o0=C.clone().addScaledVector(up,-1.25).addScaledVector(lat,-0.9).addScaledVector(ax,0.6);const oI=C.clone().addScaledVector(up.clone().multiplyScalar(-0.4).addScaledVector(lat,0.85).normalize(),Rg*0.97).addScaledVector(ax,-0.45);
+   addM(vtube([o0,o0.clone().lerp(oI,0.5).addScaledVector(up,-0.35),oI],t=>0.08+0.03*Math.sin(Math.PI*t),{n:24,r:8}),'III',Sd+' inferior oblique','Elevates the adducted eye and extorts it. CN III inferior division.');ml('IO',o0.clone().addScaledVector(up,-0.35),'III')}
+  /* optic nerve to the back of the globe */
+  {const st=V(1.6*s,-4.06,6.62);const back=C.clone().addScaledVector(ax,-Rg).addScaledVector(lat,-0.12);nerveExt([st,st.clone().lerp(back,0.5).addScaledVector(up,0.06),back],'II',0.17,Sd+' optic nerve (orbital part)','The optic nerve leaves the back of the eye just nasal to the centre, wanders slightly (slack for eye movement) and enters the skull through the optic canal. Its sheath carries CSF, so raised ICP swells the optic disc (papilledema).')}
+  /* CN III: cavernous sinus wall, superior orbital fissure, two divisions */
+  {const m=nm(/oculomotor/,S);const e=endOf(m);const sof=V(1.95*s,-4.0,6.75);const pp=[e,e.clone().lerp(sof,0.5).add(V(0.15*s,0.05,0)),sof];nerveExt(pp,'III',0.12,Sd+' oculomotor nerve (CN III), cavernous and orbital part','Runs in the lateral wall of the cavernous sinus, enters the orbit through the superior orbital fissure and splits into a superior division (superior rectus, levator) and an inferior division (medial and inferior rectus, inferior oblique, and the parasympathetic fibres to the pupil via the ciliary ganglion).');
+   const sup=RM.SR,inf=RM.IR;const a=C.clone().addScaledVector(up,0.95).addScaledVector(ax,-1.35),b=C.clone().addScaledVector(up,-0.95).addScaledVector(ax,-1.35),mr=C.clone().addScaledVector(lat,-0.95).addScaledVector(ax,-1.3);
+   nerveExt([sof,sof.clone().lerp(a,0.5).addScaledVector(up,0.2),a],'III',0.07,Sd+' CN III superior division','To the superior rectus and levator palpebrae.');
+   nerveExt([sof,sof.clone().lerp(b,0.5).addScaledVector(up,-0.15),b],'III',0.08,Sd+' CN III inferior division','To the inferior rectus, medial rectus and inferior oblique; carries the pupil (parasympathetic) fibres to the ciliary ganglion.');
+   nerveExt([sof.clone().lerp(b,0.3),sof.clone().lerp(mr,0.6).addScaledVector(up,-0.25),mr],'III',0.05,Sd+' CN III branch to medial rectus','Medial rectus (adduction).');
+   const cg=sof.clone().lerp(C.clone().addScaledVector(ax,-Rg),0.55).addScaledVector(lat,0.32).addScaledVector(up,-0.12);const cm=new THREE.Mesh(new THREE.SphereGeometry(0.11,14,10),new THREE.MeshStandardMaterial({color:'#ffa04a',roughness:0.5}));cm.position.copy(cg);cm.userData={name:Sd+' ciliary ganglion',info:'Parasympathetic relay for the pupil (sphincter) and accommodation. Fibres arrive with CN III; short ciliary nerves go to the eye.'};CN.eye.add(cm);PICK.push(cm);CNM.push([def('III'),cm])}
+  /* CN IV to the superior oblique */
+  {const m=nm(/trochlear/,S);const e=endOf(m);const sof=V(1.85*s,-3.75,6.8);const so=apex.clone().addScaledVector(up,0.55).addScaledVector(lat,-0.2).addScaledVector(ax,0.9);nerveExt([e,e.clone().lerp(sof,0.5),sof,so],'IV',0.05,Sd+' trochlear nerve (CN IV), orbital part','Enters the orbit through the superior orbital fissure outside the tendinous ring and runs over the top to the superior oblique.')}
+  /* CN VI to the lateral rectus */
+  {const m=nm(/abducens/,S);const e=endOf(m);const sof=V(2.05*s,-4.3,6.8);const lr=apex.clone().addScaledVector(lat,0.55).addScaledVector(ax,1.0);nerveExt([e,e.clone().lerp(sof,0.45).add(V(0.35*s,0,0)),sof,lr],'VI',0.06,Sd+' abducens nerve (CN VI), cavernous and orbital part','Runs through the middle of the cavernous sinus beside the ICA (so it is often the first nerve hit by cavernous sinus disease or a carotid aneurysm) to the lateral rectus.')}
+  /* CN V: ganglion and its three divisions */
+  {const m=nm(/trigeminal/,S);const e=endOf(m);const gn=e.clone().add(V(0.25*s,-0.15,0.25));const gm=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshStandardMaterial({color:'#f2d36b',roughness:0.5}));gm.scale.set(0.42,0.22,0.3);gm.position.copy(gn);gm.userData={name:Sd+' trigeminal (Gasserian) ganglion',info:'Sensory ganglion in Meckel cave; gives off V1, V2 and V3.'};CN.eye.add(gm);PICK.push(gm);CNM.push([def('V'),gm]);
+   const sof=V(2.25*s,-3.55,6.8);const so=V(2.75*s,-3.05,9.7);nerveExt([gn,gn.clone().lerp(sof,0.5).add(V(0.1*s,0.15,0)),sof,C.clone().addScaledVector(up,1.45).addScaledVector(ax,-0.6),so],'V',0.07,Sd+' ophthalmic nerve (V1)','Sensation of the forehead, upper lid, cornea and tip of the nose. Afferent limb of the corneal reflex. Shingles here (Hutchinson sign at the nose tip) threatens the eye.');
+   const ro=V(2.35*s,-4.75,5.9),io=V(2.9*s,-5.9,9.2);nerveExt([gn,ro,V(2.6*s,-5.3,7.6),io],'V',0.07,Sd+' maxillary nerve (V2)','Cheek, upper lip, upper teeth. Leaves through foramen rotundum, comes out on the face at the infraorbital foramen.');
+   const ov=V(2.55*s,-5.5,3.5);nerveExt([gn,ov,V(2.8*s,-6.6,3.9),V(3.1*s,-7.6,4.6)],'V',0.08,Sd+' mandibular nerve (V3)','Jaw, lower lip, chin, lower teeth, and the chewing muscles. Leaves through foramen ovale.')}}
+ for(const s of CN.lab.children)if(s.userData.eye)s.userData.cn=s.userData.cn}
+/* pupils and eye position follow the patient */
+setInterval(()=>{if(!CN.on||!CN.globes.L)return;let L=3,R=3;try{const p=pupils();L=p[0];R=p[1]}catch(e){}let m=null;try{m=SC?massNow():null}catch(e){}
+ for(const S of['L','R']){const o=CN.globes[S];const mm=S==='L'?L:R;o.pu.scale.setScalar(clamp(mm,1,8)*0.06);
+  let palsy=0;if(m&&m.side&&m.uncal>0.45){const ip=m.side>0?'L':'R';if(ip===S)palsy=clamp((m.uncal-0.45)/0.3,0,1)}
+  o.g.rotation.set(0.32*palsy,0.38*palsy*o.s,0)}},300);
+{const _cv=cnView;cnView=function(on){const r=_cv(on);CN.eye.visible=!!on;return r}}
+{const _vr2=viewReset;viewReset=function(){const r=_vr2.apply(this,arguments);if(!CN.on)CN.eye.visible=false;return r}}
+{const _cs=cnShowOnly;cnShowOnly=function(code){const keep=!code||['II','III','IV','V','VI'].includes(code);for(const S in CN.globes)CN.globes[S].g.children[0].visible=keep;_cs(code);for(const S in CN.globes)CN.globes[S].g.children[0].visible=keep}}
+</script>
+<script>/* ===== treat.js: treatment menu that never dead-ends, undo and compare before/after, labelled angiograms ===== */
+const TREAT={pre:null,post:null,cmp:false,k:null};
+function trSnap(){const S=SC;return{events:JSON.parse(JSON.stringify(S.events)),reopen:Object.assign({},S.reopen),dev:S.dev?JSON.parse(JSON.stringify(S.dev)):S.dev,log:S.log.length}}
+function trLoad(s){const S=SC;S.events=JSON.parse(JSON.stringify(s.events));S.reopen=Object.assign({},s.reopen);S.dev=s.dev?JSON.parse(JSON.stringify(s.dev)):s.dev;S.log.length=Math.min(S.log.length,s.log);simulate();DIRTY=CLDIRTY=true;buildIVs()}
+const TRN={tpa:'IV thrombolysis',evt:'Thrombectomy',hypo:'BP drop',restore:'Restore BP',stent:'Revascularization',bp:'BP lowering',rev:'Anticoagulant reversal',osm:'Hyperosmolar therapy',hts:'Hypertonic saline',icp:'ICP monitor',evd:'EVD',surg:'Surgery',dhc:'Hemicraniectomy',cplasty:'Cranioplasty',ld:'Lumbar drain',secure:'Aneurysm secured',nimo:'Nimodipine',htn:'Induced hypertension',ia:'IA vasodilator',hob:'HOB 30°',hv:'Hyperventilation',burr:'Burr holes',ac:'Anticoagulation'};
+function trMetrics(){const S=SC;if(!S)return'';const o=[];try{o.push('NIHSS '+nihN())}catch(e){}
+ if(S.kind==='ischemic'||S.kind==='watershed'){try{const core=REG.reduce((a,R_,r)=>a+(RT[r]?RC[r]/RT[r]:0)*R_.vol,0),pen=REG.reduce((a,R_,r)=>a+(RT[r]?RP[r]/RT[r]:0)*R_.vol,0);o.push('core '+core.toFixed(0)+' mL','penumbra '+pen.toFixed(0)+' mL')}catch(e){}}
+ else{try{const m=massNow();o.push('ICP '+Math.round(m.icp)+' mmHg');if(m.shift!=null)o.push('midline shift '+(m.shift*10).toFixed(0)+' mm')}catch(e){}}
+ return o.join(', ')}
+/* big BEFORE / AFTER badge on the picture */
+(()=>{const b=document.createElement('div');b.id='trBadge';b.style.cssText='display:none;position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:7;padding:6px 14px;border-radius:20px;font-weight:700;font-size:15px;letter-spacing:.04em;pointer-events:none;box-shadow:0 4px 14px #0008';$('.stage').appendChild(b)})();
+function trBadge(t){const b=$('#trBadge');if(!t){b.style.display='none';return}b.style.display='block';const bef=t==='before';b.textContent=bef?'BEFORE '+(TRN[TREAT.k]||'treatment').toUpperCase():'AFTER '+(TRN[TREAT.k]||'treatment').toUpperCase();b.style.background=bef?'#5a2a2a':'#1f5a3a';b.style.border='1px solid '+(bef?'#e07a7a':'#6fe0a0');b.style.color='#fff'}
+function trCompare(){if(!SC||!TREAT.pre)return'Apply a treatment first.';
+ if(!TREAT.cmp){TREAT.post=trSnap();trLoad(TREAT.pre);TREAT.cmp=true;trBadge('before');setTimeout(()=>{$('#tourR').textContent='Before: '+trMetrics()+'. Tap again to see after.'},250);return'Showing before treatment...'}
+ trLoad(TREAT.post);TREAT.cmp=false;trBadge('after');setTimeout(()=>{$('#tourR').textContent='After: '+trMetrics()+'.'},250);setTimeout(()=>{if(!TREAT.cmp)trBadge(null)},4000);return'Showing after treatment...'}
+function trEndCompare(){if(TREAT.cmp&&TREAT.post){trLoad(TREAT.post);TREAT.cmp=false}trBadge(null)}
+function trUndo(){if(!SC||!TREAT.pre)return'Nothing to undo.';trEndCompare();const k=TREAT.k;trLoad(TREAT.pre);TREAT.pre=null;TREAT.k=null;
+ TOUR.steps=TOUR.steps.filter(s=>!(s.proc&&s.pk===k));const mi=TOUR.steps.findIndex(s=>s.menu);setTimeout(()=>tourGo(mi>=0?mi:TOUR.steps.length-1),30);return'Undone. Pick another treatment.'}
+/* the treatment menu step: every option for this scenario, always reachable */
+function trMenuStep(){return{menu:true,t:'Treatment options',go:()=>{trEndCompare()},
+ x:()=>{const done=SC?SC.events.filter(e=>TRN[e.type]).map(e=>TRN[e.type]):[];return'Pick any treatment to see it done and explained, step by step. After each one you can compare before and after, undo it and try a different one, or come back here.'+(done.length?' Given so far: '+[...new Set(done)].join(', ')+'.':'')},
+ acts:()=>{if(!SC)return[];const B=$$('#ivs .iv');return B.map(b=>({label:(b.classList.contains('done')?'✓ ':'')+b.textContent,fn:()=>{intervene(b.dataset.i);return''}})).concat(TREAT.pre?[{label:'↺ Undo last treatment',fn:trUndo}]:[])}}}
+function trEnsureMenu(){if(!TOUR.steps.length||TOUR.steps.some(s=>s.menu))return;TOUR.steps.push(trMenuStep())}
+/* remember the state just before each treatment; give every demo step compare, undo and back */
+{const _iv=intervene;intervene=function(k){if(!SC)return _iv(k);trEndCompare();const pre=trSnap();const n=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);_iv(k);if(!SC)return;const n2=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);
+  if(n2!==n){TREAT.pre=pre;TREAT.k=k;TREAT.post=null;TREAT.cmp=false;trEnsureMenu()}}}
+{const _ps=procSteps;procSteps=function(k){const st=_ps(k);st.forEach(s=>{s.pk=k;const a0=s.acts;s.acts=()=>[...(a0?a0():[]),{label:'⇄ Before / after',fn:trCompare},{label:'↺ Undo, try another',fn:trUndo},{label:'☰ All treatments',fn:()=>{const mi=TOUR.steps.findIndex(x=>x.menu);trEndCompare();setTimeout(()=>tourGo(mi),20);return''}}]});return st}}
+{const _to=tourOpen;tourOpen=function(i){_to(i);if(TOUR.on){trEnsureMenu();tourGo(TOUR.i)}}}
+{const _tg=tourGo;tourGo=function(i){if(TREAT.cmp)trEndCompare();trEnsureMenu();_tg(i);const st=TOUR.steps;if(TOUR.i===st.length-1&&!st[TOUR.i].menu){/* never a dead end */}
+  const f=$('#tourF');if(st[TOUR.i]&&!st[TOUR.i].menu&&TOUR.i===st.length-1){f.textContent='Treatments ▶';f.onclick=()=>{trEnsureMenu();tourGo(st.findIndex(x=>x.menu))}}
+  else if(st[TOUR.i]&&st[TOUR.i].menu){f.textContent='Close';f.onclick=tourClose}}}
+{const _rs=reset;reset=function(){TREAT.pre=TREAT.post=null;TREAT.cmp=false;trBadge(null);_rs()}}
+/* ---------- angiogram: labels, cut-off markers and a how-to-read caption ---------- */
+const ANGL={on:true};
+(()=>{const ov=document.createElement('div');ov.id='angov';ov.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden';$('#angbox').appendChild(ov);
+ const cap=document.createElement('div');cap.id='angcap';cap.style.cssText='position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#0e151cf0;border:1px solid #2e3a47;border-radius:6px;padding:5px 8px;font-size:12px;line-height:1.35;color:#d6dee6;pointer-events:none';$('#angbox').appendChild(cap);
+ const bt=document.createElement('button');bt.className='vb sm';bt.textContent='Labels';bt.classList.add('on');bt.onclick=()=>{ANGL.on=!ANGL.on;bt.classList.toggle('on',ANGL.on)};$('#angbox .angc').insertBefore(bt,$('#angbox [data-ax]'));
+ const st=document.createElement('style');st.textContent='#angov .al{position:absolute;transform:translate(-50%,-50%);font:600 11px/1.1 "Source Sans 3",sans-serif;color:#13202b;background:#ffffffd8;border:1px solid #6a7d8c;border-radius:4px;padding:1px 4px;white-space:nowrap}#angov .ax{position:absolute;transform:translate(-50%,-50%);font:700 12px/1.1 sans-serif;color:#fff;background:#c0262d;border-radius:4px;padding:2px 5px;white-space:nowrap;box-shadow:0 0 0 2px #fff8}#angov .ax.sp{background:#b07800}';document.head.appendChild(st)})();
+const ANGA=[['ICA','ICA',0.5],['M1d','MCA',0.7],['A2','ACA',0.85],['P2','PCA',0.75],['PCom','PCom',0.5]],ANGC=[['BA_lo','Basilar',0.6],['ACom','ACom',0.5]],ANGV=[['SSS2','Superior sagittal sinus'],['STR','Straight sinus'],['TSa','Transverse sinus'],['SIG','Sigmoid'],['IJV','Jugular vein'],['GALv','Vein of Galen'],['ICV','Int. cerebral vein']];
+const ANGTIP={art:'Arterial phase: dark lines are arteries filled with contrast. A vessel that stops abruptly is a clot (cut-off); a missing fan of branches is the territory it feeds.',cap:'Capillary phase: the brain blushes grey as contrast reaches the tissue. A pale patch that stays empty is not perfused (or is filling late through collaterals).',ven:'Venous phase: contrast drains into the veins and sinuses. A sinus that never fills is a thrombosis; delayed venous filling means slow flow.'};
+function angProj(p,s){const v=p.clone().project(acam);return[(v.x*0.5+0.5)*s,(1-(v.y*0.5+0.5))*s]}
+function angOverlay(){const ov=$('#angov');if(!ov)return;if(!ANG.on){ov.innerHTML='';return}const b=$('#angbox');const s=parseFloat(b.style.width)||0;const ph=ANG.cur;const ap=ANG.view==='ap';let h='';
+ const P=[];const lab=(p,t,cls)=>{let[x,y]=angProj(p,s);if(x<0||y<0||x>s||y>s)return;for(let k=0;k<6;k++){const hit=P.find(q=>Math.abs(q[0]-x)<52&&Math.abs(q[1]-y)<15);if(!hit)break;y+=y>=hit[1]?16:-16}P.push([x,y]);h+=`<span class="${cls||'al'}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${t}</span>`};
+ const sides=ap?['L','R']:['L'];
+ if(ANGL.on&&(ph==='art'||ph==='cap')){for(const S of sides)for(const[id,t,u]of ANGA){if(ap&&id==='PCom')continue;const e=EI[S+'_'+id];if(!e||!injOK(e)||(FL.R[e.idx]||0)<0.25)continue;lab(midPt(e,u),(ap?S==='L'?'L ':'R ':'')+t)}
+  for(const[id,t,u]of ANGC){if(ap&&id==='ACom')continue;const e=EI[id];if(e&&injOK(e)&&(FL.R[e.idx]||0)>0.25)lab(midPt(e,u),t)}}
+ if(ANGL.on&&ph==='ven'){for(const[id,t]of ANGV){const e=VEN.find(x=>x.id===id||x.id==='L_'+id);if(!e||!e.curve||VFL.occl.has(e.id))continue;lab(midPt(e,0.5),t)}}
+ if(SC){if(ph==='art'){for(const id of SC.occl||[]){const e=EI[id];if(!e||!injOK(e))continue;const open=SC.reopen&&SC.reopen[id]!=null&&SC.t>=SC.reopen[id];if(open)continue;lab(midPt(e,0.15),'✕ cut-off: clot','ax')}
+   for(const e of ART){const n=typeof narrowOf==='function'?narrowOf(e):0;if(n>0.45&&injOK(e)&&/ICA$|M1p|BA_lo|A1|M1d|P1/.test(e.id))lab(midPt(e,0.5),(SC.sten?'narrowing ':'spasm ')+Math.round(n*100)+'%','ax sp')}}
+  if(ph==='ven'&&VFL.occl.size){const seen=new Set();for(const id of VFL.occl){const k=id.replace(/\d+$/,'');if(seen.has(k))continue;seen.add(k);const e=VEN.find(x=>x.id===id);if(e&&e.curve)lab(midPt(e,0.5),'✕ not filling: thrombosis','ax')}}}
+ ov.innerHTML=h;$('#angcap').textContent=ANGTIP[ph]||'';$('#angcap').style.display=ANG.big||s>220?'block':'none'}
+{const _ra=renderAngio;renderAngio=function(){_ra();try{angOverlay()}catch(e){}}}
+{const _sa=setAngio;setAngio=function(){const r=_sa.apply(this,arguments);if(!ANG.on){const ov=$('#angov');if(ov)ov.innerHTML=''}return r}}
 </script>
 
 </body></html>
