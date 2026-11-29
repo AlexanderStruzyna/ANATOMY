@@ -1,15 +1,15 @@
-import * as C from './core.js?v=11';
-import * as FX from './fx.js?v=11';
-import {buildIndex, search, esc, highlight} from './search.js?v=11';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=11';
-import {INFO, infoFor} from './anatomy.js?v=11';
-import {describe, story, viewsFor} from './views.js?v=11';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=11';
-import {IMG, imgKey, imgFits} from './images.js?v=11';
-import {TXG} from './txguide.js?v=11';
-import {txPic} from './txpics.js?v=11';
+import * as C from './core.js?v=12';
+import * as FX from './fx.js?v=12';
+import {buildIndex, search, esc, highlight} from './search.js?v=12';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=12';
+import {INFO, infoFor} from './anatomy.js?v=12';
+import {describe, story, viewsFor} from './views.js?v=12';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=12';
+import {IMG, imgKey, imgFits} from './images.js?v=12';
+import {TXG} from './txguide.js?v=12';
+import {txPic} from './txpics.js?v=12';
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=11';
+import {initBuilder} from './builder.js?v=12';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -76,17 +76,24 @@ function finishOpen(s, opts) {
   setPreset(s.layers || (s.k === 'fracture' || s.k === 'dislocation' ? 'bone' : 'muscle'));
   if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
   if (s.hideZones && C.S.zoneMap) { const tg = new Set(s.hideZones.map(z => z + '.' + UI.side)); for (const p of C.S.parts) if ((C.S.zoneMap[p.id] || []).some(t => tg.has(t))) C.S.hidden.add(p.id); }
-  if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
+  if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (s.hideBoth || q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
   if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
   C.applyLayers();
   if (s.isolate) C.isolate(C.S.parts.filter(p => new RegExp(s.isolate).test(p.base)).map(p => p.id));
-  C.focus(s.view || s.r, UI.side, s.dir);
+  focusScn(s, s.dir, s.zoom || 1);
   renderTx(s); renderInset();
   $('#tlab').textContent = 'Uninjured. Drag the slider or press Play.';
   try { if (s.id && !s.custom) history.replaceState(null, '', '#' + s.id); } catch (e) {}
   if (opts.play !== false) setTimeout(() => play(), 250);
 }
 UI.open = openScenario;
+// frame the injury itself rather than the whole region, a little closer than the region view
+function focusScn(s, dir, zoom = 1) {
+  const R = C.REGIONS[s.view || s.r]; const c = s.r !== 'whole' && s.view !== 'whole' && R ? FX.injuryCenter() : null;
+  if (!c || !isFinite(c.x)) { C.focus(s.view || s.r, UI.side, dir, zoom); return; }
+  const d = Math.max(30, R.d * (/pelvis|tlspine|chest|thigh|leg|arm|forearm/.test(s.view || s.r) ? 0.6 : 0.72)) * zoom;
+  C.focusAt(c, d, dir);
+}
 function allViews(s) {
   const v = viewsFor(s, UI.side);
   const ins = insetsFor(s).map((x, i) => ({n:'Close-up: ' + tabName(x).toLowerCase(), inset:i, layers:s.layers || 'deep', dir:s.dir || 'front', cap:KINDS[x.k](1, {...x.o, tx:new Set()}).cap}));
@@ -103,7 +110,7 @@ function applyView(s, v, btn) {
   else if (C.S.clip.on && !s.cut) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
   if (v.ligs) { C.S.layer.lig.on = true; C.S.layer.lig.op = 1; }
   C.applyLayers(); renderLayers();
-  C.focus(s.view || s.r, UI.side, v.dir, v.zoom || 1);
+  focusScn(s, v.dir, v.zoom || 1);
   $('#viewcap').hidden = false; $('#viewcap').innerHTML = `<b>${esc(v.n)}.</b> ${esc(v.cap)}`;
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === btn));
   if (FX.state.t < 0.02) setT(1); else renderInset();
@@ -123,7 +130,7 @@ function renderDetail(s) {
   const VW = allViews(s);
   $$('[data-view]').forEach(b => b.onclick = () => applyView(s, VW[+b.dataset.view], b));
   const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
-  const rf = $('#refocus'); if (rf) rf.onclick = () => C.focus(s.view || s.r, UI.side, s.dir);
+  const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, s.dir, s.zoom || 1);
   $$('[data-rel]').forEach(b => b.onclick = () => openScenario(SCENARIOS.find(x => x.id === b.dataset.rel)));
   $('#pD').scrollTop = 0;
 }

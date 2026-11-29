@@ -1,6 +1,6 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit} from './core.js?v=11';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit} from './core.js?v=12';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -741,6 +741,15 @@ function txTarget() {
   const we = ST.effects.find(e => e.kind === 'wedge' || e.kind === 'swell' || e.kind === 'color' || e.kind === 'rigid');
   if (we) return {p:we.p.box.getCenter(V()), part:we.p};
   return null;
+}
+// where the camera should look: the joint for a dislocation, the break for a fracture, else the treatment target
+export function injuryCenter() {
+  const d = ST.effects.find(e => e.kind === 'rigid' && !e.e.fr && e.pivot);
+  const f = ST.effects.find(e => e.kind === 'rigid' && e.e.fr);
+  if (f) { const fr = boneFrame(f.p); return f.e.f != null ? fr.at(f.e.f) : f.pivot ? f.pivot.clone() : fr.at(0.5); }
+  if (d) return d.pivot.clone();
+  const w = ST.effects.filter(e => e.kind === 'wedge'); if (w.length) { const c = V(); w.forEach(e => c.add(e.p.box.getCenter(V()))); return c.multiplyScalar(1 / w.length); }
+  const T = txTarget(); return T ? T.p.clone() : null;
 }
 function skinArr() { const sk = S.parts.find(p => p.c === 'skin'); return sk ? sk.geo.attributes.position.array : null; }
 // furthest skin point along a ray (the skin surface over the target)

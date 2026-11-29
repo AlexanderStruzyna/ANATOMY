@@ -28,7 +28,7 @@ export default [
  mgmt:['Resuscitate, traction splint for pain and bleeding', 'Intramedullary nail within 24 hours if physiologically stable (damage control external fixation if not)'],
  comp:['Haemorrhagic shock, fat embolism syndrome, ARDS', 'Compartment syndrome of the thigh', 'Malunion, nonunion'],
  pearl:'Early stabilisation reduces pulmonary complications. New hypoxia, confusion and petechiae 24 to 72 hours later suggest fat embolism syndrome.',
- fx:[{fr:'femur', f:0.5, p:'oblique', d:{prox:2.6, lat:1.2}, ang:[12,'lat'], er:15}], tx:['reduce','nail','exfix'], mon:[['Heart rate',82,124,'/min',96],['MAP',88,64,'mmHg',80],['Haemoglobin',14,10.2,'g/dL',10.8]], layers:'bone', related:['fat-embolism','thigh-compartment','intertroch']},
+ fx:[{fr:'femur', f:0.5, p:'oblique', d:{prox:2.6, med:1.2}, ang:[12,'med'], er:15}], tx:['reduce','nail','exfix'], mon:[['Heart rate',82,124,'/min',96],['MAP',88,64,'mmHg',80],['Haemoglobin',14,10.2,'g/dL',10.8]], layers:'bone', related:['fat-embolism','thigh-compartment','intertroch']},
 {id:'distal-femur', t:'Distal femur (supracondylar) fracture', r:'knee', k:'fracture', a:'U', syn:'distal femur supracondylar knee fracture popliteal gastrocnemius',
  sum:'A fracture above the knee; gastrocnemius pulls the distal fragment backward toward the popliteal artery.',
  mech:'High-energy trauma in the young or a fall in older adults (including above a knee replacement).',

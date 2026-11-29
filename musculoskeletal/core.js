@@ -91,7 +91,7 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=11')).json();
+  const meta = await (await fetch('meta.json?v=12')).json();
   let res = null;
   try { res = await fetch('body.bin'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
@@ -320,6 +320,8 @@ export const REGIONS = {
   ankle:{n:'Ankle', t:LM('talus','R',[0.5,0.5,0.5]), d:48},
   foot:{n:'Foot and toes', t:LM('second metatarsal bone','R',[0.5,0.5,0.5]), d:57},
 };
+// centre the camera on a point (the injury itself) at a given distance
+export function focusAt(p, d, dir) { curRegion = {t:() => p.clone(), d}; view(dir || 'front'); }
 export function focus(key, side = 'R', dir, zoom = 1) {
   const r = REGIONS[key] || REGIONS.whole;
   curRegion = {t:() => { const v = r.t(); if (side === 'L' && Math.abs(v.x) > 2) v.x = -v.x; return v; }, d:r.d * zoom};
@@ -426,7 +428,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=11')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=12')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }

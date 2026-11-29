@@ -87,7 +87,7 @@ export default [
  img:'X-ray of the whole humerus with shoulder and elbow.', cls:'AO/OTA 12; Holstein-Lewis is a distal-third spiral fracture with high radial nerve risk.',
  mgmt:['Most: coaptation splint then functional brace', 'Surgery for open fracture, vascular injury, floating elbow, or failure of bracing', 'Most radial nerve palsies recover; observe 3 to 6 months'],
  comp:['Radial nerve palsy, nonunion'],
- fx:[{fr:'humerus', f:0.58, p:'spiral', d:{prox:1.4, lat:0.8}, ang:[14,'lat'], er:10}, {nv:['radialN']}], tx:['splint','plate'], plateDir:'post', layers:'bone', related:['supracondylar','proximal-humerus']},
+ fx:[{fr:'humerus', f:0.58, p:'spiral', d:{prox:1.4, med:0.8}, ang:[14,'med'], er:10}, {nv:['radialN']}], tx:['splint','plate'], plateDir:'post', layers:'bone', related:['supracondylar','proximal-humerus']},
 {id:'supracondylar', t:'Supracondylar humerus fracture (child)', r:'elbow', k:'fracture', k2:['pediatric'], a:'E', syn:'supracondylar child elbow fall brachial artery Gartland pink pulseless median nerve AIN',
  sum:'The most common elbow fracture in children. The distal fragment usually shifts posteriorly and can trap the brachial artery and median nerve.',
  mech:'Fall on an outstretched hand with the elbow hyperextended (extension type, about 97 percent).',
