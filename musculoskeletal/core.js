@@ -91,7 +91,7 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=7')).json();
+  const meta = await (await fetch('meta.json?v=8')).json();
   let res = null;
   try { res = await fetch('body.bin'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
@@ -426,7 +426,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=7')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=8')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }

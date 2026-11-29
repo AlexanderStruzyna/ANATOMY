@@ -1,12 +1,12 @@
-import * as C from './core.js?v=7';
-import * as FX from './fx.js?v=7';
-import {buildIndex, search, esc, highlight} from './search.js?v=7';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=7';
-import {INFO, infoFor} from './anatomy.js?v=7';
-import {describe, story, viewsFor} from './views.js?v=7';
-import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=7';
-import {IMG, imgKey} from './images.js?v=7';
-import {initBuilder} from './builder.js?v=7';
+import * as C from './core.js?v=8';
+import * as FX from './fx.js?v=8';
+import {buildIndex, search, esc, highlight} from './search.js?v=8';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=8';
+import {INFO, infoFor} from './anatomy.js?v=8';
+import {describe, story, viewsFor} from './views.js?v=8';
+import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=8';
+import {IMG, imgKey, imgFits} from './images.js?v=8';
+import {initBuilder} from './builder.js?v=8';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -154,8 +154,9 @@ function renderInset() {
   el.hidden = false; $('#bIn').setAttribute('aria-pressed', true);
   const cur = I.list[I.i] || I.list[0];
   const r = KINDS[cur.k](FX.state.t, {...cur.o, tx:FX.state.tx});
-  const ik = imgKey(cur), im = IMG[ik];
-  const healthy = /-normal$/.test(ik) && (cur.o.mode || 'normal') !== 'normal'; const real = I.real ?? !healthy;
+  const exact = imgKey(cur); let ik = exact; if (!imgFits(IMG[ik], UI.scn)) ik = cur.k === 'fracture' ? 'bone-normal' : cur.k + '-normal';
+  const im = imgFits(IMG[ik], UI.scn) ? IMG[ik] : null;
+  const healthy = /-normal$/.test(ik) && !(cur.k !== 'fracture' && (cur.o.mode || 'normal') === 'normal'); const real = I.real ?? !healthy;
   el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabName(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
   el.querySelector('.ins-mode').innerHTML = im ? `<button data-real="0" aria-pressed="${!real}">Animated diagram</button><button data-real="1" aria-pressed="${real}">${healthy ? 'Real image (healthy)' : 'Real image'}</button>` : '';
   if (im && real) {

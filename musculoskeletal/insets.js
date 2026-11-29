@@ -31,21 +31,81 @@ const DEFS = `<defs>
 <radialGradient id="gSkin" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f0dccb"/><stop offset="0.9" stop-color="#d3a98d"/><stop offset="1" stop-color="#b98a70"/></radialGradient>
 <radialGradient id="gNerve" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#d9a92e"/></radialGradient>
 <linearGradient id="gMyelin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="0.5" stop-color="#efe6cf"/><stop offset="1" stop-color="#cbbd98"/></linearGradient>
+<linearGradient id="gYMar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4a2c"/><stop offset="0.5" stop-color="#d29454"/><stop offset="1" stop-color="#8e3f26"/></linearGradient>
+<pattern id="pFat" width="9" height="7" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="2" fill="#f6dc8e" opacity="0.7"/><circle cx="7" cy="5.5" r="1.5" fill="#f6dc8e" opacity="0.6"/><circle cx="6" cy="1" r="0.6" fill="#a8322a"/></pattern>
+<linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.18"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a2810" stop-opacity="0.35"/></linearGradient>
+<clipPath id="cpCan"><path d="M30 62 C20 64 15 74 16 84 C14 92 14 108 16 116 C14 126 20 136 30 138 C46 142 62 136 74 126 C84 117 92 110 104 108 L104 92 C92 90 84 83 74 74 C62 64 46 58 30 62Z M302 74 C293 64 276 64 264 71 C250 80 238 88 222 92 L222 108 C238 112 250 120 264 129 C276 136 293 136 302 126 C308 116 308 84 302 74Z"/></clipPath>
+<filter id="fDrop" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#000" flood-opacity="0.55"/></filter>
+<filter id="fBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+<pattern id="pVert" width="6" height="10" patternUnits="userSpaceOnUse"><path d="M1 0 Q2.5 5 1 10 M4 0 Q2.6 5 4 10" stroke="#c49a6c" stroke-width="0.8" fill="none" opacity="0.7"/><path d="M0 5 H6" stroke="#c49a6c" stroke-width="0.4" opacity="0.5"/></pattern>
+<linearGradient id="gShadeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2810" stop-opacity="0.25"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#3a2810" stop-opacity="0.2"/></linearGradient>
+<linearGradient id="gDisc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7d9dd"/><stop offset="0.5" stop-color="#eaf2f3"/><stop offset="1" stop-color="#b9ced3"/></linearGradient>
+<radialGradient id="gNuc" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9ec4d2"/></radialGradient>
+<linearGradient id="gCsf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e4152"/><stop offset="0.5" stop-color="#3f5a70"/><stop offset="1" stop-color="#2e4152"/></linearGradient>
+<linearGradient id="gPhys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd6e6"/><stop offset="1" stop-color="#5aa6bf"/></linearGradient>
+<pattern id="pCol" width="5" height="12" patternUnits="userSpaceOnUse"><ellipse cx="2.5" cy="2" rx="1.6" ry="1" fill="#e8f6fa"/><ellipse cx="2.5" cy="5.5" rx="1.8" ry="1.3" fill="#e8f6fa"/><ellipse cx="2.5" cy="9.5" rx="2" ry="1.8" fill="#e8f6fa"/></pattern>
+<clipPath id="cpMeta"><path d="M68 108 Q100 112 130 107 T190 107 T252 108 C248 140 214 150 204 170 L200 200 L120 200 L116 170 C106 150 72 140 68 108Z"/></clipPath>
+<linearGradient id="gRedMar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2f2c"/><stop offset="1" stop-color="#6e1c1e"/></linearGradient>
+<pattern id="pFat2" width="22" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4" fill="#f3d98c" opacity="0.55"/><circle cx="15" cy="12" r="3" fill="#f3d98c" opacity="0.5"/><circle cx="11" cy="3" r="1" fill="#e46b5d"/><circle cx="3" cy="14" r="1" fill="#e46b5d"/><circle cx="19" cy="4" r="0.9" fill="#e46b5d"/></pattern>
+<linearGradient id="gPeri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3a08a"/><stop offset="1" stop-color="#c27461"/></linearGradient>
+<clipPath id="cpCortex"><rect x="0" y="30" width="320" height="70"/></clipPath><clipPath id="cpCortexT"><rect x="0" y="30" width="320" height="44"/></clipPath>
+<radialGradient id="gTum" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#c3a6e8"/><stop offset="1" stop-color="#6d4fa6"/></radialGradient>
+<pattern id="pCallus" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#bcd3e0"/><path d="M0 5 Q5 0 10 5 M5 10 Q8 6 10 10" stroke="#e8dcc0" stroke-width="1.6" fill="none"/></pattern>
+<pattern id="pStri" width="3" height="10" patternUnits="userSpaceOnUse"><rect width="1.3" height="10" fill="#4a0f0c" opacity="0.55"/><rect x="1.8" width="0.6" height="10" fill="#ffd8cc" opacity="0.5"/></pattern>
+<linearGradient id="gFibreI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0907e"/><stop offset="0.35" stop-color="#d65a4c"/><stop offset="1" stop-color="#9a3028"/></linearGradient>
+<linearGradient id="gEpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecd3"/><stop offset="0.5" stop-color="#eadbb7"/><stop offset="1" stop-color="#c8b088"/></linearGradient>
+<linearGradient id="gFasc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="0.5" stop-color="#f2cf62"/><stop offset="1" stop-color="#c79a2c"/></linearGradient>
+<pattern id="pAxon" width="12" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 1.2 H12" stroke="#fff8d8" stroke-width="0.6"/></pattern>
 <filter id="fSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
 </defs>`;
 let uid = 0;
 
 // ---------- long bone and fracture patterns ----------
-function boneShape(id) {
-  // a long bone lying horizontally: proximal end left, distal end right
+const SIL = 'M30 58 C16 60 10 72 12 84 C10 92 10 108 12 116 C10 128 16 140 30 142 C48 146 66 140 78 128 C90 118 100 116 116 115 L214 115 C232 116 246 122 262 132 C276 140 296 140 306 128 C312 118 312 82 306 72 C296 60 276 60 262 68 C246 78 232 85 214 85 L116 85 C100 84 90 82 78 72 C66 60 48 54 30 58Z';
+const CANP = 'M30 62 C20 64 15 74 16 84 C14 92 14 108 16 116 C14 126 20 136 30 138 C46 142 62 136 74 126 C84 117 92 110 104 108 L104 92 C92 90 84 83 74 74 C62 64 46 58 30 62Z';
+const CAND = 'M302 74 C293 64 276 64 264 71 C250 80 238 88 222 92 L222 108 C238 112 250 120 264 129 C276 136 293 136 302 126 C308 116 308 84 302 74Z';
+function trabLines() {
+  let d = '';
+  for (let i = 0; i <= 20; i++) { const y0 = 62 + i * 3.8 + (rnd(i) - 0.5) * 3; const y1 = y0 < 100 ? 92 + rnd(i + 5) * 3 : 105 + rnd(i + 5) * 3; const c = 50 + rnd(i + 9) * 25;
+    d += `M14 ${f1(y0)} Q${f1(c)} ${f1(y0 + (y1 - y0) * (0.1 + 0.2 * rnd(i + 3)))} ${f1(100 + rnd(i + 11) * 10)} ${f1(y1)} `;
+    const z0 = 66 + i * 3.4 + (rnd(i + 40) - 0.5) * 3, z1 = z0 < 100 ? 92 + rnd(i + 45) * 3 : 105 + rnd(i + 45) * 3;
+    d += `M308 ${f1(z0)} Q${f1(270 - rnd(i + 49) * 20)} ${f1(z0 + (z1 - z0) * (0.1 + 0.2 * rnd(i + 43)))} ${f1(226 - rnd(i + 51) * 8)} ${f1(z1)} `; }
+  for (let j = 0; j < 9; j++) { const x = 22 + j * 8 + rnd(j + 70) * 4; d += `M${f1(x)} 50 Q${f1(x + 10 + rnd(j + 80) * 8)} 100 ${f1(x)} 150 `; const x2 = 300 - j * 8 - rnd(j + 90) * 4; d += `M${f1(x2)} 56 Q${f1(x2 - 10 - rnd(j + 99) * 8)} 100 ${f1(x2)} 144 `; }
+  return d;
+}
+const TRAB = trabLines();
+function boneShape() {
+  // longitudinal cut through a long bone (tibia-like): knee end left, ankle end right
   return `<g>
-    <path d="M14 100 C14 62 66 64 74 86 L246 86 C256 66 306 66 306 100 C306 134 256 134 246 114 L74 114 C66 136 14 138 14 100Z" fill="url(#gCort)" stroke="#b9a57c" stroke-width="1.2"/>
-    <ellipse cx="44" cy="100" rx="25" ry="25" fill="url(#pTrab)" opacity="0.9"/><ellipse cx="276" cy="100" rx="25" ry="23" fill="url(#pTrab)" opacity="0.9"/>
-    <rect x="66" y="93" width="188" height="14" rx="7" fill="url(#gMarrow)" opacity="0.9"/>
-    <path d="M20 86 C22 70 60 66 72 86 M248 86 C258 68 300 70 302 88" stroke="url(#gCart)" stroke-width="4" fill="none" opacity="0.8"/>
-    <path d="M30 86 l10 8 m-14 4 l14 -6 m-6 18 l10 -10 m250 -16 l10 10 m-14 2 l14 -4 m-8 14 l10 -10" stroke="${C.cortex}" stroke-width="1.2" opacity="0.7"/>
+    <path d="${SIL}" fill="url(#gCort)"/>
+    <path d="M100 87.5 L230 87.5 M100 90 L230 90 M100 110 L230 110 M100 112.5 L230 112.5" stroke="#d2bf96" stroke-width="0.6" opacity="0.8"/>
+    <path d="${CANP}" fill="#ead7b0"/><path d="${CAND}" fill="#ead7b0"/>
+    <g clip-path="url(#cpCan)"><path d="${TRAB}" stroke="#c29468" stroke-width="0.9" fill="none" opacity="0.7"/><rect width="320" height="200" fill="url(#pTrab)" opacity="0.55"/></g>
+    <path d="M38 64 Q32 100 38 136 M284 66 Q290 100 284 134" stroke="#d8c39a" stroke-width="1.6" fill="none" opacity="0.9"/>
+    <path d="M96 95 C106 92.5 112 92 120 92 L210 92 C222 92 230 93.5 236 96 L236 104 C230 106.5 222 108 210 108 L120 108 C112 108 106 107.5 96 105Z" fill="url(#gYMar)"/>
+    <rect x="104" y="92" width="128" height="16" fill="url(#pFat)" opacity="0.4"/>
+    <path d="M150 115 L156 108 L196 104" stroke="#c4313c" stroke-width="1.1" fill="none" opacity="0.85"/>
+    <path d="${SIL}" fill="url(#gShade)"/>
+    <path d="M30 58 C16 60 10 72 12 84 C10 92 10 108 12 116 C10 128 16 140 30 142 M262 68 C276 60 296 60 306 72 C312 82 312 118 306 128 C296 140 276 140 262 132" stroke="url(#gCart)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M78 72 C90 82 100 84 116 85 L214 85 C232 85 246 78 262 68 M78 128 C90 118 100 116 116 115 L214 115 C232 116 246 122 262 132" stroke="#d98a78" stroke-width="1.1" fill="none" opacity="0.8"/>
   </g>`;
 }
+// make the clip edges of a fracture rough, identically on both sides of each break
+function jag(poly) {
+  const pts = []; const n = poly.length / 2;
+  for (let i = 0; i < n; i++) {
+    const ax = poly[2 * i], ay = poly[2 * i + 1], bx = poly[(2 * i + 2) % poly.length], by = poly[(2 * i + 3) % poly.length];
+    pts.push(ax, ay);
+    const frame = (ax === bx && (ax === 0 || ax === 320)) || (ay === by && (ay === 0 || ay === 200));
+    const L = Math.hypot(bx - ax, by - ay); if (frame || L < 6) continue;
+    const fwd = ax < bx || (ax === bx && ay < by); const [px, py, qx, qy] = fwd ? [ax, ay, bx, by] : [bx, by, ax, ay];
+    const m = Math.floor(L / 3.5), nx = -(qy - py) / L, ny = (qx - px) / L; const seg = [];
+    for (let j = 1; j < m; j++) { const u = j / m; const e = (rnd(px * 7.1 + py * 3.3 + qx * 1.7 + qy * 0.9 + j * 13.7) - 0.5) * 3.6; seg.push(f1(px + (qx - px) * u + nx * e), f1(py + (qy - py) * u + ny * e)); }
+    if (!fwd) { const r = []; for (let j = seg.length - 2; j >= 0; j -= 2) r.push(seg[j], seg[j + 1]); pts.push(...r); } else pts.push(...seg);
+  }
+  return pts;
+}
+const blob = (cx, cy, rx, ry, seed) => { let d = ''; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI * 2, r = 0.75 + 0.35 * rnd(seed + (i % 16)); d += `${i ? 'L' : 'M'}${f1(cx + Math.cos(a) * rx * r)} ${f1(cy + Math.sin(a) * ry * r)}`; } return d + 'Z'; };
 const FR = {
   transverse:{n:'Transverse fracture', why:'A direct blow or bending force snaps the bone straight across.', clips:[[0,0,160,0,160,200,0,200],[160,0,320,0,320,200,160,200]], line:'M160 82 L160 118'},
   oblique:{n:'Oblique fracture', why:'Bending plus compression breaks the bone on a slant, so the ends can slide and shorten.', clips:[[0,0,146,0,146,80,174,120,174,200,0,200],[146,0,320,0,320,200,174,200,174,120,146,80]], line:'M146 80 L174 120'},
@@ -64,28 +124,28 @@ export function fracture(t, o) {
   const k = sm(0.1, 0.9, t) * (1 - red);
   const dx = Math.max(-26, -(o.d?.prox || 0) * 7 * k + (o.d?.dist || 0) * 7 * k), dy = ((o.d?.post || 0) + (o.d?.med || 0) - (o.d?.ant || 0) - (o.d?.lat || 0) - (o.d?.up || 0) + (o.d?.down || 0)) * 7 * k;
   const ang = Math.min(25, o.ang || 0) * k * (o.pattern === 'greenstick' ? 0.6 : 1) * (o.angSign || 1);
-  let body = `<defs>${(P.clips || []).map((c, i) => `<clipPath id="${id}c${i}"><polygon points="${c.join(' ')}"/></clipPath>`).join('')}${(P.frags || []).map((c, i) => `<clipPath id="${id}f${i}"><polygon points="${c.join(' ')}"/></clipPath>`).join('')}</defs>`;
+  let body = `<rect width="${W}" height="${H}" fill="url(#gSoft)"/><defs>${(P.clips || []).map((c, i) => `<clipPath id="${id}c${i}"><polygon points="${jag(c).join(' ')}"/></clipPath>`).join('')}${(P.frags || []).map((c, i) => `<clipPath id="${id}f${i}"><polygon points="${jag(c).join(' ')}"/></clipPath>`).join('')}</defs>`;
   const hem = sm(0.15, 0.7, t) * (1 - 0.6 * red);
-  if (hem > 0.02 && o.pattern !== 'buckle') body += `<ellipse cx="160" cy="100" rx="${f1(30 * hem + 4)}" ry="${f1(26 * hem + 3)}" fill="${C.blood}" opacity="${f1(0.55 * hem)}"/>`;
+  if (hem > 0.02 && o.pattern !== 'buckle') body += `<path d="${blob(160, 100, 34 * hem + 4, 30 * hem + 3, 3)}" fill="url(#gBlood)" opacity="${f1(0.75 * hem)}" filter="url(#fBlur)"/>`;
   if (!P.clips) { // buckle: crumple bumps
     body += boneShape(); const b = 6 * k;
-    body += `<path d="M146 84 q7 ${-b} 14 0 q7 ${-b} 14 0 M146 116 q7 ${b} 14 0 q7 ${b} 14 0" stroke="${C.cortex}" stroke-width="4" fill="none"/>`;
+    body += `<path d="M144 85 q8 ${f1(-b)} 16 0 q8 ${f1(-b)} 16 0 M144 115 q8 ${f1(b)} 16 0 q8 ${f1(b)} 16 0" stroke="#f3ead3" stroke-width="4" fill="none"/><path d="M144 85 q8 ${f1(-b)} 16 0 q8 ${f1(-b)} 16 0 M144 115 q8 ${f1(b)} 16 0 q8 ${f1(b)} 16 0" stroke="#b39d73" stroke-width="1" fill="none"/>`;
   } else {
     P.clips.forEach((c, i) => {
       const last = i === P.clips.length - 1 && P.clips.length > 1;
       const tr = last ? (P.bend ? `rotate(${f1(-ang)} 160 84)` : `translate(${f1(dx)} ${f1(dy)}) rotate(${f1(ang)} 160 100)`) : '';
-      body += `<g clip-path="url(#${id}c${i})" transform="${tr}">${boneShape()}</g>`;
+      body += `<g transform="${tr}" filter="url(#fDrop)"><g clip-path="url(#${id}c${i})">${boneShape()}</g></g>`;
     });
     (P.frags || []).forEach((c, i) => {
       const sc = o.pattern === 'segmental' ? `translate(${f1(dx * 0.5)} ${f1(dy * 0.6 + 6 * k)}) rotate(${f1(ang * 0.4)} 160 100)` : o.pattern === 'avulsion' ? `translate(${f1(14 * k)} ${f1(-16 * k)}) rotate(${f1(20 * k)} 290 84)` : o.pattern === 'split2' ? `translate(${f1(4 * k)} ${f1(-10 * k)})` : `translate(${f1((i % 2 ? 6 : -4) * k + dx * 0.4)} ${f1((i < 2 ? -14 : 12) * k)}) rotate(${f1((i % 2 ? 18 : -14) * k)} 160 100)`;
-      body += `<g clip-path="url(#${id}f${i})" transform="${sc}">${boneShape()}</g>`;
+      body += `<g transform="${sc}" filter="url(#fDrop)"><g clip-path="url(#${id}f${i})">${boneShape()}</g></g>`;
     });
   }
-  if (P.line && t > 0.05) body += `<path d="${P.line}" stroke="${C.blood}" stroke-width="2" fill="none" opacity="${f1(sm(0.05, 0.3, t))}"/>`;
+  if (P.line && t > 0.05) body += `<path d="${P.line}" stroke="#3b0d12" stroke-width="1.3" fill="none" stroke-dasharray="4 1.5 2 1" opacity="${f1(0.8 * sm(0.05, 0.3, t))}"/>`;
   if (P.extra) body += P.extra;
   if (P.pull) body += `<path d="M${f1(300 + 14 * k)} ${f1(80 - 16 * k)} C 312 40, 300 24, 318 6" stroke="${C.tendon}" stroke-width="6" fill="none"/>` + lab(250, 30, 'Tendon pulls');
   if (red && t > 0.5) body += hardwareOverlay(tx);
-  body += ttl(P.n) + lab(8, 192, 'Proximal', 'start', C.mute) + lab(312, 192, 'Distal', 'end', C.mute) + lab(60, 140, 'Cortex', 'middle', C.mute) + lab(210, 140, 'Marrow', 'middle', C.mute);
+  body += ttl(P.n) + lab(8, 192, 'Proximal', 'start', C.mute) + lab(312, 192, 'Distal', 'end', C.mute) + lab(112, 78, 'Cortex (hard outer bone)', 'start', C.mute) + lab(196, 130, 'Marrow cavity', 'start', C.mute) + lab(40, 162, 'Spongy bone', 'middle', C.mute);
   const cap = t < 0.05 ? `Healthy long bone: a hard outer cortex around a marrow cavity, with spongy bone in the ends. Next: ${P.n.toLowerCase()}.`
     : red && t > 0.5 ? `Treatment holds the pieces in line so the bone can heal. ${P.why}`
     : t < 0.6 ? `${P.why} Blood vessels in the bone tear and a fracture haematoma forms (dark red).`
@@ -104,70 +164,97 @@ function hardwareOverlay(tx) {
 }
 
 // ---------- bone tissue (microstructure) ----------
+function osteons(y0, y1, seed) {
+  let g = '';
+  const rows = Math.max(1, Math.round((y1 - y0) / 17)); for (let i = 0; i < 19 * rows; i++) { const row = Math.floor(i / 19), x = (i % 19) * 17.5 + (row % 2) * 8.7 + (rnd(seed + i) - 0.5) * 5, y = y0 + 9 + row * 17 + (rnd(seed + i + 50) - 0.5) * 5, r = 7 + rnd(seed + i + 90) * 2.5;
+    g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#efe4c8" stroke="#cdb88f" stroke-width="0.8"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 0.66)}" fill="none" stroke="#d8c7a0" stroke-width="0.6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 0.36)}" fill="none" stroke="#d8c7a0" stroke-width="0.6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.8" fill="#b8323a"/>`;
+    for (let j = 0; j < 4; j++) { const a = rnd(seed + i * 4 + j) * 6.28, rr = r * (0.5 + 0.3 * (j % 2)); g += `<ellipse cx="${f1(x + Math.cos(a) * rr)}" cy="${f1(y + Math.sin(a) * rr)}" rx="0.9" ry="0.5" fill="#8d7752"/>`; } }
+  return g;
+}
+function trabNet(thin, seed) {
+  // an irregular lattice of struts with marrow in between
+  const P = []; for (let i = 0; i < 46; i++) P.push([6 + (i % 12) * 28 + (rnd(seed + i) - 0.5) * 18, 108 + Math.floor(i / 12) * 26 + (rnd(seed + i + 70) - 0.5) * 14]);
+  let g = '';
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]); if (d < 34 && rnd(seed + i * 7 + j) < 0.62 + 0.2 * thin) { const w = (3.2 + rnd(i + j) * 2.4) * thin; if (w < 0.7) continue; const mx = (P[i][0] + P[j][0]) / 2 + (rnd(i * j + 3) - 0.5) * 6, my = (P[i][1] + P[j][1]) / 2 + (rnd(i * j + 5) - 0.5) * 6;
+    g += `<path d="M${f1(P[i][0])} ${f1(P[i][1])} Q${f1(mx)} ${f1(my)} ${f1(P[j][0])} ${f1(P[j][1])}" stroke="#ead9b2" stroke-width="${f1(w)}" stroke-linecap="round" fill="none"/>`; } }
+  for (const [x, y] of P) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2.6 * thin + 0.4)}" fill="#ead9b2"/>`;
+  return `<g filter="url(#fDrop)">${g}</g>`;
+}
 export function bone(t, o) {
   const mode = o.mode || 'fracture'; const tx = o.tx || new Set(); const heal = tx.size > 0 && mode === 'fracture';
-  let b = `<rect x="0" y="22" width="${W}" height="8" fill="#d48a6e"/>` + lab(316, 20, 'Periosteum (living outer layer)', 'end', C.mute);
-  b += `<rect x="0" y="30" width="${W}" height="70" fill="${C.cortex}"/>`;
-  for (let x = 14; x < W; x += 30) for (const y of [48, 80]) { const xx = x + (y === 80 ? 15 : 0); b += `<circle cx="${xx}" cy="${y}" r="12" fill="none" stroke="#d5c7a3" stroke-width="1"/><circle cx="${xx}" cy="${y}" r="7" fill="none" stroke="#d5c7a3" stroke-width="1"/><circle cx="${xx}" cy="${y}" r="2.2" fill="${C.art}"/>`; }
-  b += `<rect x="0" y="100" width="${W}" height="100" fill="${C.marrow}" opacity="0.75"/>`;
-  const thin = mode === 'osteoporosis' ? 1 - 0.65 * sm(0, 1, t) : 1;
-  for (let i = 0; i < 16; i++) { const x = 10 + i * 20; b += `<path d="M${x} 102 L${x + 14} 140 L${x - 4} 176 M${x + 14} 140 L${x + 26} 196" stroke="${C.cortex}" stroke-width="${f1(4 * thin)}" fill="none" stroke-linecap="round"/>`; }
-  b += lab(8, 118, 'Spongy (cancellous) bone and marrow', 'start', C.ink) + lab(8, 44, 'Cortical bone: osteons with a central blood vessel', 'start', '#5a4a2a');
+  const thin = mode === 'osteoporosis' ? 1 - 0.6 * sm(0, 1, t) : 1;
+  const cb = f1(100 - 26 * (1 - thin)); let b = `<rect x="0" y="${cb}" width="${W}" height="${f1(200 - cb)}" fill="url(#gRedMar)"/><rect x="0" y="${cb}" width="${W}" height="${f1(200 - cb)}" fill="url(#pFat2)"/>`;
+  b += trabNet(thin, 1);
+  b += `<rect x="0" y="${f1(30)}" width="${W}" height="${f1(70 - 26 * (1 - thin))}" fill="#e6d7b4"/><g clip-path="url(#${thin < 0.9 ? 'cpCortexT' : 'cpCortex'})"><g transform="translate(0 0)">${osteons(30, 100 - 26 * (1 - thin), 3)}</g></g>`;
+  if (thin < 0.9) for (let i = 0; i < 18; i++) b += `<ellipse cx="${f1(10 + rnd(i + 300) * 300)}" cy="${f1(36 + rnd(i + 330) * (60 - 26 * (1 - thin)))}" rx="${f1(2 + 4 * (1 - thin) * rnd(i))}" ry="${f1(1.5 + 3 * (1 - thin))}" fill="#3a2a22" opacity="0.7"/>`;
+  b += `<rect x="0" y="22" width="${W}" height="8" fill="url(#gPeri)"/><path d="M0 26 Q80 23 160 26 T320 26" stroke="#b8323a" stroke-width="1" fill="none" opacity="0.7"/>`;
+  b += `<rect x="0" y="0" width="${W}" height="200" fill="url(#gShade)" opacity="0.6"/>`;
+  b += lab(316, 18, 'Periosteum (living outer layer)', 'end', C.mute) + lab(8, 112, 'Spongy bone and marrow', 'start', C.ink) + lab(8, 44, 'Cortical bone: osteons around blood vessels', 'start', '#5a4a2a');
   let cap;
   if (mode === 'fracture') {
     const k = sm(0.05, 0.6, t);
-    if (k > 0) { b += `<path d="M150 22 L158 46 L148 66 L162 88 L154 100 L160 ${f1(100 + 90 * k)}" stroke="${C.bg}" stroke-width="${f1(3 + 6 * k)}" fill="none"/>`; b += `<ellipse cx="158" cy="${f1(110 + 30 * k)}" rx="${f1(40 * k)}" ry="${f1(30 * k)}" fill="${C.blood}" opacity="0.7"/>`; }
+    if (k > 0) { b += `<path d="${blob(158, 120 + 20 * k, 46 * k + 1, 40 * k + 1, 71)}" fill="url(#gBlood)" opacity="0.8" filter="url(#fBlur)"/>`; b += `<path d="M150 22 L158 46 L148 66 L162 88 L154 100 L164 128 L156 ${f1(100 + 90 * k)}" stroke="#1a0a0c" stroke-width="${f1(2 + 5 * k)}" fill="none" stroke-linejoin="bevel"/>`; }
     if (k > 0.3) b += `<path d="M138 22 l10 -6 M170 22 l-8 -7" stroke="#d48a6e" stroke-width="3"/>`;
-    if (heal && t > 0.5) b += `<path d="M120 22 Q158 -2 196 22 L196 100 Q158 112 120 100 Z" fill="${C.callus}" opacity="0.55"/>` + lab(158, 12, 'Callus bridges the gap', 'middle');
+    if (heal && t > 0.5) b += `<path d="M116 24 Q158 -4 200 24 L198 102 Q158 116 118 102 Z" fill="url(#pCallus)" opacity="0.85"/>` + lab(158, 12, 'Callus bridges the gap', 'middle');
     cap = t < 0.05 ? 'Close-up of bone tissue. The cortex is built from osteons, tiny tubes of bone around a blood vessel. Inside is spongy bone and marrow.'
       : heal && t > 0.5 ? 'Healing: the haematoma becomes soft callus (cartilage and fibrous tissue), then hard woven bone, then remodels over months. Holding the bone still lets this happen.'
       : 'The crack runs through the cortex and spongy bone. The periosteum tears, vessels bleed, and a haematoma forms. Inflammation starts the healing process within hours.';
   } else if (mode === 'osteoporosis') {
     cap = 'Osteoporosis: the struts of spongy bone thin and disconnect, and the cortex gets thinner, so ordinary loads can break the bone.';
   } else if (mode === 'bruise') {
-    b += `<ellipse cx="160" cy="130" rx="${f1(90 * sm(0, 0.8, t))}" ry="${f1(50 * sm(0, 0.8, t))}" fill="#6aa6d6" opacity="0.45"/>`;
+    b += `<path d="${blob(160, 140, 100 * sm(0, 0.8, t) + 1, 50 * sm(0, 0.8, t) + 1, 21)}" fill="#7fb6e0" opacity="0.45" filter="url(#fBlur)"/>`; for (let i = 0; i < 10 * sm(0, 0.8, t); i++) b += `<path d="M${f1(110 + rnd(i + 500) * 100)} ${f1(120 + rnd(i + 520) * 50)} l3 4 l-2 3" stroke="#3b0d12" stroke-width="1.2" fill="none"/>`;
     cap = 'Bone bruise: tiny breaks in the spongy bone struts fill with fluid and blood. It shows on MRI but not on X-ray and can take months to settle.';
   } else if (mode === 'infarct') {
-    b += `<ellipse cx="160" cy="140" rx="${f1(100 * sm(0, 0.8, t))}" ry="${f1(48 * sm(0, 0.8, t))}" fill="${C.dead}" opacity="0.75"/>`;
+    b += `<path d="${blob(160, 145, 110 * sm(0, 0.8, t) + 1, 48 * sm(0, 0.8, t) + 1, 31)}" fill="#8a8f99" opacity="0.7" style="mix-blend-mode:color"/><path d="${blob(160, 145, 110 * sm(0, 0.8, t) + 1, 48 * sm(0, 0.8, t) + 1, 31)}" fill="#5b6170" opacity="0.45"/>`;
     cap = 'Bone infarction or avascular necrosis: blood supply is cut off, bone cells and marrow die (grey), and the weakened bone can later collapse.';
   } else if (mode === 'tumor') {
-    const k = sm(0, 0.9, t); b += `<path d="M${f1(160 - 90 * k)} 160 Q160 ${f1(160 - 140 * k)} ${f1(160 + 90 * k)} 160 Q160 ${f1(160 + 40 * k)} ${f1(160 - 90 * k)} 160Z" fill="${C.tumor}" opacity="0.8"/>`;
+    const k = sm(0, 0.9, t); b += `<path d="${blob(160, 120, 90 * k + 1, 70 * k + 1, 41)}" fill="url(#gTum)" opacity="0.92"/>`; for (let i = 0; i < 40 * k; i++) b += `<circle cx="${f1(160 + (rnd(i + 600) - 0.5) * 150 * k)}" cy="${f1(120 + (rnd(i + 640) - 0.5) * 100 * k)}" r="1.4" fill="#4b2d7a" opacity="0.7"/>`;
     for (let i = 0; i < 7; i++) b += `<line x1="${120 + i * 12}" y1="22" x2="${116 + i * 13}" y2="${f1(22 - 16 * k)}" stroke="#d48a6e" stroke-width="1.5"/>`;
     cap = 'Bone tumour: abnormal tissue (purple) replaces normal bone from the inside, thins the cortex and lifts the periosteum (spiky "sunburst" reaction). Weakened bone can break with little force.';
   } else if (mode === 'infection') {
     const k = sm(0, 0.9, t) * (tx.has('abx') || tx.has('drain') ? 0.35 : 1);
-    b += `<ellipse cx="160" cy="140" rx="${f1(80 * k)}" ry="${f1(40 * k)}" fill="${C.pus}" opacity="0.85"/>`;
-    for (let i = 0; i < 26 * k; i++) b += `<circle cx="${f1(110 + (i * 37) % 100)}" cy="${f1(125 + (i * 23) % 30)}" r="2" fill="#5c6b1f"/>`;
-    if (k > 0.5) b += `<rect x="146" y="40" width="26" height="40" fill="${C.dead}"/>` + lab(176, 64, 'Dead bone (sequestrum)', 'start', C.bg);
+    b += `<path d="${blob(160, 145, 84 * k + 1, 40 * k + 1, 51)}" fill="url(#gPus)" opacity="0.9"/>`;
+    for (let i = 0; i < 40 * k; i++) b += `<circle cx="${f1(160 + (rnd(i + 700) - 0.5) * 140 * k)}" cy="${f1(145 + (rnd(i + 740) - 0.5) * 60 * k)}" r="${f1(1.2 + rnd(i) * 1.2)}" fill="#f6f3df" stroke="#6f7a2a" stroke-width="0.5"/>`;
+    if (k > 0.5) b += `<path d="${blob(158, 62, 16, 20, 61)}" fill="#7c808a" stroke="#4b4f58"/>` + lab(180, 66, 'Dead bone (sequestrum)', 'start');
     cap = 'Osteomyelitis: bacteria (dots) multiply in the marrow, pus builds up under pressure and cuts off blood flow, killing a piece of bone. Antibiotics and drainage clear it.';
   }
   return {svg:wrap(b + ttl(mode === 'fracture' ? 'Inside the bone' : 'Bone tissue close-up'), 'bone tissue'), cap};
 }
 
-// ---------- muscle fibres ----------
+// ---------- muscle fibres (a bundle cut across at the left end) ----------
+function tube(x0, x1, y, h, ph, amp) {
+  let top = '', bot = '';
+  for (let x = x0; x <= x1; x += 8) { const w = Math.sin(x / 40 + ph) * amp; top += `${x === x0 ? 'M' : 'L'}${x} ${f1(y + w)} `; bot = `L${x} ${f1(y + h + w)} ` + bot; }
+  return top + bot + 'Z';
+}
 export function muscle(t, o) {
   const mode = o.mode || 'tear'; const g = o.grade || 2; const tx = o.tx || new Set();
-  let b = `<rect width="${W}" height="${H}" fill="#2a1a1a"/>`; const N = 9; const k = sm(0.05, 0.9, t);
+  let b = `<rect width="${W}" height="${H}" fill="url(#gSoft)"/>`; const N = 12; const k = sm(0.05, 0.9, t);
   const torn = mode === 'tear' ? Math.round(N * (g >= 3 ? 1 : g === 2 ? 0.5 : 0.15) * k) : 0;
   const swell = mode === 'swell' ? k * (tx.has('fasciotomy') ? 0.3 : 1) : 0, atro = mode === 'atrophy' ? k : 0;
+  const fill = mode === 'inflame' ? 'url(#gFibreI)' : 'url(#gFibre)';
+  const sp = 12.5 + 3 * swell, h0 = 10.5 * (1 - 0.45 * atro) + 1.5 * swell;
+  if (swell) b += `<rect x="60" y="22" width="260" height="170" fill="#6fa6d8" opacity="${f1(0.25 * swell)}"/>`;
   for (let i = 0; i < N; i++) {
-    const y = 30 + i * (12 + 5 * swell); const h = 10 * (1 - 0.5 * atro); const brk = i >= Math.floor((N - torn) / 2) && i < Math.floor((N - torn) / 2) + torn;
-    const col = mode === 'inflame' ? '#d65a4c' : 'url(#gFibre)';
-    const fade = mode === 'necrosis' ? `opacity="${f1(1 - 0.55 * k)}"` : '';
-    if (brk) { const gap = 14 + 26 * k * (g >= 3 ? 1 : 0.6); b += `<rect x="8" y="${f1(y)}" width="${f1(150 - gap / 2)}" height="${f1(h)}" rx="5" fill="${col}"/><rect x="${f1(162 + gap / 2)}" y="${f1(y)}" width="${f1(150 - gap / 2)}" height="${f1(h)}" rx="5" fill="${col}"/>`; }
-    else b += `<rect x="8" y="${f1(y)}" width="304" height="${f1(h)}" rx="5" fill="${col}" ${fade}/>`;
-    for (let x = 14; x < 310; x += 6) if (!brk || Math.abs(x - 160) > 20 + 13 * k) b += `<line x1="${x}" y1="${f1(y + 1)}" x2="${x}" y2="${f1(y + h - 1)}" stroke="#3a0d0b55" stroke-width="1.6"/><line x1="${x + 3}" y1="${f1(y + 1)}" x2="${x + 3}" y2="${f1(y + h - 1)}" stroke="#ffd0c440" stroke-width="0.8"/>`;
+    const y = 26 + i * sp; const brk = i >= Math.floor((N - torn) / 2) && i < Math.floor((N - torn) / 2) + torn; const ph = i * 0.7;
+    const gap = brk ? 10 + 30 * k * (g >= 3 ? 1 : 0.6) : 0; const fade = mode === 'necrosis' ? ` opacity="${f1(1 - 0.5 * k * ((i % 3) / 2))}"` : '';
+    const segs = brk ? [[62, 186 - gap / 2], [186 + gap / 2, 320]] : [[62, 320]];
+    for (const [x0, x1] of segs) { const d = tube(x0, x1, y, h0, ph, 1.5);
+      b += `<path d="${d}" fill="${fill}"${fade}/><path d="${d}" fill="url(#pStri)" opacity="0.55"/><path d="${d}" fill="none" stroke="#5a1814" stroke-width="0.6" opacity="0.6"/>`; }
+    if (brk) for (let j = 0; j < 5; j++) { const yy = y + 1.5 + j * h0 / 5; const L = 4 + rnd(i * 5 + j) * 10; b += `<path d="M${f1(186 - gap / 2)} ${f1(yy)} q${f1(L * 0.6)} ${f1((rnd(j + i) - 0.5) * 6)} ${f1(L)} ${f1((rnd(j + i + 9) - 0.5) * 8)} M${f1(186 + gap / 2)} ${f1(yy)} q${f1(-L * 0.6)} ${f1((rnd(j + i + 3) - 0.5) * 6)} ${f1(-L)} ${f1((rnd(j + i + 5) - 0.5) * 8)}" stroke="#c0453a" stroke-width="1.1" fill="none"/>`; }
+    for (let j = 0; j < 3; j++) { const nx = 80 + rnd(i * 3 + j) * 230; if (!brk || Math.abs(nx - 186) > gap / 2 + 4) b += `<ellipse cx="${f1(nx)}" cy="${f1(y + (j % 2 ? h0 - 1.2 : 1.2) + Math.sin(nx / 40 + ph) * 1.5)}" rx="3" ry="0.9" fill="#3d1a3a" opacity="0.8"/>`; }
+    if (i % 3 === 1) b += `<path d="${(() => { let d = ''; for (let x = 62; x <= 320; x += 8) d += `${x === 62 ? 'M' : 'L'}${x} ${f1(y + h0 + (sp - h0) / 2 + Math.sin(x / 40 + ph) * 1.5 + Math.sin(x / 9) * 0.6)} `; return d; })()}" stroke="#d63a3a" stroke-width="0.8" fill="none" opacity="0.8"/>`;
   }
-  if (torn) b += `<ellipse cx="160" cy="95" rx="${f1(22 + 14 * k)}" ry="${f1(40 * k)}" fill="${C.blood}" opacity="0.55"/>`;
-  if (swell) for (let i = 0; i < 40; i++) b += `<circle cx="${f1(10 + (i * 53) % 300)}" cy="${f1(44 + (i * 31) % (120 + 40 * swell))}" r="${f1(1.5 + 2.5 * swell)}" fill="#7fb2e6" opacity="0.7"/>`;
-  if (mode === 'inflame' || mode === 'necrosis') for (let i = 0; i < 30 * k; i++) b += `<circle cx="${f1(14 + (i * 67) % 290)}" cy="${f1(40 + (i * 29) % 120)}" r="2.2" fill="${mode === 'necrosis' ? '#5a2a14' : '#f4f1e8'}" opacity="0.9"/>`;
-  // sarcomere zoom
-  const sx = 214, sy = 152, cz = mode === 'necrosis' || mode === 'contracture' ? 0.55 * k : 0;
-  b += `<rect x="${sx - 4}" y="${sy - 8}" width="110" height="52" rx="6" fill="#0b0f14" stroke="#2c3640"/>`;
-  const zl = sx + 6 + 20 * cz, zr = sx + 96 - 20 * cz;
-  b += `<line x1="${f1(zl)}" y1="${sy - 4}" x2="${f1(zl)}" y2="${sy + 40}" stroke="${C.ink}" stroke-width="2"/><line x1="${f1(zr)}" y1="${sy - 4}" x2="${f1(zr)}" y2="${sy + 40}" stroke="${C.ink}" stroke-width="2"/>`;
-  for (const yy of [sy + 4, sy + 14, sy + 24, sy + 34]) { b += `<line x1="${f1(zl)}" y1="${yy}" x2="${f1(zl + 36)}" y2="${yy}" stroke="#7fc7ae" stroke-width="1.5"/><line x1="${f1(zr - 36)}" y1="${yy}" x2="${f1(zr)}" y2="${yy}" stroke="#7fc7ae" stroke-width="1.5"/><line x1="${sx + 28}" y1="${yy + 5}" x2="${sx + 74}" y2="${yy + 5}" stroke="#e85c40" stroke-width="3"/>`; }
-  b += lab(sx + 50, sy + 54, 'Sarcomere: actin (green), myosin (red)', 'middle', C.mute).replace('font-size="10.5"', 'font-size="8.5"');
+  // cut end: fibres in cross-section, wrapped in connective tissue
+  b += `<path d="M8 22 Q4 110 10 192 L62 192 Q58 110 62 22Z" fill="#e2b3a8"/>`;
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 4; c++) { const cx = 16 + c * 12.5 + (r % 2) * 6, cy = 30 + r * 13.5 * (1 + 0.15 * swell); if (cy > 188 || cx > 60) continue; const rr = 6.6 * (1 - 0.45 * atro * (0.6 + 0.4 * rnd(r * 4 + c))) + 1.2 * swell;
+    let p = ''; for (let q = 0; q < 6; q++) { const a = q / 6 * 6.283 + rnd(r + c * 7) * 0.5, m = rr * (0.85 + 0.25 * rnd(r * 9 + c * 3 + q)); p += `${q ? 'L' : 'M'}${f1(cx + Math.cos(a) * m)} ${f1(cy + Math.sin(a) * m)}`; }
+    b += `<path d="${p}Z" fill="${mode === 'inflame' ? '#d86a5c' : '#c24a3e'}" stroke="#8b2a24" stroke-width="0.6"/><circle cx="${f1(cx + rr * 0.6)}" cy="${f1(cy - rr * 0.4)}" r="1" fill="#3d1a3a"/>`; }
+  b += `<path d="M8 22 Q4 110 10 192 L62 192 Q58 110 62 22Z" fill="url(#gShadeH)"/>`;
+  if (torn) b += `<path d="${blob(186, 26 + N * sp / 2, 22 + 14 * k, 40 * k + 6, 81)}" fill="url(#gBlood)" opacity="0.7" filter="url(#fBlur)"/>`;
+  if (swell) for (let i = 0; i < 40; i++) b += `<circle cx="${f1(66 + rnd(i + 900) * 250)}" cy="${f1(26 + rnd(i + 940) * 160)}" r="${f1(1.2 + 2 * swell * rnd(i))}" fill="#bfe0ff" opacity="0.75"/>`;
+  if (mode === 'inflame' || mode === 'necrosis') for (let i = 0; i < 34 * k; i++) b += `<circle cx="${f1(66 + rnd(i + 960) * 250)}" cy="${f1(26 + rnd(i + 990) * 160)}" r="${f1(1.6 + rnd(i) * 1.2)}" fill="${mode === 'necrosis' ? '#5a2a14' : '#f6f3ea'}" stroke="${mode === 'necrosis' ? 'none' : '#6a5aa0'}" stroke-width="0.6" opacity="0.95"/>`;
+  b += lab(36, 198, 'Cut end', 'middle', C.mute);
   b += ttl(mode === 'swell' ? 'Muscle fibres swelling' : mode === 'atrophy' ? 'Muscle fibres wasting' : mode === 'necrosis' ? 'Muscle fibres breaking down' : mode === 'inflame' ? 'Inflamed muscle and tendon tissue' : 'Muscle fibres');
   const cap = t < 0.05 ? 'Close-up of muscle: long fibres (cells) packed in bundles. Each fibre is full of sarcomeres, where actin and myosin slide past each other to contract.'
     : mode === 'tear' ? `${g >= 3 ? 'Grade 3: all fibres tear and the ends pull apart' : g === 2 ? 'Grade 2: about half the fibres tear' : 'Grade 1: a few fibres tear'}, usually where muscle meets tendon. Torn vessels bleed into the gap (bruising). ${tx.size ? 'Treatment lets scar tissue bridge the gap, then rehab rebuilds strength.' : ''}`
@@ -291,71 +378,156 @@ export function compartment(t, o) {
   return {svg:wrap(b, 'compartment'), cap};
 }
 
-// ---------- nerve ----------
+// ---------- nerve (outer sheath cut open to show the fascicles, end-on view at right) ----------
 export function nerve(t, o) {
-  const k = sm(0.05, 0.9, t) * ((o.tx || new Set()).size ? 0.3 : 1); const squeeze = 1 - 0.7 * k;
-  let b = '';
-  for (let x = 10; x < 310; x += 34) { const mid = Math.abs(x + 15 - 160) < 40; const hh = mid ? 22 * squeeze : 22; b += `<rect x="${x}" y="${f1(70 - hh / 2)}" width="30" height="${f1(hh)}" rx="10" fill="url(#gMyelin)" stroke="#b8a980" stroke-width="0.8"/>`; }
-  b += `<path d="M10 70 L310 70" stroke="${C.nerve}" stroke-width="${f1(3)}"/>`;
-  b += `<path d="M120 ${f1(70 - 30 + 14 * k)} L200 ${f1(70 - 30 + 14 * k)} M120 ${f1(70 + 30 - 14 * k)} L200 ${f1(70 + 30 - 14 * k)}" stroke="#8fa3b5" stroke-width="6" opacity="${f1(k)}"/>`;
-  const pulses = [40, 90, 230, 280].filter(x => k < 0.5 || x < 140);
-  for (const x of pulses) b += `<circle cx="${x}" cy="70" r="5" fill="#ffe66a"/>`;
-  b += `<g transform="translate(160 150)"><ellipse rx="${f1(42 * (1 + 0.4 * k))}" ry="${f1(30 * squeeze)}" fill="#c9b78a"/>`;
-  for (const [x, y] of [[-20, -8], [0, -10], [20, -6], [-14, 10], [8, 10], [26, 8]]) b += `<ellipse cx="${f1(x * (1 + 0.3 * k))}" cy="${f1(y * squeeze)}" rx="${f1(8 * (1 + 0.3 * k))}" ry="${f1(7 * squeeze)}" fill="url(#gNerve)" stroke="#f3e7c4" stroke-width="1.2"/>`;
-  b += `</g>` + ttl('Nerve close-up') + lab(240, 140, 'Cross-section: fascicles', 'start', C.mute) + lab(10, 104, 'Myelin speeds the signal (yellow pulses)', 'start', C.mute);
-  const cap = t < 0.05 ? 'A nerve is a cable of axons wrapped in myelin and grouped in fascicles. Signals jump quickly from gap to gap along the myelin.'
-    : k < 0.5 ? 'Pressure or stretch first squeezes the small blood vessels of the nerve: tingling and numbness that come and go.'
-    : 'Ongoing compression flattens the fascicles and damages myelin, so signals slow or stop: constant numbness, then weakness and muscle wasting.';
+  const k = sm(0.05, 0.9, t) * ((o.tx || new Set()).size ? 0.3 : 1);
+  const sq = x => 1 - 0.55 * k * Math.exp(-((x - 150) ** 2) / 900) + 0.25 * k * Math.exp(-((x - 96) ** 2) / 500); // squeezed under the band, swollen above it
+  let b = `<rect width="${W}" height="${H}" fill="url(#gSoft)"/>`;
+  const R = 42, cy = 96;
+  const outline = (r, x0 = 8, x1 = 236) => { let top = '', bot = ''; for (let x = x0; x <= x1; x += 6) { top += `${x === x0 ? 'M' : 'L'}${x} ${f1(cy - r * sq(x))} `; bot = `L${x} ${f1(cy + r * sq(x))} ` + bot; } return top + bot + 'Z'; };
+  b += `<path d="${outline(R)}" fill="url(#gEpi)"/>`;
+  // fascicles running along the nerve
+  const F = [[-24, 9], [-6, 10], [14, 9], [30, 7], [-14, 8], [6, 8]];
+  F.forEach(([off, r], i) => { let top = '', bot = ''; for (let x = 8; x <= 236; x += 6) { const q = sq(x); const yc = cy + off * q * (i > 3 ? 0.6 : 1) + (i > 3 ? 18 * q : 0); top += `${x === 8 ? 'M' : 'L'}${x} ${f1(yc - r * q)} `; bot = `L${x} ${f1(yc + r * q)} ` + bot; }
+    const d = top + bot + 'Z'; b += `<path d="${d}" fill="url(#gFasc)" stroke="#c9a74e" stroke-width="0.8"/><path d="${d}" fill="url(#pAxon)" opacity="0.5"/>`; });
+  // blood vessels on the surface
+  b += `<path d="${(() => { let d = ''; for (let x = 8; x <= 236; x += 6) d += `${x === 8 ? 'M' : 'L'}${x} ${f1(cy - R * sq(x) + 6 + Math.sin(x / 17) * 3)} `; return d; })()}" stroke="#c4313c" stroke-width="1.6" fill="none" opacity="${f1(1 - 0.6 * k)}"/>`;
+  b += `<path d="${outline(R)}" fill="url(#gShade)"/>`;
+  // squeezing band (ligament or retinaculum)
+  if (k > 0.02) b += `<rect x="128" y="${f1(cy - R - 14)}" width="44" height="${f1(2 * R + 28)}" rx="8" fill="url(#gTendon)" opacity="${f1(Math.min(1, k * 2))}" stroke="#bfae8a"/>` + lab(150, f1(cy + R + 30), 'Tight band presses', 'middle');
+  // pulses along myelinated axons
+  const pulses = [30, 70, 110, 190, 220].filter(x => k < 0.5 || x < 128);
+  for (const x of pulses) b += `<circle cx="${x}" cy="${f1(cy - 4 * sq(x))}" r="3.5" fill="#fff4a0" filter="url(#fSoft)"/>`;
+  // end-on cross-section
+  const ex = 276, ey = 96, ef = 1 - 0.35 * k;
+  b += `<ellipse cx="${ex}" cy="${ey}" rx="${f1(38 * (1 + 0.15 * k))}" ry="${f1(42 * ef)}" fill="url(#gEpi)" stroke="#d8c6a0"/>`;
+  [[-14, -14, 11], [10, -18, 10], [-16, 10, 10], [8, 8, 12], [22, -2, 7], [-2, 26, 7]].forEach(([x, y, r], i) => {
+    b += `<ellipse cx="${f1(ex + x * (1 + 0.15 * k))}" cy="${f1(ey + y * ef)}" rx="${f1(r * (1 + 0.1 * k))}" ry="${f1(r * ef)}" fill="url(#gFasc)" stroke="#f6edd2" stroke-width="1.6"/>`;
+    for (let j = 0; j < 9; j++) { const a = j * 2.4, m = r * 0.7 * Math.sqrt((j + 0.5) / 9); b += `<circle cx="${f1(ex + x * (1 + 0.15 * k) + Math.cos(a) * m)}" cy="${f1(ey + y * ef + Math.sin(a) * m * ef)}" r="1.1" fill="#fffbe8" stroke="#b38a2a" stroke-width="0.4"/>`; }
+  });
+  b += `<circle cx="${ex + 26}" cy="${ey + 20 * ef}" r="2.6" fill="#c4313c"/>`;
+  b += ttl('Nerve close-up') + lab(276, 160, 'Cut end: fascicles', 'middle', C.mute) + lab(10, 190, 'Bundles of axons (fascicles) inside a protective sheath', 'start', C.mute);
+  const cap = t < 0.05 ? 'A peripheral nerve is a cable: thousands of axons, many wrapped in myelin, grouped in bundles (fascicles) inside a tough sheath that carries its own small blood vessels. Signals (glowing pulses) jump quickly along the myelin.'
+    : k < 0.5 ? 'A tight band (ligament, scar or swelling) starts to press on the nerve. Its small blood vessels are squeezed first: tingling and numbness that come and go, often at night.'
+    : 'Ongoing compression flattens the fascicles under the band and the nerve swells just above it. Myelin is damaged, so signals slow or stop: constant numbness, then weakness and muscle wasting.';
   return {svg:wrap(b, 'nerve'), cap};
 }
 
-// ---------- spine segment (side view) ----------
+// ---------- spine segment (side cut through the middle of the lumbar spine) ----------
+const X0 = 54, X1 = 146;
+function vbody(y0, y1, opt = {}) {
+  // vertebral body with a waisted front, cortical rim, endplates and vertical trabeculae
+  const fy = opt.frontTop ?? y0, by = opt.backTop ?? y0; const yb = y1;
+  const d = `M${X0} ${f1(fy + 4)} Q${X0} ${f1(fy)} ${X0 + 6} ${f1(fy)} L${X1 - 4} ${f1(by)} Q${X1} ${f1(by)} ${X1} ${f1(by + 4)} L${X1} ${yb - 4} Q${X1} ${yb} ${X1 - 4} ${yb} L${X0 + 6} ${yb} Q${X0} ${yb} ${X0} ${yb - 4} Q${X0 + 6} ${f1((fy + yb) / 2)} ${X0} ${f1(fy + 4)}Z`;
+  const id = 'vb' + (++uid);
+  let v = `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#gBone)"/>`;
+  v += `<g clip-path="url(#${id})"><rect x="${X0}" y="${Math.min(fy, by) - 2}" width="${X1 - X0}" height="${yb - Math.min(fy, by) + 4}" fill="url(#pVert)" opacity="0.8"/><rect x="${X0}" y="0" width="${X1 - X0}" height="200" fill="url(#pTrab)" opacity="0.35"/><rect x="${X0}" y="0" width="${X1 - X0}" height="200" fill="url(#gShadeH)"/></g>`;
+  if (opt.cement) v += `<g clip-path="url(#${id})"><path d="${blob((X0 + X1) / 2, (Math.min(fy, by) + yb) / 2, 30, (yb - Math.min(fy, by)) / 2.6, 7)}" fill="#f4f6f2" stroke="#d5dad6"/></g>`;
+  v += `<path d="${d}" fill="none" stroke="#b49c6e" stroke-width="2.2"/>`;
+  v += `<path d="M${X0 + 3} ${f1(fy + 1.5)} L${X1 - 3} ${f1(by + 1.5)} M${X0 + 3} ${yb - 1.5} L${X1 - 3} ${yb - 1.5}" stroke="#cdb98f" stroke-width="1.6"/>`;
+  return v;
+}
+function post(y0, opt = {}) {
+  // lamina and spinous process behind the canal, with the facet joint
+  const d = `M180 ${y0 + 6} L198 ${y0 + 2} Q232 ${y0 + 4} 256 ${y0 + 20} Q262 ${y0 + 30} 252 ${y0 + 36} Q226 ${y0 + 34} 204 ${y0 + 40} L180 ${y0 + 42} Q176 ${y0 + 24} 180 ${y0 + 6}Z`;
+  const id = 'po' + (++uid);
+  let p = `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#gBone)"/><g clip-path="url(#${id})"><rect x="176" y="${y0}" width="90" height="46" fill="url(#pTrab)" opacity="0.5"/></g><path d="${d}" fill="none" stroke="#b49c6e" stroke-width="1.8"/>`;
+  if (opt.pars) p += `<path d="M186 ${y0 + 8} l5 10 l-3 6 l5 12" stroke="#2a0d10" stroke-width="2" fill="none"/>`;
+  return p;
+}
+function disc(y0, y1, bulge = 0, ext = 0, opt = {}) {
+  const h = y1 - y0, my = (y0 + y1) / 2;
+  let g = `<path d="M${X0 + 2} ${y0} L${X1 - 2} ${y0} Q${f1(X1 + 4 + 8 * bulge)} ${f1(my)} ${X1 - 2} ${y1} L${X0 + 2} ${y1} Q${X0 - 5} ${f1(my)} ${X0 + 2} ${y0}Z" fill="url(#gDisc)" stroke="#9fb8bf" stroke-width="0.8"/>`;
+  for (let i = 1; i < 4; i++) g += `<path d="M${X0 + 2 + i * 7} ${y0 + 1} Q${X0 - 2 + i * 7} ${f1(my)} ${X0 + 2 + i * 7} ${y1 - 1} M${X1 - 2 - i * 7} ${y0 + 1} Q${X1 + 2 - i * 7} ${f1(my)} ${X1 - 2 - i * 7} ${y1 - 1}" stroke="#a9c3ca" stroke-width="0.7" fill="none"/>`;
+  const nx = 104 + 34 * ext, nrx = 15 + 10 * ext;
+  g += `<ellipse cx="${f1(nx)}" cy="${f1(my)}" rx="${f1(nrx)}" ry="${f1(h * (opt.flat ? 0.18 : 0.32) + 2 * ext)}" fill="url(#gNuc)"/>`;
+  if (ext > 0.05) g += `<path d="${blob(X1 + 8 + 6 * ext, my + 3, 6 + 9 * ext, 4 + 5 * ext, 11)}" fill="url(#gNuc)" stroke="#9fb8bf" stroke-width="0.6"/>`;
+  return g;
+}
 export function spine(t, o) {
-  const mode = o.mode || 'wedge'; const tx = o.tx || new Set(); const k = sm(0.05, 0.9, t) * (tx.has('kypho') || tx.has('rods') ? 0.4 : 1);
-  let b = '';
-  const body = (y, h, mid) => {
-    if (!mid) return `<rect x="70" y="${y}" width="90" height="${h}" rx="8" fill="url(#gBone)" stroke="#bfae87"/><rect x="76" y="${y + 5}" width="78" height="${h - 10}" rx="6" fill="url(#pTrab)" opacity="0.5"/>`;
-    if (mode === 'wedge') return `<path d="M70 ${y} L160 ${f1(y + 30 * k)} L160 ${y + h} L70 ${y + h} Z" fill="${C.bone}"/>`;
-    if (mode === 'burst') return `<path d="M${f1(70 - 10 * k)} ${f1(y + 14 * k)} L${f1(160 + 6 * k)} ${f1(y + 16 * k)} L${f1(166 + 18 * k)} ${f1(y + h / 2)} L${f1(160 + 6 * k)} ${y + h} L${f1(70 - 10 * k)} ${y + h} Z" fill="${C.bone}" stroke="${C.bg}" stroke-width="2"/><path d="M160 ${y + 20} l${f1(22 * k)} 6 l-4 12 l${f1(-20 * k)} -4Z" fill="${C.bone}"/>`;
-    return `<rect x="70" y="${y}" width="90" height="${h}" rx="8" fill="url(#gBone)" stroke="#bfae87"/><rect x="76" y="${y + 5}" width="78" height="${h - 10}" rx="6" fill="url(#pTrab)" opacity="0.5"/>`;
-  };
-  const slip = mode === 'listhesis' ? 22 * k : mode === 'facet' ? 30 * k : 0;
-  b += `<g transform="translate(${f1(-slip)} 0)">${body(16, 44, false)}<path d="M160 26 L196 22 L230 40 L200 52 L160 50Z" fill="url(#gBone)" stroke="#bfae87"/></g>`;
-  b += `<rect x="72" y="60" width="86" height="12" rx="4" fill="${C.cart}"/>`;
-  b += body(72, 48, true) + `<path d="M160 82 L196 78 L${f1(230 + (mode === 'chance' ? 20 * k : 0))} ${f1(96 - (mode === 'chance' ? 16 * k : 0))} L200 108 L160 106Z" fill="${C.cortex}"/>`;
-  const disc = mode === 'disc' ? k : 0;
-  b += `<path d="M72 120 L158 120 Q${f1(170 + 34 * disc)} 126 158 132 L72 132 Z" fill="${C.cart}"/><ellipse cx="${f1(126 + 30 * disc)}" cy="126" rx="${f1(14 + 8 * disc)}" ry="4" fill="#e6c9a8"/>`;
-  b += body(132, 44, false) + `<path d="M160 142 L196 138 L230 156 L200 168 L160 166Z" fill="${C.cortex}"/>`;
-  const sten = mode === 'stenosis' ? 7 * k : 0, retro = mode === 'burst' ? 14 * k : 0;
-  b += `<path d="M${f1(172 + sten + retro * 0.3)} 0 L${f1(172 + sten + retro)} 98 L${f1(172 + sten)} 200 L${f1(190 - sten)} 200 L${f1(190 - sten)} 0 Z" fill="${C.nerve}" opacity="0.9"/>`;
-  if (mode === 'disc') b += `<path d="M190 126 Q212 ${f1(132 + 10 * k)} 236 ${f1(150 + 6 * k)}" stroke="${C.nerve}" stroke-width="4" fill="none"/>`;
-  if (tx.has('rods')) b += `<rect x="208" y="30" width="6" height="140" rx="3" fill="#c9ced6"/>` + [36, 92, 152].map(y => `<rect x="160" y="${y}" width="54" height="4" fill="#aeb4bd"/>`).join('');
-  if (tx.has('kypho') && mode === 'wedge') b += `<ellipse cx="115" cy="98" rx="30" ry="14" fill="#f4f4f0"/>`;
-  b += ttl({wedge:'Vertebral compression', burst:'Burst fracture', chance:'Flexion-distraction (Chance)', disc:'Disc herniation', listhesis:'Spondylolisthesis', facet:'Facet dislocation', stenosis:'Spinal stenosis'}[mode] || 'Spine close-up');
-  b += lab(116, 196, 'Front (vertebral bodies)', 'middle', C.mute) + lab(250, 16, 'Spinal canal', 'start', C.nerve);
-  const cap = t < 0.05 ? 'Side view of three vertebrae: bodies in front carry load, discs cushion them, and the spinal cord or nerve roots (yellow) run in the canal behind.'
-    : ({wedge:'Bending forward crushes the front of the vertebral body into a wedge. The back wall stays intact, so the cord is usually safe.',
-      burst:'Axial load explodes the whole body. Fragments of the back wall are pushed into the canal and can compress the cord.',
-      chance:'Flexion over a seatbelt pulls the back of the spine apart. These are unstable and often hide bowel injuries.',
-      disc:'The soft centre of the disc squeezes through a tear in its outer ring and presses on a nerve root, causing leg or arm pain.',
-      listhesis:'One vertebra slips forward on the one below, narrowing the canal and stretching nerve roots.',
-      facet:'The joints at the back lock out of place and the upper vertebra jumps forward, often injuring the cord.',
-      stenosis:'Thickened ligaments, bulging discs and arthritic joints narrow the canal, squeezing the nerves when standing and walking.'})[mode] || '';
+  const mode = o.mode || 'wedge'; const tx = o.tx || new Set(); const fixed = tx.has('kypho') || tx.has('rods');
+  const k = sm(0.05, 0.9, t) * (fixed ? 0.4 : 1);
+  let b = `<rect width="${W}" height="${H}" fill="url(#gSoft)"/><defs><clipPath id="cpLow"><polygon points="${jag([0, 83, 320, 83, 320, 200, 0, 200]).join(' ')}"/></clipPath><clipPath id="cpHigh"><polygon points="${jag([0, 0, 320, 0, 320, 83, 0, 83]).join(' ')}"/></clipPath></defs>`;
+  const V = [[6, 46], [58, 104], [116, 156], [168, 208]];
+  const slip = mode === 'listhesis' ? 16 * k : mode === 'facet' ? 24 * k : 0;
+  const kyph = mode === 'wedge' ? 13 * k : mode === 'chance' ? 14 * k : mode === 'burst' ? 6 * k : 0;
+  const sten = mode === 'stenosis' ? k : 0, retro = mode === 'burst' ? k : 0, hern = mode === 'disc' ? k : 0;
+  // spinal canal: dura, fluid and the nerves of the cauda equina
+  const cx0 = 150 + 4 * sten, cx1 = 178 - 6 * sten;
+  b += `<rect x="${f1(cx0)}" y="0" width="${f1(cx1 - cx0)}" height="200" fill="url(#gCsf)"/><path d="M${f1(cx0)} 0 V200 M${f1(cx1)} 0 V200" stroke="#d9d2c0" stroke-width="1.4"/>`;
+  for (let i = 0; i < 5; i++) { const x = cx0 + 5 + i * (cx1 - cx0 - 10) / 4; let d = `M${f1(x)} 0`; for (let y = 10; y <= 200; y += 10) { const push = hern * 12 * Math.exp(-((y - 112) ** 2) / 300) + retro * 14 * Math.exp(-((y - 66) ** 2) / 250); d += ` L${f1(Math.min(cx1 - 2, x + push * (1 - i / 8) + Math.sin(y / 23 + i * 1.7) * 1.4))} ${y}`; } b += `<path d="${d}" stroke="#f2d470" stroke-width="${f1(2.2 - 0.6 * sten)}" fill="none" opacity="0.9" stroke-linecap="round"/>`; }
+  // lower part (fixed)
+  b += vbody(V[3][0], V[3][1]) + post(V[3][0] + 2) + disc(156, 168, 0.3 * sten, 0, {flat:sten > 0.3}) + vbody(V[2][0], V[2][1]) + post(V[2][0] + 2, {pars:mode === 'listhesis' && k > 0.2});
+  b += disc(104, 116, 0.5 * sten + hern * 0.4, hern, {flat:sten > 0.3});
+  // injured middle vertebra
+  const mid = (() => {
+    if (mode === 'wedge') return vbody(V[1][0], V[1][1], {frontTop:V[1][0] + 22 * k, cement:tx.has('kypho')});
+    if (mode === 'burst') { let m = vbody(V[1][0], V[1][1], {frontTop:V[1][0] + 10 * k, backTop:V[1][0] + 8 * k}); m += `<path d="M${X1 - 6} ${f1(V[1][0] + 10 * k)} l${f1(4 + 16 * k)} 4 l-2 ${f1(14)} l${f1(-6 - 14 * k)} -2Z" fill="url(#gBone)" stroke="#b49c6e" filter="url(#fDrop)"/>`; m += `<path d="M78 ${V[1][0] + 14} l12 10 l-6 9 l14 8 M110 ${V[1][0] + 12} l-6 14 l10 6 l-4 12" stroke="#3b0d12" stroke-width="1.2" fill="none" opacity="${f1(k)}"/>`; return m; }
+    if (mode === 'chance') return `<g clip-path="url(#cpLow)">${vbody(V[1][0], V[1][1])}</g>`;
+    return vbody(V[1][0], V[1][1]);
+  })();
+  b += mid + (mode === 'chance' ? `<g clip-path="url(#cpLow)">${post(V[1][0] + 2)}</g>` : post(V[1][0] + 2));
+  if (mode === 'stenosis') b += `<path d="M180 ${60} Q${f1(176 - 10 * k)} 84 180 110 M180 118 Q${f1(176 - 10 * k)} 140 180 164" stroke="#e9cf6a" stroke-width="${f1(3 + 6 * k)}" fill="none" opacity="0.9"/>`;
+  else b += `<path d="M180 60 Q176 84 180 110 M180 118 Q176 140 180 164" stroke="#e9cf6a" stroke-width="3" fill="none" opacity="0.8"/>`;
+  // upper part moves as a block (slip forward, or tips forward over the injured level)
+  const pivot = mode === 'chance' ? `${X0} 84` : `${X1} ${V[1][0]}`;
+  b += `<g transform="translate(${f1(-slip)} ${f1(mode === 'chance' ? -4 * k : 0)}) rotate(${f1(-kyph)} ${pivot})">`;
+  b += disc(46, 58, 0.2 * sten, 0) + vbody(V[0][0], V[0][1]) + post(V[0][0] + 2, {}) + `<path d="M180 8 Q176 30 180 50" stroke="#e9cf6a" stroke-width="3" fill="none" opacity="0.8"/>`;
+  if (mode === 'chance') b += `<g clip-path="url(#cpHigh)">${vbody(V[1][0], V[1][1])}${post(V[1][0] + 2)}</g>`;
+  b += `</g>`;
+  // anterior and posterior longitudinal ligaments
+  b += `<path d="M${X0 - 3} 0 V200" stroke="#e9dfc8" stroke-width="2" opacity="0.6"/><path d="M${X1 + 2} 0 V200" stroke="#e9dfc8" stroke-width="1.5" opacity="0.5"/>`;
+  if (tx.has('rods')) { b += `<rect x="226" y="20" width="6" height="160" rx="3" fill="#c9ced6" stroke="#8c939c"/>`; for (const y of [26, 80, 136]) b += `<path d="M229 ${y} L${X0 + 40} ${y + 6}" stroke="#aeb4bd" stroke-width="4" stroke-linecap="round" opacity="0.9"/>`; }
+  b += ttl({wedge:'Vertebral compression fracture', burst:'Burst fracture', chance:'Flexion-distraction (Chance) fracture', disc:'Disc herniation', listhesis:'Spondylolisthesis', facet:'Facet dislocation', stenosis:'Spinal stenosis'}[mode] || 'Spine close-up');
+  b += lab(100, 196, 'Front: vertebral bodies and discs', 'middle', C.mute) + lab(316, 196, 'Back', 'end', C.mute) + lab(164, 30, 'Nerves', 'middle', '#f0cf5c') + lab(300, 60, 'Spinous process', 'end', C.mute);
+  const cap = t < 0.05 ? 'Side cut through the middle of the lower spine. Vertebral bodies in front carry the load, discs (a tough ring around a gel centre) cushion them, and the nerves run in the fluid-filled canal behind, protected by the arch and spinous process.'
+    : ({wedge:fixed ? 'Kyphoplasty: a balloon restores some height and bone cement (white) sets inside the vertebra, easing pain within days.' : 'Bending forward crushes the front of the vertebral body into a wedge, tipping the spine forward. The back wall stays intact, so the nerves are usually safe.',
+      burst:'Axial load explodes the whole vertebral body. A fragment of the back wall is driven into the canal and pushes on the nerves.',
+      chance:'Flexion over a seatbelt splits the vertebra horizontally from back to front and the back of the spine opens up. Unstable, and often hides bowel injury.',
+      disc:'The gel centre of the disc squeezes through a tear in its outer ring into the canal and presses on the nerves, causing leg pain, numbness or weakness.',
+      listhesis:'A stress fracture in the bony arch (pars) lets the vertebra above slip forward on the one below, narrowing the canal and stretching nerve roots.',
+      facet:'The facet joints at the back lock out of place and the upper vertebra jumps forward, narrowing the canal and often injuring the cord.',
+      stenosis:'Thickened ligaments (yellow, behind), bulging discs and arthritic joints narrow the canal, crowding the nerves when standing and walking.'})[mode] || '';
   return {svg:wrap(b, 'spine'), cap};
 }
 
-// ---------- growth plate ----------
+// ---------- growth plate (child's bone end, cut through the middle) ----------
 export function physis(t, o) {
-  const mode = o.mode || 'salter'; const k = sm(0.05, 0.9, t);
-  let b = `<path d="M60 200 L60 96 Q160 84 260 96 L260 200 Z" fill="${C.bone}"/><rect x="60" y="80" width="200" height="16" fill="#6fb6c9" opacity="0.85"/>`;
-  const sl = mode === 'scfe' ? 34 * k : mode === 'salter' ? 18 * k : 0; const up = mode === 'apophysis' ? 26 * k : 0;
-  b += `<g transform="translate(${f1(sl)} ${f1(-up)})"><path d="M60 80 L60 40 Q160 0 260 40 L260 80 Z" fill="${C.bone}"/><path d="M64 40 Q160 4 256 40" stroke="${C.cart}" stroke-width="8" fill="none"/></g>`;
-  if (mode === 'apophysis') b += `<path d="M160 ${f1(24 - up)} L160 0" stroke="${C.tendon}" stroke-width="10"/>`;
-  b += ttl(mode === 'scfe' ? 'Slipped growth plate (SCFE)' : mode === 'apophysis' ? 'Traction on a growth centre' : 'Growth plate injury') + lab(300, 92, 'Growth plate', 'end', '#6fb6c9');
-  const cap = t < 0.05 ? 'In children the growth plate (blue) is a layer of cartilage between the end of the bone and the shaft. It is weaker than the bone or ligaments around it.'
-    : mode === 'scfe' ? 'The femoral head (top) slides off the neck through the weak growth plate, usually in a growth spurt. Pinning in place stops it slipping further.'
-    : mode === 'apophysis' ? 'Repeated pulling by a strong tendon irritates its growth centre, causing pain and a bump (Osgood-Schlatter, Sever).'
-    : 'The fracture runs through the growth plate (Salter-Harris). Injuries that cross the plate can stop growth or cause angulation.';
+  const mode = o.mode || 'salter'; const tx = o.tx || new Set(); const fixed = tx.has('pin') || tx.has('screws') || tx.has('reduce') || tx.has('kwire');
+  const k = sm(0.05, 0.9, t) * (fixed ? 0.25 : 1);
+  const PH = 'M68 96 Q100 90 130 95 T190 95 T252 96 L252 108 Q220 112 190 107 T130 107 T68 108Z';
+  const META = 'M68 108 Q100 112 130 107 T190 107 T252 108 C248 140 214 150 204 170 L200 200 L120 200 L116 170 C106 150 72 140 68 108Z';
+  const EPI = 'M68 96 C66 40 110 20 160 20 C210 20 254 40 252 96 Q220 90 190 95 T130 95 T68 96Z';
+  let b = `<rect width="${W}" height="${H}" fill="url(#gSoft)"/>`;
+  const bone = (part) => {
+    let g = '';
+    if (part !== 'epi') g += `<path d="${META}" fill="url(#gCort)"/><g clip-path="url(#cpMeta)"><rect x="60" y="100" width="200" height="100" fill="url(#pVert)" opacity="0.8"/><rect x="60" y="100" width="200" height="100" fill="url(#pTrab)" opacity="0.4"/></g><path d="M134 200 L134 178 C134 166 146 158 160 156 C174 158 186 166 186 178 L186 200" fill="url(#gYMar)" opacity="0.4"/><path d="${META}" fill="url(#gShadeH)"/><path d="${META}" fill="none" stroke="#b49c6e" stroke-width="2"/>`;
+    if (part !== 'meta') g += `<path d="${EPI}" fill="url(#gCart)"/><path d="M84 92 C84 52 116 36 160 36 C204 36 236 52 236 92 Q210 88 190 92 T130 92 T84 92Z" fill="#e2e9e6" opacity="0.9"/><path d="M96 86 C94 56 124 40 160 40 C196 40 226 56 224 86 Q192 82 160 85 T96 86Z" fill="url(#gBone)"/><path d="M96 86 C94 56 124 40 160 40 C196 40 226 56 224 86 Q192 82 160 85 T96 86Z" fill="url(#pTrab)" opacity="0.6"/><path d="${PH}" fill="url(#gPhys)"/><path d="${PH}" fill="url(#pCol)" opacity="0.4"/><path d="${EPI}" fill="none" stroke="#9fc3cc" stroke-width="1.5"/>`;
+    return g;
+  };
+  let body = '';
+  if (mode === 'apophysis') {
+    const up = 16 * k;
+    body += bone('all') + `<path d="M248 112 C268 116 272 136 256 156 L240 150 C248 136 248 124 240 116Z" fill="url(#gCort)" stroke="#b49c6e"/>`;
+    body += `<g transform="translate(${f1(8 * k)} ${f1(-up)})"><path d="M250 112 C270 114 278 132 266 150 L256 146 C262 134 260 122 250 118Z" fill="url(#gBone)" stroke="#b49c6e" filter="url(#fDrop)"/><path d="M262 0 C266 40 272 80 266 116" stroke="url(#gTendon)" stroke-width="12" fill="none"/></g>`;
+    if (k > 0.2) body += `<path d="${blob(256, 132, 14 * k, 18 * k, 5)}" fill="#d0675a" opacity="${f1(0.4 * k)}" filter="url(#fBlur)"/>`;
+  } else {
+    const sl = (mode === 'scfe' ? 26 : 18) * k;
+    body += `<g>${bone('meta')}</g>`;
+    // the epiphysis plus (Salter-Harris II) a corner of metaphysis moves as one piece
+    body += `<g transform="translate(${f1(-sl)} ${f1(mode === 'scfe' ? 6 * k : 2 * k)})" filter="url(#fDrop)">${bone('epi')}${mode === 'salter' && k > 0.02 ? `<path d="M68 108 Q84 111 100 110 L76 138 C70 128 68 118 68 108Z" fill="url(#gCort)" stroke="#b49c6e"/>` : ''}</g>`;
+    if (k > 0.1) body += `<path d="${blob(160 - sl / 2, 104, 50, 8 + 6 * k, 9)}" fill="url(#gBlood)" opacity="${f1(0.45 * k)}" filter="url(#fBlur)"/>`;
+    if (fixed) body += `<path d="M206 196 L132 42" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/><path d="M206 196 L132 42" stroke="#8c939c" stroke-width="1" stroke-dasharray="2 2"/>`;
+  }
+  b += mode === 'scfe' ? `<g transform="translate(30 18) scale(0.8) rotate(-38 160 110)">${body}</g>` : body;
+  b += ttl(mode === 'scfe' ? 'Slipped growth plate of the hip (SCFE)' : mode === 'apophysis' ? 'Tendon pulling on a growth centre' : 'Growth plate fracture (Salter-Harris II)');
+  b += mode === 'scfe' ? lab(40, 70, 'Femoral head', 'start') + lab(300, 190, 'Femoral neck', 'end') + lab(316, 110, 'Growth plate', 'end', '#8fd3e6')
+    : mode === 'apophysis' ? lab(312, 24, 'Patellar tendon', 'end') + lab(300, 176, 'Tibial tubercle', 'end') + lab(12, 104, 'Growth plate', 'start', '#8fd3e6')
+    : lab(12, 104, 'Growth plate', 'start', '#8fd3e6') + lab(160, 50, 'Epiphysis', 'middle', '#5a4a2a') + lab(160, 192, 'Shaft', 'middle', C.mute) + lab(316, 30, 'Joint cartilage', 'end', '#cfe8ef');
+  const cap = t < 0.05 ? 'In children the growth plate (blue) is a disc of cartilage between the bone end (epiphysis) and the shaft. Its cells stack in columns that grow and turn into bone, and it is weaker than the bone or ligaments around it.'
+    : mode === 'scfe' ? (fixed ? 'A screw across the growth plate stops the head slipping further, and the plate then fuses.' : 'The femoral head slides off the neck backwards and downwards through the weak growth plate, usually during a growth spurt. Thigh or knee pain and a limp are the clues.')
+    : mode === 'apophysis' ? 'Repeated pulling by a strong tendon irritates the growth centre it attaches to, causing pain and a bump (Osgood-Schlatter at the knee, Sever at the heel).'
+    : fixed ? 'The piece is guided back into place and held, usually with a cast, sometimes with smooth wires that cross the growth plate.' : 'The break runs along the growth plate and out through a corner of the shaft (Salter-Harris II, the most common type). Breaks that cross the plate can stop growth or cause angulation.';
   return {svg:wrap(b, 'physis'), cap};
 }
 
