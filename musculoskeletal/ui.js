@@ -1,11 +1,12 @@
-import * as C from './core.js?v=5';
-import * as FX from './fx.js?v=5';
-import {buildIndex, search, esc, highlight} from './search.js?v=5';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=5';
-import {INFO, infoFor} from './anatomy.js?v=5';
-import {describe, story, viewsFor} from './views.js?v=5';
-import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=5';
-import {initBuilder} from './builder.js?v=5';
+import * as C from './core.js?v=6';
+import * as FX from './fx.js?v=6';
+import {buildIndex, search, esc, highlight} from './search.js?v=6';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=6';
+import {INFO, infoFor} from './anatomy.js?v=6';
+import {describe, story, viewsFor} from './views.js?v=6';
+import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=6';
+import {IMG, imgKey} from './images.js?v=6';
+import {initBuilder} from './builder.js?v=6';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -146,15 +147,22 @@ function renderTx(s) {
 }
 C.on('mon', vals => { $('#mon').innerHTML = vals.map(v => `<span class="m ${v.warn ? 'w' : ''}">${esc(v.l)} <b>${esc(v.v)}</b> ${esc(v.u)}</span>`).join(''); });
 // ---------- close-up inset ("visual within a visual") ----------
-UI.inset = {list:[], i:0, on:true};
+UI.inset = {list:[], i:0, on:true, real:null};
 function renderInset() {
   const el = $('#inset'); const s = UI.scn; const I = UI.inset;
   if (!s || !I.on || !I.list.length) { el.hidden = true; $('#bIn').setAttribute('aria-pressed', !!(s && I.on)); return; }
   el.hidden = false; $('#bIn').setAttribute('aria-pressed', true);
   const cur = I.list[I.i] || I.list[0];
   const r = KINDS[cur.k](FX.state.t, {...cur.o, tx:FX.state.tx});
+  const ik = imgKey(cur), im = IMG[ik];
+  const healthy = /-normal$/.test(ik) && (cur.o.mode || 'normal') !== 'normal'; const real = I.real ?? !healthy;
   el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabName(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
-  el.querySelector('.ins-svg').innerHTML = r.svg; el.querySelector('.ins-cap').textContent = r.cap;
+  el.querySelector('.ins-mode').innerHTML = im ? `<button data-real="0" aria-pressed="${!real}">Animated diagram</button><button data-real="1" aria-pressed="${real}">${healthy ? 'Real image (healthy)' : 'Real image'}</button>` : '';
+  if (im && real) {
+    el.querySelector('.ins-svg').innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy">`;
+    el.querySelector('.ins-cap').innerHTML = `${healthy ? 'Healthy tissue, for comparison. ' : ''}${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span>`;
+  } else { el.querySelector('.ins-svg').innerHTML = r.svg; el.querySelector('.ins-cap').textContent = r.cap; }
+  el.querySelectorAll('[data-real]').forEach(b => b.onclick = () => { I.real = b.dataset.real === '1'; renderInset(); });
   el.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (b.dataset.ins === 'x') { I.on = false; renderInset(); return; } I.i = +b.dataset.ins; renderInset(); });
 }
 UI.renderInset = renderInset;

@@ -1,0 +1,221 @@
+// Openly licensed images from Wikimedia Commons, shown in the close-up panel ("Real image")
+export const IMG = {
+"joint-effusion": {
+"src": "img/joint-effusion.jpg",
+"d": "Side X-ray of a knee with an effusion: the fluid-filled pouch above the kneecap shows as a grey bulge (arrows).",
+"a": "Mikael Häggström",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Knee_effusion,_annotated.jpg"
+},
+"joint-normal": {
+"src": "img/joint-normal.jpg",
+"d": "Diagram of a synovial joint: cartilage-capped bone ends, the capsule, the synovial membrane and the fluid-filled cavity.",
+"a": "OpenStax College",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:907_Synovial_Joints.jpg"
+},
+"joint-dislocation": {
+"src": "img/joint-dislocation.jpg",
+"d": "X-ray of a dislocated shoulder: the humeral head sits out of its socket, forward and below.",
+"a": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  Non",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Shoulder_dislocation,_anteroposterior_before_reduction.jpg"
+},
+"joint-blood": {
+"src": "img/joint-blood.jpg",
+"d": "Cross-table knee X-ray of bleeding into the joint after a fracture: fat floats on blood, making a flat fluid level (arrow).",
+"a": "James Heilman, MD",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Lipohemarthrosis.png"
+},
+"joint-arthritis": {
+"src": "img/joint-arthritis.jpg",
+"d": "X-ray of knee osteoarthritis: the joint space is narrowed and the bone edges are thickened with spurs.",
+"a": "James Heilman, MD",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Osteoarthritis_left_knee.jpg"
+},
+"joint-bursa": {
+"src": "img/joint-bursa.jpg",
+"d": "Prepatellar bursitis: a red, swollen bursa in front of the left kneecap.",
+"a": "Olaf Schmale",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Akute_Bursitis_pr%C3%A4patellaris.jpg"
+},
+"joint-synovitis": {
+"src": "img/joint-synovitis.jpg",
+"d": "Hands with long-standing rheumatoid arthritis: chronic synovitis has deformed the knuckle joints.",
+"a": "డా. గన్నవరపు నరసింహమూర్తి",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Severely_deformed_hands_from_Rheumatoid_Arthritis.jpg"
+},
+"bone-fracture": {
+"src": "img/bone-fracture.jpg",
+"d": "X-ray of a healing fracture: a cloud of new bone (callus) bridges the break.",
+"a": "Bill Rhodes from Asheville",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Communitive_midshaft_humeral_fracture_callus.jpg"
+},
+"bone-normal": {
+"src": "img/bone-normal.jpg",
+"d": "Structure of a long bone: hard outer cortex, spongy bone at the ends, marrow in the shaft and the periosteum around it.",
+"a": "BruceBlaus. When using this image in external sources it can be cited as:  Blaus",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Structure_of_a_Long_Bone.png"
+},
+"bone-osteoporosis": {
+"src": "img/bone-osteoporosis.jpg",
+"d": "Osteoporosis: thinned, porous bone and the places it most often breaks (spine, hip and wrist).",
+"a": "BruceBlaus",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Osteoporosis_Locations.jpg"
+},
+"bone-bruise": {
+"src": "img/bone-bruise.jpg",
+"d": "X-ray of a subtle compression fracture of the hip, the kind of hidden injury that MRI shows as a bone bruise.",
+"a": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  Non",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:X-ray_of_subtle_compressive_hip_fracture.jpg"
+},
+"bone-infarct": {
+"src": "img/bone-infarct.jpg",
+"d": "X-ray of avascular necrosis of the femoral head: dead bone loses its round shape and collapses.",
+"a": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  Non",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:X-ray_of_idiopathic_avascular_necrosis_of_the_femoral_head_-_Lateral.jpg"
+},
+"bone-tumor": {
+"src": "img/bone-tumor.jpg",
+"d": "X-ray of an osteosarcoma of the tibia: destroyed bone with new tumour bone growing out from it.",
+"a": "Yousef Samir",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_of_the_tibia.png"
+},
+"bone-infection": {
+"src": "img/bone-infection.jpg",
+"d": "X-ray of osteomyelitis of a child's tibia: patchy destroyed bone and a layer of new bone under the lifted periosteum.",
+"a": "sarindam7",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Osteomyelitis_of_Tibia_in_Child.jpg"
+},
+"fr-spiral": {
+"src": "img/fr-spiral.jpg",
+"d": "X-ray of a spiral fracture of the tibia, caused by a twisting force.",
+"a": "James Heilman, MD",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Spiral_fracture_of_the_tibia.PNG"
+},
+"fr-comminuted": {
+"src": "img/fr-comminuted.jpg",
+"d": "X-rays of tibia and fibula fractures with several fragments.",
+"a": "Stqin",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:X-rays_of_a_tibial_fracture_and_fibular_fracture.png"
+},
+"fr-greenstick": {
+"src": "img/fr-greenstick.jpg",
+"d": "X-ray of a greenstick fracture in a child: the bone bends and cracks on one side only.",
+"a": "Sara Nabih",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Greenstick_fracture,_lateral_view.jpg"
+},
+"fr-buckle": {
+"src": "img/fr-buckle.jpg",
+"d": "X-ray of a buckle (torus) fracture: the soft bone of a child's wrist crumples rather than breaks.",
+"a": "Apaul291003",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Buckle_Fracture.jpg"
+},
+"fr-avulsion": {
+"src": "img/fr-avulsion.jpg",
+"d": "X-ray of an avulsion fracture: a ligament has pulled a small flake of bone off the ankle.",
+"a": "Timdwilliamson",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Left_lateral_malleolus_avulsion_fracture_detail.jpg"
+},
+"fr-transverse": {
+"src": "img/fr-transverse.jpg",
+"d": "X-ray of fractures straight across both forearm bones (radius and ulna).",
+"a": "James Heilman, MD",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:FracRadUlna.png"
+},
+"muscle-normal": {
+"src": "img/muscle-normal.jpg",
+"d": "Inside one skeletal muscle fibre: bundles of myofibrils wrapped in the cell membrane, with the tubules that trigger contraction.",
+"a": "BruceBlaus. When using this image in external sources it can be cited as:  Blaus",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Blausen_0801_SkeletalMuscle.png"
+},
+"muscle-tear": {
+"src": "img/muscle-tear.jpg",
+"d": "MRI of a hamstring tear: bright fluid and bleeding outline the torn muscle.",
+"a": "Hellerhoff",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hamstring_tear_STIR_cor_annotatios.jpg"
+},
+"muscle-swell": {
+"src": "img/muscle-swell.jpg",
+"d": "Compartment syndrome: swelling inside a tight fascial compartment raises pressure on the muscle.",
+"a": "Mellowchillgpt",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Compartment_Syndrome_in_Muscle_(cleaned_up)_(annotated).jpg"
+},
+"muscle-atrophy": {
+"src": "img/muscle-atrophy.jpg",
+"d": "Muscle atrophy: fibres shrink and the muscle loses bulk when it is not used or loses its nerve supply.",
+"a": "Nephron",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Denervation_atrophy_-_atp94_-_intermed_mag.jpg"
+},
+"muscle-inflame": {
+"src": "img/muscle-inflame.jpg",
+"d": "Microscope view of inflamed muscle: inflammatory cells spread between the muscle fibres.",
+"a": "Jensflorian",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Proliferative_myositis_(HE).jpg"
+},
+"compartment": {
+"src": "img/compartment.jpg",
+"d": "Cross-section of the lower leg showing the four muscle compartments wrapped in tough fascia.",
+"a": "Beckie Palmer",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Leg_compartments.jpg"
+},
+"nerve": {
+"src": "img/nerve.jpg",
+"d": "Microscope cross-section of a peripheral nerve: bundles (fascicles) of nerve fibres wrapped in connective tissue.",
+"a": "Unknown",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peripheral_nerve,_cross_section.jpg"
+},
+"spine-chance": {
+"src": "img/spine-chance.jpg",
+"d": "CT of a Chance (seat-belt) fracture: the vertebra is split horizontally from back to front.",
+"a": "James Heilman, MD",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Chance_fracture_of_T10_and_T9_from_MVC.jpg"
+},
+"spine-disc": {
+"src": "img/spine-disc.jpg",
+"d": "MRI of disc herniations: disc material bulges backward (circled) toward the nerves.",
+"a": "Miguel Tremblay",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Hernie_discale_L4_L5.png"
+},
+"spine-listhesis": {
+"src": "img/spine-listhesis.jpg",
+"d": "X-ray of spondylolisthesis: the L5 vertebra has slipped forward on the sacrum (arrow).",
+"a": "Lucien Monfils",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:SpondylolisthesisL5S1.jpg"
+}
+};
+export function imgKey(x) {
+  const o = x.o || {}; const k = x.k;
+  if (k === 'fracture') return 'fr-' + o.pattern;
+  if (k === 'collagen') { const c = 'collagen-' + (o.kind || 'tendon'); return IMG[c] ? c : 'collagen-tendon'; }
+  if (k === 'compartment' || k === 'nerve') return k;
+  const key = k + '-' + (o.mode || 'normal');
+  return IMG[key] ? key : k + '-normal';
+}
