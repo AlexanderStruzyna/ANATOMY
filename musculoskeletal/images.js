@@ -65,10 +65,10 @@ export const IMG = {
 },
 "bone-osteoporosis": {
 "src": "img/bone-osteoporosis.jpg",
-"d": "Osteoporosis: thinned, porous bone and the places it most often breaks (spine, hip and wrist).",
-"a": "BruceBlaus",
-"l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Osteoporosis_Locations.jpg"
+"d": "Osteoporosis: the internal struts of spongy bone thin and disappear, leaving the bone weak.",
+"a": "BruceBlaus. When using this image in external sources it can be cited as:  Blaus",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Blausen_0686_Osteoporosis_01.png"
 },
 "bone-bruise": {
 "src": "img/bone-bruise.jpg",
@@ -182,12 +182,26 @@ export const IMG = {
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Leg_compartments.jpg"
 },
+"collagen-tendon": {
+"src": "img/collagen-tendon.jpg",
+"d": "How a tendon is built: collagen molecules form fibrils, fibres and bundles (fascicles) wrapped in sheaths.",
+"a": "Blumpkin999",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Tendon_hierarchy_and_organization.png"
+},
 "nerve": {
 "src": "img/nerve.jpg",
 "d": "Microscope cross-section of a peripheral nerve: bundles (fascicles) of nerve fibres wrapped in connective tissue.",
 "a": "Unknown",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Peripheral_nerve,_cross_section.jpg"
+},
+"spine-wedge": {
+"src": "img/spine-wedge.jpg",
+"d": "X-ray of a vertebral compression fracture: the front of the vertebra collapses into a wedge.",
+"a": "Glitzy queen00 (talk)",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:L1_2_vertebral_fracture.jpg"
 },
 "spine-chance": {
 "src": "img/spine-chance.jpg",
@@ -198,10 +212,10 @@ export const IMG = {
 },
 "spine-disc": {
 "src": "img/spine-disc.jpg",
-"d": "MRI of disc herniations: disc material bulges backward (circled) toward the nerves.",
-"a": "Miguel Tremblay",
-"l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:Hernie_discale_L4_L5.png"
+"d": "Herniated lumbar disc: the soft disc centre bulges backward and pinches a nerve root, causing back and leg pain.",
+"a": "BruceBlaus. When using this image in external sources it can be cited as:  Blaus",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Blausen_0484_HerniatedLumbarDisc.png"
 },
 "spine-listhesis": {
 "src": "img/spine-listhesis.jpg",
@@ -209,6 +223,20 @@ export const IMG = {
 "a": "Lucien Monfils",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:SpondylolisthesisL5S1.jpg"
+},
+"collagen-ligament": {
+"src": "img/collagen-ligament.jpg",
+"d": "Microscope view of dense regular connective tissue, the tissue of ligaments: parallel collagen fibres with flattened cells between them.",
+"a": "Echinaceapallida",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Dense_regular1.jpg"
+},
+"joint-crystal": {
+"src": "img/joint-crystal.jpg",
+"d": "Joint fluid under a polarising microscope: needle-shaped urate crystals, the cause of gout.",
+"a": "Ed Uthman from Houston, TX, USA",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Gout_-_monosodium_urate_crystals_in_joint_fluid_(1).jpg"
 }
 };
 export function imgKey(x) {

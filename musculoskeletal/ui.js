@@ -1,12 +1,12 @@
-import * as C from './core.js?v=6';
-import * as FX from './fx.js?v=6';
-import {buildIndex, search, esc, highlight} from './search.js?v=6';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=6';
-import {INFO, infoFor} from './anatomy.js?v=6';
-import {describe, story, viewsFor} from './views.js?v=6';
-import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=6';
-import {IMG, imgKey} from './images.js?v=6';
-import {initBuilder} from './builder.js?v=6';
+import * as C from './core.js?v=7';
+import * as FX from './fx.js?v=7';
+import {buildIndex, search, esc, highlight} from './search.js?v=7';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=7';
+import {INFO, infoFor} from './anatomy.js?v=7';
+import {describe, story, viewsFor} from './views.js?v=7';
+import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=7';
+import {IMG, imgKey} from './images.js?v=7';
+import {initBuilder} from './builder.js?v=7';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
