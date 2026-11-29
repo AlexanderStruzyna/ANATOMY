@@ -120,7 +120,7 @@ const FR = {
 };
 export function fracture(t, o) {
   const P = FR[o.pattern] || FR.transverse; const id = 'b' + (++uid); const tx = o.tx || new Set();
-  const red = tx.has('reduce') || tx.has('plate') || tx.has('nail') || tx.has('screws') || tx.has('kwire') || tx.has('exfix') ? 1 : 0;
+  const red = tx.has('cast') || tx.has('splint') || tx.has('reduce') || tx.has('plate') || tx.has('nail') || tx.has('screws') || tx.has('kwire') || tx.has('exfix') ? 1 : 0;
   const k = sm(0.1, 0.9, t) * (1 - red);
   const dx = Math.max(-26, -(o.d?.prox || 0) * 7 * k + (o.d?.dist || 0) * 7 * k), dy = ((o.d?.post || 0) + (o.d?.med || 0) - (o.d?.ant || 0) - (o.d?.lat || 0) - (o.d?.up || 0) + (o.d?.down || 0)) * 7 * k;
   const ang = Math.min(25, o.ang || 0) * k * (o.pattern === 'greenstick' ? 0.6 : 1) * (o.angSign || 1);
@@ -144,7 +144,7 @@ export function fracture(t, o) {
   if (P.line && t > 0.05) body += `<path d="${P.line}" stroke="#3b0d12" stroke-width="1.3" fill="none" stroke-dasharray="4 1.5 2 1" opacity="${f1(0.8 * sm(0.05, 0.3, t))}"/>`;
   if (P.extra) body += P.extra;
   if (P.pull) body += `<path d="M${f1(300 + 14 * k)} ${f1(80 - 16 * k)} C 312 40, 300 24, 318 6" stroke="${C.tendon}" stroke-width="6" fill="none"/>` + lab(250, 30, 'Tendon pulls');
-  if (red && t > 0.5) body += hardwareOverlay(tx);
+  if (red && t > 0.5) body += hardwareOverlay(tx, o.txp ?? 1);
   body += ttl(P.n) + lab(8, 192, 'Proximal', 'start', C.mute) + lab(312, 192, 'Distal', 'end', C.mute) + lab(112, 78, 'Cortex (hard outer bone)', 'start', C.mute) + lab(196, 130, 'Marrow cavity', 'start', C.mute) + lab(40, 162, 'Spongy bone', 'middle', C.mute);
   const cap = t < 0.05 ? `Healthy long bone: a hard outer cortex around a marrow cavity, with spongy bone in the ends. Next: ${P.n.toLowerCase()}.`
     : red && t > 0.5 ? `Treatment holds the pieces in line so the bone can heal. ${P.why}`
@@ -152,16 +152,28 @@ export function fracture(t, o) {
     : `${P.n}: ${dx || dy || ang ? 'the pieces are displaced, shortened or angled, as in the 3D view.' : 'the pieces stay close together.'} ${P.why}`;
   return {svg:wrap(body, P.n), cap};
 }
-function hardwareOverlay(tx) {
-  let s = '';
-  if (tx.has('plate')) { s += `<rect x="100" y="74" width="120" height="7" rx="2" fill="#c9ced6"/>`; for (let x = 110; x <= 210; x += 20) if (Math.abs(x - 160) > 8) s += `<rect x="${x - 1.5}" y="70" width="3" height="40" fill="#aeb4bd"/>`; }
-  if (tx.has('nail')) s += `<rect x="40" y="97" width="236" height="6" rx="3" fill="#c9ced6"/>`;
-  if (tx.has('screws')) s += `<rect x="150" y="72" width="3" height="56" fill="#aeb4bd" transform="rotate(30 151 100)"/><rect x="168" y="72" width="3" height="56" fill="#aeb4bd" transform="rotate(30 169 100)"/>`;
-  if (tx.has('kwire')) s += `<line x1="130" y1="128" x2="190" y2="72" stroke="#c9ced6" stroke-width="1.5"/><line x1="190" y1="128" x2="130" y2="72" stroke="#c9ced6" stroke-width="1.5"/>`;
-  if (tx.has('exfix')) { for (const x of [90, 120, 200, 230]) s += `<rect x="${x - 1.5}" y="40" width="3" height="66" fill="#c9ced6"/>`; s += `<rect x="80" y="34" width="160" height="7" rx="3" fill="#2b3440"/>`; }
-  if (tx.has('cast') || tx.has('splint')) s += `<rect x="60" y="66" width="200" height="68" rx="20" fill="#3c79c9" opacity="0.25"/>`;
+function hardwareOverlay(tx, p = 1) {
+  let s = `<defs><linearGradient id="gMet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset=".45" stop-color="#b6bcc5"/><stop offset="1" stop-color="#7d848e"/></linearGradient>
+    <linearGradient id="gMetV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d848e"/><stop offset=".5" stop-color="#eef1f5"/><stop offset="1" stop-color="#8d949e"/></linearGradient>
+    <pattern id="pThr" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3 L3 0" stroke="#6c737c" stroke-width=".8"/></pattern></defs>`;
+  const ap = (k, d) => Math.max(0, Math.min(1, (p - k) / d)); const e = x => 1 - Math.pow(1 - x, 3);
+  const scr = (x, y0, len, ang, k) => { const q = e(ap(k, 0.2)); if (!q) return ''; const dy = (1 - q) * -26;
+    return `<g transform="rotate(${ang} ${x} ${y0 + len / 2}) translate(0 ${dy})" opacity="${Math.min(1, q * 2)}"><rect x="${x - 2.2}" y="${y0}" width="4.4" height="${len}" fill="url(#gMetV)"/><rect x="${x - 2.2}" y="${y0 + 6}" width="4.4" height="${len - 8}" fill="url(#pThr)"/><path d="M${x - 2.2} ${y0 + len} L${x} ${y0 + len + 4} L${x + 2.2} ${y0 + len}Z" fill="#9aa1aa"/><rect x="${x - 5}" y="${y0 - 3}" width="10" height="4" rx="1.5" fill="url(#gMet)" stroke="#6c737c" stroke-width=".5"/></g>`; };
+  if (tx.has('plate')) { const q = e(ap(0, 0.25)); s += `<g transform="translate(0 ${(1 - q) * -30})" opacity="${q}" filter="url(#fDrop)"><rect x="96" y="70" width="128" height="8" rx="3.5" fill="url(#gMet)" stroke="#6c737c" stroke-width=".6"/>${[108, 124, 140, 180, 196, 212].map(x => `<ellipse cx="${x}" cy="74" rx="3.2" ry="2" fill="#5d646d"/>`).join('')}</g>`;
+    [108, 124, 140, 180, 196, 212].forEach((x, i) => s += scr(x, 72, 54, 0, 0.25 + i * 0.1)); }
+  if (tx.has('nail')) { const q = e(ap(0, 0.5)); s += `<g clip-path="url(#cpCanalN)"><rect x="${40 - (1 - q) * 240}" y="96" width="236" height="8" rx="4" fill="url(#gMet)" stroke="#6c737c" stroke-width=".5"/></g>`;
+    s += `<defs><clipPath id="cpCanalN"><rect x="30" y="90" width="260" height="20"/></clipPath></defs>`; [70, 92, 228, 250].forEach((x, i) => s += scr(x, 68, 64, 90 * 0, 0.55 + i * 0.1)); }
+  if (tx.has('screws')) { s += scr(150, 70, 58, 30, 0.1) + scr(170, 70, 58, 30, 0.4); }
+  if (tx.has('kwire')) { const w = (x1, y1, x2, y2, k) => { const q = e(ap(k, 0.35)); return q ? `<line x1="${x1}" y1="${y1}" x2="${x1 + (x2 - x1) * q}" y2="${y1 + (y2 - y1) * q}" stroke="url(#gMet)" stroke-width="2.4" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x1 + (x2 - x1) * q}" y2="${y1 + (y2 - y1) * q}" stroke="#eef1f5" stroke-width=".8" opacity=".7"/>` : ''; };
+    s += w(124, 134, 196, 66, 0.1) + w(196, 134, 124, 66, 0.5); }
+  if (tx.has('exfix')) { [90, 120, 200, 230].forEach((x, i) => { const q = e(ap(i * 0.12, 0.25)); s += `<rect x="${x - 2}" y="${40 + (1 - q) * -20}" width="4" height="${q * 66}" fill="url(#gMetV)"/><rect x="${x - 2}" y="${46 + (1 - q) * -20}" width="4" height="${q * 60}" fill="url(#pThr)" opacity=".7"/>`; });
+    const q = e(ap(0.55, 0.3)); s += `<g opacity="${q}" transform="translate(0 ${(1 - q) * -14})"><rect x="78" y="30" width="164" height="8" rx="4" fill="#20262e"/><rect x="78" y="31" width="164" height="2" rx="1" fill="#59626e"/>${[90, 120, 200, 230].map(x => `<rect x="${x - 6}" y="27" width="12" height="14" rx="2" fill="#b6bcc5" stroke="#6c737c" stroke-width=".6"/>`).join('')}</g>`; }
+  if (tx.has('cast') || tx.has('splint')) { const q = e(ap(0, 0.9)); const full = tx.has('cast');
+    s += `<defs><clipPath id="cpWrap"><rect x="50" y="50" width="${q * 220}" height="100"/></clipPath><pattern id="pCast" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="${full ? '#4d86d1' : '#e9e2d2'}"/><path d="M0 4 H8" stroke="${full ? '#3a6fb6' : '#d4cbb6'}" stroke-width="1.2"/></pattern></defs>
+      <g clip-path="url(#cpWrap)" opacity=".55"><rect x="56" y="${full ? 58 : 110}" width="208" height="${full ? 84 : 30}" rx="${full ? 24 : 10}" fill="url(#pCast)"/>${full ? `<rect x="62" y="64" width="196" height="72" rx="20" fill="none" stroke="#f4f1ea" stroke-width="3" stroke-dasharray="2 3" opacity=".8"/>` : ''}</g>`; }
   return s;
 }
+
 
 // ---------- bone tissue (microstructure) ----------
 function osteons(y0, y1, seed) {
@@ -568,5 +580,25 @@ export function insetsFor(s) {
   if (/osteomyelitis|discitis|abscess/.test(id + txt)) add('bone', {mode:'infection'});
   if (/oa$|osteoarthritis/.test(id + txt)) add('joint', {mode:'arthritis'});
   if (!out.length) add(/spine/.test(s.r) ? 'spine' : 'muscle', /spine/.test(s.r) ? {mode:'disc'} : {mode:'inflame'});
+  return out;
+}
+// colour key for each close-up: [colour, name]
+export function insetKey(k, o = {}) {
+  const m = o.mode || ''; const tx = o.tx || new Set(); const out = [];
+  const A = (...x) => out.push(...x);
+  const BONE = ['#f3e8cc', 'Compact bone (cortex)'], SPONGY = ['#e8d9b4', 'Spongy bone'], MAR = ['#a8402f', 'Red marrow'], YMAR = ['#d29454', 'Yellow (fatty) marrow'], CART = ['#bfe0ea', 'Cartilage'], BLOOD = [C.blood, 'Blood or haematoma'];
+  if (k === 'fracture') { A(BONE, SPONGY, YMAR, BLOOD); if (['plate', 'nail', 'screws', 'kwire', 'exfix'].some(x => tx.has(x))) A(['#c9ced6', 'Metal implant']); if (tx.has('cast')) A(['#4d86d1', 'Cast']); if (tx.has('splint')) A(['#e9e2d2', 'Splint']); }
+  else if (k === 'bone') { A(BONE, SPONGY, MAR, ['#e3a08a', 'Periosteum (outer lining)']);
+    if (m === 'bruise') A(BLOOD); if (m === 'infarct') A([C.dead, 'Dead bone']); if (m === 'tumor') A([C.tumor, 'Tumour']); if (m === 'infection') A([C.pus, 'Pus'], BLOOD); if (m === 'fracture') A([C.callus, 'Healing callus']); }
+  else if (k === 'muscle') { A(['#c24a3e', 'Muscle fibres'], ['#f7ecd3', 'Connective tissue sheath'], [C.art, 'Capillaries'], ['#5a2a7a', 'Nuclei']);
+    if (m === 'tear') A(BLOOD); if (m === 'swell') A(['#6aa6d6', 'Leaked fluid (oedema)']); if (m === 'necrosis') A(['#7a5a50', 'Dead fibres']); if (m === 'inflame') A(['#ff6a3d', 'Inflammation']); }
+  else if (k === 'collagen') A(['#f7f1e2', 'Collagen fibres'], ['#d9ccb0', 'Fibre bundles (fascicles)'], [C.art, 'Blood vessels'], ...(o.grade ? [BLOOD] : []));
+  else if (k === 'joint') { A(BONE, CART, ['#e9dcc8', 'Joint capsule'], ['#e48f7a', 'Joint lining (synovium)']);
+    ({effusion:[[C.fluid, 'Joint fluid (effusion)']], blood:[BLOOD], pus:[[C.pus, 'Pus']], crystal:[['#f6f2ff', 'Crystals']], bursa:[['#6a9fd6', 'Inflamed bursa']], arthritis:[['#9fb7bf', 'Worn cartilage'], ['#d8c79f', 'Bone spurs']], synovitis:[['#d65a4c', 'Swollen joint lining']]}[m] || []).forEach(x => A(x)); }
+  else if (k === 'compartment') A(['#d9cbbd', 'Skin'], ['#f2dc9a', 'Fat under the skin'], [C.muscle, 'Muscle'], ['#efe6d6', 'Fascia (white lines, cannot stretch)'], BONE, [C.art, 'Artery'], [C.vein, 'Vein'], [C.nerve, 'Nerve']);
+  else if (k === 'nerve') A([C.nerve, 'Nerve fibres (axons)'], ['#fffdf5', 'Myelin'], ['#efe6cf', 'Sheath'], [C.art, 'Blood vessels']);
+  else if (k === 'spine') { A(['#efe3c4', 'Vertebra'], ['#c7d9dd', 'Disc (outer ring)'], ['#9ec4d2', 'Disc centre (nucleus)'], ['#3f5a70', 'Spinal fluid (CSF)'], [C.nerve, 'Nerves (cauda equina)']);
+    if (/burst|wedge|chance/.test(m)) A(BLOOD); if (tx.has('kypho')) A(['#f6f5ef', 'Bone cement']); if (tx.has('rods')) A(['#c9ced6', 'Screws and rods']); }
+  else if (k === 'physis') A(BONE, SPONGY, ['#7fbfd3', 'Growth plate (physis)'], CART, BLOOD);
   return out;
 }

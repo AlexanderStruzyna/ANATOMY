@@ -1,12 +1,14 @@
-import * as C from './core.js?v=9';
-import * as FX from './fx.js?v=9';
-import {buildIndex, search, esc, highlight} from './search.js?v=9';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=9';
-import {INFO, infoFor} from './anatomy.js?v=9';
-import {describe, story, viewsFor} from './views.js?v=9';
-import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=9';
-import {IMG, imgKey, imgFits} from './images.js?v=9';
-import {initBuilder} from './builder.js?v=9';
+import * as C from './core.js?v=10';
+import * as FX from './fx.js?v=10';
+import {buildIndex, search, esc, highlight} from './search.js?v=10';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=10';
+import {INFO, infoFor} from './anatomy.js?v=10';
+import {describe, story, viewsFor} from './views.js?v=10';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=10';
+import {IMG, imgKey, imgFits} from './images.js?v=10';
+import {TXG} from './txguide.js?v=10';
+const TG = {k:null, p:1};
+import {initBuilder} from './builder.js?v=10';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -150,7 +152,44 @@ function renderTx(s) {
   $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(TXN[k] || k)}</button>`).join('') : '';
   $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1);
     if (on && !C.S.xray) setPreset(INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : 'deep');
-    stageText(); renderInset(); });
+    TG.k = on ? b.dataset.tx : [...FX.state.tx].pop() || null; TG.p = on ? 0 : 1; renderGuide(); renderKey(); stageText(); renderInset(); });
+  TG.k = null; renderGuide();
+}
+// ---------- treatment guide card: steps light up as the treatment animation plays ----------
+function renderGuide() {
+  const el = $('#txguide'); const k = TG.k; const g = k && TXG[k];
+  if (!g || !FX.state.tx.has(k)) { el.hidden = true; return; }
+  el.hidden = false; const n = g.steps.length; const cur = TG.p >= 1 ? n : Math.min(n - 1, Math.floor(TG.p * n));
+  el.classList.toggle('idle', TG.p >= 1);
+  const act = [...FX.state.tx].filter(x => TXG[x]);
+  el.innerHTML = `${act.length > 1 ? `<div class="tg-tabs">${act.map(x => `<button data-tg="${x}" aria-pressed="${x === k}">${esc(TXG[x].n)}</button>`).join('')}</div>` : ''}
+    <div class="tg-h"><b>${esc(g.n)}</b><button class="btn" id="tgPlay">${TG.p < 1 ? 'Playing…' : 'Replay steps'}</button></div>
+    <p class="why">${esc(g.why)}</p>
+    <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
+    <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
+    <details><summary>Nursing and NP care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
+    <details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>`;
+  el.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TG.k = b.dataset.tg; TG.p = 1; renderGuide(); });
+  $('#tgPlay').onclick = () => { if (TG.p < 1) return; TG.p = 0; FX.replayTx(k); renderGuide(); };
+}
+C.on('txanim', e => { if (e.k !== TG.k) return; const was = TG.p; TG.p = e.p; const n = (TXG[e.k]?.steps.length) || 1;
+  if (Math.floor(was * n) !== Math.floor(e.p * n) || e.p >= 1) { renderGuide(); renderInset(); } });
+// ---------- colour key: what each colour on screen means ----------
+let keySig = '';
+function renderKey() {
+  const el = $('#ckey'); if (!UI.scn) { el.hidden = true; return; }
+  const items = C.S.xray ? [['#dfe8ee', 'Bone (X-ray)', 'solid'], ['#c9ced6', 'Metal shows bright white on X-ray', 'metal']] : FX.legend();
+  const sig = JSON.stringify(items); if (sig === keySig && !el.hidden) return; keySig = sig; el.hidden = false;
+  el.innerHTML = '<b>Colour key:</b>' + items.map(([c, n, k]) => `<span><i class="${k}" style="background:${c};color:${c}"></i>${esc(n)}</span>`).join('');
+}
+C.on('xray', () => renderKey());
+// ---------- injury phase chips under the timeline ----------
+const PH = [['Before', 0], ['Cause', 0.3], ['Damage', 0.7], ['Result', 1]];
+function renderPhases() {
+  const el = $('#phases'); if (!UI.scn) { el.hidden = true; return; } el.hidden = false; const t = FX.state.t;
+  const cur = t < 0.02 ? 0 : t < 0.45 ? 1 : t < 0.98 ? 2 : 3;
+  if (!el.children.length) { el.innerHTML = PH.map(([n], i) => `<button data-ph="${i}">${n}</button>`).join(''); el.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => { stopPlay(); setT(PH[+b.dataset.ph][1]); }); }
+  [...el.children].forEach((b, i) => b.setAttribute('aria-current', i === cur));
 }
 C.on('mon', vals => { $('#mon').innerHTML = vals.map(v => `<span class="m ${v.warn ? 'w' : ''}">${esc(v.l)} <b>${esc(v.v)}</b> ${esc(v.u)}</span>`).join(''); });
 // ---------- close-up inset ("visual within a visual") ----------
@@ -160,16 +199,17 @@ function renderInset() {
   if (!s || !I.on || !I.list.length) { el.hidden = true; $('#bIn').setAttribute('aria-pressed', !!(s && I.on)); return; }
   el.hidden = false; $('#bIn').setAttribute('aria-pressed', true);
   const cur = I.list[I.i] || I.list[0];
-  const r = KINDS[cur.k](FX.state.t, {...cur.o, tx:FX.state.tx});
+  const r = KINDS[cur.k](FX.state.t, {...cur.o, tx:FX.state.tx, txp:TG.p});
   const exact = imgKey(cur); let ik = exact; if (!imgFits(IMG[ik], UI.scn)) ik = cur.k === 'fracture' ? 'bone-normal' : cur.k + '-normal';
   const im = imgFits(IMG[ik], UI.scn) ? IMG[ik] : null;
-  const healthy = /-normal$/.test(ik) && !(cur.k !== 'fracture' && (cur.o.mode || 'normal') === 'normal'); const real = I.real ?? !healthy;
+  const healthy = /-normal$/.test(ik) && !(cur.k !== 'fracture' && (cur.o.mode || 'normal') === 'normal'); const real = I.real ?? (!healthy && !FX.state.tx.size);
   el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabName(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
   el.querySelector('.ins-mode').innerHTML = im ? `<button data-real="0" aria-pressed="${!real}">Animated diagram</button><button data-real="1" aria-pressed="${real}">${healthy ? 'Real image (healthy)' : 'Real image'}</button>` : '';
   if (im && real) {
     el.querySelector('.ins-svg').innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy">`;
     el.querySelector('.ins-cap').innerHTML = `${healthy ? 'Healthy tissue, for comparison. ' : ''}${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span>`;
-  } else { el.querySelector('.ins-svg').innerHTML = r.svg; el.querySelector('.ins-cap').textContent = r.cap; }
+  } else { el.querySelector('.ins-svg').innerHTML = r.svg; const ky = insetKey(cur.k, {...cur.o, tx:FX.state.tx});
+    el.querySelector('.ins-cap').innerHTML = esc(r.cap) + (ky.length ? `<span class="ins-key">${ky.map(([c, n]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</span>` : ''); }
   el.querySelectorAll('[data-real]').forEach(b => b.onclick = () => { I.real = b.dataset.real === '1'; renderInset(); });
   el.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (b.dataset.ins === 'x') { I.on = false; renderInset(); return; } I.i = +b.dataset.ins; renderInset(); });
 }
@@ -181,7 +221,7 @@ window.addEventListener('resize', placeInset);
 $('#bIn').onclick = () => { UI.inset.on = !UI.inset.on; renderInset(); };
 function stageText() {
   const t = FX.state.t, s = UI.scn; if (!s) return;
-  const st0 = story(s, t, FX.state.tx); $('#story').hidden = false;
+  const st0 = story(s, t, FX.state.tx); $('#story').hidden = false; renderPhases(); renderKey();
   $('#story').innerHTML = `<b>${esc(st0.h)}.</b> ${esc(st0.p)}`;
   renderInset();
   const st = s.stages || ['Uninjured', 'Injury developing', 'Full injury'];

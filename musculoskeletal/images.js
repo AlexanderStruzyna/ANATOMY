@@ -8,7 +8,8 @@ export const IMG = {
 "u": "https://commons.wikimedia.org/wiki/File:Knee_effusion,_annotated.jpg",
 "r": [
 "knee"
-]
+],
+"m": "^(?!.*(baker|eds|ehlers))"
 },
 "joint-normal": {
 "src": "img/joint-normal.jpg",
@@ -26,7 +27,7 @@ export const IMG = {
 "r": [
 "shoulder"
 ],
-"m": "shoulder-(anterior|posterior)"
+"m": "shoulder-anterior|anterior shoulder"
 },
 "joint-blood": {
 "src": "img/joint-blood.jpg",
@@ -36,7 +37,8 @@ export const IMG = {
 "u": "https://commons.wikimedia.org/wiki/File:Lipohemarthrosis.png",
 "r": [
 "knee"
-]
+],
+"m": "plateau|lipoh|fracture"
 },
 "joint-arthritis": {
 "src": "img/joint-arthritis.jpg",
@@ -73,7 +75,7 @@ export const IMG = {
 },
 "bone-fracture": {
 "src": "img/bone-fracture.jpg",
-"d": "X-ray of a healing fracture: a cloud of new bone (callus) bridges the break.",
+"d": "X-ray of a broken upper arm bone (humerus) at mid-shaft (arrow), with a cloud of new bone (callus) starting to bridge the break.",
 "a": "Bill Rhodes from Asheville",
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Communitive_midshaft_humeral_fracture_callus.jpg",
@@ -81,7 +83,7 @@ export const IMG = {
 "arm",
 "shoulder"
 ],
-"m": "humer"
+"m": "humeral-shaft|midshaft"
 },
 "bone-normal": {
 "src": "img/bone-normal.jpg",
@@ -99,14 +101,14 @@ export const IMG = {
 },
 "bone-bruise": {
 "src": "img/bone-bruise.jpg",
-"d": "X-ray of a subtle compression fracture of the hip, the kind of hidden injury that MRI shows as a bone bruise.",
+"d": "X-ray of a subtle stress (compression) fracture of the femoral neck: only a faint band of denser bone gives it away, which is why MRI is often needed.",
 "a": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest:  Non",
 "l": "CC0",
 "u": "https://commons.wikimedia.org/wiki/File:X-ray_of_subtle_compressive_hip_fracture.jpg",
 "r": [
 "hip"
 ],
-"m": "stress|insufficien|occult|bruise"
+"m": "femoral-neck|occult"
 },
 "bone-infarct": {
 "src": "img/bone-infarct.jpg",
@@ -163,7 +165,8 @@ export const IMG = {
 "r": [
 "leg",
 "ankle"
-]
+],
+"m": "^(?!.*pilon).*(tibia|fibula|tibial|shaft|open|gunshot)"
 },
 "fr-greenstick": {
 "src": "img/fr-greenstick.jpg",
@@ -189,13 +192,12 @@ export const IMG = {
 },
 "fr-avulsion": {
 "src": "img/fr-avulsion.jpg",
-"d": "X-ray of an avulsion fracture: a ligament has pulled a small flake of bone off the ankle.",
+"d": "X-ray detail of an avulsion fracture of the lateral malleolus: a ligament has pulled a small flake of bone off the outer ankle.",
 "a": "Timdwilliamson",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Left_lateral_malleolus_avulsion_fracture_detail.jpg",
 "r": [
-"ankle",
-"foot"
+"ankle"
 ]
 },
 "fr-transverse": {
@@ -209,7 +211,7 @@ export const IMG = {
 "wrist",
 "elbow"
 ],
-"m": "forearm|both-bone|monteggia|galeazzi|nightstick"
+"m": "forearm-both|both-bone|both bones|nightstick"
 },
 "muscle-normal": {
 "src": "img/muscle-normal.jpg",
@@ -227,7 +229,8 @@ export const IMG = {
 "r": [
 "thigh",
 "hip"
-]
+],
+"m": "hamstring"
 },
 "muscle-swell": {
 "src": "img/muscle-swell.jpg",
@@ -268,14 +271,30 @@ export const IMG = {
 "d": "How a tendon is built: collagen molecules form fibrils, fibres and bundles (fascicles) wrapped in sheaths.",
 "a": "Blumpkin999",
 "l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:Tendon_hierarchy_and_organization.png"
+"u": "https://commons.wikimedia.org/wiki/File:Tendon_hierarchy_and_organization.png",
+"m": "tendin|tendon|achilles|biceps|triceps|epicondyl|cuff|impinge|trigger|quervain|tenosyn|itb|iliotibial|rupture"
 },
 "nerve": {
 "src": "img/nerve.jpg",
 "d": "Microscope cross-section of a peripheral nerve: bundles (fascicles) of nerve fibres wrapped in connective tissue.",
 "a": "Unknown",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Peripheral_nerve,_cross_section.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Peripheral_nerve,_cross_section.jpg",
+"r": [
+"shoulder",
+"arm",
+"elbow",
+"forearm",
+"wrist",
+"hand",
+"hip",
+"thigh",
+"knee",
+"leg",
+"ankle",
+"foot",
+"pelvis"
+]
 },
 "spine-wedge": {
 "src": "img/spine-wedge.jpg",
@@ -319,7 +338,7 @@ export const IMG = {
 },
 "collagen-ligament": {
 "src": "img/collagen-ligament.jpg",
-"d": "Microscope view of dense regular connective tissue, the tissue of ligaments: parallel collagen fibres with flattened cells between them.",
+"d": "Microscope view of dense regular connective tissue, the tissue of ligaments and tendons: parallel wavy collagen fibres with flat fibroblast cells between them.",
 "a": "Echinaceapallida",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Dense_regular1.jpg"

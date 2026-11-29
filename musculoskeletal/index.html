@@ -47,6 +47,25 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .sw[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .cap{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--chip);border:1px solid var(--line);font-size:15px;line-height:1.45}
 .cap[hidden]{display:none}
+#ckey{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--mute);align-items:center}#ckey[hidden]{display:none}
+#ckey b{color:var(--ink);font-size:13px;margin-right:2px}#ckey span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#ckey i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(127,127,127,.5);flex:none}#ckey i.glow{border-radius:50%;box-shadow:0 0 5px currentColor}#ckey i.line{height:4px;width:16px;border-radius:2px}#ckey i.metal{background:linear-gradient(180deg,#f4f6f8,#9aa1aa)!important}
+#phases{display:flex;gap:4px;margin-top:6px}#phases[hidden]{display:none}
+#phases button{flex:1 1 0;min-width:0;padding:6px 4px;font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--mute);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phases button[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#04222b;font-weight:600}
+#txguide{margin-top:8px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.45}#txguide[hidden]{display:none}
+#txguide .tg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}#txguide .tg-h b{font-size:17px;flex:1 1 auto}
+#txguide .tg-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}#txguide .tg-tabs button{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}#txguide .tg-tabs button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#txguide .why{margin:0 0 8px;color:var(--mute)}
+#txguide ol{margin:0 0 8px;padding:0;list-style:none;counter-reset:st}
+#txguide ol li{counter-increment:st;position:relative;padding:6px 8px 6px 38px;border-radius:8px;margin-bottom:3px;transition:background .25s,opacity .25s;opacity:.55}
+#txguide ol li::before{content:counter(st);position:absolute;left:8px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--chip);border:1px solid var(--line);text-align:center;font-size:13px;line-height:22px;font-weight:600}
+#txguide ol li.done{opacity:.9}#txguide ol li.done::before{background:var(--ok);border-color:var(--ok);color:#06240f;content:'\2713'}
+#txguide ol li.now{opacity:1;background:var(--chip)}#txguide ol li.now::before{background:var(--acc);border-color:var(--acc);color:#04222b}
+#txguide.idle ol li{opacity:1}
+#txguide details{border-top:1px solid var(--line);padding:6px 0}#txguide summary{cursor:pointer;font-weight:600;padding:4px 0}
+#txguide details ul{margin:4px 0 2px;padding-left:20px}#txguide details p{margin:4px 0}
+#txguide .tg-x{margin-left:auto}
 #story{border-left:3px solid var(--acc)}
 #pD ul.views,ul.views{padding:0;margin:0 0 6px}
 .views button[aria-pressed=true]{outline:2px solid var(--acc)}
@@ -67,6 +86,7 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .ins-tabs .x{margin-left:auto;font-size:16px;line-height:1}
 .ins-svg svg{display:block;width:100%;height:auto;border-radius:8px}
 .ins-cap{font-size:13.5px;line-height:1.4;margin:6px 2px 2px;color:#d5dde5}
+.ins-key{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:6px;padding-top:6px;border-top:1px solid #2a3440;font-size:12px;color:#b8c4cf}.ins-key span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.ins-key i{width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,.25);flex:none}
 .zone h5{margin:10px 0 4px;font-size:14px}
 .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
 .timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
@@ -152,8 +172,11 @@ footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
       <input type="range" id="tt" min="0" max="1000" value="0" aria-label="Injury progression">
       <span class="lbl" id="tlab">Choose a scenario to see it happen</span>
     </div>
+    <div id="phases" hidden></div>
+    <div id="ckey" hidden></div>
     <div id="story" class="cap" hidden aria-live="polite"></div>
     <div id="txbar"></div>
+    <div id="txguide" hidden></div>
     <div id="mon"></div>
   </section>
   <aside>
@@ -175,5 +198,5 @@ footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
   </aside>
 </div>
 <footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
-<script type="module" src="ui.js?v=9"></script>
+<script type="module" src="ui.js?v=10"></script>
 </body></html>
