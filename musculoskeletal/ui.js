@@ -1,15 +1,15 @@
-import * as C from './core.js?v=12';
-import * as FX from './fx.js?v=12';
-import {buildIndex, search, esc, highlight} from './search.js?v=12';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=12';
-import {INFO, infoFor} from './anatomy.js?v=12';
-import {describe, story, viewsFor} from './views.js?v=12';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=12';
-import {IMG, imgKey, imgFits} from './images.js?v=12';
-import {TXG} from './txguide.js?v=12';
-import {txPic} from './txpics.js?v=12';
+import * as C from './core.js?v=13';
+import * as FX from './fx.js?v=13';
+import {buildIndex, search, esc, highlight} from './search.js?v=13';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=13';
+import {INFO, infoFor} from './anatomy.js?v=13';
+import {describe, story, viewsFor} from './views.js?v=13';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=13';
+import {IMG, imgKey, imgFits} from './images.js?v=13';
+import {TXG} from './txguide.js?v=13';
+import {txPic} from './txpics.js?v=13';
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=12';
+import {initBuilder} from './builder.js?v=13';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -208,9 +208,9 @@ function renderInset() {
   el.hidden = false; $('#bIn').setAttribute('aria-pressed', true);
   const cur = I.list[I.i] || I.list[0];
   const r = KINDS[cur.k](FX.state.t, {...cur.o, tx:FX.state.tx, txp:TG.p});
-  const exact = imgKey(cur); let ik = exact; if (!imgFits(IMG[ik], UI.scn)) ik = cur.k === 'fracture' ? 'bone-normal' : cur.k + '-normal';
+  const ik = imgKey(cur); // only a picture of this exact condition and body part, never a generic 'healthy' stand-in
   const im = imgFits(IMG[ik], UI.scn) ? IMG[ik] : null;
-  const healthy = /-normal$/.test(ik) && !(cur.k !== 'fracture' && (cur.o.mode || 'normal') === 'normal'); const real = I.real ?? (!healthy && !FX.state.tx.size);
+  const healthy = false; const real = I.real ?? (!healthy && !FX.state.tx.size);
   el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabName(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
   el.querySelector('.ins-mode').innerHTML = im ? `<button data-real="0" aria-pressed="${!real}">Animated diagram</button><button data-real="1" aria-pressed="${real}">${healthy ? 'Real image (healthy)' : 'Real image'}</button>` : '';
   if (im && real) {

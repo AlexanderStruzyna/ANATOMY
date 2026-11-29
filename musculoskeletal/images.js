@@ -358,7 +358,7 @@ export function imgKey(x) {
   if (k === 'collagen') { const c = 'collagen-' + (o.kind || 'tendon'); return IMG[c] ? c : 'collagen-tendon'; }
   if (k === 'compartment' || k === 'nerve') return k;
   const key = k + '-' + (o.mode || 'normal');
-  return IMG[key] ? key : k + '-normal';
+  return IMG[key] ? key : null; // no generic 'healthy' stand-in pictures
 }
 // does the picture show the same body part (and condition) as this scenario?
 export function imgFits(im, s) {

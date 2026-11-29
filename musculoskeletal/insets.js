@@ -116,6 +116,7 @@ const FR = {
   greenstick:{n:'Greenstick fracture', why:'Children\'s bone is springy: it breaks on the stretched side and only bends on the other, like a green twig.', clips:[[0,0,160,0,160,200,0,200],[160,0,320,0,320,200,160,200]], line:'M160 116 L160 100', bend:true},
   buckle:{n:'Buckle (torus) fracture', why:'Compression along a child\'s bone makes the soft cortex crumple and bulge without a full break.', clips:null, line:''},
   avulsion:{n:'Avulsion fracture', why:'A tendon or ligament pulls hard and tears off the small piece of bone it attaches to.', clips:[[0,0,320,0,320,72,262,72,262,90,298,96,320,96,320,200,0,200]], frags:[[262,72,320,72,320,96,298,96,262,90]], line:'', pull:true},
+  stress:{n:'Stress fracture', why:'Repeated loading (marching, running) makes tiny cracks faster than the bone can repair them, until a hairline crack forms. It often shows on X-ray only once healing callus appears, 2 to 3 weeks later.', clips:[[0,0,160,0,160,200,0,200],[160,0,320,0,320,200,160,200]], line:'M160 116 L160 92'},
   split2:{n:'Intra-articular fracture', why:'The break runs into the joint surface, so the cartilage is stepped. This raises the risk of later arthritis.', clips:[[0,0,320,0,320,100,236,100,236,200,0,200]], frags:[[236,0,320,0,320,100,236,100]], line:''},
 };
 
@@ -645,18 +646,193 @@ export function physis(t, o) {
   return {svg:wrap(b, 'physis'), cap};
 }
 
-export const KINDS = {fracture, bone, muscle, collagen, joint, compartment, nerve, spine, physis};
+
+// ---------- axial skeleton close-ups: neck vertebrae, pelvis, face, breastbone, shoulder blade ----------
+// Bones that are not long bones get their own drawing instead of a generic plate.
+const bshape = (d, op = 1) => { const id = 'ax' + (++uid); return `<g opacity="${op}"><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#gBone)"/><g clip-path="url(#${id})"><rect width="320" height="200" fill="url(#pTrab)" opacity="0.4"/></g><path d="${d}" fill="none" stroke="#b49c6e" stroke-width="1.8" stroke-linejoin="round"/></g>`; };
+const zig = (x1, y1, x2, y2, n = 6, a = 2.6, s = 1) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L; let d = `M${x1} ${y1}`; for (let i = 1; i < n; i++) { const u = i / n, e = (rnd(s * 31 + i * 7.3 + x1) - 0.5) * 2 * a; d += ` L${f1(x1 + (x2 - x1) * u + nx * e)} ${f1(y1 + (y2 - y1) * u + ny * e)}`; } return d + ` L${x2} ${y2}`; };
+const crack = (d, k) => k > 0.04 ? `<path d="${d}" stroke="#2a0d10" stroke-width="${f1(1.2 + 1.6 * k)}" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="${f1(Math.min(1, k * 2.5))}"/>` : '';
+const hema = (cx, cy, rx, ry, k, s = 3) => k > 0.05 ? `<path d="${blob(cx, cy, rx * (0.4 + 0.6 * k), ry * (0.4 + 0.6 * k), s)}" fill="url(#gBlood)" opacity="${f1(0.7 * k)}" filter="url(#fBlur)"/>` : '';
+const band = (d, w = 11) => `<path d="${d}" stroke="#b49c6e" stroke-width="${w + 3}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#eadfc4" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+const circ = (x, y, r) => `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const ell = (x, y, rx, ry) => `M${x - rx} ${y} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`;
+const CORD = '#f3e3a0';
+// spinal cord seen from the side, front edge pushed back by `bump` around y = cy
+const cordSide = (x0, x1, bump = 0, cy = 70) => { let a = '', c = ''; for (let y = 0; y <= 200; y += 8) { const p = bump * Math.exp(-((y - cy) ** 2) / 500); a += `${y ? 'L' : 'M'}${f1(x0 + p)} ${y} `; c = `L${f1(x1 + p * 0.3)} ${y} ` + c; } return `<rect x="${x0 - 5}" y="0" width="${x1 - x0 + 10}" height="200" fill="url(#gCsf)" opacity="0.85"/><path d="${a}${c.replace(/^L/, 'L')}Z" fill="${CORD}" opacity="0.9"/>`; };
+const AX = {
+  c1(k) { // atlas from above, front at the top
+    const dx = 13 * k; const half = s => { const x = (v) => s < 0 ? v : 320 - v; const m = s < 0 ? '' : ' transform="translate(320 0) scale(-1 1)"';
+      return `<g transform="translate(${f1(s * dx)} 0)"><g${m}>${band('M120 78 Q134 54 156 49')}${band('M116 132 Q128 166 156 172', 9)}${bshape(ell(78, 104, 13, 10))}<path d="${circ(78, 104, 4)}" fill="#3a1d22"/>${bshape(ell(110, 104, 24, 31))}<path d="M98 92 Q110 86 122 94" stroke="${C.cart}" stroke-width="3" fill="none" opacity="0.8"/></g></g>`; };
+    let b = `<path d="${circ(160, 126, 25)}" fill="url(#gCsf)"/><path d="${circ(160, 126, 17)}" fill="${CORD}" opacity="0.9"/>`;
+    b += half(-1) + half(1) + bshape(circ(160, 70, 13));
+    if (k < 0.6) b += `<path d="M${f1(132 - dx)} 92 Q160 ${f1(100 - 4 * k)} ${f1(188 + dx)} 92" stroke="${C.tendon}" stroke-width="${f1(4.5 - 2.5 * k)}" fill="none"/>`;
+    else b += `<path d="M${f1(132 - dx)} 92 Q${f1(140 - dx)} 96 ${f1(147 - dx * 0.6)} 99" stroke="${C.tendon}" stroke-width="2.5" fill="none"/><path d="M${f1(188 + dx)} 92 Q${f1(180 + dx)} 96 ${f1(173 + dx * 0.6)} 99" stroke="${C.tendon}" stroke-width="2.5" fill="none"/>` + lab(160, 112, 'Ligament torn', 'middle', '#ff9a8a');
+    b += hema(160, 50, 18, 8, k, 5) + hema(160, 174, 18, 8, k, 9);
+    if (k > 0.15) b += arrow(f1(84 - dx), 146, f1(64 - dx), 146, '#ff9a8a') + arrow(f1(236 + dx), 146, f1(256 + dx), 146, '#ff9a8a');
+    b += lab(160, 34, 'Front', 'middle', C.mute) + lab(160, 196, 'Back', 'middle', C.mute) + lab(186, 66, 'Dens of C2', 'start') + lab(f1(62 - dx), 72, 'Lateral mass', 'middle') + lab(160, 130, 'Cord', 'middle', '#5a4a10') + (k < 0.6 ? lab(160, 112, 'Transverse ligament', 'middle', C.mute) : '');
+    return {title:'Jefferson fracture: C1 ring from above', cap0:'C1 (the atlas) seen from above. It is a ring with no body: two lateral masses carry the skull, the dens of C2 sits behind the front arch held by the transverse ligament, and the spinal cord runs through the back of the ring.',
+      cap:'A blow to the top of the head (diving into shallow water) drives the skull down onto the lateral masses and the ring bursts outward, breaking the front and back arches. The canal gets wider, so the cord is usually spared. If the lateral masses overhang C2 by more than about 7 mm in total, the transverse ligament has torn and the injury is unstable.', b};
+  },
+  odontoid(k) { return AX._c2(k, 'odontoid'); },
+  hangman(k) { return AX._c2(k, 'hangman'); },
+  _c2(k, m) { // side view of C1 to C3, front on the left
+    const skull = bshape('M40 0 L320 0 L320 20 Q256 34 200 18 L150 24 Q112 22 86 6 L40 6Z', 0.55);
+    const c1 = bshape(ell(92, 66, 11, 9)) + bshape('M196 58 Q226 50 250 60 Q256 70 246 76 Q222 72 200 76 Q192 68 196 58Z');
+    const dens = bshape('M108 99 L108 66 Q108 45 120 43 Q132 45 132 66 L132 99Z');
+    const body = bshape('M100 101 L140 99 Q146 101 146 109 L146 146 Q146 152 140 152 L102 152 Q96 152 96 146 L96 107 Q96 101 100 101Z');
+    const parsA = bshape('M146 110 L170 106 L174 132 L146 134Z', 0.8), parsB = bshape('M172 106 Q190 104 200 112 L250 122 Q262 126 258 136 Q250 142 236 138 L196 134 Q186 136 176 133Z');
+    const c3 = `<path d="M98 154 L146 154 L148 162 L96 162Z" fill="url(#gDisc)" stroke="#9fb8bf" stroke-width="0.8"/>` + bshape('M98 163 L144 163 Q148 163 148 167 L148 196 L96 196 L96 167 Q96 163 98 163Z') + bshape('M148 172 L174 170 Q186 170 194 176 L240 184 Q250 188 246 196 L148 198Z');
+    let b = '';
+    if (m === 'odontoid') {
+      const mv = `translate(${f1(10 * k)} ${f1(2 * k)}) rotate(${f1(7 * k)} 120 99)`;
+      b += cordSide(154, 178, 9 * k, 64) + c3 + body + parsA + parsB + `<g transform="${mv}">${skull}${c1}${dens}</g>` + crack(zig(104, 100, 136, 98, 7), k) + hema(122, 100, 16, 6, k);
+      b += lab(84, 92, 'C1', 'end') + lab(70, 40, 'Dens (peg)', 'middle') + lab(121, 130, 'C2', 'middle', '#5a4630') + lab(122, 184, 'C3', 'middle', '#5a4630') + lab(186, 158, 'Spinal cord', 'start', C.nerve) + lab(8, 196, 'Front', 'start', C.mute);
+      if (k > 0.4) b += lab(104, 108, 'Break', 'end', '#ff9a8a');
+      return {title:'Odontoid (dens) fracture, type II', cap0:'Side cut through the top of the neck. The dens (peg) of C2 rises behind the front arch of C1 and is the pivot for turning the head. The spinal cord runs just behind it.',
+        cap:'Type II: the break runs across the base of the dens, where the blood supply is poorest. The dens and C1, carrying the skull, shift backward together toward the cord. Often from a simple fall in older adults. It often fails to heal, so treatment is a rigid collar or halo, or surgery (a screw or C1 to C2 fusion).', b};
+    }
+    const mv = `translate(${f1(-13 * k)} ${f1(2 * k)}) rotate(${f1(-5 * k)} 146 152)`;
+    b += cordSide(156, 180, 0) + c3 + parsB + `<g transform="${mv}">${skull}${c1}${dens}${body}${parsA}</g>` + crack(zig(171, 104, 175, 134, 6, 2), k) + hema(172, 120, 10, 14, k);
+    b += lab(84, 92, 'C1', 'end') + lab(121, 130, 'C2', 'middle', '#5a4630') + lab(122, 184, 'C3', 'middle', '#5a4630') + lab(186, 158, 'Spinal cord', 'start', C.nerve) + lab(8, 196, 'Front', 'start', C.mute) + lab(262, 116, 'Arch of C2', 'middle', C.mute);
+    if (k > 0.4) b += lab(176, 100, 'Both pars broken', 'start', '#ff9a8a');
+    return {title:"Hangman's fracture: C2 pars broken", cap0:'Side cut through the top of the neck. The pars is the narrow bony bridge joining the body of C2 to its arch at the back.',
+      cap:'Bending the head back with force along the spine (face into a windscreen, or a fall onto the face) breaks the pars on both sides. C2 and everything above slide forward on C3. The canal is pulled wider, so the cord is often spared. Most heal in a rigid collar or halo; a large slip or angle needs surgery.', b};
+  },
+  spinous(k) { // side view C6 to T1, the tip of the C7 spinous process pulled off
+    let b = cordSide(108, 128, 0); const V = (i, nm, sx) => { const y = 14 + 60 * i;
+      const base = bshape(`M52 ${y} L102 ${y} Q106 ${y} 106 ${y + 4} L106 ${y + 36} Q106 ${y + 40} 102 ${y + 40} L52 ${y + 40} Q48 ${y + 40} 48 ${y + 36} L48 ${y + 4} Q48 ${y} 52 ${y}Z`);
+      const disc2 = i < 2 ? `<path d="M50 ${y + 41} L104 ${y + 41} L104 ${y + 59} L50 ${y + 59}Z" fill="url(#gDisc)" stroke="#9fb8bf" stroke-width="0.8"/>` : '';
+      const sp = i === 1 ? '' : bshape(`M128 ${y + 6} L${sx} ${y + 28} Q${sx + 10} ${y + 36} ${sx - 2} ${y + 42} L128 ${y + 32}Z`);
+      return disc2 + base + sp + lab(77, y + 24, nm, 'middle', '#5a4630'); };
+    b += V(0, 'C6', 212) + V(2, 'T1', 246) + V(1, 'C7', 0);
+    const y = 74; b += bshape(`M128 ${y + 6} L224 ${y + 27} L222 ${y + 41} L128 ${y + 32}Z`);
+    const tip = `M226 ${y + 27} L270 ${y + 36} Q280 ${y + 44} 268 ${y + 50} L224 ${y + 41}Z`;
+    b += `<path d="M262 ${y + 44} L320 ${y + 96} L320 ${y + 126} L250 ${y + 50}Z" fill="${C.muscle}" opacity="0.55"/>`;
+    b += `<g transform="translate(${f1(8 * k)} ${f1(9 * k)}) rotate(${f1(12 * k)} 226 ${y + 34})">${bshape(tip)}</g>` + crack(zig(225, y + 26, 223, y + 42, 4, 1.5), k) + hema(228, y + 36, 12, 10, k);
+    if (k > 0.15) b += arrow(282, y + 66, f1(296 + 6 * k), f1(y + 82 + 8 * k), '#ff9a8a');
+    b += lab(232, y + 16, 'Spinous process of C7', 'middle') + lab(316, 192, 'Trapezius and rhomboids pull', 'end', '#ff9a8a') + lab(132, 10, 'Spinal cord', 'start', C.nerve) + lab(8, 196, 'Front', 'start', C.mute);
+    return {title:"Clay-shoveler's fracture: C7 spinous process", cap0:'Side view of the base of the neck. C7 has the longest spinous process (the bump you feel at the base of the neck); the trapezius and rhomboid muscles attach to it.',
+      cap:'A sudden hard pull of the trapezius and rhomboids (shovelling heavy soil, or a sudden jerk) snaps off the tip of the spinous process. The vertebral body and canal are untouched, so the injury is stable and the nerves are safe. Treated with pain relief and a soft collar for comfort.', b};
+  },
+  _pelvis(k, m) { // front view; the patient's right side is on the left of the picture
+    const HIP = 'M142 52 C124 34 84 22 46 34 C30 44 32 70 50 92 C62 106 70 116 72 128 C72 146 80 168 96 180 C112 190 140 184 156 172 L156 152 C146 150 130 146 120 138 C108 128 112 104 142 96Z';
+    const fem = (mv = '') => `<g${mv}>${bshape('M76 140 L60 168 L52 200 L80 200 L84 174 L96 144Z')}${bshape(circ(86, 130, 14))}</g>`;
+    const side = (s, tr, femMv = '', extra = '') => { const m2 = s > 0 ? ' transform="translate(320 0) scale(-1 1)"' : '';
+      return `<g${m2}><g transform="${tr}">${bshape(HIP)}<path d="${ell(122, 162, 13, 9)}" fill="#24181b"/><path d="${circ(86, 130, 18)}" fill="#3a2326"/><path d="M142 54 L146 96" stroke="${C.cart}" stroke-width="3"/>${fem(femMv)}${extra}</g></g>`; };
+    let b = bshape('M140 26 L180 26 Q184 26 184 30 L184 42 Q184 46 180 46 L140 46 Q136 46 136 42 L136 30 Q136 26 140 26Z') + `<path d="M138 47 L182 47 L180 52 L140 52Z" fill="url(#gDisc)"/>`;
+    b += bshape('M143 53 L177 53 L173 96 L166 126 L160 134 L154 126 L147 96Z'); for (const [x, y] of [[152, 64], [168, 64], [153, 80], [167, 80], [155, 96], [165, 96]]) b += `<path d="${circ(x, y, 2.6)}" fill="#6a4c3a"/>`;
+    let L = 'rotate(0)', R = 'rotate(0)', cracks = '', sym = `<rect x="156" y="150" width="8" height="24" rx="3" fill="url(#gCart)"/>`, femL = '';
+    if (m === 'lc') { L = `translate(${f1(9 * k)} 0) rotate(${f1(-6 * k)} 142 64)`; cracks = crack(zig(116, 140, 126, 150, 4, 1.5), k) + crack(zig(112, 176, 120, 186, 4, 1.5), k) + crack(zig(146, 58, 150, 94, 6, 2), k); b += hema(150, 76, 10, 20, k, 4) + hema(124, 150, 14, 12, k, 6); if (k > 0.1) b += arrow(4, 96, f1(24 + 6 * k), 96, '#ff9a8a'); }
+    if (m === 'apc') { L = R = `rotate(${f1(9 * k)} 142 60)`; b += hema(160, 122, 40, 30, k, 8); }
+    if (m === 'vs') { L = `translate(0 ${f1(-18 * k)})`; cracks = crack(zig(148, 54, 152, 128, 7, 2), k) + crack(zig(116, 140, 126, 150, 4, 1.5), k) + crack(zig(112, 176, 120, 186, 4, 1.5), k); b += hema(150, 110, 22, 30, k, 2); if (k > 0.1) b += arrow(60, 196, 60, f1(176 - 10 * k), '#ff9a8a'); }
+    if (m === 'acetabulum') { femL = ` transform="translate(${f1(8 * k)} ${f1(-2 * k)})"`; cracks = crack(zig(62, 104, 102, 150, 7, 2), k) + crack(zig(104, 116, 92, 150, 5, 2), k); b += hema(104, 132, 12, 18, k, 7); }
+    if (m === 'sacral') cracks = crack(zig(151, 58, 155, 122, 8, 1.6), k) + crack(zig(169, 58, 165, 122, 8, 1.6), k) + crack(zig(152, 88, 168, 88, 4, 1.2), k);
+    b += side(-1, L, femL) + side(1, R) + sym + `<g>${cracks}</g>`;
+    b += lab(160, 20, 'L5', 'middle', C.mute) + lab(160, 146, 'Sacrum', 'middle', C.mute) + lab(84, 64, 'Ilium', 'middle', '#5a4630') + lab(236, 64, 'Ilium', 'middle', '#5a4630') + lab(8, 196, 'Right', 'start', C.mute) + lab(312, 196, 'Left', 'end', C.mute);
+    b += m === 'apc' && k > 0.35 ? lab(160, 196, 'Symphysis gap', 'middle', '#ff9a8a') : lab(160, 196, 'Pubic symphysis', 'middle', C.mute);
+    const T = {lc:['Lateral compression pelvic fracture', 'A side impact pushes one half of the pelvis inward. The pubic rami break at the front and the sacrum is crushed at the back. The ring gets smaller, so bleeding is usually less than in open-book injuries. Many are stable enough for protected walking; unstable ones are fixed surgically.'],
+      apc:['Open-book (APC) pelvic fracture', 'A front-to-back crush springs the pelvis open like a book: the pubic symphysis separates and the front of the sacroiliac joints tears. The pelvis holds more blood and torn veins at the back bleed heavily, so a pelvic binder at the level of the greater trochanters is applied early to close the book.'],
+      vs:['Vertical shear pelvic fracture', 'A fall from height onto one leg drives that half of the pelvis straight up, tearing through the back (sacrum or sacroiliac joint) and the front (pubic rami). It is completely unstable and bleeds heavily: binder, traction on that leg, then surgical fixation.'],
+      acetabulum:['Acetabular fracture (hip socket)', 'A blow along the thigh bone (knee into the dashboard, or a fall onto the side of the hip) drives the femoral head into the socket and breaks it. A step in the joint surface leads to arthritis, so displaced fractures are usually fixed with plates and screws.'],
+      sacral:['Sacral insufficiency fracture', 'In osteoporotic bone, ordinary standing load cracks both sides of the sacrum, often joined by a horizontal line (an H shape, the "Honda sign" on a bone scan). Nothing moves, so it is easy to miss on X-ray. Treated with pain relief, walking as tolerated and bone-strengthening treatment.']}[m];
+    return {title:T[0], cap0:'The pelvis from the front: a ring made of the two hip bones and the sacrum, joined at the back by the sacroiliac joints and at the front by the pubic symphysis. The hip sockets hold the heads of the femurs.', cap:T[1], b};
+  },
+  lc(k) { return AX._pelvis(k, 'lc'); }, apc(k) { return AX._pelvis(k, 'apc'); }, vs(k) { return AX._pelvis(k, 'vs'); }, acetabulum(k) { return AX._pelvis(k, 'acetabulum'); }, sacral(k) { return AX._pelvis(k, 'sacral'); },
+  _face(k, m) { // the face from the front; the patient's right is on the left of the picture
+    const SK = 'M160 4 C112 4 86 26 84 60 C82 84 88 100 96 112 C100 124 104 134 112 140 L208 140 C216 134 220 124 224 112 C232 100 238 84 236 60 C234 26 208 4 160 4Z';
+    const ZY = 'M92 86 Q104 80 116 90 L122 110 Q110 118 98 114 Q86 102 92 86Z';
+    const JAW = 'M98 114 L110 112 L116 146 L204 146 L210 112 L222 114 L218 150 C214 176 196 194 160 196 C124 194 106 176 102 150Z';
+    const teeth = (y, h) => { let s = ''; for (let x = 126; x < 194; x += 8.5) s += `<rect x="${f1(x)}" y="${y}" width="7.5" height="${h}" rx="2" fill="#f4f1e6" stroke="#c9bfa6" stroke-width="0.6"/>`; return s; };
+    const orbit = (x) => `<path d="${ell(x, 72, 21, 18)}" fill="#1d1416"/>`;
+    const nose = 'M160 92 C150 100 147 114 150 124 Q160 130 170 124 C173 114 170 100 160 92Z', NB = 'M153 76 L167 76 L169 94 L160 91 L151 94Z';
+    let mid = '', b = '', jaw = bshape(JAW) + teeth(147, 9), zyL = bshape(ZY), nb = bshape(NB), eye = '';
+    if (m === 'mandible') { const id = 'mj' + (++uid);
+      jaw = `<clipPath id="${id}a"><path d="M0 0 L139 0 L135 200 L0 200Z"/></clipPath><clipPath id="${id}b"><path d="M139 0 L320 0 L320 140 L211 140 L215 200 L135 200Z"/></clipPath><clipPath id="${id}c"><path d="M211 140 L320 140 L320 200 L215 200Z"/></clipPath>`;
+      const J = bshape(JAW) + teeth(147, 9); jaw += `<g clip-path="url(#${id}a)">${J}</g><g clip-path="url(#${id}c)">${J}</g><g transform="translate(${f1(2 * k)} ${f1(7 * k)}) rotate(${f1(4 * k)} 175 170)"><g clip-path="url(#${id}b)">${J}</g></g>`;
+      b += crack(zig(139, 146, 135, 194, 6, 2), k) + crack(zig(211, 140, 215, 162, 4, 1.5), k) + hema(138, 176, 12, 14, k, 2) + hema(214, 154, 10, 12, k, 5); }
+    if (m === 'orbital') { eye = `<g transform="translate(0 ${f1(4 * k)})"><path d="${circ(128, 72, 12)}" fill="#f4f0ea"/><path d="${circ(130, 73, 4.5)}" fill="#4a6fc4"/><path d="${circ(130, 73, 2)}" fill="#111"/></g>`;
+      b += `<path d="${ell(126, 110, 18, 11)}" fill="#2a2024" stroke="#8b7a6a" stroke-dasharray="3 2"/>` + crack(zig(108, 90, 146, 90, 6, 1.5), k);
+      if (k > 0.1) b += `<path d="M118 90 Q${f1(112 - 2 * k)} ${f1(96 + 10 * k)} 124 ${f1(98 + 14 * k)} Q${f1(136 + 2 * k)} ${f1(96 + 10 * k)} 132 90Z" fill="#e8c36a" opacity="0.9"/><path d="M124 86 L124 ${f1(96 + 12 * k)}" stroke="${C.muscle}" stroke-width="3"/>`;
+      eye += `<path d="${circ(192, 72, 12)}" fill="#f4f0ea"/><path d="${circ(190, 73, 4.5)}" fill="#4a6fc4"/><path d="${circ(190, 73, 2)}" fill="#111"/>`; }
+    if (m === 'nasal') { nb = `<g transform="translate(${f1(6 * k)} ${f1(k)}) rotate(${f1(12 * k)} 160 78)">${bshape(NB)}</g>`; b += crack(zig(151, 82, 169, 82, 4, 1.2), k) + hema(160, 104, 12, 14, k, 4); }
+    if (m === 'zygoma') { zyL = `<g transform="translate(${f1(5 * k)} ${f1(5 * k)}) rotate(${f1(-6 * k)} 104 100)">${bshape(ZY)}<path d="M92 100 L70 106" stroke="#b49c6e" stroke-width="6" stroke-linecap="round"/></g>`;
+      b += crack(zig(94, 84, 104, 82, 3, 1.2), k) + crack(zig(116, 90, 124, 108, 4, 1.2), k) + crack(zig(100, 114, 118, 116, 3, 1.2), k) + hema(106, 100, 18, 16, k, 3); }
+    if (m === 'lefort') { mid = `<g opacity="${f1(Math.min(1, k * 2))}"><path d="M104 128 L216 128" stroke="#ff9a8a" stroke-width="2.4" stroke-dasharray="5 3"/><path d="M98 124 L114 98 L140 92 L150 78 L170 78 L180 92 L206 98 L222 124" stroke="#f0c94a" stroke-width="2.4" fill="none" stroke-dasharray="5 3"/><path d="M86 68 L108 62 L150 70 L170 70 L212 62 L234 68" stroke="#7fc7ae" stroke-width="2.4" fill="none" stroke-dasharray="5 3"/></g>`;
+      if (k > 0.3) mid += lab(316, 132, 'I', 'end', '#ff9a8a') + lab(236, 104, 'II', 'start', '#f0c94a') + lab(240, 64, 'III', 'start', '#7fc7ae'); }
+    b = bshape(SK) + orbit(128) + orbit(192) + `<path d="${nose}" fill="#1d1416"/>` + `<g transform="translate(0 ${m === 'lefort' ? f1(4 * k) : 0})">${teeth(132, 10)}</g>` + `<g transform="translate(320 0) scale(-1 1)">${bshape(ZY)}</g>` + zyL + nb + eye + jaw + b + mid;
+    b += lab(214, 46, 'Orbit', 'middle', '#5a4630');
+    const T = {mandible:['Mandible fracture', 'The jaw and skull form a ring, so the jaw usually breaks in two places: here the front (parasymphysis) and the opposite angle. Chewing muscles pull the middle piece down and back, so the teeth no longer meet. Treated by wiring the teeth together or with small plates; a break through a tooth socket is an open fracture and needs antibiotics.'],
+      orbital:['Orbital floor (blowout) fracture', 'A blow from something bigger than the eye socket (a fist or ball) raises the pressure inside it and blows out the thin floor into the maxillary sinus. Fat and the inferior rectus muscle can sag through and get trapped (the "teardrop" sign), causing double vision on looking up and a sunken eye. A trapped muscle in a child is an emergency.'],
+      lefort:['Le Fort fractures of the mid-face', 'High-energy blows separate the mid-face from the skull along three classic lines. Le Fort I (low): the tooth-bearing upper jaw floats. Le Fort II (pyramid): the upper jaw and nose move as one piece. Le Fort III (high): the whole face separates from the skull. Airway, bleeding and spinal fluid leaking from the nose come first.'],
+      nasal:['Nasal bone fracture', 'A blow from the side breaks the thin nasal bones and pushes them across. Look inside the nose for a septal haematoma (a purple swelling), which must be drained to save the cartilage. Swelling hides the shape, so any straightening is usually done after the swelling settles, within about two weeks.'],
+      zygoma:['Zygomaticomaxillary complex (tripod) fracture', 'A blow to the cheek breaks the cheekbone free at its connections (beside the eye, below the eye, along the arch and inside the mouth) and pushes it in and down. The cheek flattens, the cheek and upper lip can go numb (infraorbital nerve) and eye movement can be caught. Displaced ones are fixed with small plates.']}[m];
+    return {title:T[0], cap0:'The facial skeleton from the front: eye sockets (orbits), nasal bones, cheekbones (zygomas), the upper jaw (maxilla) and the lower jaw (mandible).', cap:T[1], b};
+  },
+  mandible(k) { return AX._face(k, 'mandible'); }, orbital(k) { return AX._face(k, 'orbital'); }, lefort(k) { return AX._face(k, 'lefort'); }, nasal(k) { return AX._face(k, 'nasal'); }, zygoma(k) { return AX._face(k, 'zygoma'); },
+  ribs(k) { return AX._ribs(k, false); }, flail(k) { return AX._ribs(k, true); },
+  _ribs(k, flail) { // cross-section of the chest at one level, front at the top; breathing in
+    const cx = 160, cy = 106, RX = 128, RY = 74; const P = (a, s = 1) => [f1(cx + RX * s * Math.cos(a)), f1(cy + RY * s * Math.sin(a))];
+    const arc = (a0, a1, s = 1) => { let d = ''; for (let i = 0; i <= 24; i++) { const [x, y] = P(a0 + (a1 - a0) * i / 24, s); d += `${i ? 'L' : 'M'}${x} ${y} `; } return d; };
+    const D = Math.PI / 180, br = 0.6 + 0.4 * Math.sin(Math.min(1, k * 1.2) * Math.PI * 2.5) ** 2; const ex = flail ? 1 + 0.06 * k * br : 1;
+    let b = `<path d="${arc(0, 360 * D, 1.07 * ex)}Z" fill="#c98f7a" opacity="0.35"/>`; // skin and chest wall muscle
+    b += `<path d="${ell(112, 104, 50, 50)}" fill="#e7a3a6" opacity="0.55"/><path d="${ell(212, 104, 50, 50)}" fill="#e7a3a6" opacity="0.55"/>` + lab(212, 108, 'Lung', 'middle', '#5a2a30') + lab(104, 108, 'Lung', 'middle', '#5a2a30');
+    b += `<path d="${ell(160, 92, 22, 26)}" fill="url(#gMuscle)" opacity="0.7"/>` + lab(160, 96, 'Heart', 'middle', '#f3d7cf');
+    b += bshape(ell(160, 174, 16, 14)) + bshape('M150 22 L170 22 L170 36 L150 36Z');
+    const segA = 150 * D, segB = 214 * D; // loose part on the right side of the patient (left of the picture)
+    if (!flail) { b += `<g transform="scale(1)">${band(arc(-82 * D, 262 * D), 8)}</g>` + crack(zig(...P(200 * D, 0.93), ...P(200 * D, 1.07), 3, 1.2), k) + crack(zig(...P(160 * D, 0.93), ...P(160 * D, 1.07), 3, 1.2), k * 0.9) + hema(...P(180 * D, 0.82).map(Number), 18, 22, k, 4);
+      b += lab(4, 196, 'Bruised lung under the breaks', 'start', '#ff9a8a') + lab(160, 16, 'Front (breastbone)', 'middle', C.mute) + lab(316, 196, 'Spine at the back', 'end', C.mute);
+      return {title:'Rib fractures (cross-section of the chest)', cap0:'A slice across the chest seen from below, front at the top: each rib curves from the spine at the back to the breastbone at the front, around the lungs and heart.', cap:'A blow to the chest wall cracks one or more ribs, usually at the side where the curve is sharpest. The danger is not the bone but what lies under it: pain stops deep breathing and coughing, which leads to pneumonia, and the lung beneath can be bruised or punctured (pneumothorax). Good pain relief and deep breathing are the treatment.', b}; }
+    const inw = 16 * k * br; const mid = (segA + segB) / 2; const dx = f1(Math.cos(mid) * -inw), dy = f1(Math.sin(mid) * -inw * 0.6);
+    b += `<g transform="translate(${f1(cx)} ${f1(cy)}) scale(${f1(ex * 100) / 100}) translate(${-cx} ${-cy})">${band(arc(-82 * D, segA - 2 * D), 8)}${band(arc(segB + 2 * D, 262 * D), 8)}</g>`;
+    b += `<g transform="translate(${dx} ${dy})">${band(arc(segA + 3 * D, segB - 3 * D), 8)}</g>` + crack(zig(...P(segA, 0.92), ...P(segA, 1.08), 3, 1.2), k) + crack(zig(...P(segB, 0.92), ...P(segB, 1.08), 3, 1.2), k) + hema(...P(mid, 0.8).map(Number), 16, 24, k, 4);
+    if (k > 0.2) { b += arrow(...P(mid, 1.22).map(Number), ...P(mid, 1.04).map(Number), '#ff9a8a'); for (const a of [300, 30, 90]) b += arrow(...P(a * D, 1.1).map(Number), ...P(a * D, 1.24).map(Number), '#7fc7ae'); }
+    b += lab(160, 16, 'Front (breastbone)', 'middle', C.mute) + lab(160, 198, 'Spine', 'middle', C.mute) + lab(316, 196, 'Chest expands', 'end', '#7fc7ae') + lab(4, 196, 'Loose segment sucked in', 'start', '#ff9a8a');
+    return {title:'Flail chest (cross-section of the chest)', cap0:'A slice across the chest seen from below, front at the top: each rib curves from the spine at the back to the breastbone at the front, around the lungs and heart.', cap:'Three or more neighbouring ribs each broken in two places leave a loose segment of chest wall. When the patient breathes in, the rest of the chest expands but the loose segment is sucked inward (paradoxical movement). The bruised lung underneath causes most of the low oxygen, so treatment is strong pain relief (often an epidural or nerve block), oxygen and ventilation if needed; some segments are fixed with plates.', b};
+  },
+  sternum(k) { // side view, front on the left, heart behind
+    let b = `<path d="M150 70 C190 50 270 60 290 110 C304 150 270 196 220 198 C176 200 146 170 142 130 C140 104 140 84 150 70Z" fill="url(#gMuscle)" opacity="0.75"/>`;
+    for (let i = 0; i < 7; i++) { const y = 22 + i * 25; b += `<path d="M104 ${y} Q150 ${y + 4} 200 ${y + 20}" stroke="${C.cart}" stroke-width="5" fill="none" opacity="0.5"/><path d="M200 ${y + 20} Q260 ${y + 40} 318 ${y + 34}" stroke="#d9cdb0" stroke-width="6" fill="none" opacity="0.45"/>`; }
+    const up = 'M86 12 Q100 8 108 14 L106 100 L84 100 L82 20 Q82 14 86 12Z', lo = 'M84 102 L106 102 L104 172 Q100 180 94 180 Q86 178 84 170Z';
+    b += bshape(up) + `<g transform="translate(${f1(9 * k)} ${f1(2 * k)}) rotate(${f1(3 * k)} 95 102)">${bshape(lo)}${bshape('M90 182 L100 182 L98 196 L93 196Z')}</g>` + crack(zig(82, 101, 108, 101, 4, 1.5), k) + hema(102, 104, 14, 14, k, 3);
+    if (k > 0.15) b += arrow(30, 100, f1(60 + 10 * k), 100, '#ff9a8a');
+    b += lab(78, 60, 'Sternum', 'end') + lab(230, 140, 'Heart', 'middle', '#f3d7cf') + lab(250, 20, 'Ribs', 'middle', C.mute) + lab(8, 196, 'Front', 'start', C.mute) + (k > 0.4 ? lab(160, 196, 'Check for heart bruising', 'middle', '#ff9a8a') : '');
+    return {title:'Sternal fracture', cap0:'Side view of the breastbone with the heart directly behind it and the ribs curving back.', cap:'A direct blow to the front of the chest (steering wheel or seatbelt) breaks the body of the sternum and the lower piece can be pushed backward. Most heal with pain relief, but the same force can bruise the heart, so get an ECG and troponin and look for spine injury.', b};
+  },
+  scapula(k) { // the shoulder blade from behind
+    const BODY = 'M100 40 L214 32 Q232 34 236 50 L238 74 Q206 128 136 188 Q122 192 120 178 Q104 120 100 40Z';
+    let b = `<path d="${circ(272, 70, 22)}" fill="url(#gBone)" opacity="0.5"/>` + `<path d="M100 40 L214 32 L238 74 Q206 128 136 188 Q104 120 100 40Z" fill="url(#gMuscle)" opacity="0.35" transform="translate(-6 4) scale(1.04)"/>`;
+    const id = 'sc' + (++uid);
+    b += `<clipPath id="${id}a"><path d="M0 0 L320 0 L320 104 L0 126Z"/></clipPath><clipPath id="${id}b"><path d="M0 126 L320 104 L320 200 L0 200Z"/></clipPath>`;
+    const S = bshape(BODY) + bshape(ell(244, 66, 7, 17)) + band('M104 72 Q170 52 252 42', 8) + bshape('M244 34 L274 36 Q282 44 274 52 L248 54Z');
+    b += `<g clip-path="url(#${id}a)">${S}</g><g transform="translate(${f1(3 * k)} ${f1(6 * k)}) rotate(${f1(3 * k)} 160 116)"><g clip-path="url(#${id}b)">${S}</g></g>` + crack(zig(102, 126, 210, 108, 9, 2.4), k) + crack(zig(150, 118, 160, 146, 4, 2), k * 0.8) + hema(156, 118, 30, 16, k, 6);
+    b += lab(150, 54, 'Spine of scapula', 'middle', '#5a4630') + lab(270, 26, 'Acromion', 'middle', C.mute) + lab(258, 104, 'Socket (glenoid)', 'start', C.mute) + lab(8, 196, 'Spine side', 'start', C.mute);
+    return {title:'Scapula body fracture', cap0:'The shoulder blade from behind: a thin plate of bone wrapped in thick muscle, with the spine and acromion on top and the socket (glenoid) at the outer corner.', cap:'Breaking the shoulder blade takes a big direct blow (a high-speed crash or a fall from height), so look for rib fractures, lung bruising or a pneumothorax. The thick muscles hold the pieces, so most body fractures heal in a sling with early movement.', b};
+  },
+};
+export function axial(t, o) {
+  const tx = o.tx || new Set(); const held = ['reduce', 'screws', 'plate', 'rods', 'exfix', 'traction', 'harness', 'kwire'].some(x => tx.has(x));
+  const k = sm(0.1, 0.9, t) * (held ? 0.2 : 1); const r = (AX[o.mode] || AX.c1)(k);
+  return {svg:wrap(`<rect width="${W}" height="${H}" fill="url(#gSoft)"/>` + r.b + ttl(r.title), 'axial'), cap:t < 0.05 ? r.cap0 : r.cap};
+}
+
+export const KINDS = {fracture, bone, muscle, collagen, joint, compartment, nerve, spine, physis, axial};
 export const MODE_N = {dislocation:'Dislocation', effusion:'Joint fluid', blood:'Bleeding in joint', pus:'Infected joint', crystal:'Crystals', arthritis:'Cartilage wear', bursa:'Bursa', synovitis:'Joint lining', fracture:'Inside the bone', osteoporosis:'Bone density', bruise:'Bone bruise', infarct:'Dead bone', tumor:'Bone tumour', infection:'Bone infection', tear:'Muscle fibres tearing', swell:'Muscle swelling', atrophy:'Muscle wasting', necrosis:'Muscle breakdown', inflame:'Inflamed tissue', wedge:'Vertebra', burst:'Burst vertebra', chance:'Spine pulled apart', disc:'Disc and nerve root', listhesis:'Slipped vertebra', facet:'Facet dislocation', stenosis:'Narrow canal', scfe:'Growth plate slip', salter:'Growth plate', apophysis:'Growth centre'};
-export const NAMES = {fracture:'Fracture type', bone:'Inside the bone', muscle:'Muscle fibres', collagen:'Tendon or ligament fibres', joint:'Joint close-up', compartment:'Compartment pressure', nerve:'Nerve', spine:'Spine close-up', physis:'Growth plate'};
+export const NAMES = {fracture:'Fracture type', bone:'Inside the bone', muscle:'Muscle fibres', collagen:'Tendon or ligament fibres', joint:'Joint close-up', compartment:'Compartment pressure', nerve:'Nerve', spine:'Spine close-up', physis:'Growth plate', axial:'Fracture close-up'};
 
 // Pick the close-ups that explain a scenario
-export const tabName = x => x.k === 'fracture' ? 'Fracture type' : x.k === 'collagen' ? (x.o.kind === 'ligament' ? 'Ligament fibres' : 'Tendon fibres') : (MODE_N[x.o.mode] || NAMES[x.k]);
+export const tabName = x => x.k === 'axial' ? 'Fracture close-up' : x.k === 'fracture' ? 'Fracture type' : x.k === 'collagen' ? (x.o.kind === 'ligament' ? 'Ligament fibres' : 'Tendon fibres') : (MODE_N[x.o.mode] || NAMES[x.k]);
 export function insetsFor(s) {
   const out = []; const add = (k, o = {}) => { if (!out.some(x => x.k === k && x.o.mode === o.mode)) out.push({k, o}); };
   const fx = s.fx || []; const id = s.id || ''; const txt = (s.t + ' ' + (s.syn || '')).toLowerCase();
+  const AXID = {'pelvis-apc':'apc', 'pelvis-vs':'vs', lefort:'lefort', nasal:'nasal', zygoma:'zygoma', 'orbital-floor':'orbital', mandible:'mandible', sternal:'sternum', 'scapula-body':'scapula', acetabulum:'acetabulum', 'pelvis-lc':'lc', 'sacral-insufficiency':'sacral', jefferson:'c1', odontoid:'odontoid', hangman:'hangman', 'clay-shoveler':'spinous', 'rib-fractures':'ribs', 'flail-chest':'flail'};
+  const axm = bone => AXID[id] || (/atlas/.test(bone) ? 'c1' : /axis/.test(bone) ? 'odontoid' : /hip bone/.test(bone) ? 'lc' : /sacrum/.test(bone) ? 'sacral' : /rib$/.test(bone) ? 'ribs' : /sternum/.test(bone) ? 'sternum' : /scapula/.test(bone) ? 'scapula' : /mandible/.test(bone) ? 'mandible' : /maxilla|zygomatic|nasal bone/.test(bone) ? 'orbital' : null);
+  if (AXID[id]) add('axial', {mode:AXID[id]});
+  const PAT = {'tibial-plateau':'split2', 'fifth-mt-avulsion':'avulsion', 'metatarsal-stress':'stress', 'radial-head':'split2'};
   if (/salter|scfe|osgood|sever|apophys/.test(id + txt)) add('physis', {mode:/scfe|slipped/.test(id + txt) ? 'scfe' : /osgood|sever|apophys/.test(id + txt) ? 'apophysis' : 'salter'});
   for (const e of fx) {
-    if (e.fr) { const ang = e.ang ? e.ang[0] : 0; add('fracture', {bone:e.fr, f:e.f, scn:id, pattern:e.p || 'transverse', d:e.d || {}, ang, angSign:e.ang && /post|down|med/.test(e.ang[1]) ? 1 : -1}); add('bone', {mode:'fracture'}); }
+    if (e.fr) { const ang = e.ang ? e.ang[0] : 0; const am = axm(e.fr); const pat = PAT[id] || e.p || 'transverse';
+      if (am) add('axial', {mode:am}); else if (!/salter|scfe/.test(id)) add('fracture', {bone:e.fr, f:e.f, scn:id, pattern:pat, d:pat === 'stress' ? {} : e.d || {}, ang:pat === 'stress' ? 0 : ang, angSign:e.ang && /post|down|med/.test(e.ang[1]) ? 1 : -1});
+      if (!/scfe/.test(id)) add('bone', {mode:'fracture'}); }
     else if (e.dis) { if (/vertebra|atlas|axis/.test(e.dis)) add('spine', {mode:/spondylolisthesis/.test(id) ? 'listhesis' : 'facet'}); else if (s.k === 'dislocation' || s.k2?.includes('dislocation')) add('joint', {mode:'dislocation'}); }
     else if (e.wedge) add('spine', {mode:e.burst ? 'burst' : e.chance ? 'chance' : 'wedge'});
     else if (e.lig) { const g = Math.max(...Object.values(e.lig)); add('collagen', {kind:'ligament', grade:g}); }
@@ -681,6 +857,7 @@ export function insetsFor(s) {
   if (/osteopor|fragility|insufficiency/.test(id + txt)) add('bone', {mode:'osteoporosis'});
   if (/osteomyelitis|discitis|abscess/.test(id + txt)) add('bone', {mode:'infection'});
   if (/oa$|osteoarthritis/.test(id + txt)) add('joint', {mode:'arthritis'});
+  if (out.some(x => x.k === 'axial')) for (let i = out.length - 1; i >= 0; i--) if (out[i].k === 'bone' && out[i].o.mode === 'bruise' || out[i].k === 'muscle' && out[i].o.mode === 'inflame') out.splice(i, 1);
   if (!out.length) add(/spine/.test(s.r) ? 'spine' : 'muscle', /spine/.test(s.r) ? {mode:'disc'} : {mode:'inflame'});
   return out;
 }
@@ -701,6 +878,7 @@ export function insetKey(k, o = {}) {
   else if (k === 'nerve') A([C.nerve, 'Nerve fibres (axons)'], ['#fffdf5', 'Myelin'], ['#efe6cf', 'Sheath'], [C.art, 'Blood vessels']);
   else if (k === 'spine') { A(['#efe3c4', 'Vertebra'], ['#c7d9dd', 'Disc (outer ring)'], ['#9ec4d2', 'Disc centre (nucleus)'], ['#3f5a70', 'Spinal fluid (CSF)'], [C.nerve, 'Nerves (cauda equina)']);
     if (/burst|wedge|chance/.test(m)) A(BLOOD); if (tx.has('kypho')) A(['#f6f5ef', 'Bone cement']); if (tx.has('rods')) A(['#c9ced6', 'Screws and rods']); }
+  else if (k === 'axial') { A(['#efe3c4', 'Bone'], BLOOD); if (/c1|odontoid|hangman|spinous/.test(m)) A(['#f3e3a0', 'Spinal cord'], ['#3f5a70', 'Spinal fluid (CSF)']); if (m === 'c1') A([C.tendon, 'Transverse ligament']); if (/odontoid|hangman|spinous/.test(m)) A(['#c7d9dd', 'Disc']); if (/lc|apc|vs|acetabulum|sacral/.test(m)) A(['#bfe0ea', 'Joint cartilage']); if (m === 'orbital') A(['#e8c36a', 'Orbital fat'], [C.muscle, 'Eye muscle (inferior rectus)']); if (/spinous|scapula/.test(m)) A([C.muscle, 'Muscle']); if (/ribs|flail/.test(m)) A(['#e7a3a6', 'Lung'], [C.muscle, 'Heart']); if (m === 'sternum') A([C.muscle, 'Heart']); }
   else if (k === 'physis') A(BONE, SPONGY, ['#7fbfd3', 'Growth plate (physis)'], CART, BLOOD);
   return out;
 }
