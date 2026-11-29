@@ -1,6 +1,6 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit} from './core.js?v=8';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit} from './core.js?v=9';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -405,8 +405,72 @@ function addMarker(e, side) {
 const markerLabel = k => ({effusion:'Joint effusion', blood:'Haematoma', pus:'Pus / abscess', bursa:'Inflamed bursa', edema:'Soft tissue oedema', gas:'Gas in tissue', crystal:'Crystal deposits', cyst:'Cyst', tumor:'Lesion', ischemia:'Ischaemic tissue', heat:'Inflammation'})[k] || 'Marker';
 
 // ---------- hardware ----------
-const METAL = () => new THREE.MeshStandardMaterial({color:'#c9ced6', roughness:0.25, metalness:0.95});
-function hwMesh(geo, mat) { const m = new THREE.Mesh(geo, mat || METAL()); m.userData = {layer:'fx', mat:m.material, hw:true, pick:true, label:'Hardware'}; get().fxGroup.add(m); ST.hw.push(m); return m; }
+let ENV = null;
+function envMap() {
+  if (ENV) return ENV; const {renderer} = get(); if (!renderer) return null;
+  // a small studio: soft walls with a few bright panels, so metal has something to reflect
+  const sc = new THREE.Scene(); const room = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({color:'#3a4048', side:THREE.BackSide})); sc.add(room);
+  const panel = (w, h, x, y, z, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m); };
+  panel(10, 3, 0, 5.8, 0, '#ffffff'); panel(4, 6, 9.5, 1, 3, '#dfe8ff'); panel(4, 6, -9.5, 1, -2, '#fff2dc'); panel(6, 2, 0, -2, 9.5, '#9aa4b0'); panel(14, 1.2, 0, -5.5, -6, '#20242a');
+  const pm = new THREE.PMREMGenerator(renderer); ENV = pm.fromScene(sc, 0.02).texture; pm.dispose(); return ENV;
+}
+const METALC = {ti:'#b8bfc9', ss:'#dde2e8', cocr:'#eef1f5', dark:'#2a2f36'};
+const METAL = (c = 'ss', rough = 0.22) => new THREE.MeshStandardMaterial({color:METALC[c] || c, roughness:rough, metalness:1, envMap:envMap(), envMapIntensity:1.25});
+const POLY = () => new THREE.MeshStandardMaterial({color:'#f4f2ec', roughness:0.45, metalness:0, envMap:envMap(), envMapIntensity:0.4});
+const CARBON = () => new THREE.MeshStandardMaterial({color:'#1b1e22', roughness:0.35, metalness:0.2, envMap:envMap(), envMapIntensity:0.8});
+// threaded screw along from->to (from = head end)
+function screw(from, to, r = 0.2, label = 'Screw', head = true, c = 'ti') {
+  const L = from.distanceTo(to); const prof = [new THREE.Vector2(0, 0)];
+  const pitch = Math.max(0.12, r * 0.7); const shank = head ? Math.min(L * 0.15, 1) : 0;
+  prof.push(new THREE.Vector2(r * 0.7, 0.05));
+  for (let y = shank; y < L - r * 2; y += pitch) { prof.push(new THREE.Vector2(r * 0.72, y)); prof.push(new THREE.Vector2(r * 1.15, y + pitch * 0.5)); }
+  prof.push(new THREE.Vector2(r * 0.6, L - r * 1.2)); prof.push(new THREE.Vector2(0.01, L));
+  const m = hwMesh(new THREE.LatheGeometry(prof, 14), METAL(c, 0.3)); const d = V().subVectors(to, from).normalize();
+  m.position.copy(from); m.quaternion.setFromUnitVectors(V(0, 1, 0), d); m.userData.label = label;
+  if (head) { const hp = [new THREE.Vector2(0, -r * 1.3), new THREE.Vector2(r * 2.1, -r * 1.3), new THREE.Vector2(r * 2.3, -r * 0.7), new THREE.Vector2(r * 1.4, 0), new THREE.Vector2(r * 0.7, 0.05)];
+    const h = hwMesh(new THREE.LatheGeometry(hp, 20), METAL(c, 0.25)); h.position.copy(from); h.quaternion.copy(m.quaternion); h.userData.label = label + ' head';
+    const sock = hwMesh(new THREE.CylinderGeometry(r * 0.75, r * 0.75, r * 0.5, 6), new THREE.MeshStandardMaterial({color:'#15181c', roughness:0.6})); sock.position.copy(from).addScaledVector(d, -r * 1.2); sock.quaternion.copy(m.quaternion); sock.userData.hw = true; }
+  return m;
+}
+// flat strap following a curve (sling straps, harness, velcro)
+function ribbon(pts, w, normalHint, mat, label) {
+  const cur = new THREE.CatmullRomCurve3(pts); const N = 48; const pos = [], idx = [];
+  for (let i = 0; i <= N; i++) { const p = cur.getPoint(i / N), tg = cur.getTangent(i / N); let side = V().crossVectors(tg, normalHint).normalize(); if (side.lengthSq() < 0.1) side = V(1, 0, 0);
+    pos.push(...p.clone().addScaledVector(side, w / 2).toArray(), ...p.clone().addScaledVector(side, -w / 2).toArray()); if (i < N) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return softMesh(g, mat, label);
+}
+// cross-section of the limb around an axis: distance to the limb's own skin in each direction
+function limbRing(c, ax, nb = 28, mx = 9) {
+  // pass 1: nearest skin in each direction gives the limb's size; pass 2: outermost skin of this limb only (so nothing pokes through)
+  const a = skinArr(); const u = V().crossVectors(ax, Math.abs(ax.z) < 0.9 ? V(0, 0, 1) : V(1, 0, 0)).normalize(), w = V().crossVectors(ax, u).normalize();
+  const near = new Array(nb).fill(Infinity), far = new Array(nb).fill(0); const pts = [];
+  if (a) for (let i = 0; i < a.length; i += 3) { const qx = a[i] - c.x, qy = a[i+1] - c.y, qz = a[i+2] - c.z; const h = qx * ax.x + qy * ax.y + qz * ax.z; if (Math.abs(h) > 0.9) continue;
+    const x = qx * u.x + qy * u.y + qz * u.z, y = qx * w.x + qy * w.y + qz * w.z; const d = Math.hypot(x, y); if (d < 0.8 || d > mx) continue; const b = Math.floor(((Math.atan2(y, x) + Math.PI) / (2 * Math.PI)) * nb) % nb; if (d < near[b]) near[b] = d; pts.push(b, d); }
+  const ok = near.filter(isFinite).sort((p, q) => p - q); const med = ok.length ? ok[Math.floor(ok.length / 2)] : 4;
+  for (let j = 0; j < pts.length; j += 2) { const b = pts[j], d = pts[j + 1]; const lim = Math.min(mx, (isFinite(near[b]) ? near[b] : med) + 1.2); if (d <= lim && d > far[b]) far[b] = d; }
+  const out = far.map((v, i) => v > 0 ? Math.min(med * 1.7, v) : med);
+  const raw = out.slice(); for (let k = 0; k < 2; k++) for (let i = 0; i < nb; i++) out[i] = Math.max(raw[i], (out[(i + nb - 1) % nb] + 2 * out[i] + out[(i + 1) % nb]) / 4);
+  return {r:out, u, w, med};
+}
+// a shell that hugs the limb between points along a path (casts, splints, boot liners, brace cuffs)
+function conform(path, pad, arc = [0, 1], nb = 28, round = false) {
+  const rings = path.map((c, i) => { const ax = V().subVectors(path[Math.min(i + 1, path.length - 1)], path[Math.max(i - 1, 0)]).normalize(); const R = {c, ax, ...limbRing(c, ax, nb)};
+    if (round) { // a smooth oval around the whole cross-section (rigid shells), centred on the limb rather than the bone
+      let cx = 0, cy = 0; R.r.forEach((v, b) => { const a2 = (b + 0.5) / nb * 2 * Math.PI - Math.PI; cx += Math.cos(a2) * v / nb; cy += Math.sin(a2) * v / nb; });
+      R.c = c.clone().addScaledVector(R.u, cx).addScaledVector(R.w, cy); const pts = R.r.map((v, b) => { const a2 = (b + 0.5) / nb * 2 * Math.PI - Math.PI; return [Math.cos(a2) * v - cx, Math.sin(a2) * v - cy]; });
+      R.r = R.r.map((v, b) => { const a2 = (b + 0.5) / nb * 2 * Math.PI - Math.PI; let m = 0; for (const [x, y] of pts) m = Math.max(m, x * Math.cos(a2) + y * Math.sin(a2)); return m; }); }
+    return R; });
+  for (let k = 0; k < 2; k++) for (let i = 1; i < rings.length - 1; i++) rings[i].r = rings[i].r.map((v, j) => Math.max(v, (rings[i - 1].r[j] + 2 * v + rings[i + 1].r[j]) / 4));
+  const pos = [], idx = []; const na = Math.round(nb * (arc[1] - arc[0])) + 1; const closed = arc[1] - arc[0] >= 0.999;
+  rings.forEach(({c, r, u, w}) => { for (let j = 0; j < na; j++) { const t = arc[0] + (arc[1] - arc[0]) * j / (na - 1); const b = Math.round(t * nb) % nb; const ang = t * 2 * Math.PI - Math.PI; const rr = r[b] + pad;
+    pos.push(...c.clone().addScaledVector(u, Math.cos(ang) * rr).addScaledVector(w, Math.sin(ang) * rr).toArray()); } });
+  for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < na - 1; j++) { const a0 = i * na + j, a1 = a0 + 1, b0 = a0 + na, b1 = b0 + 1; idx.push(a0, b0, a1, a1, b0, b1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return {g, rings};
+}
+function lumpy(geo, amt, seed = 1) { const p = geo.attributes.position; const n = V(); for (let i = 0; i < p.count; i++) { n.set(p.getX(i), p.getY(i), p.getZ(i)); const k = 1 + amt * (Math.sin(n.x * 3.1 + seed) * Math.cos(n.y * 2.7 - seed) + 0.6 * Math.sin(n.z * 4.3 + n.x)); p.setXYZ(i, n.x * k, n.y * k, n.z * k); } geo.computeVertexNormals(); return geo; }
+
+function hwMesh(geo, mat) { const m = new THREE.Mesh(geo, mat || METAL('ti')); m.userData = {layer:'fx', mat:m.material, hw:true, pick:true, label:'Hardware'}; get().fxGroup.add(m); ST.hw.push(m); return m; }
 function orient(mesh, from, to) { const d = V().subVectors(to, from), L = d.length(); mesh.position.copy(from).addScaledVector(d, 0.5); mesh.quaternion.setFromUnitVectors(V(0,1,0), d.normalize()); return L; }
 function cyl(r, from, to, mat) { const L = from.distanceTo(to); const m = hwMesh(new THREE.CylinderGeometry(r, r, L, 14), mat); orient(m, from, to); return m; }
 function surfaceOffset(p, at, dir) {
@@ -416,51 +480,90 @@ function surfaceOffset(p, at, dir) {
 }
 function buildHardware(kind, side) {
   const fe = ST.effects.find(e => e.kind === 'rigid' && e.e.fr) || ST.effects.find(e => e.kind === 'rigid');
-  const scn = ST.scn; const hb = scn.hwb ? find1(scn.hwb, side) : fe && fe.p; if (!hb) return;
+  const scn = ST.scn; const hb = scn.hwb ? find1(scn.hwb, side) : fe ? fe.p : kind === 'arthro' ? find1('femur', side) : (txTarget()?.part?.c === 'bone' ? txTarget().part : null); if (!hb) return;
   const fr = boneFrame(hb); const f = scn.hwf ?? (fe && fe.e.f) ?? 0.5; const at = fr.at(f);
   const mk = (s) => fr.at(Math.min(0.98, Math.max(0.02, f + s / fr.len)));
   const dirName = scn.plateDir || 'lat';
+  const spanPts = (f0, f1, n = 16) => { const out = []; for (let i = 0; i <= n; i++) out.push(fr.at(f0 + (f1 - f0) * i / n)); return out; };
   if (kind === 'plate') {
-    const dir = dirVec(dirName, fr).clone(); const off = surfaceOffset(hb, at, dir) + 0.25;
-    const L = Math.min(16, fr.len * 0.55); const a = mk(-L / 2).addScaledVector(dir, off), b = mk(L / 2).addScaledVector(dir, off);
-    const plate = hwMesh(new THREE.BoxGeometry(1.3, 1, 0.38)); orient(plate, a, b); plate.scale.set(1, a.distanceTo(b), 1);
-    plate.lookAt && 0;
-    for (let s = -L / 2 + 1; s <= L / 2 - 1; s += 1.6) { if (Math.abs(s) < 1) continue; const c = mk(s); cyl(0.17, c.clone().addScaledVector(dir, off + 0.5), c.clone().addScaledVector(dir, -off * 0.9)); }
+    const dir = dirVec(dirName, fr).clone(); const off = surfaceOffset(hb, at, dir) + 0.22;
+    const L = Math.min(16, fr.len * 0.55); const nh = Math.max(4, Math.round(L / 1.6)); const W2 = 0.65;
+    // plate outline: a strip with scalloped edges and screw holes
+    const sh = new THREE.Shape(); sh.moveTo(-L / 2, -W2 * 0.8); const hx = i => -L / 2 + (i + 0.5) * L / nh;
+    for (let i = 0; i < nh; i++) { sh.lineTo(hx(i) - L / nh * 0.35, -W2 * 0.78); sh.quadraticCurveTo(hx(i), -W2 * 1.08, hx(i) + L / nh * 0.35, -W2 * 0.78); }
+    sh.lineTo(L / 2, -W2 * 0.8); sh.quadraticCurveTo(L / 2 + W2, 0, L / 2, W2 * 0.8);
+    for (let i = nh - 1; i >= 0; i--) { sh.lineTo(hx(i) + L / nh * 0.35, W2 * 0.78); sh.quadraticCurveTo(hx(i), W2 * 1.08, hx(i) - L / nh * 0.35, W2 * 0.78); }
+    sh.lineTo(-L / 2, W2 * 0.8); sh.quadraticCurveTo(-L / 2 - W2, 0, -L / 2, -W2 * 0.8);
+    for (let i = 0; i < nh; i++) { const h = new THREE.Path(); h.absellipse(hx(i), 0, 0.3, 0.26, 0, Math.PI * 2, true); sh.holes.push(h); }
+    const g = new THREE.ExtrudeGeometry(sh, {depth:0.32, bevelEnabled:true, bevelThickness:0.06, bevelSize:0.06, bevelSegments:2, curveSegments:10});
+    const plate = hwMesh(g, METAL('ti', 0.28)); plate.userData.label = 'Compression plate';
+    const mid = at.clone().addScaledVector(dir, off); const side = V().crossVectors(fr.ax, dir).normalize();
+    plate.matrix.makeBasis(fr.ax, side, dir).setPosition(mid); plate.matrix.decompose(plate.position, plate.quaternion, plate.scale);
+    for (let i = 0; i < nh; i++) { const sx = hx(i); if (Math.abs(sx) < 0.8) continue; const c = fr.at(f + sx / fr.len); const w = surfaceOffset(hb, c, dir); screw(c.clone().addScaledVector(dir, w + 0.62), c.clone().addScaledVector(dir, -w * 0.95), 0.2, 'Bone screw'); }
   } else if (kind === 'nail') {
-    const a = fr.at(0.03), b = fr.at(0.95); cyl(0.5, a, b);
-    for (const s of [0.1, 0.9]) { const c = fr.at(s); const d = dirVec('ant', fr); const w = surfaceOffset(hb, c, d) + 0.6; cyl(0.2, c.clone().addScaledVector(fr.med, w), c.clone().addScaledVector(fr.lat, w)); }
+    // intramedullary nail: tapered rod down the marrow canal with locking screws at both ends
+    const a = fr.at(0.02), b = fr.at(0.94); const L = a.distanceTo(b);
+    const prof = [new THREE.Vector2(0, 0), new THREE.Vector2(0.62, 0.05), new THREE.Vector2(0.62, L * 0.12), new THREE.Vector2(0.48, L * 0.2), new THREE.Vector2(0.48, L - 1.2), new THREE.Vector2(0.38, L - 0.4), new THREE.Vector2(0.01, L)];
+    const nail = hwMesh(new THREE.LatheGeometry(prof, 24), METAL('ti', 0.3)); nail.position.copy(a); nail.quaternion.setFromUnitVectors(V(0, 1, 0), fr.ax); nail.userData.label = 'Intramedullary nail';
+    const cap = hwMesh(new THREE.CylinderGeometry(0.66, 0.66, 0.5, 20), METAL('ti')); cap.position.copy(a).addScaledVector(fr.ax, -0.2); cap.quaternion.copy(nail.quaternion); cap.userData.label = 'End cap';
+    for (const s2 of [0.08, 0.13, 0.86, 0.9]) { const c = fr.at(s2); const d = s2 < 0.5 ? fr.lat.clone().addScaledVector(fr.ant, 0.3).normalize() : fr.med.clone().addScaledVector(fr.ant, 0.2).normalize(); const w = surfaceOffset(hb, c, d); screw(c.clone().addScaledVector(d, w + 0.5), c.clone().addScaledVector(d, -w - 0.4), 0.22, 'Locking screw'); }
   } else if (kind === 'screws') {
-    const d = dirVec(scn.screwDir || 'lat', fr); for (const s of [-0.9, 0.9]) { const c = mk(s); const w = surfaceOffset(hb, c, d) + 0.4; cyl(0.22, c.clone().addScaledVector(d, w), c.clone().addScaledVector(d, -w * 1.1)); }
+    const d = dirVec(scn.screwDir || 'lat', fr); for (const s2 of [-0.9, 0.9]) { const c = mk(s2); const w = surfaceOffset(hb, c, d) + 0.3; const tilt = d.clone().addScaledVector(fr.ax, s2 * 0.15).normalize();
+      screw(c.clone().addScaledVector(tilt, w), c.clone().addScaledVector(tilt, -w * 1.05), 0.3, 'Lag screw'); hwMesh(new THREE.TorusGeometry(0.62, 0.1, 8, 20), METAL('ti')).position.copy(c).addScaledVector(tilt, w - 0.05); }
   } else if (kind === 'kwire') {
-    for (const s of [-1, 1]) { const c = mk(s * 0.6); const d = V().addScaledVector(fr.lat, 1).addScaledVector(fr.ax, s * 0.6).normalize(); cyl(0.09, c.clone().addScaledVector(d, 4), c.clone().addScaledVector(d, -3)); }
+    // crossed smooth wires, bent over outside the skin with protective caps
+    for (const s2 of [-1, 1]) { const c = mk(s2 * 0.4); const d = V().addScaledVector(fr.lat, s2).addScaledVector(fr.ax, -0.9).normalize(); const ring = limbRing(c, fr.ax); const out = c.clone().addScaledVector(d, ring.med + 1.4);
+      cyl(0.08, c.clone().addScaledVector(d, -2.6), out, METAL('ss', 0.2)).userData.label = 'K-wire';
+      const bend = out.clone().addScaledVector(fr.ax, -1.6); cyl(0.08, out, bend, METAL('ss', 0.2));
+      const capm = hwMesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshStandardMaterial({color:'#e8742a', roughness:0.5})); capm.position.copy(bend); capm.userData.label = 'Pin cap'; }
   } else if (kind === 'exfix') {
-    const d = V().addScaledVector(fr.ant, 0.8).addScaledVector(fr.med, 0.6).normalize(); const pins = [];
-    for (const s of [-fr.len * 0.3, -fr.len * 0.18, fr.len * 0.18, fr.len * 0.3]) { const c = mk(s); const w = surfaceOffset(hb, c, d); const o = c.clone().addScaledVector(d, w + 7); cyl(0.25, c.clone().addScaledVector(d, -w * 0.6), o); pins.push(o); }
-    cyl(0.55, pins[0], pins[3], new THREE.MeshStandardMaterial({color:'#2b3440', roughness:0.4, metalness:0.3}));
+    // half-pins in pairs above and below the break, clamped to two carbon bars
+    const d = V().addScaledVector(fr.ant, 0.85).addScaledVector(fr.med, 0.5).normalize(); const side = V().crossVectors(fr.ax, d).normalize(); const outs = [];
+    for (const s2 of [-fr.len * 0.32, -fr.len * 0.22, fr.len * 0.22, fr.len * 0.32]) { const c = mk(s2); const w = surfaceOffset(hb, c, d); const o = c.clone().addScaledVector(d, w + 5);
+      screw(o, c.clone().addScaledVector(d, -w * 0.7), 0.24, 'Half-pin', false, 'ss'); outs.push(o); }
+    const bars = [-0.9, 0.9].map(k => [outs[0].clone().addScaledVector(fr.ax, -2).addScaledVector(side, k).addScaledVector(d, 0.8), outs[3].clone().addScaledVector(fr.ax, 2).addScaledVector(side, k).addScaledVector(d, 0.8)]);
+    for (const [p, q] of bars) cyl(0.5, p, q, CARBON()).userData.label = 'Carbon fibre bar';
+    for (const o of outs) { const cl = hwMesh(new THREE.BoxGeometry(2.4, 1.1, 1.1), METAL('#8a9099', 0.4)); cl.position.copy(o).addScaledVector(d, 0.5); cl.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, fr.ax, d)); cl.userData.label = 'Pin-to-bar clamp';
+      const knob = hwMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.8, 16), METAL('dark', 0.5)); knob.position.copy(o).addScaledVector(d, 1.5); knob.quaternion.setFromUnitVectors(V(0, 1, 0), d); }
   } else if (kind === 'arthro') {
-    const head = landmark(hb, side, scn.headAt || {sl:[0.9,1], f:[0.85,0.5,0.5]}); const ball = hwMesh(new THREE.SphereGeometry(2.3, 28, 20)); ball.position.copy(head);
-    cyl(0.75, head, fr.at(0.42)); hb.forceHideFrag = 0;
-    if (hb.frag) ST.hideFrag0 = hb;
+    // total hip: tapered stem in the femoral canal, neck, polished ball; cup is added separately
+    const head = landmark(hb, side, scn.headAt || {sl:[0.9,1], f:[0.85,0.5,0.5]}); const shaft = fr.at(0.42); const neckBase = fr.at(0.1);
+    const ball = hwMesh(new THREE.SphereGeometry(1.9, 40, 28), METAL('cocr', 0.08)); ball.position.copy(head); ball.userData.label = 'Femoral head (ceramic or metal)';
+    const L = neckBase.distanceTo(shaft); const prof = [new THREE.Vector2(0.01, 0), new THREE.Vector2(0.25, 0.2), new THREE.Vector2(0.55, L * 0.6), new THREE.Vector2(0.95, L * 0.92), new THREE.Vector2(1.05, L), new THREE.Vector2(0.01, L + 0.1)];
+    const stem = hwMesh(new THREE.LatheGeometry(prof, 20), METAL('ti', 0.35)); stem.position.copy(shaft); stem.quaternion.setFromUnitVectors(V(0, 1, 0), V().subVectors(neckBase, shaft).normalize()); stem.scale.set(1, 1, 0.55); stem.userData.label = 'Femoral stem';
+    const neck = cyl(0.5, neckBase, head.clone().lerp(neckBase, 0.12), METAL('ti', 0.25)); neck.userData.label = 'Prosthetic neck';
+    hb.forceHideFrag = 0; if (hb.frag) ST.hideFrag0 = hb;
   } else if (kind === 'rods') {
     const v = scn.rodLevels || ['twelfth thoracic vertebra', 'first lumbar vertebra', 'second lumbar vertebra'];
-    for (const sx of [-1.8, 1.8]) { const ps = v.map(n => { const q = find1(n, 'M'); return q ? landmark(q, 'M', {f:[0.5,0.5,0.0]}).add(V(sx, 0, -0.6)) : null; }).filter(Boolean); if (ps.length < 2) continue; cyl(0.32, ps[0].clone().add(V(0, 1.2, 0)), ps[ps.length - 1].clone().add(V(0, -1.2, 0))); for (const q of ps) cyl(0.26, q.clone().add(V(0, 0, -0.8)), q.clone().add(V(-sx * 0.5, 0, 3.5))); }
-  } else if (kind === 'cast' || kind === 'splint' || kind === 'boot' || kind === 'sling') {
-    const skin = S.parts.find(p => p.c === 'skin'); const a = skin.geo.userData.base || skin.geo.attributes.position.array;
-    const span = scn.castSpan || [-14, 14]; const prof = []; const N = 14;
-    for (let i = 0; i <= N; i++) {
-      const s = span[0] + (span[1] - span[0]) * i / N; const c = mk(s); let r = 0, cnt = 0;
-      for (let j = 0; j < a.length; j += 3) { const q = V(a[j] - c.x, a[j+1] - c.y, a[j+2] - c.z); const h = q.dot(fr.ax); if (Math.abs(h) > 1.2) continue; const rr = q.addScaledVector(fr.ax, -h).length(); if (rr < 11 && rr > r) { r = rr; } cnt++; }
-      prof.push(new THREE.Vector2(Math.max(2.5, Math.min(r, 10)) + 0.55, s));
-    }
-    const geo = new THREE.LatheGeometry(prof, 40, 0, kind === 'splint' ? Math.PI : Math.PI * 2);
-    const mat = new THREE.MeshStandardMaterial({color:kind === 'splint' ? '#e9e3d2' : '#3c79c9', roughness:0.8, transparent:true, opacity:0.55, depthWrite:false, side:THREE.DoubleSide});
-    const m = hwMesh(geo, mat); m.userData.hw = false; m.userData.op = 0.55; m.userData.label = kind === 'splint' ? 'Splint' : 'Cast';
-    m.position.copy(at); m.quaternion.setFromUnitVectors(V(0, 1, 0), fr.ax);
-    if (kind === 'splint') m.rotateY(dirName === 'lat' ? 0 : Math.PI);
+    for (const sx of [-1.7, 1.7]) { const heads = [];
+      for (const n of v) { const q = find1(n, 'M'); if (!q) continue; const body = landmark(q, 'M', {f:[0.5,0.5,0.55]}); const entry = landmark(q, 'M', {f:[0.5,0.5,0.0]}).add(V(sx, 0, -0.2)); const dd = V().subVectors(body, entry).normalize();
+        const hd = entry.clone().addScaledVector(dd, -1.4); screw(hd, body.clone().add(V(sx * 0.25, 0, 0)), 0.32, 'Pedicle screw', false);
+        const tulip = hwMesh(new THREE.CylinderGeometry(0.62, 0.55, 1.3, 20, 1, true), METAL('ti', 0.3)); tulip.position.copy(hd); tulip.quaternion.setFromUnitVectors(V(0, 1, 0), dd.clone().negate()); tulip.material.side = THREE.DoubleSide; tulip.userData.label = 'Screw head (tulip)';
+        const set = hwMesh(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 16), METAL('dark', 0.4)); set.position.copy(hd).addScaledVector(dd, -0.7); set.quaternion.copy(tulip.quaternion); heads.push(hd); }
+      if (heads.length >= 2) { const pts = [heads[0].clone().add(V(0, 1.5, 0)), ...heads, heads[heads.length - 1].clone().add(V(0, -1.5, 0))]; const rod = softMesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.28, 12, false), METAL('ti', 0.2), 'Spinal rod'); rod.userData.hw = true; } }
+  } else if (kind === 'cast' || kind === 'splint') {
+    // fibreglass cast or plaster back-slab moulded to the limb, with white padding rolled over each end
+    const reg = scn.r || ''; let f0 = 0.08, f1 = 1.0, extra = 0;
+    if (/wrist|forearm|hand/.test(reg) || /radius|ulna|scaph/.test(hb.base)) { f0 = 0.12; f1 = 1.0; extra = 2; }
+    else if (/elbow|arm/.test(reg)) { f0 = 0.15; f1 = 1.0; extra = 0; }
+    else if (/ankle|leg|foot/.test(reg)) { f0 = 0.1; f1 = 1.0; extra = 2; }
+    const ext = fr.at(1).addScaledVector(fr.ax, extra); const path = spanPts(f0, 1, 14); if (extra) path.push(fr.at(1).lerp(ext, 0.5), ext);
+    const arc = kind === 'splint' ? [0.15, 0.6] : [0, 1];
+    const {g} = conform(path, 0.95, arc); const col = kind === 'splint' ? '#efe8d8' : (scn.castCol || '#2f6fd0');
+    const mat = new THREE.MeshStandardMaterial({color:col, roughness:0.85, metalness:0, side:THREE.DoubleSide, envMap:envMap(), envMapIntensity:0.35});
+    const m = hwMesh(g, mat); m.userData.hw = false; m.userData.label = kind === 'splint' ? 'Plaster back-slab splint' : 'Fibreglass cast';
+    const knit = new THREE.MeshStandardMaterial({color:'#f2f0ea', roughness:1, side:THREE.DoubleSide});
+    for (const ends of [path.slice(0, 2), path.slice(-2).reverse()]) { const r2 = conform([ends[0], ends[0].clone().lerp(ends[1], 0.6)], 0.95, arc); const e2 = hwMesh(r2.g, knit); e2.userData.hw = false; e2.userData.label = 'Cast padding'; }
+    if (kind === 'splint') { const r3 = conform(path, 1.0, [0, 1]); const wrap = hwMesh(r3.g, new THREE.MeshStandardMaterial({color:'#e7d7b4', roughness:1, transparent:true, opacity:0.55, depthWrite:false, side:THREE.DoubleSide})); wrap.userData.hw = false; wrap.userData.op = 0.55; wrap.userData.label = 'Crepe bandage'; }
   } else if (kind === 'fasciotomy') {
-    const sk = S.parts.find(p => p.c === 'skin');
-    for (const sgn of [1, -1]) { const d = V().addScaledVector(fr.lat, sgn > 0 ? 1 : -0.2).addScaledVector(fr.ant, sgn > 0 ? 0.4 : 0.2).normalize(); if (sgn < 0) d.copy(fr.med); const a = mk(-fr.len * 0.3), b = mk(fr.len * 0.3); const off = 4.4;
-      const g = new THREE.BoxGeometry(0.5, 1, 0.5); const m = hwMesh(g, new THREE.MeshStandardMaterial({color:'#5a0d14', roughness:0.6})); m.userData.hw = false; orient(m, a.addScaledVector(d, off), b.addScaledVector(d, off)); m.scale.set(1, fr.len * 0.6, 1); }
+    // two long incisions (outer and inner side of the leg), held open with bulging muscle
+    for (const dv of [fr.lat.clone().addScaledVector(fr.ant, 0.5).normalize(), fr.med.clone().addScaledVector(fr.ant, -0.3).normalize()]) {
+      const pts = []; for (let i = 0; i <= 12; i++) { const c = fr.at(0.2 + 0.6 * i / 12); pts.push(skinHit(c, dv).addScaledVector(dv, -0.15)); }
+      const cur = new THREE.CatmullRomCurve3(pts); const N = 40; const pos = [], idx = []; const side = V().crossVectors(fr.ax, dv).normalize();
+      for (let i = 0; i <= N; i++) { const p = cur.getPoint(i / N); const w = Math.sin(Math.PI * i / N) * 1.4; for (let j = 0; j <= 6; j++) { const a2 = (j / 6 - 0.5) * 2; const bulge = (1 - a2 * a2) * w * 0.55; pos.push(...p.clone().addScaledVector(side, a2 * w).addScaledVector(dv, bulge).toArray()); } if (i < N) for (let j = 0; j < 6; j++) { const k = i * 7 + j; idx.push(k, k + 7, k + 1, k + 1, k + 7, k + 8); } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      const m = hwMesh(g, new THREE.MeshStandardMaterial({color:'#a3302c', roughness:0.35, envMap:envMap(), envMapIntensity:0.5, side:THREE.DoubleSide})); m.userData.hw = false; m.userData.label = 'Fasciotomy wound (muscle bulging out)';
+      const edge = softMesh(new THREE.TubeGeometry(cur, 40, 0.12, 6, false), new THREE.MeshStandardMaterial({color:'#5a1010', roughness:0.6}), 'Wound edge'); }
   }
   applyLayers();
 }
@@ -577,7 +680,7 @@ function txTarget() {
   if (we) return {p:we.p.box.getCenter(V()), part:we.p};
   return null;
 }
-function skinArr() { const sk = S.parts.find(p => p.c === 'skin'); return sk ? (sk.geo.userData.base || sk.geo.attributes.position.array) : null; }
+function skinArr() { const sk = S.parts.find(p => p.c === 'skin'); return sk ? sk.geo.attributes.position.array : null; }
 // furthest skin point along a ray (the skin surface over the target)
 function skinHit(from, dir) {
   const a = skinArr(); let best = -1; if (!a) return from.clone().addScaledVector(dir, 5);
@@ -625,10 +728,10 @@ function buildTx2(kind, side) {
     });
   } else if (kind === 'brace') {
     if (!T) return; const ax = limbAxis(T.part); const c = T.p.clone();
-    const r = limbRadius(c, ax) + 0.7; const navy = FABRIC('#24324a');
-    for (const s of [-8.5, 8.5]) { const cc = c.clone().addScaledVector(ax, s); band(cc, ax, limbRadius(cc, ax) + 0.7, 4.5, navy, 'Brace cuff'); }
+    const r = limbRing(c, ax).med + 0.9; const navy = FABRIC('#24324a');
+    for (const s2 of [-8.5, 8.5]) { const cc = c.clone().addScaledVector(ax, s2); softMesh(conform([cc.clone().addScaledVector(ax, -2.4), cc, cc.clone().addScaledVector(ax, 2.4)], 0.8).g, navy, 'Brace cuff'); }
     const lat = V().crossVectors(ax, V(0, 0, 1)).normalize(); if (lat.lengthSq() < 0.1) lat.set(1, 0, 0);
-    for (const sg of [1, -1]) { const o = lat.clone().multiplyScalar(sg * (r + 0.4)); cyl(0.25, c.clone().add(o).addScaledVector(ax, -10.5), c.clone().add(o).addScaledVector(ax, 10.5));
+    for (const sg of [1, -1]) { const o = lat.clone().multiplyScalar(sg * (r + 0.4)); ribbon([c.clone().add(o).addScaledVector(ax, -10.5), c.clone().add(o), c.clone().add(o).addScaledVector(ax, 10.5)], 1.1, lat, METAL('ti', 0.35), 'Brace upright');
       const hinge = hwMesh(new THREE.CylinderGeometry(1.1, 1.1, 0.5, 24)); hinge.position.copy(c).add(o); hinge.quaternion.setFromUnitVectors(V(0, 1, 0), lat); hinge.userData.label = 'Brace hinge'; }
   } else if (kind === 'traction') {
     const tb = find1('tibia', side); if (!tb) return; const fr = boneFrame(tb); const pin = fr.at(0.12);
@@ -643,38 +746,60 @@ function buildTx2(kind, side) {
     for (const sd of ['R', 'L']) { const ta = find1('talus', sd); if (!ta) continue; const a = landmark(ta, sd, {f:[0.5,0.7,0.6]});
       band(a, V(0, 1, 0), limbRadius(a, V(0, 1, 0)) + 0.5, 3, FABRIC('#4f86c6'), 'Pavlik harness stirrup');
       const top = c.clone().add(V(sd === 'L' ? 6 : -6, 0, limbRadius(c, V(0, 1, 0)) + 0.7));
-      tubeAlong([top, top.clone().lerp(a, 0.5).add(V(0, 0, 6)), a.clone().add(V(0, 0, 4))], 0.45, FABRIC('#4f86c6'), 'Pavlik harness strap'); }
+      ribbon([top, top.clone().lerp(a, 0.5).add(V(0, 0, 6)), a.clone().add(V(0, 0, 4))], 2.2, V(1, 0, 0), FABRIC('#4f86c6'), 'Pavlik harness strap'); }
   } else if (kind === 'tkr') {
     const fe = find1('femur', side), tb = find1('tibia', side); if (!fe || !tb) return;
     const ff = boneFrame(fe), tf = boneFrame(tb);
-    const fc = landmark(fe, side, {sl:[0, 0.05], f:[0.5, 0.5, 0.55]});
-    const shell = hwMesh(new THREE.CylinderGeometry(2.7, 2.7, 7.6, 32, 1, true, Math.PI * 0.15, Math.PI * 1.1)); shell.position.copy(fc).add(V(0, 0.6, 0));
-    shell.quaternion.setFromUnitVectors(V(0, 1, 0), ff.lat); shell.rotateY(Math.PI); shell.userData.label = 'Femoral component';
+    const fc = landmark(fe, side, {sl:[0, 0.05], f:[0.5, 0.5, 0.55]}); const ant = V(0, 0, 1), lat = ff.lat.clone();
+    // femoral component: two curved runners plus a front flange, cobalt-chrome
+    for (const k of [-1.15, 1.15]) { const pts = []; for (let i = 0; i <= 14; i++) { const a2 = -0.15 + i / 14 * 3.4; pts.push(fc.clone().addScaledVector(lat, k).addScaledVector(ant, Math.sin(a2) * 2.6 + 0.2).add(V(0, 1.4 - Math.cos(a2) * 2.3 + (a2 > 2.6 ? (a2 - 2.6) * 2.4 : 0), 0))); }
+      const run = hwMesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.95, 16, false), METAL('cocr', 0.1)); run.scale.set(1, 1, 1); run.userData.label = 'Femoral component'; }
+    const fl = hwMesh(new THREE.BoxGeometry(3.8, 3.4, 0.35), METAL('cocr', 0.1)); fl.position.copy(fc).addScaledVector(ant, 2.7).add(V(0, 2.6, 0)); fl.rotation.x = -0.15; fl.userData.label = 'Femoral component (front flange)';
     const tt = landmark(tb, side, {sl:[0.97, 1], f:[0.5, 1, 0.5]});
-    const tray = hwMesh(new THREE.CylinderGeometry(3.6, 3.6, 0.45, 32)); tray.position.copy(tt); tray.userData.label = 'Tibial tray';
-    const poly = softMesh(new THREE.CylinderGeometry(3.4, 3.4, 0.9, 32), new THREE.MeshStandardMaterial({color:'#f3f1ea', roughness:0.5}), 'Plastic insert'); poly.position.copy(tt).add(V(0, 0.65, 0));
-    cyl(0.6, tt, tt.clone().addScaledVector(tf.ax, 5));
+    const tray = hwMesh(new THREE.CylinderGeometry(3.5, 3.4, 0.45, 40), METAL('ti', 0.3)); tray.position.copy(tt); tray.scale.set(1, 1, 0.72); tray.userData.label = 'Tibial tray';
+    const poly = softMesh(new THREE.CylinderGeometry(3.3, 3.3, 1.0, 40), POLY(), 'Plastic bearing insert'); poly.position.copy(tt).add(V(0, 0.72, 0)); poly.scale.set(1, 1, 0.7);
+    const keel = hwMesh(new THREE.CylinderGeometry(0.75, 0.45, 5, 16), METAL('ti', 0.35)); keel.position.copy(tt).addScaledVector(tf.ax, 2.6); keel.quaternion.setFromUnitVectors(V(0, 1, 0), tf.ax); keel.userData.label = 'Tibial stem';
+    for (const k of [-1, 1]) { const fin = hwMesh(new THREE.BoxGeometry(2.4, 2.2, 0.18), METAL('ti', 0.35)); fin.position.copy(tt).addScaledVector(tf.ax, 1.2).addScaledVector(lat, k * 1.1); }
   } else if (kind === 'cup') {
     const fe = find1('femur', side); if (!fe) return; const fr = boneFrame(fe);
     const head = landmark(fe, side, scn.headAt || {sl:[0.9,1], f:[0.85,0.5,0.5]}); const d = V().subVectors(head, fr.at(0.42)).normalize();
-    const cup = hwMesh(new THREE.SphereGeometry(2.75, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2)); cup.material.side = THREE.DoubleSide; cup.position.copy(head); cup.quaternion.setFromUnitVectors(V(0, 1, 0), d); cup.userData.label = 'Acetabular cup';
+    const up = V().subVectors(head, fr.at(0.1)).normalize().add(V(0, 0.6, 0)).normalize();
+    const shell = hwMesh(new THREE.SphereGeometry(2.6, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), METAL('ti', 0.75)); shell.material.side = THREE.DoubleSide; shell.position.copy(head); shell.quaternion.setFromUnitVectors(V(0, 1, 0), up); shell.userData.label = 'Acetabular cup (porous titanium shell)';
+    const liner = hwMesh(new THREE.SphereGeometry(2.25, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), POLY()); liner.material.side = THREE.DoubleSide; liner.position.copy(head); liner.quaternion.copy(shell.quaternion); liner.userData.label = 'Polyethylene liner'; liner.userData.hw = false;
+    const rim = hwMesh(new THREE.TorusGeometry(2.42, 0.18, 10, 40), METAL('ti', 0.4)); rim.position.copy(head); rim.quaternion.setFromUnitVectors(V(0, 0, 1), up);
   } else if (kind === 'kyphoNeedles') {
     const e = ST.effects.find(x => x.kind === 'wedge'); if (!e) return; const c = e.p.box.getCenter(V());
     for (const sx of [-1.4, 1.4]) { const a = c.clone().add(V(sx * 0.6, 0, 0.4)), b = c.clone().add(V(sx * 3.2, 1.5, -10)); cyl(0.16, a, b).userData.label = 'Cement cannula'; cyl(0.45, b, b.clone().add(V(sx * 0.3, 0.2, -2)), new THREE.MeshStandardMaterial({color:'#3a7bd5'})); }
   } else if (kind === 'sling') {
     const ra = find1('radius', side), cl = find1('seventh cervical vertebra', 'M'); if (!ra) return; const fr = boneFrame(ra);
     const a = fr.at(0.05), b = fr.at(0.97); const c = a.clone().lerp(b, 0.5); const r = limbRadius(c, fr.ax) + 0.9;
-    const pouch = softMesh(new THREE.CylinderGeometry(r, r * 0.9, a.distanceTo(b) * 1.1, 28, 1, true, Math.PI * 0.5, Math.PI * 1.15), FABRIC('#3b5f8a'), 'Arm sling'); pouch.position.copy(c); pouch.quaternion.setFromUnitVectors(V(0, 1, 0), fr.ax.clone().negate());
+    const path = []; for (let i = 0; i <= 10; i++) path.push(fr.at(0.02 + 0.98 * i / 10)); path.push(fr.at(1).addScaledVector(fr.ax, 6));
+    softMesh(conform(path, 1.1, [0.1, 0.9]).g, FABRIC('#2f4f78'), 'Arm sling pouch');
     if (cl) { const nk = landmark(cl, 'M', {f:[0.5,0.5,0.5]}); const sg = side === 'L' ? 1 : -1;
-      tubeAlong([b.clone().add(V(0, 0, 3)), b.clone().lerp(nk, 0.5).add(V(-sg * 6, 0, 12)), nk.clone().add(V(-sg * 6, 2, 5)), nk.clone().add(V(0, 3, -4)), nk.clone().add(V(sg * 6, 2, 3)), a.clone().add(V(0, 2, 4))], 0.9, FABRIC('#3b5f8a'), 'Sling strap'); }
+      ribbon([b.clone().add(V(0, 0, 3.5)), b.clone().lerp(nk, 0.5).add(V(-sg * 5, 0, 9)), nk.clone().add(V(-sg * 6, 2, 5)), nk.clone().add(V(0, 3.5, -4.5)), nk.clone().add(V(sg * 6, 2, 4)), a.clone().lerp(nk, 0.4).add(V(sg * 2, 0, 8)), a.clone().add(V(0, 1, 4))], 3.6, V(0, 0, 1), FABRIC('#2f4f78'), 'Sling strap'); }
   } else if (kind === 'boot') {
-    const tb = find1('tibia', side); if (!tb) return; const fr = boneFrame(tb); const shell = new THREE.MeshStandardMaterial({color:'#4a4f57', roughness:0.7, transparent:true, opacity:0.85, side:THREE.DoubleSide});
-    const prof = []; for (let i = 0; i <= 10; i++) { const f = 0.45 + 0.53 * i / 10; prof.push(new THREE.Vector2(limbRadius(fr.at(f), fr.ax) + 0.8, (f - 0.45) * fr.len)); }
-    const leg = softMesh(new THREE.LatheGeometry(prof, 36), shell, 'Walking boot'); leg.position.copy(fr.at(0.45)); leg.quaternion.setFromUnitVectors(V(0, 1, 0), fr.ax);
-    const ca = find1('calcaneus', side), mt = find1('second metatarsal bone', side);
-    if (ca && mt) { const h = landmark(ca, side, {f:[0.5,0,0.1]}), t2 = landmark(mt, side, {f:[0.5,0,1]}); const L = h.distanceTo(t2) + 5; const mid = h.clone().lerp(t2, 0.5).add(V(0, -1.6, 0));
-      const sole = softMesh(new THREE.BoxGeometry(9, 2.6, L), new THREE.MeshStandardMaterial({color:'#2a2d33', roughness:0.9}), 'Rocker sole'); sole.position.copy(mid); sole.lookAt(t2.clone().add(V(0, -1.6, 0))); }
-    for (const f of [0.55, 0.72, 0.88]) band(fr.at(f), fr.ax, limbRadius(fr.at(f), fr.ax) + 1.05, 2.2, FABRIC('#15181c'), 'Boot strap');
+    // one sock-shaped liner from mid-shin, round the ankle, to past the toes; a hard shell over the back and sides; rocker sole
+    const tb = find1('tibia', side), ta = find1('talus', side), mt = find1('second metatarsal bone', side), ca = find1('calcaneus', side); if (!tb || !ta || !mt || !ca) return; const fr = boneFrame(tb);
+    const ank = landmark(ta, side, {f:[0.5,0.5,0.5]}); const toe = landmark(mt, side, {f:[0.5,0.55,1]}); const fwd = V().subVectors(toe, ank).setY(0).normalize(); const toe2 = toe.clone().addScaledVector(fwd, 2.5);
+    const path = []; for (let i = 0; i <= 10; i++) path.push(fr.at(0.48 + 0.5 * i / 10));
+    const foam = new THREE.MeshStandardMaterial({color:'#9aa1a9', roughness:1, side:THREE.DoubleSide});
+    const shellM = new THREE.MeshStandardMaterial({color:'#3a3f46', roughness:0.5, side:THREE.DoubleSide, envMap:envMap(), envMapIntensity:0.6});
+    softMesh(conform(path, 0.9, [0, 1], 28, true).g, foam, 'Boot foam liner');
+    softMesh(conform(path, 1.35, [0.42, 1.0], 28, true).g, shellM, 'Walking boot shell');
+    const floor = landmark(ca, side, {f:[0.5,0,0.4]}).y - 1.2; const heel = landmark(ca, side, {f:[0.5,0.3,0]});
+    // foot section: a padded, rounded shoe shape (side profile extruded across the foot)
+    { const hb2 = heel.clone().addScaledVector(fwd, -1.6); const Lf = hb2.distanceTo(toe2.clone().setY(hb2.y)); const top = ank.y + 2.2 - floor; const fp = new THREE.Shape();
+      fp.moveTo(0, 0); fp.lineTo(Lf, 0); fp.quadraticCurveTo(Lf + 1.2, 2.2, Lf - 1.5, 4.2); fp.quadraticCurveTo(Lf * 0.55, 5.2, Lf * 0.32, top); fp.lineTo(0.6, top); fp.quadraticCurveTo(-0.8, top * 0.5, 0, 0);
+      const wdt = 8.4; const fg = new THREE.ExtrudeGeometry(fp, {depth:wdt, bevelEnabled:true, bevelSize:0.9, bevelThickness:0.9, bevelSegments:4, curveSegments:14}); fg.translate(0, 0, -wdt / 2);
+      const shoe = softMesh(fg, foam, 'Boot foot section'); const sv = V().crossVectors(fwd, V(0, 1, 0)).normalize(); const o = hb2.clone(); o.y = floor + 0.4;
+      const ctr = landmark(mt, side, {f:[0.5,0.5,0.5]}); o.addScaledVector(sv, ctr.clone().sub(o).dot(sv));
+      shoe.matrix.makeBasis(fwd, V(0, 1, 0), sv.clone().negate()).setPosition(o); shoe.matrix.decompose(shoe.position, shoe.quaternion, shoe.scale); }
+    const L = heel.distanceTo(toe2) + 1.5; const sh = new THREE.Shape(); sh.moveTo(-L / 2, 0); sh.quadraticCurveTo(-L / 2 - 1, -1.4, -L / 2 + 3, -2.2); sh.quadraticCurveTo(0, -2.8, L / 2 - 3, -2.2); sh.quadraticCurveTo(L / 2 + 1, -1.4, L / 2, 0); sh.lineTo(-L / 2, 0);
+    const g = new THREE.ExtrudeGeometry(sh, {depth:7, bevelEnabled:true, bevelSize:0.5, bevelThickness:0.5, bevelSegments:3}); g.translate(0, 0, -3.5);
+    const sole = softMesh(g, new THREE.MeshStandardMaterial({color:'#202328', roughness:0.95}), 'Rocker sole');
+    const sideV = V().crossVectors(fwd, V(0, 1, 0)).normalize(); const mid = heel.clone().addScaledVector(fwd, -1.6).lerp(toe2, 0.5); mid.y = floor + 0.4; mid.addScaledVector(sideV, landmark(mt, side, {f:[0.5,0.5,0.5]}).sub(mid).dot(sideV));
+    sole.matrix.makeBasis(fwd, V(0, 1, 0), sideV.clone().negate()).setPosition(mid); sole.matrix.decompose(sole.position, sole.quaternion, sole.scale);
+    for (const f of [0.55, 0.68, 0.81]) softMesh(conform([fr.at(f - 0.014), fr.at(f + 0.014)], 1.6, [0, 1], 28, true).g, new THREE.MeshStandardMaterial({color:'#15181c', roughness:0.95, side:THREE.DoubleSide}), 'Velcro strap');
   } else if (kind === 'repairStitches') {
     const blue = new THREE.MeshStandardMaterial({color:'#2347b5', roughness:0.5});
     for (const e of ST.effects) if (e.kind === 'tear') { const Tt = e.p.tear; for (let i = -2; i <= 2; i++) { const c = Tt.P.clone().addScaledVector(Tt.U, i * 0.7); const m = cyl(0.07, c.clone().addScaledVector(Tt.ax, -1.3), c.clone().addScaledVector(Tt.ax, 1.3), blue); m.userData.label = 'Sutures'; } }
@@ -683,7 +808,7 @@ function buildTx2(kind, side) {
   } else if (kind === 'rest') {
     if (!T) return; const d = outDir(); const sk = skinHit(T.p, d);
     const ice = softMesh(new THREE.BoxGeometry(7, 5, 1.6), GLASS('#bfe3f5', 0.75), 'Ice pack'); ice.position.copy(sk).addScaledVector(d, 1.4); ice.lookAt(sk.clone().addScaledVector(d, 10));
-    const ax = limbAxis(T.part); if (!/chest|spine|pelvis|head|whole/.test(scn.r || '')) band(T.p, ax, limbRadius(T.p, ax) + 0.5, 9, FABRIC('#d9c49b'), 'Compression bandage');
+    const ax = limbAxis(T.part); if (!/chest|spine|pelvis|head|whole/.test(scn.r || '')) softMesh(conform([T.p.clone().addScaledVector(ax, -4.5), T.p, T.p.clone().addScaledVector(ax, 4.5)], 0.45).g, FABRIC('#d9c49b'), 'Compression bandage');
   } else if (kind === 'drain') {
     if (!T) return; const d = outDir().add(V(side === 'L' ? 0.5 : -0.5, -0.3, 0)).normalize(); const sk = skinHit(T.p, d); const end = sk.clone().addScaledVector(d, 8).add(V(0, -6, 0));
     tubeAlong([T.p, sk, sk.clone().addScaledVector(d, 4), end], 0.2, GLASS('#f4f4f4', 0.75), 'Surgical drain');
@@ -706,7 +831,7 @@ export function toggleTx(kind, on) {
 }
 function buildCement() {
   const e = ST.effects.find(x => x.kind === 'wedge'); if (!e) return; const c = e.p.box.getCenter(V());
-  const m = hwMesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({color:'#f4f4f0', roughness:0.5})); m.position.copy(c).add(V(0, 0, 0.6)); m.scale.set(1.5, 0.8, 1.2);
+  const m = hwMesh(lumpy(new THREE.SphereGeometry(1, 32, 24), 0.18, 3), new THREE.MeshStandardMaterial({color:'#f6f5ef', roughness:0.55, envMap:envMap(), envMapIntensity:0.5})); m.position.copy(c).add(V(0, 0, 0.6)); m.scale.set(1.5, 0.75, 1.2); m.userData.label = 'Bone cement';
 }
 // default drawn ligaments shown in anatomy mode for a region
 export function showRegionLigs(keys, side) { for (const k of keys) if (!ST.ligs.find(l => l.key === k && l.side === side)) addDrawn(k, side, 'lig'); applyLayers(); setT(ST.t); }

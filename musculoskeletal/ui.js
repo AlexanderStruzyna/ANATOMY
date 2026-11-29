@@ -1,12 +1,12 @@
-import * as C from './core.js?v=8';
-import * as FX from './fx.js?v=8';
-import {buildIndex, search, esc, highlight} from './search.js?v=8';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=8';
-import {INFO, infoFor} from './anatomy.js?v=8';
-import {describe, story, viewsFor} from './views.js?v=8';
-import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=8';
-import {IMG, imgKey, imgFits} from './images.js?v=8';
-import {initBuilder} from './builder.js?v=8';
+import * as C from './core.js?v=9';
+import * as FX from './fx.js?v=9';
+import {buildIndex, search, esc, highlight} from './search.js?v=9';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=9';
+import {INFO, infoFor} from './anatomy.js?v=9';
+import {describe, story, viewsFor} from './views.js?v=9';
+import {KINDS, NAMES, insetsFor, tabName} from './insets.js?v=9';
+import {IMG, imgKey, imgFits} from './images.js?v=9';
+import {initBuilder} from './builder.js?v=9';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -33,7 +33,12 @@ $('#q').addEventListener('input', runSearch); [fR, fK, fA].forEach(s => s.onchan
 $('#res').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) openScenario(SCENARIOS.find(s => s.id === b.dataset.id)); };
 
 // ---------- scenario view ----------
+// implants show best through see-through bone; casts and braces sit on the skin
+const INNER = new Set(['plate', 'nail', 'screws', 'kwire', 'exfix', 'arthro', 'rods', 'kypho', 'tkr']);
+const OUTER = new Set(['cast', 'splint', 'boot', 'sling', 'brace', 'harness', 'traction', 'rest', 'fasciotomy', 'drain', 'inject', 'arthroscopy', 'abx', 'factor']);
 const PRESET = {
+  implant:{skin:[false], muscle:[true, 0.08], connective:[true, 0.2], cartilage:[true, 0.5], bone:[true, 0.42]},
+  skinFull:{skin:[true, 1], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
   bone:{skin:[false], muscle:[true, 0.16], connective:[true, 0.4], cartilage:[true, 1], bone:[true, 1]},
   muscle:{skin:[false], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
   deep:{skin:[false], muscle:[true, 0.5], connective:[true, 0.9], cartilage:[true, 1], bone:[true, 1]},
@@ -143,7 +148,9 @@ UI.txFor = txFor;
 function renderTx(s) {
   const tx = txFor(s);
   $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(TXN[k] || k)}</button>`).join('') : '';
-  $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1); stageText(); renderInset(); });
+  $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1);
+    if (on && !C.S.xray) setPreset(INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : 'deep');
+    stageText(); renderInset(); });
 }
 C.on('mon', vals => { $('#mon').innerHTML = vals.map(v => `<span class="m ${v.warn ? 'w' : ''}">${esc(v.l)} <b>${esc(v.v)}</b> ${esc(v.u)}</span>`).join(''); });
 // ---------- close-up inset ("visual within a visual") ----------
