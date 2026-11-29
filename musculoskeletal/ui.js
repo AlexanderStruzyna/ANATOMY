@@ -1,14 +1,15 @@
-import * as C from './core.js?v=10';
-import * as FX from './fx.js?v=10';
-import {buildIndex, search, esc, highlight} from './search.js?v=10';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=10';
-import {INFO, infoFor} from './anatomy.js?v=10';
-import {describe, story, viewsFor} from './views.js?v=10';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=10';
-import {IMG, imgKey, imgFits} from './images.js?v=10';
-import {TXG} from './txguide.js?v=10';
+import * as C from './core.js?v=11';
+import * as FX from './fx.js?v=11';
+import {buildIndex, search, esc, highlight} from './search.js?v=11';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=11';
+import {INFO, infoFor} from './anatomy.js?v=11';
+import {describe, story, viewsFor} from './views.js?v=11';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=11';
+import {IMG, imgKey, imgFits} from './images.js?v=11';
+import {TXG} from './txguide.js?v=11';
+import {txPic} from './txpics.js?v=11';
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=10';
+import {initBuilder} from './builder.js?v=11';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -164,7 +165,7 @@ function renderGuide() {
   const act = [...FX.state.tx].filter(x => TXG[x]);
   el.innerHTML = `${act.length > 1 ? `<div class="tg-tabs">${act.map(x => `<button data-tg="${x}" aria-pressed="${x === k}">${esc(TXG[x].n)}</button>`).join('')}</div>` : ''}
     <div class="tg-h"><b>${esc(g.n)}</b><button class="btn" id="tgPlay">${TG.p < 1 ? 'Playing…' : 'Replay steps'}</button></div>
-    <p class="why">${esc(g.why)}</p>
+    <p class="why">${esc(g.why)}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
     <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
     <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
     <details><summary>Nursing and NP care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>

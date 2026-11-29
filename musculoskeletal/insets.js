@@ -118,8 +118,109 @@ const FR = {
   avulsion:{n:'Avulsion fracture', why:'A tendon or ligament pulls hard and tears off the small piece of bone it attaches to.', clips:[[0,0,320,0,320,72,262,72,262,90,298,96,320,96,320,200,0,200]], frags:[[262,72,320,72,320,96,298,96,262,90]], line:'', pull:true},
   split2:{n:'Intra-articular fracture', why:'The break runs into the joint surface, so the cartilage is stepped. This raises the risk of later arthritis.', clips:[[0,0,320,0,320,100,236,100,236,200,0,200]], frags:[[236,0,320,0,320,100,236,100]], line:''},
 };
+
+// ---------- bone-specific shapes for the fracture close-up ----------
+// Long bones are drawn from a width profile along their length; u = 0 proximal end, 1 distal end. The break always sits at x = 160.
+// s: shaft half-width, P/D: proximal/distal end half-width, a/b: length of each flared end (fraction), pe/de: end shape, L: length in px
+const LB = {
+  femur:{n:'Femur (thigh bone)', L:560, s:17, P:30, a:0.14, pe:'round', D:46, b:0.16, de:'condyles', ends:['Hip end', 'Knee end'], next:[null, 'Tibia'], bow:-6},
+  tibia:{n:'Tibia (shin bone)', L:520, s:17, P:44, a:0.16, pe:'flat', D:27, b:0.12, de:'malleolus', ends:['Knee end', 'Ankle end'], next:['Femur', 'Talus']},
+  fibula:{n:'Fibula', L:500, s:8, P:13, a:0.06, pe:'round', D:15, b:0.12, de:'point', ends:['Knee end', 'Ankle end'], next:[null, 'Talus']},
+  humerus:{n:'Humerus (upper arm bone)', L:470, s:14, P:32, a:0.12, pe:'round', D:36, b:0.12, de:'condyles', ends:['Shoulder end', 'Elbow end'], next:['Shoulder socket', 'Forearm bones']},
+  radius:{n:'Radius', L:360, s:10, P:12, a:0.08, pe:'flat', D:27, b:0.16, de:'flat', ends:['Elbow end', 'Wrist end'], next:['Humerus', 'Wrist bones']},
+  ulna:{n:'Ulna', L:380, s:10, P:20, a:0.12, pe:'round', D:11, b:0.06, de:'round', ends:['Elbow end', 'Wrist end'], next:['Humerus', 'Wrist bones']},
+  clavicle:{n:'Clavicle (collarbone)', L:300, s:11, P:16, a:0.15, pe:'round', D:18, b:0.18, de:'flat', ends:['Breastbone end', 'Shoulder end'], next:['Sternum', 'Acromion'], bow:10},
+  metacarpal:{n:'Metacarpal', L:230, s:8, P:14, a:0.16, pe:'flat', D:14, b:0.16, de:'round', ends:['Wrist end', 'Knuckle end'], next:['Wrist bones', 'Finger bone']},
+  metatarsal:{n:'Metatarsal', L:250, s:7, P:14, a:0.14, pe:'flat', D:12, b:0.14, de:'round', ends:['Midfoot end', 'Toe end'], next:['Midfoot bones', 'Toe bone']},
+  rib:{n:'Rib', L:520, s:9, P:9, a:0, pe:'round', D:9, b:0, de:'round', ends:['Spine end', 'Breastbone end'], flat:true, bow:-14},
+};
+function lbKey(bone) {
+  const b = String(bone || '').toLowerCase();
+  if (/metacarpal/.test(b)) return 'metacarpal'; if (/metatarsal/.test(b)) return 'metatarsal'; if (/rib$/.test(b)) return 'rib';
+  for (const k of Object.keys(LB)) if (b.includes(k)) return k; return null;
+}
+function longBone(spec, f) {
+  const Z = Math.max(1, 19 / spec.s); const L = spec.L * Z; const sc = v => v * Z;
+  const X = u => 160 + (u - f) * L; const U = x => f + (x - 160) / L;
+  const u0 = Math.max(0, U(-12)), u1 = Math.min(1, U(332));
+  const ease = (e, x) => { const k = Math.min(1, Math.max(0, 1 - x / Math.max(e, 1e-3))); return k * k * (3 - 2 * k); };
+  const hw = u => sc(spec.s + (spec.P - spec.s) * (spec.a ? ease(spec.a, u) : 0) + (spec.D - spec.s) * (spec.b ? ease(spec.b, 1 - u) : 0));
+  const cy = u => 100 + (spec.bow || 0) * Math.sin(Math.PI * u) - (spec.bow || 0) * Math.sin(Math.PI * f);
+  const cort = u => { const ends = Math.max(spec.a ? ease(spec.a * 1.3, u) : 0, spec.b ? ease(spec.b * 1.3, 1 - u) : 0); return spec.flat ? sc(1.6) : sc(spec.s * 0.32) * (1 - ends) + sc(1.4) * ends; };
+  const N = 70, top = [], bot = [], itop = [], ibot = [];
+  for (let i = 0; i <= N; i++) { const u = u0 + (u1 - u0) * i / N, x = X(u), w = hw(u), c = cy(u), k = cort(u);
+    top.push([x, c - w]); bot.push([x, c + w]); itop.push([x, c - w + k]); ibot.push([x, c + w - k]); }
+  const P = p => `${f1(p[0])} ${f1(p[1])}`;
+  // end caps: shape of the joint end
+  const cap = (end, at, sgn, inner) => { // at: [topPt, botPt]; sgn +1 for distal (bulge right), -1 proximal
+    const [t, b] = at; const A = t[1], B = b[1], s2 = B >= A ? 1 : -1; const w = Math.abs(B - A) / 2, m = (A + B) / 2, x = t[0]; const d = inner ? 0.75 : 1;
+    if (end === 'round') return `C${f1(x + sgn * w * 0.75 * d)} ${f1(A)} ${f1(x + sgn * w * 1.05 * d)} ${f1(m - s2 * w * 0.5)} ${f1(x + sgn * w * 1.05 * d)} ${f1(m)} C${f1(x + sgn * w * 1.05 * d)} ${f1(m + s2 * w * 0.5)} ${f1(x + sgn * w * 0.75 * d)} ${f1(B)} ${P(b)}`;
+    if (end === 'condyles') return `C${f1(x + sgn * w * 0.5 * d)} ${f1(A)} ${f1(x + sgn * w * 0.55 * d)} ${f1(m - s2 * w * 0.2)} ${f1(x + sgn * w * 0.32 * d)} ${f1(m)} C${f1(x + sgn * w * 0.55 * d)} ${f1(m + s2 * w * 0.2)} ${f1(x + sgn * w * 0.5 * d)} ${f1(B)} ${P(b)}`;
+    if (end === 'point') return `C${f1(x + sgn * w * 0.6 * d)} ${f1(A + s2 * w * 0.2)} ${f1(x + sgn * w * 1.4 * d)} ${f1(m + s2 * w * 0.3)} ${f1(x + sgn * w * 1.5 * d)} ${f1(m + s2 * w * 0.6)} C${f1(x + sgn * w * 1.0 * d)} ${f1(B)} ${f1(x + sgn * w * 0.3)} ${f1(B)} ${P(b)}`;
+    if (end === 'malleolus') return `C${f1(x + sgn * w * 0.2 * d)} ${f1(A)} ${f1(x + sgn * w * 0.25 * d)} ${f1(m)} ${f1(x + sgn * w * 0.2 * d)} ${f1(m + s2 * w * 0.4)} C${f1(x + sgn * w * 0.5 * d)} ${f1(m + s2 * w * 0.6)} ${f1(x + sgn * w * 0.7 * d)} ${f1(B + s2 * w * 0.05)} ${P(b)}`;
+    if (end === 'hook') return `C${f1(x + sgn * w * 0.9 * d)} ${f1(A - s2 * w * 0.15)} ${f1(x + sgn * w * 1.1 * d)} ${f1(A + s2 * w * 0.6)} ${f1(x + sgn * w * 0.5 * d)} ${f1(m + s2 * w * 0.1)} C${f1(x + sgn * w * 0.5 * d)} ${f1(m + s2 * w * 0.5)} ${f1(x + sgn * w * 0.4 * d)} ${f1(B)} ${P(b)}`;
+    return `C${f1(x + sgn * w * 0.22 * d)} ${f1(A)} ${f1(x + sgn * w * 0.25 * d)} ${f1(m - s2 * w * 0.5)} ${f1(x + sgn * w * 0.25 * d)} ${f1(m)} C${f1(x + sgn * w * 0.25 * d)} ${f1(m + s2 * w * 0.5)} ${f1(x + sgn * w * 0.22 * d)} ${f1(B)} ${P(b)}`; };
+  const shape = (T, B, inner) => { let d = `M${P(T[0])}`; for (const p of T.slice(1)) d += ` L${P(p)}`;
+    const Bt = B.slice().reverse();
+    d += u1 >= 1 ? ' ' + cap(spec.de, [T[T.length - 1], B[B.length - 1]], 1, inner) : ` L${P(Bt[0])}`; for (const p of Bt.slice(1)) d += ` L${P(p)}`;
+    d += u0 <= 0 ? ' ' + cap(spec.pe, [B[0], T[0]], -1, inner) : ''; return d + 'Z'; };
+  const outer = shape(top, bot, false), inner = shape(itop, ibot, true);
+  // marrow cavity (shaft only)
+  const ma = Math.max(u0, (spec.a || 0.05) * 1.25), mb = Math.min(u1, 1 - (spec.b || 0.05) * 1.25); let marrow = '';
+  if (mb > ma && !spec.flat) { const mt = [], mbt = []; for (let i = 0; i <= 30; i++) { const u = ma + (mb - ma) * i / 30, w = hw(u) - cort(u) - sc(1), c = cy(u); const taper = Math.min(1, Math.min(u - ma, mb - u) / 0.04 + 0.25); mt.push([X(u), c - w * Math.min(1, taper)]); mbt.push([X(u), c + w * Math.min(1, taper)]); }
+    marrow = `M${P(mt[0])}` + mt.slice(1).map(p => ` L${P(p)}`).join('') + mbt.reverse().map(p => ` L${P(p)}`).join('') + 'Z'; }
+  // joint cartilage along visible ends, and neighbouring bones across the joint
+  let extra = '', cart = '', nlab = '';
+  const endAt = (u, sgn, which) => { const x = X(u), w = hw(u), c = cy(u); const nm = (spec.next || [])[which];
+    cart += `<path d="M${f1(x)} ${f1(c - w)} ${cap(which ? spec.de : spec.pe, [[x, c - w], [x, c + w]], sgn, false)}" stroke="url(#gCart)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    if (nm) { const gx = x + sgn * (w * (which ? (/round|point/.test(spec.de) ? 1.15 : 0.45) : (/round|hook/.test(spec.pe) ? 1.15 : 0.45)) + 8); const bw = Math.max(40, w * 1.3);
+      const x0 = sgn > 0 ? gx : gx - bw * 1.6, x1 = sgn > 0 ? gx + bw * 1.6 : gx;
+      extra += `<path d="M${f1(sgn > 0 ? x0 + 6 : x1 - 6)} ${f1(c - bw * 0.9)} Q${f1(sgn > 0 ? x0 - 4 : x1 + 4)} ${f1(c)} ${f1(sgn > 0 ? x0 + 6 : x1 - 6)} ${f1(c + bw * 0.9)} L${f1(sgn > 0 ? 340 : -20)} ${f1(c + bw)} L${f1(sgn > 0 ? 340 : -20)} ${f1(c - bw)}Z" fill="url(#gBone)" opacity="0.5" stroke="#d8c7a0" stroke-opacity="0.7"/>`; nlab +=
+        lab(sgn > 0 ? 314 : 6, f1(c - bw * 0.95 < 30 ? Math.min(180, c + bw * 0.95 + 6) : c - bw * 0.95), nm, sgn > 0 ? 'end' : 'start', C.mute); } };
+  if (u0 <= 0) endAt(0, -1, 0); if (u1 >= 1) endAt(1, 1, 1);
+  const id = 'lb' + (++uid);
+  const svg = `<g><defs><clipPath id="${id}i"><path d="${inner}"/></clipPath></defs>
+    <path d="${outer}" fill="#f6eedb" stroke="#b49c6e" stroke-width="0.8"/><path d="${outer}" fill="url(#pVert)" opacity="0.25"/>
+    <path d="${inner}" fill="${spec.flat ? '#b5523f' : '#d9bd8c'}" opacity="${spec.flat ? 0.55 : 1}" stroke="#c4a571" stroke-width="0.8"/>
+    <g clip-path="url(#${id}i)"><rect width="320" height="200" fill="url(#pTrab)" opacity="0.6"/></g>
+    ${marrow ? `<path d="${marrow}" fill="url(#gYMar)"/><path d="${marrow}" fill="url(#pFat)" opacity="0.35"/>` : ''}
+    <path d="${outer}" fill="url(#gShade)"/>${cart}
+    <path d="${outer}" fill="none" stroke="#d98a78" stroke-width="1" opacity="0.6"/></g>`;
+  const w0 = hw(f), c0 = cy(f);
+  const near = Math.min(f, 1 - f) * L < 70 ? (f < 0.5 ? 0 : 1) : -1;
+  return {svg, extra, top:c0 - w0, bot:c0 + w0, hw:w0, ends:spec.ends, name:spec.n, flat:!!spec.flat, near,
+    labels:nlab + (spec.flat ? lab(160, c0 - w0 - 8, 'Thin cortex over spongy bone and red marrow', 'middle', C.mute)
+      : lab(Math.max(10, Math.min(250, 70)), f1(Math.max(30, cy(U(70)) - hw(Math.max(0, Math.min(1, U(70)))) - 6)), 'Cortex', 'start', C.mute) +
+        (() => { if (!marrow) return ''; const xa = Math.max(0, X(ma)), xb = Math.min(320, X(mb)); const left = 150 - xa, right = xb - 170; if (Math.max(left, right) < 70) return ''; const xm = left > right ? (xa + 150) / 2 : (170 + xb) / 2; return lab(f1(xm), f1(cy(U(xm)) + 3.5), 'Marrow cavity', 'middle', '#3a2a18'); })() +
+        (near >= 0 ? lab(near ? f1(Math.min(300, X(1) - 18)) : f1(Math.max(20, X(0) + 18)), f1(c0 + w0 + 14 > 186 ? c0 - w0 - 8 : cy(near) + hw(near) + 13), 'Spongy bone', 'middle', C.mute) : ''))};
+}
+// irregular and flat bones, each drawn around its usual break at x = 160
+function shortBone(bone) {
+  const b = String(bone || '').toLowerCase(); const cs = 'fill="url(#gCort)" stroke="#b49c6e" stroke-width="0.8"';
+  const body = (d, nm, ends, extra = '', top = 60, bot = 140) => ({svg:`<g><path d="${d}" ${cs}/><path d="${d}" fill="url(#pTrab)" opacity="0.55" transform="translate(160 100) scale(0.9) translate(-160 -100)"/><path d="${d}" fill="url(#gShade)"/>${extra}</g>`, extra:'', top, bot, hw:(bot - top) / 2, ends, name:nm, labels:lab(160, Math.min(178, bot + 16), 'Thin cortex around spongy bone', 'middle', C.mute)});
+  if (/femur/.test(b)) { // proximal femur: head and neck at left, shaft runs down to the right
+    const d = 'M62 70 C40 74 32 98 40 118 C48 138 72 146 92 136 C104 130 112 124 124 120 L168 118 C182 120 194 128 204 140 C214 158 226 176 232 206 L286 206 C280 178 276 150 280 122 C286 96 296 80 290 64 C284 50 266 48 252 56 C238 64 226 74 206 80 L176 84 C158 84 140 82 126 80 C112 78 98 70 84 68 C76 67 68 68 62 70Z';
+    const r = body(d, 'Femur (hip end)', ['Ball (head)', 'Shaft'], `<path d="M62 70 C40 74 32 98 40 118 C48 138 72 146 92 136" stroke="url(#gCart)" stroke-width="4.5" fill="none"/><path d="M228 206 C222 176 214 150 222 120 L250 104 C262 120 262 160 268 206Z" fill="url(#gYMar)" opacity="0.85"/>`, 80, 120);
+    r.extra = `<path d="M34 50 C14 70 14 128 36 150 L0 170 L0 30Z" fill="url(#gBone)" opacity="0.3"/>` + lab(6, 26, 'Hip socket', 'start', C.mute) + lab(254, 48, 'Greater trochanter', 'middle', C.mute);
+    r.labels = lab(140, 74, 'Femoral neck', 'middle', C.mute); return r; }
+  if (/patella/.test(b)) { const r = body('M104 64 C132 46 190 46 218 64 C232 78 226 110 204 128 C186 142 170 150 160 152 C150 150 134 142 116 128 C94 110 90 78 104 64Z', 'Patella (kneecap)', ['Thigh side', 'Shin side'], '<path d="M112 130 C134 146 186 146 208 130" stroke="url(#gCart)" stroke-width="4.5" fill="none"/>', 52, 150);
+    r.extra = `<path d="M132 22 L188 22 L184 50 L136 50Z" fill="${C.tendon}" opacity="0.8"/><path d="M146 150 L174 150 L178 196 L142 196Z" fill="${C.tendon}" opacity="0.8"/>` + lab(196, 34, 'Quadriceps tendon', 'start', C.mute) + lab(184, 182, 'Patellar tendon', 'start', C.mute); return r; }
+  if (/scaphoid/.test(b)) { const r = body('M64 92 C60 66 92 54 118 66 C134 74 146 84 160 86 C176 86 190 74 214 70 C246 66 268 90 262 116 C256 140 226 148 200 140 C184 134 172 120 160 120 C146 120 132 134 108 138 C84 142 68 120 64 92Z', 'Scaphoid (wrist bone)', ['Thumb side', 'Forearm side'], '<path d="M214 70 C246 66 268 90 262 116" stroke="url(#gCart)" stroke-width="4" fill="none"/><path d="M200 52 Q218 60 236 56" stroke="#d8323f" stroke-width="2" fill="none"/>', 66, 134);
+    r.extra = lab(236, 46, 'Blood enters this end only', 'middle', '#ff9a8a'); return r; }
+  if (/talus/.test(b)) return body('M40 110 C34 84 56 60 92 56 C120 54 138 66 150 80 L176 84 C196 82 214 78 238 84 C270 92 284 116 270 134 C256 150 222 150 196 140 L150 136 C120 146 76 150 52 136 C44 130 42 120 40 110Z', 'Talus (ankle bone)', ['Ankle joint', 'Foot side'], '<path d="M52 72 C70 56 120 52 146 70" stroke="url(#gCart)" stroke-width="4.5" fill="none"/>', 80, 136);
+  const nm = /hip bone|acetab|pelvi/.test(b) ? 'Pelvis (hip bone)' : /sacrum/.test(b) ? 'Sacrum' : /sternum/.test(b) ? 'Sternum (breastbone)' : /scapula/.test(b) ? 'Scapula (shoulder blade)' : /mandible/.test(b) ? 'Mandible (jaw)' : /maxilla/.test(b) ? 'Maxilla and orbital floor' : /atlas|axis|vertebra/.test(b) ? 'Vertebra' : 'Flat bone';
+  const r = body('M10 74 C60 64 110 70 160 68 C210 66 260 60 312 70 L312 130 C260 140 210 134 160 132 C110 130 60 136 10 126Z', nm, ['', ''], '<path d="M10 84 C60 76 110 80 160 78 C210 76 260 72 312 80 M10 116 C60 124 110 120 160 122 C210 124 260 128 312 120" stroke="#f3ead3" stroke-width="3" fill="none" opacity="0.8"/>', 70, 130);
+  r.labels = lab(160, 156, 'Flat bone: two thin plates of cortex with spongy bone between', 'middle', C.mute); return r;
+}
+function boneModel(bone, f, scnId) {
+  const k = lbKey(bone);
+  if (k === 'femur' && (f ?? 0.5) < 0.16 || /nof|neck-of-femur|intertroch|femoral-neck/.test(scnId || '') && k === 'femur') { const r = shortBone('femur'); if (/intertroch/.test(scnId || '')) r.shift = -46; return r; }
+  if (k) return longBone(LB[k], Math.min(0.985, Math.max(0.015, f ?? 0.5)));
+  return shortBone(bone);
+}
 export function fracture(t, o) {
   const P = FR[o.pattern] || FR.transverse; const id = 'b' + (++uid); const tx = o.tx || new Set();
+  const BM = boneModel(o.bone, o.f, o.scn); const shapeB = () => BM.shift ? `<g transform="translate(${BM.shift} 0)">${BM.svg}</g>` : BM.svg;
   const red = tx.has('cast') || tx.has('splint') || tx.has('reduce') || tx.has('plate') || tx.has('nail') || tx.has('screws') || tx.has('kwire') || tx.has('exfix') ? 1 : 0;
   const k = sm(0.1, 0.9, t) * (1 - red);
   const dx = Math.max(-26, -(o.d?.prox || 0) * 7 * k + (o.d?.dist || 0) * 7 * k), dy = ((o.d?.post || 0) + (o.d?.med || 0) - (o.d?.ant || 0) - (o.d?.lat || 0) - (o.d?.up || 0) + (o.d?.down || 0)) * 7 * k;
@@ -128,25 +229,26 @@ export function fracture(t, o) {
   const hem = sm(0.15, 0.7, t) * (1 - 0.6 * red);
   if (hem > 0.02 && o.pattern !== 'buckle') body += `<path d="${blob(160, 100, 34 * hem + 4, 30 * hem + 3, 3)}" fill="url(#gBlood)" opacity="${f1(0.75 * hem)}" filter="url(#fBlur)"/>`;
   if (!P.clips) { // buckle: crumple bumps
-    body += boneShape(); const b = 6 * k;
+    body += BM.extra + shapeB(); const b = 6 * k; const yT = f1(BM.top), yB = f1(BM.bot);
     body += `<path d="M144 85 q8 ${f1(-b)} 16 0 q8 ${f1(-b)} 16 0 M144 115 q8 ${f1(b)} 16 0 q8 ${f1(b)} 16 0" stroke="#f3ead3" stroke-width="4" fill="none"/><path d="M144 85 q8 ${f1(-b)} 16 0 q8 ${f1(-b)} 16 0 M144 115 q8 ${f1(b)} 16 0 q8 ${f1(b)} 16 0" stroke="#b39d73" stroke-width="1" fill="none"/>`;
   } else {
+    body += BM.extra;
     P.clips.forEach((c, i) => {
       const last = i === P.clips.length - 1 && P.clips.length > 1;
       const tr = last ? (P.bend ? `rotate(${f1(-ang)} 160 84)` : `translate(${f1(dx)} ${f1(dy)}) rotate(${f1(ang)} 160 100)`) : '';
-      body += `<g transform="${tr}" filter="url(#fDrop)"><g clip-path="url(#${id}c${i})">${boneShape()}</g></g>`;
+      body += `<g transform="${tr}" filter="url(#fDrop)"><g clip-path="url(#${id}c${i})">${shapeB()}</g></g>`;
     });
     (P.frags || []).forEach((c, i) => {
       const sc = o.pattern === 'segmental' ? `translate(${f1(dx * 0.5)} ${f1(dy * 0.6 + 6 * k)}) rotate(${f1(ang * 0.4)} 160 100)` : o.pattern === 'avulsion' ? `translate(${f1(14 * k)} ${f1(-16 * k)}) rotate(${f1(20 * k)} 290 84)` : o.pattern === 'split2' ? `translate(${f1(4 * k)} ${f1(-10 * k)})` : `translate(${f1((i % 2 ? 6 : -4) * k + dx * 0.4)} ${f1((i < 2 ? -14 : 12) * k)}) rotate(${f1((i % 2 ? 18 : -14) * k)} 160 100)`;
-      body += `<g transform="${sc}" filter="url(#fDrop)"><g clip-path="url(#${id}f${i})">${boneShape()}</g></g>`;
+      body += `<g transform="${sc}" filter="url(#fDrop)"><g clip-path="url(#${id}f${i})">${shapeB()}</g></g>`;
     });
   }
   if (P.line && t > 0.05) body += `<path d="${P.line}" stroke="#3b0d12" stroke-width="1.3" fill="none" stroke-dasharray="4 1.5 2 1" opacity="${f1(0.8 * sm(0.05, 0.3, t))}"/>`;
   if (P.extra) body += P.extra;
   if (P.pull) body += `<path d="M${f1(300 + 14 * k)} ${f1(80 - 16 * k)} C 312 40, 300 24, 318 6" stroke="${C.tendon}" stroke-width="6" fill="none"/>` + lab(250, 30, 'Tendon pulls');
-  if (red && t > 0.5) body += hardwareOverlay(tx, o.txp ?? 1);
-  body += ttl(P.n) + lab(8, 192, 'Proximal', 'start', C.mute) + lab(312, 192, 'Distal', 'end', C.mute) + lab(112, 78, 'Cortex (hard outer bone)', 'start', C.mute) + lab(196, 130, 'Marrow cavity', 'start', C.mute) + lab(40, 162, 'Spongy bone', 'middle', C.mute);
-  const cap = t < 0.05 ? `Healthy long bone: a hard outer cortex around a marrow cavity, with spongy bone in the ends. Next: ${P.n.toLowerCase()}.`
+  if (red && t > 0.5) body += `<g transform="translate(${BM.shift || 0} ${f1(BM.top)}) scale(1 ${f1(Math.max(0.6, Math.min(2.2, BM.hw / 15)))}) translate(0 -85)">${hardwareOverlay(tx, o.txp ?? 1)}</g>`;
+  body += BM.labels + ttl(`${P.n}: ${BM.name}`) + (BM.ends[0] ? lab(8, 192, BM.ends[0], 'start', C.mute) : '') + (BM.ends[1] ? lab(312, 192, BM.ends[1], 'end', C.mute) : '');
+  const cap = t < 0.05 ? `Healthy ${BM.name.replace(/ \(.*/, '').toLowerCase()}: hard outer cortex${BM.flat || !lbKey(o.bone) ? ' around spongy bone' : ' around a marrow cavity, with spongy bone in the ends'}. Next: ${P.n.toLowerCase()}.`
     : red && t > 0.5 ? `Treatment holds the pieces in line so the bone can heal. ${P.why}`
     : t < 0.6 ? `${P.why} Blood vessels in the bone tear and a fracture haematoma forms (dark red).`
     : `${P.n}: ${dx || dy || ang ? 'the pieces are displaced, shortened or angled, as in the 3D view.' : 'the pieces stay close together.'} ${P.why}`;
@@ -159,8 +261,8 @@ function hardwareOverlay(tx, p = 1) {
   const ap = (k, d) => Math.max(0, Math.min(1, (p - k) / d)); const e = x => 1 - Math.pow(1 - x, 3);
   const scr = (x, y0, len, ang, k) => { const q = e(ap(k, 0.2)); if (!q) return ''; const dy = (1 - q) * -26;
     return `<g transform="rotate(${ang} ${x} ${y0 + len / 2}) translate(0 ${dy})" opacity="${Math.min(1, q * 2)}"><rect x="${x - 2.2}" y="${y0}" width="4.4" height="${len}" fill="url(#gMetV)"/><rect x="${x - 2.2}" y="${y0 + 6}" width="4.4" height="${len - 8}" fill="url(#pThr)"/><path d="M${x - 2.2} ${y0 + len} L${x} ${y0 + len + 4} L${x + 2.2} ${y0 + len}Z" fill="#9aa1aa"/><rect x="${x - 5}" y="${y0 - 3}" width="10" height="4" rx="1.5" fill="url(#gMet)" stroke="#6c737c" stroke-width=".5"/></g>`; };
-  if (tx.has('plate')) { const q = e(ap(0, 0.25)); s += `<g transform="translate(0 ${(1 - q) * -30})" opacity="${q}" filter="url(#fDrop)"><rect x="96" y="70" width="128" height="8" rx="3.5" fill="url(#gMet)" stroke="#6c737c" stroke-width=".6"/>${[108, 124, 140, 180, 196, 212].map(x => `<ellipse cx="${x}" cy="74" rx="3.2" ry="2" fill="#5d646d"/>`).join('')}</g>`;
-    [108, 124, 140, 180, 196, 212].forEach((x, i) => s += scr(x, 72, 54, 0, 0.25 + i * 0.1)); }
+  if (tx.has('plate')) { const q = e(ap(0, 0.25)); s += `<g transform="translate(0 ${(1 - q) * -30})" opacity="${q}" filter="url(#fDrop)"><rect x="96" y="77" width="128" height="8" rx="3.5" fill="url(#gMet)" stroke="#6c737c" stroke-width=".6"/>${[108, 124, 140, 180, 196, 212].map(x => `<ellipse cx="${x}" cy="81" rx="3.2" ry="2" fill="#5d646d"/>`).join('')}</g>`;
+    [108, 124, 140, 180, 196, 212].forEach((x, i) => s += scr(x, 80, 38, 0, 0.25 + i * 0.1)); }
   if (tx.has('nail')) { const q = e(ap(0, 0.5)); s += `<g clip-path="url(#cpCanalN)"><rect x="${40 - (1 - q) * 240}" y="96" width="236" height="8" rx="4" fill="url(#gMet)" stroke="#6c737c" stroke-width=".5"/></g>`;
     s += `<defs><clipPath id="cpCanalN"><rect x="30" y="90" width="260" height="20"/></clipPath></defs>`; [70, 92, 228, 250].forEach((x, i) => s += scr(x, 68, 64, 90 * 0, 0.55 + i * 0.1)); }
   if (tx.has('screws')) { s += scr(150, 70, 58, 30, 0.1) + scr(170, 70, 58, 30, 0.4); }
@@ -554,7 +656,7 @@ export function insetsFor(s) {
   const fx = s.fx || []; const id = s.id || ''; const txt = (s.t + ' ' + (s.syn || '')).toLowerCase();
   if (/salter|scfe|osgood|sever|apophys/.test(id + txt)) add('physis', {mode:/scfe|slipped/.test(id + txt) ? 'scfe' : /osgood|sever|apophys/.test(id + txt) ? 'apophysis' : 'salter'});
   for (const e of fx) {
-    if (e.fr) { const ang = e.ang ? e.ang[0] : 0; add('fracture', {pattern:e.p || 'transverse', d:e.d || {}, ang, angSign:e.ang && /post|down|med/.test(e.ang[1]) ? 1 : -1}); add('bone', {mode:'fracture'}); }
+    if (e.fr) { const ang = e.ang ? e.ang[0] : 0; add('fracture', {bone:e.fr, f:e.f, scn:id, pattern:e.p || 'transverse', d:e.d || {}, ang, angSign:e.ang && /post|down|med/.test(e.ang[1]) ? 1 : -1}); add('bone', {mode:'fracture'}); }
     else if (e.dis) { if (/vertebra|atlas|axis/.test(e.dis)) add('spine', {mode:/spondylolisthesis/.test(id) ? 'listhesis' : 'facet'}); else if (s.k === 'dislocation' || s.k2?.includes('dislocation')) add('joint', {mode:'dislocation'}); }
     else if (e.wedge) add('spine', {mode:e.burst ? 'burst' : e.chance ? 'chance' : 'wedge'});
     else if (e.lig) { const g = Math.max(...Object.values(e.lig)); add('collagen', {kind:'ligament', grade:g}); }
