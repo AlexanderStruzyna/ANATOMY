@@ -1,0 +1,97 @@
+// More drawn devices, drains and lesions: chest tubes, pericardial drain, epicardial pacing wires, VA-ECMO, LVAD,
+// ICD/CRT leads, defibrillator pads, aortic dissection flap, valve vegetation, VSD after MI.
+// Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
+import {THREE, S, get} from './core.js';
+import {OV as X} from './extras.js';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const L = k => V(...S.lmk[k]);
+function mat(col, o = {}) { const m = new THREE.MeshStandardMaterial(Object.assign({color:col, roughness:0.35, metalness:0.05}, o)); (S.extraMats ||= []).push(m); return m; }
+function tube(pts, r, m, seg = 80) { return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), seg, r, 12, false), m); }
+function group(name) { const g = new THREE.Group(); g.visible = false; get().root.add(g); g.userData.name = name; return g; }
+function tag(g, name) { g.traverse(o => { if (o.isMesh) o.userData = {id:'DV-' + name, name, cat:'dev'}; }); }
+
+export function build() {
+  const apex = L('apex'), cRA = L('cRA'), cRV = L('cRV'), cLV = L('cLV'), AV = L('AV');
+  const pvc = mat(0xe9eef2, {transparent:true, opacity:0.75, roughness:0.15}), blood = mat(0x8a1410, {roughness:0.4}), wire = mat(0x3b82f6), wire2 = mat(0xf2f2f2);
+  const steel = mat(0xc9ced6, {metalness:0.85, roughness:0.25}), dark = mat(0x404a56), orange = mat(0xf29a3a), red = mat(0xd63a2e), blue = mat(0x3a62d6);
+
+  // mediastinal chest tubes after cardiac surgery: one anterior to the RV, one under the heart; both exit below the xiphoid
+  const ct = group('Mediastinal chest tubes');
+  ct.add(tube([V(0.6, -12, 7.5), V(0.4, -7.5, 5.4), V(0.2, -4.6, 4.6), V(-0.2, -0.5, 4.2), V(-0.6, 2.8, 3.4)], 0.32, pvc));
+  ct.add(tube([V(1.6, -12, 7.0), V(1.8, -7.6, 4.0), V(1.4, -5.8, 1.6), V(0.4, -5.3, -1.0), V(-1.6, -4.6, -2.0)], 0.32, pvc));
+  // blood column inside the tubes
+  ct.add(tube([V(0.6, -12, 7.5), V(0.4, -7.5, 5.4), V(0.2, -4.6, 4.6)], 0.2, blood, 30), tube([V(1.6, -12, 7.0), V(1.8, -7.6, 4.0), V(1.4, -5.8, 1.6)], 0.2, blood, 30));
+  tag(ct, 'Mediastinal chest tubes (after cardiac surgery)'); X.chest = ct;
+  // left pleural chest tube
+  const pl = group('Left pleural chest tube');
+  pl.add(tube([V(14, -6, 1.5), V(11.5, -4.5, 1.0), V(9.5, -1.0, -0.5), V(8.0, 4.0, -1.5), V(6.5, 8.0, -1.0)], 0.3, pvc));
+  tag(pl, 'Pleural chest tube (left, 5th intercostal space, mid-axillary line)'); X.pleural = pl;
+  // pericardial pigtail drain (subxiphoid)
+  const pd = group('Pericardial drain');
+  { const pts = [V(0.2, -11, 7.5), V(0.5, -7, 5.4), V(0.9, -5.4, 4.1)]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 1.8; pts.push(V(1.3 + 0.5 * Math.cos(a), -5.4 + 0.5 * Math.sin(a), 3.7)); } pd.add(tube(pts, 0.1, wire2, 100)); }
+  tag(pd, 'Pericardial pigtail drain'); X.pdrain = pd;
+  // temporary epicardial pacing wires: atrial pair on the RA, ventricular pair on the RV, out through the skin
+  const ep = group('Epicardial pacing wires');
+  const ra = cRA.clone().add(V(-1.4, 0.6, 1.3)), rv = cRV.clone().add(V(0.2, -1.6, 2.2));
+  ep.add(tube([ra, ra.clone().add(V(0.6, -1.5, 1.4)), V(-0.4, -7, 5.2), V(-1.2, -11, 6.6)], 0.035, wire), tube([ra.clone().add(V(0.3, 0.3, 0)), ra.clone().add(V(0.8, -1.2, 1.5)), V(-0.2, -7, 5.3), V(-0.9, -11, 6.7)], 0.035, wire));
+  ep.add(tube([rv, rv.clone().add(V(0.4, -1.2, 1.2)), V(1.0, -7, 5.0), V(1.8, -11, 6.5)], 0.035, wire2), tube([rv.clone().add(V(0.4, 0.3, 0)), rv.clone().add(V(0.9, -1.1, 1.2)), V(1.3, -7, 5.0), V(2.2, -11, 6.5)], 0.035, wire2));
+  tag(ep, 'Temporary epicardial pacing wires (atrial: blue, ventricular: white)'); X.epi = ep;
+  // VA-ECMO: femoral venous drainage cannula up the IVC to the RA; femoral arterial return cannula
+  const ec = group('VA-ECMO');
+  ec.add(tube([V(-3.3, -28, 0.4), V(-3.2, -20, 0.5), V(-3.4, -10, -0.8), V(-3.6, -4.5, -0.5), V(-3.4, -1.2, -0.1), cRA.clone()], 0.42, blue, 120));
+  ec.add(tube([V(-1.4, -28, 0.4), V(-1.3, -24, 0.3), V(-1.2, -20, 0.2)], 0.3, red, 30));
+  { const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.2, 16), red); arrow.position.set(-1.2, -18.6, 0.2); ec.add(arrow); }
+  tag(ec, 'VA-ECMO cannulas (venous drainage from the RA, arterial return up the aorta)'); X.ecmo = ec;
+  // LVAD: inflow cannula in the LV apex, pump on the apex, outflow graft to the ascending aorta, driveline
+  const lv = group('LVAD');
+  const ax = apex.clone().sub(cLV).normalize();
+  const pump = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 1.3, 32), mat(0xb8c0c8, {metalness:0.8, roughness:0.3}));
+  pump.position.copy(apex).addScaledVector(ax, 1.0); pump.quaternion.setFromUnitVectors(V(0, 1, 0), ax); lv.add(pump);
+  lv.add(tube([apex.clone().addScaledVector(ax, 1.4), apex.clone().add(V(-0.5, -1.5, 2.4)), V(-1.0, -1.5, 5.0), V(-2.0, 2.0, 4.0), V(-2.0, 4.6, 2.0), V(-1.6, 4.6, 1.4)], 0.42, mat(0xe9e2d0, {roughness:0.6}), 120));
+  lv.add(tube([pump.position.clone(), apex.clone().add(V(1.0, -3.5, 2.5)), V(3.0, -9, 6), V(5.0, -14, 7.5)], 0.14, dark, 60));
+  tag(lv, 'Left ventricular assist device (inflow at the apex, outflow graft to the ascending aorta)'); X.lvad = lv;
+  // ICD with RV shock coil, plus CRT (coronary sinus) lead
+  const icd = group('ICD / CRT');
+  const can = new THREE.Mesh(new THREE.BoxGeometry(4.2, 5, 1), steel); can.position.set(7, 11.5, 4.5); can.geometry.translate(0, 0, 0); icd.add(can);
+  const vp = [V(6, 11, 4), V(3, 11.5, 2), V(-2.5, 10.5, 0.5), V(-3.8, 8, -0.6), V(-3.6, 5, -0.6), cRA.clone().add(V(0.2, 0.2, 0.3)), L('TV').add(V(0.3, -0.2, 0.4)), cRV.clone().add(V(0.6, -1.8, 0.4)), apex.clone().lerp(cRV, 0.32)];
+  icd.add(tube(vp, 0.08, mat(0xb9c6d4)));
+  icd.add(tube(vp.slice(6), 0.15, mat(0x55606c, {metalness:0.7})));    // shock coil in the RV
+  icd.add(tube([...vp.slice(0, 6), V(-1.6, -1.6, -1.6), V(1.0, -1.7, -2.6), V(3.2, -1.0, -2.0), V(4.4, -2.0, -0.6)], 0.07, mat(0xf2d34a)));
+  tag(icd, 'ICD with RV shock coil, and a CRT lead through the coronary sinus to the LV'); X.icd = icd;
+  // defibrillator pads (anterolateral) floating where the chest wall is
+  const pads = group('Defibrillator pads');
+  const pad = (p, rot) => { const m = new THREE.Mesh(new THREE.BoxGeometry(4.2, 5.4, 0.25), mat(0xf4f4f0, {roughness:0.8})); m.position.copy(p); m.rotation.set(0, rot, 0); const g2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.3, 0.27), mat(0x7a8590, {metalness:0.5})); g2.position.copy(p); g2.rotation.copy(m.rotation); pads.add(m, g2); };
+  pad(V(-7.5, 9, 5.5), -0.35); pad(V(11, -3.5, 1.5), 1.3);
+  const arc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-7, 8.5, 5.2), V(-3, 5, 4.2), V(1, 1.5, 3.8), V(5.5, -1.5, 3.2), V(10.5, -3.3, 1.6)]), 60, 0.1, 8, false), new THREE.MeshBasicMaterial({color:0xfffbd0, transparent:true, opacity:0, depthTest:false, blending:THREE.AdditiveBlending}));
+  arc.renderOrder = 30; pads.add(arc); X.padArc = arc;
+  tag(pads, 'Defibrillator pads (anterolateral position)'); X.pads = pads;
+  // aortic dissection: intimal flap spiralling from the root down the aorta, with a dark false lumen
+  const dis = group('Aortic dissection');
+  const aoPath = [AV.clone().add(V(0, 0.5, 0)), V(-1.4, 3.9, 0.78), V(-1.7, 6.1, 0.6), V(-0.7, 7.6, -2.0), V(0.0, 7.0, -4.6), V(-0.38, 4.8, -6.4), V(-0.42, 0.8, -6.38), V(-1.16, -3.3, -4.84), V(-0.6, -7.2, -3.0)];
+  const ac = new THREE.CatmullRomCurve3(aoPath);
+  const flap = [], fl = [];
+  for (let i = 0; i <= 120; i++) { const t = i / 120, p = ac.getPoint(t), tg = ac.getTangent(t), n = new THREE.Vector3(0, 0, 1).cross(tg).normalize(), b = new THREE.Vector3().crossVectors(tg, n);
+    const a = t * Math.PI * 3, r = 0.7; flap.push(p.clone().addScaledVector(n, Math.cos(a) * r).addScaledVector(b, Math.sin(a) * r)); fl.push(p.clone().addScaledVector(n, Math.cos(a) * 0.95).addScaledVector(b, Math.sin(a) * 0.95)); }
+  dis.add(tube(flap, 0.09, mat(0xf2e6d8), 200), tube(fl, 0.42, mat(0x3a0808, {roughness:0.6}), 200));
+  tag(dis, 'Aortic dissection: intimal flap and false lumen (Stanford type A)'); X.dissect = dis;
+  // tricuspid valve vegetation (endocarditis)
+  const veg = group('Vegetation');
+  { const geo = new THREE.IcosahedronGeometry(0.75, 2), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + 0.35 * Math.sin(p.getX(i) * 9 + p.getY(i) * 5) * Math.cos(p.getZ(i) * 7); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 1.3, p.getZ(i) * f); }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat(0xd9c39a, {roughness:0.9})); m.position.copy(L('TV')).add(V(0.4, -0.5, 0.6)); veg.add(m); }
+  tag(veg, 'Vegetation on the tricuspid valve (endocarditis)'); X.veg = veg;
+  // ventricular septal rupture after MI
+  const vsd = group('Septal rupture');
+  { const sc = L('sc'), sn = L('sn'), p = sc.clone().lerp(L('avc'), 0.25); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.12, 10, 30), mat(0x2a0505));
+    ring.position.copy(p); ring.lookAt(p.clone().add(sn)); vsd.add(ring); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), mat(0x120202, {side:THREE.DoubleSide})); hole.position.copy(p); hole.lookAt(p.clone().add(sn)); vsd.add(hole); X.vsdPos = p; }
+  tag(vsd, 'Ventricular septal rupture after MI'); X.vsd = vsd;
+}
+
+export const DEV2 = {chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd'};
+export function show(list) { const w = new Set(list || []); for (const k of Object.keys(DEV2)) if (X[k]) X[k].visible = w.has(k) && S.layer.dev; }
+// shock: pads appear, a flash crosses the chest
+export function shockFx() {
+  if (!X.pads) return; X.pads.visible = true; const a = X.padArc, t0 = performance.now();
+  const step = () => { const t = (performance.now() - t0) / 1000; a.material.opacity = Math.max(0, 1 - t * 2.5) * (0.6 + 0.4 * Math.sin(t * 90)); if (t < 0.4) requestAnimationFrame(step); else a.material.opacity = 0; };
+  step(); setTimeout(() => { a.material.opacity = 0; }, 450);
+}

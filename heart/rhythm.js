@@ -105,7 +105,8 @@ export class Engine {
     return {A, V, open};
   }
   // ---- ECG
-  ecg(t, lead) {
+  ecg(t, lead) { const v0 = this.ecg0(t, lead); if (this.shockAt == null) return v0; const x = t - this.shockAt; if (x < -0.01 || x > 2.5) return v0; return (x < 0.04 && x > 0 ? 3.5 * Math.sin(x / 0.04 * Math.PI) : 0) + (x > 0 ? v0 * Math.min(1, x / 1.6) + 0.9 * Math.exp(-x / 0.35) : v0); }
+  ecg0(t, lead) {
     const L = LA[lead] || LA.II, m = this.mods; let v = 0;
     const r = this.rhythm;
     if (r === 'vf') return 0.35 * (Math.sin(t * 31) * Math.sin(t * 7.3 + 1) + 0.6 * Math.sin(t * 23 + Math.sin(t * 3))) * (0.6 + 0.4 * Math.sin(t * 0.9));
@@ -118,7 +119,7 @@ export class Engine {
       if (b.spike !== null && b.spike !== undefined) { const x = t - b.spike; if (x > -0.01 && x < 0.01) v += 1.4 * g(x, 0, 0.0015); }
       if (b.q === null) continue;
       const x = t - b.q; if (x < -0.1 || x > 0.9) continue;
-      const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1), amp = b.alt * (m.lowVolt ? 0.35 : 1);
+      const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1), amp = b.alt * (m.lowVolt ? 0.35 : 1);
       if (b.pace) v += 1.4 * g(x, -0.01, 0.0015);
       if (b.wide) {
         const s = lead === 'V1' || lead === 'V2' || lead === 'aVR' || lead === 'aVL' ? -1 : 1;
@@ -130,10 +131,12 @@ export class Engine {
         if (m.s1q3t3) { if (lead === 'I') v -= 0.35 * g(x, 0.062, 0.012); if (lead === 'III') v -= 0.3 * g(x, 0.012, 0.008); }
         if (m.prDep && (this.st[lead] || 0) !== 0) v -= Math.sign(this.st[lead]) * 0.06 * (smooth(x, -0.1, -0.08) * (1 - smooth(x, -0.02, 0)));
         const st = (this.st[lead] || 0);
-        const tc = qt * 0.78, tw = m.peakedT ? 0.035 : 0.055, ta = (m.peakedT ? 2.6 : 1) * (st > 0.15 ? 1.4 : 1) * (m.invT && lead !== 'aVR' ? -1.4 : 1) * (m.invTV && /^V[1-4]$/.test(lead) ? -1.2 : 1) * (m.s1q3t3 && lead === 'III' ? -1.5 : 1);
+        const tc = qt * 0.78, tw = m.peakedT ? 0.035 : 0.055, ta = (m.peakedT ? 2.6 : 1) * (st > 0.15 ? 1.4 : 1) * (m.invT && lead !== 'aVR' ? -1.4 : 1) * (m.invTV && /^V[1-4]$/.test(lead) ? -1.2 : 1) * (m.s1q3t3 && lead === 'III' ? -1.5 : 1) * (m.dig ? 0.45 : 1);
         v += st * (smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12)));
         v += L[4] * ta * g(x, tc, tw);
         if (m.uWave) v += 0.1 * g(x, tc + 0.16, 0.04);
+        if (m.jwave) v += (lead === 'aVR' ? -0.2 : lead === 'V1' ? 0.15 : 0.55) * g(x, 0.08, 0.022);
+        if (m.dig && lead !== 'aVR' && lead !== 'V1') v -= 0.16 * Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 0.07) / (tc - 0.02)))) ** 0.7;
         if (m.delta) v += 0.15 * g(x, -0.02, 0.02);
       }
     }
@@ -156,6 +159,7 @@ export class Engine {
   pleth(t) {
     let s = 0; for (const b of this.beats) if (b.q !== null && b.stroke > 0) { const x = t - b.q - 0.22; if (x > 0 && x < 0.9) s += b.stroke * (x < 0.12 ? Math.sin(Math.PI / 2 * x / 0.12) : Math.exp(-(x - 0.12) / 0.25) * (1 + 0.12 * g(x, 0.34, 0.03))); }
     if (this.vit.spo2 < 70) s *= 0.4;
+    if (this.mods.vad) s = s * 0.3 + 0.35;
     return s;
   }
   ra(t) {       // CVP: a, c, v waves with x and y descents
@@ -251,6 +255,8 @@ export class Monitor {
         }
         ctx.stroke();
       });
+      if (this.sync && dt > 0) { const li = this.list.indexOf('ecg'); ctx.fillStyle = '#ffffff';
+        for (const b of e.beats) if (b.q !== null && b.q > e.t - dt && b.q <= e.t) { let x = x0 + dx * (b.q - (e.t - dt)) / dt; if (x >= this.plotW) x -= this.plotW; const y = li * lh + 6; ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.lineTo(x, y + 7); ctx.fill(); } }
       this.x = x1 >= this.plotW ? x1 - this.plotW : x1;
     }
     // numbers column

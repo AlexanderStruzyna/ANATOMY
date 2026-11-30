@@ -138,6 +138,8 @@ function envMap() {
 
 export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
+  if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
+  renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
@@ -152,10 +154,11 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=1').then(r => r.json()), fetch('lmk.json?v=1').then(r => r.json())]);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
   S.lmk = lmk;
   for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc']) U[k].value.copy(V3(lmk[k]));
-  const buf = await fetchBin(onProgress);
+  let expect = 0; for (const p of meta) { expect += ((p.v * 6 + 3) & ~3) + ((p.t * (p.w ? 12 : 6) + 3) & ~3) + ((p.v * p.a + 3) & ~3); }
+  const buf = await fetchBin(onProgress, expect);
   let off = 0;
   for (const p of meta) {
     const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6; off = (off + 3) & ~3;
@@ -177,20 +180,32 @@ export async function init(stage, onProgress) {
   return {meta, lmk};
 }
 
-async function fetchBin(onProgress) {
-  let res = null;
-  try { res = await fetch('heart.bin?v=1'); if (!res.ok) res = null; } catch (e) { res = null; }
-  if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-    onProgress(0.3);
-    const b64 = (await import('./heartbin.js')).default; onProgress(0.6);
-    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
-  }
-  const total = +res.headers.get('content-length') || 5522636;
+async function fetchBin(onProgress, expect) {
+  // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
+  try {
+    const res = await fetch('heart.bin?v=2');
+    const ct = res.headers.get('content-type') || '';
+    if (res.ok && !/html|json|text/.test(ct)) {
+      const buf = await readAll(res, onProgress, expect);
+      if (buf.byteLength === expect) return buf;
+    }
+  } catch (e) { /* fall through */ }
+  // 2) packed copy (gzip + base64) for hosts that cannot serve .bin files, such as Claude artifacts
+  onProgress(0.25);
+  const b64 = (await import('./heartbin.js?v=2')).default; onProgress(0.5);
+  const bin = atob(b64), raw = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+  if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
+  const res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+  const buf = await res.arrayBuffer(); onProgress(1);
+  if (buf.byteLength !== expect) throw new Error('model data is incomplete (' + buf.byteLength + ' of ' + expect + ' bytes)');
+  return buf;
+}
+async function readAll(res, onProgress, total) {
   if (!res.body || !res.body.getReader) return res.arrayBuffer();
   const rd = res.body.getReader(), chunks = []; let got = 0;
   for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(1, got / total)); }
-  const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+  const out = new Uint8Array(got); let o = 0; for (const ch of chunks) { out.set(ch, o); o += ch.length; }
   return out.buffer;
 }
 

@@ -5,9 +5,13 @@
 // clot (coronary occlusion), pe (pulmonary embolus), laa (left atrial appendage thrombus), qa / qv (fibrillation).
 
 const N = {hr:75, sbp:118, dbp:72, spo2:98, cvp:6, pas:24, pad:10, paop:10, co:5.2, ci:2.9, svr:1100, svo2:72, rr:14};
-const V = o => Object.assign({}, N, o);
+const V = o => { const v = Object.assign({}, N, o);
+  // derive cardiac output and SVR when a case gives only the index and pressures (body surface area 1.8 m²)
+  if (o.ci != null && o.co == null) v.co = Math.round(o.ci * 18) / 10;
+  if (o.svr == null && (o.ci != null || o.sbp != null)) { if (v.co < 0.5) { v.svr = ''; return v; } const map = (v.sbp + 2 * v.dbp) / 3; v.svr = Math.round((map - v.cvp) * 80 / v.co / 10) * 10; }
+  return v; };
 
-export const GROUPS = ['Baseline', 'Acute coronary syndromes', 'Shock and haemodynamics', 'Pericardium, valves and muscle', 'Arrhythmias', 'Cardiac arrest', 'Electrolytes and pacing'];
+export const GROUPS = ['Baseline', 'Acute coronary syndromes', 'Shock and haemodynamics', 'Pericardium, valves and muscle', 'Cardiac surgery and devices', 'Arrhythmias', 'Cardiac arrest', 'Electrolytes, drugs and pacing'];
 
 export const SCEN = [
 {id:'normal', g:'Baseline', title:'Normal heart', rhythm:'nsr', vit:V({}), vis:{}, view:'front',
@@ -173,7 +177,7 @@ export const SCEN = [
  watch:['Point-of-care ultrasound during pulse checks can find tamponade, a dilated RV or an empty heart'],
  tx:[{label:'Treat the cause and give epinephrine', set:{rhythm:'stach', hr:108, vit:{hr:108, sbp:90, dbp:56, spo2:93, ci:2.0, svo2:56}}, note:'ROSC.'}]},
 
-{id:'chb', g:'Electrolytes and pacing', title:'Complete heart block', rhythm:'chb', hr:34, vit:V({hr:34, sbp:82, dbp:50, cvp:10, ci:1.6, svo2:54}), lead:'II',
+{id:'chb', g:'Electrolytes, drugs and pacing', title:'Complete heart block', rhythm:'chb', hr:34, vit:V({hr:34, sbp:82, dbp:50, cvp:10, ci:1.6, svo2:54}), lead:'II',
  vis:{}, view:'front', show:{cond:true},
  sum:'No atrial impulses reach the ventricles. A slow ventricular escape rhythm takes over; atria and ventricles beat independently.',
  find:['P waves march through, no relationship to the QRS', 'Wide escape QRS at 20 to 40 (ventricular) or narrow at 40 to 60 (junctional)', 'Cannon a waves when the atria contract against a closed tricuspid valve'],
@@ -181,7 +185,7 @@ export const SCEN = [
  watch:['Check for inferior MI, drugs (beta-blockers, calcium channel blockers, digoxin), hyperkalaemia, Lyme disease'],
  tx:[{label:'Transvenous pacing', set:{see:true, rhythm:'vpace', hr:70, dev:['pacer'], vit:{hr:70, sbp:112, dbp:66, ci:2.6, svo2:66}}, note:'A pacing lead in the RV apex captures each beat: spike then wide QRS.'}]},
 
-{id:'pacefail', g:'Electrolytes and pacing', title:'Pacemaker failure to capture', rhythm:'vpacefail', hr:70, vit:V({hr:24, sbp:78, dbp:46, ci:1.4, svo2:50}), lead:'II',
+{id:'pacefail', g:'Electrolytes, drugs and pacing', title:'Pacemaker failure to capture', rhythm:'vpacefail', hr:70, vit:V({hr:24, sbp:78, dbp:46, ci:1.4, svo2:50}), lead:'II',
  dev:['pacer'], see:true, vis:{}, view:'front',
  sum:'Pacing spikes appear but are not followed by a QRS. The lead may have moved, or the output is too low for the tissue.',
  find:['Spikes without capture, slow underlying rhythm'],
@@ -189,7 +193,7 @@ export const SCEN = [
  watch:['Also know failure to sense (spikes on top of native beats, R-on-T risk) and failure to pace (no spikes)'],
  tx:[{label:'Increase output', set:{rhythm:'vpace', hr:70, vit:{hr:70, sbp:110, dbp:66, ci:2.5}}, note:'Every spike now captures.'}]},
 
-{id:'hyperk', g:'Electrolytes and pacing', title:'Hyperkalaemia', rhythm:'nsr', hr:62, vit:V({hr:62, sbp:110, dbp:66}), lead:'V3', mods:{peakedT:true, wideQRS:true},
+{id:'hyperk', g:'Electrolytes, drugs and pacing', title:'Hyperkalaemia', rhythm:'nsr', hr:62, vit:V({hr:62, sbp:110, dbp:66}), lead:'V3', mods:{peakedT:true, wideQRS:true},
  vis:{}, view:'front',
  sum:'High potassium destabilises the heart: peaked T waves, then a wider QRS, then sine wave and arrest.',
  find:['Peaked narrow T waves, PR prolongation, flat P, wide QRS, sine wave', 'Bradycardia and blocks'],
@@ -204,4 +208,113 @@ export const SCEN = [
  mgmt:['Magnesium sulfate 2 g IV', 'Defibrillate if pulseless', 'Stop QT-prolonging drugs; correct potassium; overdrive pacing or isoproterenol for recurrent episodes'],
  watch:['Common culprits: haloperidol, ondansetron, methadone, macrolides, fluoroquinolones, amiodarone, sotalol'],
  tx:[{label:'Magnesium 2 g IV', set:{rhythm:'nsr', hr:68, mods:{longQT:true}, vit:{hr:68, sbp:110, dbp:68, spo2:96, ci:2.6}, vis:{qv:0}}, note:'Back to sinus rhythm; the QT is still long, so keep the magnesium and potassium high.'}]},
+{id:'postopbleed', g:'Cardiac surgery and devices', title:'Bleeding and tamponade after cardiac surgery', rhythm:'stach', hr:122,
+ vit:V({hr:122, sbp:84, dbp:62, spo2:95, cvp:18, pas:30, pad:19, paop:19, co:3.1, ci:1.6, svr:1550, svo2:52, rr:18}), lead:'II', mods:{pulsus:true, tampo:true},
+ vis:{eff:0.6, col:0.8}, dev:['chest', 'epi', 'pa'], see:false, view:'front', layers:{peri:true},
+ sum:'Six hours after CABG. Chest tube output was high, then suddenly stopped: the tubes have clotted and blood is collecting around the heart.',
+ find:['Chest tube output over 200 mL/h is excessive bleeding; a sudden stop with worsening haemodynamics suggests clotted tubes', 'Rising CVP and PAOP that equalise, falling BP and cardiac index, low SvO₂', 'Widened mediastinum; echo may show a localised clot rather than a classic effusion'],
+ mgmt:['Keep tubes patent per protocol (gentle milking or stripping where allowed)', 'Correct coagulopathy: warm the patient, protamine, blood products guided by viscoelastic testing, calcium', 'Fluids and inotropes only to bridge; call the surgeon', 'Emergency re-exploration (resternotomy at the bedside if arrest)'],
+ watch:['After cardiac surgery, arrest protocols differ: early resternotomy within 5 minutes, pacing for asystole, up to 3 stacked shocks for VF'],
+ tx:[{label:'Return to theatre: evacuate clot', set:{rhythm:'nsr', hr:92, mods:{}, vit:{hr:92, sbp:112, dbp:66, cvp:9, pas:26, pad:12, paop:11, ci:2.6, svo2:66}, vis:{eff:0.12, col:0}}, note:'Clot evacuated and the bleeding point repaired. Pressures separate again.'}]},
+
+{id:'postopaf', g:'Cardiac surgery and devices', title:'Atrial fibrillation after CABG (epicardial wires)', rhythm:'af', hr:138,
+ vit:V({hr:138, sbp:96, dbp:62, cvp:10, paop:15, ci:2.2, svo2:62}), lead:'II', vis:{qa:1}, dev:['chest', 'epi'], view:'front',
+ sum:'Post-operative AF on day 2 affects about a third of cardiac surgery patients. Temporary epicardial pacing wires are still in place.',
+ find:['Irregularly irregular narrow complex tachycardia', 'Loss of atrial kick in a stiff post-operative ventricle drops output'],
+ mgmt:['Correct potassium (over 4.0) and magnesium (over 2.0)', 'Rate control with a beta-blocker or amiodarone; synchronised cardioversion if unstable', 'Anticoagulation if AF persists beyond 48 h, balanced against bleeding risk', 'Epicardial wires can be used to pace if the rate drops after treatment'],
+ watch:['Pull epicardial wires only per protocol and watch for tamponade afterwards'],
+ tx:[{label:'Amiodarone', set:{hr:96, vit:{hr:96, sbp:108, dbp:66, ci:2.5}}, note:'Rate slows; amiodarone may also restore sinus rhythm.'}, {label:'Synchronised cardioversion', shock:true, set:{rhythm:'nsr', hr:84, vit:{hr:84, sbp:116, dbp:70, ci:2.7}, vis:{qa:0}}, note:'Sinus rhythm restored.'}]},
+
+{id:'dissection', g:'Shock and haemodynamics', title:'Type A aortic dissection', rhythm:'stach', hr:112,
+ vit:V({hr:112, sbp:186, dbp:58, spo2:96, cvp:7, paop:14, ci:2.6, svo2:64}), lead:'II', mods:{}, vis:{eff:0.25}, dev:['dissect'], see:true, view:'front', layers:{peri:true},
+ sum:'A tear in the inner layer of the ascending aorta lets blood split the wall. The flap can block the coronary arteries, stretch the aortic valve so it leaks, or rupture into the pericardium.',
+ find:['Sudden tearing chest or back pain at its worst at onset', 'Pulse or BP differential between arms over 20 mmHg, new diastolic murmur of aortic regurgitation (wide pulse pressure)', 'Widened mediastinum; CT angiography confirms', 'Can mimic an inferior STEMI if the flap covers the RCA'],
+ mgmt:['Emergency cardiac surgery for type A', 'Pain control, then IV beta-blocker first (esmolol or labetalol) to HR under 60, then vasodilator if needed, aiming for SBP 100 to 120', 'Two large-bore IVs, type and crossmatch'],
+ watch:['Do not give antiplatelets, heparin or lytics until dissection is excluded', 'Tamponade from rupture: pericardiocentesis is risky; go to theatre'],
+ tx:[{label:'Esmolol, then surgery', set:{rhythm:'sbrady', hr:58, vit:{hr:58, sbp:112, dbp:62}, vis:{eff:0}, dev:[]}, note:'Rate and shear stress lowered, then the ascending aorta is replaced with a graft.'}]},
+
+{id:'mrpap', g:'Pericardium, valves and muscle', title:'Acute mitral regurgitation (papillary muscle rupture)', rhythm:'stach', hr:124,
+ vit:V({hr:124, sbp:82, dbp:52, spo2:84, cvp:14, pas:58, pad:30, paop:30, co:3.0, ci:1.6, svr:1600, svo2:48, rr:32}), lead:'III', st:'rca', mods:{mr:true}, hide:['FMA7266'],
+ vis:{inf:{rca:0.8}, kin:{rca:0.3}, mr:1}, view:'lax', see:false, flow:true,
+ sum:'Days after an inferior MI, the posteromedial papillary muscle (single blood supply) tears. The mitral valve flails and blood surges back into the left atrium every beat.',
+ find:['Sudden flash pulmonary oedema and shock', 'Giant v waves on the wedge tracing', 'New murmur (can be soft or absent with severe acute MR)', 'Echo: flail leaflet'],
+ mgmt:['Afterload reduction (nitroprusside) if BP allows, IABP or Impella to unload the LV', 'Non-invasive or invasive ventilation', 'Emergency surgical repair or replacement'],
+ watch:['Hypotension with vasodilators; the papillary muscle head is hidden in this case to show the rupture'],
+ tx:[{label:'IABP and urgent surgery', set:{dev:['iabp'], mods:{}, vit:{sbp:104, dbp:62, spo2:93, paop:16, ci:2.4, svo2:62}, vis:{mr:0}}, note:'The balloon unloads the LV while the valve is replaced.'}]},
+
+{id:'vsr', g:'Acute coronary syndromes', title:'Ventricular septal rupture after MI', rhythm:'stach', hr:118,
+ vit:V({hr:118, sbp:84, dbp:54, spo2:92, cvp:15, pas:48, pad:22, paop:20, co:5.8, ci:3.0, svr:1300, svo2:78, rr:28}), lead:'V2', st:'lad',
+ vis:{inf:{lad:1}, kin:{lad:0.1}, vsd:1}, dev:['vsd'], see:true, flow:true, view:'4ch',
+ sum:'The infarcted septum tears 3 to 5 days after MI. Blood shunts left to right, overloading the right heart and lungs.',
+ find:['New harsh holosystolic murmur, often with a thrill', 'Oxygen step-up from RA to PA on the PA catheter (high PA SvO₂)', 'Thermodilution cardiac output reads falsely high'],
+ mgmt:['Afterload reduction and mechanical support (IABP, Impella or ECMO)', 'Surgical or percutaneous closure'],
+ watch:['Watch the blood flow: some red cells cross the septum into the RV in systole'],
+ tx:[{label:'Surgical patch closure', set:{vis:{vsd:0}, dev:[], vit:{sbp:106, dbp:64, spo2:96, pas:32, pad:14, svo2:66}}, note:'The shunt is closed.'}]},
+
+{id:'takotsubo', g:'Pericardium, valves and muscle', title:'Takotsubo (stress) cardiomyopathy', rhythm:'stach', hr:108,
+ vit:V({hr:108, sbp:96, dbp:62, cvp:9, paop:18, ci:2.2, svo2:60}), lead:'V3', st:'lad', mods:{invT:false},
+ vis:{kin:{lad:0.05, lcx:0.6, rca:0.6}, dil:[0, 0, 0, 0.12], inf:{lad:0.25}}, view:'4ch',
+ sum:'Emotional or physical stress stuns the apex. It balloons while the base contracts hard. Coronaries are open.',
+ find:['Mimics anterior STEMI: ST elevation, troponin rise', 'Apical ballooning with hyperkinetic base; LVOT obstruction possible', 'Usually postmenopausal women after a stressor'],
+ mgmt:['Angiography to exclude coronary occlusion', 'Supportive care; avoid inotropes if LVOT obstruction; beta-blocker when stable', 'Function usually recovers within weeks'], watch:['Cardiogenic shock, LV thrombus, QT prolongation and torsades']},
+
+{id:'lvad', g:'Cardiac surgery and devices', title:'LVAD patient (continuous-flow pump)', rhythm:'nsr', hr:84,
+ vit:V({hr:84, sbp:88, dbp:76, spo2:97, cvp:8, paop:10, ci:2.5, svo2:66}), lead:'II', mods:{vad:true}, dev:['lvad'], vis:{dil:[0, 0.05, 0.05, 0.12], kin:{lad:0.3, lcx:0.3, rca:0.4}}, view:'front',
+ sum:'A pump at the LV apex pulls blood continuously into the aorta. The patient may have no palpable pulse; BP is read as a mean with Doppler.',
+ find:['Narrow pulse pressure or no pulse; MAP target 70 to 80 by Doppler', 'Pump speed, flow, power and pulsatility index on the controller', 'Suction events with low volume (low flow, arrhythmias)'],
+ mgmt:['Unresponsive LVAD patient: check the pump (hum, alarms, driveline and power) before compressions; follow the device algorithm', 'Low flow: give fluid, check for RV failure, tamponade or thrombosis', 'Anticoagulation with warfarin; watch for GI bleeding and driveline infection'],
+ watch:['SpO₂ and automated cuffs may not read with low pulsatility']},
+
+{id:'ecmo', g:'Cardiac surgery and devices', title:'VA-ECMO for refractory cardiogenic shock', rhythm:'stach', hr:110,
+ vit:V({hr:110, sbp:82, dbp:72, spo2:96, cvp:10, pas:28, pad:16, paop:18, ci:2.4, svo2:68}), lead:'II', mods:{vad:true, shockSV:0.3}, dev:['ecmo', 'pa'], st:'lad', see:true,
+ vis:{inf:{lad:1}, kin:{lad:0.05, lcx:0.4, rca:0.5}, dil:[0, 0.02, 0.06, 0.16]}, view:'front',
+ sum:'Blood is drained from the right atrium through a femoral cannula, oxygenated and pumped back up the aorta. The failing LV barely ejects against the returning flow.',
+ find:['Low arterial pulsatility (the LV is barely ejecting)', 'Watch for LV distension: rising PAOP, pulmonary oedema, closed aortic valve', 'Differential hypoxia (north-south): check a right radial gas'],
+ mgmt:['Flow 3 to 5 L/min to restore perfusion; MAP 65 or more', 'Anticoagulation, limb perfusion checks (distal perfusion cannula)', 'LV venting (Impella, IABP or septostomy) if the LV distends', 'Treat the cause; daily weaning assessment'],
+ watch:['Bleeding, limb ischaemia, stroke, haemolysis']},
+
+{id:'aflutter', g:'Arrhythmias', title:'Atrial flutter with 2:1 block', rhythm:'flutter', hr:150, vit:V({hr:150, sbp:104, dbp:68, ci:2.4}), lead:'II', vis:{qa:0.5}, view:'front', show:{cond:true},
+ sum:'A large re-entry circuit around the tricuspid annulus drives the atria at about 300 per minute; every second wave conducts.',
+ find:['Sawtooth flutter waves best in II, III, aVF; a regular rate near 150 should make you look for flutter'],
+ mgmt:['Rate control, or synchronised cardioversion (often 50 to 100 J)', 'Anticoagulate as for AF', 'Catheter ablation of the cavotricuspid isthmus is often curative'], watch:['1:1 conduction can follow class IC drugs without an AV nodal blocker'],
+ tx:[{label:'Synchronised cardioversion', shock:true, set:{rhythm:'nsr', hr:78, vit:{hr:78, sbp:118, dbp:72, ci:2.8}, vis:{qa:0}}, note:'Sinus rhythm.'}]},
+
+{id:'wpwaf', g:'Arrhythmias', title:'Pre-excited atrial fibrillation (WPW)', rhythm:'af', hr:210, vit:V({hr:210, sbp:86, dbp:58, ci:1.8}), lead:'II', mods:{delta:true, wideQRS:true}, vis:{qa:1}, view:'front',
+ sum:'An accessory pathway lets AF reach the ventricles without the AV node’s brake: very fast, irregular, wide and bizarre complexes.',
+ find:['Irregular wide-complex tachycardia over 200 with varying QRS shapes', 'Delta waves in sinus rhythm'],
+ mgmt:['Unstable: synchronised cardioversion', 'Stable: procainamide (or ibutilide)', 'Ablation of the pathway'], watch:['Never give AV nodal blockers (adenosine, diltiazem, verapamil, beta-blockers, digoxin, IV amiodarone): they can push it into VF'],
+ tx:[{label:'Synchronised cardioversion', shock:true, set:{rhythm:'nsr', hr:76, mods:{delta:true}, vit:{hr:76, sbp:120, dbp:74, ci:2.8}, vis:{qa:0}}, note:'Sinus rhythm with a short PR and delta wave.'}]},
+
+{id:'mob2', g:'Electrolytes, drugs and pacing', title:'Mobitz II second-degree AV block', rhythm:'mob2', hr:84, vit:V({hr:56, sbp:96, dbp:58, ci:2.2}), lead:'II', view:'front', show:{cond:true}, see:true,
+ sum:'Block below the AV node: the PR stays constant, then a P wave suddenly fails to conduct. It can progress to complete block without warning.',
+ find:['Constant PR with dropped QRS complexes', 'Often a wide QRS (bundle branch disease)'],
+ mgmt:['Transcutaneous pads on, transvenous pacing, then a permanent pacemaker', 'Atropine is unlikely to help'], watch:['Do not mistake for Wenckebach: look for a lengthening PR'],
+ tx:[{label:'Transvenous pacing', set:{rhythm:'vpace', hr:70, dev:['pacer'], vit:{hr:70, sbp:112, dbp:66, ci:2.6}}, note:'Paced rhythm.'}]},
+
+{id:'endocarditis', g:'Pericardium, valves and muscle', title:'Tricuspid endocarditis (vegetation)', rhythm:'stach', hr:118,
+ vit:V({hr:118, sbp:96, dbp:52, spo2:91, cvp:12, ci:3.8, svr:700, svo2:72, rr:24}), lead:'II', mods:{tr:true}, dev:['veg'], see:false, view:'4ch',
+ sum:'Bacteria (often Staph aureus in people who inject drugs) form a vegetation on the tricuspid valve; pieces break off and lodge in the lungs.',
+ find:['Fever, new murmur of tricuspid regurgitation (large v waves on CVP)', 'Septic pulmonary emboli: multiple nodules on chest imaging', 'Duke criteria: positive blood cultures and echo findings'],
+ mgmt:['Three sets of blood cultures before antibiotics, then empiric IV antibiotics (vancomycin plus coverage per local guidance)', 'Echo (TEE if needed); surgery for heart failure, uncontrolled infection or large mobile vegetations'],
+ watch:['Left-sided vegetations embolise to the brain, kidneys and spleen']},
+
+{id:'hypothermia', g:'Electrolytes, drugs and pacing', title:'Severe hypothermia (Osborn waves)', rhythm:'sbrady', hr:38, vit:V({hr:38, sbp:84, dbp:50, spo2:90, ci:1.8}), lead:'V4', mods:{jwave:true, longQT:true}, view:'front',
+ sum:'Core temperature under 30°C slows conduction: bradycardia, J (Osborn) waves, long intervals, and a heart prone to VF when handled.',
+ find:['J waves at the end of the QRS, bradycardia, prolonged PR, QRS and QT', 'AF and VF risk rises as temperature falls'],
+ mgmt:['Gentle handling, active rewarming (warm fluids, forced air, ECMO for arrest)', 'In arrest: CPR; defibrillation may fail below 30°C; "not dead until warm and dead"'], watch:['Rewarming shock and hyperkalaemia'],
+ tx:[{label:'Active rewarming', set:{rhythm:'nsr', hr:76, mods:{}, vit:{hr:76, sbp:110, dbp:66, spo2:96, ci:2.6}}, note:'Waves and intervals normalise as the core warms.'}]},
+
+{id:'digoxin', g:'Electrolytes, drugs and pacing', title:'Digoxin toxicity', rhythm:'mob1', hr:72, vit:V({hr:58, sbp:104, dbp:62}), lead:'V5', mods:{dig:true}, view:'front',
+ sum:'Digoxin raises vagal tone and automaticity. Toxicity causes blocks plus ectopy, often with nausea and visual changes, made worse by low potassium or kidney failure.',
+ find:['Scooped ("reverse tick") ST depression is a digoxin effect, not toxicity by itself', 'Toxicity: AV block, bradycardia, PVCs, atrial tachycardia with block, bidirectional VT', 'Hyperkalaemia in acute overdose'],
+ mgmt:['Stop digoxin; correct potassium and magnesium', 'Digoxin-specific antibody fragments (DigiFab) for life-threatening arrhythmia, K over 5 in acute overdose, or high levels with end-organ effects'], watch:['Avoid calcium? Current evidence suggests calcium is probably safe, but treat hyperkalaemia from digoxin with DigiFab first'],
+ tx:[{label:'DigiFab', set:{rhythm:'nsr', hr:76, mods:{dig:true}, vit:{hr:76, sbp:112, dbp:66}}, note:'Conduction recovers.'}]},
+
+{id:'pah', g:'Shock and haemodynamics', title:'Right heart failure (pulmonary hypertension)', rhythm:'stach', hr:108,
+ vit:V({hr:108, sbp:90, dbp:60, spo2:88, cvp:18, pas:78, pad:36, paop:10, co:3.2, ci:1.7, svr:1500, svo2:52, rr:26}), lead:'V1', mods:{tr:true, invTV:true}, vis:{rvd:0.8, dil:[0.14, 0.18, 0, -0.05]}, view:'sax',
+ sum:'High pulmonary pressures overload the thin RV. It dilates, the septum bows into the LV, and output falls; the RV is dependent on coronary perfusion and rhythm.',
+ find:['High PA pressures with a normal PAOP (pre-capillary)', 'Raised CVP with large v waves (tricuspid regurgitation)', 'D-shaped LV on short-axis echo'],
+ mgmt:['Avoid hypoxia, hypercapnia, acidosis and high PEEP (all raise PVR)', 'Keep systemic pressure up (norepinephrine, vasopressin) to perfuse the RV', 'Inotrope (dobutamine, milrinone); inhaled pulmonary vasodilators (nitric oxide, epoprostenol)', 'Careful with fluids: often diuresis helps'],
+ watch:['Intubation can cause arrest'],
+ tx:[{label:'Inhaled nitric oxide and norepinephrine', set:{vit:{sbp:106, dbp:66, spo2:94, cvp:12, pas:58, pad:26, ci:2.2, svo2:62}, vis:{rvd:0.45, dil:[0.08, 0.1, 0, 0]}}, note:'PVR falls and the RV unloads.'}]},
 ];

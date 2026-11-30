@@ -2,6 +2,8 @@ import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut,
 import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12} from './rhythm.js';
 import {SCEN, GROUPS} from './scen.js';
 import * as EX from './extras.js';
+import * as DV2 from './devices2.js';
+import * as FLOW from './flow.js';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -50,11 +52,19 @@ const RINFO = {
 };
 
 // ---------------------------------------------------------------- boot
+function showErr(msg) {
+  let b = document.getElementById('errbar');
+  if (!b) { b = el('div', {id:'errbar', style:'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#3a1212;border:1px solid #ef5a46;color:#ffe;padding:10px 12px;border-radius:10px;font-size:14px'}); document.body.append(b); }
+  b.textContent = 'Something went wrong: ' + msg + ' (a screenshot of this message helps fix it)';
+}
+window.addEventListener('error', e => showErr(e.message || String(e.error)));
+window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
+import('./core.js').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
   } catch (e) { $('#load').innerHTML = '<div>Could not load the 3D heart: ' + e.message + '</div>'; console.error(e); return; }
-  EX.build();
+  EX.build(); DV2.build(); FLOW.build();
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
   buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildDevices(); buildAbout();
@@ -82,7 +92,7 @@ const RINFO = {
     requestAnimationFrame(loop);
   };
   mon.measure(); requestAnimationFrame(loop);
-  window.__ex = EX; window.__sim = {eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
+  window.__ex = EX; window.__sim = {restore, shock, FLOW, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
 
 // smooth transitions of the visible disease state
@@ -100,6 +110,7 @@ function frame(sdt, dt) {
   U.uSwing.value.set(Math.sin(Math.PI * eng.t * hr / 60) * 0.4 * T.swing, 0, Math.cos(Math.PI * eng.t * hr / 60) * 0.15 * T.swing);
   if (Math.abs((S.aortic.last ?? -1) - m.open) > 0.03) { setAorticOpen(m.open); S.aortic.last = m.open; }
   EX.update(eng, eng.t, m);
+  if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
   tick(dt);
   EX.drawLabels(labelsOn);
   if (mon) mon.draw(sdt);
@@ -151,7 +162,22 @@ function buildTools() {
   const lab = el('button', {class:'btn', 'aria-pressed':'true', on:{click:() => { labelsOn = !labelsOn; lab.setAttribute('aria-pressed', labelsOn); }}}, 'Labels');
   const tc = el('button', {class:'btn', 'aria-pressed':'false', title:'Colour each chamber and use red/blue for oxygenated and deoxygenated vessels', on:{click:() => { S.teach = !S.teach; tc.setAttribute('aria-pressed', S.teach); applyVis(); }}}, 'Teaching colours');
   const fw = el('button', {class:'btn', 'aria-pressed':'false', on:{click:() => { const f = document.body.classList.toggle('full'); fw.setAttribute('aria-pressed', f); fw.textContent = f ? 'Exit full window' : 'Full window'; setTimeout(() => window.dispatchEvent(new Event('resize')), 50); }}}, 'Full window');
-  box.append(play, sp, see, lab, tc, fw);
+  const fl = el('button', {class:'btn', id:'bflow', 'aria-pressed':'false', title:'Show blood cells moving through the chambers and valves: blue is deoxygenated, red is oxygenated', on:{click:() => setFlow(!FLOW.isOn())}}, 'Blood flow');
+  const rs = el('button', {class:'btn', id:'brestore', title:'Back to a healthy heart: clears the case, cuts, devices and highlights', on:{click:() => restore()}}, 'Restore normal heart');
+  box.append(rs, play, sp, fl, see, lab, tc, fw);
+  window.__ui = {play, sp, lab};
+}
+function showAllDev(list) { EX.showDev(list); DV2.show(list); }
+function setFlow(on) { FLOW.setOn(on); $('#bflow').setAttribute('aria-pressed', on); if (on && !S.see) toggleSee(true); }
+function restore() {
+  clearTimeout(seqTimer); paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
+  S.hidden.clear(); S.iso = null; S.picked = null; $('#pick').style.display = 'none';
+  document.querySelectorAll('#p-exp [data-k="none"]').forEach(b => b.click());
+  document.querySelectorAll('#p-dev [data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false')); devShown.clear();
+  const u = window.__ui; speed = 1; u.sp.value = 1; playing = true; u.play.setAttribute('aria-pressed', true); u.play.textContent = 'Beating';
+  setFlow(false); S.layer.cond = false; loadCase('normal'); toggleSee(false); goView('front');
+  document.querySelectorAll('#p-rhy .rl .btn').forEach(b => b.setAttribute('aria-pressed', 'false')); const ri = $('#rinfo'); if (ri) ri.textContent = '';
+  const sm = $('#shockmsg'); if (sm) sm.textContent = '';
 }
 function toggleSee(on) { S.see = on ?? !S.see; $('#bsee').setAttribute('aria-pressed', S.see); applyVis(); }
 
@@ -183,6 +209,7 @@ function loadCase(id, first) {
   b.append(el('p', {class:'small'}, 'Doses and thresholds are typical adult values from current US guidelines (ACC/AHA, AHA ACLS, Surviving Sepsis). Always follow your local protocols.'));
   hdTable();
   if (!first || !new URLSearchParams(location.search).get('view')) goView(sc.view || 'front');
+  if (sc.flow) setFlow(true);
 }
 function stateOf(sc, i) {
   const st = {see:sc.see, hide:sc.hide, rhythm:sc.rhythm, hr:sc.hr ?? RHYTHMS[sc.rhythm].hr, vit:Object.assign({}, sc.vit), st:sc.st || null, mods:Object.assign({}, sc.mods || {}), vis:JSON.parse(JSON.stringify(sc.vis || {})), dev:[...(sc.dev || [])], lead:sc.lead || 'II', layers:sc.layers || {}, show:sc.show || {}};
@@ -195,6 +222,7 @@ function applyTx(i) {
   document.querySelectorAll('#cbody .tx .btn').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tx === i));
   $('#txnote').textContent = i >= 0 ? cur.tx[i].note : '';
   const st = stateOf(cur, i); clearTimeout(seqTimer);
+  if (i >= 0 && cur.tx[i].shock) { shockFire(); setTimeout(() => { applyState(st); hdTable(st); }, 1200 / speed); return; }
   const seq = i >= 0 ? cur.tx[i].seq : null;
   if (seq) { let k = 0; const run = () => { const s = seq[k]; if (k < seq.length - 1) { eng.set({rhythm:s.rhythm, hr:s.hr ?? RHYTHMS[s.rhythm].hr}); seqTimer = setTimeout(() => { k++; run(); }, s.t * 1000 / speed); } else applyState(st); }; applyState(st, false, true); run(); }
   else applyState(st);
@@ -213,7 +241,7 @@ function applyState(st, first, keepRhythm) {
   // effusion: show the pericardium filled with straw-coloured fluid
   const peri = S.meshes.find(m => m.userData.cat === 'peri'); if (peri) { peri.userData.forceShow = (v.eff || 0) > 0.1; peri.material.color.setHex(v.eff > 0.1 ? 0xe8cf86 : 0xe9d9b0); }
   if (st.layers) for (const [k, on] of Object.entries(st.layers)) S.layer[k] = on;
-  EX.showVis(v); EX.showDev(st.dev.concat(paOn ? ['pa'] : []));
+  EX.showVis(v); showAllDev(st.dev.concat(paOn ? ['pa'] : []));
   if (st.show?.cond) { S.layer.cond = true; }
   EX.showCond(S.layer.cond);
   S.hidden = new Set(st.hide || []);
@@ -250,7 +278,9 @@ function buildRhythms() {
     info.innerHTML = `<b>${r.name}</b><br>${RINFO[k][0]}<br><span class="small">Treatment: ${RINFO[k][1]}</span>`;
   }}}, r.name));
   const cond = el('label', {class:'chk'}, el('input', {type:'checkbox', id:'rcond', on:{change:e => { S.layer.cond = e.target.checked; EX.showCond(S.layer.cond); if (e.target.checked && !S.see) toggleSee(true); syncLayerUI(); }}}), 'Show the conduction system');
-  p.append(cond, info, list);
+  p.append(cond, info);
+  buildShock(p);
+  p.append(el('h3', {}, 'Rhythms'), list);
 }
 
 // ---------------------------------------------------------------- explore
@@ -258,7 +288,7 @@ function buildExplore() {
   const p = $('#p-exp');
   p.append(el('h2', {}, 'Explore the anatomy'), el('p', {class:'small'}, 'Drag to turn, pinch or scroll to zoom, tap any structure to name it. Use the Cut buttons under the heart for slices.'));
   p.append(el('h3', {}, 'Layers'));
-  for (const l of LAYERS) p.append(el('label', {class:'chk'}, el('input', {type:'checkbox', 'data-l':l.id, on:{change:e => { S.layer[l.id] = e.target.checked; if (l.id === 'cond') EX.showCond(e.target.checked); if (l.id === 'dev' && lastState) { EX.showVis(lastState.vis); EX.showDev(lastState.dev.concat(paOn ? ['pa'] : [])); } applyVis(); }}}), l.name));
+  for (const l of LAYERS) p.append(el('label', {class:'chk'}, el('input', {type:'checkbox', 'data-l':l.id, on:{change:e => { S.layer[l.id] = e.target.checked; if (l.id === 'cond') EX.showCond(e.target.checked); if (l.id === 'dev' && lastState) { EX.showVis(lastState.vis); showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); } applyVis(); }}}), l.name));
   p.append(el('h3', {}, 'Highlight'));
   const hl = el('div', {class:'bar'});
   const setHL = k => { U.uHiCh.value.set(...(k === 'ch' ? [1,1,1,1] : [0,0,0,0])); U.uHiTe.value.set(...(k === 'te' ? [0,1,1,1] : [0,0,0,0])); hl.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); $('#lg-ch').hidden = k !== 'ch'; $('#lg-te').hidden = k !== 'te'; };
@@ -280,7 +310,7 @@ let paOn = false, paMode = 'ra';
 function setPAfrac(f, infl) {
   paOn = true; const bi = $('#painf'); const inflated = infl ?? (bi ? bi.checked : true);
   paMode = EX.setPA(f, inflated); if (paMode === 'cvc') paMode = 'ra';
-  EX.showDev((lastState?.dev || []).concat(['pa'])); mon.paMode = paMode; mon.resize();
+  showAllDev((lastState?.dev || []).concat(['pa'])); mon.paMode = paMode; mon.resize();
   const where = {ra:'Right atrium: a, c and v waves, mean 2 to 8 mmHg', rv:'Right ventricle: square systolic peaks, diastolic near zero (15-30 / 0-8). Watch for ectopy as the tip crosses the RV.', pa:'Pulmonary artery: dicrotic notch appears, diastolic pressure steps up (15-30 / 4-12)', wedge:'Wedge (PAOP): balloon occludes a branch, the tip reads left atrial pressure (6 to 12). Deflate after each reading.'}[paMode];
   const w = $('#pawhere'); if (w) w.textContent = where;
   const s = $('#paslide'); if (s) s.value = f;
@@ -289,20 +319,76 @@ function buildDevices() {
   const p = $('#p-dev');
   p.append(el('h2', {}, 'Pulmonary artery catheter'), el('p', {class:'small'}, 'Advance the catheter from the right internal jugular vein and watch the yellow trace change as the tip passes each chamber. Turn on See-through to follow the tip.'));
   const sl = el('input', {type:'range', id:'paslide', min:0.05, max:1, step:0.005, value:0.05, style:'width:100%;accent-color:#2bc4e0', 'aria-label':'Advance the PA catheter', on:{input:e => setPAfrac(+e.target.value)}});
-  p.append(el('div', {class:'bar'}, el('button', {class:'btn', on:{click:() => { setPAfrac(+sl.value || 0.05); if (!S.see) toggleSee(true); }}}, 'Insert and show'), el('button', {class:'btn', on:{click:() => { paOn = false; EX.showDev(lastState?.dev || []); mon.paMode = null; mon.resize(); $('#pawhere').textContent = ''; }}}, 'Remove')),
+  p.append(el('div', {class:'bar'}, el('button', {class:'btn', on:{click:() => { setPAfrac(+sl.value || 0.05); if (!S.see) toggleSee(true); }}}, 'Insert and show'), el('button', {class:'btn', on:{click:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); $('#pawhere').textContent = ''; }}}, 'Remove')),
     sl, el('label', {class:'chk'}, el('input', {type:'checkbox', id:'painf', checked:'', on:{change:() => setPAfrac(+sl.value)}}), 'Balloon inflated'), el('div', {class:'note', id:'pawhere'}));
   p.append(el('ul', {}, el('li', {}, 'Typical distances from the right IJ: RA 20 to 25 cm, RV 30 to 35 cm, PA 40 to 45 cm, wedge 45 to 55 cm.'), el('li', {}, 'Never pull back with the balloon inflated; never leave it wedged (pulmonary infarction, PA rupture).'), el('li', {}, 'Read pressures at end-expiration.')));
   const devs = [
     ['cvc', 'Central venous catheter', 'Tip at the cavoatrial junction (lower SVC). Confirm position on chest X-ray before use if placed blind.'],
     ['pacer', 'Transvenous pacing lead', 'Floated to the RV apex. Set rate, output (mA) and sensitivity; check capture with a pulse for every spike.'],
+    ['epi', 'Epicardial pacing wires', 'Left on the RA and RV after cardiac surgery and brought out through the skin. Atrial wires usually exit right of the sternum, ventricular wires left. Insulate them when not in use and avoid handling without gloves (microshock).'],
+    ['icd', 'ICD and CRT leads', 'An RV lead with a shock coil (the dark segment), and a CRT lead through the coronary sinus to pace the LV wall. A magnet over an ICD suspends shocks but does not change pacing.'],
     ['iabp', 'Intra-aortic balloon pump', 'Tip about 2 cm below the left subclavian artery, above the renal arteries. Inflates at the dicrotic notch (diastole), deflates just before systole: raises coronary perfusion and lowers afterload. Check left radial pulse and urine output for malposition.'],
     ['impella', 'Impella microaxial pump', 'Crosses the aortic valve: inlet in the LV, outlet in the ascending aorta. Unloads the LV. Watch for haemolysis, limb ischaemia and position alarms.'],
+    ['ecmo', 'VA-ECMO cannulas', 'Venous blood is drained from the right atrium through a femoral cannula (blue), oxygenated, and pumped back up the aorta (red). Watch for LV distension, limb ischaemia, bleeding, and differential hypoxia (upper body blue while the legs are pink).'],
+    ['lvad', 'Left ventricular assist device', 'Continuous-flow pump at the LV apex with an outflow graft to the ascending aorta and a driveline out of the abdomen. Pulses may be absent: measure a mean pressure with a Doppler cuff (aim 70 to 90).'],
     ['tavr', 'Transcatheter aortic valve', 'Stent-mounted tissue valve expanded inside the old calcified valve.'],
+    ['chest', 'Mediastinal chest tubes', 'Placed after cardiac surgery, one in front of the heart and one under it. Report more than 200 mL/h for 2 hours, or a sudden stop in a bleeding patient (clot, risk of tamponade). Keep them patent; do not strip routinely.'],
+    ['pleural', 'Pleural chest tube', 'Fifth intercostal space, mid-axillary line (the "safe triangle"). Watch for tidaling, bubbling (air leak) and output; keep the drainage system below the chest.'],
+    ['pdrain', 'Pericardial drain', 'Pigtail catheter left in after pericardiocentesis. Drain and record output; usually removed when under 25 to 50 mL per day.'],
+    ['pads', 'Defibrillator pads', 'Anterolateral: one below the right clavicle, one at the left mid-axillary line over the apex. Anteroposterior is an alternative (often for AF cardioversion). Keep at least 8 cm from a pacemaker or ICD.'],
   ];
-  p.append(el('h2', {style:'margin-top:16px'}, 'Other devices'));
-  const shown = new Set();
-  for (const [k, t, d] of devs) p.append(el('div', {style:'margin:8px 0'}, el('button', {class:'btn', 'aria-pressed':'false', on:{click:e => { shown.has(k) ? shown.delete(k) : shown.add(k); e.target.setAttribute('aria-pressed', shown.has(k));
-      if (lastState) { lastState.dev = [...new Set([...(lastState.dev || []).filter(x => !devs.find(dd => dd[0] === x) || shown.has(x)), ...shown])]; EX.showDev(lastState.dev.concat(paOn ? ['pa'] : [])); eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')}; } }}}, t), el('div', {class:'small', style:'margin-top:3px'}, d)));
+  p.append(el('h2', {style:'margin-top:16px'}, 'Lines, drains and devices'), el('p', {class:'small'}, 'Tap to show or hide. Turn on See-through to see devices inside the heart.'));
+  for (const [k, t, d] of devs) p.append(el('div', {style:'margin:8px 0'}, el('button', {class:'btn', 'data-dev':k, 'aria-pressed':'false', on:{click:e => { devShown.has(k) ? devShown.delete(k) : devShown.add(k); e.target.setAttribute('aria-pressed', devShown.has(k));
+      if (lastState) { lastState.dev = [...new Set([...(lastState.dev || []).filter(x => !devs.find(dd => dd[0] === x) || devShown.has(x)), ...devShown])]; showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')}; } }}}, t), el('div', {class:'small', style:'margin-top:3px'}, d)));
+}
+const devShown = new Set();
+
+// ---------------------------------------------------------------- cardioversion and defibrillation
+let shockCount = 0;
+function buildShock(p) {
+  const box = el('div', {id:'shockbox'});
+  box.append(el('h2', {style:'margin-top:16px'}, 'Cardioversion and defibrillation'),
+    el('p', {class:'small'}, 'Pick a rhythm below (or load a case), choose the energy and whether to synchronise, then shock. White triangles on the ECG mark the R waves the machine will sync to.'));
+  const en = el('select', {id:'shockJ', 'aria-label':'Energy', class:'btn'}, ...[50, 75, 100, 120, 150, 200].map(j => el('option', {value:j}, j + ' J')));
+  en.value = 120;
+  const sync = el('button', {class:'btn', id:'bsync', 'aria-pressed':'false', on:{click:() => { mon.sync = !mon.sync; sync.setAttribute('aria-pressed', mon.sync); sync.textContent = mon.sync ? 'Sync ON' : 'Sync off'; }}}, 'Sync off');
+  const go = el('button', {class:'btn', style:'background:#5a1a12;border-color:#ef5a46;color:#fff', on:{click:() => shock(+en.value)}}, 'Shock');
+  box.append(el('div', {class:'bar'}, en, sync, go), el('div', {class:'note', id:'shockmsg'}),
+    el('ul', {}, el('li', {}, 'Synchronised cardioversion (unstable patient with a pulse): AF 120 to 200 J, flutter and SVT 50 to 100 J, monomorphic VT 100 J. Sedate if time allows.'),
+      el('li', {}, 'Defibrillation (no pulse: VF, pulseless VT, torsades): unsynchronised, 120 to 200 J biphasic (or the maximum), then 2 minutes of CPR before a rhythm check.'),
+      el('li', {}, 'Not shockable: asystole and PEA. Give CPR and epinephrine, and treat the cause.'),
+      el('li', {}, 'Re-enable sync after each cardioversion: most machines turn it off after a shock.')));
+  p.append(box);
+}
+function shockFire() {
+  eng.shockAt = eng.t + 0.02; DV2.shockFx(); const k = ++shockCount;
+  setTimeout(() => { if (k === shockCount && !(lastState?.dev || []).includes('pads')) DV2.show(lastState?.dev || []); }, 4000);
+}
+function setRhythm(r, hr, vit, qa = 0, qv = 0) {
+  eng.set({rhythm:r, hr, st:{}, mods:{}}); eng.setVitals(Object.assign({hr}, vit)); target.qa = qa; target.qv = qv;
+  if (lastState) { lastState.rhythm = r; lastState.vis = Object.assign({}, lastState.vis, {qa, qv}); lastState.vit = Object.assign({}, lastState.vit, {hr}, vit); hdTable(); }
+}
+function shock(J) {
+  const r = eng.rhythm, msg = $('#shockmsg'), syncOn = !!mon.sync, pulseless = (eng.vit.sbp || 0) < 50;
+  const say = t => { msg.innerHTML = t; };
+  const noSync = ['vf', 'tdp'].includes(r) || (r === 'vt' && pulseless);
+  const organised = ['af', 'flutter', 'svt', 'vt', 'stach'].includes(r) && !noSync;
+  if (['asys', 'pea'].includes(r)) return say('<b>Not shockable.</b> ' + (r === 'asys' ? 'Asystole' : 'PEA') + ': continue CPR, give epinephrine 1 mg every 3 to 5 minutes, and look for reversible causes (Hs and Ts).');
+  if (noSync && syncOn) return say('<b>The shock did not fire.</b> In ' + RHYTHMS[r].name + ' there are no reliable R waves to sync to, so the machine waits. Turn sync off and defibrillate.');
+  if (!noSync && !organised) return say('<b>Not indicated.</b> ' + RHYTHMS[r].name + ' is not treated with a shock. ' + (['sbrady', 'chb', 'mob2', 'avb1', 'mob1', 'junc', 'vpacefail'].includes(r) ? 'For a symptomatic slow rhythm, use atropine or pacing (pads can pace too).' : ''));
+  shockFire();
+  setTimeout(() => {
+    if (noSync) {
+      if (J >= 120) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock delivered (' + J + ' J).</b> Resume CPR for 2 minutes, then check the rhythm: an organised rhythm with a pulse returned (ROSC). Start post-arrest care: airway, oxygen to 92 to 98%, MAP 65 or more, 12-lead ECG, temperature control.'); }
+      else say('<b>Shock delivered (' + J + ' J), no change.</b> Energy below 120 J is usually too low for biphasic defibrillation. Resume CPR and shock again at a higher energy.');
+      return;
+    }
+    if (!syncOn && r !== 'stach') { setRhythm('vf', 0, {sbp:20, dbp:10, spo2:70, ci:0.3}, 1, 1); say('<b>VF induced.</b> An unsynchronised shock in an organised rhythm can land on the T wave (R-on-T) and cause ventricular fibrillation. Always turn sync on for cardioversion. Now: CPR and defibrillate with sync off.'); return; }
+    if (r === 'stach') { say('<b>Sinus tachycardia is not shockable.</b> Treat the cause (pain, fever, hypovolaemia, hypoxia, sepsis).'); return; }
+    const need = {af:120, flutter:50, svt:50, vt:100}[r];
+    if (J >= need) { setRhythm('nsr', 82, {sbp:118, dbp:72, spo2:97, ci:2.8}); say('<b>Synchronised shock delivered (' + J + ' J).</b> Converted to sinus rhythm. Check the pulse and blood pressure, get a 12-lead, and continue anticoagulation where indicated.'); }
+    else say('<b>Synchronised shock delivered (' + J + ' J), no change.</b> Increase the energy (' + RHYTHMS[r].name + ' usually needs ' + need + ' J or more) and shock again.');
+  }, 900 / Math.max(speed, 0.3));
 }
 
 // ---------------------------------------------------------------- about
@@ -312,12 +398,12 @@ function buildAbout() {
   <h3>What is real and what is drawn</h3>
   <ul><li><b>Real 3D anatomy:</b> the heart wall, tricuspid, mitral and pulmonary valves, papillary muscles, coronary arteries and veins, aorta, venae cavae, pulmonary vessels, lungs, airways, thymus, oesophagus, sternum and diaphragm are meshes from <b>BodyParts3D</b>, segmented from a real adult male scan.</li>
   <li><b>Estimated:</b> chamber boundaries and coronary territories (from the grooves and vessels of this heart), the beating motion and disease changes (computed deformation), and the pericardium (fitted around this heart).</li>
-  <li><b>Drawn:</b> the aortic valve (missing from the dataset), conduction system, devices, clots and stents.</li>
+  <li><b>Drawn:</b> the aortic valve (missing from the dataset), conduction system, catheters, drains, pumps, pads, clots, stents, the dissection flap and vegetation. Their positions come from landmarks measured on this heart; their shapes are schematic.</li><li><b>Blood flow</b> is a teaching animation: cells follow the real route through the chambers and valves, timed to the beat (blue deoxygenated, red oxygenated).</li>
   <li><b>Waveforms</b> are synthesised teaching approximations of real monitor patterns.</li></ul>
   <h3>Credits</h3>
   <p class="credit">BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. Meshes were decimated, re-centred and packed for the web.<br>
   3D engine: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT).</p>
-  <h3>Tips</h3><ul><li>Cut buttons give solid slices; slide the depth bar to scroll through the heart.</li><li>Slow motion shows the atria contracting before the ventricles.</li><li>Open the 12-lead from the monitor to see the full ECG for the current case.</li></ul>`;
+  <h3>Tips</h3><ul><li><b>Restore normal heart</b> takes you back to a healthy heart at any time.</li><li>Turn on <b>Blood flow</b> in slow motion to watch the valves open in turn.</li><li>Cut buttons give solid slices; slide the depth bar to scroll through the heart.</li><li>Slow motion shows the atria contracting before the ventricles.</li><li>Open the 12-lead from the monitor to see the full ECG for the current case.</li></ul>`;
 }
 
 // ---------------------------------------------------------------- picking
