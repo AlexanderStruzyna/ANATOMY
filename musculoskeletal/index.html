@@ -72,9 +72,9 @@ header p{margin:0;color:var(--mute);font-size:15px}
 #pD ul.views,ul.views{padding:0;margin:0 0 6px}
 .views button[aria-pressed=true]{outline:2px solid var(--acc)}
 #inset{background:#0b0f14;border:1px solid var(--line);border-radius:12px;padding:6px;margin-top:8px;color:#e8edf2}
-#inset .ins-svg img.oi{width:100%;max-height:52vh;object-fit:contain;background:#000;border-radius:8px;cursor:zoom-in;display:block}
+#inset .ins-svg .oi{width:100%;background:#000;border-radius:8px;cursor:zoom-in;display:flex;justify-content:center}#inset .ins-svg .oit{width:min(100%,calc(52vh * var(--r)));background-size:100% auto;background-repeat:no-repeat}
 #inset .ins-mode .pg{font-size:13px;color:#9aa7b4;padding:0 6px;align-self:center}
-#inset.big{width:min(760px,94%)!important;max-height:calc(100% - 16px)}#inset.big .ins-svg img.oi{max-height:70vh;cursor:zoom-out}
+#inset.big{width:min(760px,94%)!important;max-height:calc(100% - 16px)}#inset.big .ins-svg .oi{cursor:zoom-out}#inset.big .ins-svg .oit{width:min(100%,calc(70vh * var(--r)))}
 #inset.over{position:absolute;right:8px;bottom:8px;width:min(340px,42%);max-height:calc(100% - 16px);overflow-y:auto;margin:0;z-index:4;box-shadow:0 6px 24px #0008}
 #inset[hidden]{display:none}
 .ins-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
@@ -222,5 +222,5 @@ body.isfull{overflow:hidden}
   </aside>
 </div>
 <footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
-<script type="module" src="ui.js?v=15"></script>
+<script type="module" src="ui.js?v=16"></script>
 </body></html>

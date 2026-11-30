@@ -1,19 +1,19 @@
-import * as C from './core.js?v=15';
-import * as FX from './fx.js?v=15';
-import {buildIndex, search, esc, highlight} from './search.js?v=15';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=15';
-import {INFO, infoFor} from './anatomy.js?v=15';
-import {describe, story, viewsFor} from './views.js?v=15';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=15';
-import {IMG, imgKey, imgFits} from './images.js?v=15';
-import {TXG} from './txguide.js?v=15';
-import {txPic} from './txpics.js?v=15';
-import {OIPIC} from './oipics.js?v=15';
+import * as C from './core.js?v=16';
+import * as FX from './fx.js?v=16';
+import {buildIndex, search, esc, highlight} from './search.js?v=16';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=16';
+import {INFO, infoFor} from './anatomy.js?v=16';
+import {describe, story, viewsFor} from './views.js?v=16';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=16';
+import {IMG, imgKey, imgFits} from './images.js?v=16';
+import {TXG} from './txguide.js?v=16';
+import {txPic} from './txpics.js?v=16';
+import {OIPIC} from './oipics.js?v=16';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=15';
+import {initBuilder} from './builder.js?v=16';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -214,11 +214,12 @@ function renderInset() {
   if (cur.k === 'photo') { const P = OIPIC[s.id] || []; const j = Math.min(I.pi || 0, P.length - 1); const im = P[j];
     el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabN(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
     el.querySelector('.ins-mode').innerHTML = P.length > 1 ? `<button data-pg="-1" aria-label="Previous image">‹</button><span class="pg">${j + 1} of ${P.length}</span><button data-pg="1" aria-label="Next image">›</button><button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>` : `<button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>`;
-    el.querySelector('.ins-svg').innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.d)}" class="oi">`;
+    const pos = im.H > im.h ? im.y / (im.H - im.h) * 100 : 0; // one picture sheet per condition; show this tile
+    el.querySelector('.ins-svg').innerHTML = `<div class="oi" role="img" aria-label="${esc(im.d)}"><div class="oit" style="--r:${(512 / im.h).toFixed(4)};aspect-ratio:512/${im.h};background-image:url('${esc(im.src)}');background-position:0 ${pos.toFixed(3)}%"></div></div>`;
     el.querySelector('.ins-cap').innerHTML = `${im.what ? `<b>${esc(im.what)}.</b> ` : ''}${esc(im.d)} <span class="credit">Source: ${esc(im.a)}. <i>${esc(im.j)}</i>. <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}</a>, via NLM Open-i.</span>`;
     el.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { I.pi = (j + +b.dataset.pg + P.length) % P.length; renderInset(); });
     el.querySelectorAll('[data-big]').forEach(b => b.onclick = () => { el.classList.toggle('big'); renderInset(); });
-    el.querySelector('.ins-svg img').onclick = () => { el.classList.toggle('big'); renderInset(); };
+    el.querySelector('.ins-svg .oi').onclick = () => { el.classList.toggle('big'); renderInset(); };
     el.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (b.dataset.ins === 'x') { I.on = false; renderInset(); return; } I.i = +b.dataset.ins; renderInset(); });
     return; }
   el.classList.remove('big');
@@ -381,4 +382,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=15');
+import('./explore.js?v=16');
