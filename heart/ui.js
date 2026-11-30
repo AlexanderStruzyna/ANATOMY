@@ -1,0 +1,349 @@
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist} from './core.js';
+import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12} from './rhythm.js';
+import {SCEN, GROUPS} from './scen.js';
+import * as EX from './extras.js';
+
+const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
+const eng = new Engine();
+let still = false, mon, playing = true, speed = 1, labelsOn = true, cur = null, curTx = -1, seqTimer = null;
+const DESC = {
+  wall:'The myocardium. The left ventricle wall is about three times thicker than the right because it pumps against systemic pressure.',
+  'Tricuspid valve':'Three leaflets between the right atrium and right ventricle, held by chordae to the papillary muscles.',
+  'Mitral valve':'Two leaflets (anterior and posterior) between the left atrium and left ventricle.',
+  'Pulmonary valve':'Three semilunar cusps at the outflow of the right ventricle.',
+  'Aortic valve cusp (drawn)':'Three semilunar cusps (right, left and non-coronary). The coronary arteries arise from the sinuses just above the right and left cusps. Drawn: the source dataset has no aortic valve.',
+  'Left anterior descending artery (LAD)':'Runs down the anterior interventricular groove. Supplies the anterior LV wall, the front two-thirds of the septum and usually the apex. Proximal occlusion is the "widow-maker".',
+  'Circumflex artery (LCx)':'Runs in the left AV groove. Supplies the lateral and posterior LV wall; in about 10% of people it is dominant and gives the PDA.',
+  'Right coronary artery (RCA)':'Runs in the right AV groove. Supplies the RV, the SA node (about 60%) and the AV node (about 85 to 90%), and usually the PDA (right-dominant).',
+  'Left main coronary artery':'Short trunk from the left aortic sinus that splits into the LAD and circumflex. Left main disease puts most of the LV at risk.',
+  'Posterior descending artery (PDA)':'Runs in the posterior interventricular groove; supplies the inferior wall and back third of the septum.',
+  'Coronary sinus':'Collects most cardiac venous blood and drains into the right atrium. Pacemaker leads for CRT pass through it to reach the LV.',
+  'Superior vena cava':'Returns blood from the head, neck and arms. A central line tip should sit at the cavoatrial junction.',
+  'Inferior vena cava':'Returns blood from the lower body. Its size and collapse on ultrasound help judge volume status.',
+  'Pulmonary trunk and arteries':'Carry deoxygenated blood from the RV to the lungs. A PA catheter floats through here to the wedge position.',
+  'Pulmonary veins':'Four veins carry oxygenated blood from the lungs to the left atrium. A common source of AF triggers.',
+  'Ascending aorta':'Rises from the aortic valve. Type A dissections start here and are a surgical emergency.',
+  'Aortic arch':'Gives off the brachiocephalic, left common carotid and left subclavian arteries.',
+  'Descending aorta':'Runs down behind the heart. An IABP sits here, its tip just below the left subclavian artery.',
+  'Pericardium (fitted)':'Two-layer sac around the heart. Normally 15 to 50 mL of fluid; rapid accumulation of even 100 to 200 mL can cause tamponade. Fitted to this heart for the simulator.',
+};
+const RINFO = {
+  nsr:['Regular, rate 60 to 100, a P before every QRS, PR 0.12 to 0.20 s, QRS under 0.12 s.', 'None.'],
+  sbrady:['Sinus rhythm under 60.', 'Treat only if symptomatic: atropine 1 mg (repeat to 3 mg), then pacing or dopamine/epinephrine infusion.'],
+  stach:['Sinus rhythm over 100, rarely over 150 at rest.', 'Treat the cause: pain, fever, hypovolaemia, hypoxia, anaemia, PE, sepsis.'],
+  af:['Irregularly irregular, no P waves, fibrillatory baseline.', 'Rate or rhythm control, anticoagulation by CHA₂DS₂-VASc; synchronised cardioversion if unstable.'],
+  flutter:['Sawtooth flutter waves about 300/min, often 2:1 block giving a ventricular rate near 150.', 'Rate control, cardioversion (often needs less energy), ablation; anticoagulate as for AF.'],
+  svt:['Regular narrow complex 150 to 250, P waves hidden.', 'Vagal manoeuvres, adenosine 6 mg then 12 mg rapid push, synchronised cardioversion if unstable.'],
+  junc:['Narrow QRS 40 to 60 with absent or inverted P waves (AV junction is the pacemaker).', 'Look for digoxin toxicity, ischaemia, sick sinus; atropine or pacing if symptomatic.'],
+  avb1:['PR over 0.20 s, every P conducted.', 'Usually none; watch for progression.'],
+  mob1:['PR lengthens until a P is dropped, then resets (Wenckebach). Usually at the AV node.', 'Often benign; atropine if symptomatic.'],
+  mob2:['Constant PR with sudden dropped QRS. Below the AV node; can progress to complete block.', 'Pacing (transcutaneous then transvenous); atropine is unreliable.'],
+  chb:['P waves and QRS complexes unrelated; slow escape rhythm.', 'Pacing; atropine, dopamine or epinephrine as a bridge.'],
+  pvc:['Early wide beat without a P, followed by a compensatory pause.', 'Check potassium, magnesium, ischaemia, caffeine and stimulants; usually no drug needed.'],
+  vt:['Wide regular tachycardia over 120, AV dissociation.', 'Pulse and stable: amiodarone. Unstable: synchronised cardioversion. Pulseless: defibrillate and CPR.'],
+  tdp:['Polymorphic VT twisting around the baseline, long QT.', 'Magnesium 2 g IV, defibrillate if pulseless, stop QT-prolonging drugs.'],
+  vf:['Chaotic, no organised QRS, no pulse.', 'CPR and immediate defibrillation, epinephrine, amiodarone or lidocaine.'],
+  asys:['Flat line. Confirm in two leads and check gain and connections.', 'CPR, epinephrine every 3 to 5 min, find reversible causes. Do not shock.'],
+  pea:['Organised electrical activity without a pulse.', 'CPR, epinephrine, treat the cause (Hs and Ts).'],
+  vpace:['Pacing spike then wide QRS (ventricular pacing).', 'Check capture and sensing; pulse with every paced beat.'],
+  vpacefail:['Spikes without a following QRS: failure to capture.', 'Increase output, check leads and position, transcutaneous backup.'],
+};
+
+// ---------------------------------------------------------------- boot
+(async () => {
+  try {
+    await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
+  } catch (e) { $('#load').innerHTML = '<div>Could not load the 3D heart: ' + e.message + '</div>'; console.error(e); return; }
+  EX.build();
+  $('#load').remove();
+  mon = new Monitor($('#mon'), eng);
+  buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildDevices(); buildAbout();
+  LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
+  $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
+  $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); $('#m12').onclick = e => { if (e.target.id === 'm12') $('#m12').classList.remove('on'); };
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); });
+  setupPick();
+  const q = new URLSearchParams(location.search);
+  loadCase(q.get('case') || 'normal', true);
+  if (q.get('tx')) applyTx(+q.get('tx'));
+  if (q.get('view')) goView(q.get('view'));
+  if (q.get('see')) toggleSee(true);
+  if (q.get('dev') === 'pa') { setPAfrac(+(q.get('pos') || 0.6)); }
+  if (q.get('tab')) document.querySelector(`.tab[data-p=${q.get('tab')}]`)?.click();
+  if (q.get('noanim')) playing = false;
+  document.title = document.title; window.__ready = true;
+  let last = performance.now(), mt = 0; still = !!q.get('still');
+  const loop = now => {
+    if (still) { requestAnimationFrame(loop); return; }
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+    if (playing) { eng.step(dt * speed); U.uT.value = eng.t; }
+    frame(playing ? dt * speed : 0, dt);
+    mt += dt; if (mt > 0.5) { mt = 0; mon.measure(); }
+    requestAnimationFrame(loop);
+  };
+  mon.measure(); requestAnimationFrame(loop);
+  window.__ex = EX; window.__sim = {eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
+})();
+
+// smooth transitions of the visible disease state
+const T = {inf:[0,0,0,0], kin:[1,1,1,1], dil:[0,0,0,0], eff:0, col:0, rvd:0, sept:0, qa:0, qv:0, swing:0, pe:0};
+let target = JSON.parse(JSON.stringify(T));
+function frame(sdt, dt) {
+  const k = Math.min(1, dt * 2.2);
+  const lerp = (a, b) => a + (b - a) * k;
+  for (const key of Object.keys(T)) T[key] = Array.isArray(T[key]) ? T[key].map((v, i) => lerp(v, target[key][i])) : lerp(T[key], target[key]);
+  U.uInf.value.set(...T.inf); U.uKin.value.set(...T.kin); U.uDil.value.set(...T.dil);
+  U.uEff.value = T.eff; U.uCol.value = T.col; U.uRVd.value = T.rvd; U.uSept.value = T.sept; U.uQA.value = T.qa; U.uQV.value = T.qv;
+  const m = eng.mech(eng.t); m.sys = m.open > 0;
+  U.uA.value = eng.rhythm === 'af' ? 0 : m.A; U.uV.value = m.V;
+  const hr = Math.max(eng.hr, 30);
+  U.uSwing.value.set(Math.sin(Math.PI * eng.t * hr / 60) * 0.4 * T.swing, 0, Math.cos(Math.PI * eng.t * hr / 60) * 0.15 * T.swing);
+  if (Math.abs((S.aortic.last ?? -1) - m.open) > 0.03) { setAorticOpen(m.open); S.aortic.last = m.open; }
+  EX.update(eng, eng.t, m);
+  tick(dt);
+  EX.drawLabels(labelsOn);
+  if (mon) mon.draw(sdt);
+}
+
+// ---------------------------------------------------------------- views and cutaways
+function cutDefs() {
+  const L = k => new THREE.Vector3(...S.lmk[k]), apex = L('apex'), mv = L('aL'), tv = L('aR'), av = L('AV'), avc = L('avc');
+  const ax = avc.clone().sub(apex).normalize();
+  const planeThrough = (a, b, c, wantCam) => { const n = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a)).normalize(); if (n.dot(wantCam) > 0) n.negate(); return {n, p:a.clone().add(b).add(c).divideScalar(3)}; };
+  return {
+    '4ch':Object.assign(planeThrough(apex, mv, tv, new THREE.Vector3(0.2, -0.5, 1)), {label:'Four-chamber', tip:'All four chambers, both AV valves and the septa, like the apical four-chamber echo view.'}),
+    lax:Object.assign(planeThrough(apex, mv, av, new THREE.Vector3(1, 0.1, 0.3)), {label:'Long axis (LVOT)', tip:'LV inflow and outflow: mitral valve, LV outflow tract and aortic valve, like the parasternal long-axis view.'}),
+    sax:{n:ax.clone().negate(), p:apex.clone().lerp(avc, 0.5), label:'Short axis', tip:'A ring of LV muscle with the papillary muscles, and the crescent-shaped RV beside it. Slide to move from base to apex.'},
+    valve:{n:L('avn').negate(), p:avc.clone().addScaledVector(L('avn'), 0.7), label:'Valve plane', tip:'The atria removed: look down on the tricuspid and mitral valves from above.'},
+    open:{n:new THREE.Vector3(0, 0, -1), p:new THREE.Vector3(0, 0, 0.9), label:'Open front', tip:'A coronal cut through the front of the heart.'},
+    axial:{n:new THREE.Vector3(0, 1, 0), p:new THREE.Vector3(0, -0.6, 0), label:'CT axial', tip:'A horizontal slice seen from the feet, as on CT. Slide to scroll up and down.'},
+  };
+}
+function buildViews() {
+  const box = $('#views');
+  for (const [k, v] of Object.entries(VIEWS)) if (!v.hidden) box.append(el('button', {class:'btn', 'data-v':k, on:{click:() => goView(k)}}, v.label));
+  const cb = $('#cuts'); const cd = cutDefs();
+  for (const [k, v] of Object.entries(cd)) cb.append(el('button', {class:'btn', 'data-v':k, title:v.tip, on:{click:() => goView(k)}}, v.label));
+  cb.append(el('button', {class:'btn', on:{click:() => goView('front')}}, 'Close cut'));
+  $('#cutd').oninput = () => { const v = +$('#cutd').value; moveCut(S.cut.base - v); };
+}
+let curView = 'front';
+function goView(k) {
+  curView = k;
+  document.querySelectorAll('#views .btn,#cuts .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k));
+  const cd = cutDefs()[k];
+  if (!cd) { setCut(false); $('#cutrow').classList.remove('on'); setView(k); chip(); return; }
+  const d = -cd.n.dot(cd.p); S.cut.base = d; setCut(true, cd.n, d, cd.label);
+  $('#cutd').value = 0; $('#cutname').textContent = cd.label + ' depth'; $('#cutrow').classList.add('on');
+  const camDir = cd.n.clone().negate(); if (k === 'axial') camDir.set(0, -1, 0.02);
+  const centre = cd.p.clone().addScaledVector(cd.n, -cd.n.dot(cd.p) - d);
+  flyTo(centre, camDir, defaultDist() * ({sax:0.62, valve:0.85, axial:0.9}[k] || 1.0));
+  chip(cd.tip);
+}
+function chip(extra) { const c = cur ? cur.title : ''; $('#chip').textContent = c + (extra ? ' · ' + extra.split('.')[0] : ''); }
+
+// ---------------------------------------------------------------- tool row
+function buildTools() {
+  const box = $('#tools');
+  const play = el('button', {class:'btn', 'aria-pressed':'true', on:{click:() => { playing = !playing; play.setAttribute('aria-pressed', playing); play.textContent = playing ? 'Beating' : 'Paused'; }}}, 'Beating');
+  const sp = el('select', {'aria-label':'Speed', class:'btn', on:{change:e => speed = +e.target.value}}, el('option', {value:1}, 'Real time'), el('option', {value:0.5}, 'Half speed'), el('option', {value:0.2}, 'Slow motion'));
+  const see = el('button', {class:'btn', id:'bsee', 'aria-pressed':'false', title:'Make the heart muscle glassy so you can see the valves, conduction system and devices inside', on:{click:() => toggleSee()}}, 'See-through');
+  const lab = el('button', {class:'btn', 'aria-pressed':'true', on:{click:() => { labelsOn = !labelsOn; lab.setAttribute('aria-pressed', labelsOn); }}}, 'Labels');
+  const tc = el('button', {class:'btn', 'aria-pressed':'false', title:'Colour each chamber and use red/blue for oxygenated and deoxygenated vessels', on:{click:() => { S.teach = !S.teach; tc.setAttribute('aria-pressed', S.teach); applyVis(); }}}, 'Teaching colours');
+  const fw = el('button', {class:'btn', 'aria-pressed':'false', on:{click:() => { const f = document.body.classList.toggle('full'); fw.setAttribute('aria-pressed', f); fw.textContent = f ? 'Exit full window' : 'Full window'; setTimeout(() => window.dispatchEvent(new Event('resize')), 50); }}}, 'Full window');
+  box.append(play, sp, see, lab, tc, fw);
+}
+function toggleSee(on) { S.see = on ?? !S.see; $('#bsee').setAttribute('aria-pressed', S.see); applyVis(); }
+
+// ---------------------------------------------------------------- cases
+function buildCases() {
+  const p = $('#p-cases');
+  const sel = el('select', {'aria-label':'Choose a case', id:'csel'});
+  for (const g of GROUPS) { const og = el('optgroup', {label:g}); SCEN.filter(s => s.g === g).forEach(s => og.append(el('option', {value:s.id}, s.title))); sel.append(og); }
+  sel.onchange = () => loadCase(sel.value);
+  p.append(sel, el('div', {id:'cbody'}));
+}
+function loadCase(id, first) {
+  const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; curTx = -1; $('#csel').value = sc.id;
+  clearTimeout(seqTimer);
+  applyState(stateOf(sc, -1), true);
+  const b = $('#cbody'); b.innerHTML = '';
+  b.append(el('h2', {}, sc.title), el('p', {class:'sum'}, sc.sum));
+  if (sc.tx?.length) {
+    b.append(el('h3', {}, 'Treat'));
+    const row = el('div', {class:'tx'});
+    row.append(el('button', {class:'btn', 'data-tx':'-1', 'aria-pressed':'true', on:{click:() => applyTx(-1)}}, 'Before treatment'));
+    sc.tx.forEach((t, i) => row.append(el('button', {class:'btn', 'data-tx':i, 'aria-pressed':'false', on:{click:() => applyTx(i)}}, t.label)));
+    b.append(row, el('div', {class:'note', id:'txnote'}));
+  }
+  b.append(el('h3', {}, 'Monitor and haemodynamics'), el('table', {class:'hd', id:'hd'}));
+  b.append(el('h3', {}, 'Key findings'), el('ul', {}, sc.find.map(f => el('li', {}, f))));
+  b.append(el('h3', {}, 'Management'), el('ul', {}, sc.mgmt.map(f => el('li', {}, f))));
+  if (sc.watch?.length) b.append(el('h3', {}, 'Watch for'), el('ul', {class:'watch'}, sc.watch.map(f => el('li', {}, f))));
+  b.append(el('p', {class:'small'}, 'Doses and thresholds are typical adult values from current US guidelines (ACC/AHA, AHA ACLS, Surviving Sepsis). Always follow your local protocols.'));
+  hdTable();
+  if (!first || !new URLSearchParams(location.search).get('view')) goView(sc.view || 'front');
+}
+function stateOf(sc, i) {
+  const st = {see:sc.see, hide:sc.hide, rhythm:sc.rhythm, hr:sc.hr ?? RHYTHMS[sc.rhythm].hr, vit:Object.assign({}, sc.vit), st:sc.st || null, mods:Object.assign({}, sc.mods || {}), vis:JSON.parse(JSON.stringify(sc.vis || {})), dev:[...(sc.dev || [])], lead:sc.lead || 'II', layers:sc.layers || {}, show:sc.show || {}};
+  if (i >= 0) { const s = sc.tx[i].set; for (const [k, v] of Object.entries(s)) {
+    if (k === 'vit') Object.assign(st.vit, v); else if (k === 'vis') Object.assign(st.vis, v); else if (k === 'dev') st.dev = [...st.dev, ...v]; else st[k] = v; } }
+  return st;
+}
+function applyTx(i) {
+  if (!cur?.tx) return; curTx = i;
+  document.querySelectorAll('#cbody .tx .btn').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tx === i));
+  $('#txnote').textContent = i >= 0 ? cur.tx[i].note : '';
+  const st = stateOf(cur, i); clearTimeout(seqTimer);
+  const seq = i >= 0 ? cur.tx[i].seq : null;
+  if (seq) { let k = 0; const run = () => { const s = seq[k]; if (k < seq.length - 1) { eng.set({rhythm:s.rhythm, hr:s.hr ?? RHYTHMS[s.rhythm].hr}); seqTimer = setTimeout(() => { k++; run(); }, s.t * 1000 / speed); } else applyState(st); }; applyState(st, false, true); run(); }
+  else applyState(st);
+  hdTable(st);
+}
+let lastState = null;
+function applyState(st, first, keepRhythm) {
+  lastState = st;
+  if (!keepRhythm) eng.set({rhythm:st.rhythm, hr:st.hr, st:st.st ? ST_SETS[st.st] : {}, mods:st.mods, prefill:first}); else { eng.st = st.st ? ST_SETS[st.st] : {}; eng.mods = st.mods; }
+  eng.setVitals(st.vit);
+  eng.dev = {iabp:st.dev.includes('iabp'), impella:st.dev.includes('impella')};
+  const v = st.vis, ter = o => [0, o?.lad ?? 0, o?.lcx ?? 0, o?.rca ?? 0];
+  target.inf = ter(v.inf); target.kin = [1, v.kin?.lad ?? 1, v.kin?.lcx ?? 1, v.kin?.rca ?? 1]; target.dil = v.dil || [0, 0, 0, 0];
+  target.eff = v.eff || 0; target.col = v.col || 0; target.rvd = v.rvd || 0; target.sept = v.sept || 0; target.qa = v.qa || 0; target.qv = v.qv || 0; target.swing = v.swing || 0;
+  S.aortic.stenosis = v.sten || 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
+  // effusion: show the pericardium filled with straw-coloured fluid
+  const peri = S.meshes.find(m => m.userData.cat === 'peri'); if (peri) { peri.userData.forceShow = (v.eff || 0) > 0.1; peri.material.color.setHex(v.eff > 0.1 ? 0xe8cf86 : 0xe9d9b0); }
+  if (st.layers) for (const [k, on] of Object.entries(st.layers)) S.layer[k] = on;
+  EX.showVis(v); EX.showDev(st.dev.concat(paOn ? ['pa'] : []));
+  if (st.show?.cond) { S.layer.cond = true; }
+  EX.showCond(S.layer.cond);
+  S.hidden = new Set(st.hide || []);
+  if (st.see !== undefined) toggleSee(st.see); else applyVis();
+  syncLayerUI();
+  mon.lead = st.lead; $('#lead').value = st.lead; mon.paMode = paOn ? paMode : null; mon.resize();
+  if (first) for (const key of Object.keys(T)) T[key] = JSON.parse(JSON.stringify(target[key]));
+  chip();
+}
+function hdTable(st) {
+  st = st || lastState; if (!st) return; const v = st.vit, t = $('#hd'); if (!t) return;
+  const map = v.sbp && v.dbp ? Math.round((v.sbp + 2 * v.dbp) / 3) : 0;
+  const rows = [['Heart rate', v.hr || '0', '60-100', v.hr > 100 ? 'hi' : v.hr < 60 ? 'lo' : ''], ['Blood pressure (MAP)', `${v.sbp}/${v.dbp} (${map})`, 'MAP 65+', map < 65 ? 'lo' : ''],
+    ['SpO₂', v.spo2 + '%', '94-100', v.spo2 < 92 ? 'lo' : ''], ['CVP / RAP', v.cvp, '2-8', v.cvp > 10 ? 'hi' : v.cvp < 2 ? 'lo' : ''],
+    ['PA pressure', `${v.pas}/${v.pad}`, '15-30/4-12', v.pas > 30 ? 'hi' : ''], ['PAOP (wedge)', v.paop, '6-12', v.paop > 15 ? 'hi' : v.paop < 6 ? 'lo' : ''],
+    ['Cardiac output', v.co ?? '', '4-8 L/min', v.co < 4 ? 'lo' : v.co > 8 ? 'hi' : ''], ['Cardiac index', v.ci, '2.5-4', v.ci < 2.2 ? 'lo' : v.ci > 4 ? 'hi' : ''],
+    ['SVR', v.svr ?? '', '800-1200', v.svr > 1300 ? 'hi' : v.svr < 800 ? 'lo' : ''], ['SvO₂', (v.svo2 ?? '') + '%', '60-75', v.svo2 < 60 ? 'lo' : v.svo2 > 78 ? 'hi' : '']];
+  t.innerHTML = ''; rows.forEach(r => t.append(el('tr', {}, el('td', {}, r[0]), el('td', {class:r[3]}, String(r[1])), el('td', {}, r[2]))));
+}
+
+// ---------------------------------------------------------------- rhythms
+function buildRhythms() {
+  const p = $('#p-rhy');
+  p.append(el('p', {class:'small'}, 'Pick a rhythm to run on the monitor and the 3D heart. Turn on the conduction system and See-through to watch the impulse travel.'));
+  const info = el('div', {class:'note', id:'rinfo'});
+  const list = el('div', {class:'rl'});
+  for (const [k, r] of Object.entries(RHYTHMS)) list.append(el('button', {class:'btn', 'data-r':k, on:{click:() => {
+    eng.set({rhythm:k, hr:r.hr, st:{}, mods:k === 'pea' ? {} : {}});
+    const vit = {hr:r.hr, sbp:118, dbp:72, ci:2.9};
+    if (['vf', 'asys', 'pea', 'tdp'].includes(k)) Object.assign(vit, {sbp:20, dbp:10}); if (k === 'chb') Object.assign(vit, {sbp:88, dbp:52}); if (k === 'vt') Object.assign(vit, {sbp:88, dbp:60});
+    eng.setVitals(vit);
+    target.qv = k === 'vf' ? 1 : k === 'tdp' ? 0.6 : 0; target.qa = k === 'af' || k === 'vf' ? 1 : 0;
+    list.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === k));
+    info.innerHTML = `<b>${r.name}</b><br>${RINFO[k][0]}<br><span class="small">Treatment: ${RINFO[k][1]}</span>`;
+  }}}, r.name));
+  const cond = el('label', {class:'chk'}, el('input', {type:'checkbox', id:'rcond', on:{change:e => { S.layer.cond = e.target.checked; EX.showCond(S.layer.cond); if (e.target.checked && !S.see) toggleSee(true); syncLayerUI(); }}}), 'Show the conduction system');
+  p.append(cond, info, list);
+}
+
+// ---------------------------------------------------------------- explore
+function buildExplore() {
+  const p = $('#p-exp');
+  p.append(el('h2', {}, 'Explore the anatomy'), el('p', {class:'small'}, 'Drag to turn, pinch or scroll to zoom, tap any structure to name it. Use the Cut buttons under the heart for slices.'));
+  p.append(el('h3', {}, 'Layers'));
+  for (const l of LAYERS) p.append(el('label', {class:'chk'}, el('input', {type:'checkbox', 'data-l':l.id, on:{change:e => { S.layer[l.id] = e.target.checked; if (l.id === 'cond') EX.showCond(e.target.checked); if (l.id === 'dev' && lastState) { EX.showVis(lastState.vis); EX.showDev(lastState.dev.concat(paOn ? ['pa'] : [])); } applyVis(); }}}), l.name));
+  p.append(el('h3', {}, 'Highlight'));
+  const hl = el('div', {class:'bar'});
+  const setHL = k => { U.uHiCh.value.set(...(k === 'ch' ? [1,1,1,1] : [0,0,0,0])); U.uHiTe.value.set(...(k === 'te' ? [0,1,1,1] : [0,0,0,0])); hl.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); $('#lg-ch').hidden = k !== 'ch'; $('#lg-te').hidden = k !== 'te'; };
+  [['none', 'Off'], ['ch', 'Chambers'], ['te', 'Coronary territories']].forEach(([k, t]) => hl.append(el('button', {class:'btn', 'data-k':k, on:{click:() => setHL(k)}}, t)));
+  p.append(hl,
+    el('div', {class:'legend', id:'lg-ch', hidden:''}, ...[['#f29e4c', 'Right atrium'], ['#4d80f2', 'Right ventricle'], ['#f2e059', 'Left atrium'], ['#eb4d4d', 'Left ventricle']].map(([c, t]) => el('span', {}, el('i', {style:'background:' + c}), t))),
+    el('div', {class:'legend', id:'lg-te', hidden:''}, ...[['#40d973', 'LAD'], ['#ffa626', 'Circumflex'], ['#5973ff', 'Right coronary']].map(([c, t]) => el('span', {}, el('i', {style:'background:' + c}), t))),
+    el('p', {class:'small'}, 'Chamber and territory boundaries are estimated from the grooves and coronary arteries of this heart; real territories vary with coronary dominance.'));
+  setHL('none');
+  p.append(el('h3', {}, 'Selected structure'), el('div', {id:'selinfo', class:'small'}, 'Tap a structure on the heart.'), el('div', {class:'bar', style:'margin-top:6px'},
+    el('button', {class:'btn', on:{click:() => { if (S.picked) { S.hidden.add(S.picked); applyVis(); } }}}, 'Hide it'),
+    el('button', {class:'btn', on:{click:() => { if (S.picked) { S.iso = new Set([S.picked]); applyVis(); } }}}, 'Show only it'),
+    el('button', {class:'btn', on:{click:() => { S.hidden.clear(); S.iso = null; applyVis(); }}}, 'Show all')));
+}
+function syncLayerUI() { document.querySelectorAll('[data-l]').forEach(i => i.checked = !!S.layer[i.dataset.l]); const rc = $('#rcond'); if (rc) rc.checked = !!S.layer.cond; }
+
+// ---------------------------------------------------------------- devices
+let paOn = false, paMode = 'ra';
+function setPAfrac(f, infl) {
+  paOn = true; const bi = $('#painf'); const inflated = infl ?? (bi ? bi.checked : true);
+  paMode = EX.setPA(f, inflated); if (paMode === 'cvc') paMode = 'ra';
+  EX.showDev((lastState?.dev || []).concat(['pa'])); mon.paMode = paMode; mon.resize();
+  const where = {ra:'Right atrium: a, c and v waves, mean 2 to 8 mmHg', rv:'Right ventricle: square systolic peaks, diastolic near zero (15-30 / 0-8). Watch for ectopy as the tip crosses the RV.', pa:'Pulmonary artery: dicrotic notch appears, diastolic pressure steps up (15-30 / 4-12)', wedge:'Wedge (PAOP): balloon occludes a branch, the tip reads left atrial pressure (6 to 12). Deflate after each reading.'}[paMode];
+  const w = $('#pawhere'); if (w) w.textContent = where;
+  const s = $('#paslide'); if (s) s.value = f;
+}
+function buildDevices() {
+  const p = $('#p-dev');
+  p.append(el('h2', {}, 'Pulmonary artery catheter'), el('p', {class:'small'}, 'Advance the catheter from the right internal jugular vein and watch the yellow trace change as the tip passes each chamber. Turn on See-through to follow the tip.'));
+  const sl = el('input', {type:'range', id:'paslide', min:0.05, max:1, step:0.005, value:0.05, style:'width:100%;accent-color:#2bc4e0', 'aria-label':'Advance the PA catheter', on:{input:e => setPAfrac(+e.target.value)}});
+  p.append(el('div', {class:'bar'}, el('button', {class:'btn', on:{click:() => { setPAfrac(+sl.value || 0.05); if (!S.see) toggleSee(true); }}}, 'Insert and show'), el('button', {class:'btn', on:{click:() => { paOn = false; EX.showDev(lastState?.dev || []); mon.paMode = null; mon.resize(); $('#pawhere').textContent = ''; }}}, 'Remove')),
+    sl, el('label', {class:'chk'}, el('input', {type:'checkbox', id:'painf', checked:'', on:{change:() => setPAfrac(+sl.value)}}), 'Balloon inflated'), el('div', {class:'note', id:'pawhere'}));
+  p.append(el('ul', {}, el('li', {}, 'Typical distances from the right IJ: RA 20 to 25 cm, RV 30 to 35 cm, PA 40 to 45 cm, wedge 45 to 55 cm.'), el('li', {}, 'Never pull back with the balloon inflated; never leave it wedged (pulmonary infarction, PA rupture).'), el('li', {}, 'Read pressures at end-expiration.')));
+  const devs = [
+    ['cvc', 'Central venous catheter', 'Tip at the cavoatrial junction (lower SVC). Confirm position on chest X-ray before use if placed blind.'],
+    ['pacer', 'Transvenous pacing lead', 'Floated to the RV apex. Set rate, output (mA) and sensitivity; check capture with a pulse for every spike.'],
+    ['iabp', 'Intra-aortic balloon pump', 'Tip about 2 cm below the left subclavian artery, above the renal arteries. Inflates at the dicrotic notch (diastole), deflates just before systole: raises coronary perfusion and lowers afterload. Check left radial pulse and urine output for malposition.'],
+    ['impella', 'Impella microaxial pump', 'Crosses the aortic valve: inlet in the LV, outlet in the ascending aorta. Unloads the LV. Watch for haemolysis, limb ischaemia and position alarms.'],
+    ['tavr', 'Transcatheter aortic valve', 'Stent-mounted tissue valve expanded inside the old calcified valve.'],
+  ];
+  p.append(el('h2', {style:'margin-top:16px'}, 'Other devices'));
+  const shown = new Set();
+  for (const [k, t, d] of devs) p.append(el('div', {style:'margin:8px 0'}, el('button', {class:'btn', 'aria-pressed':'false', on:{click:e => { shown.has(k) ? shown.delete(k) : shown.add(k); e.target.setAttribute('aria-pressed', shown.has(k));
+      if (lastState) { lastState.dev = [...new Set([...(lastState.dev || []).filter(x => !devs.find(dd => dd[0] === x) || shown.has(x)), ...shown])]; EX.showDev(lastState.dev.concat(paOn ? ['pa'] : [])); eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')}; } }}}, t), el('div', {class:'small', style:'margin-top:3px'}, d)));
+}
+
+// ---------------------------------------------------------------- about
+function buildAbout() {
+  $('#p-about').innerHTML = `<h2>About this simulator</h2>
+  <p>A study aid for critical care and nurse practitioner learners. It is not a clinical reference: check doses and thresholds against your local protocols.</p>
+  <h3>What is real and what is drawn</h3>
+  <ul><li><b>Real 3D anatomy:</b> the heart wall, tricuspid, mitral and pulmonary valves, papillary muscles, coronary arteries and veins, aorta, venae cavae, pulmonary vessels, lungs, airways, thymus, oesophagus, sternum and diaphragm are meshes from <b>BodyParts3D</b>, segmented from a real adult male scan.</li>
+  <li><b>Estimated:</b> chamber boundaries and coronary territories (from the grooves and vessels of this heart), the beating motion and disease changes (computed deformation), and the pericardium (fitted around this heart).</li>
+  <li><b>Drawn:</b> the aortic valve (missing from the dataset), conduction system, devices, clots and stents.</li>
+  <li><b>Waveforms</b> are synthesised teaching approximations of real monitor patterns.</li></ul>
+  <h3>Credits</h3>
+  <p class="credit">BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. Meshes were decimated, re-centred and packed for the web.<br>
+  3D engine: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT).</p>
+  <h3>Tips</h3><ul><li>Cut buttons give solid slices; slide the depth bar to scroll through the heart.</li><li>Slow motion shows the atria contracting before the ventricles.</li><li>Open the 12-lead from the monitor to see the full ECG for the current case.</li></ul>`;
+}
+
+// ---------------------------------------------------------------- picking
+function setupPick() {
+  const cv = get().renderer.domElement; let down = null;
+  cv.addEventListener('pointerdown', e => down = {x:e.clientX, y:e.clientY, t:performance.now()});
+  cv.addEventListener('pointerup', e => { if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y); if (d < 6 && performance.now() - down.t < 500) doPick(e.clientX, e.clientY); down = null; });
+  $('#pick .x').onclick = () => { $('#pick').style.display = 'none'; };
+}
+function doPick(x, y) {
+  const h = pickAt(x, y); const box = $('#pick');
+  if (!h) { box.style.display = 'none'; return; }
+  const o = h.object, u = o.userData; S.picked = u.id;
+  let name = u.name, desc = DESC[u.name] || DESC[u.cat] || '';
+  if (u.cat === 'wall') { const ch = Math.round(h.object.geometry.attributes.aw.getX(h.face.a) * 255); const te = Math.round(h.object.geometry.attributes.aw.getY(h.face.a) * 255);
+    name = ['Right atrium', 'Right ventricle', 'Left atrium', 'Left ventricle'][ch] + (h.face && !frontFacing(h) ? ' (inner surface)' : ' wall');
+    desc = ({0:'Receives blood from the venae cavae and coronary sinus. Holds the SA node.', 1:'Pumps to the lungs at low pressure (about 25/5 mmHg). Thin, crescent-shaped wall.', 2:'Receives the four pulmonary veins. The left atrial appendage is where clots form in AF.', 3:'The main pump: thick wall, systemic pressure (about 120/10 mmHg).'})[ch] + (te ? ' Blood supply here: ' + ['', 'LAD', 'circumflex', 'right coronary artery'][te] + ' (estimated).' : '');
+  }
+  box.querySelector('h3').textContent = name; box.querySelector('.d').textContent = desc;
+  const row = box.querySelector('.row'); row.innerHTML = '';
+  row.append(el('button', {class:'btn', on:{click:() => { S.hidden.add(u.id); applyVis(); box.style.display = 'none'; }}}, 'Hide'), el('button', {class:'btn', on:{click:() => { S.iso = new Set([u.id]); applyVis(); }}}, 'Show only'), el('button', {class:'btn', on:{click:() => { S.hidden.clear(); S.iso = null; applyVis(); }}}, 'Show all'));
+  box.style.display = 'block'; const si = $('#selinfo'); if (si) si.textContent = name;
+}
+function frontFacing(h) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return n.dot(get().camera.position.clone().sub(h.point)) > 0; }
+
+function open12() {
+  $('#m12').classList.add('on'); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (cur ? cur.title : RHYTHMS[eng.rhythm].name);
+  requestAnimationFrame(() => draw12($('#c12'), eng));
+}

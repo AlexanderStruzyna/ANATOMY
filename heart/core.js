@@ -1,0 +1,391 @@
+// Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
+// shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
+import * as THREE from './three.module.min.js';
+import {OrbitControls} from './OrbitControls.js';
+export {THREE};
+
+export const LAYERS = [
+  {id:'wall', name:'Heart muscle', cats:['wall'], on:true},
+  {id:'valve', name:'Valves and papillary muscles', cats:['valve','pap','avx'], on:true},
+  {id:'cor', name:'Coronary arteries', cats:['cor'], on:true},
+  {id:'vein', name:'Cardiac veins', cats:['vein'], on:true},
+  {id:'great', name:'Aorta and venae cavae', cats:['aorta','cava'], on:true},
+  {id:'pulm', name:'Pulmonary arteries and veins', cats:['pa','pv'], on:true},
+  {id:'peri', name:'Pericardium', cats:['peri'], on:false},
+  {id:'lung', name:'Lungs and airways', cats:['lung','air','patree','pvtree'], on:false},
+  {id:'medi', name:'Thymus, oesophagus, sternum, diaphragm', cats:['thymus','eso','bone','diaph'], on:false},
+  {id:'cond', name:'Conduction system (drawn)', cats:['cond'], on:false},
+  {id:'dev', name:'Devices and clots', cats:['dev'], on:true},
+];
+export const S = {parts:[], meshes:[], lmk:null, layer:{}, hidden:new Set(), iso:null, picked:null, see:false,
+  teach:false, cut:{on:false, n:new THREE.Vector3(0,0,-1), d:0, name:''}, listeners:{}};
+for (const l of LAYERS) S.layer[l.id] = l.on;
+export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
+export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
+
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+// Shared uniforms: every heart-region material reads these, so all parts move together.
+export const U = {
+  uT:{value:0}, uA:{value:0}, uV:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
+  uEff:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
+  uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0},
+  uSee:{value:0}, uSept:{value:0},
+  cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
+  apex:{value:new THREE.Vector3()}, avc:{value:new THREE.Vector3()}, avn:{value:new THREE.Vector3()}, sn:{value:new THREE.Vector3()}, sc:{value:new THREE.Vector3()},
+};
+
+const COL = {
+  wall:0x7e2620, valve:0xeadcc4, pap:0x7a2420, avx:0xeadcc4, cor:0x9c2a22, vein:0x3b2f5c, aorta:0xd7a293, cava:0x4a3458,
+  pa:0xc99488, pv:0x9a5a62, peri:0xe9d9b0, lung:0xd6a6a4, air:0xe5ddd0, patree:0xb98a86, pvtree:0x8d5a62,
+  thymus:0xd9c08a, eso:0xc98c7c, bone:0xe6dcc4, diaph:0x9b4a3a, cond:0xffd24a, dev:0xd8dde3};
+const TEACH = {aorta:0xd23a2e, cava:0x3d5bd0, pa:0x4a64d8, pv:0xd04a40, cor:0xe0332a, vein:0x3d5bd0, patree:0x4a64d8, pvtree:0xd04a40};
+// cut faces: what you would see in a sliced specimen
+const CAP = {wall:0x8a2a22, pap:0x8a2a22, valve:0xe6d6b8, cor:0x4a0c0c, vein:0x24142e, aorta:0x4a1512, cava:0x2c1428, pa:0x3a1420, pv:0x4a1512,
+  peri:0xf0e2b8, lung:0xc98f8c, air:0xe5ddd0, thymus:0xd9c08a, eso:0xc98c7c, bone:0xd8c9a6, diaph:0x9b4a3a, avx:0xe6d6b8, patree:0xb98a86, pvtree:0x8d5a62};
+
+const DEFORM = `
+uniform float uT,uA,uV,uEff,uCol,uQA,uQV,uRVd,uSept; uniform vec4 uDil,uKin; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
+attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;
+vec4 chw(vec3 p){ vec4 d=vec4(distance(p,cRA),distance(p,cRV),distance(p,cLA),distance(p,cLV)); vec4 w=exp(-d*d/7.0); return w/(w.x+w.y+w.z+w.w+1e-4); }
+vec3 deform(vec3 p){
+  float s=dot(p-avc,avn);
+  float fade=1.0-smoothstep(4.0,7.5,length(p-avc));
+  float wV=(1.0-smoothstep(-0.6,0.8,s))*fade, wA=smoothstep(-0.6,0.8,s)*fade;
+  vec4 cw=chw(p);
+  float kin=1.0; if(uKin!=vec4(1.0)){ int te=int(aw.y*255.0+0.5); kin = te==1?uKin.y: te==2?uKin.z: te==3?uKin.w: 1.0; }
+  vec3 q=p;
+  q += ((p-cRA)*uDil.x*cw.x + (p-cRV)*uDil.y*cw.y + (p-cLA)*uDil.z*cw.z + (p-cLV)*uDil.w*cw.w)*fade;
+  // RV pressure overload: free wall bulges and the septum flattens toward the LV
+  q += normalize(p-cRV+vec3(1e-4))*uRVd*cw.y*fade*0.9;
+  q += sn*uRVd*0.35*exp(-pow(dot(p-sc,sn),2.0)/1.2)*wV;
+  // thick septum (hypertrophic cardiomyopathy): push septal surfaces apart from the mid-septal plane
+  float sd=dot(p-sc,sn); q += sn*sign(sd)*uSept*exp(-sd*sd/1.4)*wV*(1.0-smoothstep(1.5,4.0,length(cross(p-apex,normalize(avc-apex)))));
+  vec3 ax=normalize(avc-apex); vec3 r=q-apex; float h=dot(r,ax); vec3 rad=r-ax*h;
+  q -= uV*kin*wV*(rad*0.15 + ax*h*0.05);
+  q -= ax*uV*0.32*smoothstep(-0.6,0.9,s)*fade*(1.0-smoothstep(2.5,5.0,s));   // AV plane descends in systole
+  vec3 ac=(cw.x*cRA+cw.z*cLA)/(cw.x+cw.z+1e-4);
+  q -= uA*0.13*wA*(q-ac)*(cw.x+cw.z);
+  q -= uCol*(1.0-uV)*(cw.x+cw.y)*(q-mix(cRA,cRV,0.5))*0.16*fade;
+  q += uQA*wA*0.05*vec3(sin(uT*37.0+p.x*3.1),sin(uT*41.0+p.y*2.7),sin(uT*33.0+p.z*3.3));
+  q += uQV*wV*0.07*vec3(sin(uT*29.0+p.y*4.1),sin(uT*35.0+p.z*3.7),sin(uT*31.0+p.x*4.3));
+  q += uSwing*fade;
+  return q;
+}
+`;
+const FRAG_HEAD = `uniform float uT,uTeach,uSee; uniform vec4 uInf,uHiCh,uHiTe; varying vec4 vAw; varying vec3 vOP;
+float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+`;
+
+function heartMat(cat) {
+  const isWall = cat === 'wall' || cat === 'pap';
+  const m = new THREE.MeshPhysicalMaterial({color:COL[cat], roughness:isWall ? 0.5 : 0.42, metalness:0, side:THREE.DoubleSide,
+    clearcoat:isWall ? 0.55 : 0.35, clearcoatRoughness:0.28, sheen:isWall ? 0.4 : 0.2, sheenRoughness:0.6, sheenColor:new THREE.Color(0xff9a8a)});
+  m.userData.cat = cat;
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = DEFORM + sh.vertexShader
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'peri' ? '\n transformed += normal*uEff;' : ''));
+    let body = `#include <color_fragment>
+      float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;`;
+    if (cat === 'wall') body += `
+      int ch = int(vAw.x*255.0+0.5), te = int(vAw.y*255.0+0.5);
+      float fat = vAw.z;
+      float nz = vn(vOP*6.0)*0.6 + vn(vOP*14.0)*0.4;
+      // epicardial fat: lobulated yellow along the grooves and vessels
+      float fm = smoothstep(0.55, 0.85, fat + (nz-0.5)*0.35);
+      vec3 fatc = mix(vec3(0.66,0.5,0.27), vec3(0.78,0.62,0.36), vn(vOP*9.0));
+      if(gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb, fatc*(0.55+0.45*ao), fm*0.75);
+      // muscle grain
+      float st = 0.5+0.5*sin(dot(vOP, vec3(7.0,11.0,5.0)) + 2.0*vn(vOP*3.0));
+      diffuseColor.rgb *= 0.9 + 0.12*st*(1.0-fm);
+      if(!gl_FrontFacing) diffuseColor.rgb = vec3(0.62,0.2,0.18)*(0.45+0.55*ao)*(0.85+0.3*nz);   // endocardium
+      // infarct territory: pale, mottled, dusky edge
+      float inf = te==1?uInf.y: te==2?uInf.z: te==3?uInf.w: 0.0;
+      if(inf>0.0){ float mot = vn(vOP*5.0); vec3 ic = mix(vec3(0.62,0.46,0.42), vec3(0.42,0.24,0.3), mot); diffuseColor.rgb = mix(diffuseColor.rgb, ic*(0.5+0.5*ao), inf*0.85*(0.6+0.4*mot)); }
+      vec3 tc[4]; tc[0]=vec3(0.95,0.62,0.3); tc[1]=vec3(0.3,0.5,0.95); tc[2]=vec3(0.95,0.88,0.35); tc[3]=vec3(0.92,0.3,0.3);
+      float hc = ch==0?uHiCh.x: ch==1?uHiCh.y: ch==2?uHiCh.z: uHiCh.w;
+      if(uTeach>0.5) diffuseColor.rgb = mix(diffuseColor.rgb, tc[ch]*(0.45+0.55*ao), 0.75);
+      if(hc>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, tc[ch]*(0.5+0.5*ao), 0.7*hc);
+      vec3 ttc[4]; ttc[0]=vec3(1.0); ttc[1]=vec3(0.25,0.85,0.45); ttc[2]=vec3(1.0,0.65,0.15); ttc[3]=vec3(0.35,0.45,1.0);
+      float ht = te==1?uHiTe.y: te==2?uHiTe.z: te==3?uHiTe.w: 0.0;
+      if(ht>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, ttc[te]*(0.5+0.5*ao), 0.7*ht);`;
+    else if (cat === 'pap') body += `diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0);`;
+    else if (cat === 'cor' || cat === 'vein') body += `diffuseColor.rgb *= 0.85 + 0.25*vn(vOP*4.0);`;
+    else if (cat === 'lung' || cat === 'patree' || cat === 'pvtree') body += `diffuseColor.rgb *= 0.8 + 0.3*vn(vOP*3.0) + 0.15*vn(vOP*11.0);`;
+    else body += `diffuseColor.rgb *= 0.92 + 0.12*vn(vOP*5.0);`;
+    if (cat === 'peri') body += `float fr = 1.0-abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.a *= 0.3 + 0.5*fr; diffuseColor.rgb = mix(vec3(0.95,0.84,0.5), vec3(1.0,0.93,0.7), fr);`;
+    sh.fragmentShader = FRAG_HEAD + sh.fragmentShader.replace('#include <color_fragment>', body);
+  };
+  m.customProgramCacheKey = () => 'h-' + cat;
+  return m;
+}
+
+let renderer, scene, camera, controls, capGroup, root, dirL, envTex;
+export const get = () => ({renderer, scene, camera, controls, root});
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+
+function envMap() {
+  // soft studio: a few large bright panels give the wet, glistening highlights
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x101418);
+  const mk = (w, h, c, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m); };
+  mk(20, 10, 0xffffff, 0, 18, 10); mk(14, 14, 0xffe6d8, -18, 6, 8); mk(14, 14, 0xd8e6ff, 18, 4, -6); mk(30, 10, 0x553b33, 0, -18, 0); mk(10, 10, 0xffffff, 6, 8, 20);
+  const pm = new THREE.PMREMGenerator(renderer); const t = pm.fromScene(sc, 0.04).texture; pm.dispose(); return t;
+}
+
+export async function init(stage, onProgress) {
+  renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.localClippingEnabled = true;
+  stage.prepend(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
+  envTex = envMap(); scene.environment = envTex;
+  camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 7; controls.maxDistance = 120; controls.rotateSpeed = 0.8;
+  scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a1d1b, 0.55));
+  dirL = new THREE.DirectionalLight(0xfff1e6, 1.6); scene.add(dirL); scene.add(dirL.target);
+  const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
+  root = new THREE.Group(); scene.add(root);
+  capGroup = new THREE.Group(); scene.add(capGroup);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=1').then(r => r.json()), fetch('lmk.json?v=1').then(r => r.json())]);
+  S.lmk = lmk;
+  for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc']) U[k].value.copy(V3(lmk[k]));
+  const buf = await fetchBin(onProgress);
+  let off = 0;
+  for (const p of meta) {
+    const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6; off = (off + 3) & ~3;
+    const I = p.w ? new Uint32Array(buf.slice(off, off + p.t * 12)) : new Uint16Array(buf.slice(off, off + p.t * 6)); off += p.t * (p.w ? 12 : 6); off = (off + 3) & ~3;
+    const A = new Uint8Array(buf, off, p.v * p.a); off += p.v * p.a; off = (off + 3) & ~3;
+    const pos = new Float32Array(p.v * 3), sc = [0,1,2].map(k => (p.hi[k] - p.lo[k]) / 65535);
+    for (let i = 0; i < p.v * 3; i++) pos[i] = p.lo[i % 3] + q[i] * sc[i % 3];
+    const aw = new Uint8Array(p.v * 4);
+    for (let i = 0; i < p.v; i++) { if (p.a === 4) { aw[i*4] = A[i*4]; aw[i*4+1] = A[i*4+1]; aw[i*4+2] = A[i*4+2]; aw[i*4+3] = A[i*4+3]; } else aw[i*4+3] = A[i] ?? 255; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true));
+    g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
+    addPart(p, g);
+  }
+  addAorticValve();
+  window.addEventListener('resize', resize); new ResizeObserver(resize).observe(stage); resize();
+  setView('front', true);
+  applyVis();
+  return {meta, lmk};
+}
+
+async function fetchBin(onProgress) {
+  let res = null;
+  try { res = await fetch('heart.bin?v=1'); if (!res.ok) res = null; } catch (e) { res = null; }
+  if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
+    onProgress(0.3);
+    const b64 = (await import('./heartbin.js')).default; onProgress(0.6);
+    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+  }
+  const total = +res.headers.get('content-length') || 5522636;
+  if (!res.body || !res.body.getReader) return res.arrayBuffer();
+  const rd = res.body.getReader(), chunks = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(1, got / total)); }
+  const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out.buffer;
+}
+
+const MATS = {};
+function matFor(cat) {
+  if (MATS[cat]) return MATS[cat];
+  const m = heartMat(cat);
+  if (cat === 'peri') { m.transparent = true; m.opacity = 0.6; m.depthWrite = false; m.clearcoat = 0.25; m.side = THREE.FrontSide; m.roughness = 0.35; m.sheen = 0; m.envMapIntensity = 0.2; m.emissive = new THREE.Color(0x4a3c14); }
+  if (cat === 'lung') { m.transparent = true; m.opacity = 0.5; m.depthWrite = false; }
+  return (MATS[cat] = m);
+}
+export function addPart(p, g, matOverride) {
+  const mat = matOverride || matFor(p.c);
+  const mesh = new THREE.Mesh(g, mat);
+  mesh.userData = {id:p.id, name:p.n, cat:p.c};
+  mesh.renderOrder = p.c === 'peri' ? 5 : p.c === 'lung' ? 6 : 1;
+  root.add(mesh); S.meshes.push(mesh); S.parts.push(p);
+  return mesh;
+}
+
+function addAorticValve() {
+  // BodyParts3D has no aortic valve, so three semilunar cusps are drawn at the measured aortic root.
+  const c = V3(S.lmk.AV), n = V3(S.lmk.AVn).normalize(), r = 1.05;
+  const g = new THREE.Group(); g.userData.drawn = true;
+  const u = new THREE.Vector3(1, 0, 0).cross(n).normalize(), w = new THREE.Vector3().crossVectors(n, u);
+  const cusps = [];
+  for (let k = 0; k < 3; k++) {
+    const a0 = k * 2 * Math.PI / 3, a1 = a0 + 2 * Math.PI / 3, N = 16, M = 8, pos = [], idx = [];
+    for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) {
+      const a = a0 + (a1 - a0) * i / N, t = j / M;                // t: 0 at the wall, 1 at the free edge (centre)
+      const belly = Math.sin(Math.PI * i / N);
+      const rr = r * (1 - t * (0.92 + 0.0 * belly));
+      const h = -0.55 * belly * Math.sin(Math.PI * t * 0.9) + 0.1 * t;   // pocket dips toward the ventricle
+      const p = c.clone().addScaledVector(u, Math.cos(a) * rr).addScaledVector(w, Math.sin(a) * rr).addScaledVector(n, h + 0.25);
+      pos.push(p.x, p.y, p.z);
+    }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+    const aw = new Uint8Array((N + 1) * (M + 1) * 4).fill(0); for (let i = 3; i < aw.length; i += 4) aw[i] = 200;
+    geo.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true)); geo.computeVertexNormals();
+    geo.userData.base = Float32Array.from(pos);
+    const mesh = addPart({id:'AVX' + k, n:'Aortic valve cusp (drawn)', c:'avx'}, geo);
+    cusps.push(mesh);
+  }
+  S.aortic = {cusps, c, n, u, w, r, stenosis:0};
+}
+// open the aortic cusps toward the wall in systole (open 0..1), stiff and calcified with stenosis
+export function setAorticOpen(open) {
+  const A = S.aortic; if (!A) return;
+  const o = open * (1 - 0.8 * A.stenosis);
+  for (const m of A.cusps) {
+    const pos = m.geometry.attributes.position, b = m.geometry.userData.base;
+    for (let i = 0; i < pos.count; i++) {
+      const p = new THREE.Vector3(b[i*3], b[i*3+1], b[i*3+2]).sub(A.c);
+      const h = p.dot(A.n), rad = p.clone().addScaledVector(A.n, -h), rl = rad.length();
+      const t = 1 - rl / A.r;                                   // 0 at wall, ~1 at centre
+      const nr = rl + (A.r * 0.93 - rl) * o * Math.min(1, t * 1.6);
+      const nh = h + o * t * 0.9;
+      const q = rl > 1e-4 ? rad.multiplyScalar(nr / rl) : rad;
+      pos.setXYZ(i, A.c.x + q.x + A.n.x * nh, A.c.y + q.y + A.n.y * nh, A.c.z + q.z + A.n.z * nh);
+    }
+    pos.needsUpdate = true; m.geometry.computeVertexNormals();
+  }
+}
+
+export function resize() {
+  const el = renderer.domElement.parentElement; const w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w / h < 0.8 ? 46 : 34; camera.updateProjectionMatrix();
+}
+
+// ---------------------------------------------------------------- visibility, highlight, see-through
+export function applyVis() {
+  for (const m of S.meshes) {
+    const c = m.userData.cat, lay = LAYERS.find(l => l.cats.includes(c));
+    let vis = lay ? S.layer[lay.id] : true;
+    if (S.hidden.has(m.userData.id)) vis = false;
+    if (S.iso && !S.iso.has(m.userData.id)) vis = false;
+    if (m.userData.forceShow) vis = true;
+    m.visible = vis;
+  }
+  // see-through: glassy heart muscle and great vessels so valves, conduction system, clots and devices show inside
+  for (const [k, op] of [['wall', 0.26], ['pap', 0.4], ['aorta', 0.3], ['cava', 0.3], ['pa', 0.3], ['pv', 0.35]]) if (MATS[k]) {
+    const m = MATS[k]; if (m.transparent !== S.see) m.needsUpdate = true; m.transparent = S.see; m.opacity = S.see ? op : 1; m.depthWrite = !S.see; }
+  U.uTeach.value = S.teach ? 1 : 0;
+  for (const [cat, c] of Object.entries(TEACH)) if (MATS[cat]) MATS[cat].color.setHex(S.teach ? c : COL[cat]);
+  buildCaps();
+}
+
+// ---------------------------------------------------------------- cutaway with solid cut faces (stencil caps)
+export function setCut(on, n, d, name) {
+  S.cut.on = on; if (n) S.cut.n.copy(n).normalize(); if (d !== undefined) S.cut.d = d; S.cut.name = name || S.cut.name;
+  clipPlane.normal.copy(S.cut.n); clipPlane.constant = S.cut.d;
+  const planes = on ? [clipPlane] : [];
+  for (const m of Object.values(MATS)) { m.clippingPlanes = planes; m.needsUpdate = true; }
+  for (const m of S.extraMats || []) { m.clippingPlanes = planes; m.needsUpdate = true; }
+  buildCaps();
+}
+export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
+let caps = [];
+function buildCaps() {
+  for (const o of caps) { capGroup.remove(o); o.geometry?.dispose?.(); }
+  caps = [];
+  for (const m of S.meshes) if (m.userData.stencil) { m.userData.stencil.forEach(s => m.remove(s)); m.userData.stencil = null; }
+  if (!S.cut.on || S.see) return;
+  const groups = {};
+  for (const m of S.meshes) if (m.visible && CAP[m.userData.cat] !== undefined && !m.material.transparent) (groups[m.userData.cat] ||= []).push(m);
+  let order = 10;
+  for (const [cat, list] of Object.entries(groups)) {
+    for (const m of list) {
+      const mk = (side, op) => { const mat = new THREE.MeshBasicMaterial({side, colorWrite:false, depthWrite:false, depthTest:false,
+          stencilWrite:true, stencilFunc:THREE.AlwaysStencilFunc, stencilFail:op, stencilZFail:op, stencilZPass:op, clippingPlanes:[clipPlane]});
+        mat.onBeforeCompile = m.material.onBeforeCompile; mat.customProgramCacheKey = () => 'st-' + m.userData.cat;
+        // the stencil copy must deform exactly like the visible mesh
+        mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, U); sh.vertexShader = DEFORM + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);'); };
+        const s = new THREE.Mesh(m.geometry, mat); s.renderOrder = order; s.raycast = () => {}; return s; };
+      const b = mk(THREE.BackSide, THREE.IncrementWrapStencilOp), f = mk(THREE.FrontSide, THREE.DecrementWrapStencilOp);
+      m.add(b, f); m.userData.stencil = [b, f];
+    }
+    const cm = new THREE.MeshStandardMaterial({color:CAP[cat], roughness:0.7, metalness:0, stencilWrite:true, stencilRef:0,
+      stencilFunc:THREE.NotEqualStencilFunc, stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilZPass:THREE.ReplaceStencilOp,
+      polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1});
+    if (cat === 'wall' || cat === 'pap') {
+      cm.onBeforeCompile = sh => {
+        sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW = (modelMatrix*vec4(position,1.0)).xyz;');
+        sh.fragmentShader = 'varying vec3 vW;\nfloat h3(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55);}\n' + sh.fragmentShader.replace('#include <color_fragment>',
+          `#include <color_fragment>
+           vec3 q = vW*7.0; vec3 i = floor(q), fr = fract(q); fr = fr*fr*(3.0-2.0*fr);
+           float n = mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),fr.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),fr.x),fr.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),fr.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),fr.x),fr.y),fr.z);
+           diffuseColor.rgb *= 0.84 + 0.22*n + 0.05*h3(floor(vW*40.0));`);
+      };
+    }
+    const cap = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), cm);
+    cap.renderOrder = order + 0.5; cap.onAfterRender = r => r.clearStencil();
+    capGroup.add(cap); caps.push(cap);
+    for (const m of list) m.renderOrder = order + 0.6;
+    order += 1;
+  }
+  placeCaps();
+}
+function placeCaps() {
+  const p = clipPlane.coplanarPoint(new THREE.Vector3());
+  for (const c of caps) { c.position.copy(p); c.lookAt(p.clone().sub(clipPlane.normal)); }
+}
+
+// ---------------------------------------------------------------- camera views
+export const VIEWS = {
+  front:{dir:[0,0.12,1], label:'Front'}, back:{dir:[0,0.1,-1], label:'Back'}, left:{dir:[1,0.1,0.1], label:'Left side'},
+  right:{dir:[-1,0.1,0.1], label:'Right side'}, base:{dir:[-0.37,0.5,-0.78], label:'From above (base)'}, apex:{dir:[0.55,-0.6,0.55], label:'Apex'},
+  below:{dir:[0.05,-1,0.25], label:'Underside'},
+  peview:{dir:[0.05,0.45,1], label:'Pulmonary arteries', hidden:true},
+};
+let tween = null;
+export function setView(name, now, dist) {
+  const v = VIEWS[name]; if (!v) return;
+  const d = new THREE.Vector3(...v.dir).normalize();
+  flyTo(new THREE.Vector3(0, 0.9, 0), d, dist || defaultDist(), now);
+}
+export function defaultDist() { const a = camera.aspect; return a < 0.8 ? 27 + 10 * Math.max(0, a - 0.55) : 33; }
+export function flyTo(target, dir, dist, now) {
+  const toPos = target.clone().addScaledVector(dir.clone().normalize(), dist);
+  if (Math.abs(dir.clone().normalize().y) > 0.97) toPos.z += 0.01;
+  if (now) { camera.position.copy(toPos); controls.target.copy(target); controls.update(); return; }
+  tween = {t:0, p0:camera.position.clone(), t0:controls.target.clone(), p1:toPos, t1:target.clone()};
+}
+export function tick(dt) {
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / 0.7); const e = tween.t < 0.5 ? 2 * tween.t * tween.t : 1 - Math.pow(-2 * tween.t + 2, 2) / 2;
+    camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e);
+    if (tween.t >= 1) tween = null;
+  }
+  controls.update();
+  dirL.position.copy(camera.position).add(new THREE.Vector3(6, 12, 4)); dirL.target.position.copy(controls.target);
+  renderer.render(scene, camera);
+}
+
+// ---------------------------------------------------------------- picking
+const ray = new THREE.Raycaster();
+const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+export function pickAt(x, y) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1), camera);
+  if (S.cut.on) ray.params.Mesh = {};
+  const cands = []; root.traverse(o => { if (o.isMesh && o.userData.name && shown(o) && !(S.see && o.userData.cat === 'wall') && o.userData.cat !== 'peri') cands.push(o); });
+  const hits = ray.intersectObjects(cands.filter(o => !(S.see && ['aorta','cava','pa','pv'].includes(o.userData.cat))), false)
+    .filter(h => !S.cut.on || clipPlane.distanceToPoint(h.point) >= -0.02);
+  return hits[0] || null;
+}
+export function project(v) {
+  const p = v.clone().project(camera), r = renderer.domElement;
+  return {x:(p.x + 1) / 2 * r.clientWidth, y:(1 - p.y) / 2 * r.clientHeight, behind:p.z > 1};
+}
+export function chamberAt(point) {
+  // nearest-centre chamber name for a point on the wall
+  let best = 0, bd = 1e9; ['cRA','cRV','cLA','cLV'].forEach((k, i) => { const d = point.distanceTo(U[k].value); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
