@@ -2840,5 +2840,247 @@ setInterval(()=>{if(!CAPS.on)return;const k=[clipPlane.normal.toArray().map(x=>x
 {const _ac=applyCut;applyCut=function(){_ac();capMode(CUT==='cor'||CUT==='ax');CAPS.key=''}}
 {const _vr=viewReset;viewReset=function(){capMode(false);_vr()}}
 </script>
+<script>/* ===== ane.js: more ischemic strokes, aneurysm scenarios with realistic treatments, highlight of affected areas ===== */
+
+/* ---------- 1. more ischemic stroke presets ---------- */
+const AI=(summary,findings,teaching)=>({summary,findings,teaching});
+PRE.isch.push(
+ ['rm2s','Right M2 superior division: neglect',{kind:'ischemic',occl:['R_M2s'],ai:AI('A medium vessel clot in the non-dominant hemisphere: weakness of the left face and arm with neglect, but no aphasia.',
+  ['Left face and arm weaker than the leg','Left-sided neglect: ignores the left side of space and of the body, may deny the weakness (anosognosia)','Eyes deviated to the right, toward the lesion','Speech fluent; may be flat (aprosody)'],
+  ['Right hemisphere strokes are under-called because there is no aphasia. Neglect is disabling and a big fall risk.','Medium vessel occlusion (M2 to M3): IV thrombolysis within 4.5 h. Two 2025 trials (ESCAPE-MeVO, DISTAL) found no benefit from routine thrombectomy for distal and medium vessel clots.'])}],
+ ['aica','Left AICA: lateral pontine syndrome',{kind:'ischemic',occl:['L_AICA'],ai:AI('The anterior inferior cerebellar artery feeds the lateral pons, the middle cerebellar peduncle and, through the labyrinthine artery, the inner ear.',
+  ['Sudden left-sided hearing loss and tinnitus (labyrinthine artery)','Vertigo, vomiting, nystagmus','Left facial weakness (CN VII nucleus) and left facial numbness','Left limb ataxia','Left Horner syndrome; loss of pain and temperature on the right body'],
+  ['Sudden one-sided hearing loss with vertigo can be a stroke, not just labyrinthitis.','HINTS exam (head impulse, nystagmus, test of skew) done by a trained examiner beats early MRI: DWI misses up to 1 in 5 posterior circulation strokes in the first 24 to 48 h.'])}],
+ ['vadis','Left vertebral artery dissection: Wallenberg',{kind:'ischemic',occl:['L_VAp','L_PICA'],ai:AI('A tear in the wall of the left vertebral artery (neck twist, chiropractic, trauma, even coughing) occludes it and cuts off PICA and the lateral medulla.',
+  ['Left posterior neck or occipital pain, often days before the stroke','Vertigo, vomiting, nystagmus, falls to the left','Hoarseness and trouble swallowing (nucleus ambiguus): aspiration risk','Left Horner syndrome; loss of pain and temperature on the left face and the right body','Left limb ataxia; hiccups'],
+  ['CTA or MRA of the neck shows the tapered, flame-shaped or string-like lumen; MRI fat-saturated T1 shows the mural hematoma.','Antiplatelet or anticoagulant for 3 to 6 months: they performed similarly in CADISS and TREAT-CAD. Thrombolysis can still be given in the window.','Keep NPO until a formal swallow screen.'])}],
+ ['perch','Artery of Percheron: both thalami',{kind:'ischemic',occl:['L_th0','L_th1','R_th0','R_th1'],ai:AI('A single trunk from one P1 supplies both paramedian thalami (and often the top of the midbrain). One clot infarcts both sides.',
+  ['Sudden coma or deep sleepiness with no hemiparesis','Vertical gaze palsy, pupil changes','Confusion and severe memory loss when awake','Often mistaken for an overdose or a metabolic coma'],
+  ['This model colours both whole thalami; a real Percheron infarct takes the medial (paramedian) part, sometimes with the top of the midbrain.','The CT is often normal early; MRI DWI shows bright bilateral paramedian thalami, sometimes a V shape into the midbrain.','Think of it in unexplained coma with eye movement problems; CTA may show nothing because the artery is tiny.'])}],
+ ['thl','Left thalamic lacune: pure sensory',{kind:'ischemic',occl:['L_th0','L_th1'],ai:AI('The thalamogeniculate branch of the PCA feeds the sensory relay nuclei (VPL and VPM). A small infarct there gives numbness of the whole right side.',
+  ['Numbness of the right face, arm and leg, splitting exactly at the midline','No weakness, no aphasia','Weeks to months later: burning pain on that side (Dejerine-Roussy thalamic pain syndrome)'],
+  ['The model colours the whole left thalamus; the real infarct is small, in the lateral (VPL/VPM) part.','Pure sensory stroke is easy to dismiss: check sensation carefully on both sides.','Thalamic pain: amitriptyline, gabapentin or pregabalin; usual opioids work poorly.'])}],
+ ['tand','Left tandem occlusion: carotid and M1',{kind:'ischemic',occl:['L_ICA','L_M1p'],ai:AI('Two clots in series: the cervical carotid is occluded (usually a ruptured plaque) and a piece has broken off into the M1.',
+  ['Right hemiplegia, global aphasia, left gaze deviation, right hemianopia','Collaterals through the circle of Willis are poor because the carotid is also blocked'],
+  ['Thrombectomy works but is harder: the catheter must cross the neck occlusion first. Many centres stent the carotid in the same session; this needs antiplatelets, which slightly raises bleeding risk.','IV thrombolysis is still given if eligible.'])}],
+ ['emb','Embolic showers from atrial fibrillation',{kind:'ischemic',occl:['R_M2i','L_P2'],ai:AI('Clots from the left atrial appendage scatter into several territories at once: here the right MCA inferior division and the left PCA.',
+  ['Left hemineglect and a left visual field cut (right MCA)','Right homonymous hemianopia (left PCA)','Irregularly irregular pulse'],
+  ['Infarcts in more than one territory, especially both hemispheres or front and back, point to an embolic source: heart (AF, recent MI, endocarditis, valve), or aortic arch.','Fever, murmur or embolic skin signs: suspect endocarditis. Draw blood cultures; thrombolysis is contraindicated.','Start a DOAC early: ELAN showed starting within 48 h for minor or moderate strokes, and on day 6 or 7 for major strokes, was as safe as waiting longer. No heparin bridge.'])}],
+ ['rcad','Right carotid dissection with Horner',{kind:'ischemic',occl:['R_ICA','R_M2s'],ai:AI('A tear in the right internal carotid wall in a younger patient. The wall hematoma narrows or blocks the artery and stretches the sympathetic fibres wrapped around it.',
+  ['Right neck, face or eye pain, often after neck strain','Right partial Horner: small pupil and droopy lid, sweating spared (the sweat fibres travel with the external carotid)','Pulsatile tinnitus; sometimes a weak tongue (CN XII)','A piece of clot from the dissection has travelled to the right M2 (artery-to-artery embolism): left face and arm weakness, neglect'],
+  ['A painful Horner syndrome is a carotid dissection until proven otherwise: CTA or MRA of the neck.','Antithrombotic therapy for 3 to 6 months; thrombolysis and thrombectomy are used as for other strokes.'])}],
+ ['wake','Wake-up stroke: right M1, last seen 8 h ago',{kind:'ischemic',occl:['R_M1p'],lkw:480,ai:AI('Went to bed well and woke with a left hemiplegia. Last known well was 8 hours ago, so the clock starts then, not at waking.',
+  ['Left hemiplegia, left neglect, right gaze deviation','Too late for standard thrombolysis by the clock'],
+  ['Thrombolysis can still be given if MRI shows a DWI lesion with no matching FLAIR change (WAKE-UP trial), or if CT perfusion shows salvageable tissue up to 9 h (EXTEND).','Thrombectomy up to 24 h with imaging selection (DAWN, DEFUSE 3); even large cores benefit (SELECT2, ANGEL-ASPECT).'])}]
+);
+function preChips(g,el){el.innerHTML=PRE[g].map(([id,l])=>`<button class="chip" data-p="${id}">${esc(l)}</button>`).join('');
+ el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$$('.chip[data-p]').forEach(x=>x.classList.remove('on'));c.classList.add('on');const p=PRE[g].find(x=>x[0]===c.dataset.p);start(Object.assign({title:p[1]},JSON.parse(JSON.stringify(p[2]))))})}
+preChips('isch',$('#pre-isch'));
+
+/* ---------- 2. aneurysm scenarios ---------- */
+KIND.aneu={unitMin:43800,unitLbl:'Month',tmax:24,speeds:[[0.25,'1 week / s'],[1,'1 month / s'],[3,'3 months / s']],sp:1,
+ iv:[['obs','Observe: MRA follow-up, BP, stop smoking'],['coil','Endovascular coiling'],['sac','Stent-assisted coiling + DAPT'],['web','WEB device (intrasaccular)'],['fd','Flow diverter (Pipeline) + DAPT'],['clip','Microsurgical clipping']]};
+{const iv=KIND.sah.iv.filter(x=>x[0]!=='secure');KIND.sah.iv=[['coil','Endovascular coiling'],['sac','Stent-assisted coiling + DAPT'],['web','WEB device (intrasaccular)'],['fd','Flow diverter (Pipeline) + DAPT'],['clip','Microsurgical clipping'],['bp','SBP below 160 until secured'],...iv,['aed','Levetiracetam (short course)'],['txa','Tranexamic acid']]}
+PRE.ane=[
+ ['amca','Ruptured left MCA aneurysm with temporal hematoma',{kind:'sah',site:'L_MCA',hh:3,fisher:4,size:8,hema:28,ai:AI('A ruptured 8 mm aneurysm at the left MCA bifurcation has bled into the subarachnoid space and into the left temporal lobe.',
+  ['Thunderclap headache, then drowsiness','Right hemiparesis and aphasia from the temporal hematoma','Risk of uncal herniation if the hematoma grows'],
+  ['MCA bifurcation aneurysms often have branches coming off the neck, and a hematoma that needs removing: microsurgical clipping with evacuation is usually chosen.','Secure within 24 h; until then keep SBP below 160.'])}],
+ ['abt','Ruptured basilar tip aneurysm',{kind:'sah',site:'BAtip',hh:3,fisher:3,size:7,ai:AI('A ruptured 7 mm aneurysm at the top of the basilar artery, between the two posterior cerebral arteries.',
+  ['Thunderclap headache, vomiting, neck stiffness','Drowsy (Hunt and Hess 3)','Risk of hydrocephalus and brainstem ischemia'],
+  ['Posterior circulation aneurysms are deep and surrounded by brainstem perforators: endovascular treatment (coiling, or WEB or stent-assisted coiling for a wide neck) is strongly preferred over clipping.'])}],
+ ['apg','Poor-grade ACom rupture with IVH (Hunt and Hess 5)',{kind:'sah',site:'ACom',hh:5,fisher:4,size:6,start:0.5,ai:AI('A ruptured ACom aneurysm with thick subarachnoid blood and blood in the ventricles. Comatose on arrival.',
+  ['GCS about 6, extensor posturing','Acute hydrocephalus from intraventricular blood','Neurogenic stunned myocardium, troponin leak, pulmonary edema'],
+  ['EVD first: draining CSF often improves the grade a lot. Then decide on securing; many poor-grade patients now get early treatment and some do well.','Avoid over-draining before the aneurysm is secured (rebleed risk).'])}],
+ ['unrp','Unruptured 7 mm left PCom aneurysm (incidental)',{kind:'aneu',site:'L_PCom',size:7,unr:true,smoker:true,htn:true,age:58,ai:AI('Found on an MRI done for headaches. 58 years old, smoker, high blood pressure. Not ruptured.',
+  ['No symptoms from the aneurysm itself','Normal pupils and eye movements (a new CN III palsy would mean growth: urgent)'],
+  ['Rupture risk depends on size, site and patient factors (PHASES score). PCom aneurysms carry a higher risk than ICA aneurysms of the same size.','Options: observe with yearly imaging and risk-factor control, endovascular coiling, or microsurgical clipping. Decided together with the patient, weighing treatment risk (about 3 to 5%) against lifetime rupture risk.','Stopping smoking and controlling BP lower the risk of growth and rupture.'])}],
+ ['para','Large 14 mm left paraclinoid ICA aneurysm, vision loss',{kind:'aneu',site:'L_PARA',size:14,unr:true,htn:false,age:62,vision:true,ai:AI('A large aneurysm of the left ICA just above the cavernous sinus, next to the ophthalmic artery. It presses on the left optic nerve.',
+  ['Slowly worsening vision in the left eye; left relative afferent pupillary defect','Retro-orbital headache'],
+  ['Large wide-neck sidewall aneurysms are the classic use for a flow diverter: a dense braided stent that redirects flow so the sac clots off and shrinks over months (PUFS: about 87% completely occluded at 1 year, 95% at 5 years).','Needs dual antiplatelets for months. Coiling alone recurs often in large aneurysms and does not relieve mass effect.'])}]
+];
+(()=>{const hem=$('#pre-hem');const h=document.createElement('h2');h.textContent='Aneurysms';const d=document.createElement('div');d.className='chips';d.id='pre-ane';hem.after(h);h.after(d);preChips('ane',d)})();
+
+/* site geometry */
+const AROUTE={ACom:['L_ICA','L_ICAt','L_A1'],L_PCom:['L_ICA'],R_PCom:['R_ICA'],L_MCA:['L_ICA','L_ICAt','L_M1p','L_M1d'],R_MCA:['R_ICA','R_ICAt','R_M1p','R_M1d'],BAtip:['L_VAp','L_VAd','BA_lo','BA_up'],L_PARA:['L_ICA']};
+const ASTENT={ACom:['L_A1','L_A2'],L_PCom:['L_ICA','L_ICAt'],R_PCom:['R_ICA','R_ICAt'],L_MCA:['L_M1d','L_M2s'],R_MCA:['R_M1d','R_M2s'],BAtip:['BA_up','L_P1'],L_PARA:['L_ICA','L_ICAt']};
+const BIFUR=new Set(['ACom','L_MCA','R_MCA','BAtip']);
+const ASIZE0=6.4;
+function polyOf(ids){const P=[];for(const id of ids){const e=EI[id];if(!e)continue;for(const p of e.pts){if(!P.length||P[P.length-1].distanceTo(p)>0.05)P.push(p.clone())}}return P}
+function nearIdx(P,q){let bi=0,bd=1e9;P.forEach((p,i)=>{const d=p.distanceTo(q);if(d<bd){bd=d;bi=i}});return bi}
+{const _ap=aneuPos;aneuPos=function(site){const S=SC;let base;if(site==='L_PARA'){const o=EI.L_oph.pts[0];base=o.clone().add(V(-0.35,0.55,0.05).normalize().multiplyScalar(0.55))}else base=_ap(site);
+ const sz=S&&S.size?S.size:ASIZE0;if(sz<=ASIZE0+0.1)return base;const P=polyOf(AROUTE[site]||['L_ICA']);const q=P[nearIdx(P,base)];const d=base.clone().sub(q).normalize();return base.add(d.multiplyScalar(0.32*(sz/ASIZE0-1)))}}
+{const _an=aneuName;aneuName=function(s){return s==='L_PARA'?'the left paraclinoid (ophthalmic) ICA':_an(s)}}
+
+/* devices */
+const DEVM={plat:new THREE.MeshStandardMaterial({color:0xd8dce2,metalness:0.85,roughness:0.28}),ti:new THREE.MeshStandardMaterial({color:0xb9bec6,metalness:0.9,roughness:0.22}),
+ cath:new THREE.MeshStandardMaterial({color:0xf2f2ee,roughness:0.4}),guide:new THREE.MeshStandardMaterial({color:0x3a7bd5,roughness:0.35}),
+ stent:new THREE.MeshBasicMaterial({color:0xd6dde6,wireframe:true}),fd:new THREE.MeshBasicMaterial({color:0xaebccc,wireframe:true}),web:new THREE.MeshBasicMaterial({color:0xe1e6ec,wireframe:true}),
+ hema:new THREE.MeshStandardMaterial({color:0x6a0b16,emissive:0x2a0004,roughness:0.3})};
+const AD=new THREE.Group();AD.name='aneurysm devices';(G.dev||scene).add(AD);
+const ADS={key:'',o:{}};
+function aSeed(n){let s=n;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function adBuild(){const S=SC;for(const c of AD.children.slice()){AD.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose()})}ADS.o={};
+ const site=S.site,c=aneuPos(site),R=0.32*(S.size||ASIZE0)/ASIZE0;const P=polyOf(AROUTE[site]||['L_ICA']);const ni=nearIdx(P,c),q=P[ni];const d=q.clone().sub(c).normalize();
+ const tg=P[Math.min(P.length-1,ni+1)].clone().sub(P[Math.max(0,ni-1)]).normalize();
+ /* coils: a random walk packed inside the sac */
+ {const rnd=aSeed(97),pts=[c.clone()];let p=c.clone(),v=V(rnd()-0.5,rnd()-0.5,rnd()-0.5).normalize();for(let i=0;i<260;i++){v.add(V(rnd()-0.5,rnd()-0.5,rnd()-0.5).multiplyScalar(0.9)).normalize();let np=p.clone().addScaledVector(v,R*0.16);if(np.distanceTo(c)>R*0.8){v.add(c.clone().sub(np).normalize().multiplyScalar(1.6)).normalize();np=p.clone().addScaledVector(v,R*0.16)}pts.push(np);p=np}
+  const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),pts.length*3,Math.max(0.012,R*0.035),5,false);const m=new THREE.Mesh(g,DEVM.plat);m.userData={name:'Platinum coils',info:'Soft platinum coils packed into the aneurysm sac; blood inside clots and the sac is excluded from the circulation.'};AD.add(m);ADS.o.coil=m;ADS.coilN=g.index.count}
+ /* microcatheter and guide catheter along the route, ending in the sac */
+ {const Pc=P.slice(0,ni+1);Pc.push(q.clone().lerp(c,0.5),c.clone());const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Pc,false,'centripetal'),Pc.length*6,0.03,6,false);const m=new THREE.Mesh(g,DEVM.cath);m.userData={name:'Microcatheter',info:'A 0.017 to 0.021 inch microcatheter navigated over a microwire into the aneurysm.'};AD.add(m);ADS.o.cath=m;
+  const Pg=P.slice(0,Math.max(2,Math.min(ni,Math.round(P.length*0.35))));if(Pg.length>1){const gg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Pg,false,'centripetal'),Pg.length*6,0.075,8,false);const mg=new THREE.Mesh(gg,DEVM.guide);mg.userData={name:'Guide catheter',info:'Guide catheter parked in the ICA or vertebral artery, brought up from the femoral or radial artery.'};AD.add(mg);ADS.o.guide=mg}}
+ /* stent and flow diverter along the parent artery across the neck */
+ {const Ps=polyOf(ASTENT[site]||['L_ICA']);const si=nearIdx(Ps,c);const seg=[];let L0=0;for(let i=si;i>0&&L0<1.0;i--){L0+=Ps[i].distanceTo(Ps[i-1]);seg.unshift(Ps[i-1])}seg.push(Ps[si]);let L1=0;for(let i=si;i<Ps.length-1&&L1<1.0;i++){L1+=Ps[i].distanceTo(Ps[i+1]);seg.push(Ps[i+1])}
+  const e0=EI[(ASTENT[site]||['L_ICA'])[0]];const r=(e0?e0.r:0.15)*1.12;const cv=new THREE.CatmullRomCurve3(seg,false,'centripetal');
+  const st=new THREE.Mesh(new THREE.TubeGeometry(cv,26,r,8,false),DEVM.stent);st.userData={name:'Stent',info:'Self-expanding nitinol stent across the neck: it holds the coils inside the sac (stent-assisted coiling). Needs dual antiplatelets.'};AD.add(st);ADS.o.stent=st;
+  const fd=new THREE.Mesh(new THREE.TubeGeometry(cv,110,r*0.98,20,false),DEVM.fd);fd.userData={name:'Flow diverter',info:'Dense braided stent (about 30% metal coverage). It slows flow into the sac, the sac clots and shrinks over months, and the vessel wall grows over the neck.'};AD.add(fd);ADS.o.fd=fd}
+ /* WEB device */
+ {const g=new THREE.SphereGeometry(R*0.9,16,12);const m=new THREE.Mesh(g,DEVM.web);m.scale.set(1,0.85,1);m.position.copy(c);m.lookAt(q);m.userData={name:'WEB device',info:'Woven EndoBridge: a nitinol mesh basket that sits inside a wide-neck bifurcation aneurysm and disrupts flow at the neck, without a stent in the parent artery.'};AD.add(m);ADS.o.web=m}
+ /* clip */
+ {const gp=new THREE.Group();const w=new THREE.Vector3().crossVectors(d,tg).normalize();const t2=new THREE.Vector3().crossVectors(w,d).normalize();const L=Math.max(0.45,R*2.3);
+  for(const s of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(L,0.05,0.04),DEVM.ti);b.position.set(0,0,s*0.045);gp.add(b)}
+  const sp=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.025,8,16),DEVM.ti);sp.position.set(-L/2-0.06,0,0);gp.add(sp);const hb=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.14,10),DEVM.ti);hb.rotation.x=Math.PI/2;hb.position.set(-L/2-0.06,0,0);gp.add(hb);
+  const M=new THREE.Matrix4().makeBasis(t2,d,w);gp.quaternion.setFromRotationMatrix(M);gp.position.copy(c.clone().addScaledVector(d,R*0.82));gp.traverse(o=>{if(o.isMesh)o.userData={name:'Aneurysm clip',info:'Titanium clip closed across the aneurysm neck through a craniotomy; the sac collapses. Durable, with the lowest recurrence.'}});AD.add(gp);ADS.o.clip=gp}
+ /* hematoma (MCA rupture) */
+ {const s=site[0]==='L'?1:-1;const m=new THREE.Mesh(blob(V(0,0,0),[1,0.8,1.15],{seed:43,amp:0.12}),DEVM.hema);m.position.copy(c.clone().add(V(0.95*s,-0.55,-0.35)));m.userData={name:'Temporal lobe hematoma',info:'Blood forced into the temporal lobe by the aneurysm jet.'};AD.add(m);ADS.o.hema=m}
+ for(const c2 of AD.children)c2.traverse(o=>{if(o.isMesh)PICK.push(o)});AD.children.forEach(o=>o.visible=false)}
+
+const SECK={coil:'coiling',sac:'stent-assisted coiling',web:'a WEB device',clip:'clipping'};
+const SEFF={coil:120,sac:150,web:120,fd:180,clip:240,bp:360,aed:60,txa:360};
+const AEFF={obs:12,coil:0.003,sac:0.0035,web:0.003,fd:6,clip:0.006};
+const devEv=()=>{const S=SC;if(!S)return null;return S.events.filter(e=>e.type in SECK||e.type==='fd').sort((a,b)=>a.t-b.t)[0]||null};
+const aMin=t=>t*SC.unitMin;
+function fdOcc(S,t){const e=S.events.find(x=>x.type==='fd');if(!e||t<e.t)return 0;const dm=(t-e.t)*S.unitMin/43800;return 0.95*(1-Math.exp(-dm/5.5))}
+function aneState(S,t){const out={dev:null,te:0,fill:0,cath:false,occ:0,shrink:0,size:S.size||ASIZE0,recur:0};const e=devEv();
+ if(S.kind==='aneu'&&!S.events.some(x=>x.type!=='obs'&&x.t<=t)){const obs=S.events.find(x=>x.type==='obs');const g=(S.smoker&&!(obs&&obs.t<=t)?0.045:0.012);out.size+=g*Math.max(0,t-2)}
+ if(!e||t<e.t)return out;out.dev=e.type;out.te=e.t;const dt=aMin(t-e.t);out.cath=dt<150&&e.type!=='clip';out.fill=e.type==='coil'||e.type==='sac'?clamp(dt/60,0,1):0;
+ if(e.type==='coil'||e.type==='sac'){out.occ=out.fill*(S.size>10?0.85:0.95);const mo=dt/43800;const rr=e.type==='sac'?0.5:1;out.recur=S.kind==='aneu'?clamp((mo-4)/10,0,1)*(S.size>10?0.35:S.size>=7?0.2:0.1)*rr:0}
+ if(e.type==='web')out.occ=clamp(dt/60,0,1)*0.8+0.15*clamp(dt/43800/6,0,1);
+ if(e.type==='fd'){out.occ=fdOcc(S,t);out.shrink=0.4*out.occ}
+ if(e.type==='clip'){out.occ=dt>20?0.98:0;out.shrink=dt>20?0.45:0}
+ return out}
+function phases(S,size){const sz=size;let p=(S.htn?1:0)+((S.age||60)>=70?1:0)+(sz<7?0:sz<10?3:sz<20?6:10)+(S.prior?1:0)+(/PARA/.test(S.site)||/ICA/.test(S.site)?0:/MCA/.test(S.site)?2:4);const r={0:0.4,1:0.4,2:0.4,3:0.7,4:0.9,5:1.3,6:1.7,7:2.4,8:3.2,9:4.3,10:5.3,11:7.2}[p];return[p,r==null?17.8:r]}
+
+/* placement every time the mass model is applied */
+{const _am=applyMass;applyMass=function(a){_am(a);const S=SC;if(!S||(S.kind!=='sah'&&S.kind!=='aneu')){AD.visible=false;return}
+ if(ADS.key!==S._aid){ADS.key=S._aid;try{adBuild()}catch(er){console.warn(er)}}AD.visible=true;const t=S.t,st=aneState(S,t),o=ADS.o;
+ const PMA=PM.aneu,mt=PMA.material;PMA.visible=true;PMA.position.copy(aneuPos(S.site));const k=(st.size/ASIZE0)*(1-st.shrink);PMA.scale.setScalar(k);
+ mt.transparent=true;let col=S.kind==='aneu'?0xd0405a:t>evT('secure')?0x9aa3ad:0xc72a3e,op=1;
+ if(st.dev==='coil'||st.dev==='sac'||st.dev==='web'){col=0xb05a66;op=0.38}if(st.dev==='fd'){col=new THREE.Color(0xd0405a).lerp(new THREE.Color(0x5a2a22),st.occ).getHex();op=0.85}if(st.dev==='clip'&&st.occ>0){col=0x5b2730;op=1}
+ if(st.dev&&(st.dev==='coil'||st.dev==='sac')&&st.recur>0.02)col=new THREE.Color(col).lerp(new THREE.Color(0xd0405a),st.recur*1.6).getHex();
+ mt.color.setHex(col);mt.opacity=op;mt.depthWrite=op>0.9;mt.needsUpdate=true;
+ for(const kk in o)o[kk].visible=false;
+ if(st.dev==='coil'||st.dev==='sac'){o.coil.visible=true;o.coil.geometry.setDrawRange(0,Math.max(3,Math.floor(ADS.coilN*st.fill/3)*3))}
+ if(st.dev==='sac')o.stent.visible=true;if(st.dev==='fd')o.fd.visible=true;if(st.dev==='web')o.web.visible=true;if(st.dev==='clip')o.clip.visible=true;
+ if(st.cath){o.cath.visible=true;if(o.guide)o.guide.visible=true;if(st.dev==='fd'||st.dev==='sac')o.cath.visible=st.fill<1||st.dev==='fd'}
+ if(S.hema){const ev=S.events.find(x=>x.type==='clip');const V0=S.hema*(1+0.25*clamp(t/0.25,0,1));const vol=ev&&t>=ev.t+180/1440?3:V0;o.hema.visible=!S._zoom;o.hema.scale.setScalar(Math.cbrt(3*vol/(4*Math.PI)));o.hema.userData.info='Temporal lobe hematoma, about '+Math.round(vol)+' mL'+(vol<5?' after evacuation':'')}
+ PMA.userData.info=(S.kind==='aneu'?'Unruptured ':'Ruptured ')+st.size.toFixed(0)+' mm aneurysm at '+aneuName(S.site)+(st.dev?': treated with '+(SECK[st.dev]||'a flow diverter')+(st.occ?', '+Math.round(st.occ*100)+'% occluded':''):', untreated');
+ if(S.kind==='aneu'||S._zoom){PM.sah.visible=false}}}
+{const _vr=viewReset;viewReset=function(){if(SC)SC._zoom=false;_vr()}}
+
+/* interventions */
+const AMSG={coil:'Endovascular coiling: guide catheter in the ICA or vertebral artery, a microcatheter into the sac, then soft platinum coils packed in until contrast no longer fills it (Raymond-Roy 1). About 1 hour. Risks: clot on the coils (stroke, 3 to 5%), rupture during the procedure (1 to 3%).',
+ sac:'Stent-assisted coiling: a stent across the neck holds the coils in a wide-neck aneurysm. Needs aspirin plus clopidogrel or ticagrelor for months; in a ruptured aneurysm with an EVD this raises bleeding risk.',
+ web:'WEB device: a mesh basket placed inside a wide-neck bifurcation aneurysm. No parent-artery stent, so usually only short antiplatelet therapy.',
+ fd:'Flow diverter across the neck. The sac clots and shrinks over months; dual antiplatelets for 6 months or more.',
+ clip:'Microsurgical clipping through a craniotomy: the neck is dissected free and a titanium clip closed across it, checked with ICG angiography or intraoperative DSA. Perforators must be spared. Most durable result.',
+ obs:'Observation: MRA or CTA at 6 to 12 months then every 1 to 2 years, BP below 130/80, stop smoking, avoid heavy straining and stimulants. Growth means treat.',
+ bp:'Nicardipine or clevidipine infusion: SBP below 160 until the aneurysm is secured.',aed:'Levetiracetam for up to 7 days if at all; long courses of phenytoin worsen outcome after SAH.',
+ txa:'Tranexamic acid given. The ULTRA trial (2021) found no better outcome with early short-course TXA, so it is not routine; at most as a short bridge when securing is delayed.'};
+{const _iv=intervene;intervene=function(k){const S=SC;if(!S||(S.kind!=='sah'&&S.kind!=='aneu')||!(k in AMSG))return _iv(k);
+ const L=x=>{S.log.push([S.t,x]);CLDIRTY=true};const sec=devEv();
+ if((k in SECK||k==='fd')&&sec){L('Already treated with '+(SECK[sec.type]||'a flow diverter')+'. Retreatment is only for recurrence.');return}
+ if(S.kind==='sah'&&evT('secure')<=S.t&&(k in SECK||k==='fd')){L('Aneurysm already secured.');return}
+ if(k==='web'&&!BIFUR.has(S.site)){L('WEB device not suitable: it is made for wide-neck bifurcation aneurysms (MCA, basilar tip, ACom, ICA terminus), not sidewall aneurysms like this one.');return}
+ if(k==='clip'&&S.site==='BAtip'&&!S._clipOK){S._clipOK=1;L('Basilar tip clipping is possible but deep and risky (perforators to the brainstem and thalamus). Endovascular treatment is preferred. Press again to clip anyway.');return}
+ const ev=S.events;const push=ev.push;ev.push=function(...a){const r=Array.prototype.push.apply(this,a);for(const e of a)if(S.kind==='sah'&&e.type in SECK&&!this.some(x=>x.type==='secure'))Array.prototype.push.call(this,{t:e.t+(e.type==='clip'?150:60)/S.unitMin,type:'secure',by:e.type});return r};
+ try{_iv(k)}finally{if(ev.push!==push)delete ev.push}
+ const last=S.log[S.log.length-1];if(last&&(last[1]===k||last[1]===(TRN[k]||'')))last[1]=AMSG[k];else if(!last||!last[1].startsWith(AMSG[k].slice(0,20)))S.log.push([S.t,AMSG[k]]);
+ if(S.kind==='sah'&&k==='fd')S.log.push([S.t,'Ruptured aneurysm: a flow diverter alone does not protect against rebleeding for weeks, and the antiplatelets complicate an EVD. Usually reserved for blister or dissecting aneurysms, often with coils.']);
+ if(S.kind==='sah'&&k==='sac'&&S.events.some(e=>e.type==='evd'))S.log.push([S.t,'EVD and dual antiplatelets: EVD-related hemorrhage roughly doubles; place the EVD before the antiplatelet load when possible.']);
+ if(S.hema&&k==='clip')S.log.push([S.t,'The temporal hematoma is evacuated through the same craniotomy.']);
+ DIRTY=CLDIRTY=true;applyMass(true)}}
+Object.assign(TRN,{coil:'Endovascular coiling',sac:'Stent-assisted coiling',web:'WEB device',fd:'Flow diverter',clip:'Microsurgical clipping'});for(const[k,v]of[['obs','Observation'],['txa','Tranexamic acid'],['aed','Levetiracetam']])if(!TRN[k])TRN[k]=v;
+Object.assign(TLOOK,{coil:'Zoom on the aneurysm: platinum coils fill the sac, the catheter is still in place at the end of the case.',sac:'A stent now lines the parent artery across the neck and holds the coils in.',web:'A mesh basket sits inside the sac at the neck.',
+ fd:'The braided flow diverter lines the parent artery. Watch the sac darken (clotting) and shrink over the months.',clip:'The titanium clip closes the neck and the sac collapses.'});
+{const _tl=tlook;tlook=function(k){if(SC&&SC.kind==='aneu'&&k==='obs')return'With BP controlled and smoking stopped, growth slows. Compare the size with and without.';return _tl(k)}}
+const _effA=effT;effT=function(k){const S=SC;if(S&&S.kind==='aneu'&&AEFF[k]!=null)return AEFF[k];if(S&&S.kind==='sah'&&SEFF[k]!=null)return SEFF[k]/S.unitMin;return _effA(k)};
+function setTE(){const S=SC;for(const k in SEFF)TEFF[k]=S&&S.kind==='aneu'&&AEFF[k]!=null?AEFF[k]*43800:SEFF[k];if(S&&S.kind==='aneu')TEFF.obs=AEFF.obs*43800}
+
+/* numbers for the with/without banner */
+{const _tm=trMetrics;trMetrics=function(){const S=SC;if(!S||(S.kind!=='sah'&&S.kind!=='aneu'))return _tm();const st=aneState(S,S.t);const a=[];
+ if(S.kind==='aneu'){const[p,r]=phases(S,st.size);a.push('size '+st.size.toFixed(1)+' mm','sac occluded '+Math.round(st.occ*100)+'%','rupture risk over five years '+(st.dev?(st.occ>0.9?'<0.5':(r*(1-st.occ)).toFixed(1)):r.toFixed(1))+'%');if(S.vision)a.push('left eye vision '+visA(S,st));return a.join(', ')}
+ let b=_tm();const x=['sac occluded '+Math.round(st.occ*100)+'%','rebleed '+(rebleed(S.t)?'yes':'no')];if(S.hema){a.push();x.push('temporal hematoma '+Math.round(ADS.o.hema&&ADS.o.hema.visible?4/3*Math.PI*Math.pow(ADS.o.hema.scale.x,3):0)+' mL')}return(b?b+', ':'')+x.join(', ')}}
+function visA(S,st){const ev=S.events.find(e=>e.type==='clip'||e.type==='fd');let v=0.15;if(ev&&S.t>=ev.t){const mo=(S.t-ev.t);v=ev.type==='clip'?0.15+0.35*clamp(mo/3,0,1):0.15+0.35*clamp(st.shrink/0.3,0,1)}else v=Math.max(0.05,0.15-0.006*S.t);return v>=0.45?'20/40':v>=0.3?'20/70':v>=0.15?'20/200':'20/400'}
+
+/* clinical panel */
+{const _cl=clinical;clinical=function(){_cl();const S=SC;if(!S||(S.kind!=='sah'&&S.kind!=='aneu'))return;const el=$('#clin');const st=aneState(S,S.t);const[p,r]=phases(S,st.size);
+ const devName=st.dev?(st.dev==='fd'?'flow diverter':SECK[st.dev]):'none yet';
+ const rows=[['Aneurysm',st.size.toFixed(0)+' mm, '+aneuName(S.site).replace(/^the /,'')+(BIFUR.has(S.site)?' (bifurcation)':' (sidewall)')],['Treatment',devName],['Sac occlusion',st.dev?Math.round(st.occ*100)+'%'+((st.dev==='fd'?(st.occ>0.9?' (complete occlusion)':' (sac still partly filling, clotting)'):st.occ>0.92?' (Raymond-Roy 1, complete)':st.occ>0.75?' (Raymond-Roy 2, neck remnant)':' (Raymond-Roy 3, residual filling)')):'—'],
+  ['Antiplatelets',st.dev==='sac'||st.dev==='fd'?'aspirin + clopidogrel (check P2Y12 response)':st.dev==='web'?'short course or none':'none']];
+ if(st.recur>0.05)rows.push(['Follow-up angiogram','coil compaction, regrowth at the neck: retreatment needed']);
+ if(S.kind==='aneu'){rows.unshift(['PHASES score',p+' (rupture risk over 5 years about '+r+'%)'])}
+ if(S.hema)rows.push(['Temporal hematoma',Math.round(4/3*Math.PI*Math.pow(ADS.o.hema?ADS.o.hema.scale.x:0,3))+' mL']);
+ const tbl=`<h2>Aneurysm and treatment</h2><table>${rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join('')}</table>`;
+ if(S.kind==='sah'){const h2=[...el.querySelectorAll('h2')].find(h=>/^Expected deficits/.test(h.textContent));if(h2)h2.insertAdjacentHTML('beforebegin',tbl);else el.insertAdjacentHTML('beforeend',tbl);return}
+ const dvx=[...el.children].filter(c=>c.tagName==='DIV'&&/Drains, monitors/.test(c.textContent));const vit=[vitBox('GCS','15'),vitBox('BP',S.htn&&!S.events.some(e=>e.type==='obs'&&e.t<=S.t)?'152/94':'128/78',S.htn&&!S.events.some(e=>e.type==='obs'&&e.t<=S.t)?'warn':''),vitBox('Rupture risk, 5 years',st.dev?(st.occ>0.9?'<0.5%':(r*(1-st.occ)).toFixed(1)+'%'):r+'%',!st.dev&&r>2?'warn':'')];
+ if(S.vision)vit.push(vitBox('Left eye vision',visA(S,st),'warn'));
+ let h=`<div class="sum"><b>${esc(S.title||'')}</b><span class="note">${esc(fmtT(S.t))} since diagnosis</span></div><h2>Vitals and risk</h2><div class="vit">${vit.join('')}</div>`+tbl;
+ if(S.ai){h+=`<p class="sum">${esc(S.ai.summary)}</p><h2>What you would see</h2><ul class="l">${S.ai.findings.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+ const tx=['Shared decision: compare lifetime rupture risk (PHASES; ELAPSS for growth) with treatment risk (about 3 to 5% for coiling or clipping of an unruptured aneurysm, higher for posterior and large ones).',
+  'Coiling: less invasive, shorter stay, but about 10 to 20% need retreatment (more for large or wide-neck aneurysms): follow-up angiography is required.','Clipping: craniotomy, longer recovery, but the most durable; decompresses nerves immediately.',
+  'Flow diverters: best for large, wide-neck ICA sidewall aneurysms; months of dual antiplatelets; occlusion builds up over 6 to 12 months.','Everyone: stop smoking, BP below 130/80, limit alcohol, avoid stimulants (cocaine, amphetamines). Screen first-degree relatives if two or more family members had aneurysms.'];
+ h+=`<h2>Treatment</h2><ul class="l">${tx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;if(S.ai&&S.ai.teaching)h+=`<h2>Teaching points</h2><ul class="l">${S.ai.teaching.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ if(S.log.length)h+=`<h2>Event log</h2><div class="log">${S.log.slice().sort((a,b)=>a[0]-b[0]).map(([tt,x])=>`<div><b>${esc(fmtT(tt))}</b> ${esc(x)}</div>`).join('')}</div>`;
+ el.innerHTML=h;for(const d of dvx)el.appendChild(d)}}
+
+/* pupils: Horner in carotid dissection, RAPD with the paraclinoid aneurysm */
+{const _pu=pupils;pupils=function(){const r=_pu();const S=SC;if(!S)return r;if(S.title&&/carotid dissection/i.test(S.title))return[r[0],2,r[2],'Horner: small, lid droops'];if(S.kind==='aneu'&&S.vision)return[3,3,'relative afferent defect','reactive'];return r}}
+{const _g=gcsNow;gcsNow=function(){const S=SC;if(S&&S.kind==='aneu')return 15;if(S&&S.title&&/Percheron/.test(S.title)&&S.t>20&&!(S.reopen&&Object.values(S.reopen).some(x=>x<=S.t)))return 8;return _g()}}
+
+/* start / reset */
+{const _st=start;start=function(o){if(o.kind==='aneu'||o.kind==='sah')o._aid=Math.random().toString(36).slice(2);_st(o);const S=SC;if(!S)return;setTE();
+ if(S.kind==='aneu'){S.unitLbl='Month';S.t=0;setOpacity(0.2);setLayer('art',true);try{cortVessels(false)}catch(e){}$('#sub').textContent=S.ai.summary;applyMass(true);DIRTY=CLDIRTY=true}
+ if(S.kind==='sah'&&S.hema){applyMass(true)}}}
+{const _rs=reset;reset=function(){_rs();AD.visible=false;setTE()}}
+{const _sf=subFor;subFor=function(S){if(S&&S.kind==='aneu')return S.ai?S.ai.summary:'An unruptured intracranial aneurysm.';return _sf(S)}}
+
+/* guided views */
+const aZoom=(r)=>{vview(0.1);if(SC)SC._zoom=true;for(const k of['cortex','cbl','bs','vein','flow','dura','skull','men'])if(G[k])setLayer(k,false);setLayer('art',true);try{cortVessels(false)}catch(e){}setLayer('dev',true);flyAt(wpos(PM.aneu)||aneuPos(SC.site),r||7,1.75);applyMass(true);DIRTY=true};
+function treatActs(){const S=SC;const L=[['coil','Coil it'],['sac','Stent-assisted coiling'],['web','WEB device'],['fd','Flow diverter'],['clip','Clip it']].filter(([k])=>k!=='web'||BIFUR.has(S.site));
+ return L.map(([k,l])=>iv(k,l,0,()=>{setT(Math.min(S.tmax,S.t+effT(k)));aZoom(4);return(tlook(k)||'')+' '+trMetrics()+'.'}))}
+{const _ts=tourSteps;tourSteps=function(){const S=SC;if(!S||(S.kind!=='sah'&&S.kind!=='aneu'))return _ts();
+ if(S.kind==='sah'){const st=_ts();const i=st.findIndex(x=>/^The aneurysm/.test(x.t));const extra=[{t:'Close-up of the aneurysm',go:()=>aZoom(5),x:()=>`The ${S.size||7} mm sac at ${aneuName(S.site)}, ${BIFUR.has(S.site)?'at a branch point (bifurcation): wide necks are common, so WEB or stent-assisted coiling may be needed':'on the side wall of the parent artery'}.${S.hema?' Dark red: the hematoma it blew into the temporal lobe.':''}`},
+  {t:'Secure it: coil or clip',go:()=>aZoom(6),x:()=>'Pick a technique. Each one jumps ahead to the end of the procedure so you can see the device. Coiling is preferred when both are possible (ISAT, BRAT); clipping when there is a hematoma to remove or branches at the neck.',acts:treatActs}];
+  st.splice(i>=0?i+1:1,0,...extra);return st}
+ return[{t:'The aneurysm',go:()=>aZoom(7),x:()=>`An unruptured ${S.size} mm aneurysm at ${aneuName(S.site)}. Red sac on the artery; hover it for details.`},
+  {t:'Seen on the vessels',go:()=>{vview(0.12);fly(0,1.45,24,V(0,-2.6,1.2));setAngio(true,'ap','art',S.site[0]==='R'?'R':'L')},x:()=>'The circle of Willis from the front with the angiogram inset.'},
+  {t:'Rupture risk',go:()=>aZoom(8),x:()=>{const[p,r]=phases(S,aneState(S,S.t).size);return`PHASES ${p}: about ${r}% chance of rupture over 5 years. Size, site (posterior and PCom higher), hypertension, age 70 or more and a previous SAH add points. Growth on follow-up imaging raises the risk sharply.`}},
+  {t:'Treatment options',go:()=>aZoom(6),x:()=>'Choose one. The model jumps to the end of the procedure (or months later for a flow diverter) so you can see the result.',acts:()=>[iv('obs','Observe',12,()=>trMetrics()+'.'),...treatActs()]},
+  {t:'Follow-up at 12 months',at:12,go:()=>aZoom(7),x:()=>`Month 12: ${trMetrics()}.`}]}}
+{const _ps=procSteps;procSteps=function(k){const S=SC;if(!S||(S.kind!=='sah'&&S.kind!=='aneu')||!(k in AMSG))return _ps(k);const e=S.events.filter(x=>x.type===k).pop();const te=e?e.t:S.t;const U=S.unitMin;
+ const st=[];if(k!=='clip'&&k!=='obs'&&k!=='bp'&&k!=='aed'&&k!=='txa')st.push({t:'Catheter into the aneurysm',go:()=>{setT(Math.min(S.tmax,te+5/U));aZoom(6)},x:()=>'Guide catheter in the parent artery, microcatheter tip in the sac.'});
+ st.push({t:TRN[k]||k,go:()=>{setT(Math.min(S.tmax,te+effT(k)));aZoom(4)},x:()=>AMSG[k]+' Now '+fmtT(S.t)+': '+trMetrics()+'.'});
+ st.forEach(s=>{s.pk=k;s.acts=()=>[{label:'⇄ Before / after',fn:trCompare},{label:'↺ Undo, try another',fn:trUndo},{label:'☰ All treatments',fn:()=>{const mi=TOUR.steps.findIndex(x=>x.menu);trEndCompare();setTimeout(()=>tourGo(mi),20);return''}}]});return st}}
+
+/* ---------- 3. highlight affected areas ---------- */
+let HL=(()=>{try{return localStorage.getItem('hlMode')||'off'}catch(e){return'off'}})();
+function hlApply(){const S=SC;if(!S||HL==='off')return;const list=[];let any=0;
+ for(const s of SIM){const col=s.col,src=MODE==='lobe'?s.lobe:MODE==='terr'?s.terr:s.nat;if(!col||!src)continue;const n=s.n,a=new Uint8Array(n);let D=new Float32Array(n);for(let i=0;i<n;i++)D[i]=Math.abs(col[3*i]-src[3*i])+Math.abs(col[3*i+1]-src[3*i+1])+Math.abs(col[3*i+2]-src[3*i+2]);
+  const ix=s.mesh.geometry.index;if(ix){const A=ix.array;for(let pass=0;pass<3;pass++){const sm2=new Float32Array(n),cn=new Float32Array(n);for(let t=0;t<A.length;t+=3){const p=A[t],q=A[t+1],r=A[t+2];const v=D[p]+D[q]+D[r];sm2[p]+=v;sm2[q]+=v;sm2[r]+=v;cn[p]+=3;cn[q]+=3;cn[r]+=3}for(let i=0;i<n;i++)if(cn[i])sm2[i]/=cn[i];else sm2[i]=D[i];D=sm2}}
+  for(let i=0;i<n;i++)if(D[i]>0.09){a[i]=1;any++}list.push([s,src,a])}
+ if(!any)return;
+ for(const[s,src,a]of list){const col=s.col,n=s.n;const amp=HL==='glow'?1.9:1.45;
+  for(let i=0;i<n;i++){const j=3*i;if(a[i]){for(let c=0;c<3;c++)col[j+c]=clamp(src[j+c]+(col[j+c]-src[j+c])*amp,0,1);if(HL==='glow'){const l=0.12;for(let c=0;c<3;c++)col[j+c]+= (1-col[j+c])*l}}
+   else if(HL==='dim'){col[j]+=(0.3-col[j])*0.78;col[j+1]+=(0.3-col[j+1])*0.78;col[j+2]+=(0.33-col[j+2])*0.78}else if(HL==='glow'){col[j]*=0.72;col[j+1]*=0.72;col[j+2]*=0.72}}
+  if(HL==='outline'){const ix=s.mesh.geometry.index;if(ix){const A=ix.array;for(let t=0;t<A.length;t+=3){const p=a[A[t]],q=a[A[t+1]],r=a[A[t+2]];if(p+q+r>0&&p+q+r<3)for(const v of[A[t],A[t+1],A[t+2]]){col[3*v]=1;col[3*v+1]=0.88;col[3*v+2]=0.15}}}}
+  s.mesh.geometry.attributes.color.needsUpdate=true}}
+{const _p=paint;paint=function(){_p();try{hlApply()}catch(e){console.warn(e)}}}
+(()=>{const st=document.createElement('style');st.textContent=`#hlrow{display:none;margin:0 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px}#hlrow b{display:block;font-size:13px;margin-bottom:6px}#hlrow .chips{display:flex;flex-wrap:wrap;gap:6px}#hlrow button{font-size:13px}`;document.head.appendChild(st);
+ const w=document.createElement('div');w.id='hlrow';w.innerHTML='<b>Highlight the affected areas</b><div class="chips">'+[['off','Off'],['glow','Light up'],['outline','Outline'],['dim','Dim the rest']].map(([k,l])=>`<button class="chip" data-h="${k}">${l}</button>`).join('')+'</div>';
+ const box=$('#sugbox');box.after(w);const sync=()=>{w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.h===HL));w.style.display=SC?'':'none'};
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>{HL=b.dataset.h;try{localStorage.setItem('hlMode',HL)}catch(e){}sync();paint();DIRTY=true;if(typeof renderNow==='function')renderNow()});
+ {const _sr=sugRender;sugRender=function(){_sr();sync()}}sync();window.hlSet=k=>{HL=k;sync();paint();DIRTY=true}})();
+{const _lg=legend;legend=function(){_lg();const S=SC;if(!S||(S.kind!=='aneu'&&S.kind!=='sah'))return;const sw=(c,l)=>`<span><i style="background:${c}"></i>${l}</span>`;const el=$('#legend');if(S.kind==='aneu')el.innerHTML=sw('#d0405a','Aneurysm sac')+sw('#d8dce2','Device')+sw('#5a2a22','Clotted sac');else el.innerHTML+=sw('#d8dce2','Device')}}
+</script>
 
 </body></html>
