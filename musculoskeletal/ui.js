@@ -1,15 +1,19 @@
-import * as C from './core.js?v=13';
-import * as FX from './fx.js?v=13';
-import {buildIndex, search, esc, highlight} from './search.js?v=13';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=13';
-import {INFO, infoFor} from './anatomy.js?v=13';
-import {describe, story, viewsFor} from './views.js?v=13';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=13';
-import {IMG, imgKey, imgFits} from './images.js?v=13';
-import {TXG} from './txguide.js?v=13';
-import {txPic} from './txpics.js?v=13';
+import * as C from './core.js?v=14';
+import * as FX from './fx.js?v=14';
+import {buildIndex, search, esc, highlight} from './search.js?v=14';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=14';
+import {INFO, infoFor} from './anatomy.js?v=14';
+import {describe, story, viewsFor} from './views.js?v=14';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=14';
+import {IMG, imgKey, imgFits} from './images.js?v=14';
+import {TXG} from './txguide.js?v=14';
+import {txPic} from './txpics.js?v=14';
+import {OIPIC} from './oipics.js?v=14';
+// close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
+const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
+const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=13';
+import {initBuilder} from './builder.js?v=14';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -63,7 +67,7 @@ export function openScenario(s, opts = {}) {
   FX.state.t = 0; $('#tt').value = 0;
   $('#tlab').textContent = 'Preparing the injury on the 3D body...';
   $('#chip').innerHTML = `<b>${esc(s.t)}</b> · ${UI.side === 'L' ? 'left' : UI.side === 'R' ? 'right' : ''} ${esc(REGION_NAMES[s.r] || '').toLowerCase()}`;
-  UI.inset.list = insetsFor(s); UI.inset.i = 0;
+  UI.inset.list = insetList(s); UI.inset.i = 0; UI.inset.pi = 0;
   renderDetail(s); $('#viewcap').hidden = true; $('#txbar').innerHTML = ''; $('#mon').innerHTML = '';
   if (!opts.stay) tab('pD');
   if (window.innerWidth < 960 && !opts.stay) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
@@ -96,7 +100,7 @@ function focusScn(s, dir, zoom = 1) {
 }
 function allViews(s) {
   const v = viewsFor(s, UI.side);
-  const ins = insetsFor(s).map((x, i) => ({n:'Close-up: ' + tabName(x).toLowerCase(), inset:i, layers:s.layers || 'deep', dir:s.dir || 'front', cap:KINDS[x.k](1, {...x.o, tx:new Set()}).cap}));
+  const ins = insetList(s).map((x, i) => ({n:'Close-up: ' + tabN(x).toLowerCase(), inset:i, layers:s.layers || 'deep', dir:s.dir || 'front', cap:x.k === 'photo' ? `Real X-rays, scans or photos of this condition from published case reports (${OIPIC[s.id].length}).` : KINDS[x.k](1, {...x.o, tx:new Set()}).cap}));
   return [v[0], ...ins, ...v.slice(1)];
 }
 function applyView(s, v, btn) {
@@ -207,11 +211,22 @@ function renderInset() {
   if (!s || !I.on || !I.list.length) { el.hidden = true; $('#bIn').setAttribute('aria-pressed', !!(s && I.on)); return; }
   el.hidden = false; $('#bIn').setAttribute('aria-pressed', true);
   const cur = I.list[I.i] || I.list[0];
+  if (cur.k === 'photo') { const P = OIPIC[s.id] || []; const j = Math.min(I.pi || 0, P.length - 1); const im = P[j];
+    el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabN(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
+    el.querySelector('.ins-mode').innerHTML = P.length > 1 ? `<button data-pg="-1" aria-label="Previous image">‹</button><span class="pg">${j + 1} of ${P.length}</span><button data-pg="1" aria-label="Next image">›</button><button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>` : `<button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>`;
+    el.querySelector('.ins-svg').innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.d)}" class="oi">`;
+    el.querySelector('.ins-cap').innerHTML = `${im.what ? `<b>${esc(im.what)}.</b> ` : ''}${esc(im.d)} <span class="credit">Source: ${esc(im.a)}. <i>${esc(im.j)}</i>. <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}</a>, via NLM Open-i.</span>`;
+    el.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { I.pi = (j + +b.dataset.pg + P.length) % P.length; renderInset(); });
+    el.querySelectorAll('[data-big]').forEach(b => b.onclick = () => { el.classList.toggle('big'); renderInset(); });
+    el.querySelector('.ins-svg img').onclick = () => { el.classList.toggle('big'); renderInset(); };
+    el.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (b.dataset.ins === 'x') { I.on = false; renderInset(); return; } I.i = +b.dataset.ins; renderInset(); });
+    return; }
+  el.classList.remove('big');
   const r = KINDS[cur.k](FX.state.t, {...cur.o, tx:FX.state.tx, txp:TG.p});
   const ik = imgKey(cur); // only a picture of this exact condition and body part, never a generic 'healthy' stand-in
   const im = imgFits(IMG[ik], UI.scn) ? IMG[ik] : null;
   const healthy = false; const real = I.real ?? (!healthy && !FX.state.tx.size);
-  el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabName(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
+  el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabN(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
   el.querySelector('.ins-mode').innerHTML = im ? `<button data-real="0" aria-pressed="${!real}">Animated diagram</button><button data-real="1" aria-pressed="${real}">${healthy ? 'Real image (healthy)' : 'Real image'}</button>` : '';
   if (im && real) {
     el.querySelector('.ins-svg').innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy">`;
@@ -366,3 +381,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
+import('./explore.js?v=14');

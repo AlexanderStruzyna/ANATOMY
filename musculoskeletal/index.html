@@ -19,7 +19,7 @@ header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:12px ma
 header h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
 header p{margin:0;color:var(--mute);font-size:15px}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:12px;padding:0 max(2vw,14px) 14px;height:calc(100vh - 60px);min-height:560px}
-.stagecol{display:flex;flex-direction:column;gap:8px;min-height:0}
+.stagecol{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;padding-right:2px}
 #stage{position:relative;flex:1;min-height:300px;border-radius:12px;overflow:hidden;background:#0e1217;border:1px solid var(--line)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd8e1;background:#0e1217;z-index:3;text-align:center;padding:20px}
@@ -72,6 +72,9 @@ header p{margin:0;color:var(--mute);font-size:15px}
 #pD ul.views,ul.views{padding:0;margin:0 0 6px}
 .views button[aria-pressed=true]{outline:2px solid var(--acc)}
 #inset{background:#0b0f14;border:1px solid var(--line);border-radius:12px;padding:6px;margin-top:8px;color:#e8edf2}
+#inset .ins-svg img.oi{width:100%;max-height:52vh;object-fit:contain;background:#000;border-radius:8px;cursor:zoom-in;display:block}
+#inset .ins-mode .pg{font-size:13px;color:#9aa7b4;padding:0 6px;align-self:center}
+#inset.big{width:min(760px,94%)!important;max-height:calc(100% - 16px)}#inset.big .ins-svg img.oi{max-height:70vh;cursor:zoom-out}
 #inset.over{position:absolute;right:8px;bottom:8px;width:min(340px,42%);max-height:calc(100% - 16px);overflow-y:auto;margin:0;z-index:4;box-shadow:0 6px 24px #0008}
 #inset[hidden]{display:none}
 .ins-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
@@ -129,6 +132,25 @@ mark{background:rgba(31,182,214,.28);color:inherit;border-radius:3px}
 .bform select,.bform input[type=range]{width:100%}
 .bform select{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--chip);min-height:44px}
 footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
+#tools{position:absolute;left:10px;top:52px;z-index:3;width:206px;background:rgba(10,14,19,.86);color:#e6ebf1;border:1px solid #2a3542;border-radius:12px;padding:6px 8px 8px;font-size:13px;box-shadow:0 4px 18px #0006}
+#tools .t-head{all:unset;cursor:pointer;font-weight:700;font-size:14px;display:block;width:100%;padding:2px 0}
+#tools .t-head::after{content:' ▾';color:#9aa7b4}#tools.shut .t-head::after{content:' ▸'}
+#tools.shut .t-body{display:none}#tools.shut{width:auto}
+#tools .t-lbl{display:block;color:#9aa7b4;margin:7px 0 3px;font-size:12px}
+#tools .t-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px}
+#tools .t-chips button{font:inherit;font-size:12.5px;color:#e6ebf1;background:#1a222c;border:1px solid #2f3b49;border-radius:999px;padding:4px 9px;cursor:pointer;min-height:30px}
+#tools .t-chips button[aria-pressed=true]{background:#1f6f8b;border-color:#2aa3c9}
+#tools input[type=range]{width:100%}
+#tools.below{position:static;width:auto;margin-top:8px;background:var(--card,#141a21)}
+#tools.below .t-body{display:grid;grid-template-columns:1fr;gap:2px}
+#fullbar{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;display:flex;flex-direction:column;gap:6px}
+#fullbar .timeline{background:rgba(10,14,19,.86);border-radius:10px;margin:0}
+#fullbar #viewbar{background:rgba(10,14,19,.7);border-radius:10px;padding:6px;margin:0}
+#fullbar #phases{margin:0}
+#stage.full #inset.over{bottom:auto;top:8px;max-height:calc(100% - 190px)}
+body.isfull{overflow:hidden}
+@media(min-width:961px){#stage{flex:none;height:calc(100vh - 190px);min-height:440px}}
+#stage.full{height:auto!important;min-height:0}
 #stage.full{position:fixed;inset:0;z-index:50;border-radius:0}
 @media(max-width:960px){
   .wrap{grid-template-columns:minmax(0,1fr);height:auto}
@@ -200,5 +222,5 @@ footer{padding:0 max(2vw,14px) 18px;color:var(--mute);font-size:13px}
   </aside>
 </div>
 <footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
-<script type="module" src="ui.js?v=13"></script>
+<script type="module" src="ui.js?v=14"></script>
 </body></html>

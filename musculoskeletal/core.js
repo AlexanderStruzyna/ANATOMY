@@ -91,7 +91,7 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=13')).json();
+  const meta = await (await fetch('meta.json?v=14')).json();
   let res = null;
   try { res = await fetch('body.bin'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
@@ -354,6 +354,26 @@ export function pick(obj) {
   emit('pick', obj); redraw();
 }
 export function hidePart(id) { S.hidden.add(id); if (S.picked && S.picked.userData.part?.id === id) pick(null); applyLayers(); }
+// ---------- pull apart: every soft part slides straight out from the bone it lies on; deeper parts move less ----------
+const EXF = {muscle:1, connective:0.8, cartilage:0.35, organ:0.5};
+let exPrep = null;
+function prepExplode() {
+  const V3 = THREE.Vector3; const bones = S.parts.filter(p => p.c === 'bone').map(b => { const sz = b.box.getSize(new V3()); const ax = sz.x > sz.y && sz.x > sz.z ? new V3(1, 0, 0) : sz.z > sz.y ? new V3(0, 0, 1) : new V3(0, 1, 0); return {b, ax, h:Math.max(sz.x, sz.y, sz.z) / 2}; });
+  exPrep = new Map();
+  for (const p of S.parts) { if (!EXF[p.c]) continue; let best = null, bd = 1e9, bdir = null;
+    for (const B of bones) { const d = p.center.clone().sub(B.b.center); const along = Math.max(-B.h, Math.min(B.h, d.dot(B.ax))); d.addScaledVector(B.ax, -along); const L = d.length(); if (L < bd) { bd = L; best = B; bdir = d; } }
+    if (!best) continue; if (bdir.lengthSq() < 1e-4) bdir.set(0, 0, 1);
+    exPrep.set(p.id, {dir:bdir.normalize(), depth:bd}); }
+}
+export function setExplode(k) {
+  S.explode = k; if (k && !exPrep) prepExplode();
+  for (const m of S.meshes) { const p = m.userData.part; const e = exPrep && exPrep.get(p.id);
+    if (!k || !e) { m.position.set(0, 0, 0); continue; }
+    m.position.copy(e.dir).multiplyScalar(k * EXF[p.c] * (3 + Math.min(12, e.depth) * 0.9)); }
+  if (S.layer.skin && k > 0.02 && S.layer.skin.on) { S.layer.skin.on = false; applyLayers(); }
+  redraw();
+}
+export const target = () => controls.target.clone();
 export function isolate(ids) { S.iso = ids ? new Set(ids) : null; applyLayers(); }
 export function showAll() { S.hidden.clear(); S.iso = null; S.zone = null; applyLayers(); }
 
@@ -428,7 +448,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=13')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=14')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }
