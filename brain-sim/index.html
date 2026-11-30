@@ -3089,5 +3089,82 @@ function hlApply(){const S=SC;if(!S||HL==='off')return;const list=[];let any=0;
  {const _sr=sugRender;sugRender=function(){_sr();sync()}}sync();window.hlSet=k=>{HL=k;sync();paint();DIRTY=true}})();
 {const _lg=legend;legend=function(){_lg();const S=SC;if(!S||(S.kind!=='aneu'&&S.kind!=='sah'))return;const sw=(c,l)=>`<span><i style="background:${c}"></i>${l}</span>`;const el=$('#legend');if(S.kind==='aneu')el.innerHTML=sw('#d0405a','Aneurysm sac')+sw('#d8dce2','Device')+sw('#5a2a22','Clotted sac');else el.innerHTML+=sw('#d8dce2','Device')}}
 </script>
+<script>/* ===== section.js: true cross-section faces for coronal, axial and sagittal cuts =====
+   Uses the stencil buffer to fill the exact outline of every closed structure where the cut plane passes through it:
+   grey cortical ribbon over white matter, grey deep nuclei, CSF in the ventricles, blood, tumour and edema.
+   Replaces the older cream back-face fills and star-shaped caps (which left tan holes and stray inner surfaces). */
+const SECL=5;camera.layers.enable(SECL);
+const SEC={on:false,frame:0,tick:0,planes:new Map(),vis:null,cv:null,path:[]};
+const SECG=new THREE.Group();SECG.visible=false;scene.add(SECG);
+const SECCOL={gm:0xb48c88,wm:0xf0e2d8,cgm:0xa77f7c,bs:0xe8d6cb,deep:0xa17b77,csf:0x2b5f92,edema:0xe2dcbc};
+
+/* close open boundaries (e.g. the medial wall of each hemisphere) with fans so every mesh becomes a solid */
+function secClose(g){const P=g.attributes.position,n=P.count;let ix=g.index?g.index.array:null;if(!ix){ix=new Uint32Array(n);for(let i=0;i<n;i++)ix[i]=i}
+ const W=new Int32Array(n),km=new Map();for(let i=0;i<n;i++){const k=Math.round(P.getX(i)*1e4)+','+Math.round(P.getY(i)*1e4)+','+Math.round(P.getZ(i)*1e4);let w=km.get(k);if(w==null){w=i;km.set(k,i)}W[i]=w}
+ const H=new Map();for(let t=0;t+2<ix.length;t+=3){const a0=W[ix[t]],b0=W[ix[t+1]],c0=W[ix[t+2]];if(a0===b0||b0===c0||a0===c0)continue;for(const[a,b]of[[a0,b0],[b0,c0],[c0,a0]]){const k=a<b?a*n+b:b*n+a,s=a<b?1:-1;H.set(k,(H.get(k)||0)+s)}}
+ const par=new Map(),fd=x=>{let r=x;while(par.has(r)&&par.get(r)!==r)r=par.get(r);par.set(x,r);return r},un=(a,b)=>{if(!par.has(a))par.set(a,a);if(!par.has(b))par.set(b,b);const ra=fd(a),rb=fd(b);if(ra!==rb)par.set(ra,rb)};
+ const he=[];for(const[k,s]of H){if(!s)continue;const lo=Math.floor(k/n),hi=k-lo*n;const a=s>0?lo:hi,b=s>0?hi:lo;for(let r=0;r<Math.abs(s);r++)he.push(a,b);un(a,b)}
+ const ex=[];for(let i=0;i<he.length;i+=2){const a=he[i],b=he[i+1],r=fd(a);if(r!==a&&r!==b)ex.push(r,b,a)}
+ const out=new Uint32Array(ix.length+ex.length);out.set(ix);out.set(ex,ix.length);
+ const s=new THREE.BufferGeometry();s.setAttribute('position',P);if(g.attributes.normal)s.setAttribute('normal',g.attributes.normal);s.setIndex(new THREE.BufferAttribute(out,1));s.boundingSphere=new THREE.Sphere(V(0,0,0),1e4);return s}
+
+const SECVS='#include <common>\n#include <clipping_planes_pars_vertex>\nuniform float shrink;\nvoid main(){vec3 nn=normal;float L=length(nn);vec3 tr=position-(L>0.0?nn/L:vec3(0.0))*shrink;vec4 mvPosition=modelViewMatrix*vec4(tr,1.0);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}';
+const SECFS='#include <clipping_planes_pars_fragment>\nvoid main(){\n#include <clipping_planes_fragment>\ngl_FragColor=vec4(1.0);}';
+const SECM=new Map();
+function secStMat(shrink,front){const k=shrink+'|'+front;let m=SECM.get(k);if(m)return m;
+ m=new THREE.ShaderMaterial({uniforms:{shrink:{value:shrink}},vertexShader:SECVS,fragmentShader:SECFS,clipping:true,clippingPlanes:[clipPlane],side:front?THREE.FrontSide:THREE.BackSide,colorWrite:false,depthWrite:false,depthTest:false,
+  stencilWrite:true,stencilWriteMask:0x7f,stencilFunc:THREE.AlwaysStencilFunc,stencilRef:0,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:front?THREE.DecrementWrapStencilOp:THREE.IncrementWrapStencilOp});
+ SECM.set(k,m);return m}
+
+/* the coloured face: a large quad on the cut plane, drawn only where the stencil count is non-zero, with faint tissue grain */
+const SECPV='varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+const SECPF='uniform vec3 col;uniform float grain;varying vec3 vW;float h(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){float n=vn(vW*3.0)*0.6+vn(vW*11.0)*0.4;gl_FragColor=vec4(col*(1.0-grain+grain*2.0*n),1.0);}';
+function secPlane(rank,hex,grain,mode){let p=SEC.planes.get(rank);if(!p){const m=new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(hex)},grain:{value:grain==null?0.035:grain}},vertexShader:SECPV,fragmentShader:SECPF,side:THREE.DoubleSide,depthTest:true,depthWrite:true,
+  stencilWrite:true,stencilWriteMask:0x7f,stencilRef:0,stencilFuncMask:0x7f,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.ReplaceStencilOp,stencilZFail:THREE.ReplaceStencilOp,stencilZPass:THREE.ReplaceStencilOp});
+ p=new THREE.Mesh(new THREE.PlaneGeometry(30,30),m);p.renderOrder=1000+rank*3+2;p.layers.set(SECL);p.frustumCulled=false;p.userData.sec=1;SECG.add(p);SEC.planes.set(rank,p)}
+ const m=p.material;m.uniforms.col.value.setHex(hex);mode=mode||'';if(p.userData.mode!==mode){p.userData.mode=mode;
+  if(mode==='mask'){m.colorWrite=false;m.depthWrite=false;m.depthTest=false;m.stencilWriteMask=0xff;m.stencilFuncMask=0x7f;m.stencilRef=0x80;m.stencilFunc=THREE.NotEqualStencilFunc;m.stencilFail=THREE.KeepStencilOp;m.stencilZFail=THREE.ReplaceStencilOp;m.stencilZPass=THREE.ReplaceStencilOp}
+  else if(mode==='in'){m.colorWrite=true;m.depthWrite=true;m.depthTest=true;m.stencilWriteMask=0x7f;m.stencilFuncMask=0xff;m.stencilRef=0x80;m.stencilFunc=THREE.LessStencilFunc;m.stencilFail=m.stencilZFail=m.stencilZPass=THREE.ReplaceStencilOp}
+  else{m.colorWrite=true;m.depthWrite=true;m.depthTest=true;m.stencilWriteMask=0x7f;m.stencilFuncMask=0x7f;m.stencilRef=0;m.stencilFunc=THREE.NotEqualStencilFunc;m.stencilFail=m.stencilZFail=m.stencilZPass=THREE.ReplaceStencilOp}
+  m.needsUpdate=true}
+ p.userData.used=true;return p}
+/* stencil copies of a structure, attached as children so they follow its deformation and visibility */
+function secKids(mesh,rank,shrink,tag){const ud=mesh.userData;let st=ud.__sec&&ud.__sec[tag];
+ if(st&&(st.src!==mesh.geometry||st.pos!==mesh.geometry.attributes.position||st.idx!==mesh.geometry.index)){for(const k of st.k){mesh.remove(k)}st.g.dispose();st=null}
+ if(!st){const g=secClose(mesh.geometry);const k=[secStMat(shrink,false),secStMat(shrink,true)].map(m=>{const o=new THREE.Mesh(g,m);o.layers.set(SECL);o.frustumCulled=false;o.userData.sec=1;mesh.add(o);return o});
+  st={src:mesh.geometry,pos:mesh.geometry.attributes.position,idx:mesh.geometry.index,g,k};ud.__sec=ud.__sec||{};ud.__sec[tag]=st}
+ for(const o of st.k){o.renderOrder=1000+rank*3;o.visible=true}st.used=SEC.frame;return st}
+function secOpaque(m){const a=Array.isArray(m.material)?m.material[0]:m.material;return a&&!(a.transparent&&a.opacity<0.93)&&a.visible!==false}
+function secVisUp(o){while(o){if(!o.visible)return false;o=o.parent}return true}
+
+function secActive(){if(typeof CUT==='undefined')return false;if(CUT==='cor'||CUT==='ax')return true;return CUT==='sag'&&Math.abs(clipPlane.constant)>0.6&&clipPlane.constant<50}
+function secRegister(){SEC.frame++;for(const p of SEC.planes.values())p.userData.used=false;const f=SEC.frame;
+ const hem=[SIM[0],SIM[1]].map(s=>s.mesh);const brain=[...hem,SIM[2].mesh,SIM[3].mesh].filter(m=>secOpaque(m)&&secVisUp(m));if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask')}if(hem.some(m=>secOpaque(m)&&secVisUp(m))){secPlane(10,SECCOL.gm);secPlane(11,SECCOL.wm);for(const m of hem)if(secOpaque(m)){secKids(m,10,0,'gm');secKids(m,11,0.22,'wm')}}
+ const cb=SIM[2].mesh,bs=SIM[3].mesh;if(secOpaque(cb)){secPlane(12,SECCOL.cgm);secPlane(13,SECCOL.wm);secKids(cb,12,0,'gm');secKids(cb,13,0.3,'wm')}
+ if(secOpaque(bs)){secPlane(14,SECCOL.bs);secKids(bs,14,0,'gm')}
+ if(G.deep.visible){secPlane(20,SECCOL.deep);for(const s of SIM.slice(4)){if(/capsule|callosum|fornix|commissure/i.test(s.name||s.mesh.userData.name||'')||!s.mesh.visible)continue;secKids(s.mesh,20,0,'gm')}}
+ if(G.vent.visible){secPlane(30,SECCOL.csf,0.02);for(const m of VENT){if(/septum/i.test(m.name||'')||!m.visible)continue;secKids(m,30,0,'gm')}}
+ const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
+  const nm=(o.userData&&o.userData.name)||'',xa=/subdural|epidural|subarachnoid|aneurysm|cistern|clot|sinus|thromb/i.test(nm),ed=o===PM.ede||/edema|oedema/i.test(nm);if(!ed&&m.transparent&&m.opacity<0.3)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(new THREE.Vector3());L.push([o,g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z),ed?SECCOL.edema:m.color.getHex(),xa])});
+ L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{secPlane(40+i,c,0.05,xa||!brain.length?'':'in');secKids(o,40+i,0,'gm')});
+ /* hide stencil copies that were not used this round */
+ const hideOld=o=>{const s=o.userData&&o.userData.__sec;if(s)for(const t in s){if(s[t].used!==f)for(const k of s[t].k)k.visible=false}};scene.traverse(o=>{if(o.isMesh)hideOld(o)});
+ for(const p of SEC.planes.values())p.visible=p.userData.used}
+function secKidsAll(v){scene.traverse(o=>{const s=o.isMesh&&o.userData&&o.userData.__sec;if(s)for(const t in s)for(const k of s[t].k)k.visible=v&&k.visible})}
+function secVessels(hide){if(hide&&!SEC.vis){SEC.vis=['art','vein','flow','labels'].map(k=>[k,G[k].visible]);SEC.cv=E.filter(e=>e.vor||e.deco||/bv\d|TRO|LAB|SMCV/.test(e.id)).map(e=>[e,e.mesh.visible]);for(const k of['art','vein','flow','labels'])G[k].visible=false;for(const[e]of SEC.cv)e.mesh.visible=false}
+ else if(!hide&&SEC.vis){for(const[k,v]of SEC.vis)G[k].visible=v;for(const[e,v]of SEC.cv)e.mesh.visible=v;SEC.vis=null;SEC.cv=null}}
+const SECCL=new Map();function secClip(on){if(on){for(const k of['path','land'])G[k].traverse(o=>{if(!o.isMesh||o.userData.sec)return;for(const m of[].concat(o.material||[])){if(!m||SECCL.has(m)||(m.clippingPlanes&&m.clippingPlanes.length))continue;SECCL.set(m,m.clippingPlanes);m.clippingPlanes=CLIPS;m.needsUpdate=true}})}
+ else{for(const[m,c]of SECCL){m.clippingPlanes=c;m.needsUpdate=true}SECCL.clear()}}
+function secUpdate(){const a=secActive();if(a){if(CUTC.on)cutClean(false);if(!SEC.on)secVessels(true);secClip(true);for(const f of FILLS)f.visible=false}else if(SEC.on){secVessels(false);secClip(false);secKidsAll(false);for(const f of FILLS)f.visible=CUT!=='none'}SEC.on=a;SECG.visible=a;if(a)secRegister()}
+/* the older approaches stay available for the midline (medial) view only */
+capMode=function(){};
+{const _cc=cutClean;cutClean=function(on){if(on&&secActive()){_cc(false);return}_cc(on)}}
+{const _ac=applyCut;applyCut=function(){_ac();secUpdate()}}
+{const _vr=viewReset;viewReset=function(){_vr();secUpdate()}}
+const SECQ=new THREE.Quaternion(),SECZ=V(0,0,1);
+(function secLoop(){const a=secActive();if(a!==SEC.on)secUpdate();if(SEC.on){if(++SEC.tick%20===0){secRegister();secClip(true)}for(const f of FILLS)f.visible=false;
+  const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}}
+ requestAnimationFrame(secLoop)})();
+</script>
 
 </body></html>
