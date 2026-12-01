@@ -4,6 +4,8 @@ import {SCEN, GROUPS} from './scen.js';
 import * as EX from './extras.js';
 import * as DV2 from './devices2.js';
 import * as FLOW from './flow.js';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js';
+import {IMG} from './images.js';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -64,10 +66,10 @@ import('./core.js').then(m => m.on('error', showErr));
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
   } catch (e) { $('#load').innerHTML = '<div>Could not load the 3D heart: ' + e.message + '</div>'; console.error(e); return; }
-  EX.build(); DV2.build(); FLOW.build();
+  EX.build(); DV2.build(); DV2.buildSurgery(); FLOW.build();
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
-  buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildDevices(); buildAbout();
+  buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildAbout();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
   $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); $('#m12').onclick = e => { if (e.target.id === 'm12') $('#m12').classList.remove('on'); };
@@ -92,7 +94,7 @@ import('./core.js').then(m => m.on('error', showErr));
     requestAnimationFrame(loop);
   };
   mon.measure(); requestAnimationFrame(loop);
-  window.__ex = EX; window.__sim = {restore, shock, FLOW, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
+  window.__ex = EX; window.__sim = {restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
 
 // smooth transitions of the visible disease state
@@ -195,6 +197,10 @@ function loadCase(id, first) {
   applyState(stateOf(sc, -1), true);
   const b = $('#cbody'); b.innerHTML = '';
   b.append(el('h2', {}, sc.title), el('p', {class:'sum'}, sc.sum));
+  const im = IMG[sc.id];
+  if (im) { const img = el('img', {src:im.src, alt:im.cap, loading:'lazy', on:{click:() => fig.classList.toggle('zoom')}});
+    const fig = el('figure', {class:'cimg'}, img, el('figcaption', {}, el('b', {}, im.cap), el('br'), 'Real image: ', el('a', {href:im.page, target:'_blank', rel:'noopener'}, im.credit), ' (Wikimedia Commons). Tap to enlarge.'));
+    b.append(fig); }
   if (sc.tx?.length) {
     b.append(el('h3', {}, 'Treat'));
     const row = el('div', {class:'tx'});
@@ -230,7 +236,7 @@ function applyTx(i) {
 }
 let lastState = null;
 function applyState(st, first, keepRhythm) {
-  lastState = st;
+  lastState = st; clearMeds(true);
   if (!keepRhythm) eng.set({rhythm:st.rhythm, hr:st.hr, st:st.st ? ST_SETS[st.st] : {}, mods:st.mods, prefill:first}); else { eng.st = st.st ? ST_SETS[st.st] : {}; eng.mods = st.mods; }
   eng.setVitals(st.vit);
   eng.dev = {iabp:st.dev.includes('iabp'), impella:st.dev.includes('impella')};
@@ -252,7 +258,7 @@ function applyState(st, first, keepRhythm) {
   chip();
 }
 function hdTable(st) {
-  st = st || lastState; if (!st) return; const v = st.vit, t = $('#hd'); if (!t) return;
+  st = st || lastState; if (!st) return; const v = medVit || st.vit, t = $('#hd'); if (!t) return;
   const map = v.sbp && v.dbp ? Math.round((v.sbp + 2 * v.dbp) / 3) : 0;
   const rows = [['Heart rate', v.hr || '0', '60-100', v.hr > 100 ? 'hi' : v.hr < 60 ? 'lo' : ''], ['Blood pressure (MAP)', `${v.sbp}/${v.dbp} (${map})`, 'MAP 65+', map < 65 ? 'lo' : ''],
     ['SpO₂', v.spo2 + '%', '94-100', v.spo2 < 92 ? 'lo' : ''], ['CVP / RAP', v.cvp, '2-8', v.cvp > 10 ? 'hi' : v.cvp < 2 ? 'lo' : ''],
@@ -332,6 +338,9 @@ function buildDevices() {
     ['ecmo', 'VA-ECMO cannulas', 'Venous blood is drained from the right atrium through a femoral cannula (blue), oxygenated, and pumped back up the aorta (red). Watch for LV distension, limb ischaemia, bleeding, and differential hypoxia (upper body blue while the legs are pink).'],
     ['lvad', 'Left ventricular assist device', 'Continuous-flow pump at the LV apex with an outflow graft to the ascending aorta and a driveline out of the abdomen. Pulses may be absent: measure a mean pressure with a Doppler cuff (aim 70 to 90).'],
     ['tavr', 'Transcatheter aortic valve', 'Stent-mounted tissue valve expanded inside the old calcified valve.'],
+    ['cabg', 'Coronary bypass grafts (CABG)', 'The left internal mammary artery (LIMA) is left attached at its origin and sewn to the LAD: about 90% are still open at 10 years. Vein grafts (saphenous) run from the aorta to the RCA and circumflex branches; about half close by 10 years.'],
+    ['cpb', 'Cardiopulmonary bypass circuit', 'Venous blood drains from the right atrium to the machine, is oxygenated and returned to the ascending aorta. The cross-clamp isolates the heart, and cold cardioplegia (high potassium) stops it in diastole.'],
+    ['swires', 'Sternal wires', 'Steel wires close the sternum after a median sternotomy. Sternal precautions for 6 to 8 weeks: no pushing up from a chair, no lifting over about 5 kg, hug a pillow to cough.'],
     ['chest', 'Mediastinal chest tubes', 'Placed after cardiac surgery, one in front of the heart and one under it. Report more than 200 mL/h for 2 hours, or a sudden stop in a bleeding patient (clot, risk of tamponade). Keep them patent; do not strip routinely.'],
     ['pleural', 'Pleural chest tube', 'Fifth intercostal space, mid-axillary line (the "safe triangle"). Watch for tidaling, bubbling (air leak) and output; keep the drainage system below the chest.'],
     ['pdrain', 'Pericardial drain', 'Pigtail catheter left in after pericardiocentesis. Drain and record output; usually removed when under 25 to 50 mL per day.'],
@@ -391,6 +400,85 @@ function shock(J) {
   }, 900 / Math.max(speed, 0.3));
 }
 
+// ---------------------------------------------------------------- medications
+const medOn = new Set(); let medVit = null, medBase = null;
+const ARREST = ['vf', 'asys', 'pea'];
+function buildMeds() {
+  const p = $('#p-meds');
+  p.append(el('h2', {}, 'Medications'), el('p', {class:'small'}, 'Load a case (or use the normal heart), then tap drugs to start or stop them. Watch the monitor, the 3D heart and the numbers below change. Drugs combine, so you can try a pressor plus an inotrope, or rate control plus fluids.'));
+  p.append(el('div', {class:'bar'}, el('button', {class:'btn', on:{click:() => clearMeds()}}, 'Stop all drugs')), el('div', {class:'note', id:'mednote'}), el('table', {class:'hd', id:'medtab'}));
+  for (const g of MED_GROUPS) {
+    p.append(el('h3', {}, g));
+    for (const m of MEDS.filter(x => x.g === g)) {
+      const det = el('div', {class:'small meddet', hidden:''}, el('div', {}, el('b', {}, 'Dose: '), m.dose), el('div', {}, el('b', {}, 'Acts on: '), m.rec), el('div', {}, el('b', {}, 'Used for: '), m.use), el('div', {}, el('b', {}, 'Watch for: '), m.watch));
+      const eff = [['HR', m.hr], ['Contractility', m.con], ['SVR', m.svr], ['Preload', m.pre]].filter(x => Math.abs(x[1]) >= 0.03).map(x => x[0] + (x[1] > 0 ? ' ↑' : ' ↓') + (Math.abs(x[1]) >= 0.25 ? (x[1] > 0 ? '↑' : '↓') : '')).join('  ');
+      p.append(el('div', {class:'medrow'},
+        el('button', {class:'btn', 'data-med':m.id, 'aria-pressed':'false', on:{click:() => toggleMed(m.id)}}, m.name),
+        el('button', {class:'btn more', 'aria-label':'Details for ' + m.name, on:{click:e => { det.hidden = !det.hidden; e.target.textContent = det.hidden ? 'Info' : 'Hide'; }}}, 'Info'),
+        el('span', {class:'small eff'}, eff || 'Mainly rhythm effects'), det));
+    }
+  }
+  p.append(el('p', {class:'small'}, 'Effects are typical directions and rough sizes from a simple circulation model (cardiac output = heart rate × stroke volume; MAP = CO × SVR / 80 + CVP). Real responses vary a lot. Doses are typical adult values; follow your local protocols.'));
+  medTable();
+}
+function clearMeds(silent) {
+  if (!medOn.size && !medVit) return;
+  medOn.clear(); medVit = null; U.uCon.value = 1;
+  document.querySelectorAll('[data-med]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  if (!silent && lastState) { eng.setVitals(lastState.vit); if (!ARREST.includes(eng.rhythm)) eng.set({hr:medBase?.hr ?? lastState.hr}); hdTable(); }
+  medBase = null; const n = $('#mednote'); if (n) n.textContent = ''; medTable();
+}
+function toggleMed(id) {
+  if (!lastState) return;
+  const m = MEDS.find(x => x.id === id), note = $('#mednote'), msgs = [];
+  if (!medBase) medBase = {vit:Object.assign({}, lastState.vit), hr:eng.hr, rhythm:eng.rhythm, show:Object.assign({}, lastState.vit), showHr:eng.hr};
+  const starting = !medOn.has(id); starting ? medOn.add(id) : medOn.delete(id);
+  document.querySelectorAll(`[data-med="${id}"]`).forEach(b => b.setAttribute('aria-pressed', medOn.has(id)));
+  const r = eng.rhythm, key = cur?.id === 'wpwaf' && r === 'af' ? 'wpwaf' : r;
+  if (ARREST.includes(r)) {
+    msgs.push(r === 'vf' ? 'In cardiac arrest drugs only help alongside CPR and shocks: epinephrine 1 mg every 3 to 5 minutes, and amiodarone 300 mg (or lidocaine) after the third shock.' : 'In cardiac arrest drugs only help alongside CPR: epinephrine 1 mg every 3 to 5 minutes. Find and treat the cause.');
+  }
+  if (starting) {
+    if (key === 'wpwaf' && ['dilt', 'meto', 'esmolol', 'dig', 'adeno', 'labet'].includes(id)) {
+      msgs.push('<b>Danger:</b> blocking the AV node in AF with WPW sends every impulse down the accessory pathway. The rate climbs and can degenerate into VF. Use procainamide or synchronised cardioversion instead.');
+      eng.set({rhythm:'vf', hr:0, st:{}, mods:{}}); eng.setVitals({sbp:20, dbp:10, spo2:70}); target.qv = 1; target.qa = 1; medVit = Object.assign({}, lastState.vit, {hr:0, sbp:20, dbp:10, co:0, ci:0, svr:''}); hdTable(); medTable(); note.innerHTML = msgs.join('<br>'); return;
+    }
+    const fx = rhythmEffect(key, eng.hr, [id]);
+    if (fx) { msgs.push(...fx.note);
+      if (fx.out) { const go = () => { eng.set({rhythm:fx.out.rhythm, hr:fx.out.hr}); medBase.hrFix = fx.out.hr; target.qa = fx.out.rhythm === 'af' ? 1 : 0; target.qv = 0;
+          if (fx.out.rhythm === 'nsr' && medBase.vit.sbp < 100) { Object.assign(medBase.vit, {sbp:112, dbp:70, co:4.8, ci:2.7, svr:'', spo2:Math.max(94, medBase.vit.spo2 || 94), svo2:66}); medBase.hr = fx.out.hr; }
+          recalcMeds(); medTable(); };
+        if (fx.out.pause) { eng.set({rhythm:'asys', hr:0}); setTimeout(go, 3500 / Math.max(speed, 0.3)); } else go(); }
+    }
+    if (m.hr === 0 && m.con === 0 && m.svr === 0 && m.pre === 0 && !fx) msgs.push(m.name + ' has no direct haemodynamic effect in this rhythm.');
+  }
+  if (!ARREST.includes(eng.rhythm)) recalcMeds();
+  note.innerHTML = msgs.join('<br>') || (starting ? m.name + ' started.' : m.name + ' stopped.');
+  medTable();
+}
+function recalcMeds() {
+  if (!medBase) return;
+  const ids = [...medOn];
+  const base = Object.assign({}, medBase.vit, {hr:medBase.hr});
+  medVit = applyMeds(base, ids, medBase.hr, medBase.hrFix);
+  const con = ids.reduce((a, id) => a + (MEDS.find(x => x.id === id).con || 0), 0);
+  U.uCon.value = Math.max(0.5, Math.min(1.6, 1 + con * 1.3));
+  if (!['af', 'vf', 'asys', 'pea', 'chb', 'tdp'].includes(eng.rhythm) && medVit.hr !== eng.hr) eng.set({hr:medVit.hr});
+  if (eng.rhythm === 'af' || eng.rhythm === 'chb') medVit.hr = eng.hr;
+  if (medBase.hrFix) medVit.hr = medBase.hrFix;
+  eng.setVitals(medVit); hdTable();
+}
+function medTable() {
+  const t = $('#medtab'); if (!t) return; t.innerHTML = '';
+  const b = medBase?.show, v = medVit;
+  if (!b || !v) { t.append(el('tr', {}, el('td', {class:'small'}, 'No drugs running.'))); return; }
+  const mp = x => x.sbp ? Math.round((x.sbp + 2 * x.dbp) / 3) : 0;
+  const rows = [['Heart rate', medBase.showHr, v.hr], ['Blood pressure', `${b.sbp}/${b.dbp}`, `${v.sbp}/${v.dbp}`], ['MAP', mp(b), mp(v)], ['Cardiac output', b.co, v.co], ['Cardiac index', b.ci, v.ci], ['SVR', b.svr, v.svr], ['CVP', b.cvp, v.cvp], ['PAOP (wedge)', b.paop, v.paop], ['SvO₂ %', b.svo2, v.svo2]];
+  t.append(el('tr', {}, el('td', {}, el('b', {}, 'Before → on drugs: ' + [...medOn].map(id => MEDS.find(x => x.id === id).name).join(', ')))));
+  for (const [k, a, c] of rows) { const d = typeof a === 'number' && typeof c === 'number' ? c - a : 0;
+    t.append(el('tr', {}, el('td', {}, k), el('td', {}, String(a ?? '')), el('td', {class:d > 0 ? 'hi' : d < 0 ? 'lo' : ''}, `${c ?? ''}${d ? (d > 0 ? ' ↑' : ' ↓') : ''}`))); }
+}
+
 // ---------------------------------------------------------------- about
 function buildAbout() {
   $('#p-about').innerHTML = `<h2>About this simulator</h2>
@@ -399,7 +487,7 @@ function buildAbout() {
   <ul><li><b>Real 3D anatomy:</b> the heart wall, tricuspid, mitral and pulmonary valves, papillary muscles, coronary arteries and veins, aorta, venae cavae, pulmonary vessels, lungs, airways, thymus, oesophagus, sternum and diaphragm are meshes from <b>BodyParts3D</b>, segmented from a real adult male scan.</li>
   <li><b>Estimated:</b> chamber boundaries and coronary territories (from the grooves and vessels of this heart), the beating motion and disease changes (computed deformation), and the pericardium (fitted around this heart).</li>
   <li><b>Drawn:</b> the aortic valve (missing from the dataset), conduction system, catheters, drains, pumps, pads, clots, stents, the dissection flap and vegetation. Their positions come from landmarks measured on this heart; their shapes are schematic.</li><li><b>Blood flow</b> is a teaching animation: cells follow the real route through the chambers and valves, timed to the beat (blue deoxygenated, red oxygenated).</li>
-  <li><b>Waveforms</b> are synthesised teaching approximations of real monitor patterns.</li></ul>
+  <li><b>Waveforms</b> are synthesised teaching approximations of real monitor patterns.</li><li><b>Case images</b> are real ECGs, scans, echoes, specimens and illustrations from Wikimedia Commons; each shows its author and licence under the picture.</li><li><b>Medication effects</b> come from a simple circulation model and show typical directions, not exact responses.</li></ul>
   <h3>Credits</h3>
   <p class="credit">BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. Meshes were decimated, re-centred and packed for the web.<br>
   3D engine: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT).</p>

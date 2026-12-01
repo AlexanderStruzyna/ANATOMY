@@ -89,6 +89,9 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
   .bar .lab{display:none}.rl{grid-template-columns:1fr}
   .lbl{font-size:12px}
 }
+.cimg{margin:10px 0;background:#0f151b;border:1px solid var(--line);border-radius:10px;padding:8px}.cimg img{width:100%;max-height:300px;object-fit:contain;background:#fff;border-radius:6px;cursor:zoom-in;display:block}.cimg figcaption{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.4}.cimg figcaption b{color:var(--ink);font-size:13.5px}.cimg a{color:#7fd3e6}.cimg.zoom{position:fixed;inset:0;z-index:90;margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:rgba(5,8,10,.96)}.cimg.zoom img{max-height:82vh;cursor:zoom-out}
+#medtab td:nth-child(3){font-weight:700;font-size:15px;color:var(--ink);text-align:right}#medtab td:nth-child(3).hi{color:#ff8a7a}#medtab td:nth-child(3).lo{color:#7fb6ff}#medtab td:nth-child(2){color:var(--mute);text-align:right}
+.medrow{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.medrow .more{padding:6px 10px}.medrow .eff{color:var(--mute);flex:1 1 140px}.meddet{flex-basis:100%;background:#0f151b;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.meddet div{margin:3px 0}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for ICU and NP study. Teaching model, not for clinical decisions.</p></header>
@@ -108,16 +111,18 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
       <button class="tab" role="tab" data-p="cases" aria-selected="true">Cases</button>
       <button class="tab" role="tab" data-p="rhy">Rhythms</button>
       <button class="tab" role="tab" data-p="exp">Explore</button>
+      <button class="tab" role="tab" data-p="meds">Meds</button>
       <button class="tab" role="tab" data-p="dev">Devices</button>
       <button class="tab" role="tab" data-p="about">About</button>
     </div>
     <div class="pane on" id="p-cases"></div>
     <div class="pane" id="p-rhy"></div>
     <div class="pane" id="p-exp"></div>
+    <div class="pane" id="p-meds"></div>
     <div class="pane" id="p-dev"></div>
     <div class="pane" id="p-about"></div>
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=3"></script>
+<script type="module" src="ui.js?v=4"></script>
 </body></html>

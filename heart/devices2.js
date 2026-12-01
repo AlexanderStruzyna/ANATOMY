@@ -87,7 +87,47 @@ export function build() {
   tag(vsd, 'Ventricular septal rupture after MI'); X.vsd = vsd;
 }
 
-export const DEV2 = {chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd'};
+// pick the vertex of a mesh that scores highest (used to find anastomosis sites on the real vessels)
+function pick(id, score) { const m = S.meshes.find(x => x.userData.id === id); if (!m) return null; const p = m.geometry.attributes.position; let best = null, bs = -1e9;
+  for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)), sc = score(v); if (sc > bs) { bs = sc; best = v; } } return best; }
+export function buildSurgery() {
+  const steel = mat(0xc9ced6, {metalness:0.85, roughness:0.25});
+  const lad = pick('FMA3862nsn', v => v.z - Math.abs(v.y + 0.8) * 2) || V(3, -0.8, 4.5);
+  const rca = pick('FMA3802', v => -v.x - Math.abs(v.y + 1.4)) || V(-4, -1.4, 2);
+  const om = pick('FMA3895', v => v.x - Math.abs(v.y + 0.6) * 0.6) || V(5.5, -0.6, 0);
+  const aoA = pick('FMA3736', v => v.z - Math.abs(v.y - 4.3) * 2 - Math.abs(v.x + 1.6)) || V(-1.6, 4.3, 1.6);
+  const aoB = pick('FMA3736', v => v.z - Math.abs(v.y - 3.6) * 2 - Math.abs(v.x + 0.6)) || V(-0.6, 3.6, 1.6);
+  const aoTop = pick('FMA3736', v => v.z - Math.abs(v.y - 6.0) * 2) || V(-1, 6, 1.4);
+  const aoRoot = pick('FMA3736', v => v.z - Math.abs(v.y - 2.4) * 2) || V(-1, 2.4, 1.4);
+  const out = (p, d) => p.clone().add(d);
+  // CABG: left internal mammary (thoracic) artery to the LAD, saphenous vein grafts from the aorta to the RCA and an obtuse marginal
+  const cg = group('CABG grafts');
+  const lima = [V(3.4, 11, 2.6), V(2.9, 8, 5.4), V(2.5, 4.6, 5.9), V(2.6, 2.0, 5.5), out(lad, V(0, 0.8, 0.7)), out(lad, V(0, 0, 0.15))];
+  cg.add(tube(lima, 0.16, mat(0xc8706a, {roughness:0.4}), 120));
+  const lc = new THREE.CatmullRomCurve3(lima); for (let i = 1; i < 6; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, 0.12), steel); c.position.copy(lc.getPoint(i / 7)); cg.add(c); }
+  const vein = mat(0x7d4a6a, {roughness:0.5});
+  cg.add(tube([out(aoA, V(0, 0, 0.1)), out(aoA, V(-1.2, 0.6, 1.4)), V(-4.0, 1.6, 3.6), V(-4.8, -0.2, 2.6), out(rca, V(-0.25, 0, 0.2))], 0.2, vein, 120));
+  cg.add(tube([out(aoB, V(0, 0, 0.1)), out(aoB, V(0.9, 0.8, 1.3)), V(3.4, 3.0, 3.6), V(5.6, 1.0, 2.2), out(om, V(0.25, 0.1, 0))], 0.2, vein, 120));
+  for (const p of [aoA, aoB]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.06, 8, 20), mat(0xe8dcc8)); r.position.copy(p); r.lookAt(p.clone().add(V(0, 0, 1))); cg.add(r); }
+  tag(cg, 'Bypass grafts: LIMA to LAD (artery, pink), vein grafts from the aorta to the RCA and an obtuse marginal'); X.cabg = cg;
+  // sternal wires after a median sternotomy
+  const sw = group('Sternal wires');
+  for (let i = 0; i < 6; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.05, 8, 32), steel); t.position.set(-2.0, -3.0 + i * 1.6, 7.7); t.rotation.set(Math.PI / 2, 0, 0); t.scale.set(1.5, 0.45, 1); sw.add(t); }
+  tag(sw, 'Sternal wires (median sternotomy closure)'); X.swires = sw;
+  // cardiopulmonary bypass: aortic cannula, two-stage venous cannula in the RA, aortic cross-clamp, antegrade cardioplegia
+  const cp = group('Cardiopulmonary bypass');
+  const cRA = L('cRA');
+  cp.add(tube([out(aoTop, V(0, 0, -0.2)), out(aoTop, V(0.2, 0.8, 1.2)), out(aoTop, V(0.6, 3, 4.5)), out(aoTop, V(1, 5, 9))], 0.28, mat(0xd63a2e, {transparent:true, opacity:0.9}), 80));
+  cp.add(tube([V(-2.5, 6, 9), V(-3.4, 3.4, 4.0), out(cRA, V(-0.2, 1.4, 1.3)), cRA, V(-3.4, -2.4, -0.2), V(-3.4, -4.2, -0.4)], 0.36, mat(0x3a62d6, {transparent:true, opacity:0.9}), 120));
+  { const c = aoTop.clone().lerp(aoRoot, 0.45); const g2 = new THREE.Group(); g2.position.copy(c);
+    const jaw = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 0.3), steel); jaw.position.set(-0.6, 0.18, 0); const jaw2 = jaw.clone(); jaw2.position.y = -0.18;
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 7, 10), steel); handle.rotation.z = Math.PI / 2.4; handle.position.set(3.8, 1.6, 2.5);
+    g2.add(jaw, jaw2, handle); g2.rotation.set(0, -0.5, 0.15); cp.add(g2); }
+  cp.add(tube([out(aoRoot, V(0, 0, 0.05)), out(aoRoot, V(0.4, 1, 1.8)), out(aoRoot, V(1.2, 3, 6))], 0.09, mat(0xf2f2f2), 40));
+  tag(cp, 'Cardiopulmonary bypass: aortic cannula (red), venous cannula (blue), cross-clamp and cardioplegia line'); X.cpb = cp;
+}
+
+export const DEV2 = {cabg:'cabg', swires:'swires', cpb:'cpb', chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd'};
 export function show(list) { const w = new Set(list || []); for (const k of Object.keys(DEV2)) if (X[k]) X[k].visible = w.has(k) && S.layer.dev; }
 // shock: pads appear, a flash crosses the chest
 export function shockFx() {

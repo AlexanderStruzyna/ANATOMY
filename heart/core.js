@@ -29,7 +29,7 @@ export const U = {
   uT:{value:0}, uA:{value:0}, uV:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
   uEff:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
   uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0},
-  uSee:{value:0}, uSept:{value:0},
+  uSee:{value:0}, uSept:{value:0}, uCon:{value:1},
   cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
   apex:{value:new THREE.Vector3()}, avc:{value:new THREE.Vector3()}, avn:{value:new THREE.Vector3()}, sn:{value:new THREE.Vector3()}, sc:{value:new THREE.Vector3()},
 };
@@ -44,7 +44,7 @@ const CAP = {wall:0x8a2a22, pap:0x8a2a22, valve:0xe6d6b8, cor:0x4a0c0c, vein:0x2
   peri:0xf0e2b8, lung:0xc98f8c, air:0xe5ddd0, thymus:0xd9c08a, eso:0xc98c7c, bone:0xd8c9a6, diaph:0x9b4a3a, avx:0xe6d6b8, patree:0xb98a86, pvtree:0x8d5a62};
 
 const DEFORM = `
-uniform float uT,uA,uV,uEff,uCol,uQA,uQV,uRVd,uSept; uniform vec4 uDil,uKin; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
+uniform float uT,uA,uV,uEff,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
 attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;
 vec4 chw(vec3 p){ vec4 d=vec4(distance(p,cRA),distance(p,cRV),distance(p,cLA),distance(p,cLV)); vec4 w=exp(-d*d/7.0); return w/(w.x+w.y+w.z+w.w+1e-4); }
 vec3 deform(vec3 p){
@@ -52,7 +52,7 @@ vec3 deform(vec3 p){
   float fade=1.0-smoothstep(4.0,7.5,length(p-avc));
   float wV=(1.0-smoothstep(-0.6,0.8,s))*fade, wA=smoothstep(-0.6,0.8,s)*fade;
   vec4 cw=chw(p);
-  float kin=1.0; if(uKin!=vec4(1.0)){ int te=int(aw.y*255.0+0.5); kin = te==1?uKin.y: te==2?uKin.z: te==3?uKin.w: 1.0; }
+  float kin=1.0; if(uKin!=vec4(1.0)){ int te=int(aw.y*255.0+0.5); kin = te==1?uKin.y: te==2?uKin.z: te==3?uKin.w: 1.0; } kin*=uCon;
   vec3 q=p;
   q += ((p-cRA)*uDil.x*cw.x + (p-cRV)*uDil.y*cw.y + (p-cLA)*uDil.z*cw.z + (p-cLV)*uDil.w*cw.w)*fade;
   // RV pressure overload: free wall bulges and the septum flattens toward the LV
@@ -61,6 +61,9 @@ vec3 deform(vec3 p){
   // thick septum (hypertrophic cardiomyopathy): push septal surfaces apart from the mid-septal plane
   float sd=dot(p-sc,sn); q += sn*sign(sd)*uSept*exp(-sd*sd/1.4)*wV*(1.0-smoothstep(1.5,4.0,length(cross(p-apex,normalize(avc-apex)))));
   vec3 ax=normalize(avc-apex); vec3 r=q-apex; float h=dot(r,ax); vec3 rad=r-ax*h;
+  // LV torsion: in systole the apex twists counterclockwise and the base clockwise (seen from the apex), wringing blood out
+  float hn=clamp(h/length(avc-apex),0.0,1.0), th=uV*kin*wV*(0.16*(1.0-hn)-0.06*hn);
+  vec3 radT=rad*cos(th)+cross(ax,rad)*sin(th); q += radT-rad; rad=radT;
   q -= uV*kin*wV*(rad*0.15 + ax*h*0.05);
   q -= ax*uV*0.32*smoothstep(-0.6,0.9,s)*fade*(1.0-smoothstep(2.5,5.0,s));   // AV plane descends in systole
   vec3 ac=(cw.x*cRA+cw.z*cLA)/(cw.x+cw.z+1e-4);
@@ -72,15 +75,17 @@ vec3 deform(vec3 p){
   return q;
 }
 `;
-const FRAG_HEAD = `uniform float uT,uTeach,uSee; uniform vec4 uInf,uHiCh,uHiTe; varying vec4 vAw; varying vec3 vOP;
+const FRAG_HEAD = `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0; uniform vec4 uInf,uHiCh,uHiTe; varying vec4 vAw; varying vec3 vOP;
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 bumpN(vec3 n, float h, float k, vec3 vp){ vec3 dpx=dFdx(-vp), dpy=dFdy(-vp); float dhx=dFdx(h), dhy=dFdy(h);
+  vec3 r1=cross(dpy,n), r2=cross(n,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*n - g*k); }
 `;
 
 function heartMat(cat) {
-  const isWall = cat === 'wall' || cat === 'pap';
+  const isWall = cat === 'wall' || cat === 'pap', isTissue = isWall || ['cor', 'aorta', 'pa', 'pv', 'lung', 'thymus', 'eso'].includes(cat);
   const m = new THREE.MeshPhysicalMaterial({color:COL[cat], roughness:isWall ? 0.5 : 0.42, metalness:0, side:THREE.DoubleSide,
     clearcoat:isWall ? 0.55 : 0.35, clearcoatRoughness:0.28, sheen:isWall ? 0.4 : 0.2, sheenRoughness:0.6, sheenColor:new THREE.Color(0xff9a8a)});
   m.userData.cat = cat;
@@ -88,7 +93,7 @@ function heartMat(cat) {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = DEFORM + sh.vertexShader
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'peri' ? '\n transformed += normal*uEff;' : ''));
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'peri' ? '\n transformed += normal*uEff;' : '') + (cat === 'wall' ? '\n transformed += objectNormal*smoothstep(0.55,0.95,aw.z)*0.035;' : ''));
     let body = `#include <color_fragment>
       float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;`;
     if (cat === 'wall') body += `
@@ -96,13 +101,20 @@ function heartMat(cat) {
       float fat = vAw.z;
       float nz = vn(vOP*6.0)*0.6 + vn(vOP*14.0)*0.4;
       // epicardial fat: lobulated yellow along the grooves and vessels
-      float fm = smoothstep(0.55, 0.85, fat + (nz-0.5)*0.35);
-      vec3 fatc = mix(vec3(0.66,0.5,0.27), vec3(0.78,0.62,0.36), vn(vOP*9.0));
-      if(gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb, fatc*(0.55+0.45*ao), fm*0.75);
+      float lob = vn(vOP*7.0);
+      float fm = smoothstep(0.52, 0.82, fat + (nz-0.5)*0.3 + (lob-0.5)*0.3);
+      vec3 fatc = mix(vec3(0.62,0.44,0.18), vec3(0.8,0.6,0.28), lob) * (0.8 + 0.25*vn(vOP*25.0));
+      if(gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb, fatc*(0.6+0.4*ao), fm*0.78);
       // muscle grain
       float st = 0.5+0.5*sin(dot(vOP, vec3(7.0,11.0,5.0)) + 2.0*vn(vOP*3.0));
       diffuseColor.rgb *= 0.9 + 0.12*st*(1.0-fm);
-      if(!gl_FrontFacing) diffuseColor.rgb = vec3(0.62,0.2,0.18)*(0.45+0.55*ao)*(0.85+0.3*nz);   // endocardium
+      // surface relief: lobulated fat bulges, fine muscle-fibre ripples and small irregularities
+      float fine = vn(vOP*22.0);
+      bumpH = fm*(0.6*vn(vOP*9.0) + 0.4*fine) + (1.0-fm)*(0.25*st + 0.35*fine + 0.4*nz);
+      bumpK = 0.035*(1.0 + fm);
+      roughMod = mix(0.85 + 0.35*fine, 0.7, fm);
+      if(!gl_FrontFacing){ diffuseColor.rgb = vec3(0.62,0.2,0.18)*(0.45+0.55*ao)*(0.85+0.3*nz);   // endocardium with trabeculae
+        float tr = 0.5+0.5*sin(dot(vOP, vec3(2.0,9.0,3.0)) + 4.0*vn(vOP*2.5)); bumpH = tr*0.7 + 0.3*fine; bumpK = 0.06; diffuseColor.rgb *= 0.8 + 0.3*tr; }
       // infarct territory: pale, mottled, dusky edge
       float inf = te==1?uInf.y: te==2?uInf.z: te==3?uInf.w: 0.0;
       if(inf>0.0){ float mot = vn(vOP*5.0); vec3 ic = mix(vec3(0.62,0.46,0.42), vec3(0.42,0.24,0.3), mot); diffuseColor.rgb = mix(diffuseColor.rgb, ic*(0.5+0.5*ao), inf*0.85*(0.6+0.4*mot)); }
@@ -113,12 +125,18 @@ function heartMat(cat) {
       vec3 ttc[4]; ttc[0]=vec3(1.0); ttc[1]=vec3(0.25,0.85,0.45); ttc[2]=vec3(1.0,0.65,0.15); ttc[3]=vec3(0.35,0.45,1.0);
       float ht = te==1?uHiTe.y: te==2?uHiTe.z: te==3?uHiTe.w: 0.0;
       if(ht>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, ttc[te]*(0.5+0.5*ao), 0.7*ht);`;
-    else if (cat === 'pap') body += `diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0);`;
-    else if (cat === 'cor' || cat === 'vein') body += `diffuseColor.rgb *= 0.85 + 0.25*vn(vOP*4.0);`;
-    else if (cat === 'lung' || cat === 'patree' || cat === 'pvtree') body += `diffuseColor.rgb *= 0.8 + 0.3*vn(vOP*3.0) + 0.15*vn(vOP*11.0);`;
-    else body += `diffuseColor.rgb *= 0.92 + 0.12*vn(vOP*5.0);`;
+    else if (cat === 'pap') body += `diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0); bumpH = vn(vOP*14.0); bumpK = 0.03;`;
+    else if (cat === 'cor' || cat === 'vein') body += `diffuseColor.rgb *= 0.85 + 0.25*vn(vOP*4.0); bumpH = vn(vOP*18.0); bumpK = 0.012; roughMod = 0.7;`;
+    else if (cat === 'lung' || cat === 'patree' || cat === 'pvtree') body += `diffuseColor.rgb *= 0.8 + 0.3*vn(vOP*3.0) + 0.15*vn(vOP*11.0); bumpH = vn(vOP*11.0); bumpK = 0.03;`;
+    else body += `diffuseColor.rgb *= 0.92 + 0.12*vn(vOP*5.0); bumpH = vn(vOP*12.0); bumpK = 0.015;`;
     if (cat === 'peri') body += `float fr = 1.0-abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.a *= 0.3 + 0.5*fr; diffuseColor.rgb = mix(vec3(0.95,0.84,0.5), vec3(1.0,0.93,0.7), fr);`;
-    sh.fragmentShader = FRAG_HEAD + sh.fragmentShader.replace('#include <color_fragment>', body);
+    sh.fragmentShader = FRAG_HEAD + sh.fragmentShader.replace('#include <color_fragment>', body)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor*roughMod, 0.05, 1.0);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if(bumpK>0.0) normal = bumpN(normal, bumpH, bumpK, vViewPosition);')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + (isTissue ? `
+        // light scattering under the surface: a warm glow toward the silhouette and in thin tissue
+        float rimS = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.2);
+        totalEmissiveRadiance += diffuseColor.rgb*vec3(1.0,0.32,0.24)*rimS*0.35;` : ''));
   };
   m.customProgramCacheKey = () => 'h-' + cat;
   return m;
