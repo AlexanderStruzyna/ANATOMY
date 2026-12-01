@@ -1,7 +1,7 @@
 // Build-your-own scenario: combine any bone, pattern, displacement, joint, ligament grade or muscle into a playable scenario.
-import * as C from './core.js?v=17';
-import {LIGS, frameOf} from './fx.js?v=17';
-import {esc} from './search.js?v=17';
+import * as C from './core.js?v=18';
+import {LIGS, frameOf} from './fx.js?v=18';
+import {esc} from './search.js?v=18';
 
 const $ = s => document.querySelector(s);
 const PAT = {transverse:'Transverse', oblique:'Oblique', spiral:'Spiral', comminuted:'Comminuted', butterfly:'Butterfly fragment', segmental:'Segmental', greenstick:'Greenstick (incomplete)', buckle:'Buckle (torus)'};

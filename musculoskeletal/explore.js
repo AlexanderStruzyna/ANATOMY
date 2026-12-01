@@ -1,6 +1,6 @@
 // Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
-import * as C from './core.js?v=17';
-import * as FX from './fx.js?v=17';
+import * as C from './core.js?v=18';
+import * as FX from './fx.js?v=18';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments']];
 
@@ -13,7 +13,7 @@ box.innerHTML = `<button class="t-head" id="tHead" aria-expanded="true">Explore<
   <input type="range" id="tEx" min="0" max="100" value="0" aria-label="Pull the muscles and tendons away from the bones">
   <div class="t-lbl">Focus</div>
   <div class="t-chips"><button id="tIso">Injured area only</button><button id="tAll">Show everything</button></div>
-  <div class="t-chips"><button id="tFull">Full window</button></div>
+  <div class="t-chips"><button id="tFull">Full window</button><button id="tReset">Reset body</button></div>
 </div>`;
 $('#stage').appendChild(box);
 
@@ -32,6 +32,18 @@ $('#tIso').onclick = () => {
   C.isolate(C.S.parts.filter(p => p.box.distanceToPoint(c) < R).map(p => p.id));
   $('#chip').innerHTML = 'Showing only the <b>injured area</b>'; C.flyTo && C.flyTo(c, R * 3.2);
 };
+// reset: every layer back to its start, nothing hidden or pulled apart, no X-ray or cutaway, whole body from the front
+function resetBody() {
+  for (const l of C.LAYERS) C.S.layer[l.id] = {on:l.on, op:l.op};
+  if (C.S.xray) C.setXray(false); if (C.S.clip.on) C.setClip(false);
+  $('#bX')?.setAttribute('aria-pressed', false); $('#bCut')?.setAttribute('aria-pressed', false);
+  ex.value = 0; ex.oninput(); window.MSK?.UI?.setZone?.(''); C.showAll(); C.pick && C.pick(null);
+  C.applyLayers(); window.MSK?.UI?.renderLayers?.(); syncLayers();
+  C.focus('whole', 'R', 'front');
+  $('#chip').innerHTML = 'Body reset: all layers on, whole body from the front';
+}
+$('#tReset').onclick = resetBody; if ($('#bReset')) $('#bReset').onclick = resetBody;
+(function ligsWhenReady() { if (C.get().fxGroup && C.S.meshes.length) { if (!FX.state?.scn) FX.addAllLigs(); } else setTimeout(ligsWhenReady, 300); })();
 $('#tAll').onclick = () => { C.showAll(); ex.value = 0; ex.oninput(); window.MSK?.UI?.setZone?.(''); };
 
 // full window: the 3D view fills the screen, with the views and the injury slider floating over it
