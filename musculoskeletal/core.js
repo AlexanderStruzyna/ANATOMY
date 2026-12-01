@@ -10,7 +10,10 @@ export const LAYERS = [
   {id:'connective', name:'Tendons, ligaments and fascia', on:true, op:1},
   {id:'cartilage', name:'Cartilage and discs', on:true, op:1},
   {id:'bone', name:'Bones', on:true, op:1},
-  {id:'lig', name:'Joint ligaments (drawn)', on:true, op:1},
+  {id:'lig', name:'Joint ligaments and capsules (drawn)', on:true, op:1},
+  {id:'nerve', name:'Nerves (drawn)', on:true, op:1},
+  {id:'artery', name:'Arteries (drawn)', on:true, op:1},
+  {id:'vein', name:'Veins (drawn)', on:false, op:1},
   {id:'organ', name:'Eyes', on:true, op:1},
   {id:'fx', name:'Injury markers and hardware', on:true, op:1},
 ];
@@ -96,7 +99,7 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=20')).json();
+  const meta = await (await fetch('meta.json?v=22')).json();
   let res = null;
   try { res = await fetch('body.bin'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
@@ -135,7 +138,7 @@ export async function load(onProgress) {
   }
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const b64 = (await import('./tendon.js?v=20')).default;
+    const b64 = (await import('./tendon.js?v=22')).default;
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -156,7 +159,8 @@ export function build(canvas) {
   scene.background = new THREE.Color(0x0e1217);
   camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
   controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = 8; controls.maxDistance = 600;
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = 2.5; controls.maxDistance = 600;
+  controls.zoomToCursor = true; controls.screenSpacePanning = true; controls.enablePan = true; controls.panSpeed = 1.1;   // zoom toward the pointer; right-drag or two fingers to move
   controls.addEventListener('change', redraw);
   scene.add(new THREE.HemisphereLight(0xf4f1ec, 0x3a2b28, 0.85));
   light = new THREE.DirectionalLight(0xffffff, 1.6); light.position.set(60, 120, 160); scene.add(light);
@@ -349,8 +353,22 @@ export function focus(key, side = 'R', dir, zoom = 1) {
 }
 
 // ---------- picking ----------
+// move mode: one finger or the left mouse button slides the view instead of turning it
+export function setMoveMode(on) {
+  S.moveMode = on;
+  controls.mouseButtons.LEFT = on ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.mouseButtons.RIGHT = on ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
+  controls.touches.ONE = on ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+}
 function picking(canvas) {
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  // double-click or double-tap: centre the view on that spot and move in closer
+  const hitAt = e => { const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
+    const hs = ray.intersectObjects(S.meshes.filter(m => m.visible && (m.userData.part.c !== 'skin' || m.material.opacity > 0.5)), false).filter(h => !S.clip.on || clipPlane.distanceToPoint(h.point) >= -0.01); return hs[0]; };
+  const centre = e => { const h = hitAt(e); if (!h) return; const d = camera.position.distanceTo(controls.target); flyTo(h.point, Math.max(controls.minDistance * 2, d * 0.6), camera.position.clone().sub(controls.target)); };
+  canvas.addEventListener('dblclick', centre);
+  let lastTap = null;
+  canvas.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') return; const n = performance.now();
+    if (lastTap && n - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { centre(e); lastTap = null; } else lastTap = {t:n, x:e.clientX, y:e.clientY}; });
   let down = null;
   canvas.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY, t:performance.now()}; });
   canvas.addEventListener('pointerup', e => {
@@ -505,7 +523,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=20')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=22')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }

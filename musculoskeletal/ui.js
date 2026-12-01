@@ -1,19 +1,19 @@
-import * as C from './core.js?v=20';
-import * as FX from './fx.js?v=20';
-import {buildIndex, search, esc, highlight} from './search.js?v=20';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=20';
-import {INFO, infoFor} from './anatomy.js?v=20';
-import {describe, story, viewsFor} from './views.js?v=20';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=20';
-import {IMG, imgKey, imgFits} from './images.js?v=20';
-import {TXG} from './txguide.js?v=20';
-import {txPic} from './txpics.js?v=20';
-import {OIPIC} from './oipics.js?v=20';
+import * as C from './core.js?v=22';
+import * as FX from './fx.js?v=22';
+import {buildIndex, search, esc, highlight} from './search.js?v=22';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=22';
+import {INFO, infoFor} from './anatomy.js?v=22';
+import {describe, story, viewsFor} from './views.js?v=22';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=22';
+import {IMG, imgKey, imgFits} from './images.js?v=22';
+import {TXG} from './txguide.js?v=22';
+import {txPic} from './txpics.js?v=22';
+import {OIPIC} from './oipics.js?v=22';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=20';
+import {initBuilder} from './builder.js?v=22';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -311,7 +311,7 @@ C.on('pick', obj => {
   if (!obj) { el.style.display = 'none'; return; }
   const p = obj.userData.part; const name = p ? p.name : obj.userData.label;
   const inf = p ? infoFor(p) : (obj.userData.info && INFO[obj.userData.info]) || null;
-  const cat = p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nv' ? 'Nerve or vessel (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament (drawn, approximate)' : 'Injury marker';
+  const cat = p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nerve' ? 'Nerve (drawn, approximate path)' : obj.userData.layer === 'artery' ? 'Artery (drawn, approximate path)' : obj.userData.layer === 'vein' ? 'Vein (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament or capsule (drawn, approximate)' : 'Injury marker';
   el.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(name)}</h3><div class="k">${esc(cat)}</div>` +
     (inf ? Object.entries(inf).map(([k, v]) => `<p><span class="k">${esc(k)}:</span> ${esc(v)}</p>`).join('') : '') +
     (p ? `<div class="row"><button data-a="hide">Hide</button><button data-a="iso">Isolate</button><button data-a="all">Show all</button><button data-a="find">Find scenarios</button></div>` : '');
@@ -383,4 +383,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=20').then(() => import('./drag.js?v=20')).then(() => import('./resize.js?v=20'));
+import('./explore.js?v=22').then(() => import('./drag.js?v=22')).then(() => import('./resize.js?v=22')).then(() => import('./exam.js?v=22')).then(() => import('./quiz.js?v=22'));

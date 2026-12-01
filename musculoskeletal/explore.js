@@ -1,8 +1,8 @@
 // Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
-import * as C from './core.js?v=20';
-import * as FX from './fx.js?v=20';
+import * as C from './core.js?v=22';
+import * as FX from './fx.js?v=22';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments']];
+const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments'], ['nerve', 'Nerves'], ['artery', 'Arteries'], ['vein', 'Veins']];
 
 const box = document.createElement('div'); box.id = 'tools';
 box.innerHTML = `<button class="t-head" id="tHead" aria-expanded="true">Explore</button>
@@ -35,6 +35,7 @@ $('#tIso').onclick = () => {
 // reset: every layer back to its start, nothing hidden or pulled apart, no X-ray or cutaway, whole body from the front
 function resetBody() {
   for (const l of C.LAYERS) C.S.layer[l.id] = {on:l.on, op:l.op};
+  if (C.S.moveMode) { C.setMoveMode(false); $('#bMove')?.setAttribute('aria-pressed', false); }
   if (C.S.xray) C.setXray(false); if (C.S.clip.on) C.setClip(false);
   $('#bX')?.setAttribute('aria-pressed', false); $('#bCut')?.setAttribute('aria-pressed', false);
   ex.value = 0; ex.oninput(); window.MSK?.UI?.setZone?.(''); C.showAll(); C.pick && C.pick(null);
@@ -53,6 +54,8 @@ function setPanel(hide) {
 const togglePanel = () => setPanel(!document.body.classList.contains('pcol'));
 tab.onclick = togglePanel; if ($('#bPanel')) $('#bPanel').onclick = togglePanel;
 let pc0 = false; try { pc0 = localStorage.getItem('msk.pcol') === '1'; } catch (e) {} setPanel(pc0);
+const mv = $('#bMove'); if (mv) mv.onclick = () => { const on = !C.S.moveMode; C.setMoveMode(on); mv.setAttribute('aria-pressed', on);
+  $('#chip').innerHTML = on ? '<b>Move mode:</b> drag to slide around the body. Tap Move again to turn.' : 'Drag to turn. Right-drag or two fingers to move. Double-tap a spot to zoom there.'; };
 $('#tReset').onclick = resetBody; if ($('#bReset')) $('#bReset').onclick = resetBody;
 (function ligsWhenReady() { if (C.get().fxGroup && C.S.meshes.length) { if (!FX.state?.scn) FX.addAllLigs(); } else setTimeout(ligsWhenReady, 300); })();
 $('#tAll').onclick = () => { C.showAll(); ex.value = 0; ex.oninput(); window.MSK?.UI?.setZone?.(''); };
