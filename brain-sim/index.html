@@ -3530,6 +3530,27 @@ function emImg(cls){const T=SC.type,k=imgIdx(),tm=SC.t*SC.unitMin;
  const M={se:{act:[[0,0],[200,0.35],[210,0.4]],inj:[[70,0.4],[245,0.9],[230,0.8]]},hsv:{inf:[[78,0.45],[200,0.55],[235,0.85]],inj:[[64,0.7],[240,0.85],[240,0.9]]},pres:{ede:[[78,0.55],[150,0.15],[236,0.9]]},bd:{dead:[[70,0.5],[200,0.5],[200,0.6]]},bmen:{inf:[[0,0],[0,0],[150,0.2]]}};
  const e=M[T]&&M[T][cls];return e?e[k]:null}
 </script>
+<script>/* ===== menu.js: the Scenario tab, organized. Each group of cases folds open and shut (with a count), groups are in a
+   clinical order, the group of the case on screen opens by itself, and "describe your own case" plus patient options fold away. ===== */
+(()=>{const pane=$('#p-scen');if(!pane)return;
+ const st=document.createElement('style');st.textContent=`#p-scen details.grp{border:1px solid #e3dccd;border-radius:10px;margin:6px 0;background:#fff}#p-scen details.grp>summary{list-style:none;cursor:pointer;padding:9px 12px;font:700 14.5px/1.2 "Source Sans 3",sans-serif;display:flex;align-items:center;gap:8px}
+#p-scen details.grp>summary::-webkit-details-marker{display:none}#p-scen details.grp>summary::before{content:"▸";color:#1f8fa8;width:12px}#p-scen details.grp[open]>summary::before{content:"▾"}
+#p-scen details.grp>summary .n{margin-left:auto;font-weight:600;font-size:12px;color:#6b7a86;background:#f4ede1;border-radius:10px;padding:2px 8px}#p-scen details.grp>summary .cur{font-weight:600;font-size:12px;color:#16708a}
+#p-scen details.grp>.chips{padding:0 10px 10px}#p-scen .grpbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}#p-scen .grpbar button{font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid #cdb68c;background:#fff;color:#1d2a33;cursor:pointer}`;document.head.appendChild(st);
+ const ORDER=[['isch','Ischemic stroke'],['hem','Hemorrhage and SAH'],['ane','Aneurysms'],['hsy','Herniation syndromes'],['tra','Trauma (TBI)'],['emg','Neuro emergencies (ICU)'],['oth','Venous thrombosis and watershed'],['onc','Tumors and metastases'],['deg','Dementia and degenerative disease']];
+ let open;try{open=new Set(JSON.parse(localStorage.getItem('grpOpen')||'["isch"]'))}catch(e){open=new Set(['isch'])}
+ const first=$('#pre-isch');if(!first)return;const anchor=document.createElement('div');anchor.id='grps';first.previousElementSibling.before(anchor);
+ const bar=document.createElement('div');bar.className='grpbar';bar.innerHTML='<button type="button" data-g="open">Open all</button><button type="button" data-g="close">Close all</button>';anchor.appendChild(bar);
+ for(const[g,label]of ORDER){const ch=$('#pre-'+g);if(!ch)continue;const h=ch.previousElementSibling;if(h&&h.tagName==='H2')h.remove();
+  const d=document.createElement('details');d.className='grp';d.dataset.g=g;d.innerHTML=`<summary>${esc(label)}<span class="cur"></span><span class="n">${ch.children.length}</span></summary>`;d.appendChild(ch);if(open.has(g))d.open=true;anchor.appendChild(d);
+  d.addEventListener('toggle',()=>{if(d.open)open.add(g);else open.delete(g);localStorage.setItem('grpOpen',JSON.stringify([...open]))})}
+ bar.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const v=b.dataset.g==='open';anchor.querySelectorAll('details.grp').forEach(d=>d.open=v)};
+ /* custom case and patient options: fold them after the groups */
+ const free=$('#free');if(free){const h=free.previousElementSibling;const parts=[];if(h&&h.tagName==='H2')parts.push(h);parts.push(free);let n=free.nextElementSibling;while(n&&n!==anchor&&!(n.id==='grps')){parts.push(n);n=n.nextElementSibling}
+  const d=document.createElement('details');d.className='grp';d.innerHTML='<summary>Describe your own case, patient options</summary>';const inner=document.createElement('div');inner.style.padding='0 10px 10px';for(const p of parts){if(p.tagName==='H2'){p.remove();continue}inner.appendChild(p)}d.appendChild(inner);anchor.after(d)}
+ const mark=()=>{anchor.querySelectorAll('details.grp').forEach(d=>{const on=d.querySelector('.chip.on');const c=d.querySelector('.cur');if(c)c.textContent=on?'· on screen':'';if(on&&!d.open)d.open=true})};
+ const _s=start;start=function(o){const r=_s(o);setTimeout(mark,0);return r};mark()})();
+</script>
 <script>/* ===== imaging.js: the Slice panel can look like a scan. Anatomy (the coloured cut), CT, DWI or FLAIR.
    Tissue gets the grey level it has on that scan, the skull shows white on CT, and the stroke shows the way it would at this time:
    CT darkens slowly over hours, DWI is bright within minutes, FLAIR only after about 4.5 h (the DWI-FLAIR mismatch). ===== */
