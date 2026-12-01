@@ -1,6 +1,6 @@
 // Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
-import * as C from './core.js?v=18';
-import * as FX from './fx.js?v=18';
+import * as C from './core.js?v=20';
+import * as FX from './fx.js?v=20';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments']];
 
@@ -42,6 +42,17 @@ function resetBody() {
   C.focus('whole', 'R', 'front');
   $('#chip').innerHTML = 'Body reset: all layers on, whole body from the front';
 }
+// hide the side panel so the 3D view gets the whole width (button in the view bar, tab on the right edge of the view)
+const tab = document.createElement('button'); tab.id = 'pnlTab'; tab.title = 'Hide or bring back the side panel'; $('#stage').appendChild(tab);
+function setPanel(hide) {
+  document.body.classList.toggle('pcol', hide); try { localStorage.setItem('msk.pcol', hide ? '1' : '0'); } catch (e) {}
+  tab.textContent = hide ? '‹ Show panel' : 'Hide panel ›';
+  const b = $('#bPanel'); if (b) { b.textContent = hide ? 'Show panel' : 'Hide panel'; b.setAttribute('aria-pressed', hide); }
+  requestAnimationFrame(() => { if (C.get().renderer) C.resizeNow(); });
+}
+const togglePanel = () => setPanel(!document.body.classList.contains('pcol'));
+tab.onclick = togglePanel; if ($('#bPanel')) $('#bPanel').onclick = togglePanel;
+let pc0 = false; try { pc0 = localStorage.getItem('msk.pcol') === '1'; } catch (e) {} setPanel(pc0);
 $('#tReset').onclick = resetBody; if ($('#bReset')) $('#bReset').onclick = resetBody;
 (function ligsWhenReady() { if (C.get().fxGroup && C.S.meshes.length) { if (!FX.state?.scn) FX.addAllLigs(); } else setTimeout(ligsWhenReady, 300); })();
 $('#tAll').onclick = () => { C.showAll(); ex.value = 0; ex.oninput(); window.MSK?.UI?.setZone?.(''); };
