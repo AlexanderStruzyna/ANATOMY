@@ -3687,6 +3687,22 @@ function qzShow(){const box=qzEl();box.style.display='block';const el=box.queryS
 try{sugRender()}catch(e){}
 (()=>{const el=qzEl();if(typeof dragBind==='function'){const g=typeof dragGrip==='function'?dragGrip(el):null;dragBind(el,g)}})();
 </script>
+<script>/* ===== slcache.js: speed for phones. The Slice panels (up to 3 full cut renders) were drawn again every frame.
+   Now they are drawn into an offscreen image only when something that changes them changes (or once a second),
+   and that image is laid over each frame, which is cheap. ===== */
+const SLC={rt:null,key:'',t:0,quad:null,scene:new THREE.Scene(),cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1)};
+SLC.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{map:{value:null}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
+ fragmentShader:'uniform sampler2D map;varying vec2 vU;void main(){vec4 c=texture2D(map,vU);if(c.a<0.01)discard;gl_FragColor=c;}',depthTest:false,depthWrite:false,transparent:true}));SLC.quad.frustumCulled=false;SLC.scene.add(SLC.quad);
+function slcKey(){const S=SC,lv=Object.keys(G).map(k=>G[k]&&G[k].visible?1:0).join('');const sz=new THREE.Vector2();renderer.getDrawingBufferSize(sz);
+ return [SLICE,$('#slv')&&$('#slv').value,MPRP.x.toFixed(2),MPRP.y.toFixed(2),MPRP.z.toFixed(2),SLBIG,S?S.t:0,S&&S.log?S.log.length:0,S&&S.events?S.events.length:0,S?S.title:'',CUT,clipPlane.constant.toFixed(3),typeof IMG!=='undefined'?IMG.m:'',MODE,sz.x,sz.y,lv,typeof SELO!=='undefined'?SELO.length:0].join('|')}
+{const _rs=renderSlice;renderSlice=function(){if(SLICE==='off'){SLC.key='';return _rs()}
+ const sz=new THREE.Vector2();renderer.getDrawingBufferSize(sz);if(!SLC.rt||SLC.rt.width!==sz.x||SLC.rt.height!==sz.y){if(SLC.rt)SLC.rt.dispose();SLC.rt=new THREE.WebGLRenderTarget(sz.x,sz.y,{depthBuffer:true,stencilBuffer:true});SLC.key=''}
+ const k=slcKey(),now=performance.now();const ra=renderAngio;
+ if(k!==SLC.key||now-SLC.t>1000||PLAY){SLC.key=k;SLC.t=now;const ac=renderer.autoClear,cc=renderer.getClearColor(new THREE.Color()),ca=renderer.getClearAlpha();
+  renderer.setRenderTarget(SLC.rt);renderer.setClearColor(0x000000,0);renderer.clear(true,true,true);renderAngio=()=>{};let err=null;try{_rs()}catch(e){err=e}renderAngio=ra;renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);renderer.autoClear=ac;if(err)console.warn(err)}
+ const W=$('.stage').clientWidth,H=$('.stage').clientHeight;renderer.setViewport(0,0,W,H);SLC.quad.material.uniforms.map.value=SLC.rt.texture;const ac=renderer.autoClear;renderer.autoClear=false;renderer.render(SLC.scene,SLC.cam);renderer.autoClear=ac;
+ renderAngio()}}
+</script>
 
 <script src="../nav.js" defer></script>
 </body></html>
