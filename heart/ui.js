@@ -12,6 +12,7 @@ import * as L3 from './leads3d.js';
 import {PEARL, together} from './pearls.js';
 import {LEADDIR, leadOf} from './rhythm.js';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js';
+import * as CL from './clot.js';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -78,7 +79,7 @@ import('./core.js').then(m => m.on('error', showErr));
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
   } catch (e) { $('#load').innerHTML = '<div>Could not load the 3D heart: ' + e.message + '</div>'; console.error(e); return; }
   EX.build(); DV2.build(); DV2.buildSurgery(); FLOW.build(); decorateDevices(); buildFocus();
-  { const c = new THREE.Vector3(); ['cRA','cRV','cLA','cLV'].forEach(k => c.add(new THREE.Vector3(...S.lmk[k]))); c.multiplyScalar(0.25); L3.build(c, 9.5); }
+  { const c = new THREE.Vector3(); ['cRA','cRV','cLA','cLV'].forEach(k => c.add(new THREE.Vector3(...S.lmk[k]))); c.multiplyScalar(0.25); L3.build(c, 9.5); L3.setOnPick(leadPick); }
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
   buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout(); qtxRender();
@@ -127,7 +128,7 @@ function frame(sdt, dt) {
   U.uAVo.value = ['vf'].includes(eng.rhythm) ? 0.5 : Math.max(0, Math.min(1, 1 - m.V * 3.2)); U.uSLo.value = m.open * (1 - 0.6 * (S.aortic.stenosis || 0) * 0);
   const vv = lastState?.vis || {}; U.uMRg.value = (vv.mr || eng.mods.mr) ? 0.45 : 0; U.uTRg.value = eng.mods.tr ? 0.4 : 0;
   if (FLOW.isOn()) phaseHud(m);
-  EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame();
+  EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame(); CL.update(sdt || 0.016, performance.now() / 1000); if (CL.isOn() && EX.OV.laa) EX.OV.laa.visible = false; defectFrame();
   if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null, dt);
   live12Frame();
   if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
@@ -188,7 +189,8 @@ function buildTools() {
   const l12 = el('button', {class:'btn', id:'b12h', 'aria-pressed':'false', title:'Show where each of the 12 ECG leads looks at the heart, with the live electrical vector', on:{click:() => show12OnHeart(!L3.isOn())}}, '12-lead on heart');
   const pic = el('button', {class:'btn', id:'bpic', 'aria-pressed':'false', title:'Tidbits for everything switched on, and what happens when they are combined', on:{click:() => { const p = $('#picture'); p?.classList.contains('on') ? (p.classList.remove('on'), pic.setAttribute('aria-pressed', 'false')) : openPicture(); }}}, '🧠 Clinical picture');
   const side = el('button', {class:'btn', 'data-l12':'1', 'aria-pressed':'false', title:'Show a live 12-lead ECG beside the heart for the case you choose', on:{click:() => setLive12(!live12On)}}, '12-lead side by side');
-  box.append(rs, pic, dm, play, sp, fl, see, side, l12, lab, tc, fw);
+  const dfb = el('button', {class:'btn', id:'bdefib', title:'Defibrillator and external pacer', on:{click:() => dfOpen()}}, '⚡ Defib / pacer');
+  box.append(rs, pic, dfb, dm, play, sp, fl, see, side, l12, lab, tc, fw);
   window.__ui = {play, sp, lab};
 }
 function phaseHud(m) {
@@ -224,7 +226,7 @@ function buildCases() {
 function loadCase(id, first) {
   if (G.on && G.id !== id) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; curTx = -1; $('#csel').value = sc.id;
-  clearTimeout(seqTimer);
+  clearTimeout(seqTimer); if (CL.isOn()) { clotStop(); CL.setOn(false); clotWide = null; }
   applyState(stateOf(sc, -1), true);
   const b = $('#cbody'); b.innerHTML = '';
   b.append(el('h2', {}, sc.title), el('p', {class:'sum'}, sc.sum));
@@ -239,6 +241,7 @@ function loadCase(id, first) {
     sc.tx.forEach((t, i) => row.append(el('button', {class:'btn', 'data-tx':i, 'aria-pressed':'false', on:{click:() => applyTx(i)}}, t.label)));
     b.append(row, el('div', {class:'note', id:'txnote'}));
   }
+  if (['afrvr', 'postopaf', 'aflutter', 'wpwaf', 'antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id)) b.append(el('button', {class:'btn', style:'margin-top:8px', on:{click:() => { document.querySelector('.clotbox')?.setAttribute('open', ''); clotOpen(['antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id) ? 'lv' : 'laa'); }}}, '🩸 Watch a clot build up over time'));
   b.append(el('h3', {}, 'Monitor and haemodynamics'), el('table', {class:'hd', id:'hd'}));
   b.append(el('h3', {}, 'Key findings'), el('ul', {}, sc.find.map(f => el('li', {}, f))));
   b.append(el('h3', {}, 'Management'), el('ul', {}, sc.mgmt.map(f => el('li', {}, f))));
@@ -355,6 +358,7 @@ function buildRhythms() {
 function buildExplore() {
   const p = $('#p-exp');
   p.append(el('h2', {}, 'Explore the anatomy'), el('p', {class:'small'}, 'Drag to turn, pinch or scroll to zoom, tap any structure to name it. Use the Cut buttons under the heart for slices.'));
+  buildClotUI(p);
   p.append(el('h3', {}, 'Layers'));
   for (const l of LAYERS) p.append(el('label', {class:'chk'}, el('input', {type:'checkbox', 'data-l':l.id, on:{change:e => { S.layer[l.id] = e.target.checked; if (l.id === 'cond') EX.showCond(e.target.checked); if (l.id === 'dev' && lastState) { EX.showVis(lastState.vis); showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); } applyVis(); }}}), l.name));
   p.append(el('h3', {}, 'Highlight'));
@@ -426,7 +430,7 @@ function buildShock(p) {
   en.value = 120;
   const sync = el('button', {class:'btn', id:'bsync', 'aria-pressed':'false', on:{click:() => { mon.sync = !mon.sync; sync.setAttribute('aria-pressed', mon.sync); sync.textContent = mon.sync ? 'Sync ON' : 'Sync off'; }}}, 'Sync off');
   const go = el('button', {class:'btn', style:'background:#5a1a12;border-color:#ef5a46;color:#fff', on:{click:() => shock(+en.value)}}, 'Shock');
-  box.append(el('div', {class:'bar'}, en, sync, go), el('div', {class:'note', id:'shockmsg'}),
+  box.append(el('div', {class:'bar'}, en, sync, go, el('button', {class:'btn go', on:{click:() => dfOpen()}}, '⚡ Open the defibrillator')), el('div', {class:'note', id:'shockmsg'}),
     el('ul', {}, el('li', {}, 'Synchronised cardioversion (unstable patient with a pulse): AF 120 to 200 J, flutter and SVT 50 to 100 J, monomorphic VT 100 J. Sedate if time allows.'),
       el('li', {}, 'Defibrillation (no pulse: VF, pulseless VT, torsades): unsynchronised, 120 to 200 J biphasic (or the maximum), then 2 minutes of CPR before a rhythm check.'),
       el('li', {}, 'Not shockable: asystole and PEA. Give CPR and epinephrine, and treat the cause.'),
@@ -474,6 +478,7 @@ const ghosts = [];
 function devObj(k) { const o = EX.OV[k]; return o?.isObject3D ? o : o?.g?.isObject3D ? o.g : null; }
 function decorateDevices() {
   for (const [k, col] of Object.entries(DCOL)) {
+    if (k === 'pads') continue;
     const g = devObj(k); if (!g) continue; g.userData.key = k;
     const meshes = []; g.traverse(o => { if (o.isMesh && o.userData.name) meshes.push(o); });
     const idx = meshes.map(m => g.children.indexOf(m));
@@ -592,7 +597,7 @@ function explain({title, what, look, tip, sugg, leads, pearls}) {
       const same = row.querySelector(`[data-l="${L}"]`).getAttribute('aria-pressed') === 'true';
       row.querySelectorAll('.lchip').forEach(x => x.setAttribute('aria-pressed', !same && x.dataset.l === L)); L3.select(same ? null : L);
       const w = L3.WALLOF[L], st = eng.st?.v ? leadOf(eng.st.v.map(x => x * eng.st.m), L) : 0;
-      info.textContent = same ? '' : L3.LEADINFO[L] + (w !== 'avr' ? ' Wall: ' + w + ' (' + L3.WALL[w].art + ').' : '') + (st > 0.07 ? ' ST elevated now.' : st < -0.07 ? ' ST depressed now (reciprocal or ischaemia).' : '');
+      info.innerHTML = same ? '' : L3.LEADINFO[L] + (w !== 'avr' ? ' Wall: <b>' + w + '</b> (' + L3.WALL[w].art + ').' : '') + (st > 0.07 ? ' <b style="color:#ff8a80">ST elevated now.</b>' : st < -0.07 ? ' <b style="color:#8ab4ff">ST depressed now (reciprocal or ischaemia).</b>' : '') + (LEADTIP[L] ? '<br><span style="color:#7fd3e6">Tidbit:</span> ' + LEADTIP[L] : '') + (same ? '' : '<br><span class="small">The glowing patch on the heart is the wall this lead looks at.</span>');
       if (!same) { mon.lead = L; $('#lead').value = L; mon.resize(); }
     }}}, L));
     body.append(el('div', {class:'el'}, 'Tap a lead'), row, info); }
@@ -680,7 +685,10 @@ function fitText(box) {
 // enlarge the heart view: shrink the side panel, monitor and buttons
 function setBig(on) { document.body.classList.toggle('big', on); document.querySelectorAll('[data-big]').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? '⤡ Smaller heart' : '⤢ Enlarge heart'; });
   setTimeout(() => { window.dispatchEvent(new Event('resize')); if (mon) mon.resize(); }, 60); if (on && innerWidth < 960) setTimeout(() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'}), 120); }
-function buildBig() { $('#stage').append(el('button', {id:'bbig', 'data-big':'1', 'aria-pressed':'false', title:'Make the heart view bigger and the other panels smaller', on:{click:() => setBig(!document.body.classList.contains('big'))}}, '⤢ Enlarge heart')); }
+function setSolo(on) { document.body.classList.toggle('solo', on); document.querySelectorAll('[data-solo]').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? '☰ Show menus' : '⛶ Heart only'; }); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); }
+function buildBig() {
+  $('#stage').append(el('div', {id:'stagebtns'}, el('button', {class:'sbtn', 'data-solo':'1', 'aria-pressed':'false', title:'Hide the side and bottom menus so the heart fills the screen', on:{click:() => setSolo(!document.body.classList.contains('solo'))}}, '⛶ Heart only'),
+    el('button', {class:'sbtn', id:'sdefib', title:'Defibrillator and pacer', on:{click:() => dfOpen()}}, '⚡'), el('button', {class:'sbtn', id:'smenu', title:'Clinical menu', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Menu'))); $('#stage').append(el('button', {id:'bbig', 'data-big':'1', 'aria-pressed':'false', title:'Make the heart view bigger and the other panels smaller', on:{click:() => setBig(!document.body.classList.contains('big'))}}, '⤢ Enlarge heart')); }
 // live 12-lead beside the heart: redraws a few times a second so it follows the case, rhythm, treatments and drugs
 let live12On = false, live12T = 0, live12R = 0;
 function buildLive12() {
@@ -890,6 +898,25 @@ function read12() {
   if (extra.length) out.push('<b>Other findings:</b> ' + extra.join('; ') + '.');
   return out;
 }
+const LEADTIP = {
+  I:'Lead I and aVF together give the quickest axis check: I positive and aVF negative is left axis deviation (think LAFB, inferior MI, LVH).',
+  II:'Use lead II for rhythm strips: P waves are biggest here. A P wave over 2.5 mm tall in II suggests right atrial enlargement (P pulmonale).',
+  III:'ST elevation in III greater than in II, with ST depression in I, points to the RCA. Get V4R to check for RV infarction before giving nitrates.',
+  aVR:'ST elevation in aVR with widespread ST depression elsewhere suggests left main or three-vessel disease, or diffuse subendocardial ischaemia.',
+  aVL:'ST depression in aVL can be the earliest sign of an inferior STEMI, appearing before the inferior ST rises.',
+  aVF:'Q waves in III and aVF (and II) mark an old inferior MI. An isolated small Q in III alone is often normal.',
+  V1:'Electrodes placed too high (2nd intercostal space) give an rSr′ in V1 and fake T-wave inversion. A tall R in V1 means RBBB, posterior MI, RVH, WPW or misplaced leads.',
+  V2:'Deep ST depression in V1 to V3 with upright T waves is a posterior STEMI until proven otherwise: add V7 to V9 on the back.',
+  V3:'Poor R-wave progression (R in V3 under 3 mm) suggests an old anterior MI, LVH or lead misplacement.',
+  V4:'Place V4 under the breast, not on it. V4R (the same spot on the right chest) is the most useful lead for RV infarction.',
+  V5:'Lateral ST depression in V5 and V6 during exercise or tachycardia means subendocardial ischaemia; ST depression with LVH can be strain.',
+  V6:'V6 is in the mid-axillary line at the level of V4. Placing it too far forward makes lateral changes harder to see.',
+};
+// tap a lead label on the heart: switch on the 12-lead view if needed, select it and show where it looks
+function leadPick(L) {
+  if (!L3.isOn()) show12OnHeart(true);
+  setTimeout(() => { const chip = document.querySelector(`#explain .lchip[data-l="${L}"]`); if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click(); $('#explain')?.classList.add('on'); $('#explain')?.classList.remove('min'); }, 30);
+}
 function show12OnHeart(on) {
   L3.setOn(on); const b = $('#b12h'); if (b) b.setAttribute('aria-pressed', on);
   if (!on) return;
@@ -914,8 +941,9 @@ function chStart(id, lvl) {
   clearInterval(G.timer); const sc = SCEN.find(x => x.id === id); if (!sc || !CH[id]) return;
   if (cur?.id !== id) loadCase(id, true); else applyTx(-1);
   const r = CH[id];
-  Object.assign(G, {on:true, id, lvl, done:new Set(), given:[], log:[], mistakes:0, wasted:0, hints:0, h:0, arrest:null, rescue:[], rdone:new Set(), evFired:false, evOn:false, over:false, won:false, t0:Date.now(), lastProg:Date.now()});
+  Object.assign(G, {fx:{vis:{}, dev:[]}, on:true, id, lvl, done:new Set(), given:[], log:[], mistakes:0, wasted:0, hints:0, h:0, arrest:null, rescue:[], rdone:new Set(), evFired:false, evOn:false, over:false, won:false, t0:Date.now(), lastProg:Date.now()});
   G.A = stateOf(sc, -1); G.B = stateOf(sc, lvl === 'extreme' && r.txX != null ? r.txX : (r.tx ?? -1));
+  { const ti = lvl === 'extreme' && r.txX != null ? r.txX : r.tx, sq = sc.tx?.[ti]?.seq; if (sq && !sc.tx[ti].set.rhythm) { const l = sq[sq.length - 1]; G.B.rhythm = l.rhythm; G.B.hr = l.hr ?? G.B.hr; } }
   if (lvl === 'extreme') { const v = G.A.vit; G.A = Object.assign({}, G.A, {vit:Object.assign({}, v, v.sbp > 40 ? {sbp:Math.round(v.sbp * 0.88), dbp:Math.round(v.dbp * 0.88), spo2:Math.max(80, v.spo2 - 2)} : {})}); }
   if (lvl === 'extreme') G.timer = setInterval(chTick, 1000);
   const cs = $('#chsel'); if (cs) cs.value = id; document.querySelectorAll('#p-chal .seg .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === lvl)); const cd = $('#chdesc'); if (cd) cd.textContent = LEVELS[lvl].desc;
@@ -924,7 +952,7 @@ function chStart(id, lvl) {
   explain({title:'🎯 ' + LEVELS[lvl].name + ' challenge: ' + sc.title, what:sc.sum + ' Goal: ' + r.goal, look:sc.find.slice(0, 4), tip:LEVELS[lvl].desc + ' Pick treatments in the Treat tab or from the bar under the heart.', pearls:PEARL.case[id]?.tid?.slice(0, 2)});
 }
 function chVit() {
-  const st = chSteps(), p = G.done.size / st.length, a = G.A.vit, b = G.B.vit;
+  const st = chSteps(), p = Math.max(G.done.size / st.length, G.fx?.rhythm && G.done.size < st.length ? 0.7 : 0), a = G.A.vit, b = G.B.vit;
   const v = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) v[k] = typeof a[k] === 'number' && typeof b[k] === 'number' ? a[k] + (b[k] - a[k]) * p : (p >= 1 ? b[k] : a[k]);
   const h = G.h;
   if (h && v.sbp > 30) { v.sbp -= 9 * h; v.dbp -= 6 * h; v.spo2 -= 1.5 * h; if (v.hr > 0 && !['chb', 'pacefail', 'hypothermia', 'infstemi'].includes(G.id)) v.hr += 6 * h; if (v.ci) v.ci -= 0.2 * h; if (v.svo2) v.svo2 -= 3 * h; }
@@ -938,6 +966,11 @@ function chUpdate(first) {
   let s = JSON.parse(JSON.stringify(p >= 1 ? G.B : lerpDeep(G.A, G.B, p * 0.85)));
   s.vit = chVit(); s.hr = s.vit.hr;
   if (p < 1) { s.rhythm = G.A.rhythm; s.st = G.A.st; }
+  const fx = G.fx || {vis:{}, dev:[]};
+  if (p < 1 && fx.rhythm) { s.rhythm = fx.rhythm; s.st = G.B.st; }
+  if (p < 1 && fx.hr) { s.hr = fx.hr; s.vit.hr = fx.hr; }
+  if (p < 1 && fx.st === 'clear') s.st = G.B.st;
+  Object.assign(s.vis, fx.vis); s.dev = [...new Set([...(s.dev || []), ...fx.dev, ...(DF.mode !== 'off' && DF.open ? ['pads'] : [])])];
   const ev = chRec().event;
   if (G.evOn) { s.rhythm = ev.rhythm; s.hr = RHYTHMS[ev.rhythm]?.hr ?? s.hr; Object.assign(s.vit, ev.vit); s.st = null; }
   if (G.arrest) { s.rhythm = G.arrest; s.hr = RHYTHMS[G.arrest]?.hr ?? 0; Object.assign(s.vit, {sbp:20, dbp:10, spo2:72, co:0, ci:0, svo2:30}); s.vit.hr = s.hr; s.st = null; }
@@ -949,14 +982,42 @@ function chUpdate(first) {
   const con = [...medOn].reduce((a, id) => a + (MEDS.find(x => x.id === id).con || 0), 0); U.uCon.value = Math.max(0.5, Math.min(1.6, 1 + con * 1.3 - G.h * 0.06));
   hdTable(s); refreshPicture(true); chBar();
 }
+// what a correct treatment does to the heart straight away, so the model reacts before the whole case is fixed
+const RFIX = ['cardiovert', 'defib', 'adeno', 'vagal', 'procain', 'digifab', 'mag', 'rewarm', 'pci', 'pace', 'output', 'insdex', 'calcium'];
+const RATE = ['dilt', 'meto', 'esmolol', 'amio', 'dig'], CHRONO = ['atropine', 'dopa', 'epi', 'iso'];
+// if the person picks a rhythm-converting treatment (e.g. cardioversion) where the goal only needed rate control, the heart follows what was really done
+const TXRE = {cardiovert:/cardiover/i, defib:/defib/i, adeno:/adenosine/i, amio:/amiodarone/i, mag:/magnesium/i, digifab:/digifab/i, rewarm:/rewarm/i, insdex:/insulin/i, pace:/transvenous|epicardial/i};
+function altTx(id) { const sc = SCEN.find(x => x.id === G.id), re = TXRE[id]; if (!re || !sc?.tx) return null; const i = sc.tx.findIndex(t => re.test(t.label || '')); if (i < 0) return null;
+  const s = stateOf(sc, i), t = sc.tx[i]; if (t.seq && !t.set.rhythm) { const l = t.seq[t.seq.length - 1]; s.rhythm = l.rhythm; s.hr = l.hr ?? s.hr; } return s; }
+function chFx(id, i) {
+  { const a = altTx(id); if (a && a.rhythm !== G.A.rhythm && G.B.rhythm === G.A.rhythm) G.B = a; }
+  const st = chSteps(), A = G.A, B = G.B, fx = G.fx, r0 = fx.rhythm || A.rhythm; let note = '';
+  const laterFix = st.some((x, k) => k > i && !G.done.has(k) && x.any.some(a => RFIX.includes(a) || a === 'tcp'));
+  if (RFIX.includes(id) && !laterFix && B.rhythm !== r0) {
+    if (['pace', 'output'].includes(id)) { fx.rhythm = 'vpace'; fx.hr = 70; eng.ext = null; }
+    else if (!['pci', 'insdex', 'calcium'].includes(id) || ['sbrady', 'stach', 'nsr'].includes(B.rhythm)) { fx.rhythm = B.rhythm; fx.hr = B.hr; }
+    if (fx.rhythm) note = ' Rhythm now: ' + RHYTHMS[fx.rhythm].name + '.';
+  }
+  if (RATE.includes(id) && ['af', 'flutter', 'stach', 'svt'].includes(r0) && !fx.rhythm) { fx.hr = Math.round(Math.max(B.hr || 90, (A.hr + (B.hr || 90)) / 2)); note = ' Ventricular rate falling to about ' + fx.hr + '.'; }
+  if (CHRONO.includes(id) && ['sbrady', 'mob2', 'mob1', 'junc'].includes(r0) && !fx.rhythm) { fx.hr = Math.min(90, (fx.hr || A.hr) + 18); note = ' Heart rate up to about ' + fx.hr + '.'; }
+  const pick = keys => keys.forEach(k => { if (B.vis[k] !== undefined) fx.vis[k] = JSON.parse(JSON.stringify(B.vis[k])); });
+  if (id === 'pci') { pick(['clot', 'stent', 'inf', 'kin']); fx.st = 'clear'; note += ' Artery open: the stent is in place and the ST segments settle.'; }
+  if (id === 'tpa') { pick(['clot', 'rvd', 'sept']); note += ' Clot lysing.'; }
+  if (id === 'pcent') { fx.vis.eff = 0; fx.vis.swing = 0; fx.dev.push('pcent'); note += ' Fluid drained: the chambers fill again.'; }
+  if (id === 'surgery') { Object.assign(fx.vis, JSON.parse(JSON.stringify(B.vis))); }
+  if (['iabp', 'impella', 'ecmo'].includes(id)) { fx.dev.push(id); note += ' Device in place (see the heart).'; }
+  if (id === 'pace') fx.dev.push('pacer');
+  if (['furo', 'bipap', 'ntg', 'ntp'].includes(id)) pick(['dil']);
+  return note;
+}
 function chLog(icon, text, cls) { G.log.unshift({icon, text, cls, t:Math.round((Date.now() - G.t0) / 1000)}); }
 function mapOf(v) { return v.sbp ? Math.round((v.sbp + 2 * v.dbp) / 3) : 0; }
-function chAct(id) {
+function chAct(id, opt) {
   if (!G.on || G.over) return;
+  if (['defib', 'cardiovert', 'tcp'].includes(id) && !opt?.dev && !$('#chinfo')?.checked) { dfOpen(id === 'tcp' ? 'Pace with the pads: turn the dial to <b>PACER</b>, set the rate, raise the output until you see capture, then check a femoral pulse.' : id === 'cardiovert' ? 'Cardiovert: dial to <b>DEFIB</b>, press <b>SYNC</b>, choose the energy, CHARGE, then SHOCK.' : 'Defibrillate: dial to <b>DEFIB</b>, keep SYNC <b>off</b>, choose 120 to 200 J, CHARGE, then SHOCK.'); return; }
   if ($('#chinfo')?.checked) { const pe = PEARL.med[id]; explain({title:'ⓘ ' + actName(id), what:actInfo(id), pearls:pe, tip:'Reading only: this was not given. Untick "Read about a treatment" to give it.'}); return; }
   const before = chVit(), st = chSteps(), harm = chHarm(), name = actName(id);
   let verdict = '', cls = '', why = '';
-  if (id === 'defib' || id === 'cardiovert') shockFire();
   G.given.push(id);
   if (G.arrest) {
     const i = G.rescue.findIndex((r, k) => !G.rdone.has(k) && r.any.includes(id));
@@ -966,14 +1027,20 @@ function chAct(id) {
   } else {
     let i = st.findIndex((x, k) => !G.done.has(k) && !chLocked(k) && x.any.includes(id));
     if (i >= 0 && st[i].after != null && !G.done.has(st[i].after)) { verdict = '!'; cls = 'mid'; why = 'Not yet. First: ' + st[st[i].after].why; G.mistakes++; G.given.pop(); }
-    else if (i >= 0) { G.done.add(i); G.lastProg = Date.now(); verdict = '✓'; cls = 'ok'; why = st[i].why;
+    else if (i >= 0) { G.done.add(i); G.lastProg = Date.now(); verdict = '✓'; cls = 'ok'; why = st[i].why; why += chFx(id, i);
       if (G.evOn && i === chRec().event.until) { G.evOn = false; why += ' Rhythm restored.'; } }
     else if (harm[id]) { const hm = harm[id]; verdict = '✗'; cls = 'bad'; why = hm.msg; G.mistakes++;
       if (hm.arrest && G.lvl !== 'easy') { G.arrest = hm.arrest; G.rescue = hm.rescue || [s0(['cpr'], 'CPR.'), s0(['epi'], 'Epinephrine.')]; G.rdone = new Set(); why += ' The patient arrests: ' + RHYTHMS[hm.arrest].name + '.'; }
       else G.h += (hm.dmg || 1) * (G.lvl === 'easy' ? 0.5 : 1); }
     else if (st.some((x, k) => G.done.has(k) && x.any.includes(id))) { verdict = '–'; cls = 'mid'; why = 'Already given. More of it will not add much now.'; G.wasted++; }
     else if (st.some((x, k) => chLocked(k) && x.any.includes(id))) { verdict = '–'; cls = 'mid'; why = 'Not needed yet. Keep it in mind.'; G.wasted++; }
-    else { verdict = '–'; cls = 'mid'; why = 'Not needed for this patient right now.'; G.wasted++; if (G.lvl === 'extreme') G.h += 0.2; }
+    else { const a = altTx(id), r0 = G.fx.rhythm || G.A.rhythm;
+      if (a && RFIX.includes(id) && a.rhythm !== r0 && r0 === G.A.rhythm) { // it still works on the heart, even if it was not the planned step
+        G.B = a; G.fx.rhythm = a.rhythm; G.fx.hr = a.hr; verdict = '–'; cls = 'mid'; G.lastProg = Date.now();
+        why = 'It worked: ' + RHYTHMS[a.rhythm].name + ' at about ' + a.hr + '. It was not the first-line choice for this stable patient, though.';
+        st.forEach((x, k) => { if (!G.done.has(k) && x.any.some(q => RATE.includes(q))) { G.done.add(k); why += ' The rate is controlled now, so the rate step counts as done.'; } });
+        const nx = st.find((x, k) => !G.done.has(k)); if (nx) why += ' Still needed: ' + nx.why; }
+      else { verdict = '–'; cls = 'mid'; why = 'Not needed for this patient right now.'; G.wasted++; if (G.lvl === 'extreme') G.h += 0.2; } }
   }
   const ev = chRec().event;
   if (G.lvl === 'extreme' && ev && !G.evFired && G.done.size >= ev.after) { G.evFired = true; G.evOn = true; why += ' ⚠ ' + ev.msg; }
@@ -1057,6 +1124,7 @@ function buildChallenge() {
 // quick bar under the heart in enlarged and full-window views: case treatments, or the challenge status
 function qtxRender() {
   const q = $('#qtx'); if (!q) return; q.innerHTML = '';
+  q.append(el('button', {class:'btn', on:{click:() => dfOpen()}}, '⚡ Defib / pacer'));
   q.append(el('button', {class:'btn', id:'bdrawer', 'aria-pressed':document.body.classList.contains('drawer'), title:'Open the clinical menu beside the heart', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Clinical menu'));
   if (G.on) { q.append(el('button', {class:'btn go', on:{click:() => { setDrawer(true); document.querySelector('.tab[data-p=chal]').click(); }}}, '🎯 Give treatment'), el('div', {class:'chbar sm'}, el('i')), el('span', {id:'qtxs', class:'small'})); chBar(); return; }
   if (cur?.tx?.length) { q.append(el('span', {class:'small'}, 'Treat:'));
@@ -1065,4 +1133,189 @@ function qtxRender() {
   q.append(el('button', {class:'btn', on:{click:() => { setDrawer(true); document.querySelector('.tab[data-p=chal]').click(); }}}, '🎯 Challenge'));
 }
 function setDrawer(on) { document.body.classList.toggle('drawer', on); $('#bdrawer')?.setAttribute('aria-pressed', on); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); }
-window.__chal = {start:chStart, act:chAct, G, CH, hint:chHint};
+
+// ---------------------------------------------------------------- defibrillator / pacer (a generic monitor-defibrillator)
+// Mode dial: OFF, MONITOR, DEFIB, PACER. Defib: pick energy, SYNC on or off, CHARGE, then SHOCK (a synchronised shock waits
+// for the next R wave). Pacer: set the rate, raise the output (mA) until every spike is followed by a wide QRS (electrical
+// capture), then check a femoral pulse at the paced rate (mechanical capture).
+const DF = {mode:'off', J:120, sync:false, charged:0, charging:false, rate:70, mA:0, thr:0, pulseOK:false, waitSync:null, open:false};
+const JLIST = [2, 5, 7, 10, 15, 20, 30, 50, 70, 85, 100, 120, 150, 200];
+const NEEDJ = {af:120, flutter:50, svt:50, vt:100};
+function dfMsg(t, cls) { const m = $('#dfmsg'); if (m) { m.innerHTML = t; m.className = 'dfmsg ' + (cls || ''); } }
+function dfOpen(why) {
+  let p = $('#defib'); if (!p) p = buildDefib();
+  p.classList.add('on'); p.classList.remove('min'); DF.open = true; dfRender();
+  if (why) dfMsg(why, 'tip');
+  if (!(lastState?.dev || []).includes('pads')) { devShown.add('pads'); showAllDev([...(lastState?.dev || []), ...devShown]); }
+}
+function buildDefib() {
+  const b = (label, cls, f, title) => el('button', {class:'dfb ' + (cls || ''), title:title || label, on:{click:f}}, label);
+  const p = el('div', {id:'defib', class:'float', role:'dialog', 'aria-label':'Defibrillator and pacer'},
+    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '⚡ Defibrillator / pacer'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => { p.classList.remove('on'); DF.open = false; }}}, '×')),
+    el('div', {class:'eb dfbody'},
+      el('div', {class:'dfscreen'}, el('canvas', {id:'dfc'}), el('div', {class:'dfnum', id:'dfnum'})),
+      el('div', {class:'dfside'},
+        el('div', {class:'dfdial', role:'radiogroup', 'aria-label':'Mode'}, ...['off', 'monitor', 'defib', 'pacer'].map(m => el('button', {class:'dfm', 'data-m':m, on:{click:() => dfMode(m)}}, m === 'defib' ? 'DEFIB' : m.toUpperCase()))),
+        el('div', {class:'dfrow'}, el('span', {class:'dfl'}, '1 Energy'), b('▼', '', () => dfJ(-1), 'Lower energy'), el('b', {id:'dfJ'}, '120 J'), b('▲', '', () => dfJ(1), 'Raise energy')),
+        el('div', {class:'dfrow'}, b('SYNC', 'sync', dfSync, 'Synchronise the shock to the R wave (cardioversion)'), b('ANALYZE', '', dfAnalyze, 'Let the machine say whether the rhythm is shockable')),
+        el('div', {class:'dfrow'}, b('2 CHARGE', 'charge', dfCharge), b('3 SHOCK', 'shock', dfShock), b('Disarm', 'sm', dfDisarm, 'Dump the charge safely')),
+        el('div', {class:'dfpace'}, el('div', {class:'dfl'}, 'Pacer'),
+          el('div', {class:'dfrow'}, el('span', {class:'dfl'}, 'Rate'), b('−', '', () => dfRate(-5)), el('b', {id:'dfR'}, '70 ppm'), b('+', '', () => dfRate(5))),
+          el('div', {class:'dfrow'}, el('span', {class:'dfl'}, 'Output'), b('−', '', () => dfmA(-10)), el('b', {id:'dfA'}, '0 mA'), b('+', '', () => dfmA(10)), b('+2', 'sm', () => dfmA(2))),
+          el('div', {class:'dfrow'}, b('Check femoral pulse', 'pulse', dfPulse, 'Feel for a pulse at the paced rate (mechanical capture)'), b('Stop pacing', 'sm', () => dfMode('monitor'))))),
+      el('div', {class:'dfmsg', id:'dfmsg'}, 'Turn the dial to DEFIB to shock, or PACER to pace. Pads are on the chest.')));
+  document.body.append(p); makeDrag(p, p.querySelector('.eh'));
+  requestAnimationFrame(dfLoop); return p;
+}
+function dfRender() {
+  document.querySelectorAll('#defib .dfm').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === DF.mode));
+  const q = s => $(s); if (!q('#dfJ')) return;
+  q('#dfJ').textContent = DF.J + ' J'; q('#dfR').textContent = DF.rate + ' ppm'; q('#dfA').textContent = DF.mA + ' mA';
+  q('#defib .sync').setAttribute('aria-pressed', DF.sync); q('#defib .shock').classList.toggle('armed', !!DF.charged);
+  $('#defib').classList.toggle('pacing', DF.mode === 'pacer'); $('#defib').classList.toggle('defibm', DF.mode === 'defib');
+}
+function dfMode(m) {
+  if (DF.charged && m !== 'defib') { DF.charged = 0; dfMsg('Charge dumped (mode changed).'); }
+  DF.mode = m;
+  if (m === 'pacer') { if (!DF.thr) DF.thr = 50 + Math.round(Math.random() * 7) * 5; eng.ext = {on:true, rate:DF.rate, mA:DF.mA, thr:DF.thr}; DF.pulseOK = false;
+    dfMsg('Pacing at ' + DF.rate + ' a minute. Raise the <b>output</b> until every pacing spike is followed by a <b>wide QRS and broad T wave</b> (electrical capture). Then check a femoral pulse.', 'tip'); }
+  else { if (eng.ext) { eng.ext = null; pacedVitals(false); } }
+  if (m === 'defib') dfMsg('Choose the energy. For an organised rhythm with a pulse press <b>SYNC</b> first (cardioversion). Then CHARGE and SHOCK. Say "clear" before you shock.', 'tip');
+  if (m === 'monitor') dfMsg('Monitoring through the pads.');
+  if (m === 'off') dfMsg('Off.');
+  dfRender();
+}
+function dfJ(d) { const i = Math.max(0, Math.min(JLIST.length - 1, JLIST.indexOf(DF.J) + d)); DF.J = JLIST[i]; if (DF.charged) { DF.charged = 0; dfMsg('Energy changed: charge again.'); } dfRender(); }
+function dfSync() { DF.sync = !DF.sync; mon.sync = DF.sync; dfMsg(DF.sync ? 'SYNC on: white markers sit on each R wave. The shock fires on the next marker, so hold SHOCK until it goes.' : 'SYNC off: the shock fires straight away (defibrillation).'); dfRender(); }
+function dfAnalyze() { const r = eng.rhythm, pl = (eng.vit.sbp || 0) < 50;
+  const sh = ['vf', 'tdp'].includes(r) || (r === 'vt' && pl);
+  dfMsg(sh ? '<b>Shock advised.</b> ' + RHYTHMS[r].name + '. Unsynchronised shock 120 to 200 J, then CPR.' : '<b>No shock advised</b> (' + RHYTHMS[r].name + '). ' + (['asys', 'pea'].includes(r) ? 'Continue CPR and epinephrine.' : 'If this is an unstable organised rhythm with a pulse, use synchronised cardioversion.'), sh ? 'bad' : ''); }
+function dfCharge() {
+  if (DF.mode !== 'defib') return dfMsg('Turn the dial to <b>DEFIB</b> first.', 'bad');
+  if (DF.charging) return; DF.charging = true; DF.charged = 0; dfMsg('Charging to ' + DF.J + ' J…'); dfRender();
+  setTimeout(() => { DF.charging = false; if (DF.mode !== 'defib') return; DF.charged = DF.J; dfMsg('<b>Charged ' + DF.J + ' J.</b> Everyone clear, oxygen away, then press SHOCK.' + (DF.sync ? ' SYNC is on.' : ''), 'bad'); dfRender(); }, 1800 / Math.max(speed, 0.5));
+}
+function dfDisarm() { DF.charged = 0; dfMsg('Charge dumped safely.'); dfRender(); }
+function dfShock() {
+  if (!DF.charged) return dfMsg(DF.mode === 'defib' ? 'Not charged: press CHARGE first.' : 'Turn the dial to DEFIB, then charge.', 'bad');
+  const J = DF.charged, sync = DF.sync;
+  if (sync) { // wait for an R wave
+    const t0 = eng.t; DF.waitSync = t0; dfMsg('SYNC: waiting for the next R wave…');
+    let lastT = eng.t - 0.02;
+    const look = () => { if (DF.waitSync !== t0) return; const b = eng.beats.find(x => x.q !== null && x.q > lastT && x.q <= eng.t + 0.02 && !x.tcp); lastT = eng.t;
+      if (b) { DF.waitSync = null; dfFire(J, true); return; }
+      if (eng.t - t0 > 3) { DF.waitSync = null; dfMsg('<b>The shock did not fire.</b> In ' + RHYTHMS[eng.rhythm].name + ' there are no R waves to sync to. For VF or pulseless VT turn SYNC off and defibrillate.', 'bad'); return; }
+      requestAnimationFrame(look); };
+    look(); return;
+  }
+  dfFire(J, false);
+}
+function dfFire(J, sync) {
+  DF.charged = 0; DF.sync = false; mon.sync = false; dfRender();
+  const r = eng.rhythm, after = sync ? ' SYNC has switched itself off, as most machines do after a shock.' : '';
+  if (G.on && !G.over) {
+    const id = sync ? 'cardiovert' : 'defib', need = sync ? NEEDJ[r] || 100 : 120;
+    shockFire();
+    if (J < need && !G.arrest || (G.arrest && !sync && J < 120)) { dfMsg('<b>Shock delivered (' + J + ' J), no change.</b> Too little energy: ' + (sync ? RHYTHMS[r].name + ' usually needs ' + need + ' J or more' : 'defibrillation needs 120 to 200 J biphasic') + '.' + after, 'bad'); return; }
+    dfMsg('<b>Shock delivered (' + J + ' J' + (sync ? ', synchronised' : '') + ').</b>' + after);
+    setTimeout(() => chAct(id, {dev:true}), 600 / Math.max(speed, 0.3)); return;
+  }
+  mon.sync = sync; shock(J); mon.sync = false;
+  const m = $('#shockmsg'); setTimeout(() => dfMsg((m?.innerHTML || 'Shock delivered.') + after), 1000 / Math.max(speed, 0.3));
+}
+function dfRate(d) { DF.rate = Math.max(30, Math.min(180, DF.rate + d)); if (eng.ext) eng.ext.rate = DF.rate; DF.pulseOK = false; dfRender(); }
+function dfmA(d) {
+  if (DF.mode !== 'pacer') return dfMsg('Turn the dial to <b>PACER</b> first.', 'bad');
+  const was = eng.extCap(); DF.mA = Math.max(0, Math.min(200, DF.mA + d)); eng.ext.mA = DF.mA; DF.pulseOK = false; dfRender();
+  const now = eng.extCap(); if (now !== was) pacedVitals(now);
+  dfMsg(DF.mA + ' mA. ' + (DF.mA > 120 ? 'High outputs hurt: give analgesia and sedation. ' : '') + 'Look at the screen: is every spike followed by a wide QRS?');
+}
+// pacing with capture lifts the blood pressure outside the challenge (the challenge sets its own numbers)
+let preVit = null;
+function pacedVitals(on) {
+  if (G.on) return;
+  if (on) { preVit = Object.assign({}, eng.vit); if ((eng.vit.sbp || 0) < 105) eng.setVitals({sbp:108, dbp:66}); }
+  else if (preVit) { eng.setVitals(preVit); preVit = null; }
+  hdTable();
+}
+function dfPulse() {
+  const q = eng.beats.filter(b => b.q !== null && b.q > eng.t - 6 && b.q < eng.t && b.stroke > 0.1), rate = q.length > 1 ? Math.round(60 * (q.length - 1) / (q[q.length - 1].q - q[0].q)) : 0;
+  const pq = eng.beats.filter(b => b.tcp && b.q > eng.t - 5 && b.q < eng.t);
+  const cap = eng.extCap() && pq.length >= 3;
+  if (DF.mode !== 'pacer') return dfMsg('Femoral pulse ' + (rate || 'absent') + (rate ? ' a minute.' : '. Start CPR if there is no pulse.'));
+  if (!cap && eng.extCap()) return dfMsg('Capture is just starting: watch a few more beats, then check the pulse again.');
+  if (!cap) return dfMsg('<b>No capture yet.</b> Femoral pulse ' + (rate ? rate + ' a minute: the patient\'s own slow rhythm, not the pacer.' : 'absent.') + ' Spikes are not followed by wide QRS complexes: raise the output.', 'bad');
+  DF.pulseOK = true; dfMsg('<b>Electrical and mechanical capture.</b> Femoral pulse ' + DF.rate + ', matching the paced rate. Set the output about 10 mA above the threshold (' + (DF.thr + 10) + ' mA), give analgesia, and arrange a transvenous wire.', 'ok');
+  if (G.on && !G.over) chAct('tcp', {dev:true});
+}
+function dfLoop() {
+  const p = $('#defib'); if (!p) return; requestAnimationFrame(dfLoop);
+  if (!p.classList.contains('on') || p.classList.contains('min')) return;
+  const c = $('#dfc'), r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
+  if (c.width !== Math.round(r.width * dpr) || c.height !== Math.round(r.height * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+  const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); const W = r.width, H = r.height; x.fillStyle = '#020403'; x.fillRect(0, 0, W, H);
+  if (DF.mode === 'off') { x.fillStyle = '#334'; x.font = '600 14px system-ui'; x.fillText('OFF', W / 2 - 14, H / 2); $('#dfnum').innerHTML = ''; return; }
+  const span = 4, t1 = eng.t, t0 = t1 - span, h1 = H * 0.58, n = Math.min(500, Math.round(W));
+  const trace = (f, y0, hh, lo, hi, col) => { x.strokeStyle = col; x.lineWidth = 1.5; x.beginPath(); for (let i = 0; i <= n; i++) { const t = t0 + span * i / n, v = f(t); const y = y0 + hh * (1 - (v - lo) / (hi - lo)); i ? x.lineTo(W * i / n, y) : x.moveTo(0, y); } x.stroke(); };
+  trace(t => eng.ecg(t, 'II'), 4, h1 - 8, -1.3, 1.8, '#4cff7a');
+  trace(t => eng.pleth(t), h1, H - h1 - 4, -0.1, 1.4, '#38d6ff');
+  x.fillStyle = '#9fb'; x.font = '600 11px system-ui'; x.fillText('PADS', 4, 14); x.fillStyle = '#7cd'; x.fillText('SpO₂', 4, h1 + 12);
+  if (DF.sync) { x.fillStyle = '#fff'; for (const b of eng.beats) if (b.q !== null && b.q > t0 && b.q <= t1 && !b.tcp) { const px = W * (b.q - t0) / span; x.beginPath(); x.moveTo(px - 5, 6); x.lineTo(px + 5, 6); x.lineTo(px, 14); x.fill(); } }
+  if (DF.mode === 'pacer') { x.fillStyle = '#ffd24a'; for (const b of eng.beats) { const ts = b.tspk ?? (b.tcp ? b.q - 0.01 : null); if (ts != null && ts > t0 && ts <= t1) { const px = W * (ts - t0) / span; x.beginPath(); x.moveTo(px - 4, H * 0.5); x.lineTo(px + 4, H * 0.5); x.lineTo(px, H * 0.5 - 8); x.fill(); } } }
+  const hr = eng.hrNow(), noPulse = ['vf', 'asys', 'pea'].includes(eng.rhythm) || (eng.vit.sbp || 0) < 40;
+  $('#dfnum').innerHTML = `<div><span>HR</span><b style="color:#4cff7a">${eng.rhythm === 'vf' ? '---' : hr}</b></div><div><span>SpO₂</span><b style="color:#38d6ff">${noPulse ? '--' : Math.round(eng.vit.spo2)}</b></div><div><span>NIBP</span><b style="color:#ddd;font-size:.8em">${noPulse ? '--/--' : Math.round(eng.vit.sbp) + '/' + Math.round(eng.vit.dbp)}</b></div>`
+    + (DF.mode === 'defib' ? `<div class="dfst"><span>${DF.sync ? 'SYNC' : 'DEFIB'}</span><b style="color:${DF.charged ? '#ff8a3d' : '#ffd24a'}">${DF.charging ? '…' : (DF.charged || DF.J) + ' J'}</b></div>` : '')
+    + (DF.mode === 'pacer' ? `<div class="dfst"><span>PACER</span><b style="color:#ffd24a;font-size:.8em">${DF.rate} ppm<br>${DF.mA} mA</b></div>` : '');
+}
+
+window.__chal = {start:chStart, act:chAct, G, CH, hint:chHint, DF, dfOpen, dfMode, dfmA, dfJ, dfSync, dfCharge, dfShock, dfPulse, eng};
+
+// ---------------------------------------------------------------- a clot building up over time
+let clotPlay = null;
+function buildClotUI(p) {
+  const cap = el('p', {class:'small', id:'clotcap'}), sl = el('input', {type:'range', min:0, max:1, step:0.005, value:0, 'aria-label':'Time', style:'width:100%;accent-color:#ff5a4a', on:{input:e => clotSet(+e.target.value)}});
+  const when = el('b', {id:'clotwhen'});
+  const site = el('div', {class:'seg'}, ...Object.entries(CL.SITES).map(([k, v]) => el('button', {class:'btn', 'data-cs':k, 'aria-pressed':k === 'laa', on:{click:() => clotOpen(k)}}, k === 'laa' ? 'Left atrial appendage (AF)' : 'LV apex (after MI)')));
+  const d = el('details', {class:'clotbox'}, el('summary', {}, '🩸 How a clot builds up in the heart'),
+    el('p', {class:'small'}, 'Watch a thrombus form over days to weeks, then break off and travel to the brain.'), site,
+    el('div', {class:'bar'}, el('button', {class:'btn go', id:'clotplay', on:{click:clotToggle}}, '▶ Play'), el('button', {class:'btn', on:{click:() => clotOpen(CL.getSite())}}, '👁 Show me'), el('button', {class:'btn', on:{click:clotHide}}, 'Hide')),
+    el('div', {class:'small'}, 'Time: ', when), sl, cap);
+  d.addEventListener('toggle', () => { if (d.open) clotOpen(CL.getSite(), true); });
+  p.append(d);
+}
+const CLOTWHEN = {laa:['AF starts', '48 hours', 'days', '1 to 2 weeks', 'embolism'], lv:['day 0', 'days 1 to 3', 'week 1', 'weeks 1 to 2', 'embolism']};
+let clotWide = null;
+function clotCam(wide) { if (clotWide === wide) return; clotWide = wide; const w = CL.view(wide); flyTo(w.target, w.dir, defaultDist() * w.k * (get().camera.aspect < 0.8 ? 1.15 : 1)); }
+function clotSet(v, cam) { CL.setF(v); if (CL.isOn() && (cam || clotWide !== null)) clotCam(v >= 0.97); const st = CL.SITES[CL.getSite()].stages; let k = 0; for (let i = 0; i < st.length; i++) if (v >= st[i][0] - 0.001) k = i;
+  const c = $('#clotcap'); if (c) c.textContent = st[k][1]; const w = $('#clotwhen'); if (w) w.textContent = CLOTWHEN[CL.getSite()][k];
+  const r = document.querySelector('#p-exp .clotbox input[type=range]'); if (r && +r.value !== v) r.value = v; }
+function clotOpen(k, quiet) {
+  CL.build(); CL.setSite(k); CL.setOn(true); document.querySelectorAll('[data-cs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cs === k));
+  if (!S.see) toggleSee(true); if (S.cut?.on) goView('front'); clotWide = null; clotSet(CL.getF(), true);
+  if (!quiet) explain({title:'🩸 ' + CL.SITES[k].name, what:CL.SITES[k].stages.filter(x => CL.getF() >= x[0] - 0.001).pop()[1], look:['Red specks: slow, swirling blood (stasis)', 'The clot grows in layers and starts to wobble', 'At the end a fragment breaks off and follows the red glow out through the aorta to the carotid'], tip:'Press Play or drag the time slider in the Explore tab.'});
+}
+function clotToggle() { if (clotPlay) return clotStop(); if (!CL.isOn()) clotOpen(CL.getSite(), true); let v = CL.getF() >= 0.99 ? 0 : CL.getF(); $('#clotplay').textContent = '⏸ Pause';
+  clotPlay = setInterval(() => { v = Math.min(1, v + 0.004 * Math.max(speed, 0.3)); clotSet(v); if (v >= 1) clotStop(); }, 50); }
+function clotHide() { clotStop(); CL.setOn(false); clotWide = null; if (lastState) EX.showVis(lastState.vis); }
+function clotStop() { clearInterval(clotPlay); clotPlay = null; const b = $('#clotplay'); if (b) b.textContent = '▶ Play'; }
+// ---------------------------------------------------------------- make defects easy to see: a pulsing x-ray glow through the walls and a tag
+const DEFECTS = [['veg', 0xffe066, 'Vegetation'], ['vsd', 0xff4d6d, 'Septal rupture (hole)'], ['dissect', 0xffa040, 'Dissection flap'], ['laa', 0xff4a3d, 'LA appendage clot'], ['pe', 0xff4a3d, 'Saddle embolus']];
+const defTags = [];
+function buildDefects() {
+  const X = EX.OV, add = (g, col, name) => { if (!g) return; const ms = []; g.traverse(o => { if (o.isMesh && !o.userData.dghost) ms.push(o); });
+    for (const m of ms) { const gm = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.5, depthTest:false, depthWrite:false, toneMapped:false});
+      gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * 0.06;'); };
+      const gh = new THREE.Mesh(m.geometry, gm); gh.userData.dghost = true; gh.renderOrder = 26; gh.raycast = () => {}; gh.position.copy(m.position); gh.quaternion.copy(m.quaternion); gh.scale.copy(m.scale); (m.parent || g).add(gh); defTags.push({g, gh}); }
+    const e = el('div', {class:'lbl deftag', style:'border-color:#' + col.toString(16).padStart(6, '0') + ';color:#' + col.toString(16).padStart(6, '0')}, '⚠ ' + name); e.style.display = 'none'; $('#labels').append(e);
+    defTags.push({g, tag:e, at:() => { const b = new THREE.Box3().setFromObject(ms[0]); return b.getCenter(new THREE.Vector3()); }}); };
+  for (const [k, col, name] of DEFECTS) add(X[k], col, name);
+  for (const [k, g] of Object.entries(X.clot || {})) add(g, 0xff4a3d, 'Clot (' + k.toUpperCase() + ')');
+}
+function defectFrame() {
+  if (!defTags.length) buildDefects();
+  const t = performance.now() / 1000, pulse = 0.5 + 0.5 * Math.sin(t * 4);
+  for (const d of defTags) { let vis = d.g.visible; for (let o = d.g.parent; o && vis; o = o.parent) vis = o.visible;
+    if (d.gh) d.gh.material.opacity = 0.25 + 0.4 * pulse;
+    if (d.tag) { if (!vis || !labelsOn) { d.tag.style.display = 'none'; continue; } const p = project(d.at()), cv = get().renderer.domElement; if (p.behind || p.y < 46 || p.y > cv.clientHeight - 8 || p.x < 8 || p.x > cv.clientWidth - 40) { d.tag.style.display = 'none'; continue; }
+      d.tag.style.display = ''; d.tag.style.transform = `translate(${p.x + 18}px,${p.y - 40}px)`; } }
+}

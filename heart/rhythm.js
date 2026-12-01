@@ -70,6 +70,8 @@ export class Engine {
     if (o.prefill) { this.beats = []; this.nextBeat = this.t - 10; this.nextP = this.t - 10.1; this.cycle = 0; while (this.t + 1.5 > Math.min(this.nextBeat, this.nextP)) this.schedule(); }
   }
   setVitals(v) { Object.assign(this.vit, v); this.cal(); }
+  // external pacer: {on, rate, mA, thr}. Capture needs the output at or above the threshold, and a heart that can respond
+  extCap() { const E = this.ext; return !!(E && E.on && E.mA >= E.thr && !['vf', 'tdp'].includes(this.rhythm)); }
   // calibrate the arterial model so a regular rhythm reproduces the target systolic and diastolic pressures
   cal() {
     const rr = 60 / Math.max(40, Math.min(this.hr || 75, 180));
@@ -83,11 +85,21 @@ export class Engine {
   step(dt) {
     this.t += dt;
     while (this.t + 1.5 > Math.min(this.nextBeat, this.nextP)) this.schedule();
-    const old = this.t - 12; if (this.beats.length > 60) this.beats = this.beats.filter(b => (b.q ?? b.p) > old);
+    // external (pads) pacer that is not capturing: its spikes run on their own timeline over the patient's rhythm
+    const E = this.ext;
+    if (E && E.on && !this.extCap()) { if (this.nextSpk == null || this.nextSpk < this.t - 1) this.nextSpk = this.t + 0.1;
+      while (this.nextSpk < this.t + 1.5) { this.beats.push({p:null, q:null, tspk:this.nextSpk, stroke:0, amp:1, alt:1, pr:0, spike:null}); this.nextSpk += 60 / E.rate; } }
+    const old = this.t - 12; if (this.beats.length > 60) this.beats = this.beats.filter(b => (b.q ?? b.p ?? b.tspk ?? b.spike ?? b.aspike) > old);
   }
   schedule() {
     const r = this.rhythm, rr = 60 / Math.max(this.hr, 1), jit = () => rr * rnd(-0.02, 0.02);
     const push = b => { this.beats.push(Object.assign({p:null, q:null, wide:false, stroke:1, pace:0, amp:1, alt:1, pr:0.16, tinv:false, spike:null}, b)); };
+    if (this.extCap()) {           // pads pacing with electrical capture: every spike is followed by a wide paced beat
+      const prr = 60 / this.ext.rate, atria = !['af', 'flutter', 'vf', 'asys', 'svt', 'vt', 'tdp'].includes(r);
+      if (atria && this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / (r === 'chb' ? 82 : Math.max(40, Math.min(this.hr, 90))) + rnd(-.02, .02); }
+      else { push({q:this.nextBeat, wide:true, pace:1, tcp:true, stroke:this.ext.mech === false ? 0 : 0.85}); this.nextBeat += prr; if (!atria) this.nextP = this.nextBeat + 5; }
+      return;
+    }
     const resp = Math.sin(2 * Math.PI * this.nextBeat * this.vit.rr / 60);
     if (r === 'vf' || r === 'asys') { this.nextBeat += 0.5; this.nextP = this.nextBeat; return; }
     if (r === 'chb') {           // atria and ventricles independent
@@ -155,6 +167,7 @@ export class Engine {
     for (const b of this.beats) {
       if (b.spike != null) { const x = t - b.spike; if (x > -0.01 && x < 0.01) v += 1.4 * g(x, 0, 0.0025); }
       if (b.aspike != null) { const x = t - b.aspike; if (x > -0.01 && x < 0.01) v += 1.0 * g(x, 0, 0.0025); }
+      if (b.tspk != null) { const x = t - b.tspk; const a = Math.min(1, 0.35 + (this.ext?.mA || 0) / 120); if (x > -0.02 && x < 0.14) v += 2.6 * a * g(x, -0.01, 0.006) - 0.6 * a * (x > -0.004 ? Math.exp(-(x + 0.004) / 0.03) : 0); }
       if (b.q === null) continue; const x = t - b.q;
       if (b.pace && !b.tcp && x > -0.02 && x < 0.01) v += 1.4 * g(x, -0.01, 0.0025);
       if (b.tcp && x > -0.02 && x < 0.14) v += 2.6 * g(x, -0.01, 0.006) - 0.9 * (x > -0.004 ? Math.exp(-(x + 0.004) / 0.035) : 0);
@@ -355,9 +368,16 @@ export class Monitor {
       if (k === 'art') { const s = this.meas.art; val = s ? `${s.hi}/${s.lo}` : ''; sub = s ? `(${s.m})` : ''; }
       if (k === 'cvp') { const s = this.meas.cvp; val = s ? (this.paMode === 'pa' || this.paMode === 'rv' ? `${s.hi}/${s.lo}` : String(s.m)) : ''; sub = s && (this.paMode === 'pa' || this.paMode === 'rv') ? `(${s.m})` : 'mmHg'; }
       if (k === 'pleth') { val = e.rhythm === 'vf' || e.rhythm === 'asys' || e.rhythm === 'pea' ? '--' : String(Math.round(e.vit.spo2)); sub = '%'; }
-      ctx.font = `700 ${k === 'art' && val.length > 6 ? big * 0.72 : big}px system-ui,sans-serif`; ctx.textBaseline = 'middle';
-      ctx.fillText(val, nx + 6, y + lh * 0.55);
-      ctx.font = `500 ${sm}px system-ui,sans-serif`; ctx.fillStyle = '#8aa0b2'; ctx.textBaseline = 'bottom'; ctx.fillText(sub, nx + 6, y + lh - 2);
+      if (lh < 46) {   // short rows: label top-left, value fitted to the column on the right, no sub-label
+        let fs = Math.min(lh * 0.62, 24); ctx.font = `700 ${fs}px system-ui,sans-serif`;
+        while (fs > 9 && ctx.measureText(val).width > this.numW - 34) { fs -= 1; ctx.font = `700 ${fs}px system-ui,sans-serif`; }
+        ctx.textBaseline = 'middle'; ctx.textAlign = 'right'; ctx.fillText(val, nx + this.numW - 5, y + lh * 0.58); ctx.textAlign = 'left';
+      } else {
+        let fs = k === 'art' && val.length > 6 ? big * 0.72 : big; ctx.font = `700 ${fs}px system-ui,sans-serif`;
+        while (fs > 10 && ctx.measureText(val).width > this.numW - 10) { fs -= 1; ctx.font = `700 ${fs}px system-ui,sans-serif`; }
+        ctx.textBaseline = 'middle'; ctx.fillText(val, nx + 6, y + lh * 0.55);
+        ctx.font = `500 ${sm}px system-ui,sans-serif`; ctx.fillStyle = '#8aa0b2'; ctx.textBaseline = 'bottom'; ctx.fillText(sub, nx + 6, y + lh - 2);
+      }
     });
   }
   // rolling min/max/mean over the last 4 s for the numeric displays
