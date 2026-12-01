@@ -29,9 +29,10 @@ export const LEADINFO = {
 };
 
 let G = null, on = false, centre = new THREE.Vector3(), R = 9, sel = null;
-const arrows = {}, labels = {}, trail = [], TRAIL_N = 140;
-let vecLine, vecHead, trailLine, box;
-
+const arrows = {}, labels = {}, TRAIL_N = 400;
+let vecShaft, vecHead, trailLine, box, hud, hudCap, hudCv, hudLead = 'II';
+// slow replay of one recorded beat: samples of the heart vector, played back at a fraction of real time
+let rec = null, rp = 0, rate = 0.12, paused = false, recKey = '', hold = 0;
 export function build(heartCentre, radius) {
   const {root} = get(); centre.copy(heartCentre); R = radius || R;
   G = new THREE.Group(); G.visible = false; G.renderOrder = 40; root.add(G);
@@ -48,45 +49,98 @@ export function build(heartCentre, radius) {
     g.add(line, cone, disc); G.add(g);
     arrows[L] = {g, line, cone, disc, tip:disc.position.clone(), col};
   }
-  // the live heart vector and its loop
-  vecLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([centre, centre]), new THREE.LineBasicMaterial({color:0xffffff, depthTest:false, toneMapped:false}));
-  vecHead = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.2, 14), new THREE.MeshBasicMaterial({color:0xffffff, depthTest:false, toneMapped:false}));
-  vecLine.renderOrder = vecHead.renderOrder = 45;
+  // the heart vector (a thick arrow) and the loop it draws, coloured by phase
+  const vm = new THREE.MeshBasicMaterial({color:0xffffff, depthTest:false, toneMapped:false});
+  vecShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1, 10), vm); vecHead = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.1, 14), vm);
+  vecShaft.renderOrder = vecHead.renderOrder = 45;
   const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 3), 3)); tg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 3), 3));
-  trailLine = new THREE.Line(tg, new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity:0.95, depthTest:false, toneMapped:false})); trailLine.renderOrder = 44; trailLine.frustumCulled = false;
-  G.add(vecLine, vecHead, trailLine);
+  trailLine = new THREE.Line(tg, new THREE.LineBasicMaterial({vertexColors:true, depthTest:false, toneMapped:false})); trailLine.renderOrder = 44; trailLine.frustumCulled = false;
+  G.add(vecShaft, vecHead, trailLine);
   box = document.getElementById('labels');
   for (const L of LEADS) { const e = document.createElement('div'); e.className = 'lbl lead12'; e.textContent = L; e.style.display = 'none'; e.style.borderColor = WALL[WALLOF[L]].css; e.style.color = WALL[WALLOF[L]].css; box.appendChild(e); labels[L] = e; }
-  const v = document.createElement('div'); v.className = 'lbl lead12 vlab'; v.textContent = 'Heart vector'; v.style.display = 'none'; box.appendChild(v); labels._v = v;
+  buildHud();
 }
-export function setOn(v) { on = v; if (G) G.visible = v; if (!v) for (const e of Object.values(labels)) e.style.display = 'none'; trail.length = 0; }
+export function setOn(v) { on = v; if (G) G.visible = v; if (hud) hud.style.display = v ? '' : 'none'; if (!v) for (const e of Object.values(labels)) e.style.display = 'none'; rec = null; }
 export const isOn = () => on;
-export function select(L) { sel = L; }
+export function select(L) { sel = L; if (L) hudLead = L; }
 
-const tmp = new THREE.Vector3();
-export function update(eng, stVec) {
+// phase names, from the beat's timing
+const COLS = {p:[1, 0.85, 0.3], pr:[0.6, 0.6, 0.6], q:[0.35, 0.9, 1], st:[1, 0.35, 0.35], t:[1, 0.5, 0.8], d:[0.5, 0.5, 0.5]};
+function phaseOf(r, t) {
+  const b = r.b; if (!b) return {k:'q', txt:r.chaos};
+  const x = t - b.q, qe = r.wide ? 0.15 : 0.095;
+  if (b.p != null && t >= b.p - 0.005 && t < b.p + 0.11 && t < b.q - 0.005) return {k:'p', txt:'P wave: the atria depolarise from the sinus node, spreading down and to the left, so the arrow points toward lead II.'};
+  if (b.p != null && t >= b.p + 0.11 && t < b.q) return {k:'pr', txt:'PR segment: the impulse is held up in the AV node. Almost no vector, so the ECG is flat.'};
+  if (x >= 0 && x < qe) {
+    if (r.wide) return {k:'q', txt:r.paced ? 'Paced QRS: the impulse starts at the lead tip and spreads slowly muscle to muscle, so the arrow is big and slow and points away from the pacing site.' : 'Wide QRS: activation does not use the fast Purkinje network, so it spreads slowly muscle to muscle away from where it starts.'};
+    if (x < 0.022) return {k:'q', txt:'QRS starts: the septum depolarises from left to right, a small arrow toward V1 (small r in V1, small q in I and V6).'};
+    if (x < 0.058) return {k:'q', txt:'QRS peak: the apex and the thick LV wall depolarise. The big arrow points down and to the left, toward II and V4 to V6: tall R waves there, deep S in V1.'};
+    return {k:'q', txt:'QRS ends: the base of the ventricles depolarises last, a small arrow up and back (small S waves).'};
+  }
+  if (x >= qe && x < r.tOn) return {k:'st', txt:r.st ? 'ST segment: normally flat, but an injury current points the arrow toward the injured wall. Leads facing it show ST elevation, opposite leads ST depression.' : 'ST segment: the whole ventricle is depolarised at once, so there is no vector and the line is flat.'};
+  if (x >= r.tOn && x < r.tOff) return {k:'t', txt:'T wave: the ventricles recover. Recovery runs from the outside in, so the T arrow points the same way as the QRS and the T waves are upright where the QRS is.'};
+  return {k:'d', txt:'Diastole: the heart is electrically quiet while it fills.'};
+}
+function capture(eng, stVec) {
+  const r = eng.rhythm, chaos = r === 'vf' ? 'VF: no organised activation. The arrow swings randomly, so no lead shows a repeating shape.' : r === 'asys' ? 'Asystole: no electrical activity, no vector.' : r === 'tdp' ? 'Torsades: the arrow twists round, so the QRS axis rotates and the complexes grow and shrink.' : null;
+  let t0, t1, b = null;
+  if (chaos) { t1 = eng.t - 0.1; t0 = t1 - (r === 'tdp' ? 2.4 : 1.2); }
+  else {
+    b = [...eng.beats].reverse().find(x => x.q !== null && x.q < eng.t - 0.75 && (r !== 'chb' || true)); if (!b) return null;
+    const pOk = b.p != null && b.p < b.q && b.q - b.p < 0.4; if (!pOk) b = Object.assign({}, b, {p:null});
+    t0 = (b.p ?? b.q - 0.06) - 0.03; t1 = b.q + Math.min(0.62, 0.32 + 0.25 * Math.sqrt(60 / Math.max(eng.hr, 30)));
+  }
+  const n = Math.min(TRAIL_N, Math.round((t1 - t0) / 0.003)), S = [];
+  for (let i = 0; i < n; i++) { const t = t0 + (t1 - t0) * i / (n - 1); S.push({t, D:[...eng.dip(t)]}); }
+  const rr = 60 / Math.max(eng.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr));
+  return {S, t0, t1, b, chaos, wide:!!(b && (b.wide || eng.mods.wideQRS || eng.mods.lbbb || eng.mods.rbbb)), paced:!!(b && b.pace), st:!!stVec, tOn:qt * 0.5, tOff:qt * 1.05, eng};
+}
+export function setRate(v) { rate = v; } export function setPaused(v) { paused = v; }
+function buildHud() {
+  hud = document.createElement('div'); hud.id = 'vhud'; hud.style.display = 'none';
+  hud.innerHTML = '<div class="vh1"><b>Heart vector, slowed down</b><span class="vctl"><button data-r="0.05">Very slow</button><button data-r="0.12" aria-pressed="true">Slow</button><button data-r="0.4">Faster</button><button data-p="1">⏸</button></span></div><canvas></canvas><div class="vcap"></div>';
+  document.getElementById('stage').appendChild(hud);
+  hudCap = hud.querySelector('.vcap'); hudCv = hud.querySelector('canvas');
+  hud.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { rate = +b.dataset.r; paused = false; hud.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); hud.querySelector('[data-p]').textContent = '⏸'; });
+  const pb = hud.querySelector('[data-p]'); pb.onclick = () => { paused = !paused; pb.textContent = paused ? '▶' : '⏸'; };
+}
+function drawHud(r, tc) {
+  const cv = hudCv, w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+  const dpr = Math.min(devicePixelRatio, 2); if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+  const vals = r.S.map(s => leadOf(s.D, hudLead)), mx = Math.max(0.6, ...vals.map(Math.abs)), y0 = h * 0.55, k = h * 0.42 / mx;
+  x.strokeStyle = 'rgba(255,255,255,.15)'; x.beginPath(); x.moveTo(0, y0); x.lineTo(w, y0); x.stroke();
+  x.lineWidth = 2;
+  for (let i = 1; i < r.S.length; i++) { const ph = phaseOf(r, r.S[i].t).k, c = COLS[ph]; x.strokeStyle = r.S[i].t <= tc ? `rgb(${c.map(v => v * 255 | 0)})` : 'rgba(255,255,255,.25)';
+    x.beginPath(); x.moveTo((i - 1) / (r.S.length - 1) * w, y0 - vals[i - 1] * k); x.lineTo(i / (r.S.length - 1) * w, y0 - vals[i] * k); x.stroke(); }
+  const cx = (tc - r.t0) / (r.t1 - r.t0) * w; x.strokeStyle = '#fff'; x.lineWidth = 1; x.beginPath(); x.moveTo(cx, 2); x.lineTo(cx, h - 2); x.stroke();
+  x.fillStyle = '#cfe'; x.font = '600 12px system-ui,sans-serif'; x.fillText('Lead ' + hudLead + ' (tap a lead to change)', 6, 13);
+}
+const tmp = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+export function update(eng, stVec, dt) {
   if (!on || !G) return;
-  // live vector: scale mV to scene units
-  const D = eng.dip(eng.t), k = R * 0.42;
-  const tip = tmp.set(D[0], D[1], D[2]).multiplyScalar(k).add(centre);
-  vecLine.geometry.setFromPoints([centre, tip]);
-  const len = tip.distanceTo(centre);
-  vecHead.visible = len > 0.5; vecHead.position.copy(tip); if (len > 1e-3) vecHead.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tip.clone().sub(centre).normalize());
-  trail.push(tip.clone()); if (trail.length > TRAIL_N) trail.shift();
-  const pos = trailLine.geometry.attributes.position, col = trailLine.geometry.attributes.color;
-  for (let i = 0; i < TRAIL_N; i++) { const p = trail[Math.max(0, trail.length - TRAIL_N + i)] || centre, f = trail.length ? Math.max(0, (i - (TRAIL_N - trail.length)) / TRAIL_N) : 0;
-    pos.setXYZ(i, p.x, p.y, p.z); col.setXYZ(i, 1 * f, 0.85 * f, 0.4 * f); }
-  pos.needsUpdate = col.needsUpdate = true;
-  // leads: brightness follows what the lead currently records; ST shift colours the label
+  const key = eng.rhythm + '|' + JSON.stringify(eng.mods) + '|' + (stVec ? stVec.join() : '') + '|' + Math.round(eng.hr / 5);
+  if (!rec || (key !== recKey && rp === 0)) { rec = capture(eng, stVec); recKey = key; rp = 0; hold = 0; if (!rec) return; }
+  if (!paused) { if (rp < 1) rp = Math.min(1, rp + (dt || 0) * rate / Math.max(0.2, rec.t1 - rec.t0)); else { hold += dt || 0; if (hold > 1.4) { rp = 0; hold = 0; if (key !== recKey || rec.chaos || eng.rhythm === 'af') { rec = capture(eng, stVec) || rec; recKey = key; } } } }
+  const r = rec, n = r.S.length, idx = Math.min(n - 1, Math.floor(rp * (n - 1))), tc = r.S[idx].t, D = r.S[idx].D, ph = phaseOf(r, tc), kk = R * 0.42;
+  const tip = tmp.set(D[0], D[1], D[2]).multiplyScalar(kk).add(centre), len = tip.distanceTo(centre), dir = tip.clone().sub(centre).normalize();
+  const col = COLS[ph.k]; vecShaft.material.color.setRGB(...col);
+  vecShaft.visible = vecHead.visible = len > 0.35;
+  if (len > 0.35) { const sl = Math.max(0.01, len - 1.0); vecShaft.scale.set(1, sl, 1); vecShaft.position.copy(centre).addScaledVector(dir, sl / 2); vecShaft.quaternion.setFromUnitVectors(up, dir);
+    vecHead.position.copy(centre).addScaledVector(dir, sl + 0.5); vecHead.quaternion.setFromUnitVectors(up, dir); }
+  const pos = trailLine.geometry.attributes.position, cc = trailLine.geometry.attributes.color;
+  for (let i = 0; i < TRAIL_N; i++) { const j = Math.min(i, idx), s = r.S[Math.min(j, n - 1)], c = COLS[phaseOf(r, s.t).k];
+    pos.setXYZ(i, centre.x + s.D[0] * kk, centre.y + s.D[1] * kk, centre.z + s.D[2] * kk); cc.setXYZ(i, ...c); }
+  trailLine.geometry.setDrawRange(0, Math.max(1, idx + 1)); pos.needsUpdate = cc.needsUpdate = true;
+  hudCap.textContent = ph.txt; drawHud(r, tc);
   for (const L of LEADS) {
     const a = arrows[L], val = leadOf(D, L), st = stVec ? leadOf(stVec, L) : 0;
-    const dim = sel && sel !== L ? 0.25 : 1, glow = Math.min(1, 0.45 + Math.max(0, val) * 0.7);
+    const dim = sel && sel !== L ? 0.25 : 1, glow = Math.min(1, Math.max(0, val) * 0.9);
     a.line.material.opacity = 0.85 * dim; a.cone.material.opacity = 0.95 * dim;
-    a.disc.material.opacity = dim; a.disc.scale.setScalar(sel === L ? 1.8 : 0.8 + 0.6 * glow);
+    a.disc.material.opacity = dim; a.disc.scale.setScalar(sel === L ? 1.8 : 1 + 1.2 * glow);
     const e = labels[L], p = project(a.tip.clone().addScaledVector(a.tip.clone().sub(centre).normalize(), 0.9));
     if (p.behind) { e.style.display = 'none'; continue; }
     e.style.display = ''; e.style.transform = `translate(${p.x}px,${p.y}px)`; e.style.opacity = dim;
-    e.classList.toggle('ste', st > 0.07); e.classList.toggle('std', st < -0.07);
+    e.classList.toggle('ste', st > 0.07); e.classList.toggle('std', st < -0.07); e.classList.toggle('up', val > 0.25);
   }
-  const pv = project(tip); labels._v.style.display = len > 2 ? '' : 'none'; labels._v.style.transform = `translate(${pv.x}px,${pv.y}px)`;
 }

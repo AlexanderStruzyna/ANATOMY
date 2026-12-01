@@ -80,7 +80,7 @@ import('./core.js').then(m => m.on('error', showErr));
   { const c = new THREE.Vector3(); ['cRA','cRV','cLA','cLV'].forEach(k => c.add(new THREE.Vector3(...S.lmk[k]))); c.multiplyScalar(0.25); L3.build(c, 9.5); }
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
-  buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildAbout();
+  buildLive12(); buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildAbout();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
   $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); $('#m12').onclick = e => { if (e.target.id === 'm12') $('#m12').classList.remove('on'); };
@@ -127,7 +127,8 @@ function frame(sdt, dt) {
   const vv = lastState?.vis || {}; U.uMRg.value = (vv.mr || eng.mods.mr) ? 0.45 : 0; U.uTRg.value = eng.mods.tr ? 0.4 : 0;
   if (FLOW.isOn()) phaseHud(m);
   EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame();
-  if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null);
+  if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null, dt);
+  live12Frame();
   if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
   tick(dt);
   EX.drawLabels(labelsOn);
@@ -185,7 +186,8 @@ function buildTools() {
   const dm = el('button', {class:'btn', id:'bdev', title:'Quick menu for pacemakers, lines, drains and pumps', on:{click:() => { const m = $('#devmenu') || buildDevMenu(); m.classList.toggle('on'); const d = new Set([...(lastState?.dev || []), ...devShown]); if (paOn) d.add('pa'); m.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', d.has(b.dataset.dev))); }}}, 'Devices ▾');
   const l12 = el('button', {class:'btn', id:'b12h', 'aria-pressed':'false', title:'Show where each of the 12 ECG leads looks at the heart, with the live electrical vector', on:{click:() => show12OnHeart(!L3.isOn())}}, '12-lead on heart');
   const pic = el('button', {class:'btn', id:'bpic', 'aria-pressed':'false', title:'Tidbits for everything switched on, and what happens when they are combined', on:{click:() => { const p = $('#picture'); p?.classList.contains('on') ? (p.classList.remove('on'), pic.setAttribute('aria-pressed', 'false')) : openPicture(); }}}, '🧠 Clinical picture');
-  box.append(rs, pic, dm, play, sp, fl, see, l12, lab, tc, fw);
+  const side = el('button', {class:'btn', 'data-l12':'1', 'aria-pressed':'false', title:'Show a live 12-lead ECG beside the heart for the case you choose', on:{click:() => setLive12(!live12On)}}, '12-lead side by side');
+  box.append(rs, pic, dm, play, sp, fl, see, side, l12, lab, tc, fw);
   window.__ui = {play, sp, lab};
 }
 function phaseHud(m) {
@@ -632,6 +634,7 @@ function suggLabel(g) { const v = {front:'front view', '4ch':'four-chamber cut',
   return [v, g.see ? 'see-through' : '', g.cond ? 'conduction system' : '', g.dev ? 'pacemaker leads' : '', g.slow ? 'half speed' : '', g.flow ? 'blood flow' : ''].filter(Boolean).join(', '); }
 // drag a popup by its header with mouse or finger; stays inside the window
 function makeDrag(box, handle) {
+  addResize(box);
   let sx, sy, bx, by, on = false;
   handle.style.touchAction = 'none'; handle.style.cursor = 'grab';
   handle.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; on = true; handle.setPointerCapture(e.pointerId); handle.style.cursor = 'grabbing';
@@ -643,6 +646,45 @@ function makeDrag(box, handle) {
     box.style.left = nx + 'px'; box.style.top = ny + 'px'; });
   const end = () => { on = false; handle.style.cursor = 'grab'; };
   handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+}
+// resize a popup from its bottom-right corner with mouse or finger
+function addResize(box) {
+  if (box.querySelector(':scope > .rsz')) return;
+  const h = el('div', {class:'rsz', title:'Drag to resize'}); box.append(h);
+  let sx, sy, w0, h0, on = false;
+  h.addEventListener('pointerdown', e => { on = true; h.setPointerCapture(e.pointerId); const r = box.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; w0 = r.width; h0 = r.height;
+    const pr = getComputedStyle(box).position === 'fixed' || !box.offsetParent ? {left:0, top:0} : box.offsetParent.getBoundingClientRect();
+    box.style.left = (r.left - pr.left) + 'px'; box.style.top = (r.top - pr.top) + 'px'; box.style.right = 'auto'; box.style.bottom = 'auto'; e.preventDefault(); e.stopPropagation(); });
+  h.addEventListener('pointermove', e => { if (!on) return; const r = box.getBoundingClientRect();
+    box.style.width = Math.max(220, Math.min(innerWidth - r.left - 4, w0 + e.clientX - sx)) + 'px'; box.style.height = Math.max(110, Math.min(innerHeight - r.top - 4, h0 + e.clientY - sy)) + 'px';
+    box.style.maxHeight = 'none'; box.style.maxWidth = 'none'; box.classList.add('sized'); });
+  const end = () => { on = false; }; h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+}
+// live 12-lead beside the heart: redraws a few times a second so it follows the case, rhythm, treatments and drugs
+let live12On = false, live12T = 0, live12R = 0;
+function buildLive12() {
+  const st = $('#stage'), row = el('div', {id:'stagerow'}); st.parentNode.insertBefore(row, st); row.append(st);
+  const p = el('div', {id:'live12'},
+    el('div', {class:'split', title:'Drag to change the width', 'aria-hidden':'true'}),
+    el('div', {class:'lh'}, el('b', {id:'l12t'}, 'Live 12-lead'), el('button', {class:'btn sm', on:{click:open12}}, 'Full reading'), el('button', {class:'lx', 'aria-label':'Close the 12-lead', on:{click:() => setLive12(false)}}, '×')),
+    el('canvas', {id:'l12c'}), el('div', {id:'l12r', class:'small'}));
+  row.append(p);
+  const sp = p.querySelector('.split'); let on = false, x0, w0;
+  sp.addEventListener('pointerdown', e => { on = true; sp.setPointerCapture(e.pointerId); x0 = e.clientX; w0 = p.getBoundingClientRect().width; e.preventDefault(); });
+  sp.addEventListener('pointermove', e => { if (!on) return; const W = row.getBoundingClientRect().width; p.style.flexBasis = Math.max(240, Math.min(W - 240, w0 - (e.clientX - x0))) + 'px'; });
+  sp.addEventListener('pointerup', () => on = false);
+}
+function setLive12(on) {
+  if (!$('#live12')) buildLive12();
+  live12On = on; document.body.classList.toggle('l12', on); document.querySelectorAll('[data-l12]').forEach(b => b.setAttribute('aria-pressed', on));
+  live12T = 0; live12R = 0; setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
+}
+function live12Frame() {
+  if (!live12On) return; const now = performance.now();
+  if (now - live12T < 160) return; live12T = now;
+  $('#l12t').textContent = 'Live 12-lead · ' + (cur && cur.id !== 'normal' ? cur.title : RHYTHMS[eng.rhythm].name);
+  draw12($('#l12c'), eng);
+  if (now - live12R > 1500) { live12R = now; const rd = read12(); $('#l12r').innerHTML = rd.filter(x => /Axis|ST segments|QRS|Other/.test(x)).map(x => x.replace(/ Quick check:.*$/, '')).join('<br>'); }
 }
 // pacing: flash the active lead tips and send an activation wave out from them through the heart wall
 const PV = new THREE.Vector4();
@@ -792,7 +834,7 @@ function open12() {
   $('#m12').classList.add('on'); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (cur ? cur.title : RHYTHMS[eng.rhythm].name);
   let r = $('#m12read'); if (!r) { r = el('div', {id:'m12read'}); $('#m12 .box').append(r); }
   r.innerHTML = ''; const rd = read12();
-  r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this ECG'), el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart')),
+  r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this ECG'), el('span', {}, el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); setLive12(true); }}}, '↔ Keep it beside the heart'), ' ', el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart'))),
     el('ul', {}, rd.map(x => el('li', {html:x}))));
   requestAnimationFrame(() => draw12($('#c12'), eng));
 }
@@ -830,7 +872,7 @@ function show12OnHeart(on) {
   L3.setOn(on); const b = $('#b12h'); if (b) b.setAttribute('aria-pressed', on);
   if (!on) return;
   if (S.see) toggleSee(false); goView('front'); setView('front', false, defaultDist() * 1.3);
-  explain({title:'12-lead ECG on the heart', what:'Each coloured arrow is the direction one lead looks from. The six limb leads lie in the frontal plane (I, II, III, aVR, aVL, aVF) and the six chest leads in the horizontal plane (V1 to V6). The white arrow is the heart\'s electrical vector right now, and its trail draws the P, QRS and T loops. A lead records an upward deflection when the vector points toward it, and a downward one when it points away.',
-    look:['Inferior (II, III, aVF) orange · septal (V1, V2) blue · anterior (V3, V4) purple · lateral (I, aVL, V5, V6) green · aVR grey', 'Watch the QRS loop swing toward II and V5: that is why the QRS is tallest there', 'Labels turn red where the ST is raised and blue where it is depressed (try an anterior or inferior STEMI case)', 'Tap a lead below to see what it looks at'],
+  explain({title:'12-lead ECG on the heart', what:'Each coloured arrow is the direction one lead looks from. The six limb leads lie in the frontal plane (I, II, III, aVR, aVL, aVF) and the six chest leads in the horizontal plane (V1 to V6). The arrow in the middle is the heart\'s electrical vector: one recorded beat replayed slowly (you can change the speed or pause in the box at the top of the heart view). A lead records an upward deflection when the arrow points toward it and a downward one when it points away. The arrow is yellow for the P wave, blue for the QRS, red for the ST segment and pink for the T wave, and its tip draws a loop for each.',
+    look:['Inferior (II, III, aVF) orange · septal (V1, V2) blue · anterior (V3, V4) purple · lateral (I, aVL, V5, V6) green · aVR grey', 'Watch the blue QRS arrow swing toward II and V5: that is why the QRS is tallest there', 'A lead\'s ball grows when the arrow points at it, and the small trace shows the same moment on that lead', 'Labels turn red where the ST is raised and blue where it is depressed (try an anterior or inferior STEMI case)', 'Tap a lead below to see what it looks at'],
     sugg:null, leads:true});
 }
