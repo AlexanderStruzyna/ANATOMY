@@ -99,10 +99,10 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
 #phase{position:absolute;left:10px;bottom:10px;background:rgba(8,12,16,.85);border:1px solid #2a3542;border-radius:10px;padding:6px 10px;font-size:12.5px;line-height:1.45;z-index:3;pointer-events:none}#phase .op{color:#5cff9d}#phase .cl{color:#ff8a7a}
 #explain{position:fixed;left:16px;top:84px;width:min(360px,calc(100vw - 24px));max-height:min(60vh,520px);display:none;flex-direction:column;background:rgba(10,15,20,.96);border:1px solid #2f6f80;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:40;font-size:14px}
 #explain.on{display:flex}#explain .eh{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 10px;border-bottom:1px solid #22303b;user-select:none}
-#explain .grip{color:#6aa9b8;font-size:16px}#explain .et{flex:1;font-size:15px;line-height:1.25}
+#explain .grip{color:#6aa9b8;font-size:1.14em}#explain .et{flex:1;font-size:1.07em;line-height:1.25}
 #explain .emin,#explain .ex{background:none;border:0;color:#cfd8e1;font-size:22px;width:36px;height:32px;cursor:pointer;flex:none}
 #explain .eb{padding:6px 12px 12px;overflow:auto}#explain .eb p{margin:6px 0;color:#d6dee6;line-height:1.45}#explain .eb ul{margin:4px 0 6px 18px;padding:0}#explain .eb li{margin:3px 0;color:#d6dee6}
-#explain .el{color:#7fd3e6;font-weight:600;font-size:13px;margin-top:6px}#explain .esug{margin-top:8px;width:100%;background:#123b46;border-color:#2bc4e0}
+#explain .el{color:#7fd3e6;font-weight:600;font-size:.93em;margin-top:6px}#explain .esug{margin-top:8px;width:100%;background:#123b46;border-color:#2bc4e0}
 #explain.min .eb{display:none}#pick h3{cursor:grab;touch-action:none}#m12cap{cursor:grab;touch-action:none}
 @media (max-width:520px){#explain{top:auto;bottom:10px;left:12px;max-height:45vh}}
 .medrow{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.medrow .more{padding:6px 10px}.medrow .eff{color:var(--mute);flex:1 1 140px}.meddet{flex-basis:100%;background:#0f151b;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.meddet div{margin:3px 0}
@@ -114,12 +114,12 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
 .drugs .use h4{color:#4ade80}.drugs .avoid h4{color:#f87171}
 @media (max-width:700px){.drugs{grid-template-columns:1fr}}
 
-#picture{position:fixed;right:12px;top:70px;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 90px);display:none;flex-direction:column;background:rgba(12,17,23,.97);border:1px solid #33465a;border-radius:12px;z-index:46;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#picture{font-size:14px;position:fixed;right:12px;top:70px;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 90px);display:none;flex-direction:column;background:rgba(12,17,23,.97);border:1px solid #33465a;border-radius:12px;z-index:46;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #picture.on{display:flex}#picture .eb{overflow:auto;padding:8px 12px 12px}#picture.min .eb{display:none}
 #picture .eh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2a3542}#picture .eh .et{flex:1}
 #picture .eh button{background:none;border:0;color:#cfe;font-size:20px;width:34px;height:34px;cursor:pointer}
 #picture details{margin:8px 0;border-left:3px solid #2bc4e0;padding-left:8px}#picture summary{cursor:pointer}
-.combo{margin:6px 0;padding:7px 9px;border-radius:8px;font-size:14px;line-height:1.4}
+.combo{margin:6px 0;padding:7px 9px;border-radius:8px;font-size:1em;line-height:1.4}
 .combo.danger{background:rgba(239,90,70,.16);border:1px solid #ef5a46}.combo.caution{background:rgba(255,184,107,.13);border:1px solid #ffb86b}.combo.tip{background:rgba(43,196,224,.12);border:1px solid #2bc4e0}
 ul.tid li{margin:.3em 0;line-height:1.38}
 .esug.done{background:#16443a;border-color:#4ade80}
@@ -151,6 +151,39 @@ body.l12 #live12{display:flex}
 #vhud canvas{position:static!important;width:100%!important;height:58px!important;display:block;margin:4px 0}#vhud .vcap{line-height:1.35;min-height:2.7em}
 .lbl.lead12.up{box-shadow:0 0 10px currentColor}
 @media (max-width:900px){#stagerow{flex-direction:column;flex:none}#live12{flex:none!important;height:330px;margin:8px 0 0}#live12 .split{display:none}}
+
+/* enlarge the heart: the 3D view takes most of the screen, everything else gets compact */
+#bbig{position:absolute;right:10px;bottom:10px;z-index:6;background:rgba(8,12,16,.82);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+#bbig[aria-pressed=true]{background:#2bc4e0;color:#04161c;border-color:#2bc4e0}
+body.big header{display:none}body.big .wrap{grid-template-columns:minmax(0,1fr) minmax(260px,300px);height:100vh;padding-top:8px}
+body.big .bar .btn,body.big #tools .btn,body.big #tools select{padding:3px 8px;font-size:12.5px;min-height:30px}
+body.big #views,body.big #cuts,body.big #tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}body.big #views .btn,body.big #cuts .btn,body.big #tools .btn{flex:none}
+body.big .bar .lab{display:none}body.big .mon{height:118px}body.big aside{font-size:13.5px}body.big .stagecol{gap:5px}
+@media (max-width:960px){body.big .wrap{height:auto}body.big #stage{height:calc(100svh - 150px)}body.big .mon{height:112px}body.big aside{min-height:0}}
+
+.tab{flex:1 0 auto;min-width:max-content;padding:10px 9px}.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media (max-width:960px){#stagerow #stage{flex:none}body.big .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.tab{font-size:14px;padding:10px 8px}}
+#qtx{display:none;gap:6px;flex-wrap:nowrap;overflow-x:auto;align-items:center;scrollbar-width:thin;padding:2px 0}
+body.big #qtx,body.full #qtx,body.chal #qtx{display:flex}
+#qtx .btn{flex:none;padding:4px 9px;font-size:13px;min-height:32px}#qtx .small{flex:none;white-space:nowrap}
+.chbar{height:10px;background:#1b2530;border-radius:6px;overflow:hidden;margin:6px 0}.chbar i{display:block;height:100%;width:4%;background:var(--bad);transition:width .6s,background .6s}
+.chbar.sm{width:80px;flex:none;margin:0}
+.seg{display:flex;gap:6px;margin:6px 0}.seg .btn{flex:1}
+.btn.go{background:#1f6f4a;border-color:#2f9a68;color:#fff}
+.chgrid{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}.chbtn{font-size:13px;padding:5px 9px}
+.chq{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-size:16px;margin:4px 0}
+.chlog{list-style:none;padding:0;margin:8px 0;font-size:13.5px}.chlog li{padding:4px 7px;border-left:3px solid var(--line);margin:3px 0;background:#0f151c;border-radius:0 6px 6px 0}.chlog li.ok{border-color:var(--ok)}.chlog li.bad{border-color:var(--bad)}.chlog li.mid{border-color:var(--warn)}
+.chhead{display:flex;flex-direction:column;gap:2px}.chmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+#chacts details summary{cursor:pointer;padding:5px 0;font-weight:600}
+#p-chal select{max-width:100%;min-width:0;flex:1 1 180px}
+.dx{display:none;background:none;border:0;color:var(--ink);font-size:20px;padding:6px 12px;cursor:pointer;flex:none}
+body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);z-index:45;border-radius:12px 0 0 12px;box-shadow:-8px 0 30px rgba(0,0,0,.6);min-height:0!important;max-height:100vh;height:100vh;height:100dvh}
+#qtx,#views,#cuts,#tools,#cutrow,.mon{flex-shrink:0}
+@media (max-width:960px){body.full .wrap{height:auto}body.full #stage,body.full #stagerow #stage{height:calc(100svh - 330px);min-height:300px}}
+body.drawer .dx{display:block}body.drawer #simnav{display:none}
+#explain .eb .small,#picture .eb .small{font-size:.9em}#explain .eb .btn,#picture .eb .btn{font-size:.95em}
+.rsz{width:30px;height:30px}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for ICU and NP study. Teaching model, not for clinical decisions.</p></header>
@@ -159,6 +192,7 @@ body.l12 #live12{display:flex}
     <div id="stage"><div id="load"><div>Loading the 3D heart&hellip;<div class="bar"><i id="lbar"></i></div></div></div>
       <div id="chip"></div><div id="labels"></div>
       <div id="pick"><button class="x" aria-label="Close">&times;</button><h3></h3><p class="d"></p><div class="row"></div></div></div>
+    <div id="qtx"></div>
     <div class="bar" id="views"><span class="lab">View</span></div>
     <div class="bar" id="cuts"><span class="lab">Cut</span></div>
     <div id="cutrow"><span id="cutname">Depth</span><input id="cutd" type="range" min="-6" max="6" step="0.05" value="0" aria-label="Cut depth"></div>
@@ -167,9 +201,11 @@ body.l12 #live12{display:flex}
   </div>
   <aside>
     <div class="tabs" role="tablist">
+      <button class="dx" aria-label="Close the clinical menu" onclick="document.body.classList.remove('drawer');document.getElementById('bdrawer')?.setAttribute('aria-pressed','false')">✕</button>
       <button class="tab" role="tab" data-p="cases" aria-selected="true">Cases</button>
       <button class="tab" role="tab" data-p="rhy">Rhythms</button>
       <button class="tab" role="tab" data-p="exp">Explore</button>
+      <button class="tab" role="tab" data-p="chal">🎯 Treat</button>
       <button class="tab" role="tab" data-p="meds">Meds</button>
       <button class="tab" role="tab" data-p="dev">Devices</button>
       <button class="tab" role="tab" data-p="about">About</button>
@@ -177,12 +213,13 @@ body.l12 #live12{display:flex}
     <div class="pane on" id="p-cases"></div>
     <div class="pane" id="p-rhy"></div>
     <div class="pane" id="p-exp"></div>
+    <div class="pane" id="p-chal"></div>
     <div class="pane" id="p-meds"></div>
     <div class="pane" id="p-dev"></div>
     <div class="pane" id="p-about"></div>
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=8"></script>
+<script type="module" src="ui.js?v=11"></script>
 <script src="nav.js" defer></script>
 </body></html>

@@ -40,8 +40,8 @@ const COL = {
   thymus:0xd9c08a, eso:0xc98c7c, bone:0xe6dcc4, diaph:0x9b4a3a, cond:0xffd24a, dev:0xd8dde3};
 const TEACH = {aorta:0xd23a2e, cava:0x3d5bd0, pa:0x4a64d8, pv:0xd04a40, cor:0xe0332a, vein:0x3d5bd0, patree:0x4a64d8, pvtree:0xd04a40};
 // cut faces: what you would see in a sliced specimen
-const CAP = {wall:0x8a2a22, pap:0x8a2a22, valve:0xe6d6b8, cor:0x4a0c0c, vein:0x24142e, aorta:0x4a1512, cava:0x2c1428, pa:0x3a1420, pv:0x4a1512,
-  peri:0xf0e2b8, lung:0xc98f8c, air:0xe5ddd0, thymus:0xd9c08a, eso:0xc98c7c, bone:0xd8c9a6, diaph:0x9b4a3a, avx:0xe6d6b8, patree:0xb98a86, pvtree:0x8d5a62};
+const CAP = {wall:0x8a2a22, pap:0x8a2a22, cor:0x4a0c0c, vein:0x24142e, aorta:0x4a1512, cava:0x2c1428, pa:0x3a1420, pv:0x4a1512,
+  peri:0xf0e2b8, lung:0xc98f8c, air:0xe5ddd0, thymus:0xd9c08a, eso:0xc98c7c, bone:0xd8c9a6, diaph:0x9b4a3a, patree:0xb98a86, pvtree:0x8d5a62};
 
 const DEFORM = `
 uniform float uT,uA,uV,uEff,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
@@ -310,6 +310,7 @@ export function resize() {
   camera.fov = w / h < 0.8 ? 46 : 34; camera.updateProjectionMatrix();
 }
 
+const CUTHIDE = /^(Descending aorta|Brachiocephalic|Right common carotid|Left common carotid|Right subclavian|Left subclavian|Right brachiocephalic|Left brachiocephalic|Pulmonary trunk and arteries \(|Pulmonary veins \(in)/;
 // ---------------------------------------------------------------- visibility, highlight, see-through
 export function applyVis() {
   for (const m of S.meshes) {
@@ -318,6 +319,8 @@ export function applyVis() {
     if (S.hidden.has(m.userData.id)) vis = false;
     if (S.iso && !S.iso.has(m.userData.id)) vis = false;
     if (m.userData.forceShow) vis = true;
+    // in a cutaway, vessels far from the heart only get in the way of the cut face
+    if (S.cut.on && vis && CUTHIDE.test(m.userData.name || '')) vis = false;
     m.visible = vis;
   }
   // see-through: glassy heart muscle and great vessels so valves, conduction system, clots and devices show inside
@@ -335,17 +338,136 @@ export function setCut(on, n, d, name) {
   const planes = on ? [clipPlane] : [];
   for (const m of Object.values(MATS)) { m.clippingPlanes = planes; m.needsUpdate = true; }
   for (const m of S.extraMats || []) { m.clippingPlanes = planes; m.needsUpdate = true; }
-  buildCaps();
+  if (on && !distTex) buildDistTex();
+  if (on && !vesTex) buildVesTex();
+  applyVis();
 }
 export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
+// Cut faces of the heart wall: a 3D distance field to the wall surfaces (built once on the first cut) tells the cap how far
+// each point is from the endocardium (inner lining, facing a chamber) or the epicardium (outer surface, with fat in the grooves).
+// The cap shader turns that into a thin glistening endocardium, trabeculated inner muscle, mid-wall fibres running around the
+// LV, and a band of yellow epicardial fat where the surface has fat. It undoes the beat's deformation so the bands stay put.
+let distTex = null; const DLO = new THREE.Vector3(-6.4, -6.4, -6.4), DSZ = 12.8, DN = 96;
+function buildDistTex() {
+  const P = [], F = [], O = [], cs = ['cRA', 'cRV', 'cLA', 'cLV'].map(k => U[k].value);
+  for (const m of S.meshes) { const c = m.userData.cat; if (c !== 'wall' && c !== 'pap') continue;
+    const g = m.geometry, pos = g.attributes.position, nor = g.attributes.normal, aw = g.attributes.aw;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i); let outer = 0, fat = 0;
+      if (c === 'wall') { let best = 0, bd = 1e9; for (let k = 0; k < 4; k++) { const d = (x - cs[k].x) ** 2 + (y - cs[k].y) ** 2 + (z - cs[k].z) ** 2; if (d < bd) { bd = d; best = k; } }
+        const cc = cs[best]; outer = nor.getX(i) * (x - cc.x) + nor.getY(i) * (y - cc.y) + nor.getZ(i) * (z - cc.z) > 0 ? 1 : 0; fat = outer ? aw.getZ(i) : 0; }
+      P.push(x, y, z); F.push(fat); O.push(outer); } }
+  distTex = makeField(P, F, O);
+}
+function makeField(P, F, O) {
+  const N = DN, vs = DSZ / N, ids = new Int32Array(N * N * N).fill(-1), dist = new Float32Array(N * N * N).fill(1e9);
+  const at = (ix, iy, iz) => (iz * N + iy) * N + ix, cx = i => DLO.x + (i + 0.5) * vs;
+  const nP = P.length / 3;
+  for (let k = 0; k < nP; k++) { const x = P[3 * k], y = P[3 * k + 1], z = P[3 * k + 2], ix = Math.floor((x - DLO.x) / vs), iy = Math.floor((y - DLO.y) / vs), iz = Math.floor((z - DLO.z) / vs);
+    for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const a = ix + dx, b = iy + dy, c = iz + dz; if (a < 0 || b < 0 || c < 0 || a >= N || b >= N || c >= N) continue;
+      const d = (cx(a) - x) ** 2 + (DLO.y + (b + 0.5) * vs - y) ** 2 + (DLO.z + (c + 0.5) * vs - z) ** 2, j = at(a, b, c); if (d < dist[j]) { dist[j] = d; ids[j] = k; } } }
+  // two sweeps carrying the nearest surface point (a vector distance transform), limited to a band near the wall
+  const NB = [[-1,0,0],[0,-1,0],[0,0,-1],[-1,-1,0],[1,-1,0],[-1,0,-1],[1,0,-1],[0,-1,-1],[0,1,-1],[-1,-1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1]], LIM = 1.1 * 1.1;
+  const sweep = sgn => { const r0 = sgn > 0 ? 0 : N - 1, r1 = sgn > 0 ? N : -1;
+    for (let z = r0; z !== r1; z += sgn) for (let y = r0; y !== r1; y += sgn) for (let x = r0; x !== r1; x += sgn) { const j = at(x, y, z); let bd = dist[j], bi = ids[j];
+      const px = cx(x), py = DLO.y + (y + 0.5) * vs, pz = DLO.z + (z + 0.5) * vs;
+      for (const [a, b, c] of NB) { const X = x + a * sgn, Y = y + b * sgn, Z = z + c * sgn; if (X < 0 || Y < 0 || Z < 0 || X >= N || Y >= N || Z >= N) continue;
+        const k = ids[at(X, Y, Z)]; if (k < 0 || k === bi) continue; const d = (P[3 * k] - px) ** 2 + (P[3 * k + 1] - py) ** 2 + (P[3 * k + 2] - pz) ** 2; if (d < bd && d < LIM) { bd = d; bi = k; } }
+      dist[j] = bd; ids[j] = bi; } };
+  sweep(1); sweep(-1);
+  const data = new Uint8Array(N * N * N * 4);
+  for (let j = 0; j < N * N * N; j++) { const k = ids[j], d = k < 0 ? 1 : Math.min(1, Math.sqrt(dist[j]) / 0.9);
+    data[4 * j] = d * 255; data[4 * j + 1] = k < 0 ? 0 : F[k] * 255; data[4 * j + 2] = k < 0 ? 0 : O[k] * 255; data[4 * j + 3] = 255; }
+  const t = new THREE.Data3DTexture(data, N, N, N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType;
+  t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t;
+}
+// vessels: distance to the nearest vessel surface, and whether it is an artery (thick pale wall) or a vein (thin wall)
+let vesTex = null; const VES = new Set(['aorta', 'pa', 'pv', 'cava', 'cor', 'vein', 'patree', 'pvtree']), ART = new Set(['aorta', 'pa', 'cor', 'patree']);
+function buildVesTex() { const P = [], F = [], O = [];
+  for (const m of S.meshes) { const c = m.userData.cat; if (!VES.has(c)) continue; const pos = m.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) { P.push(pos.getX(i), pos.getY(i), pos.getZ(i)); F.push(ART.has(c) ? 1 : 0); O.push(1); } }
+  vesTex = makeField(P, F, O);
+}
+const CAPFRAG = `
+float ch(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+float cn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(ch(i),ch(i+vec3(1,0,0)),f.x),mix(ch(i+vec3(0,1,0)),ch(i+vec3(1,1,0)),f.x),f.y),mix(mix(ch(i+vec3(0,0,1)),ch(i+vec3(1,0,1)),f.x),mix(ch(i+vec3(0,1,1)),ch(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 s2l(vec3 c){ return pow(c, vec3(2.2)); }
+vec3 capColour(vec3 w, inout float rough){
+  vec3 p = w; for(int i=0;i<3;i++) p = w - (deform(p) - p);          // back to the resting shape
+  vec4 dv = texture(uDist, (p - uDLo)/uDSz); float d = dv.r*0.9, fat = dv.g, outer = smoothstep(0.35,0.65,dv.b);
+  // fibres run around the LV: bands that change with distance from the long axis
+  vec3 ax = normalize(avc-apex), rel = p-apex; float h = dot(rel,ax); vec3 rad = rel-ax*h; float r = length(rad);
+  vec3 b1 = normalize(cross(ax, vec3(0.0,0.0,1.0))), b2 = cross(ax,b1); float ang = atan(dot(rad,b1), dot(rad,b2));
+  float fib = cn(vec3(r*16.0, h*2.5, ang*3.0)) * 0.6 + cn(vec3(r*40.0, h*6.0, ang*8.0)) * 0.4;
+  vec3 myo = s2l(vec3(0.53,0.105,0.095)) * (0.78 + 0.4*fib) * (0.9 + 0.2*cn(p*5.0));
+  myo = mix(myo, s2l(vec3(0.52,0.12,0.14)), 0.22*cn(p*2.0));                 // some regions darker and more purple
+  // inner wall: trabeculated, darker, then a thin pale shiny endocardium
+  float inner = 1.0-outer;
+  float trab = inner * (1.0-smoothstep(0.15,0.55,d));
+  myo *= 1.0 - 0.12*trab*(0.6+0.8*cn(p*14.0));
+  vec3 col = myo;
+  col = mix(col, s2l(vec3(0.80,0.50,0.48)), inner*(1.0-smoothstep(0.01,0.05,d))*0.5);
+  // outer wall: yellow epicardial fat where the surface carries fat, then a thin shiny epicardium
+  float fq = smoothstep(0.5,0.9,fat), fw = 0.02 + 0.32*fq*(0.85+0.3*cn(p*1.5)), fb = outer*fq*(1.0-smoothstep(fw-0.05, fw+0.04, d));
+  vec3 fatc = s2l(vec3(0.95,0.80,0.45)) * (0.9 + 0.14*cn(p*13.0)) * (0.95 + 0.07*cn(p*40.0));
+  col = mix(col, fatc, fb);
+  col = mix(col, s2l(vec3(0.78,0.45,0.42)), outer*(1.0-smoothstep(0.01,0.04,d))*0.4);
+  rough = mix(0.5, 0.3, max(fb, inner*(1.0-smoothstep(0.02,0.08,d))));
+  return col;
+}
+`;
+// Cut faces of vessels and other open meshes: instead of stencil counting (which leaks streaks where a tube is open-ended),
+// paint the inside (back faces) seen through the cut as if it were the cut surface, and put its depth on the cut plane.
+const VESFRAG = `
+uniform highp sampler3D uVes; uniform vec3 uDLo; uniform float uDSz; uniform vec3 uCapCol; uniform float uIsVes; uniform vec4 uPlane; uniform mat4 uProj;
+varying vec3 vW2;
+float vh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+float vnz(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(vh(i),vh(i+vec3(1,0,0)),f.x),mix(vh(i+vec3(0,1,0)),vh(i+vec3(1,1,0)),f.x),f.y),mix(mix(vh(i+vec3(0,0,1)),vh(i+vec3(1,0,1)),f.x),mix(vh(i+vec3(0,1,1)),vh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+`;
+function addBackCap(m) {
+  const cat = m.userData.cat, isVes = VES.has(cat) && !!vesTex;
+  const mat = new THREE.MeshBasicMaterial({side:THREE.BackSide, clippingPlanes:[clipPlane], polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-2});
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U, {uVes:{value:vesTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}, uCapCol:{value:new THREE.Color(CAP[cat])}, uIsVes:{value:isVes ? 1 : 0},
+      uPlane:{value:new THREE.Vector4()}, uProj:{value:camera.projectionMatrix}});
+    sh.uniforms.uPlane.value = capPlaneU;
+    sh.vertexShader = DEFORM + 'varying vec3 vW2;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n vW2 = (modelMatrix*vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader = VESFRAG + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 rd = normalize(vW2 - cameraPosition); float t = (uPlane.w - dot(uPlane.xyz, cameraPosition)) / dot(uPlane.xyz, rd);
+      vec3 w = cameraPosition + rd*t;
+      vec3 col = pow(uCapCol, vec3(1.0)) * (0.88 + 0.24*vnz(w*6.0));
+      if (uIsVes > 0.5) {
+        vec4 dv = texture(uVes, (w - uDLo)/uDSz); float d = dv.r*0.9; float art = step(0.5, dv.g);
+        float thick = mix(0.07, 0.17, art);
+        vec3 wallC = mix(vec3(0.42,0.20,0.27), vec3(0.88,0.70,0.64), art) * (0.9 + 0.2*vnz(w*14.0));
+        vec3 lum = mix(vec3(0.20,0.035,0.06), vec3(0.34,0.03,0.035), art) * (0.85 + 0.3*vnz(w*3.0));
+        lum = mix(lum, lum*1.6 + 0.04, smoothstep(0.35, 0.0, abs(d - thick - 0.1)) * 0.5);   // glossy rim of blood against the intima
+        float k = smoothstep(thick - 0.02, thick + 0.02, d);
+        col = mix(wallC, lum, k);
+        col = mix(col, wallC*1.15, (1.0 - smoothstep(0.0, 0.03, d))*0.6);                       // adventitia line
+        col = pow(col, vec3(2.2));
+      } else col = pow(col, vec3(2.2));
+      diffuseColor.rgb = col;`);
+  };
+  mat.customProgramCacheKey = () => 'bcap-' + (isVes ? 'v' : 'f');
+  const b = new THREE.Mesh(m.geometry, mat); b.raycast = () => {}; b.renderOrder = (m.renderOrder || 0) + 0.01; b.frustumCulled = false;
+  m.add(b); m.userData.bcap = b;
+}
+const capPlaneU = new THREE.Vector4();
 let caps = [];
 function buildCaps() {
   for (const o of caps) { capGroup.remove(o); o.geometry?.dispose?.(); }
   caps = [];
   for (const m of S.meshes) if (m.userData.stencil) { m.userData.stencil.forEach(s => m.remove(s)); m.userData.stencil = null; }
+  for (const m of S.meshes) if (m.userData.bcap) { m.remove(m.userData.bcap); m.userData.bcap = null; }
   if (!S.cut.on || S.see) return;
   const groups = {};
-  for (const m of S.meshes) if (m.visible && CAP[m.userData.cat] !== undefined && !m.material.transparent) (groups[m.userData.cat] ||= []).push(m);
+  for (const m of S.meshes) if (m.visible && CAP[m.userData.cat] !== undefined && !m.material.transparent) {
+    if (m.userData.cat === 'wall' || m.userData.cat === 'pap') (groups[m.userData.cat] ||= []).push(m);
+    else addBackCap(m);
+  }
   let order = 10;
   for (const [cat, list] of Object.entries(groups)) {
     for (const m of list) {
@@ -361,15 +483,17 @@ function buildCaps() {
     const cm = new THREE.MeshStandardMaterial({color:CAP[cat], roughness:0.7, metalness:0, stencilWrite:true, stencilRef:0,
       stencilFunc:THREE.NotEqualStencilFunc, stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilZPass:THREE.ReplaceStencilOp,
       polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1});
-    if (cat === 'wall' || cat === 'pap') {
+    if ((cat === 'wall' || cat === 'pap') && distTex) {
+      cm.color.setHex(0xffffff); cm.roughness = 0.42;
       cm.onBeforeCompile = sh => {
+        Object.assign(sh.uniforms, U, {uDist:{value:distTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}});
         sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW = (modelMatrix*vec4(position,1.0)).xyz;');
-        sh.fragmentShader = 'varying vec3 vW;\nfloat h3(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55);}\n' + sh.fragmentShader.replace('#include <color_fragment>',
-          `#include <color_fragment>
-           vec3 q = vW*7.0; vec3 i = floor(q), fr = fract(q); fr = fr*fr*(3.0-2.0*fr);
-           float n = mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),fr.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),fr.x),fr.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),fr.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),fr.x),fr.y),fr.z);
-           diffuseColor.rgb *= 0.84 + 0.22*n + 0.05*h3(floor(vW*40.0));`);
+        sh.fragmentShader = 'varying vec3 vW;\nuniform highp sampler3D uDist; uniform vec3 uDLo; uniform float uDSz;\n' + DEFORM.replace('attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;', 'vec4 aw = vec4(0.0);') + CAPFRAG + sh.fragmentShader
+          .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = capColour(vW, rough2);')
+          .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = rough2;')
+          .replace('void main() {', 'void main() {\n float rough2 = 0.45;');
       };
+      cm.customProgramCacheKey = () => 'capwall';
     }
     const cap = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), cm);
     cap.renderOrder = order + 0.5; cap.onAfterRender = r => r.clearStencil();
@@ -381,6 +505,7 @@ function buildCaps() {
 }
 function placeCaps() {
   const p = clipPlane.coplanarPoint(new THREE.Vector3());
+  capPlaneU.set(-clipPlane.normal.x, -clipPlane.normal.y, -clipPlane.normal.z, clipPlane.constant);
   for (const c of caps) { c.position.copy(p); c.lookAt(p.clone().sub(clipPlane.normal)); }
 }
 

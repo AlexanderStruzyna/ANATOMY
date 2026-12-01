@@ -11,6 +11,7 @@ import {STUDY} from './study.js';
 import * as L3 from './leads3d.js';
 import {PEARL, together} from './pearls.js';
 import {LEADDIR, leadOf} from './rhythm.js';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -80,7 +81,7 @@ import('./core.js').then(m => m.on('error', showErr));
   { const c = new THREE.Vector3(); ['cRA','cRV','cLA','cLV'].forEach(k => c.add(new THREE.Vector3(...S.lmk[k]))); c.multiplyScalar(0.25); L3.build(c, 9.5); }
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
-  buildLive12(); buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildAbout();
+  buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout(); qtxRender();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
   $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); $('#m12').onclick = e => { if (e.target.id === 'm12') $('#m12').classList.remove('on'); };
@@ -141,7 +142,7 @@ function cutDefs() {
   const ax = avc.clone().sub(apex).normalize();
   const planeThrough = (a, b, c, wantCam) => { const n = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a)).normalize(); if (n.dot(wantCam) > 0) n.negate(); return {n, p:a.clone().add(b).add(c).divideScalar(3)}; };
   return {
-    '4ch':Object.assign(planeThrough(apex, mv, tv, new THREE.Vector3(0.2, -0.5, 1)), {label:'Four-chamber', tip:'All four chambers, both AV valves and the septa, like the apical four-chamber echo view.'}),
+    '4ch':Object.assign((o => (o.p.addScaledVector(o.n, 0.6), o.cam = o.n.clone().negate().add(new THREE.Vector3(0, 0, 0.75)).normalize(), o))(planeThrough(apex, mv, tv, new THREE.Vector3(0.3, 0.9, 0.5))), {label:'Four-chamber', tip:'All four chambers, both AV valves and the septa, like the apical four-chamber echo view.'}),
     lax:Object.assign(planeThrough(apex, mv, av, new THREE.Vector3(1, 0.1, 0.3)), {label:'Long axis (LVOT)', tip:'LV inflow and outflow: mitral valve, LV outflow tract and aortic valve, like the parasternal long-axis view.'}),
     sax:{n:ax.clone().negate(), p:apex.clone().lerp(avc, 0.5), label:'Short axis', tip:'A ring of LV muscle with the papillary muscles, and the crescent-shaped RV beside it. Slide to move from base to apex.'},
     valve:{n:L('avn').negate(), p:avc.clone().addScaledVector(L('avn'), 0.7), label:'Valve plane', tip:'The atria removed: look down on the tricuspid and mitral valves from above.'},
@@ -165,9 +166,9 @@ function goView(k) {
   if (!cd) { setCut(false); $('#cutrow').classList.remove('on'); setView(k); chip(); return; }
   const d = -cd.n.dot(cd.p); S.cut.base = d; setCut(true, cd.n, d, cd.label);
   $('#cutd').value = 0; $('#cutname').textContent = cd.label + ' depth'; $('#cutrow').classList.add('on');
-  const camDir = cd.n.clone().negate(); if (k === 'axial') camDir.set(0, -1, 0.02);
+  const camDir = cd.cam ? cd.cam.clone() : cd.n.clone().negate(); if (k === 'axial') camDir.set(0, -1, 0.02);
   const centre = cd.p.clone().addScaledVector(cd.n, -cd.n.dot(cd.p) - d);
-  flyTo(centre, camDir, defaultDist() * ({sax:0.62, valve:0.85, axial:0.9}[k] || 1.0));
+  const zf = {sax:0.62, valve:0.85, axial:0.9, '4ch':0.8, lax:0.88}[k] || 1.0; flyTo(centre, camDir, defaultDist() * (get().camera.aspect < 0.8 ? Math.max(zf, 0.95) * 1.08 : zf));
   chip(cd.tip);
 }
 function chip(extra) { const c = cur ? cur.title : ''; $('#chip').textContent = c + (extra ? ' · ' + extra.split('.')[0] : ''); }
@@ -200,6 +201,7 @@ function showAllDev(list) { EX.showDev(list); DV2.show(list); }
 function setFlow(on, quiet) { FLOW.setOn(on); $('#bflow').setAttribute('aria-pressed', on); if (on && !S.see) toggleSee(true); const h = $('#phase'); if (h) h.style.display = on ? '' : 'none';
   if (on && !quiet) explain({title:'Blood flow', what:'Blue cells carry deoxygenated blood from the venae cavae through the right atrium, across the tricuspid valve into the right ventricle and out through the pulmonary valve to the lungs. Red cells return from the lungs through the pulmonary veins into the left atrium, across the mitral valve into the left ventricle and out through the aortic valve. Valves open passively when the pressure behind them is higher and snap shut when it reverses.', look:['Diastole: the tricuspid and mitral valves swing open into the ventricles and blood pours in; the atrial kick tops up filling at the end', 'Systole: the AV valves slam shut (S1), then the pulmonary and aortic valves open and blood is ejected', 'End of ejection: the semilunar valves close (S2)', 'The box in the corner of the heart view shows the phase and which valves are open'], sugg:{view:'4ch', see:false, slow:true, label:'four-chamber cut at half speed'}}); }
 function restore() {
+  if (G.on) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   clearTimeout(seqTimer); paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
   S.hidden.clear(); S.iso = null; S.picked = null; $('#pick').style.display = 'none';
   document.querySelectorAll('#p-exp [data-k="none"]').forEach(b => b.click());
@@ -220,6 +222,7 @@ function buildCases() {
   p.append(sel, el('div', {id:'cbody'}));
 }
 function loadCase(id, first) {
+  if (G.on && G.id !== id) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; curTx = -1; $('#csel').value = sc.id;
   clearTimeout(seqTimer);
   applyState(stateOf(sc, -1), true);
@@ -260,6 +263,7 @@ function loadCase(id, first) {
   hdTable();
   if (!first || !new URLSearchParams(location.search).get('view')) goView(sc.view || 'front');
   if (sc.flow) setFlow(true, true);
+  setTimeout(qtxRender, 0);
   if (!first) explain({title:sc.title, what:sc.sum, look:sc.find.slice(0, 3), pearls:PEARL.case[sc.id]?.tid, tip:sc.tx?.length ? 'Try the treatments under Treat and watch what changes.' : '', sugg:{view:sc.view || 'front', see:!!sc.see, flow:!!sc.flow, focus:PEARL.case[sc.id]?.focus, label:'where it happens'}});
 }
 function showStage(i) {
@@ -594,7 +598,7 @@ function explain({title, what, look, tip, sugg, leads, pearls}) {
     body.append(el('div', {class:'el'}, 'Tap a lead'), row, info); }
   const tg = together(ctxNow());
   if (tg.length) body.append(el('div', {class:'el'}, 'Putting it together'), el('div', {}, tg.slice(0, 4).map(r => el('div', {class:'combo ' + r.lvl}, el('b', {}, (r.lvl === 'danger' ? '⚠ ' : r.lvl === 'caution' ? '! ' : '💡 ') + r.title), el('div', {}, r.text)))),
-    tg.length > 4 ? el('button', {class:'btn sm', on:{click:() => openPicture()}}, 'See all ' + tg.length + ' in Clinical picture') : null);
+    tg.length > 4 ? el('button', {class:'btn sm', on:{click:() => openPicture()}}, 'See all ' + tg.length + ' in Clinical picture') : '');
   b.classList.add('on'); b.classList.remove('min');
   refreshPicture();
 }
@@ -658,8 +662,25 @@ function addResize(box) {
   h.addEventListener('pointermove', e => { if (!on) return; const r = box.getBoundingClientRect();
     box.style.width = Math.max(220, Math.min(innerWidth - r.left - 4, w0 + e.clientX - sx)) + 'px'; box.style.height = Math.max(110, Math.min(innerHeight - r.top - 4, h0 + e.clientY - sy)) + 'px';
     box.style.maxHeight = 'none'; box.style.maxWidth = 'none'; box.classList.add('sized'); });
-  const end = () => { on = false; }; h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  const end = () => { on = false; fitText(box); }; h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  // text grows and shrinks with the box, then shrinks further if needed so it all fits without scrolling
+  const base = parseFloat(getComputedStyle(box).fontSize) || 14; box.dataset.fbase = base;
+  new ResizeObserver(() => fitText(box)).observe(box);
+  new MutationObserver(() => { if (box.classList.contains('sized')) requestAnimationFrame(() => fitText(box)); }).observe(box, {childList:true, subtree:true});
 }
+function fitText(box) {
+  if (!box.classList.contains('sized') || box.classList.contains('min') || box._fitting) return;
+  box._fitting = true;
+  const base = +box.dataset.fbase || 14, w = box.getBoundingClientRect().width, eb = box.querySelector('.eb');
+  let f = Math.max(11, Math.min(26, base * w / 360));
+  box.style.fontSize = f + 'px';
+  if (eb) for (let i = 0; i < 24 && eb.scrollHeight > eb.clientHeight + 1 && f > 11; i++) { f -= 0.5; box.style.fontSize = f + 'px'; }
+  setTimeout(() => { box._fitting = false; }, 0);
+}
+// enlarge the heart view: shrink the side panel, monitor and buttons
+function setBig(on) { document.body.classList.toggle('big', on); document.querySelectorAll('[data-big]').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? '⤡ Smaller heart' : '⤢ Enlarge heart'; });
+  setTimeout(() => { window.dispatchEvent(new Event('resize')); if (mon) mon.resize(); }, 60); if (on && innerWidth < 960) setTimeout(() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'}), 120); }
+function buildBig() { $('#stage').append(el('button', {id:'bbig', 'data-big':'1', 'aria-pressed':'false', title:'Make the heart view bigger and the other panels smaller', on:{click:() => setBig(!document.body.classList.contains('big'))}}, '⤢ Enlarge heart')); }
 // live 12-lead beside the heart: redraws a few times a second so it follows the case, rhythm, treatments and drugs
 let live12On = false, live12T = 0, live12R = 0;
 function buildLive12() {
@@ -738,6 +759,7 @@ function clearMeds(silent) {
   medBase = null; const n = $('#mednote'); if (n) n.textContent = ''; medTable();
 }
 function toggleMed(id) {
+  if (G.on && !G.over) return chAct(id);
   if (!lastState) return;
   const m = MEDS.find(x => x.id === id), note = $('#mednote'), msgs = [];
   if (!medBase) medBase = {vit:Object.assign({}, lastState.vit), hr:eng.hr, rhythm:eng.rhythm, show:Object.assign({}, lastState.vit), showHr:eng.hr};
@@ -876,3 +898,171 @@ function show12OnHeart(on) {
     look:['Inferior (II, III, aVF) orange · septal (V1, V2) blue · anterior (V3, V4) purple · lateral (I, aVL, V5, V6) green · aVR grey', 'Watch the blue QRS arrow swing toward II and V5: that is why the QRS is tallest there', 'A lead\'s ball grows when the arrow points at it, and the small trace shows the same moment on that lead', 'Labels turn red where the ST is raised and blue where it is depressed (try an anterior or inferior STEMI case)', 'Tap a lead below to see what it looks at'],
     sugg:null, leads:true});
 }
+
+// ---------------------------------------------------------------- treatment challenge (Easy / Medium / Extreme)
+const G = {on:false};
+function chRec() { return CH[G.id]; }
+function chSteps() { const r = chRec(); return r[G.lvl] || r.easy; }
+function chHarm() { const r = chRec(); return Object.assign({}, r.harm || {}, G.lvl === 'extreme' ? r.harmX || {} : {}); }
+function chLocked(i) { const ev = chRec().event; return G.lvl === 'extreme' && ev && !G.evFired && i >= ev.after; }
+function lerpDeep(a, b, p) {
+  if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * p;
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) { const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) o[k] = k in a && k in b ? lerpDeep(a[k], b[k], p) : (p >= 1 ? b[k] : a[k] ?? b[k]); return o; }
+  return p >= 1 ? b : a;
+}
+function chStart(id, lvl) {
+  clearInterval(G.timer); const sc = SCEN.find(x => x.id === id); if (!sc || !CH[id]) return;
+  if (cur?.id !== id) loadCase(id, true); else applyTx(-1);
+  const r = CH[id];
+  Object.assign(G, {on:true, id, lvl, done:new Set(), given:[], log:[], mistakes:0, wasted:0, hints:0, h:0, arrest:null, rescue:[], rdone:new Set(), evFired:false, evOn:false, over:false, won:false, t0:Date.now(), lastProg:Date.now()});
+  G.A = stateOf(sc, -1); G.B = stateOf(sc, lvl === 'extreme' && r.txX != null ? r.txX : (r.tx ?? -1));
+  if (lvl === 'extreme') { const v = G.A.vit; G.A = Object.assign({}, G.A, {vit:Object.assign({}, v, v.sbp > 40 ? {sbp:Math.round(v.sbp * 0.88), dbp:Math.round(v.dbp * 0.88), spo2:Math.max(80, v.spo2 - 2)} : {})}); }
+  if (lvl === 'extreme') G.timer = setInterval(chTick, 1000);
+  const cs = $('#chsel'); if (cs) cs.value = id; document.querySelectorAll('#p-chal .seg .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === lvl)); const cd = $('#chdesc'); if (cd) cd.textContent = LEVELS[lvl].desc;
+  chLog('▶', 'Started ' + LEVELS[lvl].name + ': ' + sc.title + '. Goal: ' + r.goal);
+  chUpdate(true); chRender();
+  explain({title:'🎯 ' + LEVELS[lvl].name + ' challenge: ' + sc.title, what:sc.sum + ' Goal: ' + r.goal, look:sc.find.slice(0, 4), tip:LEVELS[lvl].desc + ' Pick treatments in the Treat tab or from the bar under the heart.', pearls:PEARL.case[id]?.tid?.slice(0, 2)});
+}
+function chVit() {
+  const st = chSteps(), p = G.done.size / st.length, a = G.A.vit, b = G.B.vit;
+  const v = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) v[k] = typeof a[k] === 'number' && typeof b[k] === 'number' ? a[k] + (b[k] - a[k]) * p : (p >= 1 ? b[k] : a[k]);
+  const h = G.h;
+  if (h && v.sbp > 30) { v.sbp -= 9 * h; v.dbp -= 6 * h; v.spo2 -= 1.5 * h; if (v.hr > 0 && !['chb', 'pacefail', 'hypothermia', 'infstemi'].includes(G.id)) v.hr += 6 * h; if (v.ci) v.ci -= 0.2 * h; if (v.svo2) v.svo2 -= 3 * h; }
+  for (const k of ['sbp', 'dbp', 'hr', 'spo2', 'cvp', 'pas', 'pad', 'paop', 'svr', 'svo2']) if (typeof v[k] === 'number') v[k] = Math.max(0, Math.round(v[k]));
+  for (const k of ['co', 'ci']) if (typeof v[k] === 'number') v[k] = Math.max(0, Math.round(v[k] * 10) / 10);
+  v.spo2 = Math.min(100, v.spo2); if (v.dbp > v.sbp - 10) v.dbp = Math.max(0, v.sbp - 10);
+  return v;
+}
+function chUpdate(first) {
+  const st = chSteps(), p = G.done.size / st.length;
+  let s = JSON.parse(JSON.stringify(p >= 1 ? G.B : lerpDeep(G.A, G.B, p * 0.85)));
+  s.vit = chVit(); s.hr = s.vit.hr;
+  if (p < 1) { s.rhythm = G.A.rhythm; s.st = G.A.st; }
+  const ev = chRec().event;
+  if (G.evOn) { s.rhythm = ev.rhythm; s.hr = RHYTHMS[ev.rhythm]?.hr ?? s.hr; Object.assign(s.vit, ev.vit); s.st = null; }
+  if (G.arrest) { s.rhythm = G.arrest; s.hr = RHYTHMS[G.arrest]?.hr ?? 0; Object.assign(s.vit, {sbp:20, dbp:10, spo2:72, co:0, ci:0, svo2:30}); s.vit.hr = s.hr; s.st = null; }
+  const same = lastState && lastState.rhythm === s.rhythm && !first;
+  applyState(s, false, same);
+  if (same) eng.set({hr:s.hr});
+  medOn.clear(); G.given.filter(x => MEDS.some(m => m.id === x)).forEach(x => medOn.add(x));
+  document.querySelectorAll('[data-med]').forEach(b => b.setAttribute('aria-pressed', medOn.has(b.dataset.med)));
+  const con = [...medOn].reduce((a, id) => a + (MEDS.find(x => x.id === id).con || 0), 0); U.uCon.value = Math.max(0.5, Math.min(1.6, 1 + con * 1.3 - G.h * 0.06));
+  hdTable(s); refreshPicture(true); chBar();
+}
+function chLog(icon, text, cls) { G.log.unshift({icon, text, cls, t:Math.round((Date.now() - G.t0) / 1000)}); }
+function mapOf(v) { return v.sbp ? Math.round((v.sbp + 2 * v.dbp) / 3) : 0; }
+function chAct(id) {
+  if (!G.on || G.over) return;
+  if ($('#chinfo')?.checked) { const pe = PEARL.med[id]; explain({title:'ⓘ ' + actName(id), what:actInfo(id), pearls:pe, tip:'Reading only: this was not given. Untick "Read about a treatment" to give it.'}); return; }
+  const before = chVit(), st = chSteps(), harm = chHarm(), name = actName(id);
+  let verdict = '', cls = '', why = '';
+  if (id === 'defib' || id === 'cardiovert') shockFire();
+  G.given.push(id);
+  if (G.arrest) {
+    const i = G.rescue.findIndex((r, k) => !G.rdone.has(k) && r.any.includes(id));
+    if (i >= 0) { G.rdone.add(i); verdict = '✓'; cls = 'ok'; why = G.rescue[i].why;
+      if (G.rdone.size === G.rescue.length) { G.arrest = null; G.h = Math.max(0, G.h - 1); why += ' Pulse back (ROSC). Now carry on treating the original problem.'; } }
+    else { verdict = '–'; cls = 'mid'; why = 'The patient is in arrest (' + RHYTHMS[G.arrest].name + '). Focus on: ' + G.rescue.filter((r, k) => !G.rdone.has(k)).map(r => r.any.map(actName).join(' or ')).join(', then ') + '.'; G.wasted++; }
+  } else {
+    let i = st.findIndex((x, k) => !G.done.has(k) && !chLocked(k) && x.any.includes(id));
+    if (i >= 0 && st[i].after != null && !G.done.has(st[i].after)) { verdict = '!'; cls = 'mid'; why = 'Not yet. First: ' + st[st[i].after].why; G.mistakes++; G.given.pop(); }
+    else if (i >= 0) { G.done.add(i); G.lastProg = Date.now(); verdict = '✓'; cls = 'ok'; why = st[i].why;
+      if (G.evOn && i === chRec().event.until) { G.evOn = false; why += ' Rhythm restored.'; } }
+    else if (harm[id]) { const hm = harm[id]; verdict = '✗'; cls = 'bad'; why = hm.msg; G.mistakes++;
+      if (hm.arrest && G.lvl !== 'easy') { G.arrest = hm.arrest; G.rescue = hm.rescue || [s0(['cpr'], 'CPR.'), s0(['epi'], 'Epinephrine.')]; G.rdone = new Set(); why += ' The patient arrests: ' + RHYTHMS[hm.arrest].name + '.'; }
+      else G.h += (hm.dmg || 1) * (G.lvl === 'easy' ? 0.5 : 1); }
+    else if (st.some((x, k) => G.done.has(k) && x.any.includes(id))) { verdict = '–'; cls = 'mid'; why = 'Already given. More of it will not add much now.'; G.wasted++; }
+    else if (st.some((x, k) => chLocked(k) && x.any.includes(id))) { verdict = '–'; cls = 'mid'; why = 'Not needed yet. Keep it in mind.'; G.wasted++; }
+    else { verdict = '–'; cls = 'mid'; why = 'Not needed for this patient right now.'; G.wasted++; if (G.lvl === 'extreme') G.h += 0.2; }
+  }
+  const ev = chRec().event;
+  if (G.lvl === 'extreme' && ev && !G.evFired && G.done.size >= ev.after) { G.evFired = true; G.evOn = true; why += ' ⚠ ' + ev.msg; }
+  if (G.done.size === st.length && !G.arrest && !G.evOn) { G.over = true; G.won = true; clearInterval(G.timer); }
+  if (G.h >= 5 && !G.over) { G.over = true; G.won = false; clearInterval(G.timer); }
+  chUpdate();
+  const after = chVit(), ch = [];
+  if (mapOf(after) !== mapOf(before)) ch.push('MAP ' + mapOf(before) + ' → ' + mapOf(after));
+  if (after.hr !== before.hr) ch.push('Heart rate ' + before.hr + ' → ' + after.hr);
+  if (after.spo2 !== before.spo2) ch.push('SpO₂ ' + before.spo2 + ' → ' + after.spo2 + '%');
+  if (after.ci !== before.ci && after.ci != null) ch.push('Cardiac index ' + before.ci + ' → ' + after.ci);
+  chLog(verdict, name + ': ' + why, cls); chRender();
+  if (G.over) return chDebrief();
+  const left = st.length - G.done.size;
+  explain({title:(verdict === '✓' ? '✓ ' : verdict === '✗' ? '✗ ' : '– ') + name, what:why + ' ' + actInfo(id), look:ch.length ? ch : ['No big change in the numbers'], pearls:PEARL.med[id]?.slice(0, 3), tip:G.arrest ? 'Arrest: fix this first.' : left + ' more ' + (left === 1 ? 'problem' : 'problems') + ' to fix.'});
+}
+const s0 = (any, why) => ({any, why});
+function chTick() {
+  if (!G.on || G.over) return clearInterval(G.timer);
+  const tl = $('#chtime'); if (tl) tl.textContent = fmtT((Date.now() - G.t0) / 1000);
+  if (Date.now() - G.lastProg > 20000) { G.lastProg = Date.now(); G.h += 0.5; chLog('⏱', 'Twenty seconds without progress: the patient is getting worse.', 'bad');
+    const v = chVit(); if (!G.arrest && mapOf(v) < 42 && !['vf', 'pea'].includes(G.id)) { G.arrest = 'pea'; G.rescue = [s0(['cpr'], 'CPR.'), s0(['epi'], 'Epinephrine 1 mg.')]; G.rdone = new Set(); chLog('⚠', 'MAP too low: the patient loses the pulse (PEA).', 'bad'); }
+    if (G.h >= 5) { G.over = true; G.won = false; chUpdate(); chRender(); return chDebrief(); }
+    chUpdate(); chRender(); }
+}
+const fmtT = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+function chStab() { if (!G.on) return 0; const st = chSteps(); return Math.max(0, Math.min(1, G.done.size / st.length - G.h * 0.12 - (G.arrest || G.evOn ? 0.35 : 0))); }
+function chBar() { const v = chStab(), c = v > 0.66 ? 'var(--ok)' : v > 0.33 ? 'var(--warn)' : 'var(--bad)';
+  document.querySelectorAll('.chbar i').forEach(i => { i.style.width = Math.max(4, v * 100) + '%'; i.style.background = c; });
+  const q = $('#qtxs'); if (q) q.textContent = G.on ? (G.over ? (G.won ? '✓ Stabilised' : '✗ Lost') : G.done.size + ' of ' + chSteps().length + ' fixed' + (G.arrest ? ' · ARREST' : G.evOn ? ' · ⚠' : '')) : ''; }
+function chDebrief() {
+  const st = chSteps(), t = (Date.now() - G.t0) / 1000, stars = !G.won ? 0 : Math.max(1, 3 - (G.mistakes > 0) - (G.mistakes > 2 || G.hints > 1));
+  explain({title:G.won ? '✓ Patient stabilised ' + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '✗ The patient did not survive', what:(G.won ? 'Well done. ' : 'Too many harmful choices or too long without the right treatment. ') + 'Time ' + fmtT(t) + ', ' + G.mistakes + ' harmful or out-of-order ' + (G.mistakes === 1 ? 'choice' : 'choices') + ', ' + G.wasted + ' not needed.', look:st.map((x, i) => (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or ') + ': ' + x.why), tip:'Try a harder level, or the same case again to beat your time.', pearls:PEARL.case[G.id]?.tid?.slice(0, 3)});
+  chRender();
+}
+function chHint() { if (!G.on || G.over) return; G.hints++;
+  const st = chSteps(); let t;
+  if (G.arrest) { const r = G.rescue.find((x, k) => !G.rdone.has(k)); t = r.why + ' Try: ' + r.any.map(actName).join(' or '); }
+  else { const i = st.findIndex((x, k) => !G.done.has(k) && !chLocked(k) && (x.after == null || G.done.has(x.after))); t = i < 0 ? 'Keep going.' : G.hints > 1 ? st[i].why + ' Try: ' + st[i].any.map(actName).join(' or ') : st[i].why.replace(/[^.]*$/, '') || st[i].why; }
+  chLog('💡', 'Hint: ' + t, 'mid'); chRender(); explain({title:'💡 Hint', what:t, tip:'A second hint names the treatment.'}); }
+function chStop() { clearInterval(G.timer); G.on = false; chRender(); chBar(); if (cur) loadCase(cur.id, true); }
+function chRender() {
+  document.body.classList.toggle('chal', !!G.on);
+  const p = $('#p-chal'); if (!p) return; const box = $('#chstat'); if (!box) return; box.innerHTML = '';
+  if (!G.on) { box.append(el('p', {class:'small'}, 'Choose a level and a patient, then press Start. Give treatments from the list below and watch the heart, monitor and numbers respond.')); $('#chacts').hidden = true; qtxRender(); return; }
+  $('#chacts').hidden = false;
+  const sc = SCEN.find(x => x.id === G.id), st = chSteps();
+  box.append(el('div', {class:'chhead'}, el('b', {}, LEVELS[G.lvl].name + ' · ' + sc.title), el('span', {class:'small'}, 'Goal: ' + chRec().goal)),
+    el('div', {class:'chbar', title:'Patient stability'}, el('i')),
+    el('div', {class:'chmeta'}, el('span', {}, G.done.size + ' of ' + st.length + ' fixed'), el('span', {}, '✗ ' + G.mistakes), G.lvl === 'extreme' ? el('span', {id:'chtime'}, fmtT((Date.now() - G.t0) / 1000)) : null,
+      el('button', {class:'btn sm', on:{click:chHint}, disabled:G.over ? '' : null}, '💡 Hint'), el('button', {class:'btn sm', on:{click:() => chStart(G.id, G.lvl)}}, '↻ Restart'), el('button', {class:'btn sm', on:{click:chStop}}, 'Stop')));
+  if (G.arrest) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Cardiac arrest: ' + RHYTHMS[G.arrest].name), el('div', {}, 'Fix this first.')));
+  else if (G.evOn) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Complication'), el('div', {}, chRec().event.msg)));
+  if (G.over) box.append(el('div', {class:'combo ' + (G.won ? 'tip' : 'danger')}, el('b', {}, G.won ? '✓ Stabilised' : '✗ Patient lost'), el('div', {}, st.map((x, i) => el('div', {}, (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or '))))));
+  box.append(el('ul', {class:'chlog'}, G.log.slice(0, 8).map(l => el('li', {class:l.cls || ''}, el('b', {}, l.icon + ' '), l.text))));
+  chBar(); qtxRender();
+}
+const curLvl = () => document.querySelector('#p-chal .seg [aria-pressed=true]')?.dataset.lv || 'easy';
+function buildChallenge() {
+  const p = $('#p-chal');
+  const ids = Object.keys(CH).filter(id => SCEN.some(s => s.id === id));
+  const lv = el('div', {class:'seg', role:'radiogroup', 'aria-label':'Difficulty'});
+  let lvl = 'easy';
+  const desc = el('p', {class:'small', id:'chdesc'}, LEVELS.easy.desc);
+  for (const [k, L] of Object.entries(LEVELS)) lv.append(el('button', {class:'btn', 'data-lv':k, 'aria-pressed':k === 'easy', on:{click:() => { lvl = k; lv.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === k)); desc.textContent = L.desc; }}}, L.name));
+  const sel = el('select', {'aria-label':'Choose a patient', id:'chsel'});
+  for (const g of GROUPS) { const list = SCEN.filter(s => s.g === g && ids.includes(s.id)); if (!list.length) continue; const og = el('optgroup', {label:g}); list.forEach(s => og.append(el('option', {value:s.id}, s.title))); sel.append(og); }
+  p.append(el('h2', {}, '🎯 Treat the patient'), el('p', {class:'small'}, 'A treatment challenge. The heart, monitor, numbers and tidbits all react to what you give.'), lv, desc,
+    el('div', {class:'bar'}, sel, el('button', {class:'btn go', on:{click:() => chStart(sel.value, curLvl())}}, '▶ Start'), el('button', {class:'btn', on:{click:() => { sel.value = ids[Math.floor(Math.random() * ids.length)]; chStart(sel.value, curLvl()); }}}, '🎲 Random')),
+    el('div', {id:'chstat'}));
+  const acts = el('div', {id:'chacts', hidden:''});
+  const q = el('input', {type:'search', placeholder:'Search treatments (e.g. norepi, pacing, shock)', 'aria-label':'Search treatments', class:'chq', on:{input:() => { const t = q.value.toLowerCase(); acts.querySelectorAll('.chbtn').forEach(b => b.hidden = t && !b.textContent.toLowerCase().includes(t) && !b.dataset.k.includes(t)); acts.querySelectorAll('details').forEach(d => d.open = !!t || d.dataset.g === 'proc'); }}});
+  acts.append(el('h3', {}, 'Give a treatment'), q, el('label', {class:'chk small'}, el('input', {type:'checkbox', id:'chinfo'}), 'Read about a treatment without giving it'));
+  const grp = (name, key, list) => { const d = el('details', {'data-g':key}, el('summary', {}, name)); const w = el('div', {class:'chgrid'});
+    list.forEach(([id, label]) => w.append(el('button', {class:'btn chbtn', 'data-k':id, on:{click:() => chAct(id)}}, label))); d.append(w); if (key === 'proc') d.open = true; acts.append(d); };
+  grp('Procedures and interventions', 'proc', PROC.map(x => [x[0], x[1]]));
+  for (const g of MED_GROUPS) grp(g, g, MEDS.filter(m => m.g === g).map(m => [m.id, m.name]));
+  p.append(acts, el('p', {class:'small'}, 'The numbers move toward the treated state as you fix each problem. It is a teaching model of typical responses, not a physiological simulation. Doses are typical adult values from current US guidelines.'));
+  chRender();
+}
+// quick bar under the heart in enlarged and full-window views: case treatments, or the challenge status
+function qtxRender() {
+  const q = $('#qtx'); if (!q) return; q.innerHTML = '';
+  q.append(el('button', {class:'btn', id:'bdrawer', 'aria-pressed':document.body.classList.contains('drawer'), title:'Open the clinical menu beside the heart', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Clinical menu'));
+  if (G.on) { q.append(el('button', {class:'btn go', on:{click:() => { setDrawer(true); document.querySelector('.tab[data-p=chal]').click(); }}}, '🎯 Give treatment'), el('div', {class:'chbar sm'}, el('i')), el('span', {id:'qtxs', class:'small'})); chBar(); return; }
+  if (cur?.tx?.length) { q.append(el('span', {class:'small'}, 'Treat:'));
+    q.append(el('button', {class:'btn', 'aria-pressed':curTx === -1, on:{click:() => { applyTx(-1); qtxRender(); }}}, 'Before'));
+    cur.tx.forEach((t, i) => q.append(el('button', {class:'btn', 'aria-pressed':curTx === i, on:{click:() => { applyTx(i); qtxRender(); }}}, t.label))); }
+  q.append(el('button', {class:'btn', on:{click:() => { setDrawer(true); document.querySelector('.tab[data-p=chal]').click(); }}}, '🎯 Challenge'));
+}
+function setDrawer(on) { document.body.classList.toggle('drawer', on); $('#bdrawer')?.setAttribute('aria-pressed', on); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); }
+window.__chal = {start:chStart, act:chAct, G, CH, hint:chHint};
