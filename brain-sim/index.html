@@ -3234,6 +3234,31 @@ function ivTidy(){const w=$('#ivs');if(!w)return;const N=innerWidth<=600?4:6;con
 (()=>{const w=$('#ivs');if(!w)return;let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{ivTidy()}finally{busy=false}}).observe(w,{childList:true});ivTidy();addEventListener('resize',ivTidy)})();
 setInterval(sugfSync,500);
 </script>
+<script>/* ===== resize.js: the tidbit boxes (tour card, treatment banner, suggested views, selected part) get a resize corner.
+   The text scales to fill the new size exactly: the largest text size whose content still fits the box is chosen. Double-click or double-tap the corner to reset. ===== */
+(()=>{const st=document.createElement('style');st.textContent='.drsz{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;z-index:2;border-radius:0 0 10px 0}.drsz::before{content:"";position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz::after{content:"";position:absolute;right:8px;bottom:8px;width:4px;height:4px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz:hover::before,.drsz:hover::after{border-color:#d6eef8}[data-rw]{overflow:hidden!important}';document.head.appendChild(st)})();
+const RSZ={ids:['tour','fxBan','sugfloat','selbar'],busy:false};
+function rszFit(el){const W=+el.dataset.rw,H=+el.dataset.rh;if(!W||!H)return;RSZ.busy=true;const s=(k,v)=>el.style.setProperty(k,v,'important');
+ s('max-width','none');s('max-height','none');s('overflow','hidden');
+ const fits=z=>{s('zoom',z);s('width',(W/z)+'px');s('height','auto');return el.scrollHeight*z<=H+1};
+ let lo=0.5,hi=2.6;if(!fits(lo)){hi=lo}else for(let i=0;i<9;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+ const z=Math.min(lo,hi);s('zoom',z);s('width',(W/z)+'px');s('height',(H/z)+'px');el.dataset.rz=z.toFixed(3);setTimeout(()=>RSZ.busy=false,0)}
+function rszReset(el){for(const k of['zoom','width','height','max-width','max-height','overflow'])el.style.removeProperty(k);delete el.dataset.rw;delete el.dataset.rh;delete el.dataset.rz}
+function rszBind(el){if(el.__rsz)return;el.__rsz=1;
+ el.addEventListener('pointerdown',e=>{const c=e.target.closest('.drsz');if(!c||e.button>0)return;e.preventDefault();e.stopPropagation();
+  const r=el.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,par=(el.offsetParent||document.body).getBoundingClientRect();let raf=0,last=null;
+  /* pin the top-left corner where it is so the box grows to the right and down */
+  const s=(k,v)=>el.style.setProperty(k,v,'important');s('left',(r.left-par.left)+'px');s('top',(r.top-par.top)+'px');s('right','auto');s('bottom','auto');s('transform','none');s('margin','0');
+  const mv=ev=>{last=ev;ev.preventDefault();if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const W=Math.max(170,Math.min(par.width-8,r.width+last.clientX-sx)),H=Math.max(70,Math.min(par.height-8,r.height+last.clientY-sy));el.dataset.rw=Math.round(W);el.dataset.rh=Math.round(H);rszFit(el)})};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(typeof DRAG!=='undefined'){DRAG.busy=true;setTimeout(()=>DRAG.busy=false,0)}};
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)},true);
+ el.addEventListener('dblclick',e=>{if(e.target.closest('.drsz'))rszReset(el)});let lt=0;el.addEventListener('pointerup',e=>{if(!e.target.closest('.drsz')||e.pointerType==='mouse')return;const n=Date.now();if(n-lt<320)rszReset(el);lt=n});
+ /* content changes (next tour step, new banner text): refit so the text still fills the box */
+ new MutationObserver(()=>{if(RSZ.busy||!el.dataset.rw)return;clearTimeout(el.__rt);el.__rt=setTimeout(()=>rszFit(el),30)}).observe(el,{childList:true,subtree:true,characterData:true})}
+function rszScan(){for(const id of RSZ.ids){const el=document.getElementById(id);if(!el)continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'&&cs.position!=='fixed'){if(el.dataset.rw)rszReset(el);continue}
+ if(!el.querySelector(':scope > .drsz')){RSZ.busy=true;const c=document.createElement('div');c.className='drsz';c.title='Drag to resize. Double-click to reset.';c.setAttribute('aria-label','Resize');el.appendChild(c);setTimeout(()=>RSZ.busy=false,0)}rszBind(el)}}
+setInterval(rszScan,400);rszScan();
+</script>
 
 <script src="../nav.js" defer></script>
 </body></html>
