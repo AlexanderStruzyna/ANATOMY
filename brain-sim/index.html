@@ -1408,7 +1408,7 @@ function sliceSetup(mode,v){if(mode==null){mode=SLICE;v=+$('#slv').value}let lbl
  if(mode==='ax'){const y=-6+v*11.5;ocam.position.set(0,y-30,0);ocam.up.set(0,0,1);ocam.lookAt(0,y,0);slP.set(V(0,1,0),-y);lbl='Axial, from below: patient left on screen right'}
  else if(mode==='cor'){const z=-9+v*17.5;ocam.position.set(0,-1.5,z+30);ocam.up.set(0,1,0);ocam.lookAt(0,-1.5,z);slP.set(V(0,0,-1),z);lbl='Coronal, from the front: patient left on screen right'}
  else{const x=-6.5+v*13;ocam.position.set(x+30,-1.5,0);ocam.up.set(0,1,0);ocam.lookAt(x,-1.5,0);slP.set(V(-1,0,0),x);lbl='Sagittal, anterior on the left'}return lbl}
-let SLBIG=false;const SLFILL=new THREE.Color(0xd9d2c4),SLMC=new Map();
+let SLBIG=false;const SLFILL=new THREE.Color(0xf0e6ea),SLMC=new Map();
 function sliceTidy(on,S){if(on){S={fc:FILLMAT.color.clone(),vc:FILLMAT.vertexColors,g:['vein','flow','labels','skull','men'].map(k=>[k,G[k].visible]),e:E.filter(e=>e.vor||e.deco||/bv\d|TRO|LAB|SMCV/.test(e.id)).map(e=>[e,e.mesh.visible])};
   FILLMAT.vertexColors=false;FILLMAT.color.copy(SLFILL);FILLMAT.needsUpdate=true;S.m=[];for(const k of['deep','vent','path'])G[k].traverse(o=>{if(!o.isMesh||!o.material||!o.material.color||FILLS.includes(o))return;let b=SLMC.get(o.material);if(!b){const m=o.material;b=new THREE.MeshBasicMaterial({color:m.color.clone().lerp(new THREE.Color(0x000000),0.12),side:THREE.DoubleSide,transparent:m.transparent&&m.opacity<0.6,opacity:Math.max(0.55,m.opacity||1)});SLMC.set(o.material,b)}S.m.push([o,o.material]);o.material=b});for(const[k]of S.g)G[k].visible=false;for(const[e]of S.e)e.mesh.visible=false;return S}
  for(const[o,m]of S.m)o.material=m;FILLMAT.vertexColors=S.vc;FILLMAT.color.copy(S.fc);FILLMAT.needsUpdate=true;for(const[k,v]of S.g)G[k].visible=v;for(const[e,v]of S.e)e.mesh.visible=v}
@@ -1710,7 +1710,7 @@ const POSTRE=/^(L|R)_(VA|P1|P2|SCA|AICA|PICA|calc|locc|pocc|ptemp|th\d|pon\d|med
 function injOK(e){const j=ANG.inj;if(j==='all')return true;const post=POSTRE.test(e.id);if(j==='post')return post;if(post)return false;if(e.id==='ACom')return true;return e.id[0]===j}
 const acam=new THREE.OrthographicCamera(-10,10,10,-10,0.1,120);
 const DSAM={a:new THREE.MeshBasicMaterial({color:0x111111}),s:new THREE.MeshBasicMaterial({color:0x7a7a76}),f:new THREE.MeshBasicMaterial({color:0x4a4a48}),cap:new THREE.MeshBasicMaterial({color:0xa9a9a3,transparent:true,opacity:0.35,depthWrite:false,depthTest:false})};
-const DSABG=new THREE.Color(0xd9d9d2);
+const DSABG=new THREE.Color(0xe0e0e0);
 (()=>{const b=document.createElement('div');b.id='angbox';b.style.cssText='display:none;position:absolute;right:12px;bottom:58px;border:1px solid #2e3a47;border-radius:6px;pointer-events:none';
  b.innerHTML=`<span id="anglab" style="position:absolute;left:6px;top:4px;font-size:11px;color:#3a3a36;white-space:nowrap;font-weight:600"></span><div class="angc" style="position:absolute;left:0;right:0;top:-34px;display:flex;gap:4px;flex-wrap:wrap;pointer-events:auto"><button class="vb sm" data-ab="1">⤢ Enlarge</button>
  <button class="vb sm" data-av="ap">AP</button><button class="vb sm" data-av="lat">Lateral</button><select id="anginj" class="vb sm" aria-label="Injection"><option value="all">All vessels</option><option value="L">Left ICA</option><option value="R">Right ICA</option><option value="post">Vertebral</option></select><button class="vb sm" data-ap="art">Arterial</button><button class="vb sm" data-ap="ven">Venous</button><button class="vb sm" data-ap="run">Run</button><button class="vb sm" data-ax="1">✕</button></div>`;
@@ -2807,7 +2807,7 @@ $('#gsq').oninput=gsRun;$('#gsq').onfocus=gsRun;document.addEventListener('point
 $('#gsq').onkeydown=e=>{if(e.key==='Enter'){const b=$('#gsr button');if(b)b.click()}if(e.key==='Escape'){$('#gsr').style.display='none'}};
 {const s=document.createElement('style');s.textContent='@media(max-width:960px){#fxBan{bottom:8px!important;font-size:12.5px!important;padding:7px 10px!important}}';document.head.appendChild(s)}
 /* ---------- 5. cleaner cut views (coronal, sagittal, axial): solid sections, no vessel clutter ---------- */
-const CUTC={on:false,fc:null,vc:null,vis:null,sides:new Map(),vm:[],fm:[]};const GMFILL=new THREE.MeshBasicMaterial({side:THREE.BackSide,color:0xb8918f});const WMC=new THREE.Color(0xf0e2d0);
+const CUTC={on:false,fc:null,vc:null,vis:null,sides:new Map(),vm:[],fm:[]};const GMFILL=new THREE.MeshBasicMaterial({side:THREE.BackSide,color:0xb8918f});const WMC=new THREE.Color(0xf8f0f2);
 const SLAB=new THREE.Plane(V(0,0,1),100),SLABC=[clipPlane,SLAB];GMFILL.clippingPlanes=CLIPS;(function sl(){if(CUTC.on){SLAB.normal.copy(clipPlane.normal).negate();SLAB.constant=-clipPlane.constant+(CAPS.on?0.35:0.5)}requestAnimationFrame(sl)})();
 function cutClean(on){if(on===CUTC.on)return;CUTC.on=on;
  if(on){CUTC.fc=FILLMAT.color.clone();CUTC.vc=FILLMAT.vertexColors;FILLMAT.vertexColors=false;FILLMAT.color.copy(WMC);FILLMAT.needsUpdate=true;
@@ -3096,7 +3096,7 @@ function hlApply(){const S=SC;if(!S||HL==='off')return;const list=[];let any=0;
 const SECL=5;camera.layers.enable(SECL);
 const SEC={on:false,frame:0,tick:0,planes:new Map(),vis:null,cv:null,path:[]};
 const SECG=new THREE.Group();SECG.visible=false;scene.add(SECG);
-const SECCOL={gm:0xb48c88,wm:0xf0e2d8,cgm:0xa77f7c,bs:0xe8d6cb,deep:0xa17b77,csf:0x2b5f92,edema:0xe2dcbc};
+const SECCOL={gm:0xbf8a93,wm:0xf8f0f2,cgm:0xb3818b,bs:0xf0e2e6,deep:0xa97883,csf:0x2b5f92,edema:0xd3e5f3};
 
 /* close open boundaries (e.g. the medial wall of each hemisphere) with fans so every mesh becomes a solid */
 function secClose(g){const P=g.attributes.position,n=P.count;let ix=g.index?g.index.array:null;if(!ix){ix=new Uint32Array(n);for(let i=0;i<n;i++)ix[i]=i}
