@@ -1,0 +1,385 @@
+import * as C from './core.js?v=17';
+import * as FX from './fx.js?v=17';
+import {buildIndex, search, esc, highlight} from './search.js?v=17';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=17';
+import {INFO, infoFor} from './anatomy.js?v=17';
+import {describe, story, viewsFor} from './views.js?v=17';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=17';
+import {IMG, imgKey, imgFits} from './images.js?v=17';
+import {TXG} from './txguide.js?v=17';
+import {txPic} from './txpics.js?v=17';
+import {OIPIC} from './oipics.js?v=17';
+// close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
+const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
+const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
+const TG = {k:null, p:1};
+import {initBuilder} from './builder.js?v=17';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const UI = {scn:null, side:'R', playing:false};
+window.MSK = {C, FX, UI, SC:SCENARIOS};
+
+// ---------- tabs ----------
+function tab(id) { $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.p === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === id)); try { localStorage.setItem('msk.tab', id); } catch (e) {} }
+$$('.tab').forEach(b => b.onclick = () => tab(b.dataset.p));
+
+// ---------- search ----------
+const IX = buildIndex(SCENARIOS, [['t', 8], ['syn', 6], [d => REGION_NAMES[d.r], 3], [d => [TYPE_NAMES[d.k], ...(d.k2 || []).map(k => TYPE_NAMES[k])].join(' '), 3], ['sum', 2], [d => [d.mech, d.pres, d.exam, d.img, d.cls, d.mgmt, d.comp, d.pearl].join(' '), 0.6]]);
+const fR = $('#fR'), fK = $('#fK'), fA = $('#fA');
+fR.innerHTML = '<option value="">All regions</option>' + Object.entries(REGION_NAMES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+fK.innerHTML = '<option value="">All types</option>' + Object.entries(TYPE_NAMES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+const ACU = {E:'Emergency', U:'Urgent', R:'Routine'};
+function runSearch() {
+  const q = $('#q').value, r = fR.value, k = fK.value, a = fA.value;
+  const res = search(IX, q, d => (!r || d.r === r) && (!k || d.k === k || (d.k2 || []).includes(k)) && (!a || d.a === a));
+  if (!q.trim()) res.sort((x, y) => x.d.t.localeCompare(y.d.t));
+  $('#cnt').textContent = `${res.length} of ${SCENARIOS.length} scenarios` + (q.trim() ? ` for "${q.trim()}"` : '');
+  $('#res').innerHTML = res.slice(0, 200).map(({d}) => `<li><button data-id="${esc(d.id)}"><span class="t">${highlight(d.t, res.terms)}</span><span class="s"><span class="tag ${d.a}">${ACU[d.a] || ''}</span><span class="tag">${esc(REGION_NAMES[d.r] || '')}</span>${highlight(d.sum, res.terms)}</span></button></li>`).join('') || '<li class="note">No match. Try fewer words, a body part (knee, wrist) or a type (fracture, tear).</li>';
+}
+$('#q').addEventListener('input', runSearch); [fR, fK, fA].forEach(s => s.onchange = runSearch);
+$('#res').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) openScenario(SCENARIOS.find(s => s.id === b.dataset.id)); };
+
+// ---------- scenario view ----------
+// implants show best through see-through bone; casts and braces sit on the skin
+const INNER = new Set(['plate', 'nail', 'screws', 'kwire', 'exfix', 'arthro', 'rods', 'kypho', 'tkr']);
+const OUTER = new Set(['cast', 'splint', 'boot', 'sling', 'brace', 'harness', 'traction', 'rest', 'fasciotomy', 'drain', 'inject', 'arthroscopy', 'abx', 'factor']);
+const PRESET = {
+  implant:{skin:[false], muscle:[true, 0.08], connective:[true, 0.2], cartilage:[true, 0.5], bone:[true, 0.42]},
+  skinFull:{skin:[true, 1], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+  bone:{skin:[false], muscle:[true, 0.16], connective:[true, 0.4], cartilage:[true, 1], bone:[true, 1]},
+  muscle:{skin:[false], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+  deep:{skin:[false], muscle:[true, 0.5], connective:[true, 0.9], cartilage:[true, 1], bone:[true, 1]},
+  skin:{skin:[true, 0.5], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+  all:{skin:[false], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+  boneOnly:{skin:[false], muscle:[false], connective:[false], cartilage:[true, 1], bone:[true, 1]},
+  muscleOnly:{skin:[false], muscle:[true, 1], connective:[true, 1], cartilage:[false], bone:[false]},
+  tendon:{skin:[false], muscle:[true, 0.1], connective:[true, 1], cartilage:[true, 1], bone:[true, 0.55]},
+};
+function setPreset(name) {
+  const p = PRESET[name] || PRESET.all;
+  for (const [k, [on, op]] of Object.entries(p)) { C.S.layer[k].on = on; if (op !== undefined) C.S.layer[k].op = op; }
+  C.applyLayers(); renderLayers();
+}
+export function openScenario(s, opts = {}) {
+  if (!s) return;
+  UI.scn = s; UI.side = s.side || 'R';
+  C.showAll(); C.pick(null); stopPlay(); $('#zoneSel').value = '';
+  FX.state.t = 0; $('#tt').value = 0;
+  $('#tlab').textContent = 'Preparing the injury on the 3D body...';
+  $('#chip').innerHTML = `<b>${esc(s.t)}</b> · ${UI.side === 'L' ? 'left' : UI.side === 'R' ? 'right' : ''} ${esc(REGION_NAMES[s.r] || '').toLowerCase()}`;
+  UI.inset.list = insetList(s); UI.inset.i = 0; UI.inset.pi = 0;
+  renderDetail(s); $('#viewcap').hidden = true; $('#txbar').innerHTML = ''; $('#mon').innerHTML = '';
+  if (!opts.stay) tab('pD');
+  if (window.innerWidth < 960 && !opts.stay) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
+  const token = UI.token = (UI.token || 0) + 1;
+  if (!opts.sync) { setTimeout(() => { if (token === UI.token) finishOpen(s, opts); }, 40); return; }
+  finishOpen(s, opts);
+}
+function finishOpen(s, opts) {
+  FX.load(s, UI.side);
+  setPreset(s.layers || (s.k === 'fracture' || s.k === 'dislocation' ? 'bone' : 'muscle'));
+  if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
+  if (s.hideZones && C.S.zoneMap) { const tg = new Set(s.hideZones.map(z => z + '.' + UI.side)); for (const p of C.S.parts) if ((C.S.zoneMap[p.id] || []).some(t => tg.has(t))) C.S.hidden.add(p.id); }
+  if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (s.hideBoth || q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
+  if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
+  C.applyLayers();
+  if (s.isolate) C.isolate(C.S.parts.filter(p => new RegExp(s.isolate).test(p.base)).map(p => p.id));
+  focusScn(s, s.dir, s.zoom || 1);
+  renderTx(s); renderInset();
+  $('#tlab').textContent = 'Uninjured. Drag the slider or press Play.';
+  try { if (s.id && !s.custom) history.replaceState(null, '', '#' + s.id); } catch (e) {}
+  if (opts.play !== false) setTimeout(() => play(), 250);
+}
+UI.open = openScenario;
+// frame the injury itself rather than the whole region, a little closer than the region view
+function focusScn(s, dir, zoom = 1) {
+  const R = C.REGIONS[s.view || s.r]; const c = s.r !== 'whole' && s.view !== 'whole' && R ? FX.injuryCenter() : null;
+  if (!c || !isFinite(c.x)) { C.focus(s.view || s.r, UI.side, dir, zoom); return; }
+  const d = Math.max(30, R.d * (/pelvis|tlspine|chest|thigh|leg|arm|forearm/.test(s.view || s.r) ? 0.6 : 0.72)) * zoom;
+  C.focusAt(c, d, dir);
+}
+function allViews(s) {
+  const v = viewsFor(s, UI.side);
+  const ins = insetList(s).map((x, i) => ({n:'Close-up: ' + tabN(x).toLowerCase(), inset:i, layers:s.layers || 'deep', dir:s.dir || 'front', cap:x.k === 'photo' ? `Real X-rays, scans or photos of this condition from published case reports (${OIPIC[s.id].length}).` : KINDS[x.k](1, {...x.o, tx:new Set()}).cap}));
+  return [v[0], ...ins, ...v.slice(1)];
+}
+function applyView(s, v, btn) {
+  if (!v) return;
+  if (v.inset != null) { UI.inset.on = true; UI.inset.i = v.inset; }
+  if (C.S.zone) { C.S.zone = null; C.S.iso = null; $('#zoneSel').value = ''; }
+  setPreset(v.layers === 'xray' ? 'bone' : v.layers);
+  const xr = !!v.xray || v.layers === 'xray';
+  if (xr !== C.S.xray) { C.setXray(xr); $('#bX').setAttribute('aria-pressed', xr); }
+  if (v.cut) { C.setClip(true, v.cut[0], v.cut[1]); $('#bCut').setAttribute('aria-pressed', true); }
+  else if (C.S.clip.on && !s.cut) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
+  if (v.ligs) { C.S.layer.lig.on = true; C.S.layer.lig.op = 1; }
+  C.applyLayers(); renderLayers();
+  focusScn(s, v.dir, v.zoom || 1);
+  $('#viewcap').hidden = false; $('#viewcap').innerHTML = `<b>${esc(v.n)}.</b> ${esc(v.cap)}`;
+  $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  if (FX.state.t < 0.02) setT(1); else renderInset();
+  if (window.innerWidth < 960) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function sec(h, v) { if (!v) return ''; const items = Array.isArray(v) ? v : [v]; return `<h4>${esc(h)}</h4>` + (items.length > 1 ? '<ul>' + items.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(items[0])}</p>`); }
+function renderDetail(s) {
+  $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
+   <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recentre view</button>` : ''}</div>
+   <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>
+   <ul class="res views">${allViews(s).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
+   ${(() => { const d = describe(s); return d.length ? `<h4>What the 3D model shows</h4><ul>${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
+   ${sec('Mechanism', s.mech)}${sec('Presentation', s.pres)}${sec('Examination', s.exam)}${sec('Imaging and tests', s.img)}${sec('Classification', s.cls)}${sec('Management', s.mgmt)}${sec('Complications', s.comp)}
+   ${s.pearl ? `<div class="pearl"><b>ICU and NP pearl.</b> ${esc(s.pearl)}</div>` : ''}
+   ${s.related ? `<h4>Related</h4><div class="grid2">${s.related.map(id => SCENARIOS.find(x => x.id === id)).filter(Boolean).map(x => `<button class="btn" data-rel="${esc(x.id)}">${esc(x.t)}</button>`).join('')}</div>` : ''}
+   <p class="note" style="margin-top:14px">Deformation is illustrative. Drawn ligaments and nerve paths are approximate.</p>`;
+  const VW = allViews(s);
+  $$('[data-view]').forEach(b => b.onclick = () => applyView(s, VW[+b.dataset.view], b));
+  const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
+  const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, s.dir, s.zoom || 1);
+  $$('[data-rel]').forEach(b => b.onclick = () => openScenario(SCENARIOS.find(x => x.id === b.dataset.rel)));
+  $('#pD').scrollTop = 0;
+}
+const TXN = {inject:'Injection', arthroscopy:'Arthroscopy', brace:'Brace', traction:'Traction', harness:'Pavlik harness', tkr:'Knee replacement', factor:'Clotting factor', reduce:'Reduce', plate:'ORIF plate', nail:'IM nail', screws:'Screw fixation', kwire:'K-wires', exfix:'External fixator', cast:'Cast', splint:'Splint', boot:'Walking boot', sling:'Sling', arthro:'Hip replacement', rods:'Spinal fusion', kypho:'Kyphoplasty', fasciotomy:'Fasciotomy', repair:'Surgical repair', rest:'Rest, ice, elevation', drain:'Drain / washout', abx:'Antibiotics'};
+// treatments named in the management text get a visual too, so every scenario has some
+const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['cast', /\bcast(ing)?\b/], ['boot', /\bboot\b|walker/], ['sling', /\bsling\b/],
+  ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
+  ['rods', /fusion|instrumentation|spinal rod/], ['kypho', /kyphoplasty|vertebroplasty/], ['fasciotomy', /fasciotomy/], ['repair', /\brepair|reconstruct|reattach|tenodesis|tendon transfer/],
+  ['inject', /inject/], ['arthroscopy', /arthroscop/], ['brace', /\bbrac(e|ing)\b|orthos[ie]s|insoles?/], ['traction', /traction/], ['harness', /harness/],
+  ['drain', /drain|washout|debride|aspirat|incision and/], ['abx', /antibiotic/], ['factor', /factor (viii|ix|replacement)|clotting factor/], ['rest', /\brest\b|\bice\b|rice|physio|rehab|activity (change|modification)|stretch/]];
+export function txFor(s) {
+  const out = [...(s.tx || [])]; const txt = [].concat(s.mgmt || []).join(' ').toLowerCase(); const bony = (s.fx || []).some(e => e.fr || e.dis || e.wedge);
+  for (const [k, re] of TXK) {
+    if (out.includes(k) || !re.test(txt)) continue;
+    if (['plate', 'nail', 'screws', 'kwire', 'exfix', 'reduce'].includes(k) && !bony) continue;
+    if (k === 'rods' && !/spine/.test(s.r)) continue;
+    if (k === 'nail' && /spine|hand|foot|wrist/.test(s.r)) continue;
+    if (k === 'kypho' && !(s.fx || []).some(e => e.wedge)) continue;
+    out.push(k);
+  }
+  if (/hip|knee|shoulder/.test(s.r) && /(joint|knee|hip|shoulder|total) replacement|arthroplasty/.test(txt) && !out.includes('arthro') && !out.includes('tkr')) out.push(s.r === 'knee' ? 'tkr' : 'arthro');
+  return out.slice(0, 8);
+}
+UI.txFor = txFor;
+function renderTx(s) {
+  const tx = txFor(s);
+  $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(TXN[k] || k)}</button>`).join('') : '';
+  $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1);
+    if (on && !C.S.xray) setPreset(INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : 'deep');
+    TG.k = on ? b.dataset.tx : [...FX.state.tx].pop() || null; TG.p = on ? 0 : 1; renderGuide(); renderKey(); stageText(); renderInset(); });
+  TG.k = null; renderGuide();
+}
+// ---------- treatment guide card: steps light up as the treatment animation plays ----------
+function renderGuide() {
+  const el = $('#txguide'); const k = TG.k; const g = k && TXG[k];
+  if (!g || !FX.state.tx.has(k)) { el.hidden = true; return; }
+  el.hidden = false; const n = g.steps.length; const cur = TG.p >= 1 ? n : Math.min(n - 1, Math.floor(TG.p * n));
+  el.classList.toggle('idle', TG.p >= 1);
+  const act = [...FX.state.tx].filter(x => TXG[x]);
+  el.innerHTML = `${act.length > 1 ? `<div class="tg-tabs">${act.map(x => `<button data-tg="${x}" aria-pressed="${x === k}">${esc(TXG[x].n)}</button>`).join('')}</div>` : ''}
+    <div class="tg-h"><b>${esc(g.n)}</b><button class="btn" id="tgPlay">${TG.p < 1 ? 'Playing…' : 'Replay steps'}</button></div>
+    <p class="why">${esc(g.why)}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
+    <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
+    <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
+    <details><summary>Nursing and NP care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
+    <details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>`;
+  el.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TG.k = b.dataset.tg; TG.p = 1; renderGuide(); });
+  $('#tgPlay').onclick = () => { if (TG.p < 1) return; TG.p = 0; FX.replayTx(k); renderGuide(); };
+}
+C.on('txanim', e => { if (e.k !== TG.k) return; const was = TG.p; TG.p = e.p; const n = (TXG[e.k]?.steps.length) || 1;
+  if (Math.floor(was * n) !== Math.floor(e.p * n) || e.p >= 1) { renderGuide(); renderInset(); } });
+// ---------- colour key: what each colour on screen means ----------
+let keySig = '';
+function renderKey() {
+  const el = $('#ckey'); if (!UI.scn) { el.hidden = true; return; }
+  const items = C.S.xray ? [['#dfe8ee', 'Bone (X-ray)', 'solid'], ['#c9ced6', 'Metal shows bright white on X-ray', 'metal']] : FX.legend();
+  const sig = JSON.stringify(items); if (sig === keySig && !el.hidden) return; keySig = sig; el.hidden = false;
+  el.innerHTML = '<b>Colour key:</b>' + items.map(([c, n, k]) => `<span><i class="${k}" style="background:${c};color:${c}"></i>${esc(n)}</span>`).join('');
+}
+C.on('xray', () => renderKey());
+// ---------- injury phase chips under the timeline ----------
+const PH = [['Before', 0], ['Cause', 0.3], ['Damage', 0.7], ['Result', 1]];
+function renderPhases() {
+  const el = $('#phases'); if (!UI.scn) { el.hidden = true; return; } el.hidden = false; const t = FX.state.t;
+  const cur = t < 0.02 ? 0 : t < 0.45 ? 1 : t < 0.98 ? 2 : 3;
+  if (!el.children.length) { el.innerHTML = PH.map(([n], i) => `<button data-ph="${i}">${n}</button>`).join(''); el.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => { stopPlay(); setT(PH[+b.dataset.ph][1]); }); }
+  [...el.children].forEach((b, i) => b.setAttribute('aria-current', i === cur));
+}
+C.on('mon', vals => { $('#mon').innerHTML = vals.map(v => `<span class="m ${v.warn ? 'w' : ''}">${esc(v.l)} <b>${esc(v.v)}</b> ${esc(v.u)}</span>`).join(''); });
+// ---------- close-up inset ("visual within a visual") ----------
+UI.inset = {list:[], i:0, on:true, real:null};
+function renderInset() {
+  const el = $('#inset'); const s = UI.scn; const I = UI.inset;
+  if (!s || !I.on || !I.list.length) { el.hidden = true; $('#bIn').setAttribute('aria-pressed', !!(s && I.on)); return; }
+  el.hidden = false; $('#bIn').setAttribute('aria-pressed', true);
+  const cur = I.list[I.i] || I.list[0];
+  if (cur.k === 'photo') { const P = OIPIC[s.id] || []; const j = Math.min(I.pi || 0, P.length - 1); const im = P[j];
+    el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabN(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
+    el.querySelector('.ins-mode').innerHTML = P.length > 1 ? `<button data-pg="-1" aria-label="Previous image">‹</button><span class="pg">${j + 1} of ${P.length}</span><button data-pg="1" aria-label="Next image">›</button><button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>` : `<button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>`;
+    const pos = im.H > im.h ? im.y / (im.H - im.h) * 100 : 0; // one picture sheet per condition; show this tile
+    el.querySelector('.ins-svg').innerHTML = `<div class="oi" role="img" aria-label="${esc(im.d)}"><div class="oit" style="--r:${(512 / im.h).toFixed(4)};aspect-ratio:512/${im.h};background-image:url('${esc(im.src)}');background-position:0 ${pos.toFixed(3)}%"></div></div>`;
+    el.querySelector('.ins-cap').innerHTML = `${im.what ? `<b>${esc(im.what)}.</b> ` : ''}${esc(im.d)} <span class="credit">Source: ${esc(im.a)}. <i>${esc(im.j)}</i>. <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}</a>, via NLM Open-i.</span>`;
+    el.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { I.pi = (j + +b.dataset.pg + P.length) % P.length; renderInset(); });
+    el.querySelectorAll('[data-big]').forEach(b => b.onclick = () => { el.classList.toggle('big'); renderInset(); });
+    el.querySelector('.ins-svg .oi').onclick = () => { el.classList.toggle('big'); renderInset(); };
+    el.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (b.dataset.ins === 'x') { I.on = false; renderInset(); return; } I.i = +b.dataset.ins; renderInset(); });
+    return; }
+  el.classList.remove('big');
+  const r = KINDS[cur.k](FX.state.t, {...cur.o, tx:FX.state.tx, txp:TG.p});
+  const ik = imgKey(cur); // only a picture of this exact condition and body part, never a generic 'healthy' stand-in
+  const im = imgFits(IMG[ik], UI.scn) ? IMG[ik] : null;
+  const healthy = false; const real = I.real ?? (!healthy && !FX.state.tx.size);
+  el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabN(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
+  el.querySelector('.ins-mode').innerHTML = im ? `<button data-real="0" aria-pressed="${!real}">Animated diagram</button><button data-real="1" aria-pressed="${real}">${healthy ? 'Real image (healthy)' : 'Real image'}</button>` : '';
+  if (im && real) {
+    el.querySelector('.ins-svg').innerHTML = `<img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy">`;
+    el.querySelector('.ins-cap').innerHTML = `${healthy ? 'Healthy tissue, for comparison. ' : ''}${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span>`;
+  } else { el.querySelector('.ins-svg').innerHTML = r.svg; const ky = insetKey(cur.k, {...cur.o, tx:FX.state.tx});
+    el.querySelector('.ins-cap').innerHTML = esc(r.cap) + (ky.length ? `<span class="ins-key">${ky.map(([c, n]) => `<span><i style="background:${c}"></i>${esc(n)}</span>`).join('')}</span>` : ''); }
+  el.querySelectorAll('[data-real]').forEach(b => b.onclick = () => { I.real = b.dataset.real === '1'; renderInset(); });
+  el.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { if (b.dataset.ins === 'x') { I.on = false; renderInset(); return; } I.i = +b.dataset.ins; renderInset(); });
+}
+UI.renderInset = renderInset;
+function placeInset() { const el = $('#inset'); const narrow = window.innerWidth < 960;
+  if (narrow && el.parentElement.id === 'stage') $('#story').after(el); else if (!narrow && el.parentElement.id !== 'stage') $('#stage').appendChild(el);
+  el.classList.toggle('over', !narrow); }
+window.addEventListener('resize', placeInset);
+$('#bIn').onclick = () => { UI.inset.on = !UI.inset.on; renderInset(); };
+function stageText() {
+  const t = FX.state.t, s = UI.scn; if (!s) return;
+  const st0 = story(s, t, FX.state.tx); $('#story').hidden = false; renderPhases(); renderKey();
+  $('#story').innerHTML = `<b>${esc(st0.h)}.</b> ${esc(st0.p)}`;
+  renderInset();
+  const st = s.stages || ['Uninjured', 'Injury developing', 'Full injury'];
+  let txt = t < 0.02 ? st[0] : t < 0.98 ? st[1] : st[2];
+  if (FX.state.tx.size) txt += '. Treatment shown: ' + [...FX.state.tx].map(k => TXN[k] || k).join(', ');
+  $('#tlab').textContent = txt;
+}
+function setT(t) { FX.setT(t); $('#tt').value = Math.round(t * 1000); stageText(); }
+$('#tt').oninput = e => { stopPlay(); setT(e.target.value / 1000); };
+let raf = 0;
+function play() {
+  if (!UI.scn) { tab('pS'); $('#q').focus(); return; }
+  stopPlay(); const t0 = performance.now(), from = FX.state.t >= 0.99 ? 0 : FX.state.t; UI.playing = true; $('#play').textContent = 'Pause';
+  const step = now => { const t = Math.min(1, from + (now - t0) / 2600); setT(t * t * (3 - 2 * t) * 0 + t); if (t < 1 && UI.playing) raf = requestAnimationFrame(step); else stopPlay(); };
+  raf = requestAnimationFrame(step);
+}
+function stopPlay() { UI.playing = false; cancelAnimationFrame(raf); $('#play').textContent = FX.state.t >= 0.99 ? 'Replay injury' : 'Play injury'; }
+$('#play').onclick = () => UI.playing ? stopPlay() : play();
+
+// ---------- view bar ----------
+$$('[data-v]').forEach(b => b.onclick = () => C.view(b.dataset.v));
+$('#bX').onclick = () => { C.setXray(!C.S.xray); $('#bX').setAttribute('aria-pressed', C.S.xray); };
+$('#bWhole').onclick = () => { if (C.S.zone) setZone(''); C.focus('whole'); };
+// ---------- body-part filter and muscle colours ----------
+function zoneOptions() {
+  return '<option value="">Whole body</option>' + C.ZONES.map(z => `<optgroup label="${esc(z.n)}">${z.subs.length > 1 ? `<option value="${z.k}">All of ${esc(z.n.toLowerCase())}</option>` : ''}${z.subs.map(s => `<option value="${z.k}${z.subs.length > 1 ? ':' + s[0] : ''}">${esc(s[1])}</option>`).join('')}</optgroup>`).join('');
+}
+function setZone(key) {
+  if (key && C.S.xray) { C.setXray(false); $('#bX').setAttribute('aria-pressed', false); }
+  C.showZone(key); $('#zoneSel').value = key || '';
+  if (key) $('#chip').innerHTML = `Showing only: <b>${esc(C.zoneLabel(key))}</b>`;
+  $$('[data-zone]').forEach(b => b.setAttribute('aria-pressed', b.dataset.zone === (key || '')));
+}
+UI.setZone = setZone;
+$('#zoneSel').innerHTML = zoneOptions();
+$('#zoneSel').onchange = e => setZone(e.target.value);
+function renderLegend() {
+  const el = $('#legend'); const m = C.S.mcol;
+  if (m !== 'group') { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = C.MGROUPS.map((g, i) => `<button data-mg="${i}" title="Show only this group"><i style="background:#${g[1].toString(16).padStart(6, '0')}"></i>${esc(g[0])}</button>`).join('') + '<button data-mg="-1"><b>Show all</b></button>';
+  $$('[data-mg]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.mg;
+    if (i < 0) { C.showAll(); setZone(''); return; }
+    C.isolate(C.S.parts.filter(p => p.c === 'bone' || (p.c === 'muscle' && C.groupOf(p) === i)).map(p => p.id));
+    $('#chip').innerHTML = `Showing: <b>${esc(C.MGROUPS[i][0])}</b> muscles`;
+  });
+}
+function setMcol(m) { C.setMuscleColors(m); $('#mcolSel').value = m; try { localStorage.setItem('msk.mcol', m); } catch (e) {} renderLegend(); $$('[data-mc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mc === m)); }
+UI.setMcol = setMcol;
+$('#mcolSel').onchange = e => setMcol(e.target.value);
+$('#bCut').onclick = () => { const on = !C.S.clip.on; C.setClip(on); $('#bCut').setAttribute('aria-pressed', on); renderLayers(); if (on && UI.scn) C.view(C.S.clip.axis === 'x' ? 'left' : C.S.clip.axis === 'z' ? 'front' : 'top'); };
+$('#bFull').onclick = () => {
+  const st = $('#stage'); const on = !st.classList.contains('full'); st.classList.toggle('full', on); $('#bFull').textContent = on ? 'Exit full screen' : 'Full screen';
+  if (on) { st.appendChild($('#viewbar')); $('#viewbar').style.cssText = 'position:absolute;left:8px;right:8px;bottom:8px;z-index:5'; }
+  else { $('.stagecol').insertBefore($('#viewbar'), $('.timeline')); $('#viewbar').style.cssText = ''; }
+  C.resizeNow();
+};
+
+// ---------- pick card ----------
+C.on('pick', obj => {
+  const el = $('#pick');
+  if (!obj) { el.style.display = 'none'; return; }
+  const p = obj.userData.part; const name = p ? p.name : obj.userData.label;
+  const inf = p ? infoFor(p) : (obj.userData.info && INFO[obj.userData.info]) || null;
+  const cat = p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nv' ? 'Nerve or vessel (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament (drawn, approximate)' : 'Injury marker';
+  el.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(name)}</h3><div class="k">${esc(cat)}</div>` +
+    (inf ? Object.entries(inf).map(([k, v]) => `<p><span class="k">${esc(k)}:</span> ${esc(v)}</p>`).join('') : '') +
+    (p ? `<div class="row"><button data-a="hide">Hide</button><button data-a="iso">Isolate</button><button data-a="all">Show all</button><button data-a="find">Find scenarios</button></div>` : '');
+  el.style.display = 'block';
+  el.querySelector('.x').onclick = () => C.pick(null);
+  el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === 'hide') C.hidePart(p.id);
+    if (a === 'iso') C.isolate([p.id]);
+    if (a === 'all') C.showAll();
+    if (a === 'find') { $('#q').value = p.base.replace(/ bone$/, '').replace(/^(set of|.* part of|.* head of) /, ''); runSearch(); tab('pS'); }
+  });
+});
+
+// ---------- anatomy pane ----------
+function renderLayers() {
+  const L = C.LAYERS.filter(l => l.id !== 'organ');
+  $('#pA').innerHTML = `<div class="sec" style="margin-top:0">Layers</div>` + L.map(l => `<div class="lay"><input type="checkbox" id="ly-${l.id}" ${C.S.layer[l.id].on ? 'checked' : ''}><label for="ly-${l.id}">${esc(l.name)}</label><input type="range" min="0" max="100" value="${Math.round(C.S.layer[l.id].op * 100)}" data-op="${l.id}" aria-label="${esc(l.name)} opacity"></div>`).join('') +
+   `<div class="bar2" style="margin-top:6px"><button class="btn" data-pre="muscle">Muscles</button><button class="btn" data-pre="deep">See-through muscles</button><button class="btn" data-pre="bone">Skeleton</button><button class="btn" data-pre="skin">With skin</button><button class="btn" id="showAll">Show hidden parts</button></div>
+   <div class="sec">Skin tone</div><div class="swatches">${C.SKIN_TONES.map(([n, h]) => `<button class="sw" data-skin="${h}" aria-label="${esc(n)} skin" title="${esc(n)}" aria-pressed="${C.S.skin === h}" style="background:#${h.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
+   <div class="sec">Cutaway</div><div class="bar2"><button class="btn" data-ax="x" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'x'}">Sagittal</button><button class="btn" data-ax="z" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'z'}">Coronal</button><button class="btn" data-ax="y" aria-pressed="${C.S.clip.on && C.S.clip.axis === 'y'}">Axial</button><button class="btn" data-ax="off">Off</button></div>
+   <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Cut position</span><input type="range" id="cutpos" min="-100" max="100" value="${Math.round(C.S.clip.pos * 100)}" aria-label="Cut position"></div>
+   <div class="sec">Show only one body part</div><p class="note" style="margin-top:0">Hides everything else so you can study one part at a time.</p><div class="bar2"><button class="btn" data-zone="" aria-pressed="${!C.S.zone}">Whole body</button></div>
+   ${C.ZONES.map(z => `<div class="zone"><h5>${esc(z.n)}</h5><div class="grid2">${z.subs.length > 1 ? `<button class="btn" data-zone="${z.k}" aria-pressed="${C.S.zone === z.k}">All</button>` : ''}${z.subs.map(s => { const k = z.k + (z.subs.length > 1 ? ':' + s[0] : ''); return `<button class="btn" data-zone="${k}" aria-pressed="${C.S.zone === k}">${esc(s[1])}</button>`; }).join('')}</div></div>`).join('')}
+   <div class="sec">Muscle colours</div><div class="bar2"><button class="btn" data-mc="natural" aria-pressed="${C.S.mcol === 'natural'}">Natural</button><button class="btn" data-mc="distinct" aria-pressed="${C.S.mcol === 'distinct'}">Every muscle different</button><button class="btn" data-mc="group" aria-pressed="${C.S.mcol === 'group'}">By group</button></div>
+   <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Muscle outlines</span><input type="range" id="rimR" min="0" max="100" value="${Math.round(C.RIM.value * 100)}" aria-label="Muscle outline strength"></div>
+   <div class="sec">Go to a region</div><div class="grid2">${Object.entries(C.REGIONS).map(([k, r]) => `<button class="btn" data-reg="${k}">${esc(r.n)}</button>`).join('')}</div>
+   <div class="sec">Show joint ligaments</div><div class="grid2"><button class="btn" data-lg="knee">Knee</button><button class="btn" data-lg="ankle">Ankle</button><button class="btn" data-lg="shoulder">Shoulder</button><button class="btn" data-lg="elbow">Elbow</button><button class="btn" data-lg="hand">Wrist and thumb</button></div>
+   <div class="sec">Find a structure</div><input id="fq" type="search" placeholder="e.g. supraspinatus, talus, L4" style="width:100%;font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px"><ul class="res" id="fres" style="margin-top:8px"></ul>
+   <p class="note">Tap any structure in the viewer to name it. ${C.S.parts.length} real parts: ${C.S.parts.filter(p => p.c === 'bone').length} bones, ${C.S.parts.filter(p => p.c === 'muscle').length} muscles and muscle parts, plus discs, cartilage, tendons and fascia.</p>`;
+  $$('#pA input[type=checkbox]').forEach(cb => cb.onchange = () => { C.S.layer[cb.id.slice(3)].on = cb.checked; C.applyLayers(); });
+  $$('[data-op]').forEach(r => r.oninput = () => { C.S.layer[r.dataset.op].op = r.value / 100; if (r.value > 0) { C.S.layer[r.dataset.op].on = true; $('#ly-' + r.dataset.op).checked = true; } C.applyLayers(); });
+  $$('[data-pre]').forEach(b => b.onclick = () => setPreset(b.dataset.pre));
+  $('#showAll').onclick = () => C.showAll();
+  $$('[data-ax]').forEach(b => b.onclick = () => { const ax = b.dataset.ax; if (ax === 'off') C.setClip(false); else { C.setClip(true, ax); C.view(ax === 'x' ? 'left' : ax === 'z' ? 'front' : 'top'); } $('#bCut').setAttribute('aria-pressed', C.S.clip.on); renderLayers(); });
+  $('#cutpos').oninput = e => { if (!C.S.clip.on) { C.setClip(true); $('#bCut').setAttribute('aria-pressed', true); } C.setClip(true, undefined, e.target.value / 100); };
+  $$('[data-zone]').forEach(b => b.onclick = () => { setZone(b.dataset.zone); if (window.innerWidth < 960) $('#stage').scrollIntoView({behavior:'smooth', block:'start'}); });
+  $$('[data-skin]').forEach(b => b.onclick = () => { const h = +b.dataset.skin; C.setSkinTone(h); try { localStorage.setItem('msk.skin', h); } catch (e) {} if (!C.S.layer.skin.on) setPreset('skin'); else renderLayers(); });
+  $$('[data-mc]').forEach(b => b.onclick = () => setMcol(b.dataset.mc));
+  $('#rimR').oninput = e => { C.RIM.value = e.target.value / 100; C.redraw(); };
+  $$('[data-reg]').forEach(b => b.onclick = () => C.focus(b.dataset.reg, UI.side));
+  const LG = {knee:['ACL','PCL','MCL','LCL','PT','QT'], ankle:['ATFL','CFL','PTFL','DELT','SYND','PF'], shoulder:['AC','CC'], elbow:['UCLE','RCL'], hand:['SL','UCLT']};
+  $$('[data-lg]').forEach(b => b.onclick = () => { FX.showRegionLigs(LG[b.dataset.lg], UI.side); C.S.layer.lig.on = true; C.focus(b.dataset.lg === 'hand' ? 'wrist' : b.dataset.lg, UI.side); setPreset('deep'); });
+  const fq = $('#fq');
+  fq.oninput = () => {
+    const q = fq.value.toLowerCase().trim(); if (q.length < 2) { $('#fres').innerHTML = ''; return; }
+    const lv = q.match(/^([ctl])(\d{1,2})$/); const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+    let qq = q; if (lv) qq = (+lv[2] === 1 && lv[1] === 'c') ? 'atlas' : (+lv[2] === 2 && lv[1] === 'c') ? 'axis' : `${ORD[+lv[2]]} ${({c:'cervical', t:'thoracic', l:'lumbar'})[lv[1]]} vertebra`;
+    const hits = C.S.parts.filter(p => p.name.toLowerCase().includes(qq)).slice(0, 30);
+    $('#fres').innerHTML = hits.map(p => `<li><button data-pid="${p.id}"><span class="t">${esc(p.name)}</span><span class="s">${esc(p.c)}</span></button></li>`).join('') || '<li class="note">No structure with that name.</li>';
+    $$('[data-pid]').forEach(b => b.onclick = () => { const p = C.S.byId[b.dataset.pid]; C.S.layer[p.c].on = true; C.S.hidden.delete(p.id); C.applyLayers(); C.flyTo(p.center, Math.max(30, p.geo.boundingSphere.radius * 5), new C.THREE.Vector3(0, 0.1, 1)); C.pick(p.mesh); });
+  };
+}
+
+// ---------- boot ----------
+(async () => {
+  try {
+    await Promise.all([C.load(f => { $('#loadBar').style.width = (f * 100).toFixed(0) + '%'; }), C.loadZones()]);
+    try { C.S.mcol = localStorage.getItem('msk.mcol') || 'natural'; } catch (e) {}
+    placeInset();
+    C.build($('#cv')); try { const sk = +localStorage.getItem('msk.skin'); if (sk) C.setSkinTone(sk); } catch (e) {} $('#mcolSel').value = C.S.mcol; renderLegend();
+    $('#load').style.display = 'none';
+    renderLayers(); runSearch(); initBuilder(openScenario);
+    let t0 = 'pS'; try { t0 = localStorage.getItem('msk.tab') || 'pS'; } catch (e) {}
+    const h = location.hash.slice(1); const s = h && SCENARIOS.find(x => x.id === h);
+    if (s) openScenario(s, {play:false}); else tab(t0 === 'pD' ? 'pS' : t0);
+  } catch (e) {
+    $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
+  }
+})();
+import('./explore.js?v=17').then(() => import('./drag.js?v=17'));

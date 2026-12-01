@@ -1,0 +1,59 @@
+// Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
+import * as C from './core.js?v=17';
+import * as FX from './fx.js?v=17';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments']];
+
+const box = document.createElement('div'); box.id = 'tools';
+box.innerHTML = `<button class="t-head" id="tHead" aria-expanded="true">Explore</button>
+<div class="t-body">
+  <div class="t-lbl">Layers</div>
+  <div class="t-chips">${LAY.map(([k, n]) => `<button data-tl="${k}">${n}</button>`).join('')}</div>
+  <label class="t-lbl" for="tEx">Pull apart <span id="tExV">off</span></label>
+  <input type="range" id="tEx" min="0" max="100" value="0" aria-label="Pull the muscles and tendons away from the bones">
+  <div class="t-lbl">Focus</div>
+  <div class="t-chips"><button id="tIso">Injured area only</button><button id="tAll">Show everything</button></div>
+  <div class="t-chips"><button id="tFull">Full window</button></div>
+</div>`;
+$('#stage').appendChild(box);
+
+function syncLayers() { $$('[data-tl]').forEach(b => b.setAttribute('aria-pressed', !!C.S.layer[b.dataset.tl]?.on)); }
+$$('[data-tl]').forEach(b => b.onclick = () => {
+  const L = C.S.layer[b.dataset.tl]; L.on = !L.on; if (L.on && L.op < 0.15) L.op = 0.35;
+  if (C.S.xray && b.dataset.tl !== 'bone') { C.setXray(false); $('#bX')?.setAttribute('aria-pressed', false); }
+  C.applyLayers(); const cb = $('#ly-' + b.dataset.tl); if (cb) cb.checked = L.on; syncLayers();
+});
+const ex = $('#tEx');
+ex.oninput = () => { const k = ex.value / 100; C.setExplode(k); $('#tExV').textContent = k ? Math.round(k * 100) + '%' : 'off'; syncLayers(); };
+
+$('#tIso').onclick = () => {
+  const c = FX.injuryCenter && FX.injuryCenter() || C.target(); if (!c) return;
+  const R = /hand|wrist|foot|ankle|cspine|head/.test(window.MSK?.UI?.scn?.r || '') ? 10 : 16;
+  C.isolate(C.S.parts.filter(p => p.box.distanceToPoint(c) < R).map(p => p.id));
+  $('#chip').innerHTML = 'Showing only the <b>injured area</b>'; C.flyTo && C.flyTo(c, R * 3.2);
+};
+$('#tAll').onclick = () => { C.showAll(); ex.value = 0; ex.oninput(); window.MSK?.UI?.setZone?.(''); };
+
+// full window: the 3D view fills the screen, with the views and the injury slider floating over it
+const bar = document.createElement('div'); bar.id = 'fullbar';
+function setFull(on) {
+  const st = $('#stage'); st.classList.toggle('full', on); document.body.classList.toggle('isfull', on);
+  const vb = $('#viewbar'), tl = $('.timeline'), ph = $('#phases');
+  if (on) { st.appendChild(bar); bar.append(tl, ph, vb); vb.style.cssText = ''; }
+  else { const col = $('.stagecol'); col.insertBefore(vb, $('#pickbar')); col.insertBefore(tl, $('#ckey')); col.insertBefore(ph, $('#ckey')); bar.remove(); }
+  $('#tFull').textContent = on ? 'Exit full window' : 'Full window'; const bf = $('#bFull'); if (bf) bf.textContent = on ? 'Exit full window' : 'Full window';
+  C.resizeNow();
+}
+const toggleFull = () => setFull(!$('#stage').classList.contains('full'));
+$('#tFull').onclick = toggleFull; if ($('#bFull')) $('#bFull').onclick = toggleFull;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#stage').classList.contains('full')) setFull(false); });
+
+// collapse; on phones the panel sits under the 3D view instead of over it
+$('#tHead').onclick = () => { const on = box.classList.toggle('shut'); $('#tHead').setAttribute('aria-expanded', !on); };
+function place() { const narrow = window.innerWidth < 700;
+  if (narrow && box.parentElement.id === 'stage' && !$('#stage').classList.contains('full')) { $('#stage').after(box); box.classList.add('below'); }
+  else if ((!narrow || $('#stage').classList.contains('full')) && box.parentElement.id !== 'stage') { $('#stage').appendChild(box); box.classList.remove('below'); } }
+window.addEventListener('resize', place); place();
+if (window.innerWidth < 1100) box.classList.add('shut');
+C.on && C.on('layers', syncLayers);
+setInterval(syncLayers, 1500); syncLayers();
