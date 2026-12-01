@@ -2,10 +2,10 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js';
-import {VS} from './path.js';
-import {TX, ramp} from './tx.js';
-import {CASES, VENT_ACTIONS} from './cases.js';
+import {Sx, onVent, estPplat} from './phys.js?v=3';
+import {VS} from './path.js?v=3';
+import {TX, ramp} from './tx.js?v=3';
+import {CASES, VENT_ACTIONS} from './cases.js?v=3';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -109,16 +109,22 @@ export function initTreat(app) {
   menu();
 }
 
+let lvlSel = 'easy';
 function menu() {
   T = null; pane.innerHTML = '';
   pane.append(h('h2', {}, '🎯 Treat the patient'));
   pane.append(h('p', {class:'small'}, 'Pick a case and a level. The physiology keeps running: every choice changes the lungs, the monitor and the blood gas. Use the buttons here, the Ventilator tab and the Cases tab.'));
   const sel = {value:APP.case?.key?.length ? APP.case.id : CASES.find(c => (c.key || []).length).id};
   const chosen = h('p', {class:'small'});
-  const show = () => chosen.innerHTML = 'Case to treat: <b>' + esc(CASES.find(c => c.id === sel.value).t) + '</b>';
-  pane.append(APP.casePicker({cur:sel.value, label:'Pick a case', filter:c => (c.key || []).length, onPick:id => { sel.value = id; show(); }}), chosen); show();
+  const show = () => chosen.innerHTML = 'Tap a case below to start it straight away, or press Start. Current: <b>' + esc(CASES.find(c => c.id === sel.value).t) + '</b>';
+  const picker = APP.casePicker({cur:sel.value, label:'Cases (tap a group to open it)', filter:c => (c.key || []).length, onPick:id => { sel.value = id; show(); start(id, lvlSel); }});
+  const lvlBox = h('div', {class:'seg', role:'group', 'aria-label':'Level'});
+  pane.append(h('h3', {}, 'Level'), lvlBox, chosen);
+  pane.append(picker); show();
   const lv = [['easy', '🟢 Easy', 'Hints for each step. The patient waits for you.'], ['medium', '🟠 Medium', 'No hints. The patient slowly worsens until you act. 8 minutes.'], ['extreme', '🔴 Extreme', 'Faster decline, surprise complications, and wrong moves count. 7 minutes.']];
-  for (const [k, n, d] of lv) { const b = h('button', {class:'btn', style:'display:block;width:100%;text-align:left;white-space:normal;margin-top:8px'}, `<b>${n}</b><br><span class="small">${d}</span>`); b.onclick = () => start(sel.value, k); pane.append(b); }
+  for (const [k, n, d] of lv) { const b = h('button', {class:'btn', 'aria-pressed':k === lvlSel, title:d, style:'white-space:normal'}, n); b.onclick = () => { lvlSel = k; lvlBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); lvDesc.textContent = d; }; lvlBox.append(b); }
+  const lvDesc = h('p', {class:'small'}, lv.find(x => x[0] === lvlSel)[2]); lvlBox.after(lvDesc);
+  const go = h('button', {class:'btn go', style:'width:100%;margin:6px 0 4px', onclick:() => start(sel.value, lvlSel)}, '▶ Start this case'); chosen.after(go);
   pane.append(h('div', {class:'tid'}, '<b>How you are scored:</b> the stability bar combines SpO2, pH, blood pressure, plateau pressure (on the ventilator) and breathing rate. Win by doing the key steps and holding stability at 70 or more for 15 seconds.'));
 }
 
@@ -127,6 +133,7 @@ function start(id, lvl) {
   const c = APP.case;
   T = {id, lvl, c, t:0, done:new Set(), harms:[], log:[], stableT:0, ev:null, evT:lvl === 'extreme' ? 60 + Math.random() * 50 : 1e9, evCount:0, fixedEv:[], over:false, low:0, best:score()};
   build();
+  pane.scrollTop = 0; if (innerWidth <= 960) pane.scrollIntoView({block:'start', behavior:'smooth'});
 }
 
 function build() {
