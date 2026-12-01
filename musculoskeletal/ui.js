@@ -1,19 +1,19 @@
-import * as C from './core.js?v=22';
-import * as FX from './fx.js?v=22';
-import {buildIndex, search, esc, highlight} from './search.js?v=22';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=22';
-import {INFO, infoFor} from './anatomy.js?v=22';
-import {describe, story, viewsFor} from './views.js?v=22';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=22';
-import {IMG, imgKey, imgFits} from './images.js?v=22';
-import {TXG} from './txguide.js?v=22';
-import {txPic} from './txpics.js?v=22';
-import {OIPIC} from './oipics.js?v=22';
+import * as C from './core.js?v=23';
+import * as FX from './fx.js?v=23';
+import {buildIndex, search, esc, highlight} from './search.js?v=23';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=23';
+import {INFO, infoFor} from './anatomy.js?v=23';
+import {describe, story, viewsFor} from './views.js?v=23';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=23';
+import {IMG, imgKey, imgFits} from './images.js?v=23';
+import {TXG} from './txguide.js?v=23';
+import {txPic} from './txpics.js?v=23';
+import {OIPIC} from './oipics.js?v=23';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=22';
+import {initBuilder} from './builder.js?v=23';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -383,4 +383,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=22').then(() => import('./drag.js?v=22')).then(() => import('./resize.js?v=22')).then(() => import('./exam.js?v=22')).then(() => import('./quiz.js?v=22'));
+import('./explore.js?v=23').then(() => import('./drag.js?v=23')).then(() => import('./resize.js?v=23')).then(() => import('./exam.js?v=23')).then(() => import('./quiz.js?v=23')).then(() => import('./bodymap.js?v=23'));

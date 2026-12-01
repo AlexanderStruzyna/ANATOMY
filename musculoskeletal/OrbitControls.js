@@ -663,7 +663,7 @@ class OrbitControls extends EventDispatcher {
 
 		function handleMouseDownDolly( event ) {
 
-			updateZoomParameters( event.clientX, event.clientX );
+			updateZoomParameters( event.clientX, event.clientY );
 			dollyStart.set( event.clientX, event.clientY );
 
 		}
@@ -964,8 +964,9 @@ class OrbitControls extends EventDispatcher {
 
 			dollyStart.copy( dollyEnd );
 
-			const centerX = ( event.pageX + position.x ) * 0.5;
-			const centerY = ( event.pageY + position.y ) * 0.5;
+			// page coordinates include the page scroll; the zoom point needs viewport coordinates
+			const centerX = ( event.pageX + position.x ) * 0.5 - window.scrollX;
+			const centerY = ( event.pageY + position.y ) * 0.5 - window.scrollY;
 
 			updateZoomParameters( centerX, centerY );
 
