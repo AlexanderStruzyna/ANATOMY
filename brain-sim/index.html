@@ -3191,6 +3191,49 @@ setInterval(dragScan,400);dragScan();
  let bx=0,by=0;dragBind(b,h,{handleOnly:true,begin(){bx=ANG.dx||0;by=ANG.dy||0},move(x,y,ox,oy,dx,dy){const st=document.querySelector('.stage');const W=st.clientWidth,H=st.clientHeight;ANG.dx=Math.max(-W,Math.min(W,bx+dx));ANG.dy=Math.max(-H,Math.min(H,by+dy));if(typeof renderNow==='function')renderNow()},reset(){ANG.dx=0;ANG.dy=0;if(typeof renderNow==='function')renderNow()}});
  h.addEventListener('click',e=>e.preventDefault())})();
 </script>
+<script>/* ===== ui2.js: more room for the 3D view =====
+   1. The side panel can be minimized (button in the view row, plus an edge tab on wide screens).
+   2. While it is minimized, the suggested views float on the 3D view (draggable, can be folded).
+   3. Only the main view buttons and the first few treatments show; the rest sit behind "More" toggles. */
+(()=>{const st=document.createElement('style');st.textContent=`
+body.pcol .app{grid-template-columns:minmax(0,1fr) 0!important}body.pcol .panel{display:none!important}
+#pnlTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:7;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-right:0;border-radius:10px 0 0 10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
+#pnlTab:hover{background:#1b3442}@media(max-width:960px){#pnlTab{display:none}}
+#views.vless .xm:not(.on){display:none!important}
+#ivs.iless .iv.xm:not(.on):not(.done):not(.act){display:none!important}
+.ivmore{border-style:dashed!important}
+#sugfloat{position:absolute;right:12px;top:96px;z-index:6;width:min(300px,calc(100% - 24px));max-height:52%;overflow:auto;background:#fffaf0f2;color:#1d2a33;border:1px solid #e3c98a;border-radius:12px;box-shadow:0 6px 22px #0009;padding:8px 10px}
+#sugfloat .sfh{display:flex;align-items:center;gap:6px;font:700 13px/1.2 "Source Sans 3",sans-serif;margin-bottom:4px}#sugfloat .sfh button{margin-left:auto}
+#sugfloat.fold>*:not(.sfh):not(.dgrip){display:none!important}#sugfloat #sugbox{margin:0!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+#sugfloat #hlrow{margin-top:6px}
+@media(max-width:600px){#sugfloat{top:auto;bottom:8px;max-height:40%}}`;document.head.appendChild(st)})();
+const UI2={col:localStorage.getItem('pnlCol')==='1',vmore:localStorage.getItem('vMore')==='1',imore:localStorage.getItem('iMore')==='1',fold:localStorage.getItem('sfFold')?localStorage.getItem('sfFold')==='1':innerWidth<=600};
+/* ---- suggested views: float them on the stage while the panel is hidden ---- */
+const SUGF=(()=>{const f=document.createElement('div');f.id='sugfloat';f.style.display='none';f.innerHTML='<div class="sfh"><button class="vb sm" id="sfFold" title="Fold or open"></button></div>';$('.stage').appendChild(f);
+ $('#sfFold').onclick=()=>{UI2.fold=!UI2.fold;localStorage.setItem('sfFold',UI2.fold?'1':'0');sugfSync()};return f})();
+function sugfSync(){const box=$('#sugbox'),hl=$('#hlrow');if(!box)return;const tabs=$('.panel .tabs');
+ if(UI2.col){if(box.parentElement!==SUGF){SUGF.appendChild(box);if(hl)SUGF.appendChild(hl)}const has=box.style.display!=='none'&&box.textContent.trim().length>0;SUGF.style.display=has?'block':'none'}
+ else if(box.parentElement===SUGF){tabs.parentNode.insertBefore(box,tabs);if(hl)tabs.parentNode.insertBefore(hl,tabs);SUGF.style.display='none'}
+ SUGF.classList.toggle('fold',UI2.fold);const b=$('#sfFold');if(b)b.textContent=UI2.fold?'▸ Suggested views':'▾ Fold';if(typeof dragGrip==='function'&&SUGF.style.display!=='none'){dragGrip(SUGF);dragBind(SUGF,null)}}
+/* ---- side panel toggle ---- */
+function pnlSet(c){UI2.col=c;localStorage.setItem('pnlCol',c?'1':'0');document.body.classList.toggle('pcol',c);const t=c?'⇤ Show panel':'⇥ Hide panel';$('#pnlBtn').textContent=t;$('#pnlBtn').classList.toggle('on',c);$('#pnlTab').textContent=c?'‹ Show panel':'Hide panel ›';sugfSync();
+ setTimeout(()=>{window.dispatchEvent(new Event('resize'));if(typeof renderNow==='function')renderNow()},60)}
+(()=>{const v=$('#views');const b=document.createElement('button');b.className='vb';b.id='pnlBtn';b.title='Minimize or bring back the side panel';v.insertBefore(b,v.children[2]||null);b.onclick=()=>pnlSet(!UI2.col);
+ const t=document.createElement('button');t.id='pnlTab';t.title='Minimize or bring back the side panel';$('.viewer').appendChild(t);t.onclick=()=>pnlSet(!UI2.col);
+ /* main view buttons stay, the rest fold behind "More views" */
+ const keep=new Set(['sugBtn','wholeBtn','pnlBtn','glass','sliceBtn','angBtn']);const keepTxt=/^(Front|Left|Right)$/;
+ for(const x of v.querySelectorAll('.vb')){if(!(keep.has(x.id)||keepTxt.test(x.textContent.trim())))x.classList.add('xm')}
+ const m=document.createElement('button');m.className='vb';m.id='vMore';v.appendChild(m);const ms=()=>{v.classList.toggle('vless',!UI2.vmore);m.textContent=UI2.vmore?'▴ Fewer views':'▾ More views ('+v.querySelectorAll('.xm').length+')'};
+ m.onclick=()=>{UI2.vmore=!UI2.vmore;localStorage.setItem('vMore',UI2.vmore?'1':'0');ms()};ms();pnlSet(UI2.col)})();
+/* ---- treatments: first few, then "More treatments" ---- */
+function ivTidy(){const w=$('#ivs');if(!w)return;const N=innerWidth<=600?4:6;const bs=[...w.querySelectorAll('.iv')];let more=w.querySelector('.ivmore');
+ bs.forEach((b,i)=>b.classList.toggle('xm',i>=N));const k=Math.max(0,bs.length-N);
+ if(!k){if(more)more.remove();w.classList.remove('iless');return}
+ if(!more){more=document.createElement('button');more.className='vb ivmore';more.type='button';more.onclick=()=>{UI2.imore=!UI2.imore;localStorage.setItem('iMore',UI2.imore?'1':'0');ivTidy()}}
+ if(more!==w.lastElementChild)w.appendChild(more);more.textContent=UI2.imore?'▴ Fewer treatments':'▾ More treatments ('+k+')';w.classList.toggle('iless',!UI2.imore)}
+(()=>{const w=$('#ivs');if(!w)return;let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{ivTidy()}finally{busy=false}}).observe(w,{childList:true});ivTidy();addEventListener('resize',ivTidy)})();
+setInterval(sugfSync,500);
+</script>
 
 <script src="../nav.js" defer></script>
 </body></html>
