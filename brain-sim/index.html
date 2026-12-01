@@ -3147,7 +3147,7 @@ function secRegister(){SEC.frame++;SEC.kids=[];for(const p of SEC.planes.values(
  const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
   const nm=(o.userData&&o.userData.name)||'',xa=/subdural|epidural|subarachnoid|aneurysm|cistern|clot|sinus|thromb/i.test(nm),ed=o===PM.ede||/edema|oedema/i.test(nm);if(!ed&&m.transparent&&m.opacity<0.3)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(new THREE.Vector3());L.push([o,g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z),ed?SECCOL.edema:m.color.getHex(),xa])});
  L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{secPlane(40+i,c,0.05,xa||!brain.length?'':'in');secKids(o,40+i,0,'par')});
- if(brain.length&&L.slice(0,24).some(x=>!x[3])){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask')}
+ if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask')}
  SEC.pathList=L.slice(0,24).map(x=>x[0]);
  for(const[o]of L){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.transparent&&!SEC.edm.has(m)&&(o===PM.ede||/edema|oedema/i.test((o.userData&&o.userData.name)||''))){SEC.edm.set(m,m.visible);m.visible=false}}
  /* hide stencil copies that were not used this round */
@@ -3165,7 +3165,7 @@ capMode=function(){};
 {const _ac=applyCut;applyCut=function(){_ac();secUpdate()}}
 {const _vr=viewReset;viewReset=function(){_vr();secUpdate()}}
 const SECQ=new THREE.Quaternion(),SECZ=V(0,0,1);
-(function secLoop(){const a=secActive();if(SEC.slClip&&!a&&typeof SLICE!=='undefined'&&SLICE==='off'){SEC.slClip=false;secClip(false)}if(a!==SEC.on)secUpdate();if(SEC.on){if(++SEC.tick%20===0){secRegister();secClip(true)}for(const f of FILLS)f.visible=false;
+(function secLoop(){const a=secActive();if(SEC.on&&typeof SECI!=='undefined'){const was=SECI.on;seciSync();if(SECI.on&&!was)secRegister()}if(SEC.slClip&&!a&&typeof SLICE!=='undefined'&&SLICE==='off'){SEC.slClip=false;secClip(false)}if(a!==SEC.on)secUpdate();if(SEC.on){if(++SEC.tick%20===0){secRegister();secClip(true)}for(const f of FILLS)f.visible=false;
   const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}}
  requestAnimationFrame(secLoop)})();
 
@@ -3197,11 +3197,11 @@ renderSlice=function(){if(SLICE==='off')return;const st=$('.stage');const W=st.c
  const wasOn=SEC.on,emap=new Map(SEC.edm);secClip(true);if(SEC.stick++%15===0||!SEC.kids.length)secRegister();const kv=SEC.kids.map(k=>k.visible);for(const k of SEC.kids)k.visible=true;const gv=SECG.visible;SECG.visible=true;ocam.layers.enable(SECL);
  const bg=scene.background;scene.background=SLBG;renderer.clippingPlanes=[slP];renderer.setScissorTest(true);let lbl='';
  modes.forEach((md,k)=>{const v=mpr?(md==='ax'?(MPRP.y+6)/11.5:md==='cor'?(MPRP.z+9)/17.5:(MPRP.x+6.5)/13):+$('#slv').value;lbl=sliceSetup(md,clamp(v,0,1));const a=md==='ax'?9.6:md==='cor'?8.6:10;ocam.left=-a;ocam.right=a;ocam.top=a;ocam.bottom=-a;ocam.updateProjectionMatrix();
-  clipPlane.copy(slP);const mid=md==='sag'&&Math.abs(slP.constant)<0.6;SECG.visible=!mid;for(const kk of SEC.kids)kk.visible=!mid;FILLS.forEach(f=>f.visible=mid);const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}secHull();
+  clipPlane.copy(slP);const mid=md==='sag'&&Math.abs(slP.constant)<0.6;SECG.visible=!mid;for(const kk of SEC.kids)kk.visible=!mid;FILLS.forEach(f=>f.visible=mid);const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}secHull();seciSync(true);if(SECI.on&&!SEC.planes.get(5))secRegister();
   const x=12+k*(s+10),y=(innerWidth<=600&&!SLBIG)?vbH()+14:12;renderer.setViewport(x,y,s,s);renderer.setScissor(x,y,s,s);renderer.render(scene,ocam)});
  scene.background=bg;renderer.setScissorTest(false);renderer.clippingPlanes=[];renderer.setViewport(0,0,W,H);G.labels.visible=lv;G.hern.visible=hv;FILLS.forEach((f,i)=>f.visible=fv[i]);clipPlane.normal.copy(pn);clipPlane.constant=pc;clipPlane2.constant=p2;
  Object.values(HEM).forEach((h,i)=>{h.mat.opacity=ops[i];h.sim.mesh.visible=hvis[i]});[...HOVO,...SELO].forEach((m,i)=>m.visible=ov[i]);for(const[k,v]of gs)G[k].visible=v;for(const[e,v]of es)e.mesh.visible=v;
- if(!wasOn){SEC.kids.forEach((k,i)=>k.visible=false);SECG.visible=false;SEC.slClip=true;for(const[m,v]of SEC.edm)if(!emap.has(m))m.visible=v;for(const m of[...SEC.edm.keys()])if(!emap.has(m))SEC.edm.delete(m)}else{secHull();SECG.visible=gv;const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}}
+ if(!wasOn){SEC.kids.forEach((k,i)=>k.visible=false);SECG.visible=false;SEC.slClip=true;for(const[m,v]of SEC.edm)if(!emap.has(m))m.visible=v;for(const m of[...SEC.edm.keys()])if(!emap.has(m))SEC.edm.delete(m)}else{SEC.kids.forEach((k,i)=>k.visible=kv[i]);secHull();SECI.tk='';seciSync(true);SECG.visible=gv;const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}}
  const b=$('#slbox');b.style.bottom=((innerWidth<=600&&!SLBIG)?vbH()+14:12)+'px';b.style.width=(mpr?3*s+20:s)+'px';b.style.height=s+'px';$('#sllab').textContent=mpr?'Axial (from below), coronal and sagittal through the selected structure':lbl};
 
 /* The cortex mesh is open around the deep core (basal ganglia, thalamus, internal capsule), so that core would show as a hole on a cut.
@@ -3216,6 +3216,37 @@ const SECHC=new Map();function secHull(){const hk=clipPlane.normal.toArray().map
  const pos=[];const P=(x,y)=>{const q=o.clone().addScaledVector(u,x).addScaledVector(w,y);pos.push(q.x,q.y,q.z)};for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];P(cx,cy);P(a[0],a[1]);P(b[0],b[1])}
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setDrawRange(0,pos.length/3);g.computeBoundingSphere()}
 SEC.hkey='';(function hl(){if(SEC.on){const k=clipPlane.normal.toArray().join()+clipPlane.constant.toFixed(3)+(SC?SC.t:0);if(k!==SEC.hkey){SEC.hkey=k;secHull()}}requestAnimationFrame(hl)})();
+
+/* Stroke damage on the cut face: the cortex and deep nuclei carry the infarct colours per vertex (core, penumbra, oligemia...).
+   A voxel grid maps every point of the brain to its nearest coloured vertex, and a texture on the cut plane shows that colour
+   wherever the tissue is affected, inside the brain only. */
+const SECI={on:false,vk:'',tk:'',tt:0,N:128,R:10};
+SECI.data=new Uint8Array(SECI.N*SECI.N*4);SECI.tex=new THREE.DataTexture(SECI.data,SECI.N,SECI.N,THREE.RGBAFormat);SECI.tex.magFilter=SECI.tex.minFilter=THREE.LinearFilter;SECI.tex.needsUpdate=true;
+SECI.mesh=new THREE.Mesh(new THREE.PlaneGeometry(2*SECI.R,2*SECI.R),new THREE.ShaderMaterial({uniforms:{map:{value:SECI.tex}},
+ vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'uniform sampler2D map;varying vec2 vU;void main(){vec4 c=texture2D(map,vU);if(c.a<0.03)discard;gl_FragColor=c;}',
+ side:THREE.DoubleSide,depthTest:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneMinusSrcAlphaFactor,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8,
+ stencilWrite:true,stencilWriteMask:0,stencilRef:0x80,stencilFuncMask:0x80,stencilFunc:THREE.EqualStencilFunc,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.KeepStencilOp}));
+SECI.mesh.renderOrder=1000+25*3+2;SECI.mesh.layers.set(SECL);SECI.mesh.frustumCulled=false;SECI.mesh.userData.sec=1;SECI.mesh.visible=false;SECG.add(SECI.mesh);
+const SECV={h:0.3,o:V(-9,-8,-11),nx:60,ny:57,nz:75};
+function seciVox(){const {h,o,nx,ny,nz}=SECV,NN=nx*ny*nz;const own=new Int32Array(NN).fill(-1),q=new Int32Array(NN);let qh=0,qt=0;const S=[],I=[];const v=new THREE.Vector3();
+ SIM.forEach((s,si)=>{const m=s.mesh,a=m.geometry.attributes.position;m.updateMatrixWorld();const st=si<4?2:1;for(let i=0;i<a.count;i+=st){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);const x=Math.floor((v.x-o.x)/h),y=Math.floor((v.y-o.y)/h),z=Math.floor((v.z-o.z)/h);if(x<0||y<0||z<0||x>=nx||y>=ny||z>=nz)continue;const k=(z*ny+y)*nx+x;
+  /* deep nuclei win over cortex in the same voxel */ if(own[k]<0||si>=4){if(own[k]<0)q[qt++]=k;own[k]=S.length;S.push(si);I.push(i)}}});
+ while(qh<qt){const k=q[qh++],x=k%nx,y=Math.floor(k/nx)%ny,z=Math.floor(k/(nx*ny)),w=own[k];for(const[dx,dy,dz]of[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){const X=x+dx,Y=y+dy,Z=z+dz;if(X<0||Y<0||Z<0||X>=nx||Y>=ny||Z>=nz)continue;const kk=(Z*ny+Y)*nx+X;if(own[kk]<0){own[kk]=w;q[qt++]=kk}}}
+ SECV.own=own;SECV.S=S;SECV.I=I}
+function seciTex(n,c0,ax,ay){const {h,o,nx,ny,nz,own,S,I}=SECV;if(!own)return false;const N=SECI.N,R=SECI.R,D=SECI.data;let any=0;const p=new THREE.Vector3();
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=-R+(i+0.5)/N*2*R,y=-R+(j+0.5)/N*2*R;p.copy(c0).addScaledVector(ax,x).addScaledVector(ay,y);const X=Math.floor((p.x-o.x)/h),Y=Math.floor((p.y-o.y)/h),Z=Math.floor((p.z-o.z)/h);const t=4*(j*N+i);D[t+3]=0;
+  if(X<0||Y<0||Z<0||X>=nx||Y>=ny||Z>=nz)continue;const w=own[(Z*ny+Y)*nx+X];if(w<0)continue;const s=SIM[S[w]],vi=I[w],col=s.col,src=MODE==='lobe'?s.lobe:MODE==='terr'?s.terr:s.nat;if(!col||!src)continue;const j3=3*vi;
+  const d=Math.abs(col[j3]-src[j3])+Math.abs(col[j3+1]-src[j3+1])+Math.abs(col[j3+2]-src[j3+2]);if(d<0.14)continue;D[t]=Math.round(clamp(col[j3],0,1)*255);D[t+1]=Math.round(clamp(col[j3+1],0,1)*255);D[t+2]=Math.round(clamp(col[j3+2],0,1)*255);D[t+3]=Math.round(Math.min(1,d*1.6)*235);any++}
+ for(let pass=0;pass<2;pass++){const T=new Uint8Array(D);for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const t=4*(j*N+i);let a=0,r=0,g=0,b=0,wsum=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const u=4*((j+dj)*N+i+di),al=T[u+3];a+=al;if(al){r+=T[u]*al;g+=T[u+1]*al;b+=T[u+2]*al;wsum+=al}}D[t+3]=Math.round(a/9);if(wsum){D[t]=r/wsum;D[t+1]=g/wsum;D[t+2]=b/wsum}}}
+ SECI.tex.needsUpdate=true;return any>0}
+/* place the overlay on the current clip plane and refresh its texture when the plane or the state changes */
+function seciSync(force){const n=clipPlane.normal;const q=new THREE.Quaternion().setFromUnitVectors(SECZ,n);const c0=n.clone().multiplyScalar(-clipPlane.constant+0.0035);
+ SECI.mesh.quaternion.copy(q);SECI.mesh.position.copy(c0);SECI.mesh.updateMatrixWorld();
+ const sk=(SC?SC.id||SC.title:'')+'|'+(SC&&SC.log?SC.log.length:0);const now=performance.now();if(sk!==SECI.vk||!SECV.own||now-SECI.vt>4000){SECI.vk=sk;SECI.vt=now;seciVox()}
+ const tk=n.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+(SC?SC.t:0)+'|'+MODE+'|'+sk;if(force||tk!==SECI.tk){if(!force&&now-SECI.tt<180)return SECI.mesh.visible;SECI.tk=tk;SECI.tt=now;
+  const ax=V(1,0,0).applyQuaternion(q),ay=V(0,1,0).applyQuaternion(q);SECI.on=!!SC&&seciTex(n,c0,ax,ay)}
+ SECI.mesh.visible=SECI.on;return SECI.on}
 </script>
 <script>/* ===== drag.js: every popup box can be moved by click-and-pull (mouse) or touch-and-pull (phone). Double-click or double-tap the grip to put it back. ===== */
 (()=>{const st=document.createElement('style');st.textContent='.dgrip{display:block;height:14px;margin:-6px -6px 4px;cursor:grab;touch-action:none;position:relative}.dgrip::before{content:"";position:absolute;left:50%;top:5px;width:38px;height:4px;margin-left:-19px;border-radius:3px;background:#7f98a8aa}.dgrip:hover::before{background:#bcd3e0}.dmove{cursor:grabbing!important;user-select:none!important}.dhand{pointer-events:auto;cursor:grab;touch-action:none}@media(max-width:600px){#angbox:not(.big) .angc>.dhand{display:inline-flex!important}}';document.head.appendChild(st)})();
@@ -3317,6 +3348,38 @@ function rszBind(el){if(el.__rsz)return;el.__rsz=1;
 function rszScan(){for(const id of RSZ.ids){const el=document.getElementById(id);if(!el)continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'&&cs.position!=='fixed'){if(el.dataset.rw)rszReset(el);continue}
  if(!el.querySelector(':scope > .drsz')){RSZ.busy=true;const c=document.createElement('div');c.className='drsz';c.title='Drag to resize. Double-click to reset.';c.setAttribute('aria-label','Resize');el.appendChild(c);setTimeout(()=>RSZ.busy=false,0)}rszBind(el)}}
 setInterval(rszScan,400);rszScan();
+</script>
+<script>/* ===== views2.js: "See it from every angle" for whatever the scenario is about.
+   Finds the focus (the lesion, or the centre of the damaged tissue) and offers 3D close-up, coronal, axial and sagittal cuts through it,
+   all three slices at once, see-through, the angiogram, and a slideshow that walks through all of them. ===== */
+function focusPt(){const S=SC;if(!S)return V(0,-1,0);const vis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
+ let best=null,br=0;G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||!vis(o))return;const nm=(o.userData&&o.userData.name)||'';if(/edema|oedema|ring/i.test(nm))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.transparent&&m.opacity<0.3)return;const g=o.geometry;if(!g||!g.attributes||!g.attributes.position)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(V(0,0,0));const r=g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z);if(r>br&&r<6){br=r;best=o}});
+ if(best&&br>=0.7)return wpos(best);
+ let x=0,y=0,z=0,n=0;const v=V(0,0,0);for(const s of SIM){const col=s.col,src=MODE==='lobe'?s.lobe:MODE==='terr'?s.terr:s.nat;if(!col||!src)continue;const a=s.mesh.geometry.attributes.position,mw=s.mesh.matrixWorld;for(let i=0;i<a.count;i+=3){const j=3*i;const d=Math.abs(col[j]-src[j])+Math.abs(col[j+1]-src[j+1])+Math.abs(col[j+2]-src[j+2]);if(d<0.14)continue;v.fromBufferAttribute(a,i).applyMatrix4(mw);x+=v.x;y+=v.y;z+=v.z;n++}}
+ if(n>30){const c=V(x/n,y/n,z/n);/* pull a surface centroid a little toward the middle so cuts pass through the damaged territory */c.lerp(V(0,-1,0),0.18);return c}
+ if(best)return wpos(best);return V(0,-1,0)}
+const AVIEWS=[
+ ['3d','3D close-up',f=>{tclean();flyAt(f,21,1.25)}],
+ ['cor','Coronal cut',f=>{tclean();setCut('cor',clamp(f.z/8.5,-1,1));fly(0,1.45,30,V(0,-1.2,f.z))}],
+ ['ax','Axial cut',f=>{tclean();setCut('ax',clamp((f.y-1)/5,-1,1));fly(0,0.06,30,V(0,f.y,-0.4))}],
+ ['sag','Sagittal cut',f=>{tclean();let x=f.x;if(Math.abs(x)<0.8)x=x<0?-0.8:0.8;setCut('sag',clamp(x/7,-1,1));fly(Math.PI/2,1.5,30,V(x,-1.2,-0.4))}],
+ ['mpr','All 3 slices',f=>{tclean();MPRP.x=f.x;MPRP.y=f.y;MPRP.z=f.z;setSlice('mpr');flyAt(f,22,1.3)}],
+ ['see','See-through',f=>{tclean();setOpacity(0.28);flyAt(f,20,1.3)}],
+ ['ang','Angiogram',f=>{tclean();setAngio(true,'ap','art');flyAt(f,24,1.3)}]];
+function tclean(){try{if(typeof TOUR!=='undefined'&&TOUR.on)tourClose()}catch(e){}setSlice('off');setAngio(false);setOpacity(1);if(CUT!=='none')setCut('none')}
+const AVST={t:null,i:0};
+function angView(k){avStop();const f=focusPt();const e=AVIEWS.find(x=>x[0]===k);if(!e)return;try{e[2](f)}catch(er){console.warn(er)}AVST.cur=k;avMark()}
+function avStop(){if(AVST.t){clearInterval(AVST.t);AVST.t=null}avMark()}
+function avShow(){if(AVST.t){avStop();return}AVST.i=0;const f=focusPt();const go=()=>{const e=AVIEWS[AVST.i%AVIEWS.length];try{e[2](f)}catch(er){}AVST.cur=e[0];AVST.i++;avMark()};go();AVST.t=setInterval(go,4500);avMark()}
+function avMark(){document.querySelectorAll('#angrow [data-av]').forEach(b=>b.classList.toggle('on',b.dataset.av===AVST.cur&&!!SC));const s=document.getElementById('avShow');if(s)s.textContent=AVST.t?'■ Stop':'▶ Show all angles'}
+(()=>{const st=document.createElement('style');st.textContent='#angrow{margin-top:8px;border-top:1px dashed #d9c39a;padding-top:6px}#angrow .avh{font-size:12.5px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}#angrow .avh button{margin-left:auto;font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid #1f8fa8;background:#1f8fa8;color:#fff;cursor:pointer}#angrow .chips{display:flex;flex-wrap:wrap;gap:5px}#angrow .chip{font-size:12px;padding:4px 8px;min-height:26px}';document.head.appendChild(st)})();
+{const _sr=sugRender;sugRender=function(){_sr();const b=$('#sugbox');if(!b||b.style.display==='none'||!SC)return;if(b.querySelector('#angrow'))return;const d=document.createElement('div');d.id='angrow';
+ d.innerHTML='<div class="avh">See it from every angle<button id="avShow" type="button">▶ Show all angles</button></div><div class="chips">'+AVIEWS.map(e=>`<button class="chip" data-av="${e[0]}">${e[1]}</button>`).join('')+'</div>';b.appendChild(d);
+ d.querySelectorAll('[data-av]').forEach(x=>x.onclick=()=>angView(x.dataset.av));$('#avShow').onclick=avShow;avMark()}}
+/* stop the slideshow as soon as the person takes over */
+canvas.addEventListener('pointerdown',()=>{if(AVST.t)avStop()});
+{const _st=start;start=function(o){avStop();AVST.cur=null;return _st(o)}}
+try{sugRender()}catch(e){}
 </script>
 
 <script src="../nav.js" defer></script>
