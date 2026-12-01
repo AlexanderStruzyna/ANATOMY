@@ -1,0 +1,276 @@
+// Study notes per case: how the condition progresses over time (some stages change the 3D heart and monitor),
+// and which drugs to choose or avoid, with the reason. Typical adult teaching content; follow local protocols.
+export const STUDY = {
+  normal:{course:[
+    {when:'Every beat', text:'Sinus node fires, atria contract (P wave), AV node delays about 0.1 s, ventricles contract (QRS), then relax (T wave). About 70 mL is ejected per beat, around 5 L/min.'},
+    {when:'With age', text:'The LV stiffens and relies more on the atrial kick; the conduction system fibroses (rising risk of AF and heart block); the aortic valve may calcify.'}],
+    use:['Nothing: a healthy heart needs no drugs'], avoid:[]},
+
+  antstemi:{course:[
+    {when:'0 to 20 min', text:'Plaque rupture in the proximal LAD and a thrombus blocks flow. Ischaemia starts at the subendocardium: hyperacute T waves, then ST elevation in V1 to V4.', set:{st:'lad', vis:{inf:{lad:0.3}, kin:{lad:0.5}}}},
+    {when:'20 min to 6 h', text:'Necrosis spreads from the inner wall outward like a wavefront. "Time is muscle": door-to-balloon under 90 minutes, or fibrinolysis within 30 minutes if PCI is over 120 minutes away.', set:{st:'lad', vis:{inf:{lad:1}, kin:{lad:0.12}}}},
+    {when:'Hours to days', text:'Q waves form, ST settles, T waves invert. Risk of VF in the first 48 h, heart failure, and LV thrombus over the akinetic apex.'},
+    {when:'Days 3 to 5', text:'Softest phase of healing (macrophages clearing dead muscle): risk of free wall rupture (tamponade), ventricular septal rupture or papillary muscle rupture.'},
+    {when:'Weeks to months', text:'Scar replaces muscle; the LV may remodel and dilate (ACE inhibitor, beta-blocker, MRA, SGLT2 inhibitor reduce this). Scar can become a VT circuit.'}],
+    use:['Aspirin 162 to 325 mg chewed, plus a P2Y12 inhibitor (ticagrelor or prasugrel before PCI)', 'Heparin during PCI', 'Nitroglycerin for pain if SBP over 90 and no RV infarct or PDE-5 inhibitor', 'High-intensity statin; beta-blocker within 24 h if no heart failure, shock or block', 'Oxygen only if SpO₂ under 90%'],
+    avoid:['Routine oxygen when SpO₂ is normal (no benefit, possibly harm)', 'NSAIDs (raise rupture, reinfarction and bleeding risk)', 'IV beta-blocker in heart failure or shock (can precipitate cardiogenic shock)', 'Prasugrel after prior stroke or TIA']},
+
+  infstemi:{course:[
+    {when:'Minutes', text:'Proximal RCA occlusion: inferior ST elevation (III more than II), reciprocal depression in I and aVL. Proximal lesions also infarct the RV (ST elevation in V4R).', set:{st:'rca'}},
+    {when:'First hours', text:'The RV stiffens and fails: high CVP with clear lungs and low BP. The AV node (RCA-supplied in about 90%) becomes ischaemic: bradycardia and AV block, usually transient.'},
+    {when:'Days', text:'AV block usually resolves within days. Papillary muscle rupture (posteromedial, single RCA supply) can cause sudden severe MR.'}],
+    use:['Fluids: the RV is preload dependent, give 250 to 500 mL boluses while watching for overload', 'Aspirin, P2Y12 inhibitor, heparin, urgent PCI', 'Atropine for symptomatic bradycardia; pacing for high-grade block', 'Inotrope (dobutamine) if still hypotensive after fluids'],
+    avoid:['Nitroglycerin and morphine in RV infarct: venodilation removes the preload the RV depends on and BP can crash', 'Diuretics', 'Beta-blockers while bradycardic or hypotensive']},
+
+  latstemi:{course:[
+    {when:'Minutes', text:'Circumflex occlusion is the most often missed STEMI: ST elevation in I, aVL, V5 and V6 may be subtle. Posterior involvement shows as ST depression in V1 to V3 (look at V7 to V9 for elevation).', set:{st:'lcx'}},
+    {when:'Hours', text:'Lateral and posterior wall necrosis. The anterolateral papillary muscle has a dual blood supply, so it ruptures less often than the posteromedial one.'}],
+    use:['Same as any STEMI: aspirin, P2Y12, heparin, emergency PCI', 'Record posterior leads (V7 to V9) when V1 to V3 show ST depression with upright T waves'],
+    avoid:['Treating posterior STEMI as "just" NSTEMI and delaying reperfusion']},
+
+  nstemi:{course:[
+    {when:'Minutes to hours', text:'A partly occlusive thrombus or supply-demand mismatch: subendocardial ischaemia with ST depression or T inversion, troponin rises over 1 to 3 hours.'},
+    {when:'First 24 h', text:'Risk-stratify (GRACE, TIMI). Very high risk (refractory pain, shock, VT/VF, heart failure): angiography within 2 hours. High risk: within 24 hours.'},
+    {when:'Months', text:'Same long-term risk as STEMI without good secondary prevention.'}],
+    use:['Aspirin, P2Y12 inhibitor, anticoagulant (heparin, enoxaparin or fondaparinux)', 'Nitroglycerin for ongoing pain; beta-blocker if no heart failure', 'High-intensity statin'],
+    avoid:['Fibrinolysis: no benefit in NSTEMI and more bleeding', 'NSAIDs', 'Beta-blockers in cocaine chest pain with active intoxication (debated; benzodiazepines first)']},
+
+  cshock:{course:[
+    {when:'Hours after MI', text:'When about 40% of the LV is lost, cardiac output falls. BP drops, the body clamps down (high SVR), wedge rises, lungs fill.', set:{vit:{sbp:92, dbp:64, ci:2.1, paop:20}}},
+    {when:'Next hours', text:'A downward spiral: low BP lowers coronary perfusion, worsening ischaemia and output. Lactate rises, urine output falls, mentation clouds (SCAI stage C to D).', set:{vit:{sbp:76, dbp:52, ci:1.5, paop:26, svo2:48}}},
+    {when:'Without support', text:'Multiorgan failure (SCAI stage E). Mortality is about 40 to 50% even with treatment.'}],
+    use:['Emergency revascularisation (PCI of the culprit) is the only treatment proven to improve survival', 'Norepinephrine for MAP 65 or more', 'Dobutamine or milrinone to raise output once BP is supported', 'Mechanical support in selected patients (Impella, ECMO, IABP)'],
+    avoid:['Beta-blockers and calcium channel blockers (negative inotropes)', 'Large fluid boluses when the wedge is high (pulmonary oedema)', 'Nitroprusside or other vasodilators while hypotensive', 'Dopamine as first-line (more arrhythmias than norepinephrine)']},
+
+  hypovol:{course:[
+    {when:'Class I: under 15% loss', text:'Mild tachycardia only; BP normal.'},
+    {when:'Class II: 15 to 30%', text:'HR over 100, narrow pulse pressure (raised diastolic from vasoconstriction), anxious.', set:{vit:{hr:112, sbp:112, dbp:88}}},
+    {when:'Class III: 30 to 40%', text:'Systolic BP falls, HR over 120, confused, low urine output.', set:{vit:{hr:132, sbp:82, dbp:60}}},
+    {when:'Class IV: over 40%', text:'HR over 140, very low BP, lethargic: immediately life threatening. Watch the trauma triad: hypothermia, acidosis, coagulopathy.', set:{vit:{hr:148, sbp:64, dbp:40, ci:1.3}}}],
+    use:['Stop the bleeding (pressure, tourniquet, surgery, IR)', 'Blood products early, balanced 1:1:1 (plasma, platelets, red cells); tranexamic acid within 3 h of trauma', 'Permissive hypotension (SBP about 80 to 90) until bleeding is controlled, unless head injury', 'Calcium for transfusion-related hypocalcaemia'],
+    avoid:['Pressors as a substitute for volume (they hide the problem and worsen perfusion)', 'Large volumes of crystalloid (dilutional coagulopathy, acidosis, hypothermia)', 'Letting the patient get cold']},
+
+  septic:{course:[
+    {when:'Early (warm) shock', text:'Infection triggers widespread vasodilation and leaky capillaries: low SVR, high cardiac output, warm skin, bounding pulses, low diastolic BP.'},
+    {when:'Hours', text:'Relative hypovolaemia from leak, lactate rises, organs start to fail (kidneys, lungs, brain).'},
+    {when:'Late (cold) shock', text:'Septic cardiomyopathy and volume loss: output falls, skin mottles, SVR may rise. Mortality climbs with every hour without antibiotics.', set:{vit:{sbp:74, dbp:40, ci:2.0, svr:1100, svo2:58}}}],
+    use:['Antibiotics within 1 hour of recognising septic shock, after cultures if no delay', '30 mL/kg crystalloid for hypotension or lactate 4 or more, then reassess fluid responsiveness', 'Norepinephrine first for MAP 65 or more; add vasopressin next', 'Hydrocortisone if pressors are needed in escalating doses', 'Source control (drain the abscess, remove the line)'],
+    avoid:['Dopamine (more arrhythmias)', 'Phenylephrine as first-line (no inotropy)', 'Fluid beyond responsiveness (oedema, ARDS)', 'Delaying antibiotics for imaging']},
+
+  tamponade:{course:[
+    {when:'Slow effusion (weeks)', text:'The pericardium stretches; litres can collect before pressure rises.'},
+    {when:'Rapid effusion (minutes)', text:'As little as 100 to 200 mL raises pericardial pressure above the right heart filling pressure. The RA then RV collapse in diastole on echo.', set:{vis:{eff:0.5, col:0.4, swing:0.4}, vit:{hr:108, sbp:104, dbp:74, cvp:12}}},
+    {when:'Decompensation', text:'Beck triad (low BP, raised JVP, muffled heart sounds), pulsus paradoxus over 10 mmHg, equalised diastolic pressures (CVP = RVDP = PAD = wedge), electrical alternans, then PEA arrest.', set:{vis:{eff:0.95, col:1, swing:1}}}],
+    use:['Pericardiocentesis (or surgical drainage after surgery or trauma) is the treatment', 'Small fluid boluses as a bridge to raise filling pressure', 'Norepinephrine as a short bridge'],
+    avoid:['Positive pressure ventilation and intubation if at all possible before drainage (cuts venous return and can cause arrest)', 'Diuretics and nitrates (lower preload)', 'Beta-blockers (the tachycardia is compensating)']},
+
+  pe:{course:[
+    {when:'Days before', text:'A deep vein thrombosis forms in the leg or pelvis (stasis, vessel injury, hypercoagulability: Virchow triad).'},
+    {when:'Minutes', text:'The clot breaks off and lodges in the pulmonary arteries. Pulmonary vascular resistance rises; the thin RV dilates and the septum bows into the LV.', set:{vis:{pe:0.6, rvd:0.5}}},
+    {when:'Hours', text:'RV ischaemia (high wall stress, low coronary perfusion), troponin and BNP rise, the LV underfills: shock. Massive PE can cause PEA arrest.', set:{vis:{pe:1, rvd:1}}}],
+    use:['Anticoagulation (heparin) for all unless contraindicated', 'Systemic thrombolysis (alteplase 100 mg over 2 h) for massive PE with hypotension; consider catheter-directed therapy or surgical embolectomy', 'Norepinephrine for BP; cautious small fluid boluses only', 'Oxygen; avoid intubation if possible'],
+    avoid:['Large fluid loads (overstretch the RV and worsen septal shift)', 'Intubation and high PEEP unless essential (can cause arrest)', 'Vasodilators that drop systemic pressure']},
+
+  hfref:{course:[
+    {when:'Months to years', text:'An injured LV dilates and its EF falls. Neurohormones (RAAS, sympathetic) retain salt and water and constrict vessels, which helps at first but drives further remodelling.'},
+    {when:'Days before admission', text:'Weight gain, orthopnoea, oedema: filling pressures rise.'},
+    {when:'Acute decompensation', text:'Wedge over 18 to 25 causes pulmonary oedema. Profiles: warm and wet (most), cold and wet (low output), cold and dry.', set:{vit:{paop:28, spo2:88, rr:28}}}],
+    use:['IV loop diuretic for congestion (dose 1 to 2.5 times the home oral dose)', 'Nitroglycerin for pulmonary oedema with high BP (lowers preload and afterload)', 'CPAP or BiPAP for respiratory distress', 'Inotrope (dobutamine, milrinone) only for low output with hypoperfusion', 'Long term: ARNI or ACE inhibitor, evidence-based beta-blocker, MRA, SGLT2 inhibitor ("four pillars")'],
+    avoid:['Starting or up-titrating beta-blockers during cold and wet decompensation (continue the home dose if possible)', 'Non-dihydropyridine calcium channel blockers (diltiazem, verapamil)', 'NSAIDs, thiazolidinediones', 'Too much IV fluid']},
+
+  hcm:{course:[
+    {when:'Adolescence to adulthood', text:'Genetic sarcomere mutation thickens the septum asymmetrically. Diastolic filling becomes stiff.'},
+    {when:'With exertion or dehydration', text:'A smaller, faster-emptying LV pulls the mitral leaflet into the outflow tract (systolic anterior motion): LVOT obstruction and syncope.'},
+    {when:'Risk', text:'Sudden cardiac death from VT/VF, especially in young athletes; AF and heart failure later.'}],
+    use:['Beta-blockers or non-dihydropyridine calcium channel blockers (slow the rate, longer filling)', 'Fluids for hypotension; phenylephrine if pressor needed (raises afterload, keeps the outflow open)', 'Mavacamten (myosin inhibitor) for obstructive HCM; septal myectomy or alcohol ablation'],
+    avoid:['Inotropes (dobutamine, epinephrine) and vasodilators (nitrates): they worsen obstruction', 'Diuretics in excess; dehydration', 'Digoxin']},
+
+  as:{course:[
+    {when:'Decades', text:'Calcium builds on the valve (age, bicuspid valve). The LV thickens (concentric hypertrophy) to push against it.'},
+    {when:'Symptoms appear', text:'Angina, syncope, heart failure. Untreated survival after symptoms: about 5, 3 and 2 years.', set:{vis:{sten:0.8}}},
+    {when:'Severe', text:'Valve area under 1 cm², mean gradient over 40 mmHg, peak velocity over 4 m/s. Slow-rising, late-peaking pulse (pulsus parvus et tardus).', set:{vis:{sten:1}}}],
+    use:['Valve replacement (TAVR or surgical) once symptomatic or LV function falls', 'Phenylephrine for hypotension (keeps coronary perfusion)', 'Cautious diuretics for congestion'],
+    avoid:['Vasodilators and nitrates (fixed outflow: BP falls without a rise in output)', 'Hypovolaemia and tachycardia (shorter diastole, less filling and coronary flow)', 'Spinal anaesthesia without careful planning']},
+
+  pericarditis:{course:[
+    {when:'Days', text:'Viral or idiopathic inflammation: sharp pleuritic chest pain better sitting forward, friction rub, widespread concave ST elevation with PR depression.'},
+    {when:'Stage 2 to 4 ECG (days to weeks)', text:'ST returns to baseline, T waves flatten then invert, then normalise.'},
+    {when:'Complications', text:'Effusion and tamponade, recurrence in up to 30% (less with colchicine), constrictive pericarditis rarely.'}],
+    use:['NSAID (ibuprofen or high-dose aspirin) with a PPI, tapered over weeks', 'Colchicine for 3 months (halves recurrence)', 'Aspirin rather than other NSAIDs after a recent MI'],
+    avoid:['Anticoagulants unless essential (haemorrhagic effusion)', 'Steroids as first-line (more recurrence) unless NSAIDs are contraindicated', 'Strenuous exercise until symptoms and markers settle (athletes: about 3 months)']},
+
+  afrvr:{course:[
+    {when:'Onset', text:'Triggers in the pulmonary veins start chaotic atrial activity. The atria quiver, the atrial kick is lost and the ventricular rate becomes fast and irregular.', set:{vis:{laa:0}}},
+    {when:'Within 24 to 48 h', text:'Blood stagnates in the left atrial appendage (a blind pouch). Slow swirling flow ("smoke" on echo) starts to clot. This is why cardioversion after 48 h needs 3 weeks of anticoagulation or a TEE first.', set:{vis:{laa:0.5}}},
+    {when:'Days to weeks', text:'A thrombus forms in the appendage. The risk depends on CHA₂DS₂-VASc (heart failure, hypertension, age, diabetes, stroke, vascular disease, sex).', set:{vis:{laa:1}}},
+    {when:'Any time', text:'A piece of clot breaks off, travels up the aorta and blocks a brain artery: embolic stroke, often large (middle cerebral artery). AF causes about one in four strokes.'},
+    {when:'Months', text:'Persistent fast rates weaken the LV (tachycardia-induced cardiomyopathy); AF itself remodels the atria ("AF begets AF").'}],
+    use:['Unstable: synchronised cardioversion (120 to 200 J)', 'Rate control: beta-blocker or diltiazem if EF is preserved; amiodarone or digoxin if EF is low or BP is soft', 'Anticoagulation (DOAC preferred) when CHA₂DS₂-VASc is 2 or more in men, 3 or more in women', 'Treat triggers: sepsis, hypovolaemia, thyroid, alcohol, electrolytes'],
+    avoid:['Diltiazem or verapamil in decompensated HFrEF', 'AV-nodal blockers (adenosine, diltiazem, beta-blockers, digoxin) if pre-excited (WPW)', 'Cardioversion after 48 h (or unknown onset) without anticoagulation or TEE', 'Rate control in sepsis-driven AF before fixing the cause']},
+
+  svt:{course:[
+    {when:'Seconds', text:'A premature beat finds the fast AV-nodal pathway refractory, goes down the slow one and returns up the fast one: a re-entry loop starts.'},
+    {when:'Minutes to hours', text:'Regular narrow tachycardia, palpitations, sometimes chest pain or dizziness. Rarely unstable unless very fast or with heart disease.'}],
+    use:['Vagal manoeuvres first (modified Valsalva with leg raise works in about 40%)', 'Adenosine 6 mg rapid push, then 12 mg', 'Then diltiazem or a beta-blocker; synchronised cardioversion if unstable', 'Long term: ablation (over 95% cure)'],
+    avoid:['Adenosine in severe asthma, and in irregular wide-complex tachycardia (possible pre-excited AF)', 'Verapamil if VT has not been excluded (wide complex)']},
+
+  vtpulse:{course:[
+    {when:'Seconds', text:'Re-entry around scar from an old MI (or ischaemia, cardiomyopathy, electrolytes) drives the ventricles at 150 to 250.'},
+    {when:'Minutes', text:'Output falls; the patient may stay alert or become unstable (hypotension, chest pain, confusion, heart failure).'},
+    {when:'Any moment', text:'VT can degenerate into VF (pulseless).', set:{rhythm:'vf', hr:0, vit:{sbp:20, dbp:10, ci:0.3}, vis:{qv:1, qa:0.5}}}],
+    use:['Unstable: synchronised cardioversion 100 J', 'Stable monomorphic: amiodarone 150 mg over 10 min (or procainamide, lidocaine)', 'Correct potassium (4 to 5) and magnesium (over 2)', 'Treat ischaemia; ICD later for secondary prevention'],
+    avoid:['Treating wide-complex tachycardia as SVT with verapamil or diltiazem (can cause collapse)', 'Procainamide together with amiodarone (QT)', 'Unsynchronised shock with a pulse']},
+
+  vf:{course:[
+    {when:'0 to 4 min', text:'Coarse VF, highest chance of successful defibrillation. The brain has oxygen reserve for only a few minutes without CPR.'},
+    {when:'4 to 10 min', text:'VF becomes finer as the heart runs out of energy; shocks work less well; CPR first matters more.'},
+    {when:'Over 10 min', text:'Fine VF or asystole; survival is low without high-quality CPR and early defibrillation.', set:{rhythm:'asys', hr:0, vis:{qv:0, qa:0}}}],
+    use:['Defibrillate immediately (120 to 200 J biphasic), CPR 2 min between rhythm checks', 'Epinephrine 1 mg every 3 to 5 min after the second shock', 'Amiodarone 300 mg (then 150 mg) or lidocaine after the third shock', 'Magnesium for torsades; treat Hs and Ts'],
+    avoid:['Synchronised mode (the shock will not fire)', 'Long pauses in compressions (under 10 s for checks)', 'Atropine (not in current ACLS for arrest)']},
+
+  pea:{course:[
+    {when:'Seconds', text:'An organised rhythm continues but output is too low for a pulse: think volume, pump, pipe or obstruction.'},
+    {when:'Minutes', text:'Without a reversible cause found, PEA slows and widens and often becomes asystole.'}],
+    use:['CPR, epinephrine 1 mg every 3 to 5 min', 'Find and fix the cause: fluids or blood for hypovolaemia, needle decompression for tension pneumothorax, pericardiocentesis for tamponade, lysis for PE, calcium and bicarbonate for hyperkalaemia', 'Point-of-care ultrasound during pulse checks'],
+    avoid:['Shocking (not shockable)', 'Amiodarone (not indicated)', 'Long interruptions for ultrasound']},
+
+  chb:{course:[
+    {when:'Before', text:'Often preceded by first-degree block, bundle branch block or Mobitz II (disease of the conduction system).'},
+    {when:'Onset', text:'No atrial impulses reach the ventricles. A slow escape rhythm takes over: junctional (narrow, 40 to 60) or ventricular (wide, 20 to 40). Output falls: dizziness, syncope (Stokes-Adams), hypotension.'},
+    {when:'Risk', text:'The escape rhythm can fail (asystole) or allow torsades (long pauses).'}],
+    use:['Transcutaneous pacing right away if unstable, then transvenous pacing, then a permanent pacemaker', 'Atropine 1 mg (may work for a narrow junctional escape; often fails for wide escape)', 'Epinephrine or dopamine infusion as a bridge', 'Look for reversible causes: inferior MI, hyperkalaemia, drugs (beta-blockers, calcium channel blockers, digoxin), Lyme disease'],
+    avoid:['Lidocaine or amiodarone to "treat" the wide escape rhythm (it may be the only thing keeping the patient alive)', 'Beta-blockers, calcium channel blockers, digoxin']},
+
+  pacefail:{course:[
+    {when:'Hours to days after insertion', text:'Lead dislodgement is most common soon after implant; a temporary lead can migrate with patient movement.'},
+    {when:'Any time', text:'Threshold rises with ischaemia, hyperkalaemia, acidosis, antiarrhythmic drugs; the lead can fracture or the battery deplete.'}],
+    use:['Increase the output (mA) and check connections and battery', 'Reposition the patient (left side down for a temporary lead) and get a chest X-ray', 'Transcutaneous pacing as backup; atropine or epinephrine while you fix it', 'Correct potassium and acidosis'],
+    avoid:['Assuming capture from the monitor alone: always confirm a pulse at the paced rate']},
+
+  hyperk:{course:[
+    {when:'K 5.5 to 6.5', text:'Peaked, narrow T waves.', set:{mods:{peakedT:true}}},
+    {when:'K 6.5 to 8', text:'P waves flatten and disappear, PR prolongs, QRS widens.', set:{mods:{peakedT:true, wideQRS:true}}},
+    {when:'K over 8', text:'QRS merges with the T wave into a sine wave, then VF or asystole. ECG changes can be absent even at high levels.', set:{rhythm:'vt', hr:120, mods:{peakedT:true, wideQRS:true, sine:true}, vit:{sbp:70, dbp:40}}}],
+    use:['Calcium (chloride or gluconate) first to stabilise the membrane if the ECG is changed', 'Shift K into cells: insulin 10 units with glucose, salbutamol nebuliser', 'Remove K: loop diuretic, potassium binders, dialysis', 'Sodium bicarbonate if acidotic'],
+    avoid:['Potassium-containing fluids and drugs that raise K (ACE inhibitors, spironolactone, NSAIDs, succinylcholine)', 'Insulin without glucose (hypoglycaemia)', 'Relying on the ECG to rule out danger']},
+
+  tdp:{course:[
+    {when:'Before', text:'QT prolongs (drugs such as haloperidol, ondansetron, macrolides, quinolones, methadone; low K or Mg; bradycardia; congenital). A QTc over 500 ms is high risk.'},
+    {when:'Trigger', text:'A pause followed by an early beat landing on the long T wave (short-long-short sequence) sets off torsades.'},
+    {when:'Seconds to minutes', text:'Runs may stop by themselves (syncope) or degenerate into VF.'}],
+    use:['Magnesium 2 g IV even if Mg is normal', 'Defibrillate if pulseless (it is polymorphic: unsynchronised)', 'Stop QT-prolonging drugs; keep K over 4 and Mg over 2', 'Overdrive pacing or isoproterenol to raise the rate and shorten QT'],
+    avoid:['Amiodarone, procainamide, sotalol (prolong QT further)', 'Ondansetron, haloperidol and other QT-prolonging drugs']},
+
+  postopbleed:{course:[
+    {when:'First hours after surgery', text:'Coagulopathy (heparin, bypass circuit, hypothermia, low platelets) or a surgical bleed: chest tube output rises.'},
+    {when:'Next', text:'If the tubes clot off, blood collects around the heart: tamponade can be localised (one chamber compressed), so classic signs may be missing. Sudden drop in tube output with rising CVP and falling BP is a warning.', set:{vis:{eff:0.8, col:1}}},
+    {when:'Minutes', text:'Low output, then arrest. Emergency resternotomy within 5 minutes.'}],
+    use:['Blood products guided by TEG or ROTEM; protamine if heparin effect remains; warm the patient', 'Keep SBP modest (avoid hypertension stressing suture lines)', 'Return to theatre or bedside resternotomy for tamponade'],
+    avoid:['Stripping chest tubes routinely (high negative pressure); keep them patent per protocol', 'Pressors and fluids alone to "treat" tamponade without drainage']},
+
+  postopaf:{course:[
+    {when:'Day 2 to 3 after surgery', text:'Peak time for post-op AF (25 to 40% after CABG, more after valve surgery): inflammation, catecholamines, atrial stretch, electrolyte shifts.'},
+    {when:'Days', text:'Most revert to sinus within 24 to 48 h. Persistent AF over 48 h needs anticoagulation considered against bleeding risk.'}],
+    use:['Beta-blocker (prevention and rate control), amiodarone for rhythm control or low BP', 'Keep K about 4.5 and Mg over 2', 'Synchronised cardioversion if unstable', 'Epicardial wires allow atrial overdrive pacing for flutter'],
+    avoid:['Diltiazem with low output or after recent beta-blocker loading with hypotension', 'Anticoagulation too early when the bleeding risk is high']},
+
+  dissection:{course:[
+    {when:'Seconds', text:'An intimal tear lets blood split the aortic wall into a false lumen. Sudden tearing pain, maximal at onset, radiating to the back.'},
+    {when:'Minutes to hours', text:'The dissection propagates. Type A can tear back to the root: aortic regurgitation, coronary occlusion (often RCA: inferior STEMI), rupture into the pericardium (tamponade), stroke, limb or gut ischaemia.'},
+    {when:'Without surgery', text:'Type A mortality is about 1 to 2% per hour in the first 48 hours.'}],
+    use:['Beta-blocker first (esmolol or labetalol) to HR under 60, then a vasodilator (nicardipine, nitroprusside) to SBP 100 to 120', 'Analgesia (opioid) to reduce sympathetic drive', 'Emergency surgery for type A'],
+    avoid:['Vasodilators before beta-blockade (reflex tachycardia raises wall shear stress)', 'Anticoagulants and antiplatelets (it may look like an MI)', 'Pericardiocentesis for tamponade from dissection except as a last-resort bridge (can worsen bleeding)']},
+
+  mrpap:{course:[
+    {when:'Days 2 to 7 after MI', text:'The posteromedial papillary muscle (single RCA supply) ruptures. A leaflet flails and blood shoots back into a normal-sized left atrium.'},
+    {when:'Minutes', text:'Flash pulmonary oedema and cardiogenic shock. Giant v waves on the wedge tracing. The murmur can be soft because pressures equalise quickly.'}],
+    use:['Afterload reduction (nitroprusside if BP allows) to favour forward flow', 'IABP or Impella to unload the LV', 'Emergency surgery'],
+    avoid:['Pressors that raise afterload without support (more regurgitation)', 'Beta-blockers', 'Delaying surgery for medical stabilisation alone']},
+
+  vsr:{course:[
+    {when:'Days 3 to 5 after MI', text:'The necrotic septum tears (more often after late or no reperfusion). Blood shunts left to right in systole.'},
+    {when:'Hours', text:'RV volume overload, pulmonary overcirculation, falling systemic output. New harsh holosystolic murmur with a thrill. Oxygen step-up from RA to PA.'}],
+    use:['Afterload reduction and mechanical support (IABP, Impella, ECMO) as a bridge', 'Surgical or percutaneous closure'],
+    avoid:['Raising systemic resistance more than needed (increases the shunt)', 'Fluid loading']},
+
+  takotsubo:{course:[
+    {when:'Hours after a stressor', text:'An emotional or physical shock (bereavement, sepsis, surgery) floods the heart with catecholamines. The apex stops moving while the base contracts hard: apical ballooning, like a Japanese octopus pot.'},
+    {when:'Days', text:'ECG may mimic STEMI, troponin rises modestly, coronaries are open. Risks: LVOT obstruction, LV thrombus, QT prolongation and torsades, cardiogenic shock.'},
+    {when:'Weeks', text:'LV function usually recovers within 1 to 4 weeks; recurrence in about 5 to 10%.'}],
+    use:['Supportive care; beta-blocker once stable', 'If LVOT obstruction with shock: fluids, phenylephrine, beta-blocker (esmolol)', 'Anticoagulate if there is LV thrombus', 'Mechanical support for shock without obstruction'],
+    avoid:['Catecholamine inotropes (dobutamine, epinephrine): they can worsen obstruction and the underlying cause', 'QT-prolonging drugs']},
+
+  lvad:{course:[
+    {when:'After implant', text:'Continuous flow from the LV to the aorta. Pulse pressure narrows; the aortic valve may stay closed.'},
+    {when:'Complications over time', text:'Pump thrombosis (rising LDH, haemolysis, power spikes), driveline infection, GI bleeding (acquired von Willebrand), stroke, RV failure, suction events when underfilled.'}],
+    use:['Doppler MAP target 70 to 90', 'Warfarin (INR 2 to 3) and aspirin per device protocol', 'Fluid for suction events or low flow from hypovolaemia; inotropes or pulmonary vasodilators for RV failure'],
+    avoid:['Chest compressions before checking the pump (follow the device algorithm; compressions are allowed if the pump has stopped and the patient is unresponsive)', 'High afterload (hypertension reduces pump flow and raises stroke risk)', 'NSAIDs (bleeding)']},
+
+  ecmo:{course:[
+    {when:'Start', text:'VA-ECMO restores circulation and oxygenation immediately, but the returning arterial flow raises afterload on the failing LV.'},
+    {when:'Hours to days', text:'Watch for LV distension (no ejection, rising wedge, pulmonary oedema, aortic root stasis and thrombus), differential (north-south) hypoxia, limb ischaemia, bleeding, haemolysis.'},
+    {when:'Recovery or bridge', text:'Wean when the heart recovers, or bridge to a durable device or transplant.'}],
+    use:['Low-dose inotrope to keep the aortic valve opening', 'LV venting (Impella, septostomy) if the LV distends', 'Anticoagulation with heparin; distal perfusion cannula for the leg'],
+    avoid:['High pump flow without LV unloading', 'Excess pressor (raises afterload on the LV)']},
+
+  aflutter:{course:[
+    {when:'Onset', text:'A macro re-entry loop runs around the tricuspid annulus at about 300 a minute; the AV node usually conducts 2:1 (rate about 150).'},
+    {when:'Risk', text:'Sudden 1:1 conduction (with exercise or class IC drugs) can give rates near 300. Stroke risk is similar to AF.'}],
+    use:['Synchronised cardioversion (often 50 to 100 J) if unstable', 'Rate control with beta-blocker or diltiazem (harder than in AF)', 'Anticoagulate as for AF; ablation of the cavotricuspid isthmus cures typical flutter'],
+    avoid:['Class IC drugs (flecainide) without an AV-nodal blocker (risk of 1:1 conduction)']},
+
+  wpwaf:{course:[
+    {when:'Baseline', text:'An accessory pathway (bundle of Kent) bypasses the AV node: short PR and delta wave.'},
+    {when:'AF starts', text:'Impulses race down the accessory pathway with no AV-node filter: irregular, very fast (over 250), wide and varying QRS.'},
+    {when:'Minutes', text:'Can degenerate into VF, especially if the AV node is blocked by drugs.', set:{rhythm:'vf', hr:0, vit:{sbp:20, dbp:10}, vis:{qv:1}}}],
+    use:['Synchronised cardioversion if unstable', 'Procainamide (or ibutilide) if stable', 'Ablation of the pathway afterwards'],
+    avoid:['Adenosine, beta-blockers, calcium channel blockers, digoxin and IV amiodarone: they block the AV node and push more impulses down the accessory pathway (ABCD)']},
+
+  mob2:{course:[
+    {when:'Baseline', text:'Disease below the AV node (often with bundle branch block or after anterior MI).'},
+    {when:'Unpredictably', text:'Constant PR with dropped beats; can progress suddenly to complete heart block or asystole.'}],
+    use:['Transcutaneous pacing pads on, transvenous then permanent pacemaker', 'Epinephrine or dopamine as a bridge'],
+    avoid:['Relying on atropine (may increase the atrial rate and worsen the block below the node)', 'AV-nodal blockers']},
+
+  endocarditis:{course:[
+    {when:'Days to weeks', text:'Bacteria (Staph aureus in people who inject drugs) stick to the tricuspid valve and form a vegetation.'},
+    {when:'Weeks', text:'Septic emboli travel to the lungs (multiple cavitating nodules). The valve is destroyed: tricuspid regurgitation, right heart failure.'},
+    {when:'Complications', text:'Abscess, heart block (aortic root abscess on the left side), persistent bacteraemia, left-sided disease causes stroke and systemic emboli.'}],
+    use:['Blood cultures (3 sets) before antibiotics', 'IV antibiotics for 2 to 6 weeks (e.g. vancomycin or cefazolin for Staph)', 'Surgery for heart failure, uncontrolled infection, large vegetations with emboli'],
+    avoid:['Starting anticoagulation for the vegetation (no benefit, bleeding and haemorrhagic stroke risk)', 'Short or oral-only courses for Staph aureus bacteraemia']},
+
+  hypothermia:{course:[
+    {when:'Mild (32 to 35°C)', text:'Shivering, tachycardia, then slowing.'},
+    {when:'Moderate (28 to 32°C)', text:'Shivering stops, bradycardia, Osborn (J) waves, AF, confusion.'},
+    {when:'Severe (under 28°C)', text:'VF or asystole; rough handling can trigger VF.', set:{rhythm:'vf', hr:0, vit:{sbp:20, dbp:10}, vis:{qv:1}}}],
+    use:['Gentle handling, active rewarming (warm IV fluids, forced air, ECMO for arrest)', 'In arrest below 30°C: CPR, up to 3 shocks; hold drugs until 30°C, then double the interval until 35°C'],
+    avoid:['Treating the bradycardia with atropine or pacing (it is physiological for the temperature)', 'Declaring death before rewarming ("not dead until warm and dead")']},
+
+  digoxin:{course:[
+    {when:'Therapeutic', text:'Scooped ST segments ("digoxin effect", not toxicity), slower AV conduction.'},
+    {when:'Toxicity', text:'Nausea, vomiting, yellow-green vision, confusion. Any arrhythmia: AV block, atrial tachycardia with block, junctional rhythm, bidirectional VT. Worse with hypokalaemia, renal failure, amiodarone or verapamil.'},
+    {when:'Acute overdose', text:'Hyperkalaemia (blocked Na/K pump) predicts mortality.'}],
+    use:['Digoxin-specific antibody (DigiFab) for life-threatening arrhythmia, K over 5 in acute overdose, or end-organ dysfunction', 'Correct K and Mg; pacing for block not responding to atropine'],
+    avoid:['Calcium for hyperkalaemia in digoxin toxicity (traditionally avoided; DigiFab is the priority)', 'Cardioversion unless unavoidable (use low energy)', 'Amiodarone and verapamil (raise digoxin levels)']},
+
+  pah:{course:[
+    {when:'Years', text:'Pulmonary arterioles thicken and narrow; PVR rises. The RV hypertrophies, then dilates and fails.'},
+    {when:'Decompensation', text:'Any insult (infection, arrhythmia, hypoxia, anaesthesia) tips the RV into failure: rising CVP, falling output, septum bowing into the LV.'}],
+    use:['Keep systemic BP up (norepinephrine, vasopressin) to perfuse the RV', 'Inotrope (dobutamine, milrinone); inhaled nitric oxide or epoprostenol', 'Oxygen, avoid acidosis and hypercapnia', 'Careful diuresis if overloaded; maintain sinus rhythm'],
+    avoid:['Hypoxia, hypercapnia, acidosis and high PEEP (all raise PVR)', 'Large fluid boluses', 'Systemic vasodilators that drop SBP', 'Stopping a chronic prostacyclin infusion even briefly (rebound crisis)']},
+
+  cpb:{course:[
+    {when:'Before bypass', text:'Full heparinisation (ACT over 400 to 480 s), cannulas placed in the aorta and right atrium.'},
+    {when:'On bypass', text:'The machine takes over circulation and gas exchange; the heart is arrested with cold cardioplegia so the surgeon can work on a still heart.'},
+    {when:'Coming off', text:'Rewarm, reperfuse, restart the heart, ventilate, then wean flow. Protamine reverses heparin.'},
+    {when:'First hours in ICU', text:'Watch bleeding, tamponade, vasoplegia, low output, arrhythmias, electrolytes and temperature.'}],
+    use:['Inotropes (epinephrine, milrinone, dobutamine) for low output after bypass', 'Vasopressin or norepinephrine for vasoplegia', 'Epicardial pacing for bradycardia or heart block'],
+    avoid:['Protamine too fast (hypotension, pulmonary hypertension, anaphylaxis)', 'Hypertension after surgery (bleeding from suture lines)']},
+
+  cabg:{course:[
+    {when:'Hours', text:'Grafts carry blood past the blockages. Watch bleeding, BP, temperature and rhythm.'},
+    {when:'Days 2 to 3', text:'Post-op AF peaks; delirium and kidney injury may appear.'},
+    {when:'Years', text:'LIMA grafts stay open in about 90% at 10 years; vein grafts close more often (about half at 10 years), so secondary prevention matters.'}],
+    use:['Aspirin within 6 hours, high-intensity statin, beta-blocker', 'Glucose under 180, K about 4.5, Mg over 2', 'Cardiac rehabilitation'],
+    avoid:['NSAIDs after CABG (more MI and stroke)', 'Lifting and pushing with the arms for 6 to 8 weeks (sternal precautions)']},
+};
