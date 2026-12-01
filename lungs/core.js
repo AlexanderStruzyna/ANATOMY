@@ -1,0 +1,536 @@
+// Core viewer: loads the BodyParts3D thorax (lobes, airways, pulmonary vessels, heart, chest wall), builds realistic
+// materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
+import * as THREE from './three.module.min.js';
+import {OrbitControls} from './OrbitControls.js';
+export {THREE};
+
+export const LAYERS = [
+  {id:'lung', name:'Lungs (5 lobes)', cats:['lobe'], on:true},
+  {id:'air', name:'Trachea and bronchial tree', cats:['trach', 'air'], on:true},
+  {id:'pa', name:'Pulmonary arteries', cats:['pa'], on:true},
+  {id:'pv', name:'Pulmonary veins', cats:['pv'], on:true},
+  {id:'heart', name:'Heart, aorta and great veins', cats:['heart', 'aorta', 'cava'], on:true},
+  {id:'medi', name:'Oesophagus and larynx', cats:['eso', 'cart_l'], on:true},
+  {id:'thy', name:'Thymus (fatty in adults)', cats:['thymus'], on:false},
+  {id:'diaph', name:'Diaphragm', cats:['diaph'], on:true},
+  {id:'ribs', name:'Ribs, sternum, spine', cats:['rib', 'cart', 'vert', 'bone'], on:false},
+  {id:'icm', name:'Intercostal muscles', cats:['icm'], on:false},
+  {id:'acc', name:'Breathing muscles (accessory, abdominal)', cats:['acc', 'abd'], on:false},
+  {id:'dev', name:'Tubes, lines and clots', cats:['dev'], on:true},
+];
+export const S = {parts:[], meshes:[], lmk:null, layer:{}, hidden:new Set(), iso:null, see:false, teach:false, ct:false,
+  cut:{on:false, n:new THREE.Vector3(0, 0, -1), d:0, name:''}, listeners:{}, byId:{}};
+for (const l of LAYERS) S.layer[l.id] = l.on;
+export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
+export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+const v4 = () => new THREE.Vector4();
+// Shared uniforms: every material reads these, so lungs, chest wall, diaphragm and mediastinum move together.
+export const U = {
+  uT:{value:0}, uBr:{value:new THREE.Vector2()}, uCol:{value:new THREE.Vector2()}, uLob:{value:[0, 0, 0, 0, 0]}, uHi:{value:[0, 0, 0, 0, 0]},
+  uHil:{value:[0, 1, 2, 3, 4].map(() => new THREE.Vector3())}, uHilS:{value:[new THREE.Vector3(), new THREE.Vector3()]},
+  uShift:{value:0}, uHyp:{value:0}, uTen:{value:new THREE.Vector2()}, uFlu:{value:new THREE.Vector2(-99, -99)}, uFluT:{value:new THREE.Vector2()},
+  uG:{value:new THREE.Vector3(0, 1, 0)}, uLes:{value:Array.from({length:12}, v4)}, uLesK:{value:Array.from({length:12}, v4)},
+  uDiff:{value:v4()}, uDiff2:{value:new THREE.Vector4(0, 0.35, 0, 0)}, uMuc:{value:[0, 0, 0, 0, 0, 0, 0, 0]}, uAcc:{value:0}, uInsp:{value:0},
+  uTeach:{value:0}, uSee:{value:0}, uCT:{value:0}, uCut:{value:new THREE.Vector4(0, 0, -1, 0)}, uCutOn:{value:0}, uPAH:{value:0}, uSpasm:{value:0}, uVQon:{value:0}, uV:{value:[1, 1, 1, 1, 1]}, uQ:{value:[1, 1, 1, 1, 1]}, uRV:{value:0}, uQpa:{value:[1, 1, 1, 1, 1]},
+  uParadox:{value:0}, uCons:{value:[0, 0, 0, 0, 0]}, uFlail:{value:new THREE.Vector4(0, 0, 0, 0)}, uAbd:{value:0}, uTrach:{value:0},
+};
+
+const COL = {lobe:0xd9a19c, trach:0xe8dfd2, air:0xe2d6c6, pa:0x6d7fb8, pv:0xb24c4c, heart:0x8a2c24, aorta:0xc0574a, cava:0x4c4677,
+  eso:0xc98c7c, thymus:0xd9c08a, cart:0xd8dccb, cart_l:0xd8dccb, rib:0xe9dfc8, vert:0xe3d8bf, bone:0xe9dfc8, diaph:0xa04838, icm:0xa3473c,
+  acc:0xa8483e, abd:0xa8483e, pleura:0x9fd0ff, dev:0xd8dde3};
+const TEACH_LOBE = ['vec3(0.95,0.62,0.30)', 'vec3(0.35,0.80,0.45)', 'vec3(0.30,0.55,0.95)', 'vec3(0.92,0.80,0.30)', 'vec3(0.75,0.40,0.90)'];
+
+// ---------------------------------------------------------------- shared GLSL
+const NOISE = `
+float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
+vec2 vor(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0;
+  for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec3 g=vec3(float(x),float(y),float(z));
+    vec3 o=vec3(hsh(i+g),hsh(i+g+17.13),hsh(i+g+31.71)); vec3 r=g+o-f; float d=dot(r,r);
+    if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
+  return vec2(sqrt(d1),sqrt(d2)); }
+`;
+const DEFORM = `
+uniform float uT,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
+uniform float uLob[5]; uniform vec3 uHil[5]; uniform vec3 uHilS[2]; uniform vec4 uFlail;
+// breathing: the base of each lung (and the diaphragm under it) moves down most, the chest wall moves out and forward
+vec3 breathe(vec3 p, float b, float sg, float wall){
+  float t=clamp((13.6-p.y)/25.0,0.0,1.0);
+  vec3 d=vec3(0.0);
+  d.y -= b*(2.2*t*t+0.25*t)*(1.0-wall*0.75);
+  d.x += sg*b*0.55*clamp(abs(p.x)/12.0,0.0,1.0)*(0.4+0.6*t);
+  d.z += b*0.75*clamp((p.z+8.0)/17.0,0.0,1.0)*(0.5+0.5*t);
+  d.y += wall*b*0.35*clamp((p.z+6.0)/15.0,0.0,1.0);
+  return d;
+}
+vec3 hyper(vec3 p, float sg){ float t=clamp((13.6-p.y)/25.0,0.0,1.0);
+  return uHyp*vec3(sg*0.8*clamp(abs(p.x)/12.0,0.0,1.0), -2.6*t*t, 1.6*clamp((p.z+8.0)/17.0,0.0,1.0)); }
+// mediastinal shift: tension pneumothorax pushes the middle of the chest away, collapse pulls it toward the bad side
+float midW(vec3 p){ return exp(-p.x*p.x/26.0)*clamp((p.y+12.0)/8.0,0.0,1.0)*(1.0-smoothstep(12.0,19.0,p.y)); }
+vec3 lungDef(vec3 p, int lobe){
+  int side = lobe<3?0:1; float sg = side==0?-1.0:1.0;
+  vec3 q=p;
+  float lc=uLob[lobe]; q = mix(q, uHil[lobe], lc*0.62);
+  float c=side==0?uCol.x:uCol.y; vec3 hs=uHilS[side];
+  // pneumothorax: the lung shrinks toward its hilum, most from the apex and the side wall
+  vec3 rel=q-hs; q = hs + rel*vec3(1.0-0.66*c, 1.0-0.58*c, 1.0-0.6*c);
+  // pleural fluid: the lung floats on the fluid and is squashed above it
+  float lv=side==0?uFlu.x:uFlu.y; float h=dot(q,uG);
+  if(lv>-90.0 && h<lv){ q += uG*(lv-h)*0.92; }
+  float b=side==0?uBr.x:uBr.y;
+  q += breathe(q,b,sg,0.0)*(1.0-0.85*c) + hyper(p,sg);
+  q.x += uShift*midW(p);
+  return q;
+}
+vec3 wallDef(vec3 p, float wall){
+  float sg = p.x<0.0?-1.0:1.0; float b = p.x<0.0?uBr.x:uBr.y; float ten = p.x<0.0?uTen.x:uTen.y;
+  vec3 q=p + breathe(p,max(b,0.0),sg,wall) + hyper(p,sg);
+  // tension: the bad side's chest wall bulges and its rib spaces widen
+  q += ten*vec3(sg*0.9*clamp(abs(p.x)/12.0,0.0,1.0), -0.6*clamp((13.6-p.y)/25.0,0.0,1.0), 0.4*clamp((p.z+8.0)/17.0,0.0,1.0));
+  // flail segment moves the wrong way (in on inspiration)
+  if(uFlail.w>0.0){ float dd=distance(p,uFlail.xyz); float k=exp(-dd*dd/10.0); q -= normalize(vec3(p.x,0.0,p.z)+1e-4)*k*uParadox*1.1; }
+  return q;
+}
+vec3 diaphDef(vec3 p){
+  float sg = p.x<0.0?-1.0:1.0; float b = p.x<0.0?uBr.x:uBr.y; float ten = p.x<0.0?uTen.x:uTen.y;
+  vec3 q = p + breathe(p,b,sg,0.0) + hyper(p,sg);
+  q.y -= ten*1.8*clamp((p.y+12.0)/10.0,0.0,1.0);
+  q.x += uShift*midW(p)*0.5;
+  return q;
+}
+vec3 midDef(vec3 p, float k){ float sg=p.x<0.0?-1.0:1.0; float b=0.5*(uBr.x+uBr.y);
+  vec3 q=p + breathe(p,b,sg,0.0)*k*clamp((6.0-p.y)/12.0,0.0,1.0);
+  q.x += uShift*midW(p); return q; }
+`;
+// pathology colouring shared by the lung surface and the lung cut face
+const PATH = `
+uniform vec4 uLes[12]; uniform vec4 uLesK[12]; uniform vec4 uDiff,uDiff2; uniform float uHi[5]; uniform float uT; uniform vec3 uG; uniform vec2 uCol,uFluT; uniform float uLob[5],uTeach,uCT; uniform float uCons[5];
+uniform float uVQon; uniform float uV[5]; uniform float uQ[5];
+// V/Q map: green = matched, red/purple = low V/Q or shunt (perfused, not ventilated), blue = high V/Q or dead space (ventilated, not perfused)
+vec3 vqCol(vec3 p, int lobe, float dens){
+  float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
+  float v = uV[lobe]*(1.0-clamp(dens,0.0,1.0)*0.97)*mix(0.7,1.3,dep);
+  float q = uQ[lobe]*mix(0.3,1.7,dep);
+  float t = clamp(log2(max(v,0.005)/max(q,0.005))/2.5, -1.0, 1.0);
+  vec3 ok=vec3(0.22,0.72,0.36), lo=vec3(0.78,0.1,0.32), hi=vec3(0.2,0.45,0.95);
+  vec3 c = t<0.0 ? mix(ok, lo, -t) : mix(ok, hi, t);
+  return c*(0.8+0.2*vn(p*3.0));
+}
+vec3 lesCol(float ty){
+  if(ty<1.5) return vec3(0.46,0.13,0.14);        // consolidation (red hepatisation)
+  if(ty<2.5) return vec3(0.33,0.07,0.12);        // haemorrhage / contusion
+  if(ty<3.5) return vec3(0.86,0.84,0.78);        // tumour
+  if(ty<4.5) return vec3(0.38,0.06,0.09);        // infarct
+  if(ty<5.5) return vec3(0.93,0.90,0.88);        // bulla
+  if(ty<6.5) return vec3(0.88,0.82,0.6);         // caseous cavity
+  if(ty<7.5) return vec3(0.78,0.58,0.56);        // ground glass
+  return vec3(0.85,0.75,0.35);                   // pus / abscess
+}
+// returns how dense (airless) the tissue is at p: 0 aerated .. 1 solid; colours col
+float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float bh){
+  float dens=0.0;
+  int side = lobe<3?0:1;
+  float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);        // 0 non-dependent .. 1 most dependent
+  float n1=fbm(p*1.3), n2=vn(p*4.0);
+  // ARDS: heavy, wet, dusky dependent lung; patchy elsewhere
+  if(uDiff.x>0.0){ float w=uDiff.x*clamp(smoothstep(0.25,0.75,dep+0.25*(n1-0.5))*0.9 + 0.35*smoothstep(0.55,0.8,n1),0.0,1.0);
+    col=mix(col, mix(vec3(0.42,0.1,0.12),vec3(0.55,0.2,0.2),n2), w*0.9); rough=mix(rough,0.35,w); dens=max(dens,w*0.9); }
+  // pulmonary oedema: perihilar "bat wing" plus dependent fluid
+  if(uDiff.y>0.0){ vec3 hs=side==0?vec3(-2.0,3.0,-1.5):vec3(2.5,3.0,-1.5); float w=uDiff.y*clamp(exp(-dot(p-hs,p-hs)/45.0)*1.3+0.45*dep+0.2*(n1-0.5),0.0,1.0);
+    col=mix(col, vec3(0.62,0.27,0.27), w*0.8); rough=mix(rough,0.18,w); dens=max(dens,w*0.75); }
+  // fibrosis (UIP): basal, subpleural, cobblestone honeycombing
+  if(uDiff.z>0.0){ float w=uDiff.z*clamp(smoothstep(4.0,-9.0,p.y)+0.2*(n1-0.5),0.0,1.0); vec2 v=vor(p*2.4); float hc=smoothstep(0.0,0.18,v.y-v.x);
+    col=mix(col, mix(vec3(0.55,0.47,0.45),vec3(0.75,0.62,0.58),hc), w*0.85); bh+=w*(1.0-hc)*1.5; rough=mix(rough,0.75,w); dens=max(dens,w*0.6); }
+  // emphysema: pale, over-inflated upper lobes with small bullae and soot
+  if(uDiff.w>0.0){ float w=uDiff.w*clamp(smoothstep(-3.0,9.0,p.y)+0.3,0.0,1.0); vec2 v=vor(p*1.6); float bl=1.0-smoothstep(0.0,0.35,v.x);
+    col=mix(col, vec3(0.86,0.74,0.72), w*0.6); col=mix(col, vec3(0.95,0.92,0.9), w*bl*0.5); bh+=w*bl*1.2; dens-=w*0.3; }
+  // ground glass (viral pneumonia): patchy, peripheral, lower zones
+  if(uDiff2.x>0.0){ float per=smoothstep(4.0,9.0,length(p.xz-vec2(side==0?-1.5:1.5,-1.0))+0.5*abs(p.x)); float w=uDiff2.x*clamp(per*smoothstep(0.42,0.62,n1)+0.25*smoothstep(8.0,-8.0,p.y)*smoothstep(0.5,0.7,n1),0.0,1.0);
+    col=mix(col, vec3(0.74,0.48,0.46), w*0.75); dens=max(dens,w*0.45); }
+  // lobar consolidation (lobar pneumonia): the whole lobe turns solid, patchy at first
+  float cs=uCons[lobe]; if(cs>0.0){ float w=cs*clamp(0.55+0.9*(n1-0.5)+0.6*cs,0.0,1.0); vec3 cc=mix(vec3(0.5,0.14,0.15),vec3(0.62,0.42,0.38),smoothstep(0.75,1.0,cs)*n2);
+    col=mix(col, cc*(0.85+0.3*n2), w*0.9); rough=mix(rough,0.55,w); dens=max(dens,w); }
+  // focal lesions
+  for(int i=0;i<12;i++){ vec4 L=uLes[i]; vec4 K=uLesK[i]; if(K.y<=0.0) continue;
+    float d=distance(p,L.xyz); float r=L.w*(0.85+0.3*(vn(p*1.7+float(i))-0.5));
+    float w=K.y*(1.0-smoothstep(r*0.55,r,d)); if(w<=0.0) continue;
+    vec3 lc=lesCol(K.x);
+    if(K.x>5.5 && K.x<6.5){ float rim=smoothstep(r*0.35,r*0.5,d); lc=mix(vec3(0.08,0.06,0.05),lc,rim); }   // cavity: hollow centre
+    if(K.x>7.5){ lc=mix(vec3(0.85,0.75,0.35),vec3(0.5,0.12,0.12),smoothstep(r*0.3,r*0.6,d)); }
+    col=mix(col, lc*(0.85+0.3*n2), w*0.92); rough=mix(rough, K.x>2.5&&K.x<3.5?0.7:0.45, w);
+    if(K.x>2.5&&K.x<3.5) bh+=w*vn(p*6.0)*1.5;
+    dens=max(dens, (K.x>4.5&&K.x<5.5)?-0.6*w:(K.x>6.5&&K.x<7.5?w*0.45:w)); }
+  // collapsed (airless) lung: dark, purple-red and solid
+  float lc=uLob[lobe]; float c=side==0?uCol.x:uCol.y; float a=max(lc,c*0.85);
+  if(a>0.0){ col=mix(col, vec3(0.36,0.1,0.15)*(0.9+0.2*n2), a*0.85); dens=max(dens,a); }
+  // compressed lung above pleural fluid
+  float fl=side==0?uFluT.x:uFluT.y; if(fl>0.0){ col=mix(col, vec3(0.42,0.13,0.16), fl*smoothstep(0.55,0.95,dep)); }
+  return clamp(dens,-1.0,1.0);
+}
+vec3 lungBase(vec3 p, int lobe, float ao, out float bh, out float rough){
+  vec2 v=vor(p*1.15); float sept=1.0-smoothstep(0.0,0.07,v.y-v.x);       // secondary lobules outlined by septa
+  float n=fbm(p*2.2), f=vn(p*9.0);
+  vec3 c=mix(vec3(0.86,0.55,0.53), vec3(0.93,0.68,0.64), n);
+  float dep=clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
+  c=mix(c, vec3(0.7,0.33,0.34), smoothstep(0.55,1.0,dep)*0.45);            // dependent congestion
+  float soot=uDiff2.y*smoothstep(0.62,0.8,vn(p*3.0+11.0))*(sept*0.8+smoothstep(0.85,0.95,f));   // anthracotic pigment
+  c=mix(c, vec3(0.12,0.1,0.11), clamp(soot,0.0,0.85));
+  c=mix(c, vec3(0.6,0.36,0.38), sept*0.35);
+  bh = sept*0.6 + f*0.25 + n*0.3; rough = 0.42 + 0.2*f;
+  if(uTeach>0.5){ vec3 tc[5]; tc[0]=${TEACH_LOBE[0]}; tc[1]=${TEACH_LOBE[1]}; tc[2]=${TEACH_LOBE[2]}; tc[3]=${TEACH_LOBE[3]}; tc[4]=${TEACH_LOBE[4]}; c=mix(c,tc[lobe],0.7); }
+  return c;
+}
+`;
+
+function bumpChunk() {
+  return `vec3 bumpN(vec3 n, float h, float k, vec3 vp){ vec3 dpx=dFdx(-vp), dpy=dFdy(-vp); float dhx=dFdx(h), dhy=dFdy(h);
+  vec3 r1=cross(dpy,n), r2=cross(n,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*n - g*k); }`;
+}
+
+function makeMat(cat) {
+  const tissue = ['lobe', 'heart', 'aorta', 'cava', 'pa', 'pv', 'eso', 'thymus', 'diaph', 'icm', 'acc', 'abd', 'air', 'trach'].includes(cat);
+  const bone = ['rib', 'vert', 'bone', 'cart', 'cart_l'].includes(cat);
+  const m = new THREE.MeshPhysicalMaterial({color:COL[cat] ?? 0xcccccc, roughness:bone ? 0.62 : 0.45, metalness:0, side:THREE.DoubleSide,
+    clearcoat:tissue ? 0.5 : 0.15, clearcoatRoughness:0.3, sheen:tissue ? 0.3 : 0, sheenRoughness:0.6, sheenColor:new THREE.Color(0xffb0a0)});
+  m.userData.cat = cat;
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    let def = 'transformed = midDef(position, 0.0);';
+    if (cat === 'lobe') def = 'int lobe=int(aw.x*255.0+0.5); transformed = lungDef(position, lobe);';
+    else if (cat === 'pleura') def = 'transformed = wallDef(position, 0.0)*0.985;';
+    else if (['rib', 'cart', 'icm', 'bone'].includes(cat)) def = 'transformed = wallDef(position, 1.0);';
+    else if (cat === 'diaph') def = 'transformed = diaphDef(position);';
+    else if (cat === 'abd') def = 'transformed = wallDef(position, 1.0); transformed.z += (0.9*(uBr.x+uBr.y)*0.5 - uAbd*0.5*(1.0-uInsp))*smoothstep(-6.0,-14.0,position.y);';
+    else if (cat === 'acc') def = 'transformed = wallDef(position, 1.0); transformed.y += uAcc*uInsp*0.35*smoothstep(8.0,16.0,position.y);';
+    else if (['air', 'pa', 'pv'].includes(cat)) def = `int lc=int(aw.x*255.0+0.5); float gen=aw.y;
+      if(lc<5){ transformed = lungDef(position, lc); }
+      else { float sg=position.x<0.0?-1.0:1.0; transformed = midDef(position, 0.35); int sd=lc==5?0:1; float c=sd==0?uCol.x:uCol.y;
+        transformed = mix(transformed, uHilS[sd], 0.0); }
+      ${cat === 'air' ? 'transformed -= objectNormal*uSpasm*0.11*smoothstep(0.15,0.6,gen);' : ''}
+      ${cat === 'pa' ? 'transformed += objectNormal*uPAH*0.35*(1.0-smoothstep(0.1,0.45,gen));' : ''}`;
+    else if (cat === 'trach') def = 'transformed = midDef(position, 0.0);';
+    else if (cat === 'heart') def = `transformed = midDef(position, 0.45);
+      { vec3 hc=vec3(1.6,-2.6,2.2); vec3 dd=normalize(position-hc); float w=smoothstep(-0.1,0.75,dot(dd,normalize(vec3(-0.55,-0.25,0.8))));
+        transformed += normalize(objectNormal)*uRV*1.6*w; }`;
+    else if (cat === 'dev') def = 'transformed = position;';
+    sh.vertexShader = DEFORM + 'attribute vec4 aw; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n' + sh.vertexShader
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; ' + def)
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix*vec4(transformed,1.0)).xyz;');
+    if (!sh.vertexShader.includes('vWP = (')) sh.vertexShader = sh.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\n vWP = (modelMatrix*vec4(transformed,1.0)).xyz;');
+    let body = '#include <color_fragment>\n float ao = vAw.w; float bh=0.0, rk=0.0, rough2=-1.0;';
+    if (cat === 'lobe') body += `
+      int lobe=int(vAw.x*255.0+0.5); float rr; vec3 lc0 = lungBase(vOP, lobe, ao, bh, rr); rough2=rr;
+      float dn = lungPath(vOP, lobe, lc0, rough2, bh); if(uVQon>0.5) lc0 = mix(lc0, vqCol(vOP, lobe, dn), 0.85); diffuseColor.rgb = pow(lc0, vec3(2.2));
+      diffuseColor.rgb *= 0.45+0.55*ao; rk=0.03;
+      if(uHi[lobe]>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.7,0.1)*(0.5+0.5*ao), 0.55*uHi[lobe]*(0.75+0.25*sin(uT*5.0)));
+      if(uSee>0.5){ diffuseColor.a *= 0.32; }`;
+    else if (cat === 'air' || cat === 'trach') body += `
+      int lc=int(vAw.x*255.0+0.5); float rings = 0.5+0.5*sin(vOP.y*${cat === 'trach' ? '13.0' : '9.0'} + vOP.x*2.0);
+      diffuseColor.rgb *= 0.86 + 0.16*smoothstep(0.2,0.8,rings); bh = rings*0.8; rk=0.04;
+      float mu = uMuc[lc]; if(mu>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.74,0.72,0.32), mu*0.85);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86,0.42,0.4), uSpasm*0.6*smoothstep(0.1,0.5,vAw.y));
+      diffuseColor.rgb *= 0.45+0.55*ao;
+      if(uTeach>0.5) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97,0.95,0.9), 0.5);`;
+    else if (cat === 'pa' || cat === 'pv') body += `
+      float nz=vn(vOP*5.0); diffuseColor.rgb *= 0.9+0.2*nz; diffuseColor.rgb *= 0.45+0.55*ao; bh=nz*0.4; rk=0.02;
+      if(uTeach>0.5) diffuseColor.rgb = ${cat === 'pa' ? 'vec3(0.25,0.42,0.95)' : 'vec3(0.92,0.25,0.22)'}*(0.5+0.5*ao);`;
+    else if (cat === 'heart') body += `
+      float nz=vn(vOP*6.0)*0.6+vn(vOP*14.0)*0.4; float fm=smoothstep(0.62,0.85,(1.0-ao)*0.9+vn(vOP*1.6+2.0)*0.3);
+      diffuseColor.rgb = mix(diffuseColor.rgb*(0.85+0.25*nz), vec3(0.78,0.6,0.28)*(0.85+0.3*vn(vOP*9.0)), fm*0.75);
+      diffuseColor.rgb *= 0.4+0.6*ao; bh = nz*0.6 + fm*vn(vOP*9.0); rk=0.035;`;
+    else if (['diaph', 'icm', 'acc', 'abd'].includes(cat)) body += `
+      float st = 0.5+0.5*sin(dot(vOP, vec3(${cat === 'diaph' ? '2.0,1.0,3.0' : '1.0,9.0,2.0'})*2.4) + 2.0*vn(vOP*2.0));
+      diffuseColor.rgb *= 0.82+0.24*st; bh=st*0.7; rk=0.03;
+      ${cat === 'diaph' ? 'float tend=smoothstep(4.5,1.5,length(vOP.xz-vec2(0.5,1.0))); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.86,0.82,0.74), tend*0.8);' : ''}
+      ${cat === 'acc' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAcc*(0.35+0.45*uInsp));' : ''}
+      ${cat === 'abd' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAbd*(0.3+0.5*(1.0-uInsp)));' : ''}
+      diffuseColor.rgb *= 0.45+0.55*ao;`;
+    else if (['rib', 'vert', 'bone', 'cart', 'cart_l'].includes(cat)) body += `
+      float nz=vn(vOP*7.0); diffuseColor.rgb *= 0.88+0.18*nz; diffuseColor.rgb *= 0.4+0.6*ao; bh=nz*0.5; rk=0.02;`;
+    else if (cat === 'pleura') body += `
+      int sd = vOP.x<0.0?0:1; float lv = sd==0?uFlu.x:uFlu.y; float ft = sd==0?uFluT.x:uFluT.y; float px = sd==0?uCol.x:uCol.y;
+      if(lv>-90.0 && dot(vWP,uG)<lv){
+        vec3 fc = ft>2.5? vec3(0.8,0.72,0.3) : ft>1.5? vec3(0.42,0.03,0.05) : vec3(0.98,0.9,0.62);
+        diffuseColor.rgb = fc*(0.85+0.15*vn(vOP*3.0+uT*0.3)); diffuseColor.a = ft>1.5?0.86:0.62;
+        float edge = smoothstep(lv-0.25, lv, dot(vWP,uG)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), edge*0.35);
+      } else if(px>0.02){ diffuseColor.rgb = vec3(0.65,0.85,1.0); diffuseColor.a = 0.16*min(1.0,px*2.0); }
+      else discard;`;
+    else body += `float nz=vn(vOP*5.0); diffuseColor.rgb *= (0.9+0.2*nz)*(0.45+0.55*ao); bh=nz*0.4; rk=0.02;`;
+    if (cat === 'lobe') body += `
+      // cut face of the lung: spongy parenchyma, or CT densities
+      if(!gl_FrontFacing && uCutOn>0.5){ }`;
+    sh.fragmentShader = NOISE + bumpChunk() + (cat === 'lobe' ? PATH : 'uniform float uTeach,uSee,uCT; uniform float uMuc[8]; uniform float uSpasm,uAcc,uInsp,uAbd;')
+      + 'uniform float uCutOn; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n'
+      + (cat === 'lobe' ? 'uniform float uSee; uniform vec2 uFlu;\n' : '')
+      + (cat === 'pleura' ? 'uniform vec2 uFlu,uFluT,uCol; uniform vec3 uG; uniform float uT;\n' : '')
+      + sh.fragmentShader
+        .replace('#include <color_fragment>', body)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n if(rough2>=0.0) roughnessFactor = rough2;')
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if(rk>0.0) normal = bumpN(normal, bh, rk, vViewPosition);');
+  };
+  m.customProgramCacheKey = () => 'lung-' + cat;
+  return m;
+}
+const MATS = {};
+function matFor(cat) {
+  if (MATS[cat]) return MATS[cat];
+  const m = makeMat(cat);
+  if (cat === 'lobe') { m.transparent = true; m.depthWrite = true; }
+  if (cat === 'pleura') { m.transparent = true; m.depthWrite = false; m.side = THREE.DoubleSide; m.clearcoat = 0.8; m.roughness = 0.15; m.sheen = 0; }
+  return (MATS[cat] = m);
+}
+export {matFor, makeMat};
+
+// ---------------------------------------------------------------- renderer, scene, loading
+let renderer, scene, camera, controls, root, dirL, envTex, capGroup;
+export const get = () => ({renderer, scene, camera, controls, root, capGroup});
+export const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+
+function envMap() {
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x101418);
+  const mk = (w, h, c, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m); };
+  mk(20, 10, 0xffffff, 0, 18, 10); mk(14, 14, 0xffe6d8, -18, 6, 8); mk(14, 14, 0xd8e6ff, 18, 4, -6); mk(30, 10, 0x553b33, 0, -18, 0); mk(10, 10, 0xffffff, 6, 8, 20);
+  const pm = new THREE.PMREMGenerator(renderer); const t = pm.fromScene(sc, 0.04).texture; pm.dispose(); return t;
+}
+export async function init(stage, onProgress) {
+  renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
+  if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
+  renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 400)); };
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  renderer.localClippingEnabled = true;
+  stage.prepend(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
+  envTex = envMap(); scene.environment = envTex;
+  camera = new THREE.PerspectiveCamera(34, 1, 0.5, 600);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 8; controls.maxDistance = 200; controls.rotateSpeed = 0.8;
+  scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a1d1b, 0.6));
+  dirL = new THREE.DirectionalLight(0xfff1e6, 1.6); scene.add(dirL); scene.add(dirL.target);
+  const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-30, 15, -35); scene.add(rim);
+  root = new THREE.Group(); scene.add(root);
+  capGroup = new THREE.Group(); scene.add(capGroup);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=1').then(r => r.json()), fetch('lmk.json?v=1').then(r => r.json())]);
+  S.lmk = lmk;
+  for (let k = 0; k < 5; k++) U.uHil.value[k].copy(V3(lmk['hil' + k]));
+  U.uHilS.value[0].copy(V3(lmk.hilumR)); U.uHilS.value[1].copy(V3(lmk.hilumL));
+  let expect = 0; for (const p of meta) expect += ((p.v * 6 + 3) & ~3) + ((p.t * (p.w ? 12 : 6) + 3) & ~3) + ((p.v * p.a + 3) & ~3);
+  const buf = await fetchBin(onProgress, expect);
+  let off = 0;
+  for (const p of meta) {
+    const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6; off = (off + 3) & ~3;
+    const I = p.w ? new Uint32Array(buf.slice(off, off + p.t * 12)) : new Uint16Array(buf.slice(off, off + p.t * 6)); off += p.t * (p.w ? 12 : 6); off = (off + 3) & ~3;
+    const A = new Uint8Array(buf, off, p.v * p.a); off += p.v * p.a; off = (off + 3) & ~3;
+    const pos = new Float32Array(p.v * 3), sc = [0, 1, 2].map(k => (p.hi[k] - p.lo[k]) / 65535);
+    for (let i = 0; i < p.v * 3; i++) pos[i] = p.lo[i % 3] + q[i] * sc[i % 3];
+    const aw = new Uint8Array(p.v * 4);
+    for (let i = 0; i < p.v; i++) { for (let k = 0; k < p.a - 1; k++) aw[i * 4 + k] = A[i * p.a + k]; aw[i * 4 + 3] = A[i * p.a + p.a - 1]; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true));
+    g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
+    if (p.c === 'cart' && /Thyroid/.test(p.n)) p.c = 'cart_l';
+    addPart(p, g);
+  }
+  window.addEventListener('resize', resize); new ResizeObserver(resize).observe(stage); resize();
+  setView('front', true);
+  applyVis();
+  return {meta, lmk};
+}
+async function fetchBin(onProgress, expect) {
+  try {
+    const res = await fetch('lungs.bin?v=1');
+    const ct = res.headers.get('content-type') || '';
+    if (res.ok && !/html|json|text/.test(ct)) { const buf = await readAll(res, onProgress, expect); if (buf.byteLength === expect) return buf; }
+  } catch (e) { /* fall through to the packed copy */ }
+  onProgress(0.25);
+  const b64 = (await import('./lungsbin.js?v=1')).default; onProgress(0.5);
+  const bin = atob(b64), raw = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
+  if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
+  const buf = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); onProgress(1);
+  if (buf.byteLength !== expect) throw new Error('model data is incomplete (' + buf.byteLength + ' of ' + expect + ' bytes)');
+  return buf;
+}
+async function readAll(res, onProgress, total) {
+  if (!res.body || !res.body.getReader) return res.arrayBuffer();
+  const rd = res.body.getReader(), chunks = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(1, got / total)); }
+  const out = new Uint8Array(got); let o = 0; for (const ch of chunks) { out.set(ch, o); o += ch.length; }
+  return out.buffer;
+}
+export function addPart(p, g, matOverride) {
+  const mesh = new THREE.Mesh(g, matOverride || matFor(p.c));
+  mesh.userData = {id:p.id, name:p.n, cat:p.c};
+  mesh.renderOrder = p.c === 'lobe' ? 4 : p.c === 'pleura' ? 3 : 1;
+  if (p.c === 'pleura') mesh.visible = false;
+  root.add(mesh); S.meshes.push(mesh); S.parts.push(p); S.byId[p.id] = mesh;
+  return mesh;
+}
+export function resize() {
+  const el = renderer.domElement.parentElement; const w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w / h < 0.8 ? 44 : 34; camera.updateProjectionMatrix();
+}
+
+// ---------------------------------------------------------------- visibility, see-through, teaching colours
+export function applyVis() {
+  for (const m of S.meshes) {
+    const c = m.userData.cat; if (c === 'pleura') continue;
+    const lay = LAYERS.find(l => l.cats.includes(c));
+    let vis = lay ? S.layer[lay.id] : true;
+    if (S.hidden.has(m.userData.id)) vis = false;
+    if (S.iso && !S.iso.has(m.userData.id) && c !== 'dev') vis = false;
+    m.visible = vis;
+  }
+  U.uSee.value = S.see ? 1 : 0; U.uTeach.value = S.teach ? 1 : 0;
+  const lm = MATS.lobe; if (lm) { lm.depthWrite = !S.see; lm.needsUpdate = false; }
+  emit('vis');
+}
+
+// ---------------------------------------------------------------- solid cut faces (stencil caps)
+// Each group of meshes marks the pixels where the slicing plane lies inside it (stencil parity), then a plane
+// coloured like that tissue's cut surface is drawn only there. Lobes first, then airways and vessels on top.
+const CAPGROUPS = [
+  {k:'plR', ids:['PLR'], kind:6, side:0}, {k:'plL', ids:['PLL'], kind:6, side:1},
+  {k:'l0', ids:['FMA7333'], kind:0, lobe:0}, {k:'l1', ids:['FMA7383'], kind:0, lobe:1}, {k:'l2', ids:['FMA7337'], kind:0, lobe:2},
+  {k:'l3', ids:['FMA7370'], kind:0, lobe:3}, {k:'l4', ids:['FMA7371'], kind:0, lobe:4},
+  {k:'air', cats:['air', 'trach'], kind:1}, {k:'pa', cats:['pa'], kind:2}, {k:'pv', cats:['pv'], kind:2}, {k:'heart', cats:['heart'], kind:3},
+  {k:'great', cats:['aorta', 'cava'], kind:2}, {k:'mus', cats:['diaph', 'icm', 'acc', 'abd', 'eso', 'thymus'], kind:4}, {k:'bone', cats:['rib', 'vert', 'bone', 'cart', 'cart_l'], kind:5}];
+const caps = [];
+const CAPFRAG = `
+uniform vec4 uCutP; uniform float uKind, uLobeI; uniform float uSide; uniform vec2 uFlu; uniform float uPTX;
+varying vec3 vW;
+${NOISE}
+${PATH}
+void main(){
+  vec3 p=vW; vec3 col; float dn=0.0, rough=0.5, bh=0.0;
+  if(uKind<0.5){                                           // lung parenchyma
+    int lobe=int(uLobeI+0.5); float r2; col=lungBase(p,lobe,1.0,bh,r2);
+    vec2 v=vor(p*3.2); float hole=1.0-smoothstep(0.03,0.09,v.x);               // cut bronchioles and vessels
+    float ring=smoothstep(0.06,0.09,v.x)*(1.0-smoothstep(0.1,0.14,v.x));          // cartilage / wall ring round each airway
+    vec2 vb=vor(p*3.2+vec3(0.21,0.13,0.17)); float art=1.0-smoothstep(0.025,0.06,vb.x);   // pulmonary artery beside each airway
+    vec2 al=vor(p*15.0); float sep=1.0-smoothstep(0.0,0.06,al.y-al.x);           // alveolar walls (septa): a fine sponge
+    vec2 al2=vor(p*34.0); float sep2=1.0-smoothstep(0.0,0.08,al2.y-al2.x);
+    vec2 lob=vor(p*1.15); float isep=1.0-smoothstep(0.0,0.05,lob.y-lob.x);       // interlobular septa
+    col=mix(vec3(0.93,0.7,0.68),vec3(0.97,0.78,0.75),fbm(p*3.0));                 // air spaces
+    col=mix(col, vec3(0.72,0.33,0.35), clamp(sep*0.75+sep2*0.45,0.0,1.0));        // alveolar septa with capillaries
+    col=mix(col, vec3(0.62,0.38,0.4), isep*0.6);
+    col=mix(col, vec3(0.92,0.88,0.82), ring*0.8); col=mix(col, vec3(0.16,0.05,0.06), hole*0.9);
+    col=mix(col, vec3(0.42,0.08,0.12), art*0.85);
+    float sp=vn(p*14.0); col*=0.9+0.15*sp;
+    vec3 c0=col; dn = lungPath(p, lobe, col, rough, bh);
+    if(dn>0.05) col=mix(col, mix(col*0.85, c0*0.6+col*0.4, sep*0.5), 0.5);              // filled alveoli keep a faint outline
+    if(uVQon>0.5) col=mix(col, vqCol(p, lobe, dn), 0.8);
+    if(uCT>0.5){ float hu=-0.85+0.95*max(dn,0.0)+0.1*hole+0.06*(sp-0.5); hu=dn<0.0?-0.97:hu; col=vec3(clamp(0.5+0.5*hu,0.0,1.0)); }
+  } else if(uKind<1.5){ col=vec3(0.92,0.88,0.8); if(uCT>0.5) col=vec3(0.02); }                     // cartilage ring / airway wall
+  else if(uKind<2.5){ col=vec3(0.3,0.06,0.08); if(uCT>0.5) col=vec3(0.62); }                       // vessel full of blood
+  else if(uKind<3.5){ col=mix(vec3(0.55,0.12,0.1),vec3(0.65,0.2,0.16),vn(p*8.0)); if(uCT>0.5) col=vec3(0.6); }   // heart muscle
+  else if(uKind<4.5){ col=vec3(0.6,0.18,0.14)*(0.85+0.3*vn(p*6.0)); if(uCT>0.5) col=vec3(0.58); }    // muscle
+  else if(uKind<5.5){ col=mix(vec3(0.93,0.88,0.76),vec3(0.7,0.45,0.35),smoothstep(0.3,0.7,vn(p*5.0))*0.4); if(uCT>0.5) col=vec3(0.97); }  // bone
+  else {                                                   // pleural space: fluid, blood or air
+    float lv=uSide<0.5?uFlu.x:uFlu.y; float h=dot(p,uG);
+    if(lv>-90.0 && h<lv){ col= uFluT.x>1.5&&uSide<0.5 || uFluT.y>1.5&&uSide>0.5 ? vec3(0.45,0.05,0.07) : vec3(0.85,0.8,0.55); if(uCT>0.5) col=vec3(0.55); }
+    else if(uPTX>0.0){ col=vec3(0.03); if(uCT<0.5) col=vec3(0.06,0.08,0.1); }
+    else discard;
+  }
+  if(uKind>0.5 && uKind<2.5 && uCT<0.5){ }
+  float lum = 0.7 + 0.3*max(0.0, dot(normalize(vec3(0.3,0.8,0.5)), -uCutP.xyz));
+  gl_FragColor = vec4(pow(col*(uCT>0.5?1.0:lum), vec3(2.2)), 1.0);
+  #include <colorspace_fragment>
+}`;
+export function buildCaps() {
+  CAPGROUPS.forEach((G, gi) => {
+    const meshes = S.meshes.filter(m => (G.ids && G.ids.includes(m.userData.id)) || (G.cats && G.cats.includes(m.userData.cat)));
+    if (!meshes.length) return;
+    const b = 1 << (gi % 7), order = 100 + Math.floor(gi / 7) * 50;
+    const stMat = mm => { const s = mm.clone(); s.onBeforeCompile = mm.onBeforeCompile; s.customProgramCacheKey = mm.customProgramCacheKey;
+      Object.assign(s, {colorWrite:false, depthWrite:false, depthTest:false, side:THREE.DoubleSide, transparent:false, opacity:1, stencilWrite:true, stencilRef:0,
+        stencilFunc:THREE.AlwaysStencilFunc, stencilFail:THREE.KeepStencilOp, stencilZFail:THREE.InvertStencilOp, stencilZPass:THREE.InvertStencilOp, stencilWriteMask:b,
+        clippingPlanes:[clipPlane]}); return s; };
+    const shadows = meshes.map(m => { const s = new THREE.Mesh(m.geometry, stMat(m.material)); s.renderOrder = order + gi; s.userData.src = m; s.visible = false; root.add(s); return s; });
+    const kind = G.kind, back = kind === 0 || kind === 6;
+    const cm = new THREE.ShaderMaterial({uniforms:Object.assign({}, U, {uCutP:U.uCut, uKind:{value:kind}, uLobeI:{value:G.lobe || 0}, uSide:{value:G.side || 0}, uPTX:PTXU}),
+      vertexShader:'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+      fragmentShader:CAPFRAG, depthWrite:true, depthTest:true, depthFunc:THREE.LessEqualDepth,
+      stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilFuncMask:b, stencilWriteMask:b,
+      stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilZPass:THREE.ReplaceStencilOp,
+      polygonOffset:true, polygonOffsetFactor:back ? 1 : -1, polygonOffsetUnits:back ? 1 : -1});
+    const cap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), cm); cap.renderOrder = order + 30 + gi; cap.visible = false;
+    capGroup.add(cap); caps.push({G, shadows, cap, meshes, kind});
+  });
+}
+const PTXU = {value:0};
+export function setCut(on, n, d, name) {
+  S.cut.on = on; if (n) S.cut.n.copy(n); if (d !== undefined) S.cut.d = d; S.cut.name = name || S.cut.name;
+  if (!caps.length) buildCaps();
+  clipPlane.normal.copy(S.cut.n); clipPlane.constant = S.cut.d;
+  for (const m of S.meshes) { m.material.clippingPlanes = on ? [clipPlane] : null; }
+  for (const k in MATS) { MATS[k].clippingPlanes = on ? [clipPlane] : null; MATS[k].needsUpdate = true; }
+  U.uCutOn.value = on ? 1 : 0;
+  placeCaps(); syncCaps();
+  emit('cut');
+}
+export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
+function placeCaps() {
+  const p = clipPlane.coplanarPoint(new THREE.Vector3());
+  U.uCut.value.set(clipPlane.normal.x, clipPlane.normal.y, clipPlane.normal.z, clipPlane.constant);
+  for (const c of caps) { c.cap.position.copy(p); c.cap.lookAt(p.clone().sub(clipPlane.normal)); }
+}
+const pleuraOn = [false, false];
+export function syncCaps() {
+  for (const c of caps) {
+    const vis = c.kind === 6 ? pleuraOn[c.G.side] : c.meshes.some(m => m.visible);
+    c.cap.visible = S.cut.on && vis;
+    c.shadows.forEach(s => { s.visible = S.cut.on && (c.kind === 6 ? vis : s.userData.src.visible); });
+  }
+}
+export function setPleuraCaps(flags, ptx) { pleuraOn[0] = !!flags[0]; pleuraOn[1] = !!flags[1]; PTXU.value = ptx; syncCaps(); }
+on('vis', () => { if (caps.length) syncCaps(); });
+
+// ---------------------------------------------------------------- camera views
+export const VIEWS = {
+  front:{dir:[0, 0.1, 1], label:'Front'}, back:{dir:[0, 0.1, -1], label:'Back'}, left:{dir:[1, 0.08, 0.05], label:'Left side'},
+  right:{dir:[-1, 0.08, 0.05], label:'Right side'}, top:{dir:[0, 1, 0.02], label:'From above'}, below:{dir:[0.02, -1, 0.3], label:'Underside'},
+  hilumR:{dir:[0.85, 0.1, 0.1], label:'Right lung from inside', tgt:[-4, 2, 0], hidden:true}, hilumL:{dir:[-0.85, 0.1, 0.1], label:'Left lung from inside', tgt:[4, 2, 0], hidden:true},
+};
+let tween = null;
+export function setView(name, now, dist) {
+  const v = VIEWS[name]; if (!v) return;
+  flyTo(v.tgt ? V3(v.tgt) : new THREE.Vector3(0, 0, 0), new THREE.Vector3(...v.dir).normalize(), dist || defaultDist(), now);
+}
+export function defaultDist() { const a = camera.aspect; return a < 0.8 ? 62 : a < 1.2 ? 70 : 66; }
+export function flyTo(target, dir, dist, now) {
+  const toPos = target.clone().addScaledVector(dir.clone().normalize(), dist);
+  if (Math.abs(dir.clone().normalize().y) > 0.97) toPos.z += 0.05;
+  if (now) { tween = null; camera.position.copy(toPos); controls.target.copy(target); controls.update(); return; }
+  tween = {t:0, p0:camera.position.clone(), t0:controls.target.clone(), p1:toPos, t1:target.clone()};
+}
+export function tick(dt) {
+  if (tween) {
+    tween.t = Math.min(1, tween.t + dt / 0.7); const e = tween.t < 0.5 ? 2 * tween.t * tween.t : 1 - Math.pow(-2 * tween.t + 2, 2) / 2;
+    camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e);
+    if (tween.t >= 1) tween = null;
+  }
+  controls.update();
+  dirL.position.copy(camera.position).add(new THREE.Vector3(8, 16, 6)); dirL.target.position.copy(controls.target);
+  renderer.render(scene, camera);
+}
+// ---------------------------------------------------------------- picking and projection
+const ray = new THREE.Raycaster();
+const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+export function pickAt(x, y) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1), camera);
+  const cands = []; root.traverse(o => { if (o.isMesh && o.userData.name && shown(o) && o.userData.cat !== 'pleura' && !(S.see && o.userData.cat === 'lobe')) cands.push(o); });
+  const hits = ray.intersectObjects(cands, false).filter(h => !S.cut.on || clipPlane.distanceToPoint(h.point) >= -0.02);
+  return hits[0] || null;
+}
+export function project(v) {
+  const p = v.clone().project(camera), r = renderer.domElement;
+  return {x:(p.x + 1) / 2 * r.clientWidth, y:(1 - p.y) / 2 * r.clientHeight, behind:p.z > 1};
+}

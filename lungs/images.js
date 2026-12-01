@@ -1,0 +1,151 @@
+// Real images from Wikimedia Commons, each with its author and licence. Shown with the matching case.
+export const IMG = {
+ "pneumonia": {
+  "src": "img/pneumonia.jpg",
+  "cap": "Chest X-ray: lobar pneumonia (right middle lobe, arrow)",
+  "credit": "Mikael Häggström, M.D., CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg"
+ },
+ "aspiration": {
+  "src": "img/aspiration.jpg",
+  "cap": "Chest X-ray: right lower lobe aspiration pneumonia (83-year-old)",
+  "credit": "melvil, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aspiration_pneumonia201711-3264.jpg"
+ },
+ "covid": {
+  "src": "img/covid.jpg",
+  "cap": "Chest X-ray: COVID-19 pneumonia, patchy opacities in both lungs",
+  "credit": "Hellerhoff, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COVID-19_Pneumonie_-_82m_Roe_Thorax_ap_-_001.jpg"
+ },
+ "tb": {
+  "src": "img/tb.jpg",
+  "cap": "Chest X-ray: advanced pulmonary tuberculosis with upper-zone cavities (arrowheads)",
+  "credit": "Unknown author (CDC), Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Tuberculosis-x-ray-1.jpg"
+ },
+ "empyema": {
+  "src": "img/empyema.jpg",
+  "cap": "CT: pleural empyema (left) with gas bubbles and consolidated lung beside it",
+  "credit": "Hellerhoff, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pleuraempyem_mit_angrenzend_konsolidierter_Lunge_66M_-_CT_axial_KM_-_001.jpg"
+ },
+ "ards": {
+  "src": "img/ards.jpg",
+  "cap": "Chest X-ray: ARDS, diffuse opacities in both lungs, normal heart size",
+  "credit": "Samir, GFDL / CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AARDS_X-ray_cropped.jpg"
+ },
+ "edema": {
+  "src": "img/edema.jpg",
+  "cap": "Chest X-ray: heart failure with pulmonary oedema (annotated: Kerley B lines, upper-lobe diversion, effusion)",
+  "credit": "Mikael Häggström, CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_with_signs_of_congestive_heart_failure_-_annotated.jpg"
+ },
+ "asthma": {
+  "src": "img/asthma.jpg",
+  "cap": "Asthma attack: tightened muscle, swollen wall and mucus narrow the airway",
+  "credit": "United States-National Institute of Health: National Heart, Lung, Blood Institute, Public domain / PDM",
+  "page": "https://commons.wikimedia.org/wiki/File:Asthma_attack-illustration_NIH.jpg"
+ },
+ "copd": {
+  "src": "img/copd.jpg",
+  "cap": "CT: end-stage emphysema, lung tissue destroyed into air spaces",
+  "credit": "PLoS Medicine, CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Emphysema_CT.JPG"
+ },
+ "atelectasis": [
+  {
+   "src": "img/atelectasis.jpg",
+   "cap": "Chest X-ray: near-total left lung collapse from a mucus plug; the right lung swings across the midline",
+   "credit": "Hellerhoff, CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Subtotale_Atelektase_der_linken_Lunge_66M_-_CR_ap_-_001.jpg"
+  },
+  {
+   "src": "img/atelectasis2.jpg",
+   "cap": "Chest X-ray: right lower lobe collapse (atelectasis)",
+   "credit": "Hellerhoff, CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Unterlappenatelektase_rechts_pa.jpg"
+  }
+ ],
+ "tension": {
+  "src": "img/tension.jpg",
+  "cap": "Chest X-ray: left tension pneumothorax, collapsed lung edge (arrow)",
+  "credit": "James Heilman, MD, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tensionpneumo.png"
+ },
+ "ptx": {
+  "src": "img/ptx.jpg",
+  "cap": "Chest X-ray: large left pneumothorax, no lung markings beyond the lung edge",
+  "credit": "Clinical Cases (clinicalcases.org), CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg"
+ },
+ "effusion": {
+  "src": "img/effusion.jpg",
+  "cap": "Chest X-ray: large left pleural effusion with a meniscus",
+  "credit": "Basem Abbas Al Ubaidi, CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pleural_effusion_of_primary_pulmonary_tuberculosis.jpg"
+ },
+ "hemothorax": {
+  "src": "img/hemothorax.jpg",
+  "cap": "CT after chest trauma: haemothorax, pneumothorax and lung contusions",
+  "credit": "Konijn AJ, Egbers PH, Kuiper MA, CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pneumothorax_hemothorax_pneumomediastinum_contusion.JPG"
+ },
+ "flail": {
+  "src": "img/flail.jpg",
+  "cap": "Flail chest mechanics: the segment sucks in on inspiration (A) and bulges out on expiration (B)",
+  "credit": "Lyman A. Brewer III, M.D., and Thomas H. Burford, M.D., Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flail_chest_mechaincs.jpg"
+ },
+ "pe": {
+  "src": "img/pe.jpg",
+  "cap": "CT pulmonary angiogram: saddle embolus blocking the pulmonary arteries",
+  "credit": "Rvahudson, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CTA_Chest_With_Massive_Pulmonary_Embolism_and_Complete_Occlusion.jpg"
+ },
+ "mainstem": {
+  "src": "img/mainstem.jpg",
+  "cap": "Chest X-ray: endotracheal tube tip in the right main bronchus (arrow), so only the right lung is ventilated",
+  "credit": "Hellerhoff, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tubusspitze_im_rechten_Hauptbronchus_64W_-_CR_ap_-_001_-_Annotation.jpg"
+ },
+ "dope": {
+  "src": "img/dope.jpg",
+  "cap": "Ventilated ICU patient: ventilator, circuit and monitoring",
+  "credit": "Rcp.basheer, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Respiratory_therapist.jpg"
+ },
+ "smoke": {
+  "src": "img/smoke.jpg",
+  "cap": "Symptoms of carbon monoxide poisoning",
+  "credit": "Intermedichbo derivative work: MagentaGreen, Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:CO_toxicity_symptoms_%28en%29.jpg"
+ },
+ "anaphylaxis": {
+  "src": "img/anaphylaxis.jpg",
+  "cap": "Allergic angioedema: swelling of the face and eyelids",
+  "credit": "James Heilman, MD, CC BY-SA 3.0 / GFDL",
+  "page": "https://commons.wikimedia.org/wiki/File:Angioedema2010.JPG"
+ },
+ "ipf": [
+  {
+   "src": "img/ipf.jpg",
+   "cap": "CT: usual interstitial pneumonia (IPF): honeycombing, traction bronchiectasis",
+   "credit": "Yale Rosen from USA, CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:CT_scan_in_usual_interstitial_pneumonia_%28UIP%29.jpg"
+  },
+  {
+   "src": "img/ipf2.jpg",
+   "cap": "HRCT in IPF: basal, peripheral honeycombing",
+   "credit": "IPFeditor, CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:HR_tomography_of_the_chest_of_an_IPF_patient.jpg"
+  }
+ ],
+ "wean": {
+  "src": "img/wean.jpg",
+  "cap": "Tracheostomy tube in the trachea, with the cuff inflated",
+  "credit": "National Heart Lung and Blood Institute (NIH), Public domain / PDM",
+  "page": "https://commons.wikimedia.org/wiki/File:Tracheostomy_NIH.jpg"
+ }
+};
