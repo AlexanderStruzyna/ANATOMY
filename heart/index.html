@@ -151,6 +151,19 @@ body.l12 #live12{display:flex}
 #vhud canvas{position:static!important;width:100%!important;height:58px!important;display:block;margin:4px 0}#vhud .vcap{line-height:1.35;min-height:2.7em}
 .lbl.lead12.up{box-shadow:0 0 10px currentColor}
 @media (max-width:900px){#stagerow{flex-direction:column;flex:none}#live12{flex:none!important;height:330px;margin:8px 0 0}#live12 .split{display:none}}
+
+/* enlarge the heart: the 3D view takes most of the screen, everything else gets compact */
+#bbig{position:absolute;right:10px;bottom:10px;z-index:6;background:rgba(8,12,16,.82);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+#bbig[aria-pressed=true]{background:#2bc4e0;color:#04161c;border-color:#2bc4e0}
+body.big header{display:none}body.big .wrap{grid-template-columns:minmax(0,1fr) minmax(260px,300px);height:100vh;padding-top:8px}
+body.big .bar .btn,body.big #tools .btn,body.big #tools select{padding:3px 8px;font-size:12.5px;min-height:30px}
+body.big #views,body.big #cuts,body.big #tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}body.big #views .btn,body.big #cuts .btn,body.big #tools .btn{flex:none}
+body.big .bar .lab{display:none}body.big .mon{height:118px}body.big aside{font-size:13.5px}body.big .stagecol{gap:5px}
+@media (max-width:960px){body.big .wrap{height:auto}body.big #stage{height:calc(100svh - 150px)}body.big .mon{height:112px}body.big aside{min-height:0}}
+
+.tab{flex:1 0 auto;min-width:max-content;padding:10px 9px}.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media (max-width:960px){#stagerow #stage{flex:none}body.big .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.tab{font-size:14px;padding:10px 8px}}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for ICU and NP study. Teaching model, not for clinical decisions.</p></header>
@@ -183,6 +196,6 @@ body.l12 #live12{display:flex}
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=8"></script>
+<script type="module" src="ui.js?v=9"></script>
 <script src="nav.js" defer></script>
 </body></html>

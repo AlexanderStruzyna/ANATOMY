@@ -191,7 +191,7 @@ function buildLabels() {
     return {pos:best, n:best.clone().sub(c).normalize()}; };
   const mc = id => { const m = S.meshes.find(m => m.userData.id === id); if (!m) return null; m.geometry.computeBoundingBox(); return m.geometry.boundingBox.getCenter(new THREE.Vector3()); };
   const add = (text, pos, n, kind) => pos && LBL.push({text, pos, n, kind});
-  [['Right atrium', 0], ['Right ventricle', 1], ['Left atrium', 2], ['Left ventricle', 3]].forEach(([t, ch]) => { const o = outer(ch); add(t, o.pos, o.n, 'ch'); });
+  [['Right atrium', 0], ['Right ventricle', 1], ['Left atrium', 2], ['Left ventricle', 3]].forEach(([t, ch]) => { const o = outer(ch); add(t, o.pos, o.n, 'ch'); LBL[LBL.length - 1].c = L(['cRA','cRV','cLA','cLV'][ch]); });
   add('Aorta', mc('FMA3768'), null, 'v'); add('Pulmonary trunk', L('PV').add(V(0.2, 1.0, 0.4)), V(0, 0.3, 1).normalize(), 'v');
   add('Superior vena cava', V(-3.7, 7.6, -0.9), null, 'v'); add('Inferior vena cava', V(-3.4, -5.5, -0.4), null, 'v');
   if (X.sites) { add('LAD', X.sites.lad?.clone().add(V(0.6, -1.6, 0.6)), V(0.2, 0, 1).normalize(), 'c'); add('Circumflex', X.sites.lcx, V(0.6, 0, -0.8).normalize(), 'c'); add('Right coronary', X.sites.rca, V(-0.6, 0, 0.8).normalize(), 'c'); }
@@ -206,10 +206,12 @@ export function drawLabels(on) {
     let show = on && l.pos;
     if (show && l.kind === 'valve') show = S.see || S.cut.on;
     if (show && l.n && !S.see && !S.cut.on) { cdir.copy(cam.position).sub(l.pos).normalize(); show = cdir.dot(l.n) > 0.15; }
-    if (show && S.cut.on && S.cut.n.dot(l.pos) + S.cut.d < -0.1) show = false;
+    // in a cut, a chamber's label goes where the cut passes through that chamber
+    let lp = l.pos; if (l.c && S.cut.on && !S.see) { const dc = S.cut.n.dot(l.c) + S.cut.d; lp = l.c.clone().addScaledVector(S.cut.n, -dc - 0.05); if (Math.abs(dc) > 2.6) show = false; }
+    if (show && S.cut.on && !l.c) { const dd = S.cut.n.dot(l.pos) + S.cut.d; if (dd < -0.1 || (dd > 1.8 && !S.see)) show = false; }   // removed, or buried behind the cut face
     if (show && (l.kind === 'c') && !S.layer.cor) show = false;
     if (!show) { l.el.style.display = 'none'; continue; }
-    const p = project(l.pos); if (p.behind) { l.el.style.display = 'none'; continue; }
+    const p = project(lp); if (p.behind) { l.el.style.display = 'none'; continue; }
     const w = l.w || (l.w = l.text.length * 7.2 + 16), r = {x0:p.x - 30, x1:p.x - 30 + w, y0:p.y - 12, y1:p.y + 10};
     if (placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) { l.el.style.display = 'none'; continue; }
     placed.push(r);

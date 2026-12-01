@@ -80,7 +80,7 @@ import('./core.js').then(m => m.on('error', showErr));
   { const c = new THREE.Vector3(); ['cRA','cRV','cLA','cLV'].forEach(k => c.add(new THREE.Vector3(...S.lmk[k]))); c.multiplyScalar(0.25); L3.build(c, 9.5); }
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
-  buildLive12(); buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildAbout();
+  buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildAbout();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
   $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); $('#m12').onclick = e => { if (e.target.id === 'm12') $('#m12').classList.remove('on'); };
@@ -141,7 +141,7 @@ function cutDefs() {
   const ax = avc.clone().sub(apex).normalize();
   const planeThrough = (a, b, c, wantCam) => { const n = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a)).normalize(); if (n.dot(wantCam) > 0) n.negate(); return {n, p:a.clone().add(b).add(c).divideScalar(3)}; };
   return {
-    '4ch':Object.assign(planeThrough(apex, mv, tv, new THREE.Vector3(0.2, -0.5, 1)), {label:'Four-chamber', tip:'All four chambers, both AV valves and the septa, like the apical four-chamber echo view.'}),
+    '4ch':Object.assign((o => (o.p.addScaledVector(o.n, 0.6), o.cam = o.n.clone().negate().add(new THREE.Vector3(0, 0, 0.75)).normalize(), o))(planeThrough(apex, mv, tv, new THREE.Vector3(0.3, 0.9, 0.5))), {label:'Four-chamber', tip:'All four chambers, both AV valves and the septa, like the apical four-chamber echo view.'}),
     lax:Object.assign(planeThrough(apex, mv, av, new THREE.Vector3(1, 0.1, 0.3)), {label:'Long axis (LVOT)', tip:'LV inflow and outflow: mitral valve, LV outflow tract and aortic valve, like the parasternal long-axis view.'}),
     sax:{n:ax.clone().negate(), p:apex.clone().lerp(avc, 0.5), label:'Short axis', tip:'A ring of LV muscle with the papillary muscles, and the crescent-shaped RV beside it. Slide to move from base to apex.'},
     valve:{n:L('avn').negate(), p:avc.clone().addScaledVector(L('avn'), 0.7), label:'Valve plane', tip:'The atria removed: look down on the tricuspid and mitral valves from above.'},
@@ -165,9 +165,9 @@ function goView(k) {
   if (!cd) { setCut(false); $('#cutrow').classList.remove('on'); setView(k); chip(); return; }
   const d = -cd.n.dot(cd.p); S.cut.base = d; setCut(true, cd.n, d, cd.label);
   $('#cutd').value = 0; $('#cutname').textContent = cd.label + ' depth'; $('#cutrow').classList.add('on');
-  const camDir = cd.n.clone().negate(); if (k === 'axial') camDir.set(0, -1, 0.02);
+  const camDir = cd.cam ? cd.cam.clone() : cd.n.clone().negate(); if (k === 'axial') camDir.set(0, -1, 0.02);
   const centre = cd.p.clone().addScaledVector(cd.n, -cd.n.dot(cd.p) - d);
-  flyTo(centre, camDir, defaultDist() * ({sax:0.62, valve:0.85, axial:0.9}[k] || 1.0));
+  const zf = {sax:0.62, valve:0.85, axial:0.9, '4ch':0.8, lax:0.88}[k] || 1.0; flyTo(centre, camDir, defaultDist() * (get().camera.aspect < 0.8 ? Math.max(zf, 0.95) * 1.08 : zf));
   chip(cd.tip);
 }
 function chip(extra) { const c = cur ? cur.title : ''; $('#chip').textContent = c + (extra ? ' · ' + extra.split('.')[0] : ''); }
@@ -660,6 +660,10 @@ function addResize(box) {
     box.style.maxHeight = 'none'; box.style.maxWidth = 'none'; box.classList.add('sized'); });
   const end = () => { on = false; }; h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
 }
+// enlarge the heart view: shrink the side panel, monitor and buttons
+function setBig(on) { document.body.classList.toggle('big', on); document.querySelectorAll('[data-big]').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? '⤡ Smaller heart' : '⤢ Enlarge heart'; });
+  setTimeout(() => { window.dispatchEvent(new Event('resize')); if (mon) mon.resize(); }, 60); if (on && innerWidth < 960) setTimeout(() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'}), 120); }
+function buildBig() { $('#stage').append(el('button', {id:'bbig', 'data-big':'1', 'aria-pressed':'false', title:'Make the heart view bigger and the other panels smaller', on:{click:() => setBig(!document.body.classList.contains('big'))}}, '⤢ Enlarge heart')); }
 // live 12-lead beside the heart: redraws a few times a second so it follows the case, rhythm, treatments and drugs
 let live12On = false, live12T = 0, live12R = 0;
 function buildLive12() {
