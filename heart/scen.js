@@ -107,7 +107,7 @@ export const SCEN = [
 
 {id:'hfref', g:'Pericardium, valves and muscle', title:'Decompensated heart failure (dilated cardiomyopathy)', rhythm:'stach', hr:108,
  vit:V({hr:108, sbp:96, dbp:68, spo2:89, cvp:15, pas:52, pad:28, paop:28, co:3.4, ci:1.8, svr:1500, svo2:52, rr:28}), lead:'V5',
- mods:{mr:true, wideQRS:true}, vis:{dil:[0.06, 0.1, 0.16, 0.26], kin:{lad:0.4, lcx:0.4, rca:0.45}}, view:'4ch',
+ mods:{mr:true, lbbb:true}, vis:{dil:[0.06, 0.1, 0.16, 0.26], kin:{lad:0.4, lcx:0.4, rca:0.45}}, view:'4ch',
  sum:'A large, thin-walled, weakly contracting LV (EF around 20%). The mitral ring stretches, so the valve leaks, raising left atrial pressure.',
  find:['Raised PAOP with large v waves (mitral regurgitation)', 'Crackles, S3, JVD, oedema', 'Low CI, high SVR ("cold and wet")'],
  mgmt:['IV loop diuretic (furosemide) and vasodilators if BP allows', 'Inotrope (dobutamine, milrinone) for low output with poor perfusion', 'Non-invasive ventilation for pulmonary oedema', 'Guideline-directed medical therapy once stable: ARNI, beta-blocker, MRA, SGLT2 inhibitor'],
@@ -285,7 +285,7 @@ export const SCEN = [
  mgmt:['Unstable: synchronised cardioversion', 'Stable: procainamide (or ibutilide)', 'Ablation of the pathway'], watch:['Never give AV nodal blockers (adenosine, diltiazem, verapamil, beta-blockers, digoxin, IV amiodarone): they can push it into VF'],
  tx:[{label:'Synchronised cardioversion', shock:true, set:{rhythm:'nsr', hr:76, mods:{delta:true}, vit:{hr:76, sbp:120, dbp:74, ci:2.8}, vis:{qa:0}}, note:'Sinus rhythm with a short PR and delta wave.'}]},
 
-{id:'mob2', g:'Electrolytes, drugs and pacing', title:'Mobitz II second-degree AV block', rhythm:'mob2', hr:84, vit:V({hr:56, sbp:96, dbp:58, ci:2.2}), lead:'II', view:'front', show:{cond:true}, see:true,
+{id:'mob2', g:'Electrolytes, drugs and pacing', title:'Mobitz II second-degree AV block', rhythm:'mob2', hr:84, vit:V({hr:56, sbp:96, dbp:58, ci:2.2}), lead:'II', mods:{rbbb:true, lafb:true}, view:'front', show:{cond:true}, see:true,
  sum:'Block below the AV node: the PR stays constant, then a P wave suddenly fails to conduct. It can progress to complete block without warning.',
  find:['Constant PR with dropped QRS complexes', 'Often a wide QRS (bundle branch disease)'],
  mgmt:['Transcutaneous pads on, transvenous pacing, then a permanent pacemaker', 'Atropine is unlikely to help'], watch:['Do not mistake for Wenckebach: look for a lengthening PR'],

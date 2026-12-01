@@ -113,6 +113,24 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
 .drugs .use{border-left:3px solid #4ade80;padding-left:.5em}.drugs .avoid{border-left:3px solid #f87171;padding-left:.5em}
 .drugs .use h4{color:#4ade80}.drugs .avoid h4{color:#f87171}
 @media (max-width:700px){.drugs{grid-template-columns:1fr}}
+
+#picture{position:fixed;right:12px;top:70px;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 90px);display:none;flex-direction:column;background:rgba(12,17,23,.97);border:1px solid #33465a;border-radius:12px;z-index:46;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#picture.on{display:flex}#picture .eb{overflow:auto;padding:8px 12px 12px}#picture.min .eb{display:none}
+#picture .eh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2a3542}#picture .eh .et{flex:1}
+#picture .eh button{background:none;border:0;color:#cfe;font-size:20px;width:34px;height:34px;cursor:pointer}
+#picture details{margin:8px 0;border-left:3px solid #2bc4e0;padding-left:8px}#picture summary{cursor:pointer}
+.combo{margin:6px 0;padding:7px 9px;border-radius:8px;font-size:14px;line-height:1.4}
+.combo.danger{background:rgba(239,90,70,.16);border:1px solid #ef5a46}.combo.caution{background:rgba(255,184,107,.13);border:1px solid #ffb86b}.combo.tip{background:rgba(43,196,224,.12);border:1px solid #2bc4e0}
+ul.tid li{margin:.3em 0;line-height:1.38}
+.esug.done{background:#16443a;border-color:#4ade80}
+.leadchips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.lchip{min-width:44px;padding:4px 6px;font-weight:700;background:#101820}.lchip[aria-pressed=true]{background:#2a3a48}
+.lbl.lead12{font-weight:800;background:rgba(8,12,16,.85);border-width:2px;margin:-12px 0 0 -14px}
+.lbl.lead12.ste{background:#a3201a;color:#fff!important}.lbl.lead12.std{background:#1d4f9a;color:#fff!important}
+.lbl.vlab{color:#fff;border-color:#fff;font-size:11px}
+.lbl.focuslbl{background:#ffe14a;color:#111;border-color:#111;font-size:14px;z-index:5}
+#m12read{color:#222;font-size:14px;margin:6px 4px 0;max-height:26vh;overflow:auto}#m12read ul{margin:4px 0;padding-left:1.2em}#m12read li{margin:3px 0}
+.r12h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.r12h .btn{background:#14303a;color:#fff}
+@media (max-width:760px){#picture{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:60vh}#m12 canvas{height:46vh}}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for ICU and NP study. Teaching model, not for clinical decisions.</p></header>
@@ -145,5 +163,5 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=6"></script>
+<script type="module" src="ui.js?v=7"></script>
 </body></html>

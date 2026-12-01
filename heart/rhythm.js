@@ -18,16 +18,38 @@ export const RHYTHMS = {
 // rhythms that a pacemaker drives, and which chambers it paces (for the 3D lead tips and the device to show)
 export const PACED = {vpace:{v:1}, vpacefail:{v:1}, apace:{a:1}, ddd:{a:1, v:1}, biv:{v:1, lv:1}, undersense:{v:1}, tcp:{v:1, tcp:1}};
 export const LEADS = ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
-// normal amplitudes (mV): P, Q, R, S, T
-const LA = {I:[.1,-.05,.6,-.1,.22], II:[.15,-.08,1.1,-.2,.3], III:[.06,-.05,.55,-.25,.12], aVR:[-.12,0,-.15,-.65,-.22],
-  aVL:[.04,-.05,.35,-.25,.1], aVF:[.1,-.06,.8,-.2,.2], V1:[.08,0,.18,-1.0,-.05], V2:[.08,0,.32,-1.3,.42], V3:[.08,0,.7,-.75,.42],
-  V4:[.08,-.05,1.2,-.4,.4], V5:[.08,-.08,1.3,-.2,.34], V6:[.07,-.08,1.0,-.1,.28]};
+// ---- vector ECG. The heart's electrical activity at each instant is one 3D vector (body axes: x = patient's left,
+// y = up, z = anterior). Limb leads come from Einthoven's triangle (III = II - I, aVR = -(I + II)/2 ...), so the frontal
+// axis is always consistent; chest leads look from their electrode position in the horizontal plane and read larger
+// because they sit close to the heart. Loops follow the normal activation sequence: septum (left to right), apex, LV free wall, base.
+const D2R = Math.PI / 180, nrm = (a, k = 1) => { const n = Math.hypot(...a); return a.map(x => x / n * k); };
+const PREC = {V1:[118, 0.1, 1.0], V2:[95, 0.08, 1.45], V3:[75, 0, 1.55], V4:[55, -0.1, 1.5], V5:[30, -0.12, 1.2], V6:[3, -0.12, 0.95]};
+export const LEADDIR = {I:[1, 0, 0], II:nrm([0.5, -0.866, 0]), III:nrm([-0.5, -0.866, 0]), aVR:nrm([-0.866, 0.5, 0]), aVL:nrm([0.866, 0.5, 0]), aVF:[0, -1, 0]};
+for (const [k, [a, e, gn]] of Object.entries(PREC)) { PREC[k] = {u:nrm([Math.cos(a * D2R), e, Math.sin(a * D2R)]), g:gn}; LEADDIR[k] = PREC[k].u; }
+export function leadOf(D, lead) {
+  const I = D[0], II = 0.5 * D[0] - 0.866 * D[1];
+  switch (lead) { case 'I': return I; case 'II': return II; case 'III': return II - I; case 'aVR': return -(I + II) / 2; case 'aVL': return I - II / 2; case 'aVF': return II - I / 2; }
+  const p = PREC[lead]; return p ? p.g * (p.u[0] * D[0] + p.u[1] * D[1] + p.u[2] * D[2]) : II;
+}
+// which wall each lead looks at (for the 3D lead display)
+export const LEADWALL = {I:'high lateral', aVL:'high lateral', V5:'low lateral', V6:'low lateral', II:'inferior', III:'inferior', aVF:'inferior',
+  V1:'septal', V2:'septal', V3:'anterior', V4:'anterior', aVR:'right upper side and the cavity (looks down the outflow tracts)'};
+const P_RA = [0.03, -0.09, 0.07], P_LA = [0.08, -0.06, -0.05], P_RETRO = nrm([-0.15, 0.8, 0.2]);
+const Q_SEPT = [-0.22, -0.04, 0.2], Q_APEX = [0.38, -0.7, 0.42], Q_LVF = [0.88, -0.62, -0.85], Q_BASE = [-0.2, 0.3, -0.36];
+const Q_SEPT_LAF = [-0.12, -0.3, 0.2], Q_APEX_LAF = [0.5, 0.05, 0.42], Q_LVF_LAF = [0.95, 0.75, -0.8], Q_RBBB = [-0.55, 0.05, 0.62];
+const Q_LB1 = [0.35, -0.12, -0.3], Q_LB2 = [0.95, -0.25, -0.95], Q_LB3 = [0.5, 0.1, -0.45];
+const Q_DELTA = [-0.25, -0.35, 0.65], Q_J = [0.5, -0.75, 0.25];
+const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, -0.15, -0.5], T_RVS = [0.35, 0.22, -0.3];
+const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
+const F_AF = nrm([-0.3, -0.5, 0.8]), F_FL = nrm([0.1, 0.9, 0.45]);
+const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nrm([-0.55, 0.62, 0.7]), W_PVC = nrm([0.3, -0.85, -0.55]), W_ESC = nrm([0.6, -0.25, -0.7]);
+// ST vectors: injury current points toward the injured wall, so leads facing it show elevation and opposite leads depression
 export const ST_SETS = {
-  lad:{V1:.18,V2:.35,V3:.38,V4:.3,V5:.15,I:.1,aVL:.12,II:-.08,III:-.15,aVF:-.12},
-  rca:{II:.25,III:.38,aVF:.3,I:-.1,aVL:-.22,V1:.06,V2:-.05},
-  lcx:{I:.18,aVL:.2,V5:.2,V6:.22,III:-.12,aVF:-.08,V1:-.18,V2:-.22,V3:-.12},
-  isch:{II:-.12,III:-.08,aVF:-.1,V4:-.15,V5:-.18,V6:-.15,I:-.06,aVR:.12},
-  peri:{I:.12,II:.15,III:.08,aVF:.1,aVL:.05,V2:.12,V3:.14,V4:.14,V5:.14,V6:.12,aVR:-.12},
+  lad:{v:nrm([0.35, 0.15, 0.92]), m:0.34, name:'anterior (proximal LAD)'},
+  rca:{v:nrm([-0.28, -0.95, 0.15]), m:0.3, name:'inferior (RCA)'},
+  lcx:{v:nrm([0.85, 0.05, -0.55]), m:0.26, name:'lateral and posterior (circumflex)'},
+  isch:{v:nrm([-0.55, 0.65, 0.15]), m:0.15, name:'diffuse subendocardial ischaemia'},
+  peri:{v:nrm([0.55, -0.7, 0.45]), m:0.13, name:'diffuse (pericarditis)'},
 };
 
 const g = (x, c, w) => Math.exp(-((x - c) * (x - c)) / (2 * w * w));
@@ -127,47 +149,80 @@ export class Engine {
   }
   // ---- ECG
   ecg(t, lead) { const v0 = this.ecg0(t, lead); if (this.shockAt == null) return v0; const x = t - this.shockAt; if (x < -0.01 || x > 2.5) return v0; return (x < 0.04 && x > 0 ? 3.5 * Math.sin(x / 0.04 * Math.PI) : 0) + (x > 0 ? v0 * Math.min(1, x / 1.6) + 0.9 * Math.exp(-x / 0.35) : v0); }
+  // every lead is the projection of one heart vector (see dip) onto that lead's axis, plus pacing artefacts
   ecg0(t, lead) {
-    const L = LA[lead] || LA.II, m = this.mods; let v = 0;
-    const r = this.rhythm;
-    if (r === 'vf') return 0.35 * (Math.sin(t * 31) * Math.sin(t * 7.3 + 1) + 0.6 * Math.sin(t * 23 + Math.sin(t * 3))) * (0.6 + 0.4 * Math.sin(t * 0.9));
-    if (r === 'asys') return 0.02 * Math.sin(t * 2.1) + 0.01 * Math.sin(t * 13);
-    if (r === 'af') v += 0.05 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))) * (lead === 'V1' || lead === 'II' ? 1 : 0.5);
-    if (r === 'flutter') { const ph = (t * 5) % 1; v += (lead === 'aVL' || lead === 'I' ? 0.05 : -0.22) * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) + (lead === 'V1' ? 0.1 : 0); }
-    const pAmp = r === 'junc' ? -0.6 : 1;
+    let v = leadOf(this.dip(t), lead);
     for (const b of this.beats) {
-      if (b.p !== null) { const x = t - b.p; if (x > -0.1 && x < 0.2) v += pAmp * L[0] * g(x, 0.05, 0.022) * (r === 'chb' ? 1 : 1); }
-      if (b.spike !== null && b.spike !== undefined) { const x = t - b.spike; if (x > -0.01 && x < 0.01) v += 1.4 * g(x, 0, 0.0025); }
+      if (b.spike != null) { const x = t - b.spike; if (x > -0.01 && x < 0.01) v += 1.4 * g(x, 0, 0.0025); }
       if (b.aspike != null) { const x = t - b.aspike; if (x > -0.01 && x < 0.01) v += 1.0 * g(x, 0, 0.0025); }
-      if (b.q === null) continue;
-      const x = t - b.q; if (x < -0.1 || x > 0.9) continue;
-      const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1), amp = b.alt * (m.lowVolt ? 0.35 : 1);
-      if (b.pace && !b.tcp) v += 1.4 * g(x, -0.01, 0.0025);
+      if (b.q === null) continue; const x = t - b.q;
+      if (b.pace && !b.tcp && x > -0.02 && x < 0.01) v += 1.4 * g(x, -0.01, 0.0025);
       if (b.tcp && x > -0.02 && x < 0.14) v += 2.6 * g(x, -0.01, 0.006) - 0.9 * (x > -0.004 ? Math.exp(-(x + 0.004) / 0.035) : 0);
-      if (b.wide) {
-        // RV-apex pacing: LBBB-like (negative V1) with a superior axis; biventricular: positive V1 and negative lead I
-        const s = b.biv ? (lead === 'I' || lead === 'aVL' ? -1 : lead === 'V1' || lead === 'V2' ? 1 : lead === 'II' || lead === 'aVF' || lead === 'III' ? -0.6 : 0.8)
-          : b.pace ? (lead === 'V1' || lead === 'V2' || lead === 'V3' || lead === 'II' || lead === 'III' || lead === 'aVF' ? -1 : 1)
-          : lead === 'V1' || lead === 'V2' || lead === 'aVR' || lead === 'aVL' ? -1 : 1;
-        if (b.tdp) { const env = Math.sin(t * 1.4); v += 1.1 * env * (Math.sin(2 * Math.PI * (x / 0.26)) ) * (x < 0.26 ? 1 : 0); continue; }
-        v += amp * s * (1.2 * g(x, 0.07, 0.035) - 0.4 * g(x, 0.15, 0.03)) - s * 0.35 * g(x, qt * 0.95, 0.07);
-      } else {
-        const wq = m.wideQRS ? 2.0 : 1, hv = m.lvh && (lead[0] === 'V' || lead === 'aVL') ? 1.9 : 1;
-        v += amp * hv * (L[1] * g(x, 0.012 * wq, 0.007 * wq) + L[2] * g(x, 0.035 * wq, 0.011 * wq) + L[3] * g(x, 0.06 * wq, 0.01 * wq));
-        if (m.s1q3t3) { if (lead === 'I') v -= 0.35 * g(x, 0.062, 0.012); if (lead === 'III') v -= 0.3 * g(x, 0.012, 0.008); }
-        if (m.prDep && (this.st[lead] || 0) !== 0) v -= Math.sign(this.st[lead]) * 0.06 * (smooth(x, -0.1, -0.08) * (1 - smooth(x, -0.02, 0)));
-        const st = (this.st[lead] || 0);
-        const tc = qt * 0.78, tw = m.peakedT ? 0.035 : 0.055, ta = (m.peakedT ? 2.6 : 1) * (st > 0.15 ? 1.4 : 1) * (m.invT && lead !== 'aVR' ? -1.4 : 1) * (m.invTV && /^V[1-4]$/.test(lead) ? -1.2 : 1) * (m.s1q3t3 && lead === 'III' ? -1.5 : 1) * (m.dig ? 0.45 : 1);
-        v += st * (smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12)));
-        v += L[4] * ta * g(x, tc, tw);
-        if (m.uWave) v += 0.1 * g(x, tc + 0.16, 0.04);
-        if (m.jwave) v += (lead === 'aVR' ? -0.2 : lead === 'V1' ? 0.15 : 0.55) * g(x, 0.08, 0.022);
-        if (m.dig && lead !== 'aVR' && lead !== 'V1') v -= 0.16 * Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 0.07) / (tc - 0.02)))) ** 0.7;
-        if (m.delta) v += 0.15 * g(x, -0.02, 0.02);
-      }
     }
-    v += 0.015 * Math.sin(t * 2 * Math.PI * this.vit.rr / 60);
-    return v;
+    return v + 0.015 * Math.sin(t * 2 * Math.PI * this.vit.rr / 60);
+  }
+  // the heart's electrical vector in mV at time t. Axes: x = patient's left, y = up, z = forward (anterior)
+  dip(t) {
+    if (this._dt === t) return this._d;
+    const D = [0, 0, 0], add = (u, s) => { D[0] += u[0] * s; D[1] += u[1] * s; D[2] += u[2] * s; }, r = this.rhythm, m = this.mods;
+    this._dt = t; this._d = D;
+    if (r === 'vf') { const e = 0.6 + 0.4 * Math.sin(t * 0.9);
+      D[0] = 0.4 * e * (Math.sin(t * 31) * Math.sin(t * 7.3 + 1) + 0.6 * Math.sin(t * 23 + Math.sin(t * 3)));
+      D[1] = -0.4 * e * (Math.sin(t * 27 + 2) * Math.sin(t * 5.1) + 0.5 * Math.sin(t * 35 + Math.sin(t * 2.3)));
+      D[2] = 0.3 * e * (Math.sin(t * 29 + 4) + 0.5 * Math.sin(t * 19 + Math.sin(t * 4))); return D; }
+    if (r === 'asys') { D[1] = -0.02 * Math.sin(t * 2.1) - 0.01 * Math.sin(t * 13); return D; }
+    // fibrillatory atrial activity is largest in V1 and the inferior leads; flutter waves are negative in II, III, aVF and positive in V1
+    if (r === 'af') add(F_AF, 0.07 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
+    if (r === 'flutter') { const ph = (t * 5) % 1; add(F_FL, 0.24 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.1); }
+    const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1);
+    const st = this.st && this.st.v ? this.st : null;
+    for (const b of this.beats) {
+      if (b.p !== null) { const x = t - b.p; if (x > -0.05 && x < 0.16) { const pa = m.peakedT ? 0.35 : 1;
+        add(P_RA, pa * g(x, 0.035, 0.02)); add(P_LA, pa * g(x, 0.068, 0.02)); } }
+      if (b.q === null) continue;
+      const x = t - b.q; if (x < -0.12 || x > 0.9) continue;
+      const amp = b.alt * (m.lowVolt ? 0.35 : 1);
+      if (m.prDep && st && x < -0.01) add(st.v, -st.m * 0.4 * smooth(x, -0.1, -0.08) * (1 - smooth(x, -0.03, -0.01)));
+      if (b.wide) { this.wideQRS(b, x, t, qt, amp, add); continue; }
+      const w = m.wideQRS ? 1.7 : 1, lv = m.lvh ? 1.8 : 1;
+      if (m.delta) add(Q_DELTA, 0.45 * smooth(x, -0.045, 0.01) * (1 - smooth(x, 0.03, 0.065)));
+      if (m.lbbb) { add(Q_LB1, amp * g(x, 0.03, 0.016)); add(Q_LB2, amp * 1.5 * g(x, 0.075, 0.03)); add(Q_LB3, amp * 0.5 * g(x, 0.115, 0.016)); }
+      else {
+        add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * g(x, 0.012 * w, 0.006 * w));
+        add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w));
+        add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * g(x, 0.047 * w, 0.0105 * w));
+        add(Q_BASE, amp * (m.rbbb ? 0.4 : 1) * g(x, 0.068 * w, 0.01 * w));
+        if (m.rbbb) add(Q_RBBB, amp * g(x, 0.1, 0.022));
+        if (m.s1q3t3) { add([0, 0.4, 0], g(x, 0.012, 0.006)); add([-0.6, 0, 0.15], g(x, 0.072, 0.013)); }
+        if (m.jwave) add(Q_J, 0.5 * g(x, 0.085, 0.017));
+      }
+      // retrograde P: inverted in II, III, aVF. Junctional rhythm shows it after the QRS; AVNRT hides it at the end of the QRS (pseudo r' in V1)
+      if (r === 'junc') add(P_RETRO, 0.13 * g(x, 0.1, 0.02));
+      if (r === 'svt') add(P_RETRO, 0.12 * g(x, 0.075, 0.012));
+      // ST segment and T wave
+      const tc = qt * 0.78, tw = m.peakedT ? 0.034 : 0.055, plat = smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12));
+      let tv = T_NORM;
+      if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL; else if (m.s1q3t3) tv = T_RVS;
+      let ta = (m.peakedT ? 2.6 : 1) * (m.dig ? 0.45 : 1);
+      if (m.rbbb) add(T_RBBB, plat * 0.6 + g(x, tc, tw));
+      if (m.lvh || m.lbbb) add(tv, 0.45 * plat);                 // strain / secondary ST depression in the leads with tall R waves
+      if (st) { add(st.v, st.m * plat); add(st.v, st.m * 0.5 * g(x, tc, tw)); }   // injury current points at the injured wall
+      if (m.dig) add(DIG, 0.16 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 0.07) / (tc - 0.02)))), 0.7));
+      add(tv, ta * g(x, tc, tw));
+      if (m.uWave) add(T_NORM, 0.25 * g(x, tc + 0.16, 0.04));
+    }
+    return D;
+  }
+  // wide complexes: the impulse spreads muscle to muscle from where it starts, so the vector points away from that site
+  wideQRS(b, x, t, qt, amp, add) {
+    const r = this.rhythm, m = this.mods;
+    if (b.tdp) { const ph = t * 0.9, env = 0.35 + 0.75 * Math.abs(Math.sin(t * 1.3));
+      if (x < 0.26) add([Math.cos(ph), -Math.sin(ph) * 0.9, 0.5 * Math.cos(ph * 0.7)], 1.2 * env * Math.sin(2 * Math.PI * x / 0.26)); return; }
+    const u = b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? W_VT : r === 'pvc' ? W_PVC : W_ESC;
+    if (m.sine && !b.pace) { if (x < 0.5) add(u, 1.0 * Math.sin(2 * Math.PI * x / 0.5) * (x < 0.5 ? 1 : 0)); return; }
+    const s = m.wideQRS && !b.pace ? 1.25 : 1;
+    add(u, amp * 1.35 * (g(x, 0.06 * s, 0.03 * s) + 0.5 * g(x, 0.105 * s, 0.022 * s)));
+    add(u, -0.4 * g(x, qt * 0.95, 0.07));                       // discordant T wave
   }
   spikes(t0, t1) { const out = []; for (const b of this.beats) for (const ts of [b.spike, b.aspike, b.pace && !b.tcp && b.q != null ? b.q - 0.01 : null]) if (ts != null && ts > t0 && ts <= t1) out.push(ts); return out; }
   // ---- pressures (mmHg)

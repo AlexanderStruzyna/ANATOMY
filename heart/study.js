@@ -150,7 +150,7 @@ export const STUDY = {
   hyperk:{course:[
     {when:'K 5.5 to 6.5', text:'Peaked, narrow T waves.', set:{mods:{peakedT:true}}},
     {when:'K 6.5 to 8', text:'P waves flatten and disappear, PR prolongs, QRS widens.', set:{mods:{peakedT:true, wideQRS:true}}},
-    {when:'K over 8', text:'QRS merges with the T wave into a sine wave, then VF or asystole. ECG changes can be absent even at high levels.', set:{rhythm:'vt', hr:120, mods:{peakedT:true, wideQRS:true}, vit:{sbp:70, dbp:40}}}],
+    {when:'K over 8', text:'QRS merges with the T wave into a sine wave, then VF or asystole. ECG changes can be absent even at high levels.', set:{rhythm:'vt', hr:120, mods:{peakedT:true, wideQRS:true, sine:true}, vit:{sbp:70, dbp:40}}}],
     use:['Calcium (chloride or gluconate) first to stabilise the membrane if the ECG is changed', 'Shift K into cells: insulin 10 units with glucose, salbutamol nebuliser', 'Remove K: loop diuretic, potassium binders, dialysis', 'Sodium bicarbonate if acidotic'],
     avoid:['Potassium-containing fluids and drugs that raise K (ACE inhibitors, spironolactone, NSAIDs, succinylcholine)', 'Insulin without glucose (hypoglycaemia)', 'Relying on the ECG to rule out danger']},
 

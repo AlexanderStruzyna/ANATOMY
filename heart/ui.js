@@ -1,4 +1,4 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist} from './core.js';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js';
 import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js';
 import {RX, DX} from './explain.js';
 import {SCEN, GROUPS} from './scen.js';
@@ -8,6 +8,9 @@ import * as FLOW from './flow.js';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js';
 import {IMG} from './images.js';
 import {STUDY} from './study.js';
+import * as L3 from './leads3d.js';
+import {PEARL, together} from './pearls.js';
+import {LEADDIR, leadOf} from './rhythm.js';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -73,7 +76,8 @@ import('./core.js').then(m => m.on('error', showErr));
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
   } catch (e) { $('#load').innerHTML = '<div>Could not load the 3D heart: ' + e.message + '</div>'; console.error(e); return; }
-  EX.build(); DV2.build(); DV2.buildSurgery(); FLOW.build(); decorateDevices();
+  EX.build(); DV2.build(); DV2.buildSurgery(); FLOW.build(); decorateDevices(); buildFocus();
+  { const c = new THREE.Vector3(); ['cRA','cRV','cLA','cLV'].forEach(k => c.add(new THREE.Vector3(...S.lmk[k]))); c.multiplyScalar(0.25); L3.build(c, 9.5); }
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
   buildViews(); buildTools(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildAbout();
@@ -122,7 +126,8 @@ function frame(sdt, dt) {
   U.uAVo.value = ['vf'].includes(eng.rhythm) ? 0.5 : Math.max(0, Math.min(1, 1 - m.V * 3.2)); U.uSLo.value = m.open * (1 - 0.6 * (S.aortic.stenosis || 0) * 0);
   const vv = lastState?.vis || {}; U.uMRg.value = (vv.mr || eng.mods.mr) ? 0.45 : 0; U.uTRg.value = eng.mods.tr ? 0.4 : 0;
   if (FLOW.isOn()) phaseHud(m);
-  EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame();
+  EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame();
+  if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null);
   if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
   tick(dt);
   EX.drawLabels(labelsOn);
@@ -178,7 +183,9 @@ function buildTools() {
   const fl = el('button', {class:'btn', id:'bflow', 'aria-pressed':'false', title:'Show blood cells moving through the chambers and valves: blue is deoxygenated, red is oxygenated', on:{click:() => setFlow(!FLOW.isOn())}}, 'Blood flow');
   const rs = el('button', {class:'btn', id:'brestore', title:'Back to a healthy heart: clears the case, cuts, devices and highlights', on:{click:() => restore()}}, 'Restore normal heart');
   const dm = el('button', {class:'btn', id:'bdev', title:'Quick menu for pacemakers, lines, drains and pumps', on:{click:() => { const m = $('#devmenu') || buildDevMenu(); m.classList.toggle('on'); const d = new Set([...(lastState?.dev || []), ...devShown]); if (paOn) d.add('pa'); m.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', d.has(b.dataset.dev))); }}}, 'Devices ▾');
-  box.append(rs, dm, play, sp, fl, see, lab, tc, fw);
+  const l12 = el('button', {class:'btn', id:'b12h', 'aria-pressed':'false', title:'Show where each of the 12 ECG leads looks at the heart, with the live electrical vector', on:{click:() => show12OnHeart(!L3.isOn())}}, '12-lead on heart');
+  const pic = el('button', {class:'btn', id:'bpic', 'aria-pressed':'false', title:'Tidbits for everything switched on, and what happens when they are combined', on:{click:() => { const p = $('#picture'); p?.classList.contains('on') ? (p.classList.remove('on'), pic.setAttribute('aria-pressed', 'false')) : openPicture(); }}}, '🧠 Clinical picture');
+  box.append(rs, pic, dm, play, sp, fl, see, l12, lab, tc, fw);
   window.__ui = {play, sp, lab};
 }
 function phaseHud(m) {
@@ -251,14 +258,14 @@ function loadCase(id, first) {
   hdTable();
   if (!first || !new URLSearchParams(location.search).get('view')) goView(sc.view || 'front');
   if (sc.flow) setFlow(true, true);
-  if (!first) explain({title:sc.title, what:sc.sum, look:sc.find.slice(0, 3), tip:sc.tx?.length ? 'Try the treatments under Treat and watch what changes.' : '', sugg:{view:sc.view || 'front', see:!!sc.see, flow:!!sc.flow, label:'Case view'}});
+  if (!first) explain({title:sc.title, what:sc.sum, look:sc.find.slice(0, 3), pearls:PEARL.case[sc.id]?.tid, tip:sc.tx?.length ? 'Try the treatments under Treat and watch what changes.' : '', sugg:{view:sc.view || 'front', see:!!sc.see, flow:!!sc.flow, focus:PEARL.case[sc.id]?.focus, label:'where it happens'}});
 }
 function showStage(i) {
   const c = STUDY[cur.id].course[i]; curTx = -1; clearTimeout(seqTimer);
   document.querySelectorAll('#cbody .tx .btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
   document.querySelectorAll('#cbody .course .btn').forEach(b => b.setAttribute('aria-pressed', +b.dataset.stage === i));
   const st = stateOf(cur, -1, c.set); applyState(st); hdTable(st);
-  explain({title:cur.title + ': ' + c.when, what:c.text, sugg:null});
+  explain({title:cur.title + ': ' + c.when, what:c.text, sugg:PEARL.case[cur.id]?.focus ? {focus:PEARL.case[cur.id].focus, label:'where it happens'} : null});
 }
 function stateOf(sc, i, extra) {
   const st = {see:sc.see, hide:sc.hide, rhythm:sc.rhythm, hr:sc.hr ?? RHYTHMS[sc.rhythm].hr, vit:Object.assign({}, sc.vit), st:sc.st || null, mods:Object.assign({}, sc.mods || {}), vis:JSON.parse(JSON.stringify(sc.vis || {})), dev:[...(sc.dev || [])], lead:sc.lead || 'II', layers:sc.layers || {}, show:sc.show || {}};
@@ -273,7 +280,7 @@ function applyTx(i) {
   if (!cur?.tx) return; curTx = i;
   document.querySelectorAll('#cbody .tx .btn').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tx === i));
   $('#txnote').textContent = i >= 0 ? cur.tx[i].note : '';
-  if (i >= 0) explain({title:cur.tx[i].label, what:cur.tx[i].note, sugg:null});
+  if (i >= 0) explain({title:cur.tx[i].label, what:cur.tx[i].note, sugg:PEARL.case[cur.id]?.focus ? {focus:PEARL.case[cur.id].focus, label:'where it acts'} : null});
   const st = stateOf(cur, i); clearTimeout(seqTimer);
   if (i >= 0 && cur.tx[i].shock) { shockFire(); setTimeout(() => { applyState(st); hdTable(st); }, 1200 / speed); return; }
   const seq = i >= 0 ? cur.tx[i].seq : null;
@@ -283,7 +290,7 @@ function applyTx(i) {
 }
 let lastState = null;
 function applyState(st, first, keepRhythm) {
-  lastState = st; clearMeds(true);
+  lastState = st; clearMeds(true); setTimeout(refreshPicture, 0);
   if (!keepRhythm) eng.set({rhythm:st.rhythm, hr:st.hr, st:st.st ? ST_SETS[st.st] : {}, mods:st.mods, prefill:first}); else { eng.st = st.st ? ST_SETS[st.st] : {}; eng.mods = st.mods; }
   eng.setVitals(st.vit);
   eng.dev = {iabp:st.dev.includes('iabp'), impella:st.dev.includes('impella')};
@@ -330,7 +337,7 @@ function buildRhythms() {
     list.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === k));
     info.innerHTML = `<b>${r.name}</b><br>${RINFO[k][0]}<br><span class="small">Treatment: ${RINFO[k][1]}</span>`;
     const x = RX[k]; if (x?.dev) showDevice(x.dev, true);
-    if (x) explain({title:r.name, what:x.what, look:x.look, tip:'Treatment: ' + RINFO[k][1], sugg:x});
+    if (x) explain({title:r.name, what:x.what, look:x.look, pearls:PEARL.rhythm[k]?.tid, tip:'Treatment: ' + RINFO[k][1], sugg:Object.assign({}, x, {focus:PEARL.rhythm[k]?.focus})});
   }}}, r.name));
   const cond = el('label', {class:'chk'}, el('input', {type:'checkbox', id:'rcond', on:{change:e => { S.layer.cond = e.target.checked; EX.showCond(S.layer.cond); if (e.target.checked && !S.see) toggleSee(true); syncLayerUI(); }}}), 'Show the conduction system');
   p.append(cond, info);
@@ -398,7 +405,7 @@ function buildDevices() {
   ];
   for (const [k, , d] of devs) DEVTXT[k] = d;
   p.append(el('h2', {style:'margin-top:16px'}, 'Lines, drains and devices'), el('p', {class:'small'}, 'Tap to show or hide. Turn on See-through to see devices inside the heart.'));
-  for (const [k, t, d] of devs) p.append(el('div', {style:'margin:8px 0'}, el('button', {class:'btn', 'data-dev':k, 'aria-pressed':'false', on:{click:e => { devShown.has(k) ? devShown.delete(k) : devShown.add(k); e.target.setAttribute('aria-pressed', devShown.has(k)); if (devShown.has(k)) explain({title:t, what:DX[k]?.what || d, sugg:{view:DX[k]?.view || 'front', see:DX[k]?.see ?? true}});
+  for (const [k, t, d] of devs) p.append(el('div', {style:'margin:8px 0'}, el('button', {class:'btn', 'data-dev':k, 'aria-pressed':'false', on:{click:e => { devShown.has(k) ? devShown.delete(k) : devShown.add(k); e.target.setAttribute('aria-pressed', devShown.has(k)); if (devShown.has(k)) explain({title:t, what:DX[k]?.what || d, pearls:PEARL.dev[k]?.tid, sugg:{see:DX[k]?.see ?? true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}});
       if (lastState) { lastState.dev = [...new Set([...(lastState.dev || []).filter(x => !devs.find(dd => dd[0] === x) || devShown.has(x)), ...devShown])]; showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')}; } }}}, t), el('div', {class:'small', style:'margin-top:3px'}, d)));
 }
 const devShown = new Set();
@@ -493,17 +500,18 @@ function buildDevMenu() {
     const on = !devShown.has(k) && !(lastState?.dev || []).includes(k); showDevice(k, on);
     if (!on && lastState) { lastState.dev = lastState.dev.filter(x => x !== k); showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); }
     if (['iabp', 'impella'].includes(k) && lastState) eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')};
-    if (on) { if (!S.see && !['chest', 'pleural', 'pads', 'swires', 'epi'].includes(k)) toggleSee(true); highlightDevice(k); explain({title:t, what:DX[k]?.what || DEVTXT[k] || '', sugg:{view:'front', see:true}}); }
+    if (on) { if (!S.see && !['chest', 'pleural', 'pads', 'swires', 'epi'].includes(k)) toggleSee(true); highlightDevice(k); explain({title:t, what:DX[k]?.what || DEVTXT[k] || '', pearls:PEARL.dev[k]?.tid, sugg:{see:true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}}); }
   }}}, el('i', {class:'sw', style:'background:#' + (DCOL[k] ?? 0xffffff).toString(16).padStart(6, '0')}), t));
   box.append(el('div', {class:'eb'}, el('p', {class:'small'}, 'Tap to show or hide. Devices glow through the heart wall in their colour; tap one on the heart to highlight it. Pacemaker leads: atrial orange, RV cyan, LV green.'), grid));
   document.body.append(box); makeDrag(box, box.querySelector('.eh'));
   return box;
 }
 const DEVTXT = {};
+const DEVNAME = {ppm:'Permanent pacemaker', pacer:'Temporary pacing lead', icd:'ICD / CRT', epi:'Epicardial wires', pa:'PA catheter', cvc:'Central line', iabp:'IABP', impella:'Impella', ecmo:'VA-ECMO', lvad:'LVAD', tavr:'TAVR', cabg:'CABG grafts', cpb:'Bypass circuit', chest:'Mediastinal chest tubes', pleural:'Pleural chest tube', pdrain:'Pericardial drain', pads:'Defibrillator pads', swires:'Sternal wires', dissect:'Aortic dissection flap', veg:'Vegetation', vsd:'Septal rupture'};
 
 // ---------------------------------------------------------------- explainer popup (draggable) and pacing visuals
 function showDevice(k, on) {
-  on ? devShown.add(k) : devShown.delete(k);
+  on ? devShown.add(k) : devShown.delete(k); setTimeout(refreshPicture, 0);
   document.querySelectorAll(`[data-dev="${k}"]`).forEach(b => b.setAttribute('aria-pressed', devShown.has(k)));
   if (lastState) { lastState.dev = [...new Set([...(lastState.dev || []).filter(x => x !== k || on), ...devShown])]; showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); }
 }
@@ -515,8 +523,50 @@ function applySugg(g) {
   if (g.slow) { speed = 0.5; window.__ui.sp.value = 0.5; }
   if (g.dev) showDevice(g.dev, true);
   if (g.flow) setFlow(true, true);
+  if (g.focus) { const inside = INSIDE.has(g.focus) || !!EX.OV.tips?.[g.focus]; if (inside && !S.see && !S.cut.on && g.see !== false) toggleSee(true); focusOn(g.focus, g.focusLabel, !S.cut.on); }
+  else if (!g.view) { const k = curView; goView(k); }
 }
-function explain({title, what, look, tip, sugg}) {
+// "Show me" spotlight: a pulsing ring and label on the structure, and the camera flies to it
+const FP = {sn:'Sinus node', avn:'AV node', MV:'Mitral valve', TV:'Tricuspid valve', AV:'Aortic valve', PV:'Pulmonary valve', cRA:'Right atrium', cRV:'Right ventricle', cLA:'Left atrium', cLV:'Left ventricle', apex:'Apex',
+  laa:'Left atrial appendage', lad:'LAD', lcx:'Circumflex', rca:'Right coronary artery', aorta:'Aorta', pa:'Pulmonary arteries', peri:'Pericardium', septum:'Interventricular septum',
+  ppmA:'Atrial lead tip', ppmV:'Ventricular lead tip', rv:'RV lead tip', lv:'LV lead (coronary sinus)', epiA:'Atrial epicardial wires', epiV:'Ventricular epicardial wires', tcp:'Pads'};
+const INSIDE = new Set(['sn', 'avn', 'MV', 'TV', 'AV', 'PV', 'cRA', 'cRV', 'cLA', 'cLV', 'laa', 'septum', 'pacer', 'icd', 'impella', 'cvc', 'pa', 'tavr', 'ppm']);
+let focusSpr = null, focusLbl = null, focusUntil = 0;
+function buildFocus() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  x.lineWidth = 12; x.strokeStyle = 'rgba(0,0,0,.6)'; x.beginPath(); x.arc(64, 64, 48, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 6; x.strokeStyle = '#ffe14a'; x.beginPath(); x.arc(64, 64, 48, 0, Math.PI * 2); x.stroke();
+  focusSpr = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false, depthWrite:false, transparent:true, toneMapped:false}));
+  focusSpr.renderOrder = 60; focusSpr.visible = false; get().root.add(focusSpr);
+  focusLbl = el('div', {class:'lbl focuslbl'}); focusLbl.style.display = 'none'; $('#labels').append(focusLbl);
+}
+function focusPos(k) {
+  if (S.lmk[k]) return new THREE.Vector3(...S.lmk[k]);
+  if (k === 'laa') { const m = EX.OV.laa?.children?.[0]; if (m) return m.position.clone(); }
+  if (k === 'septum') return new THREE.Vector3(...S.lmk.cLV).lerp(new THREE.Vector3(...S.lmk.cRV), 0.5);
+  const re = {lad:/^Left anterior desc/, lcx:/^Circumflex/, rca:/^Right coronary/, aorta:/^Ascending aorta/, pa:/^Pulmonary trunk and arteries$/, peri:/^Pericardium/}[k];
+  if (re) { const m = S.meshes.find(m => re.test(m.userData.name || '')); if (m) { m.geometry.computeBoundingSphere(); return m.localToWorld(m.geometry.boundingSphere.center.clone()); } }
+  const T = EX.OV.tips || {}; if (T[k]) return T[k].clone();
+  const g = devObj(k); if (g) { const was = g.visible; g.visible = true; const bx = new THREE.Box3().setFromObject(g); g.visible = was; if (!bx.isEmpty()) return bx.getCenter(new THREE.Vector3()); }
+  return null;
+}
+function focusOn(k, label, fly) {
+  const p = focusPos(k); if (!p) return false;
+  if (devObj(k) && !(lastState?.dev || []).includes(k) && !devShown.has(k) && k !== 'pa') showDevice(k, true);
+  if (devObj(k)) highlightDevice(k);
+  focusSpr.position.copy(p); focusSpr.visible = true; focusUntil = performance.now() + 10000;
+  focusLbl.textContent = '👁 ' + (label || FP[k] || DEVNAME[k] || k);
+  if (fly) { const d = p.clone(); d.y *= 0.4; if (d.length() < 1) d.set(0, 0.12, 1); d.normalize().addScaledVector(new THREE.Vector3(0, 0.15, 1), 0.7).normalize();
+    flyTo(p.clone().multiplyScalar(0.55), d, defaultDist() * 0.72); }
+  return true;
+}
+function focusFrame() {
+  if (!focusSpr?.visible) return; const now = performance.now();
+  if (now > focusUntil) { focusSpr.visible = false; focusLbl.style.display = 'none'; return; }
+  const s = 2.6 + 0.6 * Math.sin(now / 170); focusSpr.scale.set(s, s, 1);
+  const pp = project(focusSpr.position); focusLbl.style.display = pp.behind ? 'none' : ''; focusLbl.style.transform = `translate(${pp.x + 22}px,${pp.y - 30}px)`;
+}
+function explain({title, what, look, tip, sugg, leads, pearls}) {
   let b = $('#explain');
   if (!b) {
     b = el('div', {id:'explain', role:'dialog', 'aria-label':'What is going on'},
@@ -526,11 +576,57 @@ function explain({title, what, look, tip, sugg}) {
   }
   b.querySelector('.et').textContent = title;
   const body = b.querySelector('.eb'); body.innerHTML = '';
+  if (sugg) { const btn = el('button', {class:'btn esug', on:{click:() => { applySugg(sugg); btn.textContent = '✓ Showing: ' + (sugg.label || suggLabel(sugg)); btn.classList.add('done'); if (innerWidth < 760) b.classList.add('min'); }}}, '👁 Show me: ' + (sugg.label || suggLabel(sugg))); body.append(btn); }
   body.append(el('p', {}, what));
   if (look?.length) body.append(el('div', {class:'el'}, 'What to look for'), el('ul', {}, look.map(x => el('li', {}, x))));
+  if (pearls?.length) body.append(el('div', {class:'el'}, 'Tidbits'), el('ul', {class:'tid'}, pearls.map(x => el('li', {}, x))));
   if (tip) body.append(el('p', {class:'small'}, tip));
-  if (sugg) body.append(el('button', {class:'btn esug', on:{click:() => applySugg(sugg)}}, '👁 Show me: ' + (sugg.label || suggLabel(sugg))));
+  if (leads) { const row = el('div', {class:'leadchips'}); const info = el('p', {class:'small', id:'leadinfo'});
+    for (const L of LEADS) row.append(el('button', {class:'btn lchip', 'data-l':L, style:'border-color:' + L3.WALL[L3.WALLOF[L]].css + ';color:' + L3.WALL[L3.WALLOF[L]].css, on:{click:() => {
+      const same = row.querySelector(`[data-l="${L}"]`).getAttribute('aria-pressed') === 'true';
+      row.querySelectorAll('.lchip').forEach(x => x.setAttribute('aria-pressed', !same && x.dataset.l === L)); L3.select(same ? null : L);
+      const w = L3.WALLOF[L], st = eng.st?.v ? leadOf(eng.st.v.map(x => x * eng.st.m), L) : 0;
+      info.textContent = same ? '' : L3.LEADINFO[L] + (w !== 'avr' ? ' Wall: ' + w + ' (' + L3.WALL[w].art + ').' : '') + (st > 0.07 ? ' ST elevated now.' : st < -0.07 ? ' ST depressed now (reciprocal or ischaemia).' : '');
+      if (!same) { mon.lead = L; $('#lead').value = L; mon.resize(); }
+    }}}, L));
+    body.append(el('div', {class:'el'}, 'Tap a lead'), row, info); }
+  const tg = together(ctxNow());
+  if (tg.length) body.append(el('div', {class:'el'}, 'Putting it together'), el('div', {}, tg.slice(0, 4).map(r => el('div', {class:'combo ' + r.lvl}, el('b', {}, (r.lvl === 'danger' ? '⚠ ' : r.lvl === 'caution' ? '! ' : '💡 ') + r.title), el('div', {}, r.text)))),
+    tg.length > 4 ? el('button', {class:'btn sm', on:{click:() => openPicture()}}, 'See all ' + tg.length + ' in Clinical picture') : null);
   b.classList.add('on'); b.classList.remove('min');
+  refreshPicture();
+}
+// everything switched on right now, for the combination rules
+function ctxNow() {
+  const v = medVit || lastState?.vit || eng.vit;
+  return {case:cur?.id, rhythm:eng.rhythm, dev:new Set([...(lastState?.dev || []), ...devShown, ...(paOn ? ['pa'] : [])]), meds:new Set(medOn), vit:v, st:eng.st?.v ? eng.st : null, mods:eng.mods || {}, vis:lastState?.vis || {}};
+}
+// "Clinical picture": every active item with its tidbits, and all the combination rules that apply
+function openPicture() {
+  let p = $('#picture');
+  if (!p) { p = el('div', {id:'picture', class:'float', role:'dialog', 'aria-label':'Clinical picture'},
+      el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '🧠 Clinical picture'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => { p.classList.remove('on'); $('#bpic')?.setAttribute('aria-pressed', 'false'); }}}, '×')),
+      el('div', {class:'eb'}));
+    document.body.append(p); makeDrag(p, p.querySelector('.eh')); }
+  p.classList.add('on'); p.classList.remove('min'); $('#bpic')?.setAttribute('aria-pressed', 'true'); refreshPicture(true);
+}
+let picKey = '';
+function refreshPicture(force) {
+  const p = $('#picture'); if (!p || !p.classList.contains('on')) return;
+  const c = ctxNow(), key = [c.case, c.rhythm, [...c.dev].sort(), [...c.meds].sort(), curTx].join('|');
+  if (!force && key === picKey) return; picKey = key;
+  const body = p.querySelector('.eb'); body.innerHTML = '';
+  const tg = together(c);
+  body.append(el('p', {class:'small'}, 'Each item on its own, then what changes when they are combined. It updates as you change the case, rhythm, devices and drugs.'));
+  if (tg.length) { body.append(el('div', {class:'el'}, 'Putting it together (' + tg.length + ')'));
+    for (const r of tg) body.append(el('div', {class:'combo ' + r.lvl}, el('b', {}, (r.lvl === 'danger' ? '⚠ ' : r.lvl === 'caution' ? '! ' : '💡 ') + r.title), el('div', {}, r.text))); }
+  else body.append(el('p', {class:'small'}, 'No interactions flagged for this combination. Try adding a drug or device: for example diltiazem in the WPW case, or nitroglycerin in the inferior STEMI case.'));
+  const sec = (h, sub, items, fk) => { if (!items?.length) return; const d = el('details', {open:''}, el('summary', {}, el('b', {}, h), sub ? el('span', {class:'small'}, ' · ' + sub) : null), el('ul', {class:'tid'}, items.map(x => el('li', {}, x))));
+    if (fk) d.append(el('button', {class:'btn sm', on:{click:() => focusOn(fk, h, true)}}, '👁 Show where')); body.append(d); };
+  const sc = SCEN.find(x => x.id === c.case); if (sc && c.case !== 'normal') sec('Case: ' + sc.title, curTx >= 0 ? 'after ' + sc.tx[curTx].label : '', PEARL.case[c.case]?.tid, PEARL.case[c.case]?.focus);
+  sec('Rhythm: ' + RHYTHMS[c.rhythm].name, (eng.hrNow() || 0) + ' a minute', PEARL.rhythm[c.rhythm]?.tid, PEARL.rhythm[c.rhythm]?.focus);
+  for (const d of c.dev) sec('Device: ' + (DEVNAME[d] || d), '', PEARL.dev[d]?.tid, d === 'ppm' ? 'ppmV' : d);
+  for (const id of c.meds) { const m = MEDS.find(x => x.id === id); sec('Drug: ' + m.name, m.dose, [m.use, ...(PEARL.med[id] || []), 'Watch for: ' + m.watch]); }
 }
 function suggLabel(g) { const v = {front:'front view', '4ch':'four-chamber cut', lax:'long-axis cut', sax:'short-axis cut', valve:'valve plane', open:'open front', axial:'CT slice', back:'back view', apex:'apex view', peview:'pulmonary arteries'}[g.view] || 'suggested view';
   return [v, g.see ? 'see-through' : '', g.cond ? 'conduction system' : '', g.dev ? 'pacemaker leads' : '', g.slow ? 'half speed' : '', g.flow ? 'blood flow' : ''].filter(Boolean).join(', '); }
@@ -625,8 +721,8 @@ function toggleMed(id) {
   }
   if (!ARREST.includes(eng.rhythm)) recalcMeds();
   note.innerHTML = msgs.join('<br>') || (starting ? m.name + ' started.' : m.name + ' stopped.');
-  if (starting) explain({title:m.name, what:m.rec + '. ' + m.use, look:msgs.length ? msgs.map(x => x.replace(/<[^>]+>/g, '')) : ['Watch the blood pressure, heart rate and the strength of the beat', 'The Meds tab table shows before and after values'], tip:'Watch for: ' + m.watch, sugg:{view:'front', see:false, label:'Heart and monitor'}});
-  medTable();
+  if (starting) explain({title:m.name, what:m.rec + '. ' + m.use, pearls:PEARL.med[id], look:msgs.length ? msgs.map(x => x.replace(/<[^>]+>/g, '')) : ['Watch the blood pressure, heart rate and the strength of the beat', 'The Meds tab table shows before and after values'], tip:'Watch for: ' + m.watch, sugg:{view:'front', see:false, label:'Heart and monitor'}});
+  medTable(); refreshPicture();
 }
 function recalcMeds() {
   if (!medBase) return;
@@ -694,5 +790,47 @@ function frontFacing(h) { const n = h.face.normal.clone().transformDirection(h.o
 
 function open12() {
   $('#m12').classList.add('on'); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (cur ? cur.title : RHYTHMS[eng.rhythm].name);
+  let r = $('#m12read'); if (!r) { r = el('div', {id:'m12read'}); $('#m12 .box').append(r); }
+  r.innerHTML = ''; const rd = read12();
+  r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this ECG'), el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart')),
+    el('ul', {}, rd.map(x => el('li', {html:x}))));
   requestAnimationFrame(() => draw12($('#c12'), eng));
+}
+// systematic read of the current 12-lead, calculated from the same heart vector that draws it
+function read12() {
+  const out = [], r = eng.rhythm, m = eng.mods, hr = eng.hrNow();
+  out.push(`<b>Rate and rhythm:</b> ${['vf', 'asys'].includes(r) ? 'no organised rate' : hr + ' a minute'}, ${RHYTHMS[r].name}.`);
+  const b = [...eng.beats].reverse().find(x => x.q !== null && x.q < eng.t - 0.6);
+  if (b && !['vf', 'asys', 'tdp'].includes(r)) {
+    let sx = 0, sy = 0; for (let x = 0; x < (b.wide || m.wideQRS || m.lbbb || m.rbbb ? 0.16 : 0.1); x += 0.002) { const D = eng.dip(b.q + x); sx += D[0]; sy += D[1]; }
+    const ax = Math.round(Math.atan2(-sy, sx) * 180 / Math.PI);
+    const axTxt = ax >= -30 && ax <= 90 ? 'normal' : ax < -30 && ax >= -90 ? 'left axis deviation' : ax > 90 && ax <= 180 ? 'right axis deviation' : 'extreme (northwest) axis';
+    out.push(`<b>Axis:</b> about ${ax}° (${axTxt}). Quick check: QRS in lead I is ${sx > 0 ? 'positive' : 'negative'} and in aVF is ${-sy > 0 ? 'positive' : 'negative'}.`);
+    const wide = b.wide || m.wideQRS || m.lbbb || m.rbbb;
+    const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'vt' ? 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation' : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'hyperkalaemia widens the QRS' : m.delta ? 'pre-excitation (delta wave)' : r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
+    out.push(`<b>QRS:</b> ${wide ? 'wide (120 ms or more): ' + why : 'narrow (under 120 ms): normal conduction through the His-Purkinje system'}.`);
+    if (!wide && b.p != null) out.push(`<b>PR:</b> about ${Math.round((b.pr || 0.16) * 1000)} ms${b.pr > 0.2 ? ' (prolonged: first-degree block)' : m.delta ? ' (short, with a delta wave)' : ''}.`);
+    const rr = 60 / Math.max(eng.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) + 0.04, qtc = qt / Math.sqrt(rr);
+    if (!b.wide) out.push(`<b>QT:</b> about ${Math.round(qt * 1000)} ms, QTc about ${Math.round(qtc * 1000)} ms${qtc > 0.5 ? ' (long: torsades risk, check K, Mg and QT-prolonging drugs)' : qtc > 0.46 ? ' (borderline long)' : ''}.`);
+  }
+  if (eng.st?.v) {
+    const sv = eng.st.v.map(x => x * eng.st.m), up = [], dn = [];
+    for (const L of LEADS) { const v = leadOf(sv, L); if (v >= 0.1) up.push(L); else if (v <= -0.06) dn.push(L); }
+    out.push(`<b>ST segments:</b> elevation in ${up.join(', ') || 'none'}${dn.length ? '; depression in ' + dn.join(', ') : ''}. Pattern: ${eng.st.name}.` +
+      (eng.st.name.startsWith('inferior') ? ' III higher than II with depression in I suggests the RCA; get right-sided leads (V4R) for RV infarction.' : eng.st.name.startsWith('anterior') ? ' Elevation also in I and aVL means a proximal LAD occlusion (large territory).' : eng.st.name.startsWith('lateral') ? ' ST depression in V1 to V3 is the posterior wall: record V7 to V9.' : eng.st.name.startsWith('diffuse sub') ? ' Elevation in aVR with widespread depression: left main or three-vessel disease.' : ' Concave elevation in most leads with PR depression and PR elevation in aVR: pericarditis.'));
+  }
+  const extra = [];
+  if (m.peakedT) extra.push('tall, narrow, peaked T waves (hyperkalaemia)'); if (m.lvh) extra.push('LVH by voltage (S in V1 + R in V5 or V6 over 35 mm) with lateral strain'); if (m.s1q3t3) extra.push('S1 Q3 T3 and T inversion in V1 to V4: right heart strain (PE)');
+  if (m.invTV) extra.push('deep T inversion in V1 to V4 (Wellens pattern: critical proximal LAD stenosis)'); if (m.invT) extra.push('widespread T wave inversion'); if (m.lowVolt) extra.push('low voltage'); if (m.alternans) extra.push('electrical alternans: QRS height alternates beat to beat (large effusion)');
+  if (m.jwave) extra.push('Osborn (J) waves: hypothermia'); if (m.dig) extra.push('scooped ST depression ("reverse tick"): digoxin effect'); if (m.uWave) extra.push('U waves (low potassium)');
+  if (extra.length) out.push('<b>Other findings:</b> ' + extra.join('; ') + '.');
+  return out;
+}
+function show12OnHeart(on) {
+  L3.setOn(on); const b = $('#b12h'); if (b) b.setAttribute('aria-pressed', on);
+  if (!on) return;
+  if (S.see) toggleSee(false); goView('front'); setView('front', false, defaultDist() * 1.3);
+  explain({title:'12-lead ECG on the heart', what:'Each coloured arrow is the direction one lead looks from. The six limb leads lie in the frontal plane (I, II, III, aVR, aVL, aVF) and the six chest leads in the horizontal plane (V1 to V6). The white arrow is the heart\'s electrical vector right now, and its trail draws the P, QRS and T loops. A lead records an upward deflection when the vector points toward it, and a downward one when it points away.',
+    look:['Inferior (II, III, aVF) orange · septal (V1, V2) blue · anterior (V3, V4) purple · lateral (I, aVL, V5, V6) green · aVR grey', 'Watch the QRS loop swing toward II and V5: that is why the QRS is tallest there', 'Labels turn red where the ST is raised and blue where it is depressed (try an anterior or inferior STEMI case)', 'Tap a lead below to see what it looks at'],
+    sugg:null, leads:true});
 }
