@@ -3489,6 +3489,71 @@ function imgCaption(){const c=$('#imgcap');if(!c)return;const S=SC,kd=S&&S.kind,
  r.addEventListener('click',e=>{const x=e.target.closest('[data-im]');if(!x)return;e.stopPropagation();IMG.m=x.dataset.im;localStorage.setItem('imgM',IMG.m);mark();SECI.tk='';if(typeof renderNow==='function')renderNow()});
  r.addEventListener('pointerdown',e=>e.stopPropagation())})();
 </script>
+<script>/* ===== trend.js: trend graphs in the Clinical tab, like an ICU flowsheet.
+   Every time the clinical numbers update, the values are recorded against time. "Show whole course" runs the scenario
+   ahead with the treatments given so far: solid line = what has happened, dashed = where it is heading. ===== */
+const TRD={pts:[],sig:'',open:localStorage.getItem('trOpen')!=='0'};
+/* [key, label, unit, threshold, threshold note, source] source: v = vitals box, r = table row, p = pupils */
+const TRM=[['GCS','GCS','',8,'8 or less: protect the airway','v'],['NIHSS','NIHSS','',null,'','v'],['ICP','ICP','mmHg',22,'treat above 22','v'],['CPP','CPP','mmHg',60,'keep 60 or more','r'],
+ ['MAP','MAP','mmHg',65,'keep 65 or more','v'],['BP','Systolic BP','mmHg',null,'','v'],['PUP','Pupils','mm',null,'','p'],['Core (irreversible)','Infarct core','mL',70,'large core above 70','r'],['Penumbra (salvageable)','Penumbra','mL',null,'','r'],
+ ['Hematoma volume','Hematoma','mL',30,'30 mL or more adds to the ICH score','r'],['Midline shift','Midline shift','mm',5,'over 5 mm: significant','r']];
+function trNum(s){const m=String(s).match(/-?\d+(\.\d+)?/);return m?+m[0]:null}
+function trRead(){const el=$('#clin');if(!el||!SC)return null;const o={};
+ el.querySelectorAll('.vit > div').forEach(d=>{const l=d.querySelector('small'),v=d.querySelector('strong');if(!l||!v)return;const n=trNum(v.textContent);if(n!=null)o[l.textContent.trim()]=n});
+ el.querySelectorAll('tr').forEach(r=>{const c=r.querySelectorAll('td');if(c.length<2)return;const k=c[0].textContent.trim();const n=trNum(c[1].textContent);if(n!=null&&!(k in o))o[k]=n});
+ const pt=el.querySelector('.pup');if(pt){const tx=pt.textContent;const R=tx.match(/Right\s+([\d.]+)\s*mm/),L=tx.match(/Left\s+([\d.]+)\s*mm/);if(R&&L){o.PUP_R=+R[1];o.PUP_L=+L[1]}}
+ return o}
+function trSig(){return (SC.id||SC.title||'')+'|'+(SC.events?SC.events.map(e=>e.type+'@'+Math.round(e.t)).join(','):'')}
+function trRec(pred){const S=SC;if(!S)return;const o=trRead();if(!o)return;const sig=trSig();
+ /* a treatment was added or undone: the old future no longer applies */
+ if(sig!==TRD.sig){TRD.pts=TRD.pts.filter(p=>p.t<=S.t&&!p.pred);TRD.sig=sig}
+ const t=S.t;TRD.pts=TRD.pts.filter(p=>Math.abs(p.t-t)>S.tmax/400);TRD.pts.push({t,o,pred:!!pred});TRD.pts.sort((a,b)=>a.t-b.t)}
+{const _c=clinical;clinical=function(){_c();if(TRD.busy)return;try{trRec(false);trMount();trDraw()}catch(e){console.warn(e)}}}
+{const _s=start;start=function(o){TRD.pts=[];TRD.sig='';return _s(o)}}
+/* run the course ahead without drawing the 3D view, then come back */
+function trWhole(){const S=SC;if(!S)return;const t0=S.t,n=36;TRD.busy=true;try{for(let i=0;i<=n;i++){const x=S.tmax*i/n;if(Math.abs(x-t0)<S.tmax/400)continue;S.t=x;paint();_trClin();trRec(x>t0)}}finally{S.t=t0;paint();TRD.busy=false}
+ if(typeof applyMass==='function')applyMass(false);clinical()}
+function _trClin(){const c=clinical;/* call the wrapped chain without recording twice */c()}
+/* ---- drawing ---- */
+const TRC={a:'#1f8fa8',b:'#d0731f',ink:'#1d2a33',mute:'#6b7a86',grid:'#e6e1d6',thr:'#b8475a'};
+function trMount(){const el=$('#clin');if(!el)return;let w=TRD.el;if(!w){w=TRD.el=document.createElement('div');w.id='trend';
+  w.innerHTML='<div class="trh"><button type="button" class="trt"></button><button type="button" class="trw" title="Run the scenario ahead with the treatments given so far">Show whole course</button></div><div class="trg"></div><div class="trn">Solid: what has happened. Dashed: where it is heading with the treatments so far.</div><div class="trtip"></div>';
+  w.querySelector('.trt').onclick=()=>{TRD.open=!TRD.open;localStorage.setItem('trOpen',TRD.open?'1':'0');trDraw()};w.querySelector('.trw').onclick=()=>trWhole()}
+ const anchor=el.querySelector('.pup')||el.querySelector('.vit');if(!anchor){w.style.display='none';return}w.style.display='';if(anchor.nextSibling!==w)anchor.parentNode.insertBefore(w,anchor.nextSibling)}
+function trSeries(){const have=new Set();for(const p of TRD.pts)for(const k in p.o)have.add(k);const out=[];
+ for(const m of TRM){if(m[0]==='PUP'){if(have.has('PUP_L'))out.push(m)}else if(have.has(m[0]))out.push(m)}return out.slice(0,8)}
+function trDraw(){const w=TRD.el;if(!w||w.style.display==='none')return;const S=SC;const tt=w.querySelector('.trt');tt.textContent=(TRD.open?'▾':'▸')+' Trends over time';const g=w.querySelector('.trg');
+ w.querySelector('.trw').style.display=TRD.open?'':'none';w.querySelector('.trn').style.display=TRD.open&&TRD.pts.some(p=>p.pred)?'':'none';g.style.display=TRD.open?'':'none';if(!TRD.open||!S)return;
+ const ms=trSeries();if(TRD.pts.length<2){g.innerHTML='<p class="note">Play the scenario or press "Show whole course" to draw the trends.</p>';return}
+ const keys=ms.map(m=>m[0]).join(',');if(g.dataset.k!==keys){g.dataset.k=keys;g.innerHTML=ms.map(m=>`<div class="trc" data-k="${esc(m[0])}"><div class="trl"><b>${esc(m[1])}</b><span></span></div><canvas></canvas></div>`).join('')}
+ g.querySelectorAll('.trc').forEach(c=>{const m=ms.find(x=>x[0]===c.dataset.k);trPlot(c,m)})}
+function trVals(m){return m[0]==='PUP'?[['L',p=>p.o.PUP_L,TRC.a],['R',p=>p.o.PUP_R,TRC.b]]:[[m[1],p=>p.o[m[0]],TRC.a]]}
+function trPlot(card,m){const cv=card.querySelector('canvas');const W=card.clientWidth||150,H=86,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px'}
+ const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);const S=SC,P=TRD.pts,ser=trVals(m);
+ let lo=Infinity,hi=-Infinity;for(const p of P)for(const s of ser){const v=s[1](p);if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}if(m[3]!=null){lo=Math.min(lo,m[3]);hi=Math.max(hi,m[3])}
+ if(m[0]==='GCS'){lo=3;hi=15}else if(m[0]==='PUP'){lo=Math.min(lo,1);hi=Math.max(hi,8)}else{lo=Math.min(lo,0);const pad=(hi-lo)*0.12||1;hi+=pad}
+ const L=4,R=W-4,T=6,B=H-14;const X=t=>L+(R-L)*t/S.tmax,Y=v=>B-(B-T)*(v-lo)/((hi-lo)||1);
+ x.strokeStyle=TRC.grid;x.lineWidth=1;x.beginPath();x.moveTo(L,B+0.5);x.lineTo(R,B+0.5);x.stroke();
+ if(m[3]!=null){x.save();x.setLineDash([3,3]);x.strokeStyle=TRC.thr;x.beginPath();x.moveTo(L,Math.round(Y(m[3]))+0.5);x.lineTo(R,Math.round(Y(m[3]))+0.5);x.stroke();x.restore();x.fillStyle=TRC.mute;x.font='10px "Source Sans 3",sans-serif';x.textBaseline='bottom';const ty=Y(m[3]);const tl=String(m[3]);x.fillText(tl,L+2,ty>T+12?ty-1:ty+12)}
+ x.fillStyle=TRC.mute;x.font='10px "Source Sans 3",sans-serif';x.textBaseline='top';x.fillText(fmtT(0),L,B+2);const te=fmtT(S.tmax);x.fillText(te,R-x.measureText(te).width,B+2);
+ for(const s of ser){const pts=P.map(p=>[p.t,s[1](p),p.pred]).filter(q=>q[1]!=null);x.lineWidth=2;x.lineJoin='round';x.strokeStyle=s[2];
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];x.setLineDash(b[2]?[4,3]:[]);x.beginPath();x.moveTo(X(a[0]),Y(a[1]));x.lineTo(X(b[0]),Y(b[1]));x.stroke()}x.setLineDash([])}
+ /* now */const xn=Math.round(X(S.t))+0.5;x.strokeStyle=TRC.ink;x.globalAlpha=0.35;x.lineWidth=1;x.beginPath();x.moveTo(xn,T-4);x.lineTo(xn,B);x.stroke();x.globalAlpha=1;
+ const cur=P.reduce((a,p)=>!a||Math.abs(p.t-S.t)<Math.abs(a.t-S.t)?p:a,null);
+ for(const s of ser){const v=cur&&s[1](cur);if(v==null)continue;x.fillStyle=s[2];x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(X(cur.t),Y(v),4,0,7);x.fill();x.stroke()}
+ const sp=card.querySelector('.trl span');if(m[0]==='PUP')sp.innerHTML=cur?`<i style="color:${TRC.a}">●</i> L ${cur.o.PUP_L} <i style="color:${TRC.b}">●</i> R ${cur.o.PUP_R} mm`:'';else sp.textContent=cur?`${cur.o[m[0]]}${m[2]?' '+m[2]:''}`:'';
+ card.title=m[4]?m[1]+': '+m[4]:'';
+ cv.onpointermove=e=>{const r=cv.getBoundingClientRect();const tq=(e.clientX-r.left-L)/(R-L)*S.tmax;const p=P.reduce((a,q)=>!a||Math.abs(q.t-tq)<Math.abs(a.t-tq)?q:a,null);if(!p)return;
+  const tip=$('#trend .trtip');tip.innerHTML=`<b>${esc(fmtT(p.t))}</b>${p.pred?' (ahead)':''}<br>`+ser.map(s=>`${esc(s[0])}: ${s[1](p)??'–'}${m[2]?' '+esc(m[2]):''}`).join('<br>')+(m[4]?`<br><span>${esc(m[4])}</span>`:'');
+  const wr=$('#trend').getBoundingClientRect();tip.style.display='block';tip.style.left=Math.min(wr.width-150,Math.max(0,e.clientX-wr.left+10))+'px';tip.style.top=(e.clientY-wr.top+12)+'px'};
+ cv.onpointerleave=()=>{$('#trend .trtip').style.display='none'}}
+(()=>{const st=document.createElement('style');st.textContent=`#trend{position:relative;margin:10px 0 4px}#trend .trh{display:flex;align-items:center;gap:6px}
+#trend .trt{background:none;border:0;font:700 14px/1.2 "Source Sans 3",sans-serif;color:inherit;cursor:pointer;padding:4px 0}#trend .trw{margin-left:auto;font-size:12px;padding:4px 9px;border-radius:7px;border:1px solid #1f8fa8;background:#fff;color:#16708a;cursor:pointer}
+#trend .trg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}#trend .trc{border:1px solid #e3dccd;border-radius:8px;padding:5px 6px 2px;background:#fff}
+#trend .trl{display:flex;justify-content:space-between;font-size:12px;color:#1d2a33;gap:4px}#trend .trl span{color:#4a5a66;white-space:nowrap}#trend .trl i{font-style:normal}#trend canvas{display:block;touch-action:pan-y}
+#trend .trn{font-size:11.5px;color:#6b7a86;margin-top:4px}#trend .trtip{position:absolute;display:none;pointer-events:none;z-index:5;background:#13202b;color:#eef5fa;font-size:12px;line-height:1.35;padding:5px 7px;border-radius:6px;max-width:170px}#trend .trtip span{color:#a9c2cf}`;document.head.appendChild(st)})();
+addEventListener('resize',()=>{const g=$('#trend .trg');if(g){g.dataset.k='';trDraw()}});
+</script>
 
 <script src="../nav.js" defer></script>
 </body></html>
