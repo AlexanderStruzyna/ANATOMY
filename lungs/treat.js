@@ -2,10 +2,10 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js?v=3';
-import {VS} from './path.js?v=3';
-import {TX, ramp} from './tx.js?v=3';
-import {CASES, VENT_ACTIONS} from './cases.js?v=3';
+import {Sx, onVent, estPplat} from './phys.js?v=4';
+import {VS} from './path.js?v=4';
+import {TX, ramp} from './tx.js?v=4';
+import {CASES, VENT_ACTIONS} from './cases.js?v=4';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -92,6 +92,12 @@ const LIMIT = {easy:0, medium:480, extreme:420};
 const DECLINE = {easy:0, medium:0.0012, extreme:0.003};
 let T = null, APP = null, pane = null;
 
+// a short summary of the running challenge for the floating Treatments box
+export function treatState() {
+  if (!T || T.over) return null;
+  const keys = T.c.key, nx = keys.find(k => !T.done.has(k));
+  return {lvl:T.lvl, s:score(), done:T.done.size, n:keys.length, t:fmtT(T.t), lim:LIMIT[T.lvl] ? fmtT(LIMIT[T.lvl]) : '', ev:T.ev?.e.msg || '', hint:T.lvl === 'easy' && nx ? nameOf(nx) + ': ' + (WHY[nx] || '') : '', stable:T.stableT > 0 && T.done.size === keys.length ? Math.floor(T.stableT) : 0, doneKeys:[...T.done]};
+}
 export function score() {
   if (Sx.arrest) return 0;
   let s = 100;

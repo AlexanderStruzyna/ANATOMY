@@ -15,7 +15,7 @@ button,select,input{font:inherit;color:inherit}
 header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:10px max(2vw,14px) 6px;padding-right:150px}
 header h1{font-size:clamp(20px,2.3vw,27px);line-height:1.15;margin:0;font-weight:700}
 header p{margin:0;color:var(--mute);font-size:14px}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,450px);gap:12px;padding:0 max(2vw,14px) 14px;height:calc(100vh - 54px);height:calc(100dvh - 54px);min-height:640px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--aw,minmax(340px,450px));gap:12px;padding:0 max(2vw,14px) 14px;height:calc(100vh - 54px);height:calc(100dvh - 54px);min-height:640px}
 .stagecol{display:flex;flex-direction:column;gap:7px;min-height:0}
 #stage{position:relative;flex:1;min-height:260px;border-radius:12px;overflow:hidden;background:#0b0e12;border:1px solid var(--line)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -40,7 +40,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #cutrow{display:none;align-items:center;gap:8px;font-size:14px;color:var(--mute)}#cutrow.on{display:flex}#cutrow input{flex:1;accent-color:var(--acc)}
 #monrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;flex:none}
 body.novent #monrow{grid-template-columns:1fr}body.novent #ventbox{display:none}
-.mon{position:relative;height:196px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05080a}
+.mon{position:relative;height:var(--mh,196px);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05080a}
 .mon canvas{width:100%;height:100%;display:block}
 #ventbox{background:#071016;border-color:#1d3a46}
 .mon .ctl{position:absolute;right:6px;top:4px;display:flex;gap:5px;z-index:2}
@@ -49,7 +49,7 @@ body.novent #monrow{grid-template-columns:1fr}body.novent #ventbox{display:none}
 #alarm{position:absolute;left:8px;top:6px;z-index:3;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;display:none;max-width:calc(100% - 150px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #alarm.on{display:block;animation:blink 1s steps(2) infinite}#alarm.hi{background:#c0281c;color:#fff}#alarm.med{background:#e0a020;color:#1b1200}
 @keyframes blink{50%{opacity:.55}}
-aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0}
+aside{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0}
 .tabs{display:flex;border-bottom:1px solid var(--line);flex:none;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tab{flex:1 0 auto;min-width:max-content;background:none;border:0;border-bottom:3px solid transparent;padding:10px 9px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
@@ -113,6 +113,19 @@ body.bare #views,body.bare #cuts,body.bare #tools,body.bare #cutrow,body.bare #m
 body.bare .wrap{height:100vh;height:100dvh;padding:6px}body.bare #stage{height:auto;flex:1}
 @media (max-width:960px){body.bare #stage{height:calc(100svh - 12px);flex:none}}
 #lens{position:absolute;left:8px;right:8px;top:8px;z-index:5;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:none}#lens .btn{pointer-events:auto;min-height:34px;padding:4px 10px;font-size:13.5px;background:rgba(14,30,38,.88)!important}#lens::-webkit-scrollbar{display:none}#lens .btn{flex:none;background:#14232b;border-color:#2a4a58}#lens .btn[aria-pressed=true]{background:var(--acc)!important;border-color:var(--acc);color:#04222b}
+#asplit{position:absolute;left:-9px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:5;touch-action:none}#asplit:hover{background:linear-gradient(90deg,transparent 3px,#2bc4e0 3px 6px,transparent 6px)}
+#ssplit{position:absolute;left:0;right:0;bottom:0;height:12px;cursor:row-resize;z-index:5;touch-action:none;background:linear-gradient(transparent 4px,rgba(127,211,230,.35) 4px 6px,transparent 6px);opacity:.6}#ssplit:hover{opacity:1}
+#agrip{display:none;align-self:center;padding:0 8px;color:#6aa9b8;font-size:20px;cursor:grab;touch-action:none;user-select:none}
+#arsz{display:none}#pick .rsz,#look .rsz{width:22px;height:22px}#look{pointer-events:auto}
+body.float .wrap{grid-template-columns:1fr}
+body.float aside{position:fixed;right:14px;top:70px;width:min(400px,calc(100vw - 20px));height:min(72vh,720px);z-index:40;box-shadow:0 12px 34px rgba(0,0,0,.6);border-color:#2f6f80;background:rgba(18,25,33,.97)}
+body.float #agrip,body.float #arsz{display:block}body.float #asplit{display:none}body.float .pane{overflow:auto}
+body.float #bmenu{display:none!important}body.full.float aside{display:flex}
+@media (max-width:960px){body.float aside{left:6px;right:6px;top:auto;bottom:6px;width:auto;height:52vh;min-height:0}}
+.txnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0 6px}.txnums div{background:#0b141a;border:1px solid #1a2c36;border-radius:7px;padding:2px 6px;display:flex;justify-content:space-between;gap:4px;font-size:.9em}
+.txnums .bad b{color:#ff8a7a}.txnums .ok b{color:#7fe0a8}.txnums span{color:var(--mute)}
+@media (min-width:641px){#popX{top:110px;width:min(400px,calc(100vw - 24px))}}@media (max-width:640px){#popX{max-height:46vh}}
+#popX .tx .btn{font-size:.92em;min-height:34px}
 #l-show{background:#1f6f4a!important;border-color:#2f9a68!important;color:#fff}
 #look{position:absolute;left:10px;right:110px;bottom:40px;z-index:4;display:none;background:rgba(8,14,18,.9);border:1px solid #3a7a8a;border-left:4px solid #ffd166;border-radius:10px;padding:6px 34px 6px 10px;font-size:14px;line-height:1.4;max-height:40%;overflow:auto}
 #look.on{display:block}#look b{color:#ffe08a}#look .x{position:absolute;right:2px;top:0;background:none;border:0;color:#cfd8e1;font-size:20px;width:30px;height:30px;cursor:pointer}
@@ -160,12 +173,12 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
   <div class="stagecol">
     <div id="stage"><div id="load"><div>Loading the 3D chest&hellip;<div class="bar"><i id="lbar"></i></div></div></div>
       <div id="chip"></div><div id="pos"></div><div id="labels"></div><div id="err"></div>
-      <div id="pick"><button class="x" aria-label="Close">&times;</button><h3></h3><p class="d"></p><div class="row bar"></div></div>
+      <div id="pick"><button class="x" aria-label="Close">&times;</button><h3></h3><p class="d"></p><div class="row bar"></div><div class="rsz" aria-hidden="true"></div></div>
       <button id="bmenu" aria-label="Open the case menu">☰ Menu</button>
-      <div id="look"><span class="lt"></span><button class="x" aria-label="Hide this note">&times;</button></div>
+      <div id="look"><span class="lt"></span><button class="x" aria-label="Hide this note">&times;</button><div class="rsz" aria-hidden="true"></div></div>
       <div id="vqkey"><b>V/Q map</b><span><i style="background:#38b85c"></i>matched</span><span><i style="background:#c81a52"></i>low V/Q, shunt (blood, no air)</span><span><i style="background:#3373f2"></i>dead space (air, no blood)</span></div>
       <button id="bbare" aria-pressed="false">▣ Hide controls</button><button id="bbig" aria-pressed="false">⛶ Full view</button>
-      <div class="bar" id="lens"></div></div>
+      <div class="bar" id="lens"></div><div id="ssplit" title="Drag to resize the 3D view" aria-hidden="true"></div></div>
     <div id="qtx"></div>
     <div class="bar" id="views"><span class="lab">View</span></div>
     <div class="bar" id="cuts"><span class="lab">Slice</span></div>
@@ -177,7 +190,9 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
     </div>
   </div>
   <aside>
+    <div id="asplit" title="Drag to resize the panel" aria-hidden="true"></div><div class="rsz" id="arsz" aria-hidden="true"></div>
     <div class="tabs" role="tablist">
+      <span id="agrip" title="Drag to move the menu">⠿</span>
       <button class="dx" aria-label="Close the menu">✕</button>
       <button class="tab" role="tab" data-p="cases" aria-selected="true">Cases</button>
       <button class="tab" role="tab" data-p="vent">Ventilator</button>
@@ -196,9 +211,10 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
 </div>
 <div class="pop" id="popT"><div class="eh"><span class="grip">⠿</span><span class="et"></span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popV"><div class="eh"><span class="grip">⠿</span><span class="et">Ventilator</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popX"><div class="eh"><span class="grip">⠿</span><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popH" style="width:min(420px,calc(100vw - 24px))"><div class="eh"><span class="grip">⠿</span><span class="et">Heart–lung</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popAl" style="width:min(460px,calc(100vw - 24px));max-height:min(86vh,760px)"><div class="eh"><span class="grip">⠿</span><span class="et">Alveoli</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popA" style="left:auto;right:16px"><div class="eh"><span class="grip">⠿</span><span class="et">Arterial blood gas</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=3"></script>
-<script src="nav.js?v=3" defer></script>
+<script type="module" src="ui.js?v=4"></script>
+<script src="nav.js?v=4" defer></script>
 </body></html>
