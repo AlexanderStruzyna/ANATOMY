@@ -1,19 +1,19 @@
-import * as C from './core.js?v=16';
-import * as FX from './fx.js?v=16';
-import {buildIndex, search, esc, highlight} from './search.js?v=16';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=16';
-import {INFO, infoFor} from './anatomy.js?v=16';
-import {describe, story, viewsFor} from './views.js?v=16';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=16';
-import {IMG, imgKey, imgFits} from './images.js?v=16';
-import {TXG} from './txguide.js?v=16';
-import {txPic} from './txpics.js?v=16';
-import {OIPIC} from './oipics.js?v=16';
+import * as C from './core.js?v=17';
+import * as FX from './fx.js?v=17';
+import {buildIndex, search, esc, highlight} from './search.js?v=17';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=17';
+import {INFO, infoFor} from './anatomy.js?v=17';
+import {describe, story, viewsFor} from './views.js?v=17';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=17';
+import {IMG, imgKey, imgFits} from './images.js?v=17';
+import {TXG} from './txguide.js?v=17';
+import {txPic} from './txpics.js?v=17';
+import {OIPIC} from './oipics.js?v=17';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=16';
+import {initBuilder} from './builder.js?v=17';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -382,4 +382,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=16');
+import('./explore.js?v=17').then(() => import('./drag.js?v=17'));

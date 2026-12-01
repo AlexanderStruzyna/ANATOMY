@@ -170,6 +170,7 @@ body.isfull{overflow:hidden}
   #pick{top:auto;bottom:10px;max-height:45%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.dgrip{height:16px;width:64px;margin:-6px auto 2px;cursor:grab;touch-action:none;position:relative;flex:none}.dgrip::after{content:'';position:absolute;left:14px;right:14px;top:6px;height:4px;border-radius:2px;background:#6b7c8f}.dgrip:hover::after{background:#9fb2c6}.dragging{user-select:none;opacity:.92;box-shadow:0 10px 30px #000a!important}.dragging .dgrip{cursor:grabbing}#inset:not(.over) .dgrip,#tools.below .dgrip{display:none}#pick,#inset.over,#tools:not(.below){cursor:default}
 </style></head><body>
 <header><h1>Musculoskeletal injury simulator</h1><p>Real 3D bones, muscles, tendons and ligaments. Search a scenario, then move the slider to watch the injury happen.</p></header>
 <div class="wrap">
@@ -222,5 +223,5 @@ body.isfull{overflow:hidden}
   </aside>
 </div>
 <footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
-<script type="module" src="ui.js?v=16"></script>
+<script type="module" src="ui.js?v=17"></script>
 </body></html>
