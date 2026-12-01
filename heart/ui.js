@@ -598,7 +598,7 @@ function explain({title, what, look, tip, sugg, leads, pearls}) {
     body.append(el('div', {class:'el'}, 'Tap a lead'), row, info); }
   const tg = together(ctxNow());
   if (tg.length) body.append(el('div', {class:'el'}, 'Putting it together'), el('div', {}, tg.slice(0, 4).map(r => el('div', {class:'combo ' + r.lvl}, el('b', {}, (r.lvl === 'danger' ? '⚠ ' : r.lvl === 'caution' ? '! ' : '💡 ') + r.title), el('div', {}, r.text)))),
-    tg.length > 4 ? el('button', {class:'btn sm', on:{click:() => openPicture()}}, 'See all ' + tg.length + ' in Clinical picture') : null);
+    tg.length > 4 ? el('button', {class:'btn sm', on:{click:() => openPicture()}}, 'See all ' + tg.length + ' in Clinical picture') : '');
   b.classList.add('on'); b.classList.remove('min');
   refreshPicture();
 }
@@ -662,7 +662,20 @@ function addResize(box) {
   h.addEventListener('pointermove', e => { if (!on) return; const r = box.getBoundingClientRect();
     box.style.width = Math.max(220, Math.min(innerWidth - r.left - 4, w0 + e.clientX - sx)) + 'px'; box.style.height = Math.max(110, Math.min(innerHeight - r.top - 4, h0 + e.clientY - sy)) + 'px';
     box.style.maxHeight = 'none'; box.style.maxWidth = 'none'; box.classList.add('sized'); });
-  const end = () => { on = false; }; h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  const end = () => { on = false; fitText(box); }; h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  // text grows and shrinks with the box, then shrinks further if needed so it all fits without scrolling
+  const base = parseFloat(getComputedStyle(box).fontSize) || 14; box.dataset.fbase = base;
+  new ResizeObserver(() => fitText(box)).observe(box);
+  new MutationObserver(() => { if (box.classList.contains('sized')) requestAnimationFrame(() => fitText(box)); }).observe(box, {childList:true, subtree:true});
+}
+function fitText(box) {
+  if (!box.classList.contains('sized') || box.classList.contains('min') || box._fitting) return;
+  box._fitting = true;
+  const base = +box.dataset.fbase || 14, w = box.getBoundingClientRect().width, eb = box.querySelector('.eb');
+  let f = Math.max(11, Math.min(26, base * w / 360));
+  box.style.fontSize = f + 'px';
+  if (eb) for (let i = 0; i < 24 && eb.scrollHeight > eb.clientHeight + 1 && f > 11; i++) { f -= 0.5; box.style.fontSize = f + 'px'; }
+  setTimeout(() => { box._fitting = false; }, 0);
 }
 // enlarge the heart view: shrink the side panel, monitor and buttons
 function setBig(on) { document.body.classList.toggle('big', on); document.querySelectorAll('[data-big]').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? '⤡ Smaller heart' : '⤢ Enlarge heart'; });
