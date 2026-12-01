@@ -4,7 +4,7 @@ Run before publishing: python3 stamp.py <version>. The big body.js, three.js and
 import re, sys, pathlib
 v = sys.argv[1]
 here = pathlib.Path(__file__).parent
-KEEP = {'body.js', 'three.module.min.js', 'OrbitControls.js'}
+KEEP = {'body.js', 'three.module.min.js'}
 pat = re.compile(r"(['\"])\./([\w-]+\.(?:js|json))(?:\?v=[\w.]+)?\1")
 def sub(m):
     name = m.group(2)
