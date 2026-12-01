@@ -59,6 +59,21 @@ export function build() {
   icd.add(tube(vp.slice(6), 0.15, mat(0x55606c, {metalness:0.7})));    // shock coil in the RV
   icd.add(tube([...vp.slice(0, 6), V(-1.6, -1.6, -1.6), V(1.0, -1.7, -2.6), V(3.2, -1.0, -2.0), V(4.4, -2.0, -0.6)], 0.07, mat(0xf2d34a)));
   tag(icd, 'ICD with RV shock coil, and a CRT lead through the coronary sinus to the LV'); X.icd = icd;
+  X.tips = {rv:vp[vp.length - 1].clone(), lv:V(4.4, -2.0, -0.6), epiA:ra.clone(), epiV:rv.clone(), tcp:cLV.clone().lerp(cRV, 0.5)};
+  // permanent dual-chamber pacemaker: generator in a left infraclavicular pocket, RA lead hooked into the right atrial appendage, RV lead at the apex
+  const pm = group('Permanent pacemaker');
+  const gen = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.7, 40), steel); gen.position.set(7.5, 11.2, 4.6); gen.rotation.set(Math.PI / 2, 0, 0.2); gen.scale.set(1, 1, 0.85); pm.add(gen);
+  const hdr = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 0.6), mat(0xdfe8ee, {transparent:true, opacity:0.85})); hdr.position.set(6.3, 12.6, 4.6); pm.add(hdr);
+  const venous = [V(6.2, 12.4, 4.4), V(3, 11.5, 2), V(-2.5, 10.5, 0.5), V(-3.8, 8, -0.6), V(-3.6, 5, -0.6)];
+  const raTip = cRA.clone().add(V(0.9, 1.7, 1.5));
+  const rvTip = apex.clone().lerp(cRV, 0.3);
+  pm.add(tube([...venous, cRA.clone().add(V(-0.1, 0.4, 0.2)), cRA.clone().add(V(0.3, -0.6, 0.9)), cRA.clone().add(V(0.8, 0.4, 1.6)), raTip], 0.08, mat(0xe0e6ec), 140));
+  pm.add(tube([...venous, cRA.clone().add(V(0.2, 0.2, 0.3)), L('TV').add(V(0.3, -0.2, 0.4)), cRV.clone().add(V(0.6, -1.8, 0.4)), rvTip], 0.08, mat(0xb9c6d4), 140));
+  for (const t of [raTip, rvTip]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), steel); m.position.copy(t); pm.add(m); }
+  tag(pm, 'Permanent dual-chamber pacemaker: generator under the left collarbone, atrial lead in the right atrial appendage, ventricular lead at the RV apex'); X.ppm = pm;
+  Object.assign(X.tips, {ppmA:raTip.clone(), ppmV:rvTip.clone()});
+  // flashes at the active lead tips
+  X.flash = {}; for (const k of ['A', 'V', 'L']) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshBasicMaterial({color:0xfff2a0, transparent:true, opacity:0, depthTest:false, blending:THREE.AdditiveBlending})); f.renderOrder = 31; get().root.add(f); X.flash[k] = f; }
   // defibrillator pads (anterolateral) floating where the chest wall is
   const pads = group('Defibrillator pads');
   const pad = (p, rot) => { const m = new THREE.Mesh(new THREE.BoxGeometry(4.2, 5.4, 0.25), mat(0xf4f4f0, {roughness:0.8})); m.position.copy(p); m.rotation.set(0, rot, 0); const g2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.3, 0.27), mat(0x7a8590, {metalness:0.5})); g2.position.copy(p); g2.rotation.copy(m.rotation); pads.add(m, g2); };
@@ -127,7 +142,7 @@ export function buildSurgery() {
   tag(cp, 'Cardiopulmonary bypass: aortic cannula (red), venous cannula (blue), cross-clamp and cardioplegia line'); X.cpb = cp;
 }
 
-export const DEV2 = {cabg:'cabg', swires:'swires', cpb:'cpb', chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd'};
+export const DEV2 = {ppm:'ppm', cabg:'cabg', swires:'swires', cpb:'cpb', chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd'};
 export function show(list) { const w = new Set(list || []); for (const k of Object.keys(DEV2)) if (X[k]) X[k].visible = w.has(k) && S.layer.dev; }
 // shock: pads appear, a flash crosses the chest
 export function shockFx() {

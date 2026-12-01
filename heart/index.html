@@ -91,7 +91,28 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
 }
 .cimg{margin:10px 0;background:#0f151b;border:1px solid var(--line);border-radius:10px;padding:8px}.cimg img{width:100%;max-height:300px;object-fit:contain;background:#fff;border-radius:6px;cursor:zoom-in;display:block}.cimg figcaption{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.4}.cimg figcaption b{color:var(--ink);font-size:13.5px}.cimg a{color:#7fd3e6}.cimg.zoom{position:fixed;inset:0;z-index:90;margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:rgba(5,8,10,.96)}.cimg.zoom img{max-height:82vh;cursor:zoom-out}
 #medtab td:nth-child(3){font-weight:700;font-size:15px;color:var(--ink);text-align:right}#medtab td:nth-child(3).hi{color:#ff8a7a}#medtab td:nth-child(3).lo{color:#7fb6ff}#medtab td:nth-child(2){color:var(--mute);text-align:right}
+#devmenu{position:fixed;right:16px;top:84px;width:min(360px,calc(100vw - 24px));max-height:min(70vh,600px);display:none;flex-direction:column;background:rgba(10,15,20,.96);border:1px solid #2f6f80;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:41;font-size:14px}
+#devmenu.on{display:flex}#devmenu .eh{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 10px;border-bottom:1px solid #22303b;user-select:none}#devmenu .grip{color:#6aa9b8}#devmenu .et{flex:1}
+#devmenu .ex{background:none;border:0;color:#cfd8e1;font-size:22px;width:36px;height:32px;cursor:pointer}#devmenu .eb{padding:6px 10px 12px;overflow:auto}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dchip{display:flex;align-items:center;gap:8px;text-align:left;min-height:42px}.dchip .sw{width:14px;height:14px;border-radius:4px;flex:none;box-shadow:0 0 6px currentColor}
+@media (max-width:520px){#devmenu{top:auto;bottom:10px;right:12px;max-height:55vh}}
+#phase{position:absolute;left:10px;bottom:10px;background:rgba(8,12,16,.85);border:1px solid #2a3542;border-radius:10px;padding:6px 10px;font-size:12.5px;line-height:1.45;z-index:3;pointer-events:none}#phase .op{color:#5cff9d}#phase .cl{color:#ff8a7a}
+#explain{position:fixed;left:16px;top:84px;width:min(360px,calc(100vw - 24px));max-height:min(60vh,520px);display:none;flex-direction:column;background:rgba(10,15,20,.96);border:1px solid #2f6f80;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:40;font-size:14px}
+#explain.on{display:flex}#explain .eh{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 10px;border-bottom:1px solid #22303b;user-select:none}
+#explain .grip{color:#6aa9b8;font-size:16px}#explain .et{flex:1;font-size:15px;line-height:1.25}
+#explain .emin,#explain .ex{background:none;border:0;color:#cfd8e1;font-size:22px;width:36px;height:32px;cursor:pointer;flex:none}
+#explain .eb{padding:6px 12px 12px;overflow:auto}#explain .eb p{margin:6px 0;color:#d6dee6;line-height:1.45}#explain .eb ul{margin:4px 0 6px 18px;padding:0}#explain .eb li{margin:3px 0;color:#d6dee6}
+#explain .el{color:#7fd3e6;font-weight:600;font-size:13px;margin-top:6px}#explain .esug{margin-top:8px;width:100%;background:#123b46;border-color:#2bc4e0}
+#explain.min .eb{display:none}#pick h3{cursor:grab;touch-action:none}#m12cap{cursor:grab;touch-action:none}
+@media (max-width:520px){#explain{top:auto;bottom:10px;left:12px;max-height:45vh}}
 .medrow{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.medrow .more{padding:6px 10px}.medrow .eff{color:var(--mute);flex:1 1 140px}.meddet{flex-basis:100%;background:#0f151b;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.meddet div{margin:3px 0}
+
+.course{padding-left:1.2em;margin:.3em 0}.course li{margin:.45em 0;line-height:1.4}.course .when{color:#ffb86b}
+.course .btn.sm{display:block;margin:.3em 0 0;padding:.25em .6em;font-size:.85em}
+.drugs{display:grid;grid-template-columns:1fr;gap:.6em}.drugs h4{margin:.2em 0}.drugs ul{padding-left:1.1em;margin:0}.drugs li{margin:.3em 0;line-height:1.35}
+.drugs .use{border-left:3px solid #4ade80;padding-left:.5em}.drugs .avoid{border-left:3px solid #f87171;padding-left:.5em}
+.drugs .use h4{color:#4ade80}.drugs .avoid h4{color:#f87171}
+@media (max-width:700px){.drugs{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for ICU and NP study. Teaching model, not for clinical decisions.</p></header>
@@ -124,5 +145,5 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=4"></script>
+<script type="module" src="ui.js?v=6"></script>
 </body></html>

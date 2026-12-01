@@ -11,7 +11,12 @@ export const RHYTHMS = {
   tdp:{name:'Torsades de pointes', hr:230}, vf:{name:'Ventricular fibrillation', hr:0}, asys:{name:'Asystole', hr:0},
   pea:{name:'PEA (organised rhythm, no pulse)', hr:70}, vpace:{name:'Ventricular paced rhythm', hr:70},
   vpacefail:{name:'Pacemaker failure to capture', hr:70},
+  apace:{name:'Atrial paced rhythm (AAI)', hr:70}, ddd:{name:'Dual-chamber paced (DDD, AV sequential)', hr:70},
+  biv:{name:'Biventricular paced (CRT)', hr:70}, undersense:{name:'Pacemaker failure to sense', hr:72},
+  tcp:{name:'Transcutaneous pacing with capture', hr:70},
 };
+// rhythms that a pacemaker drives, and which chambers it paces (for the 3D lead tips and the device to show)
+export const PACED = {vpace:{v:1}, vpacefail:{v:1}, apace:{a:1}, ddd:{a:1, v:1}, biv:{v:1, lv:1}, undersense:{v:1}, tcp:{v:1, tcp:1}};
 export const LEADS = ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
 // normal amplitudes (mV): P, Q, R, S, T
 const LA = {I:[.1,-.05,.6,-.1,.22], II:[.15,-.08,1.1,-.2,.3], III:[.06,-.05,.55,-.25,.12], aVR:[-.12,0,-.15,-.65,-.22],
@@ -60,12 +65,24 @@ export class Engine {
   }
   schedule() {
     const r = this.rhythm, rr = 60 / Math.max(this.hr, 1), jit = () => rr * rnd(-0.02, 0.02);
-    const push = b => { this.beats.push(Object.assign({p:null, q:null, wide:false, stroke:1, pace:0, amp:1, pr:0.16, tinv:false}, b)); };
+    const push = b => { this.beats.push(Object.assign({p:null, q:null, wide:false, stroke:1, pace:0, amp:1, alt:1, pr:0.16, tinv:false, spike:null}, b)); };
     const resp = Math.sin(2 * Math.PI * this.nextBeat * this.vit.rr / 60);
     if (r === 'vf' || r === 'asys') { this.nextBeat += 0.5; this.nextP = this.nextBeat; return; }
     if (r === 'chb') {           // atria and ventricles independent
       if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 82 + rnd(-.02, .02); }
       else { push({q:this.nextBeat, wide:true, stroke:0.75}); this.nextBeat += rr + rnd(-.03, .03); }
+      return;
+    }
+    if (r === 'undersense') {      // sinus rhythm at 60 continues; the pacemaker ignores it and fires at a fixed 72
+      if (this.nextP <= this.nextBeat) { const lastQ = Math.max(-1e9, ...this.beats.filter(b => b.q !== null).map(b => b.q)); const q = this.nextP + 0.16;
+        if (q - lastQ > 0.3) push({p:this.nextP, q, pr:0.16}); else push({p:this.nextP, q:null}); this.nextP += 1.0 + rnd(-.02, .02); }
+      else { const lastQ = Math.max(-1e9, ...this.beats.filter(b => b.q !== null).map(b => b.q)), q = this.nextBeat;
+        if (q - lastQ > 0.36) push({q, wide:true, pace:1, stroke:0.9}); else push({spike:q - 0.01}); this.nextBeat += rr; }
+      return;
+    }
+    if (r === 'tcp') {             // complete heart block underneath; the external pacer captures the ventricle
+      if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 82 + rnd(-.02, .02); }
+      else { push({q:this.nextBeat, wide:true, pace:1, tcp:true, stroke:0.85}); this.nextBeat += rr; }
       return;
     }
     if (r === 'vt' || r === 'tdp') {
@@ -80,13 +97,17 @@ export class Engine {
     if (r === 'avb1') pr = 0.34;
     if (r === 'mob1') { const k = this.cycle % 4; pr = [0.18, 0.28, 0.34][k] ?? 0; drop = k === 3; this.cycle++; if (drop) next = rr; }
     if (r === 'mob2') { const k = this.cycle % 3; drop = k === 2; this.cycle++; }
-    if (r === 'pvc') { const k = this.cycle % 5; this.cycle++; if (k === 3) { push({q:q - rr * 0.35, wide:true, stroke:0.45}); next = rr * 1.0; } }
+    if (r === 'pvc') { const k = this.cycle % 5; this.cycle++; if (k === 3) { push({q:q - rr * 0.35, wide:true, stroke:0.45}); push({p:q - 0.16 + 0.02, q:null}); this.nextBeat += rr; this.nextP = this.nextBeat; return; } }
     if (r === 'vpace') { hasP = false; wide = true; pace = 1; }
+    let aspike = false, biv = false;
+    if (r === 'apace') { aspike = true; pr = 0.2; }
+    if (r === 'ddd') { aspike = true; pr = 0.17; wide = true; pace = 1; }
+    if (r === 'biv') { pr = 0.12; wide = true; pace = 1; biv = true; }
     if (r === 'vpacefail') { hasP = true; pace = 1; const k = this.cycle % 3; this.cycle++; drop = k !== 0; wide = true; }
     if (r === 'pea') stroke = 0;
     if (this.mods.pulsus) stroke *= 1 - 0.28 * Math.max(0, resp);       // inspiration drops stroke volume in tamponade
     if (this.mods.shockSV) stroke *= this.mods.shockSV;
-    push({p:hasP ? q - pr : null, q:drop ? null : q, pr, wide, stroke:drop ? 0 : stroke, pace, alt:this.mods.alternans ? (this.cycle++ % 2 ? 0.55 : 1) : 1, spike:pace && drop ? q : null});
+    push({p:hasP ? q - pr : null, q:drop ? null : q, pr, wide, biv, aspike:aspike ? q - pr - 0.015 : null, stroke:drop ? 0 : stroke * (biv ? 1.05 : 1), pace, alt:this.mods.alternans ? (this.cycle++ % 2 ? 0.55 : 1) : 1, spike:pace && drop ? q : null});
     this.nextBeat += next; this.nextP = this.nextBeat;
   }
   // ---- mechanical state for the 3D heart
@@ -116,13 +137,18 @@ export class Engine {
     const pAmp = r === 'junc' ? -0.6 : 1;
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - b.p; if (x > -0.1 && x < 0.2) v += pAmp * L[0] * g(x, 0.05, 0.022) * (r === 'chb' ? 1 : 1); }
-      if (b.spike !== null && b.spike !== undefined) { const x = t - b.spike; if (x > -0.01 && x < 0.01) v += 1.4 * g(x, 0, 0.0015); }
+      if (b.spike !== null && b.spike !== undefined) { const x = t - b.spike; if (x > -0.01 && x < 0.01) v += 1.4 * g(x, 0, 0.0025); }
+      if (b.aspike != null) { const x = t - b.aspike; if (x > -0.01 && x < 0.01) v += 1.0 * g(x, 0, 0.0025); }
       if (b.q === null) continue;
       const x = t - b.q; if (x < -0.1 || x > 0.9) continue;
       const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1), amp = b.alt * (m.lowVolt ? 0.35 : 1);
-      if (b.pace) v += 1.4 * g(x, -0.01, 0.0015);
+      if (b.pace && !b.tcp) v += 1.4 * g(x, -0.01, 0.0025);
+      if (b.tcp && x > -0.02 && x < 0.14) v += 2.6 * g(x, -0.01, 0.006) - 0.9 * (x > -0.004 ? Math.exp(-(x + 0.004) / 0.035) : 0);
       if (b.wide) {
-        const s = lead === 'V1' || lead === 'V2' || lead === 'aVR' || lead === 'aVL' ? -1 : 1;
+        // RV-apex pacing: LBBB-like (negative V1) with a superior axis; biventricular: positive V1 and negative lead I
+        const s = b.biv ? (lead === 'I' || lead === 'aVL' ? -1 : lead === 'V1' || lead === 'V2' ? 1 : lead === 'II' || lead === 'aVF' || lead === 'III' ? -0.6 : 0.8)
+          : b.pace ? (lead === 'V1' || lead === 'V2' || lead === 'V3' || lead === 'II' || lead === 'III' || lead === 'aVF' ? -1 : 1)
+          : lead === 'V1' || lead === 'V2' || lead === 'aVR' || lead === 'aVL' ? -1 : 1;
         if (b.tdp) { const env = Math.sin(t * 1.4); v += 1.1 * env * (Math.sin(2 * Math.PI * (x / 0.26)) ) * (x < 0.26 ? 1 : 0); continue; }
         v += amp * s * (1.2 * g(x, 0.07, 0.035) - 0.4 * g(x, 0.15, 0.03)) - s * 0.35 * g(x, qt * 0.95, 0.07);
       } else {
@@ -143,6 +169,7 @@ export class Engine {
     v += 0.015 * Math.sin(t * 2 * Math.PI * this.vit.rr / 60);
     return v;
   }
+  spikes(t0, t1) { const out = []; for (const b of this.beats) for (const ts of [b.spike, b.aspike, b.pace && !b.tcp && b.q != null ? b.q - 0.01 : null]) if (ts != null && ts > t0 && ts <= t1) out.push(ts); return out; }
   // ---- pressures (mmHg)
   art(t) {
     if (this.rhythm === 'vf' || this.rhythm === 'asys') return this.decay(t, this.base);
@@ -255,6 +282,8 @@ export class Monitor {
         }
         ctx.stroke();
       });
+      if (dt > 0) { const li = this.list.indexOf('ecg'); if (li >= 0) { ctx.strokeStyle = '#e8fff0'; ctx.lineWidth = 1.2;
+        for (const ts of e.spikes(e.t - dt, e.t)) { let x = x0 + dx * (ts - (e.t - dt)) / dt; if (x >= this.plotW) x -= this.plotW; ctx.beginPath(); ctx.moveTo(x, li * lh + lh * 0.18); ctx.lineTo(x, li * lh + lh * 0.62); ctx.stroke(); } } }
       if (this.sync && dt > 0) { const li = this.list.indexOf('ecg'); ctx.fillStyle = '#ffffff';
         for (const b of e.beats) if (b.q !== null && b.q > e.t - dt && b.q <= e.t) { let x = x0 + dx * (b.q - (e.t - dt)) / dt; if (x >= this.plotW) x -= this.plotW; const y = li * lh + 6; ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.lineTo(x, y + 7); ctx.fill(); } }
       this.x = x1 >= this.plotW ? x1 - this.plotW : x1;
@@ -306,7 +335,9 @@ export function draw12(canvas, eng) {
   const trace = (lead, x0, y0, ts, te) => {
     ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.3; ctx.beginPath();
     for (let t = ts; t <= te; t += 0.004) { const x = x0 + (t - ts) * 25 * mm, y = y0 - eng.ecg(t, lead) * mv; t === ts ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-    ctx.stroke(); ctx.fillStyle = '#222'; ctx.font = `600 ${Math.max(10, mm * 3.2)}px system-ui,sans-serif`; ctx.fillText(lead, x0 + 4, y0 - rh * 0.32);
+    ctx.stroke();
+    for (const sp of eng.spikes(ts, te)) { const x = x0 + (sp - ts) * 25 * mm; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 - mv * 0.9); ctx.stroke(); }
+    ctx.fillStyle = '#222'; ctx.font = `600 ${Math.max(10, mm * 3.2)}px system-ui,sans-serif`; ctx.fillText(lead, x0 + 4, y0 - rh * 0.32);
   };
   grid.forEach((row, i) => row.forEach((lead, j) => trace(lead, j * cw, rh * (i + 0.6), t0 + j * 2.5, t0 + (j + 1) * 2.5 - 0.004)));
   trace('II', 0, rh * 3.6, t0, t0 + 10);

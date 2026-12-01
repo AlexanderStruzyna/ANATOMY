@@ -29,7 +29,7 @@ export const U = {
   uT:{value:0}, uA:{value:0}, uV:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
   uEff:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
   uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0},
-  uSee:{value:0}, uSept:{value:0}, uCon:{value:1},
+  uSee:{value:0}, uSept:{value:0}, uCon:{value:1}, uPaceA:{value:new THREE.Vector4(0,0,0,99)}, uPaceV:{value:new THREE.Vector4(0,0,0,99)}, uPaceL:{value:new THREE.Vector4(0,0,0,99)}, uAVo:{value:1}, uSLo:{value:0}, uMRg:{value:0}, uTRg:{value:0}, aR:{value:new THREE.Vector3()}, nR:{value:new THREE.Vector3()}, aL:{value:new THREE.Vector3()}, nL:{value:new THREE.Vector3()}, pvC:{value:new THREE.Vector3()}, pvN:{value:new THREE.Vector3()},
   cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
   apex:{value:new THREE.Vector3()}, avc:{value:new THREE.Vector3()}, avn:{value:new THREE.Vector3()}, sn:{value:new THREE.Vector3()}, sc:{value:new THREE.Vector3()},
 };
@@ -46,6 +46,16 @@ const CAP = {wall:0x8a2a22, pap:0x8a2a22, valve:0xe6d6b8, cor:0x4a0c0c, vein:0x2
 const DEFORM = `
 uniform float uT,uA,uV,uEff,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
 attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;
+uniform float uAVo,uSLo,uMRg,uTRg; uniform vec3 aR,nR,aL,nL,pvC,pvN;
+// valve leaflets: AV valves swing open into the ventricle in diastole and meet (coapt) in systole; semilunar cusps open toward the wall in systole
+vec3 leaf(vec3 p, vec3 a, vec3 n, float o, float R){ vec3 rel=p-a; float h=dot(rel,n); vec3 rad=rel-n*h; float r=length(rad)+1e-4;
+  float w=smoothstep(-0.3,1.4,h)*(1.0-smoothstep(R,R+1.4,r)); return (rad/r)*w*(o*0.75-0.22*(1.0-o)) + n*w*(o*0.35-0.18*(1.0-o)); }
+vec3 valveMove(vec3 p){
+  float dR=distance(p,aR), dL=distance(p,aL), dP=distance(p,pvC);
+  if(dR<dL && dR<dP) return leaf(p,aR,nR,max(uAVo,uTRg),1.4);
+  if(dL<dP) return leaf(p,aL,nL,max(uAVo,uMRg),1.3);
+  return leaf(p,pvC,pvN,uSLo,0.9);
+}
 vec4 chw(vec3 p){ vec4 d=vec4(distance(p,cRA),distance(p,cRV),distance(p,cLA),distance(p,cLV)); vec4 w=exp(-d*d/7.0); return w/(w.x+w.y+w.z+w.w+1e-4); }
 vec3 deform(vec3 p){
   float s=dot(p-avc,avn);
@@ -75,11 +85,13 @@ vec3 deform(vec3 p){
   return q;
 }
 `;
-const FRAG_HEAD = `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0; uniform vec4 uInf,uHiCh,uHiTe; varying vec4 vAw; varying vec3 vOP;
+const FRAG_HEAD = `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP;
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+// pacing: a bright spot at the lead tip and a wave of activation spreading out from it through the muscle
+float paceW(vec4 P, float speed, float life){ if(P.w>life) return 0.0; float d=distance(vOP,P.xyz); float ring=exp(-pow(d-P.w*speed,2.0)/1.6)*(1.0-P.w/life); return 0.9*exp(-d*d/0.35)*exp(-P.w*18.0) + 0.55*ring; }
 vec3 bumpN(vec3 n, float h, float k, vec3 vp){ vec3 dpx=dFdx(-vp), dpy=dFdy(-vp); float dhx=dFdx(h), dhy=dFdy(h);
   vec3 r1=cross(dpy,n), r2=cross(n,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*n - g*k); }
 `;
@@ -93,7 +105,7 @@ function heartMat(cat) {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = DEFORM + sh.vertexShader
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'peri' ? '\n transformed += normal*uEff;' : '') + (cat === 'wall' ? '\n transformed += objectNormal*smoothstep(0.55,0.95,aw.z)*0.035;' : ''));
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'valve' ? '\n transformed += valveMove(position);' : '') + (cat === 'peri' ? '\n transformed += normal*uEff;' : '') + (cat === 'wall' ? '\n transformed += objectNormal*smoothstep(0.55,0.95,aw.z)*0.035;' : ''));
     let body = `#include <color_fragment>
       float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;`;
     if (cat === 'wall') body += `
@@ -124,7 +136,8 @@ function heartMat(cat) {
       if(hc>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, tc[ch]*(0.5+0.5*ao), 0.7*hc);
       vec3 ttc[4]; ttc[0]=vec3(1.0); ttc[1]=vec3(0.25,0.85,0.45); ttc[2]=vec3(1.0,0.65,0.15); ttc[3]=vec3(0.35,0.45,1.0);
       float ht = te==1?uHiTe.y: te==2?uHiTe.z: te==3?uHiTe.w: 0.0;
-      if(ht>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, ttc[te]*(0.5+0.5*ao), 0.7*ht);`;
+      if(ht>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, ttc[te]*(0.5+0.5*ao), 0.7*ht);
+      paceGlow = paceW(uPaceA, 45.0, 0.12) + paceW(uPaceV, 60.0, 0.2) + paceW(uPaceL, 60.0, 0.2);`;
     else if (cat === 'pap') body += `diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0); bumpH = vn(vOP*14.0); bumpK = 0.03;`;
     else if (cat === 'cor' || cat === 'vein') body += `diffuseColor.rgb *= 0.85 + 0.25*vn(vOP*4.0); bumpH = vn(vOP*18.0); bumpK = 0.012; roughMod = 0.7;`;
     else if (cat === 'lung' || cat === 'patree' || cat === 'pvtree') body += `diffuseColor.rgb *= 0.8 + 0.3*vn(vOP*3.0) + 0.15*vn(vOP*11.0); bumpH = vn(vOP*11.0); bumpK = 0.03;`;
@@ -136,7 +149,7 @@ function heartMat(cat) {
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + (isTissue ? `
         // light scattering under the surface: a warm glow toward the silhouette and in thin tissue
         float rimS = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.2);
-        totalEmissiveRadiance += diffuseColor.rgb*vec3(1.0,0.32,0.24)*rimS*0.35;` : ''));
+        totalEmissiveRadiance += diffuseColor.rgb*vec3(1.0,0.32,0.24)*rimS*0.35;` : '') + '\n totalEmissiveRadiance += vec3(1.0,0.82,0.35)*paceGlow;');
   };
   m.customProgramCacheKey = () => 'h-' + cat;
   return m;
@@ -174,7 +187,8 @@ export async function init(stage, onProgress) {
   capGroup = new THREE.Group(); scene.add(capGroup);
   const [meta, lmk] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
   S.lmk = lmk;
-  for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc']) U[k].value.copy(V3(lmk[k]));
+  for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc','aR','nR','aL','nL']) U[k].value.copy(V3(lmk[k]));
+  U.nR.value.normalize(); U.nL.value.normalize(); U.pvC.value.copy(V3(lmk.PV)); U.pvN.value.copy(V3(lmk.PV).sub(V3(lmk.cRV)).normalize());
   let expect = 0; for (const p of meta) { expect += ((p.v * 6 + 3) & ~3) + ((p.t * (p.w ? 12 : 6) + 3) & ~3) + ((p.v * p.a + 3) & ~3); }
   const buf = await fetchBin(onProgress, expect);
   let off = 0;
