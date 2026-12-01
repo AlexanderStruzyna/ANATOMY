@@ -3096,7 +3096,7 @@ function hlApply(){const S=SC;if(!S||HL==='off')return;const list=[];let any=0;
 const SECL=5;camera.layers.enable(SECL);
 const SEC={on:false,frame:0,tick:0,planes:new Map(),vis:null,cv:null,path:[]};
 const SECG=new THREE.Group();SECG.visible=false;scene.add(SECG);
-const SECCOL={gm:0xbf8a93,wm:0xf8f0f2,cgm:0xb3818b,bs:0xf0e2e6,deep:0xa97883,csf:0x2b5f92,edema:0xd3e5f3};
+const SECCOL={gm:0x9a5f6c,wm:0xfaf4f5,cgm:0x91586a,bs:0xe2c5cd,deep:0x86505f,csf:0x2b5f92,edema:0xd3e5f3};
 
 /* close open boundaries (e.g. the medial wall of each hemisphere) with fans so every mesh becomes a solid */
 function secClose(g){const P=g.attributes.position,n=P.count;let ix=g.index?g.index.array:null;if(!ix){ix=new Uint32Array(n);for(let i=0;i<n;i++)ix[i]=i}
@@ -3141,7 +3141,7 @@ function secActive(){if(typeof CUT==='undefined')return false;if(CUT==='cor'||CU
 function secRegister(){SEC.frame++;for(const p of SEC.planes.values())p.userData.used=false;const f=SEC.frame;
  const hem=[SIM[0],SIM[1]].map(s=>s.mesh);const brain=[...hem,SIM[2].mesh,SIM[3].mesh].filter(m=>secOpaque(m)&&secVisUp(m));if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask')}if(hem.some(m=>secOpaque(m)&&secVisUp(m))){secPlane(10,SECCOL.gm);secPlane(11,SECCOL.wm);for(const m of hem)if(secOpaque(m)){secKids(m,10,0,'gm');secKids(m,11,0.22,'wm')}}
  const cb=SIM[2].mesh,bs=SIM[3].mesh;if(secOpaque(cb)){secPlane(12,SECCOL.cgm);secPlane(13,SECCOL.wm);secKids(cb,12,0,'gm');secKids(cb,13,0.3,'wm')}
- if(secOpaque(bs)){secPlane(14,SECCOL.bs);secKids(bs,14,0,'gm')}
+ if(secOpaque(bs)){secPlane(8,SECCOL.bs);secKids(bs,8,0,'gm')}
  if(G.deep.visible){secPlane(20,SECCOL.deep);for(const s of SIM.slice(4)){if(/capsule|callosum|fornix|commissure/i.test(s.name||s.mesh.userData.name||'')||!s.mesh.visible)continue;secKids(s.mesh,20,0,'gm')}}
  if(G.vent.visible){secPlane(30,SECCOL.csf,0.02);for(const m of VENT){if(/septum/i.test(m.name||'')||!m.visible)continue;secKids(m,30,0,'gm')}}
  const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
@@ -3206,6 +3206,14 @@ body.pcol .app{grid-template-columns:minmax(0,1fr) 0!important}body.pcol .panel{
 #sugfloat .sfh{display:flex;align-items:center;gap:6px;font:700 13px/1.2 "Source Sans 3",sans-serif;margin-bottom:4px}#sugfloat .sfh button{margin-left:auto}
 #sugfloat.fold>*:not(.sfh):not(.dgrip){display:none!important}#sugfloat #sugbox{margin:0!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
 #sugfloat #hlrow{margin-top:6px}
+#views .vb:not(.on){background:#172230f2!important;border-color:#4a6577!important;color:#eef5fa!important}#views .vb{box-shadow:0 2px 8px #0008}
+#sugfloat{width:min(250px,calc(100% - 24px))!important;padding:6px 8px!important}
+#sugfloat .sgh{font-size:0!important;margin-bottom:4px!important}#sugfloat .sgh button{font-size:12.5px!important;padding:5px 9px!important}
+#sugfloat .chip,#sugfloat #hlrow button{background:#f4ede1!important;color:#1d2a33!important;border:1px solid #cdb68c!important;font-size:12px!important;padding:4px 8px!important;min-height:26px!important;opacity:1!important}
+#sugfloat .chip.on,#sugfloat #hlrow button.on{background:#1f8fa8!important;color:#fff!important;border-color:#1f8fa8!important}
+#sugfloat .chip:hover,#sugfloat #hlrow button:hover{background:#fff!important}
+#sugfloat .sfh{margin-bottom:0!important;position:absolute;left:8px;top:8px}#sugfloat:not(.fold){padding-top:8px!important}#sugfloat.fold{width:auto!important}#sugfloat.fold .sfh{position:static}
+#sugfloat:not(.fold) .sgh{padding-left:64px}
 @media(max-width:600px){#sugfloat{top:auto;bottom:8px;max-height:40%}}`;document.head.appendChild(st)})();
 const UI2={col:localStorage.getItem('pnlCol')==='1',vmore:localStorage.getItem('vMore')==='1',imore:localStorage.getItem('iMore')==='1',fold:localStorage.getItem('sfFold')?localStorage.getItem('sfFold')==='1':innerWidth<=600};
 /* ---- suggested views: float them on the stage while the panel is hidden ---- */
