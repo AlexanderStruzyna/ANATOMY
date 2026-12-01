@@ -3247,6 +3247,9 @@ function seciSync(force){const n=clipPlane.normal;const q=new THREE.Quaternion()
  const tk=n.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+(SC?SC.t:0)+'|'+MODE+'|'+sk;if(force||tk!==SECI.tk){if(!force&&now-SECI.tt<180)return SECI.mesh.visible;SECI.tk=tk;SECI.tt=now;
   const ax=V(1,0,0).applyQuaternion(q),ay=V(0,1,0).applyQuaternion(q);SECI.on=!!SC&&seciTex(n,c0,ax,ay)}
  SECI.mesh.visible=SECI.on;return SECI.on}
+
+/* keep the angiogram panel: tour.js hooked it onto the old renderSlice */
+{const _rsS=renderSlice;renderSlice=function(){_rsS();if(typeof renderAngio==="function")renderAngio()}}
 </script>
 <script>/* ===== drag.js: every popup box can be moved by click-and-pull (mouse) or touch-and-pull (phone). Double-click or double-tap the grip to put it back. ===== */
 (()=>{const st=document.createElement('style');st.textContent='.dgrip{display:block;height:14px;margin:-6px -6px 4px;cursor:grab;touch-action:none;position:relative}.dgrip::before{content:"";position:absolute;left:50%;top:5px;width:38px;height:4px;margin-left:-19px;border-radius:3px;background:#7f98a8aa}.dgrip:hover::before{background:#bcd3e0}.dmove{cursor:grabbing!important;user-select:none!important}.dhand{pointer-events:auto;cursor:grab;touch-action:none}@media(max-width:600px){#angbox:not(.big) .angc>.dhand{display:inline-flex!important}}';document.head.appendChild(st)})();
