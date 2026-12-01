@@ -53,7 +53,14 @@ const WHY = {
   paralyse:'Paralysis briefly in severe ARDS with dyssynchrony.',
   wake:'Lighten sedation each day (SAT) before the breathing trial (SBT).',
   heparin:'Anticoagulate PE as soon as it is suspected.',
-  tpa:'Thrombolysis for PE with shock.',
+  tpa:'Thrombolysis for PE with shock (high risk), or during cardiac arrest from PE: keep CPR going 60–90 minutes after giving it.',
+  doac:'Low-risk PE (sPESI 0, normal RV): a DOAC such as apixaban or rivaroxaban, often as an outpatient.',
+  lmwh:'In pregnancy use low-molecular-weight heparin: DOACs and warfarin cross the placenta.',
+  cdt:'When lysis is contraindicated or has failed: catheter-directed therapy or surgical embolectomy removes the clot.',
+  airpos:'Air embolism: left side down and head down keeps the air in the right atrium apex away from the outflow tract; aspirate it via the central line, 100% O2.',
+  endart:'CTEPH: pulmonary endarterectomy can cure it; balloon angioplasty or riociguat if inoperable. Lifelong anticoagulation.',
+  cpr:'No pulse: start high-quality compressions straight away.',
+  rosc:'Check for a pulse every 2 minutes and treat the reversible cause (the 4 Hs and 4 Ts).',
   txa:'Tranexamic acid for bleeding.',
   insulin:'Fixed-rate insulin switches off ketone production; the acidosis and the Kussmaul breathing settle as bicarbonate recovers.',
   blood:'Replace blood loss.',
@@ -106,10 +113,10 @@ function menu() {
   T = null; pane.innerHTML = '';
   pane.append(h('h2', {}, '🎯 Treat the patient'));
   pane.append(h('p', {class:'small'}, 'Pick a case and a level. The physiology keeps running: every choice changes the lungs, the monitor and the blood gas. Use the buttons here, the Ventilator tab and the Cases tab.'));
-  const sel = h('select', {'aria-label':'Case to treat'});
-  for (const c of CASES.filter(c => (c.key || []).length)) sel.append(h('option', {value:c.id}, esc(c.grp + ': ' + c.t)));
-  if (APP.case?.key?.length) sel.value = APP.case.id;
-  pane.append(sel);
+  const sel = {value:APP.case?.key?.length ? APP.case.id : CASES.find(c => (c.key || []).length).id};
+  const chosen = h('p', {class:'small'});
+  const show = () => chosen.innerHTML = 'Case to treat: <b>' + esc(CASES.find(c => c.id === sel.value).t) + '</b>';
+  pane.append(APP.casePicker({cur:sel.value, label:'Pick a case', filter:c => (c.key || []).length, onPick:id => { sel.value = id; show(); }}), chosen); show();
   const lv = [['easy', '🟢 Easy', 'Hints for each step. The patient waits for you.'], ['medium', '🟠 Medium', 'No hints. The patient slowly worsens until you act. 8 minutes.'], ['extreme', '🔴 Extreme', 'Faster decline, surprise complications, and wrong moves count. 7 minutes.']];
   for (const [k, n, d] of lv) { const b = h('button', {class:'btn', style:'display:block;width:100%;text-align:left;white-space:normal;margin-top:8px'}, `<b>${n}</b><br><span class="small">${d}</span>`); b.onclick = () => start(sel.value, k); pane.append(b); }
   pane.append(h('div', {class:'tid'}, '<b>How you are scored:</b> the stability bar combines SpO2, pH, blood pressure, plateau pressure (on the ventilator) and breathing rate. Win by doing the key steps and holding stability at 70 or more for 15 seconds.'));

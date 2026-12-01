@@ -9,6 +9,10 @@ import {CASES, GROUPS, VENT_ACTIONS} from './cases.js';
 import {MEDS} from './meds.js';
 import {IMG} from './images.js';
 import {initTreat, treatTick} from './treat.js';
+import {initVentConsole, openVentConsole} from './ventui.js';
+import {lookFor} from './focus.js';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js';
+import {initAlveoli, openAlveoli} from './alv.js';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -20,8 +24,9 @@ C.on('error', errBox);
 window.addEventListener('error', e => errBox('Error: ' + e.message));
 
 let CASE = null, speed = 1, paused = false, showLabels = true;
-export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase()};
-window.__sim = {Sx, VS, APP, C, Ph, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); }};
+export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase(), casePicker};
+window.__sim = {Sx, VS, APP, C, Ph, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
+  shot:(view, q = 0.85) => { if (view) C.setView(view, true); for (let i = 0; i < 30; i++) { updateVisuals(0.1, Ph.lungVolumes()); computeVQ(); } C.tick(1); updateLabels(); C.tick(0.001); return C.get().renderer.domElement.toDataURL('image/jpeg', q); }};
 
 try {
   await C.init(stage, p => $('#lbar').style.width = Math.round(p * 100) + '%');
@@ -48,7 +53,9 @@ function makePop(el) {
   new ResizeObserver(fit).observe(el);
   return {open(title, html) { if (title !== undefined) el.querySelector('.et').innerHTML = title; if (html !== undefined) el.querySelector('.eb').innerHTML = html; el.classList.add('on'); el.classList.remove('min'); fit(); }, body:el.querySelector('.eb'), el};
 }
-const popT = makePop($('#popT')), popA = makePop($('#popA'));
+const popT = makePop($('#popT')), popA = makePop($('#popA')), popV = makePop($('#popV')), popH = makePop($('#popH')), popAl = makePop($('#popAl'));
+initAlveoli(popAl);
+initVentConsole(popV, {applyAction:k => applyAction(k), showABG:() => showABG(), changed:what => { window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:'knob-' + what}})); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize(); }});
 export {popT, popA};
 function note(html, kind) { popT.open(kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened', '<p>' + html + '</p>'); }
 
@@ -89,7 +96,7 @@ const tools = [
   ['mus', 'Breathing muscles', () => { S.layer.acc = !S.layer.acc; S.layer.icm = S.layer.acc; C.applyVis(); if (S.layer.acc) chip('Accessory muscles (neck: sternocleidomastoid, scalenes; chest: pectoralis minor, serratus) glow red when they are working hard. Abdominal muscles glow on forced expiration.'); return S.layer.acc; }],
   ['pause', 'Pause', () => { paused = !paused; return paused; }],
   ['speed', 'Time ×1', null],
-  ['reset', '↺ Reset', () => { loadCase(CASE.id); C.setView('front'); setCut('off'); return false; }],
+  ['reset', '↺ Restart case', () => { loadCase(CASE.id); return false; }],
 ];
 for (const [k, n, fn, on] of tools) {
   const b = h('button', {class:'btn', 'aria-pressed':on ? 'true' : 'false', id:'t-' + k}, n);
@@ -97,9 +104,62 @@ for (const [k, n, fn, on] of tools) {
   else b.onclick = () => { const r = fn(); b.setAttribute('aria-pressed', r ? 'true' : 'false'); };
   $('#tools').append(b);
 }
+// ---------------------------------------------------------------- lenses: show the problem, whole lung, V/Q, alveoli, heart–lung, ventilator
+const DEF = {ribs:!!S.layer.ribs, mus:!!S.layer.acc};
+function setTool(k, on) { const b = $('#t-' + k); if (b && (b.getAttribute('aria-pressed') === 'true') !== !!on) b.click(); }
+function look(t) { $('#look').classList.toggle('on', !!t); $('#look .lt').innerHTML = t ? '<b>What to look at:</b> ' + esc(t) : ''; }
+function setVQon(on) { setVQ(on); $('#l-vq').setAttribute('aria-pressed', on); $('#vqkey').classList.toggle('on', on); }
+function clearLens() {
+  setCut('off'); if (S.iso || S.hidden.size) { S.iso = null; S.hidden.clear(); C.applyVis(); }
+  setTool('see', false); setTool('ribs', DEF.ribs); setTool('mus', DEF.mus); setVQon(false);
+  for (let i = 0; i < 5; i++) U.uHi.value[i] = 0;
+}
+function wholeLung() { clearLens(); C.setView('front'); look(''); chip('Whole lung: every structure back, no slice, front view.'); }
+function applyFocus(c) {
+  clearLens();
+  const f = lookFor(c.id);
+  if (!f) { setView(c.view || 'front'); look(''); return; }
+  if (f.see) setTool('see', true);
+  if (f.mus) setTool('mus', true);
+  if (f.ribs) setTool('ribs', true);
+  if (f.vq) setVQon(true);
+  if (f.airway) setView('airway'); else if (f.cut) setCut(f.cut, f.d); else setView(f.view || c.view || 'front');
+  if (f.hi) for (const i of f.hi) flashLobe(i, 5);
+  look(f.look);
+}
+const LENS = [
+  ['show', '🔍 Show the problem', () => { applyFocus(CASE); if (!lookFor(CASE.id)) chip('This case is normal anatomy: use the views and slices to explore.'); }],
+  ['whole', '🫁 Whole lung', wholeLung],
+  ['vq', 'V/Q map', () => { const on = !VQ.on; setVQon(on); if (on) chip('V/Q map: green = matched air and blood, red = blood but little air (shunt), blue = air but no blood (dead space).'); }],
+  ['alv', '🔬 Alveoli', () => openAlveoli()],
+  ['hl', '❤️ Heart–lung', () => openHL()],
+  ['vc', '🎛 Ventilator', () => openVentConsole()],
+];
+for (const [k, n, fn] of LENS) $('#lens').append(h('button', {class:'btn', id:'l-' + k, onclick:fn}, n));
+$('#look .x').onclick = () => look('');
+
+// heart–lung interaction popup: live bars and plain-language reasons
+function openHL() {
+  setTool('see', true); C.setView('front');
+  popH.open('❤️ How the lungs are loading the heart', '<div class="hlb"></div><h4 class="hlh">Why</h4><div class="hlr"></div><p class="small">The heart in the 3D view is see-through: watch the right ventricle (front, right of the picture) swell when its load rises.</p>');
+  hlTick(true);
+}
+function hlTick(force) {
+  if (!popH.el.classList.contains('on') || popH.el.classList.contains('min')) return;
+  const r = heartLung();
+  const bars = [['Pulmonary vascular resistance', r.pvr, 'what the right ventricle pumps against'], ['Right ventricle size', r.rv, 'dilates when PVR is high'],
+    ['Septum pushed left (D-sign)', r.septum, 'squashes the left ventricle'], ['Venous return (preload)', r.venous / 1.1, 'blood coming back to the heart'],
+    ['Left ventricle filling', r.lvFill / 1.1, 'what it can pump out'], ['Left ventricle afterload', r.lvAfter, 'raised by big negative pleural swings']];
+  popH.body.querySelector('.hlb').innerHTML = bars.map(([n, v, d]) => { const pc = Math.round(Math.max(0, Math.min(1, v)) * 100), bad = (n.startsWith('Venous') || n.startsWith('Left ventricle f')) ? pc < 55 : pc > 55;
+    return `<div class="hlrow"><div class="hln">${n} <span class="small">· ${d}</span></div><div class="hlbar"><i style="width:${pc}%;background:${bad ? 'var(--bad)' : 'var(--ok)'}"></i></div></div>`; }).join('')
+    + `<div class="hlrow"><div class="hln">Pulsus paradoxus ≈ <b>${r.pulsus} mmHg</b> <span class="small">· normal under 10</span></div></div>`;
+  popH.body.querySelector('.hlr').innerHTML = r.R.map(x => '<p>' + esc(x) + '</p>').join('');
+}
+
 let chipT = 0; function chip(t) { $('#chip').textContent = t || ''; chipT = t ? 9 : 0; }
 // full view (hide the side panel) and drawer
-$('#bbig').onclick = () => { const on = document.body.classList.toggle('full'); $('#bbig').setAttribute('aria-pressed', on); $('#bbig').textContent = on ? '⤢ Show panel' : '⛶ Full view'; setTimeout(C.resize, 50); };
+$('#bbig').onclick = () => { const on = document.body.classList.toggle('full'); if (!on) document.body.classList.remove('bare'); $('#bbig').setAttribute('aria-pressed', on); $('#bbig').textContent = on ? '⤢ Show panel' : '⛶ Full view'; $('#bbare').textContent = '▣ Hide controls'; setTimeout(C.resize, 50); };
+$('#bbare').onclick = () => { const on = document.body.classList.toggle('bare'); $('#bbare').textContent = on ? '▣ Show controls' : '▣ Hide controls'; $('#bbare').setAttribute('aria-pressed', on); setTimeout(C.resize, 50); };
 $('#bmenu').onclick = () => document.body.classList.add('drawer');
 $('.dx').onclick = () => document.body.classList.remove('drawer');
 $('#vloops').onclick = () => { VSCR.loops = !VSCR.loops; $('#vloops').setAttribute('aria-pressed', VSCR.loops); };
@@ -137,7 +197,7 @@ stage.addEventListener('click', e => {
   if (li >= 0) row.append(h('button', {class:'btn sm', onclick:() => flashLobe(li)}, 'Highlight'));
   pick.style.display = 'block';
 });
-function flashLobe(i) { U.uHi.value[i] = 1; after(4, () => U.uHi.value[i] = 0); }
+function flashLobe(i, s = 4) { U.uHi.value[i] = 1; setTimeout(() => U.uHi.value[i] = 0, s * 1000); }
 
 // ---------------------------------------------------------------- labels
 const labelsEl = $('#labels'); const LBL = [];
@@ -180,21 +240,34 @@ function loadCase(id) {
   const vs = JSON.parse(JSON.stringify(c.vs || {})); vs.les = lesionsFor(c);
   setVS(vs); snapVS();
   if (c.onStart === 'o2fail') after(3, () => { Sx.o2fail = true; });
+  if (c.onStart === 'arrest') { Sx.arrest = true; Sx.MAP = 0; Sx.HR = 0; }
   renderCase(); renderVent();
-  if (!q.get('view')) setView(c.view || 'front');
+  if (!q.get('view') && !q.get('cut')) applyFocus(c);
   if (c.vs?.acc && !S.layer.acc) { /* keep muscles optional */ }
   document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv');
   C.resize();
   history.replaceState(null, '', '?case=' + c.id + (q.has('fps') ? '&fps=' + q.get('fps') : ''));
 }
-function caseSelect(sel, cur) {
-  sel.innerHTML = '';
-  for (const g of GROUPS) { const og = h('optgroup', {label:g}); for (const c of CASES.filter(x => x.grp === g)) og.append(h('option', {value:c.id}, esc(c.t))); if (og.children.length) sel.append(og); }
-  sel.value = cur;
+// case list in groups that open and close: tap a group label to expand or hide it
+function casePicker({cur, onPick, filter = () => true, label = 'Choose a case'}) {
+  const box = h('div', {class:'cpick', role:'group', 'aria-label':label});
+  const tools = h('div', {class:'cptools'}); tools.append(h('span', {class:'small'}, label),
+    h('button', {class:'btn sm', onclick:() => box.querySelectorAll('details').forEach(d => d.open = true)}, 'Open all'),
+    h('button', {class:'btn sm', onclick:() => box.querySelectorAll('details').forEach(d => d.open = false)}, 'Close all'));
+  box.append(tools);
+  for (const g of GROUPS) {
+    const cs = CASES.filter(x => x.grp === g && filter(x)); if (!cs.length) continue;
+    const d = h('details', {class:'grp'}); d.open = cs.some(x => x.id === cur);
+    d.append(h('summary', {}, `${esc(g)} <span class="small">(${cs.length})</span>`));
+    const ul = h('div', {class:'cplist'});
+    for (const c of cs) ul.append(h('button', {class:'btn cbtn', 'data-id':c.id, 'aria-pressed':c.id === cur, onclick:() => { box.querySelectorAll('.cbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === c.id)); onPick(c.id); }}, esc(c.t)));
+    d.append(ul); box.append(d);
+  }
+  return box;
 }
 function renderCase() {
   const c = CASE, p = $('#p-cases'); p.innerHTML = '';
-  const sel = h('select', {'aria-label':'Choose a case', onchange:e => loadCase(e.target.value)}); caseSelect(sel, c.id); p.append(sel);
+  p.append(casePicker({cur:c.id, onPick:id => { loadCase(id); $('#p-cases').scrollTop = 0; }}));
   p.append(h('h2', {}, esc(c.t)), h('p', {class:'sum'}, esc(c.sum)));
   p.append(h('h3', {}, 'Live numbers'));
   const tbl = h('table', {class:'hd', id:'livetab'}); p.append(tbl);
@@ -315,7 +388,7 @@ function renderVent() {
   p.innerHTML = '';
   const w = pbw(Sx.pat.sex, Sx.pat.ht);
   if (!onVent()) {
-    p.append(h('h2', {}, 'Oxygen and breathing support'), h('p', {class:'small'}, 'Escalate from the least invasive support that works. The 3D lungs, monitor and ABG respond.'));
+    p.append(h('h2', {}, 'Oxygen and breathing support'), h('button', {class:'btn', style:'margin-bottom:8px', onclick:() => openVentConsole()}, '🎛 Open the console (dials)'), h('p', {class:'small'}, 'Escalate from the least invasive support that works. The 3D lungs, monitor and ABG respond.'));
     const devs = h('div', {class:'modes'});
     for (const [k, d] of Object.entries(DEVICES)) { if (k === 'vent') continue; devs.append(h('button', {class:'btn', 'aria-pressed':Sx.dev === k, onclick:() => { if (Sx.intubated) return; Sx.dev = k; Sx.bagging = k === 'bvm'; renderVent(); document.body.classList.toggle('novent', k !== 'niv'); C.resize(); }}, d.n)); }
     p.append(devs);
@@ -329,7 +402,7 @@ function renderVent() {
     updateVentNums(); return;
   }
   const v = Sx.vent;
-  p.append(h('h2', {}, 'Ventilator'));
+  p.append(h('h2', {}, 'Ventilator'), h('button', {class:'btn go', style:'margin-bottom:8px', onclick:() => openVentConsole()}, '🎛 Open the ventilator console (dials)'));
   const modes = h('div', {class:'modes'});
   for (const [k, m] of Object.entries(MODES)) modes.append(h('button', {class:'btn', 'aria-pressed':v.mode === k, title:m.n, onclick:() => { v.mode = k; if (k === 'APRV') { v.Phigh = Math.max(v.Phigh, v.PEEP + 15); } renderVent(); }}, k));
   p.append(modes, h('p', {class:'small'}, '<b>' + esc(MODES[v.mode].n) + '.</b> ' + esc(MODES[v.mode].d)));
@@ -445,11 +518,11 @@ function frame(now) {
   if (now - lastR < minGap) return; lastR = now;
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (!paused) simulate(dt);
-  updateVisuals(dt, Ph.lungVolumes());
+  updateVisuals(dt, Ph.lungVolumes()); computeVQ();
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
-  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
+  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
   if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
   if (!VSCR.frozen) drawVent($('#vent')); drawMonitor($('#mon'));
 }

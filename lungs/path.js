@@ -150,13 +150,22 @@ export function buildDevices() {
     g.add(tube('Nasogastric tube', pts, 0.22, plastic(0xf0f4d0, 0.85))); }
   // pulmonary emboli: saddle, right and left main, and a lobar (RLL) clot
   const clotMat = new THREE.MeshPhysicalMaterial({color:0x4a0d12, roughness:0.55, clearcoat:0.4});
+  AIRMAT = new THREE.MeshPhysicalMaterial({color:0xdff4ff, roughness:0.05, transmission:0.6, transparent:true, opacity:0.75, clearcoat:1});
   const mid = L.paR.clone().lerp(L.paL, 0.5).add(new THREE.Vector3(0, 0.5, 0.4));
   const spots = {saddle:[mid, 1.25, [3.2, 0.9, 0.9]], R:[L.paR.clone().lerp(mid, 0.35), 0.9, [2.2, 0.85, 0.85]], L:[L.paL.clone().lerp(mid, 0.35), 0.9, [2.0, 0.85, 0.85]],
     RLL:[L.hil[2].clone().add(new THREE.Vector3(-0.8, -1.4, 0.2)), 0.55, [1.6, 0.8, 0.8]]};
+  // lobar clots sit a little way out from each lobe's hilum; showers are several small segmental clots
+  for (const [k, i] of [['RUL', 0], ['RML', 1], ['LUL', 3], ['LLL', 4]]) spots[k] = [L.hil[i].clone().lerp(L.lobeC[i], 0.22), 0.5, [1.5, 0.8, 0.8]];
+  spots.RV = [new THREE.Vector3(0.6, -3.2, 4.6), 0.7, [1.8, 1.0, 1.0]];
   for (const [k, [p, r, sc]] of Object.entries(spots)) {
     const g = group('clot-' + k); const geo = new THREE.IcosahedronGeometry(r, 3); const ps = geo.attributes.position;
     for (let i = 0; i < ps.count; i++) { const v = new THREE.Vector3(ps.getX(i), ps.getY(i), ps.getZ(i)); v.multiplyScalar(1 + 0.18 * Math.sin(v.x * 5) * Math.cos(v.y * 4 + v.z * 3)); ps.setXYZ(i, v.x * sc[0] / 1.6, v.y * sc[1], v.z * sc[2]); }
     geo.computeVertexNormals(); const m = new THREE.Mesh(geo, clotMat); m.position.copy(p); m.userData = {name:'Pulmonary embolus (clot)', cat:'dev'}; g.add(m); g.userData.at = p;
+  }
+  for (const [k, sides] of [['sR', [0, 1, 2]], ['sL', [3, 4]]]) {
+    const g = group('clot-' + k);
+    for (const i of sides) for (let j = 0; j < 3; j++) { const q = L.hil[i].clone().lerp(L.lobeC[i], 0.45 + 0.2 * j).add(new THREE.Vector3(Math.sin(i * 3 + j) * 1.2, Math.cos(i + j * 2) * 1.2, Math.sin(j + i) * 0.8));
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28 + 0.06 * j, 2), clotMat); m.position.copy(q); m.scale.set(1.7, 0.8, 0.8); m.lookAt(L.hil[i]); m.userData = {name:'Segmental pulmonary emboli', cat:'dev'}; g.add(m); }
   }
   // bronchoscope (for mucus plug removal)
   { const g = group('bronch'); const pts = [...ettPath('trach').slice(0, -1), L.carina.clone().add(new THREE.Vector3(0, 0.6, 0)), L.carina.clone().lerp(L.mainL, 0.9)];
@@ -171,7 +180,7 @@ export function updateVisuals(dt, lungs) {
   const k = 1 - Math.exp(-dt / 0.9), kf = 1 - Math.exp(-dt / 0.45);
   for (const f of ['shift', 'hyp', 'ards', 'edema', 'fib', 'emph', 'ggo', 'soot', 'spasm', 'pah', 'acc', 'abd']) CUR[f] = ease(CUR[f], VS[f], f === 'acc' || f === 'abd' ? kf : k);
   for (const f of ['lob', 'col', 'ten', 'flu', 'cons', 'muc']) for (let i = 0; i < VS[f].length; i++) CUR[f][i] = ease(CUR[f][i] ?? 0, VS[f][i], k);
-  CUR.posture = VS.posture; CUR.fluT = VS.fluT.slice();
+  CUR.posture = VS.posture; CUR.fluT = VS.fluT.slice(); CUR.clots = VS.clots;
   // uniforms
   for (let i = 0; i < 5; i++) { U.uLob.value[i] = CUR.lob[i]; U.uCons.value[i] = CUR.cons[i]; }
   U.uCol.value.set(CUR.col[0], CUR.col[1]); U.uTen.value.set(CUR.ten[0], CUR.ten[1]);
@@ -202,9 +211,11 @@ export function updateVisuals(dt, lungs) {
   for (const s of [0, 1]) { DEV['ctube' + s].visible = !!d.ctube[s] && S.layer.dev; DEV['needle' + s].visible = !!d.needle[s] && S.layer.dev;
     const f = DEV['ctube' + s].userData.fluid; f.material.color.set(VS.fluT[s] > 1.5 ? 0xa01818 : VS.fluT[s] > 2.5 ? 0xc8b040 : 0xe8d890); f.visible = (VS.fluT[s] || 0) > 0; }
   if (DEV.cvc) DEV.cvc.visible = !!d.cvc && S.layer.dev; if (DEV.ngt) DEV.ngt.visible = !!d.ngt && S.layer.dev; if (DEV.bronch) DEV.bronch.visible = !!d.bronch && S.layer.dev;
-  for (const k of ['saddle', 'R', 'L', 'RLL']) { const g = DEV['clot-' + k]; if (!g) continue; const c = VS.clots.find(x => x.at === k); g.visible = !!c && S.layer.dev && (c.k > 0.02);
-    if (c) { g.userData.k = ease(g.userData.k ?? c.k, c.k, k * 0.5); g.scale.setScalar(0.35 + 0.65 * g.userData.k); } }
+  for (const k of ['saddle', 'R', 'L', 'RLL', 'RUL', 'RML', 'LUL', 'LLL', 'sR', 'sL', 'RV']) { const g = DEV['clot-' + k]; if (!g) continue; const c = VS.clots.find(x => x.at === k); g.visible = !!c && S.layer.dev && (c.k > 0.02);
+    if (c) { g.userData.k = ease(g.userData.k ?? c.k, c.k, k * 0.5); const sc = 0.35 + 0.65 * g.userData.k; g.children.forEach(m => { m.userData.s0 ||= m.scale.clone(); m.scale.copy(m.userData.s0).multiplyScalar(sc); }); } }
+  if (DEV['clot-RV']) DEV['clot-RV'].children.forEach(m => { m.userData.m0 ||= m.material; m.material = VS.clotKind === 'air' ? AIRMAT : m.userData.m0; });
   return CUR;
 }
+let AIRMAT = null;
 export const current = () => CUR;
 export function devGroups() { return DEV; }

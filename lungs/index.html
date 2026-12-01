@@ -22,13 +22,13 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd8e1;background:#0b0e12;z-index:6;text-align:center;padding:20px}
 #load .bar{width:min(320px,70vw);height:6px;border-radius:3px;background:#24303c;margin:12px auto 0;overflow:hidden}#load .bar i{display:block;height:100%;width:0;background:var(--acc)}
 #err{display:none;position:absolute;left:8px;right:8px;bottom:8px;background:#3a1210;border:1px solid var(--bad);border-radius:8px;padding:6px 10px;font-size:13px;z-index:9}
-#chip{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);background:rgba(8,12,16,.82);border:1px solid #2a3542;border-radius:10px;padding:5px 10px;font-size:14px;z-index:3;pointer-events:none}
+#chip{position:absolute;left:10px;top:50px;max-width:calc(100% - 20px);background:rgba(8,12,16,.82);border:1px solid #2a3542;border-radius:10px;padding:5px 10px;font-size:14px;z-index:3;pointer-events:none}
 #chip:empty,#pos:empty{display:none}
 #pos{position:absolute;left:10px;bottom:10px;background:rgba(8,12,16,.8);border:1px solid #2a3542;border-radius:10px;padding:4px 9px;font-size:12.5px;z-index:3;color:#cfe3ee;pointer-events:none}
 #labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;color:#fff;background:rgba(8,12,16,.72);border:1px solid rgba(255,255,255,.18);padding:2px 7px;border-radius:7px;margin:-12px 0 0 -30px}
 .lbl.les{border-color:#ffd166;color:#ffe9b0}.lbl.dev{border-color:#7fd3e6;color:#cdf3fb}
-#pick{position:absolute;right:10px;top:46px;width:min(310px,calc(100% - 20px));background:rgba(8,12,16,.94);border:1px solid #2a3542;border-radius:12px;padding:10px 12px;font-size:14px;z-index:4;display:none;max-height:calc(100% - 56px);overflow:auto}
+#pick{position:absolute;right:10px;top:50px;width:min(310px,calc(100% - 20px));background:rgba(8,12,16,.94);border:1px solid #2a3542;border-radius:12px;padding:10px 12px;font-size:14px;z-index:4;display:none;max-height:calc(100% - 56px);overflow:auto}
 #pick h3{margin:0 28px 4px 0;font-size:16px;line-height:1.25}#pick p{margin:4px 0}
 #pick .x,.pop .x{position:absolute;right:6px;top:4px;background:none;border:0;color:#cfd8e1;font-size:22px;width:34px;height:34px;cursor:pointer}
 .btn{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:6px 11px;min-height:38px;cursor:pointer;font-size:14px;line-height:1.2;white-space:nowrap}
@@ -107,6 +107,28 @@ details.grp{margin:4px 0;border:1px solid var(--line);border-radius:9px;padding:
 #qtx{display:none;gap:6px;flex-wrap:nowrap;overflow-x:auto;align-items:center;scrollbar-width:thin;padding:2px 0;flex:none}
 body.full #qtx{display:flex}#qtx .btn{flex:none;padding:4px 9px;font-size:13px;min-height:32px}
 #bbig{position:absolute;right:10px;bottom:10px;z-index:6;background:rgba(8,12,16,.84);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+#bbare{position:absolute;right:10px;bottom:92px;z-index:6;background:rgba(8,12,16,.84);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;display:none}
+body.full #bbare{display:block}#bbare[aria-pressed=true]{background:#2bc4e0;color:#04161c}
+body.bare #views,body.bare #cuts,body.bare #tools,body.bare #cutrow,body.bare #monrow,body.bare #qtx,body.bare #simnav{display:none!important}
+body.bare .wrap{height:100vh;height:100dvh;padding:6px}body.bare #stage{height:auto;flex:1}
+@media (max-width:960px){body.bare #stage{height:calc(100svh - 12px);flex:none}}
+#lens{position:absolute;left:8px;right:8px;top:8px;z-index:5;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:none}#lens .btn{pointer-events:auto;min-height:34px;padding:4px 10px;font-size:13.5px;background:rgba(14,30,38,.88)!important}#lens::-webkit-scrollbar{display:none}#lens .btn{flex:none;background:#14232b;border-color:#2a4a58}#lens .btn[aria-pressed=true]{background:var(--acc)!important;border-color:var(--acc);color:#04222b}
+#l-show{background:#1f6f4a!important;border-color:#2f9a68!important;color:#fff}
+#look{position:absolute;left:10px;right:110px;bottom:40px;z-index:4;display:none;background:rgba(8,14,18,.9);border:1px solid #3a7a8a;border-left:4px solid #ffd166;border-radius:10px;padding:6px 34px 6px 10px;font-size:14px;line-height:1.4;max-height:40%;overflow:auto}
+#look.on{display:block}#look b{color:#ffe08a}#look .x{position:absolute;right:2px;top:0;background:none;border:0;color:#cfd8e1;font-size:20px;width:30px;height:30px;cursor:pointer}
+#vqkey{position:absolute;right:10px;top:50px;z-index:3;display:none;flex-direction:column;gap:2px;background:rgba(8,12,16,.86);border:1px solid #2a3542;border-radius:10px;padding:5px 9px;font-size:12.5px;pointer-events:none;max-width:46%}
+#vqkey.on{display:flex}#vqkey i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cpick{margin:2px 0 8px}.cptools{display:flex;gap:6px;align-items:center;margin-bottom:4px}.cptools .small{flex:1}
+.cplist{display:flex;flex-direction:column;gap:4px;padding:2px 0 8px}.cbtn{text-align:left;white-space:normal;width:100%}
+details.grp summary{list-style:none;display:flex;align-items:center;gap:6px}details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::before{content:'▸';color:var(--acc);transition:transform .15s}details.grp[open] summary::before{transform:rotate(90deg)}
+.hlrow{margin:6px 0}.hln{font-size:.95em}.hlbar{height:9px;background:#1b2530;border-radius:5px;overflow:hidden;margin-top:3px}.hlbar i{display:block;height:100%;transition:width .5s}
+.hlh{margin:10px 0 2px;font-size:.95em;color:#cfe3ee}
+.al-chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.al-chips button{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:3px 8px;min-height:30px;cursor:pointer;font-size:.9em}
+.al-chips button[aria-pressed=true]{background:var(--acc);color:#04222b;border-color:var(--acc);font-weight:600}
+.al-cv{position:relative;width:100%;aspect-ratio:5/4;max-height:52vh;border-radius:8px;overflow:hidden;background:#160a0c}.al-cv canvas{width:100%;height:100%;display:block}
+.al-key{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:.82em;color:var(--mute);margin-top:4px}.al-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+@media (max-width:520px){#look{right:10px;bottom:84px;font-size:13px}#vqkey{font-size:11.5px}}
 #bbig[aria-pressed=true]{background:#2bc4e0;color:#04161c;border-color:#2bc4e0}
 #bmenu{position:absolute;right:10px;bottom:50px;z-index:6;background:rgba(8,12,16,.84);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;display:none}
 body.full #bmenu{display:block}
@@ -140,7 +162,10 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
       <div id="chip"></div><div id="pos"></div><div id="labels"></div><div id="err"></div>
       <div id="pick"><button class="x" aria-label="Close">&times;</button><h3></h3><p class="d"></p><div class="row bar"></div></div>
       <button id="bmenu" aria-label="Open the case menu">☰ Menu</button>
-      <button id="bbig" aria-pressed="false">⛶ Full view</button></div>
+      <div id="look"><span class="lt"></span><button class="x" aria-label="Hide this note">&times;</button></div>
+      <div id="vqkey"><b>V/Q map</b><span><i style="background:#38b85c"></i>matched</span><span><i style="background:#c81a52"></i>low V/Q, shunt (blood, no air)</span><span><i style="background:#3373f2"></i>dead space (air, no blood)</span></div>
+      <button id="bbare" aria-pressed="false">▣ Hide controls</button><button id="bbig" aria-pressed="false">⛶ Full view</button>
+      <div class="bar" id="lens"></div></div>
     <div id="qtx"></div>
     <div class="bar" id="views"><span class="lab">View</span></div>
     <div class="bar" id="cuts"><span class="lab">Slice</span></div>
@@ -170,7 +195,10 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
   </aside>
 </div>
 <div class="pop" id="popT"><div class="eh"><span class="grip">⠿</span><span class="et"></span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popV"><div class="eh"><span class="grip">⠿</span><span class="et">Ventilator</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popH" style="width:min(420px,calc(100vw - 24px))"><div class="eh"><span class="grip">⠿</span><span class="et">Heart–lung</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popAl" style="width:min(460px,calc(100vw - 24px));max-height:min(86vh,760px)"><div class="eh"><span class="grip">⠿</span><span class="et">Alveoli</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popA" style="left:auto;right:16px"><div class="eh"><span class="grip">⠿</span><span class="et">Arterial blood gas</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=1"></script>
+<script type="module" src="ui.js?v=2"></script>
 <script src="nav.js" defer></script>
 </body></html>

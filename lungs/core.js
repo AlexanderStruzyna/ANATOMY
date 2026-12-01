@@ -32,7 +32,7 @@ export const U = {
   uShift:{value:0}, uHyp:{value:0}, uTen:{value:new THREE.Vector2()}, uFlu:{value:new THREE.Vector2(-99, -99)}, uFluT:{value:new THREE.Vector2()},
   uG:{value:new THREE.Vector3(0, 1, 0)}, uLes:{value:Array.from({length:12}, v4)}, uLesK:{value:Array.from({length:12}, v4)},
   uDiff:{value:v4()}, uDiff2:{value:new THREE.Vector4(0, 0.35, 0, 0)}, uMuc:{value:[0, 0, 0, 0, 0, 0, 0, 0]}, uAcc:{value:0}, uInsp:{value:0},
-  uTeach:{value:0}, uSee:{value:0}, uCT:{value:0}, uCut:{value:new THREE.Vector4(0, 0, -1, 0)}, uCutOn:{value:0}, uPAH:{value:0}, uSpasm:{value:0},
+  uTeach:{value:0}, uSee:{value:0}, uCT:{value:0}, uCut:{value:new THREE.Vector4(0, 0, -1, 0)}, uCutOn:{value:0}, uPAH:{value:0}, uSpasm:{value:0}, uVQon:{value:0}, uV:{value:[1, 1, 1, 1, 1]}, uQ:{value:[1, 1, 1, 1, 1]}, uRV:{value:0}, uQpa:{value:[1, 1, 1, 1, 1]},
   uParadox:{value:0}, uCons:{value:[0, 0, 0, 0, 0]}, uFlail:{value:new THREE.Vector4(0, 0, 0, 0)}, uAbd:{value:0}, uTrach:{value:0},
 };
 
@@ -55,7 +55,7 @@ vec2 vor(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0;
   return vec2(sqrt(d1),sqrt(d2)); }
 `;
 const DEFORM = `
-uniform float uT,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
+uniform float uT,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
 uniform float uLob[5]; uniform vec3 uHil[5]; uniform vec3 uHilS[2]; uniform vec4 uFlail;
 // breathing: the base of each lung (and the diaphragm under it) moves down most, the chest wall moves out and forward
 vec3 breathe(vec3 p, float b, float sg, float wall){
@@ -109,6 +109,17 @@ vec3 midDef(vec3 p, float k){ float sg=p.x<0.0?-1.0:1.0; float b=0.5*(uBr.x+uBr.
 // pathology colouring shared by the lung surface and the lung cut face
 const PATH = `
 uniform vec4 uLes[12]; uniform vec4 uLesK[12]; uniform vec4 uDiff,uDiff2; uniform float uHi[5]; uniform float uT; uniform vec3 uG; uniform vec2 uCol,uFluT; uniform float uLob[5],uTeach,uCT; uniform float uCons[5];
+uniform float uVQon; uniform float uV[5]; uniform float uQ[5];
+// V/Q map: green = matched, red/purple = low V/Q or shunt (perfused, not ventilated), blue = high V/Q or dead space (ventilated, not perfused)
+vec3 vqCol(vec3 p, int lobe, float dens){
+  float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
+  float v = uV[lobe]*(1.0-clamp(dens,0.0,1.0)*0.97)*mix(0.7,1.3,dep);
+  float q = uQ[lobe]*mix(0.3,1.7,dep);
+  float t = clamp(log2(max(v,0.005)/max(q,0.005))/2.5, -1.0, 1.0);
+  vec3 ok=vec3(0.22,0.72,0.36), lo=vec3(0.78,0.1,0.32), hi=vec3(0.2,0.45,0.95);
+  vec3 c = t<0.0 ? mix(ok, lo, -t) : mix(ok, hi, t);
+  return c*(0.8+0.2*vn(p*3.0));
+}
 vec3 lesCol(float ty){
   if(ty<1.5) return vec3(0.46,0.13,0.14);        // consolidation (red hepatisation)
   if(ty<2.5) return vec3(0.33,0.07,0.12);        // haemorrhage / contusion
@@ -202,7 +213,9 @@ function makeMat(cat) {
       ${cat === 'air' ? 'transformed -= objectNormal*uSpasm*0.11*smoothstep(0.15,0.6,gen);' : ''}
       ${cat === 'pa' ? 'transformed += objectNormal*uPAH*0.35*(1.0-smoothstep(0.1,0.45,gen));' : ''}`;
     else if (cat === 'trach') def = 'transformed = midDef(position, 0.0);';
-    else if (cat === 'heart') def = 'transformed = midDef(position, 0.45);';
+    else if (cat === 'heart') def = `transformed = midDef(position, 0.45);
+      { vec3 hc=vec3(1.6,-2.6,2.2); vec3 dd=normalize(position-hc); float w=smoothstep(-0.1,0.75,dot(dd,normalize(vec3(-0.55,-0.25,0.8))));
+        transformed += normalize(objectNormal)*uRV*1.6*w; }`;
     else if (cat === 'dev') def = 'transformed = position;';
     sh.vertexShader = DEFORM + 'attribute vec4 aw; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n' + sh.vertexShader
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; ' + def)
@@ -211,7 +224,7 @@ function makeMat(cat) {
     let body = '#include <color_fragment>\n float ao = vAw.w; float bh=0.0, rk=0.0, rough2=-1.0;';
     if (cat === 'lobe') body += `
       int lobe=int(vAw.x*255.0+0.5); float rr; vec3 lc0 = lungBase(vOP, lobe, ao, bh, rr); rough2=rr;
-      float dn = lungPath(vOP, lobe, lc0, rough2, bh); diffuseColor.rgb = pow(lc0, vec3(2.2));
+      float dn = lungPath(vOP, lobe, lc0, rough2, bh); if(uVQon>0.5) lc0 = mix(lc0, vqCol(vOP, lobe, dn), 0.85); diffuseColor.rgb = pow(lc0, vec3(2.2));
       diffuseColor.rgb *= 0.45+0.55*ao; rk=0.03;
       if(uHi[lobe]>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.7,0.1)*(0.5+0.5*ao), 0.55*uHi[lobe]*(0.75+0.25*sin(uT*5.0)));
       if(uSee>0.5){ diffuseColor.a *= 0.32; }`;
@@ -399,9 +412,20 @@ void main(){
   if(uKind<0.5){                                           // lung parenchyma
     int lobe=int(uLobeI+0.5); float r2; col=lungBase(p,lobe,1.0,bh,r2);
     vec2 v=vor(p*3.2); float hole=1.0-smoothstep(0.03,0.09,v.x);               // cut bronchioles and vessels
-    col=mix(vec3(0.82,0.5,0.5),vec3(0.9,0.62,0.6),fbm(p*3.0)); col=mix(col, vec3(0.45,0.12,0.14), hole*0.7);
-    float sp=vn(p*14.0); col*=0.85+0.25*sp;
-    dn = lungPath(p, lobe, col, rough, bh);
+    float ring=smoothstep(0.06,0.09,v.x)*(1.0-smoothstep(0.1,0.14,v.x));          // cartilage / wall ring round each airway
+    vec2 vb=vor(p*3.2+vec3(0.21,0.13,0.17)); float art=1.0-smoothstep(0.025,0.06,vb.x);   // pulmonary artery beside each airway
+    vec2 al=vor(p*15.0); float sep=1.0-smoothstep(0.0,0.06,al.y-al.x);           // alveolar walls (septa): a fine sponge
+    vec2 al2=vor(p*34.0); float sep2=1.0-smoothstep(0.0,0.08,al2.y-al2.x);
+    vec2 lob=vor(p*1.15); float isep=1.0-smoothstep(0.0,0.05,lob.y-lob.x);       // interlobular septa
+    col=mix(vec3(0.93,0.7,0.68),vec3(0.97,0.78,0.75),fbm(p*3.0));                 // air spaces
+    col=mix(col, vec3(0.72,0.33,0.35), clamp(sep*0.75+sep2*0.45,0.0,1.0));        // alveolar septa with capillaries
+    col=mix(col, vec3(0.62,0.38,0.4), isep*0.6);
+    col=mix(col, vec3(0.92,0.88,0.82), ring*0.8); col=mix(col, vec3(0.16,0.05,0.06), hole*0.9);
+    col=mix(col, vec3(0.42,0.08,0.12), art*0.85);
+    float sp=vn(p*14.0); col*=0.9+0.15*sp;
+    vec3 c0=col; dn = lungPath(p, lobe, col, rough, bh);
+    if(dn>0.05) col=mix(col, mix(col*0.85, c0*0.6+col*0.4, sep*0.5), 0.5);              // filled alveoli keep a faint outline
+    if(uVQon>0.5) col=mix(col, vqCol(p, lobe, dn), 0.8);
     if(uCT>0.5){ float hu=-0.85+0.95*max(dn,0.0)+0.1*hole+0.06*(sp-0.5); hu=dn<0.0?-0.97:hu; col=vec3(clamp(0.5+0.5*hu,0.0,1.0)); }
   } else if(uKind<1.5){ col=vec3(0.92,0.88,0.8); if(uCT>0.5) col=vec3(0.02); }                     // cartilage ring / airway wall
   else if(uKind<2.5){ col=vec3(0.3,0.06,0.08); if(uCT>0.5) col=vec3(0.62); }                       // vessel full of blood
@@ -483,7 +507,7 @@ export function defaultDist() { const a = camera.aspect; return a < 0.8 ? 62 : a
 export function flyTo(target, dir, dist, now) {
   const toPos = target.clone().addScaledVector(dir.clone().normalize(), dist);
   if (Math.abs(dir.clone().normalize().y) > 0.97) toPos.z += 0.05;
-  if (now) { camera.position.copy(toPos); controls.target.copy(target); controls.update(); return; }
+  if (now) { tween = null; camera.position.copy(toPos); controls.target.copy(target); controls.update(); return; }
   tween = {t:0, p0:camera.position.clone(), t0:controls.target.clone(), p1:toPos, t1:target.clone()};
 }
 export function tick(dt) {
