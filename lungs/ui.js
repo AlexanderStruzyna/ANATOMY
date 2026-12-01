@@ -1,15 +1,462 @@
+// Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
 import * as C from './core.js';
+import * as Ph from './phys.js';
+import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js';
+import {MEDS} from './meds.js';
+import {IMG} from './images.js';
+import {initTreat, treatTick} from './treat.js';
 const {THREE, U, S} = C;
-const stage = document.getElementById('stage');
-C.on('error', m => { const e = document.getElementById('err'); e.style.display = 'block'; e.textContent = m; });
-await C.init(stage, p => document.getElementById('lbar').style.width = (p * 100) + '%');
-document.getElementById('load').remove();
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
 const q = new URLSearchParams(location.search);
-let t = 0, last = performance.now();
-let lastR=0; const minGap = q.has('fps') ? 1000 / +q.get('fps') : 0;
-function frame(now) { if (now - lastR < minGap) { requestAnimationFrame(frame); return; } lastR = now; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!q.has('still')) t += dt;
-  const b = q.has('b') ? +q.get('b') : (0.5 - 0.5 * Math.cos(t * 2 * Math.PI / 4)) * 0.5; U.uBr.value.set(b, b); U.uT.value = t;
-  C.tick(dt); requestAnimationFrame(frame); }
-window.__C = C;
-if (q.get('view')) C.setView(q.get('view'), true);
+const stage = $('#stage');
+const errBox = m => { const e = $('#err'); e.style.display = 'block'; e.textContent = m; };
+C.on('error', errBox);
+window.addEventListener('error', e => errBox('Error: ' + e.message));
+
+let CASE = null, speed = 1, paused = false, showLabels = true;
+export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase()};
+window.__sim = {Sx, VS, APP, C, Ph, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); }};
+
+try {
+  await C.init(stage, p => $('#lbar').style.width = Math.round(p * 100) + '%');
+} catch (e) { $('#load').innerHTML = '<div>Could not load the 3D chest: ' + esc(e.message) + '</div>'; throw e; }
+measureLandmarks(); buildDevices();
+$('#load').remove();
+
+// ---------------------------------------------------------------- popups: drag by the header, resize from the corner, text follows size
+function makePop(el) {
+  const head = el.querySelector('.eh'), rz = el.querySelector('.rsz');
+  el.querySelector('.ex').onclick = () => el.classList.remove('on');
+  el.querySelector('.emin').onclick = () => el.classList.toggle('min');
+  let d = null;
+  head.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = el.getBoundingClientRect(); d = {x:e.clientX - r.left, y:e.clientY - r.top}; head.setPointerCapture(e.pointerId); });
+  head.addEventListener('pointermove', e => { if (!d) return; el.style.left = Math.max(0, Math.min(innerWidth - 60, e.clientX - d.x)) + 'px'; el.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - d.y)) + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; });
+  head.addEventListener('pointerup', () => d = null);
+  head.addEventListener('dblclick', () => { el.removeAttribute('style'); fit(); });
+  let r0 = null;
+  rz.addEventListener('pointerdown', e => { const r = el.getBoundingClientRect(); r0 = {x:e.clientX, y:e.clientY, w:r.width, h:r.height, l:r.left, t:r.top}; rz.setPointerCapture(e.pointerId); e.preventDefault(); });
+  rz.addEventListener('pointermove', e => { if (!r0) return; el.style.left = r0.l + 'px'; el.style.top = r0.t + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto';
+    el.style.width = Math.max(220, Math.min(innerWidth - r0.l - 4, r0.w + e.clientX - r0.x)) + 'px'; el.style.height = Math.max(140, Math.min(innerHeight - r0.t - 4, r0.h + e.clientY - r0.y)) + 'px'; el.style.maxHeight = 'none'; fit(); });
+  rz.addEventListener('pointerup', () => r0 = null);
+  function fit() { const w = el.getBoundingClientRect().width; el.style.fontSize = Math.max(12.5, Math.min(21, 14 * w / 380)) + 'px'; }
+  new ResizeObserver(fit).observe(el);
+  return {open(title, html) { if (title !== undefined) el.querySelector('.et').innerHTML = title; if (html !== undefined) el.querySelector('.eb').innerHTML = html; el.classList.add('on'); el.classList.remove('min'); fit(); }, body:el.querySelector('.eb'), el};
+}
+const popT = makePop($('#popT')), popA = makePop($('#popA'));
+export {popT, popA};
+function note(html, kind) { popT.open(kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened', '<p>' + html + '</p>'); }
+
+// ---------------------------------------------------------------- toolbars
+const VIEWB = [['front', 'Front'], ['back', 'Back'], ['right', 'Right side'], ['left', 'Left side'], ['top', 'From above'], ['airway', 'Airway tree'], ['hilum', 'Lung roots (hila)']];
+for (const [k, n] of VIEWB) $('#views').append(h('button', {class:'btn', onclick:() => setView(k)}, n));
+function setView(k) {
+  if (k === 'airway') { S.iso = new Set(S.meshes.filter(m => ['trach', 'air', 'pa', 'pv', 'heart', 'aorta', 'cava'].includes(m.userData.cat)).map(m => m.userData.id)); C.applyVis(); C.setView('front'); chip('Airway tree: trachea, bronchi, pulmonary arteries (blue in teaching colours) and veins. Tap "Front" to bring the lungs back.'); return; }
+  if (S.iso) { S.iso = null; C.applyVis(); }
+  if (k === 'hilum') { S.hidden = new Set(['FMA7333', 'FMA7383', 'FMA7337']); C.applyVis(); C.setView('right'); chip('Right lung hidden: the lung root (hilum) shows the right main bronchus with the pulmonary artery and veins entering the left lung.'); return; }
+  if (S.hidden.size) { S.hidden.clear(); C.applyVis(); }
+  C.setView(k);
+}
+const CUTS = [['off', 'Off'], ['cor', 'Coronal'], ['ax', 'Axial (CT)'], ['sagR', 'Sagittal right'], ['sagL', 'Sagittal left']];
+for (const [k, n] of CUTS) $('#cuts').append(h('button', {class:'btn', 'data-k':k, 'aria-pressed':k === 'off', onclick:() => setCut(k)}, n));
+const ctBtn = h('button', {class:'btn', 'aria-pressed':'false', onclick:() => { S.ct = !S.ct; U.uCT.value = S.ct ? 1 : 0; ctBtn.setAttribute('aria-pressed', S.ct); chip(S.ct ? 'CT colours: air black, fluid and soft tissue grey, bone white. Consolidated lung turns grey with black air bronchograms.' : ''); }}, 'CT colours');
+$('#cuts').append(ctBtn);
+function setCut(k, d) {
+  $$('#cuts [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  $('#cutrow').classList.toggle('on', k !== 'off');
+  const cam = C.get().camera;
+  cam.up.set(0, 1, 0);
+  if (k === 'off') { C.setCut(false); return; }
+  const n = {cor:[0, 0, -1], ax:[0, 1, 0], sagR:[1, 0, 0], sagL:[-1, 0, 0]}[k];
+  const dd = d ?? {cor:-0.5, ax:2, sagR:5.5, sagL:5.5}[k];
+  C.setCut(true, new THREE.Vector3(...n), dd, k); $('#cutd').value = -dd * (k === 'ax' ? -1 : 1);
+  $('#cutname').textContent = {cor:'Front ↔ back', ax:'Up ↔ down', sagR:'Middle ↔ side', sagL:'Middle ↔ side'}[k];
+  if (k === 'ax') { cam.up.set(0, 0, 1); C.flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -1, 0.001), C.defaultDist() * 0.85); chip('Axial slice seen from the feet, like a CT: patient’s right on your left, front at the top.'); }
+  else if (k === 'cor') C.setView('front'); else C.flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(k === 'sagR' ? -1 : 1, 0.05, 0.02), C.defaultDist());
+  if (!S.ct && k === 'ax') ctBtn.click();
+}
+$('#cutd').oninput = e => { const k = S.cut.name, v = +e.target.value; C.moveCut(k === 'ax' ? v : -v); };
+const tools = [
+  ['lab', 'Labels', () => { showLabels = !showLabels; return showLabels; }, true],
+  ['see', 'See-through lungs', () => { S.see = !S.see; C.applyVis(); return S.see; }],
+  ['teach', 'Teaching colours', () => { S.teach = !S.teach; C.applyVis(); if (S.teach) chip('Lobes coloured: RUL orange, RML green, RLL blue, LUL yellow, LLL purple. Arteries blue, veins red.'); return S.teach; }],
+  ['ribs', 'Ribs and spine', () => { S.layer.ribs = !S.layer.ribs; C.applyVis(); return S.layer.ribs; }],
+  ['mus', 'Breathing muscles', () => { S.layer.acc = !S.layer.acc; S.layer.icm = S.layer.acc; C.applyVis(); if (S.layer.acc) chip('Accessory muscles (neck: sternocleidomastoid, scalenes; chest: pectoralis minor, serratus) glow red when they are working hard. Abdominal muscles glow on forced expiration.'); return S.layer.acc; }],
+  ['pause', 'Pause', () => { paused = !paused; return paused; }],
+  ['speed', 'Time ×1', null],
+  ['reset', '↺ Reset', () => { loadCase(CASE.id); C.setView('front'); setCut('off'); return false; }],
+];
+for (const [k, n, fn, on] of tools) {
+  const b = h('button', {class:'btn', 'aria-pressed':on ? 'true' : 'false', id:'t-' + k}, n);
+  if (k === 'speed') b.onclick = () => { speed = speed === 1 ? 3 : speed === 3 ? 6 : 1; b.textContent = 'Time ×' + speed; chip(speed > 1 ? 'Physiology runs ' + speed + '× faster (gas exchange and treatments). Breathing on screen stays real-time.' : ''); };
+  else b.onclick = () => { const r = fn(); b.setAttribute('aria-pressed', r ? 'true' : 'false'); };
+  $('#tools').append(b);
+}
+let chipT = 0; function chip(t) { $('#chip').textContent = t || ''; chipT = t ? 9 : 0; }
+// full view (hide the side panel) and drawer
+$('#bbig').onclick = () => { const on = document.body.classList.toggle('full'); $('#bbig').setAttribute('aria-pressed', on); $('#bbig').textContent = on ? '⤢ Show panel' : '⛶ Full view'; setTimeout(C.resize, 50); };
+$('#bmenu').onclick = () => document.body.classList.add('drawer');
+$('.dx').onclick = () => document.body.classList.remove('drawer');
+$('#vloops').onclick = () => { VSCR.loops = !VSCR.loops; $('#vloops').setAttribute('aria-pressed', VSCR.loops); };
+$('#vfreeze').onclick = () => { VSCR.frozen = !VSCR.frozen; $('#vfreeze').setAttribute('aria-pressed', VSCR.frozen); };
+// tabs
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); if (t.dataset.p === 'vent') renderVent(); });
+function tabTo(p) { $$('.tab').find(t => t.dataset.p === p)?.click(); }
+
+// ---------------------------------------------------------------- picking
+const pick = $('#pick');
+pick.querySelector('.x').onclick = () => pick.style.display = 'none';
+const INFO = {
+  'FMA7333':'Right upper lobe: apical, posterior and anterior segments. Above the horizontal fissure. Reactivation TB and aspiration while lying flat (posterior segment) like it here.',
+  'FMA7383':'Right middle lobe: medial and lateral segments, between the horizontal and oblique fissures. Touches the right heart border: if it is consolidated the heart border disappears on X-ray.',
+  'FMA7337':'Right lower lobe: superior and four basal segments. The commonest site of aspiration (the right main bronchus is more vertical).',
+  'FMA7370':'Left upper lobe including the lingula (superior and inferior lingular segments), which touches the left heart border.',
+  'FMA7371':'Left lower lobe: sits behind the heart. Collapse makes a triangle behind the heart ("sail sign").',
+  'FMA7394':'Trachea: about 10–12 cm long, C-shaped cartilage rings with a membranous back wall. Divides at the carina (about T4/T5).',
+  'FMA7409':'Bronchial tree: about 23 generations from trachea to alveolar sacs; the first 16 conduct air (anatomical dead space, about 150 mL), the rest exchange gas.',
+  'FMA66326':'Pulmonary arteries carry deoxygenated blood from the right ventricle and branch alongside the bronchi.',
+  'FMA66643':'Pulmonary veins carry oxygenated blood to the left atrium and run between segments (useful landmarks in surgery).',
+  'FMA13295':'Diaphragm: the main breathing muscle (phrenic nerve, C3–C5 "keeps the diaphragm alive"). It flattens when it contracts.',
+};
+stage.addEventListener('click', e => {
+  if (e.target !== C.get().renderer.domElement) return;
+  const hit = C.pickAt(e.clientX, e.clientY); if (!hit) { pick.style.display = 'none'; return; }
+  const m = hit.object, id = m.userData.id;
+  pick.querySelector('h3').textContent = m.userData.name;
+  let d = INFO[id] || ({rib:'Rib: moves up and out with each breath (bucket handle laterally, pump handle at the front).', icm:'Intercostal muscles: externals help inspiration, internals forced expiration.', acc:'Accessory muscle of breathing: works only when breathing is hard.', abd:'Abdominal muscle: pushes the diaphragm up in forced expiration (COPD, coughing).', heart:'Heart.', aorta:'Aorta and its branches.', cava:'Great veins.', dev:'Drawn device.'}[m.userData.cat] || '');
+  const li = LOBE_IDS.indexOf(id);
+  if (li >= 0) { const c = current(); const st = []; if (c.lob[li] > 0.2) st.push('collapsed'); if (c.cons[li] > 0.2) st.push('consolidated'); if (st.length) d += ' <b>Now: ' + st.join(', ') + '.</b>'; }
+  pick.querySelector('.d').innerHTML = d;
+  const row = pick.querySelector('.row'); row.innerHTML = '';
+  row.append(h('button', {class:'btn sm', onclick:() => { S.hidden.add(id); C.applyVis(); pick.style.display = 'none'; }}, 'Hide'), h('button', {class:'btn sm', onclick:() => { S.hidden.clear(); S.iso = null; C.applyVis(); }}, 'Show all'));
+  if (li >= 0) row.append(h('button', {class:'btn sm', onclick:() => flashLobe(li)}, 'Highlight'));
+  pick.style.display = 'block';
+});
+function flashLobe(i) { U.uHi.value[i] = 1; after(4, () => U.uHi.value[i] = 0); }
+
+// ---------------------------------------------------------------- labels
+const labelsEl = $('#labels'); const LBL = [];
+function addLabel(text, getPos, cls = '', mid = false) { const e = h('div', {class:'lbl ' + cls}, text); labelsEl.append(e); LBL.push({e, getPos, mid}); return e; }
+const lobeLbl = LOBES.map((n, k) => addLabel(n.replace(' lobe', ''), () => { const {camera, controls} = C.get(); const d = camera.position.clone().sub(controls.target).normalize();
+  return LM.lobeC[k].clone().add(new THREE.Vector3(k === 0 ? -4.5 : k < 3 ? -2 : 2, 0, 0)).addScaledVector(d, 4); }, ''));
+addLabel('Trachea', () => LM.trTop.clone().add(new THREE.Vector3(0, -3, 0.5)));
+addLabel('Carina', () => LM.carina.clone(), '', true);
+addLabel('Diaphragm', () => new THREE.Vector3(-6, -9, 4));
+addLabel('Heart', () => new THREE.Vector3(2.2, -2, 5.5), '', true);
+const devLbl = addLabel('', () => null, 'dev');
+// hide labels on the far side of the opaque lungs (cheap depth test instead of ray casting)
+const _d = new THREE.Vector3(), _p = new THREE.Vector3();
+function hiddenBehind(p, mid) {
+  if (S.see || !S.layer.lung) return false;
+  const {camera, controls} = C.get(); _d.copy(camera.position).sub(controls.target).normalize();
+  _p.copy(p).sub(controls.target);
+  if (_p.dot(_d) < (mid ? -2.5 : 0.5)) return true;                 // well behind the middle of the chest
+  return mid && Math.abs(_d.x) > 0.75;                // heart and carina sit between the lungs: hidden in side views
+}
+function updateLabels() {
+  const vis = showLabels && !S.cut.on;
+  for (const L of LBL) {
+    const p = L.getPos(); if (!vis || !p || L.e.textContent === '') { L.e.style.display = 'none'; continue; }
+    const s = C.project(p); if (s.behind || hiddenBehind(p, L.mid)) { L.e.style.display = 'none'; continue; }
+    L.e.style.display = 'block'; L.e.style.transform = `translate(${s.x}px,${s.y}px)`;
+  }
+  const lobeHidden = S.iso || !S.layer.lung; lobeLbl.forEach((e, k) => { if (lobeHidden || S.hidden.has(LOBE_IDS[k])) e.style.display = 'none'; });
+}
+devLbl.textContent = ''; LBL[LBL.length - 1].getPos = () => { const d = VS.dev; if (d.ett) return devTip('ett-' + d.ett); return null; };
+LBL[LBL.length - 1].e.textContent = 'ETT tip';
+
+// ---------------------------------------------------------------- cases panel
+function lesionsFor(c) { return (c.vs?.les || []).map((l, i) => ({id:c.id + i, p:l.p || lobePoint(l.lobe, l.dir, Math.min(1.2, l.r * 0.3)), r:l.r, ty:l.ty, k:1})); }
+function loadCase(id) {
+  const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx();
+  const pat = Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {})));
+  Ph.resetSim(pat, JSON.parse(JSON.stringify(c.start || {})));
+  Sx.dx = JSON.parse(JSON.stringify(c.dx || {})); Sx.prone = false; Sx.hrDrug = 0; Sx.mapDrug = 0; Sx.cpr = false; Sx.readyToWean = c.dx?.wean && !c.dx?.failing ? 0.3 : 0; Sx.sbt = null;
+  const vs = JSON.parse(JSON.stringify(c.vs || {})); vs.les = lesionsFor(c);
+  setVS(vs); snapVS();
+  if (c.onStart === 'o2fail') after(3, () => { Sx.o2fail = true; });
+  renderCase(); renderVent();
+  if (!q.get('view')) setView(c.view || 'front');
+  if (c.vs?.acc && !S.layer.acc) { /* keep muscles optional */ }
+  document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv');
+  C.resize();
+  history.replaceState(null, '', '?case=' + c.id + (q.has('fps') ? '&fps=' + q.get('fps') : ''));
+}
+function caseSelect(sel, cur) {
+  sel.innerHTML = '';
+  for (const g of GROUPS) { const og = h('optgroup', {label:g}); for (const c of CASES.filter(x => x.grp === g)) og.append(h('option', {value:c.id}, esc(c.t))); if (og.children.length) sel.append(og); }
+  sel.value = cur;
+}
+function renderCase() {
+  const c = CASE, p = $('#p-cases'); p.innerHTML = '';
+  const sel = h('select', {'aria-label':'Choose a case', onchange:e => loadCase(e.target.value)}); caseSelect(sel, c.id); p.append(sel);
+  p.append(h('h2', {}, esc(c.t)), h('p', {class:'sum'}, esc(c.sum)));
+  p.append(h('h3', {}, 'Live numbers'));
+  const tbl = h('table', {class:'hd', id:'livetab'}); p.append(tbl);
+  p.append(h('div', {class:'bar', style:'margin-top:6px'}), '');
+  const bar = p.lastChild.previousSibling || p.lastChild;
+  const abgB = h('button', {class:'btn go', onclick:showABG}, '🩸 Draw an ABG'), ventB = h('button', {class:'btn', onclick:() => tabTo('vent')}, '🫁 Oxygen and ventilator');
+  const lastBar = h('div', {class:'bar', style:'margin-top:6px'}); lastBar.append(abgB, ventB); p.append(lastBar);
+  p.append(h('h3', {}, 'Examination'), h('ul', {}, (c.exam || []).map(x => '<li>' + esc(x) + '</li>').join('')));
+  if (c.cxr) p.append(h('h3', {}, 'Imaging'), h('p', {}, esc(c.cxr)));
+  if (c.labs) p.append(h('p', {class:'small'}, esc(c.labs)));
+  const im = IMG[c.img] || IMG[c.id];
+  if (im) for (const one of [].concat(im)) {
+    const f = h('figure', {class:'cimg'}); const img = h('img', {src:one.src, alt:one.cap, loading:'lazy'}); img.onclick = () => f.classList.toggle('zoom'); f.onclick = e => { if (e.target === f) f.classList.remove('zoom'); };
+    f.append(img, h('figcaption', {}, `<b>${esc(one.cap)}</b><br>${esc(one.credit)}${one.page ? ` · <a href="${one.page}" target="_blank" rel="noopener">source</a>` : ''}`)); p.append(f);
+  }
+  // treatments relevant to the case: key steps first, then everything by group
+  p.append(h('h3', {}, 'Treat (each one changes the lungs and the numbers)'));
+  const keys = (c.key || []).filter(k => TX[k] || VENT_ACTIONS[k]);
+  if (keys.length) { const box = h('div', {class:'tx'}); keys.forEach(k => box.append(txBtn(k))); p.append(box); }
+  const all = h('details', {class:'grp'}, '<summary>All actions</summary>'); const groups = {};
+  for (const [k, t] of Object.entries({...TX, ...VENT_ACTIONS})) (groups[t.grp] ||= []).push(k);
+  for (const [g, ks] of Object.entries(groups)) { all.append(h('div', {class:'small', style:'margin-top:6px'}, esc(g))); const b = h('div', {class:'tx'}); ks.forEach(k => b.append(txBtn(k))); all.append(b); }
+  p.append(all);
+  p.append(h('h3', {}, 'Pearls'));
+  for (const x of c.pearls || []) p.append(h('div', {class:'tid'}, esc(x)));
+  updateLive();
+}
+function txBtn(k) {
+  const t = TX[k] || VENT_ACTIONS[k];
+  const b = h('button', {class:'btn', 'data-tx':k}, esc(t.n));
+  b.onclick = () => { const r = applyAction(k); b.classList.toggle('done', r.kind === 'ok'); b.classList.toggle('harm', r.kind === 'bad'); };
+  return b;
+}
+function applyAction(k) {
+  let r;
+  if (VENT_ACTIONS[k]) r = ventAction(k);
+  else r = applyTx(k);
+  const harm = CASE.harm?.[k]; if (harm && r.kind !== 'bad') r = {msg:r.msg + ' <br><b>But here:</b> ' + esc(harm), kind:'bad'};
+  note(r.msg, r.kind); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize();
+  window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:k, r}}));
+  return r;
+}
+function ventAction(k) {
+  const v = Sx.vent, w = pbw(Sx.pat.sex, Sx.pat.ht);
+  if (!Sx.intubated && !['sbt'].includes(k)) return {msg:'Not on the ventilator yet. Intubate first (or adjust the oxygen device in the Ventilator tab).', kind:'mid'};
+  switch (k) {
+    case 'vt6': v.mode = ['VC', 'PRVC', 'SIMV'].includes(v.mode) ? v.mode : 'VC'; v.VT = Math.round(w * 6 / 10) * 10; v.RR = Math.max(v.RR, 22); v.Plim = Math.max(v.Plim, 45);
+      if (Sx.dx.ards) ramp(VS, 'ards', VS.ards * 0.92, 20);
+      return {msg:`VT ${v.VT} mL (6 mL/kg of ${Math.round(w)} kg PBW, from height and sex, not actual weight). Rate raised to ${v.RR} to keep minute ventilation; accept a higher CO2 (pH ≥ 7.30). Now do an inspiratory hold: plateau ≤ 30.`, kind:'ok'};
+    case 'peep': { const T = [[30, 5], [40, 8], [50, 10], [60, 10], [70, 14], [80, 14], [90, 16], [100, 18]]; const f = v.FiO2; const row = T.find(r => r[0] >= f) || T[T.length - 1]; v.PEEP = Math.max(v.PEEP, row[1] + (Sx.dx.ards ? 2 : 0));
+      if (Sx.dx.ards) { ramp(VS, 'ards', VS.ards * 0.8, 15); }
+      return {msg:`PEEP ${v.PEEP} for FiO2 ${f}% (ARDSnet table, higher-PEEP arm for moderate–severe ARDS). PEEP re-opens and holds open dependent alveoli: watch shunt fall, and watch blood pressure and plateau.`, kind:Sx.dx.ards ? 'ok' : 'mid'}; }
+    case 'peepup': v.PEEP = Math.min(24, v.PEEP + 5); if (Sx.dx.ards) ramp(VS, 'ards', VS.ards * 0.85, 12); return {msg:'PEEP ' + v.PEEP + ' cmH2O.', kind:'mid'};
+    case 'ventslow': v.RR = 10; v.Flow = 90; v.decel = false; if (v.mode !== 'VC') v.Ti = 0.8; return {msg:'Rate 10, peak flow 90 L/min: inspiration about 0.3 s, expiration about 5.7 s (I:E ≈ 1:15). The trapped air empties; auto-PEEP and blood pressure improve. Accept the higher CO2 (permissive hypercapnia).', kind:Sx.dx.asthma || Sx.dx.copd ? 'ok' : 'mid'};
+    case 'fio2max': v.FiO2 = 100; return {msg:'FiO2 100%: buys time while you find the cause. Wean as soon as SpO2 allows (oxygen toxicity, absorption atelectasis).', kind:'ok'};
+    case 'inspHold': Ph.hold('insp'); return {msg:'Inspiratory hold: at the end of the next breath flow stops for a moment and the pressure settles to the plateau (alveolar pressure). Read Pplat on the ventilator screen.', kind:'ok'};
+    case 'expHold': Ph.hold('exp'); return {msg:'Expiratory hold: the valve closes at the end of expiration; trapped pressure equalises and the ventilator shows total PEEP. Total − set PEEP = auto-PEEP.', kind:'ok'};
+    case 'sbt': return startSBT();
+    case 'restsupport': v.mode = 'VC'; v.VT = Math.round(w * 7 / 10) * 10; v.RR = 14; v.PEEP = 5; Sx.sbt = null; Sx.pat.fatigue = Math.max(0, Sx.pat.fatigue - 0.4); VS.acc = 0.2; VS.abd = 0.1; return {msg:'Back to full support: muscles rest overnight. Look for why the trial failed, then try again tomorrow.', kind:'ok'};
+  }
+  return {msg:'', kind:'mid'};
+}
+function startSBT() {
+  if (!onVent()) return {msg:'Not ventilated.', kind:'mid'};
+  const v = Sx.vent; v.mode = 'PS'; v.PS = 5; v.PEEP = 5; if (v.FiO2 > 50) v.FiO2 = 40;
+  if (Sx.pat.sedation > 0.5) return {msg:'Started, but the patient is still sedated: do a sedation hold first (spontaneous awakening trial) or the trial will fail from apnoea.', kind:'mid'};
+  Sx.sbt = {t0:Sx.t, hr0:Sx.HR, done:false};
+  return {msg:'Spontaneous breathing trial: PS 5 / PEEP 5. Watch RR, VT, RSBI, SpO2, HR and work of breathing for 30 minutes (time-lapse: about 1 minute). Result appears on its own.', kind:'ok'};
+}
+function sbtCheck() {
+  const s = Sx.sbt; if (!s || s.done) return;
+  if (Sx.t - s.t0 < 50 / speed) return;
+  s.done = true; const vt = Math.max(0.05, (Sx.vteLast || 0.3)), rsbi = Math.round(Sx.RRtot / vt);
+  const fail = rsbi > 105 || Sx.SpO2 < 90 || Sx.RRtot > 35 || Math.abs(Sx.HR - s.hr0) > s.hr0 * 0.2 || Sx.dx.failing;
+  Sx.readyToWean = fail ? 0 : 1;
+  if (fail) { VS.acc = 0.9; VS.abd = 0.6; }
+  note(`<b>SBT ${fail ? 'FAILED' : 'PASSED'}</b>: RR ${Math.round(Sx.RRtot)}, VT ${Math.round(vt * 1000)} mL, RSBI ${rsbi} (${rsbi < 105 ? '< 105, good' : '> 105, rapid shallow'}), SpO2 ${Sx.SpO2}%, HR ${Math.round(Sx.HR)}. ` + (fail ? 'Return to full support and look for the cause.' : 'Ready to extubate if awake, coughing and secretions are manageable.'), fail ? 'bad' : 'ok');
+}
+
+// ---------------------------------------------------------------- live numbers and ABG
+function updateLive() {
+  const t = $('#livetab'); if (!t) return;
+  const M = Ph.measure(), f = (v, d = 0) => isNaN(v) ? '--' : v.toFixed(d);
+  const rows = [['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90 ? 'lo' : '', '94–98%'], ['Resp rate', f(Sx.RRtot) + '/min', Sx.RRtot > 24 || Sx.RRtot < 10 ? 'hi' : '', '12–20'],
+    ['Tidal volume', Math.round(((onVent() ? Sx.vteLast : Sx.vtiLast) || 0) * 1000) + ' mL', '', '6–8 mL/kg'], ['Minute vent.', f(Sx.VE, 1) + ' L/min', '', '5–8'],
+    ['EtCO2', f(Sx.EtCO2) + ' mmHg', Sx.EtCO2 > 45 ? 'hi' : Sx.EtCO2 < 30 ? 'lo' : '', '35–45'], ['Heart rate', f(Sx.HR), Sx.HR > 110 ? 'hi' : Sx.HR < 50 ? 'lo' : '', '60–100'],
+    ['Blood pressure', `${f(Sx.SBP)}/${f(Sx.DBP)} (${f(Sx.MAP)})`, Sx.MAP < 65 ? 'lo' : Sx.MAP > 110 ? 'hi' : '', 'MAP ≥ 65'], ['Support', supportName(), '', 'FiO2 ' + Math.round(Sx.FiO2 * 100) + '%'],
+    ['Position', POSNAME[VS.posture] || VS.posture, '', ''], ['Auto-PEEP', f(M.PEEPi, 1) + ' cmH2O', M.PEEPi > 3 ? 'hi' : '', '0']];
+  t.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="${r[2]}">${r[1]}</td><td>${r[3]}</td></tr>`).join('');
+}
+function supportName() { if (onVent()) return 'Ventilator ' + Sx.vent.mode + (Sx.disconnected ? ' (off)' : ''); if (Sx.dev === 'niv') return `BiPAP ${Sx.devSet.IPAP}/${Sx.devSet.EPAP}`; const d = DEVICES[Sx.dev]; return d.n + (Sx.dev === 'nc' || Sx.dev === 'nrb' ? ' ' + Sx.devSet.L + ' L' : Sx.dev === 'hfnc' ? ` ${Sx.devSet.L} L ${Sx.devSet.F}%` : ''); }
+function showABG() {
+  const pH = Sx.pH, co2 = Sx.PaCO2, o2 = Sx.PaO2, hco3 = Sx.HCO3, fio2 = Sx.FiO2, age = Sx.pat.age || 55;
+  const PAO2 = fio2 * 713 - co2 / 0.8, Aa = PAO2 - o2, pf = o2 / fio2, be = (hco3 - 24.4) + 14.8 * (pH - 7.4);
+  const steps = [];
+  const acid = pH < 7.35, alk = pH > 7.45;
+  steps.push(acid ? `pH ${pH.toFixed(2)}: <b>acidaemia</b>.` : alk ? `pH ${pH.toFixed(2)}: <b>alkalaemia</b>.` : `pH ${pH.toFixed(2)}: within range (look for mixed or compensated disorders).`);
+  let prim = '';
+  if (acid) prim = co2 > 45 && (hco3 >= 22 || co2 - 40 > (24 - hco3) * 1.2) ? 'resp-acid' : 'met-acid';
+  else if (alk) prim = co2 < 35 && (hco3 <= 26 || 40 - co2 > (hco3 - 24)) ? 'resp-alk' : 'met-alk';
+  else if (co2 > 45 && hco3 > 26) prim = 'resp-acid'; else if (co2 < 35 && hco3 < 22) prim = 'met-acid';
+  if (prim === 'met-acid') { const exp = 1.5 * hco3 + 8; steps.push(`Low HCO3 (${hco3.toFixed(0)}): <b>metabolic acidosis</b>.`); steps.push(`Winter’s formula: expected PaCO2 = 1.5 × ${hco3.toFixed(0)} + 8 = ${exp.toFixed(0)} ± 2. Measured ${co2.toFixed(0)}: ` + (co2 > exp + 2 ? '<b>too high: added respiratory acidosis</b> (tiring, sedated, or under-ventilated).' : co2 < exp - 2 ? 'lower: added respiratory alkalosis.' : 'appropriate respiratory compensation.')); }
+  if (prim === 'resp-acid') { const dA = (co2 - 40) / 10, acuteH = 24 + dA, chronH = 24 + 3.5 * dA; steps.push(`High PaCO2 (${co2.toFixed(0)}): <b>respiratory acidosis</b> (hypoventilation).`); steps.push(`Expected HCO3 if acute ≈ ${acuteH.toFixed(0)}, if chronic ≈ ${chronH.toFixed(0)}. Measured ${hco3.toFixed(0)}: ` + (hco3 > acuteH + 3 ? (hco3 >= chronH - 2 ? 'chronic (or acute-on-chronic) with renal compensation.' : '<b>acute-on-chronic</b>.') : hco3 < acuteH - 2 ? 'lower than expected: added metabolic acidosis.' : 'acute.')); }
+  if (prim === 'resp-alk') { steps.push(`Low PaCO2 (${co2.toFixed(0)}): <b>respiratory alkalosis</b> (hyperventilation: hypoxia, pain, anxiety, PE, early sepsis, over-ventilation).`); }
+  if (prim === 'met-alk') { const exp = 0.7 * hco3 + 21; steps.push(`High HCO3: <b>metabolic alkalosis</b>. Expected PaCO2 ≈ ${exp.toFixed(0)}.`); }
+  steps.push(`Oxygenation: P/F = ${o2.toFixed(0)} ÷ ${fio2.toFixed(2)} = <b>${pf.toFixed(0)}</b>` + (onVent() && Sx.vent.PEEP >= 5 && Sx.dx.ards ? ` → ${pf <= 100 ? 'severe' : pf <= 200 ? 'moderate' : pf <= 300 ? 'mild' : 'no'} ARDS (Berlin).` : '.'));
+  steps.push(`A–a gradient = PAO2 ${PAO2.toFixed(0)} − PaO2 ${o2.toFixed(0)} = <b>${Aa.toFixed(0)}</b> (expected ≈ ${Math.round(age / 4 + 4)} on room air; rises with FiO2). ` + (Aa < age / 4 + 10 && fio2 < 0.3 ? 'Normal: hypoxaemia, if any, is from hypoventilation.' : 'Raised: a lung problem (V/Q mismatch, shunt or diffusion).'));
+  if (Sx.pat.COHb > 0.03) steps.push(`<b>COHb ${(Sx.pat.COHb * 100).toFixed(0)}%</b>: SpO2 ${Sx.SpO2}% is falsely reassuring; true SaO2 ${(Sx.SaO2 * 100).toFixed(0)}%.`);
+  if (Sx.lact > 2) steps.push(`Lactate ${Sx.lact.toFixed(1)}: tissue hypoperfusion or hypoxia${Sx.dx.cyanide ? ' (or cyanide)' : ''}.`);
+  const tab = [['pH', pH.toFixed(2), '7.35–7.45'], ['PaCO2', co2.toFixed(0) + ' mmHg', '35–45'], ['PaO2', o2.toFixed(0) + ' mmHg', '80–100'], ['HCO3', hco3.toFixed(0) + ' mmol/L', '22–26'], ['Base excess', be.toFixed(0), '−2 to +2'], ['SaO2', (Sx.SaO2 * 100).toFixed(0) + '%', '95–100'], ['Lactate', Sx.lact.toFixed(1), '< 2'], ['FiO2', Math.round(fio2 * 100) + '%', '']];
+  popA.open('Arterial blood gas', `<table class="abg">${tab.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><h4 style="margin:10px 0 2px">Step by step</h4><ol class="steps">${steps.map(s => '<li>' + s + '</li>').join('')}</ol><p class="small">Re-draw after each change: gases settle over a few minutes (seconds here).</p>`);
+}
+export {showABG};
+
+// ---------------------------------------------------------------- ventilator tab
+function renderVent() {
+  const p = $('#p-vent'); if (!p.classList.contains('on') && p.childElementCount) { return; }
+  p.innerHTML = '';
+  const w = pbw(Sx.pat.sex, Sx.pat.ht);
+  if (!onVent()) {
+    p.append(h('h2', {}, 'Oxygen and breathing support'), h('p', {class:'small'}, 'Escalate from the least invasive support that works. The 3D lungs, monitor and ABG respond.'));
+    const devs = h('div', {class:'modes'});
+    for (const [k, d] of Object.entries(DEVICES)) { if (k === 'vent') continue; devs.append(h('button', {class:'btn', 'aria-pressed':Sx.dev === k, onclick:() => { if (Sx.intubated) return; Sx.dev = k; Sx.bagging = k === 'bvm'; renderVent(); document.body.classList.toggle('novent', k !== 'niv'); C.resize(); }}, d.n)); }
+    p.append(devs);
+    const d = DEVICES[Sx.dev];
+    if (d.set) { const kn = h('div', {class:'knobs'}); for (const [k, [mn, mx, st, u]] of Object.entries(d.set)) kn.append(knob(k === 'L' ? 'Flow' : k === 'F' ? 'FiO2' : k, Sx.devSet[k], u, () => Sx.devSet[k], v => Sx.devSet[k] = Math.max(mn, Math.min(mx, v)), st)); p.append(kn); }
+    p.append(h('div', {class:'vnum', id:'vnum'}));
+    p.append(h('div', {class:'bar'}));
+    p.lastChild.append(h('button', {class:'btn go', onclick:() => applyAction('intubate')}, 'Intubate (RSI)'), h('button', {class:'btn', onclick:showABG}, 'Draw ABG'));
+    p.append(h('div', {class:'tid'}, '<b>FiO2 guide.</b> Nasal cannula ≈ 21% + 4% per L (max ~44%). Venturi: fixed 24–60%. Non-rebreather ≈ 60–80%. HFNC: set FiO2 up to 100% at 30–60 L/min with ~1 cmH2O PEEP per 10 L/min. BiPAP: IPAP − EPAP = pressure support (CO2), EPAP = PEEP (O2).'));
+    p.append(h('div', {class:'tid'}, '<b>When to intubate.</b> Failing to oxygenate, failing to ventilate (rising CO2 with acidosis), cannot protect the airway (GCS, vomiting, secretions), expected course (burns, angioedema), or exhaustion. Watch for the patient tiring: falling RR with a rising CO2 is ominous, not reassuring.'));
+    updateVentNums(); return;
+  }
+  const v = Sx.vent;
+  p.append(h('h2', {}, 'Ventilator'));
+  const modes = h('div', {class:'modes'});
+  for (const [k, m] of Object.entries(MODES)) modes.append(h('button', {class:'btn', 'aria-pressed':v.mode === k, title:m.n, onclick:() => { v.mode = k; if (k === 'APRV') { v.Phigh = Math.max(v.Phigh, v.PEEP + 15); } renderVent(); }}, k));
+  p.append(modes, h('p', {class:'small'}, '<b>' + esc(MODES[v.mode].n) + '.</b> ' + esc(MODES[v.mode].d)));
+  const kn = h('div', {class:'knobs'});
+  for (const k of MODES[v.mode].k) { const K = KNOBS[k]; kn.append(knob(K.l, v[k], K.u, () => v[k], x => v[k] = Math.round(Math.max(K.min, Math.min(K.max, x)) * 100) / 100, K.st, k === 'VT' ? () => `${(v.VT / w).toFixed(1)} mL/kg PBW` : null)); }
+  if (['VC', 'SIMV'].includes(v.mode)) kn.append(h('div', {class:'knob'}, `<div class="kl">Flow pattern</div><div class="kb"><button style="font-size:13px" aria-pressed="${!v.decel}">Square</button><button style="font-size:13px" aria-pressed="${v.decel}">Ramp</button></div>`));
+  p.append(kn);
+  kn.querySelectorAll('.knob:last-child .kb button').forEach((b, i) => { if (['VC', 'SIMV'].includes(v.mode)) b.onclick = () => { v.decel = i === 1; renderVent(); }; });
+  p.append(h('div', {class:'small'}, `Predicted body weight <b>${Math.round(w)} kg</b> (${Sx.pat.sex === 'F' ? 'female' : 'male'}, ${Sx.pat.ht} cm). 6 mL/kg = ${Math.round(w * 6)} mL, 8 mL/kg = ${Math.round(w * 8)} mL.`));
+  p.append(h('h3', {}, 'Measured'), h('div', {class:'vnum', id:'vnum'}));
+  const hb = h('div', {class:'bar'});
+  hb.append(h('button', {class:'btn', onclick:() => applyAction('inspHold')}, '⏸ Inspiratory hold'), h('button', {class:'btn', onclick:() => applyAction('expHold')}, '⏸ Expiratory hold'), h('button', {class:'btn go', onclick:showABG}, 'Draw ABG'));
+  p.append(hb);
+  p.append(h('h3', {}, 'Troubleshoot: DOPE'));
+  const dope = h('div', {class:'tx'});
+  for (const k of ['bvm', 'suction', 'ettback', 'reintubate', 'needleR', 'needleL', 'cuff', 'biteblock']) dope.append(txBtn(k));
+  p.append(h('p', {class:'small'}, 'Sudden desaturation or alarms: take the patient off the ventilator and bag with 100% O2, then check Displacement, Obstruction, Pneumothorax, Equipment (and Stacked breaths).'), dope);
+  p.append(h('h3', {}, 'Strategies'));
+  const st = h('div', {class:'tx'}); for (const k of ['vt6', 'peep', 'ventslow', 'fio2max', 'prone', 'paralyse', 'sedate', 'wake', 'sbt', 'restsupport', 'extubate', 'trach']) st.append(txBtn(k)); p.append(st);
+  p.append(h('div', {class:'tid'}, '<b>Lung-protective ventilation (ARDS):</b> VT 6 mL/kg PBW → plateau ≤ 30 → driving pressure < 15 → PEEP by the PEEP/FiO2 table → SpO2 88–95% → pH ≥ 7.30 (raise RR up to 35 first).'));
+  p.append(h('div', {class:'tid'}, '<b>Obstruction (asthma/COPD):</b> low rate, high flow, short Ti, long expiration. Measure auto-PEEP with an expiratory hold. Accept high CO2.'));
+  p.append(h('div', {class:'tid'}, '<b>Reading the waveforms:</b> a scooped pressure curve in volume control = flow hunger (patient wants more flow). Expiratory flow not reaching zero = auto-PEEP. Small flow dips that do not trigger a breath = missed triggers (auto-PEEP or weak effort). Two breaths stacked back-to-back = double triggering (high drive, short Ti).'));
+  updateVentNums();
+}
+function knob(label, val, unit, get, set, st, sub) {
+  const k = h('div', {class:'knob'}); const fmt = x => (st < 1 ? (+x).toFixed(st < 0.1 ? 2 : 1) : Math.round(x));
+  k.innerHTML = `<div class="kl">${esc(label)}</div><div class="kv">${fmt(get())}<small>${esc(unit)}</small></div><div class="kw">${sub ? sub() : ''}</div><div class="kb"><button aria-label="Lower ${esc(label)}">−</button><button aria-label="Raise ${esc(label)}">+</button></div>`;
+  const [dn, up] = k.querySelectorAll('button');
+  const upd = () => { k.querySelector('.kv').innerHTML = fmt(get()) + `<small>${esc(unit)}</small>`; if (sub) k.querySelector('.kw').textContent = sub(); k.classList.add('chg'); setTimeout(() => k.classList.remove('chg'), 600); window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:'knob-' + label}})); };
+  let rep = null; const go = d => { set(+get() + d * st); upd(); };
+  for (const [b, d] of [[dn, -1], [up, 1]]) { b.onpointerdown = e => { e.preventDefault(); go(d); rep = setInterval(() => go(d), 180); }; b.onpointerup = b.onpointerleave = () => clearInterval(rep); }
+  return k;
+}
+function updateVentNums() {
+  const el = $('#vnum'); if (!el) return;
+  const M = Ph.measure(), v = Sx.vent, f = (x, d = 0) => x === undefined || x === null || isNaN(x) ? '--' : (+x).toFixed(d);
+  const vt = (Sx.vteLast || 0) * 1000, w = pbw(Sx.pat.sex, Sx.pat.ht);
+  const peep = onVent() ? (v.mode === 'APRV' ? v.Plow : v.PEEP) : 0;
+  const pplat = M.Pplat, dp = pplat ? pplat - (M.PEEPtot || peep) : null, cst = pplat ? vt / Math.max(1, pplat - (M.PEEPtot || peep)) : null;
+  const rsbi = Sx.RRtot / Math.max(0.05, vt / 1000);
+  const ti = v.mode === 'VC' || v.mode === 'SIMV' ? (v.VT / 1000) / (v.Flow / 60 * (v.decel ? 0.6 : 1)) + v.Pause : v.Ti, tot = 60 / Math.max(1, Sx.RRtot), te = tot - ti;
+  const cells = onVent() ? [['Ppeak', f(M.Ppeak, 0), M.Ppeak > 35], ['Pplat (hold)', pplat ? f(pplat, 0) : 'hold', pplat > 30], ['Driving P', dp ? f(dp, 0) : '--', dp > 15], ['Cstat mL/cm', cst ? f(cst, 0) : '--'],
+    ['Total PEEP', M.PEEPtot ? f(M.PEEPtot, 1) : 'hold'], ['Auto-PEEP', f(M.PEEPi, 1), M.PEEPi > 3], ['VTe', f(vt, 0) + ` (${(vt / w).toFixed(1)}/kg)`, vt / w > 8.5], ['RR total', f(Sx.RRtot, 0)],
+    ['VE L/min', f(Sx.VE, 1)], ['I:E', te > 0 ? '1:' + (te / ti).toFixed(1) : '--', te / ti < 2 && (Sx.dx.asthma || Sx.dx.copd)], ['RSBI', f(rsbi, 0), rsbi > 105], ['Missed triggers', f(M.missed, 0)]]
+    : [['RR', f(Sx.RRtot, 0), Sx.RRtot > 28], ['VT', f(vt, 0)], ['VE', f(Sx.VE, 1)], ['FiO2', Math.round(Sx.FiO2 * 100) + '%'], ['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90], ['EtCO2', f(Sx.EtCO2), Sx.EtCO2 > 50], ['RSBI', f(rsbi, 0), rsbi > 105], ['Effort', Sx.distress > 0.5 ? 'high' : Sx.distress > 0.15 ? 'raised' : 'normal', Sx.distress > 0.5]];
+  el.innerHTML = cells.map(c => `<div class="${c[2] ? 'bad' : ''}"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('');
+}
+
+// ---------------------------------------------------------------- explore and about
+function renderExplore() {
+  const p = $('#p-exp'); p.innerHTML = '';
+  p.append(h('h2', {}, 'Explore the anatomy'));
+  p.append(h('h3', {}, 'Layers'));
+  for (const l of C.LAYERS) { const lab = h('label', {class:'chk'}); const cb = h('input', {type:'checkbox'}); cb.checked = S.layer[l.id]; cb.onchange = () => { S.layer[l.id] = cb.checked; C.applyVis(); }; lab.append(cb, document.createTextNode(l.name)); p.append(lab); }
+  p.append(h('h3', {}, 'Lobes (tap to highlight)'));
+  const lb = h('div', {class:'tx'}); LOBES.forEach((n, i) => lb.append(h('button', {class:'btn', onclick:() => { flashLobe(i); chip(INFO[LOBE_IDS[i]]); }}, n))); p.append(lb);
+  p.append(h('h3', {}, 'Patient position (gravity)'));
+  const pb = h('div', {class:'tx'}); for (const [k, n] of Object.entries(POSNAME)) pb.append(h('button', {class:'btn', onclick:() => { VS.posture = k; chip('Position: ' + n + '. Fluid, oedema and ARDS density move to the lowest (dependent) part of the lung.'); }}, n)); p.append(pb);
+  p.append(h('h3', {}, 'How breathing works'));
+  for (const t of ['<b>Inspiration</b> is active: the diaphragm contracts and descends (about 75% of quiet breathing) while the external intercostals lift the ribs up and out. Pleural pressure falls from about −5 to −8 cmH2O and air flows in.',
+    '<b>Expiration</b> is passive at rest (elastic recoil). In asthma, COPD and coughing the abdominal and internal intercostal muscles push air out.',
+    '<b>Positive pressure ventilation</b> reverses this: the ventilator pushes air in, pleural pressure rises, venous return falls (blood pressure can drop, especially with low preload).',
+    '<b>Gravity:</b> in an upright lung the apex is better ventilated per alveolus at rest but the base gets more ventilation and much more blood flow (West zones).',
+    '<b>Dead space</b> is ventilation without perfusion (PE, overdistension); <b>shunt</b> is perfusion without ventilation (consolidation, collapse, oedema). Oxygen fixes low V/Q but barely touches true shunt; PEEP and recruitment treat shunt.']) p.append(h('div', {class:'tid'}, t));
+}
+function renderAbout() {
+  $('#p-about').innerHTML = `<h2>About this simulator</h2>
+  <p>Real 3D anatomy with a working physiology model, built for ICU nurses, NPs and students. Educational only: not for clinical decisions.</p>
+  <h3>What is real and what is modelled</h3>
+  <ul><li>Lungs (5 lobes), trachea and bronchial tree, pulmonary arteries and veins, heart and great vessels, diaphragm, ribs, spine and breathing muscles are BodyParts3D meshes (scan-based anatomy), © The Database Center for Life Science, CC BY-SA 2.1 Japan; decimated, re-centred and packed for the web.</li>
+  <li>The pleural spaces were built from the lobes. Tubes, drains, needles, lines, clots and disease patterns (consolidation, oedema, collapse, fluid) are drawn on top of the real anatomy.</li>
+  <li>Ventilator waveforms come from an equation-of-motion model (single compartment with resistance, compliance, patient effort, triggering and cycling). Gas exchange uses the alveolar gas equation, a shunt and V/Q model, oxygen content and dissociation curves, and CO2 clearance from alveolar ventilation. Numbers are realistic in direction and size, not exact.</li>
+  <li>Hours-long effects (antibiotics, steroids, diuresis) run as a time-lapse.</li></ul>
+  <h3>Sources for clinical content</h3>
+  <ul class="small"><li>ARDS Definition Task Force (Berlin 2012) and the 2023 global ARDS definition; ARDSNet ARMA trial (NEJM 2000); PROSEVA (NEJM 2013); ROSE (NEJM 2019); ART (JAMA 2017); EOLIA (NEJM 2018); FACTT (NEJM 2006).</li>
+  <li>GOLD 2024 report; BTS/ICS guideline on NIV in hypercapnic respiratory failure; BTS 2023 pleural disease guideline; GINA 2024.</li>
+  <li>ATLS 10th edition (needle decompression site); EAST guidelines on haemothorax; ESC 2019 PE guideline; ATS/IDSA 2019 CAP guideline; Surviving Sepsis 2021; RECOVERY (dexamethasone); ABC trial (Girard, Lancet 2008).</li></ul>
+  <h3>How to use it</h3>
+  <ul><li><b>Cases</b>: pick a scenario, read the exam and imaging, try treatments. Each one changes the lungs and the numbers.</li>
+  <li><b>Ventilator</b>: escalate oxygen, intubate, change modes and settings, do holds, troubleshoot with DOPE, run a breathing trial.</li>
+  <li><b>🎯 Treat</b>: a timed challenge at Easy, Medium or Extreme.</li>
+  <li><b>Slices</b>: coronal, axial and sagittal cuts with solid cut faces; "CT colours" turns them into CT-like densities.</li>
+  <li>Tap any structure for its name. "Full view" hides the side panel; "↺ Reset" restarts the case.</li></ul>
+  <p class="credit">Case images: see the credit under each image (Wikimedia Commons and NLM Open-i, Creative Commons licences).</p>`;
+}
+function renderMeds() {
+  const p = $('#p-meds'); p.innerHTML = '<h2>Medications</h2><p class="small">Typical adult doses for orientation; check your local protocols. "Give" applies it to the current case so you can see the effect.</p>';
+  let g = '';
+  for (const m of MEDS) {
+    if (m.g !== g) { g = m.g; p.append(h('h3', {}, esc(g))); }
+    const r = h('div', {class:'medrow'}); r.innerHTML = `<h4>${esc(m.n)} <span class="small">· ${esc(m.cls)}</span></h4><div class="d"><b>Dose:</b> ${esc(m.dose)}</div><div class="d"><b>Use:</b> ${esc(m.use)}</div><div class="d"><b>Watch:</b> ${esc(m.watch)}</div>`;
+    if (m.tx) r.append(h('button', {class:'btn sm', style:'margin-top:6px', onclick:() => applyAction(m.tx)}, 'Give in this case'));
+    p.append(r);
+  }
+}
+renderExplore(); renderAbout(); renderMeds();
+
+// ---------------------------------------------------------------- main loop
+let last = performance.now(), acc = 0, gasAcc = 0, uiAcc = 0, monAcc = 0, lastR = 0;
+const minGap = q.has('fps') ? 1000 / +q.get('fps') : 0;
+function simulate(dt) {
+    acc += dt; let n = 0; while (acc >= 0.01 && n < 12) { Ph.step(0.01); acc -= 0.01; n++; monAcc += 0.01; if (monAcc >= 0.02) { monAcc -= 0.02; monitorStep(0.02); } }
+    if (n >= 12) acc = 0;
+    gasAcc += dt; if (gasAcc >= 0.25) { Ph.gasStep(gasAcc * Ph.GT * speed); gasAcc = 0; }
+    fxStep(dt * speed); U.uT.value += dt;
+    sbtCheck(); treatTick(dt * speed);
+    // work of breathing shows on the accessory muscles
+    const want = Math.max(Sx.distress, CASE?.vs?.acc ? 0.3 : 0);
+    if (!Sx.intubated || !Sx.pat.paralysed) VS.acc = Math.max(want, Sx.distress); else VS.acc = 0;
+  }
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (now - lastR < minGap) return; lastR = now;
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (!paused) simulate(dt);
+  updateVisuals(dt, Ph.lungVolumes());
+  C.tick(dt);
+  updateLabels();
+  uiAcc += dt;
+  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
+  if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
+  if (!VSCR.frozen) drawVent($('#vent')); drawMonitor($('#mon'));
+}
+loadCase(q.get('case') || 'normal');
+initTreat(APP);
+if (q.get('view')) setView(q.get('view'));
+if (q.get('cut')) setCut(q.get('cut'));
+if (q.get('tab')) tabTo(q.get('tab'));
+if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k));
 requestAnimationFrame(frame);

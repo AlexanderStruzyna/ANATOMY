@@ -38,9 +38,17 @@ function trace(c, arr, x0, y0, w, h, lo, hi, col, lw = 1.6) {
   c.stroke();
 }
 function num(c, x, y, lab, val, unit, col, big, w) {
-  c.fillStyle = col; c.font = `600 ${Math.round(big * 0.34)}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, x, y);
+  const lf = Math.round(big * 0.34);
+  c.fillStyle = col; c.font = `600 ${lf}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, x, y);
+  const lw = c.measureText(lab).width;
   c.font = `700 ${big}px system-ui`; c.fillText(val, x, y + big * 0.36);
-  if (unit) { c.font = `500 ${Math.round(big * 0.3)}px system-ui`; c.globalAlpha = 0.8; c.fillText(unit, x + Math.min(w * 0.62, c.measureText(val).width * (big / big) + 6), y + big * 0.36 + 4); c.globalAlpha = 1; }
+  const vw = c.measureText(val).width;
+  if (unit) {
+    c.font = `500 ${Math.round(big * 0.3)}px system-ui`; c.globalAlpha = 0.8; const uw = c.measureText(unit).width;
+    if (vw + 5 + uw <= w - 4) c.fillText(unit, x + vw + 5, y + big * 0.36 + big * 0.55);   // beside the number
+    else c.fillText(unit, x + lw + 5, y + (lf - big * 0.3) / 2);                            // beside the label when narrow
+    c.globalAlpha = 1;
+  }
 }
 export function drawMonitor(cv) {
   const {w, h, d} = fit(cv), c = cv.getContext('2d');
@@ -113,8 +121,8 @@ export function drawVent(cv) {
   // numbers
   const M = measure(), x = w - nw, f1 = v => (v === undefined || v === null || isNaN(v)) ? '--' : (Math.round(v * 10) / 10).toString();
   c.fillStyle = '#0a1820'; c.fillRect(x - 2 * d, 0, nw + 2 * d, h);
-  const v = Sx.vent, row = (i, lab, val, col = '#e9fbff') => { const y = 4 * d + i * (h - 8 * d) / 7; c.fillStyle = '#7fb6c6'; c.font = `${10 * d}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, x + 4 * d, y);
-    c.fillStyle = col; c.font = `700 ${Math.min(17 * d, (h / 7) * 0.62)}px system-ui`; c.textAlign = 'right'; c.fillText(val, x + nw - 6 * d, y); c.textAlign = 'left'; };
+  const v = Sx.vent, row = (i, lab, val, col = '#e9fbff') => { const top = 30 * d, y = top + i * (h - top - 4 * d) / 7; c.fillStyle = '#7fb6c6'; c.font = `${10 * d}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, x + 4 * d, y);
+    c.fillStyle = col; c.font = `700 ${Math.min(17 * d, ((h - 34 * d) / 7) * 0.7)}px system-ui`; c.textAlign = 'right'; c.fillText(val, x + nw - 6 * d, y); c.textAlign = 'left'; };
   const modeName = onVent() ? v.mode : 'BiPAP';
   row(0, 'Mode', modeName, '#2bc4e0');
   row(1, 'Ppeak', f1(M.Ppeak), M.Ppeak > 35 ? '#ff8a7a' : '#ffd84a');

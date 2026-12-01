@@ -1,0 +1,224 @@
+// Treat tab: pick a case and a difficulty, then manage the patient with the real physiology running.
+// Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
+// until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
+// plugs, oxygen failure, vomiting) and harmful choices count against you.
+import {Sx, onVent, estPplat} from './phys.js';
+import {VS} from './path.js';
+import {TX, ramp} from './tx.js';
+import {CASES, VENT_ACTIONS} from './cases.js';
+
+const $ = s => document.querySelector(s);
+const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const nameOf = k => (TX[k] || VENT_ACTIONS[k])?.n || k;
+
+// why each step matters (shown as hints in Easy and in the debrief)
+const WHY = {
+  nc:'Low-flow oxygen for mild hypoxaemia; titrate to SpO2 94–98% (88–92% if CO2 retention is a risk).',
+  venturi:'Fixed, controlled FiO2 for CO2 retainers.',
+  nrb:'High FiO2 quickly while you sort out the cause.',
+  hfnc:'Heated high flow: precise FiO2, dead-space washout and a little PEEP. Often avoids intubation in hypoxaemic failure.',
+  niv:'BiPAP rests tired muscles and blows off CO2 (COPD) or pushes fluid back out of the alveoli (cardiogenic oedema).',
+  o2down:'Too much oxygen raises CO2 in COPD: target 88–92%.',
+  bvm:'DOPE first step: take the patient off the ventilator and bag with 100% O2. If the problem goes away, it was the machine or circuit.',
+  intubate:'Secure the airway when oxygenation, ventilation or airway protection fails.',
+  extubate:'Extubate once the SBT is passed and the airway is protected.',
+  suction:'Clear secretions or a plug from the tube.',
+  ettback:'The tube is too deep (right main bronchus): pull back until both sides ventilate.',
+  advance:'The tube is too high, cuff at the cords: advance it.',
+  reintubate:'The tube is out or in the oesophagus (no EtCO2 waveform): re-intubate.',
+  cuff:'Re-inflate the cuff to stop the leak.',
+  naloxone:'Reverses opioid respiratory depression; titrate to breathing.',
+  needleR:'Tension pneumothorax on the right: decompress now, before imaging.',
+  needleL:'Tension pneumothorax on the left: decompress now, before imaging.',
+  ctubeR:'Definitive drainage of air, blood or pus on the right.',
+  ctubeL:'Definitive drainage of air, blood or pus on the left.',
+  thoraR:'Drain the large effusion to re-expand the lung.',
+  bronch:'Remove a mucus plug, find a bleeding source or retrieve a foreign body.',
+  situp:'Sitting up lowers the diaphragm and raises FRC; less venous return in oedema.',
+  semi:'Head up 30–45° reduces aspiration.',
+  prone:'Proning recruits the dorsal lung and evens out ventilation: lowers mortality in moderate–severe ARDS (PROSEVA).',
+  gooddown:'Good lung down: blood goes to the dependent, healthy lung.',
+  alb:'Beta-2 agonist reverses bronchospasm.',
+  ipra:'Antimuscarinic added to salbutamol in severe asthma and COPD.',
+  steroid:'Steroids reduce airway inflammation (asthma, COPD) and mortality in COVID on oxygen.',
+  mag:'IV magnesium for severe asthma not responding to nebulisers.',
+  epi:'Epinephrine IM first in anaphylaxis: reverses airway swelling and shock.',
+  abx:'Antibiotics within 1 hour in sepsis; source control if there is pus.',
+  lasix:'Removes fluid in volume overload once the pressure is supported.',
+  ntg:'High-dose nitrate drops preload and afterload in hypertensive pulmonary oedema (SCAPE).',
+  fluids:'Fill a dry, septic circulation (not in oedema).',
+  norepi:'Vasopressor for MAP < 65; in PE it keeps the RV perfused.',
+  paralyse:'Paralysis briefly in severe ARDS with dyssynchrony.',
+  wake:'Lighten sedation each day (SAT) before the breathing trial (SBT).',
+  heparin:'Anticoagulate PE as soon as it is suspected.',
+  tpa:'Thrombolysis for PE with shock.',
+  txa:'Tranexamic acid for bleeding.',
+  insulin:'Fixed-rate insulin switches off ketone production; the acidosis and the Kussmaul breathing settle as bicarbonate recovers.',
+  blood:'Replace blood loss.',
+  pain:'Analgesia lets the patient breathe deeply and cough (rib fractures).',
+  hydroxo:'Cyanide antidote in smoke inhalation with high lactate.',
+  hbo:'100% oxygen shortens the COHb half-life.',
+  ivig:'Immunotherapy for myasthenic crisis or Guillain–Barré.',
+  vt6:'Lung-protective ventilation: VT 6 mL/kg predicted body weight, plateau ≤ 30.',
+  peep:'Higher PEEP keeps recruited alveoli open (ARDSnet table).',
+  ventslow:'Lower rate and faster flow give more time to breathe out and less auto-PEEP.',
+  sbt:'Spontaneous breathing trial on low support: the test that decides extubation.',
+  restsupport:'Failing the SBT: back to full support, rest and find the cause.',
+};
+
+// surprise complications for Extreme: start() changes the patient, fixed() says when it is solved
+const EVENTS = {
+  plug:{when:() => onVent(), msg:'High-pressure alarm: Ppeak is climbing but the plateau is not. Something is blocking the tube.', start() { Sx.ett.obst = 0.65; ramp(VS.muc, 7, 0.9, 3, 7); }, fixed:() => Sx.ett.obst < 0.15, fix:['suction', 'bronch', 'bvm']},
+  displace:{when:() => onVent() && Sx.ett.pos === 'trach', msg:'The patient coughs violently while being turned. Low-volume alarm and an audible leak from the mouth.', start() { Sx.ett.pos = 'high'; Sx.ett.cuff = 0.4; Sx.ett.depth = 19; VS.dev.ett = 'high'; }, fixed:() => Sx.ett.pos === 'trach', fix:['advance', 'reintubate']},
+  ptx:{when:() => onVent() && !Sx.dx.ptx, msg:'Sudden desaturation and hypotension. Peak AND plateau pressures jump. Breath sounds absent on the right.', start() {
+    Sx.dx.ptx = {side:0, tension:true}; Sx.dx.ptxShunt = 0.12; Sx.pat.tension = 0.55; Sx.pat.tensionSide = 0; Sx.pat.shunt += 0.1;
+    ramp(VS.col, 0, 0.85, 4, 0); ramp(VS.ten, 0, 0.8, 4, 0); ramp(VS, 'shift', 2, 4); }, fixed:() => Sx.pat.tension < 0.3, fix:['needleR', 'ctubeR']},
+  o2fail:{when:() => onVent(), msg:'The wall oxygen supply fails. SpO2 is drifting down; FiO2 reads 21% whatever you set.', start() { Sx.o2fail = true; }, fixed:() => !Sx.o2fail, fix:['bvm']},
+  vomit:{when:() => !Sx.intubated && !Sx.dx.vomit, msg:'The patient vomits while lying back.', start() { Sx.dx.vomit = true; Sx.dx.secretions = true; Sx.pat.secretions = Math.min(1, (Sx.pat.secretions || 0) + 0.6); Sx.pat.shunt += 0.08; ramp(VS.muc, 7, 0.6, 2, 7); }, fixed:() => Sx.pat.secretions < 0.3 || Sx.intubated, fix:['suction', 'semi', 'intubate']},
+  spasm:{when:() => !Sx.dx.bronchospasm, msg:'Wheeze and rising airway pressures: bronchospasm.', start() { Sx.dx.bronchospasm = true; this.R0 = Sx.pat.R * 1.4; Sx.pat.R *= 2.2; Sx.pat.Rexp *= 2.4; ramp(VS, 'spasm', 0.7, 5); }, fixed() { return Sx.pat.R < this.R0; }, fix:['alb', 'ipra']},
+  tire:{when:() => !Sx.intubated, msg:'The patient is tiring: paradoxical breathing, can only say single words.', start() { Sx.pat.fatigue = Math.min(1, (Sx.pat.fatigue || 0) + 0.55); }, fixed:() => Sx.intubated || Sx.dev === 'niv', fix:['niv', 'intubate']},
+};
+
+const LIMIT = {easy:0, medium:480, extreme:420};
+const DECLINE = {easy:0, medium:0.0012, extreme:0.003};
+let T = null, APP = null, pane = null;
+
+export function score() {
+  if (Sx.arrest) return 0;
+  let s = 100;
+  if (Sx.SpO2 < 92) s -= (92 - Sx.SpO2) * 3.5;
+  if (Sx.pH < 7.25) s -= (7.25 - Sx.pH) * 220; if (Sx.pH > 7.55) s -= (Sx.pH - 7.55) * 200;
+  if (Sx.MAP < 65) s -= (65 - Sx.MAP) * 2.5;
+  if (onVent()) { const pp = estPplat(); if (pp > 30) s -= (pp - 30) * 4; }
+  else if (Sx.RRtot > 30) s -= (Sx.RRtot - 30) * 2;
+  return clamp(s, 0, 100);
+}
+
+export function initTreat(app) {
+  APP = app; pane = $('#p-chal');
+  window.addEventListener('sim-action', e => onAction(e.detail));
+  menu();
+}
+
+function menu() {
+  T = null; pane.innerHTML = '';
+  pane.append(h('h2', {}, '🎯 Treat the patient'));
+  pane.append(h('p', {class:'small'}, 'Pick a case and a level. The physiology keeps running: every choice changes the lungs, the monitor and the blood gas. Use the buttons here, the Ventilator tab and the Cases tab.'));
+  const sel = h('select', {'aria-label':'Case to treat'});
+  for (const c of CASES.filter(c => (c.key || []).length)) sel.append(h('option', {value:c.id}, esc(c.grp + ': ' + c.t)));
+  if (APP.case?.key?.length) sel.value = APP.case.id;
+  pane.append(sel);
+  const lv = [['easy', '🟢 Easy', 'Hints for each step. The patient waits for you.'], ['medium', '🟠 Medium', 'No hints. The patient slowly worsens until you act. 8 minutes.'], ['extreme', '🔴 Extreme', 'Faster decline, surprise complications, and wrong moves count. 7 minutes.']];
+  for (const [k, n, d] of lv) { const b = h('button', {class:'btn', style:'display:block;width:100%;text-align:left;white-space:normal;margin-top:8px'}, `<b>${n}</b><br><span class="small">${d}</span>`); b.onclick = () => start(sel.value, k); pane.append(b); }
+  pane.append(h('div', {class:'tid'}, '<b>How you are scored:</b> the stability bar combines SpO2, pH, blood pressure, plateau pressure (on the ventilator) and breathing rate. Win by doing the key steps and holding stability at 70 or more for 15 seconds.'));
+}
+
+function start(id, lvl) {
+  APP.loadCase(id);
+  const c = APP.case;
+  T = {id, lvl, c, t:0, done:new Set(), harms:[], log:[], stableT:0, ev:null, evT:lvl === 'extreme' ? 60 + Math.random() * 50 : 1e9, evCount:0, fixedEv:[], over:false, low:0, best:score()};
+  build();
+}
+
+function build() {
+  const c = T.c; pane.innerHTML = '';
+  const head = h('div', {class:'bar'}); head.append(h('b', {}, esc(c.t)), h('span', {class:'small', id:'trlvl', style:'margin-left:auto'}, T.lvl.toUpperCase()));
+  pane.append(head, h('p', {class:'sum'}, esc(c.sum)));
+  pane.append(h('div', {id:'trstat', style:'margin:6px 0'}));
+  pane.append(h('div', {id:'trev'}));
+  if (T.lvl === 'easy') pane.append(h('div', {id:'trhint', class:'tid'}));
+  pane.append(h('h3', {}, 'Your actions'));
+  const keys = c.key.filter(k => TX[k] || VENT_ACTIONS[k]);
+  let ids = Object.keys({...TX, ...VENT_ACTIONS});
+  const groups = {};
+  for (const k of ids) (groups[(TX[k] || VENT_ACTIONS[k]).grp] ||= []).push(k);
+  for (const [g, ks] of Object.entries(groups)) {
+    const d = h('details', {class:'grp'}, `<summary>${esc(g)}</summary>`); d.open = T.lvl === 'easy' && ks.some(k => keys.includes(k));
+    const b = h('div', {class:'tx'});
+    for (const k of ks) { const x = h('button', {class:'btn', 'data-tk':k}, esc(nameOf(k))); x.onclick = () => APP.applyAction(k); b.append(x); }
+    d.append(b); pane.append(d);
+  }
+  const bar = h('div', {class:'bar', style:'margin-top:10px'});
+  bar.append(h('button', {class:'btn', onclick:() => $$tab('vent')}, '🫁 Ventilator tab'), h('button', {class:'btn', onclick:() => window.__sim?.showABG?.()}, '🩸 ABG'), h('button', {class:'btn warn', onclick:() => finish(false, 'You stopped the scenario.')}, 'Stop'));
+  pane.append(bar, h('h3', {}, 'Log'), h('div', {id:'trlog', class:'small'}));
+  draw();
+}
+const $$tab = p => [...document.querySelectorAll('.tab')].find(t => t.dataset.p === p)?.click();
+
+function onAction(d) {
+  if (!T || T.over) return;
+  const id = d.id, r = d.r || {kind:'ok'};
+  if (id.startsWith('knob-')) { log('Ventilator: ' + id.slice(5) + ' changed'); return; }
+  const keys = T.c.key;
+  let txt = nameOf(id);
+  if (r.kind === 'bad') { T.harms.push(id); txt = '⚠️ ' + txt; if (T.lvl === 'extreme') { Sx.pat.shunt += 0.03; Sx.mapDrug = (Sx.mapDrug || 0) - 4; } }
+  else if (keys.includes(id) && !T.done.has(id)) { T.done.add(id); txt = '✅ ' + txt; }
+  else if (T.ev && T.ev.e.fix.includes(id)) txt = '🛠 ' + txt;
+  else txt = '• ' + txt;
+  log(txt);
+  const b = pane.querySelector(`[data-tk="${id}"]`); if (b) { b.classList.toggle('done', r.kind === 'ok'); b.classList.toggle('harm', r.kind === 'bad'); }
+  if (T.lvl === 'extreme' && T.harms.length >= 4) finish(false, 'Too many harmful interventions.');
+}
+function log(m) { T.log.push(`${fmtT(T.t)} ${m}`); const l = $('#trlog'); if (l) l.innerHTML = T.log.slice(-12).reverse().map(x => esc(x)).join('<br>'); }
+const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+export function treatTick(dt) {
+  if (!T || T.over) return;
+  if (APP.case.id !== T.id) { T = null; menu(); return; }   // another case was loaded from the Cases tab
+  T.t += dt;
+  const keys = T.c.key, progress = keys.length ? T.done.size / keys.length : 1;
+  // untreated patients worsen (time-lapse), less as the key steps get done
+  const dec = DECLINE[T.lvl] * dt * (1 - progress);
+  if (dec > 0) { Sx.pat.shunt = Math.min(0.6, Sx.pat.shunt + dec * 0.6); Sx.pat.fatigue = Math.min(1, (Sx.pat.fatigue || 0) + dec); }
+  // complications
+  if (T.lvl === 'extreme') {
+    if (!T.ev && T.t > T.evT && T.evCount < 2) {
+      const opts = Object.entries(EVENTS).filter(([k, e]) => e.when() && !T.fixedEv.includes(k));
+      if (opts.length) { const [k, e] = opts[Math.floor(Math.random() * opts.length)]; e.start(); T.ev = {k, e, t:T.t}; T.evCount++; log('🚨 ' + e.msg); APP.note('<b>Complication:</b> ' + esc(e.msg), 'bad'); }
+      T.evT = T.t + 70 + Math.random() * 60;
+    }
+    if (T.ev && T.t - T.ev.t > 6 && T.ev.e.fixed()) { log('🛠 Complication fixed (' + fmtT(T.t - T.ev.t) + ')'); T.fixedEv.push(T.ev.k); T.ev = null; }
+  }
+  const s = score(); T.best = Math.max(T.best, s);
+  if (s < 5) T.low += dt; else T.low = 0;
+  T.stableT = s >= 70 ? T.stableT + dt : 0;
+  if (progress >= 1 && !T.ev && (T.lvl === 'easy' || T.stableT >= 15)) finish(true);
+  else if (LIMIT[T.lvl] && T.t > LIMIT[T.lvl]) finish(false, 'Time is up.');
+  else if (T.low > 45) finish(false, Sx.arrest ? 'The patient arrested and did not recover.' : 'The patient stayed critically unstable for too long.');
+  draw();
+}
+
+let lastDraw = 0;
+function draw() {
+  const now = performance.now(); if (now - lastDraw < 400) return; lastDraw = now;
+  const st = $('#trstat'); if (!st || !T) return;
+  const s = score(), col = s >= 70 ? '#3fbf7f' : s >= 40 ? '#e0a53a' : '#e05a4a';
+  const keys = T.c.key;
+  st.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:13px"><span>Stability <b>${Math.round(s)}</b></span><span>Steps ${T.done.size}/${keys.length}</span><span>⏱ ${fmtT(T.t)}${LIMIT[T.lvl] ? ' / ' + fmtT(LIMIT[T.lvl]) : ''}</span></div>
+    <div style="height:10px;background:#1a2a33;border-radius:6px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${s}%;background:${col};transition:width .4s"></div></div>
+    ${T.stableT > 0 && T.done.size === keys.length ? `<div class="small">Holding stable: ${Math.floor(T.stableT)}/15 s</div>` : ''}`;
+  const ev = $('#trev'); if (ev) ev.innerHTML = T.ev ? `<div class="tid" style="border-color:#e05a4a"><b>🚨 Active problem:</b> ${esc(T.ev.e.msg)}${T.lvl !== 'extreme' ? '' : ' <span class="small">(think DOPE: Displacement, Obstruction, Pneumothorax, Equipment)</span>'}</div>` : '';
+  const hint = $('#trhint');
+  if (hint) { const nx = keys.find(k => !T.done.has(k)); hint.innerHTML = nx ? `<b>Next step:</b> ${esc(nameOf(nx))}<br>${esc(WHY[nx] || '')}` : '<b>All key steps done.</b> Watch the numbers settle.'; }
+}
+
+function finish(win, why = '') {
+  if (!T || T.over) return; T.over = true;
+  const keys = T.c.key, missed = keys.filter(k => !T.done.has(k));
+  const pts = Math.round(Math.max(0, (T.done.size / Math.max(1, keys.length)) * 60 + score() * 0.3 + (win ? 10 : 0) - T.harms.length * 8));
+  pane.innerHTML = '';
+  pane.append(h('h2', {}, win ? '🎉 Patient stabilised' : '❌ Scenario over'));
+  pane.append(h('p', {}, `${esc(T.c.t)} · ${T.lvl} · ${fmtT(T.t)}${why ? ' · ' + esc(why) : ''}`));
+  pane.append(h('div', {class:'tid'}, `<b>Score: ${pts}/100</b><br>Key steps ${T.done.size}/${keys.length} · harmful actions ${T.harms.length} · complications fixed ${T.fixedEv.length}/${T.evCount}`));
+  if (T.done.size) pane.append(h('h3', {}, 'What you did well'), h('ul', {}, [...T.done].map(k => `<li><b>${esc(nameOf(k))}</b>: ${esc(WHY[k] || '')}</li>`).join('')));
+  if (missed.length) pane.append(h('h3', {}, 'Missed steps'), h('ul', {}, missed.map(k => `<li><b>${esc(nameOf(k))}</b>: ${esc(WHY[k] || '')}</li>`).join('')));
+  if (T.harms.length) pane.append(h('h3', {}, 'Harmful choices'), h('ul', {}, T.harms.map(k => `<li><b>${esc(nameOf(k))}</b>${T.c.harm?.[k] ? ': ' + esc(T.c.harm[k]) : ''}</li>`).join('')));
+  pane.append(h('h3', {}, 'Teaching points'));
+  for (const p of T.c.pearls || []) pane.append(h('div', {class:'tid'}, esc(p)));
+  const bar = h('div', {class:'bar', style:'margin-top:10px'});
+  const id = T.id, lvl = T.lvl;
+  bar.append(h('button', {class:'btn go', onclick:() => start(id, lvl)}, '↻ Try again'), h('button', {class:'btn', onclick:menu}, 'Another case'));
+  pane.append(bar);
+}
