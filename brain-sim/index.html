@@ -1727,14 +1727,14 @@ function renderAngio(){if(!ANG.on)return;const st=$('.stage'),W=st.clientWidth,H
  if(ph==='ven'||ph==='cap'){G.vein.visible=true;for(const e of VEN){const r=VFL.R[e.idx];e.mesh.visible=!VFL.occl.has(e.id)&&(ph==='ven'||e.r>0.15);e.mesh.material=ph==='cap'?DSAM.s:r<0.5?DSAM.s:DSAM.a}}
  const ap=ANG.view==='ap';if(ap){acam.position.set(0,-1.6,50);acam.up.set(0,1,0);acam.lookAt(0,-1.6,0)}else{acam.position.set(50,-1.6,-0.6);acam.up.set(0,1,0);acam.lookAt(0,-1.6,-0.6)}
  const a=ap?9.2:10.2;acam.left=-a;acam.right=a;acam.top=a;acam.bottom=-a;acam.updateProjectionMatrix();
- const bg=scene.background,cps=renderer.clippingPlanes;scene.background=DSABG;renderer.clippingPlanes=[];renderer.setScissorTest(true);const x=ANG.big?Math.round((W-s)/2):left?12:W-s-12,y=ANG.big?8:left?(innerWidth<=600?vh-8:12):vh;renderer.setViewport(x,y,s,s);renderer.setScissor(x,y,s,s);
+ const bg=scene.background,cps=renderer.clippingPlanes;scene.background=DSABG;renderer.clippingPlanes=[];renderer.setScissorTest(true);const x0=(ANG.big?Math.round((W-s)/2):left?12:W-s-12)+(ANG.big?0:ANG.dx||0),y0=(ANG.big?8:left?(innerWidth<=600?vh-8:12):vh)-(ANG.big?0:ANG.dy||0);const x=Math.max(4,Math.min(W-s-4,x0)),y=Math.max(4,Math.min(H-s-40,y0));renderer.setViewport(x,y,s,s);renderer.setScissor(x,y,s,s);
  if(ph==='cap'){const hv=Object.values(HEM).map(h=>h.sim.mesh.visible);G.cortex.visible=true;G.cbl.visible=true;Object.values(HEM).forEach(h=>h.sim.mesh.visible=true);const ga=G.art.visible,gv=G.vein.visible;G.art.visible=G.vein.visible=false;
   scene.overrideMaterial=DSAM.cap;renderer.render(scene,acam);scene.overrideMaterial=null;G.cortex.visible=G.cbl.visible=false;Object.values(HEM).forEach((h,i)=>h.sim.mesh.visible=hv[i]);G.art.visible=ga;G.vein.visible=gv;
   const ac=renderer.autoClear;renderer.autoClear=false;scene.background=null;renderer.render(scene,acam);renderer.autoClear=ac}
  else renderer.render(scene,acam);
  scene.background=bg;renderer.clippingPlanes=cps;renderer.setScissorTest(false);renderer.setViewport(0,0,W,H);
  E.forEach((e,i)=>{e.mesh.visible=sv[i][0];e.mesh.material=sv[i][1]});xs.forEach(([o,v,m])=>{o.visible=v;o.material=m});ROOT.children.forEach((c,i)=>c.visible=kids[i]);scene.children.forEach((c,i)=>c.visible=sk[i]);
- const b=$('#angbox');b.style.width=s+'px';b.style.height=s+'px';b.style.left=ANG.big||left?x+'px':'auto';b.style.right=ANG.big||left?'auto':'12px';b.style.zIndex=ANG.big?6:'';b.style.bottom=y+'px';
+ const b=$('#angbox');b.style.width=s+'px';b.style.height=s+'px';b.style.left=ANG.big||left?x+'px':'auto';b.style.right=ANG.big||left?'auto':(W-s-x)+'px';b.style.zIndex=ANG.big?6:'';b.style.bottom=y+'px';
  $('#anglab').textContent=(ap?'AP · patient left on screen right':'Lateral · face to the left')+' · '+{all:'all vessels',L:'left ICA injection',R:'right ICA injection',post:'vertebral injection'}[ANG.inj]+' · '+{art:'arterial phase',cap:'capillary phase',ven:'venous phase'}[ph]}
 const _rsT=renderSlice;renderSlice=function(){_rsT();renderAngio()};
 
@@ -3165,6 +3165,31 @@ const SECQ=new THREE.Quaternion(),SECZ=V(0,0,1);
 (function secLoop(){const a=secActive();if(a!==SEC.on)secUpdate();if(SEC.on){if(++SEC.tick%20===0){secRegister();secClip(true)}for(const f of FILLS)f.visible=false;
   const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}}
  requestAnimationFrame(secLoop)})();
+</script>
+<script>/* ===== drag.js: every popup box can be moved by click-and-pull (mouse) or touch-and-pull (phone). Double-click or double-tap the grip to put it back. ===== */
+(()=>{const st=document.createElement('style');st.textContent='.dgrip{display:block;height:14px;margin:-6px -6px 4px;cursor:grab;touch-action:none;position:relative}.dgrip::before{content:"";position:absolute;left:50%;top:5px;width:38px;height:4px;margin-left:-19px;border-radius:3px;background:#7f98a8aa}.dgrip:hover::before{background:#bcd3e0}.dmove{cursor:grabbing!important;user-select:none!important}.dhand{pointer-events:auto;cursor:grab;touch-action:none}@media(max-width:600px){#angbox:not(.big) .angc>.dhand{display:inline-flex!important}}';document.head.appendChild(st)})();
+const DRAG={busy:false};
+function dragSkip(t){return !!t.closest('button,select,input,textarea,a,label,[contenteditable],.nodrag')}
+function dragBind(el,handle,opt){opt=opt||{};if(!el||el.__drag)return;el.__drag=1;
+ const set=(k,v)=>el.style.setProperty(k,v,'important');
+ const start=(e,fromHandle)=>{if(e.button>0)return;if(!fromHandle){if(dragSkip(e.target))return;if(e.pointerType!=='mouse'&&el.scrollHeight>el.clientHeight+4)return}
+  const par=el.offsetParent||document.body,pr=par.getBoundingClientRect(),r=el.getBoundingClientRect();const sx=e.clientX,sy=e.clientY;let moved=false;const ox=r.left-pr.left,oy=r.top-pr.top;
+  const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved){if(Math.hypot(dx,dy)<5)return;moved=true;DRAG.busy=true;document.body.classList.add('dmove');if(opt.begin)opt.begin()}
+   const W=par.clientWidth,H=par.clientHeight,w=r.width,h=r.height;const x=Math.max(-w+60,Math.min(W-60,ox+dx)),y=Math.max(0,Math.min(H-30,oy+dy));
+   if(opt.move)opt.move(x,y,ox,oy,dx,dy);else{set('left',x+'px');set('top',y+'px');set('right','auto');set('bottom','auto');set('transform','none');set('margin','0')}ev.preventDefault()};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);document.body.classList.remove('dmove');setTimeout(()=>DRAG.busy=false,0);if(moved){el.dataset.moved='1';const k=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',k,true);setTimeout(()=>document.removeEventListener('click',k,true),450)}};
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);if(fromHandle)e.preventDefault()};
+ const reset=()=>{if(opt.reset)opt.reset();else for(const k of['left','top','right','bottom','transform','margin'])el.style.removeProperty(k);delete el.dataset.moved};
+ if(handle){handle.addEventListener('pointerdown',e=>start(e,true));handle.addEventListener('dblclick',reset);let lt=0;handle.addEventListener('pointerup',()=>{const n=Date.now();if(n-lt<320)reset();lt=n});handle.title='Drag to move. Double-click to put it back.'}
+ if(!opt.handleOnly){el.addEventListener('pointerdown',e=>{if(handle&&handle.contains(e.target))return;start(e,!!e.target.closest('.dgrip'))});el.addEventListener('dblclick',e=>{if(e.target.closest('.dgrip'))reset()});let lt=0;el.addEventListener('pointerup',e=>{if(!e.target.closest('.dgrip')||e.pointerType==='mouse')return;const n=Date.now();if(n-lt<320)reset();lt=n})}}
+function dragGrip(el){let g=el.querySelector(':scope > .dgrip');if(!g){g=document.createElement('div');g.className='dgrip';g.setAttribute('aria-label','Drag to move');g.title='Drag to move. Double-click to put it back.';el.insertBefore(g,el.firstChild)}return g}
+/* plain popups: tour card, treatment banner, selected-structure bar, cranial nerve panel. Their content is rebuilt often, so the grip is re-added when missing. */
+function dragScan(){for(const id of['tour','fxBan','selbar','cnwrap']){const el=document.getElementById(id);if(!el)continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'&&cs.position!=='fixed')continue;dragGrip(el);dragBind(el,null)}}
+setInterval(dragScan,400);dragScan();
+/* the angiogram inset is drawn into the 3D canvas, so moving it shifts the drawing offset (ANG.dx, ANG.dy) instead of the box itself */
+(()=>{const b=document.getElementById('angbox');if(!b)return;const bar=b.querySelector('.angc');const h=document.createElement('button');h.className='vb sm dhand';h.textContent='✥ Move';h.title='Drag to move the angiogram. Double-click to put it back.';h.setAttribute('aria-label','Move angiogram');bar.insertBefore(h,bar.firstChild);
+ let bx=0,by=0;dragBind(b,h,{handleOnly:true,begin(){bx=ANG.dx||0;by=ANG.dy||0},move(x,y,ox,oy,dx,dy){const st=document.querySelector('.stage');const W=st.clientWidth,H=st.clientHeight;ANG.dx=Math.max(-W,Math.min(W,bx+dx));ANG.dy=Math.max(-H,Math.min(H,by+dy));if(typeof renderNow==='function')renderNow()},reset(){ANG.dx=0;ANG.dy=0;if(typeof renderNow==='function')renderNow()}});
+ h.addEventListener('click',e=>e.preventDefault())})();
 </script>
 
 </body></html>
