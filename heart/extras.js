@@ -139,7 +139,7 @@ export function build() {
   // ---------------------------------------------------------------- labels
   buildLabels();
 }
-function findLAA() {
+export function findLAA() {
   // the left auricle is the most anterior-left-superior part of the LA region of the wall
   const w = S.meshes.find(m => m.userData.cat === 'wall'); const p = w.geometry.attributes.position, a = w.geometry.attributes.aw;
   let best = null, bs = -1e9;
@@ -215,6 +215,7 @@ export function drawLabels(on) {
     const w = l.w || (l.w = l.text.length * 7.2 + 16), r = {x0:p.x - 30, x1:p.x - 30 + w, y0:p.y - 12, y1:p.y + 10};
     if (placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) { l.el.style.display = 'none'; continue; }
     placed.push(r);
+    if (p.y < 34 || p.y > l.el.parentElement.clientHeight - 8 || p.x < 20 || p.x > l.el.parentElement.clientWidth - 20) { l.el.style.display = 'none'; continue; }
     l.el.style.display = ''; l.el.style.transform = `translate(${p.x}px,${p.y}px)`;
   }
 }

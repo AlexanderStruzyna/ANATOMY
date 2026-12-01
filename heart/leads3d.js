@@ -1,7 +1,7 @@
 // 12-lead ECG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
 // A live arrow shows the heart's electrical vector (the same vector the ECG is calculated from), with a trail
 // that draws the P, QRS and T loops. Leads that face injury light red (ST elevation) or blue (ST depression).
-import {THREE, get, project} from './core.js';
+import {THREE, get, project, S as CS} from './core.js';
 import {LEADDIR, LEADS, leadOf} from './rhythm.js';
 
 export const WALL = {
@@ -30,7 +30,8 @@ export const LEADINFO = {
 
 let G = null, on = false, centre = new THREE.Vector3(), R = 9, sel = null;
 const arrows = {}, labels = {}, TRAIL_N = 400;
-let vecShaft, vecHead, trailLine, box, hud, hudCap, hudCv, hudLead = 'II';
+let vecShaft, vecHead, trailLine, box, hud, hudCap, hudCv, hudLead = 'II', beam, patch, ring, hit = null, glowT = 0;
+export let onPick = null; export function setOnPick(f) { onPick = f; }
 // slow replay of one recorded beat: samples of the heart vector, played back at a fraction of real time
 let rec = null, rp = 0, rate = 0.12, paused = false, recKey = '', hold = 0;
 export function build(heartCentre, radius) {
@@ -56,13 +57,33 @@ export function build(heartCentre, radius) {
   const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 3), 3)); tg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(TRAIL_N * 3), 3));
   trailLine = new THREE.Line(tg, new THREE.LineBasicMaterial({vertexColors:true, depthTest:false, toneMapped:false})); trailLine.renderOrder = 44; trailLine.frustumCulled = false;
   G.add(vecShaft, vecHead, trailLine);
+  // the selected lead: a beam from its electrode to the exact patch of heart wall it looks at, which glows
+  beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.9, 1, 24, 1, true), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.22, depthTest:false, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, toneMapped:false}));
+  beam.renderOrder = 43; beam.visible = false; G.add(beam);
+  const pc = document.createElement('canvas'); pc.width = pc.height = 128; const px = pc.getContext('2d'), gr = px.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.55)'); gr.addColorStop(0.8, 'rgba(255,255,255,.18)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); px.fillStyle = gr; px.fillRect(0, 0, 128, 128);
+  patch = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 5.5), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(pc), color:0xffffff, transparent:true, opacity:0.9, depthTest:false, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false}));
+  patch.renderOrder = 46; patch.visible = false; G.add(patch);
+  ring = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.75, 48), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.9, depthTest:false, side:THREE.DoubleSide, toneMapped:false}));
+  ring.renderOrder = 47; ring.visible = false; G.add(ring);
   box = document.getElementById('labels');
-  for (const L of LEADS) { const e = document.createElement('div'); e.className = 'lbl lead12'; e.textContent = L; e.style.display = 'none'; e.style.borderColor = WALL[WALLOF[L]].css; e.style.color = WALL[WALLOF[L]].css; box.appendChild(e); labels[L] = e; }
+  for (const L of LEADS) { const e = document.createElement('div'); e.className = 'lbl lead12'; e.textContent = L; e.style.display = 'none'; e.style.borderColor = WALL[WALLOF[L]].css; e.style.color = WALL[WALLOF[L]].css; e.style.pointerEvents = 'auto'; e.style.cursor = 'pointer'; e.title = 'Show where ' + L + ' looks'; e.onclick = ev => { ev.stopPropagation(); onPick?.(L); }; box.appendChild(e); labels[L] = e; }
   buildHud();
 }
 export function setOn(v) { on = v; if (G) G.visible = v; if (hud) hud.style.display = v ? '' : 'none'; if (!v) for (const e of Object.values(labels)) e.style.display = 'none'; rec = null; }
 export const isOn = () => on;
-export function select(L) { sel = L; if (L) hudLead = L; }
+export function select(L) { sel = L; if (L) hudLead = L; hit = null; glowT = 0;
+  if (!L || !G) { if (beam) beam.visible = patch.visible = ring.visible = false; return; }
+  const a = arrows[L], from = a.tip.clone(), dir = centre.clone().sub(from).normalize();
+  const rc = new THREE.Raycaster(from, dir, 0, 40), walls = CS.meshes.filter(m => m.userData.cat === 'wall' && m.visible);
+  const h = rc.intersectObjects(walls, false)[0];
+  const p = h ? h.point.clone() : centre.clone().addScaledVector(dir, -R * 0.45), n = h?.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : dir.clone().negate();
+  if (n.dot(dir) > 0) n.negate();
+  hit = {p, n, from, col:a.col};
+  const len = from.distanceTo(p); beam.scale.set(1, len, 1); beam.position.copy(from).add(p).multiplyScalar(0.5); beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
+  for (const o of [beam, patch, ring]) { o.material.color.setHex(a.col); o.visible = true; }
+  patch.position.copy(p).addScaledVector(n, 0.08); patch.lookAt(p.clone().add(n)); ring.position.copy(patch.position); ring.quaternion.copy(patch.quaternion);
+}
 
 // phase names, from the beat's timing
 const COLS = {p:[1, 0.85, 0.3], pr:[0.6, 0.6, 0.6], q:[0.35, 0.9, 1], st:[1, 0.35, 0.35], t:[1, 0.5, 0.8], d:[0.5, 0.5, 0.5]};
@@ -122,7 +143,8 @@ export function update(eng, stVec, dt) {
   const key = eng.rhythm + '|' + JSON.stringify(eng.mods) + '|' + (stVec ? stVec.join() : '') + '|' + Math.round(eng.hr / 5);
   if (!rec || (key !== recKey && rp === 0)) { rec = capture(eng, stVec); recKey = key; rp = 0; hold = 0; if (!rec) return; }
   if (!paused) { if (rp < 1) rp = Math.min(1, rp + (dt || 0) * rate / Math.max(0.2, rec.t1 - rec.t0)); else { hold += dt || 0; if (hold > 1.4) { rp = 0; hold = 0; if (key !== recKey || rec.chaos || eng.rhythm === 'af') { rec = capture(eng, stVec) || rec; recKey = key; } } } }
-  const r = rec, n = r.S.length, idx = Math.min(n - 1, Math.floor(rp * (n - 1))), tc = r.S[idx].t, D = r.S[idx].D, ph = phaseOf(r, tc), kk = R * 0.42;
+  const r = rec, n = r.S.length, fi = rp * (n - 1), idx = Math.min(n - 1, Math.floor(fi)), fr = fi - idx, nx = Math.min(n - 1, idx + 1);
+  const tc = r.S[idx].t + (r.S[nx].t - r.S[idx].t) * fr, D = r.S[idx].D.map((v, k) => v + (r.S[nx].D[k] - v) * fr), ph = phaseOf(r, tc), kk = R * 0.42;
   const tip = tmp.set(D[0], D[1], D[2]).multiplyScalar(kk).add(centre), len = tip.distanceTo(centre), dir = tip.clone().sub(centre).normalize();
   const col = COLS[ph.k]; vecShaft.material.color.setRGB(...col);
   vecShaft.visible = vecHead.visible = len > 0.35;
@@ -131,13 +153,17 @@ export function update(eng, stVec, dt) {
   const pos = trailLine.geometry.attributes.position, cc = trailLine.geometry.attributes.color;
   for (let i = 0; i < TRAIL_N; i++) { const j = Math.min(i, idx), s = r.S[Math.min(j, n - 1)], c = COLS[phaseOf(r, s.t).k];
     pos.setXYZ(i, centre.x + s.D[0] * kk, centre.y + s.D[1] * kk, centre.z + s.D[2] * kk); cc.setXYZ(i, ...c); }
-  trailLine.geometry.setDrawRange(0, Math.max(1, idx + 1)); pos.needsUpdate = cc.needsUpdate = true;
+  pos.setXYZ(Math.min(TRAIL_N - 1, idx + 1), centre.x + D[0] * kk, centre.y + D[1] * kk, centre.z + D[2] * kk);
+  trailLine.geometry.setDrawRange(0, Math.max(1, idx + 2)); pos.needsUpdate = cc.needsUpdate = true;
+  if (hit) { glowT += dt || 0.016; const v = sel ? leadOf(D, sel) : 0, pulse = 0.55 + 0.45 * Math.sin(glowT * 3.2);
+    patch.material.opacity = 0.45 + 0.35 * pulse + Math.min(0.4, Math.abs(v) * 0.4); patch.scale.setScalar(0.85 + 0.25 * pulse);
+    ring.scale.setScalar(0.9 + ((glowT * 0.6) % 1) * 0.9); ring.material.opacity = 0.9 * (1 - ((glowT * 0.6) % 1)); beam.material.opacity = 0.12 + 0.12 * pulse; }
   hudCap.textContent = ph.txt; drawHud(r, tc);
   for (const L of LEADS) {
     const a = arrows[L], val = leadOf(D, L), st = stVec ? leadOf(stVec, L) : 0;
     const dim = sel && sel !== L ? 0.25 : 1, glow = Math.min(1, Math.max(0, val) * 0.9);
     a.line.material.opacity = 0.85 * dim; a.cone.material.opacity = 0.95 * dim;
-    a.disc.material.opacity = dim; a.disc.scale.setScalar(sel === L ? 1.8 : 1 + 1.2 * glow);
+    a.disc.material.opacity = dim; a.gs = (a.gs ?? 1) + ((sel === L ? 1.8 : 1 + 1.2 * glow) - (a.gs ?? 1)) * Math.min(1, (dt || 0.016) * 10); a.disc.scale.setScalar(a.gs);
     const e = labels[L], p = project(a.tip.clone().addScaledVector(a.tip.clone().sub(centre).normalize(), 0.9));
     if (p.behind) { e.style.display = 'none'; continue; }
     e.style.display = ''; e.style.transform = `translate(${p.x}px,${p.y}px)`; e.style.opacity = dim;

@@ -76,11 +76,27 @@ export function build() {
   X.flash = {}; for (const k of ['A', 'V', 'L']) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshBasicMaterial({color:0xfff2a0, transparent:true, opacity:0, depthTest:false, blending:THREE.AdditiveBlending})); f.renderOrder = 31; get().root.add(f); X.flash[k] = f; }
   // defibrillator pads (anterolateral) floating where the chest wall is
   const pads = group('Defibrillator pads');
-  const pad = (p, rot) => { const m = new THREE.Mesh(new THREE.BoxGeometry(4.2, 5.4, 0.25), mat(0xf4f4f0, {roughness:0.8})); m.position.copy(p); m.rotation.set(0, rot, 0); const g2 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.3, 0.27), mat(0x7a8590, {metalness:0.5})); g2.position.copy(p); g2.rotation.copy(m.rotation); pads.add(m, g2); };
-  pad(V(-7.5, 9, 5.5), -0.35); pad(V(11, -3.5, 1.5), 1.3);
+  // each pad: rounded foam back printed with the placement picture, a thin grey hydrogel layer, and a cable to the machine
+  const padTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 320; const x = c.getContext('2d');
+    x.fillStyle = '#f7f6f1'; x.fillRect(0, 0, 256, 320); x.strokeStyle = '#d23a2e'; x.lineWidth = 7; x.strokeRect(14, 14, 228, 292);
+    x.fillStyle = '#d23a2e'; x.beginPath(); x.moveTo(140, 70); x.lineTo(100, 165); x.lineTo(132, 165); x.lineTo(112, 250); x.lineTo(162, 140); x.lineTo(128, 140); x.lineTo(150, 70); x.closePath(); x.fill();
+    x.fillStyle = '#4a5560'; x.font = 'bold 22px sans-serif'; x.textAlign = 'center'; x.fillText('ADULT', 128, 52); x.font = '16px sans-serif'; x.fillText('Apply to bare skin', 128, 286);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const rr = (w, h, r) => { const sh = new THREE.Shape(); sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - r, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); sh.lineTo(w / 2, h / 2 - r); sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return sh; };
+  const foam = mat(0xffffff, {roughness:0.92, map:padTex}), gel = mat(0x8c99a3, {roughness:0.35, transparent:true, opacity:0.9}), cable = mat(0x2a2f36, {roughness:0.5}), plug = mat(0xd23a2e, {roughness:0.4});
+  const pad = (p, rot, tilt, tail) => { const g = new THREE.Group(); g.position.copy(p); g.rotation.set(tilt, rot, 0);
+    const fg = new THREE.ExtrudeGeometry(rr(4.0, 5.0, 0.9), {depth:0.16, bevelEnabled:true, bevelThickness:0.06, bevelSize:0.06, bevelSegments:3, curveSegments:10});
+    fg.computeBoundingBox(); const uv = fg.attributes.uv, pos = fg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + 2) / 4, (pos.getY(i) + 2.5) / 5);
+    const f = new THREE.Mesh(fg, foam); f.position.z = 0.04; const gl = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(3.5, 4.5, 0.7), {depth:0.06, bevelEnabled:false}), gel); gl.position.z = -0.05;
+    g.add(f, gl); pads.add(g);
+    g.updateMatrixWorld();
+    const w = new THREE.Vector3(0, 2.3, 0.25).applyMatrix4(g.matrixWorld);
+    pads.add(tube([w, w.clone().add(tail[0]), w.clone().add(tail[1]), V(2, 16, 9)], 0.12, cable, 40));
+    const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.6, 12), plug); pl.position.copy(w); pads.add(pl); };
+  pad(V(-7.5, 9, 5.5), -0.35, -0.1, [V(0.5, 2, 1), V(2, 5, 2)]); pad(V(11, -3.5, 1.5), 1.3, 0.05, [V(0.5, 3, 0.5), V(-1, 8, 4)]);
   const arc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-7, 8.5, 5.2), V(-3, 5, 4.2), V(1, 1.5, 3.8), V(5.5, -1.5, 3.2), V(10.5, -3.3, 1.6)]), 60, 0.1, 8, false), new THREE.MeshBasicMaterial({color:0xfffbd0, transparent:true, opacity:0, depthTest:false, blending:THREE.AdditiveBlending}));
   arc.renderOrder = 30; pads.add(arc); X.padArc = arc;
-  tag(pads, 'Defibrillator pads (anterolateral position)'); X.pads = pads;
+  tag(pads, 'Defibrillator pads (anterolateral position)'); arc.userData = {}; X.pads = pads;
   // aortic dissection: intimal flap spiralling from the root down the aorta, with a dark false lumen
   const dis = group('Aortic dissection');
   const aoPath = [AV.clone().add(V(0, 0.5, 0)), V(-1.4, 3.9, 0.78), V(-1.7, 6.1, 0.6), V(-0.7, 7.6, -2.0), V(0.0, 7.0, -4.6), V(-0.38, 4.8, -6.4), V(-0.42, 0.8, -6.38), V(-1.16, -3.3, -4.84), V(-0.6, -7.2, -3.0)];
@@ -92,13 +108,13 @@ export function build() {
   tag(dis, 'Aortic dissection: intimal flap and false lumen (Stanford type A)'); X.dissect = dis;
   // tricuspid valve vegetation (endocarditis)
   const veg = group('Vegetation');
-  { const geo = new THREE.IcosahedronGeometry(0.75, 2), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + 0.35 * Math.sin(p.getX(i) * 9 + p.getY(i) * 5) * Math.cos(p.getZ(i) * 7); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 1.3, p.getZ(i) * f); }
+  { const geo = new THREE.IcosahedronGeometry(0.95, 3), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + 0.35 * Math.sin(p.getX(i) * 9 + p.getY(i) * 5) * Math.cos(p.getZ(i) * 7); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 1.3, p.getZ(i) * f); }
     geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat(0xd9c39a, {roughness:0.9})); m.position.copy(L('TV')).add(V(0.4, -0.5, 0.6)); veg.add(m); }
   tag(veg, 'Vegetation on the tricuspid valve (endocarditis)'); X.veg = veg;
   // ventricular septal rupture after MI
   const vsd = group('Septal rupture');
-  { const sc = L('sc'), sn = L('sn'), p = sc.clone().lerp(L('avc'), 0.25); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.12, 10, 30), mat(0x2a0505));
-    ring.position.copy(p); ring.lookAt(p.clone().add(sn)); vsd.add(ring); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), mat(0x120202, {side:THREE.DoubleSide})); hole.position.copy(p); hole.lookAt(p.clone().add(sn)); vsd.add(hole); X.vsdPos = p; }
+  { const sc = L('sc'), sn = L('sn'), p = sc.clone().lerp(L('avc'), 0.25); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.2, 12, 36), mat(0x5a0d0d, {roughness:0.7}));
+    ring.position.copy(p); ring.lookAt(p.clone().add(sn)); vsd.add(ring); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.75, 28), mat(0x120202, {side:THREE.DoubleSide})); hole.position.copy(p); hole.lookAt(p.clone().add(sn)); vsd.add(hole); X.vsdPos = p; }
   tag(vsd, 'Ventricular septal rupture after MI'); X.vsd = vsd;
 }
 

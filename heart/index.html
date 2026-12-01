@@ -181,9 +181,44 @@ body.big #qtx,body.full #qtx,body.chal #qtx{display:flex}
 body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);z-index:45;border-radius:12px 0 0 12px;box-shadow:-8px 0 30px rgba(0,0,0,.6);min-height:0!important;max-height:100vh;height:100vh;height:100dvh}
 #qtx,#views,#cuts,#tools,#cutrow,.mon{flex-shrink:0}
 @media (max-width:960px){body.full .wrap{height:auto}body.full #stage,body.full #stagerow #stage{height:calc(100svh - 330px);min-height:300px}}
-body.drawer .dx{display:block}body.drawer #simnav{display:none}
+#p-dev .btn,#p-exp .btn,#p-rhy .btn{white-space:normal;max-width:100%}body.drawer .dx{display:block}body.big #simnav,body.full #simnav{display:none}body.drawer #simnav{display:none}
 #explain .eb .small,#picture .eb .small{font-size:.9em}#explain .eb .btn,#picture .eb .btn{font-size:.95em}
 .rsz{width:30px;height:30px}
+#stagebtns{position:absolute;left:10px;bottom:10px;z-index:7;display:flex;gap:6px}
+.sbtn{background:rgba(8,12,16,.82);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:34px}
+.sbtn[aria-pressed=true]{background:#2bc4e0;color:#04161c;border-color:#2bc4e0}
+#smenu{display:none}body.solo #smenu,body.full #smenu{display:block}
+body.solo header,body.solo aside,body.solo #views,body.solo #cuts,body.solo #cutrow,body.solo #tools,body.solo #qtx,body.solo .mon,body.solo #simnav,body.solo #bbig,body.solo #live12{display:none!important}
+body.solo .wrap{grid-template-columns:1fr!important;height:100vh;height:100dvh;padding:6px!important;max-width:none}
+body.solo #stage,body.solo #stagerow #stage{height:calc(100dvh - 12px)!important;min-height:0}
+body.solo.drawer aside{display:flex!important}
+#defib{position:fixed;right:12px;top:70px;width:min(560px,calc(100vw - 16px));display:none;flex-direction:column;background:linear-gradient(#e9eef3,#cfd8e0);border:3px solid #1f6fb8;border-radius:16px;z-index:47;box-shadow:0 12px 34px rgba(0,0,0,.6);color:#1b2430;font-size:14px}
+#defib.on{display:flex}#defib.min .eb{display:none}
+#defib .eh{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid #9fb2c4;background:#1f6fb8;color:#fff;border-radius:12px 12px 0 0}
+#defib .eh .et{flex:1}#defib .eh button{background:none;border:0;color:#fff;font-size:22px;width:34px;height:32px;cursor:pointer}
+.dfbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;padding:10px;overflow:auto}
+.dfscreen{background:#000;border:6px solid #2a2f36;border-radius:8px;position:relative;min-height:190px;display:flex}
+#dfc{flex:1;min-width:0;width:0;height:100%;min-height:180px;display:block}
+.dfnum{flex:none;width:74px;display:flex;flex-direction:column;gap:3px;text-align:right;font-family:system-ui;padding:4px 6px 4px 0;border-left:1px solid #1d2a24}
+.dfnum div{display:flex;flex-direction:column;line-height:1}.dfnum span{color:#9ab;font-size:10px}.dfnum b{font-size:22px}
+.dfside{display:flex;flex-direction:column;gap:6px}
+.dfdial{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.dfm{border:1px solid #7d8b99;background:#f7f9fb;border-radius:8px;padding:6px 4px;font-weight:700;font-size:12px;cursor:pointer;color:#1b2430}
+.dfm[aria-pressed=true]{background:#20262d;color:#fff}.dfm[data-m=defib][aria-pressed=true]{background:#d7392b}.dfm[data-m=pacer][aria-pressed=true]{background:#0f8a80}
+.dfrow{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.dfrow b{min-width:62px;text-align:center}
+.dfl{font-size:11px;font-weight:700;color:#4a5a6a;text-transform:uppercase}
+.dfb{border:1px solid #8a98a6;background:#f9fbfc;border-radius:8px;padding:6px 8px;font-weight:700;font-size:12.5px;cursor:pointer;color:#1b2430;min-height:34px}
+.dfb.sm{font-weight:500;font-size:12px}
+.dfb.sync[aria-pressed=true]{background:#1b2430;color:#fff}
+.dfb.charge{background:#ffd8a8;border-color:#e39a3b}.dfb.shock{background:#ff7a2f;color:#fff;border-color:#c4501a;border-radius:50px;padding:6px 12px}
+.dfb.shock.armed{animation:dfflash .6s infinite alternate}@keyframes dfflash{from{box-shadow:0 0 0 0 #ff7a2f}to{box-shadow:0 0 0 6px rgba(255,122,47,.35);background:#ff4d00}}
+.dfb.pulse{background:#d9f3ee;border-color:#0f8a80}
+.dfpace{border-top:1px solid #a9b7c4;padding-top:6px;display:flex;flex-direction:column;gap:4px;opacity:.55}#defib.pacing .dfpace{opacity:1}
+.dfmsg{grid-column:1/-1;background:#fff;border:1px solid #9fb2c4;border-radius:8px;padding:7px 9px;font-size:13.5px;line-height:1.4}
+.dfmsg.bad{border-color:#d7392b;background:#fff1ee}.dfmsg.ok{border-color:#1f9a5c;background:#ecfbf2}.dfmsg.tip{border-color:#1f6fb8;background:#eef6ff}
+@media (max-width:620px){.dfbody{grid-template-columns:1fr;gap:6px;padding:7px}.dfb{min-height:30px;padding:4px 7px;font-size:12px}.dfm{padding:5px 2px}.dfrow b{min-width:52px}.dfscreen{min-height:120px!important}#dfc{min-height:112px!important}.dfdial{grid-template-columns:repeat(4,1fr)}.dfnum b{font-size:18px}#defib{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:78vh}.dfscreen{min-height:150px}#dfc{min-height:140px}}
+.lbl.deftag{font-weight:800;border-width:2px;background:rgba(20,6,6,.85);z-index:3}
+.clotbox{margin:6px 0 12px;border:1px solid #5a2a2a;border-radius:10px;padding:6px 10px;background:rgba(80,10,10,.15)}.clotbox summary{cursor:pointer;font-weight:700;padding:4px 0}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for ICU and NP study. Teaching model, not for clinical decisions.</p></header>
@@ -220,6 +255,6 @@ body.drawer .dx{display:block}body.drawer #simnav{display:none}
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=11"></script>
+<script type="module" src="ui.js?v=13"></script>
 <script src="nav.js" defer></script>
 </body></html>
