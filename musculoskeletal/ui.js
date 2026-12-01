@@ -1,19 +1,19 @@
-import * as C from './core.js?v=17';
-import * as FX from './fx.js?v=17';
-import {buildIndex, search, esc, highlight} from './search.js?v=17';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=17';
-import {INFO, infoFor} from './anatomy.js?v=17';
-import {describe, story, viewsFor} from './views.js?v=17';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=17';
-import {IMG, imgKey, imgFits} from './images.js?v=17';
-import {TXG} from './txguide.js?v=17';
-import {txPic} from './txpics.js?v=17';
-import {OIPIC} from './oipics.js?v=17';
+import * as C from './core.js?v=20';
+import * as FX from './fx.js?v=20';
+import {buildIndex, search, esc, highlight} from './search.js?v=20';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=20';
+import {INFO, infoFor} from './anatomy.js?v=20';
+import {describe, story, viewsFor} from './views.js?v=20';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=20';
+import {IMG, imgKey, imgFits} from './images.js?v=20';
+import {TXG} from './txguide.js?v=20';
+import {txPic} from './txpics.js?v=20';
+import {OIPIC} from './oipics.js?v=20';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=17';
+import {initBuilder} from './builder.js?v=20';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -327,6 +327,7 @@ C.on('pick', obj => {
 });
 
 // ---------- anatomy pane ----------
+UI.renderLayers = () => renderLayers();
 function renderLayers() {
   const L = C.LAYERS.filter(l => l.id !== 'organ');
   $('#pA').innerHTML = `<div class="sec" style="margin-top:0">Layers</div>` + L.map(l => `<div class="lay"><input type="checkbox" id="ly-${l.id}" ${C.S.layer[l.id].on ? 'checked' : ''}><label for="ly-${l.id}">${esc(l.name)}</label><input type="range" min="0" max="100" value="${Math.round(C.S.layer[l.id].op * 100)}" data-op="${l.id}" aria-label="${esc(l.name)} opacity"></div>`).join('') +
@@ -382,4 +383,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=17').then(() => import('./drag.js?v=17'));
+import('./explore.js?v=20').then(() => import('./drag.js?v=20')).then(() => import('./resize.js?v=20'));

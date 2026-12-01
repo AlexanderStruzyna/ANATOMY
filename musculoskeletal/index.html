@@ -172,6 +172,9 @@ body.isfull{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .dgrip{height:16px;width:64px;margin:-6px auto 2px;cursor:grab;touch-action:none;position:relative;flex:none}.dgrip::after{content:'';position:absolute;left:14px;right:14px;top:6px;height:4px;border-radius:2px;background:#6b7c8f}.dgrip:hover::after{background:#9fb2c6}.dragging{user-select:none;opacity:.92;box-shadow:0 10px 30px #000a!important}.dragging .dgrip{cursor:grabbing}#inset:not(.over) .dgrip,#tools.below .dgrip{display:none}#pick,#inset.over,#tools:not(.below){cursor:default}
+body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol .wrap>aside{display:none!important}
+#pnlTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-right:0;border-radius:10px 0 0 10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
+#pnlTab:hover{background:#1b3442}#stage.full #pnlTab{display:none}@media(max-width:960px){#pnlTab{display:none}}
 </style></head><body>
 <header><h1>Musculoskeletal injury simulator</h1><p>Real 3D bones, muscles, tendons and ligaments. Search a scenario, then move the slider to watch the injury happen.</p></header>
 <div class="wrap">
@@ -185,7 +188,7 @@ body.isfull{overflow:hidden}
     <div class="bar2" id="viewbar">
       <button class="btn" data-v="front">Front</button><button class="btn" data-v="back">Back</button><button class="btn" data-v="right">Right side</button><button class="btn" data-v="left">Left side</button><button class="btn" data-v="top">Top</button>
       <span class="sep"></span>
-      <button class="btn" id="bX" aria-pressed="false">X-ray</button><button class="btn" id="bCut" aria-pressed="false">Cutaway</button><button class="btn" id="bWhole">Whole body</button><button class="btn" id="bIn" aria-pressed="true">Close-up</button><button class="btn" id="bFull">Full screen</button>
+      <button class="btn" id="bX" aria-pressed="false">X-ray</button><button class="btn" id="bCut" aria-pressed="false">Cutaway</button><button class="btn" id="bWhole">Whole body</button><button class="btn" id="bPanel" title="Hide or bring back the side panel">Hide panel</button><button class="btn" id="bReset" title="Put every layer, view and slider back to the start">Reset body</button><button class="btn" id="bIn" aria-pressed="true">Close-up</button><button class="btn" id="bFull">Full screen</button>
     </div>
     <div class="bar2 pickers" id="pickbar">
       <label>Show only <select id="zoneSel" aria-label="Show only one body part"></select></label>
@@ -224,5 +227,5 @@ body.isfull{overflow:hidden}
   </aside>
 </div>
 <footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
-<script type="module" src="ui.js?v=17"></script>
+<script type="module" src="ui.js?v=20"></script>
 <script src="../nav.js" defer></script></body></html>

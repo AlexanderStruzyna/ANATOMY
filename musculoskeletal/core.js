@@ -37,26 +37,31 @@ function boneMat() {
   return m;
 }
 export const RIM = {value:0.55};
+const TENCOL = {value:new THREE.Color(0xd3e3ec)};   // glistening white-cream of tendon and aponeurosis
 function muscleMat(axis, hue) {
   const c = new THREE.Color(COL.muscle); c.offsetHSL(hue, 0, hue * 0.6);
   const m = new THREE.MeshStandardMaterial({color:c, roughness:0.48, metalness:0, side:THREE.DoubleSide});
+  m.userData.show = {value:new THREE.Vector2(1, 1)};
   const a = new THREE.Vector3(1, 0, 0); if (Math.abs(axis.x) > 0.8) a.set(0, 1, 0);
   const u = new THREE.Vector3().crossVectors(axis, a).normalize(), v = new THREE.Vector3().crossVectors(axis, u).normalize();
   m.userData.u = u; m.userData.v = v;
   m.onBeforeCompile = sh => {
-    sh.uniforms.uU = {value:u}; sh.uniforms.uV = {value:v};
-    sh.vertexShader = 'varying vec3 vOP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vOP = position;');
-    sh.fragmentShader = 'varying vec3 vOP; uniform vec3 uU; uniform vec3 uV;\n' + sh.fragmentShader.replace('#include <color_fragment>',
+    sh.uniforms.uU = {value:u}; sh.uniforms.uV = {value:v}; sh.uniforms.uShow = m.userData.show;
+    sh.vertexShader = 'attribute float aT; varying float vT; varying vec3 vOP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vOP = position; vT = aT;');
+    sh.fragmentShader = 'varying vec3 vOP; varying float vT; uniform vec3 uU; uniform vec3 uV; uniform vec2 uShow;\n' + sh.fragmentShader.replace('#include <color_fragment>',
       `#include <color_fragment>
+       float tk = smoothstep(0.3, 0.6, vT);
+       if (tk > 0.5 ? uShow.y < 0.5 : uShow.x < 0.5) discard;
        float a1 = dot(vOP,uU)*9.0, a2 = dot(vOP,uV)*9.0;
        float st = 0.5+0.5*sin(a1+1.7*sin(a2*0.37))*sin(a2*1.13+0.8*sin(a1*0.41));
-       diffuseColor.rgb *= 0.86 + 0.2*st;
+       diffuseColor.rgb *= 0.86 + 0.2*st*(1.0-tk);
+       diffuseColor.rgb = mix(diffuseColor.rgb, uTenCol * (0.93 + 0.1*sin(dot(vOP,uU)*30.0)), tk);
        if(!gl_FrontFacing) diffuseColor.rgb *= 0.55;`).replace('#include <normal_fragment_maps>',
       `#include <normal_fragment_maps>
        float rimK = 1.0 - abs(dot(normal, normalize(vViewPosition)));
        diffuseColor.rgb *= 1.0 - uRim * smoothstep(0.55, 0.98, rimK);`);
-    sh.fragmentShader = 'uniform float uRim;\n' + sh.fragmentShader;
-    sh.uniforms.uRim = RIM;
+    sh.fragmentShader = 'uniform float uRim; uniform vec3 uTenCol;\n' + sh.fragmentShader;
+    sh.uniforms.uRim = RIM; sh.uniforms.uTenCol = TENCOL;
   };
   m.customProgramCacheKey = () => 'muscle';
   return m;
@@ -91,7 +96,7 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=17')).json();
+  const meta = await (await fetch('meta.json?v=20')).json();
   let res = null;
   try { res = await fetch('body.bin'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
@@ -128,6 +133,17 @@ export async function load(onProgress) {
     part.base = ln.replace(/\b(right|left)\b ?/g, '').replace(/\s+/g, ' ').trim();
     S.parts.push(part); S.byId[p.id] = part;
   }
+  // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
+  try {
+    const b64 = (await import('./tendon.js?v=20')).default;
+    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    let o = 0;
+    for (const part of S.parts) { if (part.c !== 'muscle') continue; const n = part.geo.attributes.position.count, a = new Float32Array(n); let t = 0;
+      for (let i = 0; i < n; i++) { a[i] = w[o + i] / 255; if (a[i] > 0.5) t++; } o += n;
+      part.geo.setAttribute('aT', new THREE.BufferAttribute(a, 1)); part.ten = t > 8; }
+  } catch (e) { console.warn('tendon data', e); }
+  for (const part of S.parts) if (part.c === 'muscle' && !part.geo.attributes.aT) part.geo.setAttribute('aT', new THREE.BufferAttribute(new Float32Array(part.geo.attributes.position.count), 1));
 }
 
 export function build(canvas) {
@@ -198,7 +214,10 @@ export function setMatOpacity(mat, op) {
 }
 export function applyLayers() {
   for (const m of S.meshes) {
-    const p = m.userData.part, L = S.layer[p.c] || {on:true, op:1};
+    const p = m.userData.part; let L = S.layer[p.c] || {on:true, op:1};
+    if (p.c === 'muscle') { const Lm = S.layer.muscle, Lt = S.layer.connective;
+      p.mat.userData.show.value.set(Lm.on ? 1 : 0, Lt.on ? 1 : 0);
+      L = Lm.on ? Lm : {on:Lt.on && !!p.ten, op:Lt.op}; }
     let vis = L.on && !S.hidden.has(p.id) && (!S.iso || S.iso.has(p.id));
     if (p.forceHide) vis = false;
     m.visible = vis;
@@ -216,6 +235,7 @@ export function applyLayers() {
     if (!o.isMesh) return;
     const L = S.layer[o.userData.layer || 'fx'];
     o.visible = !!(L && L.on) && !o.userData.off;
+    const bs = o.userData.bones; if (bs && o.visible && (S.iso ? !bs.some(id => S.iso.has(id)) : bs.every(id => S.hidden.has(id)))) o.visible = false;
     if (o.userData.mat) {
       if (S.xray) o.material = o.userData.hw ? xrayHw : (o.userData.xr ||= xrayMat(o.userData.layer === 'lig' ? 0.18 : 0.35, o.userData.layer === 'lig' ? 0xcfe0ea : 0xff8f7a));
       else { o.material = o.userData.mat; setMatOpacity(o.material, Math.min(L ? L.op : 1, o.userData.op ?? 1)); }
@@ -354,28 +374,65 @@ export function pick(obj) {
   emit('pick', obj); redraw();
 }
 export function hidePart(id) { S.hidden.add(id); if (S.picked && S.picked.userData.part?.id === id) pick(null); applyLayers(); }
-// ---------- pull apart: every soft part slides straight out from the bone it lies on; deeper parts move less ----------
-const EXF = {muscle:1, connective:0.8, cartilage:0.35, organ:0.5};
+// ---------- pull apart ----------
+// Bones spread out from the centre of what is shown, so every joint opens by the same proportion.
+// Each soft part rides with the bone it lies on and also slides straight out from it; parts are ranked
+// from deepest to most superficial around each bone so the layers peel apart evenly, scaled to the region's size.
+const EXF = {muscle:1, connective:0.85, cartilage:0.5, organ:0.5};
+const BONE_SPREAD = 0.3;
 let exPrep = null;
 function prepExplode() {
-  const V3 = THREE.Vector3; const bones = S.parts.filter(p => p.c === 'bone').map(b => { const sz = b.box.getSize(new V3()); const ax = sz.x > sz.y && sz.x > sz.z ? new V3(1, 0, 0) : sz.z > sz.y ? new V3(0, 0, 1) : new V3(0, 1, 0); return {b, ax, h:Math.max(sz.x, sz.y, sz.z) / 2}; });
-  exPrep = new Map();
+  const V3 = THREE.Vector3;
+  const bones = S.parts.filter(p => p.c === 'bone').map(b => { const sz = b.box.getSize(new V3()); const ax = sz.x > sz.y && sz.x > sz.z ? new V3(1, 0, 0) : sz.z > sz.y ? new V3(0, 0, 1) : new V3(0, 1, 0); return {b, ax, h:Math.max(sz.x, sz.y, sz.z) / 2}; });
+  exPrep = new Map(); const groups = new Map();
   for (const p of S.parts) { if (!EXF[p.c]) continue; let best = null, bd = 1e9, bdir = null;
     for (const B of bones) { const d = p.center.clone().sub(B.b.center); const along = Math.max(-B.h, Math.min(B.h, d.dot(B.ax))); d.addScaledVector(B.ax, -along); const L = d.length(); if (L < bd) { bd = L; best = B; bdir = d; } }
-    if (!best) continue; if (bdir.lengthSq() < 1e-4) bdir.set(0, 0, 1);
-    exPrep.set(p.id, {dir:bdir.normalize(), depth:bd}); }
+    if (!best) continue;
+    if (bdir.lengthSq() < 1e-4) bdir.copy(p.center).sub(bodyBox().getCenter(new V3())).setY(0);
+    if (bdir.lengthSq() < 1e-4) bdir.set(0, 0, 1);
+    const sz = p.box.getSize(new V3()), size = Math.max(sz.x, sz.y, sz.z);
+    const e = {dir:bdir.normalize(), depth:bd, bone:best.b, scale:Math.max(2.5, Math.min(16, Math.max(best.h, size / 2) * 0.8)), rank:0.6};
+    exPrep.set(p.id, e); if (!groups.has(best.b)) groups.set(best.b, []); groups.get(best.b).push(e); }
+  for (const g of groups.values()) { if (g.length < 2) continue; g.sort((x, y) => x.depth - y.depth); g.forEach((e, i) => e.rank = i / (g.length - 1)); }
+}
+// centre of what is currently shown (whole body, a zone or the isolated injured area)
+function exAnchor() {
+  const bb = new THREE.Box3();
+  for (const p of S.parts) if (p.c !== 'skin' && !S.hidden.has(p.id) && (!S.iso || S.iso.has(p.id)) && !p.forceHide) bb.union(p.box);
+  return bb.isEmpty() ? bodyBox().getCenter(new THREE.Vector3()) : bb.getCenter(new THREE.Vector3());
+}
+export function boneShift(part, k = S.explode || 0, out = new THREE.Vector3()) {
+  if (!k || !part || !S.exAnc) return out.set(0, 0, 0);
+  return out.copy(part.center).sub(S.exAnc).multiplyScalar(k * BONE_SPREAD);
 }
 export function setExplode(k) {
-  S.explode = k; if (k && !exPrep) prepExplode();
-  for (const m of S.meshes) { const p = m.userData.part; const e = exPrep && exPrep.get(p.id);
-    if (!k || !e) { m.position.set(0, 0, 0); continue; }
-    m.position.copy(e.dir).multiplyScalar(k * EXF[p.c] * (3 + Math.min(12, e.depth) * 0.9)); }
+  const k0 = S.explode || 0; S.explode = k; if (k && !exPrep) prepExplode();
+  if (!k0 || !S.exAnc) S.exAnc = exAnchor();
+  const anc = S.exAnc, shift = new Map();
+  // spread in the plane you are looking at, so the layers visibly separate from any angle
+  const vd = new THREE.Vector3().subVectors(controls.target, camera.position).normalize(), tmp = new THREE.Vector3();
+  // zoom out as things spread so everything stays in view
+  { const off = new THREE.Vector3().subVectors(camera.position, controls.target); off.multiplyScalar((1 + 0.45 * k) / (1 + 0.45 * k0)); camera.position.copy(controls.target).add(off); }
+  for (const p of S.parts) if (p.c === 'bone') shift.set(p, k ? p.center.clone().sub(anc).multiplyScalar(k * BONE_SPREAD) : null);
+  for (const m of S.meshes) { const p = m.userData.part;
+    if (!k) { m.position.set(0, 0, 0); continue; }
+    if (p.c === 'bone') { m.position.copy(shift.get(p)); continue; }
+    const e = exPrep.get(p.id); if (!e) { m.position.set(0, 0, 0); continue; }
+    tmp.copy(e.dir).addScaledVector(vd, -0.8 * e.dir.dot(vd));
+    if (tmp.length() < 0.4) { const r = p.center.clone().sub(anc); r.addScaledVector(vd, -r.dot(vd)); if (r.lengthSq() > 1e-4) tmp.addScaledVector(r.normalize(), 0.6); }
+    tmp.normalize();
+    m.position.copy(shift.get(e.bone)).addScaledVector(tmp, k * EXF[p.c] * e.scale * (0.35 + 0.9 * e.rank)); }
+  // hardware and other loose 3D extras ride with the nearest bone
+  fxGroup.children.forEach(o => { if (!o.userData.hw && o.userData.hw !== false) return; const prev = o.userData.exOff || new THREE.Vector3();
+    let nb = o.userData.exBone; if (!nb) { const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).sub(prev); let bd = 1e9; for (const p of S.parts) if (p.c === 'bone') { const d = p.box.distanceToPoint(c); if (d < bd) { bd = d; nb = p; } } o.userData.exBone = nb; }
+    const now = nb && k ? shift.get(nb).clone() : new THREE.Vector3(); o.position.sub(prev).add(now); o.userData.exOff = now; });
   if (S.layer.skin && k > 0.02 && S.layer.skin.on) { S.layer.skin.on = false; applyLayers(); }
-  redraw();
+  emit('explode', k); redraw();
 }
 export const target = () => controls.target.clone();
-export function isolate(ids) { S.iso = ids ? new Set(ids) : null; applyLayers(); }
-export function showAll() { S.hidden.clear(); S.iso = null; S.zone = null; applyLayers(); }
+const reExplode = () => { if (S.explode) { S.exAnc = null; setExplode(S.explode); } };
+export function isolate(ids) { S.iso = ids ? new Set(ids) : null; applyLayers(); reExplode(); }
+export function showAll() { S.hidden.clear(); S.iso = null; S.zone = null; applyLayers(); reExplode(); }
 
 // ---------- muscle colour modes ----------
 export const MGROUPS = [
@@ -448,13 +505,13 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=17')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=20')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
-  if (!key) { S.iso = null; applyLayers(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }
+  if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }
   const tags = new Set(zoneTags(key)); const ids = [];
   for (const p of S.parts) { const zs = S.zoneMap?.[p.id]; if (zs && zs.some(t => tags.has(t))) ids.push(p.id); }
-  S.iso = new Set(ids); applyLayers();
+  S.iso = new Set(ids); applyLayers(); reExplode();
   const box = new THREE.Box3(); for (const id of ids) box.union(S.byId[id].box);
   if (!box.isEmpty()) {
     const c = box.getCenter(new THREE.Vector3()), r = box.getBoundingSphere(new THREE.Sphere()).radius;

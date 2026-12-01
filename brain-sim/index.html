@@ -1408,7 +1408,7 @@ function sliceSetup(mode,v){if(mode==null){mode=SLICE;v=+$('#slv').value}let lbl
  if(mode==='ax'){const y=-6+v*11.5;ocam.position.set(0,y-30,0);ocam.up.set(0,0,1);ocam.lookAt(0,y,0);slP.set(V(0,1,0),-y);lbl='Axial, from below: patient left on screen right'}
  else if(mode==='cor'){const z=-9+v*17.5;ocam.position.set(0,-1.5,z+30);ocam.up.set(0,1,0);ocam.lookAt(0,-1.5,z);slP.set(V(0,0,-1),z);lbl='Coronal, from the front: patient left on screen right'}
  else{const x=-6.5+v*13;ocam.position.set(x+30,-1.5,0);ocam.up.set(0,1,0);ocam.lookAt(x,-1.5,0);slP.set(V(-1,0,0),x);lbl='Sagittal, anterior on the left'}return lbl}
-let SLBIG=false;const SLFILL=new THREE.Color(0xd9d2c4),SLMC=new Map();
+let SLBIG=false;const SLFILL=new THREE.Color(0xf0e6ea),SLMC=new Map();
 function sliceTidy(on,S){if(on){S={fc:FILLMAT.color.clone(),vc:FILLMAT.vertexColors,g:['vein','flow','labels','skull','men'].map(k=>[k,G[k].visible]),e:E.filter(e=>e.vor||e.deco||/bv\d|TRO|LAB|SMCV/.test(e.id)).map(e=>[e,e.mesh.visible])};
   FILLMAT.vertexColors=false;FILLMAT.color.copy(SLFILL);FILLMAT.needsUpdate=true;S.m=[];for(const k of['deep','vent','path'])G[k].traverse(o=>{if(!o.isMesh||!o.material||!o.material.color||FILLS.includes(o))return;let b=SLMC.get(o.material);if(!b){const m=o.material;b=new THREE.MeshBasicMaterial({color:m.color.clone().lerp(new THREE.Color(0x000000),0.12),side:THREE.DoubleSide,transparent:m.transparent&&m.opacity<0.6,opacity:Math.max(0.55,m.opacity||1)});SLMC.set(o.material,b)}S.m.push([o,o.material]);o.material=b});for(const[k]of S.g)G[k].visible=false;for(const[e]of S.e)e.mesh.visible=false;return S}
  for(const[o,m]of S.m)o.material=m;FILLMAT.vertexColors=S.vc;FILLMAT.color.copy(S.fc);FILLMAT.needsUpdate=true;for(const[k,v]of S.g)G[k].visible=v;for(const[e,v]of S.e)e.mesh.visible=v}
@@ -1710,7 +1710,7 @@ const POSTRE=/^(L|R)_(VA|P1|P2|SCA|AICA|PICA|calc|locc|pocc|ptemp|th\d|pon\d|med
 function injOK(e){const j=ANG.inj;if(j==='all')return true;const post=POSTRE.test(e.id);if(j==='post')return post;if(post)return false;if(e.id==='ACom')return true;return e.id[0]===j}
 const acam=new THREE.OrthographicCamera(-10,10,10,-10,0.1,120);
 const DSAM={a:new THREE.MeshBasicMaterial({color:0x111111}),s:new THREE.MeshBasicMaterial({color:0x7a7a76}),f:new THREE.MeshBasicMaterial({color:0x4a4a48}),cap:new THREE.MeshBasicMaterial({color:0xa9a9a3,transparent:true,opacity:0.35,depthWrite:false,depthTest:false})};
-const DSABG=new THREE.Color(0xd9d9d2);
+const DSABG=new THREE.Color(0xe0e0e0);
 (()=>{const b=document.createElement('div');b.id='angbox';b.style.cssText='display:none;position:absolute;right:12px;bottom:58px;border:1px solid #2e3a47;border-radius:6px;pointer-events:none';
  b.innerHTML=`<span id="anglab" style="position:absolute;left:6px;top:4px;font-size:11px;color:#3a3a36;white-space:nowrap;font-weight:600"></span><div class="angc" style="position:absolute;left:0;right:0;top:-34px;display:flex;gap:4px;flex-wrap:wrap;pointer-events:auto"><button class="vb sm" data-ab="1">⤢ Enlarge</button>
  <button class="vb sm" data-av="ap">AP</button><button class="vb sm" data-av="lat">Lateral</button><select id="anginj" class="vb sm" aria-label="Injection"><option value="all">All vessels</option><option value="L">Left ICA</option><option value="R">Right ICA</option><option value="post">Vertebral</option></select><button class="vb sm" data-ap="art">Arterial</button><button class="vb sm" data-ap="ven">Venous</button><button class="vb sm" data-ap="run">Run</button><button class="vb sm" data-ax="1">✕</button></div>`;
@@ -2807,7 +2807,7 @@ $('#gsq').oninput=gsRun;$('#gsq').onfocus=gsRun;document.addEventListener('point
 $('#gsq').onkeydown=e=>{if(e.key==='Enter'){const b=$('#gsr button');if(b)b.click()}if(e.key==='Escape'){$('#gsr').style.display='none'}};
 {const s=document.createElement('style');s.textContent='@media(max-width:960px){#fxBan{bottom:8px!important;font-size:12.5px!important;padding:7px 10px!important}}';document.head.appendChild(s)}
 /* ---------- 5. cleaner cut views (coronal, sagittal, axial): solid sections, no vessel clutter ---------- */
-const CUTC={on:false,fc:null,vc:null,vis:null,sides:new Map(),vm:[],fm:[]};const GMFILL=new THREE.MeshBasicMaterial({side:THREE.BackSide,color:0xb8918f});const WMC=new THREE.Color(0xf0e2d0);
+const CUTC={on:false,fc:null,vc:null,vis:null,sides:new Map(),vm:[],fm:[]};const GMFILL=new THREE.MeshBasicMaterial({side:THREE.BackSide,color:0xb8918f});const WMC=new THREE.Color(0xf8f0f2);
 const SLAB=new THREE.Plane(V(0,0,1),100),SLABC=[clipPlane,SLAB];GMFILL.clippingPlanes=CLIPS;(function sl(){if(CUTC.on){SLAB.normal.copy(clipPlane.normal).negate();SLAB.constant=-clipPlane.constant+(CAPS.on?0.35:0.5)}requestAnimationFrame(sl)})();
 function cutClean(on){if(on===CUTC.on)return;CUTC.on=on;
  if(on){CUTC.fc=FILLMAT.color.clone();CUTC.vc=FILLMAT.vertexColors;FILLMAT.vertexColors=false;FILLMAT.color.copy(WMC);FILLMAT.needsUpdate=true;
@@ -3096,7 +3096,7 @@ function hlApply(){const S=SC;if(!S||HL==='off')return;const list=[];let any=0;
 const SECL=5;camera.layers.enable(SECL);
 const SEC={on:false,frame:0,tick:0,planes:new Map(),vis:null,cv:null,path:[]};
 const SECG=new THREE.Group();SECG.visible=false;scene.add(SECG);
-const SECCOL={gm:0xb48c88,wm:0xf0e2d8,cgm:0xa77f7c,bs:0xe8d6cb,deep:0xa17b77,csf:0x2b5f92,edema:0xe2dcbc};
+const SECCOL={gm:0x9a5f6c,wm:0xfaf4f5,cgm:0x91586a,bs:0xe2c5cd,deep:0x86505f,csf:0x2b5f92,edema:0xd3e5f3};
 
 /* close open boundaries (e.g. the medial wall of each hemisphere) with fans so every mesh becomes a solid */
 function secClose(g){const P=g.attributes.position,n=P.count;let ix=g.index?g.index.array:null;if(!ix){ix=new Uint32Array(n);for(let i=0;i<n;i++)ix[i]=i}
@@ -3141,7 +3141,7 @@ function secActive(){if(typeof CUT==='undefined')return false;if(CUT==='cor'||CU
 function secRegister(){SEC.frame++;for(const p of SEC.planes.values())p.userData.used=false;const f=SEC.frame;
  const hem=[SIM[0],SIM[1]].map(s=>s.mesh);const brain=[...hem,SIM[2].mesh,SIM[3].mesh].filter(m=>secOpaque(m)&&secVisUp(m));if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask')}if(hem.some(m=>secOpaque(m)&&secVisUp(m))){secPlane(10,SECCOL.gm);secPlane(11,SECCOL.wm);for(const m of hem)if(secOpaque(m)){secKids(m,10,0,'gm');secKids(m,11,0.22,'wm')}}
  const cb=SIM[2].mesh,bs=SIM[3].mesh;if(secOpaque(cb)){secPlane(12,SECCOL.cgm);secPlane(13,SECCOL.wm);secKids(cb,12,0,'gm');secKids(cb,13,0.3,'wm')}
- if(secOpaque(bs)){secPlane(14,SECCOL.bs);secKids(bs,14,0,'gm')}
+ if(secOpaque(bs)){secPlane(8,SECCOL.bs);secKids(bs,8,0,'gm')}
  if(G.deep.visible){secPlane(20,SECCOL.deep);for(const s of SIM.slice(4)){if(/capsule|callosum|fornix|commissure/i.test(s.name||s.mesh.userData.name||'')||!s.mesh.visible)continue;secKids(s.mesh,20,0,'gm')}}
  if(G.vent.visible){secPlane(30,SECCOL.csf,0.02);for(const m of VENT){if(/septum/i.test(m.name||'')||!m.visible)continue;secKids(m,30,0,'gm')}}
  const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
@@ -3190,6 +3190,82 @@ setInterval(dragScan,400);dragScan();
 (()=>{const b=document.getElementById('angbox');if(!b)return;const bar=b.querySelector('.angc');const h=document.createElement('button');h.className='vb sm dhand';h.textContent='✥ Move';h.title='Drag to move the angiogram. Double-click to put it back.';h.setAttribute('aria-label','Move angiogram');bar.insertBefore(h,bar.firstChild);
  let bx=0,by=0;dragBind(b,h,{handleOnly:true,begin(){bx=ANG.dx||0;by=ANG.dy||0},move(x,y,ox,oy,dx,dy){const st=document.querySelector('.stage');const W=st.clientWidth,H=st.clientHeight;ANG.dx=Math.max(-W,Math.min(W,bx+dx));ANG.dy=Math.max(-H,Math.min(H,by+dy));if(typeof renderNow==='function')renderNow()},reset(){ANG.dx=0;ANG.dy=0;if(typeof renderNow==='function')renderNow()}});
  h.addEventListener('click',e=>e.preventDefault())})();
+</script>
+<script>/* ===== ui2.js: more room for the 3D view =====
+   1. The side panel can be minimized (button in the view row, plus an edge tab on wide screens).
+   2. While it is minimized, the suggested views float on the 3D view (draggable, can be folded).
+   3. Only the main view buttons and the first few treatments show; the rest sit behind "More" toggles. */
+(()=>{const st=document.createElement('style');st.textContent=`
+body.pcol .app{grid-template-columns:minmax(0,1fr) 0!important}body.pcol .panel{display:none!important}
+#pnlTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:7;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-right:0;border-radius:10px 0 0 10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
+#pnlTab:hover{background:#1b3442}@media(max-width:960px){#pnlTab{display:none}}
+#views.vless .xm:not(.on){display:none!important}
+#ivs.iless .iv.xm:not(.on):not(.done):not(.act){display:none!important}
+.ivmore{border-style:dashed!important}
+#sugfloat{position:absolute;right:12px;top:96px;z-index:6;width:min(300px,calc(100% - 24px));max-height:52%;overflow:auto;background:#fffaf0f2;color:#1d2a33;border:1px solid #e3c98a;border-radius:12px;box-shadow:0 6px 22px #0009;padding:8px 10px}
+#sugfloat .sfh{display:flex;align-items:center;gap:6px;font:700 13px/1.2 "Source Sans 3",sans-serif;margin-bottom:4px}#sugfloat .sfh button{margin-left:auto}
+#sugfloat.fold>*:not(.sfh):not(.dgrip){display:none!important}#sugfloat #sugbox{margin:0!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+#sugfloat #hlrow{margin-top:6px}
+#views .vb:not(.on){background:#172230f2!important;border-color:#4a6577!important;color:#eef5fa!important}#views .vb{box-shadow:0 2px 8px #0008}
+#sugfloat{width:min(250px,calc(100% - 24px))!important;padding:6px 8px!important}
+#sugfloat .sgh{font-size:0!important;margin-bottom:4px!important}#sugfloat .sgh button{font-size:12.5px!important;padding:5px 9px!important}
+#sugfloat .chip,#sugfloat #hlrow button{background:#f4ede1!important;color:#1d2a33!important;border:1px solid #cdb68c!important;font-size:12px!important;padding:4px 8px!important;min-height:26px!important;opacity:1!important}
+#sugfloat .chip.on,#sugfloat #hlrow button.on{background:#1f8fa8!important;color:#fff!important;border-color:#1f8fa8!important}
+#sugfloat .chip:hover,#sugfloat #hlrow button:hover{background:#fff!important}
+#sugfloat .sfh{margin-bottom:0!important;position:absolute;left:8px;top:8px}#sugfloat:not(.fold){padding-top:8px!important}#sugfloat.fold{width:auto!important}#sugfloat.fold .sfh{position:static}
+#sugfloat:not(.fold) .sgh{padding-left:64px}
+@media(max-width:600px){#sugfloat{top:auto;bottom:8px;max-height:40%}}`;document.head.appendChild(st)})();
+const UI2={col:localStorage.getItem('pnlCol')==='1',vmore:localStorage.getItem('vMore')==='1',imore:localStorage.getItem('iMore')==='1',fold:localStorage.getItem('sfFold')?localStorage.getItem('sfFold')==='1':innerWidth<=600};
+/* ---- suggested views: float them on the stage while the panel is hidden ---- */
+const SUGF=(()=>{const f=document.createElement('div');f.id='sugfloat';f.style.display='none';f.innerHTML='<div class="sfh"><button class="vb sm" id="sfFold" title="Fold or open"></button></div>';$('.stage').appendChild(f);
+ $('#sfFold').onclick=()=>{UI2.fold=!UI2.fold;localStorage.setItem('sfFold',UI2.fold?'1':'0');sugfSync()};return f})();
+function sugfSync(){const box=$('#sugbox'),hl=$('#hlrow');if(!box)return;const tabs=$('.panel .tabs');
+ if(UI2.col){if(box.parentElement!==SUGF){SUGF.appendChild(box);if(hl)SUGF.appendChild(hl)}const has=box.style.display!=='none'&&box.textContent.trim().length>0;SUGF.style.display=has?'block':'none'}
+ else if(box.parentElement===SUGF){tabs.parentNode.insertBefore(box,tabs);if(hl)tabs.parentNode.insertBefore(hl,tabs);SUGF.style.display='none'}
+ SUGF.classList.toggle('fold',UI2.fold);const b=$('#sfFold');if(b)b.textContent=UI2.fold?'▸ Suggested views':'▾ Fold';if(typeof dragGrip==='function'&&SUGF.style.display!=='none'){dragGrip(SUGF);dragBind(SUGF,null)}}
+/* ---- side panel toggle ---- */
+function pnlSet(c){UI2.col=c;localStorage.setItem('pnlCol',c?'1':'0');document.body.classList.toggle('pcol',c);const t=c?'⇤ Show panel':'⇥ Hide panel';$('#pnlBtn').textContent=t;$('#pnlBtn').classList.toggle('on',c);$('#pnlTab').textContent=c?'‹ Show panel':'Hide panel ›';sugfSync();
+ setTimeout(()=>{window.dispatchEvent(new Event('resize'));if(typeof renderNow==='function')renderNow()},60)}
+(()=>{const v=$('#views');const b=document.createElement('button');b.className='vb';b.id='pnlBtn';b.title='Minimize or bring back the side panel';v.insertBefore(b,v.children[2]||null);b.onclick=()=>pnlSet(!UI2.col);
+ const t=document.createElement('button');t.id='pnlTab';t.title='Minimize or bring back the side panel';$('.viewer').appendChild(t);t.onclick=()=>pnlSet(!UI2.col);
+ /* main view buttons stay, the rest fold behind "More views" */
+ const keep=new Set(['sugBtn','wholeBtn','pnlBtn','glass','sliceBtn','angBtn']);const keepTxt=/^(Front|Left|Right)$/;
+ for(const x of v.querySelectorAll('.vb')){if(!(keep.has(x.id)||keepTxt.test(x.textContent.trim())))x.classList.add('xm')}
+ const m=document.createElement('button');m.className='vb';m.id='vMore';v.appendChild(m);const ms=()=>{v.classList.toggle('vless',!UI2.vmore);m.textContent=UI2.vmore?'▴ Fewer views':'▾ More views ('+v.querySelectorAll('.xm').length+')'};
+ m.onclick=()=>{UI2.vmore=!UI2.vmore;localStorage.setItem('vMore',UI2.vmore?'1':'0');ms()};ms();pnlSet(UI2.col)})();
+/* ---- treatments: first few, then "More treatments" ---- */
+function ivTidy(){const w=$('#ivs');if(!w)return;const N=innerWidth<=600?4:6;const bs=[...w.querySelectorAll('.iv')];let more=w.querySelector('.ivmore');
+ bs.forEach((b,i)=>b.classList.toggle('xm',i>=N));const k=Math.max(0,bs.length-N);
+ if(!k){if(more)more.remove();w.classList.remove('iless');return}
+ if(!more){more=document.createElement('button');more.className='vb ivmore';more.type='button';more.onclick=()=>{UI2.imore=!UI2.imore;localStorage.setItem('iMore',UI2.imore?'1':'0');ivTidy()}}
+ if(more!==w.lastElementChild)w.appendChild(more);more.textContent=UI2.imore?'▴ Fewer treatments':'▾ More treatments ('+k+')';w.classList.toggle('iless',!UI2.imore)}
+(()=>{const w=$('#ivs');if(!w)return;let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{ivTidy()}finally{busy=false}}).observe(w,{childList:true});ivTidy();addEventListener('resize',ivTidy)})();
+setInterval(sugfSync,500);
+</script>
+<script>/* ===== resize.js: the tidbit boxes (tour card, treatment banner, suggested views, selected part) get a resize corner.
+   The text scales to fill the new size exactly: the largest text size whose content still fits the box is chosen. Double-click or double-tap the corner to reset. ===== */
+(()=>{const st=document.createElement('style');st.textContent='.drsz{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;z-index:2;border-radius:0 0 10px 0}.drsz::before{content:"";position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz::after{content:"";position:absolute;right:8px;bottom:8px;width:4px;height:4px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz:hover::before,.drsz:hover::after{border-color:#d6eef8}[data-rw]{overflow:hidden!important}';document.head.appendChild(st)})();
+const RSZ={ids:['tour','fxBan','sugfloat','selbar'],busy:false};
+function rszFit(el){const W=+el.dataset.rw,H=+el.dataset.rh;if(!W||!H)return;RSZ.busy=true;const s=(k,v)=>el.style.setProperty(k,v,'important');
+ s('max-width','none');s('max-height','none');s('overflow','hidden');
+ const fits=z=>{s('zoom',z);s('width',(W/z)+'px');s('height','auto');return el.scrollHeight*z<=H+1};
+ let lo=0.5,hi=2.6;if(!fits(lo)){hi=lo}else for(let i=0;i<9;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+ const z=Math.min(lo,hi);s('zoom',z);s('width',(W/z)+'px');s('height',(H/z)+'px');el.dataset.rz=z.toFixed(3);setTimeout(()=>RSZ.busy=false,0)}
+function rszReset(el){for(const k of['zoom','width','height','max-width','max-height','overflow'])el.style.removeProperty(k);delete el.dataset.rw;delete el.dataset.rh;delete el.dataset.rz}
+function rszBind(el){if(el.__rsz)return;el.__rsz=1;
+ el.addEventListener('pointerdown',e=>{const c=e.target.closest('.drsz');if(!c||e.button>0)return;e.preventDefault();e.stopPropagation();
+  const r=el.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,par=(el.offsetParent||document.body).getBoundingClientRect();let raf=0,last=null;
+  /* pin the top-left corner where it is so the box grows to the right and down */
+  const s=(k,v)=>el.style.setProperty(k,v,'important');s('left',(r.left-par.left)+'px');s('top',(r.top-par.top)+'px');s('right','auto');s('bottom','auto');s('transform','none');s('margin','0');
+  const mv=ev=>{last=ev;ev.preventDefault();if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const W=Math.max(170,Math.min(par.width-8,r.width+last.clientX-sx)),H=Math.max(70,Math.min(par.height-8,r.height+last.clientY-sy));el.dataset.rw=Math.round(W);el.dataset.rh=Math.round(H);rszFit(el)})};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(typeof DRAG!=='undefined'){DRAG.busy=true;setTimeout(()=>DRAG.busy=false,0)}};
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)},true);
+ el.addEventListener('dblclick',e=>{if(e.target.closest('.drsz'))rszReset(el)});let lt=0;el.addEventListener('pointerup',e=>{if(!e.target.closest('.drsz')||e.pointerType==='mouse')return;const n=Date.now();if(n-lt<320)rszReset(el);lt=n});
+ /* content changes (next tour step, new banner text): refit so the text still fills the box */
+ new MutationObserver(()=>{if(RSZ.busy||!el.dataset.rw)return;clearTimeout(el.__rt);el.__rt=setTimeout(()=>rszFit(el),30)}).observe(el,{childList:true,subtree:true,characterData:true})}
+function rszScan(){for(const id of RSZ.ids){const el=document.getElementById(id);if(!el)continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'&&cs.position!=='fixed'){if(el.dataset.rw)rszReset(el);continue}
+ if(!el.querySelector(':scope > .drsz')){RSZ.busy=true;const c=document.createElement('div');c.className='drsz';c.title='Drag to resize. Double-click to reset.';c.setAttribute('aria-label','Resize');el.appendChild(c);setTimeout(()=>RSZ.busy=false,0)}rszBind(el)}}
+setInterval(rszScan,400);rszScan();
 </script>
 
 <script src="../nav.js" defer></script>

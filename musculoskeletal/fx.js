@@ -1,6 +1,6 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit} from './core.js?v=17';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=20';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -79,7 +79,7 @@ function nearest3(x, y, z, cls, maxR, out) {
 }
 
 // ---------- per-scenario state ----------
-const ST = {scn:null, t:0, tx:new Set(), effects:[], touched:new Set(), ligs:[], marks:[], hw:[], redA:0};
+const ST = {scn:null, t:0, tx:new Set(), effects:[], touched:new Set(), ligs:[], amb:[], marks:[], hw:[], redA:0};
 let PIECE = 0, pieceLock = false;
 export const REDUCES = new Set(['reduce', 'plate', 'nail', 'screws', 'kwire', 'exfix', 'cast', 'splint', 'traction', 'rods']);
 export const state = ST;
@@ -127,7 +127,7 @@ function restore() {
   ST.touched.clear();
   for (const p of S.parts) { p.opOverride = undefined; p.hl = false; if (p.mat.userData.base) p.mat.color.copy(p.mat.userData.base); }
   const {fxGroup} = get(); while (fxGroup.children.length) { const o = fxGroup.children.pop(); o.traverse(c => { if (c.geometry) c.geometry.dispose(); }); }
-  ST.effects = []; ST.ligs = []; ST.marks = []; ST.hw = []; ST.mon = [];
+  ST.effects = []; ST.ligs = []; ST.amb = []; ST.marks = []; ST.hw = []; ST.mon = [];
 }
 // make a part non-indexed so fragments can separate
 function unindex(p) {
@@ -359,7 +359,7 @@ const NV = {
 function ligPoints(spec, side) {
   return spec.pts.map(([b, s]) => { const p = find1(b, side); return {p, base:landmark(p, side, s)}; });
 }
-function addDrawn(key, side, kind) {
+function addDrawn(key, side, kind, amb) {
   const spec = kind === 'nv' ? NV[key] : LIG[key];
   if (!spec || spec.part) return null;
   let pts;
@@ -373,7 +373,7 @@ function addDrawn(key, side, kind) {
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   mesh.userData = {layer:kind === 'nv' ? 'nv' : 'lig', mat, pick:true, label:spec.n, drawn:true, info:key};
   const L = {key, spec, side, pts, mesh, g:0, kind};
-  get().fxGroup.add(mesh); ST.ligs.push(L);
+  get().fxGroup.add(mesh); (amb ? ST.amb : ST.ligs).push(L);
   return L;
 }
 function rebuildDrawn(L, t) {
@@ -416,6 +416,7 @@ function xfPoint(pt, part, t) {
     if (typeof m === 'number') applyXf(e.xfs[0], k * m, out.x, out.y, out.z, out);
     else { const f = part.frag.cls(pt.x, pt.y, pt.z); if (f > 0) applyXf(part.frag.xfs[f], k, out.x, out.y, out.z, out); }
   }
+  if (S.explode) out.add(boneShift(part));
   return out;
 }
 
@@ -693,6 +694,7 @@ export function setT(t) {
   for (const p of needNormals) p.geo.computeVertexNormals();
   for (const p of ST.touched) { const g = p.geo; g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true; g.computeBoundingSphere(); }
   for (const L of ST.ligs) rebuildDrawn(L, t);
+  for (const L of ST.amb) rebuildDrawn(L, t);
   for (const M of ST.marks) { const s = Math.max(0.001, t * (ST.tx.size && M.e.tx !== false ? 0.35 : 1)); M.m.position.copy(xfPoint(M.base, M.p, t)); M.m.scale.set(M.r[0] * s, M.r[1] * s, M.r[2] * s); }
   emit('mon', monValues(t));
   redraw();
@@ -708,7 +710,7 @@ function rigidApply(xf, k, a, n, b, nb, frag, hide0) {
   }
 }
 
-export function clear() { restore(); ST.scn = null; ST.tx.clear(); ST.hideFrag0 = null; applyLayers(); redraw(); }
+export function clear() { restore(); ST.scn = null; ST.tx.clear(); ST.hideFrag0 = null; addAllLigs(); applyLayers(); redraw(); }
 export function load(scn, side) {
   if (!GRID) buildGrid();
   restore(); ST.tx.clear(); ST.hideFrag0 = null; ST.scn = scn; ST.side = side;
@@ -723,8 +725,18 @@ export function load(scn, side) {
     else if (e.nv) for (const key of [].concat(e.nv)) { const L = addDrawn(key, side, 'nv'); if (L) { L.mesh.userData.mat.emissive = new THREE.Color(L.spec.col).multiplyScalar(0.45); } }
   }
   for (const key of scn.ligs || []) if (!ST.ligs.find(l => l.key === key)) addDrawn(key, side, 'lig');
+  addAllLigs();
   applyLayers(); setT(ST.t);
 }
+// every drawn ligament on both sides, so the Ligaments layer shows the whole body (the scenario's own ones keep their injury)
+export function addAllLigs() {
+  for (const side of ['L', 'R']) for (const [key, v] of Object.entries(LIG)) {
+    if (!v || v.part || ST.ligs.some(l => l.key === key && l.side === side) || ST.amb.some(l => l.key === key && l.side === side)) continue;
+    const L = addDrawn(key, side, 'lig', true); if (L) { L.mesh.userData.amb = true; L.mesh.userData.bones = L.pts.map(x => x.p.id); }
+  }
+  applyLayers(); setT(ST.t);
+}
+on('explode', () => setT(ST.t));
 
 // ---------- treatment visuals (second set) ----------
 const FABRIC = c => new THREE.MeshStandardMaterial({color:c, roughness:0.9, metalness:0, side:THREE.DoubleSide});
