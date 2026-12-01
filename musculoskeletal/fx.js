@@ -1,6 +1,7 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=20';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=22';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=22';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -356,9 +357,12 @@ const NV = {
   ptA:{n:'Posterior tibial artery (drawn path)', col:'#c4232e', pts:[['tibia',{sl:[0.1,0.15],f:[0.9,0.5,0.1],o:[0,0,-0.7]}],['tibia',{sl:[0,0.03],f:[1,0.5,0.2],o:[0.5,0,-0.6]}],['calcaneus',{sl:[0.6,0.8],f:[1,0.5,0.7],o:[0.5,0,0]}]], r:0.16},
   cord:{n:'Spinal cord (drawn path)', col:'#f3e3a0', spine:1, r:0.55},
 };
+for (const [k, v] of Object.entries(STRUCT)) (v.kind === 'lig' ? LIG : NV)[k] = v;
 function ligPoints(spec, side) {
-  return spec.pts.map(([b, s]) => { const p = find1(b, side); return {p, base:landmark(p, side, s)}; });
+  if (typeof spec.pts === 'function') return spec.pts(side);
+  return spec.pts.map(([b, s]) => lm(b, side, s));
 }
+const layerOf = (spec, kind) => spec.kind || (kind === 'nv' ? (spec.col === '#c4232e' ? 'artery' : 'nerve') : 'lig');
 function addDrawn(key, side, kind, amb) {
   const spec = kind === 'nv' ? NV[key] : LIG[key];
   if (!spec || spec.part) return null;
@@ -366,22 +370,39 @@ function addDrawn(key, side, kind, amb) {
   if (spec.spine) {
     pts = ['first cervical vertebra|atlas', 'fourth cervical vertebra', 'seventh cervical vertebra', 'fourth thoracic vertebra', 'eighth thoracic vertebra', 'twelfth thoracic vertebra', 'first lumbar vertebra']
       .map(n => { const p = n.includes('|') ? find1('atlas', 'M') : find1(n, 'M'); return p ? {p, base:landmark(p, 'M', {f:[0.5,0.5,0.25]})} : null; }).filter(Boolean);
-  } else pts = ligPoints(spec, side);
-  if (pts.some(x => !x.p)) return null;
-  const mat = new THREE.MeshStandardMaterial({color:spec.col || '#dfe9ec', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#7fa9b8').multiplyScalar(spec.col ? 0.12 : 0.18)});
+  } else if (spec.bundle) pts = null; else if (spec.loft) pts = null; else pts = ligPoints(spec, side);
+  let paths = null, rings = null;
+  if (spec.bundle) { const join = spec.join.map(([b, s]) => lm(b, side, s)); paths = spec.bundle.map(r => r.map(([b, s]) => lm(b, side, s)).concat(join)); pts = paths[0]; if (paths.flat().some(x => !x.p)) return null; }
+  if (spec.loft) { rings = spec.loft(side); if (!rings || rings.flat().some(x => !x.p)) return null; pts = rings[0]; }
+  if (!pts || pts.length < 2 || pts.some(x => !x.p)) { if (spec.amb || STRUCT[key]) console.warn('skipped drawn structure', key, side, pts && pts.length); return null; }
+  const mat = new THREE.MeshStandardMaterial({color:spec.col || '#dfe9ec', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#7fa9b8').multiplyScalar(spec.col ? 0.12 : 0.18), side:spec.loft ? THREE.DoubleSide : THREE.FrontSide});
   mat.userData.base = mat.color.clone();
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
-  mesh.userData = {layer:kind === 'nv' ? 'nv' : 'lig', mat, pick:true, label:spec.n, drawn:true, info:key};
-  const L = {key, spec, side, pts, mesh, g:0, kind};
+  mesh.userData = {layer:layerOf(spec, kind), mat, pick:true, label:spec.n, drawn:true, info:key};
+  if (spec.op) mesh.userData.op = spec.op;
+  if (spec.loft) mesh.renderOrder = 4;
+  const L = {key, spec, side, pts, paths, rings, mesh, g:0, kind};
   get().fxGroup.add(mesh); (amb ? ST.amb : ST.ligs).push(L);
   return L;
 }
+function loftGeo(A, B, bulge) {
+  const n = A.length, rows = 7, pos = [], idx = []; const cA = A.reduce((s, q) => s.add(q), V()).divideScalar(n), cB = B.reduce((s, q) => s.add(q), V()).divideScalar(n);
+  for (let j = 0; j < rows; j++) { const t = j / (rows - 1), c = cA.clone().lerp(cB, t), b = 1 + bulge * Math.sin(Math.PI * t);
+    for (let i = 0; i < n; i++) { const q = A[i].clone().lerp(B[i], t); q.sub(c).multiplyScalar(b).add(c); pos.push(q.x, q.y, q.z); } }
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < n; i++) { const a = j * n + i, b2 = j * n + (i + 1) % n, c = a + n, d = b2 + n; idx.push(a, b2, c, b2, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
 function rebuildDrawn(L, t) {
+  if (L.tOv != null) t = L.tOv;
+  if (L.rings) { const g = loftGeo(...L.rings.map(R => R.map(x => xfPoint(x.base, x.p, t))), 0.14); L.mesh.geometry.dispose(); L.mesh.geometry = g; return; }
+  if (L.paths && L.paths.length > 1) { const gs = L.paths.map(pp => { const Q = pp.map(x => xfPoint(x.base, x.p, t)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q), Math.max(24, Q.length * 10), L.spec.r, 8, false); });
+    L.mesh.geometry.dispose(); L.mesh.geometry = mergeGeos(gs); return; }
+  if (L.spec.closed) { const Q = L.pts.map(x => xfPoint(x.base, x.p, t)); L.mesh.geometry.dispose(); L.mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q, true), Q.length * 4, L.spec.r, 8, true); return; }
   const P = L.pts.map(x => xfPoint(x.base, x.p, t));
   const g = L.g * t; const r = L.spec.r;
   if (L.spec.mid) { const m = P[0].clone().lerp(P[P.length - 1], 0.5).add(V(...L.spec.mid)); P.splice(1, 0, m); }
   let geo;
-  const mk = (arr, rad) => { if (arr.length === 2) { const m = arr[0].clone().lerp(arr[1], 0.5); arr = [arr[0], m, arr[1]]; } const c = new THREE.CatmullRomCurve3(arr); return new THREE.TubeGeometry(c, 24, rad, 8, false); };
+  const mk = (arr, rad) => { if (arr.length === 2) { const m = arr[0].clone().lerp(arr[1], 0.5); arr = [arr[0], m, arr[1]]; } const c = new THREE.CatmullRomCurve3(arr); return new THREE.TubeGeometry(c, Math.max(24, arr.length * 10), rad, rad > 0.6 ? 14 : 8, false); };
   const fixed = ST.tx.has('repair');
   if (L.g >= 3 && t > 0.02 && !fixed) {
     const c = new THREE.CatmullRomCurve3(P.length === 2 ? [P[0], P[0].clone().lerp(P[1], 0.5), P[1]] : P);
@@ -399,7 +420,8 @@ function rebuildDrawn(L, t) {
   }
   L.mesh.geometry.dispose(); L.mesh.geometry = geo;
   const base = L.mesh.userData.mat.userData.base;
-  if (L.g) L.mesh.userData.mat.color.copy(base).lerp(new THREE.Color(fixed ? '#f1e7c9' : L.g >= 3 ? '#c22a35' : L.g === 2 ? '#d4544f' : '#de8a74'), Math.min(1, t * 1.2));
+  if (!L.g) L.mesh.userData.mat.color.copy(base);
+  else L.mesh.userData.mat.color.copy(base).lerp(new THREE.Color(fixed ? '#f1e7c9' : L.g >= 3 ? '#c22a35' : L.g === 2 ? '#d4544f' : '#de8a74'), Math.min(1, t * 1.2));
 }
 function mergeGeos(gs) {
   let n = 0, ni = 0; for (const g of gs) { n += g.attributes.position.count; ni += g.index.count; }
@@ -417,6 +439,7 @@ function xfPoint(pt, part, t) {
     else { const f = part.frag.cls(pt.x, pt.y, pt.z); if (f > 0) applyXf(part.frag.xfs[f], k, out.x, out.y, out.z, out); }
   }
   if (S.explode) out.add(boneShift(part));
+  if (part.exM) out.applyMatrix4(part.exM);   // exam test poses
   return out;
 }
 
@@ -694,7 +717,9 @@ export function setT(t) {
   for (const p of needNormals) p.geo.computeVertexNormals();
   for (const p of ST.touched) { const g = p.geo; g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true; g.computeBoundingSphere(); }
   for (const L of ST.ligs) rebuildDrawn(L, t);
-  for (const L of ST.amb) rebuildDrawn(L, t);
+  for (const L of ST.amb) {   // body-wide structures only need rebuilding when their bones move
+    const ex = S.explode || 0, ps = L._ps || (L._ps = [...new Set((L.paths ? L.paths.flat() : L.rings ? L.rings.flat() : L.pts).map(x => x.p))]);
+    if (L._built && L._ex === ex && !ps.some(p => ST.touched.has(p) || p.exDirty)) continue; L._ex = ex; L._built = 1; rebuildDrawn(L, t); }
   for (const M of ST.marks) { const s = Math.max(0.001, t * (ST.tx.size && M.e.tx !== false ? 0.35 : 1)); M.m.position.copy(xfPoint(M.base, M.p, t)); M.m.scale.set(M.r[0] * s, M.r[1] * s, M.r[2] * s); }
   emit('mon', monValues(t));
   redraw();
@@ -710,10 +735,10 @@ function rigidApply(xf, k, a, n, b, nb, frag, hide0) {
   }
 }
 
-export function clear() { restore(); ST.scn = null; ST.tx.clear(); ST.hideFrag0 = null; addAllLigs(); applyLayers(); redraw(); }
+export function clear() { restore(); ST.nvHi = []; ST.scn = null; ST.tx.clear(); ST.hideFrag0 = null; addAllLigs(); applyLayers(); redraw(); }
 export function load(scn, side) {
   if (!GRID) buildGrid();
-  restore(); ST.tx.clear(); ST.hideFrag0 = null; ST.scn = scn; ST.side = side;
+  restore(); ST.tx.clear(); ST.hideFrag0 = null; ST.scn = scn; ST.side = side; ST.nvHi = [];
   for (const e of scn.fx || []) {
     if (e.fr || e.dis) rigidEffect({...e, b:e.fr || e.dis, fr:!!e.fr}, side);
     else if (e.tear) tearEffect({...e, m:e.tear}, side);
@@ -722,7 +747,7 @@ export function load(scn, side) {
     else if (e.wedge) wedgeEffect({...e, b:e.wedge}, side);
     else if (e.mark) addMarker({...e, b:e.mark}, side);
     else if (e.lig) for (const [key, g] of Object.entries(e.lig)) { const L = addDrawn(key, side, 'lig'); if (L) L.g = g; }
-    else if (e.nv) for (const key of [].concat(e.nv)) { const L = addDrawn(key, side, 'nv'); if (L) { L.mesh.userData.mat.emissive = new THREE.Color(L.spec.col).multiplyScalar(0.45); } }
+    else if (e.nv) for (const key of [].concat(e.nv)) { if (NV_ALIAS[key] && NV[NV_ALIAS[key]]) { ST.nvHi.push({key:NV_ALIAS[key], side}); continue; } if (key === 'cord') { ST.nvHi.push({key, side:'M'}); continue; } const L = addDrawn(key, side, 'nv'); if (L) { L.mesh.userData.mat.emissive = new THREE.Color(L.spec.col).multiplyScalar(0.45); } }
   }
   for (const key of scn.ligs || []) if (!ST.ligs.find(l => l.key === key)) addDrawn(key, side, 'lig');
   addAllLigs();
@@ -730,10 +755,15 @@ export function load(scn, side) {
 }
 // every drawn ligament on both sides, so the Ligaments layer shows the whole body (the scenario's own ones keep their injury)
 export function addAllLigs() {
-  for (const side of ['L', 'R']) for (const [key, v] of Object.entries(LIG)) {
+  const all = [...Object.entries(LIG).map(([k, v]) => [k, v, 'lig']), ...Object.entries(NV).filter(([k, v]) => v && (v.amb || k === 'cord')).map(([k, v]) => [k, v, 'nv'])];
+  for (const [key, v, kind] of all) for (const side of (v && (v.m || v.spine)) ? ['M'] : ['L', 'R']) {
     if (!v || v.part || ST.ligs.some(l => l.key === key && l.side === side) || ST.amb.some(l => l.key === key && l.side === side)) continue;
-    const L = addDrawn(key, side, 'lig', true); if (L) { L.mesh.userData.amb = true; L.mesh.userData.bones = L.pts.map(x => x.p.id); }
+    let L; try { L = addDrawn(key, side, kind, true); } catch (e) { console.warn('drawn structure', key, side, e); continue; }
+    if (L) { L.mesh.userData.amb = true; L.mesh.userData.bones = [...new Set((L.paths ? L.paths.flat() : L.rings ? L.rings.flat() : L.pts).map(x => x.p.id))]; }
   }
+  // highlight the scenario's own nerves and vessels on the body-wide drawing
+  for (const h of ST.nvHi || []) { const L = ST.amb.find(l => l.key === h.key && (l.side === h.side || l.side === 'M')); if (!L) continue;
+    L.mesh.userData.mat.emissive = new THREE.Color(L.spec.col).multiplyScalar(0.55); L.mesh.userData.hi = true; if (!ST.ligs.includes(L)) ST.ligs.push(L); }
   applyLayers(); setT(ST.t);
 }
 on('explode', () => setT(ST.t));
