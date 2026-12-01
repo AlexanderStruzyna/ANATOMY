@@ -64,7 +64,7 @@ const WHY = {
   vt6:'Lung-protective ventilation: VT 6 mL/kg predicted body weight, plateau ≤ 30.',
   peep:'Higher PEEP keeps recruited alveoli open (ARDSnet table).',
   ventslow:'Lower rate and faster flow give more time to breathe out and less auto-PEEP.',
-  sbt:'Spontaneous breathing trial on low support: the test that decides extubation.',
+  sbt:'Spontaneous breathing trial on low support: the test that decides extubation. Wait for the result (about a minute here) before extubating.',
   restsupport:'Failing the SBT: back to full support, rest and find the cause.',
 };
 
