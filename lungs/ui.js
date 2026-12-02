@@ -1,18 +1,18 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=4';
-import * as Ph from './phys.js?v=4';
-import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=4';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=4';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=4';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=4';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=4';
-import {MEDS} from './meds.js?v=4';
-import {IMG} from './images.js?v=4';
-import {initTreat, treatTick, treatState} from './treat.js?v=4';
-import {initVentConsole, openVentConsole} from './ventui.js?v=4';
-import {lookFor} from './focus.js?v=4';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=4';
-import {initAlveoli, openAlveoli} from './alv.js?v=4';
+import * as C from './core.js?v=5';
+import * as Ph from './phys.js?v=5';
+import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=5';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=5';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=5';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=5';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=5';
+import {MEDS} from './meds.js?v=5';
+import {IMG} from './images.js?v=5';
+import {initTreat, treatTick, treatState, giveHint} from './treat.js?v=5';
+import {initVentConsole, openVentConsole} from './ventui.js?v=5';
+import {lookFor} from './focus.js?v=5';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=5';
+import {initAlveoli, openAlveoli} from './alv.js?v=5';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -165,6 +165,9 @@ function openTxPop() {
   const showKeys = !st || st.lvl === 'easy';
   popX.open('💊 Treat: ' + esc(c.t), '<div class="txst"></div><div class="txnums"></div><div class="txres note"></div>');
   const b = popX.body;
+  b.querySelector('.txst').before(h('button', {class:'btn sm', style:'margin:4px 0', onclick:() => {
+    const t = giveHint() || (keys.length ? 'Key steps for this case: ' + keys.map(k => (TX[k] || VENT_ACTIONS[k]).n).join(', ') + '.' : 'Explore: this case has no set treatment steps.');
+    note(esc(t), 'mid'); }}, '💡 Hint'));
   if (keys.length && showKeys) { b.append(h('div', {class:'small', style:'margin-top:6px'}, st ? 'Key steps (Easy level)' : 'Key steps for this case')); const box = h('div', {class:'tx'}); keys.forEach(k => box.append(txBtn(k))); b.append(box); }
   const groups = {}; for (const [k, t] of Object.entries({...TX, ...VENT_ACTIONS})) (groups[t.grp] ||= []).push(k);
   for (const [g, ks] of Object.entries(groups)) { const d = h('details', {class:'grp'}, `<summary>${esc(g)} <span class="small">(${ks.length})</span></summary>`); const bx = h('div', {class:'tx'}); ks.forEach(k => bx.append(txBtn(k))); d.append(bx); b.append(d); }

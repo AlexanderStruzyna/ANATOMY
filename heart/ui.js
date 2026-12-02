@@ -14,7 +14,7 @@ import {LEADDIR, leadOf} from './rhythm.js';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js';
 import * as CL from './clot.js';
 
-const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
+const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
 let still = false, mon, playing = true, speed = 1, labelsOn = true, cur = null, curTx = -1, seqTimer = null;
 const DESC = {
@@ -1078,7 +1078,7 @@ function chDebrief() {
 }
 function chHint() { if (!G.on || G.over) return; G.hints++;
   const st = chSteps(); let t;
-  if (G.arrest) { const r = G.rescue.find((x, k) => !G.rdone.has(k)); t = r.why + ' Try: ' + r.any.map(actName).join(' or '); }
+  if (G.arrest) { const r = (G.rescue || []).find((x, k) => !G.rdone.has(k)); t = r ? r.why + ' Try: ' + r.any.map(actName).join(' or ') : 'Check for a pulse and keep treating the cause.'; }
   else { const i = st.findIndex((x, k) => !G.done.has(k) && !chLocked(k) && (x.after == null || G.done.has(x.after))); t = i < 0 ? 'Keep going.' : G.hints > 1 ? st[i].why + ' Try: ' + st[i].any.map(actName).join(' or ') : st[i].why.replace(/[^.]*$/, '') || st[i].why; }
   chLog('💡', 'Hint: ' + t, 'mid'); chRender(); explain({title:'💡 Hint', what:t, tip:'A second hint names the treatment.'}); }
 function chStop() { clearInterval(G.timer); G.on = false; chRender(); chBar(); if (cur) loadCase(cur.id, true); }
