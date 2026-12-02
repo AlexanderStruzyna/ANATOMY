@@ -1,18 +1,18 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js';
-import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js';
-import {RX, DX} from './explain.js';
-import {SCEN, GROUPS} from './scen.js';
-import * as EX from './extras.js';
-import * as DV2 from './devices2.js';
-import * as FLOW from './flow.js';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js';
-import {IMG} from './images.js';
-import {STUDY} from './study.js';
-import * as L3 from './leads3d.js';
-import {PEARL, together} from './pearls.js';
-import {LEADDIR, leadOf} from './rhythm.js';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js';
-import * as CL from './clot.js';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=16';
+import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=16';
+import {RX, DX} from './explain.js?v=16';
+import {SCEN, GROUPS} from './scen.js?v=16';
+import * as EX from './extras.js?v=16';
+import * as DV2 from './devices2.js?v=16';
+import * as FLOW from './flow.js?v=16';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=16';
+import {IMG} from './images.js?v=16';
+import {STUDY} from './study.js?v=16';
+import * as L3 from './leads3d.js?v=16';
+import {PEARL, together} from './pearls.js?v=16';
+import {LEADDIR, leadOf} from './rhythm.js?v=16';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=16';
+import * as CL from './clot.js?v=16';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -73,7 +73,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js').then(m => m.on('error', showErr));
+import('./core.js?v=16').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');

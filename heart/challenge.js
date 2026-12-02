@@ -2,8 +2,8 @@
 // Easy: one correct first-line treatment fixes it. Medium: several correct steps. Extreme: many drips,
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
-import {MEDS, MED_GROUPS} from './meds.js';
-import {PEARL} from './pearls.js';
+import {MEDS, MED_GROUPS} from './meds.js?v=16';
+import {PEARL} from './pearls.js?v=16';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [
@@ -40,6 +40,11 @@ export const PROC = [
   ['stopqt', 'Stop QT-prolonging drugs, fix K and Mg', 'Remove the trigger (antiarrhythmics, antipsychotics, macrolides, ondansetron, methadone); keep K over 4 and Mg over 2.'],
   ['cause', 'Find and treat the cause (Hs and Ts)', 'Hypovolaemia, hypoxia, acidosis, hypo or hyperkalaemia, hypothermia; tension pneumothorax, tamponade, toxins, thrombosis (coronary or pulmonary).'],
   ['elec', 'Replace potassium and magnesium', 'K over 4 and Mg over 2 make the myocardium less irritable.'],
+  ['epiim', 'Epinephrine 0.5 mg IM (anaphylaxis)', 'Into the outer thigh; 0.01 mg/kg in children. Repeat every 5 minutes if needed. First-line for anaphylaxis.'],
+  ['glucagon', 'Glucagon 5 to 10 mg IV', 'Raises cAMP without beta receptors: helps heart rate and contractility in beta-blocker overdose. Vomiting is common.'],
+  ['hdi', 'High-dose insulin euglycaemia', 'Insulin 1 unit/kg bolus then 1 to 10 units/kg/h with dextrose and potassium. Improves contractility in calcium channel blocker and beta-blocker toxicity.'],
+  ['bicarb', 'Sodium bicarbonate 1 to 2 mEq/kg IV', 'Sodium load and alkalosis reverse sodium channel blockade (tricyclics, cocaine); also for severe metabolic acidosis with hyperkalaemia.'],
+  ['potassium', 'IV potassium chloride (10 to 20 mmol/h)', 'Via a central line with cardiac monitoring; check levels every few hours.'],
 ];
 const PNAME = Object.fromEntries(PROC.map(p => [p[0], p[1]]));
 export const actName = id => PNAME[id] || MEDS.find(m => m.id === id)?.name || id;
@@ -199,6 +204,63 @@ export const CH = {
     medium:[s(['blood'], 'Transfuse.'), s(['surgery'], 'Return to theatre.')],
     extreme:[s(['protamine'], 'Reverse residual heparin.'), s(['blood'], 'Blood products guided by labs or TEG.'), s(['txa'], 'Antifibrinolytic.'), s(['surgery'], 'Re-explore (or open the chest at the bedside if arresting).')],
     harm:{hep:{msg:'Anticoagulation worsens the bleeding.', dmg:1.5}, furo:{msg:'Diuresing a bleeding patient drops preload.', dmg:1}},
+    tx:0},
+  asystole:{goal:'Return of spontaneous circulation.',
+    easy:[s(['epi', 'cpr'], 'CPR and epinephrine as soon as possible: the only drug that helps in non-shockable arrest.')],
+    medium:[s(['cpr'], 'High-quality CPR.'), s(['epi'], 'Epinephrine 1 mg IV/IO as soon as possible.'), s(['cause'], 'Hs and Ts.')],
+    extreme:[s(['cpr'], 'CPR.'), s(['epi'], 'Epinephrine 1 mg.'), s(['intubate'], 'Advanced airway with waveform capnography.'), s(['cause'], 'Look for the reversible cause.'), s(['epi'], 'Repeat epinephrine every 3 to 5 minutes.', 3)],
+    harm:{defib:{msg:'Asystole is not shockable: shocks only interrupt CPR.', dmg:0.6}, atropine:{msg:'Atropine was removed from the arrest algorithm.', dmg:0.3}},
+    tx:0},
+  bbccb:{goal:'Heart rate and pressure restored.',
+    easy:[s(['calcium', 'hdi'], 'Calcium and high-dose insulin restore contractility in calcium channel blocker overdose.')],
+    medium:[s(['atropine', 'fluid'], 'Atropine and a fluid bolus first (often only partly effective).'), s(['calcium'], 'Calcium IV, repeated.'), s(['hdi'], 'High-dose insulin euglycaemia.')],
+    extreme:[s(['atropine', 'fluid'], 'Atropine and fluids.'), s(['calcium'], 'Calcium chloride via a central line.'), s(['glucagon'], 'Glucagon for the beta-blocker part.'), s(['hdi'], 'High-dose insulin with dextrose and potassium.'), s(['norepi', 'epi'], 'A vasopressor for persistent shock.'), s(['pace', 'tcp', 'ecmo'], 'Pacing, or VA-ECMO if refractory.', 4)],
+    harm:Object.assign(harmAll(NEGINO, {msg:'More nodal blockade in a nodal blocker overdose: the heart rate falls further.', dmg:1.4}), {dig:{msg:'Digoxin slows the AV node further.', dmg:1}, ntg:{msg:'Vasodilating a shocked patient drops the pressure further.', dmg:1}}),
+    tx:0},
+  anaphylaxis:{goal:'Pressure and airway restored.',
+    easy:[s(['epiim'], 'IM epinephrine is the first and most important treatment.')],
+    medium:[s(['epiim'], 'IM epinephrine 0.5 mg into the thigh.'), s(['fluid'], 'Large fluid boluses refill the leaky, dilated circulation.')],
+    extreme:[s(['epiim'], 'IM epinephrine.'), s(['o2'], 'High-flow oxygen.'), s(['fluid'], 'Fluid boluses, 1 to 2 L.'), s(['epiim'], 'Repeat IM epinephrine after 5 minutes.', 0), s(['epi'], 'Epinephrine infusion for refractory shock.', 3), s(['intubate'], 'Secure the airway early if it swells.')],
+    event:{after:3, until:4, msg:'Stridor worsens: the tongue and larynx are swelling.', vit:{spo2:82}},
+    harm:Object.assign(harmAll(NEGINO, {msg:'Beta-blockade blocks the response to epinephrine and worsens the shock.', dmg:1.2}), harmAll(DILATE, {msg:'Vasodilators in vasodilatory shock drop the pressure further.', dmg:1}), {furo:{msg:'The patient is intravascularly empty: diuresis worsens the shock.', dmg:1}}),
+    tx:0},
+  flash:{goal:'Oxygenation restored and pressure controlled.',
+    easy:[s(['ntg'], 'High-dose nitroglycerin unloads the LV within minutes.')],
+    medium:[s(['bipap'], 'BiPAP lowers preload and afterload and recruits the flooded alveoli.'), s(['ntg'], 'High-dose nitroglycerin.'), s(['furo'], 'A loop diuretic once BP is falling.')],
+    extreme:[s(['o2', 'bipap'], 'Oxygen, then BiPAP.'), s(['ntg'], 'Nitroglycerin bolus and high-dose infusion.'), s(['nicard', 'ntp'], 'Add nicardipine or nitroprusside if BP stays high.', 1), s(['furo'], 'Loop diuretic.')],
+    harm:Object.assign({fluid:{msg:'Fluid into flooded lungs worsens oedema.', dmg:1.2}, morphine:{msg:'Morphine is linked with more intubations and deaths in acute pulmonary oedema.', dmg:0.4}, norepi:{msg:'A vasoconstrictor raises the afterload that caused this.', dmg:1.2}}, harmAll(['meto', 'esmolol', 'dilt'], {msg:'Negative inotropes in acute pulmonary oedema can tip the LV into cardiogenic shock.', dmg:0.8})),
+    tx:0},
+  myocarditis:{goal:'Perfusion restored while the heart recovers.',
+    easy:[s(['dobut', 'milri'], 'An inotrope supports the weak, inflamed muscle.')],
+    medium:[s(['dobut', 'milri'], 'Inotrope.'), s(['norepi'], 'Norepinephrine to hold MAP 65.'), s(['impella', 'ecmo', 'iabp'], 'Early mechanical support if perfusion stays poor.')],
+    extreme:[s(['dobut', 'milri'], 'Inotrope.'), s(['norepi'], 'Norepinephrine.'), s(['amio', 'lido'], 'Treat the ventricular arrhythmia.'), s(['impella', 'ecmo'], 'Microaxial pump or VA-ECMO as a bridge to recovery.'), s(['steroid'], 'Biopsy-proven giant cell or checkpoint-inhibitor myocarditis needs high-dose steroids.', 3)],
+    event:{after:2, until:3, rhythm:'vt', msg:'Runs of VT from the inflamed muscle.', vit:{sbp:62, dbp:40}},
+    harm:Object.assign(harmAll(NEGINO, {msg:'A negative inotrope in cardiogenic shock worsens output.', dmg:1.3}), {fluid:{msg:'Filling pressures are already high: more fluid causes pulmonary oedema.', dmg:0.6}}),
+    tx:0},
+  wenck:{goal:'Artery open, conduction recovering.',
+    easy:[s(['pci'], 'Reperfusion of the RCA restores AV node blood supply.')],
+    medium:[s(['asa'], 'Aspirin.'), s(['hep'], 'Heparin.'), s(['pci'], 'Primary PCI.')],
+    extreme:[s(['asa'], 'Aspirin.'), s(['hep'], 'Heparin.'), s(['atropine'], 'Atropine for symptomatic bradycardia.'), s(['pci'], 'PCI to the RCA.')],
+    harm:Object.assign(harmAll(NODAL, {msg:'AV nodal blockers deepen the block.', dmg:1}), {pace:{msg:'Mobitz I is in the AV node and rarely needs a pacing wire.', dmg:0.2}, ntg:{msg:'Check for RV infarct before nitrates in inferior MI.', dmg:0.4}}),
+    tx:0},
+  hypok:{goal:'Potassium over 4, magnesium over 2, ectopy gone.',
+    easy:[s(['potassium', 'elec'], 'Replace potassium.')],
+    medium:[s(['mag'], 'Magnesium first: potassium will not stay up while magnesium is low.'), s(['potassium', 'elec'], 'IV potassium with monitoring.')],
+    extreme:[s(['mag'], 'Magnesium sulfate 2 g IV.'), s(['potassium', 'elec'], 'Potassium chloride IV.'), s(['stopqt'], 'Stop the cause and QT-prolonging drugs.')],
+    harm:{insdex:{msg:'Insulin drives potassium into cells: it falls further.', dmg:1}, furo:{msg:'Loop diuretics waste more potassium.', dmg:0.8}, neb:{msg:'Albuterol shifts potassium into cells.', dmg:0.5}, dig:{msg:'Digoxin toxicity is far worse with low potassium.', dmg:0.8}},
+    tx:0},
+  rupture:{goal:'Tamponade relieved and the tear repaired.',
+    easy:[s(['pcent', 'surgery'], 'Relieve the tamponade and repair the wall.')],
+    medium:[s(['fluid'], 'Fluid to keep the RV filling.'), s(['pcent'], 'Pericardiocentesis as a bridge.'), s(['surgery'], 'Emergency surgical repair.')],
+    extreme:[s(['fluid'], 'Fluid bolus.'), s(['pcent'], 'Pericardiocentesis.'), s(['norepi', 'dobut'], 'Pressor or inotrope support.'), s(['surgery'], 'Surgical repair is the only definitive fix.')],
+    harm:Object.assign({hep:{msg:'Anticoagulation worsens bleeding into the pericardium.', dmg:1.2}, tpa:{msg:'Thrombolysis turns a contained rupture into a fatal one.', dmg:2}, intubate:{msg:'Positive pressure ventilation can cause arrest in tamponade.', dmg:0.6}}, harmAll(DILATE, {msg:'Vasodilators drop filling and pressure in tamponade.', dmg:1}), {furo:{msg:'Diuresis empties the heart that tamponade is already squeezing.', dmg:1}}),
+    tx:0},
+  tca:{goal:'QRS narrowing, pressure restored.',
+    easy:[s(['bicarb'], 'Sodium bicarbonate is the antidote for sodium channel blockade.')],
+    medium:[s(['bicarb'], 'Sodium bicarbonate boluses.'), s(['norepi'], 'Norepinephrine for alpha-blockade hypotension.')],
+    extreme:[s(['bicarb'], 'Sodium bicarbonate, aiming pH 7.45 to 7.55.'), s(['intubate'], 'Intubate and keep ventilation high (no respiratory acidosis).'), s(['norepi'], 'Norepinephrine.'), s(['lido'], 'Lidocaine for VT that persists after bicarbonate.', 0)],
+    event:{after:2, until:3, rhythm:'vt', msg:'The QRS widens further into VT.', vit:{sbp:58, dbp:34}},
+    harm:{amio:{msg:'Amiodarone adds sodium and potassium channel block: avoid.', dmg:1.2}, procain:{msg:'Procainamide is a class IA sodium channel blocker: it worsens TCA toxicity.', dmg:1.5}, dopa:{msg:'Dopamine needs the noradrenaline that TCAs deplete; norepinephrine works better.', dmg:0.3}},
     tx:0},
 };
 

@@ -41,6 +41,12 @@ export const FOCUS = {
   'co':{airway:1, look:'Soot (black) coats the trachea and bronchi: inhalation injury. Carbon monoxide itself leaves the lungs looking normal.'},
   'anaphylaxis':{airway:1, look:'Swollen upper airway and constricted bronchi.'},
   'ipf':{cut:'ax', d:-5, look:'Lung bases: small, stiff lungs with honeycombing at the edges (usual interstitial pneumonia).'},
+  'pcp':{cut:'ax', d:-1, look:'CT-style slice: symmetrical ground glass spreading out from both hila, sparing the very edges: typical of Pneumocystis.'},
+  'abscess':{view:'back', hi:[0], look:'Back of the right upper lobe: a thick-walled cavity (abscess) inside the consolidated lung.'},
+  'fbody':{airway:1, hi:[2], look:'Airway tree: the right lower lobe bronchus is blocked, so the lobe behind it collapses. The right bronchus is the straighter path down.'},
+  'ohs':{mus:1, look:'Small, low-volume lungs squashed from below by the abdomen; breathing is slow and shallow, so CO2 builds up.'},
+  'epiglottitis':{view:'front', look:'The problem is above the lungs: a swollen epiglottis narrows the airway at the top of the trachea, so every breath in whistles (stridor).'},
+  'drowning':{view:'back', cut:'cor', look:'Patchy fluid-filled alveoli in both lungs, worst at the back: water washed the surfactant away.'},
   'wean':{mus:1, look:'Watch the breathing muscles during the trial: calm breathing passes, accessory muscles and paradox mean failure.'},
   'wean-fail':{mus:1, look:'Accessory and abdominal muscles straining: rapid shallow breathing on minimal support.'},
 };

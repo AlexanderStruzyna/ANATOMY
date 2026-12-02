@@ -1,7 +1,7 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=5';
-import {VS} from './path.js?v=5';
+import {Sx, pbw, baseVent} from './phys.js?v=6';
+import {VS} from './path.js?v=6';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -118,6 +118,7 @@ export const TX = {
   steroid:{n:'Systemic steroid (methylprednisolone 40–125 mg IV / prednisone 40 mg)', grp:'Medication', fx() {
     const d = DX(); d.steroid = true;
     if (d.bronchospasm) { after(15, () => { ramp(P(), 'R', Math.max(6, P().R * 0.75), 30); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.75), 30); ramp(VS, 'spasm', VS.spasm * 0.6, 25); }); return 'Steroids take hours to work (time-lapse): they reduce airway inflammation and relapse. Give early.'; }
+    if (d.pcp) { ramp(P(), 'shunt', P().shunt * 0.9, 30); return 'Prednisone 40 mg twice daily, tapered over 21 days, when PaO2 is under 70 or the A–a gradient is 35 or more: lowers mortality in moderate to severe PCP.'; }
     if (d.covid) { ramp(VS, 'ggo', VS.ggo * 0.75, 40); ramp(P(), 'shunt', P().shunt * 0.85, 40); return 'Dexamethasone 6 mg daily for 10 days lowers mortality in COVID-19 patients needing oxygen (RECOVERY).'; }
     if (d.angio) { return 'Steroids help the late phase of anaphylaxis a little; they do not treat airway swelling now. Epinephrine first.'; }
     if (d.ipf) { return {mid:'Commonly given for IPF exacerbation, but the evidence is weak. Goals-of-care conversation matters as much.'}; }
@@ -134,6 +135,8 @@ export const TX = {
   ketamine:{n:'Ketamine', grp:'Medication', fx() { if (DX().asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.9), 8); P().anxiety = 0; return 'Ketamine: the induction agent of choice in severe asthma (bronchodilator, keeps blood pressure).'; } P().sedation = Math.min(1, P().sedation + 0.2); return 'Ketamine: sedation and analgesia with preserved airway reflexes and blood pressure.'; }},
   abx:{n:'Antibiotics (after cultures)', grp:'Medication', fx() {
     const d = DX();
+    if (d.pcp) { after(4, () => { ramp(VS, 'ggo', VS.ggo * 0.45, 45); ramp(P(), 'shunt', Math.max(0.06, P().shunt * 0.5), 45); ramp(P(), 'temp', 37.4, 40); P().drive = Math.max(1, P().drive * 0.85); }); return 'Trimethoprim–sulfamethoxazole for 21 days (time-lapse): the ground glass clears over a week or more. Early on oxygenation can dip as the organisms die, which the steroid blunts.'; }
+    if (d.epig) { return 'Ceftriaxone (plus vancomycin if MRSA risk) covers H. influenzae, streptococci and staphylococci. Antibiotics take a day to shrink the swelling: secure the airway first.'; }
     if (d.infection) { const lobes = [0, 1, 2, 3, 4]; after(4, () => { lobes.forEach(i => ramp(VS.cons, i, VS.cons[i] * 0.35, 45, i)); ramp(VS, 'ards', VS.ards * 0.8, 45); ramp(P(), 'shunt', Math.max(0.05, P().shunt * 0.55), 45); ramp(P(), 'temp', 37.6, 40); P().drive = Math.max(1, P().drive * 0.85); });
       return 'Antibiotics within the hour for sepsis (time-lapse over the next days). Community-acquired: e.g. ceftriaxone plus azithromycin; ventilator-associated: cover resistant organisms per local data. Consolidation on X-ray lags behind clinical improvement by weeks.'; }
     return {mid:'No bacterial infection here: antibiotics add side effects and resistance.'}; }},
