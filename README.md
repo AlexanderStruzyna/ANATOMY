@@ -8,6 +8,7 @@ Interactive 3D study tools for critical care, neurology, cardiology and trauma.
 
 - **Heart simulator**: https://alexanderstruzyna.github.io/ANATOMY/heart/ Real 3D heart with a live ECG and haemodynamic monitor, 40 ICU cases with treatments and real case images, blood flow, cardioversion, a medications tab, open heart surgery and CABG, solid cutaways, conduction system, lines, drains and devices.
 - **Lung and ventilator simulator**: https://alexanderstruzyna.github.io/ANATOMY/lungs/ Real 3D lungs that breathe, a live monitor and a working ventilator (modes, waveforms and loops, holds, alarms, ABGs), 36 ICU lung cases with treatments, a Treat game with three difficulty levels, CT-style slices, chest drains, tubes and lines.
+- **Vascular system simulator**: https://alexanderstruzyna.github.io/ANATOMY/vascular/ Every named artery and vein on a real 3D body with a live pulse wave and flowing blood, pulses and Doppler, vessel cross-sections, lines and devices, 48 vascular and shock cases, a Treat game with three levels and a CCRN quiz.
 
 Educational models for study only, not for clinical decisions. Brain surface mesh: "Brain AS.stl" by Agnieszka Starostecka, Wikimedia Commons, CC BY 4.0.
 
@@ -16,3 +17,5 @@ Heart meshes: BodyParts3D, (c) The Database Center for Life Science, licensed un
 Lung meshes: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (lobes, airway tree, pulmonary arteries and veins, heart, great vessels, ribs, diaphragm and breathing muscles; decimated, re-centred and packed for the web). Pleural spaces are derived from the lobes; disease changes, devices and physiology are modelled. Case images are from Wikimedia Commons with each author and licence shown in the app (lungs/images.js).
 
 Musculoskeletal anatomy: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi N et al., Nucleic Acids Res 2009;37:D782-5).
+
+Vascular anatomy: aorta, great vessels, vena cava, iliac, renal and visceral vessels, heart, lungs, organs and brain from BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan; limb, head and brain vessels are drawn along anatomical landmarks. Flow, lesions and devices are modelled.
