@@ -2,10 +2,10 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js?v=4';
-import {VS} from './path.js?v=4';
-import {TX, ramp} from './tx.js?v=4';
-import {CASES, VENT_ACTIONS} from './cases.js?v=4';
+import {Sx, onVent, estPplat} from './phys.js?v=5';
+import {VS} from './path.js?v=5';
+import {TX, ramp} from './tx.js?v=5';
+import {CASES, VENT_ACTIONS} from './cases.js?v=5';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -93,10 +93,22 @@ const DECLINE = {easy:0, medium:0.0012, extreme:0.003};
 let T = null, APP = null, pane = null;
 
 // a short summary of the running challenge for the floating Treatments box
+// hint on demand at any level: the first hint gives the reason, a second one for the same step names the treatment
+export function giveHint() {
+  if (!T || T.over) return '';
+  const keys = T.c.key, nx = T.ev ? T.ev.e.fix[0] : keys.find(k => !T.done.has(k));
+  if (!nx) { log('💡 All key steps done: hold the patient stable.'); return 'All key steps done. Keep the patient stable for 15 seconds.'; }
+  T.hints = (T.hints || 0) + 1; T.hintFor = T.hintFor === nx ? T.hintFor : (T.hintN = 0, nx); T.hintN++;
+  const why = T.ev ? 'Active problem: ' + T.ev.e.msg : (WHY[nx] || '');
+  const t = T.hintN > 1 || T.lvl === 'easy' ? `${why} Try: ${nameOf(nx)}.` : why + ' (Tap Hint again to see the treatment.)';
+  let box = $('#trhint'); if (!box) { box = h('div', {id:'trhint', class:'tid'}); $('#trev')?.after(box); }
+  box.innerHTML = '<b>💡 Hint:</b> ' + esc(t); log('💡 Hint used');
+  return t;
+}
 export function treatState() {
   if (!T || T.over) return null;
   const keys = T.c.key, nx = keys.find(k => !T.done.has(k));
-  return {lvl:T.lvl, s:score(), done:T.done.size, n:keys.length, t:fmtT(T.t), lim:LIMIT[T.lvl] ? fmtT(LIMIT[T.lvl]) : '', ev:T.ev?.e.msg || '', hint:T.lvl === 'easy' && nx ? nameOf(nx) + ': ' + (WHY[nx] || '') : '', stable:T.stableT > 0 && T.done.size === keys.length ? Math.floor(T.stableT) : 0, doneKeys:[...T.done]};
+  return {lvl:T.lvl, s:score(), done:T.done.size, n:keys.length, t:fmtT(T.t), lim:LIMIT[T.lvl] ? fmtT(LIMIT[T.lvl]) : '', ev:T.ev?.e.msg || '', hint:T.lvl === 'easy' && nx ? nameOf(nx) + ': ' + (WHY[nx] || '') : '', hints:T.hints || 0, stable:T.stableT > 0 && T.done.size === keys.length ? Math.floor(T.stableT) : 0, doneKeys:[...T.done]};
 }
 export function score() {
   if (Sx.arrest) return 0;
@@ -127,7 +139,7 @@ function menu() {
   const lvlBox = h('div', {class:'seg', role:'group', 'aria-label':'Level'});
   pane.append(h('h3', {}, 'Level'), lvlBox, chosen);
   pane.append(picker); show();
-  const lv = [['easy', '🟢 Easy', 'Hints for each step. The patient waits for you.'], ['medium', '🟠 Medium', 'No hints. The patient slowly worsens until you act. 8 minutes.'], ['extreme', '🔴 Extreme', 'Faster decline, surprise complications, and wrong moves count. 7 minutes.']];
+  const lv = [['easy', '🟢 Easy', 'Hints for each step. The patient waits for you.'], ['medium', '🟠 Medium', 'Hints only when you tap 💡 Hint. The patient slowly worsens until you act. 8 minutes.'], ['extreme', '🔴 Extreme', 'Faster decline, surprise complications, and wrong moves count. 💡 Hint still works but is logged. 7 minutes.']];
   for (const [k, n, d] of lv) { const b = h('button', {class:'btn', 'aria-pressed':k === lvlSel, title:d, style:'white-space:normal'}, n); b.onclick = () => { lvlSel = k; lvlBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); lvDesc.textContent = d; }; lvlBox.append(b); }
   const lvDesc = h('p', {class:'small'}, lv.find(x => x[0] === lvlSel)[2]); lvlBox.after(lvDesc);
   const go = h('button', {class:'btn go', style:'width:100%;margin:6px 0 4px', onclick:() => start(sel.value, lvlSel)}, '▶ Start this case'); chosen.after(go);
@@ -161,7 +173,7 @@ function build() {
     d.append(b); pane.append(d);
   }
   const bar = h('div', {class:'bar', style:'margin-top:10px'});
-  bar.append(h('button', {class:'btn', onclick:() => $$tab('vent')}, '🫁 Ventilator tab'), h('button', {class:'btn', onclick:() => window.__sim?.showABG?.()}, '🩸 ABG'), h('button', {class:'btn warn', onclick:() => finish(false, 'You stopped the scenario.')}, 'Stop'));
+  bar.append(h('button', {class:'btn', onclick:() => giveHint()}, '💡 Hint'), h('button', {class:'btn', onclick:() => $$tab('vent')}, '🫁 Ventilator tab'), h('button', {class:'btn', onclick:() => window.__sim?.showABG?.()}, '🩸 ABG'), h('button', {class:'btn warn', onclick:() => finish(false, 'You stopped the scenario.')}, 'Stop'));
   pane.append(bar, h('h3', {}, 'Log'), h('div', {id:'trlog', class:'small'}));
   draw();
 }
@@ -221,7 +233,7 @@ function draw() {
     ${T.stableT > 0 && T.done.size === keys.length ? `<div class="small">Holding stable: ${Math.floor(T.stableT)}/15 s</div>` : ''}`;
   const ev = $('#trev'); if (ev) ev.innerHTML = T.ev ? `<div class="tid" style="border-color:#e05a4a"><b>🚨 Active problem:</b> ${esc(T.ev.e.msg)}${T.lvl !== 'extreme' ? '' : ' <span class="small">(think DOPE: Displacement, Obstruction, Pneumothorax, Equipment)</span>'}</div>` : '';
   const hint = $('#trhint');
-  if (hint) { const nx = keys.find(k => !T.done.has(k)); hint.innerHTML = nx ? `<b>Next step:</b> ${esc(nameOf(nx))}<br>${esc(WHY[nx] || '')}` : '<b>All key steps done.</b> Watch the numbers settle.'; }
+  if (hint && T.lvl === 'easy') { const nx = keys.find(k => !T.done.has(k)); hint.innerHTML = nx ? `<b>Next step:</b> ${esc(nameOf(nx))}<br>${esc(WHY[nx] || '')}` : '<b>All key steps done.</b> Watch the numbers settle.'; }
 }
 
 function finish(win, why = '') {
