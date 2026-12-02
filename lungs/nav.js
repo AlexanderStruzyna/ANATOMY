@@ -3,13 +3,15 @@
 // links; anywhere else it links to the hosted site.
 (() => {
   if (document.getElementById('simnav')) return;
-  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, herniation'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries']];
+  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, herniation'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
   const SITE = 'https://alexanderstruzyna.github.io/ANATOMY/';
   const onPages = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
   const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
   const base = onPages && here ? '../' : SITE;
   const css = `#simnav{position:absolute;top:8px;right:10px;z-index:9999;font:14px system-ui,-apple-system,sans-serif}
 #simnav>button{background:rgba(12,18,24,.92);color:#e6eef4;border:1px solid #3a5566;border-radius:20px;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#simnav.inl{position:relative;top:auto;right:auto;z-index:60;pointer-events:auto}header>#simnav.inl{position:absolute}
+#simnav.left{display:inline-block;margin-top:8px}#simnav.left .m{right:auto;left:0}#simnav.inl>button{padding:5px 11px;font-size:13.5px}
 #simnav .m{display:none;position:absolute;right:0;top:40px;width:250px;background:rgba(12,18,24,.97);border:1px solid #3a5566;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #simnav.on .m{display:block}#simnav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:#e6eef4;text-decoration:none}
 #simnav a:hover,#simnav a:focus{background:#1c2c38}#simnav a.cur{background:#14394a;outline:1px solid #2bc4e0}#simnav a i{font-style:normal;font-size:22px}
@@ -24,5 +26,16 @@
   btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('on'); btn.setAttribute('aria-expanded', o); };
   document.addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('on'); });
-  (document.body || document.documentElement).appendChild(nav);
+  // sit in the page's own header (or beside the title) so it never covers search boxes, legends or buttons;
+  // a page can choose the spot with a data-simnav element. Without any of these it floats top right as before.
+  const host = document.querySelector('[data-simnav]') || document.querySelector('body > header, .wrap > header') || document.querySelector('.hud h1')?.parentElement;
+  if (host && host.tagName === 'HEADER') {
+    // pinned in the header's top right corner, with the header's text kept clear of it
+    nav.classList.add('inl'); host.appendChild(nav);
+    const cs = getComputedStyle(host); if (cs.position === 'static') host.style.position = 'relative';
+    const pr = parseFloat(cs.paddingRight) || 0, fit = () => { nav.style.right = pr + 'px'; nav.style.top = (parseFloat(cs.paddingTop) || 0) + 'px'; host.style.paddingRight = (pr + nav.offsetWidth + 12) + 'px'; };
+    fit(); addEventListener('resize', () => { host.style.paddingRight = ''; fit(); });
+  }
+  else if (host) { nav.classList.add('inl', 'left'); host.appendChild(nav); }
+  else (document.body || document.documentElement).appendChild(nav);
 })();
