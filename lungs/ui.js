@@ -1,18 +1,18 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js';
-import * as Ph from './phys.js';
-import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js';
-import {MEDS} from './meds.js';
-import {IMG} from './images.js';
-import {initTreat, treatTick} from './treat.js';
-import {initVentConsole, openVentConsole} from './ventui.js';
-import {lookFor} from './focus.js';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js';
-import {initAlveoli, openAlveoli} from './alv.js';
+import * as C from './core.js?v=4';
+import * as Ph from './phys.js?v=4';
+import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=4';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=4';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=4';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=4';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=4';
+import {MEDS} from './meds.js?v=4';
+import {IMG} from './images.js?v=4';
+import {initTreat, treatTick, treatState} from './treat.js?v=4';
+import {initVentConsole, openVentConsole} from './ventui.js?v=4';
+import {lookFor} from './focus.js?v=4';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=4';
+import {initAlveoli, openAlveoli} from './alv.js?v=4';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -35,6 +35,21 @@ measureLandmarks(); buildDevices();
 $('#load').remove();
 
 // ---------------------------------------------------------------- popups: drag by the header, resize from the corner, text follows size
+// drag a box by a handle and resize it from a corner; inside the 3D view positions are relative to it
+function resizable(el, rz, {minW = 200, minH = 90, onSize} = {}) {
+  let r0 = null;
+  rz.addEventListener('pointerdown', e => { const r = el.getBoundingClientRect(), o = el.offsetParent && getComputedStyle(el).position === 'absolute' ? el.offsetParent.getBoundingClientRect() : {left:0, top:0, width:innerWidth, height:innerHeight};
+    r0 = {x:e.clientX, y:e.clientY, w:r.width, h:r.height, l:r.left - o.left, t:r.top - o.top, W:o.width, H:o.height}; rz.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
+  rz.addEventListener('pointermove', e => { if (!r0) return; el.style.left = r0.l + 'px'; el.style.top = r0.t + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto';
+    el.style.width = Math.max(minW, Math.min(r0.W - r0.l - 2, r0.w + e.clientX - r0.x)) + 'px'; el.style.height = Math.max(minH, Math.min(r0.H - r0.t - 2, r0.h + e.clientY - r0.y)) + 'px'; el.style.maxHeight = 'none'; el.style.maxWidth = 'none'; onSize?.(); });
+  rz.addEventListener('pointerup', () => r0 = null);
+}
+function draggable(el, head) {
+  let d = null;
+  head.addEventListener('pointerdown', e => { if (e.target.closest('button,input,select,a') || e.target.classList.contains('rsz')) return; const r = el.getBoundingClientRect(); d = {x:e.clientX - r.left, y:e.clientY - r.top}; head.setPointerCapture(e.pointerId); });
+  head.addEventListener('pointermove', e => { if (!d) return; el.style.left = Math.max(0, Math.min(innerWidth - 60, e.clientX - d.x)) + 'px'; el.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - d.y)) + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; });
+  head.addEventListener('pointerup', () => d = null);
+}
 function makePop(el) {
   const head = el.querySelector('.eh'), rz = el.querySelector('.rsz');
   el.querySelector('.ex').onclick = () => el.classList.remove('on');
@@ -53,11 +68,15 @@ function makePop(el) {
   new ResizeObserver(fit).observe(el);
   return {open(title, html) { if (title !== undefined) el.querySelector('.et').innerHTML = title; if (html !== undefined) el.querySelector('.eb').innerHTML = html; el.classList.add('on'); el.classList.remove('min'); fit(); }, body:el.querySelector('.eb'), el};
 }
+const popX = makePop($('#popX'));
 const popT = makePop($('#popT')), popA = makePop($('#popA')), popV = makePop($('#popV')), popH = makePop($('#popH')), popAl = makePop($('#popAl'));
 initAlveoli(popAl);
 initVentConsole(popV, {applyAction:k => applyAction(k), showABG:() => showABG(), changed:what => { window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:'knob-' + what}})); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize(); }});
 export {popT, popA};
-function note(html, kind) { popT.open(kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened', '<p>' + html + '</p>'); }
+function note(html, kind) {
+  const xr = popX.el.classList.contains('on') && !popX.el.classList.contains('min') && popX.body.querySelector('.txres');
+  if (xr) { xr.className = 'txres note ' + (kind === 'bad' ? 'bad' : kind === 'mid' ? '' : 'ok'); xr.innerHTML = (kind === 'bad' ? '⚠️ ' : kind === 'mid' ? '💡 ' : '✅ ') + html; return; }
+  popT.open(kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened', '<p>' + html + '</p>'); }
 
 // ---------------------------------------------------------------- toolbars
 const VIEWB = [['front', 'Front'], ['back', 'Back'], ['right', 'Right side'], ['left', 'Left side'], ['top', 'From above'], ['airway', 'Airway tree'], ['hilum', 'Lung roots (hila)']];
@@ -133,10 +152,62 @@ const LENS = [
   ['vq', 'V/Q map', () => { const on = !VQ.on; setVQon(on); if (on) chip('V/Q map: green = matched air and blood, red = blood but little air (shunt), blue = air but no blood (dead space).'); }],
   ['alv', '🔬 Alveoli', () => openAlveoli()],
   ['hl', '❤️ Heart–lung', () => openHL()],
+  ['tx', '💊 Treat', () => openTxPop()],
   ['vc', '🎛 Ventilator', () => openVentConsole()],
+  ['float', '⧉ Float menu', () => floatMenu()],
 ];
 for (const [k, n, fn] of LENS) $('#lens').append(h('button', {class:'btn', id:'l-' + k, onclick:fn}, n));
 $('#look .x').onclick = () => look('');
+
+// floating Treatments box: treat while watching the lungs
+function openTxPop() {
+  const c = CASE, st = treatState(), keys = (c.key || []).filter(k => TX[k] || VENT_ACTIONS[k]);
+  const showKeys = !st || st.lvl === 'easy';
+  popX.open('💊 Treat: ' + esc(c.t), '<div class="txst"></div><div class="txnums"></div><div class="txres note"></div>');
+  const b = popX.body;
+  if (keys.length && showKeys) { b.append(h('div', {class:'small', style:'margin-top:6px'}, st ? 'Key steps (Easy level)' : 'Key steps for this case')); const box = h('div', {class:'tx'}); keys.forEach(k => box.append(txBtn(k))); b.append(box); }
+  const groups = {}; for (const [k, t] of Object.entries({...TX, ...VENT_ACTIONS})) (groups[t.grp] ||= []).push(k);
+  for (const [g, ks] of Object.entries(groups)) { const d = h('details', {class:'grp'}, `<summary>${esc(g)} <span class="small">(${ks.length})</span></summary>`); const bx = h('div', {class:'tx'}); ks.forEach(k => bx.append(txBtn(k))); d.append(bx); b.append(d); }
+  b.append(h('p', {class:'small'}, 'Each choice changes the 3D lungs, the monitor and the blood gas. Drag this box by its title and resize it from the corner so you can watch the lungs while you treat.'));
+  txTick();
+}
+function txTick() {
+  if (!popX.el.classList.contains('on') || popX.el.classList.contains('min')) return;
+  const st = treatState(), s = popX.body.querySelector('.txst'), nm = popX.body.querySelector('.txnums'); if (!s) return;
+  if (st) { const col = st.s >= 70 ? '#3fbf7f' : st.s >= 40 ? '#e0a53a' : '#e05a4a';
+    s.innerHTML = `<div class="small" style="display:flex;justify-content:space-between;gap:8px"><span>${st.lvl.toUpperCase()} · stability <b>${Math.round(st.s)}</b></span><span>steps ${st.done}/${st.n}</span><span>⏱ ${st.t}${st.lim ? ' / ' + st.lim : ''}</span></div><div class="chbar"><i style="width:${st.s}%;background:${col}"></i></div>`
+      + (st.ev ? `<div class="tid" style="border-color:#e05a4a"><b>🚨</b> ${esc(st.ev)}</div>` : '') + (st.hint ? `<div class="tid"><b>Next:</b> ${esc(st.hint)}</div>` : '') + (st.stable ? `<div class="small">Holding stable ${st.stable}/15 s</div>` : '');
+    popX.body.querySelectorAll('[data-tx]').forEach(x => { if (st.doneKeys.includes(x.dataset.tx)) x.classList.add('done'); }); }
+  else s.innerHTML = '';
+  const f = (v, d = 0) => isNaN(v) ? '--' : (+v).toFixed(d);
+  nm.innerHTML = [['SpO₂', f(Sx.SpO2) + '%', Sx.SpO2 < 90], ['RR', f(Sx.RRtot), Sx.RRtot > 24 || Sx.RRtot < 10], ['HR', f(Sx.HR), Sx.HR > 110 || Sx.HR < 50], ['MAP', f(Sx.MAP), Sx.MAP < 65], ['pH', f(Sx.pH, 2), Sx.pH < 7.3 || Sx.pH > 7.5], ['PaCO₂', f(Sx.PaCO2), Sx.PaCO2 > 50 || Sx.PaCO2 < 30]]
+    .map(([n, v, bad]) => `<div class="${bad ? 'bad' : 'ok'}"><span>${n}</span><b>${v}</b></div>`).join('');
+}
+
+// the side menu can float over the 3D view: drag it by its tab bar, resize it from the corner
+function floatMenu(on = !document.body.classList.contains('float')) {
+  document.body.classList.toggle('float', on); $('#l-float').setAttribute('aria-pressed', on); $('#l-float').textContent = on ? '⧉ Dock menu' : '⧉ Float menu';
+  const a = $('aside'); if (!on) a.removeAttribute('style');
+  else { if (document.body.classList.contains('drawer')) document.body.classList.remove('drawer'); }
+  setTimeout(C.resize, 50);
+}
+{ const a = $('aside'); draggable(a, $('#agrip')); resizable(a, $('#arsz'), {minW:260, minH:180});
+  // docked: drag the panel's left edge to make it wider or narrower
+  const sp = $('#asplit'); let x0 = null;
+  sp.addEventListener('pointerdown', e => { x0 = {x:e.clientX, w:a.getBoundingClientRect().width}; sp.setPointerCapture(e.pointerId); e.preventDefault(); });
+  sp.addEventListener('pointermove', e => { if (!x0) return; const w = Math.max(280, Math.min(innerWidth * 0.6, x0.w - (e.clientX - x0.x))); $('.wrap').style.setProperty('--aw', w + 'px'); C.resize(); });
+  sp.addEventListener('pointerup', () => x0 = null);
+  // drag the bottom edge of the 3D view to make it taller or shorter
+  const hs = $('#ssplit'), st = $('#stage'); let y0 = null;
+  hs.addEventListener('pointerdown', e => { y0 = {y:e.clientY, h:st.getBoundingClientRect().height, m:$('#monbox').getBoundingClientRect().height}; hs.setPointerCapture(e.pointerId); e.preventDefault(); });
+  hs.addEventListener('pointermove', e => { if (!y0) return; const dy = e.clientY - y0.y;
+    if (innerWidth > 960 && !document.body.classList.contains('bare')) document.documentElement.style.setProperty('--mh', Math.max(110, Math.min(360, y0.m - dy)) + 'px');
+    else st.style.height = Math.max(220, Math.min(innerHeight * 0.95, y0.h + dy)) + 'px';
+    C.resize(); });
+  hs.addEventListener('pointerup', () => y0 = null);
+  resizable($('#pick'), $('#pick .rsz'), {minW:200, minH:80});
+  resizable($('#look'), $('#look .rsz'), {minW:180, minH:44});
+}
 
 // heart–lung interaction popup: live bars and plain-language reasons
 function openHL() {
@@ -522,7 +593,7 @@ function frame(now) {
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
-  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
+  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
   if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
   if (!VSCR.frozen) drawVent($('#vent')); drawMonitor($('#mon'));
 }

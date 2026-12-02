@@ -1319,3 +1319,18 @@ function defectFrame() {
     if (d.tag) { if (!vis || !labelsOn) { d.tag.style.display = 'none'; continue; } const p = project(d.at()), cv = get().renderer.domElement; if (p.behind || p.y < 46 || p.y > cv.clientHeight - 8 || p.x < 8 || p.x > cv.clientWidth - 40) { d.tag.style.display = 'none'; continue; }
       d.tag.style.display = ''; d.tag.style.transform = `translate(${p.x + 18}px,${p.y - 40}px)`; } }
 }
+
+// hide the side panel so the heart gets the whole width (button in the tools bar, tab on the right edge of the view), like the other simulators
+{
+  const tab = el('button', {id:'pnlTab', title:'Hide or bring back the side panel'}); $('#stage').append(tab);
+  const btn = el('button', {class:'btn', id:'bPanel', 'aria-pressed':'false', title:'Hide or bring back the side panel'}, 'Hide panel'); $('#tools')?.append(btn);
+  const setPanel = hide => {
+    document.body.classList.toggle('pcol', hide); try { localStorage.setItem('heart.pcol', hide ? '1' : '0'); } catch (e) {}
+    tab.textContent = hide ? '‹ Show panel' : 'Hide panel ›'; btn.textContent = hide ? 'Show panel' : 'Hide panel'; btn.setAttribute('aria-pressed', hide);
+    if (hide) document.body.classList.remove('drawer');
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+  };
+  const toggle = () => setPanel(!document.body.classList.contains('pcol'));
+  tab.onclick = toggle; btn.onclick = toggle;
+  let h0 = false; try { h0 = localStorage.getItem('heart.pcol') === '1'; } catch (e) {} setPanel(h0);
+}
