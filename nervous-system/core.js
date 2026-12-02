@@ -1,0 +1,339 @@
+// Core viewer for the nervous system simulator: loads the BodyParts3D body and brain (ns.bin), builds the spinal cord,
+// dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
+// deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
+import * as THREE from './three.module.min.js';
+import {OrbitControls} from './OrbitControls.js?v=2';
+export {THREE};
+
+export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
+  map:'none', cut:{on:false, n:new THREE.Vector3(0, 0, -1), d:0}, pulses:[], hl:new Set(), muscleCol:null, see:0};
+export const LAYERS = [
+  {id:'skin', name:'Skin', on:true},
+  {id:'muscle', name:'Muscles', on:false},
+  {id:'bone', name:'Skeleton', on:true},
+  {id:'brain', name:'Brain and brainstem', on:true},
+  {id:'cord', name:'Spinal cord and dura', on:true},
+  {id:'root', name:'Nerve roots and ganglia', on:true},
+  {id:'plexus', name:'Plexuses', on:true},
+  {id:'nerve', name:'Peripheral nerves', on:true},
+  {id:'cranial', name:'Cranial nerves', on:true},
+  {id:'auto', name:'Autonomic (sympathetic chain, splanchnic)', on:false},
+  {id:'ramus', name:'Dorsal rami (back)', on:false},
+];
+for (const l of LAYERS) S.layer[l.id] = l.on;
+export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
+export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+
+let renderer, scene, camera, controls, stage, root, cutPlane, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
+export const get = () => ({renderer, scene, camera, controls, root});
+
+// ---------------- materials ----------------
+const NOISE = `
+float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }`;
+export const U = {uT:{value:0}, uSkinA:{value:1}, uOver:{value:0}, uSee:{value:0}};
+function surface(mat, kind) {
+  // procedural micro-detail: pores on skin, fibres on muscle, fascicles on nerves, gyral sheen on brain
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + (kind === 'skin' ? '\nattribute vec4 ovc; varying vec4 vOv;' : ''))
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;' + (kind === 'skin' ? '\nvOv = ovc;' : ''));
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uT,uOver,uSee;' + (kind === 'skin' ? '\nvarying vec4 vOv;' : '') + NOISE)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + ({
+        skin:`float n=fbm(vW*2.2); diffuseColor.rgb*=0.93+0.1*n; diffuseColor.rgb=mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver);`,
+        muscle:`float f=vn(vec3(vW.x*1.5,vW.y*9.0,vW.z*1.5)); diffuseColor.rgb*=0.8+0.3*f;`,
+        nerve:`float f=vn(vec3(vW.x*14.0,vW.y*3.0,vW.z*14.0)); diffuseColor.rgb*=0.86+0.22*f;`,
+        brain:`float g=fbm(vW*3.5); diffuseColor.rgb*=0.82+0.28*g;`,
+        bone:`float g=fbm(vW*4.0); diffuseColor.rgb*=0.9+0.14*g;`}[kind] || ''));
+  };
+  mat.customProgramCacheKey = () => 'ns-' + kind;
+  return mat;
+}
+const MAT = {};
+function mats() {
+  MAT.skin = surface(new THREE.MeshPhysicalMaterial({color:0xd9a88c, roughness:0.62, sheen:0.4, sheenColor:new THREE.Color(0xffd0c0), sheenRoughness:0.6, transparent:true, opacity:1, side:THREE.FrontSide}), 'skin');
+  MAT.bone = surface(new THREE.MeshStandardMaterial({color:0xc9c0ad, roughness:0.75, metalness:0, transparent:true, opacity:1}), 'bone');
+  MAT.cart = surface(new THREE.MeshStandardMaterial({color:0xaeb9b4, roughness:0.45, transparent:true, opacity:1}), 'bone');
+  MAT.brain = surface(new THREE.MeshPhysicalMaterial({color:0xe3a3ad, roughness:0.5, clearcoat:0.25, clearcoatRoughness:0.5}), 'brain');
+  MAT.wm = surface(new THREE.MeshStandardMaterial({color:0xcf8f9a, roughness:0.6}), 'brain');
+  MAT.cbl = surface(new THREE.MeshPhysicalMaterial({color:0xd99aa3, roughness:0.5, clearcoat:0.2}), 'brain');
+  MAT.bs = surface(new THREE.MeshPhysicalMaterial({color:0xe8c7bd, roughness:0.5, clearcoat:0.2}), 'brain');
+  MAT.deep = new THREE.MeshStandardMaterial({color:0xb7857f, roughness:0.6});
+  MAT.vent = new THREE.MeshStandardMaterial({color:0x7fb3d9, roughness:0.3, transparent:true, opacity:0.75});
+  MAT.cn2 = surface(new THREE.MeshPhysicalMaterial({color:0xf1e6c4, roughness:0.4, clearcoat:0.4}), 'nerve');
+  MAT.eye = new THREE.MeshPhysicalMaterial({color:0xf4f1ea, roughness:0.15, clearcoat:1});
+  MAT.nerve = surface(new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.38, clearcoat:0.5, clearcoatRoughness:0.35, sheen:0.3, sheenColor:new THREE.Color(0xfff2c0)}), 'nerve');
+  MAT.cord = surface(new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.35, clearcoat:0.5}), 'nerve');
+  MAT.dura = new THREE.MeshPhysicalMaterial({color:0xcfe4f2, roughness:0.3, transparent:true, opacity:0.22, depthWrite:false, side:THREE.DoubleSide, clearcoat:0.6});
+  MAT.drg = surface(new THREE.MeshPhysicalMaterial({color:0xf0d690, roughness:0.4, clearcoat:0.5}), 'nerve');
+  MAT.pulse = new THREE.MeshBasicMaterial({color:0x8ff7ff, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending, depthWrite:false});
+  MAT.pulseS = new THREE.MeshBasicMaterial({color:0xffd36b, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending, depthWrite:false});
+  MAT.mark = new THREE.MeshBasicMaterial({color:0xff3b30, transparent:true, opacity:0.9, depthTest:false});
+}
+export const NCOL = {root:[1.0, 0.86, 0.36], spinal:[1.0, 0.8, 0.22], plexus:[1.0, 0.78, 0.12], nerve:[1.0, 0.8, 0.14], cranial:[1.0, 0.9, 0.42], auto:[0.55, 0.85, 0.4], ramus:[0.95, 0.78, 0.3], cut:[0.95, 0.85, 0.6]};
+export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], dist:[0.55, 0.52, 0.5], demy:[0.95, 0.42, 0.75], comp:[1.0, 0.55, 0.1], dim:[0.3, 0.28, 0.25]};
+
+// ---------------- setup ----------------
+export function init(el) {
+  stage = el;
+  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  el.prepend(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
+  camera = new THREE.PerspectiveCamera(32, 1, 0.5, 2000); camera.position.set(0, 95, 330);
+  controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  controls.minDistance = 4; controls.maxDistance = 700; controls.zoomToCursor = true;
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 1.15));
+  const key = new THREE.DirectionalLight(0xfff3e6, 2.2); key.position.set(80, 160, 200); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xbcd2ff, 1.1); rim.position.set(-120, 120, -160); scene.add(rim);
+  const head = new THREE.DirectionalLight(0xffffff, 0.7); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
+  root = new THREE.Group(); scene.add(root);
+  cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+  mats();
+  const ro = new ResizeObserver(resize); ro.observe(el); resize();
+  renderer.setAnimationLoop(frame);
+  hookPick();
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w / h < 0.8 ? 42 : 32; camera.updateProjectionMatrix();
+}
+
+// ---------------- loading ----------------
+export async function load(onProgress) {
+  const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
+  let res = null;
+  try { res = await fetch('ns.bin?v=2'); if (!res.ok) res = null; } catch (e) { res = null; }
+  if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
+    onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
+    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+  }
+  const total = +res.headers.get('content-length') || 10237888; let buf;
+  if (res.body && res.body.getReader) {
+    const rd = res.body.getReader(), chunks = []; let got = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.95, got / total)); }
+    buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
+  } else buf = await res.arrayBuffer();
+  let off = 0;
+  for (const p of meta.parts) {
+    const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6;
+    const idx = new Uint16Array(buf.slice(off, off + p.t * 6)); off += p.t * 6;
+    let attr = null; if (p.a) { attr = new Uint8Array(buf.slice(off, off + p.v * p.a)); off += p.v * p.a; if (off % 2) off++; }
+    const pos = new Float32Array(p.v * 3), s = [0, 1, 2].map(k => (p.hi[k] - p.lo[k]) / 65535);
+    for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.lo[k] + q[i * 3 + k] * s[k];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.computeVertexNormals(); g.computeBoundingBox();
+    const ln = p.n.toLowerCase();
+    const part = {id:p.id, name:p.n, c:p.c, geo:g, attr, side:/\bright\b/.test(ln) ? 'R' : /\bleft\b/.test(ln) ? 'L' : 'M', base:ln.replace(/\b(right|left)\b ?/g, '').trim()};
+    S.parts.push(part); S.byId[p.id] = part;
+  }
+  build();
+  const N = await (await fetch('nerves.json?v=2')).json(); S.N = N;
+  buildNerves(N); onProgress(1);
+  applyLayers(); emit('loaded');
+}
+const LAYER_OF = c => ({skin:'skin', bone:'bone', cartilage:'bone', connective:'muscle', muscle:'muscle', organ:'brain', wm:'brain', cbl:'brain', bs:'brain', deep:'brain', vent:'brain', cn2:'cranial', gyr:'brain'}[c] || 'bone');
+function build() {
+  for (const p of S.parts) {
+    let m;
+    if (p.c === 'skin') { m = MAT.skin; const n = p.geo.attributes.position.count; p.geo.setAttribute('ovc', new THREE.BufferAttribute(new Float32Array(n * 4), 4)); S.skin = p; }
+    else if (p.c === 'muscle') { m = surface(new THREE.MeshStandardMaterial({color:0xa2463c, roughness:0.55}), 'muscle'); }
+    else if (p.c === 'organ') m = MAT.eye;
+    else if (p.c === 'cartilage' || p.c === 'connective') m = MAT.cart;
+    else if (p.c === 'gyr') m = MAT.brain;
+    else m = MAT[p.c] || MAT.bone;
+    const mesh = new THREE.Mesh(p.geo, m); mesh.userData.part = p; p.mesh = mesh; p.layer = LAYER_OF(p.c);
+    if (p.c === 'skin') mesh.renderOrder = 5;
+    root.add(mesh); S.meshes.push(mesh);
+  }
+}
+
+// ---------------- nerves, cord, dura ----------------
+function tubeGeo(pts, r, tens = 0.35, seg) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(V3), false, 'centripetal', tens);
+  const len = curve.getLength(); const n = seg || Math.max(8, Math.min(220, Math.round(len * 2.2)));
+  const g = new THREE.TubeGeometry(curve, n, r, r > 0.15 ? 10 : 7, false);
+  const cnt = g.attributes.position.count; g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cnt * 3), 3));
+  return {g, curve, len, n};
+}
+export const GROUP_LAYER = {root:'root', spinal:'root', ramus:'ramus', plexus:'plexus', nerve:'nerve', cranial:'cranial', auto:'auto'};
+function buildNerves(N) {
+  for (const d of N.nerves) {
+    const t = tubeGeo(d.pts, d.r);
+    const mesh = new THREE.Mesh(t.g, MAT.nerve); mesh.userData.nerve = d;
+    const ob = {d, mesh, curve:t.curve, len:t.len, n:t.n, base:NCOL[d.g] || NCOL.nerve, state:null, layer:GROUP_LAYER[d.g] || 'nerve'};
+    S.nerves[d.k] = ob; S.nerveList.push(ob); root.add(mesh); paintNerve(ob);
+    if (d.drg) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), MAT.drg); s.scale.set(0.28, 0.2, 0.2); s.position.copy(V3(d.drg)); s.userData.nerve = d; s.userData.drg = 1; ob.drg = s; root.add(s); }
+  }
+  // the cord's centre line as a path for impulses (top = 0, conus = 1)
+  { const cc = new THREE.CatmullRomCurve3(N.cord.map(x => V3(x.p))); S.nerves.cordline = {d:{k:'cordline', n:'Spinal cord'}, curve:cc, len:cc.getLength(), n:1, base:[1, 1, 1]}; }
+  // spinal cord: elliptical tube with real enlargements, coloured per segment
+  const C = N.cord, ring = 18, pos = [], col = [], segv = [], idx = [];
+  const segs = Object.entries(N.seg).sort((a, b) => b[1].y - a[1].y);
+  for (let i = 0; i < C.length; i++) {
+    const p = V3(C[i].p), q = V3(C[Math.min(C.length - 1, i + 1)].p), o = V3(C[Math.max(0, i - 1)].p);
+    const tg = q.clone().sub(o).normalize(), x = new THREE.Vector3(1, 0, 0), z = new THREE.Vector3().crossVectors(x, tg).normalize().negate();
+    let si = 0; for (let k = 0; k < segs.length; k++) if (p.y <= segs[k][1].y + 0.0001) si = k;
+    for (let j = 0; j < ring; j++) {
+      const a = j / ring * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      // anterior median fissure and dorsal sulcus: a small notch front and back
+      const notch = 1 - 0.12 * Math.exp(-((a - Math.PI / 2) ** 2) * 40) - 0.06 * Math.exp(-((a - 3 * Math.PI / 2) ** 2) * 40);
+      pos.push(...p.clone().addScaledVector(x, c * C[i].w).addScaledVector(z, s * C[i].d * notch).toArray()); col.push(0.96, 0.94, 0.88); segv.push(si);
+    }
+  }
+  for (let i = 0; i < C.length - 1; i++) for (let j = 0; j < ring; j++) { const a = i * ring + j, b = i * ring + (j + 1) % ring, c = a + ring, d = b + ring; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  S.cord = new THREE.Mesh(g, MAT.cord); S.cord.userData.cord = 1; S.cordSeg = segv; S.segNames = segs.map(s => s[0]); root.add(S.cord);
+  // filum terminale and conus
+  const fil = tubeGeo(N.filum, 0.05); fil.g.attributes.color.array.fill(0.92); S.filum = new THREE.Mesh(fil.g, MAT.cord); root.add(S.filum);
+  // dura and arachnoid: translucent sac ending at S2
+  const D = N.dura, dp = [], di = [], rr = 20;
+  for (let i = 0; i < D.length; i++) { const p = V3(D[i].p); for (let j = 0; j < rr; j++) { const a = j / rr * Math.PI * 2; dp.push(p.x + Math.cos(a) * D[i].r, p.y, p.z + Math.sin(a) * D[i].r * 0.85); } }
+  for (let i = 0; i < D.length - 1; i++) for (let j = 0; j < rr; j++) { const a = i * rr + j, b = i * rr + (j + 1) % rr; di.push(a, a + rr, b, b, a + rr, b + rr); }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3)); dg.setIndex(di); dg.computeVertexNormals();
+  S.dura = new THREE.Mesh(dg, MAT.dura); S.dura.renderOrder = 4; root.add(S.dura);
+}
+// colour a nerve tube along its length: state = {from:0..1 (fraction), col:[r,g,b]} list, or null for normal
+export function paintNerve(ob) {
+  const c = ob.mesh.geometry.attributes.color, segs = ob.n + 1, rs = c.count / segs;
+  for (let i = 0; i < segs; i++) {
+    const u = i / ob.n; let col = ob.base;
+    if (S.hl.has(ob.d.k)) col = STATE_COL.hl;
+    if (ob.state) for (const s of ob.state) if (u >= s.from && u <= (s.to ?? 1)) col = s.col;
+    for (let j = 0; j < rs; j++) c.setXYZ(i * rs + j, col[0], col[1], col[2]);
+  }
+  c.needsUpdate = true;
+}
+export function setNerveState(key, state) { const ob = S.nerves[key]; if (!ob) return; ob.state = state; paintNerve(ob); }
+export function clearNerveStates() { for (const ob of S.nerveList) if (ob.state) { ob.state = null; paintNerve(ob); } }
+export function highlight(keys) {
+  const old = [...S.hl]; S.hl = new Set(keys || []);
+  for (const k of new Set([...old, ...S.hl])) if (S.nerves[k]) paintNerve(S.nerves[k]);
+}
+export function paintCord(fn) {   // fn(segName) -> [r,g,b] or null
+  const c = S.cord.geometry.attributes.color;
+  for (let i = 0; i < c.count; i++) { const k = S.segNames[S.cordSeg[i]], v = fn ? fn(k) : null; const col = v || [0.96, 0.94, 0.88]; c.setXYZ(i, col[0], col[1], col[2]); }
+  c.needsUpdate = true;
+}
+
+// ---------------- layers and visibility ----------------
+export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers'); }
+export function applyLayers() {
+  for (const m of S.meshes) m.visible = (!!S.layer[m.userData.part.layer] || !!S.showParts?.has(m.userData.part)) && !S.hiddenParts?.has(m.userData.part.id);
+  for (const ob of S.nerveList) { const v = !!S.layer[ob.layer]; ob.mesh.visible = v; if (ob.drg) ob.drg.visible = v; }
+  if (S.cord) { S.cord.visible = S.filum.visible = S.layer.cord; S.dura.visible = S.layer.cord && !S.noDura; }
+  MAT.skin.opacity = S.see ? 0.28 : 1; MAT.skin.depthWrite = !S.see; MAT.skin.needsUpdate = true;
+  for (const k of ['bone', 'cart']) { MAT[k].opacity = S.ghost ? 0.22 : 1; MAT[k].depthWrite = !S.ghost; }
+}
+export function setSee(v) { S.see = v; applyLayers(); }
+export function setGhost(v) { S.ghost = v; applyLayers(); }
+// skin overlay colours: fn(vertexIndex, dermIdx, cutIdx) -> [r,g,b,a]
+export function paintSkin(fn) {
+  const p = S.skin, a = p.geo.attributes.ovc, n = a.count, at = p.attr;
+  const pos = p.geo.attributes.position.array;
+  for (let i = 0; i < n; i++) { const c = fn ? fn(i, at[i * 3], at[i * 3 + 1], at[i * 3 + 2], pos[i * 3] < 0 ? 'R' : 'L') : null; if (c) a.setXYZW(i, c[0], c[1], c[2], c[3] ?? 1); else a.setXYZW(i, 0, 0, 0, 0); }
+  a.needsUpdate = true; U.uOver.value = fn ? 1 : 0;
+}
+export function paintMuscles(fn) {   // fn(part) -> hex colour or null
+  for (const p of S.parts) if (p.c === 'muscle') { const c = fn ? fn(p) : null; p.mesh.material.color.set(c ?? 0xa2463c); }
+}
+
+// ---------------- cut plane ----------------
+export function setCut(on, normal, d) {
+  S.cut.on = on; if (normal) S.cut.n.copy(normal); if (d != null) S.cut.d = d;
+  cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d;
+  const planes = on ? [cutPlane] : [];
+  for (const m of S.meshes) if (m.userData.part.c !== 'gyr' || true) { m.material.clippingPlanes = planes; m.material.clipShadows = true; }
+  for (const k of ['skin', 'bone', 'cart', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }
+  MAT.dura.clippingPlanes = planes; MAT.dura.needsUpdate = true;
+}
+
+// ---------------- camera ----------------
+let tween = null;
+export function flyTo(target, dist, dir, ms = 900) {
+  const d = (dir || new THREE.Vector3(0, 0.05, 1)).clone().normalize();
+  tween = {t0:performance.now(), ms, ft:controls.target.clone(), fp:camera.position.clone(), tt:target.clone(), tp:target.clone().add(d.multiplyScalar(dist))};
+}
+export function project(p) {
+  const v = p.clone().project(camera), w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  return {x:(v.x + 1) / 2 * w, y:(1 - v.y) / 2 * h, behind:v.z > 1};
+}
+
+// ---------------- impulses ----------------
+// a glowing packet that runs along a list of nerve keys (each optionally reversed); kind 'm' motor (cyan), 's' sensory (gold)
+export function impulse(route, kind = 'm', speed = 60, opts = {}) {
+  const segs = route.map(r => { const ob = S.nerves[r.k || r]; return ob ? {ob, rev:!!r.rev, upto:r.upto ?? 1, from:r.from ?? 0} : null; }).filter(Boolean);
+  if (!segs.length) return;
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(opts.size || 0.32, 12, 8), kind === 's' ? MAT.pulseS : MAT.pulse); mesh.renderOrder = 20;
+  const glow = new THREE.Mesh(new THREE.SphereGeometry((opts.size || 0.32) * 2.6, 12, 8), new THREE.MeshBasicMaterial({color:kind === 's' ? 0xffb02e : 0x2ee6ff, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false}));
+  mesh.add(glow); root.add(mesh);
+  S.pulses.push({segs, i:0, u:0, mesh, speed, block:opts.block, onEnd:opts.onEnd, delay:opts.delay || 0, t0:performance.now()});
+}
+function stepPulses(dt) {
+  for (const p of [...S.pulses]) {
+    if (performance.now() - p.t0 < p.delay) { p.mesh.visible = false; continue; } p.mesh.visible = true;
+    const s = p.segs[p.i]; const span = (s.upto - s.from) * s.ob.len; p.u += dt * p.speed / Math.max(span, 0.5);
+    if (p.block && p.block.k === s.ob.d.k) {
+      const at = s.rev ? 1 - p.block.u : p.block.u; const frac = (at - s.from) / (s.upto - s.from);
+      if (p.u >= frac) { p.u = frac; p.stuck = (p.stuck || 0) + dt; p.mesh.scale.setScalar(1 + Math.sin(p.stuck * 20) * 0.4); if (p.stuck > 0.9) { kill(p); continue; } }
+    }
+    if (p.u >= 1) { p.i++; p.u = 0; if (p.i >= p.segs.length) { kill(p); p.onEnd && p.onEnd(); continue; } }
+    const ss = p.segs[p.i]; let u = ss.from + (ss.upto - ss.from) * p.u; if (ss.rev) u = 1 - u;
+    p.mesh.position.copy(ss.ob.curve.getPointAt(Math.min(1, Math.max(0, u))));
+  }
+}
+function kill(p) { root.remove(p.mesh); p.mesh.geometry.dispose(); S.pulses.splice(S.pulses.indexOf(p), 1); }
+export function clearPulses() { for (const p of [...S.pulses]) kill(p); }
+
+// ---------------- markers ----------------
+const marks = [];
+export function mark(pos, col = 0xff3b30, r = 0.7, pulse = true) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.55, depthTest:false, blending:THREE.AdditiveBlending}));
+  m.position.copy(pos); m.renderOrder = 30; m.userData.pulse = pulse; root.add(m); marks.push(m); return m;
+}
+export function clearMarks() { for (const m of marks) root.remove(m); marks.length = 0; }
+
+// ---------------- picking ----------------
+function hookPick() {
+  const el = renderer.domElement; let down = null;
+  el.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY, t:performance.now()}; });
+  el.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6 || performance.now() - down.t > 600) return;
+    const r = el.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    raycaster.setFromCamera(m, camera); raycaster.params.Mesh = {};
+    const objs = [];
+    for (const ob of S.nerveList) if (ob.mesh.visible) objs.push(ob.mesh);
+    if (S.cord.visible) objs.push(S.cord);
+    for (const mm of S.meshes) if (mm.visible && (mm.userData.part.c !== 'skin' || !S.see)) objs.push(mm);
+    let hits = raycaster.intersectObjects(objs, false);
+    if (S.cut.on) hits = hits.filter(h => cutPlane.distanceToPoint(h.point) >= -0.01 || h.object.userData.nerve || h.object.userData.cord);
+    if (!hits.length) { emit('pick', null); return; }
+    // nerves are thin: prefer a nerve hit if it is close behind the first surface
+    const h0 = hits[0]; const nh = hits.find(h => (h.object.userData.nerve || h.object.userData.cord) && h.distance - h0.distance < 1.2);
+    const h = nh || h0; emit('pick', {hit:h, nerve:h.object.userData.nerve, cord:h.object.userData.cord, part:h.object.userData.part, point:h.point, face:h.face, e});
+  });
+}
+export function skinAttrAt(face) { const a = S.skin.attr, p = S.skin.geo.attributes.position.array; return {derm:a[face.a * 3], cut:a[face.a * 3 + 1], dist:a[face.a * 3 + 2], side:p[face.a * 3] < 0 ? 'R' : 'L'}; }
+
+// ---------------- frame ----------------
+const listeners = [];
+export const onFrame = f => listeners.push(f);
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta()); U.uT.value += dt;
+  if (tween) {
+    const k = Math.min(1, (performance.now() - tween.t0) / tween.ms), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    controls.target.lerpVectors(tween.ft, tween.tt, e); camera.position.lerpVectors(tween.fp, tween.tp, e); if (k >= 1) tween = null;
+  }
+  for (const m of marks) if (m.userData.pulse) m.material.opacity = 0.35 + 0.3 * Math.sin(U.uT.value * 5);
+  stepPulses(dt); for (const f of listeners) f(dt);
+  controls.update(); renderer.render(scene, camera);
+}
+export function nerveAt(key, u) { const ob = S.nerves[key]; return ob ? ob.curve.getPointAt(Math.min(1, Math.max(0, u))) : null; }
+export function centerOf(keys) { const b = new THREE.Box3(); for (const k of keys) { const ob = S.nerves[k]; if (ob) b.expandByObject(ob.mesh); } return b; }
