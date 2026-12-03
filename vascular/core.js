@@ -7,7 +7,7 @@ import {OrbitControls} from './OrbitControls.js?v=2';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
-  hr:72, amp:1, pwv:260, flowOn:true, speed:1, see:1, colours:'real', les:[], dev:{}, hl:new Set(), shock:{mottle:0, pale:0, flush:0, cyan:0},
+  hr:72, amp:1, pwv:260, flowOn:true, speed:1, see:2, colours:'real', les:[], dev:{}, hl:new Set(), shock:{mottle:0, pale:0, flush:0, cyan:0},
   pulseMarks:[], t:0, paused:false, beatPhase:0, sbp:120, dbp:75, terr:false};
 export const LAYERS = [
   {id:'skin', name:'Skin', on:true},
@@ -733,7 +733,11 @@ function hookPick() {
     const r = el.getBoundingClientRect(); const m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     raycaster.setFromCamera(m, camera);
     const cands = [...S.pulseMarks.filter(x => x.visible), ...S.ves.filter(o => o.mesh.visible).map(o => o.mesh), ...S.parts.filter(p => p.mesh && p.mesh.visible && ['organ', 'heart', 'cor', 'brain', 'pa', 'pv'].includes(p.c)).map(p => p.mesh)];
-    const hit = raycaster.intersectObjects(cands, false)[0];
+    let hit = raycaster.intersectObjects(cands, false)[0];
+    if (!hit) {   // nothing vascular under the finger: bones, cartilage, lungs or the skin
+      const more = S.parts.filter(p => p.mesh && p.mesh.visible && (['bone', 'cart', 'lung', 'eye'].includes(p.c) || (p.c === 'skin' && S.see === 0))).map(p => p.mesh);
+      hit = raycaster.intersectObjects(more, false)[0];
+    }
     emit('pick', hit ? {pulse:hit.object.userData.pulse, ves:hit.object.userData.ves, part:hit.object.userData.part, point:hit.point} : null);
   });
 }

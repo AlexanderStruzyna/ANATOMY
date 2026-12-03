@@ -93,7 +93,7 @@ function buildTools() {
   for (const k of VIEW_BTNS) { const b = h('button', {class:'btn', 'data-v':k}, VIEWS[k].n); b.onclick = () => goView(k); vb.appendChild(b); }
   const t = $('#tools');
   const skinNames = ['Skin: solid', 'Skin: see-through', 'Skin: off'];
-  t.appendChild(toolBtn(skinNames[S.see], null, b => { C.setSee((S.see + 1) % 3); b.textContent = skinNames[S.see]; }));
+  t.appendChild(toolBtn(skinNames[S.see], null, b => { C.setSee((S.see + 2) % 3); b.textContent = skinNames[S.see]; }));
   t.appendChild(toolBtn('Blood flow', S.flowOn, b => { S.flowOn = !S.flowOn; b.setAttribute('aria-pressed', S.flowOn); setGlass(); }));
   t.appendChild(toolBtn('Names', UI.labelsOn, b => { UI.labelsOn = !UI.labelsOn; b.setAttribute('aria-pressed', UI.labelsOn); }));
   t.appendChild(toolBtn('Pulse points', false, b => { C.showPulses(!S.showPulses); b.setAttribute('aria-pressed', S.showPulses); gradePulses(); }));
@@ -116,39 +116,80 @@ function keyBox() {
 }
 
 // ---------------- picking and the info card ----------------
-function infoCard(ob, point) {
+// Anything tapped (vessel, organ, bone, pulse point) opens a movable, resizable card with what it is, a tidbit,
+// and a real image where there is one; the camera flies to the best view of it.
+const baseKey = k => k.replace(/_[RL]$/, '').replace(/\d+$/, '');
+function figure(im) { return im ? `<figure><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"><figcaption>${esc(im.cap)} · <a href="${esc(im.page)}" target="_blank" rel="noopener">${esc(im.credit)}</a></figcaption></figure>` : ''; }
+function focusVessel(ob) {
+  const P = ob.P, mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < ob.n; i++) for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], P[i * 3 + j]); mx[j] = Math.max(mx[j], P[i * 3 + j]); }
+  const c = mn.map((v, j) => (v + mx[j]) / 2), sz = Math.max(...mx.map((v, j) => v - mn[j]));
+  const grow = Math.max(0, (7 - sz) / 2); for (let j = 0; j < 3; j++) { mn[j] -= grow; mx[j] += grow; }
+  const side = Math.abs(c[0]) > 1.2 ? Math.sign(c[0]) : 0;
+  const back = c[2] < 4.5 && c[1] > 60 && c[1] < 140;   // gluteal, intercostal, scapular, occipital vessels: view from behind
+  const dir = [side * 0.55, 0.22, back ? -0.95 : 0.95];
+  if (ob.cereb || /sinus|bridging|Galen|Labb|Trolard|cerebral vein|meningeal/.test(ob.name)) dir[1] = 0.45;
+  if (S.see === 0) C.setSee(1);
+  C.frameBox(mn, mx, dir, 1.35);
+}
+function focusPart(p) {
+  const g = p.geo || p.mesh?.geometry; if (!g) return; g.computeBoundingBox?.(); const b = g.boundingBox; if (!b) return;
+  const c = b.getCenter(new THREE.Vector3());
+  C.frameBox(b.min.toArray(), b.max.toArray(), [Math.abs(c.x) > 2 ? Math.sign(c.x) * 0.5 : 0.25, 0.25, c.z < 4 ? -0.95 : 0.95], 1.25);
+}
+function infoCard(ob, point, fly = true) {
   const inf = infoFor(ob.k) || {};
   const f = ob.kind === 'a' ? Math.round(C.minFlow(ob.k) * 100) : null;
-  const pb = $('#pick .pb');
+  const eb = popup('popI', ob.name);
   const kids = ob.children.filter(c => c.dir === 'out').map(c => shortName(c.name));
   const trib = ob.children.filter(c => c.dir === 'in').map(c => shortName(c.name));
-  pb.innerHTML = `<h3>${esc(ob.name)}</h3><p class="small">${ob.kind === 'a' ? 'Artery' : ob.kind === 'p' ? 'Portal venous system' : 'Vein'}${ob.mesh && ob.mesh_real ? '' : ''}${ob.p ? ' · from ' + esc(shortName(ob.p.name)) : ''}</p>
+  const dia = (ob.R[Math.floor(ob.n / 2)] * 20 / (ob.mesh?.userData?.big ? 1 : 1.25)).toFixed(1);
+  const kind = ob.kind === 'a' ? 'Artery' : ob.kind === 'p' ? 'Portal venous system' : 'Vein';
+  eb.innerHTML = `<p class="small">${kind}${ob.p ? ' · ' + (ob.kind === 'a' ? 'branch of the ' : 'drains into the ') + esc(shortName(ob.p.name).toLowerCase()) : ''} · about ${dia} mm wide, ${Math.round(ob.len)} cm long in this model</p>
     ${inf.d ? `<p>${esc(inf.d)}</p>` : ''}${inf.c ? `<p><b>Clinical:</b> ${esc(inf.c)}</p>` : ''}
+    ${inf.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}
+    ${figure(IMGV[baseKey(ob.k)] || IMGV[ob.k])}
     ${kids.length ? `<p class="small">Branches: ${esc(kids.join(', '))}</p>` : ''}${trib.length ? `<p class="small">Receives: ${esc(trib.join(', '))}</p>` : ''}
     ${f != null ? `<p class="small">Flow now: <b>${f}%</b> of normal</p>` : ob.cong ? `<p class="small">Outflow blocked: congested</p>` : ''}`;
   const row = h('div', {class:'bar'});
   row.appendChild(toolBtn('Cross-section', null, () => openXsec(ob.k, nearestU(ob, point))));
   row.appendChild(toolBtn(ob.kind === 'a' ? 'Show what it feeds' : 'Show what drains into it', null, () => { const set = treeOf(ob); C.setHighlight([...set]); }));
+  row.appendChild(toolBtn('Best view', null, () => focusVessel(ob)));
   row.appendChild(toolBtn('Clear highlight', null, () => C.setHighlight(UI.caseHl || [])));
-  pb.appendChild(row);
-  $('#pick').style.display = 'block';
+  eb.appendChild(row);
+  if (fly) focusVessel(ob);
 }
 function nearestU(ob, p) { if (!p) return 0.5; let best = 1e9, bi = 0; for (let i = 0; i < ob.n; i++) { const d = (ob.P[i * 3] - p.x) ** 2 + (ob.P[i * 3 + 1] - p.y) ** 2 + (ob.P[i * 3 + 2] - p.z) ** 2; if (d < best) { best = d; bi = i; } } return bi / (ob.n - 1); }
 function treeOf(ob) { const s = new Set([ob.k]); const walk = o => { for (const c of o.children) if ((ob.dir === 'out') === (c.dir === 'out')) { s.add(c.k); walk(c); } }; walk(ob); return s; }
 function partCard(p) {
-  const pb = $('#pick .pb');
-  const T = {organ:p.art ? `Arterial supply: ${shortName(S.vk[p.art]?.name || p.art)}. Flow now ${Math.round(C.minFlow(p.art) * 100)}%.` : '', heart:'The heart muscle is coloured by its coronary supply: dusky = ischaemic.', brain:'Cerebral cortex. Turn on "Brain territories" to see which artery supplies each area.', pa:INFO.pa.d + ' ' + INFO.pa.c, pv:INFO.pv.d, cor:INFO.cor.d + ' ' + INFO.cor.c};
-  pb.innerHTML = `<h3>${esc(p.n)}</h3><p>${esc(T[p.c] || '')}</p>`;
-  $('#pick').style.display = 'block';
+  const inf = partInfo(p);
+  const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is coloured by its coronary supply: dusky = ischaemic.</p>' : p.c === 'brain' ? '<p class="small">Turn on "Brain territories" to see which artery supplies each area.</p>' : '';
+  const eb = popup('popI', p.n.replace(/^./, c => c.toUpperCase()));
+  eb.innerHTML = `<p class="small">${esc(inf.kind)}</p>${inf.d ? `<p>${esc(inf.d)}</p>` : ''}${inf.c ? `<p><b>Clinical:</b> ${esc(inf.c)}</p>` : ''}${inf.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}${live}${figure(inf.img)}`;
+  const row = h('div', {class:'bar'}); row.appendChild(toolBtn('Best view', null, () => focusPart(p))); eb.appendChild(row);
+  focusPart(p);
 }
 function pulseCard(pl) {
   const g = C.pulseGrade(pl.k, pl.side), f = C.minFlow(pl.vk);
   const G = ['0 (absent)', '1+ (weak, thready)', '2+ (normal)', '3+ (bounding)'][g];
-  const pb = $('#pick .pb');
-  pb.innerHTML = `<h3>${pl.side === 'R' ? 'Right' : 'Left'} ${esc(pl.n.toLowerCase())} pulse</h3><p>Palpation: <b>${G}</b></p><p class="small">${esc(PULSE_HOW[pl.k] || '')}</p>`;
-  const row = h('div', {class:'bar'}); row.appendChild(toolBtn('🔊 Doppler', null, () => playDoppler(dopplerKind(g, f), S.hr))); pb.appendChild(row);
-  $('#pick').style.display = 'block';
+  const eb = popup('popI', `${pl.side === 'R' ? 'Right' : 'Left'} ${pl.n.toLowerCase()} pulse`);
+  eb.innerHTML = `<p>Palpation: <b>${G}</b></p><p class="small">${esc(PULSE_HOW[pl.k] || '')}</p>${PULSE_TIP[pl.k] ? `<div class="tb"><b>Tidbit:</b> ${esc(PULSE_TIP[pl.k])}</div>` : ''}`;
+  const row = h('div', {class:'bar'}); row.appendChild(toolBtn('🔊 Doppler', null, () => playDoppler(dopplerKind(g, f), S.hr)));
+  const ob = S.vk[pl.vk]; if (ob) row.appendChild(toolBtn('About the ' + shortName(ob.name).toLowerCase(), null, () => infoCard(ob, null)));
+  eb.appendChild(row);
 }
+const PULSE_TIP = {
+  carotid:'A palpable carotid pulse means a systolic pressure of roughly 60 mmHg or more; the old "radial 80, femoral 70, carotid 60" rule is unreliable, so use an arterial line when it matters.',
+  radial:'Do an Allen test (or ultrasound) before radial arterial lines or radial access, and never cannulate both radials and the ulnar on one side.',
+  femoral:'NAVEL from lateral to medial: Nerve, Artery, Vein, Empty space, Lymphatics. The vein is medial to the pulse: aim there for a femoral central line.',
+  dp:'Absent in about 8–10% of healthy people, so always check the posterior tibial too before calling a foot pulseless.',
+  pt:'The most reliable foot pulse; an absent posterior tibial pulse is a stronger sign of peripheral arterial disease than an absent dorsalis pedis.',
+  popliteal:'An easily felt, wide popliteal pulse suggests a popliteal aneurysm: check the other side, as half are bilateral.',
+  brachial:'Pulse of choice in infants. In adults it is where the BP cuff listens for the Korotkoff sounds.',
+  axillary:'Axillary artery injury follows shoulder dislocation and proximal humerus fractures in older patients: check the radial pulse after reduction.',
+  temporal:'A tender, thickened, pulseless temporal artery in someone over 50 with headache and jaw claudication is giant cell arteritis until proven otherwise.',
+  facial:'Often palpable even when peripheral pulses are faint, because it is close to the aortic arch.', ulnar:'The dominant supply of the superficial palmar arch: that is why the Allen test checks it before radial lines.',
+};
 const PULSE_HOW = {
   carotid:'Medial to sternocleidomastoid at the level of the thyroid cartilage. One side at a time; it is the pulse to check in cardiac arrest (no more than 10 seconds).',
   temporal:'Just in front of the tragus of the ear.', facial:'Where the artery crosses the lower border of the mandible in front of masseter.',
@@ -160,10 +201,9 @@ const PULSE_HOW = {
   pt:'Behind the medial malleolus, halfway to the Achilles tendon.', dp:'On the top of the foot lateral to the extensor hallucis longus tendon; congenitally absent in some people.',
 };
 C.on('pick', hit => {
-  if (!hit) { $('#pick').style.display = 'none'; return; }
+  if (!hit) return;
   if (hit.pulse) pulseCard(hit.pulse); else if (hit.ves) infoCard(hit.ves, hit.point); else if (hit.part) partCard(hit.part);
 });
-$('#pick .x').onclick = () => { $('#pick').style.display = 'none'; };
 
 // ---------------- popups (drag, resize, minimise) ----------------
 function popup(id, title) {
@@ -423,8 +463,6 @@ function vesselBtn(ob) {
   const b = h('button', {class:'btn sm'}, esc(ob.name));
   b.onclick = () => {
     C.setHighlight([ob.k]); const i = Math.floor(ob.n / 2); const p = new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]);
-    const L = Math.max(14, ob.len * 1.6); if (S.see === 0) C.setSee(1);
-    C.flyTo(p.toArray(), p.clone().add(new THREE.Vector3(ob.side === 'L' ? L * 0.3 : ob.side === 'R' ? -L * 0.3 : 0, L * 0.1, L)).toArray());
     infoCard(ob, p); if (innerWidth < 960) stage.scrollIntoView({behavior:'smooth'});
   };
   return b;

@@ -258,6 +258,8 @@ ivt, _ = nearest_on('ivc', np.array([-1.6, 119.0, 11.6]))
 for k, nm, pts in [('rhv', 'Right hepatic vein', [[-8.6, 114.6, 9.2], [-5.6, 117.2, 10.4]]), ('mhv', 'Middle hepatic vein', [[-4.0, 113.6, 15.0], [-2.8, 117.2, 12.8]]), ('lhv', 'Left hepatic vein', [[2.0, 115.0, 15.0], [-0.4, 117.8, 12.8]])]:
     add(k, nm, 'v', [np.array(p) for p in pts] + [ivt], [0.14, 0.26], 'ivc', 'M')
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'more.py')).read())
+
 # ---------------- tree bookkeeping ----------------
 KEYS = list(V)
 def resample(p, r, step=0.5):
