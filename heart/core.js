@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=17';
+import {OrbitControls} from './OrbitControls.js?v=19';
 export {THREE};
 
 export const LAYERS = [
@@ -29,7 +29,7 @@ export const U = {
   uT:{value:0}, uA:{value:0}, uV:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
   uEff:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
   uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0},
-  uSee:{value:0}, uSept:{value:0}, uCon:{value:1}, uPaceA:{value:new THREE.Vector4(0,0,0,99)}, uPaceV:{value:new THREE.Vector4(0,0,0,99)}, uPaceL:{value:new THREE.Vector4(0,0,0,99)}, uAVo:{value:1}, uSLo:{value:0}, uMRg:{value:0}, uTRg:{value:0}, aR:{value:new THREE.Vector3()}, nR:{value:new THREE.Vector3()}, aL:{value:new THREE.Vector3()}, nL:{value:new THREE.Vector3()}, pvC:{value:new THREE.Vector3()}, pvN:{value:new THREE.Vector3()},
+  uSee:{value:0}, uSept:{value:0}, uCon:{value:1}, uPaceA:{value:new THREE.Vector4(0,0,0,99)}, uPaceV:{value:new THREE.Vector4(0,0,0,99)}, uPaceL:{value:new THREE.Vector4(0,0,0,99)}, uAVo:{value:1}, uSLo:{value:0}, uMRg:{value:0}, uTRg:{value:0}, uMSt:{value:0}, uMVP:{value:0}, uMVR:{value:0}, aR:{value:new THREE.Vector3()}, nR:{value:new THREE.Vector3()}, aL:{value:new THREE.Vector3()}, nL:{value:new THREE.Vector3()}, pvC:{value:new THREE.Vector3()}, pvN:{value:new THREE.Vector3()},
   cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
   apex:{value:new THREE.Vector3()}, avc:{value:new THREE.Vector3()}, avn:{value:new THREE.Vector3()}, sn:{value:new THREE.Vector3()}, sc:{value:new THREE.Vector3()},
 };
@@ -46,14 +46,17 @@ const CAP = {wall:0x8a2a22, pap:0x8a2a22, cor:0x4a0c0c, vein:0x24142e, aorta:0x4
 const DEFORM = `
 uniform float uT,uA,uV,uEff,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
 attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;
-uniform float uAVo,uSLo,uMRg,uTRg; uniform vec3 aR,nR,aL,nL,pvC,pvN;
+uniform float uAVo,uSLo,uMRg,uTRg,uMSt,uMVP,uMVR; uniform vec3 aR,nR,aL,nL,pvC,pvN;
 // valve leaflets: AV valves swing open into the ventricle in diastole and meet (coapt) in systole; semilunar cusps open toward the wall in systole
 vec3 leaf(vec3 p, vec3 a, vec3 n, float o, float R){ vec3 rel=p-a; float h=dot(rel,n); vec3 rad=rel-n*h; float r=length(rad)+1e-4;
   float w=smoothstep(-0.3,1.4,h)*(1.0-smoothstep(R,R+1.4,r)); return (rad/r)*w*(o*0.75-0.22*(1.0-o)) + n*w*(o*0.35-0.18*(1.0-o)); }
 vec3 valveMove(vec3 p){
   float dR=distance(p,aR), dL=distance(p,aL), dP=distance(p,pvC);
   if(dR<dL && dR<dP) return leaf(p,aR,nR,max(uAVo,uTRg),1.4);
-  if(dL<dP) return leaf(p,aL,nL,max(uAVo,uMRg),1.3);
+  if(dL<dP){ // mitral: stenosis limits opening (fused commissures); prolapse billows the leaflet bellies into the LA in systole; a prosthesis pushes them aside
+    float o=mix(max(uAVo,uMRg)*(1.0-0.75*uMSt),1.0,uMVR); vec3 d=leaf(p,aL,nL,o,1.3);
+    vec3 rel=p-aL; float h=dot(rel,nL); float r=length(rel-nL*h); float w=smoothstep(-0.3,1.0,h)*smoothstep(0.15,0.6,r)*(1.0-smoothstep(1.0,1.6,r));
+    return d - nL*w*uMVP*(1.0-o)*0.75; }
   return leaf(p,pvC,pvN,uSLo,0.9);
 }
 vec4 chw(vec3 p){ vec4 d=vec4(distance(p,cRA),distance(p,cRV),distance(p,cLA),distance(p,cLV)); vec4 w=exp(-d*d/7.0); return w/(w.x+w.y+w.z+w.w+1e-4); }
@@ -287,7 +290,7 @@ function addAorticValve() {
 // open the aortic cusps toward the wall in systole (open 0..1), stiff and calcified with stenosis
 export function setAorticOpen(open) {
   const A = S.aortic; if (!A) return;
-  const o = open * (1 - 0.8 * A.stenosis);
+  const o = Math.max(open * (1 - 0.8 * A.stenosis), 0.24 * (A.regurg || 0));   // regurgitant cusps never meet in the middle
   for (const m of A.cusps) {
     const pos = m.geometry.attributes.position, b = m.geometry.userData.base;
     for (let i = 0; i < pos.count; i++) {

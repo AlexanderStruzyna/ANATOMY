@@ -57,6 +57,11 @@ export const PROF = {
   hfref:P({s1:0.7, s3:1, m:[{l:'mr', g:3}], txt:'S3 gallop ("Ken-tuck-y") at the apex from rapid filling of a dilated LV, and functional MR (the annulus is stretched). Displaced apex beat.'}),
   hcm:P({s4:0.9, m:[{l:'hcm', g:3, pk:0.55}, {l:'mr', g:1}], txt:'Harsh systolic murmur at the left sternal border that gets LOUDER with Valsalva or standing and softer with squatting or handgrip: the opposite of AS. S4 from the thick LV.'}),
   as:P({a2:0.2, split:'para', s4:0.8, ec:0.6, m:[{l:'as', g:4, pk:0.65}], txt:'Severe AS: harsh, late-peaking diamond murmur at the right upper sternal border radiating to the carotids; soft or single S2 (the stiff valve barely closes), S4. The later the peak and the softer A2, the tighter the stenosis.'}),
+  ms:P({s1:1.45, os:1, p2:1.5, m:[{l:'ms', g:3}], txt:'Loud S1 (the valve is held wide open until the ventricle slams it shut), an opening snap just after S2, then a low rumble. In AF there is no presystolic accentuation (no atrial kick). Loud P2 from pulmonary hypertension.'}),
+  ar:P({a2:0.7, s3:0.35, m:[{l:'ar', g:3}, {l:'flow', g:2, at:'aortic', name:'Systolic flow murmur', shape:'ejection murmur from the huge stroke volume, not stenosis'}, {l:'ms', g:1, name:'Austin Flint rumble', shape:'low mid-diastolic rumble at the apex: the regurgitant jet shakes the anterior mitral leaflet. No opening snap'}], txt:'High-pitched early diastolic decrescendo murmur down the left sternal border, best sitting forward with the breath held out; a systolic flow murmur and an apical Austin Flint rumble.'}),
+  aoendo:P({s1:0.55, a2:0.6, s3:0.7, m:[{l:'ar', g:2, len:0.32, name:'Acute aortic regurgitation', shape:'SHORT, soft early diastolic murmur: the LV and aortic diastolic pressures meet quickly'}], txt:'Soft S1 (the high LV pressure shuts the mitral valve early), a short soft diastolic murmur and an S3. The quieter and shorter the murmur in acute AR, the sicker the patient.'}),
+  mvp:P({m:[{l:'mvp', g:2}], txt:'Mid-systolic click, then a late systolic murmur at the apex. Stand the patient up or ask them to strain: the click moves earlier and the murmur lengthens. Squat: the click moves later.'}),
+  pvt:P({pv:0.22, p2:1.5, m:[{l:'ms', g:2, name:'Obstructed prosthesis', shape:'diastolic rumble across the jammed valve'}], txt:'The crisp metallic clicks of the mechanical valve are muffled: a leaflet is stuck. New murmur, pulmonary oedema.'}),
   pericarditis:P({rub:1, txt:'Pericardial friction rub: a scratchy, leathery sound with up to three parts per beat (atrial systole, ventricular systole, early diastole). Loudest at the left lower sternal border, sitting forward, breath held out. It comes and goes.'}),
   afrvr:P({s4:0, txt:'Irregularly irregular rhythm with a varying S1 (each beat fills a different amount). There is never an S4 in AF: no atrial kick.'}),
   svt:P({txt:'Very fast, regular sounds with a constant S1. Diastole is so short that S1 and S2 almost alternate evenly ("tic-tac").'}),
@@ -108,6 +113,11 @@ const TXFIX = {
   mrpap:[[/surg/i, {m:[{l:'amr', g:1}], s3:0.3, txt:'After urgent surgery the regurgitation is (mostly) fixed.'}]],
   dissection:[[/surg/i, {m:[], txt:'After surgical repair of the root the AR murmur is gone.'}]],
   cshock:[[/balloon|Impella/i, {s3:0.6}]],
+  ms:[[/valvuloplasty/i, {s1:1.15, os:0.5, p2:1.15, m:[{l:'ms', g:1}], txt:'After valvuloplasty: the rumble is short and soft and the opening snap fainter.'}], [/replacement/i, {s1:0.6, os:0, p2:1.1, pv:1, m:[], txt:'Crisp metallic clicks of the mechanical mitral valve: closing with S1, opening just after S2. Muffled clicks would mean thrombosis.'}]],
+  ar:[[/replacement/i, {a2:0.9, s3:0, m:[{l:'flow', g:1, at:'aortic'}], txt:'After valve replacement: the diastolic murmur has gone.'}]],
+  aoendo:[[/replacement/i, {s1:1, a2:0.9, s3:0, m:[], txt:'After valve replacement: no diastolic murmur.'}]],
+  mvp:[[/repair/i, {m:[], txt:'After repair: no click and no murmur.'}]],
+  pvt:[[/thromboly/i, {pv:1, p2:1.1, m:[], txt:'Thrombus dissolved: the valve clicks are crisp again.'}]],
   pah:[[/nitric/i, {p2:1.5}]],
   antstemi:[[/PCI|stent/i, {s4:0.2, s1:0.9}]], infstemi:[[/PCI|stent/i, {s4:0.2}]], latstemi:[[/PCI|stent/i, {s4:0.2}]],
 };
@@ -189,7 +199,7 @@ function beat(b, eng, at) {
   if (pf.s4 && b.p != null && pr > 0.12 && !irr) { const t = b.p + 0.1, g = 0.3 * pf.s4 * wSide * lld * muf; thump(at(t), 48, 0.065, g, 98); log(t, t + 0.065, 'th', g, 'S4'); }
   if (pf.ec) { const t = tS1 + 0.07, g = 0.25 * pf.ec * W.ec[site] * muf; click(at(t), 900, g); log(t, t + 0.02, 'cl', g, 'click'); }
   if (pf.os) { const t = tA2 + 0.075, g = 0.3 * pf.os * W.os[site] * lld * muf; click(at(t), 520, g, 0.03); log(t, t + 0.03, 'cl', g, 'OS'); }
-  if (pf.pv) { const g = 0.35 * pf.pv * W.pv[site] * muf; click(at(tS1 - 0.01), 2600, g, 0.016); click(at(tA2), 2900, g * 1.1, 0.016); log(tS1 - 0.01, tS1, 'cl', g, 'click'); log(tA2, tA2 + 0.016, 'cl', g, 'click'); }
+  if (pf.pv) { const g = 0.35 * pf.pv * W.pv[site] * muf, to = tA2 + 0.07; click(at(tS1 - 0.005), 2600, g * 1.1, 0.016); click(at(to), 2900, g * 0.8, 0.016); log(tS1 - 0.005, tS1 + 0.01, 'cl', g * 1.1, 'MC'); log(to, to + 0.016, 'cl', g * 0.8, 'MO'); }
   if (pf.rub) { const g = 0.16 * pf.rub * W.rub[site] * (man === 'lean' ? 1.6 : 1) * muf;
     for (const t of [b.p != null ? b.p + 0.08 : null, b.q + 0.13, tA2 + 0.12]) if (t != null) { rub(at(t), g); log(t, t + 0.07, 'rb', g, 'rub'); } }
   for (const m of pf.m) {
@@ -198,7 +208,7 @@ function beat(b, eng, at) {
     if (k === 'sem') { t0 = tS1 + 0.06; t1 = tA2 - 0.012; }
     else if (k === 'holo') { t0 = tS1 - 0.005; t1 = tA2 + 0.02; }
     else if (k === 'acute') { t0 = tS1; t1 = tS1 + (tA2 - tS1) * 0.72; shape = 'dec'; }
-    else if (k === 'early') { const s2 = m.l === 'pr' ? tP2 : tA2; t0 = s2 + 0.006; t1 = s2 + Math.min(0.55, dia * 0.7); shape = 'dec'; }
+    else if (k === 'early') { const s2 = m.l === 'pr' ? tP2 : tA2; t0 = s2 + 0.006; t1 = s2 + Math.min(0.55, dia * (m.len || 0.7)); shape = 'dec'; }
     else if (k === 'mdr') { t0 = tA2 + 0.09; t1 = t0 + Math.min(0.38, dia * 0.5); shape = 'dec';
       if (b.p != null && !irr) { const p0 = b.p + 0.02; murmur(at(p0), at(tS1), 'cresc', 'low', g * 0.9); log(p0, tS1, 'mu', g * 0.9, '', 'cresc'); } }
     else if (k === 'late') { const cp = {valsalva:0.28, stand:0.32, squat:0.66, handgrip:0.62}[man] ?? 0.5, tc = tS1 + (tA2 - tS1) * cp;
@@ -284,11 +294,11 @@ export function describe() {
   if (pf.s4) L.push('S4 (just before S1, "Ten-nes-see"): a stiff ventricle; never in AF');
   if (pf.ec) L.push('Ejection click just after S1');
   if (pf.os) L.push('Opening snap just after S2: the stiff mitral valve snaps open. The shorter the S2 to OS gap, the worse the stenosis');
-  if (pf.pv) L.push('Crisp metallic clicks of a mechanical valve. Muffled clicks mean valve thrombosis');
+  if (pf.pv) L.push(pf.pv < 0.5 ? 'Muffled prosthetic valve clicks: a leaflet is not moving (thrombosis or pannus)' : 'Crisp metallic clicks of the mechanical mitral valve: closing click (MC) with S1, opening click (MO) just after S2');
   if (pf.rub) L.push('Pericardial friction rub: scratchy, up to three parts per beat');
   if (pf.muff) L.push('Muffled, distant sounds');
   if (pf.hum) L.push('Continuous LVAD hum');
   for (const m of pf.m) { const Le = LES[m.l], at0 = m.at || Le.at, here = near(at0, site);
-    L.push((m.name || Le.name) + ' ' + GR(m.g) + ': ' + Le.shape + '. Loudest at the ' + SITES[at0].name.toLowerCase() + (here < 0.35 ? ' (faint here)' : '') + '; ' + Le.rad + '.'); }
+    L.push((m.name || Le.name) + ' ' + GR(m.g) + ': ' + (m.shape || Le.shape) + '. Loudest at the ' + SITES[at0].name.toLowerCase() + (here < 0.35 ? ' (faint here)' : '') + '; ' + Le.rad + '.'); }
   const mt = MAN[man]; return {head:s.name + ' (' + s.where + ')', items:L, txt:pf.txt, man:man !== 'none' ? mt.name + ': ' + mt.txt : ''};
 }

@@ -1,19 +1,19 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=17';
-import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=17';
-import {RX, DX} from './explain.js?v=17';
-import {SCEN, GROUPS} from './scen.js?v=17';
-import * as EX from './extras.js?v=17';
-import * as DV2 from './devices2.js?v=17';
-import * as FLOW from './flow.js?v=17';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=17';
-import {IMG} from './images.js?v=17';
-import {STUDY} from './study.js?v=17';
-import * as L3 from './leads3d.js?v=17';
-import {PEARL, together} from './pearls.js?v=17';
-import {LEADDIR, leadOf} from './rhythm.js?v=17';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=17';
-import * as CL from './clot.js?v=17';
-import * as HS from './sounds.js?v=17';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=19';
+import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=19';
+import {RX, DX} from './explain.js?v=19';
+import {SCEN, GROUPS} from './scen.js?v=19';
+import * as EX from './extras.js?v=19';
+import * as DV2 from './devices2.js?v=19';
+import * as FLOW from './flow.js?v=19';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=19';
+import {IMG} from './images.js?v=19';
+import {STUDY} from './study.js?v=19';
+import * as L3 from './leads3d.js?v=19';
+import {PEARL, together} from './pearls.js?v=19';
+import {LEADDIR, leadOf} from './rhythm.js?v=19';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=19';
+import * as CL from './clot.js?v=19';
+import * as HS from './sounds.js?v=19';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -75,7 +75,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=17').then(m => m.on('error', showErr));
+import('./core.js?v=19').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -128,6 +128,7 @@ function frame(sdt, dt) {
   if (Math.abs((S.aortic.last ?? -1) - m.open) > 0.03) { setAorticOpen(m.open); S.aortic.last = m.open; }
   // AV valves: open in diastole, shut as the ventricles start to contract; semilunar valves open during ejection
   U.uAVo.value = ['vf'].includes(eng.rhythm) ? 0.5 : Math.max(0, Math.min(1, 1 - m.V * 3.2)); U.uSLo.value = m.open * (1 - 0.6 * (S.aortic.stenosis || 0) * 0);
+  DV2.valveFrame(U.uAVo.value);
   const vv = lastState?.vis || {}; U.uMRg.value = (vv.mr || eng.mods.mr) ? 0.45 : 0; U.uTRg.value = eng.mods.tr ? 0.4 : 0;
   if (FLOW.isOn()) phaseHud(m);
   EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame(); CL.update(sdt || 0.016, performance.now() / 1000); if (CL.isOn() && EX.OV.laa) EX.OV.laa.visible = false; defectFrame();
@@ -311,7 +312,7 @@ function applyState(st, first, keepRhythm) {
   const v = st.vis, ter = o => [0, o?.lad ?? 0, o?.lcx ?? 0, o?.rca ?? 0];
   target.inf = ter(v.inf); target.kin = [1, v.kin?.lad ?? 1, v.kin?.lcx ?? 1, v.kin?.rca ?? 1]; target.dil = v.dil || [0, 0, 0, 0];
   target.eff = v.eff || 0; target.col = v.col || 0; target.rvd = v.rvd || 0; target.sept = v.sept || 0; target.qa = v.qa || 0; target.qv = v.qv || 0; target.swing = v.swing || 0;
-  S.aortic.stenosis = v.sten || 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
+  S.aortic.stenosis = v.sten || 0; S.aortic.regurg = v.areg || 0; S.aortic.last = -1; U.uMSt.value = v.mst || 0; U.uMVP.value = v.mvp || 0; U.uMVR.value = st.dev.includes('mvr') ? 1 : 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
   // effusion: show the pericardium filled with straw-coloured fluid
   const peri = S.meshes.find(m => m.userData.cat === 'peri'); if (peri) { peri.userData.forceShow = (v.eff || 0) > 0.1; peri.material.color.setHex(v.eff > 0.1 ? 0xe8cf86 : 0xe9d9b0); }
   if (st.layers) for (const [k, on] of Object.entries(st.layers)) S.layer[k] = on;
@@ -1305,7 +1306,7 @@ function clotToggle() { if (clotPlay) return clotStop(); if (!CL.isOn()) clotOpe
 function clotHide() { clotStop(); CL.setOn(false); clotWide = null; if (lastState) EX.showVis(lastState.vis); }
 function clotStop() { clearInterval(clotPlay); clotPlay = null; const b = $('#clotplay'); if (b) b.textContent = '▶ Play'; }
 // ---------------------------------------------------------------- make defects easy to see: a pulsing x-ray glow through the walls and a tag
-const DEFECTS = [['veg', 0xffe066, 'Vegetation'], ['vsd', 0xff4d6d, 'Septal rupture (hole)'], ['dissect', 0xffa040, 'Dissection flap'], ['laa', 0xff4a3d, 'LA appendage clot'], ['pe', 0xff4a3d, 'Saddle embolus']];
+const DEFECTS = [['veg', 0xffe066, 'Vegetation'], ['vegao', 0xffe066, 'Aortic valve vegetation'], ['mvrclot', 0xff4a3d, 'Valve thrombus'], ['msfunnel', 0xffd27a, 'Stenotic mitral valve'], ['vsd', 0xff4d6d, 'Septal rupture (hole)'], ['dissect', 0xffa040, 'Dissection flap'], ['laa', 0xff4a3d, 'LA appendage clot'], ['pe', 0xff4a3d, 'Saddle embolus']];
 const defTags = [];
 function buildDefects() {
   const X = EX.OV, add = (g, col, name) => { if (!g) return; const ms = []; g.traverse(o => { if (o.isMesh && !o.userData.dghost) ms.push(o); });

@@ -1,11 +1,12 @@
 // More drawn devices, drains and lesions: chest tubes, pericardial drain, epicardial pacing wires, VA-ECMO, LVAD,
 // ICD/CRT leads, defibrillator pads, aortic dissection flap, valve vegetation, VSD after MI.
 // Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
-import {THREE, S, get} from './core.js?v=17';
-import {OV as X} from './extras.js?v=17';
+import {THREE, S, get} from './core.js?v=19';
+import {OV as X} from './extras.js?v=19';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
+function matU(col, o = {}) { return new THREE.MeshStandardMaterial(Object.assign({color:col, roughness:0.35, metalness:0.05}, o)); } // not clipped by cuts: intracardiac items stay visible in cut views
 function mat(col, o = {}) { const m = new THREE.MeshStandardMaterial(Object.assign({color:col, roughness:0.35, metalness:0.05}, o)); (S.extraMats ||= []).push(m); return m; }
 function tube(pts, r, m, seg = 80) { return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), seg, r, 12, false), m); }
 function group(name) { const g = new THREE.Group(); g.visible = false; get().root.add(g); g.userData.name = name; return g; }
@@ -116,6 +117,43 @@ export function build() {
   { const sc = L('sc'), sn = L('sn'), p = sc.clone().lerp(L('avc'), 0.25); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.2, 12, 36), mat(0x5a0d0d, {roughness:0.7}));
     ring.position.copy(p); ring.lookAt(p.clone().add(sn)); vsd.add(ring); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.75, 28), mat(0x120202, {side:THREE.DoubleSide})); hole.position.copy(p); hole.lookAt(p.clone().add(sn)); vsd.add(hole); X.vsdPos = p; }
   tag(vsd, 'Ventricular septal rupture after MI'); X.vsd = vsd;
+  // aortic valve vegetation (left-sided endocarditis): hangs from a cusp into the LV outflow tract
+  const vao = group('Aortic valve vegetation');
+  { const av = L('AV'), n = L('AVn').normalize(); const geo = new THREE.IcosahedronGeometry(0.62, 3), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const f = 1 + 0.32 * Math.sin(p.getX(i) * 10 + p.getY(i) * 6) * Math.cos(p.getZ(i) * 8); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 1.45, p.getZ(i) * f); }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, matU(0xd9c39a, {roughness:0.9})); m.position.copy(av).addScaledVector(n, -0.55).add(V(0.35, 0, 0.25)); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); vao.add(m); }
+  tag(vao, 'Vegetation on the aortic valve (left-sided endocarditis)'); X.vegao = vao;
+  // bileaflet mechanical mitral valve: fabric sewing ring and two pyrolytic carbon leaflets that open in diastole
+  const mvr = group('Mechanical mitral valve');
+  { const c = L('aL'), n = L('nL').normalize(), g = new THREE.Group(); g.position.copy(c).addScaledVector(n, 0.15); g.quaternion.setFromUnitVectors(V(0, 1, 0), n); mvr.add(g);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.2, 14, 48), matU(0xf1ede4, {roughness:0.95})); ring.rotation.x = Math.PI / 2; g.add(ring);
+    const hous = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.06, 0.34, 48, 1, true), matU(0x9aa3ad, {metalness:0.8, roughness:0.25, side:THREE.DoubleSide})); g.add(hous);
+    const carbon = matU(0x2a2e35, {metalness:0.55, roughness:0.22, side:THREE.DoubleSide}); X.mvrLeaf = [];
+    for (const sgn of [1, -1]) { const piv = new THREE.Group(); piv.position.set(0, 0, sgn * 0.3); g.add(piv);
+      const sh = new THREE.Shape(); sh.absarc(0, -sgn * 0.3, 1.0, sgn > 0 ? 0 : Math.PI, sgn > 0 ? Math.PI : 2 * Math.PI, false); sh.closePath();
+      const lf = new THREE.Mesh(new THREE.ShapeGeometry(sh, 24), carbon); lf.rotation.x = -Math.PI / 2; lf.position.z = 0; piv.add(lf); piv.userData.sgn = sgn; X.mvrLeaf.push(piv); } }
+  tag(mvr, 'Mechanical mitral valve (bileaflet)'); X.mvr = mvr;
+  // thrombus on the prosthesis (subtherapeutic INR): stops a leaflet moving
+  const mc = group('Mechanical valve thrombus');
+  { const c = L('aL'), n = L('nL').normalize(); const geo = new THREE.IcosahedronGeometry(0.55, 3), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const f = 1 + 0.25 * Math.sin(p.getX(i) * 9) * Math.cos(p.getY(i) * 7 + p.getZ(i) * 5); p.setXYZ(i, p.getX(i) * f * 1.5, p.getY(i) * f * 0.7, p.getZ(i) * f); }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, matU(0x5a1414, {roughness:0.6})); const t = new THREE.Vector3(1, 0, 0).cross(n).normalize();
+    m.position.copy(c).addScaledVector(n, 0.05).addScaledVector(t, 0.95); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); mc.add(m); }
+  tag(mc, 'Thrombus on the mechanical valve'); X.mvrclot = mc;
+  // rheumatic mitral stenosis: thickened, commissure-fused leaflets form a stiff funnel with a fish-mouth orifice
+  const msf = group('Stenotic mitral funnel');
+  { const c = L('aL'), n = L('nL').normalize(); const geo = new THREE.CylinderGeometry(0.38, 1.12, 1.3, 40, 6, true), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = (0.65 - y) / 1.3; const f = 1 + 0.08 * Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 7 + y * 5); p.setXYZ(i, p.getX(i) * f * (1 + 0.55 * k), y, p.getZ(i) * f * (1 - 0.45 * k)); }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, matU(0xe9d4a8, {roughness:0.85, side:THREE.DoubleSide}));
+    m.position.copy(c).addScaledVector(n, 0.75); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); msf.add(m);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.09, 10, 36), matU(0xf3e6c4, {roughness:0.9})); lip.scale.set(1.55, 0.55, 1); lip.rotation.x = Math.PI / 2;
+    const lg = new THREE.Group(); lg.position.copy(c).addScaledVector(n, 1.4); lg.quaternion.setFromUnitVectors(V(0, 1, 0), n); lg.add(lip); msf.add(lg); }
+  tag(msf, 'Rheumatic mitral stenosis: fused, thickened leaflets (fish-mouth)'); X.msfunnel = msf;
+}
+// mechanical valve leaflets: open ~80 degrees in diastole, shut in systole; a thrombosed leaflet barely moves
+export function valveFrame(open) {
+  if (!X.mvr?.visible || !X.mvrLeaf) return; const stuck = !!X.mvrclot?.visible;
+  X.mvrLeaf.forEach((p, i) => { const o = stuck && i === 0 ? 0.12 * open : open; p.rotation.x = p.userData.sgn * (0.35 + 1.05 * o); });
 }
 
 // pick the vertex of a mesh that scores highest (used to find anastomosis sites on the real vessels)
@@ -158,7 +196,7 @@ export function buildSurgery() {
   tag(cp, 'Cardiopulmonary bypass: aortic cannula (red), venous cannula (blue), cross-clamp and cardioplegia line'); X.cpb = cp;
 }
 
-export const DEV2 = {ppm:'ppm', cabg:'cabg', swires:'swires', cpb:'cpb', chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd'};
+export const DEV2 = {ppm:'ppm', cabg:'cabg', swires:'swires', cpb:'cpb', chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd', mvr:'mvr'};
 export function show(list) { const w = new Set(list || []); for (const k of Object.keys(DEV2)) if (X[k]) X[k].visible = w.has(k) && S.layer.dev; }
 // shock: pads appear, a flash crosses the chest
 export function shockFx() {
