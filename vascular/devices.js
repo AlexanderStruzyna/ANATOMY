@@ -1,5 +1,5 @@
 // Lines, catheters and devices: where they go in, the route through the vessel tree, where the tip should sit, and the
-// nursing points. Routes are [vessel, u from, u to] (u = 0 where blood enters the vessel, 1 where it leaves).
+// care points. Routes are [vessel, u from, u to] (u = 0 where blood enters the vessel, 1 where it leaves).
 // entry: [vessel, u, offset cm] = where the needle enters the skin. extra: fixed points beyond the vessels (heart chambers).
 const RA = [-1.6, 123.2, 12.2], RV = [1.2, 121.6, 15.6], PAT = [1.8, 127.6, 13.8], RPA = [-1.2, 128.6, 10.6], RPA2 = [-3.6, 127.6, 9.2];
 export const DEV = {

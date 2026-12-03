@@ -128,7 +128,7 @@ function renderDetail(s) {
    <ul class="res views">${allViews(s).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
    ${(() => { const d = describe(s); return d.length ? `<h4>What the 3D model shows</h4><ul>${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
    ${sec('Mechanism', s.mech)}${sec('Presentation', s.pres)}${sec('Examination', s.exam)}${sec('Imaging and tests', s.img)}${sec('Classification', s.cls)}${sec('Management', s.mgmt)}${sec('Complications', s.comp)}
-   ${s.pearl ? `<div class="pearl"><b>ICU and NP pearl.</b> ${esc(s.pearl)}</div>` : ''}
+   ${s.pearl ? `<div class="pearl"><b>Clinical pearl.</b> ${esc(s.pearl)}</div>` : ''}
    ${s.related ? `<h4>Related</h4><div class="grid2">${s.related.map(id => SCENARIOS.find(x => x.id === id)).filter(Boolean).map(x => `<button class="btn" data-rel="${esc(x.id)}">${esc(x.t)}</button>`).join('')}</div>` : ''}
    <p class="note" style="margin-top:14px">Deformation is illustrative. Drawn ligaments and nerve paths are approximate.</p>`;
   const VW = allViews(s);
@@ -179,7 +179,7 @@ function renderGuide() {
     <p class="why">${esc(g.why)}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
     <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
     <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
-    <details><summary>Nursing and NP care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
+    <details><summary>Bedside care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
     <details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>`;
   el.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TG.k = b.dataset.tg; TG.p = 1; renderGuide(); });
   $('#tgPlay').onclick = () => { if (TG.p < 1) return; TG.p = 0; FX.replayTx(k); renderGuide(); };

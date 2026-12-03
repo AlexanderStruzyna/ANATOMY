@@ -1,4 +1,4 @@
-// Quiz tab: CCRN / NP style questions from the cases, the muscle and reflex tables, the dermatome key points and a
+// Quiz tab: Exam review questions from the cases, the muscle and reflex tables, the dermatome key points and a
 // hand-written core bank. Instant feedback with a rationale, correct answers spread evenly across A to D, score by
 // topic, and retry of the missed questions.
 import {CASES, GROUPS} from './cases.js?v=4';
@@ -10,7 +10,7 @@ function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 function rng(seed) { let a = hash(String(seed)); return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const shuffle = (arr, r = Math.random) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-export const TOPICS = {derm:'Dermatomes, roots and reflexes', pn:'Peripheral nerves and plexus', cord:'Spinal cord and injury', cn:'Cranial nerves and brainstem', icu:'ICU, CCRN and NP practice'};
+export const TOPICS = {derm:'Dermatomes, roots and reflexes', pn:'Peripheral nerves and plexus', cord:'Spinal cord and injury', cn:'Cranial nerves and brainstem', icu:'ICU and acute care'};
 const GT = {rad:'derm', sci:'cord', cord:'cord', ce:'cord', plex:'pn', ul:'pn', ll:'pn', icu:'icu', cn:'cn', umn:'cn'};
 
 // hand-written core bank: [topic, question, answer, [wrong, why wrong]..., rationale]

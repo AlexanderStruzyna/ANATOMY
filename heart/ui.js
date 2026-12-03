@@ -869,7 +869,7 @@ function medTable() {
 // ---------------------------------------------------------------- about
 function buildAbout() {
   $('#p-about').innerHTML = `<h2>About this simulator</h2>
-  <p>A study aid for critical care and nurse practitioner learners. It is not a clinical reference: check doses and thresholds against your local protocols.</p>
+  <p>A study aid for exam review and clinical learning. It is not a clinical reference: check doses and thresholds against your local protocols.</p>
   <h3>What is real and what is drawn</h3>
   <ul><li><b>Real 3D anatomy:</b> the heart wall, tricuspid, mitral and pulmonary valves, papillary muscles, coronary arteries and veins, aorta, venae cavae, pulmonary vessels, lungs, airways, thymus, oesophagus, sternum and diaphragm are meshes from <b>BodyParts3D</b>, segmented from a real adult male scan.</li>
   <li><b>Estimated:</b> chamber boundaries and coronary territories (from the grooves and vessels of this heart), the beating motion and disease changes (computed deformation), and the pericardium (fitted around this heart).</li>

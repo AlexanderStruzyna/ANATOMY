@@ -544,7 +544,7 @@ function renderExplore() {
 }
 function renderAbout() {
   $('#p-about').innerHTML = `<h2>About this simulator</h2>
-  <p>Real 3D anatomy with a working physiology model, built for ICU nurses, NPs and students. Educational only: not for clinical decisions.</p>
+  <p>Real 3D anatomy with a working physiology model, built for clinical exam review and study. Educational only: not for clinical decisions.</p>
   <h3>What is real and what is modelled</h3>
   <ul><li>Lungs (5 lobes), trachea and bronchial tree, pulmonary arteries and veins, heart and great vessels, diaphragm, ribs, spine and breathing muscles are BodyParts3D meshes (scan-based anatomy), © The Database Center for Life Science, CC BY-SA 2.1 Japan; decimated, re-centred and packed for the web.</li>
   <li>The pleural spaces were built from the lobes. Tubes, drains, needles, lines, clots and disease patterns (consolidation, oedema, collapse, fluid) are drawn on top of the real anatomy.</li>

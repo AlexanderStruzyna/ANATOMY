@@ -647,7 +647,7 @@ C.onFrame(() => {
 // ---------------- about ----------------
 function renderAbout() {
   $('#p-about').innerHTML = `<h2>About this simulator</h2>
-  <p>A teaching model of the nervous system for ICU, NP and general medicine study. <b>Not for clinical decisions.</b></p>
+  <p>A teaching model of the nervous system for exam review and general medicine study. <b>Not for clinical decisions.</b></p>
   <h3>What is real and what is drawn</h3>
   <ul><li>Body, skeleton, muscles, brain, brainstem, cerebellum and optic pathway: BodyParts3D 3.0 (Database Center for Life Science, CC BY-SA 2.1 Japan).</li>
   <li>Spinal canal: traced from the real vertebrae by ray casting. The cord, its cervical and lumbar enlargements, the conus at L1-L2, dura ending at S2 and the cauda equina are built inside it to adult proportions.</li>
