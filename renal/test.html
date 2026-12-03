@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><div id="stage" style="position:relative;width:100vw;height:100vh"></div>
+<script type="module">
+import * as C from './core.js';
+C.init(document.getElementById('stage'));
+await C.load(()=>{});
+const Nn = await import('./nephron.js'); Nn.buildNephron(); window.Nn=Nn; window.C = C; window.__ready = true;
+</script></body></html>
