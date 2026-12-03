@@ -1,7 +1,7 @@
 // Treatment catalogue for the cases and the Treat game. cat = group in the Treat panel; why = the teaching point shown in
 // hints and the debrief; dev = device it places; fixes = what it changes on the 3D model when it is a right step.
 // Cases decide which steps are right, in what order, and which ones do harm.
-import * as C from './core.js';
+import * as C from './core.js?v=1';
 const {THREE} = C;
 export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR', 'Surgery', 'Tubes and drains', 'Supportive'];
 export const TX = {
@@ -61,6 +61,8 @@ export const TX = {
   erythro:{n:'IV erythromycin before endoscopy', cat:'Medicines', why:'250 mg 30 to 120 minutes before the scope empties blood from the stomach, improving the view and reducing repeat endoscopy.'},
   thiamine:{n:'Thiamine before glucose', cat:'Medicines', why:'Prevents Wernicke encephalopathy in alcohol use and malnutrition; give before or with glucose.'},
   lyte:{n:'Replace potassium, magnesium, phosphate', cat:'Medicines', why:'Vomiting, NG losses and refeeding drain these; low K and Mg worsen ileus and arrhythmia.'},
+  calcium:{n:'IV calcium', cat:'Medicines', why:'Citrate in transfused blood binds calcium: replace ionised calcium during massive transfusion. Also for severe symptomatic hypocalcaemia.'},
+  epi:{n:'IM epinephrine 0.5 mg', cat:'Medicines', why:'First-line for anaphylaxis: IM into the thigh, repeat every 5 minutes as needed; stop the trigger.'},
   dextrose:{n:'IV dextrose for hypoglycaemia', cat:'Medicines', why:'Liver failure stops gluconeogenesis: check glucose often.'},
   diur:{n:'Spironolactone and furosemide', cat:'Medicines', why:'Long-term ascites control (100:40 ratio) with salt restriction.'},
   bblock:{n:'Non-selective beta-blocker', cat:'Medicines', why:'Carvedilol or propranolol lowers portal pressure for primary and secondary prevention of variceal bleeding.'},

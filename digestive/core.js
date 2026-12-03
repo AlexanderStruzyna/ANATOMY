@@ -3,10 +3,10 @@
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js';
+import {OrbitControls} from './OrbitControls.js?v=1';
 export {THREE};
 
-export const S = {parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:1, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
+export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:1, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
 export const LAYERS = [
   {id:'skin', name:'Skin', on:false},
   {id:'bone', name:'Skeleton', on:true},
@@ -226,10 +226,10 @@ export async function load(onProgress) {
     g.computeVertexNormals(); g.computeBoundingBox();
     S.parts.push({...p, geo:g, attr});
   }
-  buildBody(); buildDrawn(); onProgress(1);
+  buildBody(); buildDrawn(); regionCentres(); onProgress(1);
   applyLayers(); emit('loaded');
 }
-const LAYER_OF = {skin:'skin', eye:'skin', bone:'bone', cart:'bone', tooth:'mouth', mouthm:'mouth', wall:'wall', floor:'wall', diaph:'chest', heart:'chest', lung:'chest', gut:'gut', liver:'liver', gb:'liver',
+const LAYER_OF = {skin:'skin', eye:'mouth', bone:'bone', cart:'bone', tooth:'mouth', mouthm:'mouth', wall:'wall', floor:'wall', diaph:'chest', heart:'chest', lung:'chest', gut:'gut', liver:'liver', gb:'liver',
   panc:'panc', pduct:'panc', spleen:'panc', kid:'kid', adr:'kid', blad:'kid', art:'art', vein:'vein', portal:'portal', perit:'perit'};
 function buildBody() {
   for (const p of S.parts) {
@@ -259,6 +259,18 @@ function cloneU(mat, cen) {   // a cloned material needs its own uniform objects
   mat.customProgramCacheKey = src.customProgramCacheKey; return u;
 }
 export function orgU(k) { return S.org[k]?.mesh.material.userData.u; }
+
+function regionCentres() {   // centre and size of every gut, liver and pancreas region, for the best view
+  const acc = {};
+  for (const p of S.parts) if (p.attr && ['gut', 'liver', 'gb', 'panc'].includes(p.c)) {
+    const pos = p.geo.attributes.position;
+    for (let i = 0; i < p.v; i++) { const r = p.attr[i * p.a], a = acc[r] ||= {n:0, s:[0, 0, 0], lo:[1e9, 1e9, 1e9], hi:[-1e9, -1e9, -1e9]}; a.n++;
+      for (let k = 0; k < 3; k++) { const x = pos.array[i * 3 + k]; a.s[k] += x; a.lo[k] = Math.min(a.lo[k], x); a.hi[k] = Math.max(a.hi[k], x); } }
+  }
+  S.rc = {}; for (const [r, a] of Object.entries(acc)) S.rc[S.regions[r]] = {c:a.s.map(x => x / a.n), lo:a.lo, hi:a.hi};
+}
+export function boxOf(obj) { const b = new THREE.Box3().setFromObject(obj); return {lo:b.min.toArray(), hi:b.max.toArray(), c:b.getCenter(new THREE.Vector3()).toArray()}; }
+export function drawnByKey(key) { return D.filter(m => m.userData.key === key); }
 
 // ---------------- drawn structures ----------------
 const P = k => V3(S.lm[k]);
@@ -443,9 +455,8 @@ export function addLesion(spec) {
 // ascites: the peritoneal cavity fills from the dependent parts upward
 export function setAscites(a) {
   const p = S.org.perit; if (!p) return; p.mesh.visible = a > 0; S.ascites = a;
-  MAT.perit.opacity = 0.14 + 0.22 * a; MAT.perit.color.set(S.sbp ? 0xd9e6b0 : 0x9fd4ff);
-  const yb = p.lo[1], yt = p.hi[1], y = yb + (yt - yb) * (0.35 + 0.6 * a);
-  MAT.perit.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, 1), -(p.hi[2] - (p.hi[2] - p.lo[2]) * (0.25 + 0.75 * a)) + 0), new THREE.Plane(new THREE.Vector3(0, -1, 0), y)];
+  MAT.perit.opacity = 0.24 + 0.3 * a; MAT.perit.color.set(S.sbp ? 0xd9e6b0 : 0x9fd4ff);
+  // fluid pools at the back first (patient lying supine) and rises forward as it builds
   MAT.perit.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -1), p.lo[2] + (p.hi[2] - p.lo[2]) * (0.3 + 0.7 * a))];
   MAT.perit.needsUpdate = true;
 }
@@ -479,9 +490,8 @@ export function setSegments(on) {
 }
 export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers'); }
 export function applyLayers() {
-  for (const p of S.parts) if (p.mesh && p.c !== 'perit') p.mesh.visible = !!S.layer[p.layer] && !(p.layer === 'skin' && S.see === 2);
+  for (const p of S.parts) if (p.mesh && p.c !== 'perit') p.mesh.visible = !!S.layer[p.layer] && !(p.layer === 'skin' && S.see === 2) && !S.hidden.has(p.org || p.id) && !S.hidden.has(p.c);
   for (const m of D) m.visible = !!S.layer[m.userData.layer];
-  for (const m of LES) m.visible = m.userData.layer === 'skin' ? true : true;
   MAT.skin.opacity = S.see === 1 ? 0.16 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
   if (S.org.perit) S.org.perit.mesh.visible = (S.ascites || 0) > 0;
 }
@@ -502,11 +512,13 @@ export function setCut(kind, pos) {
 let fly = null;
 export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
+  S.focusR = 0;
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = V3(max).sub(V3(min)).length() * pad;
   const d = Math.max(9, size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1));
   flyTo(c.toArray(), c.clone().addScaledVector(V3(dir).normalize(), d).toArray());
 }
-export function framePoint(p, r, dir = [0, 0, 1]) { const c = V3(p); frameBox(c.clone().subScalar(r).toArray(), c.clone().addScalar(r).toArray(), dir, 1); }
+// close-ups cut away whatever lies between the camera and the target (ribs, lungs, the front wall), like a surgical window
+export function framePoint(p, r, dir = [0, 0, 1]) { const c = V3(p); frameBox(c.clone().subScalar(r).toArray(), c.clone().addScalar(r).toArray(), dir, 1); S.focusR = r * 1.9; }
 
 // ---------------- picking ----------------
 function hookPick() {
@@ -515,7 +527,7 @@ function hookPick() {
   el.addEventListener('pointerup', e => {
     if (!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]), dt = performance.now() - down[2]; down = null;
     if (moved > 8 || dt > 650) return;
-    const r = el.getBoundingClientRect(); raycaster.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+    const r = el.getBoundingClientRect(); raycaster.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera); raycaster.near = camera.near;
     const vis = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
     const pri = [...LES, ...Object.values(S.dev).flatMap(g => g.children), ...D].filter(vis);
     const org = S.parts.filter(p => p.mesh?.visible && !['bone', 'cart', 'skin', 'lung', 'wall', 'diaph', 'mouthm', 'perit', 'eye'].includes(p.c)).map(p => p.mesh);
@@ -531,7 +543,7 @@ function hookPick() {
   });
 }
 function inCut(p) { const c = S.cut; return c.kind === 'ax' ? p.y <= c.pos + 0.01 : c.kind === 'cor' ? p.z <= c.pos + 0.01 : p.x >= c.pos - 0.01; }
-export function project(p) { const v = (p.isVector3 ? p.clone() : V3(p)).project(camera); if (v.z > 1) return null; return [(v.x + 1) / 2 * stage.clientWidth, (1 - v.y) / 2 * stage.clientHeight]; }
+export function project(p) { const v = (p.isVector3 ? p.clone() : V3(p)).project(camera); if (v.z > 1 || v.z < -1) return null; return [(v.x + 1) / 2 * stage.clientWidth, (1 - v.y) / 2 * stage.clientHeight]; }
 
 // ---------------- bleeding jet, bolus, frame loop ----------------
 const drops = []; let bolus = null;
@@ -559,5 +571,8 @@ function frame() {
     b.s = Math.min(1, b.s + dt * sp * (S.bolusSpeed || 1)); bolus.position.copy(b.curve.getPointAt(b.s)); b.onStation?.(b.s, bolus.position);
     if (b.s >= 1) stopBolus();
   }
-  controls.update(); emit('frame', dt); renderer.render(scene, camera);
+  controls.update();
+  const nn = S.focusR ? Math.max(0.3, camera.position.distanceTo(controls.target) - S.focusR) : 0.3;
+  if (Math.abs(camera.near - nn) > 0.02) { camera.near = nn; camera.updateProjectionMatrix(); }
+  emit('frame', dt); renderer.render(scene, camera);
 }
