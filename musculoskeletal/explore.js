@@ -1,8 +1,8 @@
 // Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
-import * as C from './core.js?v=24';
-import * as FX from './fx.js?v=24';
+import * as C from './core.js?v=25';
+import * as FX from './fx.js?v=25';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments'], ['nerve', 'Nerves'], ['artery', 'Arteries'], ['vein', 'Veins']];
+const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments'], ['nerve', 'Nerves'], ['artery', 'Arteries'], ['vein', 'Veins'], ['bursa', 'Bursae'], ['organ', 'Organs']];
 
 const box = document.createElement('div'); box.id = 'tools';
 box.innerHTML = `<button class="t-head" id="tHead" aria-expanded="true">Explore</button>

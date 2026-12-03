@@ -1,12 +1,12 @@
 // Quiz mode: questions in four tracks (anatomy, pathophysiology, nursing, CCRN/NP), built from the 212 scenarios, the
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
-import * as C from './core.js?v=24';
-import * as FX from './fx.js?v=24';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=24';
-import {INFO} from './anatomy.js?v=24';
-import {STRUCT} from './struct.js?v=24';
-import {BANK} from './quizbank.js?v=24';
+import * as C from './core.js?v=25';
+import * as FX from './fx.js?v=25';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=25';
+import {INFO} from './anatomy.js?v=25';
+import {STRUCT} from './struct.js?v=25';
+import {BANK} from './quizbank.js?v=25';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Nursing', crit:'CCRN, NP and acute care'};
@@ -132,7 +132,7 @@ function anatomyQuestions() {
     let stem = v.info; for (const w of strip) stem = stem.replace(new RegExp('\\b' + w.replace(/[^A-Za-z]/g, '') + '\\w*', 'gi'), '___');
     if (stem.length < 50) continue;
     const r = rng('s' + k), w = pickWrong(same.map(([k2, v2]) => ({text:v2.n, why:`${v2.n}: ${v2.info}`, tier:LIMB(SREG[k2] || v2.reg || '') === LIMB(SREG[k] || v.reg || '') ? 0 : 1})), v.n, 3, r, 0.6);
-    const tr = kind === 'vein' ? 'nurse' : 'anat', noun = {nerve:'nerve', artery:'artery', vein:'vein', lig:'ligament or joint structure', muscle:'muscle', bone:'bone'}[kind] || 'structure';
+    const tr = kind === 'vein' ? 'nurse' : 'anat', noun = {nerve:'nerve', artery:'artery', vein:'vein', lig:'ligament or joint structure', muscle:'muscle', bone:'bone', bursa:'bursa or fat pad', cartilage:'cartilage structure'}[kind] || 'structure';
     if (w) out.push({key:'s:' + k, tr, r:SREG[k] || v.reg || 'whole', link:'struct:' + k, q:`Which ${noun} is described? "${stem}"`, a:[v.n, v.info], w:w.map(o => [o.text, o.why])});
   }
   return out;

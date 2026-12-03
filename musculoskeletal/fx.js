@@ -1,7 +1,7 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=24';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=24';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=25';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=25';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -370,18 +370,20 @@ function addDrawn(key, side, kind, amb) {
   if (spec.spine) {
     pts = ['first cervical vertebra|atlas', 'fourth cervical vertebra', 'seventh cervical vertebra', 'fourth thoracic vertebra', 'eighth thoracic vertebra', 'twelfth thoracic vertebra', 'first lumbar vertebra']
       .map(n => { const p = n.includes('|') ? find1('atlas', 'M') : find1(n, 'M'); return p ? {p, base:landmark(p, 'M', {f:[0.5,0.5,0.25]})} : null; }).filter(Boolean);
-  } else if (spec.bundle) pts = null; else if (spec.loft) pts = null; else pts = ligPoints(spec, side);
+  } else if (spec.bundle) pts = null; else if (spec.loft) pts = null; else if (spec.cap) pts = null; else pts = ligPoints(spec, side);
   let paths = null, rings = null;
   if (spec.bundle) { const join = (spec.join || []).map(([b, s]) => lm(b, side, s)); paths = spec.bundle.map(r => r.map(([b, s]) => lm(b, side, s)).concat(join)); pts = paths[0]; if (paths.flat().some(x => !x.p)) return null; }
   if (spec.loft) { rings = spec.loft(side); if (!rings || rings.flat().some(x => !x.p)) return null; pts = rings[0]; }
-  if (!pts || pts.length < 2 || pts.some(x => !x.p)) { if (spec.amb || STRUCT[key]) console.warn('skipped drawn structure', key, side, pts && pts.length); return null; }
+  let capIdx = null;
+  if (spec.cap) { const c = spec.cap(side); if (!c) return null; pts = c.pts; capIdx = c.idx; }
+  if (!pts || pts.length < (spec.dots || capIdx ? 1 : 2) || pts.some(x => !x.p)) { if (spec.amb || STRUCT[key]) console.warn('skipped drawn structure', key, side, pts && pts.length); return null; }
   const mat = new THREE.MeshStandardMaterial({color:spec.col || '#dfe9ec', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#7fa9b8').multiplyScalar(spec.col ? 0.12 : 0.18), side:spec.loft || /muscle|bone|cartilage/.test(spec.kind) ? THREE.DoubleSide : THREE.FrontSide});
   mat.userData.base = mat.color.clone();
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   mesh.userData = {layer:layerOf(spec, kind), mat, pick:true, label:spec.n, drawn:true, info:key};
   if (spec.op) mesh.userData.op = spec.op;
   if (spec.loft) mesh.renderOrder = 4;
-  const L = {key, spec, side, pts, paths, rings, mesh, g:0, kind};
+  const L = {key, spec, side, pts, paths, rings, mesh, g:0, kind, capIdx};
   get().fxGroup.add(mesh); (amb ? ST.amb : ST.ligs).push(L);
   return L;
 }
@@ -395,6 +397,8 @@ function loftGeo(A, B, bulge) {
 function rebuildDrawn(L, t) {
   if (L.tOv != null) t = L.tOv;
   if (L.rings) { const g = loftGeo(...L.rings.map(R => R.map(x => xfPoint(x.base, x.p, t))), 0.14); L.mesh.geometry.dispose(); L.mesh.geometry = g; return; }
+  if (L.capIdx) { const pos = new Float32Array(L.pts.length * 3); L.pts.forEach((x, i) => { const q = xfPoint(x.base, x.p, t); pos[i*3] = q.x; pos[i*3+1] = q.y; pos[i*3+2] = q.z; });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(L.capIdx); g.computeVertexNormals(); L.mesh.geometry.dispose(); L.mesh.geometry = g; return; }
   if (L.spec.dots) { const gs = L.pts.map((x, i) => { const q = xfPoint(x.base, x.p, t); const g = new THREE.SphereGeometry(L.spec.rs ? L.spec.rs[i] : L.spec.r, 14, 10); if (L.spec.sq) g.scale(...L.spec.sq); return g.translate(q.x, q.y, q.z); });
     L.mesh.geometry.dispose(); L.mesh.geometry = mergeGeos(gs); return; }
   if (L.paths && L.paths.length > 1) { const gs = L.paths.map((pp, i) => { const Q = pp.map(x => xfPoint(x.base, x.p, t)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q), Math.max(24, Q.length * 10), L.spec.rs ? L.spec.rs[i] : L.spec.r, 8, false); });
