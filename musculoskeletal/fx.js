@@ -1,7 +1,7 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=23';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=23';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=24';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=24';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -372,10 +372,10 @@ function addDrawn(key, side, kind, amb) {
       .map(n => { const p = n.includes('|') ? find1('atlas', 'M') : find1(n, 'M'); return p ? {p, base:landmark(p, 'M', {f:[0.5,0.5,0.25]})} : null; }).filter(Boolean);
   } else if (spec.bundle) pts = null; else if (spec.loft) pts = null; else pts = ligPoints(spec, side);
   let paths = null, rings = null;
-  if (spec.bundle) { const join = spec.join.map(([b, s]) => lm(b, side, s)); paths = spec.bundle.map(r => r.map(([b, s]) => lm(b, side, s)).concat(join)); pts = paths[0]; if (paths.flat().some(x => !x.p)) return null; }
+  if (spec.bundle) { const join = (spec.join || []).map(([b, s]) => lm(b, side, s)); paths = spec.bundle.map(r => r.map(([b, s]) => lm(b, side, s)).concat(join)); pts = paths[0]; if (paths.flat().some(x => !x.p)) return null; }
   if (spec.loft) { rings = spec.loft(side); if (!rings || rings.flat().some(x => !x.p)) return null; pts = rings[0]; }
   if (!pts || pts.length < 2 || pts.some(x => !x.p)) { if (spec.amb || STRUCT[key]) console.warn('skipped drawn structure', key, side, pts && pts.length); return null; }
-  const mat = new THREE.MeshStandardMaterial({color:spec.col || '#dfe9ec', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#7fa9b8').multiplyScalar(spec.col ? 0.12 : 0.18), side:spec.loft ? THREE.DoubleSide : THREE.FrontSide});
+  const mat = new THREE.MeshStandardMaterial({color:spec.col || '#dfe9ec', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#7fa9b8').multiplyScalar(spec.col ? 0.12 : 0.18), side:spec.loft || /muscle|bone|cartilage/.test(spec.kind) ? THREE.DoubleSide : THREE.FrontSide});
   mat.userData.base = mat.color.clone();
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   mesh.userData = {layer:layerOf(spec, kind), mat, pick:true, label:spec.n, drawn:true, info:key};
@@ -395,7 +395,9 @@ function loftGeo(A, B, bulge) {
 function rebuildDrawn(L, t) {
   if (L.tOv != null) t = L.tOv;
   if (L.rings) { const g = loftGeo(...L.rings.map(R => R.map(x => xfPoint(x.base, x.p, t))), 0.14); L.mesh.geometry.dispose(); L.mesh.geometry = g; return; }
-  if (L.paths && L.paths.length > 1) { const gs = L.paths.map(pp => { const Q = pp.map(x => xfPoint(x.base, x.p, t)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q), Math.max(24, Q.length * 10), L.spec.r, 8, false); });
+  if (L.spec.dots) { const gs = L.pts.map((x, i) => { const q = xfPoint(x.base, x.p, t); const g = new THREE.SphereGeometry(L.spec.rs ? L.spec.rs[i] : L.spec.r, 14, 10); if (L.spec.sq) g.scale(...L.spec.sq); return g.translate(q.x, q.y, q.z); });
+    L.mesh.geometry.dispose(); L.mesh.geometry = mergeGeos(gs); return; }
+  if (L.paths && L.paths.length > 1) { const gs = L.paths.map((pp, i) => { const Q = pp.map(x => xfPoint(x.base, x.p, t)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q), Math.max(24, Q.length * 10), L.spec.rs ? L.spec.rs[i] : L.spec.r, 8, false); });
     L.mesh.geometry.dispose(); L.mesh.geometry = mergeGeos(gs); return; }
   if (L.spec.closed) { const Q = L.pts.map(x => xfPoint(x.base, x.p, t)); L.mesh.geometry.dispose(); L.mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q, true), Q.length * 4, L.spec.r, 8, true); return; }
   const P = L.pts.map(x => xfPoint(x.base, x.p, t));

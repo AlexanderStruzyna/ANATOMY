@@ -2,8 +2,8 @@
 // peripheral nerves, arteries and the veins used for vascular access. Every path is anchored to bone landmarks
 // (bone, slice of its height, fractions of that slice's box, offset in cm), so it follows fractures and pull apart.
 // Paths are approximate teaching drawings, not surgical anatomy.
-import {THREE, find1, landmark} from './core.js?v=23';
-import {INFO} from './anatomy.js?v=23';
+import {THREE, find1, landmark} from './core.js?v=24';
+import {INFO} from './anatomy.js?v=24';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 // P(bone, [slice from, to], [medial 0=lateral..1=medial, up, anterior], [lateral cm, up cm, anterior cm])
@@ -13,6 +13,12 @@ const P = (b, sl, f, o, snap) => [b, o && !Array.isArray(o) ? {sl, f, snap, ...o
 // so fraction 0 always means "toward this side". Offsets: o[0] is lateral for that side.
 export function lm(name, side, spec) {
   const p = find1(name, side === 'M' ? 'R' : side); if (!p) return {p:null};
+  if (spec.abs) {   // a point given in resting-body cm for the right side, carried by this bone (mirrored on the left)
+    const pR = find1(name, 'R'); const off = V(...spec.abs).sub(pR.box.getCenter(V())); if (side === 'L') off.x = -off.x;
+    const base = p.box.getCenter(V()).add(off);
+    if (spec.snap) { const a = verts(p); let best = 1e18, bi = 0; for (let i = 0; i < a.length; i += 3) { const d = (a[i] - base.x) ** 2 + (a[i+1] - base.y) ** 2 + (a[i+2] - base.z) ** 2; if (d < best) { best = d; bi = i; } } base.set(a[bi], a[bi+1], a[bi+2]); }
+    return {p, base};
+  }
   const f = spec.f || [0.5, 0.5, 0.5];
   const mirror = p.side === 'M' && side === 'L';
   const base = landmark(p, p.side === 'M' ? 'R' : side, {sl:spec.sl, f:mirror ? [1 - f[0], f[1], f[2]] : f, snap:spec.snap});
@@ -248,7 +254,176 @@ function lamina() { return () => { const out = [];
   for (const n of LEVELS.slice(1)) { const v = find1(n, 'R'); if (!v) continue; const back = landmark(v, 'M', {f:[0.5, 0.5, 0], snap:1}), canal = landmark(v, 'M', {sl:[0.3, 0.7], f:[0.5, 0.5, 0.45]});
     out.push({p:v, base:canal.lerp(back, 0.38)}); }
   return out; }; }
-export const STRUCT_INFO = Object.fromEntries(Object.entries(STRUCT).map(([k, v]) => [k, {Note:v.info + (v.kind === LIG ? ' Drawn, approximate.' : ' Drawn path, approximate.')}]));
+
+// ---------- small bones, muscles and cartilage that the BodyParts3D scans leave out ----------
+// Drawn from fixed points in the resting skeleton: A(bone, x, y, z) is a point in cm for the right side (mirrored on the left)
+// that moves with that bone. Shapes are approximate teaching drawings.
+const MUS = 'muscle', BONE = 'bone', CART = 'cartilage', MRED = '#b5483c', BCOL = '#e6dcc4';
+const A = (b, x, y, z, snap) => [b, {abs:[x, y, z], snap}];
+const EYE = [-2.88, 152.72, 15.92], E = (l, u, a) => A('eyeball', EYE[0] - l, EYE[1] + u, EYE[2] + a);       // l = toward the temple
+const MEC = [-4.1, 151.3, 9.3], O = (l, u, a) => A('temporal bone', MEC[0] - l, MEC[1] + u, MEC[2] + a);    // middle ear
+const sling = (list, mid) => () => [...list.map(([b, s]) => lm(b, 'R', s)), ...(mid ? [lm(mid[0], 'M', mid[1])] : []), ...list.slice().reverse().map(([b, s]) => lm(b, 'L', s))];
+const Mc = (o, i, a, n) => ({Origin:o, Insertion:i, Action:a, Nerve:n});
+const SM = (n, kind, reg, path, r, card, info, more = {}) => ({n, kind, reg, amb:1, col:kind === MUS ? MRED : kind === BONE ? BCOL : '#bfd6dc',
+  pts:typeof path === 'function' ? path : path ? pts(path) : undefined, r, card, info, ...more});
+const APEX = E(-1.2, 0.2, -4.0);
+const ringAt = (b, c, rx, rz, tilt, n = 12) => Array.from({length:n}, (_, i) => { const t = i / n * Math.PI * 2; return A(b, c[0] + rx * Math.sin(t), c[1] - tilt * Math.cos(t), c[2] + rz * Math.cos(t)); });
+Object.assign(STRUCT, {
+  // ---------- eye ----------
+  EOM_SR:SM('Superior rectus', MUS, 'head', [APEX, E(0, 1.75, -0.9), E(0, 1.35, 0.75)], 0.24,
+    Mc('Common tendinous ring (annulus of Zinn) at the orbital apex', 'Upper sclera, about 7.5 mm behind the cornea', 'Elevates the eye (most when looking out); also turns it in and rotates it inward', 'Oculomotor nerve (CN III), superior division'),
+    'One of six muscles that move the eye, tested by asking the patient to look up and out. It is weak in a third nerve palsy together with the medial rectus, inferior rectus, inferior oblique and levator: the eye rests down and out with ptosis, and a dilated pupil suggests compression (posterior communicating aneurysm, uncal herniation).'),
+  EOM_IR:SM('Inferior rectus', MUS, 'head', [APEX, E(0, -1.75, -0.9), E(0, -1.35, 0.75)], 0.24,
+    Mc('Common tendinous ring at the orbital apex', 'Lower sclera, about 6.5 mm behind the cornea', 'Depresses the eye (most when looking out); also turns it in and rotates it outward', 'Oculomotor nerve (CN III), inferior division'),
+    'Can be trapped in an orbital floor (blowout) fracture: the eye cannot look up, the patient sees double, and pulling on the trapped muscle can trigger the oculocardiac reflex (bradycardia, nausea, vomiting). A trapped muscle, especially the "white-eyed" blowout in children, needs urgent surgery.'),
+  EOM_MR:SM('Medial rectus', MUS, 'head', [APEX, E(-1.75, 0, -0.9), E(-1.35, 0, 0.75)], 0.26,
+    Mc('Common tendinous ring at the orbital apex', 'Medial sclera, about 5.5 mm behind the cornea', 'Turns the eye in toward the nose (adduction)', 'Oculomotor nerve (CN III), inferior division'),
+    'In internuclear ophthalmoplegia (a lesion of the medial longitudinal fasciculus, classically multiple sclerosis) the eye fails to turn in on side gaze although it still converges. It can be trapped in a medial orbital wall fracture.'),
+  EOM_LR:SM('Lateral rectus', MUS, 'head', [APEX, E(1.75, 0, -0.9), E(1.35, 0, 0.75)], 0.24,
+    Mc('Common tendinous ring at the orbital apex', 'Lateral sclera, about 7 mm behind the cornea', 'Turns the eye out (abduction)', 'Abducens nerve (CN VI)'),
+    'The sixth nerve has a long course inside the skull, so raised intracranial pressure often stretches it (a false localising sign): the eye cannot look outward and the patient sees double side by side, worse looking toward the weak side.'),
+  EOM_SO:SM('Superior oblique', MUS, 'head', [E(-1.3, 0.6, -3.9), E(-1.9, 1.5, -0.5), E(-1.8, 1.65, 1.3), E(-0.6, 1.75, 0.3), E(0.7, 1.3, -0.5)], 0.16,
+    Mc('Body of the sphenoid above the tendinous ring; its tendon runs through the trochlea, a pulley at the upper inner orbit', 'Upper outer sclera behind the equator', 'Depresses the eye, most when it is turned in (looking down toward the nose); rotates it inward', 'Trochlear nerve (CN IV)'),
+    'The trochlear nerve is thin and leaves the back of the brainstem, so head injury often damages it. The patient sees double vertically, worst when looking down (reading, stairs), and tilts the head away from the weak side to compensate.'),
+  EOM_IO:SM('Inferior oblique', MUS, 'head', [E(-1.6, -1.5, 1.3), E(-0.2, -1.9, 0.3), E(1.4, -1.2, -0.4), E(1.1, -0.85, -0.75)], 0.19,
+    Mc('Orbital floor just behind the rim, beside the nasolacrimal canal', 'Lower outer sclera behind the equator', 'Elevates the eye, most when it is turned in; rotates it outward', 'Oculomotor nerve (CN III), inferior division'),
+    'The only eye muscle that starts at the front of the orbit instead of the apex. It passes under the eyeball to insert behind it, near the macula.'),
+  LPS:SM('Levator palpebrae superioris', MUS, 'head', [E(-1.2, 0.4, -4.0), E(0, 2.05, -0.6), E(0, 1.9, 1.3), E(0, 1.35, 1.9)], 0.2,
+    Mc('Lesser wing of the sphenoid above the optic canal', 'Skin and tarsal plate of the upper eyelid', 'Raises the upper eyelid', 'Oculomotor nerve (CN III); its smooth muscle part (superior tarsal or Mueller muscle) is sympathetic'),
+    'Weakness gives ptosis. Complete ptosis suggests a third nerve palsy; mild ptosis with a small pupil suggests Horner syndrome (loss of the sympathetic Mueller muscle), for example from a carotid dissection or an apical lung tumour.'),
+  // ---------- ear ----------
+  MALL:SM('Malleus (hammer)', BONE, 'head', [O(0.15, 0.45, 0.05), O(0.18, 0.05, 0.04), O(0.22, -0.35, 0)], 0.09, null,
+    'The outer ear ossicle. Its handle is fixed to the eardrum and shows on otoscopy as the pale stripe ending at the umbo. The three ossicles, the smallest bones in the body, carry and amplify sound from the eardrum to the oval window of the inner ear.'),
+  INCUS:SM('Incus (anvil)', BONE, 'head', [O(0.05, 0.42, -0.42), O(0.05, 0.4, -0.15), O(-0.02, -0.1, -0.2), O(-0.12, -0.22, -0.12)], 0.08, null,
+    'The middle ossicle, joined to the malleus and stapes by tiny synovial joints. Its long process erodes in chronic otitis media and cholesteatoma, causing conductive hearing loss; a temporal bone fracture can dislocate it.'),
+  STAPES:SM('Stapes (stirrup)', BONE, 'head', [O(-0.14, -0.22, -0.12), O(-0.3, -0.24, -0.11), O(-0.45, -0.25, -0.1)], 0.06, null,
+    'The smallest bone in the body. Its footplate sits in the oval window of the inner ear. In otosclerosis it becomes fixed, causing conductive hearing loss in young adults that often worsens in pregnancy; treated with stapedotomy or a hearing aid.'),
+  STAPM:SM('Stapedius', MUS, 'head', [O(-0.22, -0.32, -0.6), O(-0.21, -0.28, -0.38), O(-0.2, -0.24, -0.16)], 0.05,
+    Mc('Pyramidal eminence on the back wall of the middle ear', 'Neck of the stapes', 'Damps movement of the stapes to protect the inner ear from loud sound (acoustic reflex)', 'Facial nerve (CN VII), nerve to stapedius'),
+    'The smallest skeletal muscle in the body. A facial nerve lesion above this branch, as in Bell palsy, makes ordinary sounds uncomfortably loud (hyperacusis).'),
+  TTYMP:SM('Tensor tympani', MUS, 'head', [O(-0.6, 0.05, 1.4), O(-0.25, 0.05, 0.2), O(0.12, 0.15, 0.03)], 0.06,
+    Mc('Cartilage of the auditory (Eustachian) tube and the bony canal above it', 'Handle of the malleus', 'Tightens the eardrum to damp loud sounds such as chewing', 'Mandibular nerve (V3), via the nerve to medial pterygoid'),
+    'Lies in a bony canal above the auditory tube. Like tensor veli palatini it is supplied by the trigeminal nerve, not the facial nerve.'),
+  AUR_S:SM('Auricularis superior', MUS, 'head', [A('temporal bone', -7.4, 157.0, 9.4), A('temporal bone', -6.9, 154.6, 9.3), A('temporal bone', -6.4, 153.4, 9.2)], 0.25,
+    Mc('Epicranial aponeurosis (galea) above the ear', 'Upper root of the auricle', 'Raises the ear slightly (vestigial in most people)', 'Facial nerve (CN VII), temporal branch'),
+    'The largest of the three auricular muscles, a thin fan above the ear. In most people these muscles barely move the ear; they are remnants of the muscles animals use to turn their ears toward a sound.'),
+  AUR_A:SM('Auricularis anterior', MUS, 'head', [A('temporal bone', -6.9, 153.6, 11.6), A('temporal bone', -6.75, 153.2, 11.0), A('temporal bone', -6.6, 152.8, 10.4)], 0.18,
+    Mc('Temporal fascia in front of the ear', 'Front of the helix', 'Draws the ear forward (vestigial)', 'Facial nerve (CN VII), temporal branch'),
+    'The smallest auricular muscle, in front of the ear just above the superficial temporal artery pulse.'),
+  AUR_P:SM('Auricularis posterior', MUS, 'head', [A('temporal bone', -5.7, 150.6, 7.4), A('temporal bone', -5.9, 151.0, 8.0), A('temporal bone', -6.1, 151.3, 8.5)], 0.2,
+    Mc('Mastoid process', 'Back of the concha of the auricle', 'Draws the ear backward (vestigial)', 'Facial nerve (CN VII), posterior auricular branch'),
+    'Lies behind the ear over the mastoid. Swelling and tenderness here with the ear pushed forward suggests mastoiditis, a complication of untreated otitis media.'),
+  // ---------- tongue and palate ----------
+  TONGUE:SM('Tongue (intrinsic muscles)', MUS, 'head', [A('mandible', 0, 145.4, 11.9), A('mandible', 0, 146.9, 12.6), A('mandible', 0, 147.3, 14.2), A('mandible', 0, 146.9, 15.6), A('mandible', 0, 146.3, 16.0)], 0.95,
+    Mc('Within the tongue itself (no bony attachment)', 'Within the tongue', 'Change its shape: superior and inferior longitudinal (shorten, curl), transverse (narrow, lengthen) and vertical (flatten)', 'Hypoglossal nerve (CN XII)'),
+    'Four paired intrinsic muscles shape the tongue for speech and swallowing; the extrinsic muscles move it. In an unconscious patient the relaxed tongue and soft palate fall back against the pharynx, a common cause of airway obstruction relieved by a jaw thrust or head tilt chin lift and an airway adjunct.', {m:1, col:'#c4675f'}),
+  GENIOGL:SM('Genioglossus', MUS, 'head', null, 0.2,
+    Mc('Upper mental spine (genial tubercle) inside the chin', 'Whole underside of the tongue from tip to root, and the hyoid body', 'Protrudes the tongue (the main protruder) and depresses its centre', 'Hypoglossal nerve (CN XII)'),
+    'The main muscle holding the tongue forward and the airway open. With a hypoglossal nerve lesion the protruded tongue deviates toward the weak side. Loss of its tone in sleep contributes to obstructive sleep apnoea; a jaw thrust works by pulling its attachment forward.',
+    {bundle:[[A('mandible', -0.3, 144.4, 16.2), A('mandible', -0.3, 145.4, 16.2), A('mandible', -0.3, 146.2, 15.8)], [A('mandible', -0.3, 144.4, 16.2), A('mandible', -0.3, 145.7, 15.0), A('mandible', -0.3, 146.8, 14.0)], [A('mandible', -0.3, 144.4, 16.2), A('mandible', -0.3, 145.0, 14.0), A('mandible', -0.3, 145.6, 12.3)]]}),
+  HYOGL:SM('Hyoglossus', MUS, 'head', [A('hyoid bone', -1.6, 144.2, 11.6), A('hyoid bone', -1.5, 145.3, 12.4), A('hyoid bone', -1.25, 146.3, 13.1)], 0.25,
+    Mc('Greater horn and body of the hyoid', 'Side of the tongue', 'Depresses and retracts the tongue', 'Hypoglossal nerve (CN XII)'),
+    'A flat sheet on the side of the tongue and a key surgical landmark: the hypoglossal nerve and the submandibular duct run on its outer surface, the lingual artery deep to it.'),
+  STYGL:SM('Styloglossus', MUS, 'head', [A('temporal bone', -3.3, 148.0, 10.3), A('temporal bone', -2.0, 146.6, 12.3), A('mandible', -1.25, 146.4, 14.4), A('mandible', -1.0, 146.3, 15.6)], 0.17,
+    Mc('Front of the styloid process', 'Side and underside of the tongue', 'Pulls the tongue up and back (pushes food back when swallowing)', 'Hypoglossal nerve (CN XII)'),
+    'Runs from the styloid process forward into the side of the tongue, lifting it to push food into the throat in the first stage of swallowing.'),
+  PALGL:SM('Palatoglossus', MUS, 'head', [A('palatine bone', -0.4, 148.5, 12.1), A('palatine bone', -1.0, 147.7, 12.4), A('palatine bone', -1.3, 146.7, 12.8)], 0.15,
+    Mc('Palatine aponeurosis of the soft palate', 'Side of the tongue', 'Raises the back of the tongue and narrows the way into the throat', 'Vagus nerve (CN X) via the pharyngeal plexus'),
+    'Forms the front pillar of the tonsil. It is the only tongue muscle not supplied by the hypoglossal nerve.'),
+  UVULAE:SM('Musculus uvulae', MUS, 'head', [A('palatine bone', 0, 148.8, 12.2), A('palatine bone', 0, 148.1, 11.55), A('palatine bone', 0, 147.5, 11.25)], 0.17,
+    Mc('Posterior nasal spine and palatine aponeurosis', 'Mucosa of the uvula', 'Shortens and lifts the uvula to help seal off the nose', 'Vagus nerve (CN X) via the pharyngeal plexus'),
+    'With a vagus nerve lesion the uvula deviates away from the weak side when the patient says "ah". A swollen uvula (angioedema, uvulitis) can block the airway.', {m:1}),
+  LVP:SM('Levator veli palatini', MUS, 'head', [A('temporal bone', -2.0, 150.6, 10.5), A('palatine bone', -1.2, 149.6, 11.3), A('palatine bone', -0.35, 148.6, 11.95)], 0.2,
+    Mc('Petrous temporal bone and the cartilage of the auditory tube', 'Palatine aponeurosis, meeting the other side', 'Raises the soft palate to close off the nose when swallowing and speaking', 'Vagus nerve (CN X) via the pharyngeal plexus'),
+    'The main elevator of the soft palate. Weakness (vagal palsy, cleft palate) lets air and fluid escape into the nose: nasal speech and nasal regurgitation.'),
+  TVP:SM('Tensor veli palatini', MUS, 'head', [A('sphenoid bone', -2.5, 151.0, 11.4), A('sphenoid bone', -1.7, 149.5, 12.2), A('sphenoid bone', -1.5, 148.6, 12.55), A('palatine bone', -0.4, 148.65, 12.2)], 0.15,
+    Mc('Scaphoid fossa of the sphenoid and the auditory tube cartilage', 'Palatine aponeurosis, after its tendon hooks around the pterygoid hamulus', 'Tightens the soft palate and opens the auditory tube when swallowing or yawning (equalises ear pressure)', 'Mandibular nerve (V3), via the nerve to medial pterygoid'),
+    'The only palate muscle not supplied by the vagus. Poor tube opening, as in cleft palate, leads to middle ear effusions (glue ear).'),
+  PALPH:SM('Palatopharyngeus', MUS, 'head', [A('palatine bone', -0.4, 148.5, 11.9), A('palatine bone', -1.1, 147.5, 11.0), A('thyroid cartilage', -1.4, 145.5, 10.4), A('thyroid cartilage', -1.6, 142.6, 10.1)], 0.15,
+    Mc('Hard palate and palatine aponeurosis', 'Back of the thyroid cartilage and the pharyngeal wall', 'Raises the pharynx and larynx and narrows the throat when swallowing', 'Vagus nerve (CN X) via the pharyngeal plexus'),
+    'Forms the back pillar of the tonsil; the palatine tonsil sits between it and palatoglossus. A peritonsillar abscess (quinsy) pushes the pillars and uvula to the other side, with trismus and a muffled "hot potato" voice.'),
+  // ---------- pharynx ----------
+  SPC:SM('Superior pharyngeal constrictor', MUS, 'head', sling([A('sphenoid bone', -1.6, 148.6, 12.9), A('sphenoid bone', -1.95, 148.85, 11.6), A('sphenoid bone', -1.25, 149.0, 10.65)], A('occipital bone', 0, 149.0, 10.45)), 0.3,
+    Mc('Medial pterygoid plate and hamulus, pterygomandibular raphe and the back of the mylohyoid line', 'Pharyngeal tubercle of the occipital bone and the midline raphe', 'Squeezes food down the upper pharynx when swallowing', 'Vagus nerve (CN X) via the pharyngeal plexus'),
+    'The top of three overlapping, cup-like constrictors. Behind them lies the retropharyngeal space: an abscess there (in children: fever, stiff neck, drooling, muffled voice) can obstruct the airway and spread to the mediastinum.', {m:1}),
+  MPC:SM('Middle pharyngeal constrictor', MUS, 'head', sling([A('hyoid bone', -1.6, 144.4, 11.6), A('hyoid bone', -1.95, 145.2, 10.7), A('hyoid bone', -1.15, 146.0, 10.3)], A('hyoid bone', 0, 146.3, 10.25)), 0.3,
+    Mc('Greater and lesser horns of the hyoid and the stylohyoid ligament', 'Midline pharyngeal raphe', 'Squeezes food down the middle pharynx', 'Vagus nerve (CN X) via the pharyngeal plexus'),
+    'Fans back from the hyoid like a cup sitting inside the inferior constrictor and over the superior one. Stylopharyngeus and the glossopharyngeal nerve slip in through the gap above it.', {m:1}),
+  IPC:SM('Inferior pharyngeal constrictor', MUS, 'head', sling([A('thyroid cartilage', -1.85, 141.9, 11.0), A('thyroid cartilage', -2.0, 142.6, 10.2), A('thyroid cartilage', -1.1, 143.3, 9.95)], A('thyroid cartilage', 0, 143.6, 9.95)), 0.3,
+    Mc('Oblique line of the thyroid cartilage (thyropharyngeus) and the side of the cricoid (cricopharyngeus)', 'Midline pharyngeal raphe; the cricopharyngeal part forms a ring', 'Squeezes food into the oesophagus', 'Vagus nerve (CN X) via the pharyngeal plexus, plus the external and recurrent laryngeal nerves'),
+    'The thickest constrictor. Between its oblique upper part (thyropharyngeus) and its horizontal lower part (cricopharyngeus) is a weak spot, Killian dehiscence, where a Zenker (pharyngeal pouch) diverticulum herniates: regurgitation of old food, bad breath and aspiration in older adults.', {m:1}),
+  CRICPH:SM('Cricopharyngeus (upper oesophageal sphincter)', MUS, 'head', sling([A('thyroid cartilage', -1.2, 139.85, 11.1), A('thyroid cartilage', -1.05, 139.75, 10.1)], A('thyroid cartilage', 0, 139.75, 9.8)), 0.25,
+    Mc('Sides of the cricoid arch', 'Encircles the top of the oesophagus behind the cricoid', 'Upper oesophageal sphincter: stays closed between swallows so air does not enter the oesophagus and food does not reflux', 'Vagus nerve (CN X): pharyngeal plexus and recurrent laryngeal nerve'),
+    'The narrowest point of the gut, about 15 cm from the incisors: a common place for coins and food to lodge and for perforation during endoscopy or blind tube insertion. When it fails to relax, food sticks high in the throat.', {m:1}),
+  STYPH:SM('Stylopharyngeus', MUS, 'head', [A('temporal bone', -3.6, 149.3, 9.8), A('hyoid bone', -2.3, 147.3, 10.3), A('hyoid bone', -1.7, 145.6, 10.35), A('thyroid cartilage', -1.6, 142.8, 10.4)], 0.15,
+    Mc('Medial side of the base of the styloid process', 'Pharyngeal wall and the back of the thyroid cartilage', 'Raises the pharynx and larynx and widens the pharynx when swallowing', 'Glossopharyngeal nerve (CN IX)'),
+    'The only muscle supplied by the glossopharyngeal nerve. It enters the pharynx through the gap between the superior and middle constrictors, with the nerve curving around it.'),
+  // ---------- larynx ----------
+  CRICOID:SM('Cricoid cartilage', CART, 'cspine', ringAt('thyroid cartilage', [0, 139.9, 11.1], 1.15, 0.95, 0.4, 14), 0.3, null,
+    'The only complete ring of cartilage in the airway, just below the thyroid cartilage at the level of C6. In young children it is the narrowest part of the airway. The cricothyroid membrane between it and the thyroid cartilage is where an emergency cricothyroidotomy is done (cannot intubate, cannot oxygenate). Cricoid pressure pushes it back against the oesophagus during rapid sequence induction.', {m:1, closed:1}),
+  CRTHY:SM('Cricothyroid', MUS, 'cspine', [A('thyroid cartilage', -0.5, 139.6, 11.95), A('thyroid cartilage', -1.2, 140.25, 11.45), A('thyroid cartilage', -1.5, 140.65, 10.85)], 0.2,
+    Mc('Front and side of the cricoid arch', 'Lower border and inferior horn of the thyroid cartilage', 'Tilts the thyroid cartilage forward to stretch and tighten the vocal cords (raises pitch)', 'External branch of the superior laryngeal nerve (CN X)'),
+    'The only intrinsic laryngeal muscle not supplied by the recurrent laryngeal nerve. The external laryngeal nerve runs with the superior thyroid artery and can be cut in thyroid surgery: a weak voice that cannot reach high notes.'),
+  PCA:SM('Posterior cricoarytenoid', MUS, 'cspine', [A('thyroid cartilage', -0.35, 140.0, 9.95), A('thyroid cartilage', -0.8, 140.55, 9.95), A('thyroid cartilage', -0.95, 140.95, 10.25)], 0.17,
+    Mc('Back of the cricoid lamina', 'Muscular process of the arytenoid', 'Abducts the vocal cords: the only muscle that opens the glottis', 'Recurrent laryngeal nerve (CN X)'),
+    'The airway opener. Injury to both recurrent laryngeal nerves (thyroid surgery, neck trauma) leaves both cords near the midline: stridor and airway obstruction that may need a tracheostomy. Injury to one causes hoarseness and a weak cough.'),
+  LCA:SM('Lateral cricoarytenoid', MUS, 'cspine', [A('thyroid cartilage', -1.1, 140.05, 11.2), A('thyroid cartilage', -1.0, 140.5, 10.7), A('thyroid cartilage', -0.95, 140.9, 10.35)], 0.13,
+    Mc('Upper border of the cricoid arch', 'Muscular process of the arytenoid', 'Adducts the vocal cords (closes the glottis)', 'Recurrent laryngeal nerve (CN X)'),
+    'Rotates the arytenoids to bring the vocal cords together for speech, and to protect the airway when swallowing and coughing.'),
+  THAR:SM('Thyroarytenoid and vocalis', MUS, 'cspine', [A('thyroid cartilage', -0.15, 141.35, 12.25), A('thyroid cartilage', -0.4, 141.15, 11.4), A('thyroid cartilage', -0.55, 140.95, 10.6)], 0.14,
+    Mc('Inner surface of the thyroid cartilage near the angle', 'Vocal process and front of the arytenoid', 'Shortens and relaxes the vocal cords (lowers pitch); vocalis, its inner part, fine-tunes vibration', 'Recurrent laryngeal nerve (CN X)'),
+    'Forms the bulk of each vocal fold. At laryngoscopy the cords form a V pointing forward, where this muscle starts. Prolonged or traumatic intubation can injure the cords and arytenoids (hoarseness, granulomas).'),
+  INTAR:SM('Interarytenoid (transverse and oblique arytenoid)', MUS, 'cspine', sling([A('thyroid cartilage', -0.75, 140.95, 10.25)], A('thyroid cartilage', 0, 141.05, 10.1)), 0.15,
+    Mc('Back of one arytenoid cartilage', 'Back of the other arytenoid; oblique fibres continue as the aryepiglottic muscle', 'Closes the back of the glottis; the oblique part narrows the laryngeal inlet', 'Recurrent laryngeal nerve (CN X)'),
+    'The only unpaired intrinsic laryngeal muscle. It pulls the arytenoids together, closing the gap at the back of the vocal cords.', {m:1}),
+  // ---------- neck, back and chest ----------
+  SPCAP:SM('Spinalis capitis', MUS, 'cspine', [A('first thoracic vertebra', -0.3, 137.3, 1.9), A('fourth cervical vertebra', -0.5, 142.5, 3.6), A('occipital bone', -0.8, 147.2, 3.6), A('occipital bone', -0.9, 150.0, 2.75, 1)], 0.22,
+    Mc('Spinous processes of C7 to T2 (variable)', 'Occipital bone between the superior and inferior nuchal lines, with semispinalis capitis', 'Extends the head and neck', 'Dorsal rami of the cervical spinal nerves'),
+    'The highest part of the spinalis column of erector spinae. It is small and usually fused with semispinalis capitis, which is why many atlases do not show it separately.'),
+  SUBCOST:SM('Subcostales', MUS, 'chest', null, 0.2,
+    Mc('Inner surface of the lower ribs near their angles', 'Inner surface of the second or third rib below', 'Depress the ribs (help forced expiration)', 'Intercostal nerves'),
+    'Thin slips on the inside of the back of the lower chest wall, in the same plane as the innermost intercostals and transversus thoracis. They are best developed low in the chest.',
+    {bundle:[[A('eighth rib', -4.8, 120.9, 2.0), A('ninth rib', -5.6, 117.4, 2.25), A('tenth rib', -6.4, 114.3, 2.9)], [A('ninth rib', -4.8, 117.5, 2.2), A('tenth rib', -5.6, 114.3, 2.9), A('eleventh rib', -6.4, 110.6, 3.0)]]}),
+  // ---------- abdomen, pelvis and perineum ----------
+  PSOASMIN:SM('Psoas minor', MUS, 'hip', [A('twelfth thoracic vertebra', -2.3, 107.0, 10.1), A('third lumbar vertebra', -2.7, 100.0, 11.15), A('hip bone', -3.8, 95.0, 11.45), A('hip bone', -6.8, 90.0, 11.75), A('hip bone', -7.6, 86.6, 12.2, 1)], 0.2,
+    Mc('Sides of the T12 and L1 vertebral bodies and the disc between', 'Pectineal line and iliopubic eminence of the hip bone', 'Weak flexion of the trunk on the pelvis', 'Anterior ramus of L1'),
+    'A thin muscle with a long flat tendon lying on the front of psoas major. It is missing in roughly half of people.'),
+  CREM:SM('Cremaster', MUS, 'pelvis', [A('hip bone', -7.0, 86.2, 14.6), A('hip bone', -4.6, 83.7, 15.0), A('hip bone', -2.8, 81.6, 15.3), A('hip bone', -2.4, 79.0, 15.4), A('hip bone', -2.2, 76.5, 14.8)], 0.22,
+    Mc('Lower edge of internal oblique and the middle of the inguinal ligament', 'Loops around the spermatic cord and testis, returning to the pubic tubercle', 'Raises the testis (temperature control, cremasteric reflex)', 'Genitofemoral nerve, genital branch (L1, L2)'),
+    'Stroking the upper inner thigh makes the testis rise (cremasteric reflex, L1 to L2). An absent reflex in a boy with a painful, high-riding testis strongly suggests testicular torsion, a surgical emergency. In women only a few fibres follow the round ligament.'),
+  COCCYX:SM('Coccyx', BONE, 'pelvis', [A('sacrum', 0, 79.0, 2.55), A('sacrum', 0, 78.25, 2.3), A('sacrum', 0, 77.6, 2.35), A('sacrum', 0, 77.1, 2.6)], 0.5, null,
+    'The tailbone: three to five small fused vertebrae below the sacrum. Gluteus maximus, coccygeus, the anococcygeal body and the sacrospinous and sacrotuberous ligaments attach to it. A fall onto the buttocks can fracture or bruise it, causing pain when sitting (coccydynia). A pilonidal sinus forms in the skin over it.', {m:1, dots:1, rs:[0.62, 0.5, 0.4, 0.3], sq:[1.35, 0.75, 1]}),
+  STP:SM('Superficial transverse perineal', MUS, 'pelvis', [A('hip bone', -3.7, 76.6, 6.6), A('hip bone', -1.2, 76.85, 6.7), A('hip bone', -0.05, 76.9, 6.7)], 0.22,
+    Mc('Inner side of the ischial tuberosity', 'Perineal body', 'Steadies the perineal body and supports the pelvic floor', 'Pudendal nerve, perineal branch (S2 to S4)'),
+    'A thin strip across the back of the perineum to the perineal body, the central anchor between the anus and the genitals. The perineal body is what tears, or is cut in an episiotomy, in childbirth; tears that reach the anal sphincter (third and fourth degree) risk faecal incontinence.'),
+  DTP:SM('Deep transverse perineal', MUS, 'pelvis', [A('hip bone', -3.5, 77.3, 7.6), A('hip bone', -1.2, 77.55, 7.85), A('hip bone', -0.05, 77.6, 7.9)], 0.26,
+    Mc('Inner surface of the ischial ramus', 'Perineal body and the muscle of the other side', 'Steadies the perineal body; lies in the deep perineal pouch with the urethral sphincter', 'Pudendal nerve (S2 to S4)'),
+    'A thin sheet above the perineal membrane, traditionally taught as part of the urogenital diaphragm. In many people, especially women, it is slight or largely smooth muscle.'),
+  ISCHC:SM('Ischiocavernosus', MUS, 'pelvis', [A('hip bone', -3.8, 76.6, 7.1), A('hip bone', -2.7, 77.0, 9.0), A('hip bone', -1.6, 77.6, 10.8)], 0.3,
+    Mc('Ischial tuberosity and ischial ramus', 'Crus of the penis or clitoris', 'Compresses the crus to maintain erection', 'Pudendal nerve, perineal branch (S2 to S4)'),
+    'Covers each crus along the side of the pubic arch. With bulbospongiosus it keeps blood in the erectile tissue.'),
+  BULBS:SM('Bulbospongiosus', MUS, 'pelvis', [A('hip bone', -0.05, 76.85, 6.95), A('hip bone', -0.9, 76.55, 8.0), A('hip bone', -0.95, 76.6, 9.6), A('hip bone', -0.5, 76.95, 11.0), A('hip bone', -0.05, 77.2, 11.5)], 0.3,
+    Mc('Perineal body and the midline raphe', 'Perineal membrane, corpus spongiosum and the back of the penis (in women: around the vaginal opening to the clitoris)', 'Empties the urethra after urination and ejaculation and aids erection; in women narrows the vaginal opening', 'Pudendal nerve, perineal branch (S2 to S4)'),
+    'Wraps the bulb of the penis (the vestibular bulbs in women). A straddle injury can tear the bulbar urethra beneath it: blood at the meatus and a butterfly-shaped perineal bruise. Do not pass a urinary catheter until a retrograde urethrogram has been done.'),
+  EUS:SM('External urethral sphincter', MUS, 'pelvis', ringAt('hip bone', [0, 78.25, 9.6], 0.5, 0.5, 0, 10), 0.2,
+    Mc('Ring around the membranous urethra, from the prostate apex down through the deep perineal pouch', 'Fibres encircle the urethra; some attach to the ischiopubic rami', 'Voluntary closure of the urethra (holds urine, stops the stream)', 'Pudendal nerve (S2 to S4)'),
+    'The voluntary urinary sphincter. Damage in radical prostatectomy or childbirth, or to the S2 to S4 roots in cauda equina syndrome, causes urinary incontinence. Pelvic fractures can tear the urethra where it passes through it.', {m:1, closed:1}),
+  PUBREC:SM('Puborectalis', MUS, 'pelvis', sling([A('hip bone', -1.3, 78.7, 10.8), A('hip bone', -1.8, 78.4, 7.6), A('hip bone', -1.3, 78.4, 4.2)], A('sacrum', 0, 78.45, 2.95)), 0.32,
+    Mc('Back of the pubic body on each side', 'Loops behind the anorectal junction to the other side (a U-shaped sling)', 'Pulls the anorectal junction forward to keep the anorectal angle and continence; relaxes for defecation', 'Nerve to levator ani (S3, S4) and the pudendal nerve'),
+    'The innermost part of levator ani. Its sling makes the anorectal angle; failure to relax it (dyssynergic defecation) causes obstructed constipation. Tearing it off the pubis in vaginal birth raises the risk of prolapse.', {m:1}),
+  // ---------- limbs ----------
+  ARTG:SM('Articularis genus', MUS, 'knee', null, 0.15,
+    Mc('Front of the lower femoral shaft, deep to vastus intermedius', 'Top of the suprapatellar bursa (knee joint capsule)', 'Pulls the bursa up as the knee straightens so it is not pinched', 'Femoral nerve (nerve to vastus intermedius)'),
+    'Small slips from the deep surface of vastus intermedius. The suprapatellar bursa it holds up opens into the knee joint, which is why a knee effusion bulges above the patella.',
+    {bundle:[[A('femur', -8.7, 49.2, 10.6), A('femur', -8.5, 46.8, 10.35), A('femur', -8.2, 45.0, 10.5)], [A('femur', -7.7, 49.2, 10.6), A('femur', -7.7, 46.8, 10.35), A('femur', -7.7, 45.0, 10.5)]]}),
+  PALMB:SM('Palmaris brevis', MUS, 'hand', null, 0.12,
+    Mc('Flexor retinaculum and palmar aponeurosis', 'Skin of the little finger side of the palm', 'Wrinkles the hypothenar skin and deepens the cupped palm; pads the ulnar nerve and artery', 'Ulnar nerve, superficial branch (C8, T1)'),
+    'A thin muscle in the skin of the hypothenar eminence, over Guyon canal where the ulnar nerve and artery enter the hand. Its supply comes from the superficial branch, so it still works when only the deep motor branch is compressed, for example in cyclists.',
+    {bundle:[79.5, 78.9].map(y => [A('hamate', -24.6, y, 13.2), A('hamate', -23.7, y, 13.45), A('hamate', -23.0, y, 13.3)])}),
+  SESTH:SM('Sesamoid bones of the thumb', BONE, 'hand', [A('first metacarpal bone', -29.45, 77.35, 14.75), A('first metacarpal bone', -30.0, 77.35, 15.25)], 0.28, null,
+    'Two pea-sized bones on the palm side of the thumb metacarpophalangeal joint: the radial one in the flexor pollicis brevis tendon, the ulnar one in the adductor pollicis tendon. They improve the tendons\' leverage. Smaller sesamoids are common at other finger joints and can be mistaken for fracture fragments on X-ray.', {dots:1}),
+});
+export const STRUCT_INFO = Object.fromEntries(Object.entries(STRUCT).map(([k, v]) => [k, {...(v.card || {}), Note:v.info + (v.kind === LIG ? ' Drawn, approximate.' : /muscle|bone|cartilage/.test(v.kind) ? ' Not in the 3D scan set, so drawn here as an approximate shape.' : ' Drawn path, approximate.')}]));
 Object.assign(INFO, STRUCT_INFO);
 // scenario nerve and vessel keys that are now part of the body-wide set
 export const NV_ALIAS = {popA:'a_pop', peroneal:'n_cfn', radialN:'n_rad', axN:'n_ax', medianN:'n_med', ulnarN:'n_uln', brachA:'a_brach', sciatic:'n_sci', femA:'a_fem', ptA:'a_pta'};

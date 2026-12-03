@@ -1,19 +1,19 @@
-import * as C from './core.js?v=23';
-import * as FX from './fx.js?v=23';
-import {buildIndex, search, esc, highlight} from './search.js?v=23';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=23';
-import {INFO, infoFor} from './anatomy.js?v=23';
-import {describe, story, viewsFor} from './views.js?v=23';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=23';
-import {IMG, imgKey, imgFits} from './images.js?v=23';
-import {TXG} from './txguide.js?v=23';
-import {txPic} from './txpics.js?v=23';
-import {OIPIC} from './oipics.js?v=23';
+import * as C from './core.js?v=24';
+import * as FX from './fx.js?v=24';
+import {buildIndex, search, esc, highlight} from './search.js?v=24';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=24';
+import {INFO, infoFor} from './anatomy.js?v=24';
+import {describe, story, viewsFor} from './views.js?v=24';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=24';
+import {IMG, imgKey, imgFits} from './images.js?v=24';
+import {TXG} from './txguide.js?v=24';
+import {txPic} from './txpics.js?v=24';
+import {OIPIC} from './oipics.js?v=24';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=23';
+import {initBuilder} from './builder.js?v=24';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -311,7 +311,7 @@ C.on('pick', obj => {
   if (!obj) { el.style.display = 'none'; return; }
   const p = obj.userData.part; const name = p ? p.name : obj.userData.label;
   const inf = p ? infoFor(p) : (obj.userData.info && INFO[obj.userData.info]) || null;
-  const cat = p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nerve' ? 'Nerve (drawn, approximate path)' : obj.userData.layer === 'artery' ? 'Artery (drawn, approximate path)' : obj.userData.layer === 'vein' ? 'Vein (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament or capsule (drawn, approximate)' : 'Injury marker';
+  const cat = p && p.c === 'bone' && /incisor|canine|molar/.test(p.base) ? 'Tooth' : p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nerve' ? 'Nerve (drawn, approximate path)' : obj.userData.layer === 'artery' ? 'Artery (drawn, approximate path)' : obj.userData.layer === 'vein' ? 'Vein (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament or capsule (drawn, approximate)' : obj.userData.layer === 'muscle' ? 'Muscle (drawn, approximate shape)' : obj.userData.layer === 'bone' ? 'Bone (drawn, approximate shape)' : obj.userData.layer === 'cartilage' ? 'Cartilage (drawn, approximate shape)' : 'Injury marker';
   el.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(name)}</h3><div class="k">${esc(cat)}</div>` +
     (inf ? Object.entries(inf).map(([k, v]) => `<p><span class="k">${esc(k)}:</span> ${esc(v)}</p>`).join('') : '') +
     (p ? `<div class="row"><button data-a="hide">Hide</button><button data-a="iso">Isolate</button><button data-a="all">Show all</button><button data-a="find">Find scenarios</button></div>` : '');
@@ -383,4 +383,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=23').then(() => import('./drag.js?v=23')).then(() => import('./resize.js?v=23')).then(() => import('./exam.js?v=23')).then(() => import('./quiz.js?v=23')).then(() => import('./bodymap.js?v=23'));
+import('./explore.js?v=24').then(() => import('./drag.js?v=24')).then(() => import('./resize.js?v=24')).then(() => import('./exam.js?v=24')).then(() => import('./quiz.js?v=24')).then(() => import('./bodymap.js?v=24'));
