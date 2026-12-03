@@ -45,6 +45,7 @@ function mkMat(c) {
     clearcoatRoughness:0.45, side:THREE.DoubleSide, transparent:transl != null, opacity:transl ?? 1, depthWrite:transl == null, clippingPlanes:CLIP, vertexColors:false});
   const cut = new THREE.Color(CUTC[c] ?? col).multiplyScalar(0.85);
   m.userData.cut = cut;
+  m.userData.tint = {value:new THREE.Vector4(0, 0, 0, 0)}; m.userData.zones = {value:0};
   m.onBeforeCompile = sh => {
     sh.uniforms.uCut = {value:cut}; sh.uniforms.uT = U.uT; sh.uniforms.uPulse = U.uPulse;
     sh.uniforms.uTint = m.userData.tint || (m.userData.tint = {value:new THREE.Vector4(0, 0, 0, 0)});
@@ -200,7 +201,7 @@ function buildPreg() {
   const wall = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('gravid')); wall.userData.part = 'gravid'; wall.renderOrder = 1;
   wall.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 20)]; wall.material.userData.own = true;
   const plac = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('placenta')); plac.userData.part = 'placenta';
-  const fet = new THREE.Mesh(S.fetusGeo, S.byId.fetus.mesh.material); fet.userData.part = 'fetus';
+  const fet = new THREE.Mesh(S.fetusGeo, S.byId.fetus.mesh.material); fet.material.clippingPlanes = []; fet.userData.part = 'fetus';
   const cord = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('ucord')); cord.userData.part = 'ucord';
   const clot = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('placenta')); clot.material.color.set(0x3a0710); clot.userData.part = 'clot'; clot.visible = false;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.5, 12, 32), ownMat('cervix')); ring.userData.part = 'cervix_lab';
@@ -211,7 +212,7 @@ function buildPreg() {
 function pregFrame(P) {
   const w = P.week, pp = P.pp;   // pp: postpartum uterus (empty, at the umbilicus, firm or boggy)
   const FH = pp ? (P.ppH ?? 19) : fundalHeight(w);
-  const fy = SYMPH_TOP + FH, fz = Math.min(8.6 + 0.5 * (fy - 82), 15.5);
+  const fy = SYMPH_TOP + FH, fz = Math.min(8.6 + 0.62 * (fy - 82), 18.5);
   const I = I0.clone(); I.y -= (P.station ?? -3) > -3 ? 0 : 0;
   const top = new THREE.Vector3(0, fy, fz), ax = top.clone().sub(I).normalize(), H = top.distanceTo(I);
   const X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3().crossVectors(X, ax).normalize();
@@ -224,7 +225,11 @@ function wallPt(fr, d, inset = 0) {   // d: local unit direction (x lateral, y a
   const f = Math.sin(phi) * (phi < Math.PI / 2 ? 0.5 + 0.5 * Math.sin(phi) : 1);
   const ly = fr.H * (1 - Math.cos(phi)) / 2 - inset * Math.cos(phi) * 0.6;
   const rxs = Math.max(0.01, fr.rx - inset), rzs = Math.max(0.01, fr.rz - inset);
-  return fr.I.clone().addScaledVector(fr.X, rxs * f * Math.cos(th)).addScaledVector(fr.ax, ly).addScaledVector(fr.Z, rzs * f * Math.sin(th));
+  const p = fr.I.clone().addScaledVector(fr.X, rxs * f * Math.cos(th)).addScaledVector(fr.ax, ly).addScaledVector(fr.Z, rzs * f * Math.sin(th) * (Math.sin(th) < 0 ? 0.8 : 1));
+  // the back of the uterus rests on the lumbar spine and psoas: it cannot go behind them
+  const s = clamp((p.y - 86) / 8, 0, 1), zmin = 4 + 8.5 * s * s * (3 - 2 * s) + inset * 0.9 + Math.abs(p.x) * 0.12 * s;
+  if (p.z < zmin) p.z = zmin - (zmin - p.z) * 0.08;
+  return p;
 }
 function sphereDir(phi, th) { return new THREE.Vector3(Math.sin(phi) * Math.cos(th), -Math.cos(phi), Math.sin(phi) * Math.sin(th)); }
 function gridGeo(nU, nV, fn) {
@@ -247,7 +252,7 @@ export function setPreg(P) {
   // wall as a closed thick shell: outer surface, inner surface and the rim at the cut
   PG.wall.geometry.dispose();
   PG.wall.geometry = gridGeo(48, 40, (u, v) => { const outer = v <= 0.5, vv = outer ? v * 2 : (v - 0.5) * 2; const phi = Math.max(0.0001, (outer ? vv : 1 - vv) * Math.PI * 0.999); return wallPt(fr, sphereDir(phi, u * 6.283), outer ? 0 : thick); });
-  PG.wall.material.clippingPlanes[0].set(new THREE.Vector3(0, 0, -1), fr.I.z + fr.rz * 0.15 + (P.open === false ? 999 : 0));
+  PG.wall.material.clippingPlanes[0].set(new THREE.Vector3(0, 0, -1), fr.I.z + fr.ax.z * fr.H * 0.5 + 1 + (P.open === false ? 999 : 0));
   PG.wall.material.clippingPlanes.length = 1;
   if (S.cut) PG.wall.material.clippingPlanes.push(PLANES[S.cut]);
   // placenta: a lens on the inner wall
@@ -300,7 +305,7 @@ export function setPreg(P) {
     if (P.prolapse) { const os = fr.I.clone(), low = os.clone().add(new THREE.Vector3(0, -4.5, 2.2)); ctrl = [pc, pc.clone().lerp(os, 0.5).add(new THREE.Vector3(5, 0, 3)), os.clone().add(new THREE.Vector3(1.2, 1.5, 1)), low, os.clone().add(new THREE.Vector3(-1.2, 0.5, 0.4)), navel]; }
     const base = new THREE.CatmullRomCurve3(ctrl); const N = 120;
     for (let i = 0; i <= N; i++) { const p = base.getPoint(i / N), tg = base.getTangent(i / N), nn = new THREE.Vector3(0, 1, 0).cross(tg).normalize(), bb = tg.clone().cross(nn); const a = i * 0.9; pts.push(p.addScaledVector(nn, 0.25 * Math.cos(a)).addScaledVector(bb, 0.25 * Math.sin(a))); }
-    PG.cord.geometry.dispose(); PG.cord.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, clamp(0.25 + P.week / 40 * 0.55, 0.2, 0.8), 8, false);
+    PG.cord.geometry.dispose(); PG.cord.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, clamp(0.2 + P.week / 40 * 0.4, 0.15, 0.6), 8, false);
     PG.cord.geometry.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(PG.cord.geometry.attributes.position.count), 1));
   }
   // cervix in labour: a ring whose opening is the dilation (cm) and whose thickness falls with effacement
@@ -455,7 +460,7 @@ function femaleSkin(m) {
 export function setLayer(k, v) { S.layer[k] = v; applyLayers(); emit('layers'); }
 export function setCut(c) {
   S.cut = c; CLIP.length = 0; if (c) CLIP.push(PLANES[c]);
-  for (const m of new Set([...S.parts.map(p => p.mesh.material), ...S.lines.flatMap(l => { const a = []; l.mesh.traverse(x => x.isMesh && a.push(x.material)); return a; })])) m.clippingPlanes = CLIP;
+  for (const m of new Set([...S.parts.filter(p => p.id !== 'fetus').map(p => p.mesh.material), ...S.lines.flatMap(l => { const a = []; l.mesh.traverse(x => x.isMesh && a.push(x.material)); return a; })])) m.clippingPlanes = CLIP;
   for (const o of S.ov) o.traverse(x => { if (x.isMesh) x.material.clippingPlanes = CLIP; });
   if (S.preg) setPreg(S.preg);
   emit('cut');

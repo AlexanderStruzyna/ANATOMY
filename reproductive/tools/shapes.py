@@ -105,8 +105,8 @@ def female():
         items.append(dict(id='broad_' + side[0], n=f'{side} broad ligament', c='broad', sex='F', v=v, f=f, side=side[0]))
         # vulva
         def lmaj(P, s=s):
-            p = [VP(-4.2, s * 1.0, -0.5), VP(-2.5, s * 1.95, 0.4), VP(0.5, s * 2.15, 0.6), VP(3.5, s * 1.9, 0.5), VP(5.6, s * 1.0, 0.2)]
-            return tube(P, catmull(p, 5), interp_r([0.55, 0.95, 1.05, 0.95, 0.6], 21), flat=(0.8, 1.2), side=(1, 0, 0)) + noise(P, 0.04, 3, 11)
+            p = [VP(-3.7, s * 1.1, -0.6), VP(-2.2, s * 2.0, 0.0), VP(0.4, s * 2.25, 0.15), VP(3.0, s * 2.0, 0.1), VP(4.8, s * 1.2, -0.2)]
+            return tube(P, catmull(p, 5), interp_r([0.6, 1.05, 1.2, 1.1, 0.8], 21), flat=(0.85, 1.0), side=(1, 0, 0)) + noise(P, 0.03, 2, 11)
         lo, hi = bbox_pts([VP(-5, s * 3, -1.5), VP(6.5, 0, 1.8)], 1.2)
         v, f = mesh(lmaj, lo, hi, 0.09, 2500)
         items.append(dict(id='lmaj_' + side[0], n=f'{side} labium majus', c='vulva', sex='F', v=v, f=f, side=side[0]))
