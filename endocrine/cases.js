@@ -73,7 +73,7 @@ export const CASES = [
       harm:{glucagon:{msg:'Glucagon also stimulates insulin release with sulfonylureas: short-lived and not ideal.', eff:{}}}},
     goal:{hr:84, sbp:136, gcs:15, glu:6.5}, pearl:'Admit any sulfonylurea overdose; hypoglycaemia can be delayed up to 16 to 24 h (longer with modified-release).'},
   // ---------------- adrenal ----------------
-  {id:'acrisis', g:'Adrenal', n:'Adrenal crisis (Addison disease)', who:'42-year-old woman with vitiligo', axis:['hpa', 'addison'], img:['addison', 'vitiligo'],
+  {id:'acrisis', g:'Adrenal', n:'Adrenal crisis (Addison disease)', who:'42-year-old woman with vitiligo', axis:['hpa', 'addison'], img:['addison'],
     story:'Months of fatigue, weight loss, salt craving, dizziness on standing. Now gastroenteritis, vomiting, confused and hypotensive; not responding to 2 L of fluid.',
     signs:['Shock that responds poorly to fluids and pressors', 'Darkened skin creases, scars, gums (high ACTH/MSH)', 'Abdominal pain, vomiting, fever', 'Vitiligo (autoimmune association)'],
     labs:[['Na', '124 mmol/L'], ['K', '6.2 mmol/L'], ['Glucose', '3.1 mmol/L'], ['Urea', 'high'], ['Cortisol', '45 nmol/L (1.6 µg/dL)'], ['ACTH', '800 pg/mL'], ['Eosinophils', 'raised']],
@@ -247,7 +247,7 @@ export const CASES = [
       {tx:['hydrocort100'], eff:{sbp:12, k:-1.4, na:4, hr:-20}, why:'Hydrocortisone (about 50 to 100 mg/m², e.g. 25 mg IV for an infant).'}, {tx:['calcium_glu'], eff:{k:-0.3}, why:'Calcium if ECG changes from hyperkalaemia.'}, {tx:['fludro'], eff:{}, why:'Later: fludrocortisone and salt supplements.'}]},
     goal:{hr:150, sbp:72, dbp:40, gcs:15, glu:5, na:134, k:5.4, ph:7.34, hco3:21}, pearl:'Newborn screening measures 17-hydroxyprogesterone.'},
   // ---------------- outpatient: diabetes ----------------
-  {id:'t2dm', g:'Outpatient: diabetes and metabolism', n:'New type 2 diabetes with heart disease', who:'56-year-old man, BMI 34, prior MI', axis:['glu', 't2'], img:['acanthosis', 'retinopathy'],
+  {id:'t2dm', g:'Outpatient: diabetes and metabolism', n:'New type 2 diabetes with heart disease', who:'56-year-old man, BMI 34, prior MI', axis:['glu', 't2'], img:['acanthosis', 'dfu'],
     story:'Routine bloods: HbA1c 8.4%. Tired, thirsty. eGFR 68, urine ACR 9 mg/mmol.', signs:['Acanthosis nigricans (insulin resistance)', 'Central obesity'],
     labs:[['HbA1c', '8.4% (68 mmol/mol)'], ['Fasting glucose', '9.8 mmol/L (176 mg/dL)'], ['Urine ACR', '9 mg/mmol (albuminuria)'], ['LDL', '3.4 mmol/L']],
     path:'Insulin resistance (fat, muscle, liver) plus progressive beta-cell failure. Complications: microvascular (retinopathy, nephropathy, neuropathy) and macrovascular (MI, stroke, PAD).',
@@ -270,7 +270,7 @@ export const CASES = [
     tx:{steps:[{tx:['d50', 'oral_gluc'], eff:{glu:3, gcs:1, hr:-16}, why:'Treat the episode.'}, {tx:['ct_adrenal', 'surgery_ref'], eff:{}, why:'Localise (CT/MRI, endoscopic ultrasound, GLP-1 receptor PET) and refer for enucleation.'}]},
     goal:{glu:5.5, gcs:15, hr:80}, pearl:'Diazoxide blocks insulin release while awaiting surgery.'},
   // ---------------- outpatient: thyroid ----------------
-  {id:'graves', g:'Outpatient: thyroid', n:'Graves disease', who:'32-year-old woman', axis:['hpt', 'p_hyper'], img:['graves_eye', 'pretibial', 'graves_scan', 'tsh_adenoma'],
+  {id:'graves', g:'Outpatient: thyroid', n:'Graves disease', who:'32-year-old woman', axis:['hpt', 'p_hyper'], img:['tsh_adenoma', 'pretibial'],
     story:'Weight loss despite good appetite, heat intolerance, palpitations, anxiety, staring eyes, swelling in the neck.', signs:['Diffuse goitre with bruit', 'Exophthalmos, lid lag and retraction (Graves only)', 'Pretibial myxoedema, thyroid acropachy (Graves only)', 'Tremor, tachycardia, warm moist skin'],
     labs:[['TSH', '<0.01'], ['Free T4', '42 pmol/L'], ['TRAb', 'positive'], ['Uptake', 'diffuse, high']], path:'TSH-receptor stimulating antibodies drive the gland and orbital fibroblasts (eye disease, worse in smokers).',
     st:{thyroid:{scale:1.45, tone:'hot'}}, v:V({hr:118, sbp:142, dbp:64, t:37.4, rh:'sinus'}),
@@ -308,7 +308,7 @@ export const CASES = [
       harm:{thyroidectomy:{msg:'Neck surgery with an unblocked pheochromocytoma risks a hypertensive crisis on the table.', eff:{sbp:40}, when:(v, done) => !done.has('adx')}}},
     goal:{hr:78, sbp:128, dbp:80}, pearl:'MEN1 = 3 Ps (parathyroid, pituitary, pancreas); MEN2A = 2 Ps (pheo, parathyroid) + medullary; MEN2B = 1 P (pheo) + medullary + neuromas.'},
   // ---------------- outpatient: adrenal and pituitary ----------------
-  {id:'cushing', g:'Outpatient: adrenal and pituitary', n:'Cushing disease', who:'38-year-old woman', axis:['hpa', 'cush_pit'], img:['cushing_striae', 'cushing_face'],
+  {id:'cushing', g:'Outpatient: adrenal and pituitary', n:'Cushing disease', who:'38-year-old woman', axis:['hpa', 'cush_pit'], img:['cushing_face'],
     story:'Weight gain around the middle and face, wide purple stretch marks, easy bruising, weak thighs (hard to stand from a chair), new diabetes and hypertension, irregular periods.',
     signs:['Moon face, plethora, dorsocervical fat pad', 'Purple striae over 1 cm wide', 'Proximal myopathy, thin skin, bruising', 'Hypertension, diabetes, osteoporosis, infections, depression'],
     labs:[['24 h urine cortisol', '3 x upper limit'], ['Late-night salivary cortisol', 'high'], ['1 mg dex test', 'cortisol 260 nmol/L (not suppressed)'], ['ACTH', '78 pg/mL'], ['MRI', '6 mm pituitary microadenoma']],
@@ -344,7 +344,7 @@ export const CASES = [
     st:{pituitary:{scale:1.9, tone:'hot', mass:{f:[0.5, 0.7, 0.6], r:0.45}}}, v:V({sbp:152, dbp:94, glu:8}),
     tx:{steps:[{tx:['igf1_test'], eff:{}, why:'IGF-1 then OGTT.'}, {tx:['pit_mri', 'visual_fields'], eff:{}, why:'MRI and visual fields.'}, {tx:['tss'], eff:{sbp:-14, glu:-1.6}, why:'Transsphenoidal surgery.'}, {tx:['ssa', 'pegviso'], eff:{glu:-0.4}, why:'Medical therapy if not cured.'}]},
     goal:{sbp:134, dbp:84, glu:6}, pearl:'Colonoscopy at diagnosis; echo for cardiomyopathy.'},
-  {id:'phpt', g:'Calcium and bone', n:'Primary hyperparathyroidism', who:'61-year-old woman', axis:['ca', 'phpt'], img:['sestamibi', 'brown_tumor', 'osteitis'],
+  {id:'phpt', g:'Calcium and bone', n:'Primary hyperparathyroidism', who:'61-year-old woman', axis:['ca', 'phpt'], img:['sestamibi', 'brown_tumor'],
     story:'Kidney stone, low mood, tiredness. Calcium 2.85 on routine bloods.', signs:['Often none (found on screening)', 'Stones, bone loss, polyuria, constipation, depression'],
     labs:[['Calcium', '2.85 mmol/L (11.4 mg/dL)'], ['PTH', '128 pg/mL'], ['Phosphate', '0.72'], ['24 h urine calcium', 'high'], ['DEXA', 'T-score -2.7 (forearm)']],
     path:'A single parathyroid adenoma in about 85%. PTH-driven bone resorption (cortical bone, e.g. distal radius, hit hardest) and hypercalciuria.',
