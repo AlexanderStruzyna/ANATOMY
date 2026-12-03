@@ -98,6 +98,26 @@ export const STUDY = {
     use:['Afterload reduction (ACE inhibitor, ARB, nifedipine) for hypertension', 'Valve replacement once symptomatic or the LV starts to fail'],
     avoid:['Beta-blockers and bradycardia (longer diastole, more regurgitation)', 'Intra-aortic balloon pump']},
 
+  wellens:{course:[
+    {when:'Unstable angina', text:'A ruptured plaque narrows the proximal LAD; chest pain comes and goes.', set:{mods:{}}},
+    {when:'Pain-free (Wellens)', text:'The clot partly lyses and flow returns. The T waves in V2 and V3 go biphasic (type A) then deeply inverted (type B).', set:{mods:{wellA:true}}},
+    {when:'Days later', text:'Without PCI the lesion often closes completely: a large anterior STEMI.', set:{mods:{invTV:true}}}],
+    use:['Aspirin, P2Y12 inhibitor, heparin, statin', 'Early angiography and LAD stenting'],
+    avoid:['Exercise or pharmacological stress testing', 'Discharging because the troponin is normal']},
+
+  brugada:{course:[
+    {when:'Baseline', text:'The pattern may be hidden or only saddle-shaped on a routine ECG.', set:{mods:{}}},
+    {when:'Fever or drug trigger', text:'Sodium current falls further and the coved type 1 pattern appears in V1 and V2.', set:{mods:{brugada:true}}},
+    {when:'At rest or asleep', text:'Phase 2 re-entry in the RV outflow tract triggers polymorphic VT and VF.', set:{rhythm:'pmvt', hr:230}}],
+    use:['Antipyretics for any fever', 'ICD after arrest or arrhythmic syncope', 'Isoproterenol infusion or quinidine for VF storm'],
+    avoid:['Sodium channel blockers (flecainide, propafenone, procainamide), TCAs, lithium', 'Cocaine, heavy alcohol, large meals; propofol infusions']},
+
+  sss:{course:[
+    {when:'Years', text:'Fibrosis of the sinus node with age: sinus bradycardia and poor rate response to exercise.', set:{rhythm:'sbrady', hr:48}},
+    {when:'Tachy-brady', text:'Paroxysmal AF appears; each burst ends with a long sinus pause.', set:{rhythm:'sss', hr:70}}],
+    use:['Dual-chamber pacemaker', 'Rate control and anticoagulation for the AF once paced'],
+    avoid:['Beta blockers, diltiazem, verapamil or digoxin before pacing', 'Missing drug causes (donepezil, lithium, clonidine)']},
+
   aoendo:{course:[
     {when:'Days', text:'Bacteraemia seeds the aortic valve; fever, malaise, new murmur.', set:{vis:{areg:0.3, vegao:1}}},
     {when:'Cusp destroyed', text:'Sudden severe regurgitation: pulmonary oedema and cardiogenic shock.', set:{vis:{areg:1, vegao:1}}}],

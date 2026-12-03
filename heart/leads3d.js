@@ -1,8 +1,8 @@
 // 12-lead ECG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
 // A live arrow shows the heart's electrical vector (the same vector the ECG is calculated from), with a trail
 // that draws the P, QRS and T loops. Leads that face injury light red (ST elevation) or blue (ST depression).
-import {THREE, get, project, S as CS} from './core.js?v=19';
-import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=19';
+import {THREE, get, project, S as CS} from './core.js?v=20';
+import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=20';
 
 export const WALL = {
   inferior:{col:0xffb347, css:'#ffb347', leads:['II', 'III', 'aVF'], art:'RCA in about 80% of people (circumflex in the rest)'},
@@ -103,9 +103,9 @@ function phaseOf(r, t) {
   return {k:'d', txt:'Diastole: the heart is electrically quiet while it fills.'};
 }
 function capture(eng, stVec) {
-  const r = eng.rhythm, chaos = r === 'vf' ? 'VF: no organised activation. The arrow swings randomly, so no lead shows a repeating shape.' : r === 'asys' ? 'Asystole: no electrical activity, no vector.' : r === 'tdp' ? 'Torsades: the arrow twists round, so the QRS axis rotates and the complexes grow and shrink.' : null;
+  const r = eng.rhythm, chaos = r === 'vf' ? 'VF: no organised activation. The arrow swings randomly, so no lead shows a repeating shape.' : r === 'asys' ? 'Asystole: no electrical activity, no vector.' : r === 'pmvt' ? 'Polymorphic VT: the arrow swings in a new direction with every beat, so each lead shows complexes that keep changing shape.' : r === 'tdp' ? 'Torsades: the arrow twists round, so the QRS axis rotates and the complexes grow and shrink.' : null;
   let t0, t1, b = null;
-  if (chaos) { t1 = eng.t - 0.1; t0 = t1 - (r === 'tdp' ? 2.4 : 1.2); }
+  if (chaos) { t1 = eng.t - 0.1; t0 = t1 - (r === 'tdp' || r === 'pmvt' ? 2.4 : 1.2); }
   else {
     b = [...eng.beats].reverse().find(x => x.q !== null && x.q < eng.t - 0.75 && (r !== 'chb' || true)); if (!b) return null;
     const pOk = b.p != null && b.p < b.q && b.q - b.p < 0.4; if (!pOk) b = Object.assign({}, b, {p:null});
