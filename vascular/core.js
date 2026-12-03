@@ -3,7 +3,7 @@
 // travels out along the arteries with each heartbeat, red cells flowing through the tree, and per-case lesions
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=3';
+import {OrbitControls} from './OrbitControls.js?v=4';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -176,7 +176,7 @@ export async function load(onProgress) {
     for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
     buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
   } else buf = await res.arrayBuffer();
-  const VJ = await (await fetch('vessels.json?v=1')).json();
+  const VJ = await (await fetch('vessels.json?v=2')).json();
   let off = 0;
   for (const p of meta.parts) {
     const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6;
@@ -735,10 +735,13 @@ export function flyTo(target, pos, ms = 900) {
   const t0 = performance.now(), a = controls.target.clone(), b = camera.position.clone();
   fly = {t0, ms, a, b, ta:V3(target), pb:V3(pos)};
 }
-export function frameBox(min, max, dir = [0, 0, 1], pad = 1.25) {
+export function frameBox(min, max, dir = [0, 0, 1], pad = 1.25, shift = 0) {
+  // shift > 0 moves the aim point to the right by that fraction of the view width, so the box sits left of a card
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = V3(max).sub(V3(min)).length() * pad;
   const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.25 / Math.max(0.45, camera.aspect) : 1);
-  flyTo(c.toArray(), c.clone().addScaledVector(V3(dir).normalize(), d).toArray());
+  const eye = c.clone().addScaledVector(V3(dir).normalize(), d);
+  if (shift) { const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), V3(dir).normalize()).normalize(); const off = right.multiplyScalar(shift * 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect); c.add(off); eye.add(off); }
+  flyTo(c.toArray(), eye.toArray());
 }
 
 // ---------------- picking ----------------
