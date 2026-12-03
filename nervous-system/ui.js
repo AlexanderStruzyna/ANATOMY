@@ -1,13 +1,18 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
-import * as C from './core.js?v=2';
-import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=2';
-import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=2';
-import {GROUPS, CASES, byId} from './cases.js?v=2';
+import * as C from './core.js?v=4';
+import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=4';
+import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=4';
+import {GROUPS, CASES, byId} from './cases.js?v=4';
+import {TID} from './tidbits.js?v=4';
+import {IMG, imgsFor} from './images.js?v=4';
+import {popup} from './xsec.js?v=4';
+import {XCATS, XP} from './examdata.js?v=4';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
 const Q = new URLSearchParams(location.search);
-export const APP = {case:null, st:evaluate([]), map:'none', tool:'pin', labels:true, mod:'pt'};
+export const APP = {case:null, st:evaluate([]), map:'none', tool:'pin', labels:true, mod:'pt', xcat:'ks', xdots:true, xsel:null};
+let XPOS = null; fetch('points.json?v=4').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
 window.__APP = APP;
 C.init($('#stage'));
 
@@ -39,6 +44,8 @@ const DERMS = () => S.meta.derm, CUTS = () => S.meta.cut;
 export function setMap(k) {
   APP.map = k; $$('#maps .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.map === k));
   const D = DERMS(), CT = CUTS(); paintAll();
+  if (['derm', 'cut', 'def'].includes(k)) { if (!S.layer.skin) { C.setLayer('skin', true); seeOn(!APP.case?.zoster && APP.tab !== 'exam'); APP.skinAuto = 1; syncLayerBoxes(); } }
+  else if (APP.skinAuto && APP.tab !== 'exam') { C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); }
   if (k === 'myo' || k === 'weak') { if (!S.layer.muscle) { C.setLayer('muscle', true); APP.musAuto = 1; } } else if (APP.musAuto) { C.setLayer('muscle', false); APP.musAuto = 0; syncLayerBoxes(); }
   hud(); legend();
 }
@@ -80,8 +87,8 @@ tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
-tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=2').then(m => m.openX(APP)));
-tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=2').then(m => m.openP(APP)));
+tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=4').then(m => m.openX(APP)));
+tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=4').then(m => m.openP(APP)));
 tbtn('↺ Reset', 'Clear the case, maps and highlights and return to the whole body', () => reset());
 function setSpineCut(on) {
   APP.cut = on; bCut.setAttribute('aria-pressed', on);
@@ -117,7 +124,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; if (t.dataset.p === 'quiz') import('./quiz.js?v=2').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=2').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=4').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=4').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -147,12 +154,12 @@ export function loadCase(id, opts = {}) {
   const d = $(`#caselist details[data-g="${c.g}"]`); if (d) d.open = true;
   show3D(c); paintAll(); renderCaseBox(); renderExam(); hud();
   if (!opts.noView) { if (c.view) view(c.view, c.side); }
-  seeOn(['bp', 'lsp', 'spine', 'head'].includes(c.view) && !c.zoster);
+  if (S.layer.skin && APP.tab !== 'exam') seeOn(!c.zoster);
   if (APP.map === 'none' && !c.zoster) setMap(c.les.some(l => l.type === 'nerve' || l.type === 'root' || l.type === 'plexus') && !c.les.some(l => l.type === 'cn') ? 'def' : 'def');
   if (c.cut && !APP.cut) setSpineCut(true); if (!c.cut && APP.cut && !opts.keepCut) setSpineCut(false);
-  if (c.zoster) setMap('none');
-  import('./xsec.js?v=2').then(m => m.refresh(APP));
-  if (APP.tab === 'chal') import('./treat.js?v=2').then(m => m.renderTreat(APP));
+  if (c.zoster) { setMap('none'); C.setLayer('skin', true); APP.skinAuto = 1; seeOn(false); syncLayerBoxes(); }
+  import('./xsec.js?v=4').then(m => m.refresh(APP));
+  if (APP.tab === 'chal') import('./treat.js?v=4').then(m => m.renderTreat(APP));
 }
 function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
@@ -161,8 +168,8 @@ function renderCaseBox() {
     el('button', {class:'btn go', on:{click:() => { view(c.view, c.side); show3D(c); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),
     el('button', {class:'btn', on:{click:() => openTab('chal')}}, '🎯 Treat'),
-    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=2').then(m => m.openX(APP))}}, 'Cord section') : null,
-    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=2').then(m => m.openP(APP))}}, 'Plexus map') : null);
+    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=4').then(m => m.openX(APP))}}, 'Cord section') : null,
+    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=4').then(m => m.openP(APP))}}, 'Plexus map') : null);
   b.append(row);
   b.append(el('h3', {}, 'What to know'), el('ul', {}, ...c.key.map(k => el('li', {}, k))));
   b.append(el('h3', {}, 'Findings'), findings());
@@ -220,6 +227,15 @@ function isncsci() {
 }
 
 // ---------------- 3D lesion display ----------------
+// branches that leave a damaged nerve below the lesion share its fate (branches above it are spared)
+function branchU(pob, p0) { let best = 0, bd = 1e9; for (let i = 0; i <= 40; i++) { const d = pob.curve.getPointAt(i / 40).distanceToSquared(p0); if (d < bd) { bd = d; best = i / 40; } } return best; }
+function distalOf(k, side, u, col) {
+  const pob = S.nerves[k + '_' + side]; if (!pob) return;
+  for (const ob of S.nerveList) if (ob.d.par === k && ob.d.side === side && !ob.state && ob.d.k !== pob.d.k) {
+    if (u > 0 && branchU(pob, new THREE.Vector3(...ob.d.pts[0])) < u - 0.06) continue;
+    C.setNerveState(ob.d.k, [{from:0, to:1, col}]); distalOf(ob.d.k.replace(/_[RL]$/, ''), side, 0, col);
+  }
+}
 function show3D(c) {
   C.clearNerveStates(); C.clearMarks(); C.paintCord(null); C.highlight([]);
   const st = APP.st, hl = new Set(c?.hl || []); (c?.hlx || []).forEach(k => hl.add(k));
@@ -229,6 +245,7 @@ function show3D(c) {
     C.setNerveState(k, [{from:u - 0.03, to:u + 0.03, col:C.STATE_COL.les}, {from:u + 0.03, to:1, col:distal}]);
     for (const f of family(nv.k)) if (f !== nv.k) { const kk = f + '_' + nv.side; if (!S.nerves[kk]) continue; if (nv.k === 'n_rad' && f === 'n_pin' && nv.site === 'pin') continue; C.setNerveState(kk, [{from:0, to:1, col:distal}]); }
     C.mark(ob.curve.getPointAt(Math.min(1, Math.max(0, u))), 0xff3b30, 1.0);
+    for (const f of family(nv.k)) if (S.nerves[f + '_' + nv.side] && !(nv.k === 'n_rad' && f === 'n_pin' && nv.site === 'pin')) distalOf(f, nv.side, f === nv.k ? u : 0, distal);
   }
   for (const rv of st.rootVis) for (const sd of ['d', 'v']) { const k = `root_${rv.level}_${sd}_${rv.side}`; if (S.nerves[k]) C.setNerveState(k, [{from:0.55, to:1, col:C.STATE_COL.comp}]); const sn = S.nerves[`sn_${rv.level}_${rv.side}`]; if (sn) C.setNerveState(sn.d.k, [{from:0, to:1, col:C.STATE_COL.comp}]); }
   if (c?.disc) { const [lv, side] = c.disc; const f = S.N.foramina[nextRoot(lv) + side]; if (f) C.mark(new THREE.Vector3(f[0] * 0.55, f[1] + (lv[0] === 'C' ? 0 : 0.2), f[2] + 0.4), 0xff7a1a, 0.75); }
@@ -242,8 +259,8 @@ function show3D(c) {
   }
   if (st.plexVis) { const pv = st.plexVis; const parts = {upper:['bp_root_C5', 'bp_root_C6', 'bp_ut', 'bp_ut_a', 'bp_ut_p'], middle:['bp_root_C7', 'bp_mt', 'bp_mt_a', 'bp_mt_p'], lower:['bp_root_C8', 'bp_root_T1', 'bp_lt', 'bp_lt_a', 'bp_lt_p', 'bp_mc']}[pv.part] || [];
     for (const k of parts) C.setNerveState(k + '_' + pv.side, [{from:0, to:1, col:C.STATE_COL.les}]);
-    const down = {upper:['n_musc', 'n_ax', 'n_ss'], lower:['n_uln', 'n_med1', 'n_mcf'], middle:[]}[pv.part] || []; for (const k of down) C.setNerveState(k + '_' + pv.side, [{from:0, to:1, col:C.STATE_COL.dist}]); }
-  if (c?.gbs || c?.les.some(l => l.type === 'poly')) { const kind = c.les[0].kind; for (const ob of S.nerveList) { if (!['nerve', 'plexus', 'root', 'spinal', 'cranial'].includes(ob.d.g)) continue; if (kind === 'length' && !/n_(tib|cfn|dfn|sfn|sur|mpl|lpl|saph|med1|uln)/.test(ob.d.k)) continue;
+    const down = {upper:['n_musc', 'n_ax', 'n_ss'], lower:['n_uln', 'n_med1', 'n_mcf'], middle:[]}[pv.part] || []; for (const k of down) { C.setNerveState(k + '_' + pv.side, [{from:0, to:1, col:C.STATE_COL.dist}]); distalOf(k, pv.side, 0, C.STATE_COL.dist); } }
+  if (c?.gbs || c?.les.some(l => l.type === 'poly')) { const kind = c.les[0].kind; for (const ob of S.nerveList) { if (!['nerve', 'plexus', 'root', 'spinal', 'cranial'].includes(ob.d.g)) continue; if (kind === 'length' && !/n_(tib|cfn|dfn|sfn|sur|mpl|lpl|saph|med1|uln|pdig|pldig|ddig|mcal|srdd|dfnw|udcb|udb|lsc|scb)/.test(ob.d.k)) continue;
     const seg = []; for (let u = 0; u < 1; u += 0.12) seg.push({from:u + 0.02, to:u + 0.07, col:kind === 'length' ? C.STATE_COL.dist : C.STATE_COL.demy}); C.setNerveState(ob.d.k, kind === 'length' ? [{from:0.45, to:1, col:C.STATE_COL.dist}] : seg); } }
   if (c?.les.some(l => l.type === 'cn')) { const l = c.les.find(l => l.type === 'cn'); for (const ob of S.nerveList) if (ob.d.cn === l.cn && ob.d.side === l.side) C.setNerveState(ob.d.k, [{from:0, to:1, col:l.umn ? C.STATE_COL.ok || ob.base : C.STATE_COL.les}]); }
   C.highlight([...hl]);
@@ -276,7 +293,8 @@ function vitals(c) {
 
 // ---------------- picking ----------------
 C.on('pick', h => {
-  const box = $('#pick'); if (!h) { box.style.display = 'none'; return; }
+  const box = $('#pick'); if (!h) { box.classList.remove('on'); return; }
+  let imgKey = null, tid = null, fly = null;
   if (APP.tab === 'exam' && h.part?.c === 'skin') return examSkin(h);
   let title = '', html = '', btns = [];
   if (h.nerve) {
@@ -287,11 +305,16 @@ C.on('pick', h => {
     if (d.g === 'spinal') html += `<p>Mixed spinal nerve in the intervertebral foramen, with its dorsal root ganglion. ${foramenText(d.seg)}</p>`;
     if (info) { html += `<p><b>Test:</b> ${info.test}</p>` + (info.inj ? `<p><b>Injured by:</b> ${info.inj}</p>` : ''); const ms = Object.entries(MUSC).filter(([m, x]) => family(base).has(x.n)).map(([m]) => m); if (ms.length) html += `<p class="small"><b>Supplies:</b> ${ms.slice(0, 16).join(', ')}${ms.length > 16 ? '…' : ''}</p>`; }
     if (d.cn) html += `<p>${CRANIAL[d.cn]?.f || ''}. <b>Test:</b> ${CRANIAL[d.cn]?.test || ''}</p>`;
+    imgKey = base; tid = tidFor(base, d);
+    if (!imgKey || !IMG[imgKey]) imgKey = d.cn ? 'cn' + d.cn : d.g === 'plexus' && /^bp_/.test(base) ? 'n_bp' : /^(lp_|sp_)/.test(base) ? (base[0] === 'l' ? 'n_lp' : 'n_sp') : d.g === 'auto' ? 'symp' : base;
+    fly = () => { const b = C.centerOf([d.k]); return b.isEmpty() ? null : b; };
     btns.push(['⚡ Send impulse', () => pulseNerve(d)]); btns.push(['Highlight', () => C.highlight([d.k])]);
   } else if (h.cord) {
     const y = h.point.y; const seg = Object.entries(S.N.seg).reduce((b, [k, v]) => Math.abs(v.y - y) < Math.abs(b[1] - y) ? [k, v.y] : b, ['', 999])[0];
     title = 'Spinal cord: ' + seg + ' segment'; html = `<p>At this height the cord segment is <b>${seg}</b>, which lies about ${segVsVert(seg)}. The cord ends at the conus (about L1-L2); below that only roots (cauda equina).</p>`;
-    btns.push(['Cross-section here', () => import('./xsec.js?v=2').then(m => { APP.xlevel = seg; m.openX(APP); })]);
+    btns.push(['Cross-section here', () => import('./xsec.js?v=4').then(m => { APP.xlevel = seg; m.openX(APP); })]);
+    tid = TID._cord; imgKey = 'cord';
+    fly = () => new THREE.Box3().setFromCenterAndSize(h.point, new THREE.Vector3(8, 14, 8));
   } else if (h.part) {
     const p = h.part;
     if (p.c === 'skin') { const a = C.skinAttrAt(h.face); const dn = DERMS()[a.derm], cn = CUTS()[a.cut]; title = 'Skin: ' + dn + ' dermatome'; html = `<p><b>Dermatome:</b> ${dn} ${ROOT_INFO[dn === 'S4-5' ? 'S4' : dn]?.kp ? '(key point: ' + ROOT_INFO[dn === 'S4-5' ? 'S4' : dn].kp + ')' : ''}</p><p><b>Cutaneous nerve:</b> ${cn}</p>`;
@@ -300,13 +323,56 @@ C.on('pick', h => {
     } else if (p.c === 'muscle') { const m = MUSC[p.base]; title = cap(p.name); html = m ? `<p><b>Nerve:</b> ${NERVES[m.n]?.n || S.nerves[m.n + '_R']?.d.n || m.n} · <b>Roots:</b> ${m.r.join(', ')}</p><p><b>Test:</b> ${m.a}</p>` : '';
       if (APP.case && m) { const g = APP.st.motor[p.base]?.[p.side === 'M' ? 'R' : p.side] ?? 5; html += `<p><b>In this case:</b> MRC ${GRADE[g]}</p>`; }
       if (m) btns.push(['Test it', () => testMuscle(p.base, p.side === 'M' ? 'R' : p.side)]);
-    } else { title = cap(p.name); html = `<p class="small">${p.c === 'gyr' ? 'Cerebral cortex (BodyParts3D). The precentral gyrus is the primary motor cortex; the postcentral gyrus is the primary sensory cortex.' : p.c}</p>`; }
+      if (m) { tid = TID[m.n] ? `${cap(p.base)} is supplied by the ${NERVES[m.n]?.n || m.n}. ` + TID[m.n] : null; imgKey = m.n; }
+    } else { title = cap(p.name); const pi = partInfo(p); html = `<p>${pi[0]}</p>`; tid = pi[1]; imgKey = pi[2]; }
+    if (p.c !== 'skin') fly = () => { const mm = S.meshes.find(x => x.userData.part === p); return mm ? new THREE.Box3().setFromObject(mm) : null; };
+    else { tid = TID._skin; imgKey = APP.map === 'cut' ? 'cutaneous' : 'derm'; }
   }
-  box.querySelector('h3').textContent = title; box.querySelector('.d').innerHTML = html;
+  box.querySelector('.et').textContent = title; box.querySelector('.d').innerHTML = html;
+  box.querySelector('.tid').innerHTML = tid ? `<b>💡 Tidbit:</b> ${tid}` : '';
+  showImgs(box.querySelector('.pimg'), imgKey);
   const row = box.querySelector('.row'); row.innerHTML = ''; for (const [n, f] of btns) row.append(el('button', {class:'btn sm', on:{click:f}}, n));
-  box.style.display = 'block';
+  openInfo(box);
+  if (fly && !h.noFly && APP.tab !== 'exam') { const b = fly(); if (b) flyToBox(b); }
 });
-$('#pick .x').onclick = () => $('#pick').style.display = 'none';
+function tidFor(b, d) {
+  for (const k of [b, b.replace(/_[A-Z]\d+$/, ''), b.replace(/_\d+$/, ''), b.replace(/\d+$/, ''), b.replace(/_[a-z]+$/, '')]) if (TID[k]) return TID[k];
+  if (d.mb) return TID._mb; if (d.ganglion) return TID._gang; if (d.cn) return TID['cn' + d.cn];
+  return TID['_' + d.g] || null;
+}
+// the info box: placed at the top right of the 3D view until the user drags it somewhere else
+function openInfo(box) {
+  popup('pick'); const was = box.classList.contains('on'); box.classList.add('on'); box.classList.remove('min');
+  if (!was && !box.dataset.moved && innerWidth > 640) { const r = $('#stage').getBoundingClientRect(), w = box.offsetWidth; box.style.left = Math.max(8, r.right - w - 10) + 'px'; box.style.top = (r.top + 10) + 'px'; }
+}
+// best view of a structure: frame its bounding box, looking from the side it is nearest to the surface
+function flyToBox(b) {
+  const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), L = Math.max(sz.x, sz.y, sz.z);
+  const back = c.z < 2.6 && Math.abs(c.x) < 9 || (c.z < 0);
+  const dir = new THREE.Vector3(Math.sign(c.x) * Math.min(0.9, Math.abs(c.x) / 14), 0.12, back ? -1 : 1).normalize();
+  C.flyTo(c, Math.min(160, Math.max(14, L * 1.7)) * (innerWidth < 600 ? 1.25 : 1), dir);
+}
+function showImgs(box, key) {
+  box.innerHTML = ''; const list = imgsFor(key); if (!list.length) return;
+  const fig = el('figure'); const im = el('img', {alt:'', loading:'lazy'}); const cap = el('figcaption'); fig.append(im, cap); box.append(fig);
+  const set = i => { const g = list[i]; im.src = g.src; im.alt = g.cap; cap.innerHTML = ''; cap.append(g.cap + ' ', el('a', {href:g.page, target:'_blank', rel:'noopener'}, g.credit)); th.querySelectorAll('img').forEach((t, j) => t.classList.toggle('on', i === j)); };
+  const th = el('div', {class:'thumbs'}); if (list.length > 1) { list.forEach((g, i) => th.append(el('img', {src:g.src, alt:g.cap, on:{click:() => set(i)}}))); box.append(th); }
+  im.onclick = () => window.open(list.find(g => g.src === im.getAttribute('src'))?.page, '_blank');
+  set(0);
+}
+function partInfo(p) {
+  const n = p.name.toLowerCase();
+  if (p.c === 'bone') return ['Bone (BodyParts3D).', TID._bone, null];
+  if (/precentral/.test(n)) return ['Primary motor cortex (Brodmann area 4). The body is mapped upside down along it: leg medially, face laterally (motor homunculus).', TID._motor, 'homunculus'];
+  if (/postcentral/.test(n)) return ['Primary somatosensory cortex (areas 3, 1, 2): touch, position and pain from the opposite side of the body.', TID._sensory, 'homunculus'];
+  if (/cerebell/.test(n)) return ['Cerebellum: coordination. Lesions cause ataxia on the SAME side.', TID._cbl, null];
+  if (/pons|medulla|midbrain|brainstem|mesencephal/.test(n)) return ['Brainstem: cranial nerve nuclei III to XII and every long tract pass through here.', TID._stem, 'cnbase'];
+  if (/ventricle/.test(n)) return ['Ventricular system: CSF made by the choroid plexus flows from the lateral ventricles to the fourth ventricle, then into the subarachnoid space around the brain and cord.', null, null];
+  if (/thalam|caud|putamen|pallid|lentiform|basal/.test(n)) return ['Deep grey matter: the thalamus relays every sensation except smell to the cortex; the basal ganglia shape movement.', TID._deep, null];
+  if (p.c === 'gyr' || p.c === 'wm') return ['Cerebral hemisphere (BodyParts3D).', TID._cortex, 'homunculus'];
+  if (p.c === 'cn2') return ['Optic nerve, chiasm and tract (CN II).', TID.cn2, 'cn2'];
+  return [p.c, null, null];
+}
 function foramenText(seg) { if (!seg) return ''; if (seg[0] === 'C') return `Cervical roots exit ABOVE the vertebra of the same number (${seg} exits above ${seg === 'C8' ? 'T1' : seg}).`; if (seg[0] === 'S') return 'Sacral roots exit through the sacral foramina.'; return `Thoracic and lumbar roots exit BELOW the vertebra of the same number (${seg} exits below ${seg}).`; }
 function segVsVert(seg) { const t = {C: 'the same vertebral level (one higher in the lower neck)', T: 'two vertebrae higher than its number in the mid thorax', L: 'the T10 to T12 vertebrae', S: 'the T12 to L1 vertebrae'}; return 'opposite ' + (t[seg[0]] || 'its vertebra'); }
 
@@ -363,8 +429,21 @@ export function runReflex(rk, side) {
 function renderExam() {
   const p = $('#p-exam'); p.innerHTML = ''; const c = APP.case, st = APP.st;
   p.append(el('h2', {}, c ? 'Examine: ' + c.t : 'Examine a healthy person'), el('p', {class:'small'}, c ? 'Test like at the bedside. Results come from the lesion, so you can work out where it is before reading the answer.' : 'Pick a case in the Cases tab to examine a patient, or explore the normal exam here.'));
+  // standard test points, by category
+  p.append(el('h3', {}, 'Standard test points'));
+  const cs = el('div', {class:'seg xcats'}); for (const c of XCATS) cs.append(el('button', {class:'btn', 'aria-pressed':APP.xcat === c.id, on:{click:() => { APP.xcat = c.id; APP.xsel = null; renderExam(); showDots(); }}}, c.n)); p.append(cs);
+  const cat = XCATS.find(c => c.id === APP.xcat); p.append(el('p', {class:'small'}, cat.sub));
+  if (APP.xcat === 'ks' || APP.xcat === 'pz') p.append(el('div', {class:'seg'}, ...[['pin', '📍 Pin'], ['cotton', '☁️ Cotton'], ['fork', '🎵 Fork']].map(([k, n]) => el('button', {class:'btn sm', 'aria-pressed':APP.tool === k, on:{click:() => { APP.tool = k; renderExam(); }}}, n))));
+  const xl = el('div', {class:'xlist'});
+  for (const [k, v] of Object.entries(XP)) {
+    if (v.cat !== APP.xcat) continue; const mid = XPOS && XPOS[k] && !XPOS[k + '_R'];
+    const sb = sd => el('button', {class:'btn sm' + (APP.xsel === k + (sd || '') ? ' on' : ''), on:{click:() => xpTest(k, sd)}}, sd ? (sd === 'R' ? 'Right' : 'Left') : 'Test');
+    xl.append(el('div', {class:'xrow', 'data-k':k}, el('span', {class:'xn', title:v.where}, v.n), el('span', {class:'xb'}, ...(mid ? [sb(null)] : [sb('R'), sb('L')]))));
+  }
+  p.append(xl, el('div', {class:'note', id:'xpout'}, 'Pick a point to fly there and test it. Each one tells you what it checks, why it matters and a clinical pearl.'));
+  p.append(el('label', {class:'chk'}, el('input', {type:'checkbox', ...(APP.xdots ? {checked:''} : {}), on:{change:e => { APP.xdots = e.target.checked; showDots(); }}}), 'Show these points on the body'));
   // sensory tools
-  p.append(el('h3', {}, 'Sensation: pick a tool, then tap the skin'));
+  p.append(el('h3', {}, 'Sensation anywhere: pick a tool, then tap the skin'));
   const tl = el('div', {class:'seg'}); for (const [k, n] of [['pin', '📍 Pin (pain)'], ['cotton', '☁️ Cotton (touch)'], ['fork', '🎵 Tuning fork']]) tl.append(el('button', {class:'btn', 'aria-pressed':APP.tool === k, on:{click:() => { APP.tool = k; renderExam(); }}}, n)); p.append(tl);
   p.append(el('div', {class:'note', id:'sensout'}, 'Tap anywhere on the skin. Compare with the same spot on the other side. Work from numb to normal to find a level.'));
   p.append(el('div', {class:'bar'}, el('button', {class:'btn', on:{click:() => sweepLevel()}}, 'Find the sensory level (pin up the body)'), el('button', {class:'btn', on:{click:() => { setMap('def'); }}}, 'Show the whole map')));
@@ -429,17 +508,83 @@ function motorNote(n, s, g, ms) {
   o.innerHTML = `<b>${n}, ${s === 'R' ? 'right' : 'left'}: ${GRADE[g]}.</b> ${m ? `Nerve: ${NERVES[m.n]?.n || m.n}; roots ${m.r.join(', ')}.` : ''} ${APP.st.motor[ms[0]]?.['umn' + s] ? ' Tone increased (upper motor neuron).' : g < 5 && APP.case && !APP.st.umn[s] ? ' Tone reduced or normal, look for wasting and fasciculations (lower motor neuron).' : ''}`;
 }
 function examSkin(h) {
-  const a = C.skinAttrAt(h.face), dn = DERMS()[a.derm], cn = CUTS()[a.cut];
-  const mod = APP.tool === 'pin' ? 'pt' : APP.tool === 'cotton' ? 'lt' : 'vp';
-  const s = APP.st.sens(dn, cn, a.side, a.dist)[mod];
-  C.mark(h.point, s === 2 ? 0x2ee6a0 : s === 1 ? 0xffa21a : 0xff3b30, 0.6, false);
-  const o = $('#sensout'); if (o) o.innerHTML = `<b>${sensWord(s, mod)}.</b><br><span class="small">${dn} dermatome · ${cn} · ${a.side === 'R' ? 'right' : 'left'}</span>`;
+  const a = C.skinAttrAt(h.face); let dn = DERMS()[a.derm], cn = CUTS()[a.cut];
+  // a tap near a standard point is taken as that point
+  const xp = nearXP(h.point, a.side); if (xp) { const v = XP[xp.k]; if (v.derm) dn = v.derm; if (v.cut) cn = v.cut; }
+  const s = sensRun(dn, cn, a.side, a.dist, h.point);
+  if (xp) xpBox(xp.k, XPOS[xp.k + '_' + a.side] ? a.side : null, `<b>${sensWord(s, toolMod())}.</b><br><span class="small">${dn} dermatome · ${cn}</span>`);
+  const o = $('#sensout'); if (o) o.innerHTML = `<b>${sensWord(s, toolMod())}.</b><br><span class="small">${dn} dermatome · ${cn} · ${a.side === 'R' ? 'right' : 'left'}</span>` + (xp ? `<br><b>${XP[xp.k].n}</b>` + xpTid(XP[xp.k]) : `<br><span class="small">Tip: the standard test points above are where this is tested at the bedside.</span>`);
+}
+const toolMod = () => APP.tool === 'pin' ? 'pt' : APP.tool === 'cotton' ? 'lt' : 'vp';
+function sensRun(dn, cn, side, dist, point) {
+  const mod = toolMod(), s = APP.st.sens(dn, cn, side, dist)[mod];
+  C.mark(point, s === 2 ? 0x2ee6a0 : s === 1 ? 0xffa21a : 0xff3b30, 0.6, false);
   // sensory impulse up the nerve and root
   const nk = CUT_NERVE[cn], root = dn === 'S4-5' ? 'S4' : dn;
-  let route = nk && sensRoute(nk, a.side, ROOTS.includes(root) ? root : null);
-  if (!route && ROOTS.includes(root)) route = [{k:`ic_${root}_${a.side}`, rev:true}, {k:`root_${root}_d_${a.side}`, rev:true}].filter(r => S.nerves[r.k]);
-  if (!route && nk) route = [{k:nk + '_' + a.side, rev:true}];
-  if (route?.length) { if (ROOTS.includes(root)) route.push({k:'cordline', from:0, upto:cordFrac(root), rev:true}); C.impulse(route, 's', 110, {size:0.22, block:s === 0 ? sensBlock(route, a.side) : null}); }
+  let route = nk && sensRoute(nk, side, ROOTS.includes(root) ? root : null);
+  if (!route && ROOTS.includes(root)) route = [{k:`ic_${root}_${side}`, rev:true}, {k:`root_${root}_d_${side}`, rev:true}].filter(r => S.nerves[r.k]);
+  if (!route && nk) route = [{k:nk + '_' + side, rev:true}];
+  if (route?.length) { if (ROOTS.includes(root)) route.push({k:'cordline', from:0, upto:cordFrac(root), rev:true}); C.impulse(route, 's', 110, {size:0.22, block:s === 0 ? sensBlock(route, side) : null}); }
+  return s;
+}
+// ---------------- standard test points ----------------
+const XCOL = {ks:0xffd54f, pz:0x4fc3f7, rx:0xff8a65, km:0x81c784};
+function showDots() {
+  if (!XPOS || APP.tab !== 'exam' || !APP.xdots) { C.setDots([]); return; }
+  const list = [];
+  for (const [key, a] of Object.entries(XPOS)) { const k = key.replace(/_[RL]$/, ''), v = XP[k]; if (!v || v.cat !== APP.xcat) continue; list.push({p:a, col:XCOL[v.cat], sel:APP.xsel === k + (key === k ? '' : key.slice(-1))}); }
+  C.setDots(list);
+}
+function nearXP(p, side) {
+  if (!XPOS) return null; let best = null;
+  for (const [key, a] of Object.entries(XPOS)) {
+    const k = key.replace(/_[RL]$/, ''), v = XP[k]; if (!v || v.kind !== 's') continue; if (key !== k && key.slice(-1) !== side) continue;
+    const d = Math.hypot(a[0] - p.x, a[1] - p.y, a[2] - p.z); if (d < 2.2 && (!best || d < best.d)) best = {k, d};
+  }
+  return best;
+}
+function xpBox(k, side, head) {
+  const v = XP[k], box = $('#pick'), cat = XCATS.find(c => c.id === v.cat);
+  box.querySelector('.et').textContent = v.n + (side ? (side === 'R' ? ' (right)' : ' (left)') : '');
+  box.querySelector('.d').innerHTML = `<p>${head}</p><p><b>Where:</b> ${v.where}.</p><p><b>What it tests:</b> ${v.why}</p><p class="small">${cat.n}</p>`;
+  box.querySelector('.tid').innerHTML = `<b>💡 Pearl:</b> ${v.pearl}`;
+  showImgs(box.querySelector('.pimg'), v.cat === 'ks' ? 'derm' : v.cat === 'pz' ? 'cutaneous' : null);
+  const keys = Object.keys(XP).filter(x => XP[x].cat === v.cat), i = keys.indexOf(k), row = box.querySelector('.row'); row.innerHTML = '';
+  if (side) row.append(el('button', {class:'btn sm', on:{click:() => xpTest(k, side === 'R' ? 'L' : 'R')}}, 'Compare the other side'));
+  if (i < keys.length - 1) { const nk = keys[i + 1], ns = XPOS?.[nk + '_R'] ? (side || 'R') : null; row.append(el('button', {class:'btn sm', on:{click:() => xpTest(nk, ns)}}, 'Next: ' + XP[nk].n.split(':')[0] + ' →')); }
+  openInfo(box);
+}
+const xpTid = v => `<div class="tid"><b>Where:</b> ${v.where}.<br><b>What it tests:</b> ${v.why}<br><b>Pearl:</b> ${v.pearl}</div>`;
+function xpTest(k, side) {
+  const v = XP[k], key = side ? k + '_' + side : k, a = XPOS?.[key]; if (!v || !a) return;
+  APP.xsel = k + (side || '');
+  for (const b of document.querySelectorAll('#p-exam .xlist .btn')) b.classList.remove('on');
+  const row = document.querySelector(`#p-exam .xrow[data-k="${k}"]`); if (row) row.querySelectorAll('.btn')[side === 'L' ? 1 : 0]?.classList.add('on');
+  const pos = new THREE.Vector3(a[0], a[1], a[2]), n = new THREE.Vector3(a[3], a[4], a[5]).normalize();
+  if (side && n.x * (side === 'R' ? -1 : 1) < -0.5) n.z += 1.1;   // medial surfaces: look from in front, not through the other limb
+  n.y += 0.15; n.normalize();
+  const hand = /^(ks_C[678]|pz_(med|uln|rad)|rx_finger|km_T1)$/.test(k), foot = /^(ks_(L5|S1|L4)|pz_(dfn|sfn|sur|tib)|rx_(ankle|plantar)|km_L5)$/.test(k), face = /^(ks_(V\d|C2)|pz_ga|rx_jaw)$/.test(k);
+  const dist = (hand ? 24 : face ? 26 : foot ? 30 : 46) * (innerWidth < 600 ? 1.35 : 1), tgt = pos.clone();
+  if (innerWidth > 640) { const right = n.clone().negate().cross(new THREE.Vector3(0, 1, 0)); if (right.lengthSq() > 1e-4) tgt.add(right.normalize().multiplyScalar(dist * 0.2)); }   // keep the point clear of the info box
+  C.flyTo(tgt, dist, n);
+  const sideW = side === 'L' ? 'left' : side === 'R' ? 'right' : '';
+  const out = document.getElementById('xpout'); let head = '';
+  if (v.kind === 's') {
+    const at = C.skinAttrNear(a), dn = v.derm || DERMS()[at.derm], cn = v.cut || CUTS()[at.cut];
+    const s = sensRun(dn, cn, side || at.side, at.dist, pos);
+    head = `<b>${v.n}${sideW ? ', ' + sideW : ''}: ${sensWord(s, toolMod())}.</b><br><span class="small">${dn} dermatome · ${cn}</span>`;
+  } else if (v.kind === 'r') {
+    const R = REFLEX[v.rx], sd = side || 'R', g = runReflex(v.rx, sd); C.mark(pos, 0xff8a65, 0.6, true);
+    head = `<b>${v.n}${sideW ? ', ' + sideW : ''}:</b> <span class="small">tapping…</span>`;
+    setTimeout(() => { if (APP.xsel !== k + (side || '')) return; const txt = v.rx === 'plantar' ? plantarTxt(APP.st.plantar[sd]) : rxText(g); const h2 = `<b>${v.n}${sideW ? ', ' + sideW : ''}: ${txt}.</b><br><span class="small">Roots ${R.roots.join(', ')}. ${R.how}</span>`; const o = document.getElementById('xpout'); if (o) o.innerHTML = h2 + xpTid(v); xpBox(k, side, h2); }, 1500);
+  } else {
+    const r = KEY_MUSCLES.find(r => r[0] === v.root); let g = 5; for (const m of r[2]) g = Math.min(g, testMuscle(m, side) ?? 5);
+    head = `<b>${v.n}, ${sideW}: ${GRADE[g]}.</b>`;
+  }
+  if (out) out.innerHTML = head + xpTid(v);
+  xpBox(k, side, head);
+  showDots();
+  if (innerWidth < 760) $('#stage').scrollIntoView({block:'start', behavior:'smooth'});   // phone: show the body; the result is in the box below it
 }
 function sensBlock(route, side) { const b = blockFor(route.map(r => ({k:r.k})), side); if (b) return {k:b.k, u:1 - b.u}; const cv = APP.st.cordVis; if (cv) return {k:'cordline', u:1 - cordFrac(cv.level)}; return null; }
 function sweepLevel() {
@@ -478,7 +623,7 @@ function focusNerve(d) {
   if (!S.layer[S.nerves[d.k].layer]) C.setLayer(S.nerves[d.k].layer, true), syncLayerBoxes();
   const b = C.centerOf([d.k]); const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()).length();
   C.flyTo(c, Math.max(20, sz * 1.6), new THREE.Vector3(d.side === 'L' ? 0.3 : -0.3, 0.1, 1));
-  C.emit('pick', {nerve:d, point:c});
+  C.emit('pick', {nerve:d, point:c, noFly:1});
 }
 
 // ---------------- labels on highlighted nerves and lesions ----------------
@@ -516,9 +661,9 @@ function renderAbout() {
 // ---------------- reset and start ----------------
 export function reset() {
   APP.case = null; APP.st = evaluate([]); APP.selDerm = null; C.clearPulses(); C.clearMarks(); C.clearNerveStates(); C.paintCord(null); C.highlight([]);
-  S.showParts = new Set(); setMap('none'); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
-  $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').style.display = 'none';
-  import('./xsec.js?v=2').then(m => m.refresh(APP));
+  S.showParts = new Set(); setMap('none'); C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
+  $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').classList.remove('on');
+  import('./xsec.js?v=4').then(m => m.refresh(APP));
 }
 renderCases(); renderAbout();
 C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {
