@@ -1,7 +1,7 @@
 // Lesion engine: turns a list of lesions (root, cord syndrome, plexus, peripheral nerve, polyneuropathy, cranial nerve,
 // brain or brainstem) into the bedside findings: sensation per skin point and modality, MRC power per muscle and side,
 // reflex grades, plantar responses and named signs. The same rules drive the 3D colours, the Exam tab and the quiz.
-import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=2';
+import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=4';
 
 export const MOD = {pt:'Pain and temperature (spinothalamic)', lt:'Light touch', vp:'Vibration and joint position (dorsal columns)'};
 const DERM_ROOT = d => d === 'S4-5' ? 'S4' : d;                   // dermatome name -> root
@@ -54,6 +54,19 @@ export function evaluate(lesions = [], opts = {}) {
     else if (L.type === 'cn') cranial(L, st, setM, setR, sign, rule);
     else if (L.type === 'brain') brain(L, st, setM, setR, sign, rule);
     else if (L.type === 'stem') stem(L, st, setM, setR, sign, rule);
+    else if (L.type === 'nmj' && L.kind === 'botulism') { for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const bulb = /VII|V$/.test(d.r[0]) || d.n === 'n_phr'; const arm = /^(C5|C6|C7|C8|T1)$/.test(d.r[0]); setM(m, s, bulb ? 1 : arm ? 3 : /^C[1-4]/.test(d.r[0]) ? 2 : 4); }
+      for (const s of ['R', 'L']) for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle']) setR(rk, s, 1);
+      for (const x of ['Descending symmetric flaccid paralysis: eyes and face first, then throat, arms, breathing, legs', 'Dilated, poorly reacting pupils, ptosis, double vision (unlike myasthenia, the pupils are involved)', 'Dry mouth, constipation, urinary retention (cholinergic autonomic block)', 'Alert, no fever, sensation normal', 'Vital capacity falls: same 20/30/40 rule as GBS']) sign(x); }
+    else if (L.type === 'mnd') {   // ALS: upper AND lower motor neurons, sensation spared
+      const sev = L.sev ?? 0.6;
+      for (const [m, d] of Object.entries(MUSC)) for (const s of ['R', 'L']) {
+        const r0 = d.r[0]; let g = 5; const hand = /inteross|digiti|pollicis|lumbrical/.test(m);
+        if (/^(C5|C6|C7|C8|T1)$/.test(r0)) g = hand ? (s === 'R' ? 1 : 3) : (s === 'R' ? 3 : 4);
+        else if (/^(L|S)/.test(r0)) g = s === 'R' ? 4 : 5; else if (r0 === 'XII' || r0 === 'X') g = 4; else if (d.n === 'n_phr') g = sev > 0.7 ? 3 : 4;
+        if (g < 5) setM(m, s, g, 1);
+      }
+      for (const s of ['R', 'L']) { for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle', 'jaw']) setR(rk, s, 3); st.plantar[s] = s === 'R' ? 'up' : 'down'; st.umn[s] = 1; }
+      for (const x of ['Wasted weak hand (split hand: thenar and first dorsal interosseous worse than hypothenar) with BRISK reflexes in the same limb', 'Fasciculations in the arms, thighs and tongue', 'Brisk jaw jerk, spastic dysarthria, emotional lability (pseudobulbar affect)', 'Sensation, eye movements and sphincters spared', 'Up-going plantar on the right; Hoffmann sign positive']) sign(x); }
     else if (L.type === 'nmj') { for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const bulb = /VII|V$/.test(d.r[0]) || d.n === 'n_phr'; const prox = /deltoid|spinatus|iliacus|psoas|glute|biceps brachii|triceps|neck|longus colli|sternocleid|trapezius/.test(m); setM(m, s, bulb ? 3 : prox ? 3 : 4); }
       for (const x of ['Fatigable ptosis and diplopia', 'Bulbar weakness (dysarthria, dysphagia)', 'Neck flexion weakness (a marker of impending respiratory failure)', 'Reflexes and sensation normal']) sign(x); }
     if (L.signs) L.signs.forEach(sign);
@@ -195,6 +208,13 @@ function poly(L, st, setM, setR, sign, rule) {
     if (kind === 'cip') { for (const [m, d] of Object.entries(MUSC)) if (/wrist|pin/.test(d.s)) for (const s of ['R', 'L']) setM(m, s, 3); sign('Failure to wean from the ventilator; distal flaccid weakness with reduced reflexes'); sign('Face usually spared'); }
     else sign('Stocking (and later glove) loss: vibration first, ankle jerks absent');
   }
+  if (kind === 'cidp') {
+    for (const [m, d] of Object.entries(MUSC)) { const r0 = d.r[0]; const distal = /^(ankle|dfn|sfn|wrist|pin)$/.test(d.s) || /inteross|digiti|pollicis|hallucis|digitorum brevis/.test(m); const prox = /deltoid|spinatus|iliacus|psoas|glute|quadriceps|rectus femoris|vastus|biceps brachii/.test(m);
+      if (/^(C5|C6|C7|C8|T1|L|S)/.test(r0) && (distal || prox)) for (const s of ['R', 'L']) setM(m, s, sev > 0.6 ? 3 : 4); }
+    for (const s of ['R', 'L']) for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle']) setR(rk, s, 0);
+    rule((d, c, s, dist) => (dist >= 128 && (dist - 128) / 127 > 0.55) || (dist > 0 && dist < 128 && dist / 127 > 0.7) ? {vp:0, lt:1, pt:1} : null);
+    for (const x of ['Symmetric weakness of BOTH proximal and distal muscles, progressing for more than 8 weeks', 'Areflexia everywhere', 'Large-fibre sensory loss: vibration and joint position, sensory ataxia, Romberg positive', 'Nerve conduction: demyelination (slow velocities, conduction block); CSF protein high']) sign(x);
+  }
   if (kind === 'gbs' || kind === 'mfs') {
     const legs = kind === 'mfs' ? 5 : Math.round(5 - 4.6 * sev), arms = kind === 'mfs' ? 5 : Math.round(5 - 4.6 * clamp((sev - 0.2) / 0.8, 0, 1));
     for (const [m, d] of Object.entries(MUSC)) {
@@ -222,6 +242,7 @@ function cranial(L, st, setM, setR, sign, rule) {
     else { sign('Whole half of the face weak including the forehead (lower motor neuron): Bell palsy pattern'); sign('Cannot close the eye: protect the cornea'); sign('Hyperacusis and loss of taste on the front of the tongue'); }
     st.face[side] = L.umn ? 'umn' : 'lmn';
   }
+  if (n === 5 && L.tn) { sign('Seconds-long electric-shock pains in V2 or V3, triggered by light touch, chewing, talking, brushing teeth or wind'); sign('Examination NORMAL between attacks: sensation, corneal reflex and chewing intact (a deficit suggests a secondary cause such as MS or a tumour)'); st.painMap.push({level:'V' + (L.div || 2), side}); return; }
   if (n === 5) { rule((d, c, s) => s === side && isFace(d) ? {pt:0, lt:0, vp:1} : null); for (const [m, d] of Object.entries(MUSC)) if (d.r[0] === 'V') setM(m, side, 2); sign('Corneal reflex absent on that side (afferent)'); sign('Jaw deviates toward the weak side on opening'); }
   if (n === 11) { for (const m of ['descending part of trapezius', 'transverse part of trapezius', 'ascending part of trapezius', 'sternocleidomastoid']) setM(m, side, 2); sign('Shoulder droops; weak shrug; weak head turn to the opposite side'); }
   if (n === 3) sign(L.pupil === false ? 'Eye down and out with ptosis; PUPIL SPARED (microvascular: diabetes, hypertension)' : 'Eye down and out, ptosis, FIXED DILATED PUPIL: compressive (posterior communicating aneurysm or uncal herniation) until proven otherwise');

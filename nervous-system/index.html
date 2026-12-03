@@ -27,8 +27,8 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;font-size:12.5px;font-weight:600;color:#fff;background:rgba(8,12,16,.74);border:1px solid rgba(255,255,255,.18);padding:1px 6px;border-radius:7px;transform-origin:0 0}
 .lbl.les{border-color:#ff6b5b;color:#ffd6d0}.lbl.k{border-color:#ffd166;color:#ffe9b0}
-#pick{position:absolute;right:10px;top:10px;width:min(320px,calc(100% - 20px));background:rgba(8,12,16,.95);border:1px solid #2a3542;border-radius:12px;padding:10px 12px;font-size:14px;z-index:4;display:none;max-height:calc(100% - 20px);overflow:auto}
-#pick h3{margin:0 30px 4px 0;font-size:16px;line-height:1.25}#pick p{margin:4px 0;line-height:1.4}
+#pick p{margin:4px 0;line-height:1.45}#pick .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#pick .tid{margin-top:8px;padding:8px 10px;border-radius:9px;background:#1a2a1c;border:1px solid #2f6b3a;line-height:1.45}#pick .tid:empty{display:none}#pick .tid b{color:#9fe3a9}
+.pimg figure{margin:4px 0 8px}.pimg img{width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:8px;display:block;cursor:zoom-in}.pimg figcaption{font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.35}.pimg figcaption a{color:#9fd8e8}.pimg .thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:4px}.pimg .thumbs img{width:64px;height:48px;object-fit:cover;flex:none;border-radius:6px;cursor:pointer;opacity:.7}.pimg .thumbs img.on{opacity:1;outline:2px solid var(--acc)}
 #pick .x,.pop .x{position:absolute;right:6px;top:4px;background:none;border:0;color:#cfd8e1;font-size:22px;width:34px;height:34px;cursor:pointer}
 .btn{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:6px 11px;min-height:38px;cursor:pointer;font-size:14px;line-height:1.2;white-space:nowrap}
 .btn:hover{border-color:var(--acc)}.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04222b;font-weight:600}
@@ -71,8 +71,9 @@ table.t td{padding:4px 5px;border-bottom:1px solid #1c2630;vertical-align:top}ta
   background:linear-gradient(135deg,transparent 0 55%,#7fd3e6 55% 61%,transparent 61% 70%,#7fd3e6 70% 76%,transparent 76% 85%,#7fd3e6 85% 91%,transparent 91%)}
 .pop.min .rsz{display:none}
 .pop canvas{width:100%;display:block;border-radius:8px;background:#06090c}
-@media (max-width:640px){.pop{left:8px;right:8px;width:auto!important;top:auto;bottom:8px;max-height:60vh}}
+@media (max-width:640px){.pop{left:8px;right:8px;width:auto!important;top:auto;bottom:8px;max-height:60vh}#pick{max-height:46vh}}
 .seg{display:flex;gap:6px;margin:6px 0}.seg .btn{flex:1;white-space:normal}
+.xcats{flex-wrap:wrap}.xcats .btn{flex:1 1 45%;font-size:13px}.xlist{display:flex;flex-direction:column;gap:3px;margin:6px 0;max-height:46vh;overflow:auto;padding-right:2px}.xrow{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;background:#121b22}.xrow .xn{flex:1;font-size:13.5px;line-height:1.3}.xrow .xb{display:flex;gap:4px;flex-shrink:0}.xrow .btn.on{background:var(--acc);color:#04131a}#xpout .tid{margin-top:6px}
 .chbar{height:10px;background:#1b2530;border-radius:6px;overflow:hidden;margin:6px 0}.chbar i{display:block;height:100%;width:50%;background:var(--warn);transition:width .6s,background .6s}
 .chlog{list-style:none;padding:0;margin:8px 0;font-size:13.5px}.chlog li{padding:4px 7px;border-left:3px solid var(--line);margin:3px 0;background:#0f151c;border-radius:0 6px 6px 0}
 .chlog li.ok{border-color:var(--ok)}.chlog li.bad{border-color:var(--bad)}.chlog li.mid{border-color:var(--warn)}
@@ -119,7 +120,7 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
   <div class="stagecol">
     <div id="stage"><div id="load"><div>Loading the 3D body and nerves&hellip;<div class="bar"><i id="lbar"></i></div></div></div>
       <div id="chip"></div><div id="labels"></div><div id="err"></div><div id="hud"><div class="h" id="hud1"></div><div class="h" id="hud2"></div></div>
-      <div id="pick"><button class="x" aria-label="Close">&times;</button><h3></h3><div class="d"></div><div class="bar row"></div></div>
+      
       <button id="bbare" aria-pressed="false">▣ Hide controls</button><button id="bmenu" aria-label="Open the menu">☰ Menu</button><button id="bbig" aria-pressed="false">⛶ Full view</button>
     </div>
     <div class="bar" id="views"><span class="lab">View</span></div>
@@ -146,9 +147,10 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
     <div class="pane" id="p-about"></div>
   </aside>
 </div>
+<div class="pop" id="pick" style="width:min(360px,calc(100vw - 24px))"><div class="eh"><span class="grip">⠿</span><span class="et"></span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"><div class="pimg"></div><div class="d"></div><div class="tid"></div><div class="bar row"></div></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popX"><div class="eh"><span class="grip">⠿</span><span class="et">Spinal cord cross-section</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popP" style="width:min(520px,calc(100vw - 24px))"><div class="eh"><span class="grip">⠿</span><span class="et">Brachial plexus</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="grip">⠿</span><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=2"></script>
-<script src="nav.js?v=3" defer></script>
+<script type="module" src="ui.js?v=4"></script>
+<script src="nav.js?v=4" defer></script>
 </body></html>

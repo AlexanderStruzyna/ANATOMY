@@ -272,6 +272,7 @@ for sd in 'RL':
     for nm, e in [('Temporal branch', (-6.0, 154.4, 13.6)), ('Zygomatic branch', (-5.4, 152.0, 15.8)), ('Buccal branch', (-4.4, 149.6, 17.0)), ('Marginal mandibular branch', (-3.8, 146.0, 15.6)), ('Cervical branch', (-4.2, 143.4, 12.6))]:
         e = toSkin(s(*e) * np.array([0.7, 1, 0.7]), np.array(s(*e)) - np.array(s(*e)) * np.array([0.7, 1, 0.7]), 0.35)
         add('cn7_' + nm.split()[0].lower(), 'Facial nerve: ' + nm.lower(), sd, [pa, pa * 0.45 + e * 0.55 + np.array([0, 0, 0.3]), e], 0.045, 'cranial', cn=7)
+exec(open("extra.py").read())
 OPT = None
 json.dump(dict(cord=cord, dura=dura, filum=filum, seg=SEG, conusY=round(conusY, 2), duraEnd=round(duraEnd, 2), nerves=OUT,
                foramina={k: R(v['f']) for k, v in FOR.items()}, canal=[R([0, y, float(canalZ(y))]) for y in np.linspace(150, 82.5, 50)]),
