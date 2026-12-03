@@ -85,6 +85,24 @@ export const STUDY = {
     use:['Beta-blockers or non-dihydropyridine calcium channel blockers (slow the rate, longer filling)', 'Fluids for hypotension; phenylephrine if pressor needed (raises afterload, keeps the outflow open)', 'Mavacamten (myosin inhibitor) for obstructive HCM; septal myectomy or alcohol ablation'],
     avoid:['Inotropes (dobutamine, epinephrine) and vasodilators (nitrates): they worsen obstruction', 'Diuretics in excess; dehydration', 'Digoxin']},
 
+  ms:{course:[
+    {when:'Rheumatic fever (childhood)', text:'Group A strep triggers an immune reaction that scars the valve; commissures fuse slowly over 10 to 20 years.', set:{vis:{mst:0.3, laa:0, qa:0, dil:[0, 0, 0.1, 0]}, rhythm:'nsr', hr:76}},
+    {when:'Moderate', text:'Breathless on exertion; LA enlarges. Opening snap and rumble appear.', set:{vis:{mst:0.65, laa:0, qa:0, dil:[0, 0.05, 0.25, 0]}, rhythm:'nsr', hr:84}},
+    {when:'Severe with AF', text:'The huge LA fibrillates, clot forms in the appendage, pulmonary pressures rise.', set:{vis:{mst:1, laa:1, qa:1, dil:[0.05, 0.1, 0.38, 0]}, rhythm:'af', hr:118}}],
+    use:['Beta-blocker, diltiazem or digoxin to slow the rate', 'Warfarin for AF, prior embolism or LA clot', 'Diuretics; balloon valvuloplasty or surgery for severe MS'],
+    avoid:['Tachycardia and large fluid boluses', 'DOACs in moderate-to-severe rheumatic MS with AF', 'Vasodilators that drop preload sharply in fixed stenosis']},
+
+  ar:{course:[
+    {when:'Years (compensated)', text:'The LV dilates and thickens to cope with the leak; patients feel well despite a wide pulse pressure.', set:{vis:{areg:0.6, dil:[0, 0, 0.03, 0.2]}}},
+    {when:'Decompensation', text:'The LV fails: EF falls, breathlessness and angina appear.', set:{vis:{areg:1, dil:[0, 0, 0.05, 0.36]}}}],
+    use:['Afterload reduction (ACE inhibitor, ARB, nifedipine) for hypertension', 'Valve replacement once symptomatic or the LV starts to fail'],
+    avoid:['Beta-blockers and bradycardia (longer diastole, more regurgitation)', 'Intra-aortic balloon pump']},
+
+  aoendo:{course:[
+    {when:'Days', text:'Bacteraemia seeds the aortic valve; fever, malaise, new murmur.', set:{vis:{areg:0.3, vegao:1}}},
+    {when:'Cusp destroyed', text:'Sudden severe regurgitation: pulmonary oedema and cardiogenic shock.', set:{vis:{areg:1, vegao:1}}}],
+    use:['Blood cultures, then IV antibiotics for 4 to 6 weeks', 'Nitroprusside and dobutamine as a bridge', 'Urgent valve surgery'],
+    avoid:['IABP', 'Beta-blockers', 'Delaying surgery in heart failure, abscess or recurrent emboli']},
   as:{course:[
     {when:'Decades', text:'Calcium builds on the valve (age, bicuspid valve). The LV thickens (concentric hypertrophy) to push against it.'},
     {when:'Symptoms appear', text:'Angina, syncope, heart failure. Untreated survival after symptoms: about 5, 3 and 2 years.', set:{vis:{sten:0.8}}},

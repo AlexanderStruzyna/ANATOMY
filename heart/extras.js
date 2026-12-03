@@ -1,6 +1,6 @@
 // Drawn overlays on the real heart: conduction system, devices (PA catheter, pacing lead, central line, IABP, Impella, TAVR),
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
-import {THREE, S, U, addPart, get, project} from './core.js?v=16';
+import {THREE, S, U, addPart, get, project} from './core.js?v=19';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -178,6 +178,7 @@ export function showVis(vis) {
   for (const [k, g] of Object.entries(X.stent || {})) g.visible = !!vis.stent?.includes(k) && S.layer.dev;
   if (X.pe) { X.pe.visible = (vis.pe || 0) > 0 && S.layer.dev; X.pe.children[0].scale.setScalar(Math.max(0.25, vis.pe || 0)); }
   if (X.laa) X.laa.visible = !!vis.laa && S.layer.dev;
+  if (X.vegao) X.vegao.visible = !!vis.vegao && S.layer.dev; if (X.mvrclot) X.mvrclot.visible = !!vis.pvclot && S.layer.dev; if (X.msfunnel) X.msfunnel.visible = !!vis.mst && S.layer.dev;
 }
 export function showCond(on) { if (X.cond) X.cond.visible = on; }
 

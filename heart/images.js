@@ -1,5 +1,12 @@
 // Real images from Wikimedia Commons, each with its author and licence. Shown with the matching case.
 export const IMG = {
+"ms": {
+"src": "img/ms.jpg",
+"cap": "Rheumatic mitral stenosis: thickened, fused leaflets with a narrow \"fish-mouth\" opening (gross specimen, viewed from the left atrium)",
+"credit": "CDC Public Health Image Library, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Mitral_stenosis,_gross_pathology_20G0015_lores.jpg",
+"title": "Mitral stenosis, gross pathology 20G0015 lores.jpg"
+},
 "normal": {
 "src": "img/normal.jpg",
 "cap": "Heart, front view (illustration)",

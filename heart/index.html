@@ -193,6 +193,20 @@ body.solo .wrap{grid-template-columns:1fr!important;height:100vh;height:100dvh;p
 body.solo #stage,body.solo #stagerow #stage{height:calc(100dvh - 12px)!important;min-height:0}
 body.solo.drawer aside{display:flex!important}
 #defib{position:fixed;right:12px;top:70px;width:min(560px,calc(100vw - 16px));display:none;flex-direction:column;background:linear-gradient(#e9eef3,#cfd8e0);border:3px solid #1f6fb8;border-radius:16px;z-index:47;box-shadow:0 12px 34px rgba(0,0,0,.6);color:#1b2430;font-size:14px}
+#listen{position:fixed;right:12px;top:70px;width:min(540px,calc(100vw - 16px));max-height:calc(100vh - 84px);display:none;flex-direction:column;background:#0c141b;border:2px solid #2b6c8f;border-radius:14px;z-index:46;box-shadow:0 12px 34px rgba(0,0,0,.6);color:#e6edf3;font-size:14px}
+#listen.on{display:flex}#listen.min .eb{display:none}
+#listen .eh{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#123047;border-radius:12px 12px 0 0}
+#listen .eh .et{flex:1;min-width:0}#listen .eh button{background:none;border:0;color:#fff;font-size:22px;width:34px;height:32px;cursor:pointer}
+.lsbody{display:flex;flex-direction:column;gap:8px;padding:9px;overflow:auto;min-height:0}
+.lssites,.lsman{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.lsb{border:1px solid #2f4658;background:#15212c;color:#e6edf3;border-radius:9px;padding:6px 9px;font-size:13px;cursor:pointer;min-height:34px;max-width:100%;white-space:normal;text-align:left}
+.lsb b{color:#7cc4ff}.lsb[aria-pressed=true]{background:#1f6fb8;border-color:#5fb0ff}.lsb[aria-pressed=true] b{color:#fff}.lsb.sm{font-size:12px;padding:5px 8px;min-height:30px}
+#lsc{width:100%;height:150px;border-radius:8px;border:1px solid #1d2b36;display:block;flex:none}
+.lsvol{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lsvol input{flex:1;min-width:110px;accent-color:#5fb0ff}.lsvol .small{flex-basis:100%}
+.lsmsg{background:#111c26;border:1px solid #23394b;border-radius:8px;padding:8px 10px;line-height:1.45;font-size:.96em;overflow-wrap:anywhere}.lsmsg ul{margin:4px 0 6px 18px;padding:0}.lsmsg li{margin:3px 0}.lsmsg p{margin:6px 0 0}
+.lsmanx{color:#ffd28a}.lsdet summary{cursor:pointer;font-weight:700;color:#9fd0ff;padding:2px 0 6px}.lsman .dfl{color:#9fb3c8}
+.lbl.lstag{pointer-events:auto;cursor:pointer;background:rgba(10,40,60,.88);border-color:#5fb0ff;color:#cfe8ff;font-weight:800;margin:-14px 0 0 -22px;padding:3px 8px}.lbl.lstag.on{background:#1f6fb8;color:#fff;box-shadow:0 0 0 3px rgba(95,176,255,.4)}
+@media (max-width:620px){#listen{left:6px;right:6px;width:auto;top:auto;bottom:6px;max-height:56vh}.lsbody{gap:6px;padding:7px}#lsc{height:104px}.lsb{font-size:12px;padding:4px 6px;min-height:32px}.lssites{flex-wrap:nowrap}.lssites .lsb{flex:1 1 0;min-width:0;text-align:center;padding:4px 2px}.lsman{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}.lsman .lsb{flex:none}.lsman .dfl{display:none}.lsvol .small{font-size:11px}}
 #defib.on{display:flex}#defib.min .eb{display:none}
 #defib .eh{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid #9fb2c4;background:#1f6fb8;color:#fff;border-radius:12px 12px 0 0}
 #defib .eh .et{flex:1}#defib .eh button{background:none;border:0;color:#fff;font-size:22px;width:34px;height:32px;cursor:pointer}
@@ -258,6 +272,6 @@ body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol 
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=16"></script>
-<script src="nav.js?v=17" defer></script>
+<script type="module" src="ui.js?v=19"></script>
+<script src="nav.js?v=19" defer></script>
 </body></html>
