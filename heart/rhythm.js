@@ -14,6 +14,9 @@ export const RHYTHMS = {
   apace:{name:'Atrial paced rhythm (AAI)', hr:70}, ddd:{name:'Dual-chamber paced (DDD, AV sequential)', hr:70},
   biv:{name:'Biventricular paced (CRT)', hr:70}, undersense:{name:'Pacemaker failure to sense', hr:72},
   tcp:{name:'Transcutaneous pacing with capture', hr:70},
+  pac:{name:'Sinus rhythm with PACs', hr:78}, mat:{name:'Multifocal atrial tachycardia (MAT)', hr:118},
+  aivr:{name:'Accelerated idioventricular rhythm (AIVR)', hr:76}, pmvt:{name:'Polymorphic VT (normal QT, ischaemic)', hr:220},
+  sss:{name:'Sick sinus syndrome (tachy-brady)', hr:70}, avb21:{name:'Second-degree AV block, 2:1', hr:86},
 };
 // rhythms that a pacemaker drives, and which chambers it paces (for the 3D lead tips and the device to show)
 export const PACED = {vpace:{v:1}, vpacefail:{v:1}, apace:{a:1}, ddd:{a:1, v:1}, biv:{v:1, lv:1}, undersense:{v:1}, tcp:{v:1, tcp:1}};
@@ -38,9 +41,11 @@ const P_RA = [0.03, -0.09, 0.07], P_LA = [0.08, -0.06, -0.05], P_RETRO = nrm([-0
 const Q_SEPT = [-0.22, -0.04, 0.2], Q_APEX = [0.38, -0.7, 0.42], Q_LVF = [0.88, -0.62, -0.85], Q_BASE = [-0.2, 0.3, -0.36];
 const Q_SEPT_LAF = [-0.12, -0.3, 0.2], Q_APEX_LAF = [0.5, 0.05, 0.42], Q_LVF_LAF = [0.95, 0.75, -0.8], Q_RBBB = [-0.55, 0.05, 0.62];
 const Q_LB1 = [0.35, -0.12, -0.3], Q_LB2 = [0.95, -0.25, -0.95], Q_LB3 = [0.5, 0.1, -0.45];
+const P_LOW = [-0.03, 0.06, 0.05], P_LEFT = [-0.06, -0.05, -0.04], P_HIGH = [0.09, -0.11, 0.02];   // ectopic atrial foci: low (inverted in II), left atrial, high crista
 const Q_DELTA = [-0.25, -0.35, 0.65], Q_J = [0.5, -0.75, 0.25];
 const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, -0.15, -0.5], T_RVS = [0.35, 0.22, -0.3];
 const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
+const AVR_ST = nrm([-0.7, 0.6, 0]), DEW_ST = nrm([0.25, -0.35, 0.9]), DEW_T = nrm([0.2, -0.2, 0.95]);
 const F_AF = nrm([-0.3, -0.5, 0.8]), F_FL = nrm([0.1, 0.9, 0.45]);
 const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nrm([-0.55, 0.62, 0.7]), W_PVC = nrm([0.3, -0.85, -0.55]), W_ESC = nrm([0.6, -0.25, -0.7]);
 // ST vectors: injury current points toward the injured wall, so leads facing it show elevation and opposite leads depression
@@ -71,7 +76,7 @@ export class Engine {
   }
   setVitals(v) { Object.assign(this.vit, v); this.cal(); }
   // external pacer: {on, rate, mA, thr}. Capture needs the output at or above the threshold, and a heart that can respond
-  extCap() { const E = this.ext; return !!(E && E.on && E.mA >= E.thr && !['vf', 'tdp'].includes(this.rhythm)); }
+  extCap() { const E = this.ext; return !!(E && E.on && E.mA >= E.thr && !['vf', 'tdp', 'pmvt'].includes(this.rhythm)); }
   // calibrate the arterial model so a regular rhythm reproduces the target systolic and diastolic pressures
   cal() {
     const rr = 60 / Math.max(40, Math.min(this.hr || 75, 180));
@@ -95,7 +100,7 @@ export class Engine {
     const r = this.rhythm, rr = 60 / Math.max(this.hr, 1), jit = () => rr * rnd(-0.02, 0.02);
     const push = b => { this.beats.push(Object.assign({p:null, q:null, wide:false, stroke:1, pace:0, amp:1, alt:1, pr:0.16, tinv:false, spike:null}, b)); };
     if (this.extCap()) {           // pads pacing with electrical capture: every spike is followed by a wide paced beat
-      const prr = 60 / this.ext.rate, atria = !['af', 'flutter', 'vf', 'asys', 'svt', 'vt', 'tdp'].includes(r);
+      const prr = 60 / this.ext.rate, atria = !['af', 'flutter', 'vf', 'asys', 'svt', 'vt', 'tdp', 'pmvt', 'mat'].includes(r);
       if (atria && this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / (r === 'chb' ? 82 : Math.max(40, Math.min(this.hr, 90))) + rnd(-.02, .02); }
       else { push({q:this.nextBeat, wide:true, pace:1, tcp:true, stroke:this.ext.mech === false ? 0 : 0.85}); this.nextBeat += prr; if (!atria) this.nextP = this.nextBeat + 5; }
       return;
@@ -106,6 +111,18 @@ export class Engine {
       if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 82 + rnd(-.02, .02); }
       else { push({q:this.nextBeat, wide:true, stroke:0.75}); this.nextBeat += rr + rnd(-.03, .03); }
       return;
+    }
+    if (r === 'aivr') {          // a ventricular focus at 50 to 110 outpaces the sinus node; sinus P waves march through (isorhythmic AV dissociation)
+      if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / Math.max(40, this.hr - 10) + rnd(-.02, .02); }
+      else { push({q:this.nextBeat, wide:true, stroke:0.8}); this.nextBeat += rr + rnd(-.01, .01); }
+      return;
+    }
+    if (r === 'sss') {           // tachy-brady: a burst of AF at ~140, a long sinus pause when it stops, then slow sinus beats; repeats every 16 s
+      const T = 16, ph = ((this.nextBeat % T) + T) % T;
+      if (ph < 6) { const ar = 60 / 140, n = ar * rnd(0.6, 1.4); push({q:this.nextBeat, stroke:Math.min(1, 0.5 + 0.5 * n / ar), afib:1});
+        this.nextBeat += n; if ((((this.nextBeat % T) + T) % T) >= 6) this.nextBeat = Math.floor(this.nextBeat / T) * T + 6 + 3.4; }
+      else { const q = this.nextBeat; push({p:q - 0.18, q, pr:0.18}); this.nextBeat += 60 / 44 + rnd(-.03, .03); }
+      this.nextP = this.nextBeat; return;
     }
     if (r === 'undersense') {      // sinus rhythm at 60 continues; the pacemaker ignores it and fires at a fixed 72
       if (this.nextP <= this.nextBeat) { const lastQ = Math.max(-1e9, ...this.beats.filter(b => b.q !== null).map(b => b.q)); const q = this.nextP + 0.16;
@@ -119,9 +136,10 @@ export class Engine {
       else { push({q:this.nextBeat, wide:true, pace:1, tcp:true, stroke:0.85}); this.nextBeat += rr; }
       return;
     }
-    if (r === 'vt' || r === 'tdp') {
+    if (r === 'vt' || r === 'tdp' || r === 'pmvt') {
       if (r === 'vt' && this.nextP < this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 85; return; }
-      push({q:this.nextBeat, wide:true, stroke:r === 'tdp' ? 0.05 : (this.mods.pulseless ? 0 : 0.35), tdp:r === 'tdp'}); this.nextBeat += rr + (r === 'tdp' ? rnd(-.03, .03) : 0); this.nextP = this.nextBeat + 1; return;
+      const poly = r !== 'vt';
+      push({q:this.nextBeat, wide:true, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); this.nextP = this.nextBeat + 1; return;
     }
     let pr = 0.16, q = this.nextBeat, hasP = true, drop = false, wide = false, stroke = 1, pace = 0;
     let next = rr + jit();
@@ -131,6 +149,10 @@ export class Engine {
     if (r === 'avb1') pr = 0.34;
     if (r === 'mob1') { const k = this.cycle % 4; pr = [0.18, 0.28, 0.34][k] ?? 0; drop = k === 3; this.cycle++; if (drop) next = rr; }
     if (r === 'mob2') { const k = this.cycle % 3; drop = k === 2; this.cycle++; }
+    if (r === 'pac') { const k = this.cycle % 5; this.cycle++; if (k === 3) { const eq = q - rr * 0.32;   // early beat from an ectopic atrial focus; the sinus node resets, so the pause is not compensatory
+        push({p:eq - 0.14, q:eq, pr:0.14, pv:1}); this.nextBeat = eq + rr + jit(); this.nextP = this.nextBeat; return; } }
+    if (r === 'mat') { const f = Math.floor(Math.random() * 3); pr = [0.13, 0.17, 0.2][f]; next = rr * rnd(0.72, 1.32); push({p:q - pr, q, pr, pv:f + 1}); this.nextBeat += next; this.nextP = this.nextBeat; return; }
+    if (r === 'avb21') { this.cycle++; if (this.cycle % 2) { push({p:q - 0.18 - rr, q:null}); } push({p:q - 0.18, q, pr:0.18}); this.nextBeat += rr * 2; this.nextP = this.nextBeat; return; }
     if (r === 'pvc') { const k = this.cycle % 5; this.cycle++; if (k === 3) { push({q:q - rr * 0.35, wide:true, stroke:0.45}); push({p:q - 0.16 + 0.02, q:null}); this.nextBeat += rr; this.nextP = this.nextBeat; return; } }
     if (r === 'vpace') { hasP = false; wide = true; pace = 1; }
     let aspike = false, biv = false;
@@ -172,7 +194,19 @@ export class Engine {
       if (b.pace && !b.tcp && x > -0.02 && x < 0.01) v += 1.4 * g(x, -0.01, 0.0025);
       if (b.tcp && x > -0.02 && x < 0.14) v += 2.6 * g(x, -0.01, 0.006) - 0.9 * (x > -0.004 ? Math.exp(-(x + 0.004) / 0.035) : 0);
     }
+    // patterns confined to one or two leads (an electrode-local effect the single-vector model cannot place by itself)
+    if ((this.mods.brugada || this.mods.wellA) && (lead === 'V1' || lead === 'V2' || lead === 'V3')) v += this.local(t, lead);
     return v + 0.015 * Math.sin(t * 2 * Math.PI * this.vit.rr / 60);
+  }
+  local(t, lead) {
+    const m = this.mods, rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)), tc = qt * 0.78; let v = 0;
+    for (const b of this.beats) { if (b.q === null || b.wide) continue; const x = t - b.q; if (x < 0.05 || x > 0.7) continue;
+      // type 1 Brugada: J point raised 2 mm or more, coved ST falling into an inverted T, in V1 and V2 (right ventricular outflow tract)
+      if (m.brugada && lead !== 'V3') { const k = lead === 'V1' ? 1 : 0.9; v += k * (0.5 * smooth(x, 0.045, 0.07) * Math.exp(-Math.max(0, x - 0.075) / 0.16) - 0.36 * g(x, tc, 0.055)); }
+      // Wellens type A: biphasic T in V2 and V3, up then down (critical proximal LAD stenosis, pain-free)
+      if (m.wellA && lead !== 'V1') v += 0.28 * g(x, tc - 0.06, 0.035) - 0.42 * g(x, tc + 0.05, 0.045) - 0.3 * g(x, tc - 0.02, 0.06);
+    }
+    return v;
   }
   // the heart's electrical vector in mV at time t. Axes: x = patient's left, y = up, z = forward (anterior)
   dip(t) {
@@ -185,13 +219,14 @@ export class Engine {
       D[2] = 0.3 * e * (Math.sin(t * 29 + 4) + 0.5 * Math.sin(t * 19 + Math.sin(t * 4))); return D; }
     if (r === 'asys') { D[1] = -0.02 * Math.sin(t * 2.1) - 0.01 * Math.sin(t * 13); return D; }
     // fibrillatory atrial activity is largest in V1 and the inferior leads; flutter waves are negative in II, III, aVF and positive in V1
-    if (r === 'af') add(F_AF, 0.07 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
+    if (r === 'af' || (r === 'sss' && (((t % 16) + 16) % 16) < 6.2)) add(F_AF, 0.07 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
     if (r === 'flutter') { const ph = (t * 5) % 1; add(F_FL, 0.24 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.1); }
     const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1);
     const st = this.st && this.st.v ? this.st : null;
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - b.p; if (x > -0.05 && x < 0.16) { const pa = m.peakedT ? 0.35 : 1;
-        add(P_RA, pa * g(x, 0.035, 0.02)); add(P_LA, pa * g(x, 0.068, 0.02)); } }
+        if (b.pv) { const u = [P_LOW, P_LEFT, P_HIGH][(b.pv - 1) % 3]; add(u, 1.3 * g(x, 0.04, 0.022)); add(P_LA, 0.5 * pa * g(x, 0.07, 0.02)); }
+        else { add(P_RA, pa * g(x, 0.035, 0.02)); add(P_LA, pa * g(x, 0.068, 0.02)); } } }
       if (b.q === null) continue;
       const x = t - b.q; if (x < -0.12 || x > 0.9) continue;
       const amp = b.alt * (m.lowVolt ? 0.35 : 1);
@@ -223,12 +258,15 @@ export class Engine {
       if (m.dig) add(DIG, 0.16 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 0.07) / (tc - 0.02)))), 0.7));
       add(tv, ta * g(x, tc, tw));
       if (m.uWave) add(T_NORM, 0.25 * g(x, tc + 0.16, 0.04));
+      // de Winter: 1 to 3 mm upsloping ST depression at the J point in V1 to V6 running into tall symmetric T waves, with ST elevation in aVR (proximal LAD occlusion)
+      if (m.dewinter) { const j = smooth(x, 0.04, 0.06) * (1 - smooth(x, 0.065, tc - 0.01)); add(DEW_ST, -0.3 * j); add(AVR_ST, 0.16 * j); add(DEW_T, 0.75 * g(x, tc - 0.02, 0.05)); }
     }
     return D;
   }
   // wide complexes: the impulse spreads muscle to muscle from where it starts, so the vector points away from that site
   wideQRS(b, x, t, qt, amp, add) {
     const r = this.rhythm, m = this.mods;
+    if (b.tdp && b.ax != null) { if (x < 0.24) add([Math.cos(b.ax), -Math.sin(b.ax) * 0.9, 0.6 * Math.sin(b.ax * 1.7)], 1.15 * b.am * Math.sin(2 * Math.PI * x / 0.24)); return; }   // ischaemic polymorphic VT: a new axis every beat, no spindle
     if (b.tdp) { const ph = t * 0.9, env = 0.35 + 0.75 * Math.abs(Math.sin(t * 1.3));
       if (x < 0.26) add([Math.cos(ph), -Math.sin(ph) * 0.9, 0.5 * Math.cos(ph * 0.7)], 1.2 * env * Math.sin(2 * Math.PI * x / 0.26)); return; }
     const u = b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? W_VT : r === 'pvc' ? W_PVC : W_ESC;

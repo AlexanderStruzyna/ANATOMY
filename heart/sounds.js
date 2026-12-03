@@ -98,6 +98,13 @@ export const PROF = {
   hypok:P({txt:'Normal sounds interrupted by early ectopic beats with soft S1 and S2.'}),
   rupture:P({muff:0.7, txt:'Sudden muffled sounds as blood fills the pericardium, then electromechanical dissociation (PEA).'}),
   tca:P({s1:1.1, txt:'Fast sounds; the problem is the wide QRS and the sodium channel block.'}),
+  wellens:P({txt:'Usually a normal examination: the patient is pain-free and the LV is working. That is why Wellens is so easy to miss. The diagnosis is on the ECG.'}),
+  dewinter:P({s1:0.75, s4:0.7, txt:'S4 gallop and a soft S1 from the ischaemic anterior wall, exactly as in an anterior STEMI, even though the ECG shows no classic ST elevation.'}),
+  aivr:P({s4:0.3, txt:'Regular sounds with an S1 that varies: sinus P waves drift in and out of step with the ventricular focus, so the mitral valve is sometimes wide open when the ventricle contracts (loud S1).'}),
+  mat:P({muff:0.45, p2:1.3, txt:'Irregular, fast and distant sounds: the hyperinflated lungs muffle the heart. Listen at the subxiphoid area in COPD. P2 may be loud from pulmonary hypertension.'}),
+  sss:P({txt:'Listen to the pattern: a fast irregular run (AF), then silence for several seconds (the sinus pause), then slow regular beats.'}),
+  brugada:P({txt:'A normal heart examination: Brugada is an electrical disease in a structurally normal heart.'}),
+  pmvt:P({none:true, txt:'No effective heart sounds and no pulse: polymorphic VT pumps almost nothing. Defibrillate.'}),
 };
 export const profileOf = id => PROF[id] || PROF.normal;
 // what treatment changes at the stethoscope (matched against the treatment's label)
@@ -119,6 +126,10 @@ const TXFIX = {
   mvp:[[/repair/i, {m:[], txt:'After repair: no click and no murmur.'}]],
   pvt:[[/thromboly/i, {pv:1, p2:1.1, m:[], txt:'Thrombus dissolved: the valve clicks are crisp again.'}]],
   pah:[[/nitric/i, {p2:1.5}]],
+  brugada:[[/VF at night/i, {none:true, txt:'Silence: VF.'}], [/Defibrillate/i, {}]],
+  pmvt:[[/Defibrillate/i, {none:false, s4:0.5, s1:0.8, txt:'Heart sounds return with ROSC: soft S1 and an S4 from the ischaemic LV.'}], [/PCI/i, {none:false, s4:0.3, txt:'Sounds back to near normal after reperfusion.'}]],
+  dewinter:[[/PCI/i, {s4:0.3, s1:0.9}]],
+  mat:[[/Bronchodilators|Recovery/i, {muff:0.35}]],
   antstemi:[[/PCI|stent/i, {s4:0.2, s1:0.9}]], infstemi:[[/PCI|stent/i, {s4:0.2}]], latstemi:[[/PCI|stent/i, {s4:0.2}]],
 };
 
@@ -185,7 +196,7 @@ function beat(b, eng, at) {
   // S1 loudness follows how far open the AV valves are when the ventricle contracts: short PR loud, long PR soft
   let pr = b.p != null ? b.q - b.p : null;
   if (pr == null) { let lp = null; for (const x of eng.beats) if (x.p != null && x.p < b.q && b.q - x.p < 0.7 && (lp == null || x.p > lp)) lp = x.p; if (lp != null) pr = b.q - lp; }
-  const r = eng.rhythm, irr = ['af', 'wpwaf'].includes(r);
+  const r = eng.rhythm, irr = ['af', 'wpwaf', 'mat'].includes(r) || !!b.afib;
   const f1 = irr ? 0.55 + Math.random() * 0.8 : pr == null ? 1 : pr < 0.1 ? 1.55 : pr < 0.13 ? 1.2 : pr > 0.26 ? 0.55 : pr > 0.2 ? 0.8 : 1;
   const g1 = 0.5 * pf.s1 * f1 * W.s1[site] * sf; thump(at(tS1), 72, 0.1, g1, 170); log(tS1, tS1 + 0.1, 'th', g1, 'S1');
   // S2: A2 then P2; the gap widens breathing in (more blood returns to the right heart); wide QRS or severe AS reverse it
