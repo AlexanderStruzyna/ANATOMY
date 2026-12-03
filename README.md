@@ -18,4 +18,4 @@ Lung meshes: BodyParts3D, (c) The Database Center for Life Science, licensed und
 
 Musculoskeletal anatomy: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi N et al., Nucleic Acids Res 2009;37:D782-5).
 
-Vascular anatomy: aorta, great vessels, vena cava, iliac, renal and visceral vessels, heart, lungs, organs and brain from BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan; limb, head and brain vessels are drawn along anatomical landmarks. Flow, lesions and devices are modelled.
+Vascular anatomy: aorta, great vessels, vena cava, iliac, renal and visceral vessels, heart, lungs, organs and brain from BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan; limb, head and brain vessels are drawn along anatomical landmarks. Flow, lesions and devices are modelled. Vascular case images are figures from open-access PubMed Central articles (found through NLM Open-i) under Creative Commons licences; each image's authors, journal and licence are shown with it in the app (vascular/images.js).
