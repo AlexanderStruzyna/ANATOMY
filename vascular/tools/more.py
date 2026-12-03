@@ -14,6 +14,9 @@ def at(k, u):
     f = 0 if d[i + 1] == d[i] else (t - d[i]) / (d[i + 1] - d[i]); return p[i] * (1 - f) + p[i + 1] * f
 def near(k, q):
     a, _ = nearest_on(k, np.asarray(q, float)); return a
+def bcl(name, side, f=(0.5, 0.5, 0.5), o=(0, 0, 0)):
+    """like bc() but with x measured from the LATERAL side (0 = lateral, 1 = medial)"""
+    return bc(name, side, (1 - f[0], f[1], f[2]), o)
 def M(s, *pts): return [mir(p, s) for p in pts]
 def vert(nm):
     v = bone(nm, 'M').v; return v.min(0), v.max(0)
@@ -160,34 +163,34 @@ for s in 'RL':
     add('scia' + S, LR(s) + ' superficial circumflex iliac artery', 'a', [at('cfa' + S, 0.25)] + [onskin(mir(q, s), 0.5) for q in [[-8.0, 81.4, 15], [-10.4, 85.0, 15], [-11.6, 89.0, 15]]], 0.05, 'cfa' + S, s, term=1)
     add('epud' + S, LR(s) + ' external pudendal artery', 'a', [at('cfa' + S, 0.3)] + P_([-4.8, 79.6, 15.0], [-3.0, 78.6, 15.4], [-1.6, 77.6, 15.0]), 0.05, 'cfa' + S, s, term=1)
     # ---- hip, thigh and knee ----
-    fhd = bc('# femur', s, (0.75, 0.9, 0.55)); gtr = bc('# femur', s, (0.05, 0.92, 0.55))
+    fhd = bcl('# femur', s, (0.75, 0.9, 0.55)); gtr = bcl('# femur', s, (0.05, 0.92, 0.55))
     pf = V['pfa' + S]['pts']
-    add('lcfa' + S, LR(s) + ' lateral circumflex femoral artery', 'a', [at('pfa' + S, 0.08), gtr * 0.4 + pf[0] * 0.6 + mir([0, -1.6, 1.2], s), bc('# femur', s, (-0.1, 0.84, 0.9)), bc('# femur', s, (-0.2, 0.72, 0.8)), bc('# femur', s, (-0.25, 0.5, 0.7)), bc('# femur', s, (-0.2, 0.25, 0.7))], [0.13, 0.07], 'pfa' + S, s, term=1)
-    add('mcfa' + S, LR(s) + ' medial circumflex femoral artery', 'a', [at('pfa' + S, 0.05), bc('# femur', s, (0.95, 0.86, 0.7)), bc('# femur', s, (0.9, 0.88, 0.25)), bc('# femur', s, (0.6, 0.9, 0.05)), bc('# femur', s, (0.35, 0.94, 0.15))], [0.1, 0.06], 'pfa' + S, s, term=1)
+    add('lcfa' + S, LR(s) + ' lateral circumflex femoral artery', 'a', [at('pfa' + S, 0.08), gtr * 0.4 + pf[0] * 0.6 + mir([0, -1.6, 1.2], s), bcl('# femur', s, (-0.1, 0.84, 0.9)), bcl('# femur', s, (-0.2, 0.72, 0.8)), bcl('# femur', s, (-0.25, 0.5, 0.7)), bcl('# femur', s, (-0.2, 0.25, 0.7))], [0.13, 0.07], 'pfa' + S, s, term=1)
+    add('mcfa' + S, LR(s) + ' medial circumflex femoral artery', 'a', [at('pfa' + S, 0.05), bcl('# femur', s, (0.95, 0.86, 0.7)), bcl('# femur', s, (0.9, 0.88, 0.25)), bcl('# femur', s, (0.6, 0.9, 0.05)), bcl('# femur', s, (0.35, 0.94, 0.15))], [0.1, 0.06], 'pfa' + S, s, term=1)
     for j, fy in enumerate([0.75, 0.62, 0.5]):
-        add('perf%d%s' % (j + 1, S), '%s %s perforating artery of the thigh' % (LR(s), ['first', 'second', 'third'][j]), 'a', [at('pfa' + S, 0.35 + j * 0.25), bc('# femur', s, (0.6, fy - 0.02, -0.1)), bc('# femur', s, (0.2, fy - 0.04, -0.25))], 0.06, 'pfa' + S, s, term=1)
-    add('dgen' + S, LR(s) + ' descending genicular artery', 'a', [at('sfa' + S, 0.9), bc('# femur', s, (1.05, 0.15, 0.6)), bc('# femur', s, (1.1, 0.05, 0.7)), bc('# tibia', s, (1.05, 0.95, 0.75))], 0.05, 'sfa' + S, s, term=1)
+        add('perf%d%s' % (j + 1, S), '%s %s perforating artery of the thigh' % (LR(s), ['first', 'second', 'third'][j]), 'a', [at('pfa' + S, 0.35 + j * 0.25), bcl('# femur', s, (0.6, fy - 0.02, -0.1)), bcl('# femur', s, (0.2, fy - 0.04, -0.25))], 0.06, 'pfa' + S, s, term=1)
+    add('dgen' + S, LR(s) + ' descending genicular artery', 'a', [at('sfa' + S, 0.9), bcl('# femur', s, (1.05, 0.15, 0.6)), bcl('# femur', s, (1.1, 0.05, 0.7)), bcl('# tibia', s, (1.05, 0.95, 0.75))], 0.05, 'sfa' + S, s, term=1)
     pp = 'pop' + S
     for nm, k, u, a, b in [('superior lateral', 'slg', 0.35, (-0.05, 0.06, 0.5), (0.1, 0.07, 1.0)), ('superior medial', 'smg', 0.35, (1.05, 0.06, 0.5), (0.9, 0.07, 1.0)),
                            ('inferior lateral', 'ilg', 0.85, None, None), ('inferior medial', 'img', 0.85, None, None)]:
-        if a is not None: pts = [at(pp, u), bc('# femur', s, (a[0], a[1], 0.15)), bc('# femur', s, a), bc('# femur', s, b)]
+        if a is not None: pts = [at(pp, u), bcl('# femur', s, (a[0], a[1], 0.15)), bcl('# femur', s, a), bcl('# femur', s, b)]
         else:
-            lat = nm.endswith('lateral'); pts = [at(pp, u), bc('# tibia', s, (-0.05 if lat else 1.05, 0.93, 0.2)), bc('# tibia', s, (-0.1 if lat else 1.08, 0.94, 0.6)), bc('# tibia', s, (0.2 if lat else 0.85, 0.95, 1.0))]
+            lat = nm.endswith('lateral'); pts = [at(pp, u), bcl('# tibia', s, (-0.05 if lat else 1.05, 0.93, 0.2)), bcl('# tibia', s, (-0.1 if lat else 1.08, 0.94, 0.6)), bcl('# tibia', s, (0.2 if lat else 0.85, 0.95, 1.0))]
         add(k + S, '%s %s genicular artery' % (LR(s), nm), 'a', pts, 0.05, pp, s, term=1)
-    add('sural' + S, LR(s) + ' sural arteries (to the calf muscles)', 'a', [at(pp, 0.6), bc('# tibia', s, (0.5, 0.95, -0.4)), bc('# tibia', s, (0.4, 0.8, -0.7)), bc('# tibia', s, (0.5, 0.62, -0.75))], [0.08, 0.05], pp, s, term=1)
-    add('atrec' + S, LR(s) + ' anterior tibial recurrent artery', 'a', [at('ata' + S, 0.08), bc('# tibia', s, (0.2, 0.92, 1.05)), bc('# tibia', s, (0.4, 0.97, 1.05))], 0.04, 'ata' + S, s, term=1)
-    arc = [at('dpa' + S, 0.4), bc('# third metatarsal bone', s, (0.5, 1.02, 0.12)), bc('# fourth metatarsal bone', s, (0.5, 1.02, 0.14)), bc('# fifth metatarsal bone', s, (0.5, 1.02, 0.2))]
+    add('sural' + S, LR(s) + ' sural arteries (to the calf muscles)', 'a', [at(pp, 0.6), bcl('# tibia', s, (0.5, 0.95, -0.4)), bcl('# tibia', s, (0.4, 0.8, -0.7)), bcl('# tibia', s, (0.5, 0.62, -0.75))], [0.08, 0.05], pp, s, term=1)
+    add('atrec' + S, LR(s) + ' anterior tibial recurrent artery', 'a', [at('ata' + S, 0.08), bcl('# tibia', s, (0.2, 0.92, 1.05)), bcl('# tibia', s, (0.4, 0.97, 1.05))], 0.04, 'ata' + S, s, term=1)
+    arc = [at('dpa' + S, 0.4), bcl('# third metatarsal bone', s, (0.5, 1.02, 0.12)), bcl('# fourth metatarsal bone', s, (0.5, 1.02, 0.14)), bcl('# fifth metatarsal bone', s, (0.5, 1.02, 0.2))]
     add('arcua' + S, LR(s) + ' arcuate artery of the foot', 'a', arc, 0.05, 'dpa' + S, s, term=1)
     # ---- leg veins ----
     gs = V['gsv' + S]['pts']; ss = V['ssv' + S]['pts']
-    dva = [onskin(q, 0.25) for q in [bc('# fifth metatarsal bone', s, (0.6, 1.0, 0.75)), bc('# third metatarsal bone', s, (0.5, 1.05, 0.78)), bc('# first metatarsal bone', s, (0.5, 1.05, 0.7))]] + [gs[0]]
+    dva = [onskin(q, 0.25) for q in [bcl('# fifth metatarsal bone', s, (0.6, 1.0, 0.75)), bcl('# third metatarsal bone', s, (0.5, 1.05, 0.78)), bcl('# first metatarsal bone', s, (0.5, 1.05, 0.7))]] + [gs[0]]
     add('dvarch' + S, LR(s) + ' dorsal venous arch of the foot', 'v', dva, 0.09, 'gsv' + S, s)
-    add('latmv' + S, LR(s) + ' lateral marginal vein of the foot', 'v', [dva[0], onskin(bc('# fifth metatarsal bone', s, (0.0, 0.6, 0.2)), 0.25), onskin(bc('# cuboid bone', s, (0.0, 0.5, 0.5)), 0.25), ss[0]], 0.08, 'ssv' + S, s)
+    add('latmv' + S, LR(s) + ' lateral marginal vein of the foot', 'v', [dva[0], onskin(bcl('# fifth metatarsal bone', s, (0.0, 0.6, 0.2)), 0.25), onskin(bcl('# cuboid bone', s, (0.0, 0.5, 0.5)), 0.25), ss[0]], 0.08, 'ssv' + S, s)
     ptv = V['ptv' + S]['pts']
     for j, fy in enumerate([0.2, 0.35]):
-        g_ = near('gsv' + S, bc('# tibia', s, (1.2, fy, 0.3))); d_ = near('ptv' + S, g_)
+        g_ = near('gsv' + S, bcl('# tibia', s, (1.2, fy, 0.3))); d_ = near('ptv' + S, g_)
         add('perfv%d%s' % (j + 1, S), '%s medial calf perforator vein (%s)' % (LR(s), ['lower', 'upper'][j]), 'v', [g_, g_ * 0.5 + d_ * 0.5 + mir([0.2, 0.2, 0], s), d_], 0.07, 'ptv' + S, s)
-    aasv = [onskin(bc('# femur', s, (0.5, 0.45, 1.0)), 0.3), onskin(bc('# femur', s, (0.55, 0.65, 1.0)), 0.3), onskin(bc('# femur', s, (0.6, 0.82, 1.0)), 0.3), near('gsv' + S, gs[-1] * 0.8 + gs[-2] * 0.2)]
+    aasv = [onskin(bcl('# femur', s, (0.5, 0.45, 1.0)), 0.3), onskin(bcl('# femur', s, (0.55, 0.65, 1.0)), 0.3), onskin(bcl('# femur', s, (0.6, 0.82, 1.0)), 0.3), near('gsv' + S, gs[-1] * 0.8 + gs[-2] * 0.2)]
     add('aasv' + S, LR(s) + ' anterior accessory saphenous vein', 'v', aasv, [0.09, 0.12], 'gsv' + S, s)
 
 # ================= neck, shoulder and upper limb =================
@@ -234,19 +237,19 @@ for s in 'RL':
     sc1 = ssc0 + mir([-0.2, -1.6, -1.4], s)
     add('thdor' + S, LR(s) + ' thoracodorsal artery', 'a', [sc1] + P_([-14.0, 126.0, 6.0], [-14.2, 122.0, 5.0], [-13.6, 117.0, 5.0]), [0.07, 0.05], 'subsc' + S, s, term=1)
     add('cxsc' + S, LR(s) + ' circumflex scapular artery', 'a', [sc1] + P_([-14.8, 127.4, 4.2], [-14.6, 127.0, 1.6], [-13.0, 126.4, 0.6]), 0.06, 'subsc' + S, s, term=1)
-    neck = bc(hu, s, (0.5, 0.86, 0.5)); r_ = 1.5
+    neck = bcl(hu, s, (0.5, 0.86, 0.5)); r_ = 1.5
     add('ach' + S, LR(s) + ' anterior circumflex humeral artery', 'a', [at(axk, 0.97), neck + mir([0.9, 0, r_], s), neck + mir([-0.6, 0.1, r_], s), neck + mir([-r_, 0.2, 0.2], s)], 0.04, axk, s, term=1)
     add('pch' + S, LR(s) + ' posterior circumflex humeral artery', 'a', [at(axk, 0.95), neck + mir([1.2, -0.2, -0.6], s), neck + mir([0.4, -0.2, -r_], s), neck + mir([-1.0, 0, -r_], s), neck + mir([-r_ - 0.2, 0.2, 0], s)], 0.06, axk, s, term=1)
     bk = 'brach' + S
-    pb = [at(bk, 0.1), bc(hu, s, (0.7, 0.68, 0.0)), bc(hu, s, (0.25, 0.5, -0.1)), bc(hu, s, (-0.1, 0.3, 0.3)), bc(hu, s, (-0.05, 0.06, 0.5))]
+    pb = [at(bk, 0.1), bcl(hu, s, (0.7, 0.68, 0.0)), bcl(hu, s, (0.25, 0.5, -0.1)), bcl(hu, s, (-0.1, 0.3, 0.3)), bcl(hu, s, (-0.05, 0.06, 0.5))]
     add('pbra' + S, LR(s) + ' profunda brachii (deep brachial) artery', 'a', pb, [0.1, 0.05], bk, s, term=1)
-    add('suca' + S, LR(s) + ' superior ulnar collateral artery', 'a', [at(bk, 0.45), bc(hu, s, (1.05, 0.3, 0.2)), bc(hu, s, (1.1, 0.08, 0.1)), bc(hu, s, (1.15, 0.02, 0.15))], 0.05, bk, s, term=1)
-    add('iuca' + S, LR(s) + ' inferior ulnar collateral artery', 'a', [at(bk, 0.82), bc(hu, s, (1.05, 0.1, 0.6)), bc(hu, s, (1.15, 0.03, 0.6))], 0.04, bk, s, term=1)
-    add('radrec' + S, LR(s) + ' radial recurrent artery', 'a', [at('rad' + S, 0.05), bc('# radius', s, (0.0, 0.95, 0.8)), bc(hu, s, (-0.05, 0.08, 0.7))], 0.045, 'rad' + S, s, term=1)
-    add('ulnrec' + S, LR(s) + ' ulnar recurrent artery', 'a', [at('uln' + S, 0.05), bc('# ulna', s, (0.9, 0.93, 0.6)), bc(hu, s, (1.1, 0.06, 0.3))], 0.045, 'uln' + S, s, term=1)
-    ci0 = at('uln' + S, 0.08); ci1 = (bc('# radius', s, (0.9, 0.86, 0.6)) + bc('# ulna', s, (0.1, 0.86, 0.6))) / 2
+    add('suca' + S, LR(s) + ' superior ulnar collateral artery', 'a', [at(bk, 0.45), bcl(hu, s, (1.05, 0.3, 0.2)), bcl(hu, s, (1.1, 0.08, 0.1)), bcl(hu, s, (1.15, 0.02, 0.15))], 0.05, bk, s, term=1)
+    add('iuca' + S, LR(s) + ' inferior ulnar collateral artery', 'a', [at(bk, 0.82), bcl(hu, s, (1.05, 0.1, 0.6)), bcl(hu, s, (1.15, 0.03, 0.6))], 0.04, bk, s, term=1)
+    add('radrec' + S, LR(s) + ' radial recurrent artery', 'a', [at('rad' + S, 0.05), bcl('# radius', s, (0.0, 0.95, 0.8)), bcl(hu, s, (-0.05, 0.08, 0.7))], 0.045, 'rad' + S, s, term=1)
+    add('ulnrec' + S, LR(s) + ' ulnar recurrent artery', 'a', [at('uln' + S, 0.05), bcl('# ulna', s, (0.9, 0.93, 0.6)), bcl(hu, s, (1.1, 0.06, 0.3))], 0.045, 'uln' + S, s, term=1)
+    ci0 = at('uln' + S, 0.08); ci1 = (bcl('# radius', s, (0.9, 0.86, 0.6)) + bcl('# ulna', s, (0.1, 0.86, 0.6))) / 2
     add('cint' + S, LR(s) + ' common interosseous artery', 'a', [ci0, ci1], 0.08, 'uln' + S, s)
-    def memb(fy, fz): return (bc('# radius', s, (0.95, fy, fz)) + bc('# ulna', s, (0.05, fy, fz))) / 2
+    def memb(fy, fz): return (bcl('# radius', s, (0.95, fy, fz)) + bcl('# ulna', s, (0.05, fy, fz))) / 2
     add('aint' + S, LR(s) + ' anterior interosseous artery', 'a', [ci1, memb(0.7, 0.62), memb(0.45, 0.62), memb(0.2, 0.62), memb(0.08, 0.6)], [0.06, 0.04], 'cint' + S, s, term=1)
     add('pint' + S, LR(s) + ' posterior interosseous artery', 'a', [ci1, memb(0.8, 0.3), memb(0.6, 0.15), memb(0.35, 0.15), memb(0.1, 0.2)], [0.06, 0.04], 'cint' + S, s, term=1)
     # ---- arm veins ----
@@ -255,7 +258,7 @@ for s in 'RL':
     add('radv' + S, LR(s) + ' radial veins (deep, paired)', 'v', rv[:-1] + [bv0], [0.08, 0.11], 'brv' + S, s)
     add('ulnv' + S, LR(s) + ' ulnar veins (deep, paired)', 'v', uv[:-1] + [bv0], [0.08, 0.11], 'brv' + S, s)
     ce = V['ceph' + S]['pts']; ba = V['bas' + S]['pts']
-    dorsum = [onskin(bc(n_, s, (0.5, 0.5, -0.3)), 0.2) for n_ in ['# second metacarpal bone', '# third metacarpal bone', '# fourth metacarpal bone']]
+    dorsum = [onskin(bcl(n_, s, (0.5, 0.5, -0.3)), 0.2) for n_ in ['# second metacarpal bone', '# third metacarpal bone', '# fourth metacarpal bone']]
     add('dvnh' + S, LR(s) + ' dorsal venous network of the hand', 'v', [ba[0] * 0.3 + dorsum[2] * 0.7] + dorsum[::-1] + [ce[0]], 0.08, 'ceph' + S, s)
     add('dvnh2' + S, LR(s) + ' dorsal venous network (ulnar side, into the basilic)', 'v', [dorsum[1], dorsum[2], ba[0]], 0.07, 'bas' + S, s)
     wr = (V['rad' + S]['pts'][-1] + V['uln' + S]['pts'][-1]) / 2
