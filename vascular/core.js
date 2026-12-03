@@ -3,7 +3,7 @@
 // travels out along the arteries with each heartbeat, red cells flowing through the tree, and per-case lesions
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=2';
+import {OrbitControls} from './OrbitControls.js?v=3';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -56,8 +56,13 @@ transformed = aC + (transformed - aC)*sc; vF = aF;`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vF;' + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
-float n = fbm(vW*7.0); diffuseColor.rgb *= 0.86 + 0.2*n;`);
+float n = fbm(vW*7.0); diffuseColor.rgb *= 0.86 + 0.2*n;
+float vv = 1.0 - abs(fbm(vW*2.6 + 3.1)*2.0 - 1.0); vv = smoothstep(0.86, 0.98, vv);
+diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.25,0.7,0.75), vv*0.55);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+vec3 dn = vec3(fbm(vW*11.0+1.3), fbm(vW*11.0+7.1), fbm(vW*11.0+3.7)) - 0.5; normal = normalize(normal + dn*0.32);`);
   };
+  m.envMapIntensity = 0.8;
   m.customProgramCacheKey = () => 'vas-ves';
   return m;
 }
@@ -88,7 +93,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver);`,
 const MAT = {};
 function mats() {
   MAT.skin = surface(new THREE.MeshPhysicalMaterial({color:0xd9a88c, roughness:0.62, sheen:0.4, sheenColor:new THREE.Color(0xffd0c0), transparent:true, opacity:1, depthWrite:true}), 'skin');
-  MAT.bone = surface(new THREE.MeshStandardMaterial({color:0xd8d0bd, roughness:0.75, transparent:true, opacity:0.32, depthWrite:false}), 'bone');
+  MAT.bone = surface(new THREE.MeshStandardMaterial({color:0xe3d8c0, roughness:0.68, envMapIntensity:0.5, transparent:true, opacity:0.32, depthWrite:false}), 'bone');
   MAT.cart = surface(new THREE.MeshStandardMaterial({color:0xb5c2bc, roughness:0.45, transparent:true, opacity:0.4, depthWrite:false}), 'bone');
   MAT.eye = new THREE.MeshPhysicalMaterial({color:0xf4f1ea, roughness:0.15, clearcoat:1});
   MAT.brain = surface(new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.5, clearcoat:0.25, transparent:true, opacity:0.55, depthWrite:false}), 'brain');
@@ -126,8 +131,21 @@ export function init(el) {
   camera = new THREE.PerspectiveCamera(32, 1, 0.3, 2000); camera.position.set(0, 95, 330);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
   controls.minDistance = 3; controls.maxDistance = 700; controls.zoomToCursor = true;
-  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 1.15));
-  const key = new THREE.DirectionalLight(0xfff3e6, 2.2); key.position.set(80, 160, 200); scene.add(key);
+  // studio-like environment for soft reflections on the wet vessel walls: a dark dome with three soft boxes
+  const es = new THREE.Scene(), dome = new THREE.SphereGeometry(50, 32, 16), cols = [];
+  for (let i = 0; i < dome.attributes.position.count; i++) { const y = dome.attributes.position.getY(i) / 50, c = 0.06 + 0.32 * Math.max(0, y) ** 1.5; cols.push(c * 1.02, c, c * 0.97); }
+  dome.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  es.add(new THREE.Mesh(dome, new THREE.MeshBasicMaterial({side:THREE.BackSide, vertexColors:true})));
+  for (const [x, y, z, w, h, k] of [[0, 30, 30, 40, 14, 2.4], [-38, 12, -10, 10, 30, 1.2], [36, 8, 12, 12, 26, 0.9]]) {
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(k, k * 0.97, k * 0.92), side:THREE.DoubleSide})); b.position.set(x, y, z); b.lookAt(0, 0, 0); es.add(b);
+  }
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
+  // background: soft vignette
+  const bc = document.createElement('canvas'); bc.width = bc.height = 256; const bg = bc.getContext('2d'), gr = bg.createRadialGradient(128, 110, 10, 128, 128, 190);
+  gr.addColorStop(0, '#1d2731'); gr.addColorStop(0.55, '#10161d'); gr.addColorStop(1, '#06080b'); bg.fillStyle = gr; bg.fillRect(0, 0, 256, 256);
+  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 0.8));
+  const key = new THREE.DirectionalLight(0xfff3e6, 1.9); key.position.set(80, 160, 200); scene.add(key);
   const rim = new THREE.DirectionalLight(0xbcd2ff, 1.1); rim.position.set(-120, 120, -160); scene.add(rim);
   const head = new THREE.DirectionalLight(0xffffff, 0.8); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
   root = new THREE.Group(); scene.add(root);

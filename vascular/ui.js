@@ -1,13 +1,15 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=2';
-import {INFO, infoFor} from './info.js?v=2';
-import {CASES, GROUPS, caseById} from './cases.js?v=2';
-import {DEV, DEV_GROUPS} from './devices.js?v=2';
-import {drawXsec, stopXsec} from './xsec.js?v=2';
-import {playDoppler, dopplerKind} from './audio.js?v=2';
-import {initTreat} from './treat.js?v=2';
-import {initQuiz} from './quiz.js?v=2';
+import * as C from './core.js?v=3';
+import {INFO, infoFor} from './info.js?v=3';
+import {CASES, GROUPS, caseById} from './cases.js?v=3';
+import {DEV, DEV_GROUPS} from './devices.js?v=3';
+import {drawXsec, stopXsec} from './xsec.js?v=3';
+import {playDoppler, dopplerKind} from './audio.js?v=3';
+import {initTreat} from './treat.js?v=3';
+import {initQuiz} from './quiz.js?v=3';
+import {partInfo} from './parts.js?v=3';
+import {IMG, IMGV} from './images.js?v=3';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -40,10 +42,11 @@ const VIEWS = {
   handR:{n:'Right hand', b:[[-33, 64, 8], [-20, 84, 20]], d:[0, 0, 1]},
   legR:{n:'Right leg', b:[[-17, -1, 0], [0, 92, 20]], d:[-0.2, 0, 1]},
   legL:{n:'Left leg', b:[[0, -1, 0], [17, 92, 20]], d:[0.2, 0, 1]},
+  back:{n:'Back and spine', b:[[-16, 75, -4], [16, 140, 12]], d:[0, 0.1, -1]},
   legs:{n:'Legs', b:[[-17, -1, 0], [17, 92, 20]], d:[0, 0, 1]},
   footR:{n:'Right foot', b:[[-14, -1, 0], [-2, 9, 22]], d:[-0.35, 0.65, 1]},
 };
-const VIEW_BTNS = ['body', 'brain', 'neck', 'chest', 'aorta', 'abdomen', 'pelvis', 'armR', 'handR', 'legs', 'footR'];
+const VIEW_BTNS = ['body', 'brain', 'neck', 'chest', 'aorta', 'abdomen', 'pelvis', 'back', 'armR', 'handR', 'legs', 'footR'];
 export function goView(k) {
   const v = VIEWS[k] || VIEWS.body; C.frameBox(v.b[0], v.b[1], v.d, k === 'body' ? 1.02 : 1.15);
   $$('#views .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); UI.view = k;
@@ -52,20 +55,21 @@ export function goView(k) {
 // ---------------- labels ----------------
 const LBL = {
   body:['arch', 'desc', 'cca_R', 'sub_L', 'brach_R', 'rad_L', 'cfa_R', 'sfa_L', 'pop_R', 'ivc', 'svc', 'gsv_L', 'ij_L', 'ceph_R', 'bas_L', 'ata_L', 'pta_R'],
-  brain:['mca_L', 'aca_R', 'pca_L', 'basilar', 'ica_R', 'acom', 'pcom_L', 'vert_L', 'sca_R', 'pica_R', 'sss', 'sig_R', 'mcas_R', 'mcai_L'],
-  head:['sta_R', 'fac_R', 'eca_R', 'ica_R', 'mca_R', 'sss', 'iju_R', 'sig_R', 'vert_R', 'ej_R'],
-  neck:['cca_R', 'cca_L', 'ica_L', 'eca_L', 'vert_R', 'ij_R', 'iju_L', 'ej_L', 'sub_L', 'bct', 'scv_R', 'bcv_L', 'arch'],
-  chest:['asc', 'arch', 'desc', 'svc', 'bcv_L', 'ita_R', 'ita_L', 'bct', 'sub_L', 'cca_L', 'scv_R', 'ivc'],
+  brain:['mca_L', 'aca_R', 'pca_L', 'basilar', 'ica_R', 'acom', 'pcom_L', 'vert_L', 'sca_R', 'pica_R', 'sss', 'sig_R', 'mcas_R', 'mcai_L', 'lstr0_R', 'achor_L', 'bridg1_R', 'strs', 'galen', 'cav_L', 'iss'],
+  head:['sta_R', 'fac_R', 'eca_R', 'ica_R', 'mca_R', 'sss', 'iju_R', 'sig_R', 'vert_R', 'ej_R', 'mma_R', 'maxa_R', 'occa_R', 'facv_R', 'rmv_R', 'ophth_R', 'cav_R'],
+  neck:['cca_R', 'cca_L', 'ica_L', 'eca_L', 'vert_R', 'ij_R', 'iju_L', 'ej_L', 'sub_L', 'bct', 'scv_R', 'bcv_L', 'arch', 'tct_R', 'itha_L', 'stha_R', 'ling_L', 'facv_R', 'ssca_L', 'ajv_R'],
+  chest:['asc', 'arch', 'desc', 'svc', 'bcv_L', 'ita_R', 'ita_L', 'bct', 'sub_L', 'cca_L', 'scv_R', 'ivc', 'azygos', 'thac_R', 'latth_L', 'icart6_R', 'brona_L', 'itv_R'],
   aorta:['asc', 'arch', 'desc', 'bct', 'cca_L', 'sub_L', 'celiac', 'sma', 'ra_L', 'ima', 'cia_L', 'eia_L', 'iia_L'],
-  abdomen:['desc', 'ivc', 'celiac', 'sma', 'ima', 'ra_R', 'ra_L', 'rv_L', 'spa', 'cha', 'portal', 'splv', 'smv', 'cia_R', 'rhv'],
-  pelvis:['cia_R', 'cia_L', 'eia_R', 'iia_L', 'cfa_R', 'cfa_L', 'pfa_R', 'civ_L', 'eiv_R', 'cfv_L', 'gsv_R', 'ivc', 'desc'],
-  armR:['ax_R', 'brach_R', 'rad_R', 'uln_R', 'ceph_R', 'bas_R', 'mcv_R', 'axv_R', 'brv_R', 'sub_R'],
+  abdomen:['desc', 'ivc', 'celiac', 'sma', 'ima', 'ra_R', 'ra_L', 'rv_L', 'spa', 'cha', 'portal', 'splv', 'smv', 'cia_R', 'rhv', 'gda', 'sma2', 'mcol', 'icol', 'lgv', 'imv', 'gonv_L', 'pha', 'lcol', 'sra'],
+  pelvis:['cia_R', 'cia_L', 'eia_R', 'iia_L', 'cfa_R', 'cfa_L', 'pfa_R', 'civ_L', 'eiv_R', 'cfv_L', 'gsv_R', 'ivc', 'desc', 'iepi_R', 'obt_L', 'ipud_R', 'ut_L', 'msa', 'lcfa_R', 'mcfa_L'],
+  back:['azygos', 'hemiaz', 'icart7_R', 'icart9_L', 'icvein6_R', 'adamk', 'asa', 'sglut_R', 'iglut_L', 'luma2_R', 'ssca_R', 'cxsc_L', 'desc', 'ivc'],
+  armR:['ax_R', 'brach_R', 'rad_R', 'uln_R', 'ceph_R', 'bas_R', 'mcv_R', 'axv_R', 'brv_R', 'sub_R', 'pbra_R', 'cint_R', 'aint_R', 'thdor_R', 'pch_R', 'radv_R', 'suca_R'],
   armL:['ax_L', 'brach_L', 'rad_L', 'uln_L', 'ceph_L', 'bas_L', 'mcv_L', 'axv_L', 'brv_L', 'sub_L'],
   handR:['rad_R', 'uln_R', 'spa_arch_R', 'dpa_arch_R', 'dig2_R', 'dig3_R', 'dig1_R', 'ceph_R'],
-  legR:['cfa_R', 'sfa_R', 'pfa_R', 'pop_R', 'ata_R', 'pta_R', 'pera_R', 'dpa_R', 'fv_R', 'popv_R', 'gsv_R', 'ssv_R', 'ptv_R'],
+  legR:['cfa_R', 'sfa_R', 'pfa_R', 'pop_R', 'ata_R', 'pta_R', 'pera_R', 'dpa_R', 'fv_R', 'popv_R', 'gsv_R', 'ssv_R', 'ptv_R', 'lcfa_R', 'mcfa_R', 'dgen_R', 'slg_R', 'sural_R', 'perfv1_R', 'aasv_R'],
   legL:['cfa_L', 'sfa_L', 'pfa_L', 'pop_L', 'ata_L', 'pta_L', 'pera_L', 'dpa_L', 'fv_L', 'popv_L', 'gsv_L', 'ssv_L', 'ptv_L'],
   legs:['cfa_R', 'sfa_L', 'pop_R', 'ata_L', 'pta_R', 'dpa_L', 'fv_L', 'popv_R', 'gsv_L', 'ssv_R'],
-  footR:['dpa_R', 'pta_R', 'lpl_R', 'mpl_R', 'ata_R', 'pera_R', 'gsv_R', 'ssv_R'],
+  footR:['dpa_R', 'pta_R', 'lpl_R', 'mpl_R', 'ata_R', 'pera_R', 'gsv_R', 'ssv_R', 'arcua_R', 'dvarch_R', 'latmv_R'],
 };
 const labelEls = {};
 const shortName = n => n.replace(/^(Right|Left) /, '').replace(/ \(.*\)/, '').replace(/^./, c => c.toUpperCase());
@@ -92,8 +96,8 @@ function buildTools() {
   const vb = $('#views');
   for (const k of VIEW_BTNS) { const b = h('button', {class:'btn', 'data-v':k}, VIEWS[k].n); b.onclick = () => goView(k); vb.appendChild(b); }
   const t = $('#tools');
-  const skinNames = ['Skin: solid', 'Skin: see-through', 'Skin: off'];
-  t.appendChild(toolBtn(skinNames[S.see], null, b => { C.setSee((S.see + 2) % 3); b.textContent = skinNames[S.see]; }));
+  
+  const sb = toolBtn(skinNames[S.see], null, () => { C.setSee((S.see + 2) % 3); syncSkin(); }); sb.id = 'skinBtn'; t.appendChild(sb);
   t.appendChild(toolBtn('Blood flow', S.flowOn, b => { S.flowOn = !S.flowOn; b.setAttribute('aria-pressed', S.flowOn); setGlass(); }));
   t.appendChild(toolBtn('Names', UI.labelsOn, b => { UI.labelsOn = !UI.labelsOn; b.setAttribute('aria-pressed', UI.labelsOn); }));
   t.appendChild(toolBtn('Pulse points', false, b => { C.showPulses(!S.showPulses); b.setAttribute('aria-pressed', S.showPulses); gradePulses(); }));
@@ -104,6 +108,8 @@ function buildTools() {
   t.appendChild(toolBtn('Slow motion', false, b => { S.speed = S.speed === 1 ? 0.3 : 1; b.setAttribute('aria-pressed', S.speed !== 1); }));
   t.appendChild(toolBtn('↺ Normal body', null, () => loadCase(null)));
 }
+const skinNames = ['Skin: solid', 'Skin: see-through', 'Skin: off'];
+function syncSkin() { const b = $('#skinBtn'); if (b) b.textContent = skinNames[S.see]; const cb = $('#layer-skin'); if (cb) cb.checked = S.see !== 2; }
 function setGlass() { C.setVesselGlass(S.flowOn); }   // with blood flow on, vessel walls turn partly see-through so you can watch the cells
 function keyBox() {
   const k = $('#key'); const rows = [];
@@ -129,7 +135,7 @@ function focusVessel(ob) {
   const back = c[2] < 4.5 && c[1] > 60 && c[1] < 140;   // gluteal, intercostal, scapular, occipital vessels: view from behind
   const dir = [side * 0.55, 0.22, back ? -0.95 : 0.95];
   if (ob.cereb || /sinus|bridging|Galen|Labb|Trolard|cerebral vein|meningeal/.test(ob.name)) dir[1] = 0.45;
-  if (S.see === 0) C.setSee(1);
+  if (S.see === 0) { C.setSee(1); syncSkin(); }
   C.frameBox(mn, mx, dir, 1.35);
 }
 function focusPart(p) {
@@ -207,18 +213,24 @@ C.on('pick', hit => {
 
 // ---------------- popups (drag, resize, minimise) ----------------
 function popup(id, title) {
-  const p = $('#' + id); if (title) p.querySelector('.et').textContent = title; p.classList.add('on'); p.classList.remove('min'); return p.querySelector('.eb');
+  const p = $('#' + id); if (title) p.querySelector('.et').textContent = title;
+  if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {   // first open: over the 3D view's right edge, not the side panel
+    const r = stage.getBoundingClientRect(), w = Math.max(260, Math.min(340, r.width * 0.45));
+    p.style.width = w + 'px'; p.style.left = (id === 'popX' ? r.left + 10 : Math.max(8, r.right - w - 10)) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 10) + 'px';
+    p.style.maxHeight = Math.max(260, Math.min(r.height - 20, innerHeight - r.top - 20)) + 'px';
+  }
+  p.classList.add('on'); p.classList.remove('min'); return p.querySelector('.eb');
 }
 for (const p of $$('.pop')) {
   p.querySelector('.ex').onclick = () => { p.classList.remove('on'); if (p.id === 'popX') stopXsec(); };
   p.querySelector('.emin').onclick = () => p.classList.toggle('min');
   const eh = p.querySelector('.eh'); let d = null;
   eh.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = p.getBoundingClientRect(); d = [e.clientX - r.left, e.clientY - r.top]; eh.setPointerCapture(e.pointerId); });
-  eh.addEventListener('pointermove', e => { if (!d) return; p.style.left = clamp(e.clientX - d[0], 0, innerWidth - 60) + 'px'; p.style.top = clamp(e.clientY - d[1], 0, innerHeight - 40) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
+  eh.addEventListener('pointermove', e => { if (!d) return; p.dataset.moved = 1; p.style.left = clamp(e.clientX - d[0], 0, innerWidth - 60) + 'px'; p.style.top = clamp(e.clientY - d[1], 0, innerHeight - 40) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
   eh.addEventListener('pointerup', () => { d = null; });
   const rz = p.querySelector('.rsz'); let r0 = null;
   rz.addEventListener('pointerdown', e => { const r = p.getBoundingClientRect(); r0 = [e.clientX, e.clientY, r.width, r.height]; rz.setPointerCapture(e.pointerId); e.stopPropagation(); });
-  rz.addEventListener('pointermove', e => { if (!r0) return; p.style.width = Math.max(240, r0[2] + e.clientX - r0[0]) + 'px'; p.style.maxHeight = 'none'; p.style.height = Math.max(160, r0[3] + e.clientY - r0[1]) + 'px'; });
+  rz.addEventListener('pointermove', e => { if (!r0) return; p.dataset.moved = 1; p.style.width = Math.max(240, r0[2] + e.clientX - r0[0]) + 'px'; p.style.maxHeight = 'none'; p.style.height = Math.max(160, r0[3] + e.clientY - r0[1]) + 'px'; });
   rz.addEventListener('pointerup', () => { r0 = null; });
 }
 function openXsec(k, u) {
@@ -287,6 +299,7 @@ export function loadCase(id, opts = {}) {
   S.global = c?.glob ? {...c.glob} : {};
   S.shock = {mottle:0, pale:0, flush:0, cyan:0, ...(c?.shock || {})};
   S.skinFx = buildSkinFx(c?.skin);
+  if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); }   // show mottling, swelling and bruising
   const cf = c?.cor || [1, 1, 1]; for (let i = 0; i < 3; i++) C.CORF[i] = cf[i];
   const lf = c?.lobe || [1, 1, 1, 1, 1, 1]; for (let i = 0; i < 6; i++) C.LOBEF[i] = lf[i];
   C.setLesions(c?.les || []);
@@ -347,7 +360,7 @@ function renderCase() {
   if (!c) { el.innerHTML = '<div class="note">Normal circulation. Pick a case below.</div>'; return; }
   const v = c.v, map = Math.round(v.dbp + (v.sbp - v.dbp) / 3);
   const kv = (lab, val, bad) => `<div class="${bad ? 'bad' : ''}"><span>${lab}</span><b>${val}</b></div>`;
-  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>
+  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${IMG[c.id] ? `<div class="cimg">${figure(IMG[c.id]).replace('<figure>', '<figure style="margin:8px 0">')}</div>` : ''}
     <div class="kv">${kv('HR', v.hr, v.hr > 110 || v.hr < 50)}${kv('BP', v.sbp + '/' + v.dbp, v.sbp < 90 || v.sbp > 180)}${kv('MAP', map, map < 65)}${kv('SpO₂', v.spo2 + '%', v.spo2 < 92)}${kv('RR', v.rr, v.rr > 24)}${kv('Lactate', v.lac, v.lac > 2)}${kv('Urine', v.uop + ' mL/h', v.uop < 30)}${kv('CVP', v.cvp, v.cvp > 14 || v.cvp < 3)}</div>
     <h3>Findings</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Tests</h3><ul>${c.dx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -444,7 +457,7 @@ function renderExplore() {
     <div class="legend"><span><i style="background:#9e0907"></i>Artery (oxygenated)</span><span><i style="background:#2b1238"></i>Vein</span><span><i style="background:#61294a"></i>Portal vein</span><span><i style="background:#5c3370"></i>Pulmonary artery (deoxygenated)</span></div>
     <h3>Vessels by region</h3><div id="vtree"></div>`;
   const lay = $('#layers');
-  for (const l of C.LAYERS) { const lab = h('label', {class:'chk'}); const cb = h('input', {type:'checkbox'}); cb.checked = S.layer[l.id]; cb.onchange = () => C.setLayer(l.id, cb.checked); lab.append(cb, document.createTextNode(l.name)); lay.appendChild(lab); }
+  for (const l of C.LAYERS) { const lab = h('label', {class:'chk'}); const cb = h('input', {type:'checkbox', id:'layer-' + l.id}); cb.checked = l.id === 'skin' ? S.see !== 2 : S.layer[l.id]; cb.onchange = () => { if (l.id === 'skin') { C.setLayer('skin', true); C.setSee(cb.checked ? 1 : 2); syncSkin(); } else C.setLayer(l.id, cb.checked); }; lab.append(cb, document.createTextNode(l.name)); lay.appendChild(lab); }
   $('#hr').oninput = e => { setVitals({hr:+e.target.value}); $('#hrv').textContent = e.target.value; };
   $('#pwv').oninput = e => { S.pwv = +e.target.value; $('#pwvv').textContent = e.target.value; };
   const res = $('#vres');
@@ -474,8 +487,9 @@ function renderAbout() {
   <p>A teaching model of the whole circulation for ICU, NP and nursing study. It is not a medical device and must not guide real patient care.</p>
   <h3>What is real and what is drawn</h3>
   <p>The aorta and its branches to the iliac arteries, the venae cavae, brachiocephalic, jugular, subclavian, renal and iliac veins, the splenic and superior mesenteric veins, the pulmonary arteries and veins, the coronary vessels, heart, lungs, abdominal organs, brain, skin and skeleton are real 3D meshes from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan), decimated and packed for the web.</p>
-  <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colours, disease changes and devices are modelled for teaching.</p>
-  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: 44 vascular emergencies and clinic problems.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: CCRN-style questions with rationales.</li></ul>`;
+  <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. The second set of branches (intercostal, lumbar, spinal, visceral, pelvic, hip, knee, shoulder, forearm, face and skull vessels, the azygos system, portal tributaries, dural sinuses and bridging veins) is drawn the same way. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colours, disease changes and devices are modelled for teaching.</p>
+  <h3>Images</h3><p>Clinical images are figures from open-access articles in PubMed Central found through NLM Open-i, used under their Creative Commons licences; the authors, journal and licence are shown under each image with a link to the article.</p>
+  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: 48 vascular emergencies and clinic problems.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: CCRN-style questions with rationales.</li></ul>`;
 }
 
 // ---------------- tabs, full view, drawer ----------------
@@ -497,6 +511,6 @@ function boot() {
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');
   if (q.get('view') && q.get('case')) goView(q.get('view'));
   if (q.get('tab')) selTab(q.get('tab'));
-  if (q.get('see')) C.setSee(+q.get('see'));
+  if (q.get('see')) { C.setSee(+q.get('see')); syncSkin(); }
   window.ready = 1;
 }
