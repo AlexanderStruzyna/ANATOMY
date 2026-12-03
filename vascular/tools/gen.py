@@ -259,6 +259,7 @@ for k, nm, pts in [('rhv', 'Right hepatic vein', [[-8.6, 114.6, 9.2], [-5.6, 117
     add(k, nm, 'v', [np.array(p) for p in pts] + [ivt], [0.14, 0.26], 'ivc', 'M')
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'more.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'more2.py')).read())
 
 # ---------------- tree bookkeeping ----------------
 KEYS = list(V)

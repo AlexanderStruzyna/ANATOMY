@@ -1,6 +1,7 @@
 // What each vessel is, what it supplies or drains, and why it matters at the bedside. Keys are vessel keys without the
 // _R / _L side suffix. g = group for the Explore list.
-import {INFO2, TIDBIT} from './info2.js?v=3';
+import {INFO2, TIDBIT} from './info2.js?v=4';
+import {INFO3} from './info3.js?v=4';
 export const INFO = {
   asc:{g:'Aorta', d:'Leaves the left ventricle through the aortic valve. Its first branches are the right and left coronary arteries from the sinuses just above the valve.', c:'Type A dissection starts here (most often just above the valve): surgery is an emergency because it can tear back into the coronaries, the pericardium (tamponade) or the aortic valve (acute regurgitation).'},
   arch:{g:'Aorta', d:'Curves up, back and to the left over the left main bronchus. Gives off the brachiocephalic trunk, left common carotid and left subclavian arteries.', c:'Arch involvement in dissection threatens the brain. The ligamentum arteriosum just beyond the left subclavian is where blunt deceleration tears the aorta (traumatic transection). Arch vessel blood pressures can differ by more than 20 mmHg in dissection.'},
@@ -94,6 +95,6 @@ export const INFO = {
   cor:{g:'Chest', d:'Coronary arteries: the right coronary (RCA) runs in the right atrioventricular groove and usually gives the posterior descending artery; the left main splits into the left anterior descending (LAD) and circumflex (LCx).', c:'LAD occlusion: anterior STEMI (V1–V4). RCA: inferior STEMI (II, III, aVF), bradycardia and RV infarct. LCx: lateral or posterior MI.'},
   cv:{g:'Chest', d:'Cardiac veins drain the heart muscle into the coronary sinus, which opens into the right atrium.', c:'The coronary sinus is the route for the left ventricular lead of a biventricular pacemaker (CRT).'},
 };
-Object.assign(INFO, INFO2);
+Object.assign(INFO, INFO2, INFO3);
 for (const [k, t] of Object.entries(TIDBIT)) if (INFO[k] && !INFO[k].t) INFO[k].t = t;
 export const infoFor = k => INFO[k] || INFO[k.replace(/_[RL]$/, '')] || INFO[k.replace(/\d*_[RL]$/, '')] || INFO[k.replace(/_arch_[RL]$/, '_arch')] || INFO[k.replace(/\d+$/, '')] || INFO[k.replace(/_\d+_[RL]$/, '')] || null;
