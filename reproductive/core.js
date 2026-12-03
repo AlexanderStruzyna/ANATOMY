@@ -1,0 +1,529 @@
+// Core viewer for the reproductive system simulator: loads the BodyParts3D body and the procedural female and male
+// organs (repro.bin), draws the small vessels, nerves and ligaments as tubes (lines.js), and builds the pregnant uterus,
+// placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
+// swelling and colour changes.
+import * as THREE from './three.module.min.js';
+import {OrbitControls} from './OrbitControls.js';
+import {LINES, NODES} from './lines.js?v=1';
+
+export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
+  cycleDay:0, endo:1, see:2};
+export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
+export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
+const V3 = a => a.isVector3 ? a.clone() : new THREE.Vector3(a[0], a[1], a[2]);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mix = (a, b, t) => a + (b - a) * t;
+export {THREE};
+
+export const LAYERS = [
+  ['repro', 'Reproductive organs', true], ['ext', 'External genitalia', true], ['floor', 'Pelvic floor and perineum', true], ['urinary', 'Kidneys, ureters, bladder', true],
+  ['vessels', 'Arteries and veins', true], ['nerves', 'Nerves', false], ['ligs', 'Ligaments', true], ['nodes', 'Lymph nodes', false],
+  ['skel', 'Skeleton', true], ['bowel', 'Bowel, liver, spleen', false], ['wall', 'Abdominal wall muscles', false], ['breast', 'Breasts', true], ['chest', 'Chest muscles', false], ['skin', 'Skin', false],
+];
+for (const [k, , d] of LAYERS) S.layer[k] = d;
+
+let renderer, scene, camera, controls, stage, root, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
+export const get = () => ({renderer, scene, camera, controls, root});
+// cut planes: 0 none, 1 midsagittal (subject's right half removed), 2 coronal (front removed)
+const PLANES = {1:new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.02), 2:new THREE.Plane(new THREE.Vector3(0, 0, -1), 9.5)};
+const CLIP = [];   // shared array every clipped material points to
+const U = {uT:{value:0}, uPulse:{value:0}};
+
+// ---------------- materials ----------------
+const COLS = {skin:0xd9a08a, bone:0xe6dcc6, cart:0xa9c7d2, muscle:0xa53c34, lig:0xe3dac4, uterus:0xc4646f, endo:0xa3304a, cervix:0xd98d98, vagina:0xd27f8b,
+  urethra:0xd99a9a, tube:0xe29498, ovary:0xead2c4, broad:0xe8b6ae, vulva:0xcf957f, vulva2:0xc46b78, erectile:0x9b3049, gland:0xe6c98e, fat:0xe6be72, fibro:0xd8c8b4,
+  breast:0xf0d09a, gland2:0xe39aa2, areola:0x9c5a48, testis:0xebe3dc, epid:0xc48a8e, sv:0xd9b38a, prostate:0xc47e6c, glans:0xc76c7a, spong:0xb5586e,
+  vas:0xeadcc4, bladder:0xd9a27e, ureter:0xe2c48e, kidney:0x8a3a2c, adrenal:0xd8a040, bowel:0xd39a8a, liver:0x7a2a22, spleen:0x6b2340, art:0xb3191b, vein:0x34408c,
+  scrotum:0xb07a68, tunica:0xcfe0e6, cord:0xc67c62, fetus:0xe8ad9c, gravid:0xc8707a, placenta:0x8a2236, ucord:0xd9dde6, n:0xf2d64b, a:0xc11e1e, v:0x3946a0, duct:0xeadcc4, node:0x8fd18a};
+const CUTC = {uterus:0xb04050, cervix:0xc87884, vagina:0xb86070, ovary:0xd8b0a0, testis:0xe8d8c0, prostate:0xb06a5a, bladder:0xc89070, bowel:0xb87a6e,
+  erectile:0x8a2038, spong:0x9a4860, glans:0xb05a68, gravid:0xa84a58, breast:0xe8c890, kidney:0x7a3028, liver:0x6a2420, bone:0xd8cbb0, fetus:0xd89888};
+const MAT = {};
+function mkMat(c) {
+  const col = COLS[c] ?? 0xcccccc;
+  const transl = {skin:0.16, broad:0.42, tunica:0.38, breast:0.5, fat:0.85}[c];
+  const m = new THREE.MeshPhysicalMaterial({color:col, roughness:{bone:0.62, cart:0.4, skin:0.55, muscle:0.5, fat:0.6}[c] ?? 0.42, metalness:0, clearcoat:['bone', 'skin', 'fat', 'breast'].includes(c) ? 0 : 0.35,
+    clearcoatRoughness:0.45, side:THREE.DoubleSide, transparent:transl != null, opacity:transl ?? 1, depthWrite:transl == null, clippingPlanes:CLIP, vertexColors:false});
+  const cut = new THREE.Color(CUTC[c] ?? col).multiplyScalar(0.85);
+  m.userData.cut = cut;
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uCut = {value:cut}; sh.uniforms.uT = U.uT; sh.uniforms.uPulse = U.uPulse;
+    sh.uniforms.uTint = m.userData.tint || (m.userData.tint = {value:new THREE.Vector4(0, 0, 0, 0)});
+    sh.uniforms.uZones = m.userData.zones || (m.userData.zones = {value:0});
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float zone;\nvarying float vZone;varying vec3 vW;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvZone = zone; vW = (modelMatrix*vec4(position,1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uCut;uniform vec4 uTint;uniform float uT;uniform float uPulse;uniform float uZones;varying float vZone;varying vec3 vW;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        if (uZones > 0.5) { vec3 zc = vZone < 0.5 ? vec3(0.42,0.62,0.95) : vZone < 1.5 ? vec3(0.95,0.72,0.3) : vec3(0.55,0.85,0.5); diffuseColor.rgb = zc; }
+        float pul = 0.5 + 0.5*sin(uT*5.0);
+        diffuseColor.rgb = mix(diffuseColor.rgb, uTint.rgb, uTint.a * (0.82 + 0.18*pul*uPulse));`)
+      .replace('#include <dithering_fragment>', `#include <dithering_fragment>
+        if (!gl_FrontFacing) { gl_FragColor.rgb = uCut * (0.75 + 0.25 * clamp(dot(normalize(vNormal), vec3(0.0,0.0,1.0))*-1.0, 0.0, 1.0)); }`);
+  };
+  m.customProgramCacheKey = () => 'r' + c;
+  return m;
+}
+export function mat(c) { return MAT[c] ||= mkMat(c); }
+function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tints)
+
+// ---------------- setup ----------------
+export function init(el) {
+  stage = el;
+  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  el.prepend(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(32, 1, 0.3, 2000); camera.position.set(0, 86, 80);
+  controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 82, 9); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  controls.minDistance = 2; controls.maxDistance = 500; controls.zoomToCursor = true;
+  const es = new THREE.Scene(), dome = new THREE.SphereGeometry(50, 32, 16), cols = [];
+  for (let i = 0; i < dome.attributes.position.count; i++) { const y = dome.attributes.position.getY(i) / 50, c = 0.07 + 0.3 * Math.max(0, y) ** 1.5; cols.push(c * 1.02, c, c * 0.97); }
+  dome.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  es.add(new THREE.Mesh(dome, new THREE.MeshBasicMaterial({side:THREE.BackSide, vertexColors:true})));
+  for (const [x, y, z, w, h, k] of [[0, 30, 30, 40, 14, 2.2], [-38, 12, -10, 10, 30, 1.1], [36, 8, 12, 12, 26, 0.9]]) {
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(k, k * 0.97, k * 0.92), side:THREE.DoubleSide})); b.position.set(x, y, z); b.lookAt(0, 0, 0); es.add(b);
+  }
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
+  const bc = document.createElement('canvas'); bc.width = bc.height = 256; const bg = bc.getContext('2d'), gr = bg.createRadialGradient(128, 110, 10, 128, 128, 190);
+  gr.addColorStop(0, '#221d27'); gr.addColorStop(0.55, '#131118'); gr.addColorStop(1, '#07070a'); bg.fillStyle = gr; bg.fillRect(0, 0, 256, 256);
+  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
+  scene.add(new THREE.HemisphereLight(0xe6ecff, 0x3a2a22, 0.75));
+  const key = new THREE.DirectionalLight(0xfff3e6, 1.5); key.position.set(80, 160, 200); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xbcd2ff, 0.9); rim.position.set(-120, 120, -160); scene.add(rim);
+  const head = new THREE.DirectionalLight(0xffffff, 0.7); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
+  root = new THREE.Group(); scene.add(root);
+  new ResizeObserver(resize).observe(el); resize();
+  renderer.setAnimationLoop(frame);
+  hookPick();
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 42 : 32; camera.updateProjectionMatrix();
+}
+
+// ---------------- loading ----------------
+export async function load(onProgress) {
+  const meta = await (await fetch('meta.json?v=1')).json();
+  let res = null;
+  try { res = await fetch('repro.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+  if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
+    onProgress(0.2); const b64 = (await import('./reprobin.js')).default; onProgress(0.6);
+    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+  }
+  const total = +res.headers.get('content-length') || 3720000; let buf;
+  if (res.body && res.body.getReader) {
+    const rd = res.body.getReader(), chunks = []; let got = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
+    buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
+  } else buf = await res.arrayBuffer();
+  let off = 0;
+  for (const p of meta.parts) {
+    const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6;
+    const idx = new Uint16Array(buf.slice(off, off + p.t * 6)); off += p.t * 6;
+    let attr = null; if (p.a) { attr = new Uint8Array(buf.slice(off, off + p.v * p.a)); off += p.v * p.a; if (off % 2) off++; }
+    const pos = new Float32Array(p.v * 3), s = [0, 1, 2].map(k => (p.hi[k] - p.lo[k]) / 65535);
+    for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.lo[k] + q[i * 3 + k] * s[k];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    const z = new Float32Array(p.v); if (attr) for (let i = 0; i < p.v; i++) z[i] = attr[i]; g.setAttribute('zone', new THREE.BufferAttribute(z, 1));
+    g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+    const m = new THREE.Mesh(g, ownMat(p.c)); m.userData.part = p.id; m.renderOrder = p.c === 'skin' ? 5 : ['broad', 'tunica', 'breast'].includes(p.c) ? 3 : 0;
+    const part = {...p, geo:g, mesh:m, layer:p.g === 'preg' ? null : p.g}; m.userData.p = part;
+    if (p.id === 'fetus') { part.layer = null; m.visible = false; S.fetusGeo = g; }
+    else root.add(m);
+    S.parts.push(part); S.byId[p.id] = part;
+  }
+  buildLines(); buildPreg(); onProgress(1);
+  applyLayers(); emit('loaded');
+}
+
+// ---------------- tubes: vessels, nerves, ligaments, lymph nodes ----------------
+function tubeMesh(pts, r, cls, flat) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(V3), false, 'centripetal');
+  const n = Math.max(8, Math.round(curve.getLength() / 0.25));
+  const g = new THREE.TubeGeometry(curve, n, r, 10, false);
+  if (flat) { const p = g.attributes.position, c = curve.getSpacedPoints(n); for (let i = 0; i < p.count; i++) { const ring = Math.floor(i / 11); const cc = c[Math.min(ring, c.length - 1)]; p.setY(i, cc.y + (p.getY(i) - cc.y) * 0.45); } g.computeVertexNormals(); }
+  g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1));
+  return new THREE.Mesh(g, ownMat(cls));
+}
+function buildLines() {
+  for (const L of LINES) {
+    let pts = L.pts;
+    if (L.cord) {   // continue down the spermatic cord to the testis
+      const cp = S.byId['cord_' + L.cord]?.path; if (cp) pts = [...pts, ...cp.slice().reverse().slice(1).map((p, i, a) => [p[0] + (L.kind === 'v' ? 0.18 : -0.12) * Math.sign(p[0]), p[1], p[2] + 0.1])];
+    }
+    const cls = L.kind === 'lig' ? 'lig' : L.kind === 'duct' ? 'vas' : L.kind;
+    const m = tubeMesh(pts, L.r, cls, L.flat); m.userData.line = L.k;
+    const ob = {...L, mesh:m, layer:L.kind === 'n' ? 'nerves' : L.kind === 'lig' ? 'ligs' : L.kind === 'duct' ? 'repro' : 'vessels'}; m.userData.p = ob;
+    S.lines.push(ob); S.lineK[L.k] = ob; root.add(m);
+  }
+  // pampiniform plexus: a braid of small veins around each spermatic cord
+  for (const side of ['L', 'R']) {
+    const cp = S.byId['cord_' + side]?.path; if (!cp) continue;
+    const g = new THREE.Group();
+    for (let k = 0; k < 6; k++) {
+      const pts = cp.map((p, i) => { const a = k / 6 * 6.283 + i * 0.9; return [p[0] + 0.32 * Math.cos(a), p[1], p[2] + 0.32 * Math.sin(a)]; });
+      const m = tubeMesh(pts.slice(0, Math.ceil(pts.length * 0.75)), 0.07, 'v'); m.userData.line = 'pamp_' + side; g.add(m);
+    }
+    const ob = {k:'pamp_' + side, n:(side === 'L' ? 'Left' : 'Right') + ' pampiniform venous plexus', kind:'v', sex:'M', info:'pamp', mesh:g, layer:'vessels', side};
+    g.traverse(o => { if (o.isMesh) o.userData.p = ob; });
+    S.lines.push(ob); S.lineK[ob.k] = ob; root.add(g);
+  }
+  const ng = new THREE.SphereGeometry(1, 14, 10); ng.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(ng.attributes.position.count), 1));
+  for (const [k, n, sex, pts] of NODES) {
+    const g = new THREE.Group(); const ob = {k, n, kind:'node', sex, info:k, mesh:g, layer:'nodes'};
+    for (const p of pts) { const m = new THREE.Mesh(ng, ownMat('node')); m.scale.set(0.45, 0.3, 0.32); m.position.set(...p); m.userData.p = ob; m.userData.line = k; g.add(m); }
+    S.lines.push(ob); S.lineK[k] = ob; root.add(g);
+  }
+}
+
+// ---------------- pregnancy: gravid uterus, placenta, cord, fetus ----------------
+// The wall is a surface of revolution around the uterine axis from the internal os (I) to the fundus, narrowing into
+// the lower segment. A direction d on the unit sphere maps to a wall point, which lets the placenta sit on the wall
+// anywhere (fundal, lateral, low-lying, covering the os).
+const SYMPH_TOP = 81.4, I0 = new THREE.Vector3(0, 82.0, 8.6);
+export function fundalHeight(w) {   // cm above the symphysis
+  if (w <= 12) return mix(2.5, 4, Math.max(0, (w - 6) / 6));
+  if (w <= 16) return mix(4, 11, (w - 12) / 4);
+  if (w <= 20) return mix(11, 19, (w - 16) / 4);
+  if (w <= 36) return mix(19, 36, (w - 20) / 16);
+  return mix(36, 33.5, (w - 36) / 4);   // lightening as the head engages
+}
+export function crl(w) {   // fetal size (crown-rump, cm)
+  const T = [[6, 0.4], [8, 1.6], [10, 3.1], [12, 5.4], [14, 8.7], [16, 11.6], [20, 16.4], [24, 21], [28, 25], [32, 28.5], [36, 32.2], [40, 36]];
+  for (let i = 1; i < T.length; i++) if (w <= T[i][0]) return mix(T[i - 1][1], T[i][1], (w - T[i - 1][0]) / (T[i][0] - T[i - 1][0]));
+  return 36;
+}
+let PG = null;
+function buildPreg() {
+  const g = new THREE.Group(); g.visible = false; root.add(g);
+  const wall = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('gravid')); wall.userData.part = 'gravid'; wall.renderOrder = 1;
+  wall.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 20)]; wall.material.userData.own = true;
+  const plac = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('placenta')); plac.userData.part = 'placenta';
+  const fet = new THREE.Mesh(S.fetusGeo, S.byId.fetus.mesh.material); fet.userData.part = 'fetus';
+  const cord = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('ucord')); cord.userData.part = 'ucord';
+  const clot = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('placenta')); clot.material.color.set(0x3a0710); clot.userData.part = 'clot'; clot.visible = false;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.5, 12, 32), ownMat('cervix')); ring.userData.part = 'cervix_lab';
+  ring.geometry.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(ring.geometry.attributes.position.count), 1));
+  for (const m of [wall, plac, fet, cord, clot, ring]) { m.userData.p = {id:m.userData.part, n:{gravid:'Uterus (pregnant)', placenta:'Placenta', fetus:'Fetus', ucord:'Umbilical cord', clot:'Retroplacental clot', cervix_lab:'Cervix (in labour)'}[m.userData.part], c:'preg'}; g.add(m); }
+  PG = {g, wall, plac, fet, cord, clot, ring};
+}
+function pregFrame(P) {
+  const w = P.week, pp = P.pp;   // pp: postpartum uterus (empty, at the umbilicus, firm or boggy)
+  const FH = pp ? (P.ppH ?? 19) : fundalHeight(w);
+  const fy = SYMPH_TOP + FH, fz = Math.min(8.6 + 0.5 * (fy - 82), 15.5);
+  const I = I0.clone(); I.y -= (P.station ?? -3) > -3 ? 0 : 0;
+  const top = new THREE.Vector3(0, fy, fz), ax = top.clone().sub(I).normalize(), H = top.distanceTo(I);
+  const X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3().crossVectors(X, ax).normalize();
+  const t = clamp((w - 8) / 32, 0, 1);
+  const rx = H * (pp ? 0.4 : mix(0.47, 0.37, t)), rz = H * (pp ? 0.34 : mix(0.42, 0.31, t));
+  return {I, ax, H, X, Z, rx, rz};
+}
+function wallPt(fr, d, inset = 0) {   // d: local unit direction (x lateral, y along the axis, z anterior)
+  const phi = Math.acos(clamp(-d.y, -1, 1)), th = Math.atan2(d.z, d.x);
+  const f = Math.sin(phi) * (phi < Math.PI / 2 ? 0.5 + 0.5 * Math.sin(phi) : 1);
+  const ly = fr.H * (1 - Math.cos(phi)) / 2 - inset * Math.cos(phi) * 0.6;
+  const rxs = Math.max(0.01, fr.rx - inset), rzs = Math.max(0.01, fr.rz - inset);
+  return fr.I.clone().addScaledVector(fr.X, rxs * f * Math.cos(th)).addScaledVector(fr.ax, ly).addScaledVector(fr.Z, rzs * f * Math.sin(th));
+}
+function sphereDir(phi, th) { return new THREE.Vector3(Math.sin(phi) * Math.cos(th), -Math.cos(phi), Math.sin(phi) * Math.sin(th)); }
+function gridGeo(nU, nV, fn) {
+  const pos = [], idx = [];
+  for (let j = 0; j <= nV; j++) for (let i = 0; i <= nU; i++) pos.push(...fn(i / nU, j / nV).toArray());
+  for (let j = 0; j < nV; j++) for (let i = 0; i < nU; i++) { const a = j * (nU + 1) + i, b = a + 1, c = a + nU + 2, d = a + nU + 1; idx.push(a, d, b, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(pos.length / 3), 1)); g.computeVertexNormals(); return g;
+}
+// placenta sites: direction of the centre (local), angular radius
+export const PLAC = {fundal:{phi:2.45, th:-Math.PI / 2}, anterior:{phi:1.9, th:Math.PI / 2}, posterior:{phi:1.95, th:-Math.PI / 2}, lowlying:{phi:0.62, th:-Math.PI / 2}, previa:{phi:0.12, th:-Math.PI / 2}};
+export function setPreg(P) {
+  S.preg = P; if (!PG) return;
+  const show = !!P && (P.week >= 7 || P.pp);
+  PG.g.visible = show;
+  for (const id of ['uterus', 'endometrium']) if (S.byId[id]) S.byId[id].hidden = show;
+  if (!show) { applyLayers(); emit('preg'); return; }
+  const fr = pregFrame(P); PG.fr = fr;
+  const thick = P.pp ? (P.boggy ? 1.6 : 2.6) : mix(1.0, 0.7, clamp((P.week - 8) / 30, 0, 1));
+  // wall as a closed thick shell: outer surface, inner surface and the rim at the cut
+  PG.wall.geometry.dispose();
+  PG.wall.geometry = gridGeo(48, 40, (u, v) => { const outer = v <= 0.5, vv = outer ? v * 2 : (v - 0.5) * 2; const phi = Math.max(0.0001, (outer ? vv : 1 - vv) * Math.PI * 0.999); return wallPt(fr, sphereDir(phi, u * 6.283), outer ? 0 : thick); });
+  PG.wall.material.clippingPlanes[0].set(new THREE.Vector3(0, 0, -1), fr.I.z + fr.rz * 0.15 + (P.open === false ? 999 : 0));
+  PG.wall.material.clippingPlanes.length = 1;
+  if (S.cut) PG.wall.material.clippingPlanes.push(PLANES[S.cut]);
+  // placenta: a lens on the inner wall
+  const site = PLAC[P.plac || 'fundal'], c0 = sphereDir(site.phi, site.th), ang = P.week < 14 ? 0.55 : 0.62, pth = clamp(P.week / 40 * 2.6, 0.8, 2.6);
+  const tang = new THREE.Vector3().crossVectors(c0, new THREE.Vector3(0.31, 0.2, 0.93)).normalize(), bit = new THREE.Vector3().crossVectors(c0, tang).normalize();
+  const capDir = (r, a) => c0.clone().multiplyScalar(Math.cos(r)).addScaledVector(tang, Math.sin(r) * Math.cos(a)).addScaledVector(bit, Math.sin(r) * Math.sin(a)).normalize();
+  const hasPl = !P.pp || P.retained;
+  PG.plac.visible = hasPl && P.week >= 10;
+  if (PG.plac.visible) {
+    PG.plac.geometry.dispose();
+    PG.plac.geometry = gridGeo(32, 24, (u, v) => { const top = v <= 0.5, r = (top ? v * 2 : 1 - (v - 0.5) * 2) * ang, a = u * 6.283, prof = Math.sqrt(Math.max(0, 1 - (r / ang) ** 2));
+      return wallPt(fr, capDir(r, a), thick * 0.9 + (top ? pth * (0.25 + 0.75 * prof) : 0)); });
+    if (P.accreta) PG.plac.material.userData.tint.value.set(0.55, 0.05, 0.15, 0.5); else PG.plac.material.userData.tint.value.set(0, 0, 0, 0);
+    if (P.infarct) PG.plac.material.userData.tint.value.set(0.85, 0.8, 0.7, 0.35);
+  }
+  // retroplacental clot (abruption)
+  PG.clot.visible = !!P.abrupt && PG.plac.visible;
+  if (PG.clot.visible) { PG.clot.geometry.dispose(); const ca = ang * 0.55; PG.clot.geometry = gridGeo(24, 16, (u, v) => { const top = v <= 0.5, r = (top ? v * 2 : 1 - (v - 0.5) * 2) * ca, a = u * 6.283, prof = Math.sqrt(Math.max(0, 1 - (r / ca) ** 2));
+      const d = capDir(r, a).applyAxisAngle(c0, 0); return wallPt(fr, d.lerp(capDir(ca * 0.6, 0.8), 0.25).normalize(), thick * 0.85 + (top ? P.abrupt * 2.2 * prof : 0)); }); }
+  // fetus
+  const fv = !P.pp && P.week >= 8 && !P.mole && !P.ectopic;
+  PG.fet.visible = fv;
+  let navel = null;
+  if (fv) {
+    const L = crl(P.week), sc = Math.min(L * 0.9 / 33, fr.H * 0.86 / 33);
+    const breech = P.pres === 'breech', trans = P.pres === 'transverse';
+    PG.fet.scale.setScalar(sc);
+    const q = new THREE.Quaternion();
+    // fetal mesh: head at origin, body along +y, face toward +z. Cephalic: body up the uterine axis, back to maternal left-anterior.
+    const up = fr.ax.clone(); const m = new THREE.Matrix4();
+    let yAxis = breech ? up.clone().negate() : up.clone();
+    if (trans) yAxis = fr.X.clone().negate();
+    const zAxis = new THREE.Vector3(-0.75, 0, -0.45).normalize(); zAxis.addScaledVector(yAxis, -zAxis.dot(yAxis)).normalize();
+    const xAxis = new THREE.Vector3().crossVectors(yAxis, zAxis);
+    m.makeBasis(xAxis, yAxis, zAxis); q.setFromRotationMatrix(m); PG.fet.quaternion.copy(q);
+    const headR = 5.0 * sc, len = 30 * sc;
+    const st = P.station ?? -3; const descend = (P.labor ? clamp((st + 3) / 6, 0, 1) : 0) * 7.5;
+    let pos;
+    if (trans) pos = fr.I.clone().addScaledVector(fr.ax, fr.H * 0.5).addScaledVector(fr.X, len * 0.45);
+    else if (breech) pos = fr.I.clone().addScaledVector(fr.ax, Math.min(fr.H - headR - thick - 0.3, len + headR * 0.6));
+    else pos = fr.I.clone().addScaledVector(fr.ax, headR + thick + 0.2 - descend);
+    PG.fet.position.copy(pos);
+    navel = new THREE.Vector3(0, 15.5, 4.8).multiplyScalar(sc).applyQuaternion(q).add(pos);
+  }
+  // umbilical cord: helix from the placenta to the navel; in prolapse it loops down through the cervix
+  PG.cord.visible = fv && PG.plac.visible;
+  if (PG.cord.visible) {
+    const pc = wallPt(fr, c0, thick * 0.9 + pth); const pts = [];
+    let ctrl = [pc, pc.clone().lerp(navel, 0.35).add(new THREE.Vector3(3, 1, 2).multiplyScalar(fr.H / 36)), pc.clone().lerp(navel, 0.7).add(new THREE.Vector3(-2, -2, 1).multiplyScalar(fr.H / 36)), navel];
+    if (P.prolapse) { const os = fr.I.clone(), low = os.clone().add(new THREE.Vector3(0, -4.5, 2.2)); ctrl = [pc, pc.clone().lerp(os, 0.5).add(new THREE.Vector3(5, 0, 3)), os.clone().add(new THREE.Vector3(1.2, 1.5, 1)), low, os.clone().add(new THREE.Vector3(-1.2, 0.5, 0.4)), navel]; }
+    const base = new THREE.CatmullRomCurve3(ctrl); const N = 120;
+    for (let i = 0; i <= N; i++) { const p = base.getPoint(i / N), tg = base.getTangent(i / N), nn = new THREE.Vector3(0, 1, 0).cross(tg).normalize(), bb = tg.clone().cross(nn); const a = i * 0.9; pts.push(p.addScaledVector(nn, 0.25 * Math.cos(a)).addScaledVector(bb, 0.25 * Math.sin(a))); }
+    PG.cord.geometry.dispose(); PG.cord.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, clamp(0.25 + P.week / 40 * 0.55, 0.2, 0.8), 8, false);
+    PG.cord.geometry.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(PG.cord.geometry.attributes.position.count), 1));
+  }
+  // cervix in labour: a ring whose opening is the dilation (cm) and whose thickness falls with effacement
+  PG.ring.visible = !!P.labor;
+  if (P.labor) { const dil = P.dil ?? 0, eff = P.eff ?? 0; PG.ring.position.copy(fr.I).addScaledVector(fr.ax, -0.6); PG.ring.lookAt(fr.I.clone().add(fr.ax)); const R = Math.max(0.6, dil / 2 + 0.6); PG.ring.scale.set(R, R, Math.max(0.15, 1.6 * (1 - eff / 100))); PG.ring.geometry.dispose(); PG.ring.geometry = new THREE.TorusGeometry(1, clamp(0.6 / R, 0.08, 0.6), 12, 40); PG.ring.geometry.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(PG.ring.geometry.attributes.position.count), 1)); }
+  if (S.byId.cervix) S.byId.cervix.hidden = !!P.labor;
+  // bowel is pushed up and out of the way by a large uterus
+  applyLayers(); deformSkin(); emit('preg');
+}
+export function pregInfo() { return PG && PG.g.visible ? PG.fr : null; }
+export function pregGroup() { return PG; }
+
+// pregnant belly: push the front of the skin and abdominal wall out over the uterus
+const skinRest = {};
+function deformSkin() {
+  for (const id of ['skin', 'FMA13377', 'FMA13378', 'FMA13336', 'FMA13337', 'FMA13892', 'FMA13893', 'FMA22344', 'FMA22345']) {
+    const p = S.byId[id]; if (!p) continue; const pos = p.geo.attributes.position;
+    if (!skinRest[id]) skinRest[id] = pos.array.slice();
+    const R = skinRest[id]; const fr = PG?.g.visible ? PG.fr : null;
+    if (!fr) { pos.array.set(R); pos.needsUpdate = true; p.geo.computeVertexNormals(); continue; }
+    const cen = fr.I.clone().addScaledVector(fr.ax, fr.H * 0.55), v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.set(R[i * 3], R[i * 3 + 1], R[i * 3 + 2]);
+      if (v.z < 6 || Math.abs(v.x) > 22 || v.y < SYMPH_TOP - 3 || v.y > fr.I.y + fr.H + 6) { pos.setXYZ(i, v.x, v.y, v.z); continue; }
+      // local coordinates of the point relative to the uterine ellipsoid
+      const d = v.clone().sub(cen); const lx = d.dot(fr.X) / (fr.rx + 2.2), ly = d.dot(fr.ax) / (fr.H * 0.55 + 2), lz = d.dot(fr.Z) / (fr.rz + 2.2);
+      const k = Math.sqrt(lx * lx + ly * ly + lz * lz);
+      if (k < 1 && lz > -0.2) { const push = (1 - k) * (fr.rz + 2.2) * Math.min(1, lz + 0.6) * 0.9; v.addScaledVector(fr.Z, push); }
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    pos.needsUpdate = true; p.geo.computeVertexNormals(); p.geo.computeBoundingSphere();
+  }
+}
+
+// ---------------- overlays for cases ----------------
+const ovGroup = new THREE.Group();
+export function clearOverlays() {
+  for (const o of S.ov) { ovGroup.remove(o); o.traverse(x => { x.geometry?.dispose?.(); }); }
+  S.ov = []; S.bleed = null; S.twist = {};
+  for (const p of [...S.parts, ...S.lines]) setTint(p, null);
+  for (const p of S.parts) { if (p._xf) { p.mesh.position.set(0, 0, 0); p.mesh.scale.set(1, 1, 1); p.mesh.quaternion.identity(); p._xf = null; } }
+  applyLayers();
+}
+function blob(c, r, cls, seed = 1, bump = 0.12) {
+  const g = new THREE.IcosahedronGeometry(1, 4); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const n = 1 + bump * (Math.sin(x * 5.1 + seed) * Math.sin(y * 4.3 + seed * 2) + 0.5 * Math.sin(z * 7.7 + seed * 3)); p.setXYZ(i, x * r[0] * n, y * r[1] * n, z * r[2] * n); }
+  g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(p.count), 1)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, ownMat(cls)); m.position.copy(V3(c)); return m;
+}
+export function partCentre(id) { const p = S.byId[id]; if (!p) return new THREE.Vector3(); const b = p.geo.boundingBox; return b.getCenter(new THREE.Vector3()).add(p.mesh.position); }
+export function addOverlay(o) {
+  // o.t: mass, cyst(s), blood, twist, swell, tint, move, stream, grapes, implants
+  let m = null;
+  const at = o.at ? V3(o.at) : o.on ? partCentre(o.on).add(V3(o.off || [0, 0, 0])) : new THREE.Vector3();
+  if (o.t === 'mass' || o.t === 'cyst' || o.t === 'blood') {
+    const cls = o.t === 'blood' ? 'placenta' : o.t === 'cyst' ? 'tunica' : 'ovary';
+    const r = Array.isArray(o.r) ? o.r : [o.r, o.r, o.r];
+    m = blob(at, r, cls, o.seed || 3, o.t === 'blood' ? 0.18 : o.t === 'cyst' ? 0.03 : 0.14);
+    m.material.color.set(o.col ?? (o.t === 'blood' ? 0x5a0a12 : o.t === 'cyst' ? 0xd8e8f0 : 0xe8d8b0));
+    if (o.t === 'blood' || o.t === 'cyst') { m.material.transparent = true; m.material.opacity = o.op ?? (o.t === 'blood' ? 0.78 : 0.55); m.material.depthWrite = false; m.renderOrder = 4; }
+  } else if (o.t === 'cysts' || o.t === 'grapes' || o.t === 'implants') {
+    m = new THREE.Group(); const rng = mulberry(o.seed || 7);
+    const n = o.n || 12, R = o.spread || 1.2;
+    for (let i = 0; i < n; i++) {
+      let d; if (o.ring) { const a = i / n * 6.283; d = new THREE.Vector3(Math.cos(a), Math.sin(a) * 1.4, 0.35 * (rng() - 0.5)).multiplyScalar(R); }
+      else d = new THREE.Vector3(rng() - 0.5, rng() - 0.5, rng() - 0.5).normalize().multiplyScalar(R * Math.cbrt(rng()));
+      if (o.rot) d.applyAxisAngle(new THREE.Vector3(0, 1, 0), o.rot);
+      const rr = (o.r || 0.3) * (0.7 + 0.6 * rng());
+      const b = blob(at.clone().add(d), [rr, rr, rr], o.t === 'implants' ? 'endo' : 'tunica', i, 0.05);
+      b.material.color.set(o.col ?? (o.t === 'implants' ? 0x4a1430 : o.t === 'grapes' ? 0xe8eef2 : 0xcfe2ea));
+      if (o.t !== 'implants') { b.material.transparent = true; b.material.opacity = 0.75; b.material.depthWrite = false; }
+      m.add(b);
+    }
+  } else if (o.t === 'twist') {   // torsion: a twisted rope on the pedicle and a dusky, rotated organ
+    const pts = (o.pts || []).map(V3); const curve = new THREE.CatmullRomCurve3(pts); const P2 = [];
+    for (let i = 0; i <= 80; i++) { const p = curve.getPoint(i / 80), tg = curve.getTangent(i / 80), nn = new THREE.Vector3(1, 0, 0).cross(tg).normalize(), bb = tg.clone().cross(nn); const a = i / 80 * (o.turns || 2) * 6.283; P2.push(p.addScaledVector(nn, 0.35 * Math.cos(a)).addScaledVector(bb, 0.35 * Math.sin(a))); }
+    m = new THREE.Group();
+    for (let k = 0; k < 3; k++) { const q = P2.map((p, i) => { const a = i / 80 * (o.turns || 2) * 6.283 + k * 2.09, tg = curve.getTangent(i / 80), nn = new THREE.Vector3(1, 0, 0).cross(tg).normalize(), bb = tg.clone().cross(nn); return curve.getPoint(i / 80).addScaledVector(nn, (o.rr || 0.38) * Math.cos(a)).addScaledVector(bb, (o.rr || 0.38) * Math.sin(a)); });
+      const t = tubeMesh(q, o.w || 0.22, k === 0 ? 'v' : k === 1 ? 'a' : 'cord'); t.material.color.multiplyScalar(0.7); m.add(t); }
+  } else if (o.t === 'stream') {   // bleeding or discharge: falling droplets from a point
+    m = new THREE.Group(); const g = new THREE.SphereGeometry(1, 8, 6); g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1));
+    const mm = ownMat('placenta'); mm.color.set(o.col ?? 0x8a0a14);
+    for (let i = 0; i < (o.n || 40); i++) { const d = new THREE.Mesh(g, mm); d.scale.setScalar(o.size || 0.18); d.userData.ph = Math.random(); m.add(d); }
+    m.userData.stream = {from:at, dir:V3(o.dir || [0, -1, 0.4]).normalize(), len:o.len || 6, rate:o.rate || 1};
+  } else if (o.t === 'tint') { for (const id of o.ids) { const p = S.byId[id] || S.lineK[id]; if (p) setTint(p, o.col, o.a ?? 0.6, o.pulse); } return; }
+  else if (o.t === 'xf') {   // move / scale / rotate a part (BPH, high-riding testis, engorged corpora)
+    for (const id of o.ids) {
+      const p = S.byId[id]; if (!p) continue; const c = p.geo.boundingBox.getCenter(new THREE.Vector3()); const s = V3(o.s || [1, 1, 1]);
+      const q = new THREE.Quaternion(); if (o.rot) q.setFromAxisAngle(V3(o.rot[0]).normalize(), o.rot[1]);
+      // scale and rotate about the part's centre, then move
+      const M = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeRotationFromQuaternion(q)).multiply(new THREE.Matrix4().makeScale(s.x, s.y, s.z)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
+      if (o.mv) M.premultiply(new THREE.Matrix4().makeTranslation(...o.mv));
+      M.decompose(p.mesh.position, p.mesh.quaternion, p.mesh.scale); p._xf = 1;
+    }
+    return;
+  } else if (o.t === 'tube') { m = tubeMesh(o.pts, o.r || 0.3, o.cls || 'bowel'); if (o.col != null) m.material.color.set(o.col); }
+  if (m) { m.userData.ov = o; m.traverse(x => { if (x.isMesh) { x.userData.p = {id:'ov', n:o.n || 'Finding', ov:o, c:'ov'}; x.userData.ovl = o; } }); ovGroup.add(m); S.ov.push(m); if (!ovGroup.parent) root.add(ovGroup); }
+  return m;
+}
+function setTint(p, col, a = 0.6, pulse) {
+  const ms = []; const o = p.mesh; if (!o) return; o.traverse ? o.traverse(x => { if (x.isMesh) ms.push(x.material); }) : ms.push(o.material);
+  for (const m of ms) { const t = m.userData.tint || (m.userData.tint = {value:new THREE.Vector4()}); if (!col) t.value.set(0, 0, 0, 0); else { const c = new THREE.Color(col); t.value.set(c.r, c.g, c.b, a); } m.userData.pulse = pulse; }
+  if (col && pulse) U.uPulse.value = 1;
+}
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------------- the menstrual cycle on the ovary and endometrium ----------------
+const cyc = {};
+export function setCycle(day) {
+  S.cycleDay = day;
+  const side = 'ovary_L', oc = partCentre(side);
+  if (!cyc.f) {
+    cyc.f = blob(oc, [1, 1, 1], 'tunica', 2, 0.02); cyc.f.material.color.set(0xf0f4f6); cyc.f.material.transparent = true; cyc.f.material.opacity = 0.8; cyc.f.userData.p = {id:'follicle', n:'Dominant follicle', c:'ov'};
+    cyc.cl = blob(oc, [1, 1, 1], 'gland', 5, 0.15); cyc.cl.material.color.set(0xe8b830); cyc.cl.userData.p = {id:'cl', n:'Corpus luteum', c:'ov'};
+    root.add(cyc.f, cyc.cl);
+  }
+  const on = day > 0 && S.sex === 'F' && !(S.preg && (S.preg.week >= 7 || S.preg.pp));
+  const out = new THREE.Vector3(0.75, 0.2, 0.25);   // bulging from the lateral surface
+  // follicle grows from ~day 6 to ~2.2 cm (here 0.9 scale) at day 14; corpus luteum days 15-26, then regresses
+  const fr = day <= 14 ? clamp((day - 5) / 9, 0.1, 1) : 0;
+  cyc.f.visible = on && day <= 14; cyc.f.scale.setScalar(0.25 + 0.55 * fr); cyc.f.position.copy(oc).add(out.clone().multiplyScalar(0.55 + 0.4 * fr));
+  const cr = day > 14 ? (day <= 22 ? clamp((day - 14) / 5, 0.3, 1) : clamp(1 - (day - 22) / 6, 0.25, 1)) : 0;
+  cyc.cl.visible = on && day > 14; cyc.cl.scale.setScalar(0.3 + 0.45 * cr); cyc.cl.position.copy(oc).add(out.clone().multiplyScalar(0.7));
+  if (day > 24) cyc.cl.material.color.set(0xe0d0a0); else cyc.cl.material.color.set(0xe8b830);
+  // endometrial thickness: menses 1-5 (shedding), proliferative to ~8-10 mm at ovulation, secretory up to ~12-14 mm
+  const th = day === 0 ? 0.7 : day <= 5 ? mix(0.6, 0.35, day / 5) : day <= 14 ? mix(0.35, 0.9, (day - 5) / 9) : day <= 26 ? mix(0.9, 1.15, (day - 14) / 12) : mix(1.15, 0.8, (day - 26) / 2);
+  S.endo = th; const e = S.byId.endometrium;
+  if (e) { const c = e.geo.boundingBox.getCenter(new THREE.Vector3()); const s = 0.75 + 0.35 * th; e.mesh.scale.set(s, 1, s); e.mesh.position.copy(c).multiplyScalar(1 - s); e.mesh.position.y = 0;
+    e.mesh.material.userData.tint.value.set(0.45, 0.02, 0.06, day > 0 && day <= 5 ? 0.6 : 0); }
+}
+
+// ---------------- sex, layers, cuts ----------------
+export function setSex(s) { S.sex = s; if (s === 'M') setPreg(null); applyLayers(); emit('sex'); }
+export function applyLayers() {
+  for (const p of S.parts) if (p.mesh && p.layer) p.mesh.visible = !!S.layer[p.layer] && (p.sex === 'B' || p.sex === S.sex) && !p.hidden && !(p.layer === 'bowel' && S.preg && S.preg.week > 16 && !S.preg.pp);
+  for (const L of S.lines) L.mesh.visible = !!S.layer[L.layer] && (L.sex === 'B' || L.sex === S.sex);
+  // skin: female mode hides the dataset's male external genitalia so the vulva shows
+  const sk = S.byId.skin; if (sk) { sk.mesh.material.userData.fem = S.sex === 'F'; femaleSkin(sk.mesh.material); }
+  if (PG) PG.g.visible = !!S.preg && (S.preg.week >= 7 || !!S.preg.pp) && S.sex === 'F';
+  if (cyc.f) setCycle(S.cycleDay);
+}
+function femaleSkin(m) {
+  if (!m.userData.femHooked) {
+    m.userData.femHooked = true; m.userData.femU = {value:0};
+    const prev = m.onBeforeCompile;
+    m.onBeforeCompile = sh => { prev(sh); sh.uniforms.uFem = m.userData.femU;
+      sh.fragmentShader = sh.fragmentShader.replace('uniform vec3 uCut;', 'uniform vec3 uCut;uniform float uFem;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (uFem > 0.5 && abs(vW.x) < 3.6 && vW.y < 80.0 && vW.y > 60.0 && vW.z > 7.2) discard;'); };
+    m.customProgramCacheKey = () => 'skinF'; m.needsUpdate = true;
+  }
+  m.userData.femU.value = m.userData.fem ? 1 : 0;
+}
+export function setLayer(k, v) { S.layer[k] = v; applyLayers(); emit('layers'); }
+export function setCut(c) {
+  S.cut = c; CLIP.length = 0; if (c) CLIP.push(PLANES[c]);
+  for (const m of new Set([...S.parts.map(p => p.mesh.material), ...S.lines.flatMap(l => { const a = []; l.mesh.traverse(x => x.isMesh && a.push(x.material)); return a; })])) m.clippingPlanes = CLIP;
+  for (const o of S.ov) o.traverse(x => { if (x.isMesh) x.material.clippingPlanes = CLIP; });
+  if (S.preg) setPreg(S.preg);
+  emit('cut');
+}
+export function setSkin(v) {   // 0 hidden, 1 see-through, 2 solid
+  S.layer.skin = v > 0; const m = S.byId.skin?.mesh.material; if (m) { m.opacity = v === 2 ? 1 : 0.16; m.transparent = v !== 2; m.depthWrite = v === 2; m.needsUpdate = true; }
+  applyLayers();
+}
+export function setZones(v) { S.zones = v; const p = S.byId.FMA9600; if (p) p.mesh.material.userData.zones.value = v ? 1 : 0; }
+
+// ---------------- camera ----------------
+let fly = null;
+export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
+export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
+  const c = V3(min).add(V3(max)).multiplyScalar(0.5); const size = Math.max(3, V3(max).sub(V3(min)).length() * pad);
+  const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1);
+  flyTo(c.toArray(), c.clone().addScaledVector(V3(dir).normalize(), d).toArray());
+}
+export function objBox(o) { const b = new THREE.Box3().setFromObject(o); return [b.min.toArray(), b.max.toArray()]; }
+export const VIEWS = {
+  front:{n:'Front', t:[0, 86, 9], p:[0, 90, 75]},
+  side:{n:'Side (cut)', t:[0, 82, 8], p:[-48, 84, 10], cut:1},
+  pelvis:{n:'Pelvis', t:[0, 83.5, 8.5], p:[0, 98, 34]},
+  above:{n:'From above', t:[0, 83, 8], p:[0, 120, 14]},
+  perineum:{n:'Perineum', t:[0, 74, 9], p:[0, 52, 26]},
+  back:{n:'Back', t:[0, 84, 6], p:[0, 90, -55]},
+  breast:{n:'Breast', t:[9.5, 123, 18], p:[34, 126, 52]},
+  scrotum:{n:'Scrotum', t:[0, 72, 14], p:[14, 76, 40]},
+  belly:{n:'Pregnancy', t:[0, 96, 12], p:[-62, 100, 58]},
+};
+export function view(k) { const v = VIEWS[k]; if (!v) return; if (v.cut != null) setCut(v.cut); flyTo(v.t, v.p); }
+
+// ---------------- picking ----------------
+function hookPick() {
+  const el = renderer.domElement; let down = null;
+  el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
+  el.addEventListener('pointerup', e => {
+    if (!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]), dt = performance.now() - down[2]; down = null;
+    if (moved > 8 || dt > 700) return;
+    const r = el.getBoundingClientRect(); const m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    raycaster.setFromCamera(m, camera);
+    const vis = o => { let x = o; while (x) { if (!x.visible) return false; x = x.parent; } return true; };
+    const objs = []; root.traverse(o => { if (o.isMesh && o.userData.p && vis(o)) objs.push(o); });
+    const hits = raycaster.intersectObjects(objs, false).filter(h => {
+      for (const pl of CLIP) if (pl.distanceToPoint(h.point) < 0) return false;
+      const own = h.object.material.clippingPlanes; if (own && own !== CLIP) for (const pl of own) if (pl.distanceToPoint(h.point) < 0) return false;
+      const p = h.object.userData.p; if (p.c === 'skin' && S.layer.skin && S.byId.skin.mesh.material.opacity < 1) return false;   // see-through skin: pick what is under it
+      if (p.c === 'broad' || p.c === 'tunica') return false;
+      return true;
+    });
+    // prefer small, specific things when they are within a hair of a bigger surface
+    let hit = hits[0];
+    if (hit) { const near = hits.filter(h => h.distance < hit.distance + 0.6); hit = near.find(h => h.object.userData.line || h.object.userData.ovl) || hit; }
+    if (!hit) { const sheets = raycaster.intersectObjects(objs.filter(o => ['broad', 'tunica'].includes(o.userData.p.c)), false)[0]; hit = sheets; }
+    emit('pick', hit ? {p:hit.object.userData.p, point:hit.point, obj:hit.object} : null);
+  });
+}
+export function project(p) { const v = V3(p).project(camera); if (v.z > 1) return null; return [(v.x + 1) / 2 * stage.clientWidth, (1 - v.y) / 2 * stage.clientHeight]; }
+let flashT = 0, flashObj = null;
+export function highlight(obj) { flashObj = obj; flashT = performance.now(); }
+
+// ---------------- frame loop ----------------
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta()); S.t += dt; U.uT.value = S.t;
+  if (fly) { const k = clamp((performance.now() - fly.t0) / fly.ms, 0, 1), e = k * k * (3 - 2 * k); controls.target.lerpVectors(fly.a, fly.ta, e); camera.position.lerpVectors(fly.b, fly.pb, e); if (k >= 1) fly = null; }
+  for (const o of S.ov) { const st = o.userData.stream; if (st) o.children.forEach((d, i) => { const u = (d.userData.ph + S.t * 0.35 * st.rate) % 1; d.position.copy(st.from).addScaledVector(st.dir, u * st.len); d.position.y -= u * u * st.len * 0.6; d.visible = u > 0.02; }); }
+  if (flashObj) { const k = (performance.now() - flashT) / 1600; const on = k < 1 && Math.floor(k * 6) % 2 === 0; flashObj.traverse?.(x => { if (x.isMesh && x.material.emissive) x.material.emissive.setRGB(on ? 0.25 : 0, on ? 0.2 : 0, on ? 0.05 : 0); }); if (k >= 1) flashObj = null; }
+  controls.update();
+  emit('frame', dt);
+  renderer.render(scene, camera);
+}
