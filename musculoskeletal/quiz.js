@@ -1,12 +1,12 @@
 // Quiz mode: questions in four tracks (anatomy, pathophysiology, nursing, CCRN/NP), built from the 212 scenarios, the
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
-import * as C from './core.js?v=23';
-import * as FX from './fx.js?v=23';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=23';
-import {INFO} from './anatomy.js?v=23';
-import {STRUCT} from './struct.js?v=23';
-import {BANK} from './quizbank.js?v=23';
+import * as C from './core.js?v=24';
+import * as FX from './fx.js?v=24';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=24';
+import {INFO} from './anatomy.js?v=24';
+import {STRUCT} from './struct.js?v=24';
+import {BANK} from './quizbank.js?v=24';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Nursing', crit:'CCRN, NP and acute care'};
@@ -107,10 +107,13 @@ const SREG = {n_bp:'cspine', n_musc:'arm', n_ax:'shoulder', n_rad:'arm', n_pin:'
 const NT = s => [...words(s.replace(/\(.*?\)/g, ''))].filter(w => !/^(nerve|branch|upper|lower|divisi|part)/.test(w));
 const nerveRoot = s => s.replace(/\(.*?\)/g, '').replace(/\b(upper|lower|and|branches?|of|the)\b/gi, '').trim().toLowerCase();
 function anatomyQuestions() {
-  const out = [], M = Object.entries(INFO).filter(([, v]) => v.Nerve);
-  const reg = n => (MREG.find(([re]) => re.test(n)) || [0, 'whole'])[1];
+  // muscle cards: the 3D muscles, plus the small drawn muscles (eye, ear, tongue, throat, perineum...)
+  const DM = Object.entries(STRUCT).filter(([, v]) => v.card).map(([k, v]) => [v.n.replace(/\s*\(.*?\)/g, '').toLowerCase(), v.card, k, v.reg]);
+  const DK = Object.fromEntries(DM.map(([n, , k, r]) => [n, [k, r]]));
+  const out = [], M = [...Object.entries(INFO).filter(([k, v]) => v.Nerve && !STRUCT[k]), ...DM.map(([n, c]) => [n, c])];
+  const reg = n => DK[n] ? DK[n][1] || 'whole' : (MREG.find(([re]) => re.test(n)) || [0, 'whole'])[1];
   for (const [m, v] of M) {
-    const r0 = reg(m), link = 'part:' + m;
+    const r0 = reg(m), link = DK[m] ? 'struct:' + DK[m][0] : 'part:' + m;
     const add = (f, q, tr, why, maxOv = 0.5) => { const r = rng(m + f), right = v[f];
       const pool = M.filter(([n, x]) => n !== m && x[f] && (f !== 'Nerve' || (nerveRoot(x[f]) !== nerveRoot(right) && !NT(x[f]).some(w => NT(right).includes(w))))).map(([n, x]) => ({tier:reg(n) === r0 ? 0 : LIMB(reg(n)) === LIMB(r0) ? 1 : 2, text:x[f], why:`${x[f]}: ${f === 'Nerve' ? 'supplies' : f === 'Action' ? 'the action of' : f === 'Insertion' ? 'the insertion of' : 'the origin of'} ${n}.`}));
       const w = pickWrong(pool, right, 3, r, maxOv);
@@ -128,9 +131,9 @@ function anatomyQuestions() {
     const strip = v.n.replace(/\(.*?\)/g, '').split(/[\s,]+/).filter(w => w.length > 3 && !/^(nerve|nerves|artery|arteries|vein|veins|and|ligament|ligaments|joint|branches|with|deep)$/i.test(w));
     let stem = v.info; for (const w of strip) stem = stem.replace(new RegExp('\\b' + w.replace(/[^A-Za-z]/g, '') + '\\w*', 'gi'), '___');
     if (stem.length < 50) continue;
-    const r = rng('s' + k), w = pickWrong(same.map(([k2, v2]) => ({text:v2.n, why:`${v2.n}: ${v2.info}`, tier:LIMB(SREG[k2] || '') === LIMB(SREG[k] || '') ? 0 : 1})), v.n, 3, r, 0.6);
-    const tr = kind === 'vein' ? 'nurse' : 'anat', noun = {nerve:'nerve', artery:'artery', vein:'vein', lig:'ligament or joint structure'}[kind] || 'structure';
-    if (w) out.push({key:'s:' + k, tr, r:SREG[k] || 'whole', link:'struct:' + k, q:`Which ${noun} is described? "${stem}"`, a:[v.n, v.info], w:w.map(o => [o.text, o.why])});
+    const r = rng('s' + k), w = pickWrong(same.map(([k2, v2]) => ({text:v2.n, why:`${v2.n}: ${v2.info}`, tier:LIMB(SREG[k2] || v2.reg || '') === LIMB(SREG[k] || v.reg || '') ? 0 : 1})), v.n, 3, r, 0.6);
+    const tr = kind === 'vein' ? 'nurse' : 'anat', noun = {nerve:'nerve', artery:'artery', vein:'vein', lig:'ligament or joint structure', muscle:'muscle', bone:'bone'}[kind] || 'structure';
+    if (w) out.push({key:'s:' + k, tr, r:SREG[k] || v.reg || 'whole', link:'struct:' + k, q:`Which ${noun} is described? "${stem}"`, a:[v.n, v.info], w:w.map(o => [o.text, o.why])});
   }
   return out;
 }
@@ -252,7 +255,7 @@ export function show(link) {
   if (kind === 'part') { const p = C.find1(id, 'R') || C.find1(id, 'M'); if (!p) return; C.S.layer[p.c].on = true; C.S.hidden.delete(p.id); C.applyLayers(); window.MSK?.UI?.renderLayers?.();
     C.flyTo(p.center, Math.max(30, p.geo.boundingSphere.radius * 5), new C.THREE.Vector3(0, 0.1, 1)); C.pick(p.mesh); }
   if (kind === 'struct') { const Ls = FX.state.amb.filter(L => L.key === id && L.side !== 'L'); const L0 = Ls[0]; if (!L0) return;
-    const lay = L0.mesh.userData.layer; if (C.S.layer[lay]) C.S.layer[lay].on = true; C.S.layer.muscle.on = false; C.S.layer.skin.on = false; C.applyLayers(); window.MSK?.UI?.renderLayers?.();
+    const lay = L0.mesh.userData.layer; if (C.S.layer[lay]) C.S.layer[lay].on = true; if (lay !== 'muscle') C.S.layer.muscle.on = false; C.S.layer.skin.on = false; C.applyLayers(); window.MSK?.UI?.renderLayers?.();
     const box = new C.THREE.Box3().setFromObject(L0.mesh), c = box.getCenter(new C.THREE.Vector3()), r = box.getSize(new C.THREE.Vector3()).length();
     C.flyTo(c, Math.max(25, r * 1.4), new C.THREE.Vector3(0, 0.1, 1)); C.pick(L0.mesh); }
   if (window.innerWidth < 900) document.querySelector('#stage')?.scrollIntoView({behavior:'smooth', block:'start'});

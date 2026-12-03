@@ -111,6 +111,21 @@ export function infoFor(p) {
   if (INFO[strip]) return INFO[strip];
   const k = Object.keys(INFO).find(k => k.length > 5 && b.includes(k));
   if (k) return INFO[k];
+  const t = b.match(/^(upper|lower) (?:(central|lateral) incisor|(canine)|(first|second) (premolar|molar))$/);
+  if (t) return toothInfo(t, p.side);
   if (/vertebra/.test(b)) return {Note:'Tap neighbouring structures or search the spine scenarios to see injuries at this level.'};
   return null;
+}
+
+// teeth: numbering (Universal, used in the US, and FDI) and the clinical points for each type
+const TOOTH = {
+  incisor:'Single-rooted cutting teeth. Upper central incisors are the teeth most often fractured or knocked out (falls, sport, assault). Replant an avulsed adult tooth within about 60 minutes (best within 5): hold it by the crown, rinse without scrubbing, and store it in milk or saline. Never replant a baby tooth. If a tooth is missing after trauma or a difficult intubation, get a chest X-ray to look for aspiration; levering the laryngoscope blade on the upper incisors is the classic cause of dental injury in intubation.',
+  canine:'The longest root in the mouth anchors the corner of the arch. The upper canine root reaches up toward the floor of the nose, and it is the most often impacted tooth after the wisdom teeth.',
+  premolar:'Two per quadrant, for crushing. Upper premolar and molar roots sit just under the floor of the maxillary sinus, so infection or extraction can open into the sinus (oroantral fistula). The mental foramen and nerve lie below the lower premolars.',
+  molar:'Grinding teeth: upper molars usually have three roots, lower molars two. Infection of a lower molar can spread into the floor of the mouth (Ludwig angina: a rapidly progressive airway emergency with a raised tongue and brawny neck swelling). Lower molar roots lie close to the inferior alveolar nerve. Wisdom teeth (third molars) are not in this model. After facial trauma, a change in how the teeth meet (malocclusion) is a key sign of a mandible or maxilla fracture.'};
+function toothInfo([, jaw, inc, can, ord, pm], side) {
+  const k = inc ? (inc === 'central' ? 1 : 2) : can ? 3 : pm === 'premolar' ? (ord === 'first' ? 4 : 5) : (ord === 'first' ? 6 : 7);
+  const q = jaw === 'upper' ? (side === 'R' ? 1 : 2) : (side === 'L' ? 3 : 4);
+  const uni = q === 1 ? 9 - k : q === 2 ? 8 + k : q === 3 ? 25 - k : 24 + k;
+  return {Numbering:`Universal ${uni}, FDI ${q}${k} (adult tooth)`, Note:TOOTH[inc ? 'incisor' : can ? 'canine' : pm]};
 }
