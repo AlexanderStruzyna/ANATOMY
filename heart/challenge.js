@@ -2,8 +2,8 @@
 // Easy: one correct first-line treatment fixes it. Medium: several correct steps. Extreme: many drips,
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
-import {MEDS, MED_GROUPS} from './meds.js?v=20';
-import {PEARL} from './pearls.js?v=20';
+import {MEDS, MED_GROUPS} from './meds.js?v=21';
+import {PEARL} from './pearls.js?v=21';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [
@@ -52,8 +52,8 @@ const actInfo = id => { const p = PROC.find(x => x[0] === id); if (p) return p[2
 
 // step: {any:[action ids that count], why, after:index of a step that must come first}
 const s = (any, why, after) => ({any, why, after});
-const NODAL = ['dilt', 'meto', 'esmolol', 'labet', 'dig', 'adeno'];
-const NEGINO = ['dilt', 'meto', 'esmolol', 'labet'];
+const NODAL = ['dilt', 'verap', 'meto', 'esmolol', 'labet', 'dig', 'adeno'];
+const NEGINO = ['dilt', 'verap', 'meto', 'esmolol', 'labet'];
 const DILATE = ['ntg', 'ntp', 'nicard', 'hydral'];
 const harmAll = (ids, h) => Object.fromEntries(ids.map(i => [i, h]));
 
@@ -81,7 +81,7 @@ export const CH = {
     easy:[s(['pci'], 'Reperfusion restores the RV and the AV node blood supply.')],
     medium:[s(['fluid'], 'The infarcted RV is preload dependent: give fluid.'), s(['asa'], 'Aspirin.'), s(['pci'], 'Open the RCA.')],
     extreme:[s(['fluid'], 'Fluid bolus for the RV infarct; stop when CVP rises without benefit.'), s(['asa'], 'Aspirin.'), s(['hep'], 'Heparin.'), s(['atropine', 'tcp'], 'Symptomatic bradycardia from AV node ischaemia: atropine, then pacing.'), s(['dobut', 'norepi'], 'Still hypotensive after fluid: support the RV with an inotrope or pressor.', 0), s(['pci'], 'Primary PCI.')],
-    harm:Object.assign(harmAll(['ntg', 'morphine', 'furo', 'ntp'], {msg:'Dropping preload in an RV infarct can crash the pressure.', dmg:1.5}), harmAll(['meto', 'esmolol', 'dilt'], {msg:'This patient is already bradycardic and hypotensive.', dmg:1.2})),
+    harm:Object.assign(harmAll(['ntg', 'morphine', 'furo', 'ntp'], {msg:'Dropping preload in an RV infarct can crash the pressure.', dmg:1.5}), harmAll(['meto', 'esmolol', 'dilt', 'verap'], {msg:'This patient is already bradycardic and hypotensive.', dmg:1.2})),
     tx:1},
   cshock:{goal:'MAP 65, cardiac index over 2.2, LAD open.',
     easy:[s(['norepi', 'pci'], 'Pressure support or reperfusion turns the spiral around.')],
@@ -102,16 +102,16 @@ export const CH = {
     harm:{intubate:{msg:'Intubating a failing RV in massive PE can cause arrest.', arrest:'pea', rescue:[s(['cpr'], 'CPR.'), s(['tpa'], 'Thrombolysis during the arrest.')]}, fluid:{msg:'Large volumes over-distend the RV and squash the LV. Small boluses only.', dmg:0.6}, furo:{msg:'The RV needs its preload.', dmg:1}, ntg:{msg:'Vasodilators drop preload and pressure.', dmg:1}},
     tx:0},
   afrvr:{goal:'Rate under 110, stroke risk addressed.',
-    easy:[s(['dilt', 'meto', 'esmolol', 'cardiovert'], 'Rate control, or cardioversion if unstable.')],
-    medium:[s(['dilt', 'meto', 'esmolol'], 'Rate control with a calcium channel blocker or beta-blocker.'), s(['hep'], 'Anticoagulate by CHA₂DS₂-VASc score; mandatory around cardioversion.')],
+    easy:[s(['dilt', 'verap', 'meto', 'esmolol', 'cardiovert'], 'Rate control, or cardioversion if unstable.')],
+    medium:[s(['dilt', 'verap', 'meto', 'esmolol'], 'Rate control with a calcium channel blocker or beta-blocker.'), s(['hep'], 'Anticoagulate by CHA₂DS₂-VASc score; mandatory around cardioversion.')],
     extreme:[s(['cardiovert'], 'Hypotensive: synchronised cardioversion (120 to 200 J biphasic).'), s(['hep'], 'Anticoagulation.'), s(['amio'], 'Amiodarone to keep sinus rhythm.', 0), s(['elec'], 'Replace K and Mg.')],
-    harmX:Object.assign(harmAll(['dilt', 'meto', 'esmolol'], {msg:'At this blood pressure a nodal blocker drops it further. Shock instead.', dmg:1.3}), {defib:{msg:'An unsynchronised shock in an organised rhythm can land on the T wave.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}}),
+    harmX:Object.assign(harmAll(['dilt', 'verap', 'meto', 'esmolol'], {msg:'At this blood pressure a nodal blocker drops it further. Shock instead.', dmg:1.3}), {defib:{msg:'An unsynchronised shock in an organised rhythm can land on the T wave.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}}),
     harm:{defib:{msg:'An unsynchronised shock in an organised rhythm can land on the T wave.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}},
     tx:0, txX:1},
   svt:{goal:'Re-entry broken, sinus rhythm.',
     easy:[s(['vagal', 'adeno'], 'Vagal manoeuvres or adenosine block the AV node and break the circuit.')],
     medium:[s(['vagal'], 'Try a modified Valsalva first.'), s(['adeno'], 'Adenosine 6 mg rapid push with a flush, then 12 mg.', 0)],
-    extreme:[s(['vagal'], 'Vagal manoeuvre.'), s(['adeno'], 'Adenosine 6 then 12 mg.', 0), s(['dilt', 'meto', 'cardiovert'], 'Adenosine failed: diltiazem or a beta-blocker, or synchronised cardioversion if unstable.', 1)],
+    extreme:[s(['vagal'], 'Vagal manoeuvre.'), s(['adeno'], 'Adenosine 6 then 12 mg.', 0), s(['dilt', 'verap', 'meto', 'cardiovert'], 'Adenosine failed: diltiazem or a beta-blocker, or synchronised cardioversion if unstable.', 1)],
     harm:{defib:{msg:'An unsynchronised shock in an organised rhythm can cause VF.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}},
     tx:0},
   vtpulse:{goal:'Sinus rhythm with a pulse.',
@@ -119,7 +119,7 @@ export const CH = {
     medium:[s(['cardiovert'], 'Hypotensive VT: synchronised cardioversion.'), s(['amio', 'procain', 'lido'], 'An antiarrhythmic to prevent recurrence.')],
     extreme:[s(['cardiovert'], 'Synchronised cardioversion.'), s(['amio', 'lido'], 'Antiarrhythmic.'), s(['elec'], 'Replace K and Mg.'), s(['cpr'], 'Pulseless: start CPR.'), s(['defib'], 'Pulseless VT: defibrillate.')],
     event:{after:3, until:4, rhythm:'vt', msg:'The VT comes back and the patient loses the pulse.', vit:{sbp:30, dbp:15, spo2:85}},
-    harm:Object.assign({dilt:{msg:'Calcium channel blockers in VT (wrongly read as SVT) can cause collapse.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}, defib:{msg:'With a pulse, shocks should be synchronised.', dmg:0.6}}),
+    harm:Object.assign({verap:{msg:'Verapamil in VT (wrongly read as SVT) can cause collapse.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}, dilt:{msg:'Calcium channel blockers in VT (wrongly read as SVT) can cause collapse.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}, defib:{msg:'With a pulse, shocks should be synchronised.', dmg:0.6}}),
     tx:0},
   vf:{goal:'Return of spontaneous circulation.',
     easy:[s(['defib'], 'Early defibrillation is the single most effective treatment for VF.')],
@@ -137,13 +137,13 @@ export const CH = {
     easy:[s(['tcp', 'pace', 'dopa', 'epi'], 'Pacing or a chronotropic drip raises the rate.')],
     medium:[s(['tcp'], 'Pads pacing now.'), s(['dopa', 'epi'], 'Dopamine or epinephrine drip as a bridge.')],
     extreme:[s(['atropine'], 'Atropine first (often fails in infranodal block, but it is quick).'), s(['tcp'], 'Transcutaneous pacing.'), s(['dopa', 'epi'], 'Chronotropic drip.'), s(['pace'], 'Transvenous wire as a bridge to a permanent pacemaker.', 1), s(['cause'], 'Check K, digoxin, ischaemia, Lyme.')],
-    harm:harmAll(['meto', 'esmolol', 'dilt', 'amio', 'lido', 'procain', 'dig'], {msg:'This drug suppresses the escape rhythm that is keeping the patient alive.', arrest:'asys', rescue:[s(['cpr'], 'CPR.'), s(['epi'], 'Epinephrine.'), s(['tcp'], 'Pace.')]}),
+    harm:harmAll(['meto', 'esmolol', 'dilt', 'verap', 'amio', 'lido', 'procain', 'dig'], {msg:'This drug suppresses the escape rhythm that is keeping the patient alive.', arrest:'asys', rescue:[s(['cpr'], 'CPR.'), s(['epi'], 'Epinephrine.'), s(['tcp'], 'Pace.')]}),
     tx:0},
   pacefail:{goal:'Every spike captures.',
     easy:[s(['output', 'tcp'], 'Raise the output, or pace with pads.')],
     medium:[s(['tcp'], 'Pads as backup.'), s(['output'], 'Increase output until capture.')],
     extreme:[s(['atropine', 'dopa', 'epi'], 'Support the rate while you troubleshoot.'), s(['tcp'], 'Transcutaneous pacing.'), s(['output'], 'Increase output.'), s(['elec'], 'Correct K and Mg (raise the capture threshold when off).'), s(['pace'], 'Replace or reposition the wire.', 1)],
-    harm:harmAll(['meto', 'esmolol', 'dilt', 'amio'], {msg:'Slowing an already failing rhythm.', dmg:1.2}),
+    harm:harmAll(['meto', 'esmolol', 'dilt', 'verap', 'amio'], {msg:'Slowing an already failing rhythm.', dmg:1.2}),
     tx:0},
   hyperk:{goal:'Membrane stabilised, potassium falling.',
     easy:[s(['calcium'], 'Calcium stabilises the cardiac membrane within minutes.')],
@@ -173,7 +173,7 @@ export const CH = {
     easy:[s(['furo', 'bipap'], 'Diuresis or BiPAP relieves the congestion.')],
     medium:[s(['bipap'], 'BiPAP for respiratory distress.'), s(['furo'], 'IV loop diuretic (at least the home dose, IV).'), s(['ntg'], 'Nitroglycerin lowers preload and afterload if SBP allows.')],
     extreme:[s(['bipap'], 'BiPAP.'), s(['furo'], 'IV furosemide.'), s(['ntg', 'ntp'], 'Vasodilator for afterload.'), s(['dobut', 'milri'], 'Low output with cool extremities: inotrope.', 1)],
-    harm:Object.assign({fluid:{msg:'Fluid worsens the pulmonary oedema.', dmg:1.2}}, harmAll(['meto', 'dilt', 'esmolol'], {msg:'Do not start or up-titrate negative inotropes during acute low-output decompensation.', dmg:1.2})),
+    harm:Object.assign({fluid:{msg:'Fluid worsens the pulmonary oedema.', dmg:1.2}}, harmAll(['meto', 'dilt', 'verap', 'esmolol'], {msg:'Do not start or up-titrate negative inotropes during acute low-output decompensation.', dmg:1.2})),
     tx:0},
   hcm:{goal:'LVOT obstruction relieved.',
     easy:[s(['fluid', 'phenyl', 'esmolol'], 'More filling, more afterload, or a slower rate opens the outflow tract.')],
@@ -228,7 +228,7 @@ export const CH = {
     easy:[s(['ntg'], 'High-dose nitroglycerin unloads the LV within minutes.')],
     medium:[s(['bipap'], 'BiPAP lowers preload and afterload and recruits the flooded alveoli.'), s(['ntg'], 'High-dose nitroglycerin.'), s(['furo'], 'A loop diuretic once BP is falling.')],
     extreme:[s(['o2', 'bipap'], 'Oxygen, then BiPAP.'), s(['ntg'], 'Nitroglycerin bolus and high-dose infusion.'), s(['nicard', 'ntp'], 'Add nicardipine or nitroprusside if BP stays high.', 1), s(['furo'], 'Loop diuretic.')],
-    harm:Object.assign({fluid:{msg:'Fluid into flooded lungs worsens oedema.', dmg:1.2}, morphine:{msg:'Morphine is linked with more intubations and deaths in acute pulmonary oedema.', dmg:0.4}, norepi:{msg:'A vasoconstrictor raises the afterload that caused this.', dmg:1.2}}, harmAll(['meto', 'esmolol', 'dilt'], {msg:'Negative inotropes in acute pulmonary oedema can tip the LV into cardiogenic shock.', dmg:0.8})),
+    harm:Object.assign({fluid:{msg:'Fluid into flooded lungs worsens oedema.', dmg:1.2}, morphine:{msg:'Morphine is linked with more intubations and deaths in acute pulmonary oedema.', dmg:0.4}, norepi:{msg:'A vasoconstrictor raises the afterload that caused this.', dmg:1.2}}, harmAll(['meto', 'esmolol', 'dilt', 'verap'], {msg:'Negative inotropes in acute pulmonary oedema can tip the LV into cardiogenic shock.', dmg:0.8})),
     tx:0},
   myocarditis:{goal:'Perfusion restored while the heart recovers.',
     easy:[s(['dobut', 'milri'], 'An inotrope supports the weak, inflamed muscle.')],
