@@ -1,22 +1,24 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=16';
-import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=16';
-import {RX, DX} from './explain.js?v=16';
-import {SCEN, GROUPS} from './scen.js?v=16';
-import * as EX from './extras.js?v=16';
-import * as DV2 from './devices2.js?v=16';
-import * as FLOW from './flow.js?v=16';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=16';
-import {IMG} from './images.js?v=16';
-import {STUDY} from './study.js?v=16';
-import * as L3 from './leads3d.js?v=16';
-import {PEARL, together} from './pearls.js?v=16';
-import {LEADDIR, leadOf} from './rhythm.js?v=16';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=16';
-import * as CL from './clot.js?v=16';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=17';
+import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=17';
+import {RX, DX} from './explain.js?v=17';
+import {SCEN, GROUPS} from './scen.js?v=17';
+import * as EX from './extras.js?v=17';
+import * as DV2 from './devices2.js?v=17';
+import * as FLOW from './flow.js?v=17';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=17';
+import {IMG} from './images.js?v=17';
+import {STUDY} from './study.js?v=17';
+import * as L3 from './leads3d.js?v=17';
+import {PEARL, together} from './pearls.js?v=17';
+import {LEADDIR, leadOf} from './rhythm.js?v=17';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=17';
+import * as CL from './clot.js?v=17';
+import * as HS from './sounds.js?v=17';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
 let still = false, mon, playing = true, speed = 1, labelsOn = true, cur = null, curTx = -1, seqTimer = null;
+const LS = {open:false, tags:null};   // the Listen (heart sounds) panel
 const DESC = {
   wall:'The myocardium. The left ventricle wall is about three times thicker than the right because it pumps against systemic pressure.',
   'Tricuspid valve':'Three leaflets between the right atrium and right ventricle, held by chordae to the papillary muscles.',
@@ -73,7 +75,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=16').then(m => m.on('error', showErr));
+import('./core.js?v=17').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -130,7 +132,7 @@ function frame(sdt, dt) {
   if (FLOW.isOn()) phaseHud(m);
   EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame(); CL.update(sdt || 0.016, performance.now() / 1000); if (CL.isOn() && EX.OV.laa) EX.OV.laa.visible = false; defectFrame();
   if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null, dt);
-  live12Frame();
+  live12Frame(); HS.tick(eng, playing && Math.abs(speed - 1) < 0.05); if (LS.open) listenFrame();
   if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
   tick(dt);
   EX.drawLabels(labelsOn);
@@ -190,7 +192,8 @@ function buildTools() {
   const pic = el('button', {class:'btn', id:'bpic', 'aria-pressed':'false', title:'Tidbits for everything switched on, and what happens when they are combined', on:{click:() => { const p = $('#picture'); p?.classList.contains('on') ? (p.classList.remove('on'), pic.setAttribute('aria-pressed', 'false')) : openPicture(); }}}, '🧠 Clinical picture');
   const side = el('button', {class:'btn', 'data-l12':'1', 'aria-pressed':'false', title:'Show a live 12-lead ECG beside the heart for the case you choose', on:{click:() => setLive12(!live12On)}}, '12-lead side by side');
   const dfb = el('button', {class:'btn', id:'bdefib', title:'Defibrillator and external pacer', on:{click:() => dfOpen()}}, '⚡ Defib / pacer');
-  box.append(rs, pic, dfb, dm, play, sp, fl, see, side, l12, lab, tc, fw);
+  const lsn = el('button', {class:'btn', id:'blisten', title:'Listen to the heart: S1, S2, gallops, murmurs and rubs at the five listening areas', on:{click:() => LS.open ? listenClose() : listenOpen()}}, '🩺 Listen');
+  box.append(rs, pic, dfb, lsn, dm, play, sp, fl, see, side, l12, lab, tc, fw);
   window.__ui = {play, sp, lab};
 }
 function phaseHud(m) {
@@ -203,6 +206,7 @@ function showAllDev(list) { EX.showDev(list); DV2.show(list); }
 function setFlow(on, quiet) { FLOW.setOn(on); $('#bflow').setAttribute('aria-pressed', on); if (on && !S.see) toggleSee(true); const h = $('#phase'); if (h) h.style.display = on ? '' : 'none';
   if (on && !quiet) explain({title:'Blood flow', what:'Blue cells carry deoxygenated blood from the venae cavae through the right atrium, across the tricuspid valve into the right ventricle and out through the pulmonary valve to the lungs. Red cells return from the lungs through the pulmonary veins into the left atrium, across the mitral valve into the left ventricle and out through the aortic valve. Valves open passively when the pressure behind them is higher and snap shut when it reverses.', look:['Diastole: the tricuspid and mitral valves swing open into the ventricles and blood pours in; the atrial kick tops up filling at the end', 'Systole: the AV valves slam shut (S1), then the pulmonary and aortic valves open and blood is ejected', 'End of ejection: the semilunar valves close (S2)', 'The box in the corner of the heart view shows the phase and which valves are open'], sugg:{view:'4ch', see:false, slow:true, label:'four-chamber cut at half speed'}}); }
 function restore() {
+  setTimeout(listenSync, 0);
   if (G.on) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   clearTimeout(seqTimer); paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
   S.hidden.clear(); S.iso = null; S.picked = null; $('#pick').style.display = 'none';
@@ -241,6 +245,7 @@ function loadCase(id, first) {
     sc.tx.forEach((t, i) => row.append(el('button', {class:'btn', 'data-tx':i, 'aria-pressed':'false', on:{click:() => applyTx(i)}}, t.label)));
     b.append(row, el('div', {class:'note', id:'txnote'}));
   }
+  b.append(el('button', {class:'btn', style:'margin-top:8px;margin-right:6px', on:{click:() => listenOpen()}}, '🩺 Listen to this heart'));
   if (['afrvr', 'postopaf', 'aflutter', 'wpwaf', 'antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id)) b.append(el('button', {class:'btn', style:'margin-top:8px', on:{click:() => { document.querySelector('.clotbox')?.setAttribute('open', ''); clotOpen(['antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id) ? 'lv' : 'laa'); }}}, '🩸 Watch a clot build up over time'));
   b.append(el('h3', {}, 'Monitor and haemodynamics'), el('table', {class:'hd', id:'hd'}));
   b.append(el('h3', {}, 'Key findings'), el('ul', {}, sc.find.map(f => el('li', {}, f))));
@@ -286,7 +291,7 @@ function stateOf(sc, i, extra) {
   return st;
 }
 function applyTx(i) {
-  if (!cur?.tx) return; curTx = i;
+  if (!cur?.tx) return; curTx = i; setTimeout(listenSync, 0);
   document.querySelectorAll('#cbody .tx .btn').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tx === i));
   $('#txnote').textContent = i >= 0 ? cur.tx[i].note : '';
   if (i >= 0) explain({title:cur.tx[i].label, what:cur.tx[i].note, sugg:PEARL.case[cur.id]?.focus ? {focus:PEARL.case[cur.id].focus, label:'where it acts'} : null});
@@ -688,7 +693,7 @@ function setBig(on) { document.body.classList.toggle('big', on); document.queryS
 function setSolo(on) { document.body.classList.toggle('solo', on); document.querySelectorAll('[data-solo]').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? '☰ Show menus' : '⛶ Heart only'; }); setTimeout(() => window.dispatchEvent(new Event('resize')), 60); }
 function buildBig() {
   $('#stage').append(el('div', {id:'stagebtns'}, el('button', {class:'sbtn', 'data-solo':'1', 'aria-pressed':'false', title:'Hide the side and bottom menus so the heart fills the screen', on:{click:() => setSolo(!document.body.classList.contains('solo'))}}, '⛶ Heart only'),
-    el('button', {class:'sbtn', id:'sdefib', title:'Defibrillator and pacer', on:{click:() => dfOpen()}}, '⚡'), el('button', {class:'sbtn', id:'smenu', title:'Clinical menu', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Menu'))); $('#stage').append(el('button', {id:'bbig', 'data-big':'1', 'aria-pressed':'false', title:'Make the heart view bigger and the other panels smaller', on:{click:() => setBig(!document.body.classList.contains('big'))}}, '⤢ Enlarge heart')); }
+    el('button', {class:'sbtn', id:'sdefib', title:'Defibrillator and pacer', on:{click:() => dfOpen()}}, '⚡'), el('button', {class:'sbtn', id:'slisten', title:'Listen to the heart', 'aria-label':'Listen to the heart', on:{click:() => LS.open ? listenClose() : listenOpen()}}, '🩺'), el('button', {class:'sbtn', id:'smenu', title:'Clinical menu', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Menu'))); $('#stage').append(el('button', {id:'bbig', 'data-big':'1', 'aria-pressed':'false', title:'Make the heart view bigger and the other panels smaller', on:{click:() => setBig(!document.body.classList.contains('big'))}}, '⤢ Enlarge heart')); }
 // live 12-lead beside the heart: redraws a few times a second so it follows the case, rhythm, treatments and drugs
 let live12On = false, live12T = 0, live12R = 0;
 function buildLive12() {
@@ -962,6 +967,7 @@ function chVit() {
   return v;
 }
 function chUpdate(first) {
+  setTimeout(listenSync, 0);
   const st = chSteps(), p = G.done.size / st.length;
   let s = JSON.parse(JSON.stringify(p >= 1 ? G.B : lerpDeep(G.A, G.B, p * 0.85)));
   s.vit = chVit(); s.hr = s.vit.hr;
@@ -1124,7 +1130,7 @@ function buildChallenge() {
 // quick bar under the heart in enlarged and full-window views: case treatments, or the challenge status
 function qtxRender() {
   const q = $('#qtx'); if (!q) return; q.innerHTML = '';
-  q.append(el('button', {class:'btn', on:{click:() => dfOpen()}}, '⚡ Defib / pacer'));
+  q.append(el('button', {class:'btn', on:{click:() => dfOpen()}}, '⚡ Defib / pacer'), el('button', {class:'btn', on:{click:() => listenOpen()}}, '🩺 Listen'));
   q.append(el('button', {class:'btn', id:'bdrawer', 'aria-pressed':document.body.classList.contains('drawer'), title:'Open the clinical menu beside the heart', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Clinical menu'));
   if (G.on) { q.append(el('button', {class:'btn go', on:{click:() => { setDrawer(true); document.querySelector('.tab[data-p=chal]').click(); }}}, '🎯 Give treatment'), el('div', {class:'chbar sm'}, el('i')), el('span', {id:'qtxs', class:'small'})); chBar(); return; }
   if (cur?.tx?.length) { q.append(el('span', {class:'small'}, 'Treat:'));
@@ -1334,3 +1340,47 @@ function defectFrame() {
   tab.onclick = toggle; btn.onclick = toggle;
   let h0 = false; try { h0 = localStorage.getItem('heart.pcol') === '1'; } catch (e) {} setPanel(h0);
 }
+
+// ---------------------------------------------------------------- listen: heart sounds and murmurs at the five listening areas
+function listenTx() {
+  if (!cur) return ''; if (G.on && G.id === cur.id) { if (!G.won) return ''; const r = CH[cur.id]; const ti = G.lvl === 'extreme' && r.txX != null ? r.txX : r.tx; return cur.tx?.[ti]?.label || ''; }
+  return curTx >= 0 ? cur.tx?.[curTx]?.label || '' : '';
+}
+function listenSync() { if (!LS.open) return; HS.setCase(cur?.id || 'normal', listenTx()); listenRender(); }
+function listenOpen() {
+  let p = $('#listen'); if (!p) p = buildListen();
+  p.classList.add('on'); p.classList.remove('min'); LS.open = true; $('#blisten')?.setAttribute('aria-pressed', 'true');
+  const ok = HS.setOn(true); HS.setCase(cur?.id || 'normal', listenTx()); listenRender();
+  if (!ok) $('#lsnote').textContent = 'This browser cannot play sound.';
+  if (!S.cut?.on && curView !== 'front') goView('front');
+}
+function listenClose() { $('#listen')?.classList.remove('on'); LS.open = false; HS.setOn(false); $('#blisten')?.setAttribute('aria-pressed', 'false'); LS.tags?.forEach(t => { t.e.style.display = 'none'; }); }
+function listenSite(k) { HS.setSite(k); listenRender(); }
+function buildListen() {
+  const p = el('div', {id:'listen', class:'float', role:'dialog', 'aria-label':'Listen to the heart'},
+    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '🩺 Listen to the heart'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:listenClose}}, '×')),
+    el('div', {class:'eb lsbody'},
+      el('div', {class:'lssites', role:'radiogroup', 'aria-label':'Where to listen'}, ...Object.entries(HS.SITES).map(([k, x]) => el('button', {class:'lsb', 'data-s':k, title:x.where, on:{click:() => listenSite(k)}}, el('b', {}, x.short), ' ' + x.sn))),
+      el('canvas', {id:'lsc', 'aria-label':'Phonocardiogram under lead II'}),
+      el('div', {class:'lsman'}, el('span', {class:'dfl'}, 'Try'), ...Object.entries(HS.MAN).map(([k, m]) => el('button', {class:'lsb sm', 'data-m':k, on:{click:() => { HS.setMan(k); listenRender(); }}}, m.name))),
+      el('div', {class:'lsvol'}, el('span', {'aria-hidden':'true'}, '🔊'), el('input', {type:'range', min:0, max:1, step:0.05, value:0.8, 'aria-label':'Volume', on:{input:e => HS.setVol(+e.target.value)}}), el('span', {class:'small', id:'lsnote'}, 'Headphones help: real heart sounds are low-pitched.')),
+      el('details', {class:'lsdet', ...(innerWidth > 620 ? {open:''} : {})}, el('summary', {}, 'What you hear here'), el('div', {class:'lsmsg', id:'lsmsg', 'aria-live':'polite'}))));
+  document.body.append(p); makeDrag(p, p.querySelector('.eh')); return p;
+}
+function listenRender() {
+  const p = $('#listen'); if (!p) return; const site = HS.getSite(), man = HS.getMan();
+  p.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === site)); p.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === man));
+  const d = HS.describe(), m = $('#lsmsg'); m.innerHTML = '';
+  m.append(el('b', {}, d.head), el('ul', {}, ...d.items.map(x => el('li', {}, x))), el('p', {class:'lstxt'}, el('b', {}, (cur?.title || 'Normal heart') + ': '), d.txt));
+  if (d.man) m.append(el('p', {class:'lsmanx'}, d.man));
+  LS.tags?.forEach(t => t.e.classList.toggle('on', t.k === site));
+}
+function listenFrame() {
+  const cv = $('#lsc'); if (cv && !$('#listen').classList.contains('min')) HS.drawPhono(cv, eng);
+  const n = $('#lsnote'), real = Math.abs(speed - 1) < 0.05; if (n) { const t = !playing ? 'The heart is paused: press Beating to hear it.' : !real ? 'Sounds play only at Real time speed.' : 'Headphones help: real heart sounds are low-pitched.'; if (n.textContent !== t) n.textContent = t; }
+  if (!LS.tags) LS.tags = Object.entries(HS.SITES).map(([k, x]) => { const e = el('button', {class:'lbl lstag', title:x.name + ': ' + x.where, 'aria-label':'Listen at the ' + x.name, on:{click:ev => { ev.stopPropagation(); listenSite(k); }}}, '🩺 ' + x.short); $('#labels').append(e); return {k, e, v:new THREE.Vector3(...x.pos)}; });
+  const cam = get().camera, cv2 = get().renderer.domElement, front = cam.position.clone().sub(get().controls?.target || new THREE.Vector3()).z > 2;
+  for (const t of LS.tags) { const q = project(t.v); const show = front && !q.behind && q.x > 10 && q.x < cv2.clientWidth - 10 && q.y > 30 && q.y < cv2.clientHeight - 10;
+    t.e.style.display = show ? '' : 'none'; if (show) t.e.style.transform = `translate(${q.x}px,${q.y}px)`; t.e.classList.toggle('on', t.k === HS.getSite()); }
+}
+window.__hs = {HS, listenOpen, listenClose, listenSite};

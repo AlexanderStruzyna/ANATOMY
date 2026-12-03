@@ -1,8 +1,8 @@
 // 12-lead ECG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
 // A live arrow shows the heart's electrical vector (the same vector the ECG is calculated from), with a trail
 // that draws the P, QRS and T loops. Leads that face injury light red (ST elevation) or blue (ST depression).
-import {THREE, get, project, S as CS} from './core.js?v=16';
-import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=16';
+import {THREE, get, project, S as CS} from './core.js?v=17';
+import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=17';
 
 export const WALL = {
   inferior:{col:0xffb347, css:'#ffb347', leads:['II', 'III', 'aVF'], art:'RCA in about 80% of people (circumflex in the rest)'},
