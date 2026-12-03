@@ -1,8 +1,8 @@
 // Blood flow overlay: streams of blood cells follow the real path through the heart, timed to the cardiac cycle.
 // Venous return fills the atria continuously, the AV valves open in diastole, and the ventricles eject in systole.
 // Blue = deoxygenated (right heart), red = oxygenated (left heart). Paths are drawn from measured landmarks.
-import {THREE, S, get} from './core.js?v=20';
-import {OV as X} from './extras.js?v=20';
+import {THREE, S, get} from './core.js?v=21';
+import {OV as X} from './extras.js?v=21';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);

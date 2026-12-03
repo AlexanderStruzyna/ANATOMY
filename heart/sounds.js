@@ -104,6 +104,14 @@ export const PROF = {
   mat:P({muff:0.45, p2:1.3, txt:'Irregular, fast and distant sounds: the hyperinflated lungs muffle the heart. Listen at the subxiphoid area in COPD. P2 may be loud from pulmonary hypertension.'}),
   sss:P({txt:'Listen to the pattern: a fast irregular run (AF), then silence for several seconds (the sinus pause), then slow regular beats.'}),
   brugada:P({txt:'A normal heart examination: Brugada is an electrical disease in a structurally normal heart.'}),
+  constrict:P({knock:1, s4:0, muff:0.2, txt:'Pericardial knock: an early, high-pitched diastolic sound (earlier and sharper than an S3) as filling stops abruptly against the rigid pericardium. Irregular rhythm (AF is common). Look at the neck: JVP rises on inspiration (Kussmaul).'}),
+  amyloid:P({s1:0.75, a2:0.8, s3:0.5, s4:0, m:[{l:'mr', g:1}, {l:'tr', g:1}], txt:'Soft sounds, often an S3 and soft AV valve regurgitation. No S4: the atria are infiltrated too and are usually fibrillating.'}),
+  peripartum:P({s1:0.7, s3:1, m:[{l:'mr', g:3}], txt:'S3 gallop and functional mitral regurgitation from the dilated LV, just as in any dilated cardiomyopathy. (A soft flow murmur and an S3 can be normal in pregnancy, which is why it is missed.)'}),
+  contusion:P({s1:0.85, rub:0.4, split:'wide', txt:'Tachycardia with occasional early beats (PVCs), widely split S2 from the new RBBB, and sometimes a soft rub from the bruised pericardium. A new murmur suggests valve or septal rupture.'}),
+  cocaine:P({s4:0.6, a2:1.3, txt:'Fast, loud sounds (catecholamine surge), loud A2 from the high blood pressure and an S4 during ischaemia.'}),
+  rosc:P({s1:0.75, s3:0.4, s4:0.5, txt:'Soft S1 and gallops from the stunned ventricle. Sounds firm up as the stunning recovers.'}),
+  transplant:P({split:'wide', txt:'Fast, regular sounds that hardly change with breathing or position (no autonomic input). Widely split S2 from RBBB.'}),
+  asd:P({split:'fixed', p2:1.3, m:[{l:'flow', g:2, at:'pulm', name:'Pulmonary flow murmur', shape:'soft ejection murmur from extra flow through a normal pulmonary valve'}], txt:'The classic finding is a FIXED, wide split of S2: the shunt keeps right-sided filling high whether breathing in or out. The murmur is not from the hole itself (the pressure difference is small) but from extra flow across the pulmonary valve.'}),
   pmvt:P({none:true, txt:'No effective heart sounds and no pulse: polymorphic VT pumps almost nothing. Defibrillate.'}),
 };
 export const profileOf = id => PROF[id] || PROF.normal;
@@ -126,6 +134,10 @@ const TXFIX = {
   mvp:[[/repair/i, {m:[], txt:'After repair: no click and no murmur.'}]],
   pvt:[[/thromboly/i, {pv:1, p2:1.1, m:[], txt:'Thrombus dissolved: the valve clicks are crisp again.'}]],
   pah:[[/nitric/i, {p2:1.5}]],
+  constrict:[[/pericardiectomy/i, {knock:0, muff:0, txt:'After pericardiectomy the knock is gone and sinus rhythm has returned.'}]],
+  asd:[[/closure/i, {split:'phys', p2:1, m:[], txt:'After closure: S2 splits normally with breathing again.'}]],
+  contusion:[[/Telemetry/i, {rub:0.2}]],
+  rosc:[[/Angiography/i, {s1:0.95, s3:0, s4:0.2}]],
   brugada:[[/VF at night/i, {none:true, txt:'Silence: VF.'}], [/Defibrillate/i, {}]],
   pmvt:[[/Defibrillate/i, {none:false, s4:0.5, s1:0.8, txt:'Heart sounds return with ROSC: soft S1 and an S4 from the ischaemic LV.'}], [/PCI/i, {none:false, s4:0.3, txt:'Sounds back to near normal after reperfusion.'}]],
   dewinter:[[/PCI/i, {s4:0.3, s1:0.9}]],
@@ -208,6 +220,7 @@ function beat(b, eng, at) {
   const wSide = pf.rv ? W.rv[site] * (1 + 0.6 * insp) : W.lv[site], lld = man === 'lld' ? 1.6 : 1;
   if (pf.s3 && dia > 0.28) { const t = tA2 + 0.14, g = 0.32 * pf.s3 * wSide * lld * muf; thump(at(t), 52, 0.08, g, 105); log(t, t + 0.08, 'th', g, 'S3'); }
   if (pf.s4 && b.p != null && pr > 0.12 && !irr) { const t = b.p + 0.1, g = 0.3 * pf.s4 * wSide * lld * muf; thump(at(t), 48, 0.065, g, 98); log(t, t + 0.065, 'th', g, 'S4'); }
+  if (pf.knock) { const t = tA2 + 0.09, g = 0.36 * pf.knock * wSide * muf; thump(at(t), 120, 0.06, g, 300); log(t, t + 0.06, 'th', g, 'knock'); }   // pericardial knock: filling stops dead against the rigid shell
   if (pf.ec) { const t = tS1 + 0.07, g = 0.25 * pf.ec * W.ec[site] * muf; click(at(t), 900, g); log(t, t + 0.02, 'cl', g, 'click'); }
   if (pf.os) { const t = tA2 + 0.075, g = 0.3 * pf.os * W.os[site] * lld * muf; click(at(t), 520, g, 0.03); log(t, t + 0.03, 'cl', g, 'OS'); }
   if (pf.pv) { const g = 0.35 * pf.pv * W.pv[site] * muf, to = tA2 + 0.07; click(at(tS1 - 0.005), 2600, g * 1.1, 0.016); click(at(to), 2900, g * 0.8, 0.016); log(tS1 - 0.005, tS1 + 0.01, 'cl', g * 1.1, 'MC'); log(to, to + 0.016, 'cl', g * 0.8, 'MO'); }
@@ -303,6 +316,7 @@ export function describe() {
   if (pf.a2 < 0.4) L.push(pf.a2why || 'Soft A2: the stiff aortic valve barely closes');
   if (pf.s3) L.push('S3 (early diastole, "Ken-tuck-y"): ' + (pf.rv ? 'right-sided, lower left sternal border, louder breathing in' : 'best at the apex with the bell, patient on the left side'));
   if (pf.s4) L.push('S4 (just before S1, "Ten-nes-see"): a stiff ventricle; never in AF');
+  if (pf.knock) L.push('Pericardial knock about 0.1 s after S2: higher pitched and earlier than an S3 (constrictive pericarditis)');
   if (pf.ec) L.push('Ejection click just after S1');
   if (pf.os) L.push('Opening snap just after S2: the stiff mitral valve snaps open. The shorter the S2 to OS gap, the worse the stenosis');
   if (pf.pv) L.push(pf.pv < 0.5 ? 'Muffled prosthetic valve clicks: a leaflet is not moving (thrombosis or pannus)' : 'Crisp metallic clicks of the mechanical mitral valve: closing click (MC) with S1, opening click (MO) just after S2');

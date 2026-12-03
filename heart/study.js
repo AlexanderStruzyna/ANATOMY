@@ -98,6 +98,18 @@ export const STUDY = {
     use:['Afterload reduction (ACE inhibitor, ARB, nifedipine) for hypertension', 'Valve replacement once symptomatic or the LV starts to fail'],
     avoid:['Beta-blockers and bradycardia (longer diastole, more regurgitation)', 'Intra-aortic balloon pump']},
 
+  constrict:{course:[
+    {when:'Months to years', text:'Inflammation (surgery, radiation, viral, TB) leaves the pericardium thick and fibrotic.', set:{rhythm:'nsr', hr:88, vis:{dil:[0.08, 0, 0.08, -0.04]}}},
+    {when:'Constriction', text:'The rigid shell stops filling in mid diastole; venous pressure climbs, the liver swells, ascites forms. AF often follows.', set:{rhythm:'af', hr:96, vis:{dil:[0.18, 0, 0.16, -0.08]}}}],
+    use:['Diuretics for symptoms', 'Anti-inflammatories when inflammation is active', 'Pericardiectomy'],
+    avoid:['Aggressive rate slowing (output depends on rate)', 'Over-diuresis']},
+
+  amyloid:{course:[
+    {when:'Years before', text:'Bilateral carpal tunnel syndrome, spinal stenosis or biceps tendon rupture from the same protein deposits.', set:{rhythm:'nsr', hr:76, vis:{sept:0.3, dil:[0.08, 0, 0.08, 0]}}},
+    {when:'Heart failure', text:'Walls thicken with infiltrate; the ventricles stiffen and the atria dilate and fibrillate.', set:{rhythm:'af', hr:88, vis:{sept:0.6, dil:[0.2, 0.05, 0.22, -0.1]}}}],
+    use:['Loop diuretics in small steps', 'Tafamidis for transthyretin amyloid; chemotherapy for AL', 'Anticoagulation for AF'],
+    avoid:['Digoxin', 'High-dose beta blockers, calcium channel blockers and vasodilators']},
+
   wellens:{course:[
     {when:'Unstable angina', text:'A ruptured plaque narrows the proximal LAD; chest pain comes and goes.', set:{mods:{}}},
     {when:'Pain-free (Wellens)', text:'The clot partly lyses and flow returns. The T waves in V2 and V3 go biphasic (type A) then deeply inverted (type B).', set:{mods:{wellA:true}}},

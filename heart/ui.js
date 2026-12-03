@@ -1,19 +1,19 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=20';
-import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=20';
-import {RX, DX} from './explain.js?v=20';
-import {SCEN, GROUPS} from './scen.js?v=20';
-import * as EX from './extras.js?v=20';
-import * as DV2 from './devices2.js?v=20';
-import * as FLOW from './flow.js?v=20';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=20';
-import {IMG} from './images.js?v=20';
-import {STUDY} from './study.js?v=20';
-import * as L3 from './leads3d.js?v=20';
-import {PEARL, together} from './pearls.js?v=20';
-import {LEADDIR, leadOf} from './rhythm.js?v=20';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=20';
-import * as CL from './clot.js?v=20';
-import * as HS from './sounds.js?v=20';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=21';
+import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=21';
+import {RX, DX} from './explain.js?v=21';
+import {SCEN, GROUPS} from './scen.js?v=21';
+import * as EX from './extras.js?v=21';
+import * as DV2 from './devices2.js?v=21';
+import * as FLOW from './flow.js?v=21';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=21';
+import {IMG} from './images.js?v=21';
+import {STUDY} from './study.js?v=21';
+import * as L3 from './leads3d.js?v=21';
+import {PEARL, together} from './pearls.js?v=21';
+import {LEADDIR, leadOf} from './rhythm.js?v=21';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=21';
+import * as CL from './clot.js?v=21';
+import * as HS from './sounds.js?v=21';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -81,7 +81,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=20').then(m => m.on('error', showErr));
+import('./core.js?v=21').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -1167,7 +1167,8 @@ function buildChallenge() {
   const grp = (name, key, list) => { const d = el('details', {'data-g':key}, el('summary', {}, name)); const w = el('div', {class:'chgrid'});
     list.forEach(([id, label]) => w.append(el('button', {class:'btn chbtn', 'data-k':id, on:{click:() => chAct(id)}}, label))); d.append(w); if (key === 'proc') d.open = true; acts.append(d); };
   grp('Procedures and interventions', 'proc', PROC.map(x => [x[0], x[1]]));
-  for (const g of MED_GROUPS) grp(g, g, MEDS.filter(m => m.g === g).map(m => [m.id, m.name]));
+  const pids = new Set(PROC.map(x => x[0]));   // drugs that are also procedures here (tPA, glucagon, bicarbonate...) appear once
+  for (const g of MED_GROUPS) { const l = MEDS.filter(m => m.g === g && !pids.has(m.id)).map(m => [m.id, m.name]); if (l.length) grp(g, g, l); }
   p.append(acts, el('p', {class:'small'}, 'The numbers move toward the treated state as you fix each problem. It is a teaching model of typical responses, not a physiological simulation. Doses are typical adult values from current US guidelines.'));
   chRender();
 }
