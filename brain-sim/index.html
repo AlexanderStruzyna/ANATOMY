@@ -395,8 +395,8 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuf
 renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.localClippingEnabled=true;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0e13);
 const camera=new THREE.PerspectiveCamera(34,1,0.1,300);
-scene.add(new THREE.HemisphereLight(0xe8eeff,0x2a1c1c,0.5));
-const key=new THREE.DirectionalLight(0xfff6ee,0.72);key.position.set(9,14,12);scene.add(key);
+scene.add(new THREE.HemisphereLight(0xe8eeff,0x2a1c1c,0.44));
+const key=new THREE.DirectionalLight(0xfff6ee,0.6);key.position.set(9,14,12);scene.add(key);
 const rim=new THREE.DirectionalLight(0x9fc4ff,0.42);rim.position.set(-12,3,-10);scene.add(rim);
 const fill=new THREE.DirectionalLight(0xffe2d0,0.25);fill.position.set(0,-12,6);scene.add(fill);
 {const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();es.background=new THREE.Color(0x202630);const bx=new THREE.BoxGeometry(1,1,1);[[0,9,0,14,0.2,14,0xffffff,2.2],[9,3,6,0.2,6,8,0xffe8d8,1.2],[-9,2,-4,0.2,6,8,0xbfd4ff,0.9],[0,-6,8,10,0.2,6,0x806060,0.5]].forEach(a=>{const m=new THREE.Mesh(bx,new THREE.MeshBasicMaterial({color:new THREE.Color(a[6]).multiplyScalar(a[7])}));m.position.set(a[0],a[1],a[2]);m.scale.set(a[3],a[4],a[5]);es.add(m)});scene.environment=pm.fromScene(es,0.04).texture}
@@ -544,7 +544,7 @@ plain(vtube([V(1.6,-2.8,5.6),V(0.7,-2.85,3.6),V(0,-2.8,3.05),V(-0.7,-2.85,3.6),V
 for(const[S,s]of SIDES){plain(vtube([V(0.45*s,-3.1,-0.25),V(0.9*s,-3.25,0.6),V(1.35*s,-3.45,1.6),V(1.6*s,-3.9,2.6)],0.055,{n:20,r:8}),0xf2d36b,SN[S]+' oculomotor nerve (CN III)','Runs between PCA and SCA, next to the PCom and the uncus. Compression (PCom aneurysm, uncal herniation) gives a dilated pupil first.');
  plain(blob(V(0.22*s,-1.45,-0.15),[0.16,0.16,0.18],{seed:s}),0xd7b9a7,'Mammillary body','Memory circuit (Papez). Damaged in Wernicke-Korsakoff.')}
 /* dura */
-const duraMat=new THREE.MeshStandardMaterial({color:0x9aa8b8,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false,roughness:0.9});
+const duraMat=new THREE.MeshStandardMaterial({color:0x8fb4d6,transparent:true,opacity:0.12,clippingPlanes:CLIPS,side:THREE.DoubleSide,depthWrite:false,roughness:0.9});
 {const sh=new THREE.Shape();const pts=[];for(let z=6.8;z>=-7.2;z-=0.4)pts.push([z,topEdge(z)+0.12]);pts.push([-8.2,0.2],[-8.3,-2.2],[-7.1,-1.2],[-5.6,0.2],[-3.85,1.55],[-3.3,2.4],[-1.8,3.05],[0.6,3.3],[3.0,3.05],[5.4,1.9],[6.9,-0.4]);
  sh.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))sh.lineTo(p[0],p[1]);const g=new THREE.ShapeGeometry(sh);g.rotateY(-Math.PI/2);warpGeo(g);
  const m=new THREE.Mesh(g,duraMat);m.userData={name:'Falx cerebri',info:'Dural fold between the hemispheres. The cingulate gyrus can herniate under its free edge (subfalcine herniation).'};G.dura.add(m);PICK.push(m)}
@@ -628,14 +628,14 @@ for(const[S,s]of SIDES){const Sd=SN[S];
  {const a=bsSurf(-7.0,0.5*s,1,0.25);nerve([a,a.clone().add(V(0.5*s,-0.25,0.35)),a.clone().add(V(1.1*s,-0.55,0.7)),a.clone().add(V(1.5*s,-0.8,0.9))],0.06,NCOL,Sd+' hypoglossal nerve (CN XII)','Tongue. A lesion makes the tongue deviate toward the weak side. Medial medullary syndrome.',1)}
  /* fornix: from the hippocampal tail over the thalamus to the mammillary body */
  {const g=vtube([V(2.55*s,-1.35,-2.05),V(2.0*s,-0.55,-2.35),V(1.2*s,0.35,-2.05),V(0.45*s,0.85,-1.1),V(0.28*s,0.95,0.4),V(0.22*s,0.55,1.55),V(0.22*s,-0.55,1.85),V(0.22*s,-1.62,1.5)],t=>[0.17-0.06*t,0.1],{n:70,r:10});
-  const m=fin(g,0xe9e2d4,Sd+' fornix','Main output of the hippocampus to the mammillary bodies (Papez circuit). Bilateral damage, for example from colloid cyst surgery, impairs new memory.',G.deep);XS.push({mesh:m,part:0})}
+  const m=fin(g,0xe6c3d0,Sd+' fornix','Main output of the hippocampus to the mammillary bodies (Papez circuit). Bilateral damage, for example from colloid cyst surgery, impairs new memory.',G.deep);XS.push({mesh:m,part:0})}
  /* colliculi */
- for(const[y,nm,inf]of[[-1.6,'superior colliculus','Reflex eye movements and visual orientation. Compression by a pineal mass or upward herniation gives Parinaud syndrome (upgaze palsy).'],[-2.35,'inferior colliculus','Auditory relay to the medial geniculate.']]){const p=bsSurf(y,0.35*s,-1,0.15);const m=fin(blob(p.clone().add(V(0,0,0.05)),[0.3,0.24,0.18],{seed:y*3+s}),0xd9cbb8,Sd+' '+nm,inf,G.land);XS.push({mesh:m,part:1})}}
+ for(const[y,nm,inf]of[[-1.6,'superior colliculus','Reflex eye movements and visual orientation. Compression by a pineal mass or upward herniation gives Parinaud syndrome (upgaze palsy).'],[-2.35,'inferior colliculus','Auditory relay to the medial geniculate.']]){const p=bsSurf(y,0.35*s,-1,0.15);const m=fin(blob(p.clone().add(V(0,0,0.05)),[0.3,0.24,0.18],{seed:y*3+s}),0xc58ea2,Sd+' '+nm,inf,G.land);XS.push({mesh:m,part:1})}}
 /* septum pellucidum: midline membrane between the frontal horns */
 {const sh=new THREE.Shape();const P=[[3.35,0.55],[2.7,1.25],[1.4,1.45],[0.2,1.3],[-0.7,1.0],[-0.4,0.85],[0.4,0.95],[1.5,0.55],[2.3,0.05],[3.1,-0.05]];sh.moveTo(P[0][0],P[0][1]);for(const p of P.slice(1))sh.lineTo(p[0],p[1]);
  const g=new THREE.ShapeGeometry(sh);g.rotateY(-Math.PI/2);const m=fin(g,0xd6e6f2,'Septum pellucidum','Thin midline membrane between the frontal horns. Its displacement on CT is how midline shift is measured; above about 5 mm shift is significant.',G.vent,{transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false});XS.push({mesh:m,part:0})}
 /* pineal gland */
-{const m=fin(blob(V(0,-0.75,-1.65),[0.2,0.18,0.3],{seed:77}),0xc9a77f,'Pineal gland','Melatonin. Often calcified on CT, a midline marker. A pineal tumour compresses the aqueduct (hydrocephalus) and tectum (Parinaud syndrome).',G.land);XS.push({mesh:m,part:1})}
+{const m=fin(blob(V(0,-0.75,-1.65),[0.2,0.18,0.3],{seed:77}),0xb27fa6,'Pineal gland','Melatonin. Often calcified on CT, a midline marker. A pineal tumour compresses the aqueduct (hydrocephalus) and tectum (Parinaud syndrome).',G.land);XS.push({mesh:m,part:1})}
 /* foramen magnum and tentorial notch edge */
 const FMC=V(0,-8.85,-2.25);
 {const g=new THREE.TorusGeometry(1,0.17,10,48);g.rotateX(Math.PI/2);g.scale(1.6,1,1.85);g.translate(FMC.x,FMC.y,FMC.z);fin(g,0xd8cfb8,'Foramen magnum (skull base)','Opening in the occipital bone for the medulla, vertebral arteries and CN XI spinal roots. In tonsillar herniation the cerebellar tonsils are forced down through it and compress the medulla: apnea and death. No lumbar puncture when this is a risk.',G.dura,{roughness:0.8})}
@@ -899,7 +899,6 @@ const PRE={
   ['raca','Right ACA (A2) occlusion',{kind:'ischemic',occl:['R_A2']}],['lpca','Left PCA (P2) occlusion',{kind:'ischemic',occl:['L_P2']}],['ba','Basilar artery occlusion',{kind:'ischemic',occl:['BA_lo','BA_up']}],
   ['btip','Top of the basilar',{kind:'ischemic',occl:['BA_up']}],['lac','Left lacunar (internal capsule)',{kind:'ischemic',occl:['L_lsa1']}],['wall','Left PICA / Wallenberg',{kind:'ischemic',occl:['L_PICA']}],['rsca','Right SCA (cerebellar)',{kind:'ischemic',occl:['R_SCA']}],['lics','Left ICA 90% stenosis: hidden until the BP drops',{kind:'ischemic',occl:[],sten:{L_ICA:0.9}}],['lm1s','Left M1 70% stenosis (intracranial atherosclerosis)',{kind:'ischemic',occl:[],sten:{L_M1p:0.7}}],['bas','Basilar 80% stenosis',{kind:'ischemic',occl:[],sten:{BA_lo:0.8}}]],
  hem:[['ich','Left putaminal ICH (hypertensive)',{kind:'ich',site:'L_put',v0:22,anticoag:'none'}],['ichw','Right thalamic ICH on warfarin, IVH',{kind:'ich',site:'R_thal',v0:14,anticoag:'warfarin',ivh:true}],['ichc','Cerebellar ICH',{kind:'ich',site:'L_cbl',v0:16,anticoag:'none'}],
-  ['icha','Right parietal lobar ICH (amyloid angiopathy, age 78)',{kind:'ich',site:'R_lobar',v0:30,anticoag:'none',cause:'caa'}],['avm','Left parietal ICH from a ruptured AVM (age 24)',{kind:'ich',site:'L_lobar',v0:24,anticoag:'none',cause:'avm'}],['ichp','Pontine hemorrhage: pinpoint pupils',{kind:'ich',site:'pons',v0:8,anticoag:'none'}],['ichd','Left caudate ICH with IVH and hydrocephalus',{kind:'ich',site:'L_caud',v0:10,anticoag:'none',ivh:true}],['ichx','Right temporal ICH on dabigatran: reverse it',{kind:'ich',site:'R_temp',v0:20,anticoag:'dabigatran'}],
   ['sah','Ruptured ACom aneurysm (SAH)',{kind:'sah',site:'ACom',hh:3,fisher:4}],['sahp','PCom aneurysm, CN III palsy',{kind:'sah',site:'L_PCom',hh:2,fisher:3}],['vsp','Vasospasm, day 6 after SAH',{kind:'sah',site:'ACom',hh:3,fisher:4,start:6,secured:true}]],
  hsy:[['edh','Right epidural hematoma: lucid interval, then uncal herniation',{kind:'hern',type:'edh',side:'R'}],['csdh','Left chronic subdural: burr holes and subdural drain',{kind:'hern',type:'csdh',side:'L',unitMin:60,tmax:72,sp:1,speeds:[[0.25,'15 min / s'],[1,'1 h / s'],[4,'4 h / s']]}],['sdh','Right acute subdural: subfalcine, uncal, then central',{kind:'hern',side:'R'}],['tich','Left temporal hematoma: early uncal herniation',{kind:'ich',site:'L_temp',v0:34,anticoag:'none'}],
   ['edema','Diffuse cerebral edema: central then tonsillar',{kind:'hern',type:'diffuse',unitMin:60,tmax:72,sp:1,speeds:[[0.25,'15 min / s'],[1,'1 h / s'],[4,'4 h / s']]}],['cblh','Large cerebellar hemorrhage: upward and tonsillar',{kind:'ich',site:'R_cbl',v0:28,anticoag:'none'}]],
@@ -1569,7 +1568,7 @@ setLayer('skull',false);
 <script>/* Meninges and the spaces between them, epidural hematoma, midline shift measurement, selection with hide / isolate, layout and lighting */
 'use strict';
 /* ---------- headlight so the side you look at is always lit ---------- */
-scene.add(camera);{const hl=new THREE.DirectionalLight(0xffffff,0.26);hl.position.set(0.25,0.35,1);const tg=new THREE.Object3D();tg.position.set(0,0,-1);camera.add(hl,tg);hl.target=tg}
+scene.add(camera);{const hl=new THREE.DirectionalLight(0xffffff,0.18);hl.position.set(0.25,0.35,1);const tg=new THREE.Object3D();tg.position.set(0,0,-1);camera.add(hl,tg);hl.target=tg}
 /* ---------- meninges: layered window over the left convexity ---------- */
 const MWIN=V(1,0.5,0.12).normalize();
 function shell(off,holeDeg,mat,name,info){const g=new THREE.SphereGeometry(1,160,110);const p=g.attributes.position;for(let i=0;i<p.count;i++){const d=V(p.getX(i),p.getY(i),p.getZ(i)).normalize();const q=skullPt(d,off);p.setXYZ(i,q.x,q.y,q.z)}
@@ -1789,7 +1788,7 @@ function tourSteps(){const S=SC;if(!S)return[];const K=S.kind,st=[];const U=S.un
   st.push({t:'The arteries are open',go:()=>{tbase();fly(0,1.45,28,DEFT);setAngio(true,'ap','art')},x:()=>`The angiogram is normal: nothing is blocked. The problem is pressure, not a clot.`});
   st.push({t:'Restore the MAP',go:()=>{setAngio(false)},x:()=>`Restore mean arterial pressure to stop the border zones from infarcting.`,acts:()=>[iv('restore','Restore MAP',60,()=>`1 h later: NIHSS ${nihN()}.`)]})}
  else if(K==='ich'){const s=ICHSITE[S.site];const pf=s[4]===0;
-  st.push({t:'Suggested view: the hematoma',at:1,go:()=>{tbase();setOpacity(0.3);flyAt(hemC(),pf?17:17,pf?1.7:1.3)},x:()=>`Blood (dark red) in the ${s[3].toLowerCase()}. ${/put|thal|pons|cbl/.test(S.site)?'Putamen, thalamus, pons and cerebellum are the classic hypertensive sites (small penetrating arteries).':(S.cause==='avm'?'A lobar bleed in a young person suggests an arteriovenous malformation (tangle of arteries draining straight into veins): get CTA or catheter angiography; treat with surgery, embolization or radiosurgery once stable.':/pons/.test(S.site)?'':/caud/.test(S.site)?'Caudate bleeds rupture early into the lateral ventricle: watch for hydrocephalus and get a CTA to exclude an aneurysm or AVM.':'A lobar bleed in an older patient suggests cerebral amyloid angiopathy (amyloid in cortical vessel walls; MRI shows cortical microbleeds and superficial siderosis).')}${S.anticoag&&S.anticoag!=='none'?' On '+S.anticoag+': it will keep growing until reversed.':''}`});
+  st.push({t:'Suggested view: the hematoma',at:1,go:()=>{tbase();setOpacity(0.3);flyAt(hemC(),pf?17:17,pf?1.7:1.3)},x:()=>`Blood (dark red) in the ${s[3].toLowerCase()}. ${/put|thal|pons|cbl/.test(S.site)?'Putamen, thalamus, pons and cerebellum are the classic hypertensive sites (small penetrating arteries).':'A lobar bleed in an older patient suggests cerebral amyloid angiopathy.'}${S.anticoag&&S.anticoag!=='none'?' On '+S.anticoag+': it will keep growing until reversed.':''}`});
   st.push({t:'It grows early',at:6,go:()=>{},x:()=>`At 6 hours: hematoma expansion happens in about a third of patients, mostly in the first hours. That is why SBP is brought to about 140 and anticoagulants are reversed straight away.`});
   st.push({t:'Edema and mass effect',at:Math.min(S.tmax,48),go:()=>{tbase();const c=hemC();MPRP=c.clone();cortVessels(false);setLayer('vein',false);setLayer('flow',false);setLayer('art',false);setLayer('dev',false);setLayer('hern',true);setLayer('dura',true);if(pf){setCut('sag',0.012);fly(Math.PI/2,1.55,21,V(0,-3.5,-1.2))}else{setCut('cor',clamp(c.z/8.5,-1,1));fly(0,1.5,22,V(0,-0.8,c.z))}},
    x:()=>{const m=massNow();return`Day 2: edema (pale rim) around the clot adds to the volume and peaks at days 3 to 5. ICP about ${Math.round(m.icp)} mmHg. ${pf?'In the posterior fossa there is little room: the fourth ventricle and brainstem are squeezed early.':'The arrows show the brain being pushed across the midline.'}`}});
@@ -1966,7 +1965,7 @@ const CN={on:false,lab:new THREE.Group(),path:new THREE.Group(),sel:null};
 G.land.add(CN.path);scene.add(CN.lab);CN.lab.visible=false;
 const CNDEF=[
  ['I','Olfactory',/olfactory/,'#9ad07a','Sensory: smell.','Lies in the olfactory groove under the frontal lobe. Frontal trauma or an olfactory groove meningioma causes anosmia (often with Foster Kennedy syndrome).','Ask about smell; test one nostril at a time with a non-irritant (coffee).'],
- ['II','Optic',/Optic nerves|optic tract|geniculate|optic radiation|chiasm/i,'#f4efe2','Sensory: vision.','Retina, optic nerve, chiasm (nasal fibres cross), optic tract, lateral geniculate nucleus, optic radiations (Meyer loop through the temporal lobe), primary visual cortex at the calcarine sulcus.','Acuity, visual fields by confrontation, pupils (afferent limb of the light reflex), fundoscopy for papilledema.'],
+ ['II','Optic',/Optic nerves|optic tract|geniculate|optic radiation|chiasm/i,'#c9b3ee','Sensory: vision.','Retina, optic nerve, chiasm (nasal fibres cross), optic tract, lateral geniculate nucleus, optic radiations (Meyer loop through the temporal lobe), primary visual cortex at the calcarine sulcus.','Acuity, visual fields by confrontation, pupils (afferent limb of the light reflex), fundoscopy for papilledema.'],
  ['III','Oculomotor',/oculomotor/,'#ffa04a','Motor: medial, superior and inferior rectus, inferior oblique, levator palpebrae. Parasympathetic: pupil constriction and accommodation.','Leaves the midbrain between the PCA and SCA, runs beside the PCom artery and under the uncus. Pupil fibres run on the outside, so compression (PCom aneurysm, uncal herniation) dilates the pupil first; ischemic (diabetic) palsy usually spares the pupil.','Pupil size and reaction, ptosis, eye "down and out" when the nerve is out.'],
  ['IV','Trochlear',/trochlear/,'#ef7bbd','Motor: superior oblique (eye down and in).','The only nerve leaving the back of the brainstem; it crosses, then has the longest course around the midbrain along the tentorial edge, so it is easily stretched in head trauma.','Vertical double vision worse looking down (stairs, reading); head tilts away from the weak side.'],
  ['V','Trigeminal',/trigeminal/,'#f2d36b','Sensory: face, cornea, mouth (V1, V2, V3). Motor: chewing muscles.','Leaves the lateral pons. Trigeminal neuralgia from a vascular loop (often the SCA). V1 is the afferent limb of the corneal reflex.','Facial sensation in all three divisions, corneal reflex, jaw clench.'],
@@ -1990,12 +1989,12 @@ for(const m of G.land.children){const n=m.userData.name||'';if(!/colliculus/.tes
  const add=(g,c,name,info,o)=>{const m=new THREE.Mesh(g,o||mat(c));m.userData={name,info};CN.path.add(m);PICK.push(m);if(typeof meshEntry==='function')meshEntry(m,'Cranial nerves and visual pathway',{inner:true});return m};
  for(const[S,s]of SIDES){const Sd=SN[S];
   const lgn=V(1.5*s,-0.95,-0.75);
-  add(vtube([CH.clone().add(V(0.35*s,0.02,-0.15)),V(0.95*s,CH.y+0.25,CH.z-0.9),V(1.55*s,CH.y+0.75,1.6),V(1.75*s,-1.9,0.45),lgn.clone().add(V(0,-0.05,0.25))],0.1,{n:40,r:10}),0xeee6d2,Sd+' optic tract','Carries the opposite visual field from both eyes (temporal fibres of this eye, nasal fibres of the other) around the cerebral peduncle to the lateral geniculate nucleus. A tract lesion gives a contralateral homonymous hemianopia.');
-  add(blob(lgn,[0.26,0.2,0.3],{seed:70+s}),0xe6d5b0,Sd+' lateral geniculate nucleus','Thalamic relay for vision, on the underside of the pulvinar. Fed by the anterior choroidal and posterior cerebral arteries.');
-  const rm=new THREE.MeshStandardMaterial({color:0xf1e9d8,roughness:0.5,transparent:true,opacity:0.8,clippingPlanes:CLIPS});
+  add(vtube([CH.clone().add(V(0.35*s,0.02,-0.15)),V(0.95*s,CH.y+0.25,CH.z-0.9),V(1.55*s,CH.y+0.75,1.6),V(1.75*s,-1.9,0.45),lgn.clone().add(V(0,-0.05,0.25))],0.1,{n:40,r:10}),0xc9b3ee,Sd+' optic tract','Carries the opposite visual field from both eyes (temporal fibres of this eye, nasal fibres of the other) around the cerebral peduncle to the lateral geniculate nucleus. A tract lesion gives a contralateral homonymous hemianopia.');
+  add(blob(lgn,[0.26,0.2,0.3],{seed:70+s}),0xa98be0,Sd+' lateral geniculate nucleus','Thalamic relay for vision, on the underside of the pulvinar. Fed by the anterior choroidal and posterior cerebral arteries.');
+  const rm=new THREE.MeshStandardMaterial({color:0xb99be8,roughness:0.5,transparent:true,opacity:0.8,clippingPlanes:CLIPS});
   add(vtube([lgn.clone().add(V(0.15*s,-0.05,0.1)),V(2.35*s,-1.55,0.7),V(3.05*s,-2.05,0.1),V(3.15*s,-1.7,-1.6),V(2.85*s,-1.35,-4.2),V(2.1*s,-1.75,-6.7),V(1.0*s,-2.35,-8.5)],t=>0.12-0.04*t,{n:60,r:10}),0,Sd+' optic radiation, lower fibres (Meyer loop)','Loop forward around the temporal horn before running back to the lower bank of the calcarine sulcus. Carry the upper visual field: a temporal lobe lesion (or temporal lobectomy) gives a contralateral upper quadrant defect, "pie in the sky".',rm);
   add(vtube([lgn.clone().add(V(0.15*s,0.05,-0.05)),V(2.3*s,-0.4,-1.6),V(2.55*s,0,-3.8),V(2.0*s,-0.6,-6.4),V(1.0*s,-1.6,-8.5)],t=>0.12-0.04*t,{n:50,r:10}),0,Sd+' optic radiation, upper fibres (parietal)','Run through the parietal lobe to the upper bank of the calcarine sulcus. Carry the lower visual field: a parietal lesion gives a contralateral lower quadrant defect, "pie on the floor".',rm.clone());
-  add(blob(V(0.85*s,-1.95,-8.65),[0.42,0.62,0.4],{seed:80+s}),0xffd9a8,Sd+' primary visual cortex (calcarine)','Striate cortex along the calcarine sulcus, PCA territory. An occipital stroke gives a contralateral homonymous hemianopia, often with macular sparing (the MCA supplies the occipital pole too).',new THREE.MeshStandardMaterial({color:0xffcf8f,roughness:0.6,transparent:true,opacity:0.55,depthWrite:false,clippingPlanes:CLIPS}))}}
+  add(blob(V(0.85*s,-1.95,-8.65),[0.42,0.62,0.4],{seed:80+s}),0xcf8fd6,Sd+' primary visual cortex (calcarine)','Striate cortex along the calcarine sulcus, PCA territory. An occipital stroke gives a contralateral homonymous hemianopia, often with macular sparing (the MCA supplies the occipital pole too).',new THREE.MeshStandardMaterial({color:0xffcf8f,roughness:0.6,transparent:true,opacity:0.55,depthWrite:false,clippingPlanes:CLIPS}))}}
 /* nerves were drawn thinner than real life: rebuild each tube along its own centreline at a truer thickness */
 {const F={I:1.0,II:1.1,III:2.3,IV:1.6,V:1.7,VI:1.8,VII:1.7,VIII:1.7,IX:1.7,X:1.8,XI:1.6,XII:1.8};
  for(const m of G.land.children){if(!m.isMesh)continue;const d=cnDefOf(m.userData.name||'');if(!d||d[0]==='II')continue;const pa=m.geometry.attributes.position;const P=i=>V(pa.getX(i),pa.getY(i),pa.getZ(i));
@@ -2779,13 +2778,17 @@ iv=function(k,label,after,res){return act(label,()=>{AUTOJ=false;try{intervene(k
 (()=>{const d=document.createElement('div');d.id='fxBan';d.style.cssText='display:none;position:absolute;left:50%;top:auto;bottom:150px;transform:translateX(-50%);z-index:8;max-width:min(560px,92%);background:#0f1a14f2;border:1px solid #6fe0a0;color:#eafff2;border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.35;box-shadow:0 6px 20px #000a';$('.stage').appendChild(d)})();
 let FXT=null;function fxShow(h){const d=$('#fxBan');d.innerHTML=h+'<div style="text-align:right;margin-top:4px"><button class="vb sm" id="fxX">OK</button></div>';d.style.display='block';$('#fxX').onclick=()=>{d.style.display='none'};clearTimeout(FXT);FXT=setTimeout(()=>{d.style.display='none'},14000)}
 function fxPairs(a,b){const A=a.split(', '),B=b.split(', ');const out=[];for(let i=0;i<Math.max(A.length,B.length);i++){if(A[i]!==B[i]&&A[i]&&B[i]){const la=A[i].match(/^[^0-9]*/)[0].trim();out.push(`<b>${esc(la||'')}</b> ${esc(A[i].slice(la.length).trim())} → ${esc(B[i].slice(la.length).trim())}`)}}return out}
+function fxFlat(k){if(/^(icp|ct|mri|lp|exam|cult|ceeg|obs|anc|apnea|eeg|cta|angio|drop|opo)$/.test(k))return'The numbers stay about the same: this is a test, monitor or safety step. It guides the next decision rather than changing the brain itself.';
+ if(/^(rev|bp|txa|tpa|evt|nimo|benz|abx|acy|dex|clamp)$/.test(k))return'The numbers change little because of WHEN it was given: this works best early. Drag the timeline back and give it sooner to see a bigger effect.';
+ if(/^(osm|hts|hv|hob|evd|dhc|surg|ld|vps)$/.test(k))return'Little to change right now: ICP and shift are not high at this moment. Try it when ICP is up (watch the Clinical tab) to see it work.';
+ return'Its benefit is in symptoms, recovery or preventing complications, which these numbers do not show (see the note below).'}
 function effT(k){const S=SC;return(S.type==='bsf'&&k==='ld'?38*60:S.type==='bsf'&&k==='surg'?14*60:(TEFF[k]||30))/S.unitMin}
 {const _iv=intervene;intervene=function(k){const S=SC;if(!S)return _iv(k);const auto=AUTOJ;const ne=S.events.length+(S.dev?Object.keys(S.dev).length:0);const t0=S.t;_iv(k);if(!SC)return;
  const ne2=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);if(ne2===ne||!auto||!TREAT.pre)return;
  const t1=Math.min(S.tmax,t0+effT(k));const post=trSnap(),pre=TREAT.pre,LOG=S.log.slice();
  S.t=t1;trLoad(pre);paint();applyMass(true);const m0=trMetrics();trLoad(post);S.log=LOG;setT(t1);const m1=trMetrics();
  const ch=fxPairs(m0,m1);const name=TRN[k]||k;const lk=tlook(k)||'';
- fxShow(`<div style="font-weight:700;margin-bottom:3px">${esc(name)}: ${fmtT(t0)===fmtT(t1)?'effect shown a few minutes later':'jumped '+esc(fmtT(t0))+' → '+esc(fmtT(t1))+' so the effect shows'}</div>${ch.length?'<div>Without → with treatment: '+ch.join(' · ')+'</div>':'<div>The numbers barely change.</div>'}<div style="color:#b9e8cf;margin-top:3px">${esc(lk)}</div>`);
+ fxShow(`<div style="font-weight:700;margin-bottom:3px">${esc(name)} given at ${esc(fmtT(t0))}</div><div style="color:#cfe9da;font-size:12.5px;margin-bottom:3px">${fmtT(t0)===fmtT(t1)?'This works within minutes, so you see the result right away.':'Treatments take time to work, so the clock skipped ahead to '+esc(fmtT(t1))+' to show the result. Drag the timeline back to compare.'}</div>${ch.length?'<div>Without → with treatment: '+ch.join(' · ')+'</div>':'<div>'+esc(fxFlat(k))+'</div>'}<div style="color:#b9e8cf;margin-top:3px">${esc(lk)}</div>`);
  trBadge('after');setTimeout(()=>{if(!TREAT.cmp)trBadge(null)},3500);CLDIRTY=DIRTY=true}}
 /* ---------- 4. global search ---------- */
 (()=>{const w=document.createElement('div');w.id='gs';w.innerHTML='<input id="gsq" type="search" placeholder="Search scenarios, structures, views, treatments…" autocomplete="off"><div id="gsr"></div>';const box=$('#sugbox');box.parentNode.insertBefore(w,box);
@@ -3097,7 +3100,7 @@ function hlApply(){const S=SC;if(!S||HL==='off')return;const list=[];let any=0;
 const SECL=5;camera.layers.enable(SECL);
 const SEC={edm:new Map(),pathList:[],on:false,frame:0,tick:0,planes:new Map(),vis:null,cv:null,path:[]};
 const SECG=new THREE.Group();SECG.visible=false;scene.add(SECG);
-const SECCOL={gm:0x9a5f6c,wm:0xfaf4f5,cgm:0x91586a,bs:0xecdbe0,deep:0x86505f,csf:0x2b5f92,edema:0xd3e5f3};
+const SECCOL={gm:0x9a5f6c,wm:0xf3d2dc,cgm:0x91586a,bs:0xf3d2dc,deep:0x86505f,csf:0x2b5f92,edema:0xd3e5f3};
 
 /* close open boundaries (e.g. the medial wall of each hemisphere) with fans so every mesh becomes a solid */
 function secClose(g){const P=g.attributes.position,n=P.count;let ix=g.index?g.index.array:null;if(!ix){ix=new Uint32Array(n);for(let i=0;i<n;i++)ix[i]=i}
@@ -3135,6 +3138,12 @@ function secKids(mesh,rank,shrink,tag){const ud=mesh.userData;let st=ud.__sec&&u
  if(!st){const g=secClose(mesh.geometry);const k=[secStMat(shrink,false,tag==='par'),secStMat(shrink,true,tag==='par')].map(m=>{const o=new THREE.Mesh(g,m);o.layers.set(SECL);o.frustumCulled=false;o.userData.sec=1;mesh.add(o);return o});
   st={src:mesh.geometry,pos:mesh.geometry.attributes.position,idx:mesh.geometry.index,g,k};ud.__sec=ud.__sec||{};ud.__sec[tag]=st}
  for(const o of st.k){o.renderOrder=1000+rank*3;o.visible=true;SEC.kids.push(o)}st.used=SEC.frame;return st}
+
+/* a closed, consistently wound mesh can use counting (a fold or self-overlap still counts as inside); open or mixed meshes use parity */
+const SECSOL=new WeakMap();function secSolid(g){const P=g.attributes.position;const k=P.count+'|'+(g.index?g.index.count:0);const c=SECSOL.get(g);if(c&&c.k===k)return c.v;
+ const n=P.count;let ix=g.index?g.index.array:null;if(!ix){ix=new Uint32Array(n);for(let i=0;i<n;i++)ix[i]=i}const W=new Int32Array(n),km=new Map();for(let i=0;i<n;i++){const kk=Math.round(P.getX(i)*1e4)+','+Math.round(P.getY(i)*1e4)+','+Math.round(P.getZ(i)*1e4);let w=km.get(kk);if(w==null){w=i;km.set(kk,i)}W[i]=w}
+ const H=new Map();for(let t=0;t+2<ix.length;t+=3){const a0=W[ix[t]],b0=W[ix[t+1]],c0=W[ix[t+2]];if(a0===b0||b0===c0||a0===c0)continue;for(const[a,b]of[[a0,b0],[b0,c0],[c0,a0]]){const q=a<b?a*n+b:b*n+a,s=a<b?1:-1;H.set(q,(H.get(q)||0)+s)}}
+ let v=true;for(const s of H.values())if(s){v=false;break}SECSOL.set(g,{k,v});return v}
 function secOpaque(m){if(SEC.force||(typeof SLICE!=='undefined'&&SLICE!=='off'))return (Array.isArray(m.material)?m.material[0]:m.material).visible!==false;const a=Array.isArray(m.material)?m.material[0]:m.material;return a&&!(a.transparent&&a.opacity<0.93)&&a.visible!==false}
 function secVisUp(o){while(o){if(!o.visible)return false;o=o.parent}return true}
 
@@ -3147,8 +3156,8 @@ function secRegister(){SEC.frame++;SEC.kids=[];for(const p of SEC.planes.values(
  if(G.vent.visible){secPlane(30,SECCOL.csf,0.02);for(const m of VENT){if(/septum/i.test(m.name||'')||!m.visible)continue;secKids(m,30,0,'gm')}}
  const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
   const nm=(o.userData&&o.userData.name)||'',xa=/subdural|epidural|subarachnoid|aneurysm|cistern|clot|sinus|thromb/i.test(nm),ed=o===PM.ede||/edema|oedema/i.test(nm);if(!ed&&m.transparent&&m.opacity<0.3)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(new THREE.Vector3());L.push([o,g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z),ed?SECCOL.edema:m.color.getHex(),xa])});
- L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{secPlane(40+i,c,0.05,xa||!brain.length?'':'in');secKids(o,40+i,0,'par')});
- if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask')}
+ L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{secPlane(40+i,c,0.05,xa||!brain.length?'':'in');secKids(o,40+i,0,secSolid(o.geometry)?'cnt':'par')});
+ if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask');/* the cortex mesh is open around the deep core: count the deep nuclei and ventricles as brain too, in their own pass so opposite windings cannot cancel, or bleeds there lose their cut face */secPlane(4,0,0,'mask');for(const sm of SIM.slice(4))if(secVisUp(sm.mesh))secKids(sm.mesh,4,0,'mask');for(const v of VENT)if(secVisUp(v)&&!/septum/i.test(v.name||''))secKids(v,4,0,'mask')}
  SEC.pathList=L.slice(0,24).map(x=>x[0]);
  for(const[o]of L){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.transparent&&!SEC.edm.has(m)&&(o===PM.ede||/edema|oedema/i.test((o.userData&&o.userData.name)||''))){SEC.edm.set(m,m.visible);m.visible=false}}
  /* hide stencil copies that were not used this round */
@@ -3443,7 +3452,7 @@ const EMC={act:[0.72,0.35,0.95],inf:[0.93,0.55,0.18],ede:[0.62,0.82,0.98],inj:ST
    if(T==='se'){const sp=Sd==='L'?1:st.spread;const ww=Sd==='L'?Math.max(x,0.35*st.spread):0.75*st.spread;mix(col,i,EMC.act,st.act*ww*sp*0.85);mix(col,i,EMC.inj,st.inj*(Sd==='L'?x:0)*0.9)}
    else if(T==='hsv'){mix(col,i,EMC.inf,st.inf*x*0.85);mix(col,i,EMC.inj,st.inj*x*0.8)}
    else if(T==='pres')mix(col,i,EMC.ede,st.ede*x*0.9);
-   else if(T==='bmen')mix(col,i,EMC.inf,st.ede*0.25);
+   else if(T==='bmen')mix(col,i,EMC.ede,st.ede*0.3);
    else if(T==='bd')mix(col,i,EMC.dead,1-st.flow)}
   s.mesh.geometry.attributes.color.needsUpdate=true}
  if(T==='bd')for(const s of SIM.slice(2)){const col=s.col;if(!col)continue;for(let i=0;i<s.n;i++)mix(col,i,EMC.dead,(1-st.flow)*0.9);s.mesh.geometry.attributes.color.needsUpdate=true}}}
@@ -3451,7 +3460,7 @@ const EMC={act:[0.72,0.35,0.95],inf:[0.93,0.55,0.18],ede:[0.62,0.82,0.98],inj:ST
 {const _f=flowAt;flowAt=function(t){const r=_f(t);if(!isEm()||SC.type!=='bd')return r;const st=emState(t);if(st.flow>0.95)return r;const o=Object.assign({},r);o.R=Float32Array.from(r.R,v=>v*st.flow);return o}}
 /* ---------- extra objects: meningeal pus, the colloid cyst, the pontine lesion ---------- */
 const EMG=new THREE.Group();G.path.add(EMG);
-const EMMAT={pus:new THREE.MeshStandardMaterial({color:0xd9d24a,emissive:0x3a3500,transparent:true,opacity:0.0,depthWrite:false,roughness:0.6,clippingPlanes:CLIPS}),
+const EMMAT={pus:new THREE.MeshStandardMaterial({color:0xcfe04e,emissive:0x2a3300,transparent:true,opacity:0.0,depthWrite:false,roughness:0.6,clippingPlanes:CLIPS}),
  cyst:new THREE.MeshStandardMaterial({color:0x6fd0c8,emissive:0x0a3030,roughness:0.35,clippingPlanes:CLIPS}),pons:new THREE.MeshStandardMaterial({color:0xffd84a,emissive:0x4a3a00,roughness:0.6,clippingPlanes:CLIPS})};
 function emObj(){if(EMG.userData.built)return;EMG.userData.built=1;
  for(const Sd of['L','R']){const m=new THREE.Mesh(HEM[Sd].geo,EMMAT.pus);m.userData={name:'Purulent exudate in the subarachnoid space',info:'Pus coats the brain surface and fills the sulci and basal cisterns. It blocks CSF absorption and inflames vessels (vasculitis, infarcts).'};m.renderOrder=3;m.visible=false;m.userData.emk='pus';m.userData.Sd=Sd;m.matrixAutoUpdate=false;EMG.add(m)}
@@ -3459,7 +3468,7 @@ function emObj(){if(EMG.userData.built)return;EMG.userData.built=1;
  const p=new THREE.Mesh(new THREE.SphereGeometry(0.5,24,16),EMMAT.pons);p.scale.set(1.15,0.75,0.85);p.userData={name:'Central pontine myelinolysis',info:'Rapid rise in sodium shrinks the cells of the central pons (and sometimes the basal ganglia), which lose their myelin. The lesion can look like a trident on axial MRI.',emk:'pons'};p.visible=false;EMG.add(p);PICK.push(p)}
 function emPlace(){emObj();const S=SC,em=isEm();const st=em?emState(S.t):null;const T=em?S.type:'';
  for(const m of EMG.children){const k=m.userData.emk;let on=false;
-  if(k==='pus'&&T==='bmen'){on=st.inf>0.05;EMMAT.pus.opacity=0.06+0.3*st.inf;const sm_=HEM[m.userData.Sd].sim.mesh;sm_.updateMatrixWorld();m.matrix.copy(sm_.matrixWorld).multiply(new THREE.Matrix4().makeScale(1.012,1.012,1.012));m.matrixWorldNeedsUpdate=true}
+  if(k==='pus'&&T==='bmen'){on=st.inf>0.05;EMMAT.pus.opacity=0.04+0.24*st.inf;const sm_=HEM[m.userData.Sd].sim.mesh;sm_.updateMatrixWorld();m.matrix.copy(sm_.matrixWorld).multiply(new THREE.Matrix4().makeScale(1.012,1.012,1.012));m.matrixWorldNeedsUpdate=true}
   if(k==='cyst'&&T==='hyd'){on=S.t<emT('surg')+0.5;const v=VENT.find(x=>/third/i.test(x.name||''));if(v){v.geometry.computeBoundingBox();const b=v.geometry.boundingBox.clone().applyMatrix4(v.matrixWorld);m.position.set(0,b.max.y-0.15,b.max.z-0.2)}}
   if(k==='pons'&&T==='ods'){on=st.pons>0.03;m.position.set(0,-4.15,-1.05);const s=0.35+0.85*st.pons;m.scale.set(1.6*s,0.8*s,0.95*s)}
   m.visible=on}}
@@ -3514,7 +3523,7 @@ function emPup(st){const T=SC.type;if(T==='bd')return st.flow<0.3?[6,6,'fixed','
 {const _pp=pupils;pupils=function(){return isEm()?emPup(emState(SC.t)):_pp()}}
 {const _sf=subFor;subFor=function(S){if(S.kind!=='emerg')return _sf(S);return{se:'A seizure that does not stop. Purple is the seizing cortex: it starts in the left temporal lobe and spreads to both sides. Red is lasting injury after about 30 minutes.',bmen:'Bacteria in the subarachnoid space: yellow pus coats the brain, the brain swells and ICP rises. Antibiotics in the first hour change the outcome.',hsv:'Herpes virus destroys the medial temporal and orbitofrontal cortex, usually one side first. Orange is inflammation, red is necrosis.',hyd:'A colloid cyst plugs the foramina of Monro: CSF is trapped, the lateral ventricles balloon and ICP climbs within hours.',pres:'A BP surge on tacrolimus breaks through autoregulation in the back of the brain: light blue is vasogenic edema, which is reversible.',ods:'Chronic low sodium (108) corrected too fast. Days later the central pons loses its myelin (yellow).',bd:'After a long cardiac arrest the brain swells until ICP exceeds the arterial pressure: blood can no longer enter the skull and the brain turns grey.'}[S.type]||''}}
 {const _lg=legend;legend=function(){if(!isEm())return _lg();const T=SC.type,sw=(c,l)=>`<span><i style="background:${c}"></i>${l}</span>`;const el=$('#legend');if(!el)return _lg();
- el.innerHTML=({se:sw('#b85af2','Seizing cortex')+sw('#b0102b','Injury'),bmen:sw('#d9d24a','Pus (exudate)')+sw('#ed8c2e','Swelling'),hsv:sw('#ed8c2e','Inflammation')+sw('#b0102b','Necrosis'),hyd:sw('#6fd0c8','Colloid cyst')+sw('#5fb0e8','Trapped CSF'),pres:sw('#9fd1fa','Vasogenic edema'),ods:sw('#ffd84a','Demyelination'),bd:sw('#6b666f','No blood flow')})[T]||''}}
+ el.innerHTML=({se:sw('#b85af2','Seizing cortex')+sw('#b0102b','Injury'),bmen:sw('#cfe04e','Pus (exudate)')+sw('#9ed1fa','Swelling (edema)'),hsv:sw('#ed8c2e','Inflammation')+sw('#b0102b','Necrosis'),hyd:sw('#6fd0c8','Colloid cyst')+sw('#5fb0e8','Trapped CSF'),pres:sw('#9fd1fa','Vasogenic edema'),ods:sw('#ffd84a','Demyelination'),bd:sw('#6b666f','No blood flow')})[T]||''}}
 {const _s=start;start=function(o){const r=_s(o);try{if(o&&o.kind==='emerg'){setOpacity(o.type==='hyd'||o.type==='ods'?0.4:1);if(o.type==='hyd')setLayer('vent',true);legend()}emPlace()}catch(e){console.warn(e)}return r}}
 /* ---------- suggested views ---------- */
 {const _ts=tourSteps;tourSteps=function(){if(!isEm())return _ts();const S=SC,T=S.type,st=[];const sv=(t,x,go,time)=>st.push({t,at:time==null?S.t:Math.min(time,S.tmax),go,x:()=>x});
@@ -3534,10 +3543,10 @@ function emImg(cls){const T=SC.type,k=imgIdx(),tm=SC.t*SC.unitMin;
 <script>/* ===== menu.js: the Scenario tab, organized. Each group of cases folds open and shut (with a count), groups are in a
    clinical order, the group of the case on screen opens by itself, and "describe your own case" plus patient options fold away. ===== */
 (()=>{const pane=$('#p-scen');if(!pane)return;
- const st=document.createElement('style');st.textContent=`#p-scen details.grp{border:1px solid #e3dccd;border-radius:10px;margin:6px 0;background:#fff}#p-scen details.grp>summary{list-style:none;cursor:pointer;padding:9px 12px;font:700 14.5px/1.2 "Source Sans 3",sans-serif;display:flex;align-items:center;gap:8px}
+ const st=document.createElement('style');st.textContent=`#p-scen details.grp{border:1px solid light-dark(#e3dccd,#263340);border-radius:10px;margin:6px 0;background:light-dark(#fff,#151d27);color:var(--ink)}#p-scen details.grp>summary{list-style:none;cursor:pointer;padding:9px 12px;font:700 14.5px/1.2 "Source Sans 3",sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
 #p-scen details.grp>summary::-webkit-details-marker{display:none}#p-scen details.grp>summary::before{content:"▸";color:#1f8fa8;width:12px}#p-scen details.grp[open]>summary::before{content:"▾"}
-#p-scen details.grp>summary .n{margin-left:auto;font-weight:600;font-size:12px;color:#6b7a86;background:#f4ede1;border-radius:10px;padding:2px 8px}#p-scen details.grp>summary .cur{font-weight:600;font-size:12px;color:#16708a}
-#p-scen details.grp>.chips{padding:0 10px 10px}#p-scen .grpbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}#p-scen .grpbar button{font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid #cdb68c;background:#fff;color:#1d2a33;cursor:pointer}`;document.head.appendChild(st);
+#p-scen details.grp>summary .n{margin-left:auto;font-weight:600;font-size:12px;color:light-dark(#6b7a86,#a9b8c4);background:light-dark(#f4ede1,#22303c);border-radius:10px;padding:2px 8px}#p-scen details.grp>summary .cur{font-weight:600;font-size:12px;color:light-dark(#16708a,#5fd0e8)}
+#p-scen details.grp>.chips{padding:0 10px 10px}#p-scen .grpbar{display:flex;gap:8px;justify-content:flex-end;margin:4px 0}#p-scen .grpbar button{font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid light-dark(#cdb68c,#3a4d5c);background:light-dark(#fff,#1a2531);color:var(--ink);cursor:pointer}`;document.head.appendChild(st);
  const ORDER=[['isch','Ischemic stroke'],['hem','Hemorrhage and SAH'],['ane','Aneurysms'],['hsy','Herniation syndromes'],['tra','Trauma (TBI)'],['emg','Neuro emergencies (ICU)'],['oth','Venous thrombosis and watershed'],['onc','Tumors and metastases'],['deg','Dementia and degenerative disease']];
  let open;try{open=new Set(JSON.parse(localStorage.getItem('grpOpen')||'["isch"]'))}catch(e){open=new Set(['isch'])}
  const first=$('#pre-isch');if(!first)return;const anchor=document.createElement('div');anchor.id='grps';first.previousElementSibling.before(anchor);
@@ -3551,31 +3560,6 @@ function emImg(cls){const T=SC.type,k=imgIdx(),tm=SC.t*SC.unitMin;
   const d=document.createElement('details');d.className='grp';d.innerHTML='<summary>Describe your own case, patient options</summary>';const inner=document.createElement('div');inner.style.padding='0 10px 10px';for(const p of parts){if(p.tagName==='H2'){p.remove();continue}inner.appendChild(p)}d.appendChild(inner);anchor.after(d)}
  const mark=()=>{anchor.querySelectorAll('details.grp').forEach(d=>{const on=d.querySelector('.chip.on');const c=d.querySelector('.cur');if(c)c.textContent=on?'· on screen':'';if(on&&!d.open)d.open=true})};
  const _s=start;start=function(o){const r=_s(o);setTimeout(mark,0);return r};mark()})();
-</script>
-<script>/* ===== sci.js: spinal cord injury. The brain model ends at the brainstem, so cord injuries are taught in the
-   Nervous system simulator (3D cord, dermatomes, ASIA exam). This adds a folding "Spinal cord injury" group to the
-   Scenario tab with the ICU essentials and a button per case that opens it there. ===== */
-(()=>{const host=document.getElementById('grps');if(!host)return;
- const SITE='https://alexanderstruzyna.github.io/ANATOMY/';
- const local=/github\.io$/.test(location.hostname)||location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname);
- const base=local&&location.pathname.includes('/brain-sim/')?'../nervous-system/':SITE+'nervous-system/';
- const CASES=[['sci_c3','C3 complete: no diaphragm, ventilator now'],['sci_c5','C5 complete: neurogenic shock, failing breathing'],['sci_c6','C6 complete: what is still working'],['asia_c','C6 incomplete (ASIA C)'],
-  ['central','Central cord syndrome (older adult, fall)'],['anterior','Anterior cord syndrome (after aortic surgery)'],['brown','Brown-Séquard (stab wound)'],['sci_t4','T4 complete with autonomic dysreflexia'],
-  ['sci_t10','T10 complete: sensory level at the umbilicus'],['hematoma','Spinal epidural haematoma (anticoagulated)'],['abscess','Spinal epidural abscess'],['mscc','Metastatic cord compression'],['conus','Conus medullaris (L1 burst fracture)'],['ces','Cauda equina syndrome']];
- const st=document.createElement('style');st.textContent=`#p-scen .scibox{font-size:13.5px;line-height:1.45;background:#f7f3ea;border-radius:8px;padding:8px 10px;margin:0 0 8px}#p-scen .scibox ul{margin:4px 0 0 18px;padding:0}#p-scen .scibox li{margin:2px 0}
-#p-scen a.chip.sci{text-decoration:none;display:inline-block}#p-scen a.chip.sci::after{content:" ↗";color:#1f8fa8}`;document.head.appendChild(st);
- const d=document.createElement('details');d.className='grp';d.dataset.g='sci';
- d.innerHTML=`<summary>Spinal cord injury<span class="cur"></span><span class="n">${CASES.length}</span></summary><div class="chips">
- <div class="scibox"><b>Why it opens another simulator:</b> this brain model stops at the brainstem, so each case opens in the <b>Nervous system simulator</b>, which has the 3D spinal cord, roots, dermatomes, cord cross-sections and the ASIA exam.
- <ul><li><b>Neurogenic shock</b> (injury at T6 or above): low BP <i>with bradycardia</i>, warm dry skin. Fluids, then norepinephrine; atropine or pacing for symptomatic bradycardia (suctioning can trigger it). Keep MAP 85 to 90 mmHg for 7 days.</li>
- <li><b>Spinal shock</b> is different: temporary loss of all reflexes and tone below the level (flaccid, areflexic) for days to weeks; it is not a blood pressure problem.</li>
- <li><b>Breathing:</b> C3, 4, 5 keep the diaphragm alive. C3 and above needs ventilation; C4 to C6 often tires over 24 to 72 h, so follow vital capacity and NIF and intubate early.</li>
- <li><b>Autonomic dysreflexia</b> (T6 and above, weeks later): sudden hypertension, pounding headache, flushing above the level, bradycardia. Sit up, loosen clothing, find the trigger (blocked catheter, bowel, skin), then nitrate or nifedipine if SBP stays over 150.</li>
- <li>Spinal motion restriction, urgent MRI and early decompression (within 24 h). High-dose methylprednisolone is not recommended routinely. DVT prophylaxis within 72 h.</li></ul></div>
- ${CASES.map(([id,l])=>`<a class="chip sci" href="${base}?case=${id}" target="_blank" rel="noopener">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</a>`).join('')}</div>`;
- const emg=host.querySelector('details.grp[data-g="emg"]');(emg||host.lastElementChild).after(d);
- let open;try{open=new Set(JSON.parse(localStorage.getItem('grpOpen')||'[]'))}catch(e){open=new Set()}if(open.has('sci'))d.open=true;
- d.addEventListener('toggle',()=>{let o;try{o=new Set(JSON.parse(localStorage.getItem('grpOpen')||'[]'))}catch(e){o=new Set()}if(d.open)o.add('sci');else o.delete('sci');localStorage.setItem('grpOpen',JSON.stringify([...o]))})})();
 </script>
 <script>/* ===== imaging.js: the Slice panel can look like a scan. Anatomy (the coloured cut), CT, DWI or FLAIR.
    Tissue gets the grey level it has on that scan, the skull shows white on CT, and the stroke shows the way it would at this time:
@@ -3917,6 +3901,40 @@ function slcKey(){const S=SC,lv=Object.keys(G).map(k=>G[k]&&G[k].visible?1:0).jo
   renderer.setRenderTarget(SLC.rt);renderer.setClearColor(0x000000,0);renderer.clear(true,true,true);renderAngio=()=>{};let err=null;try{_rs()}catch(e){err=e}renderAngio=ra;renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);renderer.autoClear=ac;if(err)console.warn(err)}
  const W=$('.stage').clientWidth,H=$('.stage').clientHeight;renderer.setViewport(0,0,W,H);SLC.quad.material.uniforms.map.value=SLC.rt.texture;const ac=renderer.autoClear;renderer.autoClear=false;renderer.render(SLC.scene,SLC.cam);renderer.autoClear=ac;
  renderAngio()}}
+</script>
+<script>/* ===== panel2.js: the side panel scrolls as one piece, so the Suggested views box scrolls out of the way instead of
+   leaving a small window under it. The tabs stay pinned at the top, and the Suggested views box can be folded. ===== */
+(()=>{const st=document.createElement('style');st.textContent=`
+.panel{overflow-y:auto!important;overscroll-behavior:contain}.panel>*{flex-shrink:0}
+.panel>.pane{overflow:visible!important;flex:none!important}
+.panel>.tabs{position:sticky;top:0;z-index:4;background:var(--panel)}
+#sugbox .sgfold{background:none!important;color:var(--ink)!important;border:1px solid light-dark(#cdb68c,#3a4d5c)!important;font-weight:600!important;font-size:12px!important;padding:4px 8px!important}
+#sugbox.sgf>*:not(.sgh){display:none!important}#sugbox.sgf .sgh{margin-bottom:0}`;document.head.appendChild(st);
+ let fold=localStorage.getItem('sugFold')==='1';
+ const add=()=>{const b=$('#sugbox');if(!b)return;const h=b.querySelector('.sgh');if(!h)return;b.classList.toggle('sgf',fold);let f=h.querySelector('.sgfold');
+  if(!f){f=document.createElement('button');f.type='button';f.className='sgfold';h.appendChild(f);f.onclick=e=>{e.stopPropagation();fold=!fold;localStorage.setItem('sugFold',fold?'1':'0');add()}}
+  f.textContent=fold?'▸ Show list':'▾ Fold';f.title=fold?'Show the suggested views':'Fold the suggested views to make room'};
+ const _r=sugRender;sugRender=function(){const r=_r.apply(this,arguments);add();return r};add()})();
+/* ===== every treatment says what it did: the action's own note goes into the banner, and treatments that change
+   the course without a before/after comparison (emergencies, tests, chronic drugs) still get a banner. ===== */
+const TIPX={hypo:'Shows why BP must not fall in acute stroke: the penumbra lives on collateral pressure, so a drop grows the core. Watch the orange penumbra turn red.',
+ ld:'A lumbar drain removes CSF from the lower back. Safe only for communicating hydrocephalus or a CSF leak; with a mass or blocked ventricles it can pull the brain down (herniation).',
+ aed:'Levetiracetam prevents or stops seizures, which raise metabolic demand and ICP. It treats a complication; it does not shrink the lesion.',
+ obs:'Watch and rescan: the right choice when the lesion is small, stable or slow growing. Compare the size on the timeline.',
+ ssri:'Treats behaviour and mood symptoms. It does not change the atrophy, so the brain picture stays the same.',
+ rivas:'Cholinesterase inhibitor: boosts acetylcholine for a modest, temporary lift in thinking. It does not stop the disease.',
+ abx:'Antibiotics prevent or treat infection. Watch for fever and meningitis signs rather than brain size.',
+ hc:'Stress-dose steroid replaces missing cortisol. Prevents adrenal crisis (low BP, low sodium, shock).',
+ rtp:'Graded return to activity: symptoms guide each step. The brain looks normal on imaging; recovery is functional.',
+ psh:'Paroxysmal sympathetic hyperactivity: treat with beta blocker, gabapentin and opioids to calm surges of HR, BP and fever.'};
+{const _tl=tlook;tlook=function(k){return _tl(k)||TIPX[k]||''}}
+let FXN=0;{const _fs=fxShow;fxShow=function(h){FXN++;return _fs(h)}}
+{const _iv=intervene;intervene=function(k){const S=SC;if(!S)return _iv(k);const nl=S.log.length,c0=FXN,t0=S.t;const r=_iv(k);if(!SC||(typeof AUTOJ!=="undefined"&&!AUTOJ))return r;
+ const msgs=SC.log.slice(nl).map(x=>x[1]).filter(Boolean);const btn=[...document.querySelectorAll('#ivs .iv')].find(b=>b.dataset.i===k);const name=TRN[k]||(btn?btn.textContent.trim():k);
+ const what=msgs.map(m=>m.startsWith(name+':')?m.slice(name.length+1).trim():m).join(' ');const ban=$('#fxBan');if(!ban)return r;
+ if(FXN>c0){if(what&&!ban.querySelector('.fxwhat')){const d=document.createElement('div');d.className='fxwhat';d.style.cssText='margin:2px 0 3px';d.textContent='What it does: '+what;const first=ban.firstElementChild;if(first)first.after(d)}}
+ else if(what||tlook(k)){const lk=tlook(k)||'';fxShow(`<div style="font-weight:700;margin-bottom:3px">${esc(name)} at ${esc(fmtT(t0))}</div><div class="fxwhat" style="margin-bottom:3px">${esc(what)}</div>${lk&&lk!==what?`<div style="color:#b9e8cf">${esc(lk)}</div>`:''}<div style="color:#9fc9b4;font-size:12px;margin-top:3px">Check the Clinical tab for vitals and the timeline to watch it play out.</div>`)}
+ return r}}
 </script>
 
 <script src="../nav.js" defer></script>
