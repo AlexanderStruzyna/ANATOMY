@@ -1,7 +1,7 @@
 // Floating diagrams: spinal cord cross-section (tracts, somatotopy, lesion overlay by syndrome) and the
 // brachial / lumbosacral plexus map (roots, trunks, divisions, cords, branches; affected parts lit up).
 // Both live in draggable, resizable popups and follow the loaded case.
-import {ROOTS, ri, NERVES} from './data.js?v=2';
+import {ROOTS, ri, NERVES} from './data.js?v=4';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -15,7 +15,7 @@ export function popup(id) {
   const small = () => innerWidth <= 640;
   let d = null;
   head.addEventListener('pointerdown', e => { if (e.target.closest('button') || small()) return; const r = p.getBoundingClientRect(); d = {x:e.clientX - r.left, y:e.clientY - r.top}; head.setPointerCapture(e.pointerId); head.style.cursor = 'grabbing'; });
-  head.addEventListener('pointermove', e => { if (!d) return; p.style.left = Math.max(0, Math.min(innerWidth - 80, e.clientX - d.x)) + 'px'; p.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - d.y)) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
+  head.addEventListener('pointermove', e => { if (!d) return; p.dataset.moved = 1; p.style.left = Math.max(0, Math.min(innerWidth - 80, e.clientX - d.x)) + 'px'; p.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - d.y)) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
   head.addEventListener('pointerup', () => { d = null; head.style.cursor = ''; });
   if (rsz) {
     let r = null;

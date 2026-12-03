@@ -2,13 +2,13 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=2';
+import {OrbitControls} from './OrbitControls.js?v=4';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
   map:'none', cut:{on:false, n:new THREE.Vector3(0, 0, -1), d:0}, pulses:[], hl:new Set(), muscleCol:null, see:0};
 export const LAYERS = [
-  {id:'skin', name:'Skin', on:true},
+  {id:'skin', name:'Skin', on:false},
   {id:'muscle', name:'Muscles', on:false},
   {id:'bone', name:'Skeleton', on:true},
   {id:'brain', name:'Brain and brainstem', on:true},
@@ -17,7 +17,7 @@ export const LAYERS = [
   {id:'plexus', name:'Plexuses', on:true},
   {id:'nerve', name:'Peripheral nerves', on:true},
   {id:'cranial', name:'Cranial nerves', on:true},
-  {id:'auto', name:'Autonomic (sympathetic chain, splanchnic)', on:false},
+  {id:'auto', name:'Autonomic (sympathetic chain, ganglia, splanchnic nerves, plexuses)', on:true},
   {id:'ramus', name:'Dorsal rami (back)', on:false},
 ];
 for (const l of LAYERS) S.layer[l.id] = l.on;
@@ -74,7 +74,7 @@ function mats() {
   MAT.pulseS = new THREE.MeshBasicMaterial({color:0xffd36b, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending, depthWrite:false});
   MAT.mark = new THREE.MeshBasicMaterial({color:0xff3b30, transparent:true, opacity:0.9, depthTest:false});
 }
-export const NCOL = {root:[1.0, 0.86, 0.36], spinal:[1.0, 0.8, 0.22], plexus:[1.0, 0.78, 0.12], nerve:[1.0, 0.8, 0.14], cranial:[1.0, 0.9, 0.42], auto:[0.55, 0.85, 0.4], ramus:[0.95, 0.78, 0.3], cut:[0.95, 0.85, 0.6]};
+export const NCOL = {root:[1.0, 0.86, 0.36], spinal:[1.0, 0.8, 0.22], plexus:[1.0, 0.78, 0.12], nerve:[1.0, 0.8, 0.14], cranial:[1.0, 0.9, 0.42], auto:[0.55, 0.85, 0.4], ramus:[0.95, 0.78, 0.3], cut:[0.95, 0.85, 0.6], gang:[0.92, 0.66, 0.5]};
 export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], dist:[0.55, 0.52, 0.5], demy:[0.95, 0.42, 0.75], comp:[1.0, 0.55, 0.1], dim:[0.3, 0.28, 0.25]};
 
 // ---------------- setup ----------------
@@ -107,9 +107,9 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=4')).json(); S.meta = meta;
   let res = null;
-  try { res = await fetch('ns.bin?v=2'); if (!res.ok) res = null; } catch (e) { res = null; }
+  try { res = await fetch('ns.bin?v=4'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
     onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -135,7 +135,7 @@ export async function load(onProgress) {
     S.parts.push(part); S.byId[p.id] = part;
   }
   build();
-  const N = await (await fetch('nerves.json?v=2')).json(); S.N = N;
+  const N = await (await fetch('nerves.json?v=4')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
 }
@@ -166,9 +166,15 @@ function tubeGeo(pts, r, tens = 0.35, seg) {
 export const GROUP_LAYER = {root:'root', spinal:'root', ramus:'ramus', plexus:'plexus', nerve:'nerve', cranial:'cranial', auto:'auto'};
 function buildNerves(N) {
   for (const d of N.nerves) {
-    const t = tubeGeo(d.pts, d.r);
+    const t = tubeGeo(d.pts, d.r, 0.35, d.ganglion ? 24 : 0);
+    if (d.ganglion) {   // fusiform swelling: taper the tube to closed ends
+      const p = t.g.attributes.position, rings = t.n + 1, rs = p.count / rings, v = new THREE.Vector3();
+      for (let i = 0; i < rings; i++) { const u = i / t.n, c = t.curve.getPointAt(u), k = Math.max(0.08, Math.sin(Math.PI * u)) ** 0.6;
+        for (let j = 0; j < rs; j++) { v.fromBufferAttribute(p, i * rs + j).sub(c).multiplyScalar(k).add(c); p.setXYZ(i * rs + j, v.x, v.y, v.z); } }
+      t.g.computeVertexNormals();
+    }
     const mesh = new THREE.Mesh(t.g, MAT.nerve); mesh.userData.nerve = d;
-    const ob = {d, mesh, curve:t.curve, len:t.len, n:t.n, base:NCOL[d.g] || NCOL.nerve, state:null, layer:GROUP_LAYER[d.g] || 'nerve'};
+    const ob = {d, mesh, curve:t.curve, len:t.len, n:t.n, base:d.ganglion ? NCOL.gang : NCOL[d.g] || NCOL.nerve, state:null, layer:GROUP_LAYER[d.g] || 'nerve'};
     S.nerves[d.k] = ob; S.nerveList.push(ob); root.add(mesh); paintNerve(ob);
     if (d.drg) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), MAT.drg); s.scale.set(0.28, 0.2, 0.2); s.position.copy(V3(d.drg)); s.userData.nerve = d; s.userData.drg = 1; ob.drg = s; root.add(s); }
   }
@@ -299,6 +305,24 @@ export function mark(pos, col = 0xff3b30, r = 0.7, pulse = true) {
   m.position.copy(pos); m.renderOrder = 30; m.userData.pulse = pulse; root.add(m); marks.push(m); return m;
 }
 export function clearMarks() { for (const m of marks) root.remove(m); marks.length = 0; }
+// standard exam points: small dots on the skin (list of {p:[x,y,z], col, sel})
+let dots = null;
+export function setDots(list) {
+  if (dots) { root.remove(dots); dots.traverse(o => o.geometry?.dispose()); dots = null; }
+  if (!list?.length) return;
+  dots = new THREE.Group(); const g = new THREE.SphereGeometry(0.55, 12, 8), gs = new THREE.SphereGeometry(0.75, 14, 10), mats = {};
+  for (const d of list) {
+    const key = d.col + (d.sel ? 's' : ''); const mt = mats[key] || (mats[key] = new THREE.MeshBasicMaterial({color:d.col, transparent:true, opacity:d.sel ? 1 : 0.9, depthTest:true}));
+    const m = new THREE.Mesh(d.sel ? gs : g, mt); m.position.set(d.p[0], d.p[1], d.p[2]); m.renderOrder = 25; dots.add(m);
+  }
+  root.add(dots);
+}
+// nearest skin vertex to a point: its dermatome, cutaneous nerve and distance attributes
+export function skinAttrNear(p) {
+  const a = S.skin.attr, q = S.skin.geo.attributes.position.array; let bi = 0, bd = Infinity;
+  for (let i = 0; i < q.length; i += 3) { const dx = q[i] - p[0], dy = q[i + 1] - p[1], dz = q[i + 2] - p[2], d = dx * dx + dy * dy + dz * dz; if (d < bd) { bd = d; bi = i / 3; } }
+  return {derm:a[bi * 3], cut:a[bi * 3 + 1], dist:a[bi * 3 + 2], side:q[bi * 3] < 0 ? 'R' : 'L'};
+}
 
 // ---------------- picking ----------------
 function hookPick() {

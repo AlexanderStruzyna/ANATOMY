@@ -13,5 +13,5 @@ for f in list(here.glob('*.js')) + [here / 'index.html']:
     s = f.read_text(); n = pat.sub(sub, s)
     n = re.sub(r"import\('/?(?:nervous-system/)?([\w-]+\.js)\?v=[\w.]+'\)", lambda m: f"import('./{m.group(1)}?v={v}')", n)
     if f.name == 'index.html': n = re.sub(r'src="(ui|nav)\.js(?:\?v=[\w.]+)?"', lambda m: f'src="{m.group(1)}.js?v={v}"', n)
-    n = re.sub(r"fetch\('(meta\.json|nerves\.json|ns\.bin)(?:\?v=[\w.]+)?'\)", lambda m: f"fetch('{m.group(1)}?v={v}')", n)
+    n = re.sub(r"fetch\('(meta\.json|nerves\.json|points\.json|ns\.bin)(?:\?v=[\w.]+)?'\)", lambda m: f"fetch('{m.group(1)}?v={v}')", n)
     if n != s: f.write_text(n); print('stamped', f.name)
