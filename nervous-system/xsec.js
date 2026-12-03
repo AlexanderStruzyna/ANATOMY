@@ -1,7 +1,7 @@
 // Floating diagrams: spinal cord cross-section (tracts, somatotopy, lesion overlay by syndrome) and the
 // brachial / lumbosacral plexus map (roots, trunks, divisions, cords, branches; affected parts lit up).
 // Both live in draggable, resizable popups and follow the loaded case.
-import {ROOTS, ri, NERVES} from './data.js?v=4';
+import {ROOTS, ri, NERVES} from './data.js?v=5';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
