@@ -18,10 +18,25 @@ export function reset(c = {}) {
   P.gfr = c.lab?.gfr ?? c.p?.gfr ?? (c.p?.gfrB ?? 100) * (c.p?.gfrT ?? 1);
   P.tbw = 42 + (c.p?.vol ?? 0); P.vol = c.p?.vol ?? 0;
   P.nae = P.na * P.tbw;
-  P.ua = Math.max(0, P.na - P.cl - P.hco3 - 2.5 * P.alb);           // unmeasured anions behind any starting gap
-  P.kb = P.k; P.pco2 = c.lab?.pco2 ?? (P.vent?.pco2 ?? 1.5 * P.hco3 + 8 + P.pco2Off);
-  P.uoH = []; P.uo = uoNow(); P.cum = 0; P.fluidIn = 0; P.log = [];
-  derive(); return P;
+  // unmeasured anions behind the starting gap: ketones, toxic alcohol acids, lactate, uraemic anions, or other
+  const raw = c.lab && 'cl' in c.lab ? Math.max(0, P.na - P.cl - P.hco3 - 2.5 * P.alb) : null, urem = Math.max(0, (P.bun - 30) / 18);
+  P.ketone = 0; P.tox = 0; P.uaX = P.uaX || 0;
+  const rest = raw == null ? 0 : Math.max(0, raw - Math.max(0, P.lac - 1) - urem - P.uaX);
+  if (P.ketoGen > 0) P.ketone = raw == null ? 12 : rest; else if (P.toxGen > 0) P.tox = raw == null ? 14 : rest; else P.uaX += rest;
+  P.ua = Math.max(0, P.lac - 1) + P.ketone + P.tox + urem + P.uaX;
+  P.kb = P.k; P.pco2 = c.lab?.pco2 ?? (P.vent?.pco2 ?? (P.hco3 < 24 ? Math.min(40, 1.5 * P.hco3 + 8) : 40 + 0.7 * (P.hco3 - 24)) + P.pco2Off);
+  P.uoH = []; P.cum = 0; P.fluidIn = 0; P.log = [];
+  // starting GFR from the case's targets unless given, and baselines so the first step reproduces the case vitals
+  const map0 = (P.sbp + 2 * P.dbp) / 3, perf0 = clamp((map0 - 45) / 25, 0.15, 1.05);
+  if (c.lab?.gfr == null) P.gfr = P.gfrB * P.gfrT * perf0 * (1 - 0.85 * P.obstr);
+  const bpVol = clamp(P.vol * 7, -45, 22);
+  P.sbp0 = P.sbp - bpVol + P.sepsis * 30 + P.bleed * 25; P.dbp0 = P.dbp - bpVol * 0.6 + P.sepsis * 22 + P.bleed * 15;
+  P.hr0 = P.hr + bpVol * 0.6 - P.sepsis * 18 - (P.k > 7.5 ? -28 : 0); P.spo20 = P.spo2 + Math.max(0, P.vol - 3) * 2.2;
+  P.rr0 = P.rr - Math.max(0, 22 - P.hco3) * 0.7 * (P.vent ? 0 : 1) - Math.max(0, P.vol - 3) * 1.5;
+  P.frac0 = P.frac; P.uE0 = P.uE;
+  P.uo = uoNow(); P.uo0 = P.uo;
+  // usual intake (drinking, feeds, maintenance) matches the starting losses unless the case says otherwise
+  if (P.wIn == null) P.wIn = 0.04 + P.uo0 / 1000; if (P.nIn == null) P.nIn = P.uo0 / 1000 * P.uE; derive(); return P;
 }
 function uoNow() {
   if (P.uoFix != null) return P.uoFix;
@@ -44,13 +59,14 @@ export function step(dtMin = 1) {
   P.gfr = clamp(P.gfr, 0, 160);
   // dialysis / CRRT clearances (L/h of plasma water cleared for small solutes)
   const dl = P.dial; let cl = 0, bath = {k:4, hco3:30, na:140}, uf = 0;
-  if (dl) { cl = dl.mode === 'hd' ? 12 : dl.mode === 'pd' ? 0.4 : (dl.eff || 2.0); bath = {k:dl.bk ?? (dl.mode === 'hd' ? 2 : 4), hco3:dl.bh ?? (dl.mode === 'hd' ? 35 : 32), na:dl.bn ?? 140}; uf = (dl.uf || 0) / 1000; }
+  if (dl && dl.left != null) { dl.left -= dtMin; if (dl.left <= 0) P.dial = null; }
+  if (dl) { P.uaX = Math.max(0, (P.uaX || 0) * (1 - h * 0.25)); cl = dl.mode === 'hd' ? 12 : dl.mode === 'pd' ? 0.4 : (dl.eff || 2.0); bath = {k:dl.bk ?? (dl.mode === 'hd' ? 2 : 4), hco3:dl.bh ?? (dl.mode === 'hd' ? 35 : 32), na:dl.bn ?? 140}; uf = (dl.uf || 0) / 1000; }
   // creatinine and urea (mg/dL; distribution 420 dL)
   P.cr += (P.prod * (1 + P.pigment * 0.5) - P.gfr * 0.6 * P.cr - cl * 10 * P.cr) / 420 * h;
   P.bun += (P.gu + P.bleed * 150 - P.gfr * 0.6 * P.fu * P.bun - cl * 10 * P.bun) / 420 * h;
   // potassium (mEq; effective distribution about 40 L because cells buffer)
   const renK = 3 * Math.pow(P.gfr / 100, 0.7) * P.aldo * P.kSec * Math.pow(P.kb / 4.2, 2) * (P.uoFix === 0 || P.obstr >= 1 ? 0 : 1);
-  const gutK = P.binder * 1.4 + P.giLoss * 0.04;
+  const gutK = P.binder * 6 + P.giLoss * 0.04;
   P.kb += (P.kIn + P.kLoad - renK - gutK - cl * (P.kb - bath.k)) / 40 * h;
   P.kb = clamp(P.kb, 1.2, 11);
   // shifts: insulin, beta-agonist, bicarbonate (each fades over hours)
@@ -66,14 +82,17 @@ export function step(dtMin = 1) {
   P.tox = Math.max(0, (P.tox || 0) + (P.toxGen - (P.tox || 0) * (cl ? cl / 6 : 0.05)) / 20 * h);
   const uremic = Math.max(0, (P.bun - 30) / 18) * (cl ? 0.7 : 1);
   P.ua = Math.max(0, P.lac - 1 + P.ketone + P.tox + uremic + (P.uaX || 0));
-  const hcl = P.acid + P.giLoss * 0.03 + (P.rta ? 0.4 : 0);
+  if (P.clResp) P.acid = -1.4 * clamp(-P.vol / 1.5, 0, 1) - (P.kb < 3.2 ? 0.3 : 0);
+  const hco3Ex = P.hco3 > 26 && P.vol > -1 && P.kb > 3.2 && P.gfr > 30 ? 1.2 * (P.hco3 - 26) : 0;
+  const hcl = hco3Ex + P.acid + P.giLoss * 0.03 + (P.rta ? 0.4 : 0);
   P.hco3 += (regen - 3 - hcl - (lacGen - lacClr) - (P.ketoGen * (P.ins > 0 ? 0 : 1) - ketoClr) - (P.toxGen) + cl * (bath.hco3 - P.hco3) * 0.6 + (P.alk || 0)) / 20 * h;
   P.hco3 = clamp(P.hco3, 3, 50);
   // water and sodium (Edelman): urine removes water with (Na+K) at uE mEq/L
+  if (P.dx === 'prerenal' && !P.hold) { const r = clamp((P.vol + 2) / 2, 0, 1); P.frac = P.frac0 + (0.012 - P.frac0) * r; }
   P.uo = uoNow();
   const uoL = P.uo / 1000 * h;
-  P.tbw += (-uoL - 0.04 * h - uf * h - P.giLoss / 1000 * h);
-  P.nae += (-uoL * P.uE - P.giLoss / 1000 * h * 60 - uf * h * P.na) + P.naDrift * P.tbw * h;
+  P.tbw += (P.wIn * h - uoL - 0.04 * h - uf * h - P.giLoss / 1000 * h);
+  P.nae += (P.nIn * h - uoL * P.uE - P.giLoss / 1000 * h * 60 - uf * h * P.na) + P.naDrift * P.tbw * h;
   if (cl) P.nae += (bath.na - P.na) * Math.min(1, cl * h / 42) * P.tbw;
   P.na = clamp(P.nae / P.tbw, 100, 185);
   // calcium, magnesium, phosphate
@@ -81,9 +100,10 @@ export function step(dtMin = 1) {
   P.ca += (P.caDrift - (P.phosLoad > 0 ? 0.06 * P.phosLoad : 0) + cl * 0.01 * (9.0 - P.ca)) * h;
   P.phos = clamp(P.phos, 0.8, 14); P.ca = clamp(P.ca, 4.5, 17);
   P.glu = clamp(P.glu + (P.gluDrift - (P.ins > 0 ? 60 : 0)) * h, 25, 1400);
+  if (P.ins > 0 && P.glu < 200) P.glu += (180 - P.glu) * Math.min(1, h);   // dextrose added per protocol
   if (P.ins > 0) P.ins -= dtMin;
   // PaCO2: ventilator or Winter's compensation (+ any primary respiratory problem)
-  const pc = P.vent ? P.vent.pco2 : clamp(1.5 * P.hco3 + 8 + P.pco2Off, 15, 110);
+  const pc = P.vent ? P.vent.pco2 : clamp((P.hco3 < 24 ? Math.min(40, 1.5 * P.hco3 + 8) : 40 + 0.7 * (P.hco3 - 24)) + P.pco2Off, 15, 110);
   P.pco2 += (pc - P.pco2) * Math.min(1, h / 0.3);
   // membrane stabilisation from calcium lasts 30-60 minutes
   if (P.membrane > 0) P.membrane -= dtMin;
@@ -132,7 +152,7 @@ export const ECG = {
 };
 // one ECG sample at phase f (0..1 of a beat)
 export function ecgAt(f, st) {
-  const g = (x, m, w, a) => a * Math.exp(-((x - m) / w) ** 2);
+  const g = (x, m, w, a) => a * Math.exp(-(((x - m) / w) ** 2));
   let wq = 0.012, ta = 0.22, tw = 0.05, pa = 0.12, qt = 0.42, ua = 0;
   if (st === 'peaked') { ta = 0.6; tw = 0.03; pa = 0.08; }
   if (st === 'wide') { wq = 0.035; ta = 0.55; tw = 0.045; pa = 0.02; }
