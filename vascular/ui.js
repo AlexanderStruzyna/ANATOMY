@@ -1,15 +1,15 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=3';
-import {INFO, infoFor} from './info.js?v=3';
-import {CASES, GROUPS, caseById} from './cases.js?v=3';
-import {DEV, DEV_GROUPS} from './devices.js?v=3';
-import {drawXsec, stopXsec} from './xsec.js?v=3';
-import {playDoppler, dopplerKind} from './audio.js?v=3';
-import {initTreat} from './treat.js?v=3';
-import {initQuiz} from './quiz.js?v=3';
-import {partInfo} from './parts.js?v=3';
-import {IMG, IMGV} from './images.js?v=3';
+import * as C from './core.js?v=5';
+import {INFO, infoFor} from './info.js?v=5';
+import {CASES, GROUPS, caseById} from './cases.js?v=5';
+import {DEV, DEV_GROUPS} from './devices.js?v=5';
+import {drawXsec, stopXsec} from './xsec.js?v=5';
+import {playDoppler, dopplerKind} from './audio.js?v=5';
+import {initTreat} from './treat.js?v=5';
+import {initQuiz} from './quiz.js?v=5';
+import {partInfo} from './parts.js?v=5';
+import {IMG, IMGV} from './images.js?v=5';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -48,8 +48,76 @@ const VIEWS = {
 };
 const VIEW_BTNS = ['body', 'brain', 'neck', 'chest', 'aorta', 'abdomen', 'pelvis', 'back', 'armR', 'handR', 'legs', 'footR'];
 export function goView(k) {
-  const v = VIEWS[k] || VIEWS.body; C.frameBox(v.b[0], v.b[1], v.d, k === 'body' ? 1.02 : 1.15);
+  const v = VIEWS[k] || VIEWS.body; C.frameBox(v.b[0], v.b[1], v.d, k === 'body' ? 1.02 : 1.15, k.startsWith('r_') && innerWidth > 640 ? 0.2 : 0);
   $$('#views .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); UI.view = k;
+  if (!k.startsWith('r_')) { UI.region = null; const rs = $('#regSel'); if (rs) rs.value = ''; if (UI.brainHidden) { UI.brainHidden = false; setLayerUI('brain', true); } }
+}
+
+// ---------------- regional close-ups ----------------
+// Zoomed views of small areas with every named small vessel and the anastomoses that link them. The card lists
+// the vessels as buttons; each opens its own info card, with a way back to the close-up.
+const REGIONS = {
+  face:{n:'Face', v:{b:[[-7.5, 142, 9], [1.5, 162, 21]], d:[-0.45, 0.08, 1]},
+    p:['The face is fed by the external carotid (facial, maxillary, superficial temporal) and, around the eyes and forehead, by the internal carotid through the ophthalmic artery. The two systems meet at the medial corner of the eye, where the angular artery joins the dorsal nasal artery.',
+      'That link lets blood flow backwards into the orbit and brain when the internal carotid is blocked, and it is why filler injected near the nose or glabella can travel into the retinal artery and cause blindness.',
+      'Danger triangle: the facial veins have few working valves and connect through the superior ophthalmic vein and the pterygoid plexus to the cavernous sinus. Infection from the upper lip and nose can spread there (cavernous sinus thrombosis: proptosis, eye palsies, fever).'],
+    k:['fac', 'angart', 'slab', 'ilab', 'lnas', 'dnas', 'supor', 'suptr', 'ophth', 'sta', 'tfac', 'maxa', 'infor', 'ialv', 'ment', 'bucc', 'masst', 'dtemp', 'facv', 'dfacv', 'ptpl', 'supv', 'sov', 'cav', 'rmv']},
+  nose:{n:'Nose and Little\'s area', v:{b:[[-3.5, 146, 13], [0.5, 155, 21]], d:[-1, 0.12, 0.35]},
+    p:['Kiesselbach plexus (Little\'s area) on the front of the septum is where five arteries meet: the anterior ethmoidal (ophthalmic, internal carotid), the sphenopalatine and greater palatine (maxillary, external carotid), the septal branch of the superior labial (facial), and often the posterior ethmoidal.',
+      'About 90% of nosebleeds start here and stop with 10 to 15 minutes of firm pressure on the soft nose, leaning forward. Posterior bleeds come from the sphenopalatine artery, run down the throat and may need a posterior pack, ligation or embolisation.',
+      'Ethmoidal bleeds are internal carotid territory, so they are not embolised; they are tied through the orbit instead.'],
+    k:['sept', 'sphp', 'gpal', 'aeth', 'peth', 'slab', 'lnas', 'angart', 'dnas', 'maxa', 'ophth']},
+  ear:{n:'Ear', v:{b:[[-9, 147, 3], [-3, 159, 15]], d:[-1, 0.08, 0.2]},
+    p:['The outer ear is supplied by the posterior auricular artery (main supply) and the anterior auricular branches of the superficial temporal artery, which join around the rim. The ear canal and the outer drum get the deep auricular artery.',
+      'The middle ear has a ring of small arteries: anterior tympanic (maxillary), stylomastoid (posterior auricular, with the facial nerve) and branches of the middle meningeal artery.',
+      'The inner ear is different: the labyrinthine artery comes from the brain\'s own circulation (usually AICA) and is an end artery. Blocking it causes sudden deafness and vertigo, which can be the first sign of a posterior circulation stroke.',
+      'The mastoid emissary vein links the scalp to the sigmoid sinus, so mastoiditis can cause sinus thrombosis, and bruising behind the ear (Battle sign) points to a skull base fracture.'],
+    k:['pauri', 'aurb', 'aaur', 'sta', 'daur', 'atym', 'stym', 'laby', 'aica', 'mma', 'paurv', 'mastem', 'sig', 'ej', 'rmv']},
+  hip:{n:'Right hip', v:{b:[[-16, 72, -1], [-3, 92, 14]], d:[-0.6, 0.12, 1]},
+    p:['The femoral head in adults is fed mainly by the retinacular arteries, which run up the back and top of the femoral neck under the synovium from the deep branch of the medial circumflex femoral artery. The lateral circumflex supplies the front, and the artery of the ligamentum teres (from the obturator) adds only a little.',
+      'A displaced intracapsular neck fracture tears the retinacular vessels, so the head can die (avascular necrosis). That is why these fractures are often replaced (hemiarthroplasty) rather than fixed in older patients.',
+      'Two anastomoses surround the hip: the trochanteric (superior and inferior gluteal plus both circumflex arteries) and the cruciate behind the upper femur (inferior gluteal, both circumflex, first perforating). They join the internal iliac to the femoral system and can bypass a blocked iliac or femoral artery.'],
+    k:['cfa', 'pfa', 'mcfa', 'lcfa', 'lcfaa', 'lcfat', 'retin', 'ligt', 'obt', 'sglut', 'iglut', 'troch', 'cruc', 'perf1', 'sfa', 'cfv', 'gsv']},
+  knee:{n:'Right knee', v:{b:[[-13, 30, -2], [-1, 53, 12]], d:[-0.45, 0.06, 1]},
+    p:['Five genicular arteries leave the popliteal artery behind the knee: superior lateral, superior medial, middle, inferior lateral and inferior medial. With the descending genicular from the femoral artery and the anterior tibial recurrent from below, they form the patellar (circumpatellar) anastomosis.',
+      'This network is too small to keep the leg alive if the popliteal artery is torn. Knee dislocations injure the popliteal artery in up to a third of cases, so check the ankle-brachial index (below 0.9 needs imaging) even if foot pulses are present.',
+      'The middle genicular artery supplies the cruciate ligaments, which is why an ACL tear gives a quick, tense haemarthrosis. The gastrocnemius veins are a common site of calf DVT.'],
+    k:['pop', 'slg', 'smg', 'mgen', 'ilg', 'img', 'dgen', 'saphb', 'patring', 'atrec', 'ptrec', 'cfib', 'sural', 'popv', 'gastv', 'gsv', 'ssv']},
+  ankle:{n:'Right ankle and foot', v:{b:[[-13, -0.5, 0], [-3, 12, 19]], d:[-0.7, 0.45, 1]},
+    p:['Three arteries reach the foot: the anterior tibial (becoming the dorsalis pedis), the posterior tibial (becoming the plantar arteries) and the fibular (peroneal), which ends in a perforating branch and the lateral calcaneal artery.',
+      'Malleolar networks join them around each ankle bone, and the deep plantar branch of the dorsalis pedis joins the lateral plantar artery to close the plantar arch. This is why one good tibial artery can keep a foot alive, and why a dorsalis pedis pulse can be felt even when the anterior tibial is blocked (the fibular perforating branch takes over).',
+      'Bypass surgery for critical limb ischaemia aims for the angiosome: the artery that feeds the area of the ulcer (heel: posterior tibial and fibular calcaneal branches; dorsum: dorsalis pedis).'],
+    k:['ata', 'dpa', 'pta', 'pera', 'almal', 'ammal', 'perfp', 'mcalc', 'lcalc', 'ltars', 'arcua', 'fdma', 'mpl', 'lpl', 'dvarch', 'gsv', 'ssv']},
+  wrist:{n:'Right wrist and hand', v:{b:[[-32, 72, 7], [-21, 86, 18]], d:[-0.2, 0.05, 1]},
+    p:['The radial and ulnar arteries join twice in the palm: the superficial palmar arch (mainly ulnar, closed by the superficial palmar branch of the radial) and the deep palmar arch (mainly radial, entering the palm from the back between the first two metacarpals). On the carpal bones they also form small palmar and dorsal carpal arches.',
+      'The superficial arch is incomplete in a fair number of people, so check ulnar filling (modified Allen test or ultrasound) before a radial arterial line, and never cannulate both forearm arteries on one side.',
+      'In the anatomical snuffbox the radial artery crosses the scaphoid. The scaphoid is fed from its far end, so a fracture through its waist can leave the near (proximal) pole without blood and it can die.'],
+    k:['rad', 'uln', 'radsn', 'spbr', 'spa_arch', 'dpa_arch', 'dcarp', 'pcarp', 'aint', 'pint', 'dig1', 'dig2', 'ceph', 'bas', 'dvnh']},
+};
+for (const [k, r] of Object.entries(REGIONS)) VIEWS['r_' + k] = {n:r.n, b:r.v.b, d:r.v.d};
+const regionKey = (k, s = 'R') => S.vk[k + '_' + s] ? k + '_' + s : S.vk[k] ? k : null;
+function setLayerUI(id, v) { C.setLayer(id, v); const cb = $('#layer-' + id); if (cb) cb.checked = v; }
+function regionCard(id) {
+  const r = REGIONS[id]; if (!r) return;
+  UI.region = id; goView('r_' + id);
+  // the brain hides the small face and ear vessels: tuck it away in head close-ups, put it back when leaving
+  const head = ['face', 'nose', 'ear'].includes(id);
+  if (head && S.layer.brain) { UI.brainHidden = true; setLayerUI('brain', false); }
+  if (!head && UI.brainHidden) { UI.brainHidden = false; setLayerUI('brain', true); }
+  if (S.see === 0) { C.setSee(2); syncSkin(); }
+  const eb = popup('popI', 'Close-up: ' + r.n);
+  const keys = r.k.map(k => regionKey(k)).filter(Boolean);
+  eb.innerHTML = r.p.map(t => `<p>${esc(t)}</p>`).join('') + '<p class="small">Tap a vessel to read about it:</p>';
+  const list = h('div', {class:'bar chips'});
+  for (const k of keys) { const ob = S.vk[k]; const b = h('button', {class:'btn sm ' + ob.kind}, esc(shortName(ob.name))); b.onclick = () => { C.setHighlight([k]); infoCard(ob, null, false); }; list.appendChild(b); }
+  eb.appendChild(list);
+  const row = h('div', {class:'bar'});
+  row.appendChild(toolBtn('Highlight all of these', null, () => C.setHighlight(keys)));
+  row.appendChild(toolBtn('Clear highlight', null, () => C.setHighlight(UI.caseHl || [])));
+  row.appendChild(toolBtn('Reset view', null, () => goView('r_' + id)));
+  eb.appendChild(row);
+  const sel = $('#regSel'); if (sel) sel.value = id;
+  if (innerWidth <= 640) $('#popI').classList.add('min');   // phones: show the close-up first; the card opens from its header
 }
 
 // ---------------- labels ----------------
@@ -71,6 +139,7 @@ const LBL = {
   legs:['cfa_R', 'sfa_L', 'pop_R', 'ata_L', 'pta_R', 'dpa_L', 'fv_L', 'popv_R', 'gsv_L', 'ssv_R'],
   footR:['dpa_R', 'pta_R', 'lpl_R', 'mpl_R', 'ata_R', 'pera_R', 'gsv_R', 'ssv_R', 'arcua_R', 'dvarch_R', 'latmv_R'],
 };
+for (const [id, r] of Object.entries(REGIONS)) LBL['r_' + id] = r.k.flatMap(k => [k + '_R', k]);
 const labelEls = {};
 const shortName = n => n.replace(/^(Right|Left) /, '').replace(/ \(.*\)/, '').replace(/^./, c => c.toUpperCase());
 function updLabels() {
@@ -95,6 +164,8 @@ function toolBtn(label, pressed, fn, title) { const b = h('button', {class:'btn'
 function buildTools() {
   const vb = $('#views');
   for (const k of VIEW_BTNS) { const b = h('button', {class:'btn', 'data-v':k}, VIEWS[k].n); b.onclick = () => goView(k); vb.appendChild(b); }
+  const rs = h('select', {id:'regSel', 'aria-label':'Regional close-up'}, '<option value="">🔍 Close-ups…</option>' + Object.entries(REGIONS).map(([k, r]) => `<option value="${k}">${esc(r.n)}</option>`).join(''));
+  rs.onchange = () => { if (rs.value) regionCard(rs.value); }; vb.appendChild(rs);
   const t = $('#tools');
   
   const sb = toolBtn(skinNames[S.see], null, () => { C.setSee((S.see + 2) % 3); syncSkin(); }); sb.id = 'skinBtn'; t.appendChild(sb);
@@ -162,6 +233,7 @@ function infoCard(ob, point, fly = true) {
   row.appendChild(toolBtn(ob.kind === 'a' ? 'Show what it feeds' : 'Show what drains into it', null, () => { const set = treeOf(ob); C.setHighlight([...set]); }));
   row.appendChild(toolBtn('Best view', null, () => focusVessel(ob)));
   row.appendChild(toolBtn('Clear highlight', null, () => C.setHighlight(UI.caseHl || [])));
+  if (UI.region && REGIONS[UI.region].k.some(k => regionKey(k) === ob.k)) row.appendChild(toolBtn('← ' + REGIONS[UI.region].n + ' close-up', null, () => regionCard(UI.region)));
   eb.appendChild(row);
   if (fly) focusVessel(ob);
 }
@@ -484,12 +556,12 @@ function vesselBtn(ob) {
 // ---------------- about ----------------
 function renderAbout() {
   $('#p-about').innerHTML = `<h2>About</h2>
-  <p>A teaching model of the whole circulation for ICU, NP and nursing study. It is not a medical device and must not guide real patient care.</p>
+  <p>A teaching model of the whole circulation for exam review and clinical study. It is not a medical device and must not guide real patient care.</p>
   <h3>What is real and what is drawn</h3>
   <p>The aorta and its branches to the iliac arteries, the venae cavae, brachiocephalic, jugular, subclavian, renal and iliac veins, the splenic and superior mesenteric veins, the pulmonary arteries and veins, the coronary vessels, heart, lungs, abdominal organs, brain, skin and skeleton are real 3D meshes from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan), decimated and packed for the web.</p>
   <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. The second set of branches (intercostal, lumbar, spinal, visceral, pelvic, hip, knee, shoulder, forearm, face and skull vessels, the azygos system, portal tributaries, dural sinuses and bridging veins) is drawn the same way. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colours, disease changes and devices are modelled for teaching.</p>
   <h3>Images</h3><p>Clinical images are figures from open-access articles in PubMed Central found through NLM Open-i, used under their Creative Commons licences; the authors, journal and licence are shown under each image with a link to the article.</p>
-  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: 48 vascular emergencies and clinic problems.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: CCRN-style questions with rationales.</li></ul>`;
+  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: 48 vascular emergencies and clinic problems.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: Exam review questions with rationales.</li></ul>`;
 }
 
 // ---------------- tabs, full view, drawer ----------------

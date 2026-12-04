@@ -39,4 +39,36 @@
   }
   else if (host) { nav.classList.add('inl', 'left'); host.appendChild(nav); }
   else (document.body || document.documentElement).appendChild(nav);
+  // Always reachable: whenever the menu button above is scrolled away, hidden with its panel, covered or off screen,
+  // a small floating "Simulators" button appears in the top corner and opens the same menu.
+  const fl = document.createElement('button'); fl.id = 'simnavfl'; fl.type = 'button'; fl.title = 'Simulators and home';
+  fl.setAttribute('aria-label', 'Simulators and home'); fl.innerHTML = '🏠 <span>Simulators</span>';
+  const fst = document.createElement('style');
+  fst.textContent = `#simnavfl{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:10000;display:none;
+background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radius:20px;padding:6px 11px;font:13.5px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#simnavfl.on{display:block}@media(max-width:600px){#simnavfl span{display:none}#simnavfl{padding:7px 10px;font-size:16px}}
+#simnav.float{position:fixed!important;top:calc(46px + env(safe-area-inset-top,0px))!important;right:8px!important;left:auto!important;z-index:10001;width:0;height:0}
+#simnav.float>button{display:none}#simnav.float .m{top:0;right:0;left:auto}`;
+  document.head.appendChild(fst); document.body.appendChild(fl);
+  const home = { parent: nav.parentNode, next: nav.nextSibling };
+  const shown = () => {
+    if (nav.classList.contains('float')) return false;
+    const r = btn.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom < 2 || r.top > innerHeight - 2 || r.right < 2 || r.left > innerWidth - 2) return false;
+    const el = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
+    return !!el && (btn.contains(el) || el === btn);
+  };
+  const check = () => { fl.classList.toggle('on', !shown() || nav.classList.contains('float')); };
+  fl.onclick = e => {
+    e.stopPropagation();
+    if (nav.classList.contains('float') && nav.classList.contains('on')) { close(); return; }
+    nav.classList.add('float', 'on'); document.body.appendChild(nav); btn.setAttribute('aria-expanded', true); check();
+  };
+  const close = () => {
+    nav.classList.remove('on'); btn.setAttribute('aria-expanded', false);
+    if (nav.classList.contains('float')) { nav.classList.remove('float'); home.parent.insertBefore(nav, home.next && home.next.parentNode === home.parent ? home.next : null); }
+    check();
+  };
+  document.addEventListener('click', e => { if (!nav.contains(e.target) && e.target !== fl && !fl.contains(e.target)) close(); }, true);
+  addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 800); setTimeout(check, 300);
 })();

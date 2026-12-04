@@ -1,18 +1,18 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=6';
-import * as Ph from './phys.js?v=6';
-import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=6';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=6';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=6';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=6';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=6';
-import {MEDS} from './meds.js?v=6';
-import {IMG} from './images.js?v=6';
-import {initTreat, treatTick, treatState, giveHint} from './treat.js?v=6';
-import {initVentConsole, openVentConsole} from './ventui.js?v=6';
-import {lookFor} from './focus.js?v=6';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=6';
-import {initAlveoli, openAlveoli} from './alv.js?v=6';
+import * as C from './core.js?v=8';
+import * as Ph from './phys.js?v=8';
+import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=8';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=8';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=8';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=8';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=8';
+import {MEDS} from './meds.js?v=8';
+import {IMG} from './images.js?v=8';
+import {initTreat, treatTick, treatState, giveHint} from './treat.js?v=8';
+import {initVentConsole, openVentConsole} from './ventui.js?v=8';
+import {lookFor} from './focus.js?v=8';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=8';
+import {initAlveoli, openAlveoli} from './alv.js?v=8';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -544,7 +544,7 @@ function renderExplore() {
 }
 function renderAbout() {
   $('#p-about').innerHTML = `<h2>About this simulator</h2>
-  <p>Real 3D anatomy with a working physiology model, built for ICU nurses, NPs and students. Educational only: not for clinical decisions.</p>
+  <p>Real 3D anatomy with a working physiology model, built for clinical exam review and study. Educational only: not for clinical decisions.</p>
   <h3>What is real and what is modelled</h3>
   <ul><li>Lungs (5 lobes), trachea and bronchial tree, pulmonary arteries and veins, heart and great vessels, diaphragm, ribs, spine and breathing muscles are BodyParts3D meshes (scan-based anatomy), © The Database Center for Life Science, CC BY-SA 2.1 Japan; decimated, re-centred and packed for the web.</li>
   <li>The pleural spaces were built from the lobes. Tubes, drains, needles, lines, clots and disease patterns (consolidation, oedema, collapse, fluid) are drawn on top of the real anatomy.</li>
