@@ -1,14 +1,14 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=4';
-import {INFO} from './parts.js?v=4';
-import {CASES, GROUPS, caseById} from './cases.js?v=4';
-import {TX, DEV} from './tx.js?v=4';
-import {IMG} from './images.js?v=4';
-import {initTreat} from './treat.js?v=4';
-import {initQuiz} from './quiz.js?v=4';
-import {DEPTH} from './casedepth.js?v=4';
-import {wallPanel, SEG_OF} from './wall.js?v=4';
+import * as C from './core.js?v=5';
+import {INFO} from './parts.js?v=5';
+import {CASES, GROUPS, caseById} from './cases.js?v=5';
+import {TX, DEV} from './tx.js?v=5';
+import {IMG} from './images.js?v=5';
+import {initTreat} from './treat.js?v=5';
+import {initQuiz} from './quiz.js?v=5';
+import {DEPTH} from './casedepth.js?v=5';
+import {wallPanel, SEG_OF} from './wall.js?v=5';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -22,21 +22,21 @@ const L = () => S.lm;
 const VIEWS = {
   abd:{n:'Front', f:() => C.frameBox([-13, 80, 2], [13, 120, 20], [0, 0.05, 1], 1.0)},
   mouth:{n:'Mouth', f:() => C.frameBox(L().mand_lo.map((x, i) => x - [1, 1, 2][i]), L().max_hi.map((x, i) => x + [1, 0, 0][i]), [0.75, 0.1, 0.65], 1.15)},
-  eso:{n:'Oesophagus', f:() => C.frameBoxCut([-4, 114, 4], [5, 144, 14], [0.85, 0.05, 0.5], 1.0), hide:['heart']},
-  gej:{n:'GE junction', f:() => C.framePoint(L().gej, 4.5, [0.3, -0.1, 1]), hide:['liv', 'heart', 'lung']},
-  sto:{n:'Stomach', f:() => C.frameBoxCut([-4, 105, 7], [12, 120, 20], [0.1, 0.15, 1], 1.0), hide:['liv']},
-  duo:{n:'Duodenum', f:() => C.framePoint(L().d2, 6.5, [-0.1, 0.1, 1]), hide:['liv', 'col', 'sto', 'gb']},
-  sb:{n:'Small bowel', f:() => C.frameBox([-10, 82, 9], [11, 106, 19], [0, 0, 1], 1.0), hide:['col', 'perit_omen']},
-  col:{n:'Colon', f:() => C.frameBox([-12, 82, 5], [12, 110, 20], [0, 0, 1], 1.0), hide:['jej', 'ile']},
-  app:{n:'Appendix', f:() => C.framePoint(L().app, 4.5, [-0.4, 0, 1]), hide:['ile']},
-  rec:{n:'Rectum', f:() => C.frameBoxCut([-4, 74, 1], [4, 90, 10], [0.9, -0.1, 0.4], 1.0)},
-  liv:{n:'Liver', f:() => C.frameBoxCut([-12.5, 103, 4], [8.5, 121, 20], [-0.15, 0.2, 1], 0.95)},
-  livu:{n:'Liver from below', f:() => C.frameBoxCut([-12, 103, 4], [8, 114, 20], [-0.1, -0.75, 0.65], 0.95), hide:['col', 'sto', 'duo']},
-  gb:{n:'Gallbladder and ducts', f:() => C.framePoint(L().hilum, 5.5, [-0.25, -0.2, 1]), hide:['liv', 'col', 'sto']},
-  panc:{n:'Pancreas', f:() => C.framePoint(L().pb.map((x, i) => i === 0 ? x - 1.5 : x), 8, [0, 0.25, 1]), hide:['sto', 'col', 'liv', 'jej']},
-  portal:{n:'Portal system', f:() => C.frameBoxCut([-9, 98, 6], [9, 120, 18], [0, 0.1, 1], 0.95), hide:['sto', 'col', 'liv', 'jej', 'ile', 'duo', 'pan']},
-  sma:{n:'Gut arteries', f:() => C.frameBoxCut([-10, 86, 6], [10, 112, 18], [0, 0.1, 1], 0.95), hide:['sto', 'col', 'jej', 'ile', 'pan', 'duo', 'liv']},
-  spl:{n:'Spleen', f:() => C.framePoint(L().spl, 6, [1, 0.1, 0.5])},
+  eso:{n:'Oesophagus', f:() => C.frameBoxCut([-4, 114, 4], [5, 144, 14], [0.85, 0.05, 0.5], 1.0), hide:['heart'], iso:{orgs:['eso', 'sto'], outline:['eso']}},
+  gej:{n:'GE junction', f:() => C.framePoint(L().gej, 4.5, [0.3, -0.1, 1]), hide:['liv', 'heart', 'lung'], iso:{orgs:['eso', 'sto'], outline:['eso', 'sto']}},
+  sto:{n:'Stomach', f:() => C.frameBoxCut([-4, 105, 7], [12, 120, 20], [0.1, 0.15, 1], 1.0), hide:['liv'], iso:{orgs:['sto', 'eso', 'duo'], outline:['sto']}},
+  duo:{n:'Duodenum', f:() => C.framePoint(L().d2, 6.5, [-0.1, 0.1, 1]), hide:['liv', 'col', 'sto', 'gb'], iso:{orgs:['duo', 'pan', 'sto', 'gb'], layers:['liver', 'panc'], outline:['duo']}},
+  sb:{n:'Small bowel', f:() => C.frameBox([-10, 82, 9], [11, 106, 19], [0, 0, 1], 1.0), hide:['col', 'perit_omen'], iso:{orgs:['jej', 'ile', 'duo'], outline:['jej', 'ile']}},
+  col:{n:'Colon', f:() => C.frameBox([-12, 82, 5], [12, 110, 20], [0, 0, 1], 1.0), hide:['jej', 'ile'], iso:{orgs:['col', 'app', 'rec', 'ile'], outline:['col']}},
+  app:{n:'Appendix', f:() => C.framePoint(L().app, 4.5, [-0.4, 0, 1]), hide:['ile'], iso:{orgs:['app', 'col', 'ile'], layers:['art'], outline:['app']}},
+  rec:{n:'Rectum', f:() => C.frameBoxCut([-4, 74, 1], [4, 90, 10], [0.9, -0.1, 0.4], 1.0), iso:{orgs:['rec', 'col'], classes:['floor'], outline:['rec']}},
+  liv:{n:'Liver', f:() => C.frameBoxCut([-12.5, 103, 4], [8.5, 121, 20], [-0.15, 0.2, 1], 0.95), iso:{orgs:['liv', 'gb', 'ivc'], layers:['liver', 'vein'], outline:['liv']}},
+  livu:{n:'Liver from below', f:() => C.frameBoxCut([-12, 103, 4], [8, 114, 20], [-0.1, -0.75, 0.65], 0.95), hide:['col', 'sto', 'duo'], iso:{orgs:['liv', 'gb', 'duo', 'pan'], layers:['liver', 'portal'], outline:['liv']}},
+  gb:{n:'Gallbladder and ducts', f:() => C.framePoint(L().hilum, 5.5, [-0.25, -0.2, 1]), hide:['liv', 'col', 'sto'], iso:{orgs:['gb', 'duo', 'pan'], layers:['liver'], outline:['gb']}},
+  panc:{n:'Pancreas', f:() => C.framePoint(L().pb.map((x, i) => i === 0 ? x - 1.5 : x), 8, [0, 0.25, 1]), hide:['sto', 'col', 'liv', 'jej'], iso:{orgs:['pan', 'duo', 'spl'], layers:['liver', 'panc'], outline:['pan']}},
+  portal:{n:'Portal system', f:() => C.frameBoxCut([-9, 98, 6], [9, 120, 18], [0, 0.1, 1], 0.95), hide:['sto', 'col', 'liv', 'jej', 'ile', 'duo', 'pan'], iso:{orgs:['spl', 'ivc'], layers:['portal', 'vein'], outline:[]}},
+  sma:{n:'Gut arteries', f:() => C.frameBoxCut([-10, 86, 6], [10, 112, 18], [0, 0.1, 1], 0.95), hide:['sto', 'col', 'jej', 'ile', 'pan', 'duo', 'liv'], iso:{orgs:[], classes:['art'], layers:['art'], outline:[]}},
+  spl:{n:'Spleen', f:() => C.framePoint(L().spl, 6, [1, 0.1, 0.5]), iso:{orgs:['spl', 'pan', 'sto'], outline:['spl']}},
   back:{n:'Back', f:() => C.frameBox([-13, 80, 0], [13, 122, 20], [0, 0.05, -1], 1.0)},
   chest:{n:'Chest', f:() => C.frameBox([-10, 108, 0], [10, 146, 20], [0, 0, 1], 1.0)},
   groin:{n:'Groin', f:() => C.framePoint([-6.5, 85, 14], 7, [-0.3, -0.1, 1])},
@@ -46,6 +46,7 @@ let curView = 'abd';
 export function goView(k, keepHidden) {
   const v = VIEWS[k] || VIEWS.abd; curView = k;
   if (!keepHidden) setHidden(v.hide || []);
+  UI.pin = null; if (v.iso && S.isoOn !== false) C.setFocus(v.iso.orgs, [], v.iso); else C.setFocus(null);
   v.f(); $$('#views .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k));
   const hb = $('#hidChip'); if (hb) hb.style.display = S.hidden.size ? '' : 'none';
 }
@@ -61,8 +62,10 @@ function buildTools() {
   t.appendChild(tb(skinNames[S.see], null, b => { C.setSee((S.see + 1) % 3); b.textContent = skinNames[S.see]; }, 'Skin starts off; tap to show it solid or see-through', 'skinBtn'));
   t.appendChild(tb('See inside', false, b => { C.setGlass(!S.glass); UI.glassUser = S.glass; b.setAttribute('aria-pressed', S.glass); }, 'Make the gut, liver and pancreas see-through to look into the lumen'));
   t.appendChild(tb('Liver segments', false, b => { C.setSegments(!S.segMode); b.setAttribute('aria-pressed', S.segMode); if (S.segMode) { goView('liv'); look('<b>Couinaud segments:</b> I caudate, II and III left lateral, IV medial (quadrate), V and VIII right anterior, VI and VII right posterior. Each has its own portal triad; hepatic veins run between them. Segment borders here are approximate.'); } }, 'Colour the eight Couinaud segments'));
+  t.appendChild(tb('🔍 Isolate', true, b => { S.isoOn = S.isoOn === false; b.setAttribute('aria-pressed', S.isoOn); goView(curView); }, 'Views and selections show their organs on their own; turn off to always see everything', 'isoBtn'));
+  t.appendChild(tb('Surroundings: hidden', null, b => { S.isoMode = S.isoMode === 'ghost' ? 'hide' : 'ghost'; b.textContent = 'Surroundings: ' + (S.isoMode === 'ghost' ? 'faint' : 'hidden'); if (S.focus) { const F = S.focus; C.setFocus([...F.orgs], [...F.keys], {layers:[...F.layers], classes:[...F.classes], mode:S.isoMode}); } }, 'When something is isolated, hide everything else or keep it as faint glass', 'ctxBtn'));
   t.appendChild(tb('Labels', true, b => { UI.labelsOn = !UI.labelsOn; b.setAttribute('aria-pressed', UI.labelsOn); }));
-  t.appendChild(tb('Peristalsis', true, b => { S.peri = S.peri ? 0 : (UI.case?.peri ?? 1); b.setAttribute('aria-pressed', !!S.peri); }, 'Show the waves of muscle contraction'));
+  t.appendChild(tb('〰 Peristalsis', false, b => periDemo(b), 'Watch waves of contraction push contents along the gut', 'periBtn'));
   t.appendChild(tb('🍽 Follow a meal', false, b => meal(b), 'Watch a bite of food travel from mouth to anus, with what happens at each stop', 'mealBtn'));
   const cut = document.createElement('span'); cut.className = 'cutbox';
   cut.innerHTML = `<select id="cutK" aria-label="Slice"><option value="">No slice</option><option value="cor">Coronal slice</option><option value="ax">Axial slice</option><option value="sag">Sagittal slice</option></select><input type="range" id="cutP" min="0" max="1" step="0.005" value="0.5" aria-label="Slice position" style="display:none">`;
@@ -70,7 +73,7 @@ function buildTools() {
   const upd = () => { const k = $('#cutK').value; $('#cutP').style.display = k ? '' : 'none'; if (!k) return C.setCut(null); const r = cutRange(k); C.setCut(k, r[0] + (r[1] - r[0]) * (+$('#cutP').value)); };
   $('#cutK').onchange = () => { $('#cutP').value = $('#cutK').value === 'cor' ? 0.55 : 0.5; upd(); }; $('#cutP').oninput = upd;
   for (const bar of [v, t]) bar.addEventListener('wheel', e => { if (bar.scrollWidth > bar.clientWidth + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { bar.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
-  const hc = tb('Show hidden organs', null, () => setHidden([]), 'Some views hide the organs in front; tap to bring them back', 'hidChip'); hc.style.display = 'none'; t.appendChild(hc);
+  const hc = tb('Show hidden organs', null, () => { setHidden([]); C.setFocus(null); }, 'Some views hide the organs in front; tap to bring them back', 'hidChip'); hc.style.display = 'none'; t.appendChild(hc);
 }
 
 // ---------------- follow a meal ----------------
@@ -153,6 +156,13 @@ function meal(b) {
   });
   mealCur = -1;
 }
+function periDemo(b) {
+  UI.periOn = !UI.periOn; b.setAttribute('aria-pressed', UI.periOn);
+  if (!UI.periOn) { S.peri = UI.case?.peri ?? 0.6; C.setFocus(null); goView('abd'); $('#look').classList.remove('on'); return; }
+  S.peri = Math.max(1, UI.case?.peri ?? 1); setHidden([]); C.setGlass(false);
+  C.setFocus(null, null, {classes:['gut'], outline:[]}); C.frameBox([-10, 84, 6], [11, 104, 19], [0.1, 0.15, 1], 0.85);
+  look('<b>Peristalsis:</b> dark red rings are circular muscle squeezing; the wall just ahead relaxes, so contents move on (myenteric plexus). Slow waves: about 3 a minute in the stomach, 12 in the duodenum, 8 in the ileum. Silent in ileus; rushes above a blockage. Tap again to stop.');
+}
 function look(html) { $('#look .lt').innerHTML = html; $('#look').classList.add('on'); }
 $('#look .x').onclick = () => $('#look').classList.remove('on');
 
@@ -170,7 +180,7 @@ function updLabels() {
   if (!S.labels.length) return;
   if (!labEls.length) for (const [t] of S.labels) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = t; lab.appendChild(d); labEls.push(d); }
   S.labels.forEach(([t, p, layer], i) => {
-    const d = labEls[i], vis = UI.labelsOn && !UI.pin && S.layer[layer] && !S.cut, q = vis ? C.project(p) : null;
+    const d = labEls[i], vis = UI.labelsOn && !UI.pin && S.layer[layer] && !S.cut && C.labelShown(t), q = vis ? C.project(p) : null;
     if (!q) { d.style.display = 'none'; return; } d.style.display = ''; d.style.transform = `translate(${q[0]}px,${q[1]}px) translate(-50%,-130%)`;
   });
 }
@@ -224,14 +234,15 @@ export function infoCard(key, opt = {}) {
   const eb = popup('popI', key);
   const rows = inf ? [['d', ''], ['f', 'What it does'], ['b', 'Blood supply and nerves'], ['c', 'Clinical']].filter(([k]) => inf[k]).map(([k, t]) => t ? `<p><b>${t}:</b> ${esc(inf[k])}</p>` : `<p>${esc(inf[k])}</p>`).join('') : '<p class="small">Part of the model.</p>';
   eb.innerHTML = `${inf?.g ? `<div class="small">${esc(inf.g)}</div>` : ''}${rows}${inf?.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}${inf?.img ? figure(inf.img) : ''}
-    <div class="bar" style="margin-top:8px"><button class="btn sm" id="iBest">🎯 Best view</button>${inf?.wall || SEG_OF(key) || SEG_OF(INFO[key]?.g || '') ? '<button class="btn sm" id="iWall">🔬 Wall up close</button>' : ''}<button class="btn sm" id="iFocus" aria-pressed="${UI.focusOn ?? true}">✨ Fade the rest</button><button class="btn sm" id="iSolo">Show it alone</button><button class="btn sm" id="iAll">Show everything</button></div>`;
+    <div class="bar" style="margin-top:8px"><button class="btn sm" id="iBest">🎯 Best view</button>${inf?.wall || SEG_OF(key) || SEG_OF(INFO[key]?.g || '') ? '<button class="btn sm" id="iWall">🔬 Wall up close</button>' : ''}<button class="btn sm" id="iFocus" aria-pressed="${UI.focusOn ?? true}">🔍 On its own</button><button class="btn sm" id="iSolo">Show it alone</button><button class="btn sm" id="iAll">Show everything</button></div>`;
   const tgt = (!S.rc?.[key] && !C.drawnByKey(key).length && !S.parts.some(p => p.n === key) && inf?.at) ? inf.at : key;
   const regions = S.rc?.[tgt] ? [tgt] : [], keys = regions.length ? [] : [tgt];
   C.highlight(regions, keys);
   const part = S.parts.find(p => p.n === tgt), isDis = inf?.g === 'Disease';
-  const fo = regions.length ? [[REGION_ORG(tgt)], []] : part ? [[part.org || part.id], [tgt]] : C.drawnByKey(tgt).length ? [[], [tgt]] : null;
+  const dl = C.drawnByKey(tgt)[0]?.userData.layer;
+  const fo = regions.length ? [[REGION_ORG(tgt)], [], {outline:[REGION_ORG(tgt)]}] : part ? [[part.org || part.id], [tgt]] : dl ? [[], [tgt], {layers:[dl], outline:[tgt]}] : null;
   UI.focusOn = UI.focusOn ?? true;
-  const applyFocus = () => { if (fo && UI.focusOn && !isDis) C.setFocus(...fo); else C.setFocus(null); };
+  const applyFocus = () => { if (fo && UI.focusOn && !isDis && S.isoOn !== false) C.setFocus(...fo); else C.setFocus(null); };
   applyFocus(); UI.pin = centreOf(tgt) ? [key, centreOf(tgt)] : null; updLabels(true);
   $('#iBest').onclick = () => bestView(tgt);
   const wb = $('#iWall'); if (wb) wb.onclick = () => openWall(SEG_OF(key) || SEG_OF(INFO[key]?.at || '') || SEG_OF(INFO[key]?.g || ''));
@@ -273,7 +284,7 @@ export function loadCase(id, opts = {}) {
   for (const l of c?.les || []) C.addLesion(l);
   for (const d of c?.dev || []) C.addDevice(d, DEV[d]);
   S.sbp = !!c?.sbp; C.setAscites(c?.asc || 0); C.GU.uJaund.value = c?.jaund || 0;
-  S.peri = c?.peri ?? 1; $$('#tools .btn').forEach(b => { if (b.textContent === 'Peristalsis') b.setAttribute('aria-pressed', !!S.peri); });
+  S.peri = c?.peri ?? 0.6; UI.periOn = false; $('#periBtn')?.setAttribute('aria-pressed', false);
   UI.setVitals({...NORMAL, ...(c?.v || {})}, false);
   document.body.classList.toggle('case', !!c);
   $('#chip').textContent = c ? c.n : '';
@@ -406,6 +417,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard};
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=5').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

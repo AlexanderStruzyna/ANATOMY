@@ -3,10 +3,10 @@
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=4';
+import {OrbitControls} from './OrbitControls.js?v=5';
 export {THREE};
 
-export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:1, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
+export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
 export const LAYERS = [
   {id:'skin', name:'Skin', on:false},
   {id:'bone', name:'Skeleton', on:true},
@@ -38,7 +38,7 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }`;
-export const GU = {uT:{value:0}, uPeri:{value:1}, uFx:{value:Array.from({length:8}, () => new THREE.Vector4(0, 0, 0, 0))}, uHL:{value:new THREE.Vector4(-9, -9, -9, -9)}, uHL2:{value:new THREE.Vector4(-9, -9, -9, -9)}, uJaund:{value:0}};
+export const GU = {uT:{value:0}, uPeri:{value:1}, uFx:{value:Array.from({length:8}, () => new THREE.Vector4(0, 0, 0, 0))}, uHL:{value:new THREE.Vector4(-9, -9, -9, -9)}, uHL2:{value:new THREE.Vector4(-9, -9, -9, -9)}, uOW:{value:0.15}, uJaund:{value:0}};
 // organ shader. kind: gut (has aU, effects by gut position), liver, panc, gb, plain. Each material has its own uniforms (u).
 function organMat(color, kind, extra = {}) {
   const u = {uA:{value:0}, uB:{value:0}, uC:{value:0}, uD:{value:0}, uE:{value:0}, uSc:{value:1}, uCen:{value:new THREE.Vector3()}};
@@ -48,17 +48,19 @@ function organMat(color, kind, extra = {}) {
     Object.assign(sh.uniforms, GU, u);
     const gut = kind === 'gut';
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-attribute float aR; ${gut ? 'attribute float aU;' : ''} varying float vR, vU; varying vec3 vW, vO; uniform float uT,uPeri,uSc; uniform vec3 uCen; uniform vec4 uFx[8];`)
+attribute float aR; ${gut ? 'attribute float aU;' : ''} varying float vR, vU, vP; varying vec3 vW, vO; uniform float uT,uPeri,uSc; uniform vec3 uCen; uniform vec4 uFx[8];`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-vR = aR; vO = position; ${gut ? `vU = aU; float dil = 0.0;
+vR = aR; vO = position; vP = 0.0; ${gut ? `vU = aU; float dil = 0.0;
 for (int i=0;i<8;i++){ vec4 f=uFx[i]; if (f.z<0.5) continue; float w = smoothstep(f.x-0.006,f.x+0.006,aU)*(1.0-smoothstep(f.y-0.006,f.y+0.006,aU));
   if (abs(f.z-1.0)<0.1) dil += w*f.w; if (abs(f.z-6.0)<0.1) dil -= w*f.w*0.5; if (abs(f.z-2.0)<0.1) dil += w*f.w*0.18; }
-float wave = sin(aU*520.0 - uT*2.4); dil += uPeri*0.06*max(0.0,wave)*step(0.1,aU);
+// peristalsis: rings of contraction (squeeze) travel down the tube with relaxation just ahead of them (the law of the intestine)
+float pa = min(uPeri, 1.4); float ph = fract(aU*60.0 - uT*0.5*max(0.3, uPeri)); float sq = exp(-pow((ph-0.5)/0.13, 2.0)); float rl = exp(-pow((ph-0.22)/0.12, 2.0));
+vP = sq*smoothstep(0.8,1.0,uPeri)*step(0.02,aU); dil += pa*(-0.3*sq + 0.12*rl)*step(0.02,aU);
 transformed += normal*dil;` : 'vU = 0.0;'}
 transformed = uCen + (transformed - uCen)*uSc;`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying float vR, vU; varying vec3 vW, vO; uniform float uT, uA, uB, uC, uD, uE; uniform vec4 uFx[8]; uniform vec4 uHL; uniform vec4 uHL2;` + NOISE)
+varying float vR, vU, vP; varying vec3 vW, vO; uniform float uT, uA, uB, uC, uD, uE; uniform vec4 uFx[8]; uniform vec4 uHL; uniform vec4 uHL2;` + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
 float n = fbm(vO*2.6); vec3 c = diffuseColor.rgb;
 ${{
@@ -87,6 +89,7 @@ c = mix(c, vec3(0.92,0.9,0.82), uC*smoothstep(0.5,0.7,vn(vO*3.0)));`,
   gb:`c *= 0.85 + 0.25*n; c = mix(c, vec3(0.55,0.24,0.14), uA*0.6); c = mix(c, vec3(0.12,0.16,0.08), uB*0.7);`,
   plain:`c *= 0.86 + 0.24*n; c = mix(c, vec3(0.86,0.2,0.18), uA*0.7); c = mix(c, vec3(0.2,0.06,0.12), uB*0.8);`,
 }[kind]}
+c = mix(c, vec3(0.42,0.07,0.09), clamp(vP*1.7,0.0,1.0)*0.85);
 float hl = 0.0; for (int i=0;i<4;i++) { if (abs(vR-uHL[i])<0.5) hl = 1.0; if (abs(vR-uHL2[i])<0.5) hl = 1.0; }
 c = mix(c, vec3(0.2,0.85,1.0), hl*(0.42+0.16*sin(uT*4.0)));
 diffuseColor.rgb = c;`)
@@ -509,19 +512,49 @@ const HLM = new THREE.MeshPhysicalMaterial({color:0x40e0ff, emissive:0x0a5a6a, r
 // focus: everything except the chosen structures fades to a faint glass ghost, so the selection stands out with its neighbours as context
 const GHOST = new THREE.MeshStandardMaterial({color:0xd8c4bc, roughness:0.7, transparent:true, opacity:0.1, depthWrite:false});
 const NOGHOST = new Set(['bone', 'cart', 'tooth', 'skin', 'lung', 'perit', 'eye']);
-export function setFocus(orgs, keys) {
-  const on = !!(orgs || keys); S.focus = on ? {orgs:new Set(orgs || []), keys:new Set(keys || [])} : null;
+// focus: show the chosen structures on their own (mode 'hide': everything else, skeleton included, is hidden) or with faint
+// glass context (mode 'ghost'), and draw a glowing outline round them.
+// spec: orgs (organ keys), keys (named meshes), layers (drawn layers to keep), classes (part classes to keep)
+export function setFocus(orgs, keys, spec = {}) {
+  const on = !!(orgs || keys || spec.layers || spec.classes);
+  S.focus = on ? {orgs:new Set(orgs || []), keys:new Set(keys || []), layers:new Set(spec.layers || []), classes:new Set(spec.classes || []), mode:spec.mode || S.isoMode || 'hide'} : null;
+  const F = S.focus, ghost = F && F.mode === 'ghost';
   for (const p of S.parts) if (p.mesh && !NOGHOST.has(p.c)) {
     if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material;
-    const keep = !on || S.focus.orgs.has(p.org || p.id) || S.focus.keys.has(p.n);
-    p.mesh.material = keep ? (p.mesh.material === GHOST ? p.mesh.userData.matF : p.mesh.material) : GHOST;
+    const keep = !F || keptPart(p);
+    p.mesh.material = keep || !ghost ? (p.mesh.material === GHOST ? p.mesh.userData.matF : p.mesh.material) : GHOST;
   }
   for (const m of D) {
     if (!m.userData.matF) m.userData.matF = m.material;
-    const keep = !on || S.focus.keys.has(m.userData.key);
-    m.material = keep ? (m.material === GHOST ? m.userData.matF : m.material) : GHOST;
+    const keep = !F || keptDrawn(m);
+    m.material = keep || !ghost ? (m.material === GHOST ? m.userData.matF : m.material) : GHOST;
   }
   if (S.hlKeys) highlight(S.hlRegions || [], [...S.hlKeys]);
+  applyLayers(); outline(on ? spec.outline ?? [...(orgs || []), ...(keys || [])] : []);
+}
+// is the structure a label names on screen? (false when isolation hides it)
+export function labelShown(t) {
+  if (!S.focus || S.focus.mode !== 'hide') return true;
+  const tl = t.toLowerCase(), ps = S.parts.filter(p => p.mesh && [p.n, p.org, p.id].some(x => x && String(x).toLowerCase() === tl));
+  if (ps.length) return ps.some(p => p.mesh.visible);
+  const ds = D.filter(m => (m.userData.key || '').toLowerCase() === tl);
+  if (ds.length) return ds.some(m => m.visible);
+  const org = {oesophagus:'eso', jejunum:'jej', ileum:'ile', caecum:'col', 'transverse colon':'col', 'descending colon':'col', sigmoid:'col', rectum:'rec', pancreas:'pan', spleen:'spl', 'portal vein':'portal', cbd:'Common bile duct'}[tl];
+  if (org) { const p = S.parts.find(q => q.mesh && (q.org || q.id) === org); if (p) return p.mesh.visible; return D.some(m => m.visible && (m.userData.layer === org || m.userData.key === org)); }
+  return false;
+}
+function keptPart(p) { const F = S.focus; return F.orgs.has(p.org || p.id) || F.keys.has(p.n) || F.classes.has(p.c); }
+function keptDrawn(m) { const F = S.focus; return F.keys.has(m.userData.key) || F.layers.has(m.userData.layer); }
+const OUTM = new THREE.MeshBasicMaterial({color:0x40e8ff, side:THREE.BackSide, transparent:true, opacity:0.95, depthWrite:false});
+OUTM.onBeforeCompile = sh => { sh.uniforms.uW = GU.uOW; sh.vertexShader = 'uniform float uW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uW;'); };
+OUTM.customProgramCacheKey = () => 'outline';
+const OUT = [];
+function outline(names) {   // a glowing rim round each named organ or structure
+  for (const o of OUT) o.parent?.remove(o); OUT.length = 0;
+  const want = new Set(names);
+  const add = (mesh, w) => { const o = new THREE.Mesh(mesh.geometry, OUTM); o.onBeforeRender = () => { GU.uOW.value = w * (1 + 0.25 * Math.sin(S.t * 4)); }; o.renderOrder = 1; mesh.add(o); OUT.push(o); };
+  for (const p of S.parts) if (p.mesh && (want.has(p.org || p.id) || want.has(p.n))) add(p.mesh, p.c === 'gut' || p.c === 'liver' ? 0.22 : 0.15);
+  for (const m of D) if (want.has(m.userData.key)) { m.geometry.computeBoundingSphere(); add(m, Math.min(0.12, Math.max(0.04, m.geometry.boundingSphere.radius * 0.06))); }
 }
 export function setSegments(on) {
   S.segMode = on; const p = S.org.liv; if (!p) return; const col = p.geo.attributes.color;
@@ -529,8 +562,9 @@ export function setSegments(on) {
 }
 export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers'); }
 export function applyLayers() {
-  for (const p of S.parts) if (p.mesh && p.c !== 'perit') p.mesh.visible = !!S.layer[p.layer] && !(p.layer === 'skin' && S.see === 2) && !S.hidden.has(p.org || p.id) && !S.hidden.has(p.c);
-  for (const m of D) m.visible = !!S.layer[m.userData.layer];
+  const iso = S.focus && S.focus.mode === 'hide';
+  for (const p of S.parts) if (p.mesh && p.c !== 'perit') p.mesh.visible = !!S.layer[p.layer] && !(p.layer === 'skin' && S.see === 2) && !S.hidden.has(p.org || p.id) && !S.hidden.has(p.c) && (!iso || keptPart(p) || (p.c === 'skin' && S.see !== 2));
+  for (const m of D) m.visible = !!S.layer[m.userData.layer] && (!iso || keptDrawn(m));
   MAT.skin.opacity = S.see === 1 ? 0.16 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
   if (S.org.perit) S.org.perit.mesh.visible = (S.ascites || 0) > 0;
 }
