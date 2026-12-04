@@ -1,18 +1,18 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
-import * as C from './core.js?v=6';
-import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=6';
-import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=6';
-import {GROUPS, CASES, byId} from './cases.js?v=6';
-import {TID} from './tidbits.js?v=6';
-import {IMG, imgsFor} from './images.js?v=6';
-import {popup} from './xsec.js?v=6';
-import {XCATS, XP} from './examdata.js?v=6';
+import * as C from './core.js?v=7';
+import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=7';
+import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=7';
+import {GROUPS, CASES, byId} from './cases.js?v=7';
+import {TID} from './tidbits.js?v=7';
+import {IMG, imgsFor} from './images.js?v=7';
+import {popup} from './xsec.js?v=7';
+import {XCATS, XP} from './examdata.js?v=7';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
 const Q = new URLSearchParams(location.search);
 export const APP = {case:null, st:evaluate([]), map:'none', tool:'pin', labels:true, mod:'pt', xcat:'ks', xdots:true, xsel:null};
-let XPOS = null; fetch('points.json?v=6').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
+let XPOS = null; fetch('points.json?v=7').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
 window.__APP = APP;
 C.init($('#stage'));
 
@@ -33,6 +33,16 @@ export function view(k, side) {
   const v = VIEWS[k]; if (!v) return; const t = [...v.t], dir = [...v.dir];
   if (side === 'L') { t[0] = -t[0]; dir[0] = -dir[0]; }
   C.flyTo(new THREE.Vector3(...t), v.d * (innerWidth < 600 ? 1.25 : 1), new THREE.Vector3(...dir));
+}
+// a case opens on its lesion: keep the preset's angle, aim at the lesion marks and come close enough to see them
+function caseView(c) {
+  view(c.view, c.side); const v = VIEWS[c.view]; if (!v) return;
+  const ms = C.getMarks(); if (!ms.length || ['head', 'hand', 'foot'].includes(c.view)) return;
+  const cen = new THREE.Vector3(); ms.forEach(m => cen.add(m.position)); cen.divideScalar(ms.length);
+  let R = 0; ms.forEach(m => { R = Math.max(R, m.position.distanceTo(cen)); });
+  const dir = new THREE.Vector3(...v.dir); if (c.side === 'L') dir.x = -dir.x;
+  const near = c.view === 'spine' ? 70 : ['bp', 'lsp'].includes(c.view) ? 50 : 58;
+  C.flyTo(cen, Math.min(v.d, Math.max(R * 3.2, near)) * (innerWidth < 600 ? 1.25 : 1), dir);
 }
 for (const [k, v] of Object.entries(VIEWS)) $('#views').append(el('button', {class:'btn', on:{click:() => view(k, APP.case?.side)}}, v.n));
 
@@ -87,8 +97,8 @@ tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
-tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=6').then(m => m.openX(APP)));
-tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=6').then(m => m.openP(APP)));
+tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=7').then(m => m.openX(APP)));
+tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=7').then(m => m.openP(APP)));
 tbtn('↺ Reset', 'Clear the case, maps and highlights and return to the whole body', () => reset());
 function setSpineCut(on) {
   APP.cut = on; bCut.setAttribute('aria-pressed', on);
@@ -124,7 +134,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=6').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=6').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=7').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=7').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -153,23 +163,23 @@ export function loadCase(id, opts = {}) {
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
   const d = $(`#caselist details[data-g="${c.g}"]`); if (d) d.open = true;
   show3D(c); paintAll(); renderCaseBox(); renderExam(); hud();
-  if (!opts.noView) { if (c.view) view(c.view, c.side); }
+  if (!opts.noView) { if (c.view) caseView(c); }
   if (S.layer.skin && APP.tab !== 'exam') seeOn(!c.zoster);
   if (APP.map === 'none' && !c.zoster) setMap(c.les.some(l => l.type === 'nerve' || l.type === 'root' || l.type === 'plexus') && !c.les.some(l => l.type === 'cn') ? 'def' : 'def');
   if (c.cut && !APP.cut) setSpineCut(true); if (!c.cut && APP.cut && !opts.keepCut) setSpineCut(false);
   if (c.zoster) { setMap('none'); C.setLayer('skin', true); APP.skinAuto = 1; seeOn(false); syncLayerBoxes(); }
-  import('./xsec.js?v=6').then(m => m.refresh(APP));
-  if (APP.tab === 'chal') import('./treat.js?v=6').then(m => m.renderTreat(APP));
+  import('./xsec.js?v=7').then(m => m.refresh(APP));
+  if (APP.tab === 'chal') import('./treat.js?v=7').then(m => m.renderTreat(APP));
 }
 function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
   const row = el('div', {class:'bar'},
-    el('button', {class:'btn go', on:{click:() => { view(c.view, c.side); show3D(c); }}}, 'Show the lesion'),
+    el('button', {class:'btn go', on:{click:() => { show3D(c); caseView(c); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),
     el('button', {class:'btn', on:{click:() => openTab('chal')}}, '🎯 Treat'),
-    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=6').then(m => m.openX(APP))}}, 'Cord section') : null,
-    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=6').then(m => m.openP(APP))}}, 'Plexus map') : null);
+    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=7').then(m => m.openX(APP))}}, 'Cord section') : null,
+    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=7').then(m => m.openP(APP))}}, 'Plexus map') : null);
   b.append(row);
   if (imgsFor('case:' + c.id).length) { const pi = el('div', {class:'pimg'}); b.append(el('h3', {}, '🩻 Real imaging'), pi); showImgs(pi, 'case:' + c.id); }
   b.append(el('h3', {}, 'What to know'), el('ul', {}, ...c.key.map(k => el('li', {}, k))));
@@ -313,7 +323,7 @@ C.on('pick', h => {
   } else if (h.cord) {
     const y = h.point.y; const seg = Object.entries(S.N.seg).reduce((b, [k, v]) => Math.abs(v.y - y) < Math.abs(b[1] - y) ? [k, v.y] : b, ['', 999])[0];
     title = 'Spinal cord: ' + seg + ' segment'; html = `<p>At this height the cord segment is <b>${seg}</b>, which lies about ${segVsVert(seg)}. The cord ends at the conus (about L1-L2); below that only roots (cauda equina).</p>`;
-    btns.push(['Cross-section here', () => import('./xsec.js?v=6').then(m => { APP.xlevel = seg; m.openX(APP); })]);
+    btns.push(['Cross-section here', () => import('./xsec.js?v=7').then(m => { APP.xlevel = seg; m.openX(APP); })]);
     tid = TID._cord; imgKey = 'cord';
     fly = () => new THREE.Box3().setFromCenterAndSize(h.point, new THREE.Vector3(8, 14, 8));
   } else if (h.part) {
@@ -664,7 +674,7 @@ export function reset() {
   APP.case = null; APP.st = evaluate([]); APP.selDerm = null; C.clearPulses(); C.clearMarks(); C.clearNerveStates(); C.paintCord(null); C.highlight([]);
   S.showParts = new Set(); setMap('none'); C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').classList.remove('on');
-  import('./xsec.js?v=6').then(m => m.refresh(APP));
+  import('./xsec.js?v=7').then(m => m.refresh(APP));
 }
 renderCases(); renderAbout();
 C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {
