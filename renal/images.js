@@ -181,7 +181,19 @@ export const IMG = {
   "cap": "ECG: short QT interval in hypercalcaemia",
   "credit": "Kelwade JV et al., Indian journal of endocrinology and metabolism, CC BY-NC-SA",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/5105587"
- }
+ },
+ "hrs": {"src": "img/hrs.jpg", "cap": "CT abdomen: cirrhosis with large-volume ascites, the setting of hepatorenal syndrome", "credit": "Sun GR et al., Case reports in medicine 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4468343"},
+ "haematuria": {"src": "img/haematuria.jpg", "cap": "Surgery for clot retention: a distended bladder opened to evacuate clot", "credit": "Mukendi AM et al., Clinical case reports 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10160424"},
+ "hypok_ecg": {"src": "img/hypok_ecg.jpg", "cap": "ECG in hypokalaemia: ST depression, flat T waves, prominent U waves and a long QT(U)", "credit": "Thu Kyaw M et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"},
+ "brain_oedema": {"src": "img/brain_oedema.jpg", "cap": "CT then MRI: diffuse cerebral oedema from acute water intoxication and hyponatraemia (day 1) resolving by days 4 and 9", "credit": "Takenouchi H et al., Frontiers in endocrinology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8960374"},
+ "hyperna": {"src": "img/hyperna.jpg", "cap": "CT brain in acute hypernatraemia: the brain shrinks from the skull as water leaves the cells (day 1 and day 3)", "credit": "Sakamoto A et al., Acute medicine & surgery 2020, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7438811"},
+ "di": {"src": "img/di.jpg", "cap": "MRI in central diabetes insipidus: thickened pituitary stalk and loss of the posterior pituitary bright spot (circled)", "credit": "Partenope C et al., Frontiers in endocrinology 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10151784"},
+ "hypocal_ecg": {"src": "img/hypocal_ecg.jpg", "cap": "ECG in severe hypocalcaemia: long QT with ST changes that resolved after IV calcium", "credit": "Barbur MCM et al., Archive of clinical cases 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9066581"},
+ "peakedT": {"src": "img/peakedT.jpg", "cap": "ECG in hyperkalaemia: tall, peaked T waves (arrows)", "credit": "Gaba S et al., Cureus 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"},
+ "metalk": {"src": "img/metalk.jpg", "cap": "Gastric outlet obstruction from pyloric stenosis on CT, contrast study and endoscopy: the cause of vomiting-induced metabolic alkalosis", "credit": "Hattori A et al., JGH open : an open access journal of gastroenterology and hepatology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7857292"},
+ "siadh": {"src": "img/siadh.jpg", "cap": "CT chest: large right hilar and mediastinal mass with SIADH as the first sign of lung cancer", "credit": "Iyer P et al., Respiratory medicine case reports 2017, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5565784"},
+ "bph": {"src": "img/bph.jpg", "cap": "Ultrasound: enlarged prostate median lobe bulging into the bladder (intravesical prostatic protrusion)", "credit": "Thekumpadam Puthenveetil R et al., Asian journal of urology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5730744"},
+ "pericardial": {"src": "img/pericardial.jpg", "cap": "Echocardiogram (apical 4-chamber): large circumferential pericardial effusion (arrowheads); in uraemia, look for this when a rub or hypotension appears", "credit": "Penaherrera CA et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12596697"}
 };
 export function imgFig(k) {
   const m = IMG[k]; if (!m) return '';

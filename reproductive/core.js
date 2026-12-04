@@ -3,8 +3,8 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=2';
-import {LINES, NODES} from './lines.js?v=2';
+import {OrbitControls} from './OrbitControls.js?v=4';
+import {LINES, NODES} from './lines.js?v=4';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -209,6 +209,7 @@ function buildPreg() {
   for (const m of [wall, plac, fet, cord, clot, ring]) { m.userData.p = {id:m.userData.part, n:{gravid:'Uterus (pregnant)', placenta:'Placenta', fetus:'Fetus', ucord:'Umbilical cord', clot:'Retroplacental clot', cervix_lab:'Cervix (in labour)'}[m.userData.part], c:'preg'}; g.add(m); }
   PG = {g, wall, plac, fet, cord, clot, ring};
 }
+export const pregObjs = () => PG && PG.g.visible ? [PG.wall, PG.clot.visible ? PG.clot : null].filter(Boolean) : [];
 function pregFrame(P) {
   const w = P.week, pp = P.pp;   // pp: postpartum uterus (empty, at the umbilicus, firm or boggy)
   const FH = pp ? (P.ppH ?? 19) : fundalHeight(w);
@@ -478,6 +479,15 @@ export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   const c = V3(min).add(V3(max)).multiplyScalar(0.5); const size = Math.max(3, V3(max).sub(V3(min)).length() * pad);
   const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1);
   flyTo(c.toArray(), c.clone().addScaledVector(V3(dir).normalize(), d).toArray());
+}
+// best view of a set of objects: frame their joint box from the direction of a preset view, never tighter than minSize
+export function frameObjs(objs, viewKey, minSize = 16, pad = 1.08) {
+  const b = new THREE.Box3(); for (const o of objs) if (o) { o.traverse(x => { if (x.isMesh && x.geometry?.attributes?.position) x.geometry.computeBoundingBox(); }); const ob = new THREE.Box3().setFromObject(o); if (!ob.isEmpty()) b.union(ob); }
+  const v = VIEWS[viewKey] || VIEWS.pelvis; if ((v.cut || 0) !== (S.cut || 0)) setCut(v.cut || 0);
+  if (b.isEmpty()) return flyTo(v.t, v.p);
+  const diag = b.getSize(new THREE.Vector3()).length(); if (diag < minSize) b.expandByScalar((minSize - diag) / 3.4);
+  const dg = b.getSize(new THREE.Vector3()).length(), sh = dg < 26 ? dg * 0.07 : -dg * 0.03; b.min.y -= sh; b.max.y -= sh;   // sit the finding a little above centre, clear of the caption bar
+  frameBox(b.min.toArray(), b.max.toArray(), V3(v.p).sub(V3(v.t)).toArray(), pad);
 }
 export function objBox(o) { const b = new THREE.Box3().setFromObject(o); return [b.min.toArray(), b.max.toArray()]; }
 export const VIEWS = {

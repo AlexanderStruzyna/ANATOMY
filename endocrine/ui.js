@@ -1,12 +1,12 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=2';
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=2';
-import {AXES, axisByKey} from './axes.js?v=2';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=2';
-import {TX, TX_CATS} from './tx.js?v=2';
-import {QB} from './qbank.js?v=2';
-import {IMG, GIMG} from './images.js?v=2';
+import * as C from './core.js?v=4';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=4';
+import {AXES, axisByKey} from './axes.js?v=4';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=4';
+import {TX, TX_CATS} from './tx.js?v=4';
+import {QB} from './qbank.js?v=4';
+import {IMG, GIMG} from './images.js?v=4';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -361,7 +361,10 @@ function loadCase(id, o = {}) { $('#look').classList.remove('on');
   for (const b of $$('#cases-list [data-c]')) b.setAttribute('aria-pressed', b.dataset.c === id);
   $('#chip').textContent = c.n + ' · ' + c.who;
   const gl = Object.keys(c.st || {}).filter(k => k !== 'gone' && GLANDS[k]);
-  if (gl.length) { const g = gl[0]; C.highlight(gl.flatMap(glandParts)); bestView(g); }
+  if (gl.length) { const g = gl[0]; C.highlight(gl.flatMap(glandParts));
+    // one-sided disease (an adrenal adenoma, a single nodule): frame only the affected side, closer
+    const only = c.st[g].only, side = only ? glandParts(g).filter(p => only.some(o => p.id.includes(o) || (p.sub || '').toLowerCase().includes(o.toLowerCase()))) : [];
+    if (side.length) C.frameParts(side, GLANDS[g].view || [0, 0, 1], 1.5); else bestView(g); }
   if (o.quiet) return;
   const ax = c.axis ? axisByKey(c.axis[0]) : null;
   $('#cbody').innerHTML = `<h2 style="margin-top:12px">${esc(c.n)}</h2><p class="small">${esc(c.who)}</p><p>${esc(c.story)}</p>

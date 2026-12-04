@@ -1,14 +1,14 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=2';
-import {INFO} from './parts.js?v=2';
-import {CASES, GROUPS, caseById} from './cases.js?v=2';
-import {TX, DEV} from './tx.js?v=2';
-import {IMG} from './images.js?v=2';
-import {initTreat} from './treat.js?v=2';
-import {initQuiz} from './quiz.js?v=2';
-import {DEPTH} from './casedepth.js?v=2';
-import {wallPanel, SEG_OF} from './wall.js?v=2';
+import * as C from './core.js?v=4';
+import {INFO} from './parts.js?v=4';
+import {CASES, GROUPS, caseById} from './cases.js?v=4';
+import {TX, DEV} from './tx.js?v=4';
+import {IMG} from './images.js?v=4';
+import {initTreat} from './treat.js?v=4';
+import {initQuiz} from './quiz.js?v=4';
+import {DEPTH} from './casedepth.js?v=4';
+import {wallPanel, SEG_OF} from './wall.js?v=4';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));

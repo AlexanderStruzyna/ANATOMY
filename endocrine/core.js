@@ -3,7 +3,7 @@
 // from each gland to its targets. Case states change the glands (enlarged, shrunken, overactive glow, underactive grey,
 // nodules, tumours, bleeding) so the disease is visible on the model.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=2';
+import {OrbitControls} from './OrbitControls.js?v=4';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -252,7 +252,7 @@ export function setState(st = {}) {
   for (const e of extras.splice(0)) { e.parent?.remove(e); e.geometry?.dispose(); }
   for (const [g, list] of Object.entries(S.glands)) for (const p of list) {
     if (!p.mesh || p.line) continue;
-    const s = st[g] || {}, sub = s.only && !s.only.some(o => p.id.includes(o) || (p.sub || '').toLowerCase().includes(o)) ? {} : s;
+    const s = st[g] || {}, sub = s.only && !s.only.some(o => p.id.includes(o) || (p.sub || '').toLowerCase().includes(o.toLowerCase())) ? {} : s;
     const sc = sub.scale ?? 1; p.mesh.scale.setScalar(sc);
     if (p.c === 'nucleus') continue;
     const m = p.mesh.material; m.userData.tone = sub.tone || null;
