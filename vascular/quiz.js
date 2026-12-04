@@ -1,9 +1,9 @@
-// CCRN-style quiz: the question bank plus questions written from the cases (diagnosis from the story, and which
+// Exam review quiz: the question bank plus questions written from the cases (diagnosis from the story, and which
 // treatment would do harm). One question at a time, rationale after every answer (including why the option you
 // picked is wrong), score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
-import {BANK} from './qbank.js?v=3';
-import {CASES} from './cases.js?v=3';
-import {TX} from './tx.js?v=3';
+import {BANK} from './qbank.js?v=5';
+import {CASES} from './cases.js?v=5';
+import {TX} from './tx.js?v=5';
 
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -44,7 +44,7 @@ export function initQuiz(el) {
   const topics = [...new Set(all.map(q => q.topic))];
   let qs = [], at = 0, res = [], pickTopic = 'All', n = 25;
   const home = () => {
-    el.innerHTML = `<h3>CCRN vascular quiz</h3>
+    el.innerHTML = `<h3>Vascular review questions</h3>
       <p class="small">${all.length} questions with rationales. Pick a topic and length. The right answer is shown after each question, with why your choice was wrong.</p>
       <label class="small" for="qT">Topic</label>
       <select id="qT" style="width:100%;margin:4px 0 8px"><option>All</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>
@@ -86,7 +86,7 @@ export function initQuiz(el) {
     const right = res.filter(r => r.ok).length, missed = res.filter(r => !r.ok).map(r => r.q);
     const pct = res.length ? Math.round(right / res.length * 100) : 0;
     el.innerHTML = `<h3>Results: ${right}/${res.length} (${pct}%)</h3>
-      <p class="small">${pct >= 80 ? 'Strong. CCRN pass level is around 70%.' : pct >= 65 ? 'Close to CCRN pass level. Retry the missed ones.' : 'Keep going: retry the missed questions and read the rationales.'}</p>
+      <p class="small">${pct >= 80 ? 'Strong. A passing level on most exams is around 70%.' : pct >= 65 ? 'Close to a passing level. Retry the missed ones.' : 'Keep going: retry the missed questions and read the rationales.'}</p>
       <table style="width:100%;border-collapse:collapse;font-size:13.5px">${Object.entries(by).map(([t, s]) => `<tr><td style="padding:4px 0">${esc(t)}</td><td style="text-align:right;color:${s.ok / s.n >= 0.7 ? 'var(--ok)' : 'var(--bad)'}">${s.ok}/${s.n}</td></tr>`).join('')}</table>
       <div class="seg" style="margin-top:10px">${missed.length ? `<button class="btn go" id="qRe">Retry ${missed.length} missed</button>` : ''}<button class="btn" id="qNew">New quiz</button></div>`;
     if (missed.length) el.querySelector('#qRe').onclick = () => start(missed.map(({order, slot, ...q}) => q));

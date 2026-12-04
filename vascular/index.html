@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vascular system simulator</title>
 <style>
-/* VOICE: calm bedside teacher for ICU and NP learners
+/* VOICE: calm bedside teacher for exam review learners
    IDEA: the whole circulation on one body: every named artery and vein, the pulse wave travelling out with each beat,
    blood moving through it, and ICU vascular emergencies changing what you see, feel and measure
    PICTURE: real BodyParts3D aorta, cava, iliacs, heart, lungs and organs; drawn limb, neck and brain vessels on the real skeleton
@@ -36,6 +36,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
 .btn:hover{border-color:var(--acc)}.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04222b;font-weight:600}
 .btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .btn.sm{min-height:30px;padding:3px 8px;font-size:13px}.btn.go{background:#1f6f4a;border-color:#2f9a68;color:#fff}.btn.warn{background:#5a2a12;border-color:#c26a2a}
+#views select{width:auto;flex:none;margin:0;min-height:34px;padding:4px 8px}.pop .chips{flex-wrap:wrap;gap:4px;margin:4px 0 8px}.pop .chips .btn.a{border-left:3px solid #d8434b}.pop .chips .btn.v,.pop .chips .btn.p{border-left:3px solid #4a7fd8}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .bar .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
 #views,#tools{flex-shrink:0}
@@ -102,7 +103,7 @@ body.case #key{top:84px}#key:empty{display:none}
 .pop .eb{padding:6px 12px 14px;overflow:auto;flex:1;min-height:0}.pop .eb h3{margin:4px 0;font-size:16px;line-height:1.25}.pop .eb p{margin:6px 0;line-height:1.45}.pop figure{margin:8px 0}.pop figure img{width:100%;border-radius:8px;display:block;background:#000}.pop figcaption{font-size:12.5px;color:var(--mute);margin-top:4px}.tb{background:#14262c;border:1px solid #1f4550;border-radius:9px;padding:6px 9px;margin:6px 0;font-size:13.5px}.tb b{color:#9fe3f2}.pop.min .eb{display:none}
 .rsz{position:absolute;right:1px;bottom:1px;width:26px;height:26px;cursor:nwse-resize;touch-action:none;z-index:3;border-bottom-right-radius:11px;
   background:linear-gradient(135deg,transparent 0 55%,#7fd3e6 55% 61%,transparent 61% 70%,#7fd3e6 70% 76%,transparent 76% 85%,#7fd3e6 85% 91%,transparent 91%)}
-.pop.min .rsz{display:none}
+.pop.min .rsz{display:none}.pop.min{height:auto!important;max-height:none}
 @media (max-width:640px){.pop{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:46vh}}
 .xs{position:relative;width:100%;aspect-ratio:1/1;max-height:46vh;background:#0b0f14;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.xs canvas{width:100%;height:100%;display:block}
 .cimg{margin:10px 0;background:#0f151b;border:1px solid var(--line);border-radius:10px;padding:8px}.cimg img{width:100%;max-height:300px;object-fit:contain;background:#000;border-radius:6px;display:block}
@@ -127,7 +128,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
 }
 </style></head>
 <body>
-<header><h1>Vascular system simulator</h1><p>Every named artery and vein, head to toe, for ICU and NP study. Teaching model, not for clinical decisions.</p></header>
+<header><h1>Vascular system simulator</h1><p>Every named artery and vein, head to toe, for exam review and study. Teaching model, not for clinical decisions.</p></header>
 <div class="wrap">
   <div class="stagecol">
     <div id="stage"><div id="load"><div>Loading the circulation&hellip;<div class="bar"><i id="lbar"></i></div></div></div>
@@ -161,9 +162,9 @@ input[type=range]{accent-color:var(--acc);width:100%}
     <div class="pane" id="p-about"></div>
   </aside>
 </div>
-<div class="pop" id="popI" style="left:auto;right:16px;top:96px"><div class="eh"><span class="et">Selected</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popI"><div class="eh"><span class="et">Selected</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popX"><div class="eh"><span class="et">Vessel cross-section</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=3"></script>
-<script src="nav.js?v=3" defer></script>
+<script type="module" src="ui.js?v=5"></script>
+<script src="nav.js?v=5" defer></script><script src="txfind.js?v=5" data-sel="#p-chal" defer></script>
 </body></html>

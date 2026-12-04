@@ -1,6 +1,18 @@
 // Real clinical images from open-access articles (NLM Open-i, PubMed Central), each with its source and licence.
 // IMG: by case id. IMGV: by vessel key (without side) or organ.
 const P = {
+ "oi_transect": {"src": "img/oi_transect.jpg", "cap": "Traumatic aortic injury: pseudoaneurysm at the aortic isthmus (arrow), just past the left subclavian artery.", "credit": "Bengrad A et al., Radiology case reports 2025, CC BY-SA", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12452869"},
+ "oi_kneedis": {"src": "img/oi_kneedis.jpg", "cap": "Knee dislocation with popliteal artery transection: contrast stops at the knee.", "credit": "Constantinescu D et al., Annals of medicine and surgery (2012) 2022, CC BY-SA", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8977930"},
+ "oi_brach": {"src": "img/oi_brach.jpg", "cap": "Brachial artery occlusion (arrows) with slow flow through collaterals, then the artery after treatment.", "credit": "Giusca S et al., European heart journal. Case reports 2022, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9278330"},
+ "oi_vsah": {"src": "img/oi_vsah.jpg", "cap": "Subarachnoid hemorrhage with ventricular extension and acute hydrocephalus, and the aneurysm on 3D CT angiography.", "credit": "Ugwuanyi U et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9029750"},
+ "oi_gca": {"src": "img/oi_gca.jpg", "cap": "Temporal artery biopsy in giant cell arteritis: multinucleated giant cells (arrows) in an inflamed arterial wall.", "credit": " et al., Cureus , CC BY-NC-SA", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10915712"},
+ "oi_ami": {"src": "img/oi_ami.jpg", "cap": "Acute mesenteric ischaemia: filling defect in the superior mesenteric artery (arrows) on CT angiography.", "credit": "Ennab RM et al., International journal of surgery case reports 2020, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"},
+ "oi_ami2": {"src": "img/oi_ami2.jpg", "cap": "SMA angiogram during endovascular treatment: partial occlusion, then restored flow.", "credit": "Ennab RM et al., International journal of surgery case reports 2020, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"},
+ "oi_uedvt": {"src": "img/oi_uedvt.jpg", "cap": "Axillary and subclavian vein thrombosis on colour Doppler: no flow in the clotted vein.", "credit": "Rosen T et al., Critical ultrasound journal 2012, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3397657"},
+ "oi_pseudo": {"src": "img/oi_pseudo.jpg", "cap": "Femoral pseudoaneurysm: swirling yin-yang flow in a sac with a narrow neck.", "credit": "Statler JDS et al., MedPix Images 2005, CC BY-NC-ND", "page": "https://openi.nlm.nih.gov/detailedresult?img=MPX1602"},
+ "oi_air": {"src": "img/oi_air.jpg", "cap": "Venous air embolism: a dark pocket of air in the right ventricle (arrow).", "credit": "Saleh I et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12349176"},
+ "oi_air2": {"src": "img/oi_air2.jpg", "cap": "Air in the right atrium and ventricle (arrow).", "credit": "Lanfranco J et al., The American journal of case reports 2017, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5282968"},
+
  "dissA": {
   "src": "img/dissA.jpg",
   "cap": "CT: dissection flap in the aortic arch with a narrow true lumen (C) and a larger false lumen (B)",
@@ -170,5 +182,5 @@ const P = {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4380372"
  }
 };
-export const IMG = {dissA:P.dissA, dissB:P.dissB, aaa:P.aaa, raaa:P.raaa, coarct:P.coarct, leriche:P.leriche, cli:P.cli, pad:P.leriche, compart:P.compart, bluetoe:P.bluetoe, ica:P.ica, mca:P.mca, basilar:P.basilar, vertd:P.vertd, cvst:P.cvst, steal:P.steal, ras:P.ras, varices:P.varices, dvt:P.dvt, calfdvt:P.dvt, phleg:P.phleg, pe:P.pe, subpe:P.pe, hit:P.hit};
+export const IMG = {transect:P.oi_transect, kneedis:P.oi_kneedis, brach:P.oi_brach, sah:P.oi_vsah, gca:P.oi_gca, ami:P.oi_ami, uedvt:P.oi_uedvt, pseudo:P.oi_pseudo, air:P.oi_air, dissA:P.dissA, dissB:P.dissB, aaa:P.aaa, raaa:P.raaa, coarct:P.coarct, leriche:P.leriche, cli:P.cli, pad:P.leriche, compart:P.compart, bluetoe:P.bluetoe, ica:P.ica, mca:P.mca, basilar:P.basilar, vertd:P.vertd, cvst:P.cvst, steal:P.steal, ras:P.ras, varices:P.varices, dvt:P.dvt, calfdvt:P.dvt, phleg:P.phleg, pe:P.pe, subpe:P.pe, hit:P.hit};
 export const IMGV = {desc:P.taaa, arch:P.coarct, sss:P.venogram, strs:P.venogram, galen:P.venogram, sig:P.cvst, acom:P.willis, pcom:P.willis, basilar:P.willis, aca:P.willis, pca:P.willis, ica:P.ica, vert:P.vertd, sub:P.steal, ra:P.ras, lgv:P.varices, oesv:P.varices, eiv:P.dvt, cfv:P.dvt, fv:P.dvt, civ:P.mayth, perfv:P.venulcer, gsv:P.venulcer, pop:P.cli, dpa:P.cli, mca:P.mca, ivc:P.ivcf, cia:P.leriche};

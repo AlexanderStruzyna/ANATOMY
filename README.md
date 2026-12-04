@@ -8,7 +8,7 @@ Interactive 3D study tools for critical care, neurology, cardiology and trauma.
 
 - **Heart simulator**: https://alexanderstruzyna.github.io/ANATOMY/heart/ Real 3D heart with a live ECG and haemodynamic monitor, 40 ICU cases with treatments and real case images, blood flow, cardioversion, a medications tab, open heart surgery and CABG, solid cutaways, conduction system, lines, drains and devices.
 - **Lung and ventilator simulator**: https://alexanderstruzyna.github.io/ANATOMY/lungs/ Real 3D lungs that breathe, a live monitor and a working ventilator (modes, waveforms and loops, holds, alarms, ABGs), 36 ICU lung cases with treatments, a Treat game with three difficulty levels, CT-style slices, chest drains, tubes and lines.
-- **Vascular system simulator**: https://alexanderstruzyna.github.io/ANATOMY/vascular/ Every named artery and vein on a real 3D body with a live pulse wave and flowing blood, pulses and Doppler, vessel cross-sections, lines and devices, 48 vascular and shock cases, a Treat game with three levels and a CCRN quiz.
+- **Vascular system simulator**: https://alexanderstruzyna.github.io/ANATOMY/vascular/ Every named artery and vein on a real 3D body with a live pulse wave and flowing blood, pulses and Doppler, vessel cross-sections, lines and devices, 48 vascular and shock cases, a Treat game with three levels and an exam review quiz.
 
 Educational models for study only, not for clinical decisions. Brain surface mesh: "Brain AS.stl" by Agnieszka Starostecka, Wikimedia Commons, CC BY 4.0.
 
