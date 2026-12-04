@@ -147,5 +147,10 @@ export const IMG = {
   "cap": "Tracheostomy tube in the trachea, with the cuff inflated",
   "credit": "National Heart Lung and Blood Institute (NIH), Public domain / PDM",
   "page": "https://commons.wikimedia.org/wiki/File:Tracheostomy_NIH.jpg"
- }
+ },
+ "pcp": {"src": "img/pcp.jpg", "cap": "CT: bilateral ground-glass opacities of Pneumocystis pneumonia", "credit": "Authors et al., Tanaffos, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11016925"},
+ "hemoptysis": {"src": "img/hemoptysis.jpg", "cap": "Bronchial artery angiography for massive haemoptysis: hypertrophied bronchial arteries before embolisation", "credit": "Joshi S et al., Respiratory medicine case reports 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7797904"},
+ "opioid": {"src": "img/opioid.jpg", "cap": "Chest X-ray: bilateral pulmonary oedema after naloxone reversal of an opioid overdose", "credit": "Grout S et al., Journal of the American College of Emergency Physicians open 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9127350"},
+ "mg": {"src": "img/mg.jpg", "cap": "CT: thymoma in the anterior mediastinum in a patient with myasthenia gravis", "credit": "Popa GA et al., Journal of medicine and life, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6880226"},
+ "epiglottitis": {"src": "img/epiglottitis.jpg", "cap": "Lateral neck X-ray: swollen epiglottis, the \"thumb sign\" (arrow)", "credit": "Khorrami A et al., International journal of emergency medicine 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10481551"}
 };
