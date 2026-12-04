@@ -1,9 +1,9 @@
 // Exam review quiz: the question bank plus questions written from the cases (diagnosis from the story, and which
 // treatment would do harm). One question at a time, rationale after every answer (including why the option you
 // picked is wrong), score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
-import {BANK} from './qbank.js?v=8';
-import {CASES} from './cases.js?v=8';
-import {TX} from './tx.js?v=8';
+import {BANK} from './qbank.js?v=9';
+import {CASES} from './cases.js?v=9';
+import {TX} from './tx.js?v=9';
 
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));

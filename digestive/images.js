@@ -288,5 +288,6 @@ export const IMG = {
   "cap": "Examination: hugely dilated abdominal wall veins (caput medusae)",
   "credit": "Mohammed AA et al., Annals of medicine and surgery (2012), CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7191313"
- }
+ },
+ "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary oedema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"}
 };

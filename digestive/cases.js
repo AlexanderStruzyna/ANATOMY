@@ -403,7 +403,7 @@ export const CASES = [
     mgmt:['Remove the tube; replace and confirm with X-ray before using it', 'Check for pneumothorax'],
     pearl:'Never feed through a newly placed blind tube until X-ray confirms it.',
     tx:{steps:[['xrtube'], ['ngt']], harm:{feedbefore:'Feeding into the lung causes pneumonia and death.'}}},
-  {id:'refeed', g:'Tubes and nutrition', n:'Refeeding syndrome', sum:'Weakness, confusion and arrhythmia 2 days after starting feeds in a malnourished patient.',
+  {id:'refeed', img:'refeed_cxr', g:'Tubes and nutrition', n:'Refeeding syndrome', sum:'Weakness, confusion and arrhythmia 2 days after starting feeds in a malnourished patient.',
     story:'48-year-old with alcohol use disorder who barely ate for 3 weeks. Enteral feeds started at full rate yesterday. Now weak, confused, with ectopy on the monitor. Phosphate 0.9 mg/dL, K 2.8, Mg 1.2.',
     v:v({hr:112, rr:22}), g2:{hr:84, rr:16}, lab:{Phosphate:'0.9 mg/dL', K:'2.8', Mg:'1.2', Glucose:'188'},
     view:'sto', dev:['ngt'],

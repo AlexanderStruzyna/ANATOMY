@@ -180,7 +180,13 @@ const P = {
   "cap": "X-ray: IVC filter with a fractured, displaced leg (arrowhead)",
   "credit": "Pescatore RM et al., The western journal of emergency medicine 2015, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4380372"
- }
+ },
+ "oi_popan": {"src": "img/oi_popan.jpg", "cap": "CT: giant popliteal artery aneurysm (12.9 cm) in the back of the knee, compared with the normal leg", "credit": "Anastasiadou C et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11845910"},
+ "oi_radocc": {"src": "img/oi_radocc.jpg", "cap": "Doppler ultrasound: normal radial artery (A) and an occluded radial artery with no flow after cannulation (B, C)", "credit": "Xu Y et al., Journal of cardiothoracic surgery 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9450241"},
+ "oi_pelvic": {"src": "img/oi_pelvic.jpg", "cap": "Pelvic fracture: internal iliac angiogram with active contrast extravasation (arrows), treated by embolisation", "credit": "Wijffels DJ et al., Cardiovascular and interventional radiology 2018, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6267662"},
+ "oi_rp": {"src": "img/oi_rp.jpg", "cap": "CT: large retroperitoneal haematoma in the right pararenal space", "credit": "Jalal A et al., Case reports in gastroenterology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9459566"},
+ "oi_carotid": {"src": "img/oi_carotid.jpg", "cap": "Angiography: severe stenosis at the carotid bifurcation (internal carotid origin)", "credit": "Wu B et al., Medicine 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10194573"}
 };
 export const IMG = {transect:P.oi_transect, kneedis:P.oi_kneedis, brach:P.oi_brach, sah:P.oi_vsah, gca:P.oi_gca, ami:P.oi_ami, uedvt:P.oi_uedvt, pseudo:P.oi_pseudo, air:P.oi_air, dissA:P.dissA, dissB:P.dissB, aaa:P.aaa, raaa:P.raaa, coarct:P.coarct, leriche:P.leriche, cli:P.cli, pad:P.leriche, compart:P.compart, bluetoe:P.bluetoe, ica:P.ica, mca:P.mca, basilar:P.basilar, vertd:P.vertd, cvst:P.cvst, steal:P.steal, ras:P.ras, varices:P.varices, dvt:P.dvt, calfdvt:P.dvt, phleg:P.phleg, pe:P.pe, subpe:P.pe, hit:P.hit};
 export const IMGV = {desc:P.taaa, arch:P.coarct, sss:P.venogram, strs:P.venogram, galen:P.venogram, sig:P.cvst, acom:P.willis, pcom:P.willis, basilar:P.willis, aca:P.willis, pca:P.willis, ica:P.ica, vert:P.vertd, sub:P.steal, ra:P.ras, lgv:P.varices, oesv:P.varices, eiv:P.dvt, cfv:P.dvt, fv:P.dvt, civ:P.mayth, perfv:P.venulcer, gsv:P.venulcer, pop:P.cli, dpa:P.cli, mca:P.mca, ivc:P.ivcf, cia:P.leriche};
+Object.assign(IMG, {popan:P.oi_popan, radocc:P.oi_radocc, pelvic:P.oi_pelvic, rp:P.oi_rp, carotid:P.oi_carotid});
