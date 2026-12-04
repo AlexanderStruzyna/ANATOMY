@@ -42,8 +42,7 @@ for p in P:
 def add(i, n, c, g, sex, tgt, **kw):
     v, f = stl(i, tgt); items.append(dict(id=i, n=n, c=c, g=g, sex=sex, v=v, f=f, **kw)); return v, f
 # male genital organs (BodyParts3D)
-for i, n, c, t in [('FMA7211', 'Right testis', 'testis', 2000), ('FMA7212', 'Left testis', 'testis', 2000), ('FMA18256', 'Right epididymis', 'epid', 800),
-                   ('FMA18257', 'Left epididymis', 'epid', 800), ('FMA19387', 'Right seminal vesicle', 'sv', 1500), ('FMA19388', 'Left seminal vesicle', 'sv', 1500),
+for i, n, c, t in [('FMA19387', 'Right seminal vesicle', 'sv', 1500), ('FMA19388', 'Left seminal vesicle', 'sv', 1500),
                    ('FMA9600', 'Prostate', 'prostate', 3000), ('FMA18247', 'Glans penis', 'glans', 3000), ('FMA19618', 'Corpora cavernosa', 'erectile', 4000),
                    ('FMA19617nsn', 'Corpus spongiosum', 'spong', 2500), ('FMA19667', 'Urethra (male)', 'urethra', 1500),
                    ('FMA19235', 'Right ductus (vas) deferens', 'vas', 1500), ('FMA19236', 'Left ductus (vas) deferens', 'vas', 1500)]:

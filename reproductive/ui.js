@@ -84,10 +84,12 @@ function card(p, point, obj, quiet) {
   const ib = eb.querySelector('#ciso'); if (ib && tgt) ib.onclick = () => { UI.focusObjs = [tgt]; UI.focusCtx = null; C.setIsoMode('hide'); C.setFocus([tgt]); bestView(tgt, point); syncTools(); };
   if (tgt) UI.lastObj = tgt;
   const hb = eb.querySelector('#chide'); if (hb && tgt) hb.onclick = () => { tgt.visible = false; $('#popI').classList.remove('on'); };
+  // outside a case, a tapped structure is isolated: it keeps its colour with a glowing rim and everything else turns to faint glass
+  if (tgt && !UI.caseId && !UI.isoOff && !quiet && !ovl) { UI.focusObjs = [tgt]; UI.focusCtx = null; C.setIsoMode(S.focus?.mode || 'ghost'); C.setFocus([tgt]); syncTools(); }
   if (tgt) { C.highlight(tgt); if (!quiet) bestView(tgt, point); }
   $('#chip').textContent = title;
 }
-C.on('pick', hit => { if (!hit) { $('#chip').textContent = ''; return; } card(hit.p, hit.point, hit.obj); });
+C.on('pick', hit => { if (!hit) { $('#chip').textContent = ''; if (S.focus && !UI.caseId) { C.setFocus(null); UI.focusObjs = null; syncTools(); } return; } card(hit.p, hit.point, hit.obj); });
 UI.showPart = id => { const p = S.byId[id] || S.lineK[id]; if (!p) return; const o = p.mesh; card(p, null, o.isMesh ? o : o.children?.[0] || o); };
 
 // ---------------- labels for highlighted parts ----------------
@@ -165,7 +167,7 @@ function groupOf(p) {
 }
 function buildExplore() {
   const host = $('#p-exp');
-  host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything on the model for its card (drag the card by its title, resize from the corner). Skin starts off; turn it on with the Skin button.</p>
+  host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything on the model for its card (drag the card by its title, resize from the corner). The tapped part is isolated with a glowing outline and the rest turns faint; tap empty space to bring everything back, or use ◎ Focus to switch between faint, hidden and off. Skin starts off; turn it on with the Skin button.</p>
     <div class="sexsw"><button class="btn" data-s="F">♀ Female</button><button class="btn" data-s="M">♂ Male</button></div>
     <h3>Layers</h3><div>${C.LAYERS.filter(([k]) => !(S.sex === 'M' && k === 'breast')).map(([k, n]) => `<label class="chk"><input type="checkbox" data-l="${k}" ${S.layer[k] ? 'checked' : ''}> ${n}</label>`).join('')}</div>
     ${S.sex === 'M' ? '<label class="chk"><input type="checkbox" id="zones"> Colour the prostate zones (blue peripheral, amber transition, green central)</label>' : ''}

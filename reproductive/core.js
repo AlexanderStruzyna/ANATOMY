@@ -555,11 +555,10 @@ function hookPick() {
       const own = h.object.material.clippingPlanes; if (own && own !== CLIP) for (const pl of own) if (pl.distanceToPoint(h.point) < 0) return false;
       const p = h.object.userData.p; if (p.c === 'skin' && S.layer.skin && S.byId.skin.mesh.material.opacity < 1) return false;   // see-through skin: pick what is under it
       if (p.c === 'broad' || p.c === 'tunica') return false;
-      if (h.object.material === GHOST) return false;
       return true;
     });
     // prefer small, specific things when they are within a hair of a bigger surface
-    let hit = hits[0];
+    let hit = hits.find(h => h.object.material !== GHOST) || hits[0];   // solid (focused) structures win over faint glass in front of them
     if (hit) { const near = hits.filter(h => h.distance < hit.distance + 0.6); hit = near.find(h => h.object.userData.line || h.object.userData.ovl) || hit; }
     if (!hit) { const sheets = raycaster.intersectObjects(objs.filter(o => ['broad', 'tunica'].includes(o.userData.p.c)), false)[0]; hit = sheets; }
     emit('pick', hit ? {p:hit.object.userData.p, point:hit.point, obj:hit.object} : null);
