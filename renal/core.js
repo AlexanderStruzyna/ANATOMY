@@ -9,7 +9,7 @@
 // Case visuals (pale ATN cortex, pyelonephritis, infarcts, cysts, stones, hydronephrosis, BPH, distended bladder,
 // devices) are driven by setVis().
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=5';
+import {OrbitControls} from './OrbitControls.js?v=6';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -50,7 +50,7 @@ const SHADE = {
     col=mix(col,vec3(0.88,0.76,0.66),uPale*0.6); col=mix(col,vec3(0.25,0.05,0.22),uCong*0.6);
     float ab=smoothstep(0.74,0.86,fbm(vL*2.2+5.0)); col=mix(col,vec3(0.95,0.88,0.5),ab*uPyelo);
     float ang=atan(vL.y,vL.x-0.3); float wedge=smoothstep(0.02,0.0,abs(ang-uInfA.x)-uInfA.y*0.5);
-    col=mix(col,vec3(0.9,0.82,0.62),wedge*uInf); col=mix(col,vec3(0.55,0.05,0.05),uInf*wedge*(1.0-smoothstep(0.0,0.06,abs(abs(ang-uInfA.x)-uInfA.y*0.5)))*0.0);
+    col=mix(col,vec3(0.94,0.87,0.68),wedge*uInf); col=mix(col,vec3(0.5,0.04,0.05),uInf*(1.0-smoothstep(0.0,0.07,abs(abs(ang-uInfA.x)-uInfA.y*0.5)))*0.85);   // pale wedge with a haemorrhagic rim
     float gr=smoothstep(0.35,0.7,cells(vL*3.0)); col*=1.0-uScar*0.3*gr; col=mix(col,vec3(0.6,0.48,0.44),uScar*0.3);`,
   med:`vec3 A=uAp[int(vPy+0.5)], X=uAx[int(vPy+0.5)]; vec3 w=vL-A; float t=dot(w,X); vec3 r=w-t*X;
     vec3 e1=normalize(abs(X.z)<0.9?cross(X,vec3(0,0,1)):cross(X,vec3(1,0,0))); vec3 e2=cross(X,e1);
@@ -140,7 +140,7 @@ function mats() {
   MAT.devB = new THREE.MeshPhysicalMaterial({color:0x58b7ff, roughness:0.35, clearcoat:0.6});
   MAT.devR = new THREE.MeshPhysicalMaterial({color:0xff5b4a, roughness:0.35, clearcoat:0.6});
   MAT.balloon = new THREE.MeshPhysicalMaterial({color:0xcfe9ff, roughness:0.15, clearcoat:1, transparent:true, opacity:0.75});
-  MAT.cyst = new THREE.MeshPhysicalMaterial({color:0xd9d2a6, roughness:0.08, clearcoat:1, transparent:true, opacity:0.8, side:THREE.DoubleSide});
+  MAT.cyst = new THREE.MeshPhysicalMaterial({color:0xe2c97e, roughness:0.08, clearcoat:1, transparent:true, opacity:0.8, side:THREE.DoubleSide});
   MAT.tumor = smat('organ', {color:0xe0b24a, roughness:0.6});
   MAT.clot = smat('organ', {color:0x4a0a0c, roughness:0.75});
   MAT.hl = new THREE.MeshBasicMaterial({color:0x2bc4e0, transparent:true, opacity:0.35, depthWrite:false});
@@ -409,7 +409,7 @@ export function setVis(vis = {}) {
     const sc = hit ? (kv.shrink ? 1 - 0.28 * lvl(kv.shrink) : 1) * (kv.swell ? 1 + 0.12 * lvl(kv.swell) : 1) * (kv.cysts ? 1 + 0.45 * lvl(kv.cysts) : 1) : 1;
     scaleAbout(p.mesh, p.c0, sc);
   }
-  const ksc = (kv.shrink ? 1 - 0.22 * lvl(kv.shrink) : 1) * (kv.swell ? 1 + 0.08 * lvl(kv.swell) : 1);
+  const ksc = (kv.shrink ? 1 - 0.3 * lvl(kv.shrink) : 1) * (kv.swell ? 1 + 0.08 * lvl(kv.swell) : 1) * (kv.cysts ? 1 + 0.22 * lvl(kv.cysts) : 1);
   G.kidney.scale.setScalar(ksc); G.kidneyH.scale.setScalar(ksc);
   S.hydroView = vis.hydroK ?? !!vis.hydro;
   // urine colour
@@ -433,9 +433,21 @@ export function setVis(vis = {}) {
     const sl = rock(0.45, 0.35, nm); sl.position.set(-2.6, -0.4, 0.5); tag(sl, 'Sloughed papilla in the renal pelvis', 'papnec', 'A sloughed papilla can pass down the ureter (colic, haematuria, sometimes passed as tissue in the urine) or block it. Send any passed tissue for histology.'); extraK.add(sl);
   }
   bodyFindings(vis);
-  if (kv.cysts) cysts(lvl(kv.cysts), kv.side || 'both');
+  if (kv.cysts) cysts(lvl(kv.cysts), kv.side || 'both', kv.cystBleed);
+  if (kv.gas) gas(lvl(kv.gas), kv.side || 'L');
   if (kv.tumor) tumour(kv.side || 'R');
   if (bd.clot) { const m = rock(0.9, 0.5, MAT.clot); m.position.copy(S.byK.bladder.c0).add(new THREE.Vector3(0.4, -0.8, -0.5)); tag(m, 'Clot in the bladder', 'clot'); extra.add(m); const m2 = rock(1.3, 0.4, MAT.clot); m2.position.set(0.6, -0.4, -1.6); tag(m2, 'Clot in the bladder', 'clot'); extraB.add(m2); }
+  if (bd.tumor) {   // papillary urothelial carcinoma: a frond-like growth on the left lateral wall (close-up) and a filling defect in the body bladder
+    const tm = new THREE.MeshPhysicalMaterial({color:0xd8826e, roughness:0.55, clearcoat:0.3}), info = 'Papillary urothelial carcinoma: fronds of tumour with fibrovascular cores grow into the lumen and bleed (painless haematuria). Muscle invasion (T2 or more) decides between TURBT with intravesical therapy and radical treatment.';
+    const g = new THREE.Group(); g.position.set(2.9, 1.0, -1.9); const base = rock(0.7, 0.3, tm); base.scale.set(1, 1, 0.6); g.add(tag(base, 'Bladder cancer (papillary)', 'blca', info));
+    const rr = mulberry(5); for (let i = 0; i < 26; i++) { const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.45 + rr() * 0.4, 4, 8), tm); const a = rr() * Math.PI * 2, b = rr() * 1.2; f.position.set(-0.3 - Math.cos(b) * 0.5, Math.sin(a) * 0.55 * Math.sin(b), Math.cos(a) * 0.55 * Math.sin(b)); f.lookAt(f.position.clone().multiplyScalar(3).add(new THREE.Vector3(-1, 0, 0))); f.rotateX(Math.PI / 2); g.add(tag(f, 'Bladder cancer (papillary)', 'blca', info)); }
+    extraB.add(g); const bm = rock(0.8, 0.35, tm); bm.position.copy(S.byK.bladder.c0).add(new THREE.Vector3(1.6, 0.4, -0.4)); tag(bm, 'Bladder cancer (papillary)', 'blca', info); extra.add(bm);
+  }
+  if (bd.pca) {   // prostate adenocarcinoma: a hard nodule in the posterior peripheral zone (where the finger meets it)
+    const tm = new THREE.MeshPhysicalMaterial({color:0xe8d6a8, roughness:0.8}), info = 'Adenocarcinoma in the peripheral zone: hard, irregular and felt on rectal examination. Spreads through the capsule to the seminal vesicles, to pelvic nodes and to bone (sclerotic metastases, via the vertebral venous plexus).';
+    const n = rock(0.62, 0.3, tm); n.position.set(-1.2, -4.0, -1.45); n.material = tm.clone(); n.material.depthTest = false; n.material.transparent = true; n.renderOrder = 12; tag(n, 'Prostate cancer (peripheral zone)', 'pca', info); extraB.add(n);
+    const nb = rock(0.4, 0.3, tm); nb.position.copy(S.byK.prostate.c0).add(new THREE.Vector3(-0.5, -0.2, -0.7)); tag(nb, 'Prostate cancer (peripheral zone)', 'pca', info); extra.add(nb);
+  }
   if (bd.rupture) {   // extraperitoneal rupture with a pelvic fracture: haematoma and extravasated urine around the bladder base and prostate
     const hm = new THREE.MeshPhysicalMaterial({color:0x8a1020, roughness:0.5, transparent:true, opacity:0.55, depthWrite:false});
     const c0 = S.byK.bladder.c0;
@@ -479,6 +491,15 @@ function bodyFindings(vis) {
   for (const s of sides(vis.haematoma)) {
     const k = S.byK['kid' + s]; if (!k) continue;
     for (const [dx, dy, dz, r] of [[0, 0, -1.2, 3.4], [s === 'R' ? -1.8 : 1.8, -3, -0.4, 2.4], [s === 'R' ? -1.2 : 1.2, 3, -0.6, 2]]) { const m = rock(r, 0.3, sm(0x7a0c18, 0.45, 0.5)); m.position.copy(k.c0).add(new THREE.Vector3(dx, dy, dz)); m.renderOrder = 8; tag(m, 'Perirenal haematoma', 'haem', 'Blood collected around the kidney inside Gerota fascia, which tamponades most low-grade injuries. Active contrast extravasation on CT means ongoing arterial bleeding: angiographic embolisation if the patient responds to fluid, surgery if unstable.'); extra.add(m); }
+  }
+  if (vis.rpf) {   // retroperitoneal fibrosis: a fibrous mantle round the infrarenal aorta and iliac arteries
+    const ao = S.byK.aorta; if (ao) { const L = lineOf(ao).sort((a, b) => a.y - b.y); const lo = L[0], up = L.find(v => v.y > lo.y + 8) || L[L.length - 1];
+      const m = rock(1, 0.22, sm(0xe8dfcf, 1, 0.85)); m.position.copy(lo).lerp(up, 0.45).add(new THREE.Vector3(0, 0, -0.4)); m.scale.set(2.3, (up.y - lo.y) / 2 + 0.5, 1.5); m.renderOrder = 9; m.material.transparent = true; m.material.opacity = 0.88; m.material.depthWrite = false;
+      tag(m, 'Retroperitoneal fibrosis', 'rpf', 'A plaque of inflammatory fibrous tissue round the infrarenal aorta and iliac arteries. It encases the ureters and pulls them towards the midline, causing bilateral obstruction. Usually idiopathic or IgG4-related; also drugs (methysergide, ergots), malignancy and radiation. Steroids work in most; stents or nephrostomies relieve the obstruction.'); extra.add(m); }
+  }
+  if (vis.avfClot) {   // clot filling the arterialised cephalic vein just above the anastomosis (the usual site, often on a stenosis)
+    const t = tube([[27.4, 82.6, 12.1], [27.3, 86, 11.2], [27.2, 90, 9.8]], 0.5, sm(0x4a0810, 1, 0.8), 16); t.renderOrder = 8; t.material.depthTest = false; t.material.transparent = true;
+    tag(t, 'Thrombus in the fistula vein', 'avfclot', 'Clot in the outflow vein, usually on a stenosis from intimal hyperplasia near the anastomosis. Loss of thrill and bruit is the sign; low blood pressure, dehydration and compression after needling are triggers. Treat within 24-48 h: endovascular thrombectomy with angioplasty of the stenosis, or surgical thrombectomy. Never needle a thrombosed fistula.'); extra.add(t);
   }
   if (vis.pelvicMass) { const bl = S.byK.bladder; if (bl) { const m = rock(3.0, 0.4, sm(0xcaa07a, 1, 0.7)); m.position.copy(bl.c0).add(new THREE.Vector3(0, 0.8, -3.6)); m.scale.set(1.5, 1, 1); tag(m, 'Pelvic tumour encasing both ureters', 'mass', 'Advanced cervical, bladder, prostate or rectal cancer (or retroperitoneal fibrosis) can trap both distal ureters, causing painless bilateral hydronephrosis and post-renal AKI. Decompress with nephrostomies (retrograde stents often fail with external compression).'); extra.add(m); } }
   // hydroureter: urine-filled dilated ureter from the pelvis down to the level of the block
@@ -534,7 +555,7 @@ function placeStone(st) {
   else if (st.at === 'calyx' || st.at === 'staghorn' || st.at === 'pelvis') { const k = S.byK[side === 'R' ? 'kidR' : 'kidL']; bp = k.c0.clone().add(new THREE.Vector3(side === 'R' ? 0.9 : -0.9, st.at === 'calyx' ? -2.2 : 0, 0.6)); }
   else bp = along(line, u);
   const m = rock(st.at === 'staghorn' ? 1.1 : r * 1.4, 0.35, mat, st.type === 'caox'); m.position.copy(bp); tag(m, txt.split(':')[0], 'stone', txt); m.renderOrder = 7;
-  if (st.at !== 'staghorn') { m.material = mat.clone(); m.material.depthTest = false; m.material.emissive = new THREE.Color(0x6a4a20); m.renderOrder = 12; m.scale.setScalar(1.8); }   // small stone: drawn a little larger and always visible through the ureter wall and bladder, like on CT
+  if (st.at !== 'staghorn') { m.material = mat.clone(); m.material.depthTest = false; m.material.transparent = true; m.material.emissive = new THREE.Color(0x6a4a20); m.renderOrder = 12; m.scale.setScalar(1.8); }   // small stone: drawn a little larger and always visible through the ureter wall and bladder, like on CT
   extra.add(m);
   // close-up kidney: only stones inside the kidney or at the UPJ
   const pyr = S.meta.kid.pyr;
@@ -550,8 +571,9 @@ function placeStone(st) {
   }
   if (st.at === 'uvj' || st.at === 'bladder') { const s = rock(0.26, 0.35, mat, st.type === 'caox'); const uo = S.meta.bl.uo[side === 'R' ? 0 : 1]; s.position.set(uo[0] * 1.08, uo[1] + 0.25, uo[2] - 0.25); if (st.at === 'bladder') s.position.set(0.5, -0.9, -1.8); tag(s, txt.split(':')[0], 'stone', txt); extraB.add(s); }
 }
-function cysts(level, side) {
+function cysts(level, side, bleed) {
   const rnd = mulberry(7);
+  const hm = new THREE.MeshPhysicalMaterial({color:0x5a1810, roughness:0.15, clearcoat:1, transparent:true, opacity:0.9, side:THREE.DoubleSide});   // haemorrhagic cyst: old blood
   for (const [k, sd] of [['kidR', 'R'], ['kidL', 'L']]) {
     if (side !== 'both' && side !== sd) continue; const p = S.byK[k]; const b = p.geo.boundingBox; const sz = b.getSize(new THREE.Vector3());
     for (let i = 0; i < 26 * level; i++) {
@@ -562,11 +584,27 @@ function cysts(level, side) {
   }
   // close-up: cysts cut in half replace cortex and medulla
   const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.2); const cm = MAT.cyst.clone(); cm.clippingPlanes = [cp];
-  for (let i = 0; i < 30; i++) {
-    const r = 0.3 + rnd() * 0.75, a = rnd() * Math.PI * 2, rr = 0.55 + rnd() * 0.4; const m = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), cm);
-    m.position.set(Math.cos(a) * 2.6 * rr + 0.1, Math.sin(a) * 5 * rr, (rnd() - 0.6) * 1.2); if (m.position.x < -1.2 && Math.abs(m.position.y) < 2.5) m.position.x += 2.2;
-    tag(m, 'Renal cyst (ADPKD)', 'cyst'); extraK.add(m);
+  const cfl = new THREE.MeshPhysicalMaterial({color:0xe0c27a, roughness:0.05, clearcoat:1, clearcoatRoughness:0.05, emissive:0x2a2008, polygonOffset:true, polygonOffsetFactor:-2}), cwall = new THREE.MeshPhysicalMaterial({color:0xcfb7a0, roughness:0.5});
+  hm.transparent = false; hm.polygonOffset = true; hm.polygonOffsetFactor = -2;
+  for (let i = 0; i < 46; i++) {   // countless cysts of every size replace cortex and medulla; a few hold old blood
+    // each cut cyst: a smooth-walled round cavity on the cut face filled with straw fluid (or old blood), with a thin fibrous wall
+    const a = rnd() * Math.PI * 2, rr = 0.42 + rnd() * 0.42, r = Math.min(0.18 + Math.pow(rnd(), 1.6) * 0.95, (1.02 - rr) * 2.4), hb = bleed && i % 6 === 2;
+    const m = new THREE.Mesh(new THREE.CircleGeometry(r, 32), hb ? hm : cfl); m.position.set(Math.cos(a) * 2.6 * rr + 0.1, Math.sin(a) * 5 * rr, 0.05 + i * 0.0004);
+    if (m.position.x < -1.2 && Math.abs(m.position.y) < 2.5) m.position.x += 2.2;
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.03, r * 0.07), 8, 32), cwall); rim.position.copy(m.position); extraK.add(rim);
+    tag(m, hb ? 'Haemorrhage into a cyst' : 'Renal cyst (ADPKD)', hb ? 'cystbleed' : 'cyst', hb ? 'Bleeding into a cyst: sudden flank pain, often with haematuria when the cyst connects to the collecting system. Usually settles with rest, fluids and analgesia (avoid NSAIDs with reduced kidney function); fever suggests infection instead.' : undefined); extraK.add(m);
   }
+}
+// emphysematous pyelonephritis: gas bubbles dissecting through the parenchyma (and around the kidney when severe)
+function gas(level, side) {
+  const rnd = mulberry(11), gm = new THREE.MeshPhysicalMaterial({color:0x1c2228, roughness:0.2, clearcoat:1, transparent:true, opacity:0.85});
+  const info = 'Gas-forming infection (E. coli, Klebsiella) in a poorly controlled diabetic, often with obstruction. CT shows gas in the parenchyma; mortality is high. Treat with antibiotics plus drainage (percutaneous drain or stent); nephrectomy if extensive or not improving.';
+  for (const [k, sd] of [['kidR', 'R'], ['kidL', 'L']]) { if (side !== 'both' && side !== sd) continue; const p = S.byK[k]; const b = p.geo.boundingBox, sz = b.getSize(new THREE.Vector3());
+    for (let i = 0; i < 40 * level; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.12 + rnd() * 0.22, 10, 8), gm); m.position.set(b.min.x + sz.x * (0.2 + rnd() * 0.6), b.min.y + sz.y * (0.1 + rnd() * 0.8), b.max.z - sz.z * 0.05 + rnd() * 0.3); m.renderOrder = 9; tag(m, 'Gas in the kidney (emphysematous pyelonephritis)', 'gas', info); extra.add(m); } }
+  // close-up: bubbles cut open by the section plane show as dark holes through cortex and medulla
+  const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.2), cg = new THREE.MeshPhysicalMaterial({color:0x0e1114, roughness:0.3, side:THREE.DoubleSide, clippingPlanes:[cp]});
+  for (let i = 0; i < 80 * level; i++) { const a = rnd() * Math.PI * 2, rr = 0.5 + rnd() * 0.45; const m = new THREE.Mesh(new THREE.SphereGeometry(0.12 + rnd() * 0.24, 12, 8), cg);
+    m.position.set(Math.cos(a) * 2.7 * rr + 0.2, Math.sin(a) * 5.2 * rr, 0.05 + rnd() * 0.12); tag(m, 'Gas in the kidney (emphysematous pyelonephritis)', 'gas', info); extraK.add(m); }
 }
 function tumour(side) {
   const p = S.byK[side === 'L' ? 'kidL' : 'kidR']; const m = rock(1.5, 0.3, MAT.tumor); m.position.copy(p.c0).add(new THREE.Vector3(side === 'L' ? 2.2 : -2.2, -2.6, 0.4)); tag(m, 'Renal cell carcinoma (clear cell)', 'rcc'); extra.add(m);
