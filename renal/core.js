@@ -9,7 +9,7 @@
 // Case visuals (pale ATN cortex, pyelonephritis, infarcts, cysts, stones, hydronephrosis, BPH, distended bladder,
 // devices) are driven by setVis().
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js';
+import {OrbitControls} from './OrbitControls.js?v=1';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};

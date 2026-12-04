@@ -8,6 +8,7 @@
   SIMS.push(['vascular', '🩸', 'Vessels', 'Arteries, veins, pulses, lines']);
   SIMS.push(['digestive', '🍽️', 'Digestive', 'GI tract, liver, pancreas']);
   SIMS.push(['endocrine', '🦋', 'Endocrine', 'Glands, hormones, axes']);
+  SIMS.push(['renal', '🫘', 'Kidneys', 'AKI, electrolytes, dialysis']);
   const onPages = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
   const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
   const base = onPages && here ? '../' : SITE;
