@@ -2,7 +2,7 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=6';
+import {OrbitControls} from './OrbitControls.js?v=7';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
@@ -107,9 +107,9 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=6')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=7')).json(); S.meta = meta;
   let res = null;
-  try { res = await fetch('ns.bin?v=6'); if (!res.ok) res = null; } catch (e) { res = null; }
+  try { res = await fetch('ns.bin?v=7'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
     onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -135,7 +135,7 @@ export async function load(onProgress) {
     S.parts.push(part); S.byId[p.id] = part;
   }
   build();
-  const N = await (await fetch('nerves.json?v=6')).json(); S.N = N;
+  const N = await (await fetch('nerves.json?v=7')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
 }
@@ -304,6 +304,7 @@ export function mark(pos, col = 0xff3b30, r = 0.7, pulse = true) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.55, depthTest:false, blending:THREE.AdditiveBlending}));
   m.position.copy(pos); m.renderOrder = 30; m.userData.pulse = pulse; root.add(m); marks.push(m); return m;
 }
+export const getMarks = () => marks;
 export function clearMarks() { for (const m of marks) root.remove(m); marks.length = 0; }
 // standard exam points: small dots on the skin (list of {p:[x,y,z], col, sel})
 let dots = null;
