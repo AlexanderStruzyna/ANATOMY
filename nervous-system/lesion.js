@@ -1,7 +1,7 @@
 // Lesion engine: turns a list of lesions (root, cord syndrome, plexus, peripheral nerve, polyneuropathy, cranial nerve,
 // brain or brainstem) into the bedside findings: sensation per skin point and modality, MRC power per muscle and side,
 // reflex grades, plantar responses and named signs. The same rules drive the 3D colours, the Exam tab and the quiz.
-import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=4';
+import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=5';
 
 export const MOD = {pt:'Pain and temperature (spinothalamic)', lt:'Light touch', vp:'Vibration and joint position (dorsal columns)'};
 const DERM_ROOT = d => d === 'S4-5' ? 'S4' : d;                   // dermatome name -> root

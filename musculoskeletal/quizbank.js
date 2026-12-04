@@ -1,6 +1,6 @@
 // Core question bank, written by hand: high-yield facts the scenario cards cannot test on their own.
 // Q(track, region, question, [answer, why it is right], [[wrong option, why it is wrong] x3], link to a scenario or structure)
-// Tracks: anat = anatomy (medical school), patho = pathophysiology, nurse = nursing, crit = CCRN, NP and acute care.
+// Tracks: anat = anatomy (medical school), patho = pathophysiology, nurse = bedside care, crit = acute care.
 const Q = (tr, r, q, a, w, link) => ({tr, r, q, a, w, link, src:'core'});
 export const BANK = [
   // ---------------- anatomy ----------------
@@ -145,14 +145,14 @@ export const BANK = [
     ['Slipped capital femoral epiphysis (SCFE)', 'During the growth spurt the weak physis lets the femoral head slip backward and down. Hip pain is often felt in the knee. Get AP and frog-leg lateral X-rays of both hips.'],
     [['Perthes disease', 'Perthes disease is avascular necrosis of the femoral head, usually in boys aged 4 to 8.'], ['Transient synovitis', 'Transient synovitis affects children aged 3 to 8 after a viral illness and settles in days.'], ['Osgood-Schlatter disease', 'Osgood-Schlatter disease causes pain and a lump at the tibial tubercle, without a hip rotation sign.']], 'scn:scfe'),
 
-  // ---------------- nursing ----------------
+  // ---------------- bedside care ----------------
   Q('nurse', 'leg', 'Which is the EARLIEST and most reliable sign of acute compartment syndrome?',
     ['Pain out of proportion to the injury, worse with passive stretch of the muscles', 'Pain on passive stretch appears early, while the tissue can still be saved. Report it immediately.'],
     [['Absent distal pulses', 'Loss of pulses is a late sign; muscle may already be dying.'], ['Paralysis of the limb', 'Paralysis is a late sign of nerve and muscle ischaemia.'], ['Pale, cold skin', 'Pallor is late and unreliable; the limb often stays pink.']], 'scn:leg-compartment'),
   Q('nurse', 'leg', 'A patient with a tibial fracture has rising pain and tingling. Compartment syndrome is suspected. How should the limb be positioned?',
     ['At the level of the heart', 'Elevating the limb above the heart lowers arterial inflow and worsens ischaemia. Loosen dressings or split the cast, keep the limb level with the heart and call the provider urgently.'],
     [['Raised above the heart on pillows', 'Raising the limb is right for simple swelling but wrong in suspected compartment syndrome, as it lowers perfusion pressure.'], ['Hanging down below the bed', 'A dependent limb adds swelling.'], ['Wrapped tightly in ice packs', 'Tight ice packs add pressure and can cause cold injury.']], 'scn:leg-compartment'),
-  Q('nurse', 'forearm', 'How should a nurse handle a freshly applied plaster cast?',
+  Q('nurse', 'forearm', 'How should you handle a freshly applied plaster cast?',
     ['With the palms of the hands, keeping the cast uncovered so it can dry', 'Fingertips leave dents that create pressure points on the skin underneath. Plaster takes 24 to 72 hours to dry fully.'],
     [['With the fingertips, to get a firm grip', 'Fingertip dents can cause pressure injuries under the cast.'], ['Covered with a blanket to keep it warm', 'Covering a wet cast traps heat and slows drying.'], ['Resting directly on a hard surface', 'A hard surface flattens the wet cast; rest it on a pillow.']]),
   Q('nurse', 'thigh', 'Which action is correct for a patient in skeletal traction for a femoral shaft fracture?',
@@ -167,7 +167,7 @@ export const BANK = [
   Q('nurse', 'knee', 'Which hand should hold a cane for a patient with a painful left knee?',
     ['The right hand, moving the cane forward with the left leg', 'Holding the cane on the opposite side widens the base of support and copies the normal arm swing, unloading the painful knee.'],
     [['The left hand, moving the cane with the left leg', 'A cane on the same side shifts weight toward the painful leg.'], ['Either hand, as long as it is the dominant hand', 'Side matters more than hand dominance.'], ['The right hand, moving the cane with the right leg', 'The cane should move with the weak leg to share its load.']], 'scn:knee-oa'),
-  Q('nurse', 'hip', 'An 84-year-old becomes acutely confused the night after hip fracture surgery. What should the nurse do FIRST?',
+  Q('nurse', 'hip', 'An 84-year-old becomes acutely confused the night after hip fracture surgery. What should be done FIRST?',
     ['Check oxygen saturation, vital signs, pain, bladder and glucose for a reversible cause', 'Delirium after hip fracture is common and often comes from hypoxia, pain, urinary retention, infection, low glucose or drugs. Fix the cause before considering sedatives.'],
     [['Apply restraints to protect the hip', 'Restraints worsen delirium and cause injury; use them only as a last resort.'], ['Give a benzodiazepine to help the patient sleep', 'Benzodiazepines often worsen delirium in older adults.'], ['Document it as baseline dementia', 'An acute change is delirium until proven otherwise and needs assessment.']], 'scn:nof'),
   Q('nurse', 'thigh', 'A day after a femur fracture, the patient is suddenly short of breath and confused, with tiny red spots on the chest. What is the priority?',
@@ -179,7 +179,7 @@ export const BANK = [
   Q('nurse', 'cspine', 'When log-rolling a patient with a suspected spine injury, who directs the turn?',
     ['The person holding the head and neck in line', 'They keep the head, neck and trunk moving as one unit and call the count. At least three to four people are needed.'],
     [['The person at the hips', 'The hip position cannot keep the cervical spine aligned.'], ['The patient, when they are ready', 'The patient should stay still; voluntary movement can twist the spine.'], ['Any person, as long as the count is loud', 'The leader must be the person controlling the head and neck.']], 'scn:jumped-facets'),
-  Q('nurse', 'cspine', 'A patient with a T4 spinal cord injury has a pounding headache, a blood pressure of 210/110 and flushing above the injury. What should the nurse do FIRST?',
+  Q('nurse', 'cspine', 'A patient with a T4 spinal cord injury has a pounding headache, a blood pressure of 210/110 and flushing above the injury. What should be done FIRST?',
     ['Sit the patient upright and lower the legs, then look for the trigger (often a full bladder)', 'This is autonomic dysreflexia. Sitting up lowers blood pressure. Then check for a kinked catheter, a full bladder, constipation or tight clothing.'],
     [['Lay the patient flat with the legs raised', 'Lying flat raises blood pressure further.'], ['Give a sedative and recheck in an hour', 'This is an emergency: very high blood pressure can cause a stroke or seizure.'], ['Insert a rectal suppository straight away', 'Bowel stimulation can worsen the reflex; check the bladder first and use anaesthetic gel if checking the bowel.']], 'scn:central-cord'),
   Q('nurse', 'cspine', 'What must always be kept with a patient in a halo vest?',
@@ -200,7 +200,7 @@ export const BANK = [
   Q('nurse', 'knee', 'After an above-knee amputation, how can a hip flexion contracture be prevented?',
     ['Have the patient lie on the stomach for periods each day and avoid pillows under the stump', 'Lying prone stretches the hip flexors. Pillows under the residual limb keep the hip bent and cause contractures that make prosthesis use hard.'],
     [['Keep a pillow under the stump at all times', 'This keeps the hip flexed and causes a contracture.'], ['Sit in a chair most of the day', 'Long sitting holds the hip in flexion.'], ['Keep the stump hanging over the edge of the bed', 'This causes swelling and does not stretch the hip.']], 'scn:amputation-residual'),
-  Q('nurse', 'leg', 'A patient arrives with bone poking through the skin of the lower leg. Which nursing actions come first?',
+  Q('nurse', 'leg', 'A patient arrives with bone poking through the skin of the lower leg. Which actions come first?',
     ['Cover the wound with a sterile saline-moistened dressing, give IV antibiotics as soon as possible and update tetanus', 'Antibiotics within about an hour lower infection risk. The wound is not cleaned or pushed back in the ED beyond removing gross contamination.'],
     [['Push the bone back under the skin', 'This drags contamination deep into the wound.'], ['Leave the wound open to air until surgery', 'An open wound should be covered with a sterile moist dressing.'], ['Wait for the culture result before starting antibiotics', 'Delaying antibiotics increases infection risk.']], 'scn:open-fracture'),
   Q('nurse', 'arm', 'A patient says the skin under the cast itches. What is the best advice?',
@@ -210,7 +210,7 @@ export const BANK = [
     ['Keep it on all the time unless told otherwise, do not adjust the straps, and check the skin under them daily', 'The harness holds the hips flexed and abducted so the socket can form. Put the nappy (diaper) under the straps.'],
     [['Take it off every night so the baby can sleep', 'Taking it off lets the hip slip out of the socket.'], ['Tighten the straps whenever the baby grows', 'Only the clinic adjusts the straps.'], ['Use lotion under the straps to stop rubbing', 'Lotion softens the skin and increases breakdown.']], 'scn:ddh'),
 
-  // ---------------- CCRN, NP and acute care ----------------
+  // ---------------- acute care ----------------
   Q('crit', 'pelvis', 'Where should a pelvic binder be centred in an unstable pelvic fracture?',
     ['Over the greater trochanters', 'This closes the pelvic ring best. A binder placed over the iliac crests can widen the fracture and does not tamponade bleeding.'],
     [['Over the iliac crests', 'This is too high and may open the ring.'], ['Over the lower abdomen at the umbilicus', 'This does not compress the pelvic ring.'], ['Around the upper thighs', 'This is too low to close the ring.']], 'scn:pelvis-apc'),
