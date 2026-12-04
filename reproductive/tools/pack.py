@@ -87,6 +87,22 @@ for it in items:
 for it in shapes.breasts(skin.v): it['g'] = 'breast'; items.append(it)
 for it in shapes.male(lambda i: stl(i)): it['g'] = 'ext' if it['c'] in ('scrotum',) else 'floor' if it['c'] == 'muscle' else 'repro'; items.append(it)
 for it in shapes.fetus(): it['g'] = 'preg'; items.append(it)
+# ---- fascial layers built as offset shells of real organ surfaces ----
+def shell(ids, off, tgt):
+    vs, fs_ = [], []; n0 = 0
+    for it in items:
+        if it['id'] in ids:
+            m = trimesh.Trimesh(np.asarray(it['v'], float), np.asarray(it['f']), process=True)
+            v2 = m.vertices + m.vertex_normals * off
+            vs.append(v2); fs_.append(m.faces + n0); n0 += len(v2)
+    v, f = np.vstack(vs), np.vstack(fs_)
+    return simp(v, f, tgt)
+v, f = shell(['FMA19618', 'FMA19617nsn'], 0.14, 6000)
+items.append(dict(id='buck', n="Buck fascia (deep penile fascia) over the tunica albuginea", c='fascia', g='fascia', sex='M', v=v, f=f))
+v, f = shell(['FMA19618'], 0.06, 4000)
+items.append(dict(id='tunalb', n='Tunica albuginea of the corpora cavernosa', c='tunalb', g='fascia', sex='M', v=v, f=f))
+for it in shapes.fascia(): items.append(it)
+
 
 meta = []; buf = bytearray()
 for it in items:

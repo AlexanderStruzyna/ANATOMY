@@ -1,12 +1,12 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=3';
-import {INFO, keyFor} from './info.js?v=3';
-import {CASES, GROUPS, caseById} from './cases.js?v=3';
-import {EXAMS, REVIEW} from './exam.js?v=3';
-import {QB} from './qbank.js?v=3';
-import {IMG, IMGP} from './images.js?v=3';
-import {initTreat} from './treat.js?v=3';
+import * as C from './core.js?v=4';
+import {INFO, keyFor} from './info.js?v=4';
+import {CASES, GROUPS, caseById} from './cases.js?v=4';
+import {EXAMS, REVIEW} from './exam.js?v=4';
+import {QB} from './qbank.js?v=4';
+import {IMG, IMGP} from './images.js?v=4';
+import {initTreat} from './treat.js?v=4';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -60,6 +60,10 @@ for (const p of $$('.pop')) {
 // ---------------- info cards: tap anything ----------------
 function fig(im) { return im ? `<figure><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"><figcaption>${esc(im.cap)}<br><span class="cr">${esc(im.credit)}${im.page ? ` · <a href="${esc(im.page)}" target="_blank" rel="noopener">source</a>` : ''}</span></figcaption></figure>` : ''; }
 function bestView(obj, point) {
+  // when the card sits over the right of a wide view, keep the structure in the free part on the left
+  const st = $('#stage').getBoundingClientRect(), pc = $('#popI').getBoundingClientRect();
+  S.viewShift = $('#popI').classList.contains('on') && st.width > 560 && pc.left > st.left + st.width * 0.4 && pc.left < st.right ? Math.min(0.3, (st.right - pc.left) / st.width / 2) : 0;
+  setTimeout(() => { S.viewShift = 0; }, 50);
   // fly so the structure fills the view, looking from outside the body toward it
   const b = new THREE.Box3().setFromObject(obj); if (b.isEmpty()) return;
   const c = b.getCenter(new THREE.Vector3()); const out = c.clone().sub(new THREE.Vector3(0, c.y, 6)); out.y = 0.25 * Math.max(1, out.length());
@@ -90,7 +94,7 @@ function card(p, point, obj, quiet) {
   $('#chip').textContent = title;
 }
 C.on('pick', hit => { if (!hit) { $('#chip').textContent = ''; if (S.focus && !UI.caseId) { C.setFocus(null); UI.focusObjs = null; syncTools(); } return; } card(hit.p, hit.point, hit.obj); });
-UI.showPart = id => { const p = S.byId[id] || S.lineK[id]; if (!p) return; const o = p.mesh; card(p, null, o.isMesh ? o : o.children?.[0] || o); };
+UI.showPart = id => { const p = S.byId[id] || S.lineK[id]; if (!p) return; if (p.layer && !S.layer[p.layer]) { C.setLayer(p.layer, true); syncTools(); } const o = p.mesh; card(p, null, o.isMesh ? o : o.children?.[0] || o); };
 
 // ---------------- labels for highlighted parts ----------------
 let labs = [];
@@ -373,7 +377,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=3').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=4').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
