@@ -289,5 +289,71 @@ export const IMG = {
   "credit": "Mohammed AA et al., Annals of medicine and surgery (2012), CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7191313"
  },
- "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary oedema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"}
+ "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary oedema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
+"gca": {
+ "src": "img/gca.jpg",
+ "cap": "Endoscopy: ulcerated, infiltrating gastric cancer on the lesser curvature at the angle",
+ "credit": "Takagi A et al., Surgical case reports 2025, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12352957"
+},
+"zes": {
+ "src": "img/zes.jpg",
+ "cap": "Somatostatin receptor scintigraphy: gastrinoma with tracer uptake in the liver metastases and the primary (arrow)",
+ "credit": "Mütevelizade G et al., Molecular imaging and radionuclide therapy 2011, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3590956"
+},
+"hh": {
+ "src": "img/hh.jpg",
+ "cap": "MRI (T2): the liver is dark, lower in signal than muscle, from iron overload in haemochromatosis",
+ "credit": "Kurata N et al., Case reports in transplantation 2023, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10036174"
+},
+"wilson": {
+ "src": "img/wilson.jpg",
+ "cap": "Slit lamp: Kayser-Fleischer ring, a brown ring of copper at the edge of the cornea (arrow)",
+ "credit": "Sethi M et al., Saudi journal of ophthalmology : official journal of the Saudi Ophthalmological Society 2022, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8982938"
+},
+"splrup": {
+ "src": "img/splrup.jpg",
+ "cap": "CT: ruptured spleen with a heterogeneous haematoma and free blood (haemoperitoneum)",
+ "credit": "Hajri A et al., Annals of medicine and surgery (2012) 2021, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8121875"
+},
+"microcol": {
+ "src": "img/microcol.jpg",
+ "cap": "Colon biopsy: collagenous colitis, a thickened collagen band under the surface epithelium (arrow)",
+ "credit": "Hilmi I et al., BMC gastroenterology 2013, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3654914"
+},
+"carcinoid": {
+ "src": "img/carcinoid.jpg",
+ "cap": "CT: ileal neuroendocrine tumour (arrows) with a spiculated mesenteric mass (M) pulling the bowel loops in",
+ "credit": "L'Huillier R et al., Endocrine oncology (Bristol, England) 2025, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11825162"
+},
+"fap": {
+ "src": "img/fap.jpg",
+ "cap": "Colonoscopy: early (A) and established, carpet-like (B) adenomas in familial adenomatous polyposis",
+ "credit": "Half E et al., Orphanet journal of rare diseases 2009, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2772987"
+},
+"rectca": {
+ "src": "img/rectca.jpg",
+ "cap": "MRI and PET/MRI: T3 rectal adenocarcinoma in the upper left rectal wall",
+ "credit": "Hussain E et al., Journal of clinical medicine 2025, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12564971"
+},
+"fissure": {
+ "src": "img/fissure.jpg",
+ "cap": "Chronic anal fissure with a hypertrophied papilla (fibroma, star) and a sentinel tag",
+ "credit": "Fritz S et al., Techniques in coloproctology 2026, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12775085"
+},
+"perianal": {
+ "src": "img/perianal.jpg",
+ "cap": "MRI (T2): perianal abscess with a fistula at 7 o'clock",
+ "credit": "Chatzinikolaou C et al., Case reports in surgery 2025, CC BY",
+ "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12356675"
+}
 };

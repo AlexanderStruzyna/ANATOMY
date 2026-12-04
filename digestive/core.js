@@ -3,7 +3,7 @@
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=6';
+import {OrbitControls} from './OrbitControls.js?v=7';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -65,7 +65,13 @@ varying float vR, vU, vP; varying vec3 vW, vO; uniform float uT, uA, uB, uC, uD,
 float n = fbm(vO*2.6); vec3 c = diffuseColor.rgb;
 ${{
   gut:`c *= 0.86 + 0.24*n;
-float vas = smoothstep(0.88,0.98,1.0-abs(fbm(vO*1.7+2.0)*2.0-1.0)); c = mix(c, c*vec3(1.1,0.62,0.66), vas*0.5);
+// serosal vessels: arteries (bright red) and veins (darker, bluish) running round the bowel from the mesentery (vasa recta)
+float vas = smoothstep(0.9,0.985,1.0-abs(fbm(vO*1.7+2.0)*2.0-1.0)); c = mix(c, vec3(0.72,0.16,0.16), vas*0.55);
+float ven = smoothstep(0.92,0.99,1.0-abs(fbm(vO*1.3+7.3)*2.0-1.0)); c = mix(c, vec3(0.34,0.16,0.3), ven*0.4);
+// colon: yellow fat tags (appendices epiploicae) and a greyer serosa; small bowel: pinker, glistening
+float colz = smoothstep(0.66,0.68,vU)*(1.0-smoothstep(0.955,0.97,vU));
+float fatT = smoothstep(0.62,0.72,vn(vO*vec3(2.2,2.2,2.2)+3.1)); c = mix(c, vec3(0.93,0.78,0.42)*(0.9+0.2*n), colz*fatT*0.75);
+float sbz = smoothstep(0.24,0.26,vU)*(1.0-smoothstep(0.655,0.67,vU)); c = mix(c, c*vec3(1.04,0.9,0.9), sbz*0.6);
 for (int i=0;i<8;i++){ vec4 f=uFx[i]; if (f.z<0.5) continue; float w = smoothstep(f.x-0.006,f.x+0.006,vU)*(1.0-smoothstep(f.y-0.006,f.y+0.006,vU))*f.w;
   if (abs(f.z-1.0)<0.1) c = mix(c, c*vec3(1.08,0.92,0.92), clamp(w,0.0,1.0)*0.5);
   if (abs(f.z-2.0)<0.1) c = mix(c, vec3(0.86,0.2,0.17)*(0.8+0.4*n), clamp(w*1.2,0.0,1.0)*0.85);
@@ -78,7 +84,7 @@ if (!gl_FrontFacing) { float rug = smoothstep(0.35,0.65,vn(vO*vec3(3.0,9.0,3.0))
   liver:`c *= 0.84 + 0.26*n;
 float lob = vn(vO*5.5); c *= 0.94 + 0.1*lob;
 float nod = smoothstep(0.3,0.7,vn(vO*3.2)); c = mix(c, mix(vec3(0.62,0.42,0.18), vec3(0.42,0.24,0.12), nod), uC*0.8);
-c = mix(c, vec3(0.86,0.68,0.32)*(0.9+0.2*n), uD*0.7);
+c = mix(c, vec3(0.86,0.68,0.36)*(0.9+0.2*n), uD*0.78);
 float pt = smoothstep(0.55,0.75,fbm(vO*1.6)); c = mix(c, mix(vec3(0.78,0.62,0.45), vec3(0.3,0.06,0.06), pt), uB*0.8);
 float nut = smoothstep(0.5,0.62,vn(vO*7.0)); c = mix(c, mix(vec3(0.75,0.55,0.35), vec3(0.32,0.05,0.07), nut), uE*0.7);
 if (!gl_FrontFacing) c *= 0.7;`,
@@ -86,7 +92,7 @@ if (!gl_FrontFacing) c *= 0.7;`,
 c = mix(c, vec3(0.86,0.36,0.26)*(0.8+0.3*lb), uA*0.8);
 float nk = smoothstep(0.45,0.7,fbm(vO*2.2)); c = mix(c, vec3(0.16,0.1,0.07), uB*nk);
 c = mix(c, vec3(0.92,0.9,0.82), uC*smoothstep(0.5,0.7,vn(vO*3.0)));`,
-  gb:`c = mix(c, vec3(0.46,0.56,0.4), 0.6); c *= 0.85 + 0.25*n; c = mix(c, vec3(0.6,0.2,0.15)*(0.85+0.3*n), uA*0.75); c = mix(c, vec3(0.12,0.16,0.08), uB*0.7);`,
+  gb:`c = mix(c, vec3(0.46,0.56,0.4), 0.6); c *= 0.85 + 0.25*n; c = mix(c, vec3(0.7,0.17,0.14)*(0.85+0.3*n), uA*0.9); c = mix(c, vec3(0.12,0.16,0.08), uB*0.7);`,
   plain:`c *= 0.86 + 0.24*n; c = mix(c, vec3(0.86,0.2,0.18), uA*0.7); c = mix(c, vec3(0.2,0.06,0.12), uB*0.8);`,
 }[kind]}
 c = mix(c, vec3(0.42,0.07,0.09), clamp(vP*1.7,0.0,1.0)*0.85);
@@ -124,7 +130,7 @@ function mats() {
   MAT.floor = plainMat('muscle', new THREE.MeshPhysicalMaterial({color:0xb0483e, roughness:0.55, transparent:true, opacity:0.85}));
   MAT.mouthm = plainMat('muscle', new THREE.MeshPhysicalMaterial({color:0xa8453c, roughness:0.55, transparent:true, opacity:0.5, depthWrite:false}));
   MAT.diaph = plainMat('muscle', new THREE.MeshPhysicalMaterial({color:0xb4574a, roughness:0.5, transparent:true, opacity:0.28, depthWrite:false, side:THREE.DoubleSide}));
-  MAT.gut = organMat(0xffffff, 'gut');
+  MAT.gut = organMat(0xffffff, 'gut', {sheen:0.12, clearcoat:0.7, clearcoatRoughness:0.25});
   MAT.liver = organMat(0xffffff, 'liver', {roughness:0.35, clearcoat:0.8});
   MAT.gb = organMat(0xffffff, 'gb', {roughness:0.3, clearcoat:0.9});
   MAT.panc = organMat(0xffffff, 'panc', {roughness:0.6, clearcoat:0.2});
@@ -161,7 +167,7 @@ function mats() {
   for (const k of ['art', 'vein', 'portal', 'bile', 'pduct']) MAT[k].userData.base = MAT[k].color.getHex();
 }
 // gut, liver and pancreas colours by region (real colours; Couinaud segments get their own colours in segment mode)
-const RCOL = {eso:[0.80, 0.52, 0.46], sto:[0.86, 0.60, 0.53], duo:[0.88, 0.66, 0.5], jej:[0.9, 0.6, 0.55], ile:[0.88, 0.62, 0.56], col:[0.83, 0.66, 0.56], rec:[0.82, 0.58, 0.5], app:[0.86, 0.62, 0.55],
+const RCOL = {eso:[0.80, 0.50, 0.44], sto:[0.86, 0.55, 0.50], duo:[0.88, 0.62, 0.47], jej:[0.9, 0.55, 0.52], ile:[0.88, 0.57, 0.53], col:[0.82, 0.63, 0.54], rec:[0.82, 0.56, 0.49], app:[0.86, 0.58, 0.52],
   liv:[0.46, 0.13, 0.1], gb:[0.28, 0.42, 0.18], pan:[0.9, 0.74, 0.52]};
 const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.95], [0.95, 0.8, 0.25], [0.5, 0.85, 0.35], [0.85, 0.4, 0.85], [0.95, 0.35, 0.45], [0.35, 0.45, 0.9]];
 
@@ -253,10 +259,10 @@ function buildBody() {
     if (p.c === 'skin') S.skin = p;
   }
   // centres for organ swelling or shrinking
-  for (const k of ['liv', 'spl', 'pan', 'gb']) { const p = S.org[k]; if (p) { const c = new THREE.Vector3(); p.geo.boundingBox.getCenter(c); p.mesh.material = p.mesh.material.clone(); p.mesh.material.userData.u = cloneU(p.mesh.material, c); } }
+  for (const k of ['liv', 'spl', 'pan', 'gb']) { const p = S.org[k]; if (p) { const c = new THREE.Vector3(); p.geo.boundingBox.getCenter(c); const src = p.mesh.material; p.mesh.material = src.clone(); p.mesh.material.userData.u = cloneU(p.mesh.material, c, src); } }
 }
-function cloneU(mat, cen) {   // a cloned material needs its own uniform objects and the same shader hook
-  const src = MAT[{liver:'liver', panc:'panc', gb:'gb', spleen:'spleen'}[mat.customProgramCacheKey().replace('gi-', '')] || 'spleen'];
+function cloneU(mat, cen, src) {   // a cloned material needs its own uniform objects and the same shader hook
+  // (clone() does not copy onBeforeCompile or customProgramCacheKey, so take them from the source material)
   const u = {uA:{value:0}, uB:{value:0}, uC:{value:0}, uD:{value:0}, uE:{value:0}, uSc:{value:1}, uCen:{value:cen}};
   const hook = src.onBeforeCompile; mat.onBeforeCompile = sh => { hook(sh); Object.assign(sh.uniforms, u); };
   mat.customProgramCacheKey = src.customProgramCacheKey; return u;
@@ -523,6 +529,28 @@ export function frameOn(orgs, keys, dir = [0.12, 0.18, 1], pad = 1.5) {
   for (const m of LES) if (m.visible) b.expandByObject(m);
   if (b.isEmpty()) return false;
   frameBox(b.min.toArray(), b.max.toArray(), dir, pad); return true;
+}
+// frame a case on what carries the diagnosis: highlighted regions, stretches of gut (by position u), named structures and lesions
+export function frameCase({regions = [], ranges = [], keys = [], orgs = []} = {}, dir, pad = 1.3, minR = 4) {
+  // no direction given: keep the angle of the view the case opened in
+  if (!dir) dir = (fly ? fly.pb.clone().sub(fly.ta) : camera.position.clone().sub(controls.target)).toArray();
+  const b = new THREE.Box3(), v = new THREE.Vector3();
+  const ids = new Set(regions.flatMap(n => RGROUP[n] || [n]).map(n => S.regions.indexOf(n)).filter(i => i >= 0));
+  if (ids.size || ranges.length) for (const p of S.parts) {
+    if (!p.mesh || !p.mesh.visible) continue; const g = p.mesh.geometry, aR = g.attributes.aR, aU = g.attributes.aU, pos = g.attributes.position; if (!aR) continue;
+    p.mesh.updateMatrixWorld();
+    for (let i = 0; i < pos.count; i++) {
+      const r = Math.round(aR.getX(i)), u = aU ? aU.getX(i) : -1;
+      if (ids.has(r) || (aU && ranges.some(([a, z]) => u >= a && u <= z))) { v.fromBufferAttribute(pos, i).applyMatrix4(p.mesh.matrixWorld); b.expandByPoint(v); }
+    }
+  }
+  const ks = new Set(keys);
+  for (const p of S.parts) if (p.mesh && ks.has(p.n)) b.expandByObject(p.mesh);
+  for (const m of D) if (ks.has(m.userData.key)) b.expandByObject(m);
+  for (const m of LES) if (m.visible) b.expandByObject(m);
+  if (b.isEmpty()) return frameOn(orgs, keys, dir, pad);
+  const c = b.getCenter(new THREE.Vector3()), h = b.getSize(new THREE.Vector3()).multiplyScalar(0.5).max(new THREE.Vector3(minR, minR, minR));
+  frameBox(c.clone().sub(h).toArray(), c.clone().add(h).toArray(), dir, pad); return true;
 }
 export function setFocus(orgs, keys, spec = {}) {
   const on = !!(orgs || keys || spec.layers || spec.classes);

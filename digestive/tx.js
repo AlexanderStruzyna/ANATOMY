@@ -1,7 +1,7 @@
 // Treatment catalogue for the cases and the Treat game. cat = group in the Treat panel; why = the teaching point shown in
 // hints and the debrief; dev = device it places; fixes = what it changes on the 3D model when it is a right step.
 // Cases decide which steps are right, in what order, and which ones do harm.
-import * as C from './core.js?v=6';
+import * as C from './core.js?v=7';
 const {THREE} = C;
 export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR', 'Surgery', 'Tubes and drains', 'Supportive'];
 export const TX = {
@@ -80,6 +80,25 @@ export const TX = {
   ercp:{n:'ERCP with sphincterotomy and stone removal', cat:'Endoscopy and IR', why:'Drains the bile duct: urgent (within 24 h, sooner if shocked) in cholangitis. In gallstone pancreatitis only if there is cholangitis or persistent obstruction.'},
   ercpstent:{n:'ERCP biliary stent', cat:'Endoscopy and IR', why:'Relieves obstructive jaundice from a tumour or an unremovable stone.'},
   embolize:{n:'Angiographic embolisation (IR)', cat:'Endoscopy and IR', why:'Coils or particles in the bleeding artery once CTA has shown where it is; also for ulcers that rebleed after endoscopy.'},
+  fast:{n:'Bedside FAST ultrasound', cat:'Assess', why:'Free fluid in an unstable trauma patient means bleeding into the abdomen: go to theatre, not the CT scanner.'},
+  ges:{n:'Gastric emptying scintigraphy (4 h)', cat:'Assess', why:'Over 10% of a radiolabelled meal still in the stomach at 4 hours confirms delayed emptying, once obstruction is excluded and opioids and GLP-1 agonists are stopped.'},
+  ironstudy:{n:'Transferrin saturation, ferritin and HFE genotype', cat:'Assess', why:'Transferrin saturation over 45% with a high ferritin, then HFE C282Y testing, diagnoses haemochromatosis.'},
+  cu:{n:'Ceruloplasmin, 24-h urine copper, slit-lamp exam', cat:'Assess', why:'Low ceruloplasmin, high urinary copper and Kayser-Fleischer rings diagnose Wilson disease.'},
+  serol:{n:'Viral hepatitis serology (HBsAg, IgM anti-HBc, HAV, HCV, HEV)', cat:'Assess', why:'IgM anti-HBc with HBsAg confirms acute hepatitis B; test HIV, hepatitis C and D too.'},
+  fib:{n:'FIB-4 and elastography', cat:'Assess', why:'FIB-4 (age, AST, ALT, platelets) triages fibrosis risk; elastography stages it when FIB-4 is indeterminate or high.'},
+  hiaa:{n:'24-h urine 5-HIAA, chromogranin A, DOTATATE PET', cat:'Assess', why:'5-HIAA is the serotonin breakdown product; somatostatin receptor PET stages neuroendocrine tumours.'},
+  mri:{n:'MRI pelvis (rectal protocol)', cat:'Assess', why:'Shows tumour depth, nodes, extramural venous invasion and the circumferential resection margin, which decide treatment before surgery.'},
+  budes:{n:'Budesonide (swallowed topical or oral)', cat:'Medicines', why:'A steroid with high first-pass metabolism: acts on the mucosa (oesophagus in EoE, colon in microscopic colitis) with few systemic effects.'},
+  udca:{n:'Ursodeoxycholic acid', cat:'Medicines', why:'First-line in primary biliary cholangitis (13 to 15 mg/kg/day): improves bile flow and survival.'},
+  venesect:{n:'Venesection (500 mL weekly)', cat:'Medicines', why:'Each unit removes about 250 mg of iron; continue until ferritin is about 50 to 100, then maintain.'},
+  wtloss:{n:'Weight loss programme with GLP-1 agonist; MASH therapy', cat:'Medicines', why:'7 to 10% weight loss reverses steatohepatitis and improves fibrosis; semaglutide and resmetirom are approved for MASH with F2 to F3 fibrosis.'},
+  ssa:{n:'Somatostatin analogue (octreotide or lanreotide)', cat:'Medicines', why:'Blocks hormone release from neuroendocrine tumours, controls flushing and diarrhoea and slows growth; cover procedures to prevent carcinoid crisis.'},
+  gtn:{n:'Topical diltiazem or GTN to the anus', cat:'Medicines', why:'Relaxes the internal sphincter and restores blood flow, so a fissure can heal (6 to 8 weeks).'},
+  fibre:{n:'Fibre, fluids, stool softener, sitz baths', cat:'Supportive', why:'Soft, bulky stools without straining are the base of treatment for haemorrhoids and fissures.'},
+  tnt:{n:'Total neoadjuvant therapy (chemoradiotherapy and chemotherapy)', cat:'Medicines', why:'Shrinks locally advanced rectal cancer before total mesorectal excision and can give a complete response (watch and wait).'},
+  band:{n:'Rubber band ligation', cat:'Surgery', why:'A band above the dentate line (no pain fibres) strangles the haemorrhoid, which falls off in about a week.'},
+  iand:{n:'Incision and drainage', cat:'Surgery', why:'An abscess needs drainage; antibiotics alone do not reach the pus.'},
+  ipaa:{n:'Planned restorative proctocolectomy (ileal pouch)', cat:'Surgery', why:'Removes the colon and rectum, the at-risk mucosa in polyposis, and keeps continence with an ileal pouch.'},
   colo:{n:'Colonoscopy (after prep)', cat:'Endoscopy and IR', why:'Diagnose and treat the colonic source within 24 h once the patient is stable and the bowel is prepared.'},
   colodecomp:{n:'Colonoscopic decompression', cat:'Endoscopy and IR', why:'For pseudo-obstruction that fails neostigmine or when neostigmine is contraindicated.'},
   detorsion:{n:'Endoscopic detorsion and rectal tube', cat:'Endoscopy and IR', why:'Untwists a sigmoid volvulus if the bowel is viable (no peritonitis, no dark mucosa); the tube is left to stop it re-twisting, then elective sigmoid resection this admission.'},

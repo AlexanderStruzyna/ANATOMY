@@ -1,4 +1,4 @@
-import {MORE} from './cases2.js?v=6';
+import {MORE} from './cases2.js?v=7';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;
 // org = liver/pancreas/gallbladder/spleen look; les = lesions; asc = ascites 0..1; jaund = jaundice 0..1; dev = devices),
@@ -6,7 +6,7 @@ import {MORE} from './cases2.js?v=6';
 // and the Treat game recipe (tx.steps: each step lists acceptable treatments in order; tx.harm: treatment -> why it hurts).
 const N = {hr:80, sbp:124, dbp:76, spo2:98, rr:16, t:36.9};
 const v = o => ({...N, ...o});
-export const GROUPS = ['Upper GI bleeding', 'Lower GI bleeding', 'Liver', 'Biliary', 'Pancreas', 'Obstruction and ischaemia', 'Inflammation and infection', 'Oesophagus and stomach', 'Tubes and nutrition'];
+export const GROUPS = ['Upper GI bleeding', 'Lower GI bleeding', 'Liver', 'Biliary', 'Pancreas', 'Obstruction and ischaemia', 'Inflammation and infection', 'Oesophagus and stomach', 'Anorectal', 'Spleen', 'Tubes and nutrition'];
 const CIRR = {liv:{uC:1, uSc:0.86}, spl:{uSc:1.35}};
 export const CASES = [
   // ---------------- upper GI bleeding ----------------
@@ -246,7 +246,7 @@ export const CASES = [
   {id:'sbo', g:'Obstruction and ischaemia', n:'Adhesive small bowel obstruction', sum:'Colicky pain, vomiting and distension years after an appendicectomy.',
     story:'52-year-old woman with a previous hysterectomy and appendicectomy: 24 h of colicky central pain, bilious vomiting, distension, no flatus. Tinkling bowel sounds. No peritonitis.',
     v:v({hr:104, sbp:118, dbp:70}), g2:{hr:82}, lab:{K:'3.0', Cl:'94', HCO3:'31', Cr:'1.4', Lactate:'1.4'},
-    fx:[{from:'d1', to:0.56, type:1, amt:1.2}, {from:0.56, to:0.565, type:6, amt:1}, {from:0.565, to:'rec', type:6, amt:0.3}], peri:2.2, view:'sb', hl:['Ileum'], img:'sbo',
+    fx:[{from:'d1', to:0.56, type:1, amt:1.2}, {from:0.56, to:0.565, type:6, amt:1}, {from:0.565, to:'rec', type:6, amt:0.3}], les:[{t:'twist', at:'ile', r:0.9, n:[1, 0.2, 0.3], key:'Adhesion band (transition point)'}], peri:2.2, view:'sb', hl:['Ileum'], img:'sbo',
     find:['Colicky pain, vomiting, distension, obstipation', 'High-pitched tinkling sounds early; silence later', 'Danger signs of strangulation: constant pain, fever, tachycardia, peritonitis, raised lactate, poor enhancement on CT'],
     dx:['CT: dilated proximal loops over 2.5 to 3 cm, collapsed distal bowel, transition point; closed loop, swirl, reduced enhancement or free fluid suggest strangulation', 'X-ray: stacked loops with air-fluid levels'],
     mgmt:['Nil by mouth, NG decompression, fluids, potassium', 'Water-soluble contrast challenge: contrast in the colon by 24 h predicts resolution', 'Surgery for strangulation or failure of 48 to 72 h of conservative care'],
