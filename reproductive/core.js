@@ -407,7 +407,7 @@ export function addOverlay(o) {
   return m;
 }
 function setTint(p, col, a = 0.6, pulse) {
-  const ms = []; const o = p.mesh; if (!o) return; o.traverse ? o.traverse(x => { if (x.isMesh) ms.push(x.material); }) : ms.push(o.material);
+  const ms = []; const o = p.mesh; if (!o) return; o.traverse ? o.traverse(x => { if (x.isMesh && !x.userData.isOut) ms.push(x.userData.m0 || x.material); }) : ms.push(o.userData.m0 || o.material);
   for (const m of ms) { const t = m.userData.tint || (m.userData.tint = {value:new THREE.Vector4()}); if (!col) t.value.set(0, 0, 0, 0); else { const c = new THREE.Color(col); t.value.set(c.r, c.g, c.b, a); } m.userData.pulse = pulse; }
   if (col && pulse) U.uPulse.value = 1;
 }
@@ -435,8 +435,43 @@ export function setCycle(day) {
   const th = day === 0 ? 0.7 : day <= 5 ? mix(0.6, 0.35, day / 5) : day <= 14 ? mix(0.35, 0.9, (day - 5) / 9) : day <= 26 ? mix(0.9, 1.15, (day - 14) / 12) : mix(1.15, 0.8, (day - 26) / 2);
   S.endo = th; const e = S.byId.endometrium;
   if (e) { const c = e.geo.boundingBox.getCenter(new THREE.Vector3()); const s = 0.75 + 0.35 * th; e.mesh.scale.set(s, 1, s); e.mesh.position.copy(c).multiplyScalar(1 - s); e.mesh.position.y = 0;
-    e.mesh.material.userData.tint.value.set(0.45, 0.02, 0.06, day > 0 && day <= 5 ? 0.6 : 0); }
+    (e.mesh.userData.m0 || e.mesh.material).userData.tint.value.set(0.45, 0.02, 0.06, day > 0 && day <= 5 ? 0.6 : 0); }
 }
+
+
+// ---------------- focus: isolate and outline ----------------
+// Keep the chosen structures (plus case findings) and either hide everything else ('hide') or turn it to faint glass ('ghost'),
+// then draw a pulsing glowing rim round what is kept, so a problem stands out clearly.
+const GHOST = new THREE.MeshStandardMaterial({color:0xd8c4bc, roughness:0.7, transparent:true, opacity:0.08, depthWrite:false, clippingPlanes:CLIP});
+const UOW = {value:0.12};
+const OUTM = new THREE.MeshBasicMaterial({color:0x40e8ff, side:THREE.BackSide, transparent:true, opacity:0.9, depthWrite:false, clippingPlanes:CLIP});
+OUTM.onBeforeCompile = sh => { sh.uniforms.uW = UOW; sh.vertexShader = 'uniform float uW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uW;'); };
+OUTM.customProgramCacheKey = () => 'outlineR';
+const OUT = [];
+S.focus = null; S.isoMode = 'ghost';
+function focusMeshes() { const a = []; for (const p of S.parts) if (p.mesh && p.c !== 'skin') p.mesh.traverse(x => { if (x.isMesh && !x.userData.isOut) a.push(x); }); for (const L of S.lines) L.mesh.traverse(x => { if (x.isMesh && !x.userData.isOut) a.push(x); }); return a; }
+export function setFocus(objs, mode, ctx) {   // objs: outlined; ctx: kept solid as context, no outline
+  const keep = new Set(), hi = new Set(); for (const o of objs || []) o?.traverse?.(x => { if (x.isMesh) { keep.add(x); hi.add(x); } });
+  for (const o of ctx || []) o?.traverse?.(x => { if (x.isMesh) keep.add(x); });
+  S.focus = keep.size ? {keep, mode:mode || S.isoMode} : null;
+  for (const o of OUT) o.parent?.remove(o); OUT.length = 0;
+  applyLayers();
+  if (S.focus) for (const x of hi) if (!x.userData.isOut && x.geometry?.attributes.normal && x.userData.p?.c !== 'skin' && !(PG && x === PG.wall)) { const o = new THREE.Mesh(x.geometry, OUTM); o.userData.isOut = true; o.renderOrder = 1; o.raycast = () => {}; x.add(o); OUT.push(o); }
+  emit('focus');
+}
+export function setIsoMode(m) { S.isoMode = m; if (S.focus) { S.focus.mode = m; applyLayers(); } }
+function applyFocus() {
+  const F = S.focus;
+  for (const x of focusMeshes()) {
+    const kept = !F || F.keep.has(x);
+    if (kept || F.mode === 'hide') { if (x.userData.m0) { x.material = x.userData.m0; x.userData.m0 = null; } }
+    else if (!x.userData.m0) { x.userData.m0 = x.material; x.material = GHOST; }
+    if (x.userData.fh) { x.visible = true; x.userData.fh = false; }
+    if (F && !kept && F.mode === 'hide') { x.visible = false; x.userData.fh = true; }
+  }
+  const sk = S.byId.skin; if (sk && F && F.mode === 'hide') sk.mesh.visible = false;
+}
+export const isGhost = o => o.material === GHOST;
 
 // ---------------- sex, layers, cuts ----------------
 export function setSex(s) { S.sex = s; if (s === 'M') setPreg(null); applyLayers(); emit('sex'); }
@@ -447,6 +482,7 @@ export function applyLayers() {
   const sk = S.byId.skin; if (sk) { sk.mesh.material.userData.fem = S.sex === 'F'; femaleSkin(sk.mesh.material); }
   if (PG) PG.g.visible = !!S.preg && (S.preg.week >= 7 || !!S.preg.pp) && S.sex === 'F';
   if (cyc.f) setCycle(S.cycleDay);
+  applyFocus();
 }
 function femaleSkin(m) {
   if (!m.userData.femHooked) {
@@ -470,7 +506,7 @@ export function setSkin(v) {   // 0 hidden, 1 see-through, 2 solid
   S.layer.skin = v > 0; const m = S.byId.skin?.mesh.material; if (m) { m.opacity = v === 2 ? 1 : 0.16; m.transparent = v !== 2; m.depthWrite = v === 2; m.needsUpdate = true; }
   applyLayers();
 }
-export function setZones(v) { S.zones = v; const p = S.byId.FMA9600; if (p) p.mesh.material.userData.zones.value = v ? 1 : 0; }
+export function setZones(v) { S.zones = v; const p = S.byId.FMA9600; if (p) (p.mesh.userData.m0 || p.mesh.material).userData.zones.value = v ? 1 : 0; }
 
 // ---------------- camera ----------------
 let fly = null;
@@ -519,6 +555,7 @@ function hookPick() {
       const own = h.object.material.clippingPlanes; if (own && own !== CLIP) for (const pl of own) if (pl.distanceToPoint(h.point) < 0) return false;
       const p = h.object.userData.p; if (p.c === 'skin' && S.layer.skin && S.byId.skin.mesh.material.opacity < 1) return false;   // see-through skin: pick what is under it
       if (p.c === 'broad' || p.c === 'tunica') return false;
+      if (h.object.material === GHOST) return false;
       return true;
     });
     // prefer small, specific things when they are within a hair of a bigger surface
@@ -538,6 +575,7 @@ function frame() {
   if (fly) { const k = clamp((performance.now() - fly.t0) / fly.ms, 0, 1), e = k * k * (3 - 2 * k); controls.target.lerpVectors(fly.a, fly.ta, e); camera.position.lerpVectors(fly.b, fly.pb, e); if (k >= 1) fly = null; }
   for (const o of S.ov) { const st = o.userData.stream; if (st) o.children.forEach((d, i) => { const u = (d.userData.ph + S.t * 0.35 * st.rate) % 1; d.position.copy(st.from).addScaledVector(st.dir, u * st.len); d.position.y -= u * u * st.len * 0.6; d.visible = u > 0.02; }); }
   if (flashObj) { const k = (performance.now() - flashT) / 1600; const on = k < 1 && Math.floor(k * 6) % 2 === 0; flashObj.traverse?.(x => { if (x.isMesh && x.material.emissive) x.material.emissive.setRGB(on ? 0.25 : 0, on ? 0.2 : 0, on ? 0.05 : 0); }); if (k >= 1) flashObj = null; }
+  UOW.value = 0.11 * (1 + 0.3 * Math.sin(S.t * 4));
   controls.update();
   emit('frame', dt);
   renderer.render(scene, camera);

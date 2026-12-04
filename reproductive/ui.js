@@ -78,9 +78,11 @@ function card(p, point, obj, quiet) {
     ${I.sup ? `<div class="tb"><b>Blood, nerves and lymph:</b> ${esc(I.sup)}</div>` : ''}
     ${(I.tid || []).map(t => `<div class="tid"><b>Tidbit:</b> ${esc(t)}</div>`).join('')}
     ${I.clin && I.clin !== '—' ? `<div class="tb"><b>Clinical:</b> ${esc(I.clin)}</div>` : ''}${fig(im)}
-    <div class="bar" style="margin-top:6px"><button class="btn sm" id="cbv">🎯 Best view</button><button class="btn sm" id="chide">Hide this</button></div>`;
+    <div class="bar" style="margin-top:6px"><button class="btn sm" id="cbv">🎯 Best view</button><button class="btn sm" id="ciso">◎ On its own</button><button class="btn sm" id="chide">Hide this</button></div>`;
   const tgt = obj && (obj.userData.line ? (S.lineK[obj.userData.line]?.mesh || obj) : obj);
   const bv = eb.querySelector('#cbv'); if (bv && tgt) bv.onclick = () => bestView(tgt, point);
+  const ib = eb.querySelector('#ciso'); if (ib && tgt) ib.onclick = () => { UI.focusObjs = [tgt]; UI.focusCtx = null; C.setIsoMode('hide'); C.setFocus([tgt]); bestView(tgt, point); syncTools(); };
+  if (tgt) UI.lastObj = tgt;
   const hb = eb.querySelector('#chide'); if (hb && tgt) hb.onclick = () => { tgt.visible = false; $('#popI').classList.remove('on'); };
   if (tgt) { C.highlight(tgt); if (!quiet) bestView(tgt, point); }
   $('#chip').textContent = title;
@@ -127,8 +129,17 @@ C.on('frame', () => {
 function buildBars() {
   const vb = $('#views');
   for (const [k, v] of Object.entries(C.VIEWS)) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = v.n; b.onclick = () => { if (k === 'breast' && S.sex === 'M') return; if (k === 'scrotum' && S.sex === 'F') setSex('M'); if (k === 'belly' && !S.preg) setPreg({week:32, plac:'fundal'}); C.view(k); syncTools(); }; vb.appendChild(b); }
-  $('#tools').innerHTML = `<span class="lab">Show</span><button class="btn" id="tF">♀ Female</button><button class="btn" id="tM">♂ Male</button><button class="btn" id="tCut">✂ Cut: none</button><button class="btn" id="tSkin">Skin: off</button><button class="btn" id="tReset">↺ Reset</button>`;
+  $('#tools').innerHTML = `<span class="lab">Show</span><span class="seg2"><button class="btn" id="tF">♀ Female</button><button class="btn" id="tM">♂ Male</button></span><span class="seg2" id="pregSw"><button class="btn" id="tNP">Not pregnant</button><button class="btn" id="tP">🤰 Pregnant</button></span><button class="btn" id="tIso">◎ Focus: off</button><button class="btn" id="tCut">✂ Cut: none</button><button class="btn" id="tSkin">Skin: off</button><button class="btn" id="tReset">↺ Reset</button>`;
   $('#tF').onclick = () => setSex('F'); $('#tM').onclick = () => setSex('M');
+  $('#tP').onclick = () => { if (S.sex !== 'F') setSex('F'); if (!S.preg || S.preg.pp) { clearCase(); setPreg({week:UI.lastWeek || 32, plac:'fundal'}); C.view('belly'); } syncTools(); };
+  $('#tNP').onclick = () => { if (S.preg) { UI.lastWeek = S.preg.week; clearCase(); setPreg(null); C.view('pelvis'); } syncTools(); };
+  $('#tIso').onclick = () => {
+    // cycle: faint surroundings -> surroundings hidden -> off
+    if (!S.focus) { const o = UI.focusObjs || (UI.lastObj ? [UI.lastObj] : null); if (!o) { look('Tap a structure or load a case first, then Focus shows it on its own with a glowing outline.'); return; } UI.isoOff = false; C.setIsoMode('ghost'); C.setFocus(o, null, UI.focusObjs ? UI.focusCtx : null); }
+    else if (S.focus.mode === 'ghost') C.setIsoMode('hide');
+    else { C.setFocus(null); UI.isoOff = true; }
+    syncTools();
+  };
   $('#tCut').onclick = () => { C.setCut((S.cut + 1) % 3); syncTools(); };
   $('#tSkin').onclick = () => { UI.skin = ((UI.skin || 0) + 1) % 3; C.setSkin(UI.skin); syncTools(); };
   $('#tReset').onclick = () => resetAll();
@@ -137,6 +148,8 @@ function syncTools() {
   $('#tF').setAttribute('aria-pressed', S.sex === 'F'); $('#tM').setAttribute('aria-pressed', S.sex === 'M');
   $('#tCut').textContent = '✂ Cut: ' + ['none', 'midline (side)', 'front half'][S.cut]; $('#tCut').setAttribute('aria-pressed', S.cut > 0);
   $('#tSkin').textContent = 'Skin: ' + ['off', 'see-through', 'solid'][UI.skin || 0];
+  const pr = !!S.preg && !S.preg.pp; $('#tP').setAttribute('aria-pressed', pr); $('#tNP').setAttribute('aria-pressed', !pr); $('#pregSw').style.display = S.sex === 'F' ? '' : 'none';
+  $('#tIso').textContent = '◎ Focus: ' + (!S.focus ? 'off' : S.focus.mode === 'ghost' ? 'faint surroundings' : 'on its own'); $('#tIso').setAttribute('aria-pressed', !!S.focus);
   for (const b of $$('#p-exp .sexsw .btn')) b.setAttribute('aria-pressed', b.dataset.s === S.sex);
   for (const i of $$('#p-exp input[data-l]')) i.checked = !!S.layer[i.dataset.l];
 }
@@ -242,7 +255,7 @@ function drawMale(cv) {
 }
 
 // ---------------- Cases ----------------
-function clearCase() { UI.caseId = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
+function clearCase() { UI.caseId = null; C.setFocus(null); UI.focusObjs = null; UI.focusCtx = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
 export function loadCase(id, opt = {}) {
   const c = caseById(id); if (!c) return; clearCase(); UI.caseId = id;
   if (c.sex !== 'B' && S.sex !== c.sex) { C.setSex(c.sex); buildExplore(); }
@@ -262,10 +275,34 @@ export function loadCase(id, opt = {}) {
   if (!opt.quiet) renderCycle();
 }
 UI.loadCase = loadCase;
+// organs kept solid around a case's problem so it is seen in place
+const CTX = {
+  F:['uterus', 'endometrium', 'cervix', 'vagina', 'tube_L', 'tube_R', 'ovary_L', 'ovary_R', 'bladder_f', 'f_urethra', 'rectum_f'],
+  ext:['lmaj_L', 'lmaj_R', 'lmin_L', 'lmin_R', 'clitoris', 'prepuce_cl', 'bulb_L', 'bulb_R', 'barth_L', 'barth_R', 'perineal_body', 'f_urethra', 'vagina', 'mons'],
+  M:['FMA7211', 'FMA7212', 'FMA18256', 'FMA18257', 'cord_L', 'cord_R', 'FMA9600', 'FMA19387', 'FMA19388', 'FMA19235', 'FMA19236', 'FMA19667', 'FMA18247', 'FMA19618', 'FMA19617nsn', 'FMA15900', 'FMA14544', 'scrotum'],
+  breast:['breast_L', 'breast_R', 'lobes_L', 'lobes_R', 'nipple_L', 'nipple_R', 'FMA13375', 'FMA13376'],
+};
+function ctxFor(c) {
+  if (c.view === 'breast') return CTX.breast;
+  const sex = c.sex === 'B' ? S.sex : c.sex;
+  if (sex === 'M') return CTX.M;
+  return c.view === 'perineum' ? CTX.ext.concat(CTX.F) : CTX.F;
+}
 // best view for a case: the preset's direction, framed on the highlighted parts and the overlays (bleeding, clots, masses)
 function caseView(c) {
-  const objs = (c.hl || []).map(h => (S.byId[h] || S.lineK?.[h])?.mesh).filter(Boolean).concat(S.ov || [], c.preg ? C.pregObjs() : []);
-  C.frameObjs(objs, c.view || 'pelvis', c.view === 'belly' ? 26 : 14);
+  const pg = C.pregGroup(), pv = !!(c.preg && pg && pg.g.visible);
+  const pgMap = pv ? {gravid:pg.wall, placenta:pg.plac, fetus:pg.fet, ucord:pg.cord, clot:pg.clot.visible ? pg.clot : null, cervix_lab:pg.ring} : {};
+  const hlObj = h => h in pgMap ? pgMap[h] : (S.byId[h] || S.lineK?.[h])?.mesh;
+  const found = (c.hl || []).map(hlObj).filter(Boolean);
+  C.frameObjs(found.concat(S.ov || [], pv ? C.pregObjs() : []), c.view || 'pelvis', c.view === 'belly' ? 26 : 14);
+  // the whole pregnant uterus is context, never outlined (it is cut open in side views); findings inside it are
+  const objs = found.filter(o => !pv || o !== pg.wall).concat(S.ov || [], pgMap.clot ? [pgMap.clot] : []);
+  if (pv && found.includes(pg.wall) && objs.length === (S.ov || []).length) objs.push(pg.plac);
+  // isolate the problem: the involved organs and the findings stay solid with a glowing outline, the rest goes faint
+  const ids = (c.ctx || []).concat(ctxFor(c));
+  UI.focusCtx = ids.map(h => (S.byId[h] || S.lineK?.[h])?.mesh).filter(Boolean);
+  UI.focusObjs = objs;
+  if (!UI.isoOff && objs.length) { C.setFocus(objs, null, UI.focusCtx); syncTools(); }
 }
 UI.caseView = caseView;
 function renderCase(c) {
