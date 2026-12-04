@@ -3,8 +3,8 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=4';
-import {LINES, NODES} from './lines.js?v=4';
+import {OrbitControls} from './OrbitControls.js?v=5';
+import {LINES, NODES} from './lines.js?v=5';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -386,10 +386,10 @@ export function addOverlay(o) {
     m = new THREE.Group();
     for (let k = 0; k < 3; k++) { const q = P2.map((p, i) => { const a = i / 80 * (o.turns || 2) * 6.283 + k * 2.09, tg = curve.getTangent(i / 80), nn = new THREE.Vector3(1, 0, 0).cross(tg).normalize(), bb = tg.clone().cross(nn); return curve.getPoint(i / 80).addScaledVector(nn, (o.rr || 0.38) * Math.cos(a)).addScaledVector(bb, (o.rr || 0.38) * Math.sin(a)); });
       const t = tubeMesh(q, o.w || 0.22, k === 0 ? 'v' : k === 1 ? 'a' : 'cord'); t.material.color.multiplyScalar(0.7); m.add(t); }
-  } else if (o.t === 'stream') {   // bleeding or discharge: falling droplets from a point
+  } else if (o.t === 'stream') {   // bleeding or discharge: falling droplets from a point (o.n is the label; o.count the droplets)
     m = new THREE.Group(); const g = new THREE.SphereGeometry(1, 8, 6); g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1));
     const mm = ownMat('placenta'); mm.color.set(o.col ?? 0x8a0a14);
-    for (let i = 0; i < (o.n || 40); i++) { const d = new THREE.Mesh(g, mm); d.scale.setScalar(o.size || 0.18); d.userData.ph = Math.random(); m.add(d); }
+    for (let i = 0; i < (typeof o.n === 'number' ? o.n : o.count || 40); i++) { const d = new THREE.Mesh(g, mm); d.scale.setScalar(o.size || 0.18); d.userData.ph = Math.random(); m.add(d); }
     m.userData.stream = {from:at, dir:V3(o.dir || [0, -1, 0.4]).normalize(), len:o.len || 6, rate:o.rate || 1};
   } else if (o.t === 'tint') { for (const id of o.ids) { const p = S.byId[id] || S.lineK[id]; if (p) setTint(p, o.col, o.a ?? 0.6, o.pulse); } return; }
   else if (o.t === 'xf') {   // move / scale / rotate a part (BPH, high-riding testis, engorged corpora)
@@ -523,7 +523,7 @@ export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
 }
 // best view of a set of objects: frame their joint box from the direction of a preset view, never tighter than minSize
 export function frameObjs(objs, viewKey, minSize = 16, pad = 1.08) {
-  const b = new THREE.Box3(); for (const o of objs) if (o) { o.traverse(x => { if (x.isMesh && x.geometry?.attributes?.position) x.geometry.computeBoundingBox(); }); const ob = new THREE.Box3().setFromObject(o); if (!ob.isEmpty()) b.union(ob); }
+  const b = new THREE.Box3(); for (const o of objs) if (o && o.visible) { o.traverse(x => { if (x.isMesh && x.geometry?.attributes?.position) x.geometry.computeBoundingBox(); }); const ob = new THREE.Box3().setFromObject(o); if (!ob.isEmpty()) b.union(ob); }
   const v = VIEWS[viewKey] || VIEWS.pelvis; if ((v.cut || 0) !== (S.cut || 0)) setCut(v.cut || 0);
   if (b.isEmpty()) return flyTo(v.t, v.p);
   const diag = b.getSize(new THREE.Vector3()).length(); if (diag < minSize) b.expandByScalar((minSize - diag) / 3.4);

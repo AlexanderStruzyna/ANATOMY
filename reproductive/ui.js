@@ -1,12 +1,12 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=4';
-import {INFO, keyFor} from './info.js?v=4';
-import {CASES, GROUPS, caseById} from './cases.js?v=4';
-import {EXAMS, REVIEW} from './exam.js?v=4';
-import {QB} from './qbank.js?v=4';
-import {IMG, IMGP} from './images.js?v=4';
-import {initTreat} from './treat.js?v=4';
+import * as C from './core.js?v=5';
+import {INFO, keyFor} from './info.js?v=5';
+import {CASES, GROUPS, caseById} from './cases.js?v=5';
+import {EXAMS, REVIEW} from './exam.js?v=5';
+import {QB} from './qbank.js?v=5';
+import {IMG, IMGP} from './images.js?v=5';
+import {initTreat} from './treat.js?v=5';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -299,11 +299,12 @@ function caseView(c) {
   const pg = C.pregGroup(), pv = !!(c.preg && pg && pg.g.visible);
   const pgMap = pv ? {gravid:pg.wall, placenta:pg.plac, fetus:pg.fet, ucord:pg.cord, clot:pg.clot.visible ? pg.clot : null, cervix_lab:pg.ring} : {};
   const hlObj = h => h in pgMap ? pgMap[h] : (S.byId[h] || S.lineK?.[h])?.mesh;
-  const found = (c.hl || []).map(hlObj).filter(Boolean);
-  C.frameObjs(found.concat(S.ov || [], pv ? C.pregObjs() : []), c.view || 'pelvis', c.view === 'belly' ? 26 : 14);
+  const found = (c.hl || []).map(hlObj).filter(o => o && o.visible);
+  const ovF = (S.ov || []).filter(o => !o.userData?.stream);   // falling droplets would stretch the frame; frame their source organ instead
+  C.frameObjs(found.concat(ovF, pv ? C.pregObjs() : []), c.view || 'pelvis', c.view === 'belly' ? 26 : 14);
   // the whole pregnant uterus is context, never outlined (it is cut open in side views); findings inside it are
-  const objs = found.filter(o => !pv || o !== pg.wall).concat(S.ov || [], pgMap.clot ? [pgMap.clot] : []);
-  if (pv && found.includes(pg.wall) && objs.length === (S.ov || []).length) objs.push(pg.plac);
+  const objs = found.filter(o => !pv || o !== pg.wall).concat(ovF, pgMap.clot ? [pgMap.clot] : []);
+  if (pv && found.includes(pg.wall) && objs.length === ovF.length) objs.push(pg.plac);
   // isolate the problem: the involved organs and the findings stay solid with a glowing outline, the rest goes faint
   const ids = (c.ctx || []).concat(ctxFor(c));
   UI.focusCtx = ids.map(h => (S.byId[h] || S.lineK?.[h])?.mesh).filter(Boolean);
@@ -377,7 +378,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=4').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=5').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
