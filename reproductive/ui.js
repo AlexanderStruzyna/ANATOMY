@@ -1,0 +1,413 @@
+// UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
+// exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
+import * as C from './core.js';
+import {INFO, keyFor} from './info.js';
+import {CASES, GROUPS, caseById} from './cases.js';
+import {EXAMS, REVIEW} from './exam.js';
+import {QB} from './qbank.js';
+import {IMG, IMGP} from './images.js';
+import {initTreat} from './treat.js';
+const {S, THREE} = C;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mix = (a, b, t) => a + (b - a) * t;
+const NORMAL = {hr:78, sbp:118, dbp:72, spo2:98, rr:16, t:37.0};
+export const UI = {caseId:null, vit:{...NORMAL}, vitNow:null, fhr:null};
+window.__sim = {C, UI};
+const stage = $('#stage');
+const err = m => { const e = $('#err'); e.style.display = 'block'; e.textContent = m; };
+addEventListener('error', e => err('Error: ' + e.message));
+addEventListener('unhandledrejection', e => err('Error: ' + (e.reason?.message || e.reason)));
+
+C.init(stage);
+C.load(p => { $('#lbar').style.width = Math.round(p * 100) + '%'; }).then(() => { $('#load').style.display = 'none'; start(); }).catch(e => err('Could not load the model: ' + e.message));
+
+// ---------------- tabs ----------------
+function tab(k) { for (const b of $$('.tab')) b.setAttribute('aria-selected', b.dataset.p === k); for (const p of $$('.pane')) p.classList.toggle('on', p.id === 'p-' + k); }
+for (const b of $$('.tab')) b.onclick = () => tab(b.dataset.p);
+UI.tab = tab;
+$('#bbig').onclick = () => { const on = document.body.classList.toggle('full'); $('#bbig').setAttribute('aria-pressed', on); document.body.classList.remove('drawer'); };
+$('#bmenu').onclick = () => document.body.classList.toggle('drawer');
+$('.dx').onclick = () => document.body.classList.remove('drawer');
+$('#look .x').onclick = () => $('#look').classList.remove('on');
+function look(html) { $('#look .lt').innerHTML = html; $('#look').classList.toggle('on', !!html); }
+
+// ---------------- popups: drag, resize, minimise ----------------
+export function popup(id, title) {
+  const p = $('#' + id); if (title) p.querySelector('.et').textContent = title;
+  if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
+    const r = stage.getBoundingClientRect(), w = Math.max(270, Math.min(360, r.width * 0.45));
+    p.style.width = w + 'px'; p.style.left = Math.max(8, r.right - w - 10) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 10) + 'px';
+    p.style.maxHeight = Math.max(260, Math.min(r.height - 20, innerHeight - r.top - 20)) + 'px';
+  }
+  p.classList.add('on'); p.classList.remove('min'); return p.querySelector('.eb');
+}
+UI.popup = popup;
+for (const p of $$('.pop')) {
+  p.querySelector('.ex').onclick = () => p.classList.remove('on');
+  p.querySelector('.emin').onclick = () => p.classList.toggle('min');
+  const eh = p.querySelector('.eh'); let d = null;
+  eh.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = p.getBoundingClientRect(); d = [e.clientX - r.left, e.clientY - r.top]; eh.setPointerCapture(e.pointerId); });
+  eh.addEventListener('pointermove', e => { if (!d) return; p.dataset.moved = 1; p.style.left = clamp(e.clientX - d[0], 0, innerWidth - 60) + 'px'; p.style.top = clamp(e.clientY - d[1], 0, innerHeight - 40) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
+  eh.addEventListener('pointerup', () => { d = null; });
+  const rz = p.querySelector('.rsz'); let r0 = null;
+  rz.addEventListener('pointerdown', e => { const r = p.getBoundingClientRect(); r0 = [e.clientX, e.clientY, r.width, r.height]; rz.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  rz.addEventListener('pointermove', e => { if (!r0) return; p.dataset.moved = 1; p.style.width = Math.max(240, r0[2] + e.clientX - r0[0]) + 'px'; p.style.maxHeight = 'none'; p.style.height = Math.max(160, r0[3] + e.clientY - r0[1]) + 'px'; });
+  rz.addEventListener('pointerup', () => { r0 = null; });
+}
+
+// ---------------- info cards: tap anything ----------------
+function fig(im) { return im ? `<figure><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"><figcaption>${esc(im.cap)}<br><span class="cr">${esc(im.credit)}${im.page ? ` · <a href="${esc(im.page)}" target="_blank" rel="noopener">source</a>` : ''}</span></figcaption></figure>` : ''; }
+function bestView(obj, point) {
+  // fly so the structure fills the view, looking from outside the body toward it
+  const b = new THREE.Box3().setFromObject(obj); if (b.isEmpty()) return;
+  const c = b.getCenter(new THREE.Vector3()); const out = c.clone().sub(new THREE.Vector3(0, c.y, 6)); out.y = 0.25 * Math.max(1, out.length());
+  if (out.length() < 1) out.set(0, 0.3, 1);
+  if (c.y < 77 && Math.abs(c.x) < 6) out.set(0.25, -0.7, 0.7);   // perineum: from below and in front
+  const sz = b.getSize(new THREE.Vector3()).length();
+  C.frameBox(b.min.toArray(), b.max.toArray(), out.normalize().toArray(), sz < 4 ? 3.2 : 1.6);
+}
+function card(p, point, obj, quiet) {
+  const k = keyFor(p), I = INFO[k] || {};
+  const ovl = p.ov; const title = ovl ? (ovl.n || 'Finding') : p.n || I.t;
+  const eb = popup('popI', title.replace(/^./, c => c.toUpperCase()));
+  const im = IMGP[k];
+  if (ovl) { const c = UI.caseId && caseById(UI.caseId); eb.innerHTML = `<p>${esc(ovl.n)}${c ? ` (${esc(c.n)})` : ''}.</p>${c ? `<div class="tb"><b>Why:</b> ${esc(c.patho)}</div>` : ''}`; }
+  else eb.innerHTML = `${I.t && I.t !== p.n ? `<h3>${esc(I.t)}</h3>` : ''}<p>${esc(I.d || 'Part of the body model.')}</p>
+    ${I.sup ? `<div class="tb"><b>Blood, nerves and lymph:</b> ${esc(I.sup)}</div>` : ''}
+    ${(I.tid || []).map(t => `<div class="tid"><b>Tidbit:</b> ${esc(t)}</div>`).join('')}
+    ${I.clin && I.clin !== '—' ? `<div class="tb"><b>Clinical:</b> ${esc(I.clin)}</div>` : ''}${fig(im)}
+    <div class="bar" style="margin-top:6px"><button class="btn sm" id="cbv">🎯 Best view</button><button class="btn sm" id="chide">Hide this</button></div>`;
+  const tgt = obj && (obj.userData.line ? (S.lineK[obj.userData.line]?.mesh || obj) : obj);
+  const bv = eb.querySelector('#cbv'); if (bv && tgt) bv.onclick = () => bestView(tgt, point);
+  const hb = eb.querySelector('#chide'); if (hb && tgt) hb.onclick = () => { tgt.visible = false; $('#popI').classList.remove('on'); };
+  if (tgt) { C.highlight(tgt); if (!quiet) bestView(tgt, point); }
+  $('#chip').textContent = title;
+}
+C.on('pick', hit => { if (!hit) { $('#chip').textContent = ''; return; } card(hit.p, hit.point, hit.obj); });
+UI.showPart = id => { const p = S.byId[id] || S.lineK[id]; if (!p) return; const o = p.mesh; card(p, null, o.isMesh ? o : o.children?.[0] || o); };
+
+// ---------------- labels for highlighted parts ----------------
+let labs = [];
+function setLabels(ids) {
+  $('#labels').innerHTML = ''; labs = [];
+  for (const id of ids || []) {
+    let o = S.byId[id]?.mesh || S.lineK[id]?.mesh; let name = S.byId[id]?.n || S.lineK[id]?.n;
+    if (!o && C.pregGroup()) { const pg = C.pregGroup(); o = {gravid:pg.wall, placenta:pg.plac, fetus:pg.fet, ucord:pg.cord, clot:pg.clot, cervix_lab:pg.ring}[id]; name = o?.userData.p.n; }
+    if (!o) continue; const el = document.createElement('div'); el.className = 'lbl les'; el.textContent = name; $('#labels').appendChild(el); labs.push({o, el});
+  }
+  for (const ov of S.ov) { const n = ov.userData.ov?.n; if (!n || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
+}
+const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3();
+C.on('frame', () => {
+  for (const l of labs) {
+    let vis = true, x = l.o; while (x) { if (!x.visible) { vis = false; break; } x = x.parent; }
+    if (!vis) { l.el.style.display = 'none'; continue; }
+    tmpB.setFromObject(l.o); if (tmpB.isEmpty()) { l.el.style.display = 'none'; continue; }
+    tmpB.getCenter(tmpV); tmpV.y = tmpB.max.y; const s = C.project(tmpV);
+    if (!s) { l.el.style.display = 'none'; continue; }
+    l.el.style.display = 'block'; l.el.style.transform = `translate(${s[0]}px,${s[1]}px) translate(-50%,-120%)`;
+  }
+  drawMonitor();
+});
+
+// ---------------- views and tools ----------------
+function buildBars() {
+  const vb = $('#views');
+  for (const [k, v] of Object.entries(C.VIEWS)) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = v.n; b.onclick = () => { if (k === 'breast' && S.sex === 'M') return; if (k === 'scrotum' && S.sex === 'F') setSex('M'); if (k === 'belly' && !S.preg) setPreg({week:32, plac:'fundal'}); C.view(k); syncTools(); }; vb.appendChild(b); }
+  $('#tools').innerHTML = `<span class="lab">Show</span><button class="btn" id="tF">♀ Female</button><button class="btn" id="tM">♂ Male</button><button class="btn" id="tCut">✂ Cut: none</button><button class="btn" id="tSkin">Skin: off</button><button class="btn" id="tReset">↺ Reset</button>`;
+  $('#tF').onclick = () => setSex('F'); $('#tM').onclick = () => setSex('M');
+  $('#tCut').onclick = () => { C.setCut((S.cut + 1) % 3); syncTools(); };
+  $('#tSkin').onclick = () => { UI.skin = ((UI.skin || 0) + 1) % 3; C.setSkin(UI.skin); syncTools(); };
+  $('#tReset').onclick = () => resetAll();
+}
+function syncTools() {
+  $('#tF').setAttribute('aria-pressed', S.sex === 'F'); $('#tM').setAttribute('aria-pressed', S.sex === 'M');
+  $('#tCut').textContent = '✂ Cut: ' + ['none', 'midline (side)', 'front half'][S.cut]; $('#tCut').setAttribute('aria-pressed', S.cut > 0);
+  $('#tSkin').textContent = 'Skin: ' + ['off', 'see-through', 'solid'][UI.skin || 0];
+  for (const b of $$('#p-exp .sexsw .btn')) b.setAttribute('aria-pressed', b.dataset.s === S.sex);
+  for (const i of $$('#p-exp input[data-l]')) i.checked = !!S.layer[i.dataset.l];
+}
+function setSex(s) { if (S.sex === s) return; clearCase(); C.setSex(s); C.view(s === 'M' ? 'pelvis' : 'pelvis'); buildExplore(); syncTools(); }
+function setPreg(P) { C.setPreg(P); renderCycle(); }
+function resetAll() { clearCase(); C.setPreg(null); C.setCut(0); C.setCycle(0); UI.skin = 0; C.setSkin(0); for (const [k, , d] of C.LAYERS) S.layer[k] = d; C.applyLayers(); C.view('pelvis'); buildExplore(); renderCycle(); syncTools(); }
+
+// ---------------- Explore ----------------
+function groupOf(p) {
+  const k = keyFor(p) || '';
+  if (p.kind) return {a:'Arteries', v:'Veins', n:'Nerves', lig:'Ligaments', duct:'Ducts', node:'Lymph nodes'}[p.kind] || 'Other';
+  return {repro:S.sex === 'F' ? 'Female organs' : 'Male organs', ext:'External genitalia', floor:'Pelvic floor and perineum', urinary:'Urinary tract', vessels:'Large vessels', skel:'Bones', bowel:'Bowel and abdomen', wall:'Abdominal wall', breast:'Breast', chest:'Chest muscles', skin:'Skin'}[p.layer] || 'Other';
+}
+function buildExplore() {
+  const host = $('#p-exp');
+  host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything on the model for its card (drag the card by its title, resize from the corner). Skin starts off; turn it on with the Skin button.</p>
+    <div class="sexsw"><button class="btn" data-s="F">♀ Female</button><button class="btn" data-s="M">♂ Male</button></div>
+    <h3>Layers</h3><div>${C.LAYERS.filter(([k]) => !(S.sex === 'M' && k === 'breast')).map(([k, n]) => `<label class="chk"><input type="checkbox" data-l="${k}" ${S.layer[k] ? 'checked' : ''}> ${n}</label>`).join('')}</div>
+    ${S.sex === 'M' ? '<label class="chk"><input type="checkbox" id="zones"> Colour the prostate zones (blue peripheral, amber transition, green central)</label>' : ''}
+    <h3>Find a structure</h3><input type="search" id="sq" placeholder="Search: ovary, uterine artery, prostate…" aria-label="Search structures"><div class="slist" id="slist"></div>`;
+  for (const b of host.querySelectorAll('.sexsw .btn')) b.onclick = () => setSex(b.dataset.s);
+  for (const i of host.querySelectorAll('input[data-l]')) i.onchange = () => { if (i.dataset.l === 'skin') { UI.skin = i.checked ? 1 : 0; C.setSkin(UI.skin); } else C.setLayer(i.dataset.l, i.checked); syncTools(); };
+  const z = $('#zones'); if (z) { z.checked = S.zones; z.onchange = () => { C.setZones(z.checked); if (z.checked) UI.showPart('FMA9600'); }; }
+  const all = [...S.parts.filter(p => p.layer && (p.sex === 'B' || p.sex === S.sex) && p.c !== 'skin'), ...S.lines.filter(l => l.sex === 'B' || l.sex === S.sex)];
+  const seen = new Set(), items = [];
+  for (const p of all) { const nm = (p.n || '').replace(/^(Left|Right) /, ''); const key = groupOf(p) + '|' + nm; if (seen.has(key) && p.c === 'bone') continue; seen.add(key); items.push(p); }
+  const render = q => {
+    q = (q || '').toLowerCase().trim(); const by = {};
+    for (const p of items) { const I = INFO[keyFor(p)]; const hay = (p.n + ' ' + (I?.t || '') + ' ' + (q.length > 3 ? (I?.d || '') : '')).toLowerCase(); if (q && !hay.includes(q)) continue; (by[groupOf(p)] ||= []).push(p); }
+    const order = ['Female organs', 'Male organs', 'External genitalia', 'Breast', 'Ligaments', 'Arteries', 'Veins', 'Nerves', 'Ducts', 'Lymph nodes', 'Pelvic floor and perineum', 'Urinary tract', 'Large vessels', 'Bowel and abdomen', 'Abdominal wall', 'Chest muscles', 'Bones'];
+    $('#slist').innerHTML = order.filter(g => by[g]).map(g => `<details class="grp" ${q || g.startsWith('Fem') || g.startsWith('Male') ? 'open' : ''}><summary>${g} (${by[g].length})</summary>${by[g].map(p => `<button class="btn" data-id="${esc(p.id || p.k)}">${esc(p.n)}</button>`).join('')}</details>`).join('') || '<p class="small">Nothing found.</p>';
+    for (const b of $$('#slist .btn')) b.onclick = () => { const id = b.dataset.id; const p = S.byId[id] || S.lineK[id]; if (p.layer && !S.layer[p.layer]) { C.setLayer(p.layer, true); syncTools(); } UI.showPart(id); };
+  };
+  $('#sq').oninput = e => render(e.target.value); render('');
+}
+
+// ---------------- Cycle and pregnancy ----------------
+function hormones(day) {   // relative levels (0-1) for the chart: FSH, LH, estradiol, progesterone
+  const g = (x, m, s) => Math.exp(-(((x - m) / s) ** 2));
+  return {fsh:0.35 + 0.25 * g(day, 3, 4) + 0.3 * g(day, 13.5, 0.9), lh:0.2 + 0.8 * g(day, 13.8, 0.8), e2:0.15 + 0.75 * g(day, 12.8, 2.4) + 0.35 * g(day, 21, 3.2), p4:0.05 + 0.85 * g(day, 21, 3.6)};
+}
+const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase: the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.3–0.5 °C. If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
+const WEEK = w => w < 12 ? 'First trimester: organogenesis (weeks 3–8 most sensitive to teratogens). hCG doubles every ~48 h early and peaks at 8–10 weeks. Fetal heart visible from ~6 weeks on transvaginal ultrasound.' : w < 20 ? 'Second trimester: the uterus rises out of the pelvis (12 weeks). Quickening at 16–20 weeks. Anatomy scan at 18–22 weeks. BP lowest now.' : w < 28 ? 'Fundus at the umbilicus at 20 weeks. Viability ~22–24 weeks. Glucose screening at 24–28 weeks. After 20 weeks, lying flat compresses the IVC: tilt left.' : w < 37 ? 'Third trimester: anti-D at 28 weeks if Rh-negative; Tdap at 27–36 weeks; GBS swab at 36–37+6 weeks; cardiac output and plasma volume near their peak; watch BP for pre-eclampsia.' : 'Term (37–41+6 weeks): the head engages (lightening), the cervix ripens. Induction is offered at 41 weeks; at 39 weeks for some.';
+function renderCycle() {
+  const host = $('#p-cyc'); const P = S.preg;
+  if (S.sex === 'M') {
+    host.innerHTML = `<h2>Male hormones</h2><canvas class="hormone" id="hcv"></canvas><div class="facts">GnRH pulses from the hypothalamus drive LH (Leydig cells: testosterone) and FSH (Sertoli cells: sperm production, inhibin B). Testosterone and inhibin feed back to switch them off. Spermatogenesis takes ~74 days; sperm then mature in the epididymis for ~2 weeks.</div><button class="btn" id="tgF">Switch to the female model for the cycle and pregnancy</button>`;
+    $('#tgF').onclick = () => { setSex('F'); renderCycle(); };
+    requestAnimationFrame(() => drawMale($('#hcv'))); return;
+  }
+  const day = S.cycleDay || 14, w = P?.week ?? 20;
+  host.innerHTML = `<h2>Cycle &amp; pregnancy</h2>
+    <h3>Menstrual cycle</h3><div class="rowr"><span>Day <b id="dayv">${S.cycleDay || '–'}</b></span><input type="range" id="day" min="1" max="28" value="${day}" aria-label="Cycle day"></div>
+    <canvas class="hormone" id="hcv"></canvas><div class="facts" id="phase">${S.cycleDay ? PHASE(S.cycleDay) : 'Move the slider to watch the follicle, corpus luteum and endometrium change on the left ovary and uterus (use the Side view to see the lining).'}</div>
+    <div class="bar"><button class="btn sm" id="cplay">▶ Play the cycle</button><button class="btn sm" id="coff">Stop showing</button></div>
+    <h3>Pregnancy</h3><label class="chk"><input type="checkbox" id="pon" ${P && !P.pp ? 'checked' : ''}> Pregnant</label>
+    <div class="rowr"><span>Week <b id="wkv">${w}</b></span><input type="range" id="wk" min="6" max="40" value="${w}" aria-label="Weeks of pregnancy"></div>
+    <div class="small" id="wkfacts"></div><div class="facts" id="wkt">${WEEK(w)}</div>
+    <div class="rowr"><span>Placenta</span><select id="plac">${['fundal', 'anterior', 'posterior', 'lowlying', 'previa'].map(k => `<option value="${k}" ${P?.plac === k ? 'selected' : ''}>${{fundal:'Fundal (normal)', anterior:'Anterior', posterior:'Posterior', lowlying:'Low-lying (< 2 cm from the os)', previa:'Previa (covering the os)'}[k]}</option>`).join('')}</select></div>
+    <div class="rowr"><span>Presentation</span><select id="pres">${['cephalic', 'breech', 'transverse'].map(k => `<option ${P?.pres === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+    <h3>Labour</h3><label class="chk"><input type="checkbox" id="lab" ${P?.labor ? 'checked' : ''}> In labour (term)</label>
+    <div class="rowr"><span>Dilation <b id="dilv">${P?.dil ?? 0}</b> cm</span><input type="range" id="dil" min="0" max="10" value="${P?.dil ?? 0}"></div>
+    <div class="rowr"><span>Effacement <b id="effv">${P?.eff ?? 0}</b>%</span><input type="range" id="eff" min="0" max="100" step="10" value="${P?.eff ?? 0}"></div>
+    <div class="rowr"><span>Station <b id="stv">${P?.station ?? -3}</b></span><input type="range" id="st" min="-3" max="3" value="${P?.station ?? -3}"></div>
+    <div class="facts">Station is the leading bony part of the head relative to the ischial spines (0). Active labour from 6 cm. The cervix ring on the model opens with dilation and thins with effacement.</div>
+    <h3>After birth</h3><div class="bar"><button class="btn sm" id="ppf">Postpartum uterus (firm)</button><button class="btn sm" id="ppb">Boggy uterus (atony)</button></div>
+    <div class="facts">After delivery the uterus is at the umbilicus and should be firm; it shrinks by about 1 cm a day and is back in the pelvis by ~2 weeks (involution). Lochia: rubra (days 1–4), serosa, then alba.</div>`;
+  const upd = () => {
+    const on = $('#pon').checked || $('#lab').checked; const wk = $('#lab').checked ? Math.max(37, +$('#wk').value) : +$('#wk').value;
+    $('#wkv').textContent = wk; $('#wkt').textContent = WEEK(wk);
+    $('#wkfacts').textContent = `Fundal height ≈ ${C.fundalHeight(wk).toFixed(0)} cm above the symphysis · fetal size (crown-rump) ≈ ${C.crl(wk).toFixed(1)} cm`;
+    $('#dilv').textContent = $('#dil').value; $('#effv').textContent = $('#eff').value; $('#stv').textContent = $('#st').value;
+    if (!on) { C.setPreg(null); return; }
+    C.setPreg({week:wk, plac:$('#plac').value, pres:$('#pres').value, labor:$('#lab').checked ? 1 : 0, dil:+$('#dil').value, eff:+$('#eff').value, station:+$('#st').value});
+  };
+  for (const id of ['pon', 'wk', 'plac', 'pres', 'lab', 'dil', 'eff', 'st']) $('#' + id).oninput = () => { if (id === 'wk' && !$('#pon').checked && !$('#lab').checked) $('#pon').checked = true; if (id === 'lab' && $('#lab').checked) $('#wk').value = Math.max(38, +$('#wk').value); upd(); if (['pon', 'lab'].includes(id) && (S.preg)) C.view(S.preg.labor ? 'side' : 'belly'); };
+  if (P && !P.pp) { $('#wkfacts').textContent = `Fundal height ≈ ${C.fundalHeight(w).toFixed(0)} cm above the symphysis · fetal size (crown-rump) ≈ ${C.crl(w).toFixed(1)} cm`; }
+  const setDay = d => { C.setCycle(d); $('#dayv').textContent = d; $('#phase').textContent = PHASE(d); drawCycle($('#hcv'), d); };
+  $('#day').oninput = e => { if (S.preg) { C.setPreg(null); $('#pon').checked = false; } setDay(+e.target.value); };
+  let timer = 0; $('#cplay').onclick = () => { if (timer) { clearInterval(timer); timer = 0; $('#cplay').textContent = '▶ Play the cycle'; return; } C.setPreg(null); $('#pon').checked = false; $('#lab').checked = false; C.view('pelvis'); $('#cplay').textContent = '⏸ Pause'; timer = setInterval(() => { if (!document.contains($('#day'))) { clearInterval(timer); return; } const d = (+$('#day').value % 28) + 1; $('#day').value = d; setDay(d); }, 700); };
+  $('#coff').onclick = () => { C.setCycle(0); $('#dayv').textContent = '–'; drawCycle($('#hcv'), 0); };
+  $('#ppf').onclick = () => { C.setPreg({pp:1, week:40, ppH:19}); C.view('belly'); }; $('#ppb').onclick = () => { C.setPreg({pp:1, week:40, ppH:21, boggy:1}); C.view('belly'); };
+  requestAnimationFrame(() => drawCycle($('#hcv'), S.cycleDay));
+}
+function drawCycle(cv, day) {
+  if (!cv) return; const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, devicePixelRatio); cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0b1014'; g.fillRect(0, 0, W, H);
+  const L = 26, R = W - 8, T = 18, B = H - 22, X = d => L + (d - 1) / 27 * (R - L), Y = v => B - v * (B - T);
+  g.fillStyle = 'rgba(200,60,80,.18)'; g.fillRect(X(1), T, X(5.5) - X(1), B - T); g.fillStyle = 'rgba(255,220,120,.12)'; g.fillRect(X(13), T, X(15) - X(13), B - T);
+  const S2 = [['fsh', '#7fb6ff', 'FSH'], ['lh', '#ffd166', 'LH'], ['e2', '#ff7aa8', 'Estradiol'], ['p4', '#7fe0a8', 'Progesterone']];
+  for (const [k, col] of S2) { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let d = 1; d <= 28; d += 0.25) { const y = Y(hormones(d)[k]); d === 1 ? g.moveTo(X(d), y) : g.lineTo(X(d), y); } g.stroke(); }
+  g.font = '11px system-ui'; let lx = L; for (const [, col, n] of S2) { g.fillStyle = col; g.fillText(n, lx, 12); lx += g.measureText(n).width + 12; }
+  g.fillStyle = '#94a3b2'; for (const d of [1, 7, 14, 21, 28]) g.fillText(d, X(d) - 4, H - 6);
+  if (day) { g.strokeStyle = '#fff'; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(X(day), T); g.lineTo(X(day), B); g.stroke(); g.setLineDash([]); }
+}
+function drawMale(cv) {
+  if (!cv) return; const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, devicePixelRatio); cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0b1014'; g.fillRect(0, 0, W, H); g.font = '13px system-ui'; g.textAlign = 'center';
+  const box = (x, y, t, c) => { g.fillStyle = c; g.fillRect(x - 58, y - 13, 116, 26); g.fillStyle = '#071014'; g.fillText(t, x, y + 4); };
+  box(W / 2, 20, 'Hypothalamus: GnRH', '#9fd8e8'); box(W / 2, 64, 'Pituitary: LH, FSH', '#ffd166'); box(W * 0.27, 120, 'Leydig: testosterone', '#ff9a7a'); box(W * 0.73, 120, 'Sertoli: sperm, inhibin', '#7fe0a8');
+  g.strokeStyle = '#cfd8e1'; g.beginPath(); g.moveTo(W / 2, 33); g.lineTo(W / 2, 51); g.moveTo(W / 2 - 20, 77); g.lineTo(W * 0.27, 107); g.moveTo(W / 2 + 20, 77); g.lineTo(W * 0.73, 107); g.stroke();
+  g.fillStyle = '#ef8a7a'; g.fillText('− feedback', W * 0.15, 80); g.fillText('− feedback', W * 0.85, 80); g.fillStyle = '#94a3b2'; g.fillText('testosterone → hypothalamus and pituitary · inhibin B → FSH', W / 2, 158);
+}
+
+// ---------------- Cases ----------------
+function clearCase() { UI.caseId = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
+export function loadCase(id, opt = {}) {
+  const c = caseById(id); if (!c) return; clearCase(); UI.caseId = id;
+  if (c.sex !== 'B' && S.sex !== c.sex) { C.setSex(c.sex); buildExplore(); }
+  if (c.sex === 'B' && c.preg && S.sex !== 'F') { C.setSex('F'); buildExplore(); }
+  C.setCycle(0);
+  C.setPreg(c.preg ? {...c.preg} : null);
+  for (const l of ['ligs', 'vessels', 'repro', 'ext']) S.layer[l] = true;
+  if (c.hl?.some(h => /^ln_/.test(h))) S.layer.nodes = true;
+  if (c.hl?.some(h => /^(pud|gfn|iin)/.test(h))) S.layer.nerves = true;
+  C.applyLayers();
+  for (const o of c.ov || []) C.addOverlay(o);
+  if (S.cut) C.setCut(S.cut);
+  UI.vit = {...NORMAL, ...c.v}; UI.fhr = c.fhr || (c.preg && c.preg.week >= 24 && !c.preg.pp ? 'normal' : null);
+  setLabels(c.hl || []); C.view(c.view || 'pelvis'); document.body.classList.add('case');
+  look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} Tap the highlighted parts for details.`);
+  renderCase(c); syncTools();
+  if (!opt.quiet) renderCycle();
+}
+UI.loadCase = loadCase;
+function renderCase(c) {
+  const im = IMG[c.id];
+  $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>
+    <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
+    <div class="bar"><button class="btn go" id="ctreat">🎯 Treat this patient</button><button class="btn" id="cshow">👁 Show the problem</button></div>
+    ${fig(im)}
+    <h3>What you find</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Diagnosis</h3><ul>${c.dx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Pathophysiology</h3><p>${esc(c.patho)}</p>
+    <h3>Management</h3><ul>${c.mgmt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
+  $('#ctreat').onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
+  $('#cshow').onclick = () => { C.view(c.view || 'pelvis'); const id = (c.hl || [])[0]; if (id) setTimeout(() => UI.showPart(id), 950); };
+}
+function buildCases() {
+  const host = $('#p-cases');
+  host.innerHTML = `<h2>Cases</h2><p class="small">${CASES.length} patients. Pick one to see it on the model, the monitor and the story; then treat it.</p>
+    <input type="search" id="cq" placeholder="Search cases" aria-label="Search cases"><div id="clist"></div><div id="caseBody"></div>`;
+  const render = q => {
+    q = (q || '').toLowerCase();
+    $('#clist').innerHTML = GROUPS.map(g => { const cs = CASES.filter(c => c.g === g && (!q || (c.n + c.sum + c.story).toLowerCase().includes(q))); if (!cs.length) return '';
+      return `<details class="grp" ${q ? 'open' : ''}><summary>${g} (${cs.length})</summary><div class="list">${cs.map(c => `<button class="btn" data-c="${c.id}" aria-pressed="${UI.caseId === c.id}">${esc(c.n)}<small>${esc(c.sum)}</small></button>`).join('')}</div></details>`; }).join('');
+    for (const b of $$('#clist .btn')) b.onclick = () => { loadCase(b.dataset.c); for (const x of $$('#clist .btn')) x.setAttribute('aria-pressed', x === b); $('#caseBody').scrollIntoView({behavior:'smooth', block:'start'}); };
+  };
+  $('#cq').oninput = e => render(e.target.value); render('');
+}
+
+// ---------------- Exam ----------------
+let marker = null;
+function buildExam() {
+  const host = $('#p-exam'); const gs = [...new Set(EXAMS.map(e => e.g))];
+  host.innerHTML = `<h2>Physical exam</h2><p class="small">Standard examinations at their real sites. Tap one: the model moves there and a marker shows where you examine.</p>` +
+    gs.map(g => `<details class="grp" open><summary>${g}</summary><div class="list">${EXAMS.filter(e => e.g === g).map(e => `<button class="btn" data-e="${e.id}">${esc(e.n)}</button>`).join('')}</div></details>`).join('') + '<div id="exBody"></div>';
+  for (const b of host.querySelectorAll('[data-e]')) b.onclick = () => showExam(b.dataset.e);
+}
+function showExam(id) {
+  const e = EXAMS.find(x => x.id === id); clearCase();
+  if (S.sex !== e.sex) { C.setSex(e.sex); buildExplore(); }
+  C.setPreg(e.preg || null); C.view(e.view);
+  marker ||= Object.assign(document.createElement('div'), {className:'marker'}); stage.appendChild(marker); marker.dataset.at = JSON.stringify(e.at);
+  $('#exBody').innerHTML = `<h3>${esc(e.n)}</h3><div class="tb"><b>How:</b> ${esc(e.how)}</div><div class="tid"><b>Normal:</b> ${esc(e.normal)}</div><div class="tb"><b>Abnormal:</b> ${esc(e.abnormal)}</div>`;
+  const eb = popup('popI', e.n); eb.innerHTML = $('#exBody').innerHTML; syncTools();
+}
+C.on('frame', () => { if (!marker || !marker.isConnected) return; const s = C.project(JSON.parse(marker.dataset.at)); if (s) { marker.style.left = s[0] + 'px'; marker.style.top = s[1] + 'px'; marker.style.display = 'block'; } else marker.style.display = 'none'; });
+
+// ---------------- Review and Questions ----------------
+let Q = null;
+function buildReview() {
+  const host = $('#p-rev'); const topics = [...new Set(QB.map(q => q.t))];
+  host.innerHTML = `<h2>Review</h2>${REVIEW.map(([t, h]) => `<details class="grp"><summary>${esc(t)}</summary><div style="padding:2px 4px 8px">${h}</div></details>`).join('')}
+    <h2 style="margin-top:16px">Questions</h2><p class="small">${QB.length} questions plus case questions. Rationale after each answer, score by topic, retry the ones you missed.</p>
+    <select id="qt" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}<option value="cases">From the cases</option></select>
+    <button class="btn go" id="qgo">Start</button><div id="qbox"></div>`;
+  $('#qgo').onclick = () => startQuiz($('#qt').value);
+}
+function caseQs() {   // questions generated from the cases: pearl and management
+  const out = [];
+  for (const c of CASES) {
+    const others = CASES.filter(x => x.id !== c.id && x.g === c.g); if (others.length < 3) continue;
+    const pick = others.sort(() => Math.random() - 0.5).slice(0, 3);
+    out.push({t:'Cases', q:`Which condition fits: "${c.sum}"`, a:[c.n, ...pick.map(x => x.n)], why:c.pearl});
+    const steps = c.tx.steps; if (steps.length > 2) { const harm = Object.entries(c.tx.harm || {})[0]; if (harm) { const wrongs = steps.slice(0, 3).map(s => s[0]); out.push({t:'Cases', q:`${c.n}: which choice is harmful here?`, a:[TXN(harm[0]), ...wrongs.map(TXN)], why:harm[1]}); } }
+  }
+  return out;
+}
+let TXN = k => k;
+import('./tx.js').then(m => { TXN = k => m.TX[k]?.n || k; });
+function startQuiz(topic, only) {
+  let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
+  pool = pool.slice().sort(() => Math.random() - 0.5);
+  // spread the correct answer evenly over A-D
+  pool = pool.map((q, i) => { const pos = i % 4; const wrong = q.a.slice(1).sort(() => Math.random() - 0.5); const opts = wrong.slice(); opts.splice(pos, 0, q.a[0]); return {...q, opts, right:pos}; });
+  Q = {pool, i:0, score:{}, missed:[]}; showQ();
+}
+function showQ() {
+  const box = $('#qbox'); if (!Q) return;
+  if (Q.i >= Q.pool.length) {
+    const rows = Object.entries(Q.score).map(([t, [r, n]]) => `<tr><td>${esc(t)}</td><td>${r}/${n}</td><td>${Math.round(r / n * 100)}%</td></tr>`).join('');
+    const tot = Object.values(Q.score).reduce((a, [r, n]) => [a[0] + r, a[1] + n], [0, 0]);
+    box.innerHTML = `<div class="note ok"><b>Score ${tot[0]}/${tot[1]}</b></div><table class="hd"><tr><th>Topic</th><th>Right</th><th>%</th></tr>${rows}</table>${Q.missed.length ? '<button class="btn go" id="qretry" style="margin-top:8px">Retry the ' + Q.missed.length + ' missed</button>' : ''}`;
+    const rb = $('#qretry'); if (rb) rb.onclick = () => startQuiz(null, Q.missed.map(q => ({t:q.t, q:q.q, a:[q.opts[q.right], ...q.opts.filter((_, i) => i !== q.right)], why:q.why})));
+    return;
+  }
+  const q = Q.pool[Q.i];
+  box.innerHTML = `<div class="qmeta"><span>${esc(q.t)}</span><span>${Q.i + 1} / ${Q.pool.length}</span></div><p><b>${esc(q.q)}</b></p>` + q.opts.map((o, i) => `<button class="btn qopt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('') + '<div id="qwhy"></div>';
+  for (const b of box.querySelectorAll('.qopt')) b.onclick = () => {
+    if (box.dataset.done === String(Q.i)) return; box.dataset.done = String(Q.i);
+    const i = +b.dataset.i, ok = i === q.right; const sc = Q.score[q.t] ||= [0, 0]; sc[1]++; if (ok) sc[0]++; else Q.missed.push(q);
+    box.querySelectorAll('.qopt')[q.right].classList.add('right'); if (!ok) b.classList.add('wrong');
+    $('#qwhy').innerHTML = `<div class="why">${ok ? '✓ Correct. ' : '✗ Not quite. '}${esc(q.why)}</div><button class="btn go" id="qnext">Next</button>`;
+    $('#qnext').onclick = () => { Q.i++; showQ(); };
+  };
+}
+
+// ---------------- About ----------------
+function buildAbout() {
+  $('#p-about').innerHTML = `<h2>About</h2><p>A teaching model of the female and male reproductive systems for critical care, NP and general medicine study. Not for clinical decisions: always follow local protocols.</p>
+    <h3>Model</h3><p>Skeleton, pelvic floor, male genital organs, urinary tract, bowel and large vessels: BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). The female tract, vulva, breasts, scrotum, spermatic cord, perineal muscles, the fetus and the pregnant uterus, and the small vessels, nerves and ligaments are drawn for this simulator from textbook anatomy, fitted to that pelvis. The skeleton is the dataset's male pelvis in both modes, so pelvic shape differences (wider female inlet and subpubic arch) are described in the cards rather than shown.</p>
+    <h3>Sources for clinical content</h3><p>ACOG practice bulletins (PPH, hypertension in pregnancy, ectopic pregnancy, FHR monitoring), CDC STI Treatment Guidelines 2021, AHA 2023 maternal cardiac arrest statement, AUA and EAU urology guidelines, WOMAN trial. Real images are from open-access articles (NLM Open-i/PubMed Central), each credited under its picture.</p>`;
+}
+
+// ---------------- monitor: vitals and CTG ----------------
+const mon = $('#mon'); const tr = {ecg:[], pl:[], fhr:[], toco:[]}; let lastT = performance.now(), phase = 0, fph = 0, ctgX = 0;
+function fhrAt(t, pat) {   // fetal heart rate at time t (s) for a pattern; contractions every ~150 s (shortened for display)
+  const per = pat === 'tachysys' ? 70 : 150, cp = (t % per) / per, toco = Math.exp(-(((cp - 0.5) / 0.12) ** 2));
+  let base = 140, varAmp = 6, v = 0;
+  if (pat === 'tachy') base = 175; if (pat === 'minimal') varAmp = 1.5; if (pat === 'brady') { base = 72; varAmp = 2; }
+  const noise = Math.sin(t * 1.7) * 0.6 + Math.sin(t * 3.1 + 1) * 0.4 + Math.sin(t * 0.7) * 0.5;
+  if (pat === 'late' || pat === 'tachysys') v = -28 * Math.exp(-(((cp - 0.66) / 0.12) ** 2));
+  if (pat === 'variable') v = -55 * Math.exp(-(((cp - 0.52) / 0.035) ** 2)) * (Math.floor(t / per) % 3 === 2 ? 0.4 : 1);
+  if (pat === 'normal' && Math.floor(t / per) % 2 === 0) v = 18 * Math.exp(-(((cp - 0.2) / 0.05) ** 2));
+  if (pat === 'sinus') return {f:150 + 8 * Math.sin(t * 2 * Math.PI / 4), toco};
+  return {f:base + varAmp * noise + v, toco};
+}
+function drawMonitor() {
+  const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio); if (!W) return;
+  if (mon.width !== Math.round(W * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); for (const k in tr) tr[k] = []; }
+  const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+  const v = UI.vitNow || UI.vit, arrest = v.hr === 0;
+  phase += dt * (v.hr || 0) / 60; const nw = Math.min(W > 560 ? 240 : 150, W * 0.38), tw = W - nw - 6;
+  const ECG = p => arrest ? (Math.random() - 0.5) * 0.12 : p < 0.02 ? -0.1 : p < 0.04 ? 1 : p < 0.06 ? -0.25 : p > 0.25 && p < 0.35 ? 0.22 * Math.sin((p - 0.25) / 0.1 * Math.PI) : 0;
+  const PL = p => arrest ? 0 : Math.exp(-(((p - 0.2) / 0.1) ** 2)) + 0.25 * Math.exp(-(((p - 0.45) / 0.08) ** 2));
+  const ctg = !!UI.fhr && S.preg && !S.preg.pp;
+  const n = Math.max(1, Math.round(dt * 90));
+  for (let i = n - 1; i >= 0; i--) { const p = ((phase - i * (v.hr || 60) / 60 / 90) % 1 + 1) % 1; tr.ecg.push(ECG(p)); tr.pl.push(PL(p)); }
+  if (ctg) { fph += dt * 8; const s = fhrAt(fph, UI.fhr); tr.fhr.push(s.f); tr.toco.push(s.toco); }
+  const maxN = Math.floor(tw); for (const k in tr) if (tr[k].length > maxN) tr[k].splice(0, tr[k].length - maxN);
+  g.fillStyle = '#05080a'; g.fillRect(0, 0, W, H);
+  const line = (arr, y0, h, col, lo, hi) => { g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); arr.forEach((a, i) => { const y = y0 + h - (a - lo) / (hi - lo) * h; i ? g.lineTo(i, y) : g.moveTo(i, y); }); g.stroke(); };
+  if (ctg) {
+    const h1 = H * 0.62; g.fillStyle = 'rgba(80,200,120,.07)'; g.fillRect(0, 6 + h1 - (160 - 60) / 140 * h1, tw, (160 - 110) / 140 * h1);
+    g.strokeStyle = '#1b2a22'; g.lineWidth = 1; for (const f of [80, 110, 160, 190]) { const y = 6 + h1 - (f - 60) / 140 * h1; g.beginPath(); g.moveTo(0, y); g.lineTo(tw, y); g.stroke(); }
+    line(tr.fhr, 6, h1, '#ffd166', 60, 200); line(tr.toco, h1 + 14, H - h1 - 20, '#7fd3e6', 0, 1.1);
+    g.fillStyle = '#94a3b2'; g.font = '11px system-ui'; g.fillText('Fetal HR (110–160 shaded)', 4, 16); g.fillText('Contractions (toco)', 4, h1 + 24);
+  } else { line(tr.ecg, 8, H * 0.45, '#4fe08a', -0.4, 1.1); line(tr.pl, H * 0.55, H * 0.4, '#7fd3e6', 0, 1.3); }
+  const x0 = tw + 6; g.fillStyle = '#0a1116'; g.fillRect(x0, 0, nw, H);
+  const big = (t, val, col, y, sz = 26) => { g.fillStyle = '#94a3b2'; g.font = '11px system-ui'; g.fillText(t, x0 + 6, y - sz + 8); g.fillStyle = col; g.font = `700 ${sz}px system-ui`; g.fillText(val, x0 + 6, y + 4); };
+  const lastF = tr.fhr.length ? Math.round(tr.fhr[tr.fhr.length - 1]) : null;
+  big('HR', arrest ? '0' : Math.round(v.hr), '#4fe08a', 30); big('BP', arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff8a7a', 64, 20);
+  big('SpO₂', arrest ? '--' : Math.round(v.spo2) + '%', '#7fd3e6', 96, 20);
+  if (ctg && H > 120) big('FHR', lastF, '#ffd166', 128, 20); else if (H > 120) big('RR · T', `${Math.round(v.rr)} · ${(+v.t).toFixed(1)}°`, '#cfd8e1', 128, 18);
+  const al = $('#alarm'); const msg = arrest ? 'NO PULSE' : v.sbp < 90 ? 'LOW BP' : v.sbp >= 160 ? 'BP ≥ 160 (severe range)' : v.spo2 < 92 ? 'LOW SpO₂' : ctg && (lastF < 110 || lastF > 160) ? 'FETAL HR ' + lastF : v.rr <= 10 ? 'LOW RESP RATE' : '';
+  al.textContent = msg; al.className = msg ? 'on ' + (arrest || v.sbp < 90 || lastF < 100 ? 'hi' : 'med') : '';
+}
+
+// ---------------- start ----------------
+function start() {
+  buildBars(); buildExplore(); renderCycle(); buildCases(); buildExam(); buildReview(); buildAbout();
+  initTreat(UI); syncTools(); C.view('pelvis');
+  C.on('sex', () => renderCycle());
+  const q = new URLSearchParams(location.search);
+  if (q.get('sex')) C.setSex(q.get('sex'));
+  if (q.get('case')) { loadCase(q.get('case')); tab('cases'); }
+  if (q.get('week')) setPreg({week:+q.get('week'), plac:q.get('plac') || 'fundal'});
+  if (q.get('view')) C.view(q.get('view'));
+  if (q.get('tab')) tab(q.get('tab'));
+  if (q.get('cut')) C.setCut(+q.get('cut'));
+  window.__ready = 1;
+}
