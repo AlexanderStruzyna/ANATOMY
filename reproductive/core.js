@@ -369,7 +369,7 @@ export function addOverlay(o) {
     if (o.t === 'blood' || o.t === 'cyst') { m.material.transparent = true; m.material.opacity = o.op ?? (o.t === 'blood' ? 0.78 : 0.55); m.material.depthWrite = false; m.renderOrder = 4; }
   } else if (o.t === 'cysts' || o.t === 'grapes' || o.t === 'implants') {
     m = new THREE.Group(); const rng = mulberry(o.seed || 7);
-    const n = o.n || 12, R = o.spread || 1.2;
+    const n = typeof o.n === 'number' ? o.n : 12, R = o.spread || 1.2;
     for (let i = 0; i < n; i++) {
       let d; if (o.ring) { const a = i / n * 6.283; d = new THREE.Vector3(Math.cos(a), Math.sin(a) * 1.4, 0.35 * (rng() - 0.5)).multiplyScalar(R); }
       else d = new THREE.Vector3(rng() - 0.5, rng() - 0.5, rng() - 0.5).normalize().multiplyScalar(R * Math.cbrt(rng()));
@@ -403,7 +403,7 @@ export function addOverlay(o) {
     }
     return;
   } else if (o.t === 'tube') { m = tubeMesh(o.pts, o.r || 0.3, o.cls || 'bowel'); if (o.col != null) m.material.color.set(o.col); }
-  if (m) { m.userData.ov = o; m.traverse(x => { if (x.isMesh) { x.userData.p = {id:'ov', n:o.n || 'Finding', ov:o, c:'ov'}; x.userData.ovl = o; } }); ovGroup.add(m); S.ov.push(m); if (!ovGroup.parent) root.add(ovGroup); }
+  if (m) { m.userData.ov = o; m.traverse(x => { if (x.isMesh) { x.userData.p = {id:'ov', n:(typeof o.n === 'string' ? o.n : o.n2) || 'Finding', ov:o, c:'ov'}; x.userData.ovl = o; } }); ovGroup.add(m); S.ov.push(m); if (!ovGroup.parent) root.add(ovGroup); }
   return m;
 }
 function setTint(p, col, a = 0.6, pulse) {

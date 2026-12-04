@@ -101,7 +101,7 @@ function setLabels(ids) {
     if (!o && C.pregGroup()) { const pg = C.pregGroup(); o = {gravid:pg.wall, placenta:pg.plac, fetus:pg.fet, ucord:pg.cord, clot:pg.clot, cervix_lab:pg.ring}[id]; name = o?.userData.p.n; }
     if (!o) continue; const el = document.createElement('div'); el.className = 'lbl les'; el.textContent = name; $('#labels').appendChild(el); labs.push({o, el});
   }
-  for (const ov of S.ov) { const n = ov.userData.ov?.n; if (!n || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
+  for (const ov of S.ov) { const n = ov.userData.ov?.n2 || ov.userData.ov?.n; if (!n || typeof n !== 'string' || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
 }
 const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3();
 C.on('frame', () => {
@@ -281,8 +281,8 @@ UI.loadCase = loadCase;
 const CTX = {
   F:['uterus', 'endometrium', 'cervix', 'vagina', 'tube_L', 'tube_R', 'ovary_L', 'ovary_R', 'bladder_f', 'f_urethra', 'rectum_f'],
   ext:['lmaj_L', 'lmaj_R', 'lmin_L', 'lmin_R', 'clitoris', 'prepuce_cl', 'bulb_L', 'bulb_R', 'barth_L', 'barth_R', 'perineal_body', 'f_urethra', 'vagina', 'mons'],
-  M:['FMA7211', 'FMA7212', 'FMA18256', 'FMA18257', 'cord_L', 'cord_R', 'FMA9600', 'FMA19387', 'FMA19388', 'FMA19235', 'FMA19236', 'FMA19667', 'FMA18247', 'FMA19618', 'FMA19617nsn', 'FMA15900', 'FMA14544', 'scrotum'],
-  breast:['breast_L', 'breast_R', 'lobes_L', 'lobes_R', 'nipple_L', 'nipple_R', 'FMA13375', 'FMA13376'],
+  M:['FMA7211', 'FMA7212', 'FMA18256', 'FMA18257', 'cord_L', 'cord_R', 'FMA9600', 'FMA19387', 'FMA19388', 'FMA19235', 'FMA19236', 'FMA19667', 'FMA18247', 'FMA19618', 'FMA19617nsn', 'FMA15900', 'FMA14544'],
+  breast:['lobes_L', 'lobes_R', 'nipple_L', 'nipple_R', 'FMA13375', 'FMA13376'],
 };
 function ctxFor(c) {
   if (c.view === 'breast') return CTX.breast;

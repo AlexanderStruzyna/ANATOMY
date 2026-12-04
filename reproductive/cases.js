@@ -6,6 +6,7 @@ const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
 const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9.3], R_OV = [-4.35, 85.4, 7.5], L_OV = [4.35, 85.4, 7.5];
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (haemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
+import {MORE} from './cases2.js';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labour', 'Early pregnancy', 'Gynaecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility'];
 export const CASES = [
   // ======================= obstetric emergencies =======================
@@ -239,7 +240,7 @@ export const CASES = [
   {id:'mole', g:'Early pregnancy', sex:'F', n:'Complete molar pregnancy', sum:'Bleeding, huge uterus, hCG 280,000, hyperemesis.',
     story:'19-year-old at 11 weeks with dark vaginal bleeding passing "grape-like" tissue, severe vomiting, tremor. Uterus 18-week size. hCG 280,000; TSH suppressed.',
     v:v({hr:118, sbp:146, dbp:94}), g2:{hr:84, sbp:122, dbp:76},
-    preg:{week:18, plac:'fundal', mole:1}, ov:[{t:'grapes', at:[0, 89, 12], n:'Hydropic villi ("snowstorm")', r:0.42, n2:1, spread:4.2, col:0xe8eef2, seed:5}, {t:'cysts', at:L_OV, r:0.45, spread:1.0, n:8, n2:'Theca-lutein cysts'}, {t:'cysts', at:R_OV, r:0.45, spread:1.0, n:8}, vagBleed(0.4)], hl:['gravid'], view:'belly',
+    preg:{week:18, plac:'fundal', mole:1}, ov:[{t:'grapes', at:[0, 89, 12], n:40, n2:'Hydropic villi ("snowstorm")', r:0.42, spread:4.2, col:0xe8eef2, seed:5}, {t:'cysts', at:L_OV, r:0.45, spread:1.0, n:8, n2:'Theca-lutein cysts'}, {t:'cysts', at:R_OV, r:0.45, spread:1.0, n:8}, vagBleed(0.4)], hl:['gravid'], view:'belly',
     find:['Bleeding, uterus large for dates, very high hCG, hyperemesis, early pre-eclampsia (< 20 weeks), hyperthyroidism (hCG stimulates the TSH receptor), theca-lutein cysts'],
     dx:['Ultrasound "snowstorm" with no fetus; histology: complete mole 46,XX (both sets paternal), no fetal tissue, diffuse trophoblast proliferation'],
     patho:'A complete mole forms when an empty egg is fertilised by one sperm that duplicates (or two sperm): all paternal DNA, so no embryo, swollen villi and excess trophoblast. Partial moles are triploid (69,XXY) with some fetal parts. 15–20% of complete moles become persistent gestational trophoblastic neoplasia.',
@@ -573,5 +574,6 @@ export const CASES = [
     mgmt:['Treat the cause: ovulation induction (letrozole), tubal surgery or IVF, IUI, ICSI for severe male factor'],
     pearl:'Always test both partners at the same time.',
     tx:{steps:[['semen'], ['hormones'], ['tvus'], ['metformin']], harm:{}}},
+  ...MORE,
 ];
 export const caseById = id => CASES.find(c => c.id === id);

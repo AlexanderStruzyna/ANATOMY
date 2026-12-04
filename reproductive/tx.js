@@ -128,6 +128,10 @@ export const TX = {
   // ---------- harmful distractors ----------
   fundal:{n:'Fundal pressure', cat:'Procedures', why:'Pushing on the fundus in shoulder dystocia impacts the shoulder further and risks uterine rupture.'},
   pullcord:{n:'Pull on the umbilical cord', cat:'Procedures', why:'Forceful traction on an unseparated placenta can invert the uterus.'},
+  ecv:{n:'External cephalic version', cat:'Procedures', why:'Turning a breech baby head-down through the abdominal wall at 37 weeks succeeds about half the time and halves the caesarean rate; done with CTG before and after and anti-D if Rh negative.'},
+  hymenotomy:{n:'Hymenotomy (incise and drain)', cat:'Procedures', why:'A cruciate or elliptical incision releases the trapped blood and keeps the outflow open.'},
+  orchiopexy:{n:'Orchidopexy', cat:'Procedures', why:'Bringing the testis down and fixing it in the scrotum at 6–18 months protects fertility and makes later self-examination possible.'},
+  biopsyV:{n:'Vulvar punch biopsy', cat:'Assess', why:'Any ulcer, lump or non-healing area of the vulva needs histology: differentiated VIN and squamous carcinoma look like irritation.'},
   wait:{n:'Watch and wait / discharge', cat:'Assess', why:'Reassurance is right only when serious causes are excluded.'},
 };
 export const TX_CATS = ['Assess', 'Resuscitation', 'Uterotonics and obstetric drugs', 'Antibiotics', 'Medicines', 'Procedures'];
