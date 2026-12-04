@@ -3,8 +3,8 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=4';
-import {LINES, NODES} from './lines.js?v=4';
+import {OrbitControls} from './OrbitControls.js?v=3';
+import {LINES, NODES} from './lines.js?v=3';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -34,7 +34,7 @@ const COLS = {skin:0xd9a08a, bone:0xe6dcc6, cart:0xa9c7d2, muscle:0xa53c34, lig:
   urethra:0xd99a9a, tube:0xe29498, ovary:0xead2c4, broad:0xe8b6ae, vulva:0xcf957f, vulva2:0xc46b78, erectile:0x9b3049, gland:0xe6c98e, fat:0xe6be72, fibro:0xd8c8b4,
   breast:0xf0d09a, gland2:0xe39aa2, areola:0x9c5a48, testis:0xebe3dc, epid:0xc48a8e, sv:0xd9b38a, prostate:0xc47e6c, glans:0xc76c7a, spong:0xb5586e,
   vas:0xeadcc4, bladder:0xd9a27e, ureter:0xe2c48e, kidney:0x8a3a2c, adrenal:0xd8a040, bowel:0xd39a8a, liver:0x7a2a22, spleen:0x6b2340, art:0xb3191b, vein:0x34408c,
-  scrotum:0xb07a68, tunica:0xcfe0e6, cord:0xc67c62, fetus:0xe8ad9c, gravid:0xc8707a, placenta:0x8a2236, ucord:0xd9dde6, n:0xf2d64b, a:0xc11e1e, v:0x3946a0, duct:0xeadcc4, node:0x8fd18a};
+  scrotum:0xb07a68, tunica:0xcfe0e6, cord:0xc67c62, fetus:0xe8ad9c, gravid:0xc8707a, placenta:0x8a2236, ucord:0xd9dde6, n:0xf2d64b, a:0xc11e1e, v:0x3946a0, duct:0xeadcc4, node:0x8fd18a, cyst:0xf0e6c8, rete:0xd8c0a8};
 const CUTC = {uterus:0xb04050, cervix:0xc87884, vagina:0xb86070, ovary:0xd8b0a0, testis:0xe8d8c0, prostate:0xb06a5a, bladder:0xc89070, bowel:0xb87a6e,
   erectile:0x8a2038, spong:0x9a4860, glans:0xb05a68, gravid:0xa84a58, breast:0xe8c890, kidney:0x7a3028, liver:0x6a2420, bone:0xd8cbb0, fetus:0xd89888};
 const MAT = {};
@@ -106,7 +106,7 @@ function resize() {
 export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
   let res = null;
-  try { res = await fetch('repro.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+  try { res = await fetch('repro.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
     onProgress(0.2); const b64 = (await import('./reprobin.js')).default; onProgress(0.6);
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));

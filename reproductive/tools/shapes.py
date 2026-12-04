@@ -143,6 +143,24 @@ def female():
         q = MEATUS + np.array([s * 0.35, 0.15, -0.25])
         v, f = mesh(lambda P, q=q: ell(P, q, [0.13, 0.22, 0.13]), q - 0.6, q + 0.6, 0.025, 300)
         items.append(dict(id='skene_' + sd, n=('Left' if s > 0 else 'Right') + ' paraurethral (Skene) gland', c='gland', sex='F', v=v, f=f, side=sd))
+    # nabothian cysts on the ectocervix round the external os (blocked cervical glands under metaplastic epithelium)
+    def nab(P):
+        o = 1e9
+        for d, r in (([0.55, -0.1, 0.25], 0.14), ([-0.5, -0.05, 0.35], 0.11), ([0.2, -0.15, -0.45], 0.12), ([-0.35, -0.1, -0.4], 0.09)):
+            o = np.minimum(o, ell(P, EXT_OS + np.array(d), [r, r, r]))
+        return o
+    v, f = mesh(nab, EXT_OS - 1.2, EXT_OS + 1.2, 0.02, 600)
+    items.append(dict(id='nabothian', n='Nabothian cysts (ectocervix)', c='cyst', sex='F', v=v, f=f))
+    # female urethral sphincter round the middle third of the urethra
+    um = (BLAD_NECK + MEATUS) / 2; ud = nrm(MEATUS - BLAD_NECK)
+    def eusf(P): return sub(tube(P, [um - ud * 0.8, um + ud * 0.8], [0.62, 0.62]), tube(P, [um - ud * 1.2, um + ud * 1.2], [0.36, 0.36]))
+    v, f = mesh(eusf, um - 1.5, um + 1.5, 0.03, 1200)
+    items.append(dict(id='eus_f', n='External urethral sphincter (rhabdosphincter)', c='muscle', sex='F', v=v, f=f))
+    # internal anal sphincter: thickened circular smooth muscle of the anal canal, inside the external sphincter
+    a0, a1 = np.array([0, 76.4, 4.6]), np.array([0, 78.7, 3.8])
+    def ias(P): return sub(tube(P, [a0, a1], [0.78, 0.7]), tube(P, [a0 - (a1 - a0) * 0.3, a1 + (a1 - a0) * 0.3], [0.5, 0.45]))
+    v, f = mesh(ias, a0 - 1.5, a1 + 1.5, 0.04, 1500)
+    items.append(dict(id='ias', n='Internal anal sphincter', c='muscle', sex='B', v=v, f=f))
     # clitoris: glans, body (bending back toward the symphysis) and the two crura along the ischiopubic rami
     def cl(P):
         g = VP(2.55, 0, 0.15); bend = VP(3.3, 0, -1.0)
@@ -244,6 +262,18 @@ def male(get):
         lo, hi = bbox_pts(cp, 1.0)
         v, f = mesh(epi, lo, hi, 0.04, 2500, smooth=3)
         items.append(dict(id=eid, n=('Left' if side == 'L' else 'Right') + ' epididymis', c='epid', sex='M', v=v, f=f, side=side))
+        # mediastinum testis and rete testis (posterior, where the tubules converge), appendix testis on the upper pole
+        def rete(P, c=c): return ell(P, c + [s * 0.15, 0.15, -0.85], [0.16, 0.95, 0.2])
+        v, f = mesh(rete, c - 2, c + 2, 0.03, 600)
+        items.append(dict(id='rete_' + side, n=('Left' if side == 'L' else 'Right') + ' mediastinum and rete testis', c='rete', sex='M', v=v, f=f, side=side))
+        q = c + [s * 0.15, 1.52, 0.25]
+        v, f = mesh(lambda P, q=q: ell(P, q, [0.13, 0.2, 0.13]), q - 0.6, q + 0.6, 0.02, 300)
+        items.append(dict(id='apptes_' + side, n=('Left' if side == 'L' else 'Right') + ' appendix testis (hydatid of Morgagni)', c='epid', sex='M', v=v, f=f, side=side))
+    # male external urethral sphincter round the membranous urethra below the prostatic apex
+    e0, e1 = np.array([0, 77.1, 8.3]), np.array([0, 76.1, 8.9])
+    def eusm(P): return sub(tube(P, [e0, e1], [0.62, 0.62]), tube(P, [e0 - (e1 - e0), e1 + (e1 - e0)], [0.3, 0.3]))
+    v, f = mesh(eusm, e0 - 1.5, e1 + 1.5, 0.03, 1200)
+    items.append(dict(id='eus_m', n='External urethral sphincter (rhabdosphincter)', c='muscle', sex='M', v=v, f=f))
     lo, hi = bbox_pts([tl, tr_], 4.5)
     v, f = mesh(scr, lo, hi, 0.1, 4500)
     items.append(dict(id='scrotum', n='Scrotum (skin and dartos)', c='scrotum', sex='M', v=v, f=f))

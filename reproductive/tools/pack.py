@@ -81,7 +81,7 @@ for it in items:
     if it['id'] == 'FMA3784':
         v, f = it['v'], it['f']; keep = v[f].max(1)[:, 1] < 118; it['f'] = f[keep]
 
-for it in shapes.female(): it['g'] = 'ext' if it['c'] in ('vulva', 'vulva2', 'erectile', 'gland', 'fat') or it['id'] in ('perineal_m_f',) else 'repro'; items.append(it)
+for it in shapes.female(): it['g'] = 'floor' if it['id'] in ('ias', 'eus_f') else 'ext' if it['c'] in ('vulva', 'vulva2', 'erectile', 'gland', 'fat') or it['id'] in ('perineal_m_f',) else 'repro'; items.append(it)
 for it in items:
     if it['id'] in ('perineal_m_f', 'perineal_body'): it['g'] = 'floor'
 for it in shapes.breasts(skin.v): it['g'] = 'breast'; items.append(it)

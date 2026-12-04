@@ -1,12 +1,12 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=4';
-import {INFO, keyFor} from './info.js?v=4';
-import {CASES, GROUPS, caseById} from './cases.js?v=4';
-import {EXAMS, REVIEW} from './exam.js?v=4';
-import {QB} from './qbank.js?v=4';
-import {IMG, IMGP} from './images.js?v=4';
-import {initTreat} from './treat.js?v=4';
+import * as C from './core.js?v=3';
+import {INFO, keyFor} from './info.js?v=3';
+import {CASES, GROUPS, caseById} from './cases.js?v=3';
+import {EXAMS, REVIEW} from './exam.js?v=3';
+import {QB} from './qbank.js?v=3';
+import {IMG, IMGP} from './images.js?v=3';
+import {initTreat} from './treat.js?v=3';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -155,7 +155,7 @@ function syncTools() {
   for (const b of $$('#p-exp .sexsw .btn')) b.setAttribute('aria-pressed', b.dataset.s === S.sex);
   for (const i of $$('#p-exp input[data-l]')) i.checked = !!S.layer[i.dataset.l];
 }
-function setSex(s) { if (S.sex === s) return; clearCase(); C.setSex(s); C.view(s === 'M' ? 'pelvis' : 'pelvis'); buildExplore(); syncTools(); }
+function setSex(s) { if (S.sex === s) return; clearCase(); C.setCut(0); C.setSex(s); C.view(s === 'M' ? 'pelvis' : 'pelvis'); buildExplore(); syncTools(); }
 function setPreg(P) { C.setPreg(P); renderCycle(); }
 function resetAll() { clearCase(); C.setPreg(null); C.setCut(0); C.setCycle(0); UI.skin = 0; C.setSkin(0); for (const [k, , d] of C.LAYERS) S.layer[k] = d; C.applyLayers(); C.view('pelvis'); buildExplore(); renderCycle(); syncTools(); }
 
@@ -373,7 +373,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=4').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=3').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
