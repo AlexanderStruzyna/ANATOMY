@@ -2,6 +2,7 @@
 // numbers (v), the lab picture (labs), the pathophysiology, and the Treat game plan: ordered steps (any of the listed
 // treatments counts) with their effect on the numbers, and harmful choices with what they do.
 // Units: glucose mmol/L (mg/dL shown too), Na/K/HCO3 mmol/L, Ca = total corrected calcium mmol/L, ket = beta-hydroxybutyrate mmol/L.
+import {MORE} from './cases2.js?v=5';
 const N = {hr:78, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:5.4, na:139, k:4.2, ca:2.35, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const CASE_GROUPS = ['Diabetes emergencies', 'Adrenal', 'Thyroid', 'Pituitary and water', 'Calcium and bone', 'Critical care endocrinology', 'Outpatient: diabetes and metabolism', 'Outpatient: thyroid', 'Outpatient: adrenal and pituitary', 'Reproductive'];
@@ -321,7 +322,7 @@ export const CASES = [
   {id:'conn', g:'Outpatient: adrenal and pituitary', n:'Primary aldosteronism (Conn)', who:'46-year-old man, on 3 antihypertensives', axis:['raas', 'conn'], img:['conn'],
     story:'BP 168/104 despite amlodipine, ramipril and indapamide; potassium 3.1.', signs:['Resistant hypertension', 'Cramps, weakness (low K)', 'Often no symptoms'],
     labs:[['K', '3.1'], ['HCO3', '30'], ['Aldosterone', 'high'], ['Renin', 'suppressed'], ['ARR', 'high'], ['CT', '1.4 cm left adrenal adenoma']], path:'Autonomous aldosterone: sodium retention, potassium and hydrogen ion loss; suppressed renin. Higher risk of AF, stroke and kidney damage than essential hypertension at the same BP.',
-    st:{adrenal:{only:['Left'], mass:{f:[0.5, 0.5, 0.7], r:0.7, col:0xf0c040}}}, v:V({hr:72, sbp:168, dbp:104, k:3.1, hco3:30, ph:7.46}),
+    st:{adrenal:{only:['Left'], mass:{f:[0.5, 0.5, 0.25], r:0.7, col:0xf0c040}}}, v:V({hr:72, sbp:168, dbp:104, k:3.1, hco3:30, ph:7.46}),
     tx:{steps:[{tx:['arr'], eff:{}, why:'Screen with ARR (fix K first).'}, {tx:['ct_adrenal'], eff:{}, why:'Confirmatory test, then adrenal CT.'}, {tx:['avs'], eff:{}, why:'Adrenal vein sampling (CT nodules are often non-functioning; age over 35).'},
       {tx:['adx'], eff:{sbp:-30, dbp:-16, k:1.0, hco3:-5, ph:-0.05}, why:'Unilateral: laparoscopic adrenalectomy (hypertension cured or better in most).'}, {tx:['spiro'], eff:{sbp:-6}, why:'Bilateral or not a surgical candidate: spironolactone/eplerenone.'}]},
     goal:{sbp:132, dbp:84, k:4.1, hco3:25, ph:7.4}, pearl:'Screen for primary aldosteronism: resistant hypertension, hypertension with low K, adrenal incidentaloma, AF without cause, sleep apnoea, family history of early stroke.'},
@@ -376,4 +377,5 @@ export const CASES = [
     tx:{steps:[{tx:['meds_review'], eff:{}, why:'Assess VTE, breast cancer and cardiovascular risk.'}, {tx:['hrt'], eff:{}, why:'HRT: transdermal oestrogen + progestogen (has uterus). Vaginal oestrogen for local symptoms.'}, {tx:['dexa', 'education'], eff:{}, why:'Bone health; review yearly.'}]},
     goal:{}, pearl:'Unopposed oestrogen with a uterus causes endometrial hyperplasia and cancer.'},
 ];
+CASES.push(...MORE);
 export const caseById = id => CASES.find(c => c.id === id);

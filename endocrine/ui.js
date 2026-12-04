@@ -1,13 +1,15 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=4';
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=4';
-import {AXES, axisByKey} from './axes.js?v=4';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=4';
-import {TX, TX_CATS} from './tx.js?v=4';
-import {QB} from './qbank.js?v=4';
-import {IMG, GIMG} from './images.js?v=4';
+import * as C from './core.js?v=5';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=5';
+import {AXES, axisByKey} from './axes.js?v=5';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=5';
+import {TX, TX_CATS} from './tx.js?v=5';
+import {QB} from './qbank.js?v=5';
+import {IMG, GIMG} from './images.js?v=5';
+import {FX, mergeFX} from './casefx.js?v=5';
 const {S} = C;
+for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -15,7 +17,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const stage = $('#stage');
 const Q = new URLSearchParams(location.search);
 const UI = {vit:null, caseId:null};
-window.__endo = {S, C, UI, get G() { return G; }, give: k => give(k), startTreat: (id, l) => { if (l) for (const b of $$('#tlvl .btn')) b.setAttribute('aria-pressed', b.dataset.l === l); startTreat(id); }};
+window.__endo = {S, C, UI, loadCase: id => loadCase(id), openGland: g => openGland(g), get G() { return G; }, give: k => give(k), startTreat: (id, l) => { if (l) for (const b of $$('#tlvl .btn')) b.setAttribute('aria-pressed', b.dataset.l === l); startTreat(id); }};
 
 // ---------------- errors ----------------
 const err = m => { const e = $('#err'); e.style.display = 'block'; e.textContent = 'Problem: ' + m; };
@@ -73,14 +75,43 @@ const VIEWS = [
   ['body', 'Whole body'], ['head', 'Hypothalamus + pituitary'], ['neck', 'Thyroid'], ['neckb', 'Parathyroids (back)'], ['chest', 'Thymus'],
   ['adr', 'Adrenals (back)'], ['pan', 'Pancreas'], ['pelvis', 'Gonads'],
 ];
+// what stays on screen when a gland is shown on its own: the gland, its neighbours and the landmarks around it
+const SELLA = ['Optic chiasm', 'Right optic tract', 'Left optic tract', 'Sphenoid bone', 'Third ventricle', 'Right thalamus', 'Left thalamus', 'Midbrain', 'Pons', 'Corpus callosum', 'Mammillary bodies'];
+const NECK = ['Trachea', 'Thyroid cartilage', 'Esophagus', 'Hyoid bone', 'Right common carotid artery', 'Left common carotid artery', 'Right internal jugular vein', 'Left internal jugular vein', 'rlnR', 'rlnL', 'staR', 'itaR', 'mtvR', 'staL', 'itaL', 'mtvL', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra'];
+const RETRO = ['Inferior vena cava', 'Descending aorta', 'Right renal artery', 'Left renal artery', 'Right renal vein', 'Left renal vein', 'advR', 'advL', 'Celiac trunk', 'Eleventh thoracic vertebra', 'Twelfth thoracic vertebra', 'First lumbar vertebra'];
+const CTX = {
+  hypothal:{g:['hypothal', 'pituitary', 'pineal'], n:SELLA}, pituitary:{g:['hypothal', 'pituitary', 'pineal'], n:SELLA}, pineal:{g:['hypothal', 'pituitary', 'pineal'], n:SELLA},
+  thyroid:{g:['thyroid', 'parathyroid'], n:NECK}, parathyroid:{g:['thyroid', 'parathyroid'], n:NECK},
+  thymus:{g:['thymus', 'heart'], n:['Manubrium', 'Body of sternum', 'Aortic arch', 'Ascending aorta', 'Superior vena cava', 'Right brachiocephalic vein', 'Left brachiocephalic vein', 'Brachiocephalic trunk', 'Trachea']},
+  adrenal:{g:['adrenal', 'kidney'], n:RETRO}, kidney:{g:['adrenal', 'kidney'], n:[...RETRO, 'Right ureter', 'Left ureter']},
+  pancreas:{g:['pancreas', 'duodenum'], n:['Spleen', 'Splenic vein', 'Superior mesenteric vein', 'Superior mesenteric artery', 'Celiac trunk', 'Inferior vena cava', 'Descending aorta', 'Gallbladder', 'First lumbar vertebra', 'Second lumbar vertebra', 'Right kidney', 'Left kidney']},
+  testis:{g:['testis'], c:['male']}, ovary:{g:['ovary', 'uterus'], n:['Urinary bladder']}, uterus:{g:['ovary', 'uterus'], n:['Urinary bladder']},
+  heart:{g:['heart', 'thymus'], n:['Ascending aorta', 'Aortic arch', 'Superior vena cava', 'Descending aorta']}, lung:{g:['lung', 'heart'], n:['Trachea', 'Bronchi']},
+  liver:{g:['liver', 'pancreas', 'duodenum', 'stomach'], n:['Gallbladder', 'Inferior vena cava']}, stomach:{g:['stomach', 'duodenum', 'pancreas'], n:['Spleen', 'Esophagus']}, duodenum:{g:['stomach', 'duodenum', 'pancreas']},
+  breast:{g:['breast'], n:['Body of sternum', 'Manubrium']},
+};
+function isoSpec(glands, extra = {}) {
+  const o = {g:new Set(), n:new Set(extra.n || []), c:new Set(extra.c || [])};
+  for (const g of glands) { o.g.add(g); const x = CTX[g]; if (!x) continue; for (const k of x.g || []) o.g.add(k); for (const k of x.n || []) o.n.add(k); for (const k of x.c || []) o.c.add(k); }
+  for (const k of extra.g || []) o.g.add(k);
+  return {g:[...o.g], n:[...o.n], c:[...o.c]};
+}
+const CYAN = 0x40e8ff, ORANGE = 0xffa53a, RED = 0xff3b4e;
+// isolate a set of glands (with context) and outline some parts; obeys the Isolate switch
+function isolate(glands, outlineParts = [], extra = {}) {
+  if (S.isoOn === false || !glands) { C.setIso(null, outlineParts); return; }
+  C.setIso(isoSpec(glands, extra), outlineParts);
+}
 function glandParts(g) { return (S.glands[g] || []).filter(p => p.mesh && (!p.sex || p.sex === S.sex)); }
 function setView(v, instant) {
   for (const b of $$('#views .btn')) b.setAttribute('aria-pressed', b.dataset.v === v);
-  if (v === 'body') return C.frameBox([-28, 40, -10], [28, 172, 25], [0.15, 0.08, 1], 0.95);
-  const map = {head:['hypothal', [0.55, 0.12, 1], 3.2], neck:['thyroid', [0.12, 0.05, 1], 1.8], neckb:['parathyroid', [0.2, 0.05, -1], 2.2], chest:['thymus', [0, 0.05, 1], 1.6], adr:['adrenal', [0, 0.15, -1], 1.5], pan:['pancreas', [0, 0.35, 1], 1.4], pelvis:[S.sex === 'm' ? 'testis' : 'ovary', [0, 0.25, 1], 2.4]};
+  UI.view = v; UI.finds = null;
+  if (v === 'body') { C.setIso(null); return C.frameBox([-28, 40, -10], [28, 172, 25], [0.15, 0.08, 1], 0.95); }
+  const map = {head:['hypothal', [0.55, 0.12, 1], 2.2], neck:['thyroid', [0.12, 0.05, 1], 1.8], neckb:['parathyroid', [0.2, 0.05, -1], 2.2], chest:['thymus', [0, 0.05, 1], 1.6], adr:['adrenal', [0, 0.15, -1], 1.5], pan:['pancreas', [0, 0.35, 1], 1.4], pelvis:[S.sex === 'm' ? 'testis' : 'ovary', [0, 0.25, 1], 2.4]};
   const [g, dir, pad] = map[v]; let parts = glandParts(g);
   if (v === 'head') parts = [...parts, ...glandParts('pituitary')];
   if (v === 'pelvis' && S.sex === 'f') parts = [...parts, ...glandParts('uterus')];
+  isolate([g], parts.filter(p => !p.line).map(p => ({mesh:p.mesh, col:CYAN})));
   C.frameParts(parts, dir, pad);
 }
 let skinMode = 2;
@@ -88,37 +119,56 @@ function buildViews() {
   const vb = $('#views');
   for (const [k, n] of VIEWS) { const b = document.createElement('button'); b.className = 'btn'; b.dataset.v = k; b.textContent = n; b.onclick = () => setView(k); vb.appendChild(b); }
   const tb = $('#tools');
-  tb.innerHTML = `<span class="lab">Show</span><button class="btn" id="bskin">Skin: off</button><button class="btn" id="bsex">♂ Male</button><button class="btn" id="blab" aria-pressed="true">Labels</button><button class="btn" id="bfoc" aria-pressed="false">Glands only</button><button class="btn" id="bnuc" aria-pressed="false">Hypothalamic nuclei</button><button class="btn" id="bclr">Clear streams</button><button class="btn" id="bnorm">↺ Normal</button>`;
+  tb.innerHTML = `<span class="lab">Show</span><button class="btn" id="bskin">Skin: off</button><button class="btn" id="bsex">♂ Male</button><button class="btn" id="blab" aria-pressed="true">Labels</button><button class="btn" id="biso" aria-pressed="true" title="Views, taps and cases show the structure on its own with its neighbours">🔍 Isolate</button><button class="btn" id="bctx" title="When isolated: hide everything else, or keep it as faint glass">Surroundings: hidden</button><button class="btn" id="bnuc" aria-pressed="false">Hypothalamic nuclei</button><button class="btn" id="bclr">Clear streams</button><button class="btn" id="bnorm">↺ Normal</button>`;
   $('#bskin').onclick = () => { skinMode = (skinMode + 2) % 3; C.setSee(skinMode); $('#bskin').textContent = 'Skin: ' + ['on', 'see-through', 'off'][skinMode]; };
   $('#bsex').onclick = () => setSex(S.sex === 'm' ? 'f' : 'm');
   $('#blab').onclick = () => { S.labelsOn = !S.labelsOn; $('#blab').setAttribute('aria-pressed', S.labelsOn); };
-  $('#bfoc').onclick = () => { S.focus = !S.focus; $('#bfoc').setAttribute('aria-pressed', S.focus); C.applyLayers(); };
+  $('#biso').onclick = () => { S.isoOn = S.isoOn === false; $('#biso').setAttribute('aria-pressed', S.isoOn); reIso(); };
+  $('#bctx').onclick = () => { S.isoMode = S.isoMode === 'ghost' ? 'hide' : 'ghost'; $('#bctx').textContent = 'Surroundings: ' + (S.isoMode === 'ghost' ? 'faint' : 'hidden'); if (S.iso) { S.iso.mode = S.isoMode; C.applyLayers(); } };
   $('#bnuc').onclick = () => { const v = !S.nucleiOn; C.showNuclei(v); $('#bnuc').setAttribute('aria-pressed', v); if (v) { setView('head'); look('<b>Hypothalamic nuclei</b>: tap a coloured bead. The hypothalamus is see-through while they are shown.'); } };
   $('#bclr').onclick = () => { C.clearFlows(); C.highlight([]); };
   $('#bnorm').onclick = resetAll;
 }
+// redo whatever is isolated now (after the Isolate switch or a sex change)
+function reIso() {
+  if (UI.caseId && UI.caseView) return caseView(caseById(UI.caseId), true);
+  if (UI.gland) return openGlandIso(UI.gland, UI.glandPart);
+  if (UI.view && UI.view !== 'body') return setView(UI.view);
+  C.setIso(null);
+}
 function setSex(s) { C.setSex(s); $('#bsex').textContent = s === 'm' ? '♂ Male' : '♀ Female'; buildExploreList(); }
-function resetAll() { C.clearFlows(); C.highlight([]); C.setState({}); UI.caseId = null; UI.vit = null; document.body.classList.remove('case'); $('#key').innerHTML = ''; for (const b of $$('#cases-list .btn')) b.setAttribute('aria-pressed', false); }
+function resetAll() { C.clearFlows(); C.highlight([]); C.setState({}); C.setIso(null); UI.finds = null; UI.caseView = false; UI.gland = null; UI.caseId = null; UI.vit = null; document.body.classList.remove('case'); $('#key').innerHTML = ''; for (const b of $$('#cases-list .btn')) b.setAttribute('aria-pressed', false); }
 
 // ---------------- labels ----------------
 const LBL = [['hypothal', 'Hypothalamus'], ['pituitary', 'Pituitary'], ['pineal', 'Pineal'], ['thyroid', 'Thyroid'], ['parathyroid', 'Parathyroids'], ['thymus', 'Thymus'], ['adrenal', 'Adrenals'], ['pancreas', 'Pancreas'], ['testis', 'Testes'], ['ovary', 'Ovaries']];
-const labEls = {};
+const labEls = {}, findEls = [];
 C.on('frame', () => {
   const host = $('#labels'), shown = [];
+  const finds = UI.finds || [];
   for (const [g, n] of LBL) {
     let el = labEls[g]; if (!el) { el = labEls[g] = document.createElement('div'); el.className = 'lbl'; el.textContent = n; host.appendChild(el); }
     const parts = glandParts(g).filter(p => p.mesh.visible && p.c !== 'nucleus');
-    if (!S.labelsOn || !parts.length) { el.style.display = 'none'; continue; }
+    if (!S.labelsOn || !parts.length || finds.length) { el.style.display = 'none'; continue; }
     // pick the part nearest the screen centre so paired glands get one label
     const p = parts[0], pt = C.project(p.mesh.getWorldPosition(new C.THREE.Vector3()));
     if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > stage.clientWidth || pt[1] > stage.clientHeight) { el.style.display = 'none'; continue; }
     el.style.display = 'block'; shown.push([el, pt[0], pt[1] - 22]);
   }
+  // findings of the loaded case, pointing at the lesion or the structure it affects
+  findEls.forEach((el, i) => { if (i >= finds.length) el.style.display = 'none'; });
+  finds.forEach((f, i) => {
+    let el = findEls[i]; if (!el) { el = findEls[i] = document.createElement('div'); host.appendChild(el); }
+    el.className = 'lbl find ' + (f.kind || ''); if (el.textContent !== f.t) el.textContent = f.t;
+    let vis = S.labelsOn && f.o.visible; for (let q = f.o.parent; vis && q; q = q.parent) if (!q.visible) vis = false;
+    const pt = vis && C.project(f.o.getWorldPosition(new C.THREE.Vector3()));
+    if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > stage.clientWidth || pt[1] > stage.clientHeight) { el.style.display = 'none'; return; }
+    el.style.display = 'block'; shown.push([el, pt[0], pt[1] - 26]);
+  });
   // nudge labels apart so neighbours (hypothalamus and pineal, adrenals and pancreas) stay readable
   shown.sort((a, b) => a[2] - b[2]);
   let side = 1;
-  const hit = i => { for (let j = 0; j < i; j++) { const a = shown[i], b = shown[j]; if (Math.abs(a[1] - b[1]) < (a[0].offsetWidth + b[0].offsetWidth) / 2 + 4 && Math.abs(a[2] - b[2]) < 21) return true; } return false; };
-  for (let i = 0; i < shown.length; i++) if (hit(i)) { const a = shown[i], x0 = a[1], y0 = a[2]; a[2] = y0 + 22; side = -side; for (let k = 1; k <= 4 && hit(i); k++) { a[1] = x0 + side * k * (a[0].offsetWidth * 0.55 + 6); a[2] = y0 + 22; } }
+  const hit = i => { for (let j = 0; j < i; j++) { const a = shown[i], b = shown[j]; if (Math.abs(a[1] - b[1]) < (a[0].offsetWidth + b[0].offsetWidth) / 2 + 4 && Math.abs(a[2] - b[2]) < (a[0].offsetHeight + b[0].offsetHeight) / 2 + 3) return true; } return false; };
+  for (let i = 0; i < shown.length; i++) if (hit(i)) { const a = shown[i], x0 = a[1], y0 = a[2], dy = a[0].offsetHeight + 4; a[2] = y0 + dy; if (!hit(i)) continue; side = -side; for (let k = 1; k <= 4 && hit(i); k++) { a[1] = x0 + side * k * (a[0].offsetWidth * 0.55 + 6); a[2] = y0; } }
   for (const [el, x, y] of shown) el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
 });
 
@@ -184,6 +234,7 @@ C.on('pick', hit => {
   }
   partCard(p);
   C.highlight([p]);
+  if (!UI.caseId && S.iso) C.outline([{mesh:p.mesh, col:CYAN}]);
 });
 function bestView(g) {
   const d = GLANDS[g], parts = glandParts(g);
@@ -211,15 +262,24 @@ function openGland(g, sub, part, fly = true) {
     <h3>More tidbits</h3><ul>${d.tid.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <div class="tb">🩺 <b>Clinical pearl:</b> ${esc(d.pearl)}</div>
     ${imgHTML(GIMG[g])}
-    <div class="seg"><button class="btn" id="gflow">▶ Show its hormones flowing</button><button class="btn" id="gview">🎯 Best view</button></div>
+    <div class="seg"><button class="btn" id="gflow">▶ Show its hormones flowing</button><button class="btn" id="gview">🎯 Best view</button><button class="btn" id="giso">🔍 On its own</button><button class="btn" id="gall">🌐 Show everything</button></div>
     <p class="small">Linked cases: ${CASES.filter(c => JSON.stringify(c.st || {}).includes('"' + g + '"')).slice(0, 8).map(c => `<a href="#" data-c="${c.id}">${esc(c.n)}</a>`).join(' · ') || 'none'}</p>`;
   wireChips(eb);
   for (const a of eb.querySelectorAll('[data-c]')) a.onclick = e => { e.preventDefault(); showTab('cases'); loadCase(a.dataset.c); };
   const cv = eb.querySelector('canvas.micro'); if (cv) requestAnimationFrame(() => drawMicro(cv, cv.dataset.m));
   eb.querySelector('#gflow').onclick = () => { C.clearFlows(); for (const h of d.h) flowHormone(h, true); };
   eb.querySelector('#gview').onclick = () => bestView(g);
+  eb.querySelector('#giso').onclick = () => { S.isoOn = true; $('#biso').setAttribute('aria-pressed', true); openGlandIso(g, part); bestView(g); };
+  eb.querySelector('#gall').onclick = () => { UI.gland = null; C.setIso(null); };
   C.highlight(part ? [part] : glandParts(g));
+  if (fly || !UI.caseId) { UI.gland = g; UI.glandPart = part; if (!UI.caseId) openGlandIso(g, part); }
   if (fly) bestView(g);
+}
+function openGlandIso(g, part) {
+  if (UI.caseId) return;
+  UI.view = null; UI.finds = null;
+  const ps = part && !part.line ? [part] : glandParts(g).filter(p => !p.line);
+  isolate([g], ps.map(p => ({mesh:p.mesh, col:CYAN})));
 }
 function nucleusCard(p) {
   const nu = p.nucleus, eb = popup('popI', '🧭 ' + nu.n);
@@ -360,21 +420,74 @@ function loadCase(id, o = {}) { $('#look').classList.remove('on');
   C.setState(c.st || {}); C.clearFlows(); UI.vit = {...c.v}; document.body.classList.add('case');
   for (const b of $$('#cases-list [data-c]')) b.setAttribute('aria-pressed', b.dataset.c === id);
   $('#chip').textContent = c.n + ' · ' + c.who;
-  const gl = Object.keys(c.st || {}).filter(k => k !== 'gone' && GLANDS[k]);
-  if (gl.length) { const g = gl[0]; C.highlight(gl.flatMap(glandParts));
-    // one-sided disease (an adrenal adenoma, a single nodule): frame only the affected side, closer
-    const only = c.st[g].only, side = only ? glandParts(g).filter(p => only.some(o => p.id.includes(o) || (p.sub || '').toLowerCase().includes(o.toLowerCase()))) : [];
-    if (side.length) C.frameParts(side, GLANDS[g].view || [0, 0, 1], 1.5); else bestView(g); }
+  UI.gland = null; caseView(c);
   if (o.quiet) return;
   const ax = c.axis ? axisByKey(c.axis[0]) : null;
   $('#cbody').innerHTML = `<h2 style="margin-top:12px">${esc(c.n)}</h2><p class="small">${esc(c.who)}</p><p>${esc(c.story)}</p>
     <h3>Look for</h3><ul>${c.signs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
     ${c.labs.length ? `<h3>Labs</h3><table class="hd">${c.labs.map(([t, v]) => `<tr><td>${esc(t)}</td><td class="lab">${esc(v)}</td></tr>`).join('')}</table>` : ''}
     <h3>What is happening</h3><p>${esc(c.path)}</p><div class="tb">🩺 ${esc(c.pearl)}</div>${imgHTML(c.img)}
+    <h3>On the model</h3><ul class="finds">${UI.finds.map((f, i) => `<li class="${f.kind}"><a href="#" data-f="${i}">${esc(f.t)}</a></li>`).join('') || '<li>No visible change in the glands: the problem is in the blood tests.</li>'}</ul>
+    <div class="seg"><button class="btn" id="cview">🔍 Case view</button><button class="btn" id="cnorm" aria-pressed="false">⚖ Compare with normal</button><button class="btn" id="cwhole">🌐 Whole body</button></div>
     <div class="seg">${ax ? `<button class="btn" id="cax">📈 See it on the ${esc(ax.n)}</button>` : ''}<button class="btn go" id="ctx">🎯 Treat this patient</button></div>`;
   if (ax) $('#cax').onclick = () => { showTab('axes'); selAxis(c.axis[0], c.axis[1]); setTimeout(() => C.setState(c.st || {}), 0); };
   $('#ctx').onclick = () => { showTab('chal'); startTreat(id); };
+  for (const a of $$('#cbody [data-f]')) a.onclick = e => { e.preventDefault(); const f = UI.findsCase?.[+a.dataset.f]; if (!f) return; const p = f.o.userData.part; const g = p?.g && GLANDS[p.g] ? p.g : null;
+    C.frameParts([{mesh:f.o}], (g && GLANDS[g].view) || c.fx?.dir || [0, 0.1, 1], f.kind === 'les' ? 4 : 2.4); };
+  $('#cview').onclick = () => { $('#cnorm').setAttribute('aria-pressed', false); C.setState(c.st || {}); caseView(c); };
+  $('#cwhole').onclick = () => { UI.caseView = false; C.setIso(null, UI.outl); setView('body'); UI.finds = UI.findsCase; };
+  $('#cnorm').onclick = () => { const on = $('#cnorm').getAttribute('aria-pressed') !== 'true'; $('#cnorm').setAttribute('aria-pressed', on);
+    if (on) { C.setState({}); const gl = caseGlands(c); UI.finds = []; C.outline(gl.flatMap(glandParts).filter(p => !p.line).map(p => ({mesh:p.mesh, col:0x7fe0a8}))); look('<b>Normal anatomy</b> for comparison: green outlines are the healthy glands. Tap again to bring the disease back.'); }
+    else { C.setState(c.st || {}); caseView(c, true); $('#look').classList.remove('on'); } };
   $('#cbody').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---------------- case view ----------------
+// the glands a case changes (plus any it asks to show), then: isolate them with their neighbours, outline the diseased
+// gland in orange and each lesion and affected structure in red, label every finding, and frame the affected side
+function caseGlands(c) {
+  const skip = new Set(['gone', 'hl', 'hlLab', 'lesions']);
+  const gl = Object.keys(c.st || {}).filter(k => !skip.has(k) && GLANDS[k]);
+  for (const g of c.fx?.view?.g || []) if (!gl.includes(g)) gl.push(g);
+  for (const g of c.st?.gone || []) if (GLANDS[g] && !gl.includes(g)) gl.push(g);
+  return gl;
+}
+const sideParts = (g, only) => glandParts(g).filter(p => !p.line && (!only || only.some(o => p.id.includes(o) || (p.sub || '').toLowerCase().includes(o.toLowerCase()) || p.n.toLowerCase().includes(o.toLowerCase()))));
+function toneWords(st) {
+  const w = []; const sc = st.scale ?? 1;
+  if (sc > 1.15) w.push('enlarged'); else if (sc < 0.85) w.push('shrunken');
+  const t = {hot:'overactive', cold:'underactive', bleed:'bleeding', pale:'pale, poorly perfused', fibro:'scarred (fibrosis)'}[st.tone]; if (t) w.push(t);
+  return w.join(', ');
+}
+function caseView(c, keepCam) {
+  if (!c) return; UI.caseView = true; UI.view = null; C.highlight([]);
+  const st = c.st || {}, gl = caseGlands(c), fx = c.fx || {};
+  const lesions = C.extrasOf().filter(m => m.userData.lesion);
+  const hl = S.hlPath || [];
+  const extraN = [...(fx.view?.n || []), ...hl.map(p => p.n), ...(st.lesions || []).map(L => L.part)];
+  const sick = gl.filter(g => st[g] && GLANDS[g]);
+  const sickParts = sick.flatMap(g => sideParts(g, st[g].only));
+  const outl = [...sickParts.map(p => ({mesh:p.mesh, col:ORANGE})), ...lesions.map(m => ({mesh:m, col:RED})), ...hl.filter(p => p.c !== 'skin' && p.n !== 'Cerebrum').map(p => ({mesh:p.mesh, col:RED}))];
+  for (const p of hl.filter(p => p.n === 'Cerebrum').slice(0, 1)) outl.push({mesh:p.mesh, col:RED});
+  UI.outl = outl;
+  if (gl.length || extraN.length) isolate(gl, outl, {n:extraN}); else C.setIso(null, outl);
+  // labels for each finding
+  const finds = [];
+  for (const m of lesions) if (m.userData.mass.lab) finds.push({t:m.userData.mass.lab, o:m, kind:'les'});
+  for (const g of sick) { const t = fx.find?.[g] || (toneWords(st[g]) && GLANDS[g].n.split(' (')[0] + ': ' + toneWords(st[g])); const p = sideParts(g, st[g].only)[0]; if (t && p) finds.push({t, o:p.mesh, kind:'gl'}); }
+  for (const [g, t] of Object.entries(fx.find || {})) if (!sick.includes(g)) { const p = glandParts(g).find(q => !q.line); if (p) finds.push({t, o:p.mesh, kind:'gl'}); }
+  for (const [n, t] of Object.entries(st.hlLab || {})) { const p = hl.find(q => q.n === n) || S.parts.find(q => q.n === n); if (p?.mesh) finds.push({t, o:p.mesh, kind:'hl'}); }
+  if (st.gone?.length) { const p = S.parts.find(q => q.n === 'Trachea'); if (p) finds.push({t:'Thyroid removed (' + st.gone.join(', ') + ')', o:p.mesh, kind:'gl'}); }
+  UI.finds = UI.findsCase = finds;
+  if (keepCam) return;
+  // camera: the affected side up close, else every diseased gland and lesion together
+  const lesF = lesions.map(m => ({mesh:m}));
+  const g0 = sick[0] || gl[0], dir = fx.dir || (g0 && GLANDS[g0]?.view) || [0, 0, 1];
+  // several regions (pituitary and adrenals in Cushing disease, MEN1): start at the first; the findings list jumps to the others
+  const first = sick.length ? sideParts(g0, st[g0].only) : [];
+  const frameList = fx.frame === 'lesion' ? lesF : fx.frame === 'hl' ? hl : [...first, ...lesF.filter(o => !sick.length || o.mesh.userData.part?.g === g0)];
+  if (frameList.length) C.frameParts(frameList, dir, fx.frame === 'lesion' ? 4 : first.length === 1 && !lesions.length ? 2.2 : 1.6);
+  else if (g0) bestView(g0);
 }
 
 // ---------------- Treat game ----------------
