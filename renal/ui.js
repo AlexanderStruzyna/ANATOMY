@@ -1,15 +1,15 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=5';
-import {buildNephron, setNephState, N} from './nephron.js?v=5';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=5';
-import {CASES, GROUPS, caseById} from './cases.js?v=5';
-import {INFO, infoKey, cellSVG} from './info.js?v=5';
-import {IMG, imgFig} from './images.js?v=5';
-import {initTreat} from './treat.js?v=5';
-import {initQuiz} from './quiz.js?v=5';
-import {initDial} from './dial.js?v=5';
+import * as C from './core.js?v=6';
+import {buildNephron, setNephState, N} from './nephron.js?v=6';
+import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=6';
+import {CASES, GROUPS, caseById} from './cases.js?v=6';
+import {INFO, infoKey, cellSVG} from './info.js?v=6';
+import {IMG, imgFig} from './images.js?v=6';
+import {initTreat} from './treat.js?v=6';
+import {initQuiz} from './quiz.js?v=6';
+import {initDial} from './dial.js?v=6';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -256,7 +256,7 @@ export function loadCase(id, opt = {}) {
   if (c.level === 'body') setTimeout(() => caseFrame(c, cf), 60);
   if (c.level === 'nephron' && c.focus) setTimeout(() => { C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]); nephFocus(c); }, 60);
   // a stone, clot or mass in this view: fly to it and outline it, so the finding is what you see first
-  if (c.level !== 'nephron' && c.level !== 'body') setTimeout(() => { const f = C.findings(); if (f.length) { if (C.S.level === 'body') { const b = new C.THREE.Box3().setFromObject(f[0]), c0 = b.getCenter(new C.THREE.Vector3()), d = Math.max(20, b.getSize(new C.THREE.Vector3()).length() * 3); C.flyTo(c0, c0.clone().add(new C.THREE.Vector3(c0.x > 0 ? 0.35 : -0.35, 0.15, 1).normalize().multiplyScalar(d))); } if (C.S.level === 'kidney' && S.kidFat) { S.kidFat = false; C.applyLayers(); buildTools(); } C.outline(f); } }, 80);
+  if (c.level !== 'nephron' && c.level !== 'body') setTimeout(() => { const f = C.findings(); if (f.length) { if (C.S.level === 'body') { const b = new C.THREE.Box3().setFromObject(f[0]), c0 = b.getCenter(new C.THREE.Vector3()), d = Math.max(20, b.getSize(new C.THREE.Vector3()).length() * 3); C.flyTo(c0, c0.clone().add(new C.THREE.Vector3(c0.x > 0 ? 0.35 : -0.35, 0.15, 1).normalize().multiplyScalar(d))); } if (C.S.level === 'kidney' && S.kidFat) { S.kidFat = false; C.applyLayers(); buildTools(); } C.outline(f.length > 6 ? f.slice(0, 4) : f); } }, 80);
   look(`<b>${esc(c.n)}.</b> ${esc(c.sum)}`);
   if (!opt.quiet) { renderCaseCard(c); }
   UI.running = true;
@@ -265,6 +265,9 @@ export function loadCase(id, opt = {}) {
 function caseFrame(c, cf) {
   const f = C.findings(), dev = (c.vis?.dev || []).map(k => C.devMesh(k)).filter(Boolean);
   if (c.iso === false && dev.length) { C.frameObjects(dev, c.view || [0.2, 0.1, 1], 2.2, 14); return; }
+  // a small finding (a stone, a clot): frame it closely so it is what you see; larger findings keep their organ in view
+  if (f.length) { const fb = new C.THREE.Box3(); for (const o of f) fb.expandByObject(o); if (fb.getSize(new C.THREE.Vector3()).length() < 5) { const x = fb.getCenter(new C.THREE.Vector3()).x;
+    C.frameObjects(f, c.view || [x > 0 ? 0.35 : x < 0 ? -0.35 : 0, 0.15, 1], 3.4, 24); C.outline([...(cf?.outline || []), ...f]); return; } }
   const objs = [...f];
   if (cf) for (const k of cf.outline) { if (k === 'graft' && S.graft) objs.push(S.graft); else if (S.byK[k]?.mesh) objs.push(S.byK[k].mesh); }
   if (!objs.length) return;
