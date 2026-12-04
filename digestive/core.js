@@ -88,7 +88,7 @@ c = mix(c, vec3(0.92,0.9,0.82), uC*smoothstep(0.5,0.7,vn(vO*3.0)));`,
   plain:`c *= 0.86 + 0.24*n; c = mix(c, vec3(0.86,0.2,0.18), uA*0.7); c = mix(c, vec3(0.2,0.06,0.12), uB*0.8);`,
 }[kind]}
 float hl = 0.0; for (int i=0;i<4;i++) if (abs(vR-uHL[i])<0.5) hl = 1.0;
-c = mix(c, vec3(0.25,0.9,1.0), hl*(0.35+0.15*sin(uT*4.0)));
+c = mix(c, vec3(0.25,0.9,1.0), hl*(0.5+0.2*sin(uT*4.0)));
 diffuseColor.rgb = c;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 vec3 dn = vec3(fbm(vO*6.0+1.3), fbm(vO*6.0+7.1), fbm(vO*6.0+3.7)) - 0.5; normal = normalize(normal + dn*${kind === 'liver' ? '(0.22+uC*0.9)' : kind === 'panc' ? '0.55' : '0.3'});`);
@@ -258,7 +258,7 @@ function cloneU(mat, cen) {   // a cloned material needs its own uniform objects
   const hook = src.onBeforeCompile; mat.onBeforeCompile = sh => { hook(sh); Object.assign(sh.uniforms, u); };
   mat.customProgramCacheKey = src.customProgramCacheKey; return u;
 }
-export function orgU(k) { return S.org[k]?.mesh.material.userData.u; }
+export function orgU(k) { return (S.org[k]?.mesh.userData.matF || S.org[k]?.mesh.material)?.userData.u; }
 
 function regionCentres() {   // centre and size of every gut, liver and pancreas region, for the best view
   const acc = {};
@@ -479,11 +479,30 @@ export function highlight(regionNames, keys) {
   const ids = (regionNames || []).map(n => S.regions.indexOf(n)).filter(i => i >= 0).slice(0, 4);
   GU.uHL.value.set(ids[0] ?? -9, ids[1] ?? -9, ids[2] ?? -9, ids[3] ?? -9);
   const ks = new Set(keys || []);
-  for (const m of D) { const mat = m.material; if (!m.userData.mat0) m.userData.mat0 = mat; m.material = ks.has(m.userData.key) ? HLM : m.userData.mat0; }
-  for (const p of S.parts) if (p.mesh && !['gut', 'liver', 'gb', 'panc'].includes(p.c)) { if (!p.mesh.userData.mat0) p.mesh.userData.mat0 = p.mesh.material; p.mesh.material = ks.has(p.n) ? HLM : p.mesh.userData.mat0; }
-  S.hlKeys = ks;
+  const base = o => o.userData.matF || o.material;
+  const gh = (o, keep) => S.focus && !keep ? GHOST : base(o);
+  for (const m of D) { if (!m.userData.matF) m.userData.matF = m.material; m.material = ks.has(m.userData.key) ? HLM : gh(m, S.focus?.keys.has(m.userData.key)); }
+  for (const p of S.parts) if (p.mesh && !['gut', 'liver', 'gb', 'panc'].includes(p.c)) { if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material; p.mesh.material = ks.has(p.n) ? HLM : NOGHOST.has(p.c) ? base(p.mesh) : gh(p.mesh, S.focus?.orgs.has(p.org || p.id) || S.focus?.keys.has(p.n)); }
+  S.hlKeys = ks; S.hlRegions = regionNames || [];
 }
 const HLM = new THREE.MeshPhysicalMaterial({color:0x40e0ff, emissive:0x0a5a6a, roughness:0.3, clearcoat:0.8});
+// focus: everything except the chosen structures fades to a faint glass ghost, so the selection stands out with its neighbours as context
+const GHOST = new THREE.MeshStandardMaterial({color:0xd8c4bc, roughness:0.7, transparent:true, opacity:0.1, depthWrite:false});
+const NOGHOST = new Set(['bone', 'cart', 'tooth', 'skin', 'lung', 'perit', 'eye']);
+export function setFocus(orgs, keys) {
+  const on = !!(orgs || keys); S.focus = on ? {orgs:new Set(orgs || []), keys:new Set(keys || [])} : null;
+  for (const p of S.parts) if (p.mesh && !NOGHOST.has(p.c)) {
+    if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material;
+    const keep = !on || S.focus.orgs.has(p.org || p.id) || S.focus.keys.has(p.n);
+    p.mesh.material = keep ? (p.mesh.material === GHOST ? p.mesh.userData.matF : p.mesh.material) : GHOST;
+  }
+  for (const m of D) {
+    if (!m.userData.matF) m.userData.matF = m.material;
+    const keep = !on || S.focus.keys.has(m.userData.key);
+    m.material = keep ? (m.material === GHOST ? m.userData.matF : m.material) : GHOST;
+  }
+  if (S.hlKeys) highlight(S.hlRegions || [], [...S.hlKeys]);
+}
 export function setSegments(on) {
   S.segMode = on; const p = S.org.liv; if (!p) return; const col = p.geo.attributes.color;
   for (let i = 0; i < p.v; i++) col.setXYZ(i, ...(on ? SEGCOL[p.seg[i]] || RCOL.liv : RCOL.liv)); col.needsUpdate = true;
@@ -498,7 +517,7 @@ export function applyLayers() {
 export function setSee(v) { S.see = v; applyLayers(); }
 export function setGlass(on) {   // see into the lumen: the gut and liver turn partly see-through
   for (const k of ['gut', 'liver', 'gb', 'panc']) { const m = MAT[k]; m.opacity = on ? 0.42 : 1; m.depthWrite = !on; m.needsUpdate = true; }
-  for (const k of ['liv', 'pan', 'gb']) { const m = S.org[k]?.mesh.material; if (m) { m.opacity = on ? 0.42 : 1; m.depthWrite = !on; } }
+  for (const k of ['liv', 'pan', 'gb']) { const m = S.org[k]?.mesh.userData.matF || S.org[k]?.mesh.material; if (m) { m.opacity = on ? 0.42 : 1; m.depthWrite = !on; } }
   S.glass = on;
 }
 // cut: a clipping plane through the body ('ax' | 'cor' | 'sag', position in cm) or null
@@ -515,8 +534,14 @@ export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   S.focusR = 0;
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = V3(max).sub(V3(min)).length() * pad;
   const d = Math.max(9, size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1));
-  flyTo(c.toArray(), c.clone().addScaledVector(V3(dir).normalize(), d).toArray());
+  const dn = V3(dir).normalize(), pos = c.clone().addScaledVector(dn, d);
+  if (S.viewShift) {   // keep the target left of an open info card: slide the view sideways
+    const right = new THREE.Vector3(0, 1, 0).cross(dn).normalize(), w = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
+    c.addScaledVector(right, w * S.viewShift); pos.addScaledVector(right, w * S.viewShift);
+  }
+  flyTo(c.toArray(), pos.toArray());
 }
+export function frameBoxCut(min, max, dir, pad = 1) { frameBox(min, max, dir, pad); S.focusR = V3(max).sub(V3(min)).length() * 0.62; }
 // close-ups cut away whatever lies between the camera and the target (ribs, lungs, the front wall), like a surgical window
 export function framePoint(p, r, dir = [0, 0, 1]) { const c = V3(p); frameBox(c.clone().subScalar(r).toArray(), c.clone().addScalar(r).toArray(), dir, 1); S.focusR = r * 1.9; }
 
@@ -529,8 +554,8 @@ function hookPick() {
     if (moved > 8 || dt > 650) return;
     const r = el.getBoundingClientRect(); raycaster.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera); raycaster.near = camera.near;
     const vis = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
-    const pri = [...LES, ...Object.values(S.dev).flatMap(g => g.children), ...D].filter(vis);
-    const org = S.parts.filter(p => p.mesh?.visible && !['bone', 'cart', 'skin', 'lung', 'wall', 'diaph', 'mouthm', 'perit', 'eye'].includes(p.c)).map(p => p.mesh);
+    const pri = [...LES, ...Object.values(S.dev).flatMap(g => g.children), ...D].filter(o => vis(o) && o.material !== GHOST);
+    const org = S.parts.filter(p => p.mesh?.visible && p.mesh.material !== GHOST && !['bone', 'cart', 'skin', 'lung', 'wall', 'diaph', 'mouthm', 'perit', 'eye'].includes(p.c)).map(p => p.mesh);
     const hits = raycaster.intersectObjects([...pri, ...org], false).filter(h => !S.cut || inCut(h.point));
     let hit = hits[0];
     // thin drawn things (ducts, small arteries) win if they are almost as close as the organ under them
@@ -555,22 +580,51 @@ function stepJet(dt) {
     const a = d.userData.age, dir = d.userData.dir || j.n; d.position.copy(j.p).addScaledVector(dir, a * 1.6).add(new THREE.Vector3(0, -a * a * 1.2, 0)); d.scale.setScalar(1 + a);
   }
 }
+// Follow a meal: a bolus travels the whole tract by arc length. Each segment has its own pace (seconds of animation),
+// colour and size (food, then acid chyme, then bile-stained chyme, then faeces). Camera and slice can follow it.
+const MEAL = [['mouth', 5, 0xd9b38c, 0.7], ['phar', 2, 0xd9b38c, 0.62], ['eso', 4, 0xd9b38c, 0.55], ['sto', 12, 0xe2cf98, 0.75], ['duo', 6, 0xc9b23c, 0.5],
+  ['jej', 10, 0xb5a63a, 0.45], ['ile', 10, 0xa08a34, 0.45], ['col', 12, 0x7a5230, 0.6], ['rec', 5, 0x5c3a20, 0.7]];
 export function startBolus(onStation) {
-  const pts = [S.lm.ues ? new THREE.Vector3(0, S.lm.mand_lo[1] + 4.6, S.lm.mand_hi[2] - 3) : null, ...pathPts('ues', 'rec')].filter(Boolean);
-  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
-  if (!bolus) { bolus = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12), MAT.bolus); root.add(bolus); }
-  bolus.visible = true; bolus.userData = {curve, s:0, onStation}; S.bolusOn = true;
+  const L = S.lm, seq = [['mouth', [new THREE.Vector3(0, L.mand_lo[1] + 4.6, L.mand_hi[2] - 2.2), new THREE.Vector3(0, L.mand_lo[1] + 4.8, L.mand_hi[2] - 4.2)]], ['phar', [V3(L.ues)]],
+    ['eso', pathPts('eso', 'gej')], ['sto', pathPts('sto', 'sto')], ['duo', pathPts('duo', 'duo')], ['jej', pathPts('jej', 'jej')], ['ile', pathPts('ile', 'ile')], ['col', pathPts('col', 'col')], ['rec', pathPts('rec', 'rec')]];
+  const pts = [], tag = [];
+  for (const [k, p] of seq) for (const v of p) { if (pts.length && pts[pts.length - 1].distanceTo(v) < 0.05) continue; pts.push(v); tag.push(k); }
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), lens = curve.getLengths(pts.length * 8), tot = lens[lens.length - 1];
+  const start = {}; for (let i = 0; i < pts.length; i++) if (start[tag[i]] == null) start[tag[i]] = lens[i * 8] / tot;
+  const segs = MEAL.map(([k, sec, col, r], i) => ({k, sec, col:new THREE.Color(col), r, a:start[k] ?? 0, b:i + 1 < MEAL.length ? (start[MEAL[i + 1][0]] ?? 1) : 1}));
+  if (!bolus) { bolus = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MAT.bolus.clone()); root.add(bolus); }
+  bolus.visible = true; bolus.userData = {curve, s:0, segs, seg:0, onStation, paused:false}; S.bolusOn = true;
+  return segs;
 }
-export function stopBolus() { if (bolus) bolus.visible = false; S.bolusOn = false; }
+export function bolusSeek(i) { const b = bolus?.userData; if (!b?.segs) return; i = clamp(i, 0, b.segs.length - 1); b.s = b.segs[i].a + 0.0005; b.seg = i; }
+export function bolusPause(p) { if (bolus?.userData) bolus.userData.paused = p; }
+export function bolusInfo() { const b = bolus?.userData; return b?.segs ? {s:b.s, seg:b.seg, paused:b.paused, pos:bolus.position.clone()} : null; }
+export function stopBolus() { if (bolus) bolus.visible = false; S.bolusOn = false; GU.uHL.value.x = S.hlRegions?.length ? GU.uHL.value.x : -9; }
+let hlTick = 0;
+function stepBolus(dt) {
+  const b = bolus.userData; if (!b.segs) return;
+  let i = 0; while (i + 1 < b.segs.length && b.s >= b.segs[i + 1].a) i++; b.seg = i;
+  const g = b.segs[i], span = Math.max(1e-4, g.b - g.a);
+  if (!b.paused) b.s = Math.min(1, b.s + dt * (S.bolusSpeed || 1) * span / g.sec);
+  const p = b.curve.getPointAt(b.s); bolus.position.copy(p);
+  const k = (b.s - g.a) / span, nx = b.segs[Math.min(i + 1, b.segs.length - 1)];
+  bolus.material.color.copy(g.col).lerp(nx.col, clamp((k - 0.7) / 0.3, 0, 1)); bolus.material.emissive.copy(bolus.material.color).multiplyScalar(0.55);
+  const r = g.r + (nx.r - g.r) * clamp((k - 0.7) / 0.3, 0, 1), tan = b.curve.getTangentAt(b.s);
+  bolus.scale.set(r, r, r * (g.k === 'eso' || g.k === 'sto' ? 1.5 : 1.25)); bolus.lookAt(p.clone().add(tan));
+  // light up the part of the gut the meal is in
+  if ((hlTick += dt) > 0.3 && S.rc) { hlTick = 0; let best = -9, bd = 1e9; for (const [n, rc] of Object.entries(S.rc)) { if (/Segment|Gallbladder|pancreas|Uncinate/i.test(n)) continue; const d = p.distanceTo(V3(rc.c)); if (d < bd) { bd = d; best = S.regions.indexOf(n); } } GU.uHL.value.x = bd < 6 ? best : -9; }
+  // camera glides with the meal; the user can still orbit and zoom
+  if (S.bolusFollow) { const d = p.clone().sub(controls.target).multiplyScalar(Math.min(1, dt * 2.5)); controls.target.add(d); camera.position.add(d); }
+  // slice follows the meal so it is always on the cut face
+  if (S.cut) { const c = S.cut.kind, v = c === 'ax' ? p.y + 0.9 : c === 'cor' ? p.z + 0.9 : p.x - 0.9; setCut(c, v); }
+  b.onStation?.(b.s, p, i);
+  if (b.s >= 1) { b.onStation?.(1, p, i); stopBolus(); }
+}
 function frame() {
   const dt = Math.min(0.05, clock.getDelta()); S.t += dt; GU.uT.value = S.t; GU.uPeri.value = S.peri;
   if (fly) { const k = clamp((performance.now() - fly.t0) / fly.ms, 0, 1), e = k * k * (3 - 2 * k); controls.target.lerpVectors(fly.a, fly.ta, e); camera.position.lerpVectors(fly.b, fly.pb, e); if (k >= 1) fly = null; }
   stepJet(dt);
-  if (bolus?.visible) {
-    const b = bolus.userData, sp = b.s < 0.07 ? 0.05 : b.s < 0.16 ? 0.02 : b.s < 0.6 ? 0.012 : 0.008;
-    b.s = Math.min(1, b.s + dt * sp * (S.bolusSpeed || 1)); bolus.position.copy(b.curve.getPointAt(b.s)); b.onStation?.(b.s, bolus.position);
-    if (b.s >= 1) stopBolus();
-  }
+  if (bolus?.visible) stepBolus(dt);
   controls.update();
   const nn = S.focusR ? Math.max(0.3, camera.position.distanceTo(controls.target) - S.focusR) : 0.3;
   if (Math.abs(camera.near - nn) > 0.02) { camera.near = nn; camera.updateProjectionMatrix(); }
