@@ -1,0 +1,120 @@
+// Shared switcher for the ANATOMY simulators: a small "Simulators" button that opens a menu to jump between them.
+// Include with <script src="../nav.js" defer></script> (or a copy beside the page). Works on GitHub Pages with relative
+// links; anywhere else it links to the hosted site.
+(() => {
+  if (document.getElementById('simnav')) return;
+  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, herniation'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
+  const SITE = 'https://alexanderstruzyna.github.io/ANATOMY/';
+  SIMS.push(['vascular', '🩸', 'Vessels', 'Arteries, veins, pulses, lines']);
+  SIMS.push(['digestive', '🍽️', 'Digestive', 'GI tract, liver, pancreas']);
+  SIMS.push(['endocrine', '🦋', 'Endocrine', 'Glands, hormones, axes']);
+  SIMS.push(['renal', '🫘', 'Kidneys', 'AKI, electrolytes, dialysis']);
+  SIMS.push(['reproductive', '🤰', 'Reproductive', 'Pregnancy, OB, gyn, urology']);
+  const onPages = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
+  const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
+  const base = onPages && here ? '../' : SITE;
+  const css = `#simnav{position:absolute;top:8px;right:10px;z-index:9999;font:14px system-ui,-apple-system,sans-serif}
+#simnav>button{background:rgba(12,18,24,.92);color:#e6eef4;border:1px solid #3a5566;border-radius:20px;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#simnav.inl{position:relative;top:auto;right:auto;z-index:60;pointer-events:auto}header>#simnav.inl{position:absolute}
+#simnav.left{display:inline-block;margin-top:8px}#simnav.left .m{right:auto;left:0}#simnav.inl>button{padding:5px 11px;font-size:13.5px}
+#simnav .m{display:none;position:absolute;right:0;top:40px;width:250px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;background:rgba(12,18,24,.97);border:1px solid #3a5566;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#simnav.on .m{display:block}#simnav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:#e6eef4;text-decoration:none}
+#simnav a:hover,#simnav a:focus{background:#1c2c38}#simnav a.cur{background:#14394a;outline:1px solid #2bc4e0}#simnav a i{font-style:normal;font-size:22px}
+#simnav a small{display:block;color:#9fb3c2;font-size:12px}#simnav .home{border-top:1px solid #253542;margin-top:4px}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const nav = document.createElement('nav'); nav.id = 'simnav'; nav.setAttribute('aria-label', 'Simulators');
+  const cur = SIMS.find(s => s[0] === here);
+  nav.innerHTML = `<button aria-expanded="false" aria-haspopup="true">${cur ? cur[1] + ' ' : ''}Simulators ▾</button><div class="m">` +
+    SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}</b><small>${sub}</small></span></a>`).join('') +
+    `<a class="home" href="${onPages && here ? '../' : SITE}"><i>🏠</i><span><b>All simulators</b></span></a></div>`;
+  const btn = nav.querySelector('button');
+  btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('on'); btn.setAttribute('aria-expanded', o); };
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('on'); });
+  // sit in the page's own header (or beside the title) so it never covers search boxes, legends or buttons;
+  // a page can choose the spot with a data-simnav element. Without any of these it floats top right as before.
+  const host = document.querySelector('[data-simnav]') || document.querySelector('body > header, .wrap > header') || document.querySelector('.hud h1')?.parentElement;
+  if (host && host.tagName === 'HEADER') {
+    // pinned in the header's top right corner, with the header's text kept clear of it
+    nav.classList.add('inl'); host.appendChild(nav);
+    const cs = getComputedStyle(host); if (cs.position === 'static') host.style.position = 'relative';
+    const pr = parseFloat(cs.paddingRight) || 0, fit = () => { nav.style.right = pr + 'px'; nav.style.top = (parseFloat(cs.paddingTop) || 0) + 'px'; host.style.paddingRight = (pr + nav.offsetWidth + 12) + 'px'; };
+    fit(); addEventListener('resize', () => { host.style.paddingRight = ''; fit(); });
+  }
+  else if (host) { nav.classList.add('inl', 'left'); host.appendChild(nav); }
+  else (document.body || document.documentElement).appendChild(nav);
+  // Always reachable: whenever the menu button above is scrolled away, hidden with its panel, covered or off screen,
+  // a small floating "Simulators" button appears in the top corner and opens the same menu.
+  const fl = document.createElement('button'); fl.id = 'simnavfl'; fl.type = 'button'; fl.title = 'Simulators and home';
+  fl.setAttribute('aria-label', 'Simulators and home'); fl.innerHTML = '🏠 <span>Simulators</span>';
+  const fst = document.createElement('style');
+  fst.textContent = `#simnavfl{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:10000;display:none;
+background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radius:20px;padding:6px 11px;font:13.5px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#simnavfl.on{display:block}@media(max-width:600px){#simnavfl span{display:none}#simnavfl{padding:7px 10px;font-size:16px}}
+#simnav.float{position:fixed!important;top:calc(46px + env(safe-area-inset-top,0px))!important;right:8px!important;left:auto!important;z-index:10001;width:0;height:0}
+#simnav.float>button{display:none}#simnav.float .m{top:0;right:0;left:auto}`;
+  document.head.appendChild(fst); document.body.appendChild(fl);
+  const home = { parent: nav.parentNode, next: nav.nextSibling };
+  const shown = () => {
+    if (nav.classList.contains('float')) return false;
+    const r = btn.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom < 2 || r.top > innerHeight - 2 || r.right < 2 || r.left > innerWidth - 2) return false;
+    const el = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
+    return !!el && (btn.contains(el) || el === btn);
+  };
+  const check = () => { fl.classList.toggle('on', !shown() || nav.classList.contains('float')); };
+  fl.onclick = e => {
+    e.stopPropagation();
+    if (nav.classList.contains('float') && nav.classList.contains('on')) { close(); return; }
+    nav.classList.add('float', 'on'); document.body.appendChild(nav); btn.setAttribute('aria-expanded', true); check();
+  };
+  const close = () => {
+    nav.classList.remove('on'); btn.setAttribute('aria-expanded', false);
+    if (nav.classList.contains('float')) { nav.classList.remove('float'); home.parent.insertBefore(nav, home.next && home.next.parentNode === home.parent ? home.next : null); }
+    check();
+  };
+  document.addEventListener('click', e => { if (!nav.contains(e.target) && e.target !== fl && !fl.contains(e.target)) close(); }, true);
+  addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 800); setTimeout(check, 300);
+})();
+
+// Side panel resizer for every simulator: a visible grip on the left edge of the side panel. Drag it (mouse or finger)
+// to make the panel wider or narrower; double-click or double-tap resets it. Pages with their own #asplit keep theirs,
+// which this makes visible too. Only on layouts where the panel sits beside the 3D view (wide screens).
+(() => {
+  if (window.__panelGrip) return; window.__panelGrip = 1;
+  const st = document.createElement('style');
+  st.textContent = `#pgrip{position:fixed;z-index:9990;width:14px;cursor:col-resize;touch-action:none;display:none;align-items:center;justify-content:center}
+#pgrip i,#asplit::after,body:not(.drawer) .agrip::after{content:"";display:block;width:4px;height:46px;border-radius:3px;background:repeating-linear-gradient(0deg,#5b8fa3 0 3px,transparent 3px 6px);opacity:.75}
+#pgrip:hover i,#pgrip.on i,#asplit:hover::after,body:not(.drawer) .agrip:hover::after{opacity:1;background:repeating-linear-gradient(0deg,#2bc4e0 0 3px,transparent 3px 6px)}
+#pgrip.on{background:rgba(43,196,224,.12)}#asplit{display:flex;align-items:center;justify-content:center}body.float #asplit{display:none}`;
+  document.head.appendChild(st);
+  const own = document.getElementById('asplit');
+  if (own) { own.addEventListener('pointercancel', () => own.dispatchEvent(new PointerEvent('pointerup'))); return; }
+  const key = 'panelW:' + location.pathname;
+  const find = () => { for (const a of document.querySelectorAll('aside')) { const p = a.parentElement; if (p && getComputedStyle(p).display === 'grid' && p.lastElementChild === a) return a; } return null; };
+  let aside = null, grid = null;
+  const g = document.createElement('div'); g.id = 'pgrip'; g.title = 'Drag to resize the panel (double-click to reset)'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i></i>';
+  const cols = () => getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+  // the width goes in a stylesheet rule (not an inline style) so the page's own full-view, hide-panel and phone layouts still win
+  const rule = document.createElement('style'); document.head.appendChild(rule); let W = 0;
+  const apply = w => { W = Math.round(w); rule.textContent = `@media (min-width:961px){.__pw{grid-template-columns:minmax(0,1fr) ${W}px}}`; grid.classList.add('__pw'); dispatchEvent(new Event('resize')); };
+  const recheck = () => { if (!grid || !W) return; grid.classList.remove('__pw'); const two = cols() === 2; if (two) grid.classList.add('__pw'); };
+  const place = () => {
+    aside = aside && aside.isConnected ? aside : find(); if (!aside) { g.style.display = 'none'; return; } grid = aside.parentElement;
+    const r = aside.getBoundingClientRect(), vis = !aside.querySelector('.agrip') && r.width > 120 && r.height > 120 && getComputedStyle(aside).display !== 'none' && cols() === 2 && innerWidth > 760;
+    if (!vis) { g.style.display = 'none'; return; }
+    const top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight);
+    Object.assign(g.style, {display:'flex', left:(r.left - 13) + 'px', top:top + 'px', height:Math.max(40, bot - top) + 'px'});
+  };
+  const init = () => { if (!document.body) return setTimeout(init, 100); document.body.appendChild(g);
+    aside = find(); if (aside) { grid = aside.parentElement; const s = +localStorage.getItem(key); if (s > 200 && cols() === 2 && innerWidth > 760) apply(Math.min(s, innerWidth * 0.65)); }
+    place(); };
+  let d = null;
+  g.addEventListener('pointerdown', e => { if (!aside) return; d = {x:e.clientX, w:aside.getBoundingClientRect().width}; g.classList.add('on'); try { g.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+  g.addEventListener('pointermove', e => { if (!d) return; const w = Math.max(260, Math.min(innerWidth * 0.65, d.w - (e.clientX - d.x))); apply(w); place(); });
+  const end = () => { if (!d) return; d = null; g.classList.remove('on'); localStorage.setItem(key, Math.round(aside.getBoundingClientRect().width)); place(); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end); g.addEventListener('lostpointercapture', end);
+  g.addEventListener('dblclick', () => { if (!grid) return; W = 0; grid.classList.remove('__pw'); rule.textContent = ''; localStorage.removeItem(key); dispatchEvent(new Event('resize')); setTimeout(place, 50); });
+  addEventListener('resize', e => { if (e.isTrusted) recheck(); requestAnimationFrame(place); }); addEventListener('scroll', place, true); setInterval(place, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

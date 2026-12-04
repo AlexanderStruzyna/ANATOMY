@@ -1,8 +1,8 @@
 // Animated physical exam tests. Each test moves real bones around a joint pivot (the drawn ligaments, nerves and
 // vessels stretch with them) and can be played as a normal or a positive result, with a card explaining how to do
 // the test and what a positive result means. Movements are simplified teaching animations.
-import * as C from './core.js?v=25';
-import * as FX from './fx.js?v=25';
+import * as C from './core.js?v=26';
+import * as FX from './fx.js?v=26';
 const {THREE, S} = C;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const $ = s => document.querySelector(s);

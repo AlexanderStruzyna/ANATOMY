@@ -1,0 +1,210 @@
+// Real clinical images from open-access articles (NLM Open-i, PubMed Central), each with its source and licence.
+// IMG: by case id. IMGP: by info-card key.
+export const IMG = {
+ "pph": {
+  "src": "img/pph.jpg",
+  "cap": "Balloon tamponade inside the uterus controlling postpartum haemorrhage",
+  "credit": "Ida A et al., Case reports in obstetrics and gynecology 2015, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4410535"
+ },
+ "previa": {
+  "src": "img/previa.jpg",
+  "cap": "Ultrasound: anterior placenta previa over a previous caesarean scar",
+  "credit": "Adu-Bredu T et al., Ultrasound in obstetrics & gynecology : the official journal of the International Society of Ultrasound in Obstetrics and Gynecology 2024, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11693827"
+ },
+ "hellp": {
+  "src": "img/hellp.jpg",
+  "cap": "CT after delivery: right subcapsular liver haematoma (HELLP syndrome)",
+  "credit": "Villart A et al., Case reports in women's health 2023, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10637892"
+ },
+ "rupture": {
+  "src": "img/rupture.jpg",
+  "cap": "Laparotomy: complete transverse rupture of the lower uterine segment",
+  "credit": "Belay SA et al., Journal of surgical case reports 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12008114"
+ },
+ "cordprolapse": {
+  "src": "img/cordprolapse.jpg",
+  "cap": "Ultrasound: umbilical cord lying below the presenting part (cord prolapse/presentation)",
+  "credit": "Cueto CA et al., Cureus 2022, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9629656"
+ },
+ "inversion": {
+  "src": "img/inversion.jpg",
+  "cap": "Complete uterine inversion with the placenta still attached to the fundus",
+  "credit": "Thiam M et al., The Pan African medical journal 2015, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4769814"
+ },
+ "accreta": {
+  "src": "img/accreta.jpg",
+  "cap": "Hysterectomy specimen: placenta percreta growing through the uterine wall",
+  "credit": "Pan XY et al., Chinese medical journal 2015, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4717972"
+ },
+ "mole": {
+  "src": "img/mole.jpg",
+  "cap": "Ultrasound: complete hydatidiform mole, cavity filled with multiple cystic spaces (\"snowstorm\")",
+  "credit": "Braga A et al., Diagnostics (Basel, Switzerland) 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12386084"
+ },
+ "ectopic": {
+  "src": "img/ectopic.jpg",
+  "cap": "Ultrasound: mass in the left fallopian tube consistent with ectopic pregnancy",
+  "credit": "Fei H et al., International journal of women's health 2024, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11129747"
+ },
+ "ectstable": {
+  "src": "img/ectstable.jpg",
+  "cap": "Transvaginal ultrasound: gestational sac in the left tube beside the ovary",
+  "credit": "Waheed H et al., Radiology case reports 2022, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8904177"
+ },
+ "miscarriage": {
+  "src": "img/miscarriage.jpg",
+  "cap": "Ultrasound: heterogeneous retained products of conception in the endometrial cavity",
+  "credit": "Torres FBO et al., Cureus 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12717670"
+ },
+ "ovtorsion": {
+  "src": "img/ovtorsion.jpg",
+  "cap": "CT: whirlpool sign of the twisted ovarian pedicle (ovarian torsion)",
+  "credit": "Livingston JK et al., Clinical practice and cases in emergency medicine 2021, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8610478"
+ },
+ "toa": {
+  "src": "img/toa.jpg",
+  "cap": "Tubo-ovarian abscess at surgery, before and after drainage",
+  "credit": "Gudu W et al., Journal of ovarian research 2018, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6249878"
+ },
+ "endometriosis": {
+  "src": "img/endometriosis.jpg",
+  "cap": "Ultrasound: unilocular cyst with ground-glass echoes, typical of an endometrioma",
+  "credit": "Van Holsbeke C et al., Facts, views & vision in ObGyn 2009, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4251283"
+ },
+ "pcos": {
+  "src": "img/pcos.jpg",
+  "cap": "Ultrasound: polycystic ovarian morphology with many small peripheral follicles",
+  "credit": "Giménez-Peralta I et al., Frontiers in endocrinology 2022, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9478114"
+ },
+ "ovca": {
+  "src": "img/ovca.jpg",
+  "cap": "CT: large pelvic ovarian mass",
+  "credit": "Mhand M et al., Annals of medicine and surgery (2012) 2022, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9486698"
+ },
+ "prolapse": {
+  "src": "img/prolapse.jpg",
+  "cap": "Uterine procidentia: the uterus and an ulcerated cervix lie outside the introitus (here with a cervical tumour)",
+  "credit": "Dawkins JC et al., Gynecologic oncology reports 2018, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6106706"
+ },
+ "syphilis": {
+  "src": "img/syphilis.jpg",
+  "cap": "Primary syphilis: painless chancre",
+  "credit": "Kaur R et al., Indian journal of sexually transmitted diseases and AIDS 2023, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10343136"
+ },
+ "brca": {
+  "src": "img/brca.jpg",
+  "cap": "Breast ultrasound: irregular mass with indistinct margins (carcinoma)",
+  "credit": "Harada TL et al., European journal of radiology open 2019, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6796500"
+ },
+ "ttorsion": {
+  "src": "img/ttorsion.jpg",
+  "cap": "CT: enlarged right spermatic cord and reduced testicular enhancement from torsion",
+  "credit": "Alrabeeah K et al., Journal of surgical case reports 2017, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5534010"
+ },
+ "epididymitis": {
+  "src": "img/epididymitis.jpg",
+  "cap": "Doppler ultrasound: enlarged, hypervascular left epididymis (epididymitis)",
+  "credit": "Phong K et al., Radiology case reports 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11787552"
+ },
+ "tca": {
+  "src": "img/tca.jpg",
+  "cap": "Ultrasound: hypoechoic mass in the right testis, normal left testis",
+  "credit": "Mayne KJ et al., Journal of medical case reports 2021, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8289448"
+ },
+ "varicocele": {
+  "src": "img/varicocele.jpg",
+  "cap": "Colour Doppler: dilated pampiniform veins around the left testis (varicocele)",
+  "credit": "Ravikanth R et al., Journal of medical ultrasound 2018, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6314089"
+ },
+ "hernia": {
+  "src": "img/hernia.jpg",
+  "cap": "CT: incarcerated left inguinal hernia",
+  "credit": "Sabra H et al., International journal of surgery case reports 2020, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7298337"
+ },
+ "prostatitis": {
+  "src": "img/prostatitis.jpg",
+  "cap": "CT: prostatic abscess",
+  "credit": "Hafiani H et al., BMC urology 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12023537"
+ },
+ "fournier": {
+  "src": "img/fournier.jpg",
+  "cap": "Fournier gangrene of the scrotum at emergency debridement",
+  "credit": "Makino Y et al., Plastic and reconstructive surgery. Global open 2020, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7544251"
+ },
+ "paraphimosis": {
+  "src": "img/paraphimosis.jpg",
+  "cap": "Paraphimosis: retracted foreskin trapped behind the glans with distal swelling",
+  "credit": "Kessler CS et al., The western journal of emergency medicine 2009, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2791735"
+ },
+ "urethral": {
+  "src": "img/urethral.jpg",
+  "cap": "Retrograde urethrogram: penile urethral stricture",
+  "credit": "Choudhury S et al., Turkish journal of urology 2022, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9730260"
+ },
+ "penfx": {
+  "src": "img/penfx.jpg",
+  "cap": "Surgery for penile fracture: repair of the tear in the corpus cavernosum",
+  "credit": "Lachkar S et al., IJU case reports 2024, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11531884"
+ },
+ "dystocia": {
+  "src": "img/dystocia.jpg",
+  "cap": "Brachial plexus (Erb) palsy in an infant after a difficult shoulder delivery",
+  "credit": "Nath RK et al., Case reports in surgery 2014, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4258343"
+ },
+ "ptl": {
+  "src": "img/ptl.jpg",
+  "cap": "Transvaginal ultrasound: short cervix (10.4 mm), a strong predictor of preterm birth",
+  "credit": "Abdullah ZHA et al., PloS one 2022, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8791481"
+ },
+ "labour": {
+  "src": "img/labour.jpg",
+  "cap": "Transvaginal ultrasound: measuring cervical length",
+  "credit": "Peixoto AB et al., Obstetrics & gynecology science 2016, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4958676"
+ },
+ "infert": {
+  "src": "img/infert.jpg",
+  "cap": "Hysterosalpingogram: bilateral tubal blockage",
+  "credit": "Authors, Cureus, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10993101"
+ },
+ "pid": {
+  "src": "img/pid.jpg",
+  "cap": "Transvaginal ultrasound: hydrosalpinx beside the left ovary, a late result of PID",
+  "credit": "Na ED et al., Clinical and experimental reproductive medicine 2012, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3548078"
+ }
+};
+const PK = {ovary:'pcos', tube:'ectstable', placenta:'previa', testis:'tca', epid:'epididymitis', breast:'brca', cervix:'labour', cord:'varicocele'};
+export const IMGP = Object.fromEntries(Object.entries(PK).filter(([, c]) => IMG[c]).map(([k, c]) => [k, IMG[c]]));
