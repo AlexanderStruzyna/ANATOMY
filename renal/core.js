@@ -1,0 +1,498 @@
+// Core viewer for the kidney and urinary simulator. Four levels share one renderer:
+//   body    - BodyParts3D skeleton, posterior abdominal wall, kidneys in their fat and fascia, adrenals, ureters, bladder,
+//             urethra, prostate, aorta, IVC and their branches (renal.bin)
+//   kidney  - a procedural right kidney cut in the coronal plane: cortex with columns, 15 pyramids, papillae, minor and
+//             major calyces, pelvis, ureter, sinus fat and the arterial/venous tree down to the interlobular vessels
+//   bladder - the male bladder outlet cut through the trigone: detrusor, ureteric orifices, bladder neck, prostate zones,
+//             verumontanum, ejaculatory ducts, external sphincter
+//   nephron - one juxtamedullary nephron with its blood supply (nephron.js)
+// Case visuals (pale ATN cortex, pyelonephritis, infarcts, cysts, stones, hydronephrosis, BPH, distended bladder,
+// devices) are driven by setVis().
+import * as THREE from './three.module.min.js';
+import {OrbitControls} from './OrbitControls.js?v=1';
+export {THREE};
+
+export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
+export const LAYERS = [
+  {id:'skin', name:'Skin', on:false}, {id:'bone', name:'Skeleton', on:true}, {id:'muscle', name:'Back and abdominal wall muscles', on:false},
+  {id:'organ', name:'Liver, spleen, bowel, pancreas', on:false}, {id:'fat', name:'Perirenal fat and Gerota\'s fascia', on:false},
+  {id:'uro', name:'Kidneys, ureters, bladder, urethra', on:true}, {id:'adr', name:'Adrenal glands', on:true}, {id:'repro', name:'Prostate, seminal vesicles, testes', on:true},
+  {id:'art', name:'Arteries', on:true}, {id:'vein', name:'Veins', on:true}, {id:'dev', name:'Lines, catheters and devices', on:true}];
+for (const l of LAYERS) S.layer[l.id] = l.on;
+export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
+export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+let renderer, scene, camera, controls, stage, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
+export const G = {};
+export const get = () => ({renderer, scene, camera, controls});
+
+// ---------------- shared uniforms ----------------
+export const U = {uT:{value:0}, uPale:{value:0}, uCong:{value:0}, uScar:{value:0}, uPyelo:{value:0}, uInf:{value:0}, uInfA:{value:new THREE.Vector2(0.4, 1.2)},
+  uNecro:{value:0}, uGn:{value:0}, uHl:{value:0}, uUrine:{value:new THREE.Color(0xe8c84a)}, uUrineA:{value:0.55}, uOx:{value:0},
+  uAp:{value:Array.from({length:15}, () => new THREE.Vector3())}, uAx:{value:Array.from({length:15}, () => new THREE.Vector3(0, 1, 0))}, uSkinA:{value:1}};
+const NOISE = `
+float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
+float cells(vec3 p){ vec3 i=floor(p), f=fract(p); float d=1.0; for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z); vec3 o=vec3(hsh(i+g),hsh(i+g+7.1),hsh(i+g+3.3)); d=min(d,length(g+o-f)); } return d; }`;
+// kind-specific surface shading. Local (object) position vL is used so close-ups shade the same wherever they sit.
+const SHADE = {
+  kidney:`float n=fbm(vL*3.0); col*=0.86+0.22*n;
+    float pet=step(0.93,hsh(floor(vL*14.0))); col=mix(col,vec3(0.45,0.03,0.04),pet*uGn*0.9);
+    col=mix(col,vec3(0.86,0.72,0.62),uPale*0.45); col=mix(col,vec3(0.22,0.05,0.2),uCong*0.65);
+    float ab=smoothstep(0.78,0.9,fbm(vL*1.7+2.0)); col=mix(col,vec3(0.93,0.86,0.55),ab*uPyelo*0.9);
+    float gr=smoothstep(0.35,0.7,cells(vL*2.4)); col*=1.0-uScar*0.35*gr; col=mix(col,vec3(0.62,0.5,0.45),uScar*0.35);`,
+  cortex:`float n=fbm(vL*5.0); col*=0.84+0.26*n;
+    float gl=smoothstep(0.16,0.07,cells(vL*7.5)); col=mix(col,vec3(0.62,0.05,0.06),gl*0.55*(1.0-uPale*0.6));
+    float pet=step(0.94,hsh(floor(vL*22.0))); col=mix(col,vec3(0.4,0.02,0.03),pet*uGn);
+    col=mix(col,vec3(0.88,0.76,0.66),uPale*0.6); col=mix(col,vec3(0.25,0.05,0.22),uCong*0.6);
+    float ab=smoothstep(0.74,0.86,fbm(vL*2.2+5.0)); col=mix(col,vec3(0.95,0.88,0.5),ab*uPyelo);
+    float ang=atan(vL.y,vL.x-0.3); float wedge=smoothstep(0.02,0.0,abs(ang-uInfA.x)-uInfA.y*0.5);
+    col=mix(col,vec3(0.9,0.82,0.62),wedge*uInf); col=mix(col,vec3(0.55,0.05,0.05),uInf*wedge*(1.0-smoothstep(0.0,0.06,abs(abs(ang-uInfA.x)-uInfA.y*0.5)))*0.0);
+    float gr=smoothstep(0.35,0.7,cells(vL*3.0)); col*=1.0-uScar*0.3*gr; col=mix(col,vec3(0.6,0.48,0.44),uScar*0.3);`,
+  med:`vec3 A=uAp[int(vPy+0.5)], X=uAx[int(vPy+0.5)]; vec3 w=vL-A; float t=dot(w,X); vec3 r=w-t*X;
+    vec3 e1=normalize(abs(X.z)<0.9?cross(X,vec3(0,0,1)):cross(X,vec3(1,0,0))); vec3 e2=cross(X,e1);
+    float an=atan(dot(r,e2),dot(r,e1)); float st=0.5+0.5*sin(an*34.0+fbm(vL*6.0)*2.0);
+    col*=0.82+0.28*st; col*=0.9+0.15*fbm(vL*4.0);
+    col=mix(col,vec3(0.3,0.04,0.12),uPale*0.45+uCong*0.5);
+    float ab=smoothstep(0.7,0.9,st*fbm(vL*3.0+1.0)*1.8); col=mix(col,vec3(0.95,0.9,0.55),ab*uPyelo*0.8);
+    float ang=atan(vL.y,vL.x-0.3); float wedge=smoothstep(0.02,0.0,abs(ang-uInfA.x)-uInfA.y*0.5); col=mix(col,vec3(0.86,0.78,0.6),wedge*uInf*0.9);`,
+  pap:`vec3 A=uAp[int(vPy+0.5)]; float d=length(vL-A); col*=0.88+0.16*fbm(vL*6.0);
+    col=mix(col,vec3(0.12,0.08,0.06),uNecro*smoothstep(0.55,0.15,d));`,
+  cal:`col*=0.9+0.12*fbm(vL*6.0);`,
+  fat:`float lob=smoothstep(0.2,0.5,cells(vL*4.5)); col*=0.85+0.2*lob;`,
+  skin:`col*=0.93+0.1*fbm(vW*2.2);`, bone:`col*=0.9+0.14*fbm(vW*4.0);`, organ:`col*=0.85+0.25*fbm(vW*3.0);`,
+  muscle:`float f=0.5+0.5*sin(dot(vW,vec3(0.4,3.0,0.3))*5.0+fbm(vW*2.0)*3.0); col*=0.78+0.22*f;`,
+  bladder:`float rg=fbm(vL*2.6); col*=0.82+0.3*rg;`, prost:`col*=0.85+0.2*fbm(vL*4.0); float g=smoothstep(0.2,0.05,cells(vL*5.0)); col=mix(col,col*1.2,g*0.5);`, plain:''};
+function smat(kind, params) {
+  const m = new THREE.MeshPhysicalMaterial(params);
+  const med = kind === 'med' || kind === 'pap';
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vL;' + (med ? '\nattribute float aPy; varying float vPy;' : ''))
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position;' + (med ? ' vPy = aPy;' : ''))
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vW; varying vec3 vL; ${med ? 'varying float vPy;' : ''} uniform float uT,uPale,uCong,uScar,uPyelo,uInf,uNecro,uGn,uHl; uniform vec2 uInfA; uniform vec3 uAp[15]; uniform vec3 uAx[15];` + NOISE)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{ vec3 col = diffuseColor.rgb; ${SHADE[kind] || ''} diffuseColor.rgb = col; }`);
+  };
+  m.customProgramCacheKey = () => 'ren-' + kind + (params.side === THREE.DoubleSide ? 'd' : '');
+  return m;
+}
+// a kidney in the body gets its own copy of the disease uniforms so each side can differ
+function kidMat(col) {
+  const u = {uPale:{value:0}, uCong:{value:0}, uScar:{value:0}, uPyelo:{value:0}, uGn:{value:0}};
+  const m = new THREE.MeshPhysicalMaterial({color:col, roughness:0.38, clearcoat:0.55, clearcoatRoughness:0.3, transparent:true, opacity:1});
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U, u);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vL; uniform float uT,uPale,uCong,uScar,uPyelo,uGn;' + NOISE)
+      .replace('#include <color_fragment>', `#include <color_fragment>\n{ vec3 col = diffuseColor.rgb; ${SHADE.kidney} diffuseColor.rgb = col; }`);
+  };
+  m.customProgramCacheKey = () => 'ren-kidbody'; m.userData.u = u; return m;
+}
+const MAT = {};
+function mats() {
+  MAT.skin = smat('skin', {color:0xd9a88c, roughness:0.62, sheen:0.4, sheenColor:new THREE.Color(0xffd0c0), transparent:true, opacity:0.42, depthWrite:false});
+  MAT.bone = smat('bone', {color:0xe3d8c0, roughness:0.68, transparent:true, opacity:0.38, depthWrite:false});
+  MAT.cart = smat('bone', {color:0xb5c2bc, roughness:0.45, transparent:true, opacity:0.45, depthWrite:false});
+  MAT.muscle = smat('muscle', {color:0x9c3a32, roughness:0.55, clearcoat:0.2, transparent:true, opacity:0.5, depthWrite:false});
+  MAT.organ = smat('organ', {color:0xa65a4e, roughness:0.45, clearcoat:0.3, transparent:true, opacity:0.28, depthWrite:false});
+  MAT.pfat = smat('fat', {color:0xf2d27a, roughness:0.55, transparent:true, opacity:0.32, depthWrite:false});
+  MAT.gerota = new THREE.MeshPhysicalMaterial({color:0xdfe6ea, roughness:0.3, transparent:true, opacity:0.16, depthWrite:false, side:THREE.DoubleSide});
+  MAT.art = new THREE.MeshPhysicalMaterial({color:0xb3170f, roughness:0.3, clearcoat:0.7});
+  MAT.vein = new THREE.MeshPhysicalMaterial({color:0x3b2a7a, roughness:0.32, clearcoat:0.6});
+  MAT.pvein = new THREE.MeshPhysicalMaterial({color:0x6b3a6a, roughness:0.35, clearcoat:0.6});
+  MAT.ureter = smat('cal', {color:0xe8c6a8, roughness:0.35, clearcoat:0.5, transparent:true, opacity:1});
+  MAT.bladder = smat('bladder', {color:0xe5b9a0, roughness:0.42, clearcoat:0.45, transparent:true, opacity:0.8, depthWrite:false});
+  MAT.prostate = smat('prost', {color:0xc98a6c, roughness:0.5, clearcoat:0.3});
+  MAT.adr = smat('organ', {color:0xd9a441, roughness:0.45, clearcoat:0.35});
+  MAT.repro = smat('organ', {color:0xd6a28e, roughness:0.45, clearcoat:0.3});
+  // close-ups
+  MAT.kcortex = smat('cortex', {color:0x9c3a2c, roughness:0.5, clearcoat:0.35, clearcoatRoughness:0.4});
+  MAT.kmed = smat('med', {color:0x7a1f22, roughness:0.48, clearcoat:0.35});
+  MAT.kpap = smat('pap', {color:0xc5736a, roughness:0.45, clearcoat:0.4});
+  MAT.kcal = smat('cal', {color:0xf0d6c4, roughness:0.32, clearcoat:0.7});
+  MAT.kcalw = smat('cal', {color:0xead0bc, roughness:0.32, clearcoat:0.7});
+  MAT.kurine = new THREE.MeshPhysicalMaterial({color:0xe8c84a, roughness:0.08, clearcoat:1, transparent:true, opacity:0.55, depthWrite:false});
+  MAT.kfat = smat('fat', {color:0xf0cd6a, roughness:0.5, clearcoat:0.3, transparent:true, opacity:0.5, depthWrite:false});
+  MAT.kcaps = smat('kidney', {color:0x8e3328, roughness:0.32, clearcoat:0.75, clearcoatRoughness:0.25, transparent:true, opacity:1});
+  MAT.kart = new THREE.MeshPhysicalMaterial({color:0xd0201a, roughness:0.3, clearcoat:0.7});
+  MAT.kvein = new THREE.MeshPhysicalMaterial({color:0x3a3a9a, roughness:0.3, clearcoat:0.7});
+  MAT.bwall = smat('bladder', {color:0xe0a990, roughness:0.45, clearcoat:0.5, side:THREE.DoubleSide});
+  MAT.btrig = smat('plain', {color:0xf2c8b6, roughness:0.25, clearcoat:0.8});
+  MAT.bneck = smat('muscle', {color:0xb04a40, roughness:0.45, clearcoat:0.3});
+  MAT.ptz = smat('prost', {color:0xd9a37e, roughness:0.5, clearcoat:0.3});
+  MAT.pcz = smat('prost', {color:0xb77d6a, roughness:0.5, clearcoat:0.3});
+  MAT.ppz = smat('prost', {color:0xc8917a, roughness:0.5, clearcoat:0.3});
+  MAT.pafs = smat('muscle', {color:0xa85a50, roughness:0.5});
+  MAT.bsph = smat('muscle', {color:0xa0322c, roughness:0.45, clearcoat:0.3});
+  MAT.bsv = smat('organ', {color:0xd8b08e, roughness:0.4, clearcoat:0.4});
+  MAT.bveru = smat('plain', {color:0xf0b0a0, roughness:0.3, clearcoat:0.6});
+  MAT.bejd = new THREE.MeshPhysicalMaterial({color:0xf5e6c8, roughness:0.4});
+  MAT.burine = new THREE.MeshPhysicalMaterial({color:0xe8c84a, roughness:0.05, clearcoat:1, transparent:true, opacity:0.1, depthWrite:false});
+  MAT.dev = new THREE.MeshPhysicalMaterial({color:0xf3f6f8, roughness:0.3, clearcoat:0.8});
+  MAT.devY = new THREE.MeshPhysicalMaterial({color:0xffd24a, roughness:0.35, clearcoat:0.6});
+  MAT.devB = new THREE.MeshPhysicalMaterial({color:0x58b7ff, roughness:0.35, clearcoat:0.6});
+  MAT.devR = new THREE.MeshPhysicalMaterial({color:0xff5b4a, roughness:0.35, clearcoat:0.6});
+  MAT.balloon = new THREE.MeshPhysicalMaterial({color:0xcfe9ff, roughness:0.15, clearcoat:1, transparent:true, opacity:0.75});
+  MAT.cyst = new THREE.MeshPhysicalMaterial({color:0xd9d2a6, roughness:0.08, clearcoat:1, transparent:true, opacity:0.8, side:THREE.DoubleSide});
+  MAT.tumor = smat('organ', {color:0xe0b24a, roughness:0.6});
+  MAT.clot = smat('organ', {color:0x4a0a0c, roughness:0.75});
+  MAT.hl = new THREE.MeshBasicMaterial({color:0x2bc4e0, transparent:true, opacity:0.35, depthWrite:false});
+}
+const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:'organ', pfat:'fat', gerota:'fat', art:'art', vein:'vein', pvein:'vein'};
+
+// ---------------- setup ----------------
+export function init(el) {
+  stage = el;
+  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  el.prepend(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(32, 1, 0.05, 2000); camera.position.set(0, 100, 140);
+  controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 98, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  controls.minDistance = 0.5; controls.maxDistance = 600; controls.zoomToCursor = true;
+  const es = new THREE.Scene(), dome = new THREE.SphereGeometry(50, 32, 16), cols = [];
+  for (let i = 0; i < dome.attributes.position.count; i++) { const y = dome.attributes.position.getY(i) / 50, c = 0.06 + 0.32 * Math.max(0, y) ** 1.5; cols.push(c * 1.02, c, c * 0.97); }
+  dome.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  es.add(new THREE.Mesh(dome, new THREE.MeshBasicMaterial({side:THREE.BackSide, vertexColors:true})));
+  for (const [x, y, z, w, h, k] of [[0, 30, 30, 40, 14, 2.4], [-38, 12, -10, 10, 30, 1.2], [36, 8, 12, 12, 26, 0.9]]) {
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(k, k * 0.97, k * 0.92), side:THREE.DoubleSide})); b.position.set(x, y, z); b.lookAt(0, 0, 0); es.add(b);
+  }
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
+  const bc = document.createElement('canvas'); bc.width = bc.height = 256; const bg = bc.getContext('2d'), gr = bg.createRadialGradient(128, 110, 10, 128, 128, 190);
+  gr.addColorStop(0, '#1d2731'); gr.addColorStop(0.55, '#10161d'); gr.addColorStop(1, '#06080b'); bg.fillStyle = gr; bg.fillRect(0, 0, 256, 256);
+  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 0.8));
+  const key = new THREE.DirectionalLight(0xfff3e6, 1.8); key.position.set(80, 160, 200); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xbcd2ff, 1.0); rim.position.set(-120, 120, -160); scene.add(rim);
+  const head = new THREE.DirectionalLight(0xffffff, 0.8); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
+  for (const k of ['body', 'kidney', 'kidneyH', 'bladder', 'nephron', 'dev']) { G[k] = new THREE.Group(); G[k].name = k; scene.add(G[k]); }
+  mats();
+  new ResizeObserver(resize).observe(el); resize();
+  renderer.setAnimationLoop(frame);
+  hookPick();
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 42 : 32; camera.updateProjectionMatrix();
+}
+
+// ---------------- loading ----------------
+export async function load(onProgress) {
+  const meta = await (await fetch('meta.json?v=1')).json(); S.meta = meta;
+  let res = null;
+  try { res = await fetch('renal.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+  if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
+    onProgress(0.2); const b64 = (await import('./renalbin.js')).default; onProgress(0.6);
+    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+  }
+  const total = +res.headers.get('content-length') || 4923386; let buf;
+  if (res.body && res.body.getReader) {
+    const rd = res.body.getReader(), chunks = []; let got = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
+    buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
+  } else buf = await res.arrayBuffer();
+  let off = 0;
+  for (const p of meta.parts) {
+    const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6;
+    const idx = new Uint16Array(buf.slice(off, off + p.t * 6)); off += p.t * 6;
+    let attr = null; if (p.a) { attr = new Uint8Array(buf.slice(off, off + p.v * p.a)); off += p.v * p.a; if (off % 2) off++; }
+    const pos = new Float32Array(p.v * 3), s = [0, 1, 2].map(k => (p.hi[k] - p.lo[k]) / 65535);
+    for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.lo[k] + q[i * 3 + k] * s[k];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    if (attr) g.setAttribute('aPy', new THREE.BufferAttribute(Float32Array.from(attr), 1));
+    g.computeVertexNormals(); g.computeBoundingBox();
+    const part = {...p, geo:g}; S.parts.push(part); S.byId[p.id] = part; if (p.k) S.byK[p.k] = part;
+  }
+  meta.kid.pyr.forEach((P, i) => { U.uAp.value[i].fromArray(P.apex); U.uAx.value[i].fromArray(P.d); });
+  build(); onProgress(1);
+  applyLayers(); setLevel('body', true); emit('loaded');
+}
+const URO_MAT = {ureR:'ureter', ureL:'ureter', bladder:'bladder', urethra:'ureter', prostate:'prostate', svR:'repro', svL:'repro', adrR:'adr', adrL:'adr', tesR:'repro', tesL:'repro'};
+const URO_LAYER = {adrR:'adr', adrL:'adr', prostate:'repro', svR:'repro', svL:'repro', tesR:'repro', tesL:'repro'};
+function build() {
+  for (const p of S.parts) {
+    let m, grp = G.body, layer = LAYER_OF[p.c];
+    if (p.kz) { grp = p.kz === 'normal' ? G.kidney : p.kz === 'hydro' ? G.kidneyH : G.bladder; m = MAT[p.c]; layer = null; }
+    else if (p.c === 'uro') {
+      if (p.k === 'kidR' || p.k === 'kidL') { m = kidMat(0x8e3328); p.kmat = m; }
+      else m = MAT[URO_MAT[p.k]];
+      layer = URO_LAYER[p.k] || 'uro';
+    } else m = MAT[p.c];
+    if (!m) continue;
+    const mesh = new THREE.Mesh(p.geo, m); mesh.userData.part = p; p.mesh = mesh; p.layer = layer;
+    if (p.c === 'skin') mesh.renderOrder = 6; else if (p.c === 'gerota' || p.c === 'pfat') mesh.renderOrder = 5; else if (p.c === 'organ' || p.c === 'muscle') mesh.renderOrder = 4;
+    else if (p.c === 'kurine' || p.c === 'burine') mesh.renderOrder = 3; else if (p.c === 'kfat') mesh.renderOrder = 2;
+    if (p.k === 'bladder') mesh.renderOrder = 3;
+    grp.add(mesh);
+  }
+  // kidneys in the body: anatomical centre (for scaling) and the ureter centre lines (for stones and stents)
+  for (const k of ['kidR', 'kidL', 'bladder', 'prostate']) { const p = S.byK[k]; if (p) { p.c0 = p.geo.boundingBox.getCenter(new THREE.Vector3()); } }
+  S.ureLine = {R:centreLine(S.byK.ureR), L:centreLine(S.byK.ureL)};
+  S.urethraLine = centreLine(S.byK.urethra, true);
+  G.kidney.userData.home = {t:[-0.3, -0.4, 0], d:17}; G.kidneyH.userData.home = G.kidney.userData.home; G.bladder.userData.home = {t:[0, -0.6, 0], d:19};
+}
+// centre line of a tubular mesh: mean of vertices in slices along its long (vertical) axis, top first
+function centreLine(p, byLen) {
+  if (!p) return [];
+  const a = p.geo.attributes.position.array, n = a.length / 3, b = p.geo.boundingBox, bins = 28, acc = Array.from({length:bins}, () => [0, 0, 0, 0]);
+  for (let i = 0; i < n; i++) { const y = a[i * 3 + 1]; const k = clamp(Math.floor((b.max.y - y) / (b.max.y - b.min.y + 1e-6) * bins), 0, bins - 1); acc[k][0] += a[i * 3]; acc[k][1] += y; acc[k][2] += a[i * 3 + 2]; acc[k][3]++; }
+  return acc.filter(c => c[3]).map(c => new THREE.Vector3(c[0] / c[3], c[1] / c[3], c[2] / c[3]));
+}
+export function along(line, u) { if (!line.length) return new THREE.Vector3(); const f = clamp(u, 0, 1) * (line.length - 1), i = Math.floor(f), j = Math.min(i + 1, line.length - 1); return line[i].clone().lerp(line[j], f - i); }
+
+// ---------------- layers and levels ----------------
+export function setLayer(id, v) { S.layer[id] = v; applyLayers(); }
+export function applyLayers() {
+  for (const p of S.parts) if (p.mesh && !p.kz) p.mesh.visible = !!S.layer[p.layer];
+  G.dev.visible = S.layer.dev;
+  // kidney close-up options
+  for (const g of [G.kidney, G.kidneyH]) g.children.forEach(m => {
+    const c = m.userData.part?.c; if (!c) return;
+    if (c === 'kcaps') m.visible = !S.kidCut;
+    else if (c === 'kart' || c === 'kvein') m.visible = S.kidVes;
+    else if (c === 'kfat') m.visible = S.kidFat && S.kidCut;
+    else if (c === 'kcalw') m.visible = true;
+    else m.visible = S.kidCut;
+  });
+  if (S.cl) for (const o of S.cl) o.visible = S.kidCut || o.userData.always;
+  emit('layers');
+}
+export const LEVELS = {body:'Whole body', kidney:'Kidney cut open', bladder:'Bladder and prostate', nephron:'Nephron'};
+export function setLevel(l, snap) {
+  S.level = l;
+  G.body.visible = G.dev.visible = l === 'body'; if (l === 'body') G.dev.visible = S.layer.dev;
+  G.kidney.visible = l === 'kidney' && !S.hydroView; G.kidneyH.visible = l === 'kidney' && S.hydroView;
+  G.bladder.visible = l === 'bladder'; G.nephron.visible = l === 'nephron';
+  if (S.clG) S.clG.visible = l === 'kidney';
+  controls.minDistance = l === 'body' ? 3 : 0.3;
+  home(snap); emit('level', l);
+}
+export function setHydro(v) { S.hydroView = v; if (S.level === 'kidney') setLevel('kidney', true); }
+export const VIEWS = {
+  body:[['Front', [0, 96, 8], [0, 0, 1], 70], ['Back', [0, 100, 6], [0, 0, -1], 62], ['Right flank', [-4, 104, 7], [-1, 0, 0.15], 40], ['Kidneys', [0, 105, 7], [0, 0.05, 1], 30],
+    ['From behind (surgeon)', [-2, 105, 6], [0, 0.25, -1], 30], ['Pelvis', [0, 80, 10], [0, 0.15, 1], 26], ['Top down', [0, 100, 8], [0, 1, 0.05], 55]],
+  kidney:[['Cut face', [-0.3, -0.4, 0], [0, 0, 1], 17], ['Hilum', [-3, 0, 0], [-1, 0, 0.35], 11], ['Upper pole', [0, 3.2, 0], [0.1, 0.4, 1], 9], ['Papilla close-up', [-1.2, 1.3, 0], [0, 0, 1], 4.5], ['Behind', [0, 0, 0], [0.1, 0, -1], 17]],
+  bladder:[['Inside (trigone)', [0, -0.6, -1], [0, 0.05, 1], 15], ['Outlet and prostate', [0, -3.2, 0], [0, 0, 1], 8.5], ['Side', [0, -1, -0.5], [-1, 0, 0.25], 17]],
+  nephron:[['Whole nephron', null, [0, 0, 1], 0], ['Glomerulus', 'glom', [0.2, 0.1, 1], 0], ['Loop of Henle', 'tal', [0.15, 0, 1], 0], ['Collecting duct', 'cd', [0.1, 0, 1], 0]]};
+export function home(snap) { const v = VIEWS[S.level][0]; view(v, snap); }
+export function view(v, snap) {
+  let [, t, dir, d] = v;
+  if (S.level === 'nephron') { const b = S.nephBox?.(t); if (!b) return; t = b.c; d = b.d; }
+  if (S.level === 'body' && camera.aspect < 0.8) d *= 1.35;
+  if (S.level !== 'body' && camera.aspect < 0.8) d *= 1.45;
+  const tv = new THREE.Vector3(...t), dv = new THREE.Vector3(...dir).normalize();
+  flyTo(tv, tv.clone().add(dv.multiplyScalar(d)), snap);
+}
+let fly = null;
+export function flyTo(target, pos, snap) {
+  if (snap) { controls.target.copy(target); camera.position.copy(pos); controls.update(); fly = null; return; }
+  fly = {t0:performance.now(), dur:900, a:controls.target.clone(), b:target.clone(), pa:camera.position.clone(), pb:pos.clone()};
+}
+// best view of a mesh: look at its centre from the front (or from the side its normal faces) at a distance that fits it
+export function focusMesh(mesh, dirHint) {
+  const b = new THREE.Box3().setFromObject(mesh); if (b.isEmpty()) return;
+  const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.4, b.getSize(new THREE.Vector3()).length() * 0.5);
+  let dir = dirHint ? new THREE.Vector3(...dirHint) : camera.position.clone().sub(controls.target);
+  if (!dirHint && S.level === 'body') { dir.set(c.x * 0.02, 0.1, 1); if (mesh.userData.part?.layer === 'adr' || /kid/.test(mesh.userData.part?.k || '')) dir.set(c.x > 0 ? 0.35 : -0.35, 0.1, 1); }
+  if (!dirHint && S.level !== 'body') dir.set(0.05, 0.05, 1);
+  dir.normalize(); const d = Math.max(r * (S.level === 'body' ? 3.4 : 2.6), S.level === 'body' ? 24 : 2.5) * (camera.aspect < 0.8 ? 1.4 : 1);
+  flyTo(c, c.clone().add(dir.multiplyScalar(d)));
+}
+export function findMesh(key) {
+  const p = S.byK[key] || S.byId[key]; if (p?.mesh) return p.mesh;
+  for (const g of [G.kidney, G.bladder, G.nephron]) { let hit = null; g.traverse(o => { if (!hit && o.userData.part && (o.userData.part.k === key || o.userData.part.id === key)) hit = o; }); if (hit) return hit; }
+  return null;
+}
+// highlight: a translucent cyan shell on the picked mesh
+let hlMesh = null;
+export function highlight(mesh) {
+  if (hlMesh) { hlMesh.parent?.remove(hlMesh); hlMesh = null; }
+  if (!mesh || !mesh.geometry) return;
+  hlMesh = new THREE.Mesh(mesh.geometry, MAT.hl); hlMesh.renderOrder = 9; hlMesh.raycast = () => {};
+  mesh.updateWorldMatrix(true, false); hlMesh.matrixAutoUpdate = false; hlMesh.matrix.copy(mesh.matrixWorld); hlMesh.scale.setScalar(1); scene.add(hlMesh);
+  hlMesh.userData.src = mesh; hlMesh.userData.t0 = performance.now();
+}
+
+// ---------------- picking ----------------
+function hookPick() {
+  const el = renderer.domElement; let down = null;
+  el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
+  el.addEventListener('pointerup', e => {
+    if (!down) return; const dx = e.clientX - down[0], dy = e.clientY - down[1]; const quick = dx * dx + dy * dy < 64 && performance.now() - down[2] < 600; down = null;
+    if (!quick) return;
+    const r = el.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    raycaster.setFromCamera(m, camera);
+    const grp = {body:[G.body, G.dev], kidney:[S.hydroView ? G.kidneyH : G.kidney, S.clG].filter(Boolean), bladder:[G.bladder], nephron:[G.nephron]}[S.level];
+    const hits = raycaster.intersectObjects(grp, true).filter(h => h.object.visible && visibleChain(h.object) && (h.object.userData.part || h.object.userData.dev || h.object.userData.info));
+    // skip the see-through skin, fascia and fat when something more specific lies behind it
+    const pref = hits.find(h => !['skin', 'gerota', 'pfat', 'kfat', 'kurine', 'burine', 'organ'].includes(h.object.userData.part?.c)) || hits[0];
+    if (pref) emit('pick', {obj:pref.object, point:pref.point}); else emit('pick', null);
+  });
+}
+function visibleChain(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
+
+// ---------------- case visuals ----------------
+// vis: {kid:{side:'R'|'L'|'both', pale, cong, scar, pyelo, infarct, necro, gn, cysts, tumor, shrink, swell}, hydro:'R'|'L'|'both',
+//       stones:[{at:'calyx'|'pelvis'|'staghorn'|'upj'|'mid'|'uvj'|'bladder', side, type:'caox'|'uric'|'struvite'|'cystine'}],
+//       bladder:{dist, clot, bph, rupture}, urine:'#hex', urineA, dev:[...] }
+const extra = new THREE.Group(); let extraK = new THREE.Group(), extraB = new THREE.Group();
+export function setVis(vis = {}) {
+  S.vis = vis; const kv = vis.kid || {};
+  for (const k of ['uPale', 'uCong', 'uScar', 'uPyelo', 'uGn', 'uNecro', 'uInf']) U[k].value = 0;
+  const lvl = x => x == null ? 0 : x === true ? 1 : x;
+  U.uPale.value = lvl(kv.pale); U.uCong.value = lvl(kv.cong); U.uScar.value = lvl(kv.scar); U.uPyelo.value = lvl(kv.pyelo); U.uGn.value = lvl(kv.gn); U.uNecro.value = lvl(kv.necro); U.uInf.value = lvl(kv.infarct);
+  if (kv.infA) U.uInfA.value.set(...kv.infA);
+  // body kidneys: per side
+  for (const [k, sd] of [['kidR', 'R'], ['kidL', 'L']]) {
+    const p = S.byK[k]; if (!p) continue; const hit = kv.side === 'both' || kv.side === sd || (!kv.side && Object.keys(kv).length);
+    const u = p.kmat.userData.u; u.uPale.value = hit ? U.uPale.value : 0; u.uCong.value = hit ? U.uCong.value : 0; u.uScar.value = hit ? U.uScar.value : 0; u.uPyelo.value = hit ? U.uPyelo.value : 0; u.uGn.value = hit ? U.uGn.value : 0;
+    const sc = hit ? (kv.shrink ? 1 - 0.28 * lvl(kv.shrink) : 1) * (kv.swell ? 1 + 0.12 * lvl(kv.swell) : 1) * (kv.cysts ? 1 + 0.45 * lvl(kv.cysts) : 1) : 1;
+    scaleAbout(p.mesh, p.c0, sc);
+  }
+  const ksc = (kv.shrink ? 1 - 0.22 * lvl(kv.shrink) : 1) * (kv.swell ? 1 + 0.08 * lvl(kv.swell) : 1);
+  G.kidney.scale.setScalar(ksc); G.kidneyH.scale.setScalar(ksc);
+  S.hydroView = !!vis.hydro;
+  // urine colour
+  const uc = new THREE.Color(vis.urine || '#e8c84a'); MAT.kurine.color.copy(uc); MAT.burine.color.copy(uc); MAT.kurine.opacity = vis.urineA ?? 0.55;
+  // bladder distension and BPH
+  const bd = vis.bladder || {};
+  if (S.byK.bladder) { const p = S.byK.bladder; p.mesh.scale.setScalar(1); p.mesh.position.set(0, 0, 0); const s = 1 + 0.9 * lvl(bd.dist); const c0 = p.c0.clone(); c0.y = p.geo.boundingBox.min.y; scaleAbout(p.mesh, c0, s); }
+  if (S.byK.prostate) scaleAbout(S.byK.prostate.mesh, S.byK.prostate.c0, 1 + 0.7 * lvl(bd.bph));
+  const tz = S.byId.b_tz?.mesh; if (tz) { tz.scale.setScalar(1 + 0.55 * lvl(bd.bph)); tz.position.set(0, -2.86 * (1 - tz.scale.x), 0.25 * (1 - tz.scale.x)); }
+  // stones, cysts, tumour, clot
+  for (const g of [extra, extraK, extraB]) { g.parent?.remove(g); g.clear(); }
+  extraK = new THREE.Group(); extraB = new THREE.Group();
+  G.body.add(extra); G.kidney.add(extraK); G.bladder.add(extraB);
+  const kgH = new THREE.Group(); extraK.userData.h = kgH; G.kidneyH.add(kgH);
+  for (const st of vis.stones || []) placeStone(st);
+  if (kv.cysts) cysts(lvl(kv.cysts), kv.side || 'both');
+  if (kv.tumor) tumour(kv.side || 'R');
+  if (bd.clot) { const m = rock(0.9, 0.5, MAT.clot); m.position.copy(S.byK.bladder.c0).add(new THREE.Vector3(0.4, -0.8, -0.5)); tag(m, 'Clot in the bladder', 'clot'); extra.add(m); const m2 = rock(1.3, 0.4, MAT.clot); m2.position.set(0.6, -0.4, -1.6); tag(m2, 'Clot in the bladder', 'clot'); extraB.add(m2); }
+  if (vis.aaa) { const g = new THREE.SphereGeometry(2.4, 32, 20); const m = new THREE.Mesh(g, MAT.art); m.scale.set(1, 1.6, 1); m.position.set(1.2, 99, 9); tag(m, 'Abdominal aortic aneurysm', 'aaa'); extra.add(m); }
+  setDevices(vis.dev || []);
+  setLevel(S.level, true);
+  applyLayers();
+}
+function scaleAbout(mesh, c, s) { mesh.scale.setScalar(s); mesh.position.copy(c).multiplyScalar(1 - s); }
+function tag(m, n, k, txt) { m.userData.info = {n, k, txt}; return m; }
+function rock(r, rough, mat, spiky) {
+  const g = new THREE.IcosahedronGeometry(r, 3), a = g.attributes.position;
+  for (let i = 0; i < a.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(a, i), n = v.clone().normalize(); const s = Math.sin(v.x * 9.1 + v.y * 3.3) * Math.cos(v.z * 7.7 - v.x * 2.1); v.add(n.multiplyScalar(r * rough * (spiky ? Math.max(0, s) ** 3 * 1.4 : s * 0.4))); a.setXYZ(i, v.x, v.y, v.z); }
+  g.computeVertexNormals(); return new THREE.Mesh(g, mat);
+}
+const STONE = {caox:[0x5a4030, 'Calcium oxalate stone (about 75% of stones): hard, dark, often spiky; radio-opaque'], uric:[0xd08a2a, 'Uric acid stone: smooth, orange; radiolucent on plain film, seen on CT; dissolves with urine alkalinisation'],
+  struvite:[0xd8d0b0, 'Struvite (magnesium ammonium phosphate) stone: grows into a staghorn with urease-producing bacteria such as Proteus'], cystine:[0xe0d070, 'Cystine stone: waxy yellow, hexagonal crystals; inherited cystinuria']};
+function placeStone(st) {
+  const [col, txt] = STONE[st.type || 'caox']; const mat = new THREE.MeshPhysicalMaterial({color:col, roughness:0.85, clearcoat:0.1});
+  const side = st.side || 'R'; const line = S.ureLine[side];
+  const r = st.at === 'staghorn' ? 0 : st.size || 0.35;
+  // body
+  const u = {upj:0.05, mid:0.5, uvj:0.97, calyx:0, pelvis:0.02, staghorn:0.02, bladder:null}[st.at];
+  let bp;
+  if (st.at === 'bladder') bp = S.byK.bladder.c0.clone().add(new THREE.Vector3(0.6, -1.4, -0.6));
+  else if (st.at === 'calyx' || st.at === 'staghorn' || st.at === 'pelvis') { const k = S.byK[side === 'R' ? 'kidR' : 'kidL']; bp = k.c0.clone().add(new THREE.Vector3(side === 'R' ? 0.9 : -0.9, st.at === 'calyx' ? -2.2 : 0, 0.6)); }
+  else bp = along(line, u);
+  const m = rock(st.at === 'staghorn' ? 1.1 : r * 1.4, 0.35, mat, st.type === 'caox'); m.position.copy(bp); tag(m, txt.split(':')[0], 'stone', txt); m.renderOrder = 7; extra.add(m);
+  // close-up kidney: only stones inside the kidney or at the UPJ
+  const pyr = S.meta.kid.pyr;
+  const addK = (g, pts, rr) => { for (const p of pts) { const s = rock(rr, 0.35, mat, st.type === 'caox'); s.position.set(...p); tag(s, txt.split(':')[0], 'stone', txt); g.add(s); } };
+  const set = st.at === 'calyx' ? [[pyr[2].apex[0] - pyr[2].d[0] * 0.2, pyr[2].apex[1] - pyr[2].d[1] * 0.2, -0.05]] : st.at === 'pelvis' ? [[-2.55, -0.35, -0.2]] : st.at === 'upj' ? [[-3.4, -1.7, -0.25]] : [];
+  if (set.length) { addK(extraK, set, 0.3); addK(extraK.userData.h, set, 0.32); }
+  if (st.at === 'staghorn') {   // branched cast filling the pelvis and calyces
+    const g = new THREE.Group(); const pts = [[-2.55, -0.35, -0.25], [-1.6, 2.35, 0], [-1.6, -2.45, 0]]; for (const P of pyr.slice(0, 9)) pts.push([P.apex[0] - P.d[0] * 0.15, P.apex[1] - P.d[1] * 0.15, 0]);
+    const segs = [[0, 1], [0, 2], ...pyr.slice(0, 9).map((P, i) => [P.apex[1] > 0.4 ? 1 : P.apex[1] < -0.4 ? 2 : 0, 3 + i])];
+    for (const [a, b] of segs) { const A = new THREE.Vector3(...pts[a]), B = new THREE.Vector3(...pts[b]); const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(A, B), 6, a === 0 && b < 3 ? 0.3 : 0.17, 8), mat); tag(t, 'Staghorn calculus', 'stone', txt); g.add(t); }
+    const pel = rock(0.75, 0.25, mat); pel.position.set(...pts[0]); tag(pel, 'Staghorn calculus', 'stone', txt); g.add(pel); extraK.add(g);
+  }
+  if (st.at === 'uvj' || st.at === 'bladder') { const s = rock(0.26, 0.35, mat, st.type === 'caox'); const uo = S.meta.bl.uo[side === 'R' ? 0 : 1]; s.position.set(uo[0] * 1.08, uo[1] + 0.25, uo[2] - 0.25); if (st.at === 'bladder') s.position.set(0.5, -0.9, -1.8); tag(s, txt.split(':')[0], 'stone', txt); extraB.add(s); }
+}
+function cysts(level, side) {
+  const rnd = mulberry(7);
+  for (const [k, sd] of [['kidR', 'R'], ['kidL', 'L']]) {
+    if (side !== 'both' && side !== sd) continue; const p = S.byK[k]; const b = p.geo.boundingBox; const sz = b.getSize(new THREE.Vector3());
+    for (let i = 0; i < 26 * level; i++) {
+      const r = 0.35 + rnd() * 1.1; const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), MAT.cyst);
+      m.position.set(b.min.x + sz.x * (0.15 + rnd() * 0.7), b.min.y + sz.y * (0.08 + rnd() * 0.84), b.min.z + sz.z * (0.1 + rnd() * 0.8)).sub(p.c0).multiplyScalar(1 + 0.45 * level).add(p.c0);
+      m.position.x += (m.position.x - p.c0.x) * 0.15; tag(m, 'Renal cyst (ADPKD)', 'cyst'); extra.add(m);
+    }
+  }
+  // close-up: cysts cut in half replace cortex and medulla
+  const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.02); const cm = MAT.cyst.clone(); cm.clippingPlanes = [cp];
+  for (let i = 0; i < 30; i++) {
+    const r = 0.3 + rnd() * 0.75, a = rnd() * Math.PI * 2, rr = 0.55 + rnd() * 0.4; const m = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), cm);
+    m.position.set(Math.cos(a) * 2.6 * rr + 0.1, Math.sin(a) * 5 * rr, (rnd() - 0.6) * 1.2); if (m.position.x < -1.2 && Math.abs(m.position.y) < 2.5) m.position.x += 2.2;
+    tag(m, 'Renal cyst (ADPKD)', 'cyst'); extraK.add(m);
+  }
+}
+function tumour(side) {
+  const p = S.byK[side === 'L' ? 'kidL' : 'kidR']; const m = rock(1.5, 0.3, MAT.tumor); m.position.copy(p.c0).add(new THREE.Vector3(side === 'L' ? 2.2 : -2.2, -2.6, 0.4)); tag(m, 'Renal cell carcinoma (clear cell)', 'rcc'); extra.add(m);
+  const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.02); const tm = MAT.tumor.clone(); tm.clippingPlanes = [cp];
+  const k = rock(1.35, 0.25, tm); k.position.set(1.6, -3.2, -0.2); tag(k, 'Renal cell carcinoma (clear cell)', 'rcc'); extraK.add(k);
+}
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------------- devices ----------------
+const tube = (pts, r, mat, n = 60) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => p.isVector3 ? p : new THREE.Vector3(...p))), n, r, 8), mat);
+export const DEVICES = {
+  foley:'Urethral (Foley) catheter', spc:'Suprapubic catheter', nephR:'Right percutaneous nephrostomy', stentR:'Right ureteral (double-J) stent', hd:'Tunnelled dialysis catheter (right IJ)',
+  fem:'Temporary dialysis catheter (right femoral vein)', avf:'Left radiocephalic arteriovenous fistula', pd:'Peritoneal dialysis catheter', cbi:'Three-way catheter with continuous bladder irrigation'};
+export function setDevices(list) {
+  G.dev.clear(); S.devs = list;
+  const add = (o, k) => { o.traverse(x => { if (x.isMesh) x.userData.dev = k; }); G.dev.add(o); };
+  const bl = S.byK.bladder, ur = S.urethraLine;
+  for (const k of list) {
+    const g = new THREE.Group();
+    if (k === 'foley' || k === 'cbi') {
+      const pts = ur.slice().reverse(); const top = bl.c0.clone().add(new THREE.Vector3(0, -0.8, 0));
+      g.add(tube([...pts.map(p => p.clone()), top], 0.17, k === 'cbi' ? MAT.devB : MAT.devY));
+      const bal = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 14), MAT.balloon); bal.position.copy(top).add(new THREE.Vector3(0, -0.3, 0)); g.add(bal);
+      const out = pts[0]; g.add(tube([out, out.clone().add(new THREE.Vector3(0, -4, 3)), out.clone().add(new THREE.Vector3(-3, -14, 6))], 0.16, k === 'cbi' ? MAT.devB : MAT.devY));
+      if (k === 'cbi') g.add(tube([out, out.clone().add(new THREE.Vector3(1.5, -3, 3)), out.clone().add(new THREE.Vector3(5, -9, 7))], 0.12, MAT.dev));
+    } else if (k === 'spc') {
+      const top = bl.c0.clone().add(new THREE.Vector3(0, 1.2, 2.6)); g.add(tube([top.clone().add(new THREE.Vector3(0, -1.5, -2.4)), top, top.clone().add(new THREE.Vector3(0, 0.6, 4)), top.clone().add(new THREE.Vector3(-2, -6, 8))], 0.18, MAT.devY));
+      const bal = new THREE.Mesh(new THREE.SphereGeometry(0.7, 20, 14), MAT.balloon); bal.position.copy(top).add(new THREE.Vector3(0, -1.5, -2.4)); g.add(bal);
+    } else if (k === 'nephR') {
+      const kc = S.byK.kidR.c0; const pel = kc.clone().add(new THREE.Vector3(1.1, -0.3, 0.4));
+      const skin = new THREE.Vector3(-11, kc.y - 2, -4); g.add(tube([pel, pel.clone().lerp(skin, 0.5), skin, skin.clone().add(new THREE.Vector3(-3, -6, 0))], 0.15, MAT.dev));
+      const pig = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.11, 8, 24, Math.PI * 1.7), MAT.dev); pig.position.copy(pel); g.add(pig);
+    } else if (k === 'stentR') {
+      const line = S.ureLine.R; const kc = S.byK.kidR.c0; const pel = kc.clone().add(new THREE.Vector3(1.0, -0.2, 0.3));
+      g.add(tube([pel, ...line.slice(1).map(p => p.clone()), along(line, 1).add(new THREE.Vector3(0.8, 0.2, 0.4))], 0.09, MAT.devB, 120));
+      for (const p of [pel, along(line, 1).add(new THREE.Vector3(0.8, 0.2, 0.4))]) { const pig = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.09, 8, 24, Math.PI * 1.8), MAT.devB); pig.position.copy(p); g.add(pig); }
+    } else if (k === 'hd') {
+      g.add(tube([[-3.6, 124, 13.5], [-4.2, 137.5, 14.2], [-2.6, 136, 11.7], [-2.4, 134, 12.3], [-1.7, 131, 11.7], [-1.6, 126.5, 10.5]], 0.22, MAT.devR));
+      g.add(tube([[-3.6, 124, 13.5], [-5, 120, 15], [-6, 112, 16]], 0.2, MAT.devB));
+    } else if (k === 'fem') {
+      g.add(tube([[-9.6, 72, 15], [-8.6, 77.0, 13.2], [-6.5, 80.0, 13.7], [-3.8, 82.7, 15.0], [-2.0, 88, 11.6]], 0.2, MAT.devR));
+    } else if (k === 'avf') {
+      const a = new THREE.Vector3(27.4, 82, 12.2); g.add(tube([[27.6, 80.5, 12.0], a, [27.1, 93.3, 9.0], [22.7, 105, 9.3]], 0.32, MAT.vein));
+      const thr = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), MAT.devR); thr.position.copy(a); g.add(thr);
+    } else if (k === 'pd') {
+      g.add(tube([[3, 92, 18.5], [6, 90, 19.5], [4, 86, 16], [1.5, 80.5, 12], [-1, 80, 10.5]], 0.16, MAT.dev));
+      const cf = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.8, 12), MAT.devY); cf.position.set(4.6, 88.5, 18); g.add(cf);
+    }
+    add(g, k);
+  }
+}
+
+// ---------------- frame ----------------
+function frame() {
+  const dt = Math.min(0.05, clock.getDelta()); S.t += dt; U.uT.value = S.t;
+  if (fly) {
+    const f = Math.min(1, (performance.now() - fly.t0) / fly.dur), e = f < 0.5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
+    controls.target.lerpVectors(fly.a, fly.b, e); camera.position.lerpVectors(fly.pa, fly.pb, e); if (f >= 1) fly = null;
+  }
+  if (hlMesh) { const s = hlMesh.userData.src; s.updateWorldMatrix(true, false); hlMesh.matrix.copy(s.matrixWorld); MAT.hl.opacity = 0.22 + 0.16 * Math.sin(performance.now() / 220); }
+  controls.update();
+  emit('frame', dt);
+  renderer.render(scene, camera);
+}
+export function project(v) { const p = v.clone().project(camera); const r = renderer.domElement; return [(p.x + 1) / 2 * r.clientWidth, (1 - p.y) / 2 * r.clientHeight, p.z < 1]; }

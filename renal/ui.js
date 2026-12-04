@@ -1,0 +1,347 @@
+// Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
+// cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
+// live in their own modules.
+import * as C from './core.js?v=1';
+import {buildNephron, setNephState, N} from './nephron.js?v=1';
+import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=1';
+import {CASES, GROUPS, caseById} from './cases.js?v=1';
+import {INFO, infoKey, cellSVG} from './info.js?v=1';
+import {IMG, imgFig} from './images.js?v=1';
+import {initTreat} from './treat.js?v=1';
+import {initQuiz} from './quiz.js?v=1';
+import {initDial} from './dial.js?v=1';
+const {S} = C;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+export const UI = {caseId:null, running:true, rate:6, labels:true, over:{tx:false, drug:false, horm:false}};
+window.__sim = {C, P, UI, step};
+const stage = $('#stage');
+addEventListener('error', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Error: ' + (e.message || e); });
+addEventListener('unhandledrejection', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Load error: ' + (e.reason?.message || e.reason); });
+
+// ---------------- start ----------------
+C.init(stage);
+reset({});
+C.load(f => { $('#lbar').style.width = Math.round(f * 100) + '%'; }).then(() => {
+  buildNephron(); $('#load').remove();
+  buildLevels(); buildTools(); buildExplore(); buildCases(); buildLabsPane(); initDial(UI); initTreat(UI); initQuiz(); buildAbout();
+  const q = new URLSearchParams(location.search);
+  if (q.get('case')) loadCase(q.get('case'));
+  if (q.get('level')) C.setLevel(q.get('level'), true);
+  if (q.get('tab')) selTab(q.get('tab'));
+  if (q.get('info')) showInfo(q.get('info'));
+  window.__ready = true;
+});
+
+// ---------------- levels, views, tools ----------------
+const LVL_ICON = {body:'🧍', kidney:'🫘', bladder:'💧', nephron:'🔬'};
+function buildLevels() {
+  const bar = $('#lvbar');
+  bar.innerHTML = Object.entries(C.LEVELS).map(([k, n]) => `<button class="btn" data-l="${k}" aria-pressed="${k === S.level}">${LVL_ICON[k]} ${n}</button>`).join('');
+  bar.onclick = e => { const b = e.target.closest('[data-l]'); if (b) C.setLevel(b.dataset.l); };
+}
+C.on('level', l => {
+  $$('#lvbar .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  const v = $('#views'); v.innerHTML = '<span class="lab">View</span>';
+  C.VIEWS[l].forEach(w => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = w[0]; b.onclick = () => C.view(w); v.appendChild(b); });
+  buildTools();
+  key();
+});
+function tool(label, on, fn, title) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = label; b.setAttribute('aria-pressed', !!on); if (title) b.title = title; b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); fn(v); }; return b; }
+function buildTools() {
+  const t = $('#tools'); if (!t) return; t.innerHTML = '';
+  t.appendChild(tool('Labels', UI.labels, v => { UI.labels = v; }));
+  if (S.level === 'body') {
+    t.appendChild(tool('Skin', S.layer.skin, v => C.setLayer('skin', v)));
+    t.appendChild(tool('Fat and fascia', S.layer.fat, v => C.setLayer('fat', v)));
+    t.appendChild(tool('Muscles', S.layer.muscle, v => C.setLayer('muscle', v)));
+    t.appendChild(tool('Bowel and liver', S.layer.organ, v => C.setLayer('organ', v)));
+    t.appendChild(tool('Bones', S.layer.bone, v => C.setLayer('bone', v)));
+  }
+  if (S.level === 'kidney') {
+    t.appendChild(tool('Cut open', S.kidCut, v => { S.kidCut = v; C.applyLayers(); }));
+    t.appendChild(tool('Vessels', S.kidVes, v => { S.kidVes = v; C.applyLayers(); }));
+    t.appendChild(tool('Sinus fat', S.kidFat, v => { S.kidFat = v; C.applyLayers(); }));
+    t.appendChild(tool('Hydronephrosis', S.hydroView, v => C.setHydro(v), 'Compare with a hydronephrotic kidney'));
+  }
+  if (S.level === 'nephron') {
+    t.appendChild(tool('Transport', UI.over.tx, v => { UI.over.tx = v; }));
+    t.appendChild(tool('Drug sites', UI.over.drug, v => { UI.over.drug = v; }));
+    t.appendChild(tool('Hormones', UI.over.horm, v => { UI.over.horm = v; }));
+  }
+}
+function key() {
+  const k = $('#key');
+  const rows = {body:[['#8e3328', 'Kidney'], ['#e8c6a8', 'Ureter'], ['#e5b9a0', 'Bladder'], ['#d9a441', 'Adrenal'], ['#b3170f', 'Artery'], ['#3b2a7a', 'Vein']],
+    kidney:[['#9c3a2c', 'Cortex'], ['#7a1f22', 'Outer medulla'], ['#c5736a', 'Papilla'], ['#f0d6c4', 'Calyx/pelvis'], ['#f0cd6a', 'Sinus fat']],
+    bladder:[['#e0a990', 'Detrusor'], ['#f2c8b6', 'Trigone'], ['#d9a37e', 'Transition zone'], ['#c8917a', 'Peripheral zone'], ['#a0322c', 'Sphincters']],
+    nephron:[['#e8a06a', 'Proximal tubule'], ['#f0e0b8', 'Thin limbs'], ['#5fa0d8', 'TAL'], ['#7fc08a', 'DCT'], ['#d9c36a', 'Collecting duct'], ['#c0202a', 'Glomerulus']]}[S.level];
+  k.innerHTML = rows.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+}
+
+// ---------------- labels in the 3D view ----------------
+const LBL = {body:[['kidR', 'Right kidney'], ['kidL', 'Left kidney'], ['ureR', 'Ureter'], ['bladder', 'Bladder'], ['adrL', 'Adrenal'], ['aorta', 'Aorta'], ['ivc', 'IVC'], ['prostate', 'Prostate']],
+  kidney:[[[1.6, 0.2, 0.1], 'Cortex'], [[0.8, 2.4, 0.1], 'Pyramid'], [[-1.35, 1.6, 0.1], 'Papilla'], [[-1.6, 2.35, 0.1], 'Major calyx'], [[-2.6, -0.35, 0.1], 'Renal pelvis'], [[-3.8, -4, 0.2], 'Ureter'], [[-4.8, 0.55, 0.4], 'Renal artery'], [[-4.8, 0.15, 1.0], 'Renal vein'], [[2.5, 2.2, 0.1], 'Column'], [[-1.6, -2.45, 0.1], 'Minor calyx']],
+  bladder:[[[0, -1.2, -2.35], 'Trigone'], [[-1.25, -0.95, -2.4], 'Ureteric orifice'], [[0, -2.9, 0], 'Transition zone'], [[1.6, -3.6, 0], 'Peripheral zone'], [[0, -1.8, 0], 'Bladder neck'], [[0, -5.2, 0.2], 'External sphincter'], [[0, -3.05, -0.3], 'Verumontanum'], [[2.5, -1.2, -2.8], 'Seminal vesicle']]};
+const lblEls = new Map();
+C.on('frame', () => {
+  const host = $('#labels'); const want = [];
+  if (UI.labels) {
+    if (S.level === 'nephron') { for (const l of N.labels) if (l.cls === 'zone' || UI.over[l.cls]) want.push([l.p, l.txt, l.cls]); for (const [k, n] of [['glom', 'Glomerulus'], ['pct', 'PCT'], ['tdl', 'Thin descending'], ['tal', 'TAL'], ['dct', 'DCT'], ['cd', 'Collecting duct'], ['md', 'Macula densa']]) { const m = N.segs[k]?.[0]; if (m) { const p = k === 'glom' ? N.glomC.clone().add(new C.THREE.Vector3(0, 1.6, 0)) : posOf(m, k); want.push([p, n, 'p']); } } }
+    else if (LBL[S.level]) for (const [k, n] of LBL[S.level]) { if (Array.isArray(k)) want.push([new C.THREE.Vector3(...k), n, '']); else { const p = S.byK[k]; if (p?.mesh?.visible) want.push([p.geo.boundingBox.getCenter(new C.THREE.Vector3()), n, '']); } }
+  }
+  const seen = new Set();
+  want.forEach(([p, txt, cls], i) => {
+    const id = txt; seen.add(id); let el = lblEls.get(id);
+    if (!el) { el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = txt; host.appendChild(el); lblEls.set(id, el); }
+    const [x, y, vis] = C.project(p); el.style.display = vis ? '' : 'none'; el.style.transform = `translate(${x}px,${y}px) translate(-50%,-130%)`;
+  });
+  for (const [id, el] of lblEls) if (!seen.has(id)) { el.remove(); lblEls.delete(id); }
+});
+const segMid = {pct:[-0.6, 11.0, 1.3], tdl:[0, -6, 0], tal:[1.5, 4, 0], dct:[0.6, 13.2, -1], cd:[4.1, 8, 0], md:[-1.3, 11.6, -1.2]};
+function posOf(m, k) { return new C.THREE.Vector3(...(segMid[k] || [0, 0, 0])); }
+
+// ---------------- info cards ----------------
+function popup(id, title) {
+  const p = $('#' + id); if (title) p.querySelector('.et').textContent = title;
+  if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
+    const r = stage.getBoundingClientRect(), w = Math.max(270, Math.min(360, r.width * 0.45));
+    p.style.width = w + 'px'; p.style.left = Math.max(8, r.right - w - 10) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 48) + 'px';
+    p.style.maxHeight = Math.max(260, Math.min(r.height - 60, innerHeight - r.top - 60)) + 'px';
+  }
+  p.classList.add('on'); p.classList.remove('min'); return p.querySelector('.eb');
+}
+export {popup};
+for (const p of $$('.pop')) {
+  p.querySelector('.ex').onclick = () => { p.classList.remove('on'); if (p.id === 'popI') C.highlight(null); };
+  p.querySelector('.emin').onclick = () => p.classList.toggle('min');
+  const eh = p.querySelector('.eh'); let d = null;
+  eh.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = p.getBoundingClientRect(); d = [e.clientX - r.left, e.clientY - r.top]; eh.setPointerCapture(e.pointerId); });
+  eh.addEventListener('pointermove', e => { if (!d) return; p.dataset.moved = 1; p.style.left = clamp(e.clientX - d[0], 0, innerWidth - 60) + 'px'; p.style.top = clamp(e.clientY - d[1], 0, innerHeight - 40) + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; });
+  eh.addEventListener('pointerup', () => { d = null; });
+  const rz = p.querySelector('.rsz'); let r0 = null;
+  rz.addEventListener('pointerdown', e => { const r = p.getBoundingClientRect(); r0 = [e.clientX, e.clientY, r.width, r.height]; rz.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  rz.addEventListener('pointermove', e => { if (!r0) return; p.dataset.moved = 1; p.style.width = Math.max(240, r0[2] + e.clientX - r0[0]) + 'px'; p.style.maxHeight = 'none'; p.style.height = Math.max(160, r0[3] + e.clientY - r0[1]) + 'px'; });
+  rz.addEventListener('pointerup', () => { r0 = null; });
+}
+C.on('pick', hit => {
+  if (!hit) return;
+  const o = hit.obj, part = o.userData.part, k = infoKey(part, o);
+  C.highlight(o);
+  showInfo(k, part, o);
+});
+const LV_OF = k => INFO[k]?.lv || (k?.startsWith('n_') ? 'nephron' : k?.startsWith('k_') || k === 'kart' || k === 'kvein' ? 'kidney' : k?.startsWith('b_') ? 'bladder' : null);
+export function showInfo(k, part, obj, fly = true) {
+  const I = INFO[k] || (obj?.userData?.info ? {n:obj.userData.info.n, t:obj.userData.info.txt || ''} : null);
+  const name = part?.n && !['bone', 'muscle', 'organ'].includes(k) && part.c !== 'kart' && part.c !== 'kvein' ? part.n : (I?.n || part?.n || 'Structure');
+  const title = part && (part.c === 'bone' || part.c === 'muscle' || part.c === 'kart' || part.c === 'kvein') ? part.n : (I?.n || name);
+  const eb = popup('popI', title);
+  if (!I) { eb.innerHTML = `<p>${esc(name)}</p>`; return; }
+  const sideNote = part?.n && part.n !== I.n && !/^(Renal|Kidney)/.test(title) ? '' : '';
+  eb.innerHTML = `${sideNote}<p>${esc(I.t)}</p>${(I.tb || []).map(t => `<div class="tb">💡 ${esc(t)}</div>`).join('')}${I.cell ? cellSVG(I.cell) : ''}${I.img && IMG[I.img] ? imgFig(I.img) : ''}
+    <div class="bar" style="margin-top:8px">${LV_OF(k) && LV_OF(k) !== S.level ? `<button class="btn sm" data-go="${LV_OF(k)}">Open ${esc(C.LEVELS[LV_OF(k)])}</button>` : ''}<button class="btn sm" data-best>🎯 Best view</button></div>`;
+  eb.querySelector('[data-go]')?.addEventListener('click', () => { C.setLevel(LV_OF(k)); setTimeout(() => focusKey(k), 50); });
+  eb.querySelector('[data-best]').onclick = () => obj ? C.focusMesh(obj) : focusKey(k);
+  if (fly && obj) C.focusMesh(obj);
+}
+// find the mesh for an info key and fly to it
+const KEYMESH = {kidney:'kidR', ureter:'ureR', adrenal:'adrR', sv:'svR', testis:'tesR', fat:'fatkidR', gerota:'gerkidR', renalA:'raR', renalV:'rvL', gonadal:'gonv_L', psoas:'mus_psoas_major', ql:'mus_quadratus_lumborum', diaphragm:'mus_diaphragm', kart:'kv0', kvein:'kv1'};
+export function focusKey(k) {
+  const lv = LV_OF(k) || 'body';
+  if (lv !== S.level) C.setLevel(lv, true);
+  if (lv === 'nephron') { const seg = k.slice(2); const m = N.segs[seg]?.[0] || (seg === 'glom' ? N.tuft : null); if (seg === 'glom' || seg === 'bc' || seg === 'aff' || seg === 'eff' || seg === 'jg' || seg === 'md' || seg === 'mes' || seg === 'crescent') C.view(['', 'glom', [0.2, 0.1, 1], 0]); else if (m) C.focusMesh(m, [0.1, 0.05, 1]); return; }
+  const m = C.findMesh(KEYMESH[k] || k); if (m) { if (S.level === 'body' && !m.visible) { C.setLayer(m.userData.part.layer, true); buildTools(); } C.focusMesh(m); C.highlight(m); }
+}
+
+// ---------------- explore pane ----------------
+function buildExplore() {
+  const host = $('#p-exp');
+  const groups = {'Whole body':['kidney', 'ureter', 'bladder', 'urethra', 'prostate', 'adrenal', 'fat', 'gerota', 'aorta', 'ivc', 'renalA', 'renalV', 'gonadal', 'psoas', 'ql', 'diaphragm', 'sv', 'testis'],
+    'Inside the kidney':['k_caps', 'k_cortex', 'k_om', 'k_im', 'k_cal', 'k_fat', 'kart', 'kvein'],
+    'Bladder outlet and prostate':['b_wall', 'b_trig', 'b_neck', 'b_tz', 'b_cz', 'b_pz', 'b_veru', 'b_ejd', 'b_sph'],
+    'Nephron':['n_glom', 'n_bc', 'n_aff', 'n_eff', 'n_jg', 'n_md', 'n_pct', 'n_pst', 'n_tdl', 'n_tal_thin', 'n_tal', 'n_dct', 'n_cnt', 'n_cd', 'n_ptc', 'n_vr'],
+    'Lines and devices':['foley', 'spc', 'cbi', 'nephR', 'stentR', 'hd', 'fem', 'avf', 'pd']};
+  host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything in 3D for an info card (drag it by its title bar, resize from the corner). Switch levels with the buttons in the top left of the view: whole body, kidney cut open, bladder and prostate, or a single nephron.</p>
+    <input type="search" id="xs" placeholder="Search structures (e.g. macula densa, trigone, arcuate)" aria-label="Search structures">
+    <div id="xlist"></div>
+    <h3>Layers (whole body)</h3><div id="xlay"></div>
+    <h3>Show a device</h3><div class="bar" id="xdev"></div>`;
+  const list = $('#xlist');
+  const render = q => {
+    q = (q || '').toLowerCase();
+    list.innerHTML = Object.entries(groups).map(([g, ks]) => {
+      const items = ks.filter(k => INFO[k] && (!q || (INFO[k].n + ' ' + INFO[k].t).toLowerCase().includes(q)));
+      if (!items.length) return '';
+      return `<details class="grp" ${q || g === 'Whole body' ? 'open' : ''}><summary>${esc(g)} <span class="small">(${items.length})</span></summary><div class="list">${items.map(k => `<button class="btn" data-k="${k}">${esc(INFO[k].n)}</button>`).join('')}</div></details>`;
+    }).join('') || '<p class="small">Nothing matches.</p>';
+  };
+  render(''); $('#xs').oninput = e => render(e.target.value);
+  list.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (C.DEVICES[k]) { addDev(k); return; } focusKey(k); showInfo(k, null, null, false); };
+  $('#xlay').innerHTML = C.LAYERS.map(l => `<label class="chk"><input type="checkbox" data-l="${l.id}" ${S.layer[l.id] ? 'checked' : ''}> ${esc(l.name)}</label>`).join('');
+  $('#xlay').onchange = e => { const i = e.target; C.setLayer(i.dataset.l, i.checked); buildTools(); };
+  C.on('layers', () => $$('#xlay input').forEach(i => i.checked = !!S.layer[i.dataset.l]));
+  $('#xdev').innerHTML = Object.entries(C.DEVICES).map(([k, n]) => `<button class="btn sm" data-d="${k}" aria-pressed="false">${esc(n)}</button>`).join('');
+  $('#xdev').onclick = e => { const b = e.target.closest('[data-d]'); if (b) addDev(b.dataset.d, b); };
+}
+function addDev(k, b) {
+  const cur = new Set(S.devs || []); if (cur.has(k)) cur.delete(k); else cur.add(k);
+  C.setDevices([...cur]); C.setLayer('dev', true); if (S.level !== 'body') C.setLevel('body');
+  $$('#xdev [data-d]').forEach(x => x.setAttribute('aria-pressed', cur.has(x.dataset.d)));
+  if (cur.has(k)) { showInfo(k, null, null, false); const m = C.G.dev.children.find(g => g.children[0]?.userData.dev === k)?.children[0]; if (m) C.focusMesh(m); }
+}
+
+// ---------------- cases ----------------
+function buildCases() {
+  const host = $('#p-cases');
+  host.innerHTML = `<h2>Cases</h2><p class="small">${CASES.length} cases. Pick one: the body, kidney and nephron change, the monitor and labs come alive, and time runs. Use 🎯 Treat to manage it.</p>
+    <input type="search" id="cs" placeholder="Search cases (e.g. potassium, stone, DKA)" aria-label="Search cases"><div id="clist"></div><div id="ccard"></div>`;
+  const list = $('#clist');
+  const render = q => {
+    q = (q || '').toLowerCase();
+    list.innerHTML = GROUPS.map(g => {
+      const cs = CASES.filter(c => c.g === g && (!q || (c.n + ' ' + c.sum + ' ' + c.story + ' ' + (c.find || []).join(' ')).toLowerCase().includes(q)));
+      if (!cs.length) return '';
+      return `<details class="grp" ${q ? 'open' : ''}><summary>${esc(g)} <span class="small">(${cs.length})</span></summary><div class="list">${cs.map(c => `<button class="btn" data-c="${c.id}" aria-pressed="${c.id === UI.caseId}">${esc(c.n)}<small>${esc(c.sum)}</small></button>`).join('')}</div></details>`;
+    }).join('') || '<p class="small">No case matches.</p>';
+  };
+  render(''); $('#cs').oninput = e => render(e.target.value);
+  list.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; loadCase(b.dataset.c); $$('#clist [data-c]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+}
+export function loadCase(id, opt = {}) {
+  const c = caseById(id); if (!c) return;
+  UI.caseId = id; UI.case = c; document.body.classList.add('case');
+  reset(c); P.cr0 = c.p?.cr0 ?? null;
+  C.setVis({...(c.vis || {}), hydro:c.vis?.hydro || c.hydro});
+  setNephState(c.neph || {});
+  C.setLevel(c.level || 'body', true);
+  if (c.focus) setTimeout(() => focusKey(c.focus.startsWith('k_') || c.focus.startsWith('b_') || INFO[c.focus] ? c.focus : c.focus), 30);
+  if (c.level === 'nephron' && c.focus) setTimeout(() => C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]), 60);
+  look(`<b>${esc(c.n)}.</b> ${esc(c.sum)}`);
+  if (!opt.quiet) { renderCaseCard(c); }
+  UI.running = true;
+}
+function renderCaseCard(c) {
+  const host = $('#ccard');
+  const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
+  host.innerHTML = `<hr style="border-color:#24303c"><h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>
+    <div class="bar"><button class="btn sm" id="cshow">👁 Show the problem</button><button class="btn sm go" id="ctreat">🎯 Treat this patient</button><button class="btn sm" id="crun" aria-pressed="${UI.running}">⏱ Time running</button></div>
+    ${c.img && IMG[c.img] ? imgFig(c.img) : ''}
+    <h3>Findings</h3><ul>${li(c.find)}</ul><h3>Tests</h3><ul>${li(c.dx)}</ul><h3>Management</h3><ul>${li(c.mgmt)}</ul>
+    <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
+  $('#cshow').onclick = () => { C.setLevel(c.level || 'body'); if (c.focus) setTimeout(() => focusKey(c.focus), 30); };
+  $('#ctreat').onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
+  $('#crun').onclick = e => { UI.running = !UI.running; e.target.setAttribute('aria-pressed', UI.running); };
+  host.scrollIntoView({behavior:'smooth', block:'start'});
+}
+export function look(html) { const l = $('#look'); l.querySelector('.lt').innerHTML = html; l.classList.add('on'); }
+$('#look .x').onclick = () => $('#look').classList.remove('on');
+
+// ---------------- physiology clock, monitor and lab strip ----------------
+let acc = 0, labT = 0;
+const LABS = [['na', 'Na', 135, 145, 0], ['k', 'K', 3.5, 5.0, 1], ['cl', 'Cl', 98, 107, 0], ['hco3', 'HCO₃', 22, 28, 0], ['bun', 'BUN', 7, 20, 0], ['cr', 'Creat', 0.6, 1.2, 1], ['glu', 'Gluc', 70, 140, 0],
+  ['ag', 'Gap', 4, 12, 0], ['ph', 'pH', 7.35, 7.45, 2], ['pco2', 'PaCO₂', 35, 45, 0], ['ca', 'Ca', 8.5, 10.5, 1], ['phos', 'Phos', 2.5, 4.5, 1], ['lac', 'Lact', 0, 2, 1], ['osm', 'Osm', 275, 295, 0], ['uo', 'Urine/h', 30, 400, 0], ['gfr', 'GFR', 60, 200, 0]];
+const CRIT = {k:[2.8, 6.5], na:[120, 160], ph:[7.15, 7.6], hco3:[10, 40], ca:[7, 13], glu:[50, 400], lac:[0, 4]};
+C.on('frame', dt => {
+  if (UI.caseId && UI.running && !UI.paused) { acc += dt * UI.rate; while (acc >= 1) { step(1); acc -= 1; } }
+  drawMonitor($('#mon'), performance.now() / 1000);
+  if ((labT += dt) > 0.5) { labT = 0; labStrip(); clock(); }
+});
+function labStrip() {
+  $('#labs').innerHTML = LABS.map(([k, n, lo, hi, d]) => {
+    const v = P[k]; if (v == null || isNaN(v)) return '';
+    const cls = v > hi ? 'hi' : v < lo ? 'lo' : ''; const cr = CRIT[k] && (v < CRIT[k][0] || v > CRIT[k][1]) ? ' crit' : '';
+    return `<div class="${cls}${cr}" title="${n}: normal ${lo}-${hi}"><span>${n}</span><b>${v.toFixed(d)}</b></div>`;
+  }).join('');
+  const al = $('#alarm'); const st = ECG.state();
+  const msg = st === 'sine' || st === 'wide' ? 'HYPERKALAEMIA: ' + ECG.label[st] : P.k < 2.8 ? 'Low K ' + P.k.toFixed(1) : P.map < 60 ? 'MAP ' + Math.round(P.map) : P.uo < 20 && UI.caseId ? 'Oliguria' : P.ph < 7.15 ? 'pH ' + P.ph.toFixed(2) : P.na < 120 ? 'Na ' + P.na.toFixed(0) : '';
+  al.textContent = msg; al.className = msg ? 'on ' + (/HYPERK|MAP|pH/.test(msg) ? 'hi' : 'med') : '';
+}
+function clock() { const h = Math.floor(P.t / 60), m = Math.floor(P.t % 60); $('#clock').textContent = `⏱ ${h}h ${String(m).padStart(2, '0')}m · ${Math.round(P.cum)} mL urine`; }
+
+// ---------------- labs and gas pane ----------------
+function buildLabsPane() {
+  const host = $('#p-labsp');
+  host.innerHTML = `<h2>Labs and gas</h2><p class="small">Live interpretation of the current patient, then calculators you can use with any numbers.</p>
+    <div id="live"></div>
+    <h3>Acid-base step by step</h3>
+    <div class="calc"><label>pH<input id="g_ph" type="number" step="0.01" value="7.24"></label><label>PaCO₂<input id="g_pc" type="number" value="22"></label><label>HCO₃<input id="g_h" type="number" value="9"></label><label>Na<input id="g_na" type="number" value="132"></label><label>Cl<input id="g_cl" type="number" value="97"></label><label>Albumin g/dL<input id="g_alb" type="number" step="0.1" value="4"></label></div>
+    <button class="btn" id="g_go" style="margin-top:6px">Interpret</button><button class="btn" id="g_live" style="margin-top:6px">Use the current patient</button><div id="g_out" class="why"></div>
+    <h3>Sodium correction planner (Adrogue-Madias)</h3>
+    <div class="calc"><label>Serum Na<input id="n_na" type="number" value="118"></label><label>Weight kg<input id="n_wt" type="number" value="70"></label><label>Patient<select id="n_sex"><option value="0.6">Adult man</option><option value="0.5">Adult woman / older man</option><option value="0.45">Older woman</option></select></label>
+    <label>Fluid<select id="n_fl"><option value="513">3% saline (513)</option><option value="154">0.9% saline (154)</option><option value="130">Lactated Ringer's (130)</option><option value="77">0.45% saline (77)</option><option value="0">D5W (0)</option></select></label></div>
+    <div id="n_out" class="why"></div>
+    <h3>Kidney numbers</h3>
+    <div class="calc"><label>Urine Na<input id="f_una" type="number" value="12"></label><label>Plasma Na<input id="f_pna" type="number" value="134"></label><label>Urine creatinine<input id="f_ucr" type="number" value="110"></label><label>Plasma creatinine<input id="f_pcr" type="number" step="0.1" value="2.1"></label>
+    <label>Age<input id="f_age" type="number" value="72"></label><label>Weight kg<input id="f_wt" type="number" value="60"></label><label>Sex<select id="f_sex"><option value="1">Male</option><option value="0.85">Female</option></select></label><label>Baseline creatinine<input id="f_cr0" type="number" step="0.1" value="0.9"></label></div>
+    <div id="f_out" class="why"></div>`;
+  const num = id => parseFloat($('#' + id).value);
+  const gas = () => { $('#g_out').innerHTML = interpret(num('g_ph'), num('g_pc'), num('g_h'), num('g_na'), num('g_cl'), num('g_alb')); };
+  $('#g_go').onclick = gas; $('#g_live').onclick = () => { $('#g_ph').value = P.ph.toFixed(2); $('#g_pc').value = Math.round(P.pco2); $('#g_h').value = Math.round(P.hco3); $('#g_na').value = Math.round(P.na); $('#g_cl').value = Math.round(P.cl); $('#g_alb').value = P.alb.toFixed(1); gas(); };
+  gas();
+  const na = () => {
+    const s = num('n_na'), w = num('n_wt') * parseFloat($('#n_sex').value), inf = parseFloat($('#n_fl').value);
+    const d = (inf - s) / (w + 1); const tgt = 8;
+    const deficit = s > 145 ? w * (s / 140 - 1) : null;
+    $('#n_out').innerHTML = `Each litre changes Na by about <b>${d.toFixed(1)} mmol/L</b> (formula: (infusate Na - serum Na) / (TBW + 1); TBW = ${w.toFixed(0)} L).` +
+      (s < 135 && d > 0 ? `<br>To raise Na by ${tgt} in 24 h: about <b>${Math.round(tgt / d * 1000)} mL</b> over 24 h, ignoring urine losses. Recheck Na every 2-4 h: a water diuresis can overshoot.` : '') +
+      (deficit ? `<br>Free water deficit: <b>${deficit.toFixed(1)} L</b>. Lower chronic hypernatraemia by about 10 mmol/L per day.` : '') +
+      `<br><span class="small">Limits: hyponatraemia 8 mmol/L per 24 h (6 if high risk of osmotic demyelination); severe symptoms: 3% saline 100-150 mL boluses aiming for +4-6 mmol/L.</span>`;
+  };
+  for (const id of ['n_na', 'n_wt', 'n_sex', 'n_fl']) $('#' + id).oninput = na; na();
+  const fk = () => {
+    const fena = num('f_una') * num('f_pcr') / (num('f_pna') * num('f_ucr')) * 100, cg = (140 - num('f_age')) * num('f_wt') / (72 * num('f_pcr')) * parseFloat($('#f_sex').value);
+    const ratio = num('f_pcr') / num('f_cr0'), st = ratio >= 3 || num('f_pcr') >= 4 ? 3 : ratio >= 2 ? 2 : ratio >= 1.5 || num('f_pcr') - num('f_cr0') >= 0.3 ? 1 : 0;
+    $('#f_out').innerHTML = `FENa = (UNa x PCr) / (PNa x UCr) x 100 = <b>${fena.toFixed(2)}%</b> ${fena < 1 ? '(under 1%: prerenal, or contrast, HRS, early GN, myoglobin)' : fena > 2 ? '(over 2%: intrinsic, ATN)' : '(indeterminate)'}<br>
+      Cockcroft-Gault creatinine clearance: <b>${cg.toFixed(0)} mL/min</b> (used for drug dosing)<br>KDIGO AKI stage by creatinine: <b>${st || 'none'}</b> (stage 1: 1.5-1.9x or +0.3 in 48 h; 2: 2-2.9x; 3: 3x, or 4.0, or dialysis. Urine: under 0.5 mL/kg/h for 6-12 h = 1; 12 h = 2; under 0.3 for 24 h or anuria 12 h = 3)`;
+  };
+  for (const id of ['f_una', 'f_pna', 'f_ucr', 'f_pcr', 'f_age', 'f_wt', 'f_sex', 'f_cr0']) $('#' + id).oninput = fk; fk();
+  setInterval(liveInterp, 1500); liveInterp();
+}
+function liveInterp() {
+  const host = $('#live'); if (!host || !$('#p-labsp').classList.contains('on')) return;
+  const corrNa = P.na + 1.6 * Math.max(0, P.glu - 100) / 100;
+  host.innerHTML = `<div class="kv">${[['Na', P.na.toFixed(0)], ['K', P.k.toFixed(1)], ['Cl', P.cl.toFixed(0)], ['HCO₃', P.hco3.toFixed(0)], ['BUN', P.bun.toFixed(0)], ['Creat', P.cr.toFixed(1)], ['pH', P.ph.toFixed(2)], ['PaCO₂', P.pco2.toFixed(0)], ['Gap', P.ag.toFixed(0)], ['Osm', P.osm.toFixed(0)], ['Urine Na', P.una.toFixed(0)], ['FENa %', P.fena.toFixed(1)], ['Urine osm', P.uosm.toFixed(0)], ['Urine/h', P.uo.toFixed(0)]].map(([n, v]) => `<div><b>${v}</b><span>${n}</span></div>`).join('')}</div>
+    <div class="why">${interpret(P.ph, P.pco2, P.hco3, P.na, P.cl, P.alb)}${P.glu > 150 ? `<br>Sodium corrected for glucose: <b>${corrNa.toFixed(0)}</b>.` : ''}${P.cr0 ? `<br>KDIGO stage now: <b>${P.kdigo || 'none'}</b> (baseline creatinine ${P.cr0}).` : ''}<br>BUN:creatinine ratio <b>${(P.bun / P.cr).toFixed(0)}</b> ${P.bun / P.cr > 20 ? '(over 20: prerenal, GI bleed, steroids, catabolism)' : ''}</div>`;
+}
+export function interpret(ph, pc, h, na, cl, alb) {
+  const out = []; const ag = na - cl - h, agc = ag + 2.5 * (4 - alb);
+  let prim;
+  if (ph < 7.35) prim = h < 22 ? 'metabolic acidosis' : 'respiratory acidosis';
+  else if (ph > 7.45) prim = h > 26 ? 'metabolic alkalosis' : 'respiratory alkalosis';
+  else prim = (h < 22 && pc < 35) ? 'compensated metabolic acidosis or mixed' : (h > 26 && pc > 45) ? 'compensated metabolic alkalosis or respiratory acidosis' : 'normal or mixed';
+  out.push(`1. pH ${ph.toFixed(2)}: <b>${ph < 7.35 ? 'acidaemia' : ph > 7.45 ? 'alkalaemia' : 'normal pH'}</b>. Primary: <b>${prim}</b>.`);
+  if (/metabolic acidosis/.test(prim)) {
+    const exp = 1.5 * h + 8; out.push(`2. Winter's formula: expected PaCO₂ = 1.5 x ${h} + 8 = <b>${exp.toFixed(0)} ± 2</b>. Measured ${pc}: ${pc > exp + 2 ? '<b>also a respiratory acidosis</b> (tiring, sedated, chest problem)' : pc < exp - 2 ? '<b>also a respiratory alkalosis</b> (sepsis, salicylates, liver)' : 'appropriate compensation'}.`);
+    out.push(`3. Anion gap = Na - (Cl + HCO₃) = <b>${ag.toFixed(0)}</b>${alb < 3.8 ? `, corrected for albumin ${agc.toFixed(0)}` : ''}: ${agc > 12 ? '<b>high gap</b> (ketones, lactate, toxic alcohols, salicylate, uraemia)' : '<b>normal gap</b> (diarrhoea, RTA, saline, acetazolamide, ureteral diversion)'}.`);
+    if (agc > 12) { const dd = (agc - 12) / Math.max(1, 24 - h); out.push(`4. Delta-delta = (gap - 12) / (24 - HCO₃) = <b>${dd.toFixed(1)}</b>: ${dd < 1 ? 'a non-gap acidosis too' : dd > 2 ? 'a metabolic alkalosis too (vomiting, diuretics)' : 'pure high-gap acidosis'}.`); }
+  } else if (/metabolic alkalosis/.test(prim)) {
+    const exp = 40 + 0.7 * (h - 24); out.push(`2. Expected PaCO₂ = 40 + 0.7 x (HCO₃ - 24) = <b>${exp.toFixed(0)} ± 5</b>; measured ${pc}.`, '3. Check urine chloride: under 20 = saline-responsive (vomiting, past diuretics); over 40 = saline-resistant (mineralocorticoid excess, active diuretics, Bartter/Gitelman).');
+  } else if (/respiratory acidosis/.test(prim)) {
+    const d = (pc - 40) / 10; out.push(`2. Acute: HCO₃ up 1 per 10 PaCO₂ (expect ${(24 + d).toFixed(0)}); chronic: up 3.5-4 per 10 (expect ${(24 + 3.5 * d).toFixed(0)}). Measured ${h}.`);
+  } else if (/respiratory alkalosis/.test(prim)) {
+    const d = (40 - pc) / 10; out.push(`2. Acute: HCO₃ down 2 per 10 PaCO₂ (expect ${(24 - 2 * d).toFixed(0)}); chronic: down 4-5 per 10 (expect ${(24 - 4.5 * d).toFixed(0)}). Measured ${h}.`);
+  } else out.push(`Anion gap ${ag.toFixed(0)}${agc > 12 ? ': a hidden high-gap acidosis may be present.' : '.'}`);
+  return out.join('<br>');
+}
+
+// ---------------- about ----------------
+function buildAbout() {
+  $('#p-about').innerHTML = `<h2>About</h2><p>An interactive study model of the kidneys and urinary tract for critical care, NP and general medicine learners. Not for clinical decisions: doses and numbers are typical teaching values; follow local protocols.</p>
+  <h3>How it works</h3><ul><li>Four levels: whole body (BodyParts3D anatomy), the kidney cut open in the coronal plane, the bladder outlet and prostate, and one nephron enlarged with its blood supply and the medullary gradient.</li>
+  <li>A physiology engine runs in simulated time: creatinine and urea follow production and clearance; potassium follows intake, cell shifts and excretion; bicarbonate, unmeasured anions, chloride and the gap follow acid loads; sodium follows exchangeable Na+K and total body water; the ECG follows K and Ca.</li>
+  <li>Treatments change the physiology; Treat scores your order and choices.</li></ul>
+  <h3>Credits</h3><p class="credit">Anatomy meshes: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan (Mitsuhashi N et al., Nucleic Acids Res 2009;37:D782-5), decimated and packed for the web. The kidney, bladder and nephron close-ups are modelled from standard anatomy. Clinical images: open-access figures found through NLM Open-i under Creative Commons licences; each shows its authors, journal and licence.</p>`;
+}
+
+// ---------------- tabs, full view, drawer ----------------
+export function selTab(id) { $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + id)); if (document.body.classList.contains('full')) document.body.classList.add('drawer'); if (id === 'labsp') liveInterp(); if (id === 'chal' && !document.querySelector('#tgame')?.children.length && UI.caseId && caseById(UI.caseId)?.tx) { const sel = document.querySelector('#tcase'); if (sel) sel.value = UI.caseId; } }
+UI.selTab = selTab; UI.loadCase = loadCase; UI.popup = popup; UI.look = look; UI.focusKey = focusKey;
+$$('.tab').forEach(t => t.onclick = () => selTab(t.dataset.p));
+// full view keeps the Simulators menu reachable (it moves into the 3D view)
+$('#bbig').onclick = () => {
+  const on = document.body.classList.toggle('full'); $('#bbig').setAttribute('aria-pressed', on); document.body.classList.remove('drawer');
+  const nav = $('#simnav'); if (nav) { if (on) stage.appendChild(nav); else $('header').appendChild(nav); }
+};
+$('#bmenu').onclick = () => document.body.classList.add('drawer');
+$('.dx').onclick = () => document.body.classList.remove('drawer');
