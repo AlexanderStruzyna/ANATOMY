@@ -3,7 +3,7 @@
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=5';
+import {OrbitControls} from './OrbitControls.js?v=6';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -68,8 +68,8 @@ ${{
 float vas = smoothstep(0.88,0.98,1.0-abs(fbm(vO*1.7+2.0)*2.0-1.0)); c = mix(c, c*vec3(1.1,0.62,0.66), vas*0.5);
 for (int i=0;i<8;i++){ vec4 f=uFx[i]; if (f.z<0.5) continue; float w = smoothstep(f.x-0.006,f.x+0.006,vU)*(1.0-smoothstep(f.y-0.006,f.y+0.006,vU))*f.w;
   if (abs(f.z-1.0)<0.1) c = mix(c, c*vec3(1.08,0.92,0.92), clamp(w,0.0,1.0)*0.5);
-  if (abs(f.z-2.0)<0.1) c = mix(c, vec3(0.86,0.2,0.17)*(0.8+0.4*n), clamp(w,0.0,1.0)*0.75);
-  if (abs(f.z-3.0)<0.1) c = mix(c, mix(vec3(0.33,0.07,0.17), vec3(0.1,0.11,0.06), smoothstep(0.6,1.0,f.w))*(0.8+0.4*n), clamp(w,0.0,1.0)*0.9);
+  if (abs(f.z-2.0)<0.1) c = mix(c, vec3(0.86,0.2,0.17)*(0.8+0.4*n), clamp(w*1.2,0.0,1.0)*0.85);
+  if (abs(f.z-3.0)<0.1) c = mix(c, mix(vec3(0.33,0.07,0.17), vec3(0.1,0.11,0.06), smoothstep(0.6,1.0,f.w))*(0.8+0.4*n), clamp(w*1.3,0.0,1.0)*0.95);
   if (abs(f.z-4.0)<0.1) c = mix(c, vec3(0.42,0.04,0.05), clamp(w,0.0,1.0)*0.7);
   if (abs(f.z-5.0)<0.1) { float k = smoothstep(0.45,0.7,fbm(vO*4.0)); c = mix(c, vec3(0.9,0.84,0.72), clamp(w,0.0,1.0)*k); }
   if (abs(f.z-7.0)<0.1) c = mix(c, vec3(0.13,0.08,0.07), clamp(w,0.0,1.0)*0.75);
@@ -82,16 +82,16 @@ c = mix(c, vec3(0.86,0.68,0.32)*(0.9+0.2*n), uD*0.7);
 float pt = smoothstep(0.55,0.75,fbm(vO*1.6)); c = mix(c, mix(vec3(0.78,0.62,0.45), vec3(0.3,0.06,0.06), pt), uB*0.8);
 float nut = smoothstep(0.5,0.62,vn(vO*7.0)); c = mix(c, mix(vec3(0.75,0.55,0.35), vec3(0.32,0.05,0.07), nut), uE*0.7);
 if (!gl_FrontFacing) c *= 0.7;`,
-  panc:`float lb = smoothstep(0.3,0.7,vn(vO*9.0)); c *= 0.82 + 0.3*lb;
+  panc:`c = mix(c, vec3(0.88,0.72,0.5), 0.35); float lb = smoothstep(0.3,0.7,vn(vO*9.0)); c *= 0.8 + 0.32*lb;
 c = mix(c, vec3(0.86,0.36,0.26)*(0.8+0.3*lb), uA*0.8);
 float nk = smoothstep(0.45,0.7,fbm(vO*2.2)); c = mix(c, vec3(0.16,0.1,0.07), uB*nk);
 c = mix(c, vec3(0.92,0.9,0.82), uC*smoothstep(0.5,0.7,vn(vO*3.0)));`,
-  gb:`c *= 0.85 + 0.25*n; c = mix(c, vec3(0.55,0.24,0.14), uA*0.6); c = mix(c, vec3(0.12,0.16,0.08), uB*0.7);`,
+  gb:`c = mix(c, vec3(0.46,0.56,0.4), 0.6); c *= 0.85 + 0.25*n; c = mix(c, vec3(0.6,0.2,0.15)*(0.85+0.3*n), uA*0.75); c = mix(c, vec3(0.12,0.16,0.08), uB*0.7);`,
   plain:`c *= 0.86 + 0.24*n; c = mix(c, vec3(0.86,0.2,0.18), uA*0.7); c = mix(c, vec3(0.2,0.06,0.12), uB*0.8);`,
 }[kind]}
 c = mix(c, vec3(0.42,0.07,0.09), clamp(vP*1.7,0.0,1.0)*0.85);
 float hl = 0.0; for (int i=0;i<4;i++) { if (abs(vR-uHL[i])<0.5) hl = 1.0; if (abs(vR-uHL2[i])<0.5) hl = 1.0; }
-c = mix(c, vec3(0.2,0.85,1.0), hl*(0.42+0.16*sin(uT*4.0)));
+c = mix(c, vec3(0.2,0.85,1.0), hl*(0.16+0.1*sin(uT*4.0)));
 diffuseColor.rgb = c;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 vec3 dn = vec3(fbm(vO*6.0+1.3), fbm(vO*6.0+7.1), fbm(vO*6.0+3.7)) - 0.5; normal = normalize(normal + dn*${kind === 'liver' ? '(0.22+uC*0.9)' : kind === 'panc' ? '0.55' : '0.3'});`);
@@ -515,32 +515,41 @@ const NOGHOST = new Set(['bone', 'cart', 'tooth', 'skin', 'lung', 'perit', 'eye'
 // focus: show the chosen structures on their own (mode 'hide': everything else, skeleton included, is hidden) or with faint
 // glass context (mode 'ghost'), and draw a glowing outline round them.
 // spec: orgs (organ keys), keys (named meshes), layers (drawn layers to keep), classes (part classes to keep)
+// frame the camera on a set of organs, drawn structures and the lesions (for case views)
+export function frameOn(orgs, keys, dir = [0.12, 0.18, 1], pad = 1.5) {
+  const b = new THREE.Box3(), os = new Set(orgs || []), ks = new Set(keys || []);
+  for (const p of S.parts) if (p.mesh && (os.has(p.org || p.id) || ks.has(p.n))) b.expandByObject(p.mesh);
+  for (const m of D) if (ks.has(m.userData.key)) b.expandByObject(m);
+  for (const m of LES) if (m.visible) b.expandByObject(m);
+  if (b.isEmpty()) return false;
+  frameBox(b.min.toArray(), b.max.toArray(), dir, pad); return true;
+}
 export function setFocus(orgs, keys, spec = {}) {
   const on = !!(orgs || keys || spec.layers || spec.classes);
-  S.focus = on ? {orgs:new Set(orgs || []), keys:new Set(keys || []), layers:new Set(spec.layers || []), classes:new Set(spec.classes || []), mode:spec.mode || S.isoMode || 'hide'} : null;
+  S.focus = on ? {orgs:new Set(orgs || []), keys:new Set(keys || []), layers:new Set(spec.layers || []), classes:new Set(spec.classes || []), mode:spec.mode || S.isoMode || 'hide', ghost:new Set(spec.ghost || [])} : null;
   const F = S.focus, ghost = F && F.mode === 'ghost';
   for (const p of S.parts) if (p.mesh && !NOGHOST.has(p.c)) {
     if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material;
-    const keep = !F || keptPart(p);
-    p.mesh.material = keep || !ghost ? (p.mesh.material === GHOST ? p.mesh.userData.matF : p.mesh.material) : GHOST;
+    const keep = !F || keptPart(p), g = F && (ghost ? !keep : F.ghost.has(p.org || p.id));
+    p.mesh.material = g ? GHOST : p.mesh.material === GHOST ? p.mesh.userData.matF : p.mesh.material;
   }
   for (const m of D) {
     if (!m.userData.matF) m.userData.matF = m.material;
-    const keep = !F || keptDrawn(m);
-    m.material = keep || !ghost ? (m.material === GHOST ? m.userData.matF : m.material) : GHOST;
+    const keep = !F || keptDrawn(m), g = F && ghost && !keep;
+    m.material = g ? GHOST : m.material === GHOST ? m.userData.matF : m.material;
   }
   if (S.hlKeys) highlight(S.hlRegions || [], [...S.hlKeys]);
   applyLayers(); outline(on ? spec.outline ?? [...(orgs || []), ...(keys || [])] : []);
 }
 // is the structure a label names on screen? (false when isolation hides it)
 export function labelShown(t) {
-  if (!S.focus || S.focus.mode !== 'hide') return true;
+  if (!S.focus) return true;
   const tl = t.toLowerCase(), ps = S.parts.filter(p => p.mesh && [p.n, p.org, p.id].some(x => x && String(x).toLowerCase() === tl));
-  if (ps.length) return ps.some(p => p.mesh.visible);
+  if (ps.length) return ps.some(p => p.mesh.visible && p.mesh.material !== GHOST);
   const ds = D.filter(m => (m.userData.key || '').toLowerCase() === tl);
   if (ds.length) return ds.some(m => m.visible);
   const org = {oesophagus:'eso', jejunum:'jej', ileum:'ile', caecum:'col', 'transverse colon':'col', 'descending colon':'col', sigmoid:'col', rectum:'rec', pancreas:'pan', spleen:'spl', 'portal vein':'portal', cbd:'Common bile duct'}[tl];
-  if (org) { const p = S.parts.find(q => q.mesh && (q.org || q.id) === org); if (p) return p.mesh.visible; return D.some(m => m.visible && (m.userData.layer === org || m.userData.key === org)); }
+  if (org) { const p = S.parts.find(q => q.mesh && (q.org || q.id) === org); if (p) return p.mesh.visible && p.mesh.material !== GHOST; return D.some(m => m.visible && (m.userData.layer === org || m.userData.key === org)); }
   return false;
 }
 function keptPart(p) { const F = S.focus; return F.orgs.has(p.org || p.id) || F.keys.has(p.n) || F.classes.has(p.c); }
