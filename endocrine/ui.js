@@ -1,12 +1,12 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js';
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js';
-import {AXES, axisByKey} from './axes.js';
-import {CASES, CASE_GROUPS, caseById} from './cases.js';
-import {TX, TX_CATS} from './tx.js';
-import {QB} from './qbank.js';
-import {IMG, GIMG} from './images.js';
+import * as C from './core.js?v=2';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=2';
+import {AXES, axisByKey} from './axes.js?v=2';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=2';
+import {TX, TX_CATS} from './tx.js?v=2';
+import {QB} from './qbank.js?v=2';
+import {IMG, GIMG} from './images.js?v=2';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
