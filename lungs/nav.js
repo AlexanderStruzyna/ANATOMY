@@ -84,8 +84,8 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   if (window.__panelGrip) return; window.__panelGrip = 1;
   const st = document.createElement('style');
   st.textContent = `#pgrip{position:fixed;z-index:9990;width:14px;cursor:col-resize;touch-action:none;display:none;align-items:center;justify-content:center}
-#pgrip i,#asplit::after{content:"";display:block;width:4px;height:46px;border-radius:3px;background:repeating-linear-gradient(0deg,#5b8fa3 0 3px,transparent 3px 6px);opacity:.75}
-#pgrip:hover i,#pgrip.on i,#asplit:hover::after{opacity:1;background:repeating-linear-gradient(0deg,#2bc4e0 0 3px,transparent 3px 6px)}
+#pgrip i,#asplit::after,body:not(.drawer) .agrip::after{content:"";display:block;width:4px;height:46px;border-radius:3px;background:repeating-linear-gradient(0deg,#5b8fa3 0 3px,transparent 3px 6px);opacity:.75}
+#pgrip:hover i,#pgrip.on i,#asplit:hover::after,body:not(.drawer) .agrip:hover::after{opacity:1;background:repeating-linear-gradient(0deg,#2bc4e0 0 3px,transparent 3px 6px)}
 #pgrip.on{background:rgba(43,196,224,.12)}#asplit{display:flex;align-items:center;justify-content:center}body.float #asplit{display:none}`;
   document.head.appendChild(st);
   const own = document.getElementById('asplit');
@@ -101,7 +101,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   const recheck = () => { if (!grid || !W) return; grid.classList.remove('__pw'); const two = cols() === 2; if (two) grid.classList.add('__pw'); };
   const place = () => {
     aside = aside && aside.isConnected ? aside : find(); if (!aside) { g.style.display = 'none'; return; } grid = aside.parentElement;
-    const r = aside.getBoundingClientRect(), vis = r.width > 120 && r.height > 120 && getComputedStyle(aside).display !== 'none' && cols() === 2 && innerWidth > 760;
+    const r = aside.getBoundingClientRect(), vis = !aside.querySelector('.agrip') && r.width > 120 && r.height > 120 && getComputedStyle(aside).display !== 'none' && cols() === 2 && innerWidth > 760;
     if (!vis) { g.style.display = 'none'; return; }
     const top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight);
     Object.assign(g.style, {display:'flex', left:(r.left - 13) + 'px', top:top + 'px', height:Math.max(40, bot - top) + 'px'});
