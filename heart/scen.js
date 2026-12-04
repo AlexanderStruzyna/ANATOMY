@@ -570,10 +570,10 @@ export const SCEN = [
      {label:'Isoproterenol infusion', set:{hr:124, vit:{hr:124, sbp:142, dbp:80}}, note:'Direct beta-1 stimulation still works.'}]},
 
 {id:'asd', g:'Pericardium, valves and muscle', title:'Atrial septal defect with paradoxical embolism', rhythm:'nsr', hr:84,
- vit:V({hr:84, sbp:122, dbp:74, spo2:96, cvp:8, pas:38, pad:16, ci:3.4}), lead:'V1', mods:{rbbb:true}, vis:{dil:[0.2, 0.22, 0, -0.04], rvd:0.25}, view:'4ch',
+ vit:V({hr:84, sbp:122, dbp:74, spo2:96, cvp:8, pas:38, pad:16, ci:3.4}), lead:'V1', mods:{rbbb:true}, vis:{dil:[0.2, 0.22, 0, -0.04], rvd:0.25}, dev:['asd'], view:'4ch',
  sum:'A secundum atrial septal defect lets blood flow from the left atrium to the right, so the right heart and lungs carry extra volume for decades. A clot from a leg vein crossed the hole during a cough and caused a stroke (paradoxical embolism). A smaller cousin, a patent foramen ovale (PFO), is found in about a quarter of adults.',
  find:['Fixed, widely split S2 (no change with breathing) and a pulmonary flow murmur', 'RBBB (incomplete or complete) with right axis deviation; dilated RA and RV', 'Bubble study: microbubbles cross into the left heart; Qp:Qs over 1.5 for a significant shunt'],
  mgmt:['Device closure (or surgery) for right heart enlargement or paradoxical embolism, before severe pulmonary hypertension', 'Stroke with PFO in younger patients: closure plus antiplatelet therapy reduces recurrence', 'Air filters on all IV lines'],
  watch:['Air in an IV line can reach the brain or coronaries through the hole', 'Late Eisenmenger syndrome: pulmonary pressures exceed systemic, the shunt reverses and closure becomes harmful', 'Atrial arrhythmias (AF, flutter) from the stretched atria'],
- tx:[{label:'Percutaneous device closure', set:{mods:{}, vis:{dil:[0.08, 0.08, 0, 0], rvd:0}, vit:{pas:28, pad:12, spo2:98}}, note:'The right heart shrinks back over months.'}]},
+ tx:[{label:'Percutaneous device closure', set:{mods:{}, dev:['asdocc'], vis:{dil:[0.08, 0.08, 0, 0], rvd:0}, vit:{pas:28, pad:12, spo2:98}}, note:'The right heart shrinks back over months.'}]},
 ];
