@@ -14,7 +14,7 @@ const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-export const UI = {caseId:null, running:true, rate:6, labels:true, over:{tx:true, drug:false, horm:false}};
+export const UI = {caseId:null, running:true, rate:6, labels:true, over:{tx:false, drug:false, horm:false}};
 window.__sim = {C, P, UI, step};
 const stage = $('#stage');
 addEventListener('error', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Error: ' + (e.message || e); });
@@ -335,7 +335,7 @@ function buildAbout() {
 }
 
 // ---------------- tabs, full view, drawer ----------------
-export function selTab(id) { $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + id)); if (document.body.classList.contains('full')) document.body.classList.add('drawer'); if (id === 'labsp') liveInterp(); }
+export function selTab(id) { $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === id)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + id)); if (document.body.classList.contains('full')) document.body.classList.add('drawer'); if (id === 'labsp') liveInterp(); if (id === 'chal' && !document.querySelector('#tgame')?.children.length && UI.caseId && caseById(UI.caseId)?.tx) { const sel = document.querySelector('#tcase'); if (sel) sel.value = UI.caseId; } }
 UI.selTab = selTab; UI.loadCase = loadCase; UI.popup = popup; UI.look = look; UI.focusKey = focusKey;
 $$('.tab').forEach(t => t.onclick = () => selTab(t.dataset.p));
 // full view keeps the Simulators menu reachable (it moves into the 3D view)

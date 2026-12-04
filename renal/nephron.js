@@ -108,14 +108,14 @@ export function buildNephron() {
   for (let i = 0; i < 70; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), wm); s.position.set(-4 + rnd() * 9, 4 + rnd() * 10, -1.6 + rnd() * 3); N.ain.add(s); }
   N.ain.visible = false; N.ain.traverse(o => { if (o.isMesh) o.userData.part = {k:'n_ain', n:'Interstitial inflammatory cells (lymphocytes, eosinophils)', c:'neph'}; }); G.nephron.add(N.ain);
   // flow particles
-  const fg = new THREE.SphereGeometry(0.075, 8, 6);
+  const fg = new THREE.SphereGeometry(0.11, 8, 6);
   N.fmat = new THREE.MeshBasicMaterial({color:0xfff2a0}); N.bmat = new THREE.MeshBasicMaterial({color:0xff4040});
   for (let i = 0; i < 140; i++) { const m = new THREE.Mesh(fg, N.fmat.clone()); m.userData.u = i / 140; m.raycast = () => {}; G.nephron.add(m); N.flow.push(m); }
   N.bcurve = new THREE.CatmullRomCurve3([V(-7.2, 4.5, 0.45), V(-7.25, 10, 0.45), ...N.affPts, N.glomC, ...N.effPts, V(-1.6, 6.6, -1.0), V(-1.4, 0, -0.9), V(-1.45, -6, -0.9), V(-1.75, -6, -0.8), V(-1.7, 4, -0.8), V(-6.5, 6.5, -0.7), V(-8.3, 6.5, -0.6), V(-8.4, 12, -0.6)]);
   for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), N.bmat); m.userData.u = i / 70; m.raycast = () => {}; G.nephron.add(m); N.blood.push(m); }
   G.nephron.scale.setScalar(1);
   S.nephBox = key => {
-    if (!key) return {c:[0.5, 0, 0], d:46};
+    if (!key) return {c:[0.5, 2, 0], d:64};
     if (key === 'glom') return {c:N.glomC.toArray(), d:11};
     if (key === 'tal') return {c:[0.8, -4, 0], d:26};
     if (key === 'cd') return {c:[4.1, 0, 0], d:30};

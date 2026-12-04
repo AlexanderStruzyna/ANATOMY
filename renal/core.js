@@ -303,7 +303,7 @@ export function focusMesh(mesh, dirHint) {
   let dir = dirHint ? new THREE.Vector3(...dirHint) : camera.position.clone().sub(controls.target);
   if (!dirHint && S.level === 'body') { dir.set(c.x * 0.02, 0.1, 1); if (mesh.userData.part?.layer === 'adr' || /kid/.test(mesh.userData.part?.k || '')) dir.set(c.x > 0 ? 0.35 : -0.35, 0.1, 1); }
   if (!dirHint && S.level !== 'body') dir.set(0.05, 0.05, 1);
-  dir.normalize(); const d = Math.max(r * 2.6, S.level === 'body' ? 9 : 2.5) * (camera.aspect < 0.8 ? 1.4 : 1);
+  dir.normalize(); const d = Math.max(r * (S.level === 'body' ? 3.4 : 2.6), S.level === 'body' ? 24 : 2.5) * (camera.aspect < 0.8 ? 1.4 : 1);
   flyTo(c, c.clone().add(dir.multiplyScalar(d)));
 }
 export function findMesh(key) {
