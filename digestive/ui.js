@@ -1,14 +1,14 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=5';
-import {INFO} from './parts.js?v=5';
-import {CASES, GROUPS, caseById} from './cases.js?v=5';
-import {TX, DEV} from './tx.js?v=5';
-import {IMG} from './images.js?v=5';
-import {initTreat} from './treat.js?v=5';
-import {initQuiz} from './quiz.js?v=5';
-import {DEPTH} from './casedepth.js?v=5';
-import {wallPanel, SEG_OF} from './wall.js?v=5';
+import * as C from './core.js?v=6';
+import {INFO} from './parts.js?v=6';
+import {CASES, GROUPS, caseById} from './cases.js?v=6';
+import {TX, DEV} from './tx.js?v=6';
+import {IMG} from './images.js?v=6';
+import {initTreat} from './treat.js?v=6';
+import {initQuiz} from './quiz.js?v=6';
+import {DEPTH} from './casedepth.js?v=6';
+import {wallPanel, SEG_OF} from './wall.js?v=6';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -211,7 +211,8 @@ for (const p of $$('.pop')) {
 
 // ---------------- info cards ----------------
 function figure(k) { const im = IMG[k]; return im ? `<figure><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"><figcaption>${esc(im.cap)} · <a href="${esc(im.page)}" target="_blank" rel="noopener">${esc(im.credit)}</a></figcaption></figure>` : ''; }
-const REGION_ORG = r => /esophagus/i.test(r) ? 'eso' : /Duodenum/.test(r) ? 'duo' : /jejunum/i.test(r) ? 'jej' : /ileum/i.test(r) ? 'ile' : /Segment/.test(r) ? 'liv' : /pancreas|Uncinate/i.test(r) ? 'pan' : /Rectum|Anal/.test(r) ? 'rec' : /Appendix/.test(r) ? 'app' : /colon|Caecum|flexure/i.test(r) ? 'col' : /Gallbladder/.test(r) ? 'gb' : 'sto';
+const REGION_ORG0 = r => /esophagus/i.test(r) ? 'eso' : /Duodenum/.test(r) ? 'duo' : /jejunum/i.test(r) ? 'jej' : /ileum/i.test(r) ? 'ile' : /Segment/.test(r) ? 'liv' : /pancreas|Uncinate/i.test(r) ? 'pan' : /Rectum|Anal/.test(r) ? 'rec' : /Appendix/.test(r) ? 'app' : /colon|Caecum|flexure/i.test(r) ? 'col' : /Gallbladder/.test(r) ? 'gb' : 'sto';
+const REGION_ORG = r => /artery|vein|duct|trunk|plexus/i.test(r) ? null : REGION_ORG0(r);
 function openWall(k) { const eb = popup('popW', 'Gut wall up close'); wallPanel(eb, k || 'jej'); }
 UI.openWall = openWall;
 function centreOf(key) {
@@ -289,21 +290,46 @@ export function loadCase(id, opts = {}) {
   document.body.classList.toggle('case', !!c);
   $('#chip').textContent = c ? c.n : '';
   UI.pin = null; C.setFocus(null); UI.lesLab = c ? C.lesionSpots() : []; for (const e of lesEls) e.style.display = 'none';
-  if (c) { goView(c.view || 'abd'); C.highlight(c.hl || [], c.keys || []); caseFocus(c); if (!opts.quiet) look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap any structure for details.</span>`); }
+  if (c) { goView(c.view || 'abd'); C.highlight(c.hl || [], c.keys || []); caseFocus(c, true); if (!opts.quiet) look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap any structure for details.</span>`); }
   else { C.highlight([], []); goView('abd'); $('#look').classList.remove('on'); }
   renderCase(); renderCaseList();
 }
 UI.loadCase = loadCase;
 function caseOrgs(c) {   // organs involved in a case: from its highlighted regions, named structures and lesion sites
-  const o = new Set((c.hl || []).map(REGION_ORG));
+  const o = new Set((c.hl || []).map(REGION_ORG).filter(Boolean));
   for (const k of c.keys || []) { const p = S.parts.find(q => q.n === k); if (p) o.add(p.org || p.id); }
   return o;
 }
-function caseFocus(c) { const o = caseOrgs(c); if (UI.caseFade !== false && (o.size || (c.keys || []).length)) C.setFocus([...o], c.keys || []); else C.setFocus(null); }
+const U_ORG = [[0.102, 'eso'], [0.18, 'sto'], [0.251, 'duo'], [0.451, 'jej'], [0.651, 'ile'], [0.949, 'col'], [9, 'rec']];
+const orgAtU = u => U_ORG.find(([e]) => u < e)[1];
+const LM_ORG = n => /^(seg|liv|hilum)/.test(n) ? 'liv' : /^gb/.test(n) ? 'gb' : /^(p[hbtnu]|panc)$/.test(n) ? 'pan' : /^spl/.test(n) ? 'spl' : /^(d[1-4]|dj|amp)$/.test(n) ? 'duo' : /^app/.test(n) ? 'app' : /^(caecum|asc|hf|tc|sf|desc|sig|icv)$/.test(n) ? 'col' : /^(ti|ile)$/.test(n) ? 'ile' : n === 'jej' ? 'jej' : /^(rec|anus)$/.test(n) ? 'rec' : /^(gej|ues|hiatus|eso)$/.test(n) ? 'eso' : /^(fundus|antrum|pylorus|sto_|greater|lesser)/.test(n) ? 'sto' : null;
+function caseAll(c) {   // every organ a case touches: highlighted regions, named parts, lesion sites, organ changes and gut segments with findings
+  const o = caseOrgs(c);
+  for (const l of c.les || []) { const g = typeof l.at === 'string' && LM_ORG(l.at); if (g) o.add(g); }
+  for (const k of Object.keys(c.org || {})) o.add(k);
+  for (const f of c.fx || []) { if (f.type === 7 || f.type === 4) continue; const a = C.U_OF[f.from] ?? f.from, b = C.U_OF[f.to] ?? f.to; if (b - a > 0.45 && ![2, 3, 5].includes(f.type)) continue;
+    for (let u = a; u <= b + 1e-6; u += 0.01) o.add(orgAtU(u)); o.add(orgAtU(b)); }
+  return o;
+}
+const NEI = {gb:['liv', 'duo'], liv:['gb', 'sto'], pan:['duo', 'spl'], spl:['sto', 'pan'], app:['col', 'ile'], eso:['sto'], sto:['eso', 'duo'], duo:['sto', 'pan'], jej:['duo', 'ile'], ile:['jej', 'col'], col:['ile', 'rec'], rec:['col']};
+function caseFocus(c, frame) {
+  const all = caseAll(c), prim = caseOrgs(c);
+  for (const l of c.les || []) { const g = typeof l.at === 'string' && LM_ORG(l.at); if (g) prim.add(g); }
+  for (const k of Object.keys(c.org || {})) if (Object.keys(c.org[k]).length) prim.add(k);
+  for (const f of c.fx || []) if ([2, 3, 5, 6].includes(f.type)) { const a = C.U_OF[f.from] ?? f.from, b = C.U_OF[f.to] ?? f.to; for (let u = a; u <= b + 1e-6; u += 0.01) prim.add(orgAtU(Math.min(u, b))); }
+  if (!prim.size) for (const o of all) prim.add(o);
+  const inner = (c.les || []).some(l => ['mass', 'abscess', 'stones', 'cbdstone', 'clot', 'tvein', 'blood'].includes(l.t) && typeof l.at === 'string' && /^(seg|liv|hilum|gb|p[hbtnu]|spl)/.test(l.at));
+  C.setGlass(inner || UI.glassUser || false);
+  const ctx = new Set([...all, ...[...prim].flatMap(o => NEI[o] || [])].filter(o => !prim.has(o)));
+  if (UI.caseFade === false || !(prim.size || (c.keys || []).length)) { C.setFocus(null); return; }
+  setHidden([]);
+  C.setFocus([...prim, ...ctx], c.keys || [], {mode:'hide', ghost:[...ctx], outline:inner ? (c.keys || []) : [...prim, ...(c.keys || [])]});
+  if (frame) C.frameOn(c.fl ? [] : [...prim], c.fl ? [] : c.keys || [], c.dir, c.fl ? 4 : 1.5);
+}
 function caseTour(step) {
   const c = UI.case; if (!c) return; const L = UI.lesLab || [], d = DEPTH[c.id];
   $$('#ctour [data-t]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === step));
-  if (step === 0) { $('#cutK').value = ''; $('#cutK').onchange(); C.setGlass(UI.glassUser || false); UI.pin = null; goView(c.view || 'abd'); caseFocus(c); look(`<b>Where:</b> ${esc([...(c.hl || []), ...(c.keys || [])].join(', ') || 'see the highlighted organs')}. Glowing parts are involved; the rest is faded. ${esc(c.sum)}`); }
+  if (step === 0) { $('#cutK').value = ''; $('#cutK').onchange(); C.setGlass(UI.glassUser || false); UI.pin = null; goView(c.view || 'abd'); caseFocus(c, true); look(`<b>Where:</b> ${esc([...(c.hl || []), ...(c.keys || [])].join(', ') || 'see the highlighted organs')}. Glowing parts are involved; the rest is faded. ${esc(c.sum)}`); }
   if (step === 1) { C.setGlass(true); const t = L[0]; if (t) { C.framePoint(t.c, Math.min(9, t.r * 2.2), [t.c[0] * 0.03, 0.2, 1]); UI.pin = [t.key, t.c]; } else if ((c.hl || [])[0] && S.rc[c.hl[0]]) { const r = S.rc[c.hl[0]]; C.framePoint(r.c, 6, [r.c[0] * 0.03, 0.2, 1]); UI.pin = [c.hl[0], r.c]; }
     look(`<b>Close-up:</b> ${esc(c.find.slice(0, 3).join('; '))}.`); }
   if (step === 2) { const t = L[0]?.c || (c.hl?.[0] && S.rc[c.hl[0]]?.c); C.setGlass(true); if (t) { $('#cutK').value = 'ax'; $('#cutK').onchange(); const R = cutRange('ax'); $('#cutP').value = clamp((t[1] + 0.5 - R[0]) / (R[1] - R[0]), 0, 1); $('#cutP').oninput(); C.flyTo(t, [t[0] + 1, t[1] + 22, t[2] + 8], 900); S.focusR = 0; }
@@ -417,6 +443,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=5').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=6').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

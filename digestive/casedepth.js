@@ -1,3 +1,4 @@
+import {MORE_DEPTH} from './cases2.js?v=6';
 // Mechanism (pathophysiology) and the guideline or trial sources each case was checked against.
 export const DEPTH = {
   pud:{p:'Acid and pepsin digest mucosa where defences fail. H. pylori (antral gastritis, more gastrin, more acid into the bulb) and NSAIDs (block COX-1, so less prostaglandin, mucus, bicarbonate and blood flow) are the two big causes. A posterior bulb ulcer erodes into the gastroduodenal artery, a large branch of the common hepatic artery, so bleeding can be brisk. Blood in the gut is digested and absorbed as protein, so the BUN rises out of proportion to the creatinine.',
@@ -89,3 +90,5 @@ export const DEPTH = {
   refeed:{p:'In starvation the body runs on fat and ketones and total-body phosphate, potassium and magnesium are depleted even when blood levels look normal. Feeding (especially carbohydrate) releases insulin, which drives phosphate, potassium and magnesium into cells and uses phosphate for ATP and 2,3-DPG and uses thiamine for glucose metabolism. Blood levels crash: weakness, respiratory failure, arrhythmias, heart failure and Wernicke encephalopathy.',
     s:'ASPEN consensus recommendations for refeeding syndrome (da Silva 2020); NICE CG32 nutrition support in adults (updated 2017).'},
 };
+
+Object.assign(DEPTH, MORE_DEPTH);
