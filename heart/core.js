@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=23';
+import {OrbitControls} from './OrbitControls.js?v=24';
 export {THREE};
 
 export const LAYERS = [
@@ -310,8 +310,13 @@ export function resize() {
   const el = renderer.domElement.parentElement; const w = el.clientWidth, h = el.clientHeight;
   if (!w || !h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  camera.fov = w / h < 0.8 ? 46 : 34; camera.updateProjectionMatrix();
+  camera.fov = w / h < 0.8 ? 46 : 34;
+  if (S.shiftX) camera.setViewOffset(w, h, -S.shiftX, 0, w, h); else camera.clearViewOffset();
+  camera.zoom = S.shiftX ? Math.max(0.82, 1 - 0.8 * S.shiftX / w) : 1;   // and step back a little so it fits the part left uncovered
+  camera.updateProjectionMatrix();
 }
+// slide the picture right by px so a panel over the left of the view does not cover the heart
+export function setShift(px) { px = Math.round(px || 0); if (px === (S.shiftX || 0)) return; S.shiftX = px; resize(); }
 
 const CUTHIDE = /^(Descending aorta|Brachiocephalic|Right common carotid|Left common carotid|Right subclavian|Left subclavian|Right brachiocephalic|Left brachiocephalic|Pulmonary trunk and arteries \(|Pulmonary veins \(in)/;
 // ---------------------------------------------------------------- visibility, highlight, see-through

@@ -1,8 +1,8 @@
 // More drawn devices, drains and lesions: chest tubes, pericardial drain, epicardial pacing wires, VA-ECMO, LVAD,
 // ICD/CRT leads, defibrillator pads, aortic dissection flap, valve vegetation, VSD after MI.
 // Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
-import {THREE, S, get} from './core.js?v=23';
-import {OV as X} from './extras.js?v=23';
+import {THREE, S, get} from './core.js?v=24';
+import {OV as X} from './extras.js?v=24';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -117,6 +117,16 @@ export function build() {
   { const sc = L('sc'), sn = L('sn'), p = sc.clone().lerp(L('avc'), 0.25); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.2, 12, 36), mat(0x5a0d0d, {roughness:0.7}));
     ring.position.copy(p); ring.lookAt(p.clone().add(sn)); vsd.add(ring); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.75, 28), mat(0x120202, {side:THREE.DoubleSide})); hole.position.copy(p); hole.lookAt(p.clone().add(sn)); vsd.add(hole); X.vsdPos = p; }
   tag(vsd, 'Ventricular septal rupture after MI'); X.vsd = vsd;
+  // secundum atrial septal defect: a hole in the fossa ovalis region of the interatrial septum, and the double-disc occluder that closes it
+  const asd = group('Atrial septal defect'), asdo = group('ASD occluder');
+  { const ra = L('cRA'), la = L('cLA'), n = la.clone().sub(ra).normalize(), p = ra.clone().lerp(la, 0.5).add(V(0, -0.35, -0.25));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.18, 12, 36), mat(0x6a1a14, {roughness:0.75})); ring.position.copy(p); ring.lookAt(p.clone().add(n)); asd.add(ring);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.66, 28), mat(0x120202, {side:THREE.DoubleSide})); hole.position.copy(p); hole.lookAt(p.clone().add(n)); asd.add(hole); X.asdPos = p;
+    const disc = (off, r) => { const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.12, 32), mat(0xc8ccd2, {metalness:0.7, roughness:0.35})); d.position.copy(p).addScaledVector(n, off); d.quaternion.setFromUnitVectors(V(0, 1, 0), n); return d; };
+    asdo.add(disc(0.22, 1.25), disc(-0.22, 1.15));
+    const waist = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.44, 24), mat(0x9aa0a8, {metalness:0.6, roughness:0.4})); waist.position.copy(p); waist.quaternion.setFromUnitVectors(V(0, 1, 0), n); asdo.add(waist); }
+  tag(asd, 'Secundum atrial septal defect (hole in the interatrial septum)'); X.asd = asd;
+  tag(asdo, 'ASD occluder: two nitinol mesh discs clamp the septum around the hole'); X.asdocc = asdo;
   // aortic valve vegetation (left-sided endocarditis): hangs from a cusp into the LV outflow tract
   const vao = group('Aortic valve vegetation');
   { const av = L('AV'), n = L('AVn').normalize(); const geo = new THREE.IcosahedronGeometry(0.62, 3), p = geo.attributes.position;
@@ -196,7 +206,7 @@ export function buildSurgery() {
   tag(cp, 'Cardiopulmonary bypass: aortic cannula (red), venous cannula (blue), cross-clamp and cardioplegia line'); X.cpb = cp;
 }
 
-export const DEV2 = {ppm:'ppm', cabg:'cabg', swires:'swires', cpb:'cpb', chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd', mvr:'mvr'};
+export const DEV2 = {ppm:'ppm', cabg:'cabg', swires:'swires', cpb:'cpb', chest:'chest', pleural:'pleural', pdrain:'pdrain', epi:'epi', ecmo:'ecmo', lvad:'lvad', icd:'icd', pads:'pads', dissect:'dissect', veg:'veg', vsd:'vsd', mvr:'mvr', asd:'asd', asdocc:'asdocc'};
 export function show(list) { const w = new Set(list || []); for (const k of Object.keys(DEV2)) if (X[k]) X[k].visible = w.has(k) && S.layer.dev; }
 // shock: pads appear, a flash crosses the chest
 export function shockFx() {

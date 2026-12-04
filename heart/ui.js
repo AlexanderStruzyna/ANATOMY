@@ -1,19 +1,19 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=23';
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=23';
-import {RX, DX} from './explain.js?v=23';
-import {SCEN, GROUPS} from './scen.js?v=23';
-import * as EX from './extras.js?v=23';
-import * as DV2 from './devices2.js?v=23';
-import * as FLOW from './flow.js?v=23';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=23';
-import {IMG} from './images.js?v=23';
-import {STUDY} from './study.js?v=23';
-import * as L3 from './leads3d.js?v=23';
-import {PEARL, together} from './pearls.js?v=23';
-import {LEADDIR, leadOf} from './rhythm.js?v=23';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=23';
-import * as CL from './clot.js?v=23';
-import * as HS from './sounds.js?v=23';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift} from './core.js?v=24';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=24';
+import {RX, DX} from './explain.js?v=24';
+import {SCEN, GROUPS} from './scen.js?v=24';
+import * as EX from './extras.js?v=24';
+import * as DV2 from './devices2.js?v=24';
+import * as FLOW from './flow.js?v=24';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=24';
+import {IMG} from './images.js?v=24';
+import {STUDY} from './study.js?v=24';
+import * as L3 from './leads3d.js?v=24';
+import {PEARL, together} from './pearls.js?v=24';
+import {LEADDIR, leadOf} from './rhythm.js?v=24';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=24';
+import * as CL from './clot.js?v=24';
+import * as HS from './sounds.js?v=24';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -81,7 +81,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=23').then(m => m.on('error', showErr));
+import('./core.js?v=24').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -306,6 +306,8 @@ function loadCase(id, first) {
   if (sc.flow) setFlow(true, true);
   setTimeout(qtxRender, 0);
   if (!first) explain({title:sc.title, what:sc.sum, look:sc.find.slice(0, 3), pearls:PEARL.case[sc.id]?.tid, tip:sc.tx?.length ? 'Try the treatments under Treat and watch what changes.' : '', sugg:{view:sc.view || 'front', see:!!sc.see, flow:!!sc.flow, focus:PEARL.case[sc.id]?.focus, label:'where it happens'}});
+  // open every case on the problem itself, not just the preset view: same as pressing "Show me"
+  if (!first) setTimeout(() => { if (cur === sc) $('#explain .esug:not(.done)')?.click(); }, 650);
 }
 function showStage(i) {
   const c = STUDY[cur.id].course[i]; curTx = -1; clearTimeout(seqTimer);
@@ -338,6 +340,7 @@ function applyTx(i) {
 let lastState = null;
 function applyState(st, first, keepRhythm) {
   lastState = st; clearMeds(true); setTimeout(refreshPicture, 0);
+  if (mon) mon.hist = {};   // old pressures from the last case would mix into the new readings (e.g. 210/-25)
   if (!keepRhythm) eng.set({rhythm:st.rhythm, hr:st.hr, st:st.st ? ST_SETS[st.st] : {}, mods:st.mods, prefill:first}); else { eng.st = st.st ? ST_SETS[st.st] : {}; eng.mods = st.mods; eng.gen++; }
   eng.setVitals(st.vit);
   eng.dev = {iabp:st.dev.includes('iabp'), impella:st.dev.includes('impella')};
@@ -591,7 +594,7 @@ function buildDevMenu() {
   return box;
 }
 const DEVTXT = {};
-const DEVNAME = {ppm:'Permanent pacemaker', pacer:'Temporary pacing lead', icd:'ICD / CRT', epi:'Epicardial wires', pa:'PA catheter', cvc:'Central line', iabp:'IABP', impella:'Impella', ecmo:'VA-ECMO', lvad:'LVAD', tavr:'TAVR', cabg:'CABG grafts', cpb:'Bypass circuit', chest:'Mediastinal chest tubes', pleural:'Pleural chest tube', pdrain:'Pericardial drain', pads:'Defibrillator pads', swires:'Sternal wires', dissect:'Aortic dissection flap', veg:'Vegetation', vsd:'Septal rupture'};
+const DEVNAME = {asd:'Atrial septal defect', asdocc:'ASD occluder', ppm:'Permanent pacemaker', pacer:'Temporary pacing lead', icd:'ICD / CRT', epi:'Epicardial wires', pa:'PA catheter', cvc:'Central line', iabp:'IABP', impella:'Impella', ecmo:'VA-ECMO', lvad:'LVAD', tavr:'TAVR', cabg:'CABG grafts', cpb:'Bypass circuit', chest:'Mediastinal chest tubes', pleural:'Pleural chest tube', pdrain:'Pericardial drain', pads:'Defibrillator pads', swires:'Sternal wires', dissect:'Aortic dissection flap', veg:'Vegetation', vsd:'Septal rupture'};
 
 // ---------------------------------------------------------------- explainer popup (draggable) and pacing visuals
 function showDevice(k, on) {
@@ -611,10 +614,10 @@ function applySugg(g) {
   else if (!g.view) { const k = curView; goView(k); }
 }
 // "Show me" spotlight: a pulsing ring and label on the structure, and the camera flies to it
-const FP = {sn:'Sinus node', avn:'AV node', MV:'Mitral valve', TV:'Tricuspid valve', AV:'Aortic valve', PV:'Pulmonary valve', cRA:'Right atrium', cRV:'Right ventricle', cLA:'Left atrium', cLV:'Left ventricle', apex:'Apex',
+const FP = {asd:'Atrial septal defect', sn:'Sinus node', avn:'AV node', MV:'Mitral valve', TV:'Tricuspid valve', AV:'Aortic valve', PV:'Pulmonary valve', cRA:'Right atrium', cRV:'Right ventricle', cLA:'Left atrium', cLV:'Left ventricle', apex:'Apex',
   laa:'Left atrial appendage', lad:'LAD', lcx:'Circumflex', rca:'Right coronary artery', aorta:'Aorta', pa:'Pulmonary arteries', peri:'Pericardium', septum:'Interventricular septum',
   ppmA:'Atrial lead tip', ppmV:'Ventricular lead tip', rv:'RV lead tip', lv:'LV lead (coronary sinus)', epiA:'Atrial epicardial wires', epiV:'Ventricular epicardial wires', tcp:'Pads'};
-const INSIDE = new Set(['sn', 'avn', 'MV', 'TV', 'AV', 'PV', 'cRA', 'cRV', 'cLA', 'cLV', 'laa', 'septum', 'pacer', 'icd', 'impella', 'cvc', 'pa', 'tavr', 'ppm']);
+const INSIDE = new Set(['asd', 'sn', 'avn', 'MV', 'TV', 'AV', 'PV', 'cRA', 'cRV', 'cLA', 'cLV', 'laa', 'septum', 'pacer', 'icd', 'impella', 'cvc', 'pa', 'tavr', 'ppm']);
 let focusSpr = null, focusLbl = null, focusUntil = 0;
 function buildFocus() {
   const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
@@ -650,6 +653,17 @@ function focusFrame() {
   const s = 2.6 + 0.6 * Math.sin(now / 170); focusSpr.scale.set(s, s, 1);
   const pp = project(focusSpr.position); focusLbl.style.display = pp.behind ? 'none' : ''; focusLbl.style.transform = `translate(${pp.x + 22}px,${pp.y - 30}px)`;
 }
+// keep the heart clear of the info box: when the box sits over the left of a wide view, slide the picture right
+function panelShift() {
+  const cv = get().renderer.domElement.parentElement, e = $('#explain'); if (!cv) return;
+  const cr = cv.getBoundingClientRect(); let sh = 0;
+  if (e && e.classList.contains('on') && !e.classList.contains('min') && cr.width >= 640) {
+    const er = e.getBoundingClientRect();
+    if (er.height > 120 && er.right > cr.left && er.left < cr.left + cr.width * 0.4 && er.bottom > cr.top + 40 && er.top < cr.bottom - 40) sh = Math.min((er.right - cr.left) / 2, cr.width * 0.24);
+  }
+  setShift(sh);
+}
+setInterval(panelShift, 350);
 function explain({title, what, look, tip, sugg, leads, pearls}) {
   let b = $('#explain');
   if (!b) {
@@ -1420,7 +1434,7 @@ function clotToggle() { if (clotPlay) return clotStop(); if (!CL.isOn()) clotOpe
 function clotHide() { clotStop(); CL.setOn(false); clotWide = null; if (lastState) EX.showVis(lastState.vis); }
 function clotStop() { clearInterval(clotPlay); clotPlay = null; const b = $('#clotplay'); if (b) b.textContent = '▶ Play'; }
 // ---------------------------------------------------------------- make defects easy to see: a pulsing x-ray glow through the walls and a tag
-const DEFECTS = [['veg', 0xffe066, 'Vegetation'], ['vegao', 0xffe066, 'Aortic valve vegetation'], ['mvrclot', 0xff4a3d, 'Valve thrombus'], ['msfunnel', 0xffd27a, 'Stenotic mitral valve'], ['vsd', 0xff4d6d, 'Septal rupture (hole)'], ['dissect', 0xffa040, 'Dissection flap'], ['laa', 0xff4a3d, 'LA appendage clot'], ['pe', 0xff4a3d, 'Saddle embolus']];
+const DEFECTS = [['veg', 0xffe066, 'Vegetation'], ['vegao', 0xffe066, 'Aortic valve vegetation'], ['mvrclot', 0xff4a3d, 'Valve thrombus'], ['msfunnel', 0xffd27a, 'Stenotic mitral valve'], ['vsd', 0xff4d6d, 'Septal rupture (hole)'], ['asd', 0xff4d6d, 'Atrial septal defect (hole)'], ['dissect', 0xffa040, 'Dissection flap'], ['laa', 0xff4a3d, 'LA appendage clot'], ['pe', 0xff4a3d, 'Saddle embolus']];
 const defTags = [];
 function buildDefects() {
   const X = EX.OV, add = (g, col, name) => { if (!g) return; const ms = []; g.traverse(o => { if (o.isMesh && !o.userData.dghost) ms.push(o); });
