@@ -42,8 +42,7 @@ for p in P:
 def add(i, n, c, g, sex, tgt, **kw):
     v, f = stl(i, tgt); items.append(dict(id=i, n=n, c=c, g=g, sex=sex, v=v, f=f, **kw)); return v, f
 # male genital organs (BodyParts3D)
-for i, n, c, t in [('FMA7211', 'Right testis', 'testis', 2000), ('FMA7212', 'Left testis', 'testis', 2000), ('FMA18256', 'Right epididymis', 'epid', 800),
-                   ('FMA18257', 'Left epididymis', 'epid', 800), ('FMA19387', 'Right seminal vesicle', 'sv', 1500), ('FMA19388', 'Left seminal vesicle', 'sv', 1500),
+for i, n, c, t in [('FMA19387', 'Right seminal vesicle', 'sv', 1500), ('FMA19388', 'Left seminal vesicle', 'sv', 1500),
                    ('FMA9600', 'Prostate', 'prostate', 3000), ('FMA18247', 'Glans penis', 'glans', 3000), ('FMA19618', 'Corpora cavernosa', 'erectile', 4000),
                    ('FMA19617nsn', 'Corpus spongiosum', 'spong', 2500), ('FMA19667', 'Urethra (male)', 'urethra', 1500),
                    ('FMA19235', 'Right ductus (vas) deferens', 'vas', 1500), ('FMA19236', 'Left ductus (vas) deferens', 'vas', 1500)]:
@@ -82,7 +81,7 @@ for it in items:
     if it['id'] == 'FMA3784':
         v, f = it['v'], it['f']; keep = v[f].max(1)[:, 1] < 118; it['f'] = f[keep]
 
-for it in shapes.female(): it['g'] = 'ext' if it['c'] in ('vulva', 'vulva2', 'erectile', 'gland', 'fat') or it['id'] in ('perineal_m_f',) else 'repro'; items.append(it)
+for it in shapes.female(): it['g'] = 'floor' if it['id'] in ('ias', 'eus_f') else 'ext' if it['c'] in ('vulva', 'vulva2', 'erectile', 'gland', 'fat') or it['id'] in ('perineal_m_f',) else 'repro'; items.append(it)
 for it in items:
     if it['id'] in ('perineal_m_f', 'perineal_body'): it['g'] = 'floor'
 for it in shapes.breasts(skin.v): it['g'] = 'breast'; items.append(it)

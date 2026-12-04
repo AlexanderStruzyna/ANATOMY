@@ -95,7 +95,12 @@ def female():
         o_c = OVARY(s); oax = nrm(np.array([s * 0.15, 1, -0.3]))
         def ov(P, o_c=o_c, oax=oax):
             _, x_, n_ = frame(oax)
-            return ell(P, o_c, [0.95, 1.45, 0.6], axes=[x_, oax, n_]) + noise(P, 0.06, 5, 3 + s)
+            o = ell(P, o_c, [0.95, 1.45, 0.6], axes=[x_, oax, n_])
+            rng = np.random.RandomState(5 + s)   # antral follicles bulging from the cortex
+            for _ in range(9):
+                d = rng.randn(3); d /= np.linalg.norm(d); q = o_c + x_ * d[0] * 0.8 + oax * d[1] * 1.25 + n_ * d[2] * 0.48
+                o = smin(o, ell(P, q, [0.22, 0.22, 0.22]) , 0.12)
+            return o + noise(P, 0.04, 5, 3 + s)
         v, f = mesh(ov, o_c - 2, o_c + 2, 0.06, 2500)
         items.append(dict(id='ovary_' + side[0], n=f'{side} ovary', c='ovary', sex='F', v=v, f=f, side=side[0]))
         # broad ligament: peritoneal sheet from the tube down to the pelvic floor, uterus to side wall
@@ -124,6 +129,38 @@ def female():
         def barth(P, bp=bp): return ell(P, bp, [0.42, 0.5, 0.36])
         v, f = mesh(barth, bp - 1, bp + 1, 0.05, 500)
         items.append(dict(id='barth_' + side[0], n=f'{side} Bartholin (greater vestibular) gland', c='gland', sex='F', v=v, f=f, side=side[0]))
+    # hymenal remnants (carunculae) round the introitus, and the paraurethral (Skene) glands either side of the meatus
+    hc = VP(-1.6, 0, -0.35)
+    def hym(P):
+        o = 1e9
+        for k in range(7):
+            a = -2.4 + k * 0.8; q = hc + np.array([np.sin(a) * 0.95, 0, 0]) + VU * np.cos(a) * 0.95
+            o = np.minimum(o, ell(P, q, [0.16, 0.16, 0.12]))
+        return o
+    v, f = mesh(hym, hc - 1.4, hc + 1.4, 0.03, 800)
+    items.append(dict(id='hymen', n='Hymenal remnants (carunculae)', c='vulva2', sex='F', v=v, f=f))
+    for s, sd in ((1, 'L'), (-1, 'R')):
+        q = MEATUS + np.array([s * 0.35, 0.15, -0.25])
+        v, f = mesh(lambda P, q=q: ell(P, q, [0.13, 0.22, 0.13]), q - 0.6, q + 0.6, 0.025, 300)
+        items.append(dict(id='skene_' + sd, n=('Left' if s > 0 else 'Right') + ' paraurethral (Skene) gland', c='gland', sex='F', v=v, f=f, side=sd))
+    # nabothian cysts on the ectocervix round the external os (blocked cervical glands under metaplastic epithelium)
+    def nab(P):
+        o = 1e9
+        for d, r in (([0.55, -0.1, 0.25], 0.14), ([-0.5, -0.05, 0.35], 0.11), ([0.2, -0.15, -0.45], 0.12), ([-0.35, -0.1, -0.4], 0.09)):
+            o = np.minimum(o, ell(P, EXT_OS + np.array(d), [r, r, r]))
+        return o
+    v, f = mesh(nab, EXT_OS - 1.2, EXT_OS + 1.2, 0.02, 600)
+    items.append(dict(id='nabothian', n='Nabothian cysts (ectocervix)', c='cyst', sex='F', v=v, f=f))
+    # female urethral sphincter round the middle third of the urethra
+    um = (BLAD_NECK + MEATUS) / 2; ud = nrm(MEATUS - BLAD_NECK)
+    def eusf(P): return sub(tube(P, [um - ud * 0.8, um + ud * 0.8], [0.62, 0.62]), tube(P, [um - ud * 1.2, um + ud * 1.2], [0.36, 0.36]))
+    v, f = mesh(eusf, um - 1.5, um + 1.5, 0.03, 1200)
+    items.append(dict(id='eus_f', n='External urethral sphincter (rhabdosphincter)', c='muscle', sex='F', v=v, f=f))
+    # internal anal sphincter: thickened circular smooth muscle of the anal canal, inside the external sphincter
+    a0, a1 = np.array([0, 76.4, 4.6]), np.array([0, 78.7, 3.8])
+    def ias(P): return sub(tube(P, [a0, a1], [0.78, 0.7]), tube(P, [a0 - (a1 - a0) * 0.3, a1 + (a1 - a0) * 0.3], [0.5, 0.45]))
+    v, f = mesh(ias, a0 - 1.5, a1 + 1.5, 0.04, 1500)
+    items.append(dict(id='ias', n='Internal anal sphincter', c='muscle', sex='B', v=v, f=f))
     # clitoris: glans, body (bending back toward the symphysis) and the two crura along the ischiopubic rami
     def cl(P):
         g = VP(2.55, 0, 0.15); bend = VP(3.3, 0, -1.0)
@@ -211,6 +248,32 @@ def male(get):
         inner = 1e9
         for c in (tl, tr_): inner = np.minimum(inner, ell(P, c + [np.sign(c[0]) * 0.2, -0.25, 0.05], [1.95, 2.5, 2.05]))
         return sub(o, inner) + noise(P, 0.06, 3, 12)
+    # testes and epididymides, smooth and anatomically shaped (the dataset's are coarse): an ovoid testis with its upper pole
+    # tilted forward, the epididymis a C along the posterolateral border (head on the upper pole, body, tail at the lower pole)
+    for c, side, fid, eid in ((tl, 'L', 'FMA7212', 'FMA18257'), (tr_, 'R', 'FMA7211', 'FMA18256')):
+        s = 1 if side == 'L' else -1
+        ax = np.array([0, 1.0, 0.22]); ax /= np.linalg.norm(ax)
+        def tes(P, c=c): return ell(P, c, [1.02, 1.5, 1.15])
+        v, f = mesh(tes, c - 2, c + 2, 0.045, 5000, smooth=3)
+        items.append(dict(id=fid, n=('Left' if side == 'L' else 'Right') + ' testis', c='testis', sex='M', v=v, f=f, side=side))
+        ep = [c + [s * 0.1, 1.55, -0.55], c + [s * 0.35, 1.05, -1.05], c + [s * 0.5, 0.3, -1.25], c + [s * 0.5, -0.5, -1.25], c + [s * 0.4, -1.2, -1.05], c + [s * 0.25, -1.65, -0.7]]
+        cp = catmull(ep, 6)
+        def epi(P, cp=cp): return tube(P, cp, interp_r([0.52, 0.4, 0.3, 0.28, 0.32, 0.36], len(cp))) + noise(P, 0.03, 5, 7)
+        lo, hi = bbox_pts(cp, 1.0)
+        v, f = mesh(epi, lo, hi, 0.04, 2500, smooth=3)
+        items.append(dict(id=eid, n=('Left' if side == 'L' else 'Right') + ' epididymis', c='epid', sex='M', v=v, f=f, side=side))
+        # mediastinum testis and rete testis (posterior, where the tubules converge), appendix testis on the upper pole
+        def rete(P, c=c): return ell(P, c + [s * 0.15, 0.15, -0.85], [0.16, 0.95, 0.2])
+        v, f = mesh(rete, c - 2, c + 2, 0.03, 600)
+        items.append(dict(id='rete_' + side, n=('Left' if side == 'L' else 'Right') + ' mediastinum and rete testis', c='rete', sex='M', v=v, f=f, side=side))
+        q = c + [s * 0.15, 1.52, 0.25]
+        v, f = mesh(lambda P, q=q: ell(P, q, [0.13, 0.2, 0.13]), q - 0.6, q + 0.6, 0.02, 300)
+        items.append(dict(id='apptes_' + side, n=('Left' if side == 'L' else 'Right') + ' appendix testis (hydatid of Morgagni)', c='epid', sex='M', v=v, f=f, side=side))
+    # male external urethral sphincter round the membranous urethra below the prostatic apex
+    e0, e1 = np.array([0, 77.1, 8.3]), np.array([0, 76.1, 8.9])
+    def eusm(P): return sub(tube(P, [e0, e1], [0.62, 0.62]), tube(P, [e0 - (e1 - e0), e1 + (e1 - e0)], [0.3, 0.3]))
+    v, f = mesh(eusm, e0 - 1.5, e1 + 1.5, 0.03, 1200)
+    items.append(dict(id='eus_m', n='External urethral sphincter (rhabdosphincter)', c='muscle', sex='M', v=v, f=f))
     lo, hi = bbox_pts([tl, tr_], 4.5)
     v, f = mesh(scr, lo, hi, 0.1, 4500)
     items.append(dict(id='scrotum', n='Scrotum (skin and dartos)', c='scrotum', sex='M', v=v, f=f))
