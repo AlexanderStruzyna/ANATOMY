@@ -1,7 +1,7 @@
 // Cross-section of a vessel at the picked point: adventitia, media and intima drawn to scale for an artery or vein,
 // with what the case has done to it (plaque, clot, dissection flap with true and false lumens, aneurysm with mural
 // thrombus, spasm, compression) and red cells moving through the lumen at the local flow.
-import {S, flowAt} from './core.js?v=6';
+import {S, flowAt} from './core.js?v=8';
 let raf = 0;
 export function drawXsec(canvas, k, u) {
   cancelAnimationFrame(raf);

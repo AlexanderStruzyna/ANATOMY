@@ -1,6 +1,6 @@
 // Notes for everything that is not a vessel: organs, heart, lungs, brain, bones and cartilage, so any tap gives
 // something to learn. partInfo(p) returns {kind, d, c, t, img}.
-import {IMGV} from './images.js?v=6';
+import {IMGV} from './images.js?v=8';
 const ORGAN = {
   'Liver':{d:'Largest solid organ. Dual blood supply: portal vein (about 75% of flow) and hepatic artery (25%), draining through three hepatic veins into the IVC just below the heart.', c:'Shock liver (ischaemic hepatitis) after a hypotensive episode: transaminases in the thousands that fall quickly. Congestive hepatopathy in right heart failure. Liver lacerations are the commonest cause of bleeding in blunt abdominal trauma after the spleen.', t:'Because of its dual supply, a hepatic artery occlusion alone rarely kills the liver, except after transplant, when the bile ducts depend on it.', img:'liver'},
   'Spleen':{d:'Supplied by the splenic artery from the celiac trunk; drains through the splenic vein to the portal vein. Holds a reserve of platelets and red cells.', c:'The most commonly injured organ in blunt abdominal trauma: left upper quadrant pain, Kehr sign (left shoulder tip pain). Stable patients are observed or embolised; unstable ones go to theatre. After splenectomy: vaccines against pneumococcus, meningococcus and Haemophilus.', t:'An enlarged spleen in portal hypertension sequesters platelets, a clue to cirrhosis.'},

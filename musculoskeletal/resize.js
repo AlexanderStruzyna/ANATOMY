@@ -14,6 +14,8 @@ const set = (el, k, v) => el.style.setProperty(k, v, 'important');
 
 function fit(el) {
   const W = +el.dataset.rw, H = +el.dataset.rh; if (!W || !H) return;
+  // the Explore menu keeps its text size and scrolls inside; only the box changes size
+  if (el.id === 'tools') { busy = true; set(el, 'zoom', 1); set(el, 'width', W + 'px'); set(el, 'height', H + 'px'); set(el, 'max-height', 'none'); set(el, 'max-width', 'none'); setTimeout(() => busy = false, 0); return; }
   busy = true; set(el, 'max-width', 'none'); set(el, 'max-height', 'none'); set(el, 'overflow', 'hidden');
   const fits = z => { set(el, 'zoom', z); set(el, 'width', (W / z) + 'px'); set(el, 'height', 'auto'); return el.scrollHeight * z <= H + 1; };
   let lo = 0.5, hi = 2.6;
@@ -32,7 +34,7 @@ function bind(el) {
     // pin the top-left corner where it is, so the box grows to the right and down
     el.style.left = (r.left - par.left) + 'px'; el.style.top = (r.top - par.top) + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto';
     const mv = ev => { last = ev; ev.preventDefault(); if (raf) return; raf = requestAnimationFrame(() => { raf = 0;
-      const W = Math.max(170, Math.min(par.right - r.left - 4, r.width + last.clientX - sx)), H = Math.max(80, Math.min(par.bottom - r.top - 4, r.height + last.clientY - sy));
+      const W = Math.max(140, Math.min(par.right - r.left - 4, r.width + last.clientX - sx)), H = Math.max(80, Math.min(par.bottom - r.top - 4, r.height + last.clientY - sy));
       el.dataset.rw = Math.round(W); el.dataset.rh = Math.round(H); fit(el); }); };
     const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
     addEventListener('pointermove', mv, {passive:false}); addEventListener('pointerup', up); addEventListener('pointercancel', up);

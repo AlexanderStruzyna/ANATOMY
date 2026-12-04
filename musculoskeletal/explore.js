@@ -1,11 +1,11 @@
 // Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
-import * as C from './core.js?v=25';
-import * as FX from './fx.js?v=25';
+import * as C from './core.js?v=26';
+import * as FX from './fx.js?v=26';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments'], ['nerve', 'Nerves'], ['artery', 'Arteries'], ['vein', 'Veins']];
+const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments'], ['nerve', 'Nerves'], ['artery', 'Arteries'], ['vein', 'Veins'], ['bursa', 'Bursae'], ['organ', 'Organs']];
 
 const box = document.createElement('div'); box.id = 'tools';
-box.innerHTML = `<button class="t-head" id="tHead" aria-expanded="true">Explore</button>
+box.innerHTML = `<div class="t-top"><button class="t-head" id="tHead" aria-expanded="true" title="Show or hide the menu">Explore</button><button class="t-hide" id="tHide" title="Hide the menu">Hide</button></div>
 <div class="t-body">
   <div class="t-lbl">Layers</div>
   <div class="t-chips">${LAY.map(([k, n]) => `<button data-tl="${k}">${n}</button>`).join('')}</div>
@@ -74,11 +74,16 @@ const toggleFull = () => setFull(!$('#stage').classList.contains('full'));
 $('#tFull').onclick = toggleFull; if ($('#bFull')) $('#bFull').onclick = toggleFull;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#stage').classList.contains('full')) setFull(false); });
 
-// collapse; on phones the panel sits under the 3D view instead of over it
-$('#tHead').onclick = () => { const on = box.classList.toggle('shut'); $('#tHead').setAttribute('aria-expanded', !on); };
-function place() { const narrow = window.innerWidth < 700;
-  if (narrow && box.parentElement.id === 'stage' && !$('#stage').classList.contains('full')) { $('#stage').after(box); box.classList.add('below'); }
-  else if ((!narrow || $('#stage').classList.contains('full')) && box.parentElement.id !== 'stage') { $('#stage').appendChild(box); box.classList.remove('below'); } }
+// collapse; the panel always floats at the side of the 3D view (phones too), scrolls inside, and can be hidden, moved and resized
+const setShut = on => { box.classList.toggle('shut', on); $('#tHead').setAttribute('aria-expanded', !on); fitH(); };
+$('#tHead').onclick = () => setShut(!box.classList.contains('shut'));
+$('#tHide').onclick = () => setShut(true);
+// keep the whole panel inside the 3D view, so its list scrolls instead of running off the bottom
+function fitH() { const st = $('#stage'); if (!st || box.dataset.rw) return; box.style.maxHeight = Math.max(120, st.clientHeight - box.offsetTop - 10) + 'px'; }
+function place() {
+  if (box.parentElement.id !== 'stage') $('#stage').appendChild(box);
+  box.classList.remove('below'); fitH(); }
+setInterval(fitH, 700);
 window.addEventListener('resize', place); place();
 if (window.innerWidth < 1100) box.classList.add('shut');
 C.on && C.on('layers', syncLayers);
