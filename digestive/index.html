@@ -45,6 +45,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #labs .lab{font-size:12px;background:#121c24;border:1px solid #233340;border-radius:7px;padding:1px 7px}#labs .lab b{color:#9fd8e8;font-weight:600}
 .cutbox{display:inline-flex;align-items:center;gap:6px}.cutbox select{width:auto;margin:0;min-height:38px;padding:4px 8px;font-size:14px}.cutbox input{width:120px}
 .rev{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#0f151c}.rev h4{margin:0 0 4px;font-size:15px}.rev p{margin:4px 0;font-size:13.5px}
+div.wsvg{background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:4px;margin:6px 0}div.wsvg .co:hover text{fill:#40e0ff}
 div.steps{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 6px}div.steps .btn{min-width:32px}div.steps .btn.on{background:var(--acc);color:#04222b;border-color:var(--acc)}
 ol.steps{padding-left:20px;font-size:14px}ol.steps li{margin:4px 0}
 .list .btn.sm small{display:block}
@@ -158,15 +159,16 @@ input[type=range]{accent-color:var(--acc);width:100%}
       <button class="tab" role="tab" data-p="img" aria-selected="false">Images</button>
     </div>
     <div class="pane on" id="p-exp"></div>
-    <div class="pane" id="p-cases"><div id="caselist"></div><div id="casebox"></div></div>
+    <div class="pane" id="p-cases"><div id="casebox"></div><h3 id="allcases">All cases</h3><div id="caselist"></div></div>
     <div class="pane" id="p-treat"></div>
     <div class="pane" id="p-exam"></div>
     <div class="pane" id="p-img"></div>
   </aside>
 </div>
 <div class="pop" id="popI" style="left:auto;right:16px;top:96px"><div class="eh"><span class="et">Selected</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<div class="pop" id="popM" style="left:16px;top:96px"><div class="eh"><span class="et">Follow a meal</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popM"><div class="eh"><span class="et">Follow a meal</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popW"><div class="eh"><span class="et">Gut wall up close</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=1"></script>
-<script src="nav.js?v=1" defer></script>
+<script type="module" src="ui.js?v=2"></script>
+<script src="nav.js?v=2" defer></script>
 </body></html>

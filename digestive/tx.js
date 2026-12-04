@@ -1,7 +1,7 @@
 // Treatment catalogue for the cases and the Treat game. cat = group in the Treat panel; why = the teaching point shown in
 // hints and the debrief; dev = device it places; fixes = what it changes on the 3D model when it is a right step.
 // Cases decide which steps are right, in what order, and which ones do harm.
-import * as C from './core.js?v=1';
+import * as C from './core.js?v=2';
 const {THREE} = C;
 export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR', 'Surgery', 'Tubes and drains', 'Supportive'];
 export const TX = {

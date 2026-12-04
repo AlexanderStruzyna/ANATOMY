@@ -1,12 +1,14 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=1';
-import {INFO} from './parts.js?v=1';
-import {CASES, GROUPS, caseById} from './cases.js?v=1';
-import {TX, DEV} from './tx.js?v=1';
-import {IMG} from './images.js?v=1';
-import {initTreat} from './treat.js?v=1';
-import {initQuiz} from './quiz.js?v=1';
+import * as C from './core.js?v=2';
+import {INFO} from './parts.js?v=2';
+import {CASES, GROUPS, caseById} from './cases.js?v=2';
+import {TX, DEV} from './tx.js?v=2';
+import {IMG} from './images.js?v=2';
+import {initTreat} from './treat.js?v=2';
+import {initQuiz} from './quiz.js?v=2';
+import {DEPTH} from './casedepth.js?v=2';
+import {wallPanel, SEG_OF} from './wall.js?v=2';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -110,6 +112,14 @@ const MEALINFO = [
    sec:'Mucus.', abs:'A little water; rectal drugs bypass part of first-pass liver metabolism (lower rectal veins drain to the systemic circulation).',
    clin:'Spinal cord injury above the conus causes reflex bowel; cauda equina causes a flaccid, areflexic bowel. Faecal impaction in older patients can cause overflow diarrhoea and delirium.'}];
 let mealSegs = null;
+// a suggested camera view for each stop, hiding the organs in front of that part of the tube
+const MEALVIEW = ['mouth', 'mouth', 'eso', 'sto', 'duo', 'sb', 'sb', 'col', 'rec'];
+function mealView(i, p) {
+  p = p || C.bolusInfo()?.pos; if (!p) return;
+  if (S.cut) { C.flyTo(p.toArray(), [p.x + 1, p.y + 20, p.z + 7], 900); S.focusR = 0; return; }
+  if (S.bolusFollow) { const t = p.toArray(); C.flyTo(t, [t[0] + 4, t[1] + 3, t[2] + 18], 900); S.focusR = 7; return; }
+  S.viewShift = innerWidth > 640 ? -0.17 : 0; goView(MEALVIEW[i]); S.viewShift = 0; C.setGlass(true);
+}
 function mealHTML(i) {
   const m = MEALINFO[i], info = C.bolusInfo();
   return `<div class="steps">${MEALINFO.map((x, j) => `<button class="btn sm${j === i ? ' on' : ''}" data-ms="${j}" title="${esc(x.t)}">${j + 1}</button>`).join('')}</div>
@@ -117,7 +127,7 @@ function mealHTML(i) {
     <p>${esc(m.what)}</p><p><b>Secretions and hormones:</b> ${esc(m.sec)}</p><p><b>Absorbed here:</b> ${esc(m.abs)}</p><div class="tb"><b>Clinical link:</b> ${esc(m.clin)}</div>
     <div class="bar" style="margin-top:6px"><button class="btn sm" id="mPrev">⏮</button><button class="btn sm" id="mPlay">${info?.paused ? '▶ Play' : '⏸ Pause'}</button><button class="btn sm" id="mNext">⏭</button>
     <select id="mSpd" aria-label="Speed" style="width:auto;min-height:30px;padding:2px 6px;margin:0"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
-    <button class="btn sm" id="mFol" aria-pressed="${!!S.bolusFollow}">🎥 Follow</button><button class="btn sm" id="mAx">Slice with it</button><button class="btn sm" id="mStop">■ Stop</button></div>`;
+    <button class="btn sm" id="mView">🎯 Suggested view</button><button class="btn sm" id="mFol" aria-pressed="${!!S.bolusFollow}">🎥 Follow close</button><button class="btn sm" id="mAx">Slice with it</button><button class="btn sm" id="mWall">🔬 Wall here</button><button class="btn sm" id="mStop">■ Stop</button></div>`;
 }
 let mealCur = -1;
 function mealRender(i) {
@@ -126,16 +136,18 @@ function mealRender(i) {
   $('#mPrev').onclick = () => C.bolusSeek(mealCur - 1); $('#mNext').onclick = () => C.bolusSeek(mealCur + 1);
   $('#mPlay').onclick = () => { const p = !C.bolusInfo()?.paused; C.bolusPause(p); $('#mPlay').textContent = p ? '▶ Play' : '⏸ Pause'; };
   $('#mSpd').value = String(S.bolusSpeed || 1); $('#mSpd').onchange = e => { S.bolusSpeed = +e.target.value; };
-  $('#mFol').onclick = () => { S.bolusFollow = !S.bolusFollow; $('#mFol').setAttribute('aria-pressed', S.bolusFollow); };
+  $('#mFol').onclick = () => { S.bolusFollow = !S.bolusFollow; $('#mFol').setAttribute('aria-pressed', S.bolusFollow); mealView(mealCur); };
+  $('#mView').onclick = () => { S.bolusFollow = false; $('#mFol').setAttribute('aria-pressed', false); mealView(mealCur); };
   $('#mAx').onclick = () => { const k = $('#cutK').value ? '' : 'ax'; $('#cutK').value = k; $('#cutK').onchange(); const p = C.bolusInfo()?.pos; if (k && p) C.flyTo(p.toArray(), [p.x + 1, p.y + 20, p.z + 7], 900); };
   $('#mStop').onclick = () => mealStop();
+  $('#mWall').onclick = () => openWall(['eso', 'eso', 'eso', 'sto', 'duo', 'jej', 'ile', 'col', 'rec'][mealCur]);
 }
 function mealStop() { C.stopBolus(); C.setGlass(UI.glassUser || false); $('#popM').classList.remove('on'); const b = $('#mealBtn'); if (b) b.setAttribute('aria-pressed', false); }
 function meal(b) {
   if (S.bolusOn) return mealStop();
-  b.setAttribute('aria-pressed', true); C.setFocus(null); setHidden([]); C.setGlass(true); S.bolusFollow = true; S.bolusSpeed = S.bolusSpeed || 1;
+  b.setAttribute('aria-pressed', true); C.setFocus(null); setHidden([]); C.setGlass(true); S.bolusFollow = false; S.bolusSpeed = S.bolusSpeed || 1;
   mealSegs = C.startBolus((s, p, i) => {
-    if (i !== mealCur) { mealRender(i); const tgt = p.toArray(); const off = S.cut ? [1, 20, 7] : MEALINFO[i].view === 'mouth' ? [9, 1, 9] : [5, 3, 26]; C.flyTo(tgt, [tgt[0] + off[0], tgt[1] + off[1], tgt[2] + off[2]], 900); S.focusR = S.cut ? 0 : 9; }
+    if (i !== mealCur) { mealRender(i); mealView(i, p); }
     if (S.cut) { const v = S.cut.pos, R = cutRange(S.cut.kind); $('#cutP').value = (v - R[0]) / (R[1] - R[0]); }
     if (s >= 1) { b.setAttribute('aria-pressed', false); C.setGlass(UI.glassUser || false); }
   });
@@ -146,10 +158,15 @@ $('#look .x').onclick = () => $('#look').classList.remove('on');
 
 // ---------------- labels ----------------
 const lab = $('#labels'); const labEls = [];
+const lesEls = [];
 const pinEl = document.createElement('div'); pinEl.className = 'lbl pin'; lab.appendChild(pinEl);
 function updLabels() {
   const pq = UI.pin ? C.project(UI.pin[1]) : null;
   if (pq) { pinEl.textContent = '◉ ' + UI.pin[0]; pinEl.style.display = ''; pinEl.style.transform = `translate(${pq[0]}px,${pq[1]}px) translate(-50%,-150%)`; } else pinEl.style.display = 'none';
+  (UI.lesLab || []).forEach((l, i) => { let e = lesEls[i]; if (!e) { e = document.createElement('div'); e.className = 'lbl les'; lab.appendChild(e); lesEls[i] = e; }
+    e.textContent = '⚠ ' + l.key; const q = UI.labelsOn && !S.cut && !(UI.pin && UI.pin[0] === l.key) ? C.project(l.c) : null;
+    if (!q) e.style.display = 'none'; else { e.style.display = ''; e.style.transform = `translate(${q[0]}px,${q[1]}px) translate(-50%,-130%)`; } });
+  for (let i = (UI.lesLab || []).length; i < lesEls.length; i++) lesEls[i].style.display = 'none';
   if (!S.labels.length) return;
   if (!labEls.length) for (const [t] of S.labels) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = t; lab.appendChild(d); labEls.push(d); }
   S.labels.forEach(([t, p, layer], i) => {
@@ -162,8 +179,8 @@ function updLabels() {
 export function popup(id, title) {
   const p = $('#' + id); if (title) p.querySelector('.et').textContent = title;
   if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
-    const r = stage.getBoundingClientRect(), w = Math.max(270, Math.min(350, r.width * 0.45));
-    p.style.width = w + 'px'; p.style.left = (id === 'popM' ? r.left + 10 : Math.max(8, r.right - w - 10)) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 46) + 'px';
+    const r = stage.getBoundingClientRect(), w = id === 'popW' ? Math.max(300, Math.min(560, r.width * 0.8)) : Math.max(270, Math.min(350, r.width * 0.45));
+    p.style.width = w + 'px'; p.style.left = (id === 'popM' || id === 'popW' ? r.left + 10 : Math.max(8, r.right - w - 10)) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 46) + 'px';
     p.style.maxHeight = Math.max(260, Math.min(r.height - 56, innerHeight - r.top - 60)) + 'px';
   }
   p.classList.add('on'); p.classList.remove('min'); return p.querySelector('.eb');
@@ -184,7 +201,9 @@ for (const p of $$('.pop')) {
 
 // ---------------- info cards ----------------
 function figure(k) { const im = IMG[k]; return im ? `<figure><img src="${esc(im.src)}" alt="${esc(im.cap)}" loading="lazy"><figcaption>${esc(im.cap)} · <a href="${esc(im.page)}" target="_blank" rel="noopener">${esc(im.credit)}</a></figcaption></figure>` : ''; }
-const REGION_ORG = r => /esophagus/i.test(r) ? 'eso' : /Duodenum/.test(r) ? 'duo' : /Jejunum/.test(r) ? 'jej' : /ileum/i.test(r) ? 'ile' : /Segment/.test(r) ? 'liv' : /pancreas|Uncinate/i.test(r) ? 'pan' : /Rectum|Anal/.test(r) ? 'rec' : /Appendix/.test(r) ? 'app' : /colon|Caecum|flexure/i.test(r) ? 'col' : /Gallbladder/.test(r) ? 'gb' : 'sto';
+const REGION_ORG = r => /esophagus/i.test(r) ? 'eso' : /Duodenum/.test(r) ? 'duo' : /jejunum/i.test(r) ? 'jej' : /ileum/i.test(r) ? 'ile' : /Segment/.test(r) ? 'liv' : /pancreas|Uncinate/i.test(r) ? 'pan' : /Rectum|Anal/.test(r) ? 'rec' : /Appendix/.test(r) ? 'app' : /colon|Caecum|flexure/i.test(r) ? 'col' : /Gallbladder/.test(r) ? 'gb' : 'sto';
+function openWall(k) { const eb = popup('popW', 'Gut wall up close'); wallPanel(eb, k || 'jej'); }
+UI.openWall = openWall;
 function centreOf(key) {
   if (S.rc?.[key]) return S.rc[key].c;
   const ms = C.drawnByKey(key), part = S.parts.find(p => p.n === key), obj = ms[0] || part?.mesh; if (!obj) return null;
@@ -205,23 +224,25 @@ export function infoCard(key, opt = {}) {
   const eb = popup('popI', key);
   const rows = inf ? [['d', ''], ['f', 'What it does'], ['b', 'Blood supply and nerves'], ['c', 'Clinical']].filter(([k]) => inf[k]).map(([k, t]) => t ? `<p><b>${t}:</b> ${esc(inf[k])}</p>` : `<p>${esc(inf[k])}</p>`).join('') : '<p class="small">Part of the model.</p>';
   eb.innerHTML = `${inf?.g ? `<div class="small">${esc(inf.g)}</div>` : ''}${rows}${inf?.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}${inf?.img ? figure(inf.img) : ''}
-    <div class="bar" style="margin-top:8px"><button class="btn sm" id="iBest">🎯 Best view</button><button class="btn sm" id="iFocus" aria-pressed="${UI.focusOn ?? true}">✨ Fade the rest</button><button class="btn sm" id="iSolo">Show it alone</button><button class="btn sm" id="iAll">Show everything</button></div>`;
-  const regions = S.rc?.[key] ? [key] : [], keys = regions.length ? [] : [key];
+    <div class="bar" style="margin-top:8px"><button class="btn sm" id="iBest">🎯 Best view</button>${inf?.wall || SEG_OF(key) || SEG_OF(INFO[key]?.g || '') ? '<button class="btn sm" id="iWall">🔬 Wall up close</button>' : ''}<button class="btn sm" id="iFocus" aria-pressed="${UI.focusOn ?? true}">✨ Fade the rest</button><button class="btn sm" id="iSolo">Show it alone</button><button class="btn sm" id="iAll">Show everything</button></div>`;
+  const tgt = (!S.rc?.[key] && !C.drawnByKey(key).length && !S.parts.some(p => p.n === key) && inf?.at) ? inf.at : key;
+  const regions = S.rc?.[tgt] ? [tgt] : [], keys = regions.length ? [] : [tgt];
   C.highlight(regions, keys);
-  const part = S.parts.find(p => p.n === key), isDis = inf?.g === 'Disease';
-  const fo = regions.length ? [[REGION_ORG(key)], []] : part ? [[part.org || part.id], [key]] : C.drawnByKey(key).length ? [[], [key]] : null;
+  const part = S.parts.find(p => p.n === tgt), isDis = inf?.g === 'Disease';
+  const fo = regions.length ? [[REGION_ORG(tgt)], []] : part ? [[part.org || part.id], [tgt]] : C.drawnByKey(tgt).length ? [[], [tgt]] : null;
   UI.focusOn = UI.focusOn ?? true;
   const applyFocus = () => { if (fo && UI.focusOn && !isDis) C.setFocus(...fo); else C.setFocus(null); };
-  applyFocus(); UI.pin = centreOf(key) ? [key, centreOf(key)] : null; updLabels(true);
-  $('#iBest').onclick = () => bestView(key);
+  applyFocus(); UI.pin = centreOf(tgt) ? [key, centreOf(tgt)] : null; updLabels(true);
+  $('#iBest').onclick = () => bestView(tgt);
+  const wb = $('#iWall'); if (wb) wb.onclick = () => openWall(SEG_OF(key) || SEG_OF(INFO[key]?.at || '') || SEG_OF(INFO[key]?.g || ''));
   $('#iSolo').onclick = () => {
-    const own = regions.length ? REGION_ORG(key) : S.parts.find(p => p.n === key)?.org;
+    const own = regions.length ? REGION_ORG(tgt) : S.parts.find(p => p.n === tgt)?.org;
     const all = ['eso', 'sto', 'duo', 'jej', 'ile', 'col', 'rec', 'app', 'liv', 'gb', 'pan', 'spl', 'ivc'];
-    setHidden(all.filter(k => k !== own)); bestView(key);
+    setHidden(all.filter(k => k !== own)); bestView(tgt);
   };
   $('#iAll').onclick = () => { setHidden([]); UI.focusOn = false; $('#iFocus').setAttribute('aria-pressed', false); C.setFocus(null); };
   $('#iFocus').onclick = () => { UI.focusOn = !UI.focusOn; $('#iFocus').setAttribute('aria-pressed', UI.focusOn); applyFocus(); };
-  if (opt.fly !== false) bestView(key);
+  if (opt.fly !== false) bestView(tgt);
 }
 C.on('pick', hit => {
   if (!hit) return;
@@ -256,11 +277,28 @@ export function loadCase(id, opts = {}) {
   UI.setVitals({...NORMAL, ...(c?.v || {})}, false);
   document.body.classList.toggle('case', !!c);
   $('#chip').textContent = c ? c.n : '';
-  if (c) { goView(c.view || 'abd'); C.highlight(c.hl || [], c.keys || []); if (!opts.quiet) look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap any structure for details.</span>`); }
+  UI.pin = null; C.setFocus(null); UI.lesLab = c ? C.lesionSpots() : []; for (const e of lesEls) e.style.display = 'none';
+  if (c) { goView(c.view || 'abd'); C.highlight(c.hl || [], c.keys || []); caseFocus(c); if (!opts.quiet) look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap any structure for details.</span>`); }
   else { C.highlight([], []); goView('abd'); $('#look').classList.remove('on'); }
   renderCase(); renderCaseList();
 }
 UI.loadCase = loadCase;
+function caseOrgs(c) {   // organs involved in a case: from its highlighted regions, named structures and lesion sites
+  const o = new Set((c.hl || []).map(REGION_ORG));
+  for (const k of c.keys || []) { const p = S.parts.find(q => q.n === k); if (p) o.add(p.org || p.id); }
+  return o;
+}
+function caseFocus(c) { const o = caseOrgs(c); if (UI.caseFade !== false && (o.size || (c.keys || []).length)) C.setFocus([...o], c.keys || []); else C.setFocus(null); }
+function caseTour(step) {
+  const c = UI.case; if (!c) return; const L = UI.lesLab || [], d = DEPTH[c.id];
+  $$('#ctour [data-t]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === step));
+  if (step === 0) { $('#cutK').value = ''; $('#cutK').onchange(); C.setGlass(UI.glassUser || false); UI.pin = null; goView(c.view || 'abd'); caseFocus(c); look(`<b>Where:</b> ${esc([...(c.hl || []), ...(c.keys || [])].join(', ') || 'see the highlighted organs')}. Glowing parts are involved; the rest is faded. ${esc(c.sum)}`); }
+  if (step === 1) { C.setGlass(true); const t = L[0]; if (t) { C.framePoint(t.c, Math.min(9, t.r * 2.2), [t.c[0] * 0.03, 0.2, 1]); UI.pin = [t.key, t.c]; } else if ((c.hl || [])[0] && S.rc[c.hl[0]]) { const r = S.rc[c.hl[0]]; C.framePoint(r.c, 6, [r.c[0] * 0.03, 0.2, 1]); UI.pin = [c.hl[0], r.c]; }
+    look(`<b>Close-up:</b> ${esc(c.find.slice(0, 3).join('; '))}.`); }
+  if (step === 2) { const t = L[0]?.c || (c.hl?.[0] && S.rc[c.hl[0]]?.c); C.setGlass(true); if (t) { $('#cutK').value = 'ax'; $('#cutK').onchange(); const R = cutRange('ax'); $('#cutP').value = clamp((t[1] + 0.5 - R[0]) / (R[1] - R[0]), 0, 1); $('#cutP').oninput(); C.flyTo(t, [t[0] + 1, t[1] + 22, t[2] + 8], 900); S.focusR = 0; }
+    look(`<b>Inside and in slice:</b> organs see-through and an axial slice through the problem, like a CT. ${c.img && IMG[c.img] ? 'Compare with the real image in the case panel.' : ''}`); }
+  if (step === 3) look(`<b>Mechanism:</b> ${esc(d?.p || c.pearl)}`);
+}
 UI.txVisual = (k, p) => {
   const c = UI.case; if (!c) return; const tx = TX[k];
   const scopeFor = ['egd', 'egdtx', 'evl', 'ercp', 'ercpstent', 'egdremove'];
@@ -291,17 +329,20 @@ UI.txVisual = (k, p) => {
 function renderCaseList() {
   const el = $('#caselist'); if (!el) return;
   el.innerHTML = GROUPS.map(g => { const cs = CASES.filter(c => c.g === g); return `<details class="grp"${cs.some(c => c.id === UI.caseId) ? ' open' : ''}><summary>${esc(g)} <span class="small">(${cs.length})</span></summary><div class="list">${cs.map(c => `<button class="btn" data-c="${c.id}" aria-pressed="${c.id === UI.caseId}">${esc(c.n)}<small>${esc(c.sum)}</small></button>`).join('')}</div></details>`; }).join('');
-  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { loadCase(b.dataset.c); $('#casebox').scrollIntoView({block:'start', behavior:'smooth'}); });
+  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { loadCase(b.dataset.c); const p = $('#p-cases'); p.scrollTop = 0; if (innerWidth <= 960) $('#casebox').scrollIntoView({block:'start', behavior:'smooth'}); });
 }
 function renderCase() {
   const el = $('#casebox'), c = UI.case; if (!el) return;
   if (!c) { el.innerHTML = ''; return; }
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>
+    <div class="steps" id="ctour"><button class="btn sm" data-t="0">1 Where</button><button class="btn sm" data-t="1">2 Close-up</button><button class="btn sm" data-t="2">3 Inside / slice</button><button class="btn sm" data-t="3">4 Mechanism</button><button class="btn sm" id="cFade" aria-pressed="${UI.caseFade !== false}">✨ Fade the rest</button></div>
     <div class="bar"><button class="btn sm" id="cView">🎯 Show the problem</button>${c.tx ? '<button class="btn sm go" id="cTreat">💊 Treat this patient</button>' : ''}<button class="btn sm" id="cNorm">Normal anatomy</button></div>
-    <h3>Findings</h3>${ul(c.find)}<h3>Tests</h3>${ul(c.dx)}<h3>Management</h3>${ul(c.mgmt)}<div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>
+    ${DEPTH[c.id] ? `<h3>Mechanism</h3><p>${esc(DEPTH[c.id].p)}</p>` : ''}<h3>Findings</h3>${ul(c.find)}<h3>Tests</h3>${ul(c.dx)}<h3>Management</h3>${ul(c.mgmt)}<div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>${DEPTH[c.id]?.s ? `<p class="credit"><b>Checked against:</b> ${esc(DEPTH[c.id].s)}</p>` : ''}
     ${c.img && IMG[c.img] ? `<figure class="cimg"><img src="${esc(IMG[c.img].src)}" alt="${esc(IMG[c.img].cap)}" loading="lazy"><figcaption>${esc(IMG[c.img].cap)} · <a href="${esc(IMG[c.img].page)}" target="_blank" rel="noopener">${esc(IMG[c.img].credit)}</a></figcaption></figure>` : ''}`;
-  $('#cView').onclick = () => { goView(c.view || 'abd'); C.highlight(c.hl || [], c.keys || []); };
+  $('#cView').onclick = () => caseTour(1);
+  $$('#ctour [data-t]').forEach(b => b.onclick = () => caseTour(+b.dataset.t));
+  $('#cFade').onclick = () => { UI.caseFade = UI.caseFade === false; $('#cFade').setAttribute('aria-pressed', UI.caseFade !== false); caseFocus(c); };
   $('#cNorm').onclick = () => loadCase(null);
   const t = $('#cTreat'); if (t) t.onclick = () => { selTab('treat'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
 }
@@ -313,9 +354,11 @@ function renderExplore() {
   el.innerHTML = `<h2>Explore the digestive system</h2><p class="small">Tap anything on the model for an info card (drag it by its title bar, resize it from the corner). The card flies to the best view. Skin starts off; use the tools under the view for slices, see-through organs and liver segments.</p>
     <input type="search" id="xq" placeholder="🔍 Find a structure (e.g. ampulla, caudate, Treitz)" aria-label="Find a structure"><div id="xres" class="list"></div>
     <h3>Layers</h3><div id="layers"></div>
+    <h3>Gut wall up close</h3><p class="small">Cross-sections of every part of the tube with each layer and cell type labelled.</p><button class="btn" id="xWall">🔬 Open the gut wall cross-sections</button>
     <h3>All structures</h3>${Object.entries(groups).map(([g, ks]) => `<details class="grp"><summary>${esc(g)} <span class="small">(${ks.length})</span></summary><div class="list">${ks.map(k => `<button class="btn sm" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></details>`).join('')}
     <h3>Colour key</h3><div class="legend"><span><i style="background:#b0201a"></i>Arteries</span><span><i style="background:#7d4a96"></i>Portal veins</span><span><i style="background:#3c4f9c"></i>Systemic veins</span><span><i style="background:#6fa23a"></i>Bile ducts</span><span><i style="background:#f2d27a"></i>Pancreatic and salivary ducts</span><span><i style="background:#ff9a60"></i>Sphincters</span></div>
     <p class="credit">3D organs: BodyParts3D (Database Center for Life Science, CC BY-SA 2.1 JP). Mouth glands, pharynx, bile ducts, portal and hepatic veins, gut artery branches, sphincters, omentum and ligaments are drawn to fit the real organs and are approximate. Teaching model, not for clinical decisions.</p>`;
+  $('#xWall').onclick = () => openWall('jej');
   const lay = $('#layers');
   for (const l of C.LAYERS) { const d = document.createElement('label'); d.className = 'chk'; d.innerHTML = `<input type="checkbox" ${S.layer[l.id] ? 'checked' : ''}> ${esc(l.name)}`; d.querySelector('input').onchange = e => C.setLayer(l.id, e.target.checked); lay.appendChild(d); }
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => infoCard(b.dataset.k));

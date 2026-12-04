@@ -3,7 +3,7 @@
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=1';
+import {OrbitControls} from './OrbitControls.js?v=2';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:1, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -38,7 +38,7 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }`;
-export const GU = {uT:{value:0}, uPeri:{value:1}, uFx:{value:Array.from({length:8}, () => new THREE.Vector4(0, 0, 0, 0))}, uHL:{value:new THREE.Vector4(-9, -9, -9, -9)}, uJaund:{value:0}};
+export const GU = {uT:{value:0}, uPeri:{value:1}, uFx:{value:Array.from({length:8}, () => new THREE.Vector4(0, 0, 0, 0))}, uHL:{value:new THREE.Vector4(-9, -9, -9, -9)}, uHL2:{value:new THREE.Vector4(-9, -9, -9, -9)}, uJaund:{value:0}};
 // organ shader. kind: gut (has aU, effects by gut position), liver, panc, gb, plain. Each material has its own uniforms (u).
 function organMat(color, kind, extra = {}) {
   const u = {uA:{value:0}, uB:{value:0}, uC:{value:0}, uD:{value:0}, uE:{value:0}, uSc:{value:1}, uCen:{value:new THREE.Vector3()}};
@@ -58,7 +58,7 @@ transformed += normal*dil;` : 'vU = 0.0;'}
 transformed = uCen + (transformed - uCen)*uSc;`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying float vR, vU; varying vec3 vW, vO; uniform float uT, uA, uB, uC, uD, uE; uniform vec4 uFx[8]; uniform vec4 uHL;` + NOISE)
+varying float vR, vU; varying vec3 vW, vO; uniform float uT, uA, uB, uC, uD, uE; uniform vec4 uFx[8]; uniform vec4 uHL; uniform vec4 uHL2;` + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
 float n = fbm(vO*2.6); vec3 c = diffuseColor.rgb;
 ${{
@@ -87,8 +87,8 @@ c = mix(c, vec3(0.92,0.9,0.82), uC*smoothstep(0.5,0.7,vn(vO*3.0)));`,
   gb:`c *= 0.85 + 0.25*n; c = mix(c, vec3(0.55,0.24,0.14), uA*0.6); c = mix(c, vec3(0.12,0.16,0.08), uB*0.7);`,
   plain:`c *= 0.86 + 0.24*n; c = mix(c, vec3(0.86,0.2,0.18), uA*0.7); c = mix(c, vec3(0.2,0.06,0.12), uB*0.8);`,
 }[kind]}
-float hl = 0.0; for (int i=0;i<4;i++) if (abs(vR-uHL[i])<0.5) hl = 1.0;
-c = mix(c, vec3(0.25,0.9,1.0), hl*(0.5+0.2*sin(uT*4.0)));
+float hl = 0.0; for (int i=0;i<4;i++) { if (abs(vR-uHL[i])<0.5) hl = 1.0; if (abs(vR-uHL2[i])<0.5) hl = 1.0; }
+c = mix(c, vec3(0.2,0.85,1.0), hl*(0.42+0.16*sin(uT*4.0)));
 diffuseColor.rgb = c;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 vec3 dn = vec3(fbm(vO*6.0+1.3), fbm(vO*6.0+7.1), fbm(vO*6.0+3.7)) - 0.5; normal = normalize(normal + dn*${kind === 'liver' ? '(0.22+uC*0.9)' : kind === 'panc' ? '0.55' : '0.3'});`);
@@ -226,7 +226,7 @@ export async function load(onProgress) {
     g.computeVertexNormals(); g.computeBoundingBox();
     S.parts.push({...p, geo:g, attr});
   }
-  buildBody(); buildDrawn(); regionCentres(); onProgress(1);
+  splitSmallBowel(); buildBody(); buildDrawn(); regionCentres(); onProgress(1);
   applyLayers(); emit('loaded');
 }
 const LAYER_OF = {skin:'skin', eye:'mouth', bone:'bone', cart:'bone', tooth:'mouth', mouthm:'mouth', wall:'wall', floor:'wall', diaph:'chest', heart:'chest', lung:'chest', gut:'gut', liver:'liver', gb:'liver',
@@ -260,6 +260,19 @@ function cloneU(mat, cen) {   // a cloned material needs its own uniform objects
 }
 export function orgU(k) { return (S.org[k]?.mesh.userData.matF || S.org[k]?.mesh.material)?.userData.u; }
 
+// the jejunum and ileum are long: split each into proximal, mid and distal thirds along the gut so they can be picked,
+// highlighted and explained separately. The original names still work as groups.
+export const RGROUP = {Jejunum:['Proximal jejunum', 'Mid jejunum', 'Distal jejunum'], Ileum:['Proximal ileum', 'Mid ileum', 'Distal ileum']};
+function splitSmallBowel() {
+  for (const [grp, subs] of Object.entries(RGROUP)) {
+    const gi = S.regions.indexOf(grp); if (gi < 0) continue;
+    const ids = subs.map(n => { let i = S.regions.indexOf(n); if (i < 0) { S.regions.push(n); i = S.regions.length - 1; } return i; });
+    let lo = 1e9, hi = -1e9;
+    for (const p of S.parts) if (p.c === 'gut' && p.attr) for (let i = 0; i < p.v; i++) if (p.attr[i * p.a] === gi) { const u = p.attr[i * p.a + 1]; lo = Math.min(lo, u); hi = Math.max(hi, u); }
+    if (hi <= lo) continue;
+    for (const p of S.parts) if (p.c === 'gut' && p.attr) for (let i = 0; i < p.v; i++) if (p.attr[i * p.a] === gi) { const k = Math.min(2, Math.floor((p.attr[i * p.a + 1] - lo) / (hi - lo + 1e-6) * 3)); p.attr[i * p.a] = ids[k]; }
+  }
+}
 function regionCentres() {   // centre and size of every gut, liver and pancreas region, for the best view
   const acc = {};
   for (const p of S.parts) if (p.attr && ['gut', 'liver', 'gb', 'panc'].includes(p.c)) {
@@ -268,6 +281,8 @@ function regionCentres() {   // centre and size of every gut, liver and pancreas
       for (let k = 0; k < 3; k++) { const x = pos.array[i * 3 + k]; a.s[k] += x; a.lo[k] = Math.min(a.lo[k], x); a.hi[k] = Math.max(a.hi[k], x); } }
   }
   S.rc = {}; for (const [r, a] of Object.entries(acc)) S.rc[S.regions[r]] = {c:a.s.map(x => x / a.n), lo:a.lo, hi:a.hi};
+  for (const [grp, subs] of Object.entries(RGROUP)) { const rs = subs.map(n => S.rc[n]).filter(Boolean); if (!rs.length) continue;
+    S.rc[grp] = {c:[0, 1, 2].map(k => rs.reduce((t, r) => t + r.c[k], 0) / rs.length), lo:[0, 1, 2].map(k => Math.min(...rs.map(r => r.lo[k]))), hi:[0, 1, 2].map(k => Math.max(...rs.map(r => r.hi[k])))}; }
 }
 export function boxOf(obj) { const b = new THREE.Box3().setFromObject(obj); return {lo:b.min.toArray(), hi:b.max.toArray(), c:b.getCenter(new THREE.Vector3()).toArray()}; }
 export function drawnByKey(key) { return D.filter(m => m.userData.key === key); }
@@ -423,6 +438,11 @@ export function setOrgan(k, vals) { const u = orgU(k); if (!u) return; for (cons
 export function resetOrgans() { for (const k of ['liv', 'pan', 'gb', 'spl']) setOrgan(k, {uA:0, uB:0, uC:0, uD:0, uE:0, uSc:1}); GU.uJaund.value = 0; }
 const LES = [];
 export function clearLesions() { for (const m of LES) { root.remove(m); m.geometry?.dispose(); } LES.length = 0; S.lesions = []; }
+export function lesionSpots() {   // one point per named lesion, for labels and close-ups
+  const by = new Map(); for (const m of LES) { if (!m.visible && !m.parent?.visible) continue; const k = m.userData.key; const b = new THREE.Box3().setFromObject(m); const c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2;
+    const e = by.get(k); if (!e) by.set(k, {key:k, lo:b.min.clone(), hi:b.max.clone(), r}); else { e.lo.min(b.min); e.hi.max(b.max); } }
+  return [...by.values()].map(e => ({key:e.key, c:e.lo.clone().add(e.hi).multiplyScalar(0.5).toArray(), r:Math.max(1.5, e.hi.clone().sub(e.lo).length() / 2)}));
+}
 function lput(m, key) { m.userData.key = key; m.userData.lesion = true; LES.push(m); root.add(m); return m; }
 // spec: {t:type, at:landmark name or [x,y,z], ...}
 export function addLesion(spec) {
@@ -476,8 +496,8 @@ export function clearDevices() { for (const id of Object.keys(S.dev)) removeDevi
 
 // ---------------- highlight, layers, segments ----------------
 export function highlight(regionNames, keys) {
-  const ids = (regionNames || []).map(n => S.regions.indexOf(n)).filter(i => i >= 0).slice(0, 4);
-  GU.uHL.value.set(ids[0] ?? -9, ids[1] ?? -9, ids[2] ?? -9, ids[3] ?? -9);
+  const ids = (regionNames || []).flatMap(n => RGROUP[n] || [n]).map(n => S.regions.indexOf(n)).filter(i => i >= 0).slice(0, 8);
+  GU.uHL.value.set(ids[0] ?? -9, ids[1] ?? -9, ids[2] ?? -9, ids[3] ?? -9); GU.uHL2.value.set(ids[4] ?? -9, ids[5] ?? -9, ids[6] ?? -9, ids[7] ?? -9);
   const ks = new Set(keys || []);
   const base = o => o.userData.matF || o.material;
   const gh = (o, keep) => S.focus && !keep ? GHOST : base(o);
@@ -582,8 +602,8 @@ function stepJet(dt) {
 }
 // Follow a meal: a bolus travels the whole tract by arc length. Each segment has its own pace (seconds of animation),
 // colour and size (food, then acid chyme, then bile-stained chyme, then faeces). Camera and slice can follow it.
-const MEAL = [['mouth', 5, 0xd9b38c, 0.7], ['phar', 2, 0xd9b38c, 0.62], ['eso', 4, 0xd9b38c, 0.55], ['sto', 12, 0xe2cf98, 0.75], ['duo', 6, 0xc9b23c, 0.5],
-  ['jej', 10, 0xb5a63a, 0.45], ['ile', 10, 0xa08a34, 0.45], ['col', 12, 0x7a5230, 0.6], ['rec', 5, 0x5c3a20, 0.7]];
+const MEAL = [['mouth', 6, 0xd9b38c, 0.8], ['phar', 3, 0xd9b38c, 0.7], ['eso', 6, 0xd9b38c, 0.65], ['sto', 14, 0xe2cf98, 0.9], ['duo', 8, 0xc9b23c, 0.6],
+  ['jej', 14, 0xb5a63a, 0.55], ['ile', 14, 0xa08a34, 0.55], ['col', 16, 0x7a5230, 0.7], ['rec', 6, 0x5c3a20, 0.8]];
 export function startBolus(onStation) {
   const L = S.lm, seq = [['mouth', [new THREE.Vector3(0, L.mand_lo[1] + 4.6, L.mand_hi[2] - 2.2), new THREE.Vector3(0, L.mand_lo[1] + 4.8, L.mand_hi[2] - 4.2)]], ['phar', [V3(L.ues)]],
     ['eso', pathPts('eso', 'gej')], ['sto', pathPts('sto', 'sto')], ['duo', pathPts('duo', 'duo')], ['jej', pathPts('jej', 'jej')], ['ile', pathPts('ile', 'ile')], ['col', pathPts('col', 'col')], ['rec', pathPts('rec', 'rec')]];
@@ -592,14 +612,23 @@ export function startBolus(onStation) {
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), lens = curve.getLengths(pts.length * 8), tot = lens[lens.length - 1];
   const start = {}; for (let i = 0; i < pts.length; i++) if (start[tag[i]] == null) start[tag[i]] = lens[i * 8] / tot;
   const segs = MEAL.map(([k, sec, col, r], i) => ({k, sec, col:new THREE.Color(col), r, a:start[k] ?? 0, b:i + 1 < MEAL.length ? (start[MEAL[i + 1][0]] ?? 1) : 1}));
-  if (!bolus) { bolus = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MAT.bolus.clone()); root.add(bolus); }
+  if (!bolus) { bolus = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), MAT.bolus.clone()); bolus.material.depthTest = false; bolus.material.transparent = true; bolus.renderOrder = 20; root.add(bolus);
+    halo = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({color:0xffe08a, transparent:true, opacity:0.22, depthTest:false, depthWrite:false})); halo.renderOrder = 19; root.add(halo); }
+  // the route: a faint line along the whole tract, drawn on top of everything like a map route, brighter where the meal has been
+  for (const r of route) { r.geometry.dispose(); root.remove(r); } route.length = 0;
+  const tg = new THREE.TubeGeometry(curve, 900, 0.06, 6, false);
+  const dim = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({color:0xb8d8ff, transparent:true, opacity:0.3, depthTest:false, depthWrite:false}));
+  const lit = new THREE.Mesh(new THREE.TubeGeometry(curve, 900, 0.13, 6, false), new THREE.MeshBasicMaterial({color:0xffd166, transparent:true, opacity:0.95, depthTest:false, depthWrite:false}));
+  dim.renderOrder = 17; lit.renderOrder = 18; lit.geometry.setDrawRange(0, 0); root.add(dim, lit); route.push(dim, lit);
+  halo.visible = true;
   bolus.visible = true; bolus.userData = {curve, s:0, segs, seg:0, onStation, paused:false}; S.bolusOn = true;
   return segs;
 }
 export function bolusSeek(i) { const b = bolus?.userData; if (!b?.segs) return; i = clamp(i, 0, b.segs.length - 1); b.s = b.segs[i].a + 0.0005; b.seg = i; }
 export function bolusPause(p) { if (bolus?.userData) bolus.userData.paused = p; }
 export function bolusInfo() { const b = bolus?.userData; return b?.segs ? {s:b.s, seg:b.seg, paused:b.paused, pos:bolus.position.clone()} : null; }
-export function stopBolus() { if (bolus) bolus.visible = false; S.bolusOn = false; GU.uHL.value.x = S.hlRegions?.length ? GU.uHL.value.x : -9; }
+let halo = null; const route = [];
+export function stopBolus() { if (bolus) bolus.visible = false; if (halo) halo.visible = false; for (const r of route) r.visible = false; S.bolusOn = false; GU.uHL.value.x = S.hlRegions?.length ? GU.uHL.value.x : -9; }
 let hlTick = 0;
 function stepBolus(dt) {
   const b = bolus.userData; if (!b.segs) return;
@@ -611,6 +640,8 @@ function stepBolus(dt) {
   bolus.material.color.copy(g.col).lerp(nx.col, clamp((k - 0.7) / 0.3, 0, 1)); bolus.material.emissive.copy(bolus.material.color).multiplyScalar(0.55);
   const r = g.r + (nx.r - g.r) * clamp((k - 0.7) / 0.3, 0, 1), tan = b.curve.getTangentAt(b.s);
   bolus.scale.set(r, r, r * (g.k === 'eso' || g.k === 'sto' ? 1.5 : 1.25)); bolus.lookAt(p.clone().add(tan));
+  halo.position.copy(p); halo.scale.setScalar(r * (2.2 + 0.4 * Math.sin(S.t * 5)));
+  if (route[1]) { const ix = route[1].geometry.index.count; route[1].geometry.setDrawRange(0, Math.floor(ix * b.s / 6) * 6); }
   // light up the part of the gut the meal is in
   if ((hlTick += dt) > 0.3 && S.rc) { hlTick = 0; let best = -9, bd = 1e9; for (const [n, rc] of Object.entries(S.rc)) { if (/Segment|Gallbladder|pancreas|Uncinate/i.test(n)) continue; const d = p.distanceTo(V3(rc.c)); if (d < bd) { bd = d; best = S.regions.indexOf(n); } } GU.uHL.value.x = bd < 6 ? best : -9; }
   // camera glides with the meal; the user can still orbit and zoom
