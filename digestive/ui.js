@@ -1,14 +1,14 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=6';
-import {INFO} from './parts.js?v=6';
-import {CASES, GROUPS, caseById} from './cases.js?v=6';
-import {TX, DEV} from './tx.js?v=6';
-import {IMG} from './images.js?v=6';
-import {initTreat} from './treat.js?v=6';
-import {initQuiz} from './quiz.js?v=6';
-import {DEPTH} from './casedepth.js?v=6';
-import {wallPanel, SEG_OF} from './wall.js?v=6';
+import * as C from './core.js?v=7';
+import {INFO} from './parts.js?v=7';
+import {CASES, GROUPS, caseById} from './cases.js?v=7';
+import {TX, DEV} from './tx.js?v=7';
+import {IMG} from './images.js?v=7';
+import {initTreat} from './treat.js?v=7';
+import {initQuiz} from './quiz.js?v=7';
+import {DEPTH} from './casedepth.js?v=7';
+import {wallPanel, SEG_OF} from './wall.js?v=7';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -312,19 +312,32 @@ function caseAll(c) {   // every organ a case touches: highlighted regions, name
   return o;
 }
 const NEI = {gb:['liv', 'duo'], liv:['gb', 'sto'], pan:['duo', 'spl'], spl:['sto', 'pan'], app:['col', 'ile'], eso:['sto'], sto:['eso', 'duo'], duo:['sto', 'pan'], jej:['duo', 'ile'], ile:['jej', 'col'], col:['ile', 'rec'], rec:['col']};
+// stretches of gut (u ranges) that carry a case's finding: inflammation, ischaemia, tumour, real dilatation, a focal narrowing
+function caseRanges(c) {
+  return (c.fx || []).map(f => [C.U_OF[f.from] ?? f.from, C.U_OF[f.to] ?? f.to, f]).filter(([a, b, f]) => ([3, 5].includes(f.type) || (f.type === 2 && (f.amt ?? 1) >= 0.4)) || (f.type === 1 && (f.amt ?? 1) >= 0.8) || (f.type === 6 && b - a < 0.06)).map(([a, b]) => [a, b]);
+}
 function caseFocus(c, frame) {
   const all = caseAll(c), prim = caseOrgs(c);
   for (const l of c.les || []) { const g = typeof l.at === 'string' && LM_ORG(l.at); if (g) prim.add(g); }
   for (const k of Object.keys(c.org || {})) if (Object.keys(c.org[k]).length) prim.add(k);
-  for (const f of c.fx || []) if ([2, 3, 5, 6].includes(f.type)) { const a = C.U_OF[f.from] ?? f.from, b = C.U_OF[f.to] ?? f.to; for (let u = a; u <= b + 1e-6; u += 0.01) prim.add(orgAtU(Math.min(u, b))); }
+  // gut findings: inflammation, ischaemia, tumour, real dilatation and a focal narrowing (transition point) are primary;
+  // a long, mildly collapsed stretch downstream of an obstruction is only context
+  for (const f of c.fx || []) { const a = C.U_OF[f.from] ?? f.from, b = C.U_OF[f.to] ?? f.to, amt = f.amt ?? 1;
+    const key = ([3, 5].includes(f.type) || (f.type === 2 && (f.amt ?? 1) >= 0.4)) || (f.type === 1 && amt >= 0.8) || (f.type === 6 && (amt >= 0.8 || b - a < 0.06));
+    if (key) for (let u = a; u <= b + 1e-6; u += 0.01) prim.add(orgAtU(Math.min(u, b))); }
   if (!prim.size) for (const o of all) prim.add(o);
+  // frame on the lesions and structures that carry the diagnosis; organ-wide changes (e.g. a big spleen in cirrhosis) stay in view but do not widen the shot
+  const fr = new Set(caseOrgs(c));
+  for (const l of c.les || []) { const g = typeof l.at === 'string' && LM_ORG(l.at); if (g) fr.add(g); }
+  for (const f of c.fx || []) { const a = C.U_OF[f.from] ?? f.from, b = C.U_OF[f.to] ?? f.to; if (([3, 5].includes(f.type) || (f.type === 2 && (f.amt ?? 1) >= 0.4)) || (f.type === 1 && (f.amt ?? 1) >= 0.8) || (f.type === 6 && b - a < 0.06)) for (let u = a; u <= b + 1e-6; u += 0.01) fr.add(orgAtU(Math.min(u, b))); }
+  if (!fr.size) for (const o of prim) fr.add(o);
   const inner = (c.les || []).some(l => ['mass', 'abscess', 'stones', 'cbdstone', 'clot', 'tvein', 'blood'].includes(l.t) && typeof l.at === 'string' && /^(seg|liv|hilum|gb|p[hbtnu]|spl)/.test(l.at));
-  C.setGlass(inner || UI.glassUser || false);
+  C.setGlass(inner || c.glass || UI.glassUser || false);
   const ctx = new Set([...all, ...[...prim].flatMap(o => NEI[o] || [])].filter(o => !prim.has(o)));
   if (UI.caseFade === false || !(prim.size || (c.keys || []).length)) { C.setFocus(null); return; }
-  setHidden([]);
-  C.setFocus([...prim, ...ctx], c.keys || [], {mode:'hide', ghost:[...ctx], outline:inner ? (c.keys || []) : [...prim, ...(c.keys || [])]});
-  if (frame) C.frameOn(c.fl ? [] : [...prim], c.fl ? [] : c.keys || [], c.dir, c.fl ? 4 : 1.5);
+  setHidden((VIEWS[c.view]?.hide || []).filter(o => !prim.has(o) && !fr.has(o)));   // keep the view's see-through cuts unless they would hide the finding
+  C.setFocus([...prim, ...ctx], c.keys || [], {mode:'hide', ghost:[...ctx], outline:inner || c.glass ? (c.keys || []) : [...prim, ...(c.keys || [])]});
+  if (frame) { if (c.fl) C.frameOn([], [], c.dir, 4); else C.frameCase({regions:(c.hl || []).filter(r => !/artery|vein|duct|trunk|plexus/i.test(r)), ranges:caseRanges(c), keys:c.keys || [], orgs:[...fr]}, c.dir, c.pad || 1.25, c.minR || ([...fr].some(o => o === 'liv' || o === 'sto') ? 6 : 4.5)); }
 }
 function caseTour(step) {
   const c = UI.case; if (!c) return; const L = UI.lesLab || [], d = DEPTH[c.id];
@@ -443,6 +456,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=6').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=7').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
