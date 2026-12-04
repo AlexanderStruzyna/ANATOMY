@@ -3,7 +3,7 @@
 // from each gland to its targets. Case states change the glands (enlarged, shrunken, overactive glow, underactive grey,
 // nodules, tumours, bleeding) so the disease is visible on the model.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=4';
+import {OrbitControls} from './OrbitControls.js?v=5';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -118,7 +118,7 @@ export function init(el) {
   scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 0.75));
   const key = new THREE.DirectionalLight(0xfff3e6, 1.7); key.position.set(80, 160, 200); scene.add(key);
   const rim = new THREE.DirectionalLight(0xbcd2ff, 1.0); rim.position.set(-120, 120, -160); scene.add(rim);
-  const head = new THREE.DirectionalLight(0xffffff, 0.75); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
+  const head = new THREE.DirectionalLight(0xffffff, 1.15); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
   root = new THREE.Group(); scene.add(root);
   mats();
   const ro = new ResizeObserver(resize); ro.observe(el); resize();
@@ -232,6 +232,11 @@ export function applyLayers() {
     if (p.c === 'skin' && S.see === 2) vis = false;
     if (p.c === 'nucleus') vis = !!S.nucleiOn;
     if (S.state.gone?.includes(p.g) || S.state.gone?.includes(p.id)) vis = false;
+    if (S.iso && vis && p.c !== 'nucleus') {
+      const keep = isoKeep(p);
+      if (!keep && S.iso.mode !== 'ghost') vis = p.c === 'skin' && S.see !== 2;
+      solidify(p, keep, !keep && S.iso.mode === 'ghost');
+    } else solidify(p, false, false);
     p.mesh.visible = vis;
   }
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
@@ -242,6 +247,48 @@ export function applyLayers() {
   for (const p of S.parts) if (p.g && p.layer !== 'gland' && p.mesh) { const m = p.mesh.material; m.userData.o0 ??= m.opacity; m.opacity = (m.userData.o0) * (S.focus ? 0.6 : 1); }
 }
 export function setSee(v) { S.see = v; applyLayers(); }
+// ---------------- isolate and outline ----------------
+// spec: {g:[gland keys], n:[part names or ids], c:[part classes], mode:'hide'|'ghost'}; null shows everything
+export function setIso(spec, outlineSpec) {
+  S.iso = spec ? {g:new Set(spec.g || []), n:new Set(spec.n || []), c:new Set(spec.c || []), mode:spec.mode || S.isoMode || 'hide'} : null;
+  applyLayers(); outline(outlineSpec || []);
+}
+function isoKeep(p) {
+  const I = S.iso; return I.g.has(p.g) || I.n.has(p.n) || I.n.has(p.id) || I.c.has(p.c);
+}
+// context kept in an isolated view is drawn solid (the whole-body view keeps it as glass so the glands show through)
+const SOLID = new Map(), GHOSTM = new THREE.MeshStandardMaterial({color:0xcfc4bc, roughness:0.7, transparent:true, opacity:0.08, depthWrite:false});
+function solidify(p, keep, ghost) {
+  const m = p.mesh; m.userData.mat0 ||= m.material;
+  const base = m.userData.mat0;
+  if (ghost) { m.material = GHOSTM; return; }
+  if (!keep || p.g && p.layer === 'gland' || !base.transparent || p.c === 'skin' || p.c === 'csf') { m.material = base; return; }
+  let sm = SOLID.get(base);
+  if (!sm) { sm = base.clone(); sm.onBeforeCompile = base.onBeforeCompile; sm.customProgramCacheKey = base.customProgramCacheKey;
+    sm.opacity = p.c === 'bone' || p.c === 'cart' ? 0.35 : p.c === 'lung' ? 0.35 : p.c === 'brain' ? 0.5 : 0.95; sm.transparent = sm.opacity < 1; sm.depthWrite = sm.opacity > 0.6; SOLID.set(base, sm); }
+  m.material = sm;
+}
+// glowing rim round named parts: items are part objects or {mesh} with col; pulses gently
+const OUTMAT = {};
+function outMat(col) {
+  if (OUTMAT[col]) return OUTMAT[col];
+  const m = new THREE.MeshBasicMaterial({color:col, side:THREE.BackSide, transparent:true, opacity:0.9, depthWrite:false});
+  m.onBeforeCompile = sh => { sh.uniforms.uW = OW; sh.vertexShader = 'uniform float uW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uW;'); };
+  m.customProgramCacheKey = () => 'outline'; return OUTMAT[col] = m;
+}
+const OW = {value:0.1}, OUTS = [];
+export function outline(items) {
+  for (const o of OUTS) o.parent?.remove(o); OUTS.length = 0;
+  for (const it of items) {
+    const mesh = it.mesh || it, col = it.col ?? 0x40e8ff;
+    if (!mesh?.geometry) continue;
+    mesh.geometry.computeBoundingSphere();
+    const r = mesh.geometry.boundingSphere.radius, sc = mesh.scale.x || 1, w = clamp(r * 0.07, 0.035, 0.32) / sc;
+    const o = new THREE.Mesh(mesh.geometry, outMat(col)); o.onBeforeRender = () => { OW.value = w * (1 + 0.3 * Math.sin(S.t * 4)); };
+    o.renderOrder = 2; o.raycast = () => {}; mesh.add(o); OUTS.push(o);
+  }
+}
+export const extrasOf = () => extras;
 export function setSex(s) { S.sex = s; applyLayers(); emit('sex', s); }
 
 // ---------------- gland states (cases) ----------------
@@ -263,20 +310,45 @@ export function setState(st = {}) {
     if (sub.tone === 'bleed') m.color.lerp(new THREE.Color(0x4a0608), 0.75);
     if (sub.tone === 'fibro') m.color.lerp(new THREE.Color(0xd8cfc4), 0.65);
     m.emissive?.set(0);
+    if (p.c === 'duct') continue;
     if (sub.mass && p.mesh.visible !== undefined) addMass(p, sub.mass);
     if (sub.nodules) for (const n of sub.nodules) addMass(p, n, true);
+    if (sub.multinod) multinod(p, sub.multinod);
+    if (sub.follicles) follicles(p, sub.follicles);
+    if (sub.clot) addClot(p, sub.clot);
+    // a faint wire shell at normal size, so shrinking or swelling is obvious
+    if (Math.abs(sc - 1) > 0.12 && p.c !== 'duct') { const g = new THREE.Mesh(p.geo, NORMM); g.scale.setScalar(1 / sc); g.raycast = () => {}; g.userData.normal = true; g.renderOrder = 4; p.mesh.add(g); extras.push(g); }
   }
+  // lesions on any named structure (a lung tumour making ADH or PTHrP, kidney stones, blood in the neck)
+  for (const L of st.lesions || []) { const p = S.parts.find(q => q.n === L.part || q.id === L.part); if (!p?.mesh) continue; addMass(p, L); }
+  // other structures the disease reaches (optic chiasm pressed by a macroadenoma, trachea pushed by a goitre, bones thinned)
+  S.hlPath = (st.hl || []).flatMap(n => S.parts.filter(p => p.n === n || p.id === n || p.c === n));
   applyLayers();
+}
+const NORMM = new THREE.MeshBasicMaterial({color:0x9fe8ff, wireframe:true, transparent:true, opacity:0.16, depthWrite:false});
+function multinod(p, n) {   // multinodular goitre: several colloid nodules of different sizes bulging from the surface
+  let seed = p.id.length * 7 + 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const sz = p.geo.boundingBox.getSize(new THREE.Vector3()), r0 = Math.min(sz.x, sz.y, sz.z);
+  for (let i = 0; i < n; i++) addMass(p, {f:[0.2 + 0.6 * rnd(), 0.15 + 0.7 * rnd(), 0.55 + 0.4 * rnd()], r:r0 * (0.18 + 0.25 * rnd()), col:[0xc99a6a, 0xb7744e, 0xd8b07a][i % 3]}, true);
+}
+function follicles(p, n) {   // polycystic ovary: many small follicles (2 to 9 mm) round the edge, 'string of pearls'
+  const sz = p.geo.boundingBox.getSize(new THREE.Vector3()), r0 = Math.min(sz.x, sz.y, sz.z);
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; addMass(p, {f:[0.5 + 0.42 * Math.cos(a), 0.5 + 0.42 * Math.sin(a), 0.6 + 0.25 * (i % 2)], r:r0 * 0.13, col:0x3a2a3a}, true); }
+}
+function addClot(p, o) {   // fresh blood in or around a gland (apoplexy, adrenal haemorrhage, neck haematoma)
+  const sz = p.geo.boundingBox.getSize(new THREE.Vector3()), r = (o.r ?? 0.45) * Math.max(sz.x, sz.y, sz.z);
+  addMass(p, {f:o.f || [0.5, 0.5, 0.5], r, col:0x4a0508, lab:o.lab || 'Fresh blood'});
 }
 function addMass(p, o, nod) {
   // a tumour or nodule bulging from the gland surface: o = {f:[x,y,z] fractions of the box, r: radius cm, col}
-  const bb = p.geo.boundingBox, sz = bb.getSize(new THREE.Vector3());
+  const geo = p.geo || p.mesh.geometry; if (!geo.boundingBox) geo.computeBoundingBox();
+  const bb = geo.boundingBox, sz = bb.getSize(new THREE.Vector3());
   const pos = new THREE.Vector3(bb.min.x + o.f[0] * sz.x, bb.min.y + o.f[1] * sz.y, bb.min.z + o.f[2] * sz.z);
   const g = new THREE.IcosahedronGeometry(o.r, 3); const a = g.attributes.position;
   for (let i = 0; i < a.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(a, i), k = 1 + 0.08 * Math.sin(v.x * 9 / o.r) * Math.cos(v.y * 7 / o.r); a.setXYZ(i, v.x * k, v.y * k, v.z * k); }
   g.computeVertexNormals();
   const mat = o.col != null ? new THREE.MeshPhysicalMaterial({color:o.col, roughness:0.4, clearcoat:0.5}) : MAT.mass;
-  const m = new THREE.Mesh(g, mat); m.position.copy(pos); m.userData.part = p; m.userData.mass = o; p.mesh.add(m); extras.push(m);
+  const m = new THREE.Mesh(g, mat); m.position.copy(pos); m.userData.part = p; m.userData.mass = o; m.userData.lesion = true; m.renderOrder = 4; p.mesh.add(m); extras.push(m);
 }
 
 // ---------------- hormone flows ----------------
@@ -323,7 +395,7 @@ function stepHL(dt) {
   // case tones: overactive glands pulse warm, underactive stay dull
   for (const list of Object.values(S.glands)) for (const p of list) {
     const m = p.mesh?.material; if (!m?.emissive || hlParts.includes(p)) continue;
-    const t = m.userData.tone; if (t === 'hot') m.emissive.setRGB(0.32 + 0.22 * Math.sin(S.t * 4), 0.08, 0.02); else if (!t || t !== 'hot') m.emissive.set(0);
+    const t = m.userData.tone; if (t === 'hot') m.emissive.setRGB(0.16 + 0.1 * Math.sin(S.t * 3), 0.03, 0.01); else if (!t || t !== 'hot') m.emissive.set(0);
   }
 }
 

@@ -142,6 +142,9 @@ input[type=range]{accent-color:var(--acc);width:100%}
 .score{font-size:22px;font-weight:700}
 #sexbar .btn{min-width:0}
 .seg .btn{white-space:normal;line-height:1.25}
+.lbl.find{white-space:normal;max-width:220px;text-align:left;font-weight:600;line-height:1.25;padding:3px 8px;z-index:2}.lbl.find.les{border-color:#ff3b4e;background:rgba(60,8,14,.86);color:#ffe1e4}.lbl.find.gl{border-color:#ffa53a;background:rgba(48,26,6,.86);color:#ffe7c8}.lbl.find.hl{border-color:#ff7a9a;background:rgba(48,10,24,.86);color:#ffd9e4}
+ul.finds{padding-left:18px}ul.finds a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}ul.finds li.les::marker{color:#ff3b4e}ul.finds li.gl::marker{color:#ffa53a}ul.finds li.hl::marker{color:#ff7a9a}
+@media(max-width:600px){.lbl.find{max-width:150px;font-size:10.5px}}
 </style></head>
 <body>
 <header><h1>Endocrine system simulator</h1><p>Every gland, hormone and feedback loop, with ICU and clinic cases. Teaching model, not for clinical decisions.</p></header>
@@ -179,6 +182,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
 </div>
 <div class="pop" id="popI" style="left:auto;right:16px;top:96px"><div class="eh"><span class="et">Selected</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=4"></script>
-<script src="nav.js?v=4" defer></script>
+<script type="module" src="ui.js?v=5"></script>
+<script src="nav.js?v=5" defer></script>
 </body></html>
