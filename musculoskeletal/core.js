@@ -14,7 +14,8 @@ export const LAYERS = [
   {id:'nerve', name:'Nerves (drawn)', on:true, op:1},
   {id:'artery', name:'Arteries (drawn)', on:true, op:1},
   {id:'vein', name:'Veins (drawn)', on:false, op:1},
-  {id:'organ', name:'Eyes', on:true, op:1},
+  {id:'bursa', name:'Bursae and fat pads (drawn)', on:true, op:1},
+  {id:'organ', name:'Eyes, ears, glands and sinuses', on:true, op:1},
   {id:'fx', name:'Injury markers and hardware', on:true, op:1},
 ];
 export const S = {parts:[], byId:{}, meshes:[], layer:{}, hidden:new Set(), iso:null, xray:false, picked:null,
@@ -241,7 +242,7 @@ export function applyLayers() {
     o.visible = !!(L && L.on) && !o.userData.off;
     const bs = o.userData.bones; if (bs && o.visible && (S.iso ? !bs.some(id => S.iso.has(id)) : bs.every(id => S.hidden.has(id)))) o.visible = false;
     if (o.userData.mat) {
-      if (S.xray) o.material = o.userData.hw ? xrayHw : o.userData.layer === 'bone' ? xrayBone : /muscle|cartilage/.test(o.userData.layer) ? xraySoft : (o.userData.xr ||= xrayMat(o.userData.layer === 'lig' ? 0.18 : 0.35, o.userData.layer === 'lig' ? 0xcfe0ea : 0xff8f7a));
+      if (S.xray) o.material = o.userData.hw ? xrayHw : o.userData.layer === 'bone' ? xrayBone : /muscle|cartilage|bursa|organ/.test(o.userData.layer) ? xraySoft : (o.userData.xr ||= xrayMat(o.userData.layer === 'lig' ? 0.18 : 0.35, o.userData.layer === 'lig' ? 0xcfe0ea : 0xff8f7a));
       else { o.material = o.userData.mat; setMatOpacity(o.material, Math.min(L ? L.op : 1, o.userData.op ?? 1)); }
     }
   });
