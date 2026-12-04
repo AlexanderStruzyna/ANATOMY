@@ -423,7 +423,225 @@ Object.assign(STRUCT, {
   SESTH:SM('Sesamoid bones of the thumb', BONE, 'hand', [A('first metacarpal bone', -29.45, 77.35, 14.75), A('first metacarpal bone', -30.0, 77.35, 15.25)], 0.28, null,
     'Two pea-sized bones on the palm side of the thumb metacarpophalangeal joint: the radial one in the flexor pollicis brevis tendon, the ulnar one in the adductor pollicis tendon. They improve the tendons\' leverage. Smaller sesamoids are common at other finger joints and can be mistaken for fracture fragments on X-ray.', {dots:1}),
 });
-export const STRUCT_INFO = Object.fromEntries(Object.entries(STRUCT).map(([k, v]) => [k, {...(v.card || {}), Note:v.info + (v.kind === LIG ? ' Drawn, approximate.' : /muscle|bone|cartilage/.test(v.kind) ? ' Not in the 3D scan set, so drawn here as an approximate shape.' : ' Drawn path, approximate.')}]));
+
+// ---------- regional detail: joint cartilage, menisci, bursae, extra ligaments, ear, face ----------
+const BURSA = 'bursa', ORG = 'organ', CONN = 'connective', CARTC = '#a9d4e2', BCOLR = '#7fb8e0', FAT = '#e8cf7a';
+const RD = (n, kind, reg, path, r, info, more = {}) => ({n, kind, reg, amb:1, pts:typeof path === 'function' ? path : path ? pts(path) : undefined, r, info,
+  col:{bursa:BCOLR, cartilage:CARTC, organ:'#d9a38c', connective:'#efe7d4', nerve:YEL}[kind], ...more});
+const blob = (n, reg, at, r, sq, info, more = {}) => RD(n, BURSA, reg, [at], r, info, {dots:1, sq, op:0.6, ...more});
+// articular cartilage: a thin shell over the joint surface, lifted off the bone along its surface normals
+function shell(p, ok, th) {
+  const a = verts(p), nr = p.geo.attributes.normal.array, ix = p.geo.index.array, keep = new Int32Array(a.length / 3).fill(-1), out = [], idx = [];
+  for (let t = 0; t < ix.length; t += 3) { const A3 = ix[t], B3 = ix[t+1], C3 = ix[t+2]; if (!ok[A3] || !ok[B3] || !ok[C3]) continue;
+    for (const v of [A3, B3, C3]) { if (keep[v] < 0) { keep[v] = out.length; out.push({p, base:V(a[v*3] + nr[v*3] * th, a[v*3+1] + nr[v*3+1] * th, a[v*3+2] + nr[v*3+2] * th)}); } idx.push(keep[v]); } }
+  return out.length > 8 ? {pts:out, idx} : null;
+}
+// joint surface by a height slice of the bone and the directions it faces (x of each direction = lateral for that side)
+function capSlice(name, sl, dirs, th = 0.14, min = 0.35) { return side => { const p = find1(name, side === 'M' ? 'R' : side); if (!p) return null;
+  const a = verts(p), nr = p.geo.attributes.normal.array, H = p.box.max.y - p.box.min.y, ya = p.box.min.y + sl[0] * H, yb = p.box.min.y + sl[1] * H, sg = side === 'L' ? 1 : -1;
+  const D = dirs.map(d => V(d[0] * sg, d[1], d[2]).normalize()), ok = new Uint8Array(a.length / 3);
+  for (let v = 0; v < ok.length; v++) { const y = a[v*3+1]; if (y < ya || y > yb) continue; const n = V(nr[v*3], nr[v*3+1], nr[v*3+2]); ok[v] = D.some(d => n.dot(d) > min) ? 1 : 0; }
+  return shell(p, ok, th); }; }
+// ball and socket surfaces of the hip and shoulder, from the fitted head centre
+function capJoint(kind, head, th = 0.15) { return side => { const J = joint(kind, side); if (!J) return null;
+  const p = head ? (J.fem || J.hum) : (J.hip || J.sca), hb = J.fem || J.hum, out = V().copy(J.axis).negate();
+  const ha = verts(hb), ds = []; for (let i = 0; i < ha.length; i += 3) { const d = V(ha[i], ha[i+1], ha[i+2]).sub(J.c); const L = d.length(); if (L < 4 && d.dot(out) > 0.5 * L) ds.push(L); }
+  ds.sort((x, y) => x - y); const rH = ds.length ? ds[ds.length >> 1] : 2.4;
+  const a = verts(p), nr = p.geo.attributes.normal.array, ok = new Uint8Array(a.length / 3);
+  for (let v = 0; v < ok.length; v++) { const d = V(a[v*3], a[v*3+1], a[v*3+2]).sub(J.c), L = d.length(); if (L < 1e-6) continue; const f = d.dot(out) / L;
+    if (head) ok[v] = L < rH * 1.12 && f > (kind === 'hip' ? -0.35 : -0.05) ? 1 : 0;
+    else ok[v] = L < rH + 0.9 && f > (kind === 'hip' ? 0.05 : 0.55) && (nr[v*3] * d.x + nr[v*3+1] * d.y + nr[v*3+2] * d.z) < 0 ? 1 : 0; }
+  return shell(p, ok, th); }; }
+// menisci: a C (medial) or near-O (lateral) ring on the outer part of each tibial plateau
+function meniscus(med) { return side => { const p = find1('tibia', side); if (!p) return [{p:null}];
+  const a = verts(p), top = p.box.max.y, sel = []; for (let i = 0; i < a.length; i += 3) if (a[i+1] > top - 0.9) sel.push(V(a[i], a[i+1], a[i+2]));
+  const cx = sel.reduce((s, q) => s + q.x, 0) / sel.length, ms = side === 'L' ? -1 : 1;   // medial is +x on the right side
+  const half = sel.filter(q => (q.x - cx) * ms * (med ? 1 : -1) > 0.35); if (half.length < 10) return [{p:null}];
+  const c = half.reduce((s, q) => s.add(q), V()).divideScalar(half.length), N = 32, R = new Array(N).fill(0), Y = new Array(N).fill(top - 0.4);
+  for (const q of half) { const ang = Math.atan2(q.z - c.z, (q.x - c.x) * ms), b = ((Math.round(ang / (2 * Math.PI) * N) % N) + N) % N, r = Math.hypot(q.x - c.x, q.z - c.z); if (r > R[b]) { R[b] = r; Y[b] = q.y; } }
+  const gapAt = med ? Math.PI : 0, gap = med ? 0.8 : 0.45, outp = [];
+  for (let k = 0; k <= 22; k++) { const ang = gapAt + gap + k / 22 * (2 * Math.PI - 2 * gap), b = ((Math.round(ang / (2 * Math.PI) * N) % N) + N) % N;
+    let r = R[b]; for (let j = 1; !r && j < N; j++) r = R[(b + j) % N] || R[(b - j + N) % N];
+    outp.push(on(p, V(c.x + Math.cos(ang) * 0.74 * r * ms, Y[b] + 0.3, c.z + Math.sin(ang) * 0.74 * r))); }
+  return outp; }; }
+// points around the hip ball (ligament of the head of the femur, pulvinar, iliopsoas bursa)
+const hipPt = (f, g) => side => { const J = joint('hip', side); if (!J) return [{p:null}]; return f(J).map(([q, which]) => on(which === 'f' ? J.fem : J.hip, q)); };
+const down = V(0, -1, 0);
+// ear: offsets from the middle ear (l = outward, u = up, a = forward), with rings and a spiral for the inner ear
+const ringO = (c, e1, e2, r, n = 14) => Array.from({length:n}, (_, i) => { const t = i / n * Math.PI * 2; return O(c[0] + r * (Math.cos(t) * e1[0] + Math.sin(t) * e2[0]), c[1] + r * (Math.cos(t) * e1[1] + Math.sin(t) * e2[1]), c[2] + r * (Math.cos(t) * e1[2] + Math.sin(t) * e2[2])); });
+const SQ = Math.SQRT1_2;
+const FN = (x, y, z) => A('mandible', x, y, z);
+Object.assign(STRUCT, {
+  // ===== knee =====
+  MENMED:RD('Medial meniscus', CART, 'knee', meniscus(true), 0.34,
+    'C-shaped fibrocartilage pad on the medial tibial plateau, attached to the deep medial collateral ligament, so it moves less and tears more often than the lateral meniscus (classically with the ACL and MCL in the "unhappy triad"). Its outer third has a blood supply (red zone) and can be repaired; inner tears usually cannot. Signs: joint-line tenderness, locking, positive McMurray and Thessaly tests.'),
+  MENLAT:RD('Lateral meniscus', CART, 'knee', meniscus(false), 0.34,
+    'Almost circular fibrocartilage pad on the lateral plateau. It is more mobile (no attachment to the lateral collateral ligament, with the popliteus tendon passing between them), so it tears less often, but it is the one usually torn with an acute ACL injury. A discoid lateral meniscus is a congenital variant that can snap or lock in children.'),
+  CAPFEM:RD('Articular cartilage of the femoral condyles', CART, 'knee', null, 0,
+    'Smooth hyaline cartilage, about 2 to 3 mm thick, covering the condyles and the trochlear groove for the patella. It has no blood supply or nerves and heals poorly: thinning and fissuring are osteoarthritis, and a loose fragment of cartilage and bone is osteochondritis dissecans.',
+    {cap:capSlice('femur', [0, 0.11], [[0, -1, 0], [0, -0.2, -1], [0, 0, 1]], 0.14, 0.45), op:0.85}),
+  CAPTIB:RD('Articular cartilage of the tibial plateau', CART, 'knee', null, 0,
+    'Hyaline cartilage on both tibial plateaus, partly covered by the menisci. A plateau fracture that steps the surface by more than about 2 mm usually needs surgery, because the uneven cartilage wears into early arthritis.',
+    {cap:capSlice('tibia', [0.975, 1], [[0, 1, 0]], 0.12, 0.6), op:0.85}),
+  CAPPAT:RD('Articular cartilage of the patella', CART, 'knee', null, 0,
+    'The thickest cartilage in the body (up to 5 to 7 mm) on the back of the kneecap, which takes several times body weight when climbing stairs or squatting. Softening of it (chondromalacia patellae) causes anterior knee pain.',
+    {cap:capSlice('patella', [0.15, 1], [[0, 0, -1]], 0.15, 0.3), op:0.85}),
+  MPFL:RD('Medial patellofemoral ligament (MPFL)', LIG, 'knee', [P('femur', [0.08, 0.12], [1, 0.5, 0.45], null, 1), P('patella', [0.55, 0.8], [1, 0.5, 0.5], null, 1)], 0.24,
+    'From the adductor tubercle area of the femur to the upper inner edge of the patella. The main restraint to the kneecap sliding outward; it tears in almost every lateral patellar dislocation and is reconstructed for recurrent dislocation.', {flat:1}),
+  ALLK:RD('Anterolateral ligament of the knee', LIG, 'knee', [P('femur', [0.05, 0.1], [0, 0.5, 0.4], null, 1), P('tibia', [0.93, 0.97], [0, 0.5, 0.6], null, 1)], 0.15,
+    'A thin band from the lateral femoral epicondyle to the tibia between Gerdy tubercle and the fibular head. It helps control rotation and is often injured with the ACL; the Segond fracture is a small avulsion at its tibial end and a strong clue to an ACL tear.'),
+  OPL:RD('Oblique popliteal ligament', LIG, 'knee', [P('tibia', [0.92, 0.96], [0.9, 0.5, 0.05], null, 1), P('femur', [0.02, 0.08], [0.15, 0.5, 0], null, 1)], 0.22,
+    'An expansion of the semimembranosus tendon across the back of the knee capsule toward the lateral femoral condyle. It resists hyperextension. The popliteal artery lies directly on it, which is why posterior knee dislocations and tibial plateau fractures endanger the artery.', {flat:1}),
+  TML:RD('Transverse (intermeniscal) ligament', LIG, 'knee', [P('tibia', [0.98, 1], [0.78, 0.5, 0.88], [0, 0.25, 0]), P('tibia', [0.98, 1], [0.5, 0.5, 0.95], [0, 0.3, 0]), P('tibia', [0.98, 1], [0.22, 0.5, 0.88], [0, 0.25, 0])], 0.12,
+    'Joins the front horns of the two menisci. On MRI it can be mistaken for a meniscal tear.'),
+  MFL:RD('Meniscofemoral ligaments (Humphrey and Wrisberg)', LIG, 'knee', [P('tibia', [0.98, 1], [0.25, 0.5, 0.15], [0, 0.3, 0]), P('tibia', [0.98, 1], [0.5, 0.5, 0.1], [0, 1.0, 0]), P('femur', [0, 0.08], [0.62, 0.85, 0.35])], 0.14,
+    'Run from the back horn of the lateral meniscus to the inner wall of the medial femoral condyle, in front of (Humphrey) or behind (Wrisberg) the posterior cruciate ligament. They can hold a torn PCL partly in line.'),
+  LPR:RD('Lateral patellar retinaculum', LIG, 'knee', [P('patella', [0.35, 0.7], [0, 0.5, 0.5], null, 1), P('femur', [0.04, 0.1], [0.02, 0.5, 0.75], [0.2, 0, 0]), P('tibia', [0.93, 0.97], [0.05, 0.5, 0.75], null, 1)], 0.2,
+    'Fibrous sheet from vastus lateralis and the iliotibial tract to the lateral edge of the patella and tibia. When tight it tilts the patella outward (lateral patellar compression); a lateral release divides it.', {flat:1}),
+  MPR:RD('Medial patellar retinaculum', LIG, 'knee', [P('patella', [0.35, 0.7], [1, 0.5, 0.5], null, 1), P('femur', [0.04, 0.1], [0.98, 0.5, 0.75], [-0.2, 0, 0]), P('tibia', [0.93, 0.97], [0.95, 0.5, 0.75], null, 1)], 0.2,
+    'Fibrous sheet from vastus medialis to the medial edge of the patella and tibia, reinforced by the MPFL. Tender and torn after a lateral patellar dislocation.', {flat:1}),
+  POPT:RD('Popliteus tendon', CONN, 'knee', [P('femur', [0.02, 0.06], [0, 0.5, 0.35], null, 1), P('femur', [0, 0.03], [0.1, 0.3, 0.15], [-0.2, 0, 0]), P('tibia', [0.9, 0.93], [0.25, 0.5, 0.05], [0, 0, -0.4])], 0.17,
+    'Starts in a groove on the lateral femoral condyle, runs inside the capsule between the lateral meniscus and the lateral collateral ligament, and joins the popliteus muscle behind the tibia. Popliteus "unlocks" the fully straightened knee by rotating the femur outward on the tibia. Part of the posterolateral corner.'),
+  PREPAT:blob('Prepatellar bursa', 'knee', P('patella', [0.2, 0.6], [0.5, 0.5, 1], [0, 0, 0.35]), 1.1, [1, 1.15, 0.28],
+    'Between the skin and the front of the patella. Inflamed by repeated kneeling ("housemaid\'s knee", carpet layers). Septic prepatellar bursitis is common in manual workers: red, hot and fluctuant over the kneecap, with full knee bending usually still possible, unlike a septic joint.'),
+  SIPB:blob('Superficial infrapatellar bursa', 'knee', P('tibia', [0.86, 0.9], [0.5, 0.5, 1], [0, 0, 0.45]), 0.75, [1, 0.8, 0.3],
+    'Between the skin and the tibial tuberosity. Inflamed by kneeling upright ("clergyman\'s knee").'),
+  DIPB:blob('Deep infrapatellar bursa', 'knee', P('tibia', [0.9, 0.93], [0.5, 0.5, 0.92], [0, 0, -0.05]), 0.55, [1.1, 0.6, 0.5],
+    'Between the patellar tendon and the upper tibia, just above the tuberosity. It reduces friction where the tendon bends over the bone; tender in patellar tendinopathy and Osgood-Schlatter disease.'),
+  SUPRAPB:blob('Suprapatellar bursa', 'knee', P('femur', [0.1, 0.15], [0.5, 0.5, 1], [0, 0, 0.35]), 1.4, [1.2, 1.3, 0.3],
+    'Above the patella, between the quadriceps tendon and the femur. It opens into the knee joint, so a knee effusion fills it and bulges above the kneecap; it is a good place to aspirate a knee. Articularis genus pulls it up as the knee straightens.'),
+  HOFFA:blob('Infrapatellar fat pad (Hoffa fat pad)', 'knee', P('tibia', [0.98, 1], [0.5, 0.5, 0.88], [0, 0.95, 0.1]), 1.0, [1.35, 0.95, 0.6],
+    'Fat inside the capsule but outside the synovium, behind the patellar tendon. Pinching or inflammation of it (Hoffa fat pad impingement), often after a hyperextension injury, causes pain below and either side of the patellar tendon.', {col:FAT}),
+  PESB:blob('Pes anserine bursa', 'knee', P('tibia', [0.82, 0.87], [1, 0.5, 0.6], [-0.35, 0, 0]), 0.8, [0.35, 1.1, 1],
+    'Under the joined tendons of sartorius, gracilis and semitendinosus ("say grace before tea") on the upper inner tibia, about 5 cm below the joint line. Pes anserine bursitis causes medial knee pain, common with knee osteoarthritis, obesity and in runners.'),
+  BAKER:blob('Gastrocnemius-semimembranosus bursa (Baker cyst site)', 'knee', P('femur', [0.01, 0.06], [0.85, 0.5, 0], [0, 0, -0.7]), 0.8, [0.8, 1.3, 0.7],
+    'At the back of the knee between the medial head of gastrocnemius and semimembranosus. It often connects with the joint, so fluid from osteoarthritis or a meniscal tear fills it as a Baker (popliteal) cyst. A ruptured cyst causes calf pain and swelling that mimics a DVT, so an ultrasound is needed.'),
+  // ===== hip =====
+  CAPFH:RD('Articular cartilage of the femoral head', CART, 'hip', null, 0,
+    'Covers the femoral head except the fovea, where the ligament of the head attaches. Wear here is hip osteoarthritis: groin pain, stiffness and loss of internal rotation first.', {cap:capJoint('hip', true), op:0.85}),
+  CAPACET:RD('Articular cartilage of the acetabulum (lunate surface)', CART, 'hip', null, 0,
+    'A horseshoe of cartilage on the socket rim; the central acetabular fossa has no cartilage and holds a fat pad. Cam and pincer impingement damage it and the labrum.', {cap:capJoint('hip', false), op:0.85}),
+  LIGTERES:RD('Ligament of the head of the femur (ligamentum teres)', LIG, 'hip', hipPt(J => [[J.c.clone().addScaledVector(J.axis, -2.4).add(V(0, -0.6, 0)), 'f'], [J.c.clone().addScaledVector(J.axis, -3.0).add(V(0, -1.6, 0)), 'h']]), 0.25,
+    'From the fovea of the femoral head to the acetabular notch. It carries a small artery (from the obturator artery) that supplies part of the head in children but little in adults, which is why the femoral head relies on the medial circumflex femoral artery after childhood.'),
+  PULV:RD('Acetabular fat pad (pulvinar)', BURSA, 'hip', hipPt(J => [[J.c.clone().addScaledVector(J.axis, -3.1), 'h']]), 0.75,
+    'Fat in the acetabular fossa, the bare floor of the socket that has no cartilage. It cushions the ligament of the head of the femur.', {dots:1, sq:[1, 1.2, 1], col:FAT, op:0.7}),
+  ILIOPB:RD('Iliopsoas bursa', BURSA, 'hip', hipPt(J => [[J.c.clone().add(V(0, -0.3, 3.4)), 'h']]), 1.0,
+    'The largest bursa around the hip, between the iliopsoas tendon and the front of the hip capsule, lateral to the femoral vessels. In some people it communicates with the joint. Iliopsoas bursitis causes groin pain; a large one can press on the femoral vein or nerve.', {dots:1, sq:[0.8, 1.4, 0.45], col:BCOLR, op:0.6}),
+  GTB:blob('Greater trochanteric bursa', 'hip', P('femur', [0.85, 0.91], [0, 0.5, 0.4], [0.8, 0, 0]), 1.3, [0.35, 1.3, 1],
+    'Between gluteus maximus (and the iliotibial tract) and the greater trochanter. Lateral hip pain lying on that side is usually greater trochanteric pain syndrome, now known to be mostly gluteus medius and minimus tendinopathy rather than pure bursitis.'),
+  ISCHB:blob('Ischiogluteal bursa', 'hip', P('hip bone', [0, 0.08], [0.55, 0.5, 0.2], [0, 0, -0.7]), 0.9, [0.9, 0.7, 0.4],
+    'Over the ischial tuberosity, under gluteus maximus. Inflamed by long periods of sitting on hard surfaces ("weaver\'s bottom"); it can mimic a hamstring origin injury.'),
+  // ===== shoulder =====
+  CAPHH:RD('Articular cartilage of the humeral head', CART, 'shoulder', null, 0,
+    'Covers the head, which is three to four times larger than the glenoid it sits on. A Hill-Sachs lesion is a dent in the back of this surface from an anterior dislocation.', {cap:capJoint('shoulder', true, 0.13), op:0.85}),
+  CAPGLEN:RD('Articular cartilage of the glenoid', CART, 'shoulder', null, 0,
+    'Thin cartilage on the shallow, pear-shaped socket, deepened by the labrum. A bony Bankart lesion breaks off its front lower rim.', {cap:capJoint('shoulder', false, 0.12), op:0.85}),
+  SASD:blob('Subacromial-subdeltoid bursa', 'shoulder', P('humerus', [0.93, 0.98], [0.1, 0.5, 0.55], [0.55, 0.45, 0]), 1.6, [0.5, 0.35, 1.1],
+    'The largest bursa in the body, between the acromion and deltoid above and the rotator cuff below. Inflamed in impingement and rotator cuff disease; the subacromial injection goes here. A full-thickness cuff tear lets joint fluid leak into it.'),
+  SUBSCB:blob('Subscapular bursa', 'shoulder', P('scapula', [0.78, 0.86], [0.1, 0.5, 1], [0, 0, 0.4]), 0.7, [1, 1, 0.6],
+    'Under the subscapularis tendon at the front of the scapular neck. It opens into the joint through a gap between the glenohumeral ligaments, and loose bodies can collect in it.'),
+  THL:RD('Transverse humeral ligament', LIG, 'shoulder', [P('humerus', [0.89, 0.92], [0.3, 0.5, 1], null, 1), P('humerus', [0.89, 0.92], [0.55, 0.5, 1], null, 1)], 0.14,
+    'Bridges the bicipital groove between the greater and lesser tubercles and holds the long head of biceps tendon in it. When it and the subscapularis tear, the tendon can slip out of the groove.'),
+  STSL:RD('Superior transverse scapular ligament', LIG, 'shoulder', [P('scapula', [0.9, 0.96], [0.4, 0.8, 0.65], null, 1), P('scapula', [0.9, 0.96], [0.52, 0.8, 0.6], null, 1)], 0.12,
+    'Turns the suprascapular notch into a foramen. The suprascapular nerve passes beneath it (the artery above): entrapment here, or by a ganglion cyst, weakens supraspinatus and infraspinatus with deep posterior shoulder pain.'),
+  SCJL:RD('Sternoclavicular and costoclavicular ligaments', LIG, 'chest', [P('clavicle', [0, 1], [0.97, 0.6, 0.85], null, 1), P('manubrium', [0.6, 0.85], [0.1, 0.5, 0.9], null, 1), P('first costal cartilage', [0, 1], [0.3, 0.5, 0.6], null, 1)], 0.2,
+    'Hold the only bony joint between the arm and the trunk. Posterior sternoclavicular dislocation is rare but dangerous: the clavicle can press on the trachea, oesophagus or great vessels (stridor, dysphagia, arm swelling) and needs urgent reduction with a thoracic surgeon available.'),
+  // ===== elbow and hand =====
+  OLECB:blob('Olecranon bursa', 'elbow', P('ulna', [0.93, 0.98], [0.5, 0.5, 0], [0, 0, -0.5]), 0.9, [0.9, 1.15, 0.4],
+    'Under the skin over the point of the elbow. Swells after leaning on the elbow ("student\'s elbow"), with gout, or with infection. Septic olecranon bursitis is red and hot, but elbow movement is usually preserved, unlike a septic joint.'),
+  CAPELB:RD('Articular cartilage of the elbow (capitulum and trochlea)', CART, 'elbow', null, 0,
+    'Covers the capitulum (for the radial head) and trochlea (for the ulna). Osteochondritis dissecans of the capitulum is seen in young throwers and gymnasts; Panner disease is the childhood form.',
+    {cap:capSlice('humerus', [0, 0.05], [[0, -1, 0], [0, -0.3, 1]], 0.12, 0.45), op:0.85}),
+  EXTRET:RD('Extensor retinaculum of the wrist', LIG, 'wrist', [P('radius', [0.02, 0.07], [0.05, 0.5, 0.15], [0.2, 0, -0.2]), P('radius', [0.02, 0.07], [0.6, 0.5, 0], [0, 0, -0.35]), P('ulna', [0.01, 0.06], [0.6, 0.5, 0.1], [0, 0, -0.35])], 0.26,
+    'Band across the back of the wrist that holds the extensor tendons in six compartments. The first (abductor pollicis longus and extensor pollicis brevis) is inflamed in de Quervain tenosynovitis; extensor pollicis longus turns around Lister tubercle in the third and can rupture weeks after a distal radius fracture.', {flat:1}),
+  PISOH:RD('Pisohamate ligament (floor of Guyon canal)', LIG, 'wrist', [P('pisiform', [0, 1], [0.5, 0.3, 0.6], null, 1), P('hamate', [0, 1], [0.6, 0.6, 1], null, 1)], 0.12,
+    'From the pisiform to the hook of the hamate. The ulnar nerve and artery pass through Guyon canal over it. Cyclists, hook of hamate fractures and ganglia can compress the nerve here: weak intrinsic hand muscles with numbness of the little finger but normal sensation on the back of the hand.'),
+  PULLEYS:RD('Flexor tendon pulleys of the index finger (A1 to A5)', LIG, 'hand', null, 0.12,
+    'Fibrous rings that hold the flexor tendons against the bones. A1 at the knuckle is where trigger finger catches and is released. A2 and A4 are the most important for preventing bowstringing; climbers rupture A2 (and A4) with a pop.',
+    {bundle:[['second metacarpal bone', [0, 0.12]], ['proximal phalanx of index finger', [0.55, 0.8]], ['proximal phalanx of index finger', [0, 0.1]], ['middle phalanx of index finger', [0.4, 0.65]], ['middle phalanx of index finger', [0, 0.1]]].map(([b, sl]) => [P(b, sl, [0.15, 0.5, 0.9], [0.1, 0, 0.25]), P(b, sl, [0.5, 0.5, 1], [0, 0, 0.32]), P(b, sl, [0.85, 0.5, 0.9], [0.1, 0, 0.25])])}),
+  // ===== ankle and foot =====
+  RETROCB:blob('Retrocalcaneal bursa', 'ankle', P('calcaneus', [0.62, 0.8], [0.5, 0.5, 0], [0, 0, -0.3]), 0.6, [0.9, 1, 0.5],
+    'Between the Achilles tendon and the upper back of the calcaneus. Inflamed with insertional Achilles tendinopathy and a prominent heel bump (Haglund deformity); also in reactive and inflammatory arthritis.'),
+  RETROACH:blob('Subcutaneous calcaneal bursa', 'ankle', P('calcaneus', [0.6, 0.78], [0.5, 0.5, 0], [0, 0, -1.4]), 0.55, [0.9, 1, 0.4],
+    'Between the skin and the Achilles tendon. Friction from the heel counter of a shoe causes "pump bump" bursitis.'),
+  CAPTAL:RD('Articular cartilage of the talar dome', CART, 'ankle', null, 0,
+    'Covers the top of the talus where it meets the tibia. Inversion injuries can chip it (osteochondral lesion of the talus): ankle pain and swelling that persist months after a "simple" sprain.',
+    {cap:capSlice('talus', [0.72, 1], [[0, 1, 0]], 0.12, 0.55), op:0.85}),
+  PITFL:RD('Posterior inferior tibiofibular ligament', LIG, 'ankle', [P('tibia', [0.02, 0.07], [0.08, 0.5, 0.1], null, 1), P('fibula', [0.05, 0.1], [0.6, 0.5, 0.12], null, 1)], 0.24,
+    'Back of the syndesmosis between the lower tibia and fibula. A posterior malleolus fracture is often its bony avulsion. With the anterior ligament and interosseous membrane it keeps the ankle mortise tight.', {flat:1}),
+  BIFUR:RD('Bifurcate ligament', LIG, 'foot', null, 0.14,
+    'Y-shaped ligament from the front of the calcaneus to the navicular and cuboid. Injured in inversion sprains; an avulsion of the calcaneal anterior process is easily missed and mistaken for a simple sprain.',
+    {bundle:[[P('calcaneus', [0.5, 0.75], [0.35, 0.5, 1], null, 1), P('navicular bone of foot', [0.2, 0.6], [0.1, 0.5, 0.2], null, 1)], [P('calcaneus', [0.5, 0.75], [0.35, 0.5, 1], null, 1), P('cuboid bone', [0.5, 0.9], [0.7, 0.5, 0.2], null, 1)]]}),
+  TARSRET:RD('Flexor retinaculum of the ankle (roof of the tarsal tunnel)', LIG, 'ankle', [P('tibia', [0, 0.03], [1, 0.4, 0.3], null, 1), P('calcaneus', [0.45, 0.75], [1, 0.5, 0.35], [0.4, 0, 0])], 0.3,
+    'From the medial malleolus to the calcaneus. Beneath it run tibialis posterior, flexor digitorum longus, the posterior tibial artery and vein, the tibial nerve and flexor hallucis longus ("Tom, Dick And Very Nervous Harry"). Compression of the nerve here is tarsal tunnel syndrome: burning in the sole.', {flat:1}),
+  PERRET:RD('Superior fibular (peroneal) retinaculum', LIG, 'ankle', [P('fibula', [0, 0.04], [0.3, 0.5, 0.15], null, 1), P('calcaneus', [0.55, 0.8], [0, 0.5, 0.2], [0.3, 0, 0])], 0.22,
+    'Holds the fibularis longus and brevis tendons in their groove behind the lateral malleolus. When it tears (often skiing), the tendons snap forward over the malleolus: peroneal tendon dislocation, often misdiagnosed as a sprain.', {flat:1}),
+  SUPEXR:RD('Superior extensor retinaculum of the ankle', LIG, 'ankle', [P('fibula', [0.06, 0.1], [0.2, 0.5, 0.9], null, 1), P('tibia', [0.06, 0.1], [0.5, 0.5, 1], [0, 0, 0.3]), P('tibia', [0.06, 0.1], [0.95, 0.5, 0.8], null, 1)], 0.24,
+    'Band across the front of the lower leg just above the ankle, holding down tibialis anterior, extensor hallucis longus, extensor digitorum longus and the deep fibular nerve.', {flat:1}),
+  DTML:RD('Deep transverse metatarsal ligament', LIG, 'foot', [P('first metatarsal bone', [0, 0.1], [0.1, 0.5, 0.3], [0, 0, -0.1]), P('second metatarsal bone', [0, 0.1], [0.5, 0.2, 0.3]), P('third metatarsal bone', [0, 0.1], [0.5, 0.2, 0.3]), P('fourth metatarsal bone', [0, 0.1], [0.5, 0.2, 0.3]), P('fifth metatarsal bone', [0, 0.1], [0.8, 0.3, 0.3])], 0.16,
+    'Joins the plantar plates of the metatarsal heads. The common digital nerve runs just beneath (plantar to) it; compression and thickening of the nerve between the third and fourth heads is a Morton neuroma: burning forefoot pain and a "pebble in the shoe" feeling, with a click on squeezing the forefoot.'),
+  // ===== ear =====
+  EAM:RD('External acoustic meatus (ear canal)', ORG, 'head', [O(0.36, 0, 0), O(1.1, -0.05, -0.05), O(1.8, 0.05, 0.1), O(2.5, 0.1, 0.3)], 0.33,
+    'About 2.5 cm long and S-shaped: the outer third is cartilage, the inner two thirds bone. Pull the auricle up and back in adults (down and back in children) to straighten it for otoscopy. Blood or clear fluid from the canal after head injury suggests a temporal bone (basal skull) fracture; Battle sign is bruising over the mastoid.', {col:'#d9a68c', op:0.65}),
+  TM:RD('Tympanic membrane (eardrum)', ORG, 'head', [O(0.4, 0, 0)], 0.45,
+    'Thin, pearly grey membrane about 9 mm across, tilted across the end of the canal, with the malleus handle seen through it and a cone of light pointing forward and down. It bulges and reddens in acute otitis media and perforates with barotrauma, blasts and slaps; most small perforations heal on their own.', {dots:1, sq:[0.12, 1, 1], col:'#e9dccb', op:0.85}),
+  TYMPC:RD('Middle ear (tympanic cavity)', ORG, 'head', [O(0, 0.05, 0)], 0.5,
+    'Air-filled space holding the ossicles, ventilated through the auditory tube and continuous with the mastoid air cells behind. Fluid here (otitis media with effusion) dulls hearing; blood behind the drum (haemotympanum) after trauma suggests a basal skull fracture.', {dots:1, sq:[0.5, 1.1, 1.3], col:'#9fc6e6', op:0.22}),
+  AUDT:RD('Auditory (Eustachian) tube', ORG, 'head', [O(0, -0.05, 0.6), O(-1.2, -0.7, 1.5), O(-2.9, -1.7, 2.7)], 0.12,
+    'Runs forward, inward and down from the middle ear to the nasopharynx, about 3.5 cm long. It opens when you swallow or yawn (tensor veli palatini) to equalise pressure. In young children it is shorter and more horizontal, which is why they get more ear infections.', {col:'#c98a7a'}),
+  MASTC:RD('Mastoid air cells', ORG, 'head', [O(0.9, -0.6, -1.0), O(0.6, -1.0, -1.3), O(1.1, -1.1, -0.8), O(0.8, -1.5, -1.1), O(0.4, -0.5, -1.45), O(1.2, -0.3, -1.2)], 0.3,
+    'Air spaces in the mastoid process connected to the middle ear. Spread of otitis media into them is mastoiditis (pain, swelling and redness behind the ear, the auricle pushed forward), which can lead to meningitis, brain abscess or sigmoid sinus thrombosis.', {dots:1, rs:[0.32, 0.26, 0.28, 0.22, 0.25, 0.24], col:'#9fc6e6', op:0.45}),
+  COCH:RD('Cochlea', ORG, 'head', Array.from({length:30}, (_, i) => { const t = i / 29, ang = t * 2.6 * 2 * Math.PI, r = 0.42 * (1 - 0.72 * t); return O(-0.98 + 0.42 * t, -0.1 + r * Math.cos(ang), 0.45 + r * Math.sin(ang)); }), 0.075,
+    'The snail-shaped hearing organ, about 2.5 turns in the petrous temporal bone. Hair cells convert sound into nerve signals in the cochlear nerve. Damage (noise, age, aminoglycosides, loop diuretics, cisplatin) causes sensorineural hearing loss: Weber lateralises to the good ear and Rinne stays normal (air better than bone).', {col:'#9fd3e6'}),
+  VESTIB:RD('Vestibule (utricle and saccule)', ORG, 'head', [O(-0.6, 0.05, -0.08)], 0.26,
+    'Central chamber of the inner ear between the cochlea and the semicircular canals. The utricle and saccule sense gravity and straight-line movement; loose otoconia (ear crystals) from here drifting into a canal cause benign paroxysmal positional vertigo.', {dots:1, sq:[0.8, 1, 1.2], col:'#9fd3e6', op:0.85}),
+  SCC:RD('Semicircular canals', ORG, 'head', null, 0.045,
+    'Three fluid-filled rings at right angles (lateral, anterior and posterior) that sense head rotation. Otoconia in the posterior canal cause BPPV: brief spinning with head turns, diagnosed with the Dix-Hallpike test and treated with the Epley manoeuvre.',
+    {col:'#9fd3e6', bundle:[ringO([-0.45, 0.12, -0.5], [1, 0, 0], [0, 0, 1], 0.3), ringO([-0.72, 0.45, -0.35], [0, 1, 0], [SQ, 0, SQ], 0.32), ringO([-0.75, 0.18, -0.8], [0, 1, 0], [-SQ, 0, SQ], 0.32)].map(r => [...r, r[0]])}),
+  CN78:RD('Facial (VII) and vestibulocochlear (VIII) nerves', NERVE, 'head', null, 0.07,
+    'Both enter the internal acoustic meatus. The facial nerve then winds through the temporal bone (past the geniculate ganglion, above the oval window, down behind the middle ear) and exits at the stylomastoid foramen into the parotid gland. A temporal bone fracture can damage it: facial weakness including the forehead (lower motor neuron), unlike a stroke, which spares the forehead.',
+    {col:YEL, bundle:[[O(-2.6, 0.15, 0.25), O(-1.3, 0.15, 0.15), O(-0.85, 0.3, 0.35), O(-0.6, 0.35, 0.5), O(-0.35, 0.25, 0.05), O(-0.25, 0.15, -0.5), O(0, 0, -0.7), O(0.05, -0.9, -0.75), O(0, -1.9, -0.4)],
+      [O(-2.6, 0.02, 0.2), O(-1.3, 0.02, 0.1), O(-0.98, -0.08, 0.42)], [O(-1.3, 0.02, 0.1), O(-0.8, 0.05, -0.05), O(-0.62, 0.05, -0.08)]]}),
+  // ===== face and jaw =====
+  TMJD:RD('Articular disc of the temporomandibular joint', CART, 'head', [A('mandible', -4.5, 151.75, 10.35)], 0.55,
+    'Fibrocartilage disc between the mandibular condyle and the temporal bone, dividing the joint into upper (gliding) and lower (hinge) compartments. When it slips forward the jaw clicks; when it stays forward the mouth cannot open fully (closed lock). The jaw can also dislocate forward past the articular eminence and lock open.', {dots:1, sq:[1.1, 0.3, 0.9], col:CARTC, op:0.9}),
+  TMLIG:RD('Lateral (temporomandibular) ligament', LIG, 'head', [A('temporal bone', -5.3, 152.0, 11.0, 1), A('mandible', -5.05, 150.6, 10.2, 1)], 0.2,
+    'Strengthens the outside of the jaw joint capsule from the zygomatic arch root to the neck of the condyle; it limits backward displacement of the condyle.', {flat:1}),
+  SPHMAN:RD('Sphenomandibular ligament', LIG, 'head', [A('sphenoid bone', -2.9, 151.0, 10.7), A('mandible', -3.7, 148.2, 12.0, 1)], 0.12,
+    'From the sphenoid spine to the lingula, beside the mandibular foramen where the inferior alveolar nerve enters. It is a landmark for the inferior alveolar dental block.'),
+  STYMAN:RD('Stylomandibular ligament', LIG, 'head', [A('temporal bone', -3.3, 148.0, 10.3), A('mandible', -3.95, 146.1, 11.5, 1)], 0.12,
+    'From the styloid process to the angle of the mandible; it separates the parotid from the submandibular gland.'),
+  PAROTID:RD('Parotid gland', ORG, 'head', [A('mandible', -5.7, 148.6, 10.2)], 1.2,
+    'The largest salivary gland, in front of the ear and over the back of the jaw. The facial nerve divides into its five branches inside it, so parotid tumours and surgery risk facial palsy. Swollen in mumps, dehydration and stones; acute suppurative parotitis is a risk in dehydrated, postoperative and ICU patients with poor oral care.', {dots:1, sq:[0.45, 1.6, 1.1], col:'#d9b38c', op:0.7}),
+  PARDUCT:RD('Parotid (Stensen) duct', ORG, 'head', [A('mandible', -5.85, 149.3, 11.6), A('mandible', -6.0, 149.2, 13.0), A('mandible', -4.6, 148.9, 14.1), A('mandible', -3.4, 148.6, 14.6)], 0.09,
+    'Crosses the masseter about a finger\'s breadth below the cheekbone, turns in at its front edge, pierces buccinator and opens opposite the upper second molar. Deep cheek lacerations can cut it (saliva leaks from the wound).', {col:'#e2c49a'}),
+  SUBMAN:RD('Submandibular gland', ORG, 'head', [A('mandible', -3.2, 144.0, 12.6)], 0.9,
+    'Under the back half of the mandible, wrapping around the edge of mylohyoid. The commonest site of salivary stones (its saliva is thicker and the duct runs uphill): swelling and pain with meals. It sits in the submandibular space, involved in Ludwig angina.', {dots:1, sq:[0.7, 0.6, 1.15], col:'#d9b38c', op:0.7}),
+  LACRG:RD('Lacrimal gland', ORG, 'head', [A('eyeball', -4.1, 153.9, 15.9)], 0.45,
+    'In the upper outer orbit; it makes tears, which drain through the puncta at the inner eyelid corners, the lacrimal sac and the nasolacrimal duct into the nose. Reduced tears (Sjogren, sedated ICU patients with incomplete eye closure) cause exposure keratopathy, so eye care and lubrication matter.', {dots:1, sq:[1.2, 0.5, 0.8], col:'#d9b38c', op:0.8}),
+  NLDUCT:RD('Nasolacrimal duct', ORG, 'head', [A('maxilla', -1.25, 152.3, 16.6), A('maxilla', -1.3, 151.0, 16.3), A('maxilla', -1.2, 149.6, 16.0)], 0.12,
+    'Drains tears from the lacrimal sac at the inner eye corner to the inferior meatus of the nose, which is why your nose runs when you cry. Blocked at birth in many infants (watery, sticky eye) and in adults after midface fractures.', {col:'#c98a7a'}),
+  SINMAX:RD('Maxillary sinus', ORG, 'head', [A('maxilla', -2.6, 150.3, 15.6)], 1.0,
+    'The largest paranasal sinus, in the cheek bone below the orbit, above the upper molar roots and beside the nose. Dental infections can spread into it, and in a blowout fracture orbital fat and inferior rectus drop into it. Sinusitis is common in intubated ICU patients with nasal tubes.', {dots:1, sq:[0.85, 0.95, 1.25], col:'#9fc6e6', op:0.35}),
+  SINFRON:RD('Frontal sinus', ORG, 'head', [A('frontal bone', -0.8, 156.3, 17.4)], 0.7,
+    'Behind the brow. Its back wall separates it from the brain; a fracture through it risks CSF leak and meningitis. Not present at birth; it develops through childhood.', {dots:1, sq:[1, 1.1, 0.55], col:'#9fc6e6', op:0.35}),
+  SINETH:RD('Ethmoid air cells', ORG, 'head', [A('ethmoid', -0.9, 152.2, 14.6), A('ethmoid', -0.9, 152.9, 15.2), A('ethmoid', -0.95, 152.3, 15.9), A('ethmoid', -0.9, 153.0, 16.4), A('ethmoid', -0.85, 152.5, 16.9)], 0.3,
+    'Honeycomb of small air cells between the orbits, behind a paper-thin wall (lamina papyracea). Ethmoid sinusitis in children can spread into the orbit: orbital cellulitis with painful, limited eye movement and proptosis is an emergency.', {dots:1, col:'#9fc6e6', op:0.4}),
+  SINSPH:RD('Sphenoid sinus', ORG, 'head', [A('sphenoid bone', 0, 151.8, 12.4)], 0.9,
+    'In the body of the sphenoid, deep in the middle of the skull, with the pituitary above it and the optic nerves and internal carotid arteries on its walls. Surgeons reach the pituitary through it (transsphenoidal surgery).', {m:1, dots:1, sq:[1.1, 0.8, 0.9], col:'#9fc6e6', op:0.35}),
+  CN7F:RD('Facial nerve branches in the face', NERVE, 'head', null, 0.09,
+    'Leaves the stylomastoid foramen, enters the parotid gland and splits into five branches: temporal, zygomatic, buccal, marginal mandibular and cervical ("To Zanzibar By Motor Car"). They supply the muscles of facial expression. The marginal mandibular branch runs along the jaw edge and is at risk in neck surgery (a lopsided smile).',
+    {col:YEL, bundle:[[A('temporal bone', -4.1, 149.4, 8.9), FN(-4.9, 149.0, 9.4), FN(-5.7, 148.5, 10.5)],
+      [FN(-5.7, 148.5, 10.5), FN(-6.0, 150.6, 11.3), FN(-6.1, 152.4, 12.0), FN(-5.6, 154.5, 13.6)],
+      [FN(-5.7, 148.5, 10.5), FN(-6.05, 149.9, 12.4), FN(-5.4, 150.5, 14.6), FN(-4.4, 151.0, 16.0)],
+      [FN(-5.7, 148.5, 10.5), FN(-6.05, 148.6, 12.5), FN(-5.2, 148.3, 14.5), FN(-3.8, 147.8, 15.8)],
+      [FN(-5.7, 148.5, 10.5), FN(-5.9, 147.2, 11.4), FN(-5.1, 145.2, 12.6), FN(-3.6, 144.8, 15.4)],
+      [FN(-5.7, 148.5, 10.5), FN(-5.5, 146.6, 10.7), FN(-4.9, 143.8, 10.9), FN(-4.4, 142.0, 11.2)]]}),
+  CN5F:RD('Trigeminal nerve exits: supraorbital, infraorbital and mental nerves', NERVE, 'head', null, 0.08,
+    'The skin branches of the three trigeminal divisions leave through foramina in a vertical line with the pupil: supraorbital (V1), infraorbital (V2) and mental (V3). Numbness of the cheek and upper lip after facial trauma points to an orbital floor or zygoma fracture; numb chin points to a mandible fracture. These are the sites for facial nerve blocks.',
+    {col:YEL, bundle:[[A('frontal bone', -1.9, 154.4, 17.5), A('frontal bone', -2.0, 156.0, 17.95), A('frontal bone', -2.1, 158.0, 18.0)], [A('maxilla', -2.4, 150.5, 17.85), A('maxilla', -2.3, 149.4, 18.25), A('maxilla', -2.0, 148.3, 18.4)], [FN(-2.4, 144.8, 17.05), FN(-2.1, 145.4, 17.6), FN(-1.8, 145.9, 17.9)]]}),
+});
+export const STRUCT_INFO = Object.fromEntries(Object.entries(STRUCT).map(([k, v]) => [k, {...(v.card || {}), Note:v.info + (v.kind === LIG ? ' Drawn, approximate.' : /muscle|bone|cartilage|bursa|organ/.test(v.kind) ? ' Not in the 3D scan set, so drawn here as an approximate shape.' : ' Drawn path, approximate.')}]));
 Object.assign(INFO, STRUCT_INFO);
 // scenario nerve and vessel keys that are now part of the body-wide set
 export const NV_ALIAS = {popA:'a_pop', peroneal:'n_cfn', radialN:'n_rad', axN:'n_ax', medianN:'n_med', ulnarN:'n_uln', brachA:'a_brach', sciatic:'n_sci', femA:'a_fem', ptA:'a_pta'};
