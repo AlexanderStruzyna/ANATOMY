@@ -1,15 +1,15 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=4';
-import {INFO, infoFor} from './info.js?v=4';
-import {CASES, GROUPS, caseById} from './cases.js?v=4';
-import {DEV, DEV_GROUPS} from './devices.js?v=4';
-import {drawXsec, stopXsec} from './xsec.js?v=4';
-import {playDoppler, dopplerKind} from './audio.js?v=4';
-import {initTreat} from './treat.js?v=4';
-import {initQuiz} from './quiz.js?v=4';
-import {partInfo} from './parts.js?v=4';
-import {IMG, IMGV} from './images.js?v=4';
+import * as C from './core.js?v=5';
+import {INFO, infoFor} from './info.js?v=5';
+import {CASES, GROUPS, caseById} from './cases.js?v=5';
+import {DEV, DEV_GROUPS} from './devices.js?v=5';
+import {drawXsec, stopXsec} from './xsec.js?v=5';
+import {playDoppler, dopplerKind} from './audio.js?v=5';
+import {initTreat} from './treat.js?v=5';
+import {initQuiz} from './quiz.js?v=5';
+import {partInfo} from './parts.js?v=5';
+import {IMG, IMGV} from './images.js?v=5';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -556,12 +556,12 @@ function vesselBtn(ob) {
 // ---------------- about ----------------
 function renderAbout() {
   $('#p-about').innerHTML = `<h2>About</h2>
-  <p>A teaching model of the whole circulation for ICU, NP and nursing study. It is not a medical device and must not guide real patient care.</p>
+  <p>A teaching model of the whole circulation for exam review and clinical study. It is not a medical device and must not guide real patient care.</p>
   <h3>What is real and what is drawn</h3>
   <p>The aorta and its branches to the iliac arteries, the venae cavae, brachiocephalic, jugular, subclavian, renal and iliac veins, the splenic and superior mesenteric veins, the pulmonary arteries and veins, the coronary vessels, heart, lungs, abdominal organs, brain, skin and skeleton are real 3D meshes from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan), decimated and packed for the web.</p>
   <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. The second set of branches (intercostal, lumbar, spinal, visceral, pelvic, hip, knee, shoulder, forearm, face and skull vessels, the azygos system, portal tributaries, dural sinuses and bridging veins) is drawn the same way. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colours, disease changes and devices are modelled for teaching.</p>
   <h3>Images</h3><p>Clinical images are figures from open-access articles in PubMed Central found through NLM Open-i, used under their Creative Commons licences; the authors, journal and licence are shown under each image with a link to the article.</p>
-  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: 48 vascular emergencies and clinic problems.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: CCRN-style questions with rationales.</li></ul>`;
+  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: 48 vascular emergencies and clinic problems.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: Exam review questions with rationales.</li></ul>`;
 }
 
 // ---------------- tabs, full view, drawer ----------------

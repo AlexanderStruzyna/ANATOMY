@@ -1,15 +1,15 @@
-// Quiz mode: questions in four tracks (anatomy, pathophysiology, nursing, CCRN/NP), built from the 212 scenarios, the
+// Quiz mode: questions in four tracks (anatomy, pathophysiology, bedside care, acute care), built from the 212 scenarios, the
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
-import * as C from './core.js?v=24';
-import * as FX from './fx.js?v=24';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=24';
-import {INFO} from './anatomy.js?v=24';
-import {STRUCT} from './struct.js?v=24';
-import {BANK} from './quizbank.js?v=24';
+import * as C from './core.js?v=25';
+import * as FX from './fx.js?v=25';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=25';
+import {INFO} from './anatomy.js?v=25';
+import {STRUCT} from './struct.js?v=25';
+import {BANK} from './quizbank.js?v=25';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
-export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Nursing', crit:'CCRN, NP and acute care'};
+export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Bedside care', crit:'Acute care and management'};
 
 // ---------- seeded randomness, so a question looks the same every time (needed for "retry missed") ----------
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -77,7 +77,7 @@ function scenarioQuestions() {
       if (right) { const pool = S.filter(x => LIMB(x.r) !== LIMB(R) && x.k !== s.k).flatMap(x => (x.comp || []).filter(e => !GENERIC.test(e)).map(e => ({text:clean(cap(e)), why:`This is a complication of ${x.t}, not typical of ${lc(s.t)}.`})))
           .filter(o => !(s.comp || []).some(c => overlap(c, o.text) > 0.4));
         const w = pickWrong(pool, right, 3, r, 0.3);
-        if (w) out.push({key:s.id + ':comp', tr:'nurse', r:R, link, q:`Which complication should the nurse monitor for after ${lc(s.t)}?`, a:[clean(cap(right)), `Complications of ${lc(s.t)}: ${s.comp.map(e => lc(clean(e))).join(' ')}`], w:w.map(o => [o.text, o.why])}); } }
+        if (w) out.push({key:s.id + ':comp', tr:'nurse', r:R, link, q:`Which complication should be monitored for after ${lc(s.t)}?`, a:[clean(cap(right)), `Complications of ${lc(s.t)}: ${s.comp.map(e => lc(clean(e))).join(' ')}`], w:w.map(o => [o.text, o.why])}); } }
     // 7. management (acute care / NP)
     { const r = rng(s.id + 'mgmt'), right = (s.mgmt || [])[0];
       if (right) { const pool = S.filter(x => LIMB(x.r) !== LIMB(R) && x.k !== s.k).map(x => ({text:clean(cap((x.mgmt || [])[0] || '')), why:`This is the management of ${x.t}.`}))
@@ -177,7 +177,7 @@ function renderSetup() {
   const hist = Object.keys(TRACKS).filter(t => tot[t]?.n).map(t => `<span class="qz-pill">${esc(TRACKS[t])}: ${Math.round(100 * tot[t].ok / tot[t].n)}% of ${tot[t].n}</span>`).join('');
   pane.innerHTML = `<div class="qz">
     <h2 style="margin:0 0 4px">Quiz</h2>
-    <p class="note" style="margin:0 0 10px">${all.length.toLocaleString()} questions for medical school anatomy, pathophysiology, nursing and CCRN or NP review, built from the ${SCENARIOS.length} injury scenarios, the 3D muscle, nerve, vessel and ligament cards, and a core bank. Every answer has a rationale.</p>
+    <p class="note" style="margin:0 0 10px">${all.length.toLocaleString()} questions for medical school anatomy, pathophysiology, bedside care and acute care review, built from the ${SCENARIOS.length} injury scenarios, the 3D muscle, nerve, vessel and ligament cards, and a core bank. Every answer has a rationale.</p>
     <div class="sec">Tracks</div><div class="qz-chips">${Object.entries(TRACKS).map(([k, v]) => `<button class="btn" data-qt="${k}" aria-pressed="${Z.tracks.has(k)}">${esc(v)}</button>`).join('')}</div>
     <div class="sec">Body region</div><select id="qzReg" class="qz-sel"><option value="">All regions</option>${Object.entries(REGION_NAMES).map(([k, v]) => `<option value="${k}"${Z.region === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
     <div class="sec">Questions</div><div class="qz-row"><select id="qzN" class="qz-sel">${[10, 20, 40, 80, 'all'].map(v => `<option value="${v}"${String(Z.n) === String(v) ? ' selected' : ''}>${v === 'all' ? 'All matching' : v + ' questions'}</option>`).join('')}</select>
