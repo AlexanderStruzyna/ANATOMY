@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D meshes, materials, layers, picking, camera views, X-ray and cutaway.
 // Designed to extend to other body systems later: each part has a system category (c) and layers are data driven.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=24';
+import {OrbitControls} from './OrbitControls.js?v=26';
 export {THREE};
 
 export const LAYERS = [
@@ -14,7 +14,8 @@ export const LAYERS = [
   {id:'nerve', name:'Nerves (drawn)', on:true, op:1},
   {id:'artery', name:'Arteries (drawn)', on:true, op:1},
   {id:'vein', name:'Veins (drawn)', on:false, op:1},
-  {id:'organ', name:'Eyes', on:true, op:1},
+  {id:'bursa', name:'Bursae and fat pads (drawn)', on:true, op:1},
+  {id:'organ', name:'Eyes, ears, glands and sinuses', on:true, op:1},
   {id:'fx', name:'Injury markers and hardware', on:true, op:1},
 ];
 export const S = {parts:[], byId:{}, meshes:[], layer:{}, hidden:new Set(), iso:null, xray:false, picked:null,
@@ -99,7 +100,7 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=24')).json();
+  const meta = await (await fetch('meta.json?v=26')).json();
   let res = null;
   try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
   if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
@@ -138,7 +139,7 @@ export async function load(onProgress) {
   }
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const b64 = (await import('./tendon.js?v=24')).default;
+    const b64 = (await import('./tendon.js?v=26')).default;
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -241,7 +242,7 @@ export function applyLayers() {
     o.visible = !!(L && L.on) && !o.userData.off;
     const bs = o.userData.bones; if (bs && o.visible && (S.iso ? !bs.some(id => S.iso.has(id)) : bs.every(id => S.hidden.has(id)))) o.visible = false;
     if (o.userData.mat) {
-      if (S.xray) o.material = o.userData.hw ? xrayHw : o.userData.layer === 'bone' ? xrayBone : /muscle|cartilage/.test(o.userData.layer) ? xraySoft : (o.userData.xr ||= xrayMat(o.userData.layer === 'lig' ? 0.18 : 0.35, o.userData.layer === 'lig' ? 0xcfe0ea : 0xff8f7a));
+      if (S.xray) o.material = o.userData.hw ? xrayHw : o.userData.layer === 'bone' ? xrayBone : /muscle|cartilage|bursa|organ/.test(o.userData.layer) ? xraySoft : (o.userData.xr ||= xrayMat(o.userData.layer === 'lig' ? 0.18 : 0.35, o.userData.layer === 'lig' ? 0xcfe0ea : 0xff8f7a));
       else { o.material = o.userData.mat; setMatOpacity(o.material, Math.min(L ? L.op : 1, o.userData.op ?? 1)); }
     }
   });
@@ -523,7 +524,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=24')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=26')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }

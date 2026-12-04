@@ -1,19 +1,19 @@
-import * as C from './core.js?v=24';
-import * as FX from './fx.js?v=24';
-import {buildIndex, search, esc, highlight} from './search.js?v=24';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=24';
-import {INFO, infoFor} from './anatomy.js?v=24';
-import {describe, story, viewsFor} from './views.js?v=24';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=24';
-import {IMG, imgKey, imgFits} from './images.js?v=24';
-import {TXG} from './txguide.js?v=24';
-import {txPic} from './txpics.js?v=24';
-import {OIPIC} from './oipics.js?v=24';
+import * as C from './core.js?v=26';
+import * as FX from './fx.js?v=26';
+import {buildIndex, search, esc, highlight} from './search.js?v=26';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=26';
+import {INFO, infoFor} from './anatomy.js?v=26';
+import {describe, story, viewsFor} from './views.js?v=26';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=26';
+import {IMG, imgKey, imgFits} from './images.js?v=26';
+import {TXG} from './txguide.js?v=26';
+import {txPic} from './txpics.js?v=26';
+import {OIPIC} from './oipics.js?v=26';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=24';
+import {initBuilder} from './builder.js?v=26';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -128,7 +128,7 @@ function renderDetail(s) {
    <ul class="res views">${allViews(s).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
    ${(() => { const d = describe(s); return d.length ? `<h4>What the 3D model shows</h4><ul>${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
    ${sec('Mechanism', s.mech)}${sec('Presentation', s.pres)}${sec('Examination', s.exam)}${sec('Imaging and tests', s.img)}${sec('Classification', s.cls)}${sec('Management', s.mgmt)}${sec('Complications', s.comp)}
-   ${s.pearl ? `<div class="pearl"><b>ICU and NP pearl.</b> ${esc(s.pearl)}</div>` : ''}
+   ${s.pearl ? `<div class="pearl"><b>Clinical pearl.</b> ${esc(s.pearl)}</div>` : ''}
    ${s.related ? `<h4>Related</h4><div class="grid2">${s.related.map(id => SCENARIOS.find(x => x.id === id)).filter(Boolean).map(x => `<button class="btn" data-rel="${esc(x.id)}">${esc(x.t)}</button>`).join('')}</div>` : ''}
    <p class="note" style="margin-top:14px">Deformation is illustrative. Drawn ligaments and nerve paths are approximate.</p>`;
   const VW = allViews(s);
@@ -179,7 +179,7 @@ function renderGuide() {
     <p class="why">${esc(g.why)}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
     <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
     <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
-    <details><summary>Nursing and NP care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
+    <details><summary>Bedside care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
     <details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>`;
   el.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TG.k = b.dataset.tg; TG.p = 1; renderGuide(); });
   $('#tgPlay').onclick = () => { if (TG.p < 1) return; TG.p = 0; FX.replayTx(k); renderGuide(); };
@@ -311,7 +311,7 @@ C.on('pick', obj => {
   if (!obj) { el.style.display = 'none'; return; }
   const p = obj.userData.part; const name = p ? p.name : obj.userData.label;
   const inf = p ? infoFor(p) : (obj.userData.info && INFO[obj.userData.info]) || null;
-  const cat = p && p.c === 'bone' && /incisor|canine|molar/.test(p.base) ? 'Tooth' : p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nerve' ? 'Nerve (drawn, approximate path)' : obj.userData.layer === 'artery' ? 'Artery (drawn, approximate path)' : obj.userData.layer === 'vein' ? 'Vein (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament or capsule (drawn, approximate)' : obj.userData.layer === 'muscle' ? 'Muscle (drawn, approximate shape)' : obj.userData.layer === 'bone' ? 'Bone (drawn, approximate shape)' : obj.userData.layer === 'cartilage' ? 'Cartilage (drawn, approximate shape)' : 'Injury marker';
+  const cat = p && p.c === 'bone' && /incisor|canine|molar/.test(p.base) ? 'Tooth' : p ? ({bone:'Bone', muscle:'Muscle', connective:'Tendon, ligament or fascia', cartilage:'Cartilage or disc', skin:'Skin', organ:'Organ'})[p.c] : obj.userData.hw ? 'Treatment hardware' : obj.userData.layer === 'nerve' ? 'Nerve (drawn, approximate path)' : obj.userData.layer === 'artery' ? 'Artery (drawn, approximate path)' : obj.userData.layer === 'vein' ? 'Vein (drawn, approximate path)' : obj.userData.layer === 'lig' ? 'Ligament or capsule (drawn, approximate)' : obj.userData.layer === 'muscle' ? 'Muscle (drawn, approximate shape)' : obj.userData.layer === 'bone' ? 'Bone (drawn, approximate shape)' : obj.userData.layer === 'cartilage' ? 'Cartilage (drawn, approximate shape)' : obj.userData.layer === 'bursa' ? 'Bursa or fat pad (drawn, approximate shape)' : obj.userData.layer === 'organ' ? 'Organ (drawn, approximate shape)' : obj.userData.layer === 'connective' ? 'Tendon (drawn, approximate path)' : 'Injury marker';
   el.innerHTML = `<button class="x" aria-label="Close">×</button><h3>${esc(name)}</h3><div class="k">${esc(cat)}</div>` +
     (inf ? Object.entries(inf).map(([k, v]) => `<p><span class="k">${esc(k)}:</span> ${esc(v)}</p>`).join('') : '') +
     (p ? `<div class="row"><button data-a="hide">Hide</button><button data-a="iso">Isolate</button><button data-a="all">Show all</button><button data-a="find">Find scenarios</button></div>` : '');
@@ -383,4 +383,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=24').then(() => import('./drag.js?v=24')).then(() => import('./resize.js?v=24')).then(() => import('./exam.js?v=24')).then(() => import('./quiz.js?v=24')).then(() => import('./bodymap.js?v=24'));
+import('./explore.js?v=26').then(() => import('./drag.js?v=26')).then(() => import('./resize.js?v=26')).then(() => import('./exam.js?v=26')).then(() => import('./quiz.js?v=26')).then(() => import('./bodymap.js?v=26')).then(() => import('./regions.js?v=26'));

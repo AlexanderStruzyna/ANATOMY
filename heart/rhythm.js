@@ -64,10 +64,10 @@ export class Engine {
   constructor() {
     this.t = 0; this.beats = []; this.nextBeat = 0.3; this.nextP = 0.2; this.cycle = 0; this.st = {}; this.mods = {};
     this.vit = {sbp:120, dbp:75, spo2:98, cvp:6, pas:24, pad:10, paop:10, rr:16}; this.set({rhythm:'nsr', hr:75});
-    this.dev = {}; this.cal(); this.lastTime = 0;
+    this.dev = {}; this.cal(); this.lastTime = 0; this.gen = 0;
   }
   set(o) {
-    const r = o.rhythm || this.rhythm;
+    const r = o.rhythm || this.rhythm; this.gen = (this.gen || 0) + 1;   // tells the live 12-lead to redraw its history
     const changed = r !== this.rhythm;
     if (changed) { this.beats = this.beats.filter(b => (b.q ?? b.p) < this.t); this.cycle = 0; this.nextBeat = this.t + 0.15; this.nextP = this.t + 0.1; }
     this.rhythm = r; this.hr = o.hr ?? RHYTHMS[r].hr; if (o.st) this.st = o.st; if (o.mods) this.mods = o.mods;
@@ -353,7 +353,7 @@ export class Monitor {
     const r = this.c.getBoundingClientRect(); const dpr = Math.min(devicePixelRatio, 2);
     this.c.width = Math.max(10, r.width * dpr); this.c.height = Math.max(10, r.height * dpr); this.dpr = dpr;
     this.W = r.width; this.H = r.height; this.numW = this.W < 520 ? 92 : 128; this.plotW = this.W - this.numW;
-    this.speed = this.plotW / 6; this.x = 0; this.last = {}; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.speed = this.plotW / 6; this.x = 0; this.last = {}; this.hist = this.hist || {}; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.ctx.fillStyle = '#05080a'; this.ctx.fillRect(0, 0, this.W, this.H);
   }
   def(k) {
@@ -381,7 +381,8 @@ export class Monitor {
         for (let s = 0; s <= steps; s++) {
           let x = x0 + dx * s / steps; const t = e.t - dt + dt * s / steps;
           if (x >= this.plotW) { x -= this.plotW; if (!started || s === 0) { started = false; } }
-          const y = i * lh + 4 + (lh - 8) * (1 - (d.f(t) - d.lo) / (d.hi - d.lo));
+          const fv = d.f(t), y = i * lh + 4 + (lh - 8) * (1 - (fv - d.lo) / (d.hi - d.lo));
+          if ((k === 'art' || k === 'cvp') && s > 0) (this.hist[k] ||= []).push(t, fv);
           const prev = this.last[k];
           if (!started) { if (prev && Math.abs(prev.x - x) < 3) ctx.moveTo(prev.x, prev.y); else ctx.moveTo(x, y); started = true; }
           ctx.lineTo(x, y); this.last[k] = {x, y};
@@ -419,15 +420,67 @@ export class Monitor {
     });
   }
   // rolling min/max/mean over the last 4 s for the numeric displays
+  // uses the samples the traces already drew, so it costs nothing extra (a full re-sample every half second made the sweep stutter)
   measure() {
-    const e = this.e, m = {};
+    const e = this.e, m = {}, t0 = e.t - 4;
     const f = {art:t => e.art(t), cvp:t => this.def('cvp').f(t)};
     for (const [k, fn] of Object.entries(f)) {
+      let h = this.hist[k] || [], i = 0; while (i < h.length && h[i] < t0) i += 2; if (i) h = this.hist[k] = h.slice(i);
+      if (this.paModeWas !== this.paMode && k === 'cvp') h = this.hist.cvp = [];
       let hi = -1e9, lo = 1e9, s = 0, n = 0;
-      for (let t = e.t - 4; t < e.t; t += 0.02) { const v = fn(t); hi = Math.max(hi, v); lo = Math.min(lo, v); s += v; n++; }
+      if (h.length > 40 && h[0] < e.t - 2.5) for (let j = 1; j < h.length; j += 2) { const v = h[j]; if (v > hi) hi = v; if (v < lo) lo = v; s += v; n++; }
+      else for (let t = t0; t < e.t; t += 0.04) { const v = fn(t); hi = Math.max(hi, v); lo = Math.min(lo, v); s += v; n++; }
       m[k] = {hi:Math.round(hi), lo:Math.round(lo), m:Math.round(s / n)};
     }
-    this.meas = m;
+    this.paModeWas = this.paMode; this.meas = m;
+  }
+}
+
+// live 12-lead: keeps 10.8 s of every lead in a ring buffer, adds only the new samples each frame (one heart-vector
+// evaluation per sample serves all 12 leads), caches the paper grid, and scrolls every frame so it moves smoothly
+export class Live12 {
+  constructor(canvas, eng) { this.c = canvas; this.e = eng; this.dt = 0.004; this.N = 2700; this.buf = LEADS.map(() => new Float32Array(2700)); this.k1 = null; this.gen = -1; this.grid = document.createElement('canvas'); this.W = 0; this.H = 0; }
+  fill() {
+    const e = this.e, dt = this.dt, N = this.N, kNow = Math.floor(e.t / dt);
+    if (this.gen !== e.gen || this.k1 == null || kNow - this.k1 > N || kNow < this.k1) this.k1 = kNow - N;
+    for (let k = this.k1 + 1; k <= kNow; k++) { const t = k * dt, i = ((k % N) + N) % N; for (let j = 0; j < 12; j++) this.buf[j][i] = e.ecg(t, LEADS[j]); }
+    this.k1 = kNow; this.gen = e.gen;
+  }
+  mkGrid(W, H, dpr) {
+    const g = this.grid; g.width = W * dpr; g.height = H * dpr; const ctx = g.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#fff6f4'; ctx.fillRect(0, 0, W, H); const mm = W / 4 / 62.5;
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(230,120,120,.22)'; ctx.beginPath();
+    for (let x = 0; x < W; x += mm) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 0; y < H; y += mm) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
+    ctx.strokeStyle = 'rgba(220,90,90,.45)'; ctx.beginPath();
+    for (let x = 0; x < W; x += mm * 5) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 0; y < H; y += mm * 5) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
+    ctx.strokeStyle = 'rgba(40,40,40,.5)'; ctx.beginPath(); for (let j = 1; j < 4; j++) { const x = Math.round(j * W / 4) + 0.5; for (let i = 0; i < 3; i++) { const y = H / 4 * (i + 0.6); ctx.moveTo(x, y - mm * 3); ctx.lineTo(x, y + mm * 3); } } ctx.stroke();
+  }
+  draw() {
+    const c = this.c, r = c.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return;
+    const dpr = Math.min(devicePixelRatio, 2), W = Math.round(r.width), H = Math.round(r.height);
+    if (W !== this.W || H !== this.H) { this.W = W; this.H = H; c.width = W * dpr; c.height = H * dpr; this.mkGrid(W, H, dpr); }
+    this.fill();
+    const ctx = c.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(this.grid, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const e = this.e, dt = this.dt, N = this.N, cw = W / 4, rh = H / 4, mm = cw / 62.5, mv = mm * 10, pxs = 25 * mm, t0 = e.t - 10.2;
+    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.3; ctx.lineJoin = 'round';
+    const trace = (j, x0, y0, ts, te) => {   // min and max per pixel column keeps every QRS peak at about 2 points per pixel
+      const b = this.buf[j]; let col = null, mn = 0, mx = 0, kmn = 0, kmx = 0, first = true;
+      const emit = () => { const a = kmn < kmx ? [kmn, mn, kmx, mx] : [kmx, mx, kmn, mn];
+        for (let q = 0; q < 4; q += 2) { const x = x0 + (a[q] * dt - ts) * pxs, y = y0 - a[q + 1] * mv; if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y); } };
+      for (let k = Math.ceil(ts / dt), k2 = Math.min(this.k1, Math.floor(te / dt)); k <= k2; k++) {
+        const v = b[((k % N) + N) % N], cx = Math.floor((k * dt - ts) * pxs);
+        if (cx !== col) { if (col !== null) emit(); col = cx; mn = mx = v; kmn = kmx = k; }
+        else { if (v < mn) { mn = v; kmn = k; } if (v > mx) { mx = v; kmx = k; } } }
+      if (col !== null) emit();
+      for (const sp of e.spikes(ts, Math.min(te, e.t))) { const x = x0 + (sp - ts) * pxs; ctx.moveTo(x, y0); ctx.lineTo(x, y0 - mv * 0.9); }
+    };
+    ctx.beginPath();
+    const grid = [['I','aVR','V1','V4'],['II','aVL','V2','V5'],['III','aVF','V3','V6']];
+    grid.forEach((row, i) => row.forEach((L, j) => trace(LEADS.indexOf(L), j * cw + 2, rh * (i + 0.6), t0 + j * 2.5, t0 + (j + 1) * 2.5 - 0.004)));
+    trace(1, 2, rh * 3.6, t0, t0 + 10.2);
+    ctx.stroke();
+    ctx.fillStyle = '#222'; ctx.font = `600 ${Math.max(10, Math.min(15, mm * 3.2))}px system-ui,sans-serif`; ctx.textBaseline = 'alphabetic';
+    grid.forEach((row, i) => row.forEach((L, j) => ctx.fillText(L, j * cw + 5, rh * (i + 0.6) - rh * 0.3))); ctx.fillText('II', 5, rh * 3.6 - rh * 0.3);
   }
 }
 

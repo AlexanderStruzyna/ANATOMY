@@ -1,4 +1,4 @@
-// ICU and NP vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
+// ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
 // Treat game recipe (tx.steps: each step is a list of acceptable treatments; tx.harm: treatment -> why it hurts).

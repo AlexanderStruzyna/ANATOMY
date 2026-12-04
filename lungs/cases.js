@@ -1,4 +1,4 @@
-// ICU and NP lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
+// ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
 export const GROUPS = ['Start here', 'Infection', 'ARDS and oedema', 'Obstructive', 'Pleura and chest wall', 'Pulmonary embolism', 'Vascular', 'Airway and ventilator problems (DOPE)', 'Breathing control and muscles', 'Toxic and other', 'Weaning'];
