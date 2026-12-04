@@ -3,8 +3,8 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js';
-import {LINES, NODES} from './lines.js';
+import {OrbitControls} from './OrbitControls.js?v=2';
+import {LINES, NODES} from './lines.js?v=2';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
