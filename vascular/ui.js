@@ -1,15 +1,15 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=9';
-import {INFO, infoFor} from './info.js?v=9';
-import {CASES, GROUPS, caseById} from './cases.js?v=9';
-import {DEV, DEV_GROUPS} from './devices.js?v=9';
-import {drawXsec, stopXsec} from './xsec.js?v=9';
-import {playDoppler, dopplerKind} from './audio.js?v=9';
-import {initTreat} from './treat.js?v=9';
-import {initQuiz} from './quiz.js?v=9';
-import {partInfo} from './parts.js?v=9';
-import {IMG, IMGV} from './images.js?v=9';
+import * as C from './core.js?v=10';
+import {INFO, infoFor} from './info.js?v=10';
+import {CASES, GROUPS, caseById} from './cases.js?v=10';
+import {DEV, DEV_GROUPS} from './devices.js?v=10';
+import {drawXsec, stopXsec} from './xsec.js?v=10';
+import {playDoppler, dopplerKind} from './audio.js?v=10';
+import {initTreat} from './treat.js?v=10';
+import {initQuiz} from './quiz.js?v=10';
+import {partInfo} from './parts.js?v=10';
+import {IMG, IMGV} from './images.js?v=10';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
