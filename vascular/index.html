@@ -77,6 +77,7 @@ details.grp summary::-webkit-details-marker{display:none}details.grp summary::be
 .seg{display:flex;gap:6px;margin:6px 0}.seg .btn{flex:1}
 .chlog{list-style:none;padding:0;margin:8px 0;font-size:13.5px}.chlog li{padding:4px 7px;border-left:3px solid var(--line);margin:3px 0;background:#0f151c;border-radius:0 6px 6px 0}
 .chlog li.ok{border-color:var(--ok)}.chlog li.bad{border-color:var(--bad)}.chlog li.mid{border-color:var(--warn)}
+.tqbar{display:flex;gap:6px;align-items:center;position:sticky;top:-12px;z-index:4;background:var(--panel);padding:6px 0}.tqbar input{flex:1;font-size:16px;padding:8px 10px;border-radius:9px;background:var(--chip);border:1px solid #3a5566;min-height:42px}.pop .tqbar{background:rgba(10,15,20,.97);top:-6px}
 .tx{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tx .btn{white-space:normal;text-align:left}
 .tx .btn.done{border-color:var(--ok);background:#143024}.tx .btn.harm{border-color:var(--bad);background:#2c1412}.tx .btn.hint{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.35)}
 .qopt{display:block;width:100%;text-align:left;white-space:normal;margin:6px 0;padding:10px 12px;min-height:44px}
@@ -104,6 +105,22 @@ body.case #key{top:84px}#key:empty{display:none}
 .rsz{position:absolute;right:1px;bottom:1px;width:26px;height:26px;cursor:nwse-resize;touch-action:none;z-index:3;border-bottom-right-radius:11px;
   background:linear-gradient(135deg,transparent 0 55%,#7fd3e6 55% 61%,transparent 61% 70%,#7fd3e6 70% 76%,transparent 76% 85%,#7fd3e6 85% 91%,transparent 91%)}
 .pop.min .rsz{display:none}.pop.min{height:auto!important;max-height:none}
+#navc{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(8,12,16,.72);border:1px solid #2a3542;border-radius:12px;padding:5px 4px}
+#navc .nb{width:36px;height:34px;border-radius:9px;border:1px solid #3a5566;background:rgba(16,24,32,.9);color:#e6eef4;font-size:17px;line-height:1;cursor:pointer;touch-action:none;user-select:none}
+#navc .nb[aria-pressed=true]{background:var(--acc);color:#04222b;border-color:var(--acc)}
+#navc input[type=range]{writing-mode:vertical-lr;direction:rtl;width:22px;height:clamp(44px,13vh,130px);margin:2px 0;padding:0}
+.agrip{position:absolute;left:-10px;top:0;bottom:0;width:12px;cursor:col-resize;touch-action:none;z-index:6}
+.agrip::after{content:'';position:absolute;left:4px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:3px;background:#3a5566}
+.agrip:hover::after{background:var(--acc)}
+.pane{min-height:0}
+body.drawer aside{width:var(--dw,min(420px,94vw))!important}body.drawer .pane{overflow:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.drawer .agrip{left:-2px}
+@media (max-width:700px){
+  body.drawer aside{top:auto!important;left:0;right:0;width:auto!important;height:var(--dh,52vh)!important;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.6)}
+  body.drawer .agrip{left:0;right:0;top:-6px;bottom:auto;width:auto;height:22px;cursor:row-resize}
+  body.drawer .agrip::after{left:50%;top:7px;width:48px;height:5px;margin:0 0 0 -24px}
+}
+@media (max-width:960px){.agrip{display:none}body.drawer .agrip{display:block}}
 @media (max-width:640px){.pop{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:46vh}}
 .xs{position:relative;width:100%;aspect-ratio:1/1;max-height:46vh;background:#0b0f14;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.xs canvas{width:100%;height:100%;display:block}
 .cimg{margin:10px 0;background:#0f151b;border:1px solid var(--line);border-radius:10px;padding:8px}.cimg img{width:100%;max-height:300px;object-fit:contain;background:#000;border-radius:6px;display:block}
@@ -165,6 +182,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <div class="pop" id="popI"><div class="eh"><span class="et">Selected</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popX"><div class="eh"><span class="et">Vessel cross-section</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=5"></script>
-<script src="nav.js?v=5" defer></script><script src="txfind.js?v=5" data-sel="#p-chal" defer></script>
+<script type="module" src="ui.js?v=6"></script>
+<script src="nav.js?v=6" defer></script><script src="txfind.js?v=6" data-sel="#p-chal" defer></script>
 </body></html>

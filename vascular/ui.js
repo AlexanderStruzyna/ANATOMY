@@ -1,15 +1,15 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=5';
-import {INFO, infoFor} from './info.js?v=5';
-import {CASES, GROUPS, caseById} from './cases.js?v=5';
-import {DEV, DEV_GROUPS} from './devices.js?v=5';
-import {drawXsec, stopXsec} from './xsec.js?v=5';
-import {playDoppler, dopplerKind} from './audio.js?v=5';
-import {initTreat} from './treat.js?v=5';
-import {initQuiz} from './quiz.js?v=5';
-import {partInfo} from './parts.js?v=5';
-import {IMG, IMGV} from './images.js?v=5';
+import * as C from './core.js?v=6';
+import {INFO, infoFor} from './info.js?v=6';
+import {CASES, GROUPS, caseById} from './cases.js?v=6';
+import {DEV, DEV_GROUPS} from './devices.js?v=6';
+import {drawXsec, stopXsec} from './xsec.js?v=6';
+import {playDoppler, dopplerKind} from './audio.js?v=6';
+import {initTreat} from './treat.js?v=6';
+import {initQuiz} from './quiz.js?v=6';
+import {partInfo} from './parts.js?v=6';
+import {IMG, IMGV} from './images.js?v=6';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -118,6 +118,40 @@ function regionCard(id) {
   eb.appendChild(row);
   const sel = $('#regSel'); if (sel) sel.value = id;
   if (innerWidth <= 640) $('#popI').classList.add('min');   // phones: show the close-up first; the card opens from its header
+}
+
+// ---------------- moving around: zoom buttons, move mode, up-and-down-the-body slider, panel width ----------------
+function buildNav() {
+  const nv = h('div', {id:'navc'}, `<button class="nb" id="nIn" aria-label="Zoom in" title="Zoom in (or scroll / pinch)">＋</button>
+    <button class="nb" id="nOut" aria-label="Zoom out" title="Zoom out">－</button>
+    <button class="nb" id="nUp" aria-label="Move up the body" title="Move up the body">▲</button>
+    <input type="range" id="nY" min="-2" max="168" step="0.5" aria-label="Slide up and down the body" title="Slide up and down the body">
+    <button class="nb" id="nDn" aria-label="Move down the body" title="Move down the body">▼</button>
+    <button class="nb" id="nMove" aria-pressed="false" aria-label="Move mode" title="Move mode: drag slides the view instead of turning it (right-drag or two fingers work any time). Double-click or double-tap a spot to zoom there.">✥</button>`);
+  stage.appendChild(nv);
+  $('#nIn').onclick = () => C.zoomBy(0.7); $('#nOut').onclick = () => C.zoomBy(1.4);
+  const y = $('#nY'); y.oninput = () => C.setAimY(+y.value);
+  const hold = (b, dy) => { let t = 0; const go = () => { C.setAimY(clamp(C.aimY() + dy, -2, 168)); t = setTimeout(go, 60); };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); go(); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => clearTimeout(t)); };
+  hold($('#nUp'), 2.2); hold($('#nDn'), -2.2);
+  $('#nMove').onclick = () => { const on = !S.moveMode; C.setMoveMode(on); $('#nMove').setAttribute('aria-pressed', on); tip(on ? 'Move mode: drag to slide around the body. Tap ✥ again to turn it.' : 'Drag to turn. Right-drag or two fingers to slide. Double-tap a spot to zoom there.'); };
+}
+let tipT = 0;
+function tip(t) { const c = $('#chip'); if (!c || document.body.classList.contains('case')) return; c.textContent = t; clearTimeout(tipT); tipT = setTimeout(() => { if (c.textContent === t) c.textContent = ''; }, 4000); }
+// side panel: drag its left edge to make it wider or narrower (desktop), or the drawer's edge in full view
+function buildGrip() {
+  const aside = $('aside'), wrap = $('.wrap'), g = h('div', {class:'agrip', title:'Drag to resize the panel', 'aria-hidden':'true'}); aside.appendChild(g);
+  const saved = JSON.parse(localStorage.getItem('vasc-panel') || '{}');
+  if (saved.w) wrap.style.setProperty('--aw', saved.w + 'px'); if (saved.dw) document.body.style.setProperty('--dw', saved.dw + 'px'); if (saved.dh) document.body.style.setProperty('--dh', saved.dh + 'px');
+  let d = null;
+  g.addEventListener('pointerdown', e => { const r = aside.getBoundingClientRect(); d = {x:e.clientX, y:e.clientY, w:r.width, h:r.height}; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+  g.addEventListener('pointermove', e => {
+    if (!d) return; const drawer = document.body.classList.contains('drawer'), sheet = drawer && innerWidth <= 700;
+    if (sheet) { const hh = clamp(d.h - (e.clientY - d.y), 160, innerHeight - 60); document.body.style.setProperty('--dh', hh + 'px'); saved.dh = hh; }
+    else { const w = clamp(d.w - (e.clientX - d.x), 260, Math.max(300, innerWidth - (drawer ? 60 : 420))); if (drawer) { document.body.style.setProperty('--dw', w + 'px'); saved.dw = w; } else { wrap.style.setProperty('--aw', w + 'px'); saved.w = w; } }
+    window.dispatchEvent(new Event('resize'));
+  });
+  g.addEventListener('pointerup', () => { if (d) localStorage.setItem('vasc-panel', JSON.stringify(saved)); d = null; });
 }
 
 // ---------------- labels ----------------
@@ -236,6 +270,7 @@ function infoCard(ob, point, fly = true) {
   if (UI.region && REGIONS[UI.region].k.some(k => regionKey(k) === ob.k)) row.appendChild(toolBtn('← ' + REGIONS[UI.region].n + ' close-up', null, () => regionCard(UI.region)));
   eb.appendChild(row);
   if (fly) focusVessel(ob);
+  if (!S.hl.has(ob.k) || S.hl.size > 1 + (UI.caseHl || []).length) C.setHighlight([...(UI.caseHl || []), ob.k]);
 }
 function nearestU(ob, p) { if (!p) return 0.5; let best = 1e9, bi = 0; for (let i = 0; i < ob.n; i++) { const d = (ob.P[i * 3] - p.x) ** 2 + (ob.P[i * 3 + 1] - p.y) ** 2 + (ob.P[i * 3 + 2] - p.z) ** 2; if (d < best) { best = d; bi = i; } } return bi / (ob.n - 1); }
 function treeOf(ob) { const s = new Set([ob.k]); const walk = o => { for (const c of o.children) if ((ob.dir === 'out') === (c.dir === 'out')) { s.add(c.k); walk(c); } }; walk(ob); return s; }
@@ -294,7 +329,7 @@ function popup(id, title) {
   p.classList.add('on'); p.classList.remove('min'); return p.querySelector('.eb');
 }
 for (const p of $$('.pop')) {
-  p.querySelector('.ex').onclick = () => { p.classList.remove('on'); if (p.id === 'popX') stopXsec(); };
+  p.querySelector('.ex').onclick = () => { p.classList.remove('on'); if (p.id === 'popX') stopXsec(); if (p.id === 'popI') C.setHighlight(UI.caseHl || []); };
   p.querySelector('.emin').onclick = () => p.classList.toggle('min');
   const eh = p.querySelector('.eh'); let d = null;
   eh.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = p.getBoundingClientRect(); d = [e.clientX - r.left, e.clientY - r.top]; eh.setPointerCapture(e.pointerId); });
@@ -573,10 +608,10 @@ $('#bmenu').onclick = () => document.body.classList.add('drawer');
 $('.dx').onclick = () => document.body.classList.remove('drawer');
 
 // ---------------- frame hook ----------------
-C.on('frame', dt => { updLabels(); drawMonitor(dt); });
+C.on('frame', dt => { updLabels(); drawMonitor(dt); const y = $('#nY'); if (y && document.activeElement !== y) y.value = C.aimY(); });
 
 function boot() {
-  buildTools(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
+  buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initTreat(UI); initQuiz($('#p-quiz'));
   setGlass();
   const q = new URLSearchParams(location.search);
