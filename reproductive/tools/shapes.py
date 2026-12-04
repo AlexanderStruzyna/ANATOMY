@@ -328,3 +328,32 @@ def fetus():
         return o + noise(P, 0.04, 1.5, 21)
     v, f = mesh(fe, [-8, -6, -6], [8, 27, 11], 0.18, 9000)
     return [dict(id='fetus', n='Fetus', c='fetus', sex='F', v=v, f=f, preg=1)]
+
+
+def fascia():
+    """Pelvic and perineal fascial layers and small muscles (approximate, from landmarks)."""
+    items = []
+    def plane_slab(c, u, w, a, b, th):   # thin elliptical sheet centred c spanning unit vectors u (half-length a) and w (half-length b)
+        n = nrm(np.cross(u, w)); return lambda P: ell(P, c, [a, b, th], axes=[nrm(u), nrm(w), n])
+    # perineal membrane: tough sheet across the pubic arch below the deep pouch, pierced by the urethra (and vagina)
+    for sex, c, holes in (('M', np.array([0, 75.9, 9.2]), [(np.array([0, 76.3, 8.9]), 0.45)]), ('F', np.array([0, 75.7, 9.9]), [(np.array([0, 75.2, 10.7]), 1.1), (np.array([0, 76.4, 11.8]), 0.4)])):
+        sl = plane_slab(c, np.array([1.0, 0, 0]), np.array([0, -0.55, 0.83]), 3.6, 1.9, 0.07)
+        def pm(P, sl=sl, holes=holes):
+            o = sl(P)
+            for hc, r in holes: o = sub(o, ell(P, hc, [r * 0.8, r * 1.6, r * 1.6]))
+            return o
+        v, f = mesh(pm, c - 4.5, c + 4.5, 0.04, 2500)
+        items.append(dict(id='pmem_' + sex, n='Perineal membrane', c='fibro', g='floor', sex=sex, v=v, f=f))
+        # deep transverse perineal muscle along its back edge
+        def dtp(P, c=c): return tube(P, [c + [3.6, 0.5, -1.4], c + [0, 0.2, -1.1], c + [-3.6, 0.5, -1.4]], [0.22, 0.28, 0.22], flat=(1.4, 0.6), side=(0, 1, 0))
+        v, f = mesh(dtp, c - 5, c + 5, 0.05, 1200)
+        items.append(dict(id='dtp_' + sex, n='Deep transverse perineal muscle', c='muscle', g='floor', sex=sex, v=v, f=f))
+    # Denonvilliers (rectoprostatic) fascia between prostate/seminal vesicles and rectum
+    sl = plane_slab(np.array([0, 79.3, 6.45]), np.array([1.0, 0, 0]), np.array([0, 1.0, -0.12]), 2.2, 2.4, 0.06)
+    v, f = mesh(sl, np.array([-3, 76, 5]), np.array([3, 83, 8]), 0.035, 1500)
+    items.append(dict(id='denon', n='Denonvilliers (rectoprostatic) fascia', c='fibro', g='floor', sex='M', v=v, f=f))
+    # rectovaginal septum between the posterior vaginal wall and the rectum
+    sl = plane_slab(F(0, 77.4, 5.9), np.array([1.0, 0, 0]), np.array([0, 1.0, -0.45]), 1.6, 2.2, 0.05)
+    v, f = mesh(sl, F(-3, 74, 3.5), F(3, 81, 8.5), 0.035, 1200)
+    items.append(dict(id='rvsept', n='Rectovaginal septum (fascia)', c='fibro', g='floor', sex='F', v=v, f=f))
+    return items
