@@ -3,7 +3,7 @@
 // travels out along the arteries with each heartbeat, red cells flowing through the tree, and per-case lesions
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=5';
+import {OrbitControls} from './OrbitControls.js?v=8';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -33,7 +33,7 @@ let renderer, scene, camera, controls, stage, root, raycaster = new THREE.Raycas
 export const get = () => ({renderer, scene, camera, controls, root});
 
 // ---------------- shared uniforms and materials ----------------
-export const U = {uT:{value:0}, uHR:{value:72}, uPWV:{value:260}, uAmp:{value:1}, uSkinA:{value:1}, uOver:{value:1}, uMottle:{value:0}, uPale:{value:0}, uFlush:{value:0},
+export const U = {uDim:{value:0}, uT:{value:0}, uHR:{value:72}, uPWV:{value:260}, uAmp:{value:1}, uSkinA:{value:1}, uOver:{value:1}, uMottle:{value:0}, uPale:{value:0}, uFlush:{value:0},
   uSwell:{value:1}, uBeat:{value:0}, uHC:{value:new THREE.Vector3()}, uPP:{value:1}};
 const NOISE = `
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
@@ -48,17 +48,25 @@ function vesselMat() {
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-attribute vec3 aC; attribute float aD, aF, aG, aK; varying vec3 vW; varying float vF; uniform float uT,uHR,uPWV,uAmp,uPP; ${PULSE}`)
+attribute vec3 aC; attribute float aD, aF, aG, aK, aH; varying vec3 vW; varying float vF, vH, vD; uniform float uT,uHR,uPWV,uAmp,uPP; ${PULSE}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 float ph = fract(uT*uHR/60.0 - aD/uPWV); float pw = pwave(ph);
 float sc = aG * (1.0 + aK*uAmp*uPP*aF*0.075*pw);
+sc *= 1.0 + aH*0.45; vH = aH; vD = aD;
 transformed = aC + (transformed - aC)*sc; vF = aF;`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vF;' + NOISE)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vF, vH, vD; uniform float uDim, uT;' + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
 float n = fbm(vW*7.0); diffuseColor.rgb *= 0.86 + 0.2*n;
 float vv = 1.0 - abs(fbm(vW*2.6 + 3.1)*2.0 - 1.0); vv = smoothstep(0.86, 0.98, vv);
-diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.25,0.7,0.75), vv*0.55);`)
+diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.25,0.7,0.75), vv*0.55);
+float lum = dot(diffuseColor.rgb, vec3(0.3,0.5,0.2));
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum*0.55), uDim*(1.0-vH)*0.7);   // when something is selected, fade the rest
+diffuseColor.a *= 1.0 - uDim*(1.0-vH)*0.45;`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+if (vH > 0.5) { float fr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+  float run = 0.5 + 0.5*sin(vD*0.35 - uT*6.0 + vW.y*0.4);
+  totalEmissiveRadiance += vec3(0.25,0.85,1.0) * (0.35 + 0.25*run + 0.9*fr); }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 vec3 dn = vec3(fbm(vW*11.0+1.3), fbm(vW*11.0+7.1), fbm(vW*11.0+3.7)) - 0.5; normal = normalize(normal + dn*0.32);`);
   };
@@ -129,8 +137,9 @@ export function init(el) {
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
   camera = new THREE.PerspectiveCamera(32, 1, 0.3, 2000); camera.position.set(0, 95, 330);
-  controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.12;
   controls.minDistance = 3; controls.maxDistance = 700; controls.zoomToCursor = true;
+  controls.screenSpacePanning = true; controls.enablePan = true; controls.panSpeed = 1.1; controls.zoomSpeed = 1.2;   // zoom toward the pointer; right-drag or two fingers to move
   // studio-like environment for soft reflections on the wet vessel walls: a dark dome with three soft boxes
   const es = new THREE.Scene(), dome = new THREE.SphereGeometry(50, 32, 16), cols = [];
   for (let i = 0; i < dome.attributes.position.count; i++) { const y = dome.attributes.position.getY(i) / 50, c = 0.06 + 0.32 * Math.max(0, y) ** 1.5; cols.push(c * 1.02, c, c * 0.97); }
@@ -280,7 +289,7 @@ function finishVesselGeo(ob, g) {
   const aD = new Float32Array(cnt), aK = new Float32Array(cnt).fill(ob.kind === 'a' ? 1 : 0);
   for (let v = 0; v < cnt; v++) aD[v] = ob.dir === 'out' ? ob.dist0 + si[v] * STEP : 0;
   g.setAttribute('aD', new THREE.BufferAttribute(aD, 1)); g.setAttribute('aK', new THREE.BufferAttribute(aK, 1));
-  g.setAttribute('aF', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1)); g.setAttribute('aG', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1));
+  g.setAttribute('aF', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1)); g.setAttribute('aH', new THREE.BufferAttribute(new Float32Array(cnt), 1)); g.setAttribute('aG', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1));
   g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cnt * 3), 3));
 }
 // a point on a vessel at fraction u (0 = where blood enters)
@@ -409,7 +418,7 @@ function vesselColour(ob, i) {
       if (l.t === 'aneur') base = mixc(base, [0.62, 0.2, 0.17], 0.45 * (1 - d / w));
     }
   }
-  if (S.hl.has(ob.k)) base = mixc(base, COL.hl, 0.75);
+  if (S.hl.has(ob.k)) base = mixc(base, COL.hl, 0.85);
   return base;
 }
 export function paintAll() {
@@ -417,6 +426,7 @@ export function paintAll() {
     const g = ob.geo, col = g.attributes.color, F = g.attributes.aF, G = g.attributes.aG, si = g.userData.si;
     const cache = []; for (let i = 0; i < ob.n; i++) cache.push(vesselColour(ob, i));
     for (let v = 0; v < col.count; v++) { const i = si[v] | 0, c = cache[i]; col.setXYZ(v, c[0], c[1], c[2]); F.array[v] = ob.flowArr[i]; G.array[v] = ob.gArr[i]; }
+    const H = g.attributes.aH; if (H) { H.array.fill(S.hl.has(ob.k) ? 1 : 0); H.needsUpdate = true; }
     col.needsUpdate = F.needsUpdate = G.needsUpdate = true;
     if (ob.geo.boundingSphere) ob.geo.boundingSphere.radius *= 1.0;
   }
@@ -487,7 +497,7 @@ function paintPulm() {
   }
 }
 export function setVesselGlass(on) { MAT.ves.opacity = on ? 0.62 : 1; MAT.ves.depthWrite = !on; MAT.ves.needsUpdate = true; }
-export function setHighlight(keys) { S.hl = new Set(keys || []); paintAll(); }
+export function setHighlight(keys) { S.hl = new Set(keys || []); U.uDim.value = S.hl.size && !S.les.length ? 1 : S.hl.size ? 0.5 : 0; paintAll(); }
 export function setColours(m) { S.colours = m; paintAll(); }
 export function setTerritories(v) { S.terr = v; paintBrain(); }
 
@@ -745,8 +755,26 @@ export function frameBox(min, max, dir = [0, 0, 1], pad = 1.25, shift = 0) {
 }
 
 // ---------------- picking ----------------
+// move mode: one finger or the left mouse button slides the view instead of turning it
+export function setMoveMode(on) {
+  S.moveMode = on;
+  controls.mouseButtons.LEFT = on ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; controls.mouseButtons.RIGHT = on ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
+  controls.touches.ONE = on ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+}
+// zoom in or out around the current aim point (buttons), and slide the aim point up or down the body (slider)
+export function zoomBy(f) { const off = camera.position.clone().sub(controls.target); const d = clamp(off.length() * f, controls.minDistance, controls.maxDistance); flyTo(controls.target.clone(), controls.target.clone().add(off.setLength(d)), 350); }
+export function aimY() { return controls.target.y; }
+export function setAimY(y) { const dy = y - controls.target.y; fly = null; controls.target.y += dy; camera.position.y += dy; }
 function hookPick() {
   const el = renderer.domElement; let down = null;
+  // double-click or double-tap: centre the view on that spot and move in closer
+  const hitAt = e => { const r = el.getBoundingClientRect(); raycaster.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+    const ms = [...S.ves.filter(o => o.mesh.visible).map(o => o.mesh), ...S.parts.filter(p => p.mesh && p.mesh.visible && p.c !== 'skin').map(p => p.mesh)]; return raycaster.intersectObjects(ms, false)[0]; };
+  const centre = e => { const h = hitAt(e); if (!h) return; const off = camera.position.clone().sub(controls.target); const d = Math.max(controls.minDistance * 2, off.length() * 0.55); flyTo(h.point, h.point.clone().add(off.setLength(d)), 600); };
+  el.addEventListener('dblclick', centre);
+  let lastTap = null;
+  el.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') return; const n = performance.now();
+    if (lastTap && n - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { centre(e); lastTap = null; } else lastTap = {t:n, x:e.clientX, y:e.clientY}; });
   el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
   el.addEventListener('pointerup', e => {
     if (!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); const dt = performance.now() - down[2]; down = null;
