@@ -1,16 +1,21 @@
 // Treat tab: pick a case and a level, then manage the patient while the circulation responds.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=5';
-import {TX, TX_CATS} from './tx.js?v=5';
-import {CASES, caseById} from './cases.js?v=5';
-import {DEV} from './devices.js?v=5';
+import * as C from './core.js?v=8';
+import {TX, TX_CATS} from './tx.js?v=8';
+import {CASES, caseById} from './cases.js?v=8';
+import {DEV} from './devices.js?v=8';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const mix = (a, b, t) => a + (b - a) * t;
+const norm = x => String(x || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ');
+const ALIAS = {pressor:'norepinephrine vasopressin epinephrine phenylephrine dopamine vasopressor', anticoag:'heparin argatroban bivalirudin enoxaparin warfarin apixaban rivaroxaban anticoagul',
+  lytic:'alteplase tenecteplase tpa thromboly lysis', tpa:'alteplase thromboly lysis', blood:'transfus prbc plasma platelet cryo blood', fluid:'bolus crystalloid saline fluid',
+  bp:'labetalol nicardipine clevidipine esmolol nitroprusside vasodil', surgery:'surg repair bypass embolect fasciotomy open', endo:'evar tevar stent endovasc angioplast',
+  pain:'morphine fentanyl analges opioid', abx:'antibiot vancomycin cef piperacillin', reverse:'protamine reversal vitamin pcc idarucizumab andexanet'};
 const NORMAL = {hr:80, sbp:120, dbp:72, spo2:97, rr:16, t:37, cvp:8, lac:1.2, uop:50};
 const LV = {easy:{n:'Easy', decay:0, harm:10, hintCost:0}, medium:{n:'Medium', decay:0.35, harm:16, hintCost:5}, extreme:{n:'Extreme', decay:0.7, harm:24, hintCost:8}};
 // surprise complications in Extreme: when = after which treatment, fix = treatments that solve it
@@ -121,23 +126,35 @@ export function initTreat(UI) {
     g.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
       ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(TX[k].n)).join(' or ')}. ${esc(TX[c.tx.steps[ns][0]].why)}</div>` : ''}
       <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
+      ${G.over ? '' : `<div class="tqbar"><input type="search" id="tq" placeholder="🔎 Search all treatments (e.g. heparin, pressor, fasciotomy)" aria-label="Search treatments" autocomplete="off" value="${esc(G.q || '')}"><span class="small" id="tqn"></span></div>`}
       <div id="tbtns"></div><ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>`;
     renderStatus();
     const tb = $('#tbtns');
-    if (!G.over) for (const cat of TX_CATS) {
-      const ks = [...G.offer].filter(k => TX[k]?.cat === cat); if (!ks.length) continue;
-      tb.appendChild(h('div', {class:'small', style:'margin-top:6px'}, esc(cat)));
-      const row = h('div', {class:'tx'});
-      for (const k of ks) {
-        const done = c.tx.steps.some((s, i) => G.done.has(i) && s.includes(k));
-        const b = h('button', {class:'btn sm' + (done ? ' done' : '') + (G.hl === k ? ' hint' : '')}, esc(TX[k].n)); b.onclick = () => choose(k); row.appendChild(b);
-      }
-      tb.appendChild(row);
-    }
+    if (!G.over) { buildBtns(); const q = $('#tq'); q.oninput = () => { G.q = q.value; buildBtns(); }; if (G.qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } q.onfocus = () => { G.qFocus = true; }; q.onblur = () => { G.qFocus = false; }; }
     if (G.over) tb.innerHTML = debrief();
     const hb = $('#thint'); if (hb) hb.onclick = () => { const i = nextStep(); if (i < 0) return; G.hints++; G.stab = clamp(G.stab - G.L.hintCost, 0, 100); G.hl = c.tx.steps[i][0]; G.log.push({c:'mid', t:`💡 Next: ${TX[G.hl].n}. ${TX[G.hl].why}`}); renderGame(); };
     $('#tquit').onclick = () => { if (G.over) { G = null; render(c.id); } else end(false, true); };
     $('#tpop').onclick = () => { const eb = document.querySelector('#popT .eb'); const pop = document.querySelector('#popT'); if (g.parentElement === eb) { host.appendChild(g); pop.classList.remove('on'); } else { eb.appendChild(g); pop.querySelector('.et').textContent = 'Treat: ' + c.n; pop.classList.add('on'); } };
+  }
+  // the treatment buttons: the offered set, or with a search, every treatment whose name, class or reason matches
+  function buildBtns() {
+    const tb = $('#tbtns'), c = G.c; tb.innerHTML = '';
+    const words = norm(G.q).split(' ').filter(Boolean).map(w => [w, ...(ALIAS[w] || '').split(' ').filter(Boolean)]);
+    const match = k => { const t = norm(`${TX[k].n} ${TX[k].cat} ${TX[k].why || ''} ${k}`); return words.every(alts => alts.some(a => t.includes(a))); };
+    const keys = words.length ? Object.keys(TX).filter(match).sort((a, b) => G.offer.has(b) - G.offer.has(a)) : [...G.offer];
+    let n = 0;
+    for (const cat of TX_CATS) {
+      const ks = keys.filter(k => TX[k]?.cat === cat); if (!ks.length) continue;
+      tb.appendChild(h('div', {class:'small', style:'margin-top:6px'}, esc(cat)));
+      const row = h('div', {class:'tx'});
+      for (const k of ks) {
+        const done = c.tx.steps.some((s, i) => G.done.has(i) && s.includes(k));
+        const b = h('button', {class:'btn sm' + (done ? ' done' : '') + (G.hl === k ? ' hint' : ''), title:TX[k].cat}, esc(TX[k].n)); b.onclick = () => { G.q = ''; choose(k); }; row.appendChild(b); n++;
+      }
+      tb.appendChild(row);
+    }
+    const qn = $('#tqn'); if (qn) qn.textContent = words.length ? `${n} found` : '';
+    if (words.length && !n) tb.innerHTML = `<p class="small">No treatment matches "${esc(G.q)}". Try a drug class (pressor, anticoag, lytic) or a shorter word.</p>`;
   }
   function end(win, quit) {
     G.over = true; G.win = win; stop();
