@@ -1,15 +1,15 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=4';
-import {buildNephron, setNephState, N} from './nephron.js?v=4';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=4';
-import {CASES, GROUPS, caseById} from './cases.js?v=4';
-import {INFO, infoKey, cellSVG} from './info.js?v=4';
-import {IMG, imgFig} from './images.js?v=4';
-import {initTreat} from './treat.js?v=4';
-import {initQuiz} from './quiz.js?v=4';
-import {initDial} from './dial.js?v=4';
+import * as C from './core.js?v=5';
+import {buildNephron, setNephState, N} from './nephron.js?v=5';
+import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=5';
+import {CASES, GROUPS, caseById} from './cases.js?v=5';
+import {INFO, infoKey, cellSVG} from './info.js?v=5';
+import {IMG, imgFig} from './images.js?v=5';
+import {initTreat} from './treat.js?v=5';
+import {initQuiz} from './quiz.js?v=5';
+import {initDial} from './dial.js?v=5';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -41,6 +41,7 @@ function buildLevels() {
   bar.innerHTML = Object.entries(C.LEVELS).map(([k, n]) => `<button class="btn" data-l="${k}" aria-pressed="${k === S.level}">${LVL_ICON[k]} ${n}</button>`).join('');
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (b) C.setLevel(b.dataset.l); };
 }
+C.on('focus', () => { if (S.level === 'body') buildTools(); });
 C.on('level', l => {
   $$('#lvbar .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   const v = $('#views'); v.innerHTML = '<span class="lab">View</span>';
@@ -53,6 +54,9 @@ function buildTools() {
   const t = $('#tools'); if (!t) return; t.innerHTML = '';
   t.appendChild(tool('Labels', UI.labels, v => { UI.labels = v; }));
   if (S.level === 'body') {
+    t.appendChild(tool('🔍 Isolate', S.isoOn !== false, v => { S.isoOn = v; if (v) C.refocus(); else { S.lastFocus = S.focus?.src; C.setFocus(null, {outline:S.lastFocus?.[1]?.outline || []}); } }, 'Case views and "On its own" show the affected organs by themselves with a glowing outline; turn off to see everything'));
+    t.appendChild(tool('Surroundings faint', S.isoMode === 'ghost', v => { S.isoMode = v ? 'ghost' : 'hide'; if (S.focus) C.setFocus(S.focus.src[0], {...S.focus.src[1], mode:S.isoMode}); }, 'When something is isolated, keep everything else as faint glass instead of hiding it'));
+    if (S.focus) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Show everything'; b.onclick = () => { S.lastFocus = S.focus?.src; C.setFocus(null); buildTools(); }; t.appendChild(b); }
     t.appendChild(tool('Skin', S.layer.skin, v => C.setLayer('skin', v)));
     t.appendChild(tool('Fat and fascia', S.layer.fat, v => C.setLayer('fat', v)));
     t.appendChild(tool('Muscles', S.layer.muscle, v => C.setLayer('muscle', v)));
@@ -140,18 +144,45 @@ export function showInfo(k, part, obj, fly = true) {
   if (!I) { eb.innerHTML = `<p>${esc(name)}</p>`; return; }
   const sideNote = part?.n && part.n !== I.n && !/^(Renal|Kidney)/.test(title) ? '' : '';
   eb.innerHTML = `${sideNote}<p>${esc(I.t)}</p>${(I.tb || []).map(t => `<div class="tb">💡 ${esc(t)}</div>`).join('')}${I.cell ? cellSVG(I.cell) : ''}${I.img && IMG[I.img] ? imgFig(I.img) : ''}
-    <div class="bar" style="margin-top:8px">${LV_OF(k) && LV_OF(k) !== S.level ? `<button class="btn sm" data-go="${LV_OF(k)}">Open ${esc(C.LEVELS[LV_OF(k)])}</button>` : ''}<button class="btn sm" data-best>🎯 Best view</button></div>`;
+    <div class="bar" style="margin-top:8px">${LV_OF(k) && LV_OF(k) !== S.level ? `<button class="btn sm" data-go="${LV_OF(k)}">Open ${esc(C.LEVELS[LV_OF(k)])}</button>` : ''}<button class="btn sm" data-best>🎯 Best view</button>${part && !part.kz && S.level === 'body' && part.k ? '<button class="btn sm" data-iso>🔍 On its own</button>' : ''}</div>`;
   eb.querySelector('[data-go]')?.addEventListener('click', () => { C.setLevel(LV_OF(k)); setTimeout(() => focusKey(k), 50); });
   eb.querySelector('[data-best]').onclick = () => obj ? C.focusMesh(obj) : focusKey(k);
+  eb.querySelector('[data-iso]')?.addEventListener('click', () => { S.isoOn = true; C.setFocus(isoSet(part.k), {outline:[part.k]}); C.focusMesh(obj); });
   if (fly && obj) C.focusMesh(obj);
 }
 // find the mesh for an info key and fly to it
 const KEYMESH = {kidney:'kidR', ureter:'ureR', adrenal:'adrR', sv:'svR', testis:'tesR', fat:'fatkidR', gerota:'gerkidR', renalA:'raR', renalV:'rvL', gonadal:'gonv_L', psoas:'mus_psoas_major', ql:'mus_quadratus_lumborum', diaphragm:'mus_diaphragm', kart:'kv0', kvein:'kv1'};
+// isolation sets: the urinary tract and its vessels stay as context round whatever is chosen
+const URO = ['kidR', 'kidL', 'ureR', 'ureL', 'bladder', 'urethra', 'prostate'];
+const VES = ['aorta', 'ivc', 'raR', 'raL', 'rvR', 'rvL', 'ciaR', 'ciaL', 'eiaR', 'eiaL', 'iiaR', 'iiaL', 'civR', 'civL', 'eivR', 'eivL', 'iivR', 'iivL'];
+function isoSet(k) {
+  if (/^(kid|ure|bladder|urethra|prostate|fatkid|gerkid)/.test(k)) return [...URO, ...VES, 'adrR', 'adrL', k];
+  if (/^(adr)/.test(k)) return ['kidR', 'kidL', 'adrR', 'adrL', 'aorta', 'ivc', 'raR', 'raL', 'rvR', 'rvL', 'adrv_R', 'adrv_L', 'msra_R', 'msra_L', 'isra_R', 'isra_L', 'iphr_R', 'iphr_L', k];
+  if (/^(sv|tes)/.test(k)) return ['bladder', 'prostate', 'urethra', 'svR', 'svL', 'tesR', 'tesL', 'gona_R', 'gona_L', 'gonv_R', 'gonv_L', k];
+  const p = S.byK[k];
+  if (p && (p.c === 'art' || p.c === 'vein' || p.c === 'pvein')) return [...URO, 'art', 'vein', 'pvein', k];
+  if (p && p.c === 'bone') return [...URO, 'bone', k];
+  return [...URO, ...VES, k];
+}
+// what a case should show on its own, and what gets the glowing outline
+function caseFocus(c) {
+  const v = c.vis || {}, kv = v.kid || {}, out = new Set(), keys = new Set([...URO, ...VES, 'adrR', 'adrL', ...(c.iso?.add || [])]);
+  const sides = s => s === 'both' ? ['R', 'L'] : s ? [s] : [];
+  if (Object.keys(kv).some(x => x !== 'side')) for (const s of sides(kv.side || 'both')) out.add('kid' + s);
+  for (const st of v.stones || []) { const s = st.side || 'R'; if (['calyx', 'pelvis', 'staghorn', 'upj'].includes(st.at)) out.add('kid' + s); if (st.at !== 'bladder') out.add('ure' + s); else out.add('bladder'); }
+  for (const s of sides(v.hydro || c.hydro)) { out.add('kid' + s); out.add('ure' + s); }
+  if (v.bladder) { out.add('bladder'); if (v.bladder.bph) out.add('prostate'); }
+  if (v.graft) { out.add('graft'); keys.add('graft'); }
+  if (c.focus && S.byK[c.focus]) { out.add(c.focus); keys.add(c.focus); }
+  for (const k of c.iso?.outline || []) { out.add(k); keys.add(k); }
+  if (!out.size) { out.add('kidR'); out.add('kidL'); }
+  return {keys:[...keys], outline:c.iso?.outline || [...out]};
+}
 export function focusKey(k) {
   const lv = LV_OF(k) || 'body';
   if (lv !== S.level) C.setLevel(lv, true);
   if (lv === 'nephron') { const seg = k.slice(2); const m = N.segs[seg]?.[0] || (seg === 'glom' ? N.tuft : null); if (seg === 'glom' || seg === 'bc' || seg === 'aff' || seg === 'eff' || seg === 'jg' || seg === 'md' || seg === 'mes' || seg === 'crescent') C.view(['', 'glom', [0.2, 0.1, 1], 0]); else if (m) C.focusMesh(m, [0.1, 0.05, 1]); return; }
-  const m = C.findMesh(KEYMESH[k] || k); if (m) { if (S.level === 'body' && !m.visible) { C.setLayer(m.userData.part.layer, true); buildTools(); } C.focusMesh(m); C.highlight(m); }
+  const m = C.findMesh(KEYMESH[k] || k); if (m) { if (S.level === 'body' && !m.visible && !S.focus) { C.setLayer(m.userData.part.layer, true); buildTools(); } if (S.level === 'body' && m.userData.part?.k && !UI.caseFocusLock) C.setFocus(isoSet(m.userData.part.k), {outline:[m.userData.part.k]}); C.focusMesh(m); C.highlight(m); }
 }
 
 // ---------------- explore pane ----------------
@@ -215,13 +246,39 @@ export function loadCase(id, opt = {}) {
   C.setVis({...(c.vis || {}), hydro:c.vis?.hydro || c.hydro});
   setNephState(c.neph || {});
   C.setLevel(c.level || 'body', true);
-  if (c.focus) setTimeout(() => focusKey(c.focus.startsWith('k_') || c.focus.startsWith('b_') || INFO[c.focus] ? c.focus : c.focus), 30);
-  if (c.level === 'nephron' && c.focus) setTimeout(() => C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]), 60);
+  const cf = c.iso === false ? null : caseFocus(c); UI.caseFocus = cf;
+  if (cf) C.setFocus(cf.keys, {outline:cf.outline}); else C.setFocus(null);
+  UI.caseFocusLock = true;
+  if (c.focus && c.level === 'kidney') setTimeout(() => { C.home(); const m = C.findMesh(KEYMESH[c.focus] || c.focus); C.highlight(m && !C.findings().length ? m : null); }, 30);
+  else if (c.focus && c.level === 'bladder') setTimeout(() => focusKey(c.focus), 30);
+  else if (c.focus && c.level === 'body' && !cf) setTimeout(() => focusKey(c.focus), 30);
+  setTimeout(() => { UI.caseFocusLock = false; }, 200);
+  if (c.level === 'body') setTimeout(() => caseFrame(c, cf), 60);
+  if (c.level === 'nephron' && c.focus) setTimeout(() => { C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]); nephFocus(c); }, 60);
   // a stone, clot or mass in this view: fly to it and outline it, so the finding is what you see first
-  if (c.level !== 'nephron') setTimeout(() => { const f = C.findings(); if (f.length) { if (C.S.level === 'body') { const b = new C.THREE.Box3().setFromObject(f[0]), c0 = b.getCenter(new C.THREE.Vector3()), d = Math.max(20, b.getSize(new C.THREE.Vector3()).length() * 3); C.flyTo(c0, c0.clone().add(new C.THREE.Vector3(c0.x > 0 ? 0.35 : -0.35, 0.15, 1).normalize().multiplyScalar(d))); } if (C.S.level === 'kidney' && S.kidFat) { S.kidFat = false; C.applyLayers(); buildTools(); } C.highlight(f[0]); } }, 80);
+  if (c.level !== 'nephron' && c.level !== 'body') setTimeout(() => { const f = C.findings(); if (f.length) { if (C.S.level === 'body') { const b = new C.THREE.Box3().setFromObject(f[0]), c0 = b.getCenter(new C.THREE.Vector3()), d = Math.max(20, b.getSize(new C.THREE.Vector3()).length() * 3); C.flyTo(c0, c0.clone().add(new C.THREE.Vector3(c0.x > 0 ? 0.35 : -0.35, 0.15, 1).normalize().multiplyScalar(d))); } if (C.S.level === 'kidney' && S.kidFat) { S.kidFat = false; C.applyLayers(); buildTools(); } C.outline(f); } }, 80);
   look(`<b>${esc(c.n)}.</b> ${esc(c.sum)}`);
   if (!opt.quiet) { renderCaseCard(c); }
   UI.running = true;
+}
+// body-level case camera: frame the outlined organs and any findings; device cases frame the device
+function caseFrame(c, cf) {
+  const f = C.findings(), dev = (c.vis?.dev || []).map(k => C.devMesh(k)).filter(Boolean);
+  if (c.iso === false && dev.length) { C.frameObjects(dev, c.view || [0.2, 0.1, 1], 2.2, 14); return; }
+  const objs = [...f];
+  if (cf) for (const k of cf.outline) { if (k === 'graft' && S.graft) objs.push(S.graft); else if (S.byK[k]?.mesh) objs.push(S.byK[k].mesh); }
+  if (!objs.length) return;
+  const xs = objs.map(o => new C.THREE.Box3().setFromObject(o).getCenter(new C.THREE.Vector3()).x), mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const one = Math.abs(mx) > 3 && objs.length < 4;
+  C.frameObjects(objs, c.view || (one ? [mx > 0 ? 0.45 : -0.45, 0.12, 1] : [0, 0.1, 1]), f.length && objs.length <= 2 ? 3.4 : 3.0, 26);
+  if (f.length) C.outline([...(cf?.outline || []), ...f]);
+}
+// nephron-level cases: glow round the segment the case is about
+function nephFocus(c) {
+  const seg = c.nephSeg || (c.focus === 'glom' ? null : c.focus);
+  const ms = seg ? (N.segs[seg] || []) : [];
+  if (seg === 'glom' || c.focus === 'glom') { if (N.tuft) ms.push(N.tuft); }
+  C.outline(ms);
 }
 function renderCaseCard(c) {
   const host = $('#ccard');
@@ -231,7 +288,8 @@ function renderCaseCard(c) {
     ${c.img && IMG[c.img] ? imgFig(c.img) : ''}
     <h3>Findings</h3><ul>${li(c.find)}</ul><h3>Tests</h3><ul>${li(c.dx)}</ul><h3>Management</h3><ul>${li(c.mgmt)}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
-  $('#cshow').onclick = () => { C.setLevel(c.level || 'body'); if (c.focus) setTimeout(() => focusKey(c.focus), 30); };
+  $('#cshow').onclick = () => { C.setLevel(c.level || 'body'); const cf = UI.caseFocus; if (cf) C.setFocus(cf.keys, {outline:cf.outline});
+    if ((c.level || 'body') === 'body') setTimeout(() => caseFrame(c, cf), 40); else if (c.level === 'nephron') setTimeout(() => { C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]); nephFocus(c); }, 40); else if (c.focus && c.level === 'kidney') setTimeout(() => { C.home(); const m = C.findMesh(KEYMESH[c.focus] || c.focus); if (m) C.highlight(m); }, 30); else if (c.focus) setTimeout(() => focusKey(c.focus), 30); };
   $('#ctreat').onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
   $('#crun').onclick = e => { UI.running = !UI.running; e.target.setAttribute('aria-pressed', UI.running); };
   host.scrollIntoView({behavior:'smooth', block:'start'});

@@ -2,7 +2,7 @@
 // and the interstitial osmolality gradient (about 300 -> 1200 mOsm/kg). Filtrate and blood flow as particles; drug
 // sites, hormone sites and transport labels are optional overlays. Case states change it (ATN casts, crescents,
 // afferent or efferent constriction, ADH effect, interstitial nephritis, pigment casts, obstruction).
-import {THREE, S, G, on, U} from './core.js?v=4';
+import {THREE, S, G, on, U} from './core.js?v=5';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const N = {segs:{}, parts:[], flow:[], blood:[], labels:[], over:{tx:true, drug:false, horm:false}, st:{}};
 export {N};
@@ -110,7 +110,7 @@ export function buildNephron() {
   // flow particles
   const fg = new THREE.SphereGeometry(0.11, 8, 6);
   N.fmat = new THREE.MeshBasicMaterial({color:0xfff2a0}); N.bmat = new THREE.MeshBasicMaterial({color:0xff4040});
-  for (let i = 0; i < 140; i++) { const m = new THREE.Mesh(fg, N.fmat.clone()); m.userData.u = i / 140; m.raycast = () => {}; G.nephron.add(m); N.flow.push(m); }
+  for (let i = 0; i < 140; i++) { const m = new THREE.Mesh(fg, N.fmat.clone()); m.userData.u = i / 140; m.userData.g = i % 3 === 0; m.raycast = () => {}; G.nephron.add(m); N.flow.push(m); }
   N.bcurve = new THREE.CatmullRomCurve3([V(-7.2, 4.5, 0.45), V(-7.25, 10, 0.45), ...N.affPts, N.glomC, ...N.effPts, V(-1.6, 6.6, -1.0), V(-1.4, 0, -0.9), V(-1.45, -6, -0.9), V(-1.75, -6, -0.8), V(-1.7, 4, -0.8), V(-6.5, 6.5, -0.7), V(-8.3, 6.5, -0.6), V(-8.4, 12, -0.6)]);
   for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), N.bmat); m.userData.u = i / 70; m.raycast = () => {}; G.nephron.add(m); N.blood.push(m); }
   G.nephron.scale.setScalar(1);
@@ -119,6 +119,8 @@ export function buildNephron() {
     if (key === 'glom') return {c:N.glomC.toArray(), d:11};
     if (key === 'tal') return {c:[0.8, -4, 0], d:26};
     if (key === 'cd') return {c:[4.1, 0, 0], d:30};
+    if (key === 'pct') return {c:[-0.9, 9.6, 0.2], d:13};
+    if (key === 'dct') return {c:[0.6, 12.4, -0.8], d:10};
     return {c:[0, 0, 0], d:46};
   };
   labels();
@@ -158,8 +160,8 @@ export function setNephState(st = {}) {
   rescale(N.aff, N.affPts, af); rescale(N.eff, N.effPts, ef);
   N.cres.visible = !!st.gn; N.ain.visible = !!st.ain;
   N.casts.clear();
-  if (st.atn || st.myo || st.rbc || st.wbc) {
-    const col = st.myo ? 0x5a2412 : st.rbc ? 0xa01818 : st.wbc ? 0xf0f0ff : 0x7a5a3a;   // muddy brown granular casts in ATN, pigment casts in rhabdo
+  if (st.atn || st.myo || st.rbc || st.wbc || st.cast != null) {
+    const col = st.cast ?? (st.myo ? 0x5a2412 : st.rbc ? 0xa01818 : st.wbc ? 0xf0f0ff : 0x7a5a3a);   // muddy brown granular casts in ATN, pigment casts in rhabdo
     const m = new THREE.MeshPhysicalMaterial({color:col, roughness:0.8});
     for (let i = 0; i < 22; i++) { const u = 0.2 + i / 22 * 0.75; const p = curve.getPointAt(u); const s = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.35, 4, 8), m); s.position.copy(p); s.lookAt(curve.getPointAt(Math.min(1, u + 0.01))); s.rotateX(Math.PI / 2); s.userData.part = {k:'n_cast', n:st.myo ? 'Pigmented (myoglobin) casts' : st.rbc ? 'Red cell casts' : st.wbc ? 'White cell casts' : 'Muddy brown granular casts and sloughed tubular cells', c:'neph'}; N.casts.add(s); }
   }
@@ -178,6 +180,7 @@ function tick(dt) {
     // tubular fluid osmolality: iso in PCT, concentrated at the hairpin, dilute after the TAL, then concentrated in the CD with ADH
     let c = u < 0.3 ? 0.3 : u < 0.5 ? 0.3 + (u - 0.3) * 4 : u < 0.62 ? 1.1 - (u - 0.5) * 7 : u < 0.8 ? 0.25 : 0.25 + (u - 0.8) * 4.5 * adh;
     c = Math.max(0.1, Math.min(1.2, c)); m.material.color.setRGB(0.6 + c * 0.35, 0.75 + c * 0.15, 1.0 - c * 0.75);
+    if (st.glu && m.userData.g && u > 0.22) m.material.color.setHex(0xffe14a);   // glucose above the SGLT threshold escapes into the urine (osmotic diuresis)
   }
   for (const m of N.blood) { m.userData.u = (m.userData.u + dt * 0.05 * Math.min(1.4, gfr + 0.2)) % 1; m.position.copy(N.bcurve.getPointAt(m.userData.u)); }
   if (N.tuft) N.tuft.scale.setScalar(1 + 0.025 * Math.sin(S.t * 7.5));
