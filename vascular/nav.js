@@ -75,3 +75,45 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   document.addEventListener('click', e => { if (!nav.contains(e.target) && e.target !== fl && !fl.contains(e.target)) close(); }, true);
   addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 800); setTimeout(check, 300);
 })();
+
+// Side panel resizer for every simulator: a visible grip on the left edge of the side panel. Drag it (mouse or finger)
+// to make the panel wider or narrower; double-click or double-tap resets it. Pages with their own #asplit keep theirs,
+// which this makes visible too. Only on layouts where the panel sits beside the 3D view (wide screens).
+(() => {
+  if (window.__panelGrip) return; window.__panelGrip = 1;
+  const st = document.createElement('style');
+  st.textContent = `#pgrip{position:fixed;z-index:9990;width:14px;cursor:col-resize;touch-action:none;display:none;align-items:center;justify-content:center}
+#pgrip i,#asplit::after{content:"";display:block;width:4px;height:46px;border-radius:3px;background:repeating-linear-gradient(0deg,#5b8fa3 0 3px,transparent 3px 6px);opacity:.75}
+#pgrip:hover i,#pgrip.on i,#asplit:hover::after{opacity:1;background:repeating-linear-gradient(0deg,#2bc4e0 0 3px,transparent 3px 6px)}
+#pgrip.on{background:rgba(43,196,224,.12)}#asplit{display:flex;align-items:center;justify-content:center}body.float #asplit{display:none}`;
+  document.head.appendChild(st);
+  const own = document.getElementById('asplit');
+  if (own) { own.addEventListener('pointercancel', () => own.dispatchEvent(new PointerEvent('pointerup'))); return; }
+  const key = 'panelW:' + location.pathname;
+  const find = () => { for (const a of document.querySelectorAll('aside')) { const p = a.parentElement; if (p && getComputedStyle(p).display === 'grid' && p.lastElementChild === a) return a; } return null; };
+  let aside = null, grid = null;
+  const g = document.createElement('div'); g.id = 'pgrip'; g.title = 'Drag to resize the panel (double-click to reset)'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i></i>';
+  const cols = () => getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+  // the width goes in a stylesheet rule (not an inline style) so the page's own full-view, hide-panel and phone layouts still win
+  const rule = document.createElement('style'); document.head.appendChild(rule); let W = 0;
+  const apply = w => { W = Math.round(w); rule.textContent = `@media (min-width:961px){.__pw{grid-template-columns:minmax(0,1fr) ${W}px}}`; grid.classList.add('__pw'); dispatchEvent(new Event('resize')); };
+  const recheck = () => { if (!grid || !W) return; grid.classList.remove('__pw'); const two = cols() === 2; if (two) grid.classList.add('__pw'); };
+  const place = () => {
+    aside = aside && aside.isConnected ? aside : find(); if (!aside) { g.style.display = 'none'; return; } grid = aside.parentElement;
+    const r = aside.getBoundingClientRect(), vis = r.width > 120 && r.height > 120 && getComputedStyle(aside).display !== 'none' && cols() === 2 && innerWidth > 760;
+    if (!vis) { g.style.display = 'none'; return; }
+    const top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight);
+    Object.assign(g.style, {display:'flex', left:(r.left - 13) + 'px', top:top + 'px', height:Math.max(40, bot - top) + 'px'});
+  };
+  const init = () => { if (!document.body) return setTimeout(init, 100); document.body.appendChild(g);
+    aside = find(); if (aside) { grid = aside.parentElement; const s = +localStorage.getItem(key); if (s > 200 && cols() === 2 && innerWidth > 760) apply(Math.min(s, innerWidth * 0.65)); }
+    place(); };
+  let d = null;
+  g.addEventListener('pointerdown', e => { if (!aside) return; d = {x:e.clientX, w:aside.getBoundingClientRect().width}; g.classList.add('on'); try { g.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+  g.addEventListener('pointermove', e => { if (!d) return; const w = Math.max(260, Math.min(innerWidth * 0.65, d.w - (e.clientX - d.x))); apply(w); place(); });
+  const end = () => { if (!d) return; d = null; g.classList.remove('on'); localStorage.setItem(key, Math.round(aside.getBoundingClientRect().width)); place(); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end); g.addEventListener('lostpointercapture', end);
+  g.addEventListener('dblclick', () => { if (!grid) return; W = 0; grid.classList.remove('__pw'); rule.textContent = ''; localStorage.removeItem(key); dispatchEvent(new Event('resize')); setTimeout(place, 50); });
+  addEventListener('resize', e => { if (e.isTrusted) recheck(); requestAnimationFrame(place); }); addEventListener('scroll', place, true); setInterval(place, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
