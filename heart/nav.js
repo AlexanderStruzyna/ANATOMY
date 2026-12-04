@@ -6,6 +6,7 @@
   const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, herniation'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
   const SITE = 'https://alexanderstruzyna.github.io/ANATOMY/';
   SIMS.push(['vascular', '🩸', 'Vessels', 'Arteries, veins, pulses, lines']);
+  SIMS.push(['digestive', '🍽️', 'Digestive', 'GI tract, liver, pancreas']);
   const onPages = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
   const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
   const base = onPages && here ? '../' : SITE;
