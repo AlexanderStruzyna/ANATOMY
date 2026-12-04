@@ -1,5 +1,5 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project} from './core.js?v=22';
-import {Engine, Monitor, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=22';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=22';
 import {RX, DX} from './explain.js?v=22';
 import {SCEN, GROUPS} from './scen.js?v=22';
 import * as EX from './extras.js?v=22';
@@ -93,7 +93,7 @@ import('./core.js?v=22').then(m => m.on('error', showErr));
   buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout(); qtxRender();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
-  $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); $('#m12').onclick = e => { if (e.target.id === 'm12') $('#m12').classList.remove('on'); };
+  $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); 
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); });
   setupPick();
   const q = new URLSearchParams(location.search);
@@ -172,6 +172,7 @@ let curView = 'front';
 function goView(k) {
   curView = k;
   document.querySelectorAll('#views .btn,#cuts .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k));
+  { const vb = $('#pmview'), nm = VIEWS[k]?.label || cutDefs()[k]?.label; if (vb && nm) vb.textContent = '📷 ' + nm + ' ▾'; }
   const cd = cutDefs()[k];
   if (!cd) { setCut(false); $('#cutrow').classList.remove('on'); setView(k); chip(); return; }
   const d = -cd.n.dot(cd.p); S.cut.base = d; setCut(true, cd.n, d, cd.label);
@@ -200,9 +201,34 @@ function buildTools() {
   const side = el('button', {class:'btn', 'data-l12':'1', 'aria-pressed':'false', title:'Show a live 12-lead ECG beside the heart for the case you choose', on:{click:() => setLive12(!live12On)}}, '12-lead side by side');
   const dfb = el('button', {class:'btn', id:'bdefib', title:'Defibrillator and external pacer', on:{click:() => dfOpen()}}, '⚡ Defib / pacer');
   const lsn = el('button', {class:'btn', id:'blisten', title:'Listen to the heart: S1, S2, gallops, murmurs and rubs at the five listening areas', on:{click:() => LS.open ? listenClose() : listenOpen()}}, '🩺 Listen');
-  box.append(rs, pic, dfb, lsn, dm, play, sp, fl, see, side, l12, lab, tc, fw);
+  const full12 = el('button', {class:'btn', title:'A full-size 12-lead with a step-by-step reading', on:{click:() => open12()}}, 'Full 12-lead and reading');
+  side.textContent = 'Live 12-lead (movable box)'; l12.textContent = '12 leads drawn on the heart';
+  const hp = $('#bPanel');
+  // one short row: the things used all the time stay visible; views, ECG tools and extras live in small menus
+  const vm = popMenu('📷 View', 'pmview', [el('div', {class:'pmh'}, 'Look from outside'), $('#views'), el('div', {class:'pmh'}, 'Cut it open'), $('#cuts')], true);
+  const em = popMenu('〰 ECG', 'pmecg', [side, l12, full12], true);
+  const mm = popMenu('☰ More', 'pmmore', [el('div', {class:'pmh'}, 'Tools'), dfb, lsn, dm, pic, el('div', {class:'pmh'}, 'Display'), tc, fw, ...(hp ? [hp] : []), el('div', {class:'pmh'}, 'Reset'), rs], true);
+  box.append(vm, play, sp, see, lab, fl, em, mm);
   window.__ui = {play, sp, lab};
 }
+// small drop-up menus for the tool bar. The panel is attached to the page (not the scrolling bar) so it is never clipped;
+// on a phone it opens as a sheet along the bottom
+let pmOpen = null;
+function pmClose() { if (!pmOpen) return; pmOpen.pop.classList.remove('on'); pmOpen.btn.setAttribute('aria-expanded', 'false'); pmOpen = null; }
+function popMenu(label, id, items, closeOnPick) {
+  const btn = el('button', {class:'btn pmb', id, 'aria-haspopup':'true', 'aria-expanded':'false'}, label + ' ▾');
+  const pop = el('div', {class:'pmpop', id:id + 'p', role:'menu'}); items.forEach(x => pop.append(x)); document.body.append(pop);
+  btn.addEventListener('click', e => { e.stopPropagation(); const was = pmOpen?.btn === btn; pmClose(); if (was) return;
+    pop.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); pmOpen = {btn, pop};
+    if (innerWidth < 620) { pop.style.left = pop.style.top = ''; return; }
+    const r = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    pop.style.left = Math.max(8, Math.min(innerWidth - pw - 8, r.left)) + 'px';
+    pop.style.top = (r.top - ph - 6 > 8 ? r.top - ph - 6 : Math.min(innerHeight - ph - 8, r.bottom + 6)) + 'px'; });
+  if (closeOnPick) pop.addEventListener('click', e => { if (e.target.closest('button') && !e.target.closest('select')) setTimeout(pmClose, 60); });
+  return btn;
+}
+document.addEventListener('pointerdown', e => { if (pmOpen && !e.target.closest('.pmpop') && !e.target.closest('.pmb')) pmClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') pmClose(); });
 function phaseHud(m) {
   let h = $('#phase'); if (!h) { h = el('div', {id:'phase'}); $('#stage').append(h); }
   const sys = m.V > 0.3, ej = m.open > 0.05, A = U.uAVo.value > 0.5;
@@ -242,8 +268,8 @@ function loadCase(id, first) {
   const b = $('#cbody'); b.innerHTML = '';
   b.append(el('h2', {}, sc.title), el('p', {class:'sum'}, sc.sum));
   const im = IMG[sc.id];
-  if (im) { const img = el('img', {src:im.src, alt:im.cap, loading:'lazy', on:{click:() => fig.classList.toggle('zoom')}});
-    const fig = el('figure', {class:'cimg'}, img, el('figcaption', {}, el('b', {}, im.cap), el('br'), 'Real image: ', el('a', {href:im.page, target:'_blank', rel:'noopener'}, im.credit), ' (Wikimedia Commons). Tap to enlarge.'));
+  if (im) { const img = el('img', {src:im.src, alt:im.cap, loading:'lazy', on:{click:() => openImg(im)}});
+    const fig = el('figure', {class:'cimg'}, img, el('figcaption', {}, el('b', {}, im.cap), el('br'), 'Real image: ', el('a', {href:im.page, target:'_blank', rel:'noopener'}, im.credit), ' (Wikimedia Commons). Tap the picture to open it in a box you can move and resize.'));
     b.append(fig); }
   if (sc.tx?.length) {
     b.append(el('h3', {}, 'Treat'));
@@ -312,7 +338,7 @@ function applyTx(i) {
 let lastState = null;
 function applyState(st, first, keepRhythm) {
   lastState = st; clearMeds(true); setTimeout(refreshPicture, 0);
-  if (!keepRhythm) eng.set({rhythm:st.rhythm, hr:st.hr, st:st.st ? ST_SETS[st.st] : {}, mods:st.mods, prefill:first}); else { eng.st = st.st ? ST_SETS[st.st] : {}; eng.mods = st.mods; }
+  if (!keepRhythm) eng.set({rhythm:st.rhythm, hr:st.hr, st:st.st ? ST_SETS[st.st] : {}, mods:st.mods, prefill:first}); else { eng.st = st.st ? ST_SETS[st.st] : {}; eng.mods = st.mods; eng.gen++; }
   eng.setVitals(st.vit);
   eng.dev = {iabp:st.dev.includes('iabp'), impella:st.dev.includes('impella')};
   const v = st.vis, ter = o => [0, o?.lad ?? 0, o?.lcx ?? 0, o?.rca ?? 0];
@@ -388,7 +414,7 @@ function buildRhythms() {
   const cond = el('label', {class:'chk'}, el('input', {type:'checkbox', id:'rcond', on:{change:e => { S.layer.cond = e.target.checked; EX.showCond(S.layer.cond); if (e.target.checked && !S.see) toggleSee(true); syncLayerUI(); }}}), 'Show the conduction system');
   p.append(cond, info);
   buildShock(p);
-  p.append(el('h3', {}, 'Rhythms'), list);
+  p.append(el('details', {class:'gbox', open:''}, el('summary', {}, 'Rhythms', el('span', {class:'gn'}, String(Object.keys(RHYTHMS).length))), list));
   // ECG pattern atlas: each one runs on the monitor, the live 12-lead and the 3D heart
   const plist = el('div', {class:'rl'});
   for (const pt of ECGPAT) plist.append(el('button', {class:'btn', 'data-pat':pt.k, on:{click:() => {
@@ -398,7 +424,7 @@ function buildRhythms() {
     info.innerHTML = `<b>${pt.name}</b><br>${pt.what}<br><span class="small">${pt.tip}</span>`;
     patName = pt.name; live12R = 0; setLive12(true); explain({title:pt.name, what:pt.what, look:pt.look, tip:pt.tip, sugg:null});
   }}}, pt.name));
-  p.append(el('h3', {}, 'ECG patterns'), el('p', {class:'small'}, 'Each pattern runs on the live 12-lead beside the heart. Tap a lead label on the heart to see which wall it looks at.'), plist);
+  p.append(el('details', {class:'gbox'}, el('summary', {}, 'ECG patterns', el('span', {class:'gn'}, String(ECGPAT.length))), el('p', {class:'small'}, 'Each pattern runs on the live 12-lead box over the heart. Tap a lead label on the heart to see which wall it looks at.'), plist));
 }
 
 // ---------------------------------------------------------------- explore
@@ -470,8 +496,8 @@ const devShown = new Set();
 // ---------------------------------------------------------------- cardioversion and defibrillation
 let shockCount = 0;
 function buildShock(p) {
-  const box = el('div', {id:'shockbox'});
-  box.append(el('h2', {style:'margin-top:16px'}, 'Cardioversion and defibrillation'),
+  const box = el('details', {id:'shockbox', class:'gbox'});
+  box.append(el('summary', {}, '⚡ Shock: cardioversion and defibrillation'),
     el('p', {class:'small'}, 'Pick a rhythm below (or load a case), choose the energy and whether to synchronise, then shock. White triangles on the ECG mark the R waves the machine will sync to.'));
   const en = el('select', {id:'shockJ', 'aria-label':'Energy', class:'btn'}, ...[50, 75, 100, 120, 150, 200].map(j => el('option', {value:j}, j + ' J')));
   en.value = 120;
@@ -737,29 +763,50 @@ function buildBig() {
   $('#stage').append(el('div', {id:'stagebtns'}, el('button', {class:'sbtn', 'data-solo':'1', 'aria-pressed':'false', title:'Hide the side and bottom menus so the heart fills the screen', on:{click:() => setSolo(!document.body.classList.contains('solo'))}}, '⛶ Heart only'),
     el('button', {class:'sbtn', id:'sdefib', title:'Defibrillator and pacer', on:{click:() => dfOpen()}}, '⚡'), el('button', {class:'sbtn', id:'slisten', title:'Listen to the heart', 'aria-label':'Listen to the heart', on:{click:() => LS.open ? listenClose() : listenOpen()}}, '🩺'), el('button', {class:'sbtn', id:'smenu', title:'Clinical menu', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Menu'))); $('#stage').append(el('button', {id:'bbig', 'data-big':'1', 'aria-pressed':'false', title:'Make the heart view bigger and the other panels smaller', on:{click:() => setBig(!document.body.classList.contains('big'))}}, '⤢ Enlarge heart')); }
 // live 12-lead beside the heart: redraws a few times a second so it follows the case, rhythm, treatments and drugs
-let live12On = false, live12T = 0, live12R = 0, patName = null;
+let live12On = false, live12T = 0, live12R = 0, patName = null, live12 = null;
 function buildLive12() {
-  const st = $('#stage'), row = el('div', {id:'stagerow'}); st.parentNode.insertBefore(row, st); row.append(st);
-  const p = el('div', {id:'live12'},
-    el('div', {class:'split', title:'Drag to change the width', 'aria-hidden':'true'}),
-    el('div', {class:'lh'}, el('b', {id:'l12t'}, 'Live 12-lead'), el('button', {class:'btn sm', on:{click:open12}}, 'Full reading'), el('button', {class:'lx', 'aria-label':'Close the 12-lead', on:{click:() => setLive12(false)}}, '×')),
-    el('canvas', {id:'l12c'}), el('div', {id:'l12r', class:'small'}));
-  row.append(p);
-  const sp = p.querySelector('.split'); let on = false, x0, w0;
-  sp.addEventListener('pointerdown', e => { on = true; sp.setPointerCapture(e.pointerId); x0 = e.clientX; w0 = p.getBoundingClientRect().width; e.preventDefault(); });
-  sp.addEventListener('pointermove', e => { if (!on) return; const W = row.getBoundingClientRect().width; p.style.flexBasis = Math.max(240, Math.min(W - 240, w0 - (e.clientX - x0))) + 'px'; });
-  sp.addEventListener('pointerup', () => on = false);
+  const p = el('div', {id:'live12', role:'dialog', 'aria-label':'Live 12-lead ECG'},
+    el('div', {class:'lh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {id:'l12t'}, 'Live 12-lead'),
+      el('button', {class:'btn sm', title:'Full reading of this ECG', on:{click:open12}}, 'Reading'),
+      el('button', {class:'lx', id:'l12min', title:'Minimise', 'aria-label':'Minimise the 12-lead', on:{click:() => l12Min()}}, '–'),
+      el('button', {class:'lx', id:'l12big', title:'Enlarge', 'aria-label':'Enlarge the 12-lead', on:{click:() => l12Big()}}, '⤢'),
+      el('button', {class:'lx', 'aria-label':'Close the 12-lead', on:{click:() => setLive12(false)}}, '×')),
+    el('div', {class:'eb'}, el('canvas', {id:'l12c'}), el('div', {id:'l12r', class:'small'})));
+  document.body.append(p); makeDrag(p, p.querySelector('.lh'));
+  live12 = new Live12(p.querySelector('#l12c'), eng);
+}
+// default spot: over the right half of the heart on a wide screen, a sheet along the bottom on a phone
+function l12Place() {
+  const p = $('#live12'); p.classList.remove('min', 'bigw'); p.style.right = p.style.bottom = 'auto';
+  const s = $('#stage').getBoundingClientRect(), phone = innerWidth < 700;
+  const w = phone ? innerWidth - 16 : Math.max(300, Math.min(600, s.width * 0.52)), h = phone ? Math.min(340, innerHeight * 0.46) : Math.max(260, Math.min(470, s.height - 16));
+  const l = phone ? 8 : Math.min(innerWidth - w - 8, s.right - w - 8), t = phone ? innerHeight - h - 8 : Math.max(8, s.top + 8);
+  Object.assign(p.style, {left:l + 'px', top:t + 'px', width:w + 'px', height:h + 'px'}); p.classList.add('sized');
+}
+function l12Min(force) {
+  const p = $('#live12'), m = force ?? !p.classList.contains('min');
+  if (m && p.classList.contains('bigw')) l12Big(false);
+  if (m) { p.dataset.h = p.style.height; p.style.height = 'auto'; } else if (p.dataset.h) p.style.height = p.dataset.h;
+  p.classList.toggle('min', m); $('#l12min').textContent = m ? '▢' : '–'; $('#l12min').title = m ? 'Restore' : 'Minimise';
+}
+function l12Big(force) {
+  const p = $('#live12'), b = force ?? !p.classList.contains('bigw');
+  if (b) { if (p.classList.contains('min')) l12Min(false); p.dataset.prev = JSON.stringify({left:p.style.left, top:p.style.top, width:p.style.width, height:p.style.height});
+    const w = Math.min(innerWidth - 16, 1180), h = Math.min(innerHeight - 16, w * 0.72); Object.assign(p.style, {left:(innerWidth - w) / 2 + 'px', top:(innerHeight - h) / 2 + 'px', width:w + 'px', height:h + 'px'}); }
+  else if (p.dataset.prev) Object.assign(p.style, JSON.parse(p.dataset.prev));
+  p.classList.toggle('bigw', b); $('#l12big').textContent = b ? '⤡' : '⤢'; $('#l12big').title = b ? 'Back to normal size' : 'Enlarge'; live12R = 0;
 }
 function setLive12(on) {
   if (!$('#live12')) buildLive12();
-  live12On = on; document.body.classList.toggle('l12', on); document.querySelectorAll('[data-l12]').forEach(b => b.setAttribute('aria-pressed', on));
-  live12T = 0; live12R = 0; setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
+  const was = live12On; live12On = on; document.body.classList.toggle('l12', on); document.querySelectorAll('[data-l12]').forEach(b => b.setAttribute('aria-pressed', on));
+  if (on && !was) l12Place();
+  live12T = 0; live12R = 0;
 }
 function live12Frame() {
-  if (!live12On) return; const now = performance.now();
-  if (now - live12T < 160) return; live12T = now;
+  if (!live12On || $('#live12').classList.contains('min') && performance.now() - live12T < 500) return; const now = performance.now();
+  if (!$('#live12').classList.contains('min')) live12.draw();
+  if (now - live12T < 500) return; live12T = now;
   $('#l12t').textContent = 'Live 12-lead · ' + (cur && cur.id !== 'normal' ? cur.title : patName || RHYTHMS[eng.rhythm].name);
-  draw12($('#l12c'), eng);
   if (now - live12R > 1500) { live12R = now; const rd = read12(); $('#l12r').innerHTML = rd.filter(x => /Axis|ST segments|QRS|Other/.test(x)).map(x => x.replace(/ Quick check:.*$/, '')).join('<br>'); }
 }
 // pacing: flash the active lead tips and send an activation wave out from them through the heart wall
@@ -792,12 +839,13 @@ function buildMeds() {
   const p = $('#p-meds');
   p.append(el('h2', {}, 'Medications'), el('p', {class:'small'}, 'Load a case (or use the normal heart), then tap drugs to start or stop them. Watch the monitor, the 3D heart and the numbers below change. Drugs combine, so you can try a pressor plus an inotrope, or rate control plus fluids.'));
   p.append(el('div', {class:'bar'}, el('button', {class:'btn', on:{click:() => clearMeds()}}, 'Stop all drugs')), el('div', {class:'note', id:'mednote'}), el('table', {class:'hd', id:'medtab'}));
-  for (const g of MED_GROUPS) {
-    p.append(el('h3', {}, g));
-    for (const m of MEDS.filter(x => x.g === g)) {
+  for (const g of MED_GROUPS) {   // each drug class is a small box that opens and closes, so the list stays short
+    const list = MEDS.filter(x => x.g === g); const box = el('div', {class:'gbody'});
+    p.append(el('details', {class:'gbox', ...(g === 'Vasopressors' ? {open:''} : {})}, el('summary', {}, g, el('span', {class:'gn'}, String(list.length))), box));
+    for (const m of list) {
       const det = el('div', {class:'small meddet', hidden:''}, el('div', {}, el('b', {}, 'Dose: '), m.dose), el('div', {}, el('b', {}, 'Acts on: '), m.rec), el('div', {}, el('b', {}, 'Used for: '), m.use), el('div', {}, el('b', {}, 'Watch for: '), m.watch));
       const eff = [['HR', m.hr], ['Contractility', m.con], ['SVR', m.svr], ['Preload', m.pre]].filter(x => Math.abs(x[1]) >= 0.03).map(x => x[0] + (x[1] > 0 ? ' ↑' : ' ↓') + (Math.abs(x[1]) >= 0.25 ? (x[1] > 0 ? '↑' : '↓') : '')).join('  ');
-      p.append(el('div', {class:'medrow'},
+      box.append(el('div', {class:'medrow'},
         el('button', {class:'btn', 'data-med':m.id, 'aria-pressed':'false', on:{click:() => toggleMed(m.id)}}, m.name),
         el('button', {class:'btn more', 'aria-label':'Details for ' + m.name, on:{click:e => { det.hidden = !det.hidden; e.target.textContent = det.hidden ? 'Info' : 'Hide'; }}}, 'Info'),
         el('span', {class:'small eff'}, eff || 'Mainly rhythm effects'), det));
@@ -908,12 +956,34 @@ function doPick(x, y) {
 function frontFacing(h) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return n.dot(get().camera.position.clone().sub(h.point)) > 0; }
 
 function open12() {
-  $('#m12').classList.add('on'); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (cur ? cur.title : RHYTHMS[eng.rhythm].name);
+  m12Win(); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (cur ? cur.title : RHYTHMS[eng.rhythm].name);
   let r = $('#m12read'); if (!r) { r = el('div', {id:'m12read'}); $('#m12 .box').append(r); }
   r.innerHTML = ''; const rd = read12();
-  r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this ECG'), el('span', {}, el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); setLive12(true); }}}, '↔ Keep it beside the heart'), ' ', el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart'))),
+  r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this ECG'), el('span', {}, el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); setLive12(true); }}}, '↔ Keep it open over the heart'), ' ', el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart'))),
     el('ul', {}, rd.map(x => el('li', {html:x}))));
   requestAnimationFrame(() => draw12($('#c12'), eng));
+}
+// the full 12-lead opens as a floating window over the heart: drag it by the title, resize from the corner, it redraws to fit
+function m12Win() {
+  const m = $('#m12'), box = m.querySelector('.box'), first = !box.dataset.win; m.classList.add('on');
+  if (first) { box.dataset.win = 1; makeDrag(box, $('#m12cap'));
+    let q = 0; new ResizeObserver(() => { if (q || !m.classList.contains('on')) return; q = requestAnimationFrame(() => { q = 0; draw12($('#c12'), eng); }); }).observe($('#c12'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') m.classList.remove('on'); }); }
+  if (first || !box.style.left) { const w = Math.min(innerWidth - 16, 1100), h = Math.min(innerHeight - 16, box.offsetHeight || 640);
+    Object.assign(box.style, {left:(innerWidth - w) / 2 + 'px', top:Math.max(8, (innerHeight - h) / 2) + 'px', width:w + 'px'}); }
+}
+// real images open in their own movable, resizable box (so the heart and the case stay in view)
+function openImg(im) {
+  let p = $('#imgwin');
+  if (!p) { p = el('div', {id:'imgwin', role:'dialog', 'aria-label':'Image'},
+      el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}),
+        el('button', {class:'ex', 'aria-label':'Enlarge', title:'Enlarge', on:{click:() => { const w = innerWidth - 24, h = innerHeight - 24; Object.assign(p.style, {left:'12px', top:'12px', width:w + 'px', height:h + 'px'}); p.classList.add('sized'); }}}, '⤢'),
+        el('button', {class:'ex', 'aria-label':'Close', on:{click:() => p.classList.remove('on')}}, '×')),
+      el('div', {class:'eb'}, el('img', {alt:''}), el('div', {class:'small cap'})));
+    document.body.append(p); makeDrag(p, p.querySelector('.eh')); }
+  p.querySelector('.et').textContent = im.cap; const img = p.querySelector('img'); img.src = im.src; img.alt = im.cap;
+  p.querySelector('.cap').innerHTML = ''; p.querySelector('.cap').append('Real image: ', el('a', {href:im.page, target:'_blank', rel:'noopener'}, im.credit));
+  p.classList.add('on');
 }
 // systematic read of the current 12-lead, calculated from the same heart vector that draws it
 function read12() {
