@@ -1241,7 +1241,7 @@ const VLIST=()=>ART.filter(e=>!/lsa0|lsa2|th1|pon|medl|acav|oph/.test(e.id)).map
 function aiPrompt(text){return`You map a clinician's free-text neurological scenario onto a 3D brain simulator. Return ONLY one JSON object, no prose.
 Kinds: "ischemic" (arterial occlusion), "ich" (intracerebral hemorrhage), "sah" (aneurysmal subarachnoid hemorrhage, incl. vasospasm), "hern" (acute subdural with herniation, or type "diffuse" for global cerebral edema), "venous" (cerebral venous thrombosis), "watershed" (global hypoperfusion).
 Schema: {"kind":..., "title":"short title", "occl":[artery ids, ischemic only], "site":"ich: L_put|R_put|L_thal|R_thal|L_lobar|R_lobar|L_temp|R_temp|L_cbl|R_cbl|pons|L_caud|R_caud; sah: ACom|L_PCom|R_PCom|L_MCA|R_MCA|BAtip", "v0":hematoma mL (ich), "anticoag":"none|warfarin|apixaban|rivaroxaban|dabigatran", "ivh":bool, "hh":1-5, "fisher":1-4, "start":day (sah, e.g. 6 for vasospasm), "side":"L|R" (hern), "type":"diffuse" (hern, global edema only), "thromb":["SSS2","SSS3","SSS4"] or ["STR","GALv"] or ["L_TSa","L_TSb","L_SIG"] (venous), "lkw":minutes since onset (ischemic), "dominant":"L|R", "collaterals":"good|mod|poor", "cow":"full|hypo", "age":number,
-"summary":"2 sentences: what is happening physiologically", "findings":["extra exam findings the patient story implies"], "teaching":["3 to 5 high-yield ICU/CCRN/NP teaching points specific to this case"]}
+"summary":"2 sentences: what is happening physiologically", "findings":["extra exam findings the patient story implies"], "teaching":["3 to 5 high-yield exam review teaching points specific to this case"]}
 Artery ids (choose the most proximal occluded segment; multiple allowed for tandem or carotid T):
 ${VLIST()}
 Notes: "M1" means *_M1p unless "distal M1" or "spares lenticulostriates". Left = patient's left. Omit fields you do not need.
@@ -1271,7 +1271,7 @@ NIHSS ${n.total} (${ITEMS.filter(([k])=>n[k]).map(([k,l])=>l+' '+n[k]).join('; '
 Affected areas: ${d.map(x=>x.name+' ('+Math.round(x.core*100)+'% infarcted)').join('; ')||'none'}.
 Interventions: ${S.log.map(([t,x])=>fmtT(t)+' '+x).join(' | ')||'none'}.`}
 $('#askb').onclick=async()=>{const q=$('#q').value.trim();if(!q||!SAMPLE)return;const a=$('#ans');a.textContent='Thinking...';$('#askb').disabled=true;
- try{await SAMPLE(`You are a neurocritical care educator teaching an ICU nurse studying for CCRN and NP practice. Answer clearly and concisely (under 220 words), clinically accurate, using the simulator state below. Plain text, short paragraphs or simple dashes.\n\n${context()}\n\nQuestion: ${q}`,{onText:({text})=>{a.textContent=text},cache:false})}
+ try{await SAMPLE(`You are a neurocritical care educator teaching a clinician reviewing for exams. Answer clearly and concisely (under 220 words), clinically accurate, using the simulator state below. Plain text, short paragraphs or simple dashes.\n\n${context()}\n\nQuestion: ${q}`,{onText:({text})=>{a.textContent=text},cache:false})}
  catch(e){a.textContent=e&&e.code==='rate_limited'?'Too many questions at once; try again in a minute.':'Could not reach Claude right now.'}$('#askb').disabled=false};
 /* ---------- loop ---------- */
 const stage=$('.stage');function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
@@ -1550,7 +1550,7 @@ intervene=function(type){const S=SC;if(!S)return;S.dev=S.dev||{};const t=S.t;con
 const _start=start;start=function(o){_start(o);if(SC&&SC.events.some(e=>e.type==='evd')){SC.dev=SC.dev||{};SC.dev.evd={t:Math.min(...SC.events.filter(e=>e.type==='evd').map(e=>e.t)),level:10,open:true,vol:0}}LASTSIG='?';DIRTY=CLDIRTY=true};
 const _reset=reset;reset=function(){_reset();LASTSIG='?';devSync()};
 $('#reset').onclick=reset;
-/* ---------- clinical: devices, ICP waveform and nursing notes ---------- */
+/* ---------- clinical: devices, ICP waveform and bedside notes ---------- */
 function icpWave(icp){const poor=icp>20,v=poor?[0.55,0.8,0.42]:[0.85,0.6,0.38];let d='M0 60';for(let b=0;b<3;b++){const x=b*100;d+=` L${x+8} 58 C${x+14} ${60-50*v[0]} ${x+20} ${60-52*v[0]} ${x+26} ${60-40*v[0]} S${x+38} ${60-56*v[1]} ${x+48} ${60-46*v[1]} L${x+54} ${60-30*v[2]} C${x+58} ${60-36*v[2]} ${x+64} ${60-34*v[2]} ${x+70} ${60-22*v[2]} S${x+90} 58 ${x+100} 60`}
  return`<svg viewBox="0 0 300 66" style="width:100%;height:70px;background:#081016;border-radius:8px"><path d="${d}" fill="none" stroke="#5fe0ff" stroke-width="2"/><text x="20" y="${60-56*v[0]}" fill="#9fb0c0" font-size="9">P1</text><text x="40" y="${60-60*v[1]}" fill="${poor?'#ffb347':'#9fb0c0'}" font-size="9">P2</text><text x="62" y="${60-40*v[2]}" fill="#9fb0c0" font-size="9">P3</text></svg>`}
 const _clinical=clinical;clinical=function(){_clinical();const S=SC;if(!S||!S.dev)return;const dv=S.dev,t=S.t;const m=massNow();const parts=[];
@@ -3731,7 +3731,7 @@ function trPlot(card,m){const cv=card.querySelector('canvas');const W=card.clien
 #trend .trn{font-size:11.5px;color:#6b7a86;margin-top:4px}#trend .trtip{position:absolute;display:none;pointer-events:none;z-index:5;background:#13202b;color:#eef5fa;font-size:12px;line-height:1.35;padding:5px 7px;border-radius:6px;max-width:170px}#trend .trtip span{color:#a9c2cf}`;document.head.appendChild(st)})();
 addEventListener('resize',()=>{const g=$('#trend .trg');if(g){g.dataset.k='';trDraw()}});
 </script>
-<script>/* ===== quiz.js: "Quiz me on this case". CCRN-style questions about the scenario on screen, some built from its live numbers
+<script>/* ===== quiz.js: "Quiz me on this case". Exam review questions about the scenario on screen, some built from its live numbers
    (time since onset, ICP, GCS, pupils), the rest from a bank for the condition. Rationale after every answer, score by topic,
    retry the ones missed. Correct answers rotate through A to D so they are spread evenly. ===== */
 /* bank entry: [topic, question, correct, [wrong, wrong, wrong], rationale] */
@@ -3741,7 +3741,7 @@ const QB={
   ['Thrombolysis','For 24 h after thrombolysis, keep blood pressure at or below:','180/105',['220/120','140/90','160/100 only for the first hour'],'After lytics the target is 180/105 or lower for 24 h, checked every 15 min for 2 h, every 30 min for 6 h, then hourly.'],
   ['Thrombolysis','During the alteplase infusion the patient develops a sudden severe headache and vomiting. First action?','Stop the infusion and get a stat non-contrast CT',['Slow the infusion and give acetaminophen','Finish the infusion, then reassess','Start a heparin drip'],'New headache, vomiting, a BP surge or a worse neuro exam suggests hemorrhage: stop the drug, call the team, stat CT, and send coags, fibrinogen and type and cross.'],
   ['Thrombolysis','Which result is required before thrombolysis in most patients without a known bleeding problem?','Blood glucose',['INR','Platelet count','Troponin'],'Hypoglycemia mimics stroke, so glucose is the one test needed first. Do not delay lytics for INR or platelets unless anticoagulant use or a coagulopathy is suspected.'],
-  ['Nursing care','When can an acute stroke patient have anything by mouth?','After passing a bedside swallow screen',['After 24 h of NPO','Once the NIHSS improves','Right away if they are alert'],'Dysphagia is common after stroke and aspiration pneumonia is a leading complication. Keep NPO, including meds, until a swallow screen is passed.'],
+  ['Bedside care','When can an acute stroke patient have anything by mouth?','After passing a bedside swallow screen',['After 24 h of NPO','Once the NIHSS improves','Right away if they are alert'],'Dysphagia is common after stroke and aspiration pneumonia is a leading complication. Keep NPO, including meds, until a swallow screen is passed.'],
   ['Complications','Malignant edema after a large MCA infarct usually peaks:','Day 2 to 5',['Within the first 6 hours','After 2 weeks','Only after reperfusion'],'Space-occupying edema peaks around days 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (DESTINY, DECIMAL, HAMLET).'],
   ['Imaging','Which MRI sequence shows the infarct core within minutes of onset?','DWI',['FLAIR','T1','Susceptibility (SWI)'],'Diffusion-weighted imaging turns bright within minutes as cells swell (restricted diffusion). FLAIR takes about 4.5 h, which is why a DWI-FLAIR mismatch suggests a recent onset.'],
   ['Imaging','A patient woke up with a stroke. DWI is bright but FLAIR is still normal. This suggests:','Onset was probably within the last 4.5 h',['The stroke is older than 24 h','It is a stroke mimic','There is hemorrhage'],'The DWI-FLAIR mismatch marks a lesion likely under 4.5 h old. The WAKE-UP trial used it to select wake-up strokes for thrombolysis.']],
@@ -3875,7 +3875,7 @@ Object.assign(QBT,{
   ['Meningitis','Typical CSF in bacterial meningitis:','High neutrophils, low glucose, high protein',['High lymphocytes, normal glucose','Normal cells, high protein only','Red cells only'],'Viral meningitis shows lymphocytes with normal glucose. A CSF:serum glucose ratio under 0.4 favours bacteria.'],
   ['Meningitis','Which isolation is needed for suspected meningococcal meningitis?','Droplet precautions for 24 h of effective antibiotics',['Airborne precautions for 2 weeks','Contact only','None'],'Close contacts need prophylaxis (rifampin, ciprofloxacin or ceftriaxone).']],
  hsv:[['Encephalitis','Fever, confusion and a new aphasia. MRI shows a bright left temporal lobe. First drug?','IV acyclovir',['Ceftriaxone alone','Oral valacyclovir','Steroids alone'],'Start acyclovir 10 mg/kg IV every 8 h on suspicion. Untreated HSV encephalitis kills most patients.'],
-  ['Encephalitis','A key nursing check during high-dose IV acyclovir:','Kidney function and hydration',['Blood glucose every hour','Liver enzymes daily','Platelets every hour'],'Acyclovir crystals can injure the kidneys. Keep the patient well hydrated and adjust the dose.']],
+  ['Encephalitis','A key safety check during high-dose IV acyclovir:','Kidney function and hydration',['Blood glucose every hour','Liver enzymes daily','Platelets every hour'],'Acyclovir crystals can injure the kidneys. Keep the patient well hydrated and adjust the dose.']],
  hyd:[['Hydrocephalus','An EVD transducer is usually leveled at:','The tragus (foramen of Monro)',['The nipple line','The top of the head','The bed frame'],'A wrong level gives wrong ICP numbers and wrong drainage. Re-level after every position change and clamp before moving the patient.'],
   ['Hydrocephalus','Upgaze palsy with eyelid retraction ("sunset eyes") in hydrocephalus comes from pressure on:','The dorsal midbrain (Parinaud syndrome)',['The occipital lobe','The cerebellum','Cranial nerve VI only'],'The enlarged third ventricle and suprapineal recess press on the tectum.']],
  pres:[['PRES','PRES edema is typically found:','In the parieto-occipital white matter on both sides',['In one frontal lobe','Only in the pons','In the hippocampus'],'The posterior circulation has less sympathetic protection against pressure surges. The edema is vasogenic and usually reversible.'],
@@ -3940,6 +3940,45 @@ let FXN=0;{const _fs=fxShow;fxShow=function(h){FXN++;return _fs(h)}}
 for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=SIM.indexOf(s)>=4;const wm=/callosum|capsule/i.test(s.name||'');
  if(deep){m.color.setScalar(wm?0.42:0.78);m.roughness=0.85;m.metalness=0}else{m.roughness=Math.max(m.roughness,0.62);if('clearcoat'in m)m.clearcoat=Math.min(m.clearcoat||0,0.1)}m.needsUpdate=true}
 </script>
+<script>/* ===== cn2.js: cranial nerves easier to read =====
+   1. Nerves are vivid and glow a little in their own colour, so they stand out from the brainstem.
+   2. Number labels are big pills with a coloured border; extraocular muscle labels only show for III, IV and VI.
+   3. The panel explains where each nerve leaves the brainstem (midbrain, pons, medulla).
+   4. Picking a nerve keeps the others as faint ghosts for context instead of hiding them, and frames it from further back.
+   5. Prev / Next buttons walk through I to XII, and a short "where they exit" guide with the classic mnemonics. ===== */
+(()=>{if(typeof CNM==='undefined'||!CN.lab)return;
+ const NERVE=/nerve|tract|chiasm|division|branch|ganglion|radiation|root|olfactory bulb|geniculate|visual cortex/i;
+ for(const[d,m]of CNM){if(!m.material||!m.material.color)continue;if(!m.userData._cn2){m.material=m.material.clone();m.userData._cn2=1}
+  const mt=m.material;m.userData.op0=mt.opacity;m.userData.tr0=mt.transparent;m.userData.nv=NERVE.test(m.userData.name||'');
+  if(m.userData.nv){const c=new THREE.Color(d[3]);mt.color.copy(c).multiplyScalar(0.85);mt.emissive=c.clone().multiplyScalar(0.12);mt.roughness=0.6}}
+ /* pill labels */
+ const rr=(x,X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+ function pill(t,col,k){const c=document.createElement('canvas');c.width=384;c.height=112;const x=c.getContext('2d');x.font='700 56px "Source Sans 3",sans-serif';const w=Math.min(372,x.measureText(t).width+48);const X=(384-w)/2;
+  rr(x,X,10,w,92,44);x.fillStyle='rgba(10,14,20,.9)';x.fill();x.lineWidth=7;x.strokeStyle=col;x.stroke();x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,192,58);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));const K=k||2.1;s.scale.set(K,K*112/384,1);s.renderOrder=45;return s}
+ for(const s of[...CN.lab.children]){if(s.userData.eye)continue;const code=s.userData.cn;if(!code)continue;const d=CNDEF.find(x=>x[0]===code);if(!d)continue;
+  const p=pill(code==='II'?'II chiasm':code,d[3],code==='II'?2.7:2.1);p.position.copy(s.position);p.userData.cn=code;CN.lab.remove(s);CN.lab.add(p)}
+ const GUIDE='<b>Where they leave the brain</b><br>I and II are outgrowths of the forebrain, not brainstem nerves.<br><b>Midbrain:</b> III in front, between the cerebral peduncles; IV from the back, the only nerve that exits dorsally.<br><b>Pons:</b> V from its side.<br><b>Pontomedullary junction:</b> VI, VII, VIII from medial to lateral.<br><b>Medulla:</b> XII in front of the olive; IX, X, XI behind it.<br><span class="note">Names: Oh Oh Oh To Touch And Feel Very Good Velvet, Ah Heaven. Type (S sensory, M motor, B both): Some Say Marry Money But My Brother Says Big Brains Matter More.</span><br>Tap a nerve in the list or on the model to highlight it.';
+ const ORD=CNDEF.map(d=>d[0]);
+ const _cs=cnShowOnly;cnShowOnly=function(code){const r=_cs(code);
+  for(const[d,m]of CNM){const on=!code||d[0]===code;const mt=m.material;if(!mt)continue;m.visible=true;
+   if(on){mt.transparent=m.userData.tr0;mt.opacity=m.userData.op0;mt.depthWrite=true;if(m.userData.nv)mt.emissive.set(d[3]).multiplyScalar(code?0.25:0.12)}
+   else{mt.transparent=true;mt.opacity=0.1;mt.depthWrite=false;if(m.userData.nv)mt.emissive.set(0)}mt.needsUpdate=true}
+  const eyeOn=['III','IV','VI'].includes(code);
+  for(const s of CN.lab.children){if(s.userData.lvl){s.visible=!code;continue}if(s.userData.eye){s.visible=eyeOn&&s.userData.cn===code;continue}s.visible=!code||s.userData.cn===code}
+  if(!code){const ci=$('#cninfo');if(ci)ci.innerHTML=GUIDE}
+  else if(code!=='II'){const box=new THREE.Box3();for(const[d,m]of CNM)if(d[0]===code&&!m.userData.nobox)box.union(new THREE.Box3().setFromObject(m));
+   if(!box.isEmpty()){const c=box.getCenter(V(0,0,0)),rad=clamp(box.getSize(V(0,0,0)).length()*1.4+14,22,30)*(innerWidth<=600?0.7:1);fly(code==='XI'?0.9:0.6,code==='IV'?1.45:1.9,rad,c)}}
+  const nx=$('#cnstep .cur');if(nx)nx.textContent=code?('CN '+code):'All nerves';return r};
+ /* Prev / Next */
+ const list=$('#cnlist');if(list&&!$('#cnstep')){const w=document.createElement('div');w.id='cnstep';w.style.cssText='display:flex;align-items:center;gap:8px;margin-top:8px';
+  w.innerHTML='<button class="chip" data-d="-1" type="button">◀ Prev</button><span class="cur" style="flex:1;text-align:center;font-weight:700">All nerves</span><button class="chip" data-d="1" type="button">Next ▶</button>';list.before(w);
+  w.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=ORD.indexOf(CN.sel);let j=i+ +b.dataset.d;if(i<0)j=+b.dataset.d>0?0:ORD.length-1;if(j<0||j>=ORD.length){cnShowOnly(null);return}cnShowOnly(ORD[j])}}
+ /* leaving the view restores normal materials */
+ const _cv=cnView;cnView=function(on){const r=_cv(on);if(!on)for(const[d,m]of CNM){const mt=m.material;if(!mt)continue;mt.transparent=m.userData.tr0;mt.opacity=m.userData.op0;mt.depthWrite=true;if(m.userData.nv)mt.emissive.set(d[3]).multiplyScalar(0.12);mt.needsUpdate=true}return r};
+ const _vr=viewReset;viewReset=function(){const was=CN.on;const r=_vr.apply(this,arguments);if(was)for(const[d,m]of CNM){const mt=m.material;if(!mt)continue;mt.transparent=m.userData.tr0;mt.opacity=m.userData.op0;mt.depthWrite=true;mt.needsUpdate=true}return r};
+})();
+</script>
 
-<script src="../nav.js" defer></script>
+<script src="../nav.js?v=4" defer></script><script src="../txfind.js?v=1" data-sel="#ivs" data-min="6" defer></script><script src="rimgdata.js?v=1" defer></script><script src="realimg.js?v=1" defer></script>
 </body></html>
