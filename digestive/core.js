@@ -3,7 +3,7 @@
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=2';
+import {OrbitControls} from './OrbitControls.js?v=4';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:1, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};

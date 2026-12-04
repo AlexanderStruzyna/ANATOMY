@@ -1,12 +1,12 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=2';
-import {INFO, keyFor} from './info.js?v=2';
-import {CASES, GROUPS, caseById} from './cases.js?v=2';
-import {EXAMS, REVIEW} from './exam.js?v=2';
-import {QB} from './qbank.js?v=2';
-import {IMG, IMGP} from './images.js?v=2';
-import {initTreat} from './treat.js?v=2';
+import * as C from './core.js?v=4';
+import {INFO, keyFor} from './info.js?v=4';
+import {CASES, GROUPS, caseById} from './cases.js?v=4';
+import {EXAMS, REVIEW} from './exam.js?v=4';
+import {QB} from './qbank.js?v=4';
+import {IMG, IMGP} from './images.js?v=4';
+import {initTreat} from './treat.js?v=4';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -101,14 +101,25 @@ function setLabels(ids) {
 }
 const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3();
 C.on('frame', () => {
+  // place each label just above its part, then nudge overlapping labels apart and draw a leader line back to the part
+  const placed = [], st = $('#labels');
+  let svg = st.querySelector('svg.lead'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'lead'); st.prepend(svg); }
+  let lines = '';
   for (const l of labs) {
     let vis = true, x = l.o; while (x) { if (!x.visible) { vis = false; break; } x = x.parent; }
     if (!vis) { l.el.style.display = 'none'; continue; }
     tmpB.setFromObject(l.o); if (tmpB.isEmpty()) { l.el.style.display = 'none'; continue; }
-    tmpB.getCenter(tmpV); tmpV.y = tmpB.max.y; const s = C.project(tmpV);
-    if (!s) { l.el.style.display = 'none'; continue; }
-    l.el.style.display = 'block'; l.el.style.transform = `translate(${s[0]}px,${s[1]}px) translate(-50%,-120%)`;
+    tmpB.getCenter(tmpV); const a = C.project(tmpV); tmpV.y = tmpB.max.y; const s = C.project(tmpV);
+    if (!s || !a) { l.el.style.display = 'none'; continue; }
+    l.el.style.display = 'block'; const w = l.el.offsetWidth, h = l.el.offsetHeight;
+    let bx = s[0] - w / 2, by = s[1] - h * 1.2 - 4;
+    for (let k = 0; k < 12; k++) { const hit = placed.find(r => bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && by < r[1] + r[3] + 3 && by + h + 3 > r[1]); if (!hit) break; by = hit[1] - h - 3; }
+    if (by < 2) by = Math.max(2, by);
+    placed.push([bx, by, w, h]);
+    l.el.style.transform = `translate(${bx}px,${by}px)`;
+    if (Math.hypot(s[0] - (bx + w / 2), a[1] - (by + h)) > h * 1.5) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${bx + w / 2}" y2="${by + h}"/><circle cx="${a[0]}" cy="${a[1]}" r="2.5"/>`;
   }
+  svg.innerHTML = lines;
   drawMonitor();
 });
 
@@ -245,12 +256,18 @@ export function loadCase(id, opt = {}) {
   for (const o of c.ov || []) C.addOverlay(o);
   if (S.cut) C.setCut(S.cut);
   UI.vit = {...NORMAL, ...c.v}; UI.fhr = c.fhr || (c.preg && c.preg.week >= 24 && !c.preg.pp ? 'normal' : null);
-  setLabels(c.hl || []); C.view(c.view || 'pelvis'); document.body.classList.add('case');
+  setLabels(c.hl || []); caseView(c); document.body.classList.add('case');
   look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} Tap the highlighted parts for details.`);
   renderCase(c); syncTools();
   if (!opt.quiet) renderCycle();
 }
 UI.loadCase = loadCase;
+// best view for a case: the preset's direction, framed on the highlighted parts and the overlays (bleeding, clots, masses)
+function caseView(c) {
+  const objs = (c.hl || []).map(h => (S.byId[h] || S.lineK?.[h])?.mesh).filter(Boolean).concat(S.ov || [], c.preg ? C.pregObjs() : []);
+  C.frameObjs(objs, c.view || 'pelvis', c.view === 'belly' ? 26 : 14);
+}
+UI.caseView = caseView;
 function renderCase(c) {
   const im = IMG[c.id];
   $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>
@@ -263,7 +280,7 @@ function renderCase(c) {
     <h3>Management</h3><ul>${c.mgmt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
   $('#ctreat').onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
-  $('#cshow').onclick = () => { C.view(c.view || 'pelvis'); const id = (c.hl || [])[0]; if (id) setTimeout(() => UI.showPart(id), 950); };
+  $('#cshow').onclick = () => { caseView(c); const id = (c.hl || [])[0]; if (id) setTimeout(() => UI.showPart(id), 950); };
 }
 function buildCases() {
   const host = $('#p-cases');
@@ -317,7 +334,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=2').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=4').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);

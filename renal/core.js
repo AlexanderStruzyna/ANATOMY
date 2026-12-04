@@ -9,7 +9,7 @@
 // Case visuals (pale ATN cortex, pyelonephritis, infarcts, cysts, stones, hydronephrosis, BPH, distended bladder,
 // devices) are driven by setVis().
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=1';
+import {OrbitControls} from './OrbitControls.js?v=4';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -376,11 +376,19 @@ export function setVis(vis = {}) {
   if (kv.cysts) cysts(lvl(kv.cysts), kv.side || 'both');
   if (kv.tumor) tumour(kv.side || 'R');
   if (bd.clot) { const m = rock(0.9, 0.5, MAT.clot); m.position.copy(S.byK.bladder.c0).add(new THREE.Vector3(0.4, -0.8, -0.5)); tag(m, 'Clot in the bladder', 'clot'); extra.add(m); const m2 = rock(1.3, 0.4, MAT.clot); m2.position.set(0.6, -0.4, -1.6); tag(m2, 'Clot in the bladder', 'clot'); extraB.add(m2); }
+  if (bd.rupture) {   // extraperitoneal rupture with a pelvic fracture: haematoma and extravasated urine around the bladder base and prostate
+    const hm = new THREE.MeshPhysicalMaterial({color:0x8a1020, roughness:0.5, transparent:true, opacity:0.55, depthWrite:false});
+    const c0 = S.byK.bladder.c0;
+    for (const [dx, dy, dz, r] of [[0, -1.6, 1.4, 2.4], [-1.9, -1.2, 0.4, 1.7], [1.8, -1.4, 0.6, 1.6], [0, -3, 0.2, 1.5]]) { const m = rock(r, 0.3, hm); m.position.copy(c0).add(new THREE.Vector3(dx, dy, dz)); m.scale.set(1.2, 0.8, 1); tag(m, 'Pelvic haematoma and extravasated urine', 'rupt', 'Extraperitoneal bladder rupture (about 85%, with pelvic fractures): urine and blood leak into the space of Retzius around the bladder base and prostate. CT cystogram shows flame-shaped contrast around the bladder. Intraperitoneal rupture (dome, full bladder, blow to the lower abdomen) leaks into the peritoneal cavity and needs surgery.'); m.renderOrder = 8; extra.add(m); }
+    const tear = rock(0.7, 0.6, MAT.clot); tear.position.copy(c0).add(new THREE.Vector3(1.6, -0.6, 1.5)); tag(tear, 'Tear in the bladder wall', 'rupt'); extra.add(tear);
+  }
   if (vis.aaa) { const g = new THREE.SphereGeometry(2.4, 32, 20); const m = new THREE.Mesh(g, MAT.art); m.scale.set(1, 1.6, 1); m.position.set(1.2, 99, 9); tag(m, 'Abdominal aortic aneurysm', 'aaa'); extra.add(m); }
   setDevices(vis.dev || []);
   setLevel(S.level, true);
   applyLayers();
 }
+// the case findings (stones, clot, cysts, tumour, aneurysm) shown at the current level
+export function findings() { const g = S.level === 'kidney' ? extraK : S.level === 'bladder' ? extraB : S.level === 'body' ? extra : null; const out = []; g?.traverse(o => { if (o.isMesh && o.userData.info && visibleChain(o)) out.push(o); }); return out; }
 function scaleAbout(mesh, c, s) { mesh.scale.setScalar(s); mesh.position.copy(c).multiplyScalar(1 - s); }
 function tag(m, n, k, txt) { m.userData.info = {n, k, txt}; return m; }
 function rock(r, rough, mat, spiky) {
@@ -389,7 +397,7 @@ function rock(r, rough, mat, spiky) {
   g.computeVertexNormals(); return new THREE.Mesh(g, mat);
 }
 const STONE = {caox:[0x5a4030, 'Calcium oxalate stone (about 75% of stones): hard, dark, often spiky; radio-opaque'], uric:[0xd08a2a, 'Uric acid stone: smooth, orange; radiolucent on plain film, seen on CT; dissolves with urine alkalinisation'],
-  struvite:[0xd8d0b0, 'Struvite (magnesium ammonium phosphate) stone: grows into a staghorn with urease-producing bacteria such as Proteus'], cystine:[0xe0d070, 'Cystine stone: waxy yellow, hexagonal crystals; inherited cystinuria']};
+  struvite:[0x9c8a58, 'Struvite (magnesium ammonium phosphate) stone: grows into a staghorn with urease-producing bacteria such as Proteus'], cystine:[0xe0d070, 'Cystine stone: waxy yellow, hexagonal crystals; inherited cystinuria']};
 function placeStone(st) {
   const [col, txt] = STONE[st.type || 'caox']; const mat = new THREE.MeshPhysicalMaterial({color:col, roughness:0.85, clearcoat:0.1});
   const side = st.side || 'R'; const line = S.ureLine[side];
@@ -400,14 +408,17 @@ function placeStone(st) {
   if (st.at === 'bladder') bp = S.byK.bladder.c0.clone().add(new THREE.Vector3(0.6, -1.4, -0.6));
   else if (st.at === 'calyx' || st.at === 'staghorn' || st.at === 'pelvis') { const k = S.byK[side === 'R' ? 'kidR' : 'kidL']; bp = k.c0.clone().add(new THREE.Vector3(side === 'R' ? 0.9 : -0.9, st.at === 'calyx' ? -2.2 : 0, 0.6)); }
   else bp = along(line, u);
-  const m = rock(st.at === 'staghorn' ? 1.1 : r * 1.4, 0.35, mat, st.type === 'caox'); m.position.copy(bp); tag(m, txt.split(':')[0], 'stone', txt); m.renderOrder = 7; extra.add(m);
+  const m = rock(st.at === 'staghorn' ? 1.1 : r * 1.4, 0.35, mat, st.type === 'caox'); m.position.copy(bp); tag(m, txt.split(':')[0], 'stone', txt); m.renderOrder = 7;
+  if (st.at !== 'staghorn') { m.material = mat.clone(); m.material.depthTest = false; m.material.emissive = new THREE.Color(0x6a4a20); m.renderOrder = 12; m.scale.setScalar(1.8); }   // small stone: drawn a little larger and always visible through the ureter wall and bladder, like on CT
+  extra.add(m);
   // close-up kidney: only stones inside the kidney or at the UPJ
   const pyr = S.meta.kid.pyr;
-  const addK = (g, pts, rr) => { for (const p of pts) { const s = rock(rr, 0.35, mat, st.type === 'caox'); s.position.set(...p); tag(s, txt.split(':')[0], 'stone', txt); g.add(s); } };
+  const addK = (g, pts, rr) => { for (const p of pts) { const s = rock(rr, 0.35, mat, st.type === 'caox'); s.position.set(p[0], p[1], p[2] + 0.45);   // sits in the opened lumen, in front of the cut face
+      tag(s, txt.split(':')[0], 'stone', txt); g.add(s); } };
   const set = st.at === 'calyx' ? [[pyr[2].apex[0] - pyr[2].d[0] * 0.2, pyr[2].apex[1] - pyr[2].d[1] * 0.2, -0.05]] : st.at === 'pelvis' ? [[-2.55, -0.35, -0.2]] : st.at === 'upj' ? [[-3.4, -1.7, -0.25]] : [];
   if (set.length) { addK(extraK, set, 0.3); addK(extraK.userData.h, set, 0.32); }
   if (st.at === 'staghorn') {   // branched cast filling the pelvis and calyces
-    const g = new THREE.Group(); const pts = [[-2.55, -0.35, -0.25], [-1.6, 2.35, 0], [-1.6, -2.45, 0]]; for (const P of pyr.slice(0, 9)) pts.push([P.apex[0] - P.d[0] * 0.15, P.apex[1] - P.d[1] * 0.15, 0]);
+    const g = new THREE.Group(); g.position.z = 0.45; const pts = [[-2.55, -0.35, -0.25], [-1.6, 2.35, 0], [-1.6, -2.45, 0]]; for (const P of pyr.slice(0, 9)) pts.push([P.apex[0] - P.d[0] * 0.15, P.apex[1] - P.d[1] * 0.15, 0]);
     const segs = [[0, 1], [0, 2], ...pyr.slice(0, 9).map((P, i) => [P.apex[1] > 0.4 ? 1 : P.apex[1] < -0.4 ? 2 : 0, 3 + i])];
     for (const [a, b] of segs) { const A = new THREE.Vector3(...pts[a]), B = new THREE.Vector3(...pts[b]); const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(A, B), 6, a === 0 && b < 3 ? 0.3 : 0.17, 8), mat); tag(t, 'Staghorn calculus', 'stone', txt); g.add(t); }
     const pel = rock(0.75, 0.25, mat); pel.position.set(...pts[0]); tag(pel, 'Staghorn calculus', 'stone', txt); g.add(pel); extraK.add(g);
@@ -425,7 +436,7 @@ function cysts(level, side) {
     }
   }
   // close-up: cysts cut in half replace cortex and medulla
-  const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.02); const cm = MAT.cyst.clone(); cm.clippingPlanes = [cp];
+  const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.2); const cm = MAT.cyst.clone(); cm.clippingPlanes = [cp];
   for (let i = 0; i < 30; i++) {
     const r = 0.3 + rnd() * 0.75, a = rnd() * Math.PI * 2, rr = 0.55 + rnd() * 0.4; const m = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), cm);
     m.position.set(Math.cos(a) * 2.6 * rr + 0.1, Math.sin(a) * 5 * rr, (rnd() - 0.6) * 1.2); if (m.position.x < -1.2 && Math.abs(m.position.y) < 2.5) m.position.x += 2.2;
@@ -434,7 +445,7 @@ function cysts(level, side) {
 }
 function tumour(side) {
   const p = S.byK[side === 'L' ? 'kidL' : 'kidR']; const m = rock(1.5, 0.3, MAT.tumor); m.position.copy(p.c0).add(new THREE.Vector3(side === 'L' ? 2.2 : -2.2, -2.6, 0.4)); tag(m, 'Renal cell carcinoma (clear cell)', 'rcc'); extra.add(m);
-  const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.02); const tm = MAT.tumor.clone(); tm.clippingPlanes = [cp];
+  const cp = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.2); const tm = MAT.tumor.clone(); tm.clippingPlanes = [cp];
   const k = rock(1.35, 0.25, tm); k.position.set(1.6, -3.2, -0.2); tag(k, 'Renal cell carcinoma (clear cell)', 'rcc'); extraK.add(k);
 }
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
