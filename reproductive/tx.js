@@ -132,6 +132,16 @@ export const TX = {
   hymenotomy:{n:'Hymenotomy (incise and drain)', cat:'Procedures', why:'A cruciate or elliptical incision releases the trapped blood and keeps the outflow open.'},
   orchiopexy:{n:'Orchidopexy', cat:'Procedures', why:'Bringing the testis down and fixing it in the scrotum at 6–18 months protects fertility and makes later self-examination possible.'},
   biopsyV:{n:'Vulvar punch biopsy', cat:'Assess', why:'Any ulcer, lump or non-healing area of the vulva needs histology: differentiated VIN and squamous carcinoma look like irritation.'},
+  latabx:{n:'Latency antibiotics (ampicillin + azithromycin)', cat:'Antibiotics', why:'After preterm prelabour rupture of membranes they prolong pregnancy and reduce chorioamnionitis and neonatal infection; avoid co-amoxiclav (necrotising enterocolitis).'},
+  lft:{n:'Serum bile acids and liver function tests', cat:'Assess', why:'Raised bile acids diagnose obstetric cholestasis; the level guides timing of birth.'},
+  udca:{n:'Ursodeoxycholic acid', cat:'Medicines', why:'Eases the itch of obstetric cholestasis; birth timing follows the bile acid level.'},
+  hydrocort:{n:'Hydrocortisone (stress dose if unwell)', cat:'Medicines', why:'In hypopituitarism replace cortisol first: it treats hypotension, hyponatraemia and hypoglycaemia and prevents an adrenal crisis.'},
+  levothyrox:{n:'Levothyroxine (after hydrocortisone)', cat:'Medicines', why:'Central hypothyroidism: dose by free T4, not TSH; start only once cortisol is replaced.'},
+  levothyroxfirst:{n:'Levothyroxine now, before any steroid', cat:'Medicines', why:'Thyroxine first speeds cortisol clearance and can tip a cortisol-deficient patient into adrenal crisis.'},
+  hrt:{n:'Menopausal hormone therapy (oestrogen + progestogen if uterus)', cat:'Medicines', why:'The most effective treatment for vasomotor symptoms; transdermal oestrogen has the lowest clot risk; add a progestogen to protect the endometrium.'},
+  hystscope:{n:'Hysteroscopic adhesiolysis', cat:'Procedures', why:'Divides intrauterine adhesions under direct vision; oestrogen and a temporary balloon help stop them re-forming.'},
+  penilesurg:{n:'Traction, then plication or grafting once stable', cat:'Procedures', why:'Peyronie disease: surgery only after the curve has been stable for 3 to 6 months; a prosthesis if erections are also poor.'},
+  breastsurg:{n:'Breast surgery (breast-conserving with radiotherapy, or mastectomy)', cat:'Procedures', why:'Removes the tumour with clear margins; sentinel node biopsy stages the axilla for invasive cancer.'},
   wait:{n:'Watch and wait / discharge', cat:'Assess', why:'Reassurance is right only when serious causes are excluded.'},
 };
 export const TX_CATS = ['Assess', 'Resuscitation', 'Uterotonics and obstetric drugs', 'Antibiotics', 'Medicines', 'Procedures'];
