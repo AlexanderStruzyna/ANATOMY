@@ -1,12 +1,13 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=5';
-import {INFO, keyFor} from './info.js?v=5';
-import {CASES, GROUPS, caseById} from './cases.js?v=5';
-import {EXAMS, REVIEW} from './exam.js?v=5';
-import {QB} from './qbank.js?v=5';
-import {IMG, IMGP} from './images.js?v=5';
-import {initTreat} from './treat.js?v=5';
+import * as C from './core.js?v=6';
+import {INFO, keyFor} from './info.js?v=6';
+import {CASES, GROUPS, caseById} from './cases.js?v=6';
+import {EXAMS, REVIEW} from './exam.js?v=6';
+import {QB} from './qbank.js?v=6';
+import {IMG, IMGP} from './images.js?v=6';
+import {initTreat} from './treat.js?v=6';
+import {initLearn} from './learn.js?v=6';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -378,7 +379,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=5').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=6').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -410,7 +411,7 @@ function showQ() {
 function buildAbout() {
   $('#p-about').innerHTML = `<h2>About</h2><p>A teaching model of the female and male reproductive systems for critical care, NP and general medicine study. Not for clinical decisions: always follow local protocols.</p>
     <h3>Model</h3><p>Skeleton, pelvic floor, male genital organs, urinary tract, bowel and large vessels: BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). The female tract, vulva, breasts, scrotum, spermatic cord, perineal muscles, the fetus and the pregnant uterus, and the small vessels, nerves and ligaments are drawn for this simulator from textbook anatomy, fitted to that pelvis. The skeleton is the dataset's male pelvis in both modes, so pelvic shape differences (wider female inlet and subpubic arch) are described in the cards rather than shown.</p>
-    <h3>Sources for clinical content</h3><p>ACOG practice bulletins (PPH, hypertension in pregnancy, ectopic pregnancy, FHR monitoring), CDC STI Treatment Guidelines 2021, AHA 2023 maternal cardiac arrest statement, AUA and EAU urology guidelines, WOMAN trial. Real images are from open-access articles (NLM Open-i/PubMed Central), each credited under its picture.</p>`;
+    <h3>Sources for clinical content</h3><p>ACOG practice bulletins (PPH, hypertension in pregnancy, ectopic pregnancy, FHR monitoring), CDC STI Treatment Guidelines 2021, AHA 2023 maternal cardiac arrest statement, AUA and EAU urology guidelines, WOMAN trial, WHO guidance on female genital mutilation, Endocrine Society and WPATH SOC 8 guidance on gender-affirming care, CDC contraception guidance (US MEC/SPR), consensus statements on differences of sex development. Real images are from open-access articles (NLM Open-i/PubMed Central) and Wikimedia Commons, each credited under its picture with its licence.</p>`;
 }
 
 // ---------------- monitor: vitals and CTG ----------------
@@ -462,6 +463,8 @@ function drawMonitor() {
 function start() {
   buildBars(); buildExplore(); renderCycle(); buildCases(); buildExam(); buildReview(); buildAbout();
   initTreat(UI); syncTools(); C.view('pelvis');
+  UI.look = look; UI.clearCase = clearCase; UI.setPreg = setPreg; UI.setSex = setSex;
+  initLearn({host:$('#p-learn'), UI, C, IMG, CASES, loadCase, setSex, fig});
   C.on('sex', () => renderCycle());
   const q = new URLSearchParams(location.search);
   if (q.get('sex')) C.setSex(q.get('sex'));

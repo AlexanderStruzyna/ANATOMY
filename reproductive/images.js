@@ -221,5 +221,145 @@ export const IMG = {
  "chorio": {"src": "img/chorio.jpg", "cap": "Fetal membranes in chorioamnionitis (right) versus normal (left): neutrophils flooding the chorion and decidua", "credit": "Cappelletti M et al., Frontiers in immunology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7177011"},
  "pphhtn": {"src": "img/pph.jpg", "cap": "Balloon tamponade inside the uterus controlling postpartum haemorrhage", "credit": "Ida A et al., Case reports in obstetrics and gynecology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4410535"}
 };
+Object.assign(IMG, {
+ "spermatocele": {
+  "src": "img/spermatocele.jpg",
+  "cap": "Scrotal ultrasound: anechoic cyst at the head of the epididymis (spermatocele)",
+  "credit": "Hospital ultrasound technician, Wikimedia Commons, Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Spermatocele.JPG"
+ },
+ "paget": {
+  "src": "img/paget.jpg",
+  "cap": "Paget disease of the nipple: red, scaly, eroded nipple-areola skin",
+  "credit": "Lily Chu, National Naval Medical Center Bethesda, Wikimedia Commons, Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Paget_Disese_of_the_Nipple.jpg"
+ },
+ "tachysys": {
+  "src": "img/tachysys.jpg",
+  "cap": "Cardiotocograph (CTG) trace: fetal heart rate above, uterine contractions below",
+  "credit": "PhantomSteve, Wikimedia Commons, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CTG_Output.jpg"
+ },
+ "vasaprevia": {
+  "src": "img/vasaprevia.jpg",
+  "cap": "Vasa praevia: unprotected fetal vessels crossing the membranes over the internal os",
+  "credit": "Sigrid de Rooij, Wikimedia Commons, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vasa_Previa_-_English_Translation.jpg"
+ },
+ "prolactinoma": {
+  "src": "img/prolactinoma.jpg",
+  "cap": "Pituitary MRI: macroadenoma expanding the sella (prolactinomas look the same)",
+  "credit": "Philippe Chanson and Sylvie Salenave, Wikimedia Commons, CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Acromegaly_pituitary_macroadenoma.JPEG"
+ },
+ "gcm": {
+  "src": "img/gcm.jpg",
+  "cap": "Gram stain of urethral pus: Gram-negative intracellular diplococci (Neisseria gonorrhoeae) inside neutrophils",
+  "credit": "Dr Graham Beards, Wikimedia Commons, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Neisseria_gonorrhoea_in_pus_-_Gram_stain.jpg"
+ },
+ "lichen": {
+  "src": "img/lichen.jpg",
+  "cap": "Histology of vulval lichen sclerosus: thinned epidermis over a pale, homogenised (sclerotic) band in the upper dermis",
+  "credit": "Ed Uthman from Houston, TX, USA, Wikimedia Commons, CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lichen_sclerosus_of_the_vulva_(14083624654).jpg"
+ },
+ "cryptorchid": {
+  "src": "img/cryptorchid.jpg",
+  "cap": "Ultrasound: small undescended testis lying in the inguinal canal",
+  "credit": "Chee-Wai Mak and Wen-Sheng Tzeng, Wikimedia Commons, CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Scrotal_ultrasonography_of_undescended_testis.jpg"
+ },
+ "mastitis": {
+  "src": "img/mastitis.jpg",
+  "cap": "Lactational mastitis: red, swollen, tender wedge of breast",
+  "credit": "XXXANONXXX3245, Wikimedia Commons, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mastitis_in_breast.jpg"
+ },
+ "breech": {
+  "src": "img/breech.jpg",
+  "cap": "Breech presentation (historical obstetric plate): buttocks presenting at the pelvic inlet",
+  "credit": "Wellcome Collection, Wikimedia Commons, CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Breech_presentation,_from_Ramsbotham,_Principals...1841_Wellcome_L0004298.jpg"
+ },
+ "pprom": {
+  "src": "img/pprom.jpg",
+  "cap": "Fern pattern of dried amniotic fluid under the microscope (positive fern test in ruptured membranes)",
+  "credit": "Nphilli1, Wikimedia Commons, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ferning,_as_seen_through_microscope.jpg"
+ },
+ "ed": {
+  "src": "img/ed.jpg",
+  "cap": "Penile Doppler: low peak systolic velocity in the cavernous artery (arterial insufficiency)",
+  "credit": "Fernandes MAV et al., Wikimedia Commons, CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Doppler_ultrasonography_of_cavernous_arterial_insufficiency.jpg"
+ },
+ "icp": {
+  "src": "img/icp.jpg",
+  "cap": "Liver histology: bile plugs in canaliculi (cholestasis), the pattern seen in intrahepatic cholestasis",
+  "credit": "Nephron, Wikimedia Commons, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cholestasis_high_mag.jpg"
+ },
+ "menopause": {
+  "src": "img/menopause.jpg",
+  "cap": "Endometrial histology panel: atrophic, proliferative and hyperplastic endometrium compared",
+  "credit": "Han L et al., Wikimedia Commons, CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Endometrial_histopathologies_and_cytopathologies.jpg"
+ },
+ "adenomyosis": {
+  "src": "img/adenomyosis.jpg",
+  "cap": "MRI (sagittal T2): focal adenomyosis, thickened low-signal junctional zone",
+  "credit": "Agostinho L et al., Insights into imaging 2017, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5707223"
+ },
+ "peyronie": {
+  "src": "img/peyronie.jpg",
+  "cap": "Surgery for Peyronie disease: fibrous plaque in the exposed tunica albuginea",
+  "credit": "Ahmadnia H et al., World journal of plastic surgery 2016, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4904141"
+ },
+ "cystrupture": {
+  "src": "img/cystrupture.jpg",
+  "cap": "Ultrasound: ruptured haemorrhagic ovarian cyst with free fluid",
+  "credit": "Mahfoud H et al., Cureus 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12800711"
+ },
+ "appendixtestis": {
+  "src": "img/appendixtestis.jpg",
+  "cap": "Torsion of the appendix testis (arrows): small infarcted nodule at the upper pole",
+  "credit": "Syed MK et al., Cureus 2020, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7667721"
+ },
+ "hymenimp": {
+  "src": "img/hymenimp.jpg",
+  "cap": "Diagram: imperforate hymen with trapped menstrual blood distending the vagina and uterus (haematocolpos)",
+  "credit": "Dorthu L et al., Journal of the Belgian Society of Radiology 2024, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11428662"
+ },
+ "insuff": {
+  "src": "img/insuff.jpg",
+  "cap": "Cervical pessary placed around the cervix to support a short cervix",
+  "credit": "Samanta A et al., Cureus 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12315048"
+ },
+ "ohss": {
+  "src": "img/ohss.jpg",
+  "cap": "CT: severe ovarian hyperstimulation, enlarged multicystic ovaries with ascites",
+  "credit": "Cohen E et al., Cureus 2019, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6650176"
+ },
+ "testrupture": {
+  "src": "img/testrupture.jpg",
+  "cap": "Ultrasound: ruptured testis with disrupted tunica albuginea and haematoma",
+  "credit": "Shams M et al., Cureus 2023, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10685986"
+ },
+ "bartholin": {
+  "src": "img/bartholin.jpg",
+  "cap": "Histology of a Bartholin gland cyst: mucous glands beside the cyst wall",
+  "credit": "Makni S et al., Turk patoloji dergisi 2025, CC BY",
+  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12527553"
+ }
+});
 const PK = {ovary:'pcos', tube:'ectstable', placenta:'previa', testis:'tca', epid:'epididymitis', breast:'brca', cervix:'labour', cord:'varicocele'};
 export const IMGP = Object.fromEntries(Object.entries(PK).filter(([, c]) => IMG[c]).map(([k, c]) => [k, IMG[c]]));
