@@ -3,7 +3,7 @@
 // from each gland to its targets. Case states change the glands (enlarged, shrunken, overactive glow, underactive grey,
 // nodules, tumours, bleeding) so the disease is visible on the model.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=6';
+import {OrbitControls} from './OrbitControls.js?v=7';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -58,7 +58,7 @@ vec3 dn = vec3(fbm(vW*14.0+1.3), fbm(vW*14.0+7.1), fbm(vW*14.0+3.7)) - 0.5; norm
 }
 const phys = (o, kind) => surface(new THREE.MeshPhysicalMaterial(o), kind);
 // realistic tissue colours for each gland (fresh tissue, not textbook colours)
-export const GCOL = {thyroid:0x9c3a2c, parathyroid:0xc8913c, pituitary:0xc77d86, pituitaryP:0xe0b8b4, hypothal:0xd99aa6, pineal:0xa86a72, thymus:0xe2b9a2,
+export const GCOL = {paraganglia:0xb7795a, thyroid:0x9c3a2c, parathyroid:0xc8913c, pituitary:0xc77d86, pituitaryP:0xe0b8b4, hypothal:0xd99aa6, pineal:0xa86a72, thymus:0xe2b9a2,
   adrenal:0xe0a238, pancreas:0xe6b48e, testis:0xeee3da, ovary:0xf0dcd0, heart:0x8e2a26, liver:0x6e2a1f, stomach:0xd88a7a, duodenum:0xd99a84, kidney:0x7a3328,
   lung:0xd99aa0, uterus:0xd98d8a, breast:0xf2cf8f};
 const MAT = {};
@@ -136,7 +136,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js')).unpackMesh('endo.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=7')).unpackMesh('endo.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -202,7 +202,7 @@ function build(lines) {
     g.computeBoundingBox(); p.centre = g.boundingBox.getCenter(new THREE.Vector3()); p.size = g.boundingBox.getSize(new THREE.Vector3()).length();
     m.userData.part = p; root.add(m); S.parts.push(p); S.lines[k] = p; S.byId[k] = p;
   }
-  buildNuclei();
+  buildNuclei(); buildParaganglia();
 }
 // vessels, nerves and ducts drawn from standard anatomy around the glands (cm, body coordinates: x patient's left,
 // y up, z forward), placed against the BodyParts3D organs of this body
@@ -216,6 +216,16 @@ for (const sd of [-1, 1]) {
   EXTRA_LINES['cn6' + S_] = {n:side + ' abducens nerve (inside the cavernous sinus, beside the carotid)', c:'nerve', r:0.05, pts:[[X(0.5), 152.0, 9.8], [X(1.0), 152.6, 10.2], [X(1.6), 152.9, 11.1], [X(1.7), 153.0, 12.1], [X(2.3), 152.8, 13.8]]};
 }
 Object.assign(EXTRA_LINES, {
+  // hypophyseal portal system: superior hypophyseal arteries -> capillaries of the median eminence -> long portal veins down
+  // the stalk -> anterior lobe sinusoids (why releasing hormones reach it undiluted); inferior hypophyseal arteries -> posterior lobe
+  shaR:{n:'Right superior hypophyseal artery (to the median eminence)', c:'art', r:0.045, pts:[[-1.0, 154.75, 11.55], [-0.55, 154.5, 11.4], [-0.15, 154.3, 11.22]]},
+  shaL:{n:'Left superior hypophyseal artery (to the median eminence)', c:'art', r:0.045, pts:[[1.0, 154.75, 11.55], [0.55, 154.5, 11.4], [0.15, 154.3, 11.22]]},
+  portal1:{n:'Long hypophyseal portal vein (median eminence to anterior lobe)', c:'vein', r:0.04, pts:[[-0.08, 154.28, 11.3], [-0.12, 154.1, 11.42], [-0.15, 153.9, 11.6]]},
+  portal2:{n:'Long hypophyseal portal vein (median eminence to anterior lobe)', c:'vein', r:0.04, pts:[[0.08, 154.28, 11.3], [0.12, 154.1, 11.42], [0.17, 153.88, 11.62]]},
+  ihaR:{n:'Right inferior hypophyseal artery (to the posterior lobe)', c:'art', r:0.04, pts:[[-1.3, 153.2, 11.6], [-0.6, 153.35, 11.35], [-0.15, 153.55, 11.18]]},
+  ihaL:{n:'Left inferior hypophyseal artery (to the posterior lobe)', c:'art', r:0.04, pts:[[1.3, 153.2, 11.6], [0.6, 153.35, 11.35], [0.15, 153.55, 11.18]]},
+  hhtR:{n:'Hypothalamo-hypophyseal tract (supraoptic and paraventricular axons carrying ADH and oxytocin)', c:'nerve', r:0.03, pts:[[-0.5, 154.4, 11.55], [-0.3, 154.6, 11.1], [-0.05, 154.25, 11.15], [-0.05, 153.95, 11.2], [-0.1, 153.6, 11.22]]},
+  hhtL:{n:'Hypothalamo-hypophyseal tract (supraoptic and paraventricular axons carrying ADH and oxytocin)', c:'nerve', r:0.03, pts:[[0.5, 154.4, 11.55], [0.3, 154.6, 11.1], [0.05, 154.25, 11.15], [0.05, 153.95, 11.2], [0.1, 153.6, 11.22]]},
   // adrenal arteries: superior (from the inferior phrenic), middle (from the aorta), inferior (from the renal artery)
   msaR:{n:'Right middle suprarenal artery (from the aorta, behind the IVC)', c:'art', r:0.08, pts:[[0.6, 109.0, 10.2], [-1.5, 109.3, 9.0], [-3.2, 109.4, 7.3]]},
   msaL:{n:'Left middle suprarenal artery (from the aorta)', c:'art', r:0.08, pts:[[1.4, 109.6, 10.2], [2.5, 110.1, 8.9], [3.1, 110.3, 7.7]]},
@@ -233,6 +243,18 @@ Object.assign(EXTRA_LINES, {
   cystic:{n:'Cystic duct (spiral valves of Heister)', c:'bile', r:0.09, pts:[[-4.6, 109.4, 14.8], [-4.1, 109.8, 14.4], [-3.6, 110.0, 14.1], [-3.3, 110.0, 13.9]]},
   cbd:{n:'Common bile duct (through the pancreatic head to the ampulla of Vater)', c:'bile', r:0.14, pts:[[-3.3, 110.0, 13.9], [-3.6, 108.4, 13.6], [-3.9, 106.6, 13.2], [-4.1, 105.4, 12.9], [-4.3, 104.6, 12.8]]},
 });
+// paraganglia (chromaffin and glomus tissue outside the adrenal): carotid bodies at the carotid bifurcations and the
+// organ of Zuckerkandl at the origin of the inferior mesenteric artery. Sites of extra-adrenal paragangliomas.
+const PARAG = [['Right carotid body', [-1.55, 138.75, 10.95], [0.15, 0.2, 0.13]], ['Left carotid body', [1.55, 138.75, 10.95], [0.15, 0.2, 0.13]], ['Organ of Zuckerkandl', [1.3, 97.6, 12.7], [0.32, 0.65, 0.22]]];
+function buildParaganglia() {
+  S.anchors.paraganglia = [1.3, 97.6, 12.7];
+  for (const [n, c, r] of PARAG) {
+    const g = new THREE.SphereGeometry(1, 20, 14); g.scale(...r); g.computeBoundingBox();
+    const m = new THREE.Mesh(g, glandMat(0xb7795a)); m.position.set(...c);
+    const p = {id:'parag_' + n.replace(/\W/g, ''), n, c:'gland', g:'paraganglia', sub:n, mesh:m, geo:g, layer:'gland', centre:m.position.clone(), size:2 * Math.max(...r), v:g.attributes.position.count};
+    m.userData.part = p; m.renderOrder = 3; root.add(m); S.parts.push(p); S.byId[p.id] = p; (S.glands.paraganglia ||= []).push(p);
+  }
+}
 // hypothalamic nuclei: small coloured beads inside the hypothalamus (visible in the close-up)
 export const NUCLEI = [
   {k:'son', n:'Supraoptic nucleus', f:[0.85, 0.15, 0.85], col:0x6ad0ff, h:'ADH (vasopressin) and some oxytocin, carried down axons to the posterior pituitary.'},
@@ -287,7 +309,7 @@ export function setSee(v) { S.see = v; applyLayers(); }
 // grey-red medulla, thyroid follicles full of colloid, the two lobes of the pituitary, pancreatic lobules with islets,
 // kidney cortex, pyramids and sinus fat, testicular lobules, ovarian follicles, thymic lobules.
 // The face is the gland's own back surface seen through the cut, coloured by where the view ray crosses the cut plane.
-const CUTK = {adrenal:1, thyroid:2, pituitary:3, pancreas:4, kidney:5, testis:6, ovary:7, thymus:8, parathyroid:9, hypothal:10, pineal:11, liver:12, heart:13};
+const CUTK = {paraganglia:1, adrenal:1, thyroid:2, pituitary:3, pancreas:4, kidney:5, testis:6, ovary:7, thymus:8, parathyroid:9, hypothal:10, pineal:11, liver:12, heart:13};
 const CUTGLSL = `
 float cellD(vec3 p){ vec3 i=floor(p), f=fract(p); float d=8.0;
   for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++){ vec3 o=vec3(float(x),float(y),float(z));
@@ -329,13 +351,68 @@ vec3 cutCol(vec3 P, vec3 q, int k){
   } else if(k==10){ c=vec3(0.82,0.62,0.66)*(0.8+0.3*n2);
   } else if(k==11){ c=vec3(0.66,0.42,0.46)*(0.85+0.3*n2); if(cellD(P*20.0)<0.12) c=vec3(0.96,0.94,0.88); // brain sand (calcifications)
   } else if(k==12){ float d=cellD(P*2.2); c = d<0.08 ? vec3(0.9,0.9,0.95) : vec3(0.45,0.15,0.1)*(0.8+0.4*d); // lobules round central veins
-  } else if(k==13){ c = r>0.55 ? vec3(0.55,0.15,0.13)*(0.8+0.3*sin(ang*30.0+n*5.0)) : vec3(0.25,0.03,0.05); }
+  } else if(k==13){ c = r>0.55 ? vec3(0.55,0.15,0.13)*(0.8+0.3*sin(ang*30.0+n*5.0)) : vec3(0.25,0.03,0.05);
+  } else if(k==20){ // bone: cortical rim, trabecular (spongy) bone with red marrow
+    float tr=cellD(P*9.0); c = r>0.86 ? vec3(0.94,0.91,0.84) : (tr>0.2 ? vec3(0.9,0.85,0.74)*(0.93+0.1*n2) : vec3(0.74,0.44,0.36));
+  } else if(k==21){ c=vec3(0.62,0.16,0.14)*(0.8+0.3*cellD(P*30.0)); // muscle: fascicles
+  } else if(k==22){ c=mix(vec3(0.74,0.6,0.62),vec3(0.9,0.84,0.82),smoothstep(0.42,0.58,fbm(P*1.3)))*(0.96+0.06*n); // brain: grey and white matter
+  } else if(k==23){ float a=cellD(P*9.0); c = a<0.35 ? vec3(0.95,0.78,0.8) : vec3(0.76,0.36,0.4); // lung: alveoli
+  } else if(k==24){ c=vec3(0.8,0.48,0.42)*(0.85+0.3*n2); // gut wall
+  } else if(k==25){ c=vec3(0.72,0.84,0.86)*(0.9+0.15*n2); // cartilage (hyaline)
+  } else if(k==26){ c = r>0.8 ? vec3(0.72,0.12,0.12) : vec3(0.42,0.02,0.04); // artery: wall and blood
+  } else if(k==27){ c = r>0.86 ? vec3(0.32,0.3,0.6) : vec3(0.16,0.08,0.22); // vein: thin wall and dark blood
+  } else if(k==28){ c=vec3(0.96,0.88,0.5)*(0.9+0.1*sin(ang*20.0)); // nerve: fascicles in epineurium
+  } else if(k==29){ c=vec3(0.86,0.66,0.46)*(0.85+0.3*n2); }  // other organ
   return pow(c, vec3(2.2)); }`;  // colours above are written in sRGB
 const CUTS = [];
+function capMat(mesh, plane, k) {
+  mesh.updateMatrixWorld();
+  const bb = new THREE.Box3().setFromObject(mesh, true), c = bb.getCenter(new THREE.Vector3()), h = bb.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  const cm = new THREE.MeshBasicMaterial({side:THREE.BackSide, clippingPlanes:[plane], toneMapped:false});
+  const u = {uC:{value:c}, uH:{value:h.max(new THREE.Vector3(0.05, 0.05, 0.05))}, uN:{value:plane.normal}, uD:{value:plane.constant}, uK:{value:k}};
+  cm.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uC, uH, uN; uniform float uD; uniform int uK;' + NOISE + CUTGLSL)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+vec3 dir=normalize(vW-cameraPosition); float den=dot(uN,dir); float t=abs(den)>1e-4 ? -(dot(uN,cameraPosition)+uD)/den : 0.0;
+vec3 P=cameraPosition+dir*t; diffuseColor.rgb=cutCol(P,(P-uC)/uH,uK);`);
+  };
+  cm.customProgramCacheKey = () => 'cutcap';
+  return cm;
+}
+const KIND_OF = {bone:20, muscle:21, brain:22, deep:22, lung:23, gut:24, organ:29, cart:25, cart2:25, art:26, vein:27, nerve:28, male:29, repro:29, uro:29, eye:29, kidney:5, heart:13, breast:29};
+function kindOf(p) { return p.g && CUTK[p.g] ? CUTK[p.g] : p.g === 'liver' ? 12 : KIND_OF[p.c] ?? 29; }
+// slice: one plane through a whole region (sella, neck, adrenals, pancreas), every structure it crosses shows a solid cut
+// face. axis 'sag' | 'cor' | 'ax', pos in cm, keep: +1 keeps the side with larger coordinates, -1 the smaller side
+const SLICES = [];
+export function setSlice(axis, pos, keep = -1) {
+  for (const c of SLICES.splice(0)) c.cap.parent?.remove(c.cap);
+  S.slice = axis ? {axis, pos, keep} : null;
+  if (!axis) { renderer.clippingPlanes = []; return; }
+  if (S.cut) setCut(null);
+  outline([]);
+  const i = {sag:0, ax:1, cor:2}[axis], n = [0, 0, 0]; n[i] = keep; const plane = new THREE.Plane(V3(n), -keep * pos);
+  renderer.clippingPlanes = [plane]; S.slicePlane = plane;
+  refreshSlice();
+}
+// caps for whatever is visible and crosses the plane (re-run after visibility changes)
+export function refreshSlice() {
+  for (const c of SLICES.splice(0)) c.cap.parent?.remove(c.cap);
+  if (!S.slice) return;
+  const plane = S.slicePlane, i = {sag:0, ax:1, cor:2}[S.slice.axis];
+  for (const p of S.parts) {
+    if (!p.mesh?.visible || p.c === 'skin' || p.c === 'csf' || p.c === 'nucleus') continue;
+    p.mesh.updateMatrixWorld(); const bb = new THREE.Box3().setFromObject(p.mesh, true);
+    if (bb.min.getComponent(i) > S.slice.pos || bb.max.getComponent(i) < S.slice.pos) continue;
+    const cap = new THREE.Mesh(p.mesh.geometry, capMat(p.mesh, plane, kindOf(p))); cap.raycast = () => {}; cap.renderOrder = 3; p.mesh.add(cap); SLICES.push({cap});
+  }
+}
 export function setCut(g, axis, toward) {
   for (const c of CUTS.splice(0)) { c.cap.parent?.remove(c.cap); c.p.cutPlane = null; for (const m of [c.p.mesh.material, c.p.mesh.userData.mat0]) if (m) { m.clippingPlanes = null; m.needsUpdate = true; } }
   S.cut = g && axis ? {g, axis} : null;
   if (!S.cut) return;
+  if (S.slice) setSlice(null);
   outline([]);   // the glow shell would show through the opening
   renderer.localClippingEnabled = true;
   const nrm = {cor:[0, 0, -1], sag:[-1, 0, 0], ax:[0, -1, 0]}[axis];
@@ -347,17 +424,7 @@ export function setCut(g, axis, toward) {
     const n = V3(nrm); if (n.dot(toward ? V3(toward) : new THREE.Vector3().subVectors(camera.position, c)) < 0) n.negate();
     n.negate(); const plane = new THREE.Plane(n, -n.dot(c));
     p.cutPlane = plane; const mat = p.mesh.material; mat.clippingPlanes = [plane]; mat.needsUpdate = true;
-    const cm = new THREE.MeshBasicMaterial({side:THREE.BackSide, clippingPlanes:[plane], toneMapped:false});
-    const u = {uC:{value:c}, uH:{value:h.max(new THREE.Vector3(0.05, 0.05, 0.05))}, uN:{value:n}, uD:{value:plane.constant}, uK:{value:CUTK[g] || 0}};
-    cm.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, u);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform vec3 uC, uH, uN; uniform float uD; uniform int uK;' + NOISE + CUTGLSL)
-        .replace('#include <color_fragment>', `#include <color_fragment>
-vec3 dir=normalize(vW-cameraPosition); float den=dot(uN,dir); float t=abs(den)>1e-4 ? -(dot(uN,cameraPosition)+uD)/den : 0.0;
-vec3 P=cameraPosition+dir*t; diffuseColor.rgb=cutCol(P,(P-uC)/uH,uK);`);
-    };
-    cm.customProgramCacheKey = () => 'cutcap';
+    const cm = capMat(p.mesh, plane, CUTK[g] || 0);
     const cap = new THREE.Mesh(p.mesh.geometry, cm); cap.raycast = () => {}; cap.renderOrder = 3; p.mesh.add(cap);
     CUTS.push({cap, p});
   }
@@ -565,4 +632,23 @@ function frame() {
   stepFlows(dt); stepHL(dt);
   controls.update(); emit('frame', dt);
   renderer.render(scene, camera);
+}
+
+// a point on the cut face of a part (centroid of its vertices near the slice plane), for callout labels
+export function sliceAnchor(name, axis, pos, lim) {
+  const i = {sag:0, ax:1, cor:2}[axis], out = new THREE.Vector3(), v = new THREE.Vector3(); let n = 0;
+  const list = name.startsWith('g:') ? (S.glands[name.slice(2)] || []).filter(p => !p.line && (!p.sex || p.sex === S.sex)) : S.parts.filter(p => p.n === name);
+  for (const p of list) {
+    if (!p.mesh) continue; p.mesh.updateMatrixWorld(); const a = p.mesh.geometry.attributes.position;
+    for (let k = 0; k < a.count; k += 1) {
+      v.fromBufferAttribute(a, k).applyMatrix4(p.mesh.matrixWorld);
+      if (Math.abs(v.getComponent(i) - pos) > 0.35) continue;
+      if (lim && (v.getComponent(lim[0]) < lim[1] || v.getComponent(lim[0]) > lim[2])) continue;
+      out.add(v); n++;
+    }
+  }
+  if (n) { out.multiplyScalar(1 / n); out.setComponent(i, pos); return out; }
+  // not crossing the plane: centre of the part
+  const bb = new THREE.Box3(); for (const p of list) if (p.mesh) bb.expandByObject(p.mesh);
+  return bb.isEmpty() ? null : bb.getCenter(out);
 }

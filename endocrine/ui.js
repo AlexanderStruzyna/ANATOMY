@@ -1,13 +1,13 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=6';
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=6';
-import {AXES, axisByKey} from './axes.js?v=6';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=6';
-import {TX, TX_CATS} from './tx.js?v=6';
-import {QB} from './qbank.js?v=6';
-import {IMG, GIMG} from './images.js?v=6';
-import {FX, mergeFX} from './casefx.js?v=6';
+import * as C from './core.js?v=7';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=7';
+import {AXES, axisByKey} from './axes.js?v=7';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=7';
+import {TX, TX_CATS} from './tx.js?v=7';
+import {QB} from './qbank.js?v=7';
+import {IMG, GIMG} from './images.js?v=7';
+import {FX, mergeFX} from './casefx.js?v=7';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -73,7 +73,7 @@ C.load(p => { $('#lbar').style.width = Math.round(p * 100) + '%'; }).catch(e => 
 // ---------------- views ----------------
 const VIEWS = [
   ['body', 'Whole body'], ['head', 'Hypothalamus + pituitary'], ['neck', 'Thyroid'], ['neckb', 'Parathyroids (back)'], ['chest', 'Thymus'],
-  ['adr', 'Adrenals (back)'], ['pan', 'Pancreas'], ['pelvis', 'Gonads'],
+  ['adr', 'Adrenals (back)'], ['pan', 'Pancreas'], ['pineal', 'Pineal (back)'], ['para', 'Paraganglia'], ['pelvis', 'Gonads'],
 ];
 // what stays on screen when a gland is shown on its own: the gland, its neighbours and the landmarks around it
 const SELLA = ['icaR', 'icaL', 'optR', 'optL', 'cn3R', 'cn3L', 'cn6R', 'cn6L', 'Optic chiasm', 'Right optic tract', 'Left optic tract', 'Sphenoid bone', 'Third ventricle', 'Right thalamus', 'Left thalamus', 'Midbrain', 'Pons', 'Corpus callosum', 'Mammillary bodies'];
@@ -89,6 +89,9 @@ const CTX = {
   heart:{g:['heart', 'thymus'], n:['Ascending aorta', 'Aortic arch', 'Superior vena cava', 'Descending aorta']}, lung:{g:['lung', 'heart'], n:['Trachea', 'Bronchi']},
   liver:{g:['liver', 'pancreas', 'duodenum', 'stomach'], n:['Gallbladder', 'Inferior vena cava']}, stomach:{g:['stomach', 'duodenum', 'pancreas'], n:['Spleen', 'Esophagus']}, duodenum:{g:['stomach', 'duodenum', 'pancreas']},
   breast:{g:['breast'], n:['Body of sternum', 'Manubrium']},
+  paraganglia:{g:['paraganglia', 'adrenal', 'kidney'], n:['Descending aorta', 'Inferior vena cava', 'Right common carotid artery', 'Left common carotid artery', 'Right internal jugular vein', 'Left internal jugular vein', 'Trachea', 'Thyroid cartilage', 'Fourth lumbar vertebra', 'Third lumbar vertebra']},
+  bone:{g:['parathyroid', 'kidney'], n:['Right femur', 'Left femur', 'Right hip bone', 'Left hip bone', 'Sacrum', 'Right humerus', 'Left humerus', 'Right tibia', 'Left tibia', 'First lumbar vertebra', 'Second lumbar vertebra', 'Third lumbar vertebra', 'Fourth lumbar vertebra', 'Fifth lumbar vertebra']},
+  gut:{g:['stomach', 'duodenum', 'pancreas', 'liver'], n:['Jejunum', 'Ileum', 'Colon', 'Rectum', 'Superior mesenteric artery', 'Superior mesenteric vein']},
 };
 function isoSpec(glands, extra = {}) {
   const o = {g:new Set(), n:new Set(extra.n || []), c:new Set(extra.c || [])};
@@ -132,17 +135,53 @@ function isolate(glands, outlineParts = [], extra = {}) {
   if (S.isoOn === false || !glands) { C.setIso(null, outlineParts); return; }
   C.setIso(isoSpec(glands, extra), outlineParts);
 }
-function glandParts(g) { return (S.glands[g] || []).filter(p => p.mesh && (!p.sex || p.sex === S.sex)); }
-const VIEWG = {head:'pituitary', neck:'thyroid', neckb:'parathyroid', chest:'thymus', adr:'adrenal', pan:'pancreas', pelvis:null};
+function glandParts(g) {
+  const l = (S.glands[g] || []).filter(p => p.mesh && (!p.sex || p.sex === S.sex));
+  return l.length || !GLANDS[g]?.focus ? l : S.parts.filter(p => p.mesh && GLANDS[g].focus.includes(p.n));
+}
+// atlas-style slice views: the model is sliced through a plane and the cut face labelled with callouts
+const SLICEV = {
+  sella:{n:'Sella (midline slice)', g:['hypothal', 'pituitary', 'pineal'], x:['Cerebrum', 'Cerebellum', 'Medulla oblongata', 'Frontal bone', 'Occipital bone', 'Ethmoid', 'Vomer', 'Atlas'], ax:'sag', pos:0.05, keep:-1, dir:[1, 0.06, 0.03], box:[[-1, 151.6, 8.2], [1, 156.4, 13.4]], pad:0.95,
+    calls:[['Anterior pituitary: GH, PRL, ACTH, TSH, FSH, LH', [0.05, 153.62, 11.66]], ['Posterior pituitary: ADH, oxytocin', [0.05, 153.66, 11.16]], ['Pituitary stalk', 'Pituitary stalk (infundibulum)'], ['Hypothalamus', [0.05, 155.1, 11.05]], ['Optic chiasm', 'Optic chiasm'], ['Mammillary body', 'Mammillary bodies'], ['Third ventricle', 'Third ventricle'], ['Sphenoid sinus (route for surgery)', [0.05, 152.1, 12.5]], ['Sella turcica (bony seat)', [0.05, 152.85, 11.4]], ['Midbrain', 'Midbrain'], ['Pons', 'Pons']],
+    info:'Midline (sagittal) slice through the sella turcica, the classic MRI view. The pituitary sits in the bony sella above the air-filled sphenoid sinus, which is how surgeons reach it (transsphenoidal surgery). The stalk climbs to the hypothalamus; the optic chiasm lies just above and in front, so a tumour growing up presses on it (bitemporal field loss). The posterior lobe is normally bright on T1 MRI (the "bright spot"), lost in diabetes insipidus.'},
+  pitcor:{n:'Pituitary (coronal slice)', g:['hypothal', 'pituitary'], x:['Cerebrum', 'Right temporal bone', 'Left temporal bone', 'Right lateral ventricle', 'Left lateral ventricle', 'Right superior hypophyseal artery (to the median eminence)', 'Left superior hypophyseal artery (to the median eminence)'], ax:'cor', pos:11.45, keep:-1, dir:[0, 0.06, 1], box:[[-3.2, 151.4, 10], [3.2, 156.2, 12]], pad:0.95,
+    calls:[['Pituitary gland', 'g:pituitary'], ['Pituitary stalk', 'Pituitary stalk (infundibulum)'], ['Optic chiasm', 'Optic chiasm'], ['Hypothalamus', 'Hypothalamus'], ['Right internal carotid (cavernous sinus)', 'Right internal carotid artery (cavernous and supraclinoid)'], ['Left internal carotid', 'Left internal carotid artery (cavernous and supraclinoid)'], ['CN III (sinus wall)', 'Right oculomotor nerve (lateral wall of the cavernous sinus)'], ['CN VI (inside the sinus)', 'Left abducens nerve (inside the cavernous sinus, beside the carotid)'], ['Cavernous sinus', [-1.45, 153.2, 11.45]], ['Sphenoid sinus', [0, 152.1, 11.45]], ['Temporal lobe', {p:'Cerebrum', lim:[0, -6, -3]}]],
+    info:'Coronal slice through the pituitary, as on a pituitary MRI. On each side lies the cavernous sinus holding the internal carotid artery and CN VI, with CN III, IV, V1 and V2 in its wall. A macroadenoma that invades the sinus (Knosp grade 3 to 4) wraps the carotid and cannot be fully removed; apoplexy can suddenly palsy CN III and VI. The chiasm sits above, separated by the suprasellar cistern.'},
+  neckax:{n:'Neck (cross-section)', g:['thyroid', 'parathyroid', 'paraganglia'], x:['Right sternocleidomastoid', 'Left sternocleidomastoid', 'Right sternothyroid', 'Left sternothyroid', 'Right sternohyoid', 'Left sternohyoid', 'First thoracic vertebra', 'Intervertebral disk of seventh cervical vertebra'], ax:'ax', pos:138.4, keep:-1, dir:[0, 1, 0.22], box:[[-4.6, 137.6, 6.5], [4.6, 138.5, 13]], pad:0.95,
+    calls:[['Right thyroid lobe', 'Right thyroid lobe'], ['Left thyroid lobe', 'Left thyroid lobe'], ['Isthmus (over rings 2 to 4)', 'Thyroid isthmus'], ['Trachea', 'Trachea'], ['Oesophagus', 'Esophagus'], ['Right common carotid', 'Right common carotid artery'], ['Right internal jugular', 'Right internal jugular vein'], ['Left recurrent laryngeal nerve', 'Left recurrent laryngeal nerve (and vagus)'], ['Inferior thyroid artery', 'Inferior thyroid artery'], ['Parathyroids (behind the lobes)', 'g:parathyroid'], ['Left internal jugular', 'Left internal jugular vein'], ['Left common carotid', 'Left common carotid artery']],
+    info:'Cross-section of the neck at the thyroid isthmus, as on a neck CT or ultrasound. The lobes wrap round the trachea; the recurrent laryngeal nerves run in the groove between trachea and oesophagus (at risk in thyroidectomy: hoarseness, or stridor if both are cut). The carotid sheath (carotid, jugular, vagus) lies just outside each lobe. Parathyroids sit behind the lobes, inside the fascia.'},
+  adrcor:{n:'Adrenals and kidneys (slice)', g:['adrenal', 'kidney'], x:['Spleen', 'Liver', 'Right twelfth rib', 'Left twelfth rib', 'Right eleventh rib', 'Left eleventh rib', 'Second lumbar vertebra', 'Tenth thoracic vertebra'], ax:'cor', pos:7.1, keep:-1, dir:[0, 0.05, 1], box:[[-10, 99.5, 4], [9, 115, 9]], pad:0.9,
+    calls:[['Right adrenal: cortex round the medulla', 'Right adrenal gland'], ['Left adrenal', 'Left adrenal gland'], ['Right kidney: cortex, pyramids, sinus', 'Right kidney'], ['Left kidney (renin, EPO, calcitriol)', 'Left kidney'], ['Aorta', 'Descending aorta'], ['Liver (bare area)', 'Liver'], ['Spleen', 'Spleen'], ['T12 vertebra', 'Twelfth thoracic vertebra'], ['12th rib', 'Left twelfth rib'], ['Right adrenal vein (to the IVC)', 'Right adrenal vein (to the IVC)']],
+    info:'Coronal slice through the back of the abdomen. Each adrenal caps the upper pole of its kidney inside the renal (Gerota) fascia: the right is pyramid-shaped and tucked behind the IVC, the left is crescent-shaped beside the aorta. On the cut face the yellow cortex wraps the grey-red medulla. The kidney shows its cortex, striped pyramids and the fat of the sinus.'},
+  panax:{n:'Pancreas (cross-section)', g:['pancreas', 'duodenum', 'kidney'], x:['Liver', 'Gallbladder', 'Right renal artery', 'Left renal artery', 'Left renal vein', 'Superior mesenteric artery', 'Superior mesenteric vein', 'Inferior vena cava', 'Descending aorta', 'First lumbar vertebra'], ax:'ax', pos:106.2, keep:-1, dir:[0, 1, 0.55], box:[[-11, 102, 4], [9, 106.5, 18]], pad:0.9,
+    calls:[['Pancreatic head', {p:'Pancreas', lim:[0, -6, -1.8]}], ['Pancreatic body and tail', {p:'Pancreas', lim:[0, 0.5, 7]}], ['Pancreatic duct (Wirsung)', 'Pancreatic duct'], ['Common bile duct', 'Common bile duct (through the pancreatic head to the ampulla of Vater)'], ['Superior mesenteric artery', 'Superior mesenteric artery'], ['Superior mesenteric vein', 'Superior mesenteric vein'], ['Aorta', 'Descending aorta'], ['IVC', 'Inferior vena cava'], ['Left renal vein (under the SMA)', 'Left renal vein'], ['Duodenum', 'Duodenum'], ['Gallbladder', 'Gallbladder'], ['Liver', 'Liver'], ['Right kidney', 'Right kidney'], ['L1 vertebra', 'First lumbar vertebra']],
+    info:'Cross-section at the level of the pancreas, as on an abdominal CT. The head sits in the C of the duodenum with the bile duct running through it; the neck lies in front of the superior mesenteric vessels; the body and tail run left towards the spleen. The left renal vein passes between the SMA and the aorta (nutcracker). A head tumour blocks the bile duct (painless jaundice); encasement of the SMA makes it unresectable.'},
+};
+const VIEWG = {head:'pituitary', neck:'thyroid', neckb:'parathyroid', chest:'thymus', adr:'adrenal', pan:'pancreas', pineal:'pineal', para:'paraganglia', pelvis:null};
+function clearSlice() { if (S.slice) C.setSlice(null); UI.calls = null; for (const b of $$('#slices .btn')) b.setAttribute('aria-pressed', false); }
+function setSliceView(k) {
+  const d = SLICEV[k]; if (!d) return;
+  if (S.cut) cutGland(null);
+  for (const b of $$('#views .btn')) b.setAttribute('aria-pressed', false);
+  for (const b of $$('#slices .btn')) b.setAttribute('aria-pressed', b.dataset.v === k);
+  UI.view = 's:' + k; UI.finds = null; UI.gland = null;
+  C.setIso(isoSpec(d.g, {n:d.x}), []);
+  C.setSlice(d.ax, d.pos, d.keep);
+  UI.calls = d.calls.map(([t, r]) => { const p = Array.isArray(r) ? new C.THREE.Vector3(...r) : C.sliceAnchor(typeof r === 'string' ? r : r.p, d.ax, d.pos, r.lim); return p && {t, p}; }).filter(Boolean);
+  C.frameBox(d.box[0], d.box[1], d.dir, d.pad);
+  look('<b>' + esc(d.n) + '</b>: ' + esc(d.info) + '<br><span class="small">Drag to turn it; tap a structure for its card. Pick a view or ↺ Normal to close the slice.</span>');
+}
 function setView(v, instant) {
   if (S.cut) cutGland(null);
+  clearSlice();
   for (const b of $$('#views .btn')) b.setAttribute('aria-pressed', b.dataset.v === v);
   UI.view = v; UI.finds = null;
   if (v === 'body') { C.setIso(null); return C.frameBox([-28, 40, -10], [28, 172, 25], [0.15, 0.08, 1], 0.95); }
-  const map = {head:['hypothal', [0.55, 0.12, 1], 2.2], neck:['thyroid', [0.12, 0.05, 1], 1.8], neckb:['parathyroid', [0.2, 0.05, -1], 2.2], chest:['thymus', [0, 0.05, 1], 1.6], adr:['adrenal', [0, 0.15, -1], 1.5], pan:['pancreas', [0, 0.35, 1], 1.4], pelvis:[S.sex === 'm' ? 'testis' : 'ovary', [0, 0.25, 1], 2.4]};
+  const map = {head:['hypothal', [0.55, 0.12, 1], 2.2], neck:['thyroid', [0.12, 0.05, 1], 1.8], neckb:['parathyroid', [0.2, 0.05, -1], 2.2], chest:['thymus', [0, 0.05, 1], 1.6], adr:['adrenal', [0, 0.15, -1], 1.5], pan:['pancreas', [0, 0.35, 1], 1.4], pineal:['pineal', [0.25, 0.35, -1], 4.5], para:['paraganglia', [0.25, 0.1, 1], 6.5], pelvis:[S.sex === 'm' ? 'testis' : 'ovary', [0, 0.25, 1], 2.4]};
   const [g, dir, pad] = map[v]; let parts = glandParts(g);
   if (v === 'head') parts = [...parts, ...glandParts('pituitary')];
   if (v === 'pelvis' && S.sex === 'f') parts = [...parts, ...glandParts('uterus')];
+  if (v === 'para') { parts = parts.filter(p => p.n.includes('Zuckerkandl')); UI.calls = [['Organ of Zuckerkandl (paraganglion)', [1.3, 97.6, 12.9]], ['Aorta', [0.9, 99.5, 12.4]], ['Inferior vena cava', [-1.5, 99.5, 12.4]], ['Left kidney', [5.2, 103, 8.5]]].map(([t, q]) => ({t, p:new C.THREE.Vector3(...q)})); }
   isolate([g], parts.filter(p => !p.line).map(p => ({mesh:p.mesh, col:CYAN})));
   C.frameParts(parts, dir, pad);
 }
@@ -150,13 +189,15 @@ let skinMode = 2;
 function buildViews() {
   const vb = $('#views');
   for (const [k, n] of VIEWS) { const b = document.createElement('button'); b.className = 'btn'; b.dataset.v = k; b.textContent = n; b.onclick = () => setView(k); vb.appendChild(b); }
+  const sb = $('#slices');
+  if (sb) for (const [k, d] of Object.entries(SLICEV)) { const b = document.createElement('button'); b.className = 'btn'; b.dataset.v = k; b.textContent = d.n; b.onclick = () => setSliceView(k); sb.appendChild(b); }
   const tb = $('#tools');
   tb.innerHTML = `<span class="lab">Show</span><button class="btn" id="bskin">Skin: off</button><button class="btn" id="bsex">♂ Male</button><button class="btn" id="blab" aria-pressed="true">Labels</button><button class="btn" id="biso" aria-pressed="true" title="Views, taps and cases show the structure on its own with its neighbours">🔍 Isolate</button><button class="btn" id="bctx" title="When isolated: hide everything else, or keep it as faint glass">Surroundings: hidden</button><button class="btn" id="bnuc" aria-pressed="false">Hypothalamic nuclei</button><button class="btn" id="bcut" aria-pressed="false" title="Slice the gland in view open to see its inside">✂ Cut open</button><button class="btn" id="bclr">Clear streams</button><button class="btn" id="bnorm">↺ Normal</button>`;
   $('#bskin').onclick = () => { skinMode = (skinMode + 2) % 3; C.setSee(skinMode); $('#bskin').textContent = 'Skin: ' + ['on', 'see-through', 'off'][skinMode]; };
   $('#bsex').onclick = () => setSex(S.sex === 'm' ? 'f' : 'm');
   $('#blab').onclick = () => { S.labelsOn = !S.labelsOn; $('#blab').setAttribute('aria-pressed', S.labelsOn); };
-  $('#biso').onclick = () => { S.isoOn = S.isoOn === false; $('#biso').setAttribute('aria-pressed', S.isoOn); reIso(); };
-  $('#bctx').onclick = () => { S.isoMode = S.isoMode === 'ghost' ? 'hide' : 'ghost'; $('#bctx').textContent = 'Surroundings: ' + (S.isoMode === 'ghost' ? 'faint' : 'hidden'); if (S.iso) { S.iso.mode = S.isoMode; C.applyLayers(); } };
+  $('#biso').onclick = () => { S.isoOn = S.isoOn === false; $('#biso').setAttribute('aria-pressed', S.isoOn); if (UI.view?.startsWith('s:')) { if (S.isoOn) setSliceView(UI.view.slice(2)); else { C.setIso(null); C.refreshSlice(); } return; } reIso(); };
+  $('#bctx').onclick = () => { S.isoMode = S.isoMode === 'ghost' ? 'hide' : 'ghost'; $('#bctx').textContent = 'Surroundings: ' + (S.isoMode === 'ghost' ? 'faint' : 'hidden'); if (S.iso) { S.iso.mode = S.isoMode; C.applyLayers(); C.refreshSlice(); } };
   $('#bnuc').onclick = () => { const v = !S.nucleiOn; C.showNuclei(v); $('#bnuc').setAttribute('aria-pressed', v); if (v) { setView('head'); look('<b>Hypothalamic nuclei</b>: tap a coloured bead. The hypothalamus is see-through while they are shown.'); } };
   $('#bcut').onclick = () => nextCut(UI.gland || UI.cutG || (UI.view && (VIEWG[UI.view] || (UI.view === 'pelvis' ? (S.sex === 'm' ? 'testis' : 'ovary') : null))) || (UI.caseId && caseGlands(caseById(UI.caseId)).find(g => CUT_LEG[g])));
   $('#bclr').onclick = () => { C.clearFlows(); C.highlight([]); };
@@ -166,11 +207,12 @@ function buildViews() {
 function reIso() {
   if (UI.caseId && UI.caseView) return caseView(caseById(UI.caseId), true);
   if (UI.gland) return openGlandIso(UI.gland, UI.glandPart);
+  if (UI.view?.startsWith('s:')) return setSliceView(UI.view.slice(2));
   if (UI.view && UI.view !== 'body') return setView(UI.view);
   C.setIso(null);
 }
 function setSex(s) { C.setSex(s); $('#bsex').textContent = s === 'm' ? '♂ Male' : '♀ Female'; buildExploreList(); }
-function resetAll() { if (S.cut) cutGland(null); C.clearFlows(); C.highlight([]); C.setState({}); C.setIso(null); UI.finds = null; UI.caseView = false; UI.gland = null; UI.caseId = null; UI.vit = null; document.body.classList.remove('case'); $('#key').innerHTML = ''; for (const b of $$('#cases-list .btn')) b.setAttribute('aria-pressed', false); }
+function resetAll() { if (S.cut) cutGland(null); clearSlice(); C.clearFlows(); C.highlight([]); C.setState({}); C.setIso(null); UI.finds = null; UI.caseView = false; UI.gland = null; UI.caseId = null; UI.vit = null; document.body.classList.remove('case'); $('#key').innerHTML = ''; for (const b of $$('#cases-list .btn')) b.setAttribute('aria-pressed', false); }
 
 // ---------------- labels ----------------
 const LBL = [['hypothal', 'Hypothalamus'], ['pituitary', 'Pituitary'], ['pineal', 'Pineal'], ['thyroid', 'Thyroid'], ['parathyroid', 'Parathyroids'], ['thymus', 'Thymus'], ['adrenal', 'Adrenals'], ['pancreas', 'Pancreas'], ['testis', 'Testes'], ['ovary', 'Ovaries']];
@@ -180,10 +222,10 @@ C.on('frame', () => {
   const finds = UI.finds || [];
   for (const [g, n] of LBL) {
     let el = labEls[g]; if (!el) { el = labEls[g] = document.createElement('div'); el.className = 'lbl'; el.textContent = n; host.appendChild(el); }
-    const parts = glandParts(g).filter(p => p.mesh.visible && p.c !== 'nucleus');
-    if (!S.labelsOn || !parts.length || finds.length) { el.style.display = 'none'; continue; }
-    // pick the part nearest the screen centre so paired glands get one label
-    const p = parts[0], pt = C.project(p.mesh.getWorldPosition(new C.THREE.Vector3()));
+    const parts = glandParts(g).filter(p => p.mesh.visible && p.c !== 'nucleus' && !p.line);
+    if (!S.labelsOn || !parts.length || finds.length || UI.calls) { el.style.display = 'none'; continue; }
+    const p = parts[0]; if (!p.ctr) { p.mesh.updateMatrixWorld(); p.ctr = new C.THREE.Box3().setFromObject(p.mesh, true).getCenter(new C.THREE.Vector3()); }
+    const pt = C.project(p.ctr);
     if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > stage.clientWidth || pt[1] > stage.clientHeight) { el.style.display = 'none'; continue; }
     el.style.display = 'block'; shown.push([el, pt[0], pt[1] - 22]);
   }
@@ -197,6 +239,7 @@ C.on('frame', () => {
     if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > stage.clientWidth || pt[1] > stage.clientHeight) { el.style.display = 'none'; return; }
     el.style.display = 'block'; shown.push([el, pt[0], pt[1] - 26]);
   });
+  drawCalls();
   // nudge labels apart so neighbours (hypothalamus and pineal, adrenals and pancreas) stay readable
   shown.sort((a, b) => a[2] - b[2]);
   let side = 1;
@@ -204,6 +247,35 @@ C.on('frame', () => {
   for (let i = 0; i < shown.length; i++) if (hit(i)) { const a = shown[i], x0 = a[1], y0 = a[2], dy = a[0].offsetHeight + 4; a[2] = y0 + dy; if (!hit(i)) continue; side = -side; for (let k = 1; k <= 4 && hit(i); k++) { a[1] = x0 + side * k * (a[0].offsetWidth * 0.55 + 6); a[2] = y0; } }
   for (const [el, x, y] of shown) el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
 });
+
+// callouts for slice views: labels stacked in columns at the sides, each with a leader line to its spot on the cut face
+const callEls = [];
+function drawCalls() {
+  const host = $('#labels'); let svg = host.querySelector('svg.calls');
+  if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'calls'); host.appendChild(svg); }
+  const calls = (S.labelsOn && UI.calls) || [];
+  callEls.forEach((el, i) => { if (i >= calls.length) el.style.display = 'none'; });
+  if (!calls.length) { if (svg.innerHTML) svg.innerHTML = ''; return; }
+  const W = stage.clientWidth, H = stage.clientHeight, M = 6, cols = [[], []];
+  calls.forEach((c, i) => {
+    let el = callEls[i]; if (!el) { el = callEls[i] = document.createElement('div'); el.className = 'lbl call'; host.appendChild(el); }
+    if (el.textContent !== c.t) el.textContent = c.t;
+    const pt = C.project(c.p); if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > W || pt[1] > H) { el.style.display = 'none'; return; }
+    el.style.display = 'block'; cols[pt[0] < W / 2 ? 0 : 1].push({el, pt, h:el.offsetHeight, w:el.offsetWidth});
+  });
+  let lines = '';
+  cols.forEach((col, side) => {
+    col.sort((a, b) => a.pt[1] - b.pt[1]);
+    let y = 4; for (const c of col) { c.y = Math.max(y, c.pt[1] - c.h / 2); y = c.y + c.h + 3; }
+    let over = y - H; for (let i = col.length - 1; i >= 0 && over > 0; i--) { const c = col[i], lim = i === col.length - 1 ? H - c.h - 2 : col[i + 1].y - c.h - 3; if (c.y > lim) c.y = Math.max(2, lim); }
+    for (const c of col) {
+      const x = side ? W - M - c.w : M; c.el.style.transform = `translate(${x}px,${c.y}px)`;
+      const lx = side ? x : x + c.w, ly = c.y + c.h / 2;
+      lines += `<polyline points="${lx},${ly} ${lx + (side ? -8 : 8)},${ly} ${c.pt[0]},${c.pt[1]}"/><circle cx="${c.pt[0]}" cy="${c.pt[1]}" r="2.6"/>`;
+    }
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = lines;
+}
 
 // ---------------- Explore ----------------
 const PART_INFO = {
@@ -284,8 +356,9 @@ C.on('pick', hit => {
   if (!UI.caseId && S.iso) C.outline([{mesh:p.mesh, col:CYAN}]);
 });
 function bestView(g) {
-  const d = GLANDS[g], parts = glandParts(g);
-  C.frameParts(parts, d.view || [0, 0, 1], d.close ? 3.0 : g === 'liver' || g === 'heart' || g === 'lung' ? 1.2 : 1.6);
+  const d = GLANDS[g]; let parts = glandParts(g);
+  if (g === 'paraganglia') parts = parts.filter(p => p.n.includes('Zuckerkandl'));
+  C.frameParts(parts, d.view || [0, 0, 1], g === 'paraganglia' ? 8 : d.close ? 3.0 : g === 'liver' || g === 'heart' || g === 'lung' ? 1.2 : 1.6);
 }
 function imgHTML(keys) {
   return (keys || []).filter(k => IMG[k]).map(k => { const i = IMG[k]; return `<figure class="cimg"><img src="${i.src}" alt="${esc(i.cap)}" loading="lazy"><figcaption>${esc(i.cap)}. <a href="${i.page}" target="_blank" rel="noopener">${esc(i.credit)}</a></figcaption></figure>`; }).join('');
@@ -316,17 +389,21 @@ function openGland(g, sub, part, fly = true) {
   const cv = eb.querySelector('canvas.micro'); if (cv) requestAnimationFrame(() => drawMicro(cv, cv.dataset.m));
   eb.querySelector('#gflow').onclick = () => { C.clearFlows(); for (const h of d.h) flowHormone(h, true); };
   eb.querySelector('#gview').onclick = () => bestView(g);
-  eb.querySelector('#giso').onclick = () => { S.isoOn = true; $('#biso').setAttribute('aria-pressed', true); openGlandIso(g, part); bestView(g); };
+  eb.querySelector('#giso').onclick = () => { clearSlice(); S.isoOn = true; $('#biso').setAttribute('aria-pressed', true); openGlandIso(g, part); bestView(g); };
   if (eb.querySelector('#gcut')) eb.querySelector('#gcut').onclick = () => nextCut(g);
   if (S.cut && S.cut.g !== g) cutGland(null);
   eb.querySelector('#gall').onclick = () => { UI.gland = null; C.setIso(null); };
   C.highlight(part ? [part] : glandParts(g));
+  const inSlice = UI.view?.startsWith('s:');
+  if (inSlice && fly) clearSlice();
+  if (inSlice && !fly) return;   // tapped on a slice view: show the card, keep the slice
   if (fly || !UI.caseId) { UI.gland = g; UI.glandPart = part; if (!UI.caseId) openGlandIso(g, part); }
   if (fly) bestView(g);
 }
 function openGlandIso(g, part) {
   if (UI.caseId) return;
   UI.view = null; UI.finds = null;
+  if (!glandParts(g).length && !CTX[g]) { C.setIso(null); return; }
   const ps = part && !part.line ? [part] : glandParts(g).filter(p => !p.line);
   isolate([g], ps.map(p => ({mesh:p.mesh, col:CYAN})));
 }
@@ -463,7 +540,7 @@ function buildCases() {
   };
   $('#cs').oninput = () => draw($('#cs').value.trim().toLowerCase()); draw('');
 }
-function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cutGland(null);
+function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
   const c = caseById(id); if (!c) return; UI.caseId = id;
   if (c.sex && c.sex !== S.sex) setSex(c.sex); else if (!c.sex && (c.st?.testis) && S.sex !== 'm') setSex('m');
   C.setState(c.st || {}); C.clearFlows(); UI.vit = {...c.v}; document.body.classList.add('case');

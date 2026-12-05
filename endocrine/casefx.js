@@ -1,3 +1,4 @@
+import {FX3} from './cases3.js?v=7';
 // Case views: what each case changes on the model beyond the gland itself, what to isolate, and the labels that point
 // at each finding. Merged into the case's state (st) when it loads. hl = other structures the disease reaches
 // (outlined in red, labelled from hlLab); lesions = masses on any structure; lab on a mass = its label on the model.
@@ -46,6 +47,7 @@ export const FX = {
   hypog:{find:{testis:'Small testes'}},
   meno:{find:{ovary:'Small ovaries, no follicles left'}},
 };
+Object.assign(FX, FX3);
 // deep merge (objects merge, arrays of objects merge item by item, everything else replaces)
 export function mergeFX(a, b) {
   if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => b[i] && typeof x === 'object' && typeof b[i] === 'object' ? mergeFX(x, b[i]) : x).concat(b.slice(a.length));
