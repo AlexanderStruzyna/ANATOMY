@@ -1,0 +1,48 @@
+
+// ---- mesh unpacker for the ANATOMY simulators (tools/meshpack.mjs makes the .mpk files) ----
+// An .mpk file is a gzipped, meshopt-coded copy of a simulator's .bin model, about half the size. unpackMesh() rebuilds
+// a buffer with exactly the .bin layout (same parts, vertex order, triangle order and attributes), so the simulator's
+// own parser reads it unchanged. Positions keep 14 of their 16 bits per part (error under 1/30000 of the part's size).
+export async function unpackMesh(url, onProgress, expectLen) {
+  if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return null;
+  const res = await fetch(url);
+  if (!res.ok || /html|text/.test(res.headers.get('content-type') || '')) return null;
+  const total = +res.headers.get('x-mpk-size') || +res.headers.get('content-length') || 0;
+  const rd = res.body.getReader(), chunks = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; if (onProgress && total) onProgress(Math.min(0.95, got / total)); }
+  const gz = new Uint8Array(got); { let o = 0; for (const c of chunks) { gz.set(c, o); o += c.length; } }
+  const src = new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  await MeshoptDecoder.ready;
+  const H = new DataView(src.buffer, src.byteOffset, src.byteLength); let p = 0;
+  const u32 = () => { const v = H.getUint32(p, true); p += 4; return v; };
+  if (u32() !== 0x314b504d) throw new Error('not a mesh pack');
+  const layout = u32(), n = u32(), len = u32();
+  if (expectLen && len !== expectLen) throw new Error('mesh pack size ' + len + ' != ' + expectLen);
+  const out = new Uint8Array(len), dv = new DataView(out.buffer); let off = 0;
+  const blob = (l) => { const b = src.subarray(p, p + l); p += (l + 3) & ~3; return b; };
+  for (let k = 0; k < n; k++) {
+    const v = u32(), t = u32(), a = u32(), w = u32(), drop = u32(), lI = u32(), lV = u32(), lP = u32(), lR = u32(), lA = u32();
+    const bI = blob(lI), bV = blob(lV), bP = blob(lP), bR = blob(lR), bA = blob(lA);
+    const order = new Uint32Array(v); MeshoptDecoder.decodeIndexSequence(new Uint8Array(order.buffer), v, 4, bP);
+    const vb = new Uint16Array(v * 4); MeshoptDecoder.decodeVertexBuffer(new Uint8Array(vb.buffer), v, 8, bV);
+    const ix = new Uint32Array(t * 3); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(ix.buffer), t * 3, 4, bI);
+    // positions back to their original slots
+    const half = drop ? 1 << (drop - 1) : 0, q = new Uint16Array(v * 3);
+    for (let i = 0; i < v; i++) { const o = order[i] * 3; q[o] = (vb[i*4] << drop) | half; q[o+1] = (vb[i*4+1] << drop) | half; q[o+2] = (vb[i*4+2] << drop) | half; }
+    out.set(new Uint8Array(q.buffer), off); off += v * 6; if (layout === 2) off = (off + 3) & ~3;
+    // triangles: undo the codec's corner rotation, then map back to the original vertex numbers
+    for (let i = 0; i < t; i++) {
+      const r = lR ? (bR[i >> 2] >> ((i & 3) * 2)) & 3 : 0;
+      let x = ix[i*3], y = ix[i*3+1], z = ix[i*3+2];
+      if (r === 1) { const s = x; x = y; y = z; z = s; } else if (r === 2) { const s = z; z = y; y = x; x = s; }
+      x = order[x]; y = order[y]; z = order[z];
+      if (w) { dv.setUint32(off, x, true); dv.setUint32(off + 4, y, true); dv.setUint32(off + 8, z, true); off += 12; }
+      else { dv.setUint16(off, x, true); dv.setUint16(off + 2, y, true); dv.setUint16(off + 4, z, true); off += 6; }
+    }
+    if (layout === 2) off = (off + 3) & ~3;
+    if (a) { out.set(bA, off); off += v * a; if (layout === 1 && off % 2) off++; if (layout === 2) off = (off + 3) & ~3; }
+  }
+  if (off !== len) throw new Error('mesh pack layout mismatch ' + off + ' != ' + len);
+  if (onProgress) onProgress(1);
+  return out.buffer;
+}

@@ -341,6 +341,8 @@ export async function init(stage, onProgress) {
   return {meta, lmk};
 }
 async function fetchBin(onProgress, expect) {
+  // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
+  try { const b = await (await import('./meshpack.js')).unpackMesh('lungs.mpk?v=1', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
     const res = await fetch('lungs.bin?v=1');
     const ct = res.headers.get('content-type') || '';
