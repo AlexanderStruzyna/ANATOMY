@@ -3,7 +3,7 @@
 // from each gland to its targets. Case states change the glands (enlarged, shrunken, overactive glow, underactive grey,
 // nodules, tumours, bleeding) so the disease is visible on the model.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=6';
+import {OrbitControls} from './OrbitControls.js?v=7';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -98,7 +98,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=7').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -136,7 +136,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js')).unpackMesh('endo.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=7')).unpackMesh('endo.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
