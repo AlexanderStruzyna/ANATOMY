@@ -217,14 +217,23 @@ export async function unpackMesh(url, onProgress, expectLen) {
   const blob = (l) => { const b = src.subarray(p, p + l); p += (l + 3) & ~3; return b; };
   for (let k = 0; k < n; k++) {
     const v = u32(), t = u32(), a = u32(), w = u32(), drop = u32(), lI = u32(), lV = u32(), lP = u32(), lR = u32(), lA = u32();
+    let lo = null, sc = null;   // layout 3: float32 positions quantised to 16 bits over the part's box
+    if (layout === 3) { lo = [H.getFloat32(p, true), H.getFloat32(p + 4, true), H.getFloat32(p + 8, true)]; sc = [H.getFloat32(p + 12, true), H.getFloat32(p + 16, true), H.getFloat32(p + 20, true)]; p += 24; }
     const bI = blob(lI), bV = blob(lV), bP = blob(lP), bR = blob(lR), bA = blob(lA);
     const order = new Uint32Array(v); MeshoptDecoder.decodeIndexSequence(new Uint8Array(order.buffer), v, 4, bP);
     const vb = new Uint16Array(v * 4); MeshoptDecoder.decodeVertexBuffer(new Uint8Array(vb.buffer), v, 8, bV);
     const ix = new Uint32Array(t * 3); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(ix.buffer), t * 3, 4, bI);
     // positions back to their original slots
-    const half = drop ? 1 << (drop - 1) : 0, q = new Uint16Array(v * 3);
-    for (let i = 0; i < v; i++) { const o = order[i] * 3; q[o] = (vb[i*4] << drop) | half; q[o+1] = (vb[i*4+1] << drop) | half; q[o+2] = (vb[i*4+2] << drop) | half; }
-    out.set(new Uint8Array(q.buffer), off); off += v * 6; if (layout === 2) off = (off + 3) & ~3;
+    const half = drop ? 1 << (drop - 1) : 0;
+    if (layout === 3) {
+      const f = new Float32Array(v * 3);
+      for (let i = 0; i < v; i++) { const o = order[i] * 3; for (let j = 0; j < 3; j++) f[o + j] = lo[j] + vb[i*4+j] * sc[j]; }
+      out.set(new Uint8Array(f.buffer), off); off += v * 12;
+    } else {
+      const q = new Uint16Array(v * 3);
+      for (let i = 0; i < v; i++) { const o = order[i] * 3; q[o] = (vb[i*4] << drop) | half; q[o+1] = (vb[i*4+1] << drop) | half; q[o+2] = (vb[i*4+2] << drop) | half; }
+      out.set(new Uint8Array(q.buffer), off); off += v * 6; if (layout === 2) off = (off + 3) & ~3;
+    }
     // triangles: undo the codec's corner rotation, then map back to the original vertex numbers
     for (let i = 0; i < t; i++) {
       const r = lR ? (bR[i >> 2] >> ((i & 3) * 2)) & 3 : 0;
