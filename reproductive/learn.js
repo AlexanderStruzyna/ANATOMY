@@ -77,18 +77,20 @@ const GAH = [
   ['Oestradiol (+ antiandrogen)', 'Body hair thinner (facial hair persists)', '6–12 months', '3 years or more'], ['Oestradiol (+ antiandrogen)', 'Voice', 'No change', '(voice therapy)'],
 ];
 
+// atlas pictures present in img/atlas (update when adding files)
+const HAVE = new Set(['early', 'fetal20', 'hsg', 'mammoD', 'mammoF', 'testisUS']);
 const table = (head, rows) => `<div style="overflow-x:auto"><table class="hd"><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
 
 export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
   const S = C.S;
   const show = (id, sex) => { if (innerWidth < 900) document.body.classList.remove('drawer'); if (sex && S.sex !== sex) setSex(sex); setTimeout(() => UI.showPart(id), sex && S.sex !== sex ? 200 : 0); };
   const gal = (items, attr) => `<div class="agrid">${items.map(a => `<button class="athumb" ${attr}="${esc(a.key)}" title="${esc(a.n)}"><img src="${esc(a.src)}" alt="${esc(a.n)}" loading="lazy" onerror="this.parentNode.remove()"><span>${esc(a.n)}</span></button>`).join('')}</div>`;
-  const atlas = ATLAS.map(a => ({...a, key:a.k, src:`img/atlas/${a.k}.jpg`}));
+  const atlas = ATLAS.filter(a => HAVE.has(a.k)).map(a => ({...a, key:a.k, src:`img/atlas/${a.k}.jpg`}));
   const caseImgs = CASES.filter(c => IMG[c.id]).map(c => ({key:c.id, n:c.n, src:IMG[c.id].src, g:c.g}));
   const groups = [...new Set(caseImgs.map(c => c.g))];
   host.innerHTML = `<p class="small">Real images and reference tables. Tap any picture to open it in a movable window, and "Show" to see the structure on the model.</p>
   <details class="grp" open><summary>Imaging atlas</summary>${gal(atlas.filter(a => a.g === 'Imaging'), 'data-a')}</details>
-  <details class="grp"><summary>Histology atlas (normal)</summary>${gal(atlas.filter(a => a.g === 'Histology'), 'data-a')}</details>
+  ${atlas.some(a => a.g === 'Histology') ? `<details class="grp"><summary>Histology atlas (normal)</summary>${gal(atlas.filter(a => a.g === 'Histology'), 'data-a')}</details>` : ''}
   <details class="grp"><summary>Clinical images from the cases (${caseImgs.length})</summary>${groups.map(g => `<p class="small" style="margin:8px 0 2px"><b>${esc(g)}</b></p>${gal(caseImgs.filter(c => c.g === g), 'data-ci')}`).join('')}</details>
   <details class="grp"><summary>How sex develops, and male–female homologues</summary>
     <p>Until about 6 weeks every embryo has the same <b>bipotential gonads</b>, <b>both duct systems</b> (Wolffian and Müllerian) and the same external <b>genital tubercle, folds and swellings</b>.</p>
