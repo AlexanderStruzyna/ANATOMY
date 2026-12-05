@@ -172,19 +172,24 @@ function resize() {
 // ---------------- loading ----------------
 export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
-  let res = null;
-  try { res = await fetch('vasc.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
-  if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-    onProgress(0.2); const b64 = (await import('./vascbin.js?v=2')).default; onProgress(0.6);
-    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+  let buf = null;
+  // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
+  try { buf = await (await import('./meshpack.js')).unpackMesh('vasc.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  if (!buf) {
+    let res = null;
+    try { res = await fetch('vasc.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
+      onProgress(0.2); const b64 = (await import('./vascbin.js?v=2')).default; onProgress(0.6);
+      const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+    }
+    const total = +res.headers.get('content-length') || 4355624;
+    if (res.body && res.body.getReader) {
+      const rd = res.body.getReader(), chunks = []; let got = 0;
+      for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
+      buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
+    } else buf = await res.arrayBuffer();
   }
-  const total = +res.headers.get('content-length') || 4355624; let buf;
-  if (res.body && res.body.getReader) {
-    const rd = res.body.getReader(), chunks = []; let got = 0;
-    for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
-    buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
-  } else buf = await res.arrayBuffer();
   const VJ = await (await fetch('vessels.json?v=2')).json();
   let off = 0;
   for (const p of meta.parts) {

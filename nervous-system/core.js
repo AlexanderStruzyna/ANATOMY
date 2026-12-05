@@ -108,19 +108,24 @@ function resize() {
 // ---------------- loading ----------------
 export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=7')).json(); S.meta = meta;
-  let res = null;
-  try { res = await fetch('ns.bin?v=7'); if (!res.ok) res = null; } catch (e) { res = null; }
-  if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-    onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
-    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+  let buf = null;
+  // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
+  try { buf = await (await import('./meshpack.js')).unpackMesh('ns.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  if (!buf) {
+    let res = null;
+    try { res = await fetch('ns.bin?v=7'); if (!res.ok) res = null; } catch (e) { res = null; }
+    if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
+      onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
+      const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+    }
+    const total = +res.headers.get('content-length') || 10237888;
+    if (res.body && res.body.getReader) {
+      const rd = res.body.getReader(), chunks = []; let got = 0;
+      for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.95, got / total)); }
+      buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
+    } else buf = await res.arrayBuffer();
   }
-  const total = +res.headers.get('content-length') || 10237888; let buf;
-  if (res.body && res.body.getReader) {
-    const rd = res.body.getReader(), chunks = []; let got = 0;
-    for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.95, got / total)); }
-    buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
-  } else buf = await res.arrayBuffer();
   let off = 0;
   for (const p of meta.parts) {
     const q = new Uint16Array(buf, off, p.v * 3); off += p.v * 6;
