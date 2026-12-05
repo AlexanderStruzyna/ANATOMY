@@ -361,5 +361,43 @@ Object.assign(IMG, {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12527553"
  }
 });
+Object.assign(IMG, {
+ "vaginitis": {
+  "src": "img/vaginitis.jpg",
+  "cap": "Clue cells: vaginal epithelial cells coated with bacteria (bacterial vaginosis)",
+  "credit": "CDC/ M. Rein, Wikimedia Commons, Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Clue_cells_-_CDC_PHIL_3720.jpg"
+ },
+ "fibroadenoma": {
+  "src": "img/fibroadenoma.jpg",
+  "cap": "Breast ultrasound: oval, well-circumscribed, hypoechoic fibroadenoma",
+  "credit": "Nevit Dilmen, Wikimedia Commons, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Breast_US_Fibroadenoma_0531092046875_Nevit.jpg"
+ },
+ "asherman": {
+  "src": "img/asherman.jpg",
+  "cap": "Hysteroscopy: bands of intrauterine adhesions (Asherman syndrome)",
+  "credit": "Floranerolia, Wikimedia Commons, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hysteroscopy_of_Asherman%27s_Syndrome.jpg"
+ },
+ "hsv": {
+  "src": "img/hsv.jpg",
+  "cap": "Genital herpes: clustered vesicles and shallow ulcers",
+  "credit": "Grook Da Oger, Wikimedia Commons, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HSV2_Herpes_genitalis.jpg"
+ },
+ "afe": {
+  "src": "img/afe.jpg",
+  "cap": "Diagram: amniotic fluid entering the maternal circulation and lungs (amniotic fluid embolism)",
+  "credit": "Hic et nunc (derivative), Wikimedia Commons, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Amniotic_fluid_embolism.png"
+ },
+ "sheehan": {
+  "src": "img/sheehan.jpg",
+  "cap": "Pituitary MRI: empty sella, the late result of pituitary infarction (as in Sheehan syndrome)",
+  "credit": "Hellerhoff, Wikimedia Commons, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Empty_Sella_MRT_FLAIR_sag_001.jpg"
+ }
+});
 const PK = {ovary:'pcos', tube:'ectstable', placenta:'previa', testis:'tca', epid:'epididymitis', breast:'brca', cervix:'labour', cord:'varicocele'};
 export const IMGP = Object.fromEntries(Object.entries(PK).filter(([, c]) => IMG[c]).map(([k, c]) => [k, IMG[c]]));
