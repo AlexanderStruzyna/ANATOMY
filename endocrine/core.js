@@ -255,6 +255,35 @@ function buildParaganglia() {
     m.userData.part = p; m.renderOrder = 3; root.add(m); S.parts.push(p); S.byId[p.id] = p; (S.glands.paraganglia ||= []).push(p);
   }
 }
+// vessels, nerves and ducts drawn from standard anatomy around the glands (cm, body coordinates: x patient's left,
+// y up, z forward), placed against the BodyParts3D organs of this body
+const EXTRA_LINES = {};
+for (const sd of [-1, 1]) {
+  const S_ = sd < 0 ? 'R' : 'L', side = sd < 0 ? 'Right' : 'Left', X = x => x * sd;
+  // internal carotid artery: up through the cavernous sinus beside the pituitary, the carotid siphon, then up beside the chiasm
+  EXTRA_LINES['ica' + S_] = {n:side + ' internal carotid artery (cavernous and supraclinoid)', c:'art', r:0.17, pts:[[X(1.7), 150.9, 9.9], [X(1.5), 152.3, 10.3], [X(1.3), 153.0, 10.9], [X(1.3), 153.2, 11.7], [X(1.2), 153.8, 12.3], [X(1.05), 154.5, 12.0], [X(0.95), 154.9, 11.4], [X(1.1), 155.4, 11.1]]};
+  EXTRA_LINES['opt' + S_] = {n:side + ' optic nerve', c:'nerve', r:0.15, pts:[[X(0.45), 154.75, 11.85], [X(1.0), 154.65, 12.6], [X(1.8), 154.1, 13.5], [X(2.6), 153.3, 14.3], [X(3.0), 152.9, 14.7]]};
+  EXTRA_LINES['cn3' + S_] = {n:side + ' oculomotor nerve (lateral wall of the cavernous sinus)', c:'nerve', r:0.07, pts:[[X(0.7), 154.0, 10.0], [X(1.6), 153.6, 10.7], [X(1.75), 153.4, 11.6], [X(1.9), 153.1, 12.6], [X(2.4), 152.9, 13.8]]};
+  EXTRA_LINES['cn6' + S_] = {n:side + ' abducens nerve (inside the cavernous sinus, beside the carotid)', c:'nerve', r:0.05, pts:[[X(0.5), 152.0, 9.8], [X(1.0), 152.6, 10.2], [X(1.6), 152.9, 11.1], [X(1.7), 153.0, 12.1], [X(2.3), 152.8, 13.8]]};
+}
+Object.assign(EXTRA_LINES, {
+  // adrenal arteries: superior (from the inferior phrenic), middle (from the aorta), inferior (from the renal artery)
+  msaR:{n:'Right middle suprarenal artery (from the aorta, behind the IVC)', c:'art', r:0.08, pts:[[0.6, 109.0, 10.2], [-1.5, 109.3, 9.0], [-3.2, 109.4, 7.3]]},
+  msaL:{n:'Left middle suprarenal artery (from the aorta)', c:'art', r:0.08, pts:[[1.4, 109.6, 10.2], [2.5, 110.1, 8.9], [3.1, 110.3, 7.7]]},
+  isaR:{n:'Right inferior suprarenal artery (from the renal artery)', c:'art', r:0.07, pts:[[-2.9, 105.6, 9.2], [-3.5, 106.6, 8.1], [-4.0, 107.6, 7.2]]},
+  isaL:{n:'Left inferior suprarenal artery (from the renal artery)', c:'art', r:0.07, pts:[[3.0, 106.0, 9.5], [3.3, 107.1, 8.4], [3.4, 108.3, 7.6]]},
+  ipaR:{n:'Right inferior phrenic artery and superior suprarenal branches', c:'art', r:0.09, pts:[[0.8, 111.4, 10.4], [-1.0, 112.6, 9.3], [-2.8, 113.2, 8.2], [-4.2, 112.6, 7.1], [-4.4, 111.4, 6.8]]},
+  ipaL:{n:'Left inferior phrenic artery and superior suprarenal branches', c:'art', r:0.09, pts:[[1.2, 111.6, 10.4], [2.4, 113.0, 9.3], [3.6, 113.8, 8.2], [3.9, 113.4, 7.5], [3.6, 112.9, 7.4]]},
+  // coeliac branches round the pancreas
+  splA:{n:'Splenic artery (tortuous, along the top of the pancreas)', c:'art', r:0.17, pts:[[0.6, 108.0, 12.7], [1.7, 108.9, 12.5], [2.7, 108.3, 12.1], [3.7, 109.2, 11.7], [4.7, 108.7, 11.3], [5.7, 109.8, 10.9], [6.6, 110.6, 10.4]]},
+  cha:{n:'Common hepatic artery', c:'art', r:0.15, pts:[[0.4, 108.0, 12.9], [-1.0, 108.3, 13.3], [-2.4, 108.5, 13.5]]},
+  pha:{n:'Proper hepatic artery', c:'art', r:0.12, pts:[[-2.4, 108.5, 13.5], [-2.7, 109.8, 13.4], [-2.9, 111.4, 13.3]]},
+  gda:{n:'Gastroduodenal artery (behind the first part of the duodenum)', c:'art', r:0.1, pts:[[-2.4, 108.5, 13.5], [-2.7, 107.4, 14.0], [-3.0, 106.0, 14.1], [-3.3, 104.8, 13.9]]},
+  // biliary tree: common hepatic duct + cystic duct = common bile duct, through the pancreatic head to the ampulla
+  chd:{n:'Common hepatic duct', c:'bile', r:0.13, pts:[[-3.0, 112.2, 13.8], [-3.1, 111.0, 13.9], [-3.3, 110.0, 13.9]]},
+  cystic:{n:'Cystic duct (spiral valves of Heister)', c:'bile', r:0.09, pts:[[-4.6, 109.4, 14.8], [-4.1, 109.8, 14.4], [-3.6, 110.0, 14.1], [-3.3, 110.0, 13.9]]},
+  cbd:{n:'Common bile duct (through the pancreatic head to the ampulla of Vater)', c:'bile', r:0.14, pts:[[-3.3, 110.0, 13.9], [-3.6, 108.4, 13.6], [-3.9, 106.6, 13.2], [-4.1, 105.4, 12.9], [-4.3, 104.6, 12.8]]},
+});
 // hypothalamic nuclei: small coloured beads inside the hypothalamus (visible in the close-up)
 export const NUCLEI = [
   {k:'son', n:'Supraoptic nucleus', f:[0.85, 0.15, 0.85], col:0x6ad0ff, h:'ADH (vasopressin) and some oxytocin, carried down axons to the posterior pituitary.'},
