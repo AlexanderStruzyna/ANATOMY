@@ -12,3 +12,11 @@ After changing a `.bin`, rebuild its `.mpk` (the script checks the result agains
     node meshpack.mjs --lib                        # only if meshpack-src.js changed; then copy meshpack.js to each sim
 
 Then bump the `?v=` on the `.mpk` in both the sim's `core.js` and the preload link in its `index.html`.
+
+## Organ parts explorer (organparts.js)
+Root `organparts.js` (copied into each sim folder; brain uses `../`) adds the 🔬 Parts button/panel and an entry in the
+Simulators menu. Data per sim: `components.js` (organs → groups → parts with description, function, clinical note and an
+optional Commons image search), `partsimg.js` (images fetched by `tools/partsimg/fetch.py`, Wikimedia Commons, slow because
+of rate limits) and `partsreuse.js` (parts linked to images the sim already ships: edit `tools/partsimg/reuse-map.json`,
+run `node tools/partsimg/reuse.mjs <sim>`; MSK Open-i sprite panels are cropped by `tools/partsimg/oicrop.py`).
+After editing organparts.js copy it into every sim folder and bump its `?v=`.
