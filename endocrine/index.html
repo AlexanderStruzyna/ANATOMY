@@ -45,7 +45,9 @@ header p{margin:0;color:var(--mute);font-size:14px}
 .btn.sm{min-height:30px;padding:3px 8px;font-size:13px}.btn.go{background:#1f6f4a;border-color:#2f9a68;color:#fff}.btn.warn{background:#5a2a12;border-color:#c26a2a}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .bar .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
-#views,#tools{flex-shrink:0}
+#views,#tools,#slices{flex-shrink:0}
+.lbl.call{transform:none;white-space:normal;max-width:190px;font-size:11.5px;font-weight:600;line-height:1.2;padding:2px 6px;border-color:rgba(64,232,255,.55);background:rgba(6,14,20,.84)}
+svg.calls{position:absolute;inset:0;width:100%;height:100%;overflow:visible}svg.calls polyline{fill:none;stroke:rgba(150,240,255,.8);stroke-width:1.1}svg.calls circle{fill:#40e8ff;stroke:#062028;stroke-width:1}
 .mon{position:relative;height:var(--mh,150px);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05080a;flex:none}
 .mon canvas{width:100%;height:100%;display:block}
 #alarm{position:absolute;left:8px;top:6px;z-index:3;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;display:none;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -95,7 +97,7 @@ details.grp summary::-webkit-details-marker{display:none}details.grp summary::be
 #bmenu{position:absolute;right:10px;bottom:50px;z-index:6;background:rgba(8,12,16,.84);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;display:none}
 body.full #bmenu{display:block}
 body.full header{display:none}body.full .wrap{grid-template-columns:1fr;height:100vh;height:100dvh;padding-top:8px}body.full aside{display:none}
-body.full .bar .btn{padding:3px 8px;font-size:12.5px;min-height:30px}body.full #views,body.full #tools{flex-wrap:nowrap;overflow-x:auto}body.full .bar .btn{flex:none}
+body.full .bar .btn{padding:3px 8px;font-size:12.5px;min-height:30px}body.full #views,body.full #tools,body.full #slices{flex-wrap:nowrap;overflow-x:auto}body.full .bar .btn{flex:none}
 body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);z-index:45;border-radius:12px 0 0 12px;box-shadow:-8px 0 30px rgba(0,0,0,.6);height:100vh;height:100dvh}
 .dx{display:none;background:none;border:0;color:var(--ink);font-size:20px;padding:6px 12px;cursor:pointer;flex:none}body.drawer .dx{display:block}body.drawer #simnav{display:none}
 #look{position:absolute;left:10px;right:120px;bottom:10px;z-index:4;display:none;background:rgba(8,14,18,.9);border:1px solid #3a7a8a;border-left:4px solid #ffd166;border-radius:10px;padding:6px 34px 6px 10px;font-size:14px;line-height:1.4;max-height:38%;overflow:auto}
@@ -124,9 +126,10 @@ input[type=range]{accent-color:var(--acc);width:100%}
 }
 @media (max-width:520px){
   header{padding-right:120px}header p{font-size:12.5px}.btn{padding:6px 9px;font-size:13.5px;min-height:40px}
-  #views,#tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  #views::-webkit-scrollbar,#tools::-webkit-scrollbar{display:none}
-  #views .btn,#tools .btn{flex:none}
+  #views,#tools,#slices{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  #views::-webkit-scrollbar,#tools::-webkit-scrollbar,#slices::-webkit-scrollbar{display:none}
+  #views .btn,#tools .btn,#slices .btn{flex:none}
+  .lbl.call{max-width:118px;font-size:10px;padding:1px 4px}
   #chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
   #stage{height:min(58vh,520px)}.bar .lab{display:none}.tab{font-size:14px;padding:10px 8px}
   .lbl{font-size:11px}#key{font-size:11px}.mon{--mh:132px}
@@ -159,6 +162,7 @@ ul.finds{padding-left:18px}ul.finds a{color:inherit;text-decoration:underline do
       <button id="bbig" aria-pressed="false">⛶ Full view</button>
     </div>
     <div class="bar" id="views"><span class="lab">View</span></div>
+    <div class="bar" id="slices"><span class="lab">Slice</span></div>
     <div class="bar" id="tools"></div>
     <div class="mon" id="monbox"><canvas id="mon"></canvas><div id="alarm"></div></div>
   </div>
@@ -184,6 +188,6 @@ ul.finds{padding-left:18px}ul.finds a{color:inherit;text-decoration:underline do
 </div>
 <div class="pop" id="popI" style="left:auto;right:16px;top:96px"><div class="eh"><span class="et">Selected</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=7"></script>
-<script src="nav.js?v=7" defer></script>
+<script type="module" src="ui.js?v=8"></script>
+<script src="nav.js?v=8" defer></script>
 </body></html>
