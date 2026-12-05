@@ -3,8 +3,8 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=5';
-import {LINES, NODES} from './lines.js?v=5';
+import {OrbitControls} from './OrbitControls.js?v=6';
+import {LINES, NODES} from './lines.js?v=6';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -38,6 +38,22 @@ const COLS = {skin:0xd9a08a, bone:0xe6dcc6, cart:0xa9c7d2, muscle:0xa53c34, lig:
 const CUTC = {uterus:0xb04050, cervix:0xc87884, vagina:0xb86070, ovary:0xd8b0a0, testis:0xe8d8c0, prostate:0xb06a5a, bladder:0xc89070, bowel:0xb87a6e,
   erectile:0x8a2038, spong:0x9a4860, glans:0xb05a68, gravid:0xa84a58, breast:0xe8c890, kidney:0x7a3028, liver:0x6a2420, bone:0xd8cbb0, fetus:0xd89888};
 const MAT = {};
+// tissue look per class: [colour mottling, bump strength, vessel tracery, noise scale (1/cm)]
+const TEX = {_:[0.05, 0.25, 0, 2], uterus:[0.08, 0.35, 0.45, 1.3], gravid:[0.08, 0.3, 0.5, 0.8], endo:[0.15, 0.7, 0.35, 3], cervix:[0.07, 0.4, 0.2, 2.6], vagina:[0.08, 0.9, 0.2, 2.8],
+  tube:[0.07, 0.5, 0.35, 2.2], ovary:[0.12, 1.1, 0.12, 2.6], broad:[0.04, 0.2, 0.25, 1], testis:[0.05, 0.25, 0.5, 1.6], epid:[0.1, 1.0, 0.25, 4], sv:[0.1, 1.4, 0.15, 3.2],
+  prostate:[0.1, 0.6, 0.15, 2.6], vas:[0.04, 0.3, 0.1, 3], muscle:[0.12, 0.7, 0.05, 3.2], bone:[0.07, 0.45, 0, 1.6], cart:[0.04, 0.2, 0, 2], bladder:[0.07, 0.35, 0.4, 1.3],
+  bowel:[0.08, 0.5, 0.35, 1.6], liver:[0.1, 0.25, 0.08, 1], spleen:[0.1, 0.2, 0.05, 1], kidney:[0.08, 0.3, 0.12, 1.6], ureter:[0.05, 0.3, 0.2, 3], skin:[0.05, 0.35, 0, 3],
+  vulva:[0.09, 0.6, 0.12, 3], vulva2:[0.08, 0.5, 0.25, 3.4], erectile:[0.06, 0.3, 0.35, 2], glans:[0.05, 0.25, 0.2, 3], spong:[0.06, 0.3, 0.3, 2.4], scrotum:[0.12, 1.5, 0.25, 4.2],
+  breast:[0.05, 0.2, 0.08, 1], gland2:[0.1, 0.9, 0.05, 2.2], areola:[0.12, 1.0, 0, 6], placenta:[0.16, 1.3, 0.45, 1.6], fetus:[0.05, 0.2, 0.12, 2], cord:[0.08, 0.6, 0.3, 2.6],
+  art:[0.04, 0.2, 0, 2], vein:[0.04, 0.2, 0, 2], a:[0.04, 0.2, 0, 2], v:[0.04, 0.2, 0, 2], lig:[0.06, 0.4, 0, 3], fibro:[0.06, 0.4, 0, 3], fat:[0.08, 0.8, 0.05, 2.2],
+  gland:[0.1, 0.8, 0.05, 4], tunica:[0.03, 0.15, 0.1, 2], adrenal:[0.1, 0.6, 0, 3], urethra:[0.06, 0.4, 0.2, 3]};
+const WET = new Set(['uterus', 'gravid', 'tube', 'ovary', 'testis', 'epid', 'bladder', 'bowel', 'liver', 'spleen', 'kidney', 'placenta', 'endo', 'cervix', 'vagina', 'vulva2', 'glans', 'prostate', 'sv', 'broad', 'fetus', 'cord', 'tunica']);
+const NOISE = `float th3(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float tnoise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(th3(i), th3(i + vec3(1,0,0)), f.x), mix(th3(i + vec3(0,1,0)), th3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(th3(i + vec3(0,0,1)), th3(i + vec3(1,0,1)), f.x), mix(th3(i + vec3(0,1,1)), th3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float tfbm(vec3 p){ return 0.5 * tnoise(p) + 0.3 * tnoise(p * 2.03 + 3.1) + 0.2 * tnoise(p * 4.1 + 7.7); }
+`;
 function mkMat(c) {
   const col = COLS[c] ?? 0xcccccc;
   const transl = {skin:0.16, broad:0.42, tunica:0.38, breast:0.5, fat:0.85, fascia:0.35, tunalb:0.55}[c];
@@ -46,14 +62,29 @@ function mkMat(c) {
   const cut = new THREE.Color(CUTC[c] ?? col).multiplyScalar(0.85);
   m.userData.cut = cut;
   m.userData.tint = {value:new THREE.Vector4(0, 0, 0, 0)}; m.userData.zones = {value:0};
+  const tx = TEX[c] || TEX._; m.userData.tex = {value:new THREE.Vector4(...tx)};
+  if (WET.has(c)) { m.sheen = 0.35; m.sheenRoughness = 0.5; m.sheenColor = new THREE.Color(col).lerp(new THREE.Color(0xffffff), 0.5); }
   m.onBeforeCompile = sh => {
+    sh.uniforms.uTex = m.userData.tex;
     sh.uniforms.uCut = {value:cut}; sh.uniforms.uT = U.uT; sh.uniforms.uPulse = U.uPulse;
     sh.uniforms.uTint = m.userData.tint || (m.userData.tint = {value:new THREE.Vector4(0, 0, 0, 0)});
     sh.uniforms.uZones = m.userData.zones || (m.userData.zones = {value:0});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float zone;\nvarying float vZone;varying vec3 vW;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvZone = zone; vW = (modelMatrix*vec4(position,1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uCut;uniform vec4 uTint;uniform float uT;uniform float uPulse;uniform float uZones;varying float vZone;varying vec3 vW;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uCut;uniform vec4 uTint;uniform float uT;uniform float uPulse;uniform float uZones;uniform vec4 uTex;varying float vZone;varying vec3 vW;\n' + NOISE)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        // tissue surface: fine bumps (cortex, rugae, lobules) from 3D noise in body space
+        { vec3 q = vW * uTex.w; float hgt = tfbm(q) + 0.35 * tfbm(q * 3.1);
+          vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition); float bx = dFdx(hgt), by = dFdy(hgt);
+          vec3 r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection;
+          normal = normalize(abs(det) * normal - sign(det) * (bx * r1 + by * r2) * uTex.y * 0.045); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 q = vW * uTex.w; float mot = tfbm(q * 0.7) - 0.5;
+          diffuseColor.rgb *= 1.0 + mot * uTex.x * 2.0;
+          // superficial vessel tracery: thin ridges of noise, darker and redder
+          float rv = 1.0 - abs(tnoise(q * 0.9 + 7.3) * 2.0 - 1.0), rv2 = 1.0 - abs(tnoise(q * 2.3 + 1.7) * 2.0 - 1.0);
+          float ves = smoothstep(0.93, 0.985, rv) + 0.6 * smoothstep(0.95, 0.99, rv2);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.45, 0.06, 0.1), clamp(ves * uTex.z, 0.0, 0.85)); }
         if (uZones > 0.5) { vec3 zc = vZone < 0.5 ? vec3(0.42,0.62,0.95) : vZone < 1.5 ? vec3(0.95,0.72,0.3) : vec3(0.55,0.85,0.5); diffuseColor.rgb = zc; }
         float pul = 0.5 + 0.5*sin(uT*5.0);
         diffuseColor.rgb = mix(diffuseColor.rgb, uTint.rgb, uTint.a * (0.82 + 0.18*pul*uPulse));`)
@@ -107,7 +138,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js')).unpackMesh('repro.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=6')).unpackMesh('repro.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
