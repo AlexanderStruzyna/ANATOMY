@@ -118,3 +118,17 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   addEventListener('resize', e => { if (e.isTrusted) recheck(); requestAnimationFrame(place); }); addEventListener('scroll', place, true); setInterval(place, 700);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
+(function () {
+  if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
+  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
+  function go() {
+    navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      // first visit: the files this page already loaded were not seen by the cache yet, so hand it their addresses
+      var urls = [location.href].concat(performance.getEntriesByType('resource').map(function (e) { return e.name; }));
+      if (reg.active) reg.active.postMessage({cache: urls.filter(function (u) { return u.indexOf(location.origin) === 0; })});
+    }).catch(function () {});
+  }
+  if (document.readyState === 'complete') setTimeout(go, 1500); else addEventListener('load', function () { setTimeout(go, 1500); });
+})();
