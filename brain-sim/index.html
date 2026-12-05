@@ -405,7 +405,7 @@ const RN=REG.length;
 /* ---------- renderer ---------- */
 const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:false});
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.localClippingEnabled=true;
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));import('./perf.js?v=1').then(function(m){m.tune(renderer)}).catch(function(){});renderer.localClippingEnabled=true;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0e13);
 const camera=new THREE.PerspectiveCamera(34,1,0.1,300);
 scene.add(new THREE.HemisphereLight(0xe8eeff,0x2a1c1c,0.38));
@@ -3993,7 +3993,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=8" defer></script><script type="text/x-brainwait" src="../txfind.js?v=1" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=1" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=9" defer></script><script type="text/x-brainwait" src="../txfind.js?v=1" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=1" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=2" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=1" defer></script>

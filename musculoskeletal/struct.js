@@ -2,8 +2,8 @@
 // peripheral nerves, arteries and the veins used for vascular access. Every path is anchored to bone landmarks
 // (bone, slice of its height, fractions of that slice's box, offset in cm), so it follows fractures and pull apart.
 // Paths are approximate teaching drawings, not surgical anatomy.
-import {THREE, find1, landmark} from './core.js?v=27';
-import {INFO} from './anatomy.js?v=27';
+import {THREE, find1, landmark} from './core.js?v=28';
+import {INFO} from './anatomy.js?v=28';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 // P(bone, [slice from, to], [medial 0=lateral..1=medial, up, anterior], [lateral cm, up cm, anterior cm])

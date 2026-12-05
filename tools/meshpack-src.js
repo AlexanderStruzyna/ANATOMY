@@ -8,10 +8,10 @@ export async function unpackMesh(url, onProgress, expectLen) {
   const res = await fetch(url);
   if (!res.ok || /html|text/.test(res.headers.get('content-type') || '')) return null;
   const total = +res.headers.get('x-mpk-size') || +res.headers.get('content-length') || 0;
-  const rd = res.body.getReader(), chunks = []; let got = 0;
-  for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; if (onProgress && total) onProgress(Math.min(0.95, got / total)); }
-  const gz = new Uint8Array(got); { let o = 0; for (const c of chunks) { gz.set(c, o); o += c.length; } }
-  const src = new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  // unzip while downloading (no second copy of the zipped file held in memory); count bytes for the progress bar
+  let got = 0;
+  const counted = res.body.pipeThrough(new TransformStream({transform(c, ctl) { got += c.length; if (onProgress && total) onProgress(Math.min(0.95, got / total)); ctl.enqueue(c); }}));
+  const src = new Uint8Array(await new Response(counted.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   await MeshoptDecoder.ready;
   const H = new DataView(src.buffer, src.byteOffset, src.byteLength); let p = 0;
   const u32 = () => { const v = H.getUint32(p, true); p += 4; return v; };
