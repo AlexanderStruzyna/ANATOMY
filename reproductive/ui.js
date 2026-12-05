@@ -1,13 +1,13 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=6';
-import {INFO, keyFor} from './info.js?v=6';
-import {CASES, GROUPS, caseById} from './cases.js?v=6';
-import {EXAMS, REVIEW} from './exam.js?v=6';
-import {QB} from './qbank.js?v=6';
-import {IMG, IMGP} from './images.js?v=6';
-import {initTreat} from './treat.js?v=6';
-import {initLearn} from './learn.js?v=6';
+import * as C from './core.js?v=7';
+import {INFO, keyFor} from './info.js?v=7';
+import {CASES, GROUPS, caseById} from './cases.js?v=7';
+import {EXAMS, REVIEW} from './exam.js?v=7';
+import {QB} from './qbank.js?v=7';
+import {IMG, IMGP} from './images.js?v=7';
+import {initTreat} from './treat.js?v=7';
+import {initLearn} from './learn.js?v=7';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -379,7 +379,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=6').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=7').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
