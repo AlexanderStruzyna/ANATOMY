@@ -3,8 +3,8 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=7';
-import {LINES, NODES} from './lines.js?v=7';
+import {OrbitControls} from './OrbitControls.js?v=9';
+import {LINES, NODES} from './lines.js?v=9';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -31,19 +31,19 @@ const U = {uT:{value:0}, uPulse:{value:0}};
 
 // ---------------- materials ----------------
 const COLS = {skin:0xd9a08a, bone:0xe6dcc6, cart:0xa9c7d2, muscle:0xa53c34, lig:0xe3dac4, uterus:0xc4646f, endo:0xa3304a, cervix:0xd98d98, vagina:0xd27f8b,
-  urethra:0xd99a9a, tube:0xe29498, ovary:0xead2c4, broad:0xe8b6ae, vulva:0xcf957f, vulva2:0xc46b78, erectile:0x9b3049, gland:0xe6c98e, fat:0xe6be72, fibro:0xd8c8b4,
+  urethra:0xd99a9a, tube:0xe29498, ovary:0xead2c4, broad:0xe8b6ae, vulva:0xcf957f, vulva2:0xc46b78, erectile:0x9b3049, gland:0xe6c98e, fat:0xe4cfa4, fibro:0xd8c8b4,
   breast:0xf0d09a, gland2:0xe39aa2, areola:0x9c5a48, testis:0xebe3dc, epid:0xc48a8e, sv:0xd9b38a, prostate:0xc47e6c, glans:0xc76c7a, spong:0xb5586e,
   vas:0xeadcc4, bladder:0xd9a27e, ureter:0xe2c48e, kidney:0x8a3a2c, adrenal:0xd8a040, bowel:0xd39a8a, liver:0x7a2a22, spleen:0x6b2340, art:0xb3191b, vein:0x34408c,
   scrotum:0xb07a68, tunica:0xcfe0e6, cord:0xc67c62, fetus:0xe8ad9c, gravid:0xc8707a, placenta:0x8a2236, ucord:0xd9dde6, n:0xf2d64b, a:0xc11e1e, v:0x3946a0, duct:0xeadcc4, node:0x8fd18a, cyst:0xf0e6c8, rete:0xd8c0a8, fascia:0xe8e2d0, tunalb:0xf2ece0};
 const CUTC = {uterus:0xb04050, cervix:0xc87884, vagina:0xb86070, ovary:0xd8b0a0, testis:0xe8d8c0, prostate:0xb06a5a, bladder:0xc89070, bowel:0xb87a6e,
-  erectile:0x8a2038, spong:0x9a4860, glans:0xb05a68, gravid:0xa84a58, breast:0xe8c890, kidney:0x7a3028, liver:0x6a2420, bone:0xd8cbb0, fetus:0xd89888};
+  erectile:0x8a2038, spong:0x9a4860, glans:0xb05a68, gravid:0xa84a58, breast:0xe8c890, kidney:0x7a3028, liver:0x6a2420, bone:0xf0d6c8, fetus:0xd89888};
 const MAT = {};
 // tissue look per class: [colour mottling, bump strength, vessel tracery, noise scale (1/cm)]
 const TEX = {_:[0.05, 0.25, 0, 2], uterus:[0.08, 0.35, 0.45, 1.3], gravid:[0.08, 0.3, 0.5, 0.8], endo:[0.15, 0.7, 0.35, 3], cervix:[0.07, 0.4, 0.2, 2.6], vagina:[0.08, 0.9, 0.2, 2.8],
   tube:[0.07, 0.5, 0.35, 2.2], ovary:[0.12, 1.1, 0.12, 2.6], broad:[0.04, 0.2, 0.25, 1], testis:[0.05, 0.25, 0.5, 1.6], epid:[0.1, 1.0, 0.25, 4], sv:[0.1, 1.4, 0.15, 3.2],
   prostate:[0.1, 0.6, 0.15, 2.6], vas:[0.04, 0.3, 0.1, 3], muscle:[0.12, 0.7, 0.05, 3.2], bone:[0.07, 0.45, 0, 1.6], cart:[0.04, 0.2, 0, 2], bladder:[0.07, 0.35, 0.4, 1.3],
   bowel:[0.08, 0.5, 0.35, 1.6], liver:[0.1, 0.25, 0.08, 1], spleen:[0.1, 0.2, 0.05, 1], kidney:[0.08, 0.3, 0.12, 1.6], ureter:[0.05, 0.3, 0.2, 3], skin:[0.05, 0.35, 0, 3],
-  vulva:[0.09, 0.6, 0.12, 3], vulva2:[0.08, 0.5, 0.25, 3.4], erectile:[0.06, 0.3, 0.35, 2], glans:[0.05, 0.25, 0.2, 3], spong:[0.06, 0.3, 0.3, 2.4], scrotum:[0.12, 1.5, 0.25, 4.2],
+  vulva:[0.09, 0.6, 0.12, 3], vulva2:[0.08, 0.5, 0.25, 3.4], erectile:[0.06, 0.3, 0.35, 2], glans:[0.05, 0.25, 0.2, 3], spong:[0.06, 0.3, 0.3, 2.4], scrotum:[0.1, 0.55, 0.22, 3.2],
   breast:[0.05, 0.2, 0.08, 1], gland2:[0.1, 0.9, 0.05, 2.2], areola:[0.12, 1.0, 0, 6], placenta:[0.16, 1.3, 0.45, 1.6], fetus:[0.05, 0.2, 0.12, 2], cord:[0.08, 0.6, 0.3, 2.6],
   art:[0.04, 0.2, 0, 2], vein:[0.04, 0.2, 0, 2], a:[0.04, 0.2, 0, 2], v:[0.04, 0.2, 0, 2], lig:[0.06, 0.4, 0, 3], fibro:[0.06, 0.4, 0, 3], fat:[0.08, 0.8, 0.05, 2.2],
   gland:[0.1, 0.8, 0.05, 4], tunica:[0.03, 0.15, 0.1, 2], adrenal:[0.1, 0.6, 0, 3], urethra:[0.06, 0.4, 0.2, 3]};
@@ -138,7 +138,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=7')).unpackMesh('repro.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=9')).unpackMesh('repro.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -512,7 +512,7 @@ export const isGhost = o => o.material === GHOST;
 // ---------------- sex, layers, cuts ----------------
 export function setSex(s) { S.sex = s; if (s === 'M') setPreg(null); applyLayers(); emit('sex'); }
 export function applyLayers() {
-  for (const p of S.parts) if (p.mesh && p.layer) p.mesh.visible = !!S.layer[p.layer] && (p.sex === 'B' || p.sex === S.sex) && !p.hidden && !(p.layer === 'bowel' && S.preg && S.preg.week > 16 && !S.preg.pp);
+  for (const p of S.parts) if (p.mesh && p.layer) p.mesh.visible = !!S.layer[p.layer] && (p.sex === 'B' || p.sex === S.sex) && !p.hidden && !S.viewHide?.has(p.id) && !(p.layer === 'bowel' && S.preg && S.preg.week > 16 && !S.preg.pp);
   for (const L of S.lines) L.mesh.visible = !!S.layer[L.layer] && (L.sex === 'B' || L.sex === S.sex);
   // skin: female mode hides the dataset's male external genitalia so the vulva shows
   const sk = S.byId.skin; if (sk) { sk.mesh.material.userData.fem = S.sex === 'F'; femaleSkin(sk.mesh.material); }
@@ -561,6 +561,7 @@ export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
 export function frameObjs(objs, viewKey, minSize = 16, pad = 1.08) {
   const b = new THREE.Box3(); for (const o of objs) if (o && o.visible) { o.traverse(x => { if (x.isMesh && x.geometry?.attributes?.position) x.geometry.computeBoundingBox(); }); const ob = new THREE.Box3().setFromObject(o); if (!ob.isEmpty()) b.union(ob); }
   const v = VIEWS[viewKey] || VIEWS.pelvis; if ((v.cut || 0) !== (S.cut || 0)) setCut(v.cut || 0);
+  if (S.viewHide?.size) { S.viewHide = null; applyLayers(); }
   if (b.isEmpty()) return flyTo(v.t, v.p);
   const diag = b.getSize(new THREE.Vector3()).length(); if (diag < minSize) b.expandByScalar((minSize - diag) / 3.4);
   const dg = b.getSize(new THREE.Vector3()).length(), sh = dg < 26 ? dg * 0.07 : -dg * 0.03; b.min.y -= sh; b.max.y -= sh;   // sit the finding a little above centre, clear of the caption bar
@@ -568,17 +569,20 @@ export function frameObjs(objs, viewKey, minSize = 16, pad = 1.08) {
 }
 export function objBox(o) { const b = new THREE.Box3().setFromObject(o); return [b.min.toArray(), b.max.toArray()]; }
 export const VIEWS = {
-  front:{n:'Front', t:[0, 86, 9], p:[0, 90, 75]},
-  side:{n:'Side (cut)', t:[0, 82, 8], p:[-48, 84, 10], cut:1},
-  pelvis:{n:'Pelvis', t:[0, 83.5, 8.5], p:[0, 98, 34]},
-  above:{n:'From above', t:[0, 83, 8], p:[0, 120, 14]},
-  perineum:{n:'Perineum', t:[0, 74, 9], p:[0, 52, 26]},
-  back:{n:'Back', t:[0, 84, 6], p:[0, 90, -55]},
-  breast:{n:'Breast', t:[9.5, 123, 18], p:[34, 126, 52]},
-  scrotum:{n:'Scrotum', t:[0, 72, 14], p:[14, 76, 40]},
-  belly:{n:'Pregnancy', t:[0, 96, 12], p:[-62, 100, 58]},
+  front:{n:'Front', t:[0, 84, 9], p:[0, 87, 56]},
+  side:{n:'Side (cut)', t:[0, 81.5, 8.5], p:[-34, 83, 9], cut:1},
+  pelvis:{n:'Pelvis', t:[0, 83, 8.5], p:[0, 96, 31]},
+  above:{n:'From above', t:[0, 81, 8.5], p:[0, 111, 23], hide:['FMA3784', 'FMA10951', 'FMA14765', 'FMA14766', 'FMA21387', 'FMA21388', 'FMA7204', 'FMA7205', 'FMA15629', 'FMA15630', 'FMA7197', 'FMA7196', 'FMA14543nsn', 'FMA7208', 'FMA7207']},
+  perineum:{n:'Perineum', t:[0, 73.5, 8.5], p:[0, 54, 22], pM:[0, 52, 1]},
+  back:{n:'Back', t:[0, 82, 6], p:[0, 86, -40]},
+  breast:{n:'Breast', t:[10, 122, 20], p:[24, 124, 52]},
+  scrotum:{n:'Scrotum', t:[0, 72.5, 14], p:[12, 75, 36]},
+  belly:{n:'Pregnancy', t:[0, 95, 12], p:[-52, 99, 54], hideRe:/^right (humerus|radius|ulna|scaphoid|lunate|triquetral|pisiform|trapezi|capitate|hamate|.*metacarpal|.*phalanx)/i},
 };
-export function view(k) { const v = VIEWS[k]; if (!v) return; if (v.cut != null) setCut(v.cut); flyTo(v.t, v.p); }
+export function view(k) { const v = VIEWS[k]; if (!v) return; setCut(v.cut || 0); S.viewShift = null; S.viewHide = new Set(v.hide || []); if (v.hideRe) for (const q of S.parts) if (v.hideRe.test(q.n)) S.viewHide.add(q.id); applyLayers();
+  // narrow (portrait phone) screens see less side to side: step the camera back so the same anatomy fits
+  const p = S.sex === 'M' && v.pM ? v.pM : v.p, a = camera.aspect || 1.6, kd = a < 1.25 ? Math.min(1.75, Math.pow(1.25 / a, 0.75)) : 1;
+  flyTo(v.t, p.map((x, i) => v.t[i] + (x - v.t[i]) * kd)); emit('view'); }
 
 // ---------------- picking ----------------
 function hookPick() {
