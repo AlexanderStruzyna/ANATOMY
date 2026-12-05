@@ -67,6 +67,8 @@ const loader = `<script>const BRAIN_META=${m[1]};var BRAIN_U8=null;
   import('./meshpack.js?v=1').then(function(M){ return M.unpackMesh('brain.mpk?v=1', null, ${raw.length}); }).then(function(b){ b ? done(b) : fallback(); }, function(e){ console.warn('brain pack', e); fallback(); });
 })();
 </script>`;
+// the scripts now start inside a frame, so the first frame time can be a little before the loop's start time: never step back
+rest = rest.replace('const dt=Math.min(0.05,(now-lt)/1000);', 'const dt=Math.max(0,Math.min(0.05,(now-lt)/1000));');
 html = html.slice(0, m.index) + loader + rest.replace(BM_OLD, 'const u=BRAIN_U8;');
 if (!html.includes('brain.mpk?v=1" as="fetch"')) html = html.replace(/<head>/i, '<head><link rel="preload" href="brain.mpk?v=1" as="fetch" crossorigin>');
 fs.writeFileSync(htmlF, html);
