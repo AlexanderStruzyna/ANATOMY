@@ -1289,7 +1289,7 @@ $('#askb').onclick=async()=>{const q=$('#q').value.trim();if(!q||!SAMPLE)return;
 /* ---------- loop ---------- */
 const stage=$('.stage');function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let lt=performance.now(),clT=0,beat=0;
-function frame(now){const dt=Math.min(0.05,(now-lt)/1000);lt=now;
+function frame(now){const dt=Math.max(0,Math.min(0.05,(now-lt)/1000));lt=now;
  if(anim){anim.k=Math.min(1,anim.k+dt*2.2);const k=anim.k*anim.k*(3-2*anim.k);ORB.th=anim.th0+(anim.th1-anim.th0)*k;ORB.ph=anim.ph0+(anim.ph1-anim.ph0)*k;if(anim.k>=1)anim=null}
  if(ORB.spin&&!RM)ORB.th+=dt*0.25;camUpdate();
  if(SC&&PLAY){SC.t=Math.min(SC.tmax,SC.t+SC.speed*dt);tr.value=SC.t/SC.tmax*1000;DIRTY=true;if(SC.t>=SC.tmax){PLAY=false;$('#play').textContent='▶'}}
@@ -3993,7 +3993,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=7" defer></script><script type="text/x-brainwait" src="../txfind.js?v=1" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=1" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=8" defer></script><script type="text/x-brainwait" src="../txfind.js?v=1" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=1" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=2" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=1" defer></script>
