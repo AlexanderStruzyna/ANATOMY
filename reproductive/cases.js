@@ -6,8 +6,8 @@ const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
 const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9.3], R_OV = [-4.35, 85.4, 7.5], L_OV = [4.35, 85.4, 7.5];
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (haemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
-import {MORE} from './cases2.js?v=8';
-import {MORE3} from './cases3.js?v=8';
+import {MORE} from './cases2.js?v=10';
+import {MORE3} from './cases3.js?v=10';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labour', 'Early pregnancy', 'Gynaecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================
@@ -34,7 +34,7 @@ export const CASES = [
   {id:'previa', g:'Obstetric emergencies', sex:'F', n:'Placenta previa', sum:'Painless bright-red bleeding at 32 weeks.',
     story:'31-year-old G3P2 with two previous caesareans at 32 weeks. Woke in a pool of bright red blood. No pain, no contractions. Uterus soft and non-tender. She missed her 20-week scan.',
     v:v({hr:112, sbp:100, dbp:60}), g2:{hr:88, sbp:114, dbp:70}, fhr:'normal',
-    preg:{week:32, plac:'previa'}, ov:[vagBleed(0.9, 'Bright red painless bleeding')], hl:['placenta'], view:'side',
+    preg:{week:32, plac:'previa'}, ov:[vagBleed(0.9, 'Bright red painless bleeding')], hl:['placenta'], view:'belly',
     find:['Painless, bright red bleeding; often a "sentinel" bleed first', 'Soft, non-tender uterus; often a malpresentation (the placenta takes the space in the lower segment)', 'Fetal heart usually normal (the bleeding is maternal)'],
     dx:['Ultrasound (transvaginal is safe and most accurate) shows the placenta over the internal os', 'NEVER do a digital exam before previa is excluded'],
     patho:'The placenta implants in the lower uterine segment, over or near the internal os. As the lower segment forms and the cervix effaces in the third trimester, the placenta is sheared off its bed, opening maternal vessels: painless bleeding. Prior caesarean, multiparity, age, smoking and IVF are risks. With a prior caesarean, previa raises the risk of placenta accreta spectrum sharply.',
@@ -84,7 +84,7 @@ export const CASES = [
   {id:'cordprolapse', g:'Obstetric emergencies', sex:'F', n:'Umbilical cord prolapse', sum:'Cord in the vagina after membranes rupture; fetal heart 60.',
     story:'26-year-old at 39 weeks, breech presentation, waters broke at home. Now a loop of cord is visible at the introitus and the fetal heart rate is 60–70 bpm.',
     v:v({hr:104, sbp:122, dbp:76}), g2:{hr:90}, fhr:'brady',
-    preg:{week:39, plac:'fundal', pres:'breech', prolapse:1}, hl:['ucord'], view:'side',
+    preg:{week:39, plac:'fundal', pres:'breech', prolapse:1}, hl:['ucord'], view:'belly',
     find:['Cord felt in the vagina or seen at the introitus', 'Sudden prolonged bradycardia or severe variable decelerations after rupture of membranes'],
     dx:['Clinical (vaginal exam)'],
     patho:'When the presenting part does not fill the pelvis (breech, transverse, high head, polyhydramnios, preterm, artificial rupture with a high head), the cord can slip past it. Compression between the presenting part and the pelvis, and spasm of the cord vessels from cold and handling, cut off fetal oxygen.',
@@ -134,7 +134,7 @@ export const CASES = [
   {id:'accreta', g:'Obstetric emergencies', sex:'F', n:'Placenta accreta spectrum', sum:'Previa over a caesarean scar with loss of the clear zone on imaging.',
     story:'35-year-old with three prior caesareans and an anterior placenta previa at 30 weeks. Ultrasound shows placental lacunae, loss of the retroplacental clear zone and bridging vessels into the bladder.',
     v:v({}), g2:{}, fhr:'normal',
-    preg:{week:30, plac:'previa', accreta:1}, hl:['placenta'], view:'side',
+    preg:{week:30, plac:'previa', accreta:1}, hl:['placenta'], view:'belly',
     find:['Often asymptomatic before delivery; may bleed like previa', 'Placenta does not separate at delivery; attempts to remove it cause catastrophic haemorrhage'],
     dx:['Ultrasound signs; MRI to map depth and parametrial or bladder invasion'],
     patho:'Without a normal decidua (scar, previous curettage), villi attach directly to (accreta), invade (increta) or penetrate through (percreta) the myometrium, sometimes into the bladder.',
@@ -175,7 +175,7 @@ export const CASES = [
   {id:'ptl', g:'Pregnancy and labour', sex:'F', n:'Preterm labour at 30 weeks', sum:'Regular contractions and cervical change at 30 weeks.',
     story:'28-year-old at 30 weeks with regular painful contractions every 4 minutes; cervix 3 cm dilated and 80% effaced, membranes intact. No bleeding, no fever.',
     v:v({hr:96}), g2:{hr:82}, fhr:'normal',
-    preg:{week:30, plac:'fundal', labor:1, dil:3, eff:80, station:-2}, hl:['cervix_lab'], view:'side',
+    preg:{week:30, plac:'fundal', labor:1, dil:3, eff:80, station:-2}, hl:['cervix_lab'], view:'belly',
     find:['Contractions with cervical change before 37 weeks'], dx:['Fetal fibronectin (if < 3 cm dilated) and transvaginal cervical length help predict delivery; GBS swab, urinalysis'],
     patho:'Final common pathway of infection/inflammation, decidual haemorrhage, overdistension or stress activates prostaglandins and cervical ripening.',
     mgmt:['Betamethasone (24–34 weeks)', 'Magnesium for fetal neuroprotection (< 32 weeks)', 'Tocolysis up to 48 h (nifedipine; indomethacin if < 32 weeks) to complete steroids/transfer', 'GBS prophylaxis if status unknown', 'Transfer to a unit with a NICU'],
