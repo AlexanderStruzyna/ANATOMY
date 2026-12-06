@@ -35,7 +35,7 @@
   function brainBanks() {
     const out = [];
     try { /* global QB */ if (typeof QB !== 'undefined' && QB && !Array.isArray(QB)) for (const k in QB) for (const x of QB[k]) if (x[3] && x[3].length >= 3) out.push(mk(x[0], x[1], [x[2], ...x[3]], x[4], null, null, 'sim')); } catch (_) {}
-    try { const C = window.CASES2 || {}; for (const g in C) for (const c of C[g] || []) for (const x of (c && c.cq) || []) if (x[3] && x[3].length >= 3) out.push(mk(x[0], x[1], [x[2], ...x[3]], x[4], null, null, 'sim')); } catch (_) {}
+    try { const C = window.CASES2 || {}; for (const g in C) for (const c of C[g] || []) for (const x of (c && (c.cq || (c[2] && c[2].cq))) || []) if (x[3] && x[3].length >= 3) out.push(mk(x[0], x[1], [x[2], ...x[3]], x[4], null, null, 'sim')); } catch (_) {}
     return out;
   }
 
@@ -98,6 +98,8 @@
           else if (fmt === 'ns') all.push(...fromNS(m.BANK || [], m.TOPICS));
         } catch (e) { console.warn('[examx] bank', spec, e); }
       }
+      const tc = {}; for (const q of all) if (q.from === 'sim') tc[q.t] = (tc[q.t] || 0) + 1;
+      for (const q of all) if (q.from === 'sim' && tc[q.t] < 3) q.t = 'Mixed case questions';
       const cr = {}; for (const p of window.EXAMX_PICS || []) cr[p[0]] = p[2]; const im2 = window.PARTS_IMG2 || {}; for (const k in im2) cr[im2[k][0]] = cr[im2[k][0]] || im2[k][1];
       for (const q of all) if (q.img && !q.img.credit && cr[q.img.src]) q.img.credit = cr[q.img.src];
       all.push(...picQuestions());
@@ -159,7 +161,7 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #expanel .op[disabled]{cursor:default}
 #expanel .fb{border-radius:10px;padding:9px 11px;margin:8px 0;font-size:14px}
 #expanel .fb.ok{background:#11301f;border:1px solid #2c7a50}#expanel .fb.bad{background:#3a1418;border:1px solid #8a3a40}
-#expanel .fb p{margin:5px 0}
+#expanel .fb p{margin:5px 0;color:#e8eef3}#expanel .fb,#expanel .rv,#expanel .qq{color:#e8eef3}
 #expanel .nav{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
 #expanel .nav button{background:#1a222b;color:#e8eef3;border:1px solid #3a4652;border-radius:9px;padding:8px 14px;cursor:pointer}
 #expanel .nav .nx{background:#b8801c;border-color:#b8801c;color:#fff;font-weight:700;margin-left:auto}
