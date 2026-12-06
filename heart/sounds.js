@@ -156,8 +156,27 @@ function ensure() {
   comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
   master.connect(lp); lp.connect(comp); comp.connect(ctx.destination);
   noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  unlock();
   return true;
 }
+// iPhone/iPad: Web Audio is silenced by the ring/silent switch and stays suspended unless resumed inside a tap.
+// Ask for the 'playback' audio session (Safari 16.4+), and on older Safari play a silent looping <audio> element,
+// which moves the page into the media channel so the heart sounds play even with the phone on silent.
+let tag = null;
+function silentWav() {
+  const n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([b], {type:'audio/wav'}));
+}
+function unlock() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try { if (!tag && !navigator.audioSession) { tag = document.createElement('audio'); tag.src = silentWav(); tag.loop = true; tag.setAttribute('playsinline', ''); tag.setAttribute('x-webkit-airplay', 'deny'); }
+    if (tag && on) tag.play().catch(() => {}); } catch (e) {}
+  if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+}
+// any tap or key while listening re-wakes the audio (iOS only lets a tap resume it, e.g. after the screen locked or the tab was hidden)
+for (const ev of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(ev, () => { if (on && ctx) unlock(); }, {capture:true, passive:true});
 function burst(T, f, q, dur, g, attack = 0.005) {
   const n = ctx.createBufferSource(); n.buffer = noise; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const gg = ctx.createGain();
   n.connect(bp); bp.connect(gg); gg.connect(master); gg.gain.setValueAtTime(0.0001, T); gg.gain.exponentialRampToValueAtTime(Math.max(0.0002, g), T + attack); gg.gain.exponentialRampToValueAtTime(0.0001, T + dur);
@@ -240,13 +259,14 @@ function beat(b, eng, at) {
     murmur(at(t0), at(t1), shape, L.p, g, pk); log(t0, t1, 'mu', g, '', shape, pk);
   }
 }
-export function tick(eng, ok) {
+export function tick(eng, ok, rate = 1) {
   if (!on || !ctx) return;
-  if (ctx.state === 'suspended') ctx.resume();
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  rate = Math.max(0.1, rate || 1);
   const now = eng.t; while (EV.length && EV[0].t1 < now - 4) EV.shift();
   if (hum) hum.g.gain.setTargetAtTime(ok && prof.hum ? 0.05 * prof.hum * W.hum[site] : 0, ctx.currentTime, 0.08);
   if (!ok) return;
-  const base = ctx.currentTime + 0.05, at = t => base + Math.max(0, t - now);
+  const base = ctx.currentTime + 0.05, at = t => base + Math.max(0, t - now) / rate;   // slowed playback stretches the gaps between sounds
   for (const b of eng.beats) {
     if (done.has(b)) continue; const t0 = b.q ?? b.p; if (t0 == null) { done.add(b); continue; }
     if (t0 < now - 0.15) { done.add(b); continue; }
@@ -254,7 +274,7 @@ export function tick(eng, ok) {
     done.add(b); beat(b, eng, at);
   }
 }
-export function setOn(v) { if (v && !ensure()) return false; on = v; if (ctx) { if (v) { ctx.resume(); master.gain.setTargetAtTime(vol, ctx.currentTime, 0.05); if (prof.hum) startHum(); } else { master.gain.setTargetAtTime(0, ctx.currentTime, 0.03); stopHum(); } } return true; }
+export function setOn(v) { if (v && !ensure()) return false; on = v; if (!v && tag) tag.pause(); if (ctx) { if (v) { unlock(); master.gain.setTargetAtTime(vol, ctx.currentTime, 0.05); if (prof.hum) startHum(); } else { master.gain.setTargetAtTime(0, ctx.currentTime, 0.03); stopHum(); } } return true; }
 export const isOn = () => on;
 document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
 export function setVol(v) { vol = v; if (ctx && on) master.gain.setTargetAtTime(v, ctx.currentTime, 0.05); }

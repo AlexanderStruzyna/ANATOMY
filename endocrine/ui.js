@@ -1,13 +1,13 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=9';
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=9';
-import {AXES, axisByKey} from './axes.js?v=9';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=9';
-import {TX, TX_CATS} from './tx.js?v=9';
-import {QB} from './qbank.js?v=9';
-import {IMG, GIMG} from './images.js?v=9';
-import {FX, mergeFX} from './casefx.js?v=9';
+import * as C from './core.js?v=10';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=10';
+import {AXES, axisByKey} from './axes.js?v=10';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=10';
+import {TX, TX_CATS} from './tx.js?v=10';
+import {QB} from './qbank.js?v=10';
+import {IMG, GIMG} from './images.js?v=10';
+import {FX, mergeFX} from './casefx.js?v=10';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -549,7 +549,7 @@ function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cu
   UI.gland = null; caseView(c);
   if (o.quiet) return;
   const ax = c.axis ? axisByKey(c.axis[0]) : null;
-  $('#cbody').innerHTML = `<h2 style="margin-top:12px">${esc(c.n)}</h2><p class="small">${esc(c.who)}</p><p>${esc(c.story)}</p>
+  $('#cbody').innerHTML = `<h2 style="margin-top:12px">${esc(c.n)}</h2><p class="small">${esc(c.who)}</p><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
     <h3>Look for</h3><ul>${c.signs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
     ${c.labs.length ? `<h3>Labs</h3><table class="hd">${c.labs.map(([t, v]) => `<tr><td>${esc(t)}</td><td class="lab">${esc(v)}</td></tr>`).join('')}</table>` : ''}
     <h3>What is happening</h3><p>${esc(c.path)}</p><div class="tb">🩺 ${esc(c.pearl)}</div>${imgHTML(c.img)}
@@ -558,6 +558,7 @@ function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cu
     <div class="seg">${ax ? `<button class="btn" id="cax">📈 See it on the ${esc(ax.n)}</button>` : ''}<button class="btn go" id="ctx">🎯 Treat this patient</button></div>`;
   if (ax) $('#cax').onclick = () => { showTab('axes'); selAxis(c.axis[0], c.axis[1]); setTimeout(() => C.setState(c.st || {}), 0); };
   $('#ctx').onclick = () => { showTab('chal'); startTreat(id); };
+  { const jb = $('#jumptx'); if (jb) jb.onclick = () => { showTab('chal'); startTreat(id); $('#p-chal')?.scrollTo?.(0, 0); }; }
   for (const a of $$('#cbody [data-f]')) a.onclick = e => { e.preventDefault(); const f = UI.findsCase?.[+a.dataset.f]; if (!f) return; const p = f.o.userData.part; const g = p?.g && GLANDS[p.g] ? p.g : null;
     C.frameParts([{mesh:f.o}], (g && GLANDS[g].view) || c.fx?.dir || [0, 0.1, 1], f.kind === 'les' ? 4 : 2.4); };
   $('#cview').onclick = () => { $('#cnorm').setAttribute('aria-pressed', false); C.setState(c.st || {}); caseView(c); };
