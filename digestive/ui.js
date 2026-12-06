@@ -1,14 +1,14 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=8';
-import {INFO} from './parts.js?v=8';
-import {CASES, GROUPS, caseById} from './cases.js?v=8';
-import {TX, DEV} from './tx.js?v=8';
-import {IMG} from './images.js?v=8';
-import {initTreat} from './treat.js?v=8';
-import {initQuiz} from './quiz.js?v=8';
-import {DEPTH} from './casedepth.js?v=8';
-import {wallPanel, SEG_OF} from './wall.js?v=8';
+import * as C from './core.js?v=9';
+import {INFO} from './parts.js?v=9';
+import {CASES, GROUPS, caseById} from './cases.js?v=9';
+import {TX, DEV} from './tx.js?v=9';
+import {IMG} from './images.js?v=9';
+import {initTreat} from './treat.js?v=9';
+import {initQuiz} from './quiz.js?v=9';
+import {DEPTH} from './casedepth.js?v=9';
+import {wallPanel, SEG_OF} from './wall.js?v=9';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -456,6 +456,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=8').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=9').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

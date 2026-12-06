@@ -1,7 +1,7 @@
 // Lesion engine: turns a list of lesions (root, cord syndrome, plexus, peripheral nerve, polyneuropathy, cranial nerve,
 // brain or brainstem) into the bedside findings: sensation per skin point and modality, MRC power per muscle and side,
 // reflex grades, plantar responses and named signs. The same rules drive the 3D colours, the Exam tab and the quiz.
-import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=8';
+import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=9';
 
 export const MOD = {pt:'Pain and temperature (spinothalamic)', lt:'Light touch', vp:'Vibration and joint position (dorsal columns)'};
 const DERM_ROOT = d => d === 'S4-5' ? 'S4' : d;                   // dermatome name -> root
@@ -67,6 +67,17 @@ export function evaluate(lesions = [], opts = {}) {
       }
       for (const s of ['R', 'L']) { for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle', 'jaw']) setR(rk, s, 3); st.plantar[s] = s === 'R' ? 'up' : 'down'; st.umn[s] = 1; }
       for (const x of ['Wasted weak hand (split hand: thenar and first dorsal interosseous worse than hypothenar) with BRISK reflexes in the same limb', 'Fasciculations in the arms, thighs and tongue', 'Brisk jaw jerk, spastic dysarthria, emotional lability (pseudobulbar affect)', 'Sensation, eye movements and sphincters spared', 'Up-going plantar on the right; Hoffmann sign positive']) sign(x); }
+    else if (L.type === 'nmj' && L.kind === 'lems') {   // Lambert-Eaton: presynaptic, proximal legs first, reflexes reduced but facilitate
+      for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const prox = /iliacus|psoas|glute|quadriceps|rectus femoris|vastus|adductor|deltoid|spinatus|biceps brachii|triceps/.test(m); if (prox) setM(m, s, /^(L|S)/.test(d.r[0]) ? 3 : 4); }
+      for (const s of ['R', 'L']) for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle']) setR(rk, s, 1);
+      for (const x of ['Proximal leg weakness first: trouble rising from a chair and climbing stairs', 'Reflexes reduced or absent, but they return briefly after 10 s of maximal contraction (post-exercise facilitation)', 'Autonomic: dry mouth, constipation, erectile dysfunction', 'Eye and bulbar muscles mild or spared (unlike myasthenia)']) sign(x); }
+    else if (L.type === 'nmj' && L.kind === 'op') {   // organophosphate: cholinergic crisis, then intermediate syndrome
+      for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const neck = /sternocleid|longus|trapezius/.test(m); const prox = /deltoid|spinatus|iliacus|psoas|glute|quadriceps|rectus femoris|vastus|biceps brachii/.test(m); if (neck || d.n === 'n_phr') setM(m, s, 2); else if (prox) setM(m, s, 3); }
+      for (const x of ['Muscarinic: pinpoint pupils, salivation, lacrimation, sweating, bronchorrhoea and bronchospasm, bradycardia, vomiting, diarrhoea (the "killer Bs": bradycardia, bronchorrhoea, bronchospasm)', 'Nicotinic: fasciculations, then weakness and paralysis; tachycardia and hypertension can occur', 'Intermediate syndrome 24 to 96 h later: neck flexion, proximal limb and respiratory muscle weakness with cranial nerve palsies', 'Sensation normal']) sign(x); }
+    else if (L.type === 'nmj' && L.kind === 'hpp') {   // hypokalaemic periodic paralysis: muscle membrane, not NMJ
+      for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; if (/^(C5|C6|C7|C8|T1|L|S)/.test(d.r[0])) setM(m, s, /iliacus|psoas|glute|quadriceps|rectus femoris|vastus|deltoid|spinatus|biceps brachii|triceps/.test(m) ? 1 : 3); }
+      for (const s of ['R', 'L']) for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle']) setR(rk, s, 0);
+      for (const x of ['Flaccid weakness of all four limbs, proximal worse, waking up paralysed after a carbohydrate-rich meal or rest after exercise', 'Reflexes reduced or absent during the attack', 'Face, swallowing and breathing usually spared; sensation normal', 'Serum potassium low during the attack (often 1.5 to 2.5 mmol/L); ECG U waves']) sign(x); }
     else if (L.type === 'nmj') { for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const bulb = /VII|V$/.test(d.r[0]) || d.n === 'n_phr'; const prox = /deltoid|spinatus|iliacus|psoas|glute|biceps brachii|triceps|neck|longus colli|sternocleid|trapezius/.test(m); setM(m, s, bulb ? 3 : prox ? 3 : 4); }
       for (const x of ['Fatigable ptosis and diplopia', 'Bulbar weakness (dysarthria, dysphagia)', 'Neck flexion weakness (a marker of impending respiratory failure)', 'Reflexes and sensation normal']) sign(x); }
     if (L.signs) L.signs.forEach(sign);
