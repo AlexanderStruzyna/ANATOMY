@@ -1,6 +1,6 @@
 // Drawn overlays on the real heart: conduction system, devices (PA catheter, pacing lead, central line, IABP, Impella, TAVR),
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
-import {THREE, S, U, addPart, get, project} from './core.js?v=25';
+import {THREE, S, U, addPart, get, project} from './core.js?v=26';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -203,7 +203,13 @@ function buildLabels() {
 }
 export function drawLabels(on) {
   const cam = get().camera; const cdir = new THREE.Vector3(); const placed = [];
+  // other tags in the same layer (focus ring label, clot, device, lead and listening tags) win: plain labels step aside for them
+  const box = LBL[0]?.el?.parentElement, own = new Set(LBL.map(l => l.el)), dup = new Set();
+  if (on && box) { const br = box.getBoundingClientRect();
+    for (const o of box.children) { if (own.has(o) || o.style.display === 'none' || !o.textContent) continue; const r = o.getBoundingClientRect(); if (!r.width) continue;
+      placed.push({x0:r.left - br.left - 4, x1:r.right - br.left + 4, y0:r.top - br.top - 3, y1:r.bottom - br.top + 3}); dup.add(o.textContent.replace(/^[^A-Za-z]+/, '').trim().toLowerCase()); } }
   for (const l of LBL) {
+    if (dup.has(l.text.toLowerCase())) { l.el.style.display = 'none'; continue; }
     let show = on && l.pos;
     if (show && l.kind === 'valve') show = S.see || S.cut.on;
     if (show && l.n && !S.see && !S.cut.on) { cdir.copy(cam.position).sub(l.pos).normalize(); show = cdir.dot(l.n) > 0.15; }
