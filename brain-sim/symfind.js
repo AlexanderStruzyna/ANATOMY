@@ -118,7 +118,7 @@ const CROSS=['xs','pfp','ino','oneh','cn3','tongue','cn6','locked','horner'];
 const L=[
 {id:'mca',n:'Whole MCA territory (M1 or carotid terminus)',side:'contra',terr:'MCA M1 (or the ICA before it)',
  s:{fa:3,hs:2,hh:2,gaway:3,glob:3,neglect:2,anosog:1,cfp:2,dys:1,coma:1,broca:1,wern:1},not:CROSS,
- xs:['frontal lobe','parietal lobe','temporal lobe','internal capsule','putamen'],xa:['MCA M1 (proximal, before lenticulostriates)','MCA M1 (distal)','internal carotid artery'],
+ xs:['frontal lobe','parietal lobe','temporal lobe','insula (insular cortex)','internal capsule','putamen'],xa:['MCA M1 (proximal, before lenticulostriates)','MCA M1 (distal)','internal carotid artery'],
  cases:['lm1','rm1','lt','lica','tand','malig','slow','fast'],
  why:'M1 feeds the lenticulostriate perforators (deep motor pathways) and then the whole lateral cortex, so weakness, numbness, field loss, gaze deviation and either aphasia (dominant side) or neglect (non-dominant side) appear together.',
  causes:'Large vessel occlusion (heart emboli, carotid disease, dissection). A large putaminal hemorrhage can look the same.',
@@ -245,22 +245,22 @@ const L=[
  s:{chorea:3,abulia:2,disinhib:1,dement:1,icp:1,fa:1},xs:['caudate nucleus','lateral ventricle'],xa:['recurrent artery of Heubner','medial lenticulostriate arteries (A1)'],cases:['ichcd','hd'],
  why:'The caudate head bulges into the lateral ventricle and runs loops with the frontal lobe for motivation and movement control. Its loss in Huntington disease releases chorea; caudate bleeds burst into the ventricle.',
  causes:'Huntington disease, caudate hemorrhage, Heubner artery stroke.',tip:'A caudate bleed often presents like SAH (headache, vomiting, stiff neck) because the blood is in the ventricles.'},
-{id:'stn',n:'Subthalamic nucleus (just below the thalamus)',side:'contra',approx:1,terr:'Thalamoperforating branches (PCA, PCom)',
- s:{ballism:3,chorea:1},xs:['thalamus','diencephalon (hypothalamus and lower thalamus)'],xa:['thalamoperforating artery'],cases:[],
- why:'The subthalamic nucleus brakes movement through the basal ganglia loop. A small infarct or bleed here releases wild flinging of the opposite limbs. The model has no separate subthalamic nucleus, so the area just above it is lit.',
+{id:'stn',n:'Subthalamic nucleus (just below the thalamus)',side:'contra',terr:'Thalamoperforating branches (PCA, PCom)',
+ s:{ballism:3,chorea:1},xs:['subthalamic nucleus','thalamus'],xa:['thalamoperforating artery'],cases:[],
+ why:'The subthalamic nucleus brakes movement through the basal ganglia loop. A small infarct or bleed here releases wild flinging of the opposite limbs.',
  causes:'Lacunar stroke, non-ketotic hyperglycemia (striatum), toxoplasmosis in HIV.',tip:'Check the glucose: severe hyperglycemia can cause hemichorea-hemiballism.'},
 {id:'sn',n:'Substantia nigra and the basal ganglia circuit',side:'mid',terr:'Not usually vascular',
- s:{park:3,dement:1},xs:['cerebral peduncle','midbrain','putamen','globus pallidus'],xa:[],cases:['pd','dlb'],
+ s:{park:3,dement:1},xs:['substantia nigra','putamen','globus pallidus','caudate nucleus'],xa:[],cases:['pd','dlb'],
  why:'Dopamine neurons in the substantia nigra (in the midbrain, just behind the cerebral peduncles) drive the putamen. Losing them gives slowness, stiffness and rest tremor that usually starts on one side.',
  causes:'Parkinson disease, Lewy body dementia, dopamine-blocking drugs (haloperidol, metoclopramide), MSA, PSP, Wilson disease, carbon monoxide.',
  tip:'Drug-induced parkinsonism is symmetric and usually lacks rest tremor: check the medication list first.'},
 {id:'weber',n:'Front of the midbrain (Weber syndrome)',side:'contra',terr:'PCA P1 and basilar tip perforators',
- s:{cn3:3,fa:2,fal:2,nfs:1,dipl:2},not:['broca','wern','glob','neglect','hh'],xs:['cerebral peduncle','oculomotor nerve (CN III)','midbrain'],xa:['PCA P1','basilar tip perforators to midbrain'],cases:['weber'],
+ s:{cn3:3,fa:2,fal:2,nfs:1,dipl:2},not:['broca','wern','glob','neglect','hh'],xs:['cerebral peduncle','substantia nigra','oculomotor nerve (CN III)'],xa:['PCA P1','basilar tip perforators to midbrain'],cases:['weber'],
  why:'Third nerve fibres leave through the cerebral peduncle, which carries the motor tract. One lesion gives a third nerve palsy on its own side and weakness of the opposite body.',
  causes:'Midbrain infarct (P1 or basilar perforators), hemorrhage, tumour, uncal herniation pressing on the peduncle.',
  tip:'Crossed signs (cranial nerve on one side, body on the other) mean brainstem: the cranial nerve tells you the level and the lesion side.'},
 {id:'dmb',n:'Back of the midbrain (Parinaud syndrome)',side:'mid',terr:'Posterior choroidal arteries and basilar tip perforators',
- s:{upg:3,icp:2,nyst:1,dipl:1,cn4:1},xs:['superior colliculus','pineal gland','cerebral aqueduct','midbrain'],xa:['medial posterior choroidal artery (PCA)','basilar tip perforators to midbrain'],cases:['ehyd','pft'],
+ s:{upg:3,icp:2,nyst:1,dipl:1,cn4:1},xs:['superior colliculus','posterior commissure','pineal gland','cerebral aqueduct','periaqueductal grey'],xa:['medial posterior choroidal artery (PCA)','basilar tip perforators to midbrain'],cases:['ehyd','pft'],
  why:'The vertical gaze centres sit by the superior colliculi. Pressure from above (pineal tumour, hydrocephalus) stops upgaze and gives lid retraction, convergence-retraction nystagmus and light-near dissociation.',
  causes:'Pineal region tumour, obstructive hydrocephalus (shunt failure gives "sunset eyes"), thalamic or midbrain stroke or bleed, MS.',
  tip:'In a patient with a shunt, new upgaze palsy means shunt failure until proven otherwise.'},
@@ -282,20 +282,20 @@ const L=[
  tip:'Eyes deviated toward the weak side that will not move with doll\'s eyes point to the pons, not the cortex.'},
 {id:'lpons',n:'Lateral pons (AICA syndrome)',side:'ipsi',terr:'AICA and the labyrinthine artery',
  s:{vert:3,hear:3,pfp:2,fnumb:2,xs:2,lata:2,nyst:2,horner:1},not:['broca','wern','glob','neglect','hh'],
- xs:['pons','middle cerebellar peduncle','facial nerve (CN VII)','vestibulocochlear nerve (CN VIII)','trigeminal nerve (CN V)','flocculus'],xa:['anterior inferior cerebellar artery','labyrinthine (internal auditory) artery'],cases:['aica','vsch'],
+ xs:['pons','middle cerebellar peduncle','facial nerve (CN VII)','vestibulocochlear nerve (CN VIII)','trigeminal nerve (CN V)','flocculus','cerebellopontine angle cistern'],xa:['anterior inferior cerebellar artery','labyrinthine (internal auditory) artery'],cases:['aica','vsch'],
  why:'AICA feeds the lateral pons, the middle cerebellar peduncle and, through the labyrinthine artery, the inner ear. Sudden one-sided deafness with vertigo and facial weakness points here rather than to simple inner ear disease.',
  causes:'AICA stroke; vestibular schwannoma gives the same signs slowly (hearing loss and tinnitus first).',tip:'Vertigo with new hearing loss can be a stroke: HINTS exam and MRI.'},
 {id:'lmed',n:'Lateral medulla (Wallenberg syndrome)',side:'ipsi',terr:'Vertebral artery (most often) or PICA',
  s:{xs:3,vert:3,swal:3,hoarse:3,horner:3,nyst:2,hicc:2,lata:2,fnumb:2},not:['fa','fal','nfs','broca','wern','glob','neglect','hh'],
- xs:['medulla oblongata','glossopharyngeal nerve (CN IX)','vagus nerve (CN X)','vestibulocochlear nerve (CN VIII)'],xa:['posterior inferior cerebellar artery','lateral medullary branches','vertebral artery V4 (intradural, before PICA)'],cases:['wall','vadis'],
+ xs:['medulla oblongata','inferior cerebellar peduncle (restiform body)','glossopharyngeal nerve (CN IX)','vagus nerve (CN X)'],xa:['posterior inferior cerebellar artery','lateral medullary branches','vertebral artery V4 (intradural, before PICA)'],cases:['wall','vadis'],
  why:'The lateral medulla holds the spinal trigeminal nucleus (face pain, same side), the spinothalamic tract (body pain, opposite side), nucleus ambiguus (swallowing, voice), the vestibular nuclei, the sympathetic pathway (Horner) and the inferior cerebellar peduncle. The motor tract is medial, so there is no weakness.',
  causes:'Vertebral artery occlusion or dissection (neck pain, often after neck movement), PICA occlusion.',tip:'Do a swallow screen: aspiration is the main early danger. Look for Horner and crossed numbness in anyone with acute vertigo.'},
 {id:'mmed',n:'Medial medulla (Dejerine syndrome)',side:'contra',terr:'Anterior spinal artery and vertebral branches',
- s:{tongue:3,nfs:3,jpos:3},not:['cfp','broca','wern','hh','neglect'],xs:['medulla oblongata','hypoglossal nerve (CN XII)'],xa:['anterior spinal artery','root of the anterior spinal artery (from V4)','vertebral artery V4 (after PICA)'],cases:[],
+ s:{tongue:3,nfs:3,jpos:3},not:['cfp','broca','wern','hh','neglect'],xs:['medullary pyramid','medulla oblongata','hypoglossal nerve (CN XII)'],xa:['anterior spinal artery','root of the anterior spinal artery (from V4)','vertebral artery V4 (after PICA)'],cases:[],
  why:'The pyramid (motor tract, above where it crosses), the medial lemniscus (position and vibration) and the hypoglossal nerve sit side by side near the midline. Damage weakens the opposite arm and leg with the face spared, takes away their position sense, and the tongue points toward the lesion.',
  causes:'Vertebral or anterior spinal artery stroke.',tip:'Tongue toward the lesion, limbs weak on the other side.'},
 {id:'cblh',n:'Cerebellar hemisphere',side:'ipsi',terr:'SCA (upper part), AICA (front of the lower part), PICA (lower back part)',
- s:{lata:3,nyst:2,scan:2,vert:2,trunk:1,icp:1,dys:1},not:['fa','fal','hs','broca','wern','glob','neglect','hh'],xs:['cerebellar hemisphere'],
+ s:{lata:3,nyst:2,scan:2,vert:2,trunk:1,icp:1,dys:1},not:['fa','fal','hs','broca','wern','glob','neglect','hh'],xs:['cerebellar hemisphere','dentate nucleus'],
  xa:['superior cerebellar artery','posterior inferior cerebellar artery','anterior inferior cerebellar artery'],cases:['rsca','lsca','rpica','ichc','cblh'],
  why:'Each cerebellar hemisphere coordinates the limbs on the SAME side (its pathways cross twice). Damage gives overshooting, intention tremor and clumsy rapid alternating movements.',
  causes:'Cerebellar stroke or hemorrhage (can swell and squeeze the brainstem and fourth ventricle), metastasis, alcohol, phenytoin or lithium toxicity, MS.',
@@ -323,7 +323,7 @@ const L=[
  why:'The upper optic radiation fibres carry the lower visual field through the parietal lobe, so parietal lesions cut the opposite lower quarter.',
  causes:'MCA parietal stroke, tumour, hemorrhage.',tip:'With parietal signs (neglect, Gerstmann), always check the lower field.'},
 {id:'hypo',n:'Hypothalamus and pituitary stalk',side:'mid',terr:'Superior hypophyseal and small perforators from the circle of Willis',
- s:{di:3,temp:3,endo:2,sleepy:1,horner:1},xs:['diencephalon (hypothalamus and lower thalamus)','pituitary stalk','mammillary body'],xa:['superior hypophyseal artery','tuberothalamic (polar) artery (from the PCom)'],cases:['pit','ebd'],
+ s:{di:3,temp:3,endo:2,sleepy:1,horner:1},xs:['hypothalamus','pituitary stalk','mammillary body'],xa:['superior hypophyseal artery','tuberothalamic (polar) artery (from the PCom)'],cases:['pit','ebd'],
  why:'The hypothalamus runs temperature, thirst (ADH made here travels down the stalk), appetite, sleep and the pituitary. Stalk damage stops ADH (diabetes insipidus) and lets prolactin rise.',
  causes:'Craniopharyngioma, pituitary surgery, head injury (stalk shear), brain death, sarcoidosis.',
  tip:'Sudden large urine output with rising sodium after head injury, pituitary surgery or brain death is DI: measure urine output and specific gravity, give desmopressin.'},
@@ -341,7 +341,7 @@ const L=[
  causes:'Basilar occlusion, brainstem hemorrhage, herniation, diffuse axonal injury, hypoxia, drugs, low glucose, sepsis.',
  tip:'Breathing and posture localise roughly from top to bottom: Cheyne-Stokes and decorticate (hemispheres, diencephalon), hyperventilation and decerebrate (midbrain, upper pons), apneustic (pons), ataxic (medulla, near-terminal). Always check glucose, drugs and temperature.'},
 {id:'menin',n:'Meninges and subarachnoid space',side:'mid',terr:'Aneurysms of the circle of Willis (ACom, PCom, basilar tip)',
- s:{thunder:3,mening:3,coma:1,seiz:1,cn3:1,cn6:1,icp:1},xs:['subarachnoid space (CSF)','arachnoid mater','dura mater'],xa:['anterior communicating artery','posterior communicating artery','basilar artery (upper) and tip'],cases:['sah','asent','apg','emen','ttsah','rcvs'],
+ s:{thunder:3,mening:3,coma:1,seiz:1,cn3:1,cn6:1,icp:1},xs:['subarachnoid space (CSF)','suprasellar cistern','Sylvian (lateral) fissure','interhemispheric fissure'],xa:['anterior communicating artery','posterior communicating artery','basilar artery (upper) and tip'],cases:['sah','asent','apg','emen','ttsah','rcvs'],
  why:'Blood or pus in the subarachnoid space irritates the meninges: severe headache, stiff neck, light sensitivity. It is not one spot of brain, but it can block CSF (hydrocephalus) and cause vasospasm days later.',
  causes:'Ruptured aneurysm (thunderclap), bacterial or viral meningitis (fever), trauma, RCVS.',
  tip:'Thunderclap headache: CT within 6 hours is very sensitive; later, LP or CTA. Fever and stiff neck: blood cultures, then antibiotics and dexamethasone without waiting for the CT.'},
@@ -356,7 +356,7 @@ const L=[
  causes:'Pregnancy and postpartum, oestrogen, dehydration, mastoiditis, cancer, inherited clotting disorders.',
  tip:'Headache plus seizures plus a bleed that does not fit an arterial territory, especially in a young woman: CT venogram. Anticoagulate even if there is a bleed.'},
 {id:'nph',n:'Ventricles and periventricular white matter (normal pressure hydrocephalus)',side:'mid',terr:'Not vascular (CSF)',
- s:{gait:3,incont:3,dement:2,abulia:1},xs:['lateral ventricle','third ventricle','corpus callosum'],xa:[],cases:['nph','vad'],
+ s:{gait:3,incont:3,dement:2,abulia:1},xs:['lateral ventricle','third ventricle','periventricular white matter'],xa:[],cases:['nph','vad'],
  why:'Enlarged ventricles stretch the fibres to the legs and bladder that run beside them: magnetic gait first, then urinary urgency, then slowed thinking ("wet, wobbly, wacky").',
  causes:'Idiopathic NPH in older adults; after SAH, meningitis or head injury.',tip:'A large-volume lumbar tap that improves walking predicts benefit from a shunt.'},
 {id:'cn7',n:'Facial nerve or nucleus (peripheral facial palsy)',side:'ipsi',terr:'Usually not vascular (Bell palsy); AICA if in the pons',
@@ -404,7 +404,7 @@ function findX(base,sides){const out=[];const b=base.toLowerCase();
  return out}
 function lay(e){try{const c=e.cat;if(/^Cranial nerves|^Pituitary|visual pathway|^Eye/.test(c))setLayer('land',true);if(c.startsWith('Dura'))setLayer('dura',true);
  if(e.edge)setLayer(c==='Arteries'?'art':'vein',true);if(c.startsWith('Ventricles'))setLayer('vent',true);if(c.startsWith('Deep'))setLayer('deep',true);
- if(c==='Brainstem and cerebellum'){setLayer('bs',true);setLayer('cbl',true)}}catch(err){}}
+ if(/^Brainstem/.test(c)){setLayer('bs',true);setLayer('cbl',true)}}catch(err){}}
 function show(id){const l=L.find(x=>x.id===id);if(!l)return;const sd=lesionSide(l).s;
  const sx=[];for(const b of l.xs)for(const i of findX(b,sd))if(!sx.includes(i))sx.push(i);
  const ax=[];if(ST.art)for(const b of l.xa)for(const i of findX(b,sd))if(!ax.includes(i)&&!sx.includes(i))ax.push(i);
@@ -412,7 +412,7 @@ function show(id){const l=L.find(x=>x.id===id);if(!l)return;const sd=lesionSide(
  ST.busy=true;try{
   const first=sx.length?sx[0]:ax[0];
   if(typeof hideHemi==='function')hideHemi(null);if(typeof setCut==='function')setCut('none');
-  const inner=sx.some(i=>!/^Cortex/.test(XE[i].cat)&&!/^Dura/.test(XE[i].cat));
+  const inner=sx.some(i=>!/^Cortex/.test(XE[i].cat)&&!/^Dura/.test(XE[i].cat)&&!/fissure/i.test(XE[i].name));
   if(typeof setOpacity==='function')setOpacity(inner?0.22:1);
   if(typeof setSel==='function')setSel('',null);
   clearLit();const[m1,m2]=mats();
