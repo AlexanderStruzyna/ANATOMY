@@ -376,7 +376,7 @@ export class Monitor {
       if (x1 > this.plotW) ctx.fillRect(0, 0, Math.min(12, x1 - this.plotW + 12), H);
       this.list.forEach((k, i) => {
         const d = this.def(k); if (!d) return;
-        ctx.strokeStyle = d.col; ctx.lineWidth = 1.6; ctx.beginPath();
+        ctx.strokeStyle = d.col; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath();
         let started = false;
         for (let s = 0; s <= steps; s++) {
           let x = x0 + dx * s / steps; const t = e.t - dt + dt * s / steps;

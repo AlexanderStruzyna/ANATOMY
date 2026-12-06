@@ -2,7 +2,7 @@
 // and the interstitial osmolality gradient (about 300 -> 1200 mOsm/kg). Filtrate and blood flow as particles; drug
 // sites, hormone sites and transport labels are optional overlays. Case states change it (ATN casts, crescents,
 // afferent or efferent constriction, ADH effect, interstitial nephritis, pigment casts, obstruction).
-import {THREE, S, G, on, U} from './core.js?v=6';
+import {THREE, S, G, on, U} from './core.js?v=7';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const N = {segs:{}, parts:[], flow:[], blood:[], labels:[], over:{tx:true, drug:false, horm:false}, st:{}};
 export {N};

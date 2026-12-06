@@ -1,19 +1,19 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift} from './core.js?v=24';
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=24';
-import {RX, DX} from './explain.js?v=24';
-import {SCEN, GROUPS} from './scen.js?v=24';
-import * as EX from './extras.js?v=24';
-import * as DV2 from './devices2.js?v=24';
-import * as FLOW from './flow.js?v=24';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=24';
-import {IMG} from './images.js?v=24';
-import {STUDY} from './study.js?v=24';
-import * as L3 from './leads3d.js?v=24';
-import {PEARL, together} from './pearls.js?v=24';
-import {LEADDIR, leadOf} from './rhythm.js?v=24';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=24';
-import * as CL from './clot.js?v=24';
-import * as HS from './sounds.js?v=24';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=25';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=25';
+import {RX, DX} from './explain.js?v=25';
+import {SCEN, GROUPS} from './scen.js?v=25';
+import * as EX from './extras.js?v=25';
+import * as DV2 from './devices2.js?v=25';
+import * as FLOW from './flow.js?v=25';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=25';
+import {IMG} from './images.js?v=25';
+import {STUDY} from './study.js?v=25';
+import * as L3 from './leads3d.js?v=25';
+import {PEARL, together} from './pearls.js?v=25';
+import {LEADDIR, leadOf} from './rhythm.js?v=25';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=25';
+import * as CL from './clot.js?v=25';
+import * as HS from './sounds.js?v=25';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -81,7 +81,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=24').then(m => m.on('error', showErr));
+import('./core.js?v=25').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -105,10 +105,12 @@ import('./core.js?v=24').then(m => m.on('error', showErr));
   if (q.get('tab')) document.querySelector(`.tab[data-p=${q.get('tab')}]`)?.click();
   if (q.get('noanim')) playing = false;
   document.title = document.title; window.__ready = true;
-  let last = performance.now(), mt = 0; still = !!q.get('still');
+  let last = performance.now(), mt = 0, ft = 0.016, fc = 0; still = !!q.get('still');
   const loop = now => {
     if (still) { requestAnimationFrame(loop); return; }
-    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+    const raw = (now - last) / 1000, dt = Math.max(0, Math.min(0.1, raw)); last = now;
+    // frame-time average: below ~45 fps, draw the 3D heart on every other frame and keep the monitor on every frame
+    ft = ft * 0.92 + Math.min(0.2, raw) * 0.08; if (ft > 0.022 && (++fc & 1)) skipNextRender();
     if (playing) { eng.step(dt * speed); U.uT.value = eng.t; }
     frame(playing ? dt * speed : 0, dt);
     mt += dt; if (mt > 0.5) { mt = 0; mon.measure(); }

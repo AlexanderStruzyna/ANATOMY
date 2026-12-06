@@ -2,8 +2,8 @@
 // Easy: one correct first-line treatment fixes it. Medium: several correct steps. Extreme: many drips,
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
-import {MEDS, MED_GROUPS} from './meds.js?v=24';
-import {PEARL} from './pearls.js?v=24';
+import {MEDS, MED_GROUPS} from './meds.js?v=25';
+import {PEARL} from './pearls.js?v=25';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [

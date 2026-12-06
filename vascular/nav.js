@@ -118,3 +118,47 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   addEventListener('resize', e => { if (e.isTrusted) recheck(); requestAnimationFrame(place); }); addEventListener('scroll', place, true); setInterval(place, 700);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
+(function () {
+  if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
+  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
+  function go() {
+    navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      // first visit: the files this page already loaded were not seen by the cache yet, so hand it their addresses
+      var urls = [location.href].concat(performance.getEntriesByType('resource').map(function (e) { return e.name; }));
+      if (reg.active) reg.active.postMessage({cache: urls.filter(function (u) { return u.indexOf(location.origin) === 0; })});
+    }).catch(function () {});
+  }
+  if (document.readyState === 'complete') setTimeout(go, 1500); else addEventListener('load', function () { setTimeout(go, 1500); });
+})();
+
+// slow-load note: says whether the network or the computer's graphics is the bottleneck (shown only when something is slow)
+(function () {
+  var tries = 0;
+  function check() {
+    try {
+      var big = performance.getEntriesByType('resource').filter(function (e) { return /\.(mpk|bin)(\?|$)|bin\.js/.test(e.name) && e.responseEnd > 0; })
+        .sort(function (a, b) { return (b.encodedBodySize || b.transferSize || 0) - (a.encodedBodySize || a.transferSize || 0); })[0];
+      if (!big && ++tries < 30) return setTimeout(check, 2000);
+      var rend = 'unknown';
+      try { var c = document.createElement('canvas'), gl = c.getContext('webgl'); if (gl) { var ri = gl.getExtension('WEBGL_debug_renderer_info'); rend = ri ? gl.getParameter(ri.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); var lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } else rend = 'none'; } catch (e) {}
+      var soft = rend === 'none' || /swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(rend);
+      var secs = big ? (big.responseEnd - big.startTime) / 1000 : 0, mb = big ? (big.encodedBodySize || big.transferSize || 0) / 1e6 : 0;
+      var fromCache = big && big.transferSize === 0;
+      var slowNet = !fromCache && secs > 8, msg = [];
+      if (soft) msg.push('This browser is drawing 3D <b>without the graphics card</b> (software mode), so the 3D view will be slow. ' +
+        'Chrome or Edge: Settings &rarr; System &rarr; turn on <i>Use graphics acceleration when available</i>, then restart the browser. On a work computer this may be locked by IT.');
+      if (slowNet) msg.push('The 3D model (' + mb.toFixed(1) + ' MB) took <b>' + Math.round(secs) + ' s</b> to download (' + (mb / secs).toFixed(2) + ' MB/s), so the <b>network</b> is slow here (work networks often filter downloads). ' +
+        'After the first visit it opens from this device&rsquo;s copy.');
+      if (!msg.length) return;
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;left:8px;bottom:8px;max-width:min(420px,calc(100vw - 16px));z-index:99999;background:#1d2633;color:#e8eef5;border:1px solid #f2a33a;border-radius:10px;padding:10px 32px 10px 12px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5)';
+      d.innerHTML = '<b style="color:#f2a33a">Why this is slow</b><br>' + msg.join('<br><br>') + '<div style="opacity:.6;font-size:11px;margin-top:6px">Graphics: ' + String(rend).replace(/[<>&]/g, '') + '</div>';
+      var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Close');
+      x.style.cssText = 'position:absolute;top:4px;right:6px;background:none;border:0;color:#e8eef5;font-size:20px;cursor:pointer';
+      x.onclick = function () { d.remove(); }; d.appendChild(x); document.body.appendChild(d);
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(check, 2500); else addEventListener('load', function () { setTimeout(check, 2500); });
+})();
