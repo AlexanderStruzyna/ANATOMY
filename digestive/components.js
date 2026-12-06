@@ -1,0 +1,288 @@
+// Organ components for the digestive simulator, read by ../organparts.js. Part: [name, what and where, what it does,
+// clinical, Wikimedia Commons image search (used only by tools/partsimg.py to fetch img/parts/)].
+window.ORGAN_PARTS = {
+'Oral cavity and tongue': {aka:['Tongue', 'Mouth', 'Oral cavity'], sum:'Entry of the gut: mechanical digestion, the first enzymes (salivary amylase and lingual lipase), taste and the voluntary phase of swallowing.',
+ pics:[['Tongue surface', 'human tongue papillae dorsum photo'], ['Tongue histology', 'tongue histology circumvallate papilla']],
+ groups:[
+ ['Gross parts', [
+  ['Lips and vestibule', 'The vestibule is the slit between lips/cheeks and teeth; orbicularis oris closes the lips.', 'Seals the mouth during chewing and swallowing.', 'Facial nerve palsy: food pockets in the vestibule and drooling on the weak side.'],
+  ['Hard and soft palate', 'Bony hard palate in front; muscular soft palate behind ending in the uvula.', 'Soft palate rises to seal the nasopharynx during swallowing.', 'Cleft palate and palatal weakness cause nasal regurgitation.', 'hard palate soft palate uvula photo'],
+  ['Teeth', '32 adult teeth (each quadrant: 2 incisors, 1 canine, 2 premolars, 3 molars). Enamel over dentine around a pulp of vessels and nerves.', 'Cut, tear and grind food to raise surface area for enzymes.', 'Dental plaque seeds ventilator-associated pneumonia; oral care with toothbrushing lowers VAP risk.', 'human tooth cross section'],
+  ['Floor of mouth and frenulum', 'Mylohyoid forms the floor; the lingual frenulum tethers the tongue; submandibular ducts open beside it.', 'Supports the tongue; route for saliva.', 'Ludwig angina: floor-of-mouth cellulitis pushes the tongue up and back, a true airway emergency.'],
+  ['Oropharynx and tonsils', 'Behind the palatoglossal folds: palatine tonsils between the arches, lingual tonsil on the tongue base.', 'Shared air and food passage; tonsils sample antigens.', 'Peritonsillar abscess: trismus, uvula deviation, hot-potato voice.', 'palatine tonsils photo'],
+ ]],
+ ['Tongue structure', [
+  ['Sulcus terminalis', 'V-shaped groove separating the anterior two thirds (oral, from the first pharyngeal arch region) and posterior third (pharyngeal).', 'Marks the different nerve supplies of the two parts.', 'Explains split taste and touch loss: chorda tympani (VII) front, glossopharyngeal (IX) back.'],
+  ['Filiform papillae', 'Most numerous, cone-shaped, keratinised, no taste buds.', 'Grip and abrade food; give the tongue its velvety texture.', 'Overgrown filiform papillae cause black hairy tongue (antibiotics, smoking).'],
+  ['Fungiform papillae', 'Mushroom-shaped red dots, mostly at the tip and sides, with taste buds on top.', 'Taste (sweet and salty detected best at the tip).'],
+  ['Circumvallate papillae', '8 to 12 large papillae in a V in front of the sulcus terminalis, each in a trench fed by von Ebner glands.', 'Hold most taste buds, especially bitter.', 'Often mistaken for lumps by patients.', 'circumvallate papilla histology'],
+  ['Foliate papillae', 'Vertical folds on the posterior sides of the tongue.', 'Taste buds (sour).'],
+  ['Taste buds', 'Barrel-shaped clusters of 50 to 100 receptor cells with a taste pore, renewed every 10 days.', 'Detect sweet, salty, sour, bitter and umami.', 'Chemotherapy, zinc deficiency and many drugs cause dysgeusia.', 'taste bud histology'],
+  ['Intrinsic muscles', 'Longitudinal, transverse and vertical fibres inside the tongue, no bony attachment.', 'Change the tongue\'s shape for speech and bolus forming.'],
+  ['Extrinsic muscles', 'Genioglossus, hyoglossus, styloglossus and palatoglossus.', 'Move the tongue; genioglossus protrudes it and keeps it off the posterior pharynx.', 'Loss of genioglossus tone under sedation lets the tongue obstruct the airway: jaw thrust or an oropharyngeal airway fixes it.'],
+ ]],
+ ['Salivary glands', [
+  ['Parotid gland and duct', 'Largest, serous; Stensen duct opens opposite the upper second molar. Facial nerve runs through it.', 'Amylase-rich watery saliva.', 'Dehydrated, intubated patients get suppurative parotitis (Staph aureus); mumps causes bilateral parotitis.', 'parotid gland histology'],
+  ['Submandibular gland and duct', 'Mixed, mostly serous; Wharton duct opens beside the frenulum.', 'About 70% of resting saliva.', 'Most salivary stones form here (alkaline, viscous saliva, uphill duct).'],
+  ['Sublingual gland', 'Smallest, mostly mucous, under the floor-of-mouth mucosa.', 'Mucous saliva.', 'Ranula: mucus cyst from a damaged sublingual duct.'],
+  ['Serous and mucous acini', 'Serous cells stain dark (zymogen granules); mucous cells pale; serous demilunes cap mucous acini.', 'Make amylase, mucins, lysozyme, IgA.', 'Anticholinergics reduce saliva: dry mouth, caries and parotitis.', 'serous demilune histology'],
+ ]],
+]},
+
+'Oesophagus': {aka:['Esophagus', 'Oesophagus'], sum:'A 25 cm muscular tube from the pharynx (C6) to the stomach (T11), with two sphincters and a wall that changes from skeletal to smooth muscle.',
+ pics:[['Endoscopy of normal oesophagus', 'normal esophagus endoscopy'], ['Oesophageal mucosa', 'esophagus histology stratified squamous']],
+ groups:[
+ ['Gross parts', [
+  ['Upper oesophageal sphincter', 'Cricopharyngeus at C6, the narrowest point of the gut.', 'Stays closed at rest to keep air out and stop reflux into the airway; relaxes to swallow.', 'Zenker diverticulum bulges just above it (Killian triangle).'],
+  ['Cervical oesophagus', 'C6 to the thoracic inlet, behind the trachea.', 'Conducts the bolus.', 'Recurrent laryngeal nerves run in the tracheo-oesophageal groove: injured in neck surgery.'],
+  ['Thoracic oesophagus', 'Behind the trachea, left atrium and aorta in the posterior mediastinum.', 'Conducts the bolus by peristalsis.', 'An enlarged left atrium indents it (seen on barium swallow); TOE probes sit here.'],
+  ['Three anatomical narrowings', 'At cricopharyngeus, where the aortic arch and left main bronchus cross, and at the diaphragmatic hiatus.', 'Normal narrow points.', 'Where swallowed objects and pills lodge (pill oesophagitis).'],
+  ['Lower oesophageal sphincter', 'A physiological high-pressure zone 3 to 4 cm long at the gastro-oesophageal junction, helped by the right crus of the diaphragm.', 'Prevents reflux.', 'Low LES tone causes GORD; failure to relax is achalasia.'],
+  ['Z-line (squamocolumnar junction)', 'Wavy line where pale squamous lining meets salmon-pink gastric lining.', 'Marks the end of the oesophageal lining.', 'Salmon tongues above it suggest Barrett oesophagus.', 'z line esophagus endoscopy'],
+ ]],
+ ['Wall layers', [
+  ['Non-keratinised stratified squamous epithelium', 'Many cell layers, flat at the surface.', 'Resists abrasion from food.', 'Squamous cell carcinoma arises here (smoking, alcohol).', 'esophagus stratified squamous epithelium histology'],
+  ['Lamina propria and muscularis mucosae', 'Loose connective tissue with a thin smooth-muscle layer beneath.', 'Supports the mucosa, moves it locally.', 'Eosinophils above 15 per high-power field here define eosinophilic oesophagitis.'],
+  ['Submucosa with oesophageal glands', 'Dense connective tissue with mucous glands and the venous plexus.', 'Lubricates the lumen.', 'Submucosal veins dilate into varices in portal hypertension.'],
+  ['Muscularis propria', 'Upper third skeletal, middle mixed, lower third smooth muscle; inner circular, outer longitudinal.', 'Peristalsis.', 'Explains why myasthenia and myositis affect the upper oesophagus and scleroderma the lower.'],
+  ['Adventitia (no serosa)', 'Loose connective tissue; only the short abdominal part has serosa.', 'Anchors the oesophagus in the mediastinum.', 'No serosa lets cancers spread early and leaks reach the mediastinum (mediastinitis after Boerhaave perforation).'],
+  ['Myenteric (Auerbach) plexus', 'Nerve ganglia between the circular and longitudinal muscle.', 'Coordinates peristalsis and LES relaxation.', 'Loss of its inhibitory neurons causes achalasia; Chagas disease destroys it.'],
+ ]],
+ ['Blood and drainage', [
+  ['Arterial supply', 'Inferior thyroid (upper), aortic oesophageal branches (middle), left gastric (lower).', 'Segmental supply.'],
+  ['Porto-systemic venous anastomosis', 'Lower oesophageal veins drain both to the left gastric (portal) and azygos (systemic) veins.', 'Normal venous drainage.', 'Portal hypertension shunts blood here: oesophageal varices that bleed massively; treat with terlipressin, antibiotics, banding, balloon tamponade, TIPS.', 'esophageal varices endoscopy'],
+ ]],
+]},
+
+'Stomach': {aka:['Stomach', 'Gastric'], sum:'J-shaped reservoir that stores, churns and starts protein digestion with acid and pepsin, and makes intrinsic factor and ghrelin.',
+ pics:[['Opened stomach with rugae', 'human stomach mucosa rugae specimen'], ['Gastric fundic glands', 'fundic gland histology parietal chief cells']],
+ groups:[
+ ['Regions', [
+  ['Cardia', 'Small zone around the gastro-oesophageal opening.', 'Mucous glands protect against reflux of acid.'],
+  ['Fundus', 'Dome above the cardia, under the left hemidiaphragm; usually holds a gas bubble.', 'Receptive relaxation stores food.', 'The gastric air bubble on an erect chest X-ray; fundal varices bleed in splenic vein thrombosis.'],
+  ['Body', 'Largest part, between fundus and the angular notch.', 'Main acid- and pepsin-secreting region (oxyntic mucosa).', 'Autoimmune gastritis destroys body parietal cells: B12 deficiency (pernicious anaemia).'],
+  ['Antrum', 'Distal third, from the angular incisure to the pylorus.', 'Grinds food; G cells release gastrin.', 'H. pylori gastritis and gastric ulcers favour the antrum and lesser curve.'],
+  ['Pylorus and pyloric sphincter', 'Thick ring of circular muscle at the outlet.', 'Meters chyme into the duodenum in small squirts.', 'Infant pyloric stenosis: projectile non-bilious vomiting, hypochloraemic metabolic alkalosis.'],
+  ['Lesser and greater curvature', 'Lesser curve faces up and right (lesser omentum); greater curve faces down and left (greater omentum).', 'Attachment of omenta and vessels.', 'Posterior duodenal ulcers erode the gastroduodenal artery; lesser curve ulcers the left gastric artery.'],
+  ['Rugae', 'Longitudinal mucosal folds that flatten when the stomach fills.', 'Let the stomach expand to about 1.5 L.', 'Thick rugae suggest Ménétrier disease or Zollinger-Ellison.', 'stomach rugae'],
+ ]],
+ ['Wall and glands', [
+  ['Gastric pits (foveolae)', 'Surface invaginations lined by mucous cells, each feeding 3 to 7 glands.', 'Surface mucous cells secrete mucus and bicarbonate as a protective gel.', 'NSAIDs cut prostaglandin-driven mucus and bicarbonate: erosions and ulcers.'],
+  ['Muscularis externa (three layers)', 'An extra inner oblique layer plus circular and longitudinal muscle.', 'Powerful churning and grinding.', 'Gastroparesis (diabetes, opioids, critical illness) delays emptying; prokinetics: erythromycin, metoclopramide.'],
+  ['Serosa', 'Visceral peritoneum covering the stomach.', 'Lets it glide.', 'A perforated ulcer leaks into the peritoneum: free air under the diaphragm.'],
+ ]],
+ ['Cells', [
+  ['Parietal (oxyntic) cells', 'Large pink cells in the upper gland with intracellular canaliculi; H+/K+ ATPase pumps.', 'Secrete HCl and intrinsic factor.', 'PPIs block the H+/K+ ATPase; loss of intrinsic factor means no B12 absorption.', 'parietal cell histology'],
+  ['Chief cells', 'Basophilic cells at the gland base.', 'Secrete pepsinogen (activated to pepsin by acid) and gastric lipase.'],
+  ['Mucous neck cells', 'In the gland neck.', 'Acidic mucus; stem cells nearby renew the lining every few days.'],
+  ['G cells', 'Enteroendocrine cells of the antrum.', 'Gastrin, which drives acid secretion and mucosal growth.', 'Gastrinoma (Zollinger-Ellison): multiple, distal or refractory ulcers.'],
+  ['Enterochromaffin-like (ECL) cells', 'Neuroendocrine cells in the body.', 'Histamine, which stimulates parietal cells via H2 receptors.', 'Target of H2 blockers (famotidine).'],
+  ['D cells', 'Somatostatin cells.', 'Brake on gastrin and acid.', 'Octreotide (a somatostatin analogue) reduces splanchnic flow in variceal bleeding.'],
+ ]],
+ ['Blood, nerves and lymph', [
+  ['Left and right gastric arteries', 'Run along the lesser curve (from coeliac trunk and hepatic artery).', 'Supply the lesser curve.'],
+  ['Gastroepiploic arteries and short gastrics', 'Along the greater curve and fundus (from splenic and gastroduodenal arteries).', 'Supply the greater curve and fundus.'],
+  ['Vagus nerves', 'Anterior (left) and posterior (right) trunks on the oesophagus.', 'Drive acid secretion, receptive relaxation and motility.', 'Vagotomy once treated ulcers; vagal injury causes gastroparesis.'],
+  ['Gastric lymph nodes', 'Follow the arteries to coeliac nodes.', 'Drain the stomach.', 'Virchow node (left supraclavicular) signals spread of gastric cancer.'],
+ ]],
+]},
+
+'Small intestine': {aka:['Small intestine', 'Small bowel', 'Duodenum', 'Jejunum', 'Ileum'], sum:'About 6 m long, it finishes digestion and absorbs most nutrients through a surface area of roughly 30 m² built by folds, villi and microvilli.',
+ pics:[['Small intestine villi', 'small intestine villi histology'], ['Small bowel endoscopy', 'duodenum endoscopy normal']],
+ groups:[
+ ['Gross parts', [
+  ['Duodenal bulb (D1)', 'First 5 cm, mobile and intraperitoneal.', 'Receives acidic chyme.', 'Site of most peptic ulcers; posterior ulcers bleed from the gastroduodenal artery.'],
+  ['Descending duodenum (D2) and major papilla', 'Retroperitoneal, curving around the pancreatic head; the ampulla of Vater opens here.', 'Bile and pancreatic juice enter.', 'ERCP cannulates the papilla; gallstones impact at the ampulla causing pancreatitis.', 'major duodenal papilla endoscopy'],
+  ['Horizontal duodenum (D3)', 'Crosses the spine between the aorta and superior mesenteric artery.', 'Conducts chyme.', 'SMA syndrome: compression after rapid weight loss causes vomiting.'],
+  ['Duodenojejunal flexure and ligament of Treitz', 'Suspensory muscle fixing the flexure.', 'Marks the end of the duodenum.', 'Divides upper from lower GI bleeding.'],
+  ['Jejunum', 'Proximal two fifths: thick wall, wide lumen, tall plicae, long vasa recta, few arcades.', 'Absorbs most sugars, amino acids and fats.'],
+  ['Ileum', 'Distal three fifths: thinner wall, more fat, many arcades, short vasa recta, Peyer patches.', 'Absorbs vitamin B12 with intrinsic factor and recycles bile salts.', 'Ileal resection or Crohn disease: B12 deficiency, bile-acid diarrhoea, gallstones and oxalate kidney stones.'],
+  ['Ileocaecal valve', 'Lips of ileum projecting into the caecum.', 'Slows emptying, limits backflow of colonic bacteria.', 'A competent valve in large-bowel obstruction makes a closed loop: caecal perforation risk.'],
+  ['Meckel diverticulum', 'Remnant of the vitelline duct on the antimesenteric ileum (rule of 2s: 2% of people, 2 feet from the valve, 2 inches long).', 'No function.', 'May hold gastric mucosa: painless rectal bleeding in children; can cause intussusception.'],
+  ['Mesentery', 'Fan-shaped fold carrying vessels, nerves and lymphatics from the posterior wall.', 'Suspends and supplies the jejunum and ileum.', 'Volvulus twists it: strangulation and ischaemia.'],
+ ]],
+ ['Absorptive surface', [
+  ['Plicae circulares (valvulae conniventes)', 'Permanent circular folds of mucosa and submucosa, tallest in the jejunum.', 'Triple the surface and slow chyme.', 'Cross the full width of bowel on X-ray, unlike colonic haustra: helps tell small from large bowel obstruction.'],
+  ['Villi', 'Finger-like mucosal projections 0.5 to 1 mm tall, each with a capillary network and a lacteal.', 'Multiply the surface by about 10.', 'Coeliac disease flattens villi (villous atrophy) with crypt hyperplasia.', 'intestinal villus histology'],
+  ['Microvilli (brush border)', 'About 3000 per enterocyte, coated with glycocalyx and enzymes.', 'Lactase, sucrase and peptidases finish digestion at the surface.', 'Lost in villous injury: secondary lactose intolerance after gastroenteritis.', 'microvilli electron micrograph'],
+  ['Crypts of Lieberkühn', 'Tubular glands between villi with stem cells at the base.', 'Renew the lining every 3 to 5 days; secrete fluid and chloride.', 'Chemotherapy and radiation hit fast-dividing crypts: mucositis and diarrhoea. Cholera toxin turns on CFTR here: massive secretory diarrhoea.'],
+  ['Lacteals', 'Blind-ended lymphatic capillaries in each villus.', 'Carry fat as chylomicrons to the thoracic duct.', 'Thoracic duct injury leaks milky chyle (chylothorax).'],
+  ['Brunner glands', 'Submucosal glands only in the duodenum.', 'Alkaline mucus neutralises gastric acid.', 'Hallmark that tells duodenum from other bowel on a slide.', 'brunner gland histology'],
+  ['Peyer patches', 'Aggregated lymphoid follicles in the ileal submucosa with overlying M cells.', 'Sample gut antigens and make IgA.', 'Lead point for intussusception after viral infection; Salmonella typhi enters here.', 'peyer patch histology'],
+ ]],
+ ['Cells', [
+  ['Enterocytes', 'Tall columnar absorptive cells with a brush border, joined by tight junctions.', 'Absorb sugars (SGLT1, GLUT5), amino acids, fats, iron (duodenum), calcium.', 'Oral rehydration works because SGLT1 co-transports sodium with glucose, even in cholera.'],
+  ['Goblet cells', 'Goblet-shaped, mucin-filled, increasing toward the ileum.', 'Mucus layer.', 'Goblet cells in the oesophagus define Barrett metaplasia.'],
+  ['Paneth cells', 'At crypt bases, with bright red granules.', 'Antimicrobial defensins and lysozyme.', 'Paneth cell dysfunction is linked to Crohn disease.', 'paneth cells histology'],
+  ['Enteroendocrine cells', 'Scattered I, S, K and L cells.', 'CCK (gallbladder, pancreas), secretin (bicarbonate), GIP and GLP-1 (insulin).', 'GLP-1 agonists (semaglutide) copy L-cell hormone: slower gastric emptying, insulin release.'],
+  ['M cells', 'Specialised cells over Peyer patches.', 'Ferry antigens to immune cells.'],
+ ]],
+ ['Blood and drainage', [
+  ['Superior mesenteric artery and arcades', 'SMA leaves the aorta at L1, giving jejunal and ileal branches that form arcades and straight vasa recta.', 'Supply from distal duodenum to two thirds of the transverse colon.', 'Acute mesenteric ischaemia (embolus at SMA origin in AF): pain out of proportion to examination, rising lactate.', 'superior mesenteric artery angiography'],
+  ['Superior mesenteric vein', 'Joins the splenic vein behind the pancreatic neck to form the portal vein.', 'Takes absorbed nutrients to the liver.', 'Mesenteric vein thrombosis in hypercoagulable states.'],
+ ]],
+]},
+
+'Large intestine': {aka:['Large intestine', 'Colon', 'Large bowel', 'Caecum', 'Cecum'], sum:'About 1.5 m from caecum to anal canal; absorbs water and salt, houses the microbiome and stores faeces.',
+ pics:[['Colonoscopy of normal colon', 'normal colon colonoscopy'], ['Colonic crypts', 'colon mucosa histology crypts goblet']],
+ groups:[
+ ['Gross parts', [
+  ['Caecum', 'Blind pouch below the ileocaecal valve in the right iliac fossa; widest part of the colon.', 'Receives ileal contents, mixes and absorbs water.', 'Widest diameter means highest wall tension (Laplace): perforates first in distal obstruction; caecum over 12 cm is dangerous.'],
+  ['Appendix', 'Narrow tube from the caecum where the taeniae converge; base at McBurney point.', 'Lymphoid tissue; may reseed the microbiome.', 'Appendicitis from luminal obstruction; pain moves from umbilicus to right iliac fossa.', 'appendix histology cross section'],
+  ['Ascending colon and hepatic flexure', 'Retroperitoneal on the right, turning under the liver.', 'Water absorption, fermentation.', 'Right-sided cancers bleed occultly: iron-deficiency anaemia.'],
+  ['Transverse colon', 'Intraperitoneal, hangs on the transverse mesocolon.', 'Mixing and absorption.', 'Toxic megacolon (above 6 cm) in severe colitis or C. difficile.'],
+  ['Splenic flexure', 'High in the left upper quadrant, a watershed between SMA and IMA territories.', 'Turns down to the descending colon.', 'Classic site of ischaemic colitis after hypotension.'],
+  ['Descending and sigmoid colon', 'Left side; the sigmoid is mobile on its mesocolon.', 'Stores and dehydrates faeces.', 'Diverticular disease mostly sigmoid; sigmoid volvulus gives a coffee-bean sign on X-ray.'],
+  ['Rectum', 'From S3 to the anorectal junction, about 12 cm, with three transverse folds.', 'Stores faeces; stretch triggers the urge to defecate.', 'Digital rectal exam and rectal tubes; rectal cancer staged with MRI.'],
+  ['Anal canal and dentate line', 'About 4 cm; the dentate (pectinate) line divides endoderm above from ectoderm below.', 'Continence with the sphincters.', 'Above the line: painless internal haemorrhoids and adenocarcinoma; below: painful external haemorrhoids and squamous cancer.'],
+ ]],
+ ['Distinctive features', [
+  ['Taeniae coli', 'Three ribbons of outer longitudinal muscle.', 'Shorten the colon into pouches.', 'Converge at the appendix base: surgeons follow them to find it.'],
+  ['Haustra', 'Sacculations made by the taeniae.', 'Segmental mixing movements.', 'Haustral folds do not cross the full width on X-ray; lost (lead-pipe colon) in chronic ulcerative colitis.'],
+  ['Epiploic appendages', 'Fat tags on the serosa.', 'No known function.', 'Torsion causes epiploic appendagitis, mimicking diverticulitis.'],
+  ['Colonic crypts and goblet cells', 'Straight crypts, no villi, very many goblet cells.', 'Mucus for lubrication; colonocytes absorb Na+ and water and burn short-chain fatty acids.', 'Crypt abscesses and distortion are signs of IBD on biopsy.'],
+  ['Gut microbiome', 'About 10^13 bacteria, mostly anaerobes.', 'Ferments fibre to short-chain fatty acids, makes vitamin K, resists pathogens.', 'Antibiotics disrupt it: C. difficile colitis; treat with oral vancomycin or fidaxomicin.', 'Clostridioides difficile pseudomembranous colitis'],
+ ]],
+ ['Sphincters and continence', [
+  ['Internal anal sphincter', 'Thickened circular smooth muscle, involuntary.', 'Provides most resting tone.', 'Relaxes reflexly when the rectum fills (rectoanal inhibitory reflex), absent in Hirschsprung disease.'],
+  ['External anal sphincter', 'Skeletal muscle supplied by the pudendal nerve (S2 to S4).', 'Voluntary squeeze.', 'Injured in obstetric tears; lost tone in cauda equina syndrome.'],
+  ['Puborectalis', 'Sling of levator ani around the anorectal junction.', 'Keeps the anorectal angle at about 90 degrees for continence.'],
+ ]],
+ ['Blood supply', [
+  ['Inferior mesenteric artery', 'From the aorta at L3: left colic, sigmoid and superior rectal branches.', 'Supplies the distal third of the transverse colon to the upper rectum.', 'Often tied in aortic aneurysm repair: watch for postoperative ischaemic colitis.'],
+  ['Marginal artery of Drummond', 'Continuous arcade along the colon joining SMA and IMA branches.', 'Collateral supply.'],
+  ['Rectal veins (porto-systemic)', 'Superior rectal vein drains to portal; middle and inferior to systemic veins.', 'Venous drainage.', 'Rectal varices in portal hypertension; low rectal drugs partly bypass the liver.'],
+ ]],
+]},
+
+'Liver': {aka:['Liver', 'Hepatic'], sum:'Largest gland (about 1.5 kg), with dual blood supply (75% portal vein, 25% hepatic artery), divided into 8 Couinaud segments and about a million lobules.',
+ pics:[['Liver specimen', 'human liver specimen photograph'], ['Liver lobule histology', 'liver histology central vein portal triad'], ['Liver CT', 'liver CT normal axial']],
+ groups:[
+ ['Gross parts', [
+  ['Right lobe', 'Largest lobe, under the right hemidiaphragm.', 'Most hepatic mass.', 'Liver biopsy through the right intercostal spaces in the mid-axillary line.'],
+  ['Left lobe', 'Separated anatomically by the falciform ligament.', 'Lies over the stomach.', 'Left lateral segments are used in living-donor transplant for children.'],
+  ['Caudate lobe (segment I)', 'Posterior, beside the IVC, draining directly into the IVC.', 'Own blood supply and drainage.', 'Spared and enlarged in Budd-Chiari syndrome because its veins drain separately.'],
+  ['Quadrate lobe', 'Between the gallbladder fossa and ligamentum teres.', 'Part of segment IV.'],
+  ['Porta hepatis', 'Hilum where portal vein, hepatic artery and bile duct enter and leave.', 'Gateway to the liver.', 'Pringle manoeuvre clamps here to control bleeding.'],
+  ['Bare area', 'Part of the posterior surface not covered by peritoneum, against the diaphragm.', 'Fixes the liver.', 'Route for infection to spread between abdomen and chest.'],
+  ['Glisson capsule', 'Thin fibrous capsule.', 'Covers the liver and continues inward with vessels.', 'Stretching it causes right upper quadrant pain in hepatitis and congestion; subcapsular haematoma in HELLP.'],
+  ['Falciform and coronary ligaments', 'Peritoneal folds attaching the liver to the abdominal wall and diaphragm; the ligamentum teres is the remnant of the umbilical vein.', 'Suspend the liver.', 'The umbilical vein recanalises in portal hypertension: caput medusae.'],
+ ]],
+ ['Couinaud segments', [
+  ['Segments II and III (left lateral)', 'Left of the falciform ligament.', 'Each segment has its own portal pedicle and biliary drainage.', 'Allows resection of single segments.'],
+  ['Segment IV', 'Left medial, between falciform ligament and the main portal fissure (Cantlie line).'],
+  ['Cantlie line', 'Line from gallbladder fossa to IVC, along the middle hepatic vein.', 'True divide between functional right and left liver.', 'Basis of right and left hepatectomy.'],
+  ['Segments V to VIII (right liver)', 'V and VIII anterior, VI and VII posterior, divided by the right hepatic vein.', 'Functional right liver.', 'Right lobe donation in adult living-donor transplant.'],
+ ]],
+ ['Microscopic structure', [
+  ['Classic hepatic lobule', 'Hexagon with a central vein in the middle and portal triads at the corners.', 'Structural unit.', 'Centrilobular necrosis in shock liver and heart failure (nutmeg liver).', 'hepatic lobule histology'],
+  ['Portal triad', 'Branch of the portal vein, hepatic artery and bile duct (plus lymphatics) in connective tissue.', 'Brings blood in and takes bile out.', 'Interface hepatitis around triads in autoimmune and viral hepatitis.', 'portal triad liver histology'],
+  ['Acinus zones 1 to 3', 'Zone 1 next to the portal triad (best oxygen), zone 3 next to the central vein (least oxygen, most CYP450).', 'Functional unit by oxygen gradient.', 'Zone 3 dies first in hypoperfusion and paracetamol toxicity (NAPQI made by CYP2E1 there); zone 1 in some toxins.'],
+  ['Hepatic sinusoids', 'Wide, leaky capillaries with fenestrated endothelium and no basement membrane.', 'Mix portal and arterial blood while plasma reaches hepatocytes.', 'Sinusoidal obstruction syndrome after stem-cell transplant conditioning.'],
+  ['Space of Disse', 'Gap between sinusoid endothelium and hepatocytes, full of microvilli.', 'Plasma exchange with hepatocytes; lymph forms here.'],
+  ['Bile canaliculi', 'Tiny channels between adjacent hepatocytes, flowing toward the portal triad (opposite to blood).', 'Collect bile.', 'Cholestasis plugs them with bile.'],
+  ['Central vein', 'Drains sinusoids into hepatic veins and the IVC.', 'Outflow.'],
+ ]],
+ ['Cells', [
+  ['Hepatocytes', 'Polygonal cells in plates one to two cells thick; about 80% of liver volume.', 'Make albumin and clotting factors, glucose (gluconeogenesis, glycogen), urea, bile; metabolise drugs (CYP450) and bilirubin.', 'Failure shows as raised INR, low albumin, hypoglycaemia, high ammonia (encephalopathy) and jaundice.', 'hepatocytes histology'],
+  ['Kupffer cells', 'Resident macrophages lining the sinusoids.', 'Clear bacteria and gut-derived toxins from portal blood.', 'Cirrhosis impairs this: higher risk of bacteraemia and SBP.', 'kupffer cells'],
+  ['Hepatic stellate (Ito) cells', 'In the space of Disse, storing vitamin A.', 'When activated by injury they make collagen.', 'Driver of fibrosis and cirrhosis.'],
+  ['Cholangiocytes', 'Epithelial cells lining bile ducts.', 'Modify bile with bicarbonate and water (secretin).', 'Targeted in primary biliary cholangitis and PSC.'],
+ ]],
+ ['Blood vessels', [
+  ['Portal vein', 'Formed by SMV and splenic vein behind the pancreatic neck; carries 75% of liver blood flow.', 'Delivers nutrient-rich blood from the gut and spleen.', 'Portal pressure above 10 to 12 mmHg causes varices and ascites; portal vein thrombosis.', 'portal vein ultrasound doppler'],
+  ['Hepatic artery proper', 'From the common hepatic artery (coeliac); 25% of flow, about half the oxygen.', 'Oxygen supply, especially to bile ducts.', 'Hepatic artery thrombosis after transplant causes bile-duct necrosis.'],
+  ['Hepatic veins', 'Right, middle and left, draining into the IVC just below the right atrium.', 'Outflow.', 'Blocked in Budd-Chiari syndrome (ascites, tender liver).'],
+ ]],
+]},
+
+'Gallbladder and bile ducts': {aka:['Gallbladder', 'Biliary tree', 'Bile ducts', 'Common bile duct'], sum:'Stores and concentrates bile 5 to 10 fold, then empties it into the duodenum when CCK is released after a fatty meal.',
+ pics:[['Gallstones', 'gallstones photo'], ['Gallbladder ultrasound', 'gallbladder ultrasound gallstones']],
+ groups:[
+ ['Gross parts', [
+  ['Fundus', 'Rounded tip projecting below the liver edge at the 9th costal cartilage (mid-clavicular line).', 'Storage.', 'Murphy sign: inspiratory arrest on palpation here in cholecystitis.'],
+  ['Body and neck', 'Body lies in the gallbladder fossa; the neck narrows to the cystic duct.', 'Storage and outflow.', 'Hartmann pouch at the neck: stones lodge here.'],
+  ['Cystic duct and spiral valve of Heister', 'Tortuous duct with spiral mucosal folds.', 'Links gallbladder to the common bile duct.', 'Stone impaction: biliary colic and cholecystitis.'],
+  ['Calot triangle', 'Bounded by cystic duct, common hepatic duct and inferior liver edge; contains the cystic artery.', 'Surgical landmark.', 'Must be cleared (critical view of safety) before clipping in cholecystectomy to avoid bile-duct injury.'],
+  ['Common hepatic and common bile duct', 'Right and left hepatic ducts join into the common hepatic duct; with the cystic duct it becomes the CBD (under 6 mm normally).', 'Carries bile to the duodenum.', 'Dilated CBD on ultrasound suggests obstruction (choledocholithiasis, cancer).'],
+  ['Ampulla of Vater and sphincter of Oddi', 'CBD and main pancreatic duct join and open at the major papilla through the sphincter of Oddi.', 'Controls flow and stops reflux.', 'Gallstone pancreatitis; morphine can raise sphincter tone; ERCP sphincterotomy.'],
+ ]],
+ ['Wall and bile', [
+  ['Mucosa with tall columnar epithelium', 'Highly folded mucosa, no submucosa, no goblet cells.', 'Absorbs water and salts to concentrate bile.', 'Rokitansky-Aschoff sinuses (outpouchings) in chronic cholecystitis.', 'gallbladder histology'],
+  ['Muscularis', 'Irregular smooth muscle.', 'Contracts with CCK.', 'Fasting and parenteral nutrition let bile stagnate: biliary sludge and acalculous cholecystitis in ICU patients.'],
+  ['Bile', 'Water, bile salts, bilirubin, cholesterol, phospholipid.', 'Emulsifies fat; excretes bilirubin and cholesterol.', 'Excess cholesterol relative to bile salts forms cholesterol stones; haemolysis forms pigment stones.', 'cholesterol gallstones cut'],
+  ['Enterohepatic circulation', 'About 95% of bile salts are reabsorbed in the terminal ileum and returned via the portal vein.', 'Recycles the bile salt pool several times per meal.', 'Interrupted by ileal disease; cholestyramine binds bile salts.'],
+ ]],
+]},
+
+'Pancreas': {aka:['Pancreas', 'Pancreatic'], sum:'Retroperitoneal gland behind the stomach: 98% exocrine (digestive enzymes and bicarbonate), 2% endocrine islets (insulin, glucagon).',
+ pics:[['Pancreas histology with islet', 'pancreas islet of langerhans histology'], ['Pancreas CT', 'pancreas CT normal']],
+ groups:[
+ ['Gross parts', [
+  ['Head and uncinate process', 'In the C-loop of the duodenum; the uncinate process hooks behind the SMV.', 'Drains via the main duct to the ampulla.', 'Head cancers block the CBD: painless jaundice and a palpable gallbladder (Courvoisier sign). Whipple surgery removes head and duodenum.'],
+  ['Neck', 'In front of the portal vein and SMV confluence.', 'Connects head and body.'],
+  ['Body', 'Crosses the spine and aorta at L1/L2.', 'Exocrine and endocrine tissue.', 'Crushed against the spine in blunt trauma (handlebar injury).'],
+  ['Tail', 'Reaches the splenic hilum in the splenorenal ligament; islets are densest here.', 'Most islets.', 'At risk during splenectomy (pancreatic fistula).'],
+  ['Main pancreatic duct (Wirsung)', 'Runs the length of the gland to join the CBD at the ampulla.', 'Carries enzymes to the duodenum.', 'Duct obstruction and rupture cause pancreatitis and pseudocysts.'],
+  ['Accessory duct (Santorini) and minor papilla', 'Drains part of the head into the duodenum above the major papilla.', 'Additional drainage.', 'Pancreas divisum (failed duct fusion) is linked to recurrent pancreatitis.'],
+ ]],
+ ['Exocrine pancreas', [
+  ['Acinar cells', 'Pyramidal cells with apical zymogen granules around a tiny lumen.', 'Secrete trypsinogen, chymotrypsinogen, lipase, amylase, elastase; trypsin activated only in the duodenum by enteropeptidase.', 'Early trypsin activation inside the gland autodigests it: acute pancreatitis. Lipase above 3x normal supports the diagnosis.', 'pancreatic acinar cells histology'],
+  ['Centroacinar and duct cells', 'Pale cells at the start of ducts.', 'Secrete bicarbonate (secretin-driven) via CFTR.', 'Cystic fibrosis thickens secretions: pancreatic insufficiency (steatorrhoea, fat-soluble vitamin loss).'],
+  ['Pancreatic enzymes in practice', 'Lipase digests fat, amylase starch, proteases protein.', 'Digestion of all major macronutrients.', 'Pancreatic enzyme replacement with meals in chronic pancreatitis and CF; enteral feeding is preferred in severe pancreatitis.'],
+ ]],
+ ['Endocrine pancreas (islets of Langerhans)', [
+  ['Islet of Langerhans', 'Pale clusters of about 1000 to 3000 cells richly supplied by fenestrated capillaries; about a million islets.', 'Hormonal glucose control.', 'Autoimmune destruction: type 1 diabetes. Islet transplant is an option in brittle diabetes.', 'islet of langerhans histology'],
+  ['Beta cells', 'About 60 to 70% of islet cells, in the core.', 'Insulin and amylin.', 'Beta-cell failure causes type 1 and progressive type 2 diabetes; insulinoma causes hypoglycaemia.'],
+  ['Alpha cells', 'About 20%, at the periphery.', 'Glucagon (raises glucose via glycogenolysis and gluconeogenesis).', 'Glucagon IM treats severe hypoglycaemia and beta-blocker overdose.'],
+  ['Delta cells', 'About 5 to 10%.', 'Somatostatin, which inhibits insulin and glucagon locally.'],
+  ['PP and epsilon cells', 'Few cells, mostly in the head.', 'Pancreatic polypeptide (satiety) and ghrelin.'],
+ ]],
+ ['Relations and supply', [
+  ['Splenic artery and vein', 'Tortuous artery along the upper border; vein runs behind the body and tail.', 'Supply body and tail; venous drainage to the portal vein.', 'Pancreatitis can thrombose the splenic vein: isolated gastric varices.'],
+  ['Pancreaticoduodenal arcades', 'Superior (from gastroduodenal) and inferior (from SMA) arteries.', 'Supply the head and duodenum together.', 'Why the head and duodenum are removed together in Whipple surgery.'],
+ ]],
+]},
+
+'Spleen': {aka:['Spleen', 'Splenic'], sum:'Largest lymphoid organ, in the left upper quadrant under ribs 9 to 11: filters old red cells and blood-borne bacteria and holds a platelet reserve.',
+ pics:[['Spleen histology', 'spleen histology white pulp red pulp'], ['Spleen specimen', 'human spleen specimen']],
+ groups:[
+ ['Gross parts', [
+  ['Capsule and trabeculae', 'Thin fibrous capsule with inward trabeculae carrying vessels.', 'Support.', 'Thin capsule ruptures easily in blunt trauma and infectious mononucleosis (avoid contact sport).'],
+  ['Hilum', 'Where splenic artery and vein enter, in the splenorenal ligament with the pancreatic tail.', 'Vascular gateway.'],
+  ['Splenic notches', 'Notched superior border.', 'Helps identify an enlarged spleen on exam: it enlarges toward the right iliac fossa.'],
+  ['Accessory spleens (splenunculi)', 'Small nodules of splenic tissue in about 10% of people.', 'Same function.', 'Can cause relapse of ITP after splenectomy.'],
+ ]],
+ ['Microscopic structure', [
+  ['White pulp', 'Lymphoid tissue around central arterioles: periarteriolar lymphoid sheath (T cells) and follicles (B cells).', 'Immune responses to blood-borne antigens.', 'Without it, encapsulated bacteria (pneumococcus, meningococcus, Hib) cause overwhelming sepsis: vaccinate before or after splenectomy.', 'splenic white pulp histology'],
+  ['Marginal zone', 'Between white and red pulp, rich in macrophages and marginal-zone B cells.', 'First contact with blood antigens; T-independent antibody to capsules.'],
+  ['Red pulp', 'Splenic cords (of Billroth) and venous sinusoids full of blood.', 'Filters and removes old or abnormal red cells.', 'Hypersplenism traps cells: anaemia, thrombocytopenia.'],
+  ['Venous sinusoids', 'Slit-like walls made of rod-shaped endothelial cells.', 'Red cells must squeeze through slits; stiff cells are trapped and eaten.', 'Spherocytes and sickle cells are trapped; sickle cell disease causes autosplenectomy.'],
+  ['Splenic macrophages', 'In cords and marginal zone.', 'Remove old red cells, recycle iron, pit out inclusions.', 'After splenectomy: Howell-Jolly bodies and target cells on the blood film.'],
+ ]],
+ ['Blood supply', [
+  ['Splenic artery', 'Tortuous branch of the coeliac trunk along the pancreas.', 'Supply; end arteries inside the spleen.', 'Splenic infarcts from emboli (endocarditis, AF) are wedge-shaped; splenic artery aneurysm can rupture in pregnancy.'],
+  ['Splenic vein', 'Joins the SMV to form the portal vein.', 'Drainage to the liver.', 'Portal hypertension causes splenomegaly.'],
+ ]],
+]},
+
+'Peritoneum': {aka:['Peritoneum', 'Omentum', 'Greater omentum'], sum:'Serous membrane lining the abdominal cavity (parietal) and covering organs (visceral), with folds that carry vessels and a potential space with about 50 to 100 mL of fluid.',
+ pics:[['Greater omentum at surgery', 'greater omentum surgery'], ['Ascites on CT', 'ascites CT']],
+ groups:[
+ ['Folds and spaces', [
+  ['Parietal peritoneum', 'Lines the abdominal wall; somatic nerves.', 'Painful when irritated, sharply localised.', 'Guarding, rebound tenderness and rigidity signal peritonitis.'],
+  ['Visceral peritoneum', 'Covers organs; autonomic nerves only.', 'Visceral pain is dull and midline.', 'Early appendicitis pain felt at the umbilicus.'],
+  ['Greater omentum', 'Four-layered apron hanging from the greater curvature of the stomach.', 'Walls off infection ("abdominal policeman"), stores fat, immune milky spots.', 'Omental caking from metastatic ovarian cancer.'],
+  ['Lesser omentum', 'Hepatogastric and hepatoduodenal ligaments; the free edge holds the portal triad.', 'Connects liver to stomach and duodenum.'],
+  ['Lesser sac and epiploic foramen (Winslow)', 'Space behind the stomach opening to the greater sac through the foramen.', 'Allows stomach movement.', 'Fluid collects here in pancreatitis and posterior ulcer perforation.'],
+  ['Hepatorenal pouch (Morison pouch)', 'Space between liver and right kidney, lowest when supine.', 'Potential space.', 'First place free fluid shows on FAST ultrasound.', 'morison pouch FAST ultrasound free fluid'],
+  ['Rectouterine and rectovesical pouches', 'Pouch of Douglas (female) or rectovesical pouch (male): lowest point when upright.', 'Potential space.', 'Pelvic abscesses and fluid collect here; seen on pelvic FAST view.'],
+  ['Paracolic gutters', 'Spaces beside the ascending and descending colon.', 'Channels for fluid.', 'Pus from a perforated appendix tracks up the right gutter to Morison pouch.'],
+ ]],
+ ['Fluid and lining', [
+  ['Mesothelium', 'Single layer of flat cells.', 'Secretes lubricating fluid.', 'Mesothelioma (asbestos) also arises in the peritoneum.'],
+  ['Peritoneal fluid and ascites', 'Normally under 100 mL; ascites is excess fluid.', 'Lubrication.', 'SAAG at least 1.1 g/dL means portal hypertension; neutrophils over 250/mm³ diagnose SBP. Albumin with large-volume paracentesis prevents circulatory dysfunction.'],
+  ['Peritoneal membrane in dialysis', 'About 1 to 2 m² of semipermeable surface.', 'Used for peritoneal dialysis.', 'PD peritonitis: cloudy effluent, intraperitoneal antibiotics.'],
+ ]],
+]},
+};
