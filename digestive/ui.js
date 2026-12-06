@@ -3,6 +3,9 @@
 import * as C from './core.js?v=10';
 import {INFO} from './parts.js?v=10';
 import {CASES, GROUPS, caseById} from './cases.js?v=10';
+// words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
+const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
+window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 import {TX, DEV} from './tx.js?v=10';
 import {IMG} from './images.js?v=10';
 import {initTreat} from './treat.js?v=10';
