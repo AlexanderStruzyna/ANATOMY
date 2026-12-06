@@ -363,7 +363,7 @@ ${missed.length ? `<h4>Review what you missed</h4>${missed.map(([it, a]) => `<di
     const put = () => { for (const p of document.querySelectorAll(cfg.pane)) { if (p.querySelector(':scope > .exlaunch')) continue;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'exlaunch';
       b.innerHTML = `📝 Full exam: every question for this simulator<small>Study or timed exam mode, image questions, score by topic, retry missed, progress saved</small>`;
-      b.onclick = open; p.prepend(b); } };
+      b.onclick = () => open(); p.prepend(b); } };
     put(); new MutationObserver(() => { clearTimeout(put._t); put._t = setTimeout(put, 120); }).observe(document.body, {childList: true, subtree: true});
   }
 
