@@ -5,13 +5,23 @@
 // own parser reads it unchanged. Positions keep 14 of their 16 bits per part (error under 1/30000 of the part's size).
 export async function unpackMesh(url, onProgress, expectLen) {
   if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return null;
-  const res = await fetch(url);
-  if (!res.ok || /html|text/.test(res.headers.get('content-type') || '')) return null;
-  const total = +res.headers.get('x-mpk-size') || +res.headers.get('content-length') || 0;
-  // unzip while downloading (no second copy of the zipped file held in memory); count bytes for the progress bar
-  let got = 0;
-  const counted = res.body.pipeThrough(new TransformStream({transform(c, ctl) { got += c.length; if (onProgress && total) onProgress(Math.min(0.95, got / total)); ctl.enqueue(c); }}));
-  const src = new Uint8Array(await new Response(counted.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  // weak signal: if no data arrives for 20 s the download is restarted (twice at most) instead of hanging forever
+  let src = null;
+  for (let attempt = 0; attempt < 3 && !src; attempt++) {
+    const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; let timer = 0;
+    const arm = () => { clearTimeout(timer); if (ac) timer = setTimeout(() => ac.abort(), 20000); };
+    try {
+      arm();
+      const res = await fetch(url, ac ? {signal: ac.signal, cache: attempt ? 'reload' : 'default'} : undefined);
+      if (!res.ok || /html|text/.test(res.headers.get('content-type') || '')) { clearTimeout(timer); return null; }
+      const total = +res.headers.get('content-length') || 0;
+      // unzip while downloading (no second copy of the zipped file held in memory); count bytes for the progress bar
+      let got = 0;
+      const counted = res.body.pipeThrough(new TransformStream({transform(c, ctl) { arm(); got += c.length; if (onProgress && total) onProgress(Math.min(0.95, got / total)); ctl.enqueue(c); }}));
+      src = new Uint8Array(await new Response(counted.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    } catch (e) { if (attempt === 2) throw e; console.warn('model download stalled, retrying', e); }
+    clearTimeout(timer);
+  }
   await MeshoptDecoder.ready;
   const H = new DataView(src.buffer, src.byteOffset, src.byteLength); let p = 0;
   const u32 = () => { const v = H.getUint32(p, true); p += 4; return v; };

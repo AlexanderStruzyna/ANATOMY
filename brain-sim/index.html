@@ -169,7 +169,7 @@ ul.l{margin:6px 0;padding-left:18px}ul.l li{margin:3px 0}
       else { s.text=o.text; o.parentNode.replaceChild(s,o); next(); } })(); }
   function done(buf){ BRAIN_U8=new Uint8Array(buf); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll(); }
   function fallback(){ fetch('brain.bin?v=1').then(function(r){ return r.arrayBuffer(); }).then(done, function(e){ var d=document.createElement('div'); d.textContent='Could not load the brain model: '+e; d.style.cssText='position:fixed;top:40%;left:0;right:0;text-align:center;color:#fff;z-index:99'; document.body.appendChild(d); }); }
-  import('./meshpack.js?v=1').then(function(M){ return M.unpackMesh('brain.mpk?v=1', null, 5652000); }).then(function(b){ b ? done(b) : fallback(); }, function(e){ console.warn('brain pack', e); fallback(); });
+  import('./meshpack.js?v=2').then(function(M){ return M.unpackMesh('brain.mpk?v=1', null, 5652000); }).then(function(b){ b ? done(b) : fallback(); }, function(e){ console.warn('brain pack', e); fallback(); });
 })();
 </script>
 <script type="text/x-brainwait">/* Anatomy: procedural brain, vessels, regions. Coordinates in cm. +x = patient left, +y = superior, +z = anterior. */

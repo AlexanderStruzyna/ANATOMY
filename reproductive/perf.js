@@ -1,5 +1,5 @@
 // Adaptive sharpness for the 3D view (shared by every simulator; copy of tools/perf.js).
-// Phones draw at most 1.5 pixels per CSS pixel (2 on computers). While the page runs, the frame rate is watched:
+// Phones and tablets draw at most 1.5 pixels per CSS pixel (2 on computers), and at most ~2.5 (touch) / 4 megapixels. While the page runs, the frame rate is watched:
 // below ~40 fps the drawing resolution steps down (to 0.6 at the lowest), above ~55 fps it steps back up.
 // Software graphics (no GPU) starts at 1. Nothing else about the scene changes.
 export function tune(renderer) {
@@ -8,7 +8,10 @@ export function tune(renderer) {
   let soft = false;
   try { const gl = renderer.getContext(), ri = gl.getExtension('WEBGL_debug_renderer_info');
     soft = /swiftshader|llvmpipe|software|basic render/i.test(ri ? gl.getParameter(ri.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) {}
-  const max = Math.min(dpr, coarse ? 1.5 : 2, soft ? 1 : 9), min = Math.min(0.6, max);
+  // also cap the total drawing size (tablets have big screens and little memory: a 2x iPad canvas with antialiasing
+  // can take hundreds of MB of graphics memory and make Safari reload the page)
+  const area = Math.max(1, innerWidth * innerHeight), cap = Math.sqrt((coarse ? 2.5e6 : 4e6) / area);
+  const max = Math.max(0.75, Math.min(dpr, coarse ? 1.5 : 2, soft ? 1 : 9, cap)), min = Math.min(0.6, max);
   let pr = max; renderer.setPixelRatio(pr);
   let last = 0, n = 0, acc = 0, good = 0;
   function frame(t) {
