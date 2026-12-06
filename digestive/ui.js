@@ -10,6 +10,9 @@ import {initQuiz} from './quiz.js?v=11';
 import {DEPTH} from './casedepth.js?v=11';
 import {wallPanel, SEG_OF} from './wall.js?v=11';
 import {initTimeline} from './timeline.js?v=11';
+// words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
+const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
+window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));

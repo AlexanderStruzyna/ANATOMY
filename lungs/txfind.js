@@ -29,7 +29,7 @@
     const words = norm(q).split(' ').filter(Boolean);
     const want = words.map(w => [w, ...(ALIAS[w] ? ALIAS[w].split(' ') : [])]);
     let shown = 0;
-    const btns = [...box.querySelectorAll('button')].filter(b => !b.closest('.txf'));
+    const btns = [...box.querySelectorAll('button')].filter(b => !b.closest('.txf,.csf'));
     for (const b of btns) {
       const t = textOf(b), ok = !want.length || want.every(alts => alts.some(a => t.includes(a)));
       b.classList.toggle('txf-hide', !ok); if (ok) shown++;
