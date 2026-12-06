@@ -1,8 +1,8 @@
 // 12-lead ECG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
 // A live arrow shows the heart's electrical vector (the same vector the ECG is calculated from), with a trail
 // that draws the P, QRS and T loops. Leads that face injury light red (ST elevation) or blue (ST depression).
-import {THREE, get, project, S as CS} from './core.js?v=27';
-import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=27';
+import {THREE, get, project, S as CS} from './core.js?v=30';
+import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=30';
 
 export const WALL = {
   inferior:{col:0xffb347, css:'#ffb347', leads:['II', 'III', 'aVF'], art:'RCA in about 80% of people (circumflex in the rest)'},
@@ -33,7 +33,11 @@ const arrows = {}, labels = {}, TRAIL_N = 400;
 let vecShaft, vecHead, trailLine, box, hud, hudCap, hudCv, hudLead = 'II', beam, patch, ring, hit = null, glowT = 0;
 export let onPick = null; export function setOnPick(f) { onPick = f; }
 // slow replay of one recorded beat: samples of the heart vector, played back at a fraction of real time
-let rec = null, rp = 0, rate = 0.12, paused = false, recKey = '', hold = 0;
+let rec = null, rp = 0, rate = 0.12, paused = false, recKey = '', hold = 0, curMech = null, follow = true;
+try { follow = localStorage.getItem('heart.vfollow') !== '0'; } catch (e) {}
+// while the slowed-down vector panel is showing, the 3D heart can replay the same beat at the same slow speed, so each
+// squeeze lines up with the arrow and the trace in the panel. Returns null when the heart should run in real time.
+export function mechNow() { return on && follow && hud && !hud.classList.contains('min') && curMech ? curMech : null; }
 export function build(heartCentre, radius) {
   const {root} = get(); centre.copy(heartCentre); R = radius || R;
   G = new THREE.Group(); G.visible = false; G.renderOrder = 40; root.add(G);
@@ -112,17 +116,23 @@ function capture(eng, stVec) {
     t0 = (b.p ?? b.q - 0.06) - 0.03; t1 = b.q + Math.min(0.62, 0.32 + 0.25 * Math.sqrt(60 / Math.max(eng.hr, 30)));
   }
   const n = Math.min(TRAIL_N, Math.round((t1 - t0) / 0.003)), S = [];
-  for (let i = 0; i < n; i++) { const t = t0 + (t1 - t0) * i / (n - 1); S.push({t, D:[...eng.dip(t)]}); }
+  for (let i = 0; i < n; i++) { const t = t0 + (t1 - t0) * i / (n - 1); S.push({t, D:[...eng.dip(t)], M:eng.mech(t)}); }
   const rr = 60 / Math.max(eng.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr));
   return {S, t0, t1, b, chaos, wide:!!(b && (b.wide || eng.mods.wideQRS || eng.mods.lbbb || eng.mods.rbbb)), paced:!!(b && b.pace), st:!!stVec, tOn:qt * 0.5, tOff:qt * 1.05, eng};
 }
 export function setRate(v) { rate = v; } export function setPaused(v) { paused = v; }
 function buildHud() {
   hud = document.createElement('div'); hud.id = 'vhud'; hud.style.display = 'none';
-  hud.innerHTML = '<div class="vh1"><b>Heart vector, slowed down</b><span class="vctl"><button data-r="0.05">Very slow</button><button data-r="0.12" aria-pressed="true">Slow</button><button data-r="0.4">Faster</button><button data-p="1">⏸</button></span></div><canvas></canvas><div class="vcap"></div>';
+  hud.innerHTML = '<div class="vh1"><b>Heart vector, slowed down</b><span class="vctl"><button data-r="0.05">Very slow</button><button data-r="0.12" aria-pressed="true">Slow</button><button data-r="0.4">Faster</button><button data-p="1">⏸</button><button data-f="1" title="Make the 3D heart beat in step with this slowed-down replay, or in real time">Heart: in step</button><button data-h="1" title="Hide this panel" aria-label="Hide the heart vector panel">Hide ▾</button></span><button class="vshow" title="Show the heart vector panel">Heart vector ▴</button></div><canvas></canvas><div class="vcap"></div>';
   document.getElementById('stage').appendChild(hud);
   hudCap = hud.querySelector('.vcap'); hudCv = hud.querySelector('canvas');
   hud.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { rate = +b.dataset.r; paused = false; hud.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); hud.querySelector('[data-p]').textContent = '⏸'; });
+  // hide the panel down to a small pill (remembered); the 3D vector arrow keeps running
+  const setMin = m => { hud.classList.toggle('min', m); try { localStorage.setItem('heart.vhudmin', m ? '1' : ''); } catch (e) {} };
+  hud.querySelector('[data-h]').onclick = () => setMin(true); hud.querySelector('.vshow').onclick = () => setMin(false);
+  try { if (localStorage.getItem('heart.vhudmin')) hud.classList.add('min'); } catch (e) {}
+  const fb = hud.querySelector('[data-f]'), fset = () => { fb.setAttribute('aria-pressed', follow); fb.textContent = follow ? 'Heart: in step' : 'Heart: real time'; };
+  fb.onclick = () => { follow = !follow; fset(); try { localStorage.setItem('heart.vfollow', follow ? '1' : '0'); } catch (e) {} }; fset();
   const pb = hud.querySelector('[data-p]'); pb.onclick = () => { paused = !paused; pb.textContent = paused ? '▶' : '⏸'; };
 }
 function drawHud(r, tc) {
@@ -141,9 +151,10 @@ const tmp = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
 export function update(eng, stVec, dt) {
   if (!on || !G) return;
   const key = eng.rhythm + '|' + JSON.stringify(eng.mods) + '|' + (stVec ? stVec.join() : '') + '|' + Math.round(eng.hr / 5);
-  if (!rec || (key !== recKey && rp === 0)) { rec = capture(eng, stVec); recKey = key; rp = 0; hold = 0; if (!rec) return; }
+  if (!rec || (key !== recKey && rp === 0)) { rec = capture(eng, stVec); recKey = key; rp = 0; hold = 0; if (!rec) { curMech = null; return; } }
   if (!paused) { if (rp < 1) rp = Math.min(1, rp + (dt || 0) * rate / Math.max(0.2, rec.t1 - rec.t0)); else { hold += dt || 0; if (hold > 1.4) { rp = 0; hold = 0; if (key !== recKey || rec.chaos || eng.rhythm === 'af') { rec = capture(eng, stVec) || rec; recKey = key; } } } }
   const r = rec, n = r.S.length, fi = rp * (n - 1), idx = Math.min(n - 1, Math.floor(fi)), fr = fi - idx, nx = Math.min(n - 1, idx + 1);
+  curMech = r.S[fr < 0.5 ? idx : nx].M || null;
   const tc = r.S[idx].t + (r.S[nx].t - r.S[idx].t) * fr, D = r.S[idx].D.map((v, k) => v + (r.S[nx].D[k] - v) * fr), ph = phaseOf(r, tc), kk = R * 0.42;
   const tip = tmp.set(D[0], D[1], D[2]).multiplyScalar(kk).add(centre), len = tip.distanceTo(centre), dir = tip.clone().sub(centre).normalize();
   const col = COLS[ph.k]; vecShaft.material.color.setRGB(...col);
@@ -158,7 +169,7 @@ export function update(eng, stVec, dt) {
   if (hit) { glowT += dt || 0.016; const v = sel ? leadOf(D, sel) : 0, pulse = 0.55 + 0.45 * Math.sin(glowT * 3.2);
     patch.material.opacity = 0.45 + 0.35 * pulse + Math.min(0.4, Math.abs(v) * 0.4); patch.scale.setScalar(0.85 + 0.25 * pulse);
     ring.scale.setScalar(0.9 + ((glowT * 0.6) % 1) * 0.9); ring.material.opacity = 0.9 * (1 - ((glowT * 0.6) % 1)); beam.material.opacity = 0.12 + 0.12 * pulse; }
-  hudCap.textContent = ph.txt; drawHud(r, tc);
+  if (!hud.classList.contains('min')) { hudCap.textContent = ph.txt; drawHud(r, tc); }
   for (const L of LEADS) {
     const a = arrows[L], val = leadOf(D, L), st = stVec ? leadOf(stVec, L) : 0;
     const dim = sel && sel !== L ? 0.25 : 1, glow = Math.min(1, Math.max(0, val) * 0.9);
