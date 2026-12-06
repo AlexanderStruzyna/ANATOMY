@@ -1,9 +1,9 @@
 // Treat tab: pick a case and a level, then manage the patient while the body responds. Easy shows the next step and the
 // patient does not worsen. Medium: no suggestions (Hint costs a little) and the patient slowly worsens until you act.
 // Extreme: faster decline, surprise complications, harmful choices cost more. A search box finds any treatment.
-import * as C from './core.js?v=9';
-import {TX, TX_CATS, DEV} from './tx.js?v=9';
-import {CASES, caseById} from './cases.js?v=9';
+import * as C from './core.js?v=10';
+import {TX, TX_CATS, DEV} from './tx.js?v=10';
+import {CASES, caseById} from './cases.js?v=10';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -24,6 +24,7 @@ let G = null, timer = 0, host = null;
 export function initTreat(UI) {
   host = $('#p-treat');
   document.addEventListener('treatcase', e => render(e.detail));
+  document.addEventListener('treatgo', e => { render(e.detail); start(e.detail, host.querySelector('#tlvl [aria-pressed=true]')?.dataset.l || 'medium'); host.scrollTop = 0; });   // 🎯 Jump to treat: start straight away
   render(null);
   function render(preset) {
     stop();

@@ -1,4 +1,4 @@
-import {MORE, TX2} from './cases2.js?v=9';
+import {MORE, TX2} from './cases2.js?v=10';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal

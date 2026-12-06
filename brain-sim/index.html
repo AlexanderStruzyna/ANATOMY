@@ -2169,6 +2169,17 @@ function angOverlay(){const ov=$('#angov');if(!ov)return;if(!ANG.on){ov.innerHTM
  ov.innerHTML=h;{const tt=ANGTIP[ph]||'';$('#angcap').textContent=innerWidth<=600?tt.split('. ')[0]+'.':tt}$('#angcap').style.display=ANG.big||s>220?'block':'none'}
 {const _ra=renderAngio;renderAngio=function(){_ra();try{angOverlay()}catch(e){}}}
 {const _sa=setAngio;setAngio=function(){const r=_sa.apply(this,arguments);if(!ANG.on){const ov=$('#angov');if(ov)ov.innerHTML=''}return r}}
+/* 🎯 Jump to treat: one tap from a case straight to its treatment options (beside "Show me" and in the guide header) */
+(()=>{const hasTx=()=>!!SC&&$$('#ivs .iv').length>0;
+ const goTx=()=>{if(!SC)return;if(!TOUR.on)tourOpen(0);if(!TOUR.on)return;trEnsureMenu();const mi=TOUR.steps.findIndex(s=>s.menu);if(mi>=0)tourGo(mi)};
+ const j=document.createElement('button');j.className='tourgo';j.id='jumpTx';j.textContent='🎯 Jump to treat';j.title='Skip ahead to the treatment options';j.style.display='none';j.style.marginLeft='6px';j.onclick=goTx;
+ const tg=$('#tourGo');if(tg)tg.after(j);
+ const h=document.createElement('button');h.className='vb sm';h.id='tourTx';h.textContent='🎯 Treat';h.title='Jump to the treatment options';h.style.marginLeft='auto';h.style.marginRight='4px';h.onclick=goTx;
+ const tc=$('#tourC');if(tc)tc.before(h);
+ const sync=()=>{const ok=hasTx();j.style.display=ok&&!TOUR.on?'inline-block':'none';const s=TOUR.steps[TOUR.i];h.style.display=ok&&TOUR.on&&!(s&&s.menu)?'':'none'};
+ {const f=tourGo;tourGo=function(i){f(i);sync()}}{const f=tourClose;tourClose=function(){f();sync()}}{const f=tourOpen;tourOpen=function(i){f(i);sync()}}
+ {const f=start;start=function(o){f(o);setTimeout(sync,60)}}{const f=reset;reset=function(){f();sync()}}
+ new MutationObserver(sync).observe($('#ivs'),{childList:true});})();
 </script>
 <script type="text/x-brainwait">/* ===== notes.js: study notes for every structure (function, blood supply, if damaged, bedside check, pearl) ===== */
 const NOTES=[

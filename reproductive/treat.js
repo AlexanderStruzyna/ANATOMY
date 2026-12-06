@@ -2,9 +2,9 @@
 // A search box finds any treatment in the catalogue, not only the buttons offered.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=11';
-import {TX, TX_CATS} from './tx.js?v=11';
-import {CASES, caseById} from './cases.js?v=11';
+import * as C from './core.js?v=12';
+import {TX, TX_CATS} from './tx.js?v=12';
+import {CASES, caseById} from './cases.js?v=12';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -26,6 +26,7 @@ let G = null, timer = 0, host = null;
 export function initTreat(UI) {
   host = $('#p-chal');
   document.addEventListener('treatcase', e => { render(e.detail); });
+  document.addEventListener('treatgo', e => { render(e.detail); start(e.detail, host.querySelector('#tlvl [aria-pressed=true]')?.dataset.l || 'medium'); host.scrollTop = 0; });   // 🎯 Jump to treat: start straight away
   render(null);
   function render(preset) {
     stop();

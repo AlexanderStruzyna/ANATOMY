@@ -1,14 +1,14 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=9';
-import {INFO} from './parts.js?v=9';
-import {CASES, GROUPS, caseById} from './cases.js?v=9';
-import {TX, DEV} from './tx.js?v=9';
-import {IMG} from './images.js?v=9';
-import {initTreat} from './treat.js?v=9';
-import {initQuiz} from './quiz.js?v=9';
-import {DEPTH} from './casedepth.js?v=9';
-import {wallPanel, SEG_OF} from './wall.js?v=9';
+import * as C from './core.js?v=10';
+import {INFO} from './parts.js?v=10';
+import {CASES, GROUPS, caseById} from './cases.js?v=10';
+import {TX, DEV} from './tx.js?v=10';
+import {IMG} from './images.js?v=10';
+import {initTreat} from './treat.js?v=10';
+import {initQuiz} from './quiz.js?v=10';
+import {DEPTH} from './casedepth.js?v=10';
+import {wallPanel, SEG_OF} from './wall.js?v=10';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -385,7 +385,7 @@ function renderCase() {
   const el = $('#casebox'), c = UI.case; if (!el) return;
   if (!c) { el.innerHTML = ''; return; }
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>
+  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
     <div class="steps" id="ctour"><button class="btn sm" data-t="0">1 Where</button><button class="btn sm" data-t="1">2 Close-up</button><button class="btn sm" data-t="2">3 Inside / slice</button><button class="btn sm" data-t="3">4 Mechanism</button><button class="btn sm" id="cFade" aria-pressed="${UI.caseFade !== false}">✨ Fade the rest</button></div>
     <div class="bar"><button class="btn sm" id="cView">🎯 Show the problem</button>${c.tx ? '<button class="btn sm go" id="cTreat">💊 Treat this patient</button>' : ''}<button class="btn sm" id="cNorm">Normal anatomy</button></div>
     ${DEPTH[c.id] ? `<h3>Mechanism</h3><p>${esc(DEPTH[c.id].p)}</p>` : ''}<h3>Findings</h3>${ul(c.find)}<h3>Tests</h3>${ul(c.dx)}<h3>Management</h3>${ul(c.mgmt)}<div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>${DEPTH[c.id]?.s ? `<p class="credit"><b>Checked against:</b> ${esc(DEPTH[c.id].s)}</p>` : ''}
@@ -395,6 +395,7 @@ function renderCase() {
   $('#cFade').onclick = () => { UI.caseFade = UI.caseFade === false; $('#cFade').setAttribute('aria-pressed', UI.caseFade !== false); caseFocus(c); };
   $('#cNorm').onclick = () => loadCase(null);
   const t = $('#cTreat'); if (t) t.onclick = () => { selTab('treat'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
+  { const jb = $('#jumptx'); if (jb) jb.onclick = () => { selTab('treat'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
 }
 
 // ---------------- explore ----------------
@@ -456,6 +457,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=9').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=10').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

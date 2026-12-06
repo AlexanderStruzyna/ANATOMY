@@ -1,15 +1,15 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=12';
-import {INFO, infoFor} from './info.js?v=12';
-import {CASES, GROUPS, caseById} from './cases.js?v=12';
-import {DEV, DEV_GROUPS} from './devices.js?v=12';
-import {drawXsec, stopXsec} from './xsec.js?v=12';
-import {playDoppler, dopplerKind} from './audio.js?v=12';
-import {initTreat} from './treat.js?v=12';
-import {initQuiz} from './quiz.js?v=12';
-import {partInfo} from './parts.js?v=12';
-import {IMG, IMGV} from './images.js?v=12';
+import * as C from './core.js?v=13';
+import {INFO, infoFor} from './info.js?v=13';
+import {CASES, GROUPS, caseById} from './cases.js?v=13';
+import {DEV, DEV_GROUPS} from './devices.js?v=13';
+import {drawXsec, stopXsec} from './xsec.js?v=13';
+import {playDoppler, dopplerKind} from './audio.js?v=13';
+import {initTreat} from './treat.js?v=13';
+import {initQuiz} from './quiz.js?v=13';
+import {partInfo} from './parts.js?v=13';
+import {IMG, IMGV} from './images.js?v=13';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -467,17 +467,18 @@ function renderCase() {
   if (!c) { el.innerHTML = '<div class="note">Normal circulation. Pick a case below.</div>'; return; }
   const v = c.v, map = Math.round(v.dbp + (v.sbp - v.dbp) / 3);
   const kv = (lab, val, bad) => `<div class="${bad ? 'bad' : ''}"><span>${lab}</span><b>${val}</b></div>`;
-  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${IMG[c.id] ? `<div class="cimg">${figure(IMG[c.id]).replace('<figure>', '<figure style="margin:8px 0">')}</div>` : ''}
+  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}${IMG[c.id] ? `<div class="cimg">${figure(IMG[c.id]).replace('<figure>', '<figure style="margin:8px 0">')}</div>` : ''}
     <div class="kv">${kv('HR', v.hr, v.hr > 110 || v.hr < 50)}${kv('BP', v.sbp + '/' + v.dbp, v.sbp < 90 || v.sbp > 180)}${kv('MAP', map, map < 65)}${kv('SpO₂', v.spo2 + '%', v.spo2 < 92)}${kv('RR', v.rr, v.rr > 24)}${kv('Lactate', v.lac, v.lac > 2)}${kv('Urine', v.uop + ' mL/h', v.uop < 30)}${kv('CVP', v.cvp, v.cvp > 14 || v.cvp < 3)}</div>
     <h3>Findings</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Tests</h3><ul>${c.dx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Management</h3><ul>${c.mgmt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
+  const jb = $('#jumptx'); if (jb) jb.onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); };
   const row = h('div', {class:'bar'});
   row.appendChild(toolBtn('👁 Show the problem', null, () => { goView(c.view); C.setHighlight(c.hl); }));
   row.appendChild(toolBtn('🔍 Cross-section of the lesion', null, () => { const l = (c.les || []).find(l => l.t !== 'bleed' && l.t !== 'rev'); if (l) openXsec(l.v, l.u); }));
   row.appendChild(toolBtn('✋ Examine pulses', null, () => selTab('pulse')));
-  row.appendChild(toolBtn('🎯 Treat this patient', null, () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); }));
+  row.appendChild(toolBtn('🎯 Treat this patient', null, () => { selTab('chal'); document.dispatchEvent(new CustomEvent(c.tx ? 'treatgo' : 'treatcase', {detail:c.id})); }));
   el.appendChild(row);
 }
 

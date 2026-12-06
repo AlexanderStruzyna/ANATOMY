@@ -1,15 +1,15 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=8';
-import {buildNephron, setNephState, N} from './nephron.js?v=8';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=8';
-import {CASES, GROUPS, caseById} from './cases.js?v=8';
-import {INFO, infoKey, cellSVG} from './info.js?v=8';
-import {IMG, imgFig} from './images.js?v=8';
-import {initTreat} from './treat.js?v=8';
-import {initQuiz} from './quiz.js?v=8';
-import {initDial} from './dial.js?v=8';
+import * as C from './core.js?v=9';
+import {buildNephron, setNephState, N} from './nephron.js?v=9';
+import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=9';
+import {CASES, GROUPS, caseById} from './cases.js?v=9';
+import {INFO, infoKey, cellSVG} from './info.js?v=9';
+import {IMG, imgFig} from './images.js?v=9';
+import {initTreat} from './treat.js?v=9';
+import {initQuiz} from './quiz.js?v=9';
+import {initDial} from './dial.js?v=9';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -286,7 +286,7 @@ function nephFocus(c) {
 function renderCaseCard(c) {
   const host = $('#ccard');
   const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
-  host.innerHTML = `<hr style="border-color:#24303c"><h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>
+  host.innerHTML = `<hr style="border-color:#24303c"><h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
     <div class="bar"><button class="btn sm" id="cshow">👁 Show the problem</button><button class="btn sm go" id="ctreat">🎯 Treat this patient</button><button class="btn sm" id="crun" aria-pressed="${UI.running}">⏱ Time running</button></div>
     ${c.img && IMG[c.img] ? imgFig(c.img) : ''}
     <h3>Findings</h3><ul>${li(c.find)}</ul><h3>Tests</h3><ul>${li(c.dx)}</ul><h3>Management</h3><ul>${li(c.mgmt)}</ul>
@@ -294,6 +294,7 @@ function renderCaseCard(c) {
   $('#cshow').onclick = () => { C.setLevel(c.level || 'body'); const cf = UI.caseFocus; if (cf) C.setFocus(cf.keys, {outline:cf.outline});
     if ((c.level || 'body') === 'body') setTimeout(() => caseFrame(c, cf), 40); else if (c.level === 'nephron') setTimeout(() => { C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]); nephFocus(c); }, 40); else if (c.focus && c.level === 'kidney') setTimeout(() => { C.home(); const m = C.findMesh(KEYMESH[c.focus] || c.focus); if (m) C.highlight(m); }, 30); else if (c.focus) setTimeout(() => focusKey(c.focus), 30); };
   $('#ctreat').onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
+  { const jb = $('#jumptx'); if (jb) jb.onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
   $('#crun').onclick = e => { UI.running = !UI.running; e.target.setAttribute('aria-pressed', UI.running); };
   host.scrollIntoView({behavior:'smooth', block:'start'});
 }

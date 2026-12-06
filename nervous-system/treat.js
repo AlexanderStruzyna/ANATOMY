@@ -2,8 +2,8 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=9';
-import {popup} from './xsec.js?v=9';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=10';
+import {popup} from './xsec.js?v=10';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -121,6 +121,7 @@ export function renderTreat(APP) {
   p.append(el('button', {class:'btn go', style:'margin:8px 0', on:{click:() => start(APP)}}, T && T.id === c.id && !T.done ? '↺ Restart' : '▶ Start'));
   if (T && T.id === c.id) { p.append(el('h4', {}, 'Log')); const lg = el('div', {id:'tlogP', class:'small'}); for (const l of T.log) lg.append(logLine(l)); p.append(lg); if (T.done) p.append(debrief(APP)); }
 }
+export function treatNow(APP) { if (APP.case?.tx) start(APP); }   // the case card's 🎯 Jump to treat button
 function start(APP) {
   const c = APP.case, L = LEVELS[APP.tlevel || 'easy'];
   stop();
