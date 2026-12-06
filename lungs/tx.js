@@ -1,8 +1,9 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=14';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=14';
-import {VS} from './path.js?v=14';
+import {Sx, pbw, baseVent} from './phys.js?v=15';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=15';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=15';
+import {VS} from './path.js?v=15';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -46,12 +47,12 @@ export const TX = {
     Sx.vent = Object.assign(baseVent(), startSettings(rid));
     P().sedation = 0.85; P().paralysed = true; after(par === 'sux' ? 25 : 70, () => { P().paralysed = false; });
     P().upper = 0; P().fatigue = 0; P().pain = Math.max(0, P().pain - 0.5);
-    // induction and positive pressure: venous return falls; worst with low preload, a failing right ventricle or tension
-    const drop = (12 + 30 * P().preload + (DX().pe ? 30 : 0) + (P().tension ? 25 : 0) + (DX().asthma ? 8 : 0)) * ind.bp;
-    Sx.mapDrug = (Sx.mapDrug || 0) - drop; after(45, () => { Sx.mapDrug += drop * 0.7; });
+    // induction drug, loss of the stress response and positive pressure all lower the BP; drips.js logs the drugs and starts sedation
+    const ig = inductionGiven(Sx.induction?.drug || 'etomidate', par);
     const v = Sx.vent;
     let msg = `Intubated for <b>${R.n.toLowerCase()}</b> (tube ${Sx.ett.size}, ${Sx.ett.depth} cm at the teeth; ${ind.n.split(' ')[0].toLowerCase()} + ${par === 'sux' ? 'succinylcholine' : 'rocuronium'}). Starting settings: ${v.mode} VT ${v.VT} mL (${(v.VT / w).toFixed(1)} mL/kg PBW), rate ${v.RR}, PEEP ${v.PEEP}, FiO2 ${v.FiO2}%. Confirm with waveform capnography, then a chest X-ray. Targets: ${R.tgt} Open 🧭 How to adjust after the first gas.`;
-    if (ind.bp > 1.2 && (P().preload > 0.45 || DX().pe || DX().sepsis || Sx.MAP < 75)) msg += ' Propofol in a patient with little reserve: expect a large fall in blood pressure.';
+    msg += ` <br><b>Blood pressure:</b> expect it to fall about ${ig.fall + Math.round(6 * Sx.distress)} mmHg over the next few minutes (${ig.parts.map(x => x[0].toLowerCase() + ' ' + Math.round(x[1])).join(', ')}${Sx.distress > 0.1 ? ', loss of the stress response ' + Math.round(6 * Sx.distress) : ''}, plus whatever positive pressure takes from venous return${ig.r >= 1 ? ': this patient has little reserve' : ''}). Fentanyl and ${Sx.meds.drips.ketamine ? 'ketamine (holds the BP)' : 'propofol'} infusions started for sedation: see 💉 Drips.`;
+    if ((Sx.induction?.drug === 'propofol') && ig.r >= 1) msg += ' Propofol in a patient with little reserve: expect a large fall in blood pressure.';
     if (DX().pe) msg += ' Careful: induction and positive pressure in massive PE can collapse the failing RV. Pressors ready, smallest effective doses.';
     if (DX().acidosis && v.RR < 26) msg += ` Danger: this patient was compensating with a huge minute ventilation (Kussmaul). Rate ${v.RR} will let the CO2 climb and the pH crash: match it (rate 28–30, VT up to 8 mL/kg).`;
     if (par === 'sux' && DX().nm) return {harm:msg + ' Succinylcholine in neuromuscular disease: unpredictable (resistance in myasthenia, hyperkalaemic arrest in Guillain–Barré or denervation). Rocuronium is safer.'};
@@ -59,7 +60,7 @@ export const TX = {
     return msg; }},
   extubate:{n:'Extubate', grp:'Airway', fx() {
     if (!Sx.intubated) return 'Not intubated.';
-    Sx.intubated = false; Sx.intubReason = null; Sx.trach = false; VS.dev.ett = null; VS.dev.trach = false; Sx.dev = 'nc'; Sx.devSet.L = 3; P().sedation = 0; P().paralysed = false;
+    for (const k of Object.keys(Sx.meds.drips)) if (DRIPS[k].grp !== 'Pressor') setDrip(k, 0); Sx.meds.managed = false; Sx.intubated = false; Sx.intubReason = null; Sx.trach = false; VS.dev.ett = null; VS.dev.trach = false; Sx.dev = 'nc'; Sx.devSet.L = 3; P().sedation = 0; P().paralysed = false;
     const ready = (Sx.readyToWean ?? 0);
     if (ready < 0.5) { P().fatigue = 0.6; P().drive *= 1.2; return {harm:'Extubated before passing an SBT: watch for rapid shallow breathing, rising CO2 and re-intubation (failed extubation raises mortality).'}; }
     if (DX().stridorRisk) { P().upper = 0.5; return {mid:'Extubated. Post-extubation stridor: nebulised epinephrine and steroids, consider a cuff-leak test next time.'}; }
@@ -164,10 +165,10 @@ export const TX = {
     if (d.pe) { Sx.mapDrug = (Sx.mapDrug || 0) + 4; return {mid:'In massive PE a small bolus (≤ 500 mL) may help; more overdistends the RV and worsens shock. Pressors and reperfusion instead.'}; }
     if (d.ards) { Sx.mapDrug = (Sx.mapDrug || 0) + 6; ramp(VS, 'ards', Math.min(1, VS.ards + 0.05), 10); return {mid:'Fluids if shocked, but every extra litre worsens ARDS lung water: reassess each bolus.'}; }
     P().preload = Math.max(0, P().preload - 0.2); Sx.mapDrug = (Sx.mapDrug || 0) + 10; return 'Fluid bolus: better venous return, so positive pressure ventilation drops the blood pressure less.'; }},
-  norepi:{n:'Norepinephrine infusion', grp:'Medication', fx() { Sx.mapDrug = (Sx.mapDrug || 0) + 18; P().vasoTone = Math.max(P().vasoTone, 1); return 'Norepinephrine raises vascular tone (and RV perfusion pressure in PE). Target MAP ≥ 65.'; }},
-  sedate:{n:'Deeper sedation (propofol + fentanyl)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Deep sedation without a secured airway stops breathing.'}; P().sedation = Math.min(1, P().sedation + 0.25); Sx.mapDrug = (Sx.mapDrug || 0) - 7; after(40, () => Sx.mapDrug += 4); return 'Deeper sedation: less effort, less dyssynchrony, less oxygen use. Lowers blood pressure. Aim for the lightest sedation that works once stable.'; }},
-  paralyse:{n:'Neuromuscular blocker (cisatracurium)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Paralysis without a secured airway is fatal.'}; if (P().sedation < 0.8) P().sedation = 0.9; P().paralysed = true; after(120, () => { P().paralysed = false; }); P().VO2 *= 0.92; if (DX().ards) return 'Paralysis (with deep sedation): stops double triggering and big effort-driven tidal volumes. Consider early in severe ARDS (P/F < 150) with dyssynchrony; not routine (ROSE).'; return 'Paralysed: the ventilator does all the breathing. Must be deeply sedated.'; }},
-  wake:{n:'Sedation hold (spontaneous awakening trial)', grp:'Medication', fx() { P().sedation = 0.1; P().paralysed = false; return 'Sedation off: is the patient awake, following commands, coughing? Daily awakening plus breathing trials ("wake up and breathe") shorten ventilation.'; }},
+  norepi:{n:'Norepinephrine infusion', grp:'Medication', fx() { if (Sx.meds.drips.norepi) bump('norepi', 3); else setDrip('norepi', 0.08); P().vasoTone = Math.max(P().vasoTone, 1); return 'Norepinephrine now ' + Sx.meds.drips.norepi + ' mcg/kg/min (adjust in 💉 Drips). ' + 'Norepinephrine raises vascular tone (and RV perfusion pressure in PE). Target MAP ≥ 65.'; }},
+  sedate:{n:'Deeper sedation (propofol + fentanyl)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Deep sedation without a secured airway stops breathing.'}; Sx.meds.hold = false; if (!Sx.meds.drips.fentanyl) setDrip('fentanyl', 50); else bump('fentanyl', 1); if (Sx.meds.drips.propofol) bump('propofol', 2); else if (Sx.meds.drips.ketamine) bump('ketamine', 3); else setDrip('propofol', 25); return 'Deeper sedation (analgesia first, then sedative; see 💉 Drips): less effort, less dyssynchrony, less oxygen use. Lowers blood pressure. Aim for the lightest sedation that works once stable.'; }},
+  paralyse:{n:'Neuromuscular blocker (cisatracurium)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Paralysis without a secured airway is fatal.'}; Sx.meds.hold = false; if (P().sedation < 0.8) { if (Sx.meds.drips.propofol) setDrip('propofol', Math.max(40, Sx.meds.drips.propofol)); else setDrip('propofol', 40); setDrip('fentanyl', Math.max(100, Sx.meds.drips.fentanyl || 0)); } giveBolus('none', 'Cisatracurium 0.15 mg/kg IV', {map:0}); setDrip('cis', 2); P().VO2 *= 0.92; if (DX().ards) return 'Paralysis (with deep sedation): stops double triggering and big effort-driven tidal volumes. Consider early in severe ARDS (P/F < 150) with dyssynchrony; not routine (ROSE).'; return 'Paralysed: the ventilator does all the breathing. Must be deeply sedated.'; }},
+  wake:{n:'Sedation hold (spontaneous awakening trial)', grp:'Medication', fx() { Sx.meds.hold = true; if (Sx.meds.drips.cis) setDrip('cis', 0); P().sedation = 0.1; P().paralysed = false; return 'Sedation off: is the patient awake, following commands, coughing? Daily awakening plus breathing trials ("wake up and breathe") shorten ventilation.'; }},
   heparin:{n:'Heparin (unfractionated) infusion', grp:'Medication', fx() { if (DX().pe) { for (const c of VS.clots) c.k = Math.max(0.6, c.k - 0.1); return 'Anticoagulation stops the clot growing; your own fibrinolysis slowly dissolves it. It does not quickly relieve a massive PE.'; } if (DX().hemoptysis || DX().hemothorax) return {harm:'Anticoagulation with active bleeding.'}; return {mid:'No indication for treatment-dose heparin here (prophylaxis only).'}; }},
   tpa:{n:'Systemic thrombolysis (alteplase 100 mg over 2 h)', grp:'Medication', fx() {
     const d = DX();

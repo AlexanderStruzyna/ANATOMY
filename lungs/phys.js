@@ -368,9 +368,9 @@ export function gasStep(dtPhys, settle) {
   Sx.distress = clamp(((Sx.effA || 0) - p.A0 * 1.2) / (p.A0 * 2.2), 0, 1) * (breathing() ? 1 : 0);
   let hr = p.HR0 + hyp * 1.4 + 22 * Sx.distress + 10 * p.pain + 0.25 * clamp(Sx.PaCO2 - 45, 0, 60) + 8 * (p.temp - 37);
   if (Sx.SpO2 < 65) hr -= (65 - Sx.SpO2) * 3.2;
-  hr += (Sx.hrDrug || 0);
+  hr += (Sx.hrDrug || 0) + (Sx.medHR || 0);
   const autoP = Sx.PEEPi = Math.max(0, estAutoPeep());
-  let map = p.MAP0 * p.vasoTone - p.preload * 1.1 * Math.max(0, meanP - 7) - 45 * p.tension - p.preload * 3.2 * autoP + (Sx.mapDrug || 0) + 6 * Sx.distress - 10 * p.sedation;
+  let map = p.MAP0 * p.vasoTone - p.preload * 1.1 * Math.max(0, meanP - 7) - 45 * p.tension - p.preload * 3.2 * autoP + (Sx.mapDrug || 0) + 6 * Sx.distress - 2 * p.sedation + (Sx.medMAP || 0);
   if (Sx.SpO2 < 60) map -= (60 - Sx.SpO2) * 1.5;
   map = clamp(map, 15, 160);
   Sx.HR += (clamp(hr, 25, 190) - Sx.HR) * (settle ? 1 : 1 - Math.exp(-dtPhys / 15));
