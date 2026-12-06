@@ -166,20 +166,49 @@ export class Engine {
     push({p:hasP ? q - pr : null, q:drop ? null : q, pr, wide, biv, aspike:aspike ? q - pr - 0.015 : null, stroke:drop ? 0 : stroke * (biv ? 1.05 : 1), pace, alt:this.mods.alternans ? (this.cycle++ % 2 ? 0.55 : 1) : 1, spike:pace && drop ? q : null});
     this.nextBeat += next; this.nextP = this.nextBeat;
   }
-  // ---- mechanical state for the 3D heart
-  mech(t) {
-    let A = 0, V = 0, open = 0, sys = false;
+  // ---- mechanical state for the 3D heart. Uses the same beat list as the ECG and the heart vector, so every
+  // contraction follows its own electrical event: atria about 70 ms after the P wave, ventricles about 30 ms after QRS onset.
+  vAt(t) {   // ventricular squeeze (0..1) and semilunar opening at time t
+    let V = 0, open = 0;
     for (const b of this.beats) {
-      if (b.p !== null) { const x = t - (b.p + 0.07); if (x > 0 && x < 0.22) A = Math.max(A, Math.sin(Math.PI * x / 0.22)); }
-      if (b.q !== null && b.stroke > 0) {
-        const rr = 60 / Math.max(this.hr, 30), sd = Math.min(0.36, 0.3 * Math.sqrt(rr) + 0.05), x = t - (b.q + 0.03);
-        if (x > 0 && x < sd + 0.16) {
-          const e = x < 0.1 ? Math.sin(Math.PI / 2 * x / 0.1) : x < sd ? 1 : Math.cos(Math.PI / 2 * (x - sd) / 0.16);
-          V = Math.max(V, e * Math.min(1, 0.35 + 0.65 * b.stroke)); if (x > 0.05 && x < sd) { open = Math.max(open, Math.min(1, (x - 0.05) / 0.04, (sd - x) / 0.04) * b.stroke); sys = true; }
-        }
+      if (b.q === null || !(b.stroke > 0)) continue;
+      const rr = 60 / Math.max(this.hr, 30), sd = Math.min(0.36, 0.3 * Math.sqrt(rr) + 0.05), x = t - (b.q + 0.03);
+      if (x > 0 && x < sd + 0.16) {
+        const e = x < 0.1 ? Math.sin(Math.PI / 2 * x / 0.1) : x < sd ? 1 : Math.cos(Math.PI / 2 * (x - sd) / 0.16);
+        V = Math.max(V, e * Math.min(1, 0.35 + 0.65 * b.stroke)); if (x > 0.05 && x < sd) open = Math.max(open, Math.min(1, (x - 0.05) / 0.04, (sd - x) / 0.04) * b.stroke);
       }
     }
-    return {A, V, open};
+    return {V, open};
+  }
+  // which beat is driving the ventricles now, and how late each wall is activated by it (seconds):
+  // [septum and anterior (LAD), lateral (circumflex), inferior (RCA), RV free wall]
+  delays(t) {
+    let b = null; for (const x of this.beats) if (x.q !== null && x.q <= t + 0.02 && (!b || x.q > b.q)) b = x;
+    const m = this.mods, z = [0, 0, 0, 0];
+    if (!b || t - b.q > 0.9) return z;
+    if (b.biv) return [0, 0.01, 0.01, 0];                                  // CRT: both ventricles together
+    if (b.pace || m.lbbb) return [0.03, 0.11, 0.06, 0];                    // RV pacing and LBBB: septum early ("septal flash"), lateral wall late
+    if (m.rbbb) return [0, 0.01, 0.03, 0.07];                              // RBBB: the right ventricle squeezes late
+    if (b.wide || m.wideQRS) return b.tdp ? [0.05, 0, 0.09, 0.03] : [0.06, 0.1, 0, 0.04];   // ventricular beats spread cell to cell from their focus
+    if (m.delta) return [0.03, 0, 0.02, 0.02];                            // WPW: a small part of the ventricle starts early
+    return z;
+  }
+  mech(t) {
+    let A = 0;
+    const r = this.rhythm, retro = r === 'junc' || r === 'svt';
+    for (const b of this.beats) {
+      if (b.p !== null) { const x = t - (b.p + 0.07); if (x > 0 && x < 0.22) A = Math.max(A, Math.sin(Math.PI * x / 0.22)); }
+      // junctional rhythm and AVNRT: the atria are activated backwards at the same moment as the ventricles and squeeze against shut AV valves (cannon a waves)
+      if (retro && b.q !== null) { const x = t - (b.q + 0.02); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2)); }
+    }
+    // atrial flutter: the atria contract weakly with every flutter wave (about 300 a minute), not just with each QRS
+    if (r === 'flutter') A = 0.45 * Math.pow(Math.max(0, Math.sin(Math.PI * t * 300 / 60)), 2);
+    // AF (and the AF bursts of sick sinus syndrome): no organised atrial contraction, only a quiver
+    const lastQ = [...this.beats].reverse().find(b => b.q !== null && b.q <= t);
+    const af = r === 'af' || (r === 'sss' && lastQ?.afib);
+    if (af) A = 0;
+    const d = this.delays(t), main = this.vAt(t), Vt = d.map(x => x ? this.vAt(t - x).V : main.V);
+    return {A, V:main.V, open:main.open, Vt, qa:af ? 1 : r === 'vf' ? 0.5 : 0, qv:r === 'vf' ? 1 : r === 'tdp' || r === 'pmvt' ? 0.45 : 0};
   }
   // ---- ECG
   ecg(t, lead) { const v0 = this.ecg0(t, lead); if (this.shockAt == null) return v0; const x = t - this.shockAt; if (x < -0.01 || x > 2.5) return v0; return (x < 0.04 && x > 0 ? 3.5 * Math.sin(x / 0.04 * Math.PI) : 0) + (x > 0 ? v0 * Math.min(1, x / 1.6) + 0.9 * Math.exp(-x / 0.35) : v0); }
