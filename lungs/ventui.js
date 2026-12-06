@@ -1,8 +1,8 @@
 // Ventilator console: a pop-up that looks and works like a bedside ventilator. Screen (waveforms or loops), mode keys,
 // and rotary dials you turn by dragging (up/right = more), the mouse wheel, or the small − / + keys.
 // Off the ventilator it shows the oxygen device in use with its own dials.
-import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=12';
-import {drawVent, VSCR} from './monitor.js?v=12';
+import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=14';
+import {drawVent, VSCR} from './monitor.js?v=14';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -62,15 +62,15 @@ function build() {
     b.append(g);
     const ar = h('div', {class:'vc-row'});
     ar.append(key2('⏸ Insp hold', () => deps.applyAction('inspHold')), key2('⏸ Exp hold', () => deps.applyAction('expHold')), key2('O2 100%', () => deps.applyAction('fio2max')),
-      key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'));
-    b.append(sk, ar, h('div', {class:'vc-note'}, `Drag a dial up or right to turn it up (or use the wheel, or − / +). PBW ${Math.round(w)} kg: 6 mL/kg = ${Math.round(w * 6)} mL. Plateau ≤ 30, driving pressure < 15.`));
+      key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide(), 'go'));
+    b.append(sk, ar, h('div', {class:'vc-note'}, `Drag a dial up or right to turn it up (or use the wheel, or − / +). PBW ${Math.round(w)} kg: 6 mL/kg = ${Math.round(w * 6)} mL. Plateau ≤ 30, driving pressure < 15. ${Sx.pat.sex === 'F' ? 'Female' : 'Male'}, ${Math.round(Sx.pat.ht)} cm: change height and sex in the Ventilator tab.`));
   } else {
     const dr = h('div', {class:'vc-row'});
     for (const [k, D] of Object.entries(DEVICES)) { if (k === 'vent') continue; const b2 = key2(D.n, () => { if (Sx.intubated) return; Sx.dev = k; Sx.bagging = k === 'bvm'; deps.changed('device'); refresh(); }); b2.setAttribute('aria-pressed', Sx.dev === k); dr.append(b2); }
     b.append(dr);
     const D = DEVICES[Sx.dev];
     if (D.set) { const g = h('div', {class:'vc-dials'}); for (const [k, [mn, mx, st, u]] of Object.entries(D.set)) g.append(dial(k === 'L' ? 'Flow' : k === 'F' ? 'FiO2' : k, u, mn, mx, st, () => Sx.devSet[k], x => Sx.devSet[k] = x, k === 'IPAP' ? () => 'support ' + (Sx.devSet.IPAP - Sx.devSet.EPAP) + ' cmH2O' : null)); b.append(g); }
-    const ar = h('div', {class:'vc-row'}); ar.append(key2('Intubate (RSI)', () => { deps.applyAction('intubate'); lastKey = ''; refresh(); }, 'warn'), key2('Draw ABG', deps.showABG, 'go'));
+    const ar = h('div', {class:'vc-row'}); ar.append(key2('Intubate (RSI)…', () => { deps.applyAction('intubate'); lastKey = ''; refresh(); }, 'warn'), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide()));
     b.append(Sx.dev === 'niv' ? sk : '', ar, h('div', {class:'vc-note'}, 'The ventilator screen is on standby until the patient is intubated. BiPAP shows its mask waveforms.'));
   }
 }
