@@ -2,6 +2,9 @@ import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut,
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=30';
 import {RX, DX} from './explain.js?v=30';
 import {SCEN, GROUPS} from './scen.js?v=30';
+// words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
+const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
+window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
 import * as EX from './extras.js?v=30';
 import * as DV2 from './devices2.js?v=30';
 import * as FLOW from './flow.js?v=30';
