@@ -2,7 +2,7 @@
 // and the interstitial osmolality gradient (about 300 -> 1200 mOsm/kg). Filtrate and blood flow as particles; drug
 // sites, hormone sites and transport labels are optional overlays. Case states change it (ATN casts, crescents,
 // afferent or efferent constriction, ADH effect, interstitial nephritis, pigment casts, obstruction).
-import {THREE, S, G, on, U} from './core.js?v=9';
+import {THREE, S, G, on, U} from './core.js?v=10';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const N = {segs:{}, parts:[], flow:[], blood:[], labels:[], over:{tx:true, drug:false, horm:false}, st:{}};
 export {N};
@@ -100,7 +100,7 @@ export function buildNephron() {
   }
   // other nephrons' collecting ducts joining (to show the duct collects several nephrons)
   for (const [x, y0] of [[5.6, 11], [6.6, 4]]) add(new THREE.Mesh(tube([V(x, y0, -0.4), V(x - 0.6, y0 - 3, -0.2), V(4.3, y0 - 6, 0)], 0.25), tubeMat(COL.cnt, 'cnt')), 'cnt');
-  curve = new THREE.CatmullRomCurve3([N.glomC.clone().add(V(0.4, -0.9, 0.3)), ...all], false, 'centripetal');
+  curve = new THREE.CatmullRomCurve3([N.glomC.clone().add(V(0.4, -0.9, 0.3)), ...all], false, 'centripetal'); N.curve = curve; N.PATH = PATH;
   // casts and debris (hidden until a case turns them on)
   N.casts = new THREE.Group(); G.nephron.add(N.casts);
   // interstitial infiltrate (AIN): white cells scattered between tubules
@@ -114,14 +114,15 @@ export function buildNephron() {
   N.bcurve = new THREE.CatmullRomCurve3([V(-7.2, 4.5, 0.45), V(-7.25, 10, 0.45), ...N.affPts, N.glomC, ...N.effPts, V(-1.6, 6.6, -1.0), V(-1.4, 0, -0.9), V(-1.45, -6, -0.9), V(-1.75, -6, -0.8), V(-1.7, 4, -0.8), V(-6.5, 6.5, -0.7), V(-8.3, 6.5, -0.6), V(-8.4, 12, -0.6)]);
   for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), N.bmat); m.userData.u = i / 70; m.raycast = () => {}; G.nephron.add(m); N.blood.push(m); }
   G.nephron.scale.setScalar(1);
+  // camera box for every segment: centre of its own points and a distance that fits it (no more jumping to the middle)
   S.nephBox = key => {
-    if (!key) return {c:[0.5, 2, 0], d:64};
-    if (key === 'glom') return {c:N.glomC.toArray(), d:11};
-    if (key === 'tal') return {c:[0.8, -4, 0], d:26};
-    if (key === 'cd') return {c:[4.1, 0, 0], d:30};
-    if (key === 'pct') return {c:[-0.9, 9.6, 0.2], d:13};
-    if (key === 'dct') return {c:[0.6, 12.4, -0.8], d:10};
-    return {c:[0, 0, 0], d:46};
+    if (!key) return {c:[0.5, 0, 0], d:56};
+    const fix = {glom:[N.glomC.toArray(), 9], bc:[N.glomC.toArray(), 7], aff:[N.affPts[2].toArray(), 7], eff:[N.effPts[2].toArray(), 8], jg:[N.affPts[2].clone().lerp(N.affPts[3], 0.5).toArray(), 4.5],
+      mes:[[-2.55, 12.15, -0.55], 4.5], md:[[-1.3, 11.6, -1.2], 5], ptc:[[-1.2, 10, 0], 12], vr:[[-1.8, -2, -0.9], 30], vrv:[[-2.2, -2, -0.8], 30], art:[[-7.3, 9, 0.5], 12], vein:[[-8.4, 9, -0.6], 12]};
+    if (fix[key]) return {c:fix[key][0], d:fix[key][1]};
+    const pts = PATH[key]; if (!pts) return {c:[0.5, 0, 0], d:46};
+    const b = new THREE.Box3().setFromPoints(pts), sz = b.getSize(new THREE.Vector3());
+    return {c:b.getCenter(new THREE.Vector3()).toArray(), d:Math.max(6, Math.max(sz.x, sz.y * 0.75, sz.z) * 1.9)};
   };
   labels();
   on('frame', tick);
