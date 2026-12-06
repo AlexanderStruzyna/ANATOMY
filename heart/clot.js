@@ -1,8 +1,8 @@
 // How a clot builds up in the heart over time, then breaks off (embolises).
 // Two sites: the left atrial appendage in atrial fibrillation, and the LV apex after an anterior MI.
 // Drawn shapes on top of the real heart; the timings are typical, not exact.
-import {THREE, S, get} from './core.js?v=24';
-import {findLAA} from './extras.js?v=24';
+import {THREE, S, get} from './core.js?v=25';
+import {findLAA} from './extras.js?v=25';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), L = k => V(...S.lmk[k]);
 let G = null, site = 'laa', f = 0, clot, ghost, smoke, emb, embGlow, path = null, embT = -1, built = false;

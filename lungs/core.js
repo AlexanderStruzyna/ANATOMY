@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D thorax (lobes, airways, pulmonary vessels, heart, chest wall), builds realistic
 // materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=10';
+import {OrbitControls} from './OrbitControls.js?v=11';
 export {THREE};
 
 export const LAYERS = [
@@ -342,7 +342,7 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js')).unpackMesh('lungs.mpk?v=1', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=11')).unpackMesh('lungs.mpk?v=1', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
     const res = await fetch('lungs.bin?v=1');
     const ct = res.headers.get('content-type') || '';

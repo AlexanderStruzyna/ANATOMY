@@ -1,15 +1,15 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=6';
-import {buildNephron, setNephState, N} from './nephron.js?v=6';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=6';
-import {CASES, GROUPS, caseById} from './cases.js?v=6';
-import {INFO, infoKey, cellSVG} from './info.js?v=6';
-import {IMG, imgFig} from './images.js?v=6';
-import {initTreat} from './treat.js?v=6';
-import {initQuiz} from './quiz.js?v=6';
-import {initDial} from './dial.js?v=6';
+import * as C from './core.js?v=7';
+import {buildNephron, setNephState, N} from './nephron.js?v=7';
+import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=7';
+import {CASES, GROUPS, caseById} from './cases.js?v=7';
+import {INFO, infoKey, cellSVG} from './info.js?v=7';
+import {IMG, imgFig} from './images.js?v=7';
+import {initTreat} from './treat.js?v=7';
+import {initQuiz} from './quiz.js?v=7';
+import {initDial} from './dial.js?v=7';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
