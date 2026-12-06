@@ -1,18 +1,19 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=12';
-import * as Ph from './phys.js?v=12';
-import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=12';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=12';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=12';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=12';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=12';
-import {MEDS} from './meds.js?v=12';
-import {IMG} from './images.js?v=12';
-import {initTreat, treatTick, treatState, giveHint} from './treat.js?v=12';
-import {initVentConsole, openVentConsole} from './ventui.js?v=12';
-import {lookFor} from './focus.js?v=12';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=12';
-import {initAlveoli, openAlveoli} from './alv.js?v=12';
+import * as C from './core.js?v=14';
+import * as Ph from './phys.js?v=14';
+import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=14';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=14';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=14';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=14';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=14';
+import {MEDS} from './meds.js?v=14';
+import {IMG} from './images.js?v=14';
+import {initTreat, treatTick, treatState, giveHint} from './treat.js?v=14';
+import {initVentConsole, openVentConsole} from './ventui.js?v=14';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=14';
+import {lookFor} from './focus.js?v=14';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=14';
+import {initAlveoli, openAlveoli} from './alv.js?v=14';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -69,9 +70,12 @@ function makePop(el) {
   return {open(title, html) { if (title !== undefined) el.querySelector('.et').innerHTML = title; if (html !== undefined) el.querySelector('.eb').innerHTML = html; el.classList.add('on'); el.classList.remove('min'); fit(); }, body:el.querySelector('.eb'), el};
 }
 const popX = makePop($('#popX'));
+const popI = makePop($('#popI')), popG = makePop($('#popG'));
 const popT = makePop($('#popT')), popA = makePop($('#popA')), popV = makePop($('#popV')), popH = makePop($('#popH')), popAl = makePop($('#popAl'));
 initAlveoli(popAl);
-initVentConsole(popV, {applyAction:k => applyAction(k), showABG:() => showABG(), changed:what => { window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:'knob-' + what}})); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize(); }});
+const ventChanged = what => { window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:'knob-' + what}})); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize(); };
+initVentPlan(popI, popG, {applyAction:k => applyAction(k), showABG:() => showABG(), changed:ventChanged, hints:() => { const t = treatState(); return !t || t.lvl === 'easy'; }});
+initVentConsole(popV, {applyAction:k => applyAction(k), showABG:() => showABG(), openGuide:() => openGuide(), changed:what => { window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:'knob-' + what}})); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize(); }});
 export {popT, popA};
 function note(html, kind) {
   const xr = popX.el.classList.contains('on') && !popX.el.classList.contains('min') && popX.body.querySelector('.txres');
@@ -308,9 +312,9 @@ LBL[LBL.length - 1].e.textContent = 'ETT tip';
 function lesionsFor(c) { return (c.vs?.les || []).map((l, i) => ({id:c.id + i, p:l.p || lobePoint(l.lobe, l.dir, Math.min(1.2, l.r * 0.3)), r:l.r, ty:l.ty, k:1})); }
 function loadCase(id) {
   const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx();
-  const pat = Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {})));
+  const pat = patientFromCase(c, Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {}))));
   Ph.resetSim(pat, JSON.parse(JSON.stringify(c.start || {})));
-  Sx.dx = JSON.parse(JSON.stringify(c.dx || {})); Sx.prone = false; Sx.hrDrug = 0; Sx.mapDrug = 0; Sx.cpr = false; Sx.readyToWean = c.dx?.wean && !c.dx?.failing ? 0.3 : 0; Sx.sbt = null;
+  Sx.dx = JSON.parse(JSON.stringify(c.dx || {})); Sx.induction = null; Sx.intubReason = Sx.intubated ? suggestReasons()[0] : null; Sx.prone = false; Sx.hrDrug = 0; Sx.mapDrug = 0; Sx.cpr = false; Sx.readyToWean = c.dx?.wean && !c.dx?.failing ? 0.3 : 0; Sx.sbt = null;
   const vs = JSON.parse(JSON.stringify(c.vs || {})); vs.les = lesionsFor(c);
   setVS(vs); snapVS();
   if (c.onStart === 'o2fail') after(3, () => { Sx.o2fail = true; });
@@ -375,7 +379,8 @@ function txBtn(k) {
   b.onclick = () => { const r = applyAction(k); b.classList.toggle('done', r.kind === 'ok'); b.classList.toggle('harm', r.kind === 'bad'); };
   return b;
 }
-function applyAction(k) {
+function applyAction(k, opt = {}) {
+  if (k === 'intubate' && !Sx.intubated && !opt.go) { if (opt.reason) { Sx.intubReason = opt.reason; return applyAction(k, {go:true}); } openIntubate(() => applyAction('intubate', {go:true})); return {msg:'Choose why you are intubating.', kind:'pending'}; }
   let r;
   if (VENT_ACTIONS[k]) r = ventAction(k);
   else r = applyTx(k);
@@ -463,6 +468,7 @@ function renderVent() {
   const w = pbw(Sx.pat.sex, Sx.pat.ht);
   if (!onVent()) {
     p.append(h('h2', {}, 'Oxygen and breathing support'), h('button', {class:'btn', style:'margin-bottom:8px', onclick:() => openVentConsole()}, '🎛 Open the console (dials)'), h('p', {class:'small'}, 'Escalate from the least invasive support that works. The 3D lungs, monitor and ABG respond.'));
+    p.append(h('h3', {}, 'Patient size'), patientBox(() => renderVent(), {tube:true}));
     const devs = h('div', {class:'modes'});
     for (const [k, d] of Object.entries(DEVICES)) { if (k === 'vent') continue; devs.append(h('button', {class:'btn', 'aria-pressed':Sx.dev === k, onclick:() => { if (Sx.intubated) return; Sx.dev = k; Sx.bagging = k === 'bvm'; renderVent(); document.body.classList.toggle('novent', k !== 'niv'); C.resize(); }}, d.n)); }
     p.append(devs);
@@ -470,13 +476,14 @@ function renderVent() {
     if (d.set) { const kn = h('div', {class:'knobs'}); for (const [k, [mn, mx, st, u]] of Object.entries(d.set)) kn.append(knob(k === 'L' ? 'Flow' : k === 'F' ? 'FiO2' : k, Sx.devSet[k], u, () => Sx.devSet[k], v => Sx.devSet[k] = Math.max(mn, Math.min(mx, v)), st)); p.append(kn); }
     p.append(h('div', {class:'vnum', id:'vnum'}));
     p.append(h('div', {class:'bar'}));
-    p.lastChild.append(h('button', {class:'btn go', onclick:() => applyAction('intubate')}, 'Intubate (RSI)'), h('button', {class:'btn', onclick:showABG}, 'Draw ABG'));
+    p.lastChild.append(h('button', {class:'btn go', onclick:() => applyAction('intubate')}, 'Intubate (RSI)…'), h('button', {class:'btn', onclick:showABG}, 'Draw ABG'), h('button', {class:'btn', onclick:() => openGuide()}, '🧭 How to adjust'));
     p.append(h('div', {class:'tid'}, '<b>FiO2 guide.</b> Nasal cannula ≈ 21% + 4% per L (max ~44%). Venturi: fixed 24–60%. Non-rebreather ≈ 60–80%. HFNC: set FiO2 up to 100% at 30–60 L/min with ~1 cmH2O PEEP per 10 L/min. BiPAP: IPAP − EPAP = pressure support (CO2), EPAP = PEEP (O2).'));
     p.append(h('div', {class:'tid'}, '<b>When to intubate.</b> Failing to oxygenate, failing to ventilate (rising CO2 with acidosis), cannot protect the airway (GCS, vomiting, secretions), expected course (burns, angioedema), or exhaustion. Watch for the patient tiring: falling RR with a rising CO2 is ominous, not reassuring.'));
     updateVentNums(); return;
   }
   const v = Sx.vent;
-  p.append(h('h2', {}, 'Ventilator'), h('button', {class:'btn go', style:'margin-bottom:8px', onclick:() => openVentConsole()}, '🎛 Open the ventilator console (dials)'));
+  p.append(h('h2', {}, 'Ventilator'), h('div', {class:'bar', style:'margin-bottom:8px'}));
+  p.lastChild.append(h('button', {class:'btn go', onclick:() => openVentConsole()}, '🎛 Open the ventilator console (dials)'), h('button', {class:'btn', onclick:() => openGuide()}, '🧭 How to adjust'));
   const modes = h('div', {class:'modes'});
   for (const [k, m] of Object.entries(MODES)) modes.append(h('button', {class:'btn', 'aria-pressed':v.mode === k, title:m.n, onclick:() => { v.mode = k; if (k === 'APRV') { v.Phigh = Math.max(v.Phigh, v.PEEP + 15); } renderVent(); }}, k));
   p.append(modes, h('p', {class:'small'}, '<b>' + esc(MODES[v.mode].n) + '.</b> ' + esc(MODES[v.mode].d)));
@@ -485,7 +492,9 @@ function renderVent() {
   if (['VC', 'SIMV'].includes(v.mode)) kn.append(h('div', {class:'knob'}, `<div class="kl">Flow pattern</div><div class="kb"><button style="font-size:13px" aria-pressed="${!v.decel}">Square</button><button style="font-size:13px" aria-pressed="${v.decel}">Ramp</button></div>`));
   p.append(kn);
   kn.querySelectorAll('.knob:last-child .kb button').forEach((b, i) => { if (['VC', 'SIMV'].includes(v.mode)) b.onclick = () => { v.decel = i === 1; renderVent(); }; });
-  p.append(h('div', {class:'small'}, `Predicted body weight <b>${Math.round(w)} kg</b> (${Sx.pat.sex === 'F' ? 'female' : 'male'}, ${Sx.pat.ht} cm). 6 mL/kg = ${Math.round(w * 6)} mL, 8 mL/kg = ${Math.round(w * 8)} mL.`));
+  p.append(h('details', {class:'vp-ref'}, `<summary>Patient: ${Sx.pat.sex === 'F' ? 'female' : 'male'}, ${Math.round(Sx.pat.ht)} cm, ${Math.round(Sx.pat.wt)} kg · PBW ${Math.round(w)} kg (6 mL/kg = ${Math.round(w * 6 / 10) * 10} mL) · tap to change</summary>`));
+  p.lastChild.append(patientBox(() => renderVent()));
+  if (Sx.intubReason) p.append(h('div', {class:'small'}, 'Intubated for: <b>' + esc(({hypox:'can’t oxygenate', obstr:'can’t ventilate (narrowed airways)', hypovent:'can’t ventilate (weak breathing)', protect:'can’t protect the airway', upper:'airway closing', metab:'severe metabolic acidosis', shock:'shock or exhaustion', neuro:'brain injury'})[Sx.intubReason] || '') + '</b>'));
   p.append(h('h3', {}, 'Measured'), h('div', {class:'vnum', id:'vnum'}));
   const hb = h('div', {class:'bar'});
   hb.append(h('button', {class:'btn', onclick:() => applyAction('inspHold')}, '⏸ Inspiratory hold'), h('button', {class:'btn', onclick:() => applyAction('expHold')}, '⏸ Expiratory hold'), h('button', {class:'btn go', onclick:showABG}, 'Draw ABG'));
@@ -605,5 +614,5 @@ initTreat(APP);
 if (q.get('view')) setView(q.get('view'));
 if (q.get('cut')) setCut(q.get('cut'));
 if (q.get('tab')) tabTo(q.get('tab'));
-if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k));
+if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

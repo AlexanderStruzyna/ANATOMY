@@ -1,7 +1,8 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=12';
-import {VS} from './path.js?v=12';
+import {Sx, pbw, baseVent} from './phys.js?v=14';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=14';
+import {VS} from './path.js?v=14';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -40,19 +41,25 @@ export const TX = {
     if (Sx.intubated) return 'Already intubated.';
     Sx.intubated = true; Sx.dev = 'vent'; Sx.trach = false; Sx.ett = {pos:'trach', depth:P().sex === 'F' ? 21 : 23, cuff:1, size:P().sex === 'F' ? 7.0 : 7.5, obst:0, kink:0};
     VS.dev.ett = 'trach'; const w = pbw(P().sex, P().ht);
-    Sx.vent = Object.assign(baseVent(), {VT:Math.round(w * 7 / 10) * 10, RR:16, PEEP:5, FiO2:100}, DX().ventStart || {});
-    P().sedation = 0.85; P().paralysed = true; after(70, () => { P().paralysed = false; });
+    const sug = suggestReasons(), rid = REASONS[Sx.intubReason] ? Sx.intubReason : sug[0], R = REASONS[rid]; Sx.intubReason = rid;
+    const ind = INDUCTION[Sx.induction?.drug] || INDUCTION.etomidate, par = Sx.induction?.para || 'roc';
+    Sx.vent = Object.assign(baseVent(), startSettings(rid));
+    P().sedation = 0.85; P().paralysed = true; after(par === 'sux' ? 25 : 70, () => { P().paralysed = false; });
     P().upper = 0; P().fatigue = 0; P().pain = Math.max(0, P().pain - 0.5);
     // induction and positive pressure: venous return falls; worst with low preload, a failing right ventricle or tension
-    const drop = 12 + 30 * P().preload + (DX().pe ? 30 : 0) + (P().tension ? 25 : 0) + (DX().asthma ? 8 : 0);
+    const drop = (12 + 30 * P().preload + (DX().pe ? 30 : 0) + (P().tension ? 25 : 0) + (DX().asthma ? 8 : 0)) * ind.bp;
     Sx.mapDrug = (Sx.mapDrug || 0) - drop; after(45, () => { Sx.mapDrug += drop * 0.7; });
-    let msg = 'Intubated (tube ' + Sx.ett.size + ', ' + Sx.ett.depth + ' cm at the teeth). Start on the ventilator: VT about 6–8 mL/kg PBW, FiO2 100% then wean. Confirm with waveform capnography.';
+    const v = Sx.vent;
+    let msg = `Intubated for <b>${R.n.toLowerCase()}</b> (tube ${Sx.ett.size}, ${Sx.ett.depth} cm at the teeth; ${ind.n.split(' ')[0].toLowerCase()} + ${par === 'sux' ? 'succinylcholine' : 'rocuronium'}). Starting settings: ${v.mode} VT ${v.VT} mL (${(v.VT / w).toFixed(1)} mL/kg PBW), rate ${v.RR}, PEEP ${v.PEEP}, FiO2 ${v.FiO2}%. Confirm with waveform capnography, then a chest X-ray. Targets: ${R.tgt} Open 🧭 How to adjust after the first gas.`;
+    if (ind.bp > 1.2 && (P().preload > 0.45 || DX().pe || DX().sepsis || Sx.MAP < 75)) msg += ' Propofol in a patient with little reserve: expect a large fall in blood pressure.';
     if (DX().pe) msg += ' Careful: induction and positive pressure in massive PE can collapse the failing RV. Pressors ready, smallest effective doses.';
-    if (DX().acidosis) { Sx.vent.RR = 16; msg += ' Danger: this patient was compensating with a huge minute ventilation. Match it on the ventilator (RR 28–30) or the pH will crash.'; }
+    if (DX().acidosis && v.RR < 26) msg += ` Danger: this patient was compensating with a huge minute ventilation (Kussmaul). Rate ${v.RR} will let the CO2 climb and the pH crash: match it (rate 28–30, VT up to 8 mL/kg).`;
+    if (par === 'sux' && DX().nm) return {harm:msg + ' Succinylcholine in neuromuscular disease: unpredictable (resistance in myasthenia, hyperkalaemic arrest in Guillain–Barré or denervation). Rocuronium is safer.'};
+    if (rid !== sug[0]) return {mid:msg + `<br><b>Think again about why:</b> the main problem here is “${REASONS[sug[0]].n.toLowerCase()}”. ${REASONS[sug[0]].why} Suggested start: ${REASONS[sug[0]].set}`};
     return msg; }},
   extubate:{n:'Extubate', grp:'Airway', fx() {
     if (!Sx.intubated) return 'Not intubated.';
-    Sx.intubated = false; Sx.trach = false; VS.dev.ett = null; VS.dev.trach = false; Sx.dev = 'nc'; Sx.devSet.L = 3; P().sedation = 0; P().paralysed = false;
+    Sx.intubated = false; Sx.intubReason = null; Sx.trach = false; VS.dev.ett = null; VS.dev.trach = false; Sx.dev = 'nc'; Sx.devSet.L = 3; P().sedation = 0; P().paralysed = false;
     const ready = (Sx.readyToWean ?? 0);
     if (ready < 0.5) { P().fatigue = 0.6; P().drive *= 1.2; return {harm:'Extubated before passing an SBT: watch for rapid shallow breathing, rising CO2 and re-intubation (failed extubation raises mortality).'}; }
     if (DX().stridorRisk) { P().upper = 0.5; return {mid:'Extubated. Post-extubation stridor: nebulised epinephrine and steroids, consider a cuff-leak test next time.'}; }
