@@ -54,6 +54,22 @@ ol.steps{padding-left:20px;font-size:14px}ol.steps li{margin:4px 0}
 #alarm{position:absolute;left:8px;top:3px;z-index:3;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;display:none;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #alarm.on{display:block;animation:blink 1s steps(2) infinite}#alarm.hi{background:#c0281c;color:#fff}#alarm.med{background:#e0a020;color:#1b1200}
 @keyframes blink{50%{opacity:.55}}
+/* over-time player */
+.tl{margin:8px 0 10px;padding:8px 10px;border:1px solid #2f5a66;border-radius:11px;background:linear-gradient(180deg,#0f1c22,#0d151b)}
+.tlhd{display:flex;flex-direction:column;gap:1px;margin-bottom:6px}.tlhd b{font-size:15.5px;color:#bff1fb}
+.tlctl{margin-bottom:6px}.tlfork{display:inline-flex;gap:4px;flex-wrap:wrap}.tlfork .btn[data-br=u][aria-pressed=true]{background:#8a2a1e;border-color:#c0473a;color:#fff}.tlfork .btn[data-br=t][aria-pressed=true]{background:#1f6f4a;border-color:#2f9a68;color:#fff}
+.tlchips{display:flex;gap:5px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:thin}
+.tlchip{flex:none;display:flex;flex-direction:column;align-items:flex-start;max-width:150px;min-width:92px;background:var(--chip);border:1px solid var(--line);border-left:3px solid #4a6a78;border-radius:9px;padding:4px 8px;cursor:pointer;text-align:left;color:var(--ink)}
+.tlchip b{font-size:12.5px;color:#ffe08a}.tlchip span{font-size:12px;color:var(--mute);line-height:1.25;white-space:normal}
+.tlchip.bru{border-left-color:#e0574a}.tlchip.brt{border-left-color:#3fbf7f}
+.tlchip[aria-pressed=true]{background:#123844;border-color:var(--acc)}.tlchip[aria-pressed=true] span{color:#d6f4fb}
+.tlcard{background:#0b1217;border:1px solid #1e3540;border-radius:9px;padding:7px 9px;font-size:14px}.tlcard p{margin:4px 0}
+.tlt{font-size:14.5px}.tlt b{color:#ffe08a}
+.tlb{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 6px;border-radius:5px;vertical-align:1px}.tlb.u{background:#8a2a1e;color:#fff}.tlb.t{background:#1f6f4a;color:#fff}
+.tlw{color:#9fe3f2;font-size:13.5px}
+.tlv{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--mute);margin-top:4px}.tlv b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tll{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tll span{font-size:12px;background:#121c24;border:1px solid #233340;border-radius:7px;padding:1px 7px}.tll b{color:#9fd8e8;font-weight:600}
+.tlsvg{width:100%;height:auto;display:block;margin-top:6px;background:#0a1014;border:1px solid #16222a;border-radius:8px}
 aside{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0}
 .tabs{display:flex;border-bottom:1px solid var(--line);flex:none;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tab{flex:1 0 auto;min-width:max-content;background:none;border:0;border-bottom:3px solid transparent;padding:10px 9px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap}
@@ -171,6 +187,6 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <div class="pop" id="popM"><div class="eh"><span class="et">Follow a meal</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popW"><div class="eh"><span class="et">Gut wall up close</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=11"></script>
-<script src="nav.js?v=10" defer></script><script src="casefind.js?v=1" data-sel="#caselist,#tcase" data-items="button[data-c]" defer></script>
+<script type="module" src="ui.js?v=12"></script>
+<script src="nav.js?v=11" defer></script><script src="casefind.js?v=1" data-sel="#caselist,#tcase" data-items="button[data-c]" defer></script>
 </body></html>
