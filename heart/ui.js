@@ -1,19 +1,19 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=28';
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=28';
-import {RX, DX} from './explain.js?v=28';
-import {SCEN, GROUPS} from './scen.js?v=28';
-import * as EX from './extras.js?v=28';
-import * as DV2 from './devices2.js?v=28';
-import * as FLOW from './flow.js?v=28';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=28';
-import {IMG} from './images.js?v=28';
-import {STUDY} from './study.js?v=28';
-import * as L3 from './leads3d.js?v=28';
-import {PEARL, together} from './pearls.js?v=28';
-import {LEADDIR, leadOf} from './rhythm.js?v=28';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=28';
-import * as CL from './clot.js?v=28';
-import * as HS from './sounds.js?v=28';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=29';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=29';
+import {RX, DX} from './explain.js?v=29';
+import {SCEN, GROUPS} from './scen.js?v=29';
+import * as EX from './extras.js?v=29';
+import * as DV2 from './devices2.js?v=29';
+import * as FLOW from './flow.js?v=29';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=29';
+import {IMG} from './images.js?v=29';
+import {STUDY} from './study.js?v=29';
+import * as L3 from './leads3d.js?v=29';
+import {PEARL, together} from './pearls.js?v=29';
+import {LEADDIR, leadOf} from './rhythm.js?v=29';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=29';
+import * as CL from './clot.js?v=29';
+import * as HS from './sounds.js?v=29';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -81,7 +81,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=28').then(m => m.on('error', showErr));
+import('./core.js?v=29').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -132,8 +132,10 @@ function frame(sdt, dt) {
   for (const key of Object.keys(T)) T[key] = Array.isArray(T[key]) ? T[key].map((v, i) => lerp(v, target[key][i])) : lerp(T[key], target[key]);
   U.uInf.value.set(...T.inf); U.uKin.value.set(...T.kin); U.uDil.value.set(...T.dil);
   U.uEff.value = T.eff; U.uCol.value = T.col; U.uRVd.value = T.rvd; U.uSept.value = T.sept; U.uQA.value = T.qa; U.uQV.value = T.qv;
-  const m = eng.mech(eng.t); m.sys = m.open > 0;
-  U.uA.value = eng.rhythm === 'af' ? 0 : m.A; U.uV.value = m.V;
+  const m = (L3.isOn() && L3.mechNow()) || eng.mech(eng.t); m.sys = m.open > 0;
+  U.uA.value = m.A; U.uV.value = m.V; U.uVt.value.set(m.V, m.Vt[0], m.Vt[1], m.Vt[2]); U.uVr.value = m.Vt[3];
+  // the quiver follows the rhythm itself (AF, VF, torsades), whatever case or treatment produced it
+  U.uQA.value = Math.max(T.qa, m.qa); U.uQV.value = Math.max(T.qv, m.qv);
   const hr = Math.max(eng.hr, 30);
   U.uSwing.value.set(Math.sin(Math.PI * eng.t * hr / 60) * 0.4 * T.swing, 0, Math.cos(Math.PI * eng.t * hr / 60) * 0.15 * T.swing);
   if (Math.abs((S.aortic.last ?? -1) - m.open) > 0.03) { setAorticOpen(m.open); S.aortic.last = m.open; }
