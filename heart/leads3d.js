@@ -1,8 +1,8 @@
 // 12-lead ECG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
 // A live arrow shows the heart's electrical vector (the same vector the ECG is calculated from), with a trail
 // that draws the P, QRS and T loops. Leads that face injury light red (ST elevation) or blue (ST depression).
-import {THREE, get, project, S as CS} from './core.js?v=27';
-import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=27';
+import {THREE, get, project, S as CS} from './core.js?v=28';
+import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=28';
 
 export const WALL = {
   inferior:{col:0xffb347, css:'#ffb347', leads:['II', 'III', 'aVF'], art:'RCA in about 80% of people (circumflex in the rest)'},
@@ -119,10 +119,14 @@ function capture(eng, stVec) {
 export function setRate(v) { rate = v; } export function setPaused(v) { paused = v; }
 function buildHud() {
   hud = document.createElement('div'); hud.id = 'vhud'; hud.style.display = 'none';
-  hud.innerHTML = '<div class="vh1"><b>Heart vector, slowed down</b><span class="vctl"><button data-r="0.05">Very slow</button><button data-r="0.12" aria-pressed="true">Slow</button><button data-r="0.4">Faster</button><button data-p="1">⏸</button></span></div><canvas></canvas><div class="vcap"></div>';
+  hud.innerHTML = '<div class="vh1"><b>Heart vector, slowed down</b><span class="vctl"><button data-r="0.05">Very slow</button><button data-r="0.12" aria-pressed="true">Slow</button><button data-r="0.4">Faster</button><button data-p="1">⏸</button><button data-h="1" title="Hide this panel" aria-label="Hide the heart vector panel">Hide ▾</button></span><button class="vshow" title="Show the heart vector panel">Heart vector ▴</button></div><canvas></canvas><div class="vcap"></div>';
   document.getElementById('stage').appendChild(hud);
   hudCap = hud.querySelector('.vcap'); hudCv = hud.querySelector('canvas');
   hud.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { rate = +b.dataset.r; paused = false; hud.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); hud.querySelector('[data-p]').textContent = '⏸'; });
+  // hide the panel down to a small pill (remembered); the 3D vector arrow keeps running
+  const setMin = m => { hud.classList.toggle('min', m); try { localStorage.setItem('heart.vhudmin', m ? '1' : ''); } catch (e) {} };
+  hud.querySelector('[data-h]').onclick = () => setMin(true); hud.querySelector('.vshow').onclick = () => setMin(false);
+  try { if (localStorage.getItem('heart.vhudmin')) hud.classList.add('min'); } catch (e) {}
   const pb = hud.querySelector('[data-p]'); pb.onclick = () => { paused = !paused; pb.textContent = paused ? '▶' : '⏸'; };
 }
 function drawHud(r, tc) {
@@ -158,7 +162,7 @@ export function update(eng, stVec, dt) {
   if (hit) { glowT += dt || 0.016; const v = sel ? leadOf(D, sel) : 0, pulse = 0.55 + 0.45 * Math.sin(glowT * 3.2);
     patch.material.opacity = 0.45 + 0.35 * pulse + Math.min(0.4, Math.abs(v) * 0.4); patch.scale.setScalar(0.85 + 0.25 * pulse);
     ring.scale.setScalar(0.9 + ((glowT * 0.6) % 1) * 0.9); ring.material.opacity = 0.9 * (1 - ((glowT * 0.6) % 1)); beam.material.opacity = 0.12 + 0.12 * pulse; }
-  hudCap.textContent = ph.txt; drawHud(r, tc);
+  if (!hud.classList.contains('min')) { hudCap.textContent = ph.txt; drawHud(r, tc); }
   for (const L of LEADS) {
     const a = arrows[L], val = leadOf(D, L), st = stVec ? leadOf(stVec, L) : 0;
     const dim = sel && sel !== L ? 0.25 : 1, glow = Math.min(1, Math.max(0, val) * 0.9);
