@@ -9,7 +9,7 @@
 // Case visuals (pale ATN cortex, pyelonephritis, infarcts, cysts, stones, hydronephrosis, BPH, distended bladder,
 // devices) are driven by setVis().
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=9';
+import {OrbitControls} from './OrbitControls.js?v=10';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -151,7 +151,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=9').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=10').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -173,7 +173,7 @@ export function init(el) {
   const key = new THREE.DirectionalLight(0xfff3e6, 1.8); key.position.set(80, 160, 200); scene.add(key);
   const rim = new THREE.DirectionalLight(0xbcd2ff, 1.0); rim.position.set(-120, 120, -160); scene.add(rim);
   const head = new THREE.DirectionalLight(0xffffff, 0.8); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
-  for (const k of ['body', 'kidney', 'kidneyH', 'bladder', 'nephron', 'dev']) { G[k] = new THREE.Group(); G[k].name = k; scene.add(G[k]); }
+  for (const k of ['body', 'kidney', 'kidneyH', 'bladder', 'lobule', 'nephron', 'dev']) { G[k] = new THREE.Group(); G[k].name = k; scene.add(G[k]); }
   mats();
   new ResizeObserver(resize).observe(el); resize();
   renderer.setAnimationLoop(frame);
@@ -189,7 +189,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=9')).unpackMesh('renal.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=10')).unpackMesh('renal.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -273,12 +273,12 @@ export function applyLayers() {
   if (S.cl) for (const o of S.cl) o.visible = S.kidCut || o.userData.always;
   emit('layers');
 }
-export const LEVELS = {body:'Whole body', kidney:'Kidney cut open', bladder:'Bladder and prostate', nephron:'Nephron'};
+export const LEVELS = {body:'Whole body', kidney:'Kidney cut open', lobule:'Lobe', nephron:'Nephron', bladder:'Bladder'};
 export function setLevel(l, snap) {
   S.level = l;
   G.body.visible = G.dev.visible = l === 'body'; if (l === 'body') G.dev.visible = S.layer.dev;
   G.kidney.visible = l === 'kidney' && !S.hydroView; G.kidneyH.visible = l === 'kidney' && S.hydroView;
-  G.bladder.visible = l === 'bladder'; G.nephron.visible = l === 'nephron';
+  G.bladder.visible = l === 'bladder'; G.nephron.visible = l === 'nephron'; G.lobule.visible = l === 'lobule';
   if (S.clG) S.clG.visible = l === 'kidney';
   controls.minDistance = l === 'body' ? 3 : 0.3;
   home(snap); emit('level', l);
@@ -289,13 +289,15 @@ export const VIEWS = {
     ['From behind (surgeon)', [-2, 105, 6], [0, 0.25, -1], 30], ['Pelvis', [0, 80, 10], [0, 0.15, 1], 26], ['Top down', [0, 100, 8], [0, 1, 0.05], 55]],
   kidney:[['Cut face', [-0.3, -0.4, 0], [0, 0, 1], 17], ['Hilum', [-3, 0, 0], [-1, 0, 0.35], 11], ['Upper pole', [0, 3.2, 0], [0.1, 0.4, 1], 9], ['Papilla close-up', [-1.2, 1.3, 0], [0, 0, 1], 4.5], ['Behind', [0, 0, 0], [0.1, 0, -1], 17]],
   bladder:[['Inside (trigone)', [0, -0.6, -1], [0, 0.05, 1], 15], ['Outlet and prostate', [0, -3.2, 0], [0, 0, 1], 8.5], ['Side', [0, -1, -0.5], [-1, 0, 0.25], 17]],
+  lobule:[['Whole lobe', null, [0, 0, 1], 0], ['Cortex and lobule', 'cortex', [0.1, 0.05, 1], 0], ['Medulla', 'med', [0.1, 0, 1], 0], ['Papilla and calyx', 'pap', [0.15, -0.2, 1], 0], ['Juxtamedullary glomerulus', 'jga', [0.2, 0.15, 1], 0], ['From the side', null, [1, 0.1, 0.25], 0]],
   nephron:[['Whole nephron', null, [0, 0, 1], 0], ['Glomerulus', 'glom', [0.2, 0.1, 1], 0], ['Proximal tubule', 'pct', [0.15, 0.2, 1], 0], ['Loop of Henle', 'tal', [0.15, 0, 1], 0], ['Distal tubule', 'dct', [0.1, 0.3, 1], 0], ['Collecting duct', 'cd', [0.1, 0, 1], 0]]};
 export function home(snap) { const v = VIEWS[S.level][0]; view(v, snap); }
 export function view(v, snap) {
   let [, t, dir, d] = v;
   if (S.level === 'nephron') { const b = S.nephBox?.(t); if (!b) return; t = b.c; d = b.d; }
+  if (S.level === 'lobule') { const b = S.lobBox?.(t); if (!b) return; t = b.c; d = b.d; }
   if (S.level === 'body' && camera.aspect < 0.8) d *= 1.35;
-  if (S.level !== 'body' && camera.aspect < 0.8) d *= 1.45;
+  if (S.level !== 'body' && camera.aspect < 0.8) d *= S.level === 'nephron' || S.level === 'lobule' ? 1.12 : 1.45;
   const tv = new THREE.Vector3(...t), dv = new THREE.Vector3(...dir).normalize();
   flyTo(tv, tv.clone().add(dv.multiplyScalar(d)), snap);
 }
@@ -316,7 +318,7 @@ export function focusMesh(mesh, dirHint) {
 }
 export function findMesh(key) {
   const p = S.byK[key] || S.byId[key]; if (p?.mesh) return p.mesh;
-  for (const g of [G.kidney, G.bladder, G.nephron]) { let hit = null; g.traverse(o => { if (!hit && o.userData.part && (o.userData.part.k === key || o.userData.part.id === key)) hit = o; }); if (hit) return hit; }
+  for (const g of [G.kidney, G.bladder, G.lobule, G.nephron]) { let hit = null; g.traverse(o => { if (!hit && ((o.userData.part && (o.userData.part.k === key || o.userData.part.id === key)) || o.userData.info?.k === key)) hit = o; }); if (hit) return hit; }
   return null;
 }
 // highlight: a translucent cyan shell on the picked mesh
@@ -387,7 +389,7 @@ function hookPick() {
     if (!quick) return;
     const r = el.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     raycaster.setFromCamera(m, camera);
-    const grp = {body:[G.body, G.dev], kidney:[S.hydroView ? G.kidneyH : G.kidney, S.clG].filter(Boolean), bladder:[G.bladder], nephron:[G.nephron]}[S.level];
+    const grp = {body:[G.body, G.dev], kidney:[S.hydroView ? G.kidneyH : G.kidney, S.clG].filter(Boolean), bladder:[G.bladder], lobule:[G.lobule], nephron:[G.nephron]}[S.level];
     const hits = raycaster.intersectObjects(grp, true).filter(h => h.object.visible && visibleChain(h.object) && (h.object.userData.part || h.object.userData.dev || h.object.userData.info));
     // skip the see-through skin, fascia and fat when something more specific lies behind it
     const pref = hits.find(h => !['skin', 'gerota', 'pfat', 'kfat', 'kurine', 'burine', 'organ'].includes(h.object.userData.part?.c)) || hits[0];

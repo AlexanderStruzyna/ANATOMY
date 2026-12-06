@@ -1,15 +1,23 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=9';
-import {buildNephron, setNephState, N} from './nephron.js?v=9';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=9';
-import {CASES, GROUPS, caseById} from './cases.js?v=9';
-import {INFO, infoKey, cellSVG} from './info.js?v=9';
-import {IMG, imgFig} from './images.js?v=9';
-import {initTreat} from './treat.js?v=9';
-import {initQuiz} from './quiz.js?v=9';
-import {initDial} from './dial.js?v=9';
+import * as C from './core.js?v=10';
+import {buildNephron, setNephState, N} from './nephron.js?v=10';
+import {buildLobule, L as LOB} from './lobule.js?v=10';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=10';
+const travelIdx = () => TRV.idx || 0;
+// which cell close-up and which travel stop belong to each nephron info key
+const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
+const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
+import {openCell, CELLS} from './cell.js?v=10';
+import {buildPins, KP} from './kpins.js?v=10';
+import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=10';
+import {CASES, GROUPS, caseById} from './cases.js?v=10';
+import {INFO, infoKey, cellSVG} from './info.js?v=10';
+import {IMG, imgFig} from './images.js?v=10';
+import {initTreat} from './treat.js?v=10';
+import {initQuiz} from './quiz.js?v=10';
+import {initDial} from './dial.js?v=10';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -24,7 +32,7 @@ addEventListener('unhandledrejection', e => { const b = $('#err'); b.style.displ
 C.init(stage);
 reset({});
 C.load(f => { $('#lbar').style.width = Math.round(f * 100) + '%'; }).then(() => {
-  buildNephron(); $('#load').remove();
+  buildNephron(); buildLobule(); buildPins(); initTravel({popup, showInfo}); $('#load').remove();
   buildLevels(); buildTools(); buildExplore(); buildCases(); buildLabsPane(); initDial(UI); initTreat(UI); initQuiz(); buildAbout();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case'));
@@ -35,7 +43,7 @@ C.load(f => { $('#lbar').style.width = Math.round(f * 100) + '%'; }).then(() => 
 });
 
 // ---------------- levels, views, tools ----------------
-const LVL_ICON = {body:'🧍', kidney:'🫘', bladder:'💧', nephron:'🔬'};
+const LVL_ICON = {body:'🧍', kidney:'🫘', lobule:'🔺', nephron:'🔬', bladder:'💧'};
 function buildLevels() {
   const bar = $('#lvbar');
   bar.innerHTML = Object.entries(C.LEVELS).map(([k, n]) => `<button class="btn" data-l="${k}" aria-pressed="${k === S.level}">${LVL_ICON[k]} ${n}</button>`).join('');
@@ -45,7 +53,7 @@ C.on('focus', () => { if (S.level === 'body') buildTools(); });
 C.on('level', l => {
   $$('#lvbar .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   const v = $('#views'); v.innerHTML = '<span class="lab">View</span>';
-  C.VIEWS[l].forEach(w => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = w[0]; b.onclick = () => C.view(w); v.appendChild(b); });
+  C.VIEWS[l].forEach(w => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = w[0]; b.onclick = () => { stopTravel(); C.view(w); }; v.appendChild(b); });
   buildTools();
   key();
 });
@@ -73,13 +81,20 @@ function buildTools() {
     t.appendChild(tool('Transport', UI.over.tx, v => { UI.over.tx = v; }));
     t.appendChild(tool('Drug sites', UI.over.drug, v => { UI.over.drug = v; }));
     t.appendChild(tool('Hormones', UI.over.horm, v => { UI.over.horm = v; }));
+    const cb = document.createElement('button'); cb.className = 'btn'; cb.textContent = '🔎 Cell close-ups'; cb.title = 'The deepest zoom: transporters, drugs and hormones in each cell'; cb.onclick = () => openCell(STOPS[Math.max(0, travelIdx())].cell || 'pct', popup); t.appendChild(cb);
   }
+  if (S.level === 'lobule') {
+    const b1 = document.createElement('button'); b1.className = 'btn'; b1.textContent = '🔬 Into one nephron'; b1.onclick = () => C.setLevel('nephron'); t.appendChild(b1);
+    const b2 = document.createElement('button'); b2.className = 'btn'; b2.textContent = '🫘 Back to the kidney'; b2.onclick = () => C.setLevel('kidney'); t.appendChild(b2);
+  }
+  if (S.level === 'kidney') { const b3 = document.createElement('button'); b3.className = 'btn'; b3.textContent = '🔺 Zoom into a lobe'; b3.title = 'One pyramid with its cortex, vessels and two kinds of nephron'; b3.onclick = () => C.setLevel('lobule'); t.appendChild(b3); }
 }
 function key() {
   const k = $('#key');
   const rows = {body:[['#8e3328', 'Kidney'], ['#e8c6a8', 'Ureter'], ['#e5b9a0', 'Bladder'], ['#d9a441', 'Adrenal'], ['#b3170f', 'Artery'], ['#3b2a7a', 'Vein']],
     kidney:[['#9c3a2c', 'Cortex'], ['#7a1f22', 'Outer medulla'], ['#c5736a', 'Papilla'], ['#f0d6c4', 'Calyx/pelvis'], ['#f0cd6a', 'Sinus fat']],
     bladder:[['#e0a990', 'Detrusor'], ['#f2c8b6', 'Trigone'], ['#d9a37e', 'Transition zone'], ['#c8917a', 'Peripheral zone'], ['#a0322c', 'Sphincters']],
+    lobule:[['#9a3a30', 'Cortex'], ['#6a1a26', 'Outer medulla'], ['#8a2a3a', 'Inner medulla'], ['#d9c36a', 'Collecting duct'], ['#5fa0d8', 'TAL'], ['#c0201a', 'Artery'], ['#3c3a9a', 'Vein']],
     nephron:[['#e8a06a', 'Proximal tubule'], ['#f0e0b8', 'Thin limbs'], ['#5fa0d8', 'TAL'], ['#7fc08a', 'DCT'], ['#d9c36a', 'Collecting duct'], ['#c0202a', 'Glomerulus']]}[S.level];
   k.innerHTML = rows.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
 }
@@ -93,6 +108,8 @@ C.on('frame', () => {
   const host = $('#labels'); const want = [];
   if (UI.labels) {
     if (S.level === 'nephron') { for (const l of N.labels) if (l.cls === 'zone' || UI.over[l.cls]) want.push([l.p, l.txt, l.cls]); for (const [k, n] of [['glom', 'Glomerulus'], ['pct', 'PCT'], ['tdl', 'Thin descending'], ['tal', 'TAL'], ['dct', 'DCT'], ['cd', 'Collecting duct'], ['md', 'Macula densa']]) { const m = N.segs[k]?.[0]; if (m) { const p = k === 'glom' ? N.glomC.clone().add(new C.THREE.Vector3(0, 1.6, 0)) : posOf(m, k); want.push([p, n, 'p']); } } }
+    else if (S.level === 'kidney' && UI.pins !== false) { for (const [k, n] of LBL.kidney) want.push([new C.THREE.Vector3(...k), n, '']); for (const q of KP) want.push([q.p, q.n, 'les']); }
+    else if (S.level === 'lobule') { const g = C.get(), far = stage.clientWidth < 700 && g.camera.position.distanceTo(g.controls.target) > 24; for (const l of LOB.labels) if (!(far && l.minor)) want.push([l.p, l.txt, l.cls]); }
     else if (LBL[S.level]) for (const [k, n] of LBL[S.level]) { if (Array.isArray(k)) want.push([new C.THREE.Vector3(...k), n, '']); else { const p = S.byK[k]; if (p?.mesh?.visible) want.push([p.geo.boundingBox.getCenter(new C.THREE.Vector3()), n, '']); } }
   }
   const seen = new Set();
@@ -107,11 +124,14 @@ const segMid = {pct:[-0.6, 11.0, 1.3], tdl:[0, -6, 0], tal:[1.5, 4, 0], dct:[0.6
 function posOf(m, k) { return new C.THREE.Vector3(...(segMid[k] || [0, 0, 0])); }
 
 // ---------------- info cards ----------------
+let popZ = 0;
 function popup(id, title) {
   const p = $('#' + id); if (title) p.querySelector('.et').textContent = title;
+  p.style.zIndex = 44 + (++popZ % 400);
   if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
-    const r = stage.getBoundingClientRect(), w = Math.max(270, Math.min(360, r.width * 0.45));
-    p.style.width = w + 'px'; p.style.left = Math.max(8, r.right - w - 10) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 48) + 'px';
+    const r = stage.getBoundingClientRect(), wide = p.id === 'popC', w = wide ? Math.max(320, Math.min(560, r.width * 0.62)) : Math.max(270, Math.min(360, r.width * 0.45));
+    const side = p.dataset.side; const left = side === 'left' ? r.left + 10 : side === 'mid' ? r.left + (r.width - w) / 2 : r.right - w - 10;
+    p.style.width = w + 'px'; p.style.left = Math.max(8, left) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 48) + 'px';
     p.style.maxHeight = Math.max(260, Math.min(r.height - 60, innerHeight - r.top - 60)) + 'px';
   }
   p.classList.add('on'); p.classList.remove('min'); return p.querySelector('.eb');
@@ -133,9 +153,10 @@ C.on('pick', hit => {
   if (!hit) return;
   const o = hit.obj, part = o.userData.part, k = infoKey(part, o);
   C.highlight(o);
+  if (S.level === 'nephron' && /^n_(pct|pst|tdl|tal_thin|tal|md|dct|cnt|cd|glom|bc|aff)$/.test(k) && travelToPoint(hit.point)) { showInfo(k, part, o, false); return; }
   showInfo(k, part, o);
 });
-const LV_OF = k => INFO[k]?.lv || (k?.startsWith('n_') ? 'nephron' : k?.startsWith('k_') || k === 'kart' || k === 'kvein' ? 'kidney' : k?.startsWith('b_') ? 'bladder' : null);
+const LV_OF = k => INFO[k]?.lv || (k?.startsWith('n_') ? 'nephron' : k?.startsWith('l_') ? 'lobule' : k?.startsWith('k_') || k === 'kart' || k === 'kvein' ? 'kidney' : k?.startsWith('b_') ? 'bladder' : null);
 export function showInfo(k, part, obj, fly = true) {
   const I = INFO[k] || (obj?.userData?.info ? {n:obj.userData.info.n, t:obj.userData.info.txt || ''} : null);
   const name = part?.n && !['bone', 'muscle', 'organ'].includes(k) && part.c !== 'kart' && part.c !== 'kvein' ? part.n : (I?.n || part?.n || 'Structure');
@@ -144,14 +165,17 @@ export function showInfo(k, part, obj, fly = true) {
   if (!I) { eb.innerHTML = `<p>${esc(name)}</p>`; return; }
   const sideNote = part?.n && part.n !== I.n && !/^(Renal|Kidney)/.test(title) ? '' : '';
   eb.innerHTML = `${sideNote}<p>${esc(I.t)}</p>${(I.tb || []).map(t => `<div class="tb">💡 ${esc(t)}</div>`).join('')}${I.cell ? cellSVG(I.cell) : ''}${I.img && IMG[I.img] ? imgFig(I.img) : ''}
-    <div class="bar" style="margin-top:8px">${LV_OF(k) && LV_OF(k) !== S.level ? `<button class="btn sm" data-go="${LV_OF(k)}">Open ${esc(C.LEVELS[LV_OF(k)])}</button>` : ''}<button class="btn sm" data-best>🎯 Best view</button>${part && !part.kz && S.level === 'body' && part.k ? '<button class="btn sm" data-iso>🔍 On its own</button>' : ''}</div>`;
+    <div class="bar" style="margin-top:8px">${LV_OF(k) && LV_OF(k) !== S.level ? `<button class="btn sm" data-go="${LV_OF(k)}">Open ${esc(C.LEVELS[LV_OF(k)])}</button>` : ''}<button class="btn sm" data-best>🎯 Best view</button>${CELL_OF[k] ? `<button class="btn sm go" data-cell="${CELL_OF[k]}">🔎 Cell close-up</button>` : ''}${STOP_OF[k] ? `<button class="btn sm" data-stop="${STOP_OF[k]}">🚀 Travel from here</button>` : ''}${/^l_(glom|jux|sup)/.test(k) ? '<button class="btn sm" data-neph>🔬 Into this nephron</button>' : ''}${part && !part.kz && S.level === 'body' && part.k ? '<button class="btn sm" data-iso>🔍 On its own</button>' : ''}</div>`;
   eb.querySelector('[data-go]')?.addEventListener('click', () => { C.setLevel(LV_OF(k)); setTimeout(() => focusKey(k), 50); });
+  eb.querySelector('[data-cell]')?.addEventListener('click', e => openCell(e.target.dataset.cell, popup));
+  eb.querySelector('[data-stop]')?.addEventListener('click', e => goStop(STOPS.findIndex(x => x.id === e.target.dataset.stop)));
+  eb.querySelector('[data-neph]')?.addEventListener('click', () => C.setLevel('nephron'));
   eb.querySelector('[data-best]').onclick = () => obj ? C.focusMesh(obj) : focusKey(k);
   eb.querySelector('[data-iso]')?.addEventListener('click', () => { S.isoOn = true; C.setFocus(isoSet(part.k), {outline:[part.k]}); C.focusMesh(obj); });
   if (fly && obj) C.focusMesh(obj);
 }
 // find the mesh for an info key and fly to it
-const KEYMESH = {kidney:'kidR', ureter:'ureR', adrenal:'adrR', sv:'svR', testis:'tesR', fat:'fatkidR', gerota:'gerkidR', renalA:'raR', renalV:'rvL', gonadal:'gonv_L', psoas:'mus_psoas_major', ql:'mus_quadratus_lumborum', diaphragm:'mus_diaphragm', kart:'kv0', kvein:'kv1'};
+const KEYMESH = {kidney:'kidR', ureter:'ureR', adrenal:'adrR', sv:'svR', testis:'tesR', fat:'fatkidR', gerota:'gerkidR', renalA:'raR', renalV:'rvL', gonadal:'gonv_L', psoas:'mus_psoas_major', ql:'mus_quadratus_lumborum', diaphragm:'mus_diaphragm', kart:'kv0', kvein:'kv1', kv_renal:'kv0', kv_div:'kv2', kv_seg:'kv4', kv_interlobar:'kv10', kv_arcuate:'kv26', kv_interlobular:'kv28', kv_vein:'kv1'};
 // isolation sets: the urinary tract and its vessels stay as context round whatever is chosen
 const URO = ['kidR', 'kidL', 'ureR', 'ureL', 'bladder', 'urethra', 'prostate'];
 const VES = ['aorta', 'ivc', 'raR', 'raL', 'rvR', 'rvL', 'ciaR', 'ciaL', 'eiaR', 'eiaL', 'iiaR', 'iiaL', 'civR', 'civL', 'eivR', 'eivL', 'iivR', 'iivL'];
@@ -181,7 +205,8 @@ function caseFocus(c) {
 export function focusKey(k) {
   const lv = LV_OF(k) || 'body';
   if (lv !== S.level) C.setLevel(lv, true);
-  if (lv === 'nephron') { const seg = k.slice(2); const m = N.segs[seg]?.[0] || (seg === 'glom' ? N.tuft : null); if (seg === 'glom' || seg === 'bc' || seg === 'aff' || seg === 'eff' || seg === 'jg' || seg === 'md' || seg === 'mes' || seg === 'crescent') C.view(['', 'glom', [0.2, 0.1, 1], 0]); else if (m) C.focusMesh(m, [0.1, 0.05, 1]); return; }
+  if (lv === 'nephron') { stopTravel(); const seg = k.slice(2); C.view(['', seg === 'crescent' ? 'glom' : seg, seg === 'glom' || seg === 'bc' ? [0.2, 0.1, 1] : [0.12, 0.05, 1], 0]); return; }
+  if (lv === 'lobule') { const m = C.findMesh(k); if (m) { C.focusMesh(m, [0.1, 0.05, 1]); C.highlight(m); } return; }
   const m = C.findMesh(KEYMESH[k] || k); if (m) { if (S.level === 'body' && !m.visible && !S.focus) { C.setLayer(m.userData.part.layer, true); buildTools(); } if (S.level === 'body' && m.userData.part?.k && !UI.caseFocusLock) C.setFocus(isoSet(m.userData.part.k), {outline:[m.userData.part.k]}); C.focusMesh(m); C.highlight(m); }
 }
 
@@ -189,12 +214,14 @@ export function focusKey(k) {
 function buildExplore() {
   const host = $('#p-exp');
   const groups = {'Whole body':['kidney', 'ureter', 'bladder', 'urethra', 'prostate', 'adrenal', 'fat', 'gerota', 'aorta', 'ivc', 'renalA', 'renalV', 'gonadal', 'psoas', 'ql', 'diaphragm', 'sv', 'testis'],
-    'Inside the kidney':['k_caps', 'k_cortex', 'k_om', 'k_im', 'k_cal', 'k_fat', 'kart', 'kvein'],
+    'Inside the kidney':['k_caps', 'k_cortex', 'k_om', 'k_im', 'k_cal', 'k_fat', 'k_fornix', 'k_cribrosa', 'k_infund', 'k_compound', 'k_ray', 'k_cmj', 'k_lobe', 'k_hilum', 'k_sinus', 'kv_renal', 'kv_div', 'kv_seg', 'kv_interlobar', 'kv_arcuate', 'kv_interlobular', 'kv_vein'],
     'Bladder outlet and prostate':['b_wall', 'b_trig', 'b_neck', 'b_tz', 'b_cz', 'b_pz', 'b_veru', 'b_ejd', 'b_sph'],
+    'Lobe and lobule (zoom between kidney and nephron)':Object.keys(INFO).filter(k => k.startsWith('l_')),
     'Nephron':['n_glom', 'n_bc', 'n_aff', 'n_eff', 'n_jg', 'n_md', 'n_pct', 'n_pst', 'n_tdl', 'n_tal_thin', 'n_tal', 'n_dct', 'n_cnt', 'n_cd', 'n_ptc', 'n_vr'],
     'Lines and devices':['foley', 'spc', 'cbi', 'nephR', 'stentR', 'hd', 'fem', 'avf', 'pd']};
-  host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything in 3D for an info card (drag it by its title bar, resize from the corner). Switch levels with the buttons in the top left of the view: whole body, kidney cut open, bladder and prostate, or a single nephron.</p>
+  host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything in 3D for an info card (drag it by its title bar, resize from the corner). Zoom down level by level with the buttons in the top left: whole body, kidney cut open, one lobe, one nephron, and the cells themselves (🔎). In the nephron, the Travel bar under the view glides stop by stop along the tubule.</p>
     <input type="search" id="xs" placeholder="Search structures (e.g. macula densa, trigone, arcuate)" aria-label="Search structures">
+    <div class="bar" style="margin:6px 0"><button class="btn sm go" id="xtravel">🚀 Travel the nephron</button><button class="btn sm" id="xcells">🔎 Cell close-ups</button><button class="btn sm" id="xdrugs">💊 Where drugs act</button></div>
     <div id="xlist"></div>
     <h3>Layers (whole body)</h3><div id="xlay"></div>
     <h3>Show a device</h3><div class="bar" id="xdev"></div>`;
@@ -208,6 +235,7 @@ function buildExplore() {
     }).join('') || '<p class="small">Nothing matches.</p>';
   };
   render(''); $('#xs').oninput = e => render(e.target.value);
+  $('#xtravel').onclick = () => goStop(0); $('#xcells').onclick = () => openCell('pct', popup); $('#xdrugs').onclick = () => drugList();
   list.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (C.DEVICES[k]) { addDev(k); return; } focusKey(k); showInfo(k, null, null, false); };
   $('#xlay').innerHTML = C.LAYERS.map(l => `<label class="chk"><input type="checkbox" data-l="${l.id}" ${S.layer[l.id] ? 'checked' : ''}> ${esc(l.name)}</label>`).join('');
   $('#xlay').onchange = e => { const i = e.target; C.setLayer(i.dataset.l, i.checked); buildTools(); };
@@ -392,7 +420,7 @@ export function interpret(ph, pc, h, na, cl, alb) {
 // ---------------- about ----------------
 function buildAbout() {
   $('#p-about').innerHTML = `<h2>About</h2><p>An interactive study model of the kidneys and urinary tract for critical care, NP and general medicine learners. Not for clinical decisions: doses and numbers are typical teaching values; follow local protocols.</p>
-  <h3>How it works</h3><ul><li>Four levels: whole body (BodyParts3D anatomy), the kidney cut open in the coronal plane, the bladder outlet and prostate, and one nephron enlarged with its blood supply and the medullary gradient.</li>
+  <h3>How it works</h3><ul><li>Five levels plus cells: whole body (BodyParts3D anatomy), the kidney cut open in the coronal plane, one renal lobe (cortex, medullary rays, two nephron types, vessels, papilla), one nephron enlarged with its blood supply and the medullary gradient (with a 19-stop travel guide), and live cell close-ups with transporters, drugs and hormones; plus the bladder outlet and prostate.</li>
   <li>A physiology engine runs in simulated time: creatinine and urea follow production and clearance; potassium follows intake, cell shifts and excretion; bicarbonate, unmeasured anions, chloride and the gap follow acid loads; sodium follows exchangeable Na+K and total body water; the ECG follows K and Ca.</li>
   <li>Treatments change the physiology; Treat scores your order and choices.</li></ul>
   <h3>Credits</h3><p class="credit">Anatomy meshes: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan (Mitsuhashi N et al., Nucleic Acids Res 2009;37:D782-5), decimated and packed for the web. The kidney, bladder and nephron close-ups are modelled from standard anatomy. Clinical images: open-access figures found through NLM Open-i under Creative Commons licences; each shows its authors, journal and licence.</p>`;
