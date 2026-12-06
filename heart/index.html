@@ -192,14 +192,14 @@ body.big #qtx,body.full #qtx,body.chal #qtx{display:flex}
 body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);z-index:45;border-radius:12px 0 0 12px;box-shadow:-8px 0 30px rgba(0,0,0,.6);min-height:0!important;max-height:100vh;height:100vh;height:100dvh}
 #qtx,#views,#cuts,#tools,#cutrow,.mon{flex-shrink:0}
 @media (max-width:960px){body.full .wrap{height:auto}body.full #stage,body.full #stagerow #stage{height:calc(100svh - 330px);min-height:300px}}
-#p-dev .btn,#p-exp .btn,#p-rhy .btn{white-space:normal;max-width:100%}body.drawer .dx{display:block}body.big #simnav,body.full #simnav{display:none}body.drawer #simnav{display:none}
+#p-dev .btn,#p-exp .btn,#p-rhy .btn{white-space:normal;max-width:100%}body.drawer .dx{display:block}
 #explain .eb .small,#picture .eb .small{font-size:.9em}#explain .eb .btn,#picture .eb .btn{font-size:.95em}
 .rsz{width:30px;height:30px}
 #stagebtns{position:absolute;left:10px;bottom:10px;z-index:7;display:flex;gap:6px}
 .sbtn{background:rgba(8,12,16,.82);border:1px solid #3a5566;color:#e6eef4;border-radius:10px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:34px}
 .sbtn[aria-pressed=true]{background:#2bc4e0;color:#04161c;border-color:#2bc4e0}
 #smenu{display:none}body.solo #smenu,body.full #smenu{display:block}
-body.solo header,body.solo aside,body.solo #views,body.solo #cuts,body.solo #cutrow,body.solo #tools,body.solo #qtx,body.solo .mon,body.solo #simnav,body.solo #bbig,body.solo #live12{display:none!important}
+body.solo header,body.solo aside,body.solo #views,body.solo #cuts,body.solo #cutrow,body.solo #tools,body.solo #qtx,body.solo .mon,body.solo #bbig,body.solo #live12{display:none!important}
 body.solo .wrap{grid-template-columns:1fr!important;height:100vh;height:100dvh;padding:6px!important;max-width:none}
 body.solo #stage,body.solo #stagerow #stage{height:calc(100dvh - 12px)!important;min-height:0}
 body.solo.drawer aside{display:flex!important}
@@ -253,6 +253,10 @@ body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol 
 .pmpop{z-index:200}body.drawer aside{z-index:150}#m12{z-index:210}
 #vhud .vshow{display:none;background:#13202a;border:1px solid #2f4a5a;color:#dfe8ef;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
 #vhud.min{width:auto;padding:3px;background:rgba(8,12,16,.75)}#vhud.min .vh1>b,#vhud.min .vctl,#vhud.min canvas,#vhud.min .vcap{display:none}#vhud.min .vshow{display:inline-block}
+/* the Simulators switcher stays reachable in every mode: when the header is hidden it floats at the top centre of the heart view */
+body.big #simnav,body.full #simnav,body.solo #simnav,body.drawer #simnav{display:block!important;position:fixed!important;top:12px!important;left:50%;right:auto!important;transform:translateX(-50%);z-index:9999}
+body.big #simnav .m,body.full #simnav .m,body.solo #simnav .m,body.drawer #simnav .m{right:auto;left:50%;transform:translateX(-50%)}
+body.big #chip,body.full #chip,body.solo #chip{top:52px}
 /* monitor size: all waves / ECG only / a slim numbers strip */
 body.mon-ecg .stagecol .mon{height:86px}
 body.mon-num .stagecol .mon{height:46px}
@@ -296,10 +300,10 @@ body.mon-num .mon .ctl{left:auto;right:4px;top:50%;transform:translateY(-50%)}bo
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script type="module" src="ui.js?v=29"></script>
-<script src="nav.js?v=30" defer></script>
+<script type="module" src="ui.js?v=30"></script>
+<script src="nav.js?v=31" defer></script>
 <script src="components.js?v=1" defer></script>
 <script src="partsimg.js?v=1" defer></script>
 <script src="partsreuse.js?v=1" defer></script>
-<script src="organparts.js?v=1" defer></script><script src="txfind.js?v=29" data-sel="#p-meds,#p-chal" defer></script>
+<script src="organparts.js?v=1" defer></script><script src="txfind.js?v=30" data-sel="#p-meds,#p-chal" defer></script>
 </body></html>
