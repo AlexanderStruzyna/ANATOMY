@@ -125,7 +125,7 @@
   const css = `#exbtn{position:fixed;touch-action:none;left:calc(102px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9990;
 background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #f0b54a;border-radius:20px;padding:7px 13px;font:600 13.5px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #exbtn:hover{background:#3a2c12}
-#expanel{position:fixed;z-index:9996;left:80px;top:50px;width:min(560px,calc(100vw - 20px));height:min(700px,calc(100vh - 70px));height:min(700px,calc(100dvh - 70px));
+#expanel{position:fixed;z-index:10001;left:80px;top:50px;width:min(560px,calc(100vw - 20px));height:min(700px,calc(100vh - 70px));height:min(700px,calc(100dvh - 70px));
 min-width:280px;min-height:240px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px);display:none;flex-direction:column;background:rgba(12,16,22,.985);color:#e8eef3;
 border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);font:14.5px/1.45 system-ui,-apple-system,sans-serif;overflow:hidden;resize:both}
 #expanel.on{display:flex}
