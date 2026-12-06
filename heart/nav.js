@@ -27,10 +27,14 @@
   nav.innerHTML = `<button aria-expanded="false" aria-haspopup="true">${cur ? cur[1] + ' ' : ''}Simulators ▾</button><div class="m">` +
     SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}</b><small>${sub}</small></span></a>`).join('') +
     `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Organ parts</b><small>Every part, layer and cell, with real images</small></span></a>` +
+    `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
     `<a class="home" href="${onPages && here ? '../' : SITE}"><i>🏠</i><span><b>All simulators</b></span></a></div>`;
   const btn = nav.querySelector('button');
   const opm = nav.querySelector('.opm');
   const opShow = () => { if (window.OrganParts) opm.style.display = ''; }; opShow(); setTimeout(opShow, 1500); setTimeout(opShow, 5000);
+  const exm = nav.querySelector('.exm');
+  const exShow = () => { if (window.ExamX) exm.style.display = ''; }; exShow(); setTimeout(exShow, 1500); setTimeout(exShow, 5000);
+  exm.onclick = e => { e.preventDefault(); nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); window.ExamX?.open(); };
   opm.onclick = e => { e.preventDefault(); nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); window.OrganParts?.list(); };
   btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('on'); btn.setAttribute('aria-expanded', o); };
   document.addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); } });
