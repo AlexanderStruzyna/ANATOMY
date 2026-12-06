@@ -2,8 +2,8 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=7';
-import {popup} from './xsec.js?v=7';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=8';
+import {popup} from './xsec.js?v=8';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };

@@ -169,7 +169,7 @@ ul.l{margin:6px 0;padding-left:18px}ul.l li{margin:3px 0}
       else { s.text=o.text; o.parentNode.replaceChild(s,o); next(); } })(); }
   function done(buf){ BRAIN_U8=new Uint8Array(buf); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll(); }
   function fallback(){ fetch('brain.bin?v=1').then(function(r){ return r.arrayBuffer(); }).then(done, function(e){ var d=document.createElement('div'); d.textContent='Could not load the brain model: '+e; d.style.cssText='position:fixed;top:40%;left:0;right:0;text-align:center;color:#fff;z-index:99'; document.body.appendChild(d); }); }
-  import('./meshpack.js?v=1').then(function(M){ return M.unpackMesh('brain.mpk?v=1', null, 5652000); }).then(function(b){ b ? done(b) : fallback(); }, function(e){ console.warn('brain pack', e); fallback(); });
+  import('./meshpack.js?v=2').then(function(M){ return M.unpackMesh('brain.mpk?v=1', null, 5652000); }).then(function(b){ b ? done(b) : fallback(); }, function(e){ console.warn('brain pack', e); fallback(); });
 })();
 </script>
 <script type="text/x-brainwait">/* Anatomy: procedural brain, vessels, regions. Coordinates in cm. +x = patient left, +y = superior, +z = anterior. */
@@ -405,7 +405,7 @@ const RN=REG.length;
 /* ---------- renderer ---------- */
 const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:false});
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.localClippingEnabled=true;
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));import('./perf.js?v=1').then(function(m){m.tune(renderer)}).catch(function(){});renderer.localClippingEnabled=true;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0e13);
 const camera=new THREE.PerspectiveCamera(34,1,0.1,300);
 scene.add(new THREE.HemisphereLight(0xe8eeff,0x2a1c1c,0.38));
@@ -3993,7 +3993,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=9" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=10" defer></script>
 <script type="text/x-brainwait" src="components.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=1" defer></script>
