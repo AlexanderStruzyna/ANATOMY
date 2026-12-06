@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=28';
+import {OrbitControls} from './OrbitControls.js?v=29';
 export {THREE};
 
 export const LAYERS = [
@@ -26,7 +26,7 @@ export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 // Shared uniforms: every heart-region material reads these, so all parts move together.
 export const U = {
-  uT:{value:0}, uA:{value:0}, uV:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
+  uT:{value:0}, uA:{value:0}, uV:{value:0}, uVt:{value:new THREE.Vector4()}, uVr:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
   uEff:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
   uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0},
   uSee:{value:0}, uSept:{value:0}, uCon:{value:1}, uPaceA:{value:new THREE.Vector4(0,0,0,99)}, uPaceV:{value:new THREE.Vector4(0,0,0,99)}, uPaceL:{value:new THREE.Vector4(0,0,0,99)}, uAVo:{value:1}, uSLo:{value:0}, uMRg:{value:0}, uTRg:{value:0}, uMSt:{value:0}, uMVP:{value:0}, uMVR:{value:0}, aR:{value:new THREE.Vector3()}, nR:{value:new THREE.Vector3()}, aL:{value:new THREE.Vector3()}, nL:{value:new THREE.Vector3()}, pvC:{value:new THREE.Vector3()}, pvN:{value:new THREE.Vector3()},
@@ -44,7 +44,7 @@ const CAP = {wall:0x8a2a22, pap:0x8a2a22, cor:0x4a0c0c, vein:0x24142e, aorta:0x4
   peri:0xf0e2b8, lung:0xc98f8c, air:0xe5ddd0, thymus:0xd9c08a, eso:0xc98c7c, bone:0xd8c9a6, diaph:0x9b4a3a, patree:0xb98a86, pvtree:0x8d5a62};
 
 const DEFORM = `
-uniform float uT,uA,uV,uEff,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
+uniform float uT,uA,uV,uVr,uEff,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin,uVt; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
 attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;
 uniform float uAVo,uSLo,uMRg,uTRg,uMSt,uMVP,uMVR; uniform vec3 aR,nR,aL,nL,pvC,pvN;
 // valve leaflets: AV valves swing open into the ventricle in diastole and meet (coapt) in systole; semilunar cusps open toward the wall in systole
@@ -65,7 +65,10 @@ vec3 deform(vec3 p){
   float fade=1.0-smoothstep(4.0,7.5,length(p-avc));
   float wV=(1.0-smoothstep(-0.6,0.8,s))*fade, wA=smoothstep(-0.6,0.8,s)*fade;
   vec4 cw=chw(p);
-  float kin=1.0; if(uKin!=vec4(1.0)){ int te=int(aw.y*255.0+0.5); kin = te==1?uKin.y: te==2?uKin.z: te==3?uKin.w: 1.0; } kin*=uCon;
+  int te=int(aw.y*255.0+0.5);
+  float kin=1.0; if(uKin!=vec4(1.0)){ kin = te==1?uKin.y: te==2?uKin.z: te==3?uKin.w: 1.0; } kin*=uCon;
+  // each wall contracts when the activation wave reaches it: in bundle branch block, paced or ventricular beats the walls squeeze at different times
+  float vT = te==1?uVt.y: te==2?uVt.z: te==3?uVt.w: uVt.x; vT = mix(vT, uVr, cw.y/(cw.y+cw.w+1e-4));
   vec3 q=p;
   q += ((p-cRA)*uDil.x*cw.x + (p-cRV)*uDil.y*cw.y + (p-cLA)*uDil.z*cw.z + (p-cLV)*uDil.w*cw.w)*fade;
   // RV pressure overload: free wall bulges and the septum flattens toward the LV
@@ -75,9 +78,9 @@ vec3 deform(vec3 p){
   float sd=dot(p-sc,sn); q += sn*sign(sd)*uSept*exp(-sd*sd/1.4)*wV*(1.0-smoothstep(1.5,4.0,length(cross(p-apex,normalize(avc-apex)))));
   vec3 ax=normalize(avc-apex); vec3 r=q-apex; float h=dot(r,ax); vec3 rad=r-ax*h;
   // LV torsion: in systole the apex twists counterclockwise and the base clockwise (seen from the apex), wringing blood out
-  float hn=clamp(h/length(avc-apex),0.0,1.0), th=uV*kin*wV*(0.16*(1.0-hn)-0.06*hn);
+  float hn=clamp(h/length(avc-apex),0.0,1.0), th=vT*kin*wV*(0.16*(1.0-hn)-0.06*hn);
   vec3 radT=rad*cos(th)+cross(ax,rad)*sin(th); q += radT-rad; rad=radT;
-  q -= uV*kin*wV*(rad*0.15 + ax*h*0.05);
+  q -= vT*kin*wV*(rad*0.15 + ax*h*0.05);
   q -= ax*uV*0.32*smoothstep(-0.6,0.9,s)*fade*(1.0-smoothstep(2.5,5.0,s));   // AV plane descends in systole
   vec3 ac=(cw.x*cRA+cw.z*cLA)/(cw.x+cw.z+1e-4);
   q -= uA*0.13*wA*(q-ac)*(cw.x+cw.z);
@@ -174,7 +177,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=28').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=29').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -217,7 +220,7 @@ export async function init(stage, onProgress) {
 
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=28')).unpackMesh('heart.mpk?v=1', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=29')).unpackMesh('heart.mpk?v=1', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=2');
