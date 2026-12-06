@@ -1,14 +1,15 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=10';
-import {INFO} from './parts.js?v=10';
-import {CASES, GROUPS, caseById} from './cases.js?v=10';
-import {TX, DEV} from './tx.js?v=10';
-import {IMG} from './images.js?v=10';
-import {initTreat} from './treat.js?v=10';
-import {initQuiz} from './quiz.js?v=10';
-import {DEPTH} from './casedepth.js?v=10';
-import {wallPanel, SEG_OF} from './wall.js?v=10';
+import * as C from './core.js?v=11';
+import {INFO} from './parts.js?v=11';
+import {CASES, GROUPS, caseById} from './cases.js?v=11';
+import {TX, DEV} from './tx.js?v=11';
+import {IMG} from './images.js?v=11';
+import {initTreat} from './treat.js?v=11';
+import {initQuiz} from './quiz.js?v=11';
+import {DEPTH} from './casedepth.js?v=11';
+import {wallPanel, SEG_OF} from './wall.js?v=11';
+import {initTimeline} from './timeline.js?v=11';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -272,14 +273,14 @@ function drawMon() {
   const cell = (l, val, bad, col) => `<div class="${bad ? 'bad' : ''}"><span>${l}</span><b style="color:${bad ? '#ff7a6a' : col}">${val}</b></div>`;
   $('#mon').innerHTML = cell('HR', A ? '---' : Math.round(v.hr), v.hr > 120 || v.hr < 50, '#3ef07a') + cell('BP', A ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, v.sbp < 90 || v.sbp > 180, '#ff6a5a') + cell('MAP', A ? '--' : map, map < 65, '#ff8a7a') +
     cell('SpO₂', Math.round(v.spo2) + '%', v.spo2 < 92, '#4fd8ff') + cell('RR', Math.round(v.rr), v.rr > 24 || v.rr < 8, '#f2d35a') + cell('Temp', v.t.toFixed(1), v.t >= 38 || v.t < 35.5, '#e6eef4');
-  const lb = UI.case?.lab || {}; $('#labs').innerHTML = Object.entries(lb).map(([k, x]) => `<span class="lab"><b>${esc(k)}</b> ${esc(x)}</span>`).join('');
+  const lb = UI.labOverride || UI.case?.lab || {}; $('#labs').innerHTML = Object.entries(lb).map(([k, x]) => `<span class="lab"><b>${esc(k)}</b> ${esc(x)}</span>`).join('');
   const al = $('#alarm'); const msg = A ? 'NO PULSE' : map < 60 ? 'MAP LOW ' + map : v.spo2 < 88 ? 'SpO₂ LOW' : v.hr > 125 ? 'TACHYCARDIA' : '';
   al.className = msg ? 'on ' + (A || map < 60 || v.spo2 < 88 ? 'hi' : 'med') : ''; al.textContent = msg;
 }
 
 // ---------------- cases ----------------
 export function loadCase(id, opts = {}) {
-  const c = id ? caseById(id) : null; UI.caseId = c?.id || null; UI.case = c;
+  UI.tlStop?.(); const c = id ? caseById(id) : null; UI.caseId = c?.id || null; UI.case = c;
   C.clearLesions(); C.clearDevices(); C.resetOrgans(); C.setFx(c?.fx || []); S.jet = null; C.stopBolus();
   for (const [k, vals] of Object.entries(c?.org || {})) C.setOrgan(k, vals);
   for (const l of c?.les || []) C.addLesion(l);
@@ -316,7 +317,7 @@ const NEI = {gb:['liv', 'duo'], liv:['gb', 'sto'], pan:['duo', 'spl'], spl:['sto
 function caseRanges(c) {
   return (c.fx || []).map(f => [C.U_OF[f.from] ?? f.from, C.U_OF[f.to] ?? f.to, f]).filter(([a, b, f]) => ([3, 5].includes(f.type) || (f.type === 2 && (f.amt ?? 1) >= 0.4)) || (f.type === 1 && (f.amt ?? 1) >= 0.8) || (f.type === 6 && b - a < 0.06)).map(([a, b]) => [a, b]);
 }
-function caseFocus(c, frame) {
+function caseFocus(c, frame, opt = {}) {
   const all = caseAll(c), prim = caseOrgs(c);
   for (const l of c.les || []) { const g = typeof l.at === 'string' && LM_ORG(l.at); if (g) prim.add(g); }
   for (const k of Object.keys(c.org || {})) if (Object.keys(c.org[k]).length) prim.add(k);
@@ -336,7 +337,7 @@ function caseFocus(c, frame) {
   const ctx = new Set([...all, ...[...prim].flatMap(o => NEI[o] || [])].filter(o => !prim.has(o)));
   if (UI.caseFade === false || !(prim.size || (c.keys || []).length)) { C.setFocus(null); return; }
   setHidden((VIEWS[c.view]?.hide || []).filter(o => !prim.has(o) && !fr.has(o)));   // keep the view's see-through cuts unless they would hide the finding
-  C.setFocus([...prim, ...ctx], c.keys || [], {mode:'hide', ghost:[...ctx], outline:inner || c.glass ? (c.keys || []) : [...prim, ...(c.keys || [])]});
+  C.setFocus([...prim, ...ctx], c.keys || [], {mode:'hide', ghost:[...ctx], outline:opt.outline === false ? [] : inner || c.glass ? (c.keys || []) : [...prim, ...(c.keys || [])]});
   if (frame) { if (c.fl) C.frameOn([], [], c.dir, 4); else C.frameCase({regions:(c.hl || []).filter(r => !/artery|vein|duct|trunk|plexus/i.test(r)), ranges:caseRanges(c), keys:c.keys || [], orgs:[...fr]}, c.dir, c.pad || 1.25, c.minR || ([...fr].some(o => o === 'liv' || o === 'sto') ? 6 : 4.5)); }
 }
 function caseTour(step) {
@@ -386,7 +387,8 @@ function renderCase() {
   if (!c) { el.innerHTML = ''; return; }
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
-    <div class="steps" id="ctour"><button class="btn sm" data-t="0">1 Where</button><button class="btn sm" data-t="1">2 Close-up</button><button class="btn sm" data-t="2">3 Inside / slice</button><button class="btn sm" data-t="3">4 Mechanism</button><button class="btn sm" id="cFade" aria-pressed="${UI.caseFade !== false}">✨ Fade the rest</button></div>
+    <div id="tlbox"></div>
+    <h3>Views</h3><div class="steps" id="ctour"><button class="btn sm" data-t="0">1 Where</button><button class="btn sm" data-t="1">2 Close-up</button><button class="btn sm" data-t="2">3 Inside / slice</button><button class="btn sm" data-t="3">4 Mechanism</button><button class="btn sm" id="cFade" aria-pressed="${UI.caseFade !== false}">✨ Fade the rest</button></div>
     <div class="bar"><button class="btn sm" id="cView">🎯 Show the problem</button>${c.tx ? '<button class="btn sm go" id="cTreat">💊 Treat this patient</button>' : ''}<button class="btn sm" id="cNorm">Normal anatomy</button></div>
     ${DEPTH[c.id] ? `<h3>Mechanism</h3><p>${esc(DEPTH[c.id].p)}</p>` : ''}<h3>Findings</h3>${ul(c.find)}<h3>Tests</h3>${ul(c.dx)}<h3>Management</h3>${ul(c.mgmt)}<div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>${DEPTH[c.id]?.s ? `<p class="credit"><b>Checked against:</b> ${esc(DEPTH[c.id].s)}</p>` : ''}
     ${c.img && IMG[c.img] ? `<figure class="cimg"><img src="${esc(IMG[c.img].src)}" alt="${esc(IMG[c.img].cap)}" loading="lazy"><figcaption>${esc(IMG[c.img].cap)} · <a href="${esc(IMG[c.img].page)}" target="_blank" rel="noopener">${esc(IMG[c.img].credit)}</a></figcaption></figure>` : ''}`;
@@ -395,6 +397,7 @@ function renderCase() {
   $('#cFade').onclick = () => { UI.caseFade = UI.caseFade === false; $('#cFade').setAttribute('aria-pressed', UI.caseFade !== false); caseFocus(c); };
   $('#cNorm').onclick = () => loadCase(null);
   const t = $('#cTreat'); if (t) t.onclick = () => { selTab('treat'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
+  UI.tlRender?.(c);
   { const jb = $('#jumptx'); if (jb) jb.onclick = () => { selTab('treat'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
 }
 
@@ -450,6 +453,7 @@ async function boot() {
   C.init(stage);
   await C.load(p => { $('#lbar').style.width = Math.round(p * 100) + '%'; });
   $('#load').style.display = 'none';
+  initTimeline(UI, id => DEPTH[id]); Object.assign(UI, {caseFocus, caseTour, look, goView, VIEWS, DEV});
   buildTools(); renderExplore(); renderCaseList(); renderExam(); renderImages(); initTreat(UI);
   C.on('frame', updLabels);
   const q = new URLSearchParams(location.search);
@@ -457,6 +461,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=10').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=11').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
