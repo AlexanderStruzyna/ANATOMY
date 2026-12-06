@@ -1,8 +1,8 @@
 // Info cards for every structure you can tap. g = group, d = what and where, f = what it does, b = blood supply and drainage,
 // c = clinical, t = tidbit, v = best view (a view key in ui.js), img = image key. Region names match meta.json regions;
 // drawn structures and organs match their key in core.js.
-import {INFO2} from './parts2.js?v=8';
-import {LAYERS} from './wall.js?v=8';
+import {INFO2} from './parts2.js?v=9';
+import {LAYERS} from './wall.js?v=9';
 export const INFO = {
   // ---------- mouth and pharynx ----------
   'Tongue':{g:'Mouth', d:'Muscular organ of skeletal muscle (intrinsic muscles change its shape, extrinsic ones such as genioglossus move it) covered in papillae.', f:'Moves food onto the teeth, forms the bolus and starts the voluntary (oral) phase of swallowing; taste; speech.', b:'Lingual artery (external carotid). Motor: hypoglossal nerve (XII) except palatoglossus (vagus). Taste: anterior two thirds facial nerve (chorda tympani), posterior third glossopharyngeal.', c:'Genioglossus keeps the tongue off the back of the throat: when tone is lost (sedation, coma) the tongue falls back and obstructs the airway. A jaw thrust lifts it forward. XII palsy: the tongue deviates toward the weak side.', t:'The tongue is the only muscle group in the body attached at one end only.'},
