@@ -64,7 +64,7 @@ const loader = `<script>const BRAIN_META=${m[1]};var BRAIN_U8=null;
       else { s.text=o.text; o.parentNode.replaceChild(s,o); next(); } })(); }
   function done(buf){ BRAIN_U8=new Uint8Array(buf); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll(); }
   function fallback(){ fetch('brain.bin?v=1').then(function(r){ return r.arrayBuffer(); }).then(done, function(e){ var d=document.createElement('div'); d.textContent='Could not load the brain model: '+e; d.style.cssText='position:fixed;top:40%;left:0;right:0;text-align:center;color:#fff;z-index:99'; document.body.appendChild(d); }); }
-  import('./meshpack.js?v=1').then(function(M){ return M.unpackMesh('brain.mpk?v=1', null, ${raw.length}); }).then(function(b){ b ? done(b) : fallback(); }, function(e){ console.warn('brain pack', e); fallback(); });
+  import('./meshpack.js?v=2').then(function(M){ return M.unpackMesh('brain.mpk?v=1', null, ${raw.length}); }).then(function(b){ b ? done(b) : fallback(); }, function(e){ console.warn('brain pack', e); fallback(); });
 })();
 </script>`;
 // the scripts now start inside a frame, so the first frame time can be a little before the loop's start time: never step back
