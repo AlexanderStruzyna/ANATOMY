@@ -349,10 +349,33 @@ export class Monitor {
     new ResizeObserver(() => this.resize()).observe(canvas); this.resize();
   }
   setTraces(list) { this.list = list; this.resize(); }
+  // display mode: 'full' (all four waves), 'ecg' (ECG wave only, all numbers in a small column), 'num' (a slim strip of numbers, no waves)
+  setMode(m) { this.mode = m; this.setTraces(m === 'full' ? ['ecg', 'art', 'cvp', 'pleth'] : m === 'ecg' ? ['ecg'] : []); }
+  val(k) {
+    const e = this.e; let val = '', sub = '';
+    if (k === 'ecg') { const hr = e.hrNow(); val = e.rhythm === 'vf' ? '---' : String(hr); sub = 'HR'; }
+    if (k === 'art') { const s = this.meas?.art; val = s ? `${s.hi}/${s.lo}` : ''; sub = s ? `(${s.m})` : ''; }
+    if (k === 'cvp') { const s = this.meas?.cvp; val = s ? (this.paMode === 'pa' || this.paMode === 'rv' ? `${s.hi}/${s.lo}` : String(s.m)) : ''; sub = s && (this.paMode === 'pa' || this.paMode === 'rv') ? `(${s.m})` : 'mmHg'; }
+    if (k === 'pleth') { val = e.rhythm === 'vf' || e.rhythm === 'asys' || e.rhythm === 'pea' ? '--' : String(Math.round(e.vit.spo2)); sub = '%'; }
+    return {val, sub};
+  }
+  // slim strip: four cells, small label over a bold value, leaving room on the right for the controls
+  drawStrip() {
+    const ctx = this.ctx, H = this.H, right = this.W < 520 ? 150 : 190, cw = (this.W - right - 6) / 4;
+    ctx.fillStyle = '#05080a'; ctx.fillRect(0, 0, this.W, H);
+    ['ecg', 'art', 'cvp', 'pleth'].forEach((k, i) => {
+      const d = this.def(k), {val, sub} = this.val(k), x = 6 + i * cw;
+      ctx.fillStyle = d.col; ctx.textBaseline = 'top'; ctx.font = '600 10.5px system-ui,sans-serif';
+      ctx.fillText(k === 'ecg' ? 'HR' : k === 'art' ? 'ART ' + (sub || '') : d.label, x, 3);
+      let fs = Math.min(22, H * 0.52); ctx.font = `700 ${fs}px system-ui,sans-serif`;
+      while (fs > 10 && ctx.measureText(val).width > cw - 6) { fs -= 1; ctx.font = `700 ${fs}px system-ui,sans-serif`; }
+      ctx.textBaseline = 'bottom'; ctx.fillText(val, x, H - 2);
+    });
+  }
   resize() {
     const r = this.c.getBoundingClientRect(); const dpr = Math.min(devicePixelRatio, 2);
     this.c.width = Math.max(10, r.width * dpr); this.c.height = Math.max(10, r.height * dpr); this.dpr = dpr;
-    this.W = r.width; this.H = r.height; this.numW = this.W < 520 ? 92 : 128; this.plotW = this.W - this.numW;
+    this.W = r.width; this.H = r.height; this.numW = this.mode === 'ecg' ? (this.W < 520 ? 116 : 150) : this.W < 520 ? 92 : 128; this.plotW = this.W - this.numW;
     this.speed = this.plotW / 6; this.x = 0; this.last = {}; this.hist = this.hist || {}; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.ctx.fillStyle = '#05080a'; this.ctx.fillRect(0, 0, this.W, this.H);
   }
@@ -368,6 +391,7 @@ export class Monitor {
     }[k];
   }
   draw(dt) {
+    if (this.mode === 'num') return this.drawStrip();
     const ctx = this.ctx, e = this.e, n = this.list.length, H = this.H, lh = H / n;
     if (!this.frozen) {
       const dx = this.speed * dt; let x0 = this.x, x1 = this.x + dx;
@@ -398,15 +422,13 @@ export class Monitor {
     // numbers column
     const nx = this.plotW; ctx.fillStyle = '#080c10'; ctx.fillRect(nx, 0, this.numW, H);
     ctx.strokeStyle = '#1b252e'; ctx.beginPath(); ctx.moveTo(nx + 0.5, 0); ctx.lineTo(nx + 0.5, H); ctx.stroke();
-    const big = Math.min(28, lh * 0.55), sm = Math.max(10, Math.min(13, lh * 0.24));
-    this.list.forEach((k, i) => {
-      const d = this.def(k); const y = i * lh; ctx.fillStyle = d.col; ctx.font = `600 ${sm}px system-ui,sans-serif`; ctx.textBaseline = 'top';
-      ctx.fillText(d.label, 6, y + 3); ctx.fillText(d.label, nx + 6, y + 3);
-      let val = '', sub = '';
-      if (k === 'ecg') { const hr = e.hrNow(); val = e.rhythm === 'vf' ? '---' : String(hr); sub = 'HR'; }
-      if (k === 'art') { const s = this.meas.art; val = s ? `${s.hi}/${s.lo}` : ''; sub = s ? `(${s.m})` : ''; }
-      if (k === 'cvp') { const s = this.meas.cvp; val = s ? (this.paMode === 'pa' || this.paMode === 'rv' ? `${s.hi}/${s.lo}` : String(s.m)) : ''; sub = s && (this.paMode === 'pa' || this.paMode === 'rv') ? `(${s.m})` : 'mmHg'; }
-      if (k === 'pleth') { val = e.rhythm === 'vf' || e.rhythm === 'asys' || e.rhythm === 'pea' ? '--' : String(Math.round(e.vit.spo2)); sub = '%'; }
+    const nums = this.mode === 'ecg' ? ['ecg', 'art', 'cvp', 'pleth'] : this.list, nlh = H / nums.length;
+    this.list.forEach((k, i) => { const d = this.def(k); ctx.fillStyle = d.col; ctx.font = `600 ${Math.max(10, Math.min(13, lh * 0.24))}px system-ui,sans-serif`; ctx.textBaseline = 'top'; ctx.fillText(d.label, 6, i * lh + 3); });
+    const big = Math.min(28, nlh * 0.55), sm = Math.max(10, Math.min(13, nlh * 0.24));
+    nums.forEach((k, i) => {
+      const lh = nlh, d = this.def(k); const y = i * lh; ctx.fillStyle = d.col; ctx.font = `600 ${sm}px system-ui,sans-serif`; ctx.textBaseline = 'top';
+      ctx.fillText(k === 'ecg' && this.mode === 'ecg' ? 'HR' : d.label, nx + 6, y + 3);
+      const {val, sub} = this.val(k);
       if (lh < 46) {   // short rows: label top-left, value fitted to the column on the right, no sub-label
         let fs = Math.min(lh * 0.62, 24); ctx.font = `700 ${fs}px system-ui,sans-serif`;
         while (fs > 9 && ctx.measureText(val).width > this.numW - 34) { fs -= 1; ctx.font = `700 ${fs}px system-ui,sans-serif`; }

@@ -93,6 +93,9 @@ import('./core.js?v=26').then(m => m.on('error', showErr));
   buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout(); qtxRender();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
+  const mm = $('#monmode'), setMon = m => { if (!['full', 'ecg', 'num'].includes(m)) m = 'full'; mm.value = m; document.body.classList.toggle('mon-ecg', m === 'ecg'); document.body.classList.toggle('mon-num', m === 'num'); mon.setMode(m); try { localStorage.setItem('heart.monmode', m); } catch (e) {} };
+  mm.onchange = () => { setMon(mm.value); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); };
+  let m0 = 'full'; try { m0 = localStorage.getItem('heart.monmode') || 'full'; } catch (e) {} setMon(m0);
   $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); 
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); });
   setupPick();
@@ -262,7 +265,20 @@ function buildCases() {
   sel.onchange = () => loadCase(sel.value);
   p.append(sel, el('div', {id:'cbody'}));
 }
+// a new patient starts clean: nothing from the last case (blood flow, extra devices, a PA catheter, pacing, a picked part,
+// focus rings, open menus or an old picture) is carried over to sit on top of the new heart
+function clearForNewCase() {
+  pmClose(); setFlow(false, true);
+  devShown.clear(); document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
+  S.iso = null; S.picked = null; $('#pick').style.display = 'none';
+  if (focusSpr) { focusSpr.visible = false; focusLbl.style.display = 'none'; }
+  if (DF.mode !== 'off' || DF.charged || DF.sync) { DF.charged = 0; DF.sync = false; mon.sync = false; DF.thr = 0; DF.pulseOK = false; DF.waitSync = null; dfMode('off'); }
+  if (DF.open) { $('#defib')?.classList.remove('on'); DF.open = false; }
+  $('#imgwin')?.classList.remove('on'); $('#m12')?.classList.remove('on');
+}
 function loadCase(id, first) {
+  if (!first && mon) clearForNewCase();
   if (G.on && G.id !== id) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; curTx = -1; $('#csel').value = sc.id; patName = null; live12R = 0;
   clearTimeout(seqTimer); if (CL.isOn()) { clotStop(); CL.setOn(false); clotWide = null; }
@@ -741,10 +757,53 @@ function makeDrag(box, handle) {
   handle.addEventListener('pointermove', e => { if (!on) return; const r = box.getBoundingClientRect();
     const pr = getComputedStyle(box).position !== 'fixed' && box.offsetParent ? box.offsetParent.getBoundingClientRect() : {left:0, top:0};
     const nx = Math.max(-pr.left, Math.min(innerWidth - pr.left - 60, bx + e.clientX - sx)), ny = Math.max(-pr.top, Math.min(innerHeight - pr.top - 40, by + e.clientY - sy));
-    box.style.left = nx + 'px'; box.style.top = ny + 'px'; });
+    box.style.left = nx + 'px'; box.style.top = ny + 'px'; box.dataset.moved = '1'; });
   const end = () => { on = false; handle.style.cursor = 'grab'; };
   handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
 }
+// ---------------------------------------------------------------- floating boxes stay out of each other's way
+// The info box, picture, device menu, defibrillator, listening panel, image viewer and live 12-lead all open in the same
+// corners. When one opens on top of another it steps down and across; the one you touch comes to the front; on a phone
+// the others shrink to their title bars and stack above it so nothing hides behind anything else.
+const FLOATS = ['explain', 'picture', 'devmenu', 'defib', 'listen', 'imgwin', 'live12'], FSEL = FLOATS.map(f => '#' + f).join(',');
+let floatZ = 48; const fState = new Map();
+function fOpen(e) { return !!e && getComputedStyle(e).display !== 'none'; }
+function fRaise(e) { if (floatZ > 140) { FLOATS.forEach(f => { const x = document.getElementById(f); if (x) x.style.zIndex = ''; }); floatZ = 48; } e.style.zIndex = String(++floatZ); }
+function fReset(e) { if (e.dataset.moved || !e.dataset.casc) return; ['left', 'top', 'right', 'bottom'].forEach(k => e.style[k] = ''); delete e.dataset.casc; }
+function fCanMin(e) { return ['explain', 'picture', 'defib', 'listen', 'live12'].includes(e.id); }
+function fOpened(e) {
+  fRaise(e); const others = FLOATS.map(f => document.getElementById(f)).filter(x => x && x !== e && fOpen(x));
+  if (innerWidth < 760) {
+    others.forEach(x => { if (fCanMin(x) && !x.dataset.moved) x.classList.add('min'); });
+    requestAnimationFrame(() => {   // stack the shrunken title bars above the open box
+      const r = e.getBoundingClientRect(); let y = innerHeight - r.top + 6;
+      others.filter(x => !x.dataset.moved && x.classList.contains('min')).forEach(x => { x.style.top = 'auto'; x.style.bottom = y + 'px'; x.dataset.casc = '1'; y += x.getBoundingClientRect().height + 6; });
+    });
+    return;
+  }
+  if (e.dataset.moved) return;
+  // cascade like desktop windows: step down and across until no other open box has its title bar at the same height
+  for (let k = 0; k < 6; k++) {
+    const r = e.getBoundingClientRect();
+    const hit = others.some(x => { const q = x.getBoundingClientRect(); return Math.abs(q.top - r.top) < 34 && Math.min(r.right, q.right) - Math.max(r.left, q.left) > 60; });
+    if (!hit || r.top + 120 > innerHeight) break;
+    e.style.top = (r.top + 38) + 'px'; e.style.bottom = 'auto';
+    if (r.left + r.width / 2 < innerWidth / 2) e.style.left = (r.left + 38) + 'px'; else e.style.right = Math.max(4, innerWidth - r.right + 38) + 'px';
+    e.dataset.casc = '1';
+  }
+}
+function fScan() {
+  for (const f of FLOATS) { const e = document.getElementById(f); if (!e) continue;
+    const st = fOpen(e) ? (e.classList.contains('min') ? 'min' : 'open') : 'shut', was = fState.get(f) || 'shut'; fState.set(f, st);
+    if (st === 'open' && was !== 'open') fOpened(e);
+    if (st === 'shut' && was !== 'shut') fReset(e); }
+}
+new MutationObserver(recs => { if (recs.some(r => r.target === document.body || FLOATS.includes(r.target.id))) requestAnimationFrame(fScan); }).observe(document.body, {attributes:true, attributeFilter:['class'], subtree:true});
+new MutationObserver(() => requestAnimationFrame(fScan)).observe(document.body, {childList:true});
+document.addEventListener('pointerdown', ev => { const f = ev.target.closest?.(FSEL); if (f) fRaise(f); }, true);
+// keep moved boxes on screen after the window is resized or the phone is turned
+addEventListener('resize', () => { for (const f of FLOATS) { const e = document.getElementById(f); if (!e || !fOpen(e) || !e.style.left || e.style.left === 'auto') continue;
+  const r = e.getBoundingClientRect(); if (r.left > innerWidth - 60) e.style.left = Math.max(0, innerWidth - r.width - 4) + 'px'; if (r.top > innerHeight - 40) e.style.top = Math.max(0, innerHeight - Math.min(r.height, innerHeight) - 4) + 'px'; } });
 // resize a popup from its bottom-right corner with mouse or finger
 function addResize(box) {
   if (box.querySelector(':scope > .rsz')) return;
@@ -755,7 +814,7 @@ function addResize(box) {
     box.style.left = (r.left - pr.left) + 'px'; box.style.top = (r.top - pr.top) + 'px'; box.style.right = 'auto'; box.style.bottom = 'auto'; e.preventDefault(); e.stopPropagation(); });
   h.addEventListener('pointermove', e => { if (!on) return; const r = box.getBoundingClientRect();
     box.style.width = Math.max(220, Math.min(innerWidth - r.left - 4, w0 + e.clientX - sx)) + 'px'; box.style.height = Math.max(110, Math.min(innerHeight - r.top - 4, h0 + e.clientY - sy)) + 'px';
-    box.style.maxHeight = 'none'; box.style.maxWidth = 'none'; box.classList.add('sized'); });
+    box.style.maxHeight = 'none'; box.style.maxWidth = 'none'; box.classList.add('sized'); box.dataset.moved = '1'; });
   const end = () => { on = false; fitText(box); }; h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
   // text grows and shrinks with the box, then shrinks further if needed so it all fits without scrolling
   const base = parseFloat(getComputedStyle(box).fontSize) || 14; box.dataset.fbase = base;
