@@ -2,10 +2,10 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js?v=15';
-import {VS} from './path.js?v=15';
-import {TX, ramp} from './tx.js?v=15';
-import {CASES, VENT_ACTIONS} from './cases.js?v=15';
+import {Sx, onVent, estPplat} from './phys.js?v=16';
+import {VS} from './path.js?v=16';
+import {TX, ramp} from './tx.js?v=16';
+import {CASES, VENT_ACTIONS} from './cases.js?v=16';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -146,6 +146,7 @@ function menu() {
   pane.append(h('div', {class:'tid'}, '<b>How you are scored:</b> the stability bar combines SpO2, pH, blood pressure, plateau pressure (on the ventilator) and breathing rate. Win by doing the key steps and holding stability at 70 or more for 15 seconds.'));
 }
 
+export function treatCase(id) { start(id, lvlSel); }   // the case card's 🎯 Jump to treat button
 function start(id, lvl) {
   APP.loadCase(id);
   const c = APP.case;

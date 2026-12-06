@@ -1,19 +1,19 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=26';
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=26';
-import {RX, DX} from './explain.js?v=26';
-import {SCEN, GROUPS} from './scen.js?v=26';
-import * as EX from './extras.js?v=26';
-import * as DV2 from './devices2.js?v=26';
-import * as FLOW from './flow.js?v=26';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=26';
-import {IMG} from './images.js?v=26';
-import {STUDY} from './study.js?v=26';
-import * as L3 from './leads3d.js?v=26';
-import {PEARL, together} from './pearls.js?v=26';
-import {LEADDIR, leadOf} from './rhythm.js?v=26';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=26';
-import * as CL from './clot.js?v=26';
-import * as HS from './sounds.js?v=26';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=27';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=27';
+import {RX, DX} from './explain.js?v=27';
+import {SCEN, GROUPS} from './scen.js?v=27';
+import * as EX from './extras.js?v=27';
+import * as DV2 from './devices2.js?v=27';
+import * as FLOW from './flow.js?v=27';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=27';
+import {IMG} from './images.js?v=27';
+import {STUDY} from './study.js?v=27';
+import * as L3 from './leads3d.js?v=27';
+import {PEARL, together} from './pearls.js?v=27';
+import {LEADDIR, leadOf} from './rhythm.js?v=27';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=27';
+import * as CL from './clot.js?v=27';
+import * as HS from './sounds.js?v=27';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -81,7 +81,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=26').then(m => m.on('error', showErr));
+import('./core.js?v=27').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -144,7 +144,7 @@ function frame(sdt, dt) {
   if (FLOW.isOn()) phaseHud(m);
   EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame(); CL.update(sdt || 0.016, performance.now() / 1000); if (CL.isOn() && EX.OV.laa) EX.OV.laa.visible = false; defectFrame();
   if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null, dt);
-  live12Frame(); HS.tick(eng, playing && Math.abs(speed - 1) < 0.05); if (LS.open) listenFrame();
+  live12Frame(); HS.tick(eng, playing, speed); if (LS.open) listenFrame();
   if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
   tick(dt);
   EX.drawLabels(labelsOn);
@@ -285,6 +285,7 @@ function loadCase(id, first) {
   applyState(stateOf(sc, -1), true);
   const b = $('#cbody'); b.innerHTML = '';
   b.append(el('h2', {}, sc.title), el('p', {class:'sum'}, sc.sum));
+  if (CH[sc.id]) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { document.querySelector('.tab[data-p=chal]')?.click(); chStart(sc.id, curLvl()); $('#p-chal')?.scrollTo?.(0, 0); }}}, '🎯 Jump to treat'));
   const im = IMG[sc.id];
   if (im) { const img = el('img', {src:im.src, alt:im.cap, loading:'lazy', on:{click:() => openImg(im)}});
     const fig = el('figure', {class:'cimg'}, img, el('figcaption', {}, el('b', {}, im.cap), el('br'), 'Real image: ', el('a', {href:im.page, target:'_blank', rel:'noopener'}, im.credit), ' (Wikimedia Commons). Tap the picture to open it in a box you can move and resize.'));
@@ -1541,6 +1542,7 @@ function listenOpen() {
   let p = $('#listen'); if (!p) p = buildListen();
   p.classList.add('on'); p.classList.remove('min'); LS.open = true; $('#blisten')?.setAttribute('aria-pressed', 'true');
   const ok = HS.setOn(true); HS.setCase(cur?.id || 'normal', listenTx()); listenRender();
+  if (!playing && window.__ui?.play) { playing = true; window.__ui.play.setAttribute('aria-pressed', true); window.__ui.play.textContent = 'Beating'; }   // a paused heart makes no sound
   if (!ok) $('#lsnote').textContent = 'This browser cannot play sound.';
   if (!S.cut?.on && curView !== 'front') goView('front');
 }
@@ -1567,7 +1569,7 @@ function listenRender() {
 }
 function listenFrame() {
   const cv = $('#lsc'); if (cv && !$('#listen').classList.contains('min')) HS.drawPhono(cv, eng);
-  const n = $('#lsnote'), real = Math.abs(speed - 1) < 0.05; if (n) { const t = !playing ? 'The heart is paused: press Beating to hear it.' : !real ? 'Sounds play only at Real time speed.' : 'Headphones help: real heart sounds are low-pitched.'; if (n.textContent !== t) n.textContent = t; }
+  const n = $('#lsnote'), real = Math.abs(speed - 1) < 0.05; if (n) { const t = !playing ? 'The heart is paused: press Beating to hear it.' : !real ? 'Slowed down: the gaps between sounds are stretched. Pick Real time for true rhythm.' : 'No sound? Turn the volume up (phone: also check the silent switch). Headphones help: heart sounds are low-pitched.'; if (n.textContent !== t) n.textContent = t; }
   if (!LS.tags) LS.tags = Object.entries(HS.SITES).map(([k, x]) => { const e = el('button', {class:'lbl lstag', title:x.name + ': ' + x.where, 'aria-label':'Listen at the ' + x.name, on:{click:ev => { ev.stopPropagation(); listenSite(k); }}}, '🩺 ' + x.short); $('#labels').append(e); return {k, e, v:new THREE.Vector3(...x.pos)}; });
   const cam = get().camera, cv2 = get().renderer.domElement, front = cam.position.clone().sub(get().controls?.target || new THREE.Vector3()).z > 2;
   for (const t of LS.tags) { const q = project(t.v); const show = front && !q.behind && q.x > 10 && q.x < cv2.clientWidth - 10 && q.y > 30 && q.y < cv2.clientHeight - 10;
