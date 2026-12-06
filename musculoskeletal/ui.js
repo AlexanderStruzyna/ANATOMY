@@ -1,19 +1,19 @@
-import * as C from './core.js?v=29';
-import * as FX from './fx.js?v=29';
-import {buildIndex, search, esc, highlight} from './search.js?v=29';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=29';
-import {INFO, infoFor} from './anatomy.js?v=29';
-import {describe, story, viewsFor} from './views.js?v=29';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=29';
-import {IMG, imgKey, imgFits} from './images.js?v=29';
-import {TXG} from './txguide.js?v=29';
-import {txPic} from './txpics.js?v=29';
-import {OIPIC} from './oipics.js?v=29';
+import * as C from './core.js?v=30';
+import * as FX from './fx.js?v=30';
+import {buildIndex, search, esc, highlight} from './search.js?v=30';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=30';
+import {INFO, infoFor} from './anatomy.js?v=30';
+import {describe, story, viewsFor} from './views.js?v=30';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=30';
+import {IMG, imgKey, imgFits} from './images.js?v=30';
+import {TXG} from './txguide.js?v=30';
+import {txPic} from './txpics.js?v=30';
+import {OIPIC} from './oipics.js?v=30';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=29';
+import {initBuilder} from './builder.js?v=30';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -123,6 +123,7 @@ function applyView(s, v, btn) {
 function sec(h, v) { if (!v) return ''; const items = Array.isArray(v) ? v : [v]; return `<h4>${esc(h)}</h4>` + (items.length > 1 ? '<ul>' + items.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(items[0])}</p>`); }
 function renderDetail(s) {
   $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
+   ${txFor(s).length ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to the treatments">🎯 Jump to treat</button>` : ''}
    <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recentre view</button>` : ''}</div>
    <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>
    <ul class="res views">${allViews(s).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
@@ -135,6 +136,9 @@ function renderDetail(s) {
   $$('[data-view]').forEach(b => b.onclick = () => applyView(s, VW[+b.dataset.view], b));
   const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
   const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, s.dir, s.zoom || 1);
+  const jb = $('#jumptx'); if (jb) jb.onclick = () => { const bar = $('#txbar'); if (!bar) return; bar.scrollIntoView({block:'nearest', behavior:'smooth'});
+    if (!bar.querySelector('[data-tx][aria-pressed=true]')) bar.querySelector('[data-tx]')?.click();   // show the first treatment straight away
+    bar.animate?.([{boxShadow:'0 0 0 3px #ffd27f'}, {boxShadow:'0 0 0 0 transparent'}], {duration:1400}); };
   $$('[data-rel]').forEach(b => b.onclick = () => openScenario(SCENARIOS.find(x => x.id === b.dataset.rel)));
   $('#pD').scrollTop = 0;
 }
@@ -383,4 +387,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=29').then(() => import('./drag.js?v=29')).then(() => import('./resize.js?v=29')).then(() => import('./exam.js?v=29')).then(() => import('./quiz.js?v=29')).then(() => import('./bodymap.js?v=29')).then(() => import('./regions.js?v=29'));
+import('./explore.js?v=30').then(() => import('./drag.js?v=30')).then(() => import('./resize.js?v=30')).then(() => import('./exam.js?v=30')).then(() => import('./quiz.js?v=30')).then(() => import('./bodymap.js?v=30')).then(() => import('./regions.js?v=30'));
