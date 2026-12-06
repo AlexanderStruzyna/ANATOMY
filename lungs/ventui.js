@@ -1,8 +1,8 @@
 // Ventilator console: a pop-up that looks and works like a bedside ventilator. Screen (waveforms or loops), mode keys,
 // and rotary dials you turn by dragging (up/right = more), the mouse wheel, or the small − / + keys.
 // Off the ventilator it shows the oxygen device in use with its own dials.
-import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=15';
-import {drawVent, VSCR} from './monitor.js?v=15';
+import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=16';
+import {drawVent, VSCR} from './monitor.js?v=16';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -62,7 +62,7 @@ function build() {
     b.append(g);
     const ar = h('div', {class:'vc-row'});
     ar.append(key2('⏸ Insp hold', () => deps.applyAction('inspHold')), key2('⏸ Exp hold', () => deps.applyAction('expHold')), key2('O2 100%', () => deps.applyAction('fio2max')),
-      key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide(), 'go'));
+      key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide(), 'go'), key2('💉 Drips', () => deps.openMeds()));
     b.append(sk, ar, h('div', {class:'vc-note'}, `Drag a dial up or right to turn it up (or use the wheel, or − / +). PBW ${Math.round(w)} kg: 6 mL/kg = ${Math.round(w * 6)} mL. Plateau ≤ 30, driving pressure < 15. ${Sx.pat.sex === 'F' ? 'Female' : 'Male'}, ${Math.round(Sx.pat.ht)} cm: change height and sex in the Ventilator tab.`));
   } else {
     const dr = h('div', {class:'vc-row'});
