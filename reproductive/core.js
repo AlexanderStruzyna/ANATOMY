@@ -3,8 +3,8 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=12';
-import {LINES, NODES} from './lines.js?v=12';
+import {OrbitControls} from './OrbitControls.js?v=13';
+import {LINES, NODES} from './lines.js?v=13';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -22,6 +22,7 @@ export const LAYERS = [
 ];
 for (const [k, , d] of LAYERS) S.layer[k] = d;
 
+let shadowKey = null, shadowTick = 0;
 let renderer, scene, camera, controls, stage, root, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
 export const get = () => ({renderer, scene, camera, controls, root});
 // cut planes: 0 none, 1 midsagittal (subject's right half removed), 2 coronal (front removed)
@@ -89,7 +90,33 @@ function mkMat(c) {
         float pul = 0.5 + 0.5*sin(uT*5.0);
         diffuseColor.rgb = mix(diffuseColor.rgb, uTint.rgb, uTint.a * (0.82 + 0.18*pul*uPulse));`)
       .replace('#include <dithering_fragment>', `#include <dithering_fragment>
-        if (!gl_FrontFacing) { gl_FragColor.rgb = uCut * (0.75 + 0.25 * clamp(dot(normalize(vNormal), vec3(0.0,0.0,1.0))*-1.0, 0.0, 1.0)); }`);
+        // cut faces. Through a cut you see the inside (back faces) of a part, exactly over the outline of the cut. Each of those pixels is
+        // coloured as the point where the view ray crosses the cut plane: a flat, evenly lit section face with tissue texture and a darker
+        // rim where the tissue thins out at its edge, so the part reads as solid tissue instead of a hollow shell.
+        if (!gl_FrontFacing) {
+          vec3 cc = uCut * (0.75 + 0.25 * clamp(dot(normalize(vNormal), vec3(0.0,0.0,1.0))*-1.0, 0.0, 1.0));
+          #if NUM_CLIPPING_PLANES > 0
+          vec3 P = -vViewPosition; float sMax = 0.0; vec3 cN = vec3(0.0, 0.0, 1.0);
+          for (int i = 0; i < NUM_CLIPPING_PLANES; i++) { vec4 pl = clippingPlanes[i]; float nP = dot(pl.xyz, P);
+            if (pl.w < 0.0 && nP > 1e-5) { float s = -pl.w / nP; if (s > sMax && s < 1.0) { sMax = s; cN = -pl.xyz; } } }
+          if (sMax > 0.0) {
+            if (opacity < 0.97) discard;   // see-through sheets (broad ligament, fascia, skin) leave no veil over the cut
+            vec3 Q = P * sMax; float th = length(P - Q);
+            vec3 Qw = cameraPosition + (vW - cameraPosition) * sMax;
+            vec3 base = sRGBTransferOETF(vec4(uCut / 0.85, 1.0)).rgb;
+            float sec = tfbm(Qw * uTex.w * 1.1) - 0.5, fine = tnoise(Qw * uTex.w * 5.0) - 0.5;
+            base *= 1.0 + sec * (0.08 + uTex.x) + fine * 0.04;
+            float rv = 1.0 - abs(tnoise(Qw * uTex.w * 1.2 + 3.7) * 2.0 - 1.0);
+            base = mix(base, base * vec3(0.62, 0.3, 0.32), smoothstep(0.95, 0.99, rv) * uTex.z);   // vessels cut across
+            float facing = clamp(dot(cN, normalize(-Q)), 0.0, 1.0);
+            vec3 Lk = normalize((viewMatrix * vec4(0.35, 0.6, 0.72, 0.0)).xyz);
+            float lit = 0.58 + 0.28 * clamp(dot(cN, Lk), 0.0, 1.0) + 0.14 * facing;
+            float rim = mix(0.72, 1.0, smoothstep(0.0, 0.3, th));          // the very edge of the face darkens a little: reads as a solid edge
+            cc = base * lit * rim;
+          }
+          #endif
+          gl_FragColor.rgb = cc;
+        }`);
   };
   m.customProgramCacheKey = () => 'r' + c;
   return m;
@@ -100,8 +127,8 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 // ---------------- setup ----------------
 export function init(el) {
   stage = el;
-  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=12').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=13').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -120,9 +147,20 @@ export function init(el) {
   gr.addColorStop(0, '#221d27'); gr.addColorStop(0.55, '#131118'); gr.addColorStop(1, '#07070a'); bg.fillStyle = gr; bg.fillRect(0, 0, 256, 256);
   const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace; scene.background = bt;
   scene.add(new THREE.HemisphereLight(0xe6ecff, 0x3a2a22, 0.75));
-  const key = new THREE.DirectionalLight(0xfff3e6, 1.5); key.position.set(80, 160, 200); scene.add(key);
+  const key = new THREE.DirectionalLight(0xfff3e6, 1.55); key.position.set(80, 160, 200); scene.add(key);
+  // soft shadows from the key light give the organs real depth (what sits in front of what); phones use a smaller map
+  const touch = matchMedia('(pointer: coarse)').matches;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  key.castShadow = true; key.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048);
+  key.target.position.set(0, 92, 8); scene.add(key.target); key.position.set(0 + 55, 92 + 110, 8 + 135);
+  Object.assign(key.shadow.camera, {left:-48, right:48, top:58, bottom:-58, near:60, far:330}); key.shadow.camera.updateProjectionMatrix();
+  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.06; key.shadow.radius = 3;
+  shadowKey = key;
+  // depth cue: parts further behind the point you look at fade a little into the background
+  scene.fog = new THREE.Fog(0x0b0a0e, 60, 300);
   const rim = new THREE.DirectionalLight(0xbcd2ff, 0.9); rim.position.set(-120, 120, -160); scene.add(rim);
   const head = new THREE.DirectionalLight(0xffffff, 0.7); camera.add(head); head.position.set(0, 0, 1); scene.add(camera);
+  scene.traverse(o => { if (o.isLight) o.layers.enableAll(); }); raycaster.layers.enableAll();
   root = new THREE.Group(); scene.add(root);
   new ResizeObserver(resize).observe(el); resize();
   renderer.setAnimationLoop(frame);
@@ -135,13 +173,13 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=1')).json();
+  const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=12')).unpackMesh('repro.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=13')).unpackMesh('repro.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('repro.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2); const b64 = (await import('./reprobin.js')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -570,7 +608,7 @@ export function frameObjs(objs, viewKey, minSize = 16, pad = 1.08) {
 export function objBox(o) { const b = new THREE.Box3().setFromObject(o); return [b.min.toArray(), b.max.toArray()]; }
 export const VIEWS = {
   front:{n:'Front', t:[0, 84, 9], p:[0, 87, 56]},
-  side:{n:'Side (cut)', t:[0, 81.5, 8.5], p:[-34, 83, 9], cut:1},
+  side:{n:'Side (cut)', t:[0, 81.5, 8.5], p:[-32, 87, 19], cut:1},   // a little from the front and above: the section plus the organs behind it in depth
   pelvis:{n:'Pelvis', t:[0, 83, 8.5], p:[0, 96, 31]},
   above:{n:'From above', t:[0, 81, 8.5], p:[0, 111, 23], hide:['FMA3784', 'FMA10951', 'FMA14765', 'FMA14766', 'FMA21387', 'FMA21388', 'FMA7204', 'FMA7205', 'FMA15629', 'FMA15630', 'FMA7197', 'FMA7196', 'FMA14543nsn', 'FMA7208', 'FMA7207']},
   perineum:{n:'Perineum', t:[0, 73.5, 8.5], p:[0, 54, 22], pM:[0, 52, 1]},
@@ -621,6 +659,39 @@ function frame() {
   if (flashObj) { const k = (performance.now() - flashT) / 1600; const on = k < 1 && Math.floor(k * 6) % 2 === 0; flashObj.traverse?.(x => { if (x.isMesh && x.material.emissive) x.material.emissive.setRGB(on ? 0.25 : 0, on ? 0.2 : 0, on ? 0.05 : 0); }); if (k >= 1) flashObj = null; }
   UOW.value = 0.11 * (1 + 0.3 * Math.sin(S.t * 4));
   controls.update();
+  // fog band follows the zoom: starts just behind the target, fades over the depth of the body
+  if (scene.fog) { const d = camera.position.distanceTo(controls.target); scene.fog.near = d + 6; scene.fog.far = d + 22 + d * 2.2; }
   emit('frame', dt);
-  renderer.render(scene, camera);
+  draw();
+}
+// ---------------- drawing: shadows and solid cut faces ----------------
+// Opaque parts draw on layer 0, see-through ones (skin, membranes, focus ghosts) on layer 1. Without a cut it is one ordinary render.
+// With a cut, the opaque scene is drawn first; then a stencil count of the parts' inside surfaces beyond the cut finds every pixel where
+// the cut plane passes through solid tissue, and the plane's depth is written there, so see-through sheets that lie behind a cut organ
+// are hidden by its cut face (before, they showed through and made organs look like hollow glass shells); then the see-through layer.
+const STB = new THREE.MeshBasicMaterial({side:THREE.BackSide, colorWrite:false, depthWrite:false, depthTest:false, clippingPlanes:CLIP,
+  stencilWrite:true, stencilFunc:THREE.AlwaysStencilFunc, stencilZPass:THREE.IncrementWrapStencilOp, stencilFail:THREE.IncrementWrapStencilOp, stencilZFail:THREE.IncrementWrapStencilOp});
+const STF = STB.clone(); STF.side = THREE.FrontSide; STF.clippingPlanes = CLIP;
+STF.stencilZPass = STF.stencilFail = STF.stencilZFail = THREE.DecrementWrapStencilOp;
+const capScene = new THREE.Scene(), capQuad = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({colorWrite:false, depthWrite:true, depthTest:true,
+  stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.ZeroStencilOp, stencilFail:THREE.ZeroStencilOp, stencilZFail:THREE.ZeroStencilOp}));
+capScene.add(capQuad);
+function draw() {
+  let nTr = 0;
+  root.traverse(o => { if (!o.isMesh) return; const m = o.material, tr = !!(m && m.transparent && m.opacity < 0.95);
+    o.layers.set(tr ? 1 : 0); if (tr && o.visible) nTr++;
+    if (shadowKey) { o.castShadow = !tr; o.receiveShadow = true; if (m && !m.clipShadows) { m.clipShadows = true; m.needsUpdate = true; } } });
+  if (shadowKey) { const touch = shadowKey.shadow.mapSize.x < 2048; renderer.shadowMap.autoUpdate = false; if (!touch || (shadowTick++ % 2) === 0) renderer.shadowMap.needsUpdate = true; }
+  const pl = CLIP[0];
+  if (!pl) { camera.layers.enableAll(); renderer.render(scene, camera); return; }
+  camera.layers.set(0); renderer.render(scene, camera);
+  const bg = scene.background, ac = renderer.autoClear; scene.background = null; renderer.autoClear = false;
+  scene.overrideMaterial = STB; renderer.render(scene, camera);
+  scene.overrideMaterial = STF; renderer.render(scene, camera);
+  scene.overrideMaterial = null;
+  capQuad.position.copy(pl.normal).multiplyScalar(-pl.constant); capQuad.lookAt(capQuad.position.clone().add(pl.normal)); capQuad.updateMatrixWorld();
+  renderer.render(capScene, camera);
+  renderer.clearStencil();
+  if (nTr) { camera.layers.set(1); renderer.render(scene, camera); }
+  camera.layers.enableAll(); scene.background = bg; renderer.autoClear = ac;
 }
