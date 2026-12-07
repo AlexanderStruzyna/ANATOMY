@@ -2,7 +2,7 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=10';
+import {OrbitControls} from './OrbitControls.js?v=13';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
@@ -81,7 +81,7 @@ export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], 
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=10').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=13').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -110,7 +110,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=10')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=10')).unpackMesh('ns.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=13')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('ns.bin?v=10'); if (!res.ok) res = null; } catch (e) { res = null; }

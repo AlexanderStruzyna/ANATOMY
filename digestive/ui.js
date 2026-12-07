@@ -1,15 +1,15 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=11';
-import {INFO} from './parts.js?v=11';
-import {CASES, GROUPS, caseById} from './cases.js?v=11';
-import {TX, DEV} from './tx.js?v=11';
-import {IMG} from './images.js?v=11';
-import {initTreat} from './treat.js?v=11';
-import {initQuiz} from './quiz.js?v=11';
-import {DEPTH} from './casedepth.js?v=11';
-import {wallPanel, SEG_OF} from './wall.js?v=11';
-import {initTimeline} from './timeline.js?v=11';
+import * as C from './core.js?v=14';
+import {INFO} from './parts.js?v=14';
+import {CASES, GROUPS, caseById} from './cases.js?v=14';
+import {TX, DEV} from './tx.js?v=14';
+import {IMG} from './images.js?v=14';
+import {initTreat} from './treat.js?v=14';
+import {initQuiz} from './quiz.js?v=14';
+import {DEPTH} from './casedepth.js?v=14';
+import {wallPanel, SEG_OF} from './wall.js?v=14';
+import {initTimeline} from './timeline.js?v=14';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -464,6 +464,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=11').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=14').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

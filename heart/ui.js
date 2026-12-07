@@ -1,22 +1,22 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=30';
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=30';
-import {RX, DX} from './explain.js?v=30';
-import {SCEN, GROUPS} from './scen.js?v=30';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=33';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=33';
+import {RX, DX} from './explain.js?v=33';
+import {SCEN, GROUPS} from './scen.js?v=33';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=30';
-import * as DV2 from './devices2.js?v=30';
-import * as FLOW from './flow.js?v=30';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=30';
-import {IMG} from './images.js?v=30';
-import {STUDY} from './study.js?v=30';
-import * as L3 from './leads3d.js?v=30';
-import {PEARL, together} from './pearls.js?v=30';
-import {LEADDIR, leadOf} from './rhythm.js?v=30';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=30';
-import * as CL from './clot.js?v=30';
-import * as HS from './sounds.js?v=30';
+import * as EX from './extras.js?v=33';
+import * as DV2 from './devices2.js?v=33';
+import * as FLOW from './flow.js?v=33';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=33';
+import {IMG} from './images.js?v=33';
+import {STUDY} from './study.js?v=33';
+import * as L3 from './leads3d.js?v=33';
+import {PEARL, together} from './pearls.js?v=33';
+import {LEADDIR, leadOf} from './rhythm.js?v=33';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=33';
+import * as CL from './clot.js?v=33';
+import * as HS from './sounds.js?v=33';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -84,7 +84,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=30').then(m => m.on('error', showErr));
+import('./core.js?v=33').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');

@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D meshes, materials, layers, picking, camera views, X-ray and cutaway.
 // Designed to extend to other body systems later: each part has a system category (c) and layers are data driven.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=30';
+import {OrbitControls} from './OrbitControls.js?v=32';
 export {THREE};
 
 export const LAYERS = [
@@ -103,13 +103,13 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=30')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=30')).unpackMesh('body.mpk?v=1', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=32')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2);
-      const b64 = (await import('./body.js?v=24')).default; onProgress(0.6);
+      const b64 = (await import('./body.js?v=32')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
       res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
     }
@@ -143,7 +143,7 @@ export async function load(onProgress) {
   }
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const b64 = (await import('./tendon.js?v=30')).default;
+    const b64 = (await import('./tendon.js?v=32')).default;
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -156,7 +156,7 @@ export async function load(onProgress) {
 
 export function build(canvas) {
   renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=30').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=32').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;

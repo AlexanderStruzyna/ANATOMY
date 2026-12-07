@@ -5,7 +5,7 @@
 // Study mode: instant feedback with the rationale and why the chosen option is wrong. Exam mode: no feedback until the
 // end, optional timer. Score by topic, retry missed, review weak topics, and progress remembered on this device.
 // Correct answers are dealt round-robin across A–D so every letter is used equally.
-// Script tag: <script src="examx.js?v=13" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
+// Script tag: <script src="examx.js?v=15" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
 //   banks: comma list of url:format. Formats: arr [t,q,[c,w,w,w],why,{i:why}] (export BANK); qb {t,q,a,why} (export QB);
 //   msk {tr,r,q,a:[c,why],w:[[o,why]]} (export BANK); ns [t,q,c,[[w,why]],why] (export BANK, export TOPICS);
 //   @brain = the brain simulator's globals QB and CASES2.  pane: CSS selector of an existing quiz pane to add a launcher to.

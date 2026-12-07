@@ -6,7 +6,7 @@
 import {MeshoptEncoder as E} from 'meshoptimizer';
 import fs from 'fs'; import zlib from 'zlib'; import path from 'path'; import url from 'url';
 const here = path.dirname(url.fileURLToPath(import.meta.url));
-const DROP = 2;
+const DROP = +(process.env.DROP ?? 0);
 if (process.argv[2] === '--lib') {
   const dec = fs.readFileSync(path.join(here, 'node_modules/meshoptimizer/meshopt_decoder.mjs'), 'utf8').replace(/export \{ MeshoptDecoder \};\s*$/, '');
   fs.writeFileSync(path.join(here, 'meshpack.js'), dec + fs.readFileSync(path.join(here, 'meshpack-src.js'), 'utf8'));

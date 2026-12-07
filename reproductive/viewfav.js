@@ -4,7 +4,7 @@
    Pins are saved per simulator and per row on this device. The original buttons stay where they are and keep
    their own click code: this file only hides or shows them, so nothing about how a view works changes.
    Copy this file into each sim folder and load it after the page scripts:
-   <script src="viewfav.js?v=1" data-sim="lungs" defer></script>                                             */
+   <script src="viewfav.js?v=15" data-sim="lungs" defer></script>                                             */
 (() => {
   if (window.__viewfav) return; window.__viewfav = 1;
   const me = document.currentScript;

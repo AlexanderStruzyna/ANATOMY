@@ -1,7 +1,7 @@
 // Deepest zoom: a live cell close-up for each part of the nephron. Ions, glucose and water stream through each
 // transporter; drug chips block the transporter they act on and hormone chips turn transporters up, with the clinical
 // result written underneath. Two special views: the glomerular filtration barrier and the juxtaglomerular apparatus.
-import {DRUG} from './drugs.js?v=11';
+import {DRUG} from './drugs.js?v=13';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const Y = '#ffd166', K = '#b7e4a0', CL = '#9fd0ff', H2O = '#4aa8ff', GLU = '#ff9ff3', HC = '#f4a6c6', CA = '#ffffff', MG = '#c3a6ff', HP = '#ff7a6a', PH = '#a0e0c0', UR = '#e0c080', DR = '#d9b0ff';
 // transporter: id, n (label), s side a|b|p (apical, basolateral, paracellular), y (0..1 down the cell), f flux [[symbol, colour, dir]]
