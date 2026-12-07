@@ -2,9 +2,9 @@
 // A search box finds any treatment in the catalogue, not only the buttons offered.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=14';
-import {TX, TX_CATS} from './tx.js?v=14';
-import {CASES, caseById} from './cases.js?v=14';
+import * as C from './core.js?v=15';
+import {TX, TX_CATS} from './tx.js?v=15';
+import {CASES, caseById} from './cases.js?v=15';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };

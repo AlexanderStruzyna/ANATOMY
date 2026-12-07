@@ -1,8 +1,8 @@
 // Ventilator console: a pop-up that looks and works like a bedside ventilator. Screen (waveforms or loops), mode keys,
 // and rotary dials you turn by dragging (up/right = more), the mouse wheel, or the small − / + keys.
 // Off the ventilator it shows the oxygen device in use with its own dials.
-import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=17';
-import {drawVent, VSCR} from './monitor.js?v=17';
+import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=19';
+import {drawVent, VSCR} from './monitor.js?v=19';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));

@@ -1,7 +1,7 @@
 // Ventilator planning: the patient's body size (sex, height, weight -> predicted body weight), the reason for intubation
 // (which sets the starting ventilator settings and what to watch), and a live "how to adjust" guide that reads the
 // gas, pressures and monitor and says what to change and why, with one-tap adjustments.
-import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=17';
+import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=19';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));

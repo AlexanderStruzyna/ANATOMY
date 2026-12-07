@@ -1,6 +1,6 @@
 // Up-and-down travel rail on the right edge of the 3D view.
 // Body level: jump between regions (adrenals to urethra) or hold ▲/▼ to glide. Other levels: ▲/▼ pan the view up or down.
-import * as C from './core.js?v=12';
+import * as C from './core.js?v=13';
 const {THREE, S} = C;
 const STOPS = [
   {n:'Adrenals', s:'Adr', y:110.5, d:26, k:'adrR'},

@@ -1,13 +1,13 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=11';
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=11';
-import {AXES, axisByKey} from './axes.js?v=11';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=11';
-import {TX, TX_CATS} from './tx.js?v=11';
-import {QB} from './qbank.js?v=11';
-import {IMG, GIMG} from './images.js?v=11';
-import {FX, mergeFX} from './casefx.js?v=11';
+import * as C from './core.js?v=13';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=13';
+import {AXES, axisByKey} from './axes.js?v=13';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=13';
+import {TX, TX_CATS} from './tx.js?v=13';
+import {QB} from './qbank.js?v=13';
+import {IMG, GIMG} from './images.js?v=13';
+import {FX, mergeFX} from './casefx.js?v=13';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

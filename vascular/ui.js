@@ -1,18 +1,18 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=14';
-import {INFO, infoFor} from './info.js?v=14';
-import {CASES, GROUPS, caseById} from './cases.js?v=14';
+import * as C from './core.js?v=16';
+import {INFO, infoFor} from './info.js?v=16';
+import {CASES, GROUPS, caseById} from './cases.js?v=16';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=14';
-import {drawXsec, stopXsec} from './xsec.js?v=14';
-import {playDoppler, dopplerKind} from './audio.js?v=14';
-import {initTreat} from './treat.js?v=14';
-import {initQuiz} from './quiz.js?v=14';
-import {partInfo} from './parts.js?v=14';
-import {IMG, IMGV} from './images.js?v=14';
+import {DEV, DEV_GROUPS} from './devices.js?v=16';
+import {drawXsec, stopXsec} from './xsec.js?v=16';
+import {playDoppler, dopplerKind} from './audio.js?v=16';
+import {initTreat} from './treat.js?v=16';
+import {initQuiz} from './quiz.js?v=16';
+import {partInfo} from './parts.js?v=16';
+import {IMG, IMGV} from './images.js?v=16';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
