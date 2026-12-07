@@ -1,4 +1,4 @@
-import {MORE} from './cases2.js?v=11';
+import {MORE} from './cases2.js?v=12';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;
 // org = liver/pancreas/gallbladder/spleen look; les = lesions; asc = ascites 0..1; jaund = jaundice 0..1; dev = devices),

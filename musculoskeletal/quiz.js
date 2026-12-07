@@ -1,12 +1,12 @@
 // Quiz mode: questions in four tracks (anatomy, pathophysiology, bedside care, acute care), built from the 212 scenarios, the
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
-import * as C from './core.js?v=30';
-import * as FX from './fx.js?v=30';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=30';
-import {INFO} from './anatomy.js?v=30';
-import {STRUCT} from './struct.js?v=30';
-import {BANK} from './quizbank.js?v=30';
+import * as C from './core.js?v=31';
+import * as FX from './fx.js?v=31';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=31';
+import {INFO} from './anatomy.js?v=31';
+import {STRUCT} from './struct.js?v=31';
+import {BANK} from './quizbank.js?v=31';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Bedside care', crit:'Acute care and management'};

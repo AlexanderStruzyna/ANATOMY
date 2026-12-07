@@ -1,7 +1,7 @@
 // Body map: a small skeleton outline in the corner of the 3D view with a frame showing what is on screen.
 // Tap or drag on it to slide the view up and down (and across) the body without zooming out.
 // Arrow keys do the same: Up and Down move along the body, Left and Right move across, + and - zoom.
-import * as C from './core.js?v=30';
+import * as C from './core.js?v=31';
 const {THREE} = C;
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';

@@ -405,7 +405,7 @@ const RN=REG.length;
 /* ---------- renderer ---------- */
 const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:false});
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));import('./perf.js?v=1').then(function(m){m.tune(renderer)}).catch(function(){});renderer.localClippingEnabled=true;
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));import('./perf.js?v=2').then(function(m){m.tune(renderer)}).catch(function(){});renderer.localClippingEnabled=true;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0e13);
 const camera=new THREE.PerspectiveCamera(34,1,0.1,300);
 scene.add(new THREE.HemisphereLight(0xe8eeff,0x2a1c1c,0.38));

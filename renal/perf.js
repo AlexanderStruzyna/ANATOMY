@@ -1,30 +1,43 @@
-// Adaptive sharpness for the 3D view (shared by every simulator; copy of tools/perf.js).
-// Phones and tablets draw at most 1.5 pixels per CSS pixel (2 on computers), and at most ~2.5 (touch) / 4 megapixels. While the page runs, the frame rate is watched:
-// below ~40 fps the drawing resolution steps down (to 0.6 at the lowest), above ~55 fps it steps back up.
-// Software graphics (no GPU) starts at 1. Nothing else about the scene changes.
-export function tune(renderer) {
+// Sharpness of the 3D view (shared by every simulator; copy of tools/perf.js).
+// The view is drawn at the screen's full sharpness (up to 2 pixels per CSS pixel, the same as before 2026-12-05).
+// Only while a finger or mouse is moving the model, and only if the device then falls under ~30 fps, the drawing
+// is made a little softer (never below 75% of full, never below 1); the moment the model is let go it is sharp again,
+// so still pictures, CT and slice views are always drawn at full quality.
+// Big tablets keep a safety cap of ~5 megapixels (a 2x iPad Pro canvas can run Safari out of memory).
+// Software graphics (no GPU) draws at 1. tune(renderer, onChange): onChange is called after the sharpness changes,
+// for views that only redraw on demand.
+export function tune(renderer, onChange) {
   if (!renderer || renderer.__tuned) return; renderer.__tuned = true;
   const dpr = window.devicePixelRatio || 1, coarse = matchMedia('(pointer: coarse)').matches;
   let soft = false;
   try { const gl = renderer.getContext(), ri = gl.getExtension('WEBGL_debug_renderer_info');
     soft = /swiftshader|llvmpipe|software|basic render/i.test(ri ? gl.getParameter(ri.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) {}
-  // also cap the total drawing size (tablets have big screens and little memory: a 2x iPad canvas with antialiasing
-  // can take hundreds of MB of graphics memory and make Safari reload the page)
-  const area = Math.max(1, innerWidth * innerHeight), cap = Math.sqrt((coarse ? 2.5e6 : 4e6) / area);
-  const max = Math.max(0.75, Math.min(dpr, coarse ? 1.5 : 2, soft ? 1 : 9, cap)), min = Math.min(0.6, max);
-  let pr = max; renderer.setPixelRatio(pr);
-  let last = 0, n = 0, acc = 0, good = 0;
+  const full = () => {
+    const area = Math.max(1, innerWidth * innerHeight), cap = coarse ? Math.sqrt(5e6 / area) : 9;
+    return Math.max(1, Math.min(dpr, 2, soft ? 1 : 9, cap));
+  };
+  let max = full(), pr = max;
+  const set = v => { if (Math.abs(v - renderer.getPixelRatio()) < 0.01) return; renderer.setPixelRatio(v); if (onChange) try { onChange(v); } catch (e) {} };
+  set(pr);
+  addEventListener('resize', () => { max = full(); if (!moving) { pr = max; set(pr); } });
+  // interaction tracking: lower only while the model is being moved
+  const el = renderer.domElement; let moving = false, idleT = 0;
+  const start = () => { moving = true; clearTimeout(idleT); };
+  const stop = () => { clearTimeout(idleT); idleT = setTimeout(() => { moving = false; acc = n = 0; if (pr !== max) { pr = max; set(pr); } }, 250); };
+  el.addEventListener('pointerdown', start, {passive: true});
+  addEventListener('pointerup', stop, {passive: true}); addEventListener('pointercancel', stop, {passive: true});
+  el.addEventListener('wheel', () => { start(); stop(); }, {passive: true});
+  const min = Math.max(1, max * 0.75);
+  let last = 0, n = 0, acc = 0;
   function frame(t) {
     requestAnimationFrame(frame);
-    if (document.hidden) { last = 0; return; }
-    if (last) { const dt = t - last; if (dt < 2000) { acc += dt; n++; } }
+    if (document.hidden || !moving) { last = 0; return; }
+    if (last) { const dt = t - last; if (dt < 1000) { acc += dt; n++; } }
     last = t;
-    if (acc < 1500) return;
+    if (acc < 800) return;
     const fps = n * 1000 / acc; acc = n = 0;
-    if (fps < 40 && pr > min) { pr = Math.max(min, pr * 0.8); renderer.setPixelRatio(pr); good = 0; }
-    else if (fps > 55 && pr < max) { if (++good >= 2) { pr = Math.min(max, pr * 1.2); renderer.setPixelRatio(pr); good = 0; } }
-    else good = 0;
+    if (fps < 30 && pr > min) { pr = Math.max(min, pr * 0.85); set(pr); }
   }
   requestAnimationFrame(frame);
-  window.__perf = { get pr() { return pr; }, max, min, soft };
+  window.__perf = { get pr() { return pr; }, get max() { return max; }, min, soft };
 }
