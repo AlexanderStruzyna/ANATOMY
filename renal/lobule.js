@@ -2,7 +2,7 @@
 // single nephron. Shows the cortical labyrinth and medullary rays, outer and inner medulla, papilla with the area
 // cribrosa and its minor calyx, the vessels (interlobar -> arcuate -> interlobular -> afferent -> glomeruli; vasa recta),
 // a superficial (short-loop) and a juxtamedullary (long-loop) nephron, and collecting ducts merging into papillary ducts.
-import {THREE, S, G, on} from './core.js?v=10';
+import {THREE, S, G, on} from './core.js?v=11';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 export const L = {labels:[], built:false, parts:[]};
 const tube = (pts, r, n = 64) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), n, r, 10, false);

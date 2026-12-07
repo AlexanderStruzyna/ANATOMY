@@ -155,6 +155,32 @@ body.case #clock{display:block}
 @media (max-width:520px){#travel{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#travel::-webkit-scrollbar{display:none}#travel .btn,#travel select{flex:none}#travel select{max-width:170px}#travel input[type=range]{min-width:120px}}
 body.full #travel{flex-wrap:nowrap;overflow-x:auto}
 body.full #simnav{position:absolute;top:auto;bottom:96px;right:10px;z-index:7}
+
+/* up/down travel rail */
+#rail{position:absolute;right:8px;top:calc(50% - 18px);transform:translateY(-50%);max-height:calc(100% - 70px);z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+#rail>*{pointer-events:auto}
+#rail .rb{width:36px;height:34px;border-radius:10px;background:rgba(8,12,16,.86);border:1px solid #3a5566;color:#e6eef4;font-size:16px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#rail .rb:active{background:#2bc4e0;color:#04161c}
+#rail .rt{height:24px;width:36px;font-size:12px}
+#rail .rs{display:none;flex-direction:column;align-items:flex-end;gap:3px;border-right:3px solid #2a4452;padding-right:6px;margin-right:16px}
+#rail.body .rs{display:flex}#rail.body.nolist .rs .full{display:none}#rail:not(.nolist) .rs .sh{display:none}
+#rail .rst{background:rgba(8,12,16,.8);border:1px solid #2c4250;color:#cfe3ee;border-radius:7px;padding:1px 7px;font-size:11.5px;cursor:pointer;white-space:nowrap;min-height:22px}
+#rail .rst.on{background:#2bc4e0;color:#04161c;border-color:#2bc4e0;font-weight:700}
+#rail:not(.body) .rt{display:none}
+@media (max-width:640px){#rail{right:6px}#rail .rb{width:34px;height:32px}#rail .rst{font-size:11px;padding:2px 6px;min-height:24px}#rail .rs{margin-right:14px}}
+/* vitals toggle and lab tiles */
+body.novit #monbox,body.novit #labs{display:none}
+.monx,.monq{position:absolute;bottom:5px;z-index:4;background:rgba(8,12,16,.85);border:1px solid #3a5566;color:#cfe3ee;border-radius:8px;font-size:11.5px;padding:2px 8px;cursor:pointer}
+.monx{right:6px}.monq{right:108px}
+#labs button{background:#0b141a;border:1px solid #1a2c36;border-radius:7px;padding:2px 5px;line-height:1.15;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+#labs button:hover{border-color:#3a6a80}
+#labs b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums}#labs b em{font-style:normal;font-size:10px;margin-left:2px}
+#labs small{display:block;font-size:9.5px;color:#6f8794;font-variant-numeric:tabular-nums}
+#labs .hi b{color:#ff8a7a}#labs .lo b{color:#8ac8ff}#labs button.crit{border-color:#c0402a;background:#2c1412}
+.labnow{background:#0b141a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}.labnow b{font-size:24px}.labnow span{font-weight:700;margin-left:6px}
+.labnow.high b,.labnow.high span{color:#ff8a7a}.labnow.low b,.labnow.low span{color:#8ac8ff}.labnow.normal span{color:var(--ok)}
+#popI h4{margin:10px 0 2px;font-size:13.5px}#popI details{margin:6px 0;background:#0b141a;border:1px solid var(--line);border-radius:8px;padding:4px 8px}#popI summary{cursor:pointer;font-weight:600}
+ul.lc{margin:4px 0 2px 16px;padding:0}ul.lc li{margin:2px 0;font-size:13.5px}
 </style></head>
 <body>
 <header><h1>Kidney and urinary simulator</h1><p>From the retroperitoneum to the nephron: AKI, electrolytes, acid-base, dialysis. Teaching model, not for clinical decisions.</p></header>
@@ -198,14 +224,14 @@ body.full #simnav{position:absolute;top:auto;bottom:96px;right:10px;z-index:7}
 <div class="pop" id="popG" data-side="left"><div class="eh"><span class="et">Stop guide</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popD" data-side="mid"><div class="eh"><span class="et">Drugs</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popC" data-side="mid"><div class="eh"><span class="et">Cell close-up</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script type="module" src="ui.js?v=10"></script>
-<script src="nav.js?v=12" defer></script>
-<script src="components.js?v=1" defer></script>
-<script src="partsimg.js?v=1" defer></script>
-<script src="partsreuse.js?v=1" defer></script>
-<script src="organparts.js?v=1" defer></script>
-<script src="qx.js?v=1" defer></script>
-<script src="exampics.js?v=1" defer></script>
-<script src="examx.js?v=1" data-sim="renal" data-name="Kidney and urinary" data-banks="qbank.js?v=10:arr" data-pane="#p-quiz" defer></script>
+<script type="module" src="ui.js?v=11"></script>
+<script src="nav.js?v=11" defer></script>
+<script src="components.js?v=11" defer></script>
+<script src="partsimg.js?v=11" defer></script>
+<script src="partsreuse.js?v=11" defer></script>
+<script src="organparts.js?v=11" defer></script>
+<script src="qx.js?v=11" defer></script>
+<script src="exampics.js?v=11" defer></script>
+<script src="examx.js?v=11" data-sim="renal" data-name="Kidney and urinary" data-banks="qbank.js?v=10:arr" data-pane="#p-quiz" defer></script>
 <script src="viewfav.js?v=1" data-sim="renal" defer></script>
 </body></html>

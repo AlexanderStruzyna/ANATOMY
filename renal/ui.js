@@ -1,23 +1,25 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=10';
-import {buildNephron, setNephState, N} from './nephron.js?v=10';
-import {buildLobule, L as LOB} from './lobule.js?v=10';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=10';
+import * as C from './core.js?v=11';
+import {buildNephron, setNephState, N} from './nephron.js?v=11';
+import {buildLobule, L as LOB} from './lobule.js?v=11';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=11';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=10';
-import {buildPins, KP} from './kpins.js?v=10';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=10';
-import {CASES, GROUPS, caseById} from './cases.js?v=10';
-import {INFO, infoKey, cellSVG} from './info.js?v=10';
-import {IMG, imgFig} from './images.js?v=10';
-import {initTreat} from './treat.js?v=10';
-import {initQuiz} from './quiz.js?v=10';
-import {initDial} from './dial.js?v=10';
+import {openCell, CELLS} from './cell.js?v=11';
+import {buildPins, KP} from './kpins.js?v=11';
+import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=11';
+import {CASES, GROUPS, caseById} from './cases.js?v=11';
+import {INFO, infoKey, cellSVG} from './info.js?v=11';
+import {IMG, imgFig} from './images.js?v=11';
+import {initRail} from './rail.js?v=11';
+import {LABINFO} from './labinfo.js?v=11';
+import {initTreat} from './treat.js?v=11';
+import {initQuiz} from './quiz.js?v=11';
+import {initDial} from './dial.js?v=11';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -32,7 +34,7 @@ addEventListener('unhandledrejection', e => { const b = $('#err'); b.style.displ
 C.init(stage);
 reset({});
 C.load(f => { $('#lbar').style.width = Math.round(f * 100) + '%'; }).then(() => {
-  buildNephron(); buildLobule(); buildPins(); initTravel({popup, showInfo}); $('#load').remove();
+  buildNephron(); buildLobule(); buildPins(); initTravel({popup, showInfo}); initRail(stage); initVitals(); $('#load').remove();
   buildLevels(); buildTools(); buildExplore(); buildCases(); buildLabsPane(); initDial(UI); initTreat(UI); initQuiz(); buildAbout();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case'));
@@ -60,6 +62,7 @@ C.on('level', l => {
 function tool(label, on, fn, title) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = label; b.setAttribute('aria-pressed', !!on); if (title) b.title = title; b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); fn(v); }; return b; }
 function buildTools() {
   const t = $('#tools'); if (!t) return; t.innerHTML = '';
+  t.appendChild(tool('❤ Vitals', !document.body.classList.contains('novit'), v => setVitals(v), 'Show or hide the monitor and the lab tiles under the 3D view'));
   t.appendChild(tool('Labels', UI.labels, v => { UI.labels = v; }));
   if (S.level === 'body') {
     t.appendChild(tool('🔍 Isolate', S.isoOn !== false, v => { S.isoOn = v; if (v) C.refocus(); else { S.lastFocus = S.focus?.src; C.setFocus(null, {outline:S.lastFocus?.[1]?.outline || []}); } }, 'Case views and "On its own" show the affected organs by themselves with a glowing outline; turn off to see everything'));
@@ -332,7 +335,7 @@ $('#look .x').onclick = () => $('#look').classList.remove('on');
 // ---------------- physiology clock, monitor and lab strip ----------------
 let acc = 0, labT = 0;
 const LABS = [['na', 'Na', 135, 145, 0], ['k', 'K', 3.5, 5.0, 1], ['cl', 'Cl', 98, 107, 0], ['hco3', 'HCO₃', 22, 28, 0], ['bun', 'BUN', 7, 20, 0], ['cr', 'Creat', 0.6, 1.2, 1], ['glu', 'Gluc', 70, 140, 0],
-  ['ag', 'Gap', 4, 12, 0], ['ph', 'pH', 7.35, 7.45, 2], ['pco2', 'PaCO₂', 35, 45, 0], ['ca', 'Ca', 8.5, 10.5, 1], ['phos', 'Phos', 2.5, 4.5, 1], ['lac', 'Lact', 0, 2, 1], ['osm', 'Osm', 275, 295, 0], ['uo', 'Urine/h', 30, 400, 0], ['gfr', 'GFR', 60, 200, 0]];
+  ['ag', 'Gap', 4, 12, 0], ['ph', 'pH', 7.35, 7.45, 2], ['pco2', 'PaCO₂', 35, 45, 0], ['ca', 'Ca', 8.5, 10.5, 1], ['phos', 'Phos', 2.5, 4.5, 1], ['mg', 'Mg', 1.7, 2.4, 1], ['alb', 'Alb', 3.5, 5.0, 1], ['hgb', 'Hgb', 12, 17.5, 1], ['lac', 'Lact', 0, 2, 1], ['osm', 'Osm', 275, 295, 0], ['uo', 'Urine/h', 30, 400, 0], ['gfr', 'GFR', 60, 200, 0]];
 const CRIT = {k:[2.8, 6.5], na:[120, 160], ph:[7.15, 7.6], hco3:[10, 40], ca:[7, 13], glu:[50, 400], lac:[0, 4]};
 C.on('frame', dt => {
   if (UI.caseId && UI.running && !UI.paused) { acc += dt * UI.rate; while (acc >= 1) { step(1); acc -= 1; } }
@@ -340,14 +343,52 @@ C.on('frame', dt => {
   if ((labT += dt) > 0.5) { labT = 0; labStrip(); clock(); }
 });
 function labStrip() {
+  if (document.body.classList.contains('novit')) return;
   $('#labs').innerHTML = LABS.map(([k, n, lo, hi, d]) => {
     const v = P[k]; if (v == null || isNaN(v)) return '';
     const cls = v > hi ? 'hi' : v < lo ? 'lo' : ''; const cr = CRIT[k] && (v < CRIT[k][0] || v > CRIT[k][1]) ? ' crit' : '';
-    return `<div class="${cls}${cr}" title="${n}: normal ${lo}-${hi}"><span>${n}</span><b>${v.toFixed(d)}</b></div>`;
+    const arr = cls === 'hi' ? '▲' : cls === 'lo' ? '▼' : '';
+    const rng = k === 'uo' ? '≥30' : k === 'gfr' ? '>60' : k === 'lac' ? '<2' : `${lo}–${hi}`;
+    return `<button type="button" class="${cls}${cr}" data-lab="${k}" title="${n}: normal ${rng}. Tap for what it means"><span>${n}</span><b>${v.toFixed(d)}${arr ? `<em>${arr}</em>` : ''}</b><small>${rng}</small></button>`;
   }).join('');
   const al = $('#alarm'); const st = ECG.state();
   const msg = st === 'sine' || st === 'wide' ? 'HYPERKALAEMIA: ' + ECG.label[st] : P.k < 2.8 ? 'Low K ' + P.k.toFixed(1) : P.map < 60 ? 'MAP ' + Math.round(P.map) : P.uo < 20 && UI.caseId ? 'Oliguria' : P.ph < 7.15 ? 'pH ' + P.ph.toFixed(2) : P.na < 120 ? 'Na ' + P.na.toFixed(0) : '';
   al.textContent = msg; al.className = msg ? 'on ' + (/HYPERK|MAP|pH/.test(msg) ? 'hi' : 'med') : '';
+}
+// ---------------- lab cards and vitals toggle ----------------
+function labCard(k) {
+  const L = LABINFO[k], row = LABS.find(r => r[0] === k); if (!L || !row) return;
+  const [, , lo, hi, d] = row, v = P[k];
+  const st = v == null || isNaN(v) ? '' : v > hi ? 'high' : v < lo ? 'low' : 'normal';
+  const eb = popup('popI', L.n);
+  const li = a => `<ul class="lc">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  eb.innerHTML = `<div class="labnow ${st}"><b>${v == null || isNaN(v) ? '–' : v.toFixed(d)}</b> ${esc(L.u)} <span>${st === 'normal' ? 'in range' : st ? (st === 'high' ? '▲ high' : '▼ low') : ''}</span><div class="small">Normal: ${esc(L.r)}${L.u ? ' ' + esc(L.u) : ''}</div></div>
+    <p>${esc(L.what)}</p>
+    <h4>📥 Where it comes from</h4><p>${esc(L.inn)}</p>
+    <h4>🫘 How the kidney handles it</h4><p>${esc(L.out)}</p>
+    <details ${st === 'high' ? 'open' : ''}><summary>▲ What pushes it up</summary>${li(L.hi)}</details>
+    <details ${st === 'low' ? 'open' : ''}><summary>▼ What pushes it down</summary>${li(L.lo)}</details>
+    <h4>🩺 What you see</h4><p>${esc(L.sx)}</p>
+    <div class="tb">💡 ${esc(L.tip)}</div>
+    <div class="bar" style="margin-top:8px"><button class="btn sm" data-labs>All lab cards</button></div>`;
+  eb.querySelector('[data-labs]').onclick = () => labIndex();
+  eb.scrollTop = 0;
+}
+function labIndex() {
+  const eb = popup('popI', 'Lab tiles: what each one means');
+  eb.innerHTML = `<p class="small">The tiles under the monitor are the current patient's blood results, updating live as a case runs. Each tile shows the normal range underneath. Red ▲ is above normal, blue ▼ below, a red box is dangerous. Tap any one for how it is absorbed, how the kidney handles it and what shifts it.</p><div class="chips">${LABS.filter(r => LABINFO[r[0]]).map(r => `<button class="btn" data-l="${r[0]}">${r[1]}</button>`).join('')}</div>`;
+  eb.querySelectorAll('[data-l]').forEach(b => b.onclick = () => labCard(b.dataset.l));
+}
+$('#labs').addEventListener('click', e => { const b = e.target.closest('[data-lab]'); if (b) labCard(b.dataset.lab); });
+function setVitals(v) {
+  document.body.classList.toggle('novit', !v); localStorage.setItem('renal.vitals', v ? '1' : '0');
+  for (const b of $$('#tools .btn')) if (/Vitals/.test(b.textContent)) b.setAttribute('aria-pressed', v);
+  if (v) labStrip(); dispatchEvent(new Event('resize'));
+}
+function initVitals() {
+  const box = $('#monbox'); const x = document.createElement('button'); x.className = 'monx'; x.textContent = '✕ Hide vitals'; x.setAttribute('aria-label', 'Hide the vitals monitor and lab tiles'); x.onclick = () => setVitals(false); box.appendChild(x);
+  const lab = document.createElement('button'); lab.className = 'monq'; lab.textContent = 'ⓘ Labs'; lab.title = 'What the lab tiles mean'; lab.onclick = () => labIndex(); box.appendChild(lab);
+  if (localStorage.getItem('renal.vitals') === '0') setVitals(false);
 }
 function clock() { const h = Math.floor(P.t / 60), m = Math.floor(P.t % 60); $('#clock').textContent = `⏱ ${h}h ${String(m).padStart(2, '0')}m · ${Math.round(P.cum)} mL urine`; }
 
