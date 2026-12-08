@@ -1,22 +1,22 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=34';
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=33';
-import {RX, DX} from './explain.js?v=33';
-import {SCEN, GROUPS} from './scen.js?v=33';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=34';
+import {RX, DX} from './explain.js?v=34';
+import {SCEN, GROUPS} from './scen.js?v=34';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
 import * as EX from './extras.js?v=34';
 import * as DV2 from './devices2.js?v=34';
 import * as FLOW from './flow.js?v=34';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=33';
-import {IMG} from './images.js?v=33';
-import {STUDY} from './study.js?v=33';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=34';
+import {IMG} from './images.js?v=34';
+import {STUDY} from './study.js?v=34';
 import * as L3 from './leads3d.js?v=34';
-import {PEARL, together} from './pearls.js?v=33';
-import {LEADDIR, leadOf} from './rhythm.js?v=33';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=33';
+import {PEARL, together} from './pearls.js?v=34';
+import {LEADDIR, leadOf} from './rhythm.js?v=34';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=34';
 import * as CL from './clot.js?v=34';
-import * as HS from './sounds.js?v=33';
+import * as HS from './sounds.js?v=34';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -99,6 +99,16 @@ import('./core.js?v=34').then(m => m.on('error', showErr));
   const mm = $('#monmode'), setMon = m => { if (!['full', 'ecg', 'num'].includes(m)) m = 'full'; mm.value = m; document.body.classList.toggle('mon-ecg', m === 'ecg'); document.body.classList.toggle('mon-num', m === 'num'); mon.setMode(m); try { localStorage.setItem('heart.monmode', m); } catch (e) {} };
   mm.onchange = () => { setMon(mm.value); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); };
   let m0 = 'full'; try { m0 = localStorage.getItem('heart.monmode') || 'full'; } catch (e) {} setMon(m0);
+  // Hide / Bigger for the vitals monitor (remembered on this device)
+  const mbig = $('#mbig'), mhide = $('#mhide'), monFit = () => { mon.resize(); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); };
+  const setSize = z => { if (!['norm', 'big', 'hide'].includes(z)) z = 'norm';
+    document.body.classList.toggle('mon-big', z === 'big'); document.body.classList.toggle('mon-hide', z === 'hide');
+    mbig.setAttribute('aria-pressed', z === 'big'); mbig.innerHTML = z === 'big' ? '⤡<span class="bt"> Smaller</span>' : '⤢<span class="bt"> Bigger</span>'; mbig.title = z === 'big' ? 'Back to the normal monitor size' : 'Make the monitor bigger';
+    mhide.setAttribute('aria-pressed', z === 'hide'); mhide.innerHTML = z === 'hide' ? '▴<span class="bt"> Show vitals</span>' : '▾<span class="bt"> Hide</span>'; mhide.title = z === 'hide' ? 'Show the vitals monitor again' : 'Hide the vitals monitor';
+    try { localStorage.setItem('heart.monsize', z); } catch (e) {} };
+  let msz = 'norm'; try { msz = localStorage.getItem('heart.monsize') || 'norm'; } catch (e) {} setSize(msz);
+  mbig.onclick = () => { setSize(document.body.classList.contains('mon-big') ? 'norm' : 'big'); monFit(); };
+  mhide.onclick = () => { setSize(document.body.classList.contains('mon-hide') ? 'norm' : 'hide'); monFit(); };
   $('#b12').onclick = open12; $('#m12 .x').onclick = () => $('#m12').classList.remove('on'); 
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); });
   setupPick();
@@ -1599,7 +1609,7 @@ window.__hs = {HS, listenOpen, listenClose, listenSite};
 // so move the switcher out to float over the heart view while those modes are on, and back again afterwards
 function simnavHome() {
   const nav = document.getElementById('simnav'), hd = document.querySelector('body > header'); if (!nav || !hd) return;
-  const away = /\b(big|full|solo|drawer)\b/.test(document.body.className);
+  const away = ['big', 'full', 'solo', 'drawer'].some(c => document.body.classList.contains(c));
   if (away && nav.parentElement !== document.body) document.body.append(nav);
   if (!away && nav.parentElement === document.body && !nav.classList.contains('float')) hd.append(nav);
 }

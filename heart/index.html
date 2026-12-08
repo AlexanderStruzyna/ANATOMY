@@ -39,9 +39,9 @@ header p{margin:0;color:var(--mute);font-size:14px}
 .bar .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
 #cutrow{display:none;align-items:center;gap:8px;font-size:14px;color:var(--mute)}#cutrow.on{display:flex}
 #cutrow input{flex:1;accent-color:var(--acc)}
-.mon{position:relative;height:190px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05080a;flex:none}
-.mon canvas{width:100%;height:100%;display:block}
-.mon .ctl{position:absolute;left:34px;top:3px;display:flex;gap:6px;z-index:2}
+.mon{position:relative;height:222px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#05080a;flex:none}
+.mon canvas{width:100%;flex:1;min-height:0;height:auto;display:block}
+.mon .ctl{position:static;display:flex;align-items:center;gap:6px;flex:none;padding:3px 6px;background:#0b1117;border-bottom:1px solid #1c2731;overflow-x:auto;scrollbar-width:none}.mon .ctl::-webkit-scrollbar{display:none}
 .mon select,.mon button{background:rgba(20,28,36,.9);border:1px solid #2c3a47;border-radius:7px;font-size:13px;padding:3px 6px;min-height:30px;color:#dfe8ef;cursor:pointer}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0}
 .tabs{display:flex;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}
@@ -75,7 +75,7 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
 @media (max-width:960px){
   .wrap{grid-template-columns:1fr;height:auto;min-height:0}
   #stage{flex:none;height:min(62vh,560px)}
-  .mon{height:150px}
+  .mon{height:182px}
   aside{min-height:60vh}
   .pane{max-height:none;overflow:visible}
   body.full #stage{height:calc(100vh - 230px)}
@@ -87,7 +87,7 @@ body.full .wrap{grid-template-columns:1fr}body.full aside{display:none}body.full
   #views::-webkit-scrollbar,#cuts::-webkit-scrollbar,#tools::-webkit-scrollbar{display:none}
   #chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
   #stage{height:min(66vh,560px)}
-  .mon{height:168px}
+  .mon{height:198px}
   .bar .lab{display:none}.rl{grid-template-columns:1fr}
   .lbl{font-size:12px}
 }
@@ -169,8 +169,8 @@ body.l12 #live12{display:flex}
 body.big header{display:none}body.big .wrap{grid-template-columns:minmax(0,1fr) minmax(260px,300px);height:100vh;padding-top:8px}
 body.big .bar .btn,body.big #tools .btn,body.big #tools select{padding:3px 8px;font-size:12.5px;min-height:30px}
 body.big #views,body.big #cuts,body.big #tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}body.big #views .btn,body.big #cuts .btn,body.big #tools .btn{flex:none}
-body.big .bar .lab{display:none}body.big .mon{height:118px}body.big aside{font-size:13.5px}body.big .stagecol{gap:5px}
-@media (max-width:960px){body.big .wrap{height:auto}body.big #stage{height:calc(100svh - 150px)}body.big .mon{height:112px}body.big aside{min-height:0}}
+body.big .bar .lab{display:none}body.big .mon{height:150px}body.big aside{font-size:13.5px}body.big .stagecol{gap:5px}
+@media (max-width:960px){body.big .wrap{height:auto}body.big #stage{height:calc(100svh - 150px)}body.big .mon{height:144px}body.big aside{min-height:0}}
 
 .tab{flex:1 0 auto;min-width:max-content;padding:10px 9px}.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 @media (max-width:960px){#stagerow #stage{flex:none}body.big .wrap{grid-template-columns:1fr}}
@@ -258,12 +258,22 @@ body.big #simnav,body.full #simnav,body.solo #simnav,body.drawer #simnav{display
 body.big #simnav .m,body.full #simnav .m,body.solo #simnav .m,body.drawer #simnav .m{right:auto;left:50%;transform:translateX(-50%)}
 body.big #chip,body.full #chip,body.solo #chip{top:52px}
 /* monitor size: all waves / ECG only / a slim numbers strip */
-body.mon-ecg .stagecol .mon{height:86px}
-body.mon-num .stagecol .mon{height:46px}
-body.mon-num .mon .ctl{left:auto;right:4px;top:50%;transform:translateY(-50%)}body.mon-num #lead{display:none}
+body.mon-ecg .stagecol .mon{height:120px}
+body.mon-num .stagecol .mon{height:82px}body.mon-num #lead{display:none}
 .mon #monmode{max-width:118px}
-.mon .ctl{opacity:.72;transition:opacity .15s}.mon .ctl:hover,.mon .ctl:focus-within{opacity:1}
-@media (max-width:520px){.mon #monmode{max-width:92px}.mon .ctl{gap:4px}}
+/* monitor header bar: controls sit above the waves (never on top of the rhythm), plus Bigger and Hide */
+.mon .ctl .mlab{font:700 12px system-ui,sans-serif;color:#7f93a3;letter-spacing:.04em;margin-right:2px;white-space:nowrap}
+.mon .ctl .msp{flex:1}
+.mon .ctl button,.mon .ctl select{flex:none}
+.mon #mbig[aria-pressed="true"]{border-color:#2bc4e0;color:#bff3ff}
+body.mon-big .stagecol .mon{height:min(48vh,430px)}body.mon-big.mon-ecg .stagecol .mon{height:min(30vh,240px)}body.mon-big.mon-num .stagecol .mon{height:120px}
+body.mon-hide .stagecol .mon{height:auto!important}body.mon-hide .mon canvas,body.mon-hide .mon .ctl>:not(#mhide):not(.mlab):not(.msp){display:none!important}body.mon-hide .mon .ctl{border-bottom:0}body.mon-hide .mon .bt{display:inline!important}
+/* Organ parts and Exam live in the side menu here, so the floating buttons don't cover the monitor */
+#opbtn,#exbtn{display:none!important}
+.studyrow{display:flex;gap:6px;padding:7px 8px;border-bottom:1px solid var(--line);flex:none}
+.studyrow button{flex:1;min-height:34px;border-radius:9px;background:#10202a;color:#e6eef4;border:1px solid #2bc4e0;font:600 13.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.studyrow button.ex{border-color:#f0b54a}.studyrow button:hover{background:#163244}.studyrow button.ex:hover{background:#3a2c12}
+@media (max-width:520px){.mon #monmode{max-width:92px}.mon .ctl{gap:4px}.mon .ctl .mlab,.mon .ctl .bt{display:none}}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for exam review and study. Teaching model, not for clinical decisions.</p></header>
@@ -277,7 +287,7 @@ body.mon-num .mon .ctl{left:auto;right:4px;top:50%;transform:translateY(-50%)}bo
     <div class="bar" id="cuts"><span class="lab">Cut</span></div>
     <div id="cutrow"><span id="cutname">Depth</span><input id="cutd" type="range" min="-6" max="6" step="0.05" value="0" aria-label="Cut depth"></div>
     <div class="bar" id="tools"></div>
-    <div class="mon"><canvas id="mon"></canvas><div class="ctl"><select id="lead" aria-label="ECG lead"></select><button id="b12">12-lead</button><select id="monmode" aria-label="How much of the monitor to show" title="Show less of the monitor"><option value="full">All waves</option><option value="ecg">ECG only</option><option value="num">Numbers only</option></select></div></div>
+    <div class="mon"><div class="ctl"><span class="mlab">MONITOR</span><select id="lead" aria-label="ECG lead"></select><button id="b12">12-lead</button><select id="monmode" aria-label="How much of the monitor to show" title="Show less of the monitor"><option value="full">All waves</option><option value="ecg">ECG only</option><option value="num">Numbers only</option></select><span class="msp"></span><button id="mbig" aria-pressed="false" title="Make the monitor bigger">⤢<span class="bt"> Bigger</span></button><button id="mhide" aria-pressed="false" title="Hide the vitals monitor">▾<span class="bt"> Hide</span></button></div><canvas id="mon"></canvas></div>
   </div>
   <aside>
     <div class="tabs" role="tablist">
@@ -290,6 +300,7 @@ body.mon-num .mon .ctl{left:auto;right:4px;top:50%;transform:translateY(-50%)}bo
       <button class="tab" role="tab" data-p="dev">Devices</button>
       <button class="tab" role="tab" data-p="about">About</button>
     </div>
+    <div class="studyrow"><button type="button" onclick="document.getElementById('opbtn')?.click()" title="Break each heart part into its layers, tissue and cells, with real images">🔬 Organ parts</button><button type="button" class="ex" onclick="document.getElementById('exbtn')?.click()" title="Exam review: every heart question, by topic, with rationales">📝 Exam review</button></div>
     <div class="pane on" id="p-cases"></div>
     <div class="pane" id="p-rhy"></div>
     <div class="pane" id="p-exp"></div>
@@ -300,15 +311,15 @@ body.mon-num .mon .ctl{left:auto;right:4px;top:50%;transform:translateY(-50%)}bo
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script src="selglow.js?v=1"></script>
-<script type="module" src="ui.js?v=35"></script>
+<script src="selglow.js?v=34"></script>
+<script type="module" src="ui.js?v=34"></script>
 <script src="nav.js?v=34" defer></script>
-<script src="components.js?v=33" defer></script>
-<script src="partsimg.js?v=33" defer></script>
-<script src="partsreuse.js?v=33" defer></script>
-<script src="organparts.js?v=33" defer></script>
+<script src="components.js?v=34" defer></script>
+<script src="partsimg.js?v=34" defer></script>
+<script src="partsreuse.js?v=34" defer></script>
+<script src="organparts.js?v=34" defer></script>
 <script src="qx.js?v=34" defer></script>
-<script src="exampics.js?v=33" defer></script>
-<script src="examx.js?v=33" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=33" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=33" data-sel="#csel,#chsel" defer></script>
-<script src="viewfav.js?v=35" data-sim="heart" defer></script>
+<script src="exampics.js?v=34" defer></script>
+<script src="examx.js?v=34" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=34" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=34" data-sel="#csel,#chsel" defer></script>
+<script src="viewfav.js?v=34" data-sim="heart" defer></script>
 </body></html>
