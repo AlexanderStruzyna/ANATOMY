@@ -80,6 +80,9 @@ function liveA(){const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,side:1
  else if(m.T)A.mass={k:'sdh',T:cl(m.T*0.12,0.02,0.18)};
  if(A.ext>0.05&&!A.mass)A.mass={k:'dhc'};else if(A.ext>0.05)A.mass.dhc=1;
  return A}
+/* "This patient" animated: the same live scene grown from normal (t=0) to how it is now (t=1) */
+function liveAt(t){const A=liveA();if(t>=0.999)return A;for(const k of['sub','unc','cen','upw','ton','ext','ede','hyd','duret'])A[k]*=t;
+ const M=A.mass;if(M){if(M.T!=null)M.T*=t;if(M.r!=null)M.r*=0.25+0.75*t;if(M.e!=null)M.e*=t;if((M.k==='diffuse'||M.k==='dhc')&&t<0.05)A.mass=null}return A}
 function latT(A,y){const M=A.mass;if(!M||!(M.k==='sdh'||M.k==='edh'))return 0;if(M.k==='sdh'){const u=(y+0.32)/1.14;return u<=0||u>=1?0:M.T*Math.pow(Math.sin(Math.PI*u),0.8)}
  const u=(y+0.02)/0.72;return u<=0||u>=1?0:M.T*Math.sin(Math.PI*u)}
 /* ---------- warps ---------- */
@@ -335,29 +338,30 @@ function place(force){if(!force&&P.dataset.placed)return;P.dataset.placed=1;cons
 function ui(){const T=TYPES[H.type];P.querySelectorAll('[data-ty]').forEach(b=>{b.classList.toggle('on',b.dataset.ty===H.type);if(b.dataset.ty==='live')b.disabled=!hasSC()});
  if(!T.pl.includes(H.plane))H.plane=T.pl[0];P.querySelectorAll('[data-pl]').forEach(b=>{b.classList.toggle('on',b.dataset.pl===H.plane);b.disabled=!T.pl.includes(b.dataset.pl)});
  P.querySelectorAll('[data-lk]').forEach(b=>b.classList.toggle('on',b.dataset.lk===H.look));$q('#h2ba').classList.toggle('on',H.ba);$q('#h2lb').classList.toggle('on',H.lab);
- const live=H.type==='live';$q('#h2pl').disabled=live;$q('#h2sl').disabled=live;$q('#h2pl').textContent=H.play?'❚❚':'▶';$q('#h2sl').value=Math.round(H.t*1000);
+ const live=H.type==='live';$q('#h2pl').disabled=false;$q('#h2sl').disabled=false;$q('#h2pl').textContent=H.play?'❚❚':'▶';$q('#h2sl').value=Math.round(H.t*1000);
  $q('#h2ttl').textContent=live?'Herniation views: this patient':'Herniation views: '+T.n;
  const x=TXT[H.type];let html=`<p><b>${x[0]}</b></p><p>${x[1]}</p>`+(x[2]?`<p><b>Signs:</b> ${x[2]}</p>`:'')+(x[3]?`<p><b>On imaging:</b> ${x[3]}</p>`:'');
- if(live&&hasSC()&&typeof hernList==='function'&&typeof ME!=='undefined'){const hl=hernList(ME);html+=hl.length?'<p><b>Happening now:</b> '+hl.map(h=>h[0]+' ('+h[1]+')').join('; ')+'.</p><p>Tap a type above to see it on its own, animated.</p>':'<p>No herniation yet in this case at this time. Move the time slider forward, or pick a type above to see it on its own.</p>'}
+ if(live&&hasSC()&&typeof hernList==='function'&&typeof ME!=='undefined'){const hl=hernList(ME);html+=hl.length?'<p><b>Happening now:</b> '+hl.map(h=>h[0]+' ('+h[1]+')').join('; ')+'.</p><p style="color:#9fb0c0">The picture plays from a normal brain to how this patient looks now, then back. Dashed white outline: where structures sat before. Pause with ❚❚ or drag the slider to study one moment. Tap a type above to see it on its own.</p>':'<p>No herniation yet in this case at this time. Move the time slider forward, or pick a type above to see it on its own.</p>'}
  else html+=(H.look==='ct'?'<p style="color:#9fb0c0">CT: bone and fresh blood are bright, CSF is dark, edema is darker than brain, grey matter slightly brighter than white.</p>':H.look==='t2'?'<p style="color:#9fb0c0">MRI T2: CSF and edema are bright, white matter darker than grey, bone dark. An acute clot (about 1 to 3 days, deoxyhemoglobin) is dark.</p>':'')+`<p style="color:#9fb0c0">Dashed white outline: where the key structure sat before. Gold arrows: the direction it moves. ${H.plane==='cor'?'Coronal images are shown as on a scan: the patient\'s right is on your left.':'Sagittal: the face is on the left.'}</p>`;
  $q('#h2t').innerHTML=html}
 const GH={sub:{cor:['cgI','lvI']},unc:{cor:['unI']},cen:{sag:['mid','mam'],cor:['mid']},upw:{sag:['cb'],cor:['cbR','cbL']},ton:{sag:['to'],cor:['toR','toL']},ext:{cor:['cere']}};
 function keySet(ty,pl){const k=new Set();if(ty==='unc')k.add('unI');if(ty==='ton'||ty==='cen')k.add('to');if(ty==='cen')k.add('mid'),k.add('mam');if(ty==='upw')k.add('tec');for(const a of['sub','unc','cen','upw','ton','ext'])if(a===ty)k.add('ar_'+a);return k}
 function sig(){if(typeof ME==='undefined')return'';return[ME.side,ME.shift,ME.uncal,ME.central,ME.upward,ME.tonsil,ME.effac,ME.hydro,ME.bulge,ME.duret,ME.T,ME.edh,(hasSC()?SC.t:0)].map(v=>(+v||0).toFixed(3)).join(',')}
+function liveGhost(pl){const A=liveA(),o=[];for(const k of['sub','unc','cen','upw','ton','ext'])if(A[k]>0.08){const g=(GH[k]||{})[pl];if(g)for(const id of g)if(!o.includes(id))o.push(id)}return o.length?o:null}
 function draw(){if(!H.on||P.classList.contains('min'))return;const live=H.type==='live';const pl=H.plane;
- const A1=live?liveA():teachA(H.type,H.t);const A0=live?Object.assign(liveA(),{sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,duret:0,mass:null}):Object.assign(teachA(H.type,0),{mass:null});
- const key=live?new Set(['ar_x']):keySet(H.type,pl);const out={};const gIds=live?null:(GH[H.type]||{})[pl];
+ const A1=live?liveAt(H.t):teachA(H.type,H.t);const A0=live?Object.assign(liveA(),{sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,duret:0,mass:null}):Object.assign(teachA(H.type,0),{mass:null});
+ const key=live?new Set(['ar_x']):keySet(H.type,pl);const out={};const gIds=live?liveGhost(pl):(GH[H.type]||{})[pl];
  const base={plane:pl,look:H.look,lab:H.lab,type:H.type,key,arrows:true,out};
  $q('#h2wB').style.display=H.ba?'flex':'none';const nar=P.clientWidth<560;$q('.h2d .h2c').style.flexDirection=H.ba&&nar&&P.clientHeight>620?'column':'row';
  if(H.ba){drawScene($q('#h2cA'),A0,Object.assign({},base,{title:'Normal',arrows:false,out:{}}));drawScene($q('#h2cB'),A1,Object.assign({},base,{title:live?'Now':'Herniated',ghost:A0,ghostIds:gIds}));$q('#h2capA').textContent='';$q('#h2capB').textContent=''}
- else{drawScene($q('#h2cA'),A1,Object.assign({},base,{title:(pl==='cor'?'Coronal':'Sagittal (midline)')+(H.look==='ct'?' · CT':H.look==='t2'?' · MRI T2':''),ghost:H.t>0.15&&!live?A0:null,ghostIds:gIds}));$q('#h2capA').textContent=''}
+ else{drawScene($q('#h2cA'),A1,Object.assign({},base,{title:(pl==='cor'?'Coronal':'Sagittal (midline)')+(H.look==='ct'?' · CT':H.look==='t2'?' · MRI T2':''),ghost:H.t>0.15?A0:null,ghostIds:gIds}));$q('#h2capA').textContent=''}
  $q('#h2m').textContent=out.meas||''}
 function setType(ty){if(ty==='live'&&!hasSC())ty='sub';H.type=ty;const T=TYPES[ty];if(!T.pl.includes(H.plane))H.plane=T.pl[0];
- if(ty!=='live'&&T.pl[0]!==H.plane&&!H.userPlane)H.plane=T.pl[0];if(ty!=='live'){H.t=0;H.ph=0;H.play=true}ui();draw()}
+ if(ty!=='live'&&T.pl[0]!==H.plane&&!H.userPlane)H.plane=T.pl[0];H.t=0;H.ph=0;H.play=true;ui();draw()}
 function open(ty,o){o=o||{};H.on=true;P.style.display='flex';P.classList.remove('min');place();H.auto=!!o.auto;if(o.plane)H.plane=o.plane;H.type=null;setType(ty||'sub');if(o.plane&&TYPES[H.type].pl.includes(o.plane)){H.plane=o.plane;ui();draw()}ob.style.display='none'}
 function close(){H.on=false;H.auto=false;P.style.display='none'}
 function loop(ts){requestAnimationFrame(loop);if(!H.on||P.classList.contains('min'))return;const dt=Math.min(0.1,(ts-(H.last||ts))/1000);H.last=ts;
- if(H.type==='live'){if(ts-(H.lc||0)>250){H.lc=ts;const g=sig();if(g!==H.sig){H.sig=g;ui();draw()}}return}
+ if(H.type==='live'&&ts-(H.lc||0)>250){H.lc=ts;const g=sig();if(g!==H.sig){H.sig=g;ui();if(!H.play)draw()}}
  if(H.play){H.ph=(H.ph+dt/5.5)%1;const p=H.ph;H.t=p<0.12?0:p<0.5?ss((p-0.12)/0.38):p<0.78?1:1-ss((p-0.78)/0.22);$q('#h2sl').value=Math.round(H.t*1000);draw()}}
 requestAnimationFrame(loop);
 window.HERN2D={open,close,draw,state:H};
