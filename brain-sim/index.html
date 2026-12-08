@@ -989,7 +989,9 @@ function massNow(){const S=SC,t=S.t;const o={V:0,E:0,hydro:0,icp:10,shift:0,side
  o.overdrain=0;if(dv.evd&&dv.evd.open&&t>=dv.evd.t){const L=evdLev(dv.evd);const d=(t-dv.evd.t)*S.unitMin;o.overdrain=clamp((5-L)/6,0,1)*sm(0,30,d);if(o.overdrain>0){o.hydro*=1-o.overdrain;o.icp=Math.max(3,o.icp-6*o.overdrain)}
   if(L<5&&S.kind==='ich'&&/cbl/.test(S.site))o.upward=Math.max(o.upward,0.75*o.overdrain+0.4*(L<5))}
  if(o.icp>60)o.icp=Math.min(85,60+(o.icp-60)*0.35);o.duret=clamp((o.central-0.45)/0.4,0,1);S._icp=o.icp;return o}
-function rebleed(t){const S=SC;if(S.kind!=='sah')return false;const sec=evT('secure');const tr=0.35;return t>=tr&&sec>tr}
+function rebleed(t){const S=SC;if(S.kind!=='sah')return false;const sec=evT('secure');const tr=0.35+rbDelay();return t>=tr&&sec>tr}
+/* BP below 160 and a short course of tranexamic acid, started before the rebleed, lower the early rebleeding risk; the model shows that as a later rebleed (time to secure the aneurysm), not as no rebleed */
+function rbDelay(){const S=SC;if(!S||S.kind!=='sah')return 0;let d=0;if(evT('bp')<0.35)d+=0.6;if(evT('txa')<0.35)d+=0.4;return d}
 function venSev(t){const S=SC;const ac=evT('ac');const g=x=>1-Math.exp(-x/10);if(t<=ac)return g(t);return g(ac)*Math.exp(-(t-ac)/40)}
 let MEcur={side:0,T:0,shift:0,uncal:0,central:0};
 /* ---------- painting ---------- */
@@ -4024,4 +4026,5 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="viewfav.js?v=1" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=1" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
+<script type="text/x-brainwait" src="txclear.js?v=1" defer></script>
 </body></html>
