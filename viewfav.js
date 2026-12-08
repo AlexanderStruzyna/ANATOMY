@@ -1,8 +1,9 @@
-/* viewfav.js: tidy view buttons with favourites, shared by every simulator.
-   Each view row keeps only its pinned views (2 or 3 by default) plus whatever view is switched on right now.
-   "▾ More views" opens a menu with every view; tap a view to go there, tap ☆ to pin it to the bar (★ = pinned).
-   Pins are saved per simulator and per row on this device. The original buttons stay where they are and keep
-   their own click code: this file only hides or shows them, so nothing about how a view works changes.
+/* viewfav.js: one compact views row with favourites, shared by every simulator (same idea as the brain sim).
+   Each simulator gets ONE short row: its pinned buttons (2 or 3 by default) plus "▾ More". The More menu lists every
+   view, slice, map and display tool from the sim's rows, in sections; tap one to use it, tap ☆ to pin it to the row.
+   Rows other than the main one are folded away; their pinned (or switched-on) buttons show in the main row as small
+   stand-ins that click the real button. The real buttons keep their own click code, so nothing about how they work changes.
+   Pins are kept in memory and saved per simulator and per row on this device where the browser allows it.
    Copy this file into each sim folder and load it after the page scripts:
    <script src="viewfav.js?v=1" data-sim="lungs" defer></script>                                             */
 (() => {
@@ -10,30 +11,38 @@
   const me = document.currentScript;
   const sim = (me && me.dataset.sim) || (location.pathname.split('/').filter(Boolean).slice(-2).find(p => !/\./.test(p)) || 'sim');
   const B = 'button';
-  /* rows per simulator: sel = the row, pick = which buttons in it are views, pin = always shown (not part of the menu),
-     def = default pins (start of the button text, case ignored), groups = optional sections in the menu */
+  /* bars per simulator. sel = the main row (its buttons are folded in place), pick = which buttons count, pin = always
+     shown and not in the menu, def = default pins (start of the button text, case ignored), groups = menu sections,
+     extra = other rows folded into this one bar: act shows a switched-on button even when it is not pinned (except
+     plain "off" states), keepRow leaves the row itself (for its sliders or lists) and only folds its buttons */
+  const OFF = /^(off|plain|none|normal)\b/i;
   const CFG = {
-    'brain-sim': [{sel: '#views', name: 'Views', pin: '#sugBtn,#vMore', def: ['↺ Whole brain', 'Front', 'Slice'], top: true,
+    'brain-sim': [{sel: '#views', name: 'Views', pin: '#sugBtn,#vMore', def: ['↺ Whole brain', 'Front', 'Slice'],
       groups: [['Camera angles', /^(Whole brain|Front|Left|Right|Top|Base|Back|Medial)/i], ['Show inside', /^(See-through|Slice|Arteries|Angiogram|Nerves|.*Symptoms)/i], ['Screen', /./]]}],
     'heart': [{heart: true}],
     'lungs': [
-      {sel: '#lens', name: 'Focus', ml: 'More focus views', def: ['🔍 Show the problem', '🫁 Whole lung', '🎛 Ventilator'], top: true},
-      {sel: '#views', name: 'View', def: ['Front', 'Right side', 'Airway tree']},
-      {sel: '#cuts', name: 'Slice', ml: 'More slices', def: ['Off', 'Coronal', 'Axial']}],
-    'nervous-system': [
-      {sel: '#views', name: 'View', def: ['Whole body', 'Spine and cord', 'Brachial plexus']},
-      {sel: '#maps', name: 'Map', ml: 'More maps', def: ['Plain', 'Dermatomes', 'Myotomes']}],
-    'vascular': [{sel: '#views', name: 'View', def: ['Whole body', 'Brain', 'Abdomen']}],
-    'endocrine': [
-      {sel: '#views', name: 'View', def: ['Whole body', 'Thyroid', 'Adrenals']},
-      {sel: '#slices', name: 'Slice', ml: 'More slices', def: ['Sella', 'Neck']}],
-    'digestive': [{sel: '#views', name: 'View', def: ['Front', 'Stomach', 'Liver']}],
-    'reproductive': [{sel: '#views', name: 'View', def: ['Front', 'Side', 'Pelvis']}],
-    'renal': [{sel: '#views', name: 'View', def: ['Front', 'Kidneys', 'Pelvis']}],
-    'musculoskeletal': [{sel: '#viewbar', name: 'View', pick: 'button[data-v]', def: ['Front', 'Back', 'Left side']}],
+      {sel: '#lens', name: 'Focus', ml: 'More focus views', def: ['🔍 Show the problem', '🫁 Whole lung', '🎛 Ventilator']},
+      {sel: '#views', name: 'View', def: ['Front', 'Airway tree'], extra: [
+        {sel: '#cuts', name: 'Slice', act: true, def: []},
+        {sel: '#tools', name: 'Display', def: ['See-through']}]}],
+    'nervous-system': [{sel: '#views', name: 'View', def: ['Whole body', 'Spine and cord'], extra: [
+      {sel: '#maps', name: 'Map', act: true, def: ['Dermatomes']},
+      {sel: '#tools', name: 'Display', def: []}]}],
+    'vascular': [{sel: '#views', name: 'View', def: ['Whole body', 'Brain'], extra: [
+      {sel: '#tools', name: 'Display', def: ['Blood flow']}]}],
+    'endocrine': [{sel: '#views', name: 'View', def: ['Whole body', 'Thyroid', 'Adrenals'], extra: [
+      {sel: '#slices', name: 'Slice', act: true, def: []},
+      {sel: '#tools', name: 'Display', def: []}]}],
+    'digestive': [{sel: '#views', name: 'View', def: ['Front', 'Stomach', 'Liver'], extra: [
+      {sel: '#tools', name: 'Display', def: [], keepRow: true}]}],
+    'reproductive': [{sel: '#views', name: 'View', def: ['Front', 'Side', 'Pelvis'], extra: [
+      {sel: '#tools', name: 'Display', def: []}]}],
+    'renal': [{sel: '#views', name: 'View', def: ['Front', 'Kidneys', 'Pelvis'], extra: [
+      {sel: '#tools', name: 'Display', def: []}]}],
+    'musculoskeletal': [{sel: '#viewbar', name: 'View', def: ['Front', 'Whole body', 'X-ray'],
+      groups: [['Camera angles', /^(Front|Back|Right side|Left side|Top|Whole body|Close-up)/i], ['Show inside', /^(X-ray|Cutaway)/i], ['Screen', /./]]}],
   };
   const rows = CFG[sim]; if (!rows) return;
-
   const css = document.createElement('style');
   css.textContent = `
 .vfh{display:none!important}
@@ -70,58 +79,94 @@
   const load = r => { const k = store(r); if (k in mem) return mem[k]; try { const v = JSON.parse(localStorage.getItem(k)); if (Array.isArray(v)) return (mem[k] = v); } catch (e) {} return null; };
   const save = (r, v) => { const k = store(r); if (v) mem[k] = v; else delete mem[k]; try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) {} };
 
+  /* the buttons a row manages (never our own More button or stand-ins) */
   function views(r) {
     const el = document.querySelector(r.sel); if (!el) return [];
     const pin = r.pin ? new Set(el.querySelectorAll(r.pin)) : new Set();
-    return [...el.querySelectorAll(r.pick || B)].filter(b => !pin.has(b) && !b.classList.contains('vfmore') && b.closest(r.sel) === el && !b.closest('#vfpop'));
+    return [...el.querySelectorAll(r.pick || B)].filter(b => !pin.has(b) && !b.classList.contains('vfmore') && !b.classList.contains('vfpx') && !b.closest('#vfpop'));
   }
   function pins(r, list) {
     const saved = load(r); if (saved) return new Set(saved);
     const s = new Set(); for (const d of r.def || []) { const c = clean(d).toLowerCase(); const b = list.find(x => clean(x.textContent).toLowerCase().startsWith(c)); if (b) s.add(keyOf(b)); }
-    if (!s.size) list.slice(0, 3).forEach(b => s.add(keyOf(b)));
+    if (!s.size && !r.def) list.slice(0, 3).forEach(b => s.add(keyOf(b)));
     return s;
   }
+  const parts = bar => [bar, ...(bar.extra || [])];
+  const shown = (r, b, p) => p.has(keyOf(b)) || ((r.act || !r.extraOf) && isOn(b) && !(r.extraOf && OFF.test(label(b))));
 
-  /* ---------------------------------------------------------------- in-row mode */
-  function apply(r) {
-    const el = document.querySelector(r.sel); if (!el) return;
+  /* ---------------------------------------------------------------- one bar */
+  function apply(bar) {
+    const el = document.querySelector(bar.sel); if (!el) return;
     if (sim === 'brain-sim') { el.classList.remove('vless'); const vm = el.querySelector('#vMore'); if (vm && !vm.classList.contains('vfh')) vm.classList.add('vfh'); }
-    const list = views(r); if (list.length < 4) { list.forEach(b => b.classList.remove('vfh')); if (r.more) r.more.classList.add('vfh'); return; }
-    const p = pins(r, list); let hid = 0;
-    for (const b of list) { const show = p.has(keyOf(b)) || isOn(b); if (b.classList.contains('vfh') === show) b.classList.toggle('vfh', !show); if (!show && !gone(b)) hid++; }
-    if (!r.more) {
-      const m = document.createElement(B); m.type = 'button'; m.className = (list[0].className.replace(/\b(on|vfh|xm)\b/g, '') + ' vfmore').trim();
-      m.setAttribute('aria-haspopup', 'true'); m.title = 'Every view. Tap ☆ to pin a view to this bar.';
-      m.addEventListener('click', e => { e.stopPropagation(); popOpen(r, m); }); r.more = m;
+    const list = views(bar); if (!list.length) return;
+    let hid = 0;
+    /* main row: fold in place */
+    const p = pins(bar, list);
+    for (const b of list) { const s = shown(bar, b, p); if (b.classList.contains('vfh') === s) b.classList.toggle('vfh', !s); if (!s && !gone(b)) hid++; }
+    /* other rows: fold the row (or its buttons) and put stand-ins for pinned / switched-on buttons in the main row */
+    const want = [];
+    for (const x of bar.extra || []) {
+      const xe = document.querySelector(x.sel); if (!xe) continue;
+      const xl = views(x), xp = pins(x, xl);
+      if (x.keepRow) { for (const b of xl) if (!b.classList.contains('vfh')) b.classList.add('vfh'); }
+      else if (!xe.classList.contains('vfh')) xe.classList.add('vfh');
+      for (const b of xl) { if (gone(b)) continue; if (shown(x, b, xp)) want.push([x, b]); else hid++; }
     }
-    const last = list[list.length - 1]; const want = r.pick ? last.nextSibling : null;
-    if (r.pick ? r.more.previousSibling !== last : r.more.parentNode !== el || r.more !== el.lastElementChild) {
-      if (r.pick) last.parentNode.insertBefore(r.more, want); else el.appendChild(r.more);
+    if (!bar.more) {
+      const m = document.createElement(B); m.type = 'button'; m.className = (list[0].className.replace(/\b(on|vfh|xm|vfpx)\b/g, '') + ' vfmore').replace(/\s+/g, ' ').trim();
+      m.setAttribute('aria-haspopup', 'true'); m.title = 'Everything for this view. Tap ☆ to pin a button to this row.';
+      m.addEventListener('click', e => { e.stopPropagation(); popOpen(bar, m); }); bar.more = m;
+      bar.base = list[0].className.replace(/\b(on|vfh|xm|vfmore|vfpx|sm)\b/g, '').replace(/\s+/g, ' ').trim();
     }
-    const txt = '▾ ' + (r.ml || 'More views') + (hid ? ' (' + hid + ')' : '');
-    if (r.more.textContent !== txt) r.more.textContent = txt;
-    r.more.classList.toggle('vfh', false);
-    if (popR === r) popRender();
+    if (bar.more.parentNode !== el || bar.more !== el.lastElementChild) el.appendChild(bar.more);
+    /* stand-ins: kept in order just before More */
+    const have = [...el.querySelectorAll(':scope > .vfpx')];
+    const sig = want.map(([x, b]) => x.sel + keyOf(b)).join('|');
+    if (have.map(c => c.dataset.vfk).join('|') !== sig) {
+      have.forEach(c => c.remove());
+      for (const [x, b] of want) {
+        const c = document.createElement(B); c.type = 'button'; c.className = (bar.base + ' vfpx').trim(); c.dataset.vfk = x.sel + keyOf(b);
+        c.title = (b.title || label(b)) + ' (' + x.name.toLowerCase() + ')';
+        c.addEventListener('click', e => { e.stopPropagation(); const r = views(x).find(v => x.sel + keyOf(v) === c.dataset.vfk); if (r) r.click(); });
+        el.insertBefore(c, bar.more);
+      }
+    }
+    for (const c of el.querySelectorAll(':scope > .vfpx')) {
+      const hit = want.find(([x, b]) => x.sel + keyOf(b) === c.dataset.vfk); if (!hit) continue; const b = hit[1];
+      const t = b.textContent.replace(/[★☆]/g, '').replace(/\s+/g, ' ').trim(); if (c.textContent !== t) c.textContent = t;
+      const on = isOn(b); if (c.classList.contains('on') !== on) c.classList.toggle('on', on);
+      if (c.getAttribute('aria-pressed') !== String(on)) c.setAttribute('aria-pressed', String(on));
+    }
+    const txt = '▾ ' + (bar.ml || (bar.extra ? 'More' : 'More views')) + (hid ? ' (' + hid + ')' : '');
+    if (bar.more.textContent !== txt) bar.more.textContent = txt;
+    if (popR === bar) popRender();
   }
-  function watch(r) {
-    const el = document.querySelector(r.sel); if (!el || r.obs) return !!r.obs;
-    let q = 0; const go = () => { q = 0; apply(r); };
-    r.obs = new MutationObserver(ms => { if (!q && ms.some(m => m.target !== el || m.type === 'childList')) q = requestAnimationFrame(go); });
-    r.obs.observe(el, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'style', 'hidden']});
-    apply(r); return true;
+  function watch(bar) {
+    const el = document.querySelector(bar.sel); if (!el) return false;
+    if (!bar.obs) {
+      let q = 0; const go = () => { q = 0; apply(bar); };
+      bar.obs = new MutationObserver(ms => { if (!q && ms.some(m => m.type !== 'attributes' || !(m.target === el || m.target.classList.contains('vfpx') || m.target.classList.contains('vfmore')))) q = requestAnimationFrame(go); });
+      bar.seen = new Set();
+    }
+    for (const r of parts(bar)) { const e = document.querySelector(r.sel); if (e && !bar.seen.has(e)) { bar.seen.add(e);
+      bar.obs.observe(e, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'style', 'hidden']}); } }
+    apply(bar); return views(bar).length >= 2 && parts(bar).every(r => document.querySelector(r.sel));
   }
+  rows.forEach(bar => (bar.extra || []).forEach(x => { x.extraOf = bar; }));
 
   /* ---------------------------------------------------------------- the menu */
   let pop = null, popR = null, popBtn = null;
+  const findIn = (bar, k) => { const i = k.indexOf('|'), r = parts(bar)[+k.slice(0, i)]; return r && [r, views(r).find(v => keyOf(v) === k.slice(i + 1))]; };
   function popEl() {
     if (pop) return pop;
     pop = document.createElement('div'); pop.id = 'vfpop'; pop.setAttribute('role', 'menu'); document.body.appendChild(pop);
     pop.addEventListener('click', e => {
       const s = e.target.closest('.vfs'), g = e.target.closest('.vfgo'), x = e.target.closest('.vfx'), rs = e.target.closest('.vfrs');
       if (x) return popClose();
-      if (rs) { save(popR, null); apply(popR); return popRender(); }
-      const list = views(popR), b = (s || g) && list.find(v => keyOf(v) === (s || g).dataset.k); if (!b) return;
-      if (s) { const p = pins(popR, list), k = keyOf(b); p.has(k) ? p.delete(k) : p.add(k); save(popR, [...p]); apply(popR); popRender(); }
+      if (rs) { parts(popR).forEach(r => save(r, null)); apply(popR); return popRender(); }
+      const hit = (s || g) && findIn(popR, (s || g).dataset.k); if (!hit || !hit[1]) return;
+      const [r, b] = hit;
+      if (s) { const p = pins(r, views(r)), k = keyOf(b); p.has(k) ? p.delete(k) : p.add(k); save(r, [...p]); apply(popR); popRender(); }
       else { popClose(); b.click(); }
     });
     document.addEventListener('pointerdown', e => { if (pop.classList.contains('on') && !e.target.closest('#vfpop') && e.target !== popBtn) popClose(); });
@@ -131,16 +176,19 @@
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   function popRender() {
-    const r = popR, list = views(r).filter(b => !gone(b)), p = pins(r, list);
-    const groups = r.groups ? r.groups.map(([n, re]) => [n, re, []]) : [[r.name === 'Views' ? 'Views' : r.name, /./, []]];
-    for (const b of list) { const t = label(b); (groups.find(g => g[1].test(t)) || groups[groups.length - 1])[2].push(b); }
-    const n = list.filter(b => p.has(keyOf(b))).length;
-    const html = `<div class="vfhd">${esc(r.name === 'View' ? 'Views' : r.name)} <small>tap ☆ to pin to the bar</small><button class="vfx" aria-label="Close">✕</button></div>` +
-      groups.filter(g => g[2].length).map(g => (groups.length > 1 ? `<div class="vfg">${esc(g[0])}</div>` : '') + g[2].map(b => {
-        const k = esc(keyOf(b)), pn = p.has(keyOf(b));
-        return `<div class="vfi"><button type="button" class="vfgo${isOn(b) ? ' on' : ''}" data-k="${k}">${esc(label(b))}</button><button type="button" class="vfs${pn ? ' on' : ''}" data-k="${k}" aria-pressed="${pn}" title="${pn ? 'Unpin from the bar' : 'Pin to the bar'}" aria-label="${pn ? 'Unpin' : 'Pin'} ${esc(label(b))}">${pn ? '★' : '☆'}</button></div>`;
-      }).join('')).join('') +
-      `<div class="vfft">${n} pinned${n > 3 ? ' (2 or 3 keeps the bar tidy)' : ''}<button type="button" class="vfrs">Reset pins</button></div>`;
+    const bar = popR; let n = 0; const sections = [];
+    parts(bar).forEach((r, ri) => {
+      const list = views(r).filter(b => !gone(b)), p = pins(r, list);
+      const groups = r.groups ? r.groups.map(([nm, re]) => [nm, re, []]) : [[r.name === 'View' ? 'Views' : r.name, /./, []]];
+      for (const b of list) { const t = label(b); (groups.find(g => g[1].test(t)) || groups[groups.length - 1])[2].push(b); }
+      for (const g of groups) if (g[2].length) sections.push([g[0], g[2].map(b => { const pn = p.has(keyOf(b)); if (pn) n++; return [ri + '|' + keyOf(b), b, pn]; })]);
+    });
+    const many = sections.length > 1;
+    const html = `<div class="vfhd">${esc(bar.extra ? 'Views and display' : (bar.name === 'View' ? 'Views' : bar.name))} <small>tap ☆ to pin to the row</small><button class="vfx" aria-label="Close">✕</button></div>` +
+      sections.map(([nm, items]) => (many ? `<div class="vfg">${esc(nm)}</div>` : '') + items.map(([k, b, pn]) =>
+        `<div class="vfi"><button type="button" class="vfgo${isOn(b) ? ' on' : ''}" data-k="${esc(k)}">${esc(label(b))}</button><button type="button" class="vfs${pn ? ' on' : ''}" data-k="${esc(k)}" aria-pressed="${pn}" title="${pn ? 'Unpin from the row' : 'Pin to the row'}" aria-label="${pn ? 'Unpin' : 'Pin'} ${esc(label(b))}">${pn ? '★' : '☆'}</button></div>`
+      ).join('')).join('') +
+      `<div class="vfft">${n} pinned${n > 4 ? ' (2 to 4 keeps the row tidy)' : ''}<button type="button" class="vfrs">Reset pins</button></div>`;
     /* only rebuild when something changed: rebuilding mid-tap swallows the tap on phones */
     if (html !== pop._html) { pop._html = html; pop.innerHTML = html; }
   }
@@ -150,9 +198,9 @@
     pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.right - w)) + 'px';
     pop.style.top = (rc.top - h - 6 > 8 ? rc.top - h - 6 : Math.max(8, Math.min(innerHeight - h - 8, rc.bottom + 6))) + 'px';
   }
-  function popOpen(r, btn) {
-    popEl(); if (pop.classList.contains('on') && popR === r) return popClose();
-    popR = r; popBtn = btn; popRender(); pop.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); place();
+  function popOpen(bar, btn) {
+    popEl(); if (pop.classList.contains('on') && popR === bar) return popClose();
+    popR = bar; popBtn = btn; pop._html = ''; popRender(); pop.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); place();
   }
   function popClose() { if (!pop) return; pop.classList.remove('on'); if (popBtn) popBtn.setAttribute('aria-expanded', 'false'); popR = null; }
 
@@ -186,12 +234,12 @@
     sync(); return true;
   }
 
-  /* rows are often built after the 3D model loads, so keep trying for a while */
+  /* rows are often built after the 3D model loads, so keep trying for a while (and keep watching late rows) */
   let tries = 0;
   const t = setInterval(() => {
     let done = true;
-    for (const r of rows) { if (r.ok) continue; r.ok = r.heart ? heart(r) : (watch(r) && views(r).length >= 2); if (!r.ok) done = false; }
+    for (const r of rows) { if (r.ok) continue; r.ok = r.heart ? heart(r) : watch(r); if (!r.ok) done = false; }
     if (done || ++tries > 240) clearInterval(t);
   }, 500);
-  window.VIEWFAV = {rows, apply: () => rows.forEach(r => r.ok && !r.heart && apply(r))};
+  window.VIEWFAV = {rows, apply: () => rows.forEach(r => r.obs && apply(r))};
 })();
