@@ -1,6 +1,6 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=13';
+import * as C from './core.js?v=14';
 import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=13';
 import {AXES, axisByKey} from './axes.js?v=13';
 import {CASES, CASE_GROUPS, caseById} from './cases.js?v=13';
@@ -413,6 +413,7 @@ function nucleusCard(p) {
   C.highlight([p]);
 }
 function partCard(p) {
+  if (p.mesh && p.c !== 'skin') C.glow(p.mesh);
   const eb = popup('popI', p.n);
   const info = PART_INFO[p.n] || ({bone:'Bone: a target of PTH, calcitriol, calcitonin, oestrogen, testosterone, GH/IGF-1 and cortisol (steroids thin it).', cart:'Cartilage.', art:'Artery carrying hormones to every tissue.', vein:'Vein: hormones leave each gland in its venous blood.',
     brain:'Brain: target of thyroid hormone, cortisol, sex steroids, leptin and ghrelin; the hypothalamus and pituitary sit at its base.', deep:'Deep brain structure near the hypothalamus.', muscle:'Neck strap muscle: the thyroid sits deep to the sternothyroid and sternohyoid; surgeons split them in the midline.',

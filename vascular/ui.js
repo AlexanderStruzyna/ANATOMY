@@ -1,15 +1,15 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=16';
+import * as C from './core.js?v=17';
 import {INFO, infoFor} from './info.js?v=16';
 import {CASES, GROUPS, caseById} from './cases.js?v=16';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 import {DEV, DEV_GROUPS} from './devices.js?v=16';
-import {drawXsec, stopXsec} from './xsec.js?v=16';
+import {drawXsec, stopXsec} from './xsec.js?v=17';
 import {playDoppler, dopplerKind} from './audio.js?v=16';
-import {initTreat} from './treat.js?v=16';
+import {initTreat} from './treat.js?v=17';
 import {initQuiz} from './quiz.js?v=16';
 import {partInfo} from './parts.js?v=16';
 import {IMG, IMGV} from './images.js?v=16';
@@ -252,6 +252,7 @@ function focusPart(p) {
   C.frameBox(b.min.toArray(), b.max.toArray(), [Math.abs(c.x) > 2 ? Math.sign(c.x) * 0.5 : 0.25, 0.25, c.z < 4 ? -0.95 : 0.95], 1.25);
 }
 function infoCard(ob, point, fly = true) {
+  if (ob.mesh) C.glow(ob.mesh, {px:4.5});
   const inf = infoFor(ob.k) || {};
   const f = ob.kind === 'a' ? Math.round(C.minFlow(ob.k) * 100) : null;
   const eb = popup('popI', ob.name);
@@ -278,6 +279,7 @@ function infoCard(ob, point, fly = true) {
 function nearestU(ob, p) { if (!p) return 0.5; let best = 1e9, bi = 0; for (let i = 0; i < ob.n; i++) { const d = (ob.P[i * 3] - p.x) ** 2 + (ob.P[i * 3 + 1] - p.y) ** 2 + (ob.P[i * 3 + 2] - p.z) ** 2; if (d < best) { best = d; bi = i; } } return bi / (ob.n - 1); }
 function treeOf(ob) { const s = new Set([ob.k]); const walk = o => { for (const c of o.children) if ((ob.dir === 'out') === (c.dir === 'out')) { s.add(c.k); walk(c); } }; walk(ob); return s; }
 function partCard(p) {
+  if (p.mesh && p.c !== 'skin') C.glow(p.mesh);
   const inf = partInfo(p);
   const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is coloured by its coronary supply: dusky = ischaemic.</p>' : p.c === 'brain' ? '<p class="small">Turn on "Brain territories" to see which artery supplies each area.</p>' : '';
   const eb = popup('popI', p.n.replace(/^./, c => c.toUpperCase()));

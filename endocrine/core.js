@@ -3,6 +3,11 @@
 // from each gland to its targets. Case states change the glands (enlarged, shrunken, overactive glow, underactive grey,
 // nodules, tumours, bleeding) so the disease is visible on the model.
 import * as THREE from './three.module.min.js';
+
+// selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null;
+export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
 import {OrbitControls} from './OrbitControls.js?v=13';
 export {THREE};
 
@@ -613,6 +618,7 @@ function hookPick() {
     const tiers = [vis.filter(p => p.g && (p.layer === 'gland' || p.c === 'nucleus') || p.c === 'nerve'), vis.filter(p => p.g || ['art', 'vein', 'deep', 'csf', 'cart2', 'organ', 'gut', 'uro', 'male', 'repro', 'muscle'].includes(p.c)), vis];
     let hit = null;
     for (const t of tiers) { hit = raycaster.intersectObjects(t.map(p => p.mesh), true)[0]; if (hit) break; }
+    glowHit(hit?.object, hit?.object?.userData.part?.c === 'skin');
     if (!hit) return emit('pick', null);
     let o = hit.object; while (o && !o.userData.part) o = o.parent;
     const part = o?.userData.part; let region = null;

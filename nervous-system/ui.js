@@ -1,5 +1,5 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
-import * as C from './core.js?v=13';
+import * as C from './core.js?v=14';
 import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=13';
 import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=13';
 import {GROUPS, CASES, byId} from './cases.js?v=13';
@@ -304,6 +304,17 @@ function vitals(c) {
 }
 
 // ---------------- picking ----------------
+// selection glow (shared selglow.js): the tapped nerve or part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null;
+function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+C.on('pick', h => {
+  if (!h) return glow(null);
+  if (h.nerve) { const d = h.nerve; glow(S.nerveList.filter(o => o.d.n === d.n && o.d.side === d.side && o.mesh.visible).map(o => o.mesh), {px:4.5}); }
+  else if (h.cord) glow(h.hit?.object || S.cord, {xray:0.15});
+  else if (h.part && h.part.c !== 'skin' && h.hit) glow(h.hit.object);
+  else glow(null);
+});
+{ const pb = $('#pick'); if (pb) new MutationObserver(() => { if (!pb.classList.contains('on')) glow(null); }).observe(pb, {attributes:true, attributeFilter:['class']}); }
 C.on('pick', h => {
   const box = $('#pick'); if (!h) { box.classList.remove('on'); return; }
   let imgKey = null, tid = null, fly = null;

@@ -1,12 +1,12 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=15';
+import * as C from './core.js?v=16';
 import {INFO, keyFor} from './info.js?v=15';
 import {CASES, GROUPS, caseById} from './cases.js?v=15';
 import {EXAMS, REVIEW} from './exam.js?v=15';
 import {QB} from './qbank.js?v=15';
 import {IMG, IMGP} from './images.js?v=15';
-import {initTreat} from './treat.js?v=15';
+import {initTreat} from './treat.js?v=16';
 import {initLearn} from './learn.js?v=15';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -74,6 +74,7 @@ function bestView(obj, point) {
   C.frameBox(b.min.toArray(), b.max.toArray(), out.normalize().toArray(), sz < 4 ? 3.2 : 1.6);
 }
 function card(p, point, obj, quiet) {
+  if (obj && !(p && p.c === 'skin')) C.glow(obj);
   const k = keyFor(p), I = INFO[k] || {};
   const ovl = p.ov; const title = ovl ? (ovl.n || 'Finding') : p.n || I.t;
   const eb = popup('popI', title.replace(/^./, c => c.toUpperCase()));

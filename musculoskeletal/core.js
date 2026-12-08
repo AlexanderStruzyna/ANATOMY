@@ -1,6 +1,11 @@
 // Core viewer: loads the BodyParts3D meshes, materials, layers, picking, camera views, X-ray and cutaway.
 // Designed to extend to other body systems later: each part has a system category (c) and layers are data driven.
 import * as THREE from './three.module.min.js';
+
+// selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null;
+export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE, {kick: () => { S.dirty = true; }}); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
 import {OrbitControls} from './OrbitControls.js?v=32';
 export {THREE};
 
@@ -394,6 +399,7 @@ export function pick(obj) {
   if (S.picked && S.picked.material && S.picked.material.emissive) S.picked.material.emissive.setHex(0);
   S.picked = obj;
   if (obj && obj.material && obj.material.emissive) obj.material.emissive.copy(HL).multiplyScalar(0.35);
+  glowHit(obj, obj?.userData.part?.c === 'skin');
   emit('pick', obj); redraw();
 }
 export function hidePart(id) { S.hidden.add(id); if (S.picked && S.picked.userData.part?.id === id) pick(null); applyLayers(); }
