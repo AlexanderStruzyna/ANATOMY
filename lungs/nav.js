@@ -60,7 +60,7 @@
 background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radius:20px;padding:6px 11px;font:13.5px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #simnavfl.on{display:block}@media(max-width:600px){#simnavfl span{display:none}#simnavfl{padding:7px 10px;font-size:16px}}
 #simnav.float{position:fixed!important;top:calc(46px + env(safe-area-inset-top,0px))!important;right:8px!important;left:auto!important;z-index:10001;width:0;height:0}
-#simnav.float>button{display:none}#simnav.float .m{top:0;right:0;left:auto}`;
+#simnav.cov{visibility:hidden!important;pointer-events:none!important}#simnav.float>button{display:none}#simnav.float .m{top:0;right:0;left:auto}`;
   document.head.appendChild(fst); document.body.appendChild(fl);
   const home = { parent: nav.parentNode, next: nav.nextSibling };
   const shown = () => {
@@ -70,7 +70,35 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
     const el = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
     return !!el && (btn.contains(el) || el === btn);
   };
-  const check = () => { fl.classList.toggle('on', !shown() || nav.classList.contains('float')); };
+  // Pop-ups first: when any card, panel or popup lies over the spot where the button would sit, the button steps aside
+  // (both the inline one and the floating one) so the pop-up stays readable; it comes back when the pop-up closes.
+  const ok = el => el && el !== nav && !nav.contains(el) && !el.contains(nav) && el !== fl && !fl.contains(el) && el.tagName !== 'CANVAS' && el.tagName !== 'VIDEO';
+  const covered = r => {
+    if (!r || r.width < 2) return false;
+    const pad = 4, L = r.left - pad, R = r.right + pad, T = r.top - pad, B = r.bottom + pad;
+    for (const el of document.body.getElementsByTagName('*')) {
+      if (!ok(el)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'absolute' && cs.position !== 'sticky') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) continue;
+      const q = el.getBoundingClientRect();
+      if (q.width < 80 || q.height < 30 || q.right <= L || q.left >= R || q.bottom <= T || q.top >= B) continue;
+      // something you can read: a filled box, a picture or a border (not an invisible layout layer)
+      const bg = cs.backgroundColor.match(/[\d.]+/g), alpha = !bg ? 0 : bg.length > 3 ? +bg[3] : 1;
+      if (alpha < 0.3 && cs.backgroundImage === 'none' && !(parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none')) continue;
+      return true;
+    }
+    return false;
+  };
+  const flRect = () => { if (fl.classList.contains('on')) return fl.getBoundingClientRect(); const w = innerWidth <= 600 ? 44 : 120; return { left: innerWidth - 8 - w, right: innerWidth - 8, top: 8, bottom: 44, width: w }; };
+  const check = () => {
+    if (nav.classList.contains('float')) { fl.classList.add('on'); return; }
+    if (nav.classList.contains('on')) { nav.classList.remove('cov'); fl.classList.remove('on'); return; }
+    const hid = covered(btn.getBoundingClientRect());
+    nav.classList.toggle('cov', hid);
+    if (hid) { fl.classList.remove('on'); return; }
+    fl.classList.toggle('on', !shown() && !covered(flRect()));
+  };
   fl.onclick = e => {
     e.stopPropagation();
     if (nav.classList.contains('float') && nav.classList.contains('on')) { close(); return; }
@@ -82,7 +110,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
     check();
   };
   document.addEventListener('click', e => { if (!nav.contains(e.target) && e.target !== fl && !fl.contains(e.target)) close(); }, true);
-  addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 800); setTimeout(check, 300);
+  addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 500); setTimeout(check, 300);
 })();
 
 // Side panel resizer for every simulator: a visible grip on the left edge of the side panel. Drag it (mouse or finger)
