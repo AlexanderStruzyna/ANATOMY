@@ -44,7 +44,7 @@ const num=(m,re)=>{const x=String(m||'').match(re);return x?+x[1]:null};
 
 /* ---------- 3. why nothing changed, in plain words ---------- */
 const TEST=/^(icp|ct|mri|lp|exam|cult|ceeg|eeg|cta|angio|apnea|anc|opo)$/;
-function why(k,S,mWith,given,late){
+function why(k,S,mWith,given,late){const T=S.type;
  const icp=num(mWith,/ICP (\d+)/),shift=num(mWith,/shift (\d+)/),core=num(mWith,/core (\d+)/),pen=num(mWith,/penumbra (\d+)/),nih=num(mWith,/NIHSS (\d+)/);
  const lowICP=icp!=null&&icp<20&&!(shift>5);
  if(S.kind==='ischemic'||S.kind==='watershed'){
@@ -52,7 +52,7 @@ function why(k,S,mWith,given,late){
   if(k==='hypo')return'Only tissue that depends on collaterals suffers when the pressure falls. There is little penumbra at this moment, so little changes.'}
  const sp=safe(()=>tlook(k),'');
  if((k==='tpa'||k==='evt')&&S.events.filter(e=>e.type==='tpa'||e.type==='evt').length>1)return'The vessel was already opened by the earlier treatment, so there is no clot left for this one to remove.';
- if(k==='tpa'&&S.kind==='ischemic'&&/too big for lytics/.test(sp))return sp.replace(/^Little changes: /,'');
+ if(k==='tpa'&&S.kind==='ischemic'&&/too big for lytics/.test(sp))return sp.replace(/^Little changes: a/,'A');
  if(k==='secure'&&S.kind==='sah'&&/only shows if it is done early/.test(sp))return sp;
  if(TEST.test(k))return'This is a test or a monitor. It gives information (Clinical tab and the log) that decides the next step, but it does not change the brain itself, so the numbers stay the same by design.';
  if(k==='obs')return'Watching and waiting changes nothing by design: the disease keeps its natural course. It is there to compare with an active treatment (undo it and try one).';
@@ -73,6 +73,18 @@ function why(k,S,mWith,given,late){
  if(k==='hc')return'Hydrocortisone replaces the missing cortisol and prevents an adrenal crisis. It does not shrink the tumor, so the picture and the tumor numbers stay the same.';
  if(k==='vps')return'There is no hydrocephalus at this moment, so the shunt has little CSF to divert and the ventricles stay the same.';
  if(k==='hob'&&icp!=null&&icp<20)return'Raising the head helps venous drainage and lowers a high ICP by a few mmHg. ICP is only '+icp+' mmHg here, so there is nothing to lower.';
+ if(S.kind==='emerg'){const ER={
+  glu:'This is a bedside check (glucose, with thiamine before dextrose when needed). Low sugar can mimic or cause seizures, but checking it does not stop this seizure.',
+  intub:'Securing the airway protects oxygen and lets you give anesthetic infusions safely. It does not stop the seizure itself, and a paralytic can hide one, so get an EEG.',
+  drop:'Droplet precautions protect staff and other patients from meningococcus. They do not change the patient\'s own course.',
+  hob:T==='hyd'?'Raising the head barely helps when the foramen is blocked: CSF cannot get out until it is drained (EVD) or the cyst is removed.':'Raising the head gives at most a small, brief ICP drop that the model does not show. What changes the course here is the specific treatment.',
+  osm:T==='hyd'?'Osmotherapy only buys minutes to hours against a blocked foramen. The ventricles keep enlarging until CSF is drained or the blockage is removed.':'Osmotherapy can lower ICP for a few hours, but the swelling comes from the infection. Antibiotics (with dexamethasone given early) are what change the course, so the model keeps this as a bridge only.',
+  stop:'Stopping tacrolimus removes the trigger. The edema clears over days to weeks, not hours, so there is little to see right now. Controlling the BP gives the faster change.',
+  mag:'Magnesium prevents and treats eclamptic seizures. This patient is not seizing in the model, so no number moves.',
+  clamp:'The sodium was already corrected too fast earlier, so the injury to the pons is already set in motion. Stopping the rise only helps in the first hours.',
+  relower:'Re-lowering the sodium helps only soon after the overcorrection. At this point the myelin injury is already under way.',
+  sup:'There is no treatment that reverses osmotic demyelination. Supportive care helps recovery over months but does not change the MRI.',
+  prereq:'This is the checklist before brain death testing (temperature, BP, no sedatives, no metabolic cause). It changes nothing in the brain; it makes the exam valid.'}[k];if(ER)return ER}
  if(k==='abx')return'Antibiotics prevent or treat infection (meningitis after an open fracture or a CSF leak). Infection is not active in the model at this moment, so no number moves.';
  if(/^(ache|mem|rivas|ssri|ex|abeta|ster|ldopa|dmt|vmat|dbs)$/.test(k))return'The effect builds over months to years and is mostly in symptoms and scores, not in how the brain looks. Press ▶ or drag the timeline far forward, then use Before / after.';
  if(late)return'It was given late: by now the damage it prevents has already happened. Undo it, drag the timeline earlier, and give it sooner to see the difference.';
