@@ -1,21 +1,21 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=33';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=34';
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=33';
 import {RX, DX} from './explain.js?v=33';
 import {SCEN, GROUPS} from './scen.js?v=33';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=33';
-import * as DV2 from './devices2.js?v=33';
-import * as FLOW from './flow.js?v=33';
+import * as EX from './extras.js?v=34';
+import * as DV2 from './devices2.js?v=34';
+import * as FLOW from './flow.js?v=34';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=33';
 import {IMG} from './images.js?v=33';
 import {STUDY} from './study.js?v=33';
-import * as L3 from './leads3d.js?v=33';
+import * as L3 from './leads3d.js?v=34';
 import {PEARL, together} from './pearls.js?v=33';
 import {LEADDIR, leadOf} from './rhythm.js?v=33';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=33';
-import * as CL from './clot.js?v=33';
+import * as CL from './clot.js?v=34';
 import * as HS from './sounds.js?v=33';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
@@ -84,7 +84,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=33').then(m => m.on('error', showErr));
+import('./core.js?v=34').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -252,7 +252,7 @@ function restore() {
   setTimeout(listenSync, 0);
   if (G.on) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   clearTimeout(seqTimer); paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
-  S.hidden.clear(); S.iso = null; S.picked = null; $('#pick').style.display = 'none';
+  S.hidden.clear(); S.iso = null; S.picked = null; $('#pick').style.display = 'none'; glow(null);
   document.querySelectorAll('#p-exp [data-k="none"]').forEach(b => b.click());
   document.querySelectorAll('#p-dev [data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false')); devShown.clear();
   const u = window.__ui; speed = 1; u.sp.value = 1; playing = true; u.play.setAttribute('aria-pressed', true); u.play.textContent = 'Beating';
@@ -276,7 +276,7 @@ function clearForNewCase() {
   pmClose(); setFlow(false, true);
   devShown.clear(); document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
-  S.iso = null; S.picked = null; $('#pick').style.display = 'none';
+  S.iso = null; S.picked = null; $('#pick').style.display = 'none'; glow(null);
   if (focusSpr) { focusSpr.visible = false; focusLbl.style.display = 'none'; }
   if (DF.mode !== 'off' || DF.charged || DF.sync) { DF.charged = 0; DF.sync = false; mon.sync = false; DF.thr = 0; DF.pulseOK = false; DF.waitSync = null; dfMode('off'); }
   if (DF.open) { $('#defib')?.classList.remove('on'); DF.open = false; }
@@ -1015,14 +1015,27 @@ function setupPick() {
   const cv = get().renderer.domElement; let down = null;
   cv.addEventListener('pointerdown', e => down = {x:e.clientX, y:e.clientY, t:performance.now()});
   cv.addEventListener('pointerup', e => { if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y); if (d < 6 && performance.now() - down.t < 500) doPick(e.clientX, e.clientY); down = null; });
-  $('#pick .x').onclick = () => { $('#pick').style.display = 'none'; };
+  $('#pick .x').onclick = () => { $('#pick').style.display = 'none'; glow(null); };
   makeDrag($('#pick'), $('#pick h3'));
 
 }
+// selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null; const wallSub = new Map();
+function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+function chamberGeo(g, ch) {   // just one chamber of the wall mesh (faces whose chamber tag matches), sharing the wall's buffers
+  const key = g.uuid + ch; if (wallSub.has(key)) return wallSub.get(key);
+  const aw = g.attributes.aw, ix = g.index ? g.index.array : null, n = ix ? ix.length : g.attributes.position.count, out = [];
+  for (let i = 0; i < n; i += 3) { const a = ix ? ix[i] : i; if (Math.round(aw.getX(a) * 255) === ch) out.push(a, ix ? ix[i + 1] : i + 1, ix ? ix[i + 2] : i + 2); }
+  const s = new THREE.BufferGeometry(); for (const k in g.attributes) s.setAttribute(k, g.attributes[k]); s.setIndex(out);
+  s.boundingSphere = g.boundingSphere; wallSub.set(key, s); return s;
+}
 function doPick(x, y) {
   const h = pickAt(x, y); const box = $('#pick');
-  if (!h) { box.style.display = 'none'; return; }
+  if (!h) { box.style.display = 'none'; glow(null); return; }
   const o = h.object, u = o.userData; S.picked = u.id;
+  if (u.cat === 'wall' && o.geometry.attributes.aw) glow([[o, chamberGeo(o.geometry, Math.round(o.geometry.attributes.aw.getX(h.face.a) * 255))]], {rim:'both'});
+  else if (u.cat === 'dev') { let g = o; while (g && !g.userData.key) g = g.parent; glow(g || o); }
+  else glow(o);
   if (u.cat === 'dev') { let g = o; while (g && !g.userData.key) g = g.parent; if (g) { highlightDevice(g.userData.key); u.devKey = g.userData.key; } }
   let name = u.name, desc = DESC[u.name] || DESC[u.cat] || (u.devKey ? DX[u.devKey]?.what || DEVTXT[u.devKey] || '' : '');
   if (u.cat === 'wall') { const ch = Math.round(h.object.geometry.attributes.aw.getX(h.face.a) * 255); const te = Math.round(h.object.geometry.attributes.aw.getY(h.face.a) * 255);

@@ -1,23 +1,23 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=19';
+import * as C from './core.js?v=20';
 import * as Ph from './phys.js?v=19';
 import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=19';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=19';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=20';
 import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=19';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=19';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=20';
 import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=19';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=19';
 import {IMG} from './images.js?v=19';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=19';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=20';
 import {initVentConsole, openVentConsole} from './ventui.js?v=19';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=19';
 import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=19';
 import {lookFor} from './focus.js?v=19';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=19';
-import {initAlveoli, openAlveoli} from './alv.js?v=19';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=20';
+import {initAlveoli, openAlveoli} from './alv.js?v=20';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -254,7 +254,10 @@ function tabTo(p) { $$('.tab').find(t => t.dataset.p === p)?.click(); }
 
 // ---------------------------------------------------------------- picking
 const pick = $('#pick');
-pick.querySelector('.x').onclick = () => pick.style.display = 'none';
+pick.querySelector('.x').onclick = () => { pick.style.display = 'none'; glow(null); };
+// selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null;
+function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const INFO = {
   'FMA7333':'Right upper lobe: apical, posterior and anterior segments. Above the horizontal fissure. Reactivation TB and aspiration while lying flat (posterior segment) like it here.',
   'FMA7383':'Right middle lobe: medial and lateral segments, between the horizontal and oblique fissures. Touches the right heart border: if it is consolidated the heart border disappears on X-ray.',
@@ -269,15 +272,15 @@ const INFO = {
 };
 stage.addEventListener('click', e => {
   if (e.target !== C.get().renderer.domElement) return;
-  const hit = C.pickAt(e.clientX, e.clientY); if (!hit) { pick.style.display = 'none'; return; }
-  const m = hit.object, id = m.userData.id;
+  const hit = C.pickAt(e.clientX, e.clientY); if (!hit) { pick.style.display = 'none'; glow(null); return; }
+  const m = hit.object, id = m.userData.id; glow(m);
   pick.querySelector('h3').textContent = m.userData.name;
   let d = INFO[id] || ({rib:'Rib: moves up and out with each breath (bucket handle laterally, pump handle at the front).', icm:'Intercostal muscles: externals help inspiration, internals forced expiration.', acc:'Accessory muscle of breathing: works only when breathing is hard.', abd:'Abdominal muscle: pushes the diaphragm up in forced expiration (COPD, coughing).', heart:'Heart.', aorta:'Aorta and its branches.', cava:'Great veins.', dev:'Drawn device.'}[m.userData.cat] || '');
   const li = LOBE_IDS.indexOf(id);
   if (li >= 0) { const c = current(); const st = []; if (c.lob[li] > 0.2) st.push('collapsed'); if (c.cons[li] > 0.2) st.push('consolidated'); if (st.length) d += ' <b>Now: ' + st.join(', ') + '.</b>'; }
   pick.querySelector('.d').innerHTML = d;
   const row = pick.querySelector('.row'); row.innerHTML = '';
-  row.append(h('button', {class:'btn sm', onclick:() => { S.hidden.add(id); C.applyVis(); pick.style.display = 'none'; }}, 'Hide'), h('button', {class:'btn sm', onclick:() => { S.hidden.clear(); S.iso = null; C.applyVis(); }}, 'Show all'));
+  row.append(h('button', {class:'btn sm', onclick:() => { S.hidden.add(id); C.applyVis(); pick.style.display = 'none'; glow(null); }}, 'Hide'), h('button', {class:'btn sm', onclick:() => { S.hidden.clear(); S.iso = null; C.applyVis(); }}, 'Show all'));
   if (li >= 0) row.append(h('button', {class:'btn sm', onclick:() => flashLobe(li)}, 'Highlight'));
   pick.style.display = 'block';
 });

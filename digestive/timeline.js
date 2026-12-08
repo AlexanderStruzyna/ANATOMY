@@ -6,7 +6,7 @@
 //   k: how far the case's own findings have developed (0 = normal, 1 = as at presentation, >1 = worse; fx and organ changes scale with it)
 //   show: case lesion keys visible (default: all once k >= 0.5); add: extra lesion specs; grow: {lesion key: size multiplier}
 //   cam: 'where' (frame the problem), 'close', 'slice', 'wide' or a view id; w: short "Watch:" cue for the 3D view.
-import * as C from './core.js?v=14';
+import * as C from './core.js?v=15';
 import {TL} from './tl1.js?v=14';
 import {TL2} from './tl2.js?v=14';
 import {TL3} from './tl3.js?v=14';

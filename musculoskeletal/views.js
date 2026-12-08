@@ -1,6 +1,6 @@
 // Plain-language descriptions of what each scenario's 3D animation shows, the stage-by-stage story,
 // and the suggested camera views. Generated from the scenario's fx data, so every scenario gets them.
-import {LIGS, NVS} from './fx.js?v=32';
+import {LIGS, NVS} from './fx.js?v=33';
 
 const DIRW = {ant:'forward', post:'backward', lat:'outward (away from the midline)', med:'inward (toward the midline)', prox:'along the bone so the ends overlap (shortening)', dist:'away from the other end (distraction)', up:'upward', down:'downward', in:'inward'};
 const PAT = {

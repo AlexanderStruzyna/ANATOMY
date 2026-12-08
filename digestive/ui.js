@@ -1,15 +1,15 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=14';
+import * as C from './core.js?v=15';
 import {INFO} from './parts.js?v=14';
 import {CASES, GROUPS, caseById} from './cases.js?v=14';
-import {TX, DEV} from './tx.js?v=14';
+import {TX, DEV} from './tx.js?v=15';
 import {IMG} from './images.js?v=14';
-import {initTreat} from './treat.js?v=14';
-import {initQuiz} from './quiz.js?v=14';
+import {initTreat} from './treat.js?v=15';
+import {initQuiz} from './quiz.js?v=15';
 import {DEPTH} from './casedepth.js?v=14';
 import {wallPanel, SEG_OF} from './wall.js?v=14';
-import {initTimeline} from './timeline.js?v=14';
+import {initTimeline} from './timeline.js?v=15';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -244,6 +244,7 @@ export function infoCard(key, opt = {}) {
   const regions = S.rc?.[tgt] ? [tgt] : [], keys = regions.length ? [] : [tgt];
   C.highlight(regions, keys);
   const part = S.parts.find(p => p.n === tgt), isDis = inf?.g === 'Disease';
+  if (part?.mesh && part.c !== 'skin') C.glow(part.mesh); else if (!opt.tap) C.glow(null);
   const dl = C.drawnByKey(tgt)[0]?.userData.layer;
   const fo = regions.length ? [[REGION_ORG(tgt)], [], {outline:[REGION_ORG(tgt)]}] : part ? [[part.org || part.id], [tgt]] : dl ? [[], [tgt], {layers:[dl], outline:[tgt]}] : null;
   UI.focusOn = UI.focusOn ?? true;
@@ -263,7 +264,7 @@ export function infoCard(key, opt = {}) {
 C.on('pick', hit => {
   if (!hit) return;
   if (hit.dev) { const d = DEV[hit.dev]; const eb = popup('popI', d?.n || 'Device'); eb.innerHTML = `<p>${esc(devText[hit.dev] || '')}</p>`; return; }
-  infoCard(hit.key, {fly:true});
+  infoCard(hit.key, {fly:true, tap:true});
 });
 const devText = {ngt:'Nasogastric tube through the nose, pharynx and oesophagus into the stomach: decompression, drainage or feeding. Confirm position on X-ray before first use.', ngtlung:'This feeding tube has gone down the trachea into the right lower lobe bronchus instead of the oesophagus. Remove it and re-place.', mtube:'Minnesota tube: the gastric balloon is pulled up against the GE junction to compress the feeding veins; an oesophageal balloon can compress the varices directly. Airway protected first; a bridge to TIPS for up to 24 h.', tips:'TIPS: a covered stent from a hepatic vein through the liver into the portal vein lowers portal pressure. Risk: encephalopathy, heart failure.', ercpstent:'Plastic stent placed at ERCP from the bile duct through the papilla into the duodenum.', chcy:'Percutaneous cholecystostomy drain through the liver into the gallbladder.', para:'Paracentesis catheter in the left lower quadrant, lateral to the rectus sheath (avoiding the inferior epigastric artery).', rtube:'Rectal tube decompressing the sigmoid and descending colon.', pdrain:'Image-guided percutaneous drain in a pancreatic collection.', ldrain:'Image-guided percutaneous drain in a liver abscess.', scope:'Endoscope passed through the mouth, oesophagus and stomach into the duodenum.'};
 
@@ -464,6 +465,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=14').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=15').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

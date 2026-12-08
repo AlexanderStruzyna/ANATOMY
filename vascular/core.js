@@ -3,6 +3,11 @@
 // travels out along the arteries with each heartbeat, red cells flowing through the tree, and per-case lesions
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
 import * as THREE from './three.module.min.js';
+
+// selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null;
+export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
 import {OrbitControls} from './OrbitControls.js?v=16';
 export {THREE};
 
@@ -792,6 +797,7 @@ function hookPick() {
       const more = S.parts.filter(p => p.mesh && p.mesh.visible && (['bone', 'cart', 'lung', 'eye'].includes(p.c) || (p.c === 'skin' && S.see === 0))).map(p => p.mesh);
       hit = raycaster.intersectObjects(more, false)[0];
     }
+    glowHit(hit && !hit.object.userData.pulse ? hit.object : null, hit && hit.object.userData.part?.c === 'skin');
     emit('pick', hit ? {pulse:hit.object.userData.pulse, ves:hit.object.userData.ves, part:hit.object.userData.part, point:hit.point} : null);
   });
 }

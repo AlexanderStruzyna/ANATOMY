@@ -1,6 +1,6 @@
 // Extra named parts on the cut kidney: tap-able pins for structures that are part of a bigger mesh (fornix, area
 // cribrosa, medullary rays, corticomedullary junction, renal lobe, hilum, sinus, compound papilla, infundibulum).
-import {THREE, S, G} from './core.js?v=13';
+import {THREE, S, G} from './core.js?v=14';
 export const KP = [];
 function surf(a, d) {   // march from the papilla apex out along the pyramid axis to the kidney surface
   const p = new THREE.Vector3(...a), dir = new THREE.Vector3(...d).normalize();

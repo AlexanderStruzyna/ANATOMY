@@ -3,6 +3,19 @@
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import * as THREE from './three.module.min.js';
+
+// selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null;
+export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+const RGEO = new Map();
+function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. sigmoid colon), sharing the organ's buffers
+  const key = g.uuid + ':' + rid; if (RGEO.has(key)) return RGEO.get(key);
+  const ix = g.index ? g.index.array : null, n = ix ? ix.length : g.attributes.position.count, out = [];
+  for (let i = 0; i < n; i += 3) { const a = ix ? ix[i] : i; if (part.attr[a * part.a] === rid) out.push(a, ix ? ix[i + 1] : i + 1, ix ? ix[i + 2] : i + 2); }
+  const s = new THREE.BufferGeometry(); for (const k in g.attributes) s.setAttribute(k, g.attributes[k]); s.setIndex(out); s.boundingSphere = g.boundingSphere;
+  RGEO.set(key, s); return s;
+}
+const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
 import {OrbitControls} from './OrbitControls.js?v=14';
 export {THREE};
 
@@ -657,9 +670,11 @@ function hookPick() {
     // thin drawn things (ducts, small arteries) win if they are almost as close as the organ under them
     const thin = hits.find(h => h.object.userData.key && !h.object.userData.part); if (thin && hit && thin.distance - hit.distance < 1.2) hit = thin;
     if (!hit) { const more = S.parts.filter(p => p.mesh?.visible && ['bone', 'cart', 'wall', 'diaph', 'mouthm', 'lung', 'eye', ...(S.see === 0 ? ['skin'] : [])].includes(p.c)).map(p => p.mesh); hit = raycaster.intersectObjects(more, false).filter(h => !S.cut || inCut(h.point))[0]; }
-    if (!hit) return emit('pick', null);
+    if (!hit) { glow(null); return emit('pick', null); }
     const part = hit.object.userData.part; let region = null;
     if (part?.attr && hit.face) region = S.regions[part.attr[hit.face.a * part.a]];
+    if (region != null) glow([[hit.object, regionGeo(hit.object.geometry, part, part.attr[hit.face.a * part.a])]], {rim:'both'});
+    else glowHit(hit.object, part?.c === 'skin');
     emit('pick', {key:hit.object.userData.key || region || part?.n, part, region, point:hit.point, lesion:hit.object.userData.lesion, dev:hit.object.userData.dev});
   });
 }

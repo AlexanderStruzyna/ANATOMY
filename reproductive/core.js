@@ -3,6 +3,11 @@
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
 import * as THREE from './three.module.min.js';
+
+// selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
+let GLOW = null;
+export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
 import {OrbitControls} from './OrbitControls.js?v=15';
 import {LINES, NODES} from './lines.js?v=15';
 
@@ -644,6 +649,7 @@ function hookPick() {
     let hit = hits.find(h => h.object.material !== GHOST) || hits[0];   // solid (focused) structures win over faint glass in front of them
     if (hit) { const near = hits.filter(h => h.distance < hit.distance + 0.6); hit = near.find(h => h.object.userData.line || h.object.userData.ovl) || hit; }
     if (!hit) { const sheets = raycaster.intersectObjects(objs.filter(o => ['broad', 'tunica'].includes(o.userData.p.c)), false)[0]; hit = sheets; }
+    glowHit(hit?.object, hit?.object?.userData.p?.c === 'skin');
     emit('pick', hit ? {p:hit.object.userData.p, point:hit.point, obj:hit.object} : null);
   });
 }

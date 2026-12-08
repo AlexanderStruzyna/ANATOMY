@@ -1,6 +1,6 @@
 // Dialysis tab: indications, haemodialysis, CRRT with a live circuit (settings, dose, filtration fraction, pressures and
 // alarm troubleshooting, anticoagulation), and peritoneal dialysis. "Apply to the patient" starts it in the physiology.
-import * as C from './core.js?v=13';
+import * as C from './core.js?v=14';
 import {P} from './phys.js?v=13';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
