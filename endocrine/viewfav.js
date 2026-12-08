@@ -4,7 +4,7 @@
    Pins are saved per simulator and per row on this device. The original buttons stay where they are and keep
    their own click code: this file only hides or shows them, so nothing about how a view works changes.
    Copy this file into each sim folder and load it after the page scripts:
-   <script src="viewfav.js?v=13" data-sim="lungs" defer></script>                                             */
+   <script src="viewfav.js?v=1" data-sim="lungs" defer></script>                                             */
 (() => {
   if (window.__viewfav) return; window.__viewfav = 1;
   const me = document.currentScript;
@@ -64,8 +64,11 @@
   const isOn = b => b.classList.contains('on') || b.getAttribute('aria-pressed') === 'true';
   const gone = b => b.style.display === 'none' || b.hidden;
   const store = r => 'vf:' + sim + ':' + r.sel;
-  const load = r => { try { const v = JSON.parse(localStorage.getItem(store(r))); if (Array.isArray(v)) return v; } catch (e) {} return null; };
-  const save = (r, v) => { try { v ? localStorage.setItem(store(r), JSON.stringify(v)) : localStorage.removeItem(store(r)); } catch (e) {} };
+  /* pins live in memory first, so a ☆ always works even where the browser blocks storage (embedded or private views);
+     they are also written to localStorage so they survive a reload wherever that is allowed */
+  const mem = {};
+  const load = r => { const k = store(r); if (k in mem) return mem[k]; try { const v = JSON.parse(localStorage.getItem(k)); if (Array.isArray(v)) return (mem[k] = v); } catch (e) {} return null; };
+  const save = (r, v) => { const k = store(r); if (v) mem[k] = v; else delete mem[k]; try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) {} };
 
   function views(r) {
     const el = document.querySelector(r.sel); if (!el) return [];
@@ -103,7 +106,7 @@
   function watch(r) {
     const el = document.querySelector(r.sel); if (!el || r.obs) return !!r.obs;
     let q = 0; const go = () => { q = 0; apply(r); };
-    r.obs = new MutationObserver(() => { if (!q) q = requestAnimationFrame(go); });
+    r.obs = new MutationObserver(ms => { if (!q && ms.some(m => m.target !== el || m.type === 'childList')) q = requestAnimationFrame(go); });
     r.obs.observe(el, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'style', 'hidden']});
     apply(r); return true;
   }
@@ -132,12 +135,14 @@
     const groups = r.groups ? r.groups.map(([n, re]) => [n, re, []]) : [[r.name === 'Views' ? 'Views' : r.name, /./, []]];
     for (const b of list) { const t = label(b); (groups.find(g => g[1].test(t)) || groups[groups.length - 1])[2].push(b); }
     const n = list.filter(b => p.has(keyOf(b))).length;
-    pop.innerHTML = `<div class="vfhd">${esc(r.name === 'View' ? 'Views' : r.name)} <small>tap ☆ to pin to the bar</small><button class="vfx" aria-label="Close">✕</button></div>` +
+    const html = `<div class="vfhd">${esc(r.name === 'View' ? 'Views' : r.name)} <small>tap ☆ to pin to the bar</small><button class="vfx" aria-label="Close">✕</button></div>` +
       groups.filter(g => g[2].length).map(g => (groups.length > 1 ? `<div class="vfg">${esc(g[0])}</div>` : '') + g[2].map(b => {
         const k = esc(keyOf(b)), pn = p.has(keyOf(b));
         return `<div class="vfi"><button type="button" class="vfgo${isOn(b) ? ' on' : ''}" data-k="${k}">${esc(label(b))}</button><button type="button" class="vfs${pn ? ' on' : ''}" data-k="${k}" aria-pressed="${pn}" title="${pn ? 'Unpin from the bar' : 'Pin to the bar'}" aria-label="${pn ? 'Unpin' : 'Pin'} ${esc(label(b))}">${pn ? '★' : '☆'}</button></div>`;
       }).join('')).join('') +
       `<div class="vfft">${n} pinned${n > 3 ? ' (2 or 3 keeps the bar tidy)' : ''}<button type="button" class="vfrs">Reset pins</button></div>`;
+    /* only rebuild when something changed: rebuilding mid-tap swallows the tap on phones */
+    if (html !== pop._html) { pop._html = html; pop.innerHTML = html; }
   }
   function place() {
     if (innerWidth <= 620) { pop.style.left = pop.style.top = ''; return; }
