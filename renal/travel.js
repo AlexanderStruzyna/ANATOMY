@@ -2,10 +2,11 @@
 // (not a jump to the middle), the slider scrubs anywhere along it, Ride follows a drop of filtrate the whole way.
 // The guide card at each stop gives the zone, tubular fluid osmolality, how much is reclaimed by then, the drugs and
 // hormones that act there, the disease there, and a button down to the cell close-up (cell.js).
-import * as C from './core.js?v=14';
-import {N} from './nephron.js?v=14';
-import {DRUG, DRUGS} from './drugs.js?v=13';
-import {openCell, CELLS} from './cell.js?v=13';
+import * as C from './core.js?v=16';
+import {N} from './nephron.js?v=16';
+import {DRUG, DRUGS} from './drugs.js?v=16';
+import {openCell, CELLS} from './cell.js?v=16';
+import {startDrugFx, stopDrugFx, setPhase, STEPS as FXSTEPS} from './drugfx.js?v=16';
 const {S, THREE} = C;
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -158,13 +159,37 @@ export function drugCard(id) {
   const eb = popup('popD', '💊 ' + d.n.split(' (')[0]);
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
   const st = STOP[d.stop];
-  eb.innerHTML = `<p class="small">${esc(d.cls)}</p><p><b>${esc(d.n)}</b></p><p>${esc(d.m)}</p>
+  eb.innerHTML = `<div id="dfx"></div><p class="small">${esc(d.cls)}</p><p><b>${esc(d.n)}</b></p><p>${esc(d.m)}</p>
     <h3 style="margin:8px 0 4px;font-size:14px">What happens</h3><ul style="margin:0;padding-left:18px">${li(d.fx)}</ul>
     <h3 style="margin:8px 0 4px;font-size:14px">Used for</h3><ul style="margin:0;padding-left:18px">${li(d.use)}</ul>
     ${d.ae.length ? `<h3 style="margin:8px 0 4px;font-size:14px">Watch for</h3><ul style="margin:0;padding-left:18px">${li(d.ae)}</ul>` : ''}
-    <div class="bar" style="margin-top:10px">${st ? `<button class="btn sm" data-go>📍 Travel to ${esc(st.n.split(' (')[0])}</button>` : ''}<button class="btn sm go" data-cell>🔎 See it in the cell</button></div>`;
+    <div class="bar" style="margin-top:10px"><button class="btn sm go" data-watch>▶ Watch it work in the nephron</button>${st ? `<button class="btn sm" data-go>📍 Travel to ${esc(st.n.split(' (')[0])}</button>` : ''}<button class="btn sm go" data-cell>🔎 See it in the cell</button></div>`;
   eb.querySelector('[data-go]')?.addEventListener('click', () => { stopRide(); goStop(STOPS.indexOf(st), {open:false}); glow(st); });
   eb.querySelector('[data-cell]').onclick = () => openCell(d.cell, popup, {drugs:[d.id]});
+  eb.querySelector('[data-watch]').onclick = () => watch(d.id, eb);
+}
+// step through the drug acting on the 3D nephron: how it gets there, what it blocks, what follows, what you see
+function watch(id, eb) {
+  const steps = FXSTEPS(id), st = STOP[DRUG[id].stop]; let i = 0;
+  stopRide(); if (S.level !== 'nephron') C.setLevel('nephron', true);
+  startDrugFx(id);
+  const box = eb.querySelector('#dfx'); eb.scrollTop = 0;
+  // park the card at the side of the 3D view so the nephron stays visible
+  const pop = eb.closest('.pop'), sr = document.getElementById('stage')?.getBoundingClientRect();
+  if (pop && sr && innerWidth > 640) { const w = Math.min(340, sr.width * 0.4); pop.dataset.moved = 1; pop.style.width = w + 'px'; pop.style.left = (sr.right - w - 8) + 'px'; pop.style.top = (sr.top + 8) + 'px'; pop.style.maxHeight = (sr.height - 16) + 'px'; }
+  document.getElementById('popG')?.classList.remove('on');
+  const show = () => {
+    const s = steps[i]; setPhase(i);
+    box.innerHTML = `<div class="tlcause" style="border-color:#c070ff;background:rgba(192,112,255,.1)"><div class="tlat" style="color:#d9a8ff">Step ${i + 1} of ${steps.length}</div><h3 style="margin:2px 0 4px;font-size:15px">${esc(s.t)}</h3><p style="margin:2px 0">${esc(s.x)}</p>
+      <div class="bar" style="margin-top:6px"><button class="btn sm" data-fx="prev" ${i ? '' : 'disabled'}>◀ Back</button><button class="btn sm go" data-fx="next">${i < steps.length - 1 ? 'Next ▶' : '✓ Done'}</button><button class="btn sm" data-fx="stop">✕ Stop</button></div></div>`;
+    box.querySelector('[data-fx=prev]').onclick = () => { i = Math.max(0, i - 1); show(); };
+    box.querySelector('[data-fx=next]').onclick = () => { if (i < steps.length - 1) { i++; show(); } else { box.innerHTML = ''; } };
+    box.querySelector('[data-fx=stop]').onclick = () => { stopDrugFx(); box.innerHTML = ''; };
+    if (s.view === 'whole') { T.on = false; T.goal = null; C.view(C.VIEWS.nephron[0]); }
+    else if (s.view === 'site' && st) { goStop(STOPS.indexOf(st), {open:false}); glow(st); }
+    else if (s.view === 'down') { const k = STOPS.findIndex(x => x.id === 'imcd'); goStop(st && STOPS.indexOf(st) > k ? STOPS.indexOf(st) : k, {open:false}); }
+  };
+  show();
 }
 function glow(st) { const seg = {pct:'pct', pst:'pst', tal_m:'tal', tal_c:'tal', dct:'dct', ccd:'cd', omcd:'cd', imcd:'cd', md:'md', glom:null, aff:'aff', cnt:'cnt', tdl_o:'tdl', tdl_i:'tdl'}[st.id]; const ms = seg ? [...(N.segs[seg] || [])] : []; if (st.id === 'glom' && N.tuft) ms.push(N.tuft); C.outline(ms); }
 export function drugList() {

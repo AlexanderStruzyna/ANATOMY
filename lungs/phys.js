@@ -68,7 +68,7 @@ export const Sx = {
   // breath machine
   V:0, Q:0, Paw:0, Pmus:0, phase:'exp', tPhase:0, tLast:0, breathType:'', curP:0, peakQ:0, vtAcc:0, vtiLast:0, vteLast:0, vteAcc:0,
   hold:null, holdRes:null, effT:0, effPeriod:4.3, effA:4.5, effTi:1.6, Pprvc:15, aprvHigh:true, missed:0, double:0, trigCount:0,
-  apneaT:0, lastBreaths:[], peakLast:0, pplatEst:0, peepTot:0, eeFlow:0,
+  apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, effHad:false, effPk:'', effJit:1, coughT:-9, pushT:-9, revT:-9, lastQart:0, lastBreaths:[], peakLast:0, pplatEst:0, peepTot:0, eeFlow:0,
   // gas exchange
   PaCO2:40, PaO2:95, SaO2:0.97, SpO2:97, pH:7.4, HCO3:24, EtCO2:37, CaO2:19, CvO2:14, Shunt:0.03, VDVT:0.28, VE:7, VA:5, FiO2:0.21,
   HR:78, SBP:126, DBP:72, MAP:90, CO:5.2, RRtot:14, Tc:37, lact:1, arrest:false, distress:0, Pmean:5, PEEPi:0,
@@ -77,7 +77,7 @@ export const Sx = {
 export function resetSim(pat, opts = {}) {
   Object.assign(Sx, {pat, vent:Object.assign(baseVent(), opts.vent || {}), dev:opts.dev || 'ra', devSet:Object.assign({L:2, F:40, IPAP:12, EPAP:6}, opts.devSet || {}),
     intubated:!!opts.intubated, ett:Object.assign({pos:'trach', depth:23, cuff:1, size:7.5, obst:0, kink:0}, opts.ett || {}), trach:!!opts.trach,
-    disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0,
+    disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, coughT:-9, pushT:-9, revT:-9,
     lastBreaths:[], peakLast:0, arrest:false, alarms:[], events:[], log:[]});
   if (Sx.intubated) Sx.dev = 'vent';
   const g = opts.gas || {};
@@ -108,6 +108,7 @@ function resist(insp) {
   if (Sx.intubated) { r += 5 * Math.pow(8 / Sx.ett.size, 4.5) * 0.6; r += Sx.ett.obst * 45 + Sx.ett.kink * 60; }
   if (!insp && p.flowLim > 0) r *= 1 + p.flowLim * clamp((Sx.V - peepNow() * p.C) / 0.5, 0, 1) * 0 + p.flowLim * 0.6;
   r *= 1 + 2.4 * p.upper * (insp ? 1 : 0.5);
+  if (Sx.intubated) { const B = BX(); r += B.bite * B.biteOn * 90 + B.secr * 9; }
   return r;
 }
 // compliance: stiffer when overdistended (above ~2 L above relaxation) or when the lung is collapsed
@@ -117,18 +118,40 @@ function compliance() {
   if (p.tension > 0) c *= 1 - 0.55 * p.tension;
   return Math.max(0.008, c);
 }
-const breathing = () => !Sx.arrest && !Sx.pat.paralysed && Sx.pat.drive * (1 - 0.85 * Sx.pat.sedation) > 0.05;
+// behaviour modifiers from the chosen patient scenario (behave.js fills Sx.bx); defaults = calm, in sync
+export const BX0 = {drive:1, rr:1, ti:0, amp:1, pexp:0, irr:0, fight:0, cough:0, bite:0, biteOn:0, secr:0, rev:0, auto:0};
+const BX = () => Sx.bx || BX0;
+// sedation that actually depresses breathing: dexmedetomidine and ketamine sedate without stopping the drive
+const respSed = () => Sx.pat.respSed ?? Sx.pat.sedation;
+const breathing = () => !Sx.arrest && !Sx.pat.paralysed && Sx.pat.drive * (1 - 0.85 * respSed()) * BX().drive > 0.05;
 
 // ---------------------------------------------------------------- the breath machine (called every frame with real dt)
 export function step(dt) {
   const p = Sx.pat, v = Sx.vent; Sx.t += dt;
   // ---- patient effort (muscle pressure)
   const D = effDrive();
-  Sx.effPeriod = 60 / clamp(p.RR0 * Math.pow(D, 0.8), 3, 44);
-  Sx.effTi = Sx.effPeriod * clamp(p.Tifrac, 0.25, 0.5);
-  Sx.effA = breathing() ? p.A0 * Math.pow(D, 0.45) * (1 - 0.7 * p.weak) * (1 - 0.6 * p.fatigue) : 0;
-  Sx.effT += dt; if (Sx.effT > Sx.effPeriod) Sx.effT -= Sx.effPeriod;
+  const B = BX();
+  // opioids slow the rate more than they shrink each breath (Sx.medRate from drips.js)
+  Sx.effPeriod = 60 / clamp(p.RR0 * Math.pow(D, 0.8) * B.rr * (Sx.medRate ?? 1), 3, 50) * Sx.effJit;
+  Sx.effTi = Math.min(1.8, Sx.effPeriod * clamp(B.ti || p.Tifrac, 0.25, 0.6));   // neural inspiratory time rarely exceeds 1.5-1.8 s
+  Sx.effA = breathing() ? p.A0 * Math.pow(D, 0.45) * B.amp * (1 - 0.7 * p.weak) * (1 - 0.6 * p.fatigue) : 0;
+  Sx.effT += dt;
+  if (Sx.effT > Sx.effPeriod) {   // a new neural breath: was the last effort answered by the ventilator?
+    if (onVent() && !Sx.effHad && Sx.effPk === 'exp' && Sx.effA > 1.5) { Sx.missed++; Sx.missedT.push(Sx.t); }
+    Sx.effT -= Sx.effPeriod; Sx.effHad = false; Sx.effPk = ''; Sx.effJit = 1 + B.irr * (Math.random() - 0.5) * 0.9;
+  }
+  if (!Sx.effPk && Sx.effT > Sx.effTi * 0.4) Sx.effPk = Sx.phase;
   Sx.Pmus = Sx.effT < Sx.effTi ? Sx.effA * Math.sin(Math.PI * Sx.effT / Sx.effTi) : 0;
+  const muscles = !Sx.arrest && !p.paralysed;
+  // active expiration: abdominal muscles push air out (forced exhalation, fighting, late cycling in COPD)
+  if (muscles && B.pexp > 0 && Sx.effA > 0 && Sx.effT >= Sx.effTi) { const te = Sx.effPeriod - Sx.effTi, x = (Sx.effT - Sx.effTi) / Math.max(0.3, te * 0.6); if (x < 1) Sx.Pmus -= B.pexp * Math.sin(Math.PI * x); }
+  // fighting: sudden pushes against the breath; coughs: quick gasp then an explosive push (40-100 cmH2O in real coughs)
+  if (muscles && B.fight > 0 && Sx.t - Sx.pushT > 1.2 && Math.random() < dt * 0.45 * B.fight) Sx.pushT = Sx.t;
+  if (muscles && Sx.t - Sx.pushT < 0.5) Sx.Pmus -= 18 * B.fight * Math.sin(Math.PI * (Sx.t - Sx.pushT) / 0.5);
+  if (muscles && B.cough > 0 && Sx.t - Sx.coughT > 3 && Math.random() < dt * B.cough / 20) Sx.coughT = Sx.t;
+  if (muscles && Sx.t - Sx.coughT < 0.75) { const x = Sx.t - Sx.coughT; Sx.Pmus += x < 0.3 ? 9 * Math.sin(Math.PI * x / 0.3) : -45 * Math.min(1, B.cough) * Math.sin(Math.PI * (x - 0.3) / 0.45); }
+  // reverse triggering: a ventilator breath entrains a reflex diaphragm contraction part-way through it (deep sedation, ARDS)
+  if (muscles && Sx.t - Sx.revT > 0 && Sx.t - Sx.revT < 0.9) Sx.Pmus += 9 * B.rev * Math.sin(Math.PI * (Sx.t - Sx.revT) / 0.9);
   if (p.upper > 0.6 && !Sx.intubated) Sx.Pmus *= 1;   // obstructed upper airway: big efforts, small flows (through resistance)
   const peep = peepNow(); const C = compliance();
   let paw = peep, q;
@@ -142,19 +165,26 @@ export function step(dt) {
     if (Sx.hold.t > 25) Sx.hold = null;
   }
   if (support === 'vent') {
-    const mode = v.mode;
-    const mand = 60 / v.RR, since = Sx.t - Sx.tLast;
+    // apnoea backup: in spontaneous modes, 20 s without a breath switches to volume control breaths until the patient
+    // triggers again (most ventilators return after 2 patient-triggered breaths in a row)
+    const mode = Sx.backup ? 'VC' : v.mode;
+    const mand = 60 / (Sx.backup ? Math.max(v.RR, 12) : v.RR), since = Sx.t - Sx.tLast;
     if (Sx.phase === 'exp') {
       // trigger: patient effort makes inspiratory flow above the trigger, or the timer runs out
+      // auto-triggering: a leak or the heartbeat shaking the circuit makes flow that the ventilator mistakes for effort
+      const qArt = B.auto > 0 ? B.auto * 3.4 * Math.max(0, Math.sin(2 * Math.PI * Sx.HR / 60 * Sx.t)) + B.auto * 1.2 : 0;
       const qPat = (peep - Sx.V / C + Sx.Pmus) / resist(true);
-      const canTrig = Sx.tPhase > 0.35 && mode !== 'APRV';
+      const canTrig = Sx.tPhase > 0.25 && mode !== 'APRV';
       let start = null;
       if (canTrig && qPat * 60 > v.Trig && Sx.Pmus > 0.5) start = 'pt';
+      else if (qArt > 0 && canTrig && Sx.tPhase > 0.8 && qPat * 60 + qArt > v.Trig) { start = 'pt'; Sx.autoT.push(Sx.t); }
       else if (mode !== 'PS' && mode !== 'CPAP' && mode !== 'APRV' && since >= mand) start = 'time';
-      if (Sx.Pmus > 2 && qPat * 60 < v.Trig && Sx.effT < dt * 1.5 + 0.02 && Sx.phase === 'exp' && Sx.tPhase > 0.35) Sx.missed++;
-      if (mode === 'PS' || mode === 'CPAP') { if (since > 20) start = 'apnea'; }
-      if (start) beginBreath(start, mode, since, mand);
-    }
+      if ((mode === 'PS' || mode === 'CPAP') && !start && since > 20) { start = 'time'; Sx.backup = true; Sx.ptRun = 0; alarm('Apnoea: backup ventilation started', 'hi'); beginBreath('time', 'VC', since, mand); }
+      else if (start) beginBreath(start, mode, since, mand);
+      if (start === 'pt') { Sx.effHad = true; Sx.ptRun++; if (Sx.backup && Sx.ptRun >= 2 && v.mode !== 'VC') { Sx.backup = false; alarm('Patient breathing again: backup ended', 'med'); } }
+      else if (start === 'time') { Sx.ptRun = 0; if (B.rev > 0) Sx.revT = Sx.t + 0.35 + 0.2 * Math.random(); }
+    } else if (Sx.Pmus > 1) Sx.effHad = true;  // effort during a machine breath is not a missed trigger
+    if (Sx.backup) alarm('Apnoea backup ventilation (VC ' + Math.max(v.RR, 12) + '/min)', 'hi');
     if (mode === 'APRV') {
       const T = Sx.aprvHigh ? v.Thigh : v.Tlow;
       if (Sx.tPhase > T) { Sx.aprvHigh = !Sx.aprvHigh; Sx.tPhase = 0; if (Sx.aprvHigh) { closeBreath(); Sx.tLast = Sx.t; } }
@@ -168,22 +198,25 @@ export function step(dt) {
         else if (Sx.tPhase < Ti + v.Pause) { q = 0; paw = Sx.V / C - Sx.Pmus * 0.3; Sx.pplatEst = paw; }
         else { endInsp(); q = 0; paw = peep; }
         paw = Math.max(paw, peep - 15);
-        if (paw > v.Plim) { alarm('High pressure limit: breath cut short', 'hi'); endInsp(); }
+        if (paw > v.Plim) { alarm('High pressure limit: breath cut short', 'hi'); endInsp(); paw = v.Plim + 1; }
       } else {
         // pressure breaths (PC, PRVC, PS, SIMV-spont, CPAP-spont)
         const tgt = bt === 'PC' ? v.Pinsp : bt === 'PRVC' ? Sx.Pprvc : (bt === 'PS' ? v.PS : 0);
         const rise = Math.min(1, Sx.tPhase / Math.max(0.03, v.Rise));
         paw = peep + tgt * rise;
+        if (Sx.Pmus < -2) paw += -Sx.Pmus * 0.35;   // the valve cannot relieve a sudden push at once: pressure spike
         q = (paw - Sx.V / C + Sx.Pmus) / resist(true);
         Sx.peakQ = Math.max(Sx.peakQ, q);
         const timed = bt === 'PC' || bt === 'PRVC';
         if (timed && Sx.tPhase >= v.Ti) { endInsp(); }
         else if (!timed && Sx.tPhase > 0.15 && (q < Sx.peakQ * v.Esens / 100 || Sx.tPhase > 3)) { endInsp(); }
-        if (paw > v.Plim) { alarm('High pressure limit', 'hi'); endInsp(); }
+        if (paw > v.Plim) { alarm('High pressure limit: breath cut short', 'hi'); endInsp(); paw = v.Plim + 1; }
       }
     } else {
       paw = peep; q = (peep - Sx.V / C + Sx.Pmus) / resist(false);
       if (q > 0) q = (peep - Sx.V / C + Sx.Pmus) / resist(true);
+      if (B.secr > 0 && q < -0.05) q += B.secr * 0.07 * Math.sin(2 * Math.PI * 11 * Sx.t);   // secretions: saw-tooth flow
+      if (B.auto > 0 && Math.abs(q) < 0.15) q += B.auto * 0.04 * Math.sin(2 * Math.PI * Sx.HR / 60 * Sx.t); // cardiac oscillation
     }
   } else if (support === 'niv') {
     // BiPAP: spontaneous breaths triggered by effort get IPAP, with a backup rate of 10
@@ -226,11 +259,13 @@ function beginBreath(start, mode, since, mand) {
   let type = mode;
   if (mode === 'SIMV') type = (start === 'time' || since > mand * 0.6) ? 'VC' : 'PS';
   if (mode === 'PS' || mode === 'CPAP') type = mode === 'PS' ? 'PS' : 'CPAPs';
-  if (mode === 'CPAP') type = 'PS';
+  // CPAP: no pressure support, the patient's own effort sets the flow
+  // double triggering / breath stacking: the patient is still pulling as the last breath ends, so a second breath
+  // starts before any real exhalation
+  if (start === 'pt' && Sx.t - Sx.tEndInsp < 0.7 && Sx.V - peepNow() * Sx.pat.C > 0.15) { Sx.double++; Sx.doubleT.push(Sx.t); }
   Sx.breathType = type; Sx.phase = 'insp'; Sx.tPhase = 0; Sx.tLast = Sx.t; Sx.peakQ = 0; Sx.vtAcc = 0; Sx.trig = start;
-  if (start === 'apnea') alarm('Apnoea: backup ventilation', 'hi');
 }
-function endInsp() { Sx.phase = 'exp'; Sx.tPhase = 0; Sx.vtiLast = Sx.vtAcc; Sx.vteAcc = 0; if (Sx.hold?.kind === 'insp') Sx.hold.armed = false; }
+function endInsp() { Sx.tEndInsp = Sx.t; Sx.phase = 'exp'; Sx.tPhase = 0; Sx.vtiLast = Sx.vtAcc; Sx.vteAcc = 0; if (Sx.hold?.kind === 'insp') Sx.hold.armed = false; }
 function closeBreath() {
   // a breath ends when the next begins: book-keep VTe, end-expiratory flow (auto-PEEP sign), PRVC adaptation
   Sx.endExpV = Sx.V;
@@ -282,10 +317,12 @@ export function alarm(msg, lvl = 'med') { alarmsNow.set(msg, {lvl, t:Sx.t}); }
 function effDrive() {
   const p = Sx.pat;
   if (!breathing()) return 0;
-  let d = p.drive * (1 - 0.85 * p.sedation);
+  const B = BX(); let d = p.drive * (1 - 0.85 * respSed()) * B.drive;
   // chemoreceptors: CO2 is the main stimulus; hypoxaemia adds below ~60 mmHg; acidaemia adds
   const dc = Sx.PaCO2 - p.co2set;
-  d *= dc < 0 ? Math.max(0.03, 1 + 0.075 * dc) : 1 + (p.hypoxicDrive ? 0.02 : 0.06) * (p.co2gain ?? 1) * Math.min(dc, 40);   // below the CO2 set point drive falls toward apnoea
+  // awake (behavioural) drive from pain, fear or air hunger keeps going even when the CO2 is low
+  const wake = (0.5 * Math.max(0, B.drive - 1) + 0.3 * p.pain + 0.3 * p.anxiety) * (1 - respSed());
+  d *= dc < 0 ? Math.max(0.03 + wake, 1 + 0.075 * dc) : 1 + (p.hypoxicDrive ? 0.02 : 0.06) * (p.co2gain ?? 1) * Math.min(dc, 40);   // below the CO2 set point drive falls toward apnoea
   d *= 1 + (p.hypoxicDrive ? 0.06 : 0.03) * clamp(60 - Sx.PaO2, 0, 40) + 4 * clamp(7.36 - Sx.pH, 0, 0.4) * (Sx.PaCO2 < p.co2set + 5 ? 1 : 0.3);
   d *= 1 + 0.35 * p.pain + 0.3 * p.anxiety;
   if (Sx.PaCO2 > 90) d *= clamp(1 - (Sx.PaCO2 - 90) / 40, 0.2, 1);   // CO2 narcosis
@@ -366,11 +403,11 @@ export function gasStep(dtPhys, settle) {
   // circulation: hypoxia and distress speed the heart; high intrathoracic pressure and tension reduce venous return
   const hyp = clamp(90 - Sx.SpO2 || 0, 0, 40);
   Sx.distress = clamp(((Sx.effA || 0) - p.A0 * 1.2) / (p.A0 * 2.2), 0, 1) * (breathing() ? 1 : 0);
-  let hr = p.HR0 + hyp * 1.4 + 22 * Sx.distress + 10 * p.pain + 0.25 * clamp(Sx.PaCO2 - 45, 0, 60) + 8 * (p.temp - 37);
+  let hr = p.HR0 + hyp * 1.4 + 22 * Sx.distress + 14 * p.pain + 10 * p.anxiety + 0.25 * clamp(Sx.PaCO2 - 45, 0, 60) + 8 * (p.temp - 37);
   if (Sx.SpO2 < 65) hr -= (65 - Sx.SpO2) * 3.2;
   hr += (Sx.hrDrug || 0) + (Sx.medHR || 0);
   const autoP = Sx.PEEPi = Math.max(0, estAutoPeep());
-  let map = p.MAP0 * p.vasoTone - p.preload * 1.1 * Math.max(0, meanP - 7) - 45 * p.tension - p.preload * 3.2 * autoP + (Sx.mapDrug || 0) + 6 * Sx.distress - 2 * p.sedation + (Sx.medMAP || 0);
+  let map = p.MAP0 * p.vasoTone - p.preload * 1.1 * Math.max(0, meanP - 7) - 45 * p.tension - p.preload * 3.2 * autoP + (Sx.mapDrug || 0) + 6 * Sx.distress + 8 * p.pain + 4 * p.anxiety - 2 * p.sedation + (Sx.medMAP || 0);
   if (Sx.SpO2 < 60) map -= (60 - Sx.SpO2) * 1.5;
   map = clamp(map, 15, 160);
   Sx.HR += (clamp(hr, 25, 190) - Sx.HR) * (settle ? 1 : 1 - Math.exp(-dtPhys / 15));
@@ -398,7 +435,10 @@ function estAutoPeep() {
 }
 export function measure() {
   return {Ppeak:Sx.ppeak || 0, Pmean:Sx.Pmean, VTe:Math.round((Sx.vteLast || 0) * 1000), VTi:Math.round((Sx.vtiShown || 0) * 1000), RR:Math.round(Sx.RRtot), VE:Sx.VE,
-    PEEPi:Sx.PEEPi, eeFlow:Sx.eeFlow * 60, Pplat:Sx.holdRes?.pplat, PEEPtot:Sx.holdRes?.peepTot, missed:Sx.missed};
+    PEEPi:Sx.PEEPi, eeFlow:Sx.eeFlow * 60, Pplat:Sx.holdRes?.pplat, PEEPtot:Sx.holdRes?.peepTot, missed:recent(Sx.missedT), double:recent(Sx.doubleT), auto:recent(Sx.autoT), backup:Sx.backup};
+}
+// events in the last minute of simulated breathing
+function recent(a) { while (a.length && Sx.t - a[0] > 60) a.shift(); return a.length;
 }
 function alarmsEval() {
   const al = [];
@@ -411,6 +451,8 @@ function alarmsEval() {
     if (Sx.RRtot > 35) al.push({m:'High respiratory rate', lvl:'med'});
     if (M.PEEPi > 2.5 || M.eeFlow < -8) al.push({m:'Flow not returning to zero: auto-PEEP', lvl:'med'});
     if (Sx.ett.cuff < 0.6) al.push({m:'Leak: VTe much lower than VTi', lvl:'med'});
+    if (M.double >= 3) al.push({m:'Double triggering / breath stacking', lvl:'med'});
+    if (Sx.ppeak > (Sx.vent.Plim - 2) && BX().bite * BX().biteOn > 0.3) al.push({m:'High pressure: tube being bitten', lvl:'hi'});
   }
   if (Sx.SpO2 < 88) al.push({m:'SpO2 ' + Sx.SpO2 + '%', lvl:Sx.SpO2 < 85 ? 'hi' : 'med'});
   if (Sx.MAP < 65 && !Sx.arrest) al.push({m:'Low blood pressure', lvl:Sx.MAP < 55 ? 'hi' : 'med'});
