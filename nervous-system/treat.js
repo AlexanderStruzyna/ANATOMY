@@ -213,6 +213,6 @@ function drawPop(APP, light) {
     g.append(el('button', {class:'btn sm', style:`text-align:left;white-space:normal;line-height:1.25;${good ? 'border-color:#3c8f5a;opacity:.7' : bad ? 'border-color:#a33;opacity:.6' : ''}${T.hintK === k && !done ? ';box-shadow:0 0 0 2px #ffe39a' : ''}`, on:{click:() => choose(APP, k)}}, (good ? '✓ ' : bad ? '✗ ' : '') + TX[k])); }
   b.append(g);
   b.append(el('div', {style:'display:flex;gap:6px;margin-top:8px;flex-wrap:wrap'}, el('button', {class:'btn', on:{click:() => hint(APP)}}, '💡 Hint'), el('button', {class:'btn', on:{click:() => finish(APP, 'Stopped.')}}, 'Finish')));
-  const last = T.log.slice(-3); b.append(el('div', {class:'small', style:'margin-top:8px'}, ...last.map(logLine)));
+  const last = T.log.slice(-10).reverse(); if (last.length) b.append(el('div', {class:'small chhead', style:'margin-top:8px'}, 'Your choices so far (newest first)'), el('div', {class:'small'}, ...last.map(logLine)));
 }
 function evBox() { return el('div', {id:'tev'}, T?.ev ? el('div', {class:'note', style:'border-color:#ffb347;color:#ffd27f;margin-bottom:6px'}, '⚠ ' + EVENTS[T.ev.k] + ` Respond within ${Math.max(0, 30 - Math.round((Date.now() - T.ev.at) / 1000))} s.`) : ''); }

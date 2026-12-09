@@ -114,8 +114,9 @@ export function initTreat(UI) {
     g.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
       ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(TX[k].n)).join(' or ')}. ${esc(TX[c.tx.steps[ns][0]].why)}</div>` : ''}
       <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
+      ${G.log.length ? `<div class="small chhead">Your choices so far (newest first)</div>` : ''}<ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>
       ${G.over ? '' : `<input type="search" id="tq" placeholder="🔍 Search all treatments (e.g. octreotide, ERCP, albumin)" aria-label="Search treatments" value="${esc(G.q)}">`}
-      <div id="tbtns"></div><ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>`;
+      <div id="tbtns"></div>`;
     renderStatus(); renderButtons();
     const tq = $('#tq'); if (tq) { tq.oninput = () => { G.q = tq.value; renderButtons(); }; if (focused) { tq.focus(); tq.setSelectionRange(tq.value.length, tq.value.length); } }
     const hb = $('#thint'); if (hb) hb.onclick = () => { const i = nextStep(); if (i < 0) return; G.hints++; G.stab = clamp(G.stab - G.L.hintCost, 0, 100); G.hl = c.tx.steps[i][0]; G.q = ''; G.log.push({c:'mid', t:`💡 Next: ${TX[G.hl].n}. ${TX[G.hl].why}`}); renderGame(); };

@@ -1,4 +1,5 @@
 import * as C from './core.js?v=33';
+window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=33';
 import {buildIndex, search, esc, highlight} from './search.js?v=32';
 import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=32';

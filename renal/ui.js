@@ -2,6 +2,7 @@
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
 import * as C from './core.js?v=14';
+window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {buildNephron, setNephState, N} from './nephron.js?v=14';
 import {buildLobule, L as LOB} from './lobule.js?v=14';
 import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=14';

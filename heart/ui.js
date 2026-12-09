@@ -1,4 +1,5 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=34';
+import * as __C from './core.js?v=34'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=34';
 import {RX, DX} from './explain.js?v=34';
 import {SCEN, GROUPS} from './scen.js?v=34';
@@ -1316,10 +1317,11 @@ function chRender() {
     el('div', {class:'chbar', title:'Patient stability'}, el('i')),
     el('div', {class:'chmeta'}, el('span', {}, G.done.size + ' of ' + st.length + ' fixed'), el('span', {}, '✗ ' + G.mistakes), G.lvl === 'extreme' ? el('span', {id:'chtime'}, fmtT((Date.now() - G.t0) / 1000)) : null,
       el('button', {class:'btn sm', on:{click:chHint}, disabled:G.over ? '' : null}, '💡 Hint'), el('button', {class:'btn sm', on:{click:() => chStart(G.id, G.lvl)}}, '↻ Restart'), el('button', {class:'btn sm', on:{click:chStop}}, 'Stop')));
+  // the choices so far sit right under the Hint row: ✓ right, ✗ harmful, with the reason
+  box.append(el('ul', {class:'chlog'}, G.log.slice(0, 10).map(l => el('li', {class:l.cls || ''}, el('b', {}, l.icon + ' '), l.text))));
   if (G.arrest) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Cardiac arrest: ' + RHYTHMS[G.arrest].name), el('div', {}, 'Fix this first.')));
   else if (G.evOn) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Complication'), el('div', {}, chRec().event.msg)));
   if (G.over) box.append(el('div', {class:'combo ' + (G.won ? 'tip' : 'danger')}, el('b', {}, G.won ? '✓ Stabilised' : '✗ Patient lost'), el('div', {}, st.map((x, i) => el('div', {}, (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or '))))));
-  box.append(el('ul', {class:'chlog'}, G.log.slice(0, 8).map(l => el('li', {class:l.cls || ''}, el('b', {}, l.icon + ' '), l.text))));
   chBar(); qtxRender();
 }
 const curLvl = () => document.querySelector('#p-chal .seg [aria-pressed=true]')?.dataset.lv || 'easy';

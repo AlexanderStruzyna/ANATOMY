@@ -127,8 +127,9 @@ export function initTreat(UI) {
     g.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
       ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(TX[k].n)).join(' or ')}. ${esc(TX[c.tx.steps[ns][0]].why)}</div>` : ''}
       <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
+      ${G.log.length ? `<div class="small chhead">Your choices so far (newest first)</div>` : ''}<ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>
       ${G.over ? '' : `<div class="tqbar"><input type="search" id="tq" placeholder="🔎 Search all treatments (e.g. heparin, pressor, fasciotomy)" aria-label="Search treatments" autocomplete="off" value="${esc(G.q || '')}"><span class="small" id="tqn"></span></div>`}
-      <div id="tbtns"></div><ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>`;
+      <div id="tbtns"></div>`;
     renderStatus();
     const tb = $('#tbtns');
     if (!G.over) { buildBtns(); const q = $('#tq'); q.oninput = () => { G.q = q.value; buildBtns(); }; if (G.qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } q.onfocus = () => { G.qFocus = true; }; q.onblur = () => { G.qFocus = false; }; }

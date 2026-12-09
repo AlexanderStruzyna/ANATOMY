@@ -1,6 +1,7 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
 import * as C from './core.js?v=16';
+window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, keyFor} from './info.js?v=15';
 import {CASES, GROUPS, caseById} from './cases.js?v=15';
 import {EXAMS, REVIEW} from './exam.js?v=15';
