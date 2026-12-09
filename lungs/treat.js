@@ -162,6 +162,7 @@ function build() {
   pane.append(h('div', {id:'trstat', style:'margin:6px 0'}));
   pane.append(h('div', {id:'trev'}));
   if (T.lvl === 'easy') pane.append(h('div', {id:'trhint', class:'tid'}));
+  pane.append(h('div', {id:'trtop'}));
   pane.append(h('h3', {}, 'Your actions'));
   const keys = c.key.filter(k => TX[k] || VENT_ACTIONS[k]);
   let ids = Object.keys({...TX, ...VENT_ACTIONS});
@@ -175,7 +176,8 @@ function build() {
   }
   const bar = h('div', {class:'bar', style:'margin-top:10px'});
   bar.append(h('button', {class:'btn', onclick:() => giveHint()}, '💡 Hint'), h('button', {class:'btn', onclick:() => $$tab('vent')}, '🫁 Ventilator tab'), h('button', {class:'btn', onclick:() => window.__sim?.showABG?.()}, '🩸 ABG'), h('button', {class:'btn warn', onclick:() => finish(false, 'You stopped the scenario.')}, 'Stop'));
-  pane.append(bar, h('h3', {}, 'Log'), h('div', {id:'trlog', class:'small'}));
+  // Hint and the choices so far (✓ right, ✗ harmful, with the reason) sit above the action list
+  pane.querySelector('#trtop').append(bar, h('div', {class:'small chhead'}, 'Your choices so far (newest first)'), h('div', {id:'trlog', class:'small chlogl'}));
   draw();
 }
 const $$tab = p => [...document.querySelectorAll('.tab')].find(t => t.dataset.p === p)?.click();
@@ -190,7 +192,10 @@ function onAction(d) {
   else if (keys.includes(id) && !T.done.has(id)) { T.done.add(id); txt = '✅ ' + txt; }
   else if (T.ev && T.ev.e.fix.includes(id)) txt = '🛠 ' + txt;
   else txt = '• ' + txt;
-  log(txt);
+  // the reason, so the list under Hint reads like a debrief: ✓ why it helps, ✗ why it harms
+  const plain = s => String(s || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const why = r.kind === 'bad' ? plain(r.msg) : keys.includes(id) ? (WHY[id] || '') : '';
+  log(txt.replace(/^⚠️ /, '✗ ').replace(/^✅ /, '✓ ') + (why ? ': ' + why : ''));
   const b = pane.querySelector(`[data-tk="${id}"]`); if (b) { b.classList.toggle('done', r.kind === 'ok'); b.classList.toggle('harm', r.kind === 'bad'); }
   if (T.lvl === 'extreme' && T.harms.length >= 4) finish(false, 'Too many harmful interventions.');
 }

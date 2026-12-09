@@ -1,6 +1,7 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
 import * as C from './core.js?v=17';
+window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, infoFor} from './info.js?v=16';
 import {CASES, GROUPS, caseById} from './cases.js?v=16';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis

@@ -1,6 +1,7 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
 import * as C from './core.js?v=17';
+window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO} from './parts.js?v=17';
 import {CASES, GROUPS, caseById} from './cases.js?v=17';
 import {TX, DEV} from './tx.js?v=17';
