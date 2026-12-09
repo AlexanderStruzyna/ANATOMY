@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=16';
+import {CASES} from './cases.js?v=17';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',

@@ -1,5 +1,5 @@
 // Case timelines (2 of 3): glomerular disease, potassium, sodium and water, calcium / magnesium / phosphate.
-import {addTL} from './casestep.js?v=16';
+import {addTL} from './casestep.js?v=17';
 addTL({
   antigbm:[
     ["Trigger", "Antibodies to type IV collagen", "Smoking, solvents or an infection expose the alpha-3 chain of type IV collagen in the glomerular and alveolar basement membranes.", "IgG anti-GBM antibodies bind in a smooth linear line along both.", "stop:glom", null],

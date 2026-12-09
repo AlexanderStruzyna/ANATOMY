@@ -1,7 +1,7 @@
 // Case timelines (1 of 3): acute kidney injury, obstruction and stones, infection.
 // Each step: [when, title, what is happening, what it causes next, where to look, labs/vitals at that moment].
 // Where to look: 'case' | 'stop:<travel stop>' | 'k:<structure>' | 'lv:<level>' | 'cell:<cell>' | 'demo:<device>' | 'drug:<drug>' | 'dev:<device>'.
-import {addTL} from './casestep.js?v=16';
+import {addTL} from './casestep.js?v=17';
 addTL({
   prerenal:[
     ["Day 0", "Fluid lost from the gut", "Three days of vomiting and diarrhoea remove several litres of salt and water. Plasma volume falls and so does cardiac output.", "Baroreceptors fire: sympathetic tone, renin, angiotensin II, aldosterone and ADH all rise.", "case", {hr:104, sbp:104, cr:1.2}],

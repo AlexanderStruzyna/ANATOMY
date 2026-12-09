@@ -1,5 +1,5 @@
 // Case timelines, fuller versions for cases whose first draft was short (loaded last, replaces those entries).
-import {addTL} from './casestep.js?v=16';
+import {addTL} from './casestep.js?v=17';
 addTL({
   uraemic:[
     ["Months", "GFR under 10", "Urea, guanidines, indoxyl sulfate, p-cresyl sulfate and other retained solutes build up as clearance falls.", "They inflame serosal surfaces and poison neurons and platelets.", "lv:kidney", {bun:120, cr:9.8}],

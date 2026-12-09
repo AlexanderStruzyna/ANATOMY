@@ -1,5 +1,5 @@
 // Case timelines (3 of 3): acid-base, CKD / dialysis / transplant, vascular and trauma, bladder and prostate.
-import {addTL} from './casestep.js?v=16';
+import {addTL} from './casestep.js?v=17';
 addTL({
   dka:[
     ["Day 0", "No insulin", "Without insulin, fat breaks down and the liver makes ketoacids (beta-hydroxybutyrate, acetoacetate).", "Each ketoacid uses up a bicarbonate: anion gap acidosis.", "case", {glu:380, hco3:16}],
