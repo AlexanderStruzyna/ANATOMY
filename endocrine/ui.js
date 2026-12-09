@@ -1,14 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=14';
+import * as C from './core.js?v=17';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=13';
-import {AXES, axisByKey} from './axes.js?v=13';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=13';
-import {TX, TX_CATS} from './tx.js?v=13';
-import {QB} from './qbank.js?v=13';
-import {IMG, GIMG} from './images.js?v=13';
-import {FX, mergeFX} from './casefx.js?v=13';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=17';
+import {AXES, axisByKey} from './axes.js?v=17';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=17';
+import {TX, TX_CATS} from './tx.js?v=17';
+import {QB} from './qbank.js?v=17';
+import {IMG, GIMG} from './images.js?v=17';
+import {FX, mergeFX} from './casefx.js?v=17';
+import {mountScene} from './cellanim.js?v=17';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=17';
+import {CIMG} from './cellimgs.js?v=17';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -36,7 +39,10 @@ function look(html) { const l = $('#look'); l.querySelector('.lt').innerHTML = h
 // ---------------- popups (drag, resize, minimise) ----------------
 function popup(id, title) {
   const p = $('#' + id); if (title) p.querySelector('.et').textContent = title;
-  if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
+  if (id === 'popC' && !p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
+    const r = stage.getBoundingClientRect(), w = Math.min(760, Math.max(420, r.width * 0.78));
+    p.style.width = w + 'px'; p.style.left = Math.max(8, r.left + 10) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 8) + 'px'; p.style.maxHeight = (innerHeight - Math.max(8, r.top + 8) - 10) + 'px';
+  } else if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
     const r = stage.getBoundingClientRect(), w = Math.max(270, Math.min(360, r.width * 0.45));
     p.style.width = w + 'px'; p.style.left = (id === 'popT' ? r.left + 10 : Math.max(8, r.right - w - 10)) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 10) + 'px';
     p.style.maxHeight = Math.max(260, Math.min(r.height - 20, innerHeight - r.top - 20)) + 'px';
@@ -44,7 +50,7 @@ function popup(id, title) {
   p.classList.add('on'); p.classList.remove('min'); const eb = p.querySelector('.eb'); eb.scrollTop = 0; return eb;
 }
 for (const p of $$('.pop')) {
-  p.querySelector('.ex').onclick = () => { p.classList.remove('on'); if (p.id === 'popI') C.highlight([]); };
+  p.querySelector('.ex').onclick = () => { p.classList.remove('on'); if (p.id === 'popI') C.highlight([]); if (p.id === 'popC') { p.querySelector('.eb').innerHTML = ''; UI.cell = null; } };
   p.querySelector('.emin').onclick = () => p.classList.toggle('min');
   const eh = p.querySelector('.eh'); let d = null;
   eh.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = p.getBoundingClientRect(); d = [e.clientX - r.left, e.clientY - r.top]; eh.setPointerCapture(e.pointerId); });
@@ -60,7 +66,8 @@ for (const p of $$('.pop')) {
 C.init(stage);
 C.on('loaded', () => {
   $('#load').style.display = 'none';
-  buildViews(); buildExplore(); buildHormones(); buildAxes(); buildCases(); buildTreat(); buildQuiz(); buildAbout();
+  buildViews(); buildExplore(); buildHormones(); buildAxes(); buildCases(); buildTreat(); buildCells(); buildQuiz(); buildAbout();
+  if (Q.get('cell')) openCell(Q.get('cell'), {drug:Q.get('drug') || undefined});
   setView('body', true);
   if (Q.get('sex')) setSex(Q.get('sex'));
   if (Q.get('g')) openGland(Q.get('g'));
@@ -372,7 +379,7 @@ function openGland(g, sub, part, fly = true) {
   let d = GLANDS[g]; if (!d) return; if (d.alias) { g = d.alias; d = GLANDS[g]; }
   if (d.sex && d.sex !== S.sex) setSex(d.sex);
   for (const x of $$('#views .btn')) x.setAttribute('aria-pressed', false);
-  const eb = popup('popI', d.ic + ' ' + d.n);
+  const eb = popup('popI', d.n);
   const tid = d.tid[Math.floor(Math.random() * d.tid.length)];
   eb.innerHTML = `${sub ? `<p><b>You tapped:</b> ${esc(sub)}</p>` : ''}
     <div class="tb">💡 ${esc(tid)}</div>
@@ -384,8 +391,9 @@ function openGland(g, sub, part, fly = true) {
     <div class="tb">🩺 <b>Clinical pearl:</b> ${esc(d.pearl)}</div>
     ${imgHTML(GIMG[g])}
     <div class="seg"><button class="btn" id="gflow">▶ Show its hormones flowing</button><button class="btn" id="gview">🎯 Best view</button><button class="btn" id="giso">🔍 On its own</button>${CUT_LEG[g] ? '<button class="btn" id="gcut">✂ Cut open</button>' : ''}<button class="btn" id="gall">🌐 Show everything</button></div>
+    ${(GLAND_SCENES[g] || []).length ? `<h3>Cell close-ups</h3><div class="list">${GLAND_SCENES[g].map(k => `<button class="btn" data-cell="${k}">${esc(SCENES[k].n)}<small>Step by step, animated</small></button>`).join('')}</div>` : ''}
     <p class="small">Linked cases: ${CASES.filter(c => JSON.stringify(c.st || {}).includes('"' + g + '"')).slice(0, 8).map(c => `<a href="#" data-c="${c.id}">${esc(c.n)}</a>`).join(' · ') || 'none'}</p>`;
-  wireChips(eb);
+  wireChips(eb); wireCells(eb);
   for (const a of eb.querySelectorAll('[data-c]')) a.onclick = e => { e.preventDefault(); showTab('cases'); loadCase(a.dataset.c); };
   const cv = eb.querySelector('canvas.micro'); if (cv) requestAnimationFrame(() => drawMicro(cv, cv.dataset.m));
   eb.querySelector('#gflow').onclick = () => { C.clearFlows(); for (const h of d.h) flowHormone(h, true); };
@@ -409,7 +417,7 @@ function openGlandIso(g, part) {
   isolate([g], ps.map(p => ({mesh:p.mesh, col:CYAN})));
 }
 function nucleusCard(p) {
-  const nu = p.nucleus, eb = popup('popI', '🧭 ' + nu.n);
+  const nu = p.nucleus, eb = popup('popI', nu.n);
   eb.innerHTML = `<p>${esc(nu.h)}</p><p class="small">Part of the hypothalamus. Positions are approximate (nuclei are a few millimetres across).</p>`;
   C.highlight([p]);
 }
@@ -465,11 +473,13 @@ function flowHormone(k, keep) {
 function openHormone(k) {
   const h = HORMONES[k]; if (!h) return;
   const src = GLANDS[h.src] || EXTRA_SRC[h.src];
-  const eb = popup('popI', '💧 ' + h.a + ': ' + h.n);
+  const eb = popup('popI', h.a + ': ' + h.n);
   eb.innerHTML = `<p><b>Made by:</b> ${esc(src?.n || h.src)}${h.rel ? ' (released from the posterior pituitary)' : ''}: ${esc(h.cells)}${h.also ? '; also ' + h.also.map(a => esc((GLANDS[a] || EXTRA_SRC[a])?.n || a)).join(', ') : ''}</p>
     <p><b>Chemistry:</b> ${esc(h.cls)}</p><p><b>Actions:</b> ${esc(h.act)}</p><p><b>Control:</b> ${esc(h.ctrl)}</p>
     <p><b>Too much:</b> ${esc(h.hi)}</p><p><b>Too little:</b> ${esc(h.lo)}</p>${h.note ? `<div class="tb">🩺 ${esc(h.note)}</div>` : ''}
+    ${HORMONE_SCENES[k] ? `<button class="btn go" data-cell="${HORMONE_SCENES[k]}" style="margin:6px 0;white-space:normal;text-align:left">Watch it in the cell: ${esc(SCENES[HORMONE_SCENES[k]].n)}</button>` : ''}
     <p class="small">The glowing beads on the model travel from the source to the main targets.</p>`;
+  wireCells(eb);
   flowHormone(k); C.highlight(glandParts(h.rel ? 'pituitary' : h.src));
   if (GLANDS[h.src]) bestView(h.src === 'hypothal' || h.src === 'pituitary' ? h.src : h.src);
   setTimeout(() => setView('body'), 1600);
@@ -557,7 +567,9 @@ function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cu
     <h3>What is happening</h3><p>${esc(c.path)}</p><div class="tb">🩺 ${esc(c.pearl)}</div>${imgHTML(c.img)}
     <h3>On the model</h3><ul class="finds">${UI.finds.map((f, i) => `<li class="${f.kind}"><a href="#" data-f="${i}">${esc(f.t)}</a></li>`).join('') || '<li>No visible change in the glands: the problem is in the blood tests.</li>'}</ul>
     <div class="seg"><button class="btn" id="cview">🔍 Case view</button><button class="btn" id="cnorm" aria-pressed="false">⚖ Compare with normal</button><button class="btn" id="cwhole">🌐 Whole body</button></div>
-    <div class="seg">${ax ? `<button class="btn" id="cax">📈 See it on the ${esc(ax.n)}</button>` : ''}<button class="btn go" id="ctx">🎯 Treat this patient</button></div>`;
+    <div class="seg">${ax ? `<button class="btn" id="cax">📈 See it on the ${esc(ax.n)}</button>` : ''}<button class="btn go" id="ctx">Treat this patient</button></div>
+    ${sceneForCase(c) ? `<button class="btn" data-cell="${sceneForCase(c)}" style="width:100%;margin:6px 0;white-space:normal;text-align:left">Watch what is happening inside the cells: ${esc(SCENES[sceneForCase(c)].n)}</button>` : ''}`;
+  wireCells($('#cbody'));
   if (ax) $('#cax').onclick = () => { showTab('axes'); selAxis(c.axis[0], c.axis[1]); setTimeout(() => C.setState(c.st || {}), 0); };
   $('#ctx').onclick = () => { showTab('chal'); startTreat(id); };
   { const jb = $('#jumptx'); if (jb) jb.onclick = () => { showTab('chal'); startTreat(id); $('#p-chal')?.scrollTo?.(0, 0); }; }
@@ -624,14 +636,19 @@ const LV = {easy:{n:'Easy', decay:0, harm:8, hint:0}, medium:{n:'Medium', decay:
 let G = null, timer = 0;
 function buildTreat() {
   const host = $('#p-chal');
-  host.innerHTML = `<h2>🎯 Treat</h2><p class="small">Choose a patient and a level, then pick treatments in a sensible order. Search the treatment list or filter by group. The monitor and labs respond. Easy shows the next step; Medium and Extreme let the patient worsen until you act.</p>
+  host.innerHTML = `<h2>Treat</h2><p class="small">Choose a patient and a level, then pick treatments in a sensible order. Search the treatment list or filter by group. The monitor and labs respond. Easy shows the next step; Medium and Extreme let the patient worsen until you act.</p>
     <input type="search" id="tcs" placeholder="Find a case…" aria-label="Find a case"><select id="tcase" aria-label="Case"></select>
     <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
-    <button class="btn go" id="tstart">Start</button><div id="tgame"></div>`;
+    <button class="btn go" id="tstart">Start</button> <label class="chk" style="display:inline-flex;margin-left:8px"><input type="checkbox" id="tcellon" checked> Show each treatment acting in the cell</label><div class="note" id="tmsg"></div><div id="tgame"></div>`;
   const fill = q => { $('#tcase').innerHTML = CASES.filter(c => !q || (c.n + c.g).toLowerCase().includes(q)).map(c => `<option value="${c.id}">${esc(c.g)}: ${esc(c.n)}</option>`).join(''); };
   fill(''); $('#tcs').oninput = () => fill($('#tcs').value.trim().toLowerCase());
   for (const b of $$('#tlvl .btn')) b.onclick = () => $$('#tlvl .btn').forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('#tstart').onclick = () => startTreat($('#tcase').value);
+  $('#tstart').onclick = () => {
+    const id = $('#tcase').value;
+    if (!id) { $('#tmsg').className = 'note bad'; $('#tmsg').textContent = 'No case matches that search: clear the search box or pick a case.'; return; }
+    try { startTreat(id); } catch (e) { $('#tmsg').className = 'note bad'; $('#tmsg').textContent = 'Could not start this case: ' + e.message; console.error(e); }
+  };
+  $('#tcs').onkeydown = e => { if (e.key === 'Enter') $('#tstart').click(); };
 }
 function startTreat(id) {
   clearInterval(timer); const c = caseById(id); if (!c) return; $('#tcase').value = id;
@@ -639,6 +656,9 @@ function startTreat(id) {
   loadCase(id, {quiet:true});
   G = {c, L:LV[lvl], lvl, v:{...c.v}, target:{...c.v}, done:new Set(), step:0, log:[], score:0, harm:0, hints:0, stab:60, t:0, over:false, used:new Set()};
   renderGame(); timer = setInterval(tick, 1000);
+  const m = $('#tmsg'); if (m) { m.className = 'note ok'; m.textContent = `Started: ${c.n} (${G.L.n}). The patient is on the monitor; choose treatments below.`; }
+  const sb = $('#tstart'); if (sb) sb.textContent = 'Restart';
+  requestAnimationFrame(() => $('#tgame')?.scrollIntoView({behavior:'smooth', block:'start'}));
 }
 const isStepTx = (k) => G.c.tx.steps.findIndex((s, i) => !G.done.has(i) && s.tx.includes(k));
 function give(k) {
@@ -660,6 +680,7 @@ function give(k) {
   }
   if (G.done.size === c.tx.steps.length) finish(true);
   renderGame();
+  const tc = txCell(k, c.id); if (tc && $('#tcellon')?.checked && SCENES[tc[0]]) openCell(tc[0], {drug:tc[1], compact:true, from:t.n});
 }
 function applyEff(e = {}) { for (const [k, d] of Object.entries(e)) if (typeof d === 'number') G.target[k] = (G.target[k] ?? 0) + d; else G.target[k] = d; }
 function tick() {
@@ -758,6 +779,48 @@ function genQs() {
   return out;
 }
 let QZ = null;
+// ---------------- cell close-ups ----------------
+const SCENE_RIMG = {beta:['insulinoma'], insact:['acanthosis', 'necrobiosis'], dka:[], alpha:['insulinoma'], thyfol:['scint_toxic', 'goiter', 'hashi_us'], t3act:['myx_echo', 'pretibial'],
+  adrcort:['cah', 'adrenal_adenoma', 'cushing_face'], cortact:['addison', 'striae'], aldo:['conn'], adh:['cdi_mri', 'sclc_ct'], chrom:['pheo', 'paraganglioma'], pth:['sestamibi', 'brown_tumor', 'salt_pepper'], pit:['pit_adenoma', 'sheehan_mri', 'apoplexy']};
+function cellImgs(k) {
+  const sc = SCENES[k], out = [];
+  for (const key of sc.img || []) { const i = CIMG[key]; if (i) out.push(`<figure class="cimg"><img src="${i.src}" alt="${esc(i.cap)}" loading="lazy"><figcaption>${esc(i.cap)}. <a href="${i.page}" target="_blank" rel="noopener">${esc(i.credit)}</a></figcaption></figure>`); }
+  const rest = imgHTML((SCENE_RIMG[k] || []).filter(x => IMG[x]));
+  return [out.length ? '<h3>Under the microscope</h3>' + out.join('') : '', rest ? '<h3>In real patients</h3>' + rest : ''];
+}
+function openCell(k, o = {}) {
+  const sc = SCENES[k]; if (!sc) return;
+  const eb = popup('popC', sc.n); document.getElementById('popC').classList.toggle('half', !!o.compact);
+  if (UI.cell?.k === k && o.drug && UI.cell.m && eb.querySelector('.ca')) { UI.cell.m.setDrug(o.drug); const f = eb.querySelector('.cafrom'); if (f && o.from) f.textContent = 'Treatment given: ' + o.from + '. Watch the cell react.'; return; }
+  eb.innerHTML = `${o.from ? `<div class="note ok cafrom">Treatment given: ${esc(o.from)}. Watch the cell react.</div>` : ''}<p class="small" style="margin:2px 0 6px">${esc(sc.where)}</p><div class="cahost"></div>`;
+  const m = mountScene(eb.querySelector('.cahost'), sc, {imgs:cellImgs(k), drug:o.drug, compact:o.compact, autoplay:!o.drug});
+  UI.cell = {k, m};
+}
+function wireCells(el) { for (const b of el.querySelectorAll('[data-cell]')) b.onclick = e => { e.preventDefault(); openCell(b.dataset.cell); }; }
+function buildCells() {
+  const host = $('#p-cell');
+  host.innerHTML = `<h2>Cells</h2><p class="small">Animated close-ups of what the cells are doing, step by step: hormones binding receptors, channels opening, granules releasing, molecules moving. Each one has drugs and diseases you can switch on to watch the cell react, plus key facts and real microscope and patient images.</p>
+    <input type="search" id="cls" placeholder="Search e.g. insulin, potassium, iodine, ADH…" aria-label="Search cell close-ups"><div id="cellist"></div>`;
+  const draw = q => {
+    $('#cellist').innerHTML = SCENE_GROUPS.map(g => {
+      const l = Object.entries(SCENES).filter(([k, s]) => s.group === g && (!q || JSON.stringify([s.n, s.where, s.steps.map(x => x.t + x.d), Object.values(s.drugs || {}).map(d => d.n)]).toLowerCase().includes(q)));
+      return l.length ? `<details class="grp" open><summary>${esc(g)} (${l.length})</summary><div class="list">${l.map(([k, s]) => `<button class="btn" data-cell="${k}">${esc(s.n)}<small>${esc(s.where)} · ${s.steps.length} steps · ${Object.keys(s.drugs || {}).length} drugs and diseases</small></button>`).join('')}</div></details>` : '';
+    }).join('') || '<p class="small">Nothing matches.</p>';
+    wireCells($('#cellist'));
+  };
+  $('#cls').oninput = () => draw($('#cls').value.trim().toLowerCase()); draw('');
+}
+window.__endo.openCell = (k, o) => openCell(k, o || {});
+
+// ---------------- no emoji in the side panel and info boxes ----------------
+const EMO = /(?:[\u{1F000}-\u{1FAFF}]|[☀-➿⭐⭕⌚-⏿])️?\s?/gu;
+const KEEP = new Set(['✓', '✗', '✕', '✖', '♀', '♂', '⏸']);
+function stripEmoji(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { const t = n.nodeValue; if (!t) continue; const u = t.replace(EMO, m => KEEP.has(m[0]) ? m : ''); if (u !== t) n.nodeValue = u; }
+}
+for (const el of [document.querySelector('aside'), ...$$('.pop')]) { if (!el) continue; stripEmoji(el); new MutationObserver(() => stripEmoji(el)).observe(el, {childList:true, subtree:true, characterData:true}); }
+
 function buildQuiz() {
   const host = $('#p-quiz'); const all = [...QB, ...genQs()]; const topics = [...new Set(all.map(q => q.t))];
   host.innerHTML = `<h2>Review questions</h2><p class="small">${all.length} exam-style questions with explanations, scored by topic. Missed questions can be retried.</p>
@@ -795,6 +858,6 @@ function buildAbout() {
     <p>Real 3D anatomy from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan): skin, skeleton, brain, hypothalamus, pituitary, pineal, thymus, adrenals, pancreas, testes and organs. BodyParts3D has no thyroid, parathyroids or female organs, so these are modelled here from the trachea, larynx, carotids and pelvis at real proportions; the hypothalamic nuclei, thyroid vessels, recurrent laryngeal nerves, adrenal veins and pituitary stalk are drawn from standard anatomy.</p>
     <p>Clinical images are from open-access articles (NLM Open-i / PubMed Central, CC BY) with the source under each picture.</p>
     <p>Content checked against standard physiology and endocrinology references and current guidance (ADA/JBDS DKA and HHS, Endocrine Society adrenal insufficiency, primary aldosteronism and incidentaloma, ATA thyroid storm and hyperthyroidism, Surviving Sepsis 2021, European hyponatraemia guidance). Doses are typical adult teaching doses: always follow local protocols.</p>
-    <h3>How to use</h3><ul><li>Explore: tap anything; info boxes can be dragged and resized.</li><li>Hormones: watch each hormone travel to its targets.</li><li>Axes: break a feedback loop and read the labs.</li><li>Cases and 🎯 Treat: manage ICU and clinic patients; search the treatment list.</li><li>Review: exam-style questions with explanations.</li></ul>
+    <h3>How to use</h3><ul><li>Explore: tap anything; info boxes can be dragged and resized.</li><li>Hormones: watch each hormone travel to its targets.</li><li>Cells: animated, step-by-step close-ups of what cells are doing, with drugs and diseases you can switch on; treatments in Treat open the matching cell view.</li><li>Axes: break a feedback loop and read the labs.</li><li>Cases and Treat: manage ICU and clinic patients; search the treatment list.</li><li>Review: exam-style questions with explanations.</li></ul>
     <p class="small">Teaching model only, not for clinical decisions.</p>`;
 }

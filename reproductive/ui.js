@@ -1,14 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=16';
+import * as C from './core.js?v=19';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=15';
-import {CASES, GROUPS, caseById} from './cases.js?v=15';
-import {EXAMS, REVIEW} from './exam.js?v=15';
-import {QB} from './qbank.js?v=15';
-import {IMG, IMGP} from './images.js?v=15';
-import {initTreat} from './treat.js?v=16';
-import {initLearn} from './learn.js?v=15';
+import {INFO, keyFor} from './info.js?v=19';
+import {CASES, GROUPS, caseById} from './cases.js?v=19';
+import {EXAMS, REVIEW} from './exam.js?v=19';
+import {QB} from './qbank.js?v=19';
+import {IMG, IMGP} from './images.js?v=19';
+import {initTreat} from './treat.js?v=19';
+import {initLearn} from './learn.js?v=19';
+import * as PGX from './pregui.js?v=19';
+import './travel.js?v=18';
+import * as LAB from './labour.js?v=19';
+import * as TLM from './timeline.js?v=19';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -162,6 +166,7 @@ function syncTools() {
   for (const b of $$('#p-exp .sexsw .btn')) b.setAttribute('aria-pressed', b.dataset.s === S.sex);
   for (const i of $$('#p-exp input[data-l]')) i.checked = !!S.layer[i.dataset.l];
 }
+UI.setSexExt = s => setSex(s);
 function setSex(s) { if (S.sex === s) return; clearCase(); C.setCut(0); C.setSex(s); C.view(s === 'M' ? 'pelvis' : 'pelvis'); buildExplore(); syncTools(); }
 function setPreg(P) { C.setPreg(P); renderCycle(); }
 function resetAll() { clearCase(); C.setPreg(null); C.setCut(0); C.setCycle(0); UI.skin = 0; C.setSkin(0); for (const [k, , d] of C.LAYERS) S.layer[k] = d; C.applyLayers(); C.view('pelvis'); buildExplore(); renderCycle(); syncTools(); }
@@ -200,8 +205,8 @@ function hormones(day) {   // relative levels (0-1) for the chart: FSH, LH, estr
   const g = (x, m, s) => Math.exp(-(((x - m) / s) ** 2));
   return {fsh:0.35 + 0.25 * g(day, 3, 4) + 0.3 * g(day, 13.5, 0.9), lh:0.2 + 0.8 * g(day, 13.8, 0.8), e2:0.15 + 0.75 * g(day, 12.8, 2.4) + 0.35 * g(day, 21, 3.2), p4:0.05 + 0.85 * g(day, 21, 3.6)};
 }
-const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase: the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.3–0.5 °C. If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
-const WEEK = w => w < 12 ? 'First trimester: organogenesis (weeks 3–8 most sensitive to teratogens). hCG doubles every ~48 h early and peaks at 8–10 weeks. Fetal heart visible from ~6 weeks on transvaginal ultrasound.' : w < 20 ? 'Second trimester: the uterus rises out of the pelvis (12 weeks). Quickening at 16–20 weeks. Anatomy scan at 18–22 weeks. BP lowest now.' : w < 28 ? 'Fundus at the umbilicus at 20 weeks. Viability ~22–24 weeks. Glucose screening at 24–28 weeks. After 20 weeks, lying flat compresses the IVC: tilt left.' : w < 37 ? 'Third trimester: anti-D at 28 weeks if Rh-negative; Tdap at 27–36 weeks; GBS swab at 36–37+6 weeks; cardiac output and plasma volume near their peak; watch BP for pre-eclampsia.' : 'Term (37–41+6 weeks): the head engages (lightening), the cervix ripens. Induction is offered at 41 weeks; at 39 weeks for some.';
+const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase, a fairly fixed ~14 days (cycle-length differences come from the follicular phase): the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.3–0.5 °C. If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
+const WEEK = w => w < 12 ? 'First trimester: organogenesis (embryonic weeks 3–8 after conception, i.e. gestational weeks 5–10, are the most sensitive to teratogens). hCG rises ~50–100% every 48 h early (a rise under ~35% in 48 h is worrying) and peaks at 8–10 weeks. Fetal heart visible from ~6 weeks on transvaginal ultrasound.' : w < 20 ? 'Second trimester: the uterus rises out of the pelvis (12 weeks). Quickening at 16–20 weeks. Anatomy scan at 18–22 weeks. BP lowest now.' : w < 28 ? 'Fundus at the umbilicus at 20 weeks. Viability ~22–24 weeks. Glucose screening at 24–28 weeks. After 20 weeks, lying flat compresses the IVC: tilt left.' : w < 37 ? 'Third trimester: anti-D at 28 weeks if Rh-negative; Tdap at 27–36 weeks; GBS swab at 36–37+6 weeks; cardiac output and plasma volume near their peak; watch BP for pre-eclampsia.' : 'Term: early 37–38+6, full 39–40+6, late 41–41+6 weeks. In a first pregnancy the head often engages before labour (lightening), the cervix ripens. Induction is offered at 41 weeks; at 39 weeks for some.';
 function renderCycle() {
   const host = $('#p-cyc'); const P = S.preg;
   if (S.sex === 'M') {
@@ -219,7 +224,8 @@ function renderCycle() {
     <div class="small" id="wkfacts"></div><div class="facts" id="wkt">${WEEK(w)}</div>
     <div class="rowr"><span>Placenta</span><select id="plac">${['fundal', 'anterior', 'posterior', 'lowlying', 'previa'].map(k => `<option value="${k}" ${P?.plac === k ? 'selected' : ''}>${{fundal:'Fundal (normal)', anterior:'Anterior', posterior:'Posterior', lowlying:'Low-lying (< 2 cm from the os)', previa:'Previa (covering the os)'}[k]}</option>`).join('')}</select></div>
     <div class="rowr"><span>Presentation</span><select id="pres">${['cephalic', 'breech', 'transverse'].map(k => `<option ${P?.pres === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
-    <h3>Labour</h3><label class="chk"><input type="checkbox" id="lab" ${P?.labor ? 'checked' : ''}> In labour (term)</label>
+    <div id="pgx"></div>
+    <h3>Labour</h3><button class="btn go" id="lplay" style="margin:2px 0 6px">▶ Watch a birth, step by step (cardinal movements)</button><label class="chk"><input type="checkbox" id="lab" ${P?.labor ? 'checked' : ''}> In labour (term)</label>
     <div class="rowr"><span>Dilation <b id="dilv">${P?.dil ?? 0}</b> cm</span><input type="range" id="dil" min="0" max="10" value="${P?.dil ?? 0}"></div>
     <div class="rowr"><span>Effacement <b id="effv">${P?.eff ?? 0}</b>%</span><input type="range" id="eff" min="0" max="100" step="10" value="${P?.eff ?? 0}"></div>
     <div class="rowr"><span>Station <b id="stv">${P?.station ?? -3}</b></span><input type="range" id="st" min="-3" max="3" value="${P?.station ?? -3}"></div>
@@ -241,6 +247,8 @@ function renderCycle() {
   let timer = 0; $('#cplay').onclick = () => { if (timer) { clearInterval(timer); timer = 0; $('#cplay').textContent = '▶ Play the cycle'; return; } C.setPreg(null); $('#pon').checked = false; $('#lab').checked = false; C.view('pelvis'); $('#cplay').textContent = '⏸ Pause'; timer = setInterval(() => { if (!document.contains($('#day'))) { clearInterval(timer); return; } const d = (+$('#day').value % 28) + 1; $('#day').value = d; setDay(d); }, 700); };
   $('#coff').onclick = () => { C.setCycle(0); $('#dayv').textContent = '–'; drawCycle($('#hcv'), 0); };
   $('#ppf').onclick = () => { C.setPreg({pp:1, week:40, ppH:19}); C.view('belly'); }; $('#ppb').onclick = () => { C.setPreg({pp:1, week:40, ppH:21, boggy:1}); C.view('belly'); };
+  PGX.render($('#pgx'), UI);
+  $('#lplay').onclick = () => LAB.play(UI);
   requestAnimationFrame(() => drawCycle($('#hcv'), S.cycleDay));
 }
 function drawCycle(cv, day) {
@@ -316,17 +324,20 @@ function caseView(c) {
   if (!UI.isoOff && objs.length) { C.setFocus(objs, null, UI.focusCtx); syncTools(); }
 }
 UI.caseView = caseView;
+TLM.initTimeline(UI);
 function renderCase(c) {
   const im = IMG[c.id];
   $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
     <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
     <div class="bar"><button class="btn go" id="ctreat">🎯 Treat this patient</button><button class="btn" id="cshow">👁 Show the problem</button></div>
+    <div id="tlbox"></div>
     ${fig(im)}
     <h3>What you find</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Diagnosis</h3><ul>${c.dx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Pathophysiology</h3><p>${esc(c.patho)}</p>
     <h3>Management</h3><ul>${c.mgmt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
+  TLM.render(c);
   $('#ctreat').onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
   { const jb = $('#jumptx'); if (jb) jb.onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
   $('#cshow').onclick = () => { caseView(c); const id = (c.hl || [])[0]; if (id) setTimeout(() => UI.showPart(id), 950); };
@@ -383,7 +394,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=15').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=19').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -413,7 +424,7 @@ function showQ() {
 
 // ---------------- About ----------------
 function buildAbout() {
-  $('#p-about').innerHTML = `<h2>About</h2><p>A teaching model of the female and male reproductive systems for critical care, NP and general medicine study. Not for clinical decisions: always follow local protocols.</p>
+  $('#p-about').innerHTML = `<h2>About</h2><p>A teaching model of the female and male reproductive systems for critical care and general medicine study. Not for clinical decisions: always follow local protocols.</p>
     <h3>Model</h3><p>Skeleton, pelvic floor, male genital organs, urinary tract, bowel and large vessels: BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). The female tract, vulva, breasts, scrotum, spermatic cord, perineal muscles, the fetus and the pregnant uterus, and the small vessels, nerves and ligaments are drawn for this simulator from textbook anatomy, fitted to that pelvis. The skeleton is the dataset's male pelvis in both modes, so pelvic shape differences (wider female inlet and subpubic arch) are described in the cards rather than shown.</p>
     <h3>Sources for clinical content</h3><p>ACOG practice bulletins (PPH, hypertension in pregnancy, ectopic pregnancy, FHR monitoring), CDC STI Treatment Guidelines 2021, AHA 2023 maternal cardiac arrest statement, AUA and EAU urology guidelines, WOMAN trial, WHO guidance on female genital mutilation, Endocrine Society and WPATH SOC 8 guidance on gender-affirming care, CDC contraception guidance (US MEC/SPR), consensus statements on differences of sex development. Real images are from open-access articles (NLM Open-i/PubMed Central) and Wikimedia Commons, each credited under its picture with its licence.</p>`;
 }

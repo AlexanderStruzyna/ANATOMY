@@ -1,32 +1,39 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=14';
+import * as C from './core.js?v=17';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {buildNephron, setNephState, N} from './nephron.js?v=14';
-import {buildLobule, L as LOB} from './lobule.js?v=14';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=14';
+import {buildNephron, setNephState, N} from './nephron.js?v=17';
+import {buildLobule, L as LOB} from './lobule.js?v=17';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=17';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=13';
-import {buildPins, KP} from './kpins.js?v=14';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=13';
-import {CASES, GROUPS, caseById} from './cases.js?v=13';
-import {INFO, infoKey, cellSVG} from './info.js?v=13';
-import {IMG, imgFig} from './images.js?v=13';
-import {initRail} from './rail.js?v=14';
-import {LABINFO} from './labinfo.js?v=13';
-import {initTreat} from './treat.js?v=14';
-import {initQuiz} from './quiz.js?v=13';
-import {initDial} from './dial.js?v=14';
+import {openCell, CELLS} from './cell.js?v=17';
+import {buildPins, KP} from './kpins.js?v=17';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=17';
+import {CASES, GROUPS, caseById} from './cases.js?v=17';
+import {INFO, infoKey, cellSVG} from './info.js?v=17';
+import {IMG, imgFig} from './images.js?v=17';
+import {initRail} from './rail.js?v=17';
+import {LABINFO} from './labinfo.js?v=17';
+import {initTreat} from './treat.js?v=17';
+import {initQuiz} from './quiz.js?v=17';
+import {initDial} from './dial.js?v=17';
+import {openDemo, DEMOS} from './devdemo.js?v=17';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=17';
+import './casesmore.js?v=16';
+import './tl1.js?v=16';
+import './tl2.js?v=16';
+import './tl3.js?v=16';
+import './tl4.js?v=16';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const UI = {caseId:null, running:true, rate:6, labels:true, over:{tx:false, drug:false, horm:false}};
-window.__sim = {C, P, UI, step};
+window.__sim = {C, P, UI, step, get loadCase() { return loadCase; }, get openSteps() { return openSteps; }, get caseById() { return caseById; }};
 const stage = $('#stage');
 addEventListener('error', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Error: ' + (e.message || e); });
 addEventListener('unhandledrejection', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Load error: ' + (e.reason?.message || e.reason); });
@@ -133,7 +140,7 @@ function popup(id, title) {
   const p = $('#' + id); if (title) p.querySelector('.et').textContent = title;
   p.style.zIndex = 44 + (++popZ % 400);
   if (!p.dataset.moved && !p.classList.contains('on') && innerWidth > 640) {
-    const r = stage.getBoundingClientRect(), wide = p.id === 'popC', w = wide ? Math.max(320, Math.min(560, r.width * 0.62)) : Math.max(270, Math.min(360, r.width * 0.45));
+    const r = stage.getBoundingClientRect(), wide = p.id === 'popC' || p.id === 'popX', w = wide ? Math.max(320, Math.min(560, r.width * 0.62)) : Math.max(270, Math.min(360, r.width * 0.45));
     const side = p.dataset.side; const left = side === 'left' ? r.left + 10 : side === 'mid' ? r.left + (r.width - w) / 2 : r.right - w - 10;
     p.style.width = w + 'px'; p.style.left = Math.max(8, left) + 'px'; p.style.right = 'auto'; p.style.top = Math.max(8, r.top + 48) + 'px';
     p.style.maxHeight = Math.max(260, Math.min(r.height - 60, innerHeight - r.top - 60)) + 'px';
@@ -169,11 +176,13 @@ export function showInfo(k, part, obj, fly = true) {
   if (!I) { eb.innerHTML = `<p>${esc(name)}</p>`; return; }
   const sideNote = part?.n && part.n !== I.n && !/^(Renal|Kidney)/.test(title) ? '' : '';
   eb.innerHTML = `${sideNote}<p>${esc(I.t)}</p>${(I.tb || []).map(t => `<div class="tb">💡 ${esc(t)}</div>`).join('')}${I.cell ? cellSVG(I.cell) : ''}${I.img && IMG[I.img] ? imgFig(I.img) : ''}
-    <div class="bar" style="margin-top:8px">${LV_OF(k) && LV_OF(k) !== S.level ? `<button class="btn sm" data-go="${LV_OF(k)}">Open ${esc(C.LEVELS[LV_OF(k)])}</button>` : ''}<button class="btn sm" data-best>🎯 Best view</button>${CELL_OF[k] ? `<button class="btn sm go" data-cell="${CELL_OF[k]}">🔎 Cell close-up</button>` : ''}${STOP_OF[k] ? `<button class="btn sm" data-stop="${STOP_OF[k]}">🚀 Travel from here</button>` : ''}${/^l_(glom|jux|sup)/.test(k) ? '<button class="btn sm" data-neph>🔬 Into this nephron</button>' : ''}${part && !part.kz && S.level === 'body' && part.k ? '<button class="btn sm" data-iso>🔍 On its own</button>' : ''}</div>`;
+    <div class="bar" style="margin-top:8px">${LV_OF(k) && LV_OF(k) !== S.level ? `<button class="btn sm" data-go="${LV_OF(k)}">Open ${esc(C.LEVELS[LV_OF(k)])}</button>` : ''}<button class="btn sm" data-best>🎯 Best view</button>${CELL_OF[k] ? `<button class="btn sm go" data-cell="${CELL_OF[k]}">🔎 Cell close-up</button>` : ''}${STOP_OF[k] ? `<button class="btn sm" data-stop="${STOP_OF[k]}">🚀 Travel from here</button>` : ''}${/^l_(glom|jux|sup)/.test(k) ? '<button class="btn sm" data-neph>🔬 Into this nephron</button>' : ''}${part && !part.kz && S.level === 'body' && part.k ? '<button class="btn sm" data-iso>🔍 On its own</button>' : ''}${DEMOS[k] ? `<button class="btn sm go" data-demo="${k}">▶ How it works</button>` : ''}</div>`;
+  if (C.DEVICES[k]) { UI.devSel = k; syncDevUI(); }
   eb.querySelector('[data-go]')?.addEventListener('click', () => { C.setLevel(LV_OF(k)); setTimeout(() => focusKey(k), 50); });
   eb.querySelector('[data-cell]')?.addEventListener('click', e => openCell(e.target.dataset.cell, popup));
   eb.querySelector('[data-stop]')?.addEventListener('click', e => goStop(STOPS.findIndex(x => x.id === e.target.dataset.stop)));
   eb.querySelector('[data-neph]')?.addEventListener('click', () => C.setLevel('nephron'));
+  eb.querySelector('[data-demo]')?.addEventListener('click', e => showDemo(e.target.dataset.demo));
   eb.querySelector('[data-best]').onclick = () => obj ? C.focusMesh(obj) : focusKey(k);
   eb.querySelector('[data-iso]')?.addEventListener('click', () => { S.isoOn = true; C.setFocus(isoSet(part.k), {outline:[part.k]}); C.focusMesh(obj); });
   if (fly && obj) C.focusMesh(obj);
@@ -222,13 +231,13 @@ function buildExplore() {
     'Bladder outlet and prostate':['b_wall', 'b_trig', 'b_neck', 'b_tz', 'b_cz', 'b_pz', 'b_veru', 'b_ejd', 'b_sph'],
     'Lobe and lobule (zoom between kidney and nephron)':Object.keys(INFO).filter(k => k.startsWith('l_')),
     'Nephron':['n_glom', 'n_bc', 'n_aff', 'n_eff', 'n_jg', 'n_md', 'n_pct', 'n_pst', 'n_tdl', 'n_tal_thin', 'n_tal', 'n_dct', 'n_cnt', 'n_cd', 'n_ptc', 'n_vr'],
-    'Lines and devices':['foley', 'spc', 'cbi', 'nephR', 'stentR', 'hd', 'fem', 'avf', 'pd']};
+    'Lines and devices':['foley', 'coude', 'spc', 'cbi', 'nephR', 'stentR', 'hd', 'fem', 'avf', 'pd']};
   host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything in 3D for an info card (drag it by its title bar, resize from the corner). Zoom down level by level with the buttons in the top left: whole body, kidney cut open, one lobe, one nephron, and the cells themselves (🔎). In the nephron, the Travel bar under the view glides stop by stop along the tubule.</p>
     <input type="search" id="xs" placeholder="Search structures (e.g. macula densa, trigone, arcuate)" aria-label="Search structures">
     <div class="bar" style="margin:6px 0"><button class="btn sm go" id="xtravel">🚀 Travel the nephron</button><button class="btn sm" id="xcells">🔎 Cell close-ups</button><button class="btn sm" id="xdrugs">💊 Where drugs act</button></div>
     <div id="xlist"></div>
     <h3>Layers (whole body)</h3><div id="xlay"></div>
-    <h3>Show a device</h3><div class="bar" id="xdev"></div>`;
+    <h3 id="xdevh">Lines and devices</h3><p class="small">Tap a device to put it in the body (lit up here while it is on). ▶ plays a step-by-step animation of how it goes in and how it works.</p><div id="xdev"></div>`;
   const list = $('#xlist');
   const render = q => {
     q = (q || '').toLowerCase();
@@ -238,20 +247,32 @@ function buildExplore() {
       return `<details class="grp" ${q || g === 'Whole body' ? 'open' : ''}><summary>${esc(g)} <span class="small">(${items.length})</span></summary><div class="list">${items.map(k => `<button class="btn" data-k="${k}">${esc(INFO[k].n)}</button>`).join('')}</div></details>`;
     }).join('') || '<p class="small">Nothing matches.</p>';
   };
-  render(''); $('#xs').oninput = e => render(e.target.value);
+  render(''); $('#xs').oninput = e => { render(e.target.value); syncDevUI(); };
   $('#xtravel').onclick = () => goStop(0); $('#xcells').onclick = () => openCell('pct', popup); $('#xdrugs').onclick = () => drugList();
   list.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (C.DEVICES[k]) { addDev(k); return; } focusKey(k); showInfo(k, null, null, false); };
   $('#xlay').innerHTML = C.LAYERS.map(l => `<label class="chk"><input type="checkbox" data-l="${l.id}" ${S.layer[l.id] ? 'checked' : ''}> ${esc(l.name)}</label>`).join('');
   $('#xlay').onchange = e => { const i = e.target; C.setLayer(i.dataset.l, i.checked); buildTools(); };
   C.on('layers', () => $$('#xlay input').forEach(i => i.checked = !!S.layer[i.dataset.l]));
-  $('#xdev').innerHTML = Object.entries(C.DEVICES).map(([k, n]) => `<button class="btn sm" data-d="${k}" aria-pressed="false">${esc(n)}</button>`).join('');
-  $('#xdev').onclick = e => { const b = e.target.closest('[data-d]'); if (b) addDev(b.dataset.d, b); };
+  $('#xdev').innerHTML = Object.entries(C.DEVICES).map(([k, n]) => `<div class="devrow" data-row="${k}"><button class="btn sm devbtn" data-d="${k}" aria-pressed="false"><span class="devdot"></span>${esc(n)}</button><button class="btn sm go" data-demo="${k}" title="How it works: step-by-step animation">▶</button></div>`).join('');
+  $('#xdev').onclick = e => { const dm = e.target.closest('[data-demo]'); if (dm) { showDemo(dm.dataset.demo); return; } const b = e.target.closest('[data-d]'); if (b) addDev(b.dataset.d, b); };
+  syncDevUI();
+}
+// devices that are on are lit in the side menu (both lists); the one last tapped also gets a glowing ring
+function syncDevUI() {
+  const on = new Set(S.devs || []);
+  $$('#xdev [data-d]').forEach(x => { const k = x.dataset.d; x.setAttribute('aria-pressed', on.has(k)); x.closest('.devrow')?.classList.toggle('cur', k === UI.devSel && on.has(k)); });
+  $$('#xlist [data-k]').forEach(x => { if (C.DEVICES[x.dataset.k]) { x.setAttribute('aria-pressed', on.has(x.dataset.k)); x.classList.toggle('devcur', x.dataset.k === UI.devSel && on.has(x.dataset.k)); } });
+  const h = $('#xdevh'); if (h) h.innerHTML = `Lines and devices${on.size ? ` <span class="devcount">${on.size} on</span>` : ''}`;
+}
+C.on('devices', () => syncDevUI());
+function showDemo(k) {
+  openDemo(k, popup, () => { if (!(S.devs || []).includes(k)) addDev(k); else { if (S.level !== 'body') C.setLevel('body'); const g = C.devMesh(k); if (g) C.frameObjects([g], [0.3, 0.1, 1], 2.2, 14); } });
 }
 function addDev(k, b) {
   const cur = new Set(S.devs || []); if (cur.has(k)) cur.delete(k); else cur.add(k);
   C.setDevices([...cur]); C.setLayer('dev', true); if (S.level !== 'body') C.setLevel('body');
-  $$('#xdev [data-d]').forEach(x => x.setAttribute('aria-pressed', cur.has(x.dataset.d)));
-  if (cur.has(k)) { showInfo(k, null, null, false); const m = C.G.dev.children.find(g => g.children[0]?.userData.dev === k)?.children[0]; if (m) C.focusMesh(m); }
+  UI.devSel = cur.has(k) ? k : null; syncDevUI();
+  if (cur.has(k)) { showInfo(k, null, null, false); const g = C.devMesh(k); if (g) C.frameObjects([g], [0.3, 0.1, 1], 2.2, 14); }
 }
 
 // ---------------- cases ----------------
@@ -273,7 +294,7 @@ function buildCases() {
 }
 export function loadCase(id, opt = {}) {
   const c = caseById(id); if (!c) return;
-  UI.caseId = id; UI.case = c; document.body.classList.add('case');
+  UI.caseId = id; UI.case = c; document.body.classList.add('case'); closeSteps();
   reset(c); P.cr0 = c.p?.cr0 ?? null;
   C.setVis({...(c.vis || {}), hydro:c.vis?.hydro || c.hydro});
   setNephState(c.neph || {});
@@ -319,12 +340,14 @@ function renderCaseCard(c) {
   const host = $('#ccard');
   const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   host.innerHTML = `<hr style="border-color:#24303c"><h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
+    <button class="btn go" id="csteps" style="width:100%;margin:2px 0 8px;font-weight:600">⏭ Step through what happens, one Next at a time</button>
     <div class="bar"><button class="btn sm" id="cshow">👁 Show the problem</button><button class="btn sm go" id="ctreat">🎯 Treat this patient</button><button class="btn sm" id="crun" aria-pressed="${UI.running}">⏱ Time running</button></div>
     ${c.img && IMG[c.img] ? imgFig(c.img) : ''}
     <h3>Findings</h3><ul>${li(c.find)}</ul><h3>Tests</h3><ul>${li(c.dx)}</ul><h3>Management</h3><ul>${li(c.mgmt)}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
   $('#cshow').onclick = () => { C.setLevel(c.level || 'body'); const cf = UI.caseFocus; if (cf) C.setFocus(cf.keys, {outline:cf.outline});
     if ((c.level || 'body') === 'body') setTimeout(() => caseFrame(c, cf), 40); else if (c.level === 'nephron') setTimeout(() => { C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]); nephFocus(c); }, 40); else if (c.focus && c.level === 'kidney') setTimeout(() => { C.home(); const m = C.findMesh(KEYMESH[c.focus] || c.focus); if (m) C.highlight(m); }, 30); else if (c.focus) setTimeout(() => focusKey(c.focus), 30); };
+  $('#csteps').onclick = () => openSteps(c);
   $('#ctreat').onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
   { const jb = $('#jumptx'); if (jb) jb.onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
   $('#crun').onclick = e => { UI.running = !UI.running; e.target.setAttribute('aria-pressed', UI.running); };
@@ -479,3 +502,11 @@ $('#bbig').onclick = () => {
 };
 $('#bmenu').onclick = () => document.body.classList.add('drawer');
 $('.dx').onclick = () => document.body.classList.remove('drawer');
+
+// ⏭ timelines: what each step can point at
+initSteps({UI, P, derive, popup, focusKey,
+  goStop:id => goStop(STOPS.findIndex(x => x.id === id)), setLevel:l => C.setLevel(l),
+  openCell:k => openCell(k, popup), showDemo:k => showDemo(k), drug:id => drugCard(id),
+  showDev:k => { if (!(S.devs || []).includes(k)) addDev(k); else { if (S.level !== 'body') C.setLevel('body'); const g = C.devMesh(k); if (g) C.frameObjects([g], [0.3, 0.1, 1], 2.2, 14); } },
+  showCase:c => document.querySelector('#cshow')?.click(),
+  treat:c => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); }});

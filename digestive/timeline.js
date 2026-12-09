@@ -6,11 +6,11 @@
 //   k: how far the case's own findings have developed (0 = normal, 1 = as at presentation, >1 = worse; fx and organ changes scale with it)
 //   show: case lesion keys visible (default: all once k >= 0.5); add: extra lesion specs; grow: {lesion key: size multiplier}
 //   cam: 'where' (frame the problem), 'close', 'slice', 'wide' or a view id; w: short "Watch:" cue for the 3D view.
-import * as C from './core.js?v=15';
-import {TL} from './tl1.js?v=14';
-import {TL2} from './tl2.js?v=14';
-import {TL3} from './tl3.js?v=14';
-import {TL4} from './tl4.js?v=14';
+import * as C from './core.js?v=17';
+import {TL} from './tl1.js?v=17';
+import {TL2} from './tl2.js?v=17';
+import {TL3} from './tl3.js?v=17';
+import {TL4} from './tl4.js?v=17';
 
 const ALL = {...TL, ...TL2, ...TL3, ...TL4};
 const $ = s => document.querySelector(s);
@@ -134,10 +134,10 @@ function go(i) {
   C.highlight([], c.keys || []);   // no cyan region tint while the timeline runs, so the true tissue colour shows
   // caption over the 3D view and the card in the panel
   const br = s.br === 'u' ? '<span class="tlb u">If untreated</span> ' : s.br === 't' ? '<span class="tlb t">With treatment</span> ' : '';
-  UI.look(`${br}<b>${esc(s.t)}: ${esc(s.h)}.</b> ${esc(s.d)}${s.w ? ` <span class="tlw">👁 ${esc(s.w)}</span>` : ''}`);
+  UI.look(`${br}<b>${esc(s.t)}: ${esc(s.h)}.</b> ${esc(s.d)}${s.w ? ` <span class="tlw">${esc(s.w)}</span>` : ''}`);
   const labs = Object.entries(UI.labOverride || {});
   const map = Math.round(T.v.dbp + (T.v.sbp - T.v.dbp) / 3);
-  $('#tlCard').innerHTML = `<div class="tlt">${br}<b>${esc(s.t)}</b> · ${esc(s.h)}</div><p>${esc(s.d)}</p>${s.w ? `<p class="tlw">👁 <b>Watch on the model:</b> ${esc(s.w)}</p>` : ''}
+  $('#tlCard').innerHTML = `<div class="tlt">${br}<b>${esc(s.t)}</b> · ${esc(s.h)}</div><p>${esc(s.d)}</p>${s.w ? `<p class="tlw"><b>Watch on the model:</b> ${esc(s.w)}</p>` : ''}
     <div class="tlv"><span>HR <b>${Math.round(T.v.hr)}</b></span><span>BP <b>${Math.round(T.v.sbp)}/${Math.round(T.v.dbp)}</b></span><span>MAP <b>${map}</b></span><span>SpO₂ <b>${Math.round(T.v.spo2)}%</b></span><span>RR <b>${Math.round(T.v.rr)}</b></span><span>T <b>${T.v.t.toFixed(1)}</b></span></div>
     ${labs.length ? `<div class="tll">${labs.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}</div>` : ''}
     <div class="bar" style="margin-top:6px"><button class="btn sm" id="tlPrev" ${i ? '' : 'disabled'}>◀ Earlier</button><button class="btn sm" id="tlNext" ${i < st.length - 1 ? '' : 'disabled'}>Later ▶</button></div>`;

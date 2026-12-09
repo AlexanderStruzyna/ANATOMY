@@ -1,6 +1,6 @@
 /* Shared body controls for every simulator (copy of the root bodyctl.js in each sim folder; the brain loads ../bodyctl.js).
    Load it last with data-sim="<folder>". It adds, without touching the sim's own code:
-   1. Travel bar (not in MSK, digestive and kidney, which already have their own body map or travel rail): a slim rail on the right of the 3D view that glides the camera up and down the body (head to feet,
+   1. Travel bar (not in MSK, digestive, kidney and reproductive, which have their own body map or travel bar): a slim rail on the right of the 3D view that glides the camera up and down the body (head to feet,
       or great vessels to apex in the heart). Tap a landmark to go there, drag the handle, or use the ▲ ▼ buttons.
       It can be folded to a small ↕ button; the choice is remembered.
    2. Double-tap (or double-click) the skin to turn the skin off. In the heart the same works on the pericardium,
@@ -22,7 +22,7 @@
     musculoskeletal: {marks: BODY, vit: '#mon', travel: false},   // has its own body map (bodymap.js)
     'nervous-system': {marks: BODY, vit: null},
     vascular: {marks: BODY, vit: '#monbox'},
-    reproductive: {marks: BODY, vit: '#monbox'},
+    reproductive: {marks: BODY, vit: '#monbox', travel: false},   // own travel bar (travel.js)
     renal: {marks: BODY, vit: '#monbox', vit2: '#labs', travel: false, ownHide: true},   // own travel rail (rail.js) and ✕ Hide vitals
     digestive: {marks: BODY, vit: '#monbox', travel: false},   // own body map (bodymap.js)
     endocrine: {marks: BODY, vit: '#monbox'},

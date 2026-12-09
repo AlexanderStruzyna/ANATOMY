@@ -1,23 +1,24 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=34';
-import * as __C from './core.js?v=34'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=34';
-import {RX, DX} from './explain.js?v=34';
-import {SCEN, GROUPS} from './scen.js?v=34';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=35';
+import * as __C from './core.js?v=35'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=35';
+import {RX, DX} from './explain.js?v=35';
+import {SCEN, GROUPS} from './scen.js?v=35';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=34';
-import * as DV2 from './devices2.js?v=34';
-import * as FLOW from './flow.js?v=34';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=34';
-import {IMG} from './images.js?v=34';
-import {STUDY} from './study.js?v=34';
-import * as L3 from './leads3d.js?v=34';
-import {PEARL, together} from './pearls.js?v=34';
-import {LEADDIR, leadOf} from './rhythm.js?v=34';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=34';
-import * as CL from './clot.js?v=34';
-import * as HS from './sounds.js?v=34';
+import * as EX from './extras.js?v=35';
+import * as DV2 from './devices2.js?v=35';
+import * as FLOW from './flow.js?v=35';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=35';
+import {IMG} from './images.js?v=35';
+import {STUDY} from './study.js?v=35';
+import * as L3 from './leads3d.js?v=35';
+import {PEARL, together} from './pearls.js?v=35';
+import {LEADDIR, leadOf} from './rhythm.js?v=35';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=35';
+import * as CL from './clot.js?v=35';
+import * as HS from './sounds.js?v=35';
+import * as DRP from './drips.js?v=35';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -85,7 +86,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=34').then(m => m.on('error', showErr));
+import('./core.js?v=35').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -289,6 +290,7 @@ function clearForNewCase() {
   paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
   S.iso = null; S.picked = null; $('#pick').style.display = 'none'; glow(null);
   if (focusSpr) { focusSpr.visible = false; focusLbl.style.display = 'none'; }
+  DF.nShock = 0;
   if (DF.mode !== 'off' || DF.charged || DF.sync) { DF.charged = 0; DF.sync = false; mon.sync = false; DF.thr = 0; DF.pulseOK = false; DF.waitSync = null; dfMode('off'); }
   if (DF.open) { $('#defib')?.classList.remove('on'); DF.open = false; }
   $('#imgwin')?.classList.remove('on'); $('#m12')?.classList.remove('on');
@@ -374,7 +376,7 @@ function applyTx(i) {
 }
 let lastState = null;
 function applyState(st, first, keepRhythm) {
-  lastState = st; clearMeds(true); setTimeout(refreshPicture, 0);
+  lastState = st; clearMeds(true); DRP.dripsReset(); dripVit = null; setTimeout(refreshPicture, 0);
   if (mon) mon.hist = {};   // old pressures from the last case would mix into the new readings (e.g. 210/-25)
   if (!keepRhythm) eng.set({rhythm:st.rhythm, hr:st.hr, st:st.st ? ST_SETS[st.st] : {}, mods:st.mods, prefill:first}); else { eng.st = st.st ? ST_SETS[st.st] : {}; eng.mods = st.mods; eng.gen++; }
   eng.setVitals(st.vit);
@@ -397,7 +399,7 @@ function applyState(st, first, keepRhythm) {
   chip();
 }
 function hdTable(st) {
-  st = st || lastState; if (!st) return; const v = medVit || st.vit, t = $('#hd'); if (!t) return;
+  st = st || lastState; if (!st) return; const v = dripVit || medVit || st.vit, t = $('#hd'); if (!t) return;
   const map = v.sbp && v.dbp ? Math.round((v.sbp + 2 * v.dbp) / 3) : 0;
   const rows = [['Heart rate', v.hr || '0', '60-100', v.hr > 100 ? 'hi' : v.hr < 60 ? 'lo' : ''], ['Blood pressure (MAP)', `${v.sbp}/${v.dbp} (${map})`, 'MAP 65+', map < 65 ? 'lo' : ''],
     ['SpO₂', v.spo2 + '%', '94-100', v.spo2 < 92 ? 'lo' : ''], ['CVP / RAP', v.cvp, '2-8', v.cvp > 10 ? 'hi' : v.cvp < 2 ? 'lo' : ''],
@@ -537,12 +539,12 @@ function buildShock(p) {
   const box = el('details', {id:'shockbox', class:'gbox'});
   box.append(el('summary', {}, '⚡ Shock: cardioversion and defibrillation'),
     el('p', {class:'small'}, 'Pick a rhythm below (or load a case), choose the energy and whether to synchronise, then shock. White triangles on the ECG mark the R waves the machine will sync to.'));
-  const en = el('select', {id:'shockJ', 'aria-label':'Energy', class:'btn'}, ...[50, 75, 100, 120, 150, 200].map(j => el('option', {value:j}, j + ' J')));
+  const en = el('select', {id:'shockJ', 'aria-label':'Energy', class:'btn'}, ...[50, 75, 100, 120, 150, 200, 300, 360].map(j => el('option', {value:j, ...(j === 200 ? {selected:''} : {})}, j + ' J')));
   en.value = 120;
   const sync = el('button', {class:'btn', id:'bsync', 'aria-pressed':'false', on:{click:() => { mon.sync = !mon.sync; sync.setAttribute('aria-pressed', mon.sync); sync.textContent = mon.sync ? 'Sync ON' : 'Sync off'; }}}, 'Sync off');
   const go = el('button', {class:'btn', style:'background:#5a1a12;border-color:#ef5a46;color:#fff', on:{click:() => shock(+en.value)}}, 'Shock');
   box.append(el('div', {class:'bar'}, en, sync, go, el('button', {class:'btn go', on:{click:() => dfOpen()}}, '⚡ Open the defibrillator')), el('div', {class:'note', id:'shockmsg'}),
-    el('ul', {}, el('li', {}, 'Synchronised cardioversion (unstable patient with a pulse): AF 120 to 200 J, flutter and SVT 50 to 100 J, monomorphic VT 100 J. Sedate if time allows.'),
+    el('ul', {}, el('li', {}, 'Synchronised cardioversion (unstable patient with a pulse), 2025 AHA biphasic starting doses: AF 200 J, flutter 200 J, narrow-complex SVT 100 J, monomorphic VT 100 J; escalate if it fails. Sedate if time allows.'),
       el('li', {}, 'Defibrillation (no pulse: VF, pulseless VT, torsades): unsynchronised, 120 to 200 J biphasic (or the maximum), then 2 minutes of CPR before a rhythm check.'),
       el('li', {}, 'Not shockable: asystole and PEA. Give CPR and epinephrine, and treat the cause.'),
       el('li', {}, 'Re-enable sync after each cardioversion: most machines turn it off after a shock.')));
@@ -556,26 +558,50 @@ function setRhythm(r, hr, vit, qa = 0, qv = 0) {
   eng.set({rhythm:r, hr, st:{}, mods:{}}); eng.setVitals(Object.assign({hr}, vit)); target.qa = qa; target.qv = qv;
   if (lastState) { lastState.rhythm = r; lastState.vis = Object.assign({}, lastState.vis, {qa, qv}); lastState.vit = Object.assign({}, lastState.vit, {hr}, vit); hdTable(); }
 }
+// How often a shock works, from published first-shock success rates (biphasic; monophasic needs about 1.7 times the
+// energy for the same effect). Cardioversion: AF about 80-90% at 200 J, flutter and SVT over 90% at 50-100 J, VT about
+// 85-95% at 100-200 J. Defibrillation ends VF in about 85-90% of first biphasic shocks, but a perfusing rhythm returns far
+// less often: the heart usually shows asystole or PEA first, which is why CPR restarts straight after every shock.
+const PSUCC = {af:J => 0.95 * (1 - Math.exp(-J / 105)), flutter:J => 0.98 * (1 - Math.exp(-J / 30)), svt:J => 0.98 * (1 - Math.exp(-J / 30)),
+  vt:J => 0.97 * (1 - Math.exp(-J / 45)), vf:J => 0.92 * (1 - Math.exp(-J / 60))};
+const effJ = J => DF.wave === 'mono' ? J * 0.6 : J;
+// was the shock delivered in the vulnerable period (the upslope and peak of the T wave)? That is where R-on-T starts VF.
+function onT(t) {
+  const qs = eng.beats.filter(b => b.q !== null && b.q <= t && b.stroke !== undefined).map(b => b.q); if (!qs.length) return false;
+  const q = Math.max(...qs), rr = 60 / Math.max(eng.hr || 60, 30), qt = Math.min(0.46, 0.4 * Math.sqrt(rr)) * (['vt', 'svt'].includes(eng.rhythm) ? 0.9 : 1), x = t - q;
+  return x > qt * 0.55 && x < qt * 1.0;
+}
 function shock(J) {
-  const r = eng.rhythm, msg = $('#shockmsg'), syncOn = !!mon.sync, pulseless = (eng.vit.sbp || 0) < 50;
+  const r = eng.rhythm, msg = $('#shockmsg'), syncOn = !!mon.sync, pulseless = (eng.vit.sbp || 0) < 50, odds = DF.odds !== false;
   const say = t => { msg.innerHTML = t; explain({title:'Shock', what:t.replace(/<[^>]+>/g, ''), sugg:null}); };
   const noSync = ['vf', 'tdp', 'pmvt'].includes(r) || (r === 'vt' && pulseless);
   const organised = ['af', 'flutter', 'svt', 'vt', 'stach'].includes(r) && !noSync;
   if (['asys', 'pea'].includes(r)) return say('<b>Not shockable.</b> ' + (r === 'asys' ? 'Asystole' : 'PEA') + ': continue CPR, give epinephrine 1 mg every 3 to 5 minutes, and look for reversible causes (Hs and Ts).');
   if (noSync && syncOn) return say('<b>The shock did not fire.</b> In ' + RHYTHMS[r].name + ' there are no reliable R waves to sync to, so the machine waits. Turn sync off and defibrillate.');
   if (!noSync && !organised) return say('<b>Not indicated.</b> ' + RHYTHMS[r].name + ' is not treated with a shock. ' + (r === 'mat' ? 'MAT comes from several irritable atrial foci, so cardioversion does not stop it: treat the lung disease. ' : r === 'aivr' ? 'AIVR is a slow, benign reperfusion rhythm: watch it. ' : '') + (['sbrady', 'chb', 'mob2', 'avb1', 'mob1', 'junc', 'vpacefail', 'avb21', 'sss'].includes(r) ? 'For a symptomatic slow rhythm, use atropine or pacing (pads can pace too).' : ''));
+  const tShock = eng.t + 0.02, rOnT = !syncOn && organised && r !== 'stach' && onT(tShock);
+  const n = DF.nShock = (DF.nShock || 0) + 1, roll = Math.random(), wave = DF.wave === 'mono' ? ' monophasic' : '';
   shockFire();
   setTimeout(() => {
     if (noSync) {
-      if (J >= 120) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock delivered (' + J + ' J).</b> Resume CPR for 2 minutes, then check the rhythm: an organised rhythm with a pulse returned (ROSC). Start post-arrest care: airway, oxygen to 92 to 98%, MAP 65 or more, 12-lead ECG, temperature control.'); }
-      else say('<b>Shock delivered (' + J + ' J), no change.</b> Energy below 120 J is usually too low for biphasic defibrillation. Resume CPR and shock again at a higher energy.');
+      const pT = Math.min(0.97, PSUCC.vf(effJ(J)) + 0.03 * (n - 1));
+      if (!odds) { if (J >= 120 || (wave && J >= 200)) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock delivered (' + J + ' J' + wave + ').</b> Teaching mode: the shock worked. An organised rhythm with a pulse returned (ROSC). Start post-arrest care: airway, oxygen to 92 to 98%, MAP 65 or more, 12-lead ECG, temperature control.'); }
+        else say('<b>Shock delivered (' + J + ' J), no change.</b> Too little energy: biphasic defibrillation uses the maker\'s dose (120 to 200 J) or the maximum; monophasic 360 J. Resume CPR.'); return; }
+      if (roll > pT) { say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): still VF.</b> About ' + Math.round(pT * 100) + '% of shocks at this energy end VF. Resume CPR straight away for 2 minutes (do not stop to check), then reassess. Epinephrine 1 mg after the 2nd shock, then every 3 to 5 minutes; amiodarone 300 mg after the 3rd shock. Consider escalating the energy or changing pad position (anterior-posterior).'); return; }
+      // VF ended: what rhythm follows?
+      const pRosc = Math.min(0.6, 0.3 + 0.08 * (n - 1)), out = Math.random();
+      if (out < pRosc) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): VF ended.</b> After 2 minutes of CPR the rhythm check shows an organised rhythm and a pulse: ROSC. Post-arrest care: airway, oxygen 92 to 98%, MAP 65 or more, 12-lead ECG (cath lab if STEMI), temperature control. Watch for re-fibrillation.'); }
+      else if (out < pRosc + (1 - pRosc) * 0.55) { setRhythm('pea', 46, {sbp:0, dbp:0, spo2:60, ci:0.2}); say('<b>Shock ' + n + ' delivered: VF ended, but no pulse (PEA).</b> This is common straight after a shock: the stunned heart has electrical activity but does not pump yet. Continue CPR, epinephrine, look for Hs and Ts. Do not shock PEA.'); }
+      else { setRhythm('asys', 0, {sbp:0, dbp:0, spo2:60, ci:0}); say('<b>Shock ' + n + ' delivered: VF ended in asystole.</b> Continue CPR and give epinephrine; check leads and gain. A flat line after a shock often becomes an organised rhythm with good CPR.'); }
       return;
     }
-    if (!syncOn && r !== 'stach') { setRhythm('vf', 0, {sbp:20, dbp:10, spo2:70, ci:0.3}, 1, 1); say('<b>VF induced.</b> An unsynchronised shock in an organised rhythm can land on the T wave (R-on-T) and cause ventricular fibrillation. Always turn sync on for cardioversion. Now: CPR and defibrillate with sync off.'); return; }
     if (r === 'stach') { say('<b>Sinus tachycardia is not shockable.</b> Treat the cause (pain, fever, hypovolaemia, hypoxia, sepsis).'); return; }
-    const need = {af:120, flutter:50, svt:50, vt:100}[r];
-    if (J >= need) { setRhythm('nsr', 82, {sbp:118, dbp:72, spo2:97, ci:2.8}); say('<b>Synchronised shock delivered (' + J + ' J).</b> Converted to sinus rhythm. Check the pulse and blood pressure, get a 12-lead, and continue anticoagulation where indicated.'); }
-    else say('<b>Synchronised shock delivered (' + J + ' J), no change.</b> Increase the energy (' + RHYTHMS[r].name + ' usually needs ' + need + ' J or more) and shock again.');
+    if (!syncOn && (!odds || rOnT)) { setRhythm('vf', 0, {sbp:20, dbp:10, spo2:70, ci:0.3}, 1, 1); say('<b>VF induced.</b> ' + (odds ? 'The unsynchronised shock landed on the T wave (R-on-T, the vulnerable period) and started ventricular fibrillation. ' : 'An unsynchronised shock in an organised rhythm can land on the T wave (R-on-T) and cause ventricular fibrillation. ') + 'Always turn sync on for cardioversion. Now: CPR and defibrillate with sync off.'); return; }
+    const rec = {af:200, flutter:200, svt:100, vt:100}[r], key = r === 'vt' ? 'vt' : r;
+    const p = odds ? Math.min(0.98, PSUCC[key](effJ(J)) + 0.05 * (n - 1)) : (J >= {af:120, flutter:50, svt:50, vt:100}[r] ? 1 : 0);
+    const warn = syncOn ? '' : ' (Unsynchronised: this time it missed the T wave, but the next one might not. Turn SYNC on.)';
+    if (roll < p) { setRhythm('nsr', 82, {sbp:118, dbp:72, spo2:97, ci:2.8}); say('<b>' + (syncOn ? 'Synchronised shock' : 'Shock') + ' delivered (' + J + ' J' + wave + ').</b> Converted to sinus rhythm.' + warn + ' Check the pulse and blood pressure, get a 12-lead, and continue anticoagulation where indicated.'); }
+    else say('<b>' + (syncOn ? 'Synchronised shock' : 'Shock') + ' delivered (' + J + ' J' + wave + '), no change.</b>' + (odds ? ' About ' + Math.round(p * 100) + '% of shocks at this energy convert ' + RHYTHMS[r].name + '. ' : ' ') + (J < rec ? 'The 2025 AHA starting energy is ' + rec + ' J biphasic: ' : '') + 'escalate the energy, press firmly on the pads or change to anterior-posterior pads' + (r === 'af' ? ', and consider ibutilide or amiodarone before the next try' : '') + '.' + warn);
   }, 900 / Math.max(speed, 0.3));
 }
 
@@ -782,7 +808,7 @@ function makeDrag(box, handle) {
 // The info box, picture, device menu, defibrillator, listening panel, image viewer and live 12-lead all open in the same
 // corners. When one opens on top of another it steps down and across; the one you touch comes to the front; on a phone
 // the others shrink to their title bars and stack above it so nothing hides behind anything else.
-const FLOATS = ['explain', 'picture', 'devmenu', 'defib', 'listen', 'imgwin', 'live12'], FSEL = FLOATS.map(f => '#' + f).join(',');
+const FLOATS = ['explain', 'picture', 'devmenu', 'defib', 'dripbox', 'listen', 'imgwin', 'live12'], FSEL = FLOATS.map(f => '#' + f).join(',');
 let floatZ = 48; const fState = new Map();
 function fOpen(e) { return !!e && getComputedStyle(e).display !== 'none'; }
 function fRaise(e) { if (floatZ > 140) { FLOATS.forEach(f => { const x = document.getElementById(f); if (x) x.style.zIndex = ''; }); floatZ = 48; } e.style.zIndex = String(++floatZ); }
@@ -930,7 +956,7 @@ const ARREST = ['vf', 'asys', 'pea'];
 function buildMeds() {
   const p = $('#p-meds');
   p.append(el('h2', {}, 'Medications'), el('p', {class:'small'}, 'Load a case (or use the normal heart), then tap drugs to start or stop them. Watch the monitor, the 3D heart and the numbers below change. Drugs combine, so you can try a pressor plus an inotrope, or rate control plus fluids.'));
-  p.append(el('div', {class:'bar'}, el('button', {class:'btn', on:{click:() => clearMeds()}}, 'Stop all drugs')), el('div', {class:'note', id:'mednote'}), el('table', {class:'hd', id:'medtab'}));
+  p.append(el('div', {class:'bar'}, el('button', {class:'btn go', on:{click:() => dripOpen()}}, '💉 Titrate drips (doses, timing, patient type)'), el('button', {class:'btn', on:{click:() => clearMeds()}}, 'Stop all drugs')), el('div', {class:'note', id:'mednote'}), el('table', {class:'hd', id:'medtab'}));
   for (const g of MED_GROUPS) {   // each drug class is a small box that opens and closes, so the list stays short
     const list = MEDS.filter(x => x.g === g); const box = el('div', {class:'gbody'});
     p.append(el('details', {class:'gbox', ...(g === 'Vasopressors' ? {open:''} : {})}, el('summary', {}, g, el('span', {class:'gn'}, String(list.length))), box));
@@ -1351,7 +1377,7 @@ function buildChallenge() {
 // quick bar under the heart in enlarged and full-window views: case treatments, or the challenge status
 function qtxRender() {
   const q = $('#qtx'); if (!q) return; q.innerHTML = '';
-  q.append(el('button', {class:'btn', on:{click:() => dfOpen()}}, '⚡ Defib / pacer'), el('button', {class:'btn', on:{click:() => listenOpen()}}, '🩺 Listen'));
+  q.append(el('button', {class:'btn', on:{click:() => dripOpen()}}, '💉 Drips'), el('button', {class:'btn', on:{click:() => dfOpen()}}, '⚡ Defib / pacer'), el('button', {class:'btn', on:{click:() => listenOpen()}}, '🩺 Listen'));
   q.append(el('button', {class:'btn', id:'bdrawer', 'aria-pressed':document.body.classList.contains('drawer'), title:'Open the clinical menu beside the heart', on:{click:() => setDrawer(!document.body.classList.contains('drawer'))}}, '☰ Clinical menu'));
   if (G.on) { q.append(el('button', {class:'btn go', on:{click:() => { setDrawer(true); document.querySelector('.tab[data-p=chal]').click(); }}}, '🎯 Give treatment'), el('div', {class:'chbar sm'}, el('i')), el('span', {id:'qtxs', class:'small'})); chBar(); return; }
   if (cur?.tx?.length) { q.append(el('span', {class:'small'}, 'Treat:'));
@@ -1365,9 +1391,9 @@ function setDrawer(on) { document.body.classList.toggle('drawer', on); $('#bdraw
 // Mode dial: OFF, MONITOR, DEFIB, PACER. Defib: pick energy, SYNC on or off, CHARGE, then SHOCK (a synchronised shock waits
 // for the next R wave). Pacer: set the rate, raise the output (mA) until every spike is followed by a wide QRS (electrical
 // capture), then check a femoral pulse at the paced rate (mechanical capture).
-const DF = {mode:'off', J:120, sync:false, charged:0, charging:false, rate:70, mA:0, thr:0, pulseOK:false, waitSync:null, open:false};
-const JLIST = [2, 5, 7, 10, 15, 20, 30, 50, 70, 85, 100, 120, 150, 200];
-const NEEDJ = {af:120, flutter:50, svt:50, vt:100};
+const DF = {mode:'off', J:200, wave:'bi', odds:localStorage.getItem('heart.dfodds') !== '0', nShock:0, sync:false, charged:0, charging:false, rate:70, mA:0, thr:0, pulseOK:false, waitSync:null, open:false};
+const JLIST = [2, 5, 7, 10, 15, 20, 30, 50, 70, 85, 100, 120, 150, 200, 250, 300, 360];
+const NEEDJ = {af:120, flutter:50, svt:50, vt:100};   // the least that works in the challenge; 2025 AHA starting doses are AF and flutter 200 J, SVT and monomorphic VT 100 J
 function dfMsg(t, cls) { const m = $('#dfmsg'); if (m) { m.innerHTML = t; m.className = 'dfmsg ' + (cls || ''); } }
 function dfOpen(why) {
   let p = $('#defib'); if (!p) p = buildDefib();
@@ -1385,6 +1411,7 @@ function buildDefib() {
         el('div', {class:'dfdial', role:'radiogroup', 'aria-label':'Mode'}, ...['off', 'monitor', 'defib', 'pacer'].map(m => el('button', {class:'dfm', 'data-m':m, on:{click:() => dfMode(m)}}, m === 'defib' ? 'DEFIB' : m.toUpperCase()))),
         el('div', {class:'dfrow'}, el('span', {class:'dfl'}, '1 Energy'), b('▼', '', () => dfJ(-1), 'Lower energy'), el('b', {id:'dfJ'}, '120 J'), b('▲', '', () => dfJ(1), 'Raise energy')),
         el('div', {class:'dfrow'}, b('SYNC', 'sync', dfSync, 'Synchronise the shock to the R wave (cardioversion)'), b('ANALYZE', '', dfAnalyze, 'Let the machine say whether the rhythm is shockable')),
+        el('div', {class:'dfrow'}, b('Biphasic', 'wave', dfWave, 'Waveform: biphasic (modern) or monophasic (older machines need more energy)'), b('Real odds', 'odds', dfOdds, 'Real-world success rates (shocks sometimes fail) or teaching mode (the right shock always works)')),
         el('div', {class:'dfrow'}, b('2 CHARGE', 'charge', dfCharge), b('3 SHOCK', 'shock', dfShock), b('Disarm', 'sm', dfDisarm, 'Dump the charge safely')),
         el('div', {class:'dfpace'}, el('div', {class:'dfl'}, 'Pacer'),
           el('div', {class:'dfrow'}, el('span', {class:'dfl'}, 'Rate'), b('−', '', () => dfRate(-5)), el('b', {id:'dfR'}, '70 ppm'), b('+', '', () => dfRate(5))),
@@ -1398,7 +1425,7 @@ function dfRender() {
   document.querySelectorAll('#defib .dfm').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === DF.mode));
   const q = s => $(s); if (!q('#dfJ')) return;
   q('#dfJ').textContent = DF.J + ' J'; q('#dfR').textContent = DF.rate + ' ppm'; q('#dfA').textContent = DF.mA + ' mA';
-  q('#defib .sync').setAttribute('aria-pressed', DF.sync); q('#defib .shock').classList.toggle('armed', !!DF.charged);
+  q('#defib .sync').setAttribute('aria-pressed', DF.sync); const wv = q('#defib .wave'); if (wv) wv.textContent = DF.wave === 'mono' ? 'Monophasic' : 'Biphasic'; const od = q('#defib .odds'); if (od) { od.textContent = DF.odds ? 'Real odds' : 'Teaching mode'; od.setAttribute('aria-pressed', DF.odds); } q('#defib .shock').classList.toggle('armed', !!DF.charged);
   $('#defib').classList.toggle('pacing', DF.mode === 'pacer'); $('#defib').classList.toggle('defibm', DF.mode === 'defib');
 }
 function dfMode(m) {
@@ -1412,15 +1439,20 @@ function dfMode(m) {
   if (m === 'off') dfMsg('Off.');
   dfRender();
 }
+function dfWave() { DF.wave = DF.wave === 'mono' ? 'bi' : 'mono'; if (DF.charged) { DF.charged = 0; } dfMsg(DF.wave === 'mono' ? '<b>Monophasic</b> (older machines): current flows one way, so more energy is needed: defibrillation 360 J, AF 200 J and up.' : '<b>Biphasic</b>: current reverses half-way, so lower energies work: defibrillation 120 to 200 J (maker\'s dose) or the maximum, AF and flutter 200 J, SVT and VT 100 J.'); if (DF.wave === 'mono' && DF.J < 200) DF.J = 360; dfRender(); }
+function dfOdds() { DF.odds = !DF.odds; localStorage.setItem('heart.dfodds', DF.odds ? '1' : '0'); dfMsg(DF.odds ? '<b>Real-world odds:</b> shocks work as often as they do in studies, so sometimes you must shock again, escalate the energy or keep doing CPR.' : '<b>Teaching mode:</b> the right shock at the right energy always works.'); dfRender(); }
 function dfJ(d) { const i = Math.max(0, Math.min(JLIST.length - 1, JLIST.indexOf(DF.J) + d)); DF.J = JLIST[i]; if (DF.charged) { DF.charged = 0; dfMsg('Energy changed: charge again.'); } dfRender(); }
 function dfSync() { DF.sync = !DF.sync; mon.sync = DF.sync; dfMsg(DF.sync ? 'SYNC on: white markers sit on each R wave. The shock fires on the next marker, so hold SHOCK until it goes.' : 'SYNC off: the shock fires straight away (defibrillation).'); dfRender(); }
 function dfAnalyze() { const r = eng.rhythm, pl = (eng.vit.sbp || 0) < 50;
   const sh = ['vf', 'tdp', 'pmvt'].includes(r) || (r === 'vt' && pl);
-  dfMsg(sh ? '<b>Shock advised.</b> ' + RHYTHMS[r].name + '. Unsynchronised shock 120 to 200 J, then CPR.' : '<b>No shock advised</b> (' + RHYTHMS[r].name + '). ' + (['asys', 'pea'].includes(r) ? 'Continue CPR and epinephrine.' : 'If this is an unstable organised rhythm with a pulse, use synchronised cardioversion.'), sh ? 'bad' : ''); }
+  dfMsg(sh ? '<b>Shock advised.</b> ' + RHYTHMS[r].name + '. Unsynchronised shock: biphasic 120 to 200 J (maker\'s dose, or the maximum if unknown), monophasic 360 J. Then CPR straight away for 2 minutes.' : '<b>No shock advised</b> (' + RHYTHMS[r].name + '). ' + (['asys', 'pea'].includes(r) ? 'Continue CPR and epinephrine.' : 'If this is an unstable organised rhythm with a pulse, use synchronised cardioversion.'), sh ? 'bad' : ''); }
 function dfCharge() {
   if (DF.mode !== 'defib') return dfMsg('Turn the dial to <b>DEFIB</b> first.', 'bad');
-  if (DF.charging) return; DF.charging = true; DF.charged = 0; dfMsg('Charging to ' + DF.J + ' J…'); dfRender();
-  setTimeout(() => { DF.charging = false; if (DF.mode !== 'defib') return; DF.charged = DF.J; dfMsg('<b>Charged ' + DF.J + ' J.</b> Everyone clear, oxygen away, then press SHOCK.' + (DF.sync ? ' SYNC is on.' : ''), 'bad'); dfRender(); }, 1800 / Math.max(speed, 0.5));
+  if (DF.charging) return; DF.charging = true; DF.charged = 0; dfMsg('Charging to ' + DF.J + ' J… (CPR continues while it charges)'); dfRender();
+  // real machines take about 3 to 7 s to charge to 200 J, and dump the charge on their own after about 60 s
+  const ct = (1 + DF.J / 70) * 1000 / Math.max(speed, 0.5);
+  setTimeout(() => { DF.charging = false; if (DF.mode !== 'defib') return; DF.charged = DF.J; const k = DF.chargeId = (DF.chargeId || 0) + 1; dfMsg('<b>Charged ' + DF.J + ' J.</b> Keep compressions going until you shock. Everyone clear, oxygen away, then press SHOCK.' + (DF.sync ? ' SYNC is on.' : ''), 'bad'); dfRender();
+    setTimeout(() => { if (DF.charged && DF.chargeId === k) { DF.charged = 0; dfMsg('Charge dumped automatically after 60 s without a shock (internal discharge). Charge again when ready.'); dfRender(); } }, 60000 / Math.max(speed, 0.5)); }, ct);
 }
 function dfDisarm() { DF.charged = 0; dfMsg('Charge dumped safely.'); dfRender(); }
 function dfShock() {
@@ -1494,6 +1526,79 @@ function dfLoop() {
     + (DF.mode === 'defib' ? `<div class="dfst"><span>${DF.sync ? 'SYNC' : 'DEFIB'}</span><b style="color:${DF.charged ? '#ff8a3d' : '#ffd24a'}">${DF.charging ? '…' : (DF.charged || DF.J) + ' J'}</b></div>` : '')
     + (DF.mode === 'pacer' ? `<div class="dfst"><span>PACER</span><b style="color:#ffd24a;font-size:.8em">${DF.rate} ppm<br>${DF.mA} mA</b></div>` : '');
 }
+
+// ---------------------------------------------------------------- titratable drips (drips.js): doses, onset, patient type
+let dripVit = null, dripSpd = +(localStorage.getItem('heart.dripspd') || 10), dripLast = 0;
+const dripBase = () => { if (!lastState) return null; const b = Object.assign({}, medVit || lastState.vit); if (!b.hr) b.hr = medBase?.hr ?? lastState.hr ?? eng.hr; return b; };
+function dripOpen() {
+  let p = $('#dripbox'); if (!p) p = buildDrips();
+  p.classList.add('on'); p.classList.remove('min'); dripDraw();
+}
+function buildDrips() {
+  const p = el('div', {id:'dripbox', class:'float', role:'dialog', 'aria-label':'Drips'},
+    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '💉 Drips: titrate and watch'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => p.classList.remove('on')}}, '×')),
+    el('div', {class:'eb', id:'dripbody'}));
+  document.body.append(p); makeDrag(p, p.querySelector('.eh'));
+  setInterval(dripLoop, 250); return p;
+}
+function dripDraw() {
+  const b = $('#dripbody'); if (!b) return; const sc = b.scrollTop; b.innerHTML = '';
+  const base = dripBase(), auto = DRP.guessType(base, cur), type = DRP.DS.type === 'auto' ? auto : DRP.DS.type;
+  const sel = el('select', {class:'btn', 'aria-label':'Patient type', on:{change:e => { DRP.DS.type = e.target.value; dripDraw(); }}},
+    el('option', {value:'auto', ...(DRP.DS.type === 'auto' ? {selected:''} : {})}, 'Patient: from the case (' + DRP.PT[auto].n + ')'),
+    ...Object.entries(DRP.PT).map(([k, t]) => el('option', {value:k, ...(DRP.DS.type === k ? {selected:''} : {})}, t.n)));
+  b.append(el('div', {class:'dr-top'}, sel), el('div', {class:'small dr-pt'}, DRP.PT[type].d));
+  const spd = el('div', {class:'dr-spd'}, el('span', {class:'small', id:'drclock'}, ''), ...[1, 10, 60].map(m => el('button', {class:'btn sm', 'aria-pressed':String(dripSpd === m), on:{click:() => { dripSpd = m; localStorage.setItem('heart.dripspd', m); dripDraw(); }}}, m === 1 ? 'Real time' : '×' + m)));
+  b.append(spd);
+  const list = el('div', {id:'drlist'});
+  const ks = Object.keys(DRP.DS.on);
+  if (!ks.length) list.append(el('div', {class:'small'}, 'No infusions running. Start one below.'));
+  for (const k of ks) { const D = DRP.DR[k], x = DRP.DS.on[k];
+    list.append(el('div', {class:'dr-row'}, el('div', {class:'nm'}, el('b', {}, D.n), el('span', {class:'small'}, ' ' + D.g), el('div', {class:'small dr-b', 'data-k':k}, '')),
+      el('div', {class:'ct'}, el('button', {class:'btn sm', 'aria-label':'Lower', on:{click:() => { DRP.setRate(k, x - D.st); dripDraw(); }}}, '−'), el('b', {class:'rt'}, x + ' ', el('small', {}, D.u)), el('button', {class:'btn sm', 'aria-label':'Raise', on:{click:() => { DRP.setRate(k, x + D.st); dripDraw(); }}}, '+'), el('button', {class:'btn sm', 'aria-label':'Stop', on:{click:() => { DRP.setRate(k, 0); dripDraw(); }}}, '✕')),
+      el('div', {class:'small dr-n'}, D.note))); }
+  for (const k of Object.keys(DRP.DS.eff)) if (!DRP.DS.on[k]) list.append(el('div', {class:'small dr-off'}, DRP.DR[k].n + ': stopped, still wearing off.'));
+  b.append(list);
+  const add = el('select', {class:'btn', 'aria-label':'Start an infusion', on:{change:e => { const k = e.target.value; if (!k) return; DRP.setRate(k, DRP.DR[k].start); dripDraw(); }}}, el('option', {value:''}, 'Start an infusion…'),
+    ...Object.entries(DRP.DR).filter(([k]) => !DRP.DS.on[k]).map(([k, D]) => el('option', {value:k}, `${D.n} (${D.g}) start ${D.start} ${D.u}`)));
+  b.append(el('div', {class:'dr-add'}, add, el('button', {class:'btn sm', on:{click:() => { for (const k of Object.keys(DRP.DS.on)) DRP.setRate(k, 0); dripDraw(); }}}, 'Stop all')));
+  b.append(el('table', {class:'hd', id:'drtab'}), el('canvas', {id:'drtrend', height:110}), el('ul', {class:'small', id:'drwhy'}));
+  b.append(el('p', {class:'small'}, 'Each drug builds up and wears off at its own speed (norepinephrine 1-2 min, milrinone without a bolus 15-30 min and hours to wear off). The same dose acts differently in each patient type. Teaching model with typical adult doses: follow local protocols.'));
+  b.scrollTop = sc; dripLoop(true);
+}
+function dripLoop(force) {
+  if (!lastState) return;
+  const now = performance.now(), dtReal = dripLast ? Math.min(1, (now - dripLast) / 1000) : 0; dripLast = now;
+  if (!DRP.active()) { if (dripVit) { dripVit = null; eng.setVitals(medVit || lastState.vit); hdTable(); } if (!force) return; }
+  if (DRP.active() && playing) DRP.tick(dtReal * dripSpd * Math.max(speed, 0.25));
+  const base = dripBase(); if (!base) return;
+  const r = DRP.circulate(base, eng.rhythm, cur);
+  if (DRP.active()) {
+    dripVit = r.v; eng.setVitals(r.v);
+    if (!['af', 'vf', 'asys', 'pea', 'chb', 'tdp', 'pmvt', 'sss', 'mat', 'avb21', 'tcp'].includes(eng.rhythm) && Math.abs((eng.hr || 0) - r.v.hr) >= 2) eng.set({hr:r.v.hr});
+    if (eng.rhythm === 'af' && Math.abs((eng.hr || 0) - r.v.hr) >= 3) eng.set({hr:r.v.hr});
+    const H = DRP.DS.hist, last = H[H.length - 1]; if (!last || DRP.DS.t - last.t >= 5) { H.push({t:DRP.DS.t, map:(r.v.sbp + 2 * r.v.dbp) / 3, hr:r.v.hr, co:r.v.co}); if (H.length > 400) H.shift(); }
+    if (now % 1000 < 260) hdTable();
+  }
+  const box = $('#dripbox'); if (!box?.classList.contains('on') || box.classList.contains('min')) return;
+  const ck = $('#drclock'); if (ck) ck.textContent = '⏱ ' + Math.floor(DRP.DS.t / 60) + ' min on drips · speed';
+  document.querySelectorAll('#dripbox .dr-b').forEach(d => { const k = d.dataset.k, x = DRP.DS.on[k], e = DRP.DS.eff[k] || 0, f = x ? Math.min(1, e / x) : 0; d.textContent = f < 0.95 ? `effect building: ${Math.round(f * 100)}%` : 'at full effect'; });
+  const t = $('#drtab'); if (t) { const b0 = base, v = r.v, mp = x => x.sbp ? Math.round((x.sbp + 2 * x.dbp) / 3) : '';
+    const rows = [['HR', b0.hr, v.hr], ['BP', b0.sbp + '/' + b0.dbp, v.sbp + '/' + v.dbp], ['MAP', mp(b0), mp(v)], ['CO L/min', b0.co, v.co], ['CI', b0.ci, v.ci], ['SVR', b0.svr, v.svr], ['CVP', b0.cvp, v.cvp], ['Wedge', b0.paop, v.paop], ['SvO₂', b0.svo2, v.svo2]];
+    t.innerHTML = '<tr><td></td><td><b>Before</b></td><td><b>Now</b></td></tr>' + rows.filter(r => r[1] !== undefined && r[1] !== '').map(([k, a, c]) => { const d = typeof a === 'number' && typeof c === 'number' ? c - a : 0; return `<tr><td>${k}</td><td>${a ?? ''}</td><td class="${d > 0 ? 'hi' : d < 0 ? 'lo' : ''}">${c ?? ''}${d ? (d > 0 ? ' ↑' : ' ↓') : ''}</td></tr>`; }).join(''); }
+  const w = $('#drwhy'); if (w) { const lines = DRP.explainNow(r, eng.rhythm); w.innerHTML = lines.length ? lines.map(x => '<li>' + x + '</li>').join('') : '<li>No drug effect yet.</li>'; }
+  const c = $('#drtrend'); if (c) { const W = c.clientWidth || 300, Hh = 110, dpr = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Hh * dpr; }
+    const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = '#050b0f'; x.fillRect(0, 0, W, Hh);
+    const H = DRP.DS.hist; x.font = '11px system-ui';
+    x.strokeStyle = '#2a3a44'; x.beginPath(); const y65 = Hh - 6 - (65 - 30) / 110 * (Hh - 12); x.moveTo(0, y65); x.lineTo(W, y65); x.stroke(); x.fillStyle = '#6b8794'; x.fillText('MAP 65', 4, y65 - 2);
+    if (H.length > 1) { const t0 = H[0].t, t1 = Math.max(H[H.length - 1].t, t0 + 60), X = tt => (tt - t0) / (t1 - t0) * (W - 8) + 4;
+      const line = (f, lo, hi, col) => { x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); H.forEach((p, i) => { const yy = Hh - 6 - (f(p) - lo) / (hi - lo) * (Hh - 12); i ? x.lineTo(X(p.t), yy) : x.moveTo(X(p.t), yy); }); x.stroke(); };
+      line(p => p.map, 30, 140, '#ff6b6b'); line(p => p.hr, 30, 140, '#4cff7a'); line(p => p.co * 12, 30, 140, '#5cc8ff');
+      x.fillStyle = '#ff6b6b'; x.fillText('MAP', W - 92, 12); x.fillStyle = '#4cff7a'; x.fillText('HR', W - 62, 12); x.fillStyle = '#5cc8ff'; x.fillText('CO', W - 38, 12);
+      x.fillStyle = '#6b8794'; x.fillText(Math.round((t1 - t0) / 60) + ' min', 4, Hh - 4); }
+    else { x.fillStyle = '#6b8794'; x.fillText('Trend of MAP, HR and cardiac output appears once a drip runs.', 6, 20); } }
+}
+window.__drips = {DRP, dripOpen, dripLoop};
 
 window.__chal = {start:chStart, act:chAct, G, CH, hint:chHint, DF, dfOpen, dfMode, dfmA, dfJ, dfSync, dfCharge, dfShock, dfPulse, eng};
 
