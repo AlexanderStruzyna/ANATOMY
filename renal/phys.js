@@ -120,7 +120,7 @@ export function step(dtMin = 1) {
   derive();
 }
 function ph0() { return 6.1 + Math.log10(P.hco3 / (0.03 * P.pco2)); }
-function derive() {
+export function derive() {
   P.ph = ph0();
   P.cl = clamp(P.na - P.hco3 - 2.5 * P.alb - P.ua, 70, 135);
   P.ag = P.na - P.cl - P.hco3; P.agc = P.ag + 2.5 * (4 - P.alb);

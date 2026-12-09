@@ -11,7 +11,7 @@ const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
 import {openCell, CELLS} from './cell.js?v=16';
 import {buildPins, KP} from './kpins.js?v=16';
-import {P, reset, step, drawMonitor, ECG, NORMAL} from './phys.js?v=16';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=16';
 import {CASES, GROUPS, caseById} from './cases.js?v=16';
 import {INFO, infoKey, cellSVG} from './info.js?v=16';
 import {IMG, imgFig} from './images.js?v=16';
@@ -21,12 +21,18 @@ import {initTreat} from './treat.js?v=16';
 import {initQuiz} from './quiz.js?v=16';
 import {initDial} from './dial.js?v=16';
 import {openDemo, DEMOS} from './devdemo.js?v=16';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=16';
+import './casesmore.js?v=16';
+import './tl1.js?v=16';
+import './tl2.js?v=16';
+import './tl3.js?v=16';
+import './tl4.js?v=16';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const UI = {caseId:null, running:true, rate:6, labels:true, over:{tx:false, drug:false, horm:false}};
-window.__sim = {C, P, UI, step};
+window.__sim = {C, P, UI, step, get loadCase() { return loadCase; }, get openSteps() { return openSteps; }, get caseById() { return caseById; }};
 const stage = $('#stage');
 addEventListener('error', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Error: ' + (e.message || e); });
 addEventListener('unhandledrejection', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Load error: ' + (e.reason?.message || e.reason); });
@@ -287,7 +293,7 @@ function buildCases() {
 }
 export function loadCase(id, opt = {}) {
   const c = caseById(id); if (!c) return;
-  UI.caseId = id; UI.case = c; document.body.classList.add('case');
+  UI.caseId = id; UI.case = c; document.body.classList.add('case'); closeSteps();
   reset(c); P.cr0 = c.p?.cr0 ?? null;
   C.setVis({...(c.vis || {}), hydro:c.vis?.hydro || c.hydro});
   setNephState(c.neph || {});
@@ -333,12 +339,14 @@ function renderCaseCard(c) {
   const host = $('#ccard');
   const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   host.innerHTML = `<hr style="border-color:#24303c"><h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
+    <button class="btn go" id="csteps" style="width:100%;margin:2px 0 8px;font-weight:600">⏭ Step through what happens, one Next at a time</button>
     <div class="bar"><button class="btn sm" id="cshow">👁 Show the problem</button><button class="btn sm go" id="ctreat">🎯 Treat this patient</button><button class="btn sm" id="crun" aria-pressed="${UI.running}">⏱ Time running</button></div>
     ${c.img && IMG[c.img] ? imgFig(c.img) : ''}
     <h3>Findings</h3><ul>${li(c.find)}</ul><h3>Tests</h3><ul>${li(c.dx)}</ul><h3>Management</h3><ul>${li(c.mgmt)}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
   $('#cshow').onclick = () => { C.setLevel(c.level || 'body'); const cf = UI.caseFocus; if (cf) C.setFocus(cf.keys, {outline:cf.outline});
     if ((c.level || 'body') === 'body') setTimeout(() => caseFrame(c, cf), 40); else if (c.level === 'nephron') setTimeout(() => { C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]); nephFocus(c); }, 40); else if (c.focus && c.level === 'kidney') setTimeout(() => { C.home(); const m = C.findMesh(KEYMESH[c.focus] || c.focus); if (m) C.highlight(m); }, 30); else if (c.focus) setTimeout(() => focusKey(c.focus), 30); };
+  $('#csteps').onclick = () => openSteps(c);
   $('#ctreat').onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
   { const jb = $('#jumptx'); if (jb) jb.onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
   $('#crun').onclick = e => { UI.running = !UI.running; e.target.setAttribute('aria-pressed', UI.running); };
@@ -493,3 +501,11 @@ $('#bbig').onclick = () => {
 };
 $('#bmenu').onclick = () => document.body.classList.add('drawer');
 $('.dx').onclick = () => document.body.classList.remove('drawer');
+
+// ⏭ timelines: what each step can point at
+initSteps({UI, P, derive, popup, focusKey,
+  goStop:id => goStop(STOPS.findIndex(x => x.id === id)), setLevel:l => C.setLevel(l),
+  openCell:k => openCell(k, popup), showDemo:k => showDemo(k), drug:id => drugCard(id),
+  showDev:k => { if (!(S.devs || []).includes(k)) addDev(k); else { if (S.level !== 'body') C.setLevel('body'); const g = C.devMesh(k); if (g) C.frameObjects([g], [0.3, 0.1, 1], 2.2, 14); } },
+  showCase:c => document.querySelector('#cshow')?.click(),
+  treat:c => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); }});
