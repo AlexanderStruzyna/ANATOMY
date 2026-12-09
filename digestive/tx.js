@@ -1,7 +1,7 @@
 // Treatment catalogue for the cases and the Treat game. cat = group in the Treat panel; why = the teaching point shown in
 // hints and the debrief; dev = device it places; fixes = what it changes on the 3D model when it is a right step.
 // Cases decide which steps are right, in what order, and which ones do harm.
-import * as C from './core.js?v=15';
+import * as C from './core.js?v=17';
 const {THREE} = C;
 export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR', 'Surgery', 'Tubes and drains', 'Supportive'];
 export const TX = {
@@ -76,7 +76,7 @@ export const TX = {
   egdtx:{n:'Endoscopic haemostasis (clips plus adrenaline)', cat:'Endoscopy and IR', why:'For Forrest Ia to IIa ulcers: adrenaline injection must be combined with a second method (clips or thermal coagulation).'},
   evl:{n:'Endoscopic variceal band ligation (within 12 h)', cat:'Endoscopy and IR', why:'Bands strangle the varix. Do it within 12 h of presentation once resuscitated, airway protected and octreotide running.'},
   blakemore:{n:'Balloon tamponade (Minnesota tube)', cat:'Endoscopy and IR', why:'Bridge for uncontrolled variceal bleeding (up to 24 h) until TIPS: the gastric balloon is pulled up against the GE junction; the airway must be protected first.'},
-  tips:{n:'TIPS (transjugular portosystemic shunt)', cat:'Endoscopy and IR', why:'A stent from a hepatic vein through the liver into the portal vein drops portal pressure. Pre-emptive TIPS within 72 h for high-risk variceal bleeders (Child C 10 to 13 or Child B with active bleeding); rescue TIPS if bleeding continues. Can worsen encephalopathy.'},
+  tips:{n:'TIPS (transjugular portosystemic shunt)', cat:'Endoscopy and IR', why:'A stent from a hepatic vein through the liver into the portal vein drops portal pressure. Pre-emptive TIPS within 72 h (ideally 24 h) for high-risk variceal bleeders (Child C under 14, or Child B over 7 with active bleeding at endoscopy; Baveno VII); rescue TIPS if bleeding continues. Can worsen encephalopathy.'},
   ercp:{n:'ERCP with sphincterotomy and stone removal', cat:'Endoscopy and IR', why:'Drains the bile duct: urgent (within 24 h, sooner if shocked) in cholangitis. In gallstone pancreatitis only if there is cholangitis or persistent obstruction.'},
   ercpstent:{n:'ERCP biliary stent', cat:'Endoscopy and IR', why:'Relieves obstructive jaundice from a tumour or an unremovable stone.'},
   embolize:{n:'Angiographic embolisation (IR)', cat:'Endoscopy and IR', why:'Coils or particles in the bleeding artery once CTA has shown where it is; also for ulcers that rebleed after endoscopy.'},

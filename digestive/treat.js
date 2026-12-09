@@ -1,9 +1,9 @@
 // Treat tab: pick a case and a level, then manage the patient while the body responds. Easy shows the next step and the
 // patient does not worsen. Medium: no suggestions (Hint costs a little) and the patient slowly worsens until you act.
 // Extreme: faster decline, surprise complications, harmful choices cost more. A search box finds any treatment.
-import * as C from './core.js?v=15';
-import {TX, TX_CATS, DEV} from './tx.js?v=15';
-import {CASES, caseById} from './cases.js?v=14';
+import * as C from './core.js?v=17';
+import {TX, TX_CATS, DEV} from './tx.js?v=17';
+import {CASES, caseById} from './cases.js?v=17';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -24,11 +24,11 @@ let G = null, timer = 0, host = null;
 export function initTreat(UI) {
   host = $('#p-treat');
   document.addEventListener('treatcase', e => render(e.detail));
-  document.addEventListener('treatgo', e => { render(e.detail); start(e.detail, host.querySelector('#tlvl [aria-pressed=true]')?.dataset.l || 'medium'); host.scrollTop = 0; });   // 🎯 Jump to treat: start straight away
+  document.addEventListener('treatgo', e => { render(e.detail); start(e.detail, host.querySelector('#tlvl [aria-pressed=true]')?.dataset.l || 'medium'); host.scrollTop = 0; });   // Jump to treat: start straight away
   render(null);
   function render(preset) {
     stop();
-    host.innerHTML = `<h2>🎯 Treat</h2><p class="small">Pick a patient and a level. Choose treatments in a sensible order while the patient and the 3D model respond. Easy shows the next step; Medium and Extreme have a 💡 Hint.</p>
+    host.innerHTML = `<h2>Treat</h2><p class="small">Pick a patient and a level. Choose treatments in a sensible order while the patient and the 3D model respond. Easy shows the next step; Medium and Extreme have a Hint.</p>
       <select id="tcase" aria-label="Case">${CASES.filter(c => c.tx).map(c => `<option value="${c.id}">${esc(c.g)}: ${esc(c.n)}</option>`).join('')}</select>
       <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
       <button class="btn go" id="tstart" style="width:100%">Start</button><div id="tgame"></div>`;
@@ -113,12 +113,12 @@ export function initTreat(UI) {
     const focused = document.activeElement?.id === 'tq';
     g.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
       ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(TX[k].n)).join(' or ')}. ${esc(TX[c.tx.steps[ns][0]].why)}</div>` : ''}
-      <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
-      ${G.over ? '' : `<input type="search" id="tq" placeholder="🔍 Search all treatments (e.g. octreotide, ERCP, albumin)" aria-label="Search treatments" value="${esc(G.q)}">`}
+      <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
+      ${G.over ? '' : `<input type="search" id="tq" placeholder="Search all treatments (e.g. octreotide, ERCP, albumin)" aria-label="Search treatments" value="${esc(G.q)}">`}
       <div id="tbtns"></div><ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>`;
     renderStatus(); renderButtons();
     const tq = $('#tq'); if (tq) { tq.oninput = () => { G.q = tq.value; renderButtons(); }; if (focused) { tq.focus(); tq.setSelectionRange(tq.value.length, tq.value.length); } }
-    const hb = $('#thint'); if (hb) hb.onclick = () => { const i = nextStep(); if (i < 0) return; G.hints++; G.stab = clamp(G.stab - G.L.hintCost, 0, 100); G.hl = c.tx.steps[i][0]; G.q = ''; G.log.push({c:'mid', t:`💡 Next: ${TX[G.hl].n}. ${TX[G.hl].why}`}); renderGame(); };
+    const hb = $('#thint'); if (hb) hb.onclick = () => { const i = nextStep(); if (i < 0) return; G.hints++; G.stab = clamp(G.stab - G.L.hintCost, 0, 100); G.hl = c.tx.steps[i][0]; G.q = ''; G.log.push({c:'mid', t:`Next: ${TX[G.hl].n}. ${TX[G.hl].why}`}); renderGame(); };
     $('#tquit').onclick = () => { if (G.over) { G = null; render(c.id); } else end(false, true); };
     $('#tpop').onclick = () => { const pop = $('#popT'), eb = pop.querySelector('.eb'); if (g.parentElement === eb) { host.appendChild(g); pop.classList.remove('on'); } else { eb.appendChild(g); pop.querySelector('.et').textContent = 'Treat: ' + c.n; UI.popup('popT'); } };
   }

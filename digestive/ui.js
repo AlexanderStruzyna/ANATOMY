@@ -1,15 +1,15 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=15';
-import {INFO} from './parts.js?v=14';
-import {CASES, GROUPS, caseById} from './cases.js?v=14';
-import {TX, DEV} from './tx.js?v=15';
-import {IMG} from './images.js?v=14';
-import {initTreat} from './treat.js?v=15';
-import {initQuiz} from './quiz.js?v=15';
-import {DEPTH} from './casedepth.js?v=14';
-import {wallPanel, SEG_OF} from './wall.js?v=14';
-import {initTimeline} from './timeline.js?v=15';
+import * as C from './core.js?v=17';
+import {INFO} from './parts.js?v=17';
+import {CASES, GROUPS, caseById} from './cases.js?v=17';
+import {TX, DEV} from './tx.js?v=17';
+import {IMG} from './images.js?v=17';
+import {initTreat} from './treat.js?v=17';
+import {initQuiz} from './quiz.js?v=17';
+import {DEPTH} from './casedepth.js?v=17';
+import {wallPanel, SEG_OF} from './wall.js?v=17';
+import {initTimeline} from './timeline.js?v=17';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -38,19 +38,39 @@ const VIEWS = {
   livu:{n:'Liver from below', f:() => C.frameBoxCut([-12, 103, 4], [8, 114, 20], [-0.1, -0.75, 0.65], 0.95), hide:['col', 'sto', 'duo'], iso:{orgs:['liv', 'gb', 'duo', 'pan'], layers:['liver', 'portal'], outline:['liv']}},
   gb:{n:'Gallbladder and ducts', f:() => C.framePoint(L().hilum, 5.5, [-0.25, -0.2, 1]), hide:['liv', 'col', 'sto'], iso:{orgs:['gb', 'duo', 'pan'], layers:['liver'], outline:['gb']}},
   panc:{n:'Pancreas', f:() => C.framePoint(L().pb.map((x, i) => i === 0 ? x - 1.5 : x), 8, [0, 0.25, 1]), hide:['sto', 'col', 'liv', 'jej'], iso:{orgs:['pan', 'duo', 'spl'], layers:['liver', 'panc'], outline:['pan']}},
-  portal:{n:'Portal system', f:() => C.frameBoxCut([-9, 98, 6], [9, 120, 18], [0, 0.1, 1], 0.95), hide:['sto', 'col', 'liv', 'jej', 'ile', 'duo', 'pan'], iso:{orgs:['spl', 'ivc'], layers:['portal', 'vein'], outline:[]}},
-  sma:{n:'Gut arteries', f:() => C.frameBoxCut([-10, 86, 6], [10, 112, 18], [0, 0.1, 1], 0.95), hide:['sto', 'col', 'jej', 'ile', 'pan', 'duo', 'liv'], iso:{orgs:[], classes:['art'], layers:['art'], outline:[]}},
+  portal:{n:'Portal system', f:() => C.frameBoxCut([-9, 98, 6], [9, 120, 18], [0, 0.1, 1], 0.95), hide:['sto', 'col', 'liv', 'jej', 'ile', 'duo', 'pan'], iso:{orgs:['spl', 'ivc'], layers:['portal', 'vein'], outline:[], mode:'ghost'}},
+  sma:{n:'Gut arteries', f:() => C.frameBoxCut([-10, 86, 6], [10, 112, 18], [0, 0.1, 1], 0.95), hide:['sto', 'liv'], iso:{orgs:[], classes:['art'], layers:['art'], outline:[], mode:'ghost'}},
+  // deeper regional views: the places where the anatomy is crowded and clinically important
+  calot:{n:'Calot triangle', f:() => C.framePoint(L().gb_neck.map((x, i) => x + [0.4, -0.2, 0][i]), 3.2, [-0.35, -0.45, 1]), hide:['col', 'sto', 'liv'],
+    note:'<b>Calot (hepatocystic) triangle:</b> bounded by the cystic duct, the common hepatic duct and the inferior edge of the liver. The cystic artery (usually from the right hepatic artery) runs through it, often with a lymph node (Lund node). In laparoscopic cholecystectomy the <i>critical view of safety</i> means only two structures, the cystic duct and cystic artery, enter the gallbladder before anything is clipped; mistaking the common bile duct for the cystic duct is the classic bile duct injury.', iso:{orgs:['gb', 'duo'], keys:['Cystic duct', 'Cystic artery', 'Common hepatic duct', 'Common bile duct', 'Right hepatic artery', 'Proper hepatic artery', 'Portal vein'], outline:['gb'], mode:'ghost', ghost:['gb']}},
+  hilum:{n:'Porta hepatis', f:() => C.framePoint(L().hilum, 3.6, [-0.1, -0.55, 0.85]), hide:['col', 'sto'],
+    note:'<b>Porta hepatis:</b> the portal triad enters the liver here inside the hepatoduodenal ligament (free edge of the lesser omentum). Usual arrangement: common bile duct anterior and to the right, proper hepatic artery anterior and to the left, portal vein posterior. The Pringle manoeuvre clamps this ligament to control liver bleeding; the epiploic foramen (of Winslow) lies just behind it, under the IVC.', iso:{orgs:['gb'], layers:['liver', 'portal', 'art'], outline:[], mode:'ghost', ghost:['liv']}},
+  amp:{n:'Ampulla and pancreatic head', f:() => C.framePoint(L().amp, 3.4, [-0.55, 0.05, 0.85]), hide:['col', 'sto', 'liv', 'jej'],
+    note:'<b>Ampulla of Vater:</b> the common bile duct runs behind D1, then through the back of the pancreatic head, and joins the main pancreatic duct (Wirsung) at the major papilla on the posteromedial wall of D2, about 7 to 10 cm from the pylorus. The sphincter of Oddi controls flow (CCK relaxes it). A stone impacted here blocks both ducts: jaundice plus gallstone pancreatitis. ERCP enters here. The accessory duct (Santorini) opens at the minor papilla, about 2 cm higher.', iso:{orgs:['duo', 'pan', 'pd', 'FMA14332', 'FMA14749'], keys:['Common bile duct', 'Ampulla of Vater and sphincter of Oddi', 'Gastroduodenal artery', 'Inferior pancreaticoduodenal artery'], outline:['pd'], mode:'ghost', ghost:['duo', 'pan']}},
+  mesroot:{n:'SMA and duodenum (root of mesentery)', f:() => C.framePoint([0, 103, 13.5], 4.2, [-0.9, 0.05, 0.45]), hide:['col', 'sto', 'liv', 'jej', 'ile'],
+    note:'<b>SMA and the third part of the duodenum:</b> the SMA leaves the aorta at L1 at an angle of about 45 degrees (normal 38 to 65) and crosses in front of D3 and the left renal vein. If fat is lost and the angle narrows (under about 25 degrees), D3 is compressed: SMA syndrome (bilious vomiting after weight loss). The left renal vein can be squeezed in the same gap (nutcracker syndrome). The SMV lies to the right of the SMA, a reversed relation suggests malrotation.', iso:{orgs:['duo', 'pan', 'FMA3784', 'FMA14749', 'FMA14332', 'FMA14331', 'ivc', 'FMA7204', 'FMA7205'], keys:['Superior mesenteric artery', 'Superior mesenteric vein'], outline:['duo'], mode:'ghost', ghost:['pan']}},
+  bed:{n:'Stomach bed (lesser sac)', f:() => C.frameBox([-4, 100, 6], [12, 116, 18], [0.1, 0.2, 1], 0.95), hide:['sto', 'col', 'liv', 'jej', 'ile'],
+    note:'<b>Stomach bed and lesser sac:</b> with the stomach lifted away you see what lies behind the lesser sac: pancreas, splenic artery running along its upper border (tortuous) and splenic vein behind it, left kidney and adrenal, the coeliac trunk and the diaphragm. Posterior gastric ulcers erode into the pancreas or splenic artery; pancreatic pseudocysts and collections fill the lesser sac.', iso:{orgs:['pan', 'spl', 'duo', 'FMA7205', 'FMA15630', 'FMA14773', 'FMA14331', 'FMA50737', 'FMA3784', 'FMA14768', 'FMA14771'], classes:['diaph'], outline:['pan'], mode:'ghost'}},
+  shunts:{n:'Portosystemic collaterals', f:() => C.frameBox([-8, 80, 4], [8, 124, 22], [0.35, 0.05, 1], 0.95), hide:['col', 'jej', 'ile', 'liv', 'sto'],
+    note:'<b>Portosystemic collaterals:</b> when portal pressure rises (HVPG over 10 mmHg clinically significant, over 12 mmHg bleeding risk) blood finds systemic routes. Left gastric (coronary) vein to oesophageal veins: <i>oesophageal and gastric varices</i>. Paraumbilical veins in the falciform ligament to the abdominal wall: <i>caput medusae</i>. Superior rectal (portal) to middle and inferior rectal (systemic) veins: <i>rectal varices</i>. Retroperitoneal veins of Retzius and spontaneous splenorenal shunts also open; TIPS creates an artificial shunt from the portal vein to a hepatic vein.', iso:{orgs:['eso', 'rec', 'ivc', 'spl'], keys:['Left gastric (coronary) vein', 'Paraumbilical veins', 'Superior rectal vein', 'Inferior mesenteric vein', 'Portal vein', 'Superior mesenteric vein'], layers:['portal'], outline:[], mode:'ghost', ghost:['eso', 'rec']}},
+  icv:{n:'Ileocaecal region', f:() => C.framePoint(L().icv, 4.2, [-0.35, -0.1, 1]), hide:['jej'],
+    note:'<b>Ileocaecal region:</b> the terminal ileum enters the medial caecum through the ileocaecal valve (two lips, limits backflow; a competent valve with distal colon obstruction gives a closed loop and caecal perforation risk). The appendix base sits where the three taeniae coli converge, about 2 cm below the valve; its tip varies (retrocaecal about 65%, pelvic about 30%). The appendicular artery (from the ileocolic) is an end artery, so an obstructed appendix becomes gangrenous quickly.', iso:{orgs:['col', 'ile', 'app'], keys:['Ileocaecal valve', 'Ileocolic artery', 'Appendicular artery', 'Superior mesenteric artery'], outline:['app'], mode:'ghost', ghost:['col']}},
+  anal:{n:'Anal canal and sphincters', f:() => C.framePoint(L().anus.map((x, i) => x + [0, 2.2, 0.6][i]), 3.4, [0.95, -0.15, 0.3]),
+    note:'<b>Anal canal:</b> the dentate (pectinate) line divides it: above, endoderm with visceral nerves (painless), superior rectal vessels (portal) and internal iliac lymph nodes; below, ectoderm with somatic pudendal nerves (painful), inferior rectal vessels (systemic) and inguinal nodes. The internal sphincter (smooth, involuntary) gives most resting tone; the external sphincter and puborectalis (skeletal, S2 to S4) give squeeze and the anorectal angle. Internal haemorrhoids arise above the line, external below.', iso:{orgs:['rec'], classes:['floor'], keys:['Internal anal sphincter', 'Superior rectal artery', 'Superior rectal vein'], outline:['rec'], mode:'ghost'}},
+  retro:{n:'Retroperitoneum', f:() => C.frameBox([-10, 92, 4], [10, 114, 16], [0, 0.1, 1], 0.95), hide:['col', 'jej', 'ile', 'sto', 'liv'],
+    note:'<b>Retroperitoneum:</b> organs behind the posterior peritoneum: duodenum (D2 to D4), pancreas (except the tail), ascending and descending colon, rectum, kidneys, adrenals, aorta and IVC. Retroperitoneal perforation (posterior duodenal ulcer, ERCP injury) or haemorrhage (ruptured aneurysm, anticoagulation) gives back or flank pain with few peritoneal signs; Grey Turner flank bruising appears in haemorrhagic pancreatitis.', iso:{orgs:['duo', 'pan', 'FMA7204', 'FMA7205', 'FMA15629', 'FMA15630', 'ivc', 'FMA3784', 'rec'], classes:['art'], outline:['duo', 'pan'], mode:'ghost'}},
   spl:{n:'Spleen', f:() => C.framePoint(L().spl, 6, [1, 0.1, 0.5]), iso:{orgs:['spl', 'pan', 'sto'], outline:['spl']}},
   back:{n:'Back', f:() => C.frameBox([-13, 80, 0], [13, 122, 20], [0, 0.05, -1], 1.0)},
   chest:{n:'Chest', f:() => C.frameBox([-10, 108, 0], [10, 146, 20], [0, 0, 1], 1.0)},
   groin:{n:'Groin', f:() => C.framePoint([-6.5, 85, 14], 7, [-0.3, -0.1, 1])},
 };
-const VIEWBAR = ['abd', 'mouth', 'eso', 'sto', 'duo', 'sb', 'col', 'rec', 'liv', 'livu', 'gb', 'panc', 'portal', 'sma', 'back'];
+const VIEWBAR = ['abd', 'mouth', 'eso', 'sto', 'duo', 'sb', 'col', 'rec', 'liv', 'livu', 'gb', 'panc', 'portal', 'sma', 'calot', 'hilum', 'amp', 'mesroot', 'bed', 'shunts', 'icv', 'anal', 'retro', 'back'];
 let curView = 'abd';
 export function goView(k, keepHidden) {
   const v = VIEWS[k] || VIEWS.abd; curView = k;
   if (!keepHidden) setHidden(v.hide || []);
-  UI.pin = null; if (v.iso && S.isoOn !== false) C.setFocus(v.iso.orgs, [], v.iso); else C.setFocus(null);
+  UI.pin = null; if (v.iso && S.isoOn !== false) C.setFocus(v.iso.orgs, v.iso.keys || [], v.iso); else C.setFocus(null);
+  if (v.note) look(v.note);
   v.f(); $$('#views .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k));
   const hb = $('#hidChip'); if (hb) hb.style.display = S.hidden.size ? '' : 'none';
 }
@@ -66,11 +86,11 @@ function buildTools() {
   t.appendChild(tb(skinNames[S.see], null, b => { C.setSee((S.see + 1) % 3); b.textContent = skinNames[S.see]; }, 'Skin starts off; tap to show it solid or see-through', 'skinBtn'));
   t.appendChild(tb('See inside', false, b => { C.setGlass(!S.glass); UI.glassUser = S.glass; b.setAttribute('aria-pressed', S.glass); }, 'Make the gut, liver and pancreas see-through to look into the lumen'));
   t.appendChild(tb('Liver segments', false, b => { C.setSegments(!S.segMode); b.setAttribute('aria-pressed', S.segMode); if (S.segMode) { goView('liv'); look('<b>Couinaud segments:</b> I caudate, II and III left lateral, IV medial (quadrate), V and VIII right anterior, VI and VII right posterior. Each has its own portal triad; hepatic veins run between them. Segment borders here are approximate.'); } }, 'Colour the eight Couinaud segments'));
-  t.appendChild(tb('🔍 Isolate', true, b => { S.isoOn = S.isoOn === false; b.setAttribute('aria-pressed', S.isoOn); goView(curView); }, 'Views and selections show their organs on their own; turn off to always see everything', 'isoBtn'));
+  t.appendChild(tb('Isolate', true, b => { S.isoOn = S.isoOn === false; b.setAttribute('aria-pressed', S.isoOn); goView(curView); }, 'Views and selections show their organs on their own; turn off to always see everything', 'isoBtn'));
   t.appendChild(tb('Surroundings: hidden', null, b => { S.isoMode = S.isoMode === 'ghost' ? 'hide' : 'ghost'; b.textContent = 'Surroundings: ' + (S.isoMode === 'ghost' ? 'faint' : 'hidden'); if (S.focus) { const F = S.focus; C.setFocus([...F.orgs], [...F.keys], {layers:[...F.layers], classes:[...F.classes], mode:S.isoMode}); } }, 'When something is isolated, hide everything else or keep it as faint glass', 'ctxBtn'));
   t.appendChild(tb('Labels', true, b => { UI.labelsOn = !UI.labelsOn; b.setAttribute('aria-pressed', UI.labelsOn); }));
-  t.appendChild(tb('〰 Peristalsis', false, b => periDemo(b), 'Watch waves of contraction push contents along the gut', 'periBtn'));
-  t.appendChild(tb('🍽 Follow a meal', false, b => meal(b), 'Watch a bite of food travel from mouth to anus, with what happens at each stop', 'mealBtn'));
+  t.appendChild(tb('Peristalsis', false, b => periDemo(b), 'Watch waves of contraction push contents along the gut', 'periBtn'));
+  t.appendChild(tb('Follow a meal', false, b => meal(b), 'Watch a bite of food travel from mouth to anus, with what happens at each stop', 'mealBtn'));
   const cut = document.createElement('span'); cut.className = 'cutbox';
   cut.innerHTML = `<select id="cutK" aria-label="Slice"><option value="">No slice</option><option value="cor">Coronal slice</option><option value="ax">Axial slice</option><option value="sag">Sagittal slice</option></select><input type="range" id="cutP" min="0" max="1" step="0.005" value="0.5" aria-label="Slice position" style="display:none">`;
   t.appendChild(cut);
@@ -134,7 +154,7 @@ function mealHTML(i) {
     <p>${esc(m.what)}</p><p><b>Secretions and hormones:</b> ${esc(m.sec)}</p><p><b>Absorbed here:</b> ${esc(m.abs)}</p><div class="tb"><b>Clinical link:</b> ${esc(m.clin)}</div>
     <div class="bar" style="margin-top:6px"><button class="btn sm" id="mPrev">⏮</button><button class="btn sm" id="mPlay">${info?.paused ? '▶ Play' : '⏸ Pause'}</button><button class="btn sm" id="mNext">⏭</button>
     <select id="mSpd" aria-label="Speed" style="width:auto;min-height:30px;padding:2px 6px;margin:0"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
-    <button class="btn sm" id="mView">🎯 Suggested view</button><button class="btn sm" id="mFol" aria-pressed="${!!S.bolusFollow}">🎥 Follow close</button><button class="btn sm" id="mAx">Slice with it</button><button class="btn sm" id="mWall">🔬 Wall here</button><button class="btn sm" id="mStop">■ Stop</button></div>`;
+    <button class="btn sm" id="mView">Suggested view</button><button class="btn sm" id="mFol" aria-pressed="${!!S.bolusFollow}">Follow close</button><button class="btn sm" id="mAx">Slice with it</button><button class="btn sm" id="mWall">Wall here</button><button class="btn sm" id="mStop">■ Stop</button></div>`;
 }
 let mealCur = -1;
 function mealRender(i) {
@@ -239,7 +259,7 @@ export function infoCard(key, opt = {}) {
   const eb = popup('popI', key);
   const rows = inf ? [['d', ''], ['f', 'What it does'], ['b', 'Blood supply and nerves'], ['c', 'Clinical']].filter(([k]) => inf[k]).map(([k, t]) => t ? `<p><b>${t}:</b> ${esc(inf[k])}</p>` : `<p>${esc(inf[k])}</p>`).join('') : '<p class="small">Part of the model.</p>';
   eb.innerHTML = `${inf?.g ? `<div class="small">${esc(inf.g)}</div>` : ''}${rows}${inf?.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}${inf?.img ? figure(inf.img) : ''}
-    <div class="bar" style="margin-top:8px"><button class="btn sm" id="iBest">🎯 Best view</button>${inf?.wall || SEG_OF(key) || SEG_OF(INFO[key]?.g || '') ? '<button class="btn sm" id="iWall">🔬 Wall up close</button>' : ''}<button class="btn sm" id="iFocus" aria-pressed="${UI.focusOn ?? true}">🔍 On its own</button><button class="btn sm" id="iSolo">Show it alone</button><button class="btn sm" id="iAll">Show everything</button></div>`;
+    <div class="bar" style="margin-top:8px"><button class="btn sm" id="iBest">Best view</button>${inf?.wall || SEG_OF(key) || SEG_OF(INFO[key]?.g || '') ? '<button class="btn sm" id="iWall">Wall up close</button>' : ''}<button class="btn sm" id="iFocus" aria-pressed="${UI.focusOn ?? true}">On its own</button><button class="btn sm" id="iSolo">Show it alone</button><button class="btn sm" id="iAll">Show everything</button></div>`;
   const tgt = (!S.rc?.[key] && !C.drawnByKey(key).length && !S.parts.some(p => p.n === key) && inf?.at) ? inf.at : key;
   const regions = S.rc?.[tgt] ? [tgt] : [], keys = regions.length ? [] : [tgt];
   C.highlight(regions, keys);
@@ -285,7 +305,7 @@ function drawMon() {
 // ---------------- cases ----------------
 export function loadCase(id, opts = {}) {
   UI.tlStop?.(); const c = id ? caseById(id) : null; UI.caseId = c?.id || null; UI.case = c;
-  C.clearLesions(); C.clearDevices(); C.resetOrgans(); C.setFx(c?.fx || []); S.jet = null; C.stopBolus();
+  C.clearLesions(); C.clearDevices(); C.resetOrgans(); fxTw++; ascTw++; for (const k in orgTw) orgTw[k]++; C.setFx(c?.fx || []); S.jet = null; C.stopBolus();
   for (const [k, vals] of Object.entries(c?.org || {})) C.setOrgan(k, vals);
   for (const l of c?.les || []) C.addLesion(l);
   for (const d of c?.dev || []) C.addDevice(d, DEV[d]);
@@ -295,7 +315,7 @@ export function loadCase(id, opts = {}) {
   document.body.classList.toggle('case', !!c);
   $('#chip').textContent = c ? c.n : '';
   UI.pin = null; C.setFocus(null); UI.lesLab = c ? C.lesionSpots() : []; for (const e of lesEls) e.style.display = 'none';
-  if (c) { goView(c.view || 'abd'); C.highlight(c.hl || [], c.keys || []); caseFocus(c, true); if (!opts.quiet) look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap any structure for details.</span>`); }
+  if (c) { goView(c.view || 'abd'); C.highlight(c.hl || [], c.keys || []); caseFocus(c, true); if (!opts.quiet) look(`<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap any structure for details.</span>`); else $('#look').classList.remove('on'); }
   else { C.highlight([], []); goView('abd'); $('#look').classList.remove('on'); }
   renderCase(); renderCaseList();
 }
@@ -364,8 +384,10 @@ UI.txVisual = (k, p) => {
   if (['evl', 'egdtx', 'embolize', 'blakemore', 'tips', 'egd'].includes(k) && S.jet) S.jet.on = false;
   if (k === 'evl') relist(l => l.t !== 'varices');
   if (k === 'blakemore') C.addDevice('mtube', DEV.mtube);
-  if (k === 'tips') { C.addDevice('tips', DEV.tips); C.setAscites((S.ascites || 0) * 0.5); }
-  if (k === 'ltp') { C.addDevice('para', DEV.para); C.setAscites(Math.min(S.ascites || 0, 0.15)); }
+  if (k === 'tips') { C.addDevice('tips', DEV.tips); tweenAsc((S.ascites || 0) * 0.5, 6000); }
+  if (k === 'ltp') { C.addDevice('para', DEV.para); tweenAsc(Math.min(S.ascites || 0, 0.15), 5000); }
+  // drugs that slow bleeding: the jet weakens over a few seconds rather than vanishing (octreotide, terlipressin, PPI, TXA do not stop a spurting vessel on their own)
+  if (['octreo', 'terli', 'ppi'].includes(k) && S.jet?.on) S.jet.k = Math.max(0.35, (S.jet.k ?? 1) * 0.6);
   if (k === 'ercp') { relist(l => l.t !== 'cbdstone'); C.addDevice('ercpstent', DEV.ercpstent); }
   if (k === 'ercpstent') C.addDevice('ercpstent', DEV.ercpstent);
   if (k === 'chcy') C.addDevice('chcy', DEV.chcy);
@@ -378,9 +400,24 @@ UI.txVisual = (k, p) => {
   if (k === 'ngt' || k === 'rtube' || k === 'detorsion' || k === 'neostig' || k === 'colodecomp') S.fx.forEach(f => { if (f.type === 1) f.amt *= 0.6; });
   if (k === 'lactulose' || k === 'albumin' || k === 'terli') C.GU.uJaund.value *= 0.9;
   // inflammation, ischaemia, bleeding and dilation settle as the plan progresses
-  C.setFx((c.fx || []).map(f => ({...f, amt:f.amt * (1 - 0.75 * p)})));
-  for (const [ok, vals] of Object.entries(c.org || {})) { const v2 = {}; for (const [n, x] of Object.entries(vals)) v2[n] = n === 'uSc' ? 1 + (x - 1) * (1 - 0.3 * p) : ['uA', 'uB'].includes(n) ? x * (1 - 0.6 * p) : x; C.setOrgan(ok, v2); }
+  // ...gradually, over a few seconds, the way a real response unfolds, instead of jumping
+  tweenFx((c.fx || []).map(f => ({...f, amt:f.amt * (1 - 0.75 * p)})), 3500);
+  for (const [ok, vals] of Object.entries(c.org || {})) { const v2 = {}; for (const [n, x] of Object.entries(vals)) v2[n] = n === 'uSc' ? 1 + (x - 1) * (1 - 0.3 * p) : ['uA', 'uB'].includes(n) ? x * (1 - 0.6 * p) : x; tweenOrgan(ok, v2, 3500); }
 };
+let fxTw = 0, ascTw = 0; const orgTw = {};
+const ease = k => k * k * (3 - 2 * k);
+function tweenFx(target, ms) {
+  const from = (S.fx || []).map(f => ({...f})), t0 = performance.now(), id = ++fxTw;
+  const stepF = () => { if (id !== fxTw) return; const k = ease(Math.min(1, (performance.now() - t0) / ms));
+    C.setFx(target.map((f, i) => ({...f, amt:(from[i]?.amt ?? f.amt) + (f.amt - (from[i]?.amt ?? f.amt)) * k}))); if (k < 1) requestAnimationFrame(stepF); };
+  stepF();
+}
+function tweenAsc(to, ms) { const a = S.ascites || 0, t0 = performance.now(), id = ++ascTw; const st = () => { if (id !== ascTw) return; const k = ease(Math.min(1, (performance.now() - t0) / ms)); C.setAscites(a + (to - a) * k); if (k < 1) requestAnimationFrame(st); }; st(); }
+function tweenOrgan(ok, vals, ms) {
+  const u = C.orgU(ok); if (!u) return C.setOrgan(ok, vals); const from = {}; for (const n of Object.keys(vals)) from[n] = u[n]?.value ?? vals[n];
+  const t0 = performance.now(), id = orgTw[ok] = (orgTw[ok] || 0) + 1;
+  const st = () => { if (orgTw[ok] !== id) return; const k = ease(Math.min(1, (performance.now() - t0) / ms)), v = {}; for (const [n, x] of Object.entries(vals)) v[n] = from[n] + (x - from[n]) * k; C.setOrgan(ok, v); if (k < 1) requestAnimationFrame(st); }; st();
+}
 function renderCaseList() {
   const el = $('#caselist'); if (!el) return;
   el.innerHTML = GROUPS.map(g => { const cs = CASES.filter(c => c.g === g); return `<details class="grp"${cs.some(c => c.id === UI.caseId) ? ' open' : ''}><summary>${esc(g)} <span class="small">(${cs.length})</span></summary><div class="list">${cs.map(c => `<button class="btn" data-c="${c.id}" aria-pressed="${c.id === UI.caseId}">${esc(c.n)}<small>${esc(c.sum)}</small></button>`).join('')}</div></details>`; }).join('');
@@ -390,10 +427,10 @@ function renderCase() {
   const el = $('#casebox'), c = UI.case; if (!el) return;
   if (!c) { el.innerHTML = ''; return; }
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
+  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">Jump to treat</button>` : ''}
     <div id="tlbox"></div>
-    <h3>Views</h3><div class="steps" id="ctour"><button class="btn sm" data-t="0">1 Where</button><button class="btn sm" data-t="1">2 Close-up</button><button class="btn sm" data-t="2">3 Inside / slice</button><button class="btn sm" data-t="3">4 Mechanism</button><button class="btn sm" id="cFade" aria-pressed="${UI.caseFade !== false}">✨ Fade the rest</button></div>
-    <div class="bar"><button class="btn sm" id="cView">🎯 Show the problem</button>${c.tx ? '<button class="btn sm go" id="cTreat">💊 Treat this patient</button>' : ''}<button class="btn sm" id="cNorm">Normal anatomy</button></div>
+    <h3>Views</h3><div class="steps" id="ctour"><button class="btn sm" data-t="0">1 Where</button><button class="btn sm" data-t="1">2 Close-up</button><button class="btn sm" data-t="2">3 Inside / slice</button><button class="btn sm" data-t="3">4 Mechanism</button><button class="btn sm" id="cFade" aria-pressed="${UI.caseFade !== false}">Fade the rest</button></div>
+    <div class="bar"><button class="btn sm" id="cView">Show the problem</button>${c.tx ? '<button class="btn sm go" id="cTreat">Treat this patient</button>' : ''}<button class="btn sm" id="cNorm">Normal anatomy</button></div>
     ${DEPTH[c.id] ? `<h3>Mechanism</h3><p>${esc(DEPTH[c.id].p)}</p>` : ''}<h3>Findings</h3>${ul(c.find)}<h3>Tests</h3>${ul(c.dx)}<h3>Management</h3>${ul(c.mgmt)}<div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>${DEPTH[c.id]?.s ? `<p class="credit"><b>Checked against:</b> ${esc(DEPTH[c.id].s)}</p>` : ''}
     ${c.img && IMG[c.img] ? `<figure class="cimg"><img src="${esc(IMG[c.img].src)}" alt="${esc(IMG[c.img].cap)}" loading="lazy"><figcaption>${esc(IMG[c.img].cap)} · <a href="${esc(IMG[c.img].page)}" target="_blank" rel="noopener">${esc(IMG[c.img].credit)}</a></figcaption></figure>` : ''}`;
   $('#cView').onclick = () => caseTour(1);
@@ -410,9 +447,9 @@ function renderExplore() {
   const el = $('#p-exp');
   const groups = {}; for (const [k, v] of Object.entries(INFO)) if (v.g !== 'Disease') (groups[v.g] ||= []).push(k);
   el.innerHTML = `<h2>Explore the digestive system</h2><p class="small">Tap anything on the model for an info card (drag it by its title bar, resize it from the corner). The card flies to the best view. Skin starts off; use the tools under the view for slices, see-through organs and liver segments.</p>
-    <input type="search" id="xq" placeholder="🔍 Find a structure (e.g. ampulla, caudate, Treitz)" aria-label="Find a structure"><div id="xres" class="list"></div>
+    <input type="search" id="xq" placeholder="Find a structure (e.g. ampulla, caudate, Treitz)" aria-label="Find a structure"><div id="xres" class="list"></div>
     <h3>Layers</h3><div id="layers"></div>
-    <h3>Gut wall up close</h3><p class="small">Cross-sections of every part of the tube with each layer and cell type labelled.</p><button class="btn" id="xWall">🔬 Open the gut wall cross-sections</button>
+    <h3>Gut wall up close</h3><p class="small">Cross-sections of every part of the tube with each layer and cell type labelled.</p><button class="btn" id="xWall">Open the gut wall cross-sections</button>
     <h3>All structures</h3>${Object.entries(groups).map(([g, ks]) => `<details class="grp"><summary>${esc(g)} <span class="small">(${ks.length})</span></summary><div class="list">${ks.map(k => `<button class="btn sm" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div></details>`).join('')}
     <h3>Colour key</h3><div class="legend"><span><i style="background:#b0201a"></i>Arteries</span><span><i style="background:#7d4a96"></i>Portal veins</span><span><i style="background:#3c4f9c"></i>Systemic veins</span><span><i style="background:#6fa23a"></i>Bile ducts</span><span><i style="background:#f2d27a"></i>Pancreatic and salivary ducts</span><span><i style="background:#ff9a60"></i>Sphincters</span></div>
     <p class="credit">3D organs: BodyParts3D (Database Center for Life Science, CC BY-SA 2.1 JP). Mouth glands, pharynx, bile ducts, portal and hepatic veins, gut artery branches, sphincters, omentum and ligaments are drawn to fit the real organs and are approximate. Teaching model, not for clinical decisions.</p>`;
@@ -465,6 +502,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=15').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=17').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
