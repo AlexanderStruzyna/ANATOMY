@@ -69,7 +69,7 @@ S.push({id: 'fert', sim: 'reproductive', lv: 'Cell', title: 'Fertilisation and i
     const day = ['Day 0', 'Day 0–1', 'Days 2–5', 'Days 6–10'][st]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 520, 160, 60); G.text(100, 550, day + ' after ovulation', {fs: 13});
   }});
 S.push({id: 'placenta', sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how mother and baby exchange', zout: 'aortocaval',
-  kw: /placent|villi|fetal|foetal|umbilical|abruption|previa|praevia|preeclamp|pre-eclamp|iugr|fgr|magnesium|gestational diabet|hba|fetal hemoglobin/i,
+  kw: /placent|villi|fetal|foetal|umbilical cord|abruption|previa|praevia|preeclamp|pre-eclamp|iugr|fgr|magnesium|gestational diabet|hba|fetal hemoglobin/i,
   steps: [
     {t: 'Two circulations, never mixing', d: 'Maternal <b>spiral arteries</b> spray blood into the intervillous space. Fetal capillaries run inside <b>chorionic villi</b> that float in that pool. The two bloods are separated by a thin layer of trophoblast (syncytiotrophoblast) and endothelium.'},
     {t: 'Oxygen and glucose to the baby', d: 'O₂ diffuses into fetal blood, helped by <b>fetal haemoglobin</b> (HbF), which grips oxygen more tightly than adult Hb. Glucose crosses by facilitated diffusion (GLUT1), so maternal hyperglycaemia makes the fetus hyperglycaemic and hyperinsulinaemic (macrosomia, neonatal hypoglycaemia).'},

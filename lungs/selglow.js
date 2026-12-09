@@ -9,13 +9,16 @@
      G.show(meshOrGroupOrList, {rim: 'back' | 'both' | false, xray: true, basic: false, color: 0x3ff0ff});   // a list item may be [parentMesh, geometry]
      basic: true draws plain colour overlays instead of copying the part's material (for custom shaders that ignore emissive).
      G.clear();
+   Clear view: pressing any "Best view" button (or calling G.clearView()) waits for the camera to settle, then hides
+   whatever sits between the camera and the selected part, and shows a small "Show them" pill to bring them back.
+   Hidden parts come back on their own when the selection changes or the glow is cleared.
 */
 (function () {
   'use strict';
   const FILL = 0x3ff0ff, RIM = 0x9ffcff, XRAY = 0x3ff0ff;
   function make(THREE, opts) {
     opts = opts || {};
-    let live = [], raf = 0, t0 = 0, kickT = 0;
+    let live = [], raf = 0, t0 = 0, kickT = 0, cur = [], scn = null, cam = null, hidden = [], cvT = 0, pill = null;
     const res = new THREE.Vector2(1, 1);
     const now = () => performance.now();
     const pulse = () => 0.5 + 0.5 * Math.sin((now() - t0) / 1000 * Math.PI * 1.6);   // ~0.8 pulses a second
@@ -93,7 +96,8 @@
       const ov = new THREE.Mesh(g, mat);
       ov.userData = {selglowOv: true, kind}; ov.raycast = () => {}; ov.castShadow = false; ov.receiveShadow = false; ov.frustumCulled = false;
       ov.renderOrder = kind === 'xray' ? 998 : kind === 'rim' ? 996 : 997;
-      ov.onBeforeRender = function (r) {
+      ov.onBeforeRender = function (r, sc, ca) {
+        if (sc && sc.isScene) scn = sc; if (ca && ca.isCamera) cam = ca;
         if (r && r.domElement) res.set(Math.max(1, r.domElement.clientWidth || r.domElement.width), Math.max(1, r.domElement.clientHeight || r.domElement.height));
         const k = pulse();
         if (kind === 'fill') mat.opacity = o.fill * (0.55 + 0.45 * k);
@@ -108,6 +112,74 @@
       if (opts.kick && now() - kickT > 30) { kickT = now(); try { opts.kick(); } catch (e) {} }
       raf = requestAnimationFrame(loop);
     }
+    // ---------- clear view: hide what blocks the selected part ----------
+    const rc = new THREE.Raycaster(), V = THREE.Vector3;
+    function unhide() {
+      for (const m of hidden) m.visible = true;
+      if (hidden.length && opts.kick) try { opts.kick(); } catch (e) {}
+      hidden = []; if (pill) pill.style.display = 'none';
+    }
+    function arm() {
+      clearTimeout(cvT); let last = null, still = 0, tries = 0;
+      const tick = () => {
+        tries++; if (!cur.length || !cam || !scn) { if (tries < 16) cvT = setTimeout(tick, 250); return; }
+        const p = cam.position.clone(); cam.updateMatrixWorld();
+        if (last && p.distanceTo(last) < 1e-4 * Math.max(1, p.length())) still++; else still = 0;
+        last = p;
+        if (still >= 2 || tries >= 16) block(); else cvT = setTimeout(tick, 250);
+      };
+      cvT = setTimeout(tick, 350);
+    }
+    function block() {
+      const mine = new Set(); for (const t of cur) { t.p.traverse(o => mine.add(o)); }
+      const camPos = new V(); cam.getWorldPosition(camPos);
+      const pts = [];
+      for (const t of cur.slice(0, 12)) {
+        const g = t.g; if (!g.boundingSphere) g.computeBoundingSphere(); const bs = g.boundingSphere; if (!bs) continue;
+        t.p.updateWorldMatrix(true, false);
+        const c = bs.center.clone().applyMatrix4(t.p.matrixWorld), sc = new V(); t.p.matrixWorld.decompose(new V(), new THREE.Quaternion(), sc);
+        const r = bs.radius * Math.max(sc.x, sc.y, sc.z);
+        pts.push([c, r]);
+      }
+      if (!pts.length) return;
+      // sample the centre of each part and a ring around the biggest one
+      const big = pts.reduce((a, b) => b[1] > a[1] ? b : a), dirC = big[0].clone().sub(camPos).normalize();
+      const up = Math.abs(dirC.y) > .9 ? new V(1, 0, 0) : new V(0, 1, 0), ax1 = new V().crossVectors(dirC, up).normalize(), ax2 = new V().crossVectors(dirC, ax1).normalize();
+      const samples = pts.slice(0, 6).map(x => [x[0], x[1]]);
+      for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; samples.push([big[0].clone().addScaledVector(ax1, Math.cos(a) * big[1] * .5).addScaledVector(ax2, Math.sin(a) * big[1] * .5), big[1]]); }
+      const found = new Set();
+      for (const [pt, r] of samples) {
+        const d = pt.clone().sub(camPos), dist = d.length(); if (dist < 1e-6) continue;
+        rc.set(camPos, d.normalize()); rc.near = 0; rc.far = dist;
+        let hits = []; try { hits = rc.intersectObjects(scn.children, true); } catch (e) { continue; }
+        for (const h of hits) {
+          const o = h.object;
+          if (!o.isMesh || mine.has(o) || (o.userData && o.userData.selglowOv) || h.distance > dist - r * .35) continue;
+          let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) continue;
+          const m = Array.isArray(o.material) ? o.material[0] : o.material;
+          if (m && m.transparent && (m.opacity ?? 1) < .35) continue;
+          found.add(o);
+        }
+      }
+      if (!found.size) return;
+      for (const o of found) { o.visible = false; hidden.push(o); }
+      if (opts.kick) try { opts.kick(); } catch (e) {}
+      showPill();
+    }
+    function showPill() {
+      if (!pill) {
+        pill = document.createElement('div');
+        pill.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9989;display:none;gap:8px;align-items:center;background:rgba(10,18,24,.94);color:#e6eef4;border:1px solid #3ff0ff;border-radius:18px;padding:5px 6px 5px 12px;font:600 13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5);max-width:calc(100vw - 20px)';
+        pill.innerHTML = '<span></span><button type="button" style="background:#14394a;color:#e6eef4;border:1px solid #3ff0ff;border-radius:12px;padding:4px 10px;font:600 12.5px system-ui,sans-serif;cursor:pointer">Show them</button>';
+        pill.querySelector('button').onclick = unhide; document.body.appendChild(pill);
+      }
+      pill.querySelector('span').textContent = 'Hid ' + hidden.length + ' part' + (hidden.length > 1 ? 's' : '') + ' blocking the view';
+      pill.style.display = 'flex';
+    }
+    document.addEventListener('click', e => {
+      const b = e.target && e.target.closest && e.target.closest('button');
+      if (b && /best view/i.test(b.textContent || b.title || '')) { unhide(); arm(); }
+    }, true);
     // closing an info card (its × button) also turns the glow off
     document.addEventListener('click', e => {
       const b = e.target && e.target.closest && e.target.closest('button');
@@ -122,6 +194,7 @@
         if (o.xray === true) o.xray = 0.22;
         const ts = targets(x, []).slice(0, 60);
         if (!ts.length) return false;
+        cur = ts;
         t0 = now();
         for (const t of ts) {
           if (o.rim) add(t, 'rim', o);
@@ -133,8 +206,10 @@
       },
       clear() {
         for (const ov of live) { if (ov.parent) ov.parent.remove(ov); if (ov.material) ov.material.dispose(); }
-        live = [];
+        live = []; cur = []; unhide();
       },
+      clearView() { arm(); },
+      unhide() { unhide(); },
       get active() { return live.length > 0; }
     };
     window.__selglow = api;
