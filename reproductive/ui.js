@@ -1,16 +1,17 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=18';
-import {INFO, keyFor} from './info.js?v=18';
-import {CASES, GROUPS, caseById} from './cases.js?v=18';
-import {EXAMS, REVIEW} from './exam.js?v=18';
-import {QB} from './qbank.js?v=18';
-import {IMG, IMGP} from './images.js?v=18';
-import {initTreat} from './treat.js?v=18';
-import {initLearn} from './learn.js?v=18';
-import * as PGX from './pregui.js?v=18';
+import * as C from './core.js?v=19';
+import {INFO, keyFor} from './info.js?v=19';
+import {CASES, GROUPS, caseById} from './cases.js?v=19';
+import {EXAMS, REVIEW} from './exam.js?v=19';
+import {QB} from './qbank.js?v=19';
+import {IMG, IMGP} from './images.js?v=19';
+import {initTreat} from './treat.js?v=19';
+import {initLearn} from './learn.js?v=19';
+import * as PGX from './pregui.js?v=19';
 import './travel.js?v=18';
-import * as LAB from './labour.js?v=18';
+import * as LAB from './labour.js?v=19';
+import * as TLM from './timeline.js?v=19';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -322,17 +323,20 @@ function caseView(c) {
   if (!UI.isoOff && objs.length) { C.setFocus(objs, null, UI.focusCtx); syncTools(); }
 }
 UI.caseView = caseView;
+TLM.initTimeline(UI);
 function renderCase(c) {
   const im = IMG[c.id];
   $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
     <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
     <div class="bar"><button class="btn go" id="ctreat">🎯 Treat this patient</button><button class="btn" id="cshow">👁 Show the problem</button></div>
+    <div id="tlbox"></div>
     ${fig(im)}
     <h3>What you find</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Diagnosis</h3><ul>${c.dx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Pathophysiology</h3><p>${esc(c.patho)}</p>
     <h3>Management</h3><ul>${c.mgmt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
+  TLM.render(c);
   $('#ctreat').onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
   { const jb = $('#jumptx'); if (jb) jb.onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
   $('#cshow').onclick = () => { caseView(c); const id = (c.hl || [])[0]; if (id) setTimeout(() => UI.showPart(id), 950); };
@@ -389,7 +393,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=18').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=19').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);

@@ -4,7 +4,7 @@
 // cleavage, morula, blastocyst) and sperm from the testis to the urethral meatus (rete, epididymis, vas, ampulla,
 // seminal vesicle, ejaculatory duct, prostatic urethra). The path is traced through the real tubes of the model:
 // centre points of each tube are chained end to end, so the traveller stays inside the duct while the camera follows.
-import * as C from './core.js?v=18';
+import * as C from './core.js?v=19';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));

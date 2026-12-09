@@ -5,7 +5,7 @@
 // aorta (aortocaval compression); a left tilt or manual left uterine displacement lifts it off. Blood-flow particles show
 // arterial flow down the aorta and iliacs and venous return up the iliac veins and IVC, slowing and detouring through the
 // paravertebral / azygos veins when the IVC is compressed.
-import * as C from './core.js?v=18';
+import * as C from './core.js?v=19';
 const {S, THREE} = C;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ramp = (w, a, b) => clamp((w - a) / (b - a), 0, 1);

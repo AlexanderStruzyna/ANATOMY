@@ -1,7 +1,7 @@
 // Watch a birth: the stages of labour and the cardinal movements on the 3D model (added 2026-12-09).
 // Each step morphs the cervix (dilation, effacement), the fetal head (station, rotation, flexion/extension) and finally
 // delivers the baby and shows the empty, contracted uterus. ◀ / ▶ step through, ⏸ pauses the auto-play.
-import * as C from './core.js?v=18';
+import * as C from './core.js?v=19';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const D = Math.PI / 180;
