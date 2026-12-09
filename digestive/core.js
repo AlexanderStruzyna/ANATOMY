@@ -16,7 +16,7 @@ function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. s
   RGEO.set(key, s); return s;
 }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=14';
+import {OrbitControls} from './OrbitControls.js?v=17';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -51,7 +51,7 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }`;
-export const GU = {uT:{value:0}, uPeri:{value:1}, uFx:{value:Array.from({length:8}, () => new THREE.Vector4(0, 0, 0, 0))}, uHL:{value:new THREE.Vector4(-9, -9, -9, -9)}, uHL2:{value:new THREE.Vector4(-9, -9, -9, -9)}, uOW:{value:0.15}, uJaund:{value:0}};
+export const GU = {uT:{value:0}, uPeri:{value:1}, uFx:{value:Array.from({length:8}, () => new THREE.Vector4(0, 0, 0, 0))}, uHL:{value:new THREE.Vector4(-9, -9, -9, -9)}, uHL2:{value:new THREE.Vector4(-9, -9, -9, -9)}, uOW:{value:0.15}, uJaund:{value:0}, uBol:{value:new THREE.Vector4(0, 0, 0, 0)}};
 // organ shader. kind: gut (has aU, effects by gut position), liver, panc, gb, plain. Each material has its own uniforms (u).
 function organMat(color, kind, extra = {}) {
   const u = {uA:{value:0}, uB:{value:0}, uC:{value:0}, uD:{value:0}, uE:{value:0}, uSc:{value:1}, uCen:{value:new THREE.Vector3()}};
@@ -73,7 +73,7 @@ transformed += normal*dil;` : 'vU = 0.0;'}
 transformed = uCen + (transformed - uCen)*uSc;`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying float vR, vU, vP; varying vec3 vW, vO; uniform float uT, uA, uB, uC, uD, uE; uniform vec4 uFx[8]; uniform vec4 uHL; uniform vec4 uHL2;` + NOISE)
+varying float vR, vU, vP; varying vec3 vW, vO; uniform float uT, uA, uB, uC, uD, uE; uniform vec4 uFx[8]; uniform vec4 uHL; uniform vec4 uHL2; uniform vec4 uBol;` + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
 float n = fbm(vO*2.6); vec3 c = diffuseColor.rgb;
 ${{
@@ -111,6 +111,8 @@ c = mix(c, vec3(0.92,0.9,0.82), uC*smoothstep(0.5,0.7,vn(vO*3.0)));`,
 c = mix(c, vec3(0.42,0.07,0.09), clamp(vP*1.7,0.0,1.0)*0.85);
 float hl = 0.0; for (int i=0;i<4;i++) { if (abs(vR-uHL[i])<0.5) hl = 1.0; if (abs(vR-uHL2[i])<0.5) hl = 1.0; }
 c = mix(c, vec3(0.2,0.85,1.0), hl*(0.16+0.1*sin(uT*4.0)));
+// Follow a meal: only the stretch of wall round the bolus glows (warm), so the light sits exactly where the food is
+if (uBol.w > 0.0) { float bd = 1.0 - smoothstep(uBol.w*0.35, uBol.w, distance(vW, uBol.xyz)); c = mix(c, vec3(1.0,0.78,0.35), bd*0.55); }
 diffuseColor.rgb = c;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 vec3 dn = vec3(fbm(vO*6.0+1.3), fbm(vO*6.0+7.1), fbm(vO*6.0+3.7)) - 0.5; normal = normalize(normal + dn*${kind === 'liver' ? '(0.22+uC*0.9)' : kind === 'panc' ? '0.55' : '0.3'});`);
@@ -188,7 +190,7 @@ const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.9
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=14').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=17').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -223,10 +225,10 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=1')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
+  const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=14')).unpackMesh('gi.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=17')).unpackMesh('gi.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('gi.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -253,7 +255,7 @@ export async function load(onProgress) {
     g.computeVertexNormals(); g.computeBoundingBox();
     S.parts.push({...p, geo:g, attr});
   }
-  splitSmallBowel(); buildBody(); buildDrawn(); regionCentres(); onProgress(1);
+  computeAU(); splitSmallBowel(); buildBody(); buildDrawn(); regionCentres(); onProgress(1);
   applyLayers(); emit('loaded');
 }
 const LAYER_OF = {skin:'skin', eye:'mouth', bone:'bone', cart:'bone', tooth:'mouth', mouthm:'mouth', wall:'wall', floor:'wall', diaph:'chest', heart:'chest', lung:'chest', gut:'gut', liver:'liver', gb:'liver',
@@ -265,7 +267,7 @@ function buildBody() {
       const n = p.v, aR = new Float32Array(n), col = new Float32Array(n * 3), base = RCOL[p.org] || [0.8, 0.6, 0.5];
       for (let i = 0; i < n; i++) { aR[i] = p.attr[i * p.a]; col.set(base, i * 3); }
       g.setAttribute('aR', new THREE.BufferAttribute(aR, 1)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      if (p.c === 'gut') { const aU = new Float32Array(n); for (let i = 0; i < n; i++) aU[i] = p.attr[i * p.a + 1] / 255; g.setAttribute('aU', new THREE.BufferAttribute(aU, 1)); }
+      if (p.c === 'gut') { let aU = p.aU; if (!aU) { aU = new Float32Array(n); for (let i = 0; i < n; i++) aU[i] = p.attr[i * p.a + 1] / 255; } g.setAttribute('aU', new THREE.BufferAttribute(aU, 1)); }
       if (p.c === 'liver') { p.seg = new Uint8Array(n); for (let i = 0; i < n; i++) p.seg[i] = p.attr[i * p.a + 1]; }
     } else if (['spleen', 'kid', 'adr', 'blad', 'heart', 'tongue'].includes(p.c)) { g.setAttribute('aR', new THREE.BufferAttribute(new Float32Array(p.v).fill(-5), 1)); }
     if (p.c === 'pduct') mat = MAT.pduct;
@@ -294,10 +296,41 @@ function splitSmallBowel() {
   for (const [grp, subs] of Object.entries(RGROUP)) {
     const gi = S.regions.indexOf(grp); if (gi < 0) continue;
     const ids = subs.map(n => { let i = S.regions.indexOf(n); if (i < 0) { S.regions.push(n); i = S.regions.length - 1; } return i; });
-    let lo = 1e9, hi = -1e9;
-    for (const p of S.parts) if (p.c === 'gut' && p.attr) for (let i = 0; i < p.v; i++) if (p.attr[i * p.a] === gi) { const u = p.attr[i * p.a + 1]; lo = Math.min(lo, u); hi = Math.max(hi, u); }
+    let lo = 1e9, hi = -1e9; const uOf = (p, i) => p.aU ? p.aU[i] : p.attr[i * p.a + 1] / 255;
+    for (const p of S.parts) if (p.c === 'gut' && p.attr) for (let i = 0; i < p.v; i++) if (p.attr[i * p.a] === gi) { const u = uOf(p, i); lo = Math.min(lo, u); hi = Math.max(hi, u); }
     if (hi <= lo) continue;
-    for (const p of S.parts) if (p.c === 'gut' && p.attr) for (let i = 0; i < p.v; i++) if (p.attr[i * p.a] === gi) { const k = Math.min(2, Math.floor((p.attr[i * p.a + 1] - lo) / (hi - lo + 1e-6) * 3)); p.attr[i * p.a] = ids[k]; }
+    for (const p of S.parts) if (p.c === 'gut' && p.attr) for (let i = 0; i < p.v; i++) if (p.attr[i * p.a] === gi) { const k = Math.min(2, Math.floor((uOf(p, i) - lo) / (hi - lo + 1e-6) * 3)); p.attr[i * p.a] = ids[k]; }
+  }
+}
+// smooth gut position: the packed model stores the position along the gut (aU) in 256 steps, so each small-bowel step is a
+// 4 to 6 cm chunk and peristalsis rings, disease stretches and the meal glow jumped in blocks. Re-measure it per vertex from
+// centre lines traced through the real tube (meta lm.cl_*: one polyline per separate piece of the model), keeping each organ's range.
+function computeAU() {
+  const L = S.lm, LINES = {eso:L.cl_eso && [L.cl_eso], jej:L.cl_jej, ile:L.cl_ile};
+  for (const p of S.parts) {
+    const lines = p.c === 'gut' && p.attr && LINES[p.org]; if (!lines) continue;
+    const n = p.v, pos = p.geo.attributes.position.array, idx = p.geo.index.array;
+    let ulo = 1e9, uhi = -1e9; for (let i = 0; i < n; i++) { const u = p.attr[i * p.a + 1] / 255; ulo = Math.min(ulo, u); uhi = Math.max(uhi, u); }
+    // pieces of the mesh (union-find over triangles)
+    const par = new Int32Array(n).map((_, i) => i), find = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+    for (let t = 0; t < idx.length; t += 3) { const a = find(idx[t]), b = find(idx[t + 1]), c = find(idx[t + 2]); par[b] = a; par[find(c)] = a; }
+    const cen = new Map(); for (let i = 0; i < n; i++) { const r = find(i), e = cen.get(r) || [0, 0, 0, 0]; e[0] += pos[i * 3]; e[1] += pos[i * 3 + 1]; e[2] += pos[i * 3 + 2]; e[3]++; cen.set(r, e); }
+    // arc length along the chained lines (gaps between pieces do not count)
+    const cum = []; let tot = 0;
+    for (const ln of lines) { const c = [tot]; for (let j = 1; j < ln.length; j++) { tot += Math.hypot(ln[j][0] - ln[j - 1][0], ln[j][1] - ln[j - 1][1], ln[j][2] - ln[j - 1][2]); c.push(tot); } cum.push(c); }
+    const mid = lines.map(ln => { const m = [0, 0, 0]; for (const q of ln) { m[0] += q[0]; m[1] += q[1]; m[2] += q[2]; } return m.map(x => x / ln.length); });
+    const lineOf = new Map(); for (const [r, e] of cen) { const c = [e[0] / e[3], e[1] / e[3], e[2] / e[3]]; let bi = 0, bd = 1e9; mid.forEach((m, k) => { const d = (m[0] - c[0]) ** 2 + (m[1] - c[1]) ** 2 + (m[2] - c[2]) ** 2; if (d < bd) { bd = d; bi = k; } }); lineOf.set(r, bi); }
+    const aU = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const k = lineOf.get(find(i)), ln = lines[k], c = cum[k], x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; let best = 0, bd = 1e9;
+      for (let j = 0; j < ln.length - 1; j++) {   // nearest point on each little segment of the line
+        const a = ln[j], b = ln[j + 1], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], l2 = dx * dx + dy * dy + dz * dz || 1e-6;
+        const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy + (z - a[2]) * dz) / l2)), ex = a[0] + dx * t - x, ey = a[1] + dy * t - y, ez = a[2] + dz * t - z, d = ex * ex + ey * ey + ez * ez;
+        if (d < bd) { bd = d; best = c[j] + (c[j + 1] - c[j]) * t; }
+      }
+      aU[i] = ulo + (uhi - ulo) * best / (tot || 1);
+    }
+    p.aU = aU;
   }
 }
 function regionCentres() {   // centre and size of every gut, liver and pancreas region, for the best view
@@ -339,7 +372,7 @@ function ring(c, dir, r, t, key, layer) {
 const D = [];   // drawn meshes
 function put(m) { D.push(m); root.add(m); return m; }
 export function pathPts(from, to) {   // the gut centre line between two named stations
-  const L = S.lm, seq = [['ues', [L.ues]], ['eso', [[0.9, 133, 7.8], [1.0, 126, 8.3], [1.3, 120.5, 9.6]]], ['gej', [L.gej]], ['sto', L.path_sto.slice(1)], ['duo', L.path_duo], ['jej', L.path_jej], ['ile', L.path_ile], ['col', L.path_col], ['rec', L.path_rec]];
+  const L = S.lm, seq = [['ues', [L.ues]], ['eso', L.cl_eso ? L.cl_eso.slice(2, -2) : [[0.9, 133, 7.8], [1.0, 126, 8.3], [1.3, 120.5, 9.6]]], ['gej', [L.gej]], ['sto', L.path_sto.slice(1)], ['duo', L.path_duo], ['jej', L.cl_jej ? L.cl_jej.flat() : L.path_jej], ['ile', L.cl_ile ? L.cl_ile.flat() : L.path_ile], ['col', L.path_col], ['rec', L.path_rec]];
   let on = false; const out = [];
   for (const [k, pts] of seq) { if (k === from) on = true; if (on) out.push(...pts.map(V3)); if (k === to) break; }
   return out;
@@ -426,8 +459,16 @@ function buildDrawn() {
   put(tubeMesh([add3(sma, [-1.2, -6.5, 1.4]), add3(V3(L.caecum), [2.4, 1.2, 0]), add3(V3(L.caecum), [0.8, 0.4, 0])], 0.1, MAT.art, 'Ileocolic artery', {layer:'art'}));
   put(tubeMesh([add3(V3(L.caecum), [1.5, 0.6, 0]), V3(L.app).lerp(V3(L.app_tip), 0.3)], 0.04, MAT.art, 'Appendicular artery', {layer:'art'}));
   const jp = L.path_jej, ip = L.path_ile;
+  // jejunal and ileal arteries: from the left side of the SMA (jejunal higher, ileal lower), arching through the mesentery to the
+  // mesenteric border of the real bowel loops (one per traced piece of the model), so each branch ends on the loop it feeds
+  const smaC = new THREE.CatmullRomCurve3(smaT);
+  const feed = (lines, a0, a1, key, every) => lines.forEach((ln, k) => { if (k % every) return; const t = V3(ln[Math.floor(ln.length / 2)]), o = smaC.getPointAt(a0 + (a1 - a0) * k / Math.max(1, lines.length - 1)).add(new THREE.Vector3(0.25, 0, 0));
+    const m = o.clone().lerp(t, 0.5); m.z += 0.6; put(tubeMesh([o, m, t], 0.05, MAT.art, key, {layer:'art'})); });
+  if (L.cl_jej) { feed(L.cl_jej, 0.08, 0.45, 'Jejunal arteries', 2); feed(L.cl_ile, 0.4, 0.92, 'Ileal arteries', 2); }
+  else {
   for (let i = 1; i < jp.length; i += 3) put(tubeMesh([add3(sma, [-0.2, -1 - i * 0.12, 1]), V3(jp[i]).lerp(add3(sma, [0, -1 - i * 0.12, 1]), 0.45), V3(jp[i])], 0.05, MAT.art, 'Jejunal arteries', {layer:'art'}));
   for (let i = 1; i < ip.length; i += 4) put(tubeMesh([add3(sma, [-0.8, -5 - i * 0.05, 1.3]), V3(ip[i]).lerp(add3(sma, [-0.8, -5, 1.3]), 0.45), V3(ip[i])], 0.05, MAT.art, 'Ileal arteries', {layer:'art'}));
+  }
   // IMA and branches
   const ima = V3(L.ima_bot);
   put(tubeMesh([ima, add3(V3(L.desc), [-1.8, 3, -0.4]), add3(V3(L.desc), [-0.8, 2.5, 0])], 0.09, MAT.art, 'Left colic artery', {layer:'art'}));
@@ -528,8 +569,8 @@ export function highlight(regionNames, keys) {
   const ks = new Set(keys || []);
   const base = o => o.userData.matF || o.material;
   const gh = (o, keep) => S.focus && !keep ? GHOST : base(o);
-  for (const m of D) { if (!m.userData.matF) m.userData.matF = m.material; m.material = ks.has(m.userData.key) ? HLM : gh(m, S.focus?.keys.has(m.userData.key)); }
-  for (const p of S.parts) if (p.mesh && !['gut', 'liver', 'gb', 'panc'].includes(p.c)) { if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material; p.mesh.material = ks.has(p.n) ? HLM : NOGHOST.has(p.c) ? base(p.mesh) : gh(p.mesh, S.focus?.orgs.has(p.org || p.id) || S.focus?.keys.has(p.n)); }
+  for (const m of D) { if (!m.userData.matF) m.userData.matF = m.material; m.material = ks.has(m.userData.key) ? HLM : gh(m, !S.focus || keptDrawn(m)); }
+  for (const p of S.parts) if (p.mesh && !['gut', 'liver', 'gb', 'panc'].includes(p.c)) { if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material; p.mesh.material = ks.has(p.n) ? HLM : NOGHOST.has(p.c) ? base(p.mesh) : gh(p.mesh, !S.focus || (keptPart(p) && !S.focus.ghost.has(p.org || p.id))); }
   S.hlKeys = ks; S.hlRegions = regionNames || [];
 }
 const HLM = new THREE.MeshPhysicalMaterial({color:0x40e0ff, emissive:0x0a5a6a, roughness:0.3, clearcoat:0.8});
@@ -570,13 +611,23 @@ export function frameCase({regions = [], ranges = [], keys = [], orgs = []} = {}
   const c = b.getCenter(new THREE.Vector3()), h = b.getSize(new THREE.Vector3()).multiplyScalar(0.5).max(new THREE.Vector3(minR, minR, minR));
   frameBox(c.clone().sub(h).toArray(), c.clone().add(h).toArray(), dir, pad); return true;
 }
+// a branch shown on its own would float in space: keep the trunk it comes from in view too
+const TRUNK = {'Right colic artery':['Superior mesenteric artery'], 'Middle colic artery':['Superior mesenteric artery'], 'Ileocolic artery':['Superior mesenteric artery'],
+  'Jejunal arteries':['Superior mesenteric artery'], 'Ileal arteries':['Superior mesenteric artery'], 'Inferior pancreaticoduodenal artery':['Superior mesenteric artery'],
+  'Appendicular artery':['Ileocolic artery', 'Superior mesenteric artery'], 'Marginal artery (of Drummond)':['Middle colic artery', 'Left colic artery', 'Superior mesenteric artery', 'Inferior mesenteric artery'],
+  'Left colic artery':['Inferior mesenteric artery'], 'Sigmoid arteries':['Inferior mesenteric artery'], 'Superior rectal artery':['Inferior mesenteric artery'],
+  'Gastroduodenal artery':['Common hepatic artery'], 'Proper hepatic artery':['Common hepatic artery'], 'Right hepatic artery':['Proper hepatic artery', 'Common hepatic artery'], 'Left hepatic artery':['Proper hepatic artery', 'Common hepatic artery'],
+  'Cystic artery':['Right hepatic artery', 'Proper hepatic artery', 'Common hepatic artery'], 'Short gastric arteries':['Splenic artery'], 'Gastroepiploic arcade (right and left)':['Gastroduodenal artery', 'Splenic artery'],
+  'Right portal vein':['Portal vein'], 'Left portal vein':['Portal vein'], 'Left gastric (coronary) vein':['Portal vein'], 'Paraumbilical veins':['Left portal vein', 'Portal vein'],
+  'Cystic duct':['Common bile duct', 'Common hepatic duct'], 'Right hepatic duct':['Common hepatic duct'], 'Left hepatic duct':['Common hepatic duct'], 'Common hepatic duct':['Common bile duct']};
 export function setFocus(orgs, keys, spec = {}) {
+  const own = keys; if (keys) keys = [...new Set([...keys, ...keys.flatMap(k => TRUNK[k] || [])])];
   const on = !!(orgs || keys || spec.layers || spec.classes);
   S.focus = on ? {orgs:new Set(orgs || []), keys:new Set(keys || []), layers:new Set(spec.layers || []), classes:new Set(spec.classes || []), mode:spec.mode || S.isoMode || 'hide', ghost:new Set(spec.ghost || [])} : null;
   const F = S.focus, ghost = F && F.mode === 'ghost';
   for (const p of S.parts) if (p.mesh && !NOGHOST.has(p.c)) {
     if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material;
-    const keep = !F || keptPart(p), g = F && (ghost ? !keep : F.ghost.has(p.org || p.id));
+    const keep = !F || keptPart(p), g = F && (F.ghost.has(p.org || p.id) || (ghost && !keep));
     p.mesh.material = g ? GHOST : p.mesh.material === GHOST ? p.mesh.userData.matF : p.mesh.material;
   }
   for (const m of D) {
@@ -585,7 +636,7 @@ export function setFocus(orgs, keys, spec = {}) {
     m.material = g ? GHOST : m.material === GHOST ? m.userData.matF : m.material;
   }
   if (S.hlKeys) highlight(S.hlRegions || [], [...S.hlKeys]);
-  applyLayers(); outline(on ? spec.outline ?? [...(orgs || []), ...(keys || [])] : []);
+  applyLayers(); outline(on ? spec.outline ?? [...(orgs || []), ...(own || [])] : []);
 }
 // is the structure a label names on screen? (false when isolation hides it)
 export function labelShown(t) {
@@ -607,7 +658,7 @@ const OUT = [];
 function outline(names) {   // a glowing rim round each named organ or structure
   for (const o of OUT) o.parent?.remove(o); OUT.length = 0;
   const want = new Set(names);
-  const add = (mesh, w) => { const o = new THREE.Mesh(mesh.geometry, OUTM); o.onBeforeRender = () => { GU.uOW.value = w * (1 + 0.25 * Math.sin(S.t * 4)); }; o.renderOrder = 1; mesh.add(o); OUT.push(o); };
+  const add = (mesh, w) => { const o = new THREE.Mesh(mesh.geometry, OUTM); o.visible = !S.glass; o.onBeforeRender = () => { GU.uOW.value = w * (1 + 0.25 * Math.sin(S.t * 4)); }; o.renderOrder = 1; mesh.add(o); OUT.push(o); };
   for (const p of S.parts) if (p.mesh && (want.has(p.org || p.id) || want.has(p.n))) add(p.mesh, p.c === 'gut' || p.c === 'liver' ? 0.22 : 0.15);
   for (const m of D) if (want.has(m.userData.key)) { m.geometry.computeBoundingSphere(); add(m, Math.min(0.12, Math.max(0.04, m.geometry.boundingSphere.radius * 0.06))); }
 }
@@ -627,7 +678,7 @@ export function setSee(v) { S.see = v; applyLayers(); }
 export function setGlass(on) {   // see into the lumen: the gut and liver turn partly see-through
   for (const k of ['gut', 'liver', 'gb', 'panc']) { const m = MAT[k]; m.opacity = on ? 0.42 : 1; m.depthWrite = !on; m.needsUpdate = true; }
   for (const k of ['liv', 'pan', 'gb']) { const m = S.org[k]?.mesh.userData.matF || S.org[k]?.mesh.material; if (m) { m.opacity = on ? 0.42 : 1; m.depthWrite = !on; } }
-  S.glass = on;
+  S.glass = on; for (const o of OUT) o.visible = !on;   // an outline shell seen through see-through walls would flood the organ cyan
 }
 // cut: a clipping plane through the body ('ax' | 'cor' | 'sag', position in cm) or null
 export function setCut(kind, pos) {
@@ -688,7 +739,7 @@ function stepJet(dt) {
   if (drops.length < 40) for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 5), MAT.blood); m.userData.age = Math.random(); root.add(m); drops.push(m); }
   for (const d of drops) {
     d.visible = true; d.userData.age += dt * 1.2; if (d.userData.age > 1) { d.userData.age = 0; d.userData.dir = j.n.clone().add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(0.7)).normalize(); }
-    const a = d.userData.age, dir = d.userData.dir || j.n; d.position.copy(j.p).addScaledVector(dir, a * 1.6).add(new THREE.Vector3(0, -a * a * 1.2, 0)); d.scale.setScalar(1 + a);
+    const a = d.userData.age, dir = d.userData.dir || j.n, jk = j.k ?? 1; d.position.copy(j.p).addScaledVector(dir, a * 1.6 * jk).add(new THREE.Vector3(0, -a * a * 1.2 * jk, 0)); d.scale.setScalar((1 + a) * (0.5 + 0.5 * jk));
   }
 }
 // Follow a meal: a bolus travels the whole tract by arc length. Each segment has its own pace (seconds of animation),
@@ -719,8 +770,7 @@ export function bolusSeek(i) { const b = bolus?.userData; if (!b?.segs) return; 
 export function bolusPause(p) { if (bolus?.userData) bolus.userData.paused = p; }
 export function bolusInfo() { const b = bolus?.userData; return b?.segs ? {s:b.s, seg:b.seg, paused:b.paused, pos:bolus.position.clone()} : null; }
 let halo = null; const route = [];
-export function stopBolus() { if (bolus) bolus.visible = false; if (halo) halo.visible = false; for (const r of route) r.visible = false; S.bolusOn = false; GU.uHL.value.x = S.hlRegions?.length ? GU.uHL.value.x : -9; }
-let hlTick = 0;
+export function stopBolus() { if (bolus) bolus.visible = false; if (halo) halo.visible = false; for (const r of route) r.visible = false; S.bolusOn = false; GU.uBol.value.w = 0; }
 function stepBolus(dt) {
   const b = bolus.userData; if (!b.segs) return;
   let i = 0; while (i + 1 < b.segs.length && b.s >= b.segs[i + 1].a) i++; b.seg = i;
@@ -734,7 +784,7 @@ function stepBolus(dt) {
   halo.position.copy(p); halo.scale.setScalar(r * (2.2 + 0.4 * Math.sin(S.t * 5)));
   if (route[1]) { const ix = route[1].geometry.index.count; route[1].geometry.setDrawRange(0, Math.floor(ix * b.s / 6) * 6); }
   // light up the part of the gut the meal is in
-  if ((hlTick += dt) > 0.3 && S.rc) { hlTick = 0; let best = -9, bd = 1e9; for (const [n, rc] of Object.entries(S.rc)) { if (/Segment|Gallbladder|pancreas|Uncinate/i.test(n)) continue; const d = p.distanceTo(V3(rc.c)); if (d < bd) { bd = d; best = S.regions.indexOf(n); } } GU.uHL.value.x = bd < 6 ? best : -9; }
+  GU.uBol.value.set(p.x, p.y, p.z, 2.6 + r * 1.5);
   // camera glides with the meal; the user can still orbit and zoom
   if (S.bolusFollow) { const d = p.clone().sub(controls.target).multiplyScalar(Math.min(1, dt * 2.5)); controls.target.add(d); camera.position.add(d); }
   // slice follows the meal so it is always on the cut face
