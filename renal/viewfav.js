@@ -5,7 +5,7 @@
    stand-ins that click the real button. The real buttons keep their own click code, so nothing about how they work changes.
    Pins are kept in memory and saved per simulator and per row on this device where the browser allows it.
    Copy this file into each sim folder and load it after the page scripts:
-   <script src="viewfav.js?v=1" data-sim="lungs" defer></script>                                             */
+   <script src="viewfav.js?v=16" data-sim="lungs" defer></script>                                             */
 (() => {
   if (window.__viewfav) return; window.__viewfav = 1;
   const me = document.currentScript;
