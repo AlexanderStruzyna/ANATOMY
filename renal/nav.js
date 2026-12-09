@@ -17,7 +17,7 @@
 #simnav>button{background:rgba(12,18,24,.92);color:#e6eef4;border:1px solid #3a5566;border-radius:20px;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #simnav.inl{position:relative;top:auto;right:auto;z-index:60;pointer-events:auto}header>#simnav.inl{position:absolute}
 #simnav.left{display:inline-block;margin-top:8px}#simnav.left .m{right:auto;left:0}#simnav.inl>button{padding:5px 11px;font-size:13.5px}
-#simnav .m{display:none;position:absolute;right:0;top:40px;width:250px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;background:rgba(12,18,24,.97);border:1px solid #3a5566;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#simnav .m{display:none;position:absolute;right:0;top:40px;width:250px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(12,18,24,.97);border:1px solid #3a5566;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #simnav.on .m{display:block}#simnav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:#e6eef4;text-decoration:none}
 #simnav a:hover,#simnav a:focus{background:#1c2c38}#simnav a.cur{background:#14394a;outline:1px solid #2bc4e0}#simnav a i{font-style:normal;font-size:22px}
 #simnav a small{display:block;color:#9fb3c2;font-size:12px}#simnav .home{border-top:1px solid #253542;margin-top:4px}`;
@@ -109,6 +109,19 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
     if (nav.classList.contains('float')) { nav.classList.remove('float'); home.parent.insertBefore(nav, home.next && home.next.parentNode === home.parent ? home.next : null); }
     check();
   };
+  // the open menu always fits the screen and scrolls to its last entry (phones: it opens above every panel and sheet,
+  // since the header copy can sit under the side panel, the case sheet or the pop-ups)
+  const m = nav.querySelector('.m');
+  const fitM = () => { if (!nav.classList.contains('on')) return; m.style.maxHeight = ''; const vh = window.visualViewport ? visualViewport.height : innerHeight;
+    m.style.maxHeight = Math.max(160, vh - Math.max(0, m.getBoundingClientRect().top) - 10) + 'px'; };
+  btn.onclick = e => {
+    e.stopPropagation();
+    if (nav.classList.contains('on')) { close(); return; }
+    if (innerWidth <= 760 || covered(btn.getBoundingClientRect())) { fl.onclick(e); fitM(); return; }
+    nav.classList.add('on'); btn.setAttribute('aria-expanded', true); fitM();
+  };
+  const flc = fl.onclick; fl.onclick = e => { flc(e); fitM(); };
+  addEventListener('resize', fitM); if (window.visualViewport) visualViewport.addEventListener('resize', fitM);
   document.addEventListener('click', e => { if (!nav.contains(e.target) && e.target !== fl && !fl.contains(e.target)) close(); }, true);
   addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 500); setTimeout(check, 300);
 })();
@@ -197,4 +210,44 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
     } catch (e) {}
   }
   if (document.readyState === 'complete') setTimeout(check, 2500); else addEventListener('load', function () { setTimeout(check, 2500); });
+})();
+
+// Study dock: "🔬 Organ parts" and "📝 Exam review" sit at the top of each simulator's clinical tab
+// (brain: Clinical tab; most sims: Cases; skeletal: Scenario) instead of floating over the 3D view.
+// The floating #opbtn / #exbtn stay in the page (hidden) so every other way of opening the panels still works.
+(function () {
+  var SIMS = {'brain-sim': '#p-clin', 'lungs': '#p-cases', 'musculoskeletal': '#pD', 'nervous-system': '#p-cases',
+    'vascular': '#p-cases', 'digestive': '#p-cases', 'renal': '#p-cases', 'reproductive': '#p-cases', 'endocrine': '#p-cases'};
+  var here = Object.keys(SIMS).find(function (s) { return location.pathname.indexOf('/' + s + '/') >= 0; });
+  if (!here) return; // heart keeps its own study row above the tabs
+  var sel = SIMS[here];
+  var st = document.createElement('style');
+  st.textContent = '#opbtn,#exbtn{display:none!important}' +
+    '.sdock{display:flex;gap:6px;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid rgba(120,150,170,.25)}' +
+    '.sdock button{flex:1 1 0;min-width:0;min-height:36px;border-radius:9px;background:#10202a;color:#e6eef4;border:1px solid #2bc4e0;' +
+    'font:600 13.5px system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px}' +
+    '.sdock button.ex{border-color:#f0b54a}.sdock button:hover{background:#163244}.sdock button.ex:hover{background:#3a2c12}';
+  document.head.appendChild(st);
+  function make() {
+    var d = document.createElement('div'); d.className = 'sdock';
+    d.innerHTML = '<button type="button" class="op" title="Break each organ into its parts, layers, tissue and cells, with real images">🔬 Organ parts</button>' +
+      '<button type="button" class="ex" title="Exam review: every question for this simulator, by topic, with rationales">📝 Exam review</button>';
+    d.querySelector('.op').onclick = function () { var b = document.getElementById('opbtn'); if (b) b.click(); else if (window.OrganParts) window.OrganParts.list(); };
+    d.querySelector('.ex').onclick = function () { var b = document.getElementById('exbtn'); if (b) b.click(); else if (window.ExamX) window.ExamX.open(); };
+    return d;
+  }
+  var dock = null;
+  function place() {
+    var p = document.querySelector(sel); if (!p) return;
+    if (!dock) dock = make();
+    dock.querySelector('.op').style.display = window.OrganParts || document.getElementById('opbtn') ? '' : 'none';
+    dock.querySelector('.ex').style.display = window.ExamX || document.getElementById('exbtn') ? '' : 'none';
+    if (p.firstElementChild !== dock) p.insertBefore(dock, p.firstChild);
+  }
+  function start() {
+    place(); var n = 0, iv = setInterval(function () { place(); if (++n > 40 || (window.OrganParts && window.ExamX)) { clearInterval(iv); setTimeout(place, 2000); } }, 1000);
+    var p = document.querySelector(sel);
+    if (p) new MutationObserver(function () { if (p.firstElementChild !== dock) place(); }).observe(p, {childList: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
