@@ -131,8 +131,9 @@ body.float #bmenu{display:none!important}body.full.float aside{display:flex}
 .txnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0 6px}.txnums div{background:#0b141a;border:1px solid #1a2c36;border-radius:7px;padding:2px 6px;display:flex;justify-content:space-between;gap:4px;font-size:.9em}
 .txnums .bad b{color:#ff8a7a}.txnums .ok b{color:#7fe0a8}.txnums span{color:var(--mute)}
 #popM{width:min(480px,calc(100vw - 16px));max-height:min(86vh,800px);left:16px;top:96px;z-index:45}
+#popB{width:min(520px,calc(100vw - 16px));max-height:min(62vh,700px);left:auto;right:16px;top:auto;bottom:12px;z-index:46}
 #popI{width:min(640px,calc(100vw - 16px));max-height:min(90vh,860px);top:56px;z-index:46}#popG{width:min(520px,calc(100vw - 16px));max-height:min(88vh,820px);left:auto;right:12px;top:64px;z-index:45}
-@media (max-width:640px){#popM{left:6px;right:6px;width:auto;top:auto;bottom:8px;max-height:70vh}#popI,#popG{left:6px;right:6px;width:auto;top:54px;bottom:8px;max-height:none}#popG{top:auto;max-height:70vh}}
+@media (max-width:640px){#popM,#popB{left:6px;right:6px;width:auto;top:auto;bottom:8px;max-height:70vh}#popI,#popG{left:6px;right:6px;width:auto;top:54px;bottom:8px;max-height:none}#popG{top:auto;max-height:70vh}}
 @media (min-width:641px){#popX{top:110px;width:min(400px,calc(100vw - 24px))}}@media (max-width:640px){#popX{max-height:46vh}}
 #popX .tx .btn{font-size:.92em;min-height:34px}
 #l-show{background:#1f6f4a!important;border-color:#2f9a68!important;color:#fff}
@@ -221,6 +222,7 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
 <div class="pop" id="popT"><div class="eh"><span class="grip">⠿</span><span class="et"></span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popI"><div class="eh"><span class="grip">⠿</span><span class="et">Intubation</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popM"><div class="eh"><span class="grip">⠿</span><span class="et">Meds</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popB"><div class="eh"><span class="grip">⠿</span><span class="et">Patient</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popG"><div class="eh"><span class="grip">⠿</span><span class="et">How to adjust</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popV"><div class="eh"><span class="grip">⠿</span><span class="et">Ventilator</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popX"><div class="eh"><span class="grip">⠿</span><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>

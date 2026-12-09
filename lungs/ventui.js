@@ -62,7 +62,7 @@ function build() {
     b.append(g);
     const ar = h('div', {class:'vc-row'});
     ar.append(key2('⏸ Insp hold', () => deps.applyAction('inspHold')), key2('⏸ Exp hold', () => deps.applyAction('expHold')), key2('O2 100%', () => deps.applyAction('fio2max')),
-      key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide(), 'go'), key2('💉 Drips', () => deps.openMeds()));
+      key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide(), 'go'), key2('💉 Drips', () => deps.openMeds()), key2('🧍 Patient', () => deps.openBehave(), 'go'));
     b.append(sk, ar, h('div', {class:'vc-note'}, `Drag a dial up or right to turn it up (or use the wheel, or − / +). PBW ${Math.round(w)} kg: 6 mL/kg = ${Math.round(w * 6)} mL. Plateau ≤ 30, driving pressure < 15. ${Sx.pat.sex === 'F' ? 'Female' : 'Male'}, ${Math.round(Sx.pat.ht)} cm: change height and sex in the Ventilator tab.`));
   } else {
     const dr = h('div', {class:'vc-row'});
