@@ -8,8 +8,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=15';
-import {LINES, NODES} from './lines.js?v=15';
+import {OrbitControls} from './OrbitControls.js?v=19';
+import {LINES, NODES} from './lines.js?v=19';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -133,7 +133,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=15').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=19').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -181,7 +181,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=15')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=19')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -266,8 +266,8 @@ export function fundalHeight(w) {   // cm above the symphysis
   if (w <= 12) return mix(2.5, 4, Math.max(0, (w - 6) / 6));
   if (w <= 16) return mix(4, 11, (w - 12) / 4);
   if (w <= 20) return mix(11, 19, (w - 16) / 4);
-  if (w <= 36) return mix(19, 36, (w - 20) / 16);
-  return mix(36, 33.5, (w - 36) / 4);   // lightening as the head engages
+  if (w <= 38) return mix(19, 37.5, (w - 20) / 18);   // McDonald: cm ≈ weeks (± 2) from 20 to 38 weeks
+  return mix(37.5, 37, (w - 38) / 2);   // the fundus stops rising and drops a little below the xiphoid when the head engages (lightening)
 }
 export function crl(w) {   // fetal size (crown-rump, cm)
   const T = [[6, 0.4], [8, 1.6], [10, 3.1], [12, 5.4], [14, 8.7], [16, 11.6], [20, 16.4], [24, 21], [28, 25], [32, 28.5], [36, 32.2], [40, 36]];
@@ -365,15 +365,21 @@ export function setPreg(P) {
     const up = fr.ax.clone(); const m = new THREE.Matrix4();
     let yAxis = breech ? up.clone().negate() : up.clone();
     if (trans) yAxis = fr.X.clone().negate();
-    const zAxis = new THREE.Vector3(-0.75, 0, -0.45).normalize(); zAxis.addScaledVector(yAxis, -zAxis.dot(yAxis)).normalize();
+    // face direction: P.face = angle (rad) from occiput-left-transverse (face to her right) to occiput-anterior (face to her sacrum); default ~LOA
+    const fa = P.face ?? 0.54, zAxis = new THREE.Vector3(-Math.cos(fa), 0, -Math.sin(fa)); zAxis.addScaledVector(yAxis, -zAxis.dot(yAxis)).normalize();
     const xAxis = new THREE.Vector3().crossVectors(yAxis, zAxis);
-    m.makeBasis(xAxis, yAxis, zAxis); q.setFromRotationMatrix(m); PG.fet.quaternion.copy(q);
+    m.makeBasis(xAxis, yAxis, zAxis); q.setFromRotationMatrix(m);
+    if (P.ext) q.premultiply(new THREE.Quaternion().setFromAxisAngle(xAxis, -P.ext));   // extension at crowning: the head pivots under the symphysis
+    PG.fet.quaternion.copy(q);
     const headR = 5.0 * sc, len = 30 * sc;
     const st = P.station ?? -3; const descend = (P.labor ? clamp((st + 3) / 6, 0, 1) : 0) * 7.5;
     let pos;
     if (trans) pos = fr.I.clone().addScaledVector(fr.ax, fr.H * 0.5).addScaledVector(fr.X, len * 0.45);
     else if (breech) pos = fr.I.clone().addScaledVector(fr.ax, Math.min(fr.H - headR - thick - 0.3, len + headR * 0.6));
-    else pos = fr.I.clone().addScaledVector(fr.ax, headR + thick + 0.2 - descend);
+    else { pos = fr.I.clone().addScaledVector(fr.ax, headR + thick + 0.2 - descend);
+      // below +3 the head follows the curve of the birth canal (curve of Carus): down, then forward under the symphysis to the introitus
+      const ex = P.labor ? clamp(st - 3, 0, 2) : 0; if (ex) pos.add(new THREE.Vector3(0, -2.2 * ex, 1.9 * ex));
+      if (P.out) pos.add(new THREE.Vector3(0, -9 * P.out, 9 * P.out)); }
     PG.fet.position.copy(pos);
     navel = new THREE.Vector3(0, 15.5, 4.8).multiplyScalar(sc).applyQuaternion(q).add(pos);
   }
@@ -555,7 +561,7 @@ export const isGhost = o => o.material === GHOST;
 // ---------------- sex, layers, cuts ----------------
 export function setSex(s) { S.sex = s; if (s === 'M') setPreg(null); applyLayers(); emit('sex'); }
 export function applyLayers() {
-  for (const p of S.parts) if (p.mesh && p.layer) p.mesh.visible = !!S.layer[p.layer] && (p.sex === 'B' || p.sex === S.sex) && !p.hidden && !S.viewHide?.has(p.id) && !(p.layer === 'bowel' && S.preg && S.preg.week > 16 && !S.preg.pp);
+  for (const p of S.parts) if (p.mesh && p.layer) p.mesh.visible = !!S.layer[p.layer] && (p.sex === 'B' || p.sex === S.sex) && !p.hidden && !S.viewHide?.has(p.id);
   for (const L of S.lines) L.mesh.visible = !!S.layer[L.layer] && (L.sex === 'B' || L.sex === S.sex);
   // skin: female mode hides the dataset's male external genitalia so the vulva shows
   const sk = S.byId.skin; if (sk) { sk.mesh.material.userData.fem = S.sex === 'F'; femaleSkin(sk.mesh.material); }

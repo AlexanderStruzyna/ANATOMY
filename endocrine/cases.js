@@ -2,8 +2,8 @@
 // numbers (v), the lab picture (labs), the pathophysiology, and the Treat game plan: ordered steps (any of the listed
 // treatments counts) with their effect on the numbers, and harmful choices with what they do.
 // Units: glucose mmol/L (mg/dL shown too), Na/K/HCO3 mmol/L, Ca = total corrected calcium mmol/L, ket = beta-hydroxybutyrate mmol/L.
-import {MORE} from './cases2.js?v=13';
-import {MORE3} from './cases3.js?v=13';
+import {MORE} from './cases2.js?v=17';
+import {MORE3} from './cases3.js?v=17';
 const N = {hr:78, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:5.4, na:139, k:4.2, ca:2.35, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const CASE_GROUPS = ['Diabetes emergencies', 'Adrenal', 'Thyroid', 'Pituitary and water', 'Calcium and bone', 'Critical care endocrinology', 'Outpatient: diabetes and metabolism', 'Outpatient: thyroid', 'Outpatient: adrenal and pituitary', 'Reproductive', 'Rare and genetic'];
