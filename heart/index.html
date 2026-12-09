@@ -203,6 +203,12 @@ body.solo header,body.solo aside,body.solo #views,body.solo #cuts,body.solo #cut
 body.solo .wrap{grid-template-columns:1fr!important;height:100vh;height:100dvh;padding:6px!important;max-width:none}
 body.solo #stage,body.solo #stagerow #stage{height:calc(100dvh - 12px)!important;min-height:0}
 body.solo.drawer aside{display:flex!important}
+#dripbox{position:fixed;left:12px;top:80px;width:min(460px,calc(100vw - 16px));max-height:min(86vh,820px);display:none;flex-direction:column;background:#0c151b;border:1px solid #2a5566;border-radius:12px;z-index:47;box-shadow:0 12px 34px rgba(0,0,0,.5);color:#e6f2f7}
+#dripbox.on{display:flex}#dripbox.min .eb{display:none}#dripbox .eh{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#123a48;border-radius:12px 12px 0 0}#dripbox .eh .et{flex:1}#dripbox .eh button{background:none;border:0;color:#fff;font-size:20px;width:32px;height:30px;cursor:pointer}
+#dripbody{overflow:auto;padding:8px 10px 12px}.dr-top select{width:100%;max-width:100%}.dr-pt{margin:4px 0 6px;color:#9fc6d2}.dr-spd{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.dr-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:#0e1f27;border:1px solid #1f3a46;border-radius:9px;padding:6px 8px;margin:5px 0}.dr-row .ct{display:flex;gap:4px;align-items:center}.dr-row .rt{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}.dr-row .dr-n{grid-column:1/-1;color:#9fb8c4}.dr-b{color:#f0b35a}.dr-off{color:#f0b35a;margin:3px 0}
+.dr-add{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.dr-add select{max-width:100%}#drtrend{width:100%;height:110px;display:block;border-radius:8px;margin:6px 0}#drwhy{margin:4px 0 4px 16px;padding:0;line-height:1.4}#drtab{width:100%}
+@media (max-width:640px){#dripbox{left:6px;right:6px;width:auto;top:auto;bottom:6px;max-height:72vh}.dr-row{grid-template-columns:1fr}}
 #defib{position:fixed;right:12px;top:70px;width:min(560px,calc(100vw - 16px));display:none;flex-direction:column;background:linear-gradient(#e9eef3,#cfd8e0);border:3px solid #1f6fb8;border-radius:16px;z-index:47;box-shadow:0 12px 34px rgba(0,0,0,.6);color:#1b2430;font-size:14px}
 #listen{position:fixed;right:12px;top:70px;width:min(540px,calc(100vw - 16px));max-height:calc(100vh - 84px);display:none;flex-direction:column;background:#0c141b;border:2px solid #2b6c8f;border-radius:14px;z-index:46;box-shadow:0 12px 34px rgba(0,0,0,.6);color:#e6edf3;font-size:14px}
 #listen.on{display:flex}#listen.min .eb{display:none}
@@ -311,15 +317,15 @@ body.mon-hide .stagecol .mon{height:auto!important}body.mon-hide .mon canvas,bod
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script src="selglow.js?v=34"></script>
-<script type="module" src="ui.js?v=34"></script>
+<script src="selglow.js?v=35"></script>
+<script type="module" src="ui.js?v=35"></script>
 <script src="nav.js?v=35" defer></script>
-<script src="components.js?v=34" defer></script>
-<script src="partsimg.js?v=34" defer></script>
-<script src="partsreuse.js?v=34" defer></script>
-<script src="organparts.js?v=34" defer></script>
-<script src="qx.js?v=34" defer></script>
-<script src="exampics.js?v=34" defer></script>
-<script src="examx.js?v=34" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=34" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=34" data-sel="#csel,#chsel" defer></script>
-<script src="viewfav.js?v=34" data-sim="heart" defer></script>
+<script src="components.js?v=35" defer></script>
+<script src="partsimg.js?v=35" defer></script>
+<script src="partsreuse.js?v=35" defer></script>
+<script src="organparts.js?v=35" defer></script>
+<script src="qx.js?v=35" defer></script>
+<script src="exampics.js?v=35" defer></script>
+<script src="examx.js?v=35" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=35" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=35" data-sel="#csel,#chsel" defer></script>
+<script src="viewfav.js?v=35" data-sim="heart" defer></script>
 </body></html>

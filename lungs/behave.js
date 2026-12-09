@@ -3,8 +3,8 @@
 // own breathing muscles in phys.js (Sx.bx), so the waveforms, alarms, blood gas and vital signs come out of the model.
 // Each has a cause, and only the right fix makes it settle: analgesia for pain, sedation for agitation, a bigger or
 // longer breath for air hunger, a less sensitive trigger for auto-triggering, a matched minute ventilation for acidosis.
-import {Sx, onVent, pbw, BX0} from './phys.js?v=19';
-import {setDrip, giveBolus, DRIPS} from './drips.js?v=19';
+import {Sx, onVent, pbw, BX0} from './phys.js?v=22';
+import {setDrip, giveBolus, DRIPS} from './drips.js?v=22';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
