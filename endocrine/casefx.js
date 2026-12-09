@@ -1,4 +1,4 @@
-import {FX3} from './cases3.js?v=13';
+import {FX3} from './cases3.js?v=17';
 // Case views: what each case changes on the model beyond the gland itself, what to isolate, and the labels that point
 // at each finding. Merged into the case's state (st) when it loads. hl = other structures the disease reaches
 // (outlined in red, labelled from hlLab); lesions = masses on any structure; lab on a mass = its label on the model.

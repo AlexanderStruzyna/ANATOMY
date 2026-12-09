@@ -236,6 +236,7 @@ export function createPlayer(host, scene, opts = {}) {
     gr.addColorStop(0, rgba(lighten(t2, 0.35), 1)); gr.addColorStop(0.6, rgba(t2, 1)); gr.addColorStop(1, rgba(darken(t2, 0.35), 1));
     pathPts(pts); g.fillStyle = gr; g.fill();
     g.save(); pathPts(pts); g.clip(); g.fillStyle = bgTex('c' + c.tint, '#5a3a50', '#ffffff'); g.globalAlpha = 0.9 - gone * 0.8; g.fill(); g.restore();
+    g.save(); pathPts(pts); g.clip(); pathPts(pts); g.strokeStyle = 'rgba(70,30,60,.22)'; g.lineWidth = 34; g.stroke(); g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 60; g.beginPath(); g.ellipse(c.cx - c.rx * 0.2, c.cy - c.ry * 0.25, c.rx * 0.55, c.ry * 0.45, -0.3, 0, Math.PI * 2); g.stroke(); g.restore();
     g.globalAlpha = 1 - gone * 0.8;
     // membrane: a bright band with two leaflets of lipid heads
     g.lineJoin = 'round'; pathPts(pts); g.strokeStyle = 'rgba(255,220,170,.35)'; g.lineWidth = 11; g.stroke();
@@ -281,7 +282,7 @@ export function createPlayer(host, scene, opts = {}) {
     g.restore();
   }
   function drawProt(p) {
-    const F = P.F, st = p.state ? p.state(F) : 1, [x, y, nrm] = p.c.at(p.deg, 0, P.t * 0.6 + p.c.seed); const ang = nrm;
+    const F = P.F, st = typeof p.state === 'function' ? p.state(F) : (p.state ?? 1), [x, y, nrm] = p.c.at(p.deg, 0, P.t * 0.6 + p.c.seed); const ang = nrm;
     g.save(); g.translate(x, y); g.rotate(ang);
     const col = p.col || '#7fd3ff', cc = hex2(col);
     const box = (u, v, w, h, fill) => { g.fillStyle = fill; g.beginPath(); g.roundRect(u - w / 2, v - h / 2, w, h, Math.min(w, h) * 0.45); g.fill(); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1; g.stroke(); };
@@ -365,8 +366,9 @@ export function createPlayer(host, scene, opts = {}) {
   function drawDrugBadge() {
     const d = P.drug && scene.drugs[P.drug]; if (!d || !d.at) return;
     const [sx, sy] = toS(d.at[0], d.at[1]); const pulse = 1 + 0.08 * Math.sin(P.t * 5);
-    g.save(); g.translate(sx, sy - 34); g.scale(pulse, pulse);
     const bad = d.mark === 'block', col = bad ? '#ff4d4d' : d.mark === 'harm' ? '#ff9f43' : '#4fcf86';
+    g.strokeStyle = col; g.lineWidth = 3; g.globalAlpha = 0.55 + 0.35 * Math.sin(P.t * 5); g.beginPath(); g.arc(sx, sy, 26 * pulse, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1;
+    g.save(); g.translate(W / 2, 20);
     g.fillStyle = 'rgba(5,10,14,.85)'; g.strokeStyle = col; g.lineWidth = 2; const txt = d.badge || d.n; g.font = '700 12px system-ui,sans-serif'; const tw = g.measureText(txt).width + 26;
     g.beginPath(); g.roundRect(-tw / 2, -12, tw, 24, 12); g.fill(); g.stroke();
     g.fillStyle = col; g.textBaseline = 'middle'; g.fillText((bad ? '✖ ' : d.mark === 'harm' ? '! ' : '+ ') + txt, -tw / 2 + 8, 1); g.restore();
@@ -382,14 +384,14 @@ export function createPlayer(host, scene, opts = {}) {
     for (const c of K.cells) drawCell(c);
     for (const c of K.cells) { if (c.gone && c.gone(P.F) >= 1) continue; g.save(); g.beginPath(); outline(c, P.t * 0.6 + c.seed).forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.clip();
       for (const e of K.ers.filter(e => e.c === c)) drawER(e); for (const G0 of K.golgis.filter(e => e.c === c)) drawGolgi(G0);
-      for (const N of K.nuclei.filter(e => e.c === c)) drawNucleus(N); for (const m of K.mitos.filter(e => e.c === c)) drawMito(m); g.restore(); }
+      for (const N of K.nuclei.filter(e => e.c === c)) drawNucleus(N); for (const m of K.mitoList.filter(e => e.c === c)) drawMito(m); g.restore(); }
     for (const N of K.nuclei.filter(e => !e.c)) drawNucleus(N);
     for (const d of K.draws) d(g, P.F, P.t);
     drawParticles();
     for (const p of K.prots) drawProt(p);
     drawFx();
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawFocus(); drawLabels(); drawDrugBadge(); drawHud();
+    drawFocus(); drawLabels(); drawDrugBadge();
   }
   // ---------- loop ----------
   let last = performance.now(), raf = 0;
@@ -429,14 +431,14 @@ export function createPlayer(host, scene, opts = {}) {
 
 // ---------------- kit used by scenes to build their world ----------------
 function makeKit() {
-  const K = {cells:[], regions:[], vessels:[], nuclei:[], mitos:[], ers:[], golgis:[], prots:[], flows:[], labels:[], taps:[], draws:[]};
+  const K = {cells:[], regions:[], vessels:[], nuclei:[], mitoList:[], ers:[], golgis:[], prots:[], flows:[], labels:[], taps:[], draws:[]};
   K.cell = (o) => { const c = makeCell(o); K.cells.push(c); return c; };
   K.region = (o, col, extra = {}) => { const c = makeCell({...o, smooth:o.smooth ?? false}); K.regions.push({c, col, ...extra}); return c; };
   K.vessel = (pts, w, extra = {}) => { const V = {pts, w, ...extra, cum:[0]}; for (let i = 1; i < pts.length; i++) V.cum.push(V.cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); K.vessels.push(V);
     // red cells streaming through
     K.flows.push({id:'rbc' + K.vessels.length, pts, shape:'rbc', size:w * 0.24, rate:extra.rbc ?? 1.4, speed:extra.v ?? 70, spread:w * 0.28, jit:4, max:30, col:'#c8323a'}); return V; };
   K.nucleus = (c, x, y, rx, ry, extra = {}) => { K.nuclei.push({c, x, y, rx, ry, seed:Math.round(x + y), ...extra}); };
-  K.mitos = (c, list, extra = {}) => { for (const [x, y, a, l] of list) K.mitos.push({c, x, y, a, l:l || 58, ...extra}); };
+  K.mitos = (c, list, extra = {}) => { for (const [x, y, a, l] of list) K.mitoList.push({c, x, y, a, l:l || 58, ...extra}); };
   K.er = (c, x, y, r, a0 = 200, a1 = 340, n = 3, sx = 1) => K.ers.push({c, x, y, r, a0, a1, n, sx});
   K.golgi = (c, x, y, a = 0) => K.golgis.push({c, x, y, a});
   K.prot = (id, c, deg, kind, col, n, extra = {}) => { const p = {id, c, deg, kind, col, n, ...extra}; K.prots.push(p); return p; };
@@ -458,7 +460,7 @@ export function mountScene(host, scene, o = {}) {
       <button class="btn sm go" data-a="play">Play</button><button class="btn sm" data-a="next" aria-label="Next step">&#9654;</button>
       <span class="cacount"></span><span class="caflex"></span>
       <button class="btn sm" data-a="speed" title="Animation speed">1x</button><button class="btn sm" data-a="lab" aria-pressed="true">Labels</button><button class="btn sm" data-a="cam" title="Back to the guided view">Re-centre</button></div>
-    <div class="catap"></div>
+    <div class="cahud"></div><div class="catap"></div>
     <div class="castep"></div>
     <details class="grp caall"${o.compact ? '' : ' open'}><summary>All steps (${scene.steps.length})</summary><ol class="calist">${scene.steps.map((s, i) => `<li><a href="#" data-s="${i}">${esc(s.t)}</a></li>`).join('')}</ol></details>
     ${scene.drugs ? `<h3>Drugs and disease: watch the cell react</h3><div class="cadrugs"><button class="btn sm" data-d="" aria-pressed="true">Normal</button>${Object.entries(scene.drugs).map(([k, d]) => `<button class="btn sm" data-d="${k}" aria-pressed="false">${esc(d.n)}</button>`).join('')}</div><div class="note cadrug"></div>` : ''}
@@ -469,12 +471,17 @@ export function mountScene(host, scene, o = {}) {
   const pl = createPlayer(wrap.querySelector('.castage'), scene, o);
   const $w = s => wrap.querySelector(s);
   const showStep = i => {
-    const s = scene.steps[i]; $w('.castep').innerHTML = `<b>Step ${i + 1} of ${scene.steps.length}. ${esc(s.t)}</b><p>${esc(s.d)}</p>`;
+    const s = scene.steps[i], d = pl.P.drug && scene.drugs[pl.P.drug];
+    $w('.castep').innerHTML = d ? `<b>Now showing: ${esc(d.n)}</b><p>${esc(d.d)}</p><p class="small" style="margin-top:6px">Tap Normal under "Drugs and disease" to go back to the step-by-step story.</p>` : `<b>Step ${i + 1} of ${scene.steps.length}. ${esc(s.t)}</b><p>${esc(s.d)}</p>`;
+    $w('.castep').classList.toggle('drug', !!d);
     $w('.cacount').textContent = `${i + 1} / ${scene.steps.length}`;
     for (const a of wrap.querySelectorAll('.calist a')) a.classList.toggle('on', +a.dataset.s === i);
     $w('[data-a=play]').textContent = pl.P.playing ? 'Pause' : (i === scene.steps.length - 1 ? 'Replay' : 'Play');
   };
   pl.P.onStep = showStep; showStep(0);
+  const hud = $w('.cahud');
+  hud.innerHTML = (scene.hud || []).map((h, i) => `<div><span>${esc(h.n)}<b data-h="${i}"></b></span><i><em data-b="${i}" style="background:${h.col || '#40e8ff'}"></em></i></div>`).join('');
+  const hudT = setInterval(() => { if (!wrap.isConnected) { clearInterval(hudT); return; } (scene.hud || []).forEach((h, i) => { const v = pl.P.hud[h.n] ?? 0; const b = hud.querySelector(`[data-b="${i}"]`), t = hud.querySelector(`[data-h="${i}"]`); if (b) b.style.width = Math.round(v * 100) + '%'; if (t) t.textContent = h.txt ? h.txt(v, pl.P.F) : ''; }); }, 200);
   pl.P.tap = t => { const el = $w('.catap'); el.innerHTML = `<b>${esc(t.n)}</b>: ${esc(t.d)}`; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 9000); };
   const speeds = [0.5, 1, 2];
   wrap.querySelector('.cabar').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
@@ -486,7 +493,7 @@ export function mountScene(host, scene, o = {}) {
   for (const a of wrap.querySelectorAll('.calist a')) a.onclick = e => { e.preventDefault(); pl.setStep(+a.dataset.s, true); };
   const drugNote = k => { const el = $w('.cadrug'); if (!el) return; const d = k && scene.drugs[k]; el.className = 'note cadrug' + (d ? (d.mark === 'block' || d.mark === 'harm' ? ' bad' : ' ok') : '');
     el.innerHTML = d ? `<b>${esc(d.n)}</b>${d.tx ? '' : ''}: ${esc(d.d)}` : ''; };
-  const setDrug = k => { pl.setDrug(k); for (const b of wrap.querySelectorAll('[data-d]')) b.setAttribute('aria-pressed', b.dataset.d === (k || '')); drugNote(k);
+  const setDrug = k => { pl.setDrug(k); showStep(pl.P.step); for (const b of wrap.querySelectorAll('[data-d]')) b.setAttribute('aria-pressed', b.dataset.d === (k || '')); drugNote(k);
     const d = k && scene.drugs[k]; if (d?.step != null) pl.setStep(d.step); };
   for (const b of wrap.querySelectorAll('[data-d]')) b.onclick = () => setDrug(b.dataset.d);
   if (o.drug) setDrug(o.drug);

@@ -297,7 +297,7 @@ SCENES.thyfol = {
     const c = K.cell({cx:500, cy:330, rx:170, ry:210, n:3.2, tint:'#e7c3d3', seed:5, sick:F => F.drug === 'rai' ? 0.85 : F.drug === 'hashi' ? 0.6 : 0});
     K.nucleus(c, 500, 430, 60, 48); K.er(c, 500, 430, 70, 190, 350, 2); K.golgi(c, 470, 320, 0);
     K.mitos(c, [[420, 380, 1.2, 46], [585, 370, 1.4, 46]]);
-    K.prot('tshr', c, 120, 'gpcr', '#7fb8ff', 'TSH receptor', {state:F => F.tsh ? 1 : 0, lig:F => '#7fb8ff', info:'TSH receptor (Gs, cAMP). Drives every step: iodide uptake, thyroglobulin and TPO production, endocytosis and growth. In Graves disease, stimulating antibodies (TSI/TRAb) switch it on without TSH.', hi:F => F.step === 1 || F.drug === 'graves'});
+    K.prot('tshr', c, 120, 'gpcr', '#7fb8ff', 'TSH receptor', {state:F => F.tsh ? 1 : 0, lig:'#7fb8ff', info:'TSH receptor (Gs, cAMP). Drives every step: iodide uptake, thyroglobulin and TPO production, endocytosis and growth. In Graves disease, stimulating antibodies (TSI/TRAb) switch it on without TSH.', hi:F => F.step === 1 || F.drug === 'graves'});
     K.prot('nis', c, 62, 'transporter', '#c77dff', 'NIS (Na/I symporter)', {state:F => F.nis ? 1 : 0.2, info:'Sodium-iodide symporter: carries 2 Na+ with 1 I- into the cell, concentrating iodide 20 to 40 times. Blocked by perchlorate and thiocyanate. Used by radioactive iodine and technetium scans.', hi:F => F.step === 2 || F.drug === 'rai'});
     K.prot('pend', c, 285, 'transporter', '#c77dff', 'Pendrin', {state:F => F.tpo ? 1 : 0.3, info:'Pendrin moves iodide across the apical membrane into the colloid. Pendred syndrome (deafness with goitre) is a pendrin mutation.'});
     K.prot('tpo', c, 258, 'pump', '#ff9f43', 'Thyroid peroxidase', {state:F => F.tpo ? 1 : 0, info:'Thyroid peroxidase (TPO) at the apical surface uses H2O2 from DUOX2 to oxidise iodide, attach it to tyrosines on thyroglobulin (MIT, DIT) and couple them into T4 and T3. Blocked by methimazole and PTU; the target of anti-TPO antibodies.', drugX:F => F.drug === 'mmi' || F.drug === 'ptu', hi:F => F.step === 4});
@@ -692,8 +692,8 @@ SCENES.chrom = {
     K.flow('dr', [[700, -30], m.at(180, 30)], {shape:'drug', col:'#ffffff', size:7, rate:1.6, on:F => F.drug === 'alpha', speed:60, spread:14});
     K.label(162, 106, 'Sympathetic nerve ending (ACh)', {dx:120, dy:-60});
     K.label(300, 330, 'Chromaffin granules: adrenaline, noradrenaline, chromogranin', {dx:-40, dy:150});
-    K.label(...m.at(180, 0), 'Alpha-1', {dx:20, dy:-50});
-    K.label(...m.at(155, 0), 'Beta-2', {dx:-20, dy:50});
+    K.label(...K.at(m, 180, 0), 'Alpha-1', {dx:20, dy:-50});
+    K.label(...K.at(m, 155, 0), 'Beta-2', {dx:-20, dy:50});
     K.label(830, 60, 'Vascular smooth muscle', {region:true});
     K.region_label(565, 600, 'Blood', {});
   },
