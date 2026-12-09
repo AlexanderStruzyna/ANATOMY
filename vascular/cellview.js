@@ -172,7 +172,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cvpan .nar .txd{margin-top:6px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}
 #cvpan .nar .ctx{font-size:12px;color:#9fb3c2;margin-top:6px}
 #cvpan .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3a5566 50%,#3a5566 60%,transparent 60%,transparent 70%,#3a5566 70%,#3a5566 80%,transparent 80%)}
-.cvchip{display:inline-block;margin:4px 4px 2px 0;background:#10202a;color:#e6eef4;border:1px solid #5fd08a;border-radius:14px;padding:3px 10px;font:600 12.5px system-ui,sans-serif;cursor:pointer}
+.cvchip{display:block;width:max-content;max-width:100%;margin:4px 4px 2px 0;background:#10202a;color:#e6eef4;border:1px solid #5fd08a;border-radius:14px;padding:3px 10px;font:600 12.5px system-ui,sans-serif;cursor:pointer}
 .cvchip:hover{background:#173d26}
 .sdock button.cv,.studyrow button.cv{border-color:#5fd08a}.sdock button.cv:hover,.studyrow button.cv:hover{background:#173d26}
 @media(max-width:600px){#cvpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(80vh,640px)!important;height:min(80dvh,640px)!important;resize:none}
@@ -323,12 +323,14 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
       const tx = h.textContent.trim();
       if (h.dataset.cvt === tx) continue;
       h.dataset.cvt = tx;
-      const old = h.parentElement && h.parentElement.querySelector(':scope > .cvchip'); if (old) old.remove();
+      const par = h.parentElement, ps = par && getComputedStyle(par), row = ps && /flex/.test(ps.display) && !/column/.test(ps.flexDirection) && par.children.length > 1;
+      const host = row ? par : h;
+      const old = host.nextElementSibling && host.nextElementSibling.classList.contains('cvchip') ? host.nextElementSibling : null; if (old) old.remove();
       if (!tx || tx.length > 120 || !floating(h)) continue;
       const s = scenes().find(s => s.kw && s.kw.test(tx)); if (!s) continue;
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'cvchip'; c.textContent = '▶ Show me: ' + s.title; c.title = 'Animated close-up at the ' + s.lv.toLowerCase() + ' level';
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'cvchip'; c.textContent = "▶ Show me what's happening"; c.title = s.title + ' (animated, ' + s.lv.toLowerCase() + ' level)';
       c.onclick = e => { e.stopPropagation(); open(s.id); };
-      h.insertAdjacentElement('afterend', c);
+      host.insertAdjacentElement('afterend', c);
     }
   }
   function tick() { addDockBtn(); try { chips(); } catch (e) {} }

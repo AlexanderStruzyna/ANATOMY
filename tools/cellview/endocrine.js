@@ -32,7 +32,7 @@ S.push({id: 'insulin-dka', sim: 'endocrine', lv: 'Cell', title: 'Insulin at the 
     // fat cell + ketones
     if (lack > .05) { G.cell(150, 480, 80, 70, {fill: '#f8e8b0', edge: '#c0a060', nr: .15, nx: .6, seed: 1, alpha: 1}); G.label(150, 480, 'Fat cell releasing fatty acids', 140, 580, {fs: 12, a: lack});
       G.flow(6, 2, u => [230 + u * 400, 480 - u * 30], .3, (x, y) => G.dot(x, y, 5, '#f0e070', 4, lack)); }
-    if (ket > .05) { G.swarm(16, 11, 30, 40, 940, 110, (x, y) => G.ion(x, y, 'K⁻', '#ff8060', 9, ket)); G.label(700, 90, 'Ketone acids in blood', 700, 20, {fs: 13, col: '#ffb090', a: ket}); }
+    if (ket > .05) { G.swarm(16, 11, 30, 40, 940, 110, (x, y) => G.ion(x, y, 'Ket', '#ff8060', 12, ket)); G.label(700, 90, 'Ketone acids in blood', 700, 20, {fs: 13, col: '#ffb090', a: ket}); }
     const bg = Math.round(100 + G.on(2) * 380 * (1 - G.tx * .6)), hco3 = Math.round(24 - ket * 16 + G.tx * 6 * G.on(3)), k = (4.2 + ket * 1.2 - G.tx * .9 * G.on(2)).toFixed(1);
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 450, 225, 130);
     G.text(775, 478, 'Glucose ' + bg + ' mg/dL', {al: 'left', fs: 17, col: bg > 250 ? '#ff6060' : '#5fe08a'}); G.text(775, 508, 'HCO₃⁻ ' + hco3 + '  gap ' + Math.round(10 + ket * 18), {al: 'left', fs: 16, col: hco3 < 18 ? '#ff6060' : '#5fe08a'});
