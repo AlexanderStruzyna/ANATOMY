@@ -34,10 +34,10 @@ function core(S,e,P0,hydro,f,pf,tt){const t=tt==null?S.t:tt;if(e.tc==null||e.tc<
  if(drains(cur)){rate=CSF_MLH*cl((P0-Lm)/8,0,1)*(0.3+0.7*Math.min(1,hydro+0.15));
   if(!up&&Tp.icp>Tc.icp){const Vx=(Tp.icp-Tc.icp)*0.9*(0.5+Math.max(hydro,Tp.hy));rate+=Vx/tau*w*60}
   if(Lc<5){const prevLow=drains(prev)&&effL(prev)<5;od=cl((5-Lc)/6,0,1)*(prevLow?1:smo(0,30,d));rate+=18*od;hy*=1-od}}
- rate=cl(rate,0,60);
+ rate=cl(rate,0,60);const trend=Tc.icp-icp;
  /* SAH: lowering the drain before the aneurysm is secured raises the pressure across its wall */
  if(S.kind==='sah'){const unsec=evT('secure')>t;if(unsec&&drains(cur)&&Lc<10){if(e.lowT==null||e.lowT>t)e.lowT=t}else if(!(drains(cur)&&Lc<10))e.lowT=null}
- return{icp,hy,rate,od,Lc,P0,f,pf}}
+ return{icp,hy,rate,od,Lc,P0,f,pf,trend}}
 
 function fOf(o){return cl(0.25+0.7*(o.hydro||0)+(o.ivh?0.05:0)-0.2*(o.effac||0)-0.25*Math.min(1,(o.shift||0)/0.8),0.08,0.92)}
 
@@ -45,18 +45,20 @@ function fOf(o){return cl(0.25+0.7*(o.hydro||0)+(o.ivh?0.05:0)-0.2*(o.effac||0)-
 if(typeof emState==='function'){const _es=emState;emState=function(t){const S=SC;const e=S&&S.dev&&S.dev.evd;
  if(!S||S.kind!=='emerg'||S.type!=='hyd'||!e||t<e.t)return _es(t);const ev=S.events;S.events=ev.filter(x=>x.type!=='evd');let st;try{st=_es(t)}finally{S.events=ev}
  const hydro=cl((st.vent-1)/0.85,0,1.2);const r=core(S,e,st.icp,hydro,cl(0.25+0.7*hydro,0.08,0.92),false,t);
- st.icp=r.icp;st.vent=1+0.85*r.hy+0.05;st.gcs=Math.round(Math.max(4,15-11*smo(14,40,st.icp)));st.hr=st.icp>32?52:84;st.sbp=st.icp>32?196:142;st.evd=r;return st}}
+ st.icp=r.icp;st.vent=(1+0.85*r.hy+0.05)*(1-0.45*r.od);st.gcs=Math.round(Math.max(4,15-11*smo(14,40,st.icp)));st.hr=st.icp>32?52:84;st.sbp=st.icp>32?196:142;st.evd=r;return st}}
 
 /* ---------- the final mass model wrapper ---------- */
 const _mn=massNow;massNow=function(){const S=SC;if(!S)return _mn();const e=S.dev&&S.dev.evd;
- if(S.kind==='emerg'){const o=Object.assign({},_mn());if(e&&S.t>=e.t&&S.type==='hyd'){const st=emState(S.t);o.icp=st.icp;o.hydro=cl((st.vent-1.05)/0.85,0,1.2);if(st.evd){o.evdRate=st.evd.rate;o.overdrain=st.evd.od;o.evdP0=st.evd.P0}}else if(typeof emState==='function'&&S.type==='hyd'){const st=emState(S.t);o.icp=st.icp;o.hydro=cl((st.vent-1)/0.85,0,1.2)}S._icp=o.icp;return o}
+ if(S.kind==='emerg'){const o=Object.assign({},_mn());if(e&&S.t>=e.t&&S.type==='hyd'){const st=emState(S.t);o.icp=st.icp;o.hydro=cl((st.vent-1.05)/0.85,0,1.2);if(st.evd){o.evdRate=st.evd.rate;o.overdrain=st.evd.od;o.evdP0=st.evd.P0;o.evdTrend=st.evd.trend}}else if(typeof emState==='function'&&S.type==='hyd'){const st=emState(S.t);o.icp=st.icp;o.hydro=cl((st.vent-1)/0.85,0,1.2)}S._icp=o.icp;return o}
  const has=S.events.some(x=>x.type==='evd');if(!e&&!has)return _mn();
  const ev=S.events,dv=S.dev;S.events=ev.filter(x=>x.type!=='evd');S.dev=Object.assign({},dv);delete S.dev.evd;CUR=e;let o;
  try{o=Object.assign({},_mn())}finally{S.events=ev;S.dev=dv;CUR=null}
  if(!e||S.t<e.t){S._icp=o.icp;return o}
  const pf=!!(o.pfMass||(S.kind==='ich'&&/cbl/.test(S.site||''))||(S.kind==='tumor'&&S.type==='pf'));
  const r=core(S,e,o.icp,o.hydro||0,fOf(o),pf);const P0=o.icp;
- o.evdP0=P0;o.icp=r.icp;o.hydro=r.hy;o.overdrain=r.od;o.evdRate=r.rate;o.evdF=r.f;
+ o.evdP0=P0;o.icp=r.icp;o.hydro=r.hy;o.overdrain=r.od;o.evdRate=r.rate;o.evdF=r.f;o.evdTrend=r.trend;
+ /* drained CSF shrinks the ventricles even without hydrocephalus (clamped: they refill) */
+ const drop=drains(cfgOf(e))&&P0>r.icp?cl((P0-r.icp)/Math.max(P0,5),0,1):0;o.evdVK=1-0.3*drop*(1-Math.min(1,r.hy));
  if(r.icp<P0){const sc=cl((r.icp-15)/Math.max(1,P0-15),0,1),k=r.f;const mix=(v,w)=>v*(1-w+w*sc);o.central=mix(o.central||0,k);o.tonsil=mix(o.tonsil||0,k);o.uncal=mix(o.uncal||0,k*0.5);o.effac=mix(o.effac||0,k*0.6);o.duret=cl(((o.central||0)-0.45)/0.4,0,1)}
  if(r.od>0&&pf){const done=Math.min(evT('surg'),evT('resect'))<S.t;if(!done)o.upward=Math.max(o.upward||0,0.75*r.od+0.3)}
  S._icp=o.icp;return o};
@@ -126,4 +128,50 @@ if(typeof clinical==='function'){const _c=clinical;clinical=function(){_c();try{
 
 /* the frame loop only added volume while playing: volume now comes from trackVol */
 try{LASTSIG='?';if(SC){applyMass(false);DIRTY=CLDIRTY=true}}catch(err){}
+})();
+
+/* ===== ventricles follow the drain in every scenario, box can be moved and resized, time can be played forward from the box ===== */
+(function(){
+if(typeof ventApply!=='function'||typeof massNow!=='function')return;
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+let LASTK=1;
+/* extra ventricle scale from the drain. Kinds outside MASSKINDS (SAH) never fed over-drainage to the ventricles, so it is added here. */
+function drainK(){const S=SC;const e=S&&S.dev&&S.dev.evd;if(!e||S.t<e.t||S.kind==='emerg')return 1;let m;try{m=massNow()}catch(err){return 1}
+ let k=m.evdVK||1;if(typeof MASSKINDS!=='undefined'&&!MASSKINDS.has(S.kind))k*=1-0.5*(m.overdrain||0);return k}
+const _va=ventApply;ventApply=function(){const k=drainK();LASTK=k;if(k===1)return _va.apply(this,arguments);const v0=VSC;VSC=v0*k;try{return _va.apply(this,arguments)}finally{VSC=v0}};
+const _am=applyMass;applyMass=function(){const r=_am.apply(this,arguments);try{if(Math.abs(drainK()-LASTK)>0.004)ventApply()}catch(err){}return r};
+
+/* how big the lateral ventricles look right now, and where they are heading */
+function ventWord(){const v=(typeof VENT!=='undefined'?VENT:[]).filter(x=>/lateral ventricle/.test(x.userData.name||''));if(!v.length)return null;const s=v.reduce((a,x)=>a+x.scale.x,0)/v.length;
+ return[s,s>1.25?'enlarged (hydrocephalus)':s>1.08?'slightly enlarged':s>0.9?'normal size':s>0.72?'small':'slit-like (over-drained)']}
+function ventLine(){const S=SC;const e=S&&S.dev&&S.dev.evd;if(!e)return'';const w=ventWord();if(!w)return'';let m;try{m=massNow()}catch(err){return''}const tr=m.evdTrend||0;
+ const dir=tr<-0.6?'<span style="color:#7fe0a0">▼ shrinking as CSF drains</span>':tr>0.6?'<span style="color:#ffc56b">▲ refilling and enlarging</span>':'steady';
+ return`<div id="evdvent" style="margin-top:6px;padding:5px 7px;border-radius:7px;background:#0b141c;border:1px solid #24323f;font-size:12px;line-height:1.35"><b style="color:#5fb8ea">Ventricles</b>: ${w[1]} · ${dir}${PLAY||Math.abs(tr)<=0.6?'':'<br><span style="color:#9fb0c0">Changes take minutes: press ⏩ to watch.</span>'}</div>`}
+if(typeof devSync==='function'){const _ds=devSync;devSync=function(){_ds();try{const ro=document.getElementById('evdro');if(ro&&SC&&SC.dev&&SC.dev.evd&&DEV.evd)ro.insertAdjacentHTML('beforeend',ventLine())}catch(err){}}}
+
+const box=document.getElementById('evdbox');if(!box)return;
+const st=document.createElement('style');st.textContent=`#evdbox{box-sizing:border-box;min-width:180px;min-height:60px;overflow-wrap:anywhere}
+#evdbox>.evdh{display:flex!important;align-items:center;gap:6px;margin:-4px -4px 6px!important;padding:4px;border-radius:7px;cursor:grab;touch-action:none;user-select:none}
+#evdbox>.evdh:hover{background:#ffffff10}#evdbox>.evdh .gr{color:#7f98a8;font-size:14px;letter-spacing:-2px}#evdbox>.evdh .hint{margin-left:auto;font-size:11px;font-weight:400;color:#8fa0b0}
+#evdbox.col>.evdh .hint{display:none}#evdbox label{line-height:1.3;min-width:0}#evdbox input[type=range]{box-sizing:border-box;max-width:100%;margin-left:0;margin-right:0}#evdbox .vb{white-space:nowrap}
+#evdbox .evdrz{position:sticky;bottom:-8px;margin:2px -8px -8px auto;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#4a6577 50%,#4a6577 60%,transparent 60%,transparent 70%,#4a6577 70%,#4a6577 80%,transparent 80%)}
+#evdbox.col .evdrz{display:none!important}
+#evdff{margin-top:6px;width:100%;min-height:32px}`;document.head.appendChild(st);
+const h=box.firstElementChild;h.classList.add('evdh');h.innerHTML='<span class="gr" aria-hidden="true">⠿⠿</span>EVD drain<span class="hint">drag to move · tap to fold</span>';h.title='Drag to move the EVD box. Tap to fold it. Double-click to put it back.';
+/* play 30 minutes forward so the ventricles and ICP can be watched changing */
+const ff=document.createElement('button');ff.className='vb';ff.id='evdff';ff.type='button';ff.textContent='⏩ Watch the next 30 min';ff.title='Plays 30 minutes forward so you can see the ventricles and ICP respond';
+const ro=document.getElementById('evdro');ro.parentNode.insertBefore(ff,ro);
+let anim=0;ff.onclick=()=>{const S=SC;if(!S||!S.dev||!S.dev.evd||anim)return;if(typeof setLayer==='function'&&G.vent&&!G.vent.visible)setLayer('vent',true);const t0=S.t,t1=Math.min(S.tmax,t0+30/S.unitMin);const T0=performance.now(),D=1800;
+ const step=now=>{const u=Math.min(1,(now-T0)/D);setT(t0+(t1-t0)*u);if(typeof devSync==='function')devSync();if(u<1)anim=requestAnimationFrame(step);else{anim=0;DIRTY=CLDIRTY=true}};anim=requestAnimationFrame(step)};
+/* any change to the drain makes sure the ventricles are on screen */
+for(const id of['evdopen','evdlev','evdbed','evdblk']){const el=document.getElementById(id);if(el)el.addEventListener(id==='evdopen'?'click':id==='evdlev'?'input':'change',()=>{try{if(G.vent&&!G.vent.visible)setLayer('vent',true)}catch(err){}})}
+/* resize grip */
+const rz=document.createElement('div');rz.className='evdrz';rz.title='Drag to resize';box.appendChild(rz);
+rz.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=box.getBoundingClientRect(),par=(box.offsetParent||document.body).getBoundingClientRect();const sx=e.clientX,sy=e.clientY;
+ const mv=ev=>{const w=cl(r.width+ev.clientX-sx,180,par.right-r.left-4),hh=cl(r.height+ev.clientY-sy,80,par.bottom-r.top-4);box.style.setProperty('width',w+'px','important');box.style.setProperty('max-height','none','important');box.style.setProperty('height',hh+'px','important');ev.preventDefault()};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+/* move: shared drag helper, header is the handle; double-click the header puts the box and its size back */
+const bind=()=>{if(typeof dragBind!=='function')return setTimeout(bind,300);dragBind(box,h,{reset(){for(const k of['left','top','right','bottom','transform','margin','width','height','max-height'])box.style.removeProperty(k);box.style.display='block'}})};bind();
+/* keep the box inside the 3D view when the window or phone turns */
+addEventListener('resize',()=>{if(!box.dataset.moved)return;const par=box.offsetParent;if(!par)return;const W=par.clientWidth,H=par.clientHeight;const x=parseFloat(box.style.left)||0,y=parseFloat(box.style.top)||0;box.style.setProperty('left',cl(x,0,Math.max(0,W-box.offsetWidth))+'px','important');box.style.setProperty('top',cl(y,0,Math.max(0,H-60))+'px','important')});
 })();

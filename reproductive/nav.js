@@ -225,7 +225,8 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   st.textContent = '#opbtn,#exbtn{display:none!important}' +
     '.sdock{display:flex;gap:6px;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid rgba(120,150,170,.25)}' +
     '.sdock button{flex:1 1 0;min-width:0;min-height:36px;border-radius:9px;background:#10202a;color:#e6eef4;border:1px solid #2bc4e0;' +
-    'font:600 13.5px system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px}' +
+    'font:600 13.5px system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;padding:6px 8px}' +
+    '.sdock{flex-wrap:wrap}.sdock button{flex:1 1 auto;min-width:max-content}' +
     '.sdock button.ex{border-color:#f0b54a}.sdock button:hover{background:#163244}.sdock button.ex:hover{background:#3a2c12}';
   document.head.appendChild(st);
   function make() {
