@@ -26,7 +26,7 @@
     renal: {marks: BODY, vit: '#monbox', vit2: '#labs', travel: false, ownHide: true},   // own travel rail (rail.js) and ✕ Hide vitals
     digestive: {marks: BODY, vit: '#monbox', travel: false},   // own body map (bodymap.js)
     endocrine: {marks: BODY, vit: '#monbox'},
-    'brain-sim': {vit: 'brain', right: 30},   // clear of the brain's Hide panel tab
+    'brain-sim': {vit: 'brain', right: 30, small: true},   // compact bar (Alex 2026-12-10)   // clear of the brain's Hide panel tab
   };
   const cfg = CFG[SIM]; if (!cfg) return;
   const store = {get(k) { try { return localStorage.getItem('bc:' + SIM + ':' + k); } catch (e) { return null; } },
@@ -53,6 +53,14 @@
 #bctrav .bt-now{max-width:64px;text-align:center;font-size:10px;color:#bff3ff;min-height:12px}
 #bctrav.bt-fold .bt-rail,#bctrav.bt-fold .bt-up,#bctrav.bt-fold .bt-dn,#bctrav.bt-fold .bt-now,#bctrav.bt-fold .bt-t{display:none}
 @media (max-width:760px){#bctrav{right:3px;padding:4px 3px}}
+#bctrav.bt-sm{gap:1px;padding:3px 2px;border-radius:11px;font-size:10px}
+#bctrav.bt-sm button{width:20px;height:17px;font-size:10px;border-radius:6px}
+#bctrav.bt-sm .bt-t{font-size:7.5px}
+#bctrav.bt-sm .bt-rail{width:20px}
+#bctrav.bt-sm .bt-rail::before{left:9px;width:2px}
+#bctrav.bt-sm .bt-th{left:3px;width:14px;height:14px;margin-top:-7px;box-shadow:0 0 0 2px rgba(63,240,255,.25),0 1px 3px #000}
+#bctrav.bt-sm .bt-m{right:24px;font-size:10px}
+#bctrav.bt-sm .bt-now{max-width:52px;font-size:9px;min-height:10px}
 .bcv-ctl{position:absolute;top:4px;right:4px;z-index:5;display:flex;gap:4px}
 .bcv-ctl button,#bcvshow{all:unset;cursor:pointer;font:11px/1 system-ui,sans-serif;color:#cfe3ee;background:rgba(10,20,26,.82);border:1px solid rgba(120,160,180,.35);
   border-radius:8px;padding:4px 7px;white-space:nowrap}
@@ -117,7 +125,7 @@ body.bcv-hide #bcvshow{display:block}body.bcv-hide .bcv-ctl{display:none}
       });
       return box.isEmpty() ? [marks[marks.length - 1][0], marks[0][0]] : [box.min.y, box.max.y];
     };
-    const el = document.createElement('div'); el.id = 'bctrav'; if (cfg.right) el.style.right = cfg.right + 'px';
+    const el = document.createElement('div'); el.id = 'bctrav'; if (cfg.right) el.style.right = cfg.right + 'px'; if (cfg.small) el.classList.add('bt-sm');
     el.innerHTML = '<span class="bt-t">Travel</span><button class="bt-up" aria-label="Move up the body" title="Move up">▲</button><div class="bt-rail" role="slider" aria-label="Travel up and down the body" tabindex="0"><div class="bt-th"></div></div><button class="bt-dn" aria-label="Move down the body" title="Move down">▼</button><div class="bt-now"></div><button class="bt-fold" aria-label="Hide the travel bar" title="Hide the travel bar">✕</button>';
     stage.appendChild(el);
     const rail = el.querySelector('.bt-rail'), th = el.querySelector('.bt-th'), now = el.querySelector('.bt-now'), fold = el.querySelector('.bt-fold');
@@ -127,7 +135,7 @@ body.bcv-hide #bcvshow{display:block}body.bcv-hide .bcv-ctl{display:none}
     const saved = sget('trav'); setFold(saved ? saved === '0' : matchMedia('(max-width:760px)').matches);
     let mEls = [];
     const build = () => {
-      rail.style.height = Math.round(Math.max(50, Math.min(300, stage.clientHeight - 125))) + 'px';
+      rail.style.height = Math.round(Math.max(50, Math.min(cfg.small ? 150 : 300, (stage.clientHeight - 125) * (cfg.small ? 0.7 : 1)))) + 'px';
       [lo, hi] = range(); if (!(hi > lo)) { lo = 0; hi = 1; }
       mEls.forEach(m => m.remove()); mEls = [];
       for (const [y, n] of marks) {
