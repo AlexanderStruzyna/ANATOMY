@@ -13,7 +13,7 @@ export const SCENES = {};
 
 // ======================================================================= 1. beta cell
 SCENES.beta = {
-  n:'Beta cell: how glucose makes insulin come out', where:'Pancreatic islet (beta cell)', group:'Glucose', img:['islet', 'islet_ihc'],
+  n:'Beta cell: how glucose makes insulin come out', where:'Pancreatic islet (beta cell)', group:'Glucose', img:['islet_ihc'],
   build(K) {
     K.vessel([[-60, 565], [1060, 565]], 72, {fen:true, rbc:1.2});
     const c = K.cell({cx:500, cy:265, rx:390, ry:198, tint:'#e6d9e6', seed:4,
@@ -233,7 +233,7 @@ SCENES.dka = {
 
 // ======================================================================= 4. alpha cell and glucagon at the liver
 SCENES.alpha = {
-  n:'Glucagon and the liver: rescuing low glucose', where:'Alpha cell and liver cell', group:'Glucose', img:['islet_ihc', 'liver'],
+  n:'Glucagon and the liver: rescuing low glucose', where:'Alpha cell and liver cell', group:'Glucose', img:['islet_ihc'],
   build(K) {
     K.vessel([[395, -60], [395, 690]], 70, {rbc:1.1});
     const a = K.cell({cx:190, cy:300, rx:150, ry:185, tint:'#ecd8c8', seed:2});
@@ -665,7 +665,7 @@ SCENES.adh = {
 
 // ======================================================================= 11. adrenal medulla and blood vessel
 SCENES.chrom = {
-  n:'Adrenal medulla: adrenaline into the blood', where:'Chromaffin cell and vascular smooth muscle', group:'Adrenal', img:['adrenal_med', 'pheo'],
+  n:'Adrenal medulla: adrenaline into the blood', where:'Chromaffin cell and vascular smooth muscle', group:'Adrenal', img:['pheo_hist'],
   build(K) {
     K.vessel([[565, -60], [565, 690]], 70, {rbc:1.4});
     const c = K.cell({cx:280, cy:330, rx:210, ry:210, tint:'#dcd0ec', seed:17, sick:F => F.drug === 'pheo' ? 0.3 : 0});
@@ -790,7 +790,7 @@ SCENES.pth = {
 
 // ======================================================================= 13. hypothalamus to pituitary
 SCENES.pit = {
-  n:'Hypothalamus to pituitary: the portal system and feedback', where:'Hypothalamus, pituitary stalk and anterior pituitary', group:'Pituitary', img:['pituitary', 'hypothal'],
+  n:'Hypothalamus to pituitary: the portal system and feedback', where:'Hypothalamus, pituitary stalk and anterior pituitary', group:'Pituitary', img:['pit_hist', 'pit_em'],
   build(K) {
     K.vessel([[330, -60], [370, 160], [430, 300], [560, 345], [1060, 345]], 60, {rbc:1.1, fen:true});
     K.vessel([[-60, 575], [1060, 575]], 54, {rbc:1});
