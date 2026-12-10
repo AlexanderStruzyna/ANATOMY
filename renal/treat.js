@@ -51,8 +51,9 @@ export function initTreat(UI) {
     g.innerHTML = `<div class="note" style="margin-top:8px"><b>${esc(c.n)}</b> · ${esc(G.L.n)}<br>${esc(c.story)}</div>
       <div class="chbar" title="Stability"><i id="tstab"></i></div><div class="small" id="tstat"></div>
       <div class="txsearch"><input type="search" id="tq" placeholder="Search treatments and tests (e.g. calcium, dialysis, catheter)" aria-label="Search treatments">${G.lvl !== 'easy' ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}</div>
+      <div class="small chhead">Your choices so far (newest first)</div><ul class="chlog" id="tlog"></ul>
       <div class="chips" id="tcat"><button class="btn" data-c="" aria-pressed="true">All</button>${TX_CATS.map(k => `<button class="btn" data-c="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join('')}</div>
-      <div class="txl" id="tlist"></div><ul class="chlog" id="tlog"></ul><div id="tend"></div>
+      <div class="txl" id="tlist"></div><div id="tend"></div>
       <button class="btn sm" id="tfloat" style="margin-top:6px">⧉ Treat in a floating box</button>`;
     $('#tq').oninput = e => { G.q = e.target.value.toLowerCase(); list(); };
     $('#tcat').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; G.cat = b.dataset.c; $('#tcat').querySelectorAll('.btn').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); };
@@ -127,7 +128,7 @@ export function initTreat(UI) {
   // the same controls in a floating, movable box so you can treat while watching the 3D view
   function floatBox() {
     const eb = UI.popup('popT', '🎯 ' + G.c.n);
-    eb.innerHTML = `<div class="small"></div><div class="txsearch"><input type="search" placeholder="Search treatments" aria-label="Search treatments"></div><div class="txl"></div><ul class="chlog"></ul><div class="tend"></div>`;
+    eb.innerHTML = `<div class="small"></div><div class="txsearch"><input type="search" placeholder="Search treatments" aria-label="Search treatments"></div><ul class="chlog"></ul><div class="txl"></div><div class="tend"></div>`;
     const inp = eb.querySelector('input'); inp.value = G.q; inp.oninput = e => { G.q = e.target.value.toLowerCase(); if ($('#tq')) $('#tq').value = e.target.value; refresh(); };
     refresh();
   }
