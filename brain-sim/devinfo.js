@@ -229,10 +229,15 @@ function showModel(id){hideModel();const d=BYID[id];if(!d||!d.d3)return;let v=nu
  let obj=null;if(OWN[d.d3]){const o=OWN[d.d3];if(typeof DEV!=='undefined'&&DEV[o.k]){v=o.v}else{try{o.f();ST.ownKey=o.k;v=o.v}catch(e){console.warn('devinfo',e)}}obj=typeof DEV!=='undefined'?DEV[o.k]:null}
  else if(d.d3==='dhc'){if(typeof SKM!=='undefined'&&SKM.R){SKM.R.visible=false;ST.dhc=true;obj=SKM.R}v={dir:VV(-1,0.35,0.1),see:false}}
  else if(BUILD[d.d3]){const g=new THREE.Group();g.name='devinfo '+id;G.dev.add(g);ST.grp=g;obj=g;try{v=BUILD[d.d3](g)}catch(e){console.warn('devinfo',e)}}
- if(v){const op=+(document.getElementById('op')||{}).value;if(v.see&&!isNaN(op)&&op>0.45){ST.opWas=op;setOpacity(0.4)}
+ if(v){const op=+(document.getElementById('op')||{}).value;if(v.see&&!isNaN(op)&&op>0.3){ST.opWas=op;setOpacity(0.3)}if(v.see&&obj&&(ST.grp===obj||ST.ownKey))xray(obj);
   setTimeout(()=>aim(v,obj),40)}
  ST.shown=id;if(typeof DIRTY!=='undefined')DIRTY=true}
 
+/* ---------- animated cutaways (devscn.js scenes 'dv-<id>' in cellview.js) ---------- */
+const hasCut=id=>!!(window.CellView&&(window.CellScenes||[]).some(s=>s.id==='dv-'+id));
+function openCut(id){if(!hasCut(id))return;if(isPhone()){C.style.display='none';ST.open=false}CellView.open('dv-'+id)}
+/* deep parts (catheter tips, probes, leads) are drawn through the brain so they are never hidden */
+function xray(obj){if(!obj)return;obj.traverse(o=>{if(!o.isMesh||!o.material||o.userData.__xr)return;const m=o.material.clone();m.depthTest=false;m.depthWrite=false;m.transparent=true;m.opacity=Math.min(m.opacity??1,.95);o.material=m;o.renderOrder=60;o.userData.__xr=1})}
 /* ---------- card ---------- */
 const isPhone=()=>innerWidth<=760;
 const toStage=()=>{if(!isPhone())return;const g=document.querySelector('.stage');if(g){const r=g.getBoundingClientRect();if(r.top<-20||r.top>40)scrollBy({top:r.top,behavior:'smooth'})}};
@@ -240,7 +245,7 @@ const css=document.createElement('style');css.textContent=`
 #devc{position:absolute;z-index:42;left:12px;top:90px;width:min(390px,calc(100% - 24px));height:min(560px,calc(100% - 110px));min-width:230px;min-height:120px;resize:both;overflow:auto;background:#0f1a22f4;color:#e6eef3;border:1px solid #2a3a46;border-radius:12px;box-shadow:0 8px 24px #0008;font-size:13px;display:none;overscroll-behavior:contain}
 #devc .dh{position:sticky;top:0;background:#14222c;padding:6px 8px 6px 10px;display:flex;align-items:center;gap:6px;cursor:move;touch-action:none;border-bottom:1px solid #2a3a46;z-index:2}
 #devc .dh b{flex:1;font-size:13.5px;line-height:1.25}#devc button{background:#1d2e3a;color:#e6eef3;border:1px solid #33505f;border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer;font-family:inherit}
-#devc button.go{background:#ffcf3f;color:#2a1d00;border-color:transparent;font-weight:600}#devc button.on{background:#1fb6d6;color:#04151c;border-color:transparent}
+#devc button.cut{background:#1fb6d6;color:#04151c;border-color:transparent;font-weight:700}#devc button.go{background:#ffcf3f;color:#2a1d00;border-color:transparent;font-weight:600}#devc button.on{background:#1fb6d6;color:#04151c;border-color:transparent}
 #devc .db{padding:8px 11px 12px;line-height:1.45}#devc .tl{color:#bfe6f2;margin:0 0 8px}#devc .acts{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
 #devc .k{display:block;color:#8aa3b2;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-top:9px}#devc p{margin:3px 0}
 #devc .no3d{color:#8aa3b2;font-size:12px}#devc .hint{color:#7f98a6;font-size:11.5px;margin-top:12px;border-top:1px solid #22323d;padding-top:7px}
@@ -251,17 +256,18 @@ const css=document.createElement('style');css.textContent=`
 #devsec .dq{width:100%;box-sizing:border-box;margin:8px 0 2px;background:#0a1319;color:#e6eef3;border:1px solid #33505f;border-radius:9px;padding:7px 10px;font-size:14px}
 #devsec .dg{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute,#8aa3b2);margin:10px 2px 4px}
 #devsec .dl{display:flex;flex-direction:column;gap:4px}#devsec .dl button{display:flex;gap:8px;align-items:flex-start;text-align:left;width:100%;background:#13212b;color:#dfe9ef;border:1px solid #26394a;border-radius:9px;padding:7px 9px;cursor:pointer;font:inherit;font-size:13px}
-#devsec .dl button:hover,#devsec .dl button.on{border-color:#1fb6d6;background:#16303c}#devsec .dl button i{font-style:normal;flex:none;width:20px;text-align:center}#devsec .dl button small{display:block;color:#8fa9b7;font-size:11.5px;margin-top:1px}
-#devsec .d3{flex:none;margin-left:auto;font-size:10px;color:#7fe0ff;border:1px solid #2d6378;border-radius:6px;padding:0 4px;align-self:center}`;document.head.appendChild(css);
+#devsec .dl button:hover,#devsec .dl button.on{border-color:#1fb6d6;background:#16303c}#devsec .dl button>span:nth-of-type(1){flex:1}#devsec .dl button i{font-style:normal;flex:none;width:20px;text-align:center}#devsec .dl button small{display:block;color:#8fa9b7;font-size:11.5px;margin-top:1px}
+#devsec .d3{flex:none;margin-left:3px;font-size:10px;color:#7fe0ff;border:1px solid #2d6378;border-radius:6px;padding:0 4px;align-self:center}`;document.head.appendChild(css);
 const C=document.createElement('div');C.id='devc';(document.querySelector('.stage')||document.body).appendChild(C);
 function card(id){const d=BYID[id];if(!d)return;ST.cur=id;const i=D.indexOf(d);const on=ST.shown===id;
  C.innerHTML=`<div class="dh"><span style="font-size:17px">${d.i}</span><b>${e$(d.n)}</b><button data-a="prev" title="Previous device" aria-label="Previous device">◀</button><button data-a="next" title="Next device" aria-label="Next device">▶</button><button data-a="x" title="Close" aria-label="Close">✕</button></div>
- <div class="db"><p class="tl">${e$(d.t)}</p><div class="acts">${d.d3?`<button data-a="show" class="${on?'on':'go'}">${on?'✓ On the model · Hide':'👁 Show on model'}</button>`:`<span class="no3d">${d.id==='ld'||d.id==='vns'||d.id==='sjv'?'Sits outside the head (spine or neck), so it is not on the brain model.':'Shown inside the aneurysm or stroke cases (Scenario tab).'}</span>`}</div>
+ <div class="db"><p class="tl">${e$(d.t)}</p><div class="acts">${hasCut(d.id)?`<button data-a="cut" class="cut">▶ Watch the cutaway</button>`:''}${d.d3?`<button data-a="show" class="${on?'on':'go'}">${on?'✓ On the model · Hide':'👁 Show on model'}</button>`:`<span class="no3d">${d.id==='ld'||d.id==='vns'||d.id==='sjv'?'Sits outside the head (spine or neck), so it is not on the brain model.':'Shown inside the aneurysm or stroke cases (Scenario tab).'}</span>`}</div>
  ${d.s.map(([k,v])=>`<span class="k">${e$(k)}</span><p>${e$(v)}</p>`).join('')}
  <div class="hint">Device ${i+1} of ${D.length}. Learning summary: always follow local protocols and the maker's instructions. Drag the top bar to move; drag the corner (top edge on a phone) to resize.</div></div>`;
  C.style.display='block';C.scrollTop=0;ST.open=true;document.querySelectorAll('#devsec .dl button').forEach(b=>b.classList.toggle('on',b.dataset.dv===id))}
 C.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;const i=D.findIndex(d=>d.id===ST.cur);
  if(a==='x')close();else if(a==='prev'||a==='next'){const n=D[(i+(a==='next'?1:D.length-1))%D.length];if(ST.shown&&n.d3)showModel(n.id);else if(ST.shown)hideModel();card(n.id)}
+ else if(a==='cut'){openCut(ST.cur)}
  else if(a==='show'){const was=ST.shown===ST.cur;was?hideModel():showModel(ST.cur);card(ST.cur);if(!was)toStage()}});
 function close(){C.style.display='none';ST.open=false;hideModel();document.querySelectorAll('#devsec .dl button.on').forEach(b=>b.classList.remove('on'))}
 {let dx=0,dy=0,drag=false,h0=0,y0=0;C.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.dh')||ev.target.closest('button'))return;drag=true;
@@ -273,11 +279,11 @@ function close(){C.style.display='none';ST.open=false;hideModel();document.query
 /* ---------- section in the Anatomy tab ---------- */
 const pe=document.getElementById('p-explore');
 if(pe){const sec=document.createElement('details');sec.id='devsec';
- sec.innerHTML=`<summary><span style="font-size:19px">🧰</span><span>Brain devices<small>${D.length} drains, monitors, shunts and implants, with info cards</small></span><span class="ar">▶</span></summary>
+ sec.innerHTML=`<summary><span style="font-size:19px">🧰</span><span>Brain devices<small>${D.length} drains, monitors, shunts and implants: info cards, animated cutaways, 3D</small></span><span class="ar">▶</span></summary>
  <input class="dq" type="search" placeholder="Filter: shunt, oxygen, EEG, coil…" autocomplete="off" aria-label="Filter brain devices"><div class="dlw"></div>`;
  const list=()=>{const q=sec.querySelector('.dq').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let h='';
   for(const[g,gn]of GR){const it=D.filter(d=>d.g===g&&q.every(w=>(d.n+' '+d.t+' '+d.s.map(s=>s[1]).join(' ')).toLowerCase().includes(w)));if(!it.length)continue;
-   h+=`<div class="dg">${e$(gn)}</div><div class="dl">`+it.map(d=>`<button type="button" data-dv="${d.id}" class="${ST.cur===d.id&&ST.open?'on':''}"><i>${d.i}</i><span>${e$(d.n)}<small>${e$(d.t)}</small></span>${d.d3?'<span class="d3" title="Can be shown on the 3D model">3D</span>':''}</button>`).join('')+'</div>'}
+   h+=`<div class="dg">${e$(gn)}</div><div class="dl">`+it.map(d=>`<button type="button" data-dv="${d.id}" class="${ST.cur===d.id&&ST.open?'on':''}"><i>${d.i}</i><span>${e$(d.n)}<small>${e$(d.t)}</small></span><span class="d3" title="Animated cutaway">▶</span>${d.d3?'<span class="d3" title="Can be shown on the 3D model">3D</span>':''}</button>`).join('')+'</div>'}
   sec.querySelector('.dlw').innerHTML=h||'<p class="note">Nothing matches.</p>'};
  sec.querySelector('.dq').oninput=list;list();
  sec.addEventListener('click',ev=>{const b=ev.target.closest('.dl button');if(!b)return;const id=b.dataset.dv;if(BYID[id].d3)showModel(id);else hideModel();card(id);if(BYID[id].d3)toStage()});
