@@ -5,7 +5,7 @@
 (function () {
   var KEY = 'appIcon', ICONS = [{id: 'brain', n: 'Brain'}, {id: 'heart', n: 'Heart'}];
   var st = document.createElement('style');
-  st.textContent = '#gearbtn{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:55;width:42px;height:42px;border-radius:50%;background:#12202b;border:1px solid #3a5a70;color:#e6eef3;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}' +
+  st.textContent = '#gearbtn{width:32px;height:32px;padding:0;border-radius:50%;background:#12202b;border:1px solid #3a5a70;color:#e6eef3;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}#gearbtn:hover{background:#18303f}' +
     '#setbg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
     '#setbox{width:min(420px,100%);background:#0f171f;border:1px solid #2a4252;border-radius:16px;padding:18px 18px 16px;color:#e6eef3;box-shadow:0 14px 40px rgba(0,0,0,.6)}' +
     '#setbox h2{margin:0 0 14px;font-size:20px;display:flex;justify-content:space-between;align-items:center}' +
@@ -13,10 +13,10 @@
     '#setbox h3{margin:0 0 10px;font-size:14px;color:#9fb3c2;font-weight:600;text-transform:uppercase;letter-spacing:.04em}' +
     '.icrow{display:flex;gap:14px}.icopt{flex:1;background:#12202b;border:2px solid #22384a;border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:#e6eef3;font:600 15px system-ui,-apple-system,sans-serif}' +
     '.icopt img{width:84px;height:84px;border-radius:19px;display:block;margin:0 auto 8px}.icopt[aria-pressed="true"]{border-color:#2bc4e0;background:#10262f}' +
-    '#icnote{margin:12px 0 0;font-size:13px;color:#7f97a8;min-height:1em}main{padding-top:44px}';
+    '#icnote{margin:12px 0 0;font-size:13px;color:#7f97a8;min-height:1em}';
   document.head.appendChild(st);
   var g = document.createElement('button'); g.id = 'gearbtn'; g.textContent = '⚙️'; g.setAttribute('aria-label', 'Settings'); g.title = 'Settings';
-  document.body.appendChild(g);
+  var lg = document.getElementById('legal'); if (lg) lg.insertBefore(g, lg.firstChild); else { g.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:55'; document.body.appendChild(g); }
   function cur() { try { return localStorage.getItem(KEY) || 'brain'; } catch (e) { return 'brain'; } }
   function setIcon(id) {
     try { localStorage.setItem(KEY, id); } catch (e) {}
