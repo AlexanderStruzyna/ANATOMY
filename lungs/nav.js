@@ -168,6 +168,18 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+// text always fits its box: long button labels, headings and list items wrap inside narrow or resized panels instead of spilling out or being cut off
+(function () {
+  if (document.getElementById('fitcss')) return;
+  var st = document.createElement('style'); st.id = 'fitcss';
+  st.textContent = 'aside .btn,aside button:not(.tab):not([role=tab]){white-space:normal;overflow-wrap:break-word;max-width:100%}' +
+    'aside li,aside p,aside h2,aside h3,aside h4,aside td,aside th,aside label,aside summary{overflow-wrap:break-word}' +
+    'details.grp summary{flex-wrap:wrap}details.grp summary>*{min-width:0}' +
+    'aside .tabs{overflow-x:auto;scrollbar-width:none}aside .tabs::-webkit-scrollbar{display:none}aside .tabs>button,aside .tabs>.tab{flex:1 0 auto;white-space:nowrap}' +
+    '#expanel .hd b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}';
+  (document.head || document.documentElement).appendChild(st);
+})();
+
 // offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
 (function () {
   if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
