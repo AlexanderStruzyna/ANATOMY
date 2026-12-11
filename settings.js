@@ -1,0 +1,47 @@
+/* Home page ⚙️ Settings: app icon choice (Brain / Heart). Kept simple so more settings can be added later.
+   In the iOS app, the native side should handle the message and call
+   UIApplication.shared.setAlternateIconName(name == "brain" ? nil : "Heart").
+   Supported bridges: window.webkit.messageHandlers.setAppIcon (WKWebView) or Capacitor Plugins.AppIcon. */
+(function () {
+  var KEY = 'appIcon', ICONS = [{id: 'brain', n: 'Brain'}, {id: 'heart', n: 'Heart'}];
+  var st = document.createElement('style');
+  st.textContent = '#gearbtn{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:55;width:42px;height:42px;border-radius:50%;background:#12202b;border:1px solid #3a5a70;color:#e6eef3;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}' +
+    '#setbg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '#setbox{width:min(420px,100%);background:#0f171f;border:1px solid #2a4252;border-radius:16px;padding:18px 18px 16px;color:#e6eef3;box-shadow:0 14px 40px rgba(0,0,0,.6)}' +
+    '#setbox h2{margin:0 0 14px;font-size:20px;display:flex;justify-content:space-between;align-items:center}' +
+    '#setbox h2 button{background:none;border:0;color:#9fb3c2;font-size:24px;cursor:pointer;padding:0 4px}' +
+    '#setbox h3{margin:0 0 10px;font-size:14px;color:#9fb3c2;font-weight:600;text-transform:uppercase;letter-spacing:.04em}' +
+    '.icrow{display:flex;gap:14px}.icopt{flex:1;background:#12202b;border:2px solid #22384a;border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:#e6eef3;font:600 15px system-ui,-apple-system,sans-serif}' +
+    '.icopt img{width:84px;height:84px;border-radius:19px;display:block;margin:0 auto 8px}.icopt[aria-pressed="true"]{border-color:#2bc4e0;background:#10262f}' +
+    '#icnote{margin:12px 0 0;font-size:13px;color:#7f97a8;min-height:1em}main{padding-top:44px}';
+  document.head.appendChild(st);
+  var g = document.createElement('button'); g.id = 'gearbtn'; g.textContent = '⚙️'; g.setAttribute('aria-label', 'Settings'); g.title = 'Settings';
+  document.body.appendChild(g);
+  function cur() { try { return localStorage.getItem(KEY) || 'brain'; } catch (e) { return 'brain'; } }
+  function setIcon(id) {
+    try { localStorage.setItem(KEY, id); } catch (e) {}
+    var w = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.setAppIcon;
+    var cap = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppIcon;
+    if (w) { w.postMessage(id); return 'App icon changed.'; }
+    if (cap && cap.change) { cap.change({name: id === 'brain' ? null : id, suppressNotification: false}); return 'App icon changed.'; }
+    return 'Saved. The home screen icon changes in the iPhone and iPad app.';
+  }
+  function open() {
+    var bg = document.createElement('div'); bg.id = 'setbg';
+    bg.innerHTML = '<div id="setbox" role="dialog" aria-label="Settings"><h2>Settings <button aria-label="Close">×</button></h2>' +
+      '<h3>App icon</h3><div class="icrow">' + ICONS.map(function (i) {
+        return '<button class="icopt" data-id="' + i.id + '" aria-pressed="' + (cur() === i.id) + '"><img src="app-icons/' + i.id + '-180.png" alt="">' + i.n + '</button>';
+      }).join('') + '</div><p id="icnote"></p></div>';
+    document.body.appendChild(bg);
+    function close() { bg.remove(); }
+    bg.onclick = function (e) { if (e.target === bg) close(); };
+    bg.querySelector('h2 button').onclick = close;
+    bg.querySelectorAll('.icopt').forEach(function (b) {
+      b.onclick = function () {
+        bg.querySelectorAll('.icopt').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        bg.querySelector('#icnote').textContent = setIcon(b.dataset.id);
+      };
+    });
+  }
+  g.onclick = open;
+})();
