@@ -319,7 +319,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   function floating(el) { for (let p = el; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === 'fixed' || ps === 'absolute') return true; } return false; }
   function chips() {
     for (const h of document.querySelectorAll(HEADS)) {
-      if (h.closest('#cvpan,#oppanel,#exam-x,.sdock,.studyrow,select') || !h.offsetParent) continue;
+      if (h.closest('#cvpan,#oppanel,#exam-x,#expanel,.sdock,.studyrow,select') || !h.offsetParent) continue;
       const tx = h.textContent.trim();
       if (h.dataset.cvt === tx) continue;
       h.dataset.cvt = tx;

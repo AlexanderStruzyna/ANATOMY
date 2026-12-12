@@ -46,7 +46,14 @@
     // pinned in the header's top right corner, with the header's text kept clear of it
     nav.classList.add('inl'); host.appendChild(nav);
     const cs = getComputedStyle(host); if (cs.position === 'static') host.style.position = 'relative';
-    const pr = parseFloat(cs.paddingRight) || 0, fit = () => { nav.style.right = pr + 'px'; nav.style.top = (parseFloat(cs.paddingTop) || 0) + 'px'; host.style.paddingRight = (pr + nav.offsetWidth + 12) + 'px'; };
+    // the gap on the right matches the header's left padding (some pages kept an old 150 px reserve on the right, which squeezed the title on phones)
+    // only the lines beside the button make room for it, so the description below the title can use the full width on phones
+    const kids = () => [...host.children].flatMap(k => k === nav ? [] : (k.tagName === 'DIV' && k.querySelector('h1') ? [...k.children] : [k]));
+    const fit = () => { const pr = parseFloat(cs.paddingLeft) || 0; nav.style.right = pr + 'px'; nav.style.top = (parseFloat(cs.paddingTop) || 0) + 'px';
+      host.style.paddingRight = pr + 'px'; const ks = kids(); ks.forEach(k => { k.style.maxWidth = ''; k.style.paddingRight = ''; });
+      const nr = nav.getBoundingClientRect();
+      for (let pass = 0; pass < 3; pass++) for (const k of ks) { if (k.style.maxWidth) continue; const r = k.getBoundingClientRect(); if (r.top < nr.bottom + 2 && r.bottom > nr.top - 2 && r.right > nr.left - 12) { k.style.maxWidth = Math.max(80, Math.floor(nr.left - 12 - r.left)) + 'px'; k.style.paddingRight = '0'; } }
+      if (!ks.length) host.style.paddingRight = (pr + nav.offsetWidth + 12) + 'px'; };
     fit(); addEventListener('resize', () => { host.style.paddingRight = ''; fit(); });
   }
   else if (host) { nav.classList.add('inl', 'left'); host.appendChild(nav); }
@@ -153,7 +160,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
     const r = aside.getBoundingClientRect(), vis = !aside.querySelector('.agrip') && r.width > 120 && r.height > 120 && getComputedStyle(aside).display !== 'none' && cols() === 2 && innerWidth > 760;
     if (!vis) { g.style.display = 'none'; return; }
     const top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight);
-    Object.assign(g.style, {display:'flex', left:(r.left - 13) + 'px', top:top + 'px', height:Math.max(40, bot - top) + 'px'});
+    Object.assign(g.style, {display:'flex', left:(r.left - 7) + 'px', top:top + 'px', height:Math.max(40, bot - top) + 'px'});
   };
   const init = () => { if (!document.body) return setTimeout(init, 100); document.body.appendChild(g);
     aside = find(); if (aside) { grid = aside.parentElement; const s = +localStorage.getItem(key); if (s > 200 && cols() === 2 && innerWidth > 760) apply(Math.min(s, innerWidth * 0.65)); }
@@ -168,6 +175,29 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+// on computers the main grid (3D view + side panel) fits the window height exactly: some pages assumed a shorter title bar,
+// which pushed the view buttons or the bottom of the panel just below the window edge
+(() => {
+  if (window.__fitWrap) return; window.__fitWrap = 1;
+  const rule = document.createElement('style'); rule.id = 'fitwrap';
+  const find = () => { for (const a of document.querySelectorAll('aside')) { const p = a.parentElement; if (p && getComputedStyle(p).display === 'grid' && p.lastElementChild === a) return p; } return null; };
+  let last = '';
+  const fit = () => {
+    const g = find(); if (!g || innerWidth <= 960) { if (last) { rule.textContent = ''; last = ''; } return; }
+    if (!rule.isConnected) document.head.appendChild(rule);
+    g.classList.remove('__fitw'); const r = g.getBoundingClientRect(), top = r.top + scrollY, H = innerHeight;
+    // only grids meant to fill the window (their height is close to it) and that spill past the bottom
+    if (r.height < H * 0.6 || r.height > H + 40 || top + r.height <= H + 1 || top > H * 0.4) { return; }
+    const h = Math.max(480, Math.floor(H - top - 8)); const css = `@media (min-width:961px){.__fitw{height:${h}px!important;min-height:0!important}}`;
+    if (css !== last) { rule.textContent = css; last = css; }
+    g.classList.add('__fitw'); if (Math.abs(r.height - h) > 2) dispatchEvent(new Event('resize'));
+  };
+  let t = 0; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  addEventListener('resize', e => { if (e.isTrusted) later(); });
+  const go = () => { fit(); setTimeout(fit, 800); setTimeout(fit, 2500); setInterval(() => { if (!document.hidden) fit(); }, 3000); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
 // text always fits its box: long button labels, headings and list items wrap inside narrow or resized panels instead of spilling out or being cut off
 (function () {
   if (document.getElementById('fitcss')) return;
@@ -175,7 +205,8 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   st.textContent = 'aside .btn,aside button:not(.tab):not([role=tab]){white-space:normal;overflow-wrap:break-word;max-width:100%}' +
     'aside li,aside p,aside h2,aside h3,aside h4,aside td,aside th,aside label,aside summary{overflow-wrap:break-word}' +
     'details.grp summary{flex-wrap:wrap}details.grp summary>*{min-width:0}' +
-    'aside .tabs{overflow-x:auto;scrollbar-width:none}aside .tabs::-webkit-scrollbar{display:none}aside .tabs>button,aside .tabs>.tab{flex:1 0 auto;white-space:nowrap}' +
+    'aside .tabs{flex-wrap:wrap;overflow-x:visible;row-gap:0}aside .tabs>button,aside .tabs>.tab{flex:1 0 auto;white-space:nowrap}' +  // tabs wrap to a second row rather than hiding off the edge
+
     '#expanel .hd b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}';
   (document.head || document.documentElement).appendChild(st);
 })();

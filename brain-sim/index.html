@@ -35,7 +35,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .tline input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .play{width:44px;height:44px;border-radius:50%;border:1px solid #2e3a47;background:#16202b;color:#fff;cursor:pointer;font-size:16px}
 .play:hover{border-color:var(--acc)}
-.tline select{background:#16202b;border:1px solid #2e3a47;border-radius:8px;padding:6px;min-height:36px}
+.tline select:empty{display:none}.tline select{background:#16202b;border:1px solid #2e3a47;border-radius:8px;padding:6px;min-height:36px}
 .ivs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
 .iv{background:#17222d;border:1px solid #2e3a47;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px;color:#e6ebf1}
 .iv:hover{border-color:var(--acc)}.iv.done{background:#123a2c;border-color:#2c8a63}
@@ -3318,7 +3318,7 @@ setInterval(dragScan,400);dragScan();
    3. Only the main view buttons and the first few treatments show; the rest sit behind "More" toggles. */
 (()=>{const st=document.createElement('style');st.textContent=`
 body.pcol .app{grid-template-columns:minmax(0,1fr) 0!important}body.pcol .panel{display:none!important}
-#pnlTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:7;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-right:0;border-radius:10px 0 0 10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
+#pnlTab{position:absolute;right:7px;top:26%;transform:translateY(-50%);z-index:7;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-radius:10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
 #pnlTab:hover{background:#1b3442}@media(max-width:960px){#pnlTab{display:none}}
 #views.vless .xm:not(.on){display:none!important}
 #ivs.iless .iv.xm:not(.on):not(.done):not(.act){display:none!important}
@@ -4006,14 +4006,14 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=15" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=16" defer></script>
 <script type="text/x-brainwait" src="components.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../organparts.js?v=1" defer></script>
 <script type="text/x-brainwait" src="qx.js?v=2" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=1" defer></script>
-<script type="text/x-brainwait" src="cellscn.js?v=2" defer></script><script type="text/x-brainwait" src="../cellview.js?v=2" defer></script>
+<script type="text/x-brainwait" src="cellscn.js?v=2" defer></script><script type="text/x-brainwait" src="../cellview.js?v=3" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=1" data-sim="brain-sim" data-name="Brain" data-banks="@brain" defer></script><script type="text/x-brainwait" src="../txfind.js?v=2" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=1" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=1" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=3" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
@@ -4030,8 +4030,9 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="casedeep.js?v=1" defer></script>
 <script type="text/x-brainwait" src="qzcount.js?v=1" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="../bodyctl.js?v=2" data-sim="brain-sim" defer></script>
+<script type="text/x-brainwait" src="../bodyctl.js?v=3" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="txclear.js?v=1" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=1" defer></script>
 <script type="text/x-brainwait" src="devinfo.js?v=2" defer></script>
+<script type="text/x-brainwait" src="layoutfix.js?v=2" defer></script>
 </body></html>
