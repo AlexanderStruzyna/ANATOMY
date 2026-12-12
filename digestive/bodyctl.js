@@ -61,7 +61,7 @@
 #bctrav.bt-sm .bt-th{left:3px;width:14px;height:14px;margin-top:-7px;box-shadow:0 0 0 2px rgba(63,240,255,.25),0 1px 3px #000}
 #bctrav.bt-sm .bt-m{right:24px;font-size:10px}
 #bctrav.bt-sm .bt-now{max-width:52px;font-size:9px;min-height:10px}
-.bcv-ctl{position:absolute;top:4px;right:4px;z-index:5;display:flex;gap:4px}
+.bcv-ctl{position:absolute;top:4px;right:4px;z-index:5;display:flex;gap:4px}.bcv-ctl.bcv-up{top:auto;bottom:calc(100% + 3px)}.bcv-ctl.bcv-row{position:static;justify-content:flex-end;align-self:flex-end;margin:0 4px 3px auto;width:max-content}
 .bcv-ctl button,#bcvshow{all:unset;cursor:pointer;font:11px/1 system-ui,sans-serif;color:#cfe3ee;background:rgba(10,20,26,.82);border:1px solid rgba(120,160,180,.35);
   border-radius:8px;padding:4px 7px;white-space:nowrap}
 .bcv-ctl button:hover,#bcvshow:hover{border-color:#2bc4e0;color:#fff}
@@ -130,12 +130,32 @@ body.bcv-hide #bcvshow{display:block}body.bcv-hide .bcv-ctl{display:none}
     stage.appendChild(el);
     const rail = el.querySelector('.bt-rail'), th = el.querySelector('.bt-th'), now = el.querySelector('.bt-now'), fold = el.querySelector('.bt-fold');
     const setFold = f => { el.classList.toggle('bt-fold', f); fold.textContent = f ? '↕' : '✕'; fold.setAttribute('aria-label', f ? 'Show the travel bar' : 'Hide the travel bar'); fold.title = f ? 'Travel up and down the body' : 'Hide the travel bar'; sset('trav', f ? '0' : '1'); };
-    fold.onclick = () => setFold(!el.classList.contains('bt-fold'));
+    fold.onclick = () => { setFold(!el.classList.contains('bt-fold')); try { build(); } catch (e) {} };
     // on phones start folded so it never covers the model; desktop starts open
     const saved = sget('trav'); setFold(saved ? saved === '0' : matchMedia('(max-width:760px)').matches);
     let mEls = [];
+    // keep the bar off the stage's own buttons (Enlarge, Hide panel tabs): slide it left of a thin edge tab, shorten it above corner buttons
+    const baseRight = cfg.right || 0;
+    const fit = () => {
+      const folded = el.classList.contains('bt-fold');
+      const sr = stage.getBoundingClientRect();
+      const obs = [...stage.querySelectorAll('button,select,input,.btn')].filter(o => !el.contains(o) && o.offsetParent !== null && getComputedStyle(o).visibility !== 'hidden')
+        .map(o => o.getBoundingClientRect()).filter(r => r.width > 4 && r.height > 4 && r.right > sr.right - 140);
+      const over = (a, b) => a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
+      el.style.right = (baseRight || (innerWidth <= 760 ? 3 : 6)) + 'px';
+      let r = el.getBoundingClientRect();
+      // narrow controls hugging the right edge (Hide panel tab, zoom/move column): slide the bar to their left
+      const side = obs.filter(o => o.width < 60 && o.right > sr.right - 70 && o.top < r.bottom && o.bottom > r.top);
+      if (side.some(o => over(o, {left: r.left - 2, right: r.right, top: r.top, bottom: r.bottom}))) { const L = Math.min(...side.map(o => o.left)); el.style.right = Math.round(sr.right - L + 4) + 'px'; r = el.getBoundingClientRect(); }
+      if (folded) return;
+      for (let i = 0; i < 14; i++) {
+        r = el.getBoundingClientRect(); const hit = obs.filter(o => over(o, r)); if (!hit.length) break;
+        const h = parseFloat(rail.style.height) || 200; if (h <= 50) break; rail.style.height = Math.max(50, h - 20) + 'px';
+      }
+    };
     const build = () => {
       rail.style.height = Math.round(Math.max(50, Math.min(cfg.small ? 150 : 300, (stage.clientHeight - 125) * (cfg.small ? 0.7 : 1)))) + 'px';
+      fit();
       [lo, hi] = range(); if (!(hi > lo)) { lo = 0; hi = 1; }
       mEls.forEach(m => m.remove()); mEls = [];
       for (const [y, n] of marks) {
@@ -303,6 +323,33 @@ ${S}{position:relative}`;
       if (!sh) { sh = document.createElement('button'); sh.id = 'bcvshow'; sh.textContent = '▴ Vitals'; sh.title = 'Show the vitals again'; sh.onclick = () => set('norm');
         const host = document.querySelector('#stage') || (window.__simC && window.__simC.get && window.__simC.get().renderer && window.__simC.get().renderer.domElement.parentElement) || document.body; host.appendChild(sh); }
       set(sget('vit') || 'norm');
+      const c = SIM === 'musculoskeletal' ? null : box.querySelector('.bcv-ctl');
+      if (c && !c.dataset.placed) { c.dataset.placed = '1'; const go = () => placeCtl(box, c); setTimeout(go, 400); setTimeout(go, 2000); addEventListener('resize', () => setTimeout(go, 150)); setInterval(() => { if (!document.hidden) go(); }, 3000); }
+    };
+    // the Bigger / Hide buttons must not sit on top of a vital sign: try just above the monitor, else give the monitor a strip at the top
+    const over = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
+    const placeCtl = (box, c) => {
+      if (!box.isConnected || box.offsetParent === null || c.dataset.moved) return;
+      const was = c.classList.contains('bcv-up');
+      c.classList.remove('bcv-up');
+      const scope = (box.parentElement && box.parentElement.parentElement) || box, leaves = () => [...scope.querySelectorAll('*')].filter(e => !c.contains(e) && e.childElementCount === 0 && (e.textContent || '').trim() && e.offsetParent !== null).map(e => e.getBoundingClientRect());
+      const hits = () => { const r = c.getBoundingClientRect(); return leaves().some(l => over(l, r)) || [...box.querySelectorAll('canvas')].some(k => k.offsetParent !== null && over(k.getBoundingClientRect(), r)); };
+      const btns = () => [...document.querySelectorAll('button,select,input,a')].filter(b => !c.contains(b) && b.offsetParent !== null).map(b => b.getBoundingClientRect());
+      if (hits()) {
+        c.classList.add('bcv-up');
+        const r = c.getBoundingClientRect();
+        const shown = [...c.children].every(b => { const q = b.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t && b.contains(t); });
+        if (!shown || r.top < 0 || btns().some(b => over(b, r))) {
+          c.classList.remove('bcv-up');
+          // the monitor draws its numbers edge to edge: put the buttons at the right end of the row above it (the view buttons), or in a slim row of their own
+          const prev = box.previousElementSibling, ps = prev && getComputedStyle(prev);
+          c.dataset.moved = '1'; c.classList.add('bcv-row');
+          if (prev && /flex/.test(ps.display) && prev.querySelector('button')) { const pr = prev.getBoundingClientRect(), used = Math.max(...[...prev.children].map(k => k.getBoundingClientRect().right)); if (pr.right - used > 130) { prev.appendChild(c); c.style.marginLeft = 'auto'; } else box.before(c); }
+          else box.before(c);
+          window.dispatchEvent(new Event('resize')); return;
+        }
+      }
+      if (was !== c.classList.contains('bcv-up')) window.dispatchEvent(new Event('resize'));
     };
     if (document.readyState === 'loading') addEventListener('DOMContentLoaded', attach); else attach();
   }

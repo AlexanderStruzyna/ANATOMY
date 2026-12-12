@@ -53,6 +53,16 @@ export function initRail(stage) {
   const compact = localStorage.getItem('renal.railList') === '0' || (innerWidth < 640 && localStorage.getItem('renal.railList') == null);
   el.classList.toggle('nolist', compact);
   el.querySelector('.rt').onclick = () => { const v = el.classList.toggle('nolist'); localStorage.setItem('renal.railList', v ? '0' : '1'); };
+  // short window: tighten the list, then keep it clear of the Full view button at the bottom right
+  const fitRail = () => {
+    el.classList.remove('tight'); el.style.top = ''; const big = document.getElementById('bbig'), sr = stage.getBoundingClientRect();
+    const lim = big && big.offsetParent ? big.getBoundingClientRect().top - 6 : sr.bottom - 6;
+    const box = () => { const ks = [...el.children].filter(k => k.offsetParent !== null).map(k => k.getBoundingClientRect()); return ks.length ? {top: Math.min(...ks.map(k => k.top)), bottom: Math.max(...ks.map(k => k.bottom))} : el.getBoundingClientRect(); };
+    if (box().bottom > lim) el.classList.add('tight');
+    const r = box(); if (r.bottom > lim) el.style.top = `calc(50% - 18px - ${Math.ceil(Math.min(r.bottom - lim, Math.max(0, r.top - sr.top - 6)))}px)`;
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fitRail()).observe(stage); setTimeout(fitRail, 300);
+  el.querySelector('.rt').addEventListener('click', () => setTimeout(fitRail, 30)); C.on('level', () => setTimeout(fitRail, 30));
   C.on('frame', dt => { if (hold) pan(hold * step() * Math.min(dt, 0.05) * 2.2); });
   C.on('level', l => { el.classList.toggle('body', l === 'body'); mark(); });
   el.classList.toggle('body', S.level === 'body');
