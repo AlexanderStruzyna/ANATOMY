@@ -1,24 +1,24 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=41';
-import * as __C from './core.js?v=41'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=41';
-import {RX, DX} from './explain.js?v=41';
-import {SCEN, GROUPS} from './scen.js?v=41';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=42';
+import * as __C from './core.js?v=42'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=42';
+import {RX, DX} from './explain.js?v=42';
+import {SCEN, GROUPS} from './scen.js?v=42';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=41';
-import * as DV2 from './devices2.js?v=41';
-import * as FLOW from './flow.js?v=41';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=41';
-import {IMG} from './images.js?v=41';
-import {STUDY} from './study.js?v=41';
-import * as L3 from './leads3d.js?v=41';
-import {PEARL, together} from './pearls.js?v=41';
-import {LEADDIR, leadOf} from './rhythm.js?v=41';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=41';
-import * as CL from './clot.js?v=41';
-import * as HS from './sounds.js?v=41';
-import * as DRP from './drips.js?v=41';
+import * as EX from './extras.js?v=42';
+import * as DV2 from './devices2.js?v=42';
+import * as FLOW from './flow.js?v=42';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=42';
+import {IMG} from './images.js?v=42';
+import {STUDY} from './study.js?v=42';
+import * as L3 from './leads3d.js?v=42';
+import {PEARL, together} from './pearls.js?v=42';
+import {LEADDIR, leadOf} from './rhythm.js?v=42';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=42';
+import * as CL from './clot.js?v=42';
+import * as HS from './sounds.js?v=42';
+import * as DRP from './drips.js?v=42';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -86,7 +86,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=41').then(m => m.on('error', showErr));
+import('./core.js?v=42').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -265,7 +265,7 @@ function restore() {
   setTimeout(listenSync, 0);
   if (G.on) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   clearTimeout(seqTimer); paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
-  S.hidden.clear(); S.iso = null; S.picked = null; $('#pick').style.display = 'none'; glow(null);
+  S.hidden.clear(); S.iso = null; S.picked = null; closePick();
   document.querySelectorAll('#p-exp [data-k="none"]').forEach(b => b.click());
   document.querySelectorAll('#p-dev [data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false')); devShown.clear();
   const u = window.__ui; speed = 1; u.sp.value = 1; playing = true; u.play.setAttribute('aria-pressed', true); u.play.textContent = 'Beating';
@@ -289,7 +289,7 @@ function clearForNewCase() {
   pmClose(); setFlow(false, true);
   devShown.clear(); document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
-  S.iso = null; S.picked = null; $('#pick').style.display = 'none'; glow(null);
+  S.iso = null; S.picked = null; closePick();
   if (focusSpr) { focusSpr.visible = false; focusLbl.style.display = 'none'; }
   DF.nShock = 0;
   if (DF.mode !== 'off' || DF.charged || DF.sync) { DF.charged = 0; DF.sync = false; mon.sync = false; DF.thr = 0; DF.pulseOK = false; DF.waitSync = null; dfMode('off'); }
@@ -485,7 +485,7 @@ function buildExplore() {
     el('p', {class:'small'}, 'Chamber and territory boundaries are estimated from the grooves and coronary arteries of this heart; real territories vary with coronary dominance.'));
   setHL('none');
   p.append(el('h3', {}, 'Selected structure'), el('div', {id:'selinfo', class:'small'}, 'Tap a structure on the heart.'), el('div', {class:'bar', style:'margin-top:6px'},
-    el('button', {class:'btn', on:{click:() => { if (S.picked) { S.hidden.add(S.picked); applyVis(); } }}}, 'Hide it'),
+    el('button', {class:'btn', on:{click:() => { if (S.picked) { S.hidden.add(S.picked); applyVis(); closePick(); } }}}, 'Hide it'),
     el('button', {class:'btn', on:{click:() => { if (S.picked) { S.iso = new Set([S.picked]); applyVis(); } }}}, 'Show only it'),
     el('button', {class:'btn', on:{click:() => { S.hidden.clear(); S.iso = null; applyVis(); }}}, 'Show all')));
 }
@@ -1052,12 +1052,38 @@ function buildAbout() {
 
 // ---------------------------------------------------------------- picking
 function setupPick() {
-  const cv = get().renderer.domElement; let down = null;
-  cv.addEventListener('pointerdown', e => down = {x:e.clientX, y:e.clientY, t:performance.now()});
-  cv.addEventListener('pointerup', e => { if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y); if (d < 6 && performance.now() - down.t < 500) doPick(e.clientX, e.clientY); down = null; });
-  $('#pick .x').onclick = () => { $('#pick').style.display = 'none'; glow(null); };
-  makeDrag($('#pick'), $('#pick h3'));
-
+  // A tap opens the info card; a rotate, a pinch, a second finger or a long press never does (on a phone these used to
+  // pop the card up over the left ventricle, the biggest part under the finger, while you were only turning the heart).
+  const cv = get().renderer.domElement, box = $('#pick'); let down = null; const ptrs = new Set();
+  const camKey = () => { const c = get().camera; return c.position.toArray().concat(c.quaternion.toArray()).map(v => v.toFixed(4)).join(); };
+  cv.addEventListener('pointerdown', e => { ptrs.add(e.pointerId);
+    if (ptrs.size > 1 || !e.isPrimary || e.button > 0) { down = null; return; }
+    down = {x:e.clientX, y:e.clientY, t:performance.now(), cam:camKey()}; });
+  const lift = e => { ptrs.delete(e.pointerId); };
+  cv.addEventListener('pointerup', e => { const d0 = down; down = null; lift(e); if (!d0 || ptrs.size) return;
+    const d = Math.hypot(e.clientX - d0.x, e.clientY - d0.y);
+    if (d < 6 && performance.now() - d0.t < 450) { const x = e.clientX, y = e.clientY;
+      // let any orbit damping settle first: if the view was still turning, it was a flick, not a tap
+      setTimeout(() => { if (camKey() === d0.cam || d < 2) doPick(x, y); }, 0); } });
+  cv.addEventListener('pointercancel', e => { lift(e); down = null; });
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') lift(e); });
+  box.querySelector('.x').onclick = e => { e.stopPropagation(); closePick(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && box.style.display === 'block') closePick(); });
+  makeDrag(box, box.querySelector('h3'));
+  box.querySelector('h3').addEventListener('pointerup', () => keepPickIn()); box.querySelector('h3').addEventListener('pointercancel', () => keepPickIn());
+  // the card lives inside the heart view, which clips anything outside it: keep its title bar and × reachable
+  addEventListener('resize', () => keepPickIn());
+}
+function closePick() { const box = $('#pick'); box.style.display = 'none'; glow(null); box.dataset.part = ''; }
+function keepPickIn() {
+  const box = $('#pick'), st = $('#stage'); if (!box || !st || box.style.display !== 'block') return;
+  const sr = st.getBoundingClientRect(), r = box.getBoundingClientRect();
+  if (r.height > sr.height - 8) { box.style.height = ''; box.classList.remove('sized'); }
+  if (!box.style.left || box.style.left === 'auto') return;
+  const r2 = box.getBoundingClientRect(), w = Math.min(r2.width, sr.width - 8);
+  const L = Math.max(4, Math.min(sr.width - w - 4, r2.left - sr.left)), T = Math.max(4, Math.min(sr.height - Math.min(r2.height, sr.height - 8) - 4, r2.top - sr.top));
+  if (r2.width > sr.width - 8) box.style.width = w + 'px';
+  box.style.left = L + 'px'; box.style.top = T + 'px';
 }
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null; const wallSub = new Map();
@@ -1071,9 +1097,13 @@ function chamberGeo(g, ch) {   // just one chamber of the wall mesh (faces whose
 }
 function doPick(x, y) {
   const h = pickAt(x, y); const box = $('#pick');
-  if (!h) { box.style.display = 'none'; glow(null); return; }
-  const o = h.object, u = o.userData; S.picked = u.id;
-  if (u.cat === 'wall' && o.geometry.attributes.aw) glow([[o, chamberGeo(o.geometry, Math.round(o.geometry.attributes.aw.getX(h.face.a) * 255))]], {rim:'both'});
+  if (!h) { closePick(); return; }
+  const o = h.object, u = o.userData;
+  const partKey = u.cat === 'wall' && o.geometry.attributes.aw ? 'wall' + Math.round(o.geometry.attributes.aw.getX(h.face.a) * 255) : String(u.id);
+  // tapping the part whose card is open closes it again, so a card never feels stuck on the heart
+  if (box.style.display === 'block' && box.dataset.part === partKey) { closePick(); return; }
+  box.dataset.part = partKey; S.picked = u.id;
+  if (u.cat === 'wall' && o.geometry.attributes.aw) glow([[o, chamberGeo(o.geometry, Math.round(o.geometry.attributes.aw.getX(h.face.a) * 255))]], {rim:'back', xray:0.06});   // a calm glow: the see-through layer drew the chamber's inner ridges as a flickering speckle
   else if (u.cat === 'dev') { let g = o; while (g && !g.userData.key) g = g.parent; glow(g || o); }
   else glow(o);
   if (u.cat === 'dev') { let g = o; while (g && !g.userData.key) g = g.parent; if (g) { highlightDevice(g.userData.key); u.devKey = g.userData.key; } }
@@ -1084,8 +1114,8 @@ function doPick(x, y) {
   }
   box.querySelector('h3').textContent = name; box.querySelector('.d').textContent = desc;
   const row = box.querySelector('.row'); row.innerHTML = '';
-  row.append(el('button', {class:'btn', on:{click:() => { S.hidden.add(u.id); applyVis(); box.style.display = 'none'; }}}, 'Hide'), el('button', {class:'btn', on:{click:() => { S.iso = new Set([u.id]); applyVis(); }}}, 'Show only'), el('button', {class:'btn', on:{click:() => { S.hidden.clear(); S.iso = null; applyVis(); }}}, 'Show all'));
-  box.style.display = 'block'; const si = $('#selinfo'); if (si) si.textContent = name;
+  row.append(el('button', {class:'btn', on:{click:() => { S.hidden.add(u.id); applyVis(); closePick(); }}}, 'Hide'), el('button', {class:'btn', on:{click:() => { S.iso = new Set([u.id]); applyVis(); }}}, 'Show only'), el('button', {class:'btn', on:{click:() => { S.hidden.clear(); S.iso = null; applyVis(); }}}, 'Show all'));
+  box.style.display = 'block'; box.scrollTop = 0; keepPickIn(); const si = $('#selinfo'); if (si) si.textContent = name;
 }
 function frontFacing(h) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return n.dot(get().camera.position.clone().sub(h.point)) > 0; }
 
