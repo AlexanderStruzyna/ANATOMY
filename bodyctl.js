@@ -51,6 +51,8 @@
 #bctrav:hover .bt-m,#bctrav.bt-show .bt-m{opacity:1;pointer-events:auto}
 #bctrav .bt-m.on{color:#fff;background:rgba(30,90,110,.9)}
 #bctrav .bt-now{max-width:64px;text-align:center;font-size:10px;color:#bff3ff;min-height:12px}
+#bctrav .bt-kill{display:none}#bctrav.bt-fold .bt-kill{display:grid;position:absolute;top:-9px;right:-7px;width:17px;height:17px;border-radius:50%;background:#2a3a48;border:1px solid #5f8796;color:#cfe3ee;font-size:9px;line-height:1}
+.bt-tip{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:9;max-width:220px;padding:7px 10px;border-radius:9px;background:rgba(10,18,24,.95);border:1px solid #2bc4e0;color:#e6eef3;font:13px/1.35 system-ui,-apple-system,sans-serif}
 #bctrav.bt-fold .bt-rail,#bctrav.bt-fold .bt-up,#bctrav.bt-fold .bt-dn,#bctrav.bt-fold .bt-now,#bctrav.bt-fold .bt-t{display:none}
 @media (max-width:760px){#bctrav{right:3px;padding:4px 3px}}
 #bctrav.bt-sm{gap:1px;padding:3px 2px;border-radius:11px;font-size:10px}
@@ -128,6 +130,11 @@ body.bcv-hide #bcvshow{display:block}body.bcv-hide .bcv-ctl{display:none}
     const el = document.createElement('div'); el.id = 'bctrav'; if (cfg.right) el.style.right = cfg.right + 'px'; if (cfg.small) el.classList.add('bt-sm');
     el.innerHTML = '<span class="bt-t">Travel</span><button class="bt-up" aria-label="Move up the body" title="Move up">▲</button><div class="bt-rail" role="slider" aria-label="Travel up and down the body" tabindex="0"><div class="bt-th"></div></div><button class="bt-dn" aria-label="Move down the body" title="Move down">▼</button><div class="bt-now"></div><button class="bt-fold" aria-label="Hide the travel bar" title="Hide the travel bar">✕</button>';
     stage.appendChild(el);
+    // a small ✕ on the folded ↕ hides the whole control; the Simulators menu brings it back
+    const kill = document.createElement('button'); kill.className = 'bt-kill'; kill.textContent = '✕'; kill.title = 'Hide the travel button (bring it back from the Simulators menu)'; kill.setAttribute('aria-label', 'Hide the travel button');
+    kill.onclick = e => { e.stopPropagation(); if (window.__simTravel) window.__simTravel.set(true); else el.style.display = 'none';
+      const tip = document.createElement('div'); tip.className = 'bt-tip'; tip.textContent = 'Travel bar hidden. Simulators menu → Show travel bar brings it back.'; stage.appendChild(tip); setTimeout(() => tip.remove(), 3500); };
+    el.appendChild(kill);
     const rail = el.querySelector('.bt-rail'), th = el.querySelector('.bt-th'), now = el.querySelector('.bt-now'), fold = el.querySelector('.bt-fold');
     const setFold = f => { el.classList.toggle('bt-fold', f); fold.textContent = f ? '↕' : '✕'; fold.setAttribute('aria-label', f ? 'Show the travel bar' : 'Hide the travel bar'); fold.title = f ? 'Travel up and down the body' : 'Hide the travel bar'; sset('trav', f ? '0' : '1'); };
     fold.onclick = () => { setFold(!el.classList.contains('bt-fold')); try { build(); } catch (e) {} };

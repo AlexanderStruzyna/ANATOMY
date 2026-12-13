@@ -58,7 +58,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #oppanel .fc img{max-width:100%;max-height:200px;border-radius:8px}
 #oppanel .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3a5566 50%,#3a5566 60%,transparent 60%,transparent 70%,#3a5566 70%,#3a5566 80%,transparent 80%)}
 #opzoom{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:12px;color:#ddd;font:13px system-ui,sans-serif}
-#opzoom.on{display:flex}#opzoom img{max-width:100%;max-height:calc(100% - 50px);border-radius:6px;background:#fff}
+#opzoom.on{display:flex}#opzoom img{max-width:100%;max-height:calc(100% - 50px);border-radius:6px;background:#0b1116}
 .opchip{display:inline-block;margin:6px 0 2px;background:#14394a;color:#e6eef4;border:1px solid #2bc4e0;border-radius:14px;padding:4px 11px;font:600 12.5px system-ui,sans-serif;cursor:pointer}
 .opchip:hover{background:#1d4d63}
 @media(max-width:600px){#oppanel{left:6px!important;right:6px;width:auto!important;top:auto!important;bottom:6px;height:min(72vh,600px)!important;height:min(72dvh,600px)!important;resize:none}
