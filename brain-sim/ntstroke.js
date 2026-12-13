@@ -1,0 +1,72 @@
+/* ===== ntstroke.js: ⏱ Stroke workup tab of the Neuro ICU tools (nt.js).
+   Door-to-needle clock, step-by-step workup that costs real case minutes (so penumbra keeps dying while you work),
+   NIHSS scoring on the patient, thrombolysis eligibility (2026 AHA/ASA guideline), CTA/CT perfusion and the thrombectomy decision. ===== */
+(function(){
+'use strict';
+const NT=window.NT;if(!NT||typeof nihss!=='function')return;
+const E=NT.E,cl=NT.cl,safe=NT.safe;
+const NIHD={loc:['Alert, keenly responsive','Not alert, but wakes to minor stimulation and answers','Not alert: needs repeated or painful stimulation to move','Only reflex movements, or no response at all'],
+ q:['Answers both month and age correctly','Answers one of the two correctly','Answers neither correctly'],c:['Opens and closes the eyes and makes a fist when asked','Does one of the two tasks','Does neither task'],
+ gaze:['Normal horizontal eye movements','Partial gaze palsy: gaze is abnormal in one or both eyes, but not forced','Forced deviation that the doll\'s-eye maneuver does not overcome'],
+ vis:['Counts fingers in all four quadrants','Misses one quadrant or part of a side (partial hemianopia)','Misses one whole side (complete hemianopia)','Blind in both visual fields (cortical blindness)'],
+ face:['Symmetric face','Minor: flat nasolabial fold, lopsided smile','Partial: near-total paralysis of the lower face','Complete: no movement of the upper and lower face on one side'],
+ arm:['Holds the arm up for 10 s, no drift','Drifts down before 10 s but does not hit the bed','Some effort against gravity, but falls to the bed','No effort against gravity: the arm drops','No movement at all'],
+ leg:['Holds the leg up for 5 s, no drift','Drifts before 5 s but does not hit the bed','Some effort against gravity, falls to the bed','No effort against gravity: the leg drops','No movement at all'],
+ atax:['No ataxia (or too weak to test)','Ataxia in one limb','Ataxia in two limbs'],sens:['Normal pinprick','Mild to moderate loss: feels it less or as dull','Severe or total loss: does not feel touch'],
+ lang:['Normal language','Mild to moderate aphasia: names and reads with errors, still gets the idea across','Severe aphasia: fragments only, the listener has to guess','Mute or global aphasia: no usable speech or understanding'],
+ dys:['Normal articulation','Mild to moderate slurring, understandable','Severe slurring: unintelligible, or mute'],negl:['No neglect or extinction','Inattention or extinction in one modality (vision, touch, hearing or space)','Profound hemi-inattention in more than one modality']};
+const kind=it=>it.startsWith('arm')?'arm':it.startsWith('leg')?'leg':it;
+const CI=[['Hemorrhage on CT (any intracranial bleed)',1],['Extensive clear hypodensity on CT (over a third of the MCA territory)',1],['Ischemic stroke or severe head injury in the last 3 months',1],['Intracranial or spinal surgery in the last 3 months',1],['GI cancer or GI bleeding in the last 21 days',1],['Platelets under 100,000, INR over 1.7, aPTT over 40 s or PT over 15 s',1],['Full-dose LMWH in the last 24 h',1],['DOAC in the last 48 h (unless drug levels or tests are normal)',1],['Infective endocarditis or aortic dissection',1],['Intra-axial brain tumor',1],['BP still over 185/110 despite treatment',1]];
+function core(){if(typeof REG==='undefined')return{c:0,p:0};const c=REG.reduce((a,R_,r)=>a+(RT[r]?RC[r]/RT[r]:0)*R_.vol,0),p=REG.reduce((a,R_,r)=>a+(RT[r]?RP[r]/RT[r]:0)*R_.vol,0);return{c,p}}
+const name=id=>typeof EI!=='undefined'&&EI[id]?EI[id].label:id;
+let W=null;
+function wf(){const S=SC;if(!W||W.sc!==S)W={sc:S,door:S?S.t:0,done:{},at:{},nih:{},ci:{},log:[]};return W}
+const mins=()=>SC?(SC.t-wf().door)*SC.unitMin:0;
+function step(id,m,label){const w=wf();if(w.done[id])return;if(SC&&m&&SC.kind==='ischemic'&&typeof setT==='function')setT(SC.t+m/SC.unitMin);w.done[id]=true;w.at[id]=mins();w.log.push([Math.round(w.at[id]),label])}
+function clockHTML(){const w=wf();const el=Math.round(mins());const tm=SC?Math.round(SC.t*SC.unitMin):0;const g=(k,goal,lab)=>{const v=w.at[k];return`<div><small>${lab} (goal ${goal})</small><strong class="${v==null?'':v<=goal?'ok':'bad'}">${v==null?'–':Math.round(v)+' min'}</strong></div>`};
+ return`<div class="nums"><div><small>Since arrival</small><strong>${el} min</strong></div><div><small>Since last known well</small><strong class="${tm>270?'warn':''}">${Math.floor(tm/60)} h ${tm%60} min</strong></div>${g('ct',20,'Door to CT')}${g('tpa',60,'Door to needle')}${g('evt',90,'Door to groin')}</div>`}
+function eligible(){const S=SC;const tm=S.t*S.unitMin;const n=nihss(symNow());const asp=safe(()=>aspects(),null);const w=wf();const bp=NT.vit('BP');let sbp=0,dbp=0;if(bp){const a=bp.match(/(\d+)\s*\/\s*(\d+)/);if(a){sbp=+a[1];dbp=+a[2]}}
+ const rows=[];const add=(ok,txt)=>rows.push([ok,txt]);
+ add(tm<=270?true:tm<=540?'mid':false,tm<=270?`Within 4.5 h of last known well (${Math.round(tm)} min).`:tm<=540?`4.5 to 9 h from last known well: thrombolysis only with imaging selection (CT perfusion or MRI mismatch, EXTEND, 2026 guideline). This model only gives it inside 4.5 h.`:`Beyond 9 h: no IV thrombolysis${S.lkw?' (unknown onset or wake-up: MRI DWI-FLAIR mismatch can still qualify, WAKE-UP trial)':''}.`);
+ add(w.done.glu?true:'mid',w.done.glu?'Glucose 128 mg/dL: not a hypoglycemic mimic (treat if under 50 before deciding).':'Check glucose first: it is the only lab needed before treatment unless a bleeding problem is suspected.');
+ add(w.done.ct?true:'mid',w.done.ct?'CT: no hemorrhage'+(asp?`, ASPECTS ${asp.v}`:'')+'.':'Non-contrast CT not done yet.');
+ add(sbp?(sbp<=185&&dbp<=110):'mid',sbp?`BP ${sbp}/${dbp}: ${sbp<=185&&dbp<=110?'under 185/110, OK to treat; keep under 180/105 for 24 h after.':'too high: labetalol 10 to 20 mg IV or nicardipine 5 mg/h first.'}`:'BP not read yet.');
+ add(n.total>5?true:'mid',n.total>5?`NIHSS ${n.total}: disabling deficit.`:`NIHSS ${n.total}: if the deficit is not disabling, thrombolysis is not recommended (PRISMS, ARAMIS): dual antiplatelets instead.`);
+ const ci=Object.keys(w.ci).filter(k=>w.ci[k]);add(ci.length?false:true,ci.length?'Contraindication ticked: no thrombolysis.':'No contraindication ticked.');
+ const go=rows.every(r=>r[0]===true);return{rows,go,tm,n,asp}}
+function evtAdvice(){const S=SC;const tm=S.t*S.unitMin;const oc=S.occl||[];const asp=safe(()=>aspects(),null);const {c,p}=core();const n=nihss(symNow());const out=[];
+ if(!oc.length)return['No occlusion on CTA: this is a stenosis or small vessel stroke. No thrombectomy target.'];
+ const ant=oc.filter(id=>/ICA|M1/.test(id)),post=oc.filter(id=>/BA|VAd/.test(id)),m2=oc.filter(id=>/M2/.test(id)),med=oc.filter(id=>/A1|A2|P1|P2/.test(id));
+ if(ant.length){const a=asp?asp.v:10;if(tm<=360)out.push(a>=6?`Anterior large vessel occlusion within 6 h, ASPECTS ${a}: thrombectomy recommended (MR CLEAN, ESCAPE, SWIFT PRIME, HERMES).`:a>=3?`Within 6 h with a large core (ASPECTS ${a}): thrombectomy is still recommended (SELECT2, ANGEL-ASPECT, RESCUE-Japan LIMIT, TENSION).`:`ASPECTS ${a}: very large core, evidence limited; individual decision.`);
+  else if(tm<=1440)out.push(`6 to 24 h: thrombectomy if the brain is still salvageable. Core ${c.toFixed(0)} mL, penumbra ${p.toFixed(0)} mL, mismatch ratio ${c>0.5?((c+p)/c).toFixed(1):'high'}. DEFUSE-3 needs core under 70 mL and ratio 1.8 or more; DAWN uses age and NIHSS against core; large core trials allow ASPECTS 3 to 5.`+(c<70&&(c<0.5||(c+p)/c>=1.8)?' This patient qualifies.':' This patient may not qualify.'));
+  else out.push('Beyond 24 h: outside the trial evidence.')}
+ if(post.length)out.push(tm<=1440?`Basilar or vertebral occlusion within 24 h${n.total>=10?', NIHSS 10 or more':''}: thrombectomy recommended (ATTENTION, BAOCHE).`:'Basilar occlusion beyond 24 h: individual decision.');
+ if(m2.length)out.push('M2 occlusion: thrombectomy may be reasonable for a proximal, dominant M2 with a disabling deficit; distal medium vessel occlusions did not benefit (ESCAPE-MeVO, DISTAL 2025).');
+ if(med.length&&!ant.length&&!post.length)out.push('ACA, PCA or other medium vessel occlusion: routine thrombectomy did not help in ESCAPE-MeVO and DISTAL (2025). Best medical therapy, with lytics if eligible.');
+ return out}
+NT.reg('stroke','⏱ Stroke workup',{order:3,
+ render(b){const S=SC;if(!S||S.kind!=='ischemic'){b.innerHTML=`<p>Run a code stroke from the door: each step uses up case minutes, so the core grows while you work. Start an ischemic stroke case:</p>${NT.caseBtns([['lm1','Left M1 occlusion'],['rm1','Right M1 occlusion'],['ba','Basilar occlusion'],['lm2s','Left M2 superior'],['wake','Wake-up stroke (8 h)'],['lac','Lacunar stroke'],['raca','Right ACA (A2)']])}<p class="note">The time since last known well starts from the case clock. Pause the case while you work through the steps.</p>`;return}
+  const w=wf();const n=nihss(symNow());const done=k=>w.done[k];const B=(k,m,l,extra)=>`<button class="ntx${done(k)?' done':''}" data-st="${k}" data-m="${m}">${done(k)?'✓ ':''}${E(l)} <span class="note">(${m} min)</span></button>${extra||''}`;
+  const el=eligible();const {c,p}=core();const lysed=NT.has('tpa'),evt=NT.has('evt');
+  let h=clockHTML()+`<div class="sub"><button id="skClot">📍 Show me the clot</button><button id="skNew">↺ Restart the workup clock</button></div>`;
+  h+=`<h3>1. At the door</h3>${B('tri',3,'Triage: ABCs, last known well, weight, IV, stroke alert')}${B('glu',1,'Fingerstick glucose')}`;
+  h+=`<h3>2. NIHSS on the patient</h3><p class="note">Read what the patient does and pick the score. ${done('nih')?'':'Then press Check.'}</p><table>${ITEMS.map(([k,l,mx])=>{const t=n[k];const d=(NIHD[kind(k)]||[])[t]||'';const pick=w.nih[k];return`<tr><td><b>${E(l)}</b><br><span class="note">${E(d)}</span></td><td><select data-ni="${k}">${['<option value="">?</option>'].concat(Array.from({length:mx+1},(_,i)=>`<option ${pick===i?'selected':''}>${i}</option>`)).join('')}</select>${done('nih')?(pick===t?' <span class="ok">✓</span>':` <span class="bad">${t}</span>`):''}</td></tr>`}).join('')}</table><button class="ntx" id="skNih">${done('nih')?'✓ Scored':'Check my NIHSS'} <span class="note">(5 min)</span></button>${done('nih')?` <b>NIHSS ${n.total}</b>, yours ${ITEMS.reduce((a,[k])=>a+(w.nih[k]||0),0)}`:''}`;
+  h+=`<h3>3. Imaging</h3>${B('ct',8,'Non-contrast CT head')}${done('ct')?`<p>No blood. ${el.asp?`ASPECTS ${el.asp.v}/10 (${el.asp.side} MCA).`:''} ${(S.occl||[]).some(id=>/M1|ICA/.test(id))?'Hyperdense MCA sign: the fresh clot is brighter than the other side.':''}</p>`:''}${B('cta',6,'CTA head and neck + CT perfusion')}${done('cta')?`<p>${(S.occl||[]).length?'Occlusion: '+E(S.occl.map(name).join(', ')):'No occlusion.'} CT perfusion: core (CBF under 30%) ${c.toFixed(0)} mL, penumbra (Tmax over 6 s) ${p.toFixed(0)} mL.</p>`:''}<p class="note">Do not let CTA delay lytics in an eligible patient: start the drug, then image the vessels.</p>`;
+  h+=`<h3>4. IV thrombolysis</h3><table>${el.rows.map(r=>`<tr><td>${r[0]===true?'<span class="ok">✓</span>':r[0]===false?'<span class="bad">✗</span>':'<span class="warn">?</span>'}</td><td>${r[1]}</td></tr>`).join('')}</table>
+   <details><summary>Contraindications (tick any the patient has)</summary>${CI.map(([l],i)=>`<label class="ck"><input type="checkbox" data-ci="${i}" ${w.ci[i]?'checked':''}>${E(l)}</label>`).join('')}<p class="note">Not contraindications on their own any more: age over 80, seizure at onset with a confirmed stroke, mild deficits that are disabling, small unruptured aneurysm, a few microbleeds. Since 2026 the guideline backs tenecteplase as an equal to alteplase.</p></details>
+   ${lysed?'<p class="ok">✓ Thrombolysis given.</p>':`<button class="ntx ${el.go?'go':''}" id="skTnk">💉 Tenecteplase 0.25 mg/kg IV bolus (max 25 mg)</button><button class="ntx" id="skAlt">Alteplase 0.9 mg/kg (max 90 mg): 10% bolus, rest over 60 min</button>`}
+   <p class="note">After lytics: neuro checks and BP every 15 min for 2 h, every 30 min for 6 h, then hourly to 24 h; BP under 180/105; no antithrombotics, NG tube or arterial sticks for 24 h. Stop the infusion and get a CT for headache, vomiting, a drop in GCS or new deficit (symptomatic hemorrhage about 2 to 6%). Angioedema in about 1 to 5%, more with ACE inhibitors.</p>`;
+  h+=`<h3>5. Thrombectomy</h3><p>${done('cta')?evtAdvice().join('</p><p>'):'Do the CTA first: it shows whether there is a large vessel to open.'}</p>${evt?'<p class="ok">✓ Thrombectomy under way: reperfusion (TICI 2b to 3) in about 35 min.</p>':`<button class="ntx ${done('cta')&&evtAdvice().some(x=>/recommended|qualifies/.test(x))?'go':''}" id="skEvt">🧲 Activate thrombectomy <span class="note">(15 min to the angio suite)</span></button>`}<p class="note">Give lytics AND do thrombectomy when both apply; do not wait to see if the drug works. Transfer straight to a thrombectomy-capable center if you are not one.</p>`;
+  if(w.log.length)h+=`<h3>Timeline</h3><table>${w.log.map(([m,l])=>`<tr><td>${m} min</td><td>${E(l)}</td></tr>`).join('')}</table>`;
+  b.innerHTML=h;
+  b.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{const k=x.dataset.st;step(k,+x.dataset.m,x.textContent.replace(/\(.*\)/,'').trim());if(k==='ct')NT.render();else NT.render()});
+  b.querySelectorAll('[data-ni]').forEach(s=>s.onchange=()=>{w.nih[s.dataset.ni]=s.value===''?undefined:+s.value});
+  b.querySelector('#skNih').onclick=()=>{step('nih',5,'NIHSS scored');NT.render()};
+  b.querySelectorAll('[data-ci]').forEach(x=>x.onchange=()=>{w.ci[x.dataset.ci]=x.checked;NT.render()});
+  const give=(lab)=>{if(!el.go)w.log.push([Math.round(mins()),'Warning: given although not every check was green']);step('tpa',lab==='tnk'?1:3,lab==='tnk'?'Tenecteplase bolus':'Alteplase bolus and infusion started');intervene('tpa');NT.render()};
+  const t1=b.querySelector('#skTnk');if(t1)t1.onclick=()=>give('tnk');const t2=b.querySelector('#skAlt');if(t2)t2.onclick=()=>give('alt');
+  const ev=b.querySelector('#skEvt');if(ev)ev.onclick=()=>{step('evt',15,'Groin puncture');intervene('evt');NT.render()};
+  b.querySelector('#skClot').onclick=e=>{if(!NT.findClot())e.target.textContent='No clot showing now (already open?)'};
+  b.querySelector('#skNew').onclick=()=>{W=null;NT.render()}},
+ update(b){if(document.activeElement&&b.contains(document.activeElement)&&document.activeElement.tagName==='SELECT')return;const n=b.querySelector('.nums');if(n&&SC&&SC.kind==='ischemic'&&W&&W.sc===SC){n.outerHTML=clockHTML();return}NT.render()}});
+})();

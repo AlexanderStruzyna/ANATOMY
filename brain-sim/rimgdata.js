@@ -138,7 +138,7 @@ window.RIMGDATA = {
    "src": "img/rad/pres.jpg",
    "cap": "PRES: bright FLAIR signal in the parieto-occipital white matter on both sides (vasogenic edema).",
    "mod": "MRI FLAIR",
-   "credit": "Gri\u0161kait\u0117 P et al., Acta medica Lituanic 2025, CC BY",
+   "credit": "Griškaitė P et al., Acta medica Lituanic 2025, CC BY",
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12239176"
   },
   "ods": {
@@ -182,52 +182,121 @@ window.RIMGDATA = {
    "mod": "Angiogram",
    "credit": "Guo S et al., Medicine 2019, CC BY",
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6946552"
+  },
+  "lmca_dense": {
+   "src": "img/rad/lmca_dense.jpg",
+   "cap": "Hyperdense left MCA sign (arrow): fresh clot in the left middle cerebral artery, brighter than the right, on non-contrast CT within hours of onset.",
+   "mod": "CT",
+   "credit": "Idowu AO et al., Cureus 2022, CC BY",
+   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9286309"
+  },
+  "lmca_ct24": {
+   "src": "img/rad/lmca_ct24.jpg",
+   "cap": "After alteplase for the same left MCA stroke: new low density in the left basal ganglia and around the left Sylvian fissure (left MCA territory).",
+   "mod": "CT",
+   "credit": "Idowu AO et al., Cureus 2022, CC BY",
+   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9286309"
+  },
+  "lmca_dwiadc": {
+   "src": "img/rad/lmca_dwiadc.jpg",
+   "cap": "Left MCA infarct: DWI bright and ADC dark at the basal ganglia and higher levels (restricted diffusion), with later follow-up below.",
+   "mod": "MRI DWI / ADC",
+   "credit": "Darwish EAF et al., Insights into imaging 2020, CC BY",
+   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6955386"
+  },
+  "rmca_dwiadc": {
+   "src": "img/rad/rmca_dwiadc.jpg",
+   "cap": "Right MCA infarct: DWI and ADC with the 10 ASPECTS zones marked (caudate, lentiform, internal capsule, insula, M1 to M6).",
+   "mod": "MRI DWI / ADC",
+   "credit": "Darwish EAF et al., Insights into imaging 2020, CC BY",
+   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6955386"
+  },
+  "rmca_dwi": {
+   "src": "img/rad/rmca_dwi.jpg",
+   "cap": "Right MCA stroke before and after timely thrombolysis: a small DWI-bright area in the right posterior putamen with a larger perfusion deficit (penumbra), and restored perfusion afterward.",
+   "mod": "MRI DWI / perfusion",
+   "credit": "Ravula S et al., Cureus 2023, CC BY",
+   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10517431"
+  },
+  "tcd_norm": {
+   "src": "img/rad/tcd_norm.jpg",
+   "cap": "Normal transcranial Doppler of the right MCA: colour Doppler above, spectral waveform below (mean about 100 cm/s here, PI 1.35).",
+   "mod": "TCD",
+   "credit": "Naqvi J et al., International journal of vascular medicine 2013, CC BY",
+   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3876587"
+  },
+  "tcd_spasm": {
+   "src": "img/rad/tcd_spasm.jpg",
+   "cap": "Severe vasospasm after SAH: right MCA peak systolic velocity 411 cm/s and mean 238 cm/s on transcranial Doppler.",
+   "mod": "TCD",
+   "credit": "Naqvi J et al., International journal of vascular medicine 2013, CC BY",
+   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3876587"
   }
  },
  "MAP": {
   "lm1": [
-   "mca",
+   "lmca_dense",
+   "lmca_dwiadc",
+   "lmca_ct24",
    "mca2"
   ],
   "rm1": [
    "mca",
-   "mca2"
+   "rmca_dwi",
+   "rmca_dwiadc"
   ],
   "lica": [
-   "mca",
+   "lmca_dense",
+   "lmca_dwiadc",
+   "lmca_ct24",
    "mca2",
    "dissect"
   ],
   "lt": [
-   "mca",
+   "lmca_dense",
+   "lmca_dwiadc",
+   "lmca_ct24",
    "mca2"
   ],
   "lm2s": [
-   "mca",
+   "lmca_dense",
+   "lmca_dwiadc",
+   "lmca_ct24",
    "mca2"
   ],
   "lm2i": [
-   "mca",
+   "lmca_dense",
+   "lmca_dwiadc",
+   "lmca_ct24",
    "mca2"
   ],
   "rm2s": [
    "mca",
-   "mca2"
+   "rmca_dwi",
+   "rmca_dwiadc"
   ],
   "tand": [
-   "mca",
+   "lmca_dense",
+   "lmca_dwiadc",
+   "lmca_ct24",
    "mca2"
   ],
   "wake": [
    "mca",
-   "mca2"
+   "rmca_dwi",
+   "rmca_dwiadc"
   ],
   "emb": [
    "mca",
-   "mca2"
+   "rmca_dwi",
+   "rmca_dwiadc",
+   "pca",
+   "pca2"
   ],
   "lm1s": [
-   "mca",
+   "lmca_dense",
+   "lmca_dwiadc",
+   "lmca_ct24",
    "mca2"
   ],
   "ba": [
@@ -288,7 +357,9 @@ window.RIMGDATA = {
    "cn3"
   ],
   "vsp": [
-   "sah"
+   "sah",
+   "tcd_spasm",
+   "tcd_norm"
   ],
   "edh": [
    "edh"
