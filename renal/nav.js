@@ -10,9 +10,10 @@
   SIMS.push(['endocrine', '🦋', 'Endocrine', 'Glands, hormones, axes']);
   SIMS.push(['renal', '🫘', 'Kidneys', 'AKI, electrolytes, dialysis']);
   SIMS.push(['reproductive', '🤰', 'Reproductive', 'Pregnancy, OB, gyn, urology']);
-  const onPages = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
+  // the iPhone/iPad/Mac app serves the bundled files from app://local/, so it counts as the full site too (links stay inside the app)
+  const onPages = /github\.io$/.test(location.hostname) || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname);
   const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
-  const base = onPages && here ? '../' : SITE;
+  const base = onPages ? (here ? '../' : './') : SITE;
   const css = `#simnav{position:absolute;top:8px;right:10px;z-index:9999;font:14px system-ui,-apple-system,sans-serif}
 #simnav>button{background:rgba(12,18,24,.92);color:#e6eef4;border:1px solid #3a5566;border-radius:20px;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #simnav.inl{position:relative;top:auto;right:auto;z-index:60;pointer-events:auto}header>#simnav.inl{position:absolute}
@@ -29,7 +30,7 @@
     `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Organ parts</b><small>Every part, layer and cell, with real images</small></span></a>` +
     `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
     (here ? `<a class="trm" href="#travel"><i>↕</i><span><b class="trmt">Hide travel bar</b><small>The up and down body slider on the side of the 3D view</small></span></a>` : '') +
-    `<a class="home" href="${onPages && here ? '../' : SITE}"><i>🏠</i><span><b>All simulators</b></span></a></div>`;
+    `<a class="home" href="${onPages ? (here ? '../' : './') : SITE}"><i>🏠</i><span><b>All simulators</b></span></a></div>`;
   const btn = nav.querySelector('button');
   // ↕ travel bar (shared bodyctl rail, MSK and digestive body maps, kidney rail, reproductive travel bar): hide or show it in every simulator, remembered
   const trMem = {}; const trGet = () => { try { const v = localStorage.getItem('simTravelHidden'); if (v != null) return v === '1'; } catch (e) {} return !!trMem.h; };
