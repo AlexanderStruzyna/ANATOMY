@@ -280,6 +280,20 @@ body.mon-hide .stagecol .mon{height:auto!important}body.mon-hide .mon canvas,bod
 .studyrow button{flex:1 1 auto;min-width:max-content;min-height:34px;border-radius:9px;background:#10202a;color:#e6eef4;border:1px solid #2bc4e0;font:600 13.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .studyrow button.ex{border-color:#f0b54a}.studyrow button:hover{background:#163244}.studyrow button.ex:hover{background:#3a2c12}
 @media (max-width:520px){.mon #monmode{max-width:92px}.mon .ctl{gap:4px}.mon .ctl .mlab,.mon .ctl .bt{display:none}}
+</style><style id="darkfix">/* keep every box dark on all devices */
+html body #m12 .box{background:#0e1318!important}html body #m12 .x{background:#1e2a35!important;color:#e6edf3!important}html body #m12 .cap{color:#cfdbe2!important}
+html body #live12{background:#0e1318!important}
+html body #m12read,html body #l12r{color:#e6edf3!important}
+html body #defib{background:linear-gradient(#18222c,#0f171f)!important;color:#e6edf3!important}
+html body .dfm,html body .dfb{background:#1a2632!important;color:#e6edf3!important;border-color:#3a4f62!important}
+html body .dfm[aria-pressed=true]{background:#e6edf3!important;color:#0d141b!important}html body .dfm[data-m=defib][aria-pressed=true]{background:#d7392b!important;color:#fff!important}html body .dfm[data-m=pacer][aria-pressed=true]{background:#0f8a80!important;color:#fff!important}
+html body .dfb.sync[aria-pressed=true]{background:#e6edf3!important;color:#0d141b!important}
+html body .dfb.charge{background:#4a3315!important;border-color:#e39a3b!important;color:#ffd8a8!important}html body .dfb.shock{background:#ff7a2f!important;color:#fff!important;border-color:#c4501a!important}
+html body .dfb.pulse{background:#0f3a35!important;border-color:#0f8a80!important;color:#bff3ea!important}
+html body .dfl{color:#9fb3c2!important}html body .dfpace{border-top-color:#2e4252!important}
+html body .dfmsg{background:#111c26!important;border-color:#2e4252!important;color:#e6edf3!important}
+html body .dfmsg.bad{background:#3a1512!important;border-color:#d7392b!important}html body .dfmsg.ok{background:#10301f!important;border-color:#1f9a5c!important}html body .dfmsg.tip{background:#10243a!important;border-color:#1f6fb8!important}
+html body .cimg img,html body #imgwin img{background:#0b1116!important}
 </style></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for exam review and study. Teaching model, not for clinical decisions.</p></header>
@@ -318,17 +332,17 @@ body.mon-hide .stagecol .mon{height:auto!important}body.mon-hide .mon canvas,bod
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
 <script src="selglow.js?v=41"></script>
-<script type="module" src="ui.js?v=41"></script>
-<script src="nav.js?v=41" defer></script>
+<script type="module" src="ui.js?v=42"></script>
+<script src="nav.js?v=42" defer></script>
 <script src="components.js?v=41" defer></script>
 <script src="partsimg.js?v=41" defer></script>
 <script src="partsreuse.js?v=41" defer></script>
-<script src="organparts.js?v=41" defer></script>
+<script src="organparts.js?v=42" defer></script>
 <script src="qx.js?v=41" defer></script>
 <script src="exampics.js?v=41" defer></script>
 <script src="cellscn.js?v=41" defer></script><script src="cellview.js?v=41" defer></script>
 <script src="examx.js?v=41" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=41" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=41" data-sel="#csel,#chsel" defer></script>
 <script src="viewfav.js?v=41" data-sim="heart" defer></script>
-<script src="bodyctl.js?v=41" data-sim="heart" defer></script>
+<script src="bodyctl.js?v=42" data-sim="heart" defer></script>
 <script src="hbox.js?v=41" defer></script><script src="pv.js?v=41" defer></script><script src="echo.js?v=41" defer></script><script src="lines.js?v=41" defer></script><script src="cath.js?v=41" defer></script>
 </body></html>

@@ -499,12 +499,12 @@ export class Live12 {
   }
   mkGrid(W, H, dpr) {
     const g = this.grid; g.width = W * dpr; g.height = H * dpr; const ctx = g.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#fff6f4'; ctx.fillRect(0, 0, W, H); const mm = W / 4 / 62.5;
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(230,120,120,.22)'; ctx.beginPath();
+    ctx.fillStyle = '#0e1318'; ctx.fillRect(0, 0, W, H); const mm = W / 4 / 62.5;
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,110,110,.13)'; ctx.beginPath();
     for (let x = 0; x < W; x += mm) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 0; y < H; y += mm) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
-    ctx.strokeStyle = 'rgba(220,90,90,.45)'; ctx.beginPath();
+    ctx.strokeStyle = 'rgba(255,95,95,.32)'; ctx.beginPath();
     for (let x = 0; x < W; x += mm * 5) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 0; y < H; y += mm * 5) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
-    ctx.strokeStyle = 'rgba(40,40,40,.5)'; ctx.beginPath(); for (let j = 1; j < 4; j++) { const x = Math.round(j * W / 4) + 0.5; for (let i = 0; i < 3; i++) { const y = H / 4 * (i + 0.6); ctx.moveTo(x, y - mm * 3); ctx.lineTo(x, y + mm * 3); } } ctx.stroke();
+    ctx.strokeStyle = 'rgba(220,232,238,.45)'; ctx.beginPath(); for (let j = 1; j < 4; j++) { const x = Math.round(j * W / 4) + 0.5; for (let i = 0; i < 3; i++) { const y = H / 4 * (i + 0.6); ctx.moveTo(x, y - mm * 3); ctx.lineTo(x, y + mm * 3); } } ctx.stroke();
   }
   draw() {
     const c = this.c, r = c.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return;
@@ -513,7 +513,7 @@ export class Live12 {
     this.fill();
     const ctx = c.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(this.grid, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const e = this.e, dt = this.dt, N = this.N, cw = W / 4, rh = H / 4, mm = cw / 62.5, mv = mm * 10, pxs = 25 * mm, t0 = e.t - 10.2;
-    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.3; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#eaf4f7'; ctx.lineWidth = 1.3; ctx.lineJoin = 'round';
     const trace = (j, x0, y0, ts, te) => {   // min and max per pixel column keeps every QRS peak at about 2 points per pixel
       const b = this.buf[j]; let col = null, mn = 0, mx = 0, kmn = 0, kmx = 0, first = true;
       const emit = () => { const a = kmn < kmx ? [kmn, mn, kmx, mx] : [kmx, mx, kmn, mn];
@@ -530,7 +530,7 @@ export class Live12 {
     grid.forEach((row, i) => row.forEach((L, j) => trace(LEADS.indexOf(L), j * cw + 2, rh * (i + 0.6), t0 + j * 2.5, t0 + (j + 1) * 2.5 - 0.004)));
     trace(1, 2, rh * 3.6, t0, t0 + 10.2);
     ctx.stroke();
-    ctx.fillStyle = '#222'; ctx.font = `600 ${Math.max(10, Math.min(15, mm * 3.2))}px system-ui,sans-serif`; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#cfdbe2'; ctx.font = `600 ${Math.max(10, Math.min(15, mm * 3.2))}px system-ui,sans-serif`; ctx.textBaseline = 'alphabetic';
     grid.forEach((row, i) => row.forEach((L, j) => ctx.fillText(L, j * cw + 5, rh * (i + 0.6) - rh * 0.3))); ctx.fillText('II', 5, rh * 3.6 - rh * 0.3);
   }
 }
@@ -539,22 +539,22 @@ export class Live12 {
 export function draw12(canvas, eng) {
   const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2); canvas.width = r.width * dpr; canvas.height = r.height * dpr;
   const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const W = r.width, H = r.height; ctx.fillStyle = '#fff6f4'; ctx.fillRect(0, 0, W, H);
+  const W = r.width, H = r.height; ctx.fillStyle = '#0e1318'; ctx.fillRect(0, 0, W, H);
   const rows = 4, cw = W / 4, rh = H / rows, mm = cw / 62.5;   // 25 mm/s, 2.5 s per column
-  ctx.strokeStyle = 'rgba(230,120,120,.25)'; ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(255,110,110,.14)'; ctx.lineWidth = 1;
   for (let x = 0; x < W; x += mm) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 0; y < H; y += mm) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  ctx.strokeStyle = 'rgba(220,90,90,.45)';
+  ctx.strokeStyle = 'rgba(255,95,95,.32)';
   for (let x = 0; x < W; x += mm * 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 0; y < H; y += mm * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
   const grid = [['I','aVR','V1','V4'],['II','aVL','V2','V5'],['III','aVF','V3','V6']];
   const t0 = eng.t - 10.2, mv = mm * 10;
   const trace = (lead, x0, y0, ts, te) => {
-    ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.3; ctx.beginPath();
+    ctx.strokeStyle = '#eaf4f7'; ctx.lineWidth = 1.3; ctx.beginPath();
     for (let t = ts; t <= te; t += 0.004) { const x = x0 + (t - ts) * 25 * mm, y = y0 - eng.ecg(t, lead) * mv; t === ts ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
     ctx.stroke();
     for (const sp of eng.spikes(ts, te)) { const x = x0 + (sp - ts) * 25 * mm; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 - mv * 0.9); ctx.stroke(); }
-    ctx.fillStyle = '#222'; ctx.font = `600 ${Math.max(10, mm * 3.2)}px system-ui,sans-serif`; ctx.fillText(lead, x0 + 4, y0 - rh * 0.32);
+    ctx.fillStyle = '#cfdbe2'; ctx.font = `600 ${Math.max(10, mm * 3.2)}px system-ui,sans-serif`; ctx.fillText(lead, x0 + 4, y0 - rh * 0.32);
   };
   grid.forEach((row, i) => row.forEach((lead, j) => trace(lead, j * cw, rh * (i + 0.6), t0 + j * 2.5, t0 + (j + 1) * 2.5 - 0.004)));
   trace('II', 0, rh * 3.6, t0, t0 + 10);

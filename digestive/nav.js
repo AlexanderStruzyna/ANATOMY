@@ -28,8 +28,16 @@
     SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}</b><small>${sub}</small></span></a>`).join('') +
     `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Organ parts</b><small>Every part, layer and cell, with real images</small></span></a>` +
     `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
+    (here ? `<a class="trm" href="#travel"><i>↕</i><span><b class="trmt">Hide travel bar</b><small>The up and down body slider on the side of the 3D view</small></span></a>` : '') +
     `<a class="home" href="${onPages && here ? '../' : SITE}"><i>🏠</i><span><b>All simulators</b></span></a></div>`;
   const btn = nav.querySelector('button');
+  // ↕ travel bar (shared bodyctl rail, MSK and digestive body maps, kidney rail, reproductive travel bar): hide or show it in every simulator, remembered
+  const trMem = {}; const trGet = () => { try { const v = localStorage.getItem('simTravelHidden'); if (v != null) return v === '1'; } catch (e) {} return !!trMem.h; };
+  const trSet = h => { trMem.h = h; try { localStorage.setItem('simTravelHidden', h ? '1' : '0'); } catch (e) {} trApply(); };
+  const trApply = () => { const h = trGet(); document.documentElement.classList.toggle('notrav', h); const t = nav.querySelector('.trmt'); if (t) t.textContent = h ? 'Show travel bar' : 'Hide travel bar'; };
+  const trCss = document.createElement('style'); trCss.textContent = 'html.notrav #bctrav,html.notrav #bmap,html.notrav #rail,html.notrav #trav{display:none!important}'; document.head.appendChild(trCss);
+  window.__simTravel = {hidden: trGet, set: trSet}; trApply();
+  const trm = nav.querySelector('.trm'); if (trm) trm.onclick = e => { e.preventDefault(); trSet(!trGet()); };
   const opm = nav.querySelector('.opm');
   const opShow = () => { if (window.OrganParts) opm.style.display = ''; }; opShow(); setTimeout(opShow, 1500); setTimeout(opShow, 5000);
   const exm = nav.querySelector('.exm');

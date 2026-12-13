@@ -1,6 +1,6 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=41';
 import * as __C from './core.js?v=41'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=41';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=42';
 import {RX, DX} from './explain.js?v=41';
 import {SCEN, GROUPS} from './scen.js?v=41';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -12,9 +12,9 @@ import * as FLOW from './flow.js?v=41';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=41';
 import {IMG} from './images.js?v=41';
 import {STUDY} from './study.js?v=41';
-import * as L3 from './leads3d.js?v=41';
+import * as L3 from './leads3d.js?v=42';
 import {PEARL, together} from './pearls.js?v=41';
-import {LEADDIR, leadOf} from './rhythm.js?v=41';
+import {LEADDIR, leadOf} from './rhythm.js?v=42';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=41';
 import * as CL from './clot.js?v=41';
 import * as HS from './sounds.js?v=41';
