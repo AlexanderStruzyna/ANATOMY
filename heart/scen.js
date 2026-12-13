@@ -11,7 +11,7 @@ const V = o => { const v = Object.assign({}, N, o);
   if (o.svr == null && (o.ci != null || o.sbp != null)) { if (v.co < 0.5) { v.svr = ''; return v; } const map = (v.sbp + 2 * v.dbp) / 3; v.svr = Math.round((map - v.cvp) * 80 / v.co / 10) * 10; }
   return v; };
 
-export const GROUPS = ['Baseline', 'Acute coronary syndromes', 'Shock and haemodynamics', 'Pericardium, valves and muscle', 'Cardiac surgery and devices', 'Arrhythmias', 'Cardiac arrest', 'Electrolytes, drugs and pacing'];
+export const GROUPS = ['Baseline', 'Acute coronary syndromes', 'Shock and haemodynamics', 'Pericardium, valves and muscle', 'Cardiac surgery and devices', 'Arrhythmias', 'Cardiac arrest', 'Electrolytes, drugs and pacing', 'Congenital heart disease'];
 
 export const SCEN = [
 {id:'normal', g:'Baseline', title:'Normal heart', rhythm:'nsr', vit:V({}), vis:{}, view:'front',
@@ -656,4 +656,75 @@ export const SCEN = [
  mgmt:['Vagal manoeuvres (modified Valsalva with leg raise), then adenosine', 'Unstable: synchronised cardioversion', 'Catheter ablation of the accessory pathway is curative (over 95%)'],
  watch:['Pre-excited AF (wide, irregular, very fast) is a different emergency: avoid AV nodal blockers (adenosine, verapamil, diltiazem, digoxin, beta-blockers); give procainamide or cardiovert'],
  tx:[{label:'Modified Valsalva, then adenosine', set:{rhythm:'nsr', hr:82, mods:{delta:true}, vit:{hr:82, sbp:118, dbp:72, ci:2.8}}, note:'Sinus rhythm with the delta wave visible again.'}]},
+
+// ---------------- congenital heart disease, type B dissection, pacemaker sensing (2026-12-13) ----------------
+{id:'tof', g:'Congenital heart disease', title:'Tetralogy of Fallot: hypercyanotic ("tet") spell', rhythm:'stach', hr:168,
+ vit:V({hr:168, sbp:78, dbp:46, spo2:58, cvp:7, pas:16, pad:6, paop:7, ci:2.6, svo2:38, rr:52}), lead:'V1', vis:{rvd:0.45, dil:[0.05, 0.08, -0.05, -0.08], vsd:1}, dev:['vsd'], see:true, flow:true, view:'4ch',
+ sum:'An 8-month-old with unrepaired tetralogy of Fallot becomes deeply blue and floppy after crying. Narrowed RV outflow (infundibular spasm) pushes blue blood from the RV through the VSD into the aorta instead of the lungs.',
+ find:['The four parts: VSD, overriding aorta, RV outflow (pulmonary) stenosis, RV hypertrophy', 'During a spell the harsh RVOT murmur gets QUIETER (less flow through the narrowed outflow)', 'Boot-shaped heart on chest X-ray; right axis deviation and tall R in V1 (RV hypertrophy)', 'Older children squat to raise SVR and push blood back to the lungs'],
+ mgmt:['Calm the child: knee-to-chest position (raises SVR), oxygen', 'Morphine (or intranasal fentanyl) to relax the outflow spasm and slow breathing', 'IV fluid bolus; phenylephrine to raise SVR if still blue', 'Esmolol or propranolol relaxes the infundibulum and slows the rate', 'Definitive: complete surgical repair (VSD patch, relief of the RV outflow), usually at 3 to 6 months'],
+ watch:['Avoid inotropes and anything that drops SVR (they worsen the right-to-left shunt)', 'After repair: pulmonary regurgitation, RV dilation and ventricular arrhythmias decades later (QRS over 180 ms is a risk marker)'],
+ tx:[{label:'Knee-chest, oxygen, morphine', set:{rhythm:'stach', hr:142, vit:{hr:142, sbp:86, dbp:52, spo2:74, svo2:50, rr:40}}, note:'Higher SVR and a relaxed outflow send more RV blood to the lungs.'},
+     {label:'Phenylephrine (raise SVR)', set:{rhythm:'stach', hr:128, vit:{hr:128, sbp:98, dbp:62, spo2:84, svo2:58}}, note:'The aorta is now harder to push into than the pulmonary artery, so the shunt falls.'},
+     {label:'Complete surgical repair', set:{rhythm:'nsr', hr:118, mods:{rbbb:true}, vis:{rvd:0.12, vsd:0, dil:[0, 0.04, 0, 0]}, dev:[], vit:{hr:118, sbp:92, dbp:56, spo2:98, svo2:70, rr:30}}, note:'VSD patched, outflow opened. RBBB is expected after repair.'}]},
+
+{id:'coarct', g:'Congenital heart disease', title:'Coarctation of the aorta in a young adult', rhythm:'nsr', hr:76,
+ vit:V({hr:76, sbp:172, dbp:94, spo2:98, cvp:6, paop:13, ci:3.0}), lead:'V5', mods:{lvh:true}, vis:{sept:0.3}, view:'front',
+ sum:'A 22-year-old has high blood pressure in the arms, cold legs when running, and weak, delayed femoral pulses. The aorta is narrowed just past the left subclavian artery (at the ligamentum arteriosum).',
+ find:['Arm blood pressure higher than leg pressure (over 20 mmHg difference); radio-femoral delay', 'Systolic murmur between the shoulder blades; continuous murmurs from collaterals', 'Chest X-ray: rib notching (enlarged intercostal collaterals) and the "figure 3" sign', 'LVH on ECG and echo; bicuspid aortic valve in about half; associated with Turner syndrome and intracranial (berry) aneurysms'],
+ mgmt:['Measure blood pressure in both arms and a leg', 'CT or MR angiography', 'Balloon angioplasty with a stent (adults) or surgical repair', 'Lifelong blood pressure control and imaging of the repair site'],
+ watch:['Persistent hypertension even after repair', 'Aortic dissection, endocarditis, brain aneurysm rupture', 'Newborns with critical coarctation shock when the ductus closes: prostaglandin E1'],
+ tx:[{label:'Stent across the coarctation', set:{vit:{sbp:132, dbp:78}, vis:{sept:0.22}}, note:'The gradient is gone; LV hypertrophy regresses slowly. Many still need antihypertensives.'}]},
+
+{id:'pda', g:'Congenital heart disease', title:'Patent ductus arteriosus in a preterm baby', rhythm:'stach', hr:168,
+ vit:V({hr:168, sbp:54, dbp:22, spo2:91, cvp:5, pas:40, pad:20, paop:9, ci:3.6, rr:62}), lead:'II', vis:{dil:[0, 0.05, 0.22, 0.18]}, view:'front', flow:true,
+ sum:'A 27-week preterm baby on CPAP at day 5 needs more oxygen. The ductus arteriosus (aorta to pulmonary artery) has stayed open, so blood shunts from the aorta into the lungs, flooding them and stealing flow from the gut and kidneys.',
+ find:['Continuous "machinery" murmur under the left clavicle (may be only systolic when the shunt is big)', 'Bounding pulses and a wide pulse pressure (blood runs off into the lungs in diastole)', 'Enlarged LA and LV (they handle the extra returning blood); LA:Ao ratio over 1.5 on echo', 'Risks: pulmonary haemorrhage, necrotising enterocolitis, kidney injury, intraventricular haemorrhage'],
+ mgmt:['Echo to confirm a significant shunt', 'Fluid restriction; PEEP', 'IV ibuprofen, indomethacin or paracetamol (acetaminophen) to close the duct (prostaglandin inhibition)', 'Catheter device closure or surgical ligation if drugs fail'],
+ watch:['Never close the duct in a duct-dependent lesion (transposition, critical coarctation, pulmonary atresia): those babies need prostaglandin E1 to keep it OPEN', 'Ibuprofen and indomethacin: kidney injury, bleeding, gut perforation'],
+ tx:[{label:'IV ibuprofen: duct closes', set:{hr:150, vis:{dil:[0, 0.02, 0.05, 0.04]}, vit:{hr:150, sbp:56, dbp:34, spo2:96, pas:26, pad:12}}, note:'Diastolic pressure rises as the run-off into the lungs stops.'}]},
+
+{id:'tga', g:'Congenital heart disease', title:'Transposition of the great arteries in a newborn', rhythm:'stach', hr:172,
+ vit:V({hr:172, sbp:62, dbp:36, spo2:52, cvp:6, ci:3.0, svo2:30, rr:68}), lead:'V1', vis:{rvd:0.15}, view:'front',
+ sum:'A term baby turns deeply blue within hours of birth with no murmur. The aorta comes off the RV and the pulmonary artery off the LV, so the two circulations run in parallel: blue blood goes round the body and red blood round the lungs. Survival depends on mixing through the ductus and the foramen ovale.',
+ find:['Profound cyanosis that does not improve with 100% oxygen (fails the hyperoxia test)', 'Little or no murmur; single loud S2', '"Egg on a string" heart on chest X-ray', 'Echo: great arteries run parallel instead of crossing'],
+ mgmt:['Prostaglandin E1 infusion to keep the ductus open (watch for apnoea)', 'Balloon atrial septostomy (Rashkind) to improve mixing at the atrial level', 'Arterial switch operation in the first 2 weeks of life (coronaries are moved too)'],
+ watch:['Prostaglandin E1 causes apnoea, fever and low blood pressure: be ready to intubate', 'After the switch: coronary problems and neo-aortic root dilation'],
+ tx:[{label:'Prostaglandin E1 infusion', set:{vit:{spo2:66, svo2:42}}, note:'An open duct lets some blood cross between the circulations.'},
+     {label:'Balloon atrial septostomy', set:{hr:160, vit:{hr:160, spo2:80, svo2:52, sbp:68, dbp:40}}, note:'A bigger hole between the atria: much better mixing.'},
+     {label:'Arterial switch operation', set:{hr:140, rhythm:'stach', vis:{rvd:0}, vit:{hr:140, spo2:99, svo2:70, sbp:72, dbp:44}}, note:'The arteries are swapped back onto the correct ventricles: normal series circulation.'}]},
+
+{id:'eisenmenger', g:'Congenital heart disease', title:'Eisenmenger syndrome (reversed shunt through a VSD)', rhythm:'nsr', hr:92,
+ vit:V({hr:92, sbp:108, dbp:68, spo2:80, cvp:12, pas:105, pad:52, paop:10, ci:2.2, svo2:54, rr:22}), lead:'V1', mods:{tr:true}, vis:{rvd:0.7, dil:[0.15, 0.25, 0, -0.05], vsd:1}, dev:['vsd'], see:true, flow:true, view:'4ch',
+ sum:'A 34-year-old had a large VSD that was never closed. Years of extra blood flow scarred the lung arteries until pulmonary pressure matched systemic pressure, and the shunt reversed: now blue blood crosses into the left heart.',
+ find:['Central cyanosis and clubbing; secondary polycythaemia (high haemoglobin)', 'Loud P2; the original VSD murmur has faded', 'RV hypertrophy on the ECG and echo, PA pressure at systemic levels', 'Iron deficiency is common and worsens symptoms'],
+ mgmt:['Do NOT close the defect: it is now the RV\'s pressure relief valve', 'Pulmonary vasodilators (bosentan, sildenafil) improve exercise capacity', 'Air filters on every IV line (paradoxical air embolism)', 'Pregnancy is very high risk: counsel and provide effective contraception'],
+ watch:['Avoid sudden drops in SVR (spinal anaesthesia, vasodilators): the right-to-left shunt increases', 'Phlebotomy only for true hyperviscosity symptoms, with fluid replacement', 'Haemoptysis, stroke, brain abscess, sudden death'],
+ tx:[{label:'Pulmonary vasodilator therapy', set:{vit:{spo2:85, pas:94, pad:46, ci:2.5, svo2:58}}, note:'A modest fall in PVR: less right-to-left shunt and better exercise tolerance.'}]},
+
+{id:'typeb', g:'Shock and haemodynamics', title:'Type B aortic dissection (descending aorta)', rhythm:'stach', hr:104,
+ vit:V({hr:104, sbp:198, dbp:108, spo2:97, cvp:7, ci:3.0}), lead:'II', mods:{lvh:true}, vis:{sept:0.2}, view:'back',
+ sum:'A 64-year-old smoker with poorly controlled blood pressure has sudden tearing pain between the shoulder blades. The tear starts beyond the left subclavian artery and runs down the descending aorta.',
+ find:['Tearing back pain, maximal at onset', 'Often severe hypertension (unlike many type A dissections with shock)', 'CT angiography: intimal flap in the descending aorta, ascending aorta spared', 'Look for malperfusion: gut ischaemia (pain, lactate), kidney injury, leg ischaemia, spinal cord ischaemia'],
+ mgmt:['Pain control (opioids)', 'IV beta-blocker FIRST (esmolol or labetalol): heart rate under 60', 'Then a vasodilator if needed (nicardipine or nitroprusside): systolic 100 to 120 mmHg', 'Uncomplicated: medical therapy in the ICU. Complicated (rupture, malperfusion, uncontrolled pain or pressure): endovascular stent graft (TEVAR)'],
+ watch:['A vasodilator before the beta-blocker causes reflex tachycardia and more shear on the flap', 'Type A (ascending aorta) needs emergency surgery: always image the whole aorta'],
+ tx:[{label:'IV esmolol (rate first)', set:{rhythm:'nsr', hr:62, vit:{hr:62, sbp:156, dbp:92}}, note:'Lower dP/dt (force of each beat) reduces the shear on the tear.'},
+     {label:'Esmolol, then nicardipine', set:{rhythm:'nsr', hr:60, vit:{hr:60, sbp:114, dbp:70}}, note:'Targets met: heart rate under 60, systolic 100 to 120.'}]},
+
+{id:'oversense', g:'Electrolytes, drugs and pacing', title:'Pacemaker oversensing (long pauses)', rhythm:'chb', hr:30,
+ vit:V({hr:30, sbp:82, dbp:48, spo2:95, cvp:10, ci:1.7}), lead:'II', dev:['ppm'], view:'front',
+ sum:'A 79-year-old who is pacemaker dependent faints while using a hand drill. The pacemaker mistakes electrical noise (or muscle activity) for heartbeats and holds back its pacing, leaving only a slow escape rhythm.',
+ find:['Pauses with NO pacing spikes even though the rate is far below the set lower rate', 'Triggers: muscle activity (myopotentials), electromagnetic interference, T waves, lead fracture noise', 'Device check shows sensed events where there was no beat'],
+ mgmt:['Put a magnet over the pacemaker: asynchronous pacing (VOO/DOO) at the magnet rate, ignoring all sensing', 'Transcutaneous pacing if unstable and no magnet', 'Reprogram the sensitivity (less sensitive) or replace a fractured lead', 'Avoid strong electromagnetic fields; keep phones 15 cm from the device'],
+ watch:['A magnet over an ICD suspends shocks and does NOT change pacing', 'Undersensing is the opposite problem: spikes fire on top of the patient\'s own beats and can land on the T wave'],
+ tx:[{label:'Magnet over the pacemaker', set:{rhythm:'vpace', hr:85, vit:{hr:85, sbp:114, dbp:66, ci:2.6}}, note:'Asynchronous pacing at the magnet rate: every spike captures.'},
+     {label:'Reprogram the sensitivity', set:{rhythm:'vpace', hr:70, vit:{hr:70, sbp:118, dbp:70, ci:2.6}}, note:'The device no longer counts noise as beats.'}]},
+
+{id:'undersense', g:'Electrolytes, drugs and pacing', title:'Pacemaker failure to sense (undersensing)', rhythm:'undersense', hr:72,
+ vit:V({hr:72, sbp:124, dbp:74, spo2:97, ci:2.8}), lead:'II', dev:['ppm'], view:'front',
+ sum:'A 70-year-old with a VVI pacemaker has palpitations. The pacemaker does not "see" the patient\'s own beats, so it keeps firing on its own timetable: spikes land in the middle of the patient\'s QRS complexes and T waves.',
+ find:['Pacing spikes that come too early, after the patient\'s own beats', 'Spikes falling on T waves (R-on-T: risk of VT or VF)', 'Causes: lead displacement, low-amplitude own beats after an MI, sensitivity set too high a number, battery depletion, electrolyte problems'],
+ mgmt:['Chest X-ray for lead position; device interrogation', 'Reprogram the sensitivity (a lower mV setting = more sensitive)', 'Correct potassium and magnesium; reposition a displaced lead'],
+ watch:['A spike on the T wave can trigger VT or VF: have pads on', 'A magnet will make this worse (forces asynchronous pacing)'],
+ tx:[{label:'Reprogram the sensitivity', set:{rhythm:'vpace', hr:70, vit:{hr:70}}, note:'The device now senses the own beats and only paces when needed.'}]},
 ];

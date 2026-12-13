@@ -135,7 +135,8 @@ import('./core.js?v=35').then(m => m.on('error', showErr));
     requestAnimationFrame(loop);
   };
   mon.measure(); requestAnimationFrame(loop);
-  window.__ex = EX; window.__sim = {restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
+  window.__ex = EX; window.__sim = {restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+    get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
 
 // smooth transitions of the visible disease state
@@ -810,12 +811,12 @@ function makeDrag(box, handle) {
 // The info box, picture, device menu, defibrillator, listening panel, image viewer and live 12-lead all open in the same
 // corners. When one opens on top of another it steps down and across; the one you touch comes to the front; on a phone
 // the others shrink to their title bars and stack above it so nothing hides behind anything else.
-const FLOATS = ['explain', 'picture', 'devmenu', 'defib', 'dripbox', 'listen', 'imgwin', 'live12'], FSEL = FLOATS.map(f => '#' + f).join(',');
+const FLOATS = ['explain', 'picture', 'devmenu', 'defib', 'dripbox', 'listen', 'imgwin', 'live12', 'pvbox', 'echobox', 'linebox', 'cathbox'], FSEL = FLOATS.map(f => '#' + f).join(',');
 let floatZ = 48; const fState = new Map();
 function fOpen(e) { return !!e && getComputedStyle(e).display !== 'none'; }
 function fRaise(e) { if (floatZ > 140) { FLOATS.forEach(f => { const x = document.getElementById(f); if (x) x.style.zIndex = ''; }); floatZ = 48; } e.style.zIndex = String(++floatZ); }
 function fReset(e) { if (e.dataset.moved || !e.dataset.casc) return; ['left', 'top', 'right', 'bottom'].forEach(k => e.style[k] = ''); delete e.dataset.casc; }
-function fCanMin(e) { return ['explain', 'picture', 'defib', 'listen', 'live12'].includes(e.id); }
+function fCanMin(e) { return ['explain', 'picture', 'defib', 'listen', 'live12', 'pvbox', 'echobox', 'linebox', 'cathbox'].includes(e.id); }
 function fOpened(e) {
   fRaise(e); const others = FLOATS.map(f => document.getElementById(f)).filter(x => x && x !== e && fOpen(x));
   if (innerWidth < 760) {
