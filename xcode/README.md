@@ -9,4 +9,7 @@ Open `xcode/AnatomyPlus.xcodeproj` in Xcode 16 or newer.
   Pull the latest repo before archiving and the app picks up every simulator update.
 - Paywall: `ContentView.swift` (subscription group 22691653, monthly + yearly).
 - Icons: `AppIcon` (realistic brain) and alternate `AppIconHeart` (iPhone/iPad only).
-- Before the first build, pick your team in Signing & Capabilities.
+- Signing team is set: Evidence Based Outcomes LLC (`QK6U6MZFVM`).
+- Product > Archive fails until a test device is registered with the team (automatic signing
+  wants a development profile). Use `./archive.sh <build number> [export|upload]` instead: it
+  archives unsigned, then signs for the App Store while exporting (`upload` sends it to App Store Connect).
