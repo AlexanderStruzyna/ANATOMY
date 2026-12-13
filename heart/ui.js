@@ -718,6 +718,8 @@ function focusFrame() {
 function panelShift() {
   const cv = get().renderer.domElement.parentElement, e = $('#explain'); if (!cv) return;
   const cr = cv.getBoundingClientRect(); let sh = 0;
+  // the box ends above the bottom of the 3D view, so it never covers the view buttons under it (unless resized by hand)
+  if (e && e.classList.contains('on') && innerWidth > 760 && !e.style.height) { const et = e.getBoundingClientRect().top; if (et < cr.bottom) e.style.maxHeight = Math.max(180, Math.floor(cr.bottom - et - 8)) + 'px'; }
   if (e && e.classList.contains('on') && !e.classList.contains('min') && cr.width >= 640) {
     const er = e.getBoundingClientRect();
     if (er.height > 120 && er.right > cr.left && er.left < cr.left + cr.width * 0.4 && er.bottom > cr.top + 40 && er.top < cr.bottom - 40) sh = Math.min((er.right - cr.left) / 2, cr.width * 0.24);

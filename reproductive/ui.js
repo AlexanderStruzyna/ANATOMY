@@ -212,7 +212,7 @@ function renderCycle() {
   if (S.sex === 'M') {
     host.innerHTML = `<h2>Male hormones</h2><canvas class="hormone" id="hcv"></canvas><div class="facts">GnRH pulses from the hypothalamus drive LH (Leydig cells: testosterone) and FSH (Sertoli cells: sperm production, inhibin B). Testosterone and inhibin feed back to switch them off. Spermatogenesis takes ~74 days; sperm then mature in the epididymis for ~2 weeks.</div><button class="btn" id="tgF">Switch to the female model for the cycle and pregnancy</button>`;
     $('#tgF').onclick = () => { setSex('F'); renderCycle(); };
-    requestAnimationFrame(() => drawMale($('#hcv'))); return;
+    requestAnimationFrame(() => drawMale($('#hcv'))); { const cv = $('#hcv'); let lw = 0; if (cv && window.ResizeObserver) new ResizeObserver(() => { if (cv.isConnected && cv.clientWidth && cv.clientWidth !== lw) { lw = cv.clientWidth; drawMale(cv); } }).observe(cv); } return;
   }
   const day = S.cycleDay || 14, w = P?.week ?? 20;
   host.innerHTML = `<h2>Cycle &amp; pregnancy</h2>
@@ -250,6 +250,8 @@ function renderCycle() {
   PGX.render($('#pgx'), UI);
   $('#lplay').onclick = () => LAB.play(UI);
   requestAnimationFrame(() => drawCycle($('#hcv'), S.cycleDay));
+  // the tab may be hidden when this runs (canvas 0 wide): draw again once it has a size
+  { const cv = $('#hcv'); let lw = 0; if (cv && window.ResizeObserver) new ResizeObserver(() => { if (cv.isConnected && cv.clientWidth && cv.clientWidth !== lw) { lw = cv.clientWidth; drawCycle(cv, S.cycleDay); } }).observe(cv); }
 }
 function drawCycle(cv, day) {
   if (!cv) return; const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, devicePixelRatio); cv.width = W * dpr; cv.height = H * dpr;
