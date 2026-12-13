@@ -13,29 +13,43 @@ final class LocalFiles: NSObject, WKURLSchemeHandler {
                  "wasm": "application/wasm", "png": "image/png", "jpg": "image/jpeg",
                  "jpeg": "image/jpeg", "webp": "image/webp", "woff2": "font/woff2", "ttf": "font/ttf"]
 
+    // Files are read off the main thread, so taps, scrolling and the 3D view never wait on a big model file
+    // (several are 5-10 MB). The app's files never change while it runs, so WebKit may keep them in memory.
+    private let queue = DispatchQueue(label: "app.local.files", qos: .userInitiated, attributes: .concurrent)
+    private var stopped = Set<ObjectIdentifier>()   // touched only on the main thread
+
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         guard let url = task.request.url else { return }
-        var path = url.path.removingPercentEncoding ?? url.path
-        if path.isEmpty || path.hasSuffix("/") { path += "index.html" }
-        var file = root.appendingPathComponent(path)
-        var isDir: ObjCBool = false
-        if FileManager.default.fileExists(atPath: file.path, isDirectory: &isDir), isDir.boolValue {
-            file = file.appendingPathComponent("index.html")
+        let id = ObjectIdentifier(task)
+        stopped.remove(id)
+        let root = self.root, types = self.types
+        queue.async { [weak self] in
+            var path = url.path.removingPercentEncoding ?? url.path
+            if path.isEmpty || path.hasSuffix("/") { path += "index.html" }
+            var file = root.appendingPathComponent(path)
+            var isDir: ObjCBool = false
+            if FileManager.default.fileExists(atPath: file.path, isDirectory: &isDir), isDir.boolValue {
+                file = file.appendingPathComponent("index.html")
+            }
+            let data = try? Data(contentsOf: file, options: .mappedIfSafe)
+            let ext = file.pathExtension.lowercased()
+            let mime = types[ext] ?? UTType(filenameExtension: ext)?.preferredMIMEType ?? "application/octet-stream"
+            DispatchQueue.main.async {
+                guard let self = self, !self.stopped.contains(id) else { return }
+                guard let data = data else {
+                    task.didReceive(HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: nil)!)
+                    task.didFinish()
+                    return
+                }
+                let headers = ["Content-Type": mime, "Content-Length": "\(data.count)",
+                               "Access-Control-Allow-Origin": "*", "Cache-Control": "max-age=31536000"]
+                task.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers)!)
+                task.didReceive(data)
+                task.didFinish()
+            }
         }
-        guard let data = try? Data(contentsOf: file) else {
-            task.didReceive(HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: nil)!)
-            task.didFinish()
-            return
-        }
-        let ext = file.pathExtension.lowercased()
-        let mime = types[ext] ?? UTType(filenameExtension: ext)?.preferredMIMEType ?? "application/octet-stream"
-        let headers = ["Content-Type": mime, "Content-Length": "\(data.count)",
-                       "Access-Control-Allow-Origin": "*", "Cache-Control": "no-cache"]
-        task.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers)!)
-        task.didReceive(data)
-        task.didFinish()
     }
-    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) { stopped.insert(ObjectIdentifier(task)) }
 }
 
 /// Receives messages from the page (settings.js gear -> App icon).
