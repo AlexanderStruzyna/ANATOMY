@@ -3223,6 +3223,8 @@ function secPickAt(cx,cy){if(!SEC.on)return null;const rc=canvas.getBoundingClie
 {let dn=null;canvas.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY]});canvas.addEventListener('pointerup',e=>{if(!SEC.on||!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5||e.button!==0)return;const r=secPickAt(e.clientX,e.clientY);if(r&&r.T&&r.T.name)setTimeout(()=>{try{selTarget(r.T)}catch(er){console.warn(er)}},0)})}
 
 /* Slice panel (axial, coronal, sagittal insets): use the same true cut faces instead of the old flat fill */
+/* where the slice inset sits: above the view buttons when it would run under them */
+function slY(mpr,s){if(innerWidth<=600&&!SLBIG)return vbH()+14;if(SLBIG)return 12;const vw=$('#views'),st=$('.stage');if(!vw||!vw.offsetParent||!st)return 12;const S=st.getBoundingClientRect(),r=vw.getBoundingClientRect();if(!r.width)return 12;const right=S.left+12+(mpr?3*s+20:s);return right>r.left-6?Math.max(12,Math.round(S.bottom-r.top+8)):12}
 SEC.kids=[];SEC.stick=0;
 renderSlice=function(){if(SLICE==='off')return;const st=$('.stage');const W=st.clientWidth,H=st.clientHeight;const mpr=SLICE==='mpr';
  const modes=mpr?['ax','cor','sag']:[SLICE];const s=SLBIG?(mpr?Math.round(Math.min((W-44)/3,H-60)):Math.round(Math.min(W-24,H-60))):mpr?Math.round(Math.min((W-48)/3.3,H*0.34,250)):Math.round(Math.min(W*0.42,H*0.55,340));
@@ -3231,14 +3233,14 @@ renderSlice=function(){if(SLICE==='off')return;const st=$('.stage');const W=st.c
  const ops=Object.values(HEM).map(h=>h.mat.opacity),hvis=Object.values(HEM).map(h=>h.sim.mesh.visible);Object.values(HEM).forEach(h=>{h.mat.opacity=1;h.sim.mesh.visible=true});const ov=[...HOVO,...SELO].map(m=>m.visible);[...HOVO,...SELO].forEach(m=>{if(m.material===HLX||m.material===HLSX)m.visible=false});
  const gs=['vein','flow','labels','skull','men'].map(k=>[k,G[k].visible]),es=E.filter(e=>e.vor||e.deco||/bv\d|TRO|LAB|SMCV/.test(e.id)).map(e=>[e,e.mesh.visible]);for(const[k]of gs)G[k].visible=false;for(const[e]of es)e.mesh.visible=false;
  const wasOn=SEC.on,emap=new Map(SEC.edm);secClip(true);if(SEC.stick++%15===0||!SEC.kids.length)secRegister();const kv=SEC.kids.map(k=>k.visible);for(const k of SEC.kids)k.visible=true;const gv=SECG.visible;SECG.visible=true;ocam.layers.enable(SECL);
- const bg=scene.background;scene.background=SLBG;renderer.clippingPlanes=[slP];renderer.setScissorTest(true);let lbl='';
- modes.forEach((md,k)=>{const v=mpr?(md==='ax'?(MPRP.y+6)/11.5:md==='cor'?(MPRP.z+9)/17.5:(MPRP.x+6.5)/13):+$('#slv').value;lbl=sliceSetup(md,clamp(v,0,1));const a=md==='ax'?9.6:md==='cor'?8.6:10;ocam.left=-a;ocam.right=a;ocam.top=a;ocam.bottom=-a;ocam.updateProjectionMatrix();
+ const bg=scene.background;scene.background=SLBG;renderer.clippingPlanes=[slP];renderer.setScissorTest(true);let lbl='';const SLY=slY(mpr,s);if(mpr){const y0=SLY,cc=renderer.getClearColor(new THREE.Color()),ca=renderer.getClearAlpha();renderer.setViewport(12,y0,3*s+20,s);renderer.setScissor(12,y0,3*s+20,s);renderer.setClearColor(SLBG,1);renderer.clear(true,true,false);renderer.setClearColor(cc,ca)}
+ modes.forEach((md,k)=>{const v=mpr?(md==='ax'?(MPRP.y+6)/11.5:md==='cor'?(MPRP.z+9)/17.5:((Math.abs(MPRP.x)<0.8?(MPRP.x<0?-0.8:0.8):MPRP.x)+6.5)/13):+$('#slv').value;lbl=sliceSetup(md,clamp(v,0,1));const a=md==='ax'?9.6:md==='cor'?8.6:10;ocam.left=-a;ocam.right=a;ocam.top=a;ocam.bottom=-a;ocam.updateProjectionMatrix();
   clipPlane.copy(slP);const mid=md==='sag'&&Math.abs(slP.constant)<0.6;SECG.visible=!mid;for(const kk of SEC.kids)kk.visible=!mid;FILLS.forEach(f=>f.visible=mid);const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}secHull();seciSync(true);if(SECI.on&&!SEC.planes.get(5))secRegister();
-  const x=12+k*(s+10),y=(innerWidth<=600&&!SLBIG)?vbH()+14:12;renderer.setViewport(x,y,s,s);renderer.setScissor(x,y,s,s);renderer.render(scene,ocam)});
+  const x=12+k*(s+10),y=SLY;renderer.setViewport(x,y,s,s);renderer.setScissor(x,y,s,s);renderer.render(scene,ocam)});
  scene.background=bg;renderer.setScissorTest(false);renderer.clippingPlanes=[];renderer.setViewport(0,0,W,H);G.labels.visible=lv;G.hern.visible=hv;FILLS.forEach((f,i)=>f.visible=fv[i]);clipPlane.normal.copy(pn);clipPlane.constant=pc;clipPlane2.constant=p2;
  Object.values(HEM).forEach((h,i)=>{h.mat.opacity=ops[i];h.sim.mesh.visible=hvis[i]});[...HOVO,...SELO].forEach((m,i)=>m.visible=ov[i]);for(const[k,v]of gs)G[k].visible=v;for(const[e,v]of es)e.mesh.visible=v;
  if(!wasOn){SEC.kids.forEach((k,i)=>k.visible=false);SECG.visible=false;SEC.slClip=true;for(const[m,v]of SEC.edm)if(!emap.has(m))m.visible=v;for(const m of[...SEC.edm.keys()])if(!emap.has(m))SEC.edm.delete(m)}else{SEC.kids.forEach((k,i)=>k.visible=kv[i]);secHull();SECI.tk='';seciSync(true);SECG.visible=gv;const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}}
- const b=$('#slbox');b.style.bottom=((innerWidth<=600&&!SLBIG)?vbH()+14:12)+'px';b.style.width=(mpr?3*s+20:s)+'px';b.style.height=s+'px';$('#sllab').textContent=mpr?'Axial (from below), coronal and sagittal through the selected structure':lbl};
+ const b=$('#slbox');b.style.bottom=SLY+'px';b.style.width=(mpr?3*s+20:s)+'px';b.style.height=s+'px';$('#sllab').textContent=mpr?'Axial (from below), coronal and sagittal through the selected structure':lbl};
 
 /* The cortex mesh is open around the deep core (basal ganglia, thalamus, internal capsule), so that core would show as a hole on a cut.
    Fill it with white matter: the 2D convex hull of every deep structure and ventricle where the plane passes, drawn under the nuclei. */
@@ -4038,5 +4040,5 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
-<script type="text/x-brainwait" src="layoutfix.js?v=2" defer></script>
+<script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 </body></html>
