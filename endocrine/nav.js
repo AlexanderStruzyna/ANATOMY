@@ -10,6 +10,12 @@
   SIMS.push(['endocrine', '🦋', 'Endocrine', 'Glands, hormones, axes']);
   SIMS.push(['renal', '🫘', 'Kidneys', 'AKI, electrolytes, dialysis']);
   SIMS.push(['reproductive', '🤰', 'Reproductive', 'Pregnancy, OB, gyn, urology']);
+  // order chosen on the home page (simorder.js): favourites first, then the saved order; default brain, heart, lungs, kidneys, then the rest
+  const ORD = ['brain-sim', 'heart', 'lungs', 'renal', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive'];
+  const soRd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || []; } catch (e) { return []; } };
+  const soO = soRd('simOrder'), FAV = soRd('simFavs');
+  const soKey = d => (FAV.includes(d) ? 0 : 1000) + (soO.length ? (soO.includes(d) ? soO.indexOf(d) : 100 + ORD.indexOf(d)) : ORD.indexOf(d));
+  SIMS.sort((a, b) => soKey(a[0]) - soKey(b[0]));
   // the iPhone/iPad/Mac app serves the bundled files from app://local/, so it counts as the full site too (links stay inside the app)
   const onPages = /github\.io$/.test(location.hostname) || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname);
   const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
@@ -21,16 +27,17 @@
 #simnav .m{display:none;position:absolute;right:0;top:40px;width:250px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(12,18,24,.97);border:1px solid #3a5566;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #simnav.on .m{display:block}#simnav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:#e6eef4;text-decoration:none}
 #simnav a:hover,#simnav a:focus{background:#1c2c38}#simnav a.cur{background:#14394a;outline:1px solid #2bc4e0}#simnav a i{font-style:normal;font-size:22px}
-#simnav a small{display:block;color:#9fb3c2;font-size:12px}#simnav .home{border-top:1px solid #253542;margin-top:4px}`;
+#simnav a small{display:block;color:#9fb3c2;font-size:12px}#simnav a em.fv{font-style:normal;color:#ffd24a}#simnav .home{border-top:1px solid #253542;margin-top:4px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const nav = document.createElement('nav'); nav.id = 'simnav'; nav.setAttribute('aria-label', 'Simulators');
   const cur = SIMS.find(s => s[0] === here);
   nav.innerHTML = `<button aria-expanded="false" aria-haspopup="true">${cur ? cur[1] + ' ' : ''}Simulators ▾</button><div class="m">` +
-    SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}</b><small>${sub}</small></span></a>`).join('') +
+    SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" data-d="${d}" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}${FAV.includes(d) ? ' <em class="fv" aria-label="favourite">★</em>' : ''}</b><small>${sub}</small></span></a>`).join('') +
     `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Organ parts</b><small>Every part, layer and cell, with real images</small></span></a>` +
     `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
     (here ? `<a class="trm" href="#travel"><i>↕</i><span><b class="trmt">Hide travel bar</b><small>The up and down body slider on the side of the 3D view</small></span></a>` : '') +
-    `<a class="home" href="${onPages ? (here ? '../' : './') : SITE}"><i>🏠</i><span><b>All simulators</b></span></a></div>`;
+    `<a class="home" href="${onPages ? (here ? '../' : './') : SITE}"><i>🏠</i><span><b>All simulators</b></span></a>` +
+    `<a class="orgm" href="${onPages ? (here ? '../' : './') : SITE}#organize"><i>☆</i><span><b>Favourites and order</b><small>Star and reorder simulators on the home page</small></span></a></div>`;
   const btn = nav.querySelector('button');
   // ↕ travel bar (shared bodyctl rail, MSK and digestive body maps, kidney rail, reproductive travel bar): hide or show it in every simulator, remembered
   const trMem = {}; const trGet = () => { try { const v = localStorage.getItem('simTravelHidden'); if (v != null) return v === '1'; } catch (e) {} return !!trMem.h; };
@@ -45,7 +52,12 @@
   const exShow = () => { if (window.ExamX) exm.style.display = ''; }; exShow(); setTimeout(exShow, 1500); setTimeout(exShow, 5000);
   exm.onclick = e => { e.preventDefault(); nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); window.ExamX?.open(); };
   opm.onclick = e => { e.preventDefault(); nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); window.OrganParts?.list(); };
-  btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('on'); btn.setAttribute('aria-expanded', o); };
+  // re-read the saved order each time the menu opens (the home page can change it without a reload)
+  const soApply = () => { const o = soRd('simOrder'), f = soRd('simFavs'); soO.splice(0, soO.length, ...o); FAV.splice(0, FAV.length, ...f);
+    const m = nav.querySelector('.m'), as = [...m.querySelectorAll('a[data-d]')].sort((a, b) => soKey(a.dataset.d) - soKey(b.dataset.d));
+    const first = m.querySelector('a:not([data-d])'); as.forEach(a => { m.insertBefore(a, first); const b = a.querySelector('b'), fv = b.querySelector('.fv');
+      if (FAV.includes(a.dataset.d) && !fv) b.insertAdjacentHTML('beforeend', ' <em class="fv" aria-label="favourite">★</em>'); else if (!FAV.includes(a.dataset.d) && fv) fv.remove(); }); };
+  btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('on'); btn.setAttribute('aria-expanded', o); if (o) soApply(); };
   document.addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('on'); });
   // sit in the page's own header (or beside the title) so it never covers search boxes, legends or buttons;
@@ -118,7 +130,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   fl.onclick = e => {
     e.stopPropagation();
     if (nav.classList.contains('float') && nav.classList.contains('on')) { close(); return; }
-    nav.classList.add('float', 'on'); document.body.appendChild(nav); btn.setAttribute('aria-expanded', true); check();
+    nav.classList.add('float', 'on'); document.body.appendChild(nav); btn.setAttribute('aria-expanded', true); soApply(); check();
   };
   const close = () => {
     nav.classList.remove('on'); btn.setAttribute('aria-expanded', false);
