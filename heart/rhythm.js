@@ -500,9 +500,9 @@ export class Live12 {
   mkGrid(W, H, dpr) {
     const g = this.grid; g.width = W * dpr; g.height = H * dpr; const ctx = g.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#0e1318'; ctx.fillRect(0, 0, W, H); const mm = W / 4 / 62.5;
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,110,110,.13)'; ctx.beginPath();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,110,110,.07)'; ctx.beginPath();
     for (let x = 0; x < W; x += mm) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 0; y < H; y += mm) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,95,95,.32)'; ctx.beginPath();
+    ctx.strokeStyle = 'rgba(255,95,95,.2)'; ctx.beginPath();
     for (let x = 0; x < W; x += mm * 5) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = 0; y < H; y += mm * 5) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke();
     ctx.strokeStyle = 'rgba(220,232,238,.45)'; ctx.beginPath(); for (let j = 1; j < 4; j++) { const x = Math.round(j * W / 4) + 0.5; for (let i = 0; i < 3; i++) { const y = H / 4 * (i + 0.6); ctx.moveTo(x, y - mm * 3); ctx.lineTo(x, y + mm * 3); } } ctx.stroke();
   }
@@ -541,10 +541,10 @@ export function draw12(canvas, eng) {
   const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const W = r.width, H = r.height; ctx.fillStyle = '#0e1318'; ctx.fillRect(0, 0, W, H);
   const rows = 4, cw = W / 4, rh = H / rows, mm = cw / 62.5;   // 25 mm/s, 2.5 s per column
-  ctx.strokeStyle = 'rgba(255,110,110,.14)'; ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(255,110,110,.07)'; ctx.lineWidth = 1;
   for (let x = 0; x < W; x += mm) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 0; y < H; y += mm) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  ctx.strokeStyle = 'rgba(255,95,95,.32)';
+  ctx.strokeStyle = 'rgba(255,95,95,.2)';
   for (let x = 0; x < W; x += mm * 5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
   for (let y = 0; y < H; y += mm * 5) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
   const grid = [['I','aVR','V1','V4'],['II','aVL','V2','V5'],['III','aVF','V3','V6']];
