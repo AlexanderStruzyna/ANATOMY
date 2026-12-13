@@ -12,7 +12,10 @@ struct ContentView: View {
     var body: some View {
         Group {
             if subscribed {
-                SimulatorWebView().ignoresSafeArea()
+                SimulatorWebView()
+                    // stay clear of the notch, Dynamic Island and home bar (taps there go to iPhone, not the app);
+                    // the page colour fills the edges so it still looks full screen
+                    .background(Color(red: 0.043, green: 0.067, blue: 0.09).ignoresSafeArea())
             } else if !checked {
                 ProgressView()
             } else {
