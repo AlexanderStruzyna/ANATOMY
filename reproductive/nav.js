@@ -244,12 +244,20 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
       if (slowNet) msg.push('The 3D model (' + mb.toFixed(1) + ' MB) took <b>' + Math.round(secs) + ' s</b> to download (' + (mb / secs).toFixed(2) + ' MB/s), so the <b>network</b> is slow here (work networks often filter downloads). ' +
         'After the first visit it opens from this device&rsquo;s copy.');
       if (!msg.length) return;
-      var d = document.createElement('div');
-      d.style.cssText = 'position:fixed;left:8px;bottom:8px;max-width:min(420px,calc(100vw - 16px));z-index:99999;background:#1d2633;color:#e8eef5;border:1px solid #f2a33a;border-radius:10px;padding:10px 32px 10px 12px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5)';
-      d.innerHTML = '<b style="color:#f2a33a">Why this is slow</b><br>' + msg.join('<br><br>') + '<div style="opacity:.6;font-size:11px;margin-top:6px">Graphics: ' + String(rend).replace(/[<>&]/g, '') + '</div>';
-      var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Close');
-      x.style.cssText = 'position:absolute;top:4px;right:6px;background:none;border:0;color:#e8eef5;font-size:20px;cursor:pointer';
-      x.onclick = function () { d.remove(); }; d.appendChild(x); document.body.appendChild(d);
+      // a small banner that never covers the controls: tap it to read why, × to dismiss (remembered for this browser)
+      if (localStorage.getItem('anat.slownote') === (soft ? 'gpu' : 'net')) return;
+      var d = document.createElement('div'), open = false;
+      d.setAttribute('role', 'status');
+      d.style.cssText = 'position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 6px);max-width:min(420px,calc(100vw - 170px));z-index:99999;background:rgba(29,38,51,.96);color:#e8eef5;border:1px solid #f2a33a;border-radius:999px;padding:4px 30px 4px 10px;font:12.5px/1.35 system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer';
+      var head = document.createElement('div'); head.innerHTML = '<b style="color:#f2a33a">&#9888; Slow ' + (soft ? '3D' : 'download') + '</b> <u style="opacity:.8">why?</u>';
+      var body = document.createElement('div'); body.style.cssText = 'display:none;margin-top:6px;max-height:50vh;overflow:auto';
+      body.innerHTML = msg.join('<br><br>') + '<div style="opacity:.6;font-size:11px;margin-top:6px">Graphics: ' + String(rend).replace(/[<>&]/g, '') + '</div>';
+      d.appendChild(head); d.appendChild(body);
+      d.onclick = function (ev) { if (ev.target === x) return; open = !open; body.style.display = open ? 'block' : 'none'; d.style.borderRadius = open ? '10px' : '999px'; d.style.padding = open ? '8px 30px 10px 12px' : '4px 30px 4px 10px'; d.style.maxWidth = open ? 'min(420px,calc(100vw - 16px))' : 'min(420px,calc(100vw - 170px))'; d.style.opacity = '1'; };
+      var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Dismiss');
+      x.style.cssText = 'position:absolute;top:0;right:4px;background:none;border:0;color:#e8eef5;font-size:19px;line-height:26px;cursor:pointer;padding:0 4px';
+      x.onclick = function () { try { localStorage.setItem('anat.slownote', soft ? 'gpu' : 'net'); } catch (e) {} d.remove(); }; d.appendChild(x); document.body.appendChild(d);
+      setTimeout(function () { if (!open && d.parentNode) { d.style.transition = 'opacity .6s'; d.style.opacity = '.55'; } }, 8000);
     } catch (e) {}
   }
   if (document.readyState === 'complete') setTimeout(check, 2500); else addEventListener('load', function () { setTimeout(check, 2500); });

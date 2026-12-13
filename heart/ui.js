@@ -1,24 +1,24 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=35';
-import * as __C from './core.js?v=35'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=35';
-import {RX, DX} from './explain.js?v=35';
-import {SCEN, GROUPS} from './scen.js?v=35';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=41';
+import * as __C from './core.js?v=41'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=41';
+import {RX, DX} from './explain.js?v=41';
+import {SCEN, GROUPS} from './scen.js?v=41';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=35';
-import * as DV2 from './devices2.js?v=35';
-import * as FLOW from './flow.js?v=35';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=35';
-import {IMG} from './images.js?v=35';
-import {STUDY} from './study.js?v=35';
-import * as L3 from './leads3d.js?v=35';
-import {PEARL, together} from './pearls.js?v=35';
-import {LEADDIR, leadOf} from './rhythm.js?v=35';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=35';
-import * as CL from './clot.js?v=35';
-import * as HS from './sounds.js?v=35';
-import * as DRP from './drips.js?v=35';
+import * as EX from './extras.js?v=41';
+import * as DV2 from './devices2.js?v=41';
+import * as FLOW from './flow.js?v=41';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=41';
+import {IMG} from './images.js?v=41';
+import {STUDY} from './study.js?v=41';
+import * as L3 from './leads3d.js?v=41';
+import {PEARL, together} from './pearls.js?v=41';
+import {LEADDIR, leadOf} from './rhythm.js?v=41';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=41';
+import * as CL from './clot.js?v=41';
+import * as HS from './sounds.js?v=41';
+import * as DRP from './drips.js?v=41';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -86,7 +86,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=35').then(m => m.on('error', showErr));
+import('./core.js?v=41').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -135,7 +135,8 @@ import('./core.js?v=35').then(m => m.on('error', showErr));
     requestAnimationFrame(loop);
   };
   mon.measure(); requestAnimationFrame(loop);
-  window.__ex = EX; window.__sim = {restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
+  window.__ex = EX; window.__sim = {restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+    get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
 
 // smooth transitions of the visible disease state
@@ -810,12 +811,12 @@ function makeDrag(box, handle) {
 // The info box, picture, device menu, defibrillator, listening panel, image viewer and live 12-lead all open in the same
 // corners. When one opens on top of another it steps down and across; the one you touch comes to the front; on a phone
 // the others shrink to their title bars and stack above it so nothing hides behind anything else.
-const FLOATS = ['explain', 'picture', 'devmenu', 'defib', 'dripbox', 'listen', 'imgwin', 'live12'], FSEL = FLOATS.map(f => '#' + f).join(',');
+const FLOATS = ['explain', 'picture', 'devmenu', 'defib', 'dripbox', 'listen', 'imgwin', 'live12', 'pvbox', 'echobox', 'linebox', 'cathbox'], FSEL = FLOATS.map(f => '#' + f).join(',');
 let floatZ = 48; const fState = new Map();
 function fOpen(e) { return !!e && getComputedStyle(e).display !== 'none'; }
 function fRaise(e) { if (floatZ > 140) { FLOATS.forEach(f => { const x = document.getElementById(f); if (x) x.style.zIndex = ''; }); floatZ = 48; } e.style.zIndex = String(++floatZ); }
 function fReset(e) { if (e.dataset.moved || !e.dataset.casc) return; ['left', 'top', 'right', 'bottom'].forEach(k => e.style[k] = ''); delete e.dataset.casc; }
-function fCanMin(e) { return ['explain', 'picture', 'defib', 'listen', 'live12'].includes(e.id); }
+function fCanMin(e) { return ['explain', 'picture', 'defib', 'listen', 'live12', 'pvbox', 'echobox', 'linebox', 'cathbox'].includes(e.id); }
 function fOpened(e) {
   fRaise(e); const others = FLOATS.map(f => document.getElementById(f)).filter(x => x && x !== e && fOpen(x));
   if (innerWidth < 760) {
