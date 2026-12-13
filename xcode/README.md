@@ -1,0 +1,12 @@
+# Anatomy+ Xcode project
+
+Open `xcode/AnatomyPlus.xcodeproj` in Xcode 16 or newer.
+
+- One target, three platforms: iPhone, iPad and Mac (iOS 17+, macOS 14+).
+- Bundle ID `com.evbohealth.anatomy`, display name "Anatomy+", version 1.0 (1).
+- The build phase "Copy simulator web files" runs `copy-web.sh`, which copies the
+  whole website from the repo root into the app as `web/`, so the app runs offline.
+  Pull the latest repo before archiving and the app picks up every simulator update.
+- Paywall: `ContentView.swift` (subscription group 22691653, monthly + yearly).
+- Icons: `AppIcon` (realistic brain) and alternate `AppIconHeart` (iPhone/iPad only).
+- Before the first build, pick your team in Signing & Capabilities.
