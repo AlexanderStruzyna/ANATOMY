@@ -156,6 +156,9 @@ body.l12 #live12{display:flex}
   background:linear-gradient(135deg,transparent 0 55%,#7fd3e6 55% 61%,transparent 61% 70%,#7fd3e6 70% 76%,transparent 76% 85%,#7fd3e6 85% 91%,transparent 91%)}
 .sized .eb{flex:1;min-height:0}#explain.sized.min,#picture.sized.min,#devmenu.sized.min{height:auto!important}.min .rsz{display:none}
 #pick.sized{overflow:auto}
+/* the tap card sits above the travel bar and Highlight chip; on a phone it opens just under the Highlight chip */
+#pick{z-index:8}
+@media (max-width:760px){#pick{top:40px;max-height:42%;font-size:13.5px}#pick h3{font-size:15px}}
 #vhud{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(440px,calc(100% - 16px));background:rgba(8,12,16,.88);border:1px solid #2f6f80;border-radius:10px;padding:6px 8px;z-index:5;font-size:13px;color:#dfe8ef}
 #vhud .vh1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#vhud .vh1 b{flex:1}
 #vhud .vctl button{background:#13202a;border:1px solid #2f4a5a;color:#dfe8ef;border-radius:6px;padding:2px 7px;font-size:12px;cursor:pointer}#vhud .vctl button[aria-pressed=true]{background:#2bc4e0;color:#04161c}
@@ -331,18 +334,18 @@ html body .cimg img,html body #imgwin img{background:#0b1116!important}
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script src="selglow.js?v=41"></script>
-<script type="module" src="ui.js?v=42"></script>
-<script src="nav.js?v=42" defer></script>
-<script src="components.js?v=41" defer></script>
-<script src="partsimg.js?v=41" defer></script>
-<script src="partsreuse.js?v=41" defer></script>
-<script src="organparts.js?v=42" defer></script>
-<script src="qx.js?v=41" defer></script>
-<script src="exampics.js?v=41" defer></script>
-<script src="cellscn.js?v=41" defer></script><script src="cellview.js?v=41" defer></script>
-<script src="examx.js?v=41" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=41" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=41" data-sel="#csel,#chsel" defer></script>
-<script src="viewfav.js?v=41" data-sim="heart" defer></script>
-<script src="bodyctl.js?v=42" data-sim="heart" defer></script>
-<script src="hbox.js?v=41" defer></script><script src="pv.js?v=41" defer></script><script src="echo.js?v=41" defer></script><script src="lines.js?v=41" defer></script><script src="cath.js?v=41" defer></script>
+<script src="selglow.js?v=43"></script>
+<script type="module" src="ui.js?v=43"></script>
+<script src="nav.js?v=43" defer></script>
+<script src="components.js?v=43" defer></script>
+<script src="partsimg.js?v=43" defer></script>
+<script src="partsreuse.js?v=43" defer></script>
+<script src="organparts.js?v=43" defer></script>
+<script src="qx.js?v=43" defer></script>
+<script src="exampics.js?v=43" defer></script>
+<script src="cellscn.js?v=43" defer></script><script src="cellview.js?v=43" defer></script>
+<script src="examx.js?v=43" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=43" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=43" data-sel="#csel,#chsel" defer></script>
+<script src="viewfav.js?v=43" data-sim="heart" defer></script>
+<script src="bodyctl.js?v=43" data-sim="heart" defer></script>
+<script src="hbox.js?v=43" defer></script><script src="pv.js?v=43" defer></script><script src="echo.js?v=43" defer></script><script src="lines.js?v=43" defer></script><script src="cath.js?v=43" defer></script>
 </body></html>
