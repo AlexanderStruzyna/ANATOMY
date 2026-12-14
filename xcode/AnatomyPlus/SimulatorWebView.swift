@@ -52,9 +52,16 @@ final class LocalFiles: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) { stopped.insert(ObjectIdentifier(task)) }
 }
 
-/// Receives messages from the page (settings.js gear -> App icon).
+/// Receives messages from the page (settings.js gear -> App icon, Manage subscription, Restore purchases).
 final class PageBridge: NSObject, WKScriptMessageHandler {
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
+        if m.name == "subscription", let action = m.body as? String {
+            Task { @MainActor in
+                if action == "manage" { await SubscriptionStore.shared.manage() }
+                else if action == "restore" { await SubscriptionStore.shared.restore() }
+            }
+            return
+        }
         #if os(iOS)
         if m.name == "setAppIcon", let id = m.body as? String {
             // "brain" = main icon. "heart" = alternate icon set named AppIconHeart in Assets.
@@ -179,7 +186,9 @@ final class SimDelegate: NSObject, WKNavigationDelegate, WKUIDelegate {
 func makeSimWebView() -> WKWebView {
     let config = WKWebViewConfiguration()
     config.setURLSchemeHandler(LocalFiles(), forURLScheme: "app")
-    config.userContentController.add(PageBridge(), name: "setAppIcon")
+    let bridge = PageBridge()
+    config.userContentController.add(bridge, name: "setAppIcon")
+    config.userContentController.add(bridge, name: "subscription")
     config.preferences.javaScriptCanOpenWindowsAutomatically = true
     #if os(iOS)
     config.allowsInlineMediaPlayback = true

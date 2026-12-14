@@ -1,4 +1,4 @@
-/* Home page ⚙️ Settings: app icon choice (Brain / Heart). Kept simple so more settings can be added later.
+/* Home page ⚙️ Settings: app icon choice (Brain / Heart), and in the app Manage subscription / Restore purchases. Kept simple so more settings can be added later.
    In the iOS app, the native side should handle the message and call
    UIApplication.shared.setAlternateIconName(name == "brain" ? nil : "Heart").
    Supported bridges: window.webkit.messageHandlers.setAppIcon (WKWebView) or Capacitor Plugins.AppIcon. */
@@ -31,17 +31,26 @@
     bg.innerHTML = '<div id="setbox" role="dialog" aria-label="Settings"><h2>Settings <button aria-label="Close">×</button></h2>' +
       '<h3>App icon</h3><div class="icrow">' + ICONS.map(function (i) {
         return '<button class="icopt" data-id="' + i.id + '" aria-pressed="' + (cur() === i.id) + '"><img src="app-icons/' + i.id + '-180.png" alt="">' + i.n + '</button>';
-      }).join('') + '</div><p id="icnote"></p></div>';
+      }).join('') + '</div><p id="icnote"></p>' +
+      (sub() ? '<h3 style="margin-top:18px">Subscription</h3><div class="icrow"><button class="icopt subbtn" data-act="manage">Manage subscription</button><button class="icopt subbtn" data-act="restore">Restore purchases</button></div>' +
+        '<p id="subnote" style="margin:10px 0 0;font-size:13px;color:#7f97a8">Change plan or cancel at least 24 hours before renewal. <a href="terms.html" style="color:#7cc4ff">Terms of use</a> · <a href="privacy.html" style="color:#7cc4ff">Privacy policy</a></p>' : '') +
+      '</div>';
     document.body.appendChild(bg);
     function close() { bg.remove(); }
     bg.onclick = function (e) { if (e.target === bg) close(); };
     bg.querySelector('h2 button').onclick = close;
-    bg.querySelectorAll('.icopt').forEach(function (b) {
+    bg.querySelectorAll('.icopt[data-id]').forEach(function (b) {
       b.onclick = function () {
-        bg.querySelectorAll('.icopt').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        bg.querySelectorAll('.icopt[data-id]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
         bg.querySelector('#icnote').textContent = setIcon(b.dataset.id);
       };
     });
   }
+  // only inside the Anatomy+ app (iPhone, iPad, Mac), where the native side handles the subscription
+  function sub() { return window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.subscription; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.subbtn'); if (!b || !sub()) return;
+    sub().postMessage(b.dataset.act);
+  });
   g.onclick = open;
 })();
