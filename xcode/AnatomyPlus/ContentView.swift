@@ -29,6 +29,31 @@ final class SubscriptionStore: ObservableObject {
     @Published private(set) var statusLine = ""
     private var lastEvent = "no purchase yet"
     private var lastCheck = ""
+    private var productsInfo = "plans not checked"
+
+    /// Loads our plans straight from the App Store so the status line says whether they arrived.
+    /// No plans usually means App Store Connect is not ready: Paid Apps agreement, tax or banking
+    /// not active, or the subscriptions are missing information.
+    func checkProducts() async {
+        do {
+            let products = try await Product.products(for: Self.productIDs)
+            productsInfo = products.isEmpty
+                ? "0 plans from App Store"
+                : "plans: " + products.map { "\($0.id.split(separator: ".").last ?? "") \($0.displayPrice)" }
+                    .sorted().joined(separator: ", ")
+            if products.isEmpty {
+                notice = "The subscription plans could not be loaded from the App Store, so they cannot be bought yet. Please try again later, or contact support@evbohealth.com."
+            }
+        } catch {
+            productsInfo = "plans error: \(error.localizedDescription)"
+            notice = "Could not reach the App Store to load the subscription plans: \(error.localizedDescription)"
+        }
+        note()
+    }
+
+    func purchaseStarted(_ product: Product) {
+        note("buying \(product.id)")
+    }
 
     static var buildLabel: String {
         let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
@@ -38,7 +63,7 @@ final class SubscriptionStore: ObservableObject {
 
     private func note(_ event: String? = nil) {
         if let event { lastEvent = event }
-        statusLine = "\(Self.buildLabel) · \(lastEvent) · \(lastCheck)"
+        statusLine = "\(Self.buildLabel) · \(productsInfo) · \(lastEvent) · \(lastCheck)"
     }
 
     /// One of our subscriptions: listed product ID, or any product in our subscription group
@@ -273,10 +298,14 @@ struct PaywallView: View {
         .storeButton(.visible, for: .policies)
         .subscriptionStorePolicyDestination(url: SubscriptionStore.termsURL, for: .termsOfService)
         .subscriptionStorePolicyDestination(url: SubscriptionStore.privacyURL, for: .privacyPolicy)
+        .onInAppPurchaseStart { product in
+            await SubscriptionStore.shared.purchaseStarted(product)
+        }
         .onInAppPurchaseCompletion { _, result in
             await SubscriptionStore.shared.handle(result)
         }
         .task {
+            await SubscriptionStore.shared.checkProducts()
             trialEligible = await Product.SubscriptionInfo.isEligibleForIntroOffer(for: SubscriptionStore.groupID)
         }
     }
