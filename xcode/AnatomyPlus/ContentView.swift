@@ -51,7 +51,7 @@ final class SubscriptionStore: ObservableObject {
     }
 
     /// Unlocks (or, for a refund/revocation, locks) straight from one verified transaction.
-    private func apply(_ t: Transaction) {
+    private func apply(_ t: StoreKit.Transaction) {
         guard Self.productIDs.contains(t.productID) else { return }
         if t.revocationDate != nil {
             grantedUntil = nil
