@@ -27,16 +27,44 @@ final class SubscriptionStore: ObservableObject {
 
     private var updates: Task<Void, Never>?
 
+    /// End date of the newest verified purchase seen on this device. StoreKit (above all in TestFlight
+    /// and the sandbox) can take a while to list a brand-new purchase in currentEntitlements, so a
+    /// verified transaction we have just received unlocks the app by itself until that date.
+    private var grantedUntil: Date? {
+        get { UserDefaults.standard.object(forKey: "anatomyGrantedUntil") as? Date }
+        set { UserDefaults.standard.set(newValue, forKey: "anatomyGrantedUntil") }
+    }
+
     private init() {
         // Purchases that finish outside the paywall: renewals, Ask to Buy approvals, purchases on
         // another device, offer codes, refunds. Each is finished so StoreKit stops re-sending it.
         updates = Task { [weak self] in
             for await result in Transaction.updates {
-                if case .verified(let transaction) = result { await transaction.finish() }
+                if case .verified(let transaction) = result {
+                    await self?.apply(transaction)
+                    await transaction.finish()
+                }
                 await self?.refresh()
             }
         }
         Task { await refresh() }
+    }
+
+    /// Unlocks (or, for a refund/revocation, locks) straight from one verified transaction.
+    private func apply(_ t: Transaction) {
+        guard Self.productIDs.contains(t.productID) else { return }
+        if t.revocationDate != nil {
+            grantedUntil = nil
+            hasAccess = false
+            return
+        }
+        // a subscription always has an end date; allow a day if StoreKit leaves it out
+        let end = t.expirationDate ?? Date().addingTimeInterval(86_400)
+        if end > Date() {
+            if (grantedUntil ?? .distantPast) < end { grantedUntil = end }
+            hasAccess = true
+            checked = true
+        }
     }
 
     func refresh() async {
@@ -48,20 +76,26 @@ final class SubscriptionStore: ObservableObject {
                 if let end = t.expirationDate, end < Date() {
                     // StoreKit keeps billing-grace-period subscriptions in currentEntitlements past their
                     // expiration date; anything else past its date is no longer active.
-                    if await inGracePeriod() { active = true }
+                    if await subscribedPerStatus() { active = true }
                 } else {
                     active = true
                 }
             }
         }
+        // second source: the subscription group's status (also fills in when currentEntitlements lags)
+        if !active, await subscribedPerStatus() { active = true }
+        // third source: a verified purchase received on this device that has not ended yet
+        if !active, let until = grantedUntil, until > Date() { active = true }
         hasAccess = active
         checked = true
     }
 
-    private func inGracePeriod() async -> Bool {
+    /// True when the App Store says the subscription group is subscribed or in its billing grace period.
+    private func subscribedPerStatus() async -> Bool {
         guard let statuses = try? await Product.SubscriptionInfo.status(for: Self.groupID) else { return false }
         return statuses.contains { status in
-            guard case .verified = status.transaction else { return false }
+            guard case .verified(let t) = status.transaction,
+                  Self.productIDs.contains(t.productID), t.revocationDate == nil else { return false }
             return status.state == .subscribed || status.state == .inGracePeriod
         }
     }
@@ -72,6 +106,7 @@ final class SubscriptionStore: ObservableObject {
         case .success(.success(let verification)):
             switch verification {
             case .verified(let transaction):
+                apply(transaction)          // opens the app now, without waiting for StoreKit's lists
                 await transaction.finish()
             case .unverified(_, let error):
                 notice = "The App Store could not verify this purchase (\(error.localizedDescription)). Please try Restore Purchases, or contact support@evbohealth.com."
@@ -92,6 +127,9 @@ final class SubscriptionStore: ObservableObject {
     func restore() async {
         do {
             try await AppStore.sync()
+            for await result in Transaction.currentEntitlements {
+                if case .verified(let t) = result { apply(t) }
+            }
             await refresh()
             notice = hasAccess ? "Your subscription has been restored."
                                : "No active Anatomy+ subscription was found for this Apple Account."
