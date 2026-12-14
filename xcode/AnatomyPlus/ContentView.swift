@@ -24,6 +24,34 @@ final class SubscriptionStore: ObservableObject {
     @Published private(set) var hasAccess = false
     @Published private(set) var checked = false        // false until the first check finishes (shows a spinner)
     @Published var notice: String?                      // message box: pending approval, failed purchase, restore result
+    /// Small grey status line under the paywall text: what the App Store last told the app.
+    /// Shows what went wrong if a purchase does not unlock the app.
+    @Published private(set) var statusLine = ""
+    private var lastEvent = "no purchase yet"
+    private var lastCheck = ""
+
+    static var buildLabel: String {
+        let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+        let b = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
+        return "v\(v) (\(b))"
+    }
+
+    private func note(_ event: String? = nil) {
+        if let event { lastEvent = event }
+        statusLine = "\(Self.buildLabel) · \(lastEvent) · \(lastCheck)"
+    }
+
+    /// One of our subscriptions: listed product ID, or any product in our subscription group
+    /// (so a product ID that differs slightly in App Store Connect still unlocks).
+    static func ours(_ t: StoreKit.Transaction) -> Bool {
+        productIDs.contains(t.productID) || t.subscriptionGroupID == groupID
+    }
+
+    private static func short(_ d: Date?) -> String {
+        guard let d else { return "none" }
+        let f = DateFormatter(); f.dateStyle = .short; f.timeStyle = .short
+        return f.string(from: d)
+    }
 
     private var updates: Task<Void, Never>?
 
@@ -41,6 +69,7 @@ final class SubscriptionStore: ObservableObject {
         updates = Task { [weak self] in
             for await result in Transaction.updates {
                 if case .verified(let transaction) = result {
+                    await self?.note("update \(transaction.productID)")
                     await self?.apply(transaction)
                     await transaction.finish()
                 }
@@ -52,7 +81,10 @@ final class SubscriptionStore: ObservableObject {
 
     /// Unlocks (or, for a refund/revocation, locks) straight from one verified transaction.
     private func apply(_ t: StoreKit.Transaction) {
-        guard Self.productIDs.contains(t.productID) else { return }
+        guard Self.ours(t) else {
+            note("bought \(t.productID), group \(t.subscriptionGroupID ?? "none") not ours")
+            return
+        }
         if t.revocationDate != nil {
             grantedUntil = nil
             hasAccess = false
@@ -69,10 +101,12 @@ final class SubscriptionStore: ObservableObject {
 
     func refresh() async {
         var active = false
+        var seen: [String] = []
         for await result in Transaction.currentEntitlements {
             // unverified = tampered or not signed by the App Store: never grants access
-            guard case .verified(let t) = result else { continue }
-            if Self.productIDs.contains(t.productID), t.revocationDate == nil, !t.isUpgraded {
+            guard case .verified(let t) = result else { seen.append("unverified"); continue }
+            seen.append("\(t.productID.split(separator: ".").last ?? "") to \(Self.short(t.expirationDate))")
+            if Self.ours(t), t.revocationDate == nil, !t.isUpgraded {
                 if let end = t.expirationDate, end < Date() {
                     // StoreKit keeps billing-grace-period subscriptions in currentEntitlements past their
                     // expiration date; anything else past its date is no longer active.
@@ -86,6 +120,9 @@ final class SubscriptionStore: ObservableObject {
         if !active, await subscribedPerStatus() { active = true }
         // third source: a verified purchase received on this device that has not ended yet
         if !active, let until = grantedUntil, until > Date() { active = true }
+        lastCheck = "entitlements: " + (seen.isEmpty ? "none" : seen.joined(separator: ", "))
+            + " · access " + (active ? "yes" : "no")
+        note()
         hasAccess = active
         checked = true
     }
@@ -95,7 +132,7 @@ final class SubscriptionStore: ObservableObject {
         guard let statuses = try? await Product.SubscriptionInfo.status(for: Self.groupID) else { return false }
         return statuses.contains { status in
             guard case .verified(let t) = status.transaction,
-                  Self.productIDs.contains(t.productID), t.revocationDate == nil else { return false }
+                  Self.ours(t), t.revocationDate == nil else { return false }
             return status.state == .subscribed || status.state == .inGracePeriod
         }
     }
@@ -106,19 +143,26 @@ final class SubscriptionStore: ObservableObject {
         case .success(.success(let verification)):
             switch verification {
             case .verified(let transaction):
+                note("bought \(transaction.productID), ends \(Self.short(transaction.expirationDate))")
                 apply(transaction)          // opens the app now, without waiting for StoreKit's lists
                 await transaction.finish()
-            case .unverified(_, let error):
+                if !hasAccess {
+                    notice = "The App Store confirmed the purchase of \(transaction.productID), but it did not unlock Anatomy+ (it ends \(Self.short(transaction.expirationDate)), revoked: \(transaction.revocationDate != nil)). Please send a screenshot of this message to support@evbohealth.com."
+                }
+            case .unverified(let transaction, let error):
+                note("unverified \(transaction.productID): \(error.localizedDescription)")
                 notice = "The App Store could not verify this purchase (\(error.localizedDescription)). Please try Restore Purchases, or contact support@evbohealth.com."
             }
         case .success(.pending):
+            note("purchase pending approval")
             notice = "Your purchase is waiting for approval (for example Ask to Buy, or a payment check). Anatomy+ opens by itself as soon as it is approved."
         case .success(.userCancelled):
-            break
+            note("purchase cancelled")
         case .failure(let error):
+            note("purchase failed: \(error.localizedDescription)")
             notice = "The purchase did not go through: \(error.localizedDescription) You have not been charged. Please try again."
         default:
-            break
+            note("unknown purchase result")
         }
         await refresh()
     }
@@ -213,6 +257,13 @@ struct PaywallView: View {
                 Text("The subscription renews automatically at the same price and length unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends. Manage or cancel any time in your Apple Account settings.")
                     .font(.caption2).multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
+                if !store.statusLine.isEmpty {
+                    // what the App Store last reported; tap to check again
+                    Text(store.statusLine)
+                        .font(.system(size: 9)).multilineTextAlignment(.center)
+                        .foregroundStyle(.tertiary)
+                        .onTapGesture { Task { await SubscriptionStore.shared.refresh() } }
+                }
             }
             .padding()
         }
