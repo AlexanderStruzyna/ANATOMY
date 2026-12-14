@@ -145,7 +145,30 @@ final class SubscriptionStore: ObservableObject {
         if !active, await subscribedPerStatus() { active = true }
         // third source: a verified purchase received on this device that has not ended yet
         if !active, let until = grantedUntil, until > Date() { active = true }
+        // what the App Store says about the group, for the status line
+        var states: [String] = []
+        do {
+            for st in try await Product.SubscriptionInfo.status(for: Self.groupID) {
+                let name: String
+                switch st.state {
+                case .subscribed: name = "subscribed"
+                case .expired: name = "expired"
+                case .inBillingRetryPeriod: name = "billing retry"
+                case .inGracePeriod: name = "grace period"
+                case .revoked: name = "revoked"
+                default: name = "other"
+                }
+                if case .verified(let t) = st.transaction {
+                    states.append("\(name) \(t.productID.split(separator: ".").last ?? "") to \(Self.short(t.expirationDate))")
+                } else {
+                    states.append("\(name) unverified")
+                }
+            }
+        } catch {
+            states.append("status error: \(error.localizedDescription)")
+        }
         lastCheck = "entitlements: " + (seen.isEmpty ? "none" : seen.joined(separator: ", "))
+            + " · status: " + (states.isEmpty ? "none" : states.joined(separator: ", "))
             + " · access " + (active ? "yes" : "no")
         note()
         hasAccess = active
