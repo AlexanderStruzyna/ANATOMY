@@ -1,13 +1,12 @@
 # Publishes ONLY the public pages (home notice, support, terms, privacy, disclaimer, references note) to GitHub Pages,
 # so the App Store Support/Terms/Privacy links keep working while the simulators themselves are no longer public.
 # The full simulators are served privately from Cloudflare Pages behind Cloudflare Access (see tools/public-site/README.md).
-# Needs repo Settings > Pages > Source = "GitHub Actions". Until then, run it by hand (Actions tab) only after switching.
+# Needs repo Settings > Pages > Source = "GitHub Actions" before it is run.
 name: Public legal pages
+# Manual only for now (Actions tab > Public legal pages > Run workflow), so merging this changes nothing until Alex decides.
+# Once the public site is switched over, add a push trigger on main for the legal files.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [support.html, terms.html, privacy.html, disclaimer.html, 'tools/public-site/**', .github/workflows/public-legal-pages.yml]
 permissions:
   contents: read
   pages: write
