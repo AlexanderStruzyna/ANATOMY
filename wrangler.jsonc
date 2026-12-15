@@ -4,6 +4,8 @@
 {
   "name": "anatomy",
   "compatibility_date": "2025-06-01",
+  // needed by the PR preview builds (`wrangler preview`); production uses `wrangler deploy`
+  "previews": {},
   "assets": {
     "directory": "./"
   }
