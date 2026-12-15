@@ -6,6 +6,9 @@
   "compatibility_date": "2025-06-01",
   // needed by the PR preview builds (`wrangler preview`); production uses `wrangler deploy`
   "previews": {},
+  // turn on the anatomy.<subdomain>.workers.dev address and PR preview URLs (both locked by Cloudflare Access)
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./"
   }
