@@ -1,7 +1,7 @@
 //  ContentView.swift
 //  Paywall first (Monthly / Yearly auto-renewing subscription, 3-day free trial for new subscribers),
-//  then the simulators. StoreKit 2 only; Apple's own SubscriptionStoreView shows the live prices,
-//  trial, renewal terms, Subscribe and Restore Purchases.
+//  then the simulators. StoreKit 2 only; our own paywall loads the plans, shows live prices, trial,
+//  renewal terms, Subscribe and Restore Purchases, and reports every App Store answer.
 
 import SwiftUI
 import StoreKit
@@ -34,21 +34,25 @@ final class SubscriptionStore: ObservableObject {
     /// Loads our plans straight from the App Store so the status line says whether they arrived.
     /// No plans usually means App Store Connect is not ready: Paid Apps agreement, tax or banking
     /// not active, or the subscriptions are missing information.
-    func checkProducts() async {
+    /// Loads our plans straight from the App Store (cheapest first). The status line says whether they
+    /// arrived; the paywall shows the error and a Try again button when they did not. No plans usually
+    /// means App Store Connect is not ready (agreement, tax/banking, or plan information missing).
+    func loadProducts() async -> (products: [Product], error: String?) {
         do {
-            let products = try await Product.products(for: Self.productIDs)
+            let products = try await Product.products(for: Self.productIDs).sorted { $0.price < $1.price }
             productsInfo = products.isEmpty
                 ? "0 plans from App Store"
                 : "plans: " + products.map { "\($0.id.split(separator: ".").last ?? "") \($0.displayPrice)" }
-                    .sorted().joined(separator: ", ")
-            if products.isEmpty {
-                notice = "The subscription plans could not be loaded from the App Store, so they cannot be bought yet. Please try again later, or contact support@evbohealth.com."
-            }
+                    .joined(separator: ", ")
+            note()
+            return (products, products.isEmpty
+                    ? "The subscription plans could not be loaded from the App Store. Please check your internet connection and try again."
+                    : nil)
         } catch {
             productsInfo = "plans error: \(error.localizedDescription)"
-            notice = "Could not reach the App Store to load the subscription plans: \(error.localizedDescription)"
+            note()
+            return ([], "Could not reach the App Store to load the subscription plans: \(error.localizedDescription)")
         }
-        note()
     }
 
     func purchaseStarted(_ product: Product) {
@@ -282,26 +286,82 @@ struct ContentView: View {
     }
 }
 
+/// Our own paywall (no SubscriptionStoreView): the plans are loaded and bought directly with
+/// StoreKit 2, so every step either opens Apple's purchase sheet or shows a message saying why not.
+@MainActor
 struct PaywallView: View {
     @ObservedObject private var store = SubscriptionStore.shared
+    @Environment(\.purchase) private var purchase
+    @State private var products: [Product] = []
+    @State private var selectedID: String?
+    @State private var loading = true
+    @State private var loadError: String?
+    @State private var buying = false
+    @State private var restoring = false
     @State private var trialEligible = false
 
+    private var selected: Product? { products.first { $0.id == selectedID } }
+
     var body: some View {
-        SubscriptionStoreView(groupID: SubscriptionStore.groupID) {
-            VStack(spacing: 8) {
+        ScrollView {
+            VStack(spacing: 14) {
                 Image(systemName: "brain.head.profile")
                     .font(.system(size: 52)).foregroundStyle(.pink)
                 Text("Anatomy+").font(.largeTitle.bold())
                 Text("Interactive 3D simulators of every body system, live cases, treatments and exam review")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
-                Text(trialEligible ? "Start with a 3-day free trial" : "Choose a plan")
-                    .font(.headline).padding(.top, 4)
-                Text(trialEligible
-                     ? "Free for 3 days, then the price shown below. Cancel any time at least 24 hours before the trial ends and you will not be charged."
-                     : "Payment is charged to your Apple Account when you confirm.")
-                    .font(.footnote).multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
+
+                if loading {
+                    ProgressView("Loading plans…").padding()
+                } else if products.isEmpty {
+                    Text(loadError ?? "The subscription plans could not be loaded.")
+                        .font(.callout).multilineTextAlignment(.center)
+                        .foregroundStyle(.orange)
+                    Button("Try again") { Task { await load() } }
+                        .buttonStyle(.bordered)
+                } else {
+                    Text(trialEligible ? "Start with a 3-day free trial" : "Choose a plan")
+                        .font(.headline).padding(.top, 4)
+                    ForEach(products, id: \.id) { product in
+                        planRow(product)
+                    }
+                    Button {
+                        Task { await buy() }
+                    } label: {
+                        Group {
+                            if buying { ProgressView() }
+                            else { Text(buttonTitle).font(.headline) }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 30)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.pink)
+                    .disabled(buying || selected == nil)
+                    Text(trialEligible
+                         ? "Free for 3 days, then the price shown above. Cancel any time at least 24 hours before the trial ends and you will not be charged."
+                         : "Payment is charged to your Apple Account when you confirm.")
+                        .font(.footnote).multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                }
+
+                Button {
+                    Task {
+                        restoring = true
+                        await store.restore()
+                        restoring = false
+                    }
+                } label: {
+                    if restoring { ProgressView() } else { Text("Restore Purchases") }
+                }
+                .disabled(restoring)
+
+                HStack(spacing: 18) {
+                    Link("Terms of Use", destination: SubscriptionStore.termsURL)
+                    Link("Privacy Policy", destination: SubscriptionStore.privacyURL)
+                }
+                .font(.footnote)
+
                 Text("The subscription renews automatically at the same price and length unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends. Manage or cancel any time in your Apple Account settings.")
                     .font(.caption2).multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
@@ -313,24 +373,94 @@ struct PaywallView: View {
                         .onTapGesture { Task { await SubscriptionStore.shared.refresh() } }
                 }
             }
-            .padding()
+            .padding(24)
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
         }
-        .subscriptionStoreControlStyle(.prominentPicker)
-        .subscriptionStoreButtonLabel(.multiline)
-        .storeButton(.visible, for: .restorePurchases)
-        .storeButton(.visible, for: .policies)
-        .subscriptionStorePolicyDestination(url: SubscriptionStore.termsURL, for: .termsOfService)
-        .subscriptionStorePolicyDestination(url: SubscriptionStore.privacyURL, for: .privacyPolicy)
-        .onInAppPurchaseStart { product in
-            await SubscriptionStore.shared.purchaseStarted(product)
+        .task { await load() }
+    }
+
+    private var buttonTitle: String {
+        if trialEligible, selected?.subscription?.introductoryOffer?.paymentMode == Product.SubscriptionOffer.PaymentMode.freeTrial {
+            return "Start free trial"
         }
-        .onInAppPurchaseCompletion { _, result in
-            await SubscriptionStore.shared.handle(result)
+        return "Subscribe"
+    }
+
+    private func planRow(_ product: Product) -> some View {
+        let isSelected = product.id == selectedID
+        return Button {
+            selectedID = product.id
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(product.displayName).font(.headline)
+                    Text(priceLine(product)).font(.subheadline)
+                    if trialEligible, let intro = product.subscription?.introductoryOffer,
+                       intro.paymentMode == .freeTrial {
+                        Text("\(periodText(intro.period)) free, then \(priceLine(product))")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(isSelected ? Color.pink : Color.secondary)
+            }
+            .padding(14)
+            .contentShape(Rectangle())
+            .background(RoundedRectangle(cornerRadius: 12)
+                .stroke(isSelected ? Color.pink : Color.secondary.opacity(0.4), lineWidth: isSelected ? 2 : 1))
         }
-        .task {
-            await SubscriptionStore.shared.checkProducts()
-            trialEligible = await Product.SubscriptionInfo.isEligibleForIntroOffer(for: SubscriptionStore.groupID)
+        .buttonStyle(.plain)
+    }
+
+    private func priceLine(_ product: Product) -> String {
+        guard let period = product.subscription?.subscriptionPeriod else { return product.displayPrice }
+        return "\(product.displayPrice) per \(period.value == 1 ? unitName(period.unit) : periodText(period))"
+    }
+
+    private func periodText(_ period: Product.SubscriptionPeriod) -> String {
+        let unit = unitName(period.unit)
+        return period.value == 1 ? "1 \(unit)" : "\(period.value) \(unit)s"
+    }
+
+    private func unitName(_ unit: Product.SubscriptionPeriod.Unit) -> String {
+        switch unit {
+        case .day: return "day"
+        case .week: return "week"
+        case .month: return "month"
+        case .year: return "year"
+        @unknown default: return "period"
         }
+    }
+
+    private func load() async {
+        loading = true
+        let result = await store.loadProducts()
+        products = result.products
+        loadError = result.error
+        if selectedID == nil || !products.contains(where: { $0.id == selectedID }) {
+            // yearly selected by default (best value), else the first plan
+            selectedID = products.first { $0.id.hasSuffix(".yearly") }?.id ?? products.first?.id
+        }
+        trialEligible = await Product.SubscriptionInfo.isEligibleForIntroOffer(for: SubscriptionStore.groupID)
+        loading = false
+        await store.refresh()
+    }
+
+    private func buy() async {
+        guard let product = selected else { return }
+        buying = true
+        store.purchaseStarted(product)
+        let result: Result<Product.PurchaseResult, Error>
+        do {
+            result = .success(try await purchase(product))
+        } catch {
+            result = .failure(error)
+        }
+        await store.handle(result)
+        buying = false
     }
 }
 
