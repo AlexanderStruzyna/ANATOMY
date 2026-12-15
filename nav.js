@@ -17,7 +17,7 @@
   const soKey = d => (FAV.includes(d) ? 0 : 1000) + (soO.length ? (soO.includes(d) ? soO.indexOf(d) : 100 + ORD.indexOf(d)) : ORD.indexOf(d));
   SIMS.sort((a, b) => soKey(a[0]) - soKey(b[0]));
   // the iPhone/iPad/Mac app serves the bundled files from app://local/, so it counts as the full site too (links stay inside the app)
-  const onPages = /github\.io$/.test(location.hostname) || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname);
+  const onPages = /(github\.io|pages\.dev)$/.test(location.hostname) || /(^|\.)evbohealth\.com$/.test(location.hostname) || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname);
   const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
   const base = onPages ? (here ? '../' : './') : SITE;
   const css = `#simnav{position:absolute;top:8px;right:10px;z-index:9999;font:14px system-ui,-apple-system,sans-serif}
