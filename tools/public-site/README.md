@@ -7,3 +7,6 @@
   `.github/workflows/public-legal-pages.yml`, because the App Store listing and the app's paywall link to
   support.html, terms.html and privacy.html there. Repo Settings > Pages > Source must be "GitHub Actions".
 - nav.js treats github.io, pages.dev and evbohealth.com hosts as the full site, so menu links stay on the same host.
+- 2026-12-15: the private site is actually a Cloudflare **Worker** named `anatomy` (Workers Builds, deploy command
+  `npx wrangler deploy`) using `wrangler.jsonc` static assets from the repo root; `.assetsignore` keeps xcode/, tools/,
+  .github/ etc. out. Access is turned on from the Worker's Access tab / Zero Trust.

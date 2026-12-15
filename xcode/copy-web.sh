@@ -7,7 +7,7 @@ SRC="${SRCROOT}/.."
 DEST="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/web"
 mkdir -p "$DEST"
 rsync -a --delete \
-  --exclude '.git' --exclude '.github' --exclude '.gitignore' \
+  --exclude '.git' --exclude '.github' --exclude '.gitignore' --exclude '.assetsignore' --exclude 'wrangler.jsonc' \
   --exclude 'xcode' --exclude 'tools' --exclude '__pycache__' \
   --exclude '.DS_Store' --exclude 'README.md' --exclude '*.py' \
   "$SRC/" "$DEST/"
