@@ -1,0 +1,15 @@
+// Private web version of Anatomy+ (Cloudflare Workers static assets, locked with Cloudflare Access).
+// Cloudflare builds this repo on every push to main and runs `npx wrangler deploy`, which uploads the repo as static files.
+// Files listed in .assetsignore are not uploaded. See tools/public-site/README.md.
+{
+  "name": "anatomy",
+  "compatibility_date": "2025-06-01",
+  // needed by the PR preview builds (`wrangler preview`); production uses `wrangler deploy`
+  "previews": {},
+  // turn on the anatomy.<subdomain>.workers.dev address and PR preview URLs (both locked by Cloudflare Access)
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./"
+  }
+}

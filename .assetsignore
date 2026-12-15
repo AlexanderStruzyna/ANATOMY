@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+xcode
+tools
+README.md
+*.py
+__pycache__
+.DS_Store
+node_modules
+.wrangler
