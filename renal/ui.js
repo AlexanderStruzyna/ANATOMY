@@ -24,6 +24,7 @@ import {initDial} from './dial.js?v=17';
 import {openDemo, DEMOS} from './devdemo.js?v=17';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=17';
 import './casesmore.js?v=16';
+import './cases3.js?v=1';
 import './tl1.js?v=16';
 import './tl2.js?v=16';
 import './tl3.js?v=16';
