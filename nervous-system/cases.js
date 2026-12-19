@@ -1,4 +1,5 @@
 import {MORE, TX2} from './cases2.js?v=13';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=1';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal
@@ -301,7 +302,7 @@ export const CASES = [
     les:[{type:'nerve', k:'n_tib', site:'ankle', side:'R', sev:0.55, kind:'demy'}], view:'leg', hl:['n_tib_R', 'n_mpl_R', 'n_lpl_R'],
     key:['The tibial nerve passes behind the medial malleolus under the flexor retinaculum with the tendons of tibialis posterior, FDL and FHL ("Tom, Dick And Nervous Harry").', 'Numbness and burning of the sole (medial and lateral plantar nerves); the heel is often spared because the calcaneal branch leaves earlier.', 'Tinel sign behind the medial malleolus. Ankle jerk and calf strength are NORMAL (the lesion is below their branches).', 'Causes: flat foot, ganglion, varicose veins, ankle fracture scar, tight footwear.'],
     tx:{steps:['ncs', 'orth'], ok:['gaba', 'physio'], harm:['bed', 'ctr']}, q:[{q:'Tarsal tunnel syndrome compresses the tibial nerve behind which bone?', a:['Lateral malleolus', 'Fibular neck', 'Navicular', 'Medial malleolus'], c:3, why:'The tarsal tunnel lies behind the medial malleolus under the flexor retinaculum.'}]}),
-  C('guyon', 'ul', 'Ulnar nerve at the wrist (Guyon canal) in a cyclist', {sum:'Weak, wasted hand muscles; little-finger numbness but a normal back of the hand', story:'A 34-year-old after a 600 km cycling tour leaning on the handlebars cannot spread his fingers well and the little finger is numb. The back of the hand feels normal.',
+  C('guyon2', 'ul', 'Ulnar nerve at the wrist (Guyon canal) in a cyclist', {sum:'Weak, wasted hand muscles; little-finger numbness but a normal back of the hand', story:'A 34-year-old after a 600 km cycling tour leaning on the handlebars cannot spread his fingers well and the little finger is numb. The back of the hand feels normal.',
     les:[{type:'nerve', k:'n_uln', site:'wrist', side:'R', sev:0.6, kind:'demy'}], view:'arm', hl:['n_uln_R'],
     key:['The ulnar nerve enters the hand through Guyon canal between the pisiform and the hook of the hamate.', 'Dorsal hand sensation is NORMAL: the dorsal cutaneous branch leaves 5 to 8 cm above the wrist (an elbow lesion numbs the back of the hand too).', 'Clawing of the ring and little fingers is often MORE obvious than with an elbow lesion, because FDP (supplied higher up) still pulls the fingers into flexion: the ulnar paradox.', 'Causes: cycling, crutches, ganglion, hamate hook fracture, ulnar artery aneurysm (hypothenar hammer).'],
     tx:{steps:['pad', 'ncs'], ok:['splint', 'physio'], harm:['ctr']}, q:[{q:'Which finding places an ulnar lesion at the wrist rather than the elbow?', a:['Froment sign', 'Normal sensation on the back of the hand', 'Weak finger abduction', 'Numb little finger'], c:1, why:'The dorsal cutaneous branch leaves above the wrist, so a wrist lesion spares the back of the hand.'}]}),
@@ -328,4 +329,7 @@ export const CASES = [
 ];
 CASES.push(...MORE);
 Object.assign(TX, TX2);
+CASES.push(...MORE4);
+Object.assign(TX, TX4);
+GROUPS.splice(GROUPS.findIndex(g => g[0] === 'icu') + 1, 0, ...GROUPS4);
 export const byId = Object.fromEntries(CASES.map(c => [c.id, c]));

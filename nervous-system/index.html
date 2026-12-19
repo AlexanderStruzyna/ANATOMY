@@ -60,7 +60,11 @@ details.grp summary .n{margin-left:auto;font-size:12px;color:var(--mute);font-we
 table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0}table.t th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;padding:3px 5px;border-bottom:1px solid var(--line)}
 table.t td{padding:4px 5px;border-bottom:1px solid #1c2630;vertical-align:top}table.t tr.on td{background:#14303a}
 .grade{display:inline-block;min-width:26px;text-align:center;font-weight:700;border-radius:6px;padding:0 5px;font-variant-numeric:tabular-nums}
-.g5{background:#163d2a;color:#9ff0c0}.g4{background:#3a3a14;color:#f4e48a}.g3,.g2{background:#4a2a10;color:#ffc27a}.g1,.g0{background:#4a1612;color:#ff9a8a}
+.g5{background:#163d2a;color:#9ff0c0}.g4{background:#4f2f0c;color:#ffb36b}.g3{background:#44400e;color:#f2df5c}.g2{background:#352452;color:#cfaeff}.g1{background:#263450;color:#a9c3f0}.g0{background:#14171d;color:#c9d2e0;box-shadow:inset 0 0 0 1px #59647a}
+.mrcmini{align-items:center;margin:4px 0 8px}.mrcmini>span{white-space:nowrap}.cnav{margin:2px 0 6px}#casebox{scroll-margin-top:8px}
+#casebox.flash>h2{animation:cflash 1.6s ease-out}@keyframes cflash{0%{background:#2bc4e0;color:#04222b}100%{background:transparent}}
+.kgrid{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:start;font-size:13.5px;margin:4px 0 6px}.kgrid .sw{width:30px;height:16px;border-radius:5px;margin-top:2px;border:1px solid rgba(255,255,255,.18)}.kgrid .sw.tube{height:9px;margin-top:6px;border-radius:5px}.kgrid .sw.dot{width:16px;height:16px;border-radius:50%;justify-self:center}
+#popK .ktabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}#popK h3{font-size:13.5px;margin:12px 0 4px;color:#cfe3ee;text-transform:uppercase;letter-spacing:.03em}#popK table.t td:first-child{white-space:nowrap}
 .rx0{color:#ff9a8a}.rx1{color:#ffc27a}.rx2{color:#9ff0c0}.rx3,.rx4{color:#7fc8ff}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}.kv b{color:#cfe3ee;font-weight:600}
 .tid{margin:8px 0;padding:8px 10px;border-left:3px solid var(--acc);background:#0f1a20;border-radius:0 8px 8px 0;font-size:14px;line-height:1.45}.tid b{color:#9fe6f4}
@@ -154,6 +158,7 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
 <div class="pop" id="popX"><div class="eh"><span class="grip">⠿</span><span class="et">Spinal cord cross-section</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popP" style="width:min(520px,calc(100vw - 24px))"><div class="eh"><span class="grip">⠿</span><span class="et">Brachial plexus</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="grip">⠿</span><span class="et">Treat</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popK" style="left:auto;right:16px;width:min(440px,calc(100vw - 24px))"><div class="eh"><span class="grip">⠿</span><span class="et">🎨 Colour and grading key</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <script src="selglow.js?v=40"></script>
 <script type="module" src="ui.js?v=16"></script>
 <script src="nav.js?v=23" defer></script>

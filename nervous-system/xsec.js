@@ -28,7 +28,7 @@ export function popup(id) {
 const show = id => { const p = popup(id); p.classList.add('on'); p.classList.remove('min'); return p; };
 
 // ---------------- spinal cord cross-section ----------------
-const TRACTS = {
+export const TRACTS = {
   grac:{n:'Fasciculus gracilis (dorsal column)', col:'#4fa3ff', f:'Fine touch, vibration and joint position from the leg and lower trunk (below T6). Ascends on the SAME side and crosses in the medulla (internal arcuate fibres to the medial lemniscus).', les:'Same-side loss of vibration and position below the lesion: sensory ataxia, positive Romberg.'},
   cun:{n:'Fasciculus cuneatus (dorsal column)', col:'#7cc0ff', f:'Fine touch, vibration and position from the arm and upper trunk (T6 and above). Only present above T6. Same side, crosses in the medulla.', les:'Same-side loss of vibration and position in the arm.'},
   lcst:{n:'Lateral corticospinal tract', col:'#ff6b5e', f:'Voluntary movement. Crossed at the pyramidal decussation in the lower medulla, so it runs on the SAME side as the muscles it supplies. Arm fibres lie medially, leg and sacral fibres laterally.', les:'Same-side weakness below the lesion with upper motor neuron signs: spasticity, brisk reflexes, upgoing plantar (after spinal shock).'},

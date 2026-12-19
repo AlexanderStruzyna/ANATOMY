@@ -58,7 +58,7 @@ export function setMap(k) {
   if (['derm', 'cut', 'def'].includes(k)) { if (!S.layer.skin) { C.setLayer('skin', true); seeOn(!APP.case?.zoster && APP.tab !== 'exam'); APP.skinAuto = 1; syncLayerBoxes(); } }
   else if (APP.skinAuto && APP.tab !== 'exam') { C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); }
   if (k === 'myo' || k === 'weak') { if (!S.layer.muscle) { C.setLayer('muscle', true); APP.musAuto = 1; } } else if (APP.musAuto) { C.setLayer('muscle', false); APP.musAuto = 0; syncLayerBoxes(); }
-  hud(); legend();
+  hud(); legend(); import('./keys.js?v=1').then(m => m.refreshKey(APP)).catch(() => {});
 }
 function paintAll() {
   const k = APP.map, D = DERMS(), CT = CUTS(), st = APP.st, sel = APP.selDerm;
@@ -70,7 +70,7 @@ function paintAll() {
   else C.paintSkin(null);
   // muscles
   if (k === 'myo') C.paintMuscles(p => { const m = MUSC[p.base]; if (!m) return 0x555555; const r = m.r[0]; return DERM_COL[r] || (r === 'VII' ? '#dcbeff' : r === 'V' ? '#aaffc3' : 0x555555); });
-  else if (k === 'weak' || (APP.case && S.layer.muscle)) C.paintMuscles(p => { const g = st.motor[p.base]?.[p.side === 'M' ? 'R' : p.side]; return g == null || g === 5 ? null : g >= 4 ? 0xe08a2c : g === 3 ? 0xd9c23a : g === 2 ? 0x9b6bd6 : 0x4a5a78; });
+  else if (k === 'weak' || (APP.case && S.layer.muscle)) C.paintMuscles(p => { const g = st.motor[p.base]?.[p.side === 'M' ? 'R' : p.side]; return g == null || g === 5 ? null : g >= 4 ? 0xe08a2c : g === 3 ? 0xd9c23a : g === 2 ? 0x9b6bd6 : g === 1 ? 0x4a5a78 : 0x2a2f3a; });
   else C.paintMuscles(null);
 }
 function legend() {
@@ -85,7 +85,7 @@ function legend() {
   } else if (APP.map === 'def') {
     box.append(el('div', {class:'seg'}, ...Object.entries({pt:'Pain/temp', lt:'Light touch', vp:'Vibration/position'}).map(([k, n]) => el('button', {class:'btn sm', 'aria-pressed':APP.mod === k, on:{click:() => { APP.mod = k; paintAll(); legend(); hud(); }}}, n))));
     box.append(el('div', {class:'legend'}, el('span', {}, el('i', {style:'background:#e51a14'}), 'absent'), el('span', {}, el('i', {style:'background:#ff9e1a'}), 'reduced'), el('span', {}, el('i', {style:'background:#d9a88c'}), 'normal')));
-  } else if (APP.map === 'weak') box.append(el('div', {class:'legend'}, ...[['#4a5a78', '0-1'], ['#9b6bd6', '2'], ['#d9c23a', '3'], ['#e08a2c', '4'], ['#a2463c', '5 normal']].map(([c, n]) => el('span', {}, el('i', {style:`background:${c}`}), n))));
+  } else if (APP.map === 'weak') box.append(el('div', {class:'legend'}, ...[['#2a2f3a', '0'], ['#4a5a78', '1'], ['#9b6bd6', '2'], ['#d9c23a', '3'], ['#e08a2c', '4'], ['#a2463c', '5 normal']].map(([c, n]) => el('span', {}, el('i', {style:`background:${c}`}), n))));
   else if (APP.map === 'myo') box.append(el('p', {class:'small'}, 'Each muscle is coloured by its main root (same colours as the dermatome key). Tap a muscle for its nerve, roots and test.'));
 }
 
@@ -97,6 +97,7 @@ function seeOn(v) { C.setSee(v); bSee.setAttribute('aria-pressed', !!v); }
 tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b => { C.setGhost(!S.ghost); b.setAttribute('aria-pressed', !!S.ghost); }, false);
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
+tbtn('🎨 Key', 'Colour key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=1').then(m => m.openKey(APP)));
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
 tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=13').then(m => m.openX(APP)));
 tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=13').then(m => m.openP(APP)));
@@ -148,7 +149,7 @@ function renderCases() {
     const list = CASES.filter(c => c.g === g); if (!list.length) continue;
     const d = el('details', {class:'grp', 'data-g':g}, el('summary', {}, gn, el('span', {class:'n'}, String(list.length))));
     const cl = el('div', {class:'cplist'});
-    for (const c of list) cl.append(el('button', {class:'btn cbtn', 'data-id':c.id, 'aria-pressed':'false', on:{click:() => loadCase(c.id)}}, c.t, el('small', {}, c.sum)));
+    for (const c of list) cl.append(el('button', {class:'btn cbtn', 'data-id':c.id, 'aria-pressed':'false', on:{click:() => loadCase(c.id, {jump:1})}}, c.t, el('small', {}, c.sum)));
     d.append(cl); box.append(d);
   }
   p.append(el('div', {id:'casebox'}));
@@ -171,9 +172,19 @@ export function loadCase(id, opts = {}) {
   if (c.zoster) { setMap('none'); C.setLayer('skin', true); APP.skinAuto = 1; seeOn(false); syncLayerBoxes(); }
   import('./xsec.js?v=13').then(m => m.refresh(APP));
   if (APP.tab === 'chal') import('./treat.js?v=13').then(m => m.renderTreat(APP));
+  if (opts.jump) jumpToCase();
+  import('./keys.js?v=1').then(m => m.refreshKey(APP)).catch(() => {});
+}
+// picking a case from the list jumps straight to its details (the box below the list), on phones and computers
+function jumpToCase() {
+  const b = $('#casebox'); if (!b || !b.firstChild) return;
+  requestAnimationFrame(() => { b.scrollIntoView({block:'start', behavior:'smooth'}); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); });
 }
 function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
+  b.append(el('div', {class:'bar cnav'}, el('button', {class:'btn sm', on:{click:() => { $('#caselist').scrollIntoView({block:'start', behavior:'smooth'}); }}}, '↑ All cases'),
+    innerWidth <= 960 ? el('button', {class:'btn sm', on:{click:() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'})}}, '👁 See the body') : null,
+    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=1').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Colour and MRC key')));
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
   if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=13').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
@@ -196,12 +207,16 @@ function findings() {
   if (weak.length) {
     const t = el('table', {class:'t'}, el('tr', {}, el('th', {}, 'Muscle'), el('th', {}, 'Side'), el('th', {}, 'MRC')));
     for (const [m, s, g, u] of weak.slice(0, 14)) t.append(el('tr', {}, el('td', {}, cap(m) + (u ? ' (UMN)' : '')), el('td', {}, s === 'R' ? 'Right' : 'Left'), el('td', {}, el('span', {class:'grade g' + g}, String(g)))));
-    box.append(t); if (weak.length > 14) box.append(el('p', {class:'small'}, `…and ${weak.length - 14} more. Turn on the Weakness map to see them all.`));
+    box.append(t, mrcMini()); if (weak.length > 14) box.append(el('p', {class:'small'}, `…and ${weak.length - 14} more. Turn on the Weakness map to see them all.`));
   } else box.append(el('p', {class:'small'}, 'Power normal.'));
   const rx = RX_ORDER.filter(r => st.reflex[r] && (st.reflex[r].R !== 2 || st.reflex[r].L !== 2));
   if (rx.length || st.plantar.R !== 'down' || st.plantar.L !== 'down') box.append(el('p', {}, el('b', {}, 'Reflexes: '), rx.map(r => `${REFLEX[r].n} R ${rxShort(st.reflex[r].R)} L ${rxShort(st.reflex[r].L)}`).join('; ') + (rx.length ? '; ' : '') + `plantars R ${st.plantar.R} L ${st.plantar.L}`));
   if (st.signs.length) box.append(el('ul', {}, ...st.signs.map(s => el('li', {}, s))));
   return box;
+}
+function mrcMini() {
+  return el('div', {class:'legend mrcmini'}, el('b', {}, 'MRC: '), ...[0, 1, 2, 3, 4, 5].map(g => el('span', {title:GRADE[g]}, el('span', {class:'grade g' + g}, String(g)), ' ' + ['none', 'flicker', 'no gravity', 'vs gravity', 'some resistance', 'normal'][g])),
+    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=1').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
 }
 const rxShort = g => ['0', '1+', '2+', '3+', '4+'][g];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -482,7 +497,7 @@ function renderExam() {
   const more = el('details', {class:'grp'}, el('summary', {}, 'More muscle tests (nerve vs root)')); const mt = el('table', {class:'t'});
   for (const [n, ms] of EXTRA_MUSCLES) { const cell = s => { const td = el('td'); const b = el('button', {class:'btn sm', on:{click:() => { let g = 5; for (const m of ms) g = Math.min(g, testMuscle(m, s) ?? 5); b.replaceWith(el('span', {class:'grade g' + g}, String(g))); motorNote(n, s, g, ms); }}}, 'Test'); td.append(b); return td; }; mt.append(el('tr', {}, el('td', {}, n), cell('R'), cell('L'))); }
   more.append(mt); p.append(more);
-  p.append(el('div', {class:'note', id:'motout'}, 'Grade: 0 none, 1 flicker, 2 moves with gravity removed, 3 against gravity, 4 against some resistance, 5 normal.'));
+  p.append(mrcMini(), el('div', {class:'note', id:'motout'}, 'Grade: 0 none, 1 flicker, 2 moves with gravity removed, 3 against gravity, 4 against some resistance, 5 normal.'));
   // reflexes
   p.append(el('h3', {}, 'Reflexes: tap with the hammer'));
   const rt = el('table', {class:'t'}, el('tr', {}, el('th', {}, 'Reflex'), el('th', {}, 'Roots'), el('th', {}, 'Right'), el('th', {}, 'Left')));
