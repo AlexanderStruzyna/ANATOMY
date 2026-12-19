@@ -209,7 +209,10 @@ final class SubscriptionStore: ObservableObject {
             note("purchase pending approval")
             notice = "Your purchase is waiting for approval (for example Ask to Buy, or a payment check). Anatomy+ opens by itself as soon as it is approved."
         case .success(.userCancelled):
-            note("purchase cancelled")
+            note("purchase cancelled" + (AppStore.canMakePayments ? "" : " (purchases not allowed on this device)"))
+            notice = AppStore.canMakePayments
+                ? "The purchase was cancelled and you have not been charged. If you did not cancel it, check that you are signed in under Settings › your name › Media & Purchases, then try again."
+                : "Purchases are turned off on this device. Allow In-App Purchases in Settings › Screen Time › Content & Privacy Restrictions › iTunes & App Store Purchases, then try again."
         case .failure(let error):
             note("purchase failed: \(error.localizedDescription)")
             notice = "The purchase did not go through: \(error.localizedDescription) You have not been charged. Please try again."
