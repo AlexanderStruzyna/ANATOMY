@@ -10,7 +10,7 @@ window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c
 import {DEV, DEV_GROUPS} from './devices.js?v=41';
 import {drawXsec, stopXsec} from './xsec.js?v=41';
 import {playDoppler, dopplerKind} from './audio.js?v=41';
-import {initTreat} from './treat.js?v=42';
+import {initTreat} from './treat.js?v=43';
 import {initQuiz} from './quiz.js?v=41';
 import {partInfo} from './parts.js?v=41';
 import {IMG, IMGV} from './images.js?v=41';

@@ -166,6 +166,7 @@ export const NERVES = {
   n_mpl:{n:'Medial plantar nerve', roots:'L4 L5', sites:[['ankle', 'Foot']], sens:['Medial plantar'], test:'', inj:''}, n_lpl:{n:'Lateral plantar nerve', roots:'S1 S2', sites:[['ankle', 'Foot']], sens:['Lateral plantar'], test:'', inj:''},
   n_ihy:{n:'Iliohypogastric nerve', roots:'T12 L1', sites:[['ihy', 'Abdominal wall']], sens:['Iliohypogastric'], test:'Suprapubic sensation.', inj:'Lower abdominal incisions.'},
   n_iin:{n:'Ilioinguinal nerve', roots:'L1', sites:[['iin', 'Inguinal canal']], sens:['Ilioinguinal'], test:'Groin, upper medial thigh and anterior scrotum or labia sensation.', inj:'Hernia repair.'},
+  n_srad:{n:'Superficial branch of radial nerve', roots:'C6 C7', sites:[['srad', 'Distal forearm, where it comes out from under brachioradialis (watch strap, handcuffs, cast)']], sens:['Superficial radial'], test:'Sensation on the back of the thumb and first web space. Pure sensory: no weakness.', inj:'Tight watch straps, handcuffs, casts, de Quervain surgery, cannulation of the cephalic vein at the wrist ("intravenous nerve").'},
   n_gf:{n:'Genitofemoral nerve', roots:'L1 L2', sites:[['gf', 'On psoas']], sens:['Genitofemoral'], rx:['crem'], test:'Cremasteric reflex efferent.', inj:'Hernia repair.'},
 };
 // Reflexes: afferent and efferent nerve route, roots, how to elicit

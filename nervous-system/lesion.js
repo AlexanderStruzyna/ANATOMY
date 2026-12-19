@@ -1,7 +1,7 @@
 // Lesion engine: turns a list of lesions (root, cord syndrome, plexus, peripheral nerve, polyneuropathy, cranial nerve,
 // brain or brainstem) into the bedside findings: sensation per skin point and modality, MRC power per muscle and side,
 // reflex grades, plantar responses and named signs. The same rules drive the 3D colours, the Exam tab and the quiz.
-import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=41';
+import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=42';
 
 export const MOD = {pt:'Pain and temperature (spinothalamic)', lt:'Light touch', vp:'Vibration and joint position (dorsal columns)'};
 const DERM_ROOT = d => d === 'S4-5' ? 'S4' : d;                   // dermatome name -> root
@@ -14,7 +14,7 @@ export function family(k) { const out = new Set([k]); const go = x => (KIDS[x] |
 // where along each nerve tube a named site sits (fraction 0 = start, 1 = end); used to draw the lesion
 export const SITE_U = {n_rad:{ax:0.1, spiral:0.36, elbow:0.6}, n_pin:{pin:0.2, elbow:0.05}, n_med:{elbow:0.5, ain:0.58, wrist:0.86}, n_ain:{ain:0.1}, n_med1:{wrist:0.05}, n_uln:{elbow:0.5, wrist:0.86},
   n_ax:{ax:0.55}, n_musc:{musc:0.3}, n_ss:{ss:0.45}, n_lt:{lt:0.6}, n_ds:{ds:0.4}, n_td:{td:0.4}, n_ssc:{ssc:0.4}, n_phr:{phr:0.55}, n_acc_c:{xi:0.66}, n_fem:{fem:0.6}, n_obt:{obt:0.55}, n_lfcn:{lfcn:0.72},
-  n_sci:{thigh:0.12}, n_tib:{knee:0.15, ankle:0.84}, n_cfn:{dfn:0.82}, n_dfn:{dfn:0.4}, n_sfn:{sfn:0.4}, n_sur:{sur:0.5}, n_saph:{saph:0.5}, n_sgl:{sgl:0.4}, n_igl:{igl:0.4}, n_pud:{pud:0.35}, n_iin:{iin:0.7}, n_ihy:{ihy:0.6}, n_gf:{gf:0.5}};
+  n_sci:{thigh:0.12}, n_tib:{knee:0.15, ankle:0.84}, n_cfn:{dfn:0.82}, n_dfn:{dfn:0.4}, n_sfn:{sfn:0.4}, n_sur:{sur:0.5}, n_saph:{saph:0.5}, n_sgl:{sgl:0.4}, n_igl:{igl:0.4}, n_pud:{pud:0.35}, n_srad:{srad:0.5}, n_iin:{iin:0.7}, n_ihy:{ihy:0.6}, n_gf:{gf:0.5}};
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // ----------------------------------------------------------------------------------------------------------------
@@ -57,6 +57,7 @@ export function evaluate(lesions = [], opts = {}) {
     else if (L.type === 'nmj' && L.kind === 'botulism') { for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const bulb = /VII|V$/.test(d.r[0]) || d.n === 'n_phr'; const arm = /^(C5|C6|C7|C8|T1)$/.test(d.r[0]); setM(m, s, bulb ? 1 : arm ? 3 : /^C[1-4]/.test(d.r[0]) ? 2 : 4); }
       for (const s of ['R', 'L']) for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle']) setR(rk, s, 1);
       for (const x of ['Descending symmetric flaccid paralysis: eyes and face first, then throat, arms, breathing, legs', 'Dilated, poorly reacting pupils, ptosis, double vision (unlike myasthenia, the pupils are involved)', 'Dry mouth, constipation, urinary retention (cholinergic autonomic block)', 'Alert, no fever, sensation normal', 'Vital capacity falls: same 20/30/40 rule as GBS']) sign(x); }
+    else if (L.type === 'pat') pattern(L, st, setM, setR, sign, rule);
     else if (L.type === 'mnd') {   // ALS: upper AND lower motor neurons, sensation spared
       const sev = L.sev ?? 0.6;
       for (const [m, d] of Object.entries(MUSC)) for (const s of ['R', 'L']) {
@@ -184,6 +185,7 @@ function nerve(k, site, side, sev, st, setM, setR, rule, L) {
     fields.add(c);
   }
   if (L.sensOnly) for (const c of L.sensOnly) fields.add(c);
+  if (L.noSens) fields.clear();   // pure motor lesions (multifocal motor neuropathy, motor branches)
   if (fields.size) {
     const lvl = sev >= 0.95 ? 0 : 1;
     st.sensRules.push((d, c, s) => s === side && fields.has(c) ? {pt:lvl, lt:lvl, vp:L.kind === 'demy' ? 1 : lvl} : null);
@@ -244,6 +246,32 @@ function poly(L, st, setM, setR, sign, rule) {
     }
   }
 }
+// ---------------- generic weakness pattern (muscle, metabolic, toxic, anterior horn, functional) ----------------
+// w: grades by region: prox (shoulder and hip girdle), dist (hands and feet), arms, legs, neck, bulb (face, jaw, tongue), resp (diaphragm),
+// and RA, LA, RL, LL for one limb. rx: grade for all limb reflexes (or {reflex:grade}); rxSide limits it to one side. sens: {pt,lt,vp} everywhere
+// below the face (sensFace: true includes the face). umn: mark weakness as upper motor neuron.
+const PROX = /deltoid|spinatus|subscap|teres|iliacus|psoas|glute|biceps brachii|triceps|neck|longus colli|sternocleid|trapezius|adductor (longus|brevis|magnus)|rectus femoris|vastus|sartorius|pectineus|rhomboid|serratus|latissimus|pectoralis/;
+const DIST = /inteross|digiti|pollicis|hallucis|digitorum|lumbrical|carpi|tibialis|fibularis|gastrocnemius|soleus|extensor indicis|supinator|pronator|palmaris|plantaris|flexor accessorius/;
+function pattern(L, st, setM, setR, sign, rule) {
+  const w = L.w || {}, sides = L.side && L.side !== 'B' ? [L.side] : ['R', 'L'];
+  for (const [m, d] of Object.entries(MUSC)) for (const s of sides) {
+    const r0 = d.r[0], arm = /^(C5|C6|C7|C8|T1)$/.test(r0), leg = /^(L|S)/.test(r0) && d.n !== 'n_pud';
+    const gs = [];
+    if (w.prox != null && PROX.test(m)) gs.push(w.prox); if (w.dist != null && DIST.test(m)) gs.push(w.dist);
+    if (w.arms != null && arm) gs.push(w.arms); if (w.legs != null && leg) gs.push(w.legs);
+    if (w.neck != null && /sternocleid|trapezius|longus colli|neck/.test(m)) gs.push(w.neck);
+    if (w.bulb != null && /^(VII|V|XII|X)$/.test(r0)) gs.push(w.bulb); if (w.resp != null && d.n === 'n_phr') gs.push(w.resp);
+    const lim = (arm ? 'A' : leg ? 'L' : ''); if (lim && w[s + lim] != null) gs.push(w[s + lim]);
+    if (gs.length) setM(m, s, Math.min(...gs), L.umn);
+  }
+  const RXL = ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle'];
+  const rs = L.rxSide ? [L.rxSide] : ['R', 'L'];
+  if (typeof L.rx === 'number') for (const s of rs) for (const rk of RXL) setR(rk, s, L.rx);
+  else if (L.rx) for (const s of rs) for (const [rk, g] of Object.entries(L.rx)) setR(rk, s, g);
+  if (L.plantar) for (const s of rs) { st.plantar[s] = L.plantar; if (L.plantar === 'up') st.umn[s] = 1; }
+  if (L.sensDist) { const q = L.sensDist; rule((d, c, s, dist) => (dist >= 128 ? (dist - 128) / 127 > q.leg : dist > 0 && dist / 127 > (q.arm ?? 2)) ? q.v : null); }
+  if (L.sens) rule((d, c, s) => (L.sensFace || !isFace(d)) && (!L.sensSide || s === L.sensSide) ? L.sens : null);
+}
 // ---------------- cranial nerves ----------------
 function cranial(L, st, setM, setR, sign, rule) {
   const side = L.side || 'R', n = L.cn;
@@ -265,6 +293,7 @@ function cranial(L, st, setM, setR, sign, rule) {
 // ---------------- brain (upper motor neuron) and brainstem ----------------
 function brain(L, st, setM, setR, sign, rule) {
   const side = L.side || 'R';   // body side affected
+  if (L.motor === false) { rule((d, c, s) => s === side ? {lt:1, vp:1, pt:L.pt ?? 0} : null); sign('Pure sensory stroke: all modalities reduced on the face, arm and leg of one side; power, reflexes and plantar normal'); return; }
   for (const [m, d] of Object.entries(MUSC)) {
     const r0 = d.r[0]; let g = 5;
     if (/^(C5|C6|C7|C8|T1)$/.test(r0)) g = /triceps|extensor|supinator|deltoid|inteross|digiti|pollicis/.test(m) ? 1 : 2;
