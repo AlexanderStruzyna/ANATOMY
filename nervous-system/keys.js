@@ -18,7 +18,7 @@ let cur = 'all', APPref = null;
 export function openKey(APP, sec) {
   APPref = APP; if (sec) cur = sec;
   const p = popup('popK'); p.classList.add('on'); p.classList.remove('min'); render();
-  if (sec && sec !== 'all') requestAnimationFrame(() => p.querySelector('#k-' + sec)?.scrollIntoView({block:'start'}));
+  if (sec && sec !== 'all') requestAnimationFrame(() => { const t = p.querySelector('#k-' + sec), eb = p.querySelector('.eb'); if (t) eb.scrollTop = t.offsetTop - eb.offsetTop - 4; });
 }
 export function refreshKey(APP) { APPref = APP; if ($('#popK')?.classList.contains('on')) render(); }
 
