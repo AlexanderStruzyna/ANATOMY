@@ -573,7 +573,7 @@ export const CASES = [
     pearl:'Buerger disease: young smoker, distal arteries, inflammatory clot, and it stops progressing if tobacco stops completely.',
     tx:{steps:[['abi'], ['ctA'], ['antiplt']], harm:{bypass:'Distal disease rarely has a target vessel for bypass.', amput:'Not first: stop smoking and treat the wound; amputation is for non-healing gangrene.'}}},
   // ---------------- more cases (2026-12-06) ----------------
-  {id:'dissB', g:'Aorta', n:'Type B aortic dissection (complicated)', sum:'Tearing back pain, both arm pressures equal, now a cold left leg.',
+  {id:'dissBc', g:'Aorta', n:'Type B aortic dissection (complicated)', sum:'Tearing back pain, both arm pressures equal, now a cold left leg.',
     story:'66-year-old with hypertension has sudden tearing pain between the shoulder blades. BP 196/104 in both arms. Two hours later the left leg is cold and the creatinine is rising.',
     v:v({hr:104, sbp:196, dbp:104, rr:20, lac:2.8, uop:20}), g2:{hr:60, sbp:116, dbp:70, lac:1.4, uop:50},
     les:[{t:'dissect', v:'desc', u:0.3, len:30, s:1.2, flow:0.8}, {t:'occl', v:'cia_L', u:0.3, len:3, sev:0.8, coll:0.2}, {t:'sten', v:'ra_L', u:0.1, len:1, sev:0.6}],
@@ -664,4 +664,6 @@ export const CASES = [
     pearl:'Claudication in a young athlete: popliteal entrapment, chronic exertional compartment syndrome or endofibrosis of the iliac artery (cyclists).',
     tx:{steps:[['abi'], ['duplex'], ['bypass']], harm:{cilostazol:'Drugs for atherosclerotic claudication do not fix an anatomical entrapment.'}}},
 ];
+import {MORE} from './cases2.js?v=1';
+CASES.push(...MORE);
 export const caseById = id => CASES.find(c => c.id === id);

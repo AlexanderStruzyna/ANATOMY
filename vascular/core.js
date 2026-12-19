@@ -689,7 +689,7 @@ function stepParticles(dt, warm) {
     const p = PT[k], ob = p.ob; const i = clamp(Math.round(p.s / STEP), 0, ob.n - 1);
     const r = ob.R[i] * ob.gArr[i] * p.rr, ca = Math.cos(p.a), sa = Math.sin(p.a);
     pos.set(ob.P[i * 3] + (ob.N[i].x * ca + ob.B[i].x * sa) * r, ob.P[i * 3 + 1] + (ob.N[i].y * ca + ob.B[i].y * sa) * r, ob.P[i * 3 + 2] + (ob.N[i].z * ca + ob.B[i].z * sa) * r);
-    const vis = S.flowOn && S.layer[ob.layer];
+    const vis = S.flowOn && ob.mesh.visible;   // hidden vessels (layers off, or outside focus mode) carry no visible cells
     const size = vis ? Math.min(0.16, Math.max(0.045, ob.R[i] * 0.33)) : 0;
     q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ob.T[i]); sc.set(size, size, size); m.compose(pos, q, sc); pm.setMatrixAt(k, m);
     if (ob.kind === 'a') col.setRGB(tb ? 1 : 0.95, tb ? 0.15 : 0.12, tb ? 0.1 : 0.1); else col.setRGB(tb ? 0.25 : 0.42, tb ? 0.4 : 0.06, tb ? 1 : 0.16);
@@ -742,12 +742,16 @@ export function pulseGrade(pk, side) {
 // ---------------- layers ----------------
 export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers'); }
 export function applyLayers() {
-  for (const p of S.parts) if (p.mesh) p.mesh.visible = !!S.layer[p.layer] && !(p.c === 'skin' && S.see === 2);
-  for (const ob of S.ves) ob.mesh.visible = !!S.layer[ob.layer];
+  // focus mode (S.iso = set of vessel keys): only those vessels, a faint skeleton for orientation, and any part layers in S.isoKeep
+  const iso = S.iso, keep = S.isoKeep || new Set(['bone']);
+  for (const p of S.parts) if (p.mesh) p.mesh.visible = !!S.layer[p.layer] && !(p.c === 'skin' && S.see === 2) && (!iso || (keep.has(p.layer) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
+  for (const ob of S.ves) ob.mesh.visible = !!S.layer[ob.layer] && (!iso || iso.has(ob.k));
+  MAT.bone.opacity = iso ? 0.13 : 0.32; MAT.cart.opacity = iso ? 0.14 : 0.4;
   // skin: 0 solid, 1 see-through, 2 hidden
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
 }
 export function setSee(v) { S.see = v; applyLayers(); }
+export function setIso(keys, keep) { S.iso = keys ? new Set(keys) : null; S.isoKeep = keep ? new Set(keep) : null; applyLayers(); emit('iso', S.iso); }
 
 // ---------------- camera ----------------
 let fly = null;

@@ -1,17 +1,17 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=17';
+import * as C from './core.js?v=18';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, infoFor} from './info.js?v=16';
-import {CASES, GROUPS, caseById} from './cases.js?v=16';
+import {CASES, GROUPS, caseById} from './cases.js?v=17';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 import {DEV, DEV_GROUPS} from './devices.js?v=16';
 import {drawXsec, stopXsec} from './xsec.js?v=17';
 import {playDoppler, dopplerKind} from './audio.js?v=16';
-import {initTreat} from './treat.js?v=17';
-import {initQuiz} from './quiz.js?v=16';
+import {initTreat} from './treat.js?v=18';
+import {initQuiz} from './quiz.js?v=17';
 import {partInfo} from './parts.js?v=16';
 import {IMG, IMGV} from './images.js?v=16';
 const {S, THREE} = C;
@@ -51,8 +51,11 @@ const VIEWS = {
   footR:{n:'Right foot', b:[[-14, -1, 0], [-2, 9, 22]], d:[-0.35, 0.65, 1]},
 };
 const VIEW_BTNS = ['body', 'brain', 'neck', 'chest', 'aorta', 'abdomen', 'pelvis', 'back', 'armR', 'handR', 'legs', 'footR'];
-export function goView(k) {
-  const v = VIEWS[k] || VIEWS.body; C.frameBox(v.b[0], v.b[1], v.d, k === 'body' ? 1.02 : 1.15, k.startsWith('r_') && innerWidth > 640 ? 0.2 : 0);
+export function goView(k, keepFocus) {
+  if (!keepFocus && S.iso && !k.startsWith('r_')) unfocus(true);
+  const v = VIEWS[k] || VIEWS.body;
+  if (v.auto) { const R = REGIONS[k.slice(2)], bb = boxOf(R.fk ? regKeys({...R, k:R.fk}) : regKeys(R)); C.frameBox(bb[0], bb[1], v.d, v.pad || 1.08, innerWidth > 640 ? 0.2 : 0); }
+  else C.frameBox(v.b[0], v.b[1], v.d, k === 'body' ? 1.02 : 1.15, k.startsWith('r_') && innerWidth > 640 ? 0.2 : 0);
   $$('#views .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k)); UI.view = k;
   if (!k.startsWith('r_')) { UI.region = null; const rs = $('#regSel'); if (rs) rs.value = ''; if (UI.brainHidden) { UI.brainHidden = false; setLayerUI('brain', true); } }
 }
@@ -98,25 +101,120 @@ const REGIONS = {
       'In the anatomical snuffbox the radial artery crosses the scaphoid. The scaphoid is fed from its far end, so a fracture through its waist can leave the near (proximal) pole without blood and it can die.'],
     k:['rad', 'uln', 'radsn', 'spbr', 'spa_arch', 'dpa_arch', 'dcarp', 'pcarp', 'aint', 'pint', 'dig1', 'dig2', 'ceph', 'bas', 'dvnh']},
 };
-for (const [k, r] of Object.entries(REGIONS)) VIEWS['r_' + k] = {n:r.n, b:r.v.b, d:r.v.d};
+// More close-ups. These have no hand-set box: the view frames the listed vessels (both sides when both:1), and they open in
+// focus mode (only these vessels and a faint skeleton) so the area is not buried under everything else.
+Object.assign(REGIONS, {
+  willis:{n:'Circle of Willis (from below)', both:1, iso:1, d:[0.05, -0.95, 0.4], pad:1.0, fk:['aca', 'acom', 'pcom', 'pca', 'basilar', 'sca', 'mca'],
+    p:['The two internal carotids and the basilar artery (from the two vertebrals) join in a ring under the brain. The anterior communicating artery links the two anterior cerebral arteries; each posterior communicating artery links a carotid to its posterior cerebral artery.',
+      'A complete textbook circle is present in well under half of people: a small or missing communicating artery or a fetal posterior cerebral artery (fed by the carotid) is common, which is why the same carotid blockage causes a stroke in one person and nothing in another.',
+      'Berry aneurysms sit at the branch points of this ring: about 30 to 35% at the anterior communicating artery, 30 to 35% at the carotid and posterior communicating junction (a third nerve palsy with a blown pupil), about 20% at the middle cerebral bifurcation and about 5% at the basilar tip.',
+      'The lenticulostriate perforators leave the first part of the middle cerebral artery at right angles. They are end arteries damaged by hypertension: lacunar strokes and hypertensive bleeds in the internal capsule and basal ganglia.'],
+    k:['ica', 'aca', 'acom', 'mca', 'pcom', 'pca', 'basilar', 'vert', 'sca', 'aica', 'pica', 'achor', 'ophth', 'lstr0', 'lstr1', 'lstr2', 'mcas', 'mcai']},
+  carotid:{n:'Neck: carotid bifurcation', iso:1, d:[-0.9, 0.12, 0.75],
+    p:['The common carotid splits at the upper border of the thyroid cartilage (about C4). The internal carotid has no branches in the neck and runs behind and outside the external carotid; the external gives off the superior thyroid, lingual, facial, ascending pharyngeal, occipital and posterior auricular arteries.',
+      'The bulb at the start of the internal carotid holds the baroreceptors (carotid sinus, glossopharyngeal nerve). Pressing there or a stent balloon causes bradycardia and hypotension; flow separation at the bulb is why plaque forms there.',
+      'Symptomatic stenosis of 70 to 99% benefits most from endarterectomy or stenting within 2 weeks of the TIA or minor stroke. A carotid bruit is a poor guide to the degree of narrowing.',
+      'The internal jugular vein lies lateral to the common carotid in the carotid sheath, with the vagus nerve behind and between them. Ultrasound for central lines shows the round, pulsatile artery medial to the compressible vein.'],
+    k:['cca', 'ica', 'eca', 'stha', 'ling', 'fac', 'occa', 'apha', 'pauri', 'ij', 'iju', 'ej', 'vert', 'sthv', 'facv', 'tct']},
+  arch:{n:'Aortic arch and great vessels', iso:1, keep:['bone', 'heart', 'pulm'], d:[0.75, 0.12, 1],
+    p:['From right to left the arch gives off the brachiocephalic trunk (which splits into the right subclavian and right common carotid), the left common carotid and the left subclavian artery. A bovine arch (common origin of the brachiocephalic and left carotid) is seen in about 1 in 5 people.',
+      'The ligamentum arteriosum ties the arch to the pulmonary artery just past the left subclavian. In sudden deceleration the mobile arch swings on this fixed point: that is where traumatic aortic tears happen (the isthmus).',
+      'Stanford type A dissections involve the ascending aorta and need emergency surgery; type B start beyond the left subclavian and are usually treated with blood pressure control, or a stent graft (TEVAR) if complicated.',
+      'The left recurrent laryngeal nerve hooks under the arch, so an arch aneurysm or a big left atrium can cause hoarseness (Ortner syndrome).'],
+    k:['asc', 'arch', 'bct', 'cca_R', 'cca_L', 'sub_R', 'sub_L', 'vert_R', 'vert_L', 'ita_R', 'ita_L', 'tct_R', 'tct_L', 'desc', 'svc', 'bcv_R', 'bcv_L', 'azygos']},
+  gut:{n:'Gut arteries: celiac, SMA, IMA', iso:1, d:[0.25, 0.15, 1],
+    p:['Three unpaired branches of the abdominal aorta feed the gut: the celiac trunk (T12, foregut: stomach, liver, spleen, pancreas, duodenum to the papilla), the superior mesenteric artery (L1, midgut: to two thirds of the way along the transverse colon) and the inferior mesenteric artery (L3, hindgut: the rest of the colon and upper rectum).',
+      'Collaterals join them: the pancreaticoduodenal arcades (celiac to SMA), the marginal artery of Drummond and the arc of Riolan (SMA to IMA), and the rectal arteries (IMA to internal iliac). Slow narrowing lets these grow, which is why chronic mesenteric ischaemia needs two of the three vessels to be badly narrowed.',
+      'Watershed areas at the splenic flexure (Griffiths point) and the rectosigmoid junction (Sudeck point) are where ischaemic colitis appears in low-flow states.',
+      'An embolus usually lodges in the SMA a few centimetres past its origin, beyond the middle colic artery, so the proximal jejunum and transverse colon are spared. A thrombosis on plaque blocks the origin and kills more bowel.'],
+    k:['desc', 'celiac', 'cha', 'spa', 'lga', 'gda', 'pha', 'rha', 'lha', 'rgea', 'lgea', 'rgast', 'sma', 'sma2', 'ipda', 'mcol', 'rcol', 'icol', 'jeja0', 'jeja1', 'jeja2', 'ilea0', 'ilea1', 'ima', 'lcol', 'sigma', 'sra']},
+  portal:{n:'Portal system and varices', iso:1, d:[0.2, 0.2, 1],
+    p:['The portal vein forms behind the neck of the pancreas from the superior mesenteric and splenic veins (the inferior mesenteric usually joins the splenic). It carries about 75% of the liver\'s blood, at a normal pressure gradient under 5 mmHg.',
+      'Portal hypertension (a gradient of 10 mmHg or more is clinically significant, 12 or more and varices can bleed) opens portosystemic collaterals: the left gastric (coronary) vein to the oesophageal veins (varices), the paraumbilical veins to the abdominal wall (caput medusae), the superior to middle and inferior rectal veins (rectal varices), and splenorenal shunts.',
+      'TIPS lowers the gradient by joining a hepatic vein to a portal vein branch through the liver; it controls bleeding but can bring on hepatic encephalopathy.',
+      'The hepatic veins drain into the IVC just below the right atrium. Blocking them (Budd-Chiari) or a stiff right heart backs up into the liver and causes ascites.'],
+    k:['portal', 'splv', 'smv', 'smv2', 'imv', 'lgv', 'rgv', 'sgv', 'cyst', 'puv', 'oesv', 'rpv', 'lpv', 'rhv', 'mhv', 'lhv', 'ivc', 'rgev', 'lgev', 'srv']},
+  renal:{n:'Kidneys and renal vessels', both:1, iso:1, keep:['bone', 'organ'], d:[0, 0.1, 1],
+    p:['The renal arteries leave the aorta at L1 to L2 just below the SMA. The right is longer and passes behind the IVC; the left renal vein is longer and crosses in front of the aorta under the SMA, where it can be pinched (nutcracker syndrome).',
+      'The left gonadal and left adrenal veins drain into the left renal vein; on the right both drain straight into the IVC. A new left varicocele in an older man can be the first sign of a renal tumour growing into the left renal vein.',
+      'Each kidney gets about 10% of the cardiac output. Renal artery stenosis (atherosclerosis at the origin in older people, fibromuscular dysplasia in the middle or far part in younger women) lowers flow to the kidney, which then over-produces renin: resistant hypertension, flash pulmonary oedema and a creatinine rise after starting an ACE inhibitor.',
+      'Accessory renal arteries are present in about a quarter of people and matter in stent grafts, surgery and transplant.'],
+    k:['desc', 'ivc', 'ra', 'rv', 'gona', 'gonv', 'adrv', 'iphr', 'luma1', 'luma2', 'sma', 'celiac']},
+  iliac:{n:'Aortic bifurcation and pelvis', both:1, iso:1, d:[0.2, 0.15, 1],
+    p:['The aorta divides at L4 (about the level of the umbilicus) into the common iliac arteries; the IVC forms one level lower, to the right. The right common iliac artery crosses the left common iliac vein and can press it against the spine (May-Thurner syndrome: left leg DVT).',
+      'Each common iliac splits at the sacroiliac joint into the external iliac (becoming the common femoral under the inguinal ligament) and the internal iliac, which feeds the pelvic organs, buttock and perineum (gluteal, obturator, internal pudendal, uterine or vesical and rectal branches).',
+      'Pelvic fractures bleed mostly from the presacral venous plexus and broken bone (about 85%); arterial bleeding, often from the superior gluteal or internal pudendal artery, is treated with angioembolisation.',
+      'Aortoiliac occlusion (Leriche syndrome) causes buttock and thigh claudication, absent femoral pulses and erectile dysfunction.'],
+    k:['desc', 'msa', 'cia', 'eia', 'iia', 'ivc', 'civ', 'eiv', 'iiv', 'sglut', 'iglut', 'obt', 'ipud', 'ut', 'iepi', 'dcia', 'mreca', 'srv', 'svesa']},
+  groin:{n:'Right groin (femoral triangle)', iso:1, d:[-0.35, 0.1, 1],
+    p:['Under the inguinal ligament the femoral sheath holds, from lateral to medial, the femoral nerve (outside the sheath), artery, vein, then the empty femoral canal and lymphatics (NAVEL).',
+      'The common femoral artery is the access point for most angiograms and procedures. Puncture over the femoral head, below the inguinal ligament and above the bifurcation: too high risks a retroperitoneal bleed (no bone to press against), too low risks a pseudoaneurysm or an arteriovenous fistula.',
+      'About 4 cm below the ligament the common femoral divides into the superficial femoral (to the knee) and the deep femoral (profunda), which supplies the thigh and is the key collateral when the superficial femoral is blocked.',
+      'The great saphenous vein joins the femoral vein at the saphenofemoral junction about 3 cm below and lateral to the pubic tubercle. Valve failure here is the commonest cause of varicose veins.'],
+    k:['eia', 'cfa', 'sfa', 'pfa', 'cfv', 'fv', 'dfv', 'gsv', 'scia', 'sepi', 'epud', 'lcfa', 'mcfa', 'iepi', 'eiv', 'aasv']},
+  shoulder:{n:'Right shoulder and axilla', iso:1, d:[-0.6, 0.15, 1],
+    p:['The subclavian artery becomes the axillary artery at the outer edge of the first rib and the brachial artery at the lower edge of teres major. Pectoralis minor divides the axillary artery into three parts with one, two and three branches (superior thoracic; thoracoacromial and lateral thoracic; subscapular and the two circumflex humeral arteries).',
+      'The scapular anastomosis (suprascapular, dorsal scapular and circumflex scapular arteries) joins the subclavian to the third part of the axillary artery, so the arm survives a slowly blocked axillary artery.',
+      'Thoracic outlet: the subclavian vein passes in front of scalenus anterior, the artery and brachial plexus behind it. Repetitive overhead work can damage the vein (Paget-Schroetter effort thrombosis); a cervical rib can compress the artery and cause emboli to the hand.',
+      'The posterior circumflex humeral artery wraps the surgical neck of the humerus with the axillary nerve: fractures there can injure both.'],
+    k:['sub', 'ax', 'axv', 'scv', 'supth', 'thac', 'thacp', 'latth', 'subsc', 'thdor', 'cxsc', 'ach', 'pch', 'ssca', 'tct', 'tcva', 'ceph', 'brach', 'pbra']},
+  elbow:{n:'Right elbow (antecubital fossa)', iso:1, d:[-0.3, 0.05, 1],
+    p:['In the cubital fossa, from lateral to medial: biceps tendon, brachial artery, median nerve. The brachial artery divides about 1 cm below the elbow crease into the radial and ulnar arteries; the ulnar gives off the common interosseous artery.',
+      'Recurrent and collateral arteries (radial and ulnar recurrents, profunda brachii, superior and inferior ulnar collaterals) form a network around the elbow. It is the reason a slowly blocked brachial artery rarely loses the hand, but it does not protect against a sudden injury.',
+      'Supracondylar fractures in children can kink or tear the brachial artery: a pale, pulseless hand needs urgent reduction. Forearm compartment syndrome (Volkmann contracture) can follow.',
+      'The median cubital vein joins the cephalic and basilic veins over the bicipital aponeurosis, which shields the artery during blood draws. Arteriovenous fistulas for dialysis are often made here (brachiocephalic) or at the wrist.'],
+    k:['brach', 'rad', 'uln', 'radrec', 'ulnrec', 'cint', 'aint', 'pint', 'pbra', 'suca', 'ceph', 'bas', 'mcv', 'brv', 'radv', 'ulnv']},
+  sinus:{n:'Brain veins and dural sinuses', iso:1, d:[0.85, 0.3, 0.45],
+    p:['The superior sagittal sinus runs along the top of the falx and drains to the confluence at the back of the head, then through the transverse and sigmoid sinuses to the internal jugular veins. The deep veins (internal cerebral veins, basal veins, vein of Galen) drain via the straight sinus.',
+      'Bridging veins cross the subdural space from the brain surface to the sinuses; they tear with acceleration and deceleration (older people with brain atrophy, infants in shaking injury): subdural haematoma.',
+      'Cerebral venous sinus thrombosis causes headache, seizures, papilloedema and bleeds that do not fit an arterial territory. Deep venous thrombosis affects both thalami. Treatment is anticoagulation, even when there is haemorrhage.',
+      'The cavernous sinus holds the internal carotid and cranial nerve 6, with nerves 3, 4, V1 and V2 in its wall. It drains the face through the ophthalmic veins: the danger triangle of the face.'],
+    k:['sss', 'iss', 'strs', 'galen', 'sig', 'sps', 'ips', 'cav', 'labbe', 'trol', 'bridg0', 'bridg1', 'bridg2', 'ij', 'iju', 'mastem', 'sov']},
+  spine:{n:'Spinal cord blood supply', iso:1, d:[0.4, 0.1, -1],
+    p:['One anterior spinal artery (from both vertebral arteries) feeds the front two thirds of the cord; two posterior spinal arteries feed the back third. Below the neck they depend on segmental feeders from the intercostal and lumbar arteries.',
+      'The largest feeder, the artery of Adamkiewicz, enters from the left between T9 and T12 in most people. Covering it during aortic aneurysm repair or TEVAR, or a long period of low pressure, causes anterior spinal cord syndrome: paraplegia and loss of pain and temperature with touch and position sense spared.',
+      'Lumbar drains (keeping cerebrospinal fluid pressure low) and a higher mean arterial pressure lower the risk of spinal cord ischaemia after thoracoabdominal repair.',
+      'The azygos and hemiazygos veins collect the intercostal veins and empty into the SVC: an alternative path back to the heart when the IVC or SVC is blocked.'],
+    k:['vert', 'asa', 'adamk', 'desc', 'icart5', 'icart6', 'icart7', 'icart8', 'icart9', 'icart10', 'icart11', 'luma1', 'luma2', 'luma3', 'luma4', 'azygos', 'hemiaz', 'ahemiaz']},
+  calf:{n:'Right calf veins (DVT)', iso:1, d:[-0.35, 0.08, 1],
+    p:['Each deep calf artery has paired veins beside it (anterior tibial, posterior tibial and fibular veins); they join behind the knee to form the popliteal vein. The soleal sinuses and gastrocnemius veins are big, thin-walled muscle veins where most DVTs start.',
+      'The calf muscle pump drives about two thirds of the venous return from the leg. Immobility, a cast or paralysis stops it, and blood pools behind the valve cusps where clots begin.',
+      'A clot confined to the calf has a low risk of PE; about 15 to 25% extend up into the popliteal vein if untreated, so either treat or repeat the ultrasound in a week. A proximal DVT (popliteal or above) is always treated.',
+      'Perforating veins join the superficial great and small saphenous veins to the deep veins. When their valves fail, high calf pressure is pushed into the skin: venous eczema, lipodermatosclerosis and ulcers above the medial malleolus.'],
+    k:['pop', 'popv', 'ata', 'pta', 'pera', 'atv', 'ptv', 'perv', 'gastv', 'sural', 'gsv', 'ssv', 'perfv1', 'perfv2', 'saphb']},
+});
+const regKeys = r => r.k.flatMap(k => r.both ? [k + '_R', k + '_L', k] : [regionKey(k) || k]).filter(k => S.vk[k]).filter((k, i, a) => a.indexOf(k) === i);
+for (const [k, r] of Object.entries(REGIONS)) VIEWS['r_' + k] = r.v ? {n:r.n, b:r.v.b, d:r.v.d} : {n:r.n, auto:1, d:r.d, pad:r.pad};
+function boxOf(keys, wins) {   // bounding box of whole vessels, or of windows {v, u0, u1} along them
+  const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  const add = (ob, a, b) => { const i0 = Math.max(0, Math.floor(a * (ob.n - 1))), i1 = Math.min(ob.n - 1, Math.ceil(b * (ob.n - 1))); for (let i = i0; i <= i1; i++) for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], ob.P[i * 3 + j]); mx[j] = Math.max(mx[j], ob.P[i * 3 + j]); } };
+  for (const k of keys || []) if (S.vk[k]) add(S.vk[k], 0, 1);
+  for (const w of wins || []) if (S.vk[w.v]) add(S.vk[w.v], w.u0, w.u1);
+  if (mn[0] > 1e8) return [[-30, -2, -5], [30, 165, 24]];
+  const c = mn.map((v, j) => (v + mx[j]) / 2), sz = Math.max(...mx.map((v, j) => v - mn[j]));
+  const grow = Math.max(0, (9 - sz) / 2); for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], c[j] - grow); mx[j] = Math.max(mx[j], c[j] + grow); }
+  return [mn, mx];
+}
 const regionKey = (k, s = 'R') => S.vk[k + '_' + s] ? k + '_' + s : S.vk[k] ? k : null;
 function setLayerUI(id, v) { C.setLayer(id, v); const cb = $('#layer-' + id); if (cb) cb.checked = v; }
 function regionCard(id) {
   const r = REGIONS[id]; if (!r) return;
-  UI.region = id; goView('r_' + id);
+  UI.region = id; goView('r_' + id, true);
+  if (r.iso) focusOn(regKeys(r), {keep:r.keep, why:r.n, noFrame:true}); else if (S.iso) unfocus(true);
   // the brain hides the small face and ear vessels: tuck it away in head close-ups, put it back when leaving
   const head = ['face', 'nose', 'ear'].includes(id);
   if (head && S.layer.brain) { UI.brainHidden = true; setLayerUI('brain', false); }
   if (!head && UI.brainHidden) { UI.brainHidden = false; setLayerUI('brain', true); }
   if (S.see === 0) { C.setSee(2); syncSkin(); }
   const eb = popup('popI', 'Close-up: ' + r.n);
-  const keys = r.k.map(k => regionKey(k)).filter(Boolean);
+  const keys = regKeys(r);
   eb.innerHTML = r.p.map(t => `<p>${esc(t)}</p>`).join('') + '<p class="small">Tap a vessel to read about it:</p>';
   const list = h('div', {class:'bar chips'});
   for (const k of keys) { const ob = S.vk[k]; const b = h('button', {class:'btn sm ' + ob.kind}, esc(shortName(ob.name))); b.onclick = () => { C.setHighlight([k]); infoCard(ob, null, false); }; list.appendChild(b); }
   eb.appendChild(list);
   const row = h('div', {class:'bar'});
   row.appendChild(toolBtn('Highlight all of these', null, () => C.setHighlight(keys)));
+  row.appendChild(toolBtn(S.iso ? '👁 Show everything' : '🎯 Show only these', null, b => { if (S.iso) { unfocus(true); b.textContent = '🎯 Show only these'; } else { focusOn(keys, {keep:r.keep, why:r.n, noFrame:true}); b.textContent = '👁 Show everything'; } }));
   row.appendChild(toolBtn('Clear highlight', null, () => C.setHighlight(UI.caseHl || [])));
   row.appendChild(toolBtn('Reset view', null, () => goView('r_' + id)));
   eb.appendChild(row);
@@ -124,20 +222,54 @@ function regionCard(id) {
   if (innerWidth <= 640) $('#popI').classList.add('min');   // phones: show the close-up first; the card opens from its header
 }
 
-// ---------------- moving around: zoom buttons, move mode, up-and-down-the-body slider, panel width ----------------
+// ---------------- focus mode: isolate the problem ----------------
+// Hides every vessel except the ones that matter (the lesion, its parent and its branches), tucks away organs and brain,
+// fades the skeleton to a faint outline and frames the lesion itself. A bar on the 3D view says what is shown and
+// switches back to the whole body.
+function caseFocus(c) {
+  const core = [...new Set([...(c.les || []).map(l => l.v), ...(c.hl || [])])].filter(k => S.vk[k]);
+  if (!core.length) return null;
+  const set = new Set(core);
+  for (const k of core) { const ob = S.vk[k];
+    if (ob.p) { set.add(ob.p.k); if (ob.kind === 'a' && ob.p.p && ob.p.len < 12) set.add(ob.p.p.k); }   // where it comes from
+    // what it gives off: all of a few branches, or only the six biggest (the aorta has dozens of small intercostal and lumbar branches)
+    [...ob.children].sort((x, y) => y.R[0] - x.R[0]).slice(0, ob.children.length > 8 ? 6 : 8).forEach(ch => set.add(ch.k));
+    if (ob.p && ob.p.children.length <= 6) for (const sib of ob.p.children) if (sib.len < 25 && sib.kind === ob.kind) set.add(sib.k);   // neighbours at the same branch point
+  }
+  const keep = ['bone']; if (c.cor || ['cardio', 'tamp'].includes(c.id) || c.focusHeart) keep.push('heart'); if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ');
+  const wins = (c.les || []).filter(l => S.vk[l.v]).map(l => { const ob = S.vk[l.v], hw = Math.max(5, (l.len || 3) * 1.2) / Math.max(1, ob.len); return {v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}; });
+  return {keys:[...set], core, keep, wins};
+}
+function focusOn(keys, o = {}) {
+  C.setIso(keys, o.keep); UI.focus = {keys, core:o.core || keys, why:o.why || '', back:o.back};
+  if (S.see !== 2) { C.setSee(2); syncSkin(); }
+  if (!o.noFrame) { const bb = boxOf(o.wins && o.wins.length ? [] : (o.core || keys), o.wins); C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
+  focusBar();
+}
+function unfocus(quiet) { C.setIso(null); UI.focus = null; focusBar();
+  const c = UI.case; if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
+UI.focusProblem = () => { const c = UI.case; if (!c) return false; const f = caseFocus(c); if (!f) return false;
+  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, wins:f.wins, dir:v?.d, why:c.n}); return true; };
+function focusBar() {
+  let b = $('#focusbar');
+  if (!b) { b = h('div', {id:'focusbar'}); stage.appendChild(b); }
+  const c = UI.case, f = UI.focus;
+  if (!f && !(c && caseFocus(c))) { b.className = ''; b.innerHTML = ''; return; }
+  b.className = 'on';
+  b.innerHTML = f ? `<span class="fl" title="Showing only ${esc(f.why)} (${f.keys.length} vessels)">🎯 <span class="lg">Only: <b>${esc(f.why || 'the selected vessels')}</b></span><span class="ph">Isolated view</span></span><button class="btn sm" id="fbAll">👁 Whole body</button>${c ? '<button class="btn sm" id="fbRe" title="Re-centre on the problem">↺<span class="lg"> Re-centre</span></button>' : ''}`
+    : `<span class="fl">Everything is shown.</span><button class="btn sm" id="fbOn">🎯 Isolate the problem</button>`;
+  const a = $('#fbAll'); if (a) a.onclick = () => unfocus(false);
+  const r = $('#fbRe'); if (r) r.onclick = () => UI.focusProblem();
+  const o = $('#fbOn'); if (o) o.onclick = () => UI.focusProblem();
+}
+
+// ---------------- moving around: zoom buttons, move mode, body map (bodymap.js), panel width ----------------
 function buildNav() {
   const nv = h('div', {id:'navc'}, `<button class="nb" id="nIn" aria-label="Zoom in" title="Zoom in (or scroll / pinch)">＋</button>
     <button class="nb" id="nOut" aria-label="Zoom out" title="Zoom out">－</button>
-    <button class="nb" id="nUp" aria-label="Move up the body" title="Move up the body">▲</button>
-    <input type="range" id="nY" min="-2" max="168" step="0.5" aria-label="Slide up and down the body" title="Slide up and down the body">
-    <button class="nb" id="nDn" aria-label="Move down the body" title="Move down the body">▼</button>
     <button class="nb" id="nMove" aria-pressed="false" aria-label="Move mode" title="Move mode: drag slides the view instead of turning it (right-drag or two fingers work any time). Double-click or double-tap a spot to zoom there.">✥</button>`);
   stage.appendChild(nv);
   $('#nIn').onclick = () => C.zoomBy(0.7); $('#nOut').onclick = () => C.zoomBy(1.4);
-  const y = $('#nY'); y.oninput = () => C.setAimY(+y.value);
-  const hold = (b, dy) => { let t = 0; const go = () => { C.setAimY(clamp(C.aimY() + dy, -2, 168)); t = setTimeout(go, 60); };
-    b.addEventListener('pointerdown', e => { e.preventDefault(); go(); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => clearTimeout(t)); };
-  hold($('#nUp'), 2.2); hold($('#nDn'), -2.2);
   $('#nMove').onclick = () => { const on = !S.moveMode; C.setMoveMode(on); $('#nMove').setAttribute('aria-pressed', on); tip(on ? 'Move mode: drag to slide around the body. Tap ✥ again to turn it.' : 'Drag to turn. Right-drag or two fingers to slide. Double-tap a spot to zoom there.'); };
 }
 let tipT = 0;
@@ -182,7 +314,7 @@ const labelEls = {};
 const shortName = n => n.replace(/^(Right|Left) /, '').replace(/ \(.*\)/, '').replace(/^./, c => c.toUpperCase());
 function updLabels() {
   const host = $('#labels'); const want = new Set();
-  if (UI.labelsOn) { for (const k of LBL[UI.view] || LBL.body) want.add(k); for (const k of S.hl) want.add(k); }
+  if (UI.labelsOn) { if (UI.focus) { for (const k of UI.focus.core) want.add(k); for (const k of UI.focus.keys) if (want.size < 16) want.add(k); } else for (const k of LBL[UI.view] || LBL.body) want.add(k); for (const k of S.hl) want.add(k); }
   for (const k of Object.keys(labelEls)) if (!want.has(k)) { labelEls[k].remove(); delete labelEls[k]; }
   const placed = [], order = [...S.hl, ...[...want].filter(k => !S.hl.has(k))];   // lesion labels win any overlap
   for (const k of order) {
@@ -271,6 +403,7 @@ function infoCard(ob, point, fly = true) {
   row.appendChild(toolBtn('Cross-section', null, () => openXsec(ob.k, nearestU(ob, point))));
   row.appendChild(toolBtn(ob.kind === 'a' ? 'Show what it feeds' : 'Show what drains into it', null, () => { const set = treeOf(ob); C.setHighlight([...set]); }));
   row.appendChild(toolBtn('Best view', null, () => focusVessel(ob)));
+  row.appendChild(toolBtn('🎯 Show only this', null, () => { const set = treeOf(ob); if (ob.p) set.add(ob.p.k); focusOn([...set], {core:[ob.k], why:shortName(ob.name), dir:null, noFrame:true}); focusVessel(ob); }));
   row.appendChild(toolBtn('Clear highlight', null, () => C.setHighlight(UI.caseHl || [])));
   if (UI.region && REGIONS[UI.region].k.some(k => regionKey(k) === ob.k)) row.appendChild(toolBtn('← ' + REGIONS[UI.region].n + ' close-up', null, () => regionCard(UI.region)));
   eb.appendChild(row);
@@ -424,7 +557,9 @@ export function loadCase(id, opts = {}) {
   setVitals(c ? c.v : {hr:76, sbp:122, dbp:74, spo2:98, rr:15, t:36.9, cvp:7, lac:1.1, uop:60});
   UI.caseHl = c?.hl || []; C.setHighlight(UI.caseHl);
   $('#chip').textContent = c ? c.n : ''; document.body.classList.toggle('case', !!c);
+  if (S.iso) unfocus(true);
   if (!opts.keepView) goView(c?.view || 'body');
+  if (c && !opts.keepView && !opts.noFocus) UI.focusProblem(); else focusBar();
   keyBox(); gradePulses(); renderCase(); renderPulses();
   if (c && !opts.quiet) look(c);
   else $('#look').classList.remove('on');
@@ -481,7 +616,8 @@ function renderCase() {
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
   const jb = $('#jumptx'); if (jb) jb.onclick = () => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); };
   const row = h('div', {class:'bar'});
-  row.appendChild(toolBtn('👁 Show the problem', null, () => { goView(c.view); C.setHighlight(c.hl); }));
+  row.appendChild(toolBtn('🎯 Isolate the problem', null, () => { C.setHighlight(c.hl); if (!UI.focusProblem()) goView(c.view); }));
+  row.appendChild(toolBtn('👁 Whole body', null, () => { unfocus(true); goView(c.view); C.setHighlight(c.hl); }));
   row.appendChild(toolBtn('🔍 Cross-section of the lesion', null, () => { const l = (c.les || []).find(l => l.t !== 'bleed' && l.t !== 'rev'); if (l) openXsec(l.v, l.u); }));
   row.appendChild(toolBtn('✋ Examine pulses', null, () => selTab('pulse')));
   row.appendChild(toolBtn('🎯 Treat this patient', null, () => { selTab('chal'); document.dispatchEvent(new CustomEvent(c.tx ? 'treatgo' : 'treatcase', {detail:c.id})); }));
@@ -603,7 +739,7 @@ function renderAbout() {
   <p>The aorta and its branches to the iliac arteries, the venae cavae, brachiocephalic, jugular, subclavian, renal and iliac veins, the splenic and superior mesenteric veins, the pulmonary arteries and veins, the coronary vessels, heart, lungs, abdominal organs, brain, skin and skeleton are real 3D meshes from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan), decimated and packed for the web.</p>
   <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. The second set of branches (intercostal, lumbar, spinal, visceral, pelvic, hip, knee, shoulder, forearm, face and skull vessels, the azygos system, portal tributaries, dural sinuses and bridging veins) is drawn the same way. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colours, disease changes and devices are modelled for teaching.</p>
   <h3>Images</h3><p>Clinical images are figures from open-access articles in PubMed Central found through NLM Open-i, used under their Creative Commons licences; the authors, journal and licence are shown under each image with a link to the article.</p>
-  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: 48 vascular emergencies and clinic problems.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: Exam review questions with rationales.</li></ul>`;
+  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: ${CASES.length} vascular emergencies and clinic problems. Each opens in focus mode, showing only the affected vessels; 👁 Whole body brings everything back.</li><li><b>Close-ups</b>: ${Object.keys(REGIONS).length} regional views (Circle of Willis, carotid, arch, gut, portal, kidneys, pelvis, groin, shoulder, elbow, sinuses, spinal cord, calf, face, ear, hip, knee, ankle, wrist).</li><li><b>Body map</b>: the small skeleton bottom right; drag it or tap ▲ ▼ to travel up and down the body.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: Exam review questions with rationales.</li></ul>`;
 }
 
 // ---------------- tabs, full view, drawer ----------------
@@ -615,11 +751,12 @@ $('#bmenu').onclick = () => document.body.classList.add('drawer');
 $('.dx').onclick = () => document.body.classList.remove('drawer');
 
 // ---------------- frame hook ----------------
-C.on('frame', dt => { updLabels(); drawMonitor(dt); const y = $('#nY'); if (y && document.activeElement !== y) y.value = C.aimY(); });
+C.on('frame', dt => { updLabels(); drawMonitor(dt); });
 
 function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initTreat(UI); initQuiz($('#p-quiz'));
+  import('./bodymap.js?v=1').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

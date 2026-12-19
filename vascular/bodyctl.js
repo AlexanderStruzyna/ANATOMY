@@ -21,7 +21,7 @@
       range: [-14, 19.5], cover: {cats: ['rib', 'cart', 'vert', 'bone', 'icm', 'acc', 'abd'], label: null, what: 'chest wall'}, vit: '#monrow'},
     musculoskeletal: {marks: BODY, vit: '#mon', travel: false},   // has its own body map (bodymap.js)
     'nervous-system': {marks: BODY, vit: null},
-    vascular: {marks: BODY, vit: '#monbox'},
+    vascular: {marks: BODY, vit: '#monbox', travel: false},   // own body map (bodymap.js)
     reproductive: {marks: BODY, vit: '#monbox', travel: false},   // own travel bar (travel.js)
     renal: {marks: BODY, vit: '#monbox', vit2: '#labs', travel: false, ownHide: true},   // own travel rail (rail.js) and ✕ Hide vitals
     digestive: {marks: BODY, vit: '#monbox', travel: false},   // own body map (bodymap.js)
