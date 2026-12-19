@@ -1,3 +1,4 @@
+import {TX2} from './cases2.js?v=41';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
 // dev = device it places. Cases decide which steps are right, in what order, and which are harmful.
@@ -93,4 +94,5 @@ export const TX = {
   ocs:{n:'Spinal immobilisation, warm', cat:'Surgery and procedures', why:'Neurogenic shock follows high cord injury; keep the spine still and the patient warm (no vasoconstriction).'},
   oxy:{n:'Oxygen to SpO2 > 94%', cat:'Assess', why:'Oxygen for hypoxaemia.'},
 };
+Object.assign(TX, TX2);
 export const TX_CATS = ['Assess', 'Fluids and blood', 'Drugs', 'Surgery and procedures'];
