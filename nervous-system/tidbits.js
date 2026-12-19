@@ -205,4 +205,18 @@ export const TID = {
   p_ihp:'The inferior hypogastric (pelvic) plexus mixes sympathetic and parasympathetic fibres beside the rectum. Damage in rectal or prostate surgery causes bladder dysfunction and erectile failure.',
   p_card:'The cardiac plexus lies below the aortic arch and in front of the tracheal bifurcation. Cardiac pain travels back with sympathetic fibres to T1-T4, which is why it is felt in the chest and the inner left arm.',
   n_ccard:'Sympathetic cardiac nerves speed the heart and raise contractility. Cord injury above T6 cuts them off from the brain: bradycardia and hypotension (neurogenic shock).',
+  // ----- round 4 additions (2026-12-19) -----
+  cn5_ia:'The inferior alveolar nerve enters the mandibular foramen behind the lingula (the target of a dental block), runs in the canal under the teeth and leaves at the mental foramen as the mental nerve. Third molar extraction can injure it: numb lip and chin.',
+  cn5_so:'The supraorbital nerve leaves through the supraorbital notch (palpable on the brow ridge) to supply the forehead and scalp back to the vertex. Pressure here is a painful central stimulus in coma scoring; a supraorbital block numbs the forehead.',
+  n_3occ:'The third occipital nerve is the superficial medial branch of the C3 dorsal ramus. It supplies the C2-3 facet joint, a common source of whiplash neck pain and cervicogenic headache; radiofrequency ablation targets it.',
+  n_srad:'The superficial radial nerve is purely sensory. It comes out from under brachioradialis about 9 cm above the wrist and lies just under the skin over the radius, where watches, handcuffs, casts and cephalic vein cannulas can injure it (Wartenberg syndrome).',
+  n_rmb:'The recurrent (thenar motor) branch curls back around the flexor retinaculum to supply abductor pollicis brevis, opponens and superficial flexor pollicis brevis. A small cut at the base of the thumb can sever it: "the million-dollar nerve".',
+  ic_ac:'Anterior cutaneous branches pierce the rectus abdominis sheath beside the midline. Entrapment there (ACNES) causes sharp, pinpoint abdominal wall pain with a positive Carnett sign (pain worse when tensing the abdomen); a local anaesthetic injection is diagnostic.',
+  n_ical:'The inferior calcaneal (Baxter) nerve is the first branch of the lateral plantar nerve. Its entrapment between abductor hallucis and quadratus plantae causes up to a fifth of chronic heel pain, easily mistaken for plantar fasciitis.',
+  n_ldc:'The sural nerve ends as the lateral dorsal cutaneous nerve along the outer border of the foot to the little toe. It is purely sensory, so it is the nerve most often biopsied.',
+  p_eso:'Below the lung roots the two vagus nerves break up into the oesophageal plexus and rotate with the stomach: the left vagus becomes the anterior trunk and the right becomes the posterior trunk. Oesophageal and gastric surgery can injure them (delayed gastric emptying).',
+  p_esx:'Below the lung roots the two vagus nerves break up into the oesophageal plexus and rotate with the stomach: the left vagus becomes the anterior trunk and the right becomes the posterior trunk.',
+  g_impar:'The ganglion impar is the single lowest sympathetic ganglion, in front of the sacrococcygeal joint, where the two chains join. A ganglion impar block treats perineal and coccygeal cancer pain and coccydynia.',
+  n_coc:'The coccygeal plexus is formed by S4, S5 and the coccygeal nerves and gives the anococcygeal nerves to the skin over the coccyx.',
+  n_anoc:'The anococcygeal nerves supply the skin between the anus and the coccyx. Coccydynia (tailbone pain after a fall or childbirth) is felt here.',
 };
