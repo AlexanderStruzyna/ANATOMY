@@ -91,6 +91,7 @@ function card(p, point, obj, quiet) {
     ${I.clin && I.clin !== '—' ? `<div class="tb"><b>Clinical:</b> ${esc(I.clin)}</div>` : ''}${fig(im)}
     <div class="bar" style="margin-top:6px"><button class="btn sm" id="cbv">🎯 Best view</button><button class="btn sm" id="ciso">◎ On its own</button><button class="btn sm" id="chide">Hide this</button></div>`;
   const tgt = obj && (obj.userData.line ? (S.lineK[obj.userData.line]?.mesh || obj) : obj);
+  if (!tgt) for (const id of ['#cbv', '#ciso', '#chide']) eb.querySelector(id)?.remove();   // nothing to frame: no dead buttons
   const bv = eb.querySelector('#cbv'); if (bv && tgt) bv.onclick = () => bestView(tgt, point);
   const ib = eb.querySelector('#ciso'); if (ib && tgt) ib.onclick = () => { UI.focusObjs = [tgt]; UI.focusCtx = null; C.setIsoMode('hide'); C.setFocus([tgt]); bestView(tgt, point); syncTools(); };
   if (tgt) UI.lastObj = tgt;

@@ -166,20 +166,134 @@
       if (opts.kick) try { opts.kick(); } catch (e) {}
       showPill();
     }
-    function showPill() {
+    function showPill(msg) {
       if (!pill) {
         pill = document.createElement('div');
         pill.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9989;display:none;gap:8px;align-items:center;background:rgba(10,18,24,.94);color:#e6eef4;border:1px solid #3ff0ff;border-radius:18px;padding:5px 6px 5px 12px;font:600 13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5);max-width:calc(100vw - 20px)';
         pill.innerHTML = '<span></span><button type="button" style="background:#14394a;color:#e6eef4;border:1px solid #3ff0ff;border-radius:12px;padding:4px 10px;font:600 12.5px system-ui,sans-serif;cursor:pointer">Show them</button>';
         pill.querySelector('button').onclick = unhide; document.body.appendChild(pill);
       }
-      pill.querySelector('span').textContent = 'Hid ' + hidden.length + ' part' + (hidden.length > 1 ? 's' : '') + ' blocking the view';
+      pill.querySelector('span').textContent = msg || ('Hid ' + hidden.length + ' part' + (hidden.length > 1 ? 's' : '') + ' blocking the view');
       pill.style.display = 'flex';
     }
     document.addEventListener('click', e => {
       const b = e.target && e.target.closest && e.target.closest('button');
-      if (b && /best view/i.test(b.textContent || b.title || '')) { unhide(); arm(); }
+      if (!b) return;
+      const t = (b.textContent || b.title || '').trim();
+      if (/best view/i.test(t)) { unhide(); arm(); watch('best'); tuck(b); }
+      else if (ALONE.test(t) && !b.closest('#bctrav')) { watch('alone', b); tuck(b); }
     }, true);
+    // on a phone the info card sits on top of the 3D view, so the change happened unseen behind it: fold the card down
+    function canvasRect() { const c = (window.__simAd && window.__simAd.canvas) || (window.__simC && window.__simC.get && window.__simC.get().renderer && window.__simC.get().renderer.domElement); return c ? c.getBoundingClientRect() : null; }
+    if (!document.getElementById('sgmin')) { const st = document.createElement('style'); st.id = 'sgmin'; st.textContent = '.pop.min{height:auto!important;min-height:0!important}'; document.head.appendChild(st); }   // a folded card shrinks to its title bar
+    function tuck(b) {
+      if (innerWidth > 700) return;
+      setTimeout(() => {
+        const pop = b.closest('.pop'), cr = canvasRect(); if (!pop || !cr || pop.classList.contains('min')) return;
+        const mn = pop.querySelector('.emin, [aria-label="Minimise"], [aria-label="Minimize"]'); if (!mn) return;
+        const pr = pop.getBoundingClientRect(), w = Math.max(0, Math.min(pr.right, cr.right) - Math.max(pr.left, cr.left)), h = Math.max(0, Math.min(pr.bottom, cr.bottom) - Math.max(pr.top, cr.top));
+        if (w * h > 0.3 * cr.width * cr.height) {
+          mn.click();
+          // a card pinned by both its top and bottom edge would stay full height: let it shrink to its title bar
+          if (pop.classList.contains('min') && pop.getBoundingClientRect().height > 120 && pop.style.top && pop.style.top !== 'auto') pop.style.bottom = 'auto';
+        }
+      }, 0);
+    }
+    // ---- view buttons never do nothing ----
+    // A "Best view" press right after the card already flew there, or an "On its own" / "Show it alone" press when the part is
+    // already alone (or a case blocks isolating it), used to change nothing on screen. Watch each press; if the camera and
+    // what is shown are still the same a moment later, turn to another side of the part, or hide everything else.
+    const ALONE = /on its own|it alone|show only|^\W*isolate$/i;
+    let wT = 0, side = 1;
+    function rig() {
+      const C = window.__simC, g = C && C.get && C.get();
+      const camera = (g && g.camera) || cam, controls = g && g.controls;
+      return {camera, controls, scene: (g && g.scene) || scn, kick() { if (C && C.S) C.S.dirty = true; if (controls && controls.dispatchEvent) controls.dispatchEvent({type: 'change'}); if (opts.kick) try { opts.kick(); } catch (e) {} }};
+    }
+    function snap() {
+      const R = rig(); if (!R.camera || !R.scene) return null;
+      let v = 0, h = 0;
+      R.scene.traverse(o => {
+        if (!(o.isMesh || o.isLine) || (o.userData && o.userData.selglowOv)) return;
+        for (let q = o; q; q = q.parent) if (!q.visible) return;
+        const m = Array.isArray(o.material) ? o.material[0] : o.material;
+        v++; h = (h * 31 + o.id * 7 + (m ? m.id * 13 + ((m.opacity ?? 1) < 0.5 ? 1 : 0) : 0)) % 1000000007;
+      });
+      return {p: R.camera.position.clone(), t: R.controls ? R.controls.target.clone() : null, v, h};
+    }
+    function same(a, b, camOnly) {   // Best view: only a camera move counts (hiding blockers alone is easy to miss)
+      if (!a || !b) return true;
+      const tol = 0.01 * Math.max(1, a.p.length());
+      return a.p.distanceTo(b.p) < tol && (!a.t || a.t.distanceTo(b.t) < tol) && (camOnly || (a.v === b.v && a.h === b.h));
+    }
+    function watch(kind) {
+      clearTimeout(wT); const s0 = snap(); if (!s0) return; let n = 0;
+      const tick = () => {
+        n++; const s1 = snap();
+        if (!same(s0, s1, kind === 'best')) return;                    // the button did its job
+        if (n < 4) { wT = setTimeout(tick, 250); return; }
+        if (kind === 'best') turnAround(); else alone();
+      };
+      wT = setTimeout(tick, 300);
+    }
+    function partBall() {
+      const box = new THREE.Box3(), bb = new THREE.Box3();
+      for (const t of cur) { const g = t.g; if (!g.boundingBox) g.computeBoundingBox(); if (!g.boundingBox) continue; t.p.updateWorldMatrix(true, false); bb.copy(g.boundingBox).applyMatrix4(t.p.matrixWorld); box.union(bb); }
+      if (box.isEmpty()) return null;
+      const sp = box.getBoundingSphere(new THREE.Sphere()); return [sp.center, Math.max(sp.radius, 1e-3)];
+    }
+    function turnAround() {
+      const R = rig(); if (!R.camera || !R.controls) return;
+      const ball = cur.length ? partBall() : null;
+      const c = ball ? ball[0] : R.controls.target.clone(), off = R.camera.position.clone().sub(R.controls.target);
+      let dist = off.length();
+      if (ball) { const fov = (R.camera.fov || 45) * Math.PI / 360; dist = Math.max(ball[1] / Math.tan(fov) * 1.6 / Math.min(1, Math.max(.5, R.camera.aspect || 1)), ball[1] * 2.2, (R.camera.near || .1) * 4); }
+      side = -side;
+      const dir = off.normalize().applyAxisAngle(new V(0, 1, 0), side * Math.PI * 0.42);
+      const p0 = R.camera.position.clone(), t0c = R.controls.target.clone(), p1 = c.clone().addScaledVector(dir, dist), T0 = now();
+      const step = () => {
+        const k = Math.min(1, (now() - T0) / 750), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        R.controls.target.lerpVectors(t0c, c, e);
+        // swing round the part rather than cutting through it
+        const a = p0.clone().sub(t0c), b = p1.clone().sub(c), la = a.length(), lb = b.length();
+        const d = a.normalize().lerp(b.normalize(), e); if (d.lengthSq() < 1e-6) d.copy(b);
+        R.camera.position.copy(R.controls.target).addScaledVector(d.normalize(), la + (lb - la) * e);
+        R.controls.update(); R.kick();
+        if (k < 1) requestAnimationFrame(step); else { arm(); toast('Already at the best view, so it turned to show another side'); }
+      };
+      requestAnimationFrame(step);
+    }
+    function alone() {
+      const R = rig(); if (!R.scene) return;
+      if (!cur.length) { toast('Tap a part first, then press this again'); return; }
+      const mine = new Set(), up = new Set();
+      for (const t of cur) { t.p.traverse(o => mine.add(o)); for (let q = t.p; q; q = q.parent) up.add(q); }
+      const hide = [];
+      R.scene.traverse(o => {
+        if (!(o.isMesh || o.isLine || o.isPoints) || mine.has(o) || up.has(o) || (o.userData && o.userData.selglowOv)) return;
+        for (let q = o; q; q = q.parent) if (!q.visible) return;
+        hide.push(o);
+      });
+      if (!hide.length) { toast('It is already shown on its own'); turnAround(); return; }
+      unhide();
+      for (const o of hide) { o.visible = false; hidden.push(o); }
+      R.kick(); showPill('Showing it on its own');
+      if (R.controls) turnAround0();
+    }
+    function turnAround0() {   // after isolating, frame the part from where the camera already looks
+      const R = rig(), ball = partBall(); if (!ball || !R.controls) return;
+      const fov = (R.camera.fov || 45) * Math.PI / 360, dist = Math.max(ball[1] / Math.tan(fov) * 1.6 / Math.min(1, Math.max(.5, R.camera.aspect || 1)), ball[1] * 2.2);
+      const dir = R.camera.position.clone().sub(R.controls.target).normalize(), t0c = R.controls.target.clone(), p0 = R.camera.position.clone(), p1 = ball[0].clone().addScaledVector(dir, dist), T0 = now();
+      const step = () => { const k = Math.min(1, (now() - T0) / 600); R.controls.target.lerpVectors(t0c, ball[0], k); R.camera.position.lerpVectors(p0, p1, k); R.controls.update(); R.kick(); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    let toastEl = null, toastT = 0;
+    function toast(msg) {
+      if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:9990;background:rgba(10,18,24,.94);color:#e6eef4;border:1px solid #3ff0ff;border-radius:14px;padding:6px 12px;font:600 13px system-ui,sans-serif;max-width:calc(100vw - 30px);text-align:center;pointer-events:none;transition:opacity .4s'; document.body.appendChild(toastEl); }
+      const cr = canvasRect(); toastEl.style.top = Math.max(8, cr ? cr.top + 10 : 70) + 'px'; toastEl.style.bottom = 'auto';
+      toastEl.textContent = msg; toastEl.style.opacity = '1'; toastEl.style.display = 'block';
+      clearTimeout(toastT); toastT = setTimeout(() => { toastEl.style.opacity = '0'; }, 2600);
+    }
     // closing an info card (its × button) also turns the glow off
     document.addEventListener('click', e => {
       const b = e.target && e.target.closest && e.target.closest('button');
