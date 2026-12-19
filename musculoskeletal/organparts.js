@@ -124,14 +124,19 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   function search(s) {
     s = s.trim(); if (!s) { return cur ? organ(cur) : list(); }
     mode = 'search'; title.textContent = 'Search'; back.style.visibility = 'visible';
-    const words = s.toLowerCase().split(/\s+/), re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi');
-    const out = [];
-    for (const [o, od] of Object.entries(D())) for (const [g, ps] of od.groups) for (const p of ps) {
-      const txt = (o + ' ' + g + ' ' + p.slice(0, 4).join(' ')).toLowerCase();
-      if (words.every(w => txt.includes(w))) out.push([o, g, p, words.every(w => p[0].toLowerCase().includes(w) || o.toLowerCase().includes(w)) ? 0 : 1]);
+    const words = window.SMARTFIND ? SMARTFIND.words(s).concat(s.toLowerCase().split(/\s+/)).filter(w => w.length > 1).concat([s.toLowerCase()]).slice(0, 12) : s.toLowerCase().split(/\s+/), re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi');
+    let out = [], close = false;
+    if (window.SMARTFIND) {   // forgiving: typos, partial words, synonyms, abbreviations; best matches first
+      const all = []; for (const [o, od] of Object.entries(D())) for (const [g, ps] of od.groups) for (const p of ps) all.push([o, g, p]);
+      out = SMARTFIND.rank(s, all, ([o, g, p]) => g + ' ' + p.slice(1, 4).join(' '), ([o, , p]) => p[0] + ' ' + o + ' ' + ((D()[o] || {}).aka || []).join(' ')); close = out.partial || out.fuzzy;
+    } else {
+      for (const [o, od] of Object.entries(D())) for (const [g, ps] of od.groups) for (const p of ps) {
+        const txt = (o + ' ' + g + ' ' + p.slice(0, 4).join(' ')).toLowerCase();
+        if (words.every(w => txt.includes(w))) out.push([o, g, p, words.every(w => p[0].toLowerCase().includes(w) || o.toLowerCase().includes(w)) ? 0 : 1]);
+      }
+      out.sort((a, b) => a[3] - b[3]);
     }
-    out.sort((a, b) => a[3] - b[3]);
-    bd.innerHTML = `<p class="muted">${out.length} match${out.length === 1 ? '' : 'es'}${out.length > 80 ? ' (first 80 shown)' : ''}</p>` +
+    bd.innerHTML = `<p class="muted">${close ? 'No exact match, closest: ' : ''}${out.length} match${out.length === 1 ? '' : 'es'}${out.length > 80 ? ' (first 80 shown)' : ''}</p>` +
       out.slice(0, 80).map(([o, g, p]) => `<div class="muted" style="margin-top:6px">${esc(o)} › ${esc(g)}</div>` + partHTML(o, p, re).replace('<details ', `<details data-o="${esc(o)}" `)).join('');
   }
   // flashcards: description and image shown, name hidden

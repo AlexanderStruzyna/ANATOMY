@@ -464,9 +464,9 @@ const P=document.createElement('div');P.id='symf';(document.querySelector('.stag
 
 function symBtn(id,on){return`<button data-t="${id}" class="${on?'on':''}">${e$(SYMLABEL(id))}</button>`}
 const SYMLABEL=id=>SYM[id]?SYM[id].label:id;
-function matches(q){q=q.toLowerCase().trim();if(!q)return[];const w=q.split(/\s+/);
- const sy=SY.filter(s=>w.every(x=>SYM[s[0]].words.includes(x))&&!ST.sel.includes(s[0])).slice(0,8).map(s=>({t:'s',id:s[0]}));
- const pl=L.filter(l=>w.every(x=>(l.n+' '+l.terr+' '+l.causes).toLowerCase().includes(x))).slice(0,4).map(l=>({t:'p',id:l.id}));return sy.concat(pl)}
+function matches(q){q=q.toLowerCase().trim();if(!q)return[];
+ const sy=SMARTFIND.rank(q,SY.filter(s=>!ST.sel.includes(s[0])),s=>SYM[s[0]].words,s=>s[2]).slice(0,8).map(s=>({t:'s',id:s[0]}));
+ const pl=SMARTFIND.rank(q,L,l=>l.terr+' '+l.causes,l=>l.n).slice(0,4).map(l=>({t:'p',id:l.id}));return sy.concat(pl)}
 const EXAMPLES=[['Right face and arm weak, cannot get words out',['fa','broca'],'R'],['Vertigo, hoarse voice, droopy left eyelid',['vert','hoarse','horner','xs'],'L'],['Numb left face, arm and leg, nothing else',['hs'],'L'],['Sleepy, cannot look up, memory loss',['sleepy','upg','amnesia'],''],['Blown right pupil in a drowsy patient',['blown','coma'],'R'],['Clumsy right arm, nystagmus',['lata','nyst'],'R']];
 function ui(){if(!ST.open)return;const sc=P.scrollTop;P.classList.toggle('min',!!ST.min);
  let h=`<div class="sh"><b>🔎 Symptom finder</b><button data-a="min">${ST.min?'▴ Open':'▾ Fold'}</button><button data-a="x" title="Close">✕</button></div><div class="sfmsg"></div>`;

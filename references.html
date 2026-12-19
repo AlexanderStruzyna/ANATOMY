@@ -93,7 +93,7 @@ mark{background:#4a3f12;color:#fff2c4;border-radius:3px}
  <div id="licbox"></div>
 </section>
 </main>
-<script src="references.js?v=1"></script>
+<script src="smartfind.js?v=1"></script><script src="references.js?v=1"></script>
 <script>
 (() => {
 const R = window.REFS || {img: [], lit: [], sims: {}};
@@ -222,7 +222,7 @@ function run() {
   document.querySelectorAll('section[data-s]').forEach(s => s.classList.remove('hide'));
   if (!v) return;
   const words = v.split(/\s+/);
-  const hit = el => { const t = el.textContent.toLowerCase(); return words.every(w => t.includes(w)); };
+  const hit = el => { if (!el) return false; if (window.SMARTFIND) return SMARTFIND.test(v, el.textContent); const t = el.textContent.toLowerCase(); return words.every(w => t.includes(w)); };
   document.querySelectorAll('li.it, div.img.it, tr.it').forEach(el => el.classList.toggle('hide', !hit(el)));
   document.querySelectorAll('details.it').forEach(d => { const any = d.querySelector('.it:not(.hide)') || hit(d.querySelector('summary')); if (hit(d.querySelector('summary'))) d.querySelectorAll('.it').forEach(e => e.classList.remove('hide')); d.classList.toggle('hide', !any); if (any) d.open = true; });
   document.querySelectorAll('section[data-s]').forEach(s => { const items = s.querySelectorAll('.it'); if (items.length) s.classList.toggle('hide', !s.querySelector('.it:not(.hide)')); else s.classList.toggle('hide', !hit(s)); });

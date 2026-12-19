@@ -1,7 +1,7 @@
 import * as C from './core.js?v=33';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=33';
-import {buildIndex, search, esc, highlight} from './search.js?v=32';
+import {buildIndex, search, esc, highlight} from './search.js?v=33';
 import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=32';
 import {INFO, infoFor} from './anatomy.js?v=32';
 import {describe, story, viewsFor} from './views.js?v=33';
@@ -366,7 +366,7 @@ function renderLayers() {
     const q = fq.value.toLowerCase().trim(); if (q.length < 2) { $('#fres').innerHTML = ''; return; }
     const lv = q.match(/^([ctl])(\d{1,2})$/); const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
     let qq = q; if (lv) qq = (+lv[2] === 1 && lv[1] === 'c') ? 'atlas' : (+lv[2] === 2 && lv[1] === 'c') ? 'axis' : `${ORD[+lv[2]]} ${({c:'cervical', t:'thoracic', l:'lumbar'})[lv[1]]} vertebra`;
-    const hits = C.S.parts.filter(p => p.name.toLowerCase().includes(qq)).slice(0, 30);
+    const hits = SMARTFIND.rank(qq, C.S.parts, p => p.name).slice(0, 30);
     $('#fres').innerHTML = hits.map(p => `<li><button data-pid="${p.id}"><span class="t">${esc(p.name)}</span><span class="s">${esc(p.c)}</span></button></li>`).join('') || '<li class="note">No structure with that name.</li>';
     $$('[data-pid]').forEach(b => b.onclick = () => { const p = C.S.byId[b.dataset.pid]; C.S.layer[p.c].on = true; C.S.hidden.delete(p.id); C.applyLayers(); C.flyTo(p.center, Math.max(30, p.geo.boundingSphere.radius * 5), new C.THREE.Vector3(0, 0.1, 1)); C.pick(p.mesh); });
   };

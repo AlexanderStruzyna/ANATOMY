@@ -337,10 +337,10 @@ function buildExploreList() {
 function search(q) {
   const out = $('#exres'); if (!q) { out.innerHTML = ''; return; }
   const r = [];
-  for (const [k, d] of Object.entries(GLANDS)) if (!d.alias && (d.n + ' ' + d.loc).toLowerCase().includes(q)) r.push(`<button class="btn" data-g="${k}">${d.ic} ${esc(d.n)}</button>`);
-  for (const [k, h] of Object.entries(HORMONES)) if ((h.n + ' ' + h.a + ' ' + h.act).toLowerCase().includes(q)) r.push(`<button class="btn" data-h="${k}">💧 ${esc(h.a)}: ${esc(h.n)}</button>`);
+  for (const [k, d] of Object.entries(GLANDS)) if (!d.alias && SMARTFIND.test(q, d.n + ' ' + d.loc)) r.push(`<button class="btn" data-g="${k}">${d.ic} ${esc(d.n)}</button>`);
+  for (const [k, h] of Object.entries(HORMONES)) if (SMARTFIND.test(q, h.n + ' ' + h.a + ' ' + h.act)) r.push(`<button class="btn" data-h="${k}">💧 ${esc(h.a)}: ${esc(h.n)}</button>`);
   const seen = new Set();
-  for (const p of S.parts) if (p.n && !seen.has(p.n) && p.n.toLowerCase().includes(q) && !p.g) { seen.add(p.n); r.push(`<button class="btn" data-p="${esc(p.id)}">🔎 ${esc(p.n)}</button>`); if (seen.size > 12) break; }
+  for (const p of S.parts) if (p.n && !seen.has(p.n) && SMARTFIND.test(q, p.n) && !p.g) { seen.add(p.n); r.push(`<button class="btn" data-p="${esc(p.id)}">🔎 ${esc(p.n)}</button>`); if (seen.size > 12) break; }
   out.innerHTML = `<div class="list">${r.slice(0, 30).join('') || '<p class="small">Nothing found.</p>'}</div>`;
   for (const b of out.querySelectorAll('[data-g]')) b.onclick = () => openGland(b.dataset.g);
   for (const b of out.querySelectorAll('[data-h]')) b.onclick = () => openHormone(b.dataset.h);
@@ -490,7 +490,7 @@ function buildHormones() {
     <input type="search" id="hs" placeholder="Search e.g. cortisol, ADH, potassium…" aria-label="Search hormones"><div id="hlist"></div>`;
   const draw = q => {
     const by = {};
-    for (const [k, h] of Object.entries(HORMONES)) { if (q && !(h.n + ' ' + h.a + ' ' + h.act + ' ' + h.hi + ' ' + h.lo).toLowerCase().includes(q)) continue; (by[h.src] ||= []).push([k, h]); }
+    for (const [k, h] of Object.entries(HORMONES)) { if (q && !SMARTFIND.test(q, h.n + ' ' + h.a + ' ' + h.act + ' ' + h.hi + ' ' + h.lo)) continue; (by[h.src] ||= []).push([k, h]); }
     $('#hlist').innerHTML = Object.entries(by).map(([s, l]) => `<details class="grp" open><summary>${esc((GLANDS[s] || EXTRA_SRC[s])?.n || s)}</summary><div class="list">${l.map(([k, h]) => `<button class="btn" data-h="${k}"><b>${esc(h.a)}</b> ${esc(h.n)}<small>${esc(h.cls)}</small></button>`).join('')}</div></details>`).join('') || '<p class="small">No match.</p>';
     for (const b of $$('#hlist [data-h]')) b.onclick = () => openHormone(b.dataset.h);
   };
@@ -547,7 +547,8 @@ function buildCases() {
   host.innerHTML = `<h2>Cases</h2><p class="small">${CASES.length} patients: ICU emergencies and clinic problems. Load one to see it on the model, the monitor and the labs, then treat it.</p>
     <input type="search" id="cs" placeholder="Search cases e.g. potassium, storm, pregnancy…" aria-label="Search cases"><div id="cases-list"></div><div id="cbody"></div>`;
   const draw = q => {
-    $('#cases-list').innerHTML = CASE_GROUPS.map(g => { const l = CASES.filter(c => c.g === g && (!q || (c.n + c.story + c.path + c.who).toLowerCase().includes(q))); return l.length ? `<details class="grp"${q ? ' open' : ''}><summary>${esc(g)} (${l.length})</summary><div class="list">${l.map(c => `<button class="btn" data-c="${c.id}">${esc(c.n)}<small>${esc(c.who)}</small></button>`).join('')}</div></details>` : ''; }).join('');
+    const R = q ? SMARTFIND.rank(q, CASES, c => c.g + ' ' + c.story + ' ' + c.path + ' ' + c.who, c => c.n) : null;   // best matches first
+    $('#cases-list').innerHTML = (R ? [...new Set(R.map(c => c.g))] : CASE_GROUPS).map(g => { const l = (R || CASES).filter(c => c.g === g); return l.length ? `<details class="grp"${q ? ' open' : ''}><summary>${esc(g)} (${l.length})</summary><div class="list">${l.map(c => `<button class="btn" data-c="${c.id}">${esc(c.n)}<small>${esc(c.who)}</small></button>`).join('')}</div></details>` : ''; }).join('');
     for (const b of $$('#cases-list [data-c]')) b.onclick = () => loadCase(b.dataset.c);
   };
   $('#cs').oninput = () => draw($('#cs').value.trim().toLowerCase()); draw('');
@@ -640,7 +641,7 @@ function buildTreat() {
     <input type="search" id="tcs" placeholder="Find a case…" aria-label="Find a case"><select id="tcase" aria-label="Case"></select>
     <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
     <button class="btn go" id="tstart">Start</button> <label class="chk" style="display:inline-flex;margin-left:8px"><input type="checkbox" id="tcellon" checked> Show each treatment acting in the cell</label><div class="note" id="tmsg"></div><div id="tgame"></div>`;
-  const fill = q => { $('#tcase').innerHTML = CASES.filter(c => !q || (c.n + c.g).toLowerCase().includes(q)).map(c => `<option value="${c.id}">${esc(c.g)}: ${esc(c.n)}</option>`).join(''); };
+  const fill = q => { $('#tcase').innerHTML = CASES.filter(c => !q || SMARTFIND.test(q, c.n + ' ' + c.g + ' ' + (c.story || ''))).map(c => `<option value="${c.id}">${esc(c.g)}: ${esc(c.n)}</option>`).join(''); };
   fill(''); $('#tcs').oninput = () => fill($('#tcs').value.trim().toLowerCase());
   for (const b of $$('#tlvl .btn')) b.onclick = () => $$('#tlvl .btn').forEach(x => x.setAttribute('aria-pressed', x === b));
   $('#tstart').onclick = () => {
@@ -724,7 +725,7 @@ function renderGame() {
     ${G.over ? '<button class="btn go" id="tagain">Play again</button>' : ''}`;
   const draw = () => {
     const q = $('#txq').value.trim().toLowerCase(), cat = $('#txcat').value;
-    const list = Object.entries(TX).filter(([k, t]) => (!cat || t.c === cat) && (!q || (t.n + ' ' + t.c + ' ' + t.d + ' ' + t.w).toLowerCase().includes(q)));
+    const list = Object.entries(TX).filter(([k, t]) => (!cat || t.c === cat) && (!q || SMARTFIND.test(q, t.n + ' ' + t.c + ' ' + t.d + ' ' + t.w)));
     list.sort((a, b) => (offer.has(b[0]) - offer.has(a[0])) || 0);
     $('#txbtns').innerHTML = list.slice(0, q || cat ? 120 : 40).map(([k, t]) => `<button class="btn${G.used.has(k) ? (c.tx.harm?.[k] && !c.tx.harm[k].ok ? ' harm' : ' done') : ''}" data-t="${k}" title="${esc(t.d)}">${esc(t.n)}</button>`).join('') + (!q && !cat ? '<p class="small">Showing 40; search or pick a group to see all ' + Object.keys(TX).length + '.</p>' : '');
     for (const b of $$('#txbtns [data-t]')) b.onclick = () => give(b.dataset.t);
@@ -803,7 +804,7 @@ function buildCells() {
     <input type="search" id="cls" placeholder="Search e.g. insulin, potassium, iodine, ADH…" aria-label="Search cell close-ups"><div id="cellist"></div>`;
   const draw = q => {
     $('#cellist').innerHTML = SCENE_GROUPS.map(g => {
-      const l = Object.entries(SCENES).filter(([k, s]) => s.group === g && (!q || JSON.stringify([s.n, s.where, s.steps.map(x => x.t + x.d), Object.values(s.drugs || {}).map(d => d.n)]).toLowerCase().includes(q)));
+      const l = Object.entries(SCENES).filter(([k, s]) => s.group === g && (!q || SMARTFIND.test(q, JSON.stringify([s.n, s.where, s.steps.map(x => x.t + x.d), Object.values(s.drugs || {}).map(d => d.n)]))));
       return l.length ? `<details class="grp" open><summary>${esc(g)} (${l.length})</summary><div class="list">${l.map(([k, s]) => `<button class="btn" data-cell="${k}">${esc(s.n)}<small>${esc(s.where)} · ${s.steps.length} steps · ${Object.keys(s.drugs || {}).length} drugs and diseases</small></button>`).join('')}</div></details>` : '';
     }).join('') || '<p class="small">Nothing matches.</p>';
     wireCells($('#cellist'));

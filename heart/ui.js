@@ -1397,7 +1397,7 @@ function buildChallenge() {
     el('div', {class:'bar'}, sel, el('button', {class:'btn go', on:{click:() => chStart(sel.value, curLvl())}}, '▶ Start'), el('button', {class:'btn', on:{click:() => { sel.value = ids[Math.floor(Math.random() * ids.length)]; chStart(sel.value, curLvl()); }}}, '🎲 Random')),
     el('div', {id:'chstat'}));
   const acts = el('div', {id:'chacts', hidden:''});
-  const q = el('input', {type:'search', placeholder:'Search treatments (e.g. norepi, pacing, shock)', 'aria-label':'Search treatments', class:'chq', on:{input:() => { const t = q.value.toLowerCase(); acts.querySelectorAll('.chbtn').forEach(b => b.hidden = t && !b.textContent.toLowerCase().includes(t) && !b.dataset.k.includes(t)); acts.querySelectorAll('details').forEach(d => d.open = !!t || d.dataset.g === 'proc'); }}});
+  const q = el('input', {type:'search', placeholder:'Search treatments (e.g. norepi, pacing, shock)', 'aria-label':'Search treatments', class:'chq', on:{input:() => { const t = q.value.toLowerCase(); acts.querySelectorAll('.chbtn').forEach(b => b.hidden = !!t.trim() && !SMARTFIND.test(t, b.textContent + ' ' + b.dataset.k)); acts.querySelectorAll('details').forEach(d => d.open = !!t || d.dataset.g === 'proc'); }}});
   acts.append(el('h3', {}, 'Give a treatment'), q, el('label', {class:'chk small'}, el('input', {type:'checkbox', id:'chinfo'}), 'Read about a treatment without giving it'));
   const grp = (name, key, list) => { const d = el('details', {'data-g':key}, el('summary', {}, name)); const w = el('div', {class:'chgrid'});
     list.forEach(([id, label]) => w.append(el('button', {class:'btn chbtn', 'data-k':id, on:{click:() => chAct(id)}}, label))); d.append(w); if (key === 'proc') d.open = true; acts.append(d); };

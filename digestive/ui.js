@@ -6,7 +6,7 @@ import {INFO} from './parts.js?v=17';
 import {CASES, GROUPS, caseById} from './cases.js?v=17';
 import {TX, DEV} from './tx.js?v=17';
 import {IMG} from './images.js?v=17';
-import {initTreat} from './treat.js?v=17';
+import {initTreat} from './treat.js?v=18';
 import {initQuiz} from './quiz.js?v=17';
 import {DEPTH} from './casedepth.js?v=17';
 import {wallPanel, SEG_OF} from './wall.js?v=17';
@@ -460,7 +460,7 @@ function renderExplore() {
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => infoCard(b.dataset.k));
   const all = [...new Set([...Object.keys(INFO), ...S.regions])];
   $('#xq').oninput = e => { const q = e.target.value.trim().toLowerCase(); const r = $('#xres'); if (!q) { r.innerHTML = ''; return; }
-    const hits = all.filter(k => (k + ' ' + (INFO[k]?.d || '') + ' ' + (INFO[k]?.g || '')).toLowerCase().includes(q)).slice(0, 14);
+    const hits = SMARTFIND.rank(q, all, k => (INFO[k]?.d || '') + ' ' + (INFO[k]?.g || ''), k => k).slice(0, 14);
     r.innerHTML = hits.length ? hits.map(k => `<button class="btn sm" data-k="${esc(k)}">${esc(k)}${INFO[k]?.g ? `<small>${esc(INFO[k].g)}</small>` : ''}</button>`).join('') : '<p class="small">No match.</p>';
     r.querySelectorAll('[data-k]').forEach(b => b.onclick = () => infoCard(b.dataset.k)); };
 }
