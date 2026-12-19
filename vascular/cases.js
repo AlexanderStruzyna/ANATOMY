@@ -1,4 +1,4 @@
-import {MORE} from './cases2.js?v=1';
+import {MORE} from './cases2.js?v=41';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
