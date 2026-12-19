@@ -1,5 +1,6 @@
-import {MORE, TX2} from './cases2.js?v=13';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=1';
+import {MORE, TX2} from './cases2.js?v=42';
+import {MORE3, TX3} from './cases3.js?v=42';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=42';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal
@@ -327,8 +328,8 @@ export const CASES = [
     key:['Varicella zoster reactivates in the geniculate ganglion of the facial nerve and often spreads to the vestibulocochlear nerve beside it.', 'Lower motor neuron facial palsy (forehead involved), vesicles in the ear canal or on the palate, vertigo and hearing loss.', 'Worse prognosis than Bell palsy: give an antiviral AND prednisolone early, protect the eye.'],
     tx:{steps:['valac', 'pred', 'eye'], ok:['gaba'], harm:['ctr']}, q:[{q:'Ramsay Hunt syndrome is reactivation of zoster in which ganglion?', a:['Trigeminal', 'Geniculate', 'Spiral', 'Superior cervical'], c:1, why:'The geniculate ganglion of the facial nerve, in the facial canal.'}]}),
 ];
-CASES.push(...MORE);
-Object.assign(TX, TX2);
+CASES.push(...MORE, ...MORE3);
+Object.assign(TX, TX2, TX3);
 CASES.push(...MORE4);
 Object.assign(TX, TX4);
 GROUPS.splice(GROUPS.findIndex(g => g[0] === 'icu') + 1, 0, ...GROUPS4);
