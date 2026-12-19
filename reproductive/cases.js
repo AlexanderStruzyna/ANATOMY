@@ -8,6 +8,7 @@ const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood 
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
 import {MORE} from './cases2.js?v=19';
 import {MORE3} from './cases3.js?v=19';
+import {MORE4} from './cases4.js?v=1';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labour', 'Early pregnancy', 'Gynaecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================
@@ -577,5 +578,6 @@ export const CASES = [
     tx:{steps:[['semen'], ['hormones'], ['tvus'], ['metformin']], harm:{}}},
   ...MORE,
   ...MORE3,
+  ...MORE4,
 ];
 export const caseById = id => CASES.find(c => c.id === id);
