@@ -269,7 +269,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
       if (localStorage.getItem('anat.slownote') === (soft ? 'gpu' : 'net')) return;
       var d = document.createElement('div'), open = false;
       d.setAttribute('role', 'status');
-      d.style.cssText = 'position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 6px);max-width:min(420px,calc(100vw - 170px));z-index:99999;background:rgba(29,38,51,.96);color:#e8eef5;border:1px solid #f2a33a;border-radius:999px;padding:4px 30px 4px 10px;font:12.5px/1.35 system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer';
+      d.style.cssText = 'position:fixed;left:8px;' + (innerWidth <= 600 ? 'bottom:calc(env(safe-area-inset-bottom,0px) + 8px);' : 'top:calc(env(safe-area-inset-top,0px) + 6px);') + 'max-width:min(420px,calc(100vw - 170px));z-index:99999;background:rgba(29,38,51,.96);color:#e8eef5;border:1px solid #f2a33a;border-radius:999px;padding:4px 30px 4px 10px;font:12.5px/1.35 system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer';
       var head = document.createElement('div'); head.innerHTML = '<b style="color:#f2a33a">&#9888; Slow ' + (soft ? '3D' : 'download') + '</b> <u style="opacity:.8">why?</u>';
       var body = document.createElement('div'); body.style.cssText = 'display:none;margin-top:6px;max-height:50vh;overflow:auto';
       body.innerHTML = msg.join('<br><br>') + '<div style="opacity:.6;font-size:11px;margin-top:6px">Graphics: ' + String(rend).replace(/[<>&]/g, '') + '</div>';
@@ -323,4 +323,111 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
     if (p) new MutationObserver(function () { if (p.firstElementChild !== dock) place(); }).observe(p, {childList: true});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// Phone readability (2026-12-18): Alex found text too small on the phone and disliked sideways-scrolling button rows.
+//  1. Text size: every bit of page text (not 3D-canvas drawings) is kept at or above a minimum size, 13 px on phones,
+//     and the "Aa Text size" choice in the Simulators menu (Normal / Large / Extra large) scales it up further. Remembered.
+//  2. Button rows never scroll sideways: any row of buttons that would hide some off the edge wraps onto more lines.
+//  3. Small tap targets (Bigger/Hide, Hide vitals, travel-bar ✕) grow to a finger-friendly size on phones.
+(function () {
+  if (window.__readable) return;
+  var KEY = 'simTextSize', STEPS = [{id: 'n', t: 'Normal', k: 1}, {id: 'l', t: 'Large', k: 1.15}, {id: 'x', t: 'Extra large', k: 1.3}];
+  var mem = 'n'; function get() { try { return localStorage.getItem(KEY) || mem; } catch (e) { return mem; } }
+  function step() { var g = get(); return STEPS.filter(function (s) { return s.id === g; })[0] || STEPS[0]; }
+  function phone() { return Math.min(innerWidth, screen.width || innerWidth) <= 600; }
+  function minPx() { var k = step().k; return Math.round((phone() ? 13 : 11.5) * (k > 1 ? k : 1) * 2) / 2; }
+  var css = document.createElement('style'); css.id = 'readcss';
+  // known sideways rows in each sim (heart #tools/#views/#cuts, lungs #lens, kidney #lvbar/#travel, endocrine/vascular/nerves #views ...)
+  var ROWS = '#views,#cuts,#tools,#travel,#lvbar,#lens,#cutrow,#monrow,#qtx';
+  css.textContent =
+    ROWS.split(',').map(function (s) { return 'body ' + s; }).join(',') + ',.__rw{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px}' +
+    '@media (max-width:600px){' +
+      '.bcv-ctl button,#monbox>button,.monx,.monq{min-height:32px!important;font-size:13px!important;padding:4px 10px!important}' +
+      '#bctrav .bt-kill,#bctrav .bt-fold{min-width:30px!important;min-height:30px!important;font-size:15px!important}' +
+      '#travel select,#travel .btn{font-size:14px}#travel input[type=range]{flex:1 1 100%!important;min-width:0!important;order:9}' +
+    '}';
+  (document.head || document.documentElement).appendChild(css);
+  // ---- 1. minimum text size ----
+  var SKIP = /^(SCRIPT|STYLE|CANVAS|svg|SVG|PATH|TEXT|TSPAN|NOSCRIPT|TEMPLATE|OPTION|IFRAME|VIDEO|IMG|BR)$/i;
+  function ownText(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; return false; }
+  // original sizes live in a WeakMap, never in attributes: other shared code keys buttons by their data- attributes (viewfav.js)
+  var BASE = new WeakMap(), SET = new WeakSet();
+  function fix(e) {
+    if (SKIP.test(e.tagName) || e.closest('svg')) return;
+    var base = BASE.get(e);
+    if (base == null) {
+      if (!ownText(e)) return;
+      var fs = parseFloat(getComputedStyle(e).fontSize); if (!fs) return;
+      BASE.set(e, fs); base = fs;
+    }
+    var k = step().k, want = Math.max(base * k, minPx());
+    if (Math.abs(want - base) < 0.25) { if (SET.has(e)) { e.style.removeProperty('font-size'); SET.delete(e); } return; }
+    var v = want.toFixed(1) + 'px'; if (e.style.getPropertyValue('font-size') === v) return;
+    e.style.setProperty('font-size', v, 'important'); SET.add(e);
+  }
+  function walk(root) {
+    if (root.nodeType !== 1) { if (root.parentElement) fix(root.parentElement); return; }
+    if (root.id === 'readcss' || SKIP.test(root.tagName)) return;
+    fix(root); var all = root.getElementsByTagName('*'); for (var i = 0; i < all.length; i++) fix(all[i]);
+  }
+  // ---- 2. rows of buttons that would scroll sideways wrap instead ----
+  var CTL = /^(BUTTON|SELECT|INPUT|A|LABEL)$/;
+  function rows(root) {
+    var list = root.querySelectorAll ? root.querySelectorAll('div,nav,span,section,header,footer,form,p') : [];
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i]; if (e.classList.contains('__rw') || e.children.length < 2 || e.scrollWidth <= e.clientWidth + 4) continue;
+      var cs = getComputedStyle(e); if (!/(auto|scroll)/.test(cs.overflowX) || !/flex/.test(cs.display) || cs.flexWrap !== 'nowrap' || cs.flexDirection.indexOf('row') !== 0) continue;
+      var c = 0; for (var j = 0; j < e.children.length; j++) { var ch = e.children[j]; if (CTL.test(ch.tagName) || /\b(btn|chip|lab)\b/.test(ch.className)) c++; }
+      if (c / e.children.length >= 0.6) e.classList.add('__rw');
+    }
+  }
+  var pend = [], tm = 0, rowTm = 0;
+  function flush() { tm = 0; var p = pend; pend = []; for (var i = 0; i < p.length; i++) if (p[i].isConnected) walk(p[i]); }
+  function rowSoon() { if (!rowTm) rowTm = setTimeout(function () { rowTm = 0; rows(document.body); under(); }, 700); }
+  // overlays that sat under a row that now wraps to two lines (kidney colour key under the level buttons) move down with it
+  var UNDER = [['#lvbar', '#key']];
+  function under() { UNDER.forEach(function (u) { var a = document.querySelector(u[0]), b = document.querySelector(u[1]); if (!a || !b || a.offsetParent !== b.offsetParent || !a.offsetHeight) return;
+    var want = a.offsetTop + a.offsetHeight + 6; if (b.offsetTop < want - 1) b.style.setProperty('top', want + 'px', 'important'); }); }
+  function all() { walk(document.body); rows(document.body); under(); }
+  function start() {
+    all();
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) if (a[j].id !== 'readcss') pend.push(a[j]); if (ms[i].type === 'characterData' && ms[i].target.parentElement) pend.push(ms[i].target.parentElement); }
+      if (pend.length) flush(); rowSoon();   // fix in the same microtask, before the browser paints, so rebuilt text never flashes small
+    }).observe(document.body, {childList: true, subtree: true});
+    var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(all, 300); });
+    // late layout (3D loaded, panels shown): look for sideways rows a few more times
+    [1500, 4000, 9000, 20000].forEach(function (t) { setTimeout(function () { rows(document.body); under(); }, t); });
+  }
+  function set(id) { mem = id; try { localStorage.setItem(KEY, id); } catch (e) {} all(); label(); }
+  function label() { var b = document.querySelector('#simnav .tsm b'); if (b) b.textContent = 'Aa Text size: ' + step().t; }
+  // menu entry in the Simulators menu: tap to cycle Normal → Large → Extra large
+  function addMenu() {
+    var m = document.querySelector('#simnav .m'); if (!m || m.querySelector('.tsm')) return !!m;
+    var a = document.createElement('a'); a.className = 'tsm'; a.href = '#textsize';
+    a.innerHTML = '<i>🔠</i><span><b></b><small>Tap to cycle Normal, Large, Extra large</small></span>';
+    a.onclick = function (ev) { ev.preventDefault(); var i = STEPS.map(function (s) { return s.id; }).indexOf(step().id); set(STEPS[(i + 1) % STEPS.length].id); };
+    var home = m.querySelector('.home'); m.insertBefore(a, home); label(); return true;
+  }
+  // ---- 4. 3D name labels never pile on top of each other: when two overlap, the less important one hides until there is room ----
+  var lx = document.createElement('style'); lx.textContent = '#labels>.__lbx{visibility:hidden!important}'; (document.head || document.documentElement).appendChild(lx);
+  setInterval(function () {
+    var box = document.getElementById('labels'); if (!box || document.hidden) return;
+    var ls = [], kids = box.children;
+    for (var i = 0; i < kids.length; i++) { var e = kids[i]; if (e.style.display === 'none' || e.offsetParent === null) { e.classList.remove('__lbx'); continue; } ls.push(e); }
+    if (ls.length < 2) { ls.forEach(function (e) { e.classList.remove('__lbx'); }); return; }
+    // pinned, selected, lesion and device labels first, then page order
+    var imp = function (e) { return /\b(pin|sel|on|les|dev|hot|cur)\b/.test(e.className) ? 0 : 1; };
+    ls.sort(function (a, b) { return imp(a) - imp(b); });
+    var kept = [];
+    ls.forEach(function (e) {
+      var r = e.getBoundingClientRect(), hit = false;
+      for (var k = 0; k < kept.length && !hit; k++) { var q = kept[k]; hit = r.left < q.right - 2 && r.right > q.left + 2 && r.top < q.bottom - 1 && r.bottom > q.top + 1; }
+      e.classList.toggle('__lbx', hit); if (!hit) kept.push(r);
+    });
+  }, 250);
+  window.__readable = {set: set, get: get, refresh: all};
+  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+  var n = 0, iv = setInterval(function () { if (addMenu() || ++n > 20) clearInterval(iv); }, 500);
 })();

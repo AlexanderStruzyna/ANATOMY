@@ -70,7 +70,7 @@ export function initTravel(opts) {
   T.halo = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshBasicMaterial({color:0x7fffd4, transparent:true, opacity:0.25, depthTest:false, depthWrite:false}));
   T.halo.renderOrder = 19; T.halo.raycast = () => {}; T.tracer.add(T.halo);
   el = document.getElementById('travel'); buildBar();
-  C.on('level', l => { el.style.display = l === 'nephron' ? '' : 'none'; if (l !== 'nephron') stopRide(); T.tracer.visible = false; T.on = false; });
+  C.on('level', l => { el.style.display = l === 'nephron' ? '' : 'none'; if (mm) mm.c.style.display = 'none'; if (l !== 'nephron') stopRide(); T.tracer.visible = false; T.on = false; });
   C.on('frame', frame);
   addEventListener('keydown', e => { if (S.level !== 'nephron' || /input|select|textarea/i.test(document.activeElement?.tagName || '')) return; if (e.key === 'ArrowRight') { next(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { next(-1); e.preventDefault(); } });
 }
@@ -78,7 +78,7 @@ function buildBar() {
   el.innerHTML = `<span class="lab">Travel</span><button class="btn" id="tvPrev" aria-label="Previous stop">◀</button>
     <select id="tvSel" aria-label="Jump to a stop">${STOPS.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s.n)}</option>`).join('')}</select>
     <button class="btn" id="tvNext" aria-label="Next stop">▶</button><button class="btn" id="tvRide" aria-pressed="false" title="Follow a drop of filtrate the whole way">🚀 Ride</button>
-    <input type="range" id="tvU" min="0" max="1000" value="0" aria-label="Move along the nephron"><button class="btn" id="tvGuide" title="Stop guide">📋 Guide</button><button class="btn" id="tvDrugs" title="Find where a drug acts">💊 Drugs</button>`;
+    <button class="btn" id="tvZoom" title="How close the camera follows the drop">🔍 Medium</button><input type="range" id="tvU" min="0" max="1000" value="0" aria-label="Move along the nephron"><button class="btn" id="tvGuide" title="Stop guide">📋 Guide</button><button class="btn" id="tvDrugs" title="Find where a drug acts">💊 Drugs</button>`;
   el.style.display = 'none';
   el.querySelector('#tvPrev').onclick = () => next(-1);
   el.querySelector('#tvNext').onclick = () => next(1);
@@ -86,6 +86,8 @@ function buildBar() {
   el.querySelector('#tvRide').onclick = () => T.ride ? stopRide() : startRide();
   el.querySelector('#tvGuide').onclick = () => guide(T.idx, true);
   el.querySelector('#tvDrugs').onclick = () => drugList();
+  el.querySelector('#tvZoom').onclick = () => setZoom(ZOOMS[(ZOOMS.indexOf(T.zoom) + 1) % ZOOMS.length]);
+  zoomLabel();
   const r = el.querySelector('#tvU');
   r.addEventListener('input', () => { stopRide(); T.goal = null; begin(); T.u = r.value / 1000; T.scrub = true; T.idx = nearest(T.u); el.querySelector('#tvSel').value = T.idx; guide(T.idx); });
 }
@@ -102,10 +104,18 @@ function next(dir) { stopRide(); const cur = T.on ? nearestStop() : (dir > 0 ? -
 function nearestStop() { if (T.goal != null) return T.idx; let bi = 0, bd = 9; T.us.forEach((u, i) => { if (Math.abs(u - T.u) < bd) { bd = Math.abs(u - T.u); bi = i; } }); return bi; }
 function startRide() { begin(); if (T.u >= 0.995) T.u = 0; T.ride = true; T.goal = null; el.querySelector('#tvRide').setAttribute('aria-pressed', 'true'); el.querySelector('#tvRide').textContent = '⏸ Pause'; }
 function stopRide() { T.ride = false; const b = el?.querySelector('#tvRide'); if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '🚀 Ride'; } }
+// how close the camera rides (Alex 2026-12-18: the old ride zoomed in so far you lost track of where you were):
+// Close = the old stop distances, Medium (default) about 2.5 times as far, Whole = the whole nephron stays in view and only the drop moves
+const ZOOMS = ['close', 'mid', 'whole'], ZN = {close:'Close', mid:'Medium', whole:'Whole nephron'};
+T.zoom = (() => { try { return ZOOMS.includes(localStorage.getItem('nephZoom')) ? localStorage.getItem('nephZoom') : 'mid'; } catch (e) { return 'mid'; } })();
+function zoomLabel() { const b = el?.querySelector('#tvZoom'); if (b) b.textContent = '🔍 ' + ZN[T.zoom]; }
+function setZoom(z) { T.zoom = z; try { localStorage.setItem('nephZoom', z); } catch (e) {} zoomLabel(); if (T.on) T.scrub = true; else begin(), T.scrub = true; }
+const WHOLE_C = V(0.5, 0, 0);
 function distAt(u) { // camera distance blended between the stops either side
+  if (T.zoom === 'whole') return 56 * (C.get().camera.aspect < 0.8 ? 1.12 : 1);
   let i = 0; while (i < STOPS.length - 1 && STOPS[i + 1].u < u) i++;
   const a = STOPS[i], b = STOPS[Math.min(STOPS.length - 1, i + 1)]; const f = b.u > a.u ? Math.max(0, Math.min(1, (u - a.u) / (b.u - a.u))) : 0;
-  return (a.d + (b.d - a.d) * f) * 1.3 * (C.get().camera.aspect < 0.8 ? 1.45 : 1);
+  return (a.d + (b.d - a.d) * f) * 1.3 * (C.get().camera.aspect < 0.8 ? 1.45 : 1) * (T.zoom === 'mid' ? 2.5 : 1);
 }
 function frame(dt) {
   if (!T.on || S.level !== 'nephron' || !T.journey) return;
@@ -114,6 +124,7 @@ function frame(dt) {
   const {camera, controls} = C.get();
   const p = T.journey.getPointAt(Math.max(0, Math.min(1, T.u)));
   T.tracer.position.copy(p); T.halo.scale.setScalar(1 + 0.25 * Math.sin(S.t * 6));
+  miniMap(p);
   const r0 = el.querySelector('#tvU'); if (document.activeElement !== r0) r0.value = Math.round(T.u * 1000);
   if (!T.ride && T.goal == null && !T.scrub) return;   // parked: leave the camera to the user
   // move the camera with the drop, keeping whatever angle the user has orbited to; ease the distance toward the stop's
@@ -123,9 +134,36 @@ function frame(dt) {
   off.normalize();
   // gently swing toward a front view while moving so long vertical runs stay readable
   if (T.ride || T.goal != null) off.lerp(new THREE.Vector3(0.12, 0.08, 1).normalize(), Math.min(1, dt * 0.8)).normalize();
-  const tgt = controls.target.clone().lerp(p, Math.min(1, dt * 6));
+  const aim = T.zoom === 'whole' ? WHOLE_C.clone().lerp(p, 0.15) : p;
+  const tgt = controls.target.clone().lerp(aim, Math.min(1, dt * 6));
   C.flyTo(tgt, tgt.clone().add(off.multiplyScalar(nd)), true);
-  if (T.scrub && tgt.distanceTo(p) < 0.02 && Math.abs(nd - want) < 0.05) T.scrub = false;
+  if (T.scrub && tgt.distanceTo(aim) < 0.02 && Math.abs(nd - want) < 0.05) T.scrub = false;
+}
+// "You are here" map: a small flat outline of the whole nephron in the corner of the 3D view with the drop on it,
+// so a close-up never loses its place. Tap it to switch to the whole-nephron view and back.
+let mm = null;
+function miniMap(p) {
+  if (!mm) {
+    const st = document.getElementById('stage'); if (!st || !T.journey) return;
+    mm = {c:document.createElement('canvas'), pts:T.journey.getSpacedPoints(400)};
+    mm.c.id = 'nmini'; mm.c.title = 'Where you are on the nephron (tap for the whole nephron)'; mm.c.setAttribute('role', 'img'); mm.c.setAttribute('aria-label', 'Map of the whole nephron showing where the drop is');
+    mm.c.style.cssText = 'position:absolute;top:auto;right:auto;left:10px;bottom:12px;width:76px;height:112px;z-index:4;background:rgba(8,12,16,.82);border:1px solid #2a4a58;border-radius:10px;cursor:pointer;touch-action:manipulation';
+    mm.c.onclick = () => setZoom(T.zoom === 'whole' ? (T.prevZoom || 'mid') : (T.prevZoom = T.zoom, 'whole'));
+    st.appendChild(mm.c);
+    const b = new THREE.Box3().setFromPoints(mm.pts); mm.b = b;
+  }
+  const show = T.on && S.level === 'nephron' && T.zoom !== 'whole';
+  mm.c.style.display = show ? '' : 'none'; if (!show) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), W = 76, H = 112;
+  if (mm.c.width !== W * dpr) { mm.c.width = W * dpr; mm.c.height = H * dpr; }
+  const g = mm.c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const b = mm.b, sx = (W - 14) / (b.max.x - b.min.x), sy = (H - 14) / (b.max.y - b.min.y), k = Math.min(sx, sy);
+  const X = v => 7 + (v.x - b.min.x) * k + ((W - 14) - (b.max.x - b.min.x) * k) / 2, Y = v => H - 7 - (v.y - b.min.y) * k;
+  g.lineWidth = 2; g.strokeStyle = '#5d7686'; g.beginPath(); mm.pts.forEach((v, i) => i ? g.lineTo(X(v), Y(v)) : g.moveTo(X(v), Y(v))); g.stroke();
+  // the part already travelled in aqua
+  const n = Math.round(Math.max(0, Math.min(1, T.u)) * (mm.pts.length - 1));
+  g.strokeStyle = '#7fffd4'; g.beginPath(); for (let i = 0; i <= n; i++) { const v = mm.pts[i]; i ? g.lineTo(X(v), Y(v)) : g.moveTo(X(v), Y(v)); } g.stroke();
+  g.fillStyle = '#7fffd4'; g.beginPath(); g.arc(X(p), Y(p), 4.5, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.2; g.stroke();
 }
 export function stopTravel() { stopRide(); T.goal = null; T.scrub = false; }
 // ---------------- guide card ----------------
