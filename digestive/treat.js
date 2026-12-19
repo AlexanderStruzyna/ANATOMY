@@ -98,7 +98,7 @@ export function initTreat(UI) {
     if (G.over) { tb.innerHTML = debrief(); return; }
     const q = G.q.trim().toLowerCase();
     if (q) {   // search every treatment, not only the offered ones
-      const hits = Object.keys(TX).filter(k => (TX[k].n + ' ' + TX[k].cat + ' ' + k).toLowerCase().includes(q));
+      const hits = SMARTFIND.rank(q, Object.keys(TX), k => TX[k].cat + ' ' + k + ' ' + (TX[k].why || ''), k => TX[k].n);
       tb.appendChild(h('div', {class:'small', style:'margin-top:6px'}, hits.length ? `${hits.length} match${hits.length > 1 ? 'es' : ''} from all ${Object.keys(TX).length} treatments` : 'No treatment matches. Try a drug or procedure name.'));
       const row = h('div', {class:'tx'}); hits.forEach(k => row.appendChild(txButton(k))); tb.appendChild(row); return;
     }

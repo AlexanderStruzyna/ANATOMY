@@ -1,8 +1,8 @@
 // Shared "Search cases" box for the ANATOMY simulators.
-// Include with <script src="casefind.js?v=43" data-sel="#csel,#caseList" defer></script>.
+// Include with <script src="casefind.js" data-sel="#csel,#caseList" defer></script>.
 // Each element matching data-sel is a case picker: either a <select> of cases or a box of case buttons (data-items picks
 // which buttons; default "button"). A search box goes just above it. Typing lists the matching cases by name, group and
-// summary (and by common shorthands such as "mi", "sah", "dka"); tapping a result picks that case exactly as if its own
+// summary (forgiving: typos, partial words, synonyms and shorthands such as "mi", "sah", "dka", via smartfind.js); tapping a result picks that case exactly as if its own
 // button or menu entry had been used. A page can add more searchable words per case with
 // window.CASEFIND_TEXT = id => 'summary, findings, diagnosis'. Pickers that are rebuilt later are picked up automatically.
 (() => {
@@ -21,6 +21,7 @@
     aaa: 'abdominal aortic aneurysm', pad: 'peripheral arterial', ali: 'acute limb ischaemia|acute limb ischemia', htn: 'hypertensi',
     sepsis: 'septic', arrest: 'pea|asystole|ventricular fibrillation|cardiac arrest', tamponade: 'pericardial effusion',
   };
+  if (window.SMARTFIND) SMARTFIND.more(ALIAS);
   const norm = s => (s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
   const css = document.createElement('style');
@@ -61,17 +62,21 @@
     const q = ui.inp.value, words = norm(q).split(' ').filter(Boolean), res = ui.res; res.innerHTML = '';
     const items = itemsOf(ui.pick);
     if (!words.length) { ui.n.textContent = items.length + ' cases'; return; }
-    const want = words.map(w => ALIAS[w] ? [' ' + w + ' ', ...ALIAS[w].split('|')] : [w]);   // a shorthand itself must be a whole word
-    const hits = [];
-    for (const it of items) {
-      const t = textOf(it);
-      if (!want.every(alts => alts.some(a => t.includes(a[0] !== ' ' && a.length <= 3 ? ' ' + a : a)))) continue;
-      // names that match score above summaries that match; whole-word and starting matches score higher still
-      let s = 0; for (const alts of want) for (const a of alts) { if (it.tn.includes(a[0] === ' ' ? a : ' ' + a)) s += 3; else if (it.tn.includes(a)) s += 2; }
-      hits.push([s, it]);
+    let hits;
+    if (window.SMARTFIND) { const r = SMARTFIND.rank(q, items, it => textOf(it), it => it.name); hits = r.map(it => [0, it]); hits.partial = r.partial; hits.fuzzy = r.fuzzy; }
+    else {
+      const want = words.map(w => ALIAS[w] ? [' ' + w + ' ', ...ALIAS[w].split('|')] : [w]);   // a shorthand itself must be a whole word
+      hits = [];
+      for (const it of items) {
+        const t = textOf(it);
+        if (!want.every(alts => alts.some(a => t.includes(a[0] !== ' ' && a.length <= 3 ? ' ' + a : a)))) continue;
+        let s = 0; for (const alts of want) for (const a of alts) { if (it.tn.includes(a[0] === ' ' ? a : ' ' + a)) s += 3; else if (it.tn.includes(a)) s += 2; }
+        hits.push([s, it]);
+      }
+      hits.sort((a, b) => b[0] - a[0]);
     }
-    hits.sort((a, b) => b[0] - a[0]);
-    ui.n.textContent = hits.length + ' found';
+    ui.n.textContent = hits.length + (hits.partial ? ' close' : ' found');
+    if (hits.partial || hits.fuzzy) res.innerHTML = `<div class="none">No exact match for "${esc(q)}". Closest cases:</div>`;
     if (!hits.length) { res.innerHTML = `<div class="none">No case matches "${esc(q)}". Try a shorter word, a body part or an abbreviation (MI, SAH, DKA, PE).</div>`; return; }
     for (const [, it] of hits.slice(0, 60)) {
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', it.on ? 'true' : 'false');

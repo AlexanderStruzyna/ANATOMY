@@ -282,7 +282,7 @@ if(pe){const sec=document.createElement('details');sec.id='devsec';
  sec.innerHTML=`<summary><span style="font-size:19px">🧰</span><span>Brain devices<small>${D.length} drains, monitors, shunts and implants: info cards, animated cutaways, 3D</small></span><span class="ar">▶</span></summary>
  <input class="dq" type="search" placeholder="Filter: shunt, oxygen, EEG, coil…" autocomplete="off" aria-label="Filter brain devices"><div class="dlw"></div>`;
  const list=()=>{const q=sec.querySelector('.dq').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let h='';
-  for(const[g,gn]of GR){const it=D.filter(d=>d.g===g&&q.every(w=>(d.n+' '+d.t+' '+d.s.map(s=>s[1]).join(' ')).toLowerCase().includes(w)));if(!it.length)continue;
+  for(const[g,gn]of GR){const it=D.filter(d=>d.g===g&&(!q.length||SMARTFIND.test(q.join(' '),d.n+' '+d.t+' '+d.s.map(s=>s[1]).join(' '))));if(!it.length)continue;
    h+=`<div class="dg">${e$(gn)}</div><div class="dl">`+it.map(d=>`<button type="button" data-dv="${d.id}" class="${ST.cur===d.id&&ST.open?'on':''}"><i>${d.i}</i><span>${e$(d.n)}<small>${e$(d.t)}</small></span><span class="d3" title="Animated cutaway">▶</span>${d.d3?'<span class="d3" title="Can be shown on the 3D model">3D</span>':''}</button>`).join('')+'</div>'}
   sec.querySelector('.dlw').innerHTML=h||'<p class="note">Nothing matches.</p>'};
  sec.querySelector('.dq').oninput=list;list();

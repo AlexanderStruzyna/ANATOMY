@@ -143,7 +143,7 @@ export function initTreat(UI) {
     const tb = $('#tbtns'), c = G.c; tb.innerHTML = '';
     const words = norm(G.q).split(' ').filter(Boolean).map(w => [w, ...(ALIAS[w] || '').split(' ').filter(Boolean)]);
     const match = k => { const t = norm(`${TX[k].n} ${TX[k].cat} ${TX[k].why || ''} ${k}`); return words.every(alts => alts.some(a => t.includes(a))); };
-    const keys = words.length ? Object.keys(TX).filter(match).sort((a, b) => G.offer.has(b) - G.offer.has(a)) : [...G.offer];
+    const keys = words.length ? (window.SMARTFIND ? SMARTFIND.rank(G.q, Object.keys(TX), k => `${TX[k].cat} ${TX[k].why || ''} ${k}`, k => TX[k].n) : Object.keys(TX).filter(match)).sort((a, b) => G.offer.has(b) - G.offer.has(a)) : [...G.offer];
     let n = 0;
     for (const cat of TX_CATS) {
       const ks = keys.filter(k => TX[k]?.cat === cat); if (!ks.length) continue;

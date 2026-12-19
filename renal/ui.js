@@ -5,7 +5,7 @@ import * as C from './core.js?v=17';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {buildNephron, setNephState, N} from './nephron.js?v=17';
 import {buildLobule, L as LOB} from './lobule.js?v=17';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=18';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=19';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
@@ -18,7 +18,7 @@ import {INFO, infoKey, cellSVG} from './info.js?v=17';
 import {IMG, imgFig} from './images.js?v=18';
 import {initRail} from './rail.js?v=19';
 import {LABINFO} from './labinfo.js?v=17';
-import {initTreat} from './treat.js?v=17';
+import {initTreat} from './treat.js?v=18';
 import {initQuiz} from './quiz.js?v=17';
 import {initDial} from './dial.js?v=17';
 import {openDemo, DEMOS} from './devdemo.js?v=17';
@@ -242,7 +242,7 @@ function buildExplore() {
   const render = q => {
     q = (q || '').toLowerCase();
     list.innerHTML = Object.entries(groups).map(([g, ks]) => {
-      const items = ks.filter(k => INFO[k] && (!q || (INFO[k].n + ' ' + INFO[k].t).toLowerCase().includes(q)));
+      const items = ks.filter(k => INFO[k] && (!q || SMARTFIND.test(q, INFO[k].n + ' ' + INFO[k].t)));
       if (!items.length) return '';
       return `<details class="grp" ${q || g === 'Whole body' ? 'open' : ''}><summary>${esc(g)} <span class="small">(${items.length})</span></summary><div class="list">${items.map(k => `<button class="btn" data-k="${k}">${esc(INFO[k].n)}</button>`).join('')}</div></details>`;
     }).join('') || '<p class="small">Nothing matches.</p>';
@@ -282,9 +282,10 @@ function buildCases() {
     <input type="search" id="cs" placeholder="Search cases (e.g. potassium, stone, DKA)" aria-label="Search cases"><div id="clist"></div><div id="ccard"></div>`;
   const list = $('#clist');
   const render = q => {
-    q = (q || '').toLowerCase();
-    list.innerHTML = GROUPS.map(g => {
-      const cs = CASES.filter(c => c.g === g && (!q || (c.n + ' ' + c.sum + ' ' + c.story + ' ' + (c.find || []).join(' ')).toLowerCase().includes(q)));
+    q = (q || '').toLowerCase().trim();
+    const R = q ? SMARTFIND.rank(q, CASES, c => c.g + ' ' + c.sum + ' ' + c.story + ' ' + (c.find || []).join(' '), c => c.n) : null;   // best matches first
+    list.innerHTML = (R ? [...new Set(R.map(c => c.g))] : GROUPS).map(g => {
+      const cs = (R || CASES).filter(c => c.g === g);
       if (!cs.length) return '';
       return `<details class="grp" ${q ? 'open' : ''}><summary>${esc(g)} <span class="small">(${cs.length})</span></summary><div class="list">${cs.map(c => `<button class="btn" data-c="${c.id}" aria-pressed="${c.id === UI.caseId}">${esc(c.n)}<small>${esc(c.sum)}</small></button>`).join('')}</div></details>`;
     }).join('') || '<p class="small">No case matches.</p>';

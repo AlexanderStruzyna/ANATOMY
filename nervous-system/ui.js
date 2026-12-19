@@ -155,7 +155,7 @@ function renderCases() {
 }
 function filterCases(q) {
   q = q.toLowerCase().trim();
-  for (const d of $$('#caselist details')) { let any = 0; for (const b of d.querySelectorAll('.cbtn')) { const c = byId[b.dataset.id]; const hit = !q || (c.t + ' ' + c.sum + ' ' + c.story + ' ' + c.key.join(' ')).toLowerCase().includes(q); b.style.display = hit ? '' : 'none'; any |= hit; } d.style.display = any ? '' : 'none'; if (q && any) d.open = true; }
+  for (const d of $$('#caselist details')) { let any = 0; for (const b of d.querySelectorAll('.cbtn')) { const c = byId[b.dataset.id]; const hit = !q || SMARTFIND.test(q, c.t + ' ' + c.sum + ' ' + c.story + ' ' + c.key.join(' ')); b.style.display = hit ? '' : 'none'; any |= hit; } d.style.display = any ? '' : 'none'; if (q && any) d.open = true; }
 }
 export function loadCase(id, opts = {}) {
   const c = byId[id]; if (!c) return;
@@ -638,7 +638,7 @@ function renderExplore() {
 function nerveSearch(q) {
   const box = $('#nlist'); if (!box) return; box.innerHTML = ''; q = q.toLowerCase().trim();
   const seen = new Set(), items = [];
-  for (const ob of S.nerveList) { const d = ob.d; if (d.side === 'L') continue; if (['root', 'ramus', 'spinal'].includes(d.g) && !q) continue; const key = d.n; if (seen.has(key)) continue; if (q && !(d.n.toLowerCase().includes(q) || (d.roots || []).join(' ').toLowerCase().includes(q) || (d.seg || '').toLowerCase() === q)) continue; seen.add(key); items.push(d); }
+  for (const ob of S.nerveList) { const d = ob.d; if (d.side === 'L') continue; if (['root', 'ramus', 'spinal'].includes(d.g) && !q) continue; const key = d.n; if (seen.has(key)) continue; if (q && !(SMARTFIND.test(q, d.n) || SMARTFIND.test(q, (d.roots || []).join(' ')) || (d.seg || '').toLowerCase() === q)) continue; seen.add(key); items.push(d); }
   for (const d of items.slice(0, q ? 60 : 40)) box.append(el('button', {class:'btn cbtn', on:{click:() => focusNerve(d)}}, d.n, el('small', {}, (d.roots ? d.roots.join(', ') : d.seg || '') + ' · ' + d.g)));
   if (!q) box.append(el('p', {class:'small'}, 'Showing 40. Type to search all ' + S.nerveList.length + ' nerve segments, including every root.'));
 }

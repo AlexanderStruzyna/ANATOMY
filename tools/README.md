@@ -20,3 +20,11 @@ optional Commons image search), `partsimg.js` (images fetched by `tools/partsimg
 of rate limits) and `partsreuse.js` (parts linked to images the sim already ships: edit `tools/partsimg/reuse-map.json`,
 run `node tools/partsimg/reuse.mjs <sim>`; MSK Open-i sprite panels are cropped by `tools/partsimg/oicrop.py`).
 After editing organparts.js copy it into every sim folder and bump its `?v=`.
+
+## Forgiving search (smartfind.js)
+Root `smartfind.js` (copied into each sim folder; brain uses `../`) defines `window.SMARTFIND`, loaded by a plain
+`<script>` at the end of each `<head>`. Every search box uses it: typos, partial words, British/US spelling, joined words
+("footdrop"), ~1,400 abbreviations/lay terms/synonyms (two-way `SYN` lines) and drug-class shorthands (one-way `MORE`).
+`SMARTFIND.rank(q, items, textOf, nameOf)` returns best matches first (`.partial`/`.fuzzy` when nothing matched exactly);
+`SMARTFIND.test(q, text)` is the drop-in for `text.toLowerCase().includes(q)`. After editing it, copy it into every sim
+folder. Add new synonyms as a `SYN` line (all words in a line mean the same thing) and keep hyper/hypo forms on separate lines.
