@@ -33,7 +33,7 @@
   const cur = SIMS.find(s => s[0] === here);
   nav.innerHTML = `<button aria-expanded="false" aria-haspopup="true">${cur ? cur[1] + ' ' : ''}Simulators ▾</button><div class="m">` +
     SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" data-d="${d}" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}${FAV.includes(d) ? ' <em class="fv" aria-label="favourite">★</em>' : ''}</b><small>${sub}</small></span></a>`).join('') +
-    `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Organ parts</b><small>Every part, layer and cell, with real images</small></span></a>` +
+    `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Anatomy and physiology</b><small>Every part, layer and cell, plus how it all works</small></span></a>` +
     `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
     (here ? `<a class="trm" href="#travel"><i>↕</i><span><b class="trmt">Hide travel bar</b><small>The up and down body slider on the side of the 3D view</small></span></a>` : '') +
     `<a class="home" href="${onPages ? (here ? '../' : './') : SITE}"><i>🏠</i><span><b>All simulators</b></span></a>` +
@@ -303,7 +303,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   document.head.appendChild(st);
   function make() {
     var d = document.createElement('div'); d.className = 'sdock';
-    d.innerHTML = '<button type="button" class="op" title="Break each organ into its parts, layers, tissue and cells, with real images">🔬 Organ parts</button>' +
+    d.innerHTML = '<button type="button" class="op" title="Every organ broken into parts, layers and cells, plus how it all works (physiology), with real images">🔬 Anatomy and physiology</button>' +
       '<button type="button" class="ex" title="Exam review: every question for this simulator, by topic, with rationales">📝 Exam review</button>';
     d.querySelector('.op').onclick = function () { var b = document.getElementById('opbtn'); if (b) b.click(); else if (window.OrganParts) window.OrganParts.list(); };
     d.querySelector('.ex').onclick = function () { var b = document.getElementById('exbtn'); if (b) b.click(); else if (window.ExamX) window.ExamX.open(); };
