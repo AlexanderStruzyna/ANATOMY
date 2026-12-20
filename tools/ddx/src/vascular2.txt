@@ -1,0 +1,61 @@
+# Vascular differentials, part 2: cases added 2026-12-20. US English.
+
++ hemoptysis vascular: haemopt
++ pph vascular: pph
++ access vascular: avfthr
++ pheo vascular: cbt
++ cn3 vascular: pcomm
++ ich-lobar vascular: avm
++ retroperi vascular: spontrp
++ young-stroke vascular: cweb
++ pad vascular: adventcyst ilendo
++ svt-leg vascular: bleedvv
+
+## epistaxis | Posterior epistaxis
+@ vascular: postepi
+- Anterior epistaxis | Bleeding point seen on Little's area, stops with 10 to 15 minutes of firm pressure or cautery.
+- Coagulopathy or anticoagulant excess | High INR, low platelets or a DOAC; bleeding from other sites too.
+- Hereditary hemorrhagic telangiectasia | Recurrent nosebleeds with telangiectasias on lips and fingers, family history.
+- Nasopharyngeal tumor or juvenile angiofibroma | One-sided obstruction, adolescent boy or a mass on endoscopy.
+- Hemoptysis or hematemesis | Blood coughed or vomited, not running from the nose.
+= Bleeding down the back of the throat from both nostrils despite anterior packing, usually in older hypertensive or anticoagulated patients; posterior balloon or packing, then sphenopalatine artery ligation or embolization.
+
+## rsh | Rectus sheath hematoma
+@ vascular: rsh
+- !Intra-abdominal bleed or ruptured AAA | Shock with free fluid or an aneurysm; mass not confined to the abdominal wall.
+- Incarcerated hernia | Bowel loop in the defect, obstruction.
+- Abdominal wall abscess or tumor | Fever or slow growth.
+- Appendicitis or diverticulitis | Peritoneal signs, inflamed bowel on CT.
+= Tender abdominal wall mass that does not cross the midline and stays palpable when the patient tenses the muscles (Fothergill sign), after coughing or injections on anticoagulation, with a hematoma within the rectus sheath on CT.
+
+## bowhunter | Rotational vertebral artery occlusion (bow hunter syndrome)
+@ vascular: bowhunter
+- Benign paroxysmal positional vertigo | Triggered by lying down or looking up, positive Dix-Hallpike, no vision or brainstem symptoms.
+- Cervicogenic dizziness | Neck pain and stiffness without nystagmus or blackout.
+- Vertebral artery dissection | Constant neck pain and a fixed brainstem stroke.
+- Orthostatic hypotension | Symptoms on standing, BP drop.
+= Dizziness, visual blurring or syncope reproduced each time the head turns to one side, with dynamic angiography showing the vertebral artery closing in that position.
+
+## ergot | Ergotism (drug interaction vasospasm)
+@ vascular: ergot
+- Acute arterial embolism | One limb, sudden, embolic source; ergotism is often both legs.
+- Aortic dissection or occlusion | Back pain, CT shows the aorta abnormal.
+- Raynaud phenomenon | Fingers, episodic with cold.
+- Vasopressor ischemia | ICU patient on high-dose pressors.
+= Cold, pale, pulseless limbs with smooth, long, symmetric arterial narrowing on angiography in someone taking ergotamine with a strong CYP3A4 inhibitor (ritonavir, cobicistat, clarithromycin); stop both drugs and give vasodilators.
+
+## neck-stab | Penetrating neck injury with carotid injury
+@ vascular: zone2
+- Jugular vein injury | Dark venous bleeding, no stroke signs; risk of air embolism.
+- Airway or laryngotracheal injury | Hoarseness, stridor, subcutaneous air, bubbling from the wound.
+- Esophageal injury | Painful swallowing, blood in saliva, air in the neck.
+- Superficial wound | Does not breach platysma.
+= Hard signs (pulsatile bleeding, expanding hematoma, bruit or thrill, neurological deficit) mean theater; stable patients get CT angiography. Never probe the wound below platysma.
+
+## wunderlich | Spontaneous renal hemorrhage (Wunderlich syndrome)
+@ vascular: wunderlich
+- !Ruptured AAA | Aneurysm on ultrasound, blood around the aorta rather than the kidney.
+- Renal colic | Stone on CT, normal BP.
+- Renal infarction | High LDH, wedge-shaped non-enhancing area.
+- Splenic rupture | Left upper quadrant, blood around the spleen.
+= Lenk triad (sudden flank pain, flank mass, shock) with perirenal hemorrhage on CT from an angiomyolipoma or renal cell carcinoma; embolization in stable patients.
