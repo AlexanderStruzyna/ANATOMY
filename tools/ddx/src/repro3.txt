@@ -1,0 +1,84 @@
+# Reproductive differentials, part 3: male and transgender health. US English.
+
+## scrotum-acute | Acute scrotal pain
+@ reproductive: ttorsion ttorsabd appendixtestis epididymitis testrupture
+- !Testicular torsion | Sudden severe pain, high-riding horizontal testis, absent cremasteric reflex, vomiting; teenagers. Surgery within 6 hours; do not wait for ultrasound if likely.
+- Torsion of the appendix testis | Younger boy, pain at the upper pole with a "blue dot", cremasteric reflex present.
+- Epididymitis | Gradual onset, fever, dysuria, pain eased by lifting the testis (Prehn sign, unreliable); sexually transmitted under 35.
+- Incarcerated inguinal hernia | Mass extending from the groin, bowel symptoms.
+- Testicular rupture or hematoma | After trauma; ultrasound shows a broken tunica albuginea.
+- Referred pain | Kidney stone or appendicitis (always examine the scrotum in a boy with abdominal pain).
+= Clinical exam with Doppler ultrasound when torsion is unlikely; surgical exploration when it is likely.
+
+## scrotal-mass | Painless scrotal swelling
+@ reproductive: tca varicocele hydrocele spermatocele cryptorchid
+- !Testicular cancer | Firm painless lump in the testis itself in a young man; tumor markers (AFP, beta-hCG, LDH).
+- Hydrocele | Transilluminates, testis feels normal through the fluid; ultrasound to exclude a tumor underneath.
+- Varicocele | "Bag of worms" that grows on standing; a new right-sided or one that does not empty lying down suggests a mass blocking the vein.
+- Spermatocele | Separate cyst above the testis in the epididymis.
+- Inguinal hernia | Cannot get above it, cough impulse.
+- Undescended testis | Empty scrotum; orchiopexy by 18 months.
+= Scrotal ultrasound for every intratesticular lump.
+
+## penile | Penile emergencies and conditions
+@ reproductive: priapism paraphimosis penfx phimosis peyronie hypospadias
+- Ischemic priapism | Painful rigid erection over 4 hours, dark acidic blood on aspiration (sickle cell, drugs): aspirate and give phenylephrine.
+- Non-ischemic priapism | Painless, after trauma, bright red blood.
+- Paraphimosis | Retracted foreskin swollen behind the glans: reduce urgently.
+- Penile fracture | Snap and rapid detumescence during sex with "eggplant" swelling: surgical repair; check for urethral injury.
+- Peyronie disease | Curvature with a palpable plaque.
+- Phimosis with balanitis | Tight foreskin, inflamed glans; check glucose.
+= Clinical exam, with blood gas from the corpora in priapism.
+
+## fournier | Fournier gangrene
+@ reproductive: fournier
+- Cellulitis or abscess | Localized, no crepitus, no systemic toxicity.
+- Epididymo-orchitis | Testis tender, skin fine.
+- Scrotal edema from heart or liver failure | Painless, both sides.
+= Rapidly spreading painful perineal infection with crepitus, skin necrosis and systemic toxicity, often in diabetes; urgent surgical debridement and broad antibiotics.
+
+## prostate | Prostate cancer and chronic pelvic pain
+@ reproductive: prca cpps
+@ renal: pca
+- Benign prostatic hyperplasia | Smooth, symmetric enlarged gland with urinary symptoms; PSA can be mildly raised.
+- Acute or chronic bacterial prostatitis | Fever or recurrent UTIs with the same organism, tender prostate; PSA rises then falls.
+- Chronic prostatitis / pelvic pain syndrome | Pelvic or perineal pain over 3 months with normal urine cultures and imaging.
+- Bladder cancer or stones | Hematuria, irritative symptoms; cystoscopy.
+- Bone metastases vs degenerative back pain | Raised ALP and PSA with sclerotic lesions on scan.
+= Raised PSA or hard nodular prostate on rectal exam, then multiparametric MRI and targeted biopsy (Gleason grade); bone scan or PSMA PET for staging.
+
+## ed | Erectile dysfunction
+@ reproductive: ed
+- Vascular disease | Gradual onset with diabetes, smoking, hypertension; ED can precede heart disease by 3 to 5 years.
+- Low testosterone or high prolactin | Low libido, morning testosterone low.
+- Psychogenic | Sudden, situational, normal morning erections.
+- Medications | SSRIs, thiazides, beta blockers, antiandrogens.
+- Peyronie disease or neurological causes | Curvature, or spinal cord or pelvic surgery.
+= History and exam with glucose, lipids and morning testosterone; PDE5 inhibitors are contraindicated with nitrates.
+
+## vasectomy | Vasectomy and its complications
+@ reproductive: vasectomy
+- Scrotal hematoma | Painful swelling in the first days.
+- Infection or epididymitis | Fever, redness and tender epididymis after the procedure.
+- Sperm granuloma | Tender lump at the cut end.
+- Post-vasectomy pain syndrome | Chronic pain over 3 months.
+- Early recanalization | Sperm still present after 12 weeks.
+= Semen analysis at 12 weeks showing no sperm (or under 100,000 nonmotile per mL) before stopping other contraception.
+
+## transmasc | Bleeding on testosterone therapy
+@ reproductive: transmasc
+- Missed or late testosterone doses | Bleeding tied to the end of the dosing interval.
+- Pregnancy | Testosterone is not contraception: check hCG.
+- Endometrial hyperplasia or cancer | Persistent bleeding after amenorrhea; ultrasound and biopsy.
+- Cervical or vaginal causes | Atrophy, infection, polyp on exam.
+- Bleeding disorder or anticoagulants | Bleeding elsewhere (gums, bruising) or on anticoagulants.
+= Pregnancy test, review of the dosing schedule and testosterone levels, then pelvic ultrasound and biopsy as for any person with a uterus and abnormal bleeding.
+
+## transfem | Leg swelling on estradiol therapy
+@ reproductive: transfem
+- !Deep vein thrombosis | Oral estrogen, smoking, immobility; compression ultrasound.
+- Cellulitis | Red, hot, tender skin with fever and no clot on ultrasound.
+- Spironolactone or calcium channel blocker edema | Both legs, mild.
+- Heart, kidney or liver failure | Both legs with other signs.
+- Baker cyst rupture | Calf swelling after knee problems.
+= Compression ultrasound with Wells score and D-dimer; transdermal estradiol carries lower clot risk than oral.

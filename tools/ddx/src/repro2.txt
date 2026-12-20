@@ -1,0 +1,97 @@
+# Reproductive differentials, part 2: gynecology and breast. US English.
+
+## pelvic-pain-acute | Acute pelvic pain in a woman
+@ reproductive: ovtorsion cystrupture pid toa ohss
+- !Ectopic pregnancy | Positive hCG: always test first.
+- Ovarian torsion | Sudden one-sided pain with vomiting and an enlarged ovary (often with a cyst over 5 cm); Doppler flow can still be present, so diagnose at laparoscopy.
+- Ruptured hemorrhagic cyst | Pain mid-cycle or luteal phase with free fluid, stable hemoglobin.
+- Pelvic inflammatory disease | Cervical motion, uterine and adnexal tenderness with discharge, fever; tubo-ovarian abscess on ultrasound if severe.
+- Appendicitis | Migrating pain to the right lower quadrant, normal ovaries.
+- Ovarian hyperstimulation syndrome | After fertility drugs, big ovaries, ascites, hemoconcentration.
+- Kidney stone or pyelonephritis | Hematuria or pyuria, flank pain.
+= hCG, transvaginal ultrasound with Doppler, and exam; laparoscopy when torsion is suspected.
+
+## pelvic-pain-chronic | Chronic pelvic pain and heavy periods
+@ reproductive: endometriosis adenomyosis fibroids vulvodynia asherman
+- Endometriosis | Cyclic pain, painful sex and bowel movements, infertility, endometrioma on ultrasound; laparoscopy confirms.
+- Adenomyosis | Heavy painful periods, bulky tender uterus in a parous woman; MRI.
+- Fibroids | Heavy bleeding and pressure, enlarged irregular uterus on ultrasound.
+- Pelvic congestion | Dull ache worse on standing, dilated pelvic veins.
+- Irritable bowel or interstitial cystitis | Bowel or bladder pattern.
+- Asherman syndrome | Light or absent periods after curettage, adhesions on hysteroscopy.
+= Ultrasound or MRI and the pattern of symptoms; laparoscopy or hysteroscopy for confirmation.
+
+## gyn-cancer | Gynecologic cancer and abnormal bleeding
+@ reproductive: pmb cxca ovca cin ectropion lichen
+- Endometrial cancer | Postmenopausal bleeding with endometrium over 4 mm on ultrasound; biopsy.
+- Atrophic vaginitis | Thin pale tissue, endometrium thin.
+- Cervical cancer | Postcoital bleeding, mass on the cervix; biopsy.
+- Cervical ectropion | Red ring around the os in young women or on the pill; normal screening.
+- Ovarian cancer | Bloating, early satiety, pelvic mass, high CA-125 (RMI).
+- Vulvar lichen sclerosus | White itchy patches; biopsy any ulcer or lump (vulvar cancer risk).
+= Biopsy (endometrial, cervical or vulvar) or imaging with tumor markers; high-grade cervical changes go to colposcopy.
+
+## prolapse | Pelvic organ prolapse and incontinence
+@ reproductive: prolapse sui gsm
+- Stress incontinence | Leaks with cough or exercise.
+- Urge incontinence | Urgency with leaks; overactive bladder.
+- Genitourinary syndrome of menopause | Dryness, painful sex and urinary symptoms; atrophy on exam.
+- UTI | Dysuria with positive culture.
+- Pelvic mass | Pressure from a fibroid or ovarian mass.
+= Exam (POP-Q staging, cough stress test) with urinalysis and post-void residual.
+
+## vulvovag | Vaginal discharge and genital infections
+@ reproductive: vaginitis bartholin hsv chlamydia gcm
+- Bacterial vaginosis | Thin gray discharge, fishy odor, pH over 4.5, clue cells.
+- Trichomonas | Frothy green discharge, strawberry cervix, motile organisms or NAAT.
+- Candida | Thick white discharge, itch, pH normal, hyphae.
+- Chlamydia or gonorrhea | Cervicitis, postcoital bleeding, urethritis; NAAT.
+- Genital herpes | Painful vesicles and ulcers; PCR.
+- Bartholin abscess | Painful swelling at the vaginal entrance, 4 or 8 o'clock.
+= Exam with pH, wet mount and NAAT for sexually transmitted infections.
+
+## breast | Breast lump, pain and discharge
+@ reproductive: mastitis brca fibroadenoma paget ibc nipdis malebc gynaecomastia
+- Lactational mastitis vs abscess | Fever and a red wedge in a breastfeeding woman; ultrasound shows a fluid collection in an abscess.
+- !Inflammatory breast cancer | Red, swollen breast with peau d'orange not responding to antibiotics, often no lump.
+- Fibroadenoma | Young woman, mobile, rubbery, well-defined.
+- Breast cancer | Hard, fixed, irregular mass with skin or nipple changes.
+- Paget disease of the nipple | Eczema-like rash of the nipple itself (not the areola alone), underlying cancer.
+- Intraductal papilloma | Bloody discharge from a single duct.
+- Gynecomastia vs male breast cancer | Gynecomastia is central, rubbery and often both sides; cancer is eccentric, hard, one-sided.
+= Triple assessment: exam, imaging (ultrasound under 30, mammogram over 30) and core biopsy.
+
+## amenorrhea | Amenorrhea and ovarian failure
+@ reproductive: fha poi hymenimp mrkh cais
+- !Pregnancy | Pregnancy test first in every case of missed periods.
+- Functional hypothalamic amenorrhea | Low weight or energy deficit, exercise, stress; low LH, FSH and estradiol.
+- Premature ovarian insufficiency | Under 40 with high FSH (over 25 IU/L twice).
+- Polycystic ovary syndrome | Hyperandrogenism, polycystic ovaries.
+- High prolactin or thyroid disease | Galactorrhea and high prolactin, or abnormal TSH.
+- Outflow tract problems | Imperforate hymen (cyclic pain, bulging blue membrane), MRKH (absent uterus, normal breasts and hair), complete androgen insensitivity (46,XY, absent pubic hair, testes inside).
+= hCG, FSH, LH, prolactin, TSH and pelvic ultrasound; karyotype for primary amenorrhea with absent uterus.
+
+## contraception | Contraception, IUD and post-assault care
+@ reproductive: ec contramig iudperf assault
+- Combined pill in migraine with aura | Contraindicated (stroke risk); progestin-only methods or a copper IUD are safe.
+- Emergency contraception | Copper IUD is most effective (within 5 days), ulipristal over levonorgestrel after 72 hours or BMI over 30.
+- Missing IUD threads | Expulsion, threads curled in the canal, or perforation; ultrasound then X-ray.
+- After sexual assault | Emergency contraception, STI prophylaxis, HIV PEP within 72 hours, forensic exam, safety.
+= Medical eligibility criteria (US MEC) guide the method; imaging finds a lost IUD.
+
+## tss | Toxic shock syndrome and puerperal sepsis
+@ reproductive: tss gassepsis
+- Septic shock from another source | Septic shock from pneumonia or UTI without rash or desquamation.
+- Streptococcal vs staphylococcal toxic shock | Strep: painful soft tissue infection, bacteremia; staph: tampon, rash, desquamation, often negative cultures.
+- Scarlet fever or Kawasaki | Children: strawberry tongue and sandpaper rash (scarlet fever), or 5 days of fever with eye and mouth changes (Kawasaki).
+- Drug reaction (DRESS, SJS) | New drug 2 to 8 weeks before, with eosinophilia (DRESS) or skin peeling with mucosal involvement (SJS).
+= Fever, hypotension, diffuse red rash and multi-organ involvement with a source (tampon, wound, uterus); remove the source, give an anti-toxin agent (clindamycin) with beta-lactam.
+
+## infert | Infertility
+@ reproductive: infert
+- Ovulatory disorder | PCOS, hypothalamic, thyroid, prolactin; low mid-luteal progesterone.
+- Tubal factor | Previous PID, endometriosis; hysterosalpingogram.
+- Male factor | Abnormal semen analysis (about 40% of couples).
+- Uterine factor | Fibroids, polyps, Asherman.
+- Low ovarian reserve | Age, low AMH.
+= Couple workup after 12 months (6 months if 35 or older): semen analysis, ovulation tests, tubal patency, ovarian reserve.
