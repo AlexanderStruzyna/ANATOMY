@@ -13,6 +13,12 @@ window.PARTS_IMG = {
 "https://commons.wikimedia.org/wiki/File:Pelvis_-_os_ischii,_acetabulum_(lateral).jpg",
 "Acetabulum and labrum"
 ],
+"knee-in-detail-popliteal-fossa": [
+"knee-in-detail-popliteal-fossa.jpg",
+"Mikael Häggström (original), CC0",
+"https://commons.wikimedia.org/wiki/File:Posterior_view_of_human_male_-_popliteal_fossa.png",
+"Popliteal fossa"
+],
 "muscle-contraction-and-energy-length-tension-relationship": [
 "muscle-contraction-and-energy-length-tension-relationship.jpg",
 "TommyN94, CC BY-SA 4.0",
@@ -24,6 +30,12 @@ window.PARTS_IMG = {
 "Daniel Walsh and Alan Sved, CC BY-SA 4.0",
 "https://commons.wikimedia.org/wiki/File:Motor_unit_recruitment.png",
 "Motor unit recruitment"
+],
+"shoulder-in-detail-glenohumeral-joint": [
+"shoulder-in-detail-glenohumeral-joint.jpg",
+"Popular Science Monthly (1893), Public domain",
+"https://commons.wikimedia.org/wiki/File:PSM_V42_D776_Diagram_of_shoulder_joint.jpg",
+"Glenohumeral joint"
 ],
 "shoulder-in-detail-supraspinatus": [
 "shoulder-in-detail-supraspinatus.jpg",
