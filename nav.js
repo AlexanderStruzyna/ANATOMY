@@ -237,7 +237,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
 // offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
 (function () {
   if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
-  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
+  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine|blood)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
   function go() {
     navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
       // first visit: the files this page already loaded were not seen by the cache yet, so hand it their addresses

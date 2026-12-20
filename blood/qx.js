@@ -59,7 +59,7 @@ window.EXAMX_Q = [
  ['Low phosphate causes weakness, not potassium wasting.', 'Calcium does not drive potassium handling.', 'Thiamine matters in refeeding, but not for this.']],
 ['Electrolytes', 'In DKA with potassium 3.1, what must happen before insulin?',
  ['Replace potassium until it is at least 3.3', 'Give bicarbonate', 'Give a 2 L fluid bolus and start insulin together', 'Nothing: start insulin immediately'],
- 'Insulin drives potassium into cells. Starting it with a potassium under 3.3 can cause fatal hypokalaemia, arrhythmia and respiratory muscle weakness.',
+ 'Insulin drives potassium into cells. Starting it with a potassium under 3.5 can cause fatal hypokalaemia, arrhythmia and respiratory muscle weakness.',
  ['Bicarbonate is not indicated and lowers potassium further.', 'Fluids are right, but insulin still waits for the potassium.', 'This is the classic fatal error.']],
 ['Electrolytes', 'Calcium 7.2 mg/dL with albumin 2.0 g/dL and a normal ionised calcium. What is going on?',
  ['Pseudohypocalcaemia from low albumin: corrected calcium is 8.8', 'True hypocalcaemia needing IV calcium', 'Hypoparathyroidism', 'Tumour lysis syndrome'],
