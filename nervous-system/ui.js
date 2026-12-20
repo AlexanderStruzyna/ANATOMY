@@ -142,7 +142,7 @@ export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 // ---------------- cases tab ----------------
 function renderCases() {
   const p = $('#p-cases'); p.innerHTML = '';
-  p.append(el('h2', {}, 'Cases'), el('p', {class:'small'}, `${CASES.length} cases. Pick one: the lesion appears on the body, the skin and muscles show the deficit, and the Exam tab lets you test it yourself.`));
+  p.append(el('h2', {}, 'Cases'), el('p', {class:'small'}, `${CASES.length} cases. Pick one: the lesion appears on the body, the skin and muscles show the deficit, and the Bedside exam tab lets you test it yourself.`));
   p.append(el('input', {type:'search', placeholder:'Search cases (e.g. foot drop, C6, GBS)', on:{input:e => filterCases(e.target.value)}}));
   const box = el('div', {id:'caselist'}); p.append(box);
   for (const [g, gn] of GROUPS) {

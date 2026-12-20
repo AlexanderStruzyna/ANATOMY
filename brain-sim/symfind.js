@@ -368,7 +368,7 @@ const L=[
  s:{bleg:3,lev:3,quad:2,incont:2,jpos:1},not:['cfp','broca','wern','glob','hh','neglect','dys','cn3','dipl','swal'],xs:[],xa:['anterior spinal artery'],cases:[],
  why:'A sensory level on the trunk, both legs weak, early bladder trouble and no face, speech or vision problems point to the spinal cord, not the brain.',
  causes:'Cord compression (metastasis, disc, epidural abscess or hematoma), trauma, transverse myelitis, anterior spinal artery infarct.',
- tip:'Cord compression is an emergency MRI. See the Spinal cord injury group in the Scenario tab, or the nervous system simulator.'}];
+ tip:'Cord compression is an emergency MRI. See the Spinal cord injury group in the Cases tab, or the nervous system simulator.'}];
 
 /* ---------- state ---------- */
 const ST={open:false,sel:[],side:'',q:'',min:false,art:true,lit:null,exp:{}};
@@ -531,7 +531,7 @@ if(typeof viewReset==='function'){const _vr=viewReset;viewReset=function(){if(!S
 if(typeof setSel==='function'){const _ss=setSel;setSel=function(k,tg){if(!ST.busy&&ST.lit&&k){clearLit();if(ST.open)ui()}return _ss.apply(this,arguments)}}
 const btn=document.createElement('button');btn.className='vb';btn.id='symfBtn';btn.textContent='🔎 Symptoms';btn.onclick=()=>ST.open?close():open();
 const vw=document.getElementById('views');if(vw){const a=document.getElementById('artvBtn')||document.getElementById('angBtn');vw.insertBefore(btn,a||vw.firstChild)}
-/* big entry at the top of the Scenario tab */
+/* big entry at the top of the Cases tab */
 const sc=document.getElementById('p-scen');if(sc){const t=document.createElement('button');t.id='symfTop';t.type='button';t.innerHTML='<span style="font-size:20px">🔎</span><span>Find the lesion from symptoms<small>Type signs like "slurred speech" or "can\'t look up" to see which brain part and artery fit</small></span>';
  t.onclick=open;sc.insertBefore(t,sc.firstChild)}
 window.SYMF={open,close,state:ST,places:L,symptoms:SYM,show,ranked,add:id=>add(id),setSide:s=>{ST.side=s;ui()}};
