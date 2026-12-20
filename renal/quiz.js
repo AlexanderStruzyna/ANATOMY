@@ -1,9 +1,9 @@
 // Exam review: the question bank plus questions written from the cases (diagnosis from the story, and which
 // treatment would do harm). One question at a time, rationale after every answer (including why the option you
 // picked is wrong), score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
-import {BANK} from './qbank.js?v=195';
-import {CASES} from './cases.js?v=195';
-import {TX} from './tx.js?v=195';
+import {BANK} from './qbank.js?v=206';
+import {CASES} from './cases.js?v=206';
+import {TX} from './tx.js?v=206';
 
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -44,7 +44,7 @@ export function initQuiz(el = document.getElementById('p-quiz')) {
   const topics = [...new Set(all.map(q => q.topic))];
   let qs = [], at = 0, res = [], pickTopic = 'All', n = 25;
   const home = () => {
-    el.innerHTML = `<h2>Exam review: kidneys, fluids and electrolytes</h2>
+    el.innerHTML = `<h2>Questions: kidneys, fluids and electrolytes</h2>
       <p class="small">${all.length} questions with rationales. Pick a topic and length. The right answer is shown after each question, with why your choice was wrong.</p>
       <label class="small" for="qT">Topic</label>
       <select id="qT" style="width:100%;margin:4px 0 8px"><option>All</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>

@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=195';
+import * as C from './core.js?v=206';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=195';
-import {AXES, axisByKey} from './axes.js?v=195';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=195';
-import {TX, TX_CATS} from './tx.js?v=195';
-import {QB} from './qbank.js?v=195';
-import {IMG, GIMG} from './images.js?v=195';
-import {FX, mergeFX} from './casefx.js?v=195';
-import {mountScene} from './cellanim.js?v=195';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=195';
-import {CIMG} from './cellimgs.js?v=195';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=206';
+import {AXES, axisByKey} from './axes.js?v=206';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=206';
+import {TX, TX_CATS} from './tx.js?v=206';
+import {QB} from './qbank.js?v=206';
+import {IMG, GIMG} from './images.js?v=206';
+import {FX, mergeFX} from './casefx.js?v=206';
+import {mountScene} from './cellanim.js?v=206';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=206';
+import {CIMG} from './cellimgs.js?v=206';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -705,7 +705,7 @@ function finish(win) {
 }
 function kvHTML(v) {
   const gl = v.glu, row = [['HR', Math.round(v.hr), v.hr > 110 || v.hr < 50], ['BP', `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, v.sbp < 90 || v.sbp > 180], ['Temp', v.t?.toFixed(1), v.t > 38.3 || v.t < 35], ['RR', Math.round(v.rr), v.rr > 24 || v.rr < 9], ['SpO2', Math.round(v.spo2) + '%', v.spo2 < 92], ['GCS', v.gcs, v.gcs < 13],
-    ['Glucose', `${Math.round(gl)} <small>mg/dL</small>`, gl < 70 || gl > 250], ['Na', Math.round(v.na), v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), v.k < 3.5 || v.k > 5.5], ['Ca', `${v.ca.toFixed(1)} <small>mg/dL</small>`, v.ca < 8.4 || v.ca > 10.8], ['pH', v.ph.toFixed(2), v.ph < 7.32 || v.ph > 7.48], ['HCO3', Math.round(v.hco3), v.hco3 < 18 || v.hco3 > 30],
+    ['Glucose', `${Math.round(gl * 18)} <small>mg/dL (${gl.toFixed(1)} mmol/L)</small>`, gl < 3.9 || gl > 13.9], ['Na', Math.round(v.na), v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), v.k < 3.5 || v.k > 5.5], ['Ca', `${(v.ca * 4).toFixed(1)} <small>mg/dL (${v.ca.toFixed(2)})</small>`, v.ca < 2.1 || v.ca > 2.7], ['pH', v.ph.toFixed(2), v.ph < 7.32 || v.ph > 7.48], ['HCO3', Math.round(v.hco3), v.hco3 < 18 || v.hco3 > 30],
     ['Ketones', v.ket.toFixed(1), v.ket > 1.5], ['Urine', Math.round(v.uop) + ' mL/h', v.uop < 30 || v.uop > 250]];
   return row.map(([n, x, b]) => `<div class="${b ? 'bad' : 'ok'}"><b>${x}</b><span>${n}</span></div>`).join('');
 }
@@ -744,10 +744,10 @@ C.on('frame', dt => {
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio); if (!W) return;
   if (mon.width !== Math.round(W * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.length = 0; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const v = UI.vit || {hr:76, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.4, hco3:24, ket:0.1, uop:60, rh:'sinus'};
+  const v = UI.vit || {hr:76, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:5.4, na:139, k:4.2, ca:2.35, ph:7.4, hco3:24, ket:0.1, uop:60, rh:'sinus'};
   const wide = W > 560, nw = wide ? Math.min(300, W * 0.42) : Math.min(170, W * 0.46), tw = W - nw - 6;
   // ECG morphology from potassium and calcium: high K peaks T and widens QRS, low K flattens T with U waves; low Ca lengthens QT
-  const K = v.k ?? 4.2, Ca = (v.ca ?? 9.4) / 4, tA = clamp(0.25 + (K - 4.2) * 0.22, 0.03, 0.95), uA = clamp((3.4 - K) * 0.14, 0, 0.22), qrsW = 1 + clamp((K - 6) * 0.35, 0, 1.2), pA = K > 7 ? 0.02 : 0.1;
+  const K = v.k ?? 4.2, Ca = v.ca ?? 2.35, tA = clamp(0.25 + (K - 4.2) * 0.22, 0.03, 0.95), uA = clamp((3.4 - K) * 0.14, 0, 0.22), qrsW = 1 + clamp((K - 6) * 0.35, 0, 1.2), pA = K > 7 ? 0.02 : 0.1;
   const qt = clamp(0.36 + (2.3 - Ca) * 0.22, 0.24, 0.6), lowV = v.hr < 55 && v.t < 35.5 ? 0.6 : 1;
   const ECG = p => { const q = 0.05 * qrsW; let y = 0;
     if (v.rh !== 'af') y += pA * Math.exp(-(((p - 0.07) / 0.025) ** 2)); else y += 0.04 * Math.sin(p * 90 + afT * 7);
@@ -764,11 +764,11 @@ C.on('frame', dt => {
   g.fillStyle = '#3cff7a'; g.font = '600 11px system-ui'; g.fillText('II' + (v.rh === 'af' ? '  AF' : '') + (K > 5.5 ? '  peaked T' : K < 3.3 ? '  U waves' : '') + (Ca < 2.0 ? '  long QT' : Ca > 2.9 ? '  short QT' : ''), 6, 14);
   // numbers
   const x0 = tw + 6, cells = [['HR', Math.round(hr), '#3cff7a', v.hr > 110 || v.hr < 50], ['BP', `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff6a6a', v.sbp < 90 || v.sbp > 180], ['SpO2', Math.round(v.spo2), '#5ad8ff', v.spo2 < 92], ['T °C', (v.t ?? 37).toFixed(1), '#e0e0e0', v.t > 38.3 || v.t < 35],
-    ['Glu', Math.round(v.glu), '#ffd166', v.glu < 70 || v.glu > 250], ['Na', Math.round(v.na), '#c9b3ff', v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), '#ffa04a', v.k < 3.5 || v.k > 5.5], ['Ca', v.ca.toFixed(1), '#9fe6f4', v.ca < 8.4 || v.ca > 10.8]];
+    ['Glu', Math.round(v.glu * 18), '#ffd166', v.glu < 3.9 || v.glu > 13.9], ['Na', Math.round(v.na), '#c9b3ff', v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), '#ffa04a', v.k < 3.5 || v.k > 5.5], ['Ca', (v.ca * 4).toFixed(1), '#9fe6f4', v.ca < 2.1 || v.ca > 2.7]];
   const cols = wide ? 4 : 2, rows = Math.ceil(cells.length / cols), cw = nw / cols, ch = H / rows;
   cells.forEach(([nm, val, c, bad], i) => { const cx = x0 + (i % cols) * cw, cy = Math.floor(i / cols) * ch; g.fillStyle = bad && (S.t * 2 % 2 < 1.3) ? '#ff5a46' : c; g.font = '600 10.5px system-ui'; g.fillText(nm, cx + 4, cy + 13); g.font = `700 ${Math.min(22, ch * 0.42, cw * 0.24)}px system-ui`; g.fillText(val, cx + 4, cy + ch - 8); });
   const al = $('#alarm'), bad = [];
-  if (v.k > 6) bad.push('K ' + v.k.toFixed(1)); if (v.k < 3) bad.push('K ' + v.k.toFixed(1)); if (v.glu < 54) bad.push('Glucose ' + Math.round(v.glu)); if (v.sbp < 85) bad.push('BP ' + Math.round(v.sbp)); if (v.na < 125 || v.na > 155) bad.push('Na ' + Math.round(v.na)); if (v.t > 39.5) bad.push('T ' + v.t.toFixed(1));
+  if (v.k > 6) bad.push('K ' + v.k.toFixed(1)); if (v.k < 3) bad.push('K ' + v.k.toFixed(1)); if (v.glu < 3) bad.push('Glucose ' + Math.round(v.glu * 18)); if (v.sbp < 85) bad.push('BP ' + Math.round(v.sbp)); if (v.na < 125 || v.na > 155) bad.push('Na ' + Math.round(v.na)); if (v.t > 39.5) bad.push('T ' + v.t.toFixed(1));
   al.textContent = bad.join(' · '); al.className = bad.length ? 'on hi' : '';
 });
 
@@ -826,7 +826,7 @@ for (const el of [document.querySelector('aside'), ...$$('.pop')]) { if (!el) co
 
 function buildQuiz() {
   const host = $('#p-quiz'); const all = [...QB, ...genQs()]; const topics = [...new Set(all.map(q => q.t))];
-  host.innerHTML = `<h2>Review questions</h2><p class="small">${all.length} exam-style questions with explanations, scored by topic. Missed questions can be retried.</p>
+  host.innerHTML = `<h2>Questions</h2><p class="small">${all.length} exam-style questions with explanations, scored by topic. Missed questions can be retried.</p>
     <select id="qt" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>
     <div class="seg"><button class="btn" data-n="10">10 questions</button><button class="btn" data-n="25">25</button><button class="btn" data-n="999">All</button></div><div id="qbox"></div>`;
   for (const b of host.querySelectorAll('[data-n]')) b.onclick = () => { const t = $('#qt').value; startQuiz(all.filter(q => !t || q.t === t), +b.dataset.n); };

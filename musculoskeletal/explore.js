@@ -1,6 +1,6 @@
 // Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
-import * as C from './core.js?v=195';
-import * as FX from './fx.js?v=195';
+import * as C from './core.js?v=206';
+import * as FX from './fx.js?v=206';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments'], ['nerve', 'Nerves'], ['artery', 'Arteries'], ['vein', 'Veins'], ['bursa', 'Bursae'], ['organ', 'Organs']];
 

@@ -3,7 +3,7 @@
 // links; anywhere else it links to the hosted site.
 (() => {
   if (document.getElementById('simnav')) return;
-  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, herniation'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
+  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, trauma, infection'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
   const SITE = 'https://alexanderstruzyna.github.io/ANATOMY/';
   SIMS.push(['vascular', '🩸', 'Vessels', 'Arteries, veins, pulses, lines']);
   SIMS.push(['digestive', '🍽️', 'Digestive', 'GI tract, liver, pancreas']);

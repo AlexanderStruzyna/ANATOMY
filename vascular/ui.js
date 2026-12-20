@@ -1,20 +1,20 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=195';
+import * as C from './core.js?v=206';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, infoFor} from './info.js?v=195';
-import {CASES, GROUPS, caseById} from './cases.js?v=195';
+import {INFO, infoFor} from './info.js?v=206';
+import {CASES, GROUPS, caseById} from './cases.js?v=206';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=195';
-import {initDevBest, devBest, devExit} from './devbest.js?v=195';
-import {drawXsec, stopXsec} from './xsec.js?v=195';
-import {playDoppler, dopplerKind} from './audio.js?v=195';
-import {initTreat} from './treat.js?v=195';
-import {initQuiz} from './quiz.js?v=195';
-import {partInfo} from './parts.js?v=195';
-import {IMG, IMGV} from './images.js?v=195';
+import {DEV, DEV_GROUPS} from './devices.js?v=206';
+import {initDevBest, devBest, devExit} from './devbest.js?v=206';
+import {drawXsec, stopXsec} from './xsec.js?v=206';
+import {playDoppler, dopplerKind} from './audio.js?v=206';
+import {initTreat} from './treat.js?v=206';
+import {initQuiz} from './quiz.js?v=206';
+import {partInfo} from './parts.js?v=206';
+import {IMG, IMGV} from './images.js?v=206';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -767,7 +767,7 @@ function renderAbout() {
   <p>The aorta and its branches to the iliac arteries, the venae cavae, brachiocephalic, jugular, subclavian, renal and iliac veins, the splenic and superior mesenteric veins, the pulmonary arteries and veins, the coronary vessels, heart, lungs, abdominal organs, brain, skin and skeleton are real 3D meshes from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan), decimated and packed for the web.</p>
   <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. The second set of branches (intercostal, lumbar, spinal, visceral, pelvic, hip, knee, shoulder, forearm, face and skull vessels, the azygos system, portal tributaries, dural sinuses and bridging veins) is drawn the same way. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colors, disease changes and devices are modeled for teaching.</p>
   <h3>Images</h3><p>Clinical images are figures from open-access articles in PubMed Central found through NLM Open-i, used under their Creative Commons licenses; the authors, journal and license are shown under each image with a link to the article.</p>
-  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: ${CASES.length} vascular emergencies and clinic problems. Each opens in focus mode, showing only the affected vessels; 👁 Whole body brings everything back.</li><li><b>Close-ups</b>: ${Object.keys(REGIONS).length} regional views (Circle of Willis, carotid, arch, gut, portal, kidneys, pelvis, groin, shoulder, elbow, sinuses, spinal cord, calf, face, ear, hip, knee, ankle, wrist).</li><li><b>Body map</b>: the small skeleton bottom right; drag it or tap ▲ ▼ to travel up and down the body.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: Exam review questions with rationales.</li></ul>`;
+  <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: ${CASES.length} vascular emergencies and clinic problems. Each opens in focus mode, showing only the affected vessels; 👁 Whole body brings everything back.</li><li><b>Close-ups</b>: ${Object.keys(REGIONS).length} regional views (Circle of Willis, carotid, arch, gut, portal, kidneys, pelvis, groin, shoulder, elbow, sinuses, spinal cord, calf, face, ear, hip, knee, ankle, wrist).</li><li><b>Body map</b>: the small skeleton bottom right; drag it or tap ▲ ▼ to travel up and down the body.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Questions</b>: exam-style questions with rationales.</li></ul>`;
 }
 
 // ---------------- tabs, full view, drawer ----------------
@@ -785,7 +785,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=195').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=206').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

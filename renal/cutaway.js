@@ -2,9 +2,9 @@
 // fascia, muscle, then the vessel, bladder, kidney or peritoneal cavity), with the device going in step by step
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
-import {THREE} from './core.js?v=195';
-import {OrbitControls} from './OrbitControls.js?v=195';
-import {CUT} from './cutspecs.js?v=195';
+import {THREE} from './core.js?v=206';
+import {OrbitControls} from './OrbitControls.js?v=206';
+import {CUT} from './cutspecs.js?v=206';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
@@ -13,7 +13,10 @@ const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 
 // ---------- procedural tissue textures (cut faces) ----------
 const TEX = {};
+const AL = () => window.AnimLook, REAL = () => !!(window.AnimLook && window.AnimLook.real());
 function tex(kind) {
+  if (REAL()) { const rk = 'r:' + kind; if (TEX[rk]) return TEX[rk]; const c = AL().tex(kind);
+    if (c) { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return TEX[rk] = t; } }
   if (TEX[kind]) return TEX[kind];
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
   const R = (a, b) => a + Math.random() * (b - a);
@@ -39,9 +42,11 @@ function tex(kind) {
 const TCOL = {skin:0xd99a85, fat:0xf0cf78, muscle:0xa8323a, fascia:0xe8edf1, detrusor:0xc96a6a, cortex:0x8e3a30, medulla:0xa34a3c, periren:0xf2d88a, bone:0xeee4cf, prostate:0xc98f7a, spongy:0xb4555f, peri:0xf4dcd8};
 function tissueMat(kind, rep = [1, 1]) {
   const t = tex(kind).clone(); t.needsUpdate = true; t.repeat.set(...rep);
+  if (REAL()) { const b = t.clone(); b.colorSpace = THREE.NoColorSpace; b.needsUpdate = true;   // the tissue's own pattern gives it relief; a thin wet film gives it sheen
+    return new THREE.MeshPhysicalMaterial({map:t, bumpMap:b, bumpScale:kind === 'bone' || kind === 'cancel' ? 1.6 : 1.1, roughness:/bone|cancel|tendon|fascia|lig/.test(kind) ? 0.55 : 0.42, clearcoat:/bone|cancel/.test(kind) ? 0.15 : 0.45, clearcoatRoughness:0.35, sheen:0.2, sheenColor:new THREE.Color(0xffd8d0), envMapIntensity:0.35, color:0xffffff}); }
   return new THREE.MeshStandardMaterial({map:t, roughness:0.75, color:0xffffff});
 }
-const sideMat = kind => new THREE.MeshStandardMaterial({color:TCOL[kind] || 0x999999, roughness:0.7});
+const sideMat = kind => REAL() ? new THREE.MeshPhysicalMaterial({color:TCOL[kind] || 0x999999, roughness:0.5, clearcoat:0.4, clearcoatRoughness:0.4, envMapIntensity:0.35}) : new THREE.MeshStandardMaterial({color:TCOL[kind] || 0x999999, roughness:0.7});
 
 // ---------- engine ----------
 let R3 = null;   // {renderer, scene, camera, controls, host, canvas, ...}
@@ -56,10 +61,17 @@ function ensure(host) {
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3340, 1.05)); const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(6, 14, 12); scene.add(d);
   const d2 = new THREE.DirectionalLight(0xbfd8ff, 0.5); d2.position.set(-10, 4, 6); scene.add(d2);
   const controls = new OrbitControls(camera, cv); controls.enableDamping = true; controls.dampingFactor = 0.1;
-  R3 = {renderer, scene, camera, controls, canvas:cv, wrap, root:null, ray:new THREE.Raycaster(), labEl:wrap.querySelector('.cutlab')};
+  R3 = {renderer, scene, camera, controls, canvas:cv, wrap, root:null, ray:new THREE.Raycaster(), labEl:wrap.querySelector('.cutlab'), lights:scene.children.filter(o => o.isLight)};
   cv.addEventListener('pointerdown', e => { R3.down = [e.clientX, e.clientY]; });
   cv.addEventListener('pointerup', e => { if (!R3.down || Math.hypot(e.clientX - R3.down[0], e.clientY - R3.down[1]) > 6) return; pick(e); });
   return R3;
+}
+// realistic look: filmic tone, soft studio reflections (wet tissue, shiny metal), lights eased so it is not washed out
+function applyLook() {
+  const r = REAL(), {renderer, scene} = R3;
+  renderer.toneMapping = THREE.NoToneMapping;
+  scene.environment = r && AL().env3 ? AL().env3(THREE, renderer) : null;
+  R3.lights.forEach(l => { l.userData.i0 ??= l.intensity; l.intensity = l.userData.i0 * (r ? 0.85 : 1); });
 }
 function size() {
   const w = R3.wrap.clientWidth, h = R3.wrap.clientHeight; if (!w || !h) return;
@@ -86,16 +98,25 @@ function buildLayers(spec, root) {
 // opened tube (vessel, urethra, ureter) along a curve; wall colour + lumen fluid + optional flow particles
 function openTube(root, s) {
   const curve = new THREE.CatmullRomCurve3(s.pts.map(p => p.length === 2 ? V(p[0], p[1], 0) : toV(p)), false, 'centripetal'), n = Math.max(40, s.pts.length * 24);
-  const wallM = new THREE.MeshStandardMaterial({color:s.wall, roughness:0.55, side:THREE.DoubleSide, clippingPlanes:CLIP});
+  const wallM = REAL() ? new THREE.MeshPhysicalMaterial({color:s.wall, roughness:0.3, clearcoat:0.8, clearcoatRoughness:0.2, sheen:0.3, envMapIntensity:0.6, side:THREE.DoubleSide, clippingPlanes:CLIP})   // glistening inner lining (intima / urothelium)
+    : new THREE.MeshStandardMaterial({color:s.wall, roughness:0.55, side:THREE.DoubleSide, clippingPlanes:CLIP});
   const wall = mk(new THREE.TubeGeometry(curve, n, s.r, 28, false), wallM, {n:s.n, t:s.t}); wall.renderOrder = 4; root.add(wall);
   const outer = mk(new THREE.TubeGeometry(curve, n, s.r + (s.th || 0.12), 28, false), new THREE.MeshStandardMaterial({color:s.outer || s.wall, roughness:0.6, side:THREE.DoubleSide, clippingPlanes:CLIP}), {n:s.n, t:s.t}); outer.renderOrder = 3; root.add(outer);
   // a thin rim shows the wall thickness on the cut
   if (s.fluid) { const f = mk(new THREE.TubeGeometry(curve, n, s.r * 0.97, 20, false), new THREE.MeshStandardMaterial({color:s.fluid, roughness:0.3, transparent:true, opacity:s.fop ?? 0.45, side:THREE.BackSide, clippingPlanes:CLIP}), {n:s.n, t:s.t}); f.renderOrder = 5; root.add(f); }
-  if (s.cells) { const parts = []; const geo = s.cellShape === 'rbc' ? new THREE.TorusGeometry(0.11, 0.05, 6, 12) : new THREE.SphereGeometry(0.07, 8, 6);
-    const mat = new THREE.MeshStandardMaterial({color:s.cells, roughness:0.4});
-    for (let i = 0; i < (s.nCells || 40); i++) { const p = mk(geo, mat); p.renderOrder = 7; p.userData = {u:Math.random(), o:[(Math.random() - 0.5) * s.r * 1.4, (Math.random() - 0.5) * s.r * 1.4], rot:Math.random() * 6}; root.add(p); parts.push(p); }
-    R3.anim.push(dt => { const b = s.pulse ? beat() : 1; for (const p of parts) { p.userData.u = ((p.userData.u + dt * (s.speed || 0.06) * (s.pulse ? 0.4 + 1.6 * b : 1)) % 1 + 1) % 1; const q = curve.getPointAt(p.userData.u), tng = curve.getTangentAt(p.userData.u);
-      const nx = V(-tng.y, tng.x, 0).normalize(); p.position.copy(q).addScaledVector(nx, p.userData.o[0]).add(V(0, 0, -Math.abs(p.userData.o[1]))); p.rotation.set(p.userData.rot + S.t, p.userData.rot, 0); } }); }
+  if (s.cells) { const parts = [], real = REAL() && s.cellShape === 'rbc', B = real ? AL().blood3(THREE) : null;
+    const geo = real ? B.rbc : s.cellShape === 'rbc' ? new THREE.TorusGeometry(0.11, 0.05, 6, 12) : new THREE.SphereGeometry(0.07, 8, 6);
+    const mat = real ? B.mRbc(s.cells) : new THREE.MeshStandardMaterial({color:s.cells, roughness:0.4});
+    // realistic: more red cells, a few white cells rolling slowly along the wall and platelets; cells in the middle of the stream go fastest
+    const add = (g, m, kind) => { const p = mk(g, m); p.renderOrder = 7; const rr = kind === 'w' ? 0.82 : Math.sqrt(Math.random()) * 0.9, a = Math.random() * 6.283;
+      p.userData = {u:Math.random(), o:[Math.cos(a) * rr * s.r * (kind === 'w' ? 1 : 0.78), Math.sin(a) * rr * s.r * 0.78], rr, kind, rot:Math.random() * 6, spin:0.6 + Math.random() * 1.6}; root.add(p); parts.push(p); };
+    const n = Math.round((s.nCells || 40) * (real ? 1.7 : 1)); for (let i = 0; i < n; i++) add(geo, mat, 'r');
+    if (real) { for (let i = 0; i < Math.max(2, n / 18); i++) add(B.wbc, B.mWbc, 'w'); for (let i = 0; i < n / 5; i++) add(B.plt, B.mPlt, 'p'); }
+    R3.anim.push(dt => { const b = s.pulse ? beat() : 1; for (const p of parts) { const d = p.userData, prof = real ? (d.kind === 'w' ? 0.22 : 1.35 - d.rr * d.rr) : 1;
+      d.u = ((d.u + dt * (s.speed || 0.06) * prof * (s.pulse ? 0.4 + 1.6 * b : 1)) % 1 + 1) % 1; const q = curve.getPointAt(d.u), tng = curve.getTangentAt(d.u);
+      const nx = V(-tng.y, tng.x, 0).normalize(); p.position.copy(q).addScaledVector(nx, d.o[0]).add(V(0, 0, -Math.abs(d.o[1])));
+      if (real) { const w = Math.sin(S.t * 1.7 + d.rot) * 0.012; p.position.x += w; p.position.y += w * 0.7; p.rotation.set(d.rot + S.t * d.spin, d.rot + S.t * 0.5, S.t * (d.kind === 'w' ? 2.2 : 0.3)); }
+      else p.rotation.set(d.rot + S.t, d.rot, 0); } }); }
   if (s.pulse) R3.anim.push(() => { const k = 1 + beat() * 0.06; wall.scale.set(1, 1, 1); outer.scale.set(1, 1, 1); wall.material.emissive?.setRGB(beat() * 0.15, 0, 0); });
   return {curve, wall};
 }
@@ -103,7 +124,7 @@ const S = {t:0}; const beat = () => { const ph = (S.t * 75 / 60) % 1; return ph 
 
 function buildScene(spec) {
   const {scene} = R3; if (R3.root) { scene.remove(R3.root); R3.root.traverse(o => { o.geometry?.dispose(); }); }
-  const root = new THREE.Group(); scene.add(root); R3.root = root; R3.anim = []; R3.labels = [];
+  const root = new THREE.Group(); scene.add(root); R3.root = root; R3.anim = []; R3.labels = []; R3.btex = {};
   const layers = spec.layers ? buildLayers(spec, root) : [];
   R3.layers = layers;
   for (const s of spec.tubes || []) { const o = openTube(root, s); if (s.lab) R3.labels.push([s.n, toV(s.lab), o.wall]); }
@@ -114,7 +135,14 @@ function buildScene(spec) {
     if (b.cap !== false && Math.abs(toV(b.at).z) < b.s[2]) { const a = toV(b.at), half = Math.sqrt(Math.max(0, 1 - (a.z / b.s[2]) ** 2));
       const geo = b.hollow ? new THREE.RingGeometry(1 - b.hollow, 1, 56) : new THREE.CircleGeometry(1, 56);
       const cm = new THREE.MeshStandardMaterial({color:b.capCol ?? b.col, roughness:0.7, transparent:!!b.op, opacity:b.op ? Math.min(0.9, b.op + 0.25) : 1, side:THREE.DoubleSide, map:b.tex ? tissueMat(b.tex, [b.s[0] / 3, b.s[1] / 3]).map : null});
-      const c = mk(geo, cm, {n:b.n, t:b.t}); c.scale.set(b.s[0] * half, b.s[1] * half, 1); c.position.set(a.x, a.y, 0.002); c.renderOrder = 4; if (b.rot) c.rotation.z = b.rot; root.add(c); }
+      const c = mk(geo, cm, {n:b.n, t:b.t}); c.scale.set(b.s[0] * half, b.s[1] * half, 1); c.position.set(a.x, a.y, 0.002); c.renderOrder = 4; if (b.rot) c.rotation.z = b.rot; root.add(c);
+      // realistic: a cut vessel shows its wall and the blood streaming through it (red cells tumbling through the cut)
+      const bc = new THREE.Color(b.col); if (REAL() && !b.hollow && !b.op && AL().VESSEL.test(b.n || '') && (bc.r > bc.g * 1.6 || bc.b > bc.r)) {
+        const ven = bc.b > bc.r || /vein|vena|cava|jugular|sinus|basilic|cephalic|saphenous|portal/i.test(b.n), BCv = AL().bloodCanvas(ven);
+        R3.btex = R3.btex || {}; let bt = R3.btex[ven ? 'v' : 'a']; if (!bt) { bt = R3.btex[ven ? 'v' : 'a'] = new THREE.CanvasTexture(BCv.canvas); bt.colorSpace = THREE.SRGBColorSpace; R3.anim.push(() => { if (BCv.draw(S.t)) bt.needsUpdate = true; }); }
+        cm.map = bt; cm.color.set(0xffffff); cm.roughness = 0.25; cm.needsUpdate = true; c.scale.multiplyScalar(0.86);
+        const ring = mk(new THREE.RingGeometry(0.86, 1, 48), new THREE.MeshPhysicalMaterial({color:bc.clone().lerp(new THREE.Color(0xf0d0c8), ven ? 0.25 : 0.45), roughness:0.45, clearcoat:0.5, side:THREE.DoubleSide}), {n:b.n, t:b.t});
+        ring.scale.set(b.s[0] * half, b.s[1] * half, 1); ring.position.set(a.x, a.y, 0.003); ring.renderOrder = c.renderOrder; if (b.rot) ring.rotation.z = b.rot; root.add(ring); } }
     if (b.lab !== false) R3.labels.push([b.n, toV(b.lab || b.at), m]);
   }
   for (const r of spec.rings || []) {  // sphincters and cuffs drawn as rings
@@ -142,6 +170,14 @@ function dmat(k) {
     cuff:new THREE.MeshStandardMaterial({color:0xf0ead8, roughness:1}), syr:new THREE.MeshPhysicalMaterial({color:0xeef6fb, roughness:0.1, transparent:true, opacity:0.35}), flash:new THREE.MeshStandardMaterial({color:0x8a0d12}),
     probe:new THREE.MeshStandardMaterial({color:0x2b3440, roughness:0.5}), scope:new THREE.MeshStandardMaterial({color:0x1d2228, roughness:0.35, metalness:0.4}), urine:new THREE.MeshStandardMaterial({color:0xe8c84a, roughness:0.2}),
     pig:new THREE.MeshPhysicalMaterial({color:0x58b7ff, roughness:0.3, clearcoat:0.8})};
+  if (REAL()) {   // realistic devices: polished steel, frosted polyurethane, clear silicone balloon
+    M.needle = new THREE.MeshPhysicalMaterial({color:0xe6ebf0, metalness:1, roughness:0.12, clearcoat:0.6});
+    M.wire = new THREE.MeshPhysicalMaterial({color:0xc4ccd4, metalness:1, roughness:0.22});
+    M.cath = new THREE.MeshPhysicalMaterial({color:0xf3f0e6, roughness:0.32, clearcoat:1, clearcoatRoughness:0.15, transparent:true, opacity:0.78, sheen:0.5});
+    M.bal = new THREE.MeshPhysicalMaterial({color:0xe6f2ff, roughness:0.05, clearcoat:1, transparent:true, opacity:0.42, metalness:0, ior:1.4, specularIntensity:1});
+    M.scope = new THREE.MeshPhysicalMaterial({color:0x1d2228, roughness:0.25, metalness:0.6, clearcoat:0.8});
+    M.mark = new THREE.MeshStandardMaterial({color:0x20262c, roughness:0.6});
+  }
   Object.assign(DM, M); return DM[k];
 }
 // partial tube along a curve from 0 to p (or from p0 to p)
@@ -167,6 +203,7 @@ function drawDevice(v, spec) {
     const out = P.getPointAt(0); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([out, out.clone().add(V(-1.2, 1.6, 0.4)), out.clone().add(V(-2.8, 2.2, 0.8))]), 16, 0.045, 6), dmat('wire'))); return g; })() : null);
   setPart('dil', v.dil > 0.01 ? partial(P, 0, v.dil, 0.17, dmat('dil')) : null);
   if (v.cath > 0.01) { const g = new THREE.Group(); const t = partial(P, 0, v.cath, spec.catR || 0.16, dmat(spec.catMat || 'cath')); if (t) g.add(t);
+    if (REAL() && v.cath > 0.08) { const L = P.getLength(), r = (spec.catR || 0.16) * 1.04; for (let d = 1; d < L * v.cath - 0.3; d += 1) { const u = d / L, m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d % 5 ? 0.04 : 0.1, 14, 1, true), dmat('mark')); m.quaternion.setFromUnitVectors(V(0, 1, 0), P.getTangentAt(u)); m.position.copy(P.getPointAt(u)); g.add(m); } }   // depth marks every 1 cm, thicker at 5
     if (spec.catCore && v.fill > 0.01) { const c = partial(P, 0, v.cath * Math.min(1, v.fill), (spec.catR || 0.16) * 0.55, new THREE.MeshStandardMaterial({color:spec.catCore, roughness:0.2})); if (c) g.add(c); }
     if (spec.pigtail0 && v.cath > 0.97 && !v.wire) { const e = P.getPointAt(0); const pg = new THREE.Mesh(new THREE.TorusGeometry(0.5, spec.catR || 0.12, 8, 28, Math.PI * 1.8), dmat(spec.catMat || 'pig')); pg.position.copy(e).add(V(-0.3, 0.3, 0)); g.add(pg); }
     if (spec.pigtail && v.cath > 0.97 && !(spec.pigtail0 && v.wire > 0.05)) { const e = P.getPointAt(1); const pg = new THREE.Mesh(new THREE.TorusGeometry(0.55, spec.catR || 0.12, 8, 28, Math.PI * 1.8), dmat(spec.catMat || 'pig')); pg.position.copy(e).add(V(0.35, 0.3, 0)); g.add(pg); }
@@ -218,6 +255,11 @@ function go(i) {
   for (const L of R3.layers) { const on = s.hl && s.hl.includes(L.L.n); const mats = Array.isArray(L.m.material) ? L.m.material : [L.m.material]; mats.forEach(x => x.emissive?.setRGB(on ? 0.18 : 0, on ? 0.16 : 0, on ? 0.05 : 0)); }
   if (s.cam) { st.camFrom = {p:R3.camera.position.clone(), t:R3.controls.target.clone()}; st.camTo = {p:V(...s.cam.pos).sub(V(...s.cam.at)).multiplyScalar(R3.camF || 1).add(V(...s.cam.at)), t:V(...s.cam.at)}; } else st.camTo = null;
 }
+// switch between the simple and realistic look without losing the step
+function relook() {
+  if (!st || !R3) return; for (const k of Object.keys(DM)) delete DM[k];
+  applyLook(); buildScene(st.spec); R3.dev.key = null; st.cur = null; const i = st.i; st.i = -1; go(i);
+}
 function loop(now) {
   if (!st || !st.host.isConnected || !st.pop.classList.contains('on')) { st && (st.raf = 0); return; }
   const dt = Math.min(0.05, (now - (st.last || now)) / 1000) * (st.slow ? 0.35 : 1); st.last = now; S.t += dt;
@@ -251,12 +293,13 @@ export function openCut(k, popup) {
   const host = popup('popK', '🔍 Insertion cutaway: ' + spec.n), pop = host.closest('.pop');
   if (!pop.dataset.moved) { pop.style.maxHeight = (innerHeight - (innerWidth > 640 ? 24 : 16)) + 'px'; pop.style.top = (innerWidth > 640 ? 12 : 8) + 'px'; }
   host.innerHTML = `<div class="cutwrap"><canvas></canvas><div class="cutlab"></div><div class="cuthint small">Drag to turn · pinch or scroll to zoom · tap a layer</div></div>
-    <div class="bar cutnav"><button class="btn sm" data-c="prev">◀ Back</button><span id="cutn" class="small"></span><button class="btn sm go" data-c="next">Next ▶</button><button class="btn sm" data-c="play" aria-pressed="false">⏯ Play all</button><button class="btn sm" data-c="slow" aria-pressed="false">🐢 Slow</button><button class="btn sm" data-c="home">⟲ View</button></div>
+    <div class="bar cutnav"><button class="btn sm" data-c="prev">◀ Back</button><span id="cutn" class="small"></span><button class="btn sm go" data-c="next">Next ▶</button><button class="btn sm" data-c="play" aria-pressed="false">⏯ Play all</button><button class="btn sm" data-c="slow" aria-pressed="false">🐢 Slow</button><button class="btn sm" data-c="home">⟲ View</button><span class="alhost"></span></div>
     <div id="cutdots">${spec.steps.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
     <h3 id="cutt"></h3><div id="cutx"></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
     ${(spec.more || []).map(([h, t]) => `<details class="grp"><summary>${esc(h)}</summary><div class="cutmore">${t.split('\n').map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`)}</div></details>`).join('')}
     <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>`;
-  ensure(host); R3.w = 0; buildScene(spec);
+  ensure(host); R3.w = 0; applyLook(); buildScene(spec);
+  if (AL()) { host.querySelector('.alhost').appendChild(AL().button('btn sm')); }
   st && cancelAnimationFrame(st.raf);
   st = {k, spec, host, pop, i:0, cur:null, play:false, slow:false};
   host.querySelector('.cutnav').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const a = b.dataset.c;
@@ -266,5 +309,6 @@ export function openCut(k, popup) {
     else if (a === 'home') { st.camFrom = {p:R3.camera.position.clone(), t:R3.controls.target.clone()}; st.camTo = {p:V(...R3.home.pos), t:V(...R3.home.at)}; st.t0 = performance.now(); } };
   host.querySelector('#cutdots').onclick = e => { const d = e.target.closest('[data-i]'); if (d) go(+d.dataset.i); };
   go(0); st.raf = requestAnimationFrame(loop);
+  if (AL() && !R3.lookOn) R3.lookOn = AL().on(relook);
 
 }

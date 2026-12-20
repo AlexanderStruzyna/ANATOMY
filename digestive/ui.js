@@ -1,17 +1,17 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=195';
+import * as C from './core.js?v=206';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO} from './parts.js?v=195';
-import {CASES, GROUPS, caseById} from './cases.js?v=195';
-import {TX, DEV} from './tx.js?v=195';
-import {IMG} from './images.js?v=195';
-import {initDevBest} from './devbest.js?v=195';
-import {initTreat} from './treat.js?v=195';
-import {initQuiz} from './quiz.js?v=195';
-import {DEPTH} from './casedepth.js?v=195';
-import {wallPanel, SEG_OF} from './wall.js?v=195';
-import {initTimeline} from './timeline.js?v=195';
+import {INFO} from './parts.js?v=206';
+import {CASES, GROUPS, caseById} from './cases.js?v=206';
+import {TX, DEV} from './tx.js?v=206';
+import {IMG} from './images.js?v=206';
+import {initDevBest} from './devbest.js?v=206';
+import {initTreat} from './treat.js?v=206';
+import {initQuiz} from './quiz.js?v=206';
+import {DEPTH} from './casedepth.js?v=206';
+import {wallPanel, SEG_OF} from './wall.js?v=206';
+import {initTimeline} from './timeline.js?v=206';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -474,7 +474,7 @@ function renderExplore() {
 // ---------------- exam: review and questions ----------------
 function renderExam() {
   const el = $('#p-exam');
-  el.innerHTML = `<h2>Exam</h2><div class="seg" id="exSeg"><button class="btn" data-m="rev" aria-pressed="true">Review</button><button class="btn" data-m="q" aria-pressed="false">Questions</button></div><div id="exRev"></div><div id="exQ" style="display:none"></div>`;
+  el.innerHTML = `<h2>Questions</h2><div class="seg" id="exSeg"><button class="btn" data-m="rev" aria-pressed="true">Review</button><button class="btn" data-m="q" aria-pressed="false">Questions</button></div><div id="exRev"></div><div id="exQ" style="display:none"></div>`;
   $('#exRev').innerHTML = `<p class="small">Quick review of every condition in the simulator: the key findings, tests, management and a pearl. Tap "Open case" to see it on the model.</p>` +
     GROUPS.map(g => `<details class="grp"><summary>${esc(g)}</summary>${CASES.filter(c => c.g === g).map(c => `<div class="rev"><h4>${esc(c.n)}</h4><p class="small">${esc(c.sum)}</p><p><b>Look for:</b> ${esc(c.find.slice(0, 3).join('; '))}</p><p><b>Tests:</b> ${esc(c.dx.join('; '))}</p><p><b>Treat:</b> ${esc(c.mgmt.join('; '))}</p><div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div><button class="btn sm" data-c="${c.id}">Open case</button></div>`).join('')}</details>`).join('');
   $('#exRev').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { loadCase(b.dataset.c); selTab('cases'); });
@@ -509,6 +509,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=195').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=206').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
