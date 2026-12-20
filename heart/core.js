@@ -185,6 +185,7 @@ export async function init(stage, onProgress) {
   envTex = envMap(); scene.environment = envTex;
   camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
   controls = new OrbitControls(camera, renderer.domElement);
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 7; controls.maxDistance = 120; controls.rotateSpeed = 0.8;
   scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a1d1b, 0.55));
   dirL = new THREE.DirectionalLight(0xfff1e6, 1.6); scene.add(dirL); scene.add(dirL.target);

@@ -143,6 +143,7 @@ export function init(el) {
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
   camera = new THREE.PerspectiveCamera(32, 1, 0.3, 2000); camera.position.set(0, 95, 330);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.12;
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 3; controls.maxDistance = 700; controls.zoomToCursor = true;
   controls.screenSpacePanning = true; controls.enablePan = true; controls.panSpeed = 1.1; controls.zoomSpeed = 1.2;   // zoom toward the pointer; right-drag or two fingers to move
   // studio-like environment for soft reflections on the wet vessel walls: a dark dome with three soft boxes

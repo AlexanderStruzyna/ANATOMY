@@ -169,6 +169,7 @@ export function build(canvas) {
   scene.background = new THREE.Color(0x0e1217);
   camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
   controls = new OrbitControls(camera, canvas);
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:redraw};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = 2.5; controls.maxDistance = 600;
   controls.zoomToCursor = true; controls.screenSpacePanning = true; controls.enablePan = true; controls.panSpeed = 1.1;   // zoom toward the pointer; right-drag or two fingers to move
   controls.addEventListener('change', redraw);
