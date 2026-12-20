@@ -5,7 +5,7 @@
 // Study mode: instant feedback with the rationale and why the chosen option is wrong. Exam mode: no feedback until the
 // end, optional timer. Score by topic, retry missed, review weak topics, and progress remembered on this device.
 // Correct answers are dealt round-robin across A–D so every letter is used equally.
-// Script tag: <script src="examx.js?v=161" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
+// Script tag: <script src="examx.js?v=175" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
 //   banks: comma list of url:format. Formats: arr [t,q,[c,w,w,w],why,{i:why}] (export BANK); qb {t,q,a,why} (export QB);
 //   msk {tr,r,q,a:[c,why],w:[[o,why]]} (export BANK); ns [t,q,c,[[w,why]],why] (export BANK, export TOPICS);
 //   @brain = the brain simulator's globals QB and CASES2.  pane: CSS selector of an existing quiz pane to add a launcher to.
@@ -19,6 +19,7 @@
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const L = 'ABCD';
+  const PROG = new URL('../progress.html', location.href).href;   // every simulator sits one folder below the home page
 
   // ---------- question pool ----------
   // unified question: {id, t: topic, q, o: [correct, ...wrong], why, ww: {index in o: why wrong}, img: {src, cap, credit}, from}
@@ -107,6 +108,7 @@
       // keep the parts drill from swamping the clinical questions
       all.push(...shuf(parts).slice(0, Math.max(60, Math.round(all.length * 0.6))));
       const seen = new Set(); POOL = all.filter(q => { const k = q.q.toLowerCase().replace(/\W+/g, '') + '|' + q.o[0].toLowerCase(); if (seen.has(k) || q.o.some(x => !x)) return false; seen.add(k); return true; });
+      try { backfill(POOL); } catch (_) {}
       return POOL;
     })();
     return loading;
@@ -118,7 +120,27 @@
   ST.s = ST.s || {}; ST.h = ST.h || [];
   const saveST = () => { try { localStorage.setItem(SK, JSON.stringify(ST)); } catch (_) {} };
   const stat = id => ST.s[id] || [0, 0, 0];   // seen, wrong, wrong last time
-  const record = (q, ok) => { const s = stat(q.id); ST.s[q.id] = [s[0] + 1, s[1] + (ok ? 0 : 1), ok ? 0 : 1]; };
+  const record = (q, ok) => { const s = stat(q.id); ST.s[q.id] = [s[0] + 1, s[1] + (ok ? 0 : 1), ok ? 0 : 1]; (ST.m = ST.m || {})[q.id] = q.t; srs(q, ok); };
+  // Shared across every simulator (../progress.html reads it): topic of each answered question (ST.m above) and a
+  // spaced-review deck of missed questions, stored whole so the progress page can ask them without loading this
+  // simulator. A miss goes in at box 0 (due now); each later right answer moves it up a box (due again in 1, 3, 7,
+  // 16 days); right in box 4 and it is learnt and leaves the deck.
+  const SRK = 'examx:srs', GAP = [0, 1, 3, 7, 16];
+  function srs(q, ok) {
+    let D; try { D = JSON.parse(localStorage.getItem(SRK) || '{}') || {}; } catch (_) { D = {}; }
+    const k = SIM + '|' + q.id, e = D[k], day = 864e5;
+    if (!ok) D[k] = {s: SIM, n: NAME, t: q.t, q: q.q, o: q.o, w: q.ww, y: q.why, i: q.img && q.img.src ? new URL(q.img.src, location.href).href.replace(new URL('../', location.href).href, '') : '', b: 0, d: Date.now(), m: (e ? e.m : 0) + 1};
+    else if (e) { if (e.b >= GAP.length - 1) delete D[k]; else { e.b++; e.d = Date.now() + GAP[e.b] * day; } }
+    else return;
+    const ks = Object.keys(D); if (ks.length > 700) ks.sort((a, b) => (D[b].b - D[a].b) || (D[a].d - D[b].d)).slice(0, ks.length - 700).forEach(x => delete D[x]);
+    try { localStorage.setItem(SRK, JSON.stringify(D)); } catch (_) {}
+  }
+  // answers from before the progress page existed have no topic yet: fill them in once the pool is loaded
+  function backfill(pool) {
+    const m = ST.m = ST.m || {}; let n = 0;
+    for (const q of pool) if (ST.s[q.id] && !m[q.id]) { m[q.id] = q.t; n++; if (ST.s[q.id][2]) srs(q, false); }
+    if (n) saveST();
+  }
   const topicPct = (pool, t) => { let n = 0, c = 0; for (const q of pool) if (q.t === t) { const s = stat(q.id); if (s[0]) { n++; if (!s[2]) c++; } } return n ? Math.round(100 * c / n) : null; };
 
   // ---------- UI ----------
@@ -210,6 +232,7 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 <div class="chips" style="margin-bottom:4px"><button class="chip" data-all="1">All clinical topics</button><button class="chip" data-all="0">None</button>${parts.length ? '<button class="chip" data-all="p">Add organ parts drills</button>' : ''}</div>
 <div class="tps">${topics.filter(t => !t.startsWith('Organ parts')).map(row).join('')}${parts.length ? `<details style="margin-top:6px"><summary class="muted" style="cursor:pointer">Organ parts drills (${parts.length} organs)</summary>${parts.map(row).join('')}</details>` : ''}</div>
 <button class="go">Start</button>
+<a class="sec" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="${PROG}">📈 My progress across every simulator: weak topics and spaced review</a>
 <p class="muted">Correct answers are spread evenly across A–D. Progress is kept on this device only. ${ST.h.length ? '<button class="chip" data-reset="1" style="margin-left:4px">Reset my progress</button>' : ''}</p>`;
     const go = bd.querySelector('.go');
     const count = () => { const qs = pick(pool); go.disabled = !qs.length; go.textContent = qs.length ? `Start ${Math.min(qs.length, opt.n || qs.length)} questions` : 'No questions match: choose more topics or another set'; };
@@ -366,6 +389,21 @@ ${missed.length ? `<h4>Review what you missed</h4>${missed.map(([it, a]) => `<di
       b.onclick = () => open(); p.prepend(b); } };
     put(); new MutationObserver(() => { clearTimeout(put._t); put._t = setTimeout(put, 120); }).observe(document.body, {childList: true, subtree: true});
   }
+
+  // opened from the progress page: ?exam=1 opens the exam, &extopic=<topic> picks that topic, &exdeck=missed|weak|new
+  try {
+    const u = new URLSearchParams(location.search);
+    if (u.get('exam')) {
+      const t = u.get('extopic'), d = u.get('exdeck');
+      if (t) opt.topics = [t]; if (d && DECKS.some(x => x[0] === d)) opt.deck = d; else if (t) opt.deck = 'all';
+      const go = () => setTimeout(open, 1200);
+      if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    } else if (Object.keys(ST.s).some(id => !(ST.m || {})[id])) {
+      // older answers without a topic: load the pool quietly once the simulator has settled
+      const lazy = () => setTimeout(() => { (window.requestIdleCallback || (f => f()))(() => load()); }, 9000);
+      if (document.readyState === 'complete') lazy(); else addEventListener('load', lazy);
+    }
+  } catch (_) {}
 
   window.ExamX = {open, load, pool: () => POOL};
 })();

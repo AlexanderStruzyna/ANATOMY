@@ -1,17 +1,17 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=62';
+import * as C from './core.js?v=175';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO} from './parts.js?v=61';
-import {CASES, GROUPS, caseById} from './cases.js?v=61';
-import {TX, DEV} from './tx.js?v=61';
-import {IMG} from './images.js?v=61';
-import {initDevBest} from './devbest.js?v=61';
-import {initTreat} from './treat.js?v=61';
-import {initQuiz} from './quiz.js?v=61';
-import {DEPTH} from './casedepth.js?v=61';
-import {wallPanel, SEG_OF} from './wall.js?v=61';
-import {initTimeline} from './timeline.js?v=61';
+import {INFO} from './parts.js?v=175';
+import {CASES, GROUPS, caseById} from './cases.js?v=175';
+import {TX, DEV} from './tx.js?v=175';
+import {IMG} from './images.js?v=175';
+import {initDevBest} from './devbest.js?v=175';
+import {initTreat} from './treat.js?v=175';
+import {initQuiz} from './quiz.js?v=175';
+import {DEPTH} from './casedepth.js?v=175';
+import {wallPanel, SEG_OF} from './wall.js?v=175';
+import {initTimeline} from './timeline.js?v=175';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -307,7 +307,10 @@ function drawMon() {
 }
 
 // ---------------- cases ----------------
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opts = {}) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   UI.tlStop?.(); const c = id ? caseById(id) : null; UI.caseId = c?.id || null; UI.case = c;
   C.clearLesions(); C.clearDevices(); C.resetOrgans(); fxTw++; ascTw++; for (const k in orgTw) orgTw[k]++; C.setFx(c?.fx || []); S.jet = null; C.stopBolus();
   for (const [k, vals] of Object.entries(c?.org || {})) C.setOrgan(k, vals);
@@ -506,6 +509,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=61').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=175').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

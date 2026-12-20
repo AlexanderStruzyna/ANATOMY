@@ -170,6 +170,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const cam = e.target.closest('.cam');
     if (cam) { e.preventDefault(); const d = cam.closest('details'); try { window.OrganPartsFocus(d.dataset.o || cur, d.dataset.p); } catch (_) {} return; }
     const sd = e.target.closest('summary'); const det = sd?.parentElement;
+    // opening a part lights it up on the 3D model (physiology topics have no single part to show)
+    if (det && !det.open && window.OrganPartsFocus) { const o = det.dataset.o || cur; if (o && (D()[o] || {}).kind !== 'phys') setTimeout(() => { try { window.OrganPartsFocus(o, det.dataset.p, {auto: true}); } catch (_) {} }, 0); }
     if (det && det.dataset.o && mode === 'search' && e.detail === 2) { q.value = ''; organ(det.dataset.o, det.dataset.p); }
   });
   bd.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('org')) organ(e.target.dataset.o); });
@@ -177,7 +179,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   back.onclick = () => { q.value = ''; deck = []; fcb.classList.remove('on'); if (mode === 'flash' || mode === 'search') { cur ? organ(cur) : list(); } else list(); };
   fcb.onclick = () => { if (mode === 'flash') { fcb.classList.remove('on'); deck = []; cur ? organ(cur) : list(); } else { fcb.classList.add('on'); q.value = ''; deck = []; flash(); } };
   P.querySelector('.min').onclick = () => P.classList.remove('on');
-  btn.onclick = () => { if (btn._moved) { btn._moved = false; return; } if (P.classList.contains('on')) { P.classList.remove('on'); return; } if (mode === 'list' || !cur) list(); show(); };
+  P.querySelector('.hd').addEventListener('click', () => P.classList.remove('pfpeek'));   // a phone strip lowered by partfocus.js grows back
+  btn.onclick = () => { P.classList.remove('pfpeek'); if (btn._moved) { btn._moved = false; return; } if (P.classList.contains('on')) { P.classList.remove('on'); return; } if (mode === 'list' || !cur) list(); show(); };
 
   // the button can be dragged out of the way (position remembered per simulator)
   const BK = 'opbtn:' + here;
