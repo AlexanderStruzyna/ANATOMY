@@ -1,7 +1,7 @@
 import * as C from './core.js?v=41';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=41';
-import {buildIndex, search, esc, highlight} from './search.js?v=44';
+import {buildIndex, search, esc, highlight} from './search.js?v=46';
 import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=41';
 import {INFO, infoFor} from './anatomy.js?v=41';
 import {describe, story, viewsFor} from './views.js?v=41';
@@ -14,7 +14,7 @@ import {OIPIC} from './oipics.js?v=41';
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=43';
+import {initBuilder} from './builder.js?v=45';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};

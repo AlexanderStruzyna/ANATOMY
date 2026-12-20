@@ -30,6 +30,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #oppanel .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 14px;-webkit-overflow-scrolling:touch}
 #oppanel .org{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
 #oppanel .org:hover,#oppanel .org:focus{background:#162733;border-color:#2a4556;outline:none}
+#oppanel .org .ph{display:flex;align-items:center;justify-content:center;font-size:26px}
 #oppanel .org img,#oppanel .org .ph{width:54px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:#1a2a35}
 #oppanel .org small,#oppanel .muted{color:#9fb3c2;font-size:12.5px}
 #oppanel .sum{margin:4px 0 10px;color:#cfdbe4}
@@ -47,6 +48,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #oppanel .pc{padding:0 10px 10px 26px}
 #oppanel .pc p{margin:5px 0}
 #oppanel .pc .k{color:#7fd6e8;font-weight:600}
+#oppanel .pc .nv{background:#10261e;border-left:3px solid #3fc78a;padding:5px 8px;border-radius:4px}
 #oppanel .pc .cl{background:#2a1c14;border-left:3px solid #f0a050;padding:5px 8px;border-radius:4px}
 #oppanel .pc img{display:block;max-width:100%;max-height:240px;border-radius:8px;margin:6px 0 2px;cursor:zoom-in;background:#1a2a35}
 #oppanel .pc a,#oppanel figcaption a,#opzoom a{color:#8fd3ff}
@@ -66,10 +68,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const btn = document.createElement('button'); btn.id = 'opbtn'; btn.type = 'button';
-  btn.title = 'Break each organ into its parts, layers, tissue and cells, with real images'; btn.textContent = '🔬 Parts';
+  btn.title = 'Every organ broken into parts, layers and cells, plus how it all works, with real images'; btn.textContent = '🔬 Anatomy';
   const P = document.createElement('div'); P.id = 'oppanel'; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'Organ components');
-  P.innerHTML = `<div class="hd"><button class="back" title="All organs" aria-label="All organs">◀</button><b>Organ components</b><button class="min" title="Hide" aria-label="Hide">✕</button></div>
-<div class="tb"><input type="search" placeholder="Search every part, layer and cell…" aria-label="Search components"><button class="fcb" title="Test yourself on the parts">🃏 Flashcards</button></div>
+  P.innerHTML = `<div class="hd"><button class="back" title="All organs" aria-label="All organs">◀</button><b>Anatomy and physiology</b><button class="min" title="Hide" aria-label="Hide">✕</button></div>
+<div class="tb"><input type="search" placeholder="Search every part, cell, process and number…" aria-label="Search components"><button class="fcb" title="Test yourself on the parts">🃏 Flashcards</button></div>
 <div class="bd" tabindex="-1"></div><div class="grip" aria-hidden="true"></div>`;
   const Z = document.createElement('div'); Z.id = 'opzoom'; Z.innerHTML = '<img alt=""><div class="cap"></div>';
   const bd = P.querySelector('.bd'), q = P.querySelector('input'), title = P.querySelector('.hd b'), back = P.querySelector('.back'), fcb = P.querySelector('.fcb');
@@ -77,7 +79,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
 
   // ---------- images ----------
-  const imgOf = key => { if (!key) return null; const r = IM()[key]; return r ? {src: r[0].includes('/') ? r[0] : 'img/parts/' + r[0], t: r[1], u: r[2], c: r[3]} : null; };
+  const imgOf = key => { if (!key) return null; const A = window.PARTS_ALIAS || {}; const r = IM()[key] || IM()[A[key]]; return r ? {src: r[0].includes('/') ? r[0] : 'img/parts/' + r[0], t: r[1], u: r[2], c: r[3]} : null; };
   const credit = im => /^File:/.test(im.t) ? `<a href="https://commons.wikimedia.org/wiki/${encodeURIComponent(im.t.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikimedia Commons</a>`
     : im.u ? `<a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.t)}</a>` : esc(im.t);
   const imgTag = (im, alt) => `<img loading="lazy" src="${esc(im.src)}" alt="${esc(alt)}" data-z="${esc(im.src)}" data-t="${esc(im.t)}" data-u="${esc(im.u || '')}" data-n="${esc(alt)}">`;
@@ -94,20 +96,23 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   const partKey = (o, n) => slug(o + ' ' + n);
   const show = () => { P.classList.add('on'); place(); };
   function list() {
-    mode = 'list'; cur = null; title.textContent = 'Organ components'; back.style.visibility = 'hidden';
+    mode = 'list'; cur = null; title.textContent = 'Anatomy and physiology'; back.style.visibility = 'hidden';
     const d = D(), names = Object.keys(d);
     if (!names.length) { bd.innerHTML = '<p class="muted">No organ breakdowns for this simulator yet.</p>'; return; }
     const n = names.reduce((a, k) => a + d[k].groups.reduce((b, g) => b + g[1].length, 0), 0);
-    bd.innerHTML = `<p class="muted">${names.length} organs broken into ${n} parts. Tap an organ, then any part. Images are real specimens, micrographs and scans.</p>` +
-      names.map(k => { const o = d[k], im = imgOf(slug(k + ' pic 0')) || firstImg(k, o), c = o.groups.reduce((b, g) => b + g[1].length, 0);
-        return `<div class="org" tabindex="0" data-o="${esc(k)}">${im ? `<img loading="lazy" src="${esc(im.src)}" alt="">` : '<span class="ph"></span>'}<span><b>${esc(k)}</b><br><small>${c} parts · ${esc(o.groups.map(g => g[0]).join(', '))}</small></span></div>`; }).join('');
+    const row = k => { const o = d[k], im = imgOf(slug(k + ' pic 0')) || firstImg(k, o), c = o.groups.reduce((b, g) => b + g[1].length, 0);
+        return `<div class="org" tabindex="0" data-o="${esc(k)}">${im ? `<img loading="lazy" src="${esc(im.src)}" alt="">` : `<span class="ph">${o.kind === 'phys' ? '⚙️' : '🔬'}</span>`}<span><b>${esc(k)}</b><br><small>${c} parts · ${esc(o.groups.map(g => g[0]).join(', '))}</small></span></div>`; };
+    const ana = names.filter(k => d[k].kind !== 'phys'), phy = names.filter(k => d[k].kind === 'phys');
+    bd.innerHTML = `<p class="muted">${ana.length} organs and systems, ${phy.length} physiology topics, ${n} parts in all. Tap a topic, then any part. Images are real specimens, micrographs and scans.</p>` +
+      (phy.length ? '<h4>Anatomy: parts, layers, cells</h4>' : '') + ana.map(row).join('') +
+      (phy.length ? '<h4>Physiology: how it works</h4>' + phy.map(row).join('') : '');
     bd.scrollTop = 0;
   }
   function partHTML(o, p, hl) {
     const [n, d, f, c] = p, im = imgOf(partKey(o, n));
     const h = s => hl ? esc(s).replace(hl, m => `<span class="hit">${m}</span>`) : esc(s);
     return `<details data-p="${esc(n)}"><summary><span>${h(n)}</span>${window.OrganPartsFocus ? '<span class="cam" title="Show on the model">🎯</span>' : ''}</summary><div class="pc">` +
-      (d ? `<p>${h(d)}</p>` : '') + (f ? `<p><span class="k">Does:</span> ${h(f)}</p>` : '') + (c ? `<p class="cl"><span class="k">Clinical:</span> ${h(c)}</p>` : '') +
+      (d ? `<p>${h(d)}</p>` : '') + (f ? `<p><span class="k">Does:</span> ${h(f)}</p>` : '') + (p[5] ? `<p class="nv"><span class="k">Numbers:</span> ${h(p[5])}</p>` : '') + (c ? `<p class="cl"><span class="k">Clinical:</span> ${h(c)}</p>` : '') +
       (im ? imgTag(im, im.c || n) + `<div class="muted">${im.c ? esc(im.c) + ' · ' : 'Real image · '}${credit(im)}</div>` : '') + '</div></details>';
   }
   function organ(name, open) {
@@ -128,10 +133,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     let out = [], close = false;
     if (window.SMARTFIND) {   // forgiving: typos, partial words, synonyms, abbreviations; best matches first
       const all = []; for (const [o, od] of Object.entries(D())) for (const [g, ps] of od.groups) for (const p of ps) all.push([o, g, p]);
-      out = SMARTFIND.rank(s, all, ([o, g, p]) => g + ' ' + p.slice(1, 4).join(' '), ([o, , p]) => p[0] + ' ' + o + ' ' + ((D()[o] || {}).aka || []).join(' ')); close = out.partial || out.fuzzy;
+      out = SMARTFIND.rank(s, all, ([o, g, p]) => g + ' ' + p.slice(1, 4).join(' ') + ' ' + (p[5] || ''), ([o, , p]) => p[0] + ' ' + o + ' ' + ((D()[o] || {}).aka || []).join(' ')); close = out.partial || out.fuzzy;
     } else {
       for (const [o, od] of Object.entries(D())) for (const [g, ps] of od.groups) for (const p of ps) {
-        const txt = (o + ' ' + g + ' ' + p.slice(0, 4).join(' ')).toLowerCase();
+        const txt = (o + ' ' + g + ' ' + p.slice(0, 4).join(' ') + ' ' + (p[5] || '') + ' ' + (D()[o].aka || []).join(' ')).toLowerCase();
         if (words.every(w => txt.includes(w))) out.push([o, g, p, words.every(w => p[0].toLowerCase().includes(w) || o.toLowerCase().includes(w)) ? 0 : 1]);
       }
       out.sort((a, b) => a[3] - b[3]);
