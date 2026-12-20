@@ -4,7 +4,7 @@ import * as C from './core.js?v=62';
 import * as FX from './fx.js?v=61';
 import {STRUCT} from './struct.js?v=61';
 import {LIGS, NVS} from './fx.js?v=61';
-import {moreRegions, EXTRA} from './regmore.js?v=1';
+import {moreRegions, EXTRA} from './regmore.js?v=2';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

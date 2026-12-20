@@ -355,7 +355,7 @@ export function moreRegions({C, V}) {
     ['Ligaments', ['ATFL', 'CFL', 'PTFL', 'DELT', 'SYND', 'PITFL', 'SPRING', 'BIFUR', 'long plantar ligament', 'CAPTAL']],
     ['Tunnels and tendons', ['TARSRET', 'PERRET', 'calcaneal tendon', 'tibialis posterior', 'flexor hallucis longus', 'flexor digitorum longus', 'fibularis longus', 'fibularis brevis']],
     ['Nerves and vessels', ['n_tib', 'a_pta', 'n_sur', 'RETROCB']]],
-    views:[['Outer side', {dir:[-1, 0.15, 0.3]}], ['Inner side', {dir:[1, 0.15, 0.2]}], ['Back', {dir:[0, 0.2, -1]}], ['From above', {dir:[0, 1, 0.2], hide:/tibia|fibula/}], ['With ligaments', {depth:'deep'}], ['Tarsal tunnel', {depth:'muscle', dir:[1, 0.1, -0.15]}], ['Bones apart', {explode:0.9}]],
+    views:[['Outer side', {dir:[-1, 0.15, 0.3]}], ['Inner side', {dir:[1, 0.15, 0.2]}], ['Back', {dir:[0, 0.2, -1]}], ['From above', {dir:[0, 1, 0.2], hide:/tibia|fibula/}], ['With ligaments', {depth:'deep'}], ['Tarsal tunnel', {depth:'muscle', dir:[1, 0.1, -0.15], d:1.7}], ['Bones apart', {explode:0.9}]],
     tour:[
       {t:'Talus: no muscles attach', x:'The talus carries the whole body weight from the tibia to the foot, mostly covered in cartilage and with no muscle attachments. Its blood supply enters the neck and runs backward, so talar neck fractures (aviator, hard braking) risk avascular necrosis of the body (Hawkins classification).', v:3, hi:['talus']},
       {t:'Calcaneus', x:'The biggest tarsal bone. A fall from height drives the talus into it: a burst calcaneal fracture flattens Bohler angle. 10% have a lumbar spine fracture too: always look up the chain. The sustentaculum tali on its inner side holds up the talus.', v:0, hi:['calcaneus']},
