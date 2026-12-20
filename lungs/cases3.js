@@ -49,7 +49,7 @@ export const MORE3 = [
 {id:'copd-pna', view:'right', grp:'Obstructive', t:'COPD with pneumonia and sepsis', sum:'76-year-old with GOLD 3 COPD, on home inhalers. Three days of fever, rigors and rusty sputum. Breathless at rest, not drowsy.',
   exam:['T 38.9 °C, RR 30, HR 116, BP 96/58, SpO2 85% on room air', 'Wheeze everywhere plus bronchial breathing at the right base', 'Uses accessory muscles'],
   cxr:'Hyperinflated lungs with right lower lobe consolidation and air bronchograms.',
-  labs:'ABG on room air: pH 7.33, PaCO2 52, PaO2 50, HCO3 29. WBC 18, CRP 240, lactate 2.9, urea 11.',
+  labs:'ABG on room air: pH 7.33, PaCO2 52, PaO2 50, HCO3 29. WBC 18, CRP 240, lactate 2.9, BUN 31.',
   pat:{age:76, R:11, Rexp:16, C:0.085, vq:0.3, alveolarDead:0.12, HCO3:29, co2set:50, co2gain:0.45, drive:1.45, hypoxicDrive:true, wheeze:0.5, secretions:0.5, shunt:0.2, temp:38.9, HR0:110, MAP0:70, preload:0.55, lact:2.9}, start:{},
   vs:{emph:0.7, hyp:0.6, spasm:0.35, acc:0.6, cons:[0, 0, 0.85, 0, 0], posture:'upright'},
   dx:{copd:true, bronchospasm:true, infection:true, pna:RLL, badSide:0, sepsis:true}, img:'pneumonia',

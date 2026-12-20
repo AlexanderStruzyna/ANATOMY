@@ -451,7 +451,7 @@ export const CASES = [
     pearl:'Never let the patient sit up or stand suddenly: "empty ventricle" cardiac arrest.',
     tx:{steps:[['epiIM'], ['legs'], ['fluids'], ['oxy'], ['epiInf']], harm:{sitUp:'Sitting up in anaphylactic shock can cause cardiac arrest (empty heart).'}}},
   {id:'htn', g:'Shock states', n:'Hypertensive emergency', sum:'BP 236/138 with headache, confusion and papilledema.',
-    story:'46-year-old man who ran out of his medicines. Headache, vomiting, confusion. BP 236/138. Papilledema, creatinine 260, troponin normal.',
+    story:'46-year-old man who ran out of his medicines. Headache, vomiting, confusion. BP 236/138. Papilledema, creatinine 2.9 mg/dL, troponin normal.',
     v:v({hr:96, sbp:236, dbp:138, lac:1.4, uop:30}), g2:{hr:84, sbp:170, dbp:100},
     glob:{constrict:0.8},
     view:'body', hl:[],
