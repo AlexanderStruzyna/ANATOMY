@@ -2,7 +2,7 @@
 // clinical tab to the same condition in the other simulators: a DKA case opens its labs in the blood simulator and the
 // endocrine and kidney versions, a sepsis case its lactate and clotting in blood, its lungs and its shock physiology.
 // Load after caseindex.js (every simulator's [id, name], built by tools/crosslink/build-index.js):
-//   <script src="../caseindex.js?v=1" defer></script><script src="../crosslink.js?v=1" data-sim="heart" defer></script>
+//   <script src="../caseindex.js?v=190" defer></script><script src="../crosslink.js?v=190" data-sim="heart" defer></script>
 // Each simulator calls window.CrossSim.open(caseId) when a case loads (its loadCase / setCase / openScenario).
 // Links are found by condition: each CONCEPT is a pattern matched against case names in every simulator; two cases that
 // share a concept are linked, best first (most shared concepts), at most 2 per simulator and 8 in all.

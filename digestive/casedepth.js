@@ -1,6 +1,6 @@
-import {MORE_DEPTH} from './cases2.js?v=175';
-import {MORE3_DEPTH} from './cases3.js?v=175';
-import {MORE4_DEPTH} from './cases4.js?v=175';
+import {MORE_DEPTH} from './cases2.js?v=190';
+import {MORE3_DEPTH} from './cases3.js?v=190';
+import {MORE4_DEPTH} from './cases4.js?v=190';
 // Mechanism (pathophysiology) and the guideline or trial sources each case was checked against.
 export const DEPTH = {
   pud:{p:'Acid and pepsin digest mucosa where defenses fail. H. pylori (antral gastritis, more gastrin, more acid into the bulb) and NSAIDs (block COX-1, so less prostaglandin, mucus, bicarbonate and blood flow) are the two big causes. A posterior bulb ulcer erodes into the gastroduodenal artery, a large branch of the common hepatic artery, so bleeding can be brisk. Blood in the gut is digested and absorbed as protein, so the BUN rises out of proportion to the creatinine.',

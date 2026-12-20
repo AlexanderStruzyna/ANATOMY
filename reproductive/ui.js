@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=177';
+import * as C from './core.js?v=190';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=177';
-import {CASES, GROUPS, caseById} from './cases.js?v=177';
-import {EXAMS, REVIEW} from './exam.js?v=177';
-import {QB} from './qbank.js?v=177';
-import {IMG, IMGP} from './images.js?v=177';
-import {initTreat} from './treat.js?v=177';
-import {initLearn} from './learn.js?v=177';
-import * as PGX from './pregui.js?v=177';
+import {INFO, keyFor} from './info.js?v=190';
+import {CASES, GROUPS, caseById} from './cases.js?v=190';
+import {EXAMS, REVIEW} from './exam.js?v=190';
+import {QB} from './qbank.js?v=190';
+import {IMG, IMGP} from './images.js?v=190';
+import {initTreat} from './treat.js?v=190';
+import {initLearn} from './learn.js?v=190';
+import * as PGX from './pregui.js?v=190';
 import './travel.js?v=18';
-import * as LAB from './labour.js?v=177';
-import * as TLM from './timeline.js?v=177';
+import * as LAB from './labour.js?v=190';
+import * as TLM from './timeline.js?v=190';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -418,7 +418,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=177').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=190').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
