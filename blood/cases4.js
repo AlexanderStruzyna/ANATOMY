@@ -44,7 +44,7 @@
 
   // ---------- ward and ICU chemistry ----------
   add('Ward and ICU chemistry', {id: 'diuretic_k', n: 'Potassium 2.5 and weak legs on a water tablet', sex: 'F', age: 72,
-    story: 'A 72-year-old woman on bendroflumethiazide and a new loop diuretic for swollen ankles has muscle cramps, weakness and palpitations. She has been eating little.',
+    story: 'A 72-year-old woman (retired professor) on bendroflumethiazide and a new loop diuretic for swollen ankles has muscle cramps, weakness and palpitations. She has been eating little.',
     L: {na: 133, k: 2.5, cl: 92, hco3: 33, bun: 24, cr: 1.1, mg: 1.4, glu: 104, ph: 7.50, pco2: 44, uk: 40, ucl: 60},
     man: ['rbc'], ctx: {age: 72},
     find: ['Low potassium with a high bicarbonate: a contraction alkalosis', 'Urine potassium is high: the kidney is losing it, not the gut', 'Low magnesium as well: without magnesium the kidney keeps wasting potassium', 'Raised BUN to creatinine ratio: a little dry'],
@@ -54,7 +54,7 @@
     next: [['Now', 'ECG: U waves, flat T waves, long QT; monitor if below 2.5 or any arrhythmia.'], ['Hours', 'Replace magnesium first or alongside; potassium by mouth if she can swallow, IV no faster than 10 mmol/h on a ward.'], ['Days', 'Review the diuretic dose; a potassium-sparing diuretic may be added.']]});
 
   add('Ward and ICU chemistry', {id: 'conn', n: 'Hypertension on four drugs and a low potassium', sex: 'M', age: 46,
-    story: 'A 46-year-old man has blood pressure of 168/104 despite four medicines. He gets cramps. He has never been on a diuretic.',
+    story: 'A 46-year-old man (piano teacher) has blood pressure of 168/104 despite four medicines. He gets cramps. He has never been on a diuretic.',
     L: {na: 144, k: 3.0, cl: 101, hco3: 30, bun: 14, cr: 0.9, mg: 1.9, glu: 96, uk: 45},
     man: ['rbc'], ctx: {},
     find: ['Low potassium with a high bicarbonate and a high-normal sodium, without a diuretic', 'Urine potassium high: the kidney is wasting it', 'Resistant hypertension at a young age'],
@@ -63,10 +63,10 @@
     tx: ['kcl', 'spiro', 'genetic'], bad: ['furos', 'thiazide'], smear: 'normo',
     next: [['Now', 'Aldosterone and renin (ratio) in the morning, after correcting potassium.'], ['Weeks', 'Confirm with saline suppression, then CT and adrenal vein sampling to find a one-sided adenoma.'], ['Months', 'Laparoscopic adrenalectomy cures or improves blood pressure in most one-sided cases; otherwise lifelong spironolactone.']]});
 
-  add('Ward and ICU chemistry', {id: 'k_raas', n: 'Potassium 6.6 after a tummy bug, on heart failure tablets', sex: 'M', age: 78,
-    story: 'A 78-year-old man with heart failure and kidney disease takes ramipril and spironolactone. Two days of diarrhoea and he kept taking everything. He feels weak; the ECG shows peaked T waves.',
+  add('Ward and ICU chemistry', {id: 'k_raas', n: 'Potassium 6.6 after a tummy bug, on heart failure tablets', sex: 'M', age: 86,
+    story: 'An 86-year-old man (retired bank manager) with heart failure and kidney disease takes ramipril and spironolactone. Two days of diarrhoea and he kept taking everything. He feels weak; the ECG shows peaked T waves.',
     L: {na: 134, k: 6.6, cl: 106, hco3: 18, bun: 58, cr: 2.9, glu: 120, ph: 7.30, pco2: 36},
-    man: ['rbc'], ctx: {age: 78},
+    man: ['rbc'], ctx: {age:86},
     find: ['Potassium 6.6 with ECG changes: treat now', 'Creatinine up from a baseline of 1.6: acute kidney injury on chronic kidney disease', 'Mild acidosis adds to the potassium shift out of cells'],
     dx: 'Hyperkalaemia from ACE inhibitor plus aldosterone blocker during dehydration (a "sick day" AKI).',
     why: 'The ACE inhibitor lowers aldosterone, spironolactone blocks what is left, and the dehydrated kidney filters less: potassium has no way out. The efferent arteriole, relaxed by the ACE inhibitor, can no longer hold up filtration when blood volume falls.',
@@ -74,7 +74,7 @@
     next: [['Minutes', 'Calcium gluconate protects the heart; insulin with dextrose and nebulised salbutamol shift potassium into cells.'], ['Hours', 'Fluids restore filtration; a binder removes potassium. Dialysis if it will not come down or he stops passing urine.'], ['Later', 'Restart at lower doses; teach sick-day rules.']]});
 
   add('Ward and ICU chemistry', {id: 'dka_eu', n: 'Ketoacidosis with a glucose of 180', sex: 'F', age: 54,
-    story: 'A 54-year-old woman with type 2 diabetes on empagliflozin had a laparoscopic cholecystectomy two days ago and has barely eaten. She is vomiting and breathing deeply.',
+    story: 'A 54-year-old woman (court clerk) with type 2 diabetes on empagliflozin had a laparoscopic cholecystectomy two days ago and has barely eaten. She is vomiting and breathing deeply.',
     L: {na: 137, k: 4.9, cl: 104, hco3: 9, bun: 20, cr: 1.0, glu: 180, bhb: 5.8, ph: 7.14, pco2: 24, lac: 1.4, osm: 292},
     man: ['rbc'], ctx: {},
     find: ['Anion gap 24 with high ketones: ketoacidosis', 'Glucose only 180: the SGLT2 inhibitor is pouring glucose into the urine', 'Not lactate: the gap is ketones'],
@@ -104,7 +104,7 @@
     next: [['Hours', 'Desmopressin with sodium every 4–6 hours; let her drink to thirst.'], ['Days 5–10', 'Watch for a swing to low sodium as stored ADH is released.'], ['Weeks', 'Many recover; some need long-term desmopressin.']]});
 
   add('Ward and ICU chemistry', {id: 'ards', n: 'P/F ratio of 80 on day 2 of pneumonia', sex: 'M', age: 59,
-    story: 'A 59-year-old man with influenza pneumonia is intubated. Chest film shows bilateral infiltrates. FiO2 is 0.9.',
+    story: 'A 59-year-old man (HR manager) with influenza pneumonia is intubated. Chest film shows bilateral infiltrates. FiO2 is 0.9.',
     L: {ph: 7.26, pco2: 58, po2: 72, fio2: 0.9, sao2: 92, hco3: 25, lac: 2.4, wbc: 14, crp: 210, pct: 1.4},
     man: ['rbc'], ctx: {},
     find: ['PaO2/FiO2 = 72 / 0.9 = 80: severe ARDS (under 100)', 'Acute respiratory acidosis: dead space and low tidal volumes', 'Inflammation markers high'],
@@ -114,7 +114,7 @@
     next: [['Now', 'Low tidal volume (6 mL/kg ideal weight), PEEP, plateau pressure under 30.'], ['Hours', 'Prone positioning for 16 hours a day if P/F stays under 150; neuromuscular blockade in selected patients.'], ['Days', 'Conservative fluids once shock resolves; consider ECMO referral if refractory.']]});
 
   add('Ward and ICU chemistry', {id: 'hypervent', n: 'Tingling fingers and a pH of 7.56', sex: 'F', age: 24,
-    story: 'A 24-year-old woman is breathing fast after an argument, with tingling around the mouth and cramped hands. Oxygen saturation 100%. No leg swelling, not on the pill, no recent travel.',
+    story: 'A 24-year-old woman (florist) is breathing fast after an argument, with tingling around the mouth and cramped hands. Oxygen saturation 100%. No leg swelling, not on the pill, no recent travel.',
     L: {ph: 7.56, pco2: 24, po2: 118, sao2: 100, hco3: 21, ica: 4.2, k: 3.4, glu: 96, lac: 1.2, dd: 0.2},
     man: ['rbc'], ctx: {},
     find: ['Acute respiratory alkalosis: bicarbonate has barely fallen yet', 'High PaO2 and a normal A–a gradient', 'Low ionised calcium: alkalosis makes albumin bind more calcium (tingling, carpopedal spasm)', 'Normal D-dimer and no risk factors'],
@@ -124,7 +124,7 @@
     next: [['Minutes', 'Slow breathing with reassurance; symptoms fade as CO2 recovers.'], ['Before discharge', 'Make sure the A–a gradient is normal and there is no other explanation.']]});
 
   add('Ward and ICU chemistry', {id: 'heatstroke', n: 'Collapsed at a summer marathon, 41.8 °C', sex: 'M', age: 31,
-    story: 'A 31-year-old man collapsed at mile 22 on a hot day. He is confused, hot and dry, with a core temperature of 41.8 °C.',
+    story: 'A 31-year-old man (bank teller) collapsed at mile 22 on a hot day. He is confused, hot and dry, with a core temperature of 41.8 °C.',
     L: {na: 131, k: 5.4, hco3: 15, bun: 28, cr: 2.1, glu: 70, ck: 18500, ast: 420, alt: 280, lac: 7.5, ph: 7.22, pco2: 30, plt: 92, inr: 1.7, fib: 150, dd: 6.0, phos: 5.6},
     man: ['rbc'], ctx: {},
     find: ['Lactic acidosis with low bicarbonate', 'CK 18,500: rhabdomyolysis', 'Low platelets, high INR, low fibrinogen, high D-dimer: DIC', 'AKI and rising transaminases: multi-organ injury'],
@@ -135,7 +135,7 @@
 
   // ---------- liver, pancreas and gut ----------
   add('Liver, pancreas and gut', {id: 'cbd_stone', n: 'Jaundice, fever and right upper quadrant pain', sex: 'F', age: 64,
-    story: 'A 64-year-old woman with known gallstones has fever with rigors, yellow eyes and dark urine. Blood pressure 98/58.',
+    story: 'A 64-year-old woman (court clerk) with known gallstones has fever with rigors, yellow eyes and dark urine. Blood pressure 98/58.',
     L: {tbili: 5.6, dbili: 4.4, alp: 420, ggt: 610, ast: 180, alt: 220, lip: 90, wbc: 17.8, neut: 15.6, crp: 190, pct: 6.2, lac: 2.6, inr: 1.3, plt: 160},
     man: ['rbc'], ctx: {},
     find: ['Mostly direct (conjugated) bilirubin with a high ALP and GGT: cholestatic, the bile cannot get out', 'Fever, jaundice and pain: Charcot\'s triad', 'High white count and procalcitonin, raised lactate, low BP: sepsis'],
@@ -145,7 +145,7 @@
     next: [['Hour 1', 'Blood cultures, antibiotics, fluids.'], ['Within 24 h', 'ERCP to drain the duct (sooner if shocked). If ERCP fails: percutaneous drainage.'], ['Same admission', 'Cholecystectomy to prevent another stone.']]});
 
   add('Liver, pancreas and gut', {id: 'pancreatitis', n: 'Epigastric pain through to the back', sex: 'M', age: 52,
-    story: 'A 52-year-old man has severe epigastric pain going through to the back after a large meal, with vomiting. Gallstones on ultrasound.',
+    story: 'A 52-year-old man (small business owner) has severe epigastric pain going through to the back after a large meal, with vomiting. Gallstones on ultrasound.',
     L: {lip: 4200, wbc: 15.2, glu: 190, ca: 7.6, alb: 3.4, bun: 32, cr: 1.4, hct: 50, ldh: 420, ast: 260, alt: 340, alp: 190, tbili: 2.1, crp: 140, lac: 2.2},
     man: ['rbc'], ctx: {},
     find: ['Lipase more than 3× the upper limit with typical pain: pancreatitis', 'ALT over 150 in the first 48 h: gallstone cause likely', 'High haematocrit and BUN: fluid lost into the abdomen (both predict severity)', 'Low calcium: saponification of fat'],
@@ -155,7 +155,7 @@
     next: [['Day 1', 'Moderate goal-directed fluid, analgesia, early oral feeding.'], ['If cholangitis', 'ERCP urgently; otherwise not needed.'], ['Before discharge', 'Cholecystectomy in the same admission for mild gallstone pancreatitis.']]});
 
   add('Liver, pancreas and gut', {id: 'ugib', n: 'Black stools and a BUN of 62', sex: 'M', age: 67,
-    story: 'A 67-year-old man taking ibuprofen for knee pain has had black tarry stools for two days and fainted on the toilet. HR 118, BP 96/60.',
+    story: 'A 67-year-old man (retired florist) taking ibuprofen for knee pain has had black tarry stools for two days and fainted on the toilet. HR 118, BP 96/60.',
     L: {hgb: 8.1, hct: 25, mcv: 88, plt: 310, bun: 62, cr: 1.1, inr: 1.1, lac: 3.2, na: 138, k: 4.4},
     man: ['rbc'], ctx: {},
     find: ['BUN to creatinine ratio above 30: digested blood protein absorbed from the gut, typical of upper GI bleeding', 'Normal MCV: acute loss, not chronic iron deficiency', 'Lactate up with tachycardia and low BP: shock', 'Hb will keep falling as fluids dilute it'],
@@ -165,7 +165,7 @@
     next: [['Now', 'Two large IVs, crossmatch, transfuse to Hb 7 (8 with heart disease).'], ['Within 24 h', 'Endoscopy with clips or heat on a visible vessel; high-dose PPI after.'], ['Discharge', 'Test and treat H. pylori; stop NSAIDs.']]});
 
   add('Liver, pancreas and gut', {id: 'haemochrom', n: 'Tired, sore knuckles and ferritin 1800', sex: 'M', age: 49,
-    story: 'A 49-year-old man with fatigue, aching second and third knuckles and low libido. His brother has "too much iron". He drinks little.',
+    story: 'A 49-year-old man (accountant) with fatigue, aching second and third knuckles and low libido. His brother has "too much iron". He drinks little.',
     L: {ferr: 1800, fe: 230, tibc: 260, alt: 78, ast: 60, glu: 138, hgb: 15.6, mcv: 94, plt: 210, crp: 3},
     man: ['rbc'], ctx: {},
     find: ['Transferrin saturation 230/260 = 88%: well above 45%', 'Ferritin 1800 with a normal CRP: true iron overload, not inflammation', 'Raised ALT and glucose: iron in liver and pancreas'],
@@ -186,7 +186,7 @@
     next: [['Now', 'ECG; IV calcium gluconate if symptomatic or calcium very low.'], ['Days', 'Oral calcium and calcitriol, measuring calcium daily.'], ['Months', 'Taper if the glands recover; permanent if PTH is still low at 6 months.']]});
 
   add('Bones and minerals', {id: 'osteomalacia', n: 'Aching bones, waddling gait and a high ALP', sex: 'F', age: 33,
-    story: 'A 33-year-old woman who covers her skin outdoors and has coeliac disease has bone pain, weak thighs and difficulty climbing stairs.',
+    story: 'A 33-year-old woman (software developer) who covers her skin outdoors and has coeliac disease has bone pain, weak thighs and difficulty climbing stairs.',
     L: {ca: 8.2, phos: 2.1, alp: 410, alb: 3.9, cr: 0.6, ggt: 22, mg: 1.9, hgb: 11.2, mcv: 76, ferr: 8},
     man: ['rbc'], ctx: {},
     find: ['High ALP with a normal GGT: the ALP is from bone, not liver', 'Low calcium and low phosphate together: vitamin D deficiency (secondary hyperparathyroidism makes the kidney lose phosphate)', 'Iron deficiency: malabsorption from coeliac disease'],
@@ -196,7 +196,7 @@
     next: [['Now', '25-OH vitamin D and PTH; coeliac serology and a gluten-free diet.'], ['Months', 'High-dose vitamin D then maintenance; ALP falls as bone heals.'], ['Never', 'Do not give a bisphosphonate before vitamin D is replaced: it can drop calcium dangerously.']]});
 
   add('Bones and minerals', {id: 'paget', n: 'An ALP of 640 and nothing else abnormal', sex: 'M', age: 74,
-    story: 'A 74-year-old man has a deep ache in his right shin, his hats have become tight, and his hearing is worse. Bloods were done for a routine check.',
+    story: 'A 74-year-old man (retired chef) has a deep ache in his right shin, his hats have become tight, and his hearing is worse. Bloods were done for a routine check.',
     L: {alp: 640, ggt: 30, ca: 9.6, phos: 3.6, alb: 4.1, cr: 1.0, ast: 22, alt: 18, tbili: 0.6},
     man: ['rbc'], ctx: {age: 74},
     find: ['Very high ALP alone, normal GGT: bone source', 'Normal calcium and phosphate (unlike osteomalacia or metastases with hypercalcaemia)', 'Enlarging skull and bowed shin'],
@@ -206,7 +206,7 @@
     next: [['Now', 'X-rays and an isotope bone scan to map the disease; check vitamin D before treatment.'], ['Treatment', 'A single zoledronic acid infusion controls it for years in most people.'], ['Follow-up', 'ALP every 6–12 months.']]});
 
   add('Bones and minerals', {id: 'ckd5', n: 'Itching, phosphate 7.8 and a haemoglobin of 8.6', sex: 'F', age: 61,
-    story: 'A 61-year-old woman with diabetic kidney disease (eGFR 11) has itching, aching bones, poor appetite and breathlessness on stairs. Not yet on dialysis.',
+    story: 'A 61-year-old woman (mail carrier) with diabetic kidney disease (eGFR 11) has itching, aching bones, poor appetite and breathlessness on stairs. Not yet on dialysis.',
     L: {na: 136, k: 5.6, cl: 102, hco3: 16, bun: 92, cr: 5.8, ca: 8.1, phos: 7.8, alb: 3.4, mg: 2.6, hgb: 8.6, mcv: 88, ferr: 180, fe: 50, tibc: 230, uric: 8.4, ph: 7.29, pco2: 33},
     man: ['rbc'], ctx: {},
     find: ['High phosphate and low calcium: the failing kidney cannot excrete phosphate or make calcitriol (PTH will be high)', 'Normocytic anaemia with adequate ferritin: too little erythropoietin', 'Metabolic acidosis with a raised gap from retained acids', 'Potassium creeping up'],
@@ -216,7 +216,7 @@
     next: [['Now', 'Phosphate binders with meals, oral bicarbonate, check iron then an ESA.'], ['Weeks', 'Plan dialysis access (fistula takes months to mature) or a pre-emptive transplant work-up.'], ['When', 'Start dialysis for symptoms, refractory potassium, acidosis or fluid, not for a number.']]});
 
   add('Bones and minerals', {id: 'nephrotic', n: 'Puffy eyes and frothy urine, albumin 1.7', sex: 'M', age: 58,
-    story: 'A 58-year-old man has swollen legs up to the thighs and puffy eyes every morning. His urine is frothy. Blood pressure is normal.',
+    story: 'A 58-year-old man (office manager) has swollen legs up to the thighs and puffy eyes every morning. His urine is frothy. Blood pressure is normal.',
     L: {alb: 1.7, tp: 4.4, na: 134, k: 4.2, cr: 1.1, bun: 18, ca: 7.6, ica: 4.8, hgb: 14.8, plt: 380, fib: 560, dd: 0.9},
     man: ['rbc'], ctx: {},
     find: ['Very low albumin with heavy protein loss in urine (protein:creatinine ratio would be above 300 mg/mmol)', 'Low total calcium but normal ionised calcium: the low albumin carries less calcium, the active fraction is fine', 'High fibrinogen and platelets: hypercoagulable state'],
@@ -227,7 +227,7 @@
 
   // ---------- more blood counts ----------
   add('More blood counts', {id: 'reactive_plt', n: 'Platelets 720 in a woman with heavy periods', sex: 'F', age: 39,
-    story: 'A 39-year-old woman with heavy periods for a year is tired and breathless on stairs. Her GP is worried about a platelet count of 720.',
+    story: 'A 39-year-old woman (accountant) with heavy periods for a year is tired and breathless on stairs. Her GP is worried about a platelet count of 720.',
     L: {hgb: 8.9, mcv: 68, mch: 20, rdw: 19.5, plt: 720, wbc: 7.6, ferr: 4, fe: 22, tibc: 480, crp: 3, retic: 0.8},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Microcytic anaemia with ferritin 4: iron deficiency', 'High platelets with iron deficiency: a reactive (secondary) thrombocytosis', 'Normal white count and CRP'],
@@ -237,7 +237,7 @@
     next: [['Now', 'Iron (IV if heavy ongoing loss or intolerance); gynaecology review for the bleeding.'], ['6–8 weeks', 'Recheck: platelets should be normal once iron is replaced. If not, test JAK2, CALR and MPL.']]});
 
   add('More blood counts', {id: 'leukemoid', n: 'White count 48 with diarrhoea after antibiotics', sex: 'F', age: 81,
-    story: 'An 81-year-old woman treated with clindamycin for cellulitis now has 10 watery stools a day, abdominal pain and fever.',
+    story: 'An 81-year-old woman (retired court clerk) treated with clindamycin for cellulitis now has 10 watery stools a day, abdominal pain and fever.',
     L: {wbc: 48, neut: 41, band: 4, lymph: 1.8, blast: 0, hgb: 11.8, plt: 420, cr: 1.9, bun: 44, alb: 2.4, lac: 2.2, crp: 240, k: 3.1},
     man: ['rbc'], ctx: {age: 81},
     find: ['Very high white count of mature neutrophils and bands, no blasts: a leukaemoid reaction, not leukaemia', 'Creatinine above 1.5 and WBC above 15: severe C. difficile infection', 'Low albumin and potassium from colitis'],
@@ -247,7 +247,7 @@
     next: [['Now', 'Stop clindamycin; oral vancomycin or fidaxomicin; contact precautions.'], ['Watch', 'Ileus, rising lactate or distension: CT for toxic megacolon and early surgical review.'], ['Later', 'White count falls over days if treatment is working.']]});
 
   add('More blood counts', {id: 'preop_anaemia', n: 'Hb 9.8 three weeks before a hip replacement', sex: 'M', age: 71,
-    story: 'A 71-year-old man is booked for a hip replacement. Pre-op bloods show anaemia. He takes aspirin and has had no obvious bleeding.',
+    story: 'A 71-year-old man (retired insurance agent) is booked for a hip replacement. Pre-op bloods show anaemia. He takes aspirin and has had no obvious bleeding.',
     L: {hgb: 9.8, mcv: 74, mch: 23, rdw: 17.8, plt: 410, ferr: 14, fe: 30, tibc: 440, crp: 4, b12: 420, fol: 9, cr: 1.0},
     man: ['rbc'], ctx: {age: 72},
     find: ['Microcytic anaemia with ferritin 14: iron deficiency', 'No obvious bleeding in a 71-year-old man on aspirin: occult GI loss until proven otherwise', 'Reactive platelets'],
@@ -257,7 +257,7 @@
     next: [['Now', 'IV iron; refer for gastroscopy and colonoscopy.'], ['3–4 weeks', 'Recheck Hb before surgery; delay elective surgery if a cancer is found or Hb is still low.']]});
 
   add('More blood counts', {id: 'b12_mma', n: 'Numb feet with a normal haemoglobin', sex: 'F', age: 66,
-    story: 'A 66-year-old woman on metformin for 12 years and a PPI has numb feet, unsteadiness in the dark and poor memory. Her blood count is "normal".',
+    story: 'A 66-year-old woman (high school teacher) on metformin for 12 years and a PPI has numb feet, unsteadiness in the dark and poor memory. Her blood count is "normal".',
     L: {hgb: 12.4, mcv: 101, rdw: 15.8, plt: 190, wbc: 5.1, b12: 168, fol: 11, ldh: 260, tbili: 0.9, retic: 1.0},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Borderline-low B12 with a high-normal MCV and wide RDW', 'Neurological symptoms can come before anaemia', 'Long-term metformin and PPI reduce B12 absorption'],

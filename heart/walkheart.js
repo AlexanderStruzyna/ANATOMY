@@ -20,6 +20,8 @@
     if (p.thick) { c.strokeStyle = '#c8c0a0'; c.lineWidth = 16 * p.thick; G.blobPath(0, 20, 300, 250, 1, .03); c.stroke(); }
     // muscle mass
     c.fillStyle = '#8a2a2a'; G.blobPath(0, 20, 290, 240, 2, .03); c.fill();
+    if (G.real) { c.save(); G.blobPath(0, 20, 290, 240, 2, .03); c.clip(); c.strokeStyle = 'rgba(60,10,15,.3)'; c.lineWidth = 2;   // spiralling muscle fibre grain
+      for (let i = 0; i < 30; i++) { const r0 = 40 + i * 9; c.beginPath(); c.ellipse(0, 20, r0, r0 * .82, -.35 + i * .03, 0, TAU); c.stroke(); } c.restore(); }
     // chambers: RA (screen left top), RV (left bottom), LA (right top), LV (right bottom)
     const ch = [[-130, -90, 95, 80], [-120, 95, 120, 105], [130, -95, 95, 78], [125, 95, 120 - 30 * (p.sept || 0), 110]];
     const col = ['#4a3a8a', '#4a3a8a', '#b0303a', '#b0303a'];
@@ -29,6 +31,20 @@
       const ox = i === 1 && p.rvd ? 25 * p.rvd : 0;
       c.fillStyle = col[i]; G.blobPath(x + ox * .5, y, rx * k + (i === 1 ? ox : 0), ry * k, i, .05); c.fill();
     });
+    if (G.real) { // realistic: epicardial fat in the grooves, coronary arteries on the surface, muscle fibre grain, glistening endocardium and trabeculae
+      c.save();
+      c.restore();
+      // cut edge: a rim of epicardial fat with the coronary arteries and veins cut across in the AV grooves and at the apex
+      c.save(); c.lineWidth = 12; c.strokeStyle = 'rgba(236,206,118,.55)'; G.blobPath(0, 20, 284, 234, 2, .03); c.stroke(); c.restore();
+      for (const [x, y, r] of [[-282, -2, 11], [283, -6, 10], [30, 250, 8], [-10, -215, 9]]) { c.fillStyle = 'rgba(236,206,118,.9)'; c.beginPath(); c.arc(x, y, r + 7, 0, TAU); c.fill(); c.fillStyle = '#d8b8a8'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = '#9a1420'; c.beginPath(); c.arc(x, y, r * .55, 0, TAU); c.fill(); c.fillStyle = '#3a2a70'; c.beginPath(); c.arc(x + r * 1.5, y + r * .6, r * .5, 0, TAU); c.fill(); }
+      c.save(); G.blobPath(0, 20, 290, 240, 2, .03); c.clip();
+      c.restore();
+      ch.forEach(([x, y, rx, ry], i) => { let k = (1 + d[i]) * sq(i, i === 3 ? kinLV : 1); const ox = i === 1 && p.rvd ? 25 * p.rvd : 0;
+        c.save(); G.blobPath(x + ox * .5, y, rx * k + (i === 1 ? ox : 0), ry * k, i, .05); c.clip();
+        const g = c.createRadialGradient(x - rx * .3, y - ry * .3, 4, x, y, rx * k * 1.1); g.addColorStop(0, i < 2 ? 'rgba(140,120,220,.35)' : 'rgba(255,120,120,.3)'); g.addColorStop(1, 'rgba(0,0,0,.25)'); c.fillStyle = g; c.fillRect(x - rx * 1.5, y - ry * 1.5, rx * 3, ry * 3);
+        if (i % 2) { c.strokeStyle = 'rgba(120,30,40,.55)'; c.lineWidth = 6; for (let j = 0; j < 7; j++) { const a = Math.PI * (.15 + j * .1); c.beginPath(); c.moveTo(x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k); c.lineTo(x + Math.cos(a) * rx * k * .78, y + Math.sin(a) * ry * k * .8); c.stroke(); } }
+        c.restore(); c.strokeStyle = 'rgba(255,230,230,.28)'; c.lineWidth = 2; G.blobPath(x + ox * .5, y, rx * k + (i === 1 ? ox : 0) - 2, ry * k - 2, i, .05); c.stroke(); });
+    }
     // septum bulge, thick septum
     if (p.sept) { c.fillStyle = '#7a2222'; c.beginPath(); c.ellipse(10, 90, 30 + 40 * p.sept, 120, 0, 0, TAU); c.fill(); }
     // infarct territory (pale) on the LV wall

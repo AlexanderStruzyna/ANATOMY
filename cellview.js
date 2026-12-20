@@ -21,8 +21,11 @@
   const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
   function kit(ctx) {
     const G = {ctx, W, H, TAU, hash, clamp, lerp, ease, t: 0, step: 0, lab: true};
+    // realistic look (shared switch in animlook.js): the helpers below add organelles that move, jostling lipids,
+    // tumbling blood cells, cellular tissue texture and microscope lighting; scenes need no change
+    Object.defineProperty(G, 'real', {get: () => !!(window.AnimLook && window.AnimLook.real()), enumerable: true});
     G.rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
-    G.bg = (c1, c2) => { const g = ctx.createRadialGradient(W / 2, H * .45, 40, W / 2, H / 2, 620); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+    G.bg = (c1, c2) => { const g = ctx.createRadialGradient(W / 2, H * .45, 40, W / 2, H / 2, 620); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); if (G.real) G.depth(); };
     // soft organic outline around an ellipse
     G.blobPath = (x, y, rx, ry, seed = 1, wob = .05, n = 28) => {
       ctx.beginPath();
@@ -40,20 +43,86 @@
       const g = ctx.createRadialGradient(x - rx * .3, y - ry * .35, 2, x, y, Math.max(rx, ry) * 1.1);
       g.addColorStop(0, o.hi || G.mix(fill, '#ffffff', .35)); g.addColorStop(.7, fill); g.addColorStop(1, G.mix(fill, '#000000', .25));
       ctx.fillStyle = g; ctx.fill();
+      if (G.real && rx > 9) G.cyto(x, y, rx, ry, o);
       ctx.lineWidth = o.lw || 3; ctx.strokeStyle = edge; ctx.stroke();
-      if (o.nuc !== false) {
+      if (G.real && rx > 9) { ctx.save(); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,255,255,.28)'; G.blobPath(x, y, rx - 2.5, ry - 2.5, o.seed || x * .01 + y * .02, o.wob ?? .05); ctx.stroke(); ctx.restore(); }
+      if (o.nuc !== false && G.real && rx > 9) G.nucleus(x + (o.nx || 0) * rx, y + (o.ny || 0) * ry, Math.min(rx, ry) * (o.nr || .32), o);
+      else if (o.nuc !== false) {
         const nx = x + (o.nx || 0) * rx, ny = y + (o.ny || 0) * ry, nr = Math.min(rx, ry) * (o.nr || .32);
         const gn = ctx.createRadialGradient(nx - nr * .3, ny - nr * .3, 1, nx, ny, nr);
         gn.addColorStop(0, o.nhi || '#9a7fc8'); gn.addColorStop(1, o.nuc || '#5a3f8a');
         ctx.beginPath(); ctx.ellipse(nx, ny, nr * 1.1, nr, .3, 0, TAU); ctx.fillStyle = gn; ctx.fill();
         ctx.fillStyle = 'rgba(40,20,70,.6)'; ctx.beginPath(); ctx.arc(nx + nr * .2, ny - nr * .1, nr * .28, 0, TAU); ctx.fill();
       }
-      if (o.org) { // organelles: mitochondria specks
+      if (o.org && !(G.real && rx > 9)) { // organelles: mitochondria specks
         for (let i = 0; i < o.org; i++) {
           const a = hash(i + x) * TAU, r = .45 + hash(i * 3 + y) * .4, px = x + Math.cos(a) * rx * r, py = y + Math.sin(a) * ry * r;
           ctx.save(); ctx.translate(px, py); ctx.rotate(a); ctx.fillStyle = o.mito || '#c0603a'; ctx.beginPath(); ctx.ellipse(0, 0, 7, 3.2, 0, 0, TAU); ctx.fill(); ctx.restore();
         }
       }
+      ctx.restore();
+    };
+    // ---- realistic-look helpers ----
+    // cytoplasm: granules streaming slowly, rough ER and Golgi near the nucleus, mitochondria with cristae, all clipped to the cell
+    G.cyto = (x, y, rx, ry, o = {}) => {
+      const sd = o.seed || x * .01 + y * .02, a = o.alpha ?? 1, big = rx * ry > 900, fill = o.fill || '#d98a8a';
+      ctx.save(); ctx.globalAlpha *= a; G.blobPath(x, y, rx, ry, sd, o.wob ?? .05); ctx.clip();
+      // inner shadow towards the edge gives a rounded, translucent body
+      const sh = ctx.createRadialGradient(x, y, Math.min(rx, ry) * .55, x, y, Math.max(rx, ry) * 1.02); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(20,0,10,.18)'); ctx.fillStyle = sh; ctx.fillRect(x - rx, y - ry, 2 * rx, 2 * ry);
+      const n = Math.min(46, Math.round(rx * ry / 55)), gc = G.mix(fill, '#3a1020', .35);
+      for (let i = 0; i < n; i++) { const an = hash(i * 3 + sd) * TAU + G.t * (.08 + hash(i + sd) * .12), r = Math.sqrt(hash(i * 7 + sd)) * .92;
+        ctx.fillStyle = G.rgba(gc, .35 + hash(i * 5) * .3); ctx.beginPath(); ctx.arc(x + Math.cos(an) * rx * r + Math.sin(G.t * 1.7 + i) * .8, y + Math.sin(an) * ry * r + Math.cos(G.t * 1.3 + i) * .8, 1 + hash(i * 11 + sd) * 1.4, 0, TAU); ctx.fill(); }
+      if (big && o.nuc !== false) { // rough ER sheets and Golgi stack
+        const nx = x + (o.nx || 0) * rx, ny = y + (o.ny || 0) * ry, nr = Math.min(rx, ry) * (o.nr || .32);
+        ctx.strokeStyle = G.rgba(G.mix(fill, '#5a1a3a', .45), .55); ctx.lineWidth = 1.4;
+        for (let k = 0; k < 3; k++) { const rr = nr * (1.35 + k * .22), a0 = hash(k + sd) * TAU; ctx.beginPath(); ctx.ellipse(nx, ny, rr * 1.1, rr, .3, a0, a0 + 1.9 + Math.sin(G.t * .4 + k) * .15); ctx.stroke();
+          ctx.fillStyle = 'rgba(60,20,60,.55)'; for (let j = 0; j < 7; j++) { const aa = a0 + j * .28; ctx.beginPath(); ctx.arc(nx + Math.cos(aa) * rr * 1.1, ny + Math.sin(aa) * rr, 1.1, 0, TAU); ctx.fill(); } }
+        const ga = hash(sd * 9) * TAU + Math.PI, gx = nx + Math.cos(ga) * nr * 1.9, gy = ny + Math.sin(ga) * nr * 1.7;
+        ctx.strokeStyle = 'rgba(230,190,120,.7)'; ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(gx, gy + k * 3.2, nr * .55 - k * 1.5, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
+      }
+      const nm = o.org ?? (big ? Math.min(7, Math.round(rx * ry / 500)) : 0);
+      for (let i = 0; i < nm; i++) { const an = hash(i + x) * TAU + Math.sin(G.t * .3 + i) * .25, r = .5 + hash(i * 3 + y) * .35, px = x + Math.cos(an) * rx * r, py = y + Math.sin(an) * ry * r;
+        ctx.save(); ctx.translate(px, py); ctx.rotate(an + Math.sin(G.t * .5 + i) * .3); const mc = o.mito || '#c0603a';
+        ctx.fillStyle = mc; ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.8, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = G.mix(mc, '#000000', .35); ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = G.rgba(G.mix(mc, '#ffffff', .5), .8); ctx.lineWidth = .9; for (let c = -5; c <= 5; c += 2.5) { ctx.beginPath(); ctx.moveTo(c, -2.8); ctx.lineTo(c + .8, c % 5 ? .6 : -.6); ctx.stroke(); }
+        ctx.restore(); }
+      ctx.restore();
+    };
+    // nucleus: envelope with pores, chromatin texture, nucleolus
+    G.nucleus = (nx, ny, nr, o = {}) => {
+      ctx.save(); ctx.globalAlpha *= o.alpha ?? 1;
+      const gn = ctx.createRadialGradient(nx - nr * .3, ny - nr * .3, 1, nx, ny, nr * 1.1); gn.addColorStop(0, o.nhi || '#a48ad0'); gn.addColorStop(1, o.nuc || '#5a3f8a');
+      ctx.beginPath(); ctx.ellipse(nx, ny, nr * 1.1, nr, .3, 0, TAU); ctx.fillStyle = gn; ctx.fill();
+      ctx.save(); ctx.clip(); const sd = nx * .07 + ny * .13;
+      for (let i = 0; i < 26; i++) { const an = hash(i + sd) * TAU, r = Math.sqrt(hash(i * 3 + sd)) * nr; ctx.fillStyle = `rgba(40,15,70,${.25 + hash(i * 7) * .35})`; ctx.beginPath(); ctx.ellipse(nx + Math.cos(an) * r * 1.1, ny + Math.sin(an) * r, 1.5 + hash(i * 5 + sd) * 2.5, 1.2 + hash(i) * 1.6, an, 0, TAU); ctx.fill(); }
+      ctx.restore();
+      ctx.fillStyle = 'rgba(35,12,60,.85)'; ctx.beginPath(); ctx.arc(nx + nr * .2, ny - nr * .1, nr * .26, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(30,10,50,.75)'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 2.5]); ctx.beginPath(); ctx.ellipse(nx, ny, nr * 1.1, nr, .3, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+    };
+    // gentle random (Brownian) jiggle for small particles; stable per particle via its seed
+    G.jig = (sd, amp = 1.6) => [Math.sin(G.t * 6.3 + sd * 12.9) * amp + Math.sin(G.t * 9.7 + sd * 3.1) * amp * .5, Math.cos(G.t * 5.9 + sd * 7.3) * amp + Math.cos(G.t * 11.3 + sd * 1.7) * amp * .5];
+    // same, keyed on position (continuous, so moving particles never jump)
+    G.jxy = (x, y, amp = 1.4) => [Math.sin(G.t * 6.3 + y * .21) * amp + Math.sin(G.t * 9.7 + x * .17) * amp * .5, Math.cos(G.t * 5.9 + x * .19) * amp + Math.cos(G.t * 11.3 + y * .13) * amp * .5];
+    // background depth: out-of-focus particles and faint fibers drifting behind the scene
+    G.depth = (col = '#ffffff') => {
+      ctx.save();
+      for (let i = 0; i < 22; i++) { const px = (hash(i * 3.1) * W + G.t * (4 + hash(i) * 8)) % (W + 80) - 40, py = hash(i * 7.7) * H + Math.sin(G.t * .3 + i) * 10, r = 8 + hash(i * 5.3) * 26;
+        const g = ctx.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, G.rgba(col, .07)); g.addColorStop(1, G.rgba(col, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill(); }
+      ctx.strokeStyle = G.rgba(col, .05); ctx.lineWidth = 1.5;
+      for (let i = 0; i < 7; i++) { const y0 = hash(i * 13.3) * H; ctx.beginPath(); for (let x = 0; x <= W; x += 25) { const y = y0 + Math.sin(x / 90 + i + G.t * .15) * 14; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+      ctx.restore();
+    };
+    // microscope / endoscope finish: soft key light from the top left, vignette, fine grain
+    let grain = null;
+    G.post = () => {
+      if (!G.real) return;
+      ctx.save();
+      const k = ctx.createRadialGradient(W * .3, H * .2, 20, W * .3, H * .2, W * .8); k.addColorStop(0, 'rgba(255,248,235,.07)'); k.addColorStop(1, 'rgba(255,248,235,0)'); ctx.fillStyle = k; ctx.fillRect(0, 0, W, H);
+      const v = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, W * .62); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.38)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+      if (!grain) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), im = g.createImageData(128, 128);
+        for (let i = 0; i < im.data.length; i += 4) { const n = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); grain = ctx.createPattern(c, 'repeat'); }
+      ctx.globalAlpha = .05; ctx.globalCompositeOperation = 'overlay'; ctx.translate((G.t * 37) % 128, (G.t * 53) % 128); ctx.fillStyle = grain; ctx.fillRect(-128, -128, W + 256, H + 256);
       ctx.restore();
     };
     G.mix = (a, b, u) => {
@@ -68,26 +137,46 @@
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
     };
     G.ion = (x, y, sym, col, r = 9, a = 1) => {
+      if (G.real) { const [jx, jy] = G.jxy(x, y, 1.4); x += jx; y += jy;
+        ctx.save(); ctx.globalAlpha *= a * .5; ctx.strokeStyle = 'rgba(150,210,255,.35)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(x, y, r + 4, 0, TAU); ctx.stroke(); ctx.setLineDash([]); ctx.restore(); }
       G.dot(x, y, r, col, 6, a);
       if (r >= 8 && G.lab) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#10141a'; ctx.font = `700 ${Math.round(r * .95)}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(sym, x, y + .5); ctx.restore(); }
     };
     // red blood cell (biconcave)
     G.rbc = (x, y, r = 14, ang = 0, col = '#c8242c', a = 1) => {
+      if (G.real) { // biconcave disc that tumbles as it flows: central pallor, bright rim, soft shadow underneath
+        const tum = .55 + .45 * Math.abs(Math.cos(G.t * 1.1 + ang * 2.3 + r));
+        ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang);
+        ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(2, 3, r, r * tum * .9, 0, 0, TAU); ctx.fill();
+        ctx.scale(1, tum);
+        const g = ctx.createRadialGradient(0, 0, r * .05, 0, 0, r);
+        g.addColorStop(0, G.mix(col, '#ffffff', tum > .8 ? .22 : .05)); g.addColorStop(.32, G.mix(col, '#000000', .12)); g.addColorStop(.62, col); g.addColorStop(.8, G.mix(col, '#ffffff', .2)); g.addColorStop(.95, G.mix(col, '#000000', .2)); g.addColorStop(1, G.mix(col, '#000000', .45));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+        ctx.strokeStyle = G.rgba(G.mix(col, '#ffffff', .55), .55); ctx.lineWidth = r * .1; ctx.beginPath(); ctx.arc(0, 0, r * .78, Math.PI * 1.05, Math.PI * 1.6); ctx.stroke();
+        ctx.restore(); return;
+      }
       ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1, .82);
       const g = ctx.createRadialGradient(0, 0, r * .15, 0, 0, r);
       g.addColorStop(0, G.mix(col, '#000000', .25)); g.addColorStop(.45, G.mix(col, '#000000', .1)); g.addColorStop(.75, G.mix(col, '#ffffff', .15)); g.addColorStop(1, G.mix(col, '#000000', .3));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill(); ctx.restore();
     };
     G.platelet = (x, y, r = 6, act = 0, a = 1) => {
+      if (G.real) { const [jx, jy] = G.jxy(x, y, .8); x += jx; y += jy; }
       ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.fillStyle = '#e9c46a'; ctx.strokeStyle = '#b08a2a'; ctx.lineWidth = 1.5;
       ctx.beginPath();
       const n = 10; for (let i = 0; i <= n; i++) { const an = i / n * TAU, k = 1 + act * (i % 2 ? .9 : -.1); ctx.lineTo(Math.cos(an) * r * k, Math.sin(an) * r * .7 * k); }
-      ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (G.real) { ctx.fillStyle = 'rgba(150,80,140,.75)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(Math.cos(i * 1.7) * r * .4, Math.sin(i * 2.3) * r * .25, r * .16, 0, TAU); ctx.fill(); } }
+      ctx.restore();
     };
     G.wbc = (x, y, r = 22, a = 1, col = '#e8e2f2') => {
-      G.cell(x, y, r, r * .92, {fill: col, edge: '#9a8ab8', nuc: false, alpha: a, wob: .09, seed: x});
+      G.cell(x, y, r, r * .92, {fill: col, edge: '#9a8ab8', nuc: false, alpha: a, wob: G.real ? .14 : .09, seed: x, org: 0});
       ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#6a4aa0';
-      for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x - r * .3 + i * r * .3, y + Math.sin(i * 2) * r * .2, r * .22, 0, TAU); ctx.fill(); }
+      if (G.real) { // multilobed nucleus joined by thin strands, lilac granules
+        ctx.strokeStyle = '#5a3a90'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 3; i++) { const px = x - r * .3 + i * r * .3, py = y + Math.sin(i * 2) * r * .2; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+        for (let i = 0; i < 3; i++) { const px = x - r * .3 + i * r * .3, py = y + Math.sin(i * 2) * r * .2, g = ctx.createRadialGradient(px - 2, py - 2, 1, px, py, r * .24); g.addColorStop(0, '#9a7ad0'); g.addColorStop(1, '#4a2a80'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(px, py, r * .24, r * .2, i, 0, TAU); ctx.fill(); }
+        ctx.fillStyle = 'rgba(200,150,220,.6)'; for (let i = 0; i < 14; i++) { const an = hash(i + x * .1) * TAU + G.t * .2, rr = (.3 + hash(i * 3) * .55) * r; ctx.beginPath(); ctx.arc(x + Math.cos(an) * rr, y + Math.sin(an) * rr * .9, 1.3, 0, TAU); ctx.fill(); }
+      } else for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x - r * .3 + i * r * .3, y + Math.sin(i * 2) * r * .2, r * .22, 0, TAU); ctx.fill(); }
       ctx.restore();
     };
     // phospholipid bilayer from (x1,y1) to (x2,y2)
@@ -95,6 +184,16 @@
       const len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1), th = o.th || 26, sp = o.sp || 9;
       ctx.save(); ctx.translate(x1, y1); ctx.rotate(ang); ctx.globalAlpha *= o.alpha ?? 1;
       ctx.fillStyle = o.core || 'rgba(240,210,150,.35)'; ctx.fillRect(0, -th / 2 + 4, len, th - 8);
+      if (G.real) { // fluid mosaic: lipids jostle, wavy tails, cholesterol wedged in, sugar chains (glycocalyx) on the outer face
+        const wig = s => Math.sin(G.t * 3 + s * .7) * 1.3;
+        ctx.strokeStyle = 'rgba(205,175,115,.75)'; ctx.lineWidth = 1.1;
+        for (let s = sp / 2; s < len; s += sp) for (const side of [-1, 1]) { const hx = s + wig(s + side * 5), hy = side * (th / 2 - 3);
+          for (const d of [-1.6, 1.6]) { ctx.beginPath(); ctx.moveTo(hx + d, hy); ctx.quadraticCurveTo(hx + d + wig(s * 2 + d) * 1.2, hy - side * th * .2, hx + d + wig(s + d), -side * 1.5); ctx.stroke(); } }
+        ctx.fillStyle = 'rgba(250,240,200,.65)'; for (let s = sp * 2.3; s < len; s += sp * 3.7) { ctx.fillRect(s + wig(s), -th / 2 + 6, 2.4, th / 2 - 7); ctx.fillRect(s + sp * 1.5 + wig(s + 3), 1, 2.4, th / 2 - 7); }
+        for (let s = sp / 2; s < len; s += sp) for (const side of [-1, 1]) G.dot(s + wig(s + side * 5), side * (th / 2 - 3) + Math.sin(G.t * 4 + s) * .6, 4, o.head || '#e4b04a');
+        if (o.glyco !== false) { ctx.strokeStyle = 'rgba(150,220,170,.45)'; ctx.lineWidth = 1.3; for (let s = sp * 1.7; s < len; s += sp * 4.3) { ctx.beginPath(); let px = s, py = -th / 2 - 1; ctx.moveTo(px, py); for (let k = 1; k < 5; k++) { px += Math.sin(G.t * 1.2 + s + k) * 2.5; py -= 3.5; ctx.lineTo(px, py); } ctx.stroke(); } }
+        ctx.restore(); return;
+      }
       ctx.strokeStyle = 'rgba(200,170,110,.7)'; ctx.lineWidth = 1.2;
       for (let s = sp / 2; s < len; s += sp) { ctx.beginPath(); ctx.moveTo(s, -th / 2 + 4); ctx.lineTo(s + 1, -2); ctx.moveTo(s, th / 2 - 4); ctx.lineTo(s - 1, 2); ctx.stroke(); }
       for (let s = sp / 2; s < len; s += sp) { G.dot(s, -th / 2 + 3, 4, o.head || '#e4b04a'); G.dot(s, th / 2 - 3, 4, o.head || '#e4b04a'); }
@@ -140,6 +239,15 @@
       g.addColorStop(0, o.wall || '#b5555f'); g.addColorStop(.12, o.lum || '#4a1218'); g.addColorStop(.5, G.mix(o.lum || '#4a1218', '#ffffff', .08)); g.addColorStop(.88, o.lum || '#4a1218'); g.addColorStop(1, o.wall || '#b5555f');
       ctx.fillStyle = g; ctx.fillRect(x1, y - r, x2 - x1, 2 * r);
       ctx.fillStyle = o.wall || '#b5555f'; ctx.fillRect(x1, y - r - (o.wt || 10), x2 - x1, o.wt || 10); ctx.fillRect(x1, y + r, x2 - x1, o.wt || 10);
+      if (G.real) { // layered wall (smooth muscle bands), endothelial nuclei lining the lumen, a wet highlight
+        const wt = o.wt || 10, wl = o.wall || '#b5555f';
+        ctx.save(); ctx.strokeStyle = G.rgba(G.mix(wl, '#000000', .3), .5); ctx.lineWidth = 1;
+        for (const sy of [-1, 1]) { for (let k = 1; k < 3; k++) { const yy = y + sy * (r + wt * k / 3); ctx.beginPath(); for (let xx = x1; xx <= x2; xx += 12) ctx.lineTo(xx, yy + Math.sin(xx / 17 + k) * 1.2); ctx.stroke(); }
+          ctx.fillStyle = 'rgba(70,40,110,.7)'; for (let xx = x1 + 8; xx < x2; xx += 26) { ctx.beginPath(); ctx.ellipse(xx + (sy > 0 ? 13 : 0), y + sy * (r - 1.5), 6, 1.6, 0, 0, TAU); ctx.fill(); }
+          ctx.fillStyle = 'rgba(60,30,80,.45)'; for (let xx = x1 + 4; xx < x2; xx += 15) { ctx.beginPath(); ctx.ellipse(xx, y + sy * (r + wt * .5), 4, 1.1, .2 * sy, 0, TAU); ctx.fill(); } }
+        const hl = ctx.createLinearGradient(0, y - r - wt, 0, y - r); hl.addColorStop(0, 'rgba(255,255,255,0)'); hl.addColorStop(.6, 'rgba(255,255,255,.18)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = hl; ctx.fillRect(x1, y - r - wt, x2 - x1, wt);
+        ctx.restore();
+      }
     };
     G.glow = (x, y, r, col, a = .5) => { ctx.save(); const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, G.rgba(col, a)); g.addColorStop(1, G.rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore(); };
     G.pulse = (f = 1, ph = 0) => .5 + .5 * Math.sin(G.t * TAU * f + ph);
@@ -158,10 +266,30 @@
       path(); ctx.strokeStyle = wall; ctx.lineWidth = 2 * r + (o.wt || 10) * 2; ctx.stroke();
       path(); ctx.strokeStyle = G.mix(wall, '#ffffff', .18); ctx.lineWidth = 2 * r + (o.wt || 10) * .8; ctx.stroke();
       if (!o.solid) { path(); ctx.strokeStyle = lum; ctx.lineWidth = 2 * r; ctx.stroke(); path(); ctx.strokeStyle = G.mix(lum, '#ffffff', .12); ctx.lineWidth = r * .7; ctx.stroke(); }
+      if (G.real) { // cells in the wall and a wet sheen along it
+        path(); ctx.setLineDash([3, 11]); ctx.lineDashOffset = 0; ctx.strokeStyle = G.rgba(G.mix(wall, '#2a0a40', .6), .5); ctx.lineWidth = 2 * r + (o.wt || 10) * 1.2; ctx.stroke(); ctx.setLineDash([]);
+        if (!o.solid) { path(); ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = r * .35; ctx.stroke(); }
+      }
       ctx.restore();
     };
     // speckled tissue texture inside a rectangle (looks like parenchyma under a lens)
+    const TC = new Map();
     G.tissue = (x, y, w, h, col, seed = 1, n = 160, a = 1) => {
+      if (G.real && w > 20 && h > 20) { // packed cells with membranes and nuclei, threaded by a capillary with moving red cells (drawn once, cached)
+        const key = [Math.round(w), Math.round(h), col, seed].join('|'); let c = TC.get(key);
+        if (!c) { c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); const g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, w, h);
+          const cs = Math.max(14, Math.sqrt(w * h / Math.max(20, n * .8))); let i = 0;
+          for (let yy = 0; yy < h + cs; yy += cs * .86) for (let xx = (Math.round(yy / cs) % 2) * cs / 2; xx < w + cs; xx += cs, i++) {
+            const px = xx + (hash(i * 3 + seed) - .5) * cs * .35, py = yy + (hash(i * 7 + seed) - .5) * cs * .35, rr = cs * .55;
+            const gr = g.createRadialGradient(px - rr * .3, py - rr * .3, 1, px, py, rr); gr.addColorStop(0, G.mix(col, '#ffffff', .16)); gr.addColorStop(1, G.mix(col, '#000000', .12));
+            g.fillStyle = gr; g.beginPath(); g.ellipse(px, py, rr, rr * .9, hash(i) * 3, 0, TAU); g.fill(); g.strokeStyle = G.rgba(G.mix(col, '#000000', .45), .55); g.lineWidth = 1.2; g.stroke();
+            g.fillStyle = 'rgba(70,35,100,.7)'; g.beginPath(); g.ellipse(px + (hash(i * 5) - .5) * rr * .4, py + (hash(i * 9) - .5) * rr * .4, rr * .26, rr * .22, 0, 0, TAU); g.fill(); }
+          TC.set(key, c); if (TC.size > 60) TC.delete(TC.keys().next().value); }
+        ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(c, x, y, w, h);
+        const cy = y + h * (.3 + hash(seed) * .4); ctx.strokeStyle = 'rgba(130,20,30,.55)'; ctx.lineWidth = 6; ctx.beginPath(); for (let xx = 0; xx <= w; xx += 10) ctx.lineTo(x + xx, cy + Math.sin(xx / 40 + seed) * 12); ctx.stroke();
+        for (let i = 0; i < Math.max(3, w / 60); i++) { const u = ((hash(i + seed) + G.t * .06) % 1), xx = u * w; G.dot(x + xx, cy + Math.sin(xx / 40 + seed) * 12, 2.6, '#c8242c'); }
+        ctx.restore(); return;
+      }
       ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
       for (let i = 0; i < n; i++) { const px = x + hash(i * 3 + seed) * w, py = y + hash(i * 7 + seed * 2) * h, r = 3 + hash(i + seed * 5) * 9; ctx.fillStyle = G.rgba(G.mix(col, i % 3 ? '#000000' : '#ffffff', .25), .35); ctx.beginPath(); ctx.ellipse(px, py, r, r * .7, hash(i) * 3, 0, TAU); ctx.fill(); }
       ctx.restore();
@@ -217,10 +345,11 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     pan.innerHTML = `<div class="hd"><span class="lv">Cell</span><select aria-label="Choose a close-up"></select><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
 <div class="cvw"><canvas></canvas><div class="zm"></div></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀ Back</button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb on" title="Show or hide labels">Labels</button><button type="button" class="tx" hidden></button><button type="button" class="nx">Next ▶</button></div>
+<button type="button" class="lb on" title="Show or hide labels">Labels</button><span class="alhost"></span><button type="button" class="tx" hidden></button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d'); G = kit(ctx);
+    if (window.AnimLook) pan.querySelector('.alhost').appendChild(window.AnimLook.button());
     const q = s => pan.querySelector(s);
     q('.x').onclick = close;
     q('select').onchange = e => load(e.target.value);
@@ -291,6 +420,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); }
+    try { G.post(); } catch (e) {}
     ctx.restore();
   }
   function drag() {

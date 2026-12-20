@@ -21,6 +21,17 @@
       c.restore(); }
     if (o.hyal) { c.save(); G.blobPath(x, y, rx * .9, ry * .9, o.seed || x * .01, .05); c.lineWidth = 9 * o.hyal; c.strokeStyle = 'rgba(240,120,170,.75)'; c.stroke(); c.restore(); }
     G.blobPath(x, y, rx, ry, o.seed || x * .01, .07); c.lineWidth = 6 + (o.thick || 0) * 18; c.strokeStyle = o.wall || '#d98c94'; c.stroke();
+    if (G.real && r > 25) { // realistic: surfactant sheen, flat type I cells with their nuclei, plump type II cells with lamellar bodies, red cells in the septal capillaries
+      const sd = o.seed || x * .01, wl = 3 + (o.thick || 0) * 9;
+      G.blobPath(x, y, rx - wl - 1, ry - wl - 1, sd, .07); c.lineWidth = 2; c.strokeStyle = 'rgba(200,235,255,.22)'; c.stroke();
+      for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .3, k = 1 + .07 * (Math.sin(a * 3 + sd + G.t * .7) * .6 + Math.sin(a * 5 + sd * 2 - G.t * .5) * .4), px = x + Math.cos(a) * rx * k, py = y + Math.sin(a) * ry * k;
+        c.save(); c.translate(px, py); c.rotate(a + Math.PI / 2);
+        if (i % 4 === 1) { c.fillStyle = '#e9b8c0'; c.beginPath(); c.ellipse(0, wl * .8, 9, 7, 0, 0, TAU); c.fill(); c.fillStyle = '#6a3a8a'; c.beginPath(); c.arc(0, wl * .8 + 1, 3, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,255,255,.8)'; for (const d of [-4, 4]) { c.beginPath(); c.arc(d, wl * .8 - 2, 1.6, 0, TAU); c.fill(); } }
+        else if (i % 4 === 3) { c.fillStyle = '#c8242c'; c.beginPath(); c.ellipse(0, 0, 5, 3, 0, 0, TAU); c.fill(); }
+        else { c.fillStyle = 'rgba(90,50,120,.85)'; c.beginPath(); c.ellipse(0, wl * .25, 6, 1.8, 0, 0, TAU); c.fill(); }
+        c.restore(); }
+      if (o.mac) { const a = G.t * .3 + sd, px = x + Math.cos(a) * rx * .55, py = y + Math.sin(a) * ry * .55; G.cell(px, py, 13, 11, {fill: '#d8c8b0', edge: '#8a7a60', nr: .35, wob: .15, seed: sd}); }
+    }
     c.restore();
   }
   // capillary under a row of alveoli; ox(x) gives how much oxygen the blood has picked up by x (0..1)
@@ -44,12 +55,23 @@
     // ribs
     c.strokeStyle = 'rgba(220,220,220,.35)'; c.lineWidth = 7;
     for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { c.beginPath(); c.moveTo(cx + s * 30, 120 + i * 38); c.quadraticCurveTo(cx + s * 230, 100 + i * 38, cx + s * 300, 170 + i * 40); c.stroke(); }
+    if (G.real) { // radiograph detail: branching vessel markings fading to the periphery, clavicles, scapular edges, hila, film grain
+      c.lineCap = 'round';
+      const br = (x, y, a, L, w, d) => { if (d > 5 || L < 6) return; const x2 = x + Math.cos(a) * L, y2 = y + Math.sin(a) * L; c.strokeStyle = `rgba(200,200,200,${.32 - d * .05})`; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke();
+        br(x2, y2, a - .38 - G.hash(d + x) * .2, L * .72, w * .7, d + 1); br(x2, y2, a + .34 + G.hash(d + y) * .2, L * .68, w * .7, d + 1); };
+      for (const sd of [-1, 1]) { const hx = cx + sd * 70 + (o.shift || 0) * 60, hy = 290; c.fillStyle = 'rgba(170,170,170,.35)'; c.beginPath(); c.ellipse(hx, hy, 26, 40, 0, 0, TAU); c.fill();
+        for (const a of [-1.2, -.6, 0, .55, 1.1]) br(hx, hy, sd > 0 ? a : Math.PI - a, 55, 6, 0); }
+      c.strokeStyle = 'rgba(235,235,235,.7)'; c.lineWidth = 12; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(cx + sd * 28, 100); c.quadraticCurveTo(cx + sd * 150, 78, cx + sd * 260, 92); c.stroke(); }
+      c.strokeStyle = 'rgba(200,200,200,.25)'; c.lineWidth = 5; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(cx + sd * 250, 110); c.quadraticCurveTo(cx + sd * 230, 220, cx + sd * 280, 330); c.stroke(); }
+      c.strokeStyle = 'rgba(160,160,160,.6)'; c.lineWidth = 2; for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(cx - 20, 80 + i * 42); c.lineTo(cx + 20, 80 + i * 42); c.stroke(); }
+    }
     // heart, spine, trachea, diaphragm
     const sh = (o.shift || 0) * 60;
     c.fillStyle = '#9a9a9a'; c.beginPath(); c.ellipse(cx + 40 + sh, 380, 120 * (o.bigHeart ? 1.35 : 1), 95, -.2, 0, TAU); c.fill();
     c.fillStyle = '#7a7a7a'; c.fillRect(cx - 22, 60, 44, 520);
     c.fillStyle = '#111'; c.fillRect(cx - 9 + sh * .6, 60, 18, 120);
     c.fillStyle = '#c8c8c8'; c.beginPath(); c.moveTo(150, 600); c.lineTo(150, 500 - (o.hyp ? -30 : 0)); c.quadraticCurveTo(cx - 160, 420 + (o.hyp ? 60 : 0), cx - 20, 470); c.lineTo(cx + 20, 480); c.quadraticCurveTo(cx + 170, 440 + (o.hyp ? 60 : 0), 850, 510); c.lineTo(850, 600); c.fill();
+    if (G.real) for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(255,255,255,${G.hash(i * 3.7) * .06})`; c.fillRect(150 + G.hash(i * 1.3) * 700, 50 + G.hash(i * 2.9) * 540, 2, 2); }   // film grain
     c.restore();
   }
   // a whitish patch on the X-ray at lobe k

@@ -13,7 +13,7 @@ if (sim === 'lungs') {
   window.__cases = SCEN.map(c => c.id);
 }
 window.__setCase = k => { if (window.__sim.APP) window.__sim.APP.case = (window.__allLung || []).find(c => c.id === k); };
-await add('../../cellview.js'); await add('../../casewalk.js'); await add(`../../${sim}/walk${sim === 'lungs' ? 'lung' : 'heart'}.js`);
+await add('../../animlook.js'); await add('../../cellview.js'); await add('../../casewalk.js'); await add(`../../${sim}/walk${sim === 'lungs' ? 'lung' : 'heart'}.js`);
 localStorage.setItem('cw:follow', '0');
 setTimeout(() => { CaseWalk.open(); window.__ready = true; }, 400);
 </script></body></html>

@@ -255,11 +255,12 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     pan.innerHTML = `<div class="hd"><span class="tt">🎬 Step by step</span><button type="button" class="fd" title="Fold the box so you can see the 3D model">–</button><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀ Back</button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)">🧊 3D follows</button><button type="button" class="nx">Next ▶</button></div>
+<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)">🧊 3D follows</button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');
     G = window.CellView.kit(ctx);
+    if (window.AnimLook) pan.querySelector('.alhost').appendChild(window.AnimLook.button());
     G.k = (a, b) => ease((G.lt - a) / (b - a));
     // on a narrow canvas (phones) the words in the drawing are scaled up so they stay readable
     G.fk = 1; const tx0 = G.text, lb0 = G.label, rd0 = G.readout;
@@ -334,6 +335,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const s = cur.steps[step];
     if (prev && fadeT < 1) drawStep(prev, (now - prevT0) / 1000, 1, now);
     drawStep(s, (now - stepT0) / 1000, prev && fadeT < 1 ? ease(fadeT) : 1, now);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); try { G.post && G.post(); } catch (e) {} ctx.restore();
   }
   function drag() {
     const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip');
