@@ -5,7 +5,7 @@ const N = {hr:78, sbp:122, dbp:74, spo2:98, rr:15, t:36.9, cvp:7, lac:1.1, uop:6
 const v = o => ({...N, ...o});
 export const MORE5 = [
   {id:'endoleak', g:'Aorta', n:'Growing aneurysm sac after EVAR: endoleak', sum:'Routine scan 2 years after a stent graft shows the sac is bigger.',
-    story:'78-year-old man had EVAR for a 6.2 cm abdominal aortic aneurysm 2 years ago. He missed his scans for a year. Now well, but CT shows the sac has grown from 6.2 to 7.0 cm with contrast leaking around the top of the graft.',
+    story:'78-year-old man (retired musician) had EVAR for a 6.2 cm abdominal aortic aneurysm 2 years ago. He missed his scans for a year. Now well, but CT shows the sac has grown from 6.2 to 7.0 cm with contrast leaking around the top of the graft.',
     v:v({hr:70, sbp:146, dbp:82}), g2:{hr:66, sbp:128, dbp:74},
     les:[{t:'aneur', v:'desc', u:0.88, len:7, s:2.6}],
     view:'abdomen', hl:['desc', 'ra_L', 'ra_R', 'ima', 'luma3_R'],
@@ -27,7 +27,7 @@ export const MORE5 = [
     tx:{steps:[['cultures'], ['abx'], ['ctA'], ['repair']], harm:{steroid:'Steroids blunt the response to infection.', thrombin:'Not a simple pseudoaneurysm: this one is infected.'}}},
 
   {id:'ceahaem', g:'Brain and neck', n:'Swelling neck after carotid surgery: expanding haematoma', sum:'Stridor 3 hours after a carotid endarterectomy.',
-    story:'73-year-old man, 3 hours after a left carotid endarterectomy (patch closure) on aspirin and clopidogrel, with heparin given during surgery. The neck is swelling fast; voice changed, noisy breathing, struggling to swallow saliva.',
+    story:'73-year-old man (retired secretary), 3 hours after a left carotid endarterectomy (patch closure) on aspirin and clopidogrel, with heparin given during surgery. The neck is swelling fast; voice changed, noisy breathing, struggling to swallow saliva.',
     v:v({hr:112, sbp:176, dbp:92, rr:28, spo2:91}), g2:{hr:84, sbp:138, dbp:78, rr:16, spo2:97},
     les:[{t:'bleed', v:'cca_L', u:0.85, off:[1.2, 0, 1.2], size:[2.2, 3, 1.8]}],
     view:'neck', hl:['cca_L', 'ica_L', 'eca_L'],
@@ -38,7 +38,7 @@ export const MORE5 = [
     tx:{steps:[['oxy', 'sitUp'], ['repair'], ['vasodil', 'esmolol']], harm:{heparin:'More anticoagulation feeds the bleeding.', legs:'Lying flat worsens neck swelling and the airway.'}}},
 
   {id:'hyperperf', g:'Brain and neck', n:'Severe headache after a carotid stent: hyperperfusion syndrome', sum:'One-sided headache, high BP and a seizure 2 days after opening a tight stenosis.',
-    story:'68-year-old man with a 95% right carotid stenosis, stented 2 days ago. Now a severe right-sided headache, blood pressure 198/104, confusion and a focal seizure of the left arm.',
+    story:'68-year-old man (retired pharmacist) with a 95% right carotid stenosis, stented 2 days ago. Now a severe right-sided headache, blood pressure 198/104, confusion and a focal seizure of the left arm.',
     v:v({hr:96, sbp:198, dbp:104, rr:18}), g2:{hr:76, sbp:132, dbp:76},
     les:[{t:'sten', v:'ica_R', u:0.1, len:1.5, sev:0.1}],
     view:'brain', hl:['ica_R', 'mca_R', 'aca_R'],
@@ -73,7 +73,7 @@ export const MORE5 = [
     tx:{steps:[['duplex'], ['lmwh', 'heparin']], harm:{tpa:'Thrombolysis has no role and high bleeding risk.', ivcf:'A filter does not treat the clotting tendency and clots on itself.'}}},
 
   {id:'pwidfem', g:'Limb arteries', n:'Swollen pulsatile groin after injecting: infected pseudoaneurysm', sum:'Painful, red, pulsating groin lump in a person who injects drugs.',
-    story:'34-year-old woman who injects heroin into the right groin. Five days of a painful, hot, red swelling that is now pulsating; small spots of fresh bleeding from the skin. Fever 38.6 °C.',
+    story:'34-year-old woman (florist) who injects heroin into the right groin. Five days of a painful, hot, red swelling that is now pulsating; small spots of fresh bleeding from the skin. Fever 38.6 °C.',
     v:v({hr:118, sbp:108, dbp:62, t:38.6, rr:22, lac:2.4}), g2:{hr:90, sbp:118, dbp:70, t:37.4},
     les:[{t:'aneur', v:'cfa_R', u:0.7, len:1.5, s:3}, {t:'bleed', v:'cfa_R', u:0.7, off:[0, 0, 1.6], size:[2, 2, 1.5]}],
     skin:{red:[-9, 82, 14, 6]},
@@ -85,7 +85,7 @@ export const MORE5 = [
     tx:{steps:[['cultures'], ['abx'], ['duplex', 'ctA'], ['repair']], harm:{thrombin:'Thrombin injection does not treat an infected false aneurysm and may embolise.', pressure:'Compressing an infected pseudoaneurysm does not close it.'}}},
 
   {id:'splinf', g:'Visceral', n:'Left upper abdominal pain in AF: splenic infarct', sum:'Sudden LUQ pain and left shoulder-tip pain, off anticoagulation.',
-    story:'71-year-old woman with atrial fibrillation who stopped apixaban a month ago after a nosebleed. Sudden left upper abdominal pain spreading to the left shoulder, worse on breathing in. Irregular pulse. CT: a wedge-shaped area of the spleen that does not enhance.',
+    story:'71-year-old woman (retired bus dispatcher) with atrial fibrillation who stopped apixaban a month ago after a nosebleed. Sudden left upper abdominal pain spreading to the left shoulder, worse on breathing in. Irregular pulse. CT: a wedge-shaped area of the spleen that does not enhance.',
     v:v({hr:108, sbp:142, dbp:84, t:37.6, rr:20}), g2:{hr:82, sbp:128, dbp:76},
     les:[{t:'occl', v:'spa', u:0.85, len:2, sev:1}],
     focusOrg:true, view:'abdomen', hl:['spa', 'celiac', 'splv'],

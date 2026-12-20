@@ -6,7 +6,7 @@ const N = {hr:80, sbp:124, dbp:76, spo2:98, rr:16, t:36.9};
 const v = o => ({...N, ...o});
 export const MORE4 = [
   {id:'cbdcolic', g:'Biliary', n:'Biliary colic that came back yellow: common bile duct stone', sum:'Recurrent post-meal RUQ pain, now with dark urine and pale stools but no fever.',
-    story:'44-year-old woman with 6 months of attacks of right upper abdominal pain an hour after fatty meals, each lasting 2 to 4 hours. This attack has lasted a day; her urine is dark and stools pale. No fever. Bilirubin 4.1, ALP 390, ALT 240. Ultrasound: gallstones, CBD 9 mm.',
+    story:'44-year-old woman (preschool teacher) with 6 months of attacks of right upper abdominal pain an hour after fatty meals, each lasting 2 to 4 hours. This attack has lasted a day; her urine is dark and stools pale. No fever. Bilirubin 4.1, ALP 390, ALT 240. Ultrasound: gallstones, CBD 9 mm.',
     v:v({hr:92, sbp:132, dbp:80}), g2:{hr:76}, lab:{Bili:'4.1 mg/dL', ALP:'390 U/L', ALT:'240 U/L', Lipase:'60 U/L', WBC:'9.8'},
     les:[{t:'cbdstone', u:0.78, key:'Common bile duct stone'}, {t:'stones', at:'gb', n:6, r:0.26, key:'Gallstones'}], jaund:0.35, view:'gb', hl:['Gallbladder', 'Duodenum D2 (descending)'], keys:['Common bile duct', 'Ampulla of Vater and sphincter of Oddi'], img:'mrcp',
     find:['Biliary colic: the gallbladder contracts against a stone in its neck; pain is steady (not truly colicky), lasts 30 minutes to a few hours, and settles', 'A stone that passes into the common bile duct blocks bile flow: jaundice, dark urine, pale stools, itch; ALT can spike early then the ALP and bilirubin lead', 'Fever with jaundice and pain is cholangitis (Charcot triad): an emergency'],
@@ -38,7 +38,7 @@ export const MORE4 = [
     tx:{steps:[['labs'], ['fluids']], harm:{abx:'Antibiotics increase Shiga toxin release and the risk of HUS.', lopera:'Antimotility drugs keep the toxin in the gut longer and raise the HUS risk.', nsaid:'NSAIDs reduce kidney blood flow.'}}},
 
   {id:'impaction', g:'Obstruction and ischaemia', n:'"Diarrhoea" in a bed-bound older man: faecal impaction with overflow', sum:'Leaking liquid stool around a hard faecal mass, with confusion and urinary retention.',
-    story:'88-year-old man with dementia, on codeine and an anticholinergic bladder medicine, has been "incontinent of diarrhoea" for 3 days and is more confused. His bladder is palpable. Rectal exam: a large hard mass of stool.',
+    story:'88-year-old man (retired bank manager) with dementia, on codeine and an anticholinergic bladder medicine, has been "incontinent of diarrhoea" for 3 days and is more confused. His bladder is palpable. Rectal exam: a large hard mass of stool.',
     v:v({hr:96, sbp:146, dbp:80, t:37.1}), g2:{hr:78}, lab:{Na:'134', K:'3.3', Ca:'2.4 mmol/L', TSH:'normal', Cr:'1.3'},
     fx:[{from:'sig', to:'rec', type:1, amt:0.9}, {from:'asc', to:'sf', type:1, amt:0.45}], les:[{t:'mass', at:'rec', off:[0, 0, 0], s:[1.4, 1.8, 1.4], key:'Hard faecal mass'}],
     view:'rec', hl:['Rectum', 'Sigmoid colon'], img:'megacolon',
@@ -59,7 +59,7 @@ export const MORE4 = [
     tx:{steps:[['lft'], ['serol'], ['fluids']], harm:{pred:'Steroids do not help viral hepatitis.', nac:'Not paracetamol poisoning (though NAC is sometimes used in non-paracetamol liver failure, not here).'}}},
 
   {id:'ibs', g:'Inflammation and infection', n:'Years of bloating and alternating bowel habit: irritable bowel syndrome', sum:'Pain related to defaecation with no red flags; a positive diagnosis with limited tests.',
-    story:'29-year-old woman with 2 years of crampy lower abdominal pain that improves after opening her bowels, bloating by evening, and alternating loose and hard stools. No bleeding, weight loss or night symptoms. Worse with stress.',
+    story:'29-year-old woman (museum guide) with 2 years of crampy lower abdominal pain that improves after opening her bowels, bloating by evening, and alternating loose and hard stools. No bleeding, weight loss or night symptoms. Worse with stress.',
     v:v({}), g2:{}, lab:{Hb:'13.4 g/dL', CRP:'2', 'Coeliac serology (tTG)':'negative', 'Faecal calprotectin':'25 µg/g (normal)'},
     fx:[{from:'asc', to:'sig', type:8, amt:0.45}],
     view:'col', hl:['Sigmoid colon', 'Descending colon', 'Transverse colon'], img:'',
@@ -92,7 +92,7 @@ export const MORE4 = [
     tx:{steps:[['labs'], ['fluids'], ['lyte'], ['us']], harm:{lap:'Operating before the alkalosis is corrected risks post-operative apnoea.', metoclo:'A prokinetic will not open a hypertrophied pylorus.'}}},
 
   {id:'pegout', g:'Tubes and nutrition', n:'PEG tube pulled out 4 days after insertion', sum:'A confused patient pulls out a new gastrostomy; the tract has not matured.',
-    story:'76-year-old after a stroke had a PEG placed 4 days ago. During the night he pulled it out; the nurse restarted feeds through a urinary catheter pushed into the hole. Now abdominal pain, rigid abdomen, fever and HR 118.',
+    story:'81-year-old man after a stroke had a PEG placed 4 days ago. During the night he pulled it out; the nurse restarted feeds through a urinary catheter pushed into the hole. Now abdominal pain, rigid abdomen, fever and HR 118.',
     v:v({hr:118, sbp:104, dbp:60, rr:24, t:38.3}), g2:{hr:88, sbp:120, dbp:70, t:37.2}, lab:{WBC:'17', Lactate:'2.6', CRP:'180'},
     les:[{t:'perf', at:'sto_c', r:0.35, key:'Gastrostomy hole with no mature tract'}, {t:'fluid', at:'sto_c', off:[0, -1.5, 1.8], s:[2.4, 0.8, 1.8], key:'Feed and gastric contents in the peritoneum'}],
     view:'sto', hl:['Body of stomach', 'Fundus'], img:'freeair',
@@ -103,7 +103,7 @@ export const MORE4 = [
     tx:{steps:[['npo'], ['abx'], ['ctap'], ['lap']], harm:{feedbefore:'Feeding through an unconfirmed tube adds more feed to the peritoneum.', feednow:'Feeds must stop until the leak is controlled.'}}},
 
   {id:'thromhaem', g:'Anorectal', n:'Sudden painful lump at the anus: thrombosed external haemorrhoid', sum:'Exquisitely tender blue lump at the anal verge after straining.',
-    story:'38-year-old man had a painful lump at the back passage appear yesterday after straining. Constant severe pain, worse sitting. A tense, bluish, tender 1.5 cm lump at the anal verge below the dentate line.',
+    story:'38-year-old man (piano teacher) had a painful lump at the back passage appear yesterday after straining. Constant severe pain, worse sitting. A tense, bluish, tender 1.5 cm lump at the anal verge below the dentate line.',
     v:v({hr:90}), g2:{hr:76}, lab:{Hb:'14.6 g/dL'}, glass:true,
     les:[{t:'mass', at:'anus', off:[0.9, -0.4, 0.5], s:[0.6, 0.6, 0.55], mat:'varix', key:'Thrombosed external haemorrhoid'}],
     view:'rec', hl:['Anal canal', 'Rectum'], img:'fissure',
