@@ -1,7 +1,7 @@
 // Collects every image credit the simulators ship, by evaluating their data files and walking the values.
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-export const SIMS = ['brain-sim','heart','lungs','vascular','nervous-system','musculoskeletal','digestive','endocrine','renal','reproductive'];
+export const SIMS = ['brain-sim','heart','lungs','vascular','nervous-system','musculoskeletal','digestive','endocrine','renal','reproductive','blood'];
 const DATA = /^(images|partsimg|partsreuse|cellimgs|rimgdata|oipics|exampics|realimg|cellscn|cellscenes|cellanim|devinfo|structs|components|data|info|anatomy|learn|atlas|regions|closeups?|txpics)\.js$/;
 function evalFile(file) {
   let src = fs.readFileSync(file, 'utf8');
@@ -25,7 +25,7 @@ export function scan(sim) {
       if (typeof v[0] === 'string' && /\.(jpe?g|png|gif|webp)$/i.test(v[0]) && typeof v[1] === 'string') {
         // [src, credit, page, cap] (partsreuse) or [src, cap, credit] (exampics)
         if (LIC.test(v[1]) || /^https?:/.test(v[2] || '')) add(v[0], {credit: v[1], page: /^https?:/.test(v[2] || '') ? v[2] : '', cap: v[3] || ''});
-        else if (typeof v[2] === 'string') add(v[0], {cap: v[1], credit: v[2]});
+        else if (typeof v[2] === 'string') add(v[0], {cap: v[1], credit: v[2], page: /^https?:/.test(v[3] || '') ? v[3] : ''});
       }
       v.forEach(x => walk(x, depth + 1)); return;
     }
@@ -40,7 +40,8 @@ export function scan(sim) {
   for (const f of fs.readdirSync(dir)) if (DATA.test(f)) { const r = evalFile(path.join(dir, f)); if (r.err) errs.push(f + ': ' + r.err); walk(r.G); }
   // partsimg: slug -> [file, 'File:...'] (Wikimedia Commons, licence on the file page)
   const pi = evalFile(path.join(dir, 'partsimg.js')).G.PARTS_IMG || {};
-  for (const k in pi) { const [f, t] = pi[k]; found.set('img/parts/' + f, {credit: 'Wikimedia Commons: ' + t.replace(/^File:/, ''), page: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_'))}); }
+  // or [file, 'author, licence', source page, caption] (2026-12-20 onward)
+  for (const k in pi) { const [f, t, u, c] = pi[k]; found.set('img/parts/' + f, /^File:/.test(t) ? {credit: 'Wikimedia Commons: ' + t.replace(/^File:/, ''), page: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_'))} : {credit: t, page: u || '', cap: c || ''}); }
   const files = []; const rec = d => { if (!fs.existsSync(d)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? rec(p) : files.push(path.relative(dir, p)); } };
   rec(path.join(dir, 'img'));
   for (const j of ['img/parts/oi-credits.json']) if (fs.existsSync(path.join(dir, j))) walk(JSON.parse(fs.readFileSync(path.join(dir, j), 'utf8')));

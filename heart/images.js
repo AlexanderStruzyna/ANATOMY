@@ -358,5 +358,355 @@ export const IMG = {
 "credit": "BruceBlaus, CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Mitral_Valve_Prolapse.png",
 "title": "Mitral Valve Prolapse.png"
+},
+"pacefail": {
+"src": "img/pacefail.jpg",
+"cap": "Pacing threshold test: as the pacemaker turns its output down, the spikes stop being followed by a beat. That is loss of capture, the same picture as failure to capture",
+"credit": "Michael Rosengarten BEng, MD.McGill, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:E290_(CardioNetworks_ECGpedia).jpg",
+"title": "E290 (CardioNetworks ECGpedia).jpg"
+},
+"lvad": {
+"src": "img/lvad.jpg",
+"cap": "Chest X-ray of a patient with a left ventricular assist device (pump at the apex, outflow graft to the aorta) and an ICD",
+"credit": "Hellerhoff, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Left_ventricular_assist_device_-_56jm_-_Roe_-_001.jpg",
+"title": "Left ventricular assist device - 56jm - Roe - 001.jpg"
+},
+"asystole": {
+"src": "img/asystole.jpg",
+"cap": "Asystole on a monitor: a flat line. Check leads, gain and a second lead before calling it, because fine VF can hide in one lead",
+"credit": "J. Heuser, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Asystole.JPG",
+"title": "Asystole.JPG"
+},
+"bbccb": {
+"src": "img/bbccb.jpg",
+"cap": "Lipid emulsion: a rescue option in life-threatening overdose of a fat-soluble drug once high-dose insulin, calcium and pressors are running",
+"credit": "James Heilman, MD, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:LipidEmulsion.JPG",
+"title": "LipidEmulsion.JPG"
+},
+"anaphylaxis": {
+"src": "img/anaphylaxis.jpg",
+"cap": "Urticaria (hives): raised, itchy wheals. With low blood pressure or wheeze this is anaphylaxis and needs intramuscular adrenaline now",
+"credit": "Psixtras, CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Hives_urticaria.jpg",
+"title": "Hives urticaria.jpg"
+},
+"flash": {
+"src": "img/flash.jpg",
+"cap": "Chest X-ray in acute heart failure, annotated: big heart, upper-lobe diversion, Kerley B lines, bat-wing oedema and effusions",
+"credit": "Mikael Häggström, CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_with_signs_of_congestive_heart_failure_-_annotated.jpg",
+"title": "Chest radiograph with signs of congestive heart failure - annotated.jpg"
+},
+"myocarditis": {
+"src": "img/myocarditis.jpg",
+"cap": "Lymphocytic myocarditis under the microscope: lymphocytes invading the muscle with heart muscle cells dying next to them",
+"credit": "Mikael Häggström, M.D., CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Histopathology_of_lymphocytic_myocarditis_with_myocyte_necrosis,_annotated.jpg",
+"title": "Histopathology of lymphocytic myocarditis with myocyte necrosis, annotated.jpg"
+},
+"rupture": {
+"src": "img/rupture.jpg",
+"cap": "Ruptured myocardial infarct at autopsy: a tear through the soft, dead wall a few days after the heart attack",
+"credit": "Narraburra, CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Ruptured_myocardial_infarct.jpg",
+"title": "Ruptured myocardial infarct.jpg"
+},
+"wellens": {
+"src": "img/wellens.jpg",
+"cap": "Wellens pattern: deep symmetric (or biphasic) T waves in V2-V3 while pain-free. A warning of a critical proximal LAD stenosis: no stress test",
+"credit": "Jer5150, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Wellens'_Syndrome.png",
+"title": "Wellens' Syndrome.png"
+},
+"sss": {
+"src": "img/sss.jpg",
+"cap": "Tachy-brady syndrome: a slow junctional escape rhythm after a run of fast atrial rhythm stops",
+"credit": "Steven Fruitsmaak, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Brady-tachy_syndrome_AV-junctional_rhythm.png",
+"title": "Brady-tachy syndrome AV-junctional rhythm.png"
+},
+"peripartum": {
+"src": "img/peripartum.jpg",
+"cap": "Peripartum cardiomyopathy: the left ventricle dilates and thins, and the ejection fraction falls, late in pregnancy or soon after",
+"credit": "Muhammad Sanusi, CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Peripartum_cardiomyopathy.png",
+"title": "Peripartum cardiomyopathy.png"
+},
+"transplant": {
+"src": "img/transplant.jpg",
+"cap": "A heart transplant operation. The new heart has no nerve supply, so it speeds up only slowly, from circulating adrenaline",
+"credit": "Henryk Michalak, Klinika Kardiochirurgii w Łodzi, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Heart_transplantation_by_prof._Jan_Witold_Moll.jpg",
+"title": "Heart transplantation by prof. Jan Witold Moll.jpg"
+},
+"sgarb": {
+"src": "img/sgarb.jpg",
+"cap": "Left bundle branch block: broad QRS, broad notched R in V6, deep S in V1. Sgarbossa looks for ST changes that go the same way as the QRS",
+"credit": "Madhero88, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Left_bundle_branch_block.svg",
+"title": "Left bundle branch block.svg"
+},
+"tavrchb": {
+"src": "img/tavrchb.jpg",
+"cap": "Chest X-ray after transcatheter aortic valve implantation (TAVI): the metal frame sits right beside the AV node and bundle of His",
+"credit": "Hellerhoff, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:TAVI_und_Sklerose_Aorta_91W_-_CR_pa_-_001.jpg",
+"title": "TAVI und Sklerose Aorta 91W - CR pa - 001.jpg"
+},
+"lyme": {
+"src": "img/lyme.jpg",
+"cap": "Erythema migrans, the \"bull's-eye\" rash of Lyme disease. Lyme carditis causes heart block that can change from minute to minute",
+"credit": "James Gathany, CDC, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Bullseye_rash_linked_to_Lyme_disease.jpg",
+"title": "Bullseye rash linked to Lyme disease.jpg"
+},
+"commotio": {
+"src": "img/commotio.jpg",
+"cap": "The risk zone for commotio cordis: a blow over the heart during the T wave can trigger ventricular fibrillation",
+"credit": "Agateller, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Commotio_Cordis_Risk_Zone.jpg",
+"title": "Commotio Cordis Risk Zone.jpg"
+},
+"lvaneur": {
+"src": "img/lvaneur.jpg",
+"cap": "Left ventricular aneurysm: a thin scarred bulge at the apex after an anterior infarct, a source of clot and ventricular tachycardia",
+"credit": "Patrick J. Lynch, medical illustrator, CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Heart_lv_aneurysm_4c.jpg",
+"title": "Heart lv aneurysm 4c.jpg"
+},
+"arvc": {
+"src": "img/arvc.jpg",
+"cap": "Cardiac MRI in arrhythmogenic right ventricular cardiomyopathy: a dilated right ventricle with fatty, thinned walls",
+"credit": "Thiene et al., CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Arvd_MRI.jpg",
+"title": "Arvd MRI.jpg"
+},
+"storm": {
+"src": "img/storm.jpg",
+"cap": "Bilateral exophthalmos from Graves disease, the commonest cause of thyroid storm",
+"credit": "CDC/Dr. Sellers/Emory University, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Bilateral_exophthalmos.jpg",
+"title": "Bilateral exophthalmos.jpg"
+},
+"myxed": {
+"src": "img/myxed.jpg",
+"cap": "Myxoedema: puffy face and eyelids, dry skin and thin eyebrows in severe hypothyroidism",
+"credit": "Herbert L. Fred, MD and Hendrik A. van Dijk, CC BY 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Myxedema_face.png",
+"title": "Myxedema face.png"
+},
+"svtwpw": {
+"src": "img/svtwpw.jpg",
+"cap": "Wolff-Parkinson-White in sinus rhythm: short PR and a slurred delta wave from the accessory pathway",
+"credit": "Ksheka (en.wikipedia), CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Wolff-Parkinson-White_syndrome_12_lead_EKG.png",
+"title": "Wolff-Parkinson-White syndrome 12 lead EKG.png"
+},
+"tof": {
+"src": "img/tof.jpg",
+"cap": "Tetralogy of Fallot: pulmonary stenosis, ventricular septal defect, overriding aorta and right ventricular hypertrophy",
+"credit": "Mariana Ruiz (LadyofHats), Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Tetralogy_of_Fallot.svg",
+"title": "Tetralogy of Fallot.svg"
+},
+"coarct": {
+"src": "img/coarct.jpg",
+"cap": "Coarctation of the aorta: a narrowing just beyond the left subclavian artery, with collaterals carrying blood around it",
+"credit": "Kuroczynski, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Coarctatio_aortae_01.png",
+"title": "Coarctatio aortae 01.png"
+},
+"pda": {
+"src": "img/pda.jpg",
+"cap": "Patent ductus arteriosus: the fetal channel between the aorta and pulmonary artery stays open after birth",
+"credit": "BrownCow, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Patent_ductus_arteriosus.svg",
+"title": "Patent ductus arteriosus.svg"
+},
+"tga": {
+"src": "img/tga.jpg",
+"cap": "Transposition of the great arteries: the aorta leaves the right ventricle and the pulmonary artery the left, so two circuits run in parallel",
+"credit": "Laboratoires Servier, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Cardiovascular_system_-_Congenital_heart_disease_-_Transposition_of_great_arteries_--_Smart-Servier.png",
+"title": "Cardiovascular system - Congenital heart disease - Transposition of great arteries -- Smart-Servier.png"
+},
+"eisenmenger": {
+"src": "img/eisenmenger.jpg",
+"cap": "Finger clubbing, a sign of long-standing cyanosis such as Eisenmenger syndrome",
+"credit": "Ann McGrath, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:ClubbingFingers1.jpg",
+"title": "ClubbingFingers1.jpg"
+},
+"typeb": {
+"src": "img/typeb.jpg",
+"cap": "CT of a Stanford type B dissection: the flap is in the descending aorta only, beyond the left subclavian artery",
+"credit": "JasonRobertYoungMD, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Descending_(Type_B_Stanford)_Aortic_Dissection.PNG",
+"title": "Descending (Type B Stanford) Aortic Dissection.PNG"
+},
+"oversense": {
+"src": "img/oversense.jpg",
+"cap": "Ventricular oversensing: the pacemaker mistakes noise for beats and withholds pacing, leaving pauses",
+"credit": "CardioNetworks: Drj, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ventricular_oversensing_(CardioNetworks_ECGpedia).svg",
+"title": "Ventricular oversensing (CardioNetworks ECGpedia).svg"
+},
+"undersense": {
+"src": "img/undersense.jpg",
+"cap": "Ventricular undersensing: the pacemaker misses the patient's own beats and fires spikes on top of them",
+"credit": "CardioNetworks: Drj, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ventricular_undersensing_(CardioNetworks_ECGpedia).svg",
+"title": "Ventricular undersensing (CardioNetworks ECGpedia).svg"
+},
+"atypmi": {
+"src": "img/atypmi.jpg",
+"cap": "Inferior STEMI: ST elevation in II, III and aVF with reciprocal ST depression in aVL",
+"credit": "Glenlarson, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:12_lead_generated_inferior_MI.JPG",
+"title": "12 lead generated inferior MI.JPG"
+},
+"type2mi": {
+"src": "img/type2mi.jpg",
+"cap": "A bleeding duodenal ulcer at endoscopy. Blood loss and low pressure starve the heart muscle: a type 2 MI",
+"credit": "Ashashyou, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Melena_Bleeding_DU.jpg",
+"title": "Melena Bleeding DU.jpg"
+},
+"hfpef": {
+"src": "img/hfpef.jpg",
+"cap": "Echocardiogram showing left ventricular hypertrophy, the thick stiff wall behind most heart failure with preserved ejection fraction",
+"credit": "hugovillarroelabrego, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:FIGURA_10.jpg",
+"title": "FIGURA 10.jpg"
+},
+"uremicperi": {
+"src": "img/uremicperi.jpg",
+"cap": "Fibrinous pericarditis (\"bread and butter\" heart): the shaggy fibrin that makes a rub, here as in uraemia",
+"credit": "Krystyna Bielnik, Dariusz Młoczkowski et al., CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pericarditis_fibrinosa.jpg",
+"title": "Pericarditis fibrinosa.jpg"
+},
+"myxoma": {
+"src": "img/myxoma.jpg",
+"cap": "Atrial myxoma under the microscope: scattered tumour cells in a loose, jelly-like background",
+"credit": "Nephron, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Atrial_myxoma_low_mag.jpg",
+"title": "Atrial myxoma low mag.jpg"
+},
+"holiday": {
+"src": "img/holiday.jpg",
+"cap": "Atrial fibrillation: irregularly irregular QRS complexes and no P waves",
+"credit": "Ewingdo, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:ECG_Atrial_Fibrillation_98_bpm.jpg",
+"title": "ECG Atrial Fibrillation 98 bpm.jpg"
+},
+"lqt": {
+"src": "img/lqt.jpg",
+"cap": "Congenital long QT (type 2): a very long QT with T waves that alternate beat to beat, a sign of high risk of torsades",
+"credit": "Shashank P. Behere, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:PMC4608198_Shashank_2015_Long_QT2_with_T-wave_alternans.jpg",
+"title": "PMC4608198 Shashank 2015 Long QT2 with T-wave alternans.jpg"
+},
+"sarcoid": {
+"src": "img/sarcoid.jpg",
+"cap": "Chest X-ray in sarcoidosis. Cardiac sarcoid causes heart block and ventricular tachycardia in younger adults",
+"credit": "Mikael Häggström, CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Chest_X-ray_of_sarcoidosis_nodules.png",
+"title": "Chest X-ray of sarcoidosis nodules.png"
+},
+"hypoca": {
+"src": "img/hypoca.jpg",
+"cap": "Low calcium: a long QT made by a long, flat ST segment, with a normal T wave at the end",
+"credit": "Ewingdo, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:ECG_Hypocalcemia.jpg",
+"title": "ECG Hypocalcemia.jpg"
+},
+"brady-drugs": {
+"src": "img/brady-drugs.jpg",
+"cap": "Sinus bradycardia at 49 a minute. In BRASH, drugs and a rising potassium slow the heart together",
+"credit": "Ewingdo, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:ECG_Sinus_Bradycardia_49_bpm.jpg",
+"title": "ECG Sinus Bradycardia 49 bpm.jpg"
+},
+"stableangina": {
+"src": "img/stableangina.jpg",
+"cap": "Coronary angiogram: a tight narrowing in the proximal left anterior descending artery",
+"credit": "6129bm, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:High_degree_stenosis_in_proximal_LAD.jpg",
+"title": "High degree stenosis in proximal LAD.jpg"
+},
+"stentthromb": {
+"src": "img/stentthromb.jpg",
+"cap": "A drug-eluting coronary stent. Until its struts are covered by lining cells, stopping antiplatelet drugs lets clot form on the metal",
+"credit": "Scientific Animations, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Drug-eluting_stent.jpg",
+"title": "Drug-eluting stent.jpg"
+},
+"bigeminy": {
+"src": "img/bigeminy.jpg",
+"cap": "Ventricular bigeminy: every normal beat is followed by a broad early ventricular beat",
+"credit": "James Heilman, MD, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Bigeminy.jpg",
+"title": "Bigeminy.jpg"
+},
+"icdshocks": {
+"src": "img/icdshocks.jpg",
+"cap": "A dual-chamber ICD, labelled: the can, atrial lead and the right ventricular lead with its shocking coil",
+"credit": "PeaBrainC, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Labelled_DDD_ICD.jpg",
+"title": "Labelled DDD ICD.jpg"
+},
+"hyperkarrest": {
+"src": "img/hyperkarrest.jpg",
+"cap": "How the ECG changes as potassium rises: peaked T, wide QRS, lost P waves, then a sine wave before arrest",
+"credit": "Mikael Häggström, Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:ECG_in_hyperkalemia.png",
+"title": "ECG in hyperkalemia.png"
+},
+"kawasaki": {
+"src": "img/kawasaki.jpg",
+"cap": "Kawasaki disease: red eyes, cracked lips, strawberry tongue, rash, swollen hands and feet, and the coronary aneurysms that make it dangerous",
+"credit": "BruceBlaus, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Disease.png",
+"title": "Kawasaki Disease.png"
+},
+"dressler": {
+"src": "img/dressler.jpg",
+"cap": "Pericarditis ECG: widespread concave ST elevation with PR depression, the picture of Dressler syndrome",
+"credit": "James Heilman, MD, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:PericarditisECG.JPG",
+"title": "PericarditisECG.JPG"
+},
+"pve": {
+"src": "img/pve.jpg",
+"cap": "A bioprosthetic (tissue) heart valve. Its sewing ring and leaflets can be seeded with bacteria: prosthetic valve endocarditis",
+"credit": "Stif Komar, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Artificial_biological_heart_valve.JPG",
+"title": "Artificial biological heart valve.JPG"
+},
+"pheo": {
+"src": "img/pheo.jpg",
+"cap": "Phaeochromocytoma under the microscope: nests of large adrenaline-making cells with granular purple cytoplasm",
+"credit": "Nephron, CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pheochromocytoma_high_mag.jpg",
+"title": "Pheochromocytoma high mag.jpg"
+},
+"lvthrombus": {
+"src": "img/lvthrombus.jpg",
+"cap": "A left ventricular thrombus on imaging, sitting in the akinetic apex after a large anterior infarct",
+"credit": "Doepp et al., CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ventricular_thrombus.png",
+"title": "Ventricular thrombus.png"
+},
+"scad": {
+"src": "img/scad.jpg",
+"cap": "Spontaneous coronary artery dissection: blood tracks into the artery wall and squeezes the true lumen shut",
+"credit": "Vumedgr, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:RevisedSCAD.png",
+"title": "RevisedSCAD.png"
 }
 };
