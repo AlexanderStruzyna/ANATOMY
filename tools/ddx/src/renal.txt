@@ -212,7 +212,6 @@
 ## alkalosis | Metabolic alkalosis
 @ renal: metalk gitelman
 @ blood: vomit
-@ digestive: goo
 - Vomiting or NG suction | Urine chloride under 20 mmol/L (saline responsive).
 - Diuretics | Urine chloride high while on the drug, low after.
 - Hyperaldosteronism | Hypertension, low potassium, urine chloride high.

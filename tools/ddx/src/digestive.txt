@@ -1,0 +1,266 @@
+# Digestive differentials. US English.
+
++ gdableed digestive: dieul syncgib
++ hypercal digestive: hypercalpanc
+
+## ugib-other | Upper GI bleeding from a tear
+@ digestive: mw
+- Peptic ulcer | Epigastric pain, NSAIDs or H. pylori, ulcer on endoscopy.
+- Varices | Cirrhosis, large-volume bleed.
+- !Boerhaave (full-thickness rupture) | Chest pain, subcutaneous air, unwell after vomiting; no endoscopy until a contrast study.
+- Esophagitis | Small streaks of blood with reflux symptoms.
+= Hematemesis after repeated retching or vomiting, with a longitudinal mucosal tear at the gastroesophageal junction on endoscopy; most stop on their own.
+
+## lgib | Lower GI bleeding
+@ digestive: div angio meckel haem
+- Diverticular bleed | Painless large-volume bright red or maroon blood in an older adult.
+- Angiodysplasia | Recurrent slow or brisk bleeding in the elderly, kidney failure or aortic stenosis (Heyde syndrome).
+- !Brisk upper GI bleed | Up to 15% of bright red rectal bleeding with shock is from the upper gut; high BUN to creatinine ratio; consider endoscopy first.
+- Colon cancer | Iron deficiency, change in bowel habit, weight loss.
+- Ischemic colitis or IBD | Pain and diarrhea with blood.
+- Meckel diverticulum | Painless bleeding in a child or young adult; technetium scan.
+- Hemorrhoids | Bright red on the paper, after stool, no anemia; still colonoscopy if over 45 or other features.
+= Colonoscopy after bowel prep, or CT angiography for active brisk bleeding (needs at least 0.5 mL/min), then embolization.
+
+## sbp | Spontaneous bacterial peritonitis
+@ digestive: sbp
+- !Secondary (surgical) peritonitis | Several organisms, ascitic glucose under 50 mg/dL, protein over 1 g/dL, LDH above serum (Runyon criteria): look for perforation.
+- Hepatic encephalopathy from another trigger | Normal ascitic neutrophils.
+- Peritoneal carcinomatosis | Malignant cells, high protein ascites.
+- Tuberculous peritonitis | Lymphocytes, high adenosine deaminase.
+= Ascitic fluid neutrophils 250/µL or more in a patient with cirrhosis and no surgical source; give ceftriaxone and albumin (1.5 g/kg day 1, 1 g/kg day 3).
+
+## ah | Alcohol-associated hepatitis
+@ digestive: ah
+- Acetaminophen injury | Very high transaminases (thousands); AH rarely has AST over 400 IU/L.
+- Decompensated cirrhosis from infection | SBP, pneumonia.
+- Biliary obstruction | Dilated ducts.
+- Drug-induced or viral hepatitis | History and serology.
+- Ischemic hepatitis | Recent hypotension.
+= Jaundice within 8 weeks of heavy drinking, AST to ALT ratio over 1.5 with AST under 400, bilirubin over 3 mg/dL; Maddrey score 32 or more or MELD over 20 means severe (consider prednisolone).
+
+## liver-mass | Liver mass or abscess
+@ digestive: abscess hcc
+- Pyogenic abscess | Fever, biliary source or diverticulitis, rim-enhancing collection.
+- Amebic abscess | Travel, single large right lobe lesion, positive serology.
+- Hepatocellular carcinoma | Cirrhosis, arterial enhancement with washout (LI-RADS 5), high AFP.
+- Metastases | Several lesions, known primary.
+- Hemangioma or focal nodular hyperplasia | Benign typical imaging.
+= Multiphase CT or MRI; drain abscesses, diagnose HCC on imaging criteria in cirrhosis.
+
+## biliary | Gallstone disease and cholangitis
+@ digestive: chole cholang acalc cbdcolic mirizzi
+@ blood: cbd_stone
+- Biliary colic | Pain under 6 hours, no fever, normal white count.
+- Acute cholecystitis | Pain over 6 hours, fever, Murphy sign, gallbladder wall thick with fluid.
+- Choledocholithiasis | Jaundice, dilated duct, high ALP and bilirubin.
+- !Acute cholangitis | Fever, jaundice, pain (Charcot); add shock and confusion (Reynolds): urgent ERCP.
+- Mirizzi syndrome | Stone in the gallbladder neck compressing the common hepatic duct.
+- Mimics | Peptic ulcer, pancreatitis, right lower lobe pneumonia, inferior MI, hepatitis.
+= Right upper quadrant ultrasound with liver tests (Tokyo guidelines for cholecystitis and cholangitis); MRCP or EUS when the duct is in question.
+
+## gsileus | Gallstone ileus
+@ digestive: gsileus
+- Adhesive bowel obstruction | Previous surgery, no air in the bile ducts.
+- Hernia | Visible lump.
+- Tumor | Mass at the transition point.
+= Rigler triad on CT: small bowel obstruction, pneumobilia and an ectopic gallstone (often at the ileocecal valve) in an older woman.
+
+## panc | Acute pancreatitis
+@ digestive: panc gpanc necpanc htg pepanc pseudo
+@ blood: pancreatitis
+- !Perforated ulcer | Free air, sudden board-like rigidity.
+- !Mesenteric ischemia | Pain out of proportion, lactate; lipase can rise mildly.
+- !Ruptured AAA or inferior MI | Back pain or ECG changes.
+- Cholecystitis or cholangitis | Ultrasound shows the gallbladder disease.
+- Diabetic ketoacidosis | Abdominal pain with high glucose; lipase can rise without pancreatitis.
+= Two of three: typical epigastric pain to the back, lipase over 3 times normal, imaging findings. Then find the cause: gallstones (ALT over 150 suggests), alcohol, triglycerides over 1000 mg/dL, calcium, drugs, ERCP.
+
+## pdac | Pancreatic and periampullary cancer
+@ digestive: pdac klatskin
+- Choledocholithiasis | Painful, fluctuating jaundice with stones.
+- Chronic pancreatitis | Calcifications, alcohol, long history.
+- Autoimmune pancreatitis | Sausage-shaped gland, high IgG4, responds to steroids.
+- Primary sclerosing cholangitis | IBD, beaded ducts.
+= Painless jaundice with weight loss, a palpable gallbladder (Courvoisier sign), mass on pancreatic protocol CT, CA 19-9 high, tissue on EUS biopsy.
+
+## sbo | Small bowel obstruction
+@ digestive: sbo hernia intus ileusspine
+@ reproductive: hernia
+- Paralytic ileus | After surgery, quiet abdomen, gas throughout bowel including colon, no transition point.
+- !Strangulation | Constant pain, fever, tachycardia, peritonism, high lactate: surgery now.
+- Large bowel obstruction | Distended colon.
+- Gastroenteritis | Diarrhea, no distension.
+= CT with dilated small bowel (over 3 cm) and a transition point; adhesions, hernias (always check groins) or intussusception (target sign) are the causes.
+
+## volvulus | Volvulus and colonic obstruction
+@ digestive: volv cvolv gvolv lbo ogilvie
+- Sigmoid volvulus | Coffee bean sign from the left lower quadrant in an older, constipated patient.
+- Cecal volvulus | Dilated cecum in the left upper quadrant, younger.
+- Ogilvie syndrome (pseudo-obstruction) | No mechanical point, ill or postoperative patient; cecum over 12 cm risks perforation: neostigmine.
+- Colon cancer | Gradual, apple core lesion.
+- Gastric volvulus | Borchardt triad: pain, retching without vomit, cannot pass an NG tube.
+= CT shows the twist (whirl sign) or the obstruction; sigmoid volvulus is decompressed endoscopically.
+
+## appy | Appendicitis
+@ digestive: appy appypreg
+- !Ectopic pregnancy | Positive pregnancy test.
+- Ovarian torsion or cyst | Sudden pain, ultrasound.
+- Mesenteric adenitis | Child with viral illness, enlarged nodes.
+- Crohn ileitis | Chronic, thickened terminal ileum.
+- Pyelonephritis or ureteric stone | Urine findings.
+= Pain migrating from the periumbilical area to the right lower quadrant with fever, raised white count and an enlarged appendix (over 6 mm, non-compressible) on ultrasound, CT or MRI (in pregnancy).
+* In pregnancy the appendix moves up with the uterus.
+
+## diverticulitis | Diverticulitis
+@ digestive: diverticulitis
+- Colon cancer | Can look the same; colonoscopy 6 to 8 weeks later.
+- Ischemic colitis | Bloody diarrhea, watershed.
+- Ovarian pathology | Pelvic ultrasound.
+- IBD or infectious colitis | Longer segments, diarrhea.
+= Left lower quadrant pain with fever and CT showing inflamed diverticula; abscess over 3 to 4 cm needs drainage.
+
+## perf | Perforated viscus
+@ digestive: perf coloperf leak bileleak
+- !Pancreatitis | Lipase high, no free air.
+- !Myocardial infarction | Epigastric pain with ECG change.
+- Normal postoperative free air | Can last 1 to 2 weeks after surgery; a leak shows fluid, contrast leak and clinical worsening.
+- Bile leak | After cholecystectomy, biloma on ultrasound.
+= Sudden severe pain with peritonism and free air on erect chest film or CT.
+
+## colitis | Severe colitis
+@ digestive: cdi asuc microcol
+- C. difficile | Recent antibiotics, toxin positive, white count can be very high.
+- Ulcerative colitis | Continuous from the rectum, bloody diarrhea over 6 a day (Truelove-Witts).
+- Infectious colitis | Stool culture (Campylobacter, Salmonella, Shigella, STEC).
+- Ischemic colitis | Older, watershed.
+- CMV colitis | Immunosuppressed, steroid refractory UC.
+- Microscopic colitis | Watery diarrhea, normal colonoscopy, biopsy shows it.
+= Stool tests (C. difficile, cultures), flexible sigmoidoscopy with biopsy; toxic megacolon is a colon over 6 cm with systemic toxicity.
+
+## crohn | Crohn disease
+@ digestive: crohn
+- Appendicitis | Acute.
+- Intestinal tuberculosis | Travel, necrotizing granulomas.
+- Lymphoma | Mass.
+- Infectious ileitis (Yersinia) | Self-limited.
+= Transmural, skip lesions with granulomas on biopsy; terminal ileum on MR enterography.
+
+## esoph | Swallowing problems and esophageal disease
+@ digestive: food battery achal gerd zenker oescancer eoe caustic
+- Food bolus impaction | Sudden inability to swallow saliva; often eosinophilic esophagitis in a young man.
+- !Button battery | Halo sign on X-ray: remove within 2 hours (honey or sucralfate on the way in children).
+- Achalasia | Solids and liquids from the start, bird beak on swallow, manometry.
+- Cancer | Progressive solids then liquids, weight loss, older.
+- Zenker diverticulum | Regurgitation of old food, halitosis, neck gurgle.
+- Reflux disease | Heartburn, Barrett on biopsy.
+= Endoscopy with biopsy, barium swallow or manometry depending on the pattern.
+
+## ngtlung | Feeding tube placed in the lung
+@ digestive: ngtlung pegout
+- Correct gastric placement | Aspirate pH 5.5 or less and tube below the diaphragm on film, bisecting the carina.
+- Coiled tube in the esophagus | Film shows a coil.
+- PEG dislodged early | Tract not mature (under 4 weeks): do not blindly replace, risk of peritonitis.
+= Chest film showing the tube following the bronchus; whoosh tests are unreliable.
+
+## gastric | Stomach disease
+@ digestive: hpyl zes gca gp goo pyloric
+- H. pylori ulcer | Breath or stool test.
+- Gastrinoma | Multiple ulcers, diarrhea, high gastrin off PPI.
+- Gastric cancer | Weight loss, early satiety.
+- Gastroparesis | Diabetes, delayed emptying on scintigraphy.
+- Gastric outlet obstruction | Succussion splash, vomiting undigested food, hypochloremic alkalosis.
+- Pyloric stenosis | Baby with projectile vomiting, olive mass.
+= Endoscopy with biopsy, H. pylori testing or emptying study.
+
+## celiac | Chronic diarrhea, malabsorption and polyposis
+@ digestive: coeliac ibs hos fap
+- Celiac disease | Iron deficiency, bloating, weight loss; positive anti-tTG IgA (check total IgA) and villous atrophy on duodenal biopsy while eating gluten.
+- Irritable bowel syndrome | Pain linked to bowel movements over months, no alarm features (bleeding, weight loss, night symptoms, age over 45, family history of cancer or IBD), normal calprotectin.
+- Inflammatory bowel disease | High fecal calprotectin, blood, inflammation on colonoscopy.
+- Microscopic colitis | Older woman, watery diarrhea, normal-looking colon with abnormal biopsies.
+- Carcinoid syndrome | Flushing, wheeze and diarrhea with liver metastases and high 5-HIAA.
+- Bile acid diarrhea or high-output stoma | After ileal resection; stoma output over 1.5 L/day causes dehydration and low magnesium.
+= The right test for the pattern: celiac serology and biopsy, calprotectin, colonoscopy with biopsies, 5-HIAA; FAP shows over 100 adenomas with an APC mutation.
+
+## cholestatic | Chronic, autoimmune and drug-induced liver disease
+@ digestive: psc pbc aih hh dili
+@ blood: haemochrom
+- Primary biliary cholangitis | Middle-aged woman with itch and fatigue, high ALP, positive antimitochondrial antibody.
+- Primary sclerosing cholangitis | Ulcerative colitis, beaded intrahepatic and extrahepatic ducts on MRCP, cholangiocarcinoma risk.
+- Autoimmune hepatitis | High transaminases and IgG, positive ANA or smooth muscle antibody, interface hepatitis on biopsy.
+- Drug-induced liver injury | Timing with a new drug (amoxicillin-clavulanate, isoniazid, supplements), RUCAM score, improves on stopping.
+- Hereditary hemochromatosis | Transferrin saturation over 45% and high ferritin, HFE C282Y homozygous, joint pain in the second and third knuckles.
+- Biliary obstruction | Dilated ducts on ultrasound.
+= Pattern of liver tests (hepatocellular vs cholestatic) with antibodies, iron studies, imaging of the ducts and, when needed, liver biopsy.
+
+## viral-hep | Acute viral hepatitis
+@ digestive: hepb hepa
+- Drug-induced liver injury | Timing with a drug, negative viral serology.
+- Autoimmune hepatitis | High IgG and antibodies.
+- Ischemic hepatitis | Recent hypotension, transaminases fall fast.
+- Wilson disease | Young patient, hemolysis, very low ALP, low ceruloplasmin.
+- Hepatitis E or other viruses | Travel, undercooked pork, pregnancy (severe); EBV and CMV.
+= IgM anti-HAV for hepatitis A, or HBsAg with IgM anti-HBc for acute hepatitis B; watch INR and mental state for acute liver failure.
+
+## spleen-inj | Splenic injury or rupture
+@ digestive: splrup bluntspl
+- Liver injury | Right-sided pain, liver laceration on CT.
+- Rib fractures alone | Pain without free fluid.
+- Left kidney injury | Hematuria and perinephric hematoma.
+- Pancreatic injury (handlebar) | Epigastric pain, rising lipase, duct injury on CT or MRCP.
+= FAST showing free fluid in an unstable patient (to theater), or contrast CT grading the injury in a stable one; mononucleosis makes the spleen rupture with minor trauma, so no contact sport for 3 to 4 weeks.
+
+## anorectal | Anorectal and distal colon problems
+@ digestive: fissure perianal thromhaem rectca impaction
+- Anal fissure | Tearing pain with stool and bright red blood, posterior midline split; off-midline fissures suggest Crohn, HIV, TB or cancer.
+- Perianal abscess | Constant throbbing pain with a tender fluctuant lump and fever; needs drainage.
+- Thrombosed external hemorrhoid | Sudden painful blue lump at the anal margin; excise if within 72 hours.
+- Rectal cancer | Change in bowel habit, tenesmus, mass on digital exam; colonoscopy and MRI pelvis.
+- Fecal impaction with overflow | Liquid stool leaking around hard stool in a bed-bound older patient; rectal exam finds it.
+= A careful inspection and digital rectal exam (with proctoscopy or sigmoidoscopy) usually makes the diagnosis.
+
+## aflp | Liver disease in pregnancy
+@ digestive: aflp
+@ reproductive: icp
+- Intrahepatic cholestasis of pregnancy | Itch of palms and soles in the third trimester with bile acids over 10 µmol/L; mother well, risk to the baby rises above 100.
+- HELLP syndrome | Hypertension and proteinuria, low platelets, hemolysis.
+- Acute fatty liver of pregnancy | Vomiting, low glucose, high ammonia, coagulopathy and AKI; Swansea criteria.
+- Viral hepatitis | Serology (hepatitis E and HSV are severe in pregnancy).
+- Hyperemesis gravidarum | First trimester, mild transaminase rise.
+= Timing in pregnancy plus bile acids, platelets, glucose, INR and BP sort them; AFLP and HELLP need delivery.
+
+## ascca | New-onset ascites
+@ digestive: ascca
+- Cirrhosis | Serum-ascites albumin gradient (SAAG) 1.1 g/dL or more with low ascitic protein (under 2.5 g/dL).
+- Heart failure or Budd-Chiari | SAAG 1.1 or more with high protein (over 2.5 g/dL); raised JVP or blocked hepatic veins.
+- Peritoneal carcinomatosis | SAAG under 1.1, positive cytology; ovarian, gastric, colon or pancreatic primary.
+- Tuberculous peritonitis | SAAG under 1.1, lymphocytes, high adenosine deaminase.
+- Nephrotic syndrome or pancreatic ascites | Low albumin with proteinuria, or very high ascitic amylase.
+= Diagnostic paracentesis: SAAG, total protein, cell count, cytology and culture, with imaging for a primary tumor.
+
+## crc | Colorectal cancer
+@ digestive: crc
+- Iron deficiency from another source | Celiac disease, gastric lesion or menstrual loss; still scope the colon in men and postmenopausal women.
+- Angiodysplasia | Bleeding with no mass, older patient.
+- Inflammatory bowel disease | Diarrhea, younger, inflammation on biopsy.
+- Diverticular disease | Mass from a phlegmon after diverticulitis; colonoscopy after recovery.
+- Appendiceal or ileocecal mass (Crohn, abscess, lymphoma) | CT and biopsy.
+= Colonoscopy with biopsy (right colon cancers present with iron deficiency anemia rather than obstruction), then CT chest, abdomen and pelvis and CEA for staging.
+
+## pneumat | Portal venous gas and pneumatosis
+@ digestive: pneumat
+- Pneumobilia | Air central in the liver near the hilum (after ERCP or sphincterotomy); portal venous gas reaches the periphery.
+- Benign pneumatosis | Well patient, steroids, COPD or chemotherapy, normal lactate.
+- !Mesenteric ischemia | Pain, high lactate, acidosis: pneumatosis plus portal venous gas means dead bowel until proven otherwise.
+- Necrotizing enterocolitis | Premature infant.
+= CT showing gas in the bowel wall and peripheral branching gas in the liver, interpreted with the clinical picture and lactate.
+
+## cpanc | Chronic pancreatitis
+@ digestive: cpanc
+- Pancreatic cancer | Weight loss, new diabetes, a mass or double duct sign; CA 19-9.
+- Peptic ulcer disease | Pain improves with PPI, ulcer on endoscopy.
+- Biliary colic | Gallstones on ultrasound.
+- Celiac disease | Malabsorption with positive serology.
+- Chronic mesenteric ischemia | Pain after meals with vascular stenosis.
+= Recurrent pain with calcifications and duct changes on CT or MRCP, low fecal elastase (exocrine failure) and diabetes, often after years of alcohol or smoking.

@@ -275,14 +275,6 @@
 - Hemodilution | No source, stable.
 = Falling hemoglobin with flank or back pain and hypotension after femoral access, confirmed on CT.
 
-## liver-biliary-lab | Liver and pancreas labs
-@ blood: cbd_stone pancreatitis ugib haemochrom
-- Biliary obstruction | High ALP and bilirubin, dilated ducts.
-- Pancreatitis | Lipase over 3 times normal.
-- Upper GI bleed | BUN to creatinine ratio over 30, melena.
-- Hemochromatosis | Ferritin and transferrin saturation over 45%, HFE gene.
-= Pattern of labs with imaging or endoscopy.
-
 ## bone-lab | Bone and mineral labs
 @ blood: osteomalacia paget
 @ endocrine: vitdosteo paget tio

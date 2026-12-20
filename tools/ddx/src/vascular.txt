@@ -241,7 +241,8 @@
 
 ## gdableed | Bleeding duodenal ulcer eroding the gastroduodenal artery
 @ vascular: gdableed
-@ digestive: pud hpyl sucicu warf
+@ digestive: pud sucicu warf
+@ blood: ugib
 - Varices | Cirrhosis signs.
 - Mallory-Weiss tear | Retching first.
 - Dieulafoy lesion | Large vessel without ulcer.
