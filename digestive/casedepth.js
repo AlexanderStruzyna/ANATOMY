@@ -1,5 +1,6 @@
-import {MORE_DEPTH} from './cases2.js?v=43';
-import {MORE3_DEPTH} from './cases3.js?v=43';
+import {MORE_DEPTH} from './cases2.js?v=61';
+import {MORE3_DEPTH} from './cases3.js?v=61';
+import {MORE4_DEPTH} from './cases4.js?v=61';
 // Mechanism (pathophysiology) and the guideline or trial sources each case was checked against.
 export const DEPTH = {
   pud:{p:'Acid and pepsin digest mucosa where defences fail. H. pylori (antral gastritis, more gastrin, more acid into the bulb) and NSAIDs (block COX-1, so less prostaglandin, mucus, bicarbonate and blood flow) are the two big causes. A posterior bulb ulcer erodes into the gastroduodenal artery, a large branch of the common hepatic artery, so bleeding can be brisk. Blood in the gut is digested and absorbed as protein, so the BUN rises out of proportion to the creatinine.',
@@ -92,4 +93,4 @@ export const DEPTH = {
     s:'ASPEN consensus recommendations for refeeding syndrome (da Silva 2020); NICE CG32 nutrition support in adults (updated 2017).'},
 };
 
-Object.assign(DEPTH, MORE_DEPTH, MORE3_DEPTH);
+Object.assign(DEPTH, MORE_DEPTH, MORE3_DEPTH, MORE4_DEPTH);
