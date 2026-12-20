@@ -87,6 +87,7 @@ export function init(el) {
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
   camera = new THREE.PerspectiveCamera(32, 1, 0.5, 2000); camera.position.set(0, 95, 330);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 4; controls.maxDistance = 700; controls.zoomToCursor = true;
   scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 1.15));
   const key = new THREE.DirectionalLight(0xfff3e6, 2.2); key.position.set(80, 160, 200); scene.add(key);

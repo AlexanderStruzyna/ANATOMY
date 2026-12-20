@@ -1,7 +1,7 @@
 // More drawn devices, drains and lesions: chest tubes, pericardial drain, epicardial pacing wires, VA-ECMO, LVAD,
 // ICD/CRT leads, defibrillator pads, aortic dissection flap, valve vegetation, VSD after MI.
 // Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
-import {THREE, S, get} from './core.js?v=61';
+import {THREE, S, get} from './core.js?v=62';
 import {OV as X} from './extras.js?v=61';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

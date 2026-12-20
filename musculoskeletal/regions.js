@@ -1,6 +1,6 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import * as FX from './fx.js?v=61';
 import {STRUCT} from './struct.js?v=61';
 import {LIGS, NVS} from './fx.js?v=61';

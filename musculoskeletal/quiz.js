@@ -1,7 +1,7 @@
 // Quiz mode: questions in four tracks (anatomy, pathophysiology, bedside care, acute care), built from the 212 scenarios, the
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import * as FX from './fx.js?v=61';
 import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=61';
 import {INFO} from './anatomy.js?v=61';

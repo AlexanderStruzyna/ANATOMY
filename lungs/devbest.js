@@ -1,7 +1,7 @@
 // Device best view for the lungs simulator: a "🎯 Device view" chip appears whenever a tube, drain or line is in.
 // Tapping it frames the device with the anatomy needed to judge its position (ribs, carina, SVC, diaphragm...),
 // pins labels and runs moving beads (air, drainage, infusion). Uses the shared DevView overlay (devview.js).
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import {VS, LM, devGroups} from './path.js?v=61';
 const {THREE, S} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

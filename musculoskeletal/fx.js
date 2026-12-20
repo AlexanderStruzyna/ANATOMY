@@ -1,6 +1,6 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=61';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=62';
 import {STRUCT, lm, NV_ALIAS} from './struct.js?v=61';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);

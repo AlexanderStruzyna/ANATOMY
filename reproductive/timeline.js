@@ -4,7 +4,7 @@
 // Stage: {t, h, d, br:'u'|'t', preg:{...merged over the case's preg}, k, v, fhr, lab, cam, w}
 //   k: how far the case's findings have developed: 0 none, 1 as at presentation, >1 worse (bleeding grows, flows faster)
 //   preg: null = not pregnant; cam: a view key, 'case' (frame the problem) or omitted (camera stays); w: "Watch:" cue
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import {TL} from './tlrep.js?v=61';
 import {TX} from './tx.js?v=61';
 const {S} = C;

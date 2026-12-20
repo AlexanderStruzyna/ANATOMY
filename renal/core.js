@@ -162,6 +162,7 @@ export function init(el) {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(32, 1, 0.05, 2000); camera.position.set(0, 100, 140);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 98, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 0.5; controls.maxDistance = 600; controls.zoomToCursor = true;
   const es = new THREE.Scene(), dome = new THREE.SphereGeometry(50, 32, 16), cols = [];
   for (let i = 0; i < dome.attributes.position.count; i++) { const y = dome.attributes.position.getY(i) / 50, c = 0.06 + 0.32 * Math.max(0, y) ** 1.5; cols.push(c * 1.02, c, c * 0.97); }

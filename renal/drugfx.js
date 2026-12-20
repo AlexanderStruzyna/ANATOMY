@@ -8,7 +8,7 @@
 // 3. What follows downstream: the escaped Na⁺ (or glucose, or water) is carried on to the urine; arteriole drugs change
 //    the vessel size and the filtration flow.
 // 4. What you see at the bedside.
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import {N, setNephState} from './nephron.js?v=61';
 import {DRUG} from './drugs.js?v=61';
 const {S, THREE} = C;

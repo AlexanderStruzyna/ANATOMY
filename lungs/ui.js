@@ -1,5 +1,5 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as Ph from './phys.js?v=61';
 import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=61';

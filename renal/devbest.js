@@ -7,7 +7,7 @@
 //  - live animation: comet-like flow in the lines (pulsing with each heartbeat in arteries and the fistula), the
 //    dialysis machine circuit, and the peritoneal dialysis exchange cycle (fill, dwell, drain) with the fluid rising and falling.
 // Context vessels come from vascular/vessels.json (devves.js) and context organs from the vascular model (devctx.js).
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import {VES} from './devves.js?v=61';
 import {P} from './phys.js?v=61';
 const {THREE, S, G} = C;

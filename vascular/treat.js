@@ -1,7 +1,7 @@
 // Treat tab: pick a case and a level, then manage the patient while the circulation responds.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import {TX, TX_CATS} from './tx.js?v=61';
 import {CASES, caseById} from './cases.js?v=61';
 import {DEV} from './devices.js?v=61';

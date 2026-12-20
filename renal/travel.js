@@ -2,7 +2,7 @@
 // (not a jump to the middle), the slider scrubs anywhere along it, Ride follows a drop of filtrate the whole way.
 // The guide card at each stop gives the zone, tubular fluid osmolality, how much is reclaimed by then, the drugs and
 // hormones that act there, the disease there, and a button down to the cell close-up (cell.js).
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import {N} from './nephron.js?v=61';
 import {DRUG, DRUGS} from './drugs.js?v=61';
 import {openCell, CELLS} from './cell.js?v=61';

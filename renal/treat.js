@@ -1,7 +1,7 @@
 // Treat tab: pick a patient and a level, then manage them while the physiology runs. Every treatment is searchable.
 // Easy: the next right step glows and the patient does not deteriorate. Medium: no glow (💡 Hint costs a little) and
 // the patient slowly worsens. Extreme: faster time, faster decline, surprise complications, bigger penalties.
-import * as C from './core.js?v=61';
+import * as C from './core.js?v=62';
 import {TX, TX_CATS} from './tx.js?v=61';
 import {CASES, GROUPS, caseById} from './cases.js?v=61';
 import {P, step, ECG} from './phys.js?v=61';
