@@ -656,6 +656,12 @@ function stepParticles(dt, warm) {
     if (ob.kind === 'a') { const pdel = ((ph - (ob.dist0 + p.s) / S.pwv) % 1 + 1) % 1; const pw = Math.exp(-(((pdel - 0.11) / 0.09) ** 2)) * 1.6 + 0.35; v = 9 * pw * f * (0.35 + 0.65 * Math.min(1, ob.R[i] / 0.5)) * S.flowMul; }
     else v = (3.5 + 3 * Math.min(1, ob.R[i] / 0.5)) * Math.max(0.05, f) * (1 - 0.85 * (ob.cong || 0)) * S.flowMul;
     if (f < 0.04 && ob.kind === 'a') v = 0;
+    // continuity: cells speed up through a narrowing and slow down in a dilated segment (v ~ 1/area); a jet leaves a
+    // tight narrowing and tumbles (post-stenotic turbulence, the bruit); a dilated sac swirls slowly
+    const g = ob.gArr[i];
+    if (v > 0 && f >= 0.04) { v *= clamp(1 / (g * g), 0.3, 3.2); if (g < 0.72 && ob.kind === 'a') p.turb = 1; else if (g > 1.3) p.swirl = 1; }
+    if (p.turb) { p.a += p.turb * dt * 14; p.rr = clamp(p.rr + (Math.random() - 0.5) * p.turb * 0.5, 0.05, 0.95); p.turb = Math.max(0, p.turb - dt * 1.6); }
+    if (p.swirl) { p.a += dt * 3.2; p.swirl = Math.max(0, p.swirl - dt * 0.8); }
     if (ob.rev) {   // reversed flow (subclavian steal): run backward and drop into the parent
       p.s -= Math.max(2, v) * dt * S.speed;
       if (p.s <= 0) { if (ob.p) { p.ob = ob.p; p.s = ob.tpc + 0.3; } else spawnAny(p); }
