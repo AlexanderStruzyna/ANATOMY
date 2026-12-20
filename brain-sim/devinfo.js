@@ -261,13 +261,14 @@ const css=document.createElement('style');css.textContent=`
 const C=document.createElement('div');C.id='devc';(document.querySelector('.stage')||document.body).appendChild(C);
 function card(id){const d=BYID[id];if(!d)return;ST.cur=id;const i=D.indexOf(d);const on=ST.shown===id;
  C.innerHTML=`<div class="dh"><span style="font-size:17px">${d.i}</span><b>${e$(d.n)}</b><button data-a="prev" title="Previous device" aria-label="Previous device">◀</button><button data-a="next" title="Next device" aria-label="Next device">▶</button><button data-a="x" title="Close" aria-label="Close">✕</button></div>
- <div class="db"><p class="tl">${e$(d.t)}</p><div class="acts">${hasCut(d.id)?`<button data-a="cut" class="cut">▶ Watch the cutaway</button>`:''}${d.d3?`<button data-a="show" class="${on?'on':'go'}">${on?'✓ On the model · Hide':'👁 Show on model'}</button>`:`<span class="no3d">${d.id==='ld'||d.id==='vns'||d.id==='sjv'?'Sits outside the head (spine or neck), so it is not on the brain model.':'Shown inside the aneurysm or stroke cases (Scenario tab).'}</span>`}</div>
+ <div class="db"><p class="tl">${e$(d.t)}</p><div class="acts">${hasCut(d.id)?`<button data-a="cut" class="cut">▶ Watch the cutaway</button>`:''}${window.__cut&&window.__cut.has(d.id)?`<button data-a="cut3" class="cut">🔍 Insertion cutaway (3D)</button>`:''}${d.d3?`<button data-a="show" class="${on?'on':'go'}">${on?'✓ On the model · Hide':'👁 Show on model'}</button>`:`<span class="no3d">${d.id==='ld'||d.id==='vns'||d.id==='sjv'?'Sits outside the head (spine or neck), so it is not on the brain model.':'Shown inside the aneurysm or stroke cases (Scenario tab).'}</span>`}</div>
  ${d.s.map(([k,v])=>`<span class="k">${e$(k)}</span><p>${e$(v)}</p>`).join('')}
  <div class="hint">Device ${i+1} of ${D.length}. Learning summary: always follow local protocols and the maker's instructions. Drag the top bar to move; drag the corner (top edge on a phone) to resize.</div></div>`;
  C.style.display='block';C.scrollTop=0;ST.open=true;document.querySelectorAll('#devsec .dl button').forEach(b=>b.classList.toggle('on',b.dataset.dv===id))}
 C.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;const i=D.findIndex(d=>d.id===ST.cur);
  if(a==='x')close();else if(a==='prev'||a==='next'){const n=D[(i+(a==='next'?1:D.length-1))%D.length];if(ST.shown&&n.d3)showModel(n.id);else if(ST.shown)hideModel();card(n.id)}
  else if(a==='cut'){openCut(ST.cur)}
+ else if(a==='cut3'){window.__cut&&window.__cut.open(ST.cur)}
  else if(a==='show'){const was=ST.shown===ST.cur;was?hideModel():showModel(ST.cur);card(ST.cur);if(!was)toStage()}});
 function close(){C.style.display='none';ST.open=false;hideModel();document.querySelectorAll('#devsec .dl button.on').forEach(b=>b.classList.remove('on'))}
 {let dx=0,dy=0,drag=false,h0=0,y0=0;C.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.dh')||ev.target.closest('button'))return;drag=true;

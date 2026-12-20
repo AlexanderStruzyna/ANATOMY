@@ -24,4 +24,11 @@ window.EXAMX_PICS = [["img/rad/mca.jpg","Hyperdense right MCA sign: fresh clot m
 ["img/rad/meningioma.jpg","Meningioma: a homogeneously enhancing, dural-based extra-axial mass.","Hong CS et al., Case reports in radiology 2014, CC BY"],
 ["img/rad/dissect.jpg","Internal carotid dissection: a thin intimal flap and an eccentric false lumen narrowing the true lumen.","Bhavsar D et al., Cureus 2024, CC BY"],
 ["img/rad/skullfx.jpg","Depressed skull fracture (45 mm wide, 6 mm deep) on axial CT, bone window and 3D reconstruction.","Yu SH et al., Journal of trauma and injury 2025, CC BY-NC"],
-["img/rad/cn3.jpg","Posterior communicating artery aneurysm on carotid angiography: the classic cause of a painful third nerve palsy with a dilated pupil.","Guo S et al., Medicine 2019, CC BY"]];
+["img/rad/cn3.jpg","Posterior communicating artery aneurysm on carotid angiography: the classic cause of a painful third nerve palsy with a dilated pupil.","Guo S et al., Medicine 2019, CC BY"],
+["img/rad/lmca_dense.jpg","Hyperdense left MCA sign (arrow): fresh clot in the left middle cerebral artery, brighter than the right, on non-contrast CT within hours of onset.","Idowu AO et al., Cureus 2022, CC BY"],
+["img/rad/lmca_ct24.jpg","After alteplase for the same left MCA stroke: new low density in the left basal ganglia and around the left Sylvian fissure (left MCA territory).","Idowu AO et al., Cureus 2022, CC BY"],
+["img/rad/lmca_dwiadc.jpg","Left MCA infarct: DWI bright and ADC dark at the basal ganglia and higher levels (restricted diffusion), with later follow-up below.","Darwish EAF et al., Insights into imaging 2020, CC BY"],
+["img/rad/rmca_dwiadc.jpg","Right MCA infarct: DWI and ADC with the 10 ASPECTS zones marked (caudate, lentiform, internal capsule, insula, M1 to M6).","Darwish EAF et al., Insights into imaging 2020, CC BY"],
+["img/rad/rmca_dwi.jpg","Right MCA stroke before and after timely thrombolysis: a small DWI-bright area in the right posterior putamen with a larger perfusion deficit (penumbra), and restored perfusion afterward.","Ravula S et al., Cureus 2023, CC BY"],
+["img/rad/tcd_norm.jpg","Normal transcranial Doppler of the right MCA: colour Doppler above, spectral waveform below (mean about 100 cm/s here, PI 1.35).","Naqvi J et al., International journal of vascular medicine 2013, CC BY"],
+["img/rad/tcd_spasm.jpg","Severe vasospasm after SAH: right MCA peak systolic velocity 411 cm/s and mean 238 cm/s on transcranial Doppler.","Naqvi J et al., International journal of vascular medicine 2013, CC BY"]];

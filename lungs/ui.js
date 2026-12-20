@@ -1,26 +1,26 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=62';
+import * as C from './core.js?v=186';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=61';
-import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=61';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=61';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=61';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=61';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=61';
+import * as Ph from './phys.js?v=186';
+import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=186';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=186';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=186';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=186';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=186';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=61';
-import {IMG} from './images.js?v=61';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=61';
-import {initVentConsole, openVentConsole} from './ventui.js?v=61';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=61';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=61';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=61';
-import {lookFor} from './focus.js?v=61';
-import {initDevBest} from './devbest.js?v=61';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=61';
-import {initAlveoli, openAlveoli} from './alv.js?v=61';
+import {MEDS} from './meds.js?v=186';
+import {IMG} from './images.js?v=186';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=186';
+import {initVentConsole, openVentConsole} from './ventui.js?v=186';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=186';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=186';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=186';
+import {lookFor} from './focus.js?v=186';
+import {initDevBest} from './devbest.js?v=186';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=186';
+import {initAlveoli, openAlveoli} from './alv.js?v=186';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -330,7 +330,10 @@ LBL[LBL.length - 1].e.textContent = 'ETT tip';
 
 // ---------------------------------------------------------------- cases panel
 function lesionsFor(c) { return (c.vs?.les || []).map((l, i) => ({id:c.id + i, p:l.p || lobePoint(l.lobe, l.dir, Math.min(1.2, l.r * 0.3)), r:l.r, ty:l.ty, k:1})); }
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 function loadCase(id) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx(); behReset(); window.CaseWalk?.caseChanged(c.id);
   const pat = patientFromCase(c, Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {}))));
   Ph.resetSim(pat, JSON.parse(JSON.stringify(c.start || {})));
@@ -635,6 +638,6 @@ initTreat(APP);
 if (q.get('view')) setView(q.get('view'));
 if (q.get('cut')) setCut(q.get('cut'));
 if (q.get('tab')) tabTo(q.get('tab'));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=61').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=186').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

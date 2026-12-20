@@ -1,11 +1,11 @@
 // Case timelines (3 of 3): acid-base, CKD / dialysis / transplant, vascular and trauma, bladder and prostate.
-import {addTL} from './casestep.js?v=61';
+import {addTL} from './casestep.js?v=175';
 addTL({
   dka:[
     ["Day 0", "No insulin", "Without insulin, fat breaks down and the liver makes ketoacids (beta-hydroxybutyrate, acetoacetate).", "Each ketoacid uses up a bicarbonate: anion gap acidosis.", "case", {glu:380, hco3:16}],
     ["Hours", "Glucose spills into the urine", "Filtered glucose overwhelms SGLT2 in the proximal tubule (threshold about 180 mg/dL).", "Osmotic diuresis loses water, Na and K: profound dehydration.", "stop:pct", {glu:520, uo:250}],
     ["Hours", "Breathing compensates", "Kussmaul breathing blows off CO₂ (expected PaCO₂ = 1.5 × HCO₃ + 8 ± 2).", "Ketones keep rising; vomiting adds alkalosis or volume loss.", null, {hco3:8, pco2:20, ph:7.12}],
-    ["Treatment", "Fluid, K, then insulin", "Fluid first; replace K if under 3.3 before insulin; fixed-rate insulin infusion; add glucose when it falls under 250.", "Ketones cleared by insulin; the gap closes.", "drug:sglt2", {glu:240, hco3:14, k:3.8}],
+    ["Treatment", "Fluid, K, then insulin", "Fluid first; replace K if under 3.5 before insulin (2024 consensus); fixed-rate insulin infusion; add glucose when it falls under 250.", "Ketones cleared by insulin; the gap closes.", "drug:sglt2", {glu:240, hco3:14, k:3.8}],
     ["Day 1-2", "Recovery", "Gap closes; a non-gap acidosis may follow from chloride-rich fluid and ketones lost in the urine.", "Switch to subcutaneous insulin overlapping the infusion.", null, {hco3:22, ph:7.36}]],
   toxalc:[
     ["Hour 0", "Ethylene glycol ingested", "Ethylene glycol itself is harmless but osmotically active: osmolar gap high early.", "Alcohol dehydrogenase converts it to glycolic and oxalic acid.", "case", {osm:330}],

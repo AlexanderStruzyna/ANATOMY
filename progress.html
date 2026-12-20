@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My progress · Anatomy+</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,sans-serif;background:#0b1117;color:#e6eef3;padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));box-sizing:border-box}
+main{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;padding-right:130px}
+.top h1{font-size:24px;margin:0;flex:1;min-width:180px}
+a.homeb{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#12202b;border:1px solid #3a5a70;color:#e6eef3;text-decoration:none;font-weight:600;font-size:14px}
+p.muted,.muted{color:#9fb3c2;font-size:13.5px}
+h2{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#f0c46a;margin:22px 0 8px;border-bottom:1px solid #2a3540;padding-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.stat{background:#12202b;border:1px solid #2a4252;border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:24px;color:#ffd27a}.stat span{color:#9fb3c2;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#111b24;border:1px solid #22323e;margin:6px 0;flex-wrap:wrap}
+.row .nm{flex:1 1 200px;min-width:0}.row .nm small{display:block;color:#9fb3c2;font-size:12.5px}
+.bar{height:7px;background:#26313b;border-radius:4px;overflow:hidden;width:90px;flex:none}.bar i{display:block;height:100%}
+.pct{font-weight:700;width:44px;text-align:right;flex:none}
+a.go,button.go{display:inline-block;background:#1c2c38;color:#e6eef3;border:1px solid #f0b54a;border-radius:9px;padding:6px 11px;font:600 13.5px system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+a.go:hover,button.go:hover{background:#3a2c12}
+button.big{display:block;width:100%;margin:10px 0 4px;background:#b8801c;color:#fff;border:0;border-radius:12px;padding:13px;font:700 16px system-ui,sans-serif;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+.boxes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.boxes span{background:#111b24;border:1px solid #2a3a46;border-radius:8px;padding:5px 9px;font-size:13px}
+#quiz{display:none;background:#0f171e;border:1px solid #5a4a2a;border-radius:14px;padding:12px 14px;margin-top:10px}
+#quiz.on{display:block}
+.qt{font-size:12.5px;color:#f0c46a;text-transform:uppercase;letter-spacing:.04em}
+.qq{font-weight:650;font-size:16px;margin:4px 0 10px}
+.qi{text-align:center;margin:4px 0 10px}.qi img{max-width:100%;max-height:300px;border-radius:8px;background:#000}
+.op{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#151d25;color:#e8eef3;border:1px solid #33404c;border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;font:15px/1.35 system-ui,sans-serif}
+.op b{flex:none;width:23px;height:23px;border-radius:50%;background:#26313b;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px}
+.op.ok{border-color:#38a169;background:#11301f}.op.ok b{background:#38a169}.op.bad{border-color:#d0505a;background:#3a1418}.op.bad b{background:#d0505a}.op[disabled]{cursor:default}
+.fb{border-radius:10px;padding:9px 11px;margin:8px 0;font-size:14.5px}.fb.ok{background:#11301f;border:1px solid #2c7a50}.fb.bad{background:#3a1418;border:1px solid #8a3a40}.fb p{margin:5px 0}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.empty{background:#111b24;border:1px dashed #33485a;border-radius:12px;padding:14px;color:#9fb3c2}
+details.more summary{cursor:pointer;color:#9fc6e2;margin:6px 0}
+@media(max-width:600px){.top{padding-right:118px}.top h1{font-size:21px}.bar{width:60px}}
+</style></head>
+<body><main>
+<div class="top"><a class="homeb" href="./" aria-label="Home">🏠 Home</a><h1>📈 My progress</h1></div>
+<p class="muted">Every exam you take in any simulator, in one place. Kept on this device only.</p>
+<div id="app"><p class="muted">Loading…</p></div>
+</main>
+<script src="nav.js?v=16" defer></script><script src="settings.js?v=3" defer></script><script src="progress.js?v=1" defer></script>
+</body></html>

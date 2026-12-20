@@ -241,9 +241,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   function fill() {
     const sel = pan.querySelector('select'), list = scenes(), g = {};
     for (const s of list) (g[s.group || s.lv] = g[s.group || s.lv] || []).push(s);
-    const sug = suggest();
-    sel.innerHTML = (sug.length ? `<optgroup label="Matches what's on screen">${sug.map(s => `<option value="${s.id}">★ ${esc(s.title)}</option>`).join('')}</optgroup>` : '') +
-      Object.entries(g).map(([k, a]) => `<optgroup label="${esc(k)} level">${a.map(s => `<option value="${s.id}">${esc(s.title)}</option>`).join('')}</optgroup>`).join('');
+    const sug = suggest(), pf = pref ? pref.ids.map(byId).filter(Boolean) : [];
+    sel.innerHTML = (pf.length ? `<optgroup label="${esc(pref.label)}">${pf.map(s => `<option value="${s.id}">🩸 ${esc(s.title)}</option>`).join('')}</optgroup>` : '') +
+      (sug.length ? `<optgroup label="Matches what's on screen">${sug.map(s => `<option value="${s.id}">★ ${esc(s.title)}</option>`).join('')}</optgroup>` : '') +
+      Object.entries(g).map(([k, a]) => `<optgroup label="${esc(k)}${a[0].group ? '' : ' level'}">${a.map(s => `<option value="${s.id}">${esc(s.title)}</option>`).join('')}</optgroup>`).join('');
     if (cur) sel.value = cur.id;
   }
   function load(id) {
@@ -324,7 +325,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   }
 
   // ---------- open / close ----------
-  function open(id) {
+  // opt = {first: [scene ids], label: 'optgroup title'} puts those scenes at the top of the chooser (used by bloodlink.js)
+  let pref = null;
+  function open(id, opt) {
+    pref = opt && opt.first && opt.first.length ? {ids: opt.first, label: opt.label || 'Suggested'} : null;
     build();
     if (!scenes().length) return;
     pan.classList.add('on');

@@ -8,7 +8,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=61';
+import {OrbitControls} from './OrbitControls.js?v=180';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -137,7 +137,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=61').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=180').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -180,7 +180,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=61')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=180')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -656,6 +656,12 @@ function stepParticles(dt, warm) {
     if (ob.kind === 'a') { const pdel = ((ph - (ob.dist0 + p.s) / S.pwv) % 1 + 1) % 1; const pw = Math.exp(-(((pdel - 0.11) / 0.09) ** 2)) * 1.6 + 0.35; v = 9 * pw * f * (0.35 + 0.65 * Math.min(1, ob.R[i] / 0.5)) * S.flowMul; }
     else v = (3.5 + 3 * Math.min(1, ob.R[i] / 0.5)) * Math.max(0.05, f) * (1 - 0.85 * (ob.cong || 0)) * S.flowMul;
     if (f < 0.04 && ob.kind === 'a') v = 0;
+    // continuity: cells speed up through a narrowing and slow down in a dilated segment (v ~ 1/area); a jet leaves a
+    // tight narrowing and tumbles (post-stenotic turbulence, the bruit); a dilated sac swirls slowly
+    const g = ob.gArr[i];
+    if (v > 0 && f >= 0.04) { v *= clamp(1 / (g * g), 0.3, 3.2); if (g < 0.72 && ob.kind === 'a') p.turb = 1; else if (g > 1.3) p.swirl = 1; }
+    if (p.turb) { p.a += p.turb * dt * 14; p.rr = clamp(p.rr + (Math.random() - 0.5) * p.turb * 0.5, 0.05, 0.95); p.turb = Math.max(0, p.turb - dt * 1.6); }
+    if (p.swirl) { p.a += dt * 3.2; p.swirl = Math.max(0, p.swirl - dt * 0.8); }
     if (ob.rev) {   // reversed flow (subclavian steal): run backward and drop into the parent
       p.s -= Math.max(2, v) * dt * S.speed;
       if (p.s <= 0) { if (ob.p) { p.ob = ob.p; p.s = ob.tpc + 0.3; } else spawnAny(p); }
