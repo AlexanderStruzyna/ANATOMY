@@ -11,7 +11,7 @@
   const st = document.createElement('style');
   st.textContent = `
 .hud h1{overflow-wrap:anywhere}
-#caseX{pointer-events:auto;margin:6px 0 0 6px;background:#3a1620;border:1px solid #e0607a;color:#ffe3ea;border-radius:16px;padding:5px 11px;font-size:13px;cursor:pointer;display:none;vertical-align:top}
+#caseX{pointer-events:auto;margin:6px 0 0 0;background:#3a1620;border:1px solid #e0607a;color:#ffe3ea;border-radius:16px;padding:5px 11px;font-size:13px;cursor:pointer;display:none;vertical-align:top}
 #caseX.on{display:inline-block}
 #caseX:hover{background:#56202f}
 #caseFl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;display:none;gap:8px;background:rgba(12,18,24,.94);border:1px solid #2bc4e0;border-radius:22px;padding:5px;box-shadow:0 4px 16px rgba(0,0,0,.55)}
@@ -40,14 +40,13 @@
   };
   window.exitCase = exitCase;
 
-  // Exit button next to the Simulators button (or at the end of the title block)
+  // Exit button at the end of the title block
   const bx = document.createElement('button'); bx.id = 'caseX'; bx.type = 'button'; bx.textContent = '✕ Exit case';
   bx.title = 'Leave this case and go back to the healthy brain and the case list';
   bx.onclick = e => { e.stopPropagation(); exitCase(); };
   const placeX = () => {
-    const nav = document.getElementById('simnav');
-    if (nav && nav.parentNode && !nav.classList.contains('float')) { if (bx.previousSibling !== nav) nav.after(bx); }
-    else { const h = $('.hud>div:first-child'); if (h && bx.parentNode !== h) h.appendChild(bx); }
+    // the Simulators button sits top right like every other simulator, so Exit case stays with the title block
+    const h = $('.hud>div:first-child'); if (h && bx.parentNode !== h) h.appendChild(bx);
   };
 
   // Floating bar for phones once the picture is off screen
