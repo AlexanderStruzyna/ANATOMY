@@ -8,6 +8,7 @@ import {CASES, GROUPS, caseById} from './cases.js?v=44';
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 import {DEV, DEV_GROUPS} from './devices.js?v=44';
+import {initDevBest, devBest, devExit} from './devbest.js?v=44';
 import {drawXsec, stopXsec} from './xsec.js?v=44';
 import {playDoppler, dopplerKind} from './audio.js?v=44';
 import {initTreat} from './treat.js?v=44';
@@ -681,8 +682,10 @@ function renderLines() {
       const box = h('div', {class:'dev'});
       box.innerHTML = `<h4><span>${esc(dv.n)}</span></h4><p><b>Insertion:</b> ${esc(dv.ins)}</p>${dv.tip ? `<p><b>Tip:</b> ${esc(dv.tip)}</p>` : ''}<p><b>Complications:</b> ${esc(dv.cx)}</p><p><b>Care:</b> ${esc(dv.care)}</p>`;
       const b = h('button', {class:'btn sm', 'aria-pressed':String(!!S.dev[id])}, S.dev[id] ? 'Remove' : 'Place');
-      b.onclick = () => { if (S.dev[id]) { C.removeDevice(id); } else { C.addDevice(id, dv); flyDev(dv); } b.setAttribute('aria-pressed', String(!!S.dev[id])); b.textContent = S.dev[id] ? 'Remove' : 'Place'; };
-      box.querySelector('h4').appendChild(b); d.appendChild(box);
+      b.onclick = () => { if (S.dev[id]) { devExit(id); C.removeDevice(id); } else { C.addDevice(id, dv); devBest(id); } b.setAttribute('aria-pressed', String(!!S.dev[id])); b.textContent = S.dev[id] ? 'Remove' : 'Place'; };
+      const bv = h('button', {class:'btn sm', title:'Best view: the line with the vessels it runs through, labelled'}, '🎯 Best view');
+      bv.onclick = () => { devBest(id); b.setAttribute('aria-pressed', 'true'); b.textContent = 'Remove'; };
+      box.dataset.dev = id; box.querySelector('h4').append(bv, b); d.appendChild(box);
     }
     p.appendChild(d);
   }
@@ -755,6 +758,7 @@ C.on('frame', dt => { updLabels(); drawMonitor(dt); });
 
 function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
+  initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
   import('./bodymap.js?v=44').catch(e => console.warn('bodymap', e));
   setGlass();
