@@ -1,5 +1,5 @@
-import {SCEN2} from './scen2.js?v=61';
-import {SCEN3} from './scen3.js?v=61';
+import {SCEN2} from './scen2.js?v=161';
+import {SCEN3} from './scen3.js?v=161';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -476,7 +476,7 @@ export const SCEN = [
  mgmt:['Observe: it is self-limiting (usually minutes)', 'If loss of the atrial kick drops the pressure, atropine can speed up the sinus node so it takes over', 'Check potassium and magnesium'],
  watch:['Do not give amiodarone or lidocaine: suppressing it can leave no escape rhythm (asystole)', 'Also seen with digoxin toxicity and cocaine'],
  tx:[{label:'Observe', set:{rhythm:'nsr', hr:76, st:null, vit:{hr:76, sbp:116, dbp:70, ci:2.7}}, note:'The sinus node takes over again.'},
-     {label:'Atropine 0.5 mg (if hypotensive)', set:{rhythm:'stach', hr:102, st:null, vit:{hr:102, sbp:118, dbp:72, ci:2.8}}, note:'The faster sinus node overrides the ventricular focus.'}]},
+     {label:'Atropine 1 mg IV (if hypotensive; repeat every 3 to 5 min, max 3 mg)', set:{rhythm:'stach', hr:102, st:null, vit:{hr:102, sbp:118, dbp:72, ci:2.8}}, note:'The faster sinus node overrides the ventricular focus.'}]},
 
 {id:'mat', g:'Arrhythmias', title:'Multifocal atrial tachycardia (COPD exacerbation)', rhythm:'mat', hr:122,
  vit:V({hr:122, sbp:132, dbp:78, spo2:86, cvp:10, pas:42, pad:20, ci:3.0, rr:28}), lead:'II', vis:{dil:[0.12, 0.12, 0, 0]}, view:'front', show:{cond:true}, see:true,
