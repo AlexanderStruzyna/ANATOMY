@@ -1530,7 +1530,7 @@ window.CASEINDEX = {
 ["cin","Abnormal cervical screening: HPV-positive with high-grade changes"],
 ["poi","Periods stopped at 34 with hot flushes: premature ovarian insufficiency"],
 ["rfm","\"The baby is moving less\" at 36 weeks: fetal growth restriction"],
-["rhd","Rhesus negative and bleeding at 28 weeks: preventing hemolytic disease"],
+["rhd","Rh-negative and bleeding at 28 weeks: preventing hemolytic disease"],
 ["gbslabour","Group B strep carrier in labor: prophylactic antibiotics"],
 ["secpph","Heavy bleeding 10 days after birth: secondary postpartum hemorrhage"],
 ["nipdis","Bloody discharge from one nipple duct: intraductal papilloma"],

@@ -126,7 +126,7 @@ addTL({
   hyperna:[
     ["Days", "No water", "Elderly, confused or bedbound: thirst blunted and no access to water. Fever and diarrhea add losses.", "Free water loss: Na rises.", "case", {na:162}],
     ["Hours", "Brain shrinks", "Brain cells lose water: confusion, coma; vessels can tear (hemorrhage).", "Over days the brain makes idiogenic osmoles to defend volume.", "stop:imcd", null],
-    ["Treatment", "Free water slowly", "Calculate the water deficit; correct about 10 mmol/L per day in chronic cases.", "Too fast swells the adapted brain.", null, {na:152}]],
+    ["Treatment", "Free water slowly", "Calculate the water deficit; correct about 10 mEq/L per day in chronic cases.", "Too fast swells the adapted brain.", null, {na:152}]],
   potomania:[
     ["Weeks", "Beer and little food", "The kidney needs solute to excrete water (minimum urine osmolality about 50). Little solute limits water excretion to a few liters.", "Drinking more than that lowers Na.", "case", {na:112}],
     ["Treatment", "Careful", "Feeding or saline gives solute: a sudden water diuresis.", "Na can rise too fast: monitor hourly and clamp with DDAVP if needed.", "stop:imcd", {na:118}],

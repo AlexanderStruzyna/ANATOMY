@@ -72,7 +72,7 @@
     dx: 'Warm autoimmune hemolytic anemia.',
     why: 'Spherocytes form when the spleen bites membrane off antibody-coated cells, so they look small, round and dense: MCHC rises. A positive Coombs separates it from hereditary spherocytosis and from microangiopathy.',
     tx: ['steroid', 'folate2', 'stopdrug', 'crossmatch'], bad: ['hep'], smear: 'sphero',
-    next: [['Day 0', 'Stop the suspect drug, start prednisolone 1 mg/kg, give folate (the marrow is working hard).'], ['Day 3', 'Transfuse if symptomatic despite the crossmatch difficulty: never withhold blood from a patient with angina or heart failure because of a positive screen.'], ['Week 2', 'Most respond to steroids; rituximab second line, splenectomy later.']]});
+    next: [['Day 0', 'Stop the suspect drug, start prednisone 1 mg/kg, give folate (the marrow is working hard).'], ['Day 3', 'Transfuse if symptomatic despite the crossmatch difficulty: never withhold blood from a patient with angina or heart failure because of a positive screen.'], ['Week 2', 'Most respond to steroids; rituximab second line, splenectomy later.']]});
   add('Hemolysis', {id: 'sickle', n: 'Sickle cell pain crisis with a falling hemoglobin', sex: 'M', age: 23,
     story: 'A 23-year-old with sickle cell disease arrives with severe back and leg pain, fever and breathlessness.',
     L: {hgb: 6.2, mcv: 88, retic: 12, ldh: 820, hapto: 6, tbili: 3.6, dbili: 0.4, wbc: 19, neut: 76, plt: 480, po2: 62, fio2: 0.21, crp: 110, cr: 1.1, mch: 29, rbc: 2.1},
@@ -115,7 +115,7 @@
     story: 'A 28-year-old after a high-speed crash has received 8 units of red cells. Blood keeps oozing from everywhere.',
     L: {hgb: 8.0, plt: 62, inr: 2.0, pt: 25, aptt: 44, fib: 110, ica: 3.5, ca: 6.8, k: 5.8, ph: 7.18, hco3: 15, pco2: 40, lac: 7.5, na: 142, cl: 112, alb: 2.0, mg: 1.4, mcv: 91, mch: 30, rbc: 2.7},
     man: ['rbc'], ctx: {sex: 'M'},
-    find: ['Ionized calcium 3.5 mg/dL (0.88 mmol/L): citrate from stored blood', 'Fibrinogen 110 and platelets 62 from dilution and consumption', 'pH 7.18 with lactate 7.5 and potassium 5.8', 'The lethal triad: acidosis, low calcium driven coagulopathy and hypothermia'],
+    find: ['Ionized calcium 3.5 mg/dL: citrate from stored blood', 'Fibrinogen 110 and platelets 62 from dilution and consumption', 'pH 7.18 with lactate 7.5 and potassium 5.8', 'The lethal triad: acidosis, low calcium driven coagulopathy and hypothermia'],
     dx: 'Trauma-induced coagulopathy during massive transfusion.',
     why: 'Each unit of blood carries citrate, which binds calcium: calcium is factor IV and the heart needs it. Keep ionized calcium above 1.1 mmol/L, give balanced ratios (1:1:1) and give tranexamic acid within 3 hours of injury.',
     tx: ['cagluc', 'txa', 'ratio', 'cryo', 'warm'], bad: ['crystalloid'], smear: 'normo',
@@ -273,14 +273,14 @@
 
   // ---------------- chemistry ----------------
   add('Chemistry', {id: 'dka', n: 'Diabetic ketoacidosis', sex: 'F', age: 22,
-    story: 'A 22-year-old with type 1 diabetes has vomited for a day. Breathing deeply, dry, drowsy. Glucose 520 mg/dL (28.9 mmol/L).',
+    story: 'A 22-year-old with type 1 diabetes has vomited for a day. Breathing deeply, dry, drowsy. Glucose 520 mg/dL.',
     L: {glu: 520, na: 130, k: 5.6, cl: 95, hco3: 7, pco2: 18, bun: 32, cr: 1.5, bhb: 6.8, osm: 305, lac: 2.2, wbc: 16, neut: 78, phos: 4.4, mg: 1.8, alb: 4.0, hgb: 15.2, mcv: 90, mch: 30, rbc: 5.1, plt: 310},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['pH 7.11, bicarbonate 7, anion gap 28, delta ratio 1.0: pure high gap acidosis', 'Measured sodium 130 but corrected 136: total body water is depleted', 'Potassium 5.6 on arrival with a huge total body deficit', 'PaCO2 18: appropriate Kussmaul compensation (Winters predicts 18\u201319)'],
     dx: 'Diabetic ketoacidosis.',
     why: 'The potassium looks normal or high because acidosis and lack of insulin push it out of cells, while the body is massively depleted. Insulin drives it back in: hypokalemia kills during treatment.',
     tx: ['fluids2', 'insulin', 'kreplace', 'dextrose'], bad: ['bicarb', 'insulinfirst'], smear: 'normo', cell: 'dka',
-    next: [['Hour 0', 'Isotonic fluids first. Potassium is 5.6, so insulin can start; if it were under 3.5, replace potassium before any insulin.'], ['Hour 1', 'Insulin 0.1 unit/kg/h (bolus optional). Add potassium to the fluid once K is under 5.0 and urine is flowing.'], ['Hour 6', 'When glucose falls below about 250 mg/dL (13.9 mmol/L), add dextrose and keep the insulin running until the GAP closes, not until the sugar is normal.'], ['Hour 12', 'Overlap long-acting insulin for 1\u20132 hours before stopping the infusion. Watch for the hyperchloremic acidosis that saline leaves behind: it is not failure to treat.']]});
+    next: [['Hour 0', 'Isotonic fluids first. Potassium is 5.6, so insulin can start; if it were under 3.5, replace potassium before any insulin.'], ['Hour 1', 'Insulin 0.1 unit/kg/h (bolus optional). Add potassium to the fluid once K is under 5.0 and urine is flowing.'], ['Hour 6', 'When glucose falls below about 250 mg/dL, add dextrose and keep the insulin running until the GAP closes, not until the sugar is normal.'], ['Hour 12', 'Overlap long-acting insulin for 1\u20132 hours before stopping the infusion. Watch for the hyperchloremic acidosis that saline leaves behind: it is not failure to treat.']]});
   add('Chemistry', {id: 'siadh', n: 'Sodium 114 after a chest infection', sex: 'M', age: 69,
     story: 'A 69-year-old is confused. Clinically euvolemic, on no diuretics, recently diagnosed with a lung mass.',
     L: {na: 114, k: 3.9, cl: 80, hco3: 24, bun: 7, cr: 0.7, glu: 96, osm: 240, uosm: 580, una: 70, uric: 2.1, tsh: 1.6, cort: 16, alb: 3.8, mcv: 90, mch: 30, rbc: 4.3, hgb: 13.0},
@@ -298,7 +298,7 @@
     dx: 'Adrenal crisis (primary adrenal insufficiency).',
     why: 'Low aldosterone loses sodium and holds potassium; low cortisol causes hypoglycemia, eosinophilia and vasoplegic shock. Hydrocortisone is given before the test result: give dexamethasone instead if you must preserve a cortisol assay.',
     tx: ['hydrocort', 'saline', 'dextrose50', 'synacthen'], bad: ['pressoronly'], smear: 'normo',
-    next: [['Minute 0', 'Hydrocortisone 100 mg IV and isotonic saline with dextrose. Do not wait for the cortisol.'], ['Hour 1', 'Blood pressure usually responds within hours: shock that only answers steroids is the clue.'], ['Day 1', 'Short Synacthen test once stable; look for the cause (autoimmune, TB, hemorrhage, metastases).'], ['Week 1', 'Replacement, sick-day rules, an emergency injection kit and a bracelet.']]});
+    next: [['Minute 0', 'Hydrocortisone 100 mg IV and isotonic saline with dextrose. Do not wait for the cortisol.'], ['Hour 1', 'Blood pressure usually responds within hours: shock that only answers steroids is the clue.'], ['Day 1', 'Cosyntropin (ACTH) stimulation test once stable; look for the cause (autoimmune, TB, hemorrhage, metastases).'], ['Week 1', 'Replacement, sick-day rules, an emergency injection kit and a bracelet.']]});
   add('Chemistry', {id: 'refeed', n: 'Collapse on day 3 of feeding', sex: 'M', age: 59,
     story: 'A malnourished 59-year-old with alcohol dependence is fed through a tube. On day 3 they are weak, breathless and have a new arrhythmia.',
     L: {phos: 0.9, k: 2.8, mg: 1.1, na: 138, glu: 148, ca: 8.0, alb: 2.6, hgb: 11.4, mcv: 104, mch: 32, rbc: 3.6, plt: 140, ast: 68, alt: 40, ggt: 180, inr: 1.3, hco3: 24, pco2: 44},
@@ -345,7 +345,7 @@
     tx: ['titrateo2', 'niv', 'bronch', 'steroid2'], bad: ['bicarb', 'moreo2'], smear: 'normo',
     next: [['Minute 0', 'Dial the oxygen down to a target of 88\u201392% (a Venturi mask), not off.'], ['Minute 15', 'Non-invasive ventilation for pH under 7.35 with PaCO2 over 45: it lowers CO2 and avoids intubation.'], ['Hour 1', 'Bronchodilators, steroids, antibiotics if infective; recheck the gas in an hour.'], ['Hour 6', 'pH rising and the patient waking up means it is working.']]});
   add('Chemistry', {id: 'hhs', n: 'Glucose 1100 with almost no ketones', sex: 'F', age: 78,
-    story: 'A 78-year-old in a care home is progressively drowsy over a week. Profoundly dry; glucose 1100 mg/dL (61 mmol/L).',
+    story: 'A 78-year-old in a care home is progressively drowsy over a week. Profoundly dry; glucose 1100 mg/dL.',
     L: {glu: 1100, na: 152, k: 4.2, cl: 112, hco3: 20, ph: 7.34, pco2: 38, bun: 68, cr: 2.8, osm: 372, bhb: 0.9, lac: 2.0, alb: 4.0, hgb: 15.6, mcv: 90, mch: 30, rbc: 5.2, plt: 320, wbc: 13},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Osmolality 372 with minimal acidosis and ketones 0.9', 'Sodium 152, and corrected for glucose 168: an enormous water deficit', 'Creatinine 2.8 with BUN 68'],

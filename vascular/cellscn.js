@@ -142,7 +142,7 @@ S.push({id: 'athero', sim: 'vascular', lv: 'Cell', title: 'Atherosclerosis: how 
       G.label(620, 285 - grow * 40, 'Foam cells (fat-filled macrophages)', 760, 250, {fs: 12, a: foam * (1 - cap * .5)}); }
     // stenosis meter
     const st = Math.round(grow * 72);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 200, 60); G.text(35, 42, 'Narrowing ' + st + '%', {al: 'left', fs: 17, col: st > 69 ? '#ff7060' : st > 40 ? '#ffb03a' : '#5fe08a'}); G.text(35, 66, tx > .3 ? 'LDL target < 1.4 mmol/L' : 'Flow ' + (st > 69 ? 'limited on exertion' : 'normal at rest'), {al: 'left', fs: 13});
+    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 200, 60); G.text(35, 42, 'Narrowing ' + st + '%', {al: 'left', fs: 17, col: st > 69 ? '#ff7060' : st > 40 ? '#ffb03a' : '#5fe08a'}); G.text(35, 66, tx > .3 ? 'LDL target < 55 mg/dL' : 'Flow ' + (st > 69 ? 'limited on exertion' : 'normal at rest'), {al: 'left', fs: 13});
   }});
 S.push({id: 'plaque-rupture', sim: 'vascular', lv: 'Tissue', title: 'Plaque rupture: from a crack to a blocked artery', zin: 'athero', zout: null,
   kw: /rupture|thromb|occlusion|acute limb|ali\b|stroke|mca|embolus|stemi|acute coronary|aspirin|clopidogrel|platelet|stent|antiplatelet|blue toe|cholesterol embol/i,

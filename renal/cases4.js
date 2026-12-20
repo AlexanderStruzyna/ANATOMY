@@ -35,7 +35,7 @@ CASES.push(
     tx:{steps:[['abg', 'bmp'], ['lr']], harm:{ns:'More saline adds more chloride and deepens the acidosis.'}}},
 
   {id:'fanconi', g:'Acid-base', n:'Bone pain and low phosphate on tenofovir: Fanconi syndrome', sum:'Proximal tubule failure: glucose, phosphate, bicarbonate, amino acids and uric acid all leak into the urine.',
-    story:'49-year-old on tenofovir disoproxil (TDF) for HIV for 8 years. Months of bone pain and weakness; a stress fracture of the foot. Glucose in the urine with a normal blood glucose. Phosphate 0.5 mmol/L (1.5 mg/dL), bicarbonate 17, potassium 3.0, uric acid low.',
+    story:'49-year-old on tenofovir disoproxil (TDF) for HIV for 8 years. Months of bone pain and weakness; a stress fracture of the foot. Glucose in the urine with a normal blood glucose. Phosphate 1.5 mg/dL, bicarbonate 17, potassium 3.0, uric acid low.',
     v:{}, lab:{hco3:17, k:3.0, phos:1.5, glu:92, cr:1.4, ua:2.1, cl:112}, p:{rta:true, acid:0.4, gfrT:0.8, dx:'normal', cr0:1.0},
     vis:{kid:{side:'both'}}, neph:{glu:1}, level:'nephron', focus:'pct', img:'',
     find:['The proximal tubule reabsorbs most filtered phosphate, bicarbonate, glucose, amino acids and uric acid: when it fails, all are wasted', 'Proximal (type 2) RTA: normal anion gap acidosis; potassium is wasted too', 'Low phosphate causes osteomalacia, fractures and bone pain'],
@@ -45,7 +45,7 @@ CASES.push(
     tx:{steps:[['bmp'], ['ua'], ['stopdrug'], ['kpo', 'phosiv']], harm:{insulinInf:'The blood glucose is normal: the glucose in the urine is a tubular leak.'}}},
 
   {id:'ckdmbd', g:'CKD, dialysis and transplant', n:'Itchy, aching bones on dialysis: high phosphate and secondary hyperparathyroidism', sum:'CKD mineral and bone disorder: phosphate up, calcium down, PTH very high.',
-    story:'61-year-old on hemodialysis for 4 years, missing some sessions and not taking binders with meals. Severe itch, aching bones, red eyes. Phosphate 2.6 mmol/L (8.0 mg/dL), calcium 2.05 mmol/L (8.2 mg/dL), PTH 1,450 pg/mL (about 20 times normal).',
+    story:'61-year-old on hemodialysis for 4 years, missing some sessions and not taking binders with meals. Severe itch, aching bones, red eyes. Phosphate 8.0 mg/dL, calcium 8.2 mg/dL, PTH 1,450 pg/mL (about 20 times normal).',
     v:{hr:82, sbp:164, dbp:90}, lab:{phos:8.0, ca:8.2, cr:8.4, bun:62, k:5.4, hco3:20, hgb:9.6}, p:{gfrB:6, gfrT:1, phosLoad:1, dx:'normal', dial:null},
     vis:{kid:{side:'both', shrink:0.7, scar:0.8}}, level:'body', focus:'kidR', img:'ckd_us',
     find:['Failing kidneys excrete less phosphate and make less active vitamin D (calcitriol); FGF-23 rises, calcium falls and the parathyroids grow', 'Very high PTH drains calcium from bone (renal osteodystrophy) while calcium phosphate deposits in vessels, heart valves and skin (calciphylaxis risk)', 'Itch, bone pain, fractures, red eyes from calcium in the conjunctiva'],
@@ -65,10 +65,10 @@ CASES.push(
     tx:{steps:[['ua'], ['bscan']], harm:{foley:'A long-term catheter is not a treatment for stress incontinence.', abx:'No infection.'}}},
 
   {id:'hypermag', g:'Calcium, magnesium, phosphate', n:'Floppy and slow breathing on a magnesium drip for pre-eclampsia', sum:'Magnesium toxicity: lost reflexes first, then breathing, then the heart. Calcium is the antidote.',
-    story:'32-year-old, 6 hours after delivery, on IV magnesium sulfate for severe pre-eclampsia. Urine output has dropped to 10 mL/h. She is drowsy, her knee reflexes are absent, respiratory rate 8. Magnesium level 4.8 mmol/L (11.7 mg/dL).',
+    story:'32-year-old, 6 hours after delivery, on IV magnesium sulfate for severe pre-eclampsia. Urine output has dropped to 10 mL/h. She is drowsy, her knee reflexes are absent, respiratory rate 8. Magnesium level 11.7 mg/dL.',
     v:{hr:62, sbp:132, dbp:84, rr:8, spo2:91}, lab:{mg:11.7, cr:1.5, k:4.6, ca:8.4}, p:{gfrT:0.45, dx:'atn', vol:0.5, cr0:0.6},
     vis:{kid:{side:'both', pale:0.4}}, neph:{gfr:0.45}, level:'nephron', focus:'tal', img:'',
-    find:['Therapeutic range for seizure prophylaxis about 2 to 3.5 mmol/L (4 to 7 mg/dL)', 'Toxicity in order: loss of deep tendon reflexes (over 3.5 mmol/L), respiratory depression (over 5), cardiac conduction block and arrest (over 7)', 'Magnesium is cleared only by the kidney: falling urine output (pre-eclampsia kidney injury) makes it accumulate'],
+    find:['Therapeutic range for seizure prophylaxis 4 to 7 mg/dL', 'Toxicity in order: loss of deep tendon reflexes (over 8.5 mg/dL), respiratory depression (over 5), cardiac conduction block and arrest (over 7)', 'Magnesium is cleared only by the kidney: falling urine output (pre-eclampsia kidney injury) makes it accumulate'],
     dx:['Hourly reflexes, respiratory rate and urine output while on magnesium; levels if concerned'],
     mgmt:['Stop the infusion', 'IV calcium gluconate 1 g (10 mL of 10%) over 10 minutes: antagonizes magnesium at the neuromuscular junction and heart', 'Support breathing (bag-mask, ventilation if needed); furosemide with fluids or dialysis if the kidneys cannot clear it'],
     pearl:'Check the knee jerk before every magnesium top-up: if it has gone, stop and get a level.',

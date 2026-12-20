@@ -74,7 +74,7 @@ export const MORE4 = [
     pearl:'Chronic pelvic pain that is worse after standing and better lying down: look at the veins.',
     tx:{steps:[['tvus'], ['ct'], ['uae']], harm:{hyst:'Removing the uterus does not fix venous reflux.'}}},
   {id:'drugprl', g:'Hormones and fertility', sex:'F', n:'Milky discharge and missed periods on an antipsychotic', sum:'Drug-induced hyperprolactinemia from dopamine blockade.',
-    story:'29-year-old started on risperidone 3 months ago for schizophrenia. Her periods stopped and she has milky nipple discharge. Prolactin 92 µg/L (moderately raised); TSH normal; pregnancy test negative.',
+    story:'29-year-old started on risperidone 3 months ago for schizophrenia. Her periods stopped and she has milky nipple discharge. Prolactin 92 ng/mL (moderately raised); TSH normal; pregnancy test negative.',
     v:v({}), g2:{},
     ov:[{t:'stream', at:[4.8, 118.5, 21.5], dir:[0.1, -1, 0.3], len:1.5, rate:0.3, col:0xf4f0e0, size:0.09, n:'Milky nipple discharge (galactorrhea)'}, {t:'tint', ids:['ovary_L', 'ovary_R'], col:0x808090, a:0.3}], hl:['nipple_L', 'nipple_R'], view:'breast',
     find:['Dopamine tonically inhibits prolactin; D2 blockers (risperidone, haloperidol, metoclopramide, domperidone) raise it', 'High prolactin suppresses GnRH: amenorrhea, infertility, low libido, bone loss', 'Other causes: pregnancy, hypothyroidism, kidney failure, prolactinoma, stalk compression'],

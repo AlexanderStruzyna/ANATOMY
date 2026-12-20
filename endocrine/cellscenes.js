@@ -147,9 +147,9 @@ SCENES.insact = {
   ],
   drugs:{
     ins:{n:'IV insulin', mark:'boost', badge:'Insulin infusion', at:[100, 300], cam:[400, 312, 1.05], set:{ins:true, rec:true, sig:true, trans:true, glut4:true, glyco:true, kshift:true},
-      d:'Everything switches on: glucose moves into cells and potassium follows. Check potassium before and every 1 to 2 hours; hold insulin if K is under 3.5 mmol/L.'},
+      d:'Everything switches on: glucose moves into cells and potassium follows. Check potassium before and every 1 to 2 hours; hold insulin if K is under 3.5 mEq/L.'},
     hyperk:{n:'Insulin + dextrose for high K', mark:'boost', badge:'Insulin + dextrose', at:[160, 105], cam:[200, 170, 1.7], set:{ins:true, rec:true, sig:true, trans:true, glut4:true, kshift:true},
-      d:'10 units of regular insulin IV with 25 g of dextrose shifts potassium into cells and lowers serum K by about 0.6 to 1 mmol/L for a few hours. It does not remove potassium from the body; that needs the kidneys, binders or dialysis.'},
+      d:'10 units of regular insulin IV with 25 g of dextrose shifts potassium into cells and lowers serum K by about 0.6 to 1 mEq/L for a few hours. It does not remove potassium from the body; that needs the kidneys, binders or dialysis.'},
     resist:{n:'Insulin resistance', mark:'harm', badge:'Insulin resistance', at:[160, 315], cam:[400, 320, 1.1], set:{ins:true, rec:true, sig:true, trans:false, glut4:false, resist:true},
       d:'Insulin binds, but fat inside the cell (diacylglycerol, ceramides) and inflammation block IRS-1 signaling. Few GLUT4 reach the surface, glucose stays high and the beta cells must make more insulin. Exercise, weight loss, metformin and GLP-1 drugs improve it.'},
     noins:{n:'No insulin (DKA)', mark:'harm', badge:'No insulin', at:[160, 315], cam:[400, 312, 1], set:{ins:false, rec:false, sig:false, trans:false, glut4:false, glyco:false, kshift:false, noins:true},
@@ -217,7 +217,7 @@ SCENES.dka = {
   ],
   drugs:{
     ins:{n:'IV insulin infusion', mark:'boost', badge:'Insulin 0.1 unit/kg/h', at:[560, 120], cam:[560, 330, 1], set:{gcg:false, lipo:false, ffaIn:false, keto:false, acid:false, glcOut:false, kout:false, kin:true, ins:true},
-      d:'Insulin stops lipolysis and ketone production, lets glucose into cells and drives potassium back in. Ketones and acid clear over 12 to 24 hours; glucose falls faster, so add dextrose when it reaches about 250 mg/dL (14 mmol/L) and keep the insulin running until ketones clear.'},
+      d:'Insulin stops lipolysis and ketone production, lets glucose into cells and drives potassium back in. Ketones and acid clear over 12 to 24 hours; glucose falls faster, so add dextrose when it reaches about 250 mg/dL and keep the insulin running until ketones clear.'},
     fluids:{n:'IV fluids', mark:'boost', badge:'0.9% saline / balanced', at:[300, 520], cam:[500, 480, 1.1], set:{fluid:true},
       d:'The first and most urgent treatment: restores circulating volume and kidney flow, which dilutes glucose and lets the kidney excrete glucose and ketones. Glucose often falls by 20 to 30% before any insulin.'},
     kcl:{n:'Potassium replacement', mark:'boost', badge:'IV potassium', at:[400, 540], cam:[420, 440, 1.2], set:{gcg:false, lipo:false, ffaIn:false, keto:false, acid:false, glcOut:false, kout:false, kin:true, ins:true},
@@ -227,7 +227,7 @@ SCENES.dka = {
     sglt2:{n:'SGLT2 inhibitor (euglycemic DKA)', mark:'harm', badge:'SGLT2 inhibitor', at:[700, 420], cam:[600, 400, 1.1], set:{gcg:true, lipo:true, ffaIn:true, keto:true, acid:true, glcOut:false, euglyc:true},
       d:'Empagliflozin and similar drugs dump glucose in the urine, so glucose can be near normal while ketones and acid are high. Insulin doses are cut, glucagon rises: classic after surgery, fasting or illness. Check ketones even if glucose is under 250 mg/dL; stop the drug and treat as DKA with dextrose alongside insulin.'},
   },
-  facts:['Anion gap = Na - (Cl + HCO3); normal about 8 to 12 mmol/L. DKA raises it with ketoacids.', 'Urine dipsticks detect acetoacetate, not beta-hydroxybutyrate; measure blood beta-hydroxybutyrate.', 'Corrected sodium: add about 1.6 to 2.4 mmol/L for every 100 mg/dL of glucose over 100.', 'HHS: enough insulin to block ketones but not hyperglycemia; glucose often above 600 mg/dL with very high osmolality.'],
+  facts:['Anion gap = Na - (Cl + HCO3); normal about 8 to 12 mEq/L. DKA raises it with ketoacids.', 'Urine dipsticks detect acetoacetate, not beta-hydroxybutyrate; measure blood beta-hydroxybutyrate.', 'Corrected sodium: add about 1.6 to 2.4 mmol/L for every 100 mg/dL of glucose over 100.', 'HHS: enough insulin to block ketones but not hyperglycemia; glucose often above 600 mg/dL with very high osmolality.'],
   bedside:['Order of priorities: fluids, potassium, then insulin. Then find the trigger (infection, missed insulin, MI, pregnancy, SGLT2).', 'Overlap subcutaneous basal insulin 1 to 2 hours before stopping the IV infusion or ketones come back.'],
 };
 
@@ -480,7 +480,7 @@ SCENES.adrcort = {
     cah:{n:'21-hydroxylase deficiency (CAH)', mark:'harm', badge:'CAH', at:[380, 360], cam:[440, 380, 1.1], set:{acth:true, star:true, p450scc:true, ser:true, b11:true, out:true},
       d:'Without CYP21A2, cortisol (and aldosterone in salt-wasting form) cannot be made. Low cortisol drives ACTH up, the gland enlarges and precursors are shunted to androgens: ambiguous genitalia in girls, salt-wasting crisis at 1 to 3 weeks of life. 17-hydroxyprogesterone is high.'},
     dex:{n:'Steroid treatment (suppression)', mark:'harm', badge:'Exogenous steroid', at:[830, 310], cam:[600, 312, 1], set:{acth:true, star:true, p450scc:true, ser:true, b11:true, out:true},
-      d:'Prednisolone or dexamethasone switch off CRH and ACTH. The cortex goes quiet and, after about 3 weeks of supraphysiological doses, atrophies. Stopping suddenly leaves the patient without cortisol: adrenal crisis. Taper, and give stress doses in illness or surgery.'},
+      d:'Prednisone or dexamethasone switch off CRH and ACTH. The cortex goes quiet and, after about 3 weeks of supraphysiological doses, atrophies. Stopping suddenly leaves the patient without cortisol: adrenal crisis. Taper, and give stress doses in illness or surgery.'},
     addison:{n:'Addison disease', mark:'harm', badge:'Autoimmune adrenalitis', at:[480, 120], cam:[480, 312, 1], set:{acth:true, star:false},
       d:'Antibodies to 21-hydroxylase and T cells destroy the cortex (TB, metastases, bleeding are other causes). Cortisol and aldosterone fall, ACTH soars (pigmentation from POMC). Crisis: shock, low Na, high K, low glucose. Hydrocortisone 100 mg IV now.'},
     cushing:{n:'Cushing disease (ACTH excess)', mark:'harm', badge:'High ACTH', at:[830, 310], cam:[600, 312, 1], set:{acth:true, star:true, p450scc:true, ser:true, b11:true, out:true},
@@ -538,7 +538,7 @@ SCENES.cortact = {
     stop:{n:'Steroid stopped suddenly', mark:'harm', badge:'Abrupt withdrawal', at:[340, 310], cam:[480, 312, 1], set:{in:true, gr:true, nucIn:true, nuc:true, mrna:true, nfkb:true, recp:true},
       d:'After weeks of steroid the HPA axis is asleep and the adrenals have shrunk. Stopping suddenly leaves nothing: crisis, or a flare of the underlying disease. Taper, and use sick-day rules (double the dose when ill, injection if vomiting).'},
   },
-  facts:['Equivalent anti-inflammatory doses: hydrocortisone 20 mg = prednisolone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg.', 'In the kidney, 11-beta-HSD2 turns cortisol into inactive cortisone so it cannot flood the aldosterone receptor; liquorice blocks this enzyme (apparent mineralocorticoid excess).', 'Steroid side effects follow the same mechanisms: high glucose, muscle and bone loss, poor wound healing, infection, mood changes.'],
+  facts:['Equivalent anti-inflammatory doses: hydrocortisone 20 mg = prednisone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg.', 'In the kidney, 11-beta-HSD2 turns cortisol into inactive cortisone so it cannot flood the aldosterone receptor; liquorice blocks this enzyme (apparent mineralocorticoid excess).', 'Steroid side effects follow the same mechanisms: high glucose, muscle and bone loss, poor wound healing, infection, mood changes.'],
 };
 
 // ======================================================================= 9. aldosterone at the collecting duct
@@ -660,7 +660,7 @@ SCENES.adh = {
     vaso:{n:'Vasopressin infusion (shock)', mark:'boost', badge:'Vasopressin', at:[410, 510], cam:[500, 312, 1], set:{adh:true, camp:true, ins:true, water:true},
       d:'At 0.03 units/min, vasopressin acts on V1 receptors on blood vessels (tone in septic shock, catecholamine sparing) as well as V2 in the kidney. Watch sodium and look for gut or finger ischemia.'},
   },
-  facts:['Osmolality = 2 x Na + glucose/18 + urea/2.8 (mg/dL units); normal 275 to 295 mOsm/kg.', 'Thirst kicks in at about 295 mOsm/kg, a little above the ADH threshold.', 'Correct chronic hyponatremia by no more than 8 to 10 mmol/L in 24 hours (6 to 8 if high risk) to avoid osmotic demyelination.'],
+  facts:['Osmolality = 2 x Na + glucose/18 + urea/2.8 (mg/dL units); normal 275 to 295 mOsm/kg.', 'Thirst kicks in at about 295 mOsm/kg, a little above the ADH threshold.', 'Correct chronic hyponatremia by no more than 8 to 10 mEq/L in 24 hours (6 to 8 if high risk) to avoid osmotic demyelination.'],
 };
 
 // ======================================================================= 11. adrenal medulla and blood vessel

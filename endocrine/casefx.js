@@ -26,7 +26,7 @@ export const FX = {
   circi:{st:{hl:['Right upper lobe', 'Right middle lobe', 'Right lower lobe'], hlLab:{'Right lower lobe':'Source of sepsis (pneumonia)'}}, find:{adrenal:'Not enough cortisol effect for the stress (relative)'}},
   donor:{st:{hl:['Cerebrum'], hlLab:{Cerebrum:'Brain death: no blood flow'}}, find:{pituitary:'Posterior pituitary fails first: diabetes insipidus', hypothal:'Hypothalamus dead: temperature control lost'}},
   refeed:{st:{hl:['Heart'], hlLab:{Heart:'Low phosphate, K and Mg: arrhythmia and heart failure'}}, find:{pancreas:'Insulin surge drives phosphate, K and Mg into cells'}},
-  periop:{find:{adrenal:'Cortex atrophied after years of prednisolone (ACTH suppressed)'}},
+  periop:{find:{adrenal:'Cortex atrophied after years of prednisone (ACTH suppressed)'}},
   cah:{find:{adrenal:'Hyperplastic, cerebriform adrenals (21-hydroxylase deficiency)'}},
   t2dm:{st:{hl:['Liver'], hlLab:{Liver:'Fatty liver: insulin resistance, high glucose output'}}, find:{pancreas:'Beta cells failing against insulin resistance'}},
   gdm:{find:{uterus:'Placenta makes hPL, progesterone and cortisol-like hormones: insulin resistance'}},

@@ -37,7 +37,7 @@ export const SCEN2 = [
 
 {id:'uremicperi', g:'Pericardium, valves and muscle', title:'Kidney failure with a pericardial rub: uremic pericarditis', rhythm:'nsr', hr:96,
  vit:V({hr:96, sbp:142, dbp:84, cvp:12, svo2:66}), lead:'II', vis:{eff:0.5}, view:'front', layers:{peri:true},
- sum:'A 58-year-old with end-stage kidney disease who has missed dialysis for a week has chest discomfort and a scratchy rub. Urea is 48 mmol/L (BUN about 135 mg/dL).',
+ sum:'A 58-year-old with end-stage kidney disease who has missed dialysis for a week has chest discomfort and a scratchy rub. Urea is 134 mg/dL (BUN about 135 mg/dL).',
  find:['Pericardial friction rub, moderate effusion on echo', 'Often NO typical ST elevation (the inflammation does not reach the epicardium as much)', 'Raised urea and potassium; often bloody effusion'],
  mgmt:['Intensive dialysis (daily) for uremic pericarditis; heparin-free if the effusion is large', 'Drain (pericardiocentesis) for tamponade', 'Avoid NSAIDs in kidney failure'],
  watch:['Tamponade can develop during dialysis as the fluid volume falls'],
@@ -77,7 +77,7 @@ export const SCEN2 = [
 
 {id:'hypoca', g:'Electrolytes, drugs and pacing', title:'Tingling lips and cramps after thyroid surgery: low calcium and a long QT', rhythm:'nsr', hr:88,
  vit:V({hr:88, sbp:124, dbp:76}), lead:'II', mods:{longQT:true}, vis:{}, view:'front',
- sum:'A day after total thyroidectomy, a 50-year-old has tingling around the mouth and in the fingers and painful hand spasms. Corrected calcium is 1.72 mmol/L (6.9 mg/dL).',
+ sum:'A day after total thyroidectomy, a 50-year-old has tingling around the mouth and in the fingers and painful hand spasms. Corrected calcium is 6.9 mg/dL.',
  find:['QT prolonged by a long ST segment (T wave itself normal)', 'Chvostek and Trousseau signs, perioral tingling, carpopedal spasm', 'Severe: laryngospasm, seizures, heart failure'],
  mgmt:['Symptomatic: calcium gluconate 10% 10 to 20 mL IV over 10 minutes, then an infusion', 'Check and replace magnesium (low magnesium blocks PTH)', 'Oral calcium and calcitriol for post-surgical hypoparathyroidism'],
  watch:['Torsades risk with long QT, especially with QT-prolonging drugs'],

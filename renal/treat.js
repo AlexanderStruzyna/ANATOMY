@@ -15,7 +15,7 @@ const EVENTS = [
   {after:['insdex', 'insulinInf'], msg:'Glucose 48 an hour after insulin: sweaty and confused.', fix:['d5w', 'lr', 'ns'], fx:P => { P.glu = 48; }, why:'Insulin with too little dextrose, especially in kidney failure (insulin is cleared by the kidney): give dextrose.'},
   {after:['lr', 'ns', 'bolusSmall'], need:c => (c.p?.vol ?? 0) >= 0 || c.id === 'atn', msg:'SpO₂ 86% and crackles to the mid-zones after the fluid.', fix:['furo', 'crrt', 'hd'], fx:P => { P.tbw += 2; }, why:'Fluid overload: diurese if the kidneys respond, otherwise ultrafiltrate.'},
   {after:['foley'], need:c => c.p?.obstrSite === 'bladder', msg:'Urine output now 350 mL/h after the catheter: post-obstructive diuresis.', fix:['lr', 'ns', 'bmp'], fx:P => { P.frac = 0.08; }, why:'Replace about half to three-quarters of the urine output and check electrolytes every 6-12 h.'},
-  {after:['hts'], msg:'Na up 11 mmol/L in 6 hours: too fast.', fix:['desmo', 'd5w'], fx:P => { P.nae += 11 * P.tbw; }, why:'Over-correction risks osmotic demyelination: re-lower with desmopressin and D5W.'},
+  {after:['hts'], msg:'Na up 11 mEq/L in 6 hours: too fast.', fix:['desmo', 'd5w'], fx:P => { P.nae += 11 * P.tbw; }, why:'Over-correction risks osmotic demyelination: re-lower with desmopressin and D5W.'},
   {after:['crrt'], msg:'The CRRT filter clotted: TMP alarm, circuit lost.', fix:['crrt'], fx:P => { P.dial = null; }, why:'Check anticoagulation (citrate), filtration fraction under 20-25%, access position, and use pre-dilution.'},
   {after:['abx'], need:c => c.p?.sepsis, msg:'MAP 58 despite 30 mL/kg fluid.', fix:['norepi'], fx:P => { P.sepsis += 0.5; }, why:'Septic shock: start a vasopressor (norepinephrine) to MAP 65.'},
 ];

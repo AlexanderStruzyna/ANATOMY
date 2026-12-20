@@ -101,7 +101,7 @@ add('Liver functions', {kind: 'phys', aka: ['Liver function', 'Bilirubin', 'Ammo
  sum: 'The liver makes proteins, stores and releases fuel, detoxifies drugs and ammonia, and makes bile. Each liver test reflects one of these jobs.',
  groups: [
  ['Making and storing', [
-  p('Protein synthesis', 'Albumin, clotting factors (all but VIII and vWF), transport proteins, acute phase proteins, thrombopoietin.', 'Keeps oncotic pressure, clotting and transport.', 'INR rises in hours to days in acute liver failure (factor VII half-life about 6 hours); albumin falls slowly (half-life about 20 days) and also with inflammation.', 'Albumin 35 to 50 g/L'),
+  p('Protein synthesis', 'Albumin, clotting factors (all but VIII and vWF), transport proteins, acute phase proteins, thrombopoietin.', 'Keeps oncotic pressure, clotting and transport.', 'INR rises in hours to days in acute liver failure (factor VII half-life about 6 hours); albumin falls slowly (half-life about 20 days) and also with inflammation.', 'Albumin 3.5 to 5 g/dL'),
   p('Glucose control', 'Stores glycogen, breaks it down and makes new glucose from lactate, amino acids and glycerol.', 'Keeps blood glucose up between meals.', 'Acute liver failure causes hypoglycemia: check glucose hourly. Lactate clearance falls, so lactate rises.', 'Glycogen store about 100 g, used up in about 24 hours of fasting'),
   p('Lipid and ketone metabolism', 'Makes cholesterol, lipoproteins, bile acids and ketones.', 'Fuel for brain and muscle in fasting.', 'DKA: insulin lack plus glucagon drives hepatic ketone production.'),
  ]],

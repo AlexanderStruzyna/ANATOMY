@@ -86,7 +86,7 @@ export const DRUGS = [
     m:'Block the ADH (V2) receptor on the basolateral side of the principal cell, so aquaporin-2 is not inserted. Water stays in the duct: a pure water diuresis (aquaresis) without Na loss.',
     fx:['Dilute urine, serum Na rises', 'Thirst'],
     use:['Euvolemic or hypervolemic hyponatremia (SIADH, heart failure) in hospital', 'ADPKD (slows cyst growth)'],
-    ae:['Over-rapid Na correction: osmotic demyelination; limit to 8-10 mmol/L in 24 h, check Na every 6 h', 'Liver injury with long use', 'Do not use in hypovolemic hyponatremia']},
+    ae:['Over-rapid Na correction: osmotic demyelination; limit to 8-10 mEq/L in 24 h, check Na every 6 h', 'Liver injury with long use', 'Do not use in hypovolemic hyponatremia']},
   {id:'ddavp', n:'Desmopressin (DDAVP) and vasopressin', cls:'V2 agonist (desmopressin); V1 and V2 (vasopressin)', stop:'imcd', cell:'imcd', block:[], adh:true,
     m:'Activates the V2 receptor: cAMP, protein kinase A, aquaporin-2 vesicles fuse with the apical membrane and urea transporters open in the inner medulla. Water leaves into the hypertonic medulla.',
     fx:['Urine concentrates (up to about 1200 mOsm/kg), volume falls', 'Serum Na falls if water intake continues'],

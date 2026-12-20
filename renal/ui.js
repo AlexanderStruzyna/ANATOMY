@@ -452,7 +452,7 @@ function buildLabsPane() {
     const deficit = s > 145 ? w * (s / 140 - 1) : null;
     $('#n_out').innerHTML = `Each liter changes Na by about <b>${d.toFixed(1)} mmol/L</b> (formula: (infusate Na - serum Na) / (TBW + 1); TBW = ${w.toFixed(0)} L).` +
       (s < 135 && d > 0 ? `<br>To raise Na by ${tgt} in 24 h: about <b>${Math.round(tgt / d * 1000)} mL</b> over 24 h, ignoring urine losses. Recheck Na every 2-4 h: a water diuresis can overshoot.` : '') +
-      (deficit ? `<br>Free water deficit: <b>${deficit.toFixed(1)} L</b>. Lower chronic hypernatremia by about 10 mmol/L per day.` : '') +
+      (deficit ? `<br>Free water deficit: <b>${deficit.toFixed(1)} L</b>. Lower chronic hypernatremia by about 10 mEq/L per day.` : '') +
       `<br><span class="small">Limits: hyponatremia 8 mmol/L per 24 h (6 if high risk of osmotic demyelination); severe symptoms: 3% saline 100-150 mL boluses aiming for +4-6 mmol/L.</span>`;
   };
   for (const id of ['n_na', 'n_wt', 'n_sex', 'n_fl']) $('#' + id).oninput = na; na();

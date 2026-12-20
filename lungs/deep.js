@@ -17,7 +17,7 @@ add('Mediastinum', {aka: ['Mediastinum', 'Mediastinal', 'Thymus', 'Lymph node st
  ['Nodes, nerves and ducts', [
   p('Mediastinal lymph node stations', 'Numbered stations (IASLC): 2 and 4 paratracheal, 5 and 6 aortic, 7 subcarinal, 8 and 9 paraesophageal and pulmonary ligament, 10 to 14 hilar and intrapulmonary.', 'Drain the lungs and esophagus.', 'Lung cancer N staging: N1 hilar same side, N2 mediastinal same side or subcarinal, N3 opposite side or supraclavicular. EBUS samples stations 2, 4, 7, 10, 11.'),
   p('Phrenic nerves', 'C3, C4, C5 ("keeps the diaphragm alive"), over scalenus anterior, then in front of the lung root on the pericardium.', 'Sole motor supply of the diaphragm; sensation of central diaphragm and pericardium.', 'Cord injury above C3 needs ventilation; C3 to C5 may need it. Interscalene block paralyzes the same-side hemidiaphragm. Diaphragmatic irritation refers pain to the shoulder tip.'),
-  p('Thoracic duct', 'From the cisterna chyli at L1 to L2 up through the aortic hiatus, crosses right to left at about T5, empties at the left subclavian-internal jugular junction.', 'Carries lymph and absorbed fat from most of the body.', 'Injury causes chylothorax: milky pleural fluid with triglycerides over 1.24 mmol/L (110 mg/dL). Left-sided central line placement risk.', 'Flow about 1.5 to 2.5 L/day'),
+  p('Thoracic duct', 'From the cisterna chyli at L1 to L2 up through the aortic hiatus, crosses right to left at about T5, empties at the left subclavian-internal jugular junction.', 'Carries lymph and absorbed fat from most of the body.', 'Injury causes chylothorax: milky pleural fluid with triglycerides 110 mg/dL. Left-sided central line placement risk.', 'Flow about 1.5 to 2.5 L/day'),
  ]],
  ]});
 

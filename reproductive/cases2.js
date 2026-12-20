@@ -233,7 +233,7 @@ export const MORE = [
     v:v({hr:104, sbp:92, dbp:58}), g2:{hr:82, sbp:114, dbp:70},
     ov:[{t:'tint', ids:['breast_L', 'breast_R'], col:0x9a9aa8, a:0.35}, {t:'tint', ids:['ovary_L', 'ovary_R'], col:0x808090, a:0.3}], hl:['breast_L', 'breast_R'], view:'breast',
     find:['Failure to lactate is often the first sign (no prolactin)', 'Later: amenorrhea, loss of pubic hair, fatigue, cold intolerance; adrenal crisis can be the first presentation', 'Hyponatremia (cortisol deficiency) and hypoglycemia'],
-    dx:['Morning cortisol (or a short Synacthen test after 4 to 6 weeks), free T4 with an inappropriately normal or low TSH, prolactin, FSH, LH', 'Pituitary MRI: early enlarged gland, later an empty sella'],
+    dx:['Morning cortisol (or a cosyntropin (ACTH) stimulation test after 4 to 6 weeks), free T4 with an inappropriately normal or low TSH, prolactin, FSH, LH', 'Pituitary MRI: early enlarged gland, later an empty sella'],
     patho:'The pituitary doubles in size in pregnancy (lactotroph hyperplasia) but keeps the same blood supply from the low-pressure portal system. Severe hemorrhage and hypotension infarct it, wiping out prolactin, ACTH, TSH and gonadotrophins.',
     mgmt:['Hydrocortisone FIRST (stress dose if unwell), then levothyroxine: thyroxine before steroids can precipitate an adrenal crisis', 'Estrogen-progestogen replacement; growth hormone in some', 'Sick-day rules and a steroid emergency card'],
     pearl:'Replace cortisol before thyroxine in any hypopituitarism.',

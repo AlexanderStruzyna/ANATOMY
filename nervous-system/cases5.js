@@ -9,7 +9,7 @@ export const TX5 = {
   achr:'Acetylcholine receptor (and MuSK) antibodies, repetitive nerve stimulation or single-fiber EMG, CT chest for thymoma, thyroid tests',
   pyr:'Pyridostigmine 30 to 60 mg 3 to 4 times a day', thymx:'Thymectomy (benefits generalized AChR-positive MG under 65, MGTX trial)',
   stopStat:'Stop the statin; recheck CK in 2 to 4 weeks', hmgcr:'Anti-HMGCR antibodies (and EMG, MRI thighs) if weakness or CK persists after stopping',
-  dmdT:'CK (very high), then dystrophin gene testing (deletions, duplications, sequencing)', deflaz:'Daily corticosteroid (deflazacort or prednisolone) from about age 4, with bone, weight and growth monitoring',
+  dmdT:'CK (very high), then dystrophin gene testing (deletions, duplications, sequencing)', deflaz:'Daily corticosteroid (deflazacort or prednisone) from about age 4, with bone, weight and growth monitoring',
   heartN:'Annual echo or cardiac MRI from diagnosis; ACE inhibitor for cardiomyopathy', dm1T:'Genetic testing for the CTG repeat expansion in DMPK',
   ecgDM:'Yearly ECG (and Holter or an electrophysiology study if the PR or QRS lengthens): risk of sudden death from conduction block', anaesW:'Anesthetic warning: sensitive to sedatives and opioids, avoid succinylcholine',
   ibmB:'Muscle biopsy (rimmed vacuoles, inflammation) and anti-cN1A antibodies', smaT:'SMN1 gene test (deletion of exon 7); newborn screening in many countries',
@@ -19,7 +19,7 @@ export const TX5 = {
   echoV:'Echo for endocarditis (S. aureus or streptococcal bacteremia)', alc:'Stop alcohol with support; thiamine and B vitamins, nutrition, alcohol liaison team',
   phnT:'Topical lidocaine plasters or capsaicin 8% patch, then amitriptyline, gabapentin or pregabalin', zostV:'Recombinant zoster vaccine (prevents shingles and post-herpetic neuralgia in over-50s)',
   mortT:'Wider, low-heeled shoes, metatarsal pad; steroid injection; surgical excision if persistent', usF:'Ultrasound of the forefoot (intermetatarsal space)',
-  ferr:'Check ferritin and transferrin saturation; oral or IV iron if ferritin is under 75 µg/L', rlsRx:'Alpha-2-delta ligand (gabapentin enacarbil, pregabalin) first; avoid long-term dopamine agonists (augmentation)',
+  ferr:'Check ferritin and transferrin saturation; oral or IV iron if ferritin is under 75 ng/mL', rlsRx:'Alpha-2-delta ligand (gabapentin enacarbil, pregabalin) first; avoid long-term dopamine agonists (augmentation)',
   dopa:'Start a dopamine agonist and increase the dose whenever symptoms come earlier in the day', antihist:'Sedating antihistamine at night for sleep',
 };
 
@@ -82,6 +82,6 @@ export const MORE5 = [
 
   C('x5_rls', 'icu', 'Creepy-crawly legs every evening: restless legs syndrome', {sum:'An urge to move the legs at rest in the evening, relieved by walking; check iron', story:'A 58-year-old woman has an irresistible urge to move her legs, with a crawling, aching feeling deep inside them, every evening when she sits down and in bed. Walking about relieves it. She sleeps badly. Her husband says her legs jerk in her sleep. She has heavy periods and takes an antihistamine for sleep.',
     les:[{type:'sx', side:'B', signs:['Urge to move the legs with unpleasant sensations, starting or worsening at rest and in the evening, relieved by movement (diagnostic criteria)', 'Periodic limb movements of sleep', 'Normal neurological examination']}], view:'leg',
-    key:['A disorder of brain iron and dopamine signaling. Low iron stores (ferritin under 75), pregnancy, kidney failure, and drugs (sedating antihistamines, antidepressants, dopamine blockers) trigger or worsen it.', 'Check ferritin and transferrin saturation; replace iron if ferritin is under 75 µg/L (IV iron works faster).', 'Current guidance (AASM 2024) favors iron and alpha-2-delta ligands; dopamine agonists cause augmentation (symptoms earlier in the day and spreading to the arms) over time.'],
-    tx:{steps:['ferr', 'rlsRx'], ok:['physio'], harm:['dopa', 'antihist']}, q:[{q:'First blood test in restless legs syndrome:', a:['CK', 'Ferritin and transferrin saturation', 'Anti-GM1 antibodies', 'Lumbar puncture'], c:1, why:'Iron deficiency is common, treatable and worsens RLS; aim for ferritin above 75 µg/L.'}]}),
+    key:['A disorder of brain iron and dopamine signaling. Low iron stores (ferritin under 75), pregnancy, kidney failure, and drugs (sedating antihistamines, antidepressants, dopamine blockers) trigger or worsen it.', 'Check ferritin and transferrin saturation; replace iron if ferritin is under 75 ng/mL (IV iron works faster).', 'Current guidance (AASM 2024) favors iron and alpha-2-delta ligands; dopamine agonists cause augmentation (symptoms earlier in the day and spreading to the arms) over time.'],
+    tx:{steps:['ferr', 'rlsRx'], ok:['physio'], harm:['dopa', 'antihist']}, q:[{q:'First blood test in restless legs syndrome:', a:['CK', 'Ferritin and transferrin saturation', 'Anti-GM1 antibodies', 'Lumbar puncture'], c:1, why:'Iron deficiency is common, treatable and worsens RLS; aim for ferritin above 75 ng/mL.'}]}),
 ];

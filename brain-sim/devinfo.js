@@ -65,7 +65,7 @@ const D=[
  ['Problems','Only reflects a small area of brain. Falsely low in contused tissue. Bleeding or infection (low, about 1 to 2%).']]},
 {id:'md',g:'mon',i:'🧪',n:'Cerebral microdialysis catheter',t:'Samples brain tissue fluid hourly for glucose, lactate and pyruvate.',d3:'pbto2',s:[
  ['What it is','A fine catheter with a semi-permeable membrane at the tip, perfused very slowly (about 0.3 microlitres a minute). The fluid that comes back is analyzed at the bedside, usually every hour. Often in the same bolt as the ICP and PbtO2 probes.'],
- ['Numbers','Lactate/pyruvate ratio over 25 is abnormal, and over 40 together with low glucose (under about 0.8 mmol/L) suggests a metabolic crisis (cells starved of oxygen or fuel). Rising glutamate and glycerol suggest ongoing cell injury.'],
+ ['Numbers','Lactate/pyruvate ratio over 25 is abnormal, and over 40 together with low glucose (under about 15 mg/dL) suggests a metabolic crisis (cells starved of oxygen or fuel). Rising glutamate and glycerol suggest ongoing cell injury.'],
  ['Used for','Specialist centers, in severe TBI and poor-grade SAH, to spot ischemia or low brain glucose before it shows on ICP (for example insulin that is driving brain glucose too low, or delayed cerebral ischemia after SAH).'],
  ['Limits','Hourly, local and labor intensive; values lag by about an hour. Not standard care everywhere.']]},
 {id:'sjv',g:'mon',i:'🩸',n:'Jugular bulb oximetry (SjvO2) catheter',t:'Measures oxygen in the blood leaving the brain: a global supply-and-demand check.',d3:null,s:[

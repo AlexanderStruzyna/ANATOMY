@@ -429,7 +429,7 @@ export const SCEN = [
  tx:[{label:'PCI to the RCA', set:{rhythm:'nsr', hr:72, st:null, vit:{hr:72, sbp:118, dbp:70}, vis:{inf:{rca:0.2}, kin:{rca:0.7}, clot:[], stent:['rca']}}, note:'AV conduction recovers once the node is perfused again.'}]},
 
 {id:'hypok', g:'Electrolytes, drugs and pacing', title:'Hypokalemia (U waves and ectopy)', rhythm:'pvc', hr:92, vit:V({hr:92, sbp:118, dbp:70}), lead:'V3', mods:{uWave:true, longQT:true}, vis:{}, view:'front',
- sum:'Potassium 2.4 mmol/L after diuretics and vomiting. Low potassium slows repolarization and makes the myocardium irritable: U waves, a long QU interval and ectopic beats that can trigger torsades or VF.',
+ sum:'Potassium 2.4 mEq/L after diuretics and vomiting. Low potassium slows repolarization and makes the myocardium irritable: U waves, a long QU interval and ectopic beats that can trigger torsades or VF.',
  find:['Flat or inverted T waves, prominent U waves, ST depression, apparent QT prolongation', 'PVCs, then VT, torsades or VF', 'Muscle weakness, cramps, ileus'],
  mgmt:['Replace potassium: oral if mild; IV 10 to 20 mmol/h via central line (max about 40 mmol/h with monitoring)', 'Replace magnesium first or together: potassium will not correct while magnesium is low', 'Stop the cause (diuretics, vomiting, insulin, beta-agonists)'],
  watch:['Digoxin toxicity is much worse with low potassium', 'Insulin and albuterol drive potassium lower'],

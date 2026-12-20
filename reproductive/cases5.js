@@ -1,5 +1,5 @@
 // Fifth set of cases (2026-12-20): common and important conditions that were still missing (chlamydia, an abnormal
-// cervical screening test, premature ovarian insufficiency, reduced fetal movements with growth restriction, rhesus
+// cervical screening test, premature ovarian insufficiency, reduced fetal movements with growth restriction, Rh
 // disease, group B strep in labour, secondary postpartum haemorrhage, bloody nipple discharge, postnatal depression,
 // contraception with migraine with aura). Same format as cases.js; TX5 adds treatments to tx.js.
 const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
@@ -49,7 +49,7 @@ export const MORE5 = [
     pearl:'Any woman who reports reduced fetal movements after 26 weeks needs a CTG the same day.',
     tx:{steps:[['ctg'], ['usOB'], ['deliver', 'csection']], harm:{wait:'A growth-restricted baby with absent end-diastolic flow at 36 weeks can die before birth.', tocolysis:'Stopping labor keeps the baby in a failing placenta.'}}},
 
-  {id:'rhd', g:'Pregnancy and labor', sex:'F', n:'Rhesus negative and bleeding at 28 weeks: preventing hemolytic disease', sum:'Anti-D within 72 hours of a sensitizing event protects future babies.',
+  {id:'rhd', g:'Pregnancy and labor', sex:'F', n:'Rh-negative and bleeding at 28 weeks: preventing hemolytic disease', sum:'Anti-D within 72 hours of a sensitizing event protects future babies.',
     story:'26-year-old, blood group O RhD negative, 28 weeks in her second pregnancy (first baby RhD positive). A fall onto her front this morning, then some spotting. Antibody screen: no anti-D yet. The baby is moving well; CTG normal.',
     v:v({}), g2:{}, fhr:'normal',
     preg:{week:28, plac:'fundal'}, ov:[vagBleed(0.3, 'Light bleeding')], hl:['placenta', 'fetus'], view:'belly',

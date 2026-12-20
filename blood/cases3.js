@@ -14,7 +14,7 @@
     dx: 'Polycythemia vera, almost certainly JAK2 V617F positive.',
     why: 'Secondary polycythemia raises the red cells alone and has a cause: hypoxia, sleep apnea, smoking, a tumor making erythropoietin, or testosterone. Three raised lines, a low erythropoietin level and JAK2 make it primary. The risk is thrombosis, and the hematocrit is what drives it.',
     tx: ['genetic', 'haemonc', 'tap', 'hydroxyurea'], bad: ['iron', 'ironiv', 'prbc'], smear: 'normo',
-    next: [['Now', 'JAK2 V617F and an erythropoietin level. A low erythropoietin with a high hematocrit is almost diagnostic.'], ['Week 1', 'Venesect to a hematocrit under 45 per cent: that target alone cuts thrombosis fourfold. Low-dose aspirin unless contraindicated.'], ['Month 1', 'Cytoreduction with hydroxycarbamide for high-risk patients: over 60, or a previous thrombosis.'], ['Never', 'Do not give iron: it is low because the marrow is consuming it, and replacing it feeds the problem.']]});
+    next: [['Now', 'JAK2 V617F and an erythropoietin level. A low erythropoietin with a high hematocrit is almost diagnostic.'], ['Week 1', 'Venesect to a hematocrit under 45 per cent: that target alone cuts thrombosis fourfold. Low-dose aspirin unless contraindicated.'], ['Month 1', 'Cytoreduction with hydroxyurea for high-risk patients: over 60, or a previous thrombosis.'], ['Never', 'Do not give iron: it is low because the marrow is consuming it, and replacing it feeds the problem.']]});
 
   add('Marrow and myeloproliferative', {id: 'cml', n: 'White count 180 found by chance', sex: 'F', age: 44,
     story: 'A 44-year-old has an insurance medical. She feels mildly tired, with early fullness after meals. The spleen is three fingers below the ribs.',

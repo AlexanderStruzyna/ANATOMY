@@ -128,13 +128,13 @@
     dx: 'Hyponatremia from a huge water intake with almost no solute (beer potomania or a tea-and-toast diet). The kidney cannot excrete water without solute to carry it.',
     why: 'This is the one hyponatremia where the urine is maximally dilute. It is the opposite of SIADH, where urine osmolality is high. It also carries the greatest risk of over-correction: as soon as solute is given, the kidney dumps water and the sodium rockets.',
     tx: ['osmo_urine', 'slowfeed', 'hypertonic2', 'desmo_clamp'], bad: ['saline2', 'hypertonic'], smear: 'normo',
-    next: [['Now', 'Check sodium every 2 hours. Plan for over-correction rather than reacting to it.'], ['6 h', 'A brisk water diuresis is the warning sign: urine output over 100 mL/h of dilute urine.'], ['12 h', 'If the rise approaches 8 mmol/L, stop, give dextrose water and desmopressin to hold it.'], ['Day 3', 'Nutrition and thiamine. The sodium looks after itself once solute intake is normal.']]});
+    next: [['Now', 'Check sodium every 2 hours. Plan for over-correction rather than reacting to it.'], ['6 h', 'A brisk water diuresis is the warning sign: urine output over 100 mL/h of dilute urine.'], ['12 h', 'If the rise approaches 8 mEq/L, stop, give dextrose water and desmopressin to hold it.'], ['Day 3', 'Nutrition and thiamine. The sodium looks after itself once solute intake is normal.']]});
 
   add('Kidney and electrolytes', {id: 'hyperca', n: 'Calcium 3.4 and very thirsty', sex: 'F', age: 66,
-    story: 'A 66-year-old with breast cancer is constipated, confused and drinking constantly. Calcium comes back at 3.4 mmol/L.',
+    story: 'A 66-year-old with breast cancer is constipated, confused and drinking constantly. Calcium comes back at 13.6 mg/dL.',
     L: {ca: 3.4, ica: 1.78, alb: 3.4, phos: 0.7, cr: 1.9, bun: 36, na: 146, k: 3.4, hco3: 28, alp: 320, tp: 7.0, hgb: 10.4, rbc: 3.5},
     man: ['rbc'], ctx: {sex: 'F'},
-    find: ['Corrected calcium 3.4 mmol/L with a suppressed phosphate', 'Acute kidney injury and hypernatremia from a calcium-driven water diuresis', 'Raised ALP: bone involvement'],
+    find: ['Corrected calcium 13.6 mg/dL with a suppressed phosphate', 'Acute kidney injury and hypernatremia from a calcium-driven water diuresis', 'Raised ALP: bone involvement'],
     dx: 'Hypercalcemia of malignancy, with nephrogenic diabetes insipidus and dehydration.',
     why: 'Calcium blocks the kidney\u2019s response to ADH, so water pours out, the patient dries out, and the calcium climbs further: a loop. Rehydration alone drops the calcium substantially before any specific drug acts.',
     tx: ['fluids3', 'calcitonin', 'zoledronic', 'organs'], bad: ['furos', 'thiazide'], smear: 'rouleaux',
@@ -158,7 +158,7 @@
     dx: 'Hypernatremic dehydration from inadequate water intake. Almost always a water deficit, not a salt excess.',
     why: 'Hypernatremia in someone with an intact thirst mechanism and access to water is rare: it means they could not ask or could not reach it. The water deficit is roughly 0.5 \u00d7 weight \u00d7 (sodium/140 \u2212 1) in women, about 6 liters here.',
     tx: ['fluids', 'morefluid', 'monitorq6'], bad: ['hypertonic', 'furos'], smear: 'normo',
-    next: [['Now', 'Restore circulation with isotonic fluid first if she is shocked, then correct the water deficit.'], ['24 h', 'Lower the sodium no faster than 10 to 12 mmol/L per day: the brain has adapted and will swell if it is corrected quickly.'], ['Day 2', 'Enteral water is the safest route when the gut works.'], ['Day 3', 'Look for the reason nobody noticed: that is the part that prevents the next admission.']]});
+    next: [['Now', 'Restore circulation with isotonic fluid first if she is shocked, then correct the water deficit.'], ['24 h', 'Lower the sodium no faster than 10 to 12 mEq/L per day: the brain has adapted and will swell if it is corrected quickly.'], ['Day 2', 'Enteral water is the safest route when the gut works.'], ['Day 3', 'Look for the reason nobody noticed: that is the part that prevents the next admission.']]});
 
   add('Kidney and electrolytes', {id: 'pseudohypona', n: 'Sodium 122 in someone who looks completely well', sex: 'M', age: 52,
     story: 'A 52-year-old with poorly controlled diabetes and very high triglycerides is referred for a sodium of 122. He feels fine, is euvolemic and is not on any relevant drug.',
@@ -279,7 +279,7 @@
     story: 'A 34-year-old after a road crash has had 6 liters of crystalloid and 4 units of red cells. He is cold and still oozing from everywhere.',
     L: {hgb: 8.4, rbc: 2.9, plt: 58, inr: 2.2, aptt: 54, fib: 0.8, ica: 0.78, ca: 1.8, ph: 7.18, hco3: 14, lac: 6.4, k: 5.0, na: 148, cl: 118},
     man: ['rbc'], ctx: {abg: 1, sex: 'M'},
-    find: ['Fibrinogen 0.8 g/L: the first factor to fall in bleeding', 'Ionized calcium 0.78: citrate from stored blood has chelated it', 'Hyperchloremic acidosis from the saline, on top of a lactic acidosis', 'Hypothermia, which the laboratory cannot see because the sample is warmed to 37'],
+    find: ['Fibrinogen 80 mg/dL: the first factor to fall in bleeding', 'Ionized calcium 0.78: citrate from stored blood has chelated it', 'Hyperchloremic acidosis from the saline, on top of a lactic acidosis', 'Hypothermia, which the laboratory cannot see because the sample is warmed to 37'],
     dx: 'Dilutional and consumptive coagulopathy with the lethal triad: acidosis, hypothermia and coagulopathy, worsened by crystalloid.',
     why: 'Crystalloid dilutes clotting factors, cools the patient and adds chloride. Balanced blood product resuscitation in a 1:1:1 ratio, with fibrinogen and calcium replacement and active warming, treats the coagulopathy the resuscitation created.',
     tx: ['ratio', 'fib_conc', 'calcium_mt', 'warm_blood', 'txa'], bad: ['crystalloid', 'saline2', 'ffponly'], smear: 'normo',
@@ -303,7 +303,7 @@
     dx: 'Post-operative hyponatremia: surgery-driven ADH release plus hypotonic fluid.',
     why: 'Pain, nausea, opioids and surgery all release ADH, so any hypotonic fluid given afterwards is retained as water. This is why maintenance fluids are isotonic now: post-operative hyponatremic encephalopathy killed young, otherwise healthy people for decades.',
     tx: ['stopsaline', 'restrict', 'osmo_urine', 'hypertonic'], bad: ['saline0', 'morefluid'], smear: 'normo',
-    next: [['Now', 'Stop the hypotonic fluid. If she is confused or fitting, 100 mL of 3 per cent saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 8 to 10 mmol/L. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
+    next: [['Now', 'Stop the hypotonic fluid. If she is confused or fitting, 100 mL of 3 per cent saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 8 to 10 mEq/L. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
 
   add('Surgery and trauma', {id: 'tourniquet_k', n: 'Potassium 7.1 in a well patient on the ward', sex: 'M', age: 48,
     story: 'A routine sample from a 48-year-old two days after a hernia repair comes back with a potassium of 7.1. He feels fine, the ECG is normal, and the phlebotomist mentions it was a difficult draw.',

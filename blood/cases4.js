@@ -24,7 +24,7 @@
   T('ddavp_di', 'Desmopressin for diabetes insipidus', 'Fluids', {d: 'Replaces missing ADH.', eff: {na: -6, uosm: 450, osm: -12}, t: 360,
     note: 'Measure sodium every few hours at first: desmopressin with free access to water can swing sodium too low.'});
   T('freewater', 'Free water (oral or 5% dextrose)', 'Fluids', {d: 'Replace the water deficit slowly.', eff: {na: -5, osm: -10}, t: 720,
-    note: 'Lower sodium by no more than about 10 mmol/L a day in chronic hypernatremia, to avoid brain swelling.'});
+    note: 'Lower sodium by no more than about 10 mEq/L a day in chronic hypernatremia, to avoid brain swelling.'});
   T('venesect', 'Venesection (therapeutic phlebotomy)', 'Specific', {d: 'Removes 500 mL of blood, about 250 mg of iron, each time.', eff: {ferr: -60, hgb: -0.8}, t: 10080,
     note: 'Weekly until ferritin is about 50, then a few times a year. Check the liver for fibrosis if ferritin was over 1000.'});
   T('ercp', 'ERCP to clear the bile duct', 'Specific', {d: 'Endoscopic sphincterotomy and stone extraction.', eff: {tbili: -2, dbili: -1.8, alp: -120, ggt: -150}, t: 2880,
@@ -219,7 +219,7 @@
     story: 'A 58-year-old has swollen legs up to the thighs and puffy eyes every morning. His urine is frothy. Blood pressure is normal.',
     L: {alb: 1.7, tp: 4.4, na: 134, k: 4.2, cr: 1.1, bun: 18, ca: 7.6, ica: 4.8, hgb: 14.8, plt: 380, fib: 560, dd: 0.9},
     man: ['rbc'], ctx: {},
-    find: ['Very low albumin with heavy protein loss in urine (protein:creatinine ratio would be above 300 mg/mmol)', 'Low total calcium but normal ionized calcium: the low albumin carries less calcium, the active fraction is fine', 'High fibrinogen and platelets: hypercoagulable state'],
+    find: ['Very low albumin with heavy protein loss in urine (protein:creatinine ratio would be above 2652 mg/g)', 'Low total calcium but normal ionized calcium: the low albumin carries less calcium, the active fraction is fine', 'High fibrinogen and platelets: hypercoagulable state'],
     dx: 'Nephrotic syndrome (in a 58-year-old, membranous nephropathy is most likely).',
     why: 'Damaged podocytes let albumin pour into the urine. Low oncotic pressure and salt retention cause edema; the liver makes more lipids and clotting factors; antithrombin is lost in urine. Renal vein thrombosis and pulmonary emboli are real risks, especially in membranous disease with albumin under 2.5.',
     tx: ['albumin_neph', 'genetic'], bad: ['cagluc', 'albumin'], smear: 'normo',

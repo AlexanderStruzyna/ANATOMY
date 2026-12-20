@@ -414,7 +414,7 @@
       {t: 'The marrow answers', d: 'Erythropoietin rises and the marrow pushes out reticulocytes, bigger and bluer than mature cells. A reticulocyte count that is not raised after a few days means the marrow cannot answer: iron, B12, folate or marrow failure.'},
       {t: 'Reading the panel', d: 'Hemolysis is LDH up, haptoglobin down, unconjugated bilirubin up, reticulocytes up. The direct antiglobulin test then splits it: positive means antibody-mediated, negative sends you to the film, the shape, the enzymes and the valves.'}
     ],
-    tx: {on: 'Steroids for warm AIHA', at: 4, d: 'Prednisolone reduces antibody production and, faster than that, blunts the splenic macrophage Fc receptors, so coated cells survive. Hemoglobin starts to rise over days, LDH and bilirubin settle, and the reticulocyte count stays high while the marrow catches up.'},
+    tx: {on: 'Steroids for warm AIHA', at: 4, d: 'Prednisone reduces antibody production and, faster than that, blunts the splenic macrophage Fc receptors, so coated cells survive. Hemoglobin starts to rise over days, LDH and bilirubin settle, and the reticulocyte count stays high while the marrow catches up.'},
     draw(G) {
       G.bg('#0f1016', '#05090d');
       const ctx = G.ctx;
@@ -584,7 +584,7 @@
       G.text(500, 104, mode === 'gap' ? 'wide gap: an acid came in and left its anion behind' :
         mode === 'cl' ? 'normal gap: bicarbonate was lost and chloride filled the space' : 'normal: the gap is mostly albumin', {fs: 16, col: mode === 'gap' ? '#ffd166' : '#cfe3ee'});
       if (G.on(3) > .1) {
-        chip(G, 160, 520, 'albumin 20 g/L', {a: G.on(3), col: '#4a4a6a', edge: '#b0b0e8'});
+        chip(G, 160, 520, 'albumin 2 g/dL', {a: G.on(3), col: '#4a4a6a', edge: '#b0b0e8'});
         G.text(430, 520, '\u2192 add 2.5 per 10 g/L below 40: a gap of 12 is really 17', {fs: 16, col: '#ffd166', a: G.on(3), al: 'left'});
       }
       if (G.on(4) > .1) {
@@ -713,7 +713,7 @@
       {t: 'ADH holds water back', d: 'Vasopressin opens aquaporin channels in the collecting duct, so water returns to the blood and the urine concentrates. Pain, nausea, lung and brain disease and many drugs switch it on when it should be off: that is SIADH, and the giveaway is concentrated urine with a high urine sodium while the plasma is dilute.'},
       {t: 'Water follows into brain cells', d: 'Plasma becomes hypotonic, so water moves into cells by osmosis. In a skull that cannot expand, swelling means headache, nausea, confusion, and at the extreme seizures and coning.'},
       {t: 'The brain adapts over days', d: 'Within 48 hours brain cells pump out organic osmolytes to shrink back to size. This is why chronic hyponatremia can be remarkably well tolerated, and exactly why it is dangerous to correct quickly.'},
-      {t: 'Correct slowly, except when fitting', d: 'Raise sodium by no more than 8 to 10 mmol/L in 24 hours. Faster and the adapted cells, now short of osmolytes, lose water and the myelin is damaged: osmotic demyelination, days later, often irreversible. Someone actively seizing gets 100 mL of hypertonic saline to lift the sodium 4 to 6 mmol/L and stop the fit, then the slow plan resumes.'}
+      {t: 'Correct slowly, except when fitting', d: 'Raise sodium by no more than 8 to 10 mEq/L in 24 hours. Faster and the adapted cells, now short of osmolytes, lose water and the myelin is damaged: osmotic demyelination, days later, often irreversible. Someone actively seizing gets 100 mL of hypertonic saline to lift the sodium 4 to 6 mEq/L and stop the fit, then the slow plan resumes.'}
     ],
     tx: {on: '3% saline, 100 mL bolus', at: 2, d: 'A small bolus pulls water back out of brain cells within minutes and buys a 4 to 6 mmol/L rise, enough to stop seizures. It is a rescue, not a correction: after it, the rate is capped again, sodium is checked every 2 hours, and desmopressin is held ready to re-lower if the correction overshoots.'},
     draw(G) {
@@ -766,7 +766,7 @@
       {t: 'What shifts it the other way', d: 'Alkalosis, cold, low 2,3-DPG in stored blood, carbon monoxide and methemoglobin all shift the curve left and hold oxygen on. Content can be adequate while delivery is not.'},
       {t: 'Content, not saturation', d: 'Oxygen delivery is hemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100 per cent with a hemoglobin of 60 carries less oxygen than 90 per cent with a normal hemoglobin: the saturation tells you nothing about how much is being carried.'}
     ],
-    tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of hemoglobin, roughly 10 g/L per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
+    tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of hemoglobin, roughly 1 g/dL per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
     draw(G) {
       G.bg('#0a1018', '#05090d');
       const ctx = G.ctx;
@@ -825,7 +825,7 @@
       {t: 'Reticulocytes answer the question', d: 'After bleeding or hemolysis a healthy marrow lifts the reticulocyte count within 3 to 5 days. A low count then means the marrow cannot answer: missing iron, B12 or folate, suppressed by inflammation or kidney disease, or crowded out.'},
       {t: 'When the marrow is crowded out', d: 'Leukemia, myeloma, fibrosis or metastasis leaves no room, and all three lines fall at once. A pancytopenia with blasts, tear-drop cells or a leucoerythroblastic film is a marrow problem until the marrow is looked at.'}
     ],
-    tx: {on: 'Iron replacement', at: 2, d: 'Oral iron on alternate days is better absorbed than daily, because each dose raises hepcidin for about a day. Intravenous iron when the gut will not do it. The reticulocytes rise within a week and hemoglobin by about 10 g/L every two weeks; the MCV stays low for months while the old small cells are still in circulation.'},
+    tx: {on: 'Iron replacement', at: 2, d: 'Oral iron on alternate days is better absorbed than daily, because each dose raises hepcidin for about a day. Intravenous iron when the gut will not do it. The reticulocytes rise within a week and hemoglobin by about 1 g/dL every two weeks; the MCV stays low for months while the old small cells are still in circulation.'},
     draw(G) {
       G.bg('#140e10', '#05090d');
       const ctx = G.ctx;
@@ -1067,14 +1067,14 @@
 
   S({
     id: 'sickle', title: 'Sickle cell: hemoglobin that crystallizes', lv: 'Cell', group: 'Red cells',
-    kw: /sickle|HbS|vaso-occlusive|crisis|acute chest|exchange transfusion|hydroxyurea|hydroxycarbamide/i,
+    kw: /sickle|HbS|vaso-occlusive|crisis|acute chest|exchange transfusion|hydroxyurea|hydroxyurea/i,
     steps: [
       {t: 'One amino acid', d: 'Valine replaces glutamate at position 6 of the beta chain. Oxygenated, HbS behaves almost normally. Deoxygenated, the valine slots into a pocket on a neighboring molecule and the chains polymerize into stiff fibers.'},
       {t: 'The cell deforms', d: 'The fibers stretch the cell into a crescent. Early on it springs back when it is re-oxygenated, but each cycle damages the membrane until some cells stay sickled for good.'},
       {t: 'Small vessels block', d: 'Stiff cells, a sticky endothelium and activated white cells jam the microcirculation. The tissue behind it is starved, which is the pain: bone, chest, abdomen, spleen, and in the brain a stroke.'},
       {t: 'The cycle feeds itself', d: 'Ischemia means more acid and less oxygen, which makes more cells sickle. Cold, dehydration, infection and hypoxia all push the same way, which is why warmth, fluid, oxygen and treating infection matter as much as the analgesia.'},
       {t: 'Hemolysis in the background', d: 'These cells survive 10 to 20 days instead of 120. Reticulocytes are always high, bilirubin and LDH are always up, and pigment gallstones are common. A sudden fall in hemoglobin with a reticulocyte count that collapses is parvovirus B19 shutting the marrow down.'},
-      {t: 'What actually changes the disease', d: 'Hydroxycarbamide raises fetal hemoglobin, which will not polymerize, and cuts crises and chest syndrome. Exchange transfusion lowers the HbS fraction quickly for stroke, acute chest or before major surgery. Simple top-up transfusion raises viscosity and can make a crisis worse.'}
+      {t: 'What actually changes the disease', d: 'Hydroxyurea raises fetal hemoglobin, which will not polymerize, and cuts crises and chest syndrome. Exchange transfusion lowers the HbS fraction quickly for stroke, acute chest or before major surgery. Simple top-up transfusion raises viscosity and can make a crisis worse.'}
     ],
     tx: {on: 'Oxygen, warmth, fluid, analgesia', at: 2, d: 'Each of these removes one of the things that drives polymerization. Cells unsickle, the blocked vessels open, and the pain settles. None of it treats the gene: the effect lasts only as long as the oxygen, warmth and hydration do.'},
     draw(G) {
@@ -1118,7 +1118,7 @@
         G.bar(912, 90, 36, 120, .9, '#ff8a8a', 'LDH');
         G.text(880, 236, 'always hemolyzing', {fs: 14, col: '#cfe3ee', a: G.on(4)});
       }
-      if (G.on(5) > .1) G.text(500, 560, 'hydroxycarbamide raises HbF \u00b7 exchange, not top-up, for stroke and chest syndrome', {fs: 15, col: '#9ae6b4', a: G.on(5)});
+      if (G.on(5) > .1) G.text(500, 560, 'hydroxyurea raises HbF \u00b7 exchange, not top-up, for stroke and chest syndrome', {fs: 15, col: '#9ae6b4', a: G.on(5)});
     }
   });
 

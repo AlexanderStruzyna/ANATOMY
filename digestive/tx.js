@@ -22,7 +22,7 @@ export const TX = {
   cdiff:{n:'Stool C. difficile test', cat:'Assess', why:'Test unformed stool only (3 or more in 24 h). Severe: WBC 15 or more or creatinine over 1.5. Fulminant: shock, ileus or megacolon.'},
   ctchest:{n:'CT chest with water-soluble oral contrast', cat:'Assess', why:'Shows contrast leaking from the esophagus, mediastinal air and fluid in suspected perforation.'},
   apaplevel:{n:'Acetaminophen level, INR, glucose, pH', cat:'Assess', why:'Plot a timed level on the nomogram (4 h or later). In acute liver failure watch glucose, INR, pH, lactate and creatinine (King\'s College criteria).'},
-  tg:{n:'Triglycerides and calcium', cat:'Assess', why:'Triglycerides over 1000 mg/dL (11 mmol/L) and hypercalcemia are causes of pancreatitis. Hypocalcemia is a marker of severity.'},
+  tg:{n:'Triglycerides and calcium', cat:'Assess', why:'Triglycerides over 1000 mg/dL and hypercalcemia are causes of pancreatitis. Hypocalcemia is a marker of severity.'},
   xrtube:{n:'X-ray to confirm tube position', cat:'Assess', why:'A blind-placed feeding tube must be confirmed on X-ray (tip below the diaphragm, in the stomach, following the esophagus down the midline) before anything goes down it. Auscultation of air is unreliable.'},
   // ---------- resuscitate ----------
   fluids:{n:'Balanced crystalloid (moderate, goal-directed)', cat:'Resuscitate', why:'Lactated Ringer or Plasma-Lyte, given in boluses guided by heart rate, BP, urine output and lactate, then reassessed. In pancreatitis moderate is better than aggressive (WATERFALL trial).'},

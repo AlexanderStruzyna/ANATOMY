@@ -142,14 +142,14 @@ export const TL2 = {
     S('Months', 'Loss of tolerance', 'Mostly women. T cells attack hepatocytes around the portal tracts (interface hepatitis, plasma cells).', {k:0.4, cam:'liv', lab:{ALT:'240'}}),
     S('Diagnosis', 'Acute hepatitis', 'High ALT, high IgG, ANA or anti-smooth muscle antibodies, after other causes are excluded. Biopsy confirms.', {k:1}),
     U('Years', 'Cirrhosis', 'Untreated, about half develop cirrhosis within 5 years.', {k:1.5, org:{liv:{uC:0.8, uSc:0.92}}, asc:0.25}),
-    T('Treatment', 'Steroids then azathioprine', 'Prednisolone (or budesonide without cirrhosis) induces remission in most within weeks; azathioprine maintains it. Normal IgG and ALT is the goal.', {k:0.3, jaund:0, lab:{ALT:'28', IgG:'1.3 g/dL'}}),
+    T('Treatment', 'Steroids then azathioprine', 'Prednisone (or budesonide without cirrhosis) induces remission in most within weeks; azathioprine maintains it. Normal IgG and ALT is the goal.', {k:0.3, jaund:0, lab:{ALT:'28', IgG:'1.3 g/dL'}}),
   ]},
 
   aflp:{st:[
     S('Third trimester', 'Fetal fatty acid oxidation defect', 'Often a fetus with LCHAD deficiency: unprocessed fatty acids return to the mother and fill her hepatocytes with tiny fat droplets (microvesicular steatosis).', {k:0.4, cam:'liv'}),
     S('Days', 'Nausea, abdominal pain, malaise', 'Then jaundice. Overlap with HELLP and pre-eclampsia (BP is often raised).', {k:0.7}),
     S('Arrival', 'Acute liver failure', 'Hypoglycemia, coagulopathy with low fibrinogen, kidney injury, high uric acid and ammonia. Swansea criteria help diagnosis.', {k:1}),
-    U('Days', 'Maternal and fetal death', 'Bleeding, encephalopathy and multiorgan failure.', {k:1.3, v:{hr:128, sbp:96}, lab:{Glucose:'32', INR:'3.6', Fibrinogen:'0.6 g/L'}}),
+    U('Days', 'Maternal and fetal death', 'Bleeding, encephalopathy and multiorgan failure.', {k:1.3, v:{hr:128, sbp:96}, lab:{Glucose:'32', INR:'3.6', Fibrinogen:'60 mg/dL'}}),
     T('Hours', 'Stabilize and deliver', 'Glucose, correct coagulopathy (cryoprecipitate), then prompt delivery. The liver usually recovers within 1 to 4 weeks. Test the baby for LCHAD deficiency.', {k:0.2, jaund:0.1, v:{hr:86, sbp:120}}),
   ]},
 };

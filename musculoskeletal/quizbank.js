@@ -235,7 +235,7 @@ export const BANK = [
   Q('crit', 'knee', 'Which synovial fluid result most strongly suggests septic arthritis?',
     ['White cells over 50,000 per microlitre with more than 90 percent neutrophils', 'High counts suggest infection, but lower counts do not rule it out (especially with prosthetic joints or partly treated infection). Culture and Gram stain are key.'],
     [['White cells of 500 per microlitre with mainly lymphocytes', 'This is near normal joint fluid.'], ['Clear, viscous fluid with no cells', 'This fits normal or osteoarthritic fluid.'], ['Blood-stained fluid with fat droplets', 'Blood with fat droplets suggests a fracture into the joint.']], 'scn:septic-knee'),
-  Q('crit', 'leg', 'A crush injury patient has peaked T waves and a potassium of 7.1 mmol/L. Which drug should be given first?',
+  Q('crit', 'leg', 'A crush injury patient has peaked T waves and a potassium of 7.1 mEq/L. Which drug should be given first?',
     ['IV calcium gluconate (or calcium chloride)', 'Calcium stabilizes the heart muscle membrane within minutes. Then shift potassium into cells (insulin with glucose, albuterol) and remove it (dialysis).'],
     [['IV insulin with glucose', 'Insulin lowers potassium, but calcium is given first to protect the heart.'], ['Oral potassium binder', 'Binders work over hours, too slowly for ECG changes.'], ['IV furosemide', 'Furosemide is slow and may worsen kidney injury in crush syndrome.']], 'scn:crush'),
   Q('crit', 'chest', 'What defines a flail chest, and what usually causes the most harm?',

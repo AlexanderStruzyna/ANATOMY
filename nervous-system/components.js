@@ -61,7 +61,7 @@ window.ORGAN_PARTS = {
  ]],
  ['Glia', [
   ['Astrocytes', 'Star-shaped cells with end-feet on capillaries.', 'Blood-brain barrier, potassium and glutamate buffering, scar formation.', 'Swell in hyponatremia and liver failure (cerebral edema); glioblastoma.'],
-  ['Oligodendrocytes', 'Myelinate many CNS axons each.', 'Central myelin.', 'Attacked in multiple sclerosis; osmotic demyelination with fast sodium correction (limit to about 8 to 10 mmol/L per day).'],
+  ['Oligodendrocytes', 'Myelinate many CNS axons each.', 'Central myelin.', 'Attacked in multiple sclerosis; osmotic demyelination with fast sodium correction (limit to about 8 to 10 mEq/L per day).'],
   ['Microglia', 'Resident immune cells.', 'Clear debris, inflammation.', 'Activated in sepsis-associated encephalopathy and delirium.'],
   ['Ependymal cells', 'Ciliated cells lining ventricles; choroid plexus makes CSF.', 'CSF production and flow.', 'About 500 mL CSF a day; blocked flow causes hydrocephalus.'],
  ]],

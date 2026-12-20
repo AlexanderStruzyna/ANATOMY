@@ -19,7 +19,7 @@ CASES.push(
     vis:{}, neph:{adh:1}, level:'nephron', focus:'dct', img:'siadh',
     find:['Thiazides act in the distal convoluted tubule, where the kidney normally dilutes urine: they block water excretion, unlike loop diuretics', 'Risk: older age, female, low body weight, high water intake, low potassium', 'Often weeks after starting, but can be within days'],
     dx:['Serum osmolality low, urine osmolality inappropriately high, urine sodium high on the diuretic', 'Check potassium and magnesium'],
-    mgmt:['Stop the thiazide; fluid restriction; replace potassium (it raises sodium too)', 'Severe symptoms: 3% saline bolus', 'Correct no faster than 8 mmol/L in 24 h (high risk: low K, malnutrition, alcohol): watch for a water diuresis once the drug is stopped'],
+    mgmt:['Stop the thiazide; fluid restriction; replace potassium (it raises sodium too)', 'Severe symptoms: 3% saline bolus', 'Correct no faster than 8 mEq/L in 24 h (high risk: low K, malnutrition, alcohol): watch for a water diuresis once the drug is stopped'],
     pearl:'Falls in an older adult on a thiazide: check the sodium.',
     tx:{steps:[['bmp'], ['ulytes'], ['stopdrug'], ['restrict'], ['kpo']], harm:{ns:'Saline can be fine if she is dry, but with high urine osmolality and ongoing thiazide effect it may barely raise the sodium; stop the drug first.', d5w:'Free water lowers sodium further.'}}},
   {id:'eah', g:'Sodium and water', n:'Collapsed after a marathon: exercise-associated hyponatremia', sum:'Over-drinking during a long race plus ADH release from exercise.',

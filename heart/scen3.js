@@ -116,7 +116,7 @@ export const SCEN3 = [
 
 {id:'hypercal', g:'Electrolytes, drugs and pacing', title:'Confused and constipated with a short QT: severe hypercalcemia', rhythm:'sbrady', hr:52, lead:'II',
  vit:V({hr:52, sbp:150, dbp:84, cvp:2, ci:2.4, svo2:64, rr:16}), view:'front', show:{cond:true},
- sum:'A 68-year-old with lung cancer is confused, very thirsty, constipated and passing lots of urine. Corrected calcium 3.9 mmol/L (15.6 mg/dL). ECG: short QT, slow rate.',
+ sum:'A 68-year-old with lung cancer is confused, very thirsty, constipated and passing lots of urine. Corrected calcium 15.6 mg/dL. ECG: short QT, slow rate.',
  find:['Short QT from a shortened ST segment; Osborn-like J waves at very high levels; bradycardia and AV block', '"Bones, stones, groans and psychic moans": pain, kidney stones, constipation and abdominal pain, confusion', 'Cancer (PTH-related peptide, bone metastases) and primary hyperparathyroidism cause 9 in 10 cases'],
  mgmt:['IV 0.9% saline to restore volume (calcium causes a water diuresis); furosemide only once refilled and only for overload', 'IV bisphosphonate (zoledronic acid) works in 2 to 4 days; calcitonin works within hours but briefly', 'Denosumab if the kidneys are poor; dialysis for life-threatening levels'],
  watch:['Digoxin toxicity is worsened by high calcium', 'Check PTH: high or normal means the parathyroid; low means cancer or vitamin D'],

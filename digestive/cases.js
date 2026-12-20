@@ -100,7 +100,7 @@ export const CASES = [
     tx:{steps:[['dxpara'], ['bcx'], ['ctx'], ['albumin'], ['stopdrug']], harm:{nsaid:'NSAIDs precipitate kidney failure in cirrhosis.', diur:'Diuretics in AKI worsen kidney perfusion.', ltp:'Large-volume paracentesis without albumin during SBP and AKI can worsen kidney failure.'}}},
   {id:'hrs', g:'Liver', n:'Hepatorenal syndrome (HRS-AKI)', sum:'Rising creatinine in decompensated cirrhosis despite stopping diuretics and giving albumin.',
     story:'58-year-old woman with alcohol-related cirrhosis and ascites; creatinine 0.8 to 2.4 over a week, urine output falling. No shock, no nephrotoxins, normal kidney ultrasound, bland urine.',
-    v:v({hr:88, sbp:96, dbp:54}), g2:{sbp:112, dbp:62}, lab:{Cr:'2.4 mg/dL', 'Urine Na':'under 10 mmol/L', Na:'127', Bili:'5.2'},
+    v:v({hr:88, sbp:96, dbp:54}), g2:{sbp:112, dbp:62}, lab:{Cr:'2.4 mg/dL', 'Urine Na':'under 10 mEq/L', Na:'127', Bili:'5.2'},
     org:CIRR, asc:0.7, jaund:0.55, view:'abd', img:'ascites',
     find:['Functional kidney failure from splanchnic vasodilation and intense renal vasoconstriction', 'Low urine sodium, bland sediment, no response to 2 days of albumin'],
     dx:['Exclude other causes: shock, nephrotoxins, obstruction, glomerular disease', 'Volume challenge: stop diuretics, albumin 1 g/kg for 2 days'],

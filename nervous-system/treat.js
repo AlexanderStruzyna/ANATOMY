@@ -44,7 +44,7 @@ const WHY = {
   explore:'Explore and repair or graft when the nerve is likely cut or does not recover by 3 to 6 months.',
   b12:'IM hydroxocobalamin straight away: B12 deficiency myelopathy recovers best when treated early.',
   stopN2O:'Nitrous oxide inactivates B12: stop it and replace B12.',
-  pred:'Prednisolone within 72 hours improves complete recovery in Bell palsy.',
+  pred:'Prednisone within 72 hours improves complete recovery in Bell palsy.',
   eye:'Incomplete eye closure risks corneal ulcer: lubricate and tape at night.',
   valac:'Antiviral within 72 hours for shingles (and herpes zoster ophthalmicus).',
   ctH:'Any sudden focal deficit is a stroke until proven otherwise: urgent CT and CT angiogram.',

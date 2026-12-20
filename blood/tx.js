@@ -19,7 +19,7 @@
   T('ffponly', 'Plasma alone for reversal', 'Blood products', {d: 'Plasma instead of concentrate or vitamin K.', eff: {inr: -0.3}, t: 90,
     note: 'Slow, volume-heavy and incomplete. It also hides the INR trend in acute liver failure, where the INR is the main prognostic marker.'});
   T('cryo', 'Cryoprecipitate', 'Blood products', {d: '10 units (or fibrinogen concentrate).', eff: {fib: 100, inr: -0.1}, t: 45,
-    note: 'The fibrinogen source: 10 units raise it by about 100 mg/dL (1 g/L). Fibrinogen is the first factor to fall in massive bleeding.'});
+    note: 'The fibrinogen source: 10 units raise it by about 100 mg/dL. Fibrinogen is the first factor to fall in massive bleeding.'});
   T('pcc', '4-factor PCC', 'Blood products', {d: 'Prothrombin complex concentrate, dosed by INR and weight.', eff: {inr: -5, pt: -60}, t: 20,
     note: 'Replaces factors II, VII, IX and X within minutes. Always with vitamin K, because it wears off in 6\u20138 hours while warfarin lasts days.'});
   T('crossmatch', 'Group, screen and crossmatch', 'Blood products', {d: 'Tell the laboratory autoantibodies are suspected.', t: 45,
@@ -78,9 +78,9 @@
     note: 'Destroys existing urate within hours (allopurinol only stops more being made). Contraindicated in G6PD deficiency: hemolysis and methemoglobinemia.'});
   T('hydroxyurea', 'Hydroxyurea (cytoreduction)', 'Specific', {d: 'Lowers a very high white count over hours to days.', eff: {wbc: -60, blast: -20, uric: 2}, t: 720,
     note: 'With leukapheresis in leukostasis. Always with fluids and tumor lysis monitoring.'});
-  T('steroid', 'Prednisolone 1 mg/kg', 'Specific', {d: 'First-line immunosuppression.', eff: {plt: 25, hgb: 0.6, ldh: -200, hapto: 10}, t: 1440,
+  T('steroid', 'Prednisone 1 mg/kg', 'Specific', {d: 'First-line immunosuppression.', eff: {plt: 25, hgb: 0.6, ldh: -200, hapto: 10}, t: 1440,
     note: 'Works in warm autoimmune hemolysis and ITP over days, not minutes.'});
-  T('steroid2', 'Steroids for the airway', 'Specific', {d: 'Prednisolone 30\u201340 mg or hydrocortisone.', t: 240, note: 'Shortens an exacerbation of COPD or asthma and reduces relapse.'});
+  T('steroid2', 'Steroids for the airway', 'Specific', {d: 'Prednisone 30\u201340 mg or hydrocortisone.', t: 240, note: 'Shortens an exacerbation of COPD or asthma and reduces relapse.'});
   T('steroid3', 'Systemic steroids', 'Specific', {d: 'For organ involvement in DRESS or as part of HLH treatment.', eff: {eos: -15, alt: -120}, t: 1440,
     note: 'In DRESS, taper slowly over weeks: rapid withdrawal relapses.'});
   T('ivig', 'IVIG 1 g/kg', 'Specific', {d: 'Intravenous immunoglobulin.', eff: {plt: 50}, t: 720,
@@ -230,7 +230,7 @@
   T('ctpa', 'CT pulmonary angiogram', 'Tests', {d: 'Confirm the embolism.', t: 60, note: 'Do not delay anticoagulation for the scan when suspicion is high and bleeding risk is low.'});
   T('echo', 'Echocardiogram', 'Tests', {d: 'Look at the right ventricle.', t: 120, note: 'Strain in a normotensive patient marks the submassive group that needs watching closely.'});
   T('scope', 'Endoscopy, upper and lower', 'Tests', {d: 'Find the source of iron loss.', t: 10080, note: 'Iron deficiency in an adult man or a postmenopausal woman is cancer until proven otherwise.'});
-  T('synacthen', 'Short Synacthen test', 'Tests', {d: 'Once the patient is stable, on dexamethasone if needed.', t: 1440, note: 'Cortisol at 30 and 60 minutes after 250 \u00b5g tetracosactide.'});
+  T('synacthen', 'Cosyntropin (ACTH) stimulation test', 'Tests', {d: 'Once the patient is stable, on dexamethasone if needed.', t: 1440, note: 'Cortisol at 30 and 60 minutes after 250 \u00b5g cosyntropin.'});
   T('haemonc', 'Hematology, same day', 'Tests', {d: 'Involve hematology urgently.', t: 60, note: 'Acute leukemia, TTP and HLH are all same-day problems.'});
   T('nsurg', 'Neurosurgical review', 'Tests', {d: 'Discuss the intracranial bleed.', t: 60, note: 'Reversal first, then imaging and surgical decision.'});
   T('watch', 'Watch and wait', 'Tests', {d: 'No treatment, planned review.', t: 10080, note: 'In early CLL, treating before symptoms does not help and causes harm.'});
@@ -246,7 +246,7 @@
 
   T('hydrate', 'Aggressive fluids 2\u20133 mL/kg/h', 'Fluids', {d: 'High-volume crystalloid for tumor lysis or leukostasis.', eff: {uric: -2, k: -0.4, phos: -0.6, cr: -0.5}, t: 240,
     note: 'Dilutes urate and phosphate and keeps the tubules flowing: the mainstay of tumor lysis prevention and treatment. Avoid potassium in the bag.'});
-  T('dextrose', 'Add dextrose to the fluid', 'Electrolytes', {d: '5\u201310% dextrose once glucose falls below about 250 mg/dL (13.9 mmol/L).', eff: {glu: 30}, t: 60,
+  T('dextrose', 'Add dextrose to the fluid', 'Electrolytes', {d: '5\u201310% dextrose once glucose falls below about 250 mg/dL.', eff: {glu: 30}, t: 60,
     note: 'Lets the insulin keep running until the anion gap closes. Stopping insulin when the sugar normalizes leaves the ketoacidosis unfinished.'});
   T('lytic0', 'Thrombolysis now', 'Specific', {d: 'Systemic alteplase for a normotensive PE.', harm: 1, eff: {fib: -120, dd: 4}, t: 60,
     note: 'In submassive (intermediate-risk) PE, routine thrombolysis increases major and intracranial bleeding without improving survival: reserve it for hemodynamic collapse.'});

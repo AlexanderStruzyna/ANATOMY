@@ -33,7 +33,7 @@ addTL({
     ["Week 0", "New drug", "A PPI, NSAID, penicillin or other drug acts as a hapten in the interstitium.", "T cells recognize it and invade the space between the tubules.", "k:k_cortex", {cr:0.9}],
     ["Week 1-3", "Interstitial inflammation", "Lymphocytes, macrophages and eosinophils fill the interstitium and invade tubule walls (tubulitis). Tubules swell and stop working.", "Rising creatinine, white cells and white cell casts in the urine, sometimes fever, rash and eosinophilia (all three in under 10%).", "cell:pct", {cr:1.8, wbc:10}],
     ["Week 3", "AKI", "Sterile pyuria, mild proteinuria, FENa over 1%. NSAID-induced AIN often has nephrotic proteinuria and no allergy features.", "Without removal, inflammation turns into fibrosis.", "case", {cr:2.6}],
-    ["Action", "Stop the drug; consider steroids", "Stop the culprit. If no improvement in 3-7 days (or severe), a short prednisolone course (biopsy to confirm when possible).", "Earlier treatment means less permanent fibrosis.", null, null],
+    ["Action", "Stop the drug; consider steroids", "Stop the culprit. If no improvement in 3-7 days (or severe), a short prednisone course (biopsy to confirm when possible).", "Earlier treatment means less permanent fibrosis.", null, null],
     ["Weeks later", "Partial recovery", "Most improve, often not fully back to baseline. Record the allergy.", "Re-exposure causes faster, worse AIN.", null, {cr:1.4}]],
   rhabdo:[
     ["Hour 0", "Muscle breaks down", "Crush, prolonged lying, exertion or drugs break muscle cells: potassium, phosphate, urate and myoglobin pour out; calcium flows into the damaged muscle.", "Huge fluid shifts into swollen muscle (compartment syndrome risk) and hypovolemia.", "case", {ck:45000, k:5.8, phos:6.2, ca:7.8}],

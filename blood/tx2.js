@@ -5,8 +5,8 @@
 
   // ---- products and reversal ----
   T('fib_conc', 'Fibrinogen concentrate', 'Blood products', {d: 'Factor concentrate given to lift fibrinogen quickly in bleeding.', eff: {fib: 110}, t: 20,
-    note: 'Aim above 1.5 g/L in bleeding, above 2 in obstetric hemorrhage, where fibrinogen falls earliest and predicts how bad it will get.'});
-  T('cryo2', 'Cryoprecipitate, 2 pools', 'Blood products', {d: 'Two pools for a fibrinogen under 1.5 g/L with bleeding.', eff: {fib: 90}, t: 30,
+    note: 'Aim above 150 mg/dL in bleeding, above 2 in obstetric hemorrhage, where fibrinogen falls earliest and predicts how bad it will get.'});
+  T('cryo2', 'Cryoprecipitate, 2 pools', 'Blood products', {d: 'Two pools for a fibrinogen under 150 mg/dL with bleeding.', eff: {fib: 90}, t: 30,
     note: 'Cryoprecipitate carries fibrinogen, factor VIII, von Willebrand factor and factor XIII. Fibrinogen concentrate is standardized; cryoprecipitate is what most places have.'});
   T('idaruc', 'Idarucizumab', 'Reversal', {d: 'Monoclonal antibody that binds dabigatran.', eff: {aptt: -22, inr: -0.6}, t: 10,
     note: 'Works within minutes and completely. Dabigatran is also dialyzable, which is not true of the Xa inhibitors.'});
@@ -45,7 +45,7 @@
   T('kcl_iv', 'Potassium chloride, intravenous', 'Electrolytes', {d: '10 mmol per hour through a peripheral line, more only centrally and monitored.', eff: {k: 0.4}, t: 60,
     note: 'Correct magnesium at the same time: potassium will not stay in the cell while magnesium is low, because the ROMK channel leaks it back out.'});
   T('hypertonic2', 'Hypertonic saline 3%, infusion', 'Fluids', {d: 'A controlled infusion rather than a bolus.', eff: {na: 5, cl: 5}, t: 360,
-    note: 'Cap the rise at 8 to 10 mmol/L in 24 hours. Check the sodium every 2 hours while correcting, and have desmopressin ready to hold the level if a water diuresis starts.'});
+    note: 'Cap the rise at 8 to 10 mEq/L in 24 hours. Check the sodium every 2 hours while correcting, and have desmopressin ready to hold the level if a water diuresis starts.'});
   T('desmo_clamp', 'Desmopressin to stop an overshoot', 'Fluids', {d: 'Given when sodium is rising faster than planned.', eff: {na: -3}, t: 240,
     note: 'When the cause of the hyponatremia resolves, ADH switches off and a water diuresis can lift the sodium dangerously fast. Desmopressin re-clamps it; dextrose water can lower it back.'});
   T('glucagon', 'Glucagon', 'Specific', {d: 'Raises glucose by mobilizing hepatic glycogen.', eff: {glu: 3.5}, t: 15,

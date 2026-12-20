@@ -39,7 +39,7 @@ export const MORE4 = [
 
   {id:'impaction', g:'Obstruction and ischemia', n:'"Diarrhea" in a bed-bound older man: fecal impaction with overflow', sum:'Leaking liquid stool around a hard fecal mass, with confusion and urinary retention.',
     story:'88-year-old man with dementia, on codeine and an anticholinergic bladder medicine, has been "incontinent of diarrhea" for 3 days and is more confused. His bladder is palpable. Rectal exam: a large hard mass of stool.',
-    v:v({hr:96, sbp:146, dbp:80, t:37.1}), g2:{hr:78}, lab:{Na:'134', K:'3.3', Ca:'2.4 mmol/L', TSH:'normal', Cr:'1.3'},
+    v:v({hr:96, sbp:146, dbp:80, t:37.1}), g2:{hr:78}, lab:{Na:'134', K:'3.3', Ca:'9.6 mg/dL', TSH:'normal', Cr:'1.3'},
     fx:[{from:'sig', to:'rec', type:1, amt:0.9}, {from:'asc', to:'sf', type:1, amt:0.45}], les:[{t:'mass', at:'rec', off:[0, 0, 0], s:[1.4, 1.8, 1.4], key:'Hard fecal mass'}],
     view:'rec', hl:['Rectum', 'Sigmoid colon'], img:'megacolon',
     find:['Liquid stool from higher up seeps around the impacted mass: "overflow" that looks like diarrhea', 'Causes: opioids, anticholinergics, immobility, dehydration, low calcium intake... and high calcium, low potassium, hypothyroidism', 'Complications: delirium, urinary retention, stercoral ulcer and perforation'],
@@ -82,7 +82,7 @@ export const MORE4 = [
 
   {id:'pyloric', g:'Esophagus and stomach', n:'5-week-old with projectile vomiting: pyloric stenosis', sum:'Hungry baby vomiting after every feed; hypochloremic, hypokalemic metabolic alkalosis.',
     story:'5-week-old first-born boy. A week of forceful, non-bilious vomiting straight after feeds, then wanting to feed again at once. Fewer wet diapers, weight loss. An olive-shaped lump in the upper abdomen during a test feed.',
-    v:v({hr:168, sbp:78, dbp:44, rr:40, t:36.8}), g2:{hr:140, sbp:84, dbp:50, rr:36}, lab:{Cl:'86 mmol/L', K:'3.0 mmol/L', HCO3:'34 mmol/L', pH:'7.52', Glucose:'3.8 mmol/L'},
+    v:v({hr:168, sbp:78, dbp:44, rr:40, t:36.8}), g2:{hr:140, sbp:84, dbp:50, rr:36}, lab:{Cl:'86 mEq/L', K:'3.0 mEq/L', HCO3:'34 mEq/L', pH:'7.52', Glucose:'68 mg/dL'},
     fx:[{from:'sto', to:'pylorus', type:1, amt:1.2}, {from:'pylorus', to:'d1', type:6, amt:0.9}],
     view:'sto', hl:['Pylorus', 'Antrum', 'Body of stomach'], img:'',
     find:['Hypertrophy of the pyloric muscle, usually 2 to 8 weeks of age, more in first-born boys', 'Vomiting stomach acid loses hydrogen and chloride: metabolic alkalosis; the kidney holds sodium and wastes potassium (low K); late, paradoxical acid urine', 'Visible gastric peristalsis left to right; an "olive" in the right upper quadrant'],

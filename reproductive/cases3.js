@@ -43,7 +43,7 @@ export const MORE3 = [
     pearl:'An inguinal hernia in a girl, especially on both sides, should prompt a check for a testis in the hernia sac.',
     tx:{steps:[['karyotype'], ['mri'], ['gonadectomy'], ['dilators']], harm:{testo:'Testosterone has no effect without a working receptor.', wait:'She needs a diagnosis, support and a plan for the gonads.'}}},
   {id:'cah', g:'Development and sex differences', sex:'F', n:'Congenital adrenal hyperplasia in a newborn', sum:'10-day-old with atypical genitalia, vomiting and collapse.',
-    story:'10-day-old baby with atypical genitalia at birth (enlarged clitoris, fused labioscrotal folds, no gonads felt) now vomiting, feeding poorly and floppy. Sodium 122, potassium 7.1, glucose 2.4 mmol/L. Karyotype 46,XX. (Shown on the adult model.)',
+    story:'10-day-old baby with atypical genitalia at birth (enlarged clitoris, fused labioscrotal folds, no gonads felt) now vomiting, feeding poorly and floppy. Sodium 122, potassium 7.1, glucose 43 mg/dL. Karyotype 46,XX. (Shown on the adult model.)',
     v:v({hr:190, sbp:52, dbp:30, rr:60, spo2:96, t:36.2}), g2:{hr:150, sbp:70, dbp:42, rr:44},
     ov:[{t:'xf', ids:['clitoris'], s:[1.6, 1.8, 1.6]}, {t:'tint', ids:['clitoris', 'lmaj_L', 'lmaj_R'], col:0x9a5a52, a:0.5}, {t:'tint', ids:['FMA15629', 'FMA15630'], col:0xd09030, a:0.85, pulse:1}],
     hl:['clitoris', 'lmaj_L', 'lmaj_R'], view:'perineum',

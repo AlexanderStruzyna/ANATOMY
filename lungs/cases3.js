@@ -23,7 +23,7 @@ export const MORE3 = [
 {id:'hep-hydrothorax', view:'right', grp:'Pleura and chest wall', t:'Right effusion in cirrhosis (hepatic hydrothorax)', sum:'57-year-old man with alcohol-related cirrhosis and ascites. Increasingly breathless over 2 weeks, now breathless at rest.',
   exam:['RR 26, SpO2 91% on room air, HR 98, BP 102/60', 'Stony dull right hemithorax to the mid-zone, absent breath sounds', 'Jaundice, spider nevi, moderate ascites'],
   cxr:'Large right effusion with a normal left side. CT: small defects in the right hemidiaphragm let ascites be sucked into the chest by negative pleural pressure.',
-  labs:'Pleural fluid: transudate (protein 12 g/L), serum-to-pleural albumin gradient over 1.1. Sodium 128, INR 1.8, platelets 62.',
+  labs:'Pleural fluid: transudate (protein 1.2 g/dL), serum-to-pleural albumin gradient over 1.1. Sodium 128, INR 1.8, platelets 62.',
   pat:{drive:1.35, shunt:0.14, C:0.06, fracR:0.3, MAP0:72, abdo:0.4}, start:{}, vs:{flu:[2200, 0], fluT:[1, 0], lob:[0, 0.3, 0.8, 0, 0], shift:0.9, posture:'upright'},
   dx:{effusion:0, badSide:0}, img:'effusion',
   key:['thoraR', 'situp'], harm:{ctubeR:'A chest drain in hepatic hydrothorax causes protein and fluid loss, infection, kidney injury and a high death rate: avoid it.', ctubeL:'Wrong side.', fluids:'More salt and water feeds the ascites and the effusion.'},
@@ -54,7 +54,7 @@ export const MORE3 = [
   vs:{emph:0.7, hyp:0.6, spasm:0.35, acc:0.6, cons:[0, 0, 0.85, 0, 0], posture:'upright'},
   dx:{copd:true, bronchospasm:true, infection:true, pna:RLL, badSide:0, sepsis:true}, img:'pneumonia',
   key:['venturi', 'alb', 'abx', 'fluids', 'steroid'], harm:{nrb:'High-flow oxygen in a CO2 retainer drives the CO2 up.', lasix:'Septic and dry: diuretics worsen the hypotension.', sedate:'Sedation suppresses breathing.'},
-  pearls:['Pneumonia is the commonest trigger of a COPD exacerbation that needs hospital; it carries a higher mortality than an exacerbation without consolidation.', 'Controlled oxygen (Venturi 24–28%) to SpO2 88–92%, then an ABG within an hour.', 'Treat both: bronchodilators and 5 days of prednisolone for the airways, plus guideline antibiotics within an hour for the pneumonia and sepsis.', 'NIV is for hypercapnic acidosis (pH under 7.35); it is less successful when pneumonia drives the failure, so set a clear escalation plan.']},
+  pearls:['Pneumonia is the commonest trigger of a COPD exacerbation that needs hospital; it carries a higher mortality than an exacerbation without consolidation.', 'Controlled oxygen (Venturi 24–28%) to SpO2 88–92%, then an ABG within an hour.', 'Treat both: bronchodilators and 5 days of prednisone for the airways, plus guideline antibiotics within an hour for the pneumonia and sepsis.', 'NIV is for hypercapnic acidosis (pH under 7.35); it is less successful when pneumonia drives the failure, so set a clear escalation plan.']},
 
 {id:'flu-ards-ecmo', view:'back', grp:'ARDS and edema', t:'Influenza ARDS: still hypoxic after proning', sum:'34-year-old man (180 cm, PBW 75 kg), influenza A for 5 days, intubated 2 days ago. Despite lung-protective settings, PEEP and proning, the P/F ratio is 60.',
   exam:['Sedated and paralyzed, prone, VC VT 450, RR 30, PEEP 14, FiO2 100%', 'SpO2 84%, HR 124, MAP 68 on norepinephrine', 'Plateau pressure 31, pH 7.18, PaCO2 78'],
@@ -73,5 +73,5 @@ export const MORE3 = [
   pat:{age:79, drive:1.35, shunt:0.14, C:0.05, HR0:96, MAP0:100, preload:0.9, crackles:0.4, fracR:0.25}, start:{}, vs:{flu:[900, 600], fluT:[1, 1], edema:0.35, lob:[0, 0, 0.35, 0, 0.25], posture:'upright'},
   dx:{edema:true, overload:true, chf:true, effusion:0}, img:'effusion',
   key:['lasix', 'situp', 'nc'], harm:{ctubeR:'Transudates from heart failure settle with diuretics; a chest drain risks infection and protein loss.', ctubeL:'Not needed: treat the heart failure.', fluids:'Already overloaded.'},
-  pearls:['Heart failure is the commonest cause of pleural effusion: usually bilateral, right larger than left. A one-sided or very asymmetric effusion, fever or pleuritic pain should prompt a diagnostic tap.', 'Diuretics clear most heart failure effusions within days. Tap only if it is huge and the patient is very breathless, or if the diagnosis is uncertain.', 'After diuretics a transudate can look like an exudate on Light’s criteria: a serum-to-pleural albumin gradient over 12 g/L still says transudate.']},
+  pearls:['Heart failure is the commonest cause of pleural effusion: usually bilateral, right larger than left. A one-sided or very asymmetric effusion, fever or pleuritic pain should prompt a diagnostic tap.', 'Diuretics clear most heart failure effusions within days. Tap only if it is huge and the patient is very breathless, or if the diagnosis is uncertain.', 'After diuretics a transudate can look like an exudate on Light’s criteria: a serum-to-pleural albumin gradient over 1.2 g/dL still says transudate.']},
 ];

@@ -54,7 +54,7 @@ window.ORGAN_PARTS = {
  ['Vessels', [
   ['Lymphatic capillaries', 'Blind-ended, overlapping endothelial flaps anchored by filaments.', 'Take up fluid, protein and cells.', 'Lymphedema when blocked (surgery, filariasis, radiotherapy).'],
   ['Collecting lymphatics', 'Valved vessels with smooth muscle (lymphangions) that pump.', 'Move lymph centrally.'],
-  ['Thoracic duct and cisterna chyli', 'Starts at L1 (cisterna chyli), runs up beside the aorta, empties at the left venous angle (internal jugular and subclavian).', 'Drains all of the body except the right upper quadrant; carries chylomicrons.', 'Injury causes chylothorax (milky effusion, triglycerides over 1.24 mmol/L); left subclavian line injury risk.', 'thoracic duct'],
+  ['Thoracic duct and cisterna chyli', 'Starts at L1 (cisterna chyli), runs up beside the aorta, empties at the left venous angle (internal jugular and subclavian).', 'Drains all of the body except the right upper quadrant; carries chylomicrons.', 'Injury causes chylothorax (milky effusion, triglycerides over 110 mg/dL); left subclavian line injury risk.', 'thoracic duct'],
   ['Right lymphatic duct', 'Short duct into the right venous angle.', 'Drains right head, neck, arm and chest.'],
  ]],
  ['Lymph node', [
@@ -71,7 +71,7 @@ window.ORGAN_PARTS = {
  pics:[['Blood smear', 'blood smear red blood cells neutrophil'], ['Bone marrow aspirate', 'bone marrow aspirate']],
  groups:[
  ['Cells', [
-  ['Red blood cells', 'Biconcave discs 7.5 micrometers across, no nucleus, live about 120 days, full of hemoglobin.', 'Carry oxygen (about 1.34 mL O2 per g Hb) and buffer CO2.', 'Transfusion threshold usually Hb 70 g/L in ICU (higher in cardiac ischemia); schistocytes in DIC, TTP, HUS.', 'red blood cells scanning electron micrograph'],
+  ['Red blood cells', 'Biconcave discs 7.5 micrometers across, no nucleus, live about 120 days, full of hemoglobin.', 'Carry oxygen (about 1.34 mL O2 per g Hb) and buffer CO2.', 'Transfusion threshold usually Hb 7 g/dL in ICU (higher in cardiac ischemia); schistocytes in DIC, TTP, HUS.', 'red blood cells scanning electron micrograph'],
   ['Neutrophils', 'Multilobed nucleus, about 50 to 70% of white cells.', 'First responders to bacteria.', 'Neutropenic sepsis below 0.5 x 10^9/L: antibiotics within an hour.'],
   ['Lymphocytes', 'Round nucleus, little cytoplasm: B, T and NK cells.', 'Adaptive immunity.', 'Lymphopenia in critical illness and steroids; very high counts in CLL.'],
   ['Monocytes', 'Large cells with kidney-shaped nucleus; become macrophages in tissue.', 'Phagocytosis and antigen presentation.'],
@@ -79,9 +79,9 @@ window.ORGAN_PARTS = {
   ['Platelets', 'Cell fragments 2 to 3 micrometers from megakaryocytes, life 7 to 10 days.', 'Plug vessels and support clotting.', 'HIT (5 to 10 days after heparin, platelets fall over 50%): stop heparin, use argatroban. Transfuse for bleeding or procedures.'],
  ]],
  ['Plasma', [
-  ['Albumin', 'Main plasma protein (35 to 50 g/L) made by the liver.', 'Oncotic pressure and drug transport.', 'Low in liver disease, nephrotic syndrome and inflammation; corrects calcium and anion gap.'],
+  ['Albumin', 'Main plasma protein (3.5 to 5 g/dL) made by the liver.', 'Oncotic pressure and drug transport.', 'Low in liver disease, nephrotic syndrome and inflammation; corrects calcium and anion gap.'],
   ['Clotting factors', 'Mostly made in the liver; II, VII, IX, X need vitamin K.', 'Coagulation cascade.', 'Warfarin reversal with vitamin K and prothrombin complex concentrate; massive transfusion needs plasma, platelets and fibrinogen in ratio.'],
-  ['Fibrinogen', 'Factor I, 2 to 4 g/L.', 'Forms fibrin.', 'Falls first in major bleeding and DIC; replace with cryoprecipitate or concentrate below about 1.5 g/L.'],
+  ['Fibrinogen', 'Factor I, 2 to 4 g/L.', 'Forms fibrin.', 'Falls first in major bleeding and DIC; replace with cryoprecipitate or concentrate below about 150 mg/dL.'],
   ['Electrolytes and buffers', 'Sodium, potassium, chloride, bicarbonate.', 'Osmolality and pH.', 'Bicarbonate is the main extracellular buffer; check anion gap in acidosis.'],
  ]],
 ]},
