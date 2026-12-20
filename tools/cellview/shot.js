@@ -6,7 +6,7 @@ const sim = process.argv[2], only = process.argv[3];
   const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 900, height: 760}});
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'warning' || m.type() === 'error') errs.push(m.text()); });
   await p.route('http://t/**', r => { const f = r.request().url().replace('http://t/', ''); r.fulfill({path: path.resolve(__dirname, f.split('?')[0])}); });
-  await p.route('http://t/x/' + sim + '/', r => r.fulfill({contentType: 'text/html', body: `<html><head><meta charset=utf-8></head><body style="background:#222"><div class="sdock"></div><script src="/cellview.js"></script><script src="/${sim}.js"></script></body></html>`}));
+  await p.route('http://t/x/' + sim + '/', r => r.fulfill({contentType: 'text/html', body: `<html><head><meta charset=utf-8></head><body style="background:#222"><div class="sdock"></div><script src="/cellview.js"></script><script src="/${sim}.js"></script><script src="/more/${sim}.js"></script></body></html>`}));
   await p.route('http://t/cellview.js', r => r.fulfill({path: path.resolve(__dirname, '../../cellview.js')}));
   await p.goto('http://t/x/' + sim + '/');
   const ids = await p.evaluate(() => CellView.scenes().map(s => [s.id, s.steps.length, !!s.tx]));
