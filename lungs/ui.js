@@ -33,6 +33,8 @@ window.addEventListener('error', e => errBox('Error: ' + e.message));
 
 let CASE = null, speed = 1, paused = false, showLabels = true;
 export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase(), casePicker};
+// used by the 🎬 Step by step walkthrough (walklung.js): apply a treatment without the chooser, move the camera, V/Q colours
+Object.assign(APP, {TX, VENT:VENT_ACTIONS, act:k => applyAction(k, k === 'intubate' || k === 'reintubate' ? {reason:suggestReasons()[0]} : {}), focus:c => applyFocus(c), view:k => { clearLens(); setView(k); }, vq:on => setVQon(!!on)});
 window.__sim = {Sx, VS, APP, C, Ph, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
   shot:(view, q = 0.85) => { if (view) C.setView(view, true); for (let i = 0; i < 30; i++) { updateVisuals(0.1, Ph.lungVolumes()); computeVQ(); } C.tick(1); updateLabels(); C.tick(0.001); return C.get().renderer.domElement.toDataURL('image/jpeg', q); }};
 
@@ -120,7 +122,11 @@ function setCut(k, d) {
   if (!S.ct && k === 'ax') ctBtn.click();
 }
 $('#cutd').oninput = e => { const k = S.cut.name, v = +e.target.value; C.moveCut(k === 'ax' ? v : -v); };
+try { window.__hlOff = localStorage.getItem('hl:off') === '1'; } catch (e) {}
+// Highlights switch: off = no glow on tapped parts and no flashing lobes (remembered on this device)
+const setHL = on => { window.__hlOff = !on; try { localStorage.setItem('hl:off', on ? '0' : '1'); } catch (e) {} if (!on) { window.__selglow?.clear(); U.uHi.value.fill?.(0); } const b = document.getElementById('t-hl'); if (b) b.textContent = on ? '✨ Highlights: on' : '◌ Highlights: off'; return on; };
 const tools = [
+  ['hl', window.__hlOff ? '◌ Highlights: off' : '✨ Highlights: on', () => setHL(!!window.__hlOff), !window.__hlOff],
   ['lab', 'Labels', () => { showLabels = !showLabels; return showLabels; }, true],
   ['see', 'See-through lungs', () => { S.see = !S.see; C.applyVis(); return S.see; }],
   ['teach', 'Teaching colours', () => { S.teach = !S.teach; C.applyVis(); if (S.teach) chip('Lobes coloured: RUL orange, RML green, RLL blue, LUL yellow, LLL purple. Arteries blue, veins red.'); return S.teach; }],
@@ -289,7 +295,7 @@ stage.addEventListener('click', e => {
   if (li >= 0) row.append(h('button', {class:'btn sm', onclick:() => flashLobe(li)}, 'Highlight'));
   pick.style.display = 'block';
 });
-function flashLobe(i, s = 4) { U.uHi.value[i] = 1; setTimeout(() => U.uHi.value[i] = 0, s * 1000); }
+function flashLobe(i, s = 4) { if (window.__hlOff) return; U.uHi.value[i] = 1; setTimeout(() => U.uHi.value[i] = 0, s * 1000); }
 
 // ---------------------------------------------------------------- labels
 const labelsEl = $('#labels'); const LBL = [];
@@ -325,7 +331,7 @@ LBL[LBL.length - 1].e.textContent = 'ETT tip';
 // ---------------------------------------------------------------- cases panel
 function lesionsFor(c) { return (c.vs?.les || []).map((l, i) => ({id:c.id + i, p:l.p || lobePoint(l.lobe, l.dir, Math.min(1.2, l.r * 0.3)), r:l.r, ty:l.ty, k:1})); }
 function loadCase(id) {
-  const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx(); behReset();
+  const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx(); behReset(); window.CaseWalk?.caseChanged(c.id);
   const pat = patientFromCase(c, Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {}))));
   Ph.resetSim(pat, JSON.parse(JSON.stringify(c.start || {})));
   Sx.dx = JSON.parse(JSON.stringify(c.dx || {})); Sx.induction = null; Sx.intubReason = Sx.intubated ? suggestReasons()[0] : null; startCaseMeds(); Sx.prone = false; Sx.hrDrug = 0; Sx.mapDrug = 0; Sx.cpr = false; Sx.readyToWean = c.dx?.wean && !c.dx?.failing ? 0.3 : 0; Sx.sbt = null;

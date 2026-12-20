@@ -7,6 +7,7 @@ export {THREE};
 export const LAYERS = [
   {id:'wall', name:'Heart muscle', cats:['wall'], on:true},
   {id:'valve', name:'Valves and papillary muscles', cats:['valve','pap','avx'], on:true},
+  {id:'node', name:'SA and AV nodes', cats:['node'], on:true},
   {id:'cor', name:'Coronary arteries', cats:['cor'], on:true},
   {id:'vein', name:'Cardiac veins', cats:['vein'], on:true},
   {id:'great', name:'Aorta and venae cavae', cats:['aorta','cava'], on:true},
@@ -288,7 +289,7 @@ function addAorticValve() {
     const aw = new Uint8Array((N + 1) * (M + 1) * 4).fill(0); for (let i = 3; i < aw.length; i += 4) aw[i] = 200;
     geo.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true)); geo.computeVertexNormals();
     geo.userData.base = Float32Array.from(pos);
-    const mesh = addPart({id:'AVX' + k, n:'Aortic valve cusp (drawn)', c:'avx'}, geo);
+    const mesh = addPart({id:'AVX' + k, n:'Aortic valve', c:'avx'}, geo);
     cusps.push(mesh);
   }
   S.aortic = {cusps, c, n, u, w, r, stenosis:0};

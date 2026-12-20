@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>casewalk harness</title><style>body{margin:0;background:#000}</style></head><body>
+<!-- Test page: renders the 🎬 Step by step animations without the 3D model. Open /tools/casewalk/harness.html?sim=lungs&case=cap-rll -->
+<script type="module">
+const q = new URLSearchParams(location.search), sim = q.get('sim') || 'lungs', id = q.get('case');
+const add = src => new Promise(r => { const s = document.createElement('script'); s.src = src; s.onload = r; document.head.appendChild(s); });
+if (sim === 'lungs') {
+  const {CASES, VENT_ACTIONS} = await import('../../lungs/cases.js'); const {TX} = await import('../../lungs/tx.js');
+  window.__sim = {APP:{case:CASES.find(c => c.id === id) || CASES[0], TX, VENT:VENT_ACTIONS, loadCase(){}, act(){}, focus(){}, view(){}, vq(){}}, Sx:{}};
+  window.__cases = CASES.map(c => c.id);
+} else {
+  const {SCEN} = await import('../../heart/scen.js'); const {STUDY} = await import('../../heart/study.js');
+  window.__sim = {cur:SCEN.find(c => c.id === id) || SCEN[0], study:k => STUDY[k], applyTx(){}, showStage(){}, toggleSee(){}, setFlow(){}, goView(){}, focusKey(){}, focusOn(){}};
+  window.__cases = SCEN.map(c => c.id);
+}
+window.__setCase = k => { if (window.__sim.APP) window.__sim.APP.case = (window.__allLung || []).find(c => c.id === k); };
+await add('../../cellview.js'); await add('../../casewalk.js'); await add(`../../${sim}/walk${sim === 'lungs' ? 'lung' : 'heart'}.js`);
+localStorage.setItem('cw:follow', '0');
+setTimeout(() => { CaseWalk.open(); window.__ready = true; }, 400);
+</script></body></html>

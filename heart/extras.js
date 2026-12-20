@@ -53,6 +53,17 @@ export function build() {
   const nm = {sa:'Sinoatrial (SA) node', atr:'Internodal pathways / Bachmann bundle', avn:'Atrioventricular (AV) node', his:'Bundle of His', bb:'Bundle branches', purk:'Purkinje fibres'};
   cond.traverse(o => { if (o.isMesh) o.userData = {id:'COND-' + o.material.userData.k, name:nm[o.material.userData.k] + ' (drawn)', cat:'cond'}; });
   X.cond = cond;
+  // the SA and AV nodes as their own parts, always on and tappable (the full conduction system stays a separate layer).
+  // Real nodes are small pale tan patches: the SA node is a comma-shaped strip under the epicardium where the SVC meets the
+  // right atrium; the AV node sits in the floor of the right atrium (Koch's triangle), so it shows in See-through and cut views.
+  const nodeMat = basicMat(0xf0d488, {roughness:0.55, emissive:0x4a3a10});
+  const nd = (id, n, at, r, sc) => { const m = addPart({id, n, c:'node'}, new THREE.SphereGeometry(r, 22, 14), nodeMat); m.position.copy(at); m.scale.set(...sc); m.renderOrder = 9; return m; };
+  // the SA node lies just under the epicardium: find the outer surface of the right atrium wall outward from the RA centre
+  let saAt = SA.clone();
+  try { const dir = SA.clone().sub(L('cRA')).setY(0).normalize(), rc = new THREE.Raycaster(SA.clone().addScaledVector(dir, 12), dir.clone().negate(), 0, 24);
+    const walls = S.meshes.filter(m => m.userData.cat === 'wall'); walls.forEach(m => m.updateMatrixWorld(true));
+    const hit = rc.intersectObjects(walls, false)[0]; if (hit) saAt = hit.point.clone().addScaledVector(dir, -0.08); } catch (e) {}
+  X.nodes = {sa:nd('NODE-SA', 'Sinoatrial (SA) node', saAt, 0.3, [0.85, 1.7, 0.8]), avn:nd('NODE-AV', 'Atrioventricular (AV) node', AVN, 0.24, [1.4, 0.75, 0.8])};
 
   // ---------------------------------------------------------------- catheters and devices
   const cath = basicMat(0xf3f3ee, {roughness:0.3}), yel = basicMat(0xf2d34a), metal = basicMat(0xc9ced6, {metalness:0.85, roughness:0.25});
