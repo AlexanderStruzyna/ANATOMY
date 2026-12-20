@@ -243,8 +243,10 @@ export async function devBest(k) {
   const t = c.clone().add(right.clone().multiplyScalar(shift * visW));
   C.flyTo(t, t.clone().add(dir.multiplyScalar(d)));
   caption(k);
+  if (window.AnimLook && window.__X3D) { RL = RL || window.AnimLook.devReal(); setTimeout(() => LAB && RL.start(window.__X3D.scene, THREE), 80); }   // realistic device materials
   return true;
 }
+let RL = null;
 function caption(k) {
   const n = C.DEVICES[k] || k;
   const ph = innerWidth <= 700;
@@ -261,7 +263,7 @@ function caption(k) {
   if (k === 'pd') PD.t0 = S.t;
 }
 export function exitBest(quiet, keepFocus) {
-  if (!LAB) return; LAB = null; capEl?.classList.remove('on'); document.body.classList.remove('dbest'); if (labEl) { labEl.innerHTML = ''; labEl.dataset.k = ''; }
+  if (!LAB) return; LAB = null; RL && RL.stop(); capEl?.classList.remove('on'); document.body.classList.remove('dbest'); if (labEl) { labEl.innerHTML = ''; labEl.dataset.k = ''; }
   if (SAVE) { H.labels?.(SAVE.labels); if (!SAVE.novit && document.body.classList.contains('novit')) { document.body.classList.remove('novit'); dispatchEvent(new Event('resize')); } SAVE = null; }
   if (!keepFocus && S.focus) { C.setFocus(null); H.buildTools?.(); }
   if (!quiet) C.home();

@@ -52,7 +52,7 @@
   }
   // a bedside monitor with scrolling traces
   function monitor(G, x, y, w, h, v) {
-    const fk0 = G.fk; G.fk = 1;   // the monitor sizes its own numbers from its box
+    const fk0 = G.fk, rw = G._rw; G.fk = 1; G._rw = false;   // the monitor stays a flat screen   // the monitor sizes its own numbers from its box
     const c = G.ctx; c.save(); c.fillStyle = '#05080b'; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.fill(); c.stroke();
     const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr || 0), rr = v.rr || 14;
     const ecg = u => { const ph = ((u * 3 * hr / 60 + G.t * hr / 60) % 1 + 1) % 1; if (v.flat) return Math.sin(u * 30) * .02; if (v.vf) return Math.sin(u * 47 + G.t * 9) * .35 + Math.sin(u * 23 - G.t * 5) * .25;
@@ -68,7 +68,7 @@
     num(y + row * .55, 'HR', v.flat || v.vf ? '--' : v.hr, '#5fe08a', 50, 120); num(y + row * 1.6, 'SpO₂', v.spo2 == null ? null : v.spo2 + '%', '#5fd0ff', 92, 101);
     num(y + row * 2.6, 'RR', v.rr, '#ffe066', 8, 26); num(y + row * 3.55, 'BP', v.bp || null, '#ff9ab0', 90, 180);
     G.text(x + 12, y + h - 14, v.temp ? 'T ' + v.temp + ' °C' : '', {fs: fs * .45, col: '#c8d4de', al: 'left'});
-    c.restore(); G.fk = fk0;
+    c.restore(); G.fk = fk0; G._rw = rw;
   }
   A.patient = (G, p) => {
     G.bg('#16222c', '#070b10');
@@ -325,7 +325,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const f = REG.anims[s.anim] || REG.anims.tx_generic; if (!f) return;
     ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
-    try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); }
+    G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
     ctx.restore();
   }
   function draw(now) {

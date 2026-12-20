@@ -24,6 +24,42 @@
     // realistic look (shared switch in animlook.js): the helpers below add organelles that move, jostling lipids,
     // tumbling blood cells, cellular tissue texture and microscope lighting; scenes need no change
     Object.defineProperty(G, 'real', {get: () => !!(window.AnimLook && window.AnimLook.real()), enumerable: true});
+    // realistic organs: every solid-colored shape a scene fills (organs, walls, masses) is lit from the top left, darkens
+    // towards its rim like a rounded body and takes on a fine tissue grain. Works by watching the path as it is built.
+    // G._rw switches it on only while a scene draws (labels, readouts and panels are left flat).
+    G._rw = false;
+    {
+      let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9, tex = null;
+      const B = (x, y, r = 0) => { if (x - r < bx0) bx0 = x - r; if (y - r < by0) by0 = y - r; if (x + r > bx1) bx1 = x + r; if (y + r > by1) by1 = y + r; };
+      const wrap = (k, f) => { const o = ctx[k]; if (typeof o !== 'function') return; ctx[k] = function (...a) { f(...a); return o.apply(this, a); }; };
+      wrap('beginPath', () => { bx0 = by0 = 1e9; bx1 = by1 = -1e9; });
+      wrap('moveTo', (x, y) => B(x, y)); wrap('lineTo', (x, y) => B(x, y));
+      wrap('quadraticCurveTo', (a, b, x, y) => { B(a, b); B(x, y); }); wrap('bezierCurveTo', (a, b, c, d, x, y) => { B(a, b); B(c, d); B(x, y); });
+      wrap('arc', (x, y, r) => B(x, y, r)); wrap('ellipse', (x, y, rx, ry) => B(x, y, Math.max(rx, ry)));
+      wrap('rect', (x, y, w, h) => { B(x, y); B(x + w, y + h); }); wrap('roundRect', (x, y, w, h) => { B(x, y); B(x + w, y + h); });
+      const grain = () => { if (tex) return tex; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 260; i++) { const x = hash(i * 1.7) * 256, y = hash(i * 2.3) * 256, r = 6 + hash(i * 3.1) * 16;
+          for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) { g.strokeStyle = `rgba(${i % 2 ? 40 : 230},${i % 2 ? 40 : 230},${i % 2 ? 40 : 230},.22)`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(x + ox, y + oy, r, r * .8, i, 0, TAU); g.stroke();
+            g.fillStyle = 'rgba(60,60,60,.35)'; g.beginPath(); g.arc(x + ox + 1, y + oy, 1.8, 0, TAU); g.fill(); } }
+        return tex = ctx.createPattern(c, 'repeat'); };
+      const of = ctx.fill;
+      ctx.fill = function (...a) {
+        const r = of.apply(this, a);
+        try {
+          const fs = this.fillStyle, w = bx1 - bx0, h = by1 - by0;
+          if (!G._rw || !G.real || a[0] instanceof Path2D || typeof fs !== 'string' || fs[0] !== '#' || fs.length !== 7 || this.globalAlpha < .3 || this.globalCompositeOperation !== 'source-over') return r;
+          if (w * h < 2200 || w < 30 || h < 22 || w * h > W * H * .55) return r;
+          const n = parseInt(fs.slice(1), 16), lum = ((n >> 16 & 255) * .3 + (n >> 8 & 255) * .55 + (n & 255) * .15) / 255; if (lum < .1) return r;
+          this.save(); this.clip(...a);
+          const cx = bx0 + w * .32, cy = by0 + h * .26, R = Math.max(w, h) * .85, g = this.createRadialGradient(cx, cy, R * .05, bx0 + w / 2, by0 + h / 2, R);
+          g.addColorStop(0, 'rgba(255,250,240,.2)'); g.addColorStop(.45, 'rgba(255,250,240,0)'); g.addColorStop(.8, 'rgba(20,0,10,.12)'); g.addColorStop(1, 'rgba(20,0,10,.34)');
+          this.fillStyle = g; this.fillRect(bx0, by0, w, h);
+          this.globalCompositeOperation = 'overlay'; this.globalAlpha *= .5; this.fillStyle = grain(); this.fillRect(bx0, by0, w, h);
+          this.restore();
+        } catch (e) {}
+        return r;
+      };
+    }
     G.rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
     G.bg = (c1, c2) => { const g = ctx.createRadialGradient(W / 2, H * .45, 40, W / 2, H / 2, 620); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); if (G.real) G.depth(); };
     // soft organic outline around an ellipse
@@ -219,6 +255,9 @@
     };
     G.label = (x, y, text, tx, ty, o = {}) => {
       if (!G.lab || (o.a ?? 1) < .05) return;
+      const rw = G._rw; G._rw = false; try { G._label(x, y, text, tx, ty, o); } finally { G._rw = rw; }
+    };
+    G._label = (x, y, text, tx, ty, o = {}) => {
       ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.font = `${o.b ? 700 : 600} ${o.fs || 15}px system-ui,sans-serif`;
       const tw = ctx.measureText(text).width, px = 7, bh = (o.fs || 15) + 9;
       tx = tx ?? x; ty = ty ?? y;
@@ -295,9 +334,9 @@
       ctx.restore();
     };
     // dark readout box with lines [[text, colour], ...]
-    G.readout = (x, y, w, lines, fs = 16) => {
+    G.readout = (x, y, w, lines, fs = 16) => { const rw = G._rw; G._rw = false;
       ctx.fillStyle = 'rgba(5,10,14,.86)'; ctx.fillRect(x, y, w, 16 + lines.length * (fs + 12));
-      lines.forEach(([s, c], i) => G.text(x + 14, y + 22 + i * (fs + 12), s, {al: 'left', fs, col: c || '#e8eef5'}));
+      lines.forEach(([s, c], i) => G.text(x + 14, y + 22 + i * (fs + 12), s, {al: 'left', fs, col: c || '#e8eef5'})); G._rw = rw;
     };
     G.wave = (x, y, w, h, fn, col = '#5fe08a', lw = 2.5, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const u = i / 120, v = fn(u); i ? ctx.lineTo(x + u * w, y - v * h) : ctx.moveTo(x + u * w, y - v * h); } ctx.stroke(); ctx.restore(); };
     G.bar = (x, y, w, h, v, col, lab) => { ctx.save(); ctx.fillStyle = 'rgba(8,14,20,.8)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = col; ctx.fillRect(x, y + h * (1 - clamp(v)), w, h * clamp(v)); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.strokeRect(x, y, w, h); ctx.restore(); if (lab) G.text(x + w / 2, y + h + 14, lab, {fs: 12}); };
@@ -419,7 +458,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
-    try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); }
+    G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
     try { G.post(); } catch (e) {}
     ctx.restore();
   }
