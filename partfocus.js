@@ -44,9 +44,9 @@
 
   // ---------- what the 3D scene holds ----------
   function adapter() {
-    if (window.__simAd) return window.__simAd;
     const C = window.__simC, g = C && C.get && C.get();
-    return g && g.scene ? {THREE: C.THREE, camera: g.camera, controls: g.controls, scene: g.scene, C} : null;
+    if (g && g.scene) return {THREE: C.THREE, camera: g.camera, controls: g.controls, scene: g.scene, C};
+    return window.__simAd || null;
   }
   function labelOf(o) {
     const u = o.userData || {};
@@ -138,7 +138,9 @@
     if (box.isEmpty()) return;
     const sp = box.getBoundingSphere(new T.Sphere()), cam = A.camera, ctl = A.controls;
     const fov = (cam.fov || 45) * Math.PI / 360, r = Math.max(sp.radius, 0.5);
-    const dist = Math.max(r / Math.tan(fov) * 1.5 / Math.min(1, Math.max(0.55, cam.aspect || 1)), r * 2.2, (cam.near || 0.1) * 4);
+    // small parts (AV node, a nucleus) are not framed so close that the organ around them is lost: stay at least
+    // 40% of the way the camera already is
+    const dist = Math.max(r / Math.tan(fov) * 1.5 / Math.min(1, Math.max(0.55, cam.aspect || 1)), r * 2.2, (cam.near || 0.1) * 4, 0.4 * cam.position.distanceTo(ctl.target));
     const dir = cam.position.clone().sub(ctl.target).normalize();
     const p0 = cam.position.clone(), t0 = ctl.target.clone(), p1 = sp.center.clone().addScaledVector(dir, dist), s0 = performance.now();
     if (A.C && A.C.stopFly) try { A.C.stopFly(); } catch (_) {}
@@ -158,7 +160,17 @@
   }
   // on a phone the panel covers most of the model: lower it to a strip so the lit part shows above it
   function peek() {
-    const P = document.getElementById('oppanel'); if (!P || innerWidth > 600) return;
+    const P = document.getElementById('oppanel'); if (!P) return;
+    if (innerWidth > 600) {   // computer: if the panel sits over the middle of the 3D view, slide it to the side that hides less
+      const A = adapter(), cv = A && (A.canvas || (A.C && A.C.get && A.C.get().renderer && A.C.get().renderer.domElement)) || document.querySelector('canvas');
+      if (!cv) return; const c = cv.getBoundingClientRect(), r = P.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+      if (r.left < cx && r.right > cx && r.top < cy && r.bottom > cy) {
+        const room = [[8, c.left - 8 - r.width], [innerWidth - r.width - 8, innerWidth - 8 - c.right - r.width]].sort((a, b) => b[1] - a[1])[0];
+        const toLeft = cx > innerWidth / 2 ? 8 : innerWidth - r.width - 8;
+        P.style.left = (room[1] > -r.width * 0.5 ? room[0] : toLeft) + 'px';
+      }
+      return;
+    }
     P.classList.add('pfpeek');
     if (!document.getElementById('pfcss')) { const s = document.createElement('style'); s.id = 'pfcss';
       s.textContent = '@media(max-width:600px){#oppanel.pfpeek{height:min(40vh,330px)!important;height:min(40dvh,330px)!important}}'; document.head.appendChild(s); }
@@ -174,7 +186,7 @@
       const shown = ms.filter(vis);
       if (shown.length) ms = shown;
       else for (const m of ms) for (let q = m; q; q = q.parent) q.visible = true;   // its layer was off: show it
-      const G = glow(); if (G) G.show(ms.slice(0, 60), {xray: true});
+      const G = glow(); if (G) G.show(ms.slice(0, 60), {xray: 0.6, fill: 0.75});
       frame(ms.slice(0, 60)); const A = adapter(); if (A) kick(A);
     }
     peek();

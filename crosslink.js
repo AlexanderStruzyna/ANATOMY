@@ -34,7 +34,7 @@
     C('Ischaemic stroke', /stroke|\bM[12]\b.*occlusion|MCA|\bLVO\b|basilar artery occlusion|carotid T occlusion|lacunar|wallenberg|lateral medullary/i),
     C('Subarachnoid bleed', /subarachnoid|\bSAH\b|(acom|pcom|mca|basilar tip|berry) aneurysm|vasospasm|delayed cerebral isch/i),
     C('Brain bleed', /\bICH\b|intracerebral|putaminal|lobar (ICH|ha?emorrhage)|thalamic ich|cerebellar (ich|ha?emorrhage)|pontine ha?emorrhage/i),
-    C('Subdural or epidural', /subdural|^(?!.*spinal).*epidural ha?ematoma|middle meningeal|lucid interval/i), C('Venous sinus thrombosis', /sinus thrombosis|cerebral venous|cortical vein thrombosis/i),
+    C('Subdural or epidural', /subdural|^(?!.*(spinal|spine|lumbar)).*epidural ha?ematoma|middle meningeal|lucid interval/i), C('Venous sinus thrombosis', /sinus thrombosis|cerebral venous|cortical vein thrombosis/i),
     C('Head injury', /head injury|\bTBI\b|diffuse axonal|skull fracture|contusion.*apixaban|coup and contrecoup|INR 6/i),
     C('Raised ICP', /herniation|raised ICP|cerebral o?edema|hydrocephalus/i),
     C('Spinal cord injury', /spinal cord injury|cord syndrome|complete injury|neurogenic shock|autonomic dysreflexia|spinal cord isch/i), C('Cauda equina', /cauda equina|conus medullaris/i),
