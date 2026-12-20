@@ -74,12 +74,13 @@
       fit(spec.fit, spec.dir || [0, 0.1, 1], spec.card);
       const ph = phone(), name = ph ? String(spec.title || '').replace(/\s*\(.*\)/, '') : spec.title;
       cap.innerHTML = `<span class="sp"><b>🎯 ${esc(name)}</b>${spec.note ? `<span class="sep"> · </span><span class="ph lng">${esc(spec.note)}</span>` : ''}${spec.live ? ` <span class="ph live"></span>` : ''}</span>
-        <button data-dv="lab" aria-pressed="true">Labels</button>${o.onSlow ? `<button data-dv="slow" aria-pressed="false">🐢 ${ph ? 'Slow' : 'Slow flow'}</button>` : ''}${(spec.extra || []).map((e, i) => `<button data-dv="x${i}">${esc(e.t)}</button>`).join('')}<button data-dv="x">✕ ${ph ? 'Exit' : 'Exit view'}</button>`;
+        <button data-dv="lab" aria-pressed="true">Labels</button>${o.onSlow ? `<button data-dv="slow" aria-pressed="false">🐢 ${ph ? 'Slow' : 'Slow flow'}</button>` : ''}${(spec.extra || []).map((e, i) => `<button data-dv="x${i}">${esc(e.t)}</button>`).join('')}${window.__cut?.has(spec.key) ? `<button data-dv="cut">🔍 ${ph ? 'Cutaway' : 'Insertion cutaway'}</button>` : ''}<button data-dv="x">✕ ${ph ? 'Exit' : 'Exit view'}</button>`;
       cap.classList.add('on'); document.body.classList.add('dvbest');
       cap.onclick = e => { const b = e.target.closest('[data-dv]'); if (!b || !cur) return; const a = b.dataset.dv;
         if (a === 'lab') { cur.show = !cur.show; b.setAttribute('aria-pressed', cur.show); }
         else if (a === 'slow') { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); o.onSlow(v); }
         else if (a === 'x') exit();
+        else if (a === 'cut') window.__cut?.open(spec.key);
         else if (a[0] === 'x') spec.extra[+a.slice(1)]?.fn?.(); };
       if (!raf) raf = requestAnimationFrame(draw);
     }
