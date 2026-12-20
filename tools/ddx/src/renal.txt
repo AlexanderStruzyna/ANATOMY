@@ -1,7 +1,7 @@
 # Kidney simulator differentials (and shared fluid, electrolyte and acid-base entries). US English, mg/dL.
 
 ## aki | Acute kidney injury: prerenal, intrinsic or postrenal?
-@ renal: prerenal atn contrast vanc gentatn cholemb acyclo
+@ renal: prerenal atn contrast vanc gentatn acyclo
 @ blood: aki_pre atn
 @ digestive: gastroaki
 - Prerenal | Low urine sodium (under 20 mmol/L), FENa under 1% (FEurea under 35% on diuretics), bland sediment, BUN to creatinine over 20, quick recovery with fluid.
@@ -221,7 +221,7 @@
 = High bicarbonate with compensatory rise in PaCO2, sorted by urine chloride and BP.
 
 ## ckd | Chronic kidney disease complications
-@ renal: ckd4 ckdmbd calciphyl
+@ renal: ckd4 ckdmbd
 @ blood: ckd5
 @ endocrine: ckdshpt
 - AKI on CKD | Sudden rise from baseline with a new cause.

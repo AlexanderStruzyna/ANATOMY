@@ -443,7 +443,7 @@
 = Hormone tests (TSH, free T4, metanephrines) match the rhythm and the systemic picture.
 
 ## congenital | Congenital heart disease presentation
-@ heart: tof coarct pda tga eisenmenger
+@ heart: tof pda tga eisenmenger
 - Persistent pulmonary hypertension of the newborn | Cyanosis with structurally normal heart.
 - Respiratory disease | Improves with oxygen; the hyperoxia test separates cyanotic heart disease (PaO2 stays under 150 mm Hg).
 - Sepsis | Shock with poor perfusion in a newborn.
