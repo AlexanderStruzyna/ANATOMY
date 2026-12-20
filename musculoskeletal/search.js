@@ -17,7 +17,8 @@ const SYN = {
   hip:'hip', nof:'femoral neck', hipfracture:'femoral neck intertrochanteric', boxer:'boxer', boxers:'boxer', jersey:'jersey', mallet:'mallet', skier:'skier gamekeeper', gamekeeper:'gamekeeper',
   tennis:'tennis lateral epicondyl', golfer:'golfer medial epicondyl', golfers:'golfer medial', nursemaid:'nursemaid radial head subluxation', frozen:'adhesive capsulitis frozen', carpal:'carpal',
 };
-export function norm(s) { return (s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+// British and American spellings are made the same by smartfind.js when it is loaded (haemorrhage = hemorrhage)
+export function norm(s) { s = (s || '').toLowerCase().replace(/[’']/g, ''); return window.SMARTFIND ? SMARTFIND.norm(s) : s.replace(/[^a-z0-9]+/g, ' ').trim(); }
 export function stem(w) {
   if (w.length <= 3) return w;
   return w.replace(/(ies)$/, 'y').replace(/(ing|ed|es|s)$/, '').replace(/(al|ic|e|y)$/, '') || w;
@@ -45,7 +46,12 @@ export function buildIndex(docs, fields) {
 }
 function expand(q) {
   const out = [];
-  for (const t of toks(q)) { const s = SYN[t]; if (s === '') continue; out.push(s ? {alts:[t], phrases:[toks(s)]} : {alts:[t]}); }
+  for (const t of toks(q)) { const s = SYN[t]; if (s === '') continue; const g = s ? {alts:[t], phrases:[toks(s)]} : {alts:[t]};
+    // shared medical synonyms and abbreviations (smartfind.js): single words become alternatives, longer ones phrases
+    const u = window.SMARTFIND && SMARTFIND.prep(t)[0];
+    // (added as exact phrases, so the typo matching below is not applied to them: "decompression" must not find "compression")
+    if (u) for (const a of u.alts.slice(0, 24)) { const w = toks(a); if (w.length && !(w.length === 1 && w[0].length < 3)) (g.phrases ||= []).push(w); }
+    out.push(g); }
   // two-word synonyms
   const n = norm(q);
   if (/foot drop/.test(n)) out.push({alts:['peroneal', 'fibular']});

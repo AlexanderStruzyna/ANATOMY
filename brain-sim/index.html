@@ -113,7 +113,7 @@ html body #cdeep .cdbox li,html body #cdeep .cdn{color:#e6ebf1!important}
 html body #cdeep .cdn{background:#1a2633!important;border-color:#3a4a5a!important}
 html body #cdeep h3{color:#6fd6bd!important}html body #cdeep .cdbox[data-box="bed"] h3,html body #cdeep .cdall summary,html body #cdeep .cdp{color:#f0b35a!important}
 html body #cdeep .note{color:#93a0ae!important}
-</style></head><body>
+</style><script src="../smartfind.js?v=7"></script></head><body>
 <div class="app">
 <section class="viewer">
  <div class="stage">
@@ -1424,7 +1424,7 @@ for(const m of G.dura.children)if(m.userData.name)meshEntry(m,'Dura, sinuses and
   XE.push({name:label,cat:kind==='art'?'Arteries':sinus?'Dura, sinuses and skull base':'Veins',info:kind==='art'?(es[0].reg?'Supplies: '+REG[es[0].rid].name.toLowerCase()+'.':es[0].willis?'Part of the circle of Willis.':''):VINFO(es[0]),c,r:Math.max(r,1),edge:true,base:kind==='art'&&/ICA|A1|ACom|PCom|P1|basilar|Basilar|vertebral|Vertebral|M1|SCA|AICA|PICA/.test(label),tg:()=>['e:'+label,edgesTarget(label,kind)]})}}
 const CATS=['Cortex: gyri and lobules','Cortex: lobes','Deep nuclei and white matter','Ventricles and CSF','Brainstem and cerebellum','Cranial nerves','Pituitary, pineal and landmarks','Dura, sinuses and skull base','Arteries','Veins'];
 function listX(q){q=(q||'').toLowerCase().trim();const words=q.split(/\s+/).filter(Boolean);let h='';const ali={cn:'',ica:'internal carotid',mca:'middle cerebral',aca:'anterior cerebral',pca:'posterior cerebral'};
- for(const cat of CATS){const it=XE.map((e,i)=>[e,i]).filter(([e])=>e.cat===cat&&words.every(w=>(e.name+' '+e.info).toLowerCase().includes(w)));if(!it.length)continue;it.sort((a,b)=>a[0].name.localeCompare(b[0].name));
+ for(const cat of CATS){const it=XE.map((e,i)=>[e,i]).filter(([e])=>e.cat===cat&&(!words.length||SMARTFIND.test(q,e.name+' '+e.info)));if(!it.length)continue;it.sort((a,b)=>words.length?SMARTFIND.score(q,b[0].info,b[0].name)-SMARTFIND.score(q,a[0].info,a[0].name)||a[0].name.localeCompare(b[0].name):a[0].name.localeCompare(b[0].name));
   h+=`<h3>${esc(cat)} (${it.length})</h3>`+it.map(([e,i])=>`<button class="xi" data-x="${i}">${esc(e.name.charAt(0).toUpperCase()+e.name.slice(1))}</button>`).join('')}
  $('#xlist').innerHTML=h||'<p class="note">Nothing matches.</p>';$$('#xlist .xi').forEach(b=>b.onclick=()=>selectX(+b.dataset.x))}
 let MPRP=V(0,-1.5,0);
@@ -1694,7 +1694,7 @@ const _selectX=selectX;selectX=function(i){_selectX(i);const e=XE[i];const k=e.t
  const fb=document.createElement('button');fb.className='vb';fb.id='fullv';fb.textContent='Full view';$('#views').appendChild(fb);fb.onclick=()=>{const a=$('.app');const on=!a.classList.contains('full');a.classList.toggle('full',on);fb.classList.toggle('on',on);fb.textContent=on?'Show panel':'Full view';try{if(on&&!document.fullscreenElement&&a.requestFullscreen)a.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}if(on)ORB.r=Math.min(ORB.r,27)};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('.app').classList.contains('full')){$('.app').classList.remove('full');fb.classList.remove('on');fb.textContent='Full view'}})}
 /* finder list as collapsible groups */
 listX=function(q){q=(q||'').toLowerCase().trim();const words=q.split(/\s+/).filter(Boolean);let h='';
- for(const cat of CATS){const it=XE.map((e,i)=>[e,i]).filter(([e])=>e.cat===cat&&words.every(w=>(e.name+' '+e.info).toLowerCase().includes(w)));if(!it.length)continue;it.sort((a,b)=>a[0].name.localeCompare(b[0].name));
+ for(const cat of CATS){const it=XE.map((e,i)=>[e,i]).filter(([e])=>e.cat===cat&&(!words.length||SMARTFIND.test(q,e.name+' '+e.info)));if(!it.length)continue;it.sort((a,b)=>words.length?SMARTFIND.score(q,b[0].info,b[0].name)-SMARTFIND.score(q,a[0].info,a[0].name)||a[0].name.localeCompare(b[0].name):a[0].name.localeCompare(b[0].name));
   h+=`<details ${words.length?'open':''}><summary>${esc(cat)} (${it.length})</summary>`+it.map(([e,i])=>`<button class="xi" data-x="${i}">${esc(e.name.charAt(0).toUpperCase()+e.name.slice(1))}</button>`).join('')+'</details>'}
  $('#xlist').innerHTML=h||'<p class="note">Nothing matches.</p>';$$('#xlist .xi').forEach(b=>b.onclick=()=>selectX(+b.dataset.x))};
 $('#xq').oninput=()=>listX($('#xq').value);listX('');
@@ -2852,9 +2852,8 @@ function gsIndex(){const it=[];for(const g in PRE)for(const p of PRE[g])it.push(
  if(SC){TOUR.steps.forEach((s,i)=>it.push({c:'Suggested view (this scenario)',n:s.t.replace(/^Suggested view: /,''),go:()=>sugOpen(i)}));$$('#ivs .iv').forEach(b=>it.push({c:'Treatment (this scenario)',n:b.textContent,x:b.dataset.i+' '+(TRN[b.dataset.i]||''),go:()=>{intervene(b.dataset.i);sugShowStage()}}))}
  XE.forEach((e,i)=>it.push({c:'Structure · '+e.cat,n:e.name.charAt(0).toUpperCase()+e.name.slice(1),x:e.info||'',go:()=>{const pane=$('#xq').closest('.pane');if(pane)showTab(pane.id.replace(/^p-/,''));selectX(i);sugShowStage()}}));
  if(typeof CNDEF!=='undefined'&&window.cnView)it.push({c:'View',n:'Cranial nerves and eyes',go:()=>{cnView(true);sugShowStage()}});return it}
-function gsRun(){const q=$('#gsq').value.toLowerCase().trim();const r=$('#gsr');if(!q){r.style.display='none';return}const w=q.split(/\s+/);const it=gsIndex();
- const sc=e=>{const n=e.n.toLowerCase(),c=e.c.toLowerCase(),x=(e.x||'').toLowerCase();if(!w.every(v=>n.includes(v)||c.includes(v)||x.includes(v)))return-1;let s=0;if(n.startsWith(q))s+=5;if(w.every(v=>n.includes(v)))s+=3;if(/^scenario/.test(c))s+=1;return s};
- const hits=it.map(e=>[e,sc(e)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).slice(0,40);
+function gsRun(){const q=$('#gsq').value.toLowerCase().trim();const r=$('#gsr');if(!q){r.style.display='none';return}const it=gsIndex();
+ const hits=SMARTFIND.rank(q,it,e=>e.c+' '+(e.x||''),e=>e.n).slice(0,40).map(e=>[e,0]);
  r.innerHTML=hits.length?hits.map(([e],i)=>`<button data-g="${i}"><small>${esc(e.c)}</small>${esc(e.n)}</button>`).join(''):'<div style="padding:10px 12px" class="note">Nothing found.</div>';r.style.display='block';
  r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=hits[+b.dataset.g][0];r.style.display='none';$('#gsq').blur();try{e.go()}catch(er){console.error(er)}})}
 $('#gsq').oninput=gsRun;$('#gsq').onfocus=gsRun;document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gs'))$('#gsr').style.display='none'});
@@ -4037,11 +4036,11 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="deep.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=1" defer></script>
-<script type="text/x-brainwait" src="../organparts.js?v=3" defer></script>
+<script type="text/x-brainwait" src="../organparts.js?v=6" defer></script>
 <script type="text/x-brainwait" src="qx.js?v=2" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=1" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=2" defer></script><script type="text/x-brainwait" src="../cellview.js?v=3" defer></script>
-<script type="text/x-brainwait" src="../examx.js?v=1" data-sim="brain-sim" data-name="Brain" data-banks="@brain" defer></script><script type="text/x-brainwait" src="../txfind.js?v=2" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=1" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=1" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../examx.js?v=1" data-sim="brain-sim" data-name="Brain" data-banks="@brain" defer></script><script type="text/x-brainwait" src="../txfind.js?v=9" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=8" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=1" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=3" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=1" defer></script>
@@ -4049,7 +4048,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cases2.js?v=2" defer></script>
 <script type="text/x-brainwait" src="cases3.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=1" defer></script>
-<script type="text/x-brainwait" src="symfind.js?v=2" defer></script>
+<script type="text/x-brainwait" src="symfind.js?v=9" defer></script>
 <script type="text/x-brainwait" src="evd.js?v=2" defer></script>
 <script type="text/x-brainwait" src="casebar.js?v=1" defer></script>
 <script type="text/x-brainwait" src="viewfav.js?v=3" data-sim="brain-sim" defer></script>
@@ -4061,7 +4060,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="../bodyctl.js?v=4" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="txclear.js?v=1" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=1" defer></script>
-<script type="text/x-brainwait" src="devinfo.js?v=2" defer></script>
+<script type="text/x-brainwait" src="devinfo.js?v=9" defer></script>
 <script type="text/x-brainwait" src="nt.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=1" defer></script>

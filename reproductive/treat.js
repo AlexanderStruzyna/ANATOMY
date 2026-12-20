@@ -126,7 +126,7 @@ export function initTreat(UI) {
       const run = () => {
         G.q = si.value; const q = si.value.trim().toLowerCase(); tr.innerHTML = '';
         if (!q) return;
-        const ks = Object.keys(TX).filter(k => (TX[k].n + ' ' + TX[k].cat + ' ' + k).toLowerCase().includes(q)).slice(0, 14);
+        const ks = (window.SMARTFIND ? SMARTFIND.rank(q, Object.keys(TX), k => TX[k].cat + ' ' + k + ' ' + (TX[k].why || ''), k => TX[k].n) : Object.keys(TX).filter(k => (TX[k].n + ' ' + TX[k].cat + ' ' + k).toLowerCase().includes(q))).slice(0, 14);
         if (!ks.length) { tr.innerHTML = '<span class="small">No treatment matches.</span>'; return; }
         for (const k of ks) { const b = h('button', {class:'btn sm', title:TX[k].cat}, esc(TX[k].n)); b.onclick = () => { G.q = ''; choose(k); }; tr.appendChild(b); }
       };
