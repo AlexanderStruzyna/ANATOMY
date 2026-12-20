@@ -1,20 +1,21 @@
-import * as C from './core.js?v=175';
+import * as C from './core.js?v=190';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=175';
-import {buildIndex, search, esc, highlight} from './search.js?v=175';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=175';
-import {INFO, infoFor} from './anatomy.js?v=175';
-import {describe, story, viewsFor} from './views.js?v=175';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=175';
-import {IMG, imgKey, imgFits} from './images.js?v=175';
-import {TXG} from './txguide.js?v=175';
-import {txPic} from './txpics.js?v=175';
-import {OIPIC} from './oipics.js?v=175';
+import * as FX from './fx.js?v=190';
+import {buildIndex, search, esc, highlight} from './search.js?v=190';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=190';
+import {MSKPT} from './mskpatients.js?v=190';
+import {INFO, infoFor} from './anatomy.js?v=190';
+import {describe, story, viewsFor} from './views.js?v=190';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=190';
+import {IMG, imgKey, imgFits} from './images.js?v=190';
+import {TXG} from './txguide.js?v=190';
+import {txPic} from './txpics.js?v=190';
+import {OIPIC} from './oipics.js?v=190';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=175';
+import {initBuilder} from './builder.js?v=190';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -25,7 +26,7 @@ function tab(id) { $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dat
 $$('.tab').forEach(b => b.onclick = () => tab(b.dataset.p));
 
 // ---------- search ----------
-const IX = buildIndex(SCENARIOS, [['t', 8], ['syn', 6], [d => REGION_NAMES[d.r], 3], [d => [TYPE_NAMES[d.k], ...(d.k2 || []).map(k => TYPE_NAMES[k])].join(' '), 3], ['sum', 2], [d => [d.mech, d.pres, d.exam, d.img, d.cls, d.mgmt, d.comp, d.pearl].join(' '), 0.6]]);
+const IX = buildIndex(SCENARIOS, [['t', 8], ['syn', 6], [d => REGION_NAMES[d.r], 3], [d => [TYPE_NAMES[d.k], ...(d.k2 || []).map(k => TYPE_NAMES[k])].join(' '), 3], ['sum', 2], [d => [d.mech, d.pres, d.exam, d.img, d.cls, d.mgmt, d.comp, d.pearl, ...(MSKPT[d.id] || [])].join(' '), 0.6]]);
 const fR = $('#fR'), fK = $('#fK'), fA = $('#fA');
 fR.innerHTML = '<option value="">All regions</option>' + Object.entries(REGION_NAMES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
 fK.innerHTML = '<option value="">All types</option>' + Object.entries(TYPE_NAMES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
@@ -127,6 +128,7 @@ function applyView(s, v, btn) {
 function sec(h, v) { if (!v) return ''; const items = Array.isArray(v) ? v : [v]; return `<h4>${esc(h)}</h4>` + (items.length > 1 ? '<ul>' + items.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(items[0])}</p>`); }
 function renderDetail(s) {
   $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
+   ${(() => { const p = MSKPT[s.id]; return p ? `<details class="ptbox" open><summary>🧑 The patient: <b>${esc(p[0])}</b></summary><p><b>What happened:</b> ${esc(p[1])}</p><p><b>History:</b> ${esc(p[2])}</p><p><b>In this patient:</b> ${esc(p[3])}</p></details>` : ''; })()}
    ${txFor(s).length ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to the treatments">🎯 Jump to treat</button>` : ''}
    <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recentre view</button>` : ''}</div>
    <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>
@@ -391,4 +393,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=175').then(() => import('./drag.js?v=175')).then(() => import('./resize.js?v=175')).then(() => import('./exam.js?v=175')).then(() => import('./quiz.js?v=175')).then(() => import('./bodymap.js?v=175')).then(() => import('./regions.js?v=175'));
+import('./explore.js?v=190').then(() => import('./drag.js?v=190')).then(() => import('./resize.js?v=190')).then(() => import('./exam.js?v=190')).then(() => import('./quiz.js?v=190')).then(() => import('./bodymap.js?v=190')).then(() => import('./regions.js?v=190'));
