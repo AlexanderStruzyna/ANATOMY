@@ -1,4 +1,4 @@
-// Every simulator's cases [id, name], built by tools/crosslink/build-index.js. Used by crosslink.js.
+// Every simulator's cases [id, name], built by tools/crosslink/build-index.js. Used by crosslink.js and the home page.
 window.CASEINDEX = {
 "brain-sim": [
 ["lm1","Left M1 occlusion"],
@@ -179,7 +179,7 @@ window.CASEINDEX = {
 ["shunt","Blocked VP shunt: headache, vomiting, drowsy"],
 ["ncse","Nonconvulsive status after a seizure: \"not waking up\""],
 ["mening","Meningococcal meningitis with a purple rash"],
-["listeria","Listeria meningitis in a 72-year-old on steroids"],
+["listeria","Listeria meningitis in a 72-year-old woman on steroids"],
 ["hie","Hypoxic brain injury after cardiac arrest"],
 ["sis","Second impact syndrome in a teenage player"],
 ["brmet","Breast cancer brain metastases presenting with a seizure"],
@@ -945,7 +945,24 @@ window.CASEINDEX = {
 ["trousseau","Clots that keep moving: Trousseau syndrome"],
 ["pwidfem","Swollen pulsatile groin after injecting: infected pseudoaneurysm"],
 ["splinf","Left upper abdominal pain in AF: splenic infarct"],
-["thrphleb","Fever with a red cord at an old cannula site: septic thrombophlebitis"]],
+["thrphleb","Fever with a red cord at an old cannula site: septic thrombophlebitis"],
+["postepi","Nosebleed that will not stop: posterior epistaxis"],
+["haemopt","Coughing up cups of blood: massive haemoptysis"],
+["pph","Heavy bleeding after birth: postpartum haemorrhage"],
+["rsh","Painful lump in the belly wall on anticoagulation: rectus sheath haematoma"],
+["spontrp","Back pain and shock on anticoagulation: spontaneous retroperitoneal bleed"],
+["cbt","Painless lump at the angle of the jaw: carotid body tumour"],
+["cweb","Stroke in a fit 38-year-old: carotid web"],
+["pcomm","Droopy eyelid with a big pupil: posterior communicating artery aneurysm"],
+["avm","Sudden headache and seizure at 26: ruptured brain AVM"],
+["bowhunter","Dizzy every time he turns his head: bow hunter's syndrome"],
+["ergot","Cold white legs after starting HIV treatment: ergotism"],
+["adventcyst","Calf claudication in a 40-year-old: adventitial cystic disease"],
+["ilendo","Leg goes weak when sprinting on the bike: iliac endofibrosis"],
+["avfthr","No buzz in the dialysis fistula: thrombosed AV fistula"],
+["bleedvv","Bleeding from a varicose vein at the ankle"],
+["zone2","Stab wound to the neck: carotid artery injury"],
+["wunderlich","Sudden flank pain and shock: bleeding kidney tumour (Wunderlich syndrome)"]],
 "digestive": [
 ["pud","Bleeding duodenal ulcer"],
 ["var","Variceal bleed in cirrhosis"],

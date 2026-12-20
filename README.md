@@ -1,8 +1,10 @@
 # Anatomy
 
-Interactive 3D study tools for critical care, neurology, cardiology and trauma.
+Interactive 3D anatomy, physiology and patient cases across every body system (11 simulators) for critical care, emergency, hospital and primary care medicine.
 
-- **Brain stroke simulator**: https://alexanderstruzyna.github.io/ANATOMY/brain-sim/ It is a single self-contained HTML file and runs fully offline in a desktop or mobile browser.
+The home page counts each simulator's cases and searches every case and structure in all of them (homefind.js, reading caseindex.js and findindex.js). After adding cases or parts anywhere, rebuild both with `python3 -m http.server 8765 & node tools/crosslink/build-index.js`.
+
+- **Brain simulator** (stroke, hemorrhage, trauma and herniation, infection, MS, dementia): https://alexanderstruzyna.github.io/ANATOMY/brain-sim/ It is a single self-contained HTML file and runs fully offline in a desktop or mobile browser.
 
 - **Musculoskeletal injury simulator**: https://alexanderstruzyna.github.io/ANATOMY/musculoskeletal/ Full-body bones, muscles, tendons and ligaments with 212 searchable injury and disease scenarios, real published images (NLM Open-i, Creative Commons, credited in the app) and a build-your-own tool.
 

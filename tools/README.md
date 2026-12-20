@@ -28,3 +28,16 @@ Root `smartfind.js` (copied into each sim folder; brain uses `../`) defines `win
 `SMARTFIND.rank(q, items, textOf, nameOf)` returns best matches first (`.partial`/`.fuzzy` when nothing matched exactly);
 `SMARTFIND.test(q, text)` is the drop-in for `text.toLowerCase().includes(q)`. After editing it, copy it into every sim
 folder. Add new synonyms as a `SYN` line (all words in a line mean the same thing) and keep hyper/hypo forms on separate lines.
+
+## Home page search and case counts (homefind.js)
+`index.html` loads `caseindex.js` (every simulator's cases) and, the first time someone types, `findindex.js` (every
+simulator's Anatomy and physiology topics and parts, and the names of the parts in its 3D model). `homefind.js` fills in
+the case counts and runs the search with smartfind.js. Rebuild both indexes after adding cases or parts:
+`python3 -m http.server 8765 & NODE_PATH=$(npm root -g) node tools/crosslink/build-index.js`. Links: a case opens with
+`?case=<id>` (skeletal `#<id>`); a structure with `?part=<topic>|<part>` or `?find=<3D part name>`, handled by root
+`deeplink.js` (loaded by every simulator).
+
+## Start here tour (guide.js)
+Root `guide.js` holds a tour per simulator (TOURS, keyed by folder); copy it into every simulator folder except the
+brain, which loads `../guide.js`. Tab names and order are the same everywhere: Explore, Cases, (Clinical), the
+simulator's own tabs, 🎯 Treat, Meds, Questions, About.

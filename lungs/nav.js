@@ -3,7 +3,7 @@
 // links; anywhere else it links to the hosted site.
 (() => {
   if (document.getElementById('simnav')) return;
-  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, herniation'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
+  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, trauma, infection'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
   const SITE = 'https://alexanderstruzyna.github.io/ANATOMY/';
   SIMS.push(['vascular', '🩸', 'Vessels', 'Arteries, veins, pulses, lines']);
   SIMS.push(['digestive', '🍽️', 'Digestive', 'GI tract, liver, pancreas']);
@@ -33,13 +33,13 @@
   const nav = document.createElement('nav'); nav.id = 'simnav'; nav.setAttribute('aria-label', 'Simulators');
   const cur = SIMS.find(s => s[0] === here);
   nav.innerHTML = `<button aria-expanded="false" aria-haspopup="true">${cur ? cur[1] + ' ' : ''}Simulators ▾</button><div class="m">` +
-    SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" data-d="${d}" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}${FAV.includes(d) ? ' <em class="fv" aria-label="favourite">★</em>' : ''}</b><small>${sub}</small></span></a>`).join('') +
+    SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" data-d="${d}" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}${FAV.includes(d) ? ' <em class="fv" aria-label="favorite">★</em>' : ''}</b><small>${sub}</small></span></a>`).join('') +
     `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Anatomy and physiology</b><small>Every part, layer and cell, plus how it all works</small></span></a>` +
     `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
     `<a class="pgm" href="${onPages ? (here ? '../' : './') : SITE}progress.html"><i>📈</i><span><b>My progress</b><small>Weak topics and spaced review across every simulator</small></span></a>` +
     (here ? `<a class="trm" href="#travel"><i>↕</i><span><b class="trmt">Hide travel bar</b><small>The up and down body slider on the side of the 3D view</small></span></a>` : '') +
     `<a class="home" href="${onPages ? (here ? '../' : './') : SITE}"><i>🏠</i><span><b>All simulators</b></span></a>` +
-    `<a class="orgm" href="${onPages ? (here ? '../' : './') : SITE}#organize"><i>☆</i><span><b>Favourites and order</b><small>Star and reorder simulators on the home page</small></span></a></div>`;
+    `<a class="orgm" href="${onPages ? (here ? '../' : './') : SITE}#organize"><i>☆</i><span><b>Favorites and order</b><small>Star and reorder simulators on the home page</small></span></a></div>`;
   const btn = nav.querySelector('button');
   // ↕ travel bar (shared bodyctl rail, MSK and digestive body maps, kidney rail, reproductive travel bar): hide or show it in every simulator, remembered
   const trMem = {}; const trGet = () => { try { const v = localStorage.getItem('simTravelHidden'); if (v != null) return v === '1'; } catch (e) {} return !!trMem.h; };
@@ -58,7 +58,7 @@
   const soApply = () => { const o = soRd('simOrder'), f = soRd('simFavs'); soO.splice(0, soO.length, ...o); FAV.splice(0, FAV.length, ...f);
     const m = nav.querySelector('.m'), as = [...m.querySelectorAll('a[data-d]')].sort((a, b) => soKey(a.dataset.d) - soKey(b.dataset.d));
     const first = m.querySelector('a:not([data-d])'); as.forEach(a => { m.insertBefore(a, first); const b = a.querySelector('b'), fv = b.querySelector('.fv');
-      if (FAV.includes(a.dataset.d) && !fv) b.insertAdjacentHTML('beforeend', ' <em class="fv" aria-label="favourite">★</em>'); else if (!FAV.includes(a.dataset.d) && fv) fv.remove(); }); };
+      if (FAV.includes(a.dataset.d) && !fv) b.insertAdjacentHTML('beforeend', ' <em class="fv" aria-label="favorite">★</em>'); else if (!FAV.includes(a.dataset.d) && fv) fv.remove(); }); };
   btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('on'); btn.setAttribute('aria-expanded', o); if (o) soApply(); };
   document.addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('on'); });

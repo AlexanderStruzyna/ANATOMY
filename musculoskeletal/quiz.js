@@ -176,7 +176,7 @@ function renderSetup() {
   const tot = st.tot || {};
   const hist = Object.keys(TRACKS).filter(t => tot[t]?.n).map(t => `<span class="qz-pill">${esc(TRACKS[t])}: ${Math.round(100 * tot[t].ok / tot[t].n)}% of ${tot[t].n}</span>`).join('');
   pane.innerHTML = `<div class="qz">
-    <h2 style="margin:0 0 4px">Quiz</h2>
+    <h2 style="margin:0 0 4px">Questions</h2>
     <p class="note" style="margin:0 0 10px">${all.length.toLocaleString()} questions for medical school anatomy, pathophysiology, bedside care and acute care review, built from the ${SCENARIOS.length} injury scenarios, the 3D muscle, nerve, vessel and ligament cards, and a core bank. Every answer has a rationale.</p>
     <div class="sec">Tracks</div><div class="qz-chips">${Object.entries(TRACKS).map(([k, v]) => `<button class="btn" data-qt="${k}" aria-pressed="${Z.tracks.has(k)}">${esc(v)}</button>`).join('')}</div>
     <div class="sec">Body region</div><select id="qzReg" class="qz-sel"><option value="">All regions</option>${Object.entries(REGION_NAMES).map(([k, v]) => `<option value="${k}"${Z.region === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
@@ -265,7 +265,7 @@ export function show(link) {
 function mount() {
   if ($('#pQ')) return;
   const tabs = document.querySelector('.tabs'), aside = tabs?.parentElement; if (!tabs) return;
-  const b = document.createElement('button'); b.className = 'tab'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.dataset.p = 'pQ'; b.textContent = 'Quiz';
+  const b = document.createElement('button'); b.className = 'tab'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.dataset.p = 'pQ'; b.textContent = 'Questions';
   tabs.appendChild(b);
   pane = document.createElement('div'); pane.className = 'pane'; pane.id = 'pQ'; aside.appendChild(pane);
   const st = document.createElement('style');

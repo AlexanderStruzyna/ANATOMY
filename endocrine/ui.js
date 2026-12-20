@@ -826,7 +826,7 @@ for (const el of [document.querySelector('aside'), ...$$('.pop')]) { if (!el) co
 
 function buildQuiz() {
   const host = $('#p-quiz'); const all = [...QB, ...genQs()]; const topics = [...new Set(all.map(q => q.t))];
-  host.innerHTML = `<h2>Review questions</h2><p class="small">${all.length} exam-style questions with explanations, scored by topic. Missed questions can be retried.</p>
+  host.innerHTML = `<h2>Questions</h2><p class="small">${all.length} exam-style questions with explanations, scored by topic. Missed questions can be retried.</p>
     <select id="qt" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>
     <div class="seg"><button class="btn" data-n="10">10 questions</button><button class="btn" data-n="25">25</button><button class="btn" data-n="999">All</button></div><div id="qbox"></div>`;
   for (const b of host.querySelectorAll('[data-n]')) b.onclick = () => { const t = $('#qt').value; startQuiz(all.filter(q => !t || q.t === t), +b.dataset.n); };
