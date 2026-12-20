@@ -1,5 +1,5 @@
 // Shared "Search cases" box for the ANATOMY simulators.
-// Include with <script src="casefind.js?v=46" data-sel="#csel,#caseList" defer></script>.
+// Include with <script src="casefind.js?v=47" data-sel="#csel,#caseList" defer></script>.
 // Each element matching data-sel is a case picker: either a <select> of cases or a box of case buttons (data-items picks
 // which buttons; default "button"). A search box goes just above it. Typing lists the matching cases by name, group and
 // summary (forgiving: typos, partial words, synonyms and shorthands such as "mi", "sah", "dka", via smartfind.js); tapping a result picks that case exactly as if its own
