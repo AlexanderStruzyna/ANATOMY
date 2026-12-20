@@ -349,7 +349,47 @@
     };
     draw(0); return BC[k] = {canvas: c, draw};
   }
+  // device best views in the main 3D models: while a device is framed, its parts get real materials
+  // (polished steel for needles, wires, stents and leads; glossy translucent polyurethane or silicone for tubes,
+  // catheters and balloons, with a clear-coat sheen) and come back unchanged on exit or when Simple is chosen.
+  // A part is a device part when it (or a parent) has userData.dev or userData.cat === 'dev'.
+  const METAL = /needle|wire|stent|lead|electrode|clip|coil|trocar|screw|pin|plate|rod|spring|staple|probe tip|blade|stylet|introducer/i;
+  function isDev(o) { for (let p = o; p; p = p.parent) { const u = p.userData || {}; if (u.dev != null || u.cat === 'dev') return true; } return false; }
+  function devName(o) { for (let p = o; p; p = p.parent) { const u = p.userData || {}; const n = u.name || u.info?.n || (typeof u.dev === 'string' ? u.dev : '') || p.name; if (n) return String(n); } return ''; }
+  function devReal() {
+    let saved = null, scene = null, THREE = null, off = null;
+    const apply = () => {
+      restore(true); if (!real || !scene) return; saved = new Map();
+      scene.traverse(o => {
+        if (!o.isMesh || !o.material || Array.isArray(o.material) || !isDev(o)) return;
+        const m = o.material;
+        // blood flow beads become real red cells (biconcave discs) that tumble as they travel
+        if (m.isMeshBasicMaterial && o.geometry?.type === 'SphereGeometry' && m.color && m.color.r > .45 && m.color.g < .3 && m.color.b < .35) {
+          const r = o.geometry.parameters.radius || .1, B = blood3(THREE), n = B.mRbc(m.color.getHex()); n.transparent = m.transparent; n.opacity = m.opacity; n.depthTest = m.depthTest; n.depthWrite = m.depthWrite;
+          n.userData = {alOrig: m, alGeo: o.geometry, alObr: o.onBeforeRender}; const g = B.rbc.clone(); g.scale(r / .15 * 1.3, r / .15 * 1.3, r / .15 * 1.3);
+          const ph = Math.random() * 6.28; o.onBeforeRender = function (...a) { const t = performance.now() / 1000; this.rotation.set(ph + t * 1.3, t * .7, ph); n.userData.alObr && n.userData.alObr.apply(this, a); };
+          saved.set(o, m); o.geometry = g; o.material = n; return;
+        }
+        if (m.isMeshBasicMaterial || m.isShaderMaterial || m.isLineBasicMaterial || m.isPointsMaterial) return;   // glows, highlights and labels stay as they are
+        const metal = METAL.test(devName(o)) || (m.metalness > .5);
+        const n = new THREE.MeshPhysicalMaterial({color: m.color ? m.color.clone() : 0xffffff, map: m.map || null, transparent: m.transparent, opacity: m.opacity, side: m.side,
+          depthTest: m.depthTest, depthWrite: m.depthWrite, emissive: m.emissive ? m.emissive.clone() : 0x000000, emissiveIntensity: m.emissiveIntensity ?? 1,
+          metalness: metal ? 1 : 0, roughness: metal ? .16 : Math.min(m.roughness ?? .4, .26), clearcoat: metal ? .5 : 1, clearcoatRoughness: metal ? .12 : .08,
+          sheen: metal ? 0 : .35, sheenColor: new THREE.Color(0xffffff), envMapIntensity: metal ? 1.4 : 1.1, specularIntensity: 1});
+        if (metal && m.color) n.color.lerp(new THREE.Color(0xe8edf2), .5);
+        if (!metal && m.transparent && m.opacity < 1) n.opacity = Math.max(.55, m.opacity * .9);   // frosted plastic shows what flows inside
+        if (m.clippingPlanes) n.clippingPlanes = m.clippingPlanes;   // a part with its own shader hooks keeps its own material
+        if (m.onBeforeCompile && String(m.onBeforeCompile) !== String(THREE.Material.prototype.onBeforeCompile)) { n.dispose(); return; }
+        n.userData = {...m.userData, alOrig: m}; saved.set(o, m); o.material = n;
+      });
+    };
+    function restore(keep) { if (saved) for (const [o, m] of saved) { const u = o.material?.userData; if (u?.alOrig === m) { if (u.alGeo) { o.geometry.dispose(); o.geometry = u.alGeo; o.onBeforeRender = u.alObr || THREE.Object3D.prototype.onBeforeRender; } o.material.dispose(); o.material = m; } } saved = null; if (!keep) { off && off(); off = null; } }
+    return {
+      start(sc, T) { scene = sc; THREE = T; apply(); if (!off) off = window.AnimLook.on(apply); },
+      refresh: apply, stop() { restore(false); scene = null; }
+    };
+  }
   const VESSEL = /arter|vein|vena|aorta|cava|jugular|carotid|femoral|subclavian|iliac|brachial|radial a|ulnar a|basilic|cephalic|sinus|vessel|axillary|portal|splenic|renal a|renal v|saphenous|popliteal|epigastric|uterine a|ovarian v|plexus/i;
 
-  window.AnimLook = {env3, blood3, bloodCanvas, VESSEL,real: () => real, set, toggle: () => set(!real), on: f => (fns.add(f), () => fns.delete(f)), button, tex, kinds: Object.keys(MAKE)};
+  window.AnimLook = {devReal, isDev, env3, blood3, bloodCanvas, VESSEL,real: () => real, set, toggle: () => set(!real), on: f => (fns.add(f), () => fns.delete(f)), button, tex, kinds: Object.keys(MAKE)};
 })();

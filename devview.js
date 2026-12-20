@@ -83,8 +83,12 @@
         else if (a === 'cut') window.__cut?.open(spec.key);
         else if (a[0] === 'x') spec.extra[+a.slice(1)]?.fn?.(); };
       if (!raf) raf = requestAnimationFrame(draw);
+      // realistic look: steel and glossy plastic device parts while framed (shared switch in animlook.js)
+      const X = window.__X3D; if (window.AnimLook && X && X.scene) { rl = rl || window.AnimLook.devReal(); setTimeout(() => cur && rl.start(X.scene, X.THREE || T), 80); }
     }
+    let rl = null;
     function exit(quiet) {
+      rl && rl.stop();
       if (!cur) return; const c = cur; cur = null; cap.classList.remove('on'); cap.onclick = null; lab.innerHTML = ''; lab.dataset.k = ''; document.body.classList.remove('dvbest');
       if (raf) cancelAnimationFrame(raf); raf = 0; c.onExit?.(quiet); o.onSlow?.(false);
     }

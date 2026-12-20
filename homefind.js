@@ -64,7 +64,7 @@
   function loadFind(then) {
     if (window.FINDINDEX) return then();
     if (loading) return; loading = true;
-    const sc = document.createElement('script'); sc.src = 'findindex.js?v=213'; sc.onload = () => { loading = false; then(); }; sc.onerror = () => { loading = false; };
+    const sc = document.createElement('script'); sc.src = 'findindex.js?v=214'; sc.onload = () => { loading = false; then(); }; sc.onerror = () => { loading = false; };
     document.head.appendChild(sc);
   }
 

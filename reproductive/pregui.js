@@ -1,7 +1,7 @@
 // Cycle & pregnancy tab extras: mother's position (aortocaval compression), blood-flow view, and the body changes of
 // pregnancy at the chosen week, each with a button that shows the change on the model.
-import * as C from './core.js?v=213';
-import {POS, setPos, setFlow, physio, pregVitals, compression} from './preg2.js?v=213';
+import * as C from './core.js?v=214';
+import {POS, setPos, setFlow, physio, pregVitals, compression} from './preg2.js?v=214';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const NORMAL = {hr:78, sbp:118, dbp:72, spo2:98, rr:16, t:37.0};
