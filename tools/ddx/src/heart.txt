@@ -50,7 +50,7 @@
 
 ## hypovol | Hypovolemic (hemorrhagic) shock
 @ heart: hypovol
-@ vascular: hypo pelvic
+@ vascular: hypo
 - Septic shock | Fever, warm skin early, source of infection, hemoglobin stable.
 - Cardiogenic shock | Raised JVP, pulmonary edema, poor LV on echo.
 - !Tension pneumothorax or tamponade | Raised neck veins, absent breath sounds or muffled heart sounds in trauma.

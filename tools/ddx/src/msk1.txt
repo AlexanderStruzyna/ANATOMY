@@ -1,0 +1,176 @@
+# Skeletal and muscle differentials, part 1: shoulder, arm, elbow, wrist and hand. US English.
+
+## clavicle | Clavicle fracture or AC joint separation
+@ musculoskeletal: clavicle-midshaft ac-separation
+- AC joint separation | Tender over the AC joint with a step; clavicle shaft intact on X-ray.
+- Clavicle fracture | Tender and deformed along the shaft; check skin tenting (open risk) and the neurovascular status of the arm.
+- !Posterior sternoclavicular dislocation | Medial clavicle pushed backward with hoarseness, dysphagia or arm swelling: CT and urgent reduction.
+- Proximal humerus fracture | Pain lower, at the shoulder itself.
+- !Pneumothorax | Breathlessness after a fall onto the shoulder; chest film.
+= X-ray (with a zanca or weight-free view for AC joint); most midshaft fractures heal in a sling, displaced or shortened ones may need fixation.
+
+## shoulder-disl | Shoulder dislocation
+@ musculoskeletal: shoulder-anterior shoulder-posterior
+- Proximal humerus fracture | Bony crepitus, fracture on X-ray; reducing a fracture-dislocation can displace it.
+- Posterior dislocation | Arm held internally rotated, cannot externally rotate, after a seizure or electric shock; "light bulb" sign on AP film and easily missed without an axillary view.
+- AC separation | Step at the top of the shoulder, humeral head in place.
+- Rotator cuff tear | Over 40 with weakness after reduction.
+- !Axillary nerve or artery injury | Numb "regimental badge" patch, weak deltoid; check before and after reduction.
+= Loss of the rounded shoulder contour and X-ray (AP plus axillary or Y view) showing the head out of the glenoid.
+
+## cuff | Rotator cuff tear and tendinopathy
+@ musculoskeletal: rotator-cuff-tear impingement calcific-tendinitis wheelchair-shoulder slap
+- Adhesive capsulitis | Loss of passive external rotation too; cuff problems keep passive range.
+- C5 radiculopathy | Neck pain, reflex change, numbness.
+- Glenohumeral osteoarthritis | Crepitus, loss of both active and passive motion, joint space narrowing.
+- Calcific tendinitis | Very severe acute pain with calcium deposit on X-ray.
+- SLAP or biceps pathology | Deep pain with overhead throwing, clicking, positive O'Brien test.
+- Referred pain | Gallbladder, diaphragm, heart (left), Pancoast tumor.
+= Painful arc and weakness on specific testing (empty can, external rotation lag), confirmed on ultrasound or MRI.
+
+## frozen | Adhesive capsulitis (frozen shoulder)
+@ musculoskeletal: frozen-shoulder gh-oa
+- Rotator cuff tear | Passive range preserved.
+- Glenohumeral osteoarthritis | X-ray shows joint space loss and osteophytes.
+- !Posterior dislocation | Fixed internal rotation after a seizure; missed on AP film.
+- Calcific tendinitis | Calcium on X-ray.
+= Painful loss of active and passive motion (external rotation most) with a normal X-ray, often in diabetes or thyroid disease.
+
+## humerus | Proximal humerus, humeral shaft and distal humerus fractures
+@ musculoskeletal: proximal-humerus humeral-shaft distal-humerus-elderly
+- Shoulder dislocation | Empty glenoid.
+- Pathological fracture | Minimal trauma, lytic lesion: myeloma or metastasis.
+- Radial nerve palsy | Wrist drop with shaft fractures (spiral groove); most recover.
+- Elbow dislocation | Joint alignment lost but bones intact.
+= X-ray in two planes; check the axillary nerve (proximal) and radial nerve (shaft) before and after treatment.
+
+## elbow-disl | Elbow dislocation and the terrible triad
+@ musculoskeletal: terrible-triad elbow-posterior
+- Elbow dislocation | Olecranon prominent; can be combined with radial head and coronoid fractures (terrible triad: unstable).
+- Supracondylar fracture | Child, fall onto an outstretched hand, posterior fat pad sign.
+- Radial head fracture | Pain on rotation, tender over the radial head.
+- Monteggia lesion | Ulna fracture with dislocated radial head.
+= X-ray: the radiocapitellar line must pass through the capitellum in every view; check the brachial artery and median, radial and ulnar nerves.
+
+## nursemaid | Nursemaid elbow (radial head subluxation)
+@ musculoskeletal: nursemaid
+- Supracondylar fracture | Swelling, bruising, fall rather than a pull; X-ray.
+- Clavicle fracture | Tender clavicle.
+- !Nonaccidental injury | Story does not fit the injury, other bruises.
+- Septic arthritis | Fever, swollen hot joint.
+= Toddler pulled by the hand, holds the arm still and pronated with no swelling; reduction by hyperpronation or supination-flexion brings back use within minutes.
+
+## elbow-frac | Radial head and olecranon fractures
+@ musculoskeletal: radial-head olecranon
+- Elbow dislocation | Gross deformity.
+- Olecranon bursitis | Swelling without bony tenderness or loss of extension.
+- Triceps rupture | Gap above the olecranon, flake avulsion.
+- Essex-Lopresti injury | Radial head fracture with wrist pain: interosseous membrane and DRUJ injured.
+= Tender bone with a positive fat pad sign or fracture line on X-ray; olecranon fractures lose active extension.
+
+## forearm | Forearm fractures (Monteggia, Galeazzi, both bones, pediatric)
+@ musculoskeletal: monteggia galeazzi forearm-both-bone buckle greenstick salter-harris
+- Monteggia | Proximal ulna fracture with radial head dislocation; posterior interosseous nerve at risk.
+- Galeazzi | Distal radius shaft fracture with DRUJ dislocation.
+- Isolated shaft fracture | Image the elbow and wrist in every forearm fracture.
+- Buckle (torus) fracture | Stable bulge of one cortex in a child; a splint is enough.
+- Greenstick fracture | One cortex broken, the other bent.
+- Salter-Harris injury | Through the growth plate; type II is most common.
+= X-ray of the whole forearm including elbow and wrist.
+
+## dist-radius | Distal radius fracture
+@ musculoskeletal: colles smith
+- Scaphoid fracture | Snuffbox tenderness; easily missed.
+- Wrist sprain | No fracture on X-ray.
+- !Acute carpal tunnel syndrome | Increasing median numbness after the fracture: urgent decompression.
+- Perilunate dislocation | Malalignment of carpals.
+- Osteoporosis | Fragility fracture over 50: test bone density.
+= X-ray: Colles fragment tilted dorsally (dinner fork), Smith tilted volarly.
+
+## scaphoid | Scaphoid fracture
+@ musculoskeletal: scaphoid hamate-hook
+- Wrist sprain | Diagnosis of exclusion after a normal MRI.
+- Scapholunate ligament tear | Gap between scaphoid and lunate (Terry Thomas sign).
+- Distal radius fracture | Tender radius.
+- Hook of hamate fracture | Ulnar palm pain in golfers and batters; CT.
+- De Quervain tenosynovitis | Gradual, no trauma, Finkelstein positive.
+= Snuffbox, scaphoid tubercle and axial compression tenderness; X-ray often normal early, so splint and use MRI or CT. Risk of avascular necrosis of the proximal pole.
+
+## carpal-inst | Carpal ligament injuries and avascular necrosis
+@ musculoskeletal: scapholunate lunate-dislocation tfcc kienbock
+- Scapholunate tear | Gap over 3 mm on clenched fist view.
+- Perilunate dislocation | Lunate tipped (spilled teacup); acute carpal tunnel risk.
+- TFCC tear | Ulnar-sided pain with rotation, fovea sign.
+- Kienböck disease | Lunate sclerosis and collapse, ulnar negative variance.
+- Ganglion | Visible lump.
+= X-ray views and MRI; perilunate dislocations need urgent reduction.
+
+## hand-frac | Hand fractures and ligament injuries
+@ musculoskeletal: boxers bennett gamekeeper mallet jersey-finger pip-dislocation turf-toe
+- Boxer fracture | Fifth metacarpal neck; check rotation and look for a fight bite.
+- Bennett fracture | Intra-articular thumb base fracture, unstable.
+- Skier thumb | UCL tear at the thumb MCP; a Stener lesion needs surgery.
+- Mallet finger | Cannot extend the fingertip; splint in extension for 6 weeks.
+- Jersey finger | Cannot flex the fingertip (FDP avulsion, ring finger); needs repair within days.
+- PIP dislocation | Volar plate injury.
+= Targeted exam of each tendon and ligament with X-ray.
+
+## fight-bite | Fight bite and hand infection
+@ musculoskeletal: fight-bite flexor-tenosynovitis felon injection-injury
+- Clean laceration | No contact with teeth; still assume a fight bite over a knuckle.
+- Pyogenic flexor tenosynovitis | Kanavel signs (flexed posture, fusiform swelling, pain on passive extension, tenderness along the sheath): urgent washout.
+- Felon or paronychia | Infection of the fingertip pulp or nail fold.
+- High-pressure injection injury | Tiny wound, devastating damage: always surgical exploration.
+- Gout or pseudogout | No wound, crystals.
+= History and exam; X-ray for tooth fragments, antibiotics (amoxicillin-clavulanate) and surgical washout when a joint or sheath is involved.
+
+## tendinopathy-arm | Tendinopathy and tenosynovitis of the arm and hand
+@ musculoskeletal: de-quervain trigger-finger lateral-epicondylitis medial-epicondylitis little-league-elbow cmc-oa
+- De Quervain | Radial wrist pain, positive Finkelstein.
+- Thumb CMC osteoarthritis | Grind test positive, X-ray changes.
+- Trigger finger | Catching and locking, nodule at the A1 pulley.
+- Lateral epicondylitis | Pain on resisted wrist extension.
+- Radial tunnel syndrome | Pain 4 to 5 cm below the epicondyle.
+- Medial epicondyle apophysitis | Throwing child, open growth plate.
+= Clinical exam; ultrasound when unclear.
+
+## bursitis-arm | Olecranon bursitis
+@ musculoskeletal: olecranon-bursitis
+- Septic bursitis | Warm, red, fever; aspirate for Gram stain, crystals and culture.
+- Gout | Crystals in aspirate.
+- Olecranon fracture | Bony tenderness, X-ray.
+= Swollen bursa behind the elbow; aspiration separates infection, gout and simple bursitis.
+
+## tendon-rupture-arm | Tendon ruptures of the arm and chest
+@ musculoskeletal: biceps-long-head distal-biceps triceps-rupture pec-major
+- Long head biceps rupture | Popeye bulge, little loss of strength.
+- Distal biceps rupture | Positive hook test, weak supination; needs repair within weeks.
+- Triceps rupture | Gap above the olecranon, weak extension.
+- Pec major rupture | Bruising in the axilla, loss of the anterior axillary fold.
+- Muscle strain | No gap, strength preserved.
+= Exam and ultrasound or MRI.
+
+## scapula | Scapula fracture and sternoclavicular dislocation
+@ musculoskeletal: scapula-body sc-dislocation
+- !Associated chest injuries | Scapula fractures mean high energy: rib fractures, pneumothorax, pulmonary contusion, aortic injury.
+- Rib fracture | Tender rib.
+- Posterior SC dislocation | Airway or vessel compression; CT.
+= CT showing the fracture and the associated injuries.
+
+## neurovasc-arm | Thoracic outlet syndrome
+@ musculoskeletal: thoracic-outlet
+- C8 radiculopathy | Neck pain with dermatomal numbness and a disc on MRI; not provoked by raising the arm.
+- Ulnar neuropathy at the elbow | Tinel at the cubital tunnel, slowing across the elbow on nerve studies.
+- !Pancoast tumor | Smoker with Horner syndrome and an apical mass.
+- Subclavian vein thrombosis (venous TOS) | Swollen, blue arm after repetitive overhead work.
+- Subclavian artery stenosis or aneurysm (arterial TOS) | Cold, pale hand, emboli to the fingers.
+= Symptoms with arm elevation, cervical rib on X-ray, nerve studies or vascular imaging.
+
+## hand-chronic | Chronic hand conditions
+@ musculoskeletal: dupuytren ganglion ra-hand psoriatic-dactylitis
+- Dupuytren contracture | Palmar cords, painless.
+- Ganglion | Transilluminates.
+- Rheumatoid arthritis | Symmetric MCP and PIP swelling, ulnar deviation, positive anti-CCP.
+- Psoriatic arthritis | Dactylitis, DIP joints, nail pitting.
+- Osteoarthritis | Heberden and Bouchard nodes.
+= Clinical exam with serology and X-ray.
