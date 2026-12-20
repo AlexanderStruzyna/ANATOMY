@@ -1,10 +1,10 @@
 // Treat tab: pick a case and a level, then manage the patient while the circulation responds.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=180';
-import {TX, TX_CATS} from './tx.js?v=180';
-import {CASES, caseById} from './cases.js?v=180';
-import {DEV} from './devices.js?v=180';
+import * as C from './core.js?v=214';
+import {TX, TX_CATS} from './tx.js?v=214';
+import {CASES, caseById} from './cases.js?v=214';
+import {DEV} from './devices.js?v=214';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -21,8 +21,8 @@ const LV = {easy:{n:'Easy', decay:0, harm:10, hintCost:0}, medium:{n:'Medium', d
 // surprise complications in Extreme: when = after which treatment, fix = treatments that solve it
 const EVENTS = [
   {after:['embolect', 'bypass', 'cdt', 'fasciotomy'], msg:'Reperfusion: potassium 6.9 and peaked T waves after the limb was opened up.', fix:['calcium'], vit:{hr:46, sbp:92}},
-  {after:['heparin', 'tpa', 'cdt', 'argatroban'], msg:'The access site is oozing and a groin haematoma is growing.', fix:['pressure', 'reverse'], vit:{hr:118, sbp:92}},
-  {after:['blood'], msg:'Ionised calcium 0.8 after several units of blood; the BP is sagging.', fix:['calcium'], vit:{sbp:84}},
+  {after:['heparin', 'tpa', 'cdt', 'argatroban'], msg:'The access site is oozing and a groin hematoma is growing.', fix:['pressure', 'reverse'], vit:{hr:118, sbp:92}},
+  {after:['blood'], msg:'Ionized calcium 0.8 after several units of blood; the BP is sagging.', fix:['calcium'], vit:{sbp:84}},
   {after:['abc', 'fluids', 'blood'], msg:'BP falling again: MAP 58.', fix:['fluids', 'blood', 'norepi'], vit:{sbp:80, dbp:44}, need:c => c.v.sbp < 100},
   {after:['tpa'], msg:'New headache and a drop in GCS after lysis.', fix:['ctHead'], vit:{sbp:190}},
   {after:['vasodil', 'esmolol'], msg:'Overshoot: BP 82/48 and the patient is dizzy.', fix:['fluidsmall', 'legs'], vit:{sbp:82, dbp:48}},
@@ -160,7 +160,7 @@ export function initTreat(UI) {
   }
   function end(win, quit) {
     G.over = true; G.win = win; stop();
-    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilised in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'});
+    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilized in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'});
     if (!win && !quit) { S.arrest = true; } else S.arrest = false;
     applyVitals(); renderGame();
   }

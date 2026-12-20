@@ -150,7 +150,7 @@ window.RIMGDATA = {
   },
   "gbm": {
    "src": "img/rad/gbm.jpg",
-   "cap": "Glioblastoma: an irregular ring-enhancing frontal mass with a necrotic centre and surrounding edema.",
+   "cap": "Glioblastoma: an irregular ring-enhancing frontal mass with a necrotic center and surrounding edema.",
    "mod": "MRI",
    "credit": "Richard SA et al., Neurology international 2018, CC BY",
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5937221"
@@ -220,7 +220,7 @@ window.RIMGDATA = {
   },
   "tcd_norm": {
    "src": "img/rad/tcd_norm.jpg",
-   "cap": "Normal transcranial Doppler of the right MCA: colour Doppler above, spectral waveform below (mean about 100 cm/s here, PI 1.35).",
+   "cap": "Normal transcranial Doppler of the right MCA: color Doppler above, spectral waveform below (mean about 100 cm/s here, PI 1.35).",
    "mod": "TCD",
    "credit": "Naqvi J et al., International journal of vascular medicine 2013, CC BY",
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3876587"

@@ -1,14 +1,14 @@
 // Skeletal close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture healing: haematoma to remodelled bone', zout: null, zin: 'bone-remodel',
+S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture healing: hematoma to remodelled bone', zout: null, zin: 'bone-remodel',
   kw: /fracture|break|callus|union|nonunion|orif|cast|splint|reduction|fixation|bone heal|broken/i,
   steps: [
-    {t: 'The break (day 0)', d: 'A long bone shaft (diaphysis) breaks. The vessels in the bone, marrow and <b>periosteum</b> tear and bleed into the gap, forming a <b>fracture haematoma</b>. Bone at the edges dies back a little because it lost its blood supply.'},
+    {t: 'The break (day 0)', d: 'A long bone shaft (diaphysis) breaks. The vessels in the bone, marrow and <b>periosteum</b> tear and bleed into the gap, forming a <b>fracture hematoma</b>. Bone at the edges dies back a little because it lost its blood supply.'},
     {t: 'Inflammation (days 1–7)', d: 'Platelets and immune cells release growth factors (PDGF, TGF-β, BMPs). New capillaries grow in and stem cells from the periosteum and marrow are recruited. This phase is why NSAIDs in high doses can slow healing.'},
     {t: 'Soft callus (weeks 1–3)', d: 'Stem cells become <b>chondrocytes</b> and fibroblasts that bridge the gap with cartilage and fibrous tissue. The bone is "sticky" but not yet strong, so it still needs protecting.'},
     {t: 'Hard callus (weeks 3–12)', d: 'Osteoblasts lay down woven bone and the cartilage calcifies and is replaced (like growth-plate ossification). The callus is visible on X-ray and the fracture is clinically united.'},
-    {t: 'Remodelling (months to years)', d: '<b>Osteoclasts</b> carve away excess callus and osteoblasts lay down organised lamellar bone along the lines of stress (Wolff\'s law). The marrow cavity reopens.'}],
+    {t: 'Remodelling (months to years)', d: '<b>Osteoclasts</b> carve away excess callus and osteoblasts lay down organized lamellar bone along the lines of stress (Wolff\'s law). The marrow cavity reopens.'}],
   tx: {on: 'Reduce and fix the fracture', d: 'Reduction lines the ends up; a cast, splint, nail or plate holds them still. With rigid fixation (compression plate) bone heals directly with little callus; with relative stability (cast, nail) it heals through the callus shown here. Smoking, diabetes, poor blood supply and movement at the gap delay union.', at: 0},
   draw(G) { const {ctx} = G; G.bg('#16120e', '#060504');
     const inf = G.on(1), soft = G.on(2), hard = G.on(3), rem = G.on(4), red = G.tx;
@@ -20,7 +20,7 @@ S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture he
     ctx.strokeStyle = '#c8a070'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, cy - 94); ctx.lineTo(1000, cy - 94 + off * .5); ctx.stroke(); G.label(800, cy - 92 + off * .5, 'Periosteum', 830, 120, {fs: 13});
     // haematoma
     const hm = 1 - soft * .9; ctx.fillStyle = G.rgba('#6a0a14', .9 * hm); G.blobPath(500, cy + off / 2, 90, 140, 1, .1); ctx.fill();
-    if (hm > .3) { G.swarm(20, 3, 430, cy - 110, 140, 230, (x, y, i) => G.rbc(x, y, 9, i, '#c02030', hm)); G.label(500, cy - 120, 'Fracture haematoma', 500, 40, {fs: 13, a: hm}); }
+    if (hm > .3) { G.swarm(20, 3, 430, cy - 110, 140, 230, (x, y, i) => G.rbc(x, y, 9, i, '#c02030', hm)); G.label(500, cy - 120, 'Fracture hematoma', 500, 40, {fs: 13, a: hm}); }
     if (inf > .05 && soft < .7) { G.swarm(8, 6, 440, cy - 80, 120, 160, (x, y) => G.wbc(x, y, 13, inf * (1 - soft))); G.swarm(14, 8, 420, cy - 100, 160, 200, (x, y) => G.dot(x, y, 3, '#c0ff60', 5, inf * (1 - soft))); }
     // capillaries
     if (inf > .05) { ctx.strokeStyle = G.rgba('#ff4050', inf * .7); ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(380, cy - 100 + i * 40); ctx.bezierCurveTo(440, cy - 80 + i * 35, 480, cy - 110 + i * 40, 380 + inf * 240, cy - 90 + i * 38); ctx.stroke(); } }
@@ -32,15 +32,15 @@ S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture he
       ctx.strokeStyle = 'rgba(160,130,80,.6)'; ctx.lineWidth = 2; for (let i = 0; i < 20; i++) { ctx.beginPath(); ctx.moveTo(420 + hash(i) * 160, cy - 120 + hash(i + 1) * 240); ctx.lineTo(420 + hash(i + 2) * 160, cy - 120 + hash(i + 3) * 240); ctx.stroke(); } ctx.restore();
       for (let i = 0; i < 6; i++) G.cell(400 + i * 40, cy - 140 + (i % 2) * 280, 12, 9, {fill: '#a0e0b0', edge: '#40a060', nr: .4, alpha: hard * (1 - rem)}); G.label(420, cy - 140, 'Osteoblasts laying woven bone', 260, 560, {fs: 13, a: hard * (1 - rem)}); }
     if (rem > .05) { for (let i = 0; i < 4; i++) G.cell(440 + i * 40 + Math.sin(G.t + i) * 6, cy - 100 - (i % 2) * 20, 22, 14, {fill: '#d0a0e0', edge: '#8040a0', org: 0, nr: .18, alpha: rem}); G.label(480, cy - 110, 'Osteoclasts carving off extra callus', 300, 40, {fs: 13, a: rem}); }
-    const wk = [0, 1, 3, 8, 30][G.step]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(820, 500, 165, 80); G.text(902, 525, G.step === 4 ? 'Months to years' : 'Week ' + wk, {fs: 17}); G.text(902, 556, ['Haematoma', 'Inflammation', 'Soft callus', 'Hard callus', 'Remodelling'][G.step], {fs: 14, col: '#7fd6e8'});
+    const wk = [0, 1, 3, 8, 30][G.step]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(820, 500, 165, 80); G.text(902, 525, G.step === 4 ? 'Months to years' : 'Week ' + wk, {fs: 17}); G.text(902, 556, ['Hematoma', 'Inflammation', 'Soft callus', 'Hard callus', 'Remodelling'][G.step], {fs: 14, col: '#7fd6e8'});
   }});
 S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone remodelling and osteoporosis', zout: 'fx-heal',
   kw: /osteopor|osteopen|bisphosph|alendron|zoledron|denosumab|osteoclast|osteoblast|fragility|hip fracture|compression fracture|vitamin d|calcium/i,
   steps: [
     {t: 'Trabecular bone', d: 'Spongy bone inside vertebrae and the hip is a lattice of struts (trabeculae). It is constantly renewed: about <b>10% of the skeleton</b> is replaced each year.'},
     {t: 'Osteoclasts resorb', d: 'Large multinucleated <b>osteoclasts</b>, switched on by RANKL, seal onto the bone surface and dissolve it with acid and enzymes, digging a pit over about 2–3 weeks.'},
-    {t: 'Osteoblasts rebuild', d: '<b>Osteoblasts</b> fill the pit with new collagen matrix (osteoid) that mineralises over ~3 months. Some become osteocytes buried in the bone, which sense strain.'},
-    {t: 'Osteoporosis', d: 'After menopause (oestrogen loss), with steroids, age, immobility or low vitamin D, resorption outpaces formation. Struts thin and break their connections: bone becomes fragile, and a fall from standing breaks a hip or a vertebra collapses.'}],
+    {t: 'Osteoblasts rebuild', d: '<b>Osteoblasts</b> fill the pit with new collagen matrix (osteoid) that mineralizes over ~3 months. Some become osteocytes buried in the bone, which sense strain.'},
+    {t: 'Osteoporosis', d: 'After menopause (estrogen loss), with steroids, age, immobility or low vitamin D, resorption outpaces formation. Struts thin and break their connections: bone becomes fragile, and a fall from standing breaks a hip or a vertebra collapses.'}],
   tx: {on: 'Bisphosphonate or denosumab', d: 'Bisphosphonates (alendronate, zoledronic acid) stick to bone mineral and are swallowed by osteoclasts, which then die. Denosumab is an antibody that blocks RANKL so osteoclasts are not formed. Resorption slows and bone density rises. Calcium, vitamin D, weight-bearing exercise and fall prevention go with both.', at: 3},
   draw(G) { const {ctx} = G; G.bg('#1a1410', '#060504');
     const ocl = G.on(1), obl = G.on(2), op = G.on(3) * (1 - G.tx * .6);
@@ -69,13 +69,13 @@ S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone rem
     G.text(35, 535, 'DEXA T-score ' + t, {al: 'left', fs: 17, col: t <= -2.5 ? '#ff6060' : t < -1 ? '#ffb03a' : '#5fe08a'}); G.text(35, 562, t <= -2.5 ? 'Osteoporosis' : t < -1 ? 'Osteopenia' : 'Normal', {al: 'left', fs: 14});
   }});
 S.push({id: 'compartment', sim: 'musculoskeletal', lv: 'Organ', title: 'Cutaway: compartment syndrome and rhabdomyolysis', zin: null,
-  kw: /compartment|fasciotomy|rhabdo|crush|myoglobin|\bck\b|creatine kinase|tibia|forearm|ischemi|ischaemi/i,
+  kw: /compartment|fasciotomy|rhabdo|crush|myoglobin|\bck\b|creatine kinase|tibia|forearm|ischemi|ischemi/i,
   steps: [
     {t: 'Cross-section of the lower leg', d: 'Four compartments (anterior, lateral, superficial and deep posterior) are wrapped in stiff <b>fascia</b> that cannot stretch. Each holds muscles, nerves, and arteries and veins.'},
-    {t: 'Swelling inside a closed box', d: 'After a tibia fracture, crush or reperfusion, bleeding and oedema raise the pressure in the anterior compartment. The fascia does not give, so pressure keeps rising.'},
-    {t: 'Veins close, then capillaries', d: 'When compartment pressure nears diastolic pressure (Δp = diastolic − compartment < 30 mmHg), low-pressure veins and capillaries collapse first. Blood cannot get through, so the muscle and nerve become ischaemic. Pulses are usually still present: the earliest sign is <b>pain out of proportion</b>, worse with passive stretch.'},
+    {t: 'Swelling inside a closed box', d: 'After a tibia fracture, crush or reperfusion, bleeding and edema raise the pressure in the anterior compartment. The fascia does not give, so pressure keeps rising.'},
+    {t: 'Veins close, then capillaries', d: 'When compartment pressure nears diastolic pressure (Δp = diastolic − compartment < 30 mmHg), low-pressure veins and capillaries collapse first. Blood cannot get through, so the muscle and nerve become ischemic. Pulses are usually still present: the earliest sign is <b>pain out of proportion</b>, worse with passive stretch.'},
     {t: 'Muscle dies: rhabdomyolysis', d: 'Dying muscle cells burst and release <b>myoglobin, potassium, phosphate and CK</b>. Myoglobin clogs and injures kidney tubules (dark urine, AKI) and potassium can cause arrhythmias.'}],
-  tx: {on: 'Fasciotomy + fluids', d: 'An emergency fasciotomy opens the fascia so the swollen muscle can expand; pressure drops at once and flow returns. For rhabdomyolysis: generous IV crystalloid to keep urine output around 200–300 mL/h, treat hyperkalaemia, and watch for kidney injury.', at: 1},
+  tx: {on: 'Fasciotomy + fluids', d: 'An emergency fasciotomy opens the fascia so the swollen muscle can expand; pressure drops at once and flow returns. For rhabdomyolysis: generous IV crystalloid to keep urine output around 200–300 mL/h, treat hyperkalemia, and watch for kidney injury.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#16100e', '#060404');
     const sw = G.on(1) * (1 - G.tx * .9), occ = G.on(2) * (1 - G.tx), rh = G.on(3) * (1 - G.tx * .6), cx = 400, cy = 300;
     ctx.fillStyle = '#e8b8a0'; ctx.beginPath(); ctx.ellipse(cx, cy, 270, 230, 0, 0, G.TAU); ctx.fill();

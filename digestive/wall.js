@@ -4,20 +4,20 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&l
 
 export const LAYERS = {
   lumen:{n:'Lumen', d:'The space food passes through. Its surface area is multiplied by folds (plicae), villi and microvilli in the small bowel.'},
-  epi:{n:'Epithelium', d:'The lining cells, renewed every 3 to 5 days in the small bowel (stem cells at the crypt base). Stratified squamous in the oesophagus and anal canal below the dentate line (resists abrasion); simple columnar from the cardia to the rectum (secretes and absorbs). Tight junctions seal the gaps; their failure in shock and sepsis lets bacteria translocate.'},
+  epi:{n:'Epithelium', d:'The lining cells, renewed every 3 to 5 days in the small bowel (stem cells at the crypt base). Stratified squamous in the esophagus and anal canal below the dentate line (resists abrasion); simple columnar from the cardia to the rectum (secretes and absorbs). Tight junctions seal the gaps; their failure in shock and sepsis lets bacteria translocate.'},
   lp:{n:'Lamina propria', d:'Loose connective tissue under the epithelium with capillaries, lacteals (lymph), and lots of immune cells (plasma cells making IgA, lymphocytes, macrophages). Part of the gut-associated lymphoid tissue, the largest immune organ in the body.'},
   mm:{n:'Muscularis mucosae', d:'A thin smooth muscle sheet that moves the villi and folds. It is the boundary that defines invasion: a cancer through it into the submucosa can spread to lymph nodes (T1); dysplasia above it cannot.'},
-  sub:{n:'Submucosa', d:'Dense connective tissue carrying larger arteries, veins and lymphatics, and the submucosal (Meissner) nerve plexus. The strongest layer, which holds sutures in an anastomosis. Oesophageal varices are dilated submucosal veins.'},
+  sub:{n:'Submucosa', d:'Dense connective tissue carrying larger arteries, veins and lymphatics, and the submucosal (Meissner) nerve plexus. The strongest layer, which holds sutures in an anastomosis. Esophageal varices are dilated submucosal veins.'},
   meiss:{n:'Submucosal (Meissner) plexus', d:'Part of the enteric nervous system (about 500 million neurons, the "second brain"). Controls secretion, local blood flow and the muscularis mucosae.'},
-  circ:{n:'Inner circular muscle', d:'Smooth muscle rings that narrow the lumen. Thickened into sphincters: upper and lower oesophageal, pylorus, ileocaecal valve and internal anal sphincter. Coordinated contraction behind a bolus with relaxation ahead of it is peristalsis.'},
-  auer:{n:'Myenteric (Auerbach) plexus', d:'The enteric plexus between the two muscle layers that runs motility. Lost in achalasia (oesophagus) and absent from a distal segment in Hirschsprung disease. Interstitial cells of Cajal here are the pacemakers (slow waves: about 3 a minute in the stomach, 12 in the duodenum, 8 in the ileum).'},
+  circ:{n:'Inner circular muscle', d:'Smooth muscle rings that narrow the lumen. Thickened into sphincters: upper and lower esophageal, pylorus, ileocecal valve and internal anal sphincter. Coordinated contraction behind a bolus with relaxation ahead of it is peristalsis.'},
+  auer:{n:'Myenteric (Auerbach) plexus', d:'The enteric plexus between the two muscle layers that runs motility. Lost in achalasia (esophagus) and absent from a distal segment in Hirschsprung disease. Interstitial cells of Cajal here are the pacemakers (slow waves: about 3 a minute in the stomach, 12 in the duodenum, 8 in the ileum).'},
   long:{n:'Outer longitudinal muscle', d:'Shortens the segment and works with the circular layer in peristalsis. In the colon it is gathered into three bands, the taeniae coli.'},
-  obl:{n:'Inner oblique muscle (stomach only)', d:'The stomach has a third, innermost layer of oblique fibres, which helps it churn and grind food (trituration).'},
+  obl:{n:'Inner oblique muscle (stomach only)', d:'The stomach has a third, innermost layer of oblique fibers, which helps it churn and grind food (trituration).'},
   ser:{n:'Serosa (visceral peritoneum)', d:'A slippery mesothelial layer over intraperitoneal gut. It seals anastomoses well and is where peritonitis pain starts when inflammation reaches it.'},
-  adv:{n:'Adventitia', d:'Loose connective tissue instead of serosa, around the oesophagus and retroperitoneal gut (parts of the duodenum and colon, the rectum). Without a serosa, oesophageal anastomoses leak more often and oesophageal cancer spreads outward earlier.'},
+  adv:{n:'Adventitia', d:'Loose connective tissue instead of serosa, around the esophagus and retroperitoneal gut (parts of the duodenum and colon, the rectum). Without a serosa, esophageal anastomoses leak more often and esophageal cancer spreads outward earlier.'},
   mes:{n:'Mesentery', d:'The double fold of peritoneum that hangs the small bowel (and transverse and sigmoid colon) from the back wall and carries its arteries, veins, lymph and nerves. Now considered a single continuous organ. Twisting around it is volvulus.'},
   vr:{n:'Vasa recta', d:'Straight end arteries from the arcades that run to the bowel wall. Where they pierce the colon wall, diverticula form, which is why diverticula bleed.'},
-  villi:{n:'Villi', d:'Finger-like projections about 0.5 to 1 mm tall, tallest in the duodenum and jejunum and shorter in the ileum. Each has a capillary network (to the portal vein: sugars, amino acids) and a central lacteal (to lymph: fats as chylomicrons). Flattened in coeliac disease.'},
+  villi:{n:'Villi', d:'Finger-like projections about 0.5 to 1 mm tall, tallest in the duodenum and jejunum and shorter in the ileum. Each has a capillary network (to the portal vein: sugars, amino acids) and a central lacteal (to lymph: fats as chylomicrons). Flattened in celiac disease.'},
   plica:{n:'Plicae circulares (valves of Kerckring)', d:'Permanent circular folds of mucosa and submucosa, tallest and most crowded in the jejunum, sparse in the distal ileum and absent in the colon. On X-ray they cross the whole width of the bowel (valvulae conniventes), unlike colonic haustra.'},
   brunner:{n:'Brunner glands', d:'Submucosal glands of the duodenum that make alkaline mucus to protect against acid chyme. A unique identifier of the duodenum on histology.'},
   peyer:{n:'Peyer patches', d:'Aggregated lymphoid follicles in the ileal mucosa and submucosa on the side opposite the mesentery. M cells over them sample antigens. Typhoid ulcers form here and they can lead an intussusception in children.'},
@@ -26,9 +26,9 @@ export const LAYERS = {
   crypt:{n:'Crypts (of Lieberkühn)', d:'Tubular glands between villi in the small bowel and the only glands in the colon. Stem cells at the base renew the lining; Paneth cells (small bowel) secrete antimicrobial peptides; goblet cells increase towards the colon. Crypt abscesses are typical of ulcerative colitis.'},
   taenia:{n:'Taeniae coli', d:'Three bands of longitudinal muscle along the colon. They converge at the base of the appendix (a guide to finding it) and spread out over the rectum. Shorter than the colon, they gather it into haustra.'},
   epip:{n:'Appendices epiploicae', d:'Small fat tags on the colon surface. They can twist and infarct (epiploic appendagitis), mimicking diverticulitis or appendicitis.'},
-  folds:{n:'Longitudinal folds', d:'The resting oesophagus is collapsed into longitudinal folds that open as a bolus passes. Furrows and rings across them suggest eosinophilic oesophagitis.'},
+  folds:{n:'Longitudinal folds', d:'The resting esophagus is collapsed into longitudinal folds that open as a bolus passes. Furrows and rings across them suggest eosinophilic esophagitis.'},
   lymph:{n:'Lymphoid follicles', d:'The appendix is packed with lymphoid tissue, especially in children and young adults; lymphoid hyperplasia can block its lumen and start appendicitis.'},
-  glands:{n:'Oesophageal glands', d:'Submucosal mucous glands that lubricate the bolus and help clear refluxed acid.'},
+  glands:{n:'Esophageal glands', d:'Submucosal mucous glands that lubricate the bolus and help clear refluxed acid.'},
 };
 
 // lining cells shown in the close-up panel
@@ -37,17 +37,17 @@ const CELLS = {
   gob:['Goblet cell', 'Makes mucus; increasingly common towards the colon.'],
   pan:['Paneth cell', 'At the crypt base in the small bowel; makes defensins and lysozyme.'],
   stem:['Stem cell (LGR5)', 'At the crypt base; renews the whole lining every few days, which is why chemotherapy and radiation cause mucositis.'],
-  ee:['Enteroendocrine cell', 'Releases hormones: gastrin (G), CCK (I), secretin (S), GIP (K), GLP-1 and PYY (L), serotonin (enterochromaffin, the source of carcinoid tumours).'],
+  ee:['Enteroendocrine cell', 'Releases hormones: gastrin (G), CCK (I), secretin (S), GIP (K), GLP-1 and PYY (L), serotonin (enterochromaffin, the source of carcinoid tumors).'],
   par:['Parietal cell', 'Makes HCl through the H+/K+ ATPase (stimulated by histamine, gastrin and acetylcholine; blocked by PPIs) and intrinsic factor for B12.'],
   chief:['Chief cell', 'Makes pepsinogen, activated to pepsin by acid, and gastric lipase.'],
   muc:['Surface mucous cell', 'Covers the stomach with a bicarbonate-rich mucus gel that keeps the surface near neutral pH.'],
-  sq:['Squamous cell', 'Layers of flat cells that resist abrasion; replaced by columnar cells in Barrett oesophagus.'],
+  sq:['Squamous cell', 'Layers of flat cells that resist abrasion; replaced by columnar cells in Barrett esophagus.'],
   lac:['Lacteal', 'Blind-ended lymph vessel in the villus core that takes up chylomicrons; milky after a fatty meal.'],
   cap:['Capillary loop', 'Takes absorbed sugars, amino acids and short-chain fats to the portal vein.'],
 };
 
 export const SEGS = {
-  eso:{n:'Oesophagus', lin:'sq', layers:['lumen', 'epi', 'lp', 'mm', 'sub', 'meiss', 'glands', 'circ', 'auer', 'long', 'adv'], folds:6, villi:0, outer:'adv',
+  eso:{n:'Esophagus', lin:'sq', layers:['lumen', 'epi', 'lp', 'mm', 'sub', 'meiss', 'glands', 'circ', 'auer', 'long', 'adv'], folds:6, villi:0, outer:'adv',
     note:'Stratified squamous lining, no serosa. Upper third skeletal muscle, lower third smooth, middle mixed. The lower sphincter is a thickening of the circular layer.'},
   sto:{n:'Stomach (body)', lin:'gastric', layers:['lumen', 'rugae', 'pits', 'epi', 'lp', 'mm', 'sub', 'meiss', 'obl', 'circ', 'auer', 'long', 'ser'], rugae:9, obl:true, outer:'ser',
     note:'Rugae, gastric pits and glands, and three muscle layers (oblique, circular, longitudinal). The pylorus is a thick ring of circular muscle.'},
@@ -161,4 +161,4 @@ export function wallPanel(host, k0 = 'jej') {
   };
   draw();
 }
-export const SEG_OF = r => /esophagus/i.test(r) ? 'eso' : /stomach|Fundus|Antrum|Pylorus|Cardia/i.test(r) ? 'sto' : /Duodenum/.test(r) ? 'duo' : /jejunum/i.test(r) ? 'jej' : /ileum/i.test(r) ? 'ile' : /Appendix/.test(r) ? 'app' : /Rectum|Anal/.test(r) ? 'rec' : /colon|Caecum|flexure/i.test(r) ? 'col' : null;
+export const SEG_OF = r => /esophagus/i.test(r) ? 'eso' : /stomach|Fundus|Antrum|Pylorus|Cardia/i.test(r) ? 'sto' : /Duodenum/.test(r) ? 'duo' : /jejunum/i.test(r) ? 'jej' : /ileum/i.test(r) ? 'ile' : /Appendix/.test(r) ? 'app' : /Rectum|Anal/.test(r) ? 'rec' : /colon|Cecum|flexure/i.test(r) ? 'col' : null;

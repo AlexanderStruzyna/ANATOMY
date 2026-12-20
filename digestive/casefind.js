@@ -1,5 +1,5 @@
 // Shared "Search cases" box for the ANATOMY simulators.
-// Include with <script src="casefind.js?v=175" data-sel="#csel,#caseList" defer></script>.
+// Include with <script src="casefind.js?v=214" data-sel="#csel,#caseList" defer></script>.
 // Each element matching data-sel is a case picker: either a <select> of cases or a box of case buttons (data-items picks
 // which buttons; default "button"). A search box goes just above it. Typing lists the matching cases by name, group and
 // summary (forgiving: typos, partial words, synonyms and shorthands such as "mi", "sah", "dka", via smartfind.js); tapping a result picks that case exactly as if its own
@@ -13,12 +13,12 @@
     chf: 'heart failure', hf: 'heart failure', af: 'atrial fibrillation', afib: 'atrial fibrillation', vf: 'ventricular fibrillation',
     vt: 'ventricular tachycardia', svt: 'supraventricular', pe: 'pulmonary embolism|pulmonary embolus', dvt: 'deep vein thrombosis|deep venous thrombosis',
     vte: 'venous thrombo|embolism', copd: 'chronic obstructive|emphysema', ards: 'respiratory distress', ptx: 'pneumothorax', pna: 'pneumonia', cap: 'pneumonia',
-    sah: 'subarachnoid', ich: 'intracerebral haem|intracerebral hem', sdh: 'subdural', edh: 'epidural|extradural', tbi: 'traumatic brain|head injury|trauma',
-    icp: 'intracranial pressure|herniation', lvo: 'large vessel|m1|ica occlusion|basilar', cva: 'stroke', tia: 'transient ischaemic|transient ischemic',
-    stroke: 'infarct|occlusion|ischemic stroke|ischaemic stroke', bleed: 'haemorrhage|hemorrhage|hematoma|haematoma|bleeding',
-    gib: 'gi bleed|varice|ulcer bleed|haematemesis|melaena|melena', ugib: 'upper gi|varice|ulcer', lgib: 'lower gi|diverticular',
+    sah: 'subarachnoid', ich: 'intracerebral heme|intracerebral hem', sdh: 'subdural', edh: 'epidural|extradural', tbi: 'traumatic brain|head injury|trauma',
+    icp: 'intracranial pressure|herniation', lvo: 'large vessel|m1|ica occlusion|basilar', cva: 'stroke', tia: 'transient ischemic|transient ischemic',
+    stroke: 'infarct|occlusion|ischemic stroke|ischemic stroke', bleed: 'hemorrhage|hemorrhage|hematoma|hematoma|bleeding',
+    gib: 'gi bleed|varice|ulcer bleed|hematemesis|melaena|melena', ugib: 'upper gi|varice|ulcer', lgib: 'lower gi|diverticular',
     sbo: 'small bowel obstruction', dka: 'diabetic ketoacidosis', hhs: 'hyperosmolar', aki: 'acute kidney injury', ckd: 'chronic kidney',
-    aaa: 'abdominal aortic aneurysm', pad: 'peripheral arterial', ali: 'acute limb ischaemia|acute limb ischemia', htn: 'hypertensi',
+    aaa: 'abdominal aortic aneurysm', pad: 'peripheral arterial', ali: 'acute limb ischemia|acute limb ischemia', htn: 'hypertensi',
     sepsis: 'septic', arrest: 'pea|asystole|ventricular fibrillation|cardiac arrest', tamponade: 'pericardial effusion',
   };
   if (window.SMARTFIND) SMARTFIND.more(ALIAS);

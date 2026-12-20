@@ -32,7 +32,7 @@ export const MODES = {
   VC:{n:'Volume control (AC/VC)', k:['VT', 'RR', 'PEEP', 'FiO2', 'Flow', 'Pause', 'Trig', 'Plim'], d:'Every breath, triggered or timed, delivers the set tidal volume at the set flow. Pressure is whatever the lungs need, so watch the peak and plateau.'},
   PC:{n:'Pressure control (AC/PC)', k:['Pinsp', 'Ti', 'RR', 'PEEP', 'FiO2', 'Rise', 'Trig', 'Plim'], d:'Every breath gets the set pressure above PEEP for the set time. Tidal volume changes with compliance and effort, so watch VTe.'},
   PRVC:{n:'PRVC (volume-targeted pressure)', k:['VT', 'Ti', 'RR', 'PEEP', 'FiO2', 'Rise', 'Trig', 'Plim'], d:'Pressure-control breaths whose pressure the ventilator adjusts breath by breath (up to 3 cmH2O at a time) to reach the target volume.'},
-  SIMV:{n:'SIMV (VC) + pressure support', k:['VT', 'RR', 'PEEP', 'FiO2', 'Flow', 'PS', 'Trig', 'Plim'], d:'Set number of volume breaths, synchronised with effort. Breaths in between are the patient’s own, helped only by pressure support.'},
+  SIMV:{n:'SIMV (VC) + pressure support', k:['VT', 'RR', 'PEEP', 'FiO2', 'Flow', 'PS', 'Trig', 'Plim'], d:'Set number of volume breaths, synchronized with effort. Breaths in between are the patient’s own, helped only by pressure support.'},
   PS:{n:'Pressure support (PSV)', k:['PS', 'PEEP', 'FiO2', 'Esens', 'Rise', 'Trig', 'Plim'], d:'No set rate. Every breath is triggered by the patient and helped by the set pressure until flow falls to the cycle-off %. Used for weaning and SBTs.'},
   CPAP:{n:'CPAP', k:['PEEP', 'FiO2', 'Trig'], d:'Continuous pressure only. The patient does all the breathing.'},
   APRV:{n:'APRV (airway pressure release)', k:['Phigh', 'Plow', 'Thigh', 'Tlow', 'FiO2'], d:'Long high pressure (keeps alveoli open) with short releases that let CO2 out. The patient can breathe throughout.'},
@@ -179,12 +179,12 @@ export function step(dt) {
       if (canTrig && qPat * 60 > v.Trig && Sx.Pmus > 0.5) start = 'pt';
       else if (qArt > 0 && canTrig && Sx.tPhase > 0.8 && qPat * 60 + qArt > v.Trig) { start = 'pt'; Sx.autoT.push(Sx.t); }
       else if (mode !== 'PS' && mode !== 'CPAP' && mode !== 'APRV' && since >= mand) start = 'time';
-      if ((mode === 'PS' || mode === 'CPAP') && !start && since > 20) { start = 'time'; Sx.backup = true; Sx.ptRun = 0; alarm('Apnoea: backup ventilation started', 'hi'); beginBreath('time', 'VC', since, mand); }
+      if ((mode === 'PS' || mode === 'CPAP') && !start && since > 20) { start = 'time'; Sx.backup = true; Sx.ptRun = 0; alarm('Apnea: backup ventilation started', 'hi'); beginBreath('time', 'VC', since, mand); }
       else if (start) beginBreath(start, mode, since, mand);
       if (start === 'pt') { Sx.effHad = true; Sx.ptRun++; if (Sx.backup && Sx.ptRun >= 2 && v.mode !== 'VC') { Sx.backup = false; alarm('Patient breathing again: backup ended', 'med'); } }
       else if (start === 'time') { Sx.ptRun = 0; if (B.rev > 0) Sx.revT = Sx.t + 0.35 + 0.2 * Math.random(); }
     } else if (Sx.Pmus > 1) Sx.effHad = true;  // effort during a machine breath is not a missed trigger
-    if (Sx.backup) alarm('Apnoea backup ventilation (VC ' + Math.max(v.RR, 12) + '/min)', 'hi');
+    if (Sx.backup) alarm('Apnea backup ventilation (VC ' + Math.max(v.RR, 12) + '/min)', 'hi');
     if (mode === 'APRV') {
       const T = Sx.aprvHigh ? v.Thigh : v.Tlow;
       if (Sx.tPhase > T) { Sx.aprvHigh = !Sx.aprvHigh; Sx.tPhase = 0; if (Sx.aprvHigh) { closeBreath(); Sx.tLast = Sx.t; } }

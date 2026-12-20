@@ -5,12 +5,12 @@ const SIM = 'renal';
 const bug = (G, x, y, i, a = 1, col = '#ff9060') => { const {ctx} = G; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(i * 1.3 + G.t * .3); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 9, 4, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = G.mix(col, '#000000', .3); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-9, 0); ctx.quadraticCurveTo(-15, 4 * Math.sin(G.t * 6 + i), -19, 0); ctx.stroke(); ctx.restore(); };
 
 S.push({id: 'glomerulus', sim: SIM, lv: 'Tissue', title: 'The glomerulus: filtration, nephrotic and nephritic', zout: 'raas', zin: 'atn',
-  kw: /glomerul|gfr|egfr|protein|albumin|nephrotic|nephritic|haematuria|hematuria|rbc cast|podocyte|iga|lupus|anca|minimal change|membranous|fsgs|oedema|edema|proteinuria|acr|pcr/i,
+  kw: /glomerul|gfr|egfr|protein|albumin|nephrotic|nephritic|hematuria|hematuria|rbc cast|podocyte|iga|lupus|anca|minimal change|membranous|fsgs|edema|edema|proteinuria|acr|pcr/i,
   steps: [
     {t: 'Blood enters the tuft', d: 'The <b>afferent arteriole</b> feeds a ball of capillaries; the narrower <b>efferent arteriole</b> drains it, holding pressure inside at about 50 mmHg. About 20% of the plasma is pushed out into Bowman\'s space: 180 L a day, a GFR of about 120 mL/min.'},
     {t: 'The three-layer filter', d: 'Fenestrated endothelium, the negatively charged <b>basement membrane</b>, and the interlocking foot processes of <b>podocytes</b> with slit diaphragms. Water, salt, glucose and urea pass; albumin (negative and large) and blood cells stay in.'},
-    {t: 'Nephrotic: the podocytes fail', d: 'In minimal change, FSGS, membranous and diabetic disease the foot processes flatten (<b>effacement</b>). Albumin pours through: protein &gt; 3.5 g/day, low albumin, oedema, high cholesterol, frothy urine and a tendency to clot (lost antithrombin).'},
-    {t: 'Nephritic: the wall is inflamed', d: 'In IgA nephropathy, post-infectious, lupus, anti-GBM and ANCA vasculitis, immune attack breaks the capillary wall. Red cells squeeze through and get moulded into <b>red cell casts</b>: blood in urine, hypertension, oedema, falling GFR. Rapidly progressive forms make crescents and can destroy the kidney in weeks.'}],
+    {t: 'Nephrotic: the podocytes fail', d: 'In minimal change, FSGS, membranous and diabetic disease the foot processes flatten (<b>effacement</b>). Albumin pours through: protein &gt; 3.5 g/day, low albumin, edema, high cholesterol, frothy urine and a tendency to clot (lost antithrombin).'},
+    {t: 'Nephritic: the wall is inflamed', d: 'In IgA nephropathy, post-infectious, lupus, anti-GBM and ANCA vasculitis, immune attack breaks the capillary wall. Red cells squeeze through and get molded into <b>red cell casts</b>: blood in urine, hypertension, edema, falling GFR. Rapidly progressive forms make crescents and can destroy the kidney in weeks.'}],
   tx: {on: 'ACE inhibitor / immunosuppression', d: 'An <b>ACE inhibitor or ARB</b> (and an SGLT2 inhibitor) widens the efferent arteriole, lowering pressure in the tuft and cutting protein leak long term. Steroids treat minimal change; rapidly progressive nephritis needs urgent biopsy, pulse steroids, cyclophosphamide or rituximab, and plasma exchange for anti-GBM.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const zoom = G.on(1), neph = G.only(2), nit = G.on(3), tx = G.tx;
@@ -119,14 +119,14 @@ S.push({id: 'stone', sim: SIM, lv: 'Organ', title: 'Kidney stone: colic, blocked
     G.readout(780, 60, 200, [['Pain ' + (lodge > .3 && tx < .5 ? '9/10' : '2/10'), lodge > .3 && tx < .5 ? '#ffb03a' : '#5fe08a'], ['Temp ' + (37 + inf * 2.2).toFixed(1), inf > .3 ? '#ff6060' : '#5fe08a'], ['Cr ' + cr + (hyd > .3 ? ' (other kidney)' : ''), '#9fb3c2']], 15);
   }});
 
-S.push({id: 'dialysis', sim: SIM, lv: 'Tissue', title: 'Haemodialysis: across the membrane', zout: 'nephron-drugs',
-  kw: /dialys|haemodialysis|hemodialysis|crrt|cvvh|ultrafiltr|uraem|uremi|aeiou|disequilibrium|fistula|dialyser|dialyzer|esrd|eskd/i,
+S.push({id: 'dialysis', sim: SIM, lv: 'Tissue', title: 'Hemodialysis: across the membrane', zout: 'nephron-drugs',
+  kw: /dialys|hemodialysis|hemodialysis|crrt|cvvh|ultrafiltr|uraem|uremi|aeiou|disequilibrium|fistula|dialyzer|dialyzer|esrd|eskd/i,
   steps: [
-    {t: 'The dialyser', d: 'Blood flows through thousands of hollow fibres; <b>dialysate</b> flows the other way around them (<b>countercurrent</b>), so there is a concentration gradient all along the fibre.'},
+    {t: 'The dialyzer', d: 'Blood flows through thousands of hollow fibers; <b>dialysate</b> flows the other way around them (<b>countercurrent</b>), so there is a concentration gradient all along the fiber.'},
     {t: 'Diffusion', d: 'Small solutes move down their gradient: <b>urea, creatinine, potassium</b> and phosphate leave the blood; <b>bicarbonate</b> (and calcium) move in from the dialysate. Albumin and cells are too big to cross.'},
     {t: 'Ultrafiltration', d: 'A pressure difference pushes <b>water</b> out of the blood (and solutes dragged with it, <b>convection</b>). This removes fluid overload. Removing too fast drops the blood pressure.'},
     {t: 'Too fast: disequilibrium', d: 'If urea falls quickly in the blood on a first session, the brain lags behind and water moves into brain cells: headache, nausea, seizures. First sessions are short and gentle.'}],
-  tx: {on: 'Indications (AEIOU)', d: 'Emergency dialysis for: <b>A</b>cidosis that will not correct, <b>E</b>lectrolytes (K⁺ refractory to treatment), <b>I</b>ntoxication (lithium, methanol, ethylene glycol, salicylate, metformin), <b>O</b>verload not responding to diuretics, <b>U</b>raemia (pericarditis, encephalopathy, bleeding). CRRT runs slowly 24 hours a day for unstable ICU patients.', at: 1},
+  tx: {on: 'Indications (AEIOU)', d: 'Emergency dialysis for: <b>A</b>cidosis that will not correct, <b>E</b>lectrolytes (K⁺ refractory to treatment), <b>I</b>ntoxication (lithium, methanol, ethylene glycol, salicylate, metformin), <b>O</b>verload not responding to diuretics, <b>U</b>remia (pericarditis, encephalopathy, bleeding). CRRT runs slowly 24 hours a day for unstable ICU patients.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#101418', '#040608');
     const dif = G.on(1), uf = G.on(2), deq = G.on(3);
     // dialysate above and below, blood in the middle
@@ -157,9 +157,9 @@ S.push({id: 'adh-water', sim: SIM, lv: 'Cell', title: 'ADH and aquaporins: SIADH
   steps: [
     {t: 'Collecting duct without ADH', d: 'Without ADH the cell has few water channels in its urine-facing membrane. Dilute urine passes through: up to about 15–20 L a day if ADH were absent completely.'},
     {t: 'ADH arrives', d: 'When plasma osmolality rises (or volume falls) the posterior pituitary releases <b>ADH</b>. It binds the <b>V2 receptor</b>, cAMP rises and vesicles carrying <b>aquaporin-2</b> fuse with the luminal membrane. Water flows out into the salty medulla: concentrated urine.'},
-    {t: 'SIADH: too much ADH', d: 'Lung disease, brain injury, cancer, pain, nausea and drugs (SSRIs, carbamazepine, cyclophosphamide) make ADH without a need. Water is kept, sodium is diluted: <b>hyponatraemia</b> with concentrated urine (urine osm &gt; 100) and urine Na⁺ &gt; 30, in a patient who is not dry.'},
-    {t: 'Diabetes insipidus: no ADH effect', d: '<b>Central</b> DI (pituitary surgery, head injury, brain death): no ADH. <b>Nephrogenic</b> DI (lithium, high calcium, low potassium): the receptor does not respond. Litres of dilute urine (osm &lt; 300); if the patient cannot drink, sodium rises fast.'}],
-  tx: {on: 'Fluid restriction / tolvaptan', d: 'SIADH: restrict fluid, treat the cause; salt tablets, urea or a <b>vaptan</b> (V2 blocker) if needed. Severe symptoms (seizures, coma): 100–150 mL of <b>3% saline</b> boluses. Correct no more than <b>8–10 mmol/L in 24 h</b> to avoid osmotic demyelination. Central DI: <b>desmopressin</b> puts the aquaporins back.', at: 2},
+    {t: 'SIADH: too much ADH', d: 'Lung disease, brain injury, cancer, pain, nausea and drugs (SSRIs, carbamazepine, cyclophosphamide) make ADH without a need. Water is kept, sodium is diluted: <b>hyponatremia</b> with concentrated urine (urine osm &gt; 100) and urine Na⁺ &gt; 30, in a patient who is not dry.'},
+    {t: 'Diabetes insipidus: no ADH effect', d: '<b>Central</b> DI (pituitary surgery, head injury, brain death): no ADH. <b>Nephrogenic</b> DI (lithium, high calcium, low potassium): the receptor does not respond. Liters of dilute urine (osm &lt; 300); if the patient cannot drink, sodium rises fast.'}],
+  tx: {on: 'Fluid restriction / tolvaptan', d: 'SIADH: restrict fluid, treat the cause; salt tablets, urea or a <b>vaptan</b> (V2 blocker) if needed. Severe symptoms (seizures, coma): 100–150 mL of <b>3% saline</b> boluses. Correct no more than <b>10–12 mEq/L in 24 h (8 if high risk)</b> to avoid osmotic demyelination. Central DI: <b>desmopressin</b> puts the aquaporins back.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#101418', '#040608');
     const adh = G.on(1), si = G.only(2), di = G.on(3), tx = G.tx;
     const eff = Math.max(0, adh + si * .3 - di) * (1 - tx * si * .8) * (di > .5 ? 0 : 1);
@@ -180,23 +180,23 @@ S.push({id: 'adh-water', sim: SIM, lv: 'Cell', title: 'ADH and aquaporins: SIADH
     if (tx > .05 && si > .3) { G.channel(760, 220, {col: '#5fe08a', open: 0, x: true, w: 26, h: 40}); G.label(760, 260, 'Vaptan blocks V2', 880, 330, {fs: 13, col: '#9ff0b0', a: tx}); }
     if (di > .3) G.label(760, 220, 'Central DI: no ADH arrives · Nephrogenic: receptor deaf', 600, 40, {fs: 12, col: '#ffb090', a: di});
     const na = Math.round(140 - si * 16 * (1 - tx * .5) + di * 14), uosm = Math.round(300 + eff * 500 - di * 220), uo = (1.5 - eff * .7 + di * 8).toFixed(1);
-    G.readout(20, 470, 360, [['Na⁺ ' + na + ' mmol/L', na < 133 || na > 147 ? '#ff6060' : '#5fe08a'], ['Urine osm ' + uosm + '   Output ' + uo + ' L/day', uosm < 200 ? '#ffb03a' : '#9fb3c2']], 15);
+    G.readout(20, 470, 360, [['Na⁺ ' + na + ' mEq/L', na < 133 || na > 147 ? '#ff6060' : '#5fe08a'], ['Urine osm ' + uosm + '   Output ' + uo + ' L/day', uosm < 200 ? '#ffb03a' : '#9fb3c2']], 15);
   }});
 
 S.push({id: 'rhabdo', sim: SIM, lv: 'Tissue', title: 'Rhabdomyolysis: muscle breakdown clogs the tubules', zout: 'atn',
   kw: /rhabdo|myoglobin|\bck\b|creatine kinase|crush|compartment|tea.?colou|tea.?color|cola|statin|exertion|heat stroke/i,
   steps: [
     {t: 'Muscle injury', d: 'Crush, prolonged lying after a fall, extreme exertion, heat stroke, seizures, statins, cocaine or compartment syndrome breaks muscle cell membranes.'},
-    {t: 'Contents pour out', d: 'Muscle releases <b>myoglobin</b>, <b>potassium</b>, phosphate, uric acid and <b>CK</b> (often &gt; 5× normal, can be over 100 000). Calcium is pulled into damaged muscle: low calcium early, high later. Fluid moves into the muscle: hypovolaemia.'},
-    {t: 'Myoglobin hits the tubule', d: 'Myoglobin is filtered. In acidic, concentrated urine it precipitates into <b>pigment casts</b> that block tubules, and its haem iron generates free radicals that injure tubule cells. Dipstick shows "blood" but the microscope shows no red cells; urine looks like tea or cola.'}],
-  tx: {on: 'Aggressive IV fluid', d: 'Large-volume isotonic fluid early, aiming for urine output of about <b>200–300 mL/h</b> (watch for overload). This dilutes myoglobin and washes casts through. Treat hyperkalaemia; do not give calcium for low calcium unless symptomatic (it deposits in muscle). Check compartments. Bicarbonate and mannitol are not proven. Dialysis for refractory K⁺, acidosis or anuria.', at: 1},
+    {t: 'Contents pour out', d: 'Muscle releases <b>myoglobin</b>, <b>potassium</b>, phosphate, uric acid and <b>CK</b> (often &gt; 5× normal, can be over 100 000). Calcium is pulled into damaged muscle: low calcium early, high later. Fluid moves into the muscle: hypovolemia.'},
+    {t: 'Myoglobin hits the tubule', d: 'Myoglobin is filtered. In acidic, concentrated urine it precipitates into <b>pigment casts</b> that block tubules, and its heme iron generates free radicals that injure tubule cells. Dipstick shows "blood" but the microscope shows no red cells; urine looks like tea or cola.'}],
+  tx: {on: 'Aggressive IV fluid', d: 'Large-volume isotonic fluid early, aiming for urine output of about <b>200–300 mL/h</b> (watch for overload). This dilutes myoglobin and washes casts through. Treat hyperkalemia; do not give calcium for low calcium unless symptomatic (it deposits in muscle). Check compartments. Bicarbonate and mannitol are not proven. Dialysis for refractory K⁺, acidosis or anuria.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#16100e', '#050403');
     const inj = G.on(0), rel = G.on(1), tub = G.on(2), tx = G.tx;
     // muscle fibres left
     for (let i = 0; i < 5; i++) { const y = 70 + i * 50, br = rel * (i % 2 ? 1 : .6); ctx.fillStyle = G.mix('#b03840', '#5a2028', br * .7); ctx.fillRect(20, y, 380, 40);
       ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 2; for (let k = 0; k < 38; k++) { ctx.beginPath(); ctx.moveTo(26 + k * 10, y + 4); ctx.lineTo(26 + k * 10, y + 36); ctx.stroke(); }
       if (br > .3) { ctx.fillStyle = '#16100e'; ctx.beginPath(); ctx.arc(150 + i * 40, y + 20, 14 * br, 0, G.TAU); ctx.fill(); } }
-    G.label(200, 95, rel > .3 ? 'Torn muscle cells' : 'Skeletal muscle fibres', 200, 30, {fs: 13});
+    G.label(200, 95, rel > .3 ? 'Torn muscle cells' : 'Skeletal muscle fibers', 200, 30, {fs: 13});
     if (rel > .05) G.flow(22, 2, (u, i) => G.along([[150 + (i % 5) * 40, 90 + (i % 5) * 50], [480, 330], [600, 380]], u), .3, (x, y, i) => i % 3 === 0 ? G.ion(x, y, 'K', '#a07ae8', 10, rel) : i % 3 === 1 ? G.ion(x, y, 'Mb', '#8a3020', 12, rel) : G.ion(x, y, 'CK', '#e8c04a', 11, rel));
     // tubule right
     const tw = [[560, 420], [700, 420], [840, 420], [990, 420]];
@@ -248,12 +248,12 @@ S.push({id: 'pyelo', sim: SIM, lv: 'Organ', title: 'Urinary infection climbing t
   }});
 
 S.push({id: 'ckd', sim: SIM, lv: 'Organ', title: 'Chronic kidney disease: bones, blood and acid', zin: 'glomerulus',
-  kw: /ckd|chronic kidney|egfr|phosph|pth|parathyroid|calcitriol|vitamin d|renal osteodystrophy|epo|erythropoietin|anaemia|anemia|sevelamer|calcium acetate|cinacalcet|metabolic acidosis/i,
+  kw: /ckd|chronic kidney|egfr|phosph|pth|parathyroid|calcitriol|vitamin d|renal osteodystrophy|epo|erythropoietin|anemia|anemia|sevelamer|calcium acetate|cinacalcet|metabolic acidosis/i,
   steps: [
     {t: 'What a kidney does besides urine', d: 'Healthy kidneys excrete <b>phosphate</b> and acid, make active vitamin D (<b>calcitriol</b>, 1-α-hydroxylase) and <b>erythropoietin</b> (EPO) from cells near the tubules.'},
     {t: 'Nephrons are lost', d: 'Diabetes, hypertension and glomerular disease destroy nephrons. The remaining ones work harder (hyperfiltration), which damages them too. GFR falls over years.'},
     {t: 'Phosphate, calcitriol and PTH', d: 'Phosphate builds up; FGF-23 rises; calcitriol falls so less calcium is absorbed. The parathyroids respond with high <b>PTH</b> that pulls calcium from bone: <b>renal bone disease</b>, itching, vascular calcification.'},
-    {t: 'Anaemia and acidosis', d: 'Less EPO means a normocytic <b>anaemia</b>. Failing acid excretion gives a metabolic <b>acidosis</b> (low bicarbonate), which also wastes muscle and bone. Potassium rises.'}],
+    {t: 'Anemia and acidosis', d: 'Less EPO means a normocytic <b>anemia</b>. Failing acid excretion gives a metabolic <b>acidosis</b> (low bicarbonate), which also wastes muscle and bone. Potassium rises.'}],
   tx: {on: 'Binders, vitamin D, EPO, bicarbonate', d: 'Low-phosphate diet and <b>phosphate binders</b> with meals (calcium acetate, sevelamer, lanthanum); active vitamin D or <b>cinacalcet</b> for high PTH; check iron, then <b>ESA</b> (EPO) to Hb about 10–11.5; <b>oral bicarbonate</b> if HCO₃⁻ &lt; 22. Slow progression with BP control, ACE inhibitor/ARB and SGLT2 inhibitor.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#121418', '#040506');
     const loss = G.on(1), mbd = G.on(2), an = G.on(3), tx = G.tx;

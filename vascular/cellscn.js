@@ -5,7 +5,7 @@ S.push({id: 'dvt-pe', sim: 'vascular', lv: 'Tissue', title: 'Deep vein clot: how
   kw: /dvt|deep vein|thromb|embol|\bpe\b|pulmonary embol|heparin|enoxaparin|apixaban|rivaroxaban|warfarin|virchow|clot|coag/i,
   steps: [
     {t: 'Leg vein with a valve', d: 'Calf muscles squeeze the deep veins and one-way <b>valves</b> keep blood moving toward the heart. Behind each valve cusp there is a small pocket where blood swirls slowly.'},
-    {t: "Virchow's triad", d: 'Clots form with <b>stasis</b> (bed rest, a long flight, a cast), <b>endothelial injury</b> (surgery, trauma, a line) and <b>hypercoagulability</b> (cancer, pregnancy, oestrogen, inherited thrombophilia). Platelets and red cells collect in the valve pocket.'},
+    {t: "Virchow's triad", d: 'Clots form with <b>stasis</b> (bed rest, a long flight, a cast), <b>endothelial injury</b> (surgery, trauma, a line) and <b>hypercoagulability</b> (cancer, pregnancy, estrogen, inherited thrombophilia). Platelets and red cells collect in the valve pocket.'},
     {t: 'The clot grows', d: 'Thrombin turns fibrinogen into <b>fibrin</b>, trapping red cells: a red, fibrin-rich venous clot. It grows along the vein toward the heart. The leg swells and aches.'},
     {t: 'A piece breaks off', d: 'The loose tail of the clot breaks away (an <b>embolus</b>) and travels up the inferior vena cava, through the right atrium and ventricle, into the pulmonary arteries.'}],
   tx: {on: 'Start anticoagulation', d: 'Heparin boosts antithrombin, which switches off thrombin and factor Xa; enoxaparin, apixaban and rivaroxaban mainly block Xa. They stop the clot growing and new clot forming, and the body\'s own plasmin slowly dissolves the existing one over weeks. Anticoagulants do not dissolve the clot themselves.', at: 1},
@@ -35,7 +35,7 @@ S.push({id: 'pe-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: a pulmona
   kw: /\bpe\b|pulmonary embol|massive|submassive|rv strain|right heart|tpa|alteplase|catheter.?direct|obstructive shock/i,
   steps: [
     {t: 'Normal circulation', d: 'The thin-walled <b>right ventricle</b> pumps into the low-pressure pulmonary arteries (mean ~15 mmHg). It is built for volume, not pressure.'},
-    {t: 'The embolus lodges', d: 'The clot jams in the pulmonary artery. Lung beyond it is ventilated but not perfused (<b>dead space</b>), and the remaining lung is over-perfused: V/Q mismatch → hypoxia, tachypnoea, tachycardia.'},
+    {t: 'The embolus lodges', d: 'The clot jams in the pulmonary artery. Lung beyond it is ventilated but not perfused (<b>dead space</b>), and the remaining lung is over-perfused: V/Q mismatch → hypoxia, tachypnea, tachycardia.'},
     {t: 'Right ventricle dilates', d: 'Pulmonary pressure rises. The RV stretches, its wall tension and oxygen demand rise, and the septum bows into the left ventricle (D-sign on echo). Troponin and BNP rise.'},
     {t: 'Obstructive shock', d: 'The squashed LV cannot fill, so cardiac output and blood pressure fall; the RV gets less coronary flow and fails further. This is <b>massive PE</b> (systolic BP < 90).'}],
   tx: {on: 'Thrombolysis / thrombectomy', d: 'In massive PE, systemic alteplase (or catheter-directed lysis or embolectomy) breaks up the clot so the RV can empty again. Give oxygen, small fluid boluses only (an over-stretched RV fails faster), and norepinephrine to protect coronary perfusion.', at: 1},
@@ -70,7 +70,7 @@ S.push({id: 'sepsis-endo', sim: 'vascular', lv: 'Cell', title: 'Septic shock at 
     {t: 'Healthy arteriole', d: 'Endothelial cells are coated with a sugary <b>glycocalyx</b>, sealed together, and wrapped by smooth muscle that keeps vascular tone. Plasma stays inside the vessel.'},
     {t: 'Bacteria trigger alarm', d: 'Bacterial products (e.g. endotoxin) bind immune receptors. Macrophages and neutrophils release cytokines (TNF-α, IL-1, IL-6). The response, not the bug, does most of the damage.'},
     {t: 'Vessels relax: blood pressure falls', d: 'Inducible <b>nitric oxide</b> synthase floods the wall with NO, smooth muscle relaxes and stops responding to catecholamines (vasoplegia). Systemic vascular resistance falls and MAP drops.'},
-    {t: 'Capillaries leak and clot', d: 'The glycocalyx sheds and junctions open, so plasma leaks into tissues (oedema, low circulating volume). Microclots form (DIC). Cells get less oxygen and make <b>lactate</b>.'}],
+    {t: 'Capillaries leak and clot', d: 'The glycocalyx sheds and junctions open, so plasma leaks into tissues (edema, low circulating volume). Microclots form (DIC). Cells get less oxygen and make <b>lactate</b>.'}],
   tx: {on: 'Antibiotics, fluids, norepinephrine', d: 'Early antibiotics and source control remove the trigger. A crystalloid bolus (about 30 mL/kg for hypotension or lactate ≥ 4) refills the leaky circulation. Norepinephrine acts on α₁ receptors to tighten the smooth muscle and raise MAP to ≥ 65; vasopressin is added when the dose climbs, and hydrocortisone for refractory shock.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#180e14', '#060305');
     const alarm = G.on(1), dil = G.on(2) * (1 - G.tx * .8), leak = G.on(3) * (1 - G.tx * .5);
@@ -102,8 +102,8 @@ S.push({id: 'athero', sim: 'vascular', lv: 'Cell', title: 'Atherosclerosis: how 
   kw: /atheroscl|plaque|stenos|claudic|\bpad\b|carotid|statin|cholesterol|ldl|peripheral arter|leriche|renal artery sten|mesenteric isch|chronic mesent/i,
   steps: [
     {t: 'Healthy artery wall', d: 'A single layer of <b>endothelium</b> lines the lumen over the thin intima; the <b>internal elastic lamina</b> separates it from the muscular <b>media</b>. Healthy endothelium makes nitric oxide, which keeps the wall relaxed and non-sticky.'},
-    {t: 'LDL gets in and is oxidised', d: 'Where flow is disturbed (branch points, the carotid bulb) the endothelium is stressed. <b>LDL cholesterol</b> slips through, sticks to the matrix and is oxidised. Smoking, high blood pressure and diabetes speed this up.'},
-    {t: 'Monocytes become foam cells', d: 'The endothelium puts out adhesion molecules (VCAM-1). <b>Monocytes</b> roll, stick, crawl in and become macrophages that swallow oxidised LDL through scavenger receptors, filling up with fat: <b>foam cells</b>, the fatty streak.'},
+    {t: 'LDL gets in and is oxidized', d: 'Where flow is disturbed (branch points, the carotid bulb) the endothelium is stressed. <b>LDL cholesterol</b> slips through, sticks to the matrix and is oxidized. Smoking, high blood pressure and diabetes speed this up.'},
+    {t: 'Monocytes become foam cells', d: 'The endothelium puts out adhesion molecules (VCAM-1). <b>Monocytes</b> roll, stick, crawl in and become macrophages that swallow oxidized LDL through scavenger receptors, filling up with fat: <b>foam cells</b>, the fatty streak.'},
     {t: 'Fibrous cap and necrotic core', d: 'Foam cells die and spill lipid into a soft <b>necrotic core</b>. Smooth muscle cells migrate up from the media and lay down collagen: the <b>fibrous cap</b>. The plaque grows inward and narrows the lumen; the artery first remodels outward to hide it.'},
     {t: 'A narrowed artery', d: 'Once the lumen is narrowed by about 70%, flow falls when demand rises: angina or claudication on exertion. Plaques with a thick cap are stable; thin caps over big lipid cores are the ones that rupture.'}],
   tx: {on: 'Statin, stop smoking, BP control', d: 'A high-intensity statin lowers LDL by about 50%, shrinks the lipid core, calms macrophages and thickens the fibrous cap, turning a vulnerable plaque into a stable one. Stopping smoking and controlling blood pressure and glucose protect the endothelium. Aspirin stops platelets sticking if the cap cracks.', at: 3},
@@ -134,7 +134,7 @@ S.push({id: 'athero', sim: 'vascular', lv: 'Cell', title: 'Atherosclerosis: how 
     for (let i = 0; i < 14; i++) { const x = 35 + i * 72, b = Math.exp(-(((x - 500) / 260) ** 2)); G.cell(x, 206 - b * grow * 140, 32, 7, {fill: G.mix('#f0b8c0', '#d090a0', ldl * (1 - tx)), edge: '#a05060', nr: .3, seed: i + 9}); }
     // LDL particles entering
     if (ldl > .02) { G.flow(18, 6, (u, i) => [260 + i * 26, 120 + u * 160], .12, (x, y, i, u) => G.dot(x, y, 7, u > .55 ? '#c8a020' : '#f0d050', 3, ldl * (1 - tx * .7)));
-      G.label(300, 120, 'LDL', 280, 90, {fs: 13, col: '#ffe080', a: ldl * (1 - tx * .7)}); G.label(330, 285, 'Oxidised LDL', 230, 300, {fs: 12, col: '#ffe080', a: ldl * (1 - cap)}); }
+      G.label(300, 120, 'LDL', 280, 90, {fs: 13, col: '#ffe080', a: ldl * (1 - tx * .7)}); G.label(330, 285, 'Oxidized LDL', 230, 300, {fs: 12, col: '#ffe080', a: ldl * (1 - cap)}); }
     // monocytes rolling in -> foam cells
     if (foam > .02) { const u = (G.t * .18) % 1; G.wbc(80 + u * 280, 175 + Math.sin(u * 9) * 4, 18, foam * (1 - cap * .6), '#d8d0f0');
       G.label(150, 175, 'Monocyte sticks and crawls in', 170, 60, {fs: 12, a: foam * (1 - cap * .6)});
@@ -142,12 +142,12 @@ S.push({id: 'athero', sim: 'vascular', lv: 'Cell', title: 'Atherosclerosis: how 
       G.label(620, 285 - grow * 40, 'Foam cells (fat-filled macrophages)', 760, 250, {fs: 12, a: foam * (1 - cap * .5)}); }
     // stenosis meter
     const st = Math.round(grow * 72);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 200, 60); G.text(35, 42, 'Narrowing ' + st + '%', {al: 'left', fs: 17, col: st > 69 ? '#ff7060' : st > 40 ? '#ffb03a' : '#5fe08a'}); G.text(35, 66, tx > .3 ? 'LDL target < 1.4 mmol/L' : 'Flow ' + (st > 69 ? 'limited on exertion' : 'normal at rest'), {al: 'left', fs: 13});
+    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 200, 60); G.text(35, 42, 'Narrowing ' + st + '%', {al: 'left', fs: 17, col: st > 69 ? '#ff7060' : st > 40 ? '#ffb03a' : '#5fe08a'}); G.text(35, 66, tx > .3 ? 'LDL target < 55 mg/dL' : 'Flow ' + (st > 69 ? 'limited on exertion' : 'normal at rest'), {al: 'left', fs: 13});
   }});
 S.push({id: 'plaque-rupture', sim: 'vascular', lv: 'Tissue', title: 'Plaque rupture: from a crack to a blocked artery', zin: 'athero', zout: null,
   kw: /rupture|thromb|occlusion|acute limb|ali\b|stroke|mca|embolus|stemi|acute coronary|aspirin|clopidogrel|platelet|stent|antiplatelet|blue toe|cholesterol embol/i,
   steps: [
-    {t: 'Vulnerable plaque', d: 'A large lipid core under a <b>thin fibrous cap</b> (under 65 micrometres), full of inflammatory macrophages that release enzymes (matrix metalloproteinases) that digest the collagen.'},
+    {t: 'Vulnerable plaque', d: 'A large lipid core under a <b>thin fibrous cap</b> (under 65 micrometers), full of inflammatory macrophages that release enzymes (matrix metalloproteinases) that digest the collagen.'},
     {t: 'The cap cracks', d: 'A surge in blood pressure or heart rate (morning, exertion, emotion) splits the weakened shoulder of the cap. The core is exposed to blood: <b>tissue factor</b> and collagen are the strongest clotting triggers in the body.'},
     {t: 'Platelets stick and clump', d: 'Platelets <b>adhere</b> to collagen through von Willebrand factor (GP Ib), <b>activate</b> and release ADP and thromboxane A₂, then <b>aggregate</b> by linking fibrinogen bridges across GP IIb/IIIa: a white platelet plug.'},
     {t: 'Thrombin and fibrin', d: 'Tissue factor starts the clotting cascade: <b>thrombin</b> turns fibrinogen into fibrin strands that trap red cells. The clot can block the artery completely (infarction) or break off downstream (embolism, blue toes, stroke).'}],
@@ -185,8 +185,8 @@ S.push({id: 'dissect-wall', sim: 'vascular', lv: 'Tissue', title: 'Cutaway: aort
   steps: [
     {t: 'Three layers of the aortic wall', d: 'The <b>intima</b> (endothelium) lines the lumen; the thick <b>media</b> is layers of elastic lamellae and smooth muscle that stretch with each beat; the <b>adventitia</b> outside holds the vasa vasorum and nerves. Hypertension, age, Marfan syndrome and bicuspid valves weaken the media (cystic medial degeneration).'},
     {t: 'The intimal tear', d: 'A tear in the intima, usually on the outer curve just above the aortic valve or just past the left subclavian, lets high-pressure blood punch into the media.'},
-    {t: 'A false lumen forms', d: 'Each heartbeat drives blood along the middle of the media, peeling the layers apart for centimetres in seconds: a <b>false lumen</b> separated from the true lumen by the intimal flap. The outer wall is now thin: it can rupture.'},
-    {t: 'Malperfusion', d: 'The pressurised false lumen squeezes the <b>true lumen</b> and can cover or shear off branch arteries: stroke (carotids), paraplegia (spinal arteries), dead bowel (SMA), failing kidneys and cold legs. Backwards it reaches the valve and coronaries (aortic regurgitation, MI, tamponade).'}],
+    {t: 'A false lumen forms', d: 'Each heartbeat drives blood along the middle of the media, peeling the layers apart for centimeters in seconds: a <b>false lumen</b> separated from the true lumen by the intimal flap. The outer wall is now thin: it can rupture.'},
+    {t: 'Malperfusion', d: 'The pressurized false lumen squeezes the <b>true lumen</b> and can cover or shear off branch arteries: stroke (carotids), paraplegia (spinal arteries), dead bowel (SMA), failing kidneys and cold legs. Backwards it reaches the valve and coronaries (aortic regurgitation, MI, tamponade).'}],
   tx: {on: 'Beta-blocker then vasodilator; repair', d: 'Lowering the heart rate first (esmolol or labetalol to under 60) reduces the force of each ejection (dP/dt) that drives the tear; then a vasodilator brings systolic pressure to 100 to 120. Type A needs emergency surgery; complicated type B gets a stent graft that covers the entry tear, so the false lumen stops filling and clots.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#150b0e', '#050304');
     const tear = G.on(1), fl = G.on(2), mal = G.on(3), tx = G.tx;
@@ -252,7 +252,7 @@ S.push({id: 'aaa-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: an abdom
     {t: 'The wall weakens', d: 'Smoking, age and male sex drive inflammation in the wall. Macrophages release <b>matrix metalloproteinases</b> that break down elastin; smooth muscle cells die. The aorta widens: an aneurysm is 3 cm or more.'},
     {t: 'Laplace law: bigger means weaker', d: 'Wall tension = pressure × radius ÷ wall thickness. As the aneurysm widens and the wall thins, tension rises, so it grows faster. Laminated <b>mural thrombus</b> lines the sac.'},
     {t: 'Rupture', d: 'Usually into the left retroperitoneum, where the tissues briefly contain it (back or flank pain, shock, a pulsatile mass). Rupture into the free peritoneum is quickly fatal. Risk climbs steeply above 5.5 cm.'}],
-  tx: {on: 'EVAR stent graft', d: 'An endovascular stent graft, passed up from the femoral arteries, lands in normal aorta below the renal arteries and in both iliac arteries. Blood runs through the graft, the sac is depressurised and usually shrinks. Endoleaks (blood still entering the sac) need lifelong scans.', at: 1},
+  tx: {on: 'EVAR stent graft', d: 'An endovascular stent graft, passed up from the femoral arteries, lands in normal aorta below the renal arteries and in both iliac arteries. Blood runs through the graft, the sac is depressurized and usually shrinks. Endoleaks (blood still entering the sac) need lifelong scans.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#120c10', '#050304');
     const weak = G.on(1), lap = G.on(2), rup = G.on(3) * (1 - G.tx), tx = G.tx;
     const beat = Math.pow(G.pulse(1.2), 3), D = 1 + weak * .9 + lap * .7, bulge = (D - 1) * (1 + beat * .05);
@@ -288,7 +288,7 @@ S.push({id: 'compartment', sim: 'vascular', lv: 'Tissue', title: 'Cross-section:
     {t: 'Four compartments of the lower leg', d: 'Tough <b>fascia</b> wraps the leg muscles into four closed boxes: anterior (deep fibular nerve, anterior tibial artery), lateral (superficial fibular nerve), superficial posterior (calf muscles) and deep posterior (posterior tibial artery and tibial nerve). Fascia does not stretch.'},
     {t: 'Swelling in a closed box', d: 'Bleeding from a fracture, crush, burns, a tight cast or <b>reperfusion</b> after an artery is opened makes the muscle swell. The pressure inside the compartment climbs.'},
     {t: 'Veins collapse, then capillaries', d: 'Thin-walled <b>veins</b> close first, so blood cannot leave and swelling worsens. When compartment pressure nears capillary pressure, <b>capillary flow stops</b>, even though the big arteries are open and foot pulses are often still present.'},
-    {t: 'Muscle and nerve die', d: 'Nerves become ischaemic within about an hour (tingling, numb first web space), muscle in 4 to 6 hours (myoglobin, potassium, kidney injury). Early sign: <b>pain out of proportion</b> and pain on passive stretch. Pulselessness is late.'}],
+    {t: 'Muscle and nerve die', d: 'Nerves become ischemic within about an hour (tingling, numb first web space), muscle in 4 to 6 hours (myoglobin, potassium, kidney injury). Early sign: <b>pain out of proportion</b> and pain on passive stretch. Pulselessness is late.'}],
   tx: {on: 'Four-compartment fasciotomy', d: 'Long incisions through the skin and fascia (two incisions to open all four compartments) let the muscle swell outward. Pressure falls at once, veins and capillaries refill. Diagnose by clinical signs or delta pressure (diastolic BP minus compartment pressure) under 30 mmHg.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#140c10', '#050304');
     const sw = G.on(1) * (1 - G.tx), ven = G.on(2) * (1 - G.tx), dead = G.on(3) * (1 - G.tx), tx = G.tx;
@@ -305,7 +305,7 @@ S.push({id: 'compartment', sim: 'vascular', lv: 'Tissue', title: 'Cross-section:
       G.label(x, y, n, i === 0 ? cx + 250 : i === 1 ? cx + 360 : i === 2 ? cx - 200 : cx - 250, i === 0 ? cy - 230 : i === 1 ? cy + 120 : i === 2 ? cy - 120 : cy + 250, {fs: 12}); });
     // vessels: artery stays open, vein collapses, capillaries stop
     const vx = cx + 90, vy = cy - 150; G.dot(vx, vy, 8, '#d01a28'); ctx.fillStyle = '#4a2a6a'; ctx.beginPath(); ctx.ellipse(vx + 20, vy + 4, 8, 8 * (1 - ven * .85), 0, 0, G.TAU); ctx.fill(); G.dot(vx - 16, vy + 4, 5, '#f0d040');
-    G.label(vx, vy, 'Anterior tibial artery (open)', 760, 120, {fs: 12}); G.label(vx + 20, vy + 4, ven > .3 ? 'Vein squashed flat' : 'Veins', 760, 160, {fs: 12, col: ven > .3 ? '#ffb0a0' : '#e8f6fa'}); G.label(vx - 16, vy + 4, dead > .3 ? 'Nerve ischaemic' : 'Deep fibular nerve', 760, 200, {fs: 12});
+    G.label(vx, vy, 'Anterior tibial artery (open)', 760, 120, {fs: 12}); G.label(vx + 20, vy + 4, ven > .3 ? 'Vein squashed flat' : 'Veins', 760, 160, {fs: 12, col: ven > .3 ? '#ffb0a0' : '#e8f6fa'}); G.label(vx - 16, vy + 4, dead > .3 ? 'Nerve ischemic' : 'Deep fibular nerve', 760, 200, {fs: 12});
     G.flow(18, 7, (u, i) => [cx + 70 + Math.cos(i) * 40 + u * 60, cy - 180 + Math.sin(i * 2) * 30], .4 * (1 - ven * .95), (x, y, i) => G.rbc(x, y, 5, i, '#c8242c', 1 - ven * .8));
     if (sw > .05) for (let i = 0; i < 12; i++) G.arrow(cx + 110 + Math.cos(i / 12 * G.TAU) * 50, cy - 160 + Math.sin(i / 12 * G.TAU) * 36, cx + 110 + Math.cos(i / 12 * G.TAU) * 80, cy - 160 + Math.sin(i / 12 * G.TAU) * 60, '#ffd070', 2, sw * .7);
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(cx + 230, cy - 120); ctx.lineTo(cx + 250, cy + 30); ctx.moveTo(cx - 200, cy + 40); ctx.lineTo(cx - 190, cy + 180); ctx.stroke(); ctx.restore(); G.label(cx + 240, cy - 50, 'Fasciotomy incisions', 760, 300, {fs: 13, col: '#c8f0ff', a: tx}); }
@@ -314,13 +314,13 @@ S.push({id: 'compartment', sim: 'vascular', lv: 'Tissue', title: 'Cross-section:
     G.text(755, 458, 'Diastolic BP ' + dia, {al: 'left', fs: 16}); G.text(755, 490, 'Delta P ' + dp + (dp < 30 ? '  → fasciotomy' : ''), {al: 'left', fs: 17, col: dp < 30 ? '#ff6060' : '#5fe08a'});
     G.text(755, 512, 'Pulse ' + (dead > .5 ? 'often still present' : 'present'), {al: 'left', fs: 13, col: '#9fb3c2'});
   }});
-S.push({id: 'starling', sim: 'vascular', lv: 'Cell', title: 'Capillary: why fluid leaks out (oedema)', zout: null,
-  kw: /oedema|edema|swell|starling|albumin|capillary|nephrotic|heart failure|venous hypert|cvi|venous ulcer|leak|lymph/i,
+S.push({id: 'starling', sim: 'vascular', lv: 'Cell', title: 'Capillary: why fluid leaks out (edema)', zout: null,
+  kw: /edema|edema|swell|starling|albumin|capillary|nephrotic|heart failure|venous hypert|cvi|venous ulcer|leak|lymph/i,
   steps: [
     {t: 'Forces across a capillary', d: 'At the arterial end <b>hydrostatic pressure</b> (about 35 mmHg) pushes fluid out; <b>oncotic pressure</b> from albumin (about 25 mmHg) pulls it back in. The <b>glycocalyx</b> on the endothelium is the real filter. Most filtered fluid returns through the <b>lymphatics</b>, not at the venous end.'},
-    {t: 'High venous pressure', d: 'Heart failure, a DVT, valve failure in leg veins or standing all day raises capillary hydrostatic pressure. More fluid is pushed out than lymph can carry: pitting oedema, worst in dependent parts.'},
+    {t: 'High venous pressure', d: 'Heart failure, a DVT, valve failure in leg veins or standing all day raises capillary hydrostatic pressure. More fluid is pushed out than lymph can carry: pitting edema, worst in dependent parts.'},
     {t: 'Low albumin', d: 'Nephrotic syndrome, liver failure and malnutrition lower plasma albumin. With less oncotic pull, fluid stays in the tissues even at normal pressures.'},
-    {t: 'Leaky capillaries', d: 'Sepsis, burns and anaphylaxis damage the glycocalyx and open the gaps between endothelial cells: albumin itself leaks out, so giving albumin or more fluid helps less and adds to the oedema.'}],
+    {t: 'Leaky capillaries', d: 'Sepsis, burns and anaphylaxis damage the glycocalyx and open the gaps between endothelial cells: albumin itself leaks out, so giving albumin or more fluid helps less and adds to the edema.'}],
   tx: {on: 'Lower venous pressure', d: 'Diuretics in heart failure, anticoagulation for a DVT, compression and elevation for venous insufficiency bring capillary pressure back down so filtration falls and lymph can keep up. Treat the cause of low albumin or the leak.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#10121a', '#040507');
     const hp = G.on(1) * (1 - G.tx), alb = G.only(2) + G.on(3) * 0, leak = G.on(3), tx = G.tx;
@@ -347,14 +347,14 @@ S.push({id: 'starling', sim: 'vascular', lv: 'Cell', title: 'Capillary: why flui
     ctx.strokeStyle = '#a8d878'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(100, 560); ctx.bezierCurveTo(400, 520, 600, 590, 950, 540); ctx.stroke(); G.label(800, 555, 'Lymphatic drains extra fluid', 820, 500, {fs: 12, col: '#d0f0a0'});
     G.text(160, 40, 'Arterial end', {fs: 14, col: '#ff9080'}); G.text(860, 40, 'Venous end', {fs: 14, col: '#a0a0ff'});
     const P = Math.round(35 + hp * 15), O = Math.round(25 - alb * 12 - leak * 6); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(740, 360, 240, 90);
-    G.text(755, 385, 'Push out (Pc) ' + P + ' mmHg', {al: 'left', fs: 16, col: P > 40 ? '#ffb03a' : '#cfdbe4'}); G.text(755, 412, 'Pull in (πc) ' + O + ' mmHg', {al: 'left', fs: 16, col: O < 20 ? '#ffb03a' : '#cfdbe4'}); G.text(755, 438, (P - O > 14 ? 'Oedema forming' : 'Balanced: lymph keeps up'), {al: 'left', fs: 14, col: P - O > 14 ? '#ff7060' : '#5fe08a'});
+    G.text(755, 385, 'Push out (Pc) ' + P + ' mmHg', {al: 'left', fs: 16, col: P > 40 ? '#ffb03a' : '#cfdbe4'}); G.text(755, 412, 'Pull in (πc) ' + O + ' mmHg', {al: 'left', fs: 16, col: O < 20 ? '#ffb03a' : '#cfdbe4'}); G.text(755, 438, (P - O > 14 ? 'Edema forming' : 'Balanced: lymph keeps up'), {al: 'left', fs: 14, col: P - O > 14 ? '#ff7060' : '#5fe08a'});
   }});
 S.push({id: 'vein-valve', sim: 'vascular', lv: 'Tissue', title: 'Calf muscle pump, failing valves and varicose veins', zout: null,
   kw: /varicose|venous insuff|venous ulcer|cvi|reflux|saphenous|thrombophleb|compression|post.?thrombotic|ablat/i,
   steps: [
     {t: 'Calf muscle pump', d: 'When the calf contracts it squeezes the deep veins and pushes blood up toward the heart; one-way <b>valves</b> stop it falling back when the muscle relaxes. Walking drops the pressure in the ankle veins from about 90 to about 30 mmHg.'},
     {t: 'Valves fail', d: 'A widened vein (genetics, pregnancy, standing) or a valve scarred by an old DVT can no longer close: <b>reflux</b>. Blood falls back down with every relaxation and the leg veins stay at high pressure when you walk (ambulatory venous hypertension).'},
-    {t: 'Varicose veins and skin damage', d: 'Superficial veins stretch and twist (varicose veins). High pressure pushes red cells and fibrinogen out: <b>haemosiderin</b> staining, eczema, hardened skin (lipodermatosclerosis) and finally a <b>venous ulcer</b> above the medial ankle.'}],
+    {t: 'Varicose veins and skin damage', d: 'Superficial veins stretch and twist (varicose veins). High pressure pushes red cells and fibrinogen out: <b>hemosiderin</b> staining, eczema, hardened skin (lipodermatosclerosis) and finally a <b>venous ulcer</b> above the medial ankle.'}],
   tx: {on: 'Compression and ablation', d: 'Compression stockings or bandages squeeze the leg from outside, narrowing the veins so the valve leaflets meet again and the pump works. Closing the refluxing saphenous vein (heat or glue ablation) removes the leak and helps ulcers heal faster.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#10101a', '#040407');
     const fail = G.on(1) * (1 - G.tx * .8), skin = G.on(2) * (1 - G.tx * .6), tx = G.tx;
@@ -375,7 +375,7 @@ S.push({id: 'vein-valve', sim: 'vascular', lv: 'Tissue', title: 'Calf muscle pum
     // skin panel
     ctx.fillStyle = G.mix('#d9a88c', '#8a5a3a', skin * .8); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(700, 240, 260, 300, 20) : ctx.rect(700, 240, 260, 300); ctx.fill();
     if (skin > .05) { G.swarm(30, 6, 720, 380, 220, 140, (xx, yy) => G.dot(xx, yy, 5, '#6a3a1a', 0, skin)); ctx.fillStyle = G.rgba('#e8c0a0', skin); ctx.beginPath(); ctx.ellipse(830, 480, 60 * skin, 30 * skin, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = G.rgba('#c0505a', skin); ctx.lineWidth = 3; ctx.stroke();
-      G.label(830, 480, 'Venous ulcer (medial ankle)', 830, 570, {fs: 12, col: '#ffd0a0', a: skin}); G.label(760, 400, 'Haemosiderin staining', 800, 210, {fs: 12, a: skin});
+      G.label(830, 480, 'Venous ulcer (medial ankle)', 830, 570, {fs: 12, col: '#ffd0a0', a: skin}); G.label(760, 400, 'Hemosiderin staining', 800, 210, {fs: 12, a: skin});
       ctx.strokeStyle = G.rgba('#4a3a8a', skin); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(740, 250); for (let k = 0; k < 8; k++) ctx.quadraticCurveTo(760 + (k % 2 ? 40 : -10), 270 + k * 16, 750 + (k % 2 ? -10 : 30), 280 + k * 16); ctx.stroke(); }
     else G.text(830, 390, 'Healthy skin', {fs: 14});
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx * .5; ctx.fillStyle = '#c8d8e8'; for (let k = 0; k < 10; k++) ctx.fillRect(x - w0 - 140, 60 + k * 50, 2 * (w0 + 140), 6); ctx.restore(); G.label(x - w0 - 120, 520, 'Compression narrows the vein', 140, 560, {fs: 13, col: '#c8f0ff', a: tx}); }
@@ -387,7 +387,7 @@ S.push({id: 'gca-wall', sim: 'vascular', lv: 'Tissue', title: 'Giant cell arteri
     {t: 'Normal temporal artery', d: 'A medium-sized artery with intima, a muscular media and the internal elastic lamina between them. Its adventitia carries tiny vasa vasorum and resident <b>dendritic cells</b> that watch for danger.'},
     {t: 'The immune attack', d: 'In people over 50, adventitial dendritic cells are activated and recruit <b>CD4 T cells</b> (Th1 and Th17) and macrophages, which spread inward. Interleukin-6 drives fever, fatigue, a high CRP and ESR.'},
     {t: 'Giant cells at the elastic lamina', d: 'Macrophages fuse into multinucleated <b>giant cells</b> that cluster at the internal elastic lamina and break it up. The media is damaged, but the main damage is that growth factors make the <b>intima thicken</b>.'},
-    {t: 'Lumen closes: ischaemia', d: 'Intimal hyperplasia narrows or blocks the lumen: jaw claudication, scalp tenderness and, most feared, the <b>posterior ciliary arteries</b>, causing sudden permanent blindness (arteritic anterior ischaemic optic neuropathy).'}],
+    {t: 'Lumen closes: ischemia', d: 'Intimal hyperplasia narrows or blocks the lumen: jaw claudication, scalp tenderness and, most feared, the <b>posterior ciliary arteries</b>, causing sudden permanent blindness (arteritic anterior ischemic optic neuropathy).'}],
   tx: {on: 'High-dose steroids now', d: 'Glucocorticoids switch off the T cells and macrophages and stop new intimal growth within days; start before the biopsy or ultrasound if vision is threatened (IV methylprednisolone for visual symptoms). Tocilizumab, which blocks interleukin-6, reduces relapses and steroid dose. Already lost vision rarely returns.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#140c12', '#050305');
     const inf = G.on(1) * (1 - G.tx * .8), gc = G.on(2) * (1 - G.tx * .6), clos = G.on(3) * (1 - G.tx * .5), tx = G.tx;

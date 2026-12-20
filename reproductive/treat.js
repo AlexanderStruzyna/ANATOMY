@@ -2,9 +2,9 @@
 // A search box finds any treatment in the catalogue, not only the buttons offered.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=177';
-import {TX, TX_CATS} from './tx.js?v=177';
-import {CASES, caseById} from './cases.js?v=177';
+import * as C from './core.js?v=214';
+import {TX, TX_CATS} from './tx.js?v=214';
+import {CASES, caseById} from './cases.js?v=214';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -19,7 +19,7 @@ const EVENTS = [
   {after:['mag'], msg:'Respiratory rate 8, patellar reflexes absent: magnesium toxicity.', fix:['calcium'], vit:{rr:8, spo2:90}},
   {after:['abc', 'fluids', 'mtp'], msg:'BP falling again: 78/40 with ongoing loss.', fix:['mtp', 'fluids', 'txa'], vit:{sbp:78, dbp:40, hr:134}, need:c => c.v.sbp < 100},
   {after:['labetalol', 'hydralazine', 'nifedipine'], msg:'Overshoot: BP 88/50 and the fetal heart rate is dropping.', fix:['fluids', 'lud'], vit:{sbp:88, dbp:50}},
-  {after:['mtp'], msg:'Ionised calcium 0.8 after massive transfusion; the BP is sagging.', fix:['calcium'], vit:{sbp:84}},
+  {after:['mtp'], msg:'Ionized calcium 0.8 after massive transfusion; the BP is sagging.', fix:['calcium'], vit:{sbp:84}},
 ];
 let G = null, timer = 0, host = null;
 
@@ -138,7 +138,7 @@ export function initTreat(UI) {
   }
   function end(win, quit) {
     G.over = true; G.win = win; stop();
-    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilised in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'});
+    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilized in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'});
     applyVitals(); renderGame();
   }
   function debrief() {

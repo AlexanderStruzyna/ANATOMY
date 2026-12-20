@@ -1,11 +1,11 @@
 // Treat tab: pick a patient and a level, then manage them while the physiology runs. Every treatment is searchable.
 // Easy: the next right step glows and the patient does not deteriorate. Medium: no glow (💡 Hint costs a little) and
 // the patient slowly worsens. Extreme: faster time, faster decline, surprise complications, bigger penalties.
-import * as C from './core.js?v=175';
-import {TX, TX_CATS} from './tx.js?v=175';
-import {CASES, GROUPS, caseById} from './cases.js?v=175';
-import {P, step, ECG} from './phys.js?v=175';
-import {setNephState} from './nephron.js?v=175';
+import * as C from './core.js?v=214';
+import {TX, TX_CATS} from './tx.js?v=214';
+import {CASES, GROUPS, caseById} from './cases.js?v=214';
+import {P, step, ECG} from './phys.js?v=214';
+import {setNephState} from './nephron.js?v=214';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -15,9 +15,9 @@ const EVENTS = [
   {after:['insdex', 'insulinInf'], msg:'Glucose 48 an hour after insulin: sweaty and confused.', fix:['d5w', 'lr', 'ns'], fx:P => { P.glu = 48; }, why:'Insulin with too little dextrose, especially in kidney failure (insulin is cleared by the kidney): give dextrose.'},
   {after:['lr', 'ns', 'bolusSmall'], need:c => (c.p?.vol ?? 0) >= 0 || c.id === 'atn', msg:'SpO₂ 86% and crackles to the mid-zones after the fluid.', fix:['furo', 'crrt', 'hd'], fx:P => { P.tbw += 2; }, why:'Fluid overload: diurese if the kidneys respond, otherwise ultrafiltrate.'},
   {after:['foley'], need:c => c.p?.obstrSite === 'bladder', msg:'Urine output now 350 mL/h after the catheter: post-obstructive diuresis.', fix:['lr', 'ns', 'bmp'], fx:P => { P.frac = 0.08; }, why:'Replace about half to three-quarters of the urine output and check electrolytes every 6-12 h.'},
-  {after:['hts'], msg:'Na up 11 mmol/L in 6 hours: too fast.', fix:['desmo', 'd5w'], fx:P => { P.nae += 11 * P.tbw; }, why:'Over-correction risks osmotic demyelination: re-lower with desmopressin and D5W.'},
+  {after:['hts'], msg:'Na up 11 mEq/L in 6 hours: too fast.', fix:['desmo', 'd5w'], fx:P => { P.nae += 11 * P.tbw; }, why:'Over-correction risks osmotic demyelination: re-lower with desmopressin and D5W.'},
   {after:['crrt'], msg:'The CRRT filter clotted: TMP alarm, circuit lost.', fix:['crrt'], fx:P => { P.dial = null; }, why:'Check anticoagulation (citrate), filtration fraction under 20-25%, access position, and use pre-dilution.'},
-  {after:['abx'], need:c => c.p?.sepsis, msg:'MAP 58 despite 30 mL/kg fluid.', fix:['norepi'], fx:P => { P.sepsis += 0.5; }, why:'Septic shock: start a vasopressor (noradrenaline) to MAP 65.'},
+  {after:['abx'], need:c => c.p?.sepsis, msg:'MAP 58 despite 30 mL/kg fluid.', fix:['norepi'], fx:P => { P.sepsis += 0.5; }, why:'Septic shock: start a vasopressor (norepinephrine) to MAP 65.'},
 ];
 let G = null, timer = 0, host;
 export function initTreat(UI) {
@@ -118,7 +118,7 @@ export function initTreat(UI) {
     const score = Math.max(0, Math.round(G.stab - G.harm * 5 - G.hints * 2));
     const steps = c.tx.steps.map((s, i) => `<li class="${G.done[i] ? 'ok' : 'bad'}">${G.done[i] ? '✓' : '✗'} ${s.map(k => esc(TX[k].n)).join(' or ')}<br><span class="small">${esc(TX[s[0]].why)}</span></li>`).join('');
     const harms = Object.entries(c.tx.harm || {}).map(([k, w]) => `<li class="${G.used.get(k) === 'harm' ? 'bad' : ''}"><b>${esc(TX[k]?.n || k)}</b>: ${esc(w)}</li>`).join('');
-    const html = `<div class="note ${win ? 'ok' : 'bad'}" style="margin-top:8px"><b>${win ? 'Patient stabilised' : P.k >= 9.5 ? 'Cardiac arrest from hyperkalaemia' : 'The patient deteriorated'}</b>${win ? ` · score ${score}` : ''}</div>
+    const html = `<div class="note ${win ? 'ok' : 'bad'}" style="margin-top:8px"><b>${win ? 'Patient stabilized' : P.k >= 9.5 ? 'Cardiac arrest from hyperkalemia' : 'The patient deteriorated'}</b>${win ? ` · score ${score}` : ''}</div>
       <h3>The plan</h3><ul class="chlog">${steps}</ul>${harms ? `<h3>Avoid</h3><ul class="chlog">${harms}</ul>` : ''}<div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>
       <button class="btn go" id="tagain">Play again</button>`;
     $('#tend').innerHTML = html; $('#tagain').onclick = () => start(c.id, G.lvl);

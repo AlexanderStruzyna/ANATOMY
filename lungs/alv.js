@@ -1,10 +1,10 @@
 // Alveoli close-up: one acinus (a terminal bronchiole, its alveoli and their capillaries) drawn live for the chosen lobe.
 // It breathes with the simulation and shows what the disease is doing at the level of gas exchange:
 // fluid, pus, collapse, hyaline membranes, broken walls, thick walls, overstretching, empty capillaries, CO on haemoglobin.
-import {Sx, onVent} from './phys.js?v=206';
-import {current} from './path.js?v=206';
-import {VQ} from './vq.js?v=206';
-import {LOBES} from './path.js?v=206';
+import {Sx, onVent} from './phys.js?v=214';
+import {current} from './path.js?v=214';
+import {VQ} from './vq.js?v=214';
+import {LOBES} from './path.js?v=214';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 let pop = null, lobe = 2, cv = null, info = null, t0 = performance.now();
@@ -117,7 +117,7 @@ function describe(s) {
   const L = [];
   if (s.pus > 0.3) L.push('<b>Pus fills the alveoli</b> (neutrophils, bacteria, fibrin). Blood still flows past but cannot pick up oxygen: <b>shunt</b>, so extra oxygen helps less.');
   if (s.collapse > 0.4) L.push('<b>Alveoli have collapsed</b> (atelectasis or compression). No air reaches them: shunt. PEEP, recruitment, re-expansion or draining the pleura opens them.');
-  if (s.fluid > 0.3) L.push('<b>Oedema fluid</b> floods the alveoli from the capillaries (high pressure in heart failure). Froth blocks gas exchange; PEEP pushes fluid back.');
+  if (s.fluid > 0.3) L.push('<b>Edema fluid</b> floods the alveoli from the capillaries (high pressure in heart failure). Froth blocks gas exchange; PEEP pushes fluid back.');
   if (s.ards > 0.3) L.push('<b>ARDS:</b> leaky capillaries flood some alveoli with protein-rich fluid; <b>hyaline membranes</b> (pink lining) form, others collapse. Only part of the lung is open: the "baby lung".');
   if (s.ggo > 0.3) L.push('<b>Ground glass:</b> alveoli partly filled and walls inflamed (viral pneumonia), so air spaces are hazy rather than solid.');
   if (s.emph > 0.3) L.push('<b>Emphysema:</b> alveolar walls are destroyed (dashed) and merge into big floppy spaces with fewer capillaries: less surface for gas exchange and air trapping.');
@@ -126,7 +126,7 @@ function describe(s) {
   else if (s.q > 1.3) L.push('<b>Extra blood flow</b> is being diverted here from blocked or collapsed areas.');
   if (s.over > 0.2) L.push('<b>Overdistension</b> (plateau above 30): alveoli are stretched thin and their capillaries flattened: volutrauma, more dead space, higher right-heart load.');
   if (s.spasm > 0.3) L.push('<b>Bronchospasm:</b> smooth muscle squeezes the bronchiole; air gets in but struggles to get out (air trapping).');
-  if (s.co > 0.2) L.push('<b>Carbon monoxide</b> grabs haemoglobin 200× more tightly than O2: the blood looks cherry red and the pulse oximeter reads normal, but little oxygen is carried.');
+  if (s.co > 0.2) L.push('<b>Carbon monoxide</b> grabs hemoglobin 200× more tightly than O2: the blood looks cherry red and the pulse oximeter reads normal, but little oxygen is carried.');
   if (!L.length) L.push('<b>Healthy acinus:</b> thin walls (0.5 µm), O2 diffuses into the red cells in about a third of the time they spend in the capillary, and CO2 leaves the other way.');
   return L.map(x => '<p>' + x + '</p>').join('');
 }

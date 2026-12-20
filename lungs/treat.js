@@ -2,10 +2,10 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js?v=206';
-import {VS} from './path.js?v=206';
-import {TX, ramp} from './tx.js?v=206';
-import {CASES, VENT_ACTIONS} from './cases.js?v=206';
+import {Sx, onVent, estPplat} from './phys.js?v=214';
+import {VS} from './path.js?v=214';
+import {TX, ramp} from './tx.js?v=214';
+import {CASES, VENT_ACTIONS} from './cases.js?v=214';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -15,11 +15,11 @@ const nameOf = k => (TX[k] || VENT_ACTIONS[k])?.n || k;
 
 // why each step matters (shown as hints in Easy and in the debrief)
 const WHY = {
-  nc:'Low-flow oxygen for mild hypoxaemia; titrate to SpO2 94–98% (88–92% if CO2 retention is a risk).',
+  nc:'Low-flow oxygen for mild hypoxemia; titrate to SpO2 94–98% (88–92% if CO2 retention is a risk).',
   venturi:'Fixed, controlled FiO2 for CO2 retainers.',
   nrb:'High FiO2 quickly while you sort out the cause.',
-  hfnc:'Heated high flow: precise FiO2, dead-space washout and a little PEEP. Often avoids intubation in hypoxaemic failure.',
-  niv:'BiPAP rests tired muscles and blows off CO2 (COPD) or pushes fluid back out of the alveoli (cardiogenic oedema).',
+  hfnc:'Heated high flow: precise FiO2, dead-space washout and a little PEEP. Often avoids intubation in hypoxemic failure.',
+  niv:'BiPAP rests tired muscles and blows off CO2 (COPD) or pushes fluid back out of the alveoli (cardiogenic edema).',
   o2down:'Too much oxygen raises CO2 in COPD: target 88–92%.',
   bvm:'DOPE first step: take the patient off the ventilator and bag with 100% O2. If the problem goes away, it was the machine or circuit.',
   intubate:'Secure the airway when oxygenation, ventilation or airway protection fails.',
@@ -27,7 +27,7 @@ const WHY = {
   suction:'Clear secretions or a plug from the tube.',
   ettback:'The tube is too deep (right main bronchus): pull back until both sides ventilate.',
   advance:'The tube is too high, cuff at the cords: advance it.',
-  reintubate:'The tube is out or in the oesophagus (no EtCO2 waveform): re-intubate.',
+  reintubate:'The tube is out or in the esophagus (no EtCO2 waveform): re-intubate.',
   cuff:'Re-inflate the cuff to stop the leak.',
   naloxone:'Reverses opioid respiratory depression; titrate to breathing.',
   needleR:'Tension pneumothorax on the right: decompress now, before imaging.',
@@ -36,19 +36,19 @@ const WHY = {
   ctubeL:'Definitive drainage of air, blood or pus on the left.',
   thoraR:'Drain the large effusion to re-expand the lung.',
   bronch:'Remove a mucus plug, find a bleeding source or retrieve a foreign body.',
-  situp:'Sitting up lowers the diaphragm and raises FRC; less venous return in oedema.',
+  situp:'Sitting up lowers the diaphragm and raises FRC; less venous return in edema.',
   semi:'Head up 30–45° reduces aspiration.',
   prone:'Proning recruits the dorsal lung and evens out ventilation: lowers mortality in moderate–severe ARDS (PROSEVA).',
   gooddown:'Good lung down: blood goes to the dependent, healthy lung.',
   alb:'Beta-2 agonist reverses bronchospasm.',
-  ipra:'Antimuscarinic added to salbutamol in severe asthma and COPD.',
+  ipra:'Antimuscarinic added to albuterol in severe asthma and COPD.',
   steroid:'Steroids reduce airway inflammation (asthma, COPD) and mortality in COVID on oxygen.',
-  mag:'IV magnesium for severe asthma not responding to nebulisers.',
+  mag:'IV magnesium for severe asthma not responding to nebulizers.',
   epi:'Epinephrine IM first in anaphylaxis: reverses airway swelling and shock.',
   abx:'Antibiotics within 1 hour in sepsis; source control if there is pus.',
   lasix:'Removes fluid in volume overload once the pressure is supported.',
-  ntg:'High-dose nitrate drops preload and afterload in hypertensive pulmonary oedema (SCAPE).',
-  fluids:'Fill a dry, septic circulation (not in oedema).',
+  ntg:'High-dose nitrate drops preload and afterload in hypertensive pulmonary edema (SCAPE).',
+  fluids:'Fill a dry, septic circulation (not in edema).',
   norepi:'Vasopressor for MAP < 65; in PE it keeps the RV perfused.',
   paralyse:'Paralysis briefly in severe ARDS with dyssynchrony.',
   wake:'Lighten sedation each day (SAT) before the breathing trial (SBT).',
@@ -247,7 +247,7 @@ function finish(win, why = '') {
   const keys = T.c.key, missed = keys.filter(k => !T.done.has(k));
   const pts = Math.round(Math.max(0, (T.done.size / Math.max(1, keys.length)) * 60 + score() * 0.3 + (win ? 10 : 0) - T.harms.length * 8));
   pane.innerHTML = '';
-  pane.append(h('h2', {}, win ? '🎉 Patient stabilised' : '❌ Scenario over'));
+  pane.append(h('h2', {}, win ? '🎉 Patient stabilized' : '❌ Scenario over'));
   pane.append(h('p', {}, `${esc(T.c.t)} · ${T.lvl} · ${fmtT(T.t)}${why ? ' · ' + esc(why) : ''}`));
   pane.append(h('div', {class:'tid'}, `<b>Score: ${pts}/100</b><br>Key steps ${T.done.size}/${keys.length} · harmful actions ${T.harms.length} · complications fixed ${T.fixedEv.length}/${T.evCount}`));
   if (T.done.size) pane.append(h('h3', {}, 'What you did well'), h('ul', {}, [...T.done].map(k => `<li><b>${esc(nameOf(k))}</b>: ${esc(WHY[k] || '')}</li>`).join('')));

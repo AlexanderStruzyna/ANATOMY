@@ -14,7 +14,7 @@
   const W = s => Object.assign(new RegExp('\\b(' + s + ')\\b', 'i'), {raw: s}), A = s => Object.assign(new RegExp('(?:^|[^A-Za-z0-9])(' + s + ')(?![A-Za-z])'), {raw: s});
   const MAP = [
     ['Potassium', W('potassium|hyperkal(a)?emia|hypokal(a)?emia'), A('K\\+?'), ['hyperk', 'kshift']],
-    ['Haemoglobin and iron', W('h(a)?emoglobin|h(a)?ematocrit|ferritin|iron|an(a)?emia'), A('Hb|Hgb|Hct|MCV|TSAT'), ['marrow', 'iron']],
+    ['Hemoglobin and iron', W('h(a)?emoglobin|h(a)?ematocrit|ferritin|iron|an(a)?emia'), A('Hb|Hgb|Hct|MCV|TSAT'), ['marrow', 'iron']],
     ['Anion gap and lactate', W('anion gap|lactate|lactic'), A('AG'), ['gap', 'buffer']],
     ['Ketones and glucose', W('ketones?|beta-hydroxybutyrate|glucose|ketoacidosis'), A('BHB|BG|DKA|Gluc'), ['dkacell']],
     ['pH and bicarbonate', W('bicarb(onate)?|base excess|acidosis|alkalosis'), A('pH|HCO3|HCO₃|PaCO2|PaCO₂|PCO2|pCO2|pCO₂|BE'), ['buffer', 'gap']],
@@ -25,7 +25,7 @@
     ['Sodium and osmolality', W('sodium|osmolality|hyponatr(a)?emia|hypernatr(a)?emia'), A('Na\\+?|Osm|SIADH'), ['osmo']],
     ['White cells and inflammation', W('white cells?|white count|neutrophils?|procalcitonin|leukocytosis|neutrop(a)?enia'), A('WBC|WCC|ANC|CRP|PCT'), ['neut']],
     ['Bilirubin and liver tests', W('bilirubin|jaundice'), A('Bili|ALT|AST|ALP|GGT'), ['bili']],
-    ['Haemolysis markers', W('haptoglobin|reticulocytes?|schistocytes?|h(a)?emolysis|Coombs'), A('LDH|DAT|Retic'), ['haemolysis', 'ttp']],
+    ['Hemolysis markers', W('haptoglobin|reticulocytes?|schistocytes?|h(a)?emolysis|Coombs'), A('LDH|DAT|Retic'), ['haemolysis', 'ttp']],
     ['Urate and phosphate', W('urate|uric acid|phosphate|tumou?r lysis'), A('PO4|Phos|TLS'), ['tls']],
     ['Calcium and protein', W('calcium|total protein|globulin|paraprotein'), A('Ca|Ca2\\+|iCa'), ['myeloma']],
     ['Transfusion', W('transfus\\w*|packed (red )?cells|cryoprecipitate'), A('MTP|PRBC|FFP'), ['mtp', 'ahtr']],

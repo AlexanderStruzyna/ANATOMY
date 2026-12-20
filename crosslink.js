@@ -2,7 +2,7 @@
 // clinical tab to the same condition in the other simulators: a DKA case opens its labs in the blood simulator and the
 // endocrine and kidney versions, a sepsis case its lactate and clotting in blood, its lungs and its shock physiology.
 // Load after caseindex.js (every simulator's [id, name], built by tools/crosslink/build-index.js):
-//   <script src="../caseindex.js?v=1" defer></script><script src="../crosslink.js?v=1" data-sim="heart" defer></script>
+//   <script src="../caseindex.js?v=214" defer></script><script src="../crosslink.js?v=214" data-sim="heart" defer></script>
 // Each simulator calls window.CrossSim.open(caseId) when a case loads (its loadCase / setCase / openScenario).
 // Links are found by condition: each CONCEPT is a pattern matched against case names in every simulator; two cases that
 // share a concept are linked, best first (most shared concepts), at most 2 per simulator and 8 in all.
@@ -19,19 +19,19 @@
   const CONCEPTS = [
     C('DKA', /\bDKA\b|diabetic ketoacidosis/i), C('HHS', /\bHHS\b|hyperosmolar|glucose 1100/i), C('Low glucose', /hypoglyc|insulinoma|sulfonylurea/i),
     C('Septic shock', /septic shock|septic \(|distributive|lactate [59]|oozing from every line|waterhouse|meningococcal sepsis/i),
-    C('Sepsis', /sepsis|septic|urosepsis|waterhouse|overwhelming infection|cholangitis|necrotising fasciitis|neutropenic|empyema|peritonitis|meningococc/i),
+    C('Sepsis', /sepsis|septic|urosepsis|waterhouse|overwhelming infection|cholangitis|necrotizing fasciitis|neutropenic|empyema|peritonitis|meningococc/i),
     C('High potassium', /hyperkal|potassium [67]\.\d|missed dialysis/i), C('Low potassium', /hypokal|potassium that will not|\bu waves\b|periodic paralysis|gitelman/i),
     C('Low sodium', /hyponat|sodium 1[01]\d|sodium 12[0-9]|\bSIADH\b|potomania|salt wasting|falling sodium/i), C('High sodium', /hypernat|sodium 16\d/i),
     C('Diabetes insipidus', /diabetes insipidus/i), C('High calcium', /hypercalc|calcium 3\.\d|hyperparathyroid|milk-alkali/i), C('Low calcium', /hypocalc|after thyroidectomy/i),
     C('Magnesium', /magnes/i), C('Kidney injury', /\bAKI\b|kidney injury|tubular necrosis|\bATN\b|renal failure|no urine|muddy brown|contrast-associated|cardiorenal|nephropathy/i),
-    C('Rhabdomyolysis', /rhabdo|long lie|crush/i), C('Tumour lysis', /tumou?r lysis|first dose/i), C('Refeeding', /refeeding|day 3 of feeding/i),
-    C('Thyroid storm', /thyroid storm|thyrotox|atrial fibrillation and agitation/i), C('Myxoedema', /myxo?edema|cold, slow/i),
+    C('Rhabdomyolysis', /rhabdo|long lie|crush/i), C('Tumor lysis', /tumou?r lysis|first dose/i), C('Refeeding', /refeeding|day 3 of feeding/i),
+    C('Thyroid storm', /thyroid storm|thyrotox|atrial fibrillation and agitation/i), C('Myxedema', /myxo?edema|cold, slow/i),
     C('Adrenal crisis', /adrenal (crisis|ha?emorrhage|failure)|addison|missed steroid|sodium 122 and potassium/i), C('Phaeochromocytoma', /pha?eochromocytoma/i),
     C('Heart attack', /\bN?STEMI\b|\bACS\b|myocardial infarction|unstable angina|acute coronary|troponin|wellens|de winter|after (large )?(anterior )?MI\b|after MI/i),
     C('Cardiogenic shock', /cardiogenic shock/i), C('Bleeding shock', /ha?emorrhagic shock|massive transfusion|hypovola?emic shock|pelvic fracture ha?emorrhage|class III/i),
     C('Pulmonary embolism', /pulmonary embol|\bPE\b|long flight|normal chest film/i), C('DVT', /\bDVT\b|deep vein thrombosis|iliofemoral|phlegmasia|effort thrombosis|may.thurner/i),
     C('Aortic dissection', /aortic dissection|type [AB] (aortic )?dissection|intramural ha?ematoma/i), C('Aortic aneurysm', /\bAAA\b|aortic aneurysm/i),
-    C('Ischaemic stroke', /stroke|\bM[12]\b.*occlusion|MCA|\bLVO\b|basilar artery occlusion|carotid T occlusion|lacunar|wallenberg|lateral medullary/i),
+    C('Ischemic stroke', /stroke|\bM[12]\b.*occlusion|MCA|\bLVO\b|basilar artery occlusion|carotid T occlusion|lacunar|wallenberg|lateral medullary/i),
     C('Subarachnoid bleed', /subarachnoid|\bSAH\b|(acom|pcom|mca|basilar tip|berry) aneurysm|vasospasm|delayed cerebral isch/i),
     C('Brain bleed', /\bICH\b|intracerebral|putaminal|lobar (ICH|ha?emorrhage)|thalamic ich|cerebellar (ich|ha?emorrhage)|pontine ha?emorrhage/i),
     C('Subdural or epidural', /subdural|^(?!.*(spinal|spine|lumbar)).*epidural ha?ematoma|middle meningeal|lucid interval/i), C('Venous sinus thrombosis', /sinus thrombosis|cerebral venous|cortical vein thrombosis/i),
@@ -41,25 +41,25 @@
     C('Guillain-Barré', /guillain|miller fisher/i), C('Myasthenia', /myasthen/i), C('Anaphylaxis', /anaphyla/i), C('Tamponade', /tamponade|pericardial effusion/i),
     C('Endocarditis', /endocarditis|new murmur|septic emboli|mycotic/i), C('Atrial fibrillation', /atrial fibrillation|\bAF\b|embolic showers/i),
     C('Heart failure', /heart failure|pulmonary o?edema|cardiomyopathy|\bSCAPE\b|swollen ankles|lying flat/i), C('Pneumonia', /pneumonia|chest infection|legionella/i),
-    C('ARDS', /\bARDS\b|acute lung injury|TRALI/i), C('COPD', /\bCOPD\b|retainer|high-flow oxygen/i), C('Asthma', /asthma/i), C('Pneumothorax', /pneumothorax/i), C('Haemothorax', /ha?emothorax/i),
+    C('ARDS', /\bARDS\b|acute lung injury|TRALI/i), C('COPD', /\bCOPD\b|retainer|high-flow oxygen/i), C('Asthma', /asthma/i), C('Pneumothorax', /pneumothorax/i), C('Hemothorax', /ha?emothorax/i),
     C('GI bleed', /GI bleed|variceal|ulcer bleed|bleeding .*ulcer|black stools|mela?ena|mallory|dieulafoy|diverticular bleed|ha?ematemesis|slow GI blood loss|aorto-?enteric|herald bleed/i),
-    C('Liver failure', /cirrhosis|liver failure|hepatic encephalopathy|hepatorenal|ascites|transaminases in the thousands|shock liver|ischa?emic hepatitis|alcohol(ic|-associated) hepatitis|acetaminophen|paracetamol/i),
-    C('Pancreatitis', /pancreatitis/i), C('Biliary', /cholangitis|cholecyst|gallstone|bile duct stone|biliary colic/i), C('Mesenteric ischaemia', /mesenteric isch|SMA embol/i),
+    C('Liver failure', /cirrhosis|liver failure|hepatic encephalopathy|hepatorenal|ascites|transaminases in the thousands|shock liver|ischa?emic hepatitis|alcohol(ic|-associated) hepatitis|acetaminophen|acetaminophen/i),
+    C('Pancreatitis', /pancreatitis/i), C('Biliary', /cholangitis|cholecyst|gallstone|bile duct stone|biliary colic/i), C('Mesenteric ischemia', /mesenteric isch|SMA embol/i),
     C('Abdominal compartment', /abdominal compartment/i), C('Limb compartment', /^(?!.*abdominal).*compartment syndrome/i), C('Pelvic fracture', /pelvic fracture|pelvis fracture|bladder rupture/i),
     C('Fat embolism', /fat embol|femur fracture|femoral shaft/i), C('Pre-eclampsia', /eclampsia|\bHELLP\b|epigastric pain at|34 weeks pregnant with epigastric/i),
     C('Postpartum bleeding', /postpartum ha?emorrhage|\bPPH\b/i), C('Pregnancy', /pregnan|peripartum|postpartum|fatty liver of pregnancy|\d\d weeks\b/i), C('Ectopic', /ectopic/i),
     C('HIT', /\bHIT\b|heparin-induced|platelets halved/i), C('DIC', /\bDIC\b|disseminated intravascular|oozing from every line|coagulopathy/i),
-    C('TTP or HUS', /\bTTP\b|\bHUS\b|ha?emolytic ura?emic|thrombotic thrombocytopenic|anaemia and confusion|then no urine|O157/i), C('Sickle cell', /sickle/i),
+    C('TTP or HUS', /\bTTP\b|\bHUS\b|ha?emolytic ura?emic|thrombotic thrombocytopenic|anemia and confusion|then no urine|O157/i), C('Sickle cell', /sickle/i),
     C('Transfusion reaction', /transfusion|\bTRALI\b|\bTACO\b|two units|after plasma/i), C('Anticoagulant bleeding', /warfarin|apixaban|dabigatran|rivaroxaban|\bINR\b|thrombolysis/i),
     C('Lactic acidosis', /lactic|lactate|metformin/i), C('Toxic alcohol', /ethylene glycol|methanol|osmolar gap/i), C('Salicylate', /salicylate/i), C('Lithium', /lithium/i), C('Digoxin', /digoxin/i),
     C('Hypothermia', /hypotherm|frostbite/i), C('Cardiac arrest', /cardiac arrest|after ROSC|return of circulation|\barrest\b|asystole|pulseless/i), C('Meningitis', /meningitis|meningococc/i),
-    C('Myeloma', /myeloma|paraprotein|protein gap/i), C('Leukaemia', /leuka?emia|blasts|white count 180|lymphocytes of 95/i), C('Iron deficiency', /iron deficiency|slow GI blood loss/i),
+    C('Myeloma', /myeloma|paraprotein|protein gap/i), C('Leukemia', /leuka?emia|blasts|white count 180|lymphocytes of 95/i), C('Iron deficiency', /iron deficiency|slow GI blood loss/i),
     C('B12 deficiency', /\bB12\b|macrocytic|subacute combined|numb feet/i), C('Lupus', /lupus/i), C('Vasculitis', /vasculitis|\bANCA\b|anti-GBM|goodpasture|giant cell|takayasu|alveolar ha?emorrhage/i),
     C('Smoke and CO', /smoke inhalation|carbon monoxide|cyanide/i), C('Hypertensive emergency', /hypertensive emergency|malignant hypertension|scleroderma renal/i),
     C('Pituitary', /pituitary|sheehan|prolactinoma|acromegaly|hypophysitis/i), C('Cushing', /cushing/i), C('ALS', /amyotrophic|\bALS\b/i), C('Botulism', /botulism/i),
     C('Spinal epidural', /spinal epidural/i), C('Artery dissection', /carotid (artery )?dissection|vertebral (artery )?dissection/i),
     C('Kidney stone', /kidney stone|renal colic|ureteric stone|staghorn|calculus|uric acid stone/i), C('Urine infection', /pyelonephritis|\bUTI\b|urosepsis|prostatitis/i),
-    C('Haemolysis', /ha?emoly|dark urine|G6PD|jaundice and ana?emia/i), C('Thrombocytopenia', /platelets of|platelet count of|\bITP\b|petechiae/i),
+    C('Hemolysis', /ha?emoly|dark urine|G6PD|jaundice and ana?emia/i), C('Thrombocytopenia', /platelets of|platelet count of|\bITP\b|petechiae/i),
     C('Vomiting and alkalosis', /metabolic alkalosis|vomiting for a week|pyloric|gastric outlet/i), C('Burns', /\bburns?\b/i), C('Opioid', /opioid/i),
     C('Hyperthyroid', /graves|hyperthyroid/i), C('Hypothyroid', /hashimoto|hypothyroid/i), C('Diabetes', /diabet(es|ic)(?! insipidus)/i)
   ];

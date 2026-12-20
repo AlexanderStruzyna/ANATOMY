@@ -2,11 +2,11 @@
 // (not a jump to the middle), the slider scrubs anywhere along it, Ride follows a drop of filtrate the whole way.
 // The guide card at each stop gives the zone, tubular fluid osmolality, how much is reclaimed by then, the drugs and
 // hormones that act there, the disease there, and a button down to the cell close-up (cell.js).
-import * as C from './core.js?v=175';
-import {N} from './nephron.js?v=175';
-import {DRUG, DRUGS} from './drugs.js?v=175';
-import {openCell, CELLS} from './cell.js?v=175';
-import {startDrugFx, stopDrugFx, setPhase, STEPS as FXSTEPS} from './drugfx.js?v=175';
+import * as C from './core.js?v=214';
+import {N} from './nephron.js?v=214';
+import {DRUG, DRUGS} from './drugs.js?v=214';
+import {openCell, CELLS} from './cell.js?v=214';
+import {startDrugFx, stopDrugFx, setPhase, STEPS as FXSTEPS} from './drugfx.js?v=214';
 const {S, THREE} = C;
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -15,7 +15,7 @@ export const STOPS = [
   {id:'art', n:'Interlobular (cortical radial) artery', p:V(-7.3, 8.2, 0.5), d:10, zone:'Cortex', info:'n_art', cell:null, osm:'Blood: about 290 mOsm/kg',
     t:'Blood climbs toward the capsule from the arcuate artery at the corticomedullary junction, giving off one afferent arteriole to each glomerulus. The kidneys take 20-25% of the cardiac output.', meds:['terli'], horm:['Sympathetic nerves constrict the arterioles in shock'], dz:['Hypertensive arteriolosclerosis and cholesterol emboli lodge in these small arteries', 'Vasculitis (polyarteritis nodosa) of medium arteries']},
   {id:'aff', n:'Afferent arteriole and JG cells', p:V(-4.9, 11.45, 0.15), d:6.5, zone:'Cortex', info:'n_aff', cell:'jga', osm:'Blood',
-    t:'The tap that sets inflow to the glomerulus. Its wall holds the renin-making granular (JG) cells. Myogenic reflex and tubuloglomerular feedback keep GFR steady between a MAP of about 80 and 180 mmHg.', meds:['nsaid', 'cni', 'contrast', 'aliskiren', 'sglt2'], horm:['Prostaglandins and nitric oxide dilate it', 'Adenosine (macula densa signal), noradrenaline and endothelin constrict it', 'Renin is released here'], dz:['NSAID or CNI prerenal AKI', 'Hepatorenal syndrome', 'Renal artery stenosis: low pressure here, renin high']},
+    t:'The tap that sets inflow to the glomerulus. Its wall holds the renin-making granular (JG) cells. Myogenic reflex and tubuloglomerular feedback keep GFR steady between a MAP of about 80 and 180 mmHg.', meds:['nsaid', 'cni', 'contrast', 'aliskiren', 'sglt2'], horm:['Prostaglandins and nitric oxide dilate it', 'Adenosine (macula densa signal), norepinephrine and endothelin constrict it', 'Renin is released here'], dz:['NSAID or CNI prerenal AKI', 'Hepatorenal syndrome', 'Renal artery stenosis: low pressure here, renin high']},
   {id:'glom', n:'Glomerulus', p:V(-3.6, 11.2, 0), d:6, zone:'Cortex', info:'n_glom', cell:'glom', osm:'Filtrate about 290-300 mOsm/kg (same as plasma)', na:0, h2o:0,
     t:'About 20% of the plasma reaching the tuft is filtered: 125 mL/min, 180 L a day. Cells and albumin stay behind; water, salts, glucose, urea, creatinine and small drugs pass freely.', meds:['acei', 'sglt2', 'steroid'], horm:['Angiotensin II constricts the efferent arteriole (keeps GFR up when flow falls)', 'ANP dilates the afferent and raises GFR'], dz:['Nephrotic syndrome (podocyte injury)', 'Nephritic syndrome and rapidly progressive GN (crescents)', 'Diabetic nephropathy: hyperfiltration then scarring']},
   {id:'bc', n:"Bowman's space and urinary pole", p:V(-3.2, 10.3, 0.3), d:5, zone:'Cortex', info:'n_bc', cell:'glom', osm:'About 300 mOsm/kg, protein-free', na:0, h2o:0,
@@ -23,7 +23,7 @@ export const STOPS = [
   {id:'pct', n:'Proximal convoluted tubule (S1, S2)', p:V(-0.2, 10.3, 0.8), d:7, zone:'Cortex (labyrinth)', info:'n_pct', cell:'pct', osm:'Stays about 300 mOsm/kg (isotonic: water follows salt)', na:60, h2o:60,
     t:'The workhorse: all glucose and amino acids, about 80% of bicarbonate, most phosphate and two thirds of Na and water are reclaimed. Drugs and toxins are secreted here.', meds:['acetaz', 'sglt2', 'mannitol', 'amino', 'vanco', 'tenofovir', 'ifos'], horm:['Angiotensin II speeds Na-H exchange', 'PTH removes phosphate transporters (phosphaturia) and makes calcitriol'], dz:['Fanconi syndrome (type 2 RTA)', 'Glycosuria above a blood glucose of about 180 mg/dL', 'Aminoglycoside and vancomycin toxicity']},
   {id:'pst', n:'Proximal straight tubule (S3, pars recta)', p:V(0.1, 5.4, 0.2), d:7, zone:'Medullary ray and outer stripe', info:'n_pst', cell:'pct', osm:'About 300 mOsm/kg', na:67, h2o:67,
-    t:'Dives into the outer medulla. Secretes organic anions and cations (penicillins, furosemide, creatinine, metformin). Uses lots of oxygen with a poor supply: first to die in ischaemic ATN.', meds:['probenecid', 'trimeth', 'cisplatin', 'metformin'], horm:[], dz:['Ischaemic ATN: muddy brown casts', 'Rhabdomyolysis: myoglobin injures these cells']},
+    t:'Dives into the outer medulla. Secretes organic anions and cations (penicillins, furosemide, creatinine, metformin). Uses lots of oxygen with a poor supply: first to die in ischemic ATN.', meds:['probenecid', 'trimeth', 'cisplatin', 'metformin'], horm:[], dz:['Ischemic ATN: muddy brown casts', 'Rhabdomyolysis: myoglobin injures these cells']},
   {id:'tdl_o', n:'Thin descending limb (outer medulla)', p:V(0, 0.8, 0), d:7, zone:'Outer medulla (inner stripe)', info:'n_tdl', cell:'tdl', osm:'Rising: about 400-600 mOsm/kg', na:67, h2o:72,
     t:'Water leaves through aquaporin-1 into the salty medulla. Salt barely moves, so the fluid concentrates on the way down.', meds:['mannitol'], horm:[], dz:['Loop diuretics wash out the gradient this limb uses']},
   {id:'tdl_i', n:'Thin descending limb (inner medulla)', p:V(0.05, -7.5, 0), d:7, zone:'Inner medulla', info:'n_tdl', cell:'tdl', osm:'About 900-1100 mOsm/kg', na:67, h2o:80,
@@ -35,15 +35,15 @@ export const STOPS = [
   {id:'tal_m', n:'Thick ascending limb (medullary)', p:V(1.5, 0.5, 0), d:7, zone:'Outer medulla', info:'n_tal', cell:'tal', osm:'Falling: about 400 down to 200', na:85, h2o:80,
     t:'NKCC2 pumps NaCl out into the outer medulla (the engine of the countercurrent multiplier) while the wall stays water-tight. K⁺ recycles through ROMK; Ca²⁺ and Mg²⁺ follow between the cells.', meds:['furosemide', 'ethacrynic'], horm:['ADH increases NKCC2 (builds the gradient)'], dz:['Bartter syndrome', 'Myeloma cast nephropathy (light chains + uromodulin)']},
   {id:'tal_c', n:'Thick ascending limb (cortical)', p:V(1.45, 8.2, -0.15), d:7, zone:'Cortex', info:'n_tal', cell:'tal', osm:'About 100-150 mOsm/kg (dilute)', na:90, h2o:80,
-    t:'Keeps pulling salt out. About 25% of filtered Na is reclaimed in the whole thick limb. The fluid that leaves is dilute whatever the body needs.', meds:['furosemide', 'cinacalcet'], horm:['Calcium-sensing receptor turns it down in hypercalcaemia'], dz:['Hypercalcaemia: polyuria']},
+    t:'Keeps pulling salt out. About 25% of filtered Na is reclaimed in the whole thick limb. The fluid that leaves is dilute whatever the body needs.', meds:['furosemide', 'cinacalcet'], horm:['Calcium-sensing receptor turns it down in hypercalcemia'], dz:['Hypercalcemia: polyuria']},
   {id:'md', n:'Macula densa', p:V(-1.3, 11.6, -1.2), d:4.5, zone:'Cortex, at its own glomerulus', info:'n_md', cell:'md', osm:'About 100-150 mOsm/kg', na:90, h2o:80,
     t:'The tubule returns to touch its own glomerulus. These cells taste NaCl and talk to the afferent arteriole and JG cells (tubuloglomerular feedback and renin).', meds:['furosemide', 'sglt2', 'nsaid'], horm:['Low NaCl here: renin released', 'High NaCl: adenosine constricts the afferent arteriole'], dz:['ATN: NaCl floods the macula densa and GFR is switched down']},
   {id:'dct', n:'Distal convoluted tubule', p:V(0.8, 12.3, -1.7), d:6, zone:'Cortex', info:'n_dct', cell:'dct', osm:'Most dilute: about 100 mOsm/kg', na:95, h2o:80,
-    t:'NCC takes back 5-10% of Na. Calcium is fine-tuned here under PTH, magnesium through TRPM6. Water-tight.', meds:['thiazide', 'pth'], horm:['PTH: more calcium reclaimed', 'Aldosterone acts in its late part'], dz:['Gitelman syndrome', 'Thiazide hyponatraemia', 'Familial hyperkalaemic hypertension']},
+    t:'NCC takes back 5-10% of Na. Calcium is fine-tuned here under PTH, magnesium through TRPM6. Water-tight.', meds:['thiazide', 'pth'], horm:['PTH: more calcium reclaimed', 'Aldosterone acts in its late part'], dz:['Gitelman syndrome', 'Thiazide hyponatremia', 'Familial hyperkalemic hypertension']},
   {id:'cnt', n:'Connecting tubule', p:V(3.3, 13.4, 0), d:5, zone:'Cortex', info:'n_cnt', cell:'pc', osm:'About 100-300 mOsm/kg (ADH starts to act)', na:96, h2o:85,
     t:'Joins the nephron to a collecting duct shared by about ten nephrons. Already has ENaC, ROMK and calcium transport, and secretes renin too.', meds:['amiloride', 'spiro'], horm:['Aldosterone', 'ADH'], dz:[]},
   {id:'ccd', n:'Cortical collecting duct', p:V(4.1, 9, 0), d:7, zone:'Cortex (medullary ray)', info:'n_cd', cell:'pc', osm:'About 300 mOsm/kg with ADH (equals the cortex); stays about 100 without', na:97, h2o:90,
-    t:'Principal cells reclaim Na through ENaC and secrete K through ROMK under aldosterone. Intercalated cells handle acid (alpha) and base (beta). The main site of K excretion.', meds:['amiloride', 'spiro', 'trimeth', 'lithium'], horm:['Aldosterone: Na in, K and H out', 'ADH: aquaporin-2'], dz:['Hyperkalaemia from ACEi, ARB, MRA, trimethoprim', 'Hyperaldosteronism', 'Liddle syndrome']},
+    t:'Principal cells reclaim Na through ENaC and secrete K through ROMK under aldosterone. Intercalated cells handle acid (alpha) and base (beta). The main site of K excretion.', meds:['amiloride', 'spiro', 'trimeth', 'lithium'], horm:['Aldosterone: Na in, K and H out', 'ADH: aquaporin-2'], dz:['Hyperkalemia from ACEi, ARB, MRA, trimethoprim', 'Hyperaldosteronism', 'Liddle syndrome']},
   {id:'omcd', n:'Outer medullary collecting duct', p:V(4.1, 2, 0), d:7, zone:'Outer medulla', info:'n_cd', cell:'aic', osm:'About 600 mOsm/kg with ADH', na:98, h2o:95,
     t:'Many alpha-intercalated cells: H⁺ is pumped into the urine and trapped as ammonium; new bicarbonate goes to the blood. Water keeps leaving with ADH.', meds:['ampho', 'spiro'], horm:['Aldosterone boosts H⁺ secretion'], dz:['Distal (type 1) RTA: urine pH stays above 5.5', 'Type 4 RTA: low aldosterone, high K']},
   {id:'imcd', n:'Inner medullary collecting duct', p:V(4.15, -8, 0), d:8, zone:'Inner medulla', info:'n_cd', cell:'imcd', osm:'Up to about 1200 mOsm/kg with ADH; as low as 50 without', na:99, h2o:99,

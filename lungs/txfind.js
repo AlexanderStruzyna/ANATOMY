@@ -1,5 +1,5 @@
 // Shared "Search treatments" box for the ANATOMY simulators.
-// Include with <script src="txfind.js?v=206" data-sel="#p-chal,#p-meds" defer></script>. Every element matching data-sel that
+// Include with <script src="txfind.js?v=214" data-sel="#p-chal,#p-meds" defer></script>. Every element matching data-sel that
 // holds 8 or more buttons gets a search box at its top; typing filters the buttons by name (and by common shorthands
 // such as "pressor", "abx", "lytic"), hides groups with no match and opens groups that have one. Lists that are built or
 // rebuilt later are picked up automatically. A container that already has its own search box is left alone.
@@ -7,8 +7,8 @@
   const me = document.currentScript, SEL = (me && me.dataset.sel) || '';
   const MIN = +(me && me.dataset.min) || 8;
   const ALIAS = {
-    pressor: 'norepinephrine noradrenaline vasopressin epinephrine adrenaline phenylephrine dopamine angiotensin',
-    vasopressor: 'norepinephrine noradrenaline vasopressin epinephrine adrenaline phenylephrine dopamine angiotensin',
+    pressor: 'norepinephrine norepinephrine vasopressin epinephrine epinephrine phenylephrine dopamine angiotensin',
+    vasopressor: 'norepinephrine norepinephrine vasopressin epinephrine epinephrine phenylephrine dopamine angiotensin',
     inotrope: 'dobutamine milrinone epinephrine dopamine levosimendan', abx: 'antibiotic vancomycin cefepime ceftriaxone piperacillin meropenem ampicillin',
     antibiotic: 'vancomycin cefepime ceftriaxone piperacillin meropenem ampicillin acyclovir', lytic: 'alteplase tenecteplase tpa tnk thrombolysis',
     tpa: 'alteplase tenecteplase thrombolysis', blood: 'transfusion prbc packed plasma ffp platelets cryoprecipitate', fluid: 'bolus crystalloid saline lactated albumin',

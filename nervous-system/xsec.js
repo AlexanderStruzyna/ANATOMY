@@ -1,7 +1,7 @@
 // Floating diagrams: spinal cord cross-section (tracts, somatotopy, lesion overlay by syndrome) and the
 // brachial / lumbosacral plexus map (roots, trunks, divisions, cords, branches; affected parts lit up).
 // Both live in draggable, resizable popups and follow the loaded case.
-import {ROOTS, ri, NERVES} from './data.js?v=206';
+import {ROOTS, ri, NERVES} from './data.js?v=214';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -29,18 +29,18 @@ const show = id => { const p = popup(id); p.classList.add('on'); p.classList.rem
 
 // ---------------- spinal cord cross-section ----------------
 export const TRACTS = {
-  grac:{n:'Fasciculus gracilis (dorsal column)', col:'#4fa3ff', f:'Fine touch, vibration and joint position from the leg and lower trunk (below T6). Ascends on the SAME side and crosses in the medulla (internal arcuate fibres to the medial lemniscus).', les:'Same-side loss of vibration and position below the lesion: sensory ataxia, positive Romberg.'},
+  grac:{n:'Fasciculus gracilis (dorsal column)', col:'#4fa3ff', f:'Fine touch, vibration and joint position from the leg and lower trunk (below T6). Ascends on the SAME side and crosses in the medulla (internal arcuate fibers to the medial lemniscus).', les:'Same-side loss of vibration and position below the lesion: sensory ataxia, positive Romberg.'},
   cun:{n:'Fasciculus cuneatus (dorsal column)', col:'#7cc0ff', f:'Fine touch, vibration and position from the arm and upper trunk (T6 and above). Only present above T6. Same side, crosses in the medulla.', les:'Same-side loss of vibration and position in the arm.'},
-  lcst:{n:'Lateral corticospinal tract', col:'#ff6b5e', f:'Voluntary movement. Crossed at the pyramidal decussation in the lower medulla, so it runs on the SAME side as the muscles it supplies. Arm fibres lie medially, leg and sacral fibres laterally.', les:'Same-side weakness below the lesion with upper motor neuron signs: spasticity, brisk reflexes, upgoing plantar (after spinal shock).'},
-  acst:{n:'Anterior corticospinal tract', col:'#ff9a8f', f:'About 10% of corticospinal fibres that did not cross in the medulla. Supply axial and proximal muscles; most cross at their segment.', les:'Little isolated deficit (axial weakness).'},
-  stt:{n:'Spinothalamic tract (anterolateral system)', col:'#ffb347', f:'Pain, temperature and crude touch. Fibres enter, rise 1 to 2 segments (Lissauer tract), synapse in the dorsal horn and CROSS in the anterior white commissure. Sacral fibres lie most lateral, cervical most medial.', les:'Opposite-side loss of pain and temperature starting 1 to 2 segments below the lesion.'},
+  lcst:{n:'Lateral corticospinal tract', col:'#ff6b5e', f:'Voluntary movement. Crossed at the pyramidal decussation in the lower medulla, so it runs on the SAME side as the muscles it supplies. Arm fibers lie medially, leg and sacral fibers laterally.', les:'Same-side weakness below the lesion with upper motor neuron signs: spasticity, brisk reflexes, upgoing plantar (after spinal shock).'},
+  acst:{n:'Anterior corticospinal tract', col:'#ff9a8f', f:'About 10% of corticospinal fibers that did not cross in the medulla. Supply axial and proximal muscles; most cross at their segment.', les:'Little isolated deficit (axial weakness).'},
+  stt:{n:'Spinothalamic tract (anterolateral system)', col:'#ffb347', f:'Pain, temperature and crude touch. Fibers enter, rise 1 to 2 segments (Lissauer tract), synapse in the dorsal horn and CROSS in the anterior white commissure. Sacral fibers lie most lateral, cervical most medial.', les:'Opposite-side loss of pain and temperature starting 1 to 2 segments below the lesion.'},
   dsct:{n:'Dorsal spinocerebellar tract', col:'#b38cff', f:'Unconscious proprioception from the leg (Clarke nucleus, C8 to L2) to the cerebellum via the inferior cerebellar peduncle. Same side.', les:'Ataxia on the same side (usually masked by other deficits).'},
   vsct:{n:'Ventral spinocerebellar tract', col:'#d4b8ff', f:'Leg proprioception and spinal interneuron activity, crosses twice, enters the cerebellum via the superior peduncle.', les:'Contributes to ataxia.'},
   vst:{n:'Vestibulospinal and reticulospinal tracts', col:'#8fd18f', f:'Posture and antigravity tone from the brainstem (uncrossed). Unopposed after higher lesions: decerebrate posturing.', les:'Loss of postural control; part of the spasticity picture.'},
   ah:{n:'Anterior (ventral) horn', col:'#d9a1a8', f:'Lower motor neurons (alpha and gamma). Medial cells supply axial muscles, lateral cells the limbs (biggest at C5-T1 and L2-S2).', les:'Lower motor neuron signs AT the level: flaccid weakness, wasting, fasciculations, lost reflex at that segment.'},
-  dh:{n:'Dorsal (posterior) horn', col:'#c9b0a4', f:'Second-order neurons for pain and temperature (substantia gelatinosa, nucleus proprius). Dorsal root fibres enter at the dorsolateral sulcus.', les:'Segmental loss of pain at the level (both sides when central).'},
+  dh:{n:'Dorsal (posterior) horn', col:'#c9b0a4', f:'Second-order neurons for pain and temperature (substantia gelatinosa, nucleus proprius). Dorsal root fibers enter at the dorsolateral sulcus.', les:'Segmental loss of pain at the level (both sides when central).'},
   lh:{n:'Lateral horn (intermediolateral column, T1-L2)', col:'#e2c48f', f:'Preganglionic sympathetic neurons. T1 supplies the eye (Horner when damaged), T1-T5 the heart, T5-L2 the gut and blood vessels. S2-S4 has the parasympathetic nucleus for bladder, bowel and erection.', les:'Loss of sympathetic tone below the lesion: neurogenic shock if above T6, autonomic dysreflexia later.'},
-  awc:{n:'Anterior white commissure', col:'#ffd27f', f:'Crossing spinothalamic fibres. The first thing a central cavity (syrinx) damages.', les:'Bilateral pain and temperature loss in a cape over the involved segments, touch spared (dissociated loss).'},
+  awc:{n:'Anterior white commissure', col:'#ffd27f', f:'Crossing spinothalamic fibers. The first thing a central cavity (syrinx) damages.', les:'Bilateral pain and temperature loss in a cape over the involved segments, touch spared (dissociated loss).'},
 };
 // polygons in normalised cord units: x -1..1 (screen left = patient right), y -1 (posterior, top) .. 1 (anterior)
 const HALF = {
@@ -67,13 +67,13 @@ const SHAPE = {hcerv:[1.25, 0.95], cerv:[1.42, 0.95], thor:[1.08, 0.92], lumb:[1
 const SYN = {
   complete:'Complete transection: everything below is lost on both sides, including sacral sensation (AIS A).',
   incomplete:'Incomplete injury: a patchy lesion, sacral sparing keeps it incomplete (AIS B to D).',
-  central:'Central cord: centre of the cord, where the arm fibres (medial in the corticospinal tract) run. Arms weaker than legs, sacral sparing.',
+  central:'Central cord: center of the cord, where the arm fibers (medial in the corticospinal tract) run. Arms weaker than legs, sacral sparing.',
   anterior:'Anterior cord (anterior spinal artery territory, anterior two thirds): paralysis and pain/temperature loss below; dorsal columns (vibration, position) spared.',
   brown:'Brown-Séquard: one half of the cord. Same-side weakness and vibration/position loss, opposite-side pain/temperature loss 1 to 2 levels down.',
   posterior:'Posterior cord: dorsal columns only (posterior spinal arteries, tabes, B12, copper). Ataxia, Romberg positive, power preserved.',
-  syrinx:'Syringomyelia: a fluid cavity in the centre first cuts the crossing spinothalamic fibres in the anterior white commissure, giving a cape of pain/temperature loss with touch spared. Expansion hits the anterior horns (wasting at that level) and then the long tracts.',
+  syrinx:'Syringomyelia: a fluid cavity in the center first cuts the crossing spinothalamic fibers in the anterior white commissure, giving a cape of pain/temperature loss with touch spared. Expansion hits the anterior horns (wasting at that level) and then the long tracts.',
   scd:'Subacute combined degeneration (B12): dorsal columns plus lateral corticospinal tracts on both sides.',
-  conus:'Conus medullaris: the lowest segments (S2-S5) and their roots: saddle anaesthesia, early bladder and bowel failure, mixed upper and lower motor neuron signs.',
+  conus:'Conus medullaris: the lowest segments (S2-S5) and their roots: saddle anesthesia, early bladder and bowel failure, mixed upper and lower motor neuron signs.',
 };
 
 let X = {level:null, som:true, tract:null};
@@ -227,7 +227,7 @@ function lesionOverlay(g, APP, P, poly, cord, W, H) {
   else if (s === 'syrinx') {
     const f = Math.min(1, 0.45 + 0.1 * (lv - top)); const p = new Path2D(); p.ellipse(geom.cx, geom.cy + geom.ry * 0.05, geom.rx * 0.22 * (1.4 - Math.abs(lv - (top + bot) / 2) / Math.max(1, bot - top)), geom.ry * 0.2, 0, 0, 7);
     hatch(geom.paths.awc[0][0]); g.fillStyle = '#1a3550'; g.fill(p); g.strokeStyle = '#7fb6e6'; g.lineWidth = 2; g.stroke(p);
-    if (f) note(g, W, H, 'Fluid cavity (syrinx) cutting the crossing pain fibres.');
+    if (f) note(g, W, H, 'Fluid cavity (syrinx) cutting the crossing pain fibers.');
     return;
   } else { // incomplete: patchy, centred anteriorly with sacral (lateral) fibres often spared
     const sev = APP.st.lesions.find(l => l.type === 'cord')?.sev ?? 0.6; const p = new Path2D();
@@ -250,8 +250,8 @@ function info(APP) {
   if (cv) b.append(el('p', {}, el('b', {style:'color:#ff8a7a'}, `${c?.t || 'Lesion'}: `), SYN[cv.syn] || SYN.incomplete));
   else if (APP.st?.rootVis?.length) b.append(el('p', {}, el('b', {style:'color:#ff8a7a'}, 'Root lesion: '), `The ${APP.st.rootVis.map(r => r.level).join(', ')} root is compressed outside the cord, so there are NO long-tract signs: lower motor neuron weakness in its myotome, reduced reflex, and sensory loss in one dermatome.`));
   const reg = REGION(X.level);
-  b.append(el('p', {class:'small'}, {hcerv:'Upper cervical cord: phrenic nucleus at C3-C5 in the anterior horn ("C3, 4, 5 keeps the diaphragm alive"); spinal accessory nucleus C1-C5.', cerv:'Cervical enlargement (C5-T1): big anterior horns for the arm, both dorsal column fascicles present (gracilis and cuneatus).', thor:'Thoracic cord: thin horns, the lateral horn (sympathetic outflow T1-L2) and Clarke nucleus. Watershed blood supply at T4-T6 makes it vulnerable to ischaemia.', lumb:'Lumbar enlargement (L2-S2): big anterior horns for the leg. At the vertebral level L1-L2 the cord ends (conus), below that only the cauda equina.', sac:'Sacral segments (conus): parasympathetic nucleus S2-S4 for bladder, bowel and erection; Onuf nucleus for the external sphincters.'}[reg]));
-  b.append(el('p', {class:'small'}, 'Yellow lines: the dorsal (sensory) root with its ganglion above, the ventral (motor) root below; red when the root is damaged. Tap a coloured region to learn what it carries. Letters show where each body part runs inside the tract (C cervical, T thoracic, L lumbar, S sacral). Viewed from above: the patient\'s right is on the left.'));
+  b.append(el('p', {class:'small'}, {hcerv:'Upper cervical cord: phrenic nucleus at C3-C5 in the anterior horn ("C3, 4, 5 keeps the diaphragm alive"); spinal accessory nucleus C1-C5.', cerv:'Cervical enlargement (C5-T1): big anterior horns for the arm, both dorsal column fascicles present (gracilis and cuneatus).', thor:'Thoracic cord: thin horns, the lateral horn (sympathetic outflow T1-L2) and Clarke nucleus. Watershed blood supply at T4-T6 makes it vulnerable to ischemia.', lumb:'Lumbar enlargement (L2-S2): big anterior horns for the leg. At the vertebral level L1-L2 the cord ends (conus), below that only the cauda equina.', sac:'Sacral segments (conus): parasympathetic nucleus S2-S4 for bladder, bowel and erection; Onuf nucleus for the external sphincters.'}[reg]));
+  b.append(el('p', {class:'small'}, 'Yellow lines: the dorsal (sensory) root with its ganglion above, the ventral (motor) root below; red when the root is damaged. Tap a colored region to learn what it carries. Letters show where each body part runs inside the tract (C cervical, T thoracic, L lumbar, S sacral). Viewed from above: the patient\'s right is on the left.'));
 }
 
 // ---------------- plexus diagram ----------------
@@ -372,5 +372,5 @@ function pinfo(APP, D) {
   const st = APP.st;
   if (PX.which !== 'ls') b.append(el('p', {class:'small'}, 'Rule of the brachial plexus: Roots, Trunks, Divisions, Cords, Branches ("Read That Damn Cadaver Book"). Branches from the ROOTS (dorsal scapular, long thoracic) are spared in a trunk lesion: weak rhomboids or a winged scapula mean the lesion is at the root (avulsion). Erb (C5-6, upper trunk): waiter\'s tip. Klumpke (C8-T1, lower trunk): claw hand, ± Horner.'));
   else b.append(el('p', {class:'small'}, 'Lumbar plexus (L1-L4) forms in psoas: femoral from the posterior divisions of L2-4, obturator from the anterior divisions. Sacral plexus (L4-S4) on the piriformis: sciatic (tibial + common fibular parts), gluteal nerves, pudendal (S2-4, "keeps the poo off the floor").'));
-  if (st?.plexVis || st?.rootVis?.length || st?.nerveVis?.length) b.append(el('p', {class:'small', style:'color:#ffb4a8'}, 'Red X marks the lesion in this case. Orange = nerves that carry some fibres from the damaged roots.'));
+  if (st?.plexVis || st?.rootVis?.length || st?.nerveVis?.length) b.append(el('p', {class:'small', style:'color:#ffb4a8'}, 'Red X marks the lesion in this case. Orange = nerves that carry some fibers from the damaged roots.'));
 }

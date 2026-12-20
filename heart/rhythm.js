@@ -9,13 +9,13 @@ export const RHYTHMS = {
   mob2:{name:'Second-degree AV block, Mobitz II', hr:80}, chb:{name:'Third-degree (complete) heart block', hr:34},
   pvc:{name:'Sinus rhythm with PVCs', hr:80}, vt:{name:'Monomorphic ventricular tachycardia', hr:180},
   tdp:{name:'Torsades de pointes', hr:230}, vf:{name:'Ventricular fibrillation', hr:0}, asys:{name:'Asystole', hr:0},
-  pea:{name:'PEA (organised rhythm, no pulse)', hr:70}, vpace:{name:'Ventricular paced rhythm', hr:70},
+  pea:{name:'PEA (organized rhythm, no pulse)', hr:70}, vpace:{name:'Ventricular paced rhythm', hr:70},
   vpacefail:{name:'Pacemaker failure to capture', hr:70},
   apace:{name:'Atrial paced rhythm (AAI)', hr:70}, ddd:{name:'Dual-chamber paced (DDD, AV sequential)', hr:70},
   biv:{name:'Biventricular paced (CRT)', hr:70}, undersense:{name:'Pacemaker failure to sense', hr:72},
   tcp:{name:'Transcutaneous pacing with capture', hr:70},
   pac:{name:'Sinus rhythm with PACs', hr:78}, mat:{name:'Multifocal atrial tachycardia (MAT)', hr:118},
-  aivr:{name:'Accelerated idioventricular rhythm (AIVR)', hr:76}, pmvt:{name:'Polymorphic VT (normal QT, ischaemic)', hr:220},
+  aivr:{name:'Accelerated idioventricular rhythm (AIVR)', hr:76}, pmvt:{name:'Polymorphic VT (normal QT, ischemic)', hr:220},
   sss:{name:'Sick sinus syndrome (tachy-brady)', hr:70}, avb21:{name:'Second-degree AV block, 2:1', hr:86},
 };
 // rhythms that a pacemaker drives, and which chambers it paces (for the 3D lead tips and the device to show)
@@ -53,7 +53,7 @@ export const ST_SETS = {
   lad:{v:nrm([0.35, 0.15, 0.92]), m:0.34, name:'anterior (proximal LAD)'},
   rca:{v:nrm([-0.28, -0.95, 0.15]), m:0.3, name:'inferior (RCA)'},
   lcx:{v:nrm([0.85, 0.05, -0.55]), m:0.26, name:'lateral and posterior (circumflex)'},
-  isch:{v:nrm([-0.55, 0.65, 0.15]), m:0.15, name:'diffuse subendocardial ischaemia'},
+  isch:{v:nrm([-0.55, 0.65, 0.15]), m:0.15, name:'diffuse subendocardial ischemia'},
   peri:{v:nrm([0.55, -0.7, 0.45]), m:0.13, name:'diffuse (pericarditis)'},
 };
 

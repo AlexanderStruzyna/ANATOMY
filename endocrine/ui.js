@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=175';
+import * as C from './core.js?v=214';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=175';
-import {AXES, axisByKey} from './axes.js?v=175';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=175';
-import {TX, TX_CATS} from './tx.js?v=175';
-import {QB} from './qbank.js?v=175';
-import {IMG, GIMG} from './images.js?v=175';
-import {FX, mergeFX} from './casefx.js?v=175';
-import {mountScene} from './cellanim.js?v=175';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=175';
-import {CIMG} from './cellimgs.js?v=175';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=214';
+import {AXES, axisByKey} from './axes.js?v=214';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=214';
+import {TX, TX_CATS} from './tx.js?v=214';
+import {QB} from './qbank.js?v=214';
+import {IMG, GIMG} from './images.js?v=214';
+import {FX, mergeFX} from './casefx.js?v=214';
+import {mountScene} from './cellanim.js?v=214';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=214';
+import {CIMG} from './cellimgs.js?v=214';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -109,16 +109,16 @@ function isoSpec(glands, extra = {}) {
 }
 // what the cut face shows, gland by gland (patterns are magnified so microscopic structure is visible)
 const CUT_LEG = {
-  adrenal:'Cut adrenal, outside in: thin capsule; zona glomerulosa (aldosterone) just under it; broad yellow zona fasciculata in radial cords (cortisol; yellow from lipid); thin brown zona reticularis (androgens); grey-red medulla in the middle (adrenaline and noradrenaline from chromaffin cells). Salt, sugar, sex: the deeper you go, the sweeter it gets.',
+  adrenal:'Cut adrenal, outside in: thin capsule; zona glomerulosa (aldosterone) just under it; broad yellow zona fasciculata in radial cords (cortisol; yellow from lipid); thin brown zona reticularis (androgens); gray-red medulla in the middle (epinephrine and norepinephrine from chromaffin cells). Salt, sugar, sex: the deeper you go, the sweeter it gets.',
   thyroid:'Cut thyroid: follicles everywhere, each a ring of cells round amber colloid (stored thyroglobulin carrying T4 and T3). Parafollicular C cells (calcitonin) sit between follicles. Thin pale capsule. Active glands have small follicles with tall cells; resting glands have big colloid-filled follicles.',
   pituitary:'Cut pituitary: the front two-thirds is the anterior lobe (pink-red glandular cells making GH, prolactin, ACTH, TSH, FSH and LH); the back third is the pale posterior lobe (axon endings from the hypothalamus storing ADH and oxytocin); small colloid cysts of the pars intermedia between them.',
-  pancreas:'Cut pancreas: lobules of acinar tissue (digestive enzymes, about 98%) separated by thin septa, with scattered pale islets of Langerhans (1 to 2%): beta cells (insulin) in the centre, alpha (glucagon) and delta (somatostatin) round them.',
+  pancreas:'Cut pancreas: lobules of acinar tissue (digestive enzymes, about 98%) separated by thin septa, with scattered pale islets of Langerhans (1 to 2%): beta cells (insulin) in the center, alpha (glucagon) and delta (somatostatin) round them.',
   kidney:'Cut kidney: outer cortex (glomeruli; renin from juxtaglomerular cells, erythropoietin from interstitial cells, calcitriol from proximal tubules), striped medullary pyramids (loops of Henle and collecting ducts, where ADH acts), and sinus fat round the pelvis in the middle.',
   testis:'Cut testis: white tunica albuginea, about 250 lobules divided by septa, packed with coiled seminiferous tubules (Sertoli cells: sperm support, inhibin, AMH). Leydig cells between the tubules make testosterone under LH.',
-  ovary:'Cut ovary: cortex holding follicles (granulosa cells make oestradiol, inhibin and AMH) and a yellow corpus luteum (progesterone after ovulation); vascular medulla in the middle.',
+  ovary:'Cut ovary: cortex holding follicles (granulosa cells make estradiol, inhibin and AMH) and a yellow corpus luteum (progesterone after ovulation); vascular medulla in the middle.',
   thymus:'Cut thymus: lobules each with a dark cortex (densely packed young T cells) and a pale medulla (Hassall corpuscles); yellow fat replaces it with age.',
   parathyroid:'Cut parathyroid: sheets of chief cells (PTH) with oxyphil cells and fat that increases with age. An adenoma loses the fat.',
-  hypothal:'Cut hypothalamus: grey matter nuclei lining the third ventricle (switch on Hypothalamic nuclei to see them).',
+  hypothal:'Cut hypothalamus: gray matter nuclei lining the third ventricle (switch on Hypothalamic nuclei to see them).',
   pineal:'Cut pineal: pinealocytes (melatonin) with white calcified brain sand (corpora arenacea), which is why the pineal often shows on CT and X-ray.',
   liver:'Cut liver: hexagonal lobules round pale central veins.', heart:'Cut heart: thick myocardium round the chambers; atrial cells store ANP granules.',
 };
@@ -151,19 +151,19 @@ function glandParts(g) {
 const SLICEV = {
   sella:{n:'Sella (midline slice)', g:['hypothal', 'pituitary', 'pineal'], x:['Cerebrum', 'Cerebellum', 'Medulla oblongata', 'Frontal bone', 'Occipital bone', 'Ethmoid', 'Vomer', 'Atlas'], ax:'sag', pos:0.05, keep:-1, dir:[1, 0.06, 0.03], box:[[-1, 151.6, 8.2], [1, 156.4, 13.4]], pad:0.95,
     calls:[['Anterior pituitary: GH, PRL, ACTH, TSH, FSH, LH', [0.05, 153.62, 11.66]], ['Posterior pituitary: ADH, oxytocin', [0.05, 153.66, 11.16]], ['Pituitary stalk', 'Pituitary stalk (infundibulum)'], ['Hypothalamus', [0.05, 155.1, 11.05]], ['Optic chiasm', 'Optic chiasm'], ['Mammillary body', 'Mammillary bodies'], ['Third ventricle', 'Third ventricle'], ['Sphenoid sinus (route for surgery)', [0.05, 152.1, 12.5]], ['Sella turcica (bony seat)', [0.05, 152.85, 11.4]], ['Midbrain', 'Midbrain'], ['Pons', 'Pons']],
-    info:'Midline (sagittal) slice through the sella turcica, the classic MRI view. The pituitary sits in the bony sella above the air-filled sphenoid sinus, which is how surgeons reach it (transsphenoidal surgery). The stalk climbs to the hypothalamus; the optic chiasm lies just above and in front, so a tumour growing up presses on it (bitemporal field loss). The posterior lobe is normally bright on T1 MRI (the "bright spot"), lost in diabetes insipidus.'},
+    info:'Midline (sagittal) slice through the sella turcica, the classic MRI view. The pituitary sits in the bony sella above the air-filled sphenoid sinus, which is how surgeons reach it (transsphenoidal surgery). The stalk climbs to the hypothalamus; the optic chiasm lies just above and in front, so a tumor growing up presses on it (bitemporal field loss). The posterior lobe is normally bright on T1 MRI (the "bright spot"), lost in diabetes insipidus.'},
   pitcor:{n:'Pituitary (coronal slice)', g:['hypothal', 'pituitary'], x:['Cerebrum', 'Right temporal bone', 'Left temporal bone', 'Right lateral ventricle', 'Left lateral ventricle', 'Right superior hypophyseal artery (to the median eminence)', 'Left superior hypophyseal artery (to the median eminence)'], ax:'cor', pos:11.45, keep:-1, dir:[0, 0.06, 1], box:[[-3.2, 151.4, 10], [3.2, 156.2, 12]], pad:0.95,
     calls:[['Pituitary gland', 'g:pituitary'], ['Pituitary stalk', 'Pituitary stalk (infundibulum)'], ['Optic chiasm', 'Optic chiasm'], ['Hypothalamus', 'Hypothalamus'], ['Right internal carotid (cavernous sinus)', 'Right internal carotid artery (cavernous and supraclinoid)'], ['Left internal carotid', 'Left internal carotid artery (cavernous and supraclinoid)'], ['CN III (sinus wall)', 'Right oculomotor nerve (lateral wall of the cavernous sinus)'], ['CN VI (inside the sinus)', 'Left abducens nerve (inside the cavernous sinus, beside the carotid)'], ['Cavernous sinus', [-1.45, 153.2, 11.45]], ['Sphenoid sinus', [0, 152.1, 11.45]], ['Temporal lobe', {p:'Cerebrum', lim:[0, -6, -3]}]],
     info:'Coronal slice through the pituitary, as on a pituitary MRI. On each side lies the cavernous sinus holding the internal carotid artery and CN VI, with CN III, IV, V1 and V2 in its wall. A macroadenoma that invades the sinus (Knosp grade 3 to 4) wraps the carotid and cannot be fully removed; apoplexy can suddenly palsy CN III and VI. The chiasm sits above, separated by the suprasellar cistern.'},
   neckax:{n:'Neck (cross-section)', g:['thyroid', 'parathyroid', 'paraganglia'], x:['Right sternocleidomastoid', 'Left sternocleidomastoid', 'Right sternothyroid', 'Left sternothyroid', 'Right sternohyoid', 'Left sternohyoid', 'First thoracic vertebra', 'Intervertebral disk of seventh cervical vertebra'], ax:'ax', pos:138.4, keep:-1, dir:[0, 1, 0.22], box:[[-4.6, 137.6, 6.5], [4.6, 138.5, 13]], pad:0.95,
-    calls:[['Right thyroid lobe', 'Right thyroid lobe'], ['Left thyroid lobe', 'Left thyroid lobe'], ['Isthmus (over rings 2 to 4)', 'Thyroid isthmus'], ['Trachea', 'Trachea'], ['Oesophagus', 'Esophagus'], ['Right common carotid', 'Right common carotid artery'], ['Right internal jugular', 'Right internal jugular vein'], ['Left recurrent laryngeal nerve', 'Left recurrent laryngeal nerve (and vagus)'], ['Inferior thyroid artery', 'Inferior thyroid artery'], ['Parathyroids (behind the lobes)', 'g:parathyroid'], ['Left internal jugular', 'Left internal jugular vein'], ['Left common carotid', 'Left common carotid artery']],
-    info:'Cross-section of the neck at the thyroid isthmus, as on a neck CT or ultrasound. The lobes wrap round the trachea; the recurrent laryngeal nerves run in the groove between trachea and oesophagus (at risk in thyroidectomy: hoarseness, or stridor if both are cut). The carotid sheath (carotid, jugular, vagus) lies just outside each lobe. Parathyroids sit behind the lobes, inside the fascia.'},
+    calls:[['Right thyroid lobe', 'Right thyroid lobe'], ['Left thyroid lobe', 'Left thyroid lobe'], ['Isthmus (over rings 2 to 4)', 'Thyroid isthmus'], ['Trachea', 'Trachea'], ['Esophagus', 'Esophagus'], ['Right common carotid', 'Right common carotid artery'], ['Right internal jugular', 'Right internal jugular vein'], ['Left recurrent laryngeal nerve', 'Left recurrent laryngeal nerve (and vagus)'], ['Inferior thyroid artery', 'Inferior thyroid artery'], ['Parathyroids (behind the lobes)', 'g:parathyroid'], ['Left internal jugular', 'Left internal jugular vein'], ['Left common carotid', 'Left common carotid artery']],
+    info:'Cross-section of the neck at the thyroid isthmus, as on a neck CT or ultrasound. The lobes wrap round the trachea; the recurrent laryngeal nerves run in the groove between trachea and esophagus (at risk in thyroidectomy: hoarseness, or stridor if both are cut). The carotid sheath (carotid, jugular, vagus) lies just outside each lobe. Parathyroids sit behind the lobes, inside the fascia.'},
   adrcor:{n:'Adrenals and kidneys (slice)', g:['adrenal', 'kidney'], x:['Spleen', 'Liver', 'Right twelfth rib', 'Left twelfth rib', 'Right eleventh rib', 'Left eleventh rib', 'Second lumbar vertebra', 'Tenth thoracic vertebra'], ax:'cor', pos:7.1, keep:-1, dir:[0, 0.05, 1], box:[[-10, 99.5, 4], [9, 115, 9]], pad:0.9,
     calls:[['Right adrenal: cortex round the medulla', 'Right adrenal gland'], ['Left adrenal', 'Left adrenal gland'], ['Right kidney: cortex, pyramids, sinus', 'Right kidney'], ['Left kidney (renin, EPO, calcitriol)', 'Left kidney'], ['Aorta', 'Descending aorta'], ['Liver (bare area)', 'Liver'], ['Spleen', 'Spleen'], ['T12 vertebra', 'Twelfth thoracic vertebra'], ['12th rib', 'Left twelfth rib'], ['Right adrenal vein (to the IVC)', 'Right adrenal vein (to the IVC)']],
-    info:'Coronal slice through the back of the abdomen. Each adrenal caps the upper pole of its kidney inside the renal (Gerota) fascia: the right is pyramid-shaped and tucked behind the IVC, the left is crescent-shaped beside the aorta. On the cut face the yellow cortex wraps the grey-red medulla. The kidney shows its cortex, striped pyramids and the fat of the sinus.'},
+    info:'Coronal slice through the back of the abdomen. Each adrenal caps the upper pole of its kidney inside the renal (Gerota) fascia: the right is pyramid-shaped and tucked behind the IVC, the left is crescent-shaped beside the aorta. On the cut face the yellow cortex wraps the gray-red medulla. The kidney shows its cortex, striped pyramids and the fat of the sinus.'},
   panax:{n:'Pancreas (cross-section)', g:['pancreas', 'duodenum', 'kidney'], x:['Liver', 'Gallbladder', 'Right renal artery', 'Left renal artery', 'Left renal vein', 'Superior mesenteric artery', 'Superior mesenteric vein', 'Inferior vena cava', 'Descending aorta', 'First lumbar vertebra'], ax:'ax', pos:106.2, keep:-1, dir:[0, 1, 0.55], box:[[-11, 102, 4], [9, 106.5, 18]], pad:0.9,
     calls:[['Pancreatic head', {p:'Pancreas', lim:[0, -6, -1.8]}], ['Pancreatic body and tail', {p:'Pancreas', lim:[0, 0.5, 7]}], ['Pancreatic duct (Wirsung)', 'Pancreatic duct'], ['Common bile duct', 'Common bile duct (through the pancreatic head to the ampulla of Vater)'], ['Superior mesenteric artery', 'Superior mesenteric artery'], ['Superior mesenteric vein', 'Superior mesenteric vein'], ['Aorta', 'Descending aorta'], ['IVC', 'Inferior vena cava'], ['Left renal vein (under the SMA)', 'Left renal vein'], ['Duodenum', 'Duodenum'], ['Gallbladder', 'Gallbladder'], ['Liver', 'Liver'], ['Right kidney', 'Right kidney'], ['L1 vertebra', 'First lumbar vertebra']],
-    info:'Cross-section at the level of the pancreas, as on an abdominal CT. The head sits in the C of the duodenum with the bile duct running through it; the neck lies in front of the superior mesenteric vessels; the body and tail run left towards the spleen. The left renal vein passes between the SMA and the aorta (nutcracker). A head tumour blocks the bile duct (painless jaundice); encasement of the SMA makes it unresectable.'},
+    info:'Cross-section at the level of the pancreas, as on an abdominal CT. The head sits in the C of the duodenum with the bile duct running through it; the neck lies in front of the superior mesenteric vessels; the body and tail run left towards the spleen. The left renal vein passes between the SMA and the aorta (nutcracker). A head tumor blocks the bile duct (painless jaundice); encasement of the SMA makes it unresectable.'},
 };
 const VIEWG = {head:'pituitary', neck:'thyroid', neckb:'parathyroid', chest:'thymus', adr:'adrenal', pan:'pancreas', pineal:'pineal', para:'paraganglia', pelvis:null};
 function clearSlice() { if (S.slice) C.setSlice(null); UI.calls = null; for (const b of $$('#slices .btn')) b.setAttribute('aria-pressed', false); }
@@ -200,13 +200,13 @@ function buildViews() {
   const sb = $('#slices');
   if (sb) for (const [k, d] of Object.entries(SLICEV)) { const b = document.createElement('button'); b.className = 'btn'; b.dataset.v = k; b.textContent = d.n; b.onclick = () => setSliceView(k); sb.appendChild(b); }
   const tb = $('#tools');
-  tb.innerHTML = `<span class="lab">Show</span><button class="btn" id="bskin">Skin: off</button><button class="btn" id="bsex">♂ Male</button><button class="btn" id="blab" aria-pressed="true">Labels</button><button class="btn" id="biso" aria-pressed="true" title="Views, taps and cases show the structure on its own with its neighbours">🔍 Isolate</button><button class="btn" id="bctx" title="When isolated: hide everything else, or keep it as faint glass">Surroundings: hidden</button><button class="btn" id="bnuc" aria-pressed="false">Hypothalamic nuclei</button><button class="btn" id="bcut" aria-pressed="false" title="Slice the gland in view open to see its inside">✂ Cut open</button><button class="btn" id="bclr">Clear streams</button><button class="btn" id="bnorm">↺ Normal</button>`;
+  tb.innerHTML = `<span class="lab">Show</span><button class="btn" id="bskin">Skin: off</button><button class="btn" id="bsex">♂ Male</button><button class="btn" id="blab" aria-pressed="true">Labels</button><button class="btn" id="biso" aria-pressed="true" title="Views, taps and cases show the structure on its own with its neighbors">🔍 Isolate</button><button class="btn" id="bctx" title="When isolated: hide everything else, or keep it as faint glass">Surroundings: hidden</button><button class="btn" id="bnuc" aria-pressed="false">Hypothalamic nuclei</button><button class="btn" id="bcut" aria-pressed="false" title="Slice the gland in view open to see its inside">✂ Cut open</button><button class="btn" id="bclr">Clear streams</button><button class="btn" id="bnorm">↺ Normal</button>`;
   $('#bskin').onclick = () => { skinMode = (skinMode + 2) % 3; C.setSee(skinMode); $('#bskin').textContent = 'Skin: ' + ['on', 'see-through', 'off'][skinMode]; };
   $('#bsex').onclick = () => setSex(S.sex === 'm' ? 'f' : 'm');
   $('#blab').onclick = () => { S.labelsOn = !S.labelsOn; $('#blab').setAttribute('aria-pressed', S.labelsOn); };
   $('#biso').onclick = () => { S.isoOn = S.isoOn === false; $('#biso').setAttribute('aria-pressed', S.isoOn); if (UI.view?.startsWith('s:')) { if (S.isoOn) setSliceView(UI.view.slice(2)); else { C.setIso(null); C.refreshSlice(); } return; } reIso(); };
   $('#bctx').onclick = () => { S.isoMode = S.isoMode === 'ghost' ? 'hide' : 'ghost'; $('#bctx').textContent = 'Surroundings: ' + (S.isoMode === 'ghost' ? 'faint' : 'hidden'); if (S.iso) { S.iso.mode = S.isoMode; C.applyLayers(); C.refreshSlice(); } };
-  $('#bnuc').onclick = () => { const v = !S.nucleiOn; C.showNuclei(v); $('#bnuc').setAttribute('aria-pressed', v); if (v) { setView('head'); look('<b>Hypothalamic nuclei</b>: tap a coloured bead. The hypothalamus is see-through while they are shown.'); } };
+  $('#bnuc').onclick = () => { const v = !S.nucleiOn; C.showNuclei(v); $('#bnuc').setAttribute('aria-pressed', v); if (v) { setView('head'); look('<b>Hypothalamic nuclei</b>: tap a colored bead. The hypothalamus is see-through while they are shown.'); } };
   $('#bcut').onclick = () => nextCut(UI.gland || UI.cutG || (UI.view && (VIEWG[UI.view] || (UI.view === 'pelvis' ? (S.sex === 'm' ? 'testis' : 'ovary') : null))) || (UI.caseId && caseGlands(caseById(UI.caseId)).find(g => CUT_LEG[g])));
   $('#bclr').onclick = () => { C.clearFlows(); C.highlight([]); };
   $('#bnorm').onclick = resetAll;
@@ -287,7 +287,7 @@ function drawCalls() {
 
 // ---------------- Explore ----------------
 const PART_INFO = {
-  'Right internal carotid artery (cavernous and supraclinoid)':'The internal carotid runs through the cavernous sinus right beside the pituitary (about 2 to 4 mm away), making the S-shaped carotid siphon. Pituitary tumours can wrap round it (Knosp grade); surgeons must not injure it.',
+  'Right internal carotid artery (cavernous and supraclinoid)':'The internal carotid runs through the cavernous sinus right beside the pituitary (about 2 to 4 mm away), making the S-shaped carotid siphon. Pituitary tumors can wrap round it (Knosp grade); surgeons must not injure it.',
   'Left internal carotid artery (cavernous and supraclinoid)':'Lies in the cavernous sinus beside the pituitary. A macroadenoma growing sideways invades the sinus and encases the carotid, which makes complete removal impossible.',
   'Right optic nerve':'Runs back from the eye to the optic chiasm above the pituitary. Compression gives loss of acuity; chiasm compression gives bitemporal field loss.', 'Left optic nerve':'From the eye to the optic chiasm. In Graves orbitopathy swollen eye muscles can squeeze it at the orbital apex (an emergency).',
   'Right oculomotor nerve (lateral wall of the cavernous sinus)':'CN III runs in the lateral wall of the cavernous sinus. Pituitary apoplexy can palsy it suddenly: ptosis, a down-and-out eye, a dilated pupil.', 'Left oculomotor nerve (lateral wall of the cavernous sinus)':'CN III in the cavernous sinus wall; often the first cranial nerve hit in pituitary apoplexy.',
@@ -297,13 +297,13 @@ const PART_INFO = {
   'Right inferior suprarenal artery (from the renal artery)':'Inferior adrenal artery from the renal artery.', 'Left inferior suprarenal artery (from the renal artery)':'Inferior adrenal artery from the renal artery.',
   'Right inferior phrenic artery and superior suprarenal branches':'Superior adrenal arteries come from the inferior phrenic artery under the diaphragm.', 'Left inferior phrenic artery and superior suprarenal branches':'Superior adrenal arteries from the inferior phrenic artery.',
   'Splenic artery (tortuous, along the top of the pancreas)':'Runs along the upper border of the pancreas and gives the pancreatic branches (dorsal and great pancreatic arteries). Pancreatitis can erode it (pseudoaneurysm).',
-  'Common hepatic artery':'From the coeliac trunk, along the upper pancreatic head; gives the gastroduodenal and proper hepatic arteries.', 'Proper hepatic artery':'Runs up in the hepatoduodenal ligament with the bile duct and portal vein.',
+  'Common hepatic artery':'From the celiac trunk, along the upper pancreatic head; gives the gastroduodenal and proper hepatic arteries.', 'Proper hepatic artery':'Runs up in the hepatoduodenal ligament with the bile duct and portal vein.',
   'Gastroduodenal artery (behind the first part of the duodenum)':'Behind the first part of the duodenum; a posterior duodenal ulcer can erode it (major bleeding). Supplies the pancreatic head with the SMA via the pancreaticoduodenal arcades.',
   'Common hepatic duct':'Right and left hepatic ducts join to form it; the cystic duct joins it to make the common bile duct.', 'Cystic duct (spiral valves of Heister)':'Drains the gallbladder; a stone here causes biliary colic and cholecystitis.',
   'Common bile duct (through the pancreatic head to the ampulla of Vater)':'Passes behind the duodenum and through the pancreatic head to join the pancreatic duct at the ampulla. A cancer of the pancreatic head blocks it: painless jaundice and a palpable gallbladder (Courvoisier).',
-  'Trachea':'Tracheal rings 2 to 4 lie behind the thyroid isthmus. A big goitre can push the trachea aside or narrow it (retrosternal goitre: stridor, Pemberton sign).',
+  'Trachea':'Tracheal rings 2 to 4 lie behind the thyroid isthmus. A big goiter can push the trachea aside or narrow it (retrosternal goiter: stridor, Pemberton sign).',
   'Thyroid cartilage':'The "Adam\'s apple". The thyroid lobes reach up to its oblique line. Bigger in men because of testosterone at puberty.',
-  'Esophagus':'Behind the trachea; the recurrent laryngeal nerves run in the groove between them. A goitre can cause dysphagia.',
+  'Esophagus':'Behind the trachea; the recurrent laryngeal nerves run in the groove between them. A goiter can cause dysphagia.',
   'Optic chiasm':'Sits about 1 cm above the pituitary. Compression from below: bitemporal hemianopia (upper fields first).',
   'Third ventricle':'Its floor is the hypothalamus. Craniopharyngiomas can grow into it and block CSF flow.',
   'Liver':'Endocrine roles: IGF-1, angiotensinogen, 25-hydroxyvitamin D, hepcidin, binding globulins; clears insulin and aldosterone.',
@@ -311,7 +311,7 @@ const PART_INFO = {
   'Heart':'Atria release ANP and ventricles BNP when stretched; thyroid hormone and catecholamines drive heart rate.',
   'Stomach':'Gastrin and ghrelin. Fundus ghrelin rises before meals.', 'Duodenum':'CCK, secretin, GIP and motilin come from its lining.',
   'Inferior vena cava':'The right adrenal vein enters it directly (very short).', 'Left renal vein':'Receives the left adrenal and left gonadal veins.',
-  'Skin':'Makes vitamin D3 from 7-dehydrocholesterol with UVB light; shows hormone signs: pigmentation (ACTH), striae (cortisol), acanthosis (insulin), myxoedema (thyroid).',
+  'Skin':'Makes vitamin D3 from 7-dehydrocholesterol with UVB light; shows hormone signs: pigmentation (ACTH), striae (cortisol), acanthosis (insulin), myxedema (thyroid).',
 };
 function buildExplore() {
   const host = $('#p-exp');
@@ -320,7 +320,7 @@ function buildExplore() {
     <input type="search" id="exs" placeholder="Search glands, hormones, structures…" aria-label="Search">
     <div id="exres"></div><div id="exlist"></div>
     <h3>Layers</h3><div id="layers"></div>
-    <h3>Colour key</h3><div class="legend"><span><i style="background:#66c8ff"></i>Peptide hormone</span><span><i style="background:#b18aff"></i>Glycoprotein</span><span><i style="background:#ffb347"></i>Steroid</span><span><i style="background:#7fe08a"></i>Amine</span><span><i style="background:#ff6a5a"></i>Negative feedback (dashed)</span></div>`;
+    <h3>Color key</h3><div class="legend"><span><i style="background:#66c8ff"></i>Peptide hormone</span><span><i style="background:#b18aff"></i>Glycoprotein</span><span><i style="background:#ffb347"></i>Steroid</span><span><i style="background:#7fe08a"></i>Amine</span><span><i style="background:#ff6a5a"></i>Negative feedback (dashed)</span></div>`;
   $('#layers').innerHTML = C.LAYERS.map(l => `<label class="chk"><input type="checkbox" data-l="${l.id}" ${S.layer[l.id] ? 'checked' : ''}>${l.name}</label>`).join('');
   for (const i of $$('#layers input')) i.onchange = () => { S.layer[i.dataset.l] = i.checked; C.applyLayers(); };
   $('#exs').oninput = () => search($('#exs').value.trim().toLowerCase());
@@ -418,15 +418,15 @@ function openGlandIso(g, part) {
 }
 function nucleusCard(p) {
   const nu = p.nucleus, eb = popup('popI', nu.n);
-  eb.innerHTML = `<p>${esc(nu.h)}</p><p class="small">Part of the hypothalamus. Positions are approximate (nuclei are a few millimetres across).</p>`;
+  eb.innerHTML = `<p>${esc(nu.h)}</p><p class="small">Part of the hypothalamus. Positions are approximate (nuclei are a few millimeters across).</p>`;
   C.highlight([p]);
 }
 function partCard(p) {
   if (p.mesh && p.c !== 'skin') C.glow(p.mesh);
   const eb = popup('popI', p.n);
-  const info = PART_INFO[p.n] || ({bone:'Bone: a target of PTH, calcitriol, calcitonin, oestrogen, testosterone, GH/IGF-1 and cortisol (steroids thin it).', cart:'Cartilage.', art:'Artery carrying hormones to every tissue.', vein:'Vein: hormones leave each gland in its venous blood.',
+  const info = PART_INFO[p.n] || ({bone:'Bone: a target of PTH, calcitriol, calcitonin, estrogen, testosterone, GH/IGF-1 and cortisol (steroids thin it).', cart:'Cartilage.', art:'Artery carrying hormones to every tissue.', vein:'Vein: hormones leave each gland in its venous blood.',
     brain:'Brain: target of thyroid hormone, cortisol, sex steroids, leptin and ghrelin; the hypothalamus and pituitary sit at its base.', deep:'Deep brain structure near the hypothalamus.', muscle:'Neck strap muscle: the thyroid sits deep to the sternothyroid and sternohyoid; surgeons split them in the midline.',
-    nerve:p.n.includes('laryngeal') ? 'Recurrent laryngeal nerve: runs behind the thyroid in the tracheo-oesophageal groove. Injury causes hoarseness (one side) or stridor (both sides). The right loops under the subclavian artery, the left under the aortic arch.' : 'Nerve.',
+    nerve:p.n.includes('laryngeal') ? 'Recurrent laryngeal nerve: runs behind the thyroid in the tracheo-esophageal groove. Injury causes hoarseness (one side) or stridor (both sides). The right loops under the subclavian artery, the left under the aortic arch.' : 'Nerve.',
     gut:'Gut: enteroendocrine cells make GLP-1, PYY and other hormones.', uro:'Urinary tract.', lung:'Lungs: ACE in the pulmonary capillaries turns angiotensin I into angiotensin II.', male:'Male reproductive tract: target of testosterone and DHT.', csf:'CSF space.', eye:'Eye: Graves disease inflames the orbital fat and muscles (proptosis).'})[p.c] || '';
   eb.innerHTML = `<p>${esc(info)}</p>${p.line && p.c !== 'nerve' ? '<p class="small">Drawn from standard anatomy (not part of the scanned dataset).</p>' : ''}`;
 }
@@ -444,7 +444,7 @@ function drawMicro(cv, k) {
       for (let a = 0; a < 18; a++) { const t = a / 18 * 6.283; cell(x + Math.cos(t) * r, y + Math.sin(t) * r, 4.5, '#c97fa6'); } }
     lbl('colloid (thyroglobulin)', 8, 14); lbl('follicular cells', 8, H - 8); cell(W / 2, H / 2 + 4, 6, '#d7c2e8', '#3a2a5a'); lbl('C cell', W / 2 + 8, H / 2 + 8, '#3a2a5a');
   } else if (k === 'adrenal') {
-    const z = [['Capsule', '#c9a48a', 0.05], ['Zona glomerulosa: aldosterone', '#e7a3b4', 0.13], ['Zona fasciculata: cortisol', '#f2d9de', 0.32], ['Zona reticularis: androgens', '#cf8fa8', 0.17], ['Medulla: adrenaline, noradrenaline', '#9d86c4', 0.33]];
+    const z = [['Capsule', '#c9a48a', 0.05], ['Zona glomerulosa: aldosterone', '#e7a3b4', 0.13], ['Zona fasciculata: cortisol', '#f2d9de', 0.32], ['Zona reticularis: androgens', '#cf8fa8', 0.17], ['Medulla: epinephrine, norepinephrine', '#9d86c4', 0.33]];
     let y = 0; for (const [n, c, f] of z) { const h = f * H; g.fillStyle = c; g.fillRect(0, y, W, h); for (let i = 0; i < W / 9; i++) cell(i * 9 + 4, y + h / 2 + (rnd() - 0.5) * h * 0.5, 2.6, 'rgba(0,0,0,0)'); lbl(n, 8, y + Math.min(h - 3, 14)); y += h; }
   } else if (k === 'islet') {
     for (let i = 0; i < 40; i++) { const x = rnd() * W, y = rnd() * H; g.fillStyle = '#b05a8a'; g.beginPath(); g.arc(x, y, 14, 0, 7); g.fill(); }
@@ -486,7 +486,7 @@ function openHormone(k) {
 }
 function buildHormones() {
   const host = $('#p-hor');
-  host.innerHTML = `<h2>Hormones</h2><p class="small">${Object.keys(HORMONES).length} hormones. Pick one to see its source, targets, control, and what excess or lack looks like; the model shows it travelling.</p>
+  host.innerHTML = `<h2>Hormones</h2><p class="small">${Object.keys(HORMONES).length} hormones. Pick one to see its source, targets, control, and what excess or lack looks like; the model shows it traveling.</p>
     <input type="search" id="hs" placeholder="Search e.g. cortisol, ADH, potassium…" aria-label="Search hormones"><div id="hlist"></div>`;
   const draw = q => {
     const by = {};
@@ -700,12 +700,12 @@ function tick() {
 function finish(win) {
   G.over = true; clearInterval(timer);
   if (win) { for (const [k, v] of Object.entries(G.c.goal || {})) G.target[k] = v; C.setState({}); timer = setInterval(() => { for (const k of Object.keys(G.target)) if (typeof G.target[k] === 'number') G.v[k] = mix(G.v[k], G.target[k], 0.25); else G.v[k] = G.target[k]; UI.vit = {...G.v}; const kv = $('#tkv'); if (kv) kv.innerHTML = kvHTML(G.v); }, 1000); }
-  G.log.unshift([win ? 'ok' : 'bad', win ? `🎉 Stabilised in ${G.t} s. Score ${Math.max(0, G.score - G.hints * G.L.hint)}. Harmful choices: ${G.harm}.` : '💀 The patient deteriorated. Try again: check the order of priorities.']);
+  G.log.unshift([win ? 'ok' : 'bad', win ? `🎉 Stabilized in ${G.t} s. Score ${Math.max(0, G.score - G.hints * G.L.hint)}. Harmful choices: ${G.harm}.` : '💀 The patient deteriorated. Try again: check the order of priorities.']);
   renderGame();
 }
 function kvHTML(v) {
   const gl = v.glu, row = [['HR', Math.round(v.hr), v.hr > 110 || v.hr < 50], ['BP', `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, v.sbp < 90 || v.sbp > 180], ['Temp', v.t?.toFixed(1), v.t > 38.3 || v.t < 35], ['RR', Math.round(v.rr), v.rr > 24 || v.rr < 9], ['SpO2', Math.round(v.spo2) + '%', v.spo2 < 92], ['GCS', v.gcs, v.gcs < 13],
-    ['Glucose', `${Math.round(gl * 18)} <small>mg/dL (${gl.toFixed(1)} mmol/L)</small>`, gl < 3.9 || gl > 13.9], ['Na', Math.round(v.na), v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), v.k < 3.5 || v.k > 5.5], ['Ca', `${(v.ca * 4).toFixed(1)} <small>mg/dL (${v.ca.toFixed(2)})</small>`, v.ca < 2.1 || v.ca > 2.7], ['pH', v.ph.toFixed(2), v.ph < 7.32 || v.ph > 7.48], ['HCO3', Math.round(v.hco3), v.hco3 < 18 || v.hco3 > 30],
+    ['Glucose', `${Math.round(gl)} <small>mg/dL</small>`, gl < 70 || gl > 250], ['Na', Math.round(v.na), v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), v.k < 3.5 || v.k > 5.5], ['Ca', `${v.ca.toFixed(1)} <small>mg/dL</small>`, v.ca < 8.4 || v.ca > 10.8], ['pH', v.ph.toFixed(2), v.ph < 7.32 || v.ph > 7.48], ['HCO3', Math.round(v.hco3), v.hco3 < 18 || v.hco3 > 30],
     ['Ketones', v.ket.toFixed(1), v.ket > 1.5], ['Urine', Math.round(v.uop) + ' mL/h', v.uop < 30 || v.uop > 250]];
   return row.map(([n, x, b]) => `<div class="${b ? 'bad' : 'ok'}"><b>${x}</b><span>${n}</span></div>`).join('');
 }
@@ -744,10 +744,10 @@ C.on('frame', dt => {
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio); if (!W) return;
   if (mon.width !== Math.round(W * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.length = 0; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const v = UI.vit || {hr:76, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:5.4, na:139, k:4.2, ca:2.35, ph:7.4, hco3:24, ket:0.1, uop:60, rh:'sinus'};
+  const v = UI.vit || {hr:76, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.4, hco3:24, ket:0.1, uop:60, rh:'sinus'};
   const wide = W > 560, nw = wide ? Math.min(300, W * 0.42) : Math.min(170, W * 0.46), tw = W - nw - 6;
   // ECG morphology from potassium and calcium: high K peaks T and widens QRS, low K flattens T with U waves; low Ca lengthens QT
-  const K = v.k ?? 4.2, Ca = v.ca ?? 2.35, tA = clamp(0.25 + (K - 4.2) * 0.22, 0.03, 0.95), uA = clamp((3.4 - K) * 0.14, 0, 0.22), qrsW = 1 + clamp((K - 6) * 0.35, 0, 1.2), pA = K > 7 ? 0.02 : 0.1;
+  const K = v.k ?? 4.2, Ca = (v.ca ?? 9.4) / 4, tA = clamp(0.25 + (K - 4.2) * 0.22, 0.03, 0.95), uA = clamp((3.4 - K) * 0.14, 0, 0.22), qrsW = 1 + clamp((K - 6) * 0.35, 0, 1.2), pA = K > 7 ? 0.02 : 0.1;
   const qt = clamp(0.36 + (2.3 - Ca) * 0.22, 0.24, 0.6), lowV = v.hr < 55 && v.t < 35.5 ? 0.6 : 1;
   const ECG = p => { const q = 0.05 * qrsW; let y = 0;
     if (v.rh !== 'af') y += pA * Math.exp(-(((p - 0.07) / 0.025) ** 2)); else y += 0.04 * Math.sin(p * 90 + afT * 7);
@@ -764,11 +764,11 @@ C.on('frame', dt => {
   g.fillStyle = '#3cff7a'; g.font = '600 11px system-ui'; g.fillText('II' + (v.rh === 'af' ? '  AF' : '') + (K > 5.5 ? '  peaked T' : K < 3.3 ? '  U waves' : '') + (Ca < 2.0 ? '  long QT' : Ca > 2.9 ? '  short QT' : ''), 6, 14);
   // numbers
   const x0 = tw + 6, cells = [['HR', Math.round(hr), '#3cff7a', v.hr > 110 || v.hr < 50], ['BP', `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff6a6a', v.sbp < 90 || v.sbp > 180], ['SpO2', Math.round(v.spo2), '#5ad8ff', v.spo2 < 92], ['T °C', (v.t ?? 37).toFixed(1), '#e0e0e0', v.t > 38.3 || v.t < 35],
-    ['Glu', Math.round(v.glu * 18), '#ffd166', v.glu < 3.9 || v.glu > 13.9], ['Na', Math.round(v.na), '#c9b3ff', v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), '#ffa04a', v.k < 3.5 || v.k > 5.5], ['Ca', (v.ca * 4).toFixed(1), '#9fe6f4', v.ca < 2.1 || v.ca > 2.7]];
+    ['Glu', Math.round(v.glu), '#ffd166', v.glu < 70 || v.glu > 250], ['Na', Math.round(v.na), '#c9b3ff', v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), '#ffa04a', v.k < 3.5 || v.k > 5.5], ['Ca', v.ca.toFixed(1), '#9fe6f4', v.ca < 8.4 || v.ca > 10.8]];
   const cols = wide ? 4 : 2, rows = Math.ceil(cells.length / cols), cw = nw / cols, ch = H / rows;
   cells.forEach(([nm, val, c, bad], i) => { const cx = x0 + (i % cols) * cw, cy = Math.floor(i / cols) * ch; g.fillStyle = bad && (S.t * 2 % 2 < 1.3) ? '#ff5a46' : c; g.font = '600 10.5px system-ui'; g.fillText(nm, cx + 4, cy + 13); g.font = `700 ${Math.min(22, ch * 0.42, cw * 0.24)}px system-ui`; g.fillText(val, cx + 4, cy + ch - 8); });
   const al = $('#alarm'), bad = [];
-  if (v.k > 6) bad.push('K ' + v.k.toFixed(1)); if (v.k < 3) bad.push('K ' + v.k.toFixed(1)); if (v.glu < 3) bad.push('Glucose ' + Math.round(v.glu * 18)); if (v.sbp < 85) bad.push('BP ' + Math.round(v.sbp)); if (v.na < 125 || v.na > 155) bad.push('Na ' + Math.round(v.na)); if (v.t > 39.5) bad.push('T ' + v.t.toFixed(1));
+  if (v.k > 6) bad.push('K ' + v.k.toFixed(1)); if (v.k < 3) bad.push('K ' + v.k.toFixed(1)); if (v.glu < 54) bad.push('Glucose ' + Math.round(v.glu)); if (v.sbp < 85) bad.push('BP ' + Math.round(v.sbp)); if (v.na < 125 || v.na > 155) bad.push('Na ' + Math.round(v.na)); if (v.t > 39.5) bad.push('T ' + v.t.toFixed(1));
   al.textContent = bad.join(' · '); al.className = bad.length ? 'on hi' : '';
 });
 
@@ -858,9 +858,9 @@ function showQ() {
 // ---------------- about ----------------
 function buildAbout() {
   $('#p-about').innerHTML = `<h2>About</h2>
-    <p>Real 3D anatomy from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan): skin, skeleton, brain, hypothalamus, pituitary, pineal, thymus, adrenals, pancreas, testes and organs. BodyParts3D has no thyroid, parathyroids or female organs, so these are modelled here from the trachea, larynx, carotids and pelvis at real proportions; the hypothalamic nuclei, thyroid vessels, recurrent laryngeal nerves, adrenal veins and pituitary stalk are drawn from standard anatomy.</p>
+    <p>Real 3D anatomy from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan): skin, skeleton, brain, hypothalamus, pituitary, pineal, thymus, adrenals, pancreas, testes and organs. BodyParts3D has no thyroid, parathyroids or female organs, so these are modeled here from the trachea, larynx, carotids and pelvis at real proportions; the hypothalamic nuclei, thyroid vessels, recurrent laryngeal nerves, adrenal veins and pituitary stalk are drawn from standard anatomy.</p>
     <p>Clinical images are from open-access articles (NLM Open-i / PubMed Central, CC BY) with the source under each picture.</p>
-    <p>Content checked against standard physiology and endocrinology references and current guidance (ADA/JBDS DKA and HHS, Endocrine Society adrenal insufficiency, primary aldosteronism and incidentaloma, ATA thyroid storm and hyperthyroidism, Surviving Sepsis 2021, European hyponatraemia guidance). Doses are typical adult teaching doses: always follow local protocols.</p>
+    <p>Content checked against standard physiology and endocrinology references and current guidance (ADA/JBDS DKA and HHS, Endocrine Society adrenal insufficiency, primary aldosteronism and incidentaloma, ATA thyroid storm and hyperthyroidism, Surviving Sepsis 2021, European hyponatremia guidance). Doses are typical adult teaching doses: always follow local protocols.</p>
     <h3>How to use</h3><ul><li>Explore: tap anything; info boxes can be dragged and resized.</li><li>Hormones: watch each hormone travel to its targets.</li><li>Cells: animated, step-by-step close-ups of what cells are doing, with drugs and diseases you can switch on; treatments in Treat open the matching cell view.</li><li>Axes: break a feedback loop and read the labs.</li><li>Cases and Treat: manage ICU and clinic patients; search the treatment list.</li><li>Review: exam-style questions with explanations.</li></ul>
     <p class="small">Teaching model only, not for clinical decisions.</p>`;
 }

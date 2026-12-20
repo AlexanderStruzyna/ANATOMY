@@ -1,21 +1,21 @@
-import * as C from './core.js?v=210';
+import * as C from './core.js?v=214';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=210';
-import {buildIndex, search, esc, highlight} from './search.js?v=210';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=210';
-import {MSKPT} from './mskpatients.js?v=210';
-import {INFO, infoFor} from './anatomy.js?v=210';
-import {describe, story, viewsFor} from './views.js?v=210';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=210';
-import {IMG, imgKey, imgFits} from './images.js?v=210';
-import {TXG} from './txguide.js?v=210';
-import {txPic} from './txpics.js?v=210';
-import {OIPIC} from './oipics.js?v=210';
+import * as FX from './fx.js?v=214';
+import {buildIndex, search, esc, highlight} from './search.js?v=214';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=214';
+import {MSKPT} from './mskpatients.js?v=214';
+import {INFO, infoFor} from './anatomy.js?v=214';
+import {describe, story, viewsFor} from './views.js?v=214';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=214';
+import {IMG, imgKey, imgFits} from './images.js?v=214';
+import {TXG} from './txguide.js?v=214';
+import {txPic} from './txpics.js?v=214';
+import {OIPIC} from './oipics.js?v=214';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=210';
+import {initBuilder} from './builder.js?v=214';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -202,7 +202,7 @@ function renderKey() {
   const el = $('#ckey'); if (!UI.scn) { el.hidden = true; return; }
   const items = C.S.xray ? [['#dfe8ee', 'Bone (X-ray)', 'solid'], ['#c9ced6', 'Metal shows bright white on X-ray', 'metal']] : FX.legend();
   const sig = JSON.stringify(items); if (sig === keySig && !el.hidden) return; keySig = sig; el.hidden = false;
-  el.innerHTML = '<b>Colour key:</b>' + items.map(([c, n, k]) => `<span><i class="${k}" style="background:${c};color:${c}"></i>${esc(n)}</span>`).join('');
+  el.innerHTML = '<b>Color key:</b>' + items.map(([c, n, k]) => `<span><i class="${k}" style="background:${c};color:${c}"></i>${esc(n)}</span>`).join('');
 }
 C.on('xray', () => renderKey());
 // ---------- injury phase chips under the timeline ----------
@@ -347,7 +347,7 @@ function renderLayers() {
    <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Cut position</span><input type="range" id="cutpos" min="-100" max="100" value="${Math.round(C.S.clip.pos * 100)}" aria-label="Cut position"></div>
    <div class="sec">Show only one body part</div><p class="note" style="margin-top:0">Hides everything else so you can study one part at a time.</p><div class="bar2"><button class="btn" data-zone="" aria-pressed="${!C.S.zone}">Whole body</button></div>
    ${C.ZONES.map(z => `<div class="zone"><h5>${esc(z.n)}</h5><div class="grid2">${z.subs.length > 1 ? `<button class="btn" data-zone="${z.k}" aria-pressed="${C.S.zone === z.k}">All</button>` : ''}${z.subs.map(s => { const k = z.k + (z.subs.length > 1 ? ':' + s[0] : ''); return `<button class="btn" data-zone="${k}" aria-pressed="${C.S.zone === k}">${esc(s[1])}</button>`; }).join('')}</div></div>`).join('')}
-   <div class="sec">Muscle colours</div><div class="bar2"><button class="btn" data-mc="natural" aria-pressed="${C.S.mcol === 'natural'}">Natural</button><button class="btn" data-mc="distinct" aria-pressed="${C.S.mcol === 'distinct'}">Every muscle different</button><button class="btn" data-mc="group" aria-pressed="${C.S.mcol === 'group'}">By group</button></div>
+   <div class="sec">Muscle colors</div><div class="bar2"><button class="btn" data-mc="natural" aria-pressed="${C.S.mcol === 'natural'}">Natural</button><button class="btn" data-mc="distinct" aria-pressed="${C.S.mcol === 'distinct'}">Every muscle different</button><button class="btn" data-mc="group" aria-pressed="${C.S.mcol === 'group'}">By group</button></div>
    <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Muscle outlines</span><input type="range" id="rimR" min="0" max="100" value="${Math.round(C.RIM.value * 100)}" aria-label="Muscle outline strength"></div>
    <div class="sec">Go to a region</div><div class="grid2">${Object.entries(C.REGIONS).map(([k, r]) => `<button class="btn" data-reg="${k}">${esc(r.n)}</button>`).join('')}</div>
    <div class="sec">Show joint ligaments</div><div class="grid2"><button class="btn" data-lg="knee">Knee</button><button class="btn" data-lg="ankle">Ankle</button><button class="btn" data-lg="shoulder">Shoulder</button><button class="btn" data-lg="elbow">Elbow</button><button class="btn" data-lg="hand">Wrist and thumb</button></div>
@@ -393,4 +393,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=210').then(() => import('./drag.js?v=210')).then(() => import('./resize.js?v=210')).then(() => import('./exam.js?v=210')).then(() => import('./quiz.js?v=210')).then(() => import('./bodymap.js?v=210')).then(() => import('./regions.js?v=210'));
+import('./explore.js?v=214').then(() => import('./drag.js?v=214')).then(() => import('./resize.js?v=214')).then(() => import('./exam.js?v=214')).then(() => import('./quiz.js?v=214')).then(() => import('./bodymap.js?v=214')).then(() => import('./regions.js?v=214'));

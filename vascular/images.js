@@ -6,9 +6,9 @@ const P = {
  "oi_brach": {"src": "img/oi_brach.jpg", "cap": "Brachial artery occlusion (arrows) with slow flow through collaterals, then the artery after treatment.", "credit": "Giusca S et al., European heart journal. Case reports 2022, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9278330"},
  "oi_vsah": {"src": "img/oi_vsah.jpg", "cap": "Subarachnoid hemorrhage with ventricular extension and acute hydrocephalus, and the aneurysm on 3D CT angiography.", "credit": "Ugwuanyi U et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9029750"},
  "oi_gca": {"src": "img/oi_gca.jpg", "cap": "Temporal artery biopsy in giant cell arteritis: multinucleated giant cells (arrows) in an inflamed arterial wall.", "credit": " et al., Cureus , CC BY-NC-SA", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10915712"},
- "oi_ami": {"src": "img/oi_ami.jpg", "cap": "Acute mesenteric ischaemia: filling defect in the superior mesenteric artery (arrows) on CT angiography.", "credit": "Ennab RM et al., International journal of surgery case reports 2020, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"},
+ "oi_ami": {"src": "img/oi_ami.jpg", "cap": "Acute mesenteric ischemia: filling defect in the superior mesenteric artery (arrows) on CT angiography.", "credit": "Ennab RM et al., International journal of surgery case reports 2020, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"},
  "oi_ami2": {"src": "img/oi_ami2.jpg", "cap": "SMA angiogram during endovascular treatment: partial occlusion, then restored flow.", "credit": "Ennab RM et al., International journal of surgery case reports 2020, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"},
- "oi_uedvt": {"src": "img/oi_uedvt.jpg", "cap": "Axillary and subclavian vein thrombosis on colour Doppler: no flow in the clotted vein.", "credit": "Rosen T et al., Critical ultrasound journal 2012, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3397657"},
+ "oi_uedvt": {"src": "img/oi_uedvt.jpg", "cap": "Axillary and subclavian vein thrombosis on color Doppler: no flow in the clotted vein.", "credit": "Rosen T et al., Critical ultrasound journal 2012, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3397657"},
  "oi_pseudo": {"src": "img/oi_pseudo.jpg", "cap": "Femoral pseudoaneurysm: swirling yin-yang flow in a sac with a narrow neck.", "credit": "Statler JDS et al., MedPix Images 2005, CC BY-NC-ND", "page": "https://openi.nlm.nih.gov/detailedresult?img=MPX1602"},
  "oi_air": {"src": "img/oi_air.jpg", "cap": "Venous air embolism: a dark pocket of air in the right ventricle (arrow).", "credit": "Saleh I et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12349176"},
  "oi_air2": {"src": "img/oi_air2.jpg", "cap": "Air in the right atrium and ventricle (arrow).", "credit": "Lanfranco J et al., The American journal of case reports 2017, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5282968"},
@@ -33,7 +33,7 @@ const P = {
  },
  "raaa": {
   "src": "img/raaa.jpg",
-  "cap": "CT: ruptured infrarenal AAA with mural thrombus, contrast leaking through the back wall and retroperitoneal haematoma",
+  "cap": "CT: ruptured infrarenal AAA with mural thrombus, contrast leaking through the back wall and retroperitoneal hematoma",
   "credit": "Shehadi R et al., European heart journal. Case reports 2025, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12063089"
  },
@@ -57,7 +57,7 @@ const P = {
  },
  "cli": {
   "src": "img/cli.jpg",
-  "cap": "Dry gangrene of the toes: critical limb ischaemia",
+  "cap": "Dry gangrene of the toes: critical limb ischemia",
   "credit": "Kumari S et al., Clinical case reports 2026, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12789933"
  },
@@ -69,7 +69,7 @@ const P = {
  },
  "bluetoe": {
   "src": "img/bluetoe.jpg",
-  "cap": "Blue toe syndrome: bluish toes from cholesterol embolisation",
+  "cap": "Blue toe syndrome: bluish toes from cholesterol embolization",
   "credit": "Lee SW et al., Journal of clinical medicine 2025, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12470907"
  },
@@ -123,7 +123,7 @@ const P = {
  },
  "varices": {
   "src": "img/varices.jpg",
-  "cap": "Endoscopy: large oesophageal varices",
+  "cap": "Endoscopy: large esophageal varices",
   "credit": "Tobi M et al., Gastrointestinal disorders (Basel, Switzerland) 2024, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11823429"
  },
@@ -183,8 +183,8 @@ const P = {
  },
  "oi_popan": {"src": "img/oi_popan.jpg", "cap": "CT: giant popliteal artery aneurysm (12.9 cm) in the back of the knee, compared with the normal leg", "credit": "Anastasiadou C et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11845910"},
  "oi_radocc": {"src": "img/oi_radocc.jpg", "cap": "Doppler ultrasound: normal radial artery (A) and an occluded radial artery with no flow after cannulation (B, C)", "credit": "Xu Y et al., Journal of cardiothoracic surgery 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9450241"},
- "oi_pelvic": {"src": "img/oi_pelvic.jpg", "cap": "Pelvic fracture: internal iliac angiogram with active contrast extravasation (arrows), treated by embolisation", "credit": "Wijffels DJ et al., Cardiovascular and interventional radiology 2018, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6267662"},
- "oi_rp": {"src": "img/oi_rp.jpg", "cap": "CT: large retroperitoneal haematoma in the right pararenal space", "credit": "Jalal A et al., Case reports in gastroenterology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9459566"},
+ "oi_pelvic": {"src": "img/oi_pelvic.jpg", "cap": "Pelvic fracture: internal iliac angiogram with active contrast extravasation (arrows), treated by embolization", "credit": "Wijffels DJ et al., Cardiovascular and interventional radiology 2018, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6267662"},
+ "oi_rp": {"src": "img/oi_rp.jpg", "cap": "CT: large retroperitoneal hematoma in the right pararenal space", "credit": "Jalal A et al., Case reports in gastroenterology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9459566"},
  "oi_carotid": {"src": "img/oi_carotid.jpg", "cap": "Angiography: severe stenosis at the carotid bifurcation (internal carotid origin)", "credit": "Wu B et al., Medicine 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10194573"}
 };
 export const IMG = {transect:P.oi_transect, kneedis:P.oi_kneedis, brach:P.oi_brach, sah:P.oi_vsah, gca:P.oi_gca, ami:P.oi_ami, uedvt:P.oi_uedvt, pseudo:P.oi_pseudo, air:P.oi_air, dissA:P.dissA, dissB:P.dissB, dissBc:P.dissB, aaa:P.aaa, raaa:P.raaa, coarct:P.coarct, leriche:P.leriche, cli:P.cli, pad:P.leriche, compart:P.compart, bluetoe:P.bluetoe, ica:P.ica, mca:P.mca, basilar:P.basilar, vertd:P.vertd, cvst:P.cvst, steal:P.steal, ras:P.ras, varices:P.varices, dvt:P.dvt, calfdvt:P.dvt, phleg:P.phleg, pe:P.pe, subpe:P.pe, hit:P.hit};

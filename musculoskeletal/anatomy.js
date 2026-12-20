@@ -2,7 +2,7 @@
 const M = (o, i, a, n) => ({Origin:o, Insertion:i, Action:a, Nerve:n});
 export const INFO = {
   'deltoid': M('Lateral clavicle, acromion, scapular spine', 'Deltoid tuberosity of humerus', 'Abducts arm (acromial part); flexes (anterior) and extends (posterior)', 'Axillary nerve (C5, C6)'),
-  'supraspinatus': M('Supraspinous fossa of scapula', 'Greater tuberosity (superior facet)', 'Initiates abduction; stabilises the humeral head', 'Suprascapular nerve (C5, C6)'),
+  'supraspinatus': M('Supraspinous fossa of scapula', 'Greater tuberosity (superior facet)', 'Initiates abduction; stabilizes the humeral head', 'Suprascapular nerve (C5, C6)'),
   'infraspinatus': M('Infraspinous fossa', 'Greater tuberosity (middle facet)', 'External rotation', 'Suprascapular nerve (C5, C6)'),
   'teres minor': M('Lateral border of scapula', 'Greater tuberosity (inferior facet)', 'External rotation', 'Axillary nerve (C5)'),
   'subscapularis': M('Subscapular fossa', 'Lesser tuberosity', 'Internal rotation', 'Upper and lower subscapular nerves (C5, C6)'),
@@ -11,7 +11,7 @@ export const INFO = {
   'latissimus dorsi': M('Spinous processes T7 to sacrum, iliac crest, lower ribs', 'Floor of intertubercular groove', 'Extends, adducts and internally rotates arm', 'Thoracodorsal nerve (C6 to C8)'),
   'pectoralis major': M('Clavicle, sternum, costal cartilages, external oblique aponeurosis', 'Lateral lip of intertubercular groove', 'Adducts and internally rotates arm; clavicular part flexes', 'Medial and lateral pectoral nerves (C5 to T1)'),
   'pectoralis minor': M('Ribs 3 to 5', 'Coracoid process', 'Protracts and depresses scapula', 'Medial pectoral nerve (C8, T1)'),
-  'serratus anterior': M('Ribs 1 to 8', 'Medial border of scapula', 'Protracts scapula, upward rotation (winging if paralysed)', 'Long thoracic nerve (C5 to C7)'),
+  'serratus anterior': M('Ribs 1 to 8', 'Medial border of scapula', 'Protracts scapula, upward rotation (winging if paralyzed)', 'Long thoracic nerve (C5 to C7)'),
   'rhomboid major': M('Spinous processes T2 to T5', 'Medial border of scapula', 'Retracts scapula', 'Dorsal scapular nerve (C5)'),
   'rhomboid minor': M('Spinous processes C7, T1', 'Medial border at the spine of scapula', 'Retracts scapula', 'Dorsal scapular nerve (C5)'),
   'levator scapulae': M('Transverse processes C1 to C4', 'Superior angle of scapula', 'Elevates scapula', 'Dorsal scapular nerve and C3, C4'),
@@ -41,16 +41,16 @@ export const INFO = {
   'abductor pollicis brevis': M('Scaphoid, trapezium, flexor retinaculum', 'Proximal phalanx of thumb', 'Abducts thumb (tested in carpal tunnel)', 'Recurrent branch of median nerve'),
   'adductor pollicis': M('Capitate, 2nd and 3rd metacarpals', 'Proximal phalanx of thumb', 'Adducts thumb (Froment sign tests it)', 'Deep branch of ulnar nerve'),
   'gluteus maximus': M('Ilium, sacrum, coccyx', 'Gluteal tuberosity and iliotibial tract', 'Extends and externally rotates hip', 'Inferior gluteal nerve (L5 to S2)'),
-  'gluteus medius': M('Outer ilium', 'Greater trochanter', 'Abducts hip, stabilises pelvis (Trendelenburg sign if weak)', 'Superior gluteal nerve (L4 to S1)'),
+  'gluteus medius': M('Outer ilium', 'Greater trochanter', 'Abducts hip, stabilizes pelvis (Trendelenburg sign if weak)', 'Superior gluteal nerve (L4 to S1)'),
   'gluteus minimus': M('Outer ilium', 'Anterior greater trochanter', 'Abducts and internally rotates hip', 'Superior gluteal nerve'),
   'tensor fasciae latae': M('Anterior superior iliac spine', 'Iliotibial tract', 'Flexes, abducts and internally rotates hip', 'Superior gluteal nerve'),
   'piriformis': M('Anterior sacrum', 'Greater trochanter', 'Externally rotates hip; sciatic nerve passes near it', 'Nerve to piriformis (S1, S2)'),
   'iliacus': M('Iliac fossa', 'Lesser trochanter (with psoas)', 'Flexes hip', 'Femoral nerve'),
-  'psoas major': M('Vertebrae T12 to L5', 'Lesser trochanter', 'Flexes hip; psoas abscess or haematoma causes hip flexion', 'Lumbar plexus (L1 to L3)'),
+  'psoas major': M('Vertebrae T12 to L5', 'Lesser trochanter', 'Flexes hip; psoas abscess or hematoma causes hip flexion', 'Lumbar plexus (L1 to L3)'),
   'sartorius': M('Anterior superior iliac spine', 'Pes anserinus (medial proximal tibia)', 'Flexes, abducts, externally rotates hip; flexes knee', 'Femoral nerve'),
   'rectus femoris': M('Anterior inferior iliac spine', 'Patella via quadriceps tendon, then tibial tuberosity', 'Extends knee, flexes hip', 'Femoral nerve (L2 to L4)'),
   'vastus lateralis': M('Greater trochanter and linea aspera', 'Patella via quadriceps tendon', 'Extends knee', 'Femoral nerve'),
-  'vastus medialis': M('Linea aspera', 'Patella via quadriceps tendon', 'Extends knee, stabilises patella medially', 'Femoral nerve'),
+  'vastus medialis': M('Linea aspera', 'Patella via quadriceps tendon', 'Extends knee, stabilizes patella medially', 'Femoral nerve'),
   'vastus intermedius': M('Anterior femoral shaft', 'Patella via quadriceps tendon', 'Extends knee', 'Femoral nerve'),
   'adductor longus': M('Body of pubis', 'Linea aspera', 'Adducts hip', 'Obturator nerve (L2 to L4)'),
   'adductor magnus': M('Ischiopubic ramus and ischial tuberosity', 'Linea aspera and adductor tubercle', 'Adducts and extends hip', 'Obturator and sciatic nerves'),
@@ -113,7 +113,7 @@ export function infoFor(p) {
   if (k) return INFO[k];
   const t = b.match(/^(upper|lower) (?:(central|lateral) incisor|(canine)|(first|second) (premolar|molar))$/);
   if (t) return toothInfo(t, p.side);
-  if (/vertebra/.test(b)) return {Note:'Tap neighbouring structures or search the spine scenarios to see injuries at this level.'};
+  if (/vertebra/.test(b)) return {Note:'Tap neighboring structures or search the spine scenarios to see injuries at this level.'};
   return null;
 }
 

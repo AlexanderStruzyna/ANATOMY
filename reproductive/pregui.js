@@ -1,7 +1,7 @@
 // Cycle & pregnancy tab extras: mother's position (aortocaval compression), blood-flow view, and the body changes of
 // pregnancy at the chosen week, each with a button that shows the change on the model.
-import * as C from './core.js?v=177';
-import {POS, setPos, setFlow, physio, pregVitals, compression} from './preg2.js?v=177';
+import * as C from './core.js?v=214';
+import {POS, setPos, setFlow, physio, pregVitals, compression} from './preg2.js?v=214';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const NORMAL = {hr:78, sbp:118, dbp:72, spo2:98, rr:16, t:37.0};
@@ -15,12 +15,12 @@ function rows(w) {
     ['uterus', 'Uterus', `Fundus ≈ ${FH.toFixed(0)} cm above the symphysis, ${lvl}. Weight ~70 g → ~1,100 g at term; capacity ~10 mL → ~5 L. Uterine blood flow ~50 → 500–700 mL/min.`, 'belly'],
     ['vessels', 'IVC and aorta', w < 20 ? 'Not compressed yet in most women: the uterus is still small.' : `Lying flat, the uterus presses the IVC against the spine (venous return and cardiac output fall up to ~25–30% near term) and partly compresses the aorta. Tilt left to lift it off.`, 'vessels'],
     ['heart', 'Heart and circulation', `Cardiac output ${sgn(Math.round(f.co))}% (peaks ~28–32 wk), heart rate ${sgn(f.hr)}/min, stroke volume ${sgn(f.sv)}%, SVR ${sgn(f.svr)}%, diastolic BP ${sgn(f.dbp)} mmHg (lowest mid-pregnancy, back to baseline by term). The heart is pushed up and rotated left as the diaphragm rises (left axis shift on ECG, louder S1, a soft systolic flow murmur is normal).`, null],
-    ['blood', 'Blood', `Plasma volume ${sgn(f.pv)}%, red cell mass ${sgn(f.rbc)}%: dilutional "anaemia" (normal Hb ≥ 11 g/dL in the 1st and 3rd trimesters, ≥ 10.5 in the 2nd). WBC up to ~15,000. Fibrinogen and factors VII, VIII, X rise, protein S falls: VTE risk ~4–5× (highest postpartum).`, null],
-    ['lungs', 'Breathing', `Minute ventilation ${sgn(f.mv)}% (progesterone drives deeper breaths): PaCO₂ 28–32 mmHg with compensated respiratory alkalosis (HCO₃⁻ ~18–21). Diaphragm up ~${f.diaph} cm, ribs flare out; FRC ${sgn(f.frc)}%, so she desaturates fast when apnoeic. Upper airway oedema: smaller tube for intubation.`, null],
+    ['blood', 'Blood', `Plasma volume ${sgn(f.pv)}%, red cell mass ${sgn(f.rbc)}%: dilutional "anemia" (normal Hb ≥ 11 g/dL in the 1st and 3rd trimesters, ≥ 10.5 in the 2nd). WBC up to ~15,000. Fibrinogen and factors VII, VIII, X rise, protein S falls: VTE risk ~4–5× (highest postpartum).`, null],
+    ['lungs', 'Breathing', `Minute ventilation ${sgn(f.mv)}% (progesterone drives deeper breaths): PaCO₂ 28–32 mmHg with compensated respiratory alkalosis (HCO₃⁻ ~18–21). Diaphragm up ~${f.diaph} cm, ribs flare out; FRC ${sgn(f.frc)}%, so she desaturates fast when apneic. Upper airway edema: smaller tube for intubation.`, null],
     ['kidney', 'Kidneys and ureters', `GFR and renal plasma flow ${sgn(f.gfr)}%: creatinine 0.4–0.8 mg/dL is normal (1.0 is already high). Ureters dilate above the pelvic brim, right more than left (physiological hydronephrosis in up to ~90% by the third trimester); kidneys grow ~1 cm. Glycosuria can be normal.`, 'kidney'],
     ['bladder', 'Bladder', 'Pressed by the uterus early (frequency in the 1st trimester) and by the engaged head late (frequency, stress leakage). Progesterone relaxes the detrusor and ureters, so UTIs climb into the kidneys more easily (screen and treat asymptomatic bacteriuria).', 'bladder'],
-    ['bowel', 'Bowel and appendix', `Small bowel and colon are pushed up and out to the flanks. The appendix rises ${w < 16 ? 'little so far' : w < 28 ? 'above the iliac crest' : 'toward the right flank and liver'}, so appendicitis pain sits higher. Progesterone slows transit (constipation) and relaxes the lower oesophageal sphincter (reflux, aspiration risk).`, 'bowel'],
-    ['breast', 'Breasts', 'Ducts grow under oestrogen, lobules under progesterone, with prolactin and placental lactogen; colostrum from ~16 weeks. Milk "comes in" 2–4 days after the placenta is delivered and progesterone falls.', 'breast'],
+    ['bowel', 'Bowel and appendix', `Small bowel and colon are pushed up and out to the flanks. The appendix rises ${w < 16 ? 'little so far' : w < 28 ? 'above the iliac crest' : 'toward the right flank and liver'}, so appendicitis pain sits higher. Progesterone slows transit (constipation) and relaxes the lower esophageal sphincter (reflux, aspiration risk).`, 'bowel'],
+    ['breast', 'Breasts', 'Ducts grow under estrogen, lobules under progesterone, with prolactin and placental lactogen; colostrum from ~16 weeks. Milk "comes in" 2–4 days after the placenta is delivered and progesterone falls.', 'breast'],
   ];
 }
 function show(k) {

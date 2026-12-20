@@ -20,7 +20,7 @@ export const TL2 = {
     S('Arrival', 'SBP: PMN over 250', 'Fever, vague pain, confusion or just a worse creatinine. Every cirrhotic admitted with ascites needs a diagnostic tap.', {k:1, cam:'abd'}),
     U('Day 3', 'Septic shock and kidney failure', 'Infection triggers more vasodilation; the kidneys clamp down (HRS-AKI). Mortality climbs steeply.', {k:1.2, v:{hr:122, sbp:78, dbp:40, t:38.8}, lab:{Cr:'3.0', Lactate:'4.2', 'Ascitic PMN':'2400/µL'}}),
     T('Hour 1', 'Ceftriaxone plus albumin', 'Cefotaxime or ceftriaxone, plus albumin 1.5 g/kg on day 1 and 1 g/kg on day 3: it cuts kidney failure and death.', {k:0.9, v:{hr:96, sbp:104, dbp:60}}),
-    T('Day 3', 'Response', 'Repeat tap at 48 h: PMN should fall by over 25%. Then lifelong prophylaxis (e.g. ciprofloxacin or co-trimoxazole).', {k:0.8, asc:0.5, v:{hr:82, t:37}, lab:{'Ascitic PMN':'120/µL', Cr:'1.2'}}),
+    T('Day 3', 'Response', 'Repeat tap at 48 h: PMN should fall by over 25%. Then lifelong prophylaxis (e.g. ciprofloxacin or trimethoprim-sulfamethoxazole).', {k:0.8, asc:0.5, v:{hr:82, t:37}, lab:{'Ascitic PMN':'120/µL', Cr:'1.2'}}),
   ]},
 
   hrs:{st:[
@@ -28,16 +28,16 @@ export const TL2 = {
     S('Week -1', 'Kidneys clamp down', 'RAAS, sympathetic tone and ADH all switch on: sodium and water are kept, the kidney arterioles constrict and GFR falls.', {k:0.85, lab:{Cr:'1.3', 'Urine Na':'under 20'}}),
     S('Arrival', 'HRS-AKI', 'Creatinine rises with bland urine, low urine sodium, no response to 2 days of albumin, no shock, no nephrotoxins. The kidneys are structurally normal.', {k:1}),
     U('Week 2', 'Anuria', 'Without treatment, median survival is weeks.', {k:1.2, v:{sbp:86, dbp:46}, lab:{Cr:'4.6', K:'6.0'}}),
-    T('Days 1 to 3', 'Terlipressin plus albumin', 'Terlipressin constricts the splanchnic bed and returns blood to the kidneys; albumin fills the circulation. Norepinephrine is an ICU alternative. Watch for fluid overload and ischaemia.', {k:0.9, v:{sbp:112, dbp:62}, lab:{Cr:'1.6'}}),
+    T('Days 1 to 3', 'Terlipressin plus albumin', 'Terlipressin constricts the splanchnic bed and returns blood to the kidneys; albumin fills the circulation. Norepinephrine is an ICU alternative. Watch for fluid overload and ischemia.', {k:0.9, v:{sbp:112, dbp:62}, lab:{Cr:'1.6'}}),
     T('Definitive', 'Liver transplant', 'Only a new liver reverses the cause.', {k:0.2, org:{liv:{uC:0, uSc:1}, spl:{uSc:1}}, asc:0, jaund:0, v:{hr:78, sbp:122, dbp:74}, lab:{Cr:'1.0'}}),
   ]},
 
   apap:{st:[
-    S('Hour 0', 'Overdose', 'About 90% of a normal dose is conjugated; around 5% becomes the toxic NAPQI via CYP2E1, which glutathione neutralises. A large dose saturates conjugation.', {k:0, cam:'liv', lab:{'APAP level':'very high', ALT:'normal'}}),
+    S('Hour 0', 'Overdose', 'About 90% of a normal dose is conjugated; around 5% becomes the toxic NAPQI via CYP2E1, which glutathione neutralizes. A large dose saturates conjugation.', {k:0, cam:'liv', lab:{'APAP level':'very high', ALT:'normal'}}),
     S('Hours 4 to 24', 'Glutathione runs out', 'NAPQI binds liver proteins in zone 3 (around the central vein, richest in CYP2E1). Few symptoms: nausea only. ALT is still normal; this is the best window for NAC.', {k:0.2, v:{hr:92}, lab:{ALT:'120', INR:'1.2'}, w:'The liver still looks normal.'}),
     S('Hours 24 to 72', 'Hepatic necrosis', 'Centrilobular necrosis spreads: right upper quadrant pain, ALT in the thousands, INR rising.', {k:0.7, v:{hr:104}, lab:{ALT:'4800', INR:'2.6', Bili:'2.4'}, w:'Dark patches of necrosis spread through the liver.'}),
-    S('Day 3', 'Acute liver failure', 'Coagulopathy, encephalopathy, hypoglycaemia (no glycogen or gluconeogenesis), lactic acidosis and kidney injury.', {k:1, cam:'liv'}),
-    U('Day 4', 'Cerebral oedema', 'Ammonia drives astrocyte swelling: raised intracranial pressure and herniation. King\'s College criteria (pH under 7.3, or INR over 6.5 with creatinine over 3.4 and grade 3 to 4 encephalopathy) point to transplant.', {k:1.3, v:{hr:120, sbp:150, dbp:70, rr:8}, lab:{pH:'7.18', INR:'7.2', Cr:'3.8', NH3:'over 200'}}),
+    S('Day 3', 'Acute liver failure', 'Coagulopathy, encephalopathy, hypoglycemia (no glycogen or gluconeogenesis), lactic acidosis and kidney injury.', {k:1, cam:'liv'}),
+    U('Day 4', 'Cerebral edema', 'Ammonia drives astrocyte swelling: raised intracranial pressure and herniation. King\'s College criteria (pH under 7.3, or INR over 6.5 with creatinine over 3.4 and grade 3 to 4 encephalopathy) point to transplant.', {k:1.3, v:{hr:120, sbp:150, dbp:70, rr:8}, lab:{pH:'7.18', INR:'7.2', Cr:'3.8', NH3:'over 200'}}),
     T('Any time', 'N-acetylcysteine', 'NAC replenishes glutathione. Best within 8 hours, but give it whenever there is liver injury. ICU, glucose, avoid sedation, list for transplant if criteria met.', {k:0.8, v:{hr:96}}),
     T('Week 2', 'Regeneration', 'Survivors regenerate completely with no scarring.', {k:0, jaund:0, v:{hr:76}, lab:{ALT:'80', INR:'1.1'}}),
   ]},
@@ -62,12 +62,12 @@ export const TL2 = {
   pvt:{st:[
     S('Before', 'Inflammation nearby', 'Pancreatitis, sepsis or a clotting tendency.', {k:0.3, show:[], cam:'portal'}),
     S('Day 1', 'The portal vein clots', 'Thrombus spreads from the confluence. The liver still gets arterial blood (the hepatic artery buffer response).', {k:1, w:'A dark clot fills the portal vein.'}),
-    U('Day 3', 'Mesenteric venous ischaemia', 'If the clot spreads into the SMV, bowel congests and can infarct.', {k:1.3, fx:[{from:0.4, to:0.6, type:3, amt:0.6}], v:{hr:118}, lab:{Lactate:'3.8'}}),
-    T('Treatment', 'Anticoagulation', 'Anticoagulate for at least 6 months: most recanalise.', {k:0.2, show:[]}),
+    U('Day 3', 'Mesenteric venous ischemia', 'If the clot spreads into the SMV, bowel congests and can infarct.', {k:1.3, fx:[{from:0.4, to:0.6, type:3, amt:0.6}], v:{hr:118}, lab:{Lactate:'3.8'}}),
+    T('Treatment', 'Anticoagulation', 'Anticoagulate for at least 6 months: most recanalize.', {k:0.2, show:[]}),
   ]},
 
   abscess:{st:[
-    S('Week -2', 'The source', 'Biliary disease (most common), diverticulitis or appendicitis via the portal vein, or bacteraemia via the hepatic artery. Klebsiella (especially in diabetics), E. coli, streptococci and anaerobes.', {k:0, show:[], cam:'liv'}),
+    S('Week -2', 'The source', 'Biliary disease (most common), diverticulitis or appendicitis via the portal vein, or bacteremia via the hepatic artery. Klebsiella (especially in diabetics), E. coli, streptococci and anaerobes.', {k:0, show:[], cam:'liv'}),
     S('Week -1', 'An abscess forms', 'Bacteria multiply in the right lobe, which receives most portal flow (streaming). Fever, malaise, RUQ ache.', {k:0.5, grow:{'Liver abscess':0.5}, v:{t:38.4}, w:'A pus collection grows in the right lobe.'}),
     S('Arrival', 'Sepsis with a tender liver', 'High fever, rigors, tender liver, raised ALP and CRP. Ultrasound or CT shows the collection.', {k:1, cam:'close'}),
     U('Later', 'Rupture', 'Rupture into the peritoneum or pleura, or metastatic infection (Klebsiella endophthalmitis, meningitis).', {k:1.3, grow:{'Liver abscess':1.4}, v:{hr:130, sbp:84, dbp:46, t:39.6}}),
@@ -78,16 +78,16 @@ export const TL2 = {
   hcc:{st:[
     S('Years', 'Cirrhosis', 'Repeated injury and regeneration in cirrhosis accumulates mutations. Hepatitis B can cause HCC even without cirrhosis.', {k:0.6, show:[], cam:'liv'}),
     S('Screening', 'A small nodule', 'Ultrasound every 6 months in cirrhosis finds a 2 cm nodule. Arterial-phase enhancement with washout on CT or MRI (LI-RADS 5) is diagnostic without a biopsy, because HCC is fed by the hepatic artery.', {k:0.8, grow:{'Hepatocellular carcinoma':0.5}, w:'A small mass appears in the liver.'}),
-    S('Diagnosis', 'Larger tumour', 'AFP is raised in only about half. Staging uses tumour size and number, liver function (Child-Pugh) and performance status (BCLC).', {k:1, cam:'close'}),
-    U('Months', 'Vascular invasion and spread', 'Tumour thrombus grows into the portal vein, worsening portal hypertension (variceal bleeding, ascites), then spreads to lungs and bone.', {k:1.2, grow:{'Hepatocellular carcinoma':1.5}, asc:0.4, lab:{AFP:'4800 ng/mL'}}),
-    T('Treatment', 'By BCLC stage', 'Very early or early: ablation, resection or transplant (Milan criteria: one tumour up to 5 cm or up to 3 tumours up to 3 cm). Intermediate: chemoembolisation. Advanced: atezolizumab plus bevacizumab or other systemic therapy.', {k:0.6, show:[]}),
+    S('Diagnosis', 'Larger tumor', 'AFP is raised in only about half. Staging uses tumor size and number, liver function (Child-Pugh) and performance status (BCLC).', {k:1, cam:'close'}),
+    U('Months', 'Vascular invasion and spread', 'Tumor thrombus grows into the portal vein, worsening portal hypertension (variceal bleeding, ascites), then spreads to lungs and bone.', {k:1.2, grow:{'Hepatocellular carcinoma':1.5}, asc:0.4, lab:{AFP:'4800 ng/mL'}}),
+    T('Treatment', 'By BCLC stage', 'Very early or early: ablation, resection or transplant (Milan criteria: one tumor up to 5 cm or up to 3 tumors up to 3 cm). Intermediate: chemoembolization. Advanced: atezolizumab plus bevacizumab or other systemic therapy.', {k:0.6, show:[]}),
   ]},
 
   shockliv:{st:[
     S('Hour 0', 'Shock', 'Cardiogenic or septic shock, or a cardiac arrest, drops liver blood flow. Venous congestion from right heart failure adds to it.', {k:0, cam:'liv', v:{hr:124, sbp:76, dbp:42, rr:24}, lab:{AST:'60', ALT:'50'}}),
     S('Hours 12 to 24', 'Centrilobular necrosis', 'Zone 3 hepatocytes, around the central vein and furthest from oxygenated blood, die first. AST and ALT shoot into the thousands with LDH very high (ALT/LDH ratio under 1.5).', {k:0.7, v:{hr:112, sbp:86, dbp:50}, lab:{AST:'2600', ALT:'1900', LDH:'3800'}, w:'Dark patches of necrosis spread through the liver.'}),
     S('Day 1 to 2', 'Peak injury', 'Transaminases peak. The INR rises, bilirubin rises later and more slowly. Kidney injury and lactic acidosis often travel with it.', {k:1}),
-    U('Shock persists', 'Liver failure', 'If perfusion is not restored, failing lactate clearance and gluconeogenesis add hypoglycaemia and worsening acidosis.', {k:1.3, v:{hr:132, sbp:70, dbp:38}, lab:{Lactate:'8.4', Glucose:'54', INR:'3.4'}}),
+    U('Shock persists', 'Liver failure', 'If perfusion is not restored, failing lactate clearance and gluconeogenesis add hypoglycemia and worsening acidosis.', {k:1.3, v:{hr:132, sbp:70, dbp:38}, lab:{Lactate:'8.4', Glucose:'54', INR:'3.4'}}),
     T('Day 3', 'Restore perfusion', 'Treat the shock (fluids, pressors, fix the heart). Transaminases fall by about half every 1 to 2 days, much faster than in viral hepatitis.', {k:0.4, v:{hr:90, sbp:110, dbp:66}, lab:{AST:'800', ALT:'1100', INR:'1.4'}}),
     T('Week 1', 'Recovered', 'The liver regenerates. The outcome depends on the underlying cause of the shock.', {k:0, v:{hr:80, sbp:118, dbp:70}, lab:{AST:'60', ALT:'90'}}),
   ]},
@@ -96,7 +96,7 @@ export const TL2 = {
     S('Months', 'Ascites builds', 'Portal hypertension raises sinusoidal pressure; splanchnic vasodilation activates RAAS so the kidneys keep sodium; low albumin lowers oncotic pressure.', {k:0.6, asc:0.5, cam:'portal'}),
     S('Arrival', 'Refractory ascites', 'Does not respond to maximal diuretics (spironolactone 400 mg plus furosemide 160 mg) and sodium restriction, or diuretics cause kidney injury or low sodium. Median survival is about 6 months.', {k:1}),
     U('Later', 'SBP, hernias, kidney failure', 'Tense ascites splints the diaphragm, opens umbilical hernias, causes malnutrition, SBP and hepatorenal syndrome.', {k:1.1, asc:1, v:{rr:24, spo2:94}}),
-    T('Paracentesis', 'Large-volume paracentesis', 'Drain the fluid, giving albumin 6 to 8 g per litre removed when over 5 L, to prevent circulatory dysfunction.', {k:0.9, dev:['para'], asc:0.3, w:'The ascites drains away.'}),
+    T('Paracentesis', 'Large-volume paracentesis', 'Drain the fluid, giving albumin 6 to 8 g per liter removed when over 5 L, to prevent circulatory dysfunction.', {k:0.9, dev:['para'], asc:0.3, w:'The ascites drains away.'}),
     T('TIPS', 'TIPS', 'A covered stent from the portal vein to a hepatic vein lowers portal pressure: ascites resolves over weeks in most. Encephalopathy can worsen; refer for transplant.', {k:0.8, dev:['tips'], asc:0.15}),
   ]},
 
@@ -117,7 +117,7 @@ export const TL2 = {
   wilson:{st:[
     S('Childhood', 'Copper builds up', 'ATP7B mutations stop the liver putting copper into bile and onto ceruloplasmin. Copper accumulates in hepatocytes for years.', {k:0.3, cam:'liv'}),
     S('Teens to 20s', 'Liver and brain', 'Chronic hepatitis or cirrhosis, and copper in the basal ganglia (tremor, dysarthria, psychiatric change) and cornea (Kayser-Fleischer rings).', {k:0.6, jaund:0.3}),
-    S('Arrival', 'Acute liver failure with haemolysis', 'Dying hepatocytes release a burst of copper that destroys red cells (Coombs-negative haemolysis). Clues: ALP very low, ALP to bilirubin ratio under 4, AST to ALT over 2.2.', {k:1}),
+    S('Arrival', 'Acute liver failure with hemolysis', 'Dying hepatocytes release a burst of copper that destroys red cells (Coombs-negative hemolysis). Clues: ALP very low, ALP to bilirubin ratio under 4, AST to ALT over 2.2.', {k:1}),
     U('Days', 'Fatal without transplant', 'Fulminant Wilson disease is nearly always fatal without a new liver.', {k:1.3, v:{hr:122, sbp:92}, lab:{INR:'4.6', Hb:'6.4'}}),
     T('Treatment', 'Transplant, or chelation for chronic disease', 'Acute failure: urgent transplant (which cures the defect). Chronic disease: chelation (penicillamine or trientine), then zinc to block gut copper absorption; low-copper diet. Screen siblings.', {k:0.1, jaund:0}),
   ]},
@@ -142,14 +142,14 @@ export const TL2 = {
     S('Months', 'Loss of tolerance', 'Mostly women. T cells attack hepatocytes around the portal tracts (interface hepatitis, plasma cells).', {k:0.4, cam:'liv', lab:{ALT:'240'}}),
     S('Diagnosis', 'Acute hepatitis', 'High ALT, high IgG, ANA or anti-smooth muscle antibodies, after other causes are excluded. Biopsy confirms.', {k:1}),
     U('Years', 'Cirrhosis', 'Untreated, about half develop cirrhosis within 5 years.', {k:1.5, org:{liv:{uC:0.8, uSc:0.92}}, asc:0.25}),
-    T('Treatment', 'Steroids then azathioprine', 'Prednisolone (or budesonide without cirrhosis) induces remission in most within weeks; azathioprine maintains it. Normal IgG and ALT is the goal.', {k:0.3, jaund:0, lab:{ALT:'28', IgG:'1.3 g/dL'}}),
+    T('Treatment', 'Steroids then azathioprine', 'Prednisone (or budesonide without cirrhosis) induces remission in most within weeks; azathioprine maintains it. Normal IgG and ALT is the goal.', {k:0.3, jaund:0, lab:{ALT:'28', IgG:'1.3 g/dL'}}),
   ]},
 
   aflp:{st:[
     S('Third trimester', 'Fetal fatty acid oxidation defect', 'Often a fetus with LCHAD deficiency: unprocessed fatty acids return to the mother and fill her hepatocytes with tiny fat droplets (microvesicular steatosis).', {k:0.4, cam:'liv'}),
     S('Days', 'Nausea, abdominal pain, malaise', 'Then jaundice. Overlap with HELLP and pre-eclampsia (BP is often raised).', {k:0.7}),
-    S('Arrival', 'Acute liver failure', 'Hypoglycaemia, coagulopathy with low fibrinogen, kidney injury, high uric acid and ammonia. Swansea criteria help diagnosis.', {k:1}),
-    U('Days', 'Maternal and fetal death', 'Bleeding, encephalopathy and multiorgan failure.', {k:1.3, v:{hr:128, sbp:96}, lab:{Glucose:'32', INR:'3.6', Fibrinogen:'0.6 g/L'}}),
-    T('Hours', 'Stabilise and deliver', 'Glucose, correct coagulopathy (cryoprecipitate), then prompt delivery. The liver usually recovers within 1 to 4 weeks. Test the baby for LCHAD deficiency.', {k:0.2, jaund:0.1, v:{hr:86, sbp:120}}),
+    S('Arrival', 'Acute liver failure', 'Hypoglycemia, coagulopathy with low fibrinogen, kidney injury, high uric acid and ammonia. Swansea criteria help diagnosis.', {k:1}),
+    U('Days', 'Maternal and fetal death', 'Bleeding, encephalopathy and multiorgan failure.', {k:1.3, v:{hr:128, sbp:96}, lab:{Glucose:'32', INR:'3.6', Fibrinogen:'60 mg/dL'}}),
+    T('Hours', 'Stabilize and deliver', 'Glucose, correct coagulopathy (cryoprecipitate), then prompt delivery. The liver usually recovers within 1 to 4 weeks. Test the baby for LCHAD deficiency.', {k:0.2, jaund:0.1, v:{hr:86, sbp:120}}),
   ]},
 };

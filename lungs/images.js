@@ -38,7 +38,7 @@ export const IMG = {
  },
  "edema": {
   "src": "img/edema.jpg",
-  "cap": "Chest X-ray: heart failure with pulmonary oedema (annotated: Kerley B lines, upper-lobe diversion, effusion)",
+  "cap": "Chest X-ray: heart failure with pulmonary edema (annotated: Kerley B lines, upper-lobe diversion, effusion)",
   "credit": "Mikael Häggström, CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_with_signs_of_congestive_heart_failure_-_annotated.jpg"
  },
@@ -88,7 +88,7 @@ export const IMG = {
  },
  "hemothorax": {
   "src": "img/hemothorax.jpg",
-  "cap": "CT after chest trauma: haemothorax, pneumothorax and lung contusions",
+  "cap": "CT after chest trauma: hemothorax, pneumothorax and lung contusions",
   "credit": "Konijn AJ, Egbers PH, Kuiper MA, CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pneumothorax_hemothorax_pneumomediastinum_contusion.JPG"
  },
@@ -149,12 +149,12 @@ export const IMG = {
   "page": "https://commons.wikimedia.org/wiki/File:Tracheostomy_NIH.jpg"
  },
  "pcp": {"src": "img/pcp.jpg", "cap": "CT: bilateral ground-glass opacities of Pneumocystis pneumonia", "credit": "Authors et al., Tanaffos, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11016925"},
- "hemoptysis": {"src": "img/hemoptysis.jpg", "cap": "Bronchial artery angiography for massive haemoptysis: hypertrophied bronchial arteries before embolisation", "credit": "Joshi S et al., Respiratory medicine case reports 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7797904"},
- "opioid": {"src": "img/opioid.jpg", "cap": "Chest X-ray: bilateral pulmonary oedema after naloxone reversal of an opioid overdose", "credit": "Grout S et al., Journal of the American College of Emergency Physicians open 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9127350"},
+ "hemoptysis": {"src": "img/hemoptysis.jpg", "cap": "Bronchial artery angiography for massive hemoptysis: hypertrophied bronchial arteries before embolization", "credit": "Joshi S et al., Respiratory medicine case reports 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7797904"},
+ "opioid": {"src": "img/opioid.jpg", "cap": "Chest X-ray: bilateral pulmonary edema after naloxone reversal of an opioid overdose", "credit": "Grout S et al., Journal of the American College of Emergency Physicians open 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9127350"},
  "mg": {"src": "img/mg.jpg", "cap": "CT: thymoma in the anterior mediastinum in a patient with myasthenia gravis", "credit": "Popa GA et al., Journal of medicine and life, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6880226"},
  "epiglottitis": {"src": "img/epiglottitis.jpg", "cap": "Lateral neck X-ray: swollen epiglottis, the \"thumb sign\" (arrow)", "credit": "Khorrami A et al., International journal of emergency medicine 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10481551"},
 "chylo": {"src": "img/chylo.jpg", "cap": "Chylothorax: milky drain fluid collecting in the chest drainage system", "credit": "Agustin M et al., Case reports in pulmonology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7057015"},
 "bronchiect": {"src": "img/bronchiect.jpg", "cap": "Contrast CT: a dilated bronchus wider than the pulmonary artery beside it (bronchiectasis)", "credit": "Li W et al., Medicine 2018, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6024479"},
-"dah": {"src": "img/dah.jpg", "cap": "Diffuse alveolar haemorrhage: chest X-ray on admission and 24 hours later with spreading bilateral airspace shadowing", "credit": "Pereira CV et al., Journal of translational autoimmunity 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8914560"},
-"hape": {"src": "img/hape.jpg", "cap": "Chest X-ray in high-altitude pulmonary oedema: patchy shadowing in the right mid and lower zones with a normal-sized heart", "credit": "Shrestha P et al., Extreme physiology & medicine 2014, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3984695"}
+"dah": {"src": "img/dah.jpg", "cap": "Diffuse alveolar hemorrhage: chest X-ray on admission and 24 hours later with spreading bilateral airspace shadowing", "credit": "Pereira CV et al., Journal of translational autoimmunity 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8914560"},
+"hape": {"src": "img/hape.jpg", "cap": "Chest X-ray in high-altitude pulmonary edema: patchy shadowing in the right mid and lower zones with a normal-sized heart", "credit": "Shrestha P et al., Extreme physiology & medicine 2014, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3984695"}
 };

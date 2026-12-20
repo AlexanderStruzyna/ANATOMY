@@ -8,7 +8,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=175';
+import {OrbitControls} from './OrbitControls.js?v=214';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -103,7 +103,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=175').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=214').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -142,7 +142,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=175')).unpackMesh('endo.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=214')).unpackMesh('endo.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -268,8 +268,8 @@ export const NUCLEI = [
   {k:'arc', n:'Arcuate nucleus', f:[0.15, 0.05, 0.45], col:0xffb24a, h:'GHRH and dopamine (prolactin brake); leptin and ghrelin sensing (POMC and NPY/AgRP neurones) for appetite; kisspeptin to GnRH neurones.'},
   {k:'scn', n:'Suprachiasmatic nucleus', f:[0.15, 0.1, 0.95], col:0xc58aff, h:'The master clock. Light through the retinohypothalamic tract sets it; it times melatonin from the pineal and the morning cortisol peak.'},
   {k:'poa', n:'Preoptic area', f:[0.3, 0.55, 1.0], col:0xff7aa8, h:'GnRH neurones (pulsatile release) and the thermoregulatory set point (fever acts here via PGE2).'},
-  {k:'vmn', n:'Ventromedial nucleus', f:[0.45, 0.25, 0.4], col:0x5ae0c0, h:'Satiety centre; a lesion causes overeating and obesity.'},
-  {k:'lha', n:'Lateral hypothalamic area', f:[0.95, 0.45, 0.45], col:0xe0e070, h:'Hunger centre (orexin); a lesion causes anorexia. Thirst is driven by osmoreceptors in the OVLT next door.'},
+  {k:'vmn', n:'Ventromedial nucleus', f:[0.45, 0.25, 0.4], col:0x5ae0c0, h:'Satiety center; a lesion causes overeating and obesity.'},
+  {k:'lha', n:'Lateral hypothalamic area', f:[0.95, 0.45, 0.45], col:0xe0e070, h:'Hunger center (orexin); a lesion causes anorexia. Thirst is driven by osmoreceptors in the OVLT next door.'},
   {k:'mam', n:'Mammillary bodies', f:[0.3, 0.1, 0.0], col:0xff8a6a, h:'Memory circuit (Papez). Damaged in Wernicke encephalopathy (thiamine deficiency).'},
 ];
 function buildNuclei() {
@@ -331,7 +331,7 @@ vec3 cutCol(vec3 P, vec3 q, int k){
   } else if(k==2){ // thyroid: follicles of amber colloid in a red-brown stroma
     float d=cellD(P*7.0); c = d<0.33 ? vec3(0.86,0.58,0.22)*(0.9+0.2*n2) : d<0.42 ? vec3(0.62,0.2,0.16) : vec3(0.5,0.16,0.13);
     if(r>0.95) c=vec3(0.82,0.7,0.62);
-  } else if(k==3){ // pituitary: anterior lobe (pink-red, cells) and posterior lobe (pale nerve fibres), pars intermedia cysts
+  } else if(k==3){ // pituitary: anterior lobe (pink-red, cells) and posterior lobe (pale nerve fibers), pars intermedia cysts
     float z=q.z; float d=cellD(P*14.0);
     c = z>-0.05 ? vec3(0.78,0.36,0.42)*(0.88+0.24*d) : vec3(0.9,0.82,0.78)*(0.9+0.1*sin(q.y*30.0+n*4.0));
     if(abs(z+0.05)<0.07 && fract(q.y*6.0)<0.4) c=vec3(0.95,0.88,0.7);
@@ -361,7 +361,7 @@ vec3 cutCol(vec3 P, vec3 q, int k){
   } else if(k==20){ // bone: cortical rim, trabecular (spongy) bone with red marrow
     float tr=cellD(P*9.0); c = r>0.86 ? vec3(0.94,0.91,0.84) : (tr>0.2 ? vec3(0.9,0.85,0.74)*(0.93+0.1*n2) : vec3(0.74,0.44,0.36));
   } else if(k==21){ c=vec3(0.62,0.16,0.14)*(0.8+0.3*cellD(P*30.0)); // muscle: fascicles
-  } else if(k==22){ c=mix(vec3(0.74,0.6,0.62),vec3(0.9,0.84,0.82),smoothstep(0.42,0.58,fbm(P*1.3)))*(0.96+0.06*n); // brain: grey and white matter
+  } else if(k==22){ c=mix(vec3(0.74,0.6,0.62),vec3(0.9,0.84,0.82),smoothstep(0.42,0.58,fbm(P*1.3)))*(0.96+0.06*n); // brain: gray and white matter
   } else if(k==23){ float a=cellD(P*9.0); c = a<0.35 ? vec3(0.95,0.78,0.8) : vec3(0.76,0.36,0.4); // lung: alveoli
   } else if(k==24){ c=vec3(0.8,0.48,0.42)*(0.85+0.3*n2); // gut wall
   } else if(k==25){ c=vec3(0.72,0.84,0.86)*(0.9+0.15*n2); // cartilage (hyaline)

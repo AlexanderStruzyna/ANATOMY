@@ -7,11 +7,11 @@
 //   k: how far the case's findings have developed: 0 none, 1 as at presentation, >1 worse (bleeding grows, flows faster)
 //   preg: null = not pregnant; cam: a view key, 'case' (frame the problem) or omitted (camera stays); w: "Watch:" cue
 //   fx: animations (see stepfx.js); when a stage has none, they are worked out from the case and the stage's words.
-import * as C from './core.js?v=177';
-import {TL} from './tlrep.js?v=177';
-import {TL2} from './tlrep2.js?v=177';
-import {TX} from './tx.js?v=177';
-import * as FX from './stepfx.js?v=177';
+import * as C from './core.js?v=214';
+import {TL} from './tlrep.js?v=214';
+import {TL2} from './tlrep2.js?v=214';
+import {TX} from './tx.js?v=214';
+import * as FX from './stepfx.js?v=214';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
@@ -31,7 +31,7 @@ function autoTL(c) {
   const heads = ['How it starts', 'What happens inside the tissue', 'How it causes the symptoms'];
   const st = chunks.map((d, i) => ({t:i === 0 ? 'Before' : 'Then', h:heads[i] || 'What happens next', d, k:chunks.length === 1 ? 0.3 : i / (chunks.length - 1) * 0.6, kind:i === 0 ? 'start' : 'inside', cam:i === 0 ? 'case' : undefined,
     v:i === 0 ? {...NORMAL} : mid(NORMAL, c.v, i / chunks.length), w:i === 0 ? 'The glowing part: this is where the problem starts.' : 'The findings appearing and growing on the model.'}));
-  st.push({t:'Presentation', h:'What you find', d:c.story + ' ' + (c.find || []).slice(0, 2).join('. ') + '.', k:1, cam:'case', v:c.v, kind:'present', w:'The labelled findings: compare them with the story.'});
+  st.push({t:'Presentation', h:'What you find', d:c.story + ' ' + (c.find || []).slice(0, 2).join('. ') + '.', k:1, cam:'case', v:c.v, kind:'present', w:'The labeled findings: compare them with the story.'});
   if ((c.dx || []).length) st.push({t:'Diagnosis', h:'How it is confirmed', d:(c.dx || []).slice(0, 3).join('. ') + '.', k:1, v:c.v, kind:'dx'});
   st.push({t:'Later', h:'If nothing is done', br:'u', k:1.4, kind:'worse', d:sick ? 'Without treatment the process keeps going: compensation fails, and the patient moves toward shock, organ injury and death or permanent harm. ' + (c.pearl || '') : 'Without treatment it keeps progressing and complications build. ' + (c.pearl || ''), v:sick ? {...c.v, hr:Math.min(160, (c.v.hr || 90) + 22), sbp:Math.max(60, (c.v.sbp || 110) - 24), dbp:Math.max(32, (c.v.dbp || 70) - 14)} : c.v});
   const steps = c.tx?.steps || []; const n = steps.length;
@@ -58,8 +58,8 @@ const TOOLS = [
   [/suture|repair|cerclage|stitch|closure/i, {kind:'suture', txt:'Repair stitch by stitch'}],
   [/laparoscop|hysteroscop|cystoscop|endoscop/i, {kind:'scope', from:'abd', txt:'Camera (scope)'}],
   [/drain|aspirat|injection|inject|block|needle|amnio|irrigat/i, {kind:'needle', from:'skin', txt:'Needle'}],
-  [/massage|bimanual|compress|manoeuvre|maneuver|mcroberts|suprapubic|tilt|left lateral|knee|position|elevat|pressure on/i, {kind:'press', txt:'Hands-on'}],
-  [/ectomy|caesarean|c-section|section|laparotomy|surgery|surgical|excision|orchi|myomect|repair|reduction|detorsion|exploration|resection|incision|circumcis|debride/i, {kind:'scalpel', from:'abd', txt:'Surgery'}],
+  [/massage|bimanual|compress|maneuver|maneuver|mcroberts|suprapubic|tilt|left lateral|knee|position|elevat|pressure on/i, {kind:'press', txt:'Hands-on'}],
+  [/ectomy|cesarean|c-section|section|laparotomy|surgery|surgical|excision|orchi|myomect|repair|reduction|detorsion|exploration|resection|incision|circumcis|debride/i, {kind:'scalpel', from:'abd', txt:'Surgery'}],
 ];
 function txFx(key, c) {
   const tx = TX[key] || {}, name = (tx.n || key) + ' ' + key, cat = tx.cat || '', P = mainPart(c), out = [];
@@ -84,7 +84,7 @@ function txFx(key, c) {
     return out;
   }
   // medicines arrive through the arteries
-  const col = cat === 'Antibiotics' ? FX.COL.abx : /uterotonic|oxytoc|misopro|carbopro|ergo|methylerg/i.test(cat + name) ? FX.COL.utero : /oestr|estr|progest|testost|gnrh|letroz|clomi|hormon|contracep|\bcoc\b|cabergol|bromocr|thyro/i.test(name) ? FX.COL.hormone : FX.COL.drug;
+  const col = cat === 'Antibiotics' ? FX.COL.abx : /uterotonic|oxytoc|misopro|carbopro|ergo|methylerg/i.test(cat + name) ? FX.COL.utero : /estr|estr|progest|testost|gnrh|letroz|clomi|hormon|contracep|\bcoc\b|cabergol|bromocr|thyro/i.test(name) ? FX.COL.hormone : FX.COL.drug;
   out.push({a:'drug', to:P, col, txt:cut(tx.n || 'Medicine', 40)});
   if (col === FX.COL.utero) out.push({a:'beat', on:uterusId(), amp:0.09, per:2});
   if (/tocoly|nifedip|indometh|terbutal|magnes/i.test(name) && C.pregInfo()) out.push({a:'beat', on:'gravid', amp:-0.02, per:4});
@@ -93,10 +93,10 @@ function txFx(key, c) {
 // words in a stage that suggest movement worth showing
 function wordFx(s, c) {
   const d = (s.h + ' ' + s.d).toLowerCase(), P = mainPart(c), out = [], F = c.sex !== 'M' || S.sex === 'F';
-  if (/bleed|haemorrh|hemorrh|blood loss|pours/.test(d) && F && (s.k ?? 1) > 0.2) out.push({a:'flow', line:'uta_L', col:FX.COL.blood, sp:1.6}, {a:'flow', line:'uta_R', col:FX.COL.blood, sp:1.6});
-  if (/contract|oxytocin|labour|labor/.test(d) && C.pregInfo()) out.push({a:'beat', on:'gravid', amp:0.05, per:3});
+  if (/bleed|hemorrh|hemorrh|blood loss|pours/.test(d) && F && (s.k ?? 1) > 0.2) out.push({a:'flow', line:'uta_L', col:FX.COL.blood, sp:1.6}, {a:'flow', line:'uta_R', col:FX.COL.blood, sp:1.6});
+  if (/contract|oxytocin|labor|labor/.test(d) && C.pregInfo()) out.push({a:'beat', on:'gravid', amp:0.05, per:3});
   if (/infect|pus|abscess|sepsis|bacteri|inflam/.test(d) && (s.k ?? 1) > 0.3) out.push({a:'ring', at:P, col:FX.COL.pus});
-  if (/pain|tender|cramp|ischaem|ischem|twist|torsion/.test(d) && (s.k ?? 1) > 0.3) out.push({a:'ring', at:P, col:FX.COL.pain});
+  if (/pain|tender|cramp|ischem|ischem|twist|torsion/.test(d) && (s.k ?? 1) > 0.3) out.push({a:'ring', at:P, col:FX.COL.pain});
   if (/spread|metasta|lymph node|nodes/.test(d) && (c.hl || []).some(h => /^ln_/.test(h))) out.push({a:'spread', from:P, to:(c.hl || []).filter(h => /^ln_/.test(h)), col:FX.COL.cancer});
   if (/sperm|ejaculat/.test(d) && S.sex === 'M') out.push({a:'flow', line:'ejd_L', col:FX.COL.sperm, r:0.12});
   return out;

@@ -5,10 +5,10 @@ window.ORGAN_PARTS = {
  pics:[['Kidney cut in half', 'kidney cross section specimen human'], ['Renal cortex histology', 'renal cortex histology glomerulus'], ['Kidney ultrasound', 'normal kidney ultrasound']],
  groups:[
  ['Gross parts', [
-  ['Renal capsule', 'Tough fibrous coat over the kidney.', 'Protects and limits swelling.', 'Stretching it causes flank pain in pyelonephritis and obstruction; subcapsular haematoma after biopsy.'],
+  ['Renal capsule', 'Tough fibrous coat over the kidney.', 'Protects and limits swelling.', 'Stretching it causes flank pain in pyelonephritis and obstruction; subcapsular hematoma after biopsy.'],
   ['Perirenal fat and Gerota fascia', 'Fat around kidney and adrenal, enclosed by renal (Gerota) fascia.', 'Cushions and contains the kidney.', 'Contains bleeding from renal trauma; perinephric abscess spreads within it.'],
-  ['Renal cortex', 'Outer 1 cm, granular, holds glomeruli and convoluted tubules; renal columns dip between pyramids.', 'Filtration and most reabsorption.', 'Cortical necrosis in severe shock and obstetric haemorrhage; bright cortex on ultrasound in chronic kidney disease.', 'renal cortex medulla gross'],
-  ['Renal medulla and pyramids', '8 to 18 striated cone-shaped pyramids with loops of Henle and collecting ducts.', 'Concentrates urine using the countercurrent gradient (up to 1200 mOsm/kg at the tip).', 'Medulla has low oxygen: vulnerable to ischaemia and NSAIDs; papillary necrosis in diabetes, sickle cell and analgesic abuse.'],
+  ['Renal cortex', 'Outer 1 cm, granular, holds glomeruli and convoluted tubules; renal columns dip between pyramids.', 'Filtration and most reabsorption.', 'Cortical necrosis in severe shock and obstetric hemorrhage; bright cortex on ultrasound in chronic kidney disease.', 'renal cortex medulla gross'],
+  ['Renal medulla and pyramids', '8 to 18 striated cone-shaped pyramids with loops of Henle and collecting ducts.', 'Concentrates urine using the countercurrent gradient (up to 1200 mOsm/kg at the tip).', 'Medulla has low oxygen: vulnerable to ischemia and NSAIDs; papillary necrosis in diabetes, sickle cell and analgesic abuse.'],
   ['Renal papilla', 'Tip of each pyramid, perforated by ducts of Bellini.', 'Releases urine into a minor calyx.', 'Sloughed papillae can obstruct the ureter.'],
   ['Minor and major calyces', 'Cups around papillae merging into 2 to 3 major calyces.', 'Collect urine.', 'Staghorn calculi fill the calyces (struvite, Proteus).'],
   ['Renal pelvis', 'Funnel joining the calyces, narrowing to the ureter at the pelviureteric junction.', 'Drains urine; peristalsis begins at pacemaker cells here.', 'Hydronephrosis shows as a dilated pelvis on ultrasound; PUJ obstruction.', 'hydronephrosis ultrasound'],
@@ -18,26 +18,26 @@ window.ORGAN_PARTS = {
   ['Glomerulus', 'Tuft of fenestrated capillaries between afferent and efferent arterioles.', 'Filters about 125 mL/min (GFR).', 'Nephrotic (protein over 3.5 g/day, podocyte injury) vs nephritic (blood, casts, hypertension) syndromes.', 'glomerulus histology'],
   ['Bowman capsule', 'Double-walled cup: parietal layer and visceral podocytes; Bowman space collects filtrate.', 'Receives filtrate.', 'Crescents in Bowman space mean rapidly progressive glomerulonephritis: an emergency.'],
   ['Glomerular filtration barrier', 'Fenestrated endothelium, negatively charged basement membrane and podocyte slit diaphragms (nephrin).', 'Blocks cells and most protein (above about 70 kDa) by size and charge.', 'Loss of charge or podocyte injury lets albumin through: albuminuria, an early sign of diabetic kidney disease.', 'podocyte electron micrograph'],
-  ['Proximal convoluted tubule', 'Cuboidal cells with tall brush border and many mitochondria.', 'Reabsorbs about 65% of Na and water, all glucose and amino acids, most bicarbonate and phosphate; secretes drugs.', 'Acute tubular necrosis (ischaemia, contrast, aminoglycosides) hits here; muddy brown casts. SGLT2 inhibitors act here. Fanconi syndrome.', 'proximal convoluted tubule histology'],
+  ['Proximal convoluted tubule', 'Cuboidal cells with tall brush border and many mitochondria.', 'Reabsorbs about 65% of Na and water, all glucose and amino acids, most bicarbonate and phosphate; secretes drugs.', 'Acute tubular necrosis (ischemia, contrast, aminoglycosides) hits here; muddy brown casts. SGLT2 inhibitors act here. Fanconi syndrome.', 'proximal convoluted tubule histology'],
   ['Loop of Henle, thin descending limb', 'Flat cells, water-permeable, salt-impermeable.', 'Water leaves into the hypertonic medulla.'],
-  ['Thick ascending limb', 'Impermeable to water; NKCC2 pumps Na, K and 2 Cl out ("diluting segment").', 'Builds the medullary gradient; reabsorbs about 25% of Na, plus Ca and Mg.', 'Loop diuretics (furosemide) block NKCC2: hypokalaemia, hypomagnesaemia, more calcium in urine. Bartter syndrome.'],
+  ['Thick ascending limb', 'Impermeable to water; NKCC2 pumps Na, K and 2 Cl out ("diluting segment").', 'Builds the medullary gradient; reabsorbs about 25% of Na, plus Ca and Mg.', 'Loop diuretics (furosemide) block NKCC2: hypokalemia, hypomagnesemia, more calcium in urine. Bartter syndrome.'],
   ['Macula densa', 'Crowded cells of the thick ascending limb touching the afferent arteriole.', 'Senses NaCl and adjusts GFR (tubuloglomerular feedback) and renin.', 'Part of the juxtaglomerular apparatus.'],
   ['Juxtaglomerular cells', 'Modified smooth muscle in the afferent arteriole wall.', 'Release renin when perfusion falls, starting the renin-angiotensin-aldosterone system.', 'Renal artery stenosis drives renin: hypertension; ACE inhibitors can drop GFR in bilateral stenosis.'],
-  ['Distal convoluted tubule', 'Cuboidal cells, no brush border.', 'NaCl reabsorption by NCC; calcium reabsorption (PTH).', 'Thiazides block NCC: hyponatraemia, hypokalaemia, hypercalcaemia. Gitelman syndrome.'],
-  ['Collecting duct principal cells', 'Pale cells with ENaC and aquaporin-2.', 'Aldosterone drives Na in and K out; ADH inserts aquaporin-2 to concentrate urine.', 'Spironolactone and amiloride spare K here (risk hyperkalaemia); lithium causes nephrogenic diabetes insipidus; SIADH.'],
+  ['Distal convoluted tubule', 'Cuboidal cells, no brush border.', 'NaCl reabsorption by NCC; calcium reabsorption (PTH).', 'Thiazides block NCC: hyponatremia, hypokalemia, hypercalcemia. Gitelman syndrome.'],
+  ['Collecting duct principal cells', 'Pale cells with ENaC and aquaporin-2.', 'Aldosterone drives Na in and K out; ADH inserts aquaporin-2 to concentrate urine.', 'Spironolactone and amiloride spare K here (risk hyperkalemia); lithium causes nephrogenic diabetes insipidus; SIADH.'],
   ['Collecting duct intercalated cells', 'Type A secrete H+, type B secrete bicarbonate.', 'Fine-tune acid-base.', 'Type 1 (distal) renal tubular acidosis: cannot acidify urine, kidney stones.'],
  ]],
  ['Interstitium and other cells', [
   ['Renal interstitium', 'Connective tissue between tubules.', 'Holds vessels; fibroblast-like cells make erythropoietin.', 'Acute interstitial nephritis from drugs (PPIs, penicillins, NSAIDs): rash, fever, white cell casts.'],
-  ['Erythropoietin-producing cells', 'Peritubular fibroblasts in the cortex.', 'Make EPO when oxygen delivery falls.', 'Anaemia of CKD; treated with ESAs once iron replete.'],
-  ['Mesangial cells', 'Support cells between glomerular capillaries.', 'Contract, clear debris, hold the tuft.', 'IgA nephropathy deposits in the mesangium: haematuria days after a sore throat.'],
+  ['Erythropoietin-producing cells', 'Peritubular fibroblasts in the cortex.', 'Make EPO when oxygen delivery falls.', 'Anemia of CKD; treated with ESAs once iron replete.'],
+  ['Mesangial cells', 'Support cells between glomerular capillaries.', 'Contract, clear debris, hold the tuft.', 'IgA nephropathy deposits in the mesangium: hematuria days after a sore throat.'],
  ]],
  ['Blood vessels', [
   ['Renal artery', 'From the aorta at L1/L2; the right passes behind the IVC.', 'Delivers about 1 L/min of blood.', 'Renal artery stenosis (atherosclerosis, fibromuscular dysplasia) and dissection.', 'renal angiography'],
   ['Segmental, interlobar and arcuate arteries', 'End arteries with no anastomoses.', 'Distribute blood.', 'Blockage causes wedge-shaped infarcts.'],
   ['Afferent and efferent arterioles', 'Before and after the glomerulus.', 'Their tone sets glomerular pressure and GFR.', 'NSAIDs constrict afferent (block prostaglandins), ACE inhibitors dilate efferent (block angiotensin II): together with diuretics the "triple whammy" for AKI.'],
   ['Peritubular capillaries and vasa recta', 'Second capillary bed around tubules; vasa recta loop into the medulla.', 'Return reabsorbed water and keep the medullary gradient.'],
-  ['Renal vein', 'Drains into the IVC; the left is longer and passes between the aorta and SMA.', 'Drainage.', 'Left renal vein receives left gonadal and adrenal veins: left varicocele with renal tumours; nutcracker syndrome.'],
+  ['Renal vein', 'Drains into the IVC; the left is longer and passes between the aorta and SMA.', 'Drainage.', 'Left renal vein receives left gonadal and adrenal veins: left varicocele with renal tumors; nutcracker syndrome.'],
  ]],
 ]},
 
@@ -54,7 +54,7 @@ window.ORGAN_PARTS = {
  ['Wall', [
   ['Urothelium', 'Transitional epithelium with umbrella cells and uroplakin plaques.', 'Impermeable to urine; stretches.', 'Urothelial carcinoma can arise anywhere along it (smoking, aromatic amines).', 'urothelium histology umbrella cells'],
   ['Muscularis', 'Inner longitudinal and outer circular in upper two thirds; extra outer longitudinal layer in the lower third.', 'Peristalsis 1 to 5 times a minute.', 'Spasm against a stone causes colicky loin-to-groin pain; tamsulosin relaxes it to help stones pass.'],
-  ['Adventitia and blood supply', 'Segmental vessels from renal, gonadal, iliac and vesical arteries in the adventitia.', 'Supply.', 'Stripping the adventitia in surgery can leave the ureter ischaemic and stenosed.'],
+  ['Adventitia and blood supply', 'Segmental vessels from renal, gonadal, iliac and vesical arteries in the adventitia.', 'Supply.', 'Stripping the adventitia in surgery can leave the ureter ischemic and stenosed.'],
  ]],
 ]},
 
@@ -71,14 +71,14 @@ window.ORGAN_PARTS = {
   ['Retropubic space (of Retzius)', 'Fat-filled space between bladder and pubis.', 'Allows filling.', 'Extraperitoneal rupture with pelvic fracture leaks urine here.'],
  ]],
  ['Wall', [
-  ['Urothelium with umbrella cells', 'Transitional epithelium 3 to 7 cells thick, flattening as the bladder fills.', 'Barrier against urine.', 'Bladder cancer usually starts here: painless visible haematuria needs cystoscopy.', 'transitional epithelium bladder histology'],
+  ['Urothelium with umbrella cells', 'Transitional epithelium 3 to 7 cells thick, flattening as the bladder fills.', 'Barrier against urine.', 'Bladder cancer usually starts here: painless visible hematuria needs cystoscopy.', 'transitional epithelium bladder histology'],
   ['Lamina propria', 'Connective tissue with vessels.', 'Support.', 'Invasion into muscle (beyond lamina propria) changes cancer treatment.'],
   ['Detrusor muscle', 'Interlacing smooth muscle bundles.', 'Contracts to empty the bladder (parasympathetic, M3 receptors).', 'Overactive bladder: antimuscarinics or mirabegron; trabeculation in chronic outflow obstruction.'],
  ]],
  ['Nerves and reflexes', [
   ['Pelvic splanchnic nerves (S2 to S4)', 'Parasympathetic.', 'Contract detrusor, relax sphincter: "S2, 3, 4 keeps the pee off the floor".', 'Cauda equina syndrome: painless retention with overflow; check post-void residual.'],
   ['Hypogastric nerves (T10 to L2)', 'Sympathetic.', 'Relax detrusor (beta-3) and tighten bladder neck (alpha-1) to store.', 'Anticholinergic drugs and opioids cause urinary retention.'],
-  ['Pontine micturition centre', 'In the brainstem, coordinating detrusor contraction with sphincter relaxation.', 'Coordinates voiding.', 'Spinal cord injury above it causes detrusor-sphincter dyssynergia and autonomic dysreflexia when the bladder fills.'],
+  ['Pontine micturition center', 'In the brainstem, coordinating detrusor contraction with sphincter relaxation.', 'Coordinates voiding.', 'Spinal cord injury above it causes detrusor-sphincter dyssynergia and autonomic dysreflexia when the bladder fills.'],
  ]],
 ]},
 
@@ -100,10 +100,10 @@ window.ORGAN_PARTS = {
  groups:[
  ['Layers', [
   ['Capsule', 'Thin fibrous capsule.', 'Support.'],
-  ['Zona glomerulosa', 'Outer layer of round cell clusters.', 'Aldosterone (driven by angiotensin II and potassium).', 'Conn syndrome: hypertension with hypokalaemia.'],
+  ['Zona glomerulosa', 'Outer layer of round cell clusters.', 'Aldosterone (driven by angiotensin II and potassium).', 'Conn syndrome: hypertension with hypokalemia.'],
   ['Zona fasciculata', 'Middle, widest layer of pale lipid-filled cells in columns.', 'Cortisol (driven by ACTH).', 'Cushing syndrome; adrenal crisis when absent (hydrocortisone 100 mg IV).'],
-  ['Zona reticularis', 'Inner network of cells.', 'Androgens (DHEA).', 'Congenital adrenal hyperplasia shifts precursors here: virilisation.'],
-  ['Adrenal medulla', 'Chromaffin cells, modified sympathetic postganglionic neurons.', 'Adrenaline (about 80%) and noradrenaline.', 'Phaeochromocytoma: paroxysmal headache, sweating, palpitations, hypertension; alpha-block before beta-block.'],
+  ['Zona reticularis', 'Inner network of cells.', 'Androgens (DHEA).', 'Congenital adrenal hyperplasia shifts precursors here: virilization.'],
+  ['Adrenal medulla', 'Chromaffin cells, modified sympathetic postganglionic neurons.', 'Epinephrine (about 80%) and norepinephrine.', 'Phaeochromocytoma: paroxysmal headache, sweating, palpitations, hypertension; alpha-block before beta-block.'],
  ]],
 ]},
 };

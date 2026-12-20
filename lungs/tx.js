@@ -1,9 +1,9 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=206';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=206';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=206';
-import {VS} from './path.js?v=206';
+import {Sx, pbw, baseVent} from './phys.js?v=214';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=214';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=214';
+import {VS} from './path.js?v=214';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -33,7 +33,7 @@ export const TX = {
   venturi:{n:'Venturi mask 28%', grp:'Oxygen', fx() { setDev('venturi', {F:28}); return 'A Venturi mask delivers a fixed FiO2 (28% here): the controlled choice when CO2 retention is a worry.'; }},
   nrb:{n:'Non-rebreather 15 L/min', grp:'Oxygen', fx() { setDev('nrb', {L:15}); return 'Non-rebreather: about 60–80% FiO2. A bridge, not a destination.'; }},
   hfnc:{n:'High-flow nasal cannula 50 L/min, 60%', grp:'Oxygen', fx() { setDev('hfnc', {L:50, F:60}); P().A0 *= 0.93; return 'HFNC: precise FiO2, washes out dead space in the upper airway and adds a little PEEP (about 1 cmH2O per 10 L/min with the mouth closed).'; }},
-  niv:{n:'BiPAP 12/5, 50%', grp:'Oxygen', fx() { if (DX().vomit || P().gcs < 9) return {harm:'BiPAP with a low GCS or vomiting risks aspiration: protect the airway instead.'}; setDev('niv', {IPAP:12, EPAP:5, F:50}); if (DX().edema) ramp(VS, 'edema', VS.edema * 0.55, 25); P().fatigue = Math.max(0, P().fatigue - 0.3); return 'BiPAP: IPAP helps each breath (lowers CO2), EPAP holds alveoli open (raises PaO2) and, in pulmonary oedema, lowers preload and afterload.'; }},
+  niv:{n:'BiPAP 12/5, 50%', grp:'Oxygen', fx() { if (DX().vomit || P().gcs < 9) return {harm:'BiPAP with a low GCS or vomiting risks aspiration: protect the airway instead.'}; setDev('niv', {IPAP:12, EPAP:5, F:50}); if (DX().edema) ramp(VS, 'edema', VS.edema * 0.55, 25); P().fatigue = Math.max(0, P().fatigue - 0.3); return 'BiPAP: IPAP helps each breath (lowers CO2), EPAP holds alveoli open (raises PaO2) and, in pulmonary edema, lowers preload and afterload.'; }},
   o2down:{n:'Titrate O2 to SpO2 88–92%', grp:'Oxygen', fx() { if (Sx.dev === 'nrb' || Sx.dev === 'ra') setDev('venturi', {F:28}); else if (Sx.dev === 'hfnc') Sx.devSet.F = 35; else if (Sx.dev === 'vent') Sx.vent.FiO2 = 35; else if (Sx.dev === 'niv') Sx.devSet.F = 30; else if (Sx.dev === 'nc') Sx.devSet.L = 1.5; return 'Oxygen titrated to a target of 88–92%: in CO2 retainers, too much oxygen raises CO2 (lost hypoxic vasoconstriction and the Haldane effect).'; }},
   bvm:{n:'Bag-valve-mask with 100% O2', grp:'Airway', fx() { if (Sx.intubated) { Sx.disconnected = false; Sx.dev = 'bvm'; Sx.bagging = true; Sx.o2fail = false; after(15, () => { if (Sx.dev === 'bvm') { Sx.dev = 'vent'; Sx.bagging = false; } }); return 'Off the ventilator and bagging by hand with 100% O2: the first step of DOPE. It takes the ventilator and circuit out of the problem, and lets you feel how stiff the lungs are.'; }
     Sx.dev = 'bvm'; P().upper = Math.max(0, P().upper - 0.3); return 'Two-person bag-mask ventilation with an airway adjunct, 100% O2, about 10 breaths a minute.'; }},
@@ -55,7 +55,7 @@ export const TX = {
     if ((Sx.induction?.drug === 'propofol') && ig.r >= 1) msg += ' Propofol in a patient with little reserve: expect a large fall in blood pressure.';
     if (DX().pe) msg += ' Careful: induction and positive pressure in massive PE can collapse the failing RV. Pressors ready, smallest effective doses.';
     if (DX().acidosis && v.RR < 26) msg += ` Danger: this patient was compensating with a huge minute ventilation (Kussmaul). Rate ${v.RR} will let the CO2 climb and the pH crash: match it (rate 28–30, VT up to 8 mL/kg).`;
-    if (par === 'sux' && DX().nm) return {harm:msg + ' Succinylcholine in neuromuscular disease: unpredictable (resistance in myasthenia, hyperkalaemic arrest in Guillain–Barré or denervation). Rocuronium is safer.'};
+    if (par === 'sux' && DX().nm) return {harm:msg + ' Succinylcholine in neuromuscular disease: unpredictable (resistance in myasthenia, hyperkalemic arrest in Guillain–Barré or denervation). Rocuronium is safer.'};
     if (rid !== sug[0]) return {mid:msg + `<br><b>Think again about why:</b> the main problem here is “${REASONS[sug[0]].n.toLowerCase()}”. ${REASONS[sug[0]].why} Suggested start: ${REASONS[sug[0]].set}`};
     return msg; }},
   extubate:{n:'Extubate', grp:'Airway', fx() {
@@ -63,7 +63,7 @@ export const TX = {
     for (const k of Object.keys(Sx.meds.drips)) if (DRIPS[k].grp !== 'Pressor') setDrip(k, 0); Sx.meds.managed = false; Sx.intubated = false; Sx.intubReason = null; Sx.trach = false; VS.dev.ett = null; VS.dev.trach = false; Sx.dev = 'nc'; Sx.devSet.L = 3; P().sedation = 0; P().paralysed = false;
     const ready = (Sx.readyToWean ?? 0);
     if (ready < 0.5) { P().fatigue = 0.6; P().drive *= 1.2; return {harm:'Extubated before passing an SBT: watch for rapid shallow breathing, rising CO2 and re-intubation (failed extubation raises mortality).'}; }
-    if (DX().stridorRisk) { P().upper = 0.5; return {mid:'Extubated. Post-extubation stridor: nebulised epinephrine and steroids, consider a cuff-leak test next time.'}; }
+    if (DX().stridorRisk) { P().upper = 0.5; return {mid:'Extubated. Post-extubation stridor: nebulized epinephrine and steroids, consider a cuff-leak test next time.'}; }
     return 'Extubated to nasal cannula after a successful breathing trial.'; }},
   suction:{n:'Suction the tube / airway', grp:'Airway', fx() {
     let m = 'Suctioned: ';
@@ -76,7 +76,7 @@ export const TX = {
     if (Sx.ett.pos === 'R') { Sx.ett.pos = 'trach'; Sx.ett.depth -= 3; VS.dev.ett = 'trach'; ramp(VS.lob, 3, 0, 6, 3); ramp(VS.lob, 4, 0, 6, 4); return 'Tube withdrawn into the trachea: both lungs ventilate again, the left lung re-expands. Tip should sit 3–5 cm above the carina (about T2–T4).'; }
     Sx.ett.depth -= 2; if (Sx.ett.depth < 19) { Sx.ett.pos = 'high'; VS.dev.ett = 'high'; Sx.ett.cuff = 0.4; return {harm:'Pulled too far: the cuff is now at the vocal cords. Leak, low VTe and a high risk of accidental extubation.'}; }
     return 'Tube withdrawn 2 cm.'; }},
-  reintubate:{n:'Re-intubate (tube out or in the oesophagus)', grp:'Airway', fx() {
+  reintubate:{n:'Re-intubate (tube out or in the esophagus)', grp:'Airway', fx() {
     if (!Sx.intubated) return TX.intubate.fx();
     if (Sx.ett.pos === 'out' || Sx.ett.pos === 'eso' || Sx.ett.pos === 'high') { Sx.ett.pos = 'trach'; Sx.ett.cuff = 1; VS.dev.ett = 'trach'; return 'Re-intubated: capnography waveform is back, both sides rise.'; }
     return {mid:'The tube was in the right place. Re-intubation carries its own risk.'}; }},
@@ -101,9 +101,9 @@ export const TX = {
     VS.dev.bronch = true; after(12, () => { VS.dev.bronch = false; });
     const d = DX(); let m = 'Bronchoscopy: ';
     if (d.plug !== undefined) { ramp(VS.muc, d.plug, 0, 3, d.plug); for (const k of d.plugLobes || [d.plug]) ramp(VS.lob, k, 0, 10, k); P().shunt = Math.max(0.04, P().shunt - (d.plugShunt || 0.15)); P().C += 0.012; m += 'thick mucus plug suctioned out; the collapsed lobe re-expands over minutes.'; }
-    else if (d.hemoptysis) { m += 'bleeding localised to the ' + side(d.hemoptysis.side) + ' side; cold saline and adrenaline, then bronchial artery embolisation.'; P().secretions = 0.3; }
-    else if (d.tumour !== undefined) { m += 'a tumour grows into and blocks the right upper lobe bronchus; biopsies and lymph node sampling (EBUS) taken for type and staging. Laser, debulking or a stent can reopen the airway for symptoms while definitive treatment is planned.'; ramp(VS.lob, d.tumour, VS.lob[d.tumour] * 0.5, 10, d.tumour); ramp(VS.muc, 0, 0.2, 5, 0); P().shunt = Math.max(0.06, P().shunt - 0.06); }
-    else if (d.dah) m += 'serial lavage returns are increasingly bloody: diffuse alveolar haemorrhage confirmed, infection excluded on the samples.';
+    else if (d.hemoptysis) { m += 'bleeding localized to the ' + side(d.hemoptysis.side) + ' side; cold saline and epinephrine, then bronchial artery embolization.'; P().secretions = 0.3; }
+    else if (d.tumour !== undefined) { m += 'a tumor grows into and blocks the right upper lobe bronchus; biopsies and lymph node sampling (EBUS) taken for type and staging. Laser, debulking or a stent can reopen the airway for symptoms while definitive treatment is planned.'; ramp(VS.lob, d.tumour, VS.lob[d.tumour] * 0.5, 10, d.tumour); ramp(VS.muc, 0, 0.2, 5, 0); P().shunt = Math.max(0.06, P().shunt - 0.06); }
+    else if (d.dah) m += 'serial lavage returns are increasingly bloody: diffuse alveolar hemorrhage confirmed, infection excluded on the samples.';
     else if (d.fb) { m += 'foreign body retrieved.'; ramp(VS.lob, d.fb, 0, 8, d.fb); P().shunt = 0.05; }
     else m += 'airways look normal, samples (BAL) sent.';
     return m; }},
@@ -113,7 +113,7 @@ export const TX = {
   // ---- position
   situp:{n:'Sit upright (head of bed up)', grp:'Position', fx() { VS.posture = 'upright'; P().C *= 1.06; if (DX().edema) P().preload = Math.max(0.1, P().preload - 0.1); return 'Sitting up: the diaphragm drops, FRC rises and breathing is easier. Fluid in the pleura falls to the bases.'; }},
   semi:{n:'Head of bed 30–45°', grp:'Position', fx() { VS.posture = 'semi'; return 'Head of bed 30–45°: standard for ventilated patients (reduces aspiration and ventilator-associated pneumonia).'; }},
-  supine:{n:'Lie flat', grp:'Position', fx() { VS.posture = 'supine'; if (DX().edema || DX().copd) { P().fatigue += 0.1; return {mid:'Flat makes orthopnoea worse: the abdomen pushes the diaphragm up and venous return rises.'}; } return 'Supine: fluid layers posteriorly (a hazy veil on a supine X-ray).'; }},
+  supine:{n:'Lie flat', grp:'Position', fx() { VS.posture = 'supine'; if (DX().edema || DX().copd) { P().fatigue += 0.1; return {mid:'Flat makes orthopnea worse: the abdomen pushes the diaphragm up and venous return rises.'}; } return 'Supine: fluid layers posteriorly (a hazy veil on a supine X-ray).'; }},
   prone:{n:'Prone positioning (16 h/day)', grp:'Position', fx() {
     VS.posture = 'prone'; Sx.prone = true; Sx.proneK = 0; ramp(Sx, 'proneK', 1, 25);
     if (DX().ards) { return 'Prone: the dorsal lung (most of it) re-opens and ventilation becomes more even, so oxygenation improves. PROSEVA: P/F < 150 on FiO2 ≥ 60% and PEEP ≥ 5, at least 16 hours a day, lowered mortality.'; }
@@ -122,14 +122,14 @@ export const TX = {
   gooddown:{n:'Good lung down (lateral)', grp:'Position', fx() {
     const d = DX(), bad = d.badSide ?? (d.pna !== undefined ? (d.pna < 3 ? 0 : 1) : null);
     if (bad === null) return {mid:'No clearly one-sided problem to position for.'};
-    if (d.hemoptysis) { VS.posture = bad ? 'left-down' : 'right-down'; return 'With massive haemoptysis it is the opposite: BLEEDING lung DOWN, so blood does not spill into the good lung.'; }
-    VS.posture = bad ? 'right-down' : 'left-down'; ramp(P(), 'shunt', P().shunt * 0.82, 10); return 'Good lung down: gravity sends more blood to the healthy lung, matching ventilation and perfusion better. (Exception: haemoptysis and lung abscess, where bad side goes down.)'; }},
+    if (d.hemoptysis) { VS.posture = bad ? 'left-down' : 'right-down'; return 'With massive hemoptysis it is the opposite: BLEEDING lung DOWN, so blood does not spill into the good lung.'; }
+    VS.posture = bad ? 'right-down' : 'left-down'; ramp(P(), 'shunt', P().shunt * 0.82, 10); return 'Good lung down: gravity sends more blood to the healthy lung, matching ventilation and perfusion better. (Exception: hemoptysis and lung abscess, where bad side goes down.)'; }},
   // ---- medications
-  alb:{n:'Salbutamol/albuterol nebuliser (continuous)', grp:'Medication', fx() {
+  alb:{n:'Albuterol/albuterol nebulizer (continuous)', grp:'Medication', fx() {
     Sx.hrDrug = (Sx.hrDrug || 0) + 12; after(40, () => { Sx.hrDrug -= 8; });
     if (DX().bronchospasm) { const k = DX().steroid ? 0.5 : 0.6; ramp(P(), 'R', Math.max(6, P().R * k), 12); ramp(P(), 'Rexp', Math.max(7, P().Rexp * k), 12); ramp(VS, 'spasm', VS.spasm * 0.55, 10); P().wheeze *= 0.6; return 'Beta-2 agonist relaxes airway smooth muscle: airways widen (see the bronchi), resistance and auto-PEEP fall. Side effects: tachycardia, tremor, low potassium, lactate.'; }
     return {mid:'No bronchospasm: only side effects (heart rate up).'}; }},
-  ipra:{n:'Ipratropium nebuliser', grp:'Medication', fx() { if (DX().bronchospasm) { ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.85), 12); ramp(VS, 'spasm', VS.spasm * 0.85, 10); return 'Anticholinergic: adds to the beta-agonist in severe asthma and COPD, also dries secretions.'; } return {mid:'Little to gain without bronchospasm.'}; }},
+  ipra:{n:'Ipratropium nebulizer', grp:'Medication', fx() { if (DX().bronchospasm) { ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.85), 12); ramp(VS, 'spasm', VS.spasm * 0.85, 10); return 'Anticholinergic: adds to the beta-agonist in severe asthma and COPD, also dries secretions.'; } return {mid:'Little to gain without bronchospasm.'}; }},
   steroid:{n:'Systemic steroid (methylprednisolone 40–125 mg IV / prednisone 40 mg)', grp:'Medication', fx() {
     const d = DX(); d.steroid = true;
     if (d.bronchospasm) { after(15, () => { ramp(P(), 'R', Math.max(6, P().R * 0.75), 30); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.75), 30); ramp(VS, 'spasm', VS.spasm * 0.6, 25); }); return 'Steroids take hours to work (time-lapse): they reduce airway inflammation and relapse. Give early.'; }
@@ -140,14 +140,14 @@ export const TX = {
     if (d.ipf) { return {mid:'Commonly given for IPF exacerbation, but the evidence is weak. Goals-of-care conversation matters as much.'}; }
     if (d.stridorRisk) return 'Steroids before extubation can reduce post-extubation stridor in high-risk patients.';
     return {mid:'No clear indication for steroids here.'}; }},
-  mag:{n:'Magnesium sulfate 2 g IV over 20 min', grp:'Medication', fx() { if (DX().asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.85), 10); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.85), 10); ramp(VS, 'spasm', VS.spasm * 0.8, 10); Sx.mapDrug = (Sx.mapDrug || 0) - 5; after(30, () => Sx.mapDrug += 5); return 'IV magnesium relaxes bronchial smooth muscle: a guideline add-on in severe asthma not responding to nebulisers. Watch for hypotension and flushing.'; } return {mid:'Not indicated here.'}; }},
+  mag:{n:'Magnesium sulfate 2 g IV over 20 min', grp:'Medication', fx() { if (DX().asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.85), 10); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.85), 10); ramp(VS, 'spasm', VS.spasm * 0.8, 10); Sx.mapDrug = (Sx.mapDrug || 0) - 5; after(30, () => Sx.mapDrug += 5); return 'IV magnesium relaxes bronchial smooth muscle: a guideline add-on in severe asthma not responding to nebulizers. Watch for hypotension and flushing.'; } return {mid:'Not indicated here.'}; }},
   epi:{n:'Epinephrine 0.5 mg IM (thigh)', grp:'Medication', fx() {
     Sx.hrDrug = (Sx.hrDrug || 0) + 18; Sx.mapDrug = (Sx.mapDrug || 0) + 15; after(25, () => { Sx.hrDrug -= 18; Sx.mapDrug -= 15; });
     const d = DX();
     if (d.angio) { ramp(P(), 'upper', 0.1, 6); ramp(P(), 'R', 6, 8); ramp(VS, 'spasm', 0, 8); P().vasoTone = 1; P().stridor = 0; return 'IM epinephrine: the first and most important drug in anaphylaxis. Airway swelling and wheeze settle, blood pressure recovers. Repeat every 5–15 minutes if needed.'; }
-    if (d.asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.8), 8); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.8), 8); ramp(VS, 'spasm', VS.spasm * 0.7, 8); return 'Epinephrine is used in life-threatening asthma not responding to nebulisers (or if nebulisers cannot be given).'; }
-    if (d.postExtStridor) { ramp(P(), 'upper', 0.15, 6); return 'Nebulised epinephrine shrinks swollen laryngeal mucosa after extubation.'; }
-    return {harm:'Epinephrine without an indication: tachycardia, hypertension, ischaemia.'}; }},
+    if (d.asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.8), 8); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.8), 8); ramp(VS, 'spasm', VS.spasm * 0.7, 8); return 'Epinephrine is used in life-threatening asthma not responding to nebulizers (or if nebulizers cannot be given).'; }
+    if (d.postExtStridor) { ramp(P(), 'upper', 0.15, 6); return 'Nebulized epinephrine shrinks swollen laryngeal mucosa after extubation.'; }
+    return {harm:'Epinephrine without an indication: tachycardia, hypertension, ischemia.'}; }},
   ketamine:{n:'Ketamine', grp:'Medication', fx() { if (DX().asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.9), 8); P().anxiety = 0; return 'Ketamine: the induction agent of choice in severe asthma (bronchodilator, keeps blood pressure).'; } P().sedation = Math.min(1, P().sedation + 0.2); return 'Ketamine: sedation and analgesia with preserved airway reflexes and blood pressure.'; }},
   abx:{n:'Antibiotics (after cultures)', grp:'Medication', fx() {
     const d = DX();
@@ -158,21 +158,21 @@ export const TX = {
     return {mid:'No bacterial infection here: antibiotics add side effects and resistance.'}; }},
   lasix:{n:'Furosemide 40–80 mg IV', grp:'Medication', fx() {
     const d = DX();
-    if (d.edema || d.overload) { ramp(VS, 'edema', VS.edema * 0.3, 30); ramp(P(), 'shunt', Math.max(0.05, P().shunt * 0.5), 30); ramp(P(), 'C', P().C * 1.35, 30); ramp(P(), 'preload', Math.max(0.1, P().preload - 0.1), 20); for (const s of [0, 1]) ramp(VS.flu, s, VS.flu[s] * 0.6, 40, s); return 'IV furosemide: venodilates within minutes, then diuresis. Oedema clears from the lungs (time-lapse).'; }
+    if (d.edema || d.overload) { ramp(VS, 'edema', VS.edema * 0.3, 30); ramp(P(), 'shunt', Math.max(0.05, P().shunt * 0.5), 30); ramp(P(), 'C', P().C * 1.35, 30); ramp(P(), 'preload', Math.max(0.1, P().preload - 0.1), 20); for (const s of [0, 1]) ramp(VS.flu, s, VS.flu[s] * 0.6, 40, s); return 'IV furosemide: venodilates within minutes, then diuresis. Edema clears from the lungs (time-lapse).'; }
     if (d.pah) { ramp(P(), 'preload', 0.55, 30); return 'Careful diuresis offloads the overfilled RV: the septum moves back and LV filling improves. Watch kidney function and blood pressure.'; }
     if (d.ards) { ramp(P(), 'shunt', P().shunt * 0.95, 20); return 'Conservative fluid strategy (FACTT) once shock has resolved shortens ventilation in ARDS.'; }
     Sx.mapDrug = (Sx.mapDrug || 0) - 8; return {harm:'Diuretic without fluid overload: drops blood pressure and kidney perfusion.'}; }},
-  ntg:{n:'Nitroglycerin infusion (high dose)', grp:'Medication', fx() { if (DX().edema && Sx.MAP > 75) { ramp(VS, 'edema', VS.edema * 0.6, 15); ramp(P(), 'shunt', Math.max(0.05, P().shunt * 0.7), 15); Sx.mapDrug = (Sx.mapDrug || 0) - 15; return 'High-dose nitrates in hypertensive acute pulmonary oedema (SCAPE): fast preload and afterload reduction, often with BiPAP.'; } Sx.mapDrug = (Sx.mapDrug || 0) - 18; return {harm:'Nitrates with a low or normal blood pressure (or RV failure) cause hypotension.'}; }},
+  ntg:{n:'Nitroglycerin infusion (high dose)', grp:'Medication', fx() { if (DX().edema && Sx.MAP > 75) { ramp(VS, 'edema', VS.edema * 0.6, 15); ramp(P(), 'shunt', Math.max(0.05, P().shunt * 0.7), 15); Sx.mapDrug = (Sx.mapDrug || 0) - 15; return 'High-dose nitrates in hypertensive acute pulmonary edema (SCAPE): fast preload and afterload reduction, often with BiPAP.'; } Sx.mapDrug = (Sx.mapDrug || 0) - 18; return {harm:'Nitrates with a low or normal blood pressure (or RV failure) cause hypotension.'}; }},
   insulin:{n:'Insulin infusion 0.1 units/kg/h (+ potassium)', grp:'Medication', fx() { if (!DX().acidosis) return {mid:'No ketoacidosis: insulin is not a respiratory treatment.'}; ramp(P(), 'HCO3', 16, 60); ramp(P(), 'drive', 1.5, 60); return 'Fixed-rate insulin (after K ≥ 3.5) stops ketone production. Over hours (time-lapse here) bicarbonate rises and the Kussmaul breathing slows: the lungs were compensating, not failing.'; }},
   fluids:{n:'IV fluid bolus 500 mL', grp:'Medication', fx() {
     const d = DX();
-    if (d.edema || d.overload) { ramp(VS, 'edema', Math.min(1, VS.edema + 0.2), 10); P().shunt += 0.05; return {harm:'Fluid on top of pulmonary oedema floods the lungs further.'}; }
+    if (d.edema || d.overload) { ramp(VS, 'edema', Math.min(1, VS.edema + 0.2), 10); P().shunt += 0.05; return {harm:'Fluid on top of pulmonary edema floods the lungs further.'}; }
     if (d.pe) { Sx.mapDrug = (Sx.mapDrug || 0) + 4; return {mid:'In massive PE a small bolus (≤ 500 mL) may help; more overdistends the RV and worsens shock. Pressors and reperfusion instead.'}; }
-    if (d.ards) { Sx.mapDrug = (Sx.mapDrug || 0) + 6; ramp(VS, 'ards', Math.min(1, VS.ards + 0.05), 10); return {mid:'Fluids if shocked, but every extra litre worsens ARDS lung water: reassess each bolus.'}; }
+    if (d.ards) { Sx.mapDrug = (Sx.mapDrug || 0) + 6; ramp(VS, 'ards', Math.min(1, VS.ards + 0.05), 10); return {mid:'Fluids if shocked, but every extra liter worsens ARDS lung water: reassess each bolus.'}; }
     P().preload = Math.max(0, P().preload - 0.2); Sx.mapDrug = (Sx.mapDrug || 0) + 10; return 'Fluid bolus: better venous return, so positive pressure ventilation drops the blood pressure less.'; }},
   norepi:{n:'Norepinephrine infusion', grp:'Medication', fx() { if (Sx.meds.drips.norepi) bump('norepi', 3); else setDrip('norepi', 0.08); P().vasoTone = Math.max(P().vasoTone, 1); return 'Norepinephrine now ' + Sx.meds.drips.norepi + ' mcg/kg/min (adjust in 💉 Drips). ' + 'Norepinephrine raises vascular tone (and RV perfusion pressure in PE). Target MAP ≥ 65.'; }},
   sedate:{n:'Deeper sedation (propofol + fentanyl)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Deep sedation without a secured airway stops breathing.'}; Sx.meds.hold = false; if (!Sx.meds.drips.fentanyl) setDrip('fentanyl', 50); else bump('fentanyl', 1); if (Sx.meds.drips.propofol) bump('propofol', 2); else if (Sx.meds.drips.ketamine) bump('ketamine', 3); else setDrip('propofol', 25); return 'Deeper sedation (analgesia first, then sedative; see 💉 Drips): less effort, less dyssynchrony, less oxygen use. Lowers blood pressure. Aim for the lightest sedation that works once stable.'; }},
-  paralyse:{n:'Neuromuscular blocker (cisatracurium)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Paralysis without a secured airway is fatal.'}; Sx.meds.hold = false; if (P().sedation < 0.8) { if (Sx.meds.drips.propofol) setDrip('propofol', Math.max(40, Sx.meds.drips.propofol)); else setDrip('propofol', 40); setDrip('fentanyl', Math.max(100, Sx.meds.drips.fentanyl || 0)); } giveBolus('none', 'Cisatracurium 0.15 mg/kg IV', {map:0}); setDrip('cis', 2); P().VO2 *= 0.92; if (DX().ards) return 'Paralysis (with deep sedation): stops double triggering and big effort-driven tidal volumes. Consider early in severe ARDS (P/F < 150) with dyssynchrony; not routine (ROSE).'; return 'Paralysed: the ventilator does all the breathing. Must be deeply sedated.'; }},
+  paralyse:{n:'Neuromuscular blocker (cisatracurium)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Paralysis without a secured airway is fatal.'}; Sx.meds.hold = false; if (P().sedation < 0.8) { if (Sx.meds.drips.propofol) setDrip('propofol', Math.max(40, Sx.meds.drips.propofol)); else setDrip('propofol', 40); setDrip('fentanyl', Math.max(100, Sx.meds.drips.fentanyl || 0)); } giveBolus('none', 'Cisatracurium 0.15 mg/kg IV', {map:0}); setDrip('cis', 2); P().VO2 *= 0.92; if (DX().ards) return 'Paralysis (with deep sedation): stops double triggering and big effort-driven tidal volumes. Consider early in severe ARDS (P/F < 150) with dyssynchrony; not routine (ROSE).'; return 'Paralyzed: the ventilator does all the breathing. Must be deeply sedated.'; }},
   wake:{n:'Sedation hold (spontaneous awakening trial)', grp:'Medication', fx() { Sx.meds.hold = true; if (Sx.meds.drips.cis) setDrip('cis', 0); P().sedation = 0.1; P().paralysed = false; return 'Sedation off: is the patient awake, following commands, coughing? Daily awakening plus breathing trials ("wake up and breathe") shorten ventilation.'; }},
   heparin:{n:'Heparin (unfractionated) infusion', grp:'Medication', fx() { if (DX().pe) { for (const c of VS.clots) c.k = Math.max(0.6, c.k - 0.1); return 'Anticoagulation stops the clot growing; your own fibrinolysis slowly dissolves it. It does not quickly relieve a massive PE.'; } if (DX().hemoptysis || DX().hemothorax) return {harm:'Anticoagulation with active bleeding.'}; return {mid:'No indication for treatment-dose heparin here (prophylaxis only).'}; }},
   tpa:{n:'Systemic thrombolysis (alteplase 100 mg over 2 h)', grp:'Medication', fx() {
@@ -198,17 +198,17 @@ export const TX = {
     return {harm:'No clot to remove.'}; }},
   airpos:{n:'Left side down, head down; aspirate air via CVC', grp:'Position', fx() { const d = DX();
     if (d.air) { const c = VS.clots.find(x => x.at === 'RV'); if (c) ramp(c, 'k', 0.05, 8); ramp(P(), 'CO0', 5.0, 10); ramp(P(), 'MAP0', 85, 10); ramp(P(), 'alveolarDead', 0.06, 15); VS.posture = 'left-down'; d.lysed = true;
-      return 'Left lateral decubitus and Trendelenburg (Durant manoeuvre) trap the air in the apex of the right ventricle, away from the outflow tract, so blood can flow again. Aspirate through the central line, give 100% oxygen (shrinks bubbles); consider hyperbaric oxygen.'; }
+      return 'Left lateral decubitus and Trendelenburg (Durant maneuver) trap the air in the apex of the right ventricle, away from the outflow tract, so blood can flow again. Aspirate through the central line, give 100% oxygen (shrinks bubbles); consider hyperbaric oxygen.'; }
     return {mid:'There is no air embolism: this position just makes breathing harder.'}; }},
   endart:{n:'Refer for pulmonary endarterectomy', grp:'Procedure', fx() { const d = DX();
-    if (d.cteph) { for (const c of VS.clots) ramp(c, 'k', 0.08, 30); ramp(VS, 'pah', 0.2, 30); ramp(P(), 'alveolarDead', 0.06, 30); return 'Pulmonary endarterectomy removes the organised, scarred clot from the artery walls (with deep hypothermic circulatory arrest): potentially curative for CTEPH. Balloon angioplasty or riociguat if inoperable.'; }
-    return {mid:'Endarterectomy is only for chronic organised clot (CTEPH).'}; }},
+    if (d.cteph) { for (const c of VS.clots) ramp(c, 'k', 0.08, 30); ramp(VS, 'pah', 0.2, 30); ramp(P(), 'alveolarDead', 0.06, 30); return 'Pulmonary endarterectomy removes the organized, scarred clot from the artery walls (with deep hypothermic circulatory arrest): potentially curative for CTEPH. Balloon angioplasty or riociguat if inoperable.'; }
+    return {mid:'Endarterectomy is only for chronic organized clot (CTEPH).'}; }},
   inhaled:{n:'Inhaled pulmonary vasodilator (NO / epoprostenol)', grp:'Medication', fx() { if (DX().pah) { ramp(VS, 'pah', VS.pah * 0.75, 15); ramp(P(), 'alveolarDead', P().alveolarDead * 0.8, 15); P().CO0 = Math.min(4.6, (P().CO0 || 3.3) + 0.6); return 'Pulmonary vasodilators lower PA pressure and the load on the RV. Long term: endothelin receptor antagonist plus PDE5 inhibitor, and IV epoprostenol in high-risk patients. Never stop an epoprostenol infusion suddenly (rebound crisis).'; } if (DX().ards || DX().pe) { ramp(P(), 'shunt', P().shunt * 0.85, 10); ramp(VS, 'pah', VS.pah * 0.7, 10); return 'Inhaled vasodilators open vessels only in ventilated lung, improving V/Q matching and lowering PA pressure: a rescue that improves oxygenation but not survival.'; } return {mid:'Not indicated here.'}; }},
   hydroxo:{n:'Hydroxocobalamin 5 g IV', grp:'Medication', fx() { if (DX().cyanide) { ramp(Sx.pat, 'lact', 2, 20); P().VO2 = 250; return 'Hydroxocobalamin binds cyanide (smoke from burning plastics): lactate falls. Urine and skin turn red for days.'; } return {mid:'No cyanide exposure.'}; }},
   hbo:{n:'100% oxygen, consider hyperbaric O2', grp:'Oxygen', fx() { setDev(Sx.intubated ? 'vent' : 'nrb', {L:15}); if (Sx.intubated) Sx.vent.FiO2 = 100; if (DX().co) { ramp(P(), 'COHb', 0.05, 30); return 'High-flow oxygen shortens CO half-life from about 300 minutes to about 75 (and to about 20 with hyperbaric O2). SpO2 cannot be trusted: follow COHb on co-oximetry.'; } return 'High FiO2.'; }},
   descent:{n:'Descend (or portable hyperbaric bag) + nifedipine', grp:'Procedure', fx() { if (DX().hape) { [0, 1, 2, 3, 4].forEach(i => ramp(VS.cons, i, 0, 30, i)); ramp(VS, 'edema', 0, 30); ramp(VS, 'ggo', 0, 30); ramp(VS, 'pah', 0.1, 25); ramp(P(), 'shunt', 0.05, 30); P().drive = 1.2; return 'Going down even 300 to 1,000 m raises the inspired oxygen, relaxes the pulmonary arteries and the leak stops (time-lapse). Nifedipine lowers PA pressure if descent is delayed.'; } return {mid:'Only for altitude illness.'}; }},
-  ivig:{n:'IVIG or plasma exchange', grp:'Medication', fx() { if (DX().dah) { after(8, () => { ramp(VS, 'ggo', VS.ggo * 0.6, 40); ramp(P(), 'shunt', Math.max(0.08, P().shunt * 0.7), 40); }); return 'Plasma exchange daily removes circulating anti-GBM antibody: with steroids and cyclophosphamide it is the standard treatment for anti-GBM disease with lung haemorrhage.'; } if (DX().nm) { after(10, () => ramp(P(), 'weak', 0.25, 50)); return 'Immunotherapy for myasthenic crisis or Guillain–Barré: takes days to weeks (time-lapse). Avoid drugs that worsen weakness (aminoglycosides, magnesium, some beta-blockers).'; } return {mid:'Not indicated.'}; }},
-  txa:{n:'Tranexamic acid', grp:'Medication', fx() { if (DX().hemoptysis || DX().hemothorax) { P().secretions = Math.max(0, P().secretions - 0.2); return 'TXA reduces bleeding; nebulised TXA is used for haemoptysis. A bridge to bronchoscopy or bronchial artery embolisation.'; } return {mid:'No bleeding to treat.'}; }},
+  ivig:{n:'IVIG or plasma exchange', grp:'Medication', fx() { if (DX().dah) { after(8, () => { ramp(VS, 'ggo', VS.ggo * 0.6, 40); ramp(P(), 'shunt', Math.max(0.08, P().shunt * 0.7), 40); }); return 'Plasma exchange daily removes circulating anti-GBM antibody: with steroids and cyclophosphamide it is the standard treatment for anti-GBM disease with lung hemorrhage.'; } if (DX().nm) { after(10, () => ramp(P(), 'weak', 0.25, 50)); return 'Immunotherapy for myasthenic crisis or Guillain–Barré: takes days to weeks (time-lapse). Avoid drugs that worsen weakness (aminoglycosides, magnesium, some beta-blockers).'; } return {mid:'Not indicated.'}; }},
+  txa:{n:'Tranexamic acid', grp:'Medication', fx() { if (DX().hemoptysis || DX().hemothorax) { P().secretions = Math.max(0, P().secretions - 0.2); return 'TXA reduces bleeding; nebulized TXA is used for hemoptysis. A bridge to bronchoscopy or bronchial artery embolization.'; } return {mid:'No bleeding to treat.'}; }},
   blood:{n:'Blood transfusion', grp:'Medication', fx() { if (P().Hb < 8 || DX().hemothorax || (DX().hemoptysis && Sx.MAP < 70)) { ramp(P(), 'Hb', Math.min(13, P().Hb + 2.5), 10); Sx.mapDrug = (Sx.mapDrug || 0) + 12; P().preload = Math.max(0, P().preload - 0.2); return 'Blood restores oxygen-carrying capacity and volume.'; } return {mid:'Hb is adequate (threshold usually 7 g/dL).'}; }},
   pain:{n:'Analgesia (regional block / opioid)', grp:'Medication', fx() { P().pain = 0; if (DX().flail || DX().ribs) { ramp(P(), 'A0', P().A0 * 1.25, 6); P().secretions = Math.max(0, P().secretions - 0.3); ramp(VS, 'lob', VS.lob[2] * 0.5, 15, 2); return 'Good analgesia (epidural / serratus anterior block) lets the patient breathe deeply and cough: the main treatment for rib fractures.'; } return 'Pain controlled.'; }},
   cpr:{n:'CPR (start compressions)', grp:'Airway', fx() { if (!Sx.arrest) return {harm:'Patient has a pulse.'}; Sx.cpr = true; return 'CPR: high-quality compressions. EtCO2 during CPR shows quality (aim > 10–20 mmHg); a sudden jump suggests ROSC. Treat the cause: in respiratory arrests that is oxygen and ventilation.'; }},
@@ -231,7 +231,7 @@ function chestTube(s) {
   if ((d.ptx && d.ptx.side === s) || d.iatroPtx === s) { fixLung(s, 6); P().tension = 0; P().shunt = Math.max(0.03, P().shunt - (d.ptxShunt || 0.12)); if (d.ptx) d.ptx.done = true; m += 'air bubbles out, the lung re-expands. '; did = true; }
   if (VS.flu[s] > 50) { const ml = VS.flu[s]; ramp(VS.flu, s, 0, 12, s); ramp(VS.lob, s ? 4 : 2, 0, 12, s ? 4 : 2); P().shunt = Math.max(0.03, P().shunt - 0.1); P().C += 0.01;
     m += Math.round(ml) + ' mL of ' + (VS.fluT[s] > 1.5 ? 'blood' : VS.fluT[s] > 2.5 ? 'pus' : 'fluid') + ' drains. ';
-    if (d.hemothorax && ml > 1400) m += 'More than 1500 mL at once (or over 200 mL/h for 2–4 h) means massive haemothorax: call the surgeon for thoracotomy. ';
+    if (d.hemothorax && ml > 1400) m += 'More than 1500 mL at once (or over 200 mL/h for 2–4 h) means massive hemothorax: call the surgeon for thoracotomy. ';
     if (d.empyema) m += 'Empyema needs drainage plus antibiotics; intrapleural tPA/DNase if loculated (MIST-2). ';
     did = true; }
   if (!did) { P().pain += 0.3; return {harm:'A chest drain on a side with no air or fluid: pain, bleeding and lung injury risk for no benefit.'}; }
@@ -241,8 +241,8 @@ function thora(s) {
   const d = DX(); if (VS.flu[s] < 100) return {harm:'Not enough fluid on this side to tap safely.'};
   const take = Math.min(1500, VS.flu[s]); ramp(VS.flu, s, VS.flu[s] - take, 10, s); ramp(VS.lob, s ? 4 : 2, Math.max(0, VS.lob[s ? 4 : 2] - 0.7), 10, s ? 4 : 2); P().shunt = Math.max(0.03, P().shunt - 0.08); P().C += 0.008;
   d.tapped = true;
-  if (d.hemothorax) return {mid:'A haemothorax needs a chest drain (to drain fully and to measure ongoing bleeding), not a tap.'};
-  return 'Ultrasound-guided thoracentesis: ' + Math.round(take) + ' mL removed. Stop at 1.5 L or if the patient coughs or gets chest tightness (re-expansion pulmonary oedema). Send fluid for protein, LDH, pH, glucose, cells, culture (Light’s criteria).';
+  if (d.hemothorax) return {mid:'A hemothorax needs a chest drain (to drain fully and to measure ongoing bleeding), not a tap.'};
+  return 'Ultrasound-guided thoracentesis: ' + Math.round(take) + ' mL removed. Stop at 1.5 L or if the patient coughs or gets chest tightness (re-expansion pulmonary edema). Send fluid for protein, LDH, pH, glucose, cells, culture (Light’s criteria).';
 }
 // ventilator changes the Treat tab can recognise
 export function ventCheck() {

@@ -459,7 +459,7 @@ export function mountScene(host, scene, o = {}) {
     <div class="cabar"><button class="btn sm" data-a="first" aria-label="First step">|&#9664;</button><button class="btn sm" data-a="prev" aria-label="Previous step">&#9664;</button>
       <button class="btn sm go" data-a="play">Play</button><button class="btn sm" data-a="next" aria-label="Next step">&#9654;</button>
       <span class="cacount"></span><span class="caflex"></span>
-      <button class="btn sm" data-a="speed" title="Animation speed">1x</button><button class="btn sm" data-a="lab" aria-pressed="true">Labels</button><button class="btn sm" data-a="cam" title="Back to the guided view">Re-centre</button></div>
+      <button class="btn sm" data-a="speed" title="Animation speed">1x</button><button class="btn sm" data-a="lab" aria-pressed="true">Labels</button><button class="btn sm" data-a="cam" title="Back to the guided view">Re-center</button></div>
     <div class="cahud"></div><div class="catap"></div>
     <div class="castep"></div>
     <details class="grp caall"${o.compact ? '' : ' open'}><summary>All steps (${scene.steps.length})</summary><ol class="calist">${scene.steps.map((s, i) => `<li><a href="#" data-s="${i}">${esc(s.t)}</a></li>`).join('')}</ol></details>

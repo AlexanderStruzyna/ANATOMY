@@ -8,9 +8,9 @@
 // 3. What follows downstream: the escaped Na⁺ (or glucose, or water) is carried on to the urine; arteriole drugs change
 //    the vessel size and the filtration flow.
 // 4. What you see at the bedside.
-import * as C from './core.js?v=175';
-import {N, setNephState} from './nephron.js?v=175';
-import {DRUG} from './drugs.js?v=175';
+import * as C from './core.js?v=214';
+import {N, setNephState} from './nephron.js?v=214';
+import {DRUG} from './drugs.js?v=214';
 const {S, THREE} = C;
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 // route: sec = secreted into the proximal tubule then carried in the lumen; fil = filtered at the glomerulus;
@@ -22,7 +22,7 @@ const ROUTE = {acetaz:'sec', sglt2:'fil', mannitol:'fil', probenecid:'bld', trim
 // h2oOut = water pulled out (ADH), hco3, ca, k = potassium kept in the blood)
 const ESC = {acetaz:'hco3', sglt2:'glu', mannitol:'h2o', furosemide:'na', ethacrynic:'na', thiazide:'na', amiloride:'na', spiro:'na', tolvaptan:'h2o', lithium:'h2o', ddavp:'h2oOut', trimeth:'k', cinacalcet:'ca', pth:'caIn', ampho:'h'};
 const ROUTE_TXT = {
-  sec:'It travels in the blood bound to albumin, so very little is filtered. Organic anion or cation transporters in the proximal straight tubule secrete it into the lumen, and the tubular fluid carries it down to where it works. This is why it fails when proximal secretion is poor (advanced CKD, low albumin, competing anions in uraemia): higher doses are needed.',
+  sec:'It travels in the blood bound to albumin, so very little is filtered. Organic anion or cation transporters in the proximal straight tubule secrete it into the lumen, and the tubular fluid carries it down to where it works. This is why it fails when proximal secretion is poor (advanced CKD, low albumin, competing anions in uremia): higher doses are needed.',
   fil:'It is small and not protein-bound, so it is filtered freely at the glomerulus and travels in the tubular fluid to its site.',
   bld:'It reaches the tubular cell from the blood side, through the peritubular capillaries and vasa recta, and acts on a receptor or channel on the basolateral side or inside the cell.',
   aff:'It acts on the afferent arteriole, the inflow vessel to the glomerulus.', eff:'It acts on the efferent arteriole, the outflow vessel from the glomerulus.',

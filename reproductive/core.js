@@ -8,8 +8,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=177';
-import {LINES, NODES} from './lines.js?v=177';
+import {OrbitControls} from './OrbitControls.js?v=214';
+import {LINES, NODES} from './lines.js?v=214';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -96,7 +96,7 @@ function mkMat(c) {
         diffuseColor.rgb = mix(diffuseColor.rgb, uTint.rgb, uTint.a * (0.82 + 0.18*pul*uPulse));`)
       .replace('#include <dithering_fragment>', `#include <dithering_fragment>
         // cut faces. Through a cut you see the inside (back faces) of a part, exactly over the outline of the cut. Each of those pixels is
-        // coloured as the point where the view ray crosses the cut plane: a flat, evenly lit section face with tissue texture and a darker
+        // colored as the point where the view ray crosses the cut plane: a flat, evenly lit section face with tissue texture and a darker
         // rim where the tissue thins out at its edge, so the part reads as solid tissue instead of a hollow shell.
         if (!gl_FrontFacing) {
           vec3 cc = uCut * (0.75 + 0.25 * clamp(dot(normalize(vNormal), vec3(0.0,0.0,1.0))*-1.0, 0.0, 1.0));
@@ -133,7 +133,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=177').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=214').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -182,7 +182,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=177')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=214')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -286,7 +286,7 @@ function buildPreg() {
   const clot = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('placenta')); clot.material.color.set(0x3a0710); clot.userData.part = 'clot'; clot.visible = false;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.5, 12, 32), ownMat('cervix')); ring.userData.part = 'cervix_lab';
   ring.geometry.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(ring.geometry.attributes.position.count), 1));
-  for (const m of [wall, plac, fet, cord, clot, ring]) { m.userData.p = {id:m.userData.part, n:{gravid:'Uterus (pregnant)', placenta:'Placenta', fetus:'Fetus', ucord:'Umbilical cord', clot:'Retroplacental clot', cervix_lab:'Cervix (in labour)'}[m.userData.part], c:'preg'}; g.add(m); }
+  for (const m of [wall, plac, fet, cord, clot, ring]) { m.userData.p = {id:m.userData.part, n:{gravid:'Uterus (pregnant)', placenta:'Placenta', fetus:'Fetus', ucord:'Umbilical cord', clot:'Retroplacental clot', cervix_lab:'Cervix (in labor)'}[m.userData.part], c:'preg'}; g.add(m); }
   PG = {g, wall, plac, fet, cord, clot, ring};
 }
 export const pregObjs = () => PG && PG.g.visible ? [PG.wall, PG.clot.visible ? PG.clot : null].filter(Boolean) : [];

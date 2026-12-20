@@ -44,7 +44,7 @@
       el('label', {class:'hsl'}, 'Advance', pSl, el('output', {id:'lncm'}, '')), el('label', {style:'display:flex;gap:8px;align-items:center;font-size:13px'}, pInf, 'Balloon inflated (1.5 ml)'),
       cP.c, el('div', {class:'hrow'}, pSel), rP = el('div', {class:'hnote'}),
       el('h4', {}, 'Numbers from the PA catheter, with formulas'), rCalc = el('div', {class:'hgrid'}), el('div', {class:'hnote', id:'lnpat'}),
-      el('p', {class:'hsm'}, 'Read every pressure at end-expiration, with the transducer levelled and zeroed at the phlebostatic axis. Teaching model: values come from the case on screen.'));
+      el('p', {class:'hsm'}, 'Read every pressure at end-expiration, with the transducer leveled and zeroed at the phlebostatic axis. Teaching model: values come from the case on screen.'));
     note();
   }
   function cmOf(f) { return Math.round(15 + f * 42); }
@@ -168,10 +168,10 @@
     // which shock pattern?
     let pat = '';
     if (co && ci >= 2.2 && svr != null && svr < 800) pat = '<b>Distributive</b> (sepsis, anaphylaxis, neurogenic): low SVR with normal or high output, low to normal filling pressures. Vasopressors after fluids.';
-    else if (ci < 2.2 && v.paop >= 15 && v.cvp >= 12 && Math.abs(v.cvp - v.paop) <= 5 && Math.abs(v.pad - v.paop) <= 5) pat = '<b>Obstructive: equalised diastolic pressures</b> (CVP ≈ PAD ≈ PAOP): tamponade or constriction. Drain the fluid; fluids only buy time.';
+    else if (ci < 2.2 && v.paop >= 15 && v.cvp >= 12 && Math.abs(v.cvp - v.paop) <= 5 && Math.abs(v.pad - v.paop) <= 5) pat = '<b>Obstructive: equalized diastolic pressures</b> (CVP ≈ PAD ≈ PAOP): tamponade or constriction. Drain the fluid; fluids only buy time.';
     else if (ci < 2.2 && v.cvp >= 12 && v.paop < 15 && v.pas >= 35) pat = '<b>Obstructive: right heart</b> (massive PE, RV failure): high CVP and PA pressure with a normal or low wedge. Thrombolysis or embolectomy for PE; protect the RV.';
     else if (ci < 2.2 && v.paop >= 15) pat = '<b>Cardiogenic</b>: low output, high wedge, high SVR. Inotropes, afterload reduction if the pressure allows, mechanical support, treat the cause (PCI).' + (v.cvp / v.paop > 0.63 ? ' RAP:PAOP over 0.63 points to RV involvement.' : '');
-    else if (ci < 2.2 && v.cvp <= 6 && v.paop <= 10) pat = '<b>Hypovolaemic</b>: low output with low filling pressures and high SVR. Stop the loss, give blood or fluids.';
+    else if (ci < 2.2 && v.cvp <= 6 && v.paop <= 10) pat = '<b>Hypovolemic</b>: low output with low filling pressures and high SVR. Stop the loss, give blood or fluids.';
     else if (ci < 2.2 && v.cvp >= 12 && v.paop < 15) pat = '<b>Right ventricular failure</b>: high CVP, low or normal wedge, low output (RV infarct, pulmonary hypertension). Keep preload, avoid nitrates, inotropes, pulmonary vasodilators.';
     else pat = 'Output and pressures are within or near the normal ranges: no shock pattern.';
     const pe = document.getElementById('lnpat'); if (pe) pe.innerHTML = 'Pattern: ' + pat;
@@ -182,7 +182,7 @@
       over:'<b>Overdamped</b>: slurred upstroke, no dicrotic notch, flush returns slowly with no oscillation. Systolic reads falsely LOW and diastolic falsely HIGH, the mean stays about right. Causes: air bubbles, clot, kinks, loose connections, a soft or long tubing, empty pressure bag.',
       under:'<b>Underdamped</b> (ringing): a sharp spike with extra waves; many oscillations after a flush. Systolic reads falsely HIGH, diastolic falsely LOW, mean about right. Causes: long or stiff tubing, too many stopcocks, a hyperdynamic or tachycardic patient. A damping device or shorter tubing helps.'}[damp];
     const h = hgt ? `<br><b>Transducer ${hgt > 0 ? 'above' : 'below'} the heart by ${Math.abs(hgt)} cm</b>: every reading is about ${Math.abs(Math.round(0.74 * hgt))} mmHg too ${hgt > 0 ? 'LOW' : 'HIGH'} (0.74 mmHg per cm, 1 mmHg per 1.36 cm of water). Level it at the 4th intercostal space, mid-axillary line, and re-zero.` : '';
-    pNote.innerHTML = txt + h + (vent ? '<br><b>Pulse pressure variation</b> needs controlled ventilation with tidal volumes of 8 ml/kg or more, a regular rhythm and a closed chest. Over 13% predicts a rise in output with fluids; 9 to 13% is a grey zone.' : '');
+    pNote.innerHTML = txt + h + (vent ? '<br><b>Pulse pressure variation</b> needs controlled ventilation with tidal volumes of 8 ml/kg or more, a regular rhythm and a closed chest. Over 13% predicts a rise in output with fluids; 9 to 13% is a gray zone.' : '');
     if (rP) rP.dataset.k = '';
   }
   function draw() { drawArt(); drawPA(); calc(); }

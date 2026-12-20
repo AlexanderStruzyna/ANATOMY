@@ -10,7 +10,7 @@
 'use strict';
 const W = 600, H = 340, TAU = Math.PI * 2;
 let TX = {};
-import('./tx.js?v=180').then(m => { TX = m.TX || {}; }).catch(() => {});
+import('./tx.js?v=214').then(m => { TX = m.TX || {}; }).catch(() => {});
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -46,19 +46,19 @@ const CAT_TXT = {
 // ---------------- mechanism and downstream text ----------------
 const MECH = {
   sten:'Plaque builds up under the inner lining (intima): LDL cholesterol enters the wall, macrophages swallow it and become foam cells, and smooth muscle cells lay a fibrous cap over a soft lipid core. Flow at rest falls only once the diameter is narrowed by about 70% (a critical stenosis). Blood speeds up through the narrowing and tumbles just after it, which you hear as a bruit.',
-  occl:'The artery is blocked completely. A sudden block (an embolus from the heart or a clot on a ruptured plaque) has no collateral vessels ready, so the tissue beyond becomes ischaemic within minutes to hours. A slow block on top of old narrowing has had time to grow collaterals around it, so symptoms are milder.',
+  occl:'The artery is blocked completely. A sudden block (an embolus from the heart or a clot on a ruptured plaque) has no collateral vessels ready, so the tissue beyond becomes ischemic within minutes to hours. A slow block on top of old narrowing has had time to grow collaterals around it, so symptoms are milder.',
   clotV:'A venous clot starts in the slow eddy behind a valve cusp. Virchow\'s triad drives it: stasis, injury to the vein wall, and blood that clots too easily. Fibrin traps red cells into a red clot that grows along the vein toward the heart; its loose tail can break off as an embolus.',
   aneur:'The wall loses elastin and collagen (inflammation, enzymes called matrix metalloproteinases, smoking, genetics) and balloons out. By Laplace\'s law wall tension equals pressure times radius, so the bigger it gets the faster it grows. Slow, swirling blood lays down layered (laminated) clot on the inside of the sac.',
   dissect:'A tear in the intima lets blood force its way into the middle layer (media) and split it, making a second channel, the false lumen. The torn inner layer (the flap) separates the true and false lumens. Each heartbeat drives the split further; the false lumen can squeeze the true lumen, cover branch openings or rupture outward.',
   spasm:'The smooth muscle in the media contracts hard and the vessel narrows although the wall is otherwise normal. Triggers include cold, vasopressors, cocaine, ergots, blood breakdown products after a brain bleed, and emotion in Raynaud\'s. Spasm reverses if relieved in time.',
-  bleed:'The wall is breached (trauma, a needle, erosion or rupture) and blood escapes with each heartbeat. Arterial bleeding pulses and is bright red; venous bleeding wells up steadily and is darker. A haematoma forms, and in a closed space it presses on everything around it.',
-  compress:'The vessel itself is normal, but something outside squeezes it: a ligament, muscle, bone, another artery, a tumour or a swollen compartment. The narrowing may appear only in certain positions or with exercise.',
-  rev:'A tight narrowing at the start of a vessel drops the pressure beyond it, so blood is stolen backward from a neighbouring circulation, for example down the vertebral artery from the brain to the arm in subclavian steal.',
+  bleed:'The wall is breached (trauma, a needle, erosion or rupture) and blood escapes with each heartbeat. Arterial bleeding pulses and is bright red; venous bleeding wells up steadily and is darker. A hematoma forms, and in a closed space it presses on everything around it.',
+  compress:'The vessel itself is normal, but something outside squeezes it: a ligament, muscle, bone, another artery, a tumor or a swollen compartment. The narrowing may appear only in certain positions or with exercise.',
+  rev:'A tight narrowing at the start of a vessel drops the pressure beyond it, so blood is stolen backward from a neighboring circulation, for example down the vertebral artery from the brain to the arm in subclavian steal.',
 };
 const DOWN = {
-  isch:'Beyond the block, pressure and flow fall. Cells switch to anaerobic metabolism: lactate builds up, cells swell and, if flow is not restored, nerve and muscle start to die (nerve first, within about 4 to 6 hours of complete ischaemia). Pulses beyond are weak or absent and the Doppler signal turns dampened and monophasic.',
+  isch:'Beyond the block, pressure and flow fall. Cells switch to anaerobic metabolism: lactate builds up, cells swell and, if flow is not restored, nerve and muscle start to die (nerve first, within about 4 to 6 hours of complete ischemia). Pulses beyond are weak or absent and the Doppler signal turns dampened and monophasic.',
   cong:'Blood cannot get out, so pressure in the veins and capillaries rises. Starling forces push fluid out into the tissue: swelling, aching, warmth and dilated surface veins. Arterial pulses stay normal unless the swelling becomes extreme (phlegmasia, compartment syndrome).',
-  aneur:'Most aneurysms are silent until they leak, rupture, throw clot downstream or press on their neighbours. Flow beyond is normal, so pulses are normal or even prominent. The danger rises steeply with size.',
+  aneur:'Most aneurysms are silent until they leak, rupture, throw clot downstream or press on their neighbors. Flow beyond is normal, so pulses are normal or even prominent. The danger rises steeply with size.',
   dissect:'The false lumen can bulge across branch openings (dynamic obstruction) or run into a branch (static obstruction), starving whatever that branch supplies. Pulses and blood pressure can differ between the arms or legs.',
   bleed:'Losing circulating volume drops venous return and stroke volume. The body fights back: the heart speeds up, arterioles clamp down (cold, pale, mottled skin) and the kidneys hold salt and water. Blood pressure falls late, after about 30% of the blood volume is lost.',
   rev:'With exercise the arm\'s muscles dilate and steal even more blood backward from the brain\'s circulation: dizziness, blurred vision or drop attacks while using the arm, with a weak pulse and lower pressure on that side.',
@@ -250,7 +250,7 @@ function drawVessel(o, t, dt) {
     // haematoma outside the wall
     ctx.save(); ctx.fillStyle = 'rgba(110,12,28,.85)'; ctx.beginPath(); ctx.ellipse(hx + 10, VY - R0 - 54, 40 + 130 * g, 18 + 36 * g, 0, 0, TAU); ctx.fill(); ctx.restore();
     if (hole > 0.05) { ctx.save(); ctx.fillStyle = ven ? '#26101e' : '#3a0c14'; ctx.fillRect(hx - 14 * hole, VY - R0 - 40, 28 * hole, 42); ctx.restore(); }
-    if (o.labels) { label(hx + 200, H - 26, ven ? 'Dark blood welling out' : 'Bright blood spurting with each beat', hx + 8, VY - R0 - 8); label(hx - 190, 30, 'Haematoma', hx - 40, VY - R0 - 54); }
+    if (o.labels) { label(hx + 200, H - 26, ven ? 'Dark blood welling out' : 'Bright blood spurting with each beat', hx + 8, VY - R0 - 8); label(hx - 190, 30, 'Hematoma', hx - 40, VY - R0 - 54); }
   }
   // ---- treatment overlays ----
   drawTx({...o, labels:L0}, P, t);
@@ -396,7 +396,7 @@ function drawBed(st, t) {
   ctx.save(); ctx.fillStyle = '#b8323c'; ctx.fillRect(40, 30, 22, 280); ctx.fillStyle = '#4a4ea0'; ctx.fillRect(538, 30, 22, 280); ctx.restore();
   text(51, 326, 'Arteriole', {fs:15, col:'#ffb3b3'}); text(549, 326, 'Venule', {fs:15, col:'#b7b9ff'});
   if (isch) { const lac = lerp(1, 1 + 7 * (1 - q), k); text(300, 22, `Blood arriving: ${Math.round(qq * 100)}%   Lactate ↑ ${lac.toFixed(1)}`, {fs:18, bg:'rgba(6,12,18,.85)', col:qq < 0.5 ? '#ffb347' : '#e8eef5'}); }
-  else text(300, 22, 'Venous pressure ↑: fluid leaks into the tissue (oedema)', {fs:18, bg:'rgba(6,12,18,.85)', col:'#9fd8ff'});
+  else text(300, 22, 'Venous pressure ↑: fluid leaks into the tissue (edema)', {fs:18, bg:'rgba(6,12,18,.85)', col:'#9fd8ff'});
 }
 function drawVolume(st, t) {
   bg('#170a0e', '#050304'); const v0 = st.vit || {}, k = ease(clamp(st.tt / 5));
@@ -533,7 +533,7 @@ function drawTest(st, t) {
   if (ty === 'aneur') { ctx.fillStyle = '#8a8a8a'; ctx.beginPath(); ctx.arc(cx, cy, 70, 0, TAU); ctx.fill(); ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx + 12, cy - 6, 32, 0, TAU); ctx.fill(); ctx.restore(); label(470, 60, 'Mural clot in the sac', cx - 50, cy + 20); label(140, 50, 'Contrast in the lumen', cx + 12, cy - 6); }
   else if (ty === 'dissect') { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, 40, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(170,170,170,1)'; ctx.beginPath(); ctx.arc(cx, cy, 40, Math.PI * 0.95, Math.PI * 2.05); ctx.fill(); ctx.strokeStyle = '#222'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 40, cy + 3); ctx.quadraticCurveTo(cx, cy - 10, cx + 40, cy - 3); ctx.stroke(); ctx.restore(); label(470, 60, 'Intimal flap', cx + 10, cy - 6); label(130, 60, 'False lumen fills late', cx - 10, cy - 24); }
   else if (ty === 'occl' || ty === 'clotV') { ctx.fillStyle = '#6a6a6a'; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.restore(); label(470, 60, 'No contrast: filling defect', cx, cy); }
-  else if (ty === 'bleed') { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.fillStyle = '#7e7e7e'; ctx.beginPath(); ctx.ellipse(cx + 80, cy - 30, 70, 46, 0.2, 0, TAU); ctx.fill(); ctx.fillStyle = `rgba(250,250,250,${0.8 * fill})`; ctx.beginPath(); ctx.ellipse(cx + 50, cy - 18, 14 + 20 * fill, 8 + 6 * fill, 0.4, 0, TAU); ctx.fill(); ctx.restore(); label(480, 60, 'Contrast blush: active bleeding', cx + 52, cy - 18); label(130, 60, 'Haematoma', cx + 90, cy - 50); }
+  else if (ty === 'bleed') { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.fillStyle = '#7e7e7e'; ctx.beginPath(); ctx.ellipse(cx + 80, cy - 30, 70, 46, 0.2, 0, TAU); ctx.fill(); ctx.fillStyle = `rgba(250,250,250,${0.8 * fill})`; ctx.beginPath(); ctx.ellipse(cx + 50, cy - 18, 14 + 20 * fill, 8 + 6 * fill, 0.4, 0, TAU); ctx.fill(); ctx.restore(); label(480, 60, 'Contrast blush: active bleeding', cx + 52, cy - 18); label(130, 60, 'Hematoma', cx + 90, cy - 50); }
   else if (ty === 'sten' || ty === 'compress' || ty === 'spasm') { ctx.fillStyle = '#e6e0c0'; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx + 9, cy - 8, 9, 0, TAU); ctx.fill(); ctx.restore(); label(470, 60, 'Narrowed lumen', cx + 9, cy - 8); }
   else { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.restore(); }
   title('CT angiogram: slice through the ' + vname);
@@ -614,7 +614,7 @@ function css() {
 }
 function makePanel() {
   css(); pan = document.createElement('div'); pan.id = 'vstp'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'Step by step');
-  pan.innerHTML = `<div class="vh"><b class="vt">Step by step</b><button class="vlb" title="Labels in the animation on or off" aria-label="Animation labels">🏷</button><button class="vmn" aria-label="Minimise">–</button><button class="vx" aria-label="Close">✕</button></div>
+  pan.innerHTML = `<div class="vh"><b class="vt">Step by step</b><button class="vlb" title="Labels in the animation on or off" aria-label="Animation labels">🏷</button><button class="vmn" aria-label="Minimize">–</button><button class="vx" aria-label="Close">✕</button></div>
   <div class="vb"><canvas width="600" height="340" title="Tap to replay this step"></canvas><div class="vdots"></div><h3 class="vst"></h3><div class="vtx"></div></div>
   <div class="vc"><button class="vpr">◀ Back</button><button class="vpl" aria-label="Pause">⏸</button><button class="vnx pri">Next ▶</button><label title="The 3D model flies to each step"><input type="checkbox" class="vfo" checked> 3D follows</label><label title="Move to the next step by itself"><input type="checkbox" class="vau"> Auto</label></div><div class="vrz" aria-hidden="true"></div>`;
   document.body.appendChild(pan); cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');
@@ -676,7 +676,7 @@ function frame(now) {
 }
 function compName(c) {
   const s = [c.story, ...(c.find || [])].join(' ');
-  for (const [re, n] of [[/median arcuate/i, 'Median arcuate ligament'], [/superior mesenteric artery|\bSMA\b/i, 'SMA pressing on the vein'], [/right common iliac artery|iliac artery/i, 'Right common iliac artery'], [/gastrocnemius/i, 'Gastrocnemius muscle'], [/cervical rib|first rib|scalene/i, 'Rib and scalene muscle'], [/uterus|pregnan/i, 'Pregnant uterus'], [/tumou?r|mass|cancer|lymphoma/i, 'Tumour'], [/haematoma|hematoma/i, 'Haematoma'], [/compartment/i, 'Swollen compartment']]) if (re.test(s)) return n;
+  for (const [re, n] of [[/median arcuate/i, 'Median arcuate ligament'], [/superior mesenteric artery|\bSMA\b/i, 'SMA pressing on the vein'], [/right common iliac artery|iliac artery/i, 'Right common iliac artery'], [/gastrocnemius/i, 'Gastrocnemius muscle'], [/cervical rib|first rib|scalene/i, 'Rib and scalene muscle'], [/uterus|pregnan/i, 'Pregnant uterus'], [/tumou?r|mass|cancer|lymphoma/i, 'Tumor'], [/hematoma|hematoma/i, 'Hematoma'], [/compartment/i, 'Swollen compartment']]) if (re.test(s)) return n;
   return 'Structure pressing on it';
 }
 function open(c) {

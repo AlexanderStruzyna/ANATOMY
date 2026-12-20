@@ -33,7 +33,7 @@ export const SCEN4 = [
   {label:'MR SOPA, then compressions 3:1 with 100% oxygen', set:{rhythm:'sbrady', hr:58, vit:{hr:58, sbp:44, dbp:26, spo2:70, ci:1.4, svo2:38, rr:30}}, note:'Corrective steps first, then compressions with a secured airway. Pause to count the heart rate every 60 seconds, using the ECG leads rather than palpation.'},
   {label:'Epinephrine 0.02 mg/kg through an umbilical venous line', set:{rhythm:'stach', hr:150, vit:{hr:150, sbp:62, dbp:36, spo2:88, ci:2.6, svo2:58, rr:44}}, note:'Heart rate over 100 and rising saturations: stop compressions, keep ventilating, and move to the neonatal unit for cooling assessment and glucose monitoring.'}]},
 
-{id:'burnshock', g:'Shock and haemodynamics', title:'Burn shock: 45% burn, 6 hours in', rhythm:'stach', hr:132, lead:'II',
+{id:'burnshock', g:'Shock and hemodynamics', title:'Burn shock: 45% burn, 6 hours in', rhythm:'stach', hr:132, lead:'II',
  vit:V({hr:132, sbp:92, dbp:58, spo2:97, cvp:3, pas:18, pad:7, paop:6, ci:1.9, svo2:52, rr:26}), view:'front',
  sum:'A 48-year-old man with a 45% flame burn is 6 hours out from the injury. He weighs 85 kg. He has had 2 liters of fluid so far, less than half of what the formula calls for. He is cold, tachycardic and oliguric, and his lactate is rising.',
  find:['Burn shock is hypovolemic AND distributive: plasma leaks out of burned and unburned capillaries for 24 to 48 hours, and inflammatory mediators depress the myocardium for the first 24 hours',

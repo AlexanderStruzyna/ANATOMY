@@ -20,7 +20,7 @@ window.EXAMX_PICS = [["img/rad/mca.jpg","Hyperdense right MCA sign: fresh clot m
 ["img/rad/colloid.jpg","Colloid cyst at the foramen of Monro (arrow): hyperdense on CT, blocking CSF outflow from both lateral ventricles.","Alghamdi AM et al., Cureus 2024, CC BY"],
 ["img/rad/pres.jpg","PRES: bright FLAIR signal in the parieto-occipital white matter on both sides (vasogenic edema).","Griškaitė P et al., Acta medica Lituanic 2025, CC BY"],
 ["img/rad/ods.jpg","Osmotic demyelination (central pontine myelinolysis): bright central pons on DWI and the trident shape on T2.","Koul P et al., Diagnostics (Basel, Switzerland) 2023, CC BY"],
-["img/rad/gbm.jpg","Glioblastoma: an irregular ring-enhancing frontal mass with a necrotic centre and surrounding edema.","Richard SA et al., Neurology international 2018, CC BY"],
+["img/rad/gbm.jpg","Glioblastoma: an irregular ring-enhancing frontal mass with a necrotic center and surrounding edema.","Richard SA et al., Neurology international 2018, CC BY"],
 ["img/rad/meningioma.jpg","Meningioma: a homogeneously enhancing, dural-based extra-axial mass.","Hong CS et al., Case reports in radiology 2014, CC BY"],
 ["img/rad/dissect.jpg","Internal carotid dissection: a thin intimal flap and an eccentric false lumen narrowing the true lumen.","Bhavsar D et al., Cureus 2024, CC BY"],
 ["img/rad/skullfx.jpg","Depressed skull fracture (45 mm wide, 6 mm deep) on axial CT, bone window and 3D reconstruction.","Yu SH et al., Journal of trauma and injury 2025, CC BY-NC"],
@@ -30,5 +30,5 @@ window.EXAMX_PICS = [["img/rad/mca.jpg","Hyperdense right MCA sign: fresh clot m
 ["img/rad/lmca_dwiadc.jpg","Left MCA infarct: DWI bright and ADC dark at the basal ganglia and higher levels (restricted diffusion), with later follow-up below.","Darwish EAF et al., Insights into imaging 2020, CC BY"],
 ["img/rad/rmca_dwiadc.jpg","Right MCA infarct: DWI and ADC with the 10 ASPECTS zones marked (caudate, lentiform, internal capsule, insula, M1 to M6).","Darwish EAF et al., Insights into imaging 2020, CC BY"],
 ["img/rad/rmca_dwi.jpg","Right MCA stroke before and after timely thrombolysis: a small DWI-bright area in the right posterior putamen with a larger perfusion deficit (penumbra), and restored perfusion afterward.","Ravula S et al., Cureus 2023, CC BY"],
-["img/rad/tcd_norm.jpg","Normal transcranial Doppler of the right MCA: colour Doppler above, spectral waveform below (mean about 100 cm/s here, PI 1.35).","Naqvi J et al., International journal of vascular medicine 2013, CC BY"],
+["img/rad/tcd_norm.jpg","Normal transcranial Doppler of the right MCA: color Doppler above, spectral waveform below (mean about 100 cm/s here, PI 1.35).","Naqvi J et al., International journal of vascular medicine 2013, CC BY"],
 ["img/rad/tcd_spasm.jpg","Severe vasospasm after SAH: right MCA peak systolic velocity 411 cm/s and mean 238 cm/s on transcranial Doppler.","Naqvi J et al., International journal of vascular medicine 2013, CC BY"]];

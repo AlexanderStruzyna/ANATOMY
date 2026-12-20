@@ -2,7 +2,7 @@
 export const IMG = {
 "joint-effusion": {
 "src": "img/joint-effusion.jpg",
-"d": "Side X-ray of a knee with an effusion: the fluid-filled pouch above the kneecap shows as a grey bulge (arrows).",
+"d": "Side X-ray of a knee with an effusion: the fluid-filled pouch above the kneecap shows as a gray bulge (arrows).",
 "a": "Mikael Häggström",
 "l": "CC0",
 "u": "https://commons.wikimedia.org/wiki/File:Knee_effusion,_annotated.jpg",
@@ -123,7 +123,7 @@ export const IMG = {
 },
 "bone-tumor": {
 "src": "img/bone-tumor.jpg",
-"d": "X-ray of an osteosarcoma of the tibia: destroyed bone with new tumour bone growing out from it.",
+"d": "X-ray of an osteosarcoma of the tibia: destroyed bone with new tumor bone growing out from it.",
 "a": "Yousef Samir",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Osteosarcoma_of_the_tibia.png",
@@ -215,7 +215,7 @@ export const IMG = {
 },
 "muscle-normal": {
 "src": "img/muscle-normal.jpg",
-"d": "Inside one skeletal muscle fibre: bundles of myofibrils wrapped in the cell membrane, with the tubules that trigger contraction.",
+"d": "Inside one skeletal muscle fiber: bundles of myofibrils wrapped in the cell membrane, with the tubules that trigger contraction.",
 "a": "BruceBlaus. When using this image in external sources it can be cited as:  Blaus",
 "l": "CC BY 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Blausen_0801_SkeletalMuscle.png"
@@ -242,7 +242,7 @@ export const IMG = {
 },
 "muscle-atrophy": {
 "src": "img/muscle-atrophy.jpg",
-"d": "Muscle atrophy: fibres shrink and the muscle loses bulk when it is not used or loses its nerve supply.",
+"d": "Muscle atrophy: fibers shrink and the muscle loses bulk when it is not used or loses its nerve supply.",
 "a": "Nephron",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Denervation_atrophy_-_atp94_-_intermed_mag.jpg",
@@ -250,7 +250,7 @@ export const IMG = {
 },
 "muscle-inflame": {
 "src": "img/muscle-inflame.jpg",
-"d": "Microscope view of inflamed muscle: inflammatory cells spread between the muscle fibres.",
+"d": "Microscope view of inflamed muscle: inflammatory cells spread between the muscle fibers.",
 "a": "Jensflorian",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Proliferative_myositis_(HE).jpg",
@@ -268,7 +268,7 @@ export const IMG = {
 },
 "collagen-tendon": {
 "src": "img/collagen-tendon.jpg",
-"d": "How a tendon is built: collagen molecules form fibrils, fibres and bundles (fascicles) wrapped in sheaths.",
+"d": "How a tendon is built: collagen molecules form fibrils, fibers and bundles (fascicles) wrapped in sheaths.",
 "a": "Blumpkin999",
 "l": "CC0",
 "u": "https://commons.wikimedia.org/wiki/File:Tendon_hierarchy_and_organization.png",
@@ -276,7 +276,7 @@ export const IMG = {
 },
 "nerve": {
 "src": "img/nerve.jpg",
-"d": "Microscope cross-section of a peripheral nerve: bundles (fascicles) of nerve fibres wrapped in connective tissue.",
+"d": "Microscope cross-section of a peripheral nerve: bundles (fascicles) of nerve fibers wrapped in connective tissue.",
 "a": "Unknown",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Peripheral_nerve,_cross_section.jpg",
@@ -318,7 +318,7 @@ export const IMG = {
 },
 "spine-disc": {
 "src": "img/spine-disc.jpg",
-"d": "Herniated lumbar disc: the soft disc centre bulges backward and pinches a nerve root, causing back and leg pain.",
+"d": "Herniated lumbar disc: the soft disc center bulges backward and pinches a nerve root, causing back and leg pain.",
 "a": "BruceBlaus. When using this image in external sources it can be cited as:  Blaus",
 "l": "CC BY 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Blausen_0484_HerniatedLumbarDisc.png",
@@ -338,14 +338,14 @@ export const IMG = {
 },
 "collagen-ligament": {
 "src": "img/collagen-ligament.jpg",
-"d": "Microscope view of dense regular connective tissue, the tissue of ligaments and tendons: parallel wavy collagen fibres with flat fibroblast cells between them.",
+"d": "Microscope view of dense regular connective tissue, the tissue of ligaments and tendons: parallel wavy collagen fibers with flat fibroblast cells between them.",
 "a": "Echinaceapallida",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Dense_regular1.jpg"
 },
 "joint-crystal": {
 "src": "img/joint-crystal.jpg",
-"d": "Joint fluid under a polarising microscope: needle-shaped urate crystals, the cause of gout.",
+"d": "Joint fluid under a polarizing microscope: needle-shaped urate crystals, the cause of gout.",
 "a": "Ed Uthman from Houston, TX, USA",
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Gout_-_monosodium_urate_crystals_in_joint_fluid_(1).jpg",

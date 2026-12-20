@@ -1,6 +1,6 @@
 // Drawn overlays on the real heart: conduction system, devices (PA catheter, pacing lead, central line, IABP, Impella, TAVR),
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
-import {THREE, S, U, addPart, get, project} from './core.js?v=206';
+import {THREE, S, U, addPart, get, project} from './core.js?v=214';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -50,7 +50,7 @@ export function build() {
     if (p.sphere) mesh.position.copy(p.sphere);
     mesh.renderOrder = 8; cond.add(mesh);
   }
-  const nm = {sa:'Sinoatrial (SA) node', atr:'Internodal pathways / Bachmann bundle', avn:'Atrioventricular (AV) node', his:'Bundle of His', bb:'Bundle branches', purk:'Purkinje fibres'};
+  const nm = {sa:'Sinoatrial (SA) node', atr:'Internodal pathways / Bachmann bundle', avn:'Atrioventricular (AV) node', his:'Bundle of His', bb:'Bundle branches', purk:'Purkinje fibers'};
   cond.traverse(o => { if (o.isMesh) o.userData = {id:'COND-' + o.material.userData.k, name:nm[o.material.userData.k] + ' (drawn)', cat:'cond'}; });
   X.cond = cond;
   // the SA and AV nodes as their own parts, always on and tappable (the full conduction system stays a separate layer).

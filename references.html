@@ -39,13 +39,13 @@ mark{background:#4a3f12;color:#fff2c4;border-radius:3px}
 <body>
 <header>
  <div class="hrow"><a class="home" href="./" aria-label="Back to home">🏠 Home</a><h1>References and credits</h1></div>
- <input id="q" type="search" placeholder="Search all references, authors, journals, licences or images" aria-label="Search references">
- <nav class="jump" aria-label="Sections"><a href="#about">About</a><a href="#models">3D models</a><a href="#software">Software and fonts</a><a href="#lit">Guidelines and literature</a><a href="#cases">Case sources</a><a href="#images">Image credits</a><a href="#licences">Licences</a><a href="disclaimer.html">Disclaimer</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+ <input id="q" type="search" placeholder="Search all references, authors, journals, licenses or images" aria-label="Search references">
+ <nav class="jump" aria-label="Sections"><a href="#about">About</a><a href="#models">3D models</a><a href="#software">Software and fonts</a><a href="#lit">Guidelines and literature</a><a href="#cases">Case sources</a><a href="#images">Image credits</a><a href="#licences">Licenses</a><a href="disclaimer.html">Disclaimer</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
 </header>
 <main>
 <section id="about" data-s>
  <h2>About</h2>
- <p>These are all the sources used by every simulator in this app, in one place: 3D anatomy models, software, clinical guidelines and literature, and every clinical image with its author, source and licence. Each image is also credited where it appears in a simulator.</p>
+ <p>These are all the sources used by every simulator in this app, in one place: 3D anatomy models, software, clinical guidelines and literature, and every clinical image with its author, source and license. Each image is also credited where it appears in a simulator.</p>
  <p class="small">Educational models for study only, not for clinical decisions. Doses and thresholds are typical adult teaching values; always follow current guidelines and local protocols. Anatomy, physiology and disease changes are simplified models; where a simulator draws structures that its source models lack, it says so in its own About section.</p>
  <p class="small" id="stats"></p>
 </section>
@@ -53,7 +53,7 @@ mark{background:#4a3f12;color:#fff2c4;border-radius:3px}
 <section id="models" data-s>
  <h2>3D anatomy models</h2>
  <ul class="refs">
-  <li><b>BodyParts3D</b>, © The Database Center for Life Science (DBCLS), licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K. BodyParts3D: 3D structure database for anatomical concepts. <i>Nucleic Acids Res</i> 2009;37(Database issue):D782-5. <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">lifesciencedb.jp/bp3d</a>. Used in the heart, lungs, vascular, nervous system, musculoskeletal, digestive, endocrine, kidney and urinary, and reproductive simulators. Meshes were decimated, re-centred, recoloured and packed for the web; these adapted meshes are shared under the same licence.</li>
+  <li><b>BodyParts3D</b>, © The Database Center for Life Science (DBCLS), licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K. BodyParts3D: 3D structure database for anatomical concepts. <i>Nucleic Acids Res</i> 2009;37(Database issue):D782-5. <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">lifesciencedb.jp/bp3d</a>. Used in the heart, lungs, vascular, nervous system, musculoskeletal, digestive, endocrine, kidney and urinary, and reproductive simulators. Meshes were decimated, re-centered, recolored and packed for the web; these adapted meshes are shared under the same license.</li>
   <li><b>"Brain AS.stl"</b> by Agnieszka Starostecka, <a href="https://commons.wikimedia.org/wiki/File:Brain_AS.stl" target="_blank" rel="noopener">Wikimedia Commons</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Brain, cerebellum and brainstem surfaces in the brain simulator (simplified for the web).</li>
   <li>All other structures (for example vessels in the brain and limbs, nerves, the thyroid and parathyroids, female reproductive organs, the fetus, devices, clots and disease changes) were drawn for this app from standard anatomy and are approximate.</li>
  </ul>
@@ -83,17 +83,17 @@ mark{background:#4a3f12;color:#fff2c4;border-radius:3px}
 
 <section id="images" data-s>
  <h2>Image credits</h2>
- <p class="small">Every clinical image, X-ray, CT, MRI, ultrasound, endoscopy, histology and illustration in the app, grouped by simulator. Images are from open-access articles in PubMed Central (found through NLM Open-i), Wikimedia Commons and NLM MedPix, used under the licence shown. Many were cropped or resized for display. Tap a source link to see the original.</p>
+ <p class="small">Every clinical image, X-ray, CT, MRI, ultrasound, endoscopy, histology and illustration in the app, grouped by simulator. Images are from open-access articles in PubMed Central (found through NLM Open-i), Wikimedia Commons and NLM MedPix, used under the license shown. Many were cropped or resized for display. Tap a source link to see the original.</p>
  <div id="imgbox"></div>
 </section>
 
 <section id="licences" data-s>
- <h2>Licences</h2>
- <p class="small">Licences that apply to the images above, with the number of images under each. Follow each link for the full legal text.</p>
+ <h2>Licenses</h2>
+ <p class="small">Licenses that apply to the images above, with the number of images under each. Follow each link for the full legal text.</p>
  <div id="licbox"></div>
 </section>
 </main>
-<script src="smartfind.js?v=7"></script><script src="references.js?v=3"></script>
+<script src="smartfind.js?v=214"></script><script src="references.js?v=214"></script>
 <script>
 (() => {
 const R = window.REFS || {img: [], lit: [], sims: {}};
@@ -127,14 +127,14 @@ const LIT = {
   'Trials: ARDS Network ARMA (NEJM 2000); PROSEVA (Guérin C, NEJM 2013); ROSE (NHLBI PETAL Network, NEJM 2019); ART (Cavalcanti AB, JAMA 2017); EOLIA (Combes A, NEJM 2018); FACTT (Wiedemann HP, NEJM 2006); RECOVERY dexamethasone (Horby P, NEJM 2021); ABC trial (Girard TD, Lancet 2008).',
   'Global Initiative for Chronic Obstructive Lung Disease (GOLD) 2024 report. Global Initiative for Asthma (GINA) 2024 report.',
   'BTS/ICS guideline for the ventilatory management of acute hypercapnic respiratory failure in adults (Davidson AC, Thorax 2016). BTS guideline for pleural disease (Roberts ME, Thorax 2023).',
-  'American College of Surgeons. ATLS Advanced Trauma Life Support, 10th edition (2018). EAST practice management guidelines on haemothorax.',
+  'American College of Surgeons. ATLS Advanced Trauma Life Support, 10th edition (2018). EAST practice management guidelines on hemothorax.',
   'Konstantinides SV et al. 2019 ESC guidelines for acute pulmonary embolism. Eur Heart J 2020;41:543-603.',
   'Metlay JP et al. Diagnosis and treatment of adults with community-acquired pneumonia: ATS/IDSA guideline. Am J Respir Crit Care Med 2019;200:e45-e67.',
   'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.'
  ],
  vascular: [
   'Rutherford RB et al. Recommended standards for reports dealing with lower extremity ischemia (Rutherford classification). J Vasc Surg 1997;26:517-538.',
-  'Wells PS et al. Wells criteria for deep vein thrombosis (NEJM 2003) and pulmonary embolism (Thromb Haemost 2000).',
+  'Wells PS et al. Wells criteria for deep vein thrombosis (NEJM 2003) and pulmonary embolism (Thromb Hemost 2000).',
   'Trials: CRASH-2 (Lancet 2010); PROPPR (Holcomb JB, JAMA 2015).',
   'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.',
   'Scores used in cases: Glasgow Coma Scale, NIH Stroke Scale, CHA2DS2-VASc.'
@@ -164,7 +164,7 @@ const LIT = {
   'Funder JW et al. The management of primary aldosteronism: Endocrine Society guideline. J Clin Endocrinol Metab 2016;101:1889-1916.',
   'Fassnacht M et al. European Society of Endocrinology clinical practice guidelines on the management of adrenal incidentalomas. Eur J Endocrinol 2023;189:G1-G42.',
   'Ross DS et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid 2016;26:1343-1421.',
-  'Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014;170:G1-47.',
+  'Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatremia. Eur J Endocrinol 2014;170:G1-47.',
   'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.',
   'Textbooks: Boron WF, Boulpaep EL. Medical Physiology. Hall JE. Guyton and Hall Textbook of Medical Physiology. Melmed S et al. Williams Textbook of Endocrinology.'
  ],
@@ -179,7 +179,7 @@ const LIT = {
   'Workowski KA et al. Sexually transmitted infections treatment guidelines, 2021. CDC. MMWR Recomm Rep 2021;70(4):1-187.',
   'American Heart Association guidance on cardiac arrest in pregnancy: Jeejeebhoy FM et al., scientific statement, Circulation 2015, and its maternal arrest recommendations in the 2020 guidelines and 2023 statement.',
   'AUA and EAU urology guidelines.',
-  'WOMAN Trial Collaborators. Tranexamic acid for postpartum haemorrhage. Lancet 2017;389:2105-2116.',
+  'WOMAN Trial Collaborators. Tranexamic acid for postpartum hemorrhage. Lancet 2017;389:2105-2116.',
   'World Health Organization guidance on female genital mutilation.',
   'Hembree WC et al. Endocrine treatment of gender-dysphoric/gender-incongruent persons: Endocrine Society guideline. J Clin Endocrinol Metab 2017;102:3869-3903. Coleman E et al. WPATH Standards of Care, version 8. Int J Transgend Health 2022.',
   'CDC U.S. Medical Eligibility Criteria (US MEC) and Selected Practice Recommendations (US SPR) for contraceptive use.',
@@ -189,17 +189,17 @@ const LIT = {
   'NIH National Library of Medicine. MedlinePlus Lab Tests (medlineplus.gov/lab-tests) and StatPearls (NCBI Bookshelf) chapters on each laboratory test, used for reference ranges, causes and interpretation.',
   'Berend K, de Vries AP, Gans RO. Physiological approach to assessment of acid-base disturbances. N Engl J Med 2014;371:1434-1445. Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. Clin J Am Soc Nephrol 2007;2:162-174.',
   'Umpierrez GE et al. Hyperglycemic crises in adults with diabetes: a consensus report. Diabetes Care 2024;47:1257-1275.',
-  'Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014;170:G1-47. Palmer BF, Clegg DJ. Physiology and pathophysiology of potassium homeostasis (and KDIGO controversies conference on potassium, Kidney Int 2020;97:42-61).',
+  'Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatremia. Eur J Endocrinol 2014;170:G1-47. Palmer BF, Clegg DJ. Physiology and pathophysiology of potassium homeostasis (and KDIGO controversies conference on potassium, Kidney Int 2020;97:42-61).',
   'Kidney Disease: Improving Global Outcomes (KDIGO). Clinical practice guideline for acute kidney injury. Kidney Int Suppl 2012;2:1-138.',
   'Kim WR et al. Hyponatremia and mortality among patients on the liver-transplant waiting list (MELD-Na). N Engl J Med 2008;359:1018-1026.',
   'Carson JL et al. Red blood cell transfusion: 2023 AABB international guidelines. JAMA 2023;330:1892-1902. NHSN/CDC Hemovigilance Module surveillance definitions for transfusion reactions.',
-  'Taylor FB et al. ISTH scoring system for overt disseminated intravascular coagulation. Thromb Haemost 2001;86:1327-1330.',
-  'Zheng XL et al. ISTH guidelines for the diagnosis and treatment of thrombotic thrombocytopenic purpura. J Thromb Haemost 2020;18:2486-2495.',
+  'Taylor FB et al. ISTH scoring system for overt disseminated intravascular coagulation. Thromb Hemost 2001;86:1327-1330.',
+  'Zheng XL et al. ISTH guidelines for the diagnosis and treatment of thrombotic thrombocytopenic purpura. J Thromb Hemost 2020;18:2486-2495.',
   'Neunert C et al. American Society of Hematology 2019 guidelines for immune thrombocytopenia. Blood Adv 2019;3:3829-3866. Cuker A et al. ASH 2018 guidelines on heparin-induced thrombocytopenia. Blood Adv 2018;2:3360-3392.',
-  'Cairo MS, Bishop M. Tumour lysis syndrome: new therapeutic strategies and classification. Br J Haematol 2004;127:3-11.',
+  'Cairo MS, Bishop M. Tumor lysis syndrome: new therapeutic strategies and classification. Br J Hematol 2004;127:3-11.',
   'Freifeld AG et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: IDSA 2010 update. Clin Infect Dis 2011;52:e56-e93.',
   'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.',
-  'Textbooks: Hoffbrand AV, Moss PAH. Hoffbrand\'s Essential Haematology. Bain BJ. Blood Cells: A Practical Guide.'
+  'Textbooks: Hoffbrand AV, Moss PAH. Hoffbrand\'s Essential Hematology. Bain BJ. Blood Cells: A Practical Guide.'
  ]
 };
 const ORDER = Object.keys(R.sims);
@@ -227,7 +227,7 @@ document.getElementById('imgbox').innerHTML = ORDER.filter(s => imgs[s]).map(s =
 const cnt = {}; for (const r of R.img) cnt[r[5]] = (cnt[r[5]] || 0) + 1;
 const NAMES = {'CC0': 'Creative Commons CC0 1.0 (public domain dedication)', 'Public domain': 'Public domain (including US federal government works)', 'GFDL': 'GNU Free Documentation License', 'MedPix (NLM)': 'NLM MedPix teaching image (terms on the MedPix site)'};
 const full = l => NAMES[l] || l.replace(/^CC BY/, 'Creative Commons Attribution').replace('-NC', ' NonCommercial').replace('-SA', ' ShareAlike').replace('-ND', ' NoDerivatives') + (/\d/.test(l) ? '' : ' (version as stated on the source page)');
-document.getElementById('licbox').innerHTML = `<table><tr><th>Licence</th><th>Images</th></tr>${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<tr class="it"><td>${link(licUrl(l), esc(full(l)))} <span class="lic ${licCls(l)}">${esc(l)}</span></td><td>${n}</td></tr>`).join('')}<tr class="it"><td>${link('https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en', 'Creative Commons Attribution-ShareAlike 2.1 Japan')} (BodyParts3D 3D models)</td><td>-</td></tr><tr class="it"><td>${link('https://opensource.org/license/mit', 'MIT License')} (three.js, meshoptimizer)</td><td>-</td></tr><tr class="it"><td>${link('https://openfontlicense.org', 'SIL Open Font License 1.1')} (Source Sans 3)</td><td>-</td></tr></table>`;
+document.getElementById('licbox').innerHTML = `<table><tr><th>License</th><th>Images</th></tr>${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<tr class="it"><td>${link(licUrl(l), esc(full(l)))} <span class="lic ${licCls(l)}">${esc(l)}</span></td><td>${n}</td></tr>`).join('')}<tr class="it"><td>${link('https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en', 'Creative Commons Attribution-ShareAlike 2.1 Japan')} (BodyParts3D 3D models)</td><td>-</td></tr><tr class="it"><td>${link('https://opensource.org/license/mit', 'MIT License')} (three.js, meshoptimizer)</td><td>-</td></tr><tr class="it"><td>${link('https://openfontlicense.org', 'SIL Open Font License 1.1')} (Source Sans 3)</td><td>-</td></tr></table>`;
 document.getElementById('stats').textContent = `${R.img.length} images, ${Object.values(LIT).reduce((a, b) => a + b.length, 0)} guideline and literature entries, and ${R.lit.length} case source lists across ${ORDER.length} simulators.`;
 // search: filters every item, opens matching groups
 const q = document.getElementById('q');

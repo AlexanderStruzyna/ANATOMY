@@ -1,8 +1,8 @@
 // Animated physical exam tests. Each test moves real bones around a joint pivot (the drawn ligaments, nerves and
 // vessels stretch with them) and can be played as a normal or a positive result, with a card explaining how to do
 // the test and what a positive result means. Movements are simplified teaching animations.
-import * as C from './core.js?v=210';
-import * as FX from './fx.js?v=210';
+import * as C from './core.js?v=214';
+import * as FX from './fx.js?v=214';
 const {THREE, S} = C;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const $ = s => document.querySelector(s);
@@ -41,7 +41,7 @@ function local(J, pv, side) {
 const K = (t, pose, cap) => ({t, pose, cap});
 export const TESTS = [
   {id:'lachman', n:'Lachman test (ACL)', region:'knee', dir:'right', joints:['knee'], lig:['ACL'], amt:[0.25, 1.0],
-    how:'Patient supine, knee bent 20 to 30 degrees. Stabilise the thigh with one hand and pull the top of the tibia forward with the other.',
+    how:'Patient supine, knee bent 20 to 30 degrees. Stabilize the thigh with one hand and pull the top of the tibia forward with the other.',
     neg:'The tibia moves forward 2 to 3 mm and stops with a firm end point: the ACL is intact.',
     pos:'The tibia slides further forward than the other side (often more than 5 mm) with a soft, mushy end point: ACL tear.',
     acc:'The most accurate bedside test for an ACL tear (sensitivity about 85 percent, specificity about 94 percent). Easier than the drawer test in an acutely swollen knee.',
@@ -50,7 +50,7 @@ export const TESTS = [
     how:'Patient supine, hip bent 45 degrees and knee 90 degrees, foot flat. Sit on the foot, hold the top of the tibia with both hands and pull it forward.',
     neg:'Little forward movement with a firm stop: ACL intact.', pos:'The tibia pulls forward like a drawer, more than the other knee: ACL tear.',
     acc:'Less sensitive than Lachman, especially when the knee is acutely painful and the hamstrings guard (sensitivity about 50 to 60 percent acutely, specificity over 90 percent).',
-    keys:a => [K(0, {knee:{}}, 'Patient supine'), K(1.4, {knee:{flex:90}}, 'Knee bent to 90 degrees, foot stabilised'), K(2.4, {knee:{flex:90}}, 'Pull the tibia forward'), K(3.6, {knee:{flex:90, t:[0, 0, a]}}, null), K(5.4, {knee:{flex:90, t:[0, 0, a]}}, null), K(6.4, {knee:{flex:90}}, 'Released'), K(7.6, {knee:{}}, null)]},
+    keys:a => [K(0, {knee:{}}, 'Patient supine'), K(1.4, {knee:{flex:90}}, 'Knee bent to 90 degrees, foot stabilized'), K(2.4, {knee:{flex:90}}, 'Pull the tibia forward'), K(3.6, {knee:{flex:90, t:[0, 0, a]}}, null), K(5.4, {knee:{flex:90, t:[0, 0, a]}}, null), K(6.4, {knee:{flex:90}}, 'Released'), K(7.6, {knee:{}}, null)]},
   {id:'postdrawer', n:'Posterior drawer and sag (PCL)', region:'knee', dir:'right', joints:['knee'], lig:['PCL'], amt:[0.25, 1.1],
     how:'Same position as the anterior drawer. First look from the side for a posterior sag of the tibia, then push the tibia backward.',
     neg:'The front of the tibia sits about 1 cm in front of the femoral condyles and barely moves back: PCL intact.', pos:'The tibia sags and pushes backward: PCL tear (often from a dashboard injury).',
@@ -77,7 +77,7 @@ export const TESTS = [
     acc:'Sensitivity about 96 percent and specificity about 93 percent for complete rupture.',
     keys:a => [K(0, {ankle:{flex:10}}, 'Patient prone, feet relaxed'), K(1.2, {ankle:{flex:10}}, 'Squeeze the calf'), K(2.2, {ankle:{flex:10 + 28 * a}}, null), K(3.4, {ankle:{flex:10 + 28 * a}}, null), K(4.4, {ankle:{flex:10}}, 'Released'), K(5.4, {ankle:{flex:10}}, 'Squeeze again'), K(6.4, {ankle:{flex:10 + 28 * a}}, null), K(7.6, {ankle:{flex:10}}, null)]},
   {id:'ankledrawer', n:'Anterior drawer test (ankle, ATFL)', region:'ankle', dir:'right', joints:['ankle'], lig:['ATFL'], amt:[0.25, 0.9],
-    how:'Foot relaxed in slight plantarflexion. Stabilise the lower tibia and pull the heel forward.',
+    how:'Foot relaxed in slight plantarflexion. Stabilize the lower tibia and pull the heel forward.',
     neg:'Slight movement with a firm stop.', pos:'The talus slides forward out of the ankle mortise (often with a dimple in front of the fibula): ATFL tear.',
     acc:'Most accurate 4 to 5 days after injury, when the swelling settles (sensitivity about 96 percent then).',
     keys:a => [K(0, {ankle:{}}, 'Ankle relaxed'), K(1.0, {ankle:{flex:15}}, 'Slight plantarflexion'), K(2.0, {ankle:{flex:15}}, 'Pull the heel forward'), K(3.2, {ankle:{flex:15, t:[0, 0, a]}}, null), K(5.0, {ankle:{flex:15, t:[0, 0, a]}}, null), K(6.0, {ankle:{flex:15}}, 'Released'), K(7.0, {ankle:{}}, null)]},

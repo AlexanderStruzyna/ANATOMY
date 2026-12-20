@@ -251,7 +251,7 @@ export function fracture(t, o) {
   body += BM.labels + ttl(`${P.n}: ${BM.name}`) + (BM.ends[0] ? lab(8, 192, BM.ends[0], 'start', C.mute) : '') + (BM.ends[1] ? lab(312, 192, BM.ends[1], 'end', C.mute) : '');
   const cap = t < 0.05 ? `Healthy ${BM.name.replace(/ \(.*/, '').toLowerCase()}: hard outer cortex${BM.flat || !lbKey(o.bone) ? ' around spongy bone' : ' around a marrow cavity, with spongy bone in the ends'}. Next: ${P.n.toLowerCase()}.`
     : red && t > 0.5 ? `Treatment holds the pieces in line so the bone can heal. ${P.why}`
-    : t < 0.6 ? `${P.why} Blood vessels in the bone tear and a fracture haematoma forms (dark red).`
+    : t < 0.6 ? `${P.why} Blood vessels in the bone tear and a fracture hematoma forms (dark red).`
     : `${P.n}: ${dx || dy || ang ? 'the pieces are displaced, shortened or angled, as in the 3D view.' : 'the pieces stay close together.'} ${P.why}`;
   return {svg:wrap(body, P.n), cap};
 }
@@ -312,8 +312,8 @@ export function bone(t, o) {
     if (k > 0.3) b += `<path d="M138 22 l10 -6 M170 22 l-8 -7" stroke="#d48a6e" stroke-width="3"/>`;
     if (heal && t > 0.5) b += `<path d="M116 24 Q158 -4 200 24 L198 102 Q158 116 118 102 Z" fill="url(#pCallus)" opacity="0.85"/>` + lab(158, 12, 'Callus bridges the gap', 'middle');
     cap = t < 0.05 ? 'Close-up of bone tissue. The cortex is built from osteons, tiny tubes of bone around a blood vessel. Inside is spongy bone and marrow.'
-      : heal && t > 0.5 ? 'Healing: the haematoma becomes soft callus (cartilage and fibrous tissue), then hard woven bone, then remodels over months. Holding the bone still lets this happen.'
-      : 'The crack runs through the cortex and spongy bone. The periosteum tears, vessels bleed, and a haematoma forms. Inflammation starts the healing process within hours.';
+      : heal && t > 0.5 ? 'Healing: the hematoma becomes soft callus (cartilage and fibrous tissue), then hard woven bone, then remodels over months. Holding the bone still lets this happen.'
+      : 'The crack runs through the cortex and spongy bone. The periosteum tears, vessels bleed, and a hematoma forms. Inflammation starts the healing process within hours.';
   } else if (mode === 'osteoporosis') {
     cap = 'Osteoporosis: the struts of spongy bone thin and disconnect, and the cortex gets thinner, so ordinary loads can break the bone.';
   } else if (mode === 'bruise') {
@@ -321,11 +321,11 @@ export function bone(t, o) {
     cap = 'Bone bruise: tiny breaks in the spongy bone struts fill with fluid and blood. It shows on MRI but not on X-ray and can take months to settle.';
   } else if (mode === 'infarct') {
     b += `<path d="${blob(160, 145, 110 * sm(0, 0.8, t) + 1, 48 * sm(0, 0.8, t) + 1, 31)}" fill="#8a8f99" opacity="0.7" style="mix-blend-mode:color"/><path d="${blob(160, 145, 110 * sm(0, 0.8, t) + 1, 48 * sm(0, 0.8, t) + 1, 31)}" fill="#5b6170" opacity="0.45"/>`;
-    cap = 'Bone infarction or avascular necrosis: blood supply is cut off, bone cells and marrow die (grey), and the weakened bone can later collapse.';
+    cap = 'Bone infarction or avascular necrosis: blood supply is cut off, bone cells and marrow die (gray), and the weakened bone can later collapse.';
   } else if (mode === 'tumor') {
     const k = sm(0, 0.9, t); b += `<path d="${blob(160, 120, 90 * k + 1, 70 * k + 1, 41)}" fill="url(#gTum)" opacity="0.92"/>`; for (let i = 0; i < 40 * k; i++) b += `<circle cx="${f1(160 + (rnd(i + 600) - 0.5) * 150 * k)}" cy="${f1(120 + (rnd(i + 640) - 0.5) * 100 * k)}" r="1.4" fill="#4b2d7a" opacity="0.7"/>`;
     for (let i = 0; i < 7; i++) b += `<line x1="${120 + i * 12}" y1="22" x2="${116 + i * 13}" y2="${f1(22 - 16 * k)}" stroke="#d48a6e" stroke-width="1.5"/>`;
-    cap = 'Bone tumour: abnormal tissue (purple) replaces normal bone from the inside, thins the cortex and lifts the periosteum (spiky "sunburst" reaction). Weakened bone can break with little force.';
+    cap = 'Bone tumor: abnormal tissue (purple) replaces normal bone from the inside, thins the cortex and lifts the periosteum (spiky "sunburst" reaction). Weakened bone can break with little force.';
   } else if (mode === 'infection') {
     const k = sm(0, 0.9, t) * (tx.has('abx') || tx.has('drain') ? 0.35 : 1);
     b += `<path d="${blob(160, 145, 84 * k + 1, 40 * k + 1, 51)}" fill="url(#gPus)" opacity="0.9"/>`;
@@ -370,15 +370,15 @@ export function muscle(t, o) {
   if (swell) for (let i = 0; i < 40; i++) b += `<circle cx="${f1(66 + rnd(i + 900) * 250)}" cy="${f1(26 + rnd(i + 940) * 160)}" r="${f1(1.2 + 2 * swell * rnd(i))}" fill="#bfe0ff" opacity="0.75"/>`;
   if (mode === 'inflame' || mode === 'necrosis') for (let i = 0; i < 34 * k; i++) b += `<circle cx="${f1(66 + rnd(i + 960) * 250)}" cy="${f1(26 + rnd(i + 990) * 160)}" r="${f1(1.6 + rnd(i) * 1.2)}" fill="${mode === 'necrosis' ? '#5a2a14' : '#f6f3ea'}" stroke="${mode === 'necrosis' ? 'none' : '#6a5aa0'}" stroke-width="0.6" opacity="0.95"/>`;
   b += lab(36, 198, 'Cut end', 'middle', C.mute);
-  b += ttl(mode === 'swell' ? 'Muscle fibres swelling' : mode === 'atrophy' ? 'Muscle fibres wasting' : mode === 'necrosis' ? 'Muscle fibres breaking down' : mode === 'inflame' ? 'Inflamed muscle and tendon tissue' : 'Muscle fibres');
-  const cap = t < 0.05 ? 'Close-up of muscle: long fibres (cells) packed in bundles. Each fibre is full of sarcomeres, where actin and myosin slide past each other to contract.'
-    : mode === 'tear' ? `${g >= 3 ? 'Grade 3: all fibres tear and the ends pull apart' : g === 2 ? 'Grade 2: about half the fibres tear' : 'Grade 1: a few fibres tear'}, usually where muscle meets tendon. Torn vessels bleed into the gap (bruising). ${tx.size ? 'Treatment lets scar tissue bridge the gap, then rehab rebuilds strength.' : ''}`
-    : mode === 'swell' ? `Fluid leaks out of injured fibres and capillaries (blue drops). Inside a tight fascial compartment the pressure rises until blood cannot get in. ${tx.has('fasciotomy') ? 'Fasciotomy opens the fascia so the swelling can escape.' : ''}`
-    : mode === 'atrophy' ? 'Disuse, nerve damage or critical illness: fibres shrink as muscle proteins are broken down faster than they are made.'
-    : mode === 'necrosis' ? 'Fibres are damaged and die. Their contents (myoglobin, potassium, CK) leak into the blood (brown), which can injure the kidneys and the heart rhythm.'
+  b += ttl(mode === 'swell' ? 'Muscle fibers swelling' : mode === 'atrophy' ? 'Muscle fibers wasting' : mode === 'necrosis' ? 'Muscle fibers breaking down' : mode === 'inflame' ? 'Inflamed muscle and tendon tissue' : 'Muscle fibers');
+  const cap = t < 0.05 ? 'Close-up of muscle: long fibers (cells) packed in bundles. Each fiber is full of sarcomeres, where actin and myosin slide past each other to contract.'
+    : mode === 'tear' ? `${g >= 3 ? 'Grade 3: all fibers tear and the ends pull apart' : g === 2 ? 'Grade 2: about half the fibers tear' : 'Grade 1: a few fibers tear'}, usually where muscle meets tendon. Torn vessels bleed into the gap (bruising). ${tx.size ? 'Treatment lets scar tissue bridge the gap, then rehab rebuilds strength.' : ''}`
+    : mode === 'swell' ? `Fluid leaks out of injured fibers and capillaries (blue drops). Inside a tight fascial compartment the pressure rises until blood cannot get in. ${tx.has('fasciotomy') ? 'Fasciotomy opens the fascia so the swelling can escape.' : ''}`
+    : mode === 'atrophy' ? 'Disuse, nerve damage or critical illness: fibers shrink as muscle proteins are broken down faster than they are made.'
+    : mode === 'necrosis' ? 'Fibers are damaged and die. Their contents (myoglobin, potassium, CK) leak into the blood (brown), which can injure the kidneys and the heart rhythm.'
     : mode === 'contracture' ? 'Sarcomeres lock in a contracted state, generating heat and breaking down muscle.'
     : 'White blood cells (white dots) move in and the tissue becomes red, swollen and painful.';
-  return {svg:wrap(b, 'muscle fibres'), cap};
+  return {svg:wrap(b, 'muscle fibers'), cap};
 }
 
 // ---------- tendon or ligament collagen ----------
@@ -408,11 +408,11 @@ export function collagen(t, o) {
   }
   if (nBreak) b += `<ellipse cx="160" cy="${50 + N * 6}" rx="${f1(20 + 10 * k)}" ry="${f1(30 * k + 6)}" fill="${C.blood}" opacity="0.45"/>`;
   if (fixed && t > 0.3) for (let i = 0; i < 5; i++) b += `<path d="M150 ${60 + i * 22} q10 -8 20 0" stroke="#2347b5" stroke-width="2" fill="none"/>`;
-  b += ttl(isLig ? 'Ligament fibres (bone to bone)' : 'Tendon fibres (muscle to bone)') + lab(17, 186, 'Bone', 'middle', C.mute) + lab(303, 186, isLig ? 'Bone' : 'Muscle', 'middle', C.mute);
-  const cap = t < 0.05 ? `Close-up of ${isLig ? 'ligament' : 'tendon'}: parallel bundles of collagen fibres with a gentle wave (crimp) that straightens first when it is pulled.`
-    : t < 0.4 ? 'The load straightens the crimp. Past this point fibres start to fail.'
+  b += ttl(isLig ? 'Ligament fibers (bone to bone)' : 'Tendon fibers (muscle to bone)') + lab(17, 186, 'Bone', 'middle', C.mute) + lab(303, 186, isLig ? 'Bone' : 'Muscle', 'middle', C.mute);
+  const cap = t < 0.05 ? `Close-up of ${isLig ? 'ligament' : 'tendon'}: parallel bundles of collagen fibers with a gentle wave (crimp) that straightens first when it is pulled.`
+    : t < 0.4 ? 'The load straightens the crimp. Past this point fibers start to fail.'
     : fixed ? `Repair: sutures (blue) or a graft hold the ends together while new collagen grows across. Full strength takes many months.`
-    : `${g >= 3 ? 'Complete rupture: every fibre fails and the ends recoil and curl' : g === 2 ? 'Partial tear: some fibres fail and the rest are stretched, so the joint feels loose but has an end point' : 'Sprain or strain: a few fibres fail, the structure stays intact and stable'}. Bleeding causes swelling and bruising.`;
+    : `${g >= 3 ? 'Complete rupture: every fiber fails and the ends recoil and curl' : g === 2 ? 'Partial tear: some fibers fail and the rest are stretched, so the joint feels loose but has an end point' : 'Sprain or strain: a few fibers fail, the structure stays intact and stable'}. Bleeding causes swelling and bruising.`;
   return {svg:wrap(b, 'collagen'), cap};
 }
 
@@ -465,7 +465,7 @@ export function joint(t, o) {
   const cap = t < 0.05 ? 'Side cut-through of a knee: the femur and tibia are capped with smooth cartilage (blue-white) and cushioned by the menisci. A capsule lined with synovium seals the joint and extends up behind the kneecap as the suprapatellar pouch.'
     : ({dislocation:tx.has('reduce') ? 'Reduction guides the bone end back into place. The torn capsule and ligaments then heal around it.' : 'The bone end is forced out of the joint, tearing the capsule and stretching the vessels and nerves behind the knee.',
       effusion:'The irritated synovium pours out extra fluid. It collects in the pouch above the kneecap, the capsule balloons and the patella floats up off the femur ("ballotable patella"). The knee feels tight and will not fully bend.',
-      blood:'Blood fills the joint within an hour or two of injury (a haemarthrosis), usually from an ACL tear, a fracture into the joint or a patellar dislocation, or in haemophilia.',
+      blood:'Blood fills the joint within an hour or two of injury (a hemarthrosis), usually from an ACL tear, a fracture into the joint or a patellar dislocation, or in hemophilia.',
       pus:'Bacteria multiply in the joint fluid. The lining swells and white-cell enzymes start dissolving cartilage within hours: an emergency needing washout.',
       crystal:'Needle-shaped crystals shed into the fluid and trigger intense inflammation, as in gout (urate) and pseudogout (calcium pyrophosphate).',
       arthritis:'Cartilage thins and cracks, the menisci wear, the bone underneath thickens and bony spurs (osteophytes) grow at the edges, narrowing the joint space.',
@@ -595,11 +595,11 @@ export function spine(t, o) {
   if (tx.has('rods')) { b += `<rect x="226" y="20" width="6" height="160" rx="3" fill="#c9ced6" stroke="#8c939c"/>`; for (const y of [26, 80, 136]) b += `<path d="M229 ${y} L${X0 + 40} ${y + 6}" stroke="#aeb4bd" stroke-width="4" stroke-linecap="round" opacity="0.9"/>`; }
   b += ttl({wedge:'Vertebral compression fracture', burst:'Burst fracture', chance:'Flexion-distraction (Chance) fracture', disc:'Disc herniation', listhesis:'Spondylolisthesis', facet:'Facet dislocation', stenosis:'Spinal stenosis'}[mode] || 'Spine close-up');
   b += lab(100, 196, 'Front: vertebral bodies and discs', 'middle', C.mute) + lab(316, 196, 'Back', 'end', C.mute) + lab(164, 30, 'Nerves', 'middle', '#f0cf5c') + lab(300, 60, 'Spinous process', 'end', C.mute);
-  const cap = t < 0.05 ? 'Side cut through the middle of the lower spine. Vertebral bodies in front carry the load, discs (a tough ring around a gel centre) cushion them, and the nerves run in the fluid-filled canal behind, protected by the arch and spinous process.'
+  const cap = t < 0.05 ? 'Side cut through the middle of the lower spine. Vertebral bodies in front carry the load, discs (a tough ring around a gel center) cushion them, and the nerves run in the fluid-filled canal behind, protected by the arch and spinous process.'
     : ({wedge:fixed ? 'Kyphoplasty: a balloon restores some height and bone cement (white) sets inside the vertebra, easing pain within days.' : 'Bending forward crushes the front of the vertebral body into a wedge, tipping the spine forward. The back wall stays intact, so the nerves are usually safe.',
       burst:'Axial load explodes the whole vertebral body. A fragment of the back wall is driven into the canal and pushes on the nerves.',
       chance:'Flexion over a seatbelt splits the vertebra horizontally from back to front and the back of the spine opens up. Unstable, and often hides bowel injury.',
-      disc:'The gel centre of the disc squeezes through a tear in its outer ring into the canal and presses on the nerves, causing leg pain, numbness or weakness.',
+      disc:'The gel center of the disc squeezes through a tear in its outer ring into the canal and presses on the nerves, causing leg pain, numbness or weakness.',
       listhesis:'A stress fracture in the bony arch (pars) lets the vertebra above slip forward on the one below, narrowing the canal and stretching nerve roots.',
       facet:'The facet joints at the back lock out of place and the upper vertebra jumps forward, narrowing the canal and often injuring the cord.',
       stenosis:'Thickened ligaments (yellow, behind), bulging discs and arthritic joints narrow the canal, crowding the nerves when standing and walking.'})[mode] || '';
@@ -635,13 +635,13 @@ export function physis(t, o) {
     if (fixed) body += `<path d="M206 196 L132 42" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/><path d="M206 196 L132 42" stroke="#8c939c" stroke-width="1" stroke-dasharray="2 2"/>`;
   }
   b += mode === 'scfe' ? `<g transform="translate(30 18) scale(0.8) rotate(-38 160 110)">${body}</g>` : body;
-  b += ttl(mode === 'scfe' ? 'Slipped growth plate of the hip (SCFE)' : mode === 'apophysis' ? 'Tendon pulling on a growth centre' : 'Growth plate fracture (Salter-Harris II)');
+  b += ttl(mode === 'scfe' ? 'Slipped growth plate of the hip (SCFE)' : mode === 'apophysis' ? 'Tendon pulling on a growth center' : 'Growth plate fracture (Salter-Harris II)');
   b += mode === 'scfe' ? lab(40, 70, 'Femoral head', 'start') + lab(300, 190, 'Femoral neck', 'end') + lab(316, 110, 'Growth plate', 'end', '#8fd3e6')
     : mode === 'apophysis' ? lab(312, 24, 'Patellar tendon', 'end') + lab(300, 176, 'Tibial tubercle', 'end') + lab(12, 104, 'Growth plate', 'start', '#8fd3e6')
     : lab(12, 104, 'Growth plate', 'start', '#8fd3e6') + lab(160, 50, 'Epiphysis', 'middle', '#5a4a2a') + lab(160, 192, 'Shaft', 'middle', C.mute) + lab(316, 30, 'Joint cartilage', 'end', '#cfe8ef');
   const cap = t < 0.05 ? 'In children the growth plate (blue) is a disc of cartilage between the bone end (epiphysis) and the shaft. Its cells stack in columns that grow and turn into bone, and it is weaker than the bone or ligaments around it.'
     : mode === 'scfe' ? (fixed ? 'A screw across the growth plate stops the head slipping further, and the plate then fuses.' : 'The femoral head slides off the neck backwards and downwards through the weak growth plate, usually during a growth spurt. Thigh or knee pain and a limp are the clues.')
-    : mode === 'apophysis' ? 'Repeated pulling by a strong tendon irritates the growth centre it attaches to, causing pain and a bump (Osgood-Schlatter at the knee, Sever at the heel).'
+    : mode === 'apophysis' ? 'Repeated pulling by a strong tendon irritates the growth center it attaches to, causing pain and a bump (Osgood-Schlatter at the knee, Sever at the heel).'
     : fixed ? 'The piece is guided back into place and held, usually with a cast, sometimes with smooth wires that cross the growth plate.' : 'The break runs along the growth plate and out through a corner of the shaft (Salter-Harris II, the most common type). Breaks that cross the plate can stop growth or cause angulation.';
   return {svg:wrap(b, 'physis'), cap};
 }
@@ -712,7 +712,7 @@ const AX = {
     if (k > 0.15) b += arrow(282, y + 66, f1(296 + 6 * k), f1(y + 82 + 8 * k), '#ff9a8a');
     b += lab(232, y + 16, 'Spinous process of C7', 'middle') + lab(316, 192, 'Trapezius and rhomboids pull', 'end', '#ff9a8a') + lab(132, 10, 'Spinal cord', 'start', C.nerve) + lab(8, 196, 'Front', 'start', C.mute);
     return {title:"Clay-shoveler's fracture: C7 spinous process", cap0:'Side view of the base of the neck. C7 has the longest spinous process (the bump you feel at the base of the neck); the trapezius and rhomboid muscles attach to it.',
-      cap:'A sudden hard pull of the trapezius and rhomboids (shovelling heavy soil, or a sudden jerk) snaps off the tip of the spinous process. The vertebral body and canal are untouched, so the injury is stable and the nerves are safe. Treated with pain relief and a soft collar for comfort.', b};
+      cap:'A sudden hard pull of the trapezius and rhomboids (shoveling heavy soil, or a sudden jerk) snaps off the tip of the spinous process. The vertebral body and canal are untouched, so the injury is stable and the nerves are safe. Treated with pain relief and a soft collar for comfort.', b};
   },
   _pelvis(k, m) { // front view; the patient's right side is on the left of the picture
     const HIP = 'M142 52 C124 34 84 22 46 34 C30 44 32 70 50 92 C62 106 70 116 72 128 C72 146 80 168 96 180 C112 190 140 184 156 172 L156 152 C146 150 130 146 120 138 C108 128 112 104 142 96Z';
@@ -764,7 +764,7 @@ const AX = {
     const T = {mandible:['Mandible fracture', 'The jaw and skull form a ring, so the jaw usually breaks in two places: here the front (parasymphysis) and the opposite angle. Chewing muscles pull the middle piece down and back, so the teeth no longer meet. Treated by wiring the teeth together or with small plates; a break through a tooth socket is an open fracture and needs antibiotics.'],
       orbital:['Orbital floor (blowout) fracture', 'A blow from something bigger than the eye socket (a fist or ball) raises the pressure inside it and blows out the thin floor into the maxillary sinus. Fat and the inferior rectus muscle can sag through and get trapped (the "teardrop" sign), causing double vision on looking up and a sunken eye. A trapped muscle in a child is an emergency.'],
       lefort:['Le Fort fractures of the mid-face', 'High-energy blows separate the mid-face from the skull along three classic lines. Le Fort I (low): the tooth-bearing upper jaw floats. Le Fort II (pyramid): the upper jaw and nose move as one piece. Le Fort III (high): the whole face separates from the skull. Airway, bleeding and spinal fluid leaking from the nose come first.'],
-      nasal:['Nasal bone fracture', 'A blow from the side breaks the thin nasal bones and pushes them across. Look inside the nose for a septal haematoma (a purple swelling), which must be drained to save the cartilage. Swelling hides the shape, so any straightening is usually done after the swelling settles, within about two weeks.'],
+      nasal:['Nasal bone fracture', 'A blow from the side breaks the thin nasal bones and pushes them across. Look inside the nose for a septal hematoma (a purple swelling), which must be drained to save the cartilage. Swelling hides the shape, so any straightening is usually done after the swelling settles, within about two weeks.'],
       zygoma:['Zygomaticomaxillary complex (tripod) fracture', 'A blow to the cheek breaks the cheekbone free at its connections (beside the eye, below the eye, along the arch and inside the mouth) and pushes it in and down. The cheek flattens, the cheek and upper lip can go numb (infraorbital nerve) and eye movement can be caught. Displaced ones are fixed with small plates.']}[m];
     return {title:T[0], cap0:'The facial skeleton from the front: eye sockets (orbits), nasal bones, cheekbones (zygomas), the upper jaw (maxilla) and the lower jaw (mandible).', cap:T[1], b};
   },
@@ -787,7 +787,7 @@ const AX = {
     b += `<g transform="translate(${dx} ${dy})">${band(arc(segA + 3 * D, segB - 3 * D), 8)}</g>` + crack(zig(...P(segA, 0.92), ...P(segA, 1.08), 3, 1.2), k) + crack(zig(...P(segB, 0.92), ...P(segB, 1.08), 3, 1.2), k) + hema(...P(mid, 0.8).map(Number), 16, 24, k, 4);
     if (k > 0.2) { b += arrow(...P(mid, 1.22).map(Number), ...P(mid, 1.04).map(Number), '#ff9a8a'); for (const a of [300, 30, 90]) b += arrow(...P(a * D, 1.1).map(Number), ...P(a * D, 1.24).map(Number), '#7fc7ae'); }
     b += lab(160, 16, 'Front (breastbone)', 'middle', C.mute) + lab(160, 198, 'Spine', 'middle', C.mute) + lab(316, 196, 'Chest expands', 'end', '#7fc7ae') + lab(4, 196, 'Loose segment sucked in', 'start', '#ff9a8a');
-    return {title:'Flail chest (cross-section of the chest)', cap0:'A slice across the chest seen from below, front at the top: each rib curves from the spine at the back to the breastbone at the front, around the lungs and heart.', cap:'Three or more neighbouring ribs each broken in two places leave a loose segment of chest wall. When the patient breathes in, the rest of the chest expands but the loose segment is sucked inward (paradoxical movement). The bruised lung underneath causes most of the low oxygen, so treatment is strong pain relief (often an epidural or nerve block), oxygen and ventilation if needed; some segments are fixed with plates.', b};
+    return {title:'Flail chest (cross-section of the chest)', cap0:'A slice across the chest seen from below, front at the top: each rib curves from the spine at the back to the breastbone at the front, around the lungs and heart.', cap:'Three or more neighboring ribs each broken in two places leave a loose segment of chest wall. When the patient breathes in, the rest of the chest expands but the loose segment is sucked inward (paradoxical movement). The bruised lung underneath causes most of the low oxygen, so treatment is strong pain relief (often an epidural or nerve block), oxygen and ventilation if needed; some segments are fixed with plates.', b};
   },
   sternum(k) { // side view, front on the left, heart behind
     let b = `<path d="M150 70 C190 50 270 60 290 110 C304 150 270 196 220 198 C176 200 146 170 142 130 C140 104 140 84 150 70Z" fill="url(#gMuscle)" opacity="0.75"/>`;
@@ -816,11 +816,11 @@ export function axial(t, o) {
 }
 
 export const KINDS = {fracture, bone, muscle, collagen, joint, compartment, nerve, spine, physis, axial};
-export const MODE_N = {dislocation:'Dislocation', effusion:'Joint fluid', blood:'Bleeding in joint', pus:'Infected joint', crystal:'Crystals', arthritis:'Cartilage wear', bursa:'Bursa', synovitis:'Joint lining', fracture:'Inside the bone', osteoporosis:'Bone density', bruise:'Bone bruise', infarct:'Dead bone', tumor:'Bone tumour', infection:'Bone infection', tear:'Muscle fibres tearing', swell:'Muscle swelling', atrophy:'Muscle wasting', necrosis:'Muscle breakdown', inflame:'Inflamed tissue', wedge:'Vertebra', burst:'Burst vertebra', chance:'Spine pulled apart', disc:'Disc and nerve root', listhesis:'Slipped vertebra', facet:'Facet dislocation', stenosis:'Narrow canal', scfe:'Growth plate slip', salter:'Growth plate', apophysis:'Growth centre'};
-export const NAMES = {fracture:'Fracture type', bone:'Inside the bone', muscle:'Muscle fibres', collagen:'Tendon or ligament fibres', joint:'Joint close-up', compartment:'Compartment pressure', nerve:'Nerve', spine:'Spine close-up', physis:'Growth plate', axial:'Fracture close-up'};
+export const MODE_N = {dislocation:'Dislocation', effusion:'Joint fluid', blood:'Bleeding in joint', pus:'Infected joint', crystal:'Crystals', arthritis:'Cartilage wear', bursa:'Bursa', synovitis:'Joint lining', fracture:'Inside the bone', osteoporosis:'Bone density', bruise:'Bone bruise', infarct:'Dead bone', tumor:'Bone tumor', infection:'Bone infection', tear:'Muscle fibers tearing', swell:'Muscle swelling', atrophy:'Muscle wasting', necrosis:'Muscle breakdown', inflame:'Inflamed tissue', wedge:'Vertebra', burst:'Burst vertebra', chance:'Spine pulled apart', disc:'Disc and nerve root', listhesis:'Slipped vertebra', facet:'Facet dislocation', stenosis:'Narrow canal', scfe:'Growth plate slip', salter:'Growth plate', apophysis:'Growth center'};
+export const NAMES = {fracture:'Fracture type', bone:'Inside the bone', muscle:'Muscle fibers', collagen:'Tendon or ligament fibers', joint:'Joint close-up', compartment:'Compartment pressure', nerve:'Nerve', spine:'Spine close-up', physis:'Growth plate', axial:'Fracture close-up'};
 
 // Pick the close-ups that explain a scenario
-export const tabName = x => x.k === 'axial' ? 'Fracture close-up' : x.k === 'fracture' ? 'Fracture type' : x.k === 'collagen' ? (x.o.kind === 'ligament' ? 'Ligament fibres' : 'Tendon fibres') : (MODE_N[x.o.mode] || NAMES[x.k]);
+export const tabName = x => x.k === 'axial' ? 'Fracture close-up' : x.k === 'fracture' ? 'Fracture type' : x.k === 'collagen' ? (x.o.kind === 'ligament' ? 'Ligament fibers' : 'Tendon fibers') : (MODE_N[x.o.mode] || NAMES[x.k]);
 export function insetsFor(s) {
   const out = []; const add = (k, o = {}) => { if (!out.some(x => x.k === k && x.o.mode === o.mode)) out.push({k, o}); };
   const fx = s.fx || []; const id = s.id || ''; const txt = (s.t + ' ' + (s.syn || '')).toLowerCase();
@@ -842,7 +842,7 @@ export function insetsFor(s) {
     else if (e.nv) add('nerve');
     else if (e.mark) {
       const m = e.k;
-      if (m === 'effusion') add('joint', {mode:/rheumat|ra-|synov/.test(id + txt) ? 'synovitis' : /haemo|hemo/.test(txt) ? 'blood' : 'effusion'});
+      if (m === 'effusion') add('joint', {mode:/rheumat|ra-|synov/.test(id + txt) ? 'synovitis' : /hemo|hemo/.test(txt) ? 'blood' : 'effusion'});
       else if (m === 'crystal') add('joint', {mode:'crystal'});
       else if (m === 'pus') add(/septic|joint|arthritis/.test(txt) ? 'joint' : 'bone', /septic|joint|arthritis/.test(txt) ? {mode:'pus'} : {mode:'infection'});
       else if (m === 'bursa') add('joint', {mode:'bursa'});
@@ -865,18 +865,18 @@ export function insetsFor(s) {
 export function insetKey(k, o = {}) {
   const m = o.mode || ''; const tx = o.tx || new Set(); const out = [];
   const A = (...x) => out.push(...x);
-  const BONE = ['#f3e8cc', 'Compact bone (cortex)'], SPONGY = ['#e8d9b4', 'Spongy bone'], MAR = ['#a8402f', 'Red marrow'], YMAR = ['#d29454', 'Yellow (fatty) marrow'], CART = ['#bfe0ea', 'Cartilage'], BLOOD = [C.blood, 'Blood or haematoma'];
+  const BONE = ['#f3e8cc', 'Compact bone (cortex)'], SPONGY = ['#e8d9b4', 'Spongy bone'], MAR = ['#a8402f', 'Red marrow'], YMAR = ['#d29454', 'Yellow (fatty) marrow'], CART = ['#bfe0ea', 'Cartilage'], BLOOD = [C.blood, 'Blood or hematoma'];
   if (k === 'fracture') { A(BONE, SPONGY, YMAR, BLOOD); if (['plate', 'nail', 'screws', 'kwire', 'exfix'].some(x => tx.has(x))) A(['#c9ced6', 'Metal implant']); if (tx.has('cast')) A(['#4d86d1', 'Cast']); if (tx.has('splint')) A(['#e9e2d2', 'Splint']); }
   else if (k === 'bone') { A(BONE, SPONGY, MAR, ['#e3a08a', 'Periosteum (outer lining)']);
-    if (m === 'bruise') A(BLOOD); if (m === 'infarct') A([C.dead, 'Dead bone']); if (m === 'tumor') A([C.tumor, 'Tumour']); if (m === 'infection') A([C.pus, 'Pus'], BLOOD); if (m === 'fracture') A([C.callus, 'Healing callus']); }
-  else if (k === 'muscle') { A(['#c24a3e', 'Muscle fibres'], ['#f7ecd3', 'Connective tissue sheath'], [C.art, 'Capillaries'], ['#5a2a7a', 'Nuclei']);
-    if (m === 'tear') A(BLOOD); if (m === 'swell') A(['#6aa6d6', 'Leaked fluid (oedema)']); if (m === 'necrosis') A(['#7a5a50', 'Dead fibres']); if (m === 'inflame') A(['#ff6a3d', 'Inflammation']); }
-  else if (k === 'collagen') A(['#f7f1e2', 'Collagen fibres'], ['#d9ccb0', 'Fibre bundles (fascicles)'], [C.art, 'Blood vessels'], ...(o.grade ? [BLOOD] : []));
+    if (m === 'bruise') A(BLOOD); if (m === 'infarct') A([C.dead, 'Dead bone']); if (m === 'tumor') A([C.tumor, 'Tumor']); if (m === 'infection') A([C.pus, 'Pus'], BLOOD); if (m === 'fracture') A([C.callus, 'Healing callus']); }
+  else if (k === 'muscle') { A(['#c24a3e', 'Muscle fibers'], ['#f7ecd3', 'Connective tissue sheath'], [C.art, 'Capillaries'], ['#5a2a7a', 'Nuclei']);
+    if (m === 'tear') A(BLOOD); if (m === 'swell') A(['#6aa6d6', 'Leaked fluid (edema)']); if (m === 'necrosis') A(['#7a5a50', 'Dead fibers']); if (m === 'inflame') A(['#ff6a3d', 'Inflammation']); }
+  else if (k === 'collagen') A(['#f7f1e2', 'Collagen fibers'], ['#d9ccb0', 'Fiber bundles (fascicles)'], [C.art, 'Blood vessels'], ...(o.grade ? [BLOOD] : []));
   else if (k === 'joint') { A(BONE, CART, ['#e9dcc8', 'Joint capsule'], ['#e48f7a', 'Joint lining (synovium)']);
     ({effusion:[[C.fluid, 'Joint fluid (effusion)']], blood:[BLOOD], pus:[[C.pus, 'Pus']], crystal:[['#f6f2ff', 'Crystals']], bursa:[['#6a9fd6', 'Inflamed bursa']], arthritis:[['#9fb7bf', 'Worn cartilage'], ['#d8c79f', 'Bone spurs']], synovitis:[['#d65a4c', 'Swollen joint lining']]}[m] || []).forEach(x => A(x)); }
   else if (k === 'compartment') A(['#d9cbbd', 'Skin'], ['#f2dc9a', 'Fat under the skin'], [C.muscle, 'Muscle'], ['#efe6d6', 'Fascia (white lines, cannot stretch)'], BONE, [C.art, 'Artery'], [C.vein, 'Vein'], [C.nerve, 'Nerve']);
-  else if (k === 'nerve') A([C.nerve, 'Nerve fibres (axons)'], ['#fffdf5', 'Myelin'], ['#efe6cf', 'Sheath'], [C.art, 'Blood vessels']);
-  else if (k === 'spine') { A(['#efe3c4', 'Vertebra'], ['#c7d9dd', 'Disc (outer ring)'], ['#9ec4d2', 'Disc centre (nucleus)'], ['#3f5a70', 'Spinal fluid (CSF)'], [C.nerve, 'Nerves (cauda equina)']);
+  else if (k === 'nerve') A([C.nerve, 'Nerve fibers (axons)'], ['#fffdf5', 'Myelin'], ['#efe6cf', 'Sheath'], [C.art, 'Blood vessels']);
+  else if (k === 'spine') { A(['#efe3c4', 'Vertebra'], ['#c7d9dd', 'Disc (outer ring)'], ['#9ec4d2', 'Disc center (nucleus)'], ['#3f5a70', 'Spinal fluid (CSF)'], [C.nerve, 'Nerves (cauda equina)']);
     if (/burst|wedge|chance/.test(m)) A(BLOOD); if (tx.has('kypho')) A(['#f6f5ef', 'Bone cement']); if (tx.has('rods')) A(['#c9ced6', 'Screws and rods']); }
   else if (k === 'axial') { A(['#efe3c4', 'Bone'], BLOOD); if (/c1|odontoid|hangman|spinous/.test(m)) A(['#f3e3a0', 'Spinal cord'], ['#3f5a70', 'Spinal fluid (CSF)']); if (m === 'c1') A([C.tendon, 'Transverse ligament']); if (/odontoid|hangman|spinous/.test(m)) A(['#c7d9dd', 'Disc']); if (/lc|apc|vs|acetabulum|sacral/.test(m)) A(['#bfe0ea', 'Joint cartilage']); if (m === 'orbital') A(['#e8c36a', 'Orbital fat'], [C.muscle, 'Eye muscle (inferior rectus)']); if (/spinous|scapula/.test(m)) A([C.muscle, 'Muscle']); if (/ribs|flail/.test(m)) A(['#e7a3a6', 'Lung'], [C.muscle, 'Heart']); if (m === 'sternum') A([C.muscle, 'Heart']); }
   else if (k === 'physis') A(BONE, SPONGY, ['#7fbfd3', 'Growth plate (physis)'], CART, BLOOD);

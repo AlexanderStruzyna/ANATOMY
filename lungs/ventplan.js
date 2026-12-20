@@ -1,7 +1,7 @@
 // Ventilator planning: the patient's body size (sex, height, weight -> predicted body weight), the reason for intubation
 // (which sets the starting ventilator settings and what to watch), and a live "how to adjust" guide that reads the
 // gas, pressures and monitor and says what to change and why, with one-tap adjustments.
-import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=206';
+import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=214';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -57,9 +57,9 @@ ${opts.teach !== false ? `<div class="small">Tidal volume is set from <b>predict
 // vent(w) gives the starting settings from PBW. Settings follow ARDSnet for hypoxaemic failure and common critical care
 // practice for the rest; every set is a starting point to adjust from the first gas at 20–30 minutes.
 export const REASONS = {
-  hypox:{n:'Can’t oxygenate', ex:'Pneumonia, ARDS, pulmonary oedema, contusion, drowning', ml:6,
+  hypox:{n:'Can’t oxygenate', ex:'Pneumonia, ARDS, pulmonary edema, contusion, drowning', ml:6,
     vent:w => ({mode:'VC', VT:r10(w * 6), RR:20, PEEP:10, FiO2:100, Flow:60, Plim:45}),
-    why:'Hypoxaemic (type 1) failure: SpO2 below 90% (PaO2 under 60) despite high-flow oxygen or BiPAP, a rising oxygen need, or exhaustion. The lungs are full of fluid, pus or collapse (shunt).',
+    why:'Hypoxemic (type 1) failure: SpO2 below 90% (PaO2 under 60) despite high-flow oxygen or BiPAP, a rising oxygen need, or exhaustion. The lungs are full of fluid, pus or collapse (shunt).',
     set:'Lung-protective from the first breath: VT 6 mL/kg PBW, rate 20 (raise up to 35 for CO2), PEEP 10 or by the PEEP/FiO2 table, FiO2 100% then wean.',
     tgt:'SpO2 88–95% (PaO2 55–80), plateau ≤ 30, driving pressure < 15, pH ≥ 7.30.',
     watch:'Inspiratory hold for the plateau; P/F ratio on the first gas (≤ 300 with bilateral opacities = ARDS); prone if P/F < 150. Hypotension as PEEP cuts venous return.'},
@@ -74,16 +74,16 @@ export const REASONS = {
     why:'The lungs are normal but the pump fails: vital capacity < 20 mL/kg, NIF weaker than −30 cmH2O, rising CO2, weak cough and pooling secretions. Gas values stay normal until very late.',
     set:'Normal lungs: VT 6–8 mL/kg, rate 12–16, PEEP 5, FiO2 to SpO2 92–96%. Full support while the muscles recover.',
     tgt:'PaCO2 35–45 (or the patient’s usual if chronically high), SpO2 92–96%.',
-    watch:'Atelectasis and secretions: suction, chest physiotherapy, turn. Daily vital capacity and NIF to judge weaning. Avoid succinylcholine (GBS: hyperkalaemia; myasthenia: unpredictable).'},
-  protect:{n:'Can’t protect the airway', ex:'GCS ≤ 8, vomiting or aspiration, massive haemoptysis, bleeding into the airway', ml:7,
+    watch:'Atelectasis and secretions: suction, chest physiotherapy, turn. Daily vital capacity and NIF to judge weaning. Avoid succinylcholine (GBS: hyperkalemia; myasthenia: unpredictable).'},
+  protect:{n:'Can’t protect the airway', ex:'GCS ≤ 8, vomiting or aspiration, massive hemoptysis, bleeding into the airway', ml:7,
     vent:w => ({mode:'VC', VT:r10(w * 7), RR:14, PEEP:5, FiO2:50, Flow:60, Plim:40}),
     why:'Gag, cough and swallow fail, so vomit, blood or secretions go into the lungs. Low GCS alone is a guide, not a rule: the question is whether the patient can keep the airway clear.',
     set:'Usually near-normal lungs: VT 6–8 mL/kg, rate 14, PEEP 5, FiO2 100% then wean to SpO2 92–96%. If already aspirated, treat as can’t oxygenate.',
     tgt:'SpO2 92–96%, PaCO2 35–45, plateau ≤ 30.',
-    watch:'Suction before and after the tube; NG tube to empty the stomach; head of bed 30°. In haemoptysis: big tube (≥ 8) for bronchoscopy, bleeding side down.'},
-  upper:{n:'Airway is closing', ex:'Anaphylaxis or angioedema, epiglottitis, airway burns or smoke, expanding neck haematoma', ml:7,
+    watch:'Suction before and after the tube; NG tube to empty the stomach; head of bed 30°. In hemoptysis: big tube (≥ 8) for bronchoscopy, bleeding side down.'},
+  upper:{n:'Airway is closing', ex:'Anaphylaxis or angioedema, epiglottitis, airway burns or smoke, expanding neck hematoma', ml:7,
     vent:w => ({mode:'VC', VT:r10(w * 7), RR:14, PEEP:5, FiO2:100, Flow:60, Plim:40}),
-    why:'Expected course: stridor, voice change, drooling, soot or facial burns mean swelling will make the airway impossible later. Secure it early, ideally awake fibreoptic with a surgical airway ready.',
+    why:'Expected course: stridor, voice change, drooling, soot or facial burns mean swelling will make the airway impossible later. Secure it early, ideally awake fiberoptic with a surgical airway ready.',
     set:'Lungs usually normal: VT 6–8 mL/kg, rate 14, PEEP 5, FiO2 100% then wean (in carbon monoxide poisoning keep 100%).',
     tgt:'SpO2 92–96% (but CO poisoning: 100% O2 regardless of SpO2), PaCO2 35–45.',
     watch:'Tube secured well: losing it may be unrecoverable. Cuff leak test before any extubation. Bronchospasm in anaphylaxis behaves like asthma.'},
@@ -92,7 +92,7 @@ export const REASONS = {
     why:'Usually the reason to AVOID intubation: the patient is surviving by breathing hard (Kussmaul). Intubate only for exhaustion, coma or a separate airway reason, and then copy that minute ventilation.',
     set:'Match the patient: VT 8 mL/kg (if the plateau allows) and rate 28–30, giving the 12–20 L/min they were breathing. A "normal" rate 14 doubles the CO2 and the pH can crash below 7.0.',
     tgt:'PaCO2 near Winter’s formula (1.5 × HCO3 + 8 ± 2), plateau ≤ 30.',
-    watch:'Gas within 20 minutes. Keep the apnoea time very short (bag during RSI). Treat the cause (insulin and fluids, bicarbonate and dialysis for salicylates).'},
+    watch:'Gas within 20 minutes. Keep the apnea time very short (bag during RSI). Treat the cause (insulin and fluids, bicarbonate and dialysis for salicylates).'},
   shock:{n:'Shock or exhaustion', ex:'Septic or cardiogenic shock, high work of breathing, agitation preventing care', ml:7,
     vent:w => ({mode:'VC', VT:r10(w * 7), RR:18, PEEP:5, FiO2:100, Flow:60, Plim:40}),
     why:'Breathing muscles can take 20% or more of the cardiac output in shock; taking over the work lets that blood go to the organs. Induction and positive pressure, though, are the most dangerous moment.',
@@ -104,7 +104,7 @@ export const REASONS = {
     why:'GCS ≤ 8, seizures that will not stop, or a need to control CO2 and oxygen tightly to protect the brain.',
     set:'VT 6–8 mL/kg, rate 14–18 for normocapnia, PEEP 5–8 (moderate PEEP does not raise ICP meaningfully), head of bed 30°.',
     tgt:'PaCO2 35–45 (brief hyperventilation to 30–35 only as a bridge for signs of herniation), PaO2 > 60–80, SpO2 > 94%, MAP for CPP 60–70.',
-    watch:'Both low and high CO2 hurt: low narrows cerebral vessels (ischaemia), high swells them (ICP). Avoid hypotension at induction.'},
+    watch:'Both low and high CO2 hurt: low narrows cerebral vessels (ischemia), high swells them (ICP). Avoid hypotension at induction.'},
 };
 // which reason fits this case best (first) and which are also reasonable
 export function suggestReasons(dx = Sx.dx, p = Sx.pat) {
@@ -130,12 +130,12 @@ export function startSettings(id) {
 }
 export const INDUCTION = {
   ketamine:{n:'Ketamine 1–2 mg/kg', d:1.5, bp:0.7, t:'Keeps blood pressure and breathing drive best; bronchodilates (good in asthma). Can still drop BP in catecholamine-depleted shock.'},
-  etomidate:{n:'Etomidate 0.3 mg/kg', d:0.3, bp:0.85, t:'Haemodynamically neutral; one dose briefly suppresses cortisol (debated in sepsis).'},
-  propofol:{n:'Propofol 1–2 mg/kg', d:1.5, bp:1.5, t:'Vasodilates and depresses the heart: large BP drop in shock or hypovolaemia. Use a smaller dose if at all.'},
+  etomidate:{n:'Etomidate 0.3 mg/kg', d:0.3, bp:0.85, t:'Hemodynamically neutral; one dose briefly suppresses cortisol (debated in sepsis).'},
+  propofol:{n:'Propofol 1–2 mg/kg', d:1.5, bp:1.5, t:'Vasodilates and depresses the heart: large BP drop in shock or hypovolemia. Use a smaller dose if at all.'},
 };
 export const PARALYTIC = {
-  roc:{n:'Rocuronium 1.2 mg/kg', d:1.2, t:'Onset about 60 s, lasts 45–70 min; reversed by sugammadex 16 mg/kg. Safe in hyperkalaemia and neuromuscular disease (smaller dose in myasthenia).'},
-  sux:{n:'Succinylcholine 1.5 mg/kg', d:1.5, t:'Fastest onset and offset (about 8 min). Avoid with hyperkalaemia, burns or crush over 24 h old, denervation (GBS, stroke, spinal injury), myopathy, malignant hyperthermia history.'},
+  roc:{n:'Rocuronium 1.2 mg/kg', d:1.2, t:'Onset about 60 s, lasts 45–70 min; reversed by sugammadex 16 mg/kg. Safe in hyperkalemia and neuromuscular disease (smaller dose in myasthenia).'},
+  sux:{n:'Succinylcholine 1.5 mg/kg', d:1.5, t:'Fastest onset and offset (about 8 min). Avoid with hyperkalemia, burns or crush over 24 h old, denervation (GBS, stroke, spinal injury), myopathy, malignant hyperthermia history.'},
 };
 
 // ---------------------------------------------------------------- intubation chooser
@@ -192,7 +192,7 @@ export function openIntubate(onGo) {
   dr.append(s1, s2, dn); b.append(dr);
   b.append(h('details', {class:'vp-ref'}, `<summary>Preparation checklist</summary><ol style="margin:4px 0 4px 18px;padding:0">
 <li><b>Resuscitate first:</b> fluids or pressor running if BP is low (shock index HR/SBP > 0.9 predicts post-intubation hypotension); push-dose pressor drawn up.</li>
-<li><b>Pre-oxygenate</b> 3–5 minutes (non-rebreather plus nasal cannula at 15 L/min, or BiPAP / HFNC if hypoxaemic); keep the nasal cannula on for apnoeic oxygenation.</li>
+<li><b>Pre-oxygenate</b> 3–5 minutes (non-rebreather plus nasal cannula at 15 L/min, or BiPAP / HFNC if hypoxemic); keep the nasal cannula on for apneic oxygenation.</li>
 <li><b>Position:</b> ear level with the sternal notch, head of bed up 20–30° (ramp if obese).</li>
 <li><b>Equipment:</b> suction on, bag-valve-mask with PEEP valve, video and direct laryngoscope, bougie, two tube sizes, supraglottic airway (plan B), scalpel-bougie-tube kit (plan C), waveform capnography.</li>
 <li><b>Confirm</b> with a sustained EtCO2 waveform, both sides rising and breath sounds, then a chest X-ray (tip 3–5 cm above the carina).</li></ol>`));
@@ -248,7 +248,7 @@ export function openGuide() { drawGuide(); popG.open('🧭 How to adjust the ven
 function drawGuide(soft) {
   const b = popG.body, sc = b.scrollTop; b.innerHTML = '';
   if (!onVent()) {
-    b.append(h('div', {class:'vp-p'}, `<h4>Not on the ventilator</h4>Escalate from nasal cannula → Venturi / non-rebreather → high-flow (oxygen problem) or BiPAP (CO2 problem or pulmonary oedema). Intubate when that support fails, or the patient cannot protect the airway. Choosing why sets the starting settings.`));
+    b.append(h('div', {class:'vp-p'}, `<h4>Not on the ventilator</h4>Escalate from nasal cannula → Venturi / non-rebreather → high-flow (oxygen problem) or BiPAP (CO2 problem or pulmonary edema). Intubate when that support fails, or the patient cannot protect the airway. Choosing why sets the starting settings.`));
     const q = h('div', {class:'vp-q'}); q.append(qb('Intubate…', () => deps.applyAction('intubate'), 'warn')); b.append(q);
     b.append(patientBox(() => deps.changed('patient')));
     b.append(reference()); return;
@@ -287,7 +287,7 @@ function drawGuide(soft) {
   if (spo2 >= T.lo && pf < 150 && v.FiO2 >= 50) {
     const tp = tablePEEP(v.FiO2, true);
     P('med', `Severe oxygenation failure (P/F ${pf.toFixed(0)} on FiO2 ${v.FiO2}%)`, `SpO2 is in range only because of a lot of oxygen. With P/F under 150: <ol><li>Lung-protective VT 6 mL/kg and plateau ≤ 30 first.</li><li>Higher PEEP (table suggests ${tp} for FiO2 ${v.FiO2}%) so FiO2 can come down.</li><li>Prone positioning at least 16 hours a day (PROSEVA: lower mortality).</li><li>Deep sedation, a neuromuscular blocker for dyssynchrony; conservative fluids once out of shock.</li><li>Still failing: refer for ECMO.</li></ol>`,
-      [[`PEEP ${tp} (table)`, () => adj('PEEP', 0, Math.max(v.PEEP, tp))], ...(vc && vtKg > 6.4 ? [['VT 6 mL/kg', () => adj('VT', 0, r10(w * 6))]] : []), ['Prone', () => deps.applyAction('prone')], ['Paralyse', () => deps.applyAction('paralyse')]]);
+      [[`PEEP ${tp} (table)`, () => adj('PEEP', 0, Math.max(v.PEEP, tp))], ...(vc && vtKg > 6.4 ? [['VT 6 mL/kg', () => adj('VT', 0, r10(w * 6))]] : []), ['Prone', () => deps.applyAction('prone')], ['Paralyze', () => deps.applyAction('paralyse')]]);
   }
   const winters = 1.5 * hco3 + 8;
   if (hco3 < 18 && co2 > winters + 2) {
@@ -296,28 +296,28 @@ function drawGuide(soft) {
       [[`Rate ${nRR}`, () => adj('RR', 0, nRR)], ...(vc && vtKg < 7.9 ? [['VT +1 mL/kg', () => adj('VT', 0, r10(Math.min(8, vtKg + 1) * w))]] : [])]);
   } else if (pH < 7.30 && co2 > 45) {
     const want = Sx.pat.co2set > 46 ? Sx.pat.co2set : 40, nRR = clamp(Math.round(v.RR * co2 / want), 6, 35);
-    if (obstr) P('hi', `Respiratory acidosis with obstruction (pH ${pH.toFixed(2)}, PaCO2 ${co2.toFixed(0)})`, `In asthma and COPD a faster rate shortens expiration, traps air and can make CO2 <b>worse</b> and drop the BP. <ol><li>Check auto-PEEP (expiratory hold) and whether expiratory flow reaches zero.</li><li>If there is little trapping, raise VT (up to 8 mL/kg, plateau < 30) rather than the rate.</li><li>Accept permissive hypercapnia: pH ≥ 7.20 is fine if oxygenated.</li><li>Treat the airways: salbutamol, ipratropium, steroids, magnesium; ketamine for sedation.</li></ol>`,
-      [['Expiratory hold', () => deps.applyAction('expHold')], ...(vc && vtKg < 7.9 ? [['VT +1 mL/kg', () => adj('VT', 0, r10(Math.min(8, vtKg + 1) * w))]] : []), ['Salbutamol', () => deps.applyAction('alb')]]);
+    if (obstr) P('hi', `Respiratory acidosis with obstruction (pH ${pH.toFixed(2)}, PaCO2 ${co2.toFixed(0)})`, `In asthma and COPD a faster rate shortens expiration, traps air and can make CO2 <b>worse</b> and drop the BP. <ol><li>Check auto-PEEP (expiratory hold) and whether expiratory flow reaches zero.</li><li>If there is little trapping, raise VT (up to 8 mL/kg, plateau < 30) rather than the rate.</li><li>Accept permissive hypercapnia: pH ≥ 7.20 is fine if oxygenated.</li><li>Treat the airways: albuterol, ipratropium, steroids, magnesium; ketamine for sedation.</li></ol>`,
+      [['Expiratory hold', () => deps.applyAction('expHold')], ...(vc && vtKg < 7.9 ? [['VT +1 mL/kg', () => adj('VT', 0, r10(Math.min(8, vtKg + 1) * w))]] : []), ['Albuterol', () => deps.applyAction('alb')]]);
     else P('hi', `Respiratory acidosis (pH ${pH.toFixed(2)}, PaCO2 ${co2.toFixed(0)})`, `CO2 is cleared by <b>minute ventilation</b> (rate × VT, minus dead space). <ol><li>Raise the rate first: new rate ≈ ${v.RR} × ${co2.toFixed(0)} ÷ ${want} ≈ <b>${nRR}</b> (max about 35; watch for auto-PEEP at high rates).</li><li>If the rate is maxed and the plateau is under 30, raise VT by 1 mL/kg (up to 8).</li><li>In ARDS accept pH ≥ 7.30 (permissive hypercapnia) rather than raise VT above 6–8 mL/kg; below 7.15 consider bicarbonate.</li><li>Reduce dead space: remove extra tubing (HME, extensions); rule out PE or low cardiac output if the EtCO2 gap is wide.</li></ol>`,
       [[`Rate ${nRR}`, () => adj('RR', 0, nRR)], ['Rate +2', () => adj('RR', 2)], ...(vc && vtKg < 7.9 && pplat < 28 ? [['VT +1 mL/kg', () => adj('VT', 0, r10(Math.min(8, vtKg + 1) * w))]] : [])]);
   } else if (pH > 7.47 && co2 < 35) {
     const trig = Sx.RRtot > v.RR + 3, nRR = clamp(Math.round(v.RR * co2 / 40), 6, 35);
-    P('med', `Over-ventilated (pH ${pH.toFixed(2)}, PaCO2 ${co2.toFixed(0)})`, trig ? `The patient is breathing ${Math.round(Sx.RRtot)}/min, above the set ${v.RR}: lowering the set rate will not help. Look for pain, anxiety, delirium, fever, hypoxia or a metabolic acidosis they are compensating for, and treat that (analgesia first, then sedation).` : `Lower the rate: new rate ≈ ${v.RR} × ${co2.toFixed(0)} ÷ 40 ≈ <b>${nRR}</b>. Low CO2 narrows cerebral vessels and lowers potassium and ionised calcium. (Brain injury: keep PaCO2 35–45.)`,
+    P('med', `Over-ventilated (pH ${pH.toFixed(2)}, PaCO2 ${co2.toFixed(0)})`, trig ? `The patient is breathing ${Math.round(Sx.RRtot)}/min, above the set ${v.RR}: lowering the set rate will not help. Look for pain, anxiety, delirium, fever, hypoxia or a metabolic acidosis they are compensating for, and treat that (analgesia first, then sedation).` : `Lower the rate: new rate ≈ ${v.RR} × ${co2.toFixed(0)} ÷ 40 ≈ <b>${nRR}</b>. Low CO2 narrows cerebral vessels and lowers potassium and ionized calcium. (Brain injury: keep PaCO2 35–45.)`,
       trig ? [['Analgesia', () => deps.applyAction('pain')], ['Sedation', () => deps.applyAction('sedate')]] : [[`Rate ${nRR}`, () => adj('RR', 0, nRR)], ['Rate −2', () => adj('RR', -2)]]);
   }
-  if (Math.round(pplat) > 30) P('hi', `Plateau pressure ${pplat.toFixed(0)} (keep ≤ 30)`, `The plateau is the pressure the alveoli feel: above 30 means overdistension (volutrauma, barotrauma). <ol><li>Lower VT by 1 mL/kg at a time, down to 4 mL/kg, and raise the rate to keep minute ventilation.</li><li>Look for causes of stiff lungs or chest: mainstem tube, pneumothorax, worsening ARDS or oedema, tense abdomen, auto-PEEP.</li><li>A very stiff chest wall (obesity, abdominal compartment) may tolerate a little higher; an oesophageal balloon tells you.</li></ol>`,
+  if (Math.round(pplat) > 30) P('hi', `Plateau pressure ${pplat.toFixed(0)} (keep ≤ 30)`, `The plateau is the pressure the alveoli feel: above 30 means overdistension (volutrauma, barotrauma). <ol><li>Lower VT by 1 mL/kg at a time, down to 4 mL/kg, and raise the rate to keep minute ventilation.</li><li>Look for causes of stiff lungs or chest: mainstem tube, pneumothorax, worsening ARDS or edema, tense abdomen, auto-PEEP.</li><li>A very stiff chest wall (obesity, abdominal compartment) may tolerate a little higher; an esophageal balloon tells you.</li></ol>`,
     [...(vc || v.mode === 'PRVC' ? [['VT −1 mL/kg, rate +2', () => { adj('VT', 0, r10(Math.max(4, vtKg - 1) * w)); adj('RR', 2); }]] : [['Pinsp −2', () => adj('Pinsp', -2)]]), ['Inspiratory hold', () => deps.applyAction('inspHold')]]);
   else if (dp > 15 && pplat > 0) P('med', `Driving pressure ${dp.toFixed(0)} (aim < 15)`, `Driving pressure = plateau − total PEEP = VT ÷ compliance. It predicts survival in ARDS better than VT alone. Lower VT toward 4–6 mL/kg; or try PEEP +2: if the driving pressure falls, alveoli were recruited; if it rises, you are overdistending.`,
     [...(vc && vtKg > 4.5 ? [['VT −1 mL/kg', () => adj('VT', 0, r10(Math.max(4, vtKg - 1) * w))]] : []), ['PEEP +2 (test)', () => adj('PEEP', 2)], ['Inspiratory hold', () => deps.applyAction('inspHold')]]);
   if (vc && vtKg > 8.5) P('med', `Tidal volume ${vtKg.toFixed(1)} mL/kg PBW`, `Above 8 mL/kg PBW raises the risk of lung injury even in normal lungs. Set ${r10(w * 6)}–${r10(w * 8)} mL for this ${Math.round(w)} kg PBW patient and raise the rate to keep minute ventilation.`, [['VT 7 mL/kg', () => adj('VT', 0, r10(w * 7))], ['VT 6 mL/kg', () => adj('VT', 0, r10(w * 6))]]);
   if (pplatM && M.Ppeak - pplatM > 10) P('med', `Peak ${M.Ppeak.toFixed(0)} but plateau ${pplatM.toFixed(0)}: airway resistance`, `A big gap between peak and plateau means the problem is in the tubes, not the alveoli: secretions or mucus plug, biting, a kinked or small tube, bronchospasm. Suction, bite block, bronchodilators; a high peak with a normal plateau is not itself harmful to the alveoli.`,
-    [['Suction', () => deps.applyAction('suction')], ['Bite block', () => deps.applyAction('biteblock')], ['Salbutamol', () => deps.applyAction('alb')]]);
+    [['Suction', () => deps.applyAction('suction')], ['Bite block', () => deps.applyAction('biteblock')], ['Albuterol', () => deps.applyAction('alb')]]);
   if (M.PEEPi > 2.5 || M.eeFlow < -8) {
     const ti = vc ? v.VT / 1000 / (v.Flow / 60) + v.Pause : v.Ti, te = 60 / Math.max(v.RR, Sx.RRtot || v.RR) - ti;
     P(Sx.MAP < 65 ? 'hi' : 'med', `Air trapping (auto-PEEP ${(M.PEEPi || 0).toFixed(1)} cmH2O)`, `Expiratory flow does not reach zero before the next breath: inspiration ${ti.toFixed(1)} s, expiration ${Math.max(0, te).toFixed(1)} s (I:E 1:${(te / ti).toFixed(1)}). <ol><li>Lower the rate (biggest effect on expiratory time).</li><li>Shorten inspiration: higher peak flow, no pause, square flow; lower VT.</li><li>Treat bronchospasm.</li><li>If the BP is falling: disconnect the tube for 30–60 s and press on the chest.</li></ol>`,
       [['Rate −2', () => adj('RR', -2)], ...(vc ? [['Flow +20', () => adj('Flow', 20)]] : [['Ti −0.2 s', () => adj('Ti', -0.2)]]), ['Slow rate, high flow', () => deps.applyAction('ventslow')], ['Expiratory hold', () => deps.applyAction('expHold')]]);
   }
-  if (Sx.MAP < 65 && !Sx.arrest) P('hi', `Low blood pressure on the ventilator (MAP ${Math.round(Sx.MAP)})`, `Positive pressure squeezes venous return. Check: auto-PEEP (disconnect test), tension pneumothorax, high PEEP, too much sedation, hypovolaemia, a failing right ventricle. Then fluids if they respond, norepinephrine, less sedation.`,
+  if (Sx.MAP < 65 && !Sx.arrest) P('hi', `Low blood pressure on the ventilator (MAP ${Math.round(Sx.MAP)})`, `Positive pressure squeezes venous return. Check: auto-PEEP (disconnect test), tension pneumothorax, high PEEP, too much sedation, hypovolemia, a failing right ventricle. Then fluids if they respond, norepinephrine, less sedation.`,
     [['Fluid bolus', () => deps.applyAction('fluids')], ['Norepinephrine', () => deps.applyAction('norepi')], ['Expiratory hold', () => deps.applyAction('expHold')]]);
   if (M.missed > 0 || Sx.RRtot > v.RR + 8 && Sx.pat.sedation < 0.6) P('med', 'Fighting the ventilator (dyssynchrony)', `Missed triggers usually mean auto-PEEP: the patient must first overcome trapped pressure (lower the rate, treat bronchospasm, or set PEEP near 80% of auto-PEEP in COPD). Double triggering means the breath is too small or short for the patient’s demand: raise VT or inspiratory time, or treat pain, then sedate. Make the trigger more sensitive (flow trigger 1–2 L/min) if effort is wasted.`,
     [['Trigger 1 L/min', () => adj('Trig', 0, 1)], ['Analgesia', () => deps.applyAction('pain')], ['Sedation', () => deps.applyAction('sedate')]]);
@@ -358,12 +358,12 @@ function reference() {
 <li>Driving pressure = plateau − PEEP. Resistance ≈ (peak − plateau) ÷ flow.</li>
 <li>P/F = PaO2 ÷ FiO2 (ARDS: mild 200–300, moderate 100–200, severe ≤ 100, on PEEP ≥ 5).</li>
 <li>Oxygenation index = mean airway pressure × FiO2 × 100 ÷ PaO2.</li>
-<li>RSBI = rate ÷ VT in litres during a breathing trial (< 105 predicts success).</li></ul>`));
+<li>RSBI = rate ÷ VT in liters during a breathing trial (< 105 predicts success).</li></ul>`));
   d.append(h('details', {class:'vp-ref'}, `<summary>Choosing a mode</summary><ul style="margin:4px 0 4px 18px;padding:0">
 <li><b>Volume control:</b> guaranteed VT and minute ventilation; watch peak and plateau. The usual start.</li>
 <li><b>Pressure control:</b> capped pressure, decelerating flow (comfortable); VT falls if the lungs stiffen, so watch VTe.</li>
 <li><b>PRVC:</b> pressure breaths adjusted to a target VT; can over-assist a patient breathing hard.</li>
-<li><b>Pressure support / CPAP:</b> patient sets the rate; for weaning and breathing trials. No backup rate beyond apnoea ventilation.</li>
-<li><b>APRV:</b> long high pressure with brief releases; a rescue for refractory hypoxaemia in some centres.</li></ul>`));
+<li><b>Pressure support / CPAP:</b> patient sets the rate; for weaning and breathing trials. No backup rate beyond apnea ventilation.</li>
+<li><b>APRV:</b> long high pressure with brief releases; a rescue for refractory hypoxemia in some centers.</li></ul>`));
   return d;
 }

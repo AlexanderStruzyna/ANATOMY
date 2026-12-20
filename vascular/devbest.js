@@ -2,13 +2,13 @@
 // Places the device if needed, lights up the vessels it runs through (everything else dims), adds the heart when the tip
 // sits in or near it, frames entry point to tip from the side it goes in, pins labels (skin entry, each vessel on the
 // route, where the tip must sit) and runs beads along the device to show which way fluid or blood moves.
-import * as C from './core.js?v=180';
-import {DEV} from './devices.js?v=180';
+import * as C from './core.js?v=214';
+import {DEV} from './devices.js?v=214';
 const {THREE, S} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const TIP = {ij_cvc:'Tip: lower SVC / cavo-atrial junction', sc_cvc:'Tip: lower SVC', fem_cvc:'Tip: IVC below the heart', picc:'Tip: lower SVC', dial:'Tip: right atrium',
   swan:'Tip: pulmonary artery (wedges in a branch)', art_rad:'Tip in the radial artery', art_fem:'Tip in the external iliac artery', sheath:'Sheath in the femoral artery',
-  iabp:'Balloon tip 2 cm below the left subclavian', ecmo_va:'Drainage from the RA, return up the iliac artery', ecmo_vv:'Drain from the IVC, return into the RA', reboa:'Balloon in zone 1 (above the coeliac)'};
+  iabp:'Balloon tip 2 cm below the left subclavian', ecmo_va:'Drainage from the RA, return up the iliac artery', ecmo_vv:'Drain from the IVC, return into the RA', reboa:'Balloon in zone 1 (above the celiac)'};
 const NOTE = {ij_cvc:'Infusions run in toward the heart', sc_cvc:'Infusions run in toward the heart', fem_cvc:'Infusions run up the iliac vein into the IVC', picc:'Long line from the arm to the SVC',
   dial:'Red limb draws blood out, blue limb returns it', swan:'Floats with the blood through the RA, RV and pulmonary valve', art_rad:'Each beat pushes against the column: the pressure trace', art_fem:'Each beat pushes against the column: the pressure trace',
   iabp:'Inflates in diastole, deflates just before systole', ecmo_va:'Blue cannula drains, red cannula returns oxygenated blood', ecmo_vv:'Blue drains, red returns: blood is oxygenated before the heart',
@@ -36,7 +36,7 @@ function build(id) {
     } else if (it.stent || it.graft) { const [k, a, b] = it.stent || it.graft; keys.add(k); labs.push([(it.graft ? 'Stent graft in the ' : 'Stent in the ') + (S.vk[k]?.name || k).toLowerCase(), C.vPoint(k, (a + b) / 2)]); for (const [lk] of it.legs || []) keys.add(lk); pts.push(C.vPoint(k, a), C.vPoint(k, b)); }
     else if (it.filter) { keys.add(it.filter[0]); keys.add('rv_R'); keys.add('rv_L'); const p = C.vPoint(...it.filter); labs.push(['Filter in the IVC below the renal veins', p]); pts.push(p.clone().add(V(0, 9, 0)), p.clone().add(V(0, -8, 0))); }
     else if (it.balloon) { keys.add(it.balloon[0]); const p = C.vPoint(it.balloon[0], (it.balloon[1] + it.balloon[2]) / 2); labs.push([it.pulse ? 'Balloon in the descending aorta' : 'Occlusion balloon', p]); pts.push(p); }
-    else if (it.link) { for (const [k] of it.link) keys.add(k); keys.add('brach_L'); keys.add('uln_L'); keys.add('ceph_L'); const p = C.vPoint(...it.link[0]); labs.push(['Anastomosis: radial artery to cephalic vein', p], ['Radial artery', C.vPoint('rad_L', 0.6)], ['Arterialised cephalic vein', C.vPoint('ceph_L', 0.25)], ['Ulnar artery', C.vPoint('uln_L', 0.6)]); pts.push(p, C.vPoint('ceph_L', 0.35), C.vPoint('rad_L', 0.4)); side += p.x; }
+    else if (it.link) { for (const [k] of it.link) keys.add(k); keys.add('brach_L'); keys.add('uln_L'); keys.add('ceph_L'); const p = C.vPoint(...it.link[0]); labs.push(['Anastomosis: radial artery to cephalic vein', p], ['Radial artery', C.vPoint('rad_L', 0.6)], ['Arterialized cephalic vein', C.vPoint('ceph_L', 0.25)], ['Ulnar artery', C.vPoint('uln_L', 0.6)]); pts.push(p, C.vPoint('ceph_L', 0.35), C.vPoint('rad_L', 0.4)); side += p.x; }
     else if (it.cuff) { const p = V(it.cuff[0], it.cuff[1], it.cuff[2]); pts.push(p.clone().add(V(-it.cuff[3], 8, 0)), p.clone().add(V(it.cuff[3], -10, 0))); labs.push([id === 'binder' ? 'Binder over the greater trochanters' : 'Tourniquet: 5-7 cm above the wound', p.clone().add(V(0, 0, it.cuff[3] * 0.4))]); if (id === 'tourniquet') { keys.add('sfa_R'); keys.add('cfa_R'); keys.add('pop_R'); labs.push(['Femoral artery compressed', C.vPoint('sfa_R', 0.5)]); } side += p.x; }
     else if (it.sphere) { const p = V(...it.sphere); pts.push(p.clone().add(V(-6, 8, 0)), p.clone().add(V(6, -8, 0))); labs.push(['IO needle: flat medial tibia, 2 cm below the tuberosity', p]); side += p.x; }
   }

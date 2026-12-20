@@ -3,7 +3,7 @@
 export const IMG = {
  "varices": {
   "src": "img/varices.jpg",
-  "cap": "Endoscopy: three columns of oesophageal varices with red wale signs (a sign of high bleeding risk)",
+  "cap": "Endoscopy: three columns of esophageal varices with red wale signs (a sign of high bleeding risk)",
   "credit": "Torrico JC et al., Acta medica Philippina, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12106095"
  },
@@ -39,7 +39,7 @@ export const IMG = {
  },
  "sbo": {
   "src": "img/sbo.jpg",
-  "cap": "Coronal CT: small bowel obstruction with a transition point and faeces-like contents in the distal ileum (small bowel faeces sign)",
+  "cap": "Coronal CT: small bowel obstruction with a transition point and feces-like contents in the distal ileum (small bowel feces sign)",
   "credit": "Chan DL et al., International journal of surgery case reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5742011"
  },
@@ -51,13 +51,13 @@ export const IMG = {
  },
  "mesisch": {
   "src": "img/mesisch.jpg",
-  "cap": "CT angiogram: partial SMA occlusion (acute mesenteric ischaemia)",
+  "cap": "CT angiogram: partial SMA occlusion (acute mesenteric ischemia)",
   "credit": "Ennab RM et al., International journal of surgery case reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"
  },
  "pneumat": {
   "src": "img/pneumat.jpg",
-  "cap": "CT: portal venous gas in the liver and pneumatosis of the terminal ileum (bowel ischaemia)",
+  "cap": "CT: portal venous gas in the liver and pneumatosis of the terminal ileum (bowel ischemia)",
   "credit": "Nevins EJ et al., International journal of surgery case reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4932613"
  },
@@ -129,7 +129,7 @@ export const IMG = {
  },
  "boerh": {
   "src": "img/boerh.jpg",
-  "cap": "CT: pneumomediastinum and contrast leaking into a left pleural effusion from oesophageal perforation (Boerhaave)",
+  "cap": "CT: pneumomediastinum and contrast leaking into a left pleural effusion from esophageal perforation (Boerhaave)",
   "credit": "CRSLS : MIS Case Reports from SLS, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10880586"
  },
@@ -141,7 +141,7 @@ export const IMG = {
  },
  "impact": {
   "src": "img/impact.jpg",
-  "cap": "Endoscopy: dilated oesophagus with impacted food",
+  "cap": "Endoscopy: dilated esophagus with impacted food",
   "credit": "The Korean Journal of Gastroenterology, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12285297"
  },
@@ -165,7 +165,7 @@ export const IMG = {
  },
  "gerd": {
   "src": "img/gerd.jpg",
-  "cap": "Endoscopy: reflux oesophagitis (LA grade C) with a sliding hiatus hernia",
+  "cap": "Endoscopy: reflux esophagitis (LA grade C) with a sliding hiatus hernia",
   "credit": "Kure M et al., Endoscopy, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12263295"
  },
@@ -177,7 +177,7 @@ export const IMG = {
  },
  "celiac": {
   "src": "img/celiac.jpg",
-  "cap": "Histology: duodenum with villous atrophy and increased intraepithelial lymphocytes (the pattern of coeliac disease)",
+  "cap": "Histology: duodenum with villous atrophy and increased intraepithelial lymphocytes (the pattern of celiac disease)",
   "credit": "Corleto VD et al., BMC gastroenterology, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6215663"
  },
@@ -195,7 +195,7 @@ export const IMG = {
  },
  "ischcol": {
   "src": "img/ischcol.jpg",
-  "cap": "Endoscopy: ischaemic colitis with denuded, friable, necrotic sigmoid mucosa",
+  "cap": "Endoscopy: ischemic colitis with denuded, friable, necrotic sigmoid mucosa",
   "credit": "Kim HS et al., The Korean journal of gastroenterology = Taehan Sohwagi Hakhoe chi, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12285423"
  },
@@ -219,13 +219,13 @@ export const IMG = {
  },
  "zenker": {
   "src": "img/zenker.jpg",
-  "cap": "Barium swallow: Zenker diverticulum, a pouch behind the upper oesophagus",
+  "cap": "Barium swallow: Zenker diverticulum, a pouch behind the upper esophagus",
   "credit": "Samargandy S et al., Case reports in gastrointestinal medicine, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6662433"
  },
  "ogilvie": {
   "src": "img/ogilvie.jpg",
-  "cap": "X-ray: diffuse colonic dilatation, worst in the caecum (acute colonic pseudo-obstruction)",
+  "cap": "X-ray: diffuse colonic dilatation, worst in the cecum (acute colonic pseudo-obstruction)",
   "credit": "Sii LP et al., Cureus, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12537045"
  },
@@ -237,7 +237,7 @@ export const IMG = {
  },
  "caustic": {
   "src": "img/caustic.jpg",
-  "cap": "Endoscopy: extensive oesophageal necrosis after caustic ingestion (Zargar IIIb), with CT",
+  "cap": "Endoscopy: extensive esophageal necrosis after caustic ingestion (Zargar IIIb), with CT",
   "credit": "Methasate A et al., World journal of gastrointestinal endoscopy, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6198306"
  },
@@ -267,7 +267,7 @@ export const IMG = {
  },
  "eoe": {
   "src": "img/eoe.jpg",
-  "cap": "Endoscopy: eosinophilic oesophagitis, oedema, exudates, furrows, rings and stricture",
+  "cap": "Endoscopy: eosinophilic esophagitis, edema, exudates, furrows, rings and stricture",
   "credit": "Yang EJ et al., Clinical endoscopy, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11837575"
  },
@@ -279,7 +279,7 @@ export const IMG = {
  },
  "battery": {
   "src": "img/battery.jpg",
-  "cap": "X-ray: button battery in the upper oesophagus showing the double-ring (halo) sign",
+  "cap": "X-ray: button battery in the upper esophagus showing the double-ring (halo) sign",
   "credit": "Moreno Alfonso JC et al., Colombia medica (Cali, Colombia), CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9067907"
  },
@@ -289,7 +289,7 @@ export const IMG = {
   "credit": "Mohammed AA et al., Annals of medicine and surgery (2012), CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7191313"
  },
- "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary oedema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
+ "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary edema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
 "gca": {
  "src": "img/gca.jpg",
  "cap": "Endoscopy: ulcerated, infiltrating gastric cancer on the lesser curvature at the angle",
@@ -304,7 +304,7 @@ export const IMG = {
 },
 "hh": {
  "src": "img/hh.jpg",
- "cap": "MRI (T2): the liver is dark, lower in signal than muscle, from iron overload in haemochromatosis",
+ "cap": "MRI (T2): the liver is dark, lower in signal than muscle, from iron overload in hemochromatosis",
  "credit": "Kurata N et al., Case reports in transplantation 2023, CC BY",
  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10036174"
 },
@@ -316,7 +316,7 @@ export const IMG = {
 },
 "splrup": {
  "src": "img/splrup.jpg",
- "cap": "CT: ruptured spleen with a heterogeneous haematoma and free blood (haemoperitoneum)",
+ "cap": "CT: ruptured spleen with a heterogeneous hematoma and free blood (hemoperitoneum)",
  "credit": "Hajri A et al., Annals of medicine and surgery (2012) 2021, CC BY",
  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8121875"
 },
@@ -328,7 +328,7 @@ export const IMG = {
 },
 "carcinoid": {
  "src": "img/carcinoid.jpg",
- "cap": "CT: ileal neuroendocrine tumour (arrows) with a spiculated mesenteric mass (M) pulling the bowel loops in",
+ "cap": "CT: ileal neuroendocrine tumor (arrows) with a spiculated mesenteric mass (M) pulling the bowel loops in",
  "credit": "L'Huillier R et al., Endocrine oncology (Bristol, England) 2025, CC BY",
  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11825162"
 },

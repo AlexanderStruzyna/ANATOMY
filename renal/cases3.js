@@ -2,7 +2,7 @@
 // dip", falls on a thiazide, a collapsed marathon runner, sterile pyuria with weight loss) and problems around spine
 // and pelvic surgery and spinal cord injury. Same format as cases.js; appended to CASES. Next-step timelines are
 // built automatically for these cases.
-import {CASES} from './cases.js?v=175';
+import {CASES} from './cases.js?v=214';
 CASES.push(
   {id:'asbconf', g:'Infection', n:'Confused older adult with a "positive urine dip"', sum:'Asymptomatic bacteriuria is not the cause: look for dehydration, drugs and constipation.',
     story:'88-year-old woman in a care home is more confused and sleepy. No fever, no urinary symptoms. The urine dip is positive for leukocytes and nitrites, and the staff ask for antibiotics. She has drunk little for 3 days and is constipated; she was recently started on oxybutynin.',
@@ -13,16 +13,16 @@ CASES.push(
     mgmt:['Fluids, stop anticholinergic drugs, treat constipation', 'Antibiotics only for symptomatic infection (IDSA 2019: do not treat asymptomatic bacteriuria in older adults with delirium alone)'],
     pearl:'Treating bacteriuria in delirium causes C. difficile and resistance, and misses the real cause.',
     tx:{steps:[['bmp'], ['bscan'], ['lr'], ['stopdrug']], harm:{abx:'Asymptomatic bacteriuria: antibiotics add harm (C. difficile, resistance) without helping the delirium.', furo:'She is dry: diuretics worsen the kidney injury.'}}},
-  {id:'thiazna', g:'Sodium and water', n:'Falls and confusion on a new thiazide', sum:'Thiazide-induced hyponatraemia in a small older woman.',
+  {id:'thiazna', g:'Sodium and water', n:'Falls and confusion on a new thiazide', sum:'Thiazide-induced hyponatremia in a small older woman.',
     story:'80-year-old woman started on hydrochlorothiazide 3 weeks ago for blood pressure. Since then, two falls, nausea, unsteady and "muddled". She drinks a lot of tea. Sodium 119.',
     v:{hr:84, sbp:124, dbp:70}, lab:{na:119, k:3.1, bun:12, cr:0.7, cl:84}, p:{naDrift:-0.08, frac:0.006, uE:90, uOsm:380, uNa:60, dx:'siadh'},
     vis:{}, neph:{adh:1}, level:'nephron', focus:'dct', img:'siadh',
     find:['Thiazides act in the distal convoluted tubule, where the kidney normally dilutes urine: they block water excretion, unlike loop diuretics', 'Risk: older age, female, low body weight, high water intake, low potassium', 'Often weeks after starting, but can be within days'],
     dx:['Serum osmolality low, urine osmolality inappropriately high, urine sodium high on the diuretic', 'Check potassium and magnesium'],
-    mgmt:['Stop the thiazide; fluid restriction; replace potassium (it raises sodium too)', 'Severe symptoms: 3% saline bolus', 'Correct no faster than 8 mmol/L in 24 h (high risk: low K, malnutrition, alcohol): watch for a water diuresis once the drug is stopped'],
+    mgmt:['Stop the thiazide; fluid restriction; replace potassium (it raises sodium too)', 'Severe symptoms: 3% saline bolus', 'Correct no faster than 8 mEq/L in 24 h (high risk: low K, malnutrition, alcohol): watch for a water diuresis once the drug is stopped'],
     pearl:'Falls in an older adult on a thiazide: check the sodium.',
     tx:{steps:[['bmp'], ['ulytes'], ['stopdrug'], ['restrict'], ['kpo']], harm:{ns:'Saline can be fine if she is dry, but with high urine osmolality and ongoing thiazide effect it may barely raise the sodium; stop the drug first.', d5w:'Free water lowers sodium further.'}}},
-  {id:'eah', g:'Sodium and water', n:'Collapsed after a marathon: exercise-associated hyponatraemia', sum:'Over-drinking during a long race plus ADH release from exercise.',
+  {id:'eah', g:'Sodium and water', n:'Collapsed after a marathon: exercise-associated hyponatremia', sum:'Over-drinking during a long race plus ADH release from exercise.',
     story:'34-year-old woman (paralegal), slow marathon finisher (5 h 40 min), drank at every station "to avoid dehydration". Weighs more than before the race. Vomiting, headache, confused, then a seizure in the medical tent. Sodium 121.',
     v:{hr:96, sbp:132, dbp:78, rr:22}, lab:{na:121, k:4.0, bun:10, cr:0.9}, p:{vol:1.5, naDrift:-0.1, frac:0.005, uE:120, uOsm:450, dx:'siadh'},
     vis:{}, neph:{adh:1}, level:'nephron', focus:'cd', img:'brain_oedema',
@@ -31,13 +31,13 @@ CASES.push(
     mgmt:['Symptomatic (confusion, vomiting, seizure): 3% saline 100 mL bolus, repeat up to 3 times', 'No IV hypotonic or isotonic fluids; restrict fluids', 'Spontaneous water diuresis follows as ADH falls: watch for overcorrection'],
     pearl:'A collapsed endurance athlete who has gained weight needs a sodium level before any IV fluid.',
     tx:{steps:[['bmp'], ['hts'], ['restrict']], harm:{ns:'Isotonic saline in a water-loaded patient barely raises sodium and adds volume.', d5w:'Free water lowers the sodium further.'}}},
-  {id:'postopret', g:'Bladder and prostate', n:'Lower belly pain and no urine after spine surgery', sum:'Post-operative urinary retention: opioids, anaesthesia, immobility and an enlarged prostate.',
+  {id:'postopret', g:'Bladder and prostate', n:'Lower belly pain and no urine after spine surgery', sum:'Post-operative urinary retention: opioids, anesthesia, immobility and an enlarged prostate.',
     story:'72-year-old man (retired social worker), day 1 after an L4-L5 laminectomy, on opioids. No urine for 8 hours, restless, lower abdominal pain. Mild BPH symptoms before surgery. Neurology unchanged; perineal sensation normal.',
     v:{hr:102, sbp:156, dbp:88}, lab:{cr:1.2, bun:22}, p:{obstr:0.7, obstrSite:'bladder', gfrT:1, dx:'obstr', cr0:1.0},
     vis:{bladder:{dist:1, bph:0.6}, kid:{side:'both'}}, level:'bladder', focus:'b_tz', img:'bph',
-    find:['Common after spine surgery (5 to 40%): anaesthesia, opioids, immobility, BPH', 'Restlessness, tachycardia and hypertension can be the only signs in a drowsy patient', 'New saddle numbness, leg weakness or retention with back pain after spine surgery: exclude cauda equina compression (haematoma)'],
+    find:['Common after spine surgery (5 to 40%): anesthesia, opioids, immobility, BPH', 'Restlessness, tachycardia and hypertension can be the only signs in a drowsy patient', 'New saddle numbness, leg weakness or retention with back pain after spine surgery: exclude cauda equina compression (hematoma)'],
     dx:['Bladder scan: residual over 400 to 600 mL'],
-    mgmt:['In-and-out or indwelling catheter; trial without catheter in 24 to 72 h with tamsulosin', 'Reduce opioids, mobilise', 'Neuro exam including perineal sensation and anal tone'],
+    mgmt:['In-and-out or indwelling catheter; trial without catheter in 24 to 72 h with tamsulosin', 'Reduce opioids, mobilize', 'Neuro exam including perineal sensation and anal tone'],
     pearl:'Retention after spine surgery is usually benign, but always check the saddle and the legs.',
     tx:{steps:[['bscan'], ['foley'], ['tamsulosin']], harm:{furo:'No urine because it cannot get out, not because the kidneys stopped.', lr:'A fluid bolus fills an already distended bladder.'}}},
   {id:'neurobl', g:'Bladder and prostate', n:'Recurrent UTIs and rising creatinine after a spinal cord injury', sum:'Neurogenic detrusor overactivity with sphincter dyssynergia: a high-pressure bladder damages the kidneys.',
@@ -46,7 +46,7 @@ CASES.push(
     vis:{hydro:'both', bladder:{dist:0.6}, kid:{side:'both', swell:0.4, pyelo:0.3}, urine:'#d8c890', urineA:0.85}, level:'bladder', focus:'b_wall', img:'hydro_us',
     find:['Lesions above the sacral cord give an upper motor neuron (spastic) bladder: the detrusor contracts against a sphincter that also contracts (detrusor-sphincter dyssynergia)', 'High storage pressures (over 40 cmH2O) reflux into the ureters and damage the kidneys', 'Autonomic dysreflexia from bladder distension at T6 and above'],
     dx:['Urodynamics (video-urodynamics) for storage pressures; renal ultrasound yearly'],
-    mgmt:['Clean intermittent self-catheterisation 4 to 6 times a day plus an antimuscarinic or mirabegron', 'Botulinum toxin into the detrusor if pressures stay high; augmentation cystoplasty as a last resort', 'Treat symptomatic UTI only; avoid long-term indwelling catheters if possible'],
+    mgmt:['Clean intermittent self-catheterization 4 to 6 times a day plus an antimuscarinic or mirabegron', 'Botulinum toxin into the detrusor if pressures stay high; augmentation cystoplasty as a last resort', 'Treat symptomatic UTI only; avoid long-term indwelling catheters if possible'],
     pearl:'In spinal cord injury the bladder can quietly destroy the kidneys: follow pressures, not just infections.',
     tx:{steps:[['us'], ['cultures'], ['abx'], ['urology']], harm:{tamsulosin:'Helps the bladder neck, but does not lower detrusor pressure; not enough alone.'}}},
   {id:'ureterinj', g:'Obstruction and stones', n:'Flank pain and fever after a hysterectomy: ureteric injury', sum:'A clipped or tied ureter during pelvic surgery causes obstruction or a urine leak.',
@@ -62,9 +62,9 @@ CASES.push(
     story:'41-year-old man (call center worker), born in a high TB-incidence country, has 3 months of frequency, painless blood in the urine, night sweats and weight loss. Urine shows many white cells but routine cultures are repeatedly negative.',
     v:{hr:90, sbp:122, dbp:74, temp:37.8}, lab:{cr:1.2, wbc:8}, p:{gfrT:0.85, dx:'normal'},
     vis:{kid:{side:'R', scar:1, shrink:0.3}, hydro:'R', urine:'#d8c890', urineA:0.8}, level:'kidney', focus:'k_cal', img:'pyuria',
-    find:['Sterile pyuria: TB, partially treated UTI, stones, interstitial nephritis, chlamydia, tumour', 'Renal TB causes calyceal destruction, ureteric strictures and a small contracted bladder', 'Often no lung symptoms; the kidney is seeded years after the first infection'],
+    find:['Sterile pyuria: TB, partially treated UTI, stones, interstitial nephritis, chlamydia, tumor', 'Renal TB causes calyceal destruction, ureteric strictures and a small contracted bladder', 'Often no lung symptoms; the kidney is seeded years after the first infection'],
     dx:['Three early-morning urine samples for AFB culture and TB PCR; CT urogram (calyceal irregularity, strictures, calcification)'],
-    mgmt:['Standard 6-month TB therapy (rifampicin, isoniazid, pyrazinamide, ethambutol)', 'Stent or nephrostomy for strictures; check for HIV'],
+    mgmt:['Standard 6-month TB therapy (rifampin, isoniazid, pyrazinamide, ethambutol)', 'Stent or nephrostomy for strictures; check for HIV'],
     pearl:'Persistent pyuria with negative cultures needs urine sent for TB.',
     tx:{steps:[['ua'], ['cultures'], ['ctcon']], harm:{steroid:'Steroids without TB treatment can spread the infection.'}}}
 );

@@ -299,7 +299,7 @@
   function renderLearn() {
     let h = `<h2>Learn</h2>
       <h3>How to read any panel</h3>
-      <ol><li>Rule out the sample: haemolysed, clotted, from above a drip, underfilled citrate tube, old gas.</li>
+      <ol><li>Rule out the sample: hemolyzed, clotted, from above a drip, underfilled citrate tube, old gas.</li>
       <li>Acid-base in order: pH, then the primary problem, then whether compensation fits, then the anion gap, then the delta ratio.</li>
       <li>Sodium means water; potassium means shifts and the kidney; chloride and bicarbonate move together.</li>
       <li>In the blood count: size (MCV), marrow answer (reticulocytes), and the film.</li>
@@ -319,7 +319,7 @@
   }
   function renderAbout() {
     $('#p-about').innerHTML = `<h2>About</h2>
-      <p>One patient, one full laboratory: chemistry, liver and protein, electrolytes, blood count and differential, clotting, blood gas, haemolysis and anaemia studies, cardiac and inflammatory markers and urine studies, with ${B.CALC.length} bedside calculations worked from the same numbers.</p>
+      <p>One patient, one full laboratory: chemistry, liver and protein, electrolytes, blood count and differential, clotting, blood gas, hemolysis and anemia studies, cardiac and inflammatory markers and urine studies, with ${B.CALC.length} bedside calculations worked from the same numbers.</p>
       <p>${CASES.length} cases load a complete, internally consistent set of results. The interpretation panel works through them the way a careful clinician would. Treatments move the numbers and explain what they do not do.</p>
       <p>The microscope view is generated from the rules that make each film look the way it does. The photographs are from Wikimedia Commons under free licences, credited beside each image and on the <a href="../references.html">References</a> page.</p>
       <p class="small">Educational model only. Reference ranges are typical adult values; follow your own laboratory and local protocols. Not for decisions about real patients.</p>`;

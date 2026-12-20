@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=206';
+import {OrbitControls} from './OrbitControls.js?v=214';
 export {THREE};
 
 export const LAYERS = [
@@ -14,7 +14,7 @@ export const LAYERS = [
   {id:'pulm', name:'Pulmonary arteries and veins', cats:['pa','pv'], on:true},
   {id:'peri', name:'Pericardium', cats:['peri'], on:false},
   {id:'lung', name:'Lungs and airways', cats:['lung','air','patree','pvtree'], on:false},
-  {id:'medi', name:'Thymus, oesophagus, sternum, diaphragm', cats:['thymus','eso','bone','diaph'], on:false},
+  {id:'medi', name:'Thymus, esophagus, sternum, diaphragm', cats:['thymus','eso','bone','diaph'], on:false},
   {id:'cond', name:'Conduction system (drawn)', cats:['cond'], on:false},
   {id:'dev', name:'Devices and clots', cats:['dev'], on:true},
 ];
@@ -127,7 +127,7 @@ function heartMat(cat) {
       // muscle grain
       float st = 0.5+0.5*sin(dot(vOP, vec3(7.0,11.0,5.0)) + 2.0*vn(vOP*3.0));
       diffuseColor.rgb *= 0.9 + 0.12*st*(1.0-fm);
-      // surface relief: lobulated fat bulges, fine muscle-fibre ripples and small irregularities
+      // surface relief: lobulated fat bulges, fine muscle-fiber ripples and small irregularities
       float fine = vn(vOP*22.0);
       bumpH = fm*(0.6*vn(vOP*9.0) + 0.4*fine) + (1.0-fm)*(0.25*st + 0.35*fine + 0.4*nz);
       bumpK = 0.035*(1.0 + fm);
@@ -178,7 +178,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=206').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=214').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -222,7 +222,7 @@ export async function init(stage, onProgress) {
 
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=206')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=214')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=3');
@@ -410,7 +410,7 @@ vec3 s2l(vec3 c){ return pow(c, vec3(2.2)); }
 vec3 capColour(vec3 w, inout float rough){
   vec3 p = w; for(int i=0;i<3;i++) p = w - (deform(p) - p);          // back to the resting shape
   vec4 dv = texture(uDist, (p - uDLo)/uDSz); float d = dv.r*0.9, fat = dv.g, outer = smoothstep(0.35,0.65,dv.b);
-  // fibres run around the LV: bands that change with distance from the long axis
+  // fibers run around the LV: bands that change with distance from the long axis
   vec3 ax = normalize(avc-apex), rel = p-apex; float h = dot(rel,ax); vec3 rad = rel-ax*h; float r = length(rad);
   vec3 b1 = normalize(cross(ax, vec3(0.0,0.0,1.0))), b2 = cross(ax,b1); float ang = atan(dot(rad,b1), dot(rad,b2));
   float fib = cn(vec3(r*16.0, h*2.5, ang*3.0)) * 0.6 + cn(vec3(r*40.0, h*6.0, ang*8.0)) * 0.4;

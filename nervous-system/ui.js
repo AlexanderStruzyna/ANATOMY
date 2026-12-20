@@ -1,19 +1,19 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
-import * as C from './core.js?v=206';
+import * as C from './core.js?v=214';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=206';
-import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=206';
-import {GROUPS, CASES, byId} from './cases.js?v=206';
-import {TID} from './tidbits.js?v=206';
-import {IMG, imgsFor} from './images.js?v=206';
-import {popup} from './xsec.js?v=206';
-import {XCATS, XP} from './examdata.js?v=206';
+import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=214';
+import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=214';
+import {GROUPS, CASES, byId} from './cases.js?v=214';
+import {TID} from './tidbits.js?v=214';
+import {IMG, imgsFor} from './images.js?v=214';
+import {popup} from './xsec.js?v=214';
+import {XCATS, XP} from './examdata.js?v=214';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
 const Q = new URLSearchParams(location.search);
 export const APP = {case:null, st:evaluate([]), map:'none', tool:'pin', labels:true, mod:'pt', xcat:'ks', xdots:true, xsel:null};
-let XPOS = null; fetch('points.json?v=206').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
+let XPOS = null; fetch('points.json?v=214').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
 window.__APP = APP;
 C.init($('#stage'));
 
@@ -58,7 +58,7 @@ export function setMap(k) {
   if (['derm', 'cut', 'def'].includes(k)) { if (!S.layer.skin) { C.setLayer('skin', true); seeOn(!APP.case?.zoster && APP.tab !== 'exam'); APP.skinAuto = 1; syncLayerBoxes(); } }
   else if (APP.skinAuto && APP.tab !== 'exam') { C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); }
   if (k === 'myo' || k === 'weak') { if (!S.layer.muscle) { C.setLayer('muscle', true); APP.musAuto = 1; } } else if (APP.musAuto) { C.setLayer('muscle', false); APP.musAuto = 0; syncLayerBoxes(); }
-  hud(); legend(); import('./keys.js?v=206').then(m => m.refreshKey(APP)).catch(() => {});
+  hud(); legend(); import('./keys.js?v=214').then(m => m.refreshKey(APP)).catch(() => {});
 }
 function paintAll() {
   const k = APP.map, D = DERMS(), CT = CUTS(), st = APP.st, sel = APP.selDerm;
@@ -76,7 +76,7 @@ function paintAll() {
 function legend() {
   const box = $('#maplegend'); if (!box) return; box.innerHTML = '';
   if (APP.map === 'derm') {
-    box.append(el('p', {class:'small'}, 'Tap a dermatome to see only it. Colours repeat every 10 levels, so read the labels.'));
+    box.append(el('p', {class:'small'}, 'Tap a dermatome to see only it. Colors repeat every 10 levels, so read the labels.'));
     const g = el('div', {class:'dmkey'}); for (const d of DERMS()) { const b = el('button', {style:`background:${DERM_COL[d]}`, 'aria-pressed':APP.selDerm === d, on:{click:() => { APP.selDerm = APP.selDerm === d ? null : d; paintAll(); legend(); derLabel(d); }}}, d); g.append(b); } box.append(g);
     if (APP.selDerm && ROOT_INFO[APP.selDerm === 'S4-5' ? 'S4' : APP.selDerm]?.kp) box.append(el('div', {class:'note'}, el('b', {}, APP.selDerm + ' key point: '), ROOT_INFO[APP.selDerm === 'S4-5' ? 'S4' : APP.selDerm].kp));
   } else if (APP.map === 'cut') {
@@ -86,7 +86,7 @@ function legend() {
     box.append(el('div', {class:'seg'}, ...Object.entries({pt:'Pain/temp', lt:'Light touch', vp:'Vibration/position'}).map(([k, n]) => el('button', {class:'btn sm', 'aria-pressed':APP.mod === k, on:{click:() => { APP.mod = k; paintAll(); legend(); hud(); }}}, n))));
     box.append(el('div', {class:'legend'}, el('span', {}, el('i', {style:'background:#e51a14'}), 'absent'), el('span', {}, el('i', {style:'background:#ff9e1a'}), 'reduced'), el('span', {}, el('i', {style:'background:#d9a88c'}), 'normal')));
   } else if (APP.map === 'weak') box.append(el('div', {class:'legend'}, ...[['#2a2f3a', '0'], ['#4a5a78', '1'], ['#9b6bd6', '2'], ['#d9c23a', '3'], ['#e08a2c', '4'], ['#a2463c', '5 normal']].map(([c, n]) => el('span', {}, el('i', {style:`background:${c}`}), n))));
-  else if (APP.map === 'myo') box.append(el('p', {class:'small'}, 'Each muscle is coloured by its main root (same colours as the dermatome key). Tap a muscle for its nerve, roots and test.'));
+  else if (APP.map === 'myo') box.append(el('p', {class:'small'}, 'Each muscle is colored by its main root (same colors as the dermatome key). Tap a muscle for its nerve, roots and test.'));
 }
 
 // ---------------- tools ----------------
@@ -97,10 +97,10 @@ function seeOn(v) { C.setSee(v); bSee.setAttribute('aria-pressed', !!v); }
 tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b => { C.setGhost(!S.ghost); b.setAttribute('aria-pressed', !!S.ghost); }, false);
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
-tbtn('🎨 Key', 'Colour key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=206').then(m => m.openKey(APP)));
+tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=214').then(m => m.openKey(APP)));
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
-tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=206').then(m => m.openX(APP)));
-tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=206').then(m => m.openP(APP)));
+tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=214').then(m => m.openX(APP)));
+tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=214').then(m => m.openP(APP)));
 tbtn('↺ Reset', 'Clear the case, maps and highlights and return to the whole body', () => reset());
 function setSpineCut(on) {
   APP.cut = on; bCut.setAttribute('aria-pressed', on);
@@ -136,7 +136,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=206').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=206').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=214').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=214').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -173,10 +173,10 @@ export function loadCase(id, opts = {}) {
   if (APP.map === 'none' && !c.zoster) setMap(c.les.some(l => l.type === 'nerve' || l.type === 'root' || l.type === 'plexus') && !c.les.some(l => l.type === 'cn') ? 'def' : 'def');
   if (c.cut && !APP.cut) setSpineCut(true); if (!c.cut && APP.cut && !opts.keepCut) setSpineCut(false);
   if (c.zoster) { setMap('none'); C.setLayer('skin', true); APP.skinAuto = 1; seeOn(false); syncLayerBoxes(); }
-  import('./xsec.js?v=206').then(m => m.refresh(APP));
-  if (APP.tab === 'chal') import('./treat.js?v=206').then(m => m.renderTreat(APP));
+  import('./xsec.js?v=214').then(m => m.refresh(APP));
+  if (APP.tab === 'chal') import('./treat.js?v=214').then(m => m.renderTreat(APP));
   if (opts.jump) jumpToCase();
-  import('./keys.js?v=206').then(m => m.refreshKey(APP)).catch(() => {});
+  import('./keys.js?v=214').then(m => m.refreshKey(APP)).catch(() => {});
 }
 // picking a case from the list jumps straight to its details (the box below the list), on phones and computers
 function jumpToCase() {
@@ -187,15 +187,15 @@ function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
   b.append(el('div', {class:'bar cnav'}, el('button', {class:'btn sm', on:{click:() => { $('#caselist').scrollIntoView({block:'start', behavior:'smooth'}); }}}, '↑ All cases'),
     innerWidth <= 960 ? el('button', {class:'btn sm', on:{click:() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'})}}, '👁 See the body') : null,
-    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=206').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Colour and MRC key')));
+    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=214').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
-  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=206').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
+  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=214').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
     el('button', {class:'btn go', on:{click:() => { show3D(c); caseView(c); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),
     el('button', {class:'btn', on:{click:() => openTab('chal')}}, '🎯 Treat'),
-    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=206').then(m => m.openX(APP))}}, 'Cord section') : null,
-    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=206').then(m => m.openP(APP))}}, 'Plexus map') : null);
+    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=214').then(m => m.openX(APP))}}, 'Cord section') : null,
+    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=214').then(m => m.openP(APP))}}, 'Plexus map') : null);
   b.append(row);
   if (imgsFor('case:' + c.id).length) { const pi = el('div', {class:'pimg'}); b.append(el('h3', {}, '🩻 Real imaging'), pi); showImgs(pi, 'case:' + c.id); }
   b.append(el('h3', {}, 'What to know'), el('ul', {}, ...c.key.map(k => el('li', {}, k))));
@@ -219,7 +219,7 @@ function findings() {
 }
 function mrcMini() {
   return el('div', {class:'legend mrcmini'}, el('b', {}, 'MRC: '), ...[0, 1, 2, 3, 4, 5].map(g => el('span', {title:GRADE[g]}, el('span', {class:'grade g' + g}, String(g)), ' ' + ['none', 'flicker', 'no gravity', 'vs gravity', 'some resistance', 'normal'][g])),
-    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=206').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
+    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=214').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
 }
 const rxShort = g => ['0', '1+', '2+', '3+', '4+'][g];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -309,7 +309,7 @@ function canalZ(y) { const c = S.N.canal; for (let i = 0; i < c.length - 1; i++)
 function hud() {
   const c = APP.case;
   $('#chip').textContent = c ? c.t : '';
-  const map = {none:'', derm:'Dermatomes: one colour per spinal root', cut:'Cutaneous nerves: one colour per peripheral nerve', myo:'Myotomes: muscles coloured by main root', def:`Sensory loss: ${MOD[APP.mod]}`, weak:'Weakness: muscles coloured by MRC grade'}[APP.map];
+  const map = {none:'', derm:'Dermatomes: one color per spinal root', cut:'Cutaneous nerves: one color per peripheral nerve', myo:'Myotomes: muscles colored by main root', def:`Sensory loss: ${MOD[APP.mod]}`, weak:'Weakness: muscles colored by MRC grade'}[APP.map];
   $('#hud1').innerHTML = map ? `<b>Map</b> ${map}` : '';
   const v = c ? vitals(c) : ''; $('#hud2').innerHTML = v;
 }
@@ -343,7 +343,7 @@ C.on('pick', h => {
     const d = h.nerve, base = d.k.replace(/_(R|L)$/, ''), info = NERVES[base];
     title = d.n + (d.side !== 'M' ? (d.side === 'R' ? ' (right)' : ' (left)') : '');
     if (d.roots) html += `<p><b>Roots:</b> ${d.roots.join(', ')}</p>`;
-    if (d.g === 'root') html += `<p>${d.strand === 'd' ? 'Dorsal root: sensory fibres, cell bodies in the dorsal root ganglion.' : 'Ventral root: motor axons from anterior horn cells.'} ${ROOT_INFO[d.seg]?.kp ? 'Dermatome key point: ' + ROOT_INFO[d.seg].kp + '.' : ''}</p>`;
+    if (d.g === 'root') html += `<p>${d.strand === 'd' ? 'Dorsal root: sensory fibers, cell bodies in the dorsal root ganglion.' : 'Ventral root: motor axons from anterior horn cells.'} ${ROOT_INFO[d.seg]?.kp ? 'Dermatome key point: ' + ROOT_INFO[d.seg].kp + '.' : ''}</p>`;
     if (d.g === 'spinal') html += `<p>Mixed spinal nerve in the intervertebral foramen, with its dorsal root ganglion. ${foramenText(d.seg)}</p>`;
     if (info) { html += `<p><b>Test:</b> ${info.test}</p>` + (info.inj ? `<p><b>Injured by:</b> ${info.inj}</p>` : ''); const ms = Object.entries(MUSC).filter(([m, x]) => family(base).has(x.n)).map(([m]) => m); if (ms.length) html += `<p class="small"><b>Supplies:</b> ${ms.slice(0, 16).join(', ')}${ms.length > 16 ? '…' : ''}</p>`; }
     if (d.cn) html += `<p>${CRANIAL[d.cn]?.f || ''}. <b>Test:</b> ${CRANIAL[d.cn]?.test || ''}</p>`;
@@ -354,7 +354,7 @@ C.on('pick', h => {
   } else if (h.cord) {
     const y = h.point.y; const seg = Object.entries(S.N.seg).reduce((b, [k, v]) => Math.abs(v.y - y) < Math.abs(b[1] - y) ? [k, v.y] : b, ['', 999])[0];
     title = 'Spinal cord: ' + seg + ' segment'; html = `<p>At this height the cord segment is <b>${seg}</b>, which lies about ${segVsVert(seg)}. The cord ends at the conus (about L1-L2); below that only roots (cauda equina).</p>`;
-    btns.push(['Cross-section here', () => import('./xsec.js?v=206').then(m => { APP.xlevel = seg; m.openX(APP); })]);
+    btns.push(['Cross-section here', () => import('./xsec.js?v=214').then(m => { APP.xlevel = seg; m.openX(APP); })]);
     tid = TID._cord; imgKey = 'cord';
     fly = () => new THREE.Box3().setFromCenterAndSize(h.point, new THREE.Vector3(8, 14, 8));
   } else if (h.part) {
@@ -410,7 +410,7 @@ function partInfo(p) {
   if (/cerebell/.test(n)) return ['Cerebellum: coordination. Lesions cause ataxia on the SAME side.', TID._cbl, null];
   if (/pons|medulla|midbrain|brainstem|mesencephal/.test(n)) return ['Brainstem: cranial nerve nuclei III to XII and every long tract pass through here.', TID._stem, 'cnbase'];
   if (/ventricle/.test(n)) return ['Ventricular system: CSF made by the choroid plexus flows from the lateral ventricles to the fourth ventricle, then into the subarachnoid space around the brain and cord.', null, null];
-  if (/thalam|caud|putamen|pallid|lentiform|basal/.test(n)) return ['Deep grey matter: the thalamus relays every sensation except smell to the cortex; the basal ganglia shape movement.', TID._deep, null];
+  if (/thalam|caud|putamen|pallid|lentiform|basal/.test(n)) return ['Deep gray matter: the thalamus relays every sensation except smell to the cortex; the basal ganglia shape movement.', TID._deep, null];
   if (p.c === 'gyr' || p.c === 'wm') return ['Cerebral hemisphere (BodyParts3D).', TID._cortex, 'homunculus'];
   if (p.c === 'cn2') return ['Optic nerve, chiasm and tract (CN II).', TID.cn2, 'cn2'];
   return [p.c, null, null];
@@ -705,7 +705,7 @@ export function reset() {
   APP.case = null; APP.st = evaluate([]); APP.selDerm = null; C.clearPulses(); C.clearMarks(); C.clearNerveStates(); C.paintCord(null); C.highlight([]);
   S.showParts = new Set(); setMap('none'); C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').classList.remove('on');
-  import('./xsec.js?v=206').then(m => m.refresh(APP));
+  import('./xsec.js?v=214').then(m => m.refresh(APP));
 }
 renderCases(); renderAbout();
 C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {

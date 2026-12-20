@@ -190,7 +190,7 @@
       if (innerWidth > 700) return;
       setTimeout(() => {
         const pop = b.closest('.pop'), cr = canvasRect(); if (!pop || !cr || pop.classList.contains('min')) return;
-        const mn = pop.querySelector('.emin, [aria-label="Minimise"], [aria-label="Minimize"]'); if (!mn) return;
+        const mn = pop.querySelector('.emin, [aria-label="Minimize"], [aria-label="Minimize"]'); if (!mn) return;
         const pr = pop.getBoundingClientRect(), w = Math.max(0, Math.min(pr.right, cr.right) - Math.max(pr.left, cr.left)), h = Math.max(0, Math.min(pr.bottom, cr.bottom) - Math.max(pr.top, cr.top));
         if (w * h > 0.3 * cr.width * cr.height) {
           mn.click();

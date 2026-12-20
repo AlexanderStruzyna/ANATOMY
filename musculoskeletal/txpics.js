@@ -3,7 +3,7 @@ export const TXPIC = {
 "nail": [
 {
 "src": "img/tx-nail-tx-nail-2.jpg",
-"d": "Post-operative X-rays of the thigh (2A) and shin (2B) of a child with brittle bones: telescoping rods run down the centre of each bone.",
+"d": "Post-operative X-rays of the thigh (2A) and shin (2B) of a child with brittle bones: telescoping rods run down the center of each bone.",
 "a": "Prateek Behera﻿, John A. Santoshi﻿, Nikku M. Geevarughese﻿, Umesh Kumar K. Meena",
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Two_postoperative_radiographs_of_a_patient_who_underwent_rodding_surgery_for_osteogenesis_imperfecta.png",

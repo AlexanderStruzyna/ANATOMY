@@ -1,20 +1,20 @@
 // Device best view for the digestive simulator: a "🎯 Device view" chip appears whenever a tube, stent or drain is in.
 // Tapping it frames the device with the anatomy needed to understand it, pins labels, makes the gut and liver
 // see-through and runs moving beads along the device (feed, blood, bile, pus, ascites). Uses shared devview.js.
-import * as C from './core.js?v=175';
+import * as C from './core.js?v=214';
 const {S} = C;
 const P = (k, dx = 0, dy = 0, dz = 0) => () => { const v = S.lm[k]; return v ? [v[0] + dx, v[1] + dy, v[2] + dz] : null; };
 // fit: landmark keys framed with the device; lab: [text, landmark getter or 'tip'/'start']; flow: bead direction (+1 in, -1 out) and colour
 const SPEC = {
   ngt:{dir:[0.9, 0.05, 0.55], fit:['max_hi', 'gej', 'sto_body', 'hyoid'], flow:[1, 0xffe08a], glass:1,
-    note:'Nose → pharynx → oesophagus → through the hiatus; tip 10 cm into the stomach. Check pH or X-ray before use',
-    lab:[['Nose (measure nose-ear-xiphoid)', P('max_hi', 0, -1.6, 0.5)], ['Upper oesophageal sphincter', P('ues')], ['Hiatus (diaphragm)', P('hiatus')], ['Tip in the stomach', 'tip']]},
+    note:'Nose → pharynx → esophagus → through the hiatus; tip 10 cm into the stomach. Check pH or X-ray before use',
+    lab:[['Nose (measure nose-ear-xiphoid)', P('max_hi', 0, -1.6, 0.5)], ['Upper esophageal sphincter', P('ues')], ['Hiatus (diaphragm)', P('hiatus')], ['Tip in the stomach', 'tip']]},
   ngtlung:{dir:[0.9, 0.05, 0.55], fit:['max_hi', 'ues', 'gej'], flow:[1, 0xff6b6b], layers:{chest:true},
     note:'Wrong turn: into the trachea and right main bronchus. Feeding here causes aspiration pneumonia',
-    lab:[['Should go here: oesophagus', P('ues', 0, -6, 0)], ['Trachea (wrong path)', P('ues', 0, 0, 2.2)], ['Tip in the right lower lobe', 'tip']]},
+    lab:[['Should go here: esophagus', P('ues', 0, -6, 0)], ['Trachea (wrong path)', P('ues', 0, 0, 2.2)], ['Tip in the right lower lobe', 'tip']]},
   mtube:{dir:[0.5, 0.1, 1], fit:['gej', 'sto_body', 'fundus', 'pylorus'], nobox:1, flow:[0, 0], glass:1, layers:{bone:false},
-    note:'Gastric balloon pulled up against the GE junction; oesophageal balloon presses on varices. Bridge to TIPS within 24 h',
-    lab:[['Oesophageal balloon', P('gej', 0, 4, 0)], ['Gastro-oesophageal junction', P('gej')], ['Gastric balloon', P('fundus', -2, -1, 1)], ['Stomach', P('sto_body')]]},
+    note:'Gastric balloon pulled up against the GE junction; esophageal balloon presses on varices. Bridge to TIPS within 24 h',
+    lab:[['Esophageal balloon', P('gej', 0, 4, 0)], ['Gastro-esophageal junction', P('gej')], ['Gastric balloon', P('fundus', -2, -1, 1)], ['Stomach', P('sto_body')]]},
   tips:{dir:[-0.25, 0.15, 1], fit:['ivc_top', 'hilum', 'liv_r', 'seg2', 'spl'], flow:[1, 0x6c8cff], glass:1, layers:{portal:true, vein:true, bone:false, wall:false},
     note:'Stent from a hepatic vein through liver tissue to the portal vein: portal blood bypasses the stiff liver, pressure drops',
     lab:[['Portal vein (high pressure)', 'end'], ['Through the liver', 'mid'], ['Hepatic vein → IVC → heart', 'start'], ['Spleen (backs up in portal hypertension)', P('spl')]]},
@@ -37,8 +37,8 @@ const SPEC = {
     note:'Through the right flank between the ribs into the abscess in segment 7; pus drains out while antibiotics work',
     lab:[['Abscess (segment 7)', 'start'], ['Right lobe of the liver', P('liv_r')], ['Out through the flank', 'end']]},
   scope:{dir:[0.85, 0.05, 0.6], fit:['mand_hi', 'gej', 'sto_body', 'd2'], flow:[0, 0], glass:1,
-    note:'Mouth → oesophagus → stomach → duodenum: looks for bleeding, varices, ulcers',
-    lab:[['Mouth', P('mand_hi', 0, -2, 2)], ['Oesophagus', P('ues', 0, -10, 0)], ['Stomach', P('sto_body')], ['Scope tip (duodenum)', 'end']]},
+    note:'Mouth → esophagus → stomach → duodenum: looks for bleeding, varices, ulcers',
+    lab:[['Mouth', P('mand_hi', 0, -2, 2)], ['Esophagus', P('ues', 0, -10, 0)], ['Stomach', P('sto_body')], ['Scope tip (duodenum)', 'end']]},
 };
 const NAME = id => S.dev[id]?.userData.key || id;
 let onTop = [], DV, chip, cur = null, saved = null, beads = null, slow = false, seen = new Set(), T;

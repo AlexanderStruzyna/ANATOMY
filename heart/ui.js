@@ -1,27 +1,27 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=206';
-import * as __C from './core.js?v=206'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=206';
-import {RX, DX} from './explain.js?v=206';
-import {SCEN, GROUPS} from './scen.js?v=206';
-import {PT} from './patients.js?v=206';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=214';
+import * as __C from './core.js?v=214'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=214';
+import {RX, DX} from './explain.js?v=214';
+import {SCEN, GROUPS} from './scen.js?v=214';
+import {PT} from './patients.js?v=214';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=206';
-import * as DV2 from './devices2.js?v=206';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=206';
-import * as FLOW from './flow.js?v=206';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=206';
+import * as EX from './extras.js?v=214';
+import * as DV2 from './devices2.js?v=214';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=214';
+import * as FLOW from './flow.js?v=214';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=214';
 import {IMG} from './images.js?v=175i1';
-import {STUDY} from './study.js?v=206';
-import * as L3 from './leads3d.js?v=206';
-import {PEARL, together} from './pearls.js?v=206';
-import {LEADDIR, leadOf} from './rhythm.js?v=206';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=206';
-import * as CL from './clot.js?v=206';
-import * as HS from './sounds.js?v=206';
-import * as DRP from './drips.js?v=206';
+import {STUDY} from './study.js?v=214';
+import * as L3 from './leads3d.js?v=214';
+import {PEARL, together} from './pearls.js?v=214';
+import {LEADDIR, leadOf} from './rhythm.js?v=214';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=214';
+import * as CL from './clot.js?v=214';
+import * as HS from './sounds.js?v=214';
+import * as DRP from './drips.js?v=214';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -33,7 +33,7 @@ const DESC = {
   'Mitral valve':'Two leaflets (anterior and posterior) between the left atrium and left ventricle.',
   'Pulmonary valve':'Three semilunar cusps at the outflow of the right ventricle.',
   'Aortic valve':'Three semilunar cusps (right coronary, left coronary and non-coronary) at the exit of the left ventricle. They open in systole and snap shut at the start of diastole (the S2 sound). The coronary arteries arise from the sinuses just above the right and left cusps, so the coronaries fill in diastole. Stenosis: a crescendo-decrescendo murmur at the right upper sternal border, angina, syncope, heart failure. Regurgitation: an early diastolic murmur and a wide pulse pressure. Normal area 3 to 4 cm²; severe stenosis under 1 cm². Drawn here: the source dataset has no aortic valve.',
-  'Sinoatrial (SA) node':'The natural pacemaker, a 1 to 2 cm strip of specialised muscle under the epicardium where the superior vena cava meets the right atrium. Fires 60 to 100 times a minute because it leaks sodium (the funny current, If) and drifts up to threshold by itself. Supplied by the SA nodal artery (from the RCA in about 60%). Sympathetic nerves speed it up, the vagus slows it. Disease: sinus bradycardia, sinus pauses, sick sinus syndrome; inferior MI with RCA occlusion can stop it.',
+  'Sinoatrial (SA) node':'The natural pacemaker, a 1 to 2 cm strip of specialized muscle under the epicardium where the superior vena cava meets the right atrium. Fires 60 to 100 times a minute because it leaks sodium (the funny current, If) and drifts up to threshold by itself. Supplied by the SA nodal artery (from the RCA in about 60%). Sympathetic nerves speed it up, the vagus slows it. Disease: sinus bradycardia, sinus pauses, sick sinus syndrome; inferior MI with RCA occlusion can stop it.',
   'Atrioventricular (AV) node':'The only normal electrical gate from atria to ventricles, in the floor of the right atrium (Koch\'s triangle, near the coronary sinus opening). It conducts slowly on purpose (most of the PR interval, about 0.1 s) so the atria finish filling the ventricles first, and it blocks very fast atrial rates in AF and flutter. Supplied by the AV nodal artery (from the RCA in about 80 to 90%), so inferior MI often causes AV block. Slowed by vagal tone, adenosine, beta-blockers, calcium channel blockers and digoxin. If the SA node fails it can take over at 40 to 60 a minute (junctional rhythm).',
   'Left anterior descending artery (LAD)':'Runs down the anterior interventricular groove. Supplies the anterior LV wall, the front two-thirds of the septum and usually the apex. Proximal occlusion is the "widow-maker".',
   'Circumflex artery (LCx)':'Runs in the left AV groove. Supplies the lateral and posterior LV wall; in about 10% of people it is dominant and gives the PDA.',
@@ -53,32 +53,32 @@ const DESC = {
 const RINFO = {
   nsr:['Regular, rate 60 to 100, a P before every QRS, PR 0.12 to 0.20 s, QRS under 0.12 s.', 'None.'],
   sbrady:['Sinus rhythm under 60.', 'Treat only if symptomatic: atropine 1 mg (repeat to 3 mg), then pacing or dopamine/epinephrine infusion.'],
-  stach:['Sinus rhythm over 100, rarely over 150 at rest.', 'Treat the cause: pain, fever, hypovolaemia, hypoxia, anaemia, PE, sepsis.'],
-  af:['Irregularly irregular, no P waves, fibrillatory baseline.', 'Rate or rhythm control, anticoagulation by CHA₂DS₂-VASc; synchronised cardioversion if unstable.'],
+  stach:['Sinus rhythm over 100, rarely over 150 at rest.', 'Treat the cause: pain, fever, hypovolemia, hypoxia, anemia, PE, sepsis.'],
+  af:['Irregularly irregular, no P waves, fibrillatory baseline.', 'Rate or rhythm control, anticoagulation by CHA₂DS₂-VASc; synchronized cardioversion if unstable.'],
   flutter:['Sawtooth flutter waves about 300/min, often 2:1 block giving a ventricular rate near 150.', 'Rate control, cardioversion (often needs less energy), ablation; anticoagulate as for AF.'],
-  svt:['Regular narrow complex 150 to 250, P waves hidden.', 'Vagal manoeuvres, adenosine 6 mg then 12 mg rapid push, synchronised cardioversion if unstable.'],
-  junc:['Narrow QRS 40 to 60 with absent or inverted P waves (AV junction is the pacemaker).', 'Look for digoxin toxicity, ischaemia, sick sinus; atropine or pacing if symptomatic.'],
+  svt:['Regular narrow complex 150 to 250, P waves hidden.', 'Vagal maneuvers, adenosine 6 mg then 12 mg rapid push, synchronized cardioversion if unstable.'],
+  junc:['Narrow QRS 40 to 60 with absent or inverted P waves (AV junction is the pacemaker).', 'Look for digoxin toxicity, ischemia, sick sinus; atropine or pacing if symptomatic.'],
   avb1:['PR over 0.20 s, every P conducted.', 'Usually none; watch for progression.'],
   mob1:['PR lengthens until a P is dropped, then resets (Wenckebach). Usually at the AV node.', 'Often benign; atropine if symptomatic.'],
   mob2:['Constant PR with sudden dropped QRS. Below the AV node; can progress to complete block.', 'Pacing (transcutaneous then transvenous); atropine is unreliable.'],
   chb:['P waves and QRS complexes unrelated; slow escape rhythm.', 'Pacing; atropine, dopamine or epinephrine as a bridge.'],
-  pvc:['Early wide beat without a P, followed by a compensatory pause.', 'Check potassium, magnesium, ischaemia, caffeine and stimulants; usually no drug needed.'],
-  vt:['Wide regular tachycardia over 120, AV dissociation.', 'Pulse and stable: amiodarone. Unstable: synchronised cardioversion. Pulseless: defibrillate and CPR.'],
+  pvc:['Early wide beat without a P, followed by a compensatory pause.', 'Check potassium, magnesium, ischemia, caffeine and stimulants; usually no drug needed.'],
+  vt:['Wide regular tachycardia over 120, AV dissociation.', 'Pulse and stable: amiodarone. Unstable: synchronized cardioversion. Pulseless: defibrillate and CPR.'],
   tdp:['Polymorphic VT twisting around the baseline, long QT.', 'Unstable or pulseless: defibrillate (unsynchronized) first, then magnesium 2 g IV; stop QT-prolonging drugs.'],
-  vf:['Chaotic, no organised QRS, no pulse.', 'CPR and immediate defibrillation, epinephrine, amiodarone or lidocaine.'],
+  vf:['Chaotic, no organized QRS, no pulse.', 'CPR and immediate defibrillation, epinephrine, amiodarone or lidocaine.'],
   asys:['Flat line. Confirm in two leads and check gain and connections.', 'CPR, epinephrine every 3 to 5 min, find reversible causes. Do not shock.'],
-  pea:['Organised electrical activity without a pulse.', 'CPR, epinephrine, treat the cause (Hs and Ts).'],
+  pea:['Organized electrical activity without a pulse.', 'CPR, epinephrine, treat the cause (Hs and Ts).'],
   vpace:['Pacing spike then wide QRS (ventricular pacing).', 'Check capture and sensing; pulse with every paced beat.'],
   vpacefail:['Spikes without a following QRS: failure to capture.', 'Increase output, check leads and position, transcutaneous backup.'],
   apace:['Atrial spike, then a P wave, then a narrow QRS through the normal conduction system.', 'Usually none; check sensing and capture.'],
   ddd:['Atrial spike and P wave, a set AV delay, then a ventricular spike and wide QRS.', 'Check both atrial and ventricular capture.'],
   biv:['Paced QRS often positive in V1 and negative in lead I; narrower than RV pacing alone.', 'Keep biventricular pacing over 90 to 98%; loss of LV capture widens the QRS.'],
   undersense:['Spikes appear regardless of the patient\'s own beats, some on the T wave.', 'Increase sensitivity (lower mV setting), check the lead; magnet makes it pace asynchronously.'],
-  tcp:['Large pacing artefact, then a wide QRS with a broad T wave after each spike.', 'Confirm a pulse at the paced rate (femoral); analgesia and sedation; arrange transvenous pacing.'],
+  tcp:['Large pacing artifact, then a wide QRS with a broad T wave after each spike.', 'Confirm a pulse at the paced rate (femoral); analgesia and sedation; arrange transvenous pacing.'],
   pac:['An early narrow beat with a differently shaped P wave; the pause after it is not fully compensatory.', 'Usually none: cut caffeine, alcohol and stimulants; treat triggers (heart failure, COPD, low K or Mg).'],
   mat:['Irregular narrow tachycardia over 100 with at least three different P wave shapes and varying PR intervals.', 'Treat the lung disease and hypoxia, correct K and Mg; rate control with diltiazem or metoprolol if needed. Cardioversion does not work.'],
   aivr:['Regular wide QRS at 50 to 110, slightly faster than the sinus rate, often with fusion beats.', 'Usually none: a benign reperfusion rhythm. Do not give amiodarone or lidocaine; it may be the only rhythm keeping the heart going.'],
-  pmvt:['Wide, chaotic complexes that change shape beat to beat, with a normal QT on the baseline ECG.', 'Pulseless: defibrillate and CPR. Treat ischaemia (cath lab), amiodarone, beta blockade for storm; magnesium alone is not enough.'],
+  pmvt:['Wide, chaotic complexes that change shape beat to beat, with a normal QT on the baseline ECG.', 'Pulseless: defibrillate and CPR. Treat ischemia (cath lab), amiodarone, beta blockade for storm; magnesium alone is not enough.'],
   sss:['Bursts of fast AF or flutter that stop with a long sinus pause, then slow sinus beats (tachy-brady syndrome).', 'Permanent pacemaker, then rate-control drugs are safe; anticoagulate for the AF.'],
   avb21:['Every second P wave is not conducted, so the rate halves. You cannot tell if it is Mobitz I or II from one strip.', 'Narrow QRS: often nodal (try atropine). Wide QRS: likely infranodal, so pace.'],
 };
@@ -91,7 +91,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=206').then(m => m.on('error', showErr));
+import('./core.js?v=214').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -221,7 +221,7 @@ function buildTools() {
   const sp = el('select', {'aria-label':'Speed', class:'btn', on:{change:e => speed = +e.target.value}}, el('option', {value:1}, 'Real time'), el('option', {value:0.5}, 'Half speed'), el('option', {value:0.2}, 'Slow motion'));
   const see = el('button', {class:'btn', id:'bsee', 'aria-pressed':'false', title:'Make the heart muscle glassy so you can see the valves, conduction system and devices inside', on:{click:() => toggleSee()}}, 'See-through');
   const lab = el('button', {class:'btn', 'aria-pressed':'true', on:{click:() => { labelsOn = !labelsOn; lab.setAttribute('aria-pressed', labelsOn); }}}, 'Labels');
-  const tc = el('button', {class:'btn', 'aria-pressed':'false', title:'Colour each chamber and use red/blue for oxygenated and deoxygenated vessels', on:{click:() => { S.teach = !S.teach; tc.setAttribute('aria-pressed', S.teach); applyVis(); }}}, 'Teaching colours');
+  const tc = el('button', {class:'btn', 'aria-pressed':'false', title:'Color each chamber and use red/blue for oxygenated and deoxygenated vessels', on:{click:() => { S.teach = !S.teach; tc.setAttribute('aria-pressed', S.teach); applyVis(); }}}, 'Teaching colors');
   const fw = el('button', {class:'btn', 'aria-pressed':'false', on:{click:() => { const f = document.body.classList.toggle('full'); fw.setAttribute('aria-pressed', f); fw.textContent = f ? 'Exit full window' : 'Full window'; setTimeout(() => window.dispatchEvent(new Event('resize')), 50); }}}, 'Full window');
   const fl = el('button', {class:'btn', id:'bflow', 'aria-pressed':'false', title:'Show blood cells moving through the chambers and valves: blue is deoxygenated, red is oxygenated', on:{click:() => setFlow(!FLOW.isOn())}}, 'Blood flow');
   const rs = el('button', {class:'btn', id:'brestore', title:'Back to a healthy heart: clears the case, cuts, devices and highlights', on:{click:() => restore()}}, 'Restore normal heart');
@@ -235,7 +235,7 @@ function buildTools() {
   side.textContent = 'Live 12-lead (movable box)'; l12.textContent = '12 leads drawn on the heart';
   const hp = $('#bPanel');
   // Highlights switch: off = no glow on tapped parts, no coloured device ghosts, no pulsing rings (remembered on this device)
-  const hlb = el('button', {class:'btn', id:'bhl', 'aria-pressed':window.__hlOff ? 'false' : 'true', title:'Turn the coloured highlights on tapped parts, devices and defects on or off', on:{click:() => setHL(!!window.__hlOff)}}, '');
+  const hlb = el('button', {class:'btn', id:'bhl', 'aria-pressed':window.__hlOff ? 'false' : 'true', title:'Turn the colored highlights on tapped parts, devices and defects on or off', on:{click:() => setHL(!!window.__hlOff)}}, '');
   const setHL = on => { window.__hlOff = !on; try { localStorage.setItem('hl:off', on ? '0' : '1'); } catch (e) {} hlb.setAttribute('aria-pressed', on ? 'true' : 'false'); hlb.textContent = on ? '✨ Highlights: on' : '◌ Highlights: off'; if (!on) window.__selglow?.clear(); };
   let hl0 = true; try { hl0 = localStorage.getItem('hl:off') !== '1'; } catch (e) {} setHL(hl0);
   // one short row: the things used all the time stay visible; views, ECG tools and extras live in small menus
@@ -337,7 +337,7 @@ function loadCase(id, first) {
   }
   b.append(el('button', {class:'btn', style:'margin-top:8px;margin-right:6px', on:{click:() => listenOpen()}}, '🩺 Listen to this heart'));
   if (['afrvr', 'postopaf', 'aflutter', 'wpwaf', 'antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id)) b.append(el('button', {class:'btn', style:'margin-top:8px', on:{click:() => { document.querySelector('.clotbox')?.setAttribute('open', ''); clotOpen(['antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id) ? 'lv' : 'laa'); }}}, '🩸 Watch a clot build up over time'));
-  b.append(el('h3', {}, 'Monitor and haemodynamics'), el('table', {class:'hd', id:'hd'}));
+  b.append(el('h3', {}, 'Monitor and hemodynamics'), el('table', {class:'hd', id:'hd'}));
   b.append(el('h3', {}, 'Key findings'), el('ul', {}, sc.find.map(f => el('li', {}, f))));
   b.append(el('h3', {}, 'Management'), el('ul', {}, sc.mgmt.map(f => el('li', {}, f))));
   if (sc.watch?.length) b.append(el('h3', {}, 'Watch for'), el('ul', {class:'watch'}, sc.watch.map(f => el('li', {}, f))));
@@ -432,10 +432,10 @@ function hdTable(st) {
 // ---------------------------------------------------------------- ECG pattern atlas
 const ECGPAT = [
   {k:'lbbb', name:'Left bundle branch block', m:{lbbb:true}, what:'QRS 120 ms or more. The septum is activated right to left, so V1 shows a deep QS and I, aVL, V5 and V6 show broad, notched R waves with no septal q. ST and T point opposite to the QRS (appropriate discordance).', look:['Broad notched R in V5 and V6', 'Deep QS in V1', 'ST and T opposite the QRS'], tip:'New LBBB alone is no longer treated as a STEMI: use the (Smith-modified) Sgarbossa criteria. LBBB plus heart failure is a reason for CRT.'},
-  {k:'rbbb', name:'Right bundle branch block', m:{rbbb:true}, what:'QRS 120 ms or more. The right ventricle depolarises late, giving an rSR′ ("M" or "rabbit ears") in V1 and V2 and a wide slurred S in I, aVL, V5 and V6. T waves are inverted in V1 to V3.', look:['rSR′ in V1', 'Wide slurred S in I and V6'], tip:'Often a normal variant. New RBBB with chest pain or hypoxia: think anterior MI or massive PE.'},
+  {k:'rbbb', name:'Right bundle branch block', m:{rbbb:true}, what:'QRS 120 ms or more. The right ventricle depolarizes late, giving an rSR′ ("M" or "rabbit ears") in V1 and V2 and a wide slurred S in I, aVL, V5 and V6. T waves are inverted in V1 to V3.', look:['rSR′ in V1', 'Wide slurred S in I and V6'], tip:'Often a normal variant. New RBBB with chest pain or hypoxia: think anterior MI or massive PE.'},
   {k:'lafb', name:'Left anterior fascicular block', m:{lafb:true}, what:'The anterior fascicle of the left bundle fails, so the LV is activated from below and behind: left axis deviation (−45° to −90°), qR in I and aVL, rS in II, III and aVF, with a QRS that is still narrow.', look:['Lead I positive, aVF negative', 'Small q in aVL, small r in III'], tip:'The commonest cause of left axis deviation. With RBBB it makes bifascicular block.'},
   {k:'bifasc', name:'Bifascicular block (RBBB + LAFB)', m:{rbbb:true, lafb:true}, what:'Two of the three fascicles are blocked: RBBB plus left axis deviation. Only the posterior fascicle is left to carry every impulse to the ventricles.', look:['RBBB pattern in V1', 'Left axis deviation'], tip:'Syncope with bifascicular block suggests intermittent complete heart block: monitor and consider a pacemaker. Add a long PR and it is sometimes called "trifascicular".'},
-  {k:'lvh', name:'Left ventricular hypertrophy with strain', m:{lvh:true}, what:'A thick LV makes bigger voltages: S in V1 plus R in V5 or V6 over 35 mm (Sokolow-Lyon) or R in aVL over 11 mm. The thick wall is relatively ischaemic and repolarises abnormally: downsloping ST depression and asymmetric T inversion in the lateral leads (strain).', look:['Very tall R waves in V5 and V6', 'Deep S in V1 and V2', 'Lateral ST depression and T inversion'], tip:'Causes: hypertension, aortic stenosis, HCM. Voltage criteria are insensitive in obesity and very sensitive in young thin adults.'},
+  {k:'lvh', name:'Left ventricular hypertrophy with strain', m:{lvh:true}, what:'A thick LV makes bigger voltages: S in V1 plus R in V5 or V6 over 35 mm (Sokolow-Lyon) or R in aVL over 11 mm. The thick wall is relatively ischemic and repolarizes abnormally: downsloping ST depression and asymmetric T inversion in the lateral leads (strain).', look:['Very tall R waves in V5 and V6', 'Deep S in V1 and V2', 'Lateral ST depression and T inversion'], tip:'Causes: hypertension, aortic stenosis, HCM. Voltage criteria are insensitive in obesity and very sensitive in young thin adults.'},
   {k:'wpw', name:'Wolff-Parkinson-White (pre-excitation)', m:{delta:true}, what:'An accessory pathway (bundle of Kent) bypasses the AV node, so part of the ventricle is activated early: short PR (under 120 ms), a slurred upstroke (delta wave) and a widened QRS, with secondary ST-T changes.', look:['Short PR', 'Delta wave: slurred start of the QRS'], tip:'In pre-excited AF avoid AV-nodal blockers (adenosine, beta blockers, calcium channel blockers, digoxin, amiodarone): use procainamide or cardioversion. Ablation is curative.'},
   {k:'brugada', name:'Brugada pattern (type 1)', m:{brugada:true}, what:'A sodium channel disorder (often SCN5A) of the right ventricular outflow tract. Type 1: coved ST elevation of 2 mm or more in V1 and V2, falling into an inverted T. Only type 1 is diagnostic.', look:['Coved ST elevation in V1 and V2 only', 'Inverted T after the cove', 'Normal lateral leads'], tip:'Risk of polymorphic VT and VF, often at rest, at night or with fever. Treat fever promptly, avoid sodium channel blockers (brugadadrugs.org), ICD after syncope or arrest, isoproterenol or quinidine for VF storm.'},
   {k:'wellA', name:'Wellens type A (biphasic T)', m:{wellA:true}, what:'Biphasic T waves in V2 and V3 (up, then down) in a patient whose chest pain has settled. It marks a critical proximal LAD stenosis that has reperfused for now.', look:['T wave goes up then down in V2 and V3', 'Little or no ST elevation, no Q waves'], tip:'Do not stress test: it can trigger a large anterior MI. Admit, anticoagulate, and arrange angiography.'},
@@ -444,13 +444,13 @@ const ECGPAT = [
   {k:'antstemi', name:'Anterior STEMI', r:'stach', hr:98, st:'lad', what:'Injury current from the front wall: ST elevation in V1 to V4 (and I and aVL with a proximal LAD lesion), with reciprocal depression inferiorly.', look:['ST elevation V1 to V4', 'Reciprocal depression in II, III, aVF'], tip:'Cath lab: first medical contact to device 90 minutes or less.'},
   {k:'infstemi', name:'Inferior STEMI', r:'sbrady', hr:54, st:'rca', what:'ST elevation in II, III and aVF with reciprocal depression in I and aVL. III higher than II suggests the RCA (and possible RV infarct); II higher than III suggests the circumflex.', look:['ST elevation II, III, aVF', 'Reciprocal depression in aVL'], tip:'Get V4R: RV infarct means avoid nitrates and give fluids for hypotension. Watch for AV block.'},
   {k:'post', name:'Lateral and posterior STEMI', st:'lcx', what:'Circumflex occlusion: ST elevation in I, aVL, V5, V6, with ST depression and tall R waves in V1 to V3, which are the posterior wall seen back to front.', look:['ST depression V1 to V3 with upright T', 'ST elevation laterally'], tip:'Record V7 to V9 on the back: 0.5 mm of ST elevation there confirms a posterior STEMI.'},
-  {k:'isch', name:'Diffuse subendocardial ischaemia (aVR elevation)', r:'stach', hr:112, st:'isch', what:'Widespread ST depression (I, II, V4 to V6) with ST elevation in aVR (and often V1). The inner layer of the whole LV is short of oxygen.', look:['ST elevation in aVR', 'ST depression in most other leads'], tip:'Causes: left main or three-vessel disease, or supply-demand mismatch (anaemia, tachycardia, hypotension). Treat the cause; urgent angiography if ongoing pain.'},
+  {k:'isch', name:'Diffuse subendocardial ischemia (aVR elevation)', r:'stach', hr:112, st:'isch', what:'Widespread ST depression (I, II, V4 to V6) with ST elevation in aVR (and often V1). The inner layer of the whole LV is short of oxygen.', look:['ST elevation in aVR', 'ST depression in most other leads'], tip:'Causes: left main or three-vessel disease, or supply-demand mismatch (anemia, tachycardia, hypotension). Treat the cause; urgent angiography if ongoing pain.'},
   {k:'peri', name:'Acute pericarditis', r:'stach', hr:104, st:'peri', m:{prDep:true}, what:'Inflammation of the epicardium all around the heart: diffuse concave ST elevation in most leads, PR depression, and reciprocal ST depression and PR elevation only in aVR (and V1).', look:['Diffuse concave ST elevation', 'PR depression', 'aVR: ST down, PR up'], tip:'No reciprocal changes outside aVR and V1, no Q waves. Spodick sign: down-sloping TP segment.'},
   {k:'longqt', name:'Long QT', r:'sbrady', hr:56, m:{longQT:true}, what:'QTc over 470 ms in men or 480 ms in women (over 500 ms is high risk). Causes: drugs (antiarrhythmics, macrolides, fluoroquinolones, antipsychotics, ondansetron, methadone), low K, Mg or Ca, hypothermia, raised intracranial pressure, congenital channelopathies.', look:['Long gap from QRS to the end of the T wave'], tip:'Torsades risk: stop QT-prolonging drugs, keep K above 4 and Mg above 2, avoid bradycardia.'},
-  {k:'hyperk', name:'Hyperkalaemia', m:{peakedT:true}, what:'Rising potassium: tall, narrow, peaked T waves first, then flattened P waves and a long PR, then a wide QRS, and finally a sine-wave pattern before VF or asystole.', look:['Tall narrow tented T waves', 'Small P waves'], tip:'Calcium gluconate or chloride to protect the heart, then insulin and dextrose, salbutamol, and remove potassium (binders, diuretics, dialysis).'},
-  {k:'hypok', name:'Hypokalaemia', m:{uWave:true}, what:'Low potassium: flattened T waves, ST depression and a U wave after the T (best in V2 and V3). The QT looks long because T and U merge (really a long QU).', look:['U wave after each T', 'Flat T waves'], tip:'Replace potassium and magnesium (low Mg makes K hard to correct). Risk of PVCs, VT and torsades, especially with digoxin.'},
+  {k:'hyperk', name:'Hyperkalemia', m:{peakedT:true}, what:'Rising potassium: tall, narrow, peaked T waves first, then flattened P waves and a long PR, then a wide QRS, and finally a sine-wave pattern before VF or asystole.', look:['Tall narrow tented T waves', 'Small P waves'], tip:'Calcium gluconate or chloride to protect the heart, then insulin and dextrose, albuterol, and remove potassium (binders, diuretics, dialysis).'},
+  {k:'hypok', name:'Hypokalemia', m:{uWave:true}, what:'Low potassium: flattened T waves, ST depression and a U wave after the T (best in V2 and V3). The QT looks long because T and U merge (really a long QU).', look:['U wave after each T', 'Flat T waves'], tip:'Replace potassium and magnesium (low Mg makes K hard to correct). Risk of PVCs, VT and torsades, especially with digoxin.'},
   {k:'dig', name:'Digoxin effect', m:{dig:true}, what:'Scooped ("reverse tick" or Salvador Dali moustache) ST depression, flattened T waves and a short QT. This is the drug effect and does not mean toxicity.', look:['Sagging, scooped ST depression', 'Short QT'], tip:'Toxicity shows as arrhythmias: PVCs, atrial tachycardia with block, bidirectional VT, AV block. Check potassium and renal function.'},
-  {k:'osborn', name:'Hypothermia (Osborn waves)', r:'sbrady', hr:44, m:{jwave:true, longQT:true}, what:'J (Osborn) waves: a positive hump at the end of the QRS, best in the lateral and inferior leads, growing as the temperature falls. Plus bradycardia, long PR, QRS and QT, shivering artefact.', look:['Hump at the J point', 'Slow rate, long intervals'], tip:'Handle gently: VF risk rises below 28°C. Rewarm actively.'},
+  {k:'osborn', name:'Hypothermia (Osborn waves)', r:'sbrady', hr:44, m:{jwave:true, longQT:true}, what:'J (Osborn) waves: a positive hump at the end of the QRS, best in the lateral and inferior leads, growing as the temperature falls. Plus bradycardia, long PR, QRS and QT, shivering artifact.', look:['Hump at the J point', 'Slow rate, long intervals'], tip:'Handle gently: VF risk rises below 28°C. Rewarm actively.'},
   {k:'s1q3t3', name:'Right heart strain (PE pattern)', r:'stach', hr:112, m:{s1q3t3:true}, what:'Acute RV pressure load: sinus tachycardia (the commonest finding), S wave in I, Q wave and inverted T in III, T inversion in V1 to V4, and sometimes new RBBB or right axis deviation.', look:['S in lead I', 'Q and inverted T in III', 'T inversion V1 to V4'], tip:'S1Q3T3 is specific but insensitive. A normal ECG does not exclude PE.'},
   {k:'altern', name:'Low voltage and electrical alternans', r:'stach', hr:112, m:{lowVolt:true, alternans:true}, what:'A large pericardial effusion damps the voltage (QRS under 5 mm in limb leads) and the heart swings in the fluid, so QRS height alternates beat to beat.', look:['Small complexes', 'Alternating tall and short QRS'], tip:'Alternans plus tachycardia plus low voltage: think tamponade. Get an echo; pericardiocentesis if unstable.'},
 ];
@@ -533,8 +533,8 @@ function buildDevices() {
     ['epi', 'Epicardial pacing wires', 'Left on the RA and RV after cardiac surgery and brought out through the skin. Atrial wires usually exit right of the sternum, ventricular wires left. Insulate them when not in use and avoid handling without gloves (microshock).'],
     ['icd', 'ICD and CRT leads', 'An RV lead with a shock coil (the dark segment), and a CRT lead through the coronary sinus to pace the LV wall. A magnet over an ICD suspends shocks but does not change pacing.'],
     ['iabp', 'Intra-aortic balloon pump', 'Tip about 2 cm below the left subclavian artery, above the renal arteries. Inflates at the dicrotic notch (diastole), deflates just before systole: raises coronary perfusion and lowers afterload. Check left radial pulse and urine output for malposition.'],
-    ['impella', 'Impella microaxial pump', 'Crosses the aortic valve: inlet in the LV, outlet in the ascending aorta. Unloads the LV. Watch for haemolysis, limb ischaemia and position alarms.'],
-    ['ecmo', 'VA-ECMO cannulas', 'Venous blood is drained from the right atrium through a femoral cannula (blue), oxygenated, and pumped back up the aorta (red). Watch for LV distension, limb ischaemia, bleeding, and differential hypoxia (upper body blue while the legs are pink).'],
+    ['impella', 'Impella microaxial pump', 'Crosses the aortic valve: inlet in the LV, outlet in the ascending aorta. Unloads the LV. Watch for hemolysis, limb ischemia and position alarms.'],
+    ['ecmo', 'VA-ECMO cannulas', 'Venous blood is drained from the right atrium through a femoral cannula (blue), oxygenated, and pumped back up the aorta (red). Watch for LV distension, limb ischemia, bleeding, and differential hypoxia (upper body blue while the legs are pink).'],
     ['lvad', 'Left ventricular assist device', 'Continuous-flow pump at the LV apex with an outflow graft to the ascending aorta and a driveline out of the abdomen. Pulses may be absent: measure a mean pressure with a Doppler cuff (aim 70 to 90).'],
     ['tavr', 'Transcatheter aortic valve', 'Stent-mounted tissue valve expanded inside the old calcified valve.'],
     ['cabg', 'Coronary bypass grafts (CABG)', 'The left internal mammary artery (LIMA) is left attached at its origin and sewn to the LAD: about 90% are still open at 10 years. Vein grafts (saphenous) run from the aorta to the RCA and circumflex branches; about half close by 10 years.'],
@@ -558,14 +558,14 @@ let shockCount = 0;
 function buildShock(p) {
   const box = el('details', {id:'shockbox', class:'gbox'});
   box.append(el('summary', {}, '⚡ Shock: cardioversion and defibrillation'),
-    el('p', {class:'small'}, 'Pick a rhythm below (or load a case), choose the energy and whether to synchronise, then shock. White triangles on the ECG mark the R waves the machine will sync to.'));
+    el('p', {class:'small'}, 'Pick a rhythm below (or load a case), choose the energy and whether to synchronize, then shock. White triangles on the ECG mark the R waves the machine will sync to.'));
   const en = el('select', {id:'shockJ', 'aria-label':'Energy', class:'btn'}, ...[50, 75, 100, 120, 150, 200, 300, 360].map(j => el('option', {value:j, ...(j === 200 ? {selected:''} : {})}, j + ' J')));
   en.value = 120;
   const sync = el('button', {class:'btn', id:'bsync', 'aria-pressed':'false', on:{click:() => { mon.sync = !mon.sync; sync.setAttribute('aria-pressed', mon.sync); sync.textContent = mon.sync ? 'Sync ON' : 'Sync off'; }}}, 'Sync off');
   const go = el('button', {class:'btn', style:'background:#5a1a12;border-color:#ef5a46;color:#fff', on:{click:() => shock(+en.value)}}, 'Shock');
   box.append(el('div', {class:'bar'}, en, sync, go, el('button', {class:'btn go', on:{click:() => dfOpen()}}, '⚡ Open the defibrillator')), el('div', {class:'note', id:'shockmsg'}),
-    el('ul', {}, el('li', {}, 'Synchronised cardioversion (unstable patient with a pulse), 2025 AHA biphasic starting doses: AF 200 J, flutter 200 J, narrow-complex SVT 100 J, monomorphic VT 100 J; escalate if it fails. Sedate if time allows.'),
-      el('li', {}, 'Defibrillation (no pulse: VF, pulseless VT, torsades): unsynchronised, 120 to 200 J biphasic (or the maximum), then 2 minutes of CPR before a rhythm check.'),
+    el('ul', {}, el('li', {}, 'Synchronized cardioversion (unstable patient with a pulse), 2025 AHA biphasic starting doses: AF 200 J, flutter 200 J, narrow-complex SVT 100 J, monomorphic VT 100 J; escalate if it fails. Sedate if time allows.'),
+      el('li', {}, 'Defibrillation (no pulse: VF, pulseless VT, torsades): unsynchronized, 120 to 200 J biphasic (or the maximum), then 2 minutes of CPR before a rhythm check.'),
       el('li', {}, 'Not shockable: asystole and PEA. Give CPR and epinephrine, and treat the cause.'),
       el('li', {}, 'Re-enable sync after each cardioversion: most machines turn it off after a shock.')));
   p.append(box);
@@ -605,23 +605,23 @@ function shock(J) {
   setTimeout(() => {
     if (noSync) {
       const pT = Math.min(0.97, PSUCC.vf(effJ(J)) + 0.03 * (n - 1));
-      if (!odds) { if (J >= 120 || (wave && J >= 200)) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock delivered (' + J + ' J' + wave + ').</b> Teaching mode: the shock worked. An organised rhythm with a pulse returned (ROSC). Start post-arrest care: airway, oxygen to 92 to 98%, MAP 65 or more, 12-lead ECG, temperature control.'); }
+      if (!odds) { if (J >= 120 || (wave && J >= 200)) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock delivered (' + J + ' J' + wave + ').</b> Teaching mode: the shock worked. An organized rhythm with a pulse returned (ROSC). Start post-arrest care: airway, oxygen to 92 to 98%, MAP 65 or more, 12-lead ECG, temperature control.'); }
         else say('<b>Shock delivered (' + J + ' J), no change.</b> Too little energy: biphasic defibrillation uses the maker\'s dose (120 to 200 J) or the maximum; monophasic 360 J. Resume CPR.'); return; }
       if (roll > pT) { say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): still VF.</b> About ' + Math.round(pT * 100) + '% of shocks at this energy end VF. Resume CPR straight away for 2 minutes (do not stop to check), then reassess. Epinephrine 1 mg after the 2nd shock, then every 3 to 5 minutes; amiodarone 300 mg after the 3rd shock. Consider escalating the energy or changing pad position (anterior-posterior).'); return; }
       // VF ended: what rhythm follows?
       const pRosc = Math.min(0.6, 0.3 + 0.08 * (n - 1)), out = Math.random();
-      if (out < pRosc) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): VF ended.</b> After 2 minutes of CPR the rhythm check shows an organised rhythm and a pulse: ROSC. Post-arrest care: airway, oxygen 92 to 98%, MAP 65 or more, 12-lead ECG (cath lab if STEMI), temperature control. Watch for re-fibrillation.'); }
+      if (out < pRosc) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): VF ended.</b> After 2 minutes of CPR the rhythm check shows an organized rhythm and a pulse: ROSC. Post-arrest care: airway, oxygen 92 to 98%, MAP 65 or more, 12-lead ECG (cath lab if STEMI), temperature control. Watch for re-fibrillation.'); }
       else if (out < pRosc + (1 - pRosc) * 0.55) { setRhythm('pea', 46, {sbp:0, dbp:0, spo2:60, ci:0.2}); say('<b>Shock ' + n + ' delivered: VF ended, but no pulse (PEA).</b> This is common straight after a shock: the stunned heart has electrical activity but does not pump yet. Continue CPR, epinephrine, look for Hs and Ts. Do not shock PEA.'); }
-      else { setRhythm('asys', 0, {sbp:0, dbp:0, spo2:60, ci:0}); say('<b>Shock ' + n + ' delivered: VF ended in asystole.</b> Continue CPR and give epinephrine; check leads and gain. A flat line after a shock often becomes an organised rhythm with good CPR.'); }
+      else { setRhythm('asys', 0, {sbp:0, dbp:0, spo2:60, ci:0}); say('<b>Shock ' + n + ' delivered: VF ended in asystole.</b> Continue CPR and give epinephrine; check leads and gain. A flat line after a shock often becomes an organized rhythm with good CPR.'); }
       return;
     }
-    if (r === 'stach') { say('<b>Sinus tachycardia is not shockable.</b> Treat the cause (pain, fever, hypovolaemia, hypoxia, sepsis).'); return; }
-    if (!syncOn && (!odds || rOnT)) { setRhythm('vf', 0, {sbp:20, dbp:10, spo2:70, ci:0.3}, 1, 1); say('<b>VF induced.</b> ' + (odds ? 'The unsynchronised shock landed on the T wave (R-on-T, the vulnerable period) and started ventricular fibrillation. ' : 'An unsynchronised shock in an organised rhythm can land on the T wave (R-on-T) and cause ventricular fibrillation. ') + 'Always turn sync on for cardioversion. Now: CPR and defibrillate with sync off.'); return; }
+    if (r === 'stach') { say('<b>Sinus tachycardia is not shockable.</b> Treat the cause (pain, fever, hypovolemia, hypoxia, sepsis).'); return; }
+    if (!syncOn && (!odds || rOnT)) { setRhythm('vf', 0, {sbp:20, dbp:10, spo2:70, ci:0.3}, 1, 1); say('<b>VF induced.</b> ' + (odds ? 'The unsynchronized shock landed on the T wave (R-on-T, the vulnerable period) and started ventricular fibrillation. ' : 'An unsynchronized shock in an organized rhythm can land on the T wave (R-on-T) and cause ventricular fibrillation. ') + 'Always turn sync on for cardioversion. Now: CPR and defibrillate with sync off.'); return; }
     const rec = {af:200, flutter:200, svt:100, vt:100}[r], key = r === 'vt' ? 'vt' : r;
     const p = odds ? Math.min(0.98, PSUCC[key](effJ(J)) + 0.05 * (n - 1)) : (J >= {af:120, flutter:50, svt:50, vt:100}[r] ? 1 : 0);
-    const warn = syncOn ? '' : ' (Unsynchronised: this time it missed the T wave, but the next one might not. Turn SYNC on.)';
-    if (roll < p) { setRhythm('nsr', 82, {sbp:118, dbp:72, spo2:97, ci:2.8}); say('<b>' + (syncOn ? 'Synchronised shock' : 'Shock') + ' delivered (' + J + ' J' + wave + ').</b> Converted to sinus rhythm.' + warn + ' Check the pulse and blood pressure, get a 12-lead, and continue anticoagulation where indicated.'); }
-    else say('<b>' + (syncOn ? 'Synchronised shock' : 'Shock') + ' delivered (' + J + ' J' + wave + '), no change.</b>' + (odds ? ' About ' + Math.round(p * 100) + '% of shocks at this energy convert ' + RHYTHMS[r].name + '. ' : ' ') + (J < rec ? 'The 2025 AHA starting energy is ' + rec + ' J biphasic: ' : '') + 'escalate the energy, press firmly on the pads or change to anterior-posterior pads' + (r === 'af' ? ', and consider ibutilide or amiodarone before the next try' : '') + '.' + warn);
+    const warn = syncOn ? '' : ' (Unsynchronized: this time it missed the T wave, but the next one might not. Turn SYNC on.)';
+    if (roll < p) { setRhythm('nsr', 82, {sbp:118, dbp:72, spo2:97, ci:2.8}); say('<b>' + (syncOn ? 'Synchronized shock' : 'Shock') + ' delivered (' + J + ' J' + wave + ').</b> Converted to sinus rhythm.' + warn + ' Check the pulse and blood pressure, get a 12-lead, and continue anticoagulation where indicated.'); }
+    else say('<b>' + (syncOn ? 'Synchronized shock' : 'Shock') + ' delivered (' + J + ' J' + wave + '), no change.</b>' + (odds ? ' About ' + Math.round(p * 100) + '% of shocks at this energy convert ' + RHYTHMS[r].name + '. ' : ' ') + (J < rec ? 'The 2025 AHA starting energy is ' + rec + ' J biphasic: ' : '') + 'escalate the energy, press firmly on the pads or change to anterior-posterior pads' + (r === 'af' ? ', and consider ibutilide or amiodarone before the next try' : '') + '.' + warn);
   }, 900 / Math.max(speed, 0.3));
 }
 
@@ -672,7 +672,7 @@ function buildDevMenu() {
     if (['iabp', 'impella'].includes(k) && lastState) eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')};
     if (on) { if (!S.see && !['chest', 'pleural', 'pads', 'swires', 'epi'].includes(k)) toggleSee(true); highlightDevice(k); explain({title:t, what:DX[k]?.what || DEVTXT[k] || '', pearls:PEARL.dev[k]?.tid, sugg:{see:true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}}); if (hasBest(k)) setTimeout(() => devBest(k), 60); } else devExit();
   }}}, el('i', {class:'sw', style:'background:#' + (DCOL[k] ?? 0xffffff).toString(16).padStart(6, '0')}), t));
-  box.append(el('div', {class:'eb'}, el('p', {class:'small'}, 'Tap to show or hide. Devices glow through the heart wall in their colour; tap one on the heart to highlight it. Pacemaker leads: atrial orange, RV cyan, LV green.'), grid));
+  box.append(el('div', {class:'eb'}, el('p', {class:'small'}, 'Tap to show or hide. Devices glow through the heart wall in their color; tap one on the heart to highlight it. Pacemaker leads: atrial orange, RV cyan, LV green.'), grid));
   document.body.append(box); makeDrag(box, box.querySelector('.eh'));
   return box;
 }
@@ -754,7 +754,7 @@ function explain({title, what, look, tip, sugg, leads, pearls}) {
   let b = $('#explain');
   if (!b) {
     b = el('div', {id:'explain', role:'dialog', 'aria-label':'What is going on'},
-      el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => b.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => b.classList.remove('on')}}, '×')),
+      el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}), el('button', {class:'emin', 'aria-label':'Minimize', on:{click:() => b.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => b.classList.remove('on')}}, '×')),
       el('div', {class:'eb'}));
     document.body.append(b); makeDrag(b, b.querySelector('.eh'));
   }
@@ -770,7 +770,7 @@ function explain({title, what, look, tip, sugg, leads, pearls}) {
       const same = row.querySelector(`[data-l="${L}"]`).getAttribute('aria-pressed') === 'true';
       row.querySelectorAll('.lchip').forEach(x => x.setAttribute('aria-pressed', !same && x.dataset.l === L)); L3.select(same ? null : L);
       const w = L3.WALLOF[L], st = eng.st?.v ? leadOf(eng.st.v.map(x => x * eng.st.m), L) : 0;
-      info.innerHTML = same ? '' : L3.LEADINFO[L] + (w !== 'avr' ? ' Wall: <b>' + w + '</b> (' + L3.WALL[w].art + ').' : '') + (st > 0.07 ? ' <b style="color:#ff8a80">ST elevated now.</b>' : st < -0.07 ? ' <b style="color:#8ab4ff">ST depressed now (reciprocal or ischaemia).</b>' : '') + (LEADTIP[L] ? '<br><span style="color:#7fd3e6">Tidbit:</span> ' + LEADTIP[L] : '') + (same ? '' : '<br><span class="small">The glowing patch on the heart is the wall this lead looks at.</span>');
+      info.innerHTML = same ? '' : L3.LEADINFO[L] + (w !== 'avr' ? ' Wall: <b>' + w + '</b> (' + L3.WALL[w].art + ').' : '') + (st > 0.07 ? ' <b style="color:#ff8a80">ST elevated now.</b>' : st < -0.07 ? ' <b style="color:#8ab4ff">ST depressed now (reciprocal or ischemia).</b>' : '') + (LEADTIP[L] ? '<br><span style="color:#7fd3e6">Tidbit:</span> ' + LEADTIP[L] : '') + (same ? '' : '<br><span class="small">The glowing patch on the heart is the wall this lead looks at.</span>');
       if (!same) { mon.lead = L; $('#lead').value = L; mon.resize(); }
     }}}, L));
     body.append(el('div', {class:'el'}, 'Tap a lead'), row, info); }
@@ -789,7 +789,7 @@ function ctxNow() {
 function openPicture() {
   let p = $('#picture');
   if (!p) { p = el('div', {id:'picture', class:'float', role:'dialog', 'aria-label':'Clinical picture'},
-      el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '🧠 Clinical picture'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => { p.classList.remove('on'); $('#bpic')?.setAttribute('aria-pressed', 'false'); }}}, '×')),
+      el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '🧠 Clinical picture'), el('button', {class:'emin', 'aria-label':'Minimize', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => { p.classList.remove('on'); $('#bpic')?.setAttribute('aria-pressed', 'false'); }}}, '×')),
       el('div', {class:'eb'}));
     document.body.append(p); makeDrag(p, p.querySelector('.eh')); }
   p.classList.add('on'); p.classList.remove('min'); $('#bpic')?.setAttribute('aria-pressed', 'true'); refreshPicture(true);
@@ -911,7 +911,7 @@ function buildLive12() {
   const p = el('div', {id:'live12', role:'dialog', 'aria-label':'Live 12-lead ECG'},
     el('div', {class:'lh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {id:'l12t'}, 'Live 12-lead'),
       el('button', {class:'btn sm', title:'Full reading of this ECG', on:{click:open12}}, 'Reading'),
-      el('button', {class:'lx', id:'l12min', title:'Minimise', 'aria-label':'Minimise the 12-lead', on:{click:() => l12Min()}}, '–'),
+      el('button', {class:'lx', id:'l12min', title:'Minimize', 'aria-label':'Minimize the 12-lead', on:{click:() => l12Min()}}, '–'),
       el('button', {class:'lx', id:'l12big', title:'Enlarge', 'aria-label':'Enlarge the 12-lead', on:{click:() => l12Big()}}, '⤢'),
       el('button', {class:'lx', 'aria-label':'Close the 12-lead', on:{click:() => setLive12(false)}}, '×')),
     el('div', {class:'eb'}, el('canvas', {id:'l12c'}), el('div', {id:'l12r', class:'small'})));
@@ -930,7 +930,7 @@ function l12Min(force) {
   const p = $('#live12'), m = force ?? !p.classList.contains('min');
   if (m && p.classList.contains('bigw')) l12Big(false);
   if (m) { p.dataset.h = p.style.height; p.style.height = 'auto'; } else if (p.dataset.h) p.style.height = p.dataset.h;
-  p.classList.toggle('min', m); $('#l12min').textContent = m ? '▢' : '–'; $('#l12min').title = m ? 'Restore' : 'Minimise';
+  p.classList.toggle('min', m); $('#l12min').textContent = m ? '▢' : '–'; $('#l12min').title = m ? 'Restore' : 'Minimize';
 }
 function l12Big(force) {
   const p = $('#live12'), b = force ?? !p.classList.contains('bigw');
@@ -1017,7 +1017,7 @@ function toggleMed(id) {
   }
   if (starting) {
     if (key === 'wpwaf' && ['dilt', 'meto', 'esmolol', 'dig', 'adeno', 'labet'].includes(id)) {
-      msgs.push('<b>Danger:</b> blocking the AV node in AF with WPW sends every impulse down the accessory pathway. The rate climbs and can degenerate into VF. Use procainamide or synchronised cardioversion instead.');
+      msgs.push('<b>Danger:</b> blocking the AV node in AF with WPW sends every impulse down the accessory pathway. The rate climbs and can degenerate into VF. Use procainamide or synchronized cardioversion instead.');
       eng.set({rhythm:'vf', hr:0, st:{}, mods:{}}); eng.setVitals({sbp:20, dbp:10, spo2:70}); target.qv = 1; target.qa = 1; medVit = Object.assign({}, lastState.vit, {hr:0, sbp:20, dbp:10, co:0, ci:0, svr:''}); hdTable(); medTable(); note.innerHTML = msgs.join('<br>'); return;
     }
     const fx = rhythmEffect(key, eng.hr, [id]);
@@ -1027,7 +1027,7 @@ function toggleMed(id) {
           recalcMeds(); medTable(); };
         if (fx.out.pause) { eng.set({rhythm:'asys', hr:0}); setTimeout(go, 3500 / Math.max(speed, 0.3)); } else go(); }
     }
-    if (m.hr === 0 && m.con === 0 && m.svr === 0 && m.pre === 0 && !fx) msgs.push(m.name + ' has no direct haemodynamic effect in this rhythm.');
+    if (m.hr === 0 && m.con === 0 && m.svr === 0 && m.pre === 0 && !fx) msgs.push(m.name + ' has no direct hemodynamic effect in this rhythm.');
   }
   if (!ARREST.includes(eng.rhythm)) recalcMeds();
   note.innerHTML = msgs.join('<br>') || (starting ? m.name + ' started.' : m.name + ' stopped.');
@@ -1197,7 +1197,7 @@ function openImg(im) {
 // systematic read of the current 12-lead, calculated from the same heart vector that draws it
 function read12() {
   const out = [], r = eng.rhythm, m = eng.mods, hr = eng.hrNow();
-  out.push(`<b>Rate and rhythm:</b> ${['vf', 'asys'].includes(r) ? 'no organised rate' : hr + ' a minute'}, ${RHYTHMS[r].name}.`);
+  out.push(`<b>Rate and rhythm:</b> ${['vf', 'asys'].includes(r) ? 'no organized rate' : hr + ' a minute'}, ${RHYTHMS[r].name}.`);
   const b = [...eng.beats].reverse().find(x => x.q !== null && x.q < eng.t - 0.6);
   if (b && !['vf', 'asys', 'tdp', 'pmvt'].includes(r)) {
     let sx = 0, sy = 0; for (let x = 0; x < (b.wide || m.wideQRS || m.lbbb || m.rbbb ? 0.16 : 0.1); x += 0.002) { const D = eng.dip(b.q + x); sx += D[0]; sy += D[1]; }
@@ -1205,7 +1205,7 @@ function read12() {
     const axTxt = ax >= -30 && ax <= 90 ? 'normal' : ax < -30 && ax >= -90 ? 'left axis deviation' : ax > 90 && ax <= 180 ? 'right axis deviation' : 'extreme (northwest) axis';
     out.push(`<b>Axis:</b> about ${ax}° (${axTxt}). Quick check: QRS in lead I is ${sx > 0 ? 'positive' : 'negative'} and in aVF is ${-sy > 0 ? 'positive' : 'negative'}.`);
     const wide = b.wide || m.wideQRS || m.lbbb || m.rbbb;
-    const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'vt' ? 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation' : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'hyperkalaemia widens the QRS' : m.delta ? 'pre-excitation (delta wave)' : r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
+    const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'vt' ? 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation' : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'hyperkalemia widens the QRS' : m.delta ? 'pre-excitation (delta wave)' : r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
     out.push(`<b>QRS:</b> ${wide ? 'wide (120 ms or more): ' + why : 'narrow (under 120 ms): normal conduction through the His-Purkinje system'}.`);
     if (!wide && b.p != null) out.push(`<b>PR:</b> about ${Math.round((b.pr || 0.16) * 1000)} ms${b.pr > 0.2 ? ' (prolonged: first-degree block)' : m.delta ? ' (short, with a delta wave)' : ''}.`);
     const rr = 60 / Math.max(eng.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) + 0.04, qtc = qt / Math.sqrt(rr);
@@ -1218,7 +1218,7 @@ function read12() {
       (eng.st.name.startsWith('inferior') ? ' III higher than II with depression in I suggests the RCA; get right-sided leads (V4R) for RV infarction.' : eng.st.name.startsWith('anterior') ? ' Elevation also in I and aVL means a proximal LAD occlusion (large territory).' : eng.st.name.startsWith('lateral') ? ' ST depression in V1 to V3 is the posterior wall: record V7 to V9.' : eng.st.name.startsWith('diffuse sub') ? ' Elevation in aVR with widespread depression: left main or three-vessel disease.' : ' Concave elevation in most leads with PR depression and PR elevation in aVR: pericarditis.'));
   }
   const extra = [];
-  if (m.peakedT) extra.push('tall, narrow, peaked T waves (hyperkalaemia)'); if (m.lvh) extra.push('LVH by voltage (S in V1 + R in V5 or V6 over 35 mm) with lateral strain'); if (m.s1q3t3) extra.push('S1 Q3 T3 and T inversion in V1 to V4: right heart strain (PE)');
+  if (m.peakedT) extra.push('tall, narrow, peaked T waves (hyperkalemia)'); if (m.lvh) extra.push('LVH by voltage (S in V1 + R in V5 or V6 over 35 mm) with lateral strain'); if (m.s1q3t3) extra.push('S1 Q3 T3 and T inversion in V1 to V4: right heart strain (PE)');
   if (m.invTV) extra.push('deep T inversion in V1 to V4 (Wellens pattern: critical proximal LAD stenosis)'); if (m.invT) extra.push('widespread T wave inversion'); if (m.lowVolt) extra.push('low voltage'); if (m.alternans) extra.push('electrical alternans: QRS height alternates beat to beat (large effusion)');
   if (m.brugada) extra.push('type 1 Brugada pattern: coved ST elevation of 2 mm or more falling into an inverted T in V1 and V2'); if (m.wellA) extra.push('biphasic T waves in V2 and V3 (Wellens type A: critical proximal LAD stenosis)');
   if (m.dewinter) extra.push('upsloping ST depression at the J point in V1 to V6 with tall symmetric T waves (de Winter: a STEMI equivalent, proximal LAD occlusion)'); if (m.delta) extra.push('short PR with a slurred upstroke (delta wave): pre-excitation (WPW)');
@@ -1230,14 +1230,14 @@ const LEADTIP = {
   I:'Lead I and aVF together give the quickest axis check: I positive and aVF negative is left axis deviation (think LAFB, inferior MI, LVH).',
   II:'Use lead II for rhythm strips: P waves are biggest here. A P wave over 2.5 mm tall in II suggests right atrial enlargement (P pulmonale).',
   III:'ST elevation in III greater than in II, with ST depression in I, points to the RCA. Get V4R to check for RV infarction before giving nitrates.',
-  aVR:'ST elevation in aVR with widespread ST depression elsewhere suggests left main or three-vessel disease, or diffuse subendocardial ischaemia.',
+  aVR:'ST elevation in aVR with widespread ST depression elsewhere suggests left main or three-vessel disease, or diffuse subendocardial ischemia.',
   aVL:'ST depression in aVL can be the earliest sign of an inferior STEMI, appearing before the inferior ST rises.',
   aVF:'Q waves in III and aVF (and II) mark an old inferior MI. An isolated small Q in III alone is often normal.',
   V1:'Electrodes placed too high (2nd intercostal space) give an rSr′ in V1 and fake T-wave inversion. A tall R in V1 means RBBB, posterior MI, RVH, WPW or misplaced leads.',
   V2:'Deep ST depression in V1 to V3 with upright T waves is a posterior STEMI until proven otherwise: add V7 to V9 on the back.',
   V3:'Poor R-wave progression (R in V3 under 3 mm) suggests an old anterior MI, LVH or lead misplacement.',
   V4:'Place V4 under the breast, not on it. V4R (the same spot on the right chest) is the most useful lead for RV infarction.',
-  V5:'Lateral ST depression in V5 and V6 during exercise or tachycardia means subendocardial ischaemia; ST depression with LVH can be strain.',
+  V5:'Lateral ST depression in V5 and V6 during exercise or tachycardia means subendocardial ischemia; ST depression with LVH can be strain.',
   V6:'V6 is in the mid-axillary line at the level of V4. Placing it too far forward makes lateral changes harder to see.',
 };
 // tap a lead label on the heart: switch on the 12-lead view if needed, select it and show where it looks
@@ -1249,8 +1249,8 @@ function show12OnHeart(on) {
   L3.setOn(on); const b = $('#b12h'); if (b) b.setAttribute('aria-pressed', on);
   if (!on) return;
   if (S.see) toggleSee(false); goView('front'); setView('front', false, defaultDist() * 1.3);
-  explain({title:'12-lead ECG on the heart', what:'Each coloured arrow is the direction one lead looks from. The six limb leads lie in the frontal plane (I, II, III, aVR, aVL, aVF) and the six chest leads in the horizontal plane (V1 to V6). The arrow in the middle is the heart\'s electrical vector: one recorded beat replayed slowly (you can change the speed or pause in the box at the top of the heart view). A lead records an upward deflection when the arrow points toward it and a downward one when it points away. The arrow is yellow for the P wave, blue for the QRS, red for the ST segment and pink for the T wave, and its tip draws a loop for each.',
-    look:['Inferior (II, III, aVF) orange · septal (V1, V2) blue · anterior (V3, V4) purple · lateral (I, aVL, V5, V6) green · aVR grey', 'Watch the blue QRS arrow swing toward II and V5: that is why the QRS is tallest there', 'A lead\'s ball grows when the arrow points at it, and the small trace shows the same moment on that lead', 'Labels turn red where the ST is raised and blue where it is depressed (try an anterior or inferior STEMI case)', 'Tap a lead below to see what it looks at'],
+  explain({title:'12-lead ECG on the heart', what:'Each colored arrow is the direction one lead looks from. The six limb leads lie in the frontal plane (I, II, III, aVR, aVL, aVF) and the six chest leads in the horizontal plane (V1 to V6). The arrow in the middle is the heart\'s electrical vector: one recorded beat replayed slowly (you can change the speed or pause in the box at the top of the heart view). A lead records an upward deflection when the arrow points toward it and a downward one when it points away. The arrow is yellow for the P wave, blue for the QRS, red for the ST segment and pink for the T wave, and its tip draws a loop for each.',
+    look:['Inferior (II, III, aVF) orange · septal (V1, V2) blue · anterior (V3, V4) purple · lateral (I, aVL, V5, V6) green · aVR gray', 'Watch the blue QRS arrow swing toward II and V5: that is why the QRS is tallest there', 'A lead\'s ball grows when the arrow points at it, and the small trace shows the same moment on that lead', 'Labels turn red where the ST is raised and blue where it is depressed (try an anterior or inferior STEMI case)', 'Tap a lead below to see what it looks at'],
     sugg:null, leads:true});
 }
 
@@ -1399,10 +1399,10 @@ const fmtT = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart
 function chStab() { if (!G.on) return 0; const st = chSteps(); return Math.max(0, Math.min(1, G.done.size / st.length - G.h * 0.12 - (G.arrest || G.evOn ? 0.35 : 0))); }
 function chBar() { const v = chStab(), c = v > 0.66 ? 'var(--ok)' : v > 0.33 ? 'var(--warn)' : 'var(--bad)';
   document.querySelectorAll('.chbar i').forEach(i => { i.style.width = Math.max(4, v * 100) + '%'; i.style.background = c; });
-  const q = $('#qtxs'); if (q) q.textContent = G.on ? (G.over ? (G.won ? '✓ Stabilised' : '✗ Lost') : G.done.size + ' of ' + chSteps().length + ' fixed' + (G.arrest ? ' · ARREST' : G.evOn ? ' · ⚠' : '')) : ''; }
+  const q = $('#qtxs'); if (q) q.textContent = G.on ? (G.over ? (G.won ? '✓ Stabilized' : '✗ Lost') : G.done.size + ' of ' + chSteps().length + ' fixed' + (G.arrest ? ' · ARREST' : G.evOn ? ' · ⚠' : '')) : ''; }
 function chDebrief() {
   const st = chSteps(), t = (Date.now() - G.t0) / 1000, stars = !G.won ? 0 : Math.max(1, 3 - (G.mistakes > 0) - (G.mistakes > 2 || G.hints > 1));
-  explain({title:G.won ? '✓ Patient stabilised ' + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '✗ The patient did not survive', what:(G.won ? 'Well done. ' : 'Too many harmful choices or too long without the right treatment. ') + 'Time ' + fmtT(t) + ', ' + G.mistakes + ' harmful or out-of-order ' + (G.mistakes === 1 ? 'choice' : 'choices') + ', ' + G.wasted + ' not needed.', look:st.map((x, i) => (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or ') + ': ' + x.why), tip:'Try a harder level, or the same case again to beat your time.', pearls:PEARL.case[G.id]?.tid?.slice(0, 3)});
+  explain({title:G.won ? '✓ Patient stabilized ' + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '✗ The patient did not survive', what:(G.won ? 'Well done. ' : 'Too many harmful choices or too long without the right treatment. ') + 'Time ' + fmtT(t) + ', ' + G.mistakes + ' harmful or out-of-order ' + (G.mistakes === 1 ? 'choice' : 'choices') + ', ' + G.wasted + ' not needed.', look:st.map((x, i) => (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or ') + ': ' + x.why), tip:'Try a harder level, or the same case again to beat your time.', pearls:PEARL.case[G.id]?.tid?.slice(0, 3)});
   chRender();
 }
 function chHint() { if (!G.on || G.over) return; G.hints++;
@@ -1425,7 +1425,7 @@ function chRender() {
   box.append(el('ul', {class:'chlog'}, G.log.slice(0, 10).map(l => el('li', {class:l.cls || ''}, el('b', {}, l.icon + ' '), l.text))));
   if (G.arrest) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Cardiac arrest: ' + RHYTHMS[G.arrest].name), el('div', {}, 'Fix this first.')));
   else if (G.evOn) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Complication'), el('div', {}, chRec().event.msg)));
-  if (G.over) box.append(el('div', {class:'combo ' + (G.won ? 'tip' : 'danger')}, el('b', {}, G.won ? '✓ Stabilised' : '✗ Patient lost'), el('div', {}, st.map((x, i) => el('div', {}, (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or '))))));
+  if (G.over) box.append(el('div', {class:'combo ' + (G.won ? 'tip' : 'danger')}, el('b', {}, G.won ? '✓ Stabilized' : '✗ Patient lost'), el('div', {}, st.map((x, i) => el('div', {}, (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or '))))));
   chBar(); qtxRender();
 }
 const curLvl = () => document.querySelector('#p-chal .seg [aria-pressed=true]')?.dataset.lv || 'easy';
@@ -1482,13 +1482,13 @@ function dfOpen(why) {
 function buildDefib() {
   const b = (label, cls, f, title) => el('button', {class:'dfb ' + (cls || ''), title:title || label, on:{click:f}}, label);
   const p = el('div', {id:'defib', class:'float', role:'dialog', 'aria-label':'Defibrillator and pacer'},
-    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '⚡ Defibrillator / pacer'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => { p.classList.remove('on'); DF.open = false; }}}, '×')),
+    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '⚡ Defibrillator / pacer'), el('button', {class:'emin', 'aria-label':'Minimize', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => { p.classList.remove('on'); DF.open = false; }}}, '×')),
     el('div', {class:'eb dfbody'},
       el('div', {class:'dfscreen'}, el('canvas', {id:'dfc'}), el('div', {class:'dfnum', id:'dfnum'})),
       el('div', {class:'dfside'},
         el('div', {class:'dfdial', role:'radiogroup', 'aria-label':'Mode'}, ...['off', 'monitor', 'defib', 'pacer'].map(m => el('button', {class:'dfm', 'data-m':m, on:{click:() => dfMode(m)}}, m === 'defib' ? 'DEFIB' : m.toUpperCase()))),
         el('div', {class:'dfrow'}, el('span', {class:'dfl'}, '1 Energy'), b('▼', '', () => dfJ(-1), 'Lower energy'), el('b', {id:'dfJ'}, '120 J'), b('▲', '', () => dfJ(1), 'Raise energy')),
-        el('div', {class:'dfrow'}, b('SYNC', 'sync', dfSync, 'Synchronise the shock to the R wave (cardioversion)'), b('ANALYZE', '', dfAnalyze, 'Let the machine say whether the rhythm is shockable')),
+        el('div', {class:'dfrow'}, b('SYNC', 'sync', dfSync, 'Synchronize the shock to the R wave (cardioversion)'), b('ANALYZE', '', dfAnalyze, 'Let the machine say whether the rhythm is shockable')),
         el('div', {class:'dfrow'}, b('Biphasic', 'wave', dfWave, 'Waveform: biphasic (modern) or monophasic (older machines need more energy)'), b('Real odds', 'odds', dfOdds, 'Real-world success rates (shocks sometimes fail) or teaching mode (the right shock always works)')),
         el('div', {class:'dfrow'}, b('2 CHARGE', 'charge', dfCharge), b('3 SHOCK', 'shock', dfShock), b('Disarm', 'sm', dfDisarm, 'Dump the charge safely')),
         el('div', {class:'dfpace'}, el('div', {class:'dfl'}, 'Pacer'),
@@ -1512,7 +1512,7 @@ function dfMode(m) {
   if (m === 'pacer') { if (!DF.thr) DF.thr = 50 + Math.round(Math.random() * 7) * 5; eng.ext = {on:true, rate:DF.rate, mA:DF.mA, thr:DF.thr}; DF.pulseOK = false;
     dfMsg('Pacing at ' + DF.rate + ' a minute. Raise the <b>output</b> until every pacing spike is followed by a <b>wide QRS and broad T wave</b> (electrical capture). Then check a femoral pulse.', 'tip'); }
   else { if (eng.ext) { eng.ext = null; pacedVitals(false); } }
-  if (m === 'defib') dfMsg('Choose the energy. For an organised rhythm with a pulse press <b>SYNC</b> first (cardioversion). Then CHARGE and SHOCK. Say "clear" before you shock.', 'tip');
+  if (m === 'defib') dfMsg('Choose the energy. For an organized rhythm with a pulse press <b>SYNC</b> first (cardioversion). Then CHARGE and SHOCK. Say "clear" before you shock.', 'tip');
   if (m === 'monitor') dfMsg('Monitoring through the pads.');
   if (m === 'off') dfMsg('Off.');
   dfRender();
@@ -1523,7 +1523,7 @@ function dfJ(d) { const i = Math.max(0, Math.min(JLIST.length - 1, JLIST.indexOf
 function dfSync() { DF.sync = !DF.sync; mon.sync = DF.sync; dfMsg(DF.sync ? 'SYNC on: white markers sit on each R wave. The shock fires on the next marker, so hold SHOCK until it goes.' : 'SYNC off: the shock fires straight away (defibrillation).'); dfRender(); }
 function dfAnalyze() { const r = eng.rhythm, pl = (eng.vit.sbp || 0) < 50;
   const sh = ['vf', 'tdp', 'pmvt'].includes(r) || (r === 'vt' && pl);
-  dfMsg(sh ? '<b>Shock advised.</b> ' + RHYTHMS[r].name + '. Unsynchronised shock: biphasic 120 to 200 J (maker\'s dose, or the maximum if unknown), monophasic 360 J. Then CPR straight away for 2 minutes.' : '<b>No shock advised</b> (' + RHYTHMS[r].name + '). ' + (['asys', 'pea'].includes(r) ? 'Continue CPR and epinephrine.' : 'If this is an unstable organised rhythm with a pulse, use synchronised cardioversion.'), sh ? 'bad' : ''); }
+  dfMsg(sh ? '<b>Shock advised.</b> ' + RHYTHMS[r].name + '. Unsynchronized shock: biphasic 120 to 200 J (maker\'s dose, or the maximum if unknown), monophasic 360 J. Then CPR straight away for 2 minutes.' : '<b>No shock advised</b> (' + RHYTHMS[r].name + '). ' + (['asys', 'pea'].includes(r) ? 'Continue CPR and epinephrine.' : 'If this is an unstable organized rhythm with a pulse, use synchronized cardioversion.'), sh ? 'bad' : ''); }
 function dfCharge() {
   if (DF.mode !== 'defib') return dfMsg('Turn the dial to <b>DEFIB</b> first.', 'bad');
   if (DF.charging) return; DF.charging = true; DF.charged = 0; dfMsg('Charging to ' + DF.J + ' J… (CPR continues while it charges)'); dfRender();
@@ -1554,7 +1554,7 @@ function dfFire(J, sync) {
     const id = sync ? 'cardiovert' : 'defib', need = sync ? NEEDJ[r] || 100 : 120;
     shockFire();
     if (J < need && !G.arrest || (G.arrest && !sync && J < 120)) { dfMsg('<b>Shock delivered (' + J + ' J), no change.</b> Too little energy: ' + (sync ? RHYTHMS[r].name + ' usually needs ' + need + ' J or more' : 'defibrillation needs 120 to 200 J biphasic') + '.' + after, 'bad'); return; }
-    dfMsg('<b>Shock delivered (' + J + ' J' + (sync ? ', synchronised' : '') + ').</b>' + after);
+    dfMsg('<b>Shock delivered (' + J + ' J' + (sync ? ', synchronized' : '') + ').</b>' + after);
     setTimeout(() => chAct(id, {dev:true}), 600 / Math.max(speed, 0.3)); return;
   }
   mon.sync = sync; shock(J); mon.sync = false;
@@ -1614,7 +1614,7 @@ function dripOpen() {
 }
 function buildDrips() {
   const p = el('div', {id:'dripbox', class:'float', role:'dialog', 'aria-label':'Drips'},
-    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '💉 Drips: titrate and watch'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => p.classList.remove('on')}}, '×')),
+    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '💉 Drips: titrate and watch'), el('button', {class:'emin', 'aria-label':'Minimize', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:() => p.classList.remove('on')}}, '×')),
     el('div', {class:'eb', id:'dripbody'}));
   document.body.append(p); makeDrag(p, p.querySelector('.eh'));
   setInterval(dripLoop, 250); return p;
@@ -1763,7 +1763,7 @@ function listenClose() { $('#listen')?.classList.remove('on'); LS.open = false; 
 function listenSite(k) { HS.setSite(k); listenRender(); }
 function buildListen() {
   const p = el('div', {id:'listen', class:'float', role:'dialog', 'aria-label':'Listen to the heart'},
-    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '🩺 Listen to the heart'), el('button', {class:'emin', 'aria-label':'Minimise', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:listenClose}}, '×')),
+    el('div', {class:'eh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {class:'et'}, '🩺 Listen to the heart'), el('button', {class:'emin', 'aria-label':'Minimize', on:{click:() => p.classList.toggle('min')}}, '–'), el('button', {class:'ex', 'aria-label':'Close', on:{click:listenClose}}, '×')),
     el('div', {class:'eb lsbody'},
       el('div', {class:'lssites', role:'radiogroup', 'aria-label':'Where to listen'}, ...Object.entries(HS.SITES).map(([k, x]) => el('button', {class:'lsb', 'data-s':k, title:x.where, on:{click:() => listenSite(k)}}, el('b', {}, x.short), ' ' + x.sn))),
       el('canvas', {id:'lsc', 'aria-label':'Phonocardiogram under lead II'}),

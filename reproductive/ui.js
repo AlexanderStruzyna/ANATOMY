@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=177';
+import * as C from './core.js?v=214';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=177';
-import {CASES, GROUPS, caseById} from './cases.js?v=177';
-import {EXAMS, REVIEW} from './exam.js?v=177';
-import {QB} from './qbank.js?v=177';
-import {IMG, IMGP} from './images.js?v=177';
-import {initTreat} from './treat.js?v=177';
-import {initLearn} from './learn.js?v=177';
-import * as PGX from './pregui.js?v=177';
+import {INFO, keyFor} from './info.js?v=214';
+import {CASES, GROUPS, caseById} from './cases.js?v=214';
+import {EXAMS, REVIEW} from './exam.js?v=214';
+import {QB} from './qbank.js?v=214';
+import {IMG, IMGP} from './images.js?v=214';
+import {initTreat} from './treat.js?v=214';
+import {initLearn} from './learn.js?v=214';
+import * as PGX from './pregui.js?v=214';
 import './travel.js?v=18';
-import * as LAB from './labour.js?v=177';
-import * as TLM from './timeline.js?v=177';
+import * as LAB from './labour.js?v=214';
+import * as TLM from './timeline.js?v=214';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -199,7 +199,7 @@ function buildExplore() {
   host.innerHTML = `<h2>Explore</h2><p class="small">Tap anything on the model for its card (drag the card by its title, resize from the corner). The tapped part is isolated with a glowing outline and the rest turns faint; tap empty space to bring everything back, or use ◎ Focus to switch between faint, hidden and off. Skin starts off; turn it on with the Skin button.</p>
     <div class="sexsw"><button class="btn" data-s="F">♀ Female</button><button class="btn" data-s="M">♂ Male</button></div>
     <h3>Layers</h3><div>${C.LAYERS.filter(([k]) => !(S.sex === 'M' && k === 'breast')).map(([k, n]) => `<label class="chk"><input type="checkbox" data-l="${k}" ${S.layer[k] ? 'checked' : ''}> ${n}</label>`).join('')}</div>
-    ${S.sex === 'M' ? '<label class="chk"><input type="checkbox" id="zones"> Colour the prostate zones (blue peripheral, amber transition, green central)</label>' : ''}
+    ${S.sex === 'M' ? '<label class="chk"><input type="checkbox" id="zones"> Color the prostate zones (blue peripheral, amber transition, green central)</label>' : ''}
     <h3>Find a structure</h3><input type="search" id="sq" placeholder="Search: ovary, uterine artery, prostate…" aria-label="Search structures"><div class="slist" id="slist"></div>`;
   for (const b of host.querySelectorAll('.sexsw .btn')) b.onclick = () => setSex(b.dataset.s);
   for (const i of host.querySelectorAll('input[data-l]')) i.onchange = () => { if (i.dataset.l === 'skin') { UI.skin = i.checked ? 1 : 0; C.setSkin(UI.skin); } else C.setLayer(i.dataset.l, i.checked); syncTools(); };
@@ -224,7 +224,7 @@ function hormones(day) {   // relative levels (0-1) for the chart: FSH, LH, estr
   return {fsh:0.35 + 0.25 * g(day, 3, 4) + 0.3 * g(day, 13.5, 0.9), lh:0.2 + 0.8 * g(day, 13.8, 0.8), e2:0.15 + 0.75 * g(day, 12.8, 2.4) + 0.35 * g(day, 21, 3.2), p4:0.05 + 0.85 * g(day, 21, 3.6)};
 }
 const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase, a fairly fixed ~14 days (cycle-length differences come from the follicular phase): the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.3–0.5 °C. If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
-const WEEK = w => w < 12 ? 'First trimester: organogenesis (embryonic weeks 3–8 after conception, i.e. gestational weeks 5–10, are the most sensitive to teratogens). hCG rises ~50–100% every 48 h early (a rise under ~35% in 48 h is worrying) and peaks at 8–10 weeks. Fetal heart visible from ~6 weeks on transvaginal ultrasound.' : w < 20 ? 'Second trimester: the uterus rises out of the pelvis (12 weeks). Quickening at 16–20 weeks. Anatomy scan at 18–22 weeks. BP lowest now.' : w < 28 ? 'Fundus at the umbilicus at 20 weeks. Viability ~22–24 weeks. Glucose screening at 24–28 weeks. After 20 weeks, lying flat compresses the IVC: tilt left.' : w < 37 ? 'Third trimester: anti-D at 28 weeks if Rh-negative; Tdap at 27–36 weeks; GBS swab at 36–37+6 weeks; cardiac output and plasma volume near their peak; watch BP for pre-eclampsia.' : 'Term: early 37–38+6, full 39–40+6, late 41–41+6 weeks. In a first pregnancy the head often engages before labour (lightening), the cervix ripens. Induction is offered at 41 weeks; at 39 weeks for some.';
+const WEEK = w => w < 12 ? 'First trimester: organogenesis (embryonic weeks 3–8 after conception, i.e. gestational weeks 5–10, are the most sensitive to teratogens). hCG rises ~50–100% every 48 h early (a rise under ~35% in 48 h is worrying) and peaks at 8–10 weeks. Fetal heart visible from ~6 weeks on transvaginal ultrasound.' : w < 20 ? 'Second trimester: the uterus rises out of the pelvis (12 weeks). Quickening at 16–20 weeks. Anatomy scan at 18–22 weeks. BP lowest now.' : w < 28 ? 'Fundus at the umbilicus at 20 weeks. Viability ~22–24 weeks. Glucose screening at 24–28 weeks. After 20 weeks, lying flat compresses the IVC: tilt left.' : w < 37 ? 'Third trimester: anti-D at 28 weeks if Rh-negative; Tdap at 27–36 weeks; GBS swab at 36–37+6 weeks; cardiac output and plasma volume near their peak; watch BP for pre-eclampsia.' : 'Term: early 37–38+6, full 39–40+6, late 41–41+6 weeks. In a first pregnancy the head often engages before labor (lightening), the cervix ripens. Induction is offered at 41 weeks; at 39 weeks for some.';
 function renderCycle() {
   const host = $('#p-cyc'); const P = S.preg;
   if (S.sex === 'M') {
@@ -243,11 +243,11 @@ function renderCycle() {
     <div class="rowr"><span>Placenta</span><select id="plac">${['fundal', 'anterior', 'posterior', 'lowlying', 'previa'].map(k => `<option value="${k}" ${P?.plac === k ? 'selected' : ''}>${{fundal:'Fundal (normal)', anterior:'Anterior', posterior:'Posterior', lowlying:'Low-lying (< 2 cm from the os)', previa:'Previa (covering the os)'}[k]}</option>`).join('')}</select></div>
     <div class="rowr"><span>Presentation</span><select id="pres">${['cephalic', 'breech', 'transverse'].map(k => `<option ${P?.pres === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
     <div id="pgx"></div>
-    <h3>Labour</h3><button class="btn go" id="lplay" style="margin:2px 0 6px">▶ Watch a birth, step by step (cardinal movements)</button><label class="chk"><input type="checkbox" id="lab" ${P?.labor ? 'checked' : ''}> In labour (term)</label>
+    <h3>Labor</h3><button class="btn go" id="lplay" style="margin:2px 0 6px">▶ Watch a birth, step by step (cardinal movements)</button><label class="chk"><input type="checkbox" id="lab" ${P?.labor ? 'checked' : ''}> In labor (term)</label>
     <div class="rowr"><span>Dilation <b id="dilv">${P?.dil ?? 0}</b> cm</span><input type="range" id="dil" min="0" max="10" value="${P?.dil ?? 0}"></div>
     <div class="rowr"><span>Effacement <b id="effv">${P?.eff ?? 0}</b>%</span><input type="range" id="eff" min="0" max="100" step="10" value="${P?.eff ?? 0}"></div>
     <div class="rowr"><span>Station <b id="stv">${P?.station ?? -3}</b></span><input type="range" id="st" min="-3" max="3" value="${P?.station ?? -3}"></div>
-    <div class="facts">Station is the leading bony part of the head relative to the ischial spines (0). Active labour from 6 cm. The cervix ring on the model opens with dilation and thins with effacement.</div>
+    <div class="facts">Station is the leading bony part of the head relative to the ischial spines (0). Active labor from 6 cm. The cervix ring on the model opens with dilation and thins with effacement.</div>
     <h3>After birth</h3><div class="bar"><button class="btn sm" id="ppf">Postpartum uterus (firm)</button><button class="btn sm" id="ppb">Boggy uterus (atony)</button></div>
     <div class="facts">After delivery the uterus is at the umbilicus and should be firm; it shrinks by about 1 cm a day and is back in the pelvis by ~2 weeks (involution). Lochia: rubra (days 1–4), serosa, then alba.</div>`;
   const upd = () => {
@@ -418,7 +418,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=177').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=214').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -450,7 +450,7 @@ function showQ() {
 function buildAbout() {
   $('#p-about').innerHTML = `<h2>About</h2><p>A teaching model of the female and male reproductive systems for critical care and general medicine study. Not for clinical decisions: always follow local protocols.</p>
     <h3>Model</h3><p>Skeleton, pelvic floor, male genital organs, urinary tract, bowel and large vessels: BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan). The female tract, vulva, breasts, scrotum, spermatic cord, perineal muscles, the fetus and the pregnant uterus, and the small vessels, nerves and ligaments are drawn for this simulator from textbook anatomy, fitted to that pelvis. The skeleton is the dataset's male pelvis in both modes, so pelvic shape differences (wider female inlet and subpubic arch) are described in the cards rather than shown.</p>
-    <h3>Sources for clinical content</h3><p>ACOG practice bulletins (PPH, hypertension in pregnancy, ectopic pregnancy, FHR monitoring), CDC STI Treatment Guidelines 2021, AHA 2023 maternal cardiac arrest statement, AUA and EAU urology guidelines, WOMAN trial, WHO guidance on female genital mutilation, Endocrine Society and WPATH SOC 8 guidance on gender-affirming care, CDC contraception guidance (US MEC/SPR), consensus statements on differences of sex development. Real images are from open-access articles (NLM Open-i/PubMed Central) and Wikimedia Commons, each credited under its picture with its licence.</p>`;
+    <h3>Sources for clinical content</h3><p>ACOG practice bulletins (PPH, hypertension in pregnancy, ectopic pregnancy, FHR monitoring), CDC STI Treatment Guidelines 2021, AHA 2023 maternal cardiac arrest statement, AUA and EAU urology guidelines, WOMAN trial, WHO guidance on female genital mutilation, Endocrine Society and WPATH SOC 8 guidance on gender-affirming care, CDC contraception guidance (US MEC/SPR), consensus statements on differences of sex development. Real images are from open-access articles (NLM Open-i/PubMed Central) and Wikimedia Commons, each credited under its picture with its license.</p>`;
 }
 
 // ---------------- monitor: vitals and CTG ----------------

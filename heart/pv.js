@@ -21,7 +21,7 @@
     cPV = H.canvas('min(52vh,330px)'); cWg = H.canvas('min(46vh,300px)');
     cPV.c.setAttribute('aria-label', 'Pressure-volume loop of the left ventricle'); cWg.c.setAttribute('aria-label', 'Wiggers diagram: pressures, volume and ECG over time');
     const nb = el('button', {class:'hb', 'aria-pressed':'true', on:{click:() => { showNorm = !showNorm; nb.setAttribute('aria-pressed', showNorm); }}}, 'Normal loop for comparison');
-    b.append(el('div', {class:'hsm'}, 'The dot runs round the loop in time with the 3D heart. Colours: ', el('b', {style:'color:#ffb34d'}, 'isovolumic contraction'), ', ', el('b', {style:'color:#ff5a5a'}, 'ejection'), ', ', el('b', {style:'color:#c07cff'}, 'isovolumic relaxation'), ', ', el('b', {style:'color:#4fb6ff'}, 'filling'), '.'),
+    b.append(el('div', {class:'hsm'}, 'The dot runs round the loop in time with the 3D heart. Colors: ', el('b', {style:'color:#ffb34d'}, 'isovolumic contraction'), ', ', el('b', {style:'color:#ff5a5a'}, 'ejection'), ', ', el('b', {style:'color:#c07cff'}, 'isovolumic relaxation'), ', ', el('b', {style:'color:#4fb6ff'}, 'filling'), '.'),
       el('div', {class:'twocol'}, el('div', {}, cPV.c), el('div', {}, cWg.c)),
       el('div', {class:'hsm'}, 'Wiggers diagram (right or below): S1 = mitral and tricuspid valves shut, AVO = aortic valve opens, S2 = aortic and pulmonary valves shut, MVO = mitral valve opens. Shading shows each phase.'),
       el('div', {class:'hrow'}, nb),
@@ -31,7 +31,7 @@
       on:{input:e => { WI[k] = +e.target.value; o.textContent = Math.round(WI[k] * 100) + '%'; wiOn = true; wiLabel = 'Your settings'; }}}); i.dataset.k = k; return el('label', {class:'hsl', title:tip}, lab, i, o); };
     b.append(sl('pre', 'Preload (filling)', 'End-diastolic volume: fluids raise it, diuretics and venodilators lower it'),
       sl('aft', 'Afterload', 'Arterial elastance (Ea): vasoconstrictors raise it, vasodilators lower it'),
-      sl('con', 'Contractility', 'Slope of the end-systolic pressure-volume line (Ees): inotropes raise it, ischaemia and beta-blockers lower it'));
+      sl('con', 'Contractility', 'Slope of the end-systolic pressure-volume line (Ees): inotropes raise it, ischemia and beta-blockers lower it'));
     const pr = el('div', {class:'hrow'});
     PRESET.forEach(([n, w, txt]) => pr.append(el('button', {class:'hb', on:{click:() => setWI(w, n, txt)}}, n)));
     pr.append(el('button', {class:'hb warn', on:{click:() => { setWI({pre:1, aft:1, con:1}, '', ''); wiOn = false; }}}, 'Clear'));
@@ -98,7 +98,7 @@
       lab('AV opens', m.edv - (m.kind === 'mr' || m.kind === 'vsd' ? 0.14 * m.tsv : 0), m.dbp, 6, 0, X(m.edv) > W - 80 ? 'right' : 'left');
       lab('AV closes (S2)', m.esv, m.esp, -6, -10, 'right');
       lab('MV opens', m.esv, m.pmin, -6, 8, 'right');
-    } else { ctx.textAlign = 'center'; ctx.fillStyle = '#ffb35c'; ctx.fillText('No organised contraction: no loop, no stroke volume', x0 + w / 2, y0 + 18); }
+    } else { ctx.textAlign = 'center'; ctx.fillStyle = '#ffb35c'; ctx.fillText('No organized contraction: no loop, no stroke volume', x0 + w / 2, y0 + 18); }
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,120,120,.9)'; ctx.font = '11px system-ui,sans-serif'; ctx.fillText('ESPVR', x0 + 6, y0 + 10);
     ctx.fillStyle = 'rgba(79,182,255,.9)'; ctx.fillText('EDPVR', Math.min(W - 50, X(m.edv) + 8), Math.max(y0 + 22, Y(m.edpvr(Math.min(vmax, m.edv * 1.12))) - 4));
     if (mw) { ctx.fillStyle = '#5fe08a'; ctx.textAlign = 'right'; ctx.fillText('- - ' + (wiLabel || 'what if'), W - 12, y0 + 10); }

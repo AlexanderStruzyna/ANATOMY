@@ -1,9 +1,9 @@
 // Treat tab: pick a case and a level, then manage the patient while the body responds. Easy shows the next step and the
 // patient does not worsen. Medium: no suggestions (Hint costs a little) and the patient slowly worsens until you act.
 // Extreme: faster decline, surprise complications, harmful choices cost more. A search box finds any treatment.
-import * as C from './core.js?v=175';
-import {TX, TX_CATS, DEV} from './tx.js?v=175';
-import {CASES, caseById} from './cases.js?v=175';
+import * as C from './core.js?v=214';
+import {TX, TX_CATS, DEV} from './tx.js?v=214';
+import {CASES, caseById} from './cases.js?v=214';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -13,10 +13,10 @@ const mix = (a, b, t) => a + (b - a) * t;
 const NORMAL = {hr:80, sbp:122, dbp:74, spo2:97, rr:16, t:37};
 const LV = {easy:{n:'Easy', decay:0, harm:10, hintCost:0}, medium:{n:'Medium', decay:0.35, harm:16, hintCost:5}, extreme:{n:'Extreme', decay:0.7, harm:24, hintCost:8}};
 const EVENTS = [
-  {after:['rbc', 'mtp'], msg:'Ionised calcium 0.8 after several units of blood; the BP is sagging.', fix:['calcium'], vit:{sbp:84}},
+  {after:['rbc', 'mtp'], msg:'Ionized calcium 0.8 after several units of blood; the BP is sagging.', fix:['calcium'], vit:{sbp:84}},
   {after:['abx', 'ctx', 'carba'], msg:'New hives, wheeze and BP 78/40 after the antibiotic: anaphylaxis.', fix:['epi'], vit:{sbp:78, dbp:40, spo2:90}},
   {after:['fluids'], msg:'BP falling again: MAP 58 and urine output dropping.', fix:['fluids', 'norepi', 'rbc'], vit:{sbp:80, dbp:44}},
-  {after:['evl', 'egdtx', 'egd'], msg:'Rebleeding: fresh haematemesis and HR 130.', fix:['rbc', 'egdtx', 'evl', 'embolize', 'tips'], vit:{hr:130, sbp:82}},
+  {after:['evl', 'egdtx', 'egd'], msg:'Rebleeding: fresh hematemesis and HR 130.', fix:['rbc', 'egdtx', 'evl', 'embolize', 'tips'], vit:{hr:130, sbp:82}},
   {after:['ngt'], msg:'Vomiting around the NG tube: it is coiled in the mouth. Check the position.', fix:['xrtube', 'ngt'], vit:{spo2:92}},
   {after:['lactulose'], msg:'Sodium 126 and potassium 2.9 after many loose stools.', fix:['lyte'], vit:{hr:104}},
 ];
@@ -125,7 +125,7 @@ export function initTreat(UI) {
   }
   function end(win, quit) {
     G.over = true; G.win = win; stop();
-    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilised in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'});
+    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilized in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'});
     applyVitals(); renderGame();
   }
   function debrief() {

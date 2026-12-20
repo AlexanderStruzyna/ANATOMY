@@ -23,8 +23,8 @@ SCENES.beta = {
     // proteins
     K.prot('glut2', c, 115, 'transporter', '#7fd3ff', 'GLUT2', {state:F => F.glc ? 1 : 0.2, info:'GLUT2 glucose transporter: high capacity and low affinity, so glucose inside the beta cell tracks blood glucose. (Human beta cells also use GLUT1.)', hi:F => F.step === 1});
     K.prot('katp', c, 200, 'channel', '#b58cff', 'K-ATP channel', {state:F => F.katpShut ? 0 : 1, gate:'#ffd23f', info:'ATP-sensitive potassium channel (Kir6.2 pore + SUR1). Open at rest, letting K+ leak out and holding the cell at about -70 mV. ATP closes it; sulfonylureas close it by binding SUR1; diazoxide holds it open.', hi:F => F.step === 4 || F.drug === 'su'});
-    K.prot('cav', c, 72, 'channel', '#6cf08a', 'Voltage-gated Ca channel', {state:F => F.ca ? 1 : 0, info:'L-type voltage-gated calcium channel: opens when the membrane depolarises. Calcium entry is the trigger for insulin granule fusion.', hi:F => F.step === 5, drugX:F => F.drug === 'oct'});
-    K.prot('glp1r', c, 300, 'gpcr', '#7fe08a', 'GLP-1 receptor', {state:F => F.glp1 ? 1 : 0, lig:'#7fe08a', info:'GLP-1 receptor (Gs-coupled). Gut GLP-1 and drugs like semaglutide raise cAMP, which amplifies insulin release ONLY when glucose is already high, so on their own they rarely cause hypoglycaemia.'});
+    K.prot('cav', c, 72, 'channel', '#6cf08a', 'Voltage-gated Ca channel', {state:F => F.ca ? 1 : 0, info:'L-type voltage-gated calcium channel: opens when the membrane depolarizes. Calcium entry is the trigger for insulin granule fusion.', hi:F => F.step === 5, drugX:F => F.drug === 'oct'});
+    K.prot('glp1r', c, 300, 'gpcr', '#7fe08a', 'GLP-1 receptor', {state:F => F.glp1 ? 1 : 0, lig:'#7fe08a', info:'GLP-1 receptor (Gs-coupled). Gut GLP-1 and drugs like semaglutide raise cAMP, which amplifies insulin release ONLY when glucose is already high, so on their own they rarely cause hypoglycemia.'});
     K.prot('sstr', c, 250, 'gpcr', '#ffb4e0', 'Somatostatin receptor', {state:F => F.drug === 'oct' ? 1 : 0, lig:'#ffb4e0', info:'Somatostatin receptor (SSTR2/5, Gi-coupled). Somatostatin from delta cells, or octreotide, lowers cAMP and calcium entry, so granules stay put.'});
     // molecules
     K.flow('glcBlood', [[-30, 555], [1030, 560]], {shape:'glc', size:6, rate:F => F.hiGlc ? 4.5 : 1.4, speed:65, spread:22, max:45});
@@ -71,25 +71,25 @@ SCENES.beta = {
     {t:'Glucose rises and enters through GLUT2', d:'After a meal, blood glucose climbs. GLUT2 transporters let glucose in freely, so the level inside the cell matches the blood.', set:{glc:true, hiGlc:true}, cam:[340, 440, 2.1], focus:[335, 452, 55]},
     {t:'Glucokinase traps it as glucose-6-phosphate', d:'Glucokinase is the glucose sensor: it is not inhibited by its product, so its speed rises in step with blood glucose. Mutations here cause MODY 2 (mild, stable high glucose).', set:{gk:true}, cam:[380, 340, 2.3], focus:[380, 335, 48]},
     {t:'Mitochondria burn it: ATP rises', d:'Glycolysis and the Krebs cycle feed the mitochondria, which make ATP. The ATP:ADP ratio in the cell climbs.', set:{atp:true}, cam:[360, 320, 1.6], focus:[400, 340, 110]},
-    {t:'ATP shuts the K-ATP channel', d:'ATP binds the Kir6.2 pore and closes it. Potassium can no longer leave (it piles up inside), so the membrane depolarises from about -70 toward -40 mV.', set:{katpShut:true}, cam:[180, 215, 2.4], focus:[118, 200, 50]},
-    {t:'Calcium channels open', d:'Depolarisation opens L-type voltage-gated calcium channels. Calcium rushes in from the outside, where it is about 10,000 times more concentrated.', set:{ca:true}, cam:[600, 420, 2.1], focus:[600, 458, 50]},
+    {t:'ATP shuts the K-ATP channel', d:'ATP binds the Kir6.2 pore and closes it. Potassium can no longer leave (it piles up inside), so the membrane depolarizes from about -70 toward -40 mV.', set:{katpShut:true}, cam:[180, 215, 2.4], focus:[118, 200, 50]},
+    {t:'Calcium channels open', d:'Depolarization opens L-type voltage-gated calcium channels. Calcium rushes in from the outside, where it is about 10,000 times more concentrated.', set:{ca:true}, cam:[600, 420, 2.1], focus:[600, 458, 50]},
     {t:'Calcium fuses the granules: insulin is released', d:'Calcium triggers SNARE proteins to fuse granules with the membrane (exocytosis). A fast first phase (docked granules, about 10 minutes) is followed by a slower second phase. Each granule releases insulin hexamers with zinc, and C-peptide.', set:{exo:true}, cam:[520, 470, 1.8], focus:[512, 462, 70]},
     {t:'Insulin goes to the liver first', d:'Islet blood drains into the portal vein, so the liver sees 2 to 3 times more insulin than the rest of the body and clears about half of it on the first pass. That is why injected insulin (into the general circulation) never matches the body perfectly.', set:{portal:true}, cam:[700, 470, 1.15]},
   ],
   drugs:{
-    su:{n:'Sulfonylurea (gliclazide)', mark:'harm', badge:'Sulfonylurea', at:[118, 200], cam:[260, 320, 1.4], set:{katpShut:true, ca:true, exo:true, glc:false, gk:false, atp:false, hiGlc:false},
-      d:'Binds SUR1 and shuts the K-ATP channel whatever the glucose is. Insulin pours out even when glucose is low, so sulfonylureas cause hypoglycaemia, which can last for a day or more in overdose or kidney failure. Treat with dextrose and octreotide.'},
+    su:{n:'Sulfonylurea (glipizide)', mark:'harm', badge:'Sulfonylurea', at:[118, 200], cam:[260, 320, 1.4], set:{katpShut:true, ca:true, exo:true, glc:false, gk:false, atp:false, hiGlc:false},
+      d:'Binds SUR1 and shuts the K-ATP channel whatever the glucose is. Insulin pours out even when glucose is low, so sulfonylureas cause hypoglycemia, which can last for a day or more in overdose or kidney failure. Treat with dextrose and octreotide.'},
     glp1:{n:'GLP-1 agonist (semaglutide)', mark:'boost', badge:'GLP-1 agonist', at:[695, 97], cam:[580, 260, 1.2], set:{glc:true, hiGlc:true, gk:true, atp:true, katpShut:true, ca:true, exo:true, glp1:true},
-      d:'Raises cAMP, which amplifies glucose-triggered insulin release, slows stomach emptying and lowers glucagon. Because it only amplifies, it rarely causes hypoglycaemia on its own.'},
+      d:'Raises cAMP, which amplifies glucose-triggered insulin release, slows stomach emptying and lowers glucagon. Because it only amplifies, it rarely causes hypoglycemia on its own.'},
     oct:{n:'Octreotide', mark:'block', badge:'Octreotide', at:[367, 82], cam:[460, 300, 1.2], set:{glc:true, hiGlc:true, gk:true, atp:true, katpShut:true, ca:false, exo:false},
-      d:'Acts like somatostatin: lowers cAMP and blocks calcium entry, so granules stay inside even with the channel shut. Used for sulfonylurea overdose when hypoglycaemia keeps coming back, and for insulinoma.'},
+      d:'Acts like somatostatin: lowers cAMP and blocks calcium entry, so granules stay inside even with the channel shut. Used for sulfonylurea overdose when hypoglycemia keeps coming back, and for insulinoma.'},
     dm1:{n:'Type 1 diabetes', mark:'harm', badge:'Autoimmune attack', at:[500, 160], cam:[500, 300, 1], set:{glc:true, hiGlc:true, gk:false, atp:false, katpShut:false, ca:false, exo:false, dm1:true},
       d:'T cells destroy beta cells (antibodies to GAD, IA-2, ZnT8 and insulin are markers). Symptoms appear once roughly 80 to 90% are gone. No insulin means glucose cannot be stored and fat breaks down to ketones: DKA.'},
     dm2:{n:'Type 2 diabetes', mark:'harm', badge:'Beta cell strain', at:[500, 160], cam:[500, 312, 1], set:{glc:true, hiGlc:true, gk:true, atp:true, katpShut:true, ca:true, exo:true, dm2:true},
       d:'Insulin resistance makes the beta cell work harder; over years glucose and fat toxicity and amylin (IAPP) deposits wear it out. The first phase of release is lost early, so glucose spikes after meals.'},
   },
   facts:['Insulin is made as preproinsulin, then proinsulin; cutting out C-peptide leaves the A and B chains joined by two disulfide bonds.', 'Half-life of insulin in blood is about 5 minutes; C-peptide lasts about 30 minutes and is cleared by the kidney.', 'Incretins (GLP-1, GIP) are why oral glucose triggers more insulin than the same glucose given IV.', 'Neonatal diabetes from activating K-ATP mutations (KCNJ11, ABCC8) can be treated with sulfonylurea tablets instead of insulin.'],
-  bedside:['Low glucose with high insulin and high C-peptide: insulinoma or sulfonylurea (check a sulfonylurea screen). High insulin with low C-peptide: injected insulin.', 'After treating sulfonylurea hypoglycaemia with dextrose, the glucose spike can trigger more insulin release: octreotide stops this rebound.'],
+  bedside:['Low glucose with high insulin and high C-peptide: insulinoma or sulfonylurea (check a sulfonylurea screen). High insulin with low C-peptide: injected insulin.', 'After treating sulfonylurea hypoglycemia with dextrose, the glucose spike can trigger more insulin release: octreotide stops this rebound.'],
 };
 
 // ======================================================================= 2. insulin action on muscle and fat
@@ -105,7 +105,7 @@ SCENES.insact = {
     const ir = K.prot('ir', c, 180, 'rtk', '#66c8ff', 'Insulin receptor', {state:F => F.rec ? 1 : 0, info:'Insulin receptor: a tyrosine kinase. Insulin binding makes the two halves phosphorylate each other (yellow dots), then IRS-1, which starts the PI3K and Akt signal.', hi:F => F.step === 1, drugX:F => F.resist});
     K.prot('g4a', c, 205, 'transporter', '#9fe6a8', 'GLUT4', {state:F => F.glut4 ? 1 : 0, info:'GLUT4: the insulin-responsive glucose transporter of muscle and fat. Without insulin it sits inside the cell in vesicles. Exercise also moves GLUT4 to the surface, without insulin (via AMPK).', hi:F => F.step === 4});
     K.prot('g4b', c, 158, 'transporter', '#9fe6a8', 'GLUT4', {state:F => F.glut4 ? 1 : 0, info:'GLUT4 glucose transporter, now in the surface membrane.'});
-    K.prot('nak', c, 232, 'pump', '#ffd23f', 'Na/K ATPase', {state:F => F.kshift ? 1 : 0.2, info:'Sodium-potassium pump: 3 Na+ out, 2 K+ in, using ATP. Insulin (and beta-2 agonists like salbutamol) speed it up, which is why insulin lowers blood potassium.', hi:F => F.step === 6 || F.drug === 'hyperk'});
+    K.prot('nak', c, 232, 'pump', '#ffd23f', 'Na/K ATPase', {state:F => F.kshift ? 1 : 0.2, info:'Sodium-potassium pump: 3 Na+ out, 2 K+ in, using ATP. Insulin (and beta-2 agonists like albuterol) speed it up, which is why insulin lowers blood potassium.', hi:F => F.step === 6 || F.drug === 'hyperk'});
     K.flow('insb', [[75, -40], [75, 690]], {shape:'hex', col:'#66c8ff', size:6, rate:F => F.ins ? 2.5 : 0, on:F => F.ins, speed:70, spread:20});
     K.flow('insr', [[75, 230], [120, 285], K.at(c, 180, 26)], {shape:'hex', col:'#66c8ff', size:7, rate:1.5, on:F => F.ins, speed:50, spread:6});
     K.flow('sig', [K.at(c, 180, -26), [300, 330], [420, 350], [520, 360]], {shape:'camp', col:'#ffd23f', size:5, rate:3, on:F => F.sig, speed:55, spread:12, block:F => F.resist ? 0.35 : null});
@@ -134,7 +134,7 @@ SCENES.insact = {
   hud:[
     {n:'Insulin', v:F => F.ins ? 0.85 : 0.05, col:'#66c8ff'},
     {n:'Blood glucose', v:F => F.noins ? 0.95 : F.glut4 ? (F.resist ? 0.7 : 0.35) : 0.75, col:'#7fd3ff', txt:v => Math.round(40 + v * 400) + ' mg/dL'},
-    {n:'Blood K+', v:F => F.noins ? 0.8 : F.drug === 'kcl' ? 0.6 : F.kshift ? (F.drug === 'hyperk' ? 0.4 : 0.35) : 0.55, col:'#b58cff', txt:v => (2.5 + v * 4.5).toFixed(1) + ' mmol/L'},
+    {n:'Blood K+', v:F => F.noins ? 0.8 : F.drug === 'kcl' ? 0.6 : F.kshift ? (F.drug === 'hyperk' ? 0.4 : 0.35) : 0.55, col:'#b58cff', txt:v => (2.5 + v * 4.5).toFixed(1) + ' mEq/L'},
   ],
   steps:[
     {t:'A muscle cell before insulin', d:'Muscle is the biggest store of glucose after a meal. Without insulin its glucose transporters (GLUT4) are hidden inside vesicles, so little glucose gets in.', cam:[500, 312, 1]},
@@ -143,22 +143,22 @@ SCENES.insact = {
     {t:'GLUT4 vesicles move to the surface', d:'Akt releases the brake (AS160) on the GLUT4 vesicles, which travel to the membrane and fuse, adding transporters within minutes.', set:{trans:true}, cam:[330, 330, 1.5], focus:[300, 320, 110]},
     {t:'Glucose floods in', d:'With GLUT4 in the membrane, glucose uptake rises 10 to 20 fold. Blood glucose falls.', set:{glut4:true}, cam:[230, 320, 1.6], focus:[175, 320, 80]},
     {t:'Stored as glycogen (and fat in fat cells)', d:'Insulin activates glycogen synthase and blocks glycogen breakdown. In fat cells it builds triglyceride and switches off hormone-sensitive lipase, which stops the fatty acid flood that makes ketones.', set:{glyco:true}, cam:[680, 420, 1.6], focus:[700, 440, 90]},
-    {t:'The Na/K pump pulls potassium in', d:'Insulin speeds up the Na/K ATPase, moving potassium from the blood into cells. Serum potassium falls within 15 to 30 minutes: useful in hyperkalaemia, dangerous in DKA if potassium is already low.', set:{kshift:true}, cam:[190, 140, 1.9], focus:[160, 105, 60]},
+    {t:'The Na/K pump pulls potassium in', d:'Insulin speeds up the Na/K ATPase, moving potassium from the blood into cells. Serum potassium falls within 15 to 30 minutes: useful in hyperkalemia, dangerous in DKA if potassium is already low.', set:{kshift:true}, cam:[190, 140, 1.9], focus:[160, 105, 60]},
   ],
   drugs:{
     ins:{n:'IV insulin', mark:'boost', badge:'Insulin infusion', at:[100, 300], cam:[400, 312, 1.05], set:{ins:true, rec:true, sig:true, trans:true, glut4:true, glyco:true, kshift:true},
-      d:'Everything switches on: glucose moves into cells and potassium follows. Check potassium before and every 1 to 2 hours; hold insulin if K is under 3.5 mmol/L.'},
+      d:'Everything switches on: glucose moves into cells and potassium follows. Check potassium before and every 1 to 2 hours; hold insulin if K is under 3.5 mEq/L.'},
     hyperk:{n:'Insulin + dextrose for high K', mark:'boost', badge:'Insulin + dextrose', at:[160, 105], cam:[200, 170, 1.7], set:{ins:true, rec:true, sig:true, trans:true, glut4:true, kshift:true},
-      d:'10 units of regular insulin IV with 25 g of dextrose shifts potassium into cells and lowers serum K by about 0.6 to 1 mmol/L for a few hours. It does not remove potassium from the body; that needs the kidneys, binders or dialysis.'},
+      d:'10 units of regular insulin IV with 25 g of dextrose shifts potassium into cells and lowers serum K by about 0.6 to 1 mEq/L for a few hours. It does not remove potassium from the body; that needs the kidneys, binders or dialysis.'},
     resist:{n:'Insulin resistance', mark:'harm', badge:'Insulin resistance', at:[160, 315], cam:[400, 320, 1.1], set:{ins:true, rec:true, sig:true, trans:false, glut4:false, resist:true},
-      d:'Insulin binds, but fat inside the cell (diacylglycerol, ceramides) and inflammation block IRS-1 signalling. Few GLUT4 reach the surface, glucose stays high and the beta cells must make more insulin. Exercise, weight loss, metformin and GLP-1 drugs improve it.'},
+      d:'Insulin binds, but fat inside the cell (diacylglycerol, ceramides) and inflammation block IRS-1 signaling. Few GLUT4 reach the surface, glucose stays high and the beta cells must make more insulin. Exercise, weight loss, metformin and GLP-1 drugs improve it.'},
     noins:{n:'No insulin (DKA)', mark:'harm', badge:'No insulin', at:[160, 315], cam:[400, 312, 1], set:{ins:false, rec:false, sig:false, trans:false, glut4:false, glyco:false, kshift:false, noins:true},
       d:'Without insulin, glucose cannot enter and potassium shifts out of cells (with acidosis and high osmolality). Serum K looks normal or high while total body potassium is depleted by the urine.'},
     kcl:{n:'Potassium chloride', mark:'boost', badge:'IV potassium', at:[75, 200], cam:[200, 312, 1.3], set:{ins:true, rec:true, sig:true, trans:true, glut4:true, kshift:true},
-      d:'Replaces the potassium that insulin is moving into cells. In DKA add 20 to 40 mmol per litre of fluid once K is under 5.0 to 5.5 and urine is flowing.'},
+      d:'Replaces the potassium that insulin is moving into cells. In DKA add 20 to 40 mEq per liter of fluid once K is under 5.0 to 5.5 and urine is flowing.'},
   },
-  facts:['Brain, liver, red cells and beta cells take up glucose without insulin (GLUT1, GLUT2, GLUT3).', 'Muscle takes up about 80% of an insulin-stimulated glucose load.', 'Exercise moves GLUT4 to the membrane without insulin, which is why exercise lowers glucose and can cause hypoglycaemia in people on insulin.'],
-  bedside:['Insulin with dextrose for hyperkalaemia: recheck glucose hourly for 4 to 6 hours (late hypoglycaemia, especially in kidney failure).', 'Never start an insulin infusion in DKA until potassium is known.'],
+  facts:['Brain, liver, red cells and beta cells take up glucose without insulin (GLUT1, GLUT2, GLUT3).', 'Muscle takes up about 80% of an insulin-stimulated glucose load.', 'Exercise moves GLUT4 to the membrane without insulin, which is why exercise lowers glucose and can cause hypoglycemia in people on insulin.'],
+  bedside:['Insulin with dextrose for hyperkalemia: recheck glucose hourly for 4 to 6 hours (late hypoglycemia, especially in kidney failure).', 'Never start an insulin infusion in DKA until potassium is known.'],
 };
 
 // ======================================================================= 3. DKA: fat to liver to ketones
@@ -207,27 +207,27 @@ SCENES.dka = {
     {n:'Serum K+', v:F => F.kin ? (F.drug === 'kcl' ? 0.42 : 0.3) : F.kout ? 0.78 : 0.45, col:'#b58cff', txt:v => (2.5 + v * 4.5).toFixed(1)},
   ],
   steps:[
-    {t:'No insulin, lots of glucagon', d:'In new type 1 diabetes, missed insulin, or illness (infection, MI), insulin is absent and glucagon, cortisol and adrenaline are high. Glucagon binds the liver cell on the right.', set:{gcg:true}, cam:[500, 312, 1]},
+    {t:'No insulin, lots of glucagon', d:'In new type 1 diabetes, missed insulin, or illness (infection, MI), insulin is absent and glucagon, cortisol and epinephrine are high. Glucagon binds the liver cell on the right.', set:{gcg:true}, cam:[500, 312, 1]},
     {t:'Fat breaks down (lipolysis)', d:'Without insulin, hormone-sensitive lipase in the fat cell is unopposed. Triglyceride splits into free fatty acids, which pour into the blood.', set:{lipo:true}, cam:[260, 380, 1.5], focus:[262, 420, 70]},
     {t:'Fatty acids enter liver mitochondria', d:'Low insulin and high glucagon lower malonyl-CoA, which opens CPT-1, the gate into mitochondria.', set:{ffaIn:true}, cam:[470, 380, 1.6], focus:[480, 360, 80]},
     {t:'Beta-oxidation makes ketone bodies', d:'Acetyl-CoA floods out of beta-oxidation faster than the Krebs cycle can use it and is turned into acetoacetate and beta-hydroxybutyrate (about 3:1, more in severe DKA). Acetone breathes off as the fruity smell.', set:{keto:true}, cam:[600, 420, 1.6], focus:[610, 420, 90]},
     {t:'Ketoacids release H+: metabolic acidosis', d:'Each ketoacid gives up a hydrogen ion. Bicarbonate is used up buffering them, the anion gap widens, and breathing becomes deep and fast (Kussmaul) to blow off CO2.', set:{acid:true}, cam:[800, 520, 1.5], focus:[820, 560, 80]},
-    {t:'The liver pours out glucose', d:'Glucagon drives glycogen breakdown and gluconeogenesis while muscle and fat cannot take glucose up. Glucose spills into urine and drags water, sodium and potassium with it (osmotic diuresis): typical losses are 6 litres of water and 300 to 600 mmol of potassium.', set:{glcOut:true}, cam:[720, 470, 1.4], focus:[700, 480, 70]},
+    {t:'The liver pours out glucose', d:'Glucagon drives glycogen breakdown and gluconeogenesis while muscle and fat cannot take glucose up. Glucose spills into urine and drags water, sodium and potassium with it (osmotic diuresis): typical losses are 6 liters of water and 300 to 600 mEq of potassium.', set:{glcOut:true}, cam:[720, 470, 1.4], focus:[700, 480, 70]},
     {t:'Potassium shifts out of cells', d:'Acidosis, no insulin and high osmolality move potassium from cells into blood. Serum K can be normal or high while the body is badly depleted, so it crashes when insulin starts.', set:{kout:true}, cam:[400, 420, 1.3], focus:[355, 300, 60]},
   ],
   drugs:{
     ins:{n:'IV insulin infusion', mark:'boost', badge:'Insulin 0.1 unit/kg/h', at:[560, 120], cam:[560, 330, 1], set:{gcg:false, lipo:false, ffaIn:false, keto:false, acid:false, glcOut:false, kout:false, kin:true, ins:true},
-      d:'Insulin stops lipolysis and ketone production, lets glucose into cells and drives potassium back in. Ketones and acid clear over 12 to 24 hours; glucose falls faster, so add dextrose when it reaches about 250 mg/dL (14 mmol/L) and keep the insulin running until ketones clear.'},
+      d:'Insulin stops lipolysis and ketone production, lets glucose into cells and drives potassium back in. Ketones and acid clear over 12 to 24 hours; glucose falls faster, so add dextrose when it reaches about 250 mg/dL and keep the insulin running until ketones clear.'},
     fluids:{n:'IV fluids', mark:'boost', badge:'0.9% saline / balanced', at:[300, 520], cam:[500, 480, 1.1], set:{fluid:true},
       d:'The first and most urgent treatment: restores circulating volume and kidney flow, which dilutes glucose and lets the kidney excrete glucose and ketones. Glucose often falls by 20 to 30% before any insulin.'},
     kcl:{n:'Potassium replacement', mark:'boost', badge:'IV potassium', at:[400, 540], cam:[420, 440, 1.2], set:{gcg:false, lipo:false, ffaIn:false, keto:false, acid:false, glcOut:false, kout:false, kin:true, ins:true},
-      d:'As insulin moves potassium into cells, serum K falls. Add 20 to 40 mmol per litre once K is under 5.0. If K is under 3.5, give potassium first and hold insulin (risk of arrhythmia and respiratory muscle weakness).'},
+      d:'As insulin moves potassium into cells, serum K falls. Add 20 to 40 mEq per liter once K is under 5.0. If K is under 3.5, give potassium first and hold insulin (risk of arrhythmia and respiratory muscle weakness).'},
     bicarb:{n:'Bicarbonate', mark:'harm', badge:'Bicarbonate', at:[700, 560], cam:[700, 500, 1.3], set:{},
-      d:'Rarely helps: it does not stop ketone production, it lowers potassium further, raises CO2 that crosses into brain cells (paradoxical CSF acidosis), and in children is linked to cerebral oedema. Considered only if pH is under 7.0 (2024 consensus).'},
-    sglt2:{n:'SGLT2 inhibitor (euglycaemic DKA)', mark:'harm', badge:'SGLT2 inhibitor', at:[700, 420], cam:[600, 400, 1.1], set:{gcg:true, lipo:true, ffaIn:true, keto:true, acid:true, glcOut:false, euglyc:true},
+      d:'Rarely helps: it does not stop ketone production, it lowers potassium further, raises CO2 that crosses into brain cells (paradoxical CSF acidosis), and in children is linked to cerebral edema. Considered only if pH is under 7.0 (2024 consensus).'},
+    sglt2:{n:'SGLT2 inhibitor (euglycemic DKA)', mark:'harm', badge:'SGLT2 inhibitor', at:[700, 420], cam:[600, 400, 1.1], set:{gcg:true, lipo:true, ffaIn:true, keto:true, acid:true, glcOut:false, euglyc:true},
       d:'Empagliflozin and similar drugs dump glucose in the urine, so glucose can be near normal while ketones and acid are high. Insulin doses are cut, glucagon rises: classic after surgery, fasting or illness. Check ketones even if glucose is under 250 mg/dL; stop the drug and treat as DKA with dextrose alongside insulin.'},
   },
-  facts:['Anion gap = Na - (Cl + HCO3); normal about 8 to 12 mmol/L. DKA raises it with ketoacids.', 'Urine dipsticks detect acetoacetate, not beta-hydroxybutyrate; measure blood beta-hydroxybutyrate.', 'Corrected sodium: add about 1.6 to 2.4 mmol/L for every 100 mg/dL of glucose over 100.', 'HHS: enough insulin to block ketones but not hyperglycaemia; glucose often above 600 mg/dL with very high osmolality.'],
+  facts:['Anion gap = Na - (Cl + HCO3); normal about 8 to 12 mEq/L. DKA raises it with ketoacids.', 'Urine dipsticks detect acetoacetate, not beta-hydroxybutyrate; measure blood beta-hydroxybutyrate.', 'Corrected sodium: add about 1.6 to 2.4 mEq/L for every 100 mg/dL of glucose over 100.', 'HHS: enough insulin to block ketones but not hyperglycemia; glucose often above 600 mg/dL with very high osmolality.'],
   bedside:['Order of priorities: fluids, potassium, then insulin. Then find the trigger (infection, missed insulin, MI, pregnancy, SGLT2).', 'Overlap subcutaneous basal insulin 1 to 2 hours before stopping the IV infusion or ketones come back.'],
 };
 
@@ -241,7 +241,7 @@ SCENES.alpha = {
     K.nucleus(a, 150, 260, 50, 44); K.golgi(a, 230, 330, -0.3);
     K.nucleus(h, 800, 200, 60, 54); K.er(h, 800, 200, 72, 150, 300, 2);
     K.mitos(h, [[620, 440, 0.4, 60], [880, 420, -0.6, 60], [560, 230, 1.2, 56]]);
-    K.prot('ka', a, 340, 'channel', '#b58cff', 'K-ATP channel', {state:1, info:'Alpha cells also use K-ATP channels and calcium, but low glucose (and adrenaline, amino acids) triggers glucagon release, while insulin, zinc and somatostatin from neighbouring cells hold it back.'});
+    K.prot('ka', a, 340, 'channel', '#b58cff', 'K-ATP channel', {state:1, info:'Alpha cells also use K-ATP channels and calcium, but low glucose (and epinephrine, amino acids) triggers glucagon release, while insulin, zinc and somatostatin from neighboring cells hold it back.'});
     K.prot('gcgr', h, 180, 'gpcr', '#f0a35a', 'Glucagon receptor', {state:F => F.bind ? 1 : 0, lig:'#f0a35a', info:'Glucagon receptor (Gs-coupled): raises cAMP and activates protein kinase A in the liver cell.', hi:F => F.step === 2});
     K.prot('glut2', h, 140, 'transporter', '#7fd3ff', 'GLUT2', {state:F => F.gout ? 1 : 0.2, info:'GLUT2 carries new glucose out of the liver cell into the blood.'});
     K.flow('glcb', [[395, -40], [395, 690]], {shape:'glc', size:6, rate:F => F.drug === 'dex' ? 6 : F.gout ? 3 : 1, speed:65, spread:20});
@@ -267,8 +267,8 @@ SCENES.alpha = {
     {n:'Glycogen store', v:F => F.drug === 'empty' ? 0.03 : F.glyco ? 0.45 : 0.8, col:'#ffffff'},
   ],
   steps:[
-    {t:'Glucose falls', d:'Fasting, exercise, too much insulin or a sulfonylurea lowers blood glucose. Under about 65 to 70 mg/dL the body defends itself: insulin release stops first, then glucagon rises, then adrenaline.', set:{low:true}, cam:[500, 312, 1]},
-    {t:'Alpha cells release glucagon', d:'Low glucose, and the fall in insulin and zinc from neighbouring beta cells, lets alpha cells fire. Glucagon granules fuse and release glucagon into the islet blood.', set:{gcgRel:true}, cam:[250, 320, 1.7], focus:[300, 300, 70]},
+    {t:'Glucose falls', d:'Fasting, exercise, too much insulin or a sulfonylurea lowers blood glucose. Under about 65 to 70 mg/dL the body defends itself: insulin release stops first, then glucagon rises, then epinephrine.', set:{low:true}, cam:[500, 312, 1]},
+    {t:'Alpha cells release glucagon', d:'Low glucose, and the fall in insulin and zinc from neighboring beta cells, lets alpha cells fire. Glucagon granules fuse and release glucagon into the islet blood.', set:{gcgRel:true}, cam:[250, 320, 1.7], focus:[300, 300, 70]},
     {t:'Glucagon binds the liver cell', d:'Glucagon reaches the liver through the portal vein and binds its Gs-coupled receptor. cAMP rises and activates protein kinase A.', set:{bind:true, camp:true}, cam:[470, 310, 1.9], focus:[440, 310, 60]},
     {t:'Glycogen is broken down', d:'PKA switches on glycogen phosphorylase and switches off glycogen synthase. Glycogen releases glucose-6-phosphate, and glucose-6-phosphatase (liver only) frees glucose. This works in minutes.', set:{glyco:true}, cam:[680, 380, 1.6], focus:[700, 380, 90]},
     {t:'Glucose leaves through GLUT2', d:'New glucose crosses GLUT2 into the blood, raising glucose within 10 to 15 minutes.', set:{gout:true}, cam:[500, 450, 1.4], focus:[495, 465, 60]},
@@ -276,13 +276,13 @@ SCENES.alpha = {
   ],
   drugs:{
     gcg:{n:'Glucagon 1 mg IM', mark:'boost', badge:'Glucagon injection', at:[395, 120], cam:[560, 312, 1], set:{gcgRel:false, bind:true, camp:true, glyco:true, gout:true},
-      d:'For severe hypoglycaemia without IV access (or 3 mg nasal). Works only if the liver has glycogen: it often fails after alcohol, starvation, liver disease or a long hypoglycaemia. Vomiting is common; give food once awake.'},
+      d:'For severe hypoglycemia without IV access (or 3 mg nasal). Works only if the liver has glycogen: it often fails after alcohol, starvation, liver disease or a long hypoglycemia. Vomiting is common; give food once awake.'},
     dex:{n:'IV dextrose', mark:'boost', badge:'Dextrose', at:[395, 60], cam:[400, 312, 1], set:{},
       d:'Glucose goes straight into the blood and does not depend on the liver. 25 g (50 mL of 50% or 250 mL of 10%) raises glucose within minutes; 10% is kinder to veins. Recheck in 15 minutes and feed or start an infusion.'},
     empty:{n:'Empty glycogen (alcohol, fasting)', mark:'harm', badge:'No glycogen', at:[700, 380], cam:[700, 340, 1.2], set:{gcgRel:true, bind:true, camp:true, glyco:true, gout:true},
       d:'Alcohol blocks gluconeogenesis (high NADH) and starvation empties glycogen, so glucagon has nothing to break down. These patients need dextrose, and thiamine first if malnourished or alcohol dependent.'},
   },
-  facts:['Glucagon has almost no effect on muscle glycogen: muscle lacks glucagon receptors and glucose-6-phosphatase.', 'In long-standing type 1 diabetes the glucagon response to hypoglycaemia is lost, and repeated lows blunt the adrenaline warning too (hypoglycaemia unawareness).', 'Glucagon also relaxes gut smooth muscle and is used for beta-blocker overdose (it raises cAMP in the heart, bypassing beta receptors).'],
+  facts:['Glucagon has almost no effect on muscle glycogen: muscle lacks glucagon receptors and glucose-6-phosphatase.', 'In long-standing type 1 diabetes the glucagon response to hypoglycemia is lost, and repeated lows blunt the epinephrine warning too (hypoglycemia unawareness).', 'Glucagon also relaxes gut smooth muscle and is used for beta-blocker overdose (it raises cAMP in the heart, bypassing beta receptors).'],
   bedside:['Rule of 15: 15 to 20 g fast sugar if awake, recheck at 15 minutes, repeat, then a snack with complex carbohydrate.'],
 };
 
@@ -299,8 +299,8 @@ SCENES.thyfol = {
     K.mitos(c, [[420, 380, 1.2, 46], [585, 370, 1.4, 46]]);
     K.prot('tshr', c, 120, 'gpcr', '#7fb8ff', 'TSH receptor', {state:F => F.tsh ? 1 : 0, lig:'#7fb8ff', info:'TSH receptor (Gs, cAMP). Drives every step: iodide uptake, thyroglobulin and TPO production, endocytosis and growth. In Graves disease, stimulating antibodies (TSI/TRAb) switch it on without TSH.', hi:F => F.step === 1 || F.drug === 'graves'});
     K.prot('nis', c, 62, 'transporter', '#c77dff', 'NIS (Na/I symporter)', {state:F => F.nis ? 1 : 0.2, info:'Sodium-iodide symporter: carries 2 Na+ with 1 I- into the cell, concentrating iodide 20 to 40 times. Blocked by perchlorate and thiocyanate. Used by radioactive iodine and technetium scans.', hi:F => F.step === 2 || F.drug === 'rai'});
-    K.prot('pend', c, 285, 'transporter', '#c77dff', 'Pendrin', {state:F => F.tpo ? 1 : 0.3, info:'Pendrin moves iodide across the apical membrane into the colloid. Pendred syndrome (deafness with goitre) is a pendrin mutation.'});
-    K.prot('tpo', c, 258, 'pump', '#ff9f43', 'Thyroid peroxidase', {state:F => F.tpo ? 1 : 0, info:'Thyroid peroxidase (TPO) at the apical surface uses H2O2 from DUOX2 to oxidise iodide, attach it to tyrosines on thyroglobulin (MIT, DIT) and couple them into T4 and T3. Blocked by methimazole and PTU; the target of anti-TPO antibodies.', drugX:F => F.drug === 'mmi' || F.drug === 'ptu', hi:F => F.step === 4});
+    K.prot('pend', c, 285, 'transporter', '#c77dff', 'Pendrin', {state:F => F.tpo ? 1 : 0.3, info:'Pendrin moves iodide across the apical membrane into the colloid. Pendred syndrome (deafness with goiter) is a pendrin mutation.'});
+    K.prot('tpo', c, 258, 'pump', '#ff9f43', 'Thyroid peroxidase', {state:F => F.tpo ? 1 : 0, info:'Thyroid peroxidase (TPO) at the apical surface uses H2O2 from DUOX2 to oxidize iodide, attach it to tyrosines on thyroglobulin (MIT, DIT) and couple them into T4 and T3. Blocked by methimazole and PTU; the target of anti-TPO antibodies.', drugX:F => F.drug === 'mmi' || F.drug === 'ptu', hi:F => F.step === 4});
     K.prot('mct8', c, 95, 'transporter', '#ffd166', 'MCT8', {state:F => F.rel ? 1 : 0.2, info:'MCT8 exports T4 and T3 from the cell into the blood (and carries them into brain cells).'});
     K.flow('tsh', [[120, 640], [260, 600], K.at(c, 120, 26)], {shape:'pep', col:'#7fb8ff', size:6, rate:F => F.drug === 'levo' ? 0.2 : 1.8, on:F => F.tsh, speed:55, spread:12});
     K.flow('tsi', [[60, 640], [250, 580], K.at(c, 120, 30)], {shape:'drug', col:'#ff6a6a', size:8, rate:1.6, on:F => F.drug === 'graves', speed:45, spread:16});
@@ -334,10 +334,10 @@ SCENES.thyfol = {
   ],
   steps:[
     {t:'A thyroid follicle', d:'A ring of follicular cells surrounds a lake of colloid (top), made of thyroglobulin. The base of each cell faces a capillary (bottom). The gland holds 2 to 3 months of hormone in the colloid.', cam:[500, 312, 1]},
-    {t:'TSH switches the cell on', d:'TSH from the pituitary binds its receptor on the base of the cell. cAMP rises and drives every step that follows, and over weeks makes the cells taller and more numerous (goitre).', set:{tsh:true}, cam:[400, 520, 1.9], focus:[405, 520, 60]},
+    {t:'TSH switches the cell on', d:'TSH from the pituitary binds its receptor on the base of the cell. cAMP rises and drives every step that follows, and over weeks makes the cells taller and more numerous (goiter).', set:{tsh:true}, cam:[400, 520, 1.9], focus:[405, 520, 60]},
     {t:'Iodide is trapped by NIS', d:'The sodium-iodide symporter pulls iodide in from the blood against its gradient, using the sodium gradient made by the Na/K pump.', set:{nis:true}, cam:[570, 520, 2], focus:[580, 520, 55]},
     {t:'Thyroglobulin is made and exported', d:'Rough ER and Golgi make thyroglobulin, a huge protein with about 130 tyrosines, and secrete it into the colloid.', set:{tg:true}, cam:[480, 260, 1.7], focus:[475, 250, 80]},
-    {t:'TPO attaches iodine (organification)', d:'Pendrin moves iodide into the colloid. At the apical surface, TPO uses hydrogen peroxide (from DUOX2) to oxidise iodide and attach it to tyrosines: one iodine makes MIT, two make DIT.', set:{tpo:true}, cam:[500, 130, 2], focus:[500, 120, 70]},
+    {t:'TPO attaches iodine (organification)', d:'Pendrin moves iodide into the colloid. At the apical surface, TPO uses hydrogen peroxide (from DUOX2) to oxidize iodide and attach it to tyrosines: one iodine makes MIT, two make DIT.', set:{tpo:true}, cam:[500, 130, 2], focus:[500, 120, 70]},
     {t:'Coupling: T4 and T3 are formed', d:'TPO joins DIT + DIT to make T4, and MIT + DIT to make T3, still attached to thyroglobulin in the colloid.', set:{couple:true}, cam:[500, 70, 1.6], focus:[500, 55, 100]},
     {t:'Colloid is taken back in', d:'The cell swallows droplets of colloid (endocytosis). Lysosomes digest thyroglobulin and free T4 and T3. Leftover MIT and DIT are de-iodinated and the iodide recycled.', set:{endo:true}, cam:[440, 330, 1.6], focus:[430, 330, 90]},
     {t:'Release: mostly T4', d:'The gland releases about 90% T4 (a prohormone) and 10% T3. Most T3 in the body is made from T4 in tissues. In blood, over 99% is bound to TBG, transthyretin and albumin; only the free fraction acts.', set:{rel:true}, cam:[600, 540, 1.4], focus:[580, 560, 80]},
@@ -360,7 +360,7 @@ SCENES.thyfol = {
     levo:{n:'Levothyroxine', mark:'boost', badge:'Levothyroxine (T4)', at:[200, 598], cam:[500, 420, 1.1], set:{tsh:false, nis:false, tg:false},
       d:'Supplies T4 to the blood. The pituitary senses it and turns TSH down, so the gland goes quiet. Dose is checked by TSH 6 to 8 weeks after each change; take on an empty stomach away from iron and calcium.'},
   },
-  facts:['Daily iodine need is about 150 micrograms (250 in pregnancy). Iodine deficiency is still the commonest cause of goitre worldwide.', 'Thyroglobulin is a tumour marker after total thyroidectomy for differentiated thyroid cancer.', 'C cells (parafollicular) between follicles make calcitonin; medullary thyroid cancer comes from them.', 'Amiodarone is 37% iodine by weight: it can cause both hypothyroidism and thyrotoxicosis.'],
+  facts:['Daily iodine need is about 150 micrograms (250 in pregnancy). Iodine deficiency is still the commonest cause of goiter worldwide.', 'Thyroglobulin is a tumor marker after total thyroidectomy for differentiated thyroid cancer.', 'C cells (parafollicular) between follicles make calcitonin; medullary thyroid cancer comes from them.', 'Amiodarone is 37% iodine by weight: it can cause both hypothyroidism and thyrotoxicosis.'],
   bedside:['Thyroid storm order: beta-blocker, thionamide (PTU), iodine an hour later, hydrocortisone, cooling and treating the trigger.'],
 };
 
@@ -373,7 +373,7 @@ SCENES.t3act = {
     K.nucleus(c, 600, 310, 125, 100, {glow:F => F.nuc});
     K.mitos(c, [[330, 200, 0.4, 56], [360, 450, -0.5, 56], [820, 190, 1.0, 56], [830, 450, -1.0, 56], [480, 120, 0.1, 50], [520, 520, 0.2, 50]], {glow:F => F.meta});
     K.prot('mct8', c, 182, 'transporter', '#ffd166', 'MCT8 / OATP', {state:F => F.t4in ? 1 : 0.2, info:'Thyroid hormone transporters (MCT8, MCT10, OATP1C1). Free hormone, not protein-bound hormone, enters the cell.'});
-    K.prot('b1a', c, 145, 'gpcr', '#ff6b8a', 'Beta-1 receptor', {state:F => F.beta ? 1 : 0, lig:'#ff6b8a', info:'Beta-1 adrenergic receptor. T3 makes the heart build more of them, so it responds more to adrenaline: fast heart rate, palpitations, AF. Beta-blockers block this effect.', drugX:F => F.drug === 'prop'});
+    K.prot('b1a', c, 145, 'gpcr', '#ff6b8a', 'Beta-1 receptor', {state:F => F.beta ? 1 : 0, lig:'#ff6b8a', info:'Beta-1 adrenergic receptor. T3 makes the heart build more of them, so it responds more to epinephrine: fast heart rate, palpitations, AF. Beta-blockers block this effect.', drugX:F => F.drug === 'prop'});
     K.prot('b1b', c, 220, 'gpcr', '#ff6b8a', 'Beta-1 receptor', {state:F => F.beta ? 1 : 0, lig:'#ff6b8a', info:'Extra beta-1 receptor made under T3.', drugX:F => F.drug === 'prop'});
     K.prot('nak', c, 300, 'pump', '#ffd23f', 'Na/K ATPase', {state:F => F.meta ? 1 : 0.3, info:'T3 increases Na/K ATPase numbers, a major source of the extra heat and oxygen use in hyperthyroidism.'});
     K.prot('serca', c, 60, 'pump', '#6cf08a', 'SERCA pump', {state:F => F.meta ? 1 : 0.3, info:'T3 increases SERCA2 and alpha-myosin heavy chain and decreases phospholamban: the heart contracts and relaxes faster.'});
@@ -405,7 +405,7 @@ SCENES.t3act = {
     {t:'T3 enters the nucleus', d:'T3 binds thyroid hormone receptors (TR alpha, TR beta) that already sit on DNA with RXR. Without T3 they repress genes; with T3 they switch them on.', set:{nuc:true}, cam:[560, 310, 1.5], focus:[600, 310, 130]},
     {t:'Genes switch on', d:'New messenger RNA leaves the nucleus and ribosomes build the proteins. Effects take hours to days, which is why thyroid hormone changes are slow.', set:{mrna:true}, cam:[720, 230, 1.5], focus:[760, 200, 90]},
     {t:'More pumps and mitochondria: heat', d:'More Na/K ATPase, mitochondria and uncoupling raise oxygen use and heat production. Too much: heat intolerance, weight loss, sweating. Too little: cold, weight gain, slow everything.', set:{meta:true}, cam:[540, 300, 1], focus:[540, 160, 100]},
-    {t:'More beta-1 receptors: the heart speeds up', d:'Heart cells make more beta-1 receptors and faster contractile proteins. Adrenaline then has a bigger effect: tachycardia, wide pulse pressure, atrial fibrillation.', set:{beta:true}, cam:[230, 330, 1.4], focus:[210, 320, 110]},
+    {t:'More beta-1 receptors: the heart speeds up', d:'Heart cells make more beta-1 receptors and faster contractile proteins. Epinephrine then has a bigger effect: tachycardia, wide pulse pressure, atrial fibrillation.', set:{beta:true}, cam:[230, 330, 1.4], focus:[210, 320, 110]},
   ],
   drugs:{
     prop:{n:'Propranolol', mark:'block', badge:'Beta-blocker', at:[220, 180], cam:[260, 300, 1.3], set:{t4in:true, deio:true, nuc:true, mrna:true, meta:true, beta:true},
@@ -413,10 +413,10 @@ SCENES.t3act = {
     hc:{n:'Hydrocortisone', mark:'block', badge:'Steroid', at:[320, 300], cam:[360, 330, 1.4], set:{t4in:true, deio:true, nuc:true, mrna:true, meta:true, beta:true},
       d:'High-dose steroids lower T4 to T3 conversion and treat possible relative adrenal insufficiency in thyroid storm.'},
     levo:{n:'Levothyroxine', mark:'boost', badge:'T4 replacement', at:[70, 300], cam:[400, 312, 1], set:{t4in:true, deio:true, nuc:true, mrna:true, meta:true, beta:true},
-      d:'Gives T4, which the cell converts to T3 as it needs it. In elderly or heart patients start low (25 to 50 micrograms) because faster metabolism can trigger angina. In myxoedema coma give IV, with hydrocortisone first.'},
+      d:'Gives T4, which the cell converts to T3 as it needs it. In elderly or heart patients start low (25 to 50 micrograms) because faster metabolism can trigger angina. In myxedema coma give IV, with hydrocortisone first.'},
     storm:{n:'Thyroid storm', mark:'harm', badge:'Thyroid storm', at:[540, 120], cam:[500, 312, 1], set:{t4in:true, deio:true, nuc:true, mrna:true, meta:true, beta:true},
       d:'Massive hormone effect plus a trigger (infection, surgery, iodine, stopping drugs): fever over 40 C, tachycardia and AF, heart failure, agitation or coma, vomiting and jaundice. Mortality 10 to 30%.'},
-    myx:{n:'Myxoedema coma', mark:'harm', badge:'Severe hypothyroid', at:[540, 300], cam:[500, 312, 1], set:{t4in:true, deio:true, nuc:true, mrna:true, meta:true, beta:true},
+    myx:{n:'Myxedema coma', mark:'harm', badge:'Severe hypothyroid', at:[540, 300], cam:[500, 312, 1], set:{t4in:true, deio:true, nuc:true, mrna:true, meta:true, beta:true},
       d:'Almost no T3: low temperature, slow heart, low sodium, hypoventilation with high CO2, confusion. Treat in ICU: IV levothyroxine (with or without T3), hydrocortisone, passive rewarming, ventilation if needed.'},
     sick:{n:'Critical illness (sick euthyroid)', mark:'harm', badge:'Low T3 syndrome', at:[330, 520], cam:[340, 420, 1.4], set:{t4in:true, deio:true},
       d:'In severe illness, deiodinase 1 falls and type 3 rises: T3 low, reverse T3 high, TSH normal or low. It is an adaptation, not a disease to treat with thyroid hormone. Recheck tests after recovery.'},
@@ -480,11 +480,11 @@ SCENES.adrcort = {
     cah:{n:'21-hydroxylase deficiency (CAH)', mark:'harm', badge:'CAH', at:[380, 360], cam:[440, 380, 1.1], set:{acth:true, star:true, p450scc:true, ser:true, b11:true, out:true},
       d:'Without CYP21A2, cortisol (and aldosterone in salt-wasting form) cannot be made. Low cortisol drives ACTH up, the gland enlarges and precursors are shunted to androgens: ambiguous genitalia in girls, salt-wasting crisis at 1 to 3 weeks of life. 17-hydroxyprogesterone is high.'},
     dex:{n:'Steroid treatment (suppression)', mark:'harm', badge:'Exogenous steroid', at:[830, 310], cam:[600, 312, 1], set:{acth:true, star:true, p450scc:true, ser:true, b11:true, out:true},
-      d:'Prednisolone or dexamethasone switch off CRH and ACTH. The cortex goes quiet and, after about 3 weeks of supraphysiological doses, atrophies. Stopping suddenly leaves the patient without cortisol: adrenal crisis. Taper, and give stress doses in illness or surgery.'},
+      d:'Prednisone or dexamethasone switch off CRH and ACTH. The cortex goes quiet and, after about 3 weeks of supraphysiological doses, atrophies. Stopping suddenly leaves the patient without cortisol: adrenal crisis. Taper, and give stress doses in illness or surgery.'},
     addison:{n:'Addison disease', mark:'harm', badge:'Autoimmune adrenalitis', at:[480, 120], cam:[480, 312, 1], set:{acth:true, star:false},
       d:'Antibodies to 21-hydroxylase and T cells destroy the cortex (TB, metastases, bleeding are other causes). Cortisol and aldosterone fall, ACTH soars (pigmentation from POMC). Crisis: shock, low Na, high K, low glucose. Hydrocortisone 100 mg IV now.'},
     cushing:{n:'Cushing disease (ACTH excess)', mark:'harm', badge:'High ACTH', at:[830, 310], cam:[600, 312, 1], set:{acth:true, star:true, p450scc:true, ser:true, b11:true, out:true},
-      d:'A pituitary adenoma (or ectopic ACTH from a lung tumour) drives the cortex nonstop: both adrenals grow and cortisol stays high with no night-time dip.'},
+      d:'A pituitary adenoma (or ectopic ACTH from a lung tumor) drives the cortex nonstop: both adrenals grow and cortisol stays high with no night-time dip.'},
   },
   facts:['Zones: glomerulosa makes aldosterone (angiotensin II and K+ drive it), fasciculata cortisol (ACTH), reticularis androgens (DHEA, DHEA-S).', 'Steroids are never stored, so blood levels reflect production minute to minute.', 'Spironolactone, ketoconazole and abiraterone (CYP17) all act on steroid enzymes or receptors.'],
 };
@@ -497,7 +497,7 @@ SCENES.cortact = {
     const c = K.cell({cx:540, cy:315, rx:370, ry:235, n:2.2, tint:'#e0d4e8', seed:31});
     K.nucleus(c, 640, 320, 120, 98, {glow:F => F.nuc});
     K.mitos(c, [[330, 200, 0.4, 50], [350, 460, -0.5, 50], [880, 200, 1.0, 50], [880, 440, -1.0, 50]]);
-    K.prot('a1', c, 150, 'gpcr', '#ff6b8a', 'Alpha-1 receptor', {state:F => F.recp && F.drug !== 'crisis' ? 1 : 0, lig:'#ff6b8a', info:'Alpha-1 adrenergic receptor on vascular smooth muscle. Cortisol increases receptor numbers and signalling, so vessels respond to noradrenaline. Without cortisol, shock does not respond to vasopressors.'});
+    K.prot('a1', c, 150, 'gpcr', '#ff6b8a', 'Alpha-1 receptor', {state:F => F.recp && F.drug !== 'crisis' ? 1 : 0, lig:'#ff6b8a', info:'Alpha-1 adrenergic receptor on vascular smooth muscle. Cortisol increases receptor numbers and signaling, so vessels respond to norepinephrine. Without cortisol, shock does not respond to vasopressors.'});
     K.prot('a1b', c, 215, 'gpcr', '#ff6b8a', 'Alpha-1 receptor', {state:F => F.recp && F.drug !== 'crisis' ? 1 : 0, lig:'#ff6b8a', info:'Extra adrenergic receptor made under cortisol.'});
     K.prot('cyt', c, 300, 'transporter', '#ff9f43', 'Cytokine receptor', {state:F => F.nfkb ? 0.2 : 1, info:'Inflammatory signals (TNF, IL-1) normally switch on NF-kB, which makes more cytokines, COX-2 and adhesion molecules.'});
     K.flow('cb', [[70, -40], [70, 690]], {shape:'ster', col:'#ffb347', size:7, rate:F => F.drug === 'crisis' || F.drug === 'stop' ? 0.2 : F.drug === 'hc' || F.drug === 'dex' ? 4 : 2, speed:65, spread:22});
@@ -526,19 +526,19 @@ SCENES.cortact = {
     {t:'The receptor enters the nucleus', d:'Cortisol-receptor pairs move into the nucleus and bind glucocorticoid response elements (GREs) on DNA.', set:{nucIn:true, nuc:true}, cam:[540, 320, 1.4], focus:[600, 320, 120]},
     {t:'Genes switch on (transactivation)', d:'New proteins: gluconeogenesis enzymes (raising glucose), annexin A1 (blocks phospholipase A2, so fewer prostaglandins and leukotrienes), IkB and others.', set:{mrna:true}, cam:[760, 230, 1.5], focus:[780, 210, 90]},
     {t:'Inflammation switches off (transrepression)', d:'The receptor also grabs NF-kB and AP-1 and stops them switching on cytokine, COX-2 and adhesion genes. This is the main anti-inflammatory action and why steroids help asthma, COPD, meningitis and severe pneumonia.', set:{nfkb:true}, cam:[780, 450, 1.5], focus:[760, 440, 90]},
-    {t:'Vessels respond to noradrenaline again', d:'Cortisol keeps adrenergic receptors and their signalling working and lowers nitric oxide. Without it, blood vessels go slack: refractory shock. With it, vasopressors work.', set:{recp:true}, cam:[230, 320, 1.4], focus:[210, 320, 110]},
+    {t:'Vessels respond to norepinephrine again', d:'Cortisol keeps adrenergic receptors and their signaling working and lowers nitric oxide. Without it, blood vessels go slack: refractory shock. With it, vasopressors work.', set:{recp:true}, cam:[230, 320, 1.4], focus:[210, 320, 110]},
   ],
   drugs:{
     hc:{n:'Hydrocortisone', mark:'boost', badge:'Hydrocortisone', at:[175, 315], cam:[480, 312, 1], set:{in:true, gr:true, nucIn:true, nuc:true, mrna:true, nfkb:true, recp:true},
       d:'Identical to cortisol: acts on both glucocorticoid and mineralocorticoid receptors at stress doses (100 mg IV then 200 mg/day). The treatment for adrenal crisis; also used in septic shock needing escalating vasopressors.'},
     dex:{n:'Dexamethasone', mark:'boost', badge:'Dexamethasone', at:[175, 315], cam:[480, 312, 1], set:{in:true, gr:true, nucIn:true, nuc:true, mrna:true, nfkb:true, recp:true},
-      d:'About 25 times stronger than hydrocortisone on the glucocorticoid receptor, with no mineralocorticoid action and a 36 to 72 hour effect. Used for brain oedema around tumours, meningitis, croup and COVID pneumonia. It does not replace aldosterone.'},
+      d:'About 25 times stronger than hydrocortisone on the glucocorticoid receptor, with no mineralocorticoid action and a 36 to 72 hour effect. Used for brain edema around tumors, meningitis, croup and COVID pneumonia. It does not replace aldosterone.'},
     crisis:{n:'Adrenal crisis', mark:'harm', badge:'No cortisol', at:[340, 310], cam:[480, 312, 1], set:{in:true, gr:true, nucIn:true, nuc:true, mrna:true, nfkb:true, recp:true},
-      d:'Little cortisol reaches the receptors: inflammation runs unchecked (fever, vomiting, pain), blood vessels lose tone and do not respond to noradrenaline, glucose falls. Give hydrocortisone 100 mg IV without waiting for tests.'},
+      d:'Little cortisol reaches the receptors: inflammation runs unchecked (fever, vomiting, pain), blood vessels lose tone and do not respond to norepinephrine, glucose falls. Give hydrocortisone 100 mg IV without waiting for tests.'},
     stop:{n:'Steroid stopped suddenly', mark:'harm', badge:'Abrupt withdrawal', at:[340, 310], cam:[480, 312, 1], set:{in:true, gr:true, nucIn:true, nuc:true, mrna:true, nfkb:true, recp:true},
       d:'After weeks of steroid the HPA axis is asleep and the adrenals have shrunk. Stopping suddenly leaves nothing: crisis, or a flare of the underlying disease. Taper, and use sick-day rules (double the dose when ill, injection if vomiting).'},
   },
-  facts:['Equivalent anti-inflammatory doses: hydrocortisone 20 mg = prednisolone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg.', 'In the kidney, 11-beta-HSD2 turns cortisol into inactive cortisone so it cannot flood the aldosterone receptor; liquorice blocks this enzyme (apparent mineralocorticoid excess).', 'Steroid side effects follow the same mechanisms: high glucose, muscle and bone loss, poor wound healing, infection, mood changes.'],
+  facts:['Equivalent anti-inflammatory doses: hydrocortisone 20 mg = prednisone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg.', 'In the kidney, 11-beta-HSD2 turns cortisol into inactive cortisone so it cannot flood the aldosterone receptor; liquorice blocks this enzyme (apparent mineralocorticoid excess).', 'Steroid side effects follow the same mechanisms: high glucose, muscle and bone loss, poor wound healing, infection, mood changes.'],
 };
 
 // ======================================================================= 9. aldosterone at the collecting duct
@@ -580,7 +580,7 @@ SCENES.aldo = {
     {n:'Blood volume', v:F => F.drug === 'addison' ? 0.15 : F.drug === 'conn' || F.drug === 'fludro' ? 0.85 : F.water ? 0.6 : 0.45, col:'#ff6b8a'},
   ],
   steps:[
-    {t:'The collecting duct', d:'The final fine-tuning segment. Principal cells (centre) handle sodium, potassium and water; intercalated cells (right) handle acid. Urine is at the top, blood at the bottom.', cam:[500, 312, 1]},
+    {t:'The collecting duct', d:'The final fine-tuning segment. Principal cells (center) handle sodium, potassium and water; intercalated cells (right) handle acid. Urine is at the top, blood at the bottom.', cam:[500, 312, 1]},
     {t:'Aldosterone arrives', d:'Made in the zona glomerulosa when angiotensin II or potassium rises. It diffuses into the principal cell.', set:{aldo:true}, cam:[420, 470, 1.7], focus:[420, 470, 70]},
     {t:'It binds the mineralocorticoid receptor', d:'The hormone-receptor complex enters the nucleus and switches on genes (including SGK1), which keep ENaC in the membrane and make more Na/K pumps. Effects begin in about an hour.', set:{nuc:true}, cam:[500, 380, 1.8], focus:[510, 380, 70]},
     {t:'ENaC lets sodium in from the urine', d:'More open ENaC channels let sodium into the cell. Removing positive sodium leaves the lumen negative.', set:{enac:true}, cam:[440, 160, 1.9], focus:[430, 140, 60]},
@@ -590,15 +590,15 @@ SCENES.aldo = {
   ],
   drugs:{
     spiro:{n:'Spironolactone', mark:'block', badge:'MR blocker', at:[450, 340], cam:[480, 300, 1.2], set:{aldo:true, nuc:true, enac:true, pump:true, romk:true, water:true, h:true},
-      d:'Blocks the mineralocorticoid receptor, so no new channels or pumps: sodium is lost in urine and potassium is kept (can be dangerous with ACE inhibitors or kidney disease). Used in primary aldosteronism, heart failure, cirrhosis ascites. Eplerenone is more selective (no gynaecomastia).'},
+      d:'Blocks the mineralocorticoid receptor, so no new channels or pumps: sodium is lost in urine and potassium is kept (can be dangerous with ACE inhibitors or kidney disease). Used in primary aldosteronism, heart failure, cirrhosis ascites. Eplerenone is more selective (no gynecomastia).'},
     fludro:{n:'Fludrocortisone', mark:'boost', badge:'Mineralocorticoid', at:[450, 340], cam:[500, 312, 1], set:{aldo:true, nuc:true, enac:true, pump:true, romk:true, water:true, h:true},
-      d:'A synthetic aldosterone. Replaces aldosterone in Addison disease and salt-wasting CAH (hydrocortisone replaces cortisol). Watch blood pressure, oedema and potassium.'},
+      d:'A synthetic aldosterone. Replaces aldosterone in Addison disease and salt-wasting CAH (hydrocortisone replaces cortisol). Watch blood pressure, edema and potassium.'},
     addison:{n:'Addison disease', mark:'harm', badge:'No aldosterone', at:[420, 470], cam:[500, 312, 1], set:{aldo:true, nuc:true, enac:true, pump:true, romk:true, water:true, h:true},
       d:'No aldosterone: sodium is lost (low Na, low volume, low blood pressure, salt craving) and potassium and acid are kept (high K, mild acidosis). Primary adrenal failure; in secondary (pituitary) failure aldosterone is preserved.'},
     conn:{n:'Primary aldosteronism', mark:'harm', badge:'Aldosterone excess', at:[420, 470], cam:[500, 312, 1], set:{aldo:true, nuc:true, enac:true, pump:true, romk:true, water:true, h:true},
       d:'An adenoma or bilateral hyperplasia makes aldosterone without renin: hypertension, low potassium (often), metabolic alkalosis, suppressed renin. Screen with the aldosterone:renin ratio. The commonest curable cause of hypertension.'},
   },
-  facts:['ENaC sits in the late distal tubule and collecting duct; amiloride, triamterene and trimethoprim block it.', 'Liddle syndrome: ENaC stuck open (gene mutation) mimics aldosterone excess with LOW aldosterone.', 'Potassium itself stimulates aldosterone directly: a protective loop against hyperkalaemia.'],
+  facts:['ENaC sits in the late distal tubule and collecting duct; amiloride, triamterene and trimethoprim block it.', 'Liddle syndrome: ENaC stuck open (gene mutation) mimics aldosterone excess with LOW aldosterone.', 'Potassium itself stimulates aldosterone directly: a protective loop against hyperkalemia.'],
 };
 
 // ======================================================================= 10. ADH and aquaporins
@@ -639,7 +639,7 @@ SCENES.adh = {
     {n:'Serum Na', v:F => F.drug === 'siadh' ? 0.15 : F.drug === 'cdi' || F.drug === 'ndi' ? 0.85 : F.drug === 'tolv' ? 0.6 : 0.5, col:'#ffd23f', txt:v => Math.round(115 + v * 50)},
   ],
   steps:[
-    {t:'No ADH: the duct is watertight', d:'Without ADH the urine side of the principal cell has almost no water channels, so dilute urine flows on (up to 15 to 20 litres a day). The surrounding medulla is very salty (up to 1200 mOsm/kg).', cam:[500, 312, 1]},
+    {t:'No ADH: the duct is watertight', d:'Without ADH the urine side of the principal cell has almost no water channels, so dilute urine flows on (up to 15 to 20 liters a day). The surrounding medulla is very salty (up to 1200 mOsm/kg).', cam:[500, 312, 1]},
     {t:'ADH binds the V2 receptor', d:'Released from the posterior pituitary when plasma osmolality rises over about 285 mOsm/kg, or when blood volume falls by 10% or more. It binds V2 receptors on the blood side.', set:{adh:true}, cam:[420, 500, 1.8], focus:[410, 510, 60]},
     {t:'cAMP and PKA', d:'Gs raises cAMP, and protein kinase A phosphorylates aquaporin-2 stored in vesicles.', set:{camp:true}, cam:[450, 380, 1.7], focus:[450, 360, 80]},
     {t:'Aquaporin-2 is inserted', d:'The vesicles travel to the urine side and fuse, filling the membrane with AQP2 water channels within minutes. When ADH falls, they are pulled back in.', set:{ins:true}, cam:[500, 170, 1.8], focus:[500, 150, 80]},
@@ -648,24 +648,24 @@ SCENES.adh = {
   ],
   drugs:{
     ddavp:{n:'Desmopressin (DDAVP)', mark:'boost', badge:'Desmopressin', at:[410, 510], cam:[500, 312, 1], set:{adh:true, camp:true, ins:true, water:true},
-      d:'A V2-selective ADH analogue. Treats central diabetes insipidus (and von Willebrand disease, bedwetting). It cannot work in nephrogenic DI. Risk: water intoxication and low sodium if the patient keeps drinking.'},
+      d:'A V2-selective ADH analog. Treats central diabetes insipidus (and von Willebrand disease, bedwetting). It cannot work in nephrogenic DI. Risk: water intoxication and low sodium if the patient keeps drinking.'},
     tolv:{n:'Tolvaptan', mark:'block', badge:'V2 blocker', at:[410, 510], cam:[500, 312, 1], set:{adh:true, camp:true, ins:true, water:true},
-      d:'Blocks V2 receptors: AQP2 stays inside and free water pours out (aquaresis), raising sodium. Used for SIADH and heart failure hyponatraemia, and to slow polycystic kidney disease. Start in hospital: sodium can rise too fast (osmotic demyelination); liver injury risk.'},
+      d:'Blocks V2 receptors: AQP2 stays inside and free water pours out (aquaresis), raising sodium. Used for SIADH and heart failure hyponatremia, and to slow polycystic kidney disease. Start in hospital: sodium can rise too fast (osmotic demyelination); liver injury risk.'},
     siadh:{n:'SIADH', mark:'harm', badge:'Too much ADH', at:[410, 510], cam:[500, 312, 1], set:{adh:true, camp:true, ins:true, water:true},
-      d:'ADH keeps flowing despite low osmolality (lung cancer, pneumonia, brain injury, drugs such as SSRIs and carbamazepine, pain, nausea). Water is kept, sodium is diluted. Concentrated urine with low serum osmolality in a euvolaemic patient. Treat with fluid restriction, then urea, salt tablets or tolvaptan; 3% saline if severe symptoms.'},
+      d:'ADH keeps flowing despite low osmolality (lung cancer, pneumonia, brain injury, drugs such as SSRIs and carbamazepine, pain, nausea). Water is kept, sodium is diluted. Concentrated urine with low serum osmolality in a euvolemic patient. Treat with fluid restriction, then urea, salt tablets or tolvaptan; 3% saline if severe symptoms.'},
     cdi:{n:'Central diabetes insipidus', mark:'harm', badge:'No ADH', at:[410, 510], cam:[500, 312, 1], set:{adh:false},
-      d:'No ADH (pituitary surgery, head injury, brain death, tumours): large volumes of dilute urine (over 3 L/day, specific gravity under 1.005), rising sodium if the patient cannot drink. Responds to desmopressin.'},
+      d:'No ADH (pituitary surgery, head injury, brain death, tumors): large volumes of dilute urine (over 3 L/day, specific gravity under 1.005), rising sodium if the patient cannot drink. Responds to desmopressin.'},
     ndi:{n:'Nephrogenic diabetes insipidus', mark:'harm', badge:'Kidney ignores ADH', at:[410, 510], cam:[500, 312, 1], set:{adh:true},
       d:'ADH is present (even high) but the V2 receptor or AQP2 does not respond: lithium, high calcium, low potassium, inherited mutations. Desmopressin does not work. Treat the cause; thiazides and NSAIDs reduce urine volume.'},
     vaso:{n:'Vasopressin infusion (shock)', mark:'boost', badge:'Vasopressin', at:[410, 510], cam:[500, 312, 1], set:{adh:true, camp:true, ins:true, water:true},
-      d:'At 0.03 units/min, vasopressin acts on V1 receptors on blood vessels (tone in septic shock, catecholamine sparing) as well as V2 in the kidney. Watch sodium and look for gut or finger ischaemia.'},
+      d:'At 0.03 units/min, vasopressin acts on V1 receptors on blood vessels (tone in septic shock, catecholamine sparing) as well as V2 in the kidney. Watch sodium and look for gut or finger ischemia.'},
   },
-  facts:['Osmolality = 2 x Na + glucose/18 + urea/2.8 (mg/dL units); normal 275 to 295 mOsm/kg.', 'Thirst kicks in at about 295 mOsm/kg, a little above the ADH threshold.', 'Correct chronic hyponatraemia by no more than 8 to 10 mmol/L in 24 hours (6 to 8 if high risk) to avoid osmotic demyelination.'],
+  facts:['Osmolality = 2 x Na + glucose/18 + urea/2.8 (mg/dL units); normal 275 to 295 mOsm/kg.', 'Thirst kicks in at about 295 mOsm/kg, a little above the ADH threshold.', 'Correct chronic hyponatremia by no more than 10 to 12 mEq/L in 24 hours (8 if high risk) to avoid osmotic demyelination.'],
 };
 
 // ======================================================================= 11. adrenal medulla and blood vessel
 SCENES.chrom = {
-  n:'Adrenal medulla: adrenaline into the blood', where:'Chromaffin cell and vascular smooth muscle', group:'Adrenal', img:['pheo_hist'],
+  n:'Adrenal medulla: epinephrine into the blood', where:'Chromaffin cell and vascular smooth muscle', group:'Adrenal', img:['pheo_hist'],
   build(K) {
     K.vessel([[565, -60], [565, 690]], 70, {rbc:1.4});
     const c = K.cell({cx:280, cy:330, rx:210, ry:210, tint:'#dcd0ec', seed:17, sick:F => F.drug === 'pheo' ? 0.3 : 0});
@@ -691,35 +691,35 @@ SCENES.chrom = {
     K.flow('cam', [[650, 300], [800, 300], [830, 380]], {shape:'ion', col:ION.Ca, size:5, rate:3, on:F => F.contract && F.drug !== 'alpha', speed:40, spread:30});
     K.flow('dr', [[700, -30], m.at(180, 30)], {shape:'drug', col:'#ffffff', size:7, rate:1.6, on:F => F.drug === 'alpha', speed:60, spread:14});
     K.label(162, 106, 'Sympathetic nerve ending (ACh)', {dx:120, dy:-60});
-    K.label(300, 330, 'Chromaffin granules: adrenaline, noradrenaline, chromogranin', {dx:-40, dy:150});
+    K.label(300, 330, 'Chromaffin granules: epinephrine, norepinephrine, chromogranin', {dx:-40, dy:150});
     K.label(...K.at(m, 180, 0), 'Alpha-1', {dx:20, dy:-50});
     K.label(...K.at(m, 155, 0), 'Beta-2', {dx:-20, dy:50});
     K.label(830, 60, 'Vascular smooth muscle', {region:true});
     K.region_label(565, 600, 'Blood', {});
   },
   hud:[
-    {n:'Adrenaline in blood', v:F => F.drug === 'pheo' ? 1 : F.drug === 'norepi' ? 0.7 : F.blood ? 0.65 : 0.1, col:'#ff6b8a'},
+    {n:'Epinephrine in blood', v:F => F.drug === 'pheo' ? 1 : F.drug === 'norepi' ? 0.7 : F.blood ? 0.65 : 0.1, col:'#ff6b8a'},
     {n:'Vessel tone', v:F => F.drug === 'alpha' ? 0.2 : F.drug === 'beta_first' ? 1 : F.drug === 'pheo' ? 0.95 : F.contract ? 0.7 : 0.35, col:'#e8c4c4', txt:v => 'BP ' + Math.round(80 + v * 140)},
   ],
   steps:[
-    {t:'A chromaffin cell', d:'The adrenal medulla is a sympathetic ganglion that releases into blood. Its cells are packed with dense-core granules. Cortisol from the cortex flows through the medulla and induces PNMT, the enzyme that turns noradrenaline into adrenaline.', cam:[400, 312, 1]},
-    {t:'The sympathetic nerve fires', d:'Stress, pain, hypoglycaemia, hypotension or exercise fire preganglionic sympathetic fibres (splanchnic nerves), which release acetylcholine.', set:{ach:true}, cam:[180, 170, 1.9], focus:[170, 150, 60]},
-    {t:'Nicotinic receptors open: calcium enters', d:'ACh opens nicotinic receptors; sodium depolarises the cell and voltage-gated calcium channels open.', set:{nic:true, ca:true}, cam:[200, 200, 1.7], focus:[200, 180, 80]},
-    {t:'Granules fuse: adrenaline is released', d:'Calcium triggers exocytosis. About 80% adrenaline and 20% noradrenaline, with chromogranin A and ATP.', set:{exo:true}, cam:[440, 330, 1.6], focus:[480, 330, 60]},
-    {t:'It becomes a hormone within seconds', d:'Adrenaline reaches every organ in about 20 seconds: heart rate and contractility rise (beta-1), airways open and muscle vessels dilate (beta-2), glucose and fatty acids are released.', set:{blood:true}, cam:[565, 300, 1.2]},
+    {t:'A chromaffin cell', d:'The adrenal medulla is a sympathetic ganglion that releases into blood. Its cells are packed with dense-core granules. Cortisol from the cortex flows through the medulla and induces PNMT, the enzyme that turns norepinephrine into epinephrine.', cam:[400, 312, 1]},
+    {t:'The sympathetic nerve fires', d:'Stress, pain, hypoglycemia, hypotension or exercise fire preganglionic sympathetic fibers (splanchnic nerves), which release acetylcholine.', set:{ach:true}, cam:[180, 170, 1.9], focus:[170, 150, 60]},
+    {t:'Nicotinic receptors open: calcium enters', d:'ACh opens nicotinic receptors; sodium depolarizes the cell and voltage-gated calcium channels open.', set:{nic:true, ca:true}, cam:[200, 200, 1.7], focus:[200, 180, 80]},
+    {t:'Granules fuse: epinephrine is released', d:'Calcium triggers exocytosis. About 80% epinephrine and 20% norepinephrine, with chromogranin A and ATP.', set:{exo:true}, cam:[440, 330, 1.6], focus:[480, 330, 60]},
+    {t:'It becomes a hormone within seconds', d:'Epinephrine reaches every organ in about 20 seconds: heart rate and contractility rise (beta-1), airways open and muscle vessels dilate (beta-2), glucose and fatty acids are released.', set:{blood:true}, cam:[565, 300, 1.2]},
     {t:'Alpha-1: vessels constrict', d:'On vascular smooth muscle, alpha-1 receptors (Gq) raise calcium and the muscle shortens: skin and gut vessels narrow and blood pressure rises.', set:{alpha:true, contract:true}, cam:[760, 312, 1.4], focus:[700, 300, 80]},
   ],
   drugs:{
     alpha:{n:'Alpha-blocker', mark:'block', badge:'Phentolamine / phenoxybenzamine', at:[690, 315], cam:[720, 312, 1.3], set:{ach:true, nic:true, ca:true, exo:true, blood:true, alpha:true, contract:true},
-      d:'Blocks alpha-1 receptors so the vessel relaxes despite the adrenaline. Phenoxybenzamine (irreversible) or doxazosin for 7 to 14 days before pheochromocytoma surgery, with salt and fluids; phentolamine IV for a crisis.'},
+      d:'Blocks alpha-1 receptors so the vessel relaxes despite the epinephrine. Phenoxybenzamine (irreversible) or doxazosin for 7 to 14 days before pheochromocytoma surgery, with salt and fluids; phentolamine IV for a crisis.'},
     beta_first:{n:'Beta-blocker first (wrong)', mark:'harm', badge:'Unopposed alpha', at:[695, 260], cam:[720, 312, 1.3], set:{ach:true, nic:true, ca:true, exo:true, blood:true, alpha:true, contract:true},
-      d:'In pheochromocytoma, blocking beta-2 removes the vessel relaxation that balances alpha. Alpha constriction runs unopposed: hypertensive crisis, pulmonary oedema. Always alpha-block first, beta-block later for tachycardia.'},
-    pheo:{n:'Pheochromocytoma', mark:'harm', badge:'Tumour releasing nonstop', at:[300, 200], cam:[450, 312, 1], set:{blood:true, alpha:true, contract:true},
-      d:'A chromaffin tumour releases catecholamines without nerve signals: episodes of headache, sweating, palpitations, severe hypertension. Diagnose with plasma free or urine metanephrines; image after biochemistry. Rule of 10s is outdated: up to 40% are inherited (MEN2, VHL, NF1, SDH).'},
-    norepi:{n:'Noradrenaline infusion', mark:'boost', badge:'Noradrenaline', at:[565, 120], cam:[680, 312, 1.1], set:{alpha:true, contract:true},
+      d:'In pheochromocytoma, blocking beta-2 removes the vessel relaxation that balances alpha. Alpha constriction runs unopposed: hypertensive crisis, pulmonary edema. Always alpha-block first, beta-block later for tachycardia.'},
+    pheo:{n:'Pheochromocytoma', mark:'harm', badge:'Tumor releasing nonstop', at:[300, 200], cam:[450, 312, 1], set:{blood:true, alpha:true, contract:true},
+      d:'A chromaffin tumor releases catecholamines without nerve signals: episodes of headache, sweating, palpitations, severe hypertension. Diagnose with plasma free or urine metanephrines; image after biochemistry. Rule of 10s is outdated: up to 40% are inherited (MEN2, VHL, NF1, SDH).'},
+    norepi:{n:'Norepinephrine infusion', mark:'boost', badge:'Norepinephrine', at:[565, 120], cam:[680, 312, 1.1], set:{alpha:true, contract:true},
       d:'First-line vasopressor in septic shock: mostly alpha-1 (vessel tone) with some beta-1. Target MAP 65; through a central line when possible (extravasation causes tissue necrosis: phentolamine infiltration).'},
   },
-  facts:['Catecholamines are made from tyrosine: tyrosine hydroxylase (rate-limiting), DOPA decarboxylase, dopamine beta-hydroxylase, then PNMT (adrenaline).', 'They are broken down by COMT and MAO to metanephrines and VMA, which is why metanephrines are the best test.', 'Neuroblastoma (children) arises from the same neural crest cells.'],
+  facts:['Catecholamines are made from tyrosine: tyrosine hydroxylase (rate-limiting), DOPA decarboxylase, dopamine beta-hydroxylase, then PNMT (epinephrine).', 'They are broken down by COMT and MAO to metanephrines and VMA, which is why metanephrines are the best test.', 'Neuroblastoma (children) arises from the same neural crest cells.'],
 };
 
 // ======================================================================= 12. PTH and bone
@@ -763,7 +763,7 @@ SCENES.pth = {
     {n:'Bone breakdown', v:F => F.drug === 'bisph' || F.drug === 'calcitonin' ? 0.1 : F.drug === 'hyper' ? 1 : F.resorb ? 0.7 : 0.2, col:'#ff9f43'},
   ],
   steps:[
-    {t:'Normal calcium: the sensor holds PTH back', d:'The calcium-sensing receptor on the chief cell is active and keeps PTH granules inside. Ionised calcium is held between about 1.1 and 1.3 mmol/L.', cam:[500, 312, 1]},
+    {t:'Normal calcium: the sensor holds PTH back', d:'The calcium-sensing receptor on the chief cell is active and keeps PTH granules inside. Ionized calcium is held between about 1.1 and 1.3 mmol/L.', cam:[500, 312, 1]},
     {t:'Calcium falls', d:'Less calcium in the blood (low intake, vitamin D deficiency, kidney disease, after thyroidectomy) and the sensor switches off.', set:{low:true}, cam:[240, 230, 1.6], focus:[245, 265, 60]},
     {t:'PTH is released', d:'PTH granules fuse within seconds. PTH has a half-life of only 2 to 4 minutes, so the response is quick.', set:{pth:true}, cam:[260, 230, 1.5], focus:[270, 260, 70]},
     {t:'PTH signals the osteoblast: RANKL', d:'PTH binds PTH1 receptors on osteoblasts, which display RANKL. RANKL binds RANK on osteoclast precursors, making them fuse and activate. Osteoprotegerin (OPG) is the natural decoy that blocks RANKL.', set:{rankl:true}, cam:[400, 480, 1.6], focus:[400, 490, 90]},
@@ -773,19 +773,19 @@ SCENES.pth = {
   ],
   drugs:{
     ca:{n:'IV calcium', mark:'boost', badge:'Calcium gluconate', at:[100, 330], cam:[400, 312, 1], set:{low:false, pth:false, rankl:true, resorb:true, caOut:true},
-      d:'10 to 20 mL of 10% calcium gluconate over 10 minutes for symptomatic hypocalcaemia (tetany, seizures, long QT) or to protect the heart in hyperkalaemia. Raised calcium switches the sensor back on and PTH falls. Calcium chloride has 3 times the calcium but needs a central line.'},
+      d:'10 to 20 mL of 10% calcium gluconate over 10 minutes for symptomatic hypocalcemia (tetany, seizures, long QT) or to protect the heart in hyperkalemia. Raised calcium switches the sensor back on and PTH falls. Calcium chloride has 3 times the calcium but needs a central line.'},
     cina:{n:'Cinacalcet', mark:'block', badge:'Cinacalcet', at:[245, 265], cam:[300, 260, 1.2], set:{low:true, pth:true, rankl:true, resorb:true, caOut:true},
-      d:'A calcimimetic: makes the calcium sensor think calcium is higher, so PTH falls. Used for secondary hyperparathyroidism on dialysis and in parathyroid cancer or when surgery is not possible. Can cause hypocalcaemia.'},
+      d:'A calcimimetic: makes the calcium sensor think calcium is higher, so PTH falls. Used for secondary hyperparathyroidism on dialysis and in parathyroid cancer or when surgery is not possible. Can cause hypocalcemia.'},
     bisph:{n:'Zoledronic acid / bisphosphonate', mark:'block', badge:'Bisphosphonate', at:[720, 540], cam:[680, 500, 1.4], set:{low:true, pth:true, rankl:true, resorb:true, caOut:true},
-      d:'Binds bone mineral and is swallowed by osteoclasts, which then die. Calcium falls over 2 to 4 days (lasting weeks). Used for hypercalcaemia of malignancy (after IV fluids) and osteoporosis. Check kidney function; rare jaw osteonecrosis and atypical femoral fractures.'},
+      d:'Binds bone mineral and is swallowed by osteoclasts, which then die. Calcium falls over 2 to 4 days (lasting weeks). Used for hypercalcemia of malignancy (after IV fluids) and osteoporosis. Check kidney function; rare jaw osteonecrosis and atypical femoral fractures.'},
     calcitonin:{n:'Calcitonin', mark:'block', badge:'Calcitonin', at:[700, 470], cam:[680, 500, 1.4], set:{low:true, pth:true, rankl:true, resorb:true, caOut:true},
-      d:'Hormone from thyroid C cells that switches osteoclasts off within hours. Useful as a bridge in severe hypercalcaemia while bisphosphonates start working, but the effect fades in 48 hours (tachyphylaxis).'},
+      d:'Hormone from thyroid C cells that switches osteoclasts off within hours. Useful as a bridge in severe hypercalcemia while bisphosphonates start working, but the effect fades in 48 hours (tachyphylaxis).'},
     hyper:{n:'Primary hyperparathyroidism', mark:'harm', badge:'Parathyroid adenoma', at:[230, 150], cam:[480, 312, 1], set:{low:false, pth:true, rankl:true, resorb:true, caOut:true},
       d:'An adenoma (85%) makes PTH despite high calcium: the sensor is less responsive. Stones, bones, groans, thrones and psychiatric overtones. High calcium with high or inappropriately normal PTH. Cured by parathyroidectomy.'},
     hypo:{n:'Hypoparathyroidism', mark:'harm', badge:'No PTH', at:[230, 150], cam:[480, 312, 1], set:{low:true},
       d:'Commonest after thyroid or neck surgery. Calcium falls in 24 to 48 hours: tingling around the mouth and fingers, Chvostek and Trousseau signs, tetany, long QT, seizures. Treat with calcium and calcitriol (active vitamin D, because PTH is needed to make it).'},
   },
-  facts:['Corrected calcium (mg/dL) = measured + 0.8 x (4.0 - albumin g/dL). Ionised calcium is more reliable in the ICU.', 'Alkalosis lowers ionised calcium (more binds albumin): why hyperventilation causes tingling.', 'Massive transfusion lowers ionised calcium (citrate binds it).', 'Familial hypocalciuric hypercalcaemia (CaSR mutation) mimics hyperparathyroidism but urine calcium is low and surgery does not help.'],
+  facts:['Corrected calcium (mg/dL) = measured + 0.8 x (4.0 - albumin g/dL). Ionized calcium is more reliable in the ICU.', 'Alkalosis lowers ionized calcium (more binds albumin): why hyperventilation causes tingling.', 'Massive transfusion lowers ionized calcium (citrate binds it).', 'Familial hypocalciuric hypercalcemia (CaSR mutation) mimics hyperparathyroidism but urine calcium is low and surgery does not help.'],
 };
 
 // ======================================================================= 13. hypothalamus to pituitary
@@ -843,9 +843,9 @@ SCENES.pit = {
     stalk:{n:'Stalk damage', mark:'harm', badge:'Stalk cut', at:[440, 300], cam:[450, 312, 1], set:{crh:true, portal:true, acth:true, sys:true, adh:true},
       d:'Trauma, surgery or a mass that cuts the stalk stops releasing hormones reaching the anterior lobe: ACTH, TSH, GH and gonadotropins fall. Prolactin RISES because dopamine (its brake) no longer arrives. ADH release fails: diabetes insipidus (classically triphasic after surgery).'},
     apoplexy:{n:'Pituitary apoplexy / Sheehan', mark:'harm', badge:'Infarcted pituitary', at:[730, 170], cam:[600, 260, 1], set:{crh:true, portal:true, acth:true, sys:true},
-      d:'Bleeding into an adenoma (sudden headache, visual loss, eye movement palsies) or infarction after postpartum haemorrhage (Sheehan: no lactation, amenorrhoea). Loss of ACTH means cortisol deficiency: give hydrocortisone urgently.'},
+      d:'Bleeding into an adenoma (sudden headache, visual loss, eye movement palsies) or infarction after postpartum hemorrhage (Sheehan: no lactation, amenorrhea). Loss of ACTH means cortisol deficiency: give hydrocortisone urgently.'},
   },
-  facts:['Anterior lobe hormones: GH, prolactin, ACTH, TSH, FSH, LH. Posterior lobe: ADH and oxytocin (made in the hypothalamus).', 'Prolactin is the only anterior hormone mainly under inhibition (dopamine), so stalk compression raises it.', 'When the pituitary fails, hormones usually go in the order GH, LH and FSH, TSH, then ACTH.', 'The anterior pituitary has no direct arterial supply for most of its cells: the portal system is it, which makes it vulnerable to shock and postpartum haemorrhage.'],
+  facts:['Anterior lobe hormones: GH, prolactin, ACTH, TSH, FSH, LH. Posterior lobe: ADH and oxytocin (made in the hypothalamus).', 'Prolactin is the only anterior hormone mainly under inhibition (dopamine), so stalk compression raises it.', 'When the pituitary fails, hormones usually go in the order GH, LH and FSH, TSH, then ACTH.', 'The anterior pituitary has no direct arterial supply for most of its cells: the portal system is it, which makes it vulnerable to shock and postpartum hemorrhage.'],
 };
 
 // ---------------- which scene for a gland, hormone, case and treatment ----------------

@@ -8,8 +8,8 @@
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=210';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=210';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=214';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=214';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
@@ -307,7 +307,7 @@ function popup(id, title) {
   let p = document.getElementById(id);
   if (!p) {
     p = document.createElement('div'); p.id = id; p.className = 'cutpop';
-    p.innerHTML = '<div class="cph"><span class="cpt"></span><button class="cpm" aria-label="Minimise">–</button><button class="cpx" aria-label="Close">&times;</button></div><div class="cpb"></div>';
+    p.innerHTML = '<div class="cph"><span class="cpt"></span><button class="cpm" aria-label="Minimize">–</button><button class="cpx" aria-label="Close">&times;</button></div><div class="cpb"></div>';
     document.body.appendChild(p);
     p.querySelector('.cpx').onclick = () => p.classList.remove('on');
     p.querySelector('.cpm').onclick = () => p.classList.toggle('min');
