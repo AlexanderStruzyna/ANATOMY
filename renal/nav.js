@@ -10,8 +10,9 @@
   SIMS.push(['endocrine', '🦋', 'Endocrine', 'Glands, hormones, axes']);
   SIMS.push(['renal', '🫘', 'Kidneys', 'AKI, electrolytes, dialysis']);
   SIMS.push(['reproductive', '🤰', 'Reproductive', 'Pregnancy, OB, gyn, urology']);
+  SIMS.push(['blood', '🧪', 'Blood and labs', 'Panels, films, acid-base, clotting']);
   // order chosen on the home page (simorder.js): favourites first, then the saved order; default brain, heart, lungs, kidneys, then the rest
-  const ORD = ['brain-sim', 'heart', 'lungs', 'renal', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive'];
+  const ORD = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive'];
   const soRd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || []; } catch (e) { return []; } };
   const soO = soRd('simOrder'), FAV = soRd('simFavs');
   const soKey = d => (FAV.includes(d) ? 0 : 1000) + (soO.length ? (soO.includes(d) ? soO.indexOf(d) : 100 + ORD.indexOf(d)) : ORD.indexOf(d));
@@ -289,7 +290,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
 // The floating #opbtn / #exbtn stay in the page (hidden) so every other way of opening the panels still works.
 (function () {
   var SIMS = {'brain-sim': '#p-clin', 'lungs': '#p-cases', 'musculoskeletal': '#pD', 'nervous-system': '#p-cases',
-    'vascular': '#p-cases', 'digestive': '#p-cases', 'renal': '#p-cases', 'reproductive': '#p-cases', 'endocrine': '#p-cases'};
+    'vascular': '#p-cases', 'digestive': '#p-cases', 'renal': '#p-cases', 'reproductive': '#p-cases', 'endocrine': '#p-cases', 'blood': '#p-cases'};
   var here = Object.keys(SIMS).find(function (s) { return location.pathname.indexOf('/' + s + '/') >= 0; });
   if (!here) return; // heart keeps its own study row above the tabs
   var sel = SIMS[here];

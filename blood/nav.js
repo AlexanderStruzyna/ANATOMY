@@ -1,0 +1,434 @@
+// Shared switcher for the ANATOMY simulators: a small "Simulators" button that opens a menu to jump between them.
+// Include with <script src="../nav.js" defer></script> (or a copy beside the page). Works on GitHub Pages with relative
+// links; anywhere else it links to the hosted site.
+(() => {
+  if (document.getElementById('simnav')) return;
+  const SIMS = [['brain-sim', '🧠', 'Brain', 'Stroke, bleeds, herniation'], ['heart', '🫀', 'Heart', 'ICU cardiac cases and monitor'], ['lungs', '🫁', 'Lungs', 'Ventilator and ICU lung cases'], ['musculoskeletal', '🦴', 'Skeletal', 'Muscles, bones and injuries'], ['nervous-system', '⚡', 'Nerves', 'Dermatomes, roots, cord injury']];
+  const SITE = 'https://alexanderstruzyna.github.io/ANATOMY/';
+  SIMS.push(['vascular', '🩸', 'Vessels', 'Arteries, veins, pulses, lines']);
+  SIMS.push(['digestive', '🍽️', 'Digestive', 'GI tract, liver, pancreas']);
+  SIMS.push(['endocrine', '🦋', 'Endocrine', 'Glands, hormones, axes']);
+  SIMS.push(['renal', '🫘', 'Kidneys', 'AKI, electrolytes, dialysis']);
+  SIMS.push(['reproductive', '🤰', 'Reproductive', 'Pregnancy, OB, gyn, urology']);
+  SIMS.push(['blood', '🧪', 'Blood and labs', 'Panels, films, acid-base, clotting']);
+  // order chosen on the home page (simorder.js): favourites first, then the saved order; default brain, heart, lungs, kidneys, then the rest
+  const ORD = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive'];
+  const soRd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || []; } catch (e) { return []; } };
+  const soO = soRd('simOrder'), FAV = soRd('simFavs');
+  const soKey = d => (FAV.includes(d) ? 0 : 1000) + (soO.length ? (soO.includes(d) ? soO.indexOf(d) : 100 + ORD.indexOf(d)) : ORD.indexOf(d));
+  SIMS.sort((a, b) => soKey(a[0]) - soKey(b[0]));
+  // the iPhone/iPad/Mac app serves the bundled files from app://local/, so it counts as the full site too (links stay inside the app)
+  const onPages = /(github\.io|pages\.dev|workers\.dev)$/.test(location.hostname) || /(^|\.)evbohealth\.com$/.test(location.hostname) || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname);
+  const here = SIMS.find(s => location.pathname.includes('/' + s[0] + '/'))?.[0];
+  const base = onPages ? (here ? '../' : './') : SITE;
+  const css = `#simnav{position:absolute;top:8px;right:10px;z-index:9999;font:14px system-ui,-apple-system,sans-serif}
+#simnav>button{background:rgba(12,18,24,.92);color:#e6eef4;border:1px solid #3a5566;border-radius:20px;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#simnav.inl{position:relative;top:auto;right:auto;z-index:60;pointer-events:auto}header>#simnav.inl{position:absolute}
+#simnav.left{display:inline-block;margin-top:8px}#simnav.left .m{right:auto;left:0}#simnav.inl>button{padding:5px 11px;font-size:13.5px}
+#simnav .m{display:none;position:absolute;right:0;top:40px;width:250px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(12,18,24,.97);border:1px solid #3a5566;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#simnav.on .m{display:block}#simnav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:#e6eef4;text-decoration:none}
+#simnav a:hover,#simnav a:focus{background:#1c2c38}#simnav a.cur{background:#14394a;outline:1px solid #2bc4e0}#simnav a i{font-style:normal;font-size:22px}
+#simnav a small{display:block;color:#9fb3c2;font-size:12px}#simnav a em.fv{font-style:normal;color:#ffd24a}#simnav .home{border-top:1px solid #253542;margin-top:4px}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const nav = document.createElement('nav'); nav.id = 'simnav'; nav.setAttribute('aria-label', 'Simulators');
+  const cur = SIMS.find(s => s[0] === here);
+  nav.innerHTML = `<button aria-expanded="false" aria-haspopup="true">${cur ? cur[1] + ' ' : ''}Simulators ▾</button><div class="m">` +
+    SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" data-d="${d}" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}${FAV.includes(d) ? ' <em class="fv" aria-label="favourite">★</em>' : ''}</b><small>${sub}</small></span></a>`).join('') +
+    `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Anatomy and physiology</b><small>Every part, layer and cell, plus how it all works</small></span></a>` +
+    `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
+    (here ? `<a class="trm" href="#travel"><i>↕</i><span><b class="trmt">Hide travel bar</b><small>The up and down body slider on the side of the 3D view</small></span></a>` : '') +
+    `<a class="home" href="${onPages ? (here ? '../' : './') : SITE}"><i>🏠</i><span><b>All simulators</b></span></a>` +
+    `<a class="orgm" href="${onPages ? (here ? '../' : './') : SITE}#organize"><i>☆</i><span><b>Favourites and order</b><small>Star and reorder simulators on the home page</small></span></a></div>`;
+  const btn = nav.querySelector('button');
+  // ↕ travel bar (shared bodyctl rail, MSK and digestive body maps, kidney rail, reproductive travel bar): hide or show it in every simulator, remembered
+  const trMem = {}; const trGet = () => { try { const v = localStorage.getItem('simTravelHidden'); if (v != null) return v === '1'; } catch (e) {} return !!trMem.h; };
+  const trSet = h => { trMem.h = h; try { localStorage.setItem('simTravelHidden', h ? '1' : '0'); } catch (e) {} trApply(); };
+  const trApply = () => { const h = trGet(); document.documentElement.classList.toggle('notrav', h); const t = nav.querySelector('.trmt'); if (t) t.textContent = h ? 'Show travel bar' : 'Hide travel bar'; };
+  const trCss = document.createElement('style'); trCss.textContent = 'html.notrav #bctrav,html.notrav #bmap,html.notrav #rail,html.notrav #trav{display:none!important}'; document.head.appendChild(trCss);
+  window.__simTravel = {hidden: trGet, set: trSet}; trApply();
+  const trm = nav.querySelector('.trm'); if (trm) trm.onclick = e => { e.preventDefault(); trSet(!trGet()); };
+  const opm = nav.querySelector('.opm');
+  const opShow = () => { if (window.OrganParts) opm.style.display = ''; }; opShow(); setTimeout(opShow, 1500); setTimeout(opShow, 5000);
+  const exm = nav.querySelector('.exm');
+  const exShow = () => { if (window.ExamX) exm.style.display = ''; }; exShow(); setTimeout(exShow, 1500); setTimeout(exShow, 5000);
+  exm.onclick = e => { e.preventDefault(); nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); window.ExamX?.open(); };
+  opm.onclick = e => { e.preventDefault(); nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); window.OrganParts?.list(); };
+  // re-read the saved order each time the menu opens (the home page can change it without a reload)
+  const soApply = () => { const o = soRd('simOrder'), f = soRd('simFavs'); soO.splice(0, soO.length, ...o); FAV.splice(0, FAV.length, ...f);
+    const m = nav.querySelector('.m'), as = [...m.querySelectorAll('a[data-d]')].sort((a, b) => soKey(a.dataset.d) - soKey(b.dataset.d));
+    const first = m.querySelector('a:not([data-d])'); as.forEach(a => { m.insertBefore(a, first); const b = a.querySelector('b'), fv = b.querySelector('.fv');
+      if (FAV.includes(a.dataset.d) && !fv) b.insertAdjacentHTML('beforeend', ' <em class="fv" aria-label="favourite">★</em>'); else if (!FAV.includes(a.dataset.d) && fv) fv.remove(); }); };
+  btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle('on'); btn.setAttribute('aria-expanded', o); if (o) soApply(); };
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) { nav.classList.remove('on'); btn.setAttribute('aria-expanded', false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('on'); });
+  // sit in the page's own header (or beside the title) so it never covers search boxes, legends or buttons;
+  // a page can choose the spot with a data-simnav element. Without any of these it floats top right as before.
+  const host = document.querySelector('[data-simnav]') || document.querySelector('body > header, .wrap > header') || document.querySelector('.hud h1')?.parentElement;
+  if (host && host.tagName === 'HEADER') {
+    // pinned in the header's top right corner, with the header's text kept clear of it
+    nav.classList.add('inl'); host.appendChild(nav);
+    const cs = getComputedStyle(host); if (cs.position === 'static') host.style.position = 'relative';
+    // the gap on the right matches the header's left padding (some pages kept an old 150 px reserve on the right, which squeezed the title on phones)
+    // only the lines beside the button make room for it, so the description below the title can use the full width on phones
+    const kids = () => [...host.children].flatMap(k => k === nav ? [] : (k.tagName === 'DIV' && k.querySelector('h1') ? [...k.children] : [k]));
+    const fit = () => { const pr = parseFloat(cs.paddingLeft) || 0; nav.style.right = pr + 'px'; nav.style.top = (parseFloat(cs.paddingTop) || 0) + 'px';
+      host.style.paddingRight = pr + 'px'; const ks = kids(); ks.forEach(k => { k.style.maxWidth = ''; k.style.paddingRight = ''; });
+      const nr = nav.getBoundingClientRect();
+      for (let pass = 0; pass < 3; pass++) for (const k of ks) { if (k.style.maxWidth) continue; const r = k.getBoundingClientRect(); if (r.top < nr.bottom + 2 && r.bottom > nr.top - 2 && r.right > nr.left - 12) { k.style.maxWidth = Math.max(80, Math.floor(nr.left - 12 - r.left)) + 'px'; k.style.paddingRight = '0'; } }
+      if (!ks.length) host.style.paddingRight = (pr + nav.offsetWidth + 12) + 'px'; };
+    fit(); addEventListener('resize', () => { host.style.paddingRight = ''; fit(); });
+  }
+  else if (host) { nav.classList.add('inl', 'left'); host.appendChild(nav); }
+  else (document.body || document.documentElement).appendChild(nav);
+  // Always reachable: whenever the menu button above is scrolled away, hidden with its panel, covered or off screen,
+  // a small floating "Simulators" button appears in the top corner and opens the same menu.
+  const fl = document.createElement('button'); fl.id = 'simnavfl'; fl.type = 'button'; fl.title = 'Simulators and home';
+  fl.setAttribute('aria-label', 'Simulators and home'); fl.innerHTML = '🏠 <span>Simulators</span>';
+  const fst = document.createElement('style');
+  fst.textContent = `#simnavfl{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:10000;display:none;
+background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radius:20px;padding:6px 11px;font:13.5px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#simnavfl.on{display:block}@media(max-width:600px){#simnavfl span{display:none}#simnavfl{padding:7px 10px;font-size:16px}}
+#simnav.float{position:fixed!important;top:calc(46px + env(safe-area-inset-top,0px))!important;right:8px!important;left:auto!important;z-index:10001;width:0;height:0}
+#simnav.cov{visibility:hidden!important;pointer-events:none!important}#simnav.float>button{display:none}#simnav.float .m{top:0;right:0;left:auto}`;
+  document.head.appendChild(fst); document.body.appendChild(fl);
+  const home = { parent: nav.parentNode, next: nav.nextSibling };
+  const shown = () => {
+    if (nav.classList.contains('float')) return false;
+    const r = btn.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom < 2 || r.top > innerHeight - 2 || r.right < 2 || r.left > innerWidth - 2) return false;
+    const el = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
+    return !!el && (btn.contains(el) || el === btn);
+  };
+  // Pop-ups first: when any card, panel or popup lies over the spot where the button would sit, the button steps aside
+  // (both the inline one and the floating one) so the pop-up stays readable; it comes back when the pop-up closes.
+  const ok = el => el && el !== nav && !nav.contains(el) && !el.contains(nav) && el !== fl && !fl.contains(el) && el.tagName !== 'CANVAS' && el.tagName !== 'VIDEO';
+  const covered = r => {
+    if (!r || r.width < 2) return false;
+    const pad = 4, L = r.left - pad, R = r.right + pad, T = r.top - pad, B = r.bottom + pad;
+    for (const el of document.body.getElementsByTagName('*')) {
+      if (!ok(el)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'absolute' && cs.position !== 'sticky') continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) continue;
+      const q = el.getBoundingClientRect();
+      if (q.width < 80 || q.height < 30 || q.right <= L || q.left >= R || q.bottom <= T || q.top >= B) continue;
+      // something you can read: a filled box, a picture or a border (not an invisible layout layer)
+      const bg = cs.backgroundColor.match(/[\d.]+/g), alpha = !bg ? 0 : bg.length > 3 ? +bg[3] : 1;
+      if (alpha < 0.3 && cs.backgroundImage === 'none' && !(parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none')) continue;
+      return true;
+    }
+    return false;
+  };
+  const flRect = () => { if (fl.classList.contains('on')) return fl.getBoundingClientRect(); const w = innerWidth <= 600 ? 44 : 120; return { left: innerWidth - 8 - w, right: innerWidth - 8, top: 8, bottom: 44, width: w }; };
+  const check = () => {
+    if (nav.classList.contains('float')) { fl.classList.add('on'); return; }
+    if (nav.classList.contains('on')) { nav.classList.remove('cov'); fl.classList.remove('on'); return; }
+    const hid = covered(btn.getBoundingClientRect());
+    nav.classList.toggle('cov', hid);
+    if (hid) { fl.classList.remove('on'); return; }
+    fl.classList.toggle('on', !shown() && !covered(flRect()));
+  };
+  fl.onclick = e => {
+    e.stopPropagation();
+    if (nav.classList.contains('float') && nav.classList.contains('on')) { close(); return; }
+    nav.classList.add('float', 'on'); document.body.appendChild(nav); btn.setAttribute('aria-expanded', true); soApply(); check();
+  };
+  const close = () => {
+    nav.classList.remove('on'); btn.setAttribute('aria-expanded', false);
+    if (nav.classList.contains('float')) { nav.classList.remove('float'); home.parent.insertBefore(nav, home.next && home.next.parentNode === home.parent ? home.next : null); }
+    check();
+  };
+  // the open menu always fits the screen and scrolls to its last entry (phones: it opens above every panel and sheet,
+  // since the header copy can sit under the side panel, the case sheet or the pop-ups)
+  const m = nav.querySelector('.m');
+  const fitM = () => { if (!nav.classList.contains('on')) return; m.style.maxHeight = ''; const vh = window.visualViewport ? visualViewport.height : innerHeight;
+    m.style.maxHeight = Math.max(160, vh - Math.max(0, m.getBoundingClientRect().top) - 10) + 'px'; };
+  btn.onclick = e => {
+    e.stopPropagation();
+    if (nav.classList.contains('on')) { close(); return; }
+    if (innerWidth <= 760 || covered(btn.getBoundingClientRect())) { fl.onclick(e); fitM(); return; }
+    nav.classList.add('on'); btn.setAttribute('aria-expanded', true); fitM();
+  };
+  const flc = fl.onclick; fl.onclick = e => { flc(e); fitM(); };
+  addEventListener('resize', fitM); if (window.visualViewport) visualViewport.addEventListener('resize', fitM);
+  document.addEventListener('click', e => { if (!nav.contains(e.target) && e.target !== fl && !fl.contains(e.target)) close(); }, true);
+  addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 500); setTimeout(check, 300);
+})();
+
+// Side panel resizer for every simulator: a visible grip on the left edge of the side panel. Drag it (mouse or finger)
+// to make the panel wider or narrower; double-click or double-tap resets it. Pages with their own #asplit keep theirs,
+// which this makes visible too. Only on layouts where the panel sits beside the 3D view (wide screens).
+(() => {
+  if (window.__panelGrip) return; window.__panelGrip = 1;
+  const st = document.createElement('style');
+  st.textContent = `#pgrip{position:fixed;z-index:9990;width:14px;cursor:col-resize;touch-action:none;display:none;align-items:center;justify-content:center}
+#pgrip i,#asplit::after,body:not(.drawer) .agrip::after{content:"";display:block;width:4px;height:46px;border-radius:3px;background:repeating-linear-gradient(0deg,#5b8fa3 0 3px,transparent 3px 6px);opacity:.75}
+#pgrip:hover i,#pgrip.on i,#asplit:hover::after,body:not(.drawer) .agrip:hover::after{opacity:1;background:repeating-linear-gradient(0deg,#2bc4e0 0 3px,transparent 3px 6px)}
+#pgrip.on{background:rgba(43,196,224,.12)}#asplit{display:flex;align-items:center;justify-content:center}body.float #asplit{display:none}`;
+  document.head.appendChild(st);
+  const own = document.getElementById('asplit');
+  if (own) { own.addEventListener('pointercancel', () => own.dispatchEvent(new PointerEvent('pointerup'))); return; }
+  const key = 'panelW:' + location.pathname;
+  const find = () => { for (const a of document.querySelectorAll('aside')) { const p = a.parentElement; if (p && getComputedStyle(p).display === 'grid' && p.lastElementChild === a) return a; } return null; };
+  let aside = null, grid = null;
+  const g = document.createElement('div'); g.id = 'pgrip'; g.title = 'Drag to resize the panel (double-click to reset)'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<i></i>';
+  const cols = () => getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+  // the width goes in a stylesheet rule (not an inline style) so the page's own full-view, hide-panel and phone layouts still win
+  const rule = document.createElement('style'); document.head.appendChild(rule); let W = 0;
+  const apply = w => { W = Math.round(w); rule.textContent = `@media (min-width:961px){.__pw{grid-template-columns:minmax(0,1fr) ${W}px}}`; grid.classList.add('__pw'); dispatchEvent(new Event('resize')); };
+  const recheck = () => { if (!grid || !W) return; grid.classList.remove('__pw'); const two = cols() === 2; if (two) grid.classList.add('__pw'); };
+  const place = () => {
+    aside = aside && aside.isConnected ? aside : find(); if (!aside) { g.style.display = 'none'; return; } grid = aside.parentElement;
+    const r = aside.getBoundingClientRect(), vis = !aside.querySelector('.agrip') && r.width > 120 && r.height > 120 && getComputedStyle(aside).display !== 'none' && cols() === 2 && innerWidth > 760;
+    if (!vis) { g.style.display = 'none'; return; }
+    const top = Math.max(r.top, 0), bot = Math.min(r.bottom, innerHeight);
+    Object.assign(g.style, {display:'flex', left:(r.left - 7) + 'px', top:top + 'px', height:Math.max(40, bot - top) + 'px'});
+  };
+  const init = () => { if (!document.body) return setTimeout(init, 100); document.body.appendChild(g);
+    aside = find(); if (aside) { grid = aside.parentElement; const s = +localStorage.getItem(key); if (s > 200 && cols() === 2 && innerWidth > 760) apply(Math.min(s, innerWidth * 0.65)); }
+    place(); };
+  let d = null;
+  g.addEventListener('pointerdown', e => { if (!aside) return; d = {x:e.clientX, w:aside.getBoundingClientRect().width}; g.classList.add('on'); try { g.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+  g.addEventListener('pointermove', e => { if (!d) return; const w = Math.max(260, Math.min(innerWidth * 0.65, d.w - (e.clientX - d.x))); apply(w); place(); });
+  const end = () => { if (!d) return; d = null; g.classList.remove('on'); localStorage.setItem(key, Math.round(aside.getBoundingClientRect().width)); place(); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end); g.addEventListener('lostpointercapture', end);
+  g.addEventListener('dblclick', () => { if (!grid) return; W = 0; grid.classList.remove('__pw'); rule.textContent = ''; localStorage.removeItem(key); dispatchEvent(new Event('resize')); setTimeout(place, 50); });
+  addEventListener('resize', e => { if (e.isTrusted) recheck(); requestAnimationFrame(place); }); addEventListener('scroll', place, true); setInterval(place, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+// on computers the main grid (3D view + side panel) fits the window height exactly: some pages assumed a shorter title bar,
+// which pushed the view buttons or the bottom of the panel just below the window edge
+(() => {
+  if (window.__fitWrap) return; window.__fitWrap = 1;
+  const rule = document.createElement('style'); rule.id = 'fitwrap';
+  const find = () => { for (const a of document.querySelectorAll('aside')) { const p = a.parentElement; if (p && getComputedStyle(p).display === 'grid' && p.lastElementChild === a) return p; } return null; };
+  let last = '';
+  const fit = () => {
+    const g = find(); if (!g || innerWidth <= 960) { if (last) { rule.textContent = ''; last = ''; } return; }
+    if (!rule.isConnected) document.head.appendChild(rule);
+    g.classList.remove('__fitw'); const r = g.getBoundingClientRect(), top = r.top + scrollY, H = innerHeight;
+    // only grids meant to fill the window (their height is close to it) and that spill past the bottom
+    if (r.height < H * 0.6 || r.height > H + 40 || top + r.height <= H + 1 || top > H * 0.4) { return; }
+    const h = Math.max(480, Math.floor(H - top - 8)); const css = `@media (min-width:961px){.__fitw{height:${h}px!important;min-height:0!important}}`;
+    if (css !== last) { rule.textContent = css; last = css; }
+    g.classList.add('__fitw'); if (Math.abs(r.height - h) > 2) dispatchEvent(new Event('resize'));
+  };
+  let t = 0; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  addEventListener('resize', e => { if (e.isTrusted) later(); });
+  const go = () => { fit(); setTimeout(fit, 800); setTimeout(fit, 2500); setInterval(() => { if (!document.hidden) fit(); }, 3000); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+// text always fits its box: long button labels, headings and list items wrap inside narrow or resized panels instead of spilling out or being cut off
+(function () {
+  if (document.getElementById('fitcss')) return;
+  var st = document.createElement('style'); st.id = 'fitcss';
+  st.textContent = 'aside .btn,aside button:not(.tab):not([role=tab]){white-space:normal;overflow-wrap:break-word;max-width:100%}' +
+    'aside li,aside p,aside h2,aside h3,aside h4,aside td,aside th,aside label,aside summary{overflow-wrap:break-word}' +
+    'details.grp summary{flex-wrap:wrap}details.grp summary>*{min-width:0}' +
+    'aside .tabs{flex-wrap:wrap;overflow-x:visible;row-gap:0}aside .tabs>button,aside .tabs>.tab{flex:1 0 auto;white-space:nowrap}' +  // tabs wrap to a second row rather than hiding off the edge
+
+    '#expanel .hd b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}';
+  (document.head || document.documentElement).appendChild(st);
+})();
+
+// offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
+(function () {
+  if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
+  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
+  function go() {
+    navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      // first visit: the files this page already loaded were not seen by the cache yet, so hand it their addresses
+      var urls = [location.href].concat(performance.getEntriesByType('resource').map(function (e) { return e.name; }));
+      if (reg.active) reg.active.postMessage({cache: urls.filter(function (u) { return u.indexOf(location.origin) === 0; })});
+    }).catch(function () {});
+  }
+  if (document.readyState === 'complete') setTimeout(go, 1500); else addEventListener('load', function () { setTimeout(go, 1500); });
+})();
+
+// slow-load note: says whether the network or the computer's graphics is the bottleneck (shown only when something is slow)
+(function () {
+  var tries = 0;
+  function check() {
+    try {
+      var big = performance.getEntriesByType('resource').filter(function (e) { return /\.(mpk|bin)(\?|$)|bin\.js/.test(e.name) && e.responseEnd > 0; })
+        .sort(function (a, b) { return (b.encodedBodySize || b.transferSize || 0) - (a.encodedBodySize || a.transferSize || 0); })[0];
+      if (!big && ++tries < 30) return setTimeout(check, 2000);
+      var rend = 'unknown';
+      try { var c = document.createElement('canvas'), gl = c.getContext('webgl'); if (gl) { var ri = gl.getExtension('WEBGL_debug_renderer_info'); rend = ri ? gl.getParameter(ri.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); var lc = gl.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } else rend = 'none'; } catch (e) {}
+      var soft = rend === 'none' || /swiftshader|llvmpipe|software|basic render|microsoft basic/i.test(rend);
+      var secs = big ? (big.responseEnd - big.startTime) / 1000 : 0, mb = big ? (big.encodedBodySize || big.transferSize || 0) / 1e6 : 0;
+      var fromCache = big && big.transferSize === 0;
+      var slowNet = !fromCache && secs > 8, msg = [];
+      if (soft) msg.push('This browser is drawing 3D <b>without the graphics card</b> (software mode), so the 3D view will be slow. ' +
+        'Chrome or Edge: Settings &rarr; System &rarr; turn on <i>Use graphics acceleration when available</i>, then restart the browser. On a work computer this may be locked by IT.');
+      if (slowNet) msg.push('The 3D model (' + mb.toFixed(1) + ' MB) took <b>' + Math.round(secs) + ' s</b> to download (' + (mb / secs).toFixed(2) + ' MB/s), so the <b>network</b> is slow here (work networks often filter downloads). ' +
+        'After the first visit it opens from this device&rsquo;s copy.');
+      if (!msg.length) return;
+      // a small banner that never covers the controls: tap it to read why, × to dismiss (remembered for this browser)
+      if (localStorage.getItem('anat.slownote') === (soft ? 'gpu' : 'net')) return;
+      var d = document.createElement('div'), open = false;
+      d.setAttribute('role', 'status');
+      d.style.cssText = 'position:fixed;left:8px;' + (innerWidth <= 600 ? 'bottom:calc(env(safe-area-inset-bottom,0px) + 8px);' : 'top:calc(env(safe-area-inset-top,0px) + 6px);') + 'max-width:min(420px,calc(100vw - 170px));z-index:99999;background:rgba(29,38,51,.96);color:#e8eef5;border:1px solid #f2a33a;border-radius:999px;padding:4px 30px 4px 10px;font:12.5px/1.35 system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer';
+      var head = document.createElement('div'); head.innerHTML = '<b style="color:#f2a33a">&#9888; Slow ' + (soft ? '3D' : 'download') + '</b> <u style="opacity:.8">why?</u>';
+      var body = document.createElement('div'); body.style.cssText = 'display:none;margin-top:6px;max-height:50vh;overflow:auto';
+      body.innerHTML = msg.join('<br><br>') + '<div style="opacity:.6;font-size:11px;margin-top:6px">Graphics: ' + String(rend).replace(/[<>&]/g, '') + '</div>';
+      d.appendChild(head); d.appendChild(body);
+      d.onclick = function (ev) { if (ev.target === x) return; open = !open; body.style.display = open ? 'block' : 'none'; d.style.borderRadius = open ? '10px' : '999px'; d.style.padding = open ? '8px 30px 10px 12px' : '4px 30px 4px 10px'; d.style.maxWidth = open ? 'min(420px,calc(100vw - 16px))' : 'min(420px,calc(100vw - 170px))'; d.style.opacity = '1'; };
+      var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Dismiss');
+      x.style.cssText = 'position:absolute;top:0;right:4px;background:none;border:0;color:#e8eef5;font-size:19px;line-height:26px;cursor:pointer;padding:0 4px';
+      x.onclick = function () { try { localStorage.setItem('anat.slownote', soft ? 'gpu' : 'net'); } catch (e) {} d.remove(); }; d.appendChild(x); document.body.appendChild(d);
+      setTimeout(function () { if (!open && d.parentNode) { d.style.transition = 'opacity .6s'; d.style.opacity = '.55'; } }, 8000);
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(check, 2500); else addEventListener('load', function () { setTimeout(check, 2500); });
+})();
+
+// Study dock: "🔬 Organ parts" and "📝 Exam review" sit at the top of each simulator's clinical tab
+// (brain: Clinical tab; most sims: Cases; skeletal: Scenario) instead of floating over the 3D view.
+// The floating #opbtn / #exbtn stay in the page (hidden) so every other way of opening the panels still works.
+(function () {
+  var SIMS = {'brain-sim': '#p-clin', 'lungs': '#p-cases', 'musculoskeletal': '#pD', 'nervous-system': '#p-cases',
+    'vascular': '#p-cases', 'digestive': '#p-cases', 'renal': '#p-cases', 'reproductive': '#p-cases', 'endocrine': '#p-cases', 'blood': '#p-cases'};
+  var here = Object.keys(SIMS).find(function (s) { return location.pathname.indexOf('/' + s + '/') >= 0; });
+  if (!here) return; // heart keeps its own study row above the tabs
+  var sel = SIMS[here];
+  var st = document.createElement('style');
+  st.textContent = '#opbtn,#exbtn{display:none!important}' +
+    '.sdock{display:flex;gap:6px;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid rgba(120,150,170,.25)}' +
+    '.sdock button{flex:1 1 0;min-width:0;min-height:36px;border-radius:9px;background:#10202a;color:#e6eef4;border:1px solid #2bc4e0;' +
+    'font:600 13.5px system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;padding:6px 8px}' +
+    '.sdock{flex-wrap:wrap}.sdock button{flex:1 1 auto;min-width:max-content}' +
+    '.sdock button.ex{border-color:#f0b54a}.sdock button:hover{background:#163244}.sdock button.ex:hover{background:#3a2c12}';
+  document.head.appendChild(st);
+  function make() {
+    var d = document.createElement('div'); d.className = 'sdock';
+    d.innerHTML = '<button type="button" class="op" title="Every organ broken into parts, layers and cells, plus how it all works (physiology), with real images">🔬 Anatomy and physiology</button>' +
+      '<button type="button" class="ex" title="Exam review: every question for this simulator, by topic, with rationales">📝 Exam review</button>';
+    d.querySelector('.op').onclick = function () { var b = document.getElementById('opbtn'); if (b) b.click(); else if (window.OrganParts) window.OrganParts.list(); };
+    d.querySelector('.ex').onclick = function () { var b = document.getElementById('exbtn'); if (b) b.click(); else if (window.ExamX) window.ExamX.open(); };
+    return d;
+  }
+  var dock = null;
+  function place() {
+    var p = document.querySelector(sel); if (!p) return;
+    if (!dock) dock = make();
+    dock.querySelector('.op').style.display = window.OrganParts || document.getElementById('opbtn') ? '' : 'none';
+    dock.querySelector('.ex').style.display = window.ExamX || document.getElementById('exbtn') ? '' : 'none';
+    if (p.firstElementChild !== dock) p.insertBefore(dock, p.firstChild);
+  }
+  function start() {
+    place(); var n = 0, iv = setInterval(function () { place(); if (++n > 40 || (window.OrganParts && window.ExamX)) { clearInterval(iv); setTimeout(place, 2000); } }, 1000);
+    var p = document.querySelector(sel);
+    if (p) new MutationObserver(function () { if (p.firstElementChild !== dock) place(); }).observe(p, {childList: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// Phone readability (2026-12-18): Alex found text too small on the phone and disliked sideways-scrolling button rows.
+//  1. Text size: every bit of page text (not 3D-canvas drawings) is kept at or above a minimum size, 13 px on phones,
+//     and the "Aa Text size" choice in the Simulators menu (Normal / Large / Extra large) scales it up further. Remembered.
+//  2. Button rows never scroll sideways: any row of buttons that would hide some off the edge wraps onto more lines.
+//  3. Small tap targets (Bigger/Hide, Hide vitals, travel-bar ✕) grow to a finger-friendly size on phones.
+(function () {
+  if (window.__readable) return;
+  var KEY = 'simTextSize', STEPS = [{id: 'n', t: 'Normal', k: 1}, {id: 'l', t: 'Large', k: 1.15}, {id: 'x', t: 'Extra large', k: 1.3}];
+  var mem = 'n'; function get() { try { return localStorage.getItem(KEY) || mem; } catch (e) { return mem; } }
+  function step() { var g = get(); return STEPS.filter(function (s) { return s.id === g; })[0] || STEPS[0]; }
+  function phone() { return Math.min(innerWidth, screen.width || innerWidth) <= 600; }
+  function minPx() { var k = step().k; return Math.round((phone() ? 13 : 11.5) * (k > 1 ? k : 1) * 2) / 2; }
+  var css = document.createElement('style'); css.id = 'readcss';
+  // known sideways rows in each sim (heart #tools/#views/#cuts, lungs #lens, kidney #lvbar/#travel, endocrine/vascular/nerves #views ...)
+  var ROWS = '#views,#cuts,#tools,#travel,#lvbar,#lens,#cutrow,#monrow,#qtx';
+  css.textContent =
+    ROWS.split(',').map(function (s) { return 'body ' + s; }).join(',') + ',.__rw{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px}' +
+    '@media (max-width:600px){' +
+      '.bcv-ctl button,#monbox>button,.monx,.monq{min-height:32px!important;font-size:13px!important;padding:4px 10px!important}' +
+      '#bctrav .bt-kill,#bctrav .bt-fold{min-width:30px!important;min-height:30px!important;font-size:15px!important}' +
+      '#travel select,#travel .btn{font-size:14px}#travel input[type=range]{flex:1 1 100%!important;min-width:0!important;order:9}' +
+    '}';
+  (document.head || document.documentElement).appendChild(css);
+  // ---- 1. minimum text size ----
+  var SKIP = /^(SCRIPT|STYLE|CANVAS|svg|SVG|PATH|TEXT|TSPAN|NOSCRIPT|TEMPLATE|OPTION|IFRAME|VIDEO|IMG|BR)$/i;
+  function ownText(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; return false; }
+  // original sizes live in a WeakMap, never in attributes: other shared code keys buttons by their data- attributes (viewfav.js)
+  var BASE = new WeakMap(), SET = new WeakSet();
+  function fix(e) {
+    if (SKIP.test(e.tagName) || e.closest('svg')) return;
+    var base = BASE.get(e);
+    if (base == null) {
+      if (!ownText(e)) return;
+      var fs = parseFloat(getComputedStyle(e).fontSize); if (!fs) return;
+      BASE.set(e, fs); base = fs;
+    }
+    var k = step().k, want = Math.max(base * k, minPx());
+    if (Math.abs(want - base) < 0.25) { if (SET.has(e)) { e.style.removeProperty('font-size'); SET.delete(e); } return; }
+    var v = want.toFixed(1) + 'px'; if (e.style.getPropertyValue('font-size') === v) return;
+    e.style.setProperty('font-size', v, 'important'); SET.add(e);
+  }
+  function walk(root) {
+    if (root.nodeType !== 1) { if (root.parentElement) fix(root.parentElement); return; }
+    if (root.id === 'readcss' || SKIP.test(root.tagName)) return;
+    fix(root); var all = root.getElementsByTagName('*'); for (var i = 0; i < all.length; i++) fix(all[i]);
+  }
+  // ---- 2. rows of buttons that would scroll sideways wrap instead ----
+  var CTL = /^(BUTTON|SELECT|INPUT|A|LABEL)$/;
+  function rows(root) {
+    var list = root.querySelectorAll ? root.querySelectorAll('div,nav,span,section,header,footer,form,p') : [];
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i]; if (e.classList.contains('__rw') || e.children.length < 2 || e.scrollWidth <= e.clientWidth + 4) continue;
+      var cs = getComputedStyle(e); if (!/(auto|scroll)/.test(cs.overflowX) || !/flex/.test(cs.display) || cs.flexWrap !== 'nowrap' || cs.flexDirection.indexOf('row') !== 0) continue;
+      var c = 0; for (var j = 0; j < e.children.length; j++) { var ch = e.children[j]; if (CTL.test(ch.tagName) || /\b(btn|chip|lab)\b/.test(ch.className)) c++; }
+      if (c / e.children.length >= 0.6) e.classList.add('__rw');
+    }
+  }
+  var pend = [], tm = 0, rowTm = 0;
+  function flush() { tm = 0; var p = pend; pend = []; for (var i = 0; i < p.length; i++) if (p[i].isConnected) walk(p[i]); }
+  function rowSoon() { if (!rowTm) rowTm = setTimeout(function () { rowTm = 0; rows(document.body); under(); }, 700); }
+  // overlays that sat under a row that now wraps to two lines (kidney colour key under the level buttons) move down with it
+  var UNDER = [['#lvbar', '#key']];
+  function under() { UNDER.forEach(function (u) { var a = document.querySelector(u[0]), b = document.querySelector(u[1]); if (!a || !b || a.offsetParent !== b.offsetParent || !a.offsetHeight) return;
+    var want = a.offsetTop + a.offsetHeight + 6; if (b.offsetTop < want - 1) b.style.setProperty('top', want + 'px', 'important'); }); }
+  function all() { walk(document.body); rows(document.body); under(); }
+  function start() {
+    all();
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) if (a[j].id !== 'readcss') pend.push(a[j]); if (ms[i].type === 'characterData' && ms[i].target.parentElement) pend.push(ms[i].target.parentElement); }
+      if (pend.length) flush(); rowSoon();   // fix in the same microtask, before the browser paints, so rebuilt text never flashes small
+    }).observe(document.body, {childList: true, subtree: true});
+    var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(all, 300); });
+    // late layout (3D loaded, panels shown): look for sideways rows a few more times
+    [1500, 4000, 9000, 20000].forEach(function (t) { setTimeout(function () { rows(document.body); under(); }, t); });
+  }
+  function set(id) { mem = id; try { localStorage.setItem(KEY, id); } catch (e) {} all(); label(); }
+  function label() { var b = document.querySelector('#simnav .tsm b'); if (b) b.textContent = 'Aa Text size: ' + step().t; }
+  // menu entry in the Simulators menu: tap to cycle Normal → Large → Extra large
+  function addMenu() {
+    var m = document.querySelector('#simnav .m'); if (!m || m.querySelector('.tsm')) return !!m;
+    var a = document.createElement('a'); a.className = 'tsm'; a.href = '#textsize';
+    a.innerHTML = '<i>🔠</i><span><b></b><small>Tap to cycle Normal, Large, Extra large</small></span>';
+    a.onclick = function (ev) { ev.preventDefault(); var i = STEPS.map(function (s) { return s.id; }).indexOf(step().id); set(STEPS[(i + 1) % STEPS.length].id); };
+    var home = m.querySelector('.home'); m.insertBefore(a, home); label(); return true;
+  }
+  // ---- 4. 3D name labels never pile on top of each other: when two overlap, the less important one hides until there is room ----
+  var lx = document.createElement('style'); lx.textContent = '#labels>.__lbx{visibility:hidden!important}'; (document.head || document.documentElement).appendChild(lx);
+  setInterval(function () {
+    var box = document.getElementById('labels'); if (!box || document.hidden) return;
+    var ls = [], kids = box.children;
+    for (var i = 0; i < kids.length; i++) { var e = kids[i]; if (e.style.display === 'none' || e.offsetParent === null) { e.classList.remove('__lbx'); continue; } ls.push(e); }
+    if (ls.length < 2) { ls.forEach(function (e) { e.classList.remove('__lbx'); }); return; }
+    // pinned, selected, lesion and device labels first, then page order
+    var imp = function (e) { return /\b(pin|sel|on|les|dev|hot|cur)\b/.test(e.className) ? 0 : 1; };
+    ls.sort(function (a, b) { return imp(a) - imp(b); });
+    var kept = [];
+    ls.forEach(function (e) {
+      var r = e.getBoundingClientRect(), hit = false;
+      for (var k = 0; k < kept.length && !hit; k++) { var q = kept[k]; hit = r.left < q.right - 2 && r.right > q.left + 2 && r.top < q.bottom - 1 && r.bottom > q.top + 1; }
+      e.classList.toggle('__lbx', hit); if (!hit) kept.push(r);
+    });
+  }, 250);
+  window.__readable = {set: set, get: get, refresh: all};
+  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+  var n = 0, iv = setInterval(function () { if (addMenu() || ++n > 20) clearInterval(iv); }, 500);
+})();
