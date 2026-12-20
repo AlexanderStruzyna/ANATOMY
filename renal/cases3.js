@@ -2,7 +2,7 @@
 // dip", falls on a thiazide, a collapsed marathon runner, sterile pyuria with weight loss) and problems around spine
 // and pelvic surgery and spinal cord injury. Same format as cases.js; appended to CASES. Next-step timelines are
 // built automatically for these cases.
-import {CASES} from './cases.js?v=206';
+import {CASES} from './cases.js?v=211';
 CASES.push(
   {id:'asbconf', g:'Infection', n:'Confused older adult with a "positive urine dip"', sum:'Asymptomatic bacteriuria is not the cause: look for dehydration, drugs and constipation.',
     story:'88-year-old woman in a care home is more confused and sleepy. No fever, no urinary symptoms. The urine dip is positive for leukocytes and nitrites, and the staff ask for antibiotics. She has drunk little for 3 days and is constipated; she was recently started on oxybutynin.',
@@ -23,7 +23,7 @@ CASES.push(
     pearl:'Falls in an older adult on a thiazide: check the sodium.',
     tx:{steps:[['bmp'], ['ulytes'], ['stopdrug'], ['restrict'], ['kpo']], harm:{ns:'Saline can be fine if she is dry, but with high urine osmolality and ongoing thiazide effect it may barely raise the sodium; stop the drug first.', d5w:'Free water lowers sodium further.'}}},
   {id:'eah', g:'Sodium and water', n:'Collapsed after a marathon: exercise-associated hyponatremia', sum:'Over-drinking during a long race plus ADH release from exercise.',
-    story:'34-year-old woman, slow marathon finisher (5 h 40 min), drank at every station "to avoid dehydration". Weighs more than before the race. Vomiting, headache, confused, then a seizure in the medical tent. Sodium 121.',
+    story:'34-year-old woman (paralegal), slow marathon finisher (5 h 40 min), drank at every station "to avoid dehydration". Weighs more than before the race. Vomiting, headache, confused, then a seizure in the medical tent. Sodium 121.',
     v:{hr:96, sbp:132, dbp:78, rr:22}, lab:{na:121, k:4.0, bun:10, cr:0.9}, p:{vol:1.5, naDrift:-0.1, frac:0.005, uE:120, uOsm:450, dx:'siadh'},
     vis:{}, neph:{adh:1}, level:'nephron', focus:'cd', img:'brain_oedema',
     find:['Drinking more than sweat losses while non-osmotic ADH (nausea, pain, exertion) stops water excretion', 'Weight gain during the race is the clue (dehydration causes weight loss)', 'Risk: slow runners, women, small body size, NSAIDs'],
@@ -32,7 +32,7 @@ CASES.push(
     pearl:'A collapsed endurance athlete who has gained weight needs a sodium level before any IV fluid.',
     tx:{steps:[['bmp'], ['hts'], ['restrict']], harm:{ns:'Isotonic saline in a water-loaded patient barely raises sodium and adds volume.', d5w:'Free water lowers the sodium further.'}}},
   {id:'postopret', g:'Bladder and prostate', n:'Lower belly pain and no urine after spine surgery', sum:'Post-operative urinary retention: opioids, anesthesia, immobility and an enlarged prostate.',
-    story:'72-year-old man, day 1 after an L4-L5 laminectomy, on opioids. No urine for 8 hours, restless, lower abdominal pain. Mild BPH symptoms before surgery. Neurology unchanged; perineal sensation normal.',
+    story:'72-year-old man (retired social worker), day 1 after an L4-L5 laminectomy, on opioids. No urine for 8 hours, restless, lower abdominal pain. Mild BPH symptoms before surgery. Neurology unchanged; perineal sensation normal.',
     v:{hr:102, sbp:156, dbp:88}, lab:{cr:1.2, bun:22}, p:{obstr:0.7, obstrSite:'bladder', gfrT:1, dx:'obstr', cr0:1.0},
     vis:{bladder:{dist:1, bph:0.6}, kid:{side:'both'}}, level:'bladder', focus:'b_tz', img:'bph',
     find:['Common after spine surgery (5 to 40%): anesthesia, opioids, immobility, BPH', 'Restlessness, tachycardia and hypertension can be the only signs in a drowsy patient', 'New saddle numbness, leg weakness or retention with back pain after spine surgery: exclude cauda equina compression (hematoma)'],
@@ -41,7 +41,7 @@ CASES.push(
     pearl:'Retention after spine surgery is usually benign, but always check the saddle and the legs.',
     tx:{steps:[['bscan'], ['foley'], ['tamsulosin']], harm:{furo:'No urine because it cannot get out, not because the kidneys stopped.', lr:'A fluid bolus fills an already distended bladder.'}}},
   {id:'neurobl', g:'Bladder and prostate', n:'Recurrent UTIs and rising creatinine after a spinal cord injury', sum:'Neurogenic detrusor overactivity with sphincter dyssynergia: a high-pressure bladder damages the kidneys.',
-    story:'32-year-old man with a T6 complete spinal cord injury 5 years ago empties by reflex leaking into a sheath. Third febrile UTI this year; creatinine has crept from 0.6 to 1.1. Ultrasound: thick-walled, trabeculated bladder and bilateral hydronephrosis.',
+    story:'32-year-old man (hairdresser) with a T6 complete spinal cord injury 5 years ago empties by reflex leaking into a sheath. Third febrile UTI this year; creatinine has crept from 0.6 to 1.1. Ultrasound: thick-walled, trabeculated bladder and bilateral hydronephrosis.',
     v:{hr:88, sbp:118, dbp:70, temp:37.6}, lab:{cr:1.1, bun:20}, p:{obstr:0.6, obstrSite:'bladder', gfrT:1, frac:0.01, dx:'obstr', cr0:0.6},
     vis:{hydro:'both', bladder:{dist:0.6}, kid:{side:'both', swell:0.4, pyelo:0.3}, urine:'#d8c890', urineA:0.85}, level:'bladder', focus:'b_wall', img:'hydro_us',
     find:['Lesions above the sacral cord give an upper motor neuron (spastic) bladder: the detrusor contracts against a sphincter that also contracts (detrusor-sphincter dyssynergia)', 'High storage pressures (over 40 cmH2O) reflux into the ureters and damage the kidneys', 'Autonomic dysreflexia from bladder distension at T6 and above'],
@@ -50,7 +50,7 @@ CASES.push(
     pearl:'In spinal cord injury the bladder can quietly destroy the kidneys: follow pressures, not just infections.',
     tx:{steps:[['us'], ['cultures'], ['abx'], ['urology']], harm:{tamsulosin:'Helps the bladder neck, but does not lower detrusor pressure; not enough alone.'}}},
   {id:'ureterinj', g:'Obstruction and stones', n:'Flank pain and fever after a hysterectomy: ureteric injury', sum:'A clipped or tied ureter during pelvic surgery causes obstruction or a urine leak.',
-    story:'48-year-old woman, 4 days after an abdominal hysterectomy, has left flank pain, fever and nausea, and a raised creatinine. Abdominal drain output is rising, and the fluid creatinine is many times the serum creatinine.',
+    story:'48-year-old woman (chef), 4 days after an abdominal hysterectomy, has left flank pain, fever and nausea, and a raised creatinine. Abdominal drain output is rising, and the fluid creatinine is many times the serum creatinine.',
     v:{hr:108, sbp:122, dbp:72, temp:38.2}, lab:{cr:1.6, bun:28, wbc:14}, p:{obstr:0.45, obstrSite:'ureter', gfrT:1, dx:'obstr', cr0:0.7},
     vis:{hydro:'L', kid:{side:'L', swell:0.6}}, level:'kidney', focus:'k_cal', img:'hydro_us',
     find:['The ureter crosses under the uterine artery ("water under the bridge") and is at risk during hysterectomy', 'Ligation causes hydronephrosis and pain; a cut causes a urinoma (high-creatinine fluid in the drain or abdomen)', 'Fever, ileus, rising creatinine days after pelvic surgery'],
@@ -59,7 +59,7 @@ CASES.push(
     pearl:'Drain fluid creatinine far above serum creatinine means urine is leaking.',
     tx:{steps:[['ctcon'], ['cultures'], ['neph'], ['stent']], harm:{furo:'More urine through a leak or blockage does not help.'}}},
   {id:'renaltb', g:'Infection', n:'Sterile pyuria, night sweats and weight loss: kidney tuberculosis', sum:'White cells in the urine, standard cultures negative: think TB.',
-    story:'41-year-old man, born in a high TB-incidence country, has 3 months of frequency, painless blood in the urine, night sweats and weight loss. Urine shows many white cells but routine cultures are repeatedly negative.',
+    story:'41-year-old man (call center worker), born in a high TB-incidence country, has 3 months of frequency, painless blood in the urine, night sweats and weight loss. Urine shows many white cells but routine cultures are repeatedly negative.',
     v:{hr:90, sbp:122, dbp:74, temp:37.8}, lab:{cr:1.2, wbc:8}, p:{gfrT:0.85, dx:'normal'},
     vis:{kid:{side:'R', scar:1, shrink:0.3}, hydro:'R', urine:'#d8c890', urineA:0.8}, level:'kidney', focus:'k_cal', img:'pyuria',
     find:['Sterile pyuria: TB, partially treated UTI, stones, interstitial nephritis, chlamydia, tumor', 'Renal TB causes calyceal destruction, ureteric strictures and a small contracted bladder', 'Often no lung symptoms; the kidney is seeded years after the first infection'],

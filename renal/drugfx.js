@@ -8,9 +8,9 @@
 // 3. What follows downstream: the escaped Na⁺ (or glucose, or water) is carried on to the urine; arteriole drugs change
 //    the vessel size and the filtration flow.
 // 4. What you see at the bedside.
-import * as C from './core.js?v=206';
-import {N, setNephState} from './nephron.js?v=206';
-import {DRUG} from './drugs.js?v=206';
+import * as C from './core.js?v=211';
+import {N, setNephState} from './nephron.js?v=211';
+import {DRUG} from './drugs.js?v=211';
 const {S, THREE} = C;
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 // route: sec = secreted into the proximal tubule then carried in the lumen; fil = filtered at the glomerulus;

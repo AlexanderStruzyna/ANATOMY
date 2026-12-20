@@ -6,7 +6,7 @@ const N = {hr:78, sbp:122, dbp:74, spo2:98, rr:15, t:36.9, cvp:7, lac:1.1, uop:6
 const v = o => ({...N, ...o});
 export const MORE6 = [
   {id:'postepi', g:'Brain and neck', n:'Nosebleed that will not stop: posterior epistaxis', sum:'Blood pouring down the throat despite pinching the nose.',
-    story:'74-year-old man on apixaban for atrial fibrillation, BP 184/96. Bleeding from both nostrils and down the back of the throat for 90 minutes despite 20 minutes of firm pinching and an anterior pack. Spitting out clots.',
+    story:'74-year-old man (retired florist) on apixaban for atrial fibrillation, BP 184/96. Bleeding from both nostrils and down the back of the throat for 90 minutes despite 20 minutes of firm pinching and an anterior pack. Spitting out clots.',
     v:v({hr:108, sbp:184, dbp:96, rr:20}), g2:{hr:84, sbp:142, dbp:82, rr:16},
     les:[{t:'bleed', v:'sphp_R', u:0.8, off:[0, 0, 0.6], size:[0.8, 0.9, 0.8]}],
     view:'head', hl:['sphp_R', 'maxa_R', 'eca_R'],
@@ -17,7 +17,7 @@ export const MORE6 = [
     tx:{steps:[['abc', 'sitUp'], ['pressure'], ['labs', 'reverse'], ['emboliz']], harm:{legs:'Lying flat makes the patient swallow and aspirate blood.', heparin:'Anticoagulation feeds the bleeding.'}}},
 
   {id:'haemopt', g:'Visceral', n:'Coughing up cups of blood: massive hemoptysis', sum:'Bronchiectasis patient coughing up over 200 mL of bright blood.',
-    story:'46-year-old woman with bronchiectasis after childhood TB. Coughed up about 300 mL of bright red blood in the last hour; frightened, breathing fast, saturations falling.',
+    story:'46-year-old woman (store manager) with bronchiectasis after childhood TB. Coughed up about 300 mL of bright red blood in the last hour; frightened, breathing fast, saturations falling.',
     v:v({hr:118, sbp:108, dbp:66, rr:30, spo2:86, lac:2.6}), g2:{hr:92, sbp:118, dbp:70, rr:18, spo2:95},
     les:[{t:'bleed', v:'brona_R', u:0.8, off:[0, 0, 0.5], size:[1.2, 1.4, 1.2]}],
     view:'chest', hl:['brona_R', 'brona_L', 'desc'],
@@ -40,7 +40,7 @@ export const MORE6 = [
     tx:{steps:[['abc', 'labs'], ['txa', 'blood'], ['calcium'], ['emboliz']], harm:{tpa:'Lysis in active hemorrhage is catastrophic.', heparin:'No indication while bleeding.', permissive:'Not trauma: restore circulating volume and clotting.'}}},
 
   {id:'rsh', g:'Access and line complications', n:'Painful lump in the belly wall on anticoagulation: rectus sheath hematoma', sum:'Tender firm mass in the right lower abdomen after a coughing fit.',
-    story:'79-year-old woman on enoxaparin and aspirin after a heart attack, with a bad chest infection. After a coughing fit, sudden severe right lower abdominal pain and a tender, firm mass that does not cross the midline and is still there when she tenses her abdomen. Hb fell from 118 to 86.',
+    story:'79-year-old woman (retired bus dispatcher) on enoxaparin and aspirin after a heart attack, with a bad chest infection. After a coughing fit, sudden severe right lower abdominal pain and a tender, firm mass that does not cross the midline and is still there when she tenses her abdomen. Hb fell from 118 to 86.',
     v:v({hr:112, sbp:98, dbp:58, rr:22, lac:2.4}), g2:{hr:88, sbp:118, dbp:70},
     les:[{t:'bleed', v:'iepi_R', u:0.55, off:[0, 0, 1.0], size:[2.4, 3.2, 1.3]}],
     view:'pelvis', hl:['iepi_R', 'eia_R'],
@@ -51,7 +51,7 @@ export const MORE6 = [
     tx:{steps:[['labs', 'reverse'], ['ctA'], ['emboliz']], harm:{heparin:'More anticoagulation feeds the bleed.', lap:'Most rectus sheath hematomas stop without surgery.'}}},
 
   {id:'spontrp', g:'Shock states', n:'Back pain and shock on anticoagulation: spontaneous retroperitoneal bleed', sum:'Sudden flank and back pain, falling Hb, no trauma, no procedure.',
-    story:'71-year-old man on warfarin for a mechanical valve, INR 5.8. Sudden left flank and back pain radiating to the thigh, then lightheaded. No injury, no recent groin puncture. Left hip held flexed.',
+    story:'71-year-old man (retired office manager) on warfarin for a mechanical valve, INR 5.8. Sudden left flank and back pain radiating to the thigh, then lightheaded. No injury, no recent groin puncture. Left hip held flexed.',
     v:v({hr:124, sbp:86, dbp:52, rr:24, lac:3.8, uop:18}), g2:{hr:92, sbp:112, dbp:66, lac:1.8, uop:40},
     les:[{t:'bleed', v:'luma3_L', u:0.7, off:[1.2, 0, -0.8], size:[3, 5, 2.5]}],
     shock:{pale:0.4},
@@ -63,7 +63,7 @@ export const MORE6 = [
     tx:{steps:[['abc', 'labs'], ['reverse', 'blood'], ['ctA'], ['emboliz']], harm:{heparin:'More anticoagulation feeds the bleed.', tpa:'Never in active bleeding.'}}},
 
   {id:'cbt', g:'Brain and neck', n:'Painless lump at the angle of the jaw: carotid body tumor', sum:'A slow-growing neck mass that moves side to side but not up and down.',
-    story:'45-year-old woman with a painless lump below the angle of the right jaw for 2 years. It moves sideways but not up and down, and transmits the pulse. Her father had a similar lump removed.',
+    story:'45-year-old woman (chef) with a painless lump below the angle of the right jaw for 2 years. It moves sideways but not up and down, and transmits the pulse. Her father had a similar lump removed.',
     v:v({}), g2:{},
     les:[{t:'compress', v:'eca_R', u:0.15, len:2, sev:0.4}, {t:'compress', v:'ica_R', u:0.1, len:2, sev:0.35}],
     view:'neck', hl:['cca_R', 'ica_R', 'eca_R'],
@@ -74,7 +74,7 @@ export const MORE6 = [
     tx:{steps:[['duplex'], ['ctA'], ['repair']], harm:{tpa:'No clot to dissolve.', heparin:'Not a thrombotic problem.'}}},
 
   {id:'cweb', g:'Brain and neck', n:'Stroke in a fit 38-year-old: carotid web', sum:'Second left-hemisphere stroke with no risk factors.',
-    story:'38-year-old woman, non-smoker, normal heart rhythm and echo, had a minor right arm weakness last year. Now sudden right-sided weakness and trouble speaking, 70 minutes ago. CT angiogram: left M2 occlusion and a thin shelf in the back wall of the left internal carotid just above the bifurcation.',
+    story:'38-year-old woman (store manager), non-smoker, normal heart rhythm and echo, had a minor right arm weakness last year. Now sudden right-sided weakness and trouble speaking, 70 minutes ago. CT angiogram: left M2 occlusion and a thin shelf in the back wall of the left internal carotid just above the bifurcation.',
     v:v({hr:82, sbp:152, dbp:88}), g2:{hr:74, sbp:128, dbp:76},
     les:[{t:'sten', v:'ica_L', u:0.06, len:0.8, sev:0.5}, {t:'occl', v:'mcas_L', u:0.25, len:1.5, sev:0.95, coll:0.1}],
     view:'brain', hl:['ica_L', 'mca_L', 'mcas_L', 'cca_L'],
@@ -96,7 +96,7 @@ export const MORE6 = [
     tx:{steps:[['ctHead'], ['ctA'], ['esmolol'], ['coil']], harm:{tpa:'Lysis risks rupture.', heparin:'Anticoagulation risks catastrophic bleeding if it ruptures.'}}},
 
   {id:'avm', g:'Brain and neck', n:'Sudden headache and seizure at 26: ruptured brain AVM', sum:'Young man with a first seizure and a lobar brain bleed.',
-    story:'26-year-old man collapsed at the gym with a sudden headache, then a seizure starting in the left hand. CT: a right parietal hemorrhage with tangled calcified vessels next to it.',
+    story:'26-year-old man (hairdresser) collapsed at the gym with a sudden headache, then a seizure starting in the left hand. CT: a right parietal hemorrhage with tangled calcified vessels next to it.',
     v:v({hr:96, sbp:168, dbp:94, rr:18}), g2:{hr:78, sbp:134, dbp:80},
     les:[{t:'bleed', v:'mcas_R', u:0.7, off:[0.4, 0.6, 0], size:[1.6, 1.4, 1.4]}, {t:'aneur', v:'mcas_R', u:0.6, len:1.2, s:1.8}],
     view:'brain', hl:['mcas_R', 'mca_R', 'sss'],
@@ -107,7 +107,7 @@ export const MORE6 = [
     tx:{steps:[['ctHead'], ['abc', 'esmolol'], ['ctA'], ['emboliz']], harm:{tpa:'Lysis into a brain bleed is catastrophic.', heparin:'Anticoagulation enlarges the bleed.'}}},
 
   {id:'bowhunter', g:'Brain and neck', n:'Dizzy every time he turns his head: bow hunter\'s syndrome', sum:'Vertigo, blurred vision and near-blackouts on turning the head to the left.',
-    story:'58-year-old man who gets vertigo, double vision and nearly faints whenever he turns his head fully to the left, for example while reversing the car. Symptoms vanish within seconds when he looks forward.',
+    story:'58-year-old man (police dispatcher) who gets vertigo, double vision and nearly faints whenever he turns his head fully to the left, for example while reversing the car. Symptoms vanish within seconds when he looks forward.',
     v:v({}), g2:{},
     les:[{t:'compress', v:'vert_R', u:0.88, len:1.2, sev:0.85}, {t:'sten', v:'vert_L', u:0.4, len:2, sev:0.5}],
     view:'neck', hl:['vert_R', 'vert_L', 'basilar'],
@@ -118,7 +118,7 @@ export const MORE6 = [
     tx:{steps:[['ctA'], ['antiplt'], ['repair']], harm:{tpa:'No fixed clot.', vasodil:'Low BP worsens posterior circulation flow.'}}},
 
   {id:'ergot', g:'Limb arteries', n:'Cold white legs after starting HIV treatment: ergotism', sum:'Severe vasospasm of both legs after an ergot migraine drug with ritonavir.',
-    story:'40-year-old man with HIV, newly started on ritonavir-boosted therapy, took ergotamine tablets for a migraine. Two days later both legs are cold, pale and painful with weak femoral pulses and absent foot pulses. No risk factors for atherosclerosis.',
+    story:'40-year-old man (journalist) with HIV, newly started on ritonavir-boosted therapy, took ergotamine tablets for a migraine. Two days later both legs are cold, pale and painful with weak femoral pulses and absent foot pulses. No risk factors for atherosclerosis.',
     v:v({hr:92, sbp:164, dbp:96}), g2:{hr:80, sbp:134, dbp:80},
     les:[{t:'spasm', v:'sfa_R', u:0.5, len:24, sev:0.8}, {t:'spasm', v:'sfa_L', u:0.5, len:24, sev:0.8}, {t:'spasm', v:'pop_R', u:0.5, len:4, sev:0.8}, {t:'spasm', v:'pop_L', u:0.5, len:4, sev:0.8}],
     view:'legs', hl:['sfa_R', 'sfa_L', 'pop_R', 'pop_L', 'cfa_R', 'cfa_L'],
@@ -128,8 +128,8 @@ export const MORE6 = [
     pearl:'Bilateral limb ischemia in a young person without atherosclerosis: ask about ergots, cocaine, amphetamines and HIV or antifungal drugs.',
     tx:{steps:[['stopTrig'], ['vasodil', 'heparin'], ['iloprost']], harm:{norepi:'A vasoconstrictor worsens the spasm.', bypass:'There is no fixed blockage to bypass.'}}},
 
-  {id:'adventcyst', g:'Limb arteries', n:'Calf claudication in a 40-year-old: adventitial cystic disease', sum:'Calf pain on walking; pulses vanish when the knee is bent.',
-    story:'41-year-old man, active, non-smoker, with 6 months of right calf pain after 200 m that eases with rest. Foot pulses are present at rest but disappear when the knee is sharply bent (Ishikawa sign).',
+  {id:'adventcyst', g:'Limb arteries', n:'Calf claudication in a 41-year-old: adventitial cystic disease', sum:'Calf pain on walking; pulses vanish when the knee is bent.',
+    story:'41-year-old man (bank teller), active, non-smoker, with 6 months of right calf pain after 200 m that eases with rest. Foot pulses are present at rest but disappear when the knee is sharply bent (Ishikawa sign).',
     v:v({}), g2:{},
     les:[{t:'compress', v:'pop_R', u:0.5, len:2.5, sev:0.7}],
     view:'legR', hl:['pop_R', 'sfa_R', 'ata_R', 'pta_R'],
@@ -151,7 +151,7 @@ export const MORE6 = [
     tx:{steps:[['abi'], ['duplex'], ['bypass']], harm:{cilostazol:'This is not atherosclerosis.', tpa:'No clot to dissolve.'}}},
 
   {id:'avfthr', g:'Access and line complications', n:'No buzz in the dialysis fistula: thrombosed AV fistula', sum:'The thrill and bruit of a forearm fistula have gone the morning of dialysis.',
-    story:'62-year-old man on hemodialysis through a left radiocephalic (wrist) fistula. This morning the usual buzz (thrill) is gone and the vein feels hard and tender. Low blood pressure after his last session; recent problems with high venous pressures during dialysis.',
+    story:'62-year-old man (hairdresser) on hemodialysis through a left radiocephalic (wrist) fistula. This morning the usual buzz (thrill) is gone and the vein feels hard and tender. Low blood pressure after his last session; recent problems with high venous pressures during dialysis.',
     v:v({hr:86, sbp:112, dbp:66}), g2:{hr:78, sbp:126, dbp:72},
     les:[{t:'clot', v:'ceph_L', u:0.1, len:10, sev:0.95}, {t:'sten', v:'ceph_L', u:0.04, len:1.5, sev:0.6}],
     view:'armL', hl:['ceph_L', 'rad_L'],
@@ -162,7 +162,7 @@ export const MORE6 = [
     tx:{steps:[['duplex'], ['heparin'], ['cdt', 'pta']], harm:{tourniquet:'Never put a BP cuff or tourniquet on a fistula arm.', elevate:'Not the problem: the fistula is clotted.'}}},
 
   {id:'bleedvv', g:'Veins and clots', n:'Bleeding from a varicose vein at the ankle', sum:'A spurting bleed from a thin-skinned varicose vein after a shower.',
-    story:'82-year-old woman with long-standing varicose veins and brown skin around the ankles. After a warm shower a small blue bleb at the inner ankle burst and bled heavily onto the bathroom floor. She is sitting on a chair with the leg down.',
+    story:'82-year-old woman (retired architect) with long-standing varicose veins and brown skin around the ankles. After a warm shower a small blue bleb at the inner ankle burst and bled heavily onto the bathroom floor. She is sitting on a chair with the leg down.',
     v:v({hr:110, sbp:104, dbp:62, lac:2.0}), g2:{hr:84, sbp:122, dbp:70},
     les:[{t:'bleed', v:'gsv_R', u:0.05, off:[0, 0, 0.4], size:[0.8, 0.8, 0.6]}],
     view:'legR', hl:['gsv_R', 'perfv1_R', 'perfv2_R'],
@@ -173,7 +173,7 @@ export const MORE6 = [
     tx:{steps:[['legs', 'elevate'], ['pressure'], ['ablate']], harm:{tourniquet:'Not needed: elevation and pressure stop venous bleeding.', heparin:'Anticoagulation feeds the bleeding.'}}},
 
   {id:'zone2', g:'Brain and neck', n:'Stab wound to the neck: carotid artery injury', sum:'Pulsatile bleeding and an expanding hematoma from a neck stab.',
-    story:'24-year-old man stabbed on the left side of the neck between the angle of the jaw and the cricoid cartilage. Pulsatile bleeding, an expanding hematoma and a hoarse voice. Alert, no weakness.',
+    story:'24-year-old man (graphic designer) stabbed on the left side of the neck between the angle of the jaw and the cricoid cartilage. Pulsatile bleeding, an expanding hematoma and a hoarse voice. Alert, no weakness.',
     v:v({hr:128, sbp:92, dbp:56, rr:26, spo2:94, lac:3.6}), g2:{hr:94, sbp:118, dbp:70, rr:18, spo2:97},
     les:[{t:'bleed', v:'cca_L', u:0.62, off:[1.2, 0, 1.0], size:[2.2, 2.6, 1.8]}],
     view:'neck', hl:['cca_L', 'ij_L', 'ica_L'],
@@ -184,7 +184,7 @@ export const MORE6 = [
     tx:{steps:[['abc', 'pressure'], ['blood'], ['repair']], harm:{ctA:'Hard signs: going to the scanner wastes time the patient does not have.', heparin:'Anticoagulation in active bleeding.'}}},
 
   {id:'wunderlich', g:'Visceral', n:'Sudden flank pain and shock: bleeding kidney tumor (Wunderlich syndrome)', sum:'Spontaneous bleed around the kidney from an angiomyolipoma.',
-    story:'36-year-old woman with tuberous sclerosis and known angiomyolipomas in both kidneys (the left one 6 cm). Sudden severe left flank pain, a tender flank mass and feeling faint.',
+    story:'36-year-old woman (translator) with tuberous sclerosis and known angiomyolipomas in both kidneys (the left one 6 cm). Sudden severe left flank pain, a tender flank mass and feeling faint.',
     v:v({hr:126, sbp:88, dbp:54, rr:24, lac:3.4, uop:20}), g2:{hr:90, sbp:116, dbp:70, lac:1.6, uop:45},
     les:[{t:'bleed', v:'ra_L', u:0.92, off:[1.5, 0, -0.6], size:[3, 4, 2.6]}, {t:'aneur', v:'ra_L', u:0.88, len:0.8, s:2}],
     view:'abdomen', hl:['ra_L', 'rv_L', 'desc'],

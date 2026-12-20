@@ -9,7 +9,7 @@
 
   // ---------------- anaemia ----------------
   add('Anemia', {id: 'ida', n: 'Iron deficiency from slow GI blood loss', sex: 'F', age: 62,
-    story: 'A 62-year-old woman is tired and breathless on the stairs. No obvious bleeding, but the stools have been dark on and off for months.',
+    story: 'A 62-year-old woman (insurance agent) is tired and breathless on the stairs. No obvious bleeding, but the stools have been dark on and off for months.',
     L: {hgb: 8.1, mcv: 68, mch: 22, rdw: 18.5, plt: 520, retic: 0.8, fe: 22, tibc: 480, ferr: 6, rbc: 3.68},
     man: ['rbc'], ctx: {iron: 1, sex: 'F'},
     find: ['Microcytic (MCV 68) with a wide RDW 18.5', 'Ferritin 6 ng/mL and transferrin saturation under 5%', 'Platelets 520 (reactive to bleeding)', 'Retic 0.8%: the marrow cannot respond without iron'],
@@ -18,7 +18,7 @@
     tx: ['ironiv', 'iron', 'scope'], bad: ['prbc'], smear: 'ida', img: 'ida',
     next: [['Now', 'Hemodynamically stable with Hgb 8.1: no transfusion needed. Confirm with ferritin and start iron.'], ['Day 1', 'Oral iron on alternate days absorbs better than daily (less hepcidin). IV iron if it is not tolerated or absorbed, or if the loss is ongoing.'], ['Day 7', 'A retic rise is the first sign it is working.'], ['Week 4', 'Hgb should have risen about 2 g/dL. Upper and lower endoscopy regardless: find the source.']]});
   add('Anemia', {id: 'b12', n: 'Macrocytic anemia with numb feet', sex: 'M', age: 71,
-    story: 'A 71-year-old man on long-term metformin and a proton pump inhibitor has been dropping things and feels pins and needles in both feet.',
+    story: 'A 71-year-old man (retired secretary) on long-term metformin and a proton pump inhibitor has been dropping things and feels pins and needles in both feet.',
     L: {hgb: 8.8, mcv: 118, mch: 38, rdw: 17, wbc: 3.4, plt: 118, retic: 0.6, ldh: 1240, tbili: 2.1, dbili: 0.3, hapto: 28, b12: 94, fol: 9, neut: 48, lymph: 42, rbc: 2.32},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['MCV 118 with hypersegmented neutrophils on the smear', 'Pancytopenia (mild)', 'High LDH and indirect bilirubin with low haptoglobin: ineffective red cell production inside the marrow looks like hemolysis', 'B12 94 pg/mL'],
@@ -36,7 +36,7 @@
     tx: ['restrict', 'drawless'], bad: ['prbc', 'epo'], smear: 'normo',
     next: [['Now', 'No transfusion at 8.4 g/dL in a stable patient: the restrictive threshold (7 g/dL) gives the same or better outcomes.'], ['Daily', 'Use small-volume tubes, stop daily routine bloods, treat the infection.'], ['Week 4', 'It corrects as the inflammation settles. Iron and EPO do not help while hepcidin is high.']]});
   add('Anemia', {id: 'thal', n: 'Small cells that iron never fixed', sex: 'F', age: 24,
-    story: 'A 24-year-old woman has been labeled anemic since childhood and has taken iron for years without change.',
+    story: 'A 24-year-old woman (florist) has been labeled anemic since childhood and has taken iron for years without change.',
     L: {hgb: 10.6, mcv: 64, mch: 20, rdw: 13.2, rbc: 5.3, ferr: 150, fe: 110, tibc: 300, retic: 2.0, plt: 300},
     man: ['rbc'], ctx: {iron: 1, sex: 'F'},
     find: ['Very small cells but a HIGH red cell count 5.3', 'Normal RDW', 'Normal iron studies', 'Mentzer index 64/5.3 = 12 (under 13)'],
@@ -47,7 +47,7 @@
 
   // ---------------- haemolysis and microangiopathy ----------------
   add('Hemolysis', {id: 'ttp', n: 'Low platelets, anemia and confusion', sex: 'F', age: 41,
-    story: 'A 41-year-old woman becomes confused and bruised over two days. No anticoagulants, no infection.',
+    story: 'A 41-year-old woman (web designer) becomes confused and bruised over two days. No anticoagulants, no infection.',
     L: {hgb: 7.2, plt: 14, retic: 7.5, ldh: 1850, hapto: 8, tbili: 3.4, dbili: 0.4, cr: 1.6, inr: 1.1, aptt: 32, fib: 340, dd: 0.9, adamts: 4, mcv: 92, mch: 30, rbc: 2.4, wbc: 9},
     man: ['rbc'], ctx: {sex: 'F', dat: 'negative'},
     find: ['Schistocytes on the film', 'Platelets 14 with NORMAL clotting (INR, aPTT, fibrinogen)', 'LDH 1850, haptoglobin 8, retic 7.5%, Coombs negative', 'ADAMTS13 activity 4%'],
@@ -56,7 +56,7 @@
     tx: ['ple', 'steroid', 'caplaci'], bad: ['plt'], smear: 'schisto', img: 'schisto',
     next: [['Hour 0', 'Send ADAMTS13, then start plasma exchange the same day: untreated mortality is about 90%.'], ['Hour 1', 'Steroids with it; caplacizumab shortens the time to platelet recovery.'], ['Day 2', 'Platelet transfusion is avoided unless there is life-threatening bleeding: it feeds the microthrombi.'], ['Day 5', 'Platelets recovering and LDH falling means it is working. Rituximab for relapse or refractory disease.']]});
   add('Hemolysis', {id: 'dic', n: 'Oozing from every line in septic shock', sex: 'M', age: 66,
-    story: 'A 66-year-old man with bowel perforation is on norepinephrine. Blood oozes from the arterial line site and endotracheal tube.',
+    story: 'A 66-year-old man (office manager) with bowel perforation is on norepinephrine. Blood oozes from the arterial line site and endotracheal tube.',
     L: {hgb: 8.6, plt: 38, inr: 2.3, pt: 28, aptt: 56, fib: 78, dd: 14, ldh: 760, hapto: 12, cr: 2.4, bun: 48, lac: 6.2, hco3: 14, pco2: 28, na: 136, cl: 108, wbc: 22, band: 14, neut: 70, tbili: 2.6, dbili: 1.4, pct: 18, crp: 220, alb: 2.2, mcv: 92, mch: 30, rbc: 2.9},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Platelets 38 AND prolonged PT/aPTT AND fibrinogen 78 AND D-dimer 14: all four', 'ISTH score 8', 'Schistocytes (fewer than in TTP)', 'Lactate 6.2 with a high anion gap acidosis'],
@@ -65,7 +65,7 @@
     tx: ['source', 'abx', 'cryo', 'ffp', 'pltbleed'], bad: ['hep'], smear: 'dic',
     next: [['Hour 0', 'Blood cultures, antibiotics within the hour, surgery for source control, resuscitate.'], ['Hour 2', 'Bleeding: replace what is missing (cryoprecipitate for fibrinogen under 150, platelets under 50, plasma if INR over 1.8 and bleeding). Not by numbers alone when there is no bleeding.'], ['Day 2', 'Fibrinogen and platelets rise once the source is controlled.'], ['Day 5', 'If thrombosis dominates instead of bleeding, heparin is considered after discussion with hematology.']]});
   add('Hemolysis', {id: 'aiha', n: 'Jaundice and anemia after a new drug', sex: 'F', age: 55,
-    story: 'A 55-year-old woman on a new antibiotic becomes yellow, dark-urined and breathless over four days.',
+    story: 'A 55-year-old woman (paralegal) on a new antibiotic becomes yellow, dark-urined and breathless over four days.',
     L: {hgb: 6.4, mcv: 104, mchc: 37.5, retic: 9.8, ldh: 980, hapto: 5, tbili: 4.8, dbili: 0.5, plt: 240, wbc: 9.6, cr: 1.0, mch: 32, rbc: 2.0},
     man: ['rbc', 'mchc'], ctx: {sex: 'F', dat: 'positive for IgG and C3d'},
     find: ['Retic 9.8% (marrow responding hard)', 'High MCHC with spherocytes on the film', 'LDH up, haptoglobin 5, indirect bilirubin high', 'Direct antiglobulin (Coombs) test positive'],
@@ -74,7 +74,7 @@
     tx: ['steroid', 'folate2', 'stopdrug', 'crossmatch'], bad: ['hep'], smear: 'sphero',
     next: [['Day 0', 'Stop the suspect drug, start prednisone 1 mg/kg, give folate (the marrow is working hard).'], ['Day 3', 'Transfuse if symptomatic despite the crossmatch difficulty: never withhold blood from a patient with angina or heart failure because of a positive screen.'], ['Week 2', 'Most respond to steroids; rituximab second line, splenectomy later.']]});
   add('Hemolysis', {id: 'sickle', n: 'Sickle cell pain crisis with a falling hemoglobin', sex: 'M', age: 23,
-    story: 'A 23-year-old man with sickle cell disease arrives with severe back and leg pain, fever and breathlessness.',
+    story: 'A 23-year-old man (preschool teacher) with sickle cell disease arrives with severe back and leg pain, fever and breathlessness.',
     L: {hgb: 6.2, mcv: 88, retic: 12, ldh: 820, hapto: 6, tbili: 3.6, dbili: 0.4, wbc: 19, neut: 76, plt: 480, po2: 62, fio2: 0.21, crp: 110, cr: 1.1, mch: 29, rbc: 2.1},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Sickled cells and Howell-Jolly bodies (no working spleen) on the film', 'Retic 12%, LDH high, haptoglobin low: chronic hemolysis with an acute drop', 'PaO2 62 on air with fever and chest pain'],
@@ -83,7 +83,7 @@
     tx: ['o2', 'analgesia', 'abx', 'exchange', 'fluids'], bad: ['prbcfast'], smear: 'sickle', img: 'sickle',
     next: [['Hour 0', 'Oxygen, strong analgesia within 30 minutes (often opioid), fluids at maintenance (not flooding), incentive spirometry.'], ['Hour 2', 'Antibiotics covering atypicals for acute chest syndrome; chest imaging.'], ['Hour 6', 'Worsening oxygenation: exchange transfusion rather than simple transfusion (aim HbS under 30% without raising viscosity).'], ['Day 3', 'Hydroxyurea for prevention once the crisis settles.']]});
   add('Hemolysis', {id: 'g6pd', n: 'Dark urine two days after an antibiotic', sex: 'M', age: 34,
-    story: 'A 34-year-old man starts an antibiotic for a urine infection and passes cola-colored urine two days later.',
+    story: 'A 34-year-old man (call center worker) starts an antibiotic for a urine infection and passes cola-colored urine two days later.',
     L: {hgb: 7.8, retic: 6.5, ldh: 760, hapto: 10, tbili: 3.2, dbili: 0.3, mcv: 94, mch: 30, plt: 260, wbc: 10.5, cr: 1.3, rbc: 2.6},
     man: ['rbc'], ctx: {sex: 'M', dat: 'negative'},
     find: ['Bite cells and Heinz bodies on the film', 'Coombs negative hemolysis after an oxidant drug', 'Hemoglobinuria (dark urine) with a rising creatinine'],
@@ -93,8 +93,8 @@
     next: [['Day 0', 'Stop the drug, keep urine flowing to protect the kidneys.'], ['Day 3', 'Hemolysis is self-limited as the oldest cells are cleared.'], ['Week 12', 'Measure G6PD now, and give a list of drugs and foods to avoid.']]});
 
   // ---------------- bleeding and clotting ----------------
-  add('Bleeding', {id: 'warfarin', n: 'Head injury on warfarin, INR 6.8', sex: 'F', age: 78,
-    story: 'A 78-year-old woman on warfarin for atrial fibrillation falls and hits their head. The CT shows a small subdural hematoma.',
+  add('Bleeding', {id: 'warfarin', n: 'Head injury on warfarin, INR 6.8', sex: 'F', age: 87,
+    story: 'An 87-year-old woman (retired court clerk) on warfarin for atrial fibrillation falls and hits their head. The CT shows a small subdural hematoma.',
     L: {inr: 6.8, pt: 84, aptt: 48, plt: 210, hgb: 11.8, fib: 290, cr: 1.1, mcv: 90, mch: 30, rbc: 3.9},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['INR 6.8 with intracranial bleeding', 'aPTT also long (high-intensity warfarin affects the common pathway)', 'Fibrinogen and platelets normal'],
@@ -103,7 +103,7 @@
     tx: ['pcc', 'vitk', 'nsurg'], bad: ['ffponly'], smear: 'normo',
     next: [['Minute 0', 'Stop warfarin. Four-factor PCC by INR and weight, plus vitamin K 10 mg IV slowly. Plasma alone is slower, bigger in volume and less complete.'], ['Minute 30', 'Recheck the INR: aim under 1.5.'], ['Hour 6', 'Repeat CT; neurosurgery if it grows.'], ['Day 3', 'Decide when, or whether, to restart anticoagulation: usually 1\u20132 weeks after an intracranial bleed, weighing stroke risk.']]});
   add('Bleeding', {id: 'doac', n: 'GI bleed on apixaban', sex: 'M', age: 69,
-    story: 'A 69-year-old man on apixaban is vomiting blood. Heart rate 118, blood pressure 92/54.',
+    story: 'A 69-year-old man (retired office manager) on apixaban is vomiting blood. Heart rate 118, blood pressure 92/54.',
     L: {hgb: 7.4, plt: 190, inr: 1.6, aptt: 38, fib: 260, bun: 58, cr: 1.4, axa: 1.1, lac: 3.4, hco3: 19, mcv: 89, mch: 30, rbc: 2.5},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['BUN 58 with creatinine 1.4 (ratio 41): digested blood in the gut', 'Mildly raised INR and anti-Xa 1.1 (apixaban is present)', 'Lactate 3.4 with a low bicarbonate'],
@@ -112,7 +112,7 @@
     tx: ['andexanet', 'ppi', 'scope', 'prbc'], bad: ['vitk'], smear: 'normo',
     next: [['Hour 0', 'Resuscitate, group and crossmatch, restrictive transfusion target 7 g/dL, high-dose PPI, stop the anticoagulant.'], ['Hour 1', 'Life-threatening bleeding: andexanet alfa (or 4-factor PCC where it is not available). Vitamin K does nothing here.'], ['Hour 12', 'Endoscopy within 24 hours.'], ['Day 3', 'Restart anticoagulation once hemostasis is secure: the thrombotic risk of stopping is real.']]});
   add('Bleeding', {id: 'mtp', n: 'Massive transfusion after trauma', sex: 'M', age: 28,
-    story: 'A 28-year-old man after a high-speed crash has received 8 units of red cells. Blood keeps oozing from everywhere.',
+    story: 'A 28-year-old man (store manager) after a high-speed crash has received 8 units of red cells. Blood keeps oozing from everywhere.',
     L: {hgb: 8.0, plt: 62, inr: 2.0, pt: 25, aptt: 44, fib: 110, ica: 3.5, ca: 6.8, k: 5.8, ph: 7.18, hco3: 15, pco2: 40, lac: 7.5, na: 142, cl: 112, alb: 2.0, mg: 1.4, mcv: 91, mch: 30, rbc: 2.7},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Ionized calcium 3.5 mg/dL: citrate from stored blood', 'Fibrinogen 110 and platelets 62 from dilution and consumption', 'pH 7.18 with lactate 7.5 and potassium 5.8', 'The lethal triad: acidosis, low calcium driven coagulopathy and hypothermia'],
@@ -130,7 +130,7 @@
     tx: ['factor8', 'emici', 'nonsaid'], bad: ['im'], smear: 'normo',
     next: [['Hour 0', 'Factor VIII first, imaging second: never delay replacement for a scan in a known bleeder.'], ['Day 1', 'No intramuscular injections, no NSAIDs, no aspirin.'], ['Month 1', 'Prophylaxis (factor or emicizumab) prevents the joint damage that disables.']]});
   add('Bleeding', {id: 'itp', n: 'Petechiae and a platelet count of 6', sex: 'F', age: 29,
-    story: 'A 29-year-old woman notices a rash on the shins and bleeding gums a two weeks after a viral illness. Otherwise completely well.',
+    story: 'A 29-year-old woman (bus dispatcher) notices a rash on the shins and bleeding gums a two weeks after a viral illness. Otherwise completely well.',
     L: {plt: 6, mpv: 12.8, hgb: 13.2, wbc: 7.2, inr: 1.0, aptt: 30, fib: 310, ldh: 190, hapto: 110, mcv: 89, mch: 30, rbc: 4.5},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Platelets 6 with everything else normal', 'Large platelets (MPV 12.8): young ones being pumped out', 'No schistocytes, normal clotting, no anemia'],
@@ -150,7 +150,7 @@
 
   // ---------------- thrombosis and anticoagulation ----------------
   add('Clotting', {id: 'hit', n: 'Platelets halved on day 7 of heparin', sex: 'M', age: 61,
-    story: 'A 61-year-old man on prophylactic heparin since surgery has a swollen leg on day 7 and the platelet count has fallen from 250 to 88.',
+    story: 'A 61-year-old man (insurance agent) on prophylactic heparin since surgery has a swollen leg on day 7 and the platelet count has fallen from 250 to 88.',
     L: {plt: 88, pf4: 1.9, inr: 1.1, aptt: 34, fib: 420, dd: 4.8, hgb: 11.0, hapto: 90, ldh: 230, mcv: 90, mch: 30, rbc: 3.7},
     man: ['rbc'], ctx: {sex: 'M', heparin: 1},
     find: ['Platelet fall of 65% starting day 5\u201310', 'New thrombosis', 'No other explanation', '4Ts score 7 (high)', 'PF4 antibody OD 1.9'],
@@ -159,7 +159,7 @@
     tx: ['stopheparin', 'argatroban', 'doppler'], bad: ['plt', 'warfalone', 'lmwh'], smear: 'normo',
     next: [['Hour 0', 'Stop every heparin (including flushes and coated lines). Start a non-heparin anticoagulant: argatroban or bivalirudin (or fondaparinux).'], ['Hour 2', 'Send PF4 antibodies; confirm with a functional assay. Ultrasound both legs.'], ['Day 3', 'Do NOT start warfarin until platelets are over 150: it causes venous limb gangrene early on.'], ['Week 4', 'Anticoagulate for at least 3 months with thrombosis; record the allergy.']]});
   add('Clotting', {id: 'pe', n: 'Breathless after a long flight', sex: 'F', age: 44,
-    story: 'A 44-year-old woman is breathless and has pleuritic chest pain two days after a long flight. Heart rate 112, saturations 91% on air.',
+    story: 'A 44-year-old woman (real estate agent) is breathless and has pleuritic chest pain two days after a long flight. Heart rate 112, saturations 91% on air.',
     L: {dd: 4.2, ph: 7.48, pco2: 30, po2: 64, hco3: 22, fio2: 0.21, trop: 48, bnp: 420, plt: 260, inr: 1.0, hgb: 13.4, lac: 1.6, mcv: 89, mch: 30, rbc: 4.5},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Respiratory alkalosis with hypoxemia and a wide A-a gradient', 'D-dimer 4.2 (useful only when the probability was low or moderate)', 'Troponin 48 and BNP 420: right ventricular strain'],
@@ -168,7 +168,7 @@
     tx: ['anticoag', 'ctpa', 'echo'], bad: ['lytic0'], smear: 'normo',
     next: [['Hour 0', 'Start anticoagulation while confirming the diagnosis if the suspicion is high.'], ['Hour 2', 'CTPA; echo for right ventricular strain.'], ['Hour 6', 'Normotensive with strain: monitor closely; thrombolysis if they deteriorate (hypotension).'], ['Month 3', 'Look for provoking factors; three months at least, longer if unprovoked.']]});
   add('Clotting', {id: 'aps', n: 'A long aPTT that will not correct', sex: 'F', age: 33,
-    story: 'A 33-year-old woman with two miscarriages and a previous DVT has a long aPTT found before surgery. No bleeding ever.',
+    story: 'A 33-year-old woman (preschool teacher) with two miscarriages and a previous DVT has a long aPTT found before surgery. No bleeding ever.',
     L: {aptt: 52, inr: 1.1, pt: 13.2, plt: 112, fib: 350, hgb: 12.4, dd: 0.8, mcv: 89, mch: 30, rbc: 4.2},
     man: ['rbc'], ctx: {sex: 'F', mix: 'does NOT correct with normal plasma'},
     find: ['Long aPTT that does not correct on mixing', 'A clotting history, not a bleeding one', 'Mildly low platelets'],
@@ -188,7 +188,7 @@
     tx: ['stoptx', 'fluids', 'bank', 'pressor'], bad: ['continue'], smear: 'normo',
     next: [['Minute 0', 'Stop the transfusion, keep the line with saline, check the identity on the unit and the patient.'], ['Minute 5', 'Send the unit and fresh samples to the blood bank, support the blood pressure, keep urine flowing.'], ['Hour 1', 'Watch potassium and clotting; the kidney injury can need dialysis.'], ['Day 1', 'Report it: this is a system failure, not a drug reaction.']]});
   add('Transfusion', {id: 'taco', n: 'Breathless an hour after two units', sex: 'F', age: 81,
-    story: 'An 81-year-old woman with heart failure becomes breathless an hour after the second unit of red cells. Blood pressure 168/92, jugular pressure raised.',
+    story: 'An 81-year-old woman (retired bookkeeper) with heart failure becomes breathless an hour after the second unit of red cells. Blood pressure 168/92, jugular pressure raised.',
     L: {hgb: 9.8, bnp: 1850, trop: 28, po2: 58, fio2: 0.4, pco2: 34, ph: 7.46, hco3: 24, cr: 1.4, mcv: 90, mch: 30, rbc: 3.3},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Hypertension with a raised JVP (not the hypotension of TRALI)', 'BNP 1850 after transfusion', 'Hypoxemia with bilateral infiltrates'],
@@ -206,7 +206,7 @@
     tx: ['stoptx', 'o2', 'lungprot', 'bank'], bad: ['furos'], smear: 'normo',
     next: [['Hour 0', 'Stop the transfusion, support oxygenation, lung-protective ventilation if intubated.'], ['Hour 6', 'Most improve within 48\u201396 hours; report to the blood service so the donor can be checked.'], ['Later', 'Male-predominant plasma donors reduced the risk of TRALI considerably.']]});
   add('Transfusion', {id: 'fnhtr', n: 'Fever during a platelet transfusion', sex: 'M', age: 39,
-    story: 'A 39-year-old man having platelets develops a temperature of 38.6 \u00b0C and rigors, but stays well with stable blood pressure.',
+    story: 'A 39-year-old man (musician) having platelets develops a temperature of 38.6 \u00b0C and rigors, but stays well with stable blood pressure.',
     L: {plt: 22, hgb: 9.0, wbc: 1.1, neut: 30, band: 5, ldh: 200, hapto: 100, tbili: 0.7, mcv: 90, mch: 30, rbc: 3.0},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Fever with rigors but no hemolysis, no hypotension, no hypoxia', 'Neutropenic from chemotherapy'],
@@ -217,7 +217,7 @@
 
   // ---------------- marrow and white cells ----------------
   add('Marrow', {id: 'aml', n: 'White count 180 with blasts and breathlessness', sex: 'M', age: 56,
-    story: 'A 56-year-old man has bruising, fevers and worsening breathlessness. The automated count flags blasts.',
+    story: 'A 56-year-old man (musician) has bruising, fevers and worsening breathlessness. The automated count flags blasts.',
     L: {wbc: 180, blast: 72, neut: 8, lymph: 15, mono: 5, hgb: 7.6, plt: 28, ldh: 1900, uric: 12.5, k: 5.9, phos: 7.2, ca: 7.4, cr: 2.1, inr: 1.3, fib: 180, dd: 6, po2: 58, fio2: 0.4, mcv: 92, mch: 30, rbc: 2.5},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Blasts 72% with Auer rods on the film', 'WBC 180: leukostasis (hypoxia, confusion)', 'Tumor lysis already: urate 12.5, potassium 5.9, phosphate 7.2, calcium 7.4, creatinine 2.1', 'Pancytopenia of the normal lines'],
@@ -226,7 +226,7 @@
     tx: ['hydrate', 'rasburicase', 'hydroxyurea', 'haemonc'], bad: ['prbcfast'], smear: 'auer', img: 'auer',
     next: [['Hour 0', 'Aggressive fluids, rasburicase (urate oxidase) for established tumor lysis, electrolytes every 6 hours.'], ['Hour 6', 'Hydroxyurea or leukapheresis for leukostasis; keep platelets above 20\u201350 while coagulopathic.'], ['Day 1', 'Flow cytometry and marrow for the subtype; if promyelocytic features, start ATRA immediately.'], ['Week 1', 'Induction chemotherapy; watch for ongoing tumor lysis and neutropenic sepsis.']]});
   add('Marrow', {id: 'apl', n: 'Bleeding with a modest white count', sex: 'F', age: 38,
-    story: 'A 38-year-old woman has gum bleeding and bruises for a week. The film shows heavily granulated promyelocytes.',
+    story: 'A 38-year-old woman (civil engineer) has gum bleeding and bruises for a week. The film shows heavily granulated promyelocytes.',
     L: {wbc: 2.4, blast: 38, neut: 18, hgb: 8.2, plt: 18, inr: 1.9, aptt: 40, fib: 85, dd: 18, ldh: 640, mcv: 91, mch: 30, rbc: 2.7},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Promyelocytes with bundles of Auer rods (faggot cells)', 'Severe DIC: fibrinogen 85, D-dimer 18, INR 1.9', 'Platelets 18'],
@@ -235,7 +235,7 @@
     tx: ['atra', 'cryo', 'plt', 'haemonc'], bad: ['wait'], smear: 'apl',
     next: [['Hour 0', 'Start ATRA on clinical suspicion; send PML-RARA.'], ['Hour 1', 'Support fibrinogen above 150 with cryoprecipitate and platelets above 50 while bleeding risk is high.'], ['Day 2', 'Watch for differentiation syndrome (fever, breathlessness, infiltrates, weight gain): dexamethasone.'], ['Week 4', 'With ATRA and arsenic, most are cured.']]});
   add('Marrow', {id: 'cll', n: 'Lymphocytes of 95 found by chance', sex: 'M', age: 73,
-    story: 'A 73-year-old man has a routine count before a hernia repair: white cells 95 with lymphocytes 90%. They feel well.',
+    story: 'A 73-year-old man (retired office manager) has a routine count before a hernia repair: white cells 95 with lymphocytes 90%. They feel well.',
     L: {wbc: 95, lymph: 90, neut: 7, mono: 2, blast: 0, hgb: 12.8, plt: 180, ldh: 240, mcv: 90, mch: 30, rbc: 4.3},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Mature small lymphocytes with smudge cells on the film', 'No blasts', 'Normal hemoglobin and platelets: no marrow failure yet'],
@@ -253,7 +253,7 @@
     tx: ['cultures', 'abx', 'fluids', 'gcsf'], bad: ['wait'], smear: 'neutropenia',
     next: [['Minute 0', 'Cultures from every lumen and peripherally, then antipseudomonal antibiotics WITHIN 60 MINUTES.'], ['Hour 1', 'Add vancomycin for line infection, skin or soft tissue, or shock; antifungal cover if fever persists past 4\u20137 days.'], ['Day 2', 'Review with cultures; do not stop antibiotics while neutropenic and febrile.'], ['Day 5', 'Counts recover; G-CSF shortens the neutropenia in selected patients.']]});
   add('Marrow', {id: 'tls', n: 'Tumor lysis after the first dose', sex: 'M', age: 62,
-    story: 'A 62-year-old man with a large lymphoma is treated. Twelve hours later the potassium is 6.4 and the urine output has fallen.',
+    story: 'A 62-year-old man (chef) with a large lymphoma is treated. Twelve hours later the potassium is 6.4 and the urine output has fallen.',
     L: {k: 6.4, phos: 8.1, ca: 6.9, ica: 3.6, uric: 15.2, cr: 2.8, bun: 42, ldh: 2400, hco3: 18, ph: 7.3, pco2: 36, na: 138, cl: 104, alb: 3.4, mcv: 90, mch: 30, rbc: 3.4, hgb: 10.2},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['High potassium, phosphate and urate with LOW calcium', 'Creatinine 2.8 with falling urine output', 'LDH 2400'],
@@ -273,7 +273,7 @@
 
   // ---------------- chemistry ----------------
   add('Chemistry', {id: 'dka', n: 'Diabetic ketoacidosis', sex: 'F', age: 22,
-    story: 'A 22-year-old woman with type 1 diabetes has vomited for a day. Breathing deeply, dry, drowsy. Glucose 520 mg/dL.',
+    story: 'A 22-year-old woman (graduate student) with type 1 diabetes has vomited for a day. Breathing deeply, dry, drowsy. Glucose 520 mg/dL.',
     L: {glu: 520, na: 130, k: 5.6, cl: 95, hco3: 7, pco2: 18, bun: 32, cr: 1.5, bhb: 6.8, osm: 305, lac: 2.2, wbc: 16, neut: 78, phos: 4.4, mg: 1.8, alb: 4.0, hgb: 15.2, mcv: 90, mch: 30, rbc: 5.1, plt: 310},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['pH 7.11, bicarbonate 7, anion gap 28, delta ratio 1.0: pure high gap acidosis', 'Measured sodium 130 but corrected 136: total body water is depleted', 'Potassium 5.6 on arrival with a huge total body deficit', 'PaCO2 18: appropriate Kussmaul compensation (Winters predicts 18\u201319)'],
@@ -282,7 +282,7 @@
     tx: ['fluids2', 'insulin', 'kreplace', 'dextrose'], bad: ['bicarb', 'insulinfirst'], smear: 'normo', cell: 'dka',
     next: [['Hour 0', 'Isotonic fluids first. Potassium is 5.6, so insulin can start; if it were under 3.5, replace potassium before any insulin.'], ['Hour 1', 'Insulin 0.1 unit/kg/h (bolus optional). Add potassium to the fluid once K is under 5.0 and urine is flowing.'], ['Hour 6', 'When glucose falls below about 250 mg/dL, add dextrose and keep the insulin running until the GAP closes, not until the sugar is normal.'], ['Hour 12', 'Overlap long-acting insulin for 1\u20132 hours before stopping the infusion. Watch for the hyperchloremic acidosis that saline leaves behind: it is not failure to treat.']]});
   add('Chemistry', {id: 'siadh', n: 'Sodium 114 after a chest infection', sex: 'M', age: 69,
-    story: 'A 69-year-old man is confused. Clinically euvolemic, on no diuretics, recently diagnosed with a lung mass.',
+    story: 'A 69-year-old man (retired bus dispatcher) is confused. Clinically euvolemic, on no diuretics, recently diagnosed with a lung mass.',
     L: {na: 114, k: 3.9, cl: 80, hco3: 24, bun: 7, cr: 0.7, glu: 96, osm: 240, uosm: 580, una: 70, uric: 2.1, tsh: 1.6, cort: 16, alb: 3.8, mcv: 90, mch: 30, rbc: 4.3, hgb: 13.0},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Serum osmolality 240: true hypotonic hyponatremia', 'Urine osmolality 580 (ADH on) with urine sodium 70 while euvolemic', 'Low urate and low BUN: dilute and not volume depleted', 'Normal thyroid and cortisol'],
@@ -291,7 +291,7 @@
     tx: ['hypertonic', 'restrict', 'tolvap', 'treatcause'], bad: ['saline0'], smear: 'normo',
     next: [['Hour 0', 'Confused with sodium 114: 100\u2013150 mL of 3% saline over 10 minutes, repeat up to 3 times, aim to raise 4\u20136 mEq/L quickly.'], ['Hour 6', 'Then stop and hold: no more than 10 to 12 mEq/L in 24 hours, or 8 here because she is high risk (malnourished, alcohol use or low potassium). Check sodium every 2 hours.'], ['Hour 12', 'If it overshoots, give 5% dextrose and desmopressin to bring it back down: osmotic demyelination appears days later and is permanent.'], ['Day 2', 'Fluid restrict, treat the cancer; salt tablets, urea or a vaptan if restriction fails.']]});
   add('Chemistry', {id: 'addison', n: 'Shock with sodium 122 and potassium 6.2', sex: 'F', age: 44,
-    story: 'A 44-year-old woman with weight loss and dark skin creases collapses with a blood pressure of 78/44 that does not respond to fluids.',
+    story: 'A 44-year-old woman (nurse) with weight loss and dark skin creases collapses with a blood pressure of 78/44 that does not respond to fluids.',
     L: {na: 122, k: 6.2, cl: 94, hco3: 17, bun: 34, cr: 1.6, glu: 54, cort: 1.8, eos: 9, lymph: 44, neut: 40, osm: 258, ca: 10.9, alb: 3.6, hgb: 13.6, mcv: 90, mch: 30, rbc: 4.5, plt: 260, lac: 2.8, ph: 7.3, pco2: 34},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Low sodium WITH high potassium: think aldosterone', 'Low glucose, eosinophilia, mild hypercalcemia', 'Random cortisol 1.8 \u00b5g/dL in shock', 'Normal gap metabolic acidosis'],
@@ -300,7 +300,7 @@
     tx: ['hydrocort', 'saline', 'dextrose50', 'synacthen'], bad: ['pressoronly'], smear: 'normo',
     next: [['Minute 0', 'Hydrocortisone 100 mg IV and isotonic saline with dextrose. Do not wait for the cortisol.'], ['Hour 1', 'Blood pressure usually responds within hours: shock that only answers steroids is the clue.'], ['Day 1', 'Cosyntropin (ACTH) stimulation test once stable; look for the cause (autoimmune, TB, hemorrhage, metastases).'], ['Week 1', 'Replacement, sick-day rules, an emergency injection kit and a bracelet.']]});
   add('Chemistry', {id: 'refeed', n: 'Collapse on day 3 of feeding', sex: 'M', age: 59,
-    story: 'A malnourished 59-year-old man with alcohol dependence is fed through a tube. On day 3 they are weak, breathless and have a new arrhythmia.',
+    story: 'A malnourished 59-year-old man (restaurant owner) with alcohol dependence is fed through a tube. On day 3 they are weak, breathless and have a new arrhythmia.',
     L: {phos: 2.8, k: 2.8, mg: 1.1, na: 138, glu: 148, ca: 8.0, alb: 2.6, hgb: 11.4, mcv: 104, mch: 32, rbc: 3.6, plt: 140, ast: 68, alt: 40, ggt: 180, inr: 1.3, hco3: 24, pco2: 44},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Phosphate 0.9 with low potassium and low magnesium, all at once', 'Weak respiratory muscles and arrhythmia', 'Macrocytosis and an AST:ALT over 1.5 from alcohol'],
@@ -309,7 +309,7 @@
     tx: ['thiamine', 'phosrep', 'krep2', 'mgrep', 'slowfeed'], bad: ['morefeed'], smear: 'normo',
     next: [['Hour 0', 'Thiamine 200\u2013300 mg IV before any more glucose, then replace phosphate, potassium and magnesium.'], ['Hour 6', 'Reduce feed to about half, increase over days; electrolytes every 12 hours for 3 days.'], ['Day 3', 'Muscles and breathing recover as phosphate normalizes.']]});
   add('Chemistry', {id: 'rhabdo', n: 'A long lie on the floor', sex: 'M', age: 77,
-    story: 'A 77-year-old man is found after a night on the floor. The urine looks like tea; the dipstick reads blood but no red cells are seen.',
+    story: 'A 77-year-old man (retired insurance agent) is found after a night on the floor. The urine looks like tea; the dipstick reads blood but no red cells are seen.',
     L: {ck: 48000, k: 6.0, phos: 7.4, ca: 6.8, ica: 3.7, uric: 11.0, cr: 2.9, bun: 44, ast: 420, alt: 180, ldh: 1100, hco3: 17, ph: 7.3, pco2: 34, na: 142, cl: 104, alb: 3.4, hgb: 13.0, mcv: 90, mch: 30, rbc: 4.3, plt: 210},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['CK 48,000 with high potassium and phosphate, low calcium', 'Dipstick positive for blood with no red cells: myoglobin', 'AST up out of proportion to ALT (muscle, not liver)'],
@@ -327,7 +327,7 @@
     tx: ['balanced', 'stopsaline'], bad: ['bicarb'], smear: 'normo',
     next: [['Hour 0', 'Recognize it: the gap is normal and the lactate is fine. No bicarbonate.'], ['Hour 6', 'Switch to a balanced crystalloid (lactated Ringer\u2019s or Plasma-Lyte).'], ['Day 1', 'It corrects as the kidney regenerates bicarbonate.']]});
   add('Chemistry', {id: 'vomit', n: 'Vomiting for a week before surgery', sex: 'M', age: 63,
-    story: 'A 63-year-old man with gastric outlet obstruction has vomited for a week. Weak, dry, with a blood pressure of 96/60.',
+    story: 'A 63-year-old man (office manager) with gastric outlet obstruction has vomited for a week. Weak, dry, with a blood pressure of 96/60.',
     L: {na: 134, k: 2.7, cl: 84, hco3: 40, ph: 7.52, pco2: 49, bun: 36, cr: 1.5, ucl: 8, una: 35, uk: 45, mg: 1.5, ca: 9.0, alb: 3.8, glu: 98, hgb: 14.8, mcv: 90, mch: 30, rbc: 4.9, plt: 300},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['pH 7.52 with bicarbonate 40: metabolic alkalosis', 'Expected PaCO2 0.7 \u00d7 40 + 21 = 49: compensating exactly', 'Urine chloride 8: chloride responsive', 'Potassium 2.7 with paradoxical aciduria'],
@@ -336,7 +336,7 @@
     tx: ['saline2', 'kcl', 'ppi2'], bad: ['acetazol0'], smear: 'normo',
     next: [['Hour 0', 'Isotonic saline with potassium chloride: give the chloride back.'], ['Hour 12', 'Bicarbonate and pH fall as chloride is restored; potassium needs magnesium alongside.'], ['Day 2', 'Treat the obstruction.']]});
   add('Chemistry', {id: 'copd', n: 'Drowsy COPD patient on high-flow oxygen', sex: 'M', age: 72,
-    story: 'A 72-year-old man with COPD is given 15 L/min of oxygen by paramedics and arrives drowsy, with saturations of 100%.',
+    story: 'A 72-year-old man (retired accountant) with COPD is given 15 L/min of oxygen by paramedics and arrives drowsy, with saturations of 100%.',
     L: {ph: 7.21, pco2: 88, hco3: 34, po2: 140, fio2: 0.8, k: 4.8, na: 139, cl: 96, bun: 22, cr: 1.1, hgb: 16.8, hct: 52, mcv: 92, mch: 31, rbc: 5.4, plt: 240, lac: 1.8, alb: 3.8},
     man: ['rbc', 'hct'], ctx: {sex: 'M'},
     find: ['pH 7.21 with PaCO2 88 and bicarbonate 34: acute on chronic respiratory acidosis', 'Expected bicarbonate if purely chronic: 24 + 3.5 \u00d7 4.8 = 41; it is 34, so some of the CO2 rise is acute', 'PaO2 140 on 80%: far more oxygen than needed', 'Polycythemia from chronic hypoxia'],
@@ -354,7 +354,7 @@
     tx: ['fluids2', 'insulinlow', 'kreplace', 'vte'], bad: ['insulinhigh'], smear: 'normo',
     next: [['Hour 0', 'Isotonic saline first; recalculate the corrected sodium as glucose falls.'], ['Hour 2', 'Low-dose insulin only once glucose stops falling with fluids alone; aim for a fall of 50\u201375 mg/dL/h.'], ['Hour 12', 'Mortality is much higher than DKA: look for the trigger (infection, infarction, drugs) and give VTE prophylaxis.'], ['Day 2', 'Correct the water deficit over 24\u201348 hours.']]});
   add('Chemistry', {id: 'alf', n: 'Transaminases in the thousands', sex: 'F', age: 31,
-    story: 'A 31-year-old woman is jaundiced and confused three days into a febrile illness. No alcohol, no known liver disease.',
+    story: 'A 31-year-old woman (journalist) is jaundiced and confused three days into a febrile illness. No alcohol, no known liver disease.',
     L: {ast: 4200, alt: 3800, tbili: 9.4, dbili: 6.2, inr: 3.4, pt: 42, alp: 160, ggt: 90, alb: 3.0, nh3: 180, glu: 58, cr: 1.8, lac: 4.6, plt: 96, ph: 7.46, pco2: 30, hco3: 21, na: 132, phos: 1.6, hgb: 11.8, mcv: 92, mch: 30, rbc: 3.9},
     man: ['rbc'], ctx: {sex: 'F', liver: 1},
     find: ['ALT and AST in the thousands with an R factor over 5 (hepatocellular)', 'INR 3.4 with encephalopathy: ACUTE LIVER FAILURE', 'Ammonia 180, glucose 58, phosphate 1.6, lactate 4.6'],
@@ -363,7 +363,7 @@
     tx: ['nac2', 'transplant', 'glucose2', 'nh3care'], bad: ['ffponly', 'sedate'], smear: 'normo',
     next: [['Hour 0', 'Acetylcysteine helps even in non-acetaminophen causes; glucose infusion; find the cause (viral, drug, autoimmune, Budd-Chiari, Wilson).'], ['Hour 2', 'Call a transplant center early: King\u2019s criteria use pH, INR, creatinine and encephalopathy.'], ['Hour 6', 'Head up 30\u00b0, avoid sedation, treat ammonia (CRRT if very high), watch glucose hourly.'], ['Day 2', 'Do not give plasma unless bleeding or before a procedure: it hides the INR trend.']]});
   add('Chemistry', {id: 'cirrhosis', n: 'Ascites, confusion and a falling sodium', sex: 'M', age: 58,
-    story: 'A 58-year-old man with known cirrhosis has a tense abdomen, is confused and has a mild fever.',
+    story: 'A 58-year-old man (mail carrier) with known cirrhosis has a tense abdomen, is confused and has a mild fever.',
     L: {tbili: 6.2, dbili: 3.8, inr: 1.9, alb: 2.2, ast: 86, alt: 44, alp: 170, ggt: 210, na: 126, k: 3.6, cr: 2.2, bun: 32, nh3: 96, plt: 68, wbc: 11.5, neut: 80, hgb: 9.4, mcv: 100, mch: 31, rbc: 3.0, lac: 2.8, hco3: 20, pct: 1.4, crp: 44},
     man: ['rbc'], ctx: {sex: 'M', liver: 1},
     find: ['AST:ALT about 2 with a low albumin, low platelets and high INR: established cirrhosis', 'Sodium 126 and creatinine 2.2: MELD-Na about 31', 'Fever with neutrophilia: tap the ascites'],
@@ -372,7 +372,7 @@
     tx: ['tap', 'abx2', 'albumin', 'terli'], bad: ['nsaid', 'morediuretic'], smear: 'normo',
     next: [['Hour 0', 'Diagnostic paracentesis before antibiotics; cell count and culture in blood culture bottles.'], ['Hour 1', 'Cefotaxime (or ceftriaxone) plus albumin 1.5 g/kg day 1 and 1 g/kg day 3: albumin reduces kidney injury and death.'], ['Day 2', 'Stop diuretics and nephrotoxins; terlipressin and albumin for hepatorenal syndrome.'], ['Week 1', 'Secondary prophylaxis and transplant assessment.']]});
   add('Chemistry', {id: 'hyperk', n: 'Potassium 7.2 with a wide QRS', sex: 'M', age: 64,
-    story: 'A 64-year-old man on dialysis missed two sessions. The monitor shows a wide, slow complex and the potassium is 7.2.',
+    story: 'A 64-year-old man (police dispatcher) on dialysis missed two sessions. The monitor shows a wide, slow complex and the potassium is 7.2.',
     L: {k: 7.2, na: 136, cl: 100, hco3: 17, bun: 96, cr: 8.4, ca: 7.8, ica: 3.9, phos: 7.8, glu: 110, ph: 7.28, pco2: 36, alb: 3.6, hgb: 9.2, mcv: 90, mch: 30, rbc: 3.1, plt: 190},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Potassium 7.2 with a widening QRS: minutes matter', 'Uremia: BUN 96, creatinine 8.4', 'Normal gap plus some high gap acidosis from kidney failure'],
@@ -382,8 +382,8 @@
     next: [['Minute 0', 'Calcium gluconate 30 mL of 10% (or calcium chloride centrally), repeat if the ECG does not improve.'], ['Minute 5', 'Insulin 10 units with 25 g dextrose, albuterol 10\u201320 mg nebulized; check glucose hourly for 6 hours.'], ['Minute 30', 'Call for urgent dialysis: shifting buys hours, not days.'], ['Hour 4', 'Potassium rebounds as the insulin wears off: recheck.']]});
 
   // ---------------- immune and infection ----------------
-  add('Immune', {id: 'sepsis', n: 'Lactate 5 and a falling platelet count', sex: 'F', age: 71,
-    story: 'A 71-year-old woman from a care home is febrile and confused. Blood pressure 86/48 after 30 mL/kg of fluid.',
+  add('Immune', {id: 'sepsis', n: 'Lactate 5 and a falling platelet count', sex: 'F', age: 89,
+    story: 'An 89-year-old woman from a care home is febrile and confused. Blood pressure 86/48 after 30 mL/kg of fluid.',
     L: {wbc: 21, neut: 74, band: 12, lymph: 8, plt: 96, hgb: 10.8, lac: 5.2, hco3: 15, ph: 7.3, pco2: 30, cr: 2.4, bun: 42, tbili: 2.0, dbili: 1.0, crp: 260, pct: 24, inr: 1.5, fib: 420, dd: 6, alb: 2.4, glu: 164, na: 134, cl: 104, mcv: 90, mch: 30, rbc: 3.6},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Bands 12% with lymphopenia: the sepsis pattern', 'Lactate 5.2 with a high anion gap acidosis', 'Procalcitonin 24, CRP 260', 'Falling platelets, rising bilirubin and creatinine: organ dysfunction'],
@@ -410,7 +410,7 @@
     tx: ['stopdrug', 'steroid3', 'organs'], bad: ['rechallenge'], smear: 'eos',
     next: [['Day 0', 'Stop the drug (and anything that cross-reacts).'], ['Day 1', 'Systemic steroids for organ involvement; screen liver, kidneys, heart and thyroid.'], ['Week 6', 'Warn about relapse and about never taking that class again; check the thyroid at 3 months.']]});
   add('Immune', {id: 'asplenia', n: 'Overwhelming infection without a spleen', sex: 'M', age: 42,
-    story: 'A 42-year-old man who had a splenectomy after trauma years ago becomes shocked within hours of feeling unwell.',
+    story: 'A 42-year-old man (piano teacher) who had a splenectomy after trauma years ago becomes shocked within hours of feeling unwell.',
     L: {wbc: 1.6, neut: 26, band: 30, plt: 44, hgb: 11.0, lac: 7.0, hco3: 12, ph: 7.22, pco2: 28, inr: 2.0, fib: 120, dd: 12, cr: 2.6, glu: 62, crp: 180, pct: 48, mcv: 90, mch: 30, rbc: 3.6},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Howell-Jolly bodies and bacteria visible on the film', 'Low white count with 30% bands: the marrow is emptied', 'Purpura fulminans with DIC'],

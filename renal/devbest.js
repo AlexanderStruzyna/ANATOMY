@@ -7,9 +7,9 @@
 //  - live animation: comet-like flow in the lines (pulsing with each heartbeat in arteries and the fistula), the
 //    dialysis machine circuit, and the peritoneal dialysis exchange cycle (fill, dwell, drain) with the fluid rising and falling.
 // Context vessels come from vascular/vessels.json (devves.js) and context organs from the vascular model (devctx.js).
-import * as C from './core.js?v=206';
-import {VES} from './devves.js?v=206';
-import {P} from './phys.js?v=206';
+import * as C from './core.js?v=211';
+import {VES} from './devves.js?v=211';
+import {P} from './phys.js?v=211';
 const {THREE, S, G} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -50,7 +50,7 @@ function vesTube(k, mat) {
 let MESHES = null;   // decoded context organs
 async function ctxMeshes() {
   if (MESHES) return MESHES;
-  const {HDR, B64} = await import('./devctx.js?v=206');
+  const {HDR, B64} = await import('./devctx.js?v=211');
   const raw = Uint8Array.from(atob(B64), c => c.charCodeAt(0));
   const buf = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   MESHES = {};

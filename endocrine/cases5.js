@@ -30,7 +30,7 @@ export const MORE5 = [
       harm:{bicarb:{msg:'Bicarbonate is linked with cerebral edema in children.', eff:{gcs:-2}}, ns_bolus:{msg:'More fluid boluses worsen brain swelling.', eff:{gcs:-2, hr:-6}}}},
     goal:{gcs:15, hr:96}, pearl:'Headache, falling heart rate, rising BP or confusion during DKA treatment is cerebral edema until proven otherwise: treat first, scan later.'},
 
-  {id:'pumpdka', g:'Diabetes emergencies', n:'Vomiting with a "normal-ish" glucose on an insulin pump', who:'26-year-old man with type 1 diabetes', axis:['glu', 't1dka'], img:[],
+  {id:'pumpdka', g:'Diabetes emergencies', n:'Vomiting with a "normal-ish" glucose on an insulin pump', who:'26-year-old man (accountant) with type 1 diabetes', axis:['glu', 't1dka'], img:[],
     story:'Uses an insulin pump. Woke with nausea, vomiting and abdominal pain; glucose 290 mg/dL. The cannula site under his abdomen was kinked and wet with insulin. He gave a correction bolus through the same pump, but felt worse.',
     signs:['Deep breathing, dry', 'Pump cannula kinked, insulin leaking on the skin', 'Abdominal pain'],
     labs:[['Glucose', '288 mg/dL'], ['Ketones', '4.8 mmol/L'], ['pH', '7.18'], ['HCO3', '11 mEq/L'], ['K', '5.0 mEq/L']],
@@ -44,7 +44,7 @@ export const MORE5 = [
       harm:{stop_insulin:{msg:'Stopping insulin worsens ketosis.', eff:{ket:2, ph:-0.08}}}},
     goal:{ket:0.5, ph:7.35, hco3:20}, pearl:'A pump user with ketones: give insulin by pen or IV, not through the pump that failed.'},
 
-  {id:'steroidhg', g:'Critical care endocrinology', n:'Afternoon glucose of 340 on high-dose steroids', who:'68-year-old woman with type 2 diabetes on metformin', axis:['glu', 'steroid'], img:[],
+  {id:'steroidhg', g:'Critical care endocrinology', n:'Afternoon glucose of 340 on high-dose steroids', who:'68-year-old woman (retired piano teacher) with type 2 diabetes on metformin', axis:['glu', 'steroid'], img:[],
     story:'Admitted with a COPD exacerbation and started on prednisone 40 mg each morning. Fasting glucose is 126 mg/dL, but by mid-afternoon it is 305 to 360 mg/dL every day. Thirsty and passing more urine.',
     signs:['Well, breathing better', 'No ketones'],
     labs:[['Fasting glucose', '130 mg/dL'], ['4 pm glucose', '342 mg/dL'], ['Ketones', '0.2 mmol/L'], ['HbA1c', '7.5%']],
@@ -68,7 +68,7 @@ export const MORE5 = [
       harm:{surgery_ref:{msg:'Pancreatic surgery for an insulinoma that is not there.', eff:{}}, octreotide:{msg:'Not a sulfonylurea or insulinoma problem.', eff:{}}}},
     goal:{glu:99, gcs:15}, pearl:'High insulin with low C-peptide during hypoglycemia means injected insulin.'},
 
-  {id:'tmng', g:'Outpatient: thyroid', n:'Lumpy goiter and palpitations: toxic multinodular goiter', who:'66-year-old woman from an iodine-deficient area', axis:['hpt', 'p_hyper'], img:[],
+  {id:'tmng', g:'Outpatient: thyroid', n:'Lumpy goiter and palpitations: toxic multinodular goiter', who:'66-year-old woman (school librarian) from an iodine-deficient area', axis:['hpt', 'p_hyper'], img:[],
     story:'Long-standing lumpy neck swelling that has slowly grown. Six months of palpitations, weight loss and heat intolerance. Recent CT with iodinated contrast for abdominal pain made her symptoms worse.',
     signs:['Large, irregular, nodular goiter; no bruit', 'Tremor, AF at 112', 'No eye disease (rules against Graves)', 'Trachea slightly deviated'],
     labs:[['TSH', '<0.01 mU/L'], ['Free T4', '28 pmol/L'], ['Free T3', '9.6 pmol/L'], ['TSH receptor antibodies', 'negative'], ['Uptake scan', 'several hot nodules with suppressed tissue between']],
@@ -81,7 +81,7 @@ export const MORE5 = [
       harm:{levo_po:{msg:'Levothyroxine adds hormone to a toxic patient.', eff:{hr:14}}}},
     goal:{hr:78}, pearl:'Toxic nodules do not go into remission: plan definitive treatment rather than years of antithyroid drugs.'},
 
-  {id:'ted', g:'Outpatient: thyroid', n:'Gritty, bulging eyes and double vision: thyroid eye disease', who:'45-year-old woman who smokes, with Graves disease', axis:['hpt', 'p_hyper'], img:[],
+  {id:'ted', g:'Outpatient: thyroid', n:'Gritty, bulging eyes and double vision: thyroid eye disease', who:'45-year-old woman (paralegal) who smokes, with Graves disease', axis:['hpt', 'p_hyper'], img:[],
     story:'Graves disease diagnosed 4 months ago, now on methimazole. Gritty, watering, red eyes, a staring look, and double vision when looking up. In the last week colors look washed out in the right eye.',
     signs:['Proptosis and lid retraction (sclera visible above the iris)', 'Restricted upgaze (inferior rectus swollen and tethered)', 'Swollen lids, red conjunctiva', 'Reduced color vision and a relative afferent pupil defect on the right: optic nerve compression'],
     labs:[['TSH receptor antibodies', 'high'], ['Free T4', 'normal on treatment'], ['CT orbits', 'enlarged muscles crowding the optic nerve at the orbital apex']],
@@ -105,7 +105,7 @@ export const MORE5 = [
       harm:{mmi:{msg:'Antithyroid drugs are for overactive thyroids.', eff:{}}}},
     goal:{}, pearl:'Every woman on levothyroxine should increase the dose as soon as she knows she is pregnant.'},
 
-  {id:'vitdosteo', g:'Calcium and bone', n:'Aching bones and a waddling walk: vitamin D deficiency osteomalacia', who:'38-year-old woman who covers her skin and rarely goes outdoors', axis:['ca', 'secondary'], img:[], sex:'f',
+  {id:'vitdosteo', g:'Calcium and bone', n:'Aching bones and a waddling walk: vitamin D deficiency osteomalacia', who:'38-year-old woman (graphic designer) who covers her skin and rarely goes outdoors', axis:['ca', 'secondary'], img:[], sex:'f',
     story:'A year of diffuse bone pain, aching hips and thighs, difficulty climbing stairs and getting up from a chair. Low mood. Dark skin, covers most of it outdoors, mostly indoors.',
     signs:['Tender bones (pressing on the shins and ribs hurts)', 'Proximal muscle weakness, waddling gait', 'Positive Chvostek sign (low-normal calcium)'],
     labs:[['25-OH vitamin D', '5 ng/mL'], ['Calcium', '8.5 mg/dL (low)'], ['Phosphate', 'low'], ['Alkaline phosphatase', 'raised'], ['PTH', 'high (secondary hyperparathyroidism)'], ['Pelvic X-ray', 'Looser zones (pseudofractures)']],
@@ -117,7 +117,7 @@ export const MORE5 = [
       harm:{zoledronic:{msg:'Bisphosphonates before vitamin D replacement can cause severe hypocalcemia.', eff:{ca:-1.2}}}},
     goal:{ca:9.4}, pearl:'Always replace vitamin D before starting a bisphosphonate.'},
 
-  {id:'fh', g:'Outpatient: diabetes and metabolism', n:'Cholesterol 10 and a father who died at 46: familial hypercholesterolemia', who:'32-year-old man after a routine check', axis:['fed', 'normal'], img:[],
+  {id:'fh', g:'Outpatient: diabetes and metabolism', n:'Cholesterol 10 and a father who died at 46: familial hypercholesterolemia', who:'32-year-old man (court clerk) after a routine check', axis:['fed', 'normal'], img:[],
     story:'Routine blood test: total cholesterol 395 mg/dL, LDL 313 mg/dL. His father had a heart attack at 44 and died at 46; his aunt had a stent at 50. Non-smoker, normal weight.',
     signs:['Thickened Achilles tendons with xanthomas', 'Corneal arcus (abnormal before 45)', 'Normal BP'],
     labs:[['LDL cholesterol', '313 mg/dL'], ['Triglycerides', 'normal'], ['TSH, kidney, liver, glucose', 'normal'], ['Genetic test', 'LDL receptor mutation']],
@@ -129,7 +129,7 @@ export const MORE5 = [
       harm:{}},
     goal:{}, pearl:'Very high LDL plus early heart disease in the family: think FH and test the relatives (cascade screening).'},
 
-  {id:'paget', g:'Calcium and bone', n:'Bowed shin, deafness and a high ALP: Paget disease of bone', who:'74-year-old man', axis:['ca', 'normal'], img:[],
+  {id:'paget', g:'Calcium and bone', n:'Bowed shin, deafness and a high ALP: Paget disease of bone', who:'74-year-old man (retired social worker)', axis:['ca', 'normal'], img:[],
     story:'Aching right shin and pelvis for 2 years; his hat size has increased and his hearing is worse. Bloods for something else showed an isolated high alkaline phosphatase. Shin warm and bowed.',
     signs:['Anterior bowing of the right tibia, warm skin over it', 'Enlarged skull', 'Conductive and sensorineural deafness'],
     labs:[['Alkaline phosphatase', '640 U/L (isolated)'], ['Calcium, phosphate, PTH', 'normal'], ['GGT', 'normal (so the ALP is from bone)'], ['X-ray and bone scan', 'thick, coarse trabeculae, enlarged bones, hot on bone scan']],
@@ -141,7 +141,7 @@ export const MORE5 = [
       harm:{}},
     goal:{}, pearl:'An isolated high ALP with a normal GGT in an older adult: think Paget disease (or bone metastases).'},
 
-  {id:'obesity', g:'Outpatient: diabetes and metabolism', n:'Obesity with prediabetes and sleep apnea', who:'48-year-old man', axis:['glu', 't2', 'appetite'], img:[],
+  {id:'obesity', g:'Outpatient: diabetes and metabolism', n:'Obesity with prediabetes and sleep apnea', who:'48-year-old man (translator)', axis:['glu', 't2', 'appetite'], img:[],
     story:'BMI 41. Snores loudly and falls asleep at work; his partner has seen him stop breathing at night. Knee pain. Several diets have failed. HbA1c in the prediabetes range, raised blood pressure and fatty liver on ultrasound.',
     signs:['Central obesity, waist 128 cm', 'Acanthosis nigricans', 'Large neck, crowded airway'],
     labs:[['HbA1c', '6.2%'], ['ALT', '68 U/L'], ['Triglycerides', '275 mg/dL'], ['TSH and overnight dexamethasone test', 'normal'], ['Sleep study', 'severe obstructive sleep apnea']],
