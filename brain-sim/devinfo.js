@@ -112,12 +112,12 @@ const D=[
  ['What it is','A titanium or cobalt alloy spring clip closed across the aneurysm neck during open surgery (often a pterional craniotomy), excluding the sac while keeping the parent artery open. Very durable: aneurysms rarely come back.'],
  ['Evidence','ISAT (2002), ruptured aneurysms suitable for both: coiling had less death or dependency at 1 year (about 24% vs 31%) but more retreatment and slightly more late rebleeding. Clipping is still favoured for some MCA aneurysms, large haematomas that need evacuating, and wide necks.'],
  ['Cautions','Modern clips are MRI conditional, but older ferromagnetic clips are a strict MRI contraindication: always check the implant record.'],
- ['See it','Scenario tab: open an aneurysm case and choose clipping in the treatments.']]},
+ ['See it','Cases tab: open an aneurysm case and choose clipping in the treatments.']]},
 {id:'coil',g:'endo',i:'🌀',n:'Endovascular coils (coiling)',t:'Soft platinum coils packed into the aneurysm through a catheter.',d3:null,s:[
  ['What it is','A microcatheter is steered from the femoral or radial artery into the aneurysm, and soft detachable platinum coils are packed into the sac until blood stops entering it. A stent or balloon may hold coils in a wide-neck aneurysm (stent-assisted coiling needs dual antiplatelet drugs).'],
  ['Follow-up','Coils can compact and the aneurysm can partly refill (recanalisation), so follow-up MRA or angiography is done (often at 6 to 12 months) and some need re-treatment.'],
  ['After the procedure','Check the groin or wrist puncture site, distal pulses and neuro status. Watch for rebleeding, vasospasm days 3 to 14 after SAH, and thromboembolic stroke.'],
- ['See it','Scenario tab: open an aneurysm case and choose coiling.']]},
+ ['See it','Cases tab: open an aneurysm case and choose coiling.']]},
 {id:'fd',g:'endo',i:'🧶',n:'Flow diverter',t:'A dense mesh stent that diverts blood past the aneurysm so it clots off over months.',d3:null,s:[
  ['What it is','A tightly braided stent (for example Pipeline) placed in the parent artery across the aneurysm neck. Flow into the sac slows, the sac clots and shrinks, and the artery lining grows over the neck. Used for large, wide-neck or fusiform aneurysms, often unruptured.'],
  ['Numbers','Complete occlusion takes months (roughly 75 to 85% by a year). Needs dual antiplatelet therapy (aspirin plus clopidogrel or ticagrelor) usually for 3 to 6 months or more, then aspirin.'],
@@ -126,7 +126,7 @@ const D=[
  ['What it is','Through a groin or wrist artery, a catheter is taken up to the clot. A stent retriever (a self-expanding mesh) is opened inside the clot and pulled back with it, and/or a large-bore aspiration catheter sucks the clot out.'],
  ['Used for','Large vessel occlusion (ICA, M1, often proximal M2, basilar). Strong benefit within 6 hours (MR CLEAN, HERMES) and up to 24 hours with favourable imaging (DAWN, DEFUSE 3). Large-core trials (SELECT2, ANGEL-ASPECT and others, 2023) extended it to bigger infarcts. Success is reperfusion of eTICI 2b to 3.'],
  ['After the procedure','Neuro checks, puncture site and distal pulses. Keep blood pressure under 180/105 mmHg; aiming lower than about 140 systolic after successful reperfusion did worse in trials (ENCHANTED2/MT, OPTIMAL-BP). Watch for haemorrhagic transformation and reocclusion.'],
- ['See it','Scenario tab: ischaemic stroke cases include thrombectomy in the treatments.']]}
+ ['See it','Cases tab: ischaemic stroke cases include thrombectomy in the treatments.']]}
 ];
 const BYID={};D.forEach(d=>BYID[d.id]=d);
 
@@ -261,7 +261,7 @@ const css=document.createElement('style');css.textContent=`
 const C=document.createElement('div');C.id='devc';(document.querySelector('.stage')||document.body).appendChild(C);
 function card(id){const d=BYID[id];if(!d)return;ST.cur=id;const i=D.indexOf(d);const on=ST.shown===id;
  C.innerHTML=`<div class="dh"><span style="font-size:17px">${d.i}</span><b>${e$(d.n)}</b><button data-a="prev" title="Previous device" aria-label="Previous device">◀</button><button data-a="next" title="Next device" aria-label="Next device">▶</button><button data-a="x" title="Close" aria-label="Close">✕</button></div>
- <div class="db"><p class="tl">${e$(d.t)}</p><div class="acts">${hasCut(d.id)?`<button data-a="cut" class="cut">▶ Watch the cutaway</button>`:''}${window.__cut&&window.__cut.has(d.id)?`<button data-a="cut3" class="cut">🔍 Insertion cutaway (3D)</button>`:''}${d.d3?`<button data-a="show" class="${on?'on':'go'}">${on?'✓ On the model · Hide':'👁 Show on model'}</button>`:`<span class="no3d">${d.id==='ld'||d.id==='vns'||d.id==='sjv'?'Sits outside the head (spine or neck), so it is not on the brain model.':'Shown inside the aneurysm or stroke cases (Scenario tab).'}</span>`}</div>
+ <div class="db"><p class="tl">${e$(d.t)}</p><div class="acts">${hasCut(d.id)?`<button data-a="cut" class="cut">▶ Watch the cutaway</button>`:''}${window.__cut&&window.__cut.has(d.id)?`<button data-a="cut3" class="cut">🔍 Insertion cutaway (3D)</button>`:''}${d.d3?`<button data-a="show" class="${on?'on':'go'}">${on?'✓ On the model · Hide':'👁 Show on model'}</button>`:`<span class="no3d">${d.id==='ld'||d.id==='vns'||d.id==='sjv'?'Sits outside the head (spine or neck), so it is not on the brain model.':'Shown inside the aneurysm or stroke cases (Cases tab).'}</span>`}</div>
  ${d.s.map(([k,v])=>`<span class="k">${e$(k)}</span><p>${e$(v)}</p>`).join('')}
  <div class="hint">Device ${i+1} of ${D.length}. Learning summary: always follow local protocols and the maker's instructions. Drag the top bar to move; drag the corner (top edge on a phone) to resize.</div></div>`;
  C.style.display='block';C.scrollTop=0;ST.open=true;document.querySelectorAll('#devsec .dl button').forEach(b=>b.classList.toggle('on',b.dataset.dv===id))}

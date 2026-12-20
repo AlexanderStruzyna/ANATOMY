@@ -185,7 +185,7 @@ body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol 
 #pnlTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-right:0;border-radius:10px 0 0 10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
 #pnlTab:hover{background:#1b3442}#stage.full #pnlTab{display:none}@media(max-width:960px){#pnlTab{display:none}}
 </style><script src="smartfind.js?v=7"></script></head><body>
-<header><h1>Musculoskeletal injury simulator</h1><p>Real 3D bones, muscles, tendons and ligaments. Search a scenario, then move the slider to watch the injury happen.</p></header>
+<header><h1>Musculoskeletal injury simulator</h1><p>Real 3D bones, muscles, tendons and ligaments. Search a case, then move the slider to watch the injury happen.</p></header>
 <div class="wrap">
   <section class="stagecol">
     <div id="stage"><canvas id="cv"></canvas>
@@ -219,9 +219,9 @@ body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol 
   </section>
   <aside>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-p="pS">Search</button>
-      <button class="tab" role="tab" aria-selected="false" data-p="pD">Scenario</button>
-      <button class="tab" role="tab" aria-selected="false" data-p="pA">Anatomy</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="pA">Explore</button>
+      <button class="tab" role="tab" aria-selected="true" data-p="pS">Cases</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="pD">Clinical</button>
       <button class="tab" role="tab" aria-selected="false" data-p="pB">Build</button>
     </div>
     <div class="pane on" id="pS">
@@ -230,21 +230,21 @@ body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol 
       <div class="count" id="cnt"></div>
       <ul class="res" id="res"></ul>
     </div>
-    <div class="pane det" id="pD"><p class="note">Pick a scenario from Search, or build one in Build.</p></div>
+    <div class="pane det" id="pD"><p class="note">Pick a case in Cases, or build one in Build.</p></div>
     <div class="pane" id="pA"></div>
     <div class="pane bform" id="pB"></div>
   </aside>
 </div>
 <footer>Educational model for study only, not for clinical decisions. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC BY-SA 2.1 Japan (Mitsuhashi et al., Nucleic Acids Res 2009). Joint ligaments, nerves and vessels marked "drawn" are approximate paths added for teaching. Injury deformations are illustrative.</footer>
 <script src="selglow.js?v=48"></script>
-<script type="module" src="ui.js?v=175"></script>
-<script src="../nav.js?v=23" defer></script>
+<script type="module" src="ui.js?v=176"></script>
+<script src="../nav.js?v=24" defer></script>
 <script src="more3d.js?v=1" defer></script><script src="../anat3d.js?v=1" defer></script>
 <script src="components.js?v=32" defer></script>
 <script src="deep.js?v=1" defer></script>
 <script src="partsimg.js?v=32i1" defer></script>
 <script src="partsreuse.js?v=32" defer></script>
-<script src="organparts.js?v=37" defer></script><script src="../partfocus.js?v=1" defer></script><script src="../caseindex.js?v=1" defer></script><script src="../crosslink.js?v=1" data-sim="musculoskeletal" defer></script>
+<script src="organparts.js?v=37" defer></script><script src="../partfocus.js?v=1" defer></script><script src="../deeplink.js?v=1" defer></script><script src="guide.js?v=200" defer></script><script src="../caseindex.js?v=2" defer></script><script src="../crosslink.js?v=1" data-sim="musculoskeletal" defer></script>
 <script src="qx.js?v=32" defer></script>
 <script src="exampics.js?v=32i1" defer></script>
 <script src="cellscn.js?v=2" defer></script><script src="cellview.js?v=176" defer></script><script src="bloodlink.js?v=176" defer></script>

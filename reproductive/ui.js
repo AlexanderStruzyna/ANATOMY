@@ -401,7 +401,7 @@ C.on('frame', () => { if (!marker || !marker.isConnected) return; const s = C.pr
 let Q = null;
 function buildReview() {
   const host = $('#p-rev'); const topics = [...new Set(QB.map(q => q.t))];
-  host.innerHTML = `<h2>Review</h2>${REVIEW.map(([t, h]) => `<details class="grp"><summary>${esc(t)}</summary><div style="padding:2px 4px 8px">${h}</div></details>`).join('')}
+  host.innerHTML = `<h2>Review and questions</h2>${REVIEW.map(([t, h]) => `<details class="grp"><summary>${esc(t)}</summary><div style="padding:2px 4px 8px">${h}</div></details>`).join('')}
     <h2 style="margin-top:16px">Questions</h2><p class="small">${QB.length} questions plus case questions. Rationale after each answer, score by topic, retry the ones you missed.</p>
     <select id="qt" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}<option value="cases">From the cases</option></select>
     <button class="btn go" id="qgo">Start</button><div id="qbox"></div>`;

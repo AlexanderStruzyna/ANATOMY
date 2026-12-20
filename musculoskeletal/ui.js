@@ -391,4 +391,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=175').then(() => import('./drag.js?v=175')).then(() => import('./resize.js?v=175')).then(() => import('./exam.js?v=175')).then(() => import('./quiz.js?v=175')).then(() => import('./bodymap.js?v=175')).then(() => import('./regions.js?v=175'));
+import('./explore.js?v=175').then(() => import('./drag.js?v=175')).then(() => import('./resize.js?v=175')).then(() => import('./exam.js?v=175')).then(() => import('./quiz.js?v=176')).then(() => import('./bodymap.js?v=175')).then(() => import('./regions.js?v=175'));
