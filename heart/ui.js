@@ -1,25 +1,27 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=186';
-import * as __C from './core.js?v=186'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=186';
-import {RX, DX} from './explain.js?v=186';
-import {SCEN, GROUPS} from './scen.js?v=186';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=193';
+import * as __C from './core.js?v=193'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=193';
+import {RX, DX} from './explain.js?v=193';
+import {SCEN, GROUPS} from './scen.js?v=193';
+import {PT} from './patients.js?v=193';
+window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
-window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=186';
-import * as DV2 from './devices2.js?v=186';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=186';
-import * as FLOW from './flow.js?v=186';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=186';
+window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
+import * as EX from './extras.js?v=193';
+import * as DV2 from './devices2.js?v=193';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=193';
+import * as FLOW from './flow.js?v=193';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=193';
 import {IMG} from './images.js?v=175i1';
-import {STUDY} from './study.js?v=186';
-import * as L3 from './leads3d.js?v=186';
-import {PEARL, together} from './pearls.js?v=186';
-import {LEADDIR, leadOf} from './rhythm.js?v=186';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=186';
-import * as CL from './clot.js?v=186';
-import * as HS from './sounds.js?v=186';
-import * as DRP from './drips.js?v=186';
+import {STUDY} from './study.js?v=193';
+import * as L3 from './leads3d.js?v=193';
+import {PEARL, together} from './pearls.js?v=193';
+import {LEADDIR, leadOf} from './rhythm.js?v=193';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=193';
+import * as CL from './clot.js?v=193';
+import * as HS from './sounds.js?v=193';
+import * as DRP from './drips.js?v=193';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -62,7 +64,7 @@ const RINFO = {
   chb:['P waves and QRS complexes unrelated; slow escape rhythm.', 'Pacing; atropine, dopamine or epinephrine as a bridge.'],
   pvc:['Early wide beat without a P, followed by a compensatory pause.', 'Check potassium, magnesium, ischaemia, caffeine and stimulants; usually no drug needed.'],
   vt:['Wide regular tachycardia over 120, AV dissociation.', 'Pulse and stable: amiodarone. Unstable: synchronised cardioversion. Pulseless: defibrillate and CPR.'],
-  tdp:['Polymorphic VT twisting around the baseline, long QT.', 'Magnesium 2 g IV, defibrillate if pulseless, stop QT-prolonging drugs.'],
+  tdp:['Polymorphic VT twisting around the baseline, long QT.', 'Unstable or pulseless: defibrillate (unsynchronized) first, then magnesium 2 g IV; stop QT-prolonging drugs.'],
   vf:['Chaotic, no organised QRS, no pulse.', 'CPR and immediate defibrillation, epinephrine, amiodarone or lidocaine.'],
   asys:['Flat line. Confirm in two leads and check gain and connections.', 'CPR, epinephrine every 3 to 5 min, find reversible causes. Do not shock.'],
   pea:['Organised electrical activity without a pulse.', 'CPR, epinephrine, treat the cause (Hs and Ts).'],
@@ -89,7 +91,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=186').then(m => m.on('error', showErr));
+import('./core.js?v=193').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -316,6 +318,11 @@ function loadCase(id, first) {
   applyState(stateOf(sc, -1), true);
   const b = $('#cbody'); b.innerHTML = '';
   b.append(el('h2', {}, sc.title), el('p', {class:'sum'}, sc.sum));
+  const pt = PT[sc.id];
+  if (pt) { const row = (k, v) => v ? el('p', {}, el('b', {}, k + ': '), v) : null;
+    const box = el('details', {class:'ptbox', open:''}, el('summary', {}, el('span', {}, '🧑 The patient: '), el('b', {}, pt.who)),
+      ...[row('What happened', pt.story), row('History and medicines', pt.hx), row('Exam', pt.ex), row('Labs', pt.labs), row('ECG and imaging', pt.img)].filter(Boolean));
+    b.append(box); }
   if (CH[sc.id]) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { document.querySelector('.tab[data-p=chal]')?.click(); chStart(sc.id, curLvl()); $('#p-chal')?.scrollTo?.(0, 0); }}}, '🎯 Jump to treat'));
   const im = IMG[sc.id];
   if (im) { const img = el('img', {src:im.src, alt:im.cap, loading:'lazy', on:{click:() => openImg(im)}});
@@ -1270,7 +1277,7 @@ function chStart(id, lvl) {
   const cs = $('#chsel'); if (cs) cs.value = id; document.querySelectorAll('#p-chal .seg .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === lvl)); const cd = $('#chdesc'); if (cd) cd.textContent = LEVELS[lvl].desc;
   chLog('▶', 'Started ' + LEVELS[lvl].name + ': ' + sc.title + '. Goal: ' + r.goal);
   chUpdate(true); chRender();
-  explain({title:'🎯 ' + LEVELS[lvl].name + ' challenge: ' + sc.title, what:sc.sum + ' Goal: ' + r.goal, look:sc.find.slice(0, 4), tip:LEVELS[lvl].desc + ' Pick treatments in the Treat tab or from the bar under the heart.', pearls:PEARL.case[id]?.tid?.slice(0, 2)});
+  explain({title:'🎯 ' + LEVELS[lvl].name + ' challenge: ' + sc.title, what:(PT[id] ? 'Your patient: ' + PT[id].who + '. ' : '') + sc.sum + ' Goal: ' + r.goal, look:sc.find.slice(0, 4), tip:LEVELS[lvl].desc + ' Pick treatments in the Treat tab or from the bar under the heart.', pearls:PEARL.case[id]?.tid?.slice(0, 2)});
 }
 function chVit() {
   const st = chSteps(), p = Math.max(G.done.size / st.length, G.fx?.rhythm && G.done.size < st.length ? 0.7 : 0), a = G.A.vit, b = G.B.vit;
