@@ -115,7 +115,7 @@ const ISD=[
   ['Numb, clumsy left hand; can still dress, write and walk','NIHSS 3 or less, not disabling'],
   ['For minor non-disabling stroke (NIHSS 0 to 5), PRISMS found no benefit of alteplase over aspirin and ARAMIS found dual antiplatelets non-inferior to alteplase, so thrombolysis is not routine.','Aspirin plus clopidogrel for 21 days (CHANCE, POINT) for minor stroke (NIHSS 3 or less) or high-risk TIA started within 24 h, then a single antiplatelet. Ticagrelor plus aspirin is an alternative (THALES, 30 days; CHANCE-2, 21 days, in CYP2C19 loss-of-function carriers).']),
   cq:[Q('Secondary prevention','After a minor ischemic stroke (NIHSS 2) within 24 h, the usual antithrombotic plan is:','Aspirin plus clopidogrel for 21 days, then single antiplatelet',['Lifelong aspirin plus clopidogrel','Warfarin','No antithrombotic for 2 weeks'],'CHANCE and POINT: short-course DAPT lowers early recurrent stroke; longer courses add bleeding.')]}],
- ['pfo','Young stroke with a PFO: paradoxical embolism',{kind:'ischemic',occl:['L_M2i'],age:45,ai:A('A 38-year-old after a long flight: a leg vein clot crosses a patent foramen ovale into the left heart and up to the left M2 inferior division.',
+ ['pfo','Young stroke with a PFO: paradoxical embolism',{kind:'ischemic',occl:['L_M2i'],age:45,ai:A('A 38-year-old man after a long flight: a leg vein clot crosses a patent foramen ovale into the left heart and up to the left M2 inferior division.',
   ['Fluent aphasia (Wernicke), right upper quadrant field cut','Possible calf swelling (DVT)','Bubble study positive with right-to-left shunt'],
   ['PFO closure lowers recurrent stroke in patients under 60 with a cryptogenic embolic-looking stroke and a high RoPE score (CLOSE, RESPECT, REDUCE).','Look for DVT and screen for thrombophilia where appropriate; rule out AF with prolonged monitoring.']),
   cq:[Q('Young stroke','Which patient most clearly benefits from PFO closure?','Age 18 to 60 with a cryptogenic embolic-pattern stroke and a PFO',['Age 80 with AF and a PFO','Any patient with a PFO found on echo','Lacunar stroke with hypertension and a PFO'],'Trials enrolled patients up to 60 with no other cause; the PASCAL classification helps estimate if the PFO is likely causal.')]}],
@@ -159,7 +159,7 @@ const ISD=[
 
 /* ---------------- 3. more hemorrhage ---------------- */
 const HEM=[
- ['ichap','Right putaminal ICH on apixaban, 40 mL',{kind:'ich',site:'R_put',v0:40,anticoag:'apixaban',ai:A('A large right putaminal hemorrhage in an 80-year-old on apixaban for AF. Factor Xa inhibition lets the clot keep growing.',
+ ['ichap','Right putaminal ICH on apixaban, 40 mL',{kind:'ich',site:'R_put',v0:40,anticoag:'apixaban',ai:A('A large right putaminal hemorrhage in an 80-year-old man on apixaban for AF. Factor Xa inhibition lets the clot keep growing.',
   ['Left hemiplegia, neglect, right gaze deviation','Drowsy, vomiting','BP 210/110'],
   ['Reverse factor Xa inhibitors with andexanet alfa (ANNEXA-I: less hematoma growth, more thrombotic events) or 4-factor PCC 50 units/kg.','Lower SBP to about 140 smoothly; INTERACT3 care bundle (BP, glucose, temperature, reversal) improved outcomes.']),
   cq:[Q('ICH','Reversal for an ICH on apixaban:','Andexanet alfa, or 4-factor PCC if not available',['Vitamin K alone','Protamine','Idarucizumab'],'Idarucizumab reverses dabigatran; protamine reverses heparin; vitamin K reverses warfarin (with PCC).')]}],
@@ -174,7 +174,7 @@ const HEM=[
  ['ichaa','Cerebral amyloid angiopathy: lobar ICH in an 84-year-old',{kind:'ich',site:'L_lobar',v0:30,anticoag:'none',age:84,ai:A('Amyloid beta in the walls of small cortical arteries makes them brittle. Bleeds are lobar (cortex and subcortex), not deep.',
   ['Right arm weakness and fluent aphasia','Prior memory complaints','MRI: many lobar microbleeds and cortical superficial siderosis'],
   ['Boston criteria 2.0 diagnose probable CAA from lobar hemorrhages, microbleeds and siderosis on MRI.','High recurrence risk (about 7 to 10% a year). Avoid anticoagulation where possible; left atrial appendage closure is an option for AF.','Transient focal neurological episodes ("amyloid spells") mimic TIAs: avoid antithrombotics.']),
-  cq:[Q('ICH','A lobar hemorrhage in an 84-year-old with lobar microbleeds most likely reflects:','Cerebral amyloid angiopathy',['Hypertensive arteriopathy','Moyamoya','Venous thrombosis'],'Hypertensive bleeds are deep (putamen, thalamus, pons, cerebellum); CAA bleeds are lobar.')]}],
+  cq:[Q('ICH','A lobar hemorrhage in an 84-year-old man with lobar microbleeds most likely reflects:','Cerebral amyloid angiopathy',['Hypertensive arteriopathy','Moyamoya','Venous thrombosis'],'Hypertensive bleeds are deep (putamen, thalamus, pons, cerebellum); CAA bleeds are lobar.')]}],
  ['ichavm','Ruptured AVM in a 28-year-old',{kind:'ich',site:'R_lobar',v0:25,anticoag:'none',age:45,ai:A('An arteriovenous malformation (tangle of vessels shunting artery directly to vein) in the right parietal lobe has bled.',
   ['Sudden headache, seizure, left-sided weakness and neglect','No hypertension history','CTA: enlarged feeding arteries and early draining veins'],
   ['A lobar ICH in a young normotensive patient needs vascular imaging (CTA, then catheter angiography).','Spetzler-Martin grade (size, eloquence, deep venous drainage) guides surgery, radiosurgery or embolization. Unruptured AVMs: ARUBA favoured medical management.','Age in this model cannot go below 45.']),
@@ -190,7 +190,7 @@ const HEM=[
  ['ichcoc','Cocaine-related lobar ICH in a young adult',{kind:'ich',site:'L_lobar',v0:20,anticoag:'none',age:45,ai:A('A sympathomimetic surge (cocaine, amphetamines) raises BP abruptly and can unmask an underlying AVM or aneurysm.',
   ['Sudden headache and right-sided weakness after cocaine use','BP 220/130, tachycardia, dilated pupils'],
   ['Get vascular imaging: cocaine-related ICH often has an underlying vascular malformation.','Pure beta-blockers are traditionally avoided in acute cocaine toxicity (unopposed alpha effect); nicardipine or clevidipine lower BP, and benzodiazepines treat agitation.']),
-  cq:[Q('ICH','A 30-year-old has a lobar ICH after cocaine use. Which test should follow the CT?','CT or catheter angiography for an underlying vascular lesion',['No further tests','EEG only','Lumbar puncture'],'Sympathomimetic ICH often hides an AVM or aneurysm.')]}],
+  cq:[Q('ICH','A 30-year-old woman has a lobar ICH after cocaine use. Which test should follow the CT?','CT or catheter angiography for an underlying vascular lesion',['No further tests','EEG only','Lumbar puncture'],'Sympathomimetic ICH often hides an AVM or aneurysm.')]}],
  ['ichdb','Left putaminal ICH on dabigatran',{kind:'ich',site:'L_put',v0:18,anticoag:'dabigatran',ai:A('A deep hemorrhage in a patient taking dabigatran (a direct thrombin inhibitor) with poor kidney function.',
   ['Right hemiparesis and aphasia','Creatinine high: dabigatran is mainly cleared by the kidneys'],
   ['Idarucizumab 5 g IV reverses dabigatran within minutes (RE-VERSE AD).','If idarucizumab is unavailable, hemodialysis removes dabigatran.']),
@@ -268,7 +268,7 @@ const HSY=[
   ['Grade 4 encephalopathy, intubated','Ammonia over 150 to 200 micromol/L','Hypertension and bradycardia late (raised ICP)'],
   ['Raise sodium to 145 to 155 with hypertonic saline, keep the head up, avoid fever, and start CRRT early to clear ammonia.','N-acetylcysteine for acetaminophen and non-acetaminophen liver failure; early transplant centre referral.']),
   cq:[Q('Liver failure','In acute liver failure, cerebral edema is most linked with:','High arterial ammonia (over 150 to 200)',['Low bilirubin','High albumin','Hypercalcemia'],'Ammonia is converted to glutamine in astrocytes, which swell osmotically.')]}],
- ['dkaed','Cerebral edema in a teenager with DKA',{kind:'hern',type:'diffuse',unitMin:60,tmax:72,sp:1,speeds:SLOW,ai:A('Several hours into DKA treatment a 15-year-old develops headache, slowing heart rate and confusion.',
+ ['dkaed','Cerebral edema in a teenager with DKA',{kind:'hern',type:'diffuse',unitMin:60,tmax:72,sp:1,speeds:SLOW,ai:A('Several hours into DKA treatment a 15-year-old boy develops headache, slowing heart rate and confusion.',
   ['Headache, falling GCS, inappropriate slowing of heart rate, rising BP','Incontinence, vomiting, abnormal posturing'],
   ['Treat at the first signs: mannitol 0.5 to 1 g/kg or 3% saline, reduce fluid rate, head up.','Risk factors: young age, new diagnosis, severe acidosis, low CO2, high urea, bicarbonate use.']),
   cq:[Q('DKA','A child in DKA becomes confused with bradycardia during treatment. First action?','Give mannitol or hypertonic saline immediately',['Increase the fluid rate','Give sodium bicarbonate','Get an MRI first'],'Cerebral edema in DKA is treated clinically without waiting for imaging.')]}]

@@ -313,6 +313,8 @@ export class Engine {
       s += b.stroke * (this.mods.tardus ? artShapeT(t - b.q - 0.06) : artShape(t - b.q - 0.06, 60 / Math.max(this.hr, 30)));
       if (this.dev.iabp) { const x = t - b.q - 0.36; if (x > 0 && x < 0.42) aug += Math.sin(Math.PI * Math.min(1, x / 0.05)) * 0 + (x < 0.05 ? x / 0.05 : x < 0.34 ? 1 - (x - 0.05) * 0.4 : Math.max(-0.4, 1 - (x - 0.34) / 0.05 * 1.4)); }
     }
+    // polymorphic VT barely ejects: scale the tiny strokes straight onto the case's own pressures (the regular-rhythm calibration would go negative)
+    if (this.rhythm === 'tdp' || this.rhythm === 'pmvt') return Math.max(0, this.vit.dbp + (this.vit.sbp - this.vit.dbp) * Math.min(1, Math.max(0, (s - 0.17) / 0.075)));
     let p = this.base + this.A * s + aug * (this.dev.iabp ? 22 : 0);
     if (this.dev.impella) p += 8;
     return p;
