@@ -1,27 +1,27 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=212';
-import * as __C from './core.js?v=212'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=212';
-import {RX, DX} from './explain.js?v=212';
-import {SCEN, GROUPS} from './scen.js?v=212';
-import {PT} from './patients.js?v=212';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=213';
+import * as __C from './core.js?v=213'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=213';
+import {RX, DX} from './explain.js?v=213';
+import {SCEN, GROUPS} from './scen.js?v=213';
+import {PT} from './patients.js?v=213';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=212';
-import * as DV2 from './devices2.js?v=212';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=212';
-import * as FLOW from './flow.js?v=212';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=212';
+import * as EX from './extras.js?v=213';
+import * as DV2 from './devices2.js?v=213';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=213';
+import * as FLOW from './flow.js?v=213';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=213';
 import {IMG} from './images.js?v=175i1';
-import {STUDY} from './study.js?v=212';
-import * as L3 from './leads3d.js?v=212';
-import {PEARL, together} from './pearls.js?v=212';
-import {LEADDIR, leadOf} from './rhythm.js?v=212';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=212';
-import * as CL from './clot.js?v=212';
-import * as HS from './sounds.js?v=212';
-import * as DRP from './drips.js?v=212';
+import {STUDY} from './study.js?v=213';
+import * as L3 from './leads3d.js?v=213';
+import {PEARL, together} from './pearls.js?v=213';
+import {LEADDIR, leadOf} from './rhythm.js?v=213';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=213';
+import * as CL from './clot.js?v=213';
+import * as HS from './sounds.js?v=213';
+import * as DRP from './drips.js?v=213';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -91,7 +91,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=212').then(m => m.on('error', showErr));
+import('./core.js?v=213').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
