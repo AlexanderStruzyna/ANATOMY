@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blood and lab chemistry simulator</title>
+<style>
+/* VOICE: calm bedside teacher for critical care and advanced practice learners
+   IDEA: a full laboratory you can order, read and change: chemistry, blood count, clotting and gases on one patient,
+   with the film under the microscope beside them, the reasoning written out step by step, and treatments that move the numbers
+   COLOUR and TYPE: near-black panels, blood red accent, amber and cyan for flags; system UI font
+   LAYOUT: report and microscope left, tabbed panel right; stacked on phones */
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#121921;--ink:#e7edf3;--mute:#94a3b2;--line:#24303c;--chip:#18212b;--acc:#e0576b;--acc2:#2bc4e0;--warn:#f2a33a;--bad:#ef5a46;--ok:#4fcf86}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+select,input[type=search],input[type=text]{width:100%;max-width:100%;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:40px;font-size:16px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:10px max(2vw,14px) 6px;padding-right:150px}
+header h1{font-size:clamp(19px,2.2vw,26px);line-height:1.15;margin:0;font-weight:700}
+header p{margin:0;color:var(--mute);font-size:14px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--aw,minmax(340px,440px));gap:12px;padding:0 max(2vw,14px) 14px;height:calc(100dvh - 54px);min-height:620px}
+.stagecol{display:flex;flex-direction:column;gap:8px;min-height:0}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.stabs button{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:7px 11px;min-height:38px;cursor:pointer;font-size:14px}
+.stabs button[aria-pressed=true]{background:#2a1118;border-color:var(--acc);color:#ffd9df;font-weight:600}
+#stage{position:relative;flex:1;min-height:260px;border-radius:12px;overflow:auto;background:#0b0e12;border:1px solid var(--line);padding:10px 12px 16px}
+#stage h2{font-size:18px;margin:2px 0 8px}
+#stage h3{font-size:13.5px;margin:14px 0 4px;color:#cfe3ee;text-transform:uppercase;letter-spacing:.03em}
+aside{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.tab{flex:1 0 auto;min-width:max-content;background:none;border:0;border-bottom:3px solid transparent;padding:10px 9px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.pane{padding:12px 14px 18px;overflow:auto;flex:1;display:none}.pane.on{display:block}
+.pane h2{font-size:19px;margin:4px 0 6px;line-height:1.25}
+.pane h3{font-size:14px;margin:14px 0 4px;color:#cfe3ee;text-transform:uppercase;letter-spacing:.03em}
+.pane p{margin:6px 0}.pane ul{margin:4px 0;padding-left:20px}.pane li{margin:3px 0}
+.small{font-size:13px;color:var(--mute)}.credit{font-size:12px;color:var(--mute)}
+a{color:#9fd8e8}
+.btn{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:7px 11px;min-height:38px;cursor:pointer;font-size:14px;line-height:1.25;white-space:normal;text-align:left}
+.btn:hover{border-color:var(--acc)}
+.btn[aria-pressed=true]{background:#2a1118;border-color:var(--acc);color:#ffd9df;font-weight:600}
+.btn.sm{min-height:32px;padding:4px 9px;font-size:13px}
+.btn.go{background:#1f6f4a;border-color:#2f9a68;color:#fff}
+.btn.warn{background:#5a2a12;border-color:#c26a2a}
+.btn.done{border-color:var(--ok);background:#143024}
+.btn.harm{border-color:var(--bad);background:#2c1412}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.list{display:flex;flex-direction:column;gap:5px;padding:2px 0 8px}
+.list .btn{width:100%}
+.list .btn small{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+details.grp{margin:5px 0;border:1px solid var(--line);border-radius:9px;padding:2px 8px;background:#0f151c}
+details.grp summary{cursor:pointer;padding:8px 0;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::before{content:'\25b8';color:var(--acc);transition:transform .15s}
+details.grp[open] summary::before{transform:rotate(90deg)}
+table.lab{width:100%;border-collapse:collapse;font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.lab td:first-child{overflow-wrap:anywhere;width:46%}
+table.lab td,table.lab th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.lab th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+table.lab td.v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+table.lab tr.clickable{cursor:pointer}
+table.lab tr.clickable:hover{background:#15202a}
+.flagh{color:#ffb38a}.flagl{color:#9fd0ff}.flagch{color:#ff8a7a}.flagcl{color:#7ab6ff}
+.flagch,.flagcl{font-weight:800}
+.pill{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:1px;border:1px solid}
+.pill.h{color:#ffb38a;border-color:#7a4a2a}.pill.l{color:#9fd0ff;border-color:#2a4a7a}
+.pill.ch,.pill.cl{color:#fff;background:#8a1f16;border-color:#c0392b}
+.fish{overflow-x:auto;padding:6px 0}
+.fish svg{display:block;min-width:300px}
+.note{margin-top:8px;padding:9px 11px;border-radius:9px;background:#14262c;border:1px solid #1f4550;font-size:14px}
+.note:empty{display:none}
+.note.bad{background:#2c1412;border-color:#6a2a22}.note.ok{background:#12291d;border-color:#2a6a44}
+.read{margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#0f151c;overflow:hidden}
+.read>h4{margin:0;padding:9px 11px;font-size:15px;display:flex;gap:8px;align-items:baseline;border-left:4px solid var(--line)}
+.read.s3>h4{border-left-color:var(--bad);background:#2a1210}
+.read.s2>h4{border-left-color:var(--warn);background:#2a2110}
+.read.s1>h4{border-left-color:var(--acc2);background:#102630}
+.read.s0>h4{border-left-color:var(--ok);background:#12291d}
+.read>h4 span.sys{font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.read .bd{padding:4px 11px 10px;font-size:14px}
+.read ol{margin:6px 0;padding-left:20px}.read ol li{margin:4px 0}
+.cimg{margin:10px 0;background:#0f151b;border:1px solid var(--line);border-radius:10px;padding:8px}
+.cimg img{width:100%;max-height:320px;object-fit:contain;background:#000;border-radius:6px;display:block;cursor:zoom-in}
+.cimg figcaption{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.4}
+#film{width:100%;aspect-ratio:4/3;max-height:52vh;background:#0b0f14;border-radius:10px;border:1px solid var(--line);display:block}
+.pop{position:fixed;left:16px;top:84px;width:min(390px,calc(100vw - 24px));max-height:min(74vh,660px);display:none;flex-direction:column;background:rgba(10,15,20,.98);border:1px solid #2f6f80;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:44;font-size:14px}
+.pop.on{display:flex}
+.pop .eh{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 10px;border-bottom:1px solid #22303b;user-select:none;cursor:grab;touch-action:none}
+.pop .et{flex:1;font-weight:600;line-height:1.25}
+.pop .eh button{background:none;border:0;color:#cfd8e1;font-size:21px;width:34px;height:32px;cursor:pointer;flex:none}
+.pop .eb{padding:8px 12px 14px;overflow:auto;flex:1;min-height:0}
+.pop .eb h3{margin:6px 0 2px;font-size:13px;color:#7fd6e8;text-transform:uppercase;letter-spacing:.04em}
+.pop .eb p{margin:5px 0;line-height:1.45}
+.pop .eb ul{margin:4px 0;padding-left:18px}
+.pop.min .eb,.pop.min .rsz{display:none}
+.rsz{position:absolute;right:1px;bottom:1px;width:26px;height:26px;cursor:nwse-resize;touch-action:none;z-index:3;border-bottom-right-radius:11px;
+  background:linear-gradient(135deg,transparent 0 55%,#7fd3e6 55% 61%,transparent 61% 70%,#7fd3e6 70% 76%,transparent 76% 85%,#7fd3e6 85% 91%,transparent 91%)}
+#pgripwrap{display:contents}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:8px 0}
+.kv div{background:#0b141a;border:1px solid #1a2c36;border-radius:8px;padding:5px 8px;cursor:pointer}
+.kv b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.kv span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.kv .bad b{color:#ff8a7a}.kv .warnv b{color:#ffc46a}.kv .ok b{color:#7fe0a8}
+.tl{list-style:none;padding:0;margin:8px 0}
+.tl li{position:relative;padding:0 0 12px 18px;border-left:2px solid #2a3b48;margin-left:6px}
+.tl li:last-child{border-left-color:transparent}
+.tl li::before{content:'';position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--acc2)}
+.tl b{display:block;font-size:12.5px;color:#7fd6e8;text-transform:uppercase;letter-spacing:.04em}
+.hide{display:none!important}
+@media (max-width:560px){
+  table.lab th:nth-child(3),table.lab td:nth-child(3){display:none}
+  table.lab td:first-child{font-size:13.5px}
+}
+@media (max-width:860px){
+  header{padding-right:120px}
+  .wrap{grid-template-columns:1fr;height:auto;min-height:0}
+  .stagecol{min-height:0}
+  #stage{max-height:none}
+  aside{min-height:60vh}
+  .pane{max-height:none}
+  .pop{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:52vh}
+}
+</style><script src="smartfind.js?v=2"></script></head>
+<body>
+<header>
+  <h1>Blood and lab chemistry simulator</h1>
+  <p>Full panels, the film under the microscope, and the reasoning written out</p>
+</header>
+<div class="wrap">
+  <div class="stagecol">
+    <div class="stabs" id="stabs" role="group" aria-label="What to show">
+      <button type="button" data-v="report" aria-pressed="true">🧪 Lab report</button>
+      <button type="button" data-v="read">🔎 Interpretation</button>
+      <button type="button" data-v="calc">🧮 Calculations</button>
+      <button type="button" data-v="film">🔬 Microscope</button>
+      <button type="button" data-v="pics">🖼 Real images</button>
+    </div>
+    <div id="stage"></div>
+  </div>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-p="cases" aria-selected="true">Cases</button>
+      <button class="tab" role="tab" data-p="order">Order labs</button>
+      <button class="tab" role="tab" data-p="treat">Treat</button>
+      <button class="tab" role="tab" data-p="learn">Learn</button>
+      <button class="tab" role="tab" data-p="quiz">Review</button>
+      <button class="tab" role="tab" data-p="about">About</button>
+    </div>
+    <div class="pane on" id="p-cases"></div>
+    <div class="pane" id="p-order"></div>
+    <div class="pane" id="p-treat"></div>
+    <div class="pane" id="p-learn"></div>
+    <div class="pane" id="p-quiz"></div>
+    <div class="pane" id="p-about"></div>
+  </aside>
+</div>
+<div class="pop" id="popI"><div class="eh"><span class="et">Lab</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treatment</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
+<script src="labs.js?v=2" defer></script>
+<script src="interp.js?v=2" defer></script>
+<script src="cases.js?v=2" defer></script>
+<script src="tx.js?v=2" defer></script>
+<script src="smear.js?v=2" defer></script>
+<script src="images.js?v=2" defer></script>
+<script src="components.js?v=2" defer></script>
+<script src="partsreuse.js?v=2" defer></script>
+<script src="ui.js?v=2" defer></script>
+<script src="nav.js?v=2" defer></script>
+<script src="organparts.js?v=3" defer></script>
+<script src="partsimg.js?v=2" defer></script>
+<script src="exampics.js?v=2" defer></script>
+<script src="qx.js?v=2" defer></script>
+<script src="examx.js?v=2" data-sim="blood" data-name="Blood and labs" data-pane="#p-quiz" defer></script>
+<script src="txfind.js?v=3" data-sel="#txlist" data-min="6" defer></script>
+<script src="casefind.js?v=3" data-sel="#caseList" data-items=".btn[data-c]" defer></script>
+</body></html>

@@ -5,7 +5,7 @@ import * as C from './core.js?v=41';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {buildNephron, setNephState, N} from './nephron.js?v=41';
 import {buildLobule, L as LOB} from './lobule.js?v=41';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=43';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=44';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
@@ -18,7 +18,7 @@ import {INFO, infoKey, cellSVG} from './info.js?v=41';
 import {IMG, imgFig} from './images.js?v=41';
 import {initRail} from './rail.js?v=41';
 import {LABINFO} from './labinfo.js?v=41';
-import {initTreat} from './treat.js?v=43';
+import {initTreat} from './treat.js?v=44';
 import {initQuiz} from './quiz.js?v=41';
 import {initDial} from './dial.js?v=41';
 import {openDemo, DEMOS} from './devdemo.js?v=41';
