@@ -3,11 +3,23 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 // Shared copy (root cutaway.js, copied into each simulator folder with cutlib.js). Loaded as
-// <script type="module" src="cutaway.js?v=N" data-sim="<folder>">. Exposes window.__cut = {has(key), open(key)}; the shared
-// device view (devview.js) adds a "🔍 Insertion cutaway" button for any device that has a scene.
-import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=61';
-import {CUT, MAP} from './cutlib.js?v=61';
+// <script type="module" src="cutaway.js?v=N" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
+// window.__cut = {has(key), open(key), list()}; the shared device view (devview.js) adds a "🔍 Insertion cutaway" button for
+// any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
+// "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
+// three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=162';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=162';
+const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
+for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
+let THREE, OrbitControls, CLIP;
+const ME = document.querySelector('script[src*="cutaway.js"]');
+async function libs() {
+  if (THREE) return;
+  const base = new URL(ME?.dataset.three || './', import.meta.url).href;
+  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=161')));
+  CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];   // keep z <= 0: everything is cut open on the front face
+}
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
@@ -35,11 +47,20 @@ function tex(kind) {
   else if (kind === 'bone') { fill('#efe6d2'); g.fillStyle = '#d9c9a8'; for (let i = 0; i < 120; i++) { g.beginPath(); g.arc(R(0, 256), R(30, 226), R(3, 8), 0, 7); g.fill(); } g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 256, 26); g.fillRect(0, 230, 256, 26); }
   else if (kind === 'prostate') { fill('#c98f7a'); for (let i = 0; i < 70; i++) { g.strokeStyle = '#a86e5c'; g.beginPath(); g.arc(R(0, 256), R(0, 256), R(4, 12), 0, 7); g.stroke(); } }
   else if (kind === 'spongy') { fill('#b4555f'); for (let i = 0; i < 140; i++) { g.fillStyle = '#6e1f2a'; g.beginPath(); g.arc(R(0, 256), R(0, 256), R(2, 5), 0, 7); g.fill(); } }
+  else if (kind === 'grey') { fill('#b98a86'); for (let i = 0; i < 220; i++) { g.fillStyle = `rgba(${R(120, 160)|0},${R(70, 95)|0},${R(80, 100)|0},.5)`; g.fillRect(R(0, 256), R(0, 256), 2, 2); } g.strokeStyle = '#c0392b66'; g.lineWidth = 1; for (let i = 0; i < 7; i++) { const x = R(0, 256); g.beginPath(); g.moveTo(x, 0); g.lineTo(x + R(-14, 14), 256); g.stroke(); } }
+  else if (kind === 'white') { fill('#eadfd4'); g.strokeStyle = '#d8c9bb'; g.lineWidth = 1.2; for (let i = 0; i < 90; i++) { const x = R(0, 256), y = R(0, 256), a = R(-0.4, 0.4) + 1.57; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 30, y + Math.sin(a) * 30); g.stroke(); } }
+  else if (kind === 'csf') { fill('#9fd3ec'); g.fillStyle = '#ffffff55'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(R(0, 256), R(0, 256), R(2, 6), 0, 7); g.fill(); } }
+  else if (kind === 'lig') { fill('#e9cf6a'); for (let x = 0; x < 256; x += 4) { g.strokeStyle = x % 12 ? '#dcbc4c' : '#b8962e'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + R(-3, 3), 256); g.stroke(); } }
+  else if (kind === 'tendon') { fill('#eef0ec'); for (let y = 0; y < 256; y += 4) { g.strokeStyle = y % 12 ? '#d9ddd6' : '#bfc6bd'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, y); g.lineTo(256, y + R(-2, 2)); g.stroke(); } }
+  else if (kind === 'cancel') { fill('#d9b98a'); g.strokeStyle = '#f3e7cf'; g.lineWidth = 4; for (let i = 0; i < 70; i++) { const x = R(0, 256), y = R(0, 256), a = R(0, 6.28); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * R(14, 34), y + Math.sin(a) * R(14, 34)); g.stroke(); } g.fillStyle = '#b5523e88'; for (let i = 0; i < 60; i++) { g.beginPath(); g.arc(R(0, 256), R(0, 256), R(3, 7), 0, 7); g.fill(); } }
+  else if (kind === 'myo') { fill('#c7787c'); g.lineWidth = 2; for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(130,40,50,${R(0.25, 0.6)})`; const x = R(0, 256), y = R(0, 256), a = R(0, 3.14); g.beginPath(); g.arc(x, y, R(10, 30), a, a + R(0.6, 1.6)); g.stroke(); } }
+  else if (kind === 'mucosa') { fill('#e7a0a8'); g.fillStyle = '#c96a78'; for (let i = 0; i < 90; i++) { g.beginPath(); g.arc(R(0, 256), R(0, 256), R(2, 5), 0, 7); g.fill(); } }
+  else if (kind === 'derm') { fill('#e8b49e'); g.strokeStyle = '#c98470'; g.lineWidth = 1; for (let i = 0; i < 40; i++) { const x = R(0, 256), y = R(0, 256); g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 20, y - 10, x + 30, y + 10, x + 50, y); g.stroke(); } g.fillStyle = '#c0392b66'; for (let i = 0; i < 30; i++) g.fillRect(R(0, 256), R(0, 256), 4, 1.5); }
   else if (kind === 'peri') { fill('#f6e0dc'); g.fillStyle = '#ffffff55'; for (let i = 0; i < 30; i++) g.fillRect(R(0, 256), R(0, 256), R(10, 40), 2); }
   else fill('#999');
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; TEX[kind] = t; return t;
 }
-const TCOL = {skin:0xd99a85, fat:0xf0cf78, muscle:0xa8323a, fascia:0xe8edf1, detrusor:0xc96a6a, cortex:0x8e3a30, medulla:0xa34a3c, periren:0xf2d88a, bone:0xeee4cf, prostate:0xc98f7a, spongy:0xb4555f, peri:0xf4dcd8};
+const TCOL = {grey:0xb98a86, white:0xeadfd4, csf:0x9fd3ec, lig:0xe9cf6a, tendon:0xeef0ec, cancel:0xd9b98a, myo:0xc7787c, mucosa:0xe7a0a8, derm:0xe8b49e, skin:0xd99a85, fat:0xf0cf78, muscle:0xa8323a, fascia:0xe8edf1, detrusor:0xc96a6a, cortex:0x8e3a30, medulla:0xa34a3c, periren:0xf2d88a, bone:0xeee4cf, prostate:0xc98f7a, spongy:0xb4555f, peri:0xf4dcd8};
 function tissueMat(kind, rep = [1, 1]) {
   const t = tex(kind).clone(); t.needsUpdate = true; t.repeat.set(...rep);
   return new THREE.MeshStandardMaterial({map:t, roughness:0.75, color:0xffffff});
@@ -69,7 +90,6 @@ function size() {
   if (R3.w === w && R3.h === h) return; R3.w = w; R3.h = h;
   R3.renderer.setSize(w, h, false); R3.camera.aspect = w / h; R3.camera.updateProjectionMatrix();
 }
-const CLIP = [new THREE.Plane(V(0, 0, -1), 0)];   // keep z <= 0: everything is cut open on the front face
 function mk(geo, mat, info) { const m = new THREE.Mesh(geo, mat); if (info) m.userData.info = info; return m; }
 
 // a flat stack of tissue layers: each layer is a slab from its top to its bottom, cut face at z = 0
@@ -90,10 +110,10 @@ function buildLayers(spec, root) {
 function openTube(root, s) {
   const curve = new THREE.CatmullRomCurve3(s.pts.map(p => p.length === 2 ? V(p[0], p[1], 0) : toV(p)), false, 'centripetal'), n = Math.max(40, s.pts.length * 24);
   const wallM = new THREE.MeshStandardMaterial({color:s.wall, roughness:0.55, side:THREE.DoubleSide, clippingPlanes:CLIP});
-  const wall = mk(new THREE.TubeGeometry(curve, n, s.r, 28, false), wallM, {n:s.n, t:s.t}); wall.renderOrder = 4; root.add(wall);
-  const outer = mk(new THREE.TubeGeometry(curve, n, s.r + (s.th || 0.12), 28, false), new THREE.MeshStandardMaterial({color:s.outer || s.wall, roughness:0.6, side:THREE.DoubleSide, clippingPlanes:CLIP}), {n:s.n, t:s.t}); outer.renderOrder = 3; root.add(outer);
+  const wall = mk(new THREE.TubeGeometry(curve, n, s.r, 28, false), wallM, {n:s.n, t:s.t}); wall.renderOrder = 4 + (s.ro || 0); root.add(wall);
+  const outer = mk(new THREE.TubeGeometry(curve, n, s.r + (s.th || 0.12), 28, false), new THREE.MeshStandardMaterial({color:s.outer || s.wall, roughness:0.6, side:THREE.DoubleSide, clippingPlanes:CLIP}), {n:s.n, t:s.t}); outer.renderOrder = 3 + (s.ro || 0); root.add(outer);
   // a thin rim shows the wall thickness on the cut
-  if (s.fluid) { const f = mk(new THREE.TubeGeometry(curve, n, s.r * 0.97, 20, false), new THREE.MeshStandardMaterial({color:s.fluid, roughness:0.3, transparent:true, opacity:s.fop ?? 0.45, side:THREE.BackSide, clippingPlanes:CLIP}), {n:s.n, t:s.t}); f.renderOrder = 5; root.add(f); }
+  if (s.fluid) { const f = mk(new THREE.TubeGeometry(curve, n, s.r * 0.97, 20, false), new THREE.MeshStandardMaterial({color:s.fluid, roughness:0.3, transparent:true, opacity:s.fop ?? 0.45, side:THREE.BackSide, clippingPlanes:CLIP}), {n:s.n, t:s.t}); f.renderOrder = 5 + (s.ro || 0); root.add(f); }
   if (s.cells) { const parts = []; const geo = s.cellShape === 'rbc' ? new THREE.TorusGeometry(0.11, 0.05, 6, 12) : new THREE.SphereGeometry(0.07, 8, 6);
     const mat = new THREE.MeshStandardMaterial({color:s.cells, roughness:0.4});
     for (let i = 0; i < (s.nCells || 40); i++) { const p = mk(geo, mat); p.renderOrder = 7; p.userData = {u:Math.random(), o:[(Math.random() - 0.5) * s.r * 1.4, (Math.random() - 0.5) * s.r * 1.4], rot:Math.random() * 6}; root.add(p); parts.push(p); }
@@ -112,21 +132,21 @@ function buildScene(spec) {
   for (const s of spec.tubes || []) { const o = openTube(root, s); if (s.lab) R3.labels.push([s.n, toV(s.lab), o.wall]); }
   for (const b of spec.blobs || []) {   // solid organs or bones cut open: spheres/ellipsoids clipped at z = 0
     const m = mk(new THREE.SphereGeometry(1, 36, 24), new THREE.MeshStandardMaterial({color:b.col, roughness:b.rough ?? 0.6, side:THREE.DoubleSide, clippingPlanes:CLIP, transparent:!!b.op, opacity:b.op ?? 1}), {n:b.n, t:b.t});
-    m.scale.set(...b.s); m.position.copy(toV(b.at)); if (b.rot) m.rotation.z = b.rot; root.add(m);
+    m.scale.set(...b.s); m.position.copy(toV(b.at)); if (b.rot) m.rotation.z = b.rot; if (b.ro) m.renderOrder = b.ro; root.add(m);
     // the cut surface: a flat section at z = 0 (solid organs and bones), or a ring for a hollow organ's wall
     if (b.cap !== false && Math.abs(toV(b.at).z) < b.s[2]) { const a = toV(b.at), half = Math.sqrt(Math.max(0, 1 - (a.z / b.s[2]) ** 2));
       const geo = b.hollow ? new THREE.RingGeometry(1 - b.hollow, 1, 56) : new THREE.CircleGeometry(1, 56);
       const cm = new THREE.MeshStandardMaterial({color:b.capCol ?? b.col, roughness:0.7, transparent:!!b.op, opacity:b.op ? Math.min(0.9, b.op + 0.25) : 1, side:THREE.DoubleSide, map:b.tex ? tissueMat(b.tex, [b.s[0] / 3, b.s[1] / 3]).map : null});
-      const c = mk(geo, cm, {n:b.n, t:b.t}); c.scale.set(b.s[0] * half, b.s[1] * half, 1); c.position.set(a.x, a.y, 0.002); c.renderOrder = 4; if (b.rot) c.rotation.z = b.rot; root.add(c); }
-    if (b.lab !== false) R3.labels.push([b.n, toV(b.lab || b.at), m]);
+      const c = mk(geo, cm, {n:b.n, t:b.t}); c.scale.set(b.s[0] * half, b.s[1] * half, 1); c.position.set(a.x, a.y, 0.002); c.renderOrder = b.ro ? b.ro + 0.5 : 4; if (b.rot) c.rotation.z = b.rot; root.add(c); }
+    if (b.lab !== false) { const q = toV(b.lab || b.at); R3.labels.push([b.n, q, m, V(q.x - (b.lab ? 0.3 : b.s[0] * 0.9), q.y, q.z)]); }
   }
   for (const r of spec.rings || []) {  // sphincters and cuffs drawn as rings
     const m = mk(new THREE.TorusGeometry(r.r, r.th, 12, 36), new THREE.MeshStandardMaterial({color:r.col, roughness:0.6, clippingPlanes:CLIP, side:THREE.DoubleSide}), {n:r.n, t:r.t});
     m.position.copy(toV(r.at)); m.rotation.y = Math.PI / 2; if (r.rz) m.rotation.z = r.rz; root.add(m); if (r.lab !== false) R3.labels.push([r.n, toV(r.lab || r.at), m]);
   }
-  for (const L of layers) R3.labels.push([L.L.n, L.mid, L.m]);   // structures first: they win label clashes
+  for (const L of layers) R3.labels.push([L.L.n, L.mid, L.m, V((L.L.x1 ?? (spec.w || 16) / 2) - 0.6, L.mid.y, 0.02)]);   // structures first: they win label clashes; layers try the right edge too
   for (const f of spec.extra || []) f(root, THREE, R3);
-  R3.flat = !!spec.layers;
+  R3.flat = !!spec.layers || !!spec.flatAll; R3.devTop = !!spec.devTop;
   if (R3.flat) { let ord = 3; root.traverse(o => { if (!o.isMesh || o.userData.layer !== undefined) return; const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(x => { x.depthTest = false; }); o.renderOrder = o.renderOrder || ord; });}
   // device parts (rebuilt as their progress changes)
   R3.dev = {path:new THREE.CatmullRomCurve3(spec.path.map(toV), false, 'centripetal'), npath:new THREE.CatmullRomCurve3((spec.npath || spec.path.slice(0, 2)).map(toV), false, 'centripetal'), meshes:{}, vals:{}};
@@ -153,21 +173,21 @@ function partial(curve, p0, p, r, mat) {
   for (let i = 0; i <= n; i++) pts.push(curve.getPointAt(p0 + (p - p0) * i / n));
   return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, r, 12, false), mat);
 }
-function setPart(k, mesh) { const D = R3.dev; if (mesh && R3.flat) mesh.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.depthTest = false; o.renderOrder = 9; } }); if (D.meshes[k]) { R3.root.remove(D.meshes[k]); D.meshes[k].traverse(o => o.geometry?.dispose()); } D.meshes[k] = mesh; if (mesh) R3.root.add(mesh); }
+function setPart(k, mesh) { const D = R3.dev; if (mesh && (R3.flat || R3.devTop)) mesh.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.depthTest = false; o.renderOrder = 9; } }); if (D.meshes[k]) { R3.root.remove(D.meshes[k]); D.meshes[k].traverse(o => o.geometry?.dispose()); } D.meshes[k] = mesh; if (mesh) R3.root.add(mesh); }
 // draw the device for the current (eased) state values
 function drawDevice(v, spec) {
   const D = R3.dev, key = JSON.stringify(Object.entries(v).map(([k, x]) => [k, typeof x === 'number' ? Math.round(x * 300) : x]));
   if (D.key === key) return; D.key = key;
   const P = D.path, N = D.npath;
   // needle on its straight line; the syringe hub sits outside the skin
-  if (v.needle > 0.01) { const g = new THREE.Group(); const t = partial(N, 0, v.needle, 0.07, dmat('needle')); if (t) g.add(t);
-    const back = N.getPointAt(0), dir = N.getTangentAt(0).negate(); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 2.4, 16), dmat('syr'));
+  if (v.needle > 0.01) { const g = new THREE.Group(); const t = partial(N, 0, v.needle, spec.needleR || 0.07, dmat('needle')); if (t) g.add(t);
+    const back = N.getPointAt(0), dir = N.getTangentAt(0).negate(); const hub = new THREE.Mesh(new THREE.CylinderGeometry(spec.hubR || 0.35, spec.hubR || 0.35, spec.hubL || 2.4, 16), dmat(spec.hubMat || 'syr')); hub.visible = spec.hub !== false;
     hub.quaternion.setFromUnitVectors(V(0, 1, 0), dir); hub.position.copy(back).addScaledVector(dir, 1.25); g.add(hub);
     if (v.flash > 0.02) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 2.2 * v.flash, 14), spec.flashCol ? new THREE.MeshStandardMaterial({color:spec.flashCol}) : dmat('flash')); f.quaternion.copy(hub.quaternion); f.position.copy(back).addScaledVector(dir, 0.15 + 1.1 * v.flash); g.add(f); }
     setPart('needle', g); } else setPart('needle', null);
-  setPart('wire', v.wire > 0.01 ? (() => { const g = new THREE.Group(); const t = partial(P, 0, v.wire, 0.045, dmat('wire')); if (t) g.add(t);
+  setPart('wire', v.wire > 0.01 ? (() => { const g = new THREE.Group(); const t = partial(P, 0, v.wire, spec.wireR || 0.045, dmat('wire')); if (t) g.add(t);
     if (v.wire > 0.3 && spec.jwire !== false) { const e = P.getPointAt(v.wire), tg = P.getTangentAt(v.wire); const j = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 6, 18, Math.PI * 1.2), dmat('wire')); j.position.copy(e).addScaledVector(tg, 0.15); j.rotation.z = Math.atan2(tg.y, tg.x) + Math.PI / 2; g.add(j); }
-    const out = P.getPointAt(0); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([out, out.clone().add(V(-1.2, 1.6, 0.4)), out.clone().add(V(-2.8, 2.2, 0.8))]), 16, 0.045, 6), dmat('wire'))); return g; })() : null);
+    const out = P.getPointAt(0); if (spec.wireTail !== false) g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([out, out.clone().add(V(-1.2, 1.6, 0.4)), out.clone().add(V(-2.8, 2.2, 0.8))]), 16, 0.045, 6), dmat('wire'))); return g; })() : null);
   setPart('dil', v.dil > 0.01 ? partial(P, 0, v.dil, 0.17, dmat('dil')) : null);
   if (v.cath > 0.01) { const g = new THREE.Group(); const t = partial(P, 0, v.cath, spec.catR || 0.16, dmat(spec.catMat || 'cath')); if (t) g.add(t);
     if (spec.catCore && v.fill > 0.01) { const c = partial(P, 0, v.cath * Math.min(1, v.fill), (spec.catR || 0.16) * 0.55, new THREE.MeshStandardMaterial({color:spec.catCore, roughness:0.2})); if (c) g.add(c); }
@@ -175,7 +195,8 @@ function drawDevice(v, spec) {
     if (spec.pigtail && v.cath > 0.97 && !(spec.pigtail0 && v.wire > 0.05)) { const e = P.getPointAt(1); const pg = new THREE.Mesh(new THREE.TorusGeometry(0.55, spec.catR || 0.12, 8, 28, Math.PI * 1.8), dmat(spec.catMat || 'pig')); pg.position.copy(e).add(V(0.35, 0.3, 0)); g.add(pg); }
     setPart('cath', g); } else setPart('cath', null);
   if (spec.path2 && v.cath2 > 0.01) setPart('cath2', partial(D.path2, 0, v.cath2, spec.cat2R || spec.catR || 0.16, dmat(spec.cat2Mat || spec.catMat || 'cath'))); else setPart('cath2', null);
-  if (v.bal > 0.01 && spec.balAt) { const b = new THREE.Mesh(new THREE.SphereGeometry(spec.balR || 0.8, 24, 16), dmat('bal')); b.position.copy(toV(spec.balAt)); b.scale.setScalar(0.2 + 0.8 * v.bal); b.userData.info = {n:'Balloon', t:'Filled with sterile water through the balloon port; it holds the catheter in the bladder.'}; setPart('bal', b); } else setPart('bal', null);
+  if (v.bal > 0.01 && spec.balAt) { const b = new THREE.Mesh(new THREE.SphereGeometry(spec.balR || 0.8, 24, 16), dmat('bal')); b.position.copy(toV(spec.balAt)); b.scale.setScalar(0.2 + 0.8 * v.bal); if (spec.balS) b.scale.multiply(V(...spec.balS)); b.userData.info = {n:spec.balN || 'Balloon', t:spec.balT || 'Filled with sterile water through the balloon port; it holds the catheter in the bladder.'}; setPart('bal', b); } else setPart('bal', null);
+  if (v.bal2 > 0.01 && spec.bal2At) { const b = new THREE.Mesh(new THREE.SphereGeometry(spec.bal2R || 0.8, 24, 16), dmat('bal')); b.position.copy(toV(spec.bal2At)); b.scale.setScalar(0.2 + 0.8 * v.bal2); if (spec.bal2S) b.scale.multiply(V(...spec.bal2S)); b.userData.info = {n:spec.bal2N || 'Second balloon', t:spec.bal2T || ''}; setPart('bal2', b); } else setPart('bal2', null);
   if (v.cuff > 0.01 && spec.cuffs) { const g = new THREE.Group(); for (const c of spec.cuffs) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.9, 14), dmat('cuff')); const u = c.u, CP = c.p2 ? D.path2 : P, p = CP.getPointAt(u), tg = CP.getTangentAt(u); m.quaternion.setFromUnitVectors(V(0, 1, 0), tg); m.position.copy(p); m.userData.info = {n:c.n, t:c.t}; g.add(m); } setPart('cuff', g); } else setPart('cuff', null);
   if (v.probe > 0.01 && spec.probe) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.2, 1.6), dmat('probe')); b.position.copy(toV(spec.probe)).add(V(0, 0.6 + (1 - v.probe) * 3, -1)); g.add(b);
     const beam = new THREE.Mesh(new THREE.ConeGeometry(2.6, 6, 24, 1, true), new THREE.MeshBasicMaterial({color:0x6fd6ff, transparent:true, opacity:0.08 * v.probe, side:THREE.DoubleSide, depthWrite:false})); beam.position.copy(toV(spec.probe)).add(V(0, -3, -1)); g.add(beam); setPart('probe', g); } else setPart('probe', null);
@@ -193,12 +214,15 @@ function project(v) { const p = v.clone().project(R3.camera); return [(p.x + 1) 
 function drawLabels() {
   const el = R3.labEl, hl = st?.step?.hl; if (!el) return;
   if (el.dataset.k !== st.k + R3.labels.length) { el.dataset.k = st.k + R3.labels.length; el.innerHTML = R3.labels.map(([t]) => `<div class="cl">${esc(t)}</div>`).join(''); }
-  const used = [];
-  R3.labels.forEach(([t, p], i) => { const d = el.children[i]; if (!d) return; const [x, y, ok] = project(p); const on = hl && hl.includes(t);
-    d.classList.toggle('hl', !!on); const w = Math.min(R3.w * 0.5, t.length * 6.4 + 14);
-    let lx = Math.max(w / 2 + 2, Math.min(R3.w - w / 2 - 2, x + w / 2 + 6)), ly = y;
-    if (!ok || x < -20 || x > R3.w + 20 || y < 8 || y > R3.h - 8 || used.some(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 && Math.abs(r[1] - ly) < 17)) { d.style.display = 'none'; return; }
-    used.push([lx, ly, w]); d.style.display = ''; d.style.left = lx + 'px'; d.style.top = ly + 'px'; });
+  const used = [], ord = R3.labels.map((_, i) => i), isOn = i => !!(hl && hl.includes(R3.labels[i][0]));
+  ord.sort((a, b) => isOn(b) - isOn(a) || a - b);   // highlighted labels get first pick of the space
+  const clash = (lx, ly, w) => used.some(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 + 2 && Math.abs(r[1] - ly) < 17);
+  for (const i of ord) { const [t, p, , alt] = R3.labels[i], d = el.children[i]; if (!d) continue; const on = isOn(i);
+    d.classList.toggle('hl', on); const w = Math.min(R3.w * 0.5, t.length * 6.4 + 14); let pos = null;
+    for (const [q, side] of [[p, 1], ...(alt ? [[alt, -1]] : [])]) { const [x, y, ok] = project(q); if (!ok || x < -20 || x > R3.w + 20 || y < 8 || y > R3.h - 8) continue;
+      const lx = Math.max(w / 2 + 2, Math.min(R3.w - w / 2 - 2, x + side * (w / 2 + 6))); if (!clash(lx, y, w)) { pos = [lx, y]; break; } }
+    if (!pos) { d.style.display = 'none'; continue; }
+    used.push([pos[0], pos[1], w]); d.style.display = ''; d.style.left = pos[0] + 'px'; d.style.top = pos[1] + 'px'; }
 }
 function pick(e) {
   const r = R3.canvas.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
@@ -209,7 +233,7 @@ function pick(e) {
 }
 function flashLayer(i) { const m = R3.layers[i]?.m; if (!m) return; const mats = Array.isArray(m.material) ? m.material : [m.material]; mats.forEach(x => x.emissive?.setRGB(0.25, 0.25, 0.1)); setTimeout(() => mats.forEach(x => x.emissive?.setRGB(0, 0, 0)), 900); }
 
-const DEF = {needle:0, flash:0, wire:0, dil:0, cath:0, cath2:0, bal:0, cuff:0, flow:0, probe:0, fill:0, scope:0};
+const DEF = {needle:0, flash:0, wire:0, dil:0, cath:0, cath2:0, bal:0, bal2:0, cuff:0, flow:0, probe:0, fill:0, scope:0, x1:0, x2:0, x3:0};
 function stateAt(spec, i) { const v = {...DEF}; for (let j = 0; j <= i; j++) Object.assign(v, spec.steps[j].s || {}); return v; }
 function go(i) {
   const spec = st.spec; i = Math.max(0, Math.min(spec.steps.length - 1, i));
@@ -235,7 +259,7 @@ function loop(now) {
   st.raf = requestAnimationFrame(loop);
 }
 const SIM = document.querySelector('script[src*="cutaway.js"]')?.dataset.sim || '';
-const sceneFor = k => { if (!k) return null; const m = MAP[SIM] || {}; for (const c of [k, String(k).split(':')[0], String(k).replace(/\d+$/, ''), String(k).split(':')[0].replace(/\d+$/, '')]) if (m[c]) return m[c]; return null; };
+const sceneFor = k => { if (!k) return null; const m = MAP[SIM] || {}; if (CUT[k] && Object.values(m).includes(k)) return k; for (const c of [k, String(k).split(':')[0], String(k).replace(/\d+$/, ''), String(k).split(':')[0].replace(/\d+$/, '')]) if (m[c]) return m[c]; return null; };
 export const hasCut = k => !!sceneFor(k);
 function popup(id, title) {
   let p = document.getElementById(id);
@@ -254,16 +278,15 @@ function popup(id, title) {
   if (!p.dataset.moved) { const w = Math.min(640, innerWidth - 16); p.style.width = w + 'px'; p.style.left = Math.max(8, (innerWidth - w) / 2) + 'px'; }
   return p.querySelector('.cpb');
 }
-export function openCut(key) {
-  const k = sceneFor(key), spec = CUT[k]; if (!spec) return;
+function cutCss() {
   if (!document.getElementById('cutcss')) { const c = document.createElement('style'); c.id = 'cutcss'; c.textContent = `
-#popK.cutpop{position:fixed;top:12px;z-index:9000;display:none;flex-direction:column;background:#0e171f;border:1px solid #2c4452;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:#dfeaf2;font:14px/1.4 system-ui,sans-serif;resize:both;overflow:hidden;min-width:280px;min-height:120px;max-width:calc(100vw - 8px)}
-#popK.on{display:flex}#popK.min .cpb{display:none}#popK.min{height:auto!important;resize:none}
-#popK .cph{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:move;border-bottom:1px solid #22343f;touch-action:none;user-select:none}
-#popK .cpt{flex:1;font-weight:700;font-size:14px}#popK .cph button{background:#16242e;color:#dfeaf2;border:1px solid #2c4452;border-radius:7px;width:30px;height:28px;cursor:pointer;font-size:16px}
-#popK .cpb{overflow:auto;padding:8px 10px 12px;flex:1}
-#popK .btn{font:600 12.5px system-ui;color:#dfeaf2;background:#16242e;border:1px solid #2c4452;border-radius:8px;padding:5px 9px;cursor:pointer}#popK .btn.go{background:#1d4a5a;border-color:#4fb6d8}#popK .btn[aria-pressed=true]{background:#1d4a5a;border-color:#ffd166}
-#popK .bar{display:flex}#popK .small{font-size:12.5px;color:#9fb3c2}#popK details.grp{margin:6px 0;border:1px solid #22343f;border-radius:8px;padding:4px 8px}#popK summary{cursor:pointer;font-weight:600}
+#popCut.cutpop{position:fixed;top:12px;z-index:9000;display:none;flex-direction:column;background:#0e171f;border:1px solid #2c4452;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:#dfeaf2;font:14px/1.4 system-ui,sans-serif;resize:both;overflow:hidden;min-width:280px;min-height:120px;max-width:calc(100vw - 8px)}
+#popCut.on{display:flex}#popCut.min .cpb{display:none}#popCut.min{height:auto!important;resize:none}
+#popCut .cph{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:move;border-bottom:1px solid #22343f;touch-action:none;user-select:none}
+#popCut .cpt{flex:1;font-weight:700;font-size:14px}#popCut .cph button{background:#16242e;color:#dfeaf2;border:1px solid #2c4452;border-radius:7px;width:30px;height:28px;cursor:pointer;font-size:16px}
+#popCut .cpb{overflow:auto;padding:8px 10px 12px;flex:1}
+#popCut .btn{font:600 12.5px system-ui;color:#dfeaf2;background:#16242e;border:1px solid #2c4452;border-radius:8px;padding:5px 9px;cursor:pointer}#popCut .btn.go{background:#1d4a5a;border-color:#4fb6d8}#popCut .btn[aria-pressed=true]{background:#1d4a5a;border-color:#ffd166}
+#popCut .bar{display:flex}#popCut .small{font-size:12.5px;color:#9fb3c2}#popCut details.grp{margin:6px 0;border:1px solid #22343f;border-radius:8px;padding:4px 8px}#popCut summary{cursor:pointer;font-weight:600}
 .cutwrap{position:relative;aspect-ratio:4/3;max-height:58vh;border-radius:10px;overflow:hidden;background:#0b1218;touch-action:none}
 .cutwrap canvas{width:100%;height:100%;display:block}
 .cutlab{position:absolute;inset:0;pointer-events:none}
@@ -276,10 +299,15 @@ export function openCut(key) {
 #cutinfo{margin:8px 0;padding:6px 8px;border:1px dashed #2c4452;border-radius:8px}
 .cutmore{font-size:13.5px;line-height:1.45}.cutmore ul,.cutmore ol{padding-left:18px;margin:4px 0}
 @media (max-width:700px){.cutwrap{aspect-ratio:1/1}.cutlab .cl{font-size:10.5px}}`; document.head.appendChild(c); }
-  const host = popup('popK', '🔍 Insertion cutaway: ' + spec.n), pop = host.closest('.cutpop');
+}
+export async function openCut(key) {
+  const k = sceneFor(key), spec = CUT[k]; if (!spec) return;
+  await libs();
+  cutCss();
+  const host = popup('popCut', '🔍 Insertion cutaway: ' + spec.n), pop = host.closest('.cutpop');
   if (!pop.dataset.moved) { pop.style.maxHeight = (innerHeight - (innerWidth > 640 ? 24 : 16)) + 'px'; pop.style.height = pop.style.maxHeight; pop.style.top = (innerWidth > 640 ? 12 : 8) + 'px'; }
   host.innerHTML = `<div class="cutwrap"><canvas></canvas><div class="cutlab"></div><div class="cuthint small">Drag to turn · pinch or scroll to zoom · tap a layer</div></div>
-    <div class="bar cutnav"><button class="btn sm" data-c="prev">◀ Back</button><span id="cutn" class="small"></span><button class="btn sm go" data-c="next">Next ▶</button><button class="btn sm" data-c="play" aria-pressed="false">⏯ Play all</button><button class="btn sm" data-c="slow" aria-pressed="false">🐢 Slow</button><button class="btn sm" data-c="home">⟲ View</button></div>
+    <div class="bar cutnav"><button class="btn sm" data-c="prev">◀ Back</button><span id="cutn" class="small"></span><button class="btn sm go" data-c="next">Next ▶</button><button class="btn sm" data-c="play" aria-pressed="false">⏯ Play all</button><button class="btn sm" data-c="slow" aria-pressed="false">🐢 Slow</button><button class="btn sm" data-c="home">⟲ View</button><button class="btn sm" data-c="all">☰ All cutaways</button></div>
     <div id="cutdots">${spec.steps.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
     <h3 id="cutt"></h3><div id="cutx"></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
     ${(spec.more || []).map(([h, t]) => `<details class="grp"><summary>${esc(h)}</summary><div class="cutmore">${t.split('\n').map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`)}</div></details>`).join('')}
@@ -290,6 +318,7 @@ export function openCut(key) {
   host.querySelector('.cutnav').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const a = b.dataset.c;
     if (a === 'prev') go(st.i - 1); else if (a === 'next') go(st.i + 1);
     else if (a === 'play') { st.play = !st.play; b.setAttribute('aria-pressed', st.play); if (st.play && st.i === st.spec.steps.length - 1) { st.cur = null; go(0); } }
+    else if (a === 'all') { st.play = false; openList(); }
     else if (a === 'slow') { st.slow = !st.slow; b.setAttribute('aria-pressed', st.slow); }
     else if (a === 'home') { st.camFrom = {p:R3.camera.position.clone(), t:R3.controls.target.clone()}; st.camTo = {p:V(...R3.home.pos), t:V(...R3.home.at)}; st.t0 = performance.now(); } };
   host.querySelector('#cutdots').onclick = e => { const d = e.target.closest('[data-i]'); if (d) go(+d.dataset.i); };
@@ -297,4 +326,47 @@ export function openCut(key) {
 
 }
 
-window.__cut = {has:hasCut, open:openCut, sim:SIM};
+// ---------- list of this sim's cutaways, study-dock button, chips on the sim's own cards, ?cut= ----------
+const sceneList = () => [...new Set(Object.values(MAP[SIM] || {}))].filter(k => CUT[k]);
+export function openList() {
+  const ks = sceneList(); if (!ks.length) return;
+  cutCss(); if (st) { cancelAnimationFrame(st.raf); st = null; }
+  const host = popup('popCut', '🔍 Insertion cutaways'), pop = host.closest('.cutpop');
+  if (!pop.dataset.moved) { pop.style.height = ''; pop.style.maxHeight = (innerHeight - 16) + 'px'; }
+  host.innerHTML = `<p class="small" style="margin:2px 0 8px">A block of tissue cut open where the device goes in. Step through the insertion layer by layer, watch it work, tap any layer to read about it.</p>
+    <div class="cutlist">${ks.map(k => `<button data-k="${esc(k)}"><b>${esc(CUT[k].n)}</b><small>${esc(CUT[k].sum || CUT[k].steps[0].t)}</small></button>`).join('')}</div>`;
+  host.querySelector('.cutlist').onclick = e => { const b = e.target.closest('[data-k]'); if (b) openCut(b.dataset.k); };
+}
+const KWS = (KW[SIM] || []).map(([re, k]) => [re, k]).filter(([, k]) => CUT[k]);
+const kwScene = t => { for (const [re, k] of KWS) if (re.test(t)) return k; return null; };
+function floating(el) { for (let p = el; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === 'fixed' || ps === 'absolute') return true; } return false; }
+const HEADS = 'h2,h3,h4,.title,.ttl,.hd b,.dh b,.card-title,b.name,strong.name,.et,[class$="title"],[class*="-title"],[class$="ttl"]';
+function tick() {
+  if (!sceneList().length) return;
+  for (const row of document.querySelectorAll('.sdock,.studyrow')) {
+    if (row.querySelector('.cutdock')) continue;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cutdock'; b.textContent = '🔍 Insertion cutaways';
+    b.title = 'Devices and procedures cut open layer by layer: where the needle, catheter or pin goes and what it passes through';
+    b.onclick = () => openList(); row.appendChild(b);
+  }
+  if (!KWS.length) return;
+  for (const h of document.querySelectorAll(HEADS)) {
+    if (h.closest('#popCut,#cvpan,#oppanel,#exam-x,#expanel,.sdock,.studyrow,select,button') || !h.offsetParent) continue;
+    const tx = h.textContent.trim(); if (h.dataset.cut === tx) continue; h.dataset.cut = tx;
+    const par = h.parentElement, ps = par && getComputedStyle(par), row = ps && /flex/.test(ps.display) && !/column/.test(ps.flexDirection) && par.children.length > 1;
+    const host = row ? par : h; let nx = host.nextElementSibling; while (nx && nx.classList.contains('cvchip') && !nx.classList.contains('cutchip')) nx = nx.nextElementSibling;
+    if (nx && nx.classList.contains('cutchip')) nx.remove();
+    if (!tx || tx.length > 140 || !floating(h)) continue;
+    const k = kwScene(tx); if (!k) continue;
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'cvchip cutchip'; c.textContent = '🔍 Insertion cutaway'; c.title = CUT[k].n;
+    c.onclick = e => { e.stopPropagation(); openCut(k); }; host.insertAdjacentElement('afterend', c);
+  }
+}
+{ const c = document.createElement('style'); c.textContent = `.sdock button.cutdock,.studyrow button.cutdock{border-color:#c9a2ff}.sdock button.cutdock:hover,.studyrow button.cutdock:hover{background:#2a1d3d}
+button.cutchip{display:inline-block;margin:4px 4px 4px 0;font:600 12.5px system-ui,sans-serif;color:#eadcff;background:#221836;border:1px solid #9a7ad8;border-radius:999px;padding:4px 10px;cursor:pointer}
+#popCut .cutlist{display:flex;flex-direction:column;gap:6px}#popCut .cutlist button{text-align:left;background:#13212b;color:#dfe9ef;border:1px solid #2c4452;border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit}
+#popCut .cutlist button:hover{border-color:#c9a2ff;background:#1b2636}#popCut .cutlist small{display:block;color:#9fb3c2;font-size:12.5px;margin-top:2px}`; document.head.appendChild(c); }
+setInterval(() => { try { tick(); } catch (e) {} }, 1200);
+{ const q = new URLSearchParams(location.search).get('cut'); if (q) setTimeout(() => (q === 'list' ? openList() : openCut(q)), 1500); }
+
+window.__cut = {has:hasCut, open:openCut, list:openList, sim:SIM, scenes:sceneList};

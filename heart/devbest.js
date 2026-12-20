@@ -3,8 +3,8 @@
 // chest tubes, sternum for wires and drains, the aorta for IABP and ECMO, the subclavian vein for pacemaker leads), a
 // see-through rib cage is drawn round the chest devices, short labels mark the entry, route and tip, and beads move
 // along cannulas and drains to show which way blood or fluid runs.
-import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=62';
-import {OV} from './extras.js?v=61';
+import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=161';
+import {OV} from './extras.js?v=161';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => S.lmk?.[k] ? V(...S.lmk[k]) : V();
 const OVK = {impella:'imp'}; const obj = k => { const o = OV[OVK[k] || k]; return o?.isObject3D ? o : o?.g?.isObject3D ? o.g : null; };

@@ -1,6 +1,7 @@
 // Short clinical and anatomical pearls shown in the info box when a structure is selected.
 // Keys are nerve keys without the _R/_L suffix (numbers and level suffixes are stripped when looking up),
 // cranial nerves as cn1..cn12, and _group defaults.
+import {TID3} from './tidbits3.js?v=63';
 export const TID = {
   // ----- defaults -----
   _root:'Dorsal roots are purely sensory and ventral roots purely motor (Bell-Magendie law). Root pain is sharp, shooting and follows a dermatome; a reflex drop points to the level faster than sensation does.',
@@ -220,3 +221,4 @@ export const TID = {
   n_coc:'The coccygeal plexus is formed by S4, S5 and the coccygeal nerves and gives the anococcygeal nerves to the skin over the coccyx.',
   n_anoc:'The anococcygeal nerves supply the skin between the anus and the coccyx. Coccydynia (tailbone pain after a fall or childbirth) is felt here.',
 };
+Object.assign(TID, TID3);
