@@ -35,7 +35,7 @@
       raf = 0; if (!cur) return;
       const W = lab.clientWidth, H = lab.clientHeight, used = [];
       if (!cur.show) { lab.innerHTML = ''; lab.dataset.k = ''; raf = requestAnimationFrame(draw); return; }
-      if (lab.dataset.k !== cur.key) { lab.dataset.k = cur.key; lab.innerHTML = cur.labels.map(([t]) => `<div class="dd"></div><div class="dl">${esc(t)}</div>`).join(''); }
+      if (lab.dataset.k !== cur.key || lab.childElementCount !== cur.labels.length * 2) { lab.dataset.k = cur.key; lab.innerHTML = cur.labels.map(([t]) => `<div class="dd"></div><div class="dl">${esc(t)}</div>`).join(''); }
       const kids = lab.children, bot = H - (cap.offsetHeight || 50) - 10;
       cur.labels.forEach(([t, p], i) => {
         const dd = kids[i * 2], dl = kids[i * 2 + 1]; if (!dd) return;
