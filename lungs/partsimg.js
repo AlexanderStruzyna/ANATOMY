@@ -11,13 +11,25 @@ window.PARTS_IMG = {
 "lung-defences-and-non-breathing-functions-airway-immunity.jpg",
 "Myszor IT and Gudmundsson GH, CC BY 4.0",
 "https://commons.wikimedia.org/wiki/File:Innate_immunity_components_of_the_human_respiratory_epithelium_in_the_distal_part_of_the_respiratory_tract.jpg",
-"Airway immunity"
+""
+],
+"lung-volumes-and-capacities-tidal-volume": [
+"lung-volumes-and-capacities-tidal-volume.jpg",
+"Wikimedia Commons contributor, Public domain",
+"https://commons.wikimedia.org/wiki/File:Tidal_Volume.png",
+"Tidal volume"
 ],
 "mediastinum-superior-mediastinum": [
 "mediastinum-superior-mediastinum.jpg",
 "Wikimedia Commons contributor, Public domain",
 "https://commons.wikimedia.org/wiki/File:Mediastinum.png",
 "Superior mediastinum"
+],
+"mediastinum-thoracic-duct": [
+"mediastinum-thoracic-duct.jpg",
+"University of Liverpool Faculty of Health and Life Sciences, CC BY-SA 2.0",
+"https://commons.wikimedia.org/wiki/File:Lymphatic_vessels_and_thoracic_duct_(11290998975).jpg",
+"Thoracic duct"
 ],
 "trachea-and-bronchi-bronchioles": [
 "trachea-and-bronchi-bronchioles.jpg",

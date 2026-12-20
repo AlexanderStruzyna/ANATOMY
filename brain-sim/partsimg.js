@@ -37,11 +37,23 @@ window.PARTS_IMG = {
 "https://commons.wikimedia.org/wiki/File:Gray778_Trigeminal.png",
 "Trigeminal nerve (V)"
 ],
+"deep-grey-matter-amygdala": [
+"deep-grey-matter-amygdala.jpg",
+"Daniel Sabinasz, CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Amygdala_dorsal_slice.png",
+""
+],
 "deep-grey-matter-caudate-nucleus": [
 "deep-grey-matter-caudate-nucleus.jpg",
 "Woutergroen, Public domain",
 "https://commons.wikimedia.org/wiki/File:Caudate_nucleus.jpg",
-"Caudate nucleus"
+""
+],
+"neurons-synapses-and-transmitters-glutamate": [
+"neurons-synapses-and-transmitters-glutamate.jpg",
+"Maria Voigt and PDB-101, CC BY 4.0",
+"https://commons.wikimedia.org/wiki/File:Molecular_view_of_glutamatergic_synapse.jpg",
+"Glutamate"
 ],
 "neurons-synapses-and-transmitters-resting-membrane-potential": [
 "neurons-synapses-and-transmitters-resting-membrane-potential.jpg",

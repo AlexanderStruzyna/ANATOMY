@@ -13,6 +13,12 @@ window.PARTS_IMG = {
 "https://commons.wikimedia.org/wiki/File:2416_Three_Phases_Gastric_Secretion.jpg",
 "Phases of secretion"
 ],
+"gut-motility-defecation-reflex": [
+"gut-motility-defecation-reflex.jpg",
+"Boumphreyfr, CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Defecation_reflex.png",
+"Defecation reflex"
+],
 "gut-motility-peristalsis": [
 "gut-motility-peristalsis.jpg",
 "Wikimedia Commons contributor, CC BY-SA 3.0",
@@ -39,6 +45,12 @@ window.PARTS_IMG = {
 "oral-cavity-and-tongue-pic-0.jpg",
 "File:NIH DOC 8 TongueDorsum.jpg"
 ],
+"oral-cavity-and-tongue-sublingual-gland": [
+"oral-cavity-and-tongue-sublingual-gland.jpg",
+"NIH NIAID, CC BY 4.0",
+"https://commons.wikimedia.org/wiki/File:Mouth_Sublingual_Gland_(NIH_BioArt_655).png",
+"Sublingual gland"
+],
 "oral-cavity-and-tongue-teeth": [
 "oral-cavity-and-tongue-teeth.jpg",
 "Mohamed A.M. Ahmed, CC BY-SA 4.0",
@@ -56,6 +68,12 @@ window.PARTS_IMG = {
 "Cerevisae, CC BY-SA 4.0",
 "https://commons.wikimedia.org/wiki/File:Axial_section_of_the_epigastric_region_showing_pancreas,_splenic_vein,_IVC,_aorta.jpg",
 "Splenic artery and vein"
+],
+"small-intestine-goblet-cells": [
+"small-intestine-goblet-cells.jpg",
+"Laboratoires Servier, CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Goblet_cells_in_simple_columnar_epithelium_--_Smart-Servier.jpg",
+"Goblet cells"
 ],
 "spleen-white-pulp": [
 "spleen-white-pulp.jpg",

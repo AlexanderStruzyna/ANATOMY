@@ -7,6 +7,36 @@ window.PARTS_IMG = {
 "https://commons.wikimedia.org/wiki/File:Systolevs_Diastole.png",
 "Atrial systole"
 ],
+"cardiac-cycle-jugular-venous-pressure": [
+"cardiac-cycle-jugular-venous-pressure.jpg",
+"James Heilman, MD, CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Elevated_Jugular_Venous_Pressure.jpg",
+"Jugular venous pressure"
+],
+"cardiac-output-and-its-determinants-contractility-inotropy": [
+"cardiac-output-and-its-determinants-contractility-inotropy.jpg",
+"Bbosramek, CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Volume_and_inotropy_control_of_contractility..png",
+"Contractility (inotropy)"
+],
+"cardiac-output-and-its-determinants-heart-rate": [
+"cardiac-output-and-its-determinants-heart-rate.jpg",
+"George Billman, Attribution",
+"https://commons.wikimedia.org/wiki/File:Heart_rate_variability_ECG.jpg",
+"Heart rate"
+],
+"cardiac-output-and-its-determinants-mean-arterial-pressure": [
+"cardiac-output-and-its-determinants-mean-arterial-pressure.jpg",
+"Adh30, CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Mean_arterial_pressure.png",
+"Mean arterial pressure"
+],
+"cardiac-output-and-its-determinants-pressure-volume-loop": [
+"cardiac-output-and-its-determinants-pressure-volume-loop.jpg",
+"Andyhenton83, CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Cardiac_Pressure_Volume_Loop.jpg",
+"Pressure-volume loop"
+],
 "chambers-pulmonary-vein-openings": [
 "chambers-pulmonary-vein-openings.jpg",
 "xranatomy.com, CC BY-SA 4.0",
