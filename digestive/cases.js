@@ -1,5 +1,6 @@
-import {MORE} from './cases2.js?v=43';
-import {MORE3} from './cases3.js?v=43';
+import {MORE} from './cases2.js?v=61';
+import {MORE3} from './cases3.js?v=61';
+import {MORE4} from './cases4.js?v=61';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;
 // org = liver/pancreas/gallbladder/spleen look; les = lesions; asc = ascites 0..1; jaund = jaundice 0..1; dev = devices),
@@ -414,6 +415,6 @@ export const CASES = [
     mgmt:['Give thiamine before and during feeding', 'Slow feeds to 10 to 20 kcal/kg/day and increase over 4 to 7 days', 'Replace phosphate, potassium and magnesium (IV if severe)'],
     pearl:'At-risk: BMI under 16, little intake for 10 days, weight loss over 15%, low K, PO4 or Mg before feeding, alcohol, chemotherapy, anorexia.',
     tx:{steps:[['thiamine'], ['lyte'], ['slowfeed']], harm:{feednow:'Full calories worsen the shift of phosphate into cells.', dextrose:'Glucose without thiamine can precipitate Wernicke encephalopathy and worsens refeeding.'}}},
-];CASES.push(...MORE, ...MORE3);
+];CASES.push(...MORE, ...MORE3, ...MORE4);
 
 export const caseById = id => CASES.find(c => c.id === id);

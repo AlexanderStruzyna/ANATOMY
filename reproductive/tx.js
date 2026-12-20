@@ -1,7 +1,8 @@
 // Treatment catalogue for the cases and the Treat game. cat = group shown in the Treat panel (all searchable).
 // why = teaching point shown as a hint and in the debrief. Cases decide which are right, in what order, and which harm.
-import {TX3} from './cases3.js?v=41';
-import {TX4} from './cases4.js?v=41';
+import {TX3} from './cases3.js?v=61';
+import {TX4} from './cases4.js?v=61';
+import {TX5} from './cases5.js?v=61';
 export const TX = {
   // ---------- assess ----------
   abc:{n:'ABCs, O2, 2 large-bore IVs, monitor', cat:'Assess', why:'Airway, breathing, two 16–18G IVs and continuous monitoring come first in any unstable patient.'},
@@ -146,5 +147,5 @@ export const TX = {
   breastsurg:{n:'Breast surgery (breast-conserving with radiotherapy, or mastectomy)', cat:'Procedures', why:'Removes the tumour with clear margins; sentinel node biopsy stages the axilla for invasive cancer.'},
   wait:{n:'Watch and wait / discharge', cat:'Assess', why:'Reassurance is right only when serious causes are excluded.'},
 };
-Object.assign(TX, TX3, TX4);
+Object.assign(TX, TX3, TX4, TX5);
 export const TX_CATS = ['Assess', 'Resuscitation', 'Uterotonics and obstetric drugs', 'Antibiotics', 'Medicines', 'Procedures'];
