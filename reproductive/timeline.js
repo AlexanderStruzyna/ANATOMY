@@ -178,7 +178,8 @@ function go(i) {
   // grow or shrink the findings smoothly from where the last step left them
   FX.easeOverlays(prevI < 0 ? 0 : lastK, k); lastK = k;
   UI.setLabels?.(c.hl || []);
-  UI.vit = {...NORMAL, ...(s.v || c.v)}; UI.vitNow = null;
+  // treatment stages with no vitals written move the monitor toward the case's recovery values as the findings settle
+  UI.vit = {...NORMAL, ...(s.v || (s.br === 't' ? mid(c.v, {...NORMAL, ...(c.g2 || {})}, Math.min(1, Math.max(0.25, 1 - k))) : c.v))}; UI.vitNow = null;
   UI.fhr = s.fhr !== undefined ? s.fhr : (C.pregInfo() && S.preg && !S.preg.pp && S.preg.week >= 24 ? (k >= 0.9 ? c.fhr || 'normal' : 'normal') : null);
   if (s.cam === 'case') UI.caseView?.(c); else if (s.cam) C.view(s.cam);
   FX.play(s.fx || autoFx(s, c));
