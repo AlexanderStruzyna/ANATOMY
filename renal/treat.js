@@ -1,11 +1,11 @@
 // Treat tab: pick a patient and a level, then manage them while the physiology runs. Every treatment is searchable.
 // Easy: the next right step glows and the patient does not deteriorate. Medium: no glow (💡 Hint costs a little) and
 // the patient slowly worsens. Extreme: faster time, faster decline, surprise complications, bigger penalties.
-import * as C from './core.js?v=42';
-import {TX, TX_CATS} from './tx.js?v=42';
-import {CASES, GROUPS, caseById} from './cases.js?v=42';
-import {P, step, ECG} from './phys.js?v=42';
-import {setNephState} from './nephron.js?v=42';
+import * as C from './core.js?v=43';
+import {TX, TX_CATS} from './tx.js?v=43';
+import {CASES, GROUPS, caseById} from './cases.js?v=43';
+import {P, step, ECG} from './phys.js?v=43';
+import {setNephState} from './nephron.js?v=43';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -34,7 +34,7 @@ export function initTreat(UI) {
       <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
       <button class="btn go" id="tstart">Start</button><div id="tgame"></div>`;
     if (preset) $('#tcase').value = preset; else if (UI.caseId && caseById(UI.caseId)?.tx) $('#tcase').value = UI.caseId;
-    $('#tcs').oninput = e => { const q = e.target.value.toLowerCase(); const hit = cs.find(c => (c.n + ' ' + c.sum).toLowerCase().includes(q)); if (hit) $('#tcase').value = hit.id; for (const o of $('#tcase').options) o.hidden = q && !(caseById(o.value).n + ' ' + caseById(o.value).sum).toLowerCase().includes(q); };
+    $('#tcs').oninput = e => { const q = e.target.value.toLowerCase(); const hit = q.trim() ? SMARTFIND.rank(q, cs, c => c.sum + ' ' + c.g, c => c.n)[0] : null; if (hit) $('#tcase').value = hit.id; for (const o of $('#tcase').options) o.hidden = q && !SMARTFIND.test(q, caseById(o.value).n + ' ' + caseById(o.value).sum); };
     host.querySelectorAll('#tlvl .btn').forEach(b => b.onclick = () => host.querySelectorAll('#tlvl .btn').forEach(x => x.setAttribute('aria-pressed', x === b)));
     $('#tstart').onclick = () => start($('#tcase').value, host.querySelector('#tlvl [aria-pressed=true]').dataset.l);
     if (preset) start(preset, 'medium');
@@ -64,7 +64,7 @@ export function initTreat(UI) {
   function list(target) {
     const el = target || $('#tlist'); if (!el) return;
     const ni = nextIdx(), nextSet = ni >= 0 ? new Set(G.c.tx.steps[ni]) : new Set();
-    const items = Object.entries(TX).filter(([k, t]) => (!G.cat || t.cat === G.cat) && (!G.q || (t.n + ' ' + t.why + ' ' + t.cat).toLowerCase().includes(G.q)));
+    const items = Object.entries(TX).filter(([k, t]) => (!G.cat || t.cat === G.cat) && (!G.q || SMARTFIND.test(G.q, t.n + ' ' + t.why + ' ' + t.cat)));
     el.innerHTML = items.map(([k, t]) => {
       const u = G.used.get(k); const cls = u === 'ok' ? 'done' : u === 'harm' ? 'harm' : (G.lvl === 'easy' || G.showHint) && nextSet.has(k) ? 'hint' : '';
       return `<button class="btn ${cls}" data-t="${k}">${esc(t.n)}<small>${esc(t.cat)}</small></button>`;

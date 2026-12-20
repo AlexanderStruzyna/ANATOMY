@@ -7,7 +7,7 @@ import {CASES, GROUPS, caseById} from './cases.js?v=41';
 import {EXAMS, REVIEW} from './exam.js?v=41';
 import {QB} from './qbank.js?v=41';
 import {IMG, IMGP} from './images.js?v=41';
-import {initTreat} from './treat.js?v=41';
+import {initTreat} from './treat.js?v=47';
 import {initLearn} from './learn.js?v=41';
 import * as PGX from './pregui.js?v=41';
 import './travel.js?v=18';
@@ -91,6 +91,7 @@ function card(p, point, obj, quiet) {
     ${I.clin && I.clin !== '—' ? `<div class="tb"><b>Clinical:</b> ${esc(I.clin)}</div>` : ''}${fig(im)}
     <div class="bar" style="margin-top:6px"><button class="btn sm" id="cbv">🎯 Best view</button><button class="btn sm" id="ciso">◎ On its own</button><button class="btn sm" id="chide">Hide this</button></div>`;
   const tgt = obj && (obj.userData.line ? (S.lineK[obj.userData.line]?.mesh || obj) : obj);
+  if (!tgt) for (const id of ['#cbv', '#ciso', '#chide']) eb.querySelector(id)?.remove();   // nothing to frame: no dead buttons
   const bv = eb.querySelector('#cbv'); if (bv && tgt) bv.onclick = () => bestView(tgt, point);
   const ib = eb.querySelector('#ciso'); if (ib && tgt) ib.onclick = () => { UI.focusObjs = [tgt]; UI.focusCtx = null; C.setIsoMode('hide'); C.setFocus([tgt]); bestView(tgt, point); syncTools(); };
   if (tgt) UI.lastObj = tgt;
@@ -192,7 +193,8 @@ function buildExplore() {
   for (const p of all) { const nm = (p.n || '').replace(/^(Left|Right) /, ''); const key = groupOf(p) + '|' + nm; if (seen.has(key) && p.c === 'bone') continue; seen.add(key); items.push(p); }
   const render = q => {
     q = (q || '').toLowerCase().trim(); const by = {};
-    for (const p of items) { const I = INFO[keyFor(p)]; const hay = (p.n + ' ' + (I?.t || '') + ' ' + (q.length > 3 ? (I?.d || '') : '')).toLowerCase(); if (q && !hay.includes(q)) continue; (by[groupOf(p)] ||= []).push(p); }
+    const SF = q && window.SMARTFIND ? SMARTFIND.rank(q, items, p => { const I = INFO[keyFor(p)]; return groupOf(p) + ' ' + (I?.t || '') + ' ' + (I?.d || ''); }, p => p.n) : null;
+    for (const p of SF || items) { const I = INFO[keyFor(p)]; const hay = (p.n + ' ' + (I?.t || '') + ' ' + (q.length > 3 ? (I?.d || '') : '')).toLowerCase(); if (q && !SF && !hay.includes(q)) continue; (by[groupOf(p)] ||= []).push(p); }
     const order = ['Female organs', 'Male organs', 'External genitalia', 'Breast', 'Ligaments', 'Arteries', 'Veins', 'Nerves', 'Ducts', 'Lymph nodes', 'Pelvic floor and perineum', 'Urinary tract', 'Large vessels', 'Bowel and abdomen', 'Abdominal wall', 'Chest muscles', 'Bones'];
     $('#slist').innerHTML = order.filter(g => by[g]).map(g => `<details class="grp" ${q || g.startsWith('Fem') || g.startsWith('Male') ? 'open' : ''}><summary>${g} (${by[g].length})</summary>${by[g].map(p => `<button class="btn" data-id="${esc(p.id || p.k)}">${esc(p.n)}</button>`).join('')}</details>`).join('') || '<p class="small">Nothing found.</p>';
     for (const b of $$('#slist .btn')) b.onclick = () => { const id = b.dataset.id; const p = S.byId[id] || S.lineK[id]; if (p.layer && !S.layer[p.layer]) { C.setLayer(p.layer, true); syncTools(); } UI.showPart(id); };
@@ -349,8 +351,8 @@ function buildCases() {
   host.innerHTML = `<h2>Cases</h2><p class="small">${CASES.length} patients. Pick one to see it on the model, the monitor and the story; then treat it.</p>
     <input type="search" id="cq" placeholder="Search cases" aria-label="Search cases"><div id="clist"></div><div id="caseBody"></div>`;
   const render = q => {
-    q = (q || '').toLowerCase();
-    $('#clist').innerHTML = GROUPS.map(g => { const cs = CASES.filter(c => c.g === g && (!q || (c.n + c.sum + c.story).toLowerCase().includes(q))); if (!cs.length) return '';
+    q = (q || '').toLowerCase().trim(); const SF = q && window.SMARTFIND ? SMARTFIND.rank(q, CASES, c => c.g + ' ' + c.sum + ' ' + c.story, c => c.n) : null;
+    $('#clist').innerHTML = (SF ? [...new Set(SF.map(c => c.g))] : GROUPS).map(g => { const cs = (SF || CASES).filter(c => c.g === g && (!q || SF || (c.n + c.sum + c.story).toLowerCase().includes(q))); if (!cs.length) return '';
       return `<details class="grp" ${q ? 'open' : ''}><summary>${g} (${cs.length})</summary><div class="list">${cs.map(c => `<button class="btn" data-c="${c.id}" aria-pressed="${UI.caseId === c.id}">${esc(c.n)}<small>${esc(c.sum)}</small></button>`).join('')}</div></details>`; }).join('');
     for (const b of $$('#clist .btn')) b.onclick = () => { loadCase(b.dataset.c); for (const x of $$('#clist .btn')) x.setAttribute('aria-pressed', x === b); $('#caseBody').scrollIntoView({behavior:'smooth', block:'start'}); };
   };

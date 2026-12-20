@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<link rel="preload" href="lungs.mpk?v=2" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js">
+<link rel="preload" href="lungs.mpk?v=5" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lung and ventilator simulator</title>
 <style>
@@ -176,7 +176,7 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
   #stage{height:min(58vh,520px)}.bar .lab{display:none}.tab{font-size:14px;padding:10px 8px}.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lbl{font-size:11.5px}
 }
-</style></head>
+</style><script src="smartfind.js?v=10"></script></head>
 <body>
 <header><h1>Lung and ventilator simulator</h1><p>Real 3D lungs for exam review and study. Teaching model, not for clinical decisions.</p></header>
 <div class="wrap">
@@ -229,18 +229,18 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
 <div class="pop" id="popH" style="width:min(420px,calc(100vw - 24px))"><div class="eh"><span class="grip">⠿</span><span class="et">Heart–lung</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popAl" style="width:min(460px,calc(100vw - 24px));max-height:min(86vh,760px)"><div class="eh"><span class="grip">⠿</span><span class="et">Alveoli</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popA" style="left:auto;right:16px"><div class="eh"><span class="grip">⠿</span><span class="et">Arterial blood gas</span><button class="emin" aria-label="Minimise">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script src="selglow.js?v=42"></script><script src="devview.js?v=42"></script>
-<script type="module" src="ui.js?v=42"></script>
-<script src="nav.js?v=42" defer></script>
-<script src="components.js?v=42" defer></script>
-<script src="deep.js?v=42" defer></script>
-<script src="partsimg.js?v=42" defer></script>
-<script src="partsreuse.js?v=42" defer></script>
-<script src="organparts.js?v=42" defer></script>
-<script src="qx.js?v=42" defer></script>
-<script src="exampics.js?v=42" defer></script>
-<script src="cellscn.js?v=42" defer></script><script src="cellview.js?v=42" defer></script>
-<script src="examx.js?v=42" data-sim="lungs" data-name="Lungs and ventilator" defer></script><script src="txfind.js?v=42" data-sel="#p-chal,#p-meds,#popX .eb" defer></script><script src="casefind.js?v=42" data-sel=".cpick" data-items=".cbtn" defer></script>
-<script src="viewfav.js?v=42" data-sim="lungs" defer></script>
-<script src="bodyctl.js?v=42" data-sim="lungs" defer></script>
+<script src="selglow.js?v=51"></script><script src="devview.js?v=45"></script>
+<script type="module" src="ui.js?v=45"></script>
+<script src="nav.js?v=45" defer></script>
+<script src="components.js?v=45" defer></script>
+<script src="deep.js?v=45" defer></script>
+<script src="partsimg.js?v=45" defer></script>
+<script src="partsreuse.js?v=45" defer></script>
+<script src="organparts.js?v=48" defer></script>
+<script src="qx.js?v=45" defer></script>
+<script src="exampics.js?v=45" defer></script>
+<script src="cellscn.js?v=45" defer></script><script src="cellview.js?v=45" defer></script>
+<script src="examx.js?v=45" data-sim="lungs" data-name="Lungs and ventilator" defer></script><script src="txfind.js?v=50" data-sel="#p-chal,#p-meds,#popX .eb" defer></script><script src="casefind.js?v=50" data-sel=".cpick" data-items=".cbtn" defer></script>
+<script src="viewfav.js?v=45" data-sim="lungs" defer></script>
+<script src="bodyctl.js?v=45" data-sim="lungs" defer></script>
 </body></html>

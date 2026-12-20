@@ -32,7 +32,11 @@ function row(){const t=$('#tour');if(!t||$('#bvrow'))return;const d=document.cre
  d.innerHTML='<button data-b="best">🎯 Best view</button><button data-b="in">🔍 Closer</button><button data-b="out">Wider</button><button data-b="cut">✂ Cut through it</button><button data-b="tap" aria-pressed="false">👆 Tap to hide</button><button data-b="all">↺ Show all</button>';
  const tb=t.querySelector('.tb');t.insertBefore(d,tb||null);
  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;
-  if(k==='best')note(focus());else if(k==='in')zoom(0.72);else if(k==='out')zoom(1.38);
+  if(k==='best'){if(!SC){note('Open a case first, then Best view shows its lesion.');return}
+   const a=sig();const t=focus();
+   // already there: a second press used to change nothing, so swing round to another side of the lesion
+   if(same(a,sig())){BV.side=-(BV.side||1);const f=FLY||{th1:ORB.th,ph1:ORB.ph,r1:ORB.r,t1:ORB.tg};fly(f.th1+BV.side*1.15,clamp(f.ph1,0.5,Math.PI-0.6),f.r1,f.t1.clone?f.t1.clone():f.t1);note('Already at the best view, so it turned to show the lesion from another side. '+t)}
+   else note(t)}else if(k==='in')zoom(0.72);else if(k==='out')zoom(1.38);
   else if(k==='cut'){const c=CUTS[BV.cut%3][0];BV.cut++;note(cutAt(c))}
   else if(k==='tap'){BV.tap=!BV.tap;b.setAttribute('aria-pressed',BV.tap);note(BV.tap?'Tap any structure on the model to hide it.':'')}
   else if(k==='all'){BV.tap=false;d.querySelector('[data-b=tap]').setAttribute('aria-pressed','false');showAll(false);const s=TOUR.steps[TOUR.i];try{s&&s.go&&s.go()}catch(er){}note('Everything is back.')}}}

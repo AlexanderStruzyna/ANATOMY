@@ -16,7 +16,7 @@ function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. s
   RGEO.set(key, s); return s;
 }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=42';
+import {OrbitControls} from './OrbitControls.js?v=43';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -190,7 +190,7 @@ const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.9
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=42').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=43').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -225,13 +225,13 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
+  const meta = await (await fetch('meta.json?v=3')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=42')).unpackMesh('gi.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=43')).unpackMesh('gi.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('gi.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    try { res = await fetch('gi.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2); const b64 = (await import('./gibin.js')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));

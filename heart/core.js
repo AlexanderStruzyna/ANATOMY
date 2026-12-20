@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=48';
+import {OrbitControls} from './OrbitControls.js?v=49';
 export {THREE};
 
 export const LAYERS = [
@@ -177,7 +177,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=48').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=49').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -191,7 +191,7 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=3').then(r => r.json())]);
   S.lmk = lmk;
   for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc','aR','nR','aL','nL']) U[k].value.copy(V3(lmk[k]));
   U.nR.value.normalize(); U.nL.value.normalize(); U.pvC.value.copy(V3(lmk.PV)); U.pvN.value.copy(V3(lmk.PV).sub(V3(lmk.cRV)).normalize());
@@ -220,10 +220,10 @@ export async function init(stage, onProgress) {
 
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=48')).unpackMesh('heart.mpk?v=2', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=49')).unpackMesh('heart.mpk?v=3', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
-    const res = await fetch('heart.bin?v=2');
+    const res = await fetch('heart.bin?v=3');
     const ct = res.headers.get('content-type') || '';
     if (res.ok && !/html|json|text/.test(ct)) {
       const buf = await readAll(res, onProgress, expect);
@@ -232,7 +232,7 @@ async function fetchBin(onProgress, expect) {
   } catch (e) { /* fall through */ }
   // 2) packed copy (gzip + base64) for hosts that cannot serve .bin files, such as Claude artifacts
   onProgress(0.25);
-  const b64 = (await import('./heartbin.js?v=33')).default; onProgress(0.5);
+  const b64 = (await import('./heartbin.js?v=34')).default; onProgress(0.5);
   const bin = atob(b64), raw = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
   if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');

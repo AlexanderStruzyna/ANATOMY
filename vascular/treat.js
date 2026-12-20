@@ -1,10 +1,10 @@
 // Treat tab: pick a case and a level, then manage the patient while the circulation responds.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=45';
-import {TX, TX_CATS} from './tx.js?v=45';
-import {CASES, caseById} from './cases.js?v=45';
-import {DEV} from './devices.js?v=45';
+import * as C from './core.js?v=46';
+import {TX, TX_CATS} from './tx.js?v=46';
+import {CASES, caseById} from './cases.js?v=46';
+import {DEV} from './devices.js?v=46';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -143,7 +143,7 @@ export function initTreat(UI) {
     const tb = $('#tbtns'), c = G.c; tb.innerHTML = '';
     const words = norm(G.q).split(' ').filter(Boolean).map(w => [w, ...(ALIAS[w] || '').split(' ').filter(Boolean)]);
     const match = k => { const t = norm(`${TX[k].n} ${TX[k].cat} ${TX[k].why || ''} ${k}`); return words.every(alts => alts.some(a => t.includes(a))); };
-    const keys = words.length ? Object.keys(TX).filter(match).sort((a, b) => G.offer.has(b) - G.offer.has(a)) : [...G.offer];
+    const keys = words.length ? (window.SMARTFIND ? SMARTFIND.rank(G.q, Object.keys(TX), k => `${TX[k].cat} ${TX[k].why || ''} ${k}`, k => TX[k].n) : Object.keys(TX).filter(match)).sort((a, b) => G.offer.has(b) - G.offer.has(a)) : [...G.offer];
     let n = 0;
     for (const cat of TX_CATS) {
       const ks = keys.filter(k => TX[k]?.cat === cat); if (!ks.length) continue;

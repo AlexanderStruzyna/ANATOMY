@@ -2,11 +2,11 @@
 // (not a jump to the middle), the slider scrubs anywhere along it, Ride follows a drop of filtrate the whole way.
 // The guide card at each stop gives the zone, tubular fluid osmolality, how much is reclaimed by then, the drugs and
 // hormones that act there, the disease there, and a button down to the cell close-up (cell.js).
-import * as C from './core.js?v=42';
-import {N} from './nephron.js?v=42';
-import {DRUG, DRUGS} from './drugs.js?v=42';
-import {openCell, CELLS} from './cell.js?v=42';
-import {startDrugFx, stopDrugFx, setPhase, STEPS as FXSTEPS} from './drugfx.js?v=42';
+import * as C from './core.js?v=43';
+import {N} from './nephron.js?v=43';
+import {DRUG, DRUGS} from './drugs.js?v=43';
+import {openCell, CELLS} from './cell.js?v=43';
+import {startDrugFx, stopDrugFx, setPhase, STEPS as FXSTEPS} from './drugfx.js?v=43';
 const {S, THREE} = C;
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -237,7 +237,7 @@ export function drugList() {
   const order = STOPS.map(s => s.n.split(' (')[0]);
   eb.innerHTML = `<input type="search" id="dgq" placeholder="Search a drug (e.g. furosemide, lithium, NSAID)" style="width:100%;min-height:40px;margin:2px 0 8px;background:#18212b;border:1px solid #24303c;border-radius:9px;padding:6px 10px">
     <div id="dgl">${Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(g => `<h3 style="margin:8px 0 4px;font-size:13.5px;color:#9fe6f4">${esc(g)}</h3><div class="list">${groups[g].map(d => `<button class="btn" data-drug="${d.id}" data-q="${esc((d.n + ' ' + d.cls).toLowerCase())}">${esc(d.n)}<small>${esc(d.cls)}</small></button>`).join('')}</div>`).join('')}</div>`;
-  eb.querySelector('#dgq').oninput = e => { const q = e.target.value.toLowerCase().trim(); eb.querySelectorAll('[data-drug]').forEach(b => b.style.display = !q || b.dataset.q.includes(q) ? '' : 'none'); };
+  eb.querySelector('#dgq').oninput = e => { const q = e.target.value.toLowerCase().trim(); eb.querySelectorAll('[data-drug]').forEach(b => b.style.display = !q || SMARTFIND.test(q, b.dataset.q) ? '' : 'none'); };
   eb.querySelectorAll('[data-drug]').forEach(b => b.onclick = () => { const d = DRUG[b.dataset.drug]; drugCard(d.id); const st = STOP[d.stop]; if (st) { stopRide(); goStop(STOPS.indexOf(st), {open:false}); glow(st); } });
 }
 // a tap on a tubule: travel to the nearest point on the path rather than the middle of the segment

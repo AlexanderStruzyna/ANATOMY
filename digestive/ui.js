@@ -1,17 +1,17 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=42';
+import * as C from './core.js?v=45';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO} from './parts.js?v=42';
-import {CASES, GROUPS, caseById} from './cases.js?v=42';
-import {TX, DEV} from './tx.js?v=42';
-import {IMG} from './images.js?v=42';
-import {initDevBest} from './devbest.js?v=42';
-import {initTreat} from './treat.js?v=42';
-import {initQuiz} from './quiz.js?v=42';
-import {DEPTH} from './casedepth.js?v=42';
-import {wallPanel, SEG_OF} from './wall.js?v=42';
-import {initTimeline} from './timeline.js?v=42';
+import {INFO} from './parts.js?v=45';
+import {CASES, GROUPS, caseById} from './cases.js?v=45';
+import {TX, DEV} from './tx.js?v=45';
+import {IMG} from './images.js?v=45';
+import {initDevBest} from './devbest.js?v=45';
+import {initTreat} from './treat.js?v=50';
+import {initQuiz} from './quiz.js?v=45';
+import {DEPTH} from './casedepth.js?v=45';
+import {wallPanel, SEG_OF} from './wall.js?v=45';
+import {initTimeline} from './timeline.js?v=45';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -274,13 +274,15 @@ export function infoCard(key, opt = {}) {
   applyFocus(); UI.pin = centreOf(tgt) ? [key, centreOf(tgt)] : null; updLabels(true);
   $('#iBest').onclick = () => bestView(tgt);
   const wb = $('#iWall'); if (wb) wb.onclick = () => openWall(SEG_OF(key) || SEG_OF(INFO[key]?.at || '') || SEG_OF(INFO[key]?.g || ''));
-  $('#iSolo').onclick = () => {
+  $('#iSolo').onclick = () => {   // only this exact structure (not its whole organ), every other organ and layer hidden
     const own = regions.length ? REGION_ORG(tgt) : S.parts.find(p => p.n === tgt)?.org;
     const all = ['eso', 'sto', 'duo', 'jej', 'ile', 'col', 'rec', 'app', 'liv', 'gb', 'pan', 'spl', 'ivc'];
-    setHidden(all.filter(k => k !== own)); bestView(tgt);
+    setHidden(all.filter(k => k !== own));
+    if (fo) { UI.focusOn = true; $('#iFocus').setAttribute('aria-pressed', true); C.setFocus(...(regions.length ? fo : part ? [[], [tgt], {outline:[tgt]}] : fo)); }
+    bestView(tgt);
   };
   $('#iAll').onclick = () => { setHidden([]); UI.focusOn = false; $('#iFocus').setAttribute('aria-pressed', false); C.setFocus(null); };
-  $('#iFocus').onclick = () => { UI.focusOn = !UI.focusOn; $('#iFocus').setAttribute('aria-pressed', UI.focusOn); applyFocus(); };
+  $('#iFocus').onclick = () => { UI.focusOn = !UI.focusOn; $('#iFocus').setAttribute('aria-pressed', UI.focusOn); if (UI.focusOn) { S.isoOn = true; $('#isoBtn')?.setAttribute('aria-pressed', true); } applyFocus(); if (UI.focusOn) bestView(tgt); };
   if (opt.fly !== false) bestView(tgt);
 }
 C.on('pick', hit => {
@@ -461,7 +463,7 @@ function renderExplore() {
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => infoCard(b.dataset.k));
   const all = [...new Set([...Object.keys(INFO), ...S.regions])];
   $('#xq').oninput = e => { const q = e.target.value.trim().toLowerCase(); const r = $('#xres'); if (!q) { r.innerHTML = ''; return; }
-    const hits = all.filter(k => (k + ' ' + (INFO[k]?.d || '') + ' ' + (INFO[k]?.g || '')).toLowerCase().includes(q)).slice(0, 14);
+    const hits = SMARTFIND.rank(q, all, k => (INFO[k]?.d || '') + ' ' + (INFO[k]?.g || ''), k => k).slice(0, 14);
     r.innerHTML = hits.length ? hits.map(k => `<button class="btn sm" data-k="${esc(k)}">${esc(k)}${INFO[k]?.g ? `<small>${esc(INFO[k].g)}</small>` : ''}</button>`).join('') : '<p class="small">No match.</p>';
     r.querySelectorAll('[data-k]').forEach(b => b.onclick = () => infoCard(b.dataset.k)); };
 }
@@ -504,6 +506,6 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=42').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=45').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));

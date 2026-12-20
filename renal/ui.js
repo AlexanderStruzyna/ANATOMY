@@ -1,35 +1,35 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=42';
+import * as C from './core.js?v=45';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {buildNephron, setNephState, N} from './nephron.js?v=42';
-import {buildLobule, L as LOB} from './lobule.js?v=42';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=42';
+import {buildNephron, setNephState, N} from './nephron.js?v=45';
+import {buildLobule, L as LOB} from './lobule.js?v=45';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=50';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=42';
-import {buildPins, KP} from './kpins.js?v=42';
-import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=42';
-import {CASES, GROUPS, caseById} from './cases.js?v=42';
-import {INFO, infoKey, cellSVG} from './info.js?v=42';
-import {IMG, imgFig} from './images.js?v=42';
-import {initRail} from './rail.js?v=42';
-import {LABINFO} from './labinfo.js?v=42';
-import {initTreat} from './treat.js?v=42';
-import {initQuiz} from './quiz.js?v=42';
-import {initDial} from './dial.js?v=42';
-import {openDemo, DEMOS} from './devdemo.js?v=42';
-import {initDevBest, devBest} from './devbest.js?v=42';
-import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=42';
-import './casesmore.js?v=41';
-import './cases3.js?v=41';
-import './tl1.js?v=16';
-import './tl2.js?v=16';
-import './tl3.js?v=16';
-import './tl4.js?v=16';
+import {openCell, CELLS} from './cell.js?v=45';
+import {buildPins, KP} from './kpins.js?v=45';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=45';
+import {CASES, GROUPS, caseById} from './cases.js?v=45';
+import {INFO, infoKey, cellSVG} from './info.js?v=45';
+import {IMG, imgFig} from './images.js?v=45';
+import {initRail} from './rail.js?v=45';
+import {LABINFO} from './labinfo.js?v=45';
+import {initTreat} from './treat.js?v=50';
+import {initQuiz} from './quiz.js?v=45';
+import {initDial} from './dial.js?v=45';
+import {openDemo, DEMOS} from './devdemo.js?v=45';
+import {initDevBest, devBest} from './devbest.js?v=45';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=45';
+import './casesmore.js?v=44';
+import './cases3.js?v=44';
+import './tl1.js?v=19';
+import './tl2.js?v=19';
+import './tl3.js?v=19';
+import './tl4.js?v=19';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -245,7 +245,7 @@ function buildExplore() {
   const render = q => {
     q = (q || '').toLowerCase();
     list.innerHTML = Object.entries(groups).map(([g, ks]) => {
-      const items = ks.filter(k => INFO[k] && (!q || (INFO[k].n + ' ' + INFO[k].t).toLowerCase().includes(q)));
+      const items = ks.filter(k => INFO[k] && (!q || SMARTFIND.test(q, INFO[k].n + ' ' + INFO[k].t)));
       if (!items.length) return '';
       return `<details class="grp" ${q || g === 'Whole body' ? 'open' : ''}><summary>${esc(g)} <span class="small">(${items.length})</span></summary><div class="list">${items.map(k => `<button class="btn" data-k="${k}">${esc(INFO[k].n)}</button>`).join('')}</div></details>`;
     }).join('') || '<p class="small">Nothing matches.</p>';
@@ -285,9 +285,10 @@ function buildCases() {
     <input type="search" id="cs" placeholder="Search cases (e.g. potassium, stone, DKA)" aria-label="Search cases"><div id="clist"></div><div id="ccard"></div>`;
   const list = $('#clist');
   const render = q => {
-    q = (q || '').toLowerCase();
-    list.innerHTML = GROUPS.map(g => {
-      const cs = CASES.filter(c => c.g === g && (!q || (c.n + ' ' + c.sum + ' ' + c.story + ' ' + (c.find || []).join(' ')).toLowerCase().includes(q)));
+    q = (q || '').toLowerCase().trim();
+    const R = q ? SMARTFIND.rank(q, CASES, c => c.g + ' ' + c.sum + ' ' + c.story + ' ' + (c.find || []).join(' '), c => c.n) : null;   // best matches first
+    list.innerHTML = (R ? [...new Set(R.map(c => c.g))] : GROUPS).map(g => {
+      const cs = (R || CASES).filter(c => c.g === g);
       if (!cs.length) return '';
       return `<details class="grp" ${q ? 'open' : ''}><summary>${esc(g)} <span class="small">(${cs.length})</span></summary><div class="list">${cs.map(c => `<button class="btn" data-c="${c.id}" aria-pressed="${c.id === UI.caseId}">${esc(c.n)}<small>${esc(c.sum)}</small></button>`).join('')}</div></details>`;
     }).join('') || '<p class="small">No case matches.</p>';
