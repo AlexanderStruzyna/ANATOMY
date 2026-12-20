@@ -20,7 +20,7 @@
 .dvCap.on{display:flex}.dvCap b{color:#9fe6f4}.dvCap .ph{color:#ffd166;font-weight:700}.dvCap .sp{flex:1 1 140px;min-width:0}
 .dvCap button{font:600 12.5px system-ui;color:#dfeaf2;background:#16242e;border:1px solid #2c4452;border-radius:8px;padding:4px 9px;cursor:pointer}
 .dvCap button[aria-pressed=true]{background:#1d4a5a;border-color:#4fb6d8}
-@media (max-width:700px){.dvLab .dl{font-size:11px;padding:1px 5px}.dvCap{font-size:12px;padding:4px 6px;gap:4px;left:4px;right:4px;bottom:4px}.dvCap button{padding:3px 7px;font-size:12px}.dvCap .lng{display:none}}`;
+@media (max-width:700px){.dvLab .dl{font-size:11px;padding:1px 5px}.dvCap{font-size:12px;padding:4px 6px;gap:4px;left:4px;right:4px;bottom:4px}.dvCap button{padding:3px 7px;font-size:12px}.dvCap .sp{flex-basis:100%}.dvCap .sep{display:none}.dvCap .lng{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;font-weight:600;line-height:1.25}}`;
     document.head.appendChild(st);
   }
   window.DevView = function (o) {
@@ -45,7 +45,7 @@
         const w = Math.min(W * 0.46, t.length * (phone() ? 6 : 6.6) + 14), h = 19, lx = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x));
         const clash = yy => used.find(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 + 3 && Math.abs(r[1] - yy) < h + 1);
         let ly = y - 8, n = 0; while (n < 3 && clash(ly)) { const c = clash(ly); ly = n === 1 ? y + 26 : c[1] - h - 3; n++; }
-        if (clash(ly) || ly - h < 40 || ly > bot) { dl.style.display = 'none'; return; }
+        if (clash(ly) || ly - h < (o.top ? o.top() : phone() ? 96 : 40) || ly > bot) { dl.style.display = 'none'; return; }
         used.push([lx, ly, w]); dl.style.display = ''; dl.style.left = lx + 'px'; dl.style.top = ly + 'px';
       });
       if (cur.tick) cur.tick(cap);
@@ -73,7 +73,7 @@
       cur = {...spec, key:spec.key + ':' + Date.now(), show:true};
       fit(spec.fit, spec.dir || [0, 0.1, 1], spec.card);
       const ph = phone(), name = ph ? String(spec.title || '').replace(/\s*\(.*\)/, '') : spec.title;
-      cap.innerHTML = `<span class="sp"><b>🎯 ${esc(name)}</b>${spec.note ? ` · <span class="ph lng">${esc(spec.note)}</span>` : ''}${spec.live ? ` <span class="ph live"></span>` : ''}</span>
+      cap.innerHTML = `<span class="sp"><b>🎯 ${esc(name)}</b>${spec.note ? `<span class="sep"> · </span><span class="ph lng">${esc(spec.note)}</span>` : ''}${spec.live ? ` <span class="ph live"></span>` : ''}</span>
         <button data-dv="lab" aria-pressed="true">Labels</button>${o.onSlow ? `<button data-dv="slow" aria-pressed="false">🐢 ${ph ? 'Slow' : 'Slow flow'}</button>` : ''}${(spec.extra || []).map((e, i) => `<button data-dv="x${i}">${esc(e.t)}</button>`).join('')}<button data-dv="x">✕ ${ph ? 'Exit' : 'Exit view'}</button>`;
       cap.classList.add('on'); document.body.classList.add('dvbest');
       cap.onclick = e => { const b = e.target.closest('[data-dv]'); if (!b || !cur) return; const a = b.dataset.dv;
