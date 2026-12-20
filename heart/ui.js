@@ -1,25 +1,25 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=62';
-import * as __C from './core.js?v=62'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=61';
-import {RX, DX} from './explain.js?v=61';
-import {SCEN, GROUPS} from './scen.js?v=61';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=175';
+import * as __C from './core.js?v=175'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=175';
+import {RX, DX} from './explain.js?v=175';
+import {SCEN, GROUPS} from './scen.js?v=175';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=61';
-import * as DV2 from './devices2.js?v=61';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=61';
-import * as FLOW from './flow.js?v=61';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=61';
-import {IMG} from './images.js?v=61';
-import {STUDY} from './study.js?v=61';
-import * as L3 from './leads3d.js?v=61';
-import {PEARL, together} from './pearls.js?v=61';
-import {LEADDIR, leadOf} from './rhythm.js?v=61';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=61';
-import * as CL from './clot.js?v=61';
-import * as HS from './sounds.js?v=61';
-import * as DRP from './drips.js?v=61';
+import * as EX from './extras.js?v=175';
+import * as DV2 from './devices2.js?v=175';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=175';
+import * as FLOW from './flow.js?v=175';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=175';
+import {IMG} from './images.js?v=175';
+import {STUDY} from './study.js?v=175';
+import * as L3 from './leads3d.js?v=175';
+import {PEARL, together} from './pearls.js?v=175';
+import {LEADDIR, leadOf} from './rhythm.js?v=175';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=175';
+import * as CL from './clot.js?v=175';
+import * as HS from './sounds.js?v=175';
+import * as DRP from './drips.js?v=175';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -87,7 +87,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=62').then(m => m.on('error', showErr));
+import('./core.js?v=175').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -298,7 +298,10 @@ function clearForNewCase() {
   if (DF.open) { $('#defib')?.classList.remove('on'); DF.open = false; }
   $('#imgwin')?.classList.remove('on'); $('#m12')?.classList.remove('on');
 }
+
+window.__simCases = () => SCEN.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 function loadCase(id, first) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   if (!first && mon) clearForNewCase();
   if (G.on && G.id !== id) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; curTx = -1; $('#csel').value = sc.id; patName = null; live12R = 0;

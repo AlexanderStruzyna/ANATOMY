@@ -1,9 +1,10 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
-import * as C from './core.js?v=62';
-import * as FX from './fx.js?v=61';
-import {STRUCT} from './struct.js?v=61';
-import {LIGS, NVS} from './fx.js?v=61';
+import * as C from './core.js?v=175';
+import * as FX from './fx.js?v=175';
+import {STRUCT} from './struct.js?v=175';
+import {LIGS, NVS} from './fx.js?v=175';
+import {moreRegions, EXTRA} from './regmore.js?v=175';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -83,15 +84,48 @@ export const REGIONS = {
     ['Ligaments', ['SACSP', 'SACTUB']]]},
 };
 
+// the original ten get a menu group, views and a guided tour; then the dense-area close-ups are added
+for (const [k, x] of Object.entries(EXTRA)) if (REGIONS[k]) Object.assign(REGIONS[k], x);
+Object.assign(REGIONS, moreRegions({C, V}));
+const GROUPS = ['Head and neck', 'Spine and trunk', 'Upper limb', 'Lower limb'];
+
 const DRAWN = k => STRUCT[k] || LIGS[k] || NVS[k];
-let cur = null, side = 'R', ghosted = [], clipped = false;
+let cur = null, curId = '', side = 'R', ghosted = [], clipped = false, extraHidden = [], step = -1, viewIx = 0, hiKeys = [], exTimer = 0;
 function drawnFor(k) { return FX.state.amb.find(l => l.key === k && (l.side === side || l.side === 'M')) || FX.state.ligs.find(l => l.key === k && (l.side === side || l.side === 'M')); }
 function partsFor(name) { const s = cur && cur.side === 'M' ? 'R' : side; let ps = C.find(name, s); if (!ps.length) ps = C.find(name, s, {loose:true});
-  if (cur && cur.side === 'M') ps = [...new Set([...ps, ...C.find(name, 'L')])];
+  if (cur && cur.side === 'M') ps = [...new Set([...ps, ...C.find(name, 'L'), ...C.find(name, 'L', {loose:true})])];
   const c = cur && cur._c; return c ? ps.filter(p => p.box.distanceToPoint(c) < cur.R * 1.6) : ps; }
 const label = k => { const d = DRAWN(k); return d ? d.n.replace(/ \(drawn path\)/, '') : cap(k); };
+const partName = p => cap(p.base.replace(/^set of /, ''));
 
-function unghost() { for (const p of ghosted) delete p.opOverride; ghosted = []; if (clipped) { C.setClip(false); clipped = false; $('#bCut')?.setAttribute('aria-pressed', false); } }
+function setClipAt(spec) {
+  if (clipped) { C.setClip(false); clipped = false; capAll(false); $('#bCut')?.setAttribute('aria-pressed', false); }
+  clipAbs = null; if (!spec || !cur) return;
+  const axis = Object.keys(spec)[0]; let off = spec[axis]; if (axis === 'x' && side === 'L' && cur.side !== 'M') off = -off;
+  let lo = 1e9, hi = -1e9; for (const p of C.S.parts) { lo = Math.min(lo, p.box.min[axis]); hi = Math.max(hi, p.box.max[axis]); }
+  const abs = cur._c[axis] + off; clipAbs = {axis, v:abs};
+  C.setClip(true, axis, (abs - (lo + hi) / 2) / ((hi - lo) / 2)); clipped = true; capAll(true); $('#bCut')?.setAttribute('aria-pressed', true);
+}
+let clipAbs = null;
+// solid cut faces: where a cut opens a structure you see its inside (back faces); paint those flat in the tissue's own
+// colour, a little darker, so a cross-section reads as solid bone and muscle instead of hollow shells
+const CAPU = {value:0};
+function capify(m) {
+  if (!m || m.userData.capped || !m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial && !m.isMeshLambertMaterial && !m.isMeshPhongMaterial) return;
+  m.userData.capped = 1; const ob = m.onBeforeCompile, ck = m.customProgramCacheKey;
+  m.onBeforeCompile = function (sh, r) { if (ob) ob.call(this, sh, r); sh.uniforms.uCap = CAPU;
+    const i = sh.fragmentShader.lastIndexOf('}');
+    sh.fragmentShader = 'uniform float uCap;\n' + sh.fragmentShader.slice(0, i) + '  if (uCap > 0.5 && !gl_FrontFacing) gl_FragColor = linearToOutputTexel(vec4(diffuseColor.rgb * 0.62, gl_FragColor.a));\n}' + sh.fragmentShader.slice(i + 1); };
+  m.customProgramCacheKey = function () { return (ck ? ck.call(this) : '') + '|cap'; };
+  m.needsUpdate = true;
+}
+function capAll(on) {
+  if (on) { for (const o of C.S.meshes) capify(o.userData.mat || o.material); C.get().fxGroup.traverse(o => { if (o.isMesh) capify(o.material); }); }
+  CAPU.value = on ? 1 : 0; C.redraw();
+}
+function unghost() { for (const p of ghosted) delete p.opOverride; ghosted = []; setClipAt(null); }
+function setGhost(re) { for (const p of ghosted) delete p.opOverride; ghosted = []; if (!re) return;
+  for (const p of C.S.parts) if (re.test(p.base) && (cur.side === 'M' || p.side === side || p.side === 'M')) { p.opOverride = 0.22; ghosted.push(p); } }
 function setDepth(mode) {
   const L = C.S.layer, set = (k, v) => { if (L[k]) L[k].on = v; };
   if (C.S.xray) C.setXray(false);
@@ -104,22 +138,223 @@ function setDepth(mode) {
   if (mode !== 'skin') L.skin.op = 0.32;
   C.applyLayers(); window.MSK?.UI?.renderLayers?.(); $$('[data-tl]').forEach(b => b.setAttribute('aria-pressed', !!L[b.dataset.tl]?.on));
   $$('[data-rgd]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rgd === mode));
+  labelsDirty = true;
+}
+function setExplode(k) {
+  clearTimeout(exTimer); if (!k && !C.S.explode) return;
+  const ex = $('#tEx'); if (ex) ex.value = Math.round(k * 100); const ev = $('#tExV'); if (ev) ev.textContent = k ? Math.round(k * 100) + '%' : 'off';
+  const rg = $('#rgEx'); if (rg) rg.value = Math.round(k * 100);
+  C.setExplode(k); labelsDirty = true;
 }
 
+// views: an index into the region's list or a view object {dir, d, depth, hide, ghost, clip, explode, up, out}
+function viewsOf(R) { return R.views && R.views.length ? R.views : [['Main view', {}], ['Front', {dir:[0, 0.06, 1]}], ['Back', {dir:[0, 0.08, -1]}], ['Outer side', {dir:[-1, 0.06, 0.05]}], ['Inner side', {dir:[1, 0.06, 0.05]}], ['From above', {dir:[0, 1, 0.12]}]]; }
+function applyView(v, keepExplode) {
+  const R = cur; if (!R) return; if (typeof v === 'number') { viewIx = v; v = viewsOf(R)[v]?.[1] || {}; }
+  for (const id of extraHidden) C.S.hidden.delete(id); extraHidden = [];
+  if (v.hide) for (const p of C.S.parts) if (v.hide.test(p.base) && !C.S.hidden.has(p.id)) { C.S.hidden.add(p.id); extraHidden.push(p.id); }
+  setGhost('ghost' in v ? v.ghost : R.ghost);
+  const clip = 'clip' in v ? v.clip : R.clip; setClipAt(typeof clip === 'number' ? {x:clip} : clip);
+  if (C.S.explode && !v.explode) setExplode(0);
+  const depth = v.depth || R.depth || (R.deep ? 'deep' : 'muscle'); setDepth(depth); x3d(depth);
+  const dir = V(...(v.dir || R.dir)); if (side === 'L' && R.side !== 'M') dir.x = -dir.x;
+  const c = R._c.clone(); if (v.up) c.y += v.up; if (v.out) c.x += (side === 'L' && R.side !== 'M' ? 1 : -1) * v.out; if (v.fwd) c.z += v.fwd;
+  C.flyTo(c, R.d * (v.d || 1), dir);
+  if (v.explode && !keepExplode) exTimer = setTimeout(() => setExplode(v.explode), 720);
+  $$('#rgCard [data-rgv]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.rgv === viewIx));
+  labelsDirty = true;
+}
+// the extra drawn nerves and vessels (../anat3d.js) ignore the close-up's isolation: hide the ones outside this area,
+// and all of them in a bones-only view; put them back when the close-up ends
+let x3dSaved = null;
+function x3d(depth) {
+  const A = window.Anat3D?.items?.(); if (!A || !A.length) return;
+  if (!x3dSaved) x3dSaved = A.map(x => [x, x.on]);
+  for (const [x, on] of x3dSaved) {
+    let show = on;
+    if (show && cur) { const b = new THREE.Box3().setFromObject(x.mesh); show = !b.isEmpty() && b.distanceToPoint(cur._c) < cur.R * 1.2 && !(depth === 'bone' && /nerve|artery|vein|vessel/.test(x.it?.kind || '')) && !(depth === 'skin'); }
+    x.on = show; x.mesh.visible = show;
+  }
+  C.redraw();
+}
+function x3dRestore() { if (!x3dSaved) return; for (const [x, on] of x3dSaved) { x.on = on; x.mesh.visible = on; } x3dSaved = null; C.redraw(); }
+function meshesFor(k) {
+  if (DRAWN(k)) { const L = drawnFor(k); return L && L.mesh ? [{m:L.mesh, n:label(k)}] : []; }
+  return partsFor(k).map(p => ({m:p.mesh, n:partName(p), p}));
+}
+function lightUp(keys) {
+  hiKeys = keys || [];
+  const list = []; for (const k of hiKeys) for (const x of meshesFor(k)) if (x.m) list.push(x.m);
+  // a softer glow than a single tap, so several large muscles lit together still look like muscle
+  C.glow(list.length ? list : null, {fill:list.length > 2 ? 0.1 : 0.3, xray:clipped || list.length > 2 ? false : 0.1}); labelsDirty = true;
+}
+function goStep(i) {
+  const R = cur; if (!R || !R.tour) return; const n = R.tour.length; step = Math.max(0, Math.min(n - 1, i)); const st = R.tour[step];
+  // a highlighted drawn structure needs its layer on even in a bone-only view
+  applyView(st.v ?? 0);
+  for (const k of st.hi || []) { const d = DRAWN(k); if (!d) continue; const L = drawnFor(k); const lay = L?.mesh?.userData.layer; if (lay && C.S.layer[lay] && !C.S.layer[lay].on) { C.S.layer[lay].on = true; C.applyLayers(); } }
+  lightUp(st.hi);
+  renderCard();
+}
+
+// ---------- floating card: views, guided steps, labels, pull apart ----------
+const st0 = document.createElement('style');
+st0.textContent = `#rgCard{position:absolute;left:10px;bottom:10px;z-index:5;width:min(340px,calc(100% - 84px));max-height:min(56%,460px);display:flex;flex-direction:column;background:rgba(9,13,18,.93);color:#e6ebf1;border:1px solid #2f4252;border-radius:12px;box-shadow:0 6px 22px #0008;font-size:13.5px;line-height:1.4}
+#rgCard[hidden]{display:none}#rgCard .rg-grip{height:14px;cursor:grab;touch-action:none;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,transparent 0 6px,#ffffff14 6px 8px);flex:none}
+#rgCard .rg-hd{display:flex;gap:6px;align-items:flex-start;padding:2px 10px 4px}#rgCard .rg-hd b{flex:1;font-size:14px;color:#9fe3f2}
+#rgCard .rg-hd button,#rgCard .rg-nav button{background:#1a2733;color:#e6ebf1;border:1px solid #33495b;border-radius:8px;min-width:30px;min-height:28px;padding:2px 8px;cursor:pointer;font-size:13px}
+#rgCard .rg-sc{overflow:auto;padding:0 10px 8px;flex:1;min-height:0}
+#rgCard .rg-lbl{color:#9aa7b4;font-size:12px;margin:6px 0 3px}
+#rgCard .rg-chips{display:flex;flex-wrap:wrap;gap:4px}#rgCard .rg-chips button{background:#16212b;color:#dbe6ee;border:1px solid #2f3d4b;border-radius:14px;padding:3px 9px;min-height:28px;font-size:12.5px;cursor:pointer}
+#rgCard .rg-chips button[aria-pressed=true]{background:#0f4f61;border-color:#1fb6d6;color:#fff}
+#rgCard .rg-nav{display:flex;align-items:center;gap:6px;margin-top:6px}#rgCard .rg-nav span{flex:1;text-align:center;color:#9aa7b4;font-size:12.5px}
+#rgCard .rg-st{margin-top:5px;background:#101a22;border:1px solid #23394a;border-radius:9px;padding:7px 9px}#rgCard .rg-st .rg-t{margin:0 0 3px;font-size:14px;font-weight:700;color:#fff}#rgCard .rg-st p{margin:0}
+#rgCard .rg-ft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px}#rgCard .rg-ft input{flex:1;min-width:90px;accent-color:#1fb6d6}
+#rgCard.fold .rg-sc{display:none}#rgCard .rg-rs{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none}
+#rgCard .rg-rs::before{content:"";position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4}
+#rgCard.flow{position:relative;left:auto;right:auto;bottom:auto;top:auto;width:auto;max-height:none;margin:6px 0;box-shadow:none}#rgCard.flow .rg-grip,#rgCard.flow .rg-rs{display:none}#rgCard.flow .rg-hd{padding-top:8px}
+#rgLabels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#rgLabels i{position:absolute;left:0;top:0;font:600 12px/1.15 system-ui,sans-serif;font-style:normal;color:#f2f7fa;background:rgba(8,14,20,.78);border:1px solid #3a5466;border-radius:6px;padding:2px 6px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-7px}
+#rgLabels i.h{border-color:#3ff0ff;color:#bff7ff}#rgLabels i::after{content:"";position:absolute;left:50%;bottom:-7px;width:1px;height:6px;background:#9fc6d6}
+#rgLabels b{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#9fe3f2;box-shadow:0 0 0 1px #0009}
+#pickbar select#rgSel2{max-width:230px}
+@media (max-width:700px){#rgLabels i{font-size:13px}}`;
+document.head.appendChild(st0);
+
+let LABMODE = localStorage.getItem('msk:rglab') || 'key';
+function card() {
+  let el = $('#rgCard'); if (el) return el; const stage = $('#stage'); if (!stage) return null;
+  el = document.createElement('div'); el.id = 'rgCard'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Close-up guide');
+  stage.appendChild(el); movable(el); return el;
+}
+function movable(el) {
+  el.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.rg-grip'), rs = e.target.closest('.rg-rs'); if (!g && !rs) return;
+    e.preventDefault(); const par = el.offsetParent.getBoundingClientRect(), r = el.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+    el.setPointerCapture(e.pointerId);
+    const mv = ev => { if (g) { el.style.right = 'auto'; el.style.bottom = 'auto';
+        el.style.left = Math.max(0, Math.min(par.width - 60, r.left - par.left + ev.clientX - sx)) + 'px';
+        el.style.top = Math.max(0, Math.min(par.height - 30, r.top - par.top + ev.clientY - sy)) + 'px'; }
+      else { el.style.width = Math.max(220, r.width + ev.clientX - sx) + 'px'; el.style.maxHeight = 'none'; el.style.height = Math.max(120, r.height + ev.clientY - sy) + 'px'; } };
+    const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+  el.addEventListener('dblclick', e => { if (e.target.closest('.rg-grip,.rg-rs')) ['left', 'top', 'right', 'bottom', 'width', 'height', 'maxHeight'].forEach(k => el.style[k] = ''); });
+}
+function renderCard() {
+  const el = card(); if (!el) return; const R = cur; if (!R) { el.hidden = true; return; }
+  // phones: the card sits under the 3D view instead of covering it
+  const stage = $('#stage'), flow = stage && stage.clientWidth < 600;
+  if (flow && el.parentNode === stage) { stage.after(el); el.classList.add('flow'); }
+  else if (!flow && stage && el.parentNode !== stage) { stage.appendChild(el); el.classList.remove('flow'); }
+  const vs = viewsOf(R), T = R.tour || [], s = T[step];
+  el.hidden = false;
+  el.innerHTML = `<div class="rg-grip" title="Drag to move (double-click to put back)"></div>
+  <div class="rg-hd"><b>${esc(R.n)}${R.side === 'M' ? '' : side === 'R' ? ' (right)' : ' (left)'}</b><button data-rgf title="Fold or open">${el.classList.contains('fold') ? '▸' : '▾'}</button><button data-rgx title="Leave the close-up" aria-label="Close">✕</button></div>
+  <div class="rg-sc">
+    <div class="rg-lbl">Views</div><div class="rg-chips">${vs.map(([n], i) => `<button data-rgv="${i}" aria-pressed="${i === viewIx && step < 0}">${esc(n)}</button>`).join('')}</div>
+    ${T.length ? `<div class="rg-lbl">Step by step</div>
+    <div class="rg-nav"><button data-rgp aria-label="Previous step" ${step <= 0 ? 'disabled' : ''}>◀</button><span>${step < 0 ? `${T.length} steps` : `Step ${step + 1} of ${T.length}`}</span><button data-rgn aria-label="Next step" ${step >= T.length - 1 ? 'disabled' : ''}>${step < 0 ? 'Start ▶' : '▶'}</button></div>
+    ${s ? `<div class="rg-st" aria-live="polite"><div class="rg-t">${esc(s.t)}</div><p>${esc(s.x)}</p></div>` : ''}` : ''}
+    <div class="rg-ft"><span class="rg-lbl" style="margin:0">Labels</span><span class="rg-chips">${[['key', 'Key parts'], ['all', 'All'], ['off', 'Off']].map(([k, n]) => `<button data-rgl="${k}" aria-pressed="${LABMODE === k}">${n}</button>`).join('')}</span></div>
+    <div class="rg-ft"><label class="rg-lbl" style="margin:0" for="rgEx">Pull apart</label><input type="range" id="rgEx" min="0" max="100" value="${Math.round((C.S.explode || 0) * 100)}" aria-label="Pull the parts of this close-up apart"></div>
+  </div><div class="rg-rs" title="Drag to resize"></div>`;
+  el.querySelectorAll('[data-rgv]').forEach(b => b.onclick = () => { step = -1; lightUp([]); applyView(+b.dataset.rgv); renderCard(); });
+  el.querySelector('[data-rgp]')?.addEventListener('click', () => goStep(step - 1));
+  el.querySelector('[data-rgn]')?.addEventListener('click', () => goStep(step + 1));
+  el.querySelectorAll('[data-rgl]').forEach(b => b.onclick = () => { LABMODE = b.dataset.rgl; localStorage.setItem('msk:rglab', LABMODE); labelsDirty = true; renderCard(); });
+  el.querySelector('[data-rgf]').onclick = () => { el.classList.toggle('fold'); renderCard(); };
+  el.querySelector('[data-rgx]').onclick = () => closeRegion();
+  const ex = el.querySelector('#rgEx'); ex.oninput = () => { clearTimeout(exTimer); setExplode(ex.value / 100); };
+}
+
+// ---------- labels: leader-dot tags on the structures, decluttered so they never pile on top of each other ----------
+let labelsDirty = true, labs = [], lastKey = '';
+function buildLabels() {
+  labelsDirty = false; const host = labHost(); if (!host) return; host.innerHTML = ''; labs = [];
+  if (!cur || LABMODE === 'off') return;
+  let keys = hiKeys.length ? hiKeys : (cur.groups[0] || [, []])[1];
+  const hiSet = new Set(hiKeys);
+  if (LABMODE === 'all') keys = [...new Set([...hiKeys, ...cur.groups.flatMap(g => g[1])])];
+  const seen = new Set();
+  for (const k of keys) for (const x of meshesFor(k)) {
+    if (!x.m || seen.has(x.m)) continue; seen.add(x.m);
+    let base; if (x.p) base = x.p.center.clone(); else { x.m.updateMatrixWorld(); base = new THREE.Box3().setFromObject(x.m).getCenter(V()).sub(x.m.position); }
+    const t = document.createElement('i'); t.textContent = x.n; if (hiSet.has(k)) t.className = 'h';
+    const d = document.createElement('b'); host.append(d, t);
+    labs.push({m:x.m, base, t, d, pri:hiSet.has(k) ? 0 : 1, w:0, h:0});
+  }
+  labs.sort((a, b) => a.pri - b.pri);
+  for (const l of labs) { l.w = l.t.offsetWidth; l.h = l.t.offsetHeight; }
+  lastKey = '';
+}
+function labHost() { let h = $('#rgLabels'); if (!h) { const s = $('#stage'); if (!s) return null; h = document.createElement('div'); h.id = 'rgLabels'; s.appendChild(h); } return h; }
+const P3 = new THREE.Vector3();
+// slide the picture over so the close-up sits in the part of the view the guide card does not cover
+let shifted = null;
+function shiftView(camera, W, H) {
+  const el = $('#rgCard'); let sx = 0, sy = 0;
+  if (el && !el.hidden && W > 0 && el.parentNode === $('#stage')) { const pr = el.offsetParent?.getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (pr) { const L = r.left - pr.left, Rr = r.right - pr.left, T = r.top - pr.top, B = r.bottom - pr.top;
+      if (r.width > W * 0.7) { if (B > H * 0.6) sy = (B - T) / 2; else if (T < H * 0.4) sy = -(B - T) / 2; }
+      else if (Rr < W * 0.6) sx = -Rr / 2; else if (L > W * 0.4) sx = (W - L) / 2; } }
+  sx = Math.round(sx); sy = Math.round(sy * 0.8);
+  const k = sx + ',' + sy + ',' + W + ',' + H; if (k === shifted) return; shifted = k;
+  if (!sx && !sy) camera.clearViewOffset(); else camera.setViewOffset(W, H, sx, sy, W, H);
+  C.redraw();
+}
+function tick() {
+  requestAnimationFrame(tick);
+  if (!cur) { if (labs.length) { labHost().innerHTML = ''; labs = []; } if (shifted) { const {camera} = C.get(); camera.clearViewOffset(); shifted = null; C.redraw(); } return; }
+  const {camera, renderer} = C.get(), cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
+  shiftView(camera, W, H);
+  if (labelsDirty) buildLabels(); if (!labs.length) return;
+  const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
+  if (key === lastKey) return; lastKey = key; clearTimeout(occT); occT = setTimeout(occlusion, 260);
+  const placed = [];
+  for (const l of labs) {
+    let ok = l.m.visible; let o = l.m; while (ok && o.parent) { o = o.parent; if (!o.visible) ok = false; }
+    P3.copy(l.base).add(l.m.position);
+    if (ok && clipAbs && P3[clipAbs.axis] > clipAbs.v + 0.3) ok = false;
+    if (ok) { P3.project(camera); ok = P3.z < 1 && Math.abs(P3.x) < 0.98 && Math.abs(P3.y) < 0.98; }
+    let x = 0, y = 0;
+    if (ok) { x = (P3.x + 1) / 2 * W; y = (1 - P3.y) / 2 * H;
+      const r = {x0:x - l.w / 2 - 2, x1:x + l.w / 2 + 2, y0:y - l.h - 9, y1:y + 1};
+      if (r.y0 < 0 || placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) ok = l.pri === 0 && placed.length < 3 ? !placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0) : false;
+      if (ok) placed.push(r); }
+    l.ndc = ok ? [P3.x, P3.y] : null;
+    l.t.style.display = l.d.style.display = ok ? '' : 'none';
+    if (ok) { l.t.style.left = l.d.style.left = x + 'px'; l.t.style.top = l.d.style.top = y + 'px'; }
+  }
+}
+// labels whose structure is hidden behind something else fade, checked once the camera settles
+let occT = 0; const RC = new THREE.Raycaster();
+function occlusion() {
+  if (!cur || !labs.length) return; const {camera, fxGroup} = C.get();
+  const objs = C.S.meshes.filter(m => m.visible && m.userData.part?.c !== 'skin'); fxGroup.traverse(o => { if (o.isMesh && o.visible) objs.push(o); });
+  for (const l of labs) { if (!l.ndc) continue; RC.setFromCamera({x:l.ndc[0], y:l.ndc[1]}, camera);
+    const hits = RC.intersectObjects(objs, false).filter(h => !clipAbs || h.point[clipAbs.axis] <= clipAbs.v + 0.05);
+    let o = hits[0]?.object, own = false; while (o) { if (o === l.m) { own = true; break; } o = o.parent; }
+    const behind = hits.length && !own; l.t.style.opacity = behind ? 0.5 : ''; l.d.style.opacity = behind ? 0.5 : '';
+    l.t.title = behind ? 'Behind other structures' : ''; }
+}
+requestAnimationFrame(tick);
+C.on && C.on('layers', () => { labelsDirty = true; });
+
 export function openRegion(id, sd) {
-  unghost(); if (sd) side = sd;
-  const R = REGIONS[id]; cur = R || null; const body = $('#rgBody');
-  if (!R) { if (body) body.innerHTML = ''; C.showAll(); return; }
+  unghost(); if (sd) side = sd; setExplode(0);
+  for (const i of extraHidden) C.S.hidden.delete(i); extraHidden = [];
+  const R = REGIONS[id]; cur = R || null; curId = R ? id : ''; step = -1; viewIx = 0; hiKeys = []; C.glow(null); labelsDirty = true;
+  const body = $('#rgBody');
+  for (const s of $$('#rgSel,#rgSel2')) s.value = curId;
+  if (!R) { if (body) body.innerHTML = ''; renderCard(); C.showAll(); return; }
   const s = R.side === 'M' ? 'R' : side, c = R.c(s).clone(); if (R.up) c.y += R.up; R._c = c;
   C.S.hidden.clear(); C.S.zone = null;
   C.isolate(C.S.parts.filter(p => p.c !== 'skin' && p.box.distanceToPoint(c) < R.R).map(p => p.id).concat(C.S.parts.filter(p => p.c === 'skin').map(p => p.id)));
   if (R.hide) for (const p of C.S.parts) if (R.hide.test(p.base)) C.S.hidden.add(p.id);
-  if (R.clip != null) { let lo = 1e9, hi = -1e9; for (const p of C.S.parts) { lo = Math.min(lo, p.box.min.x); hi = Math.max(hi, p.box.max.x); } C.setClip(true, 'x', (c.x + R.clip - (lo + hi) / 2) / ((hi - lo) / 2)); clipped = true; $('#bCut')?.setAttribute('aria-pressed', true); }
-  if (R.ghost) for (const p of C.S.parts) if (R.ghost.test(p.base) && (R.side === 'M' || p.side === side || p.side === 'M')) { p.opOverride = 0.22; ghosted.push(p); }
-  setDepth(R.deep ? 'deep' : 'muscle');
-  const dir = V(...R.dir); if (side === 'L' && R.side !== 'M') dir.x = -dir.x;
-  C.flyTo(c, R.d, dir);
+  applyView(0);
   $('#chip') && ($('#chip').innerHTML = `Close-up: <b>${esc(R.n)}</b>${R.side === 'M' ? '' : side === 'R' ? ' (right)' : ' (left)'}. Tap a name to find it.`);
+  renderCard();
   if (!body) return;
   body.innerHTML = `${R.side === 'M' ? '' : `<div class="t-chips"><button data-rgs="R" aria-pressed="${side === 'R'}">Right</button><button data-rgs="L" aria-pressed="${side === 'L'}">Left</button></div>`}
     <div class="t-lbl">Depth</div><div class="t-chips"><button data-rgd="skin">Skin</button><button data-rgd="muscle">Muscles</button><button data-rgd="deep">Deep</button><button data-rgd="bone">Bones</button></div>
@@ -127,8 +362,14 @@ export function openRegion(id, sd) {
       return ok.length ? `<details class="rg-g"${/Bones/.test(t) ? '' : ' open'}><summary>${esc(t)} (${ok.length})</summary><div class="t-chips">${ok.map(k => `<button data-rgi="${esc(k)}">${esc(label(k))}</button>`).join('')}</div></details>` : ''; }).join('')}`;
   body.querySelectorAll('[data-rgs]').forEach(b => b.onclick = () => openRegion(id, b.dataset.rgs));
   body.querySelectorAll('[data-rgd]').forEach(b => b.onclick = () => setDepth(b.dataset.rgd));
-  $$('[data-rgd]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rgd === (R.deep ? 'deep' : 'muscle')));
+  $$('[data-rgd]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rgd === (R.depth || (R.deep ? 'deep' : 'muscle'))));
   body.querySelectorAll('[data-rgi]').forEach(b => b.onclick = () => showItem(b.dataset.rgi));
+}
+function closeRegion() {
+  unghost(); setExplode(0); for (const i of extraHidden) C.S.hidden.delete(i); extraHidden = [];
+  cur = null; curId = ''; step = -1; hiKeys = []; C.glow(null); x3dRestore();
+  for (const s of $$('#rgSel,#rgSel2')) s.value = ''; const b = $('#rgBody'); if (b) b.innerHTML = '';
+  renderCard(); C.showAll();
 }
 function showItem(k) {
   let obj = null;
@@ -138,11 +379,16 @@ function showItem(k) {
   const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(V()), size = box.getSize(V()).length();
   const {camera, controls} = C.get(), dir = camera.position.clone().sub(controls.target).normalize();
   C.flyTo(c, Math.max(6, Math.min(cur ? cur.d : 30, size * 3.2)), dir);
-  C.pick(obj);
+  C.pick(obj); hiKeys = [k]; labelsDirty = true;
   $$('[data-rgi]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rgi === k));
   const stg = $('#stage'); if (stg) { const r = stg.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) stg.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 }
 
+function options() {
+  const by = {}; for (const [k, r] of Object.entries(REGIONS)) (by[r.g || 'More'] ||= []).push([k, r]);
+  return `<option value="">Choose a region...</option>` + [...GROUPS, ...Object.keys(by).filter(g => !GROUPS.includes(g))].filter(g => by[g])
+    .map(g => `<optgroup label="${esc(g)}">${by[g].map(([k, r]) => `<option value="${k}">${esc(r.n)}</option>`).join('')}</optgroup>`).join('');
+}
 function mount() {
   const body = document.querySelector('#tools .t-body'); if (!body) return setTimeout(mount, 400); if ($('#rgSel')) return;
   const st = document.createElement('style');
@@ -150,10 +396,14 @@ function mount() {
 #rgSel{width:100%;margin-bottom:4px;background:#1a232d;color:#e6ebf1;border:1px solid #2f3d4b;border-radius:8px;padding:5px}`;
   document.head.appendChild(st);
   const w = document.createElement('div');
-  w.innerHTML = `<div class="t-lbl">Region close-up</div><select id="rgSel" aria-label="Open a detailed close-up of a body region"><option value="">Choose a region...</option>${Object.entries(REGIONS).map(([k, r]) => `<option value="${k}">${esc(r.n)}</option>`).join('')}</select><div id="rgBody"></div>`;
+  w.innerHTML = `<div class="t-lbl">Region close-up</div><select id="rgSel" aria-label="Open a detailed close-up of a body region">${options()}</select><div id="rgBody"></div>`;
   const ex = $('#exSel')?.closest('div'); ex && ex.parentNode === body ? body.insertBefore(w, ex) : body.appendChild(w);
-  $('#rgSel').onchange = e => openRegion(e.target.value);
-  for (const id of ['tAll', 'tReset', 'tIso']) $('#' + id)?.addEventListener('click', () => { unghost(); cur = null; $('#rgSel').value = ''; $('#rgBody').innerHTML = ''; C.applyLayers(); });
-  window.MSK && (window.MSK.REG = {openRegion, REGIONS});
+  // a second picker beside "Show only" so the close-ups are one tap away without opening Explore
+  const pb = $('#pickbar'); if (pb && !$('#rgSel2')) { const l = document.createElement('label'); l.innerHTML = `Close-up <select id="rgSel2" aria-label="Detailed close-up of a body region">${options()}</select>`; pb.prepend(l); }
+  for (const s of $$('#rgSel,#rgSel2')) s.onchange = e => e.target.value ? openRegion(e.target.value) : closeRegion();
+  for (const id of ['tAll', 'tReset', 'tIso', 'bReset', 'bWhole']) $('#' + id)?.addEventListener('click', () => { if (cur) closeRegion(); });
+  window.MSK && (window.MSK.REG = {openRegion, closeRegion, goStep, applyView, REGIONS, miss:() => { const out = []; for (const [id, R] of Object.entries(REGIONS)) { openRegion(id); for (const t of R.tour || []) for (const k of t.hi || []) if (!meshesFor(k).length) out.push(id + ':' + k); } closeRegion(); return [...new Set(out)]; }, state:() => ({id:curId, step, viewIx, side})});
+  const q = new URLSearchParams(location.search).get('region'); if (q && REGIONS[q]) setTimeout(() => openRegion(q), 300);
 }
+let rzT = 0; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (cur) renderCard(); }, 200); });
 mount();

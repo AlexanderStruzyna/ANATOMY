@@ -36,6 +36,7 @@
     SIMS.map(([d, ic, t, sub]) => `<a href="${base}${d}/" data-d="${d}" class="${d === here ? 'cur' : ''}"${d === here ? ' aria-current="page"' : ''}><i>${ic}</i><span><b>${t}${FAV.includes(d) ? ' <em class="fv" aria-label="favourite">★</em>' : ''}</b><small>${sub}</small></span></a>`).join('') +
     `<a class="opm" href="#parts" style="display:none"><i>🔬</i><span><b>Anatomy and physiology</b><small>Every part, layer and cell, plus how it all works</small></span></a>` +
     `<a class="exm" href="#exam" style="display:none"><i>📝</i><span><b>Exam review</b><small>Every question for this simulator, by topic</small></span></a>` +
+    `<a class="pgm" href="${onPages ? (here ? '../' : './') : SITE}progress.html"><i>📈</i><span><b>My progress</b><small>Weak topics and spaced review across every simulator</small></span></a>` +
     (here ? `<a class="trm" href="#travel"><i>↕</i><span><b class="trmt">Hide travel bar</b><small>The up and down body slider on the side of the 3D view</small></span></a>` : '') +
     `<a class="home" href="${onPages ? (here ? '../' : './') : SITE}"><i>🏠</i><span><b>All simulators</b></span></a>` +
     `<a class="orgm" href="${onPages ? (here ? '../' : './') : SITE}#organize"><i>☆</i><span><b>Favourites and order</b><small>Star and reorder simulators on the home page</small></span></a></div>`;
@@ -236,7 +237,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
 // offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
 (function () {
   if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
-  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
+  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine|blood)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
   function go() {
     navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
       // first visit: the files this page already loaded were not seen by the cache yet, so hand it their addresses

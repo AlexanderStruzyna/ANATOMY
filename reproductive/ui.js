@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=162';
+import * as C from './core.js?v=177';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=162';
-import {CASES, GROUPS, caseById} from './cases.js?v=162';
-import {EXAMS, REVIEW} from './exam.js?v=162';
-import {QB} from './qbank.js?v=162';
-import {IMG, IMGP} from './images.js?v=162';
-import {initTreat} from './treat.js?v=162';
-import {initLearn} from './learn.js?v=162';
-import * as PGX from './pregui.js?v=162';
+import {INFO, keyFor} from './info.js?v=177';
+import {CASES, GROUPS, caseById} from './cases.js?v=177';
+import {EXAMS, REVIEW} from './exam.js?v=177';
+import {QB} from './qbank.js?v=177';
+import {IMG, IMGP} from './images.js?v=177';
+import {initTreat} from './treat.js?v=177';
+import {initLearn} from './learn.js?v=177';
+import * as PGX from './pregui.js?v=177';
 import './travel.js?v=18';
-import * as LAB from './labour.js?v=162';
-import * as TLM from './timeline.js?v=162';
+import * as LAB from './labour.js?v=177';
+import * as TLM from './timeline.js?v=177';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -293,7 +293,10 @@ function drawMale(cv) {
 
 // ---------------- Cases ----------------
 function clearCase() { UI.tlStop?.(); UI.caseId = null; C.setFocus(null); UI.focusObjs = null; UI.focusCtx = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opt = {}) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = caseById(id); if (!c) return; clearCase(); UI.caseId = id;
   if (c.sex !== 'B' && S.sex !== c.sex) { C.setSex(c.sex); buildExplore(); }
   if (c.sex === 'B' && c.preg && S.sex !== 'F') { C.setSex('F'); buildExplore(); }
@@ -415,7 +418,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=162').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=177').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
