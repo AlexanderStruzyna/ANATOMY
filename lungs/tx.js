@@ -3,7 +3,7 @@
 import {Sx, pbw, baseVent} from './phys.js?v=43';
 import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=43';
 import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=43';
-import {VS} from './path.js?v=43';
+import {VS} from './path.js?v=44';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
