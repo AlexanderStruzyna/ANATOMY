@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=175';
+import * as C from './core.js?v=177';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=175';
-import {CASES, GROUPS, caseById} from './cases.js?v=175';
-import {EXAMS, REVIEW} from './exam.js?v=175';
-import {QB} from './qbank.js?v=175';
-import {IMG, IMGP} from './images.js?v=175';
-import {initTreat} from './treat.js?v=175';
-import {initLearn} from './learn.js?v=175';
-import * as PGX from './pregui.js?v=175';
+import {INFO, keyFor} from './info.js?v=177';
+import {CASES, GROUPS, caseById} from './cases.js?v=177';
+import {EXAMS, REVIEW} from './exam.js?v=177';
+import {QB} from './qbank.js?v=177';
+import {IMG, IMGP} from './images.js?v=177';
+import {initTreat} from './treat.js?v=177';
+import {initLearn} from './learn.js?v=177';
+import * as PGX from './pregui.js?v=177';
 import './travel.js?v=18';
-import * as LAB from './labour.js?v=175';
-import * as TLM from './timeline.js?v=175';
+import * as LAB from './labour.js?v=177';
+import * as TLM from './timeline.js?v=177';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -115,24 +115,40 @@ function setLabels(ids) {
   }
   for (const ov of S.ov) { const n = ov.userData.ov?.n2 || ov.userData.ov?.n; if (!n || typeof n !== 'string' || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
 }
+UI.setLabels = setLabels;
 const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3();
 C.on('frame', () => {
   // place each label just above its part, then nudge overlapping labels apart and draw a leader line back to the part
   const placed = [], st = $('#labels');
+  // keep labels off the case note and the step-by-step bar: they count as already-placed boxes, so labels lift above them
+  if (labs.length) { const sr = st.getBoundingClientRect(); for (const ob of document.querySelectorAll('#look.on,#tlbar.on,#fxlab .fxl')) { const r = ob.getBoundingClientRect(); if (r.width) placed.push([r.left - sr.left, r.top - sr.top, r.width, r.height]); } }
   let svg = st.querySelector('svg.lead'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'lead'); st.prepend(svg); }
   let lines = '';
   for (const l of labs) {
-    let vis = true, x = l.o; while (x) { if (!x.visible) { vis = false; break; } x = x.parent; }
-    if (!vis) { l.el.style.display = 'none'; continue; }
-    tmpB.setFromObject(l.o); if (tmpB.isEmpty()) { l.el.style.display = 'none'; continue; }
-    tmpB.getCenter(tmpV); const a = C.project(tmpV); tmpV.y = tmpB.max.y; const s = C.project(tmpV);
-    if (!s || !a) { l.el.style.display = 'none'; continue; }
+    let vis = true, x = l.o, top = l.o; while (x) { if (!x.visible) { vis = false; break; } top = x; x = x.parent; } if (!top.isScene) vis = false;   // removed findings lose their label
+    if (!vis) { l.el.style.display = 'none'; l.on = 0; continue; }
+    // anchor: animated findings (falling droplets) anchor on their fixed source point, never on the moving drops,
+    // so the label stays still (the box of the drops changed every frame and made the label vibrate)
+    let a, s; const stm = l.o.userData?.stream;
+    if (stm) { tmpV.copy(stm.from); l.o.localToWorld(tmpV); a = C.project(tmpV); tmpV.y += 1.2; s = C.project(tmpV); }
+    else { tmpB.setFromObject(l.o); if (tmpB.isEmpty()) { l.el.style.display = 'none'; continue; }
+      tmpB.getCenter(tmpV); a = C.project(tmpV); tmpV.y = tmpB.max.y; s = C.project(tmpV); }
+    if (!s || !a) { l.el.style.display = 'none'; l.on = 0; continue; }
     l.el.style.display = 'block'; const w = l.el.offsetWidth, h = l.el.offsetHeight;
     let bx = s[0] - w / 2, by = s[1] - h * 1.2 - 4;
     for (let k = 0; k < 12; k++) { const hit = placed.find(r => bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && by < r[1] + r[3] + 3 && by + h + 3 > r[1]); if (!hit) break; by = hit[1] - h - 3; }
-    if (by < 2) by = Math.max(2, by);
+    if (by < 2) {   // pushed off the top: go below whatever it hit instead
+      by = s[1] - h * 1.2 - 4;
+      for (let k = 0; k < 12; k++) { const hit = placed.find(r => bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && by < r[1] + r[3] + 3 && by + h + 3 > r[1]); if (!hit) break; by = hit[1] + hit[3] + 3; }
+      by = Math.max(2, by);
+    }
     placed.push([bx, by, w, h]);
-    l.el.style.transform = `translate(${bx}px,${by}px)`;
+    // steady the label: ignore sub-3 px wobble (breathing, pulsing tissue, rounding), glide on real moves
+    if (l.x == null || !l.on) { l.x = bx; l.y = by; l.mv = 0; }
+    else { const dx = bx - l.x, dy = by - l.y, d = Math.hypot(dx, dy);
+      if (d > 40) { l.x = bx; l.y = by; l.mv = 0; } else if (l.mv || d > 3) { l.x += dx * 0.35; l.y += dy * 0.35; l.mv = d > 0.6; } }
+    l.on = 1;
+    l.el.style.transform = `translate(${Math.round(l.x)}px,${Math.round(l.y)}px)`; bx = l.x; by = l.y;
     if (Math.hypot(s[0] - (bx + w / 2), a[1] - (by + h)) > h * 1.5) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${bx + w / 2}" y2="${by + h}"/><circle cx="${a[0]}" cy="${a[1]}" r="2.5"/>`;
   }
   svg.innerHTML = lines;
@@ -276,7 +292,7 @@ function drawMale(cv) {
 }
 
 // ---------------- Cases ----------------
-function clearCase() { UI.caseId = null; C.setFocus(null); UI.focusObjs = null; UI.focusCtx = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
+function clearCase() { UI.tlStop?.(); UI.caseId = null; C.setFocus(null); UI.focusObjs = null; UI.focusCtx = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
 
 window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opt = {}) {
@@ -334,7 +350,7 @@ UI.caseView = caseView;
 TLM.initTimeline(UI);
 function renderCase(c) {
   const im = IMG[c.id];
-  $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
+  $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p><button class="btn sm go tlstart" id="tlgo" title="Watch this case unfold step by step, animated on the model">🎬 Step by step</button>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
     <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
     <div class="bar"><button class="btn go" id="ctreat">🎯 Treat this patient</button><button class="btn" id="cshow">👁 Show the problem</button></div>
     <div id="tlbox"></div>
@@ -345,6 +361,7 @@ function renderCase(c) {
     <h3>Management</h3><ul>${c.mgmt.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
   TLM.render(c);
+  $('#tlgo').onclick = () => { UI.tlStart?.(); document.body.classList.remove('drawer'); const sg = $('#stage'), r = sg.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) sg.scrollIntoView({block:'start', behavior:'smooth'}); };
   $('#ctreat').onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); };
   { const jb = $('#jumptx'); if (jb) jb.onclick = () => { tab('chal'); document.dispatchEvent(new CustomEvent('treatgo', {detail:c.id})); }; }
   $('#cshow').onclick = () => { caseView(c); const id = (c.hl || [])[0]; if (id) setTimeout(() => UI.showPart(id), 950); };
@@ -401,7 +418,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=175').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=177').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
