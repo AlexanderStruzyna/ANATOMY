@@ -1,0 +1,161 @@
+# Reproductive differentials, part 1: obstetrics. US English.
+
+## pph | Postpartum hemorrhage
+@ reproductive: pph pphhtn secpph retained
+- Tone (uterine atony) | Soft, boggy uterus above the umbilicus; the cause in about 70%. Massage, oxytocin, then other uterotonics (avoid methylergonovine in hypertension, carboprost in asthma).
+- Trauma | Firm uterus but ongoing bleeding: cervical, vaginal or perineal tears, uterine rupture or inversion.
+- Tissue | Retained placenta or membranes; placenta incomplete on inspection, ultrasound shows contents.
+- Thrombin | Coagulopathy from abruption, amniotic fluid embolism, HELLP or dilution; check fibrinogen (under 200 mg/dL predicts severe bleeding).
+- Secondary PPH (after 24 hours to 12 weeks) | Endometritis or retained tissue; fever and tender uterus.
+= Blood loss of 1000 mL or more (or any loss with signs of shock) within 24 hours of birth, with the 4 Ts worked through; give tranexamic acid within 3 hours.
+
+## aph | Bleeding in the second half of pregnancy
+@ reproductive: previa abruption vasaprevia accreta
+- Placenta previa | Painless bright red bleeding, soft uterus, placenta over the cervix on ultrasound; no digital vaginal exam.
+- !Placental abruption | Painful bleeding with a hard, tender uterus, contractions and fetal distress; bleeding can be concealed and ultrasound often misses it.
+- Vasa previa | Bleeding when membranes rupture with sudden fetal bradycardia; fetal blood, so the baby can bleed out fast.
+- Uterine rupture | Previous cesarean, loss of fetal station, severe pain.
+- Cervical causes | Ectropion, polyp, infection; small amounts, reassuring fetal heart.
+- Placenta accreta spectrum | Previa over a previous cesarean scar; loss of the clear zone and lacunae on ultrasound.
+= Ultrasound for placental site, fetal monitoring, Kleihauer-Betke test and coagulation studies; clinical diagnosis for abruption.
+
+## htn-preg | Hypertensive disorders of pregnancy
+@ reproductive: preeclampsia eclampsia
+- Chronic hypertension | BP high before 20 weeks.
+- Gestational hypertension | BP 140/90 or more after 20 weeks without proteinuria or organ damage.
+- Pre-eclampsia with severe features | BP 160/110 or more, platelets under 100,000, liver enzymes twice normal, creatinine over 1.1 mg/dL, pulmonary edema, headache or visual symptoms.
+- !Eclampsia vs epilepsy, stroke or PRES | Seizure in pregnancy or up to 6 weeks postpartum with hypertension is eclampsia until proven otherwise; magnesium sulfate.
+- TTP or HUS, lupus flare, acute fatty liver | Hemolysis, kidney failure or low glucose with less hypertension.
+= New hypertension after 20 weeks with proteinuria (protein to creatinine ratio 0.3 or more) or organ damage; treat BP 160/110 or more within 30 to 60 minutes (labetalol, hydralazine, nifedipine).
+
+## uterine-rupture | Uterine rupture
+@ reproductive: rupture
+- Placental abruption | Tender, hard uterus but presenting part stays.
+- Normal labor pain | Fetal heart normal, progress continues.
+- Uterine inversion | Fundus not felt, mass in the vagina.
+- Bladder injury | Hematuria in labor after a previous cesarean; bladder adherent to the scar.
+= Prolonged fetal bradycardia (most common first sign), loss of station, abdominal pain and bleeding in a trial of labor after cesarean; laparotomy.
+
+## labor-emerg | Labor and delivery emergencies
+@ reproductive: cordprolapse dystocia inversion tachysys variable labour breech
+- Cord prolapse | Cord felt or seen after membranes rupture with fetal bradycardia: lift the presenting part, knee-chest position, emergency cesarean.
+- Shoulder dystocia | Turtle sign after delivery of the head: McRoberts, suprapubic pressure, then internal maneuvers (HELPERR).
+- Uterine inversion | Shock out of proportion to blood loss, fundus not palpable: replace immediately.
+- Tachysystole | More than 5 contractions in 10 minutes over 30 minutes: stop oxytocin, terbutaline.
+- Variable decelerations | Cord compression; reposition, amnioinfusion; recurrent with low variability needs delivery.
+- Normal labor | Regular contractions with cervical change and a category I tracing.
+- Breech | External cephalic version at 37 weeks or planned cesarean.
+= Fetal heart tracing category, examination and the specific signs of each emergency.
+
+## afe | Amniotic fluid embolism
+@ reproductive: afe
+- !Massive PE | Slower onset, DVT, no DIC early.
+- Anaphylaxis | Rash, wheeze and hypotension after a drug, without DIC.
+- Eclampsia | Hypertension, seizure without collapse and DIC.
+- Hemorrhagic shock | Visible blood loss first.
+- Local anesthetic toxicity | Epidural or block, seizures and arrhythmias; lipid emulsion.
+- Peripartum cardiomyopathy or MI | Gradual or ECG findings.
+= Sudden hypoxia, cardiovascular collapse and DIC during labor or within 30 minutes of delivery, a clinical diagnosis after excluding the others.
+
+## chorio | Intra-amniotic infection
+@ reproductive: chorio endometritis gbslabour
+- Epidural fever | Low-grade, no tachycardia or foul fluid.
+- Urinary infection | Dysuria, positive urine culture.
+- Endometritis | Fever after delivery with a tender uterus and foul lochia.
+- Group B strep carrier | Colonized but well; give penicillin in labor to prevent neonatal infection.
+- Appendicitis | Localized right-sided pain and tenderness; appendix moves up in pregnancy.
+= Maternal fever 39 °C, or 38 to 38.9 with fetal tachycardia, maternal white cells over 15,000 or purulent fluid; ampicillin plus gentamicin.
+
+## ptl | Preterm labor and rupture of membranes
+@ reproductive: ptl pprom insuff
+- Braxton Hicks contractions | Irregular, no cervical change, negative fetal fibronectin.
+- Urinary infection or pyelonephritis | Dysuria and pyuria; infection can trigger contractions.
+- Placental abruption | Painful bleeding with a tender, firm uterus.
+- Cervical insufficiency | Painless dilation in the second trimester.
+- Urine leak vs PPROM | Nitrazine, ferning and pooling, or AmniSure test.
+= Regular contractions with cervical change before 37 weeks; steroids at 24 to 34 weeks, magnesium for neuroprotection under 32 weeks.
+
+## early-preg-bleed | Early pregnancy bleeding and pain
+@ reproductive: ectopic ectstable miscarriage septicab mole scarectopic gtn
+- !Ectopic pregnancy | Positive hCG with no intrauterine pregnancy on transvaginal ultrasound and hCG above about 3500 IU/L, adnexal mass, free fluid; rupture causes shock.
+- Miscarriage (threatened, incomplete, complete) | Bleeding and cramps with an intrauterine pregnancy; open cervix in inevitable or incomplete.
+- Molar pregnancy | Very high hCG, hyperemesis, snowstorm pattern, early pre-eclampsia.
+- Corpus luteum cyst rupture | Free fluid with an intrauterine pregnancy or none.
+- Cesarean scar pregnancy | Sac in the scar niche; dangerous bleeding.
+- Septic abortion | Fever, foul discharge, after instrumentation.
+= hCG with transvaginal ultrasound (and serial hCG when unclear); treat any woman of reproductive age with pain and shock as a ruptured ectopic until proven otherwise.
+
+## hg | Hyperemesis gravidarum
+@ reproductive: hg
+- Molar or twin pregnancy | High hCG; ultrasound.
+- Gastroenteritis | Diarrhea, short illness.
+- Hyperthyroidism | Graves rather than hCG-driven transient thyrotoxicosis.
+- Pancreatitis, hepatitis, pyelonephritis | Specific labs.
+- !Wernicke encephalopathy | Complication: give thiamine.
+= Severe vomiting from early pregnancy with weight loss over 5%, ketonuria and dehydration, after excluding other causes.
+
+## rfm | Reduced fetal movements and growth restriction
+@ reproductive: rfm
+- Normal fetal sleep cycle | Movements return within 2 hours with a normal CTG.
+- Fetal growth restriction | Estimated weight under the 10th centile, abnormal umbilical artery Doppler; placental cause.
+- !Stillbirth | No heartbeat on ultrasound.
+- Placental abruption | Pain or bleeding with a tender uterus.
+- Feto-maternal hemorrhage | Sinusoidal pattern and a positive Kleihauer-Betke test.
+= CTG then ultrasound for growth, fluid and Doppler; growth restriction at 36 weeks with abnormal Doppler means planned delivery.
+
+## rhd | Rh(D) alloimmunization prevention
+@ reproductive: rhd
+- Rh-negative woman already sensitized | Positive antibody screen: anti-D no longer helps; monitor the fetus with MCA Doppler.
+- Other red cell antibodies (Kell, c) | Different antibody on screen, can also cause fetal anemia.
+- Large feto-maternal hemorrhage | Kleihauer-Betke test shows more fetal blood than the standard dose covers.
+- Placental cause of bleeding | Previa or abruption still need their own workup.
+= Rh-negative mother with a negative antibody screen and a sensitizing event (bleeding, trauma, procedures, delivery of an Rh-positive baby): give anti-D immune globulin within 72 hours, sized by the Kleihauer-Betke result.
+
+## syphilis | Syphilis in pregnancy
+@ reproductive: syphilis
+- Genital herpes | Painful multiple vesicles and ulcers; HSV PCR.
+- Chancroid | Painful ulcer with tender suppurating nodes.
+- Trauma or fixed drug eruption | History of trauma or the same drug each time.
+- False-positive nontreponemal test | Pregnancy, lupus, antiphospholipid; treponemal test negative.
+= Painless indurated chancre with positive treponemal and nontreponemal tests; benzathine penicillin G only (desensitize if allergic) to prevent congenital syphilis.
+
+## ppcm | Peripartum cardiomyopathy
+@ reproductive: ppcm
+- Normal pregnancy breathlessness and edema | Normal BNP and echo.
+- Pre-eclampsia with pulmonary edema | Hypertension and proteinuria, preserved EF.
+- !PE or amniotic fluid embolism | Sudden; RV strain.
+- Pre-existing cardiomyopathy or valve disease | Known before pregnancy.
+- Takotsubo or MI (SCAD) | Chest pain, regional wall motion.
+= Heart failure in the last month of pregnancy or within 5 months after, with EF under 45% and no other cause; bromocriptine is considered, and ACE inhibitors only after delivery.
+
+## perinatal-mood | Postpartum psychosis and depression
+@ reproductive: ppsych pnd pmdd
+- Baby blues | Tearful in the first 2 weeks, resolves; no impairment.
+- Postnatal depression | Low mood, anhedonia and poor bonding over 2 weeks; Edinburgh score; ask about suicide.
+- !Postpartum psychosis | Abrupt onset in the first 2 weeks with confusion, mania, delusions; history of bipolar disorder; emergency admission.
+- Thyroiditis or anemia | Thyroid tests and hemoglobin.
+- Premenstrual dysphoric disorder | Symptoms only in the luteal phase, clear within days of the period; daily charting over 2 cycles.
+= Clinical assessment with timing, screening scales and safety risk.
+
+## pdph | Post-dural puncture headache
+@ reproductive: pdph
+- !Pre-eclampsia or PRES | Hypertension, not positional, visual symptoms.
+- !Cerebral venous thrombosis | Postpartum, constant headache, seizures; MR venogram.
+- Subdural hematoma | Can follow PDPH; persistent despite lying flat.
+- Migraine or tension headache | Previous similar headaches.
+- Meningitis | Fever, neck stiffness and photophobia not relieved by lying flat.
+= Headache that comes within 15 minutes of sitting or standing and eases lying flat, within 5 days of an epidural or spinal; epidural blood patch if severe.
+
+## oasis | Obstetric anal sphincter injury
+@ reproductive: oasis
+- Second-degree tear | Perineal muscles only, sphincter intact on rectal exam.
+- Buttonhole tear of the rectum | Rectal mucosa torn with intact sphincter.
+- Hematoma | Swelling and pain without a sphincter gap.
+= Rectal exam after every vaginal birth: third degree involves the anal sphincter (3a under 50% of external, 3b over 50%, 3c internal), fourth degree the rectal mucosa; repair in theater.
+
+## fgm | Female genital cutting in pregnancy
+@ reproductive: fgm
+- Lichen sclerosus scarring | White fragile skin, no history of cutting.
+- Obstetric tear scarring | Scarring from a previous delivery rather than cutting.
+- Vulvar cysts | Inclusion cysts are a complication, not a separate cause.
+= History and examination classifying the type (WHO types 1 to 4); type 3 (infibulation) may need deinfibulation before or during labor.

@@ -1,0 +1,112 @@
+# Skeletal and muscle differentials, part 2: hip, leg, foot, spine, pelvis, face, systemic. US English.
+
+## hip-frac | Hip fracture
+@ musculoskeletal: nof intertroch femoral-neck-stress periprosthetic aff
+- Pubic ramus fracture | Can walk with pain, groin tenderness, ramus fracture on film.
+- Hip contusion | Normal MRI after a fall; a normal X-ray does not exclude an occult fracture.
+- Hip dislocation | Shortened, internally rotated after high energy (posterior).
+- Pathological fracture | Lytic lesion, minimal trauma.
+- Atypical femoral fracture | Thigh ache then a transverse subtrochanteric break on long-term bisphosphonates; check the other side.
+- Femoral neck stress fracture | Runner or recruit with groin pain on loading; tension-side fractures need fixation.
+= Shortened, externally rotated leg with X-ray (or MRI if X-ray normal) showing the fracture; surgery within 36 hours.
+
+## femur | Femoral shaft and distal femur fractures
+@ musculoskeletal: femoral-shaft distal-femur gunshot-femur
+- !Hemorrhagic shock | Up to 1.5 L blood loss in the thigh.
+- Hip fracture or dislocation | Image the hip in every femoral shaft fracture (ipsilateral neck fracture).
+- Knee injury | Ligament and popliteal artery injuries with distal femur fractures.
+- Fat embolism | 24 to 72 hours later.
+- !Vascular injury | Gunshot or distal fractures: check pulses and ABI.
+= X-ray of the whole femur with hip and knee; traction splint and early fixation.
+
+## knee-frac | Knee fractures
+@ musculoskeletal: patella-fracture tibial-plateau
+- Patellar or quadriceps tendon rupture | High or low patella, no fracture.
+- Bipartite patella | Smooth edges, upper outer corner, often both knees.
+- Ligament injury | No fracture on CT.
+- Compartment syndrome | Watch after plateau fractures.
+= X-ray (CT for plateau fractures); loss of straight leg raise means the extensor mechanism is broken.
+
+## tibia | Tibial shaft, open and pilon fractures
+@ musculoskeletal: tibial-shaft open-fracture pilon toddlers
+- !Compartment syndrome | Pain on passive stretch after tibial fractures.
+- Open fracture | Any wound near the fracture: antibiotics within 1 hour, tetanus, debridement.
+- Ankle fracture | Pilon involves the joint surface from axial load.
+- Toddler fracture | Spiral tibial fracture in a child refusing to walk; nonaccidental injury if not walking yet.
+= X-ray of the whole tibia with knee and ankle; Gustilo grade for open fractures.
+
+## hip-disl | Hip dislocation
+@ musculoskeletal: hip-posterior acetabulum
+- Femoral neck fracture | Shortened and externally rotated.
+- Acetabular fracture | Often with posterior dislocation; CT.
+- Pelvic ring injury | Other pelvic fractures.
+- !Sciatic nerve injury | Foot drop after posterior dislocation.
+= Shortened, flexed, adducted, internally rotated leg with X-ray; reduce within 6 hours to lower avascular necrosis risk.
+
+## knee-lig | Knee ligament and meniscus injuries
+@ musculoskeletal: acl pcl mcl plc meniscus unhappy-triad patella-dislocation
+- ACL tear | Pop, rapid swelling (hemarthrosis), positive Lachman.
+- PCL tear | Dashboard injury, posterior sag.
+- MCL sprain | Valgus stress pain, no big effusion.
+- Posterolateral corner | Dial test; often missed and causes instability.
+- Meniscus tear | Joint line tenderness, locking, slower swelling.
+- Patellar dislocation | Patella displaced laterally, apprehension.
+- Tibial plateau fracture | Fracture on CT.
+= Exam (Lachman, drawer, varus and valgus stress, McMurray) and MRI.
+
+## ext-mech | Quadriceps and patellar tendon rupture
+@ musculoskeletal: quad-tendon patellar-tendon
+- Patella fracture | Fracture on X-ray.
+- Knee effusion | Swelling without extensor loss.
+- Femoral nerve palsy | Weak quadriceps without a gap.
+= Cannot do a straight leg raise, palpable gap, patella low (quad) or high (patellar tendon); surgery within 2 weeks.
+
+## knee-pain-chronic | Knee pain from overuse and arthritis
+@ musculoskeletal: patellar-tendinopathy osgood itb pfps pes-anserine knee-oa ocd-knee prepatellar-bursitis baker-cyst
+- Patellar tendinopathy | Pain at the lower pole on jumping.
+- Osgood-Schlatter | Teenager with tibial tubercle pain.
+- Patellofemoral pain | Anterior pain with stairs and sitting.
+- IT band syndrome | Lateral pain in runners.
+- Osteoarthritis | Older, morning stiffness under 30 minutes, joint space loss.
+- Osteochondritis dissecans | Young athlete, lesion on X-ray or MRI.
+- Baker cyst rupture | Calf swelling mimics DVT.
+- !Septic arthritis | Hot swollen joint with fever.
+= Location of pain with exam, X-ray or MRI.
+
+## achilles | Achilles and calf injuries
+@ musculoskeletal: achilles achilles-tendinopathy gastroc-tear sever
+- Achilles rupture | Positive Thompson test, palpable gap.
+- Calf tear | Medial gastrocnemius, tennis leg.
+- !DVT | Swollen calf without a sports injury.
+- Sever disease | Heel pain in a growing child.
+- Plantar fasciitis | Morning heel pain.
+= Thompson test and ultrasound.
+
+## ankle | Ankle sprain and fracture
+@ musculoskeletal: ankle-sprain high-ankle maisonneuve weber-b weber-a weber-c bimalleolar
+- Lateral ligament sprain | Tender anteriorly, no bony tenderness (Ottawa rules negative).
+- Syndesmosis sprain | Squeeze test positive.
+- Maisonneuve fracture | Proximal fibula fracture with ankle injury: palpate the fibular head.
+- Fifth metatarsal fracture | Lateral foot tenderness.
+- Lateral talar process fracture | Snowboarder with lateral ankle pain; easily missed on X-ray, CT shows it.
+= Ottawa rules and X-ray; Weber classification by level of the fibular fracture to the syndesmosis.
+
+## foot-frac | Foot fractures
+@ musculoskeletal: calcaneus talus-neck lisfranc jones fifth-mt-avulsion metatarsal-stress
+- Lisfranc injury | Plantar bruising, gap between first and second metatarsal; easily missed.
+- Jones fracture | Metaphyseal-diaphyseal, poor healing.
+- Fifth metatarsal avulsion | Fracture at the very base (tuberosity) from the peroneus brevis pull; heals well in a boot.
+- Calcaneus fracture | Fall from height: check the spine.
+- Talus neck fracture | Avascular necrosis risk.
+- Stress fracture | Gradual pain, MRI.
+= X-ray (weight-bearing for Lisfranc) and CT.
+
+## heel | Plantar heel pain and big toe problems
+@ musculoskeletal: plantar-fasciitis hallux-valgus hallux-rigidus
+- Plantar fasciitis | Sharp pain at the medial heel with the first steps in the morning, eases after walking.
+- Calcaneal stress fracture | Pain on squeezing the heel from both sides, runners or osteoporosis; MRI.
+- Tarsal tunnel syndrome | Burning and numbness in the sole, Tinel sign behind the medial malleolus.
+- Gout | Sudden hot, red first MTP joint (podagra) with urate crystals.
+- Hallux rigidus vs hallux valgus | Rigidus: stiff, painful first MTP with a dorsal bony bump; valgus: big toe drifting toward the second toe with a medial bunion.
+= Clinical exam with weight-bearing X-ray of the foot.
+

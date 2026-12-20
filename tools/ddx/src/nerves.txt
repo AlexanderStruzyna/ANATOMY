@@ -1,0 +1,485 @@
+# Nervous system differentials (and shared spine and peripheral nerve entries). US English.
+
+## rad-c5 | C5 radiculopathy
+@ nervous-system: c5rad c5palsy
+- Rotator cuff tear | Pain and weakness with painful arc, normal sensation and reflexes, MRI shows the tear.
+- Axillary nerve injury | Deltoid weakness with a patch of numbness over the lateral shoulder, after dislocation; biceps normal.
+- Neuralgic amyotrophy (Parsonage-Turner) | Severe pain for days, then patchy weakness and wasting; not dermatomal.
+- Suprascapular neuropathy | Supraspinatus and infraspinatus wasting with no sensory loss.
+= Neck pain radiating to the shoulder with deltoid and biceps weakness, reduced biceps reflex and a C4-5 disc or foraminal narrowing on MRI.
+* C5 palsy after cervical decompression appears 1 to 4 days later and usually recovers.
+
+## rad-c6 | C6 radiculopathy
+@ nervous-system: c6rad stinger
+@ musculoskeletal: cervical-radiculopathy
+- Carpal tunnel syndrome | Numbness in thumb to ring finger (splitting the ring finger), worse at night, positive Phalen and Tinel; neck movement does not change it; reflexes normal.
+- De Quervain tenosynovitis | Radial wrist pain with positive Finkelstein test, no numbness.
+- Lateral epicondylitis | Elbow pain on wrist extension, no neurological signs.
+- Brachial plexus stretch (stinger) | Transient burning down the arm after a hit, clears in minutes.
+= Neck pain radiating to the thumb and index finger, weak wrist extension and elbow flexion, reduced brachioradialis reflex, positive Spurling test and a C5-6 disc on MRI.
+
+## rad-c7 | C7 radiculopathy
+@ nervous-system: c7rad
+- Radial nerve palsy | Wrist drop with sparing of the triceps (spiral groove), sensory loss on the back of the hand; neck normal.
+- Posterior interosseous palsy | Finger drop without wrist drop or sensory loss.
+- Thoracic outlet syndrome | Ulnar side symptoms with arm elevation.
+= Middle finger numbness with triceps and wrist flexor weakness, reduced triceps reflex and a C6-7 disc on MRI.
+
+## rad-c8 | C8 radiculopathy
+@ nervous-system: c8rad
+- Ulnar neuropathy at the elbow | Numbness of little finger and half the ring finger; forearm (medial cutaneous nerve) spared; thumb flexor (FPL) normal.
+- !Pancoast tumor | Shoulder pain, Horner syndrome and hand weakness in a smoker.
+- Thoracic outlet syndrome | Symptoms with overhead activity, cervical rib.
+- ALS | Weakness and wasting with no sensory loss, fasciculations, brisk reflexes.
+= Numbness of the little finger and medial forearm with weak finger flexors and intrinsics, and a C7-T1 disc on MRI.
+
+## rad-l3l4 | L3 or L4 radiculopathy
+@ nervous-system: l3rad l4rad x4_farlat
+- Femoral neuropathy | Quadriceps weakness without adductor (obturator) weakness; after a psoas hematoma or pelvic surgery.
+- Meralgia paresthetica | Purely sensory over the lateral thigh, no weakness or reflex change.
+- Hip osteoarthritis | Groin pain with internal rotation, no neurological signs.
+- Diabetic amyotrophy | Severe thigh pain, then weakness and weight loss.
+= Anterior thigh or medial leg pain with weak knee extension, reduced knee reflex, positive femoral stretch test and a disc at L3-4 (or a far-lateral L4-5 disc) on MRI.
+
+## rad-l5 | L5 radiculopathy
+@ nervous-system: l5rad redisc
+@ musculoskeletal: l4l5-disc
+- Common fibular (peroneal) palsy | Foot drop with weak eversion but normal inversion and hip abduction; at the fibular neck.
+- Sciatic neuropathy | Weakness of both fibular and tibial divisions, after hip surgery or injection.
+- Lumbosacral plexopathy | Several roots, diabetes or cancer.
+- Hip pathology | Buttock and groin pain without neurological signs.
+= Pain to the dorsum of the foot and big toe with weak dorsiflexion, big toe extension, inversion and hip abduction, positive straight leg raise and an L4-5 disc on MRI.
+* Ankle inversion (tibialis posterior, L5 through tibial nerve) is weak in L5 radiculopathy but normal in a fibular palsy.
+
+## rad-s1 | S1 radiculopathy
+@ nervous-system: s1rad
+@ musculoskeletal: microdiscectomy
+- Piriformis (deep gluteal) syndrome | Buttock pain, worse sitting, normal reflexes.
+- Hamstring injury | Posterior thigh pain with a specific injury.
+- Tarsal tunnel syndrome | Sole numbness, Tinel at the medial ankle.
+- Achilles tendinopathy | Heel pain with normal reflexes.
+= Pain to the lateral foot and sole with weak plantar flexion, reduced ankle reflex and an L5-S1 disc on MRI.
+
+## zoster | Herpes zoster
+@ nervous-system: zoster zostV1 dtrad x4_tdiab
+- !Cardiac or abdominal pain | Pre-eruptive thoracic zoster mimics MI, cholecystitis or renal colic.
+- Diabetic truncal radiculopathy | Band-like pain with weight loss and diabetes, no rash.
+- Contact dermatitis | Itchy rash in the shape of the contact, not a dermatome, no pain beforehand.
+- Herpes simplex | Recurrent at the same site.
+= Painful vesicular rash in one dermatome, confirmed by PCR of vesicle fluid.
+* V1 zoster with a lesion on the tip of the nose (Hutchinson sign) means eye involvement: urgent ophthalmology.
+
+## sci | Traumatic spinal cord injury
+@ nervous-system: sci_c3 sci_c4 sci_c5 sci_c6 sci_c7 sci_t6 sci_t10 asia_c asia_d sciwora
+@ musculoskeletal: neurogenic-shock jumped-facets
+- Spinal shock | Flaccid areflexia below the injury for days to weeks; the final grade is judged after it resolves (bulbocavernosus reflex returns).
+- Neurogenic vs hemorrhagic shock | Neurogenic: hypotension with bradycardia and warm skin; hemorrhagic: tachycardia and cold skin. Polytrauma can have both.
+- Head injury | Unconscious patients still need full spine protection.
+- Peripheral nerve or plexus injury | One limb, no sensory level.
+- Conversion disorder | Inconsistent findings, normal reflexes; a diagnosis made only after imaging.
+= Sensory level and motor level on ASIA exam (A complete through E normal) with imaging (CT for bone, MRI for cord and ligaments); SCIWORA in children has normal X-ray and CT but cord signal on MRI.
+* Cord injury at C3 to C5 threatens the phrenic nerve: watch vital capacity.
+
+## cord-syndromes | Incomplete spinal cord syndromes
+@ nervous-system: central anterior brown posterior opll
+@ musculoskeletal: central-cord
+- Central cord | Arms weaker than legs, after hyperextension in an older patient with spondylosis.
+- Anterior cord | Loss of power and pain-temperature with preserved vibration and position; aortic surgery or flexion injury.
+- Brown-Séquard | Same-side weakness and loss of vibration, opposite-side pain and temperature loss; penetrating trauma.
+- Posterior cord | Loss of vibration and position only, sensory ataxia; B12 deficiency, syphilis.
+- Brachial plexus injury or bilateral carpal tunnel | Hands only without cord signs.
+= MRI cord signal and the exam pattern match one of the syndromes.
+
+## syrinx | Syringomyelia
+@ nervous-system: syrinx
+- Central cord syndrome | Acute after trauma rather than gradual.
+- Cervical myelopathy | Spondylosis on MRI, no cavity.
+- Intramedullary tumor | Enhancing intramedullary mass on MRI, not just fluid.
+- ALS | Wasting and weakness without any sensory loss, with fasciculations.
+= Cape-like loss of pain and temperature with preserved touch, hand wasting and a fluid cavity in the cord on MRI (often with a Chiari malformation).
+
+## myelopathy-metab | Metabolic or infectious myelopathy
+@ nervous-system: scd copper x4_tabes x4_htlv
+- B12 deficiency (subacute combined degeneration) | Dorsal column and corticospinal signs, high methylmalonic acid; nitrous oxide use.
+- Copper deficiency | Same picture after gastric bypass or zinc excess; low copper and anemia, neutropenia.
+- Tabes dorsalis | Syphilis: lightning pains, Argyll Robertson pupils, positive treponemal tests.
+- HTLV-1 myelopathy | Slow spastic paraparesis, Caribbean or Japanese origin, antibodies in CSF.
+- Multiple sclerosis | Patchy lesions, oligoclonal bands.
+= Levels of B12, methylmalonic acid, copper, syphilis and HTLV serology, with MRI showing dorsal column signal.
+
+## mscc | Metastatic spinal cord compression
+@ nervous-system: mscc x4_lepto
+@ musculoskeletal: spinal-mets pathological-fracture
+- Osteoporotic compression fracture | Older, no cord signs, no soft tissue mass.
+- Spinal epidural abscess | Fever, IV drug use, raised CRP.
+- Disc herniation | Younger, root pain, no cancer.
+- Leptomeningeal metastases | Cranial nerve and root signs at several levels, CSF cytology.
+= Back pain (worse lying down, at night) in a cancer patient with weakness, sensory level or bladder change, and whole-spine MRI showing compression.
+* Dexamethasone at once, then radiotherapy or surgery; outcome depends on walking ability at diagnosis.
+
+## epidural | Spinal epidural abscess or hematoma
+@ nervous-system: abscess hematoma postlamh
+@ musculoskeletal: epidural-abscess postop-epidural-hematoma
+- Disc herniation | No fever or anticoagulation, slower.
+- Vertebral osteomyelitis and discitis | Can coexist; disc signal on MRI.
+- Transverse myelitis | Cord signal without compression.
+- Guillain-Barré | Areflexia, no sensory level.
+= MRI with contrast showing an epidural collection: abscess with fever, back pain and raised CRP (IV drug use, diabetes); hematoma after neuraxial procedures on anticoagulation or after spine surgery. Both need urgent decompression.
+
+## tm | Transverse myelitis and inflammatory myelopathy
+@ nervous-system: tm nmosd
+- Cord compression | MRI shows a disc, tumor or abscess compressing the cord.
+- Spinal cord infarction | Sudden, anterior cord pattern.
+- Guillain-Barré | No sensory level, areflexia.
+- Neuromyelitis optica | Lesion over 3 segments, AQP4 antibody.
+= MRI cord inflammation with CSF pleocytosis, without compression.
+
+## cauda | Cauda equina and conus syndrome
+@ nervous-system: ces cesi conus x4_epend
+@ musculoskeletal: cauda-equina
+- Simple sciatica | No saddle numbness or bladder change.
+- Urinary retention from drugs or prostate | No saddle sensory loss.
+- Conus medullaris | Mixed upper and lower motor signs, early bladder loss, less pain.
+- Spinal epidural abscess | Fever, IV drug use or recent bacteremia, raised CRP.
+= Saddle anesthesia, bladder retention or incontinence, bowel and sexual dysfunction and bilateral leg symptoms with MRI showing compression of the roots; emergency decompression.
+* Incomplete (still passing urine) has a better outcome than complete retention: do not wait.
+
+## plexus | Brachial plexus injury
+@ nervous-system: erb klumpke flail x4_sternbp x4_prone rtplex
+@ musculoskeletal: erb-palsy
+- Erb (upper trunk) | Waiter's tip: arm adducted, internally rotated, elbow extended.
+- Klumpke (lower trunk) | Claw hand with Horner syndrome.
+- Root avulsion | Horner, winged scapula or rhomboid weakness, pseudomeningocele on MRI: preganglionic, poor prognosis.
+- Radiation plexopathy vs tumor | Painless with myokymia (radiation) vs painful with Horner (tumor).
+- Peripheral nerve injury | Deficit fits a single nerve rather than a trunk or cord.
+= Exam pattern, nerve conduction and EMG, and MRI.
+
+## pancoast | Pancoast tumor
+@ nervous-system: pancoast
+- Cervical radiculopathy | Neck pain, no Horner.
+- Shoulder disease | Local pain without neurological signs.
+- Thoracic outlet syndrome | Young, cervical rib.
+= Apical lung mass on CT with shoulder pain, Horner syndrome and C8-T1 weakness.
+
+## pta | Neuralgic amyotrophy
+@ nervous-system: pta
+- Cervical radiculopathy | Neck pain with dermatomal signs; one root.
+- Rotator cuff tear | No weakness pattern of nerves.
+- Shingles | Painful dermatomal vesicles; weakness can follow (segmental zoster paresis).
+= Severe shoulder pain for days, then patchy weakness and wasting (long thoracic, suprascapular, anterior interosseous), with EMG findings; often after infection, surgery or vaccination.
+
+## median | Median nerve entrapment
+@ nervous-system: cts ain medelb x4_pronsyn x4_acts x4_brachline
+@ musculoskeletal: carpal-tunnel
+- C6 or C7 radiculopathy | Neck pain, reflex change, symptoms beyond the hand.
+- Pronator syndrome | Forearm pain, palm numbness (palmar cutaneous branch) and no night symptoms.
+- Anterior interosseous palsy | Cannot make an "OK" sign; no sensory loss.
+- Thenar arthritis | Thumb base pain on grinding, no numbness.
+- Acute carpal tunnel | After a wrist fracture or brachial puncture with fast progression: urgent release.
+= Nerve conduction studies localizing the median nerve slowing.
+
+## radial | Radial nerve palsy
+@ nervous-system: radial pin crutch x4_wart x4_lead
+- C7 radiculopathy | Triceps weak, neck pain.
+- Posterior interosseous palsy | Finger drop without wrist drop or sensory loss.
+- Stroke (hand knob) | Brisk reflexes, pseudo-radial pattern.
+- Lead neuropathy | Bilateral wrist drop with anemia and basophilic stippling.
+= Wrist drop with sensory loss on the back of the hand, triceps spared (spiral groove), with nerve conduction studies.
+
+## ulnar | Ulnar neuropathy
+@ nervous-system: ulnar guyon guyon2
+@ musculoskeletal: cubital-tunnel
+- C8 radiculopathy | Medial forearm numb too, thumb flexor (FPL) weak.
+- Thoracic outlet | Symptoms provoked by raising the arm, cervical rib on X-ray.
+- ALS | Weakness and wasting with no sensory loss, plus upper motor neuron signs.
+- Guyon canal vs elbow | At the wrist, the dorsal hand sensation is spared (dorsal branch leaves before the canal).
+= Nerve conduction slowing across the elbow (cubital tunnel) or at the wrist (Guyon canal).
+
+## shoulder-nerve | Shoulder girdle nerve injuries
+@ nervous-system: axillary winging cn11 ssn musc
+@ musculoskeletal: winged-scapula
+- Long thoracic nerve | Medial winging (serratus anterior).
+- Spinal accessory nerve | Lateral winging and shoulder droop (trapezius) after neck surgery.
+- Suprascapular nerve | Infraspinatus wasting from a ganglion at the notch.
+- Rotator cuff tear | Pain with arc and weakness but no single-nerve wasting pattern; tear on ultrasound.
+- C5 radiculopathy | Neck pain and several muscles.
+= Exam of scapular winging and EMG.
+
+## leg-nerve | Lower limb peripheral nerve injury
+@ nervous-system: fibular femoral sciatic meralgia tgait obturator saph pud iin tarsal x4_lith x4_sfnent x4_pirif x4_lstrunk
+@ musculoskeletal: foot-drop meralgia tarsal-tunnel piriformis
+- L5 radiculopathy | Weak inversion and hip abduction too, back pain.
+- L4 radiculopathy | Weak knee extension with back pain, medial leg numbness.
+- Lumbosacral plexopathy | Several nerves from one plexus affected; EMG and MRI of the plexus.
+- Positioning injury | Lithotomy and prone positions stretch or compress fibular, femoral, sciatic and lateral femoral cutaneous nerves.
+- Compartment syndrome | Pain on passive stretch, tense compartment.
+= Exam and nerve conduction studies localize the nerve; MRI or CT find a hematoma or mass (femoral nerve with a psoas hematoma).
+
+## gbs | Guillain-Barré syndrome
+@ nervous-system: gbs mfs cidp x4_wnv tick
+- Myasthenic crisis | Fatigable, ptosis, normal reflexes, no sensory symptoms.
+- Spinal cord compression | Sensory level, bladder early.
+- Tick paralysis | Ascending weakness, normal CSF, find and remove the tick.
+- Botulism | Descending, pupils dilated.
+- Critical illness polyneuropathy | Weakness developing in the ICU after sepsis and organ failure; axonal on nerve studies.
+- CIDP | Progression over more than 8 weeks.
+= Ascending weakness with areflexia over days to 4 weeks, CSF high protein with normal cells (albuminocytologic dissociation) and demyelination on nerve conduction; Miller Fisher has ophthalmoplegia, ataxia and areflexia with GQ1b antibodies.
+* Intubate by the 20-30-40 rule: vital capacity under 20 mL/kg, NIF weaker than -30, expiratory pressure under 40.
+
+## icuaw | ICU-acquired weakness
+@ nervous-system: cip x4_cim
+@ musculoskeletal: icu-weakness
+- Guillain-Barré | Present before ICU, high CSF protein.
+- Myasthenia | Fatigable weakness with ptosis and diplopia.
+- Spinal cord lesion | Sensory level and bladder involvement.
+- Residual neuromuscular blockade | Train-of-four fade after paralytic drugs; resolves with reversal.
+= Symmetric limb weakness after critical illness (MRC sum score under 48), with EMG showing axonal neuropathy or myopathy.
+
+## neuropathy | Peripheral polyneuropathy
+@ nervous-system: dpn vasc cipn x4_sfn x4_cmt x4_mmn x4_hu x4_lepr x5_alcneur x4_porph
+@ musculoskeletal: cmt
+- Diabetes | Length dependent, glove and stocking.
+- Alcohol and B12 | Alcohol use or poor diet, low B12 or thiamine.
+- Vasculitic mononeuritis multiplex | Stepwise, painful, several nerves.
+- Chemotherapy | Oxaliplatin, taxanes, vincristine.
+- Hereditary (CMT) | Pes cavus, family history.
+- Paraneoplastic | Sensory neuronopathy (anti-Hu), small cell lung cancer.
+= Nerve conduction studies with labs: HbA1c, B12, TSH, protein electrophoresis, and others as needed.
+
+## facial | Facial nerve palsy
+@ nervous-system: bell umn7 ramsay x4_sarc lyme
+- !Stroke | Forehead spared (upper motor neuron) with arm weakness or speech change.
+- Ramsay Hunt | Vesicles in the ear, hearing loss, vertigo.
+- Lyme disease | Bilateral, tick exposure, endemic area.
+- Sarcoidosis or Guillain-Barré | Bilateral facial palsy.
+- Parotid tumor | Gradual onset with a parotid lump; never call it Bell palsy if it creeps on over weeks.
+= Lower motor neuron facial palsy (forehead weak) of sudden onset without another cause (Bell palsy); give steroids within 72 hours.
+
+## cn3 | Third nerve palsy
+@ nervous-system: cn3c cn3d uncal
+- !Compressive (PCom aneurysm or uncal herniation) | Dilated pupil, painful; urgent CTA.
+- Microvascular (diabetic) | Pupil spared, painful, recovers in 3 months.
+- Myasthenia | Fatigable ptosis without a pupil change.
+- Cavernous sinus lesion | Other nerves (IV, V1, VI) involved.
+= Down-and-out eye with ptosis; pupil involvement means compression until imaging excludes it.
+
+## eye-nerve | Fourth, sixth nerve and brainstem gaze problems
+@ nervous-system: cn6 cn4 x4_iih x4_parin
+- Raised ICP | Bilateral VI palsy (false localizing) with papilledema.
+- Myasthenia | Diplopia and ptosis that change through the day and with fatigue.
+- Thyroid eye disease | Restricted movement, proptosis.
+- Decompensated congenital IV palsy | Old photos show head tilt.
+= Pattern of diplopia (horizontal VI, vertical with head tilt IV), with MRI and pressure measurement.
+
+## cavsin | Cavernous sinus, skull base and jugular foramen syndromes
+@ nervous-system: cavs gradenigo vernet x4_chin
+- Orbital cellulitis | Proptosis without other nerves.
+- Carotid-cavernous fistula | Pulsating proptosis, bruit, after trauma.
+- Tolosa-Hunt | Painful ophthalmoplegia responding to steroids.
+- Skull base tumor or metastasis | Slow, cancer history; numb chin is metastasis until proven otherwise.
+= MRI and CT of the skull base showing the lesion.
+
+## cranial-other | Lower cranial nerve and laryngeal nerve palsies
+@ nervous-system: rln phrenic cn12 x4_horn acdfrln
+- Recurrent laryngeal nerve | Hoarseness after thyroid, cervical spine (ACDF) or chest surgery.
+- Phrenic nerve palsy | Raised hemidiaphragm after interscalene block.
+- Carotid dissection | Painful Horner with hypoglossal palsy.
+- Vocal cord pathology | Nodules, tumor on laryngoscopy.
+= Laryngoscopy, fluoroscopy sniff test or CTA depending on the nerve.
+
+## tn | Trigeminal neuralgia
+@ nervous-system: tn
+- Dental pain | Constant, tooth-related.
+- Multiple sclerosis | Younger patient, sometimes both sides, other neurological symptoms; MRI plaques.
+- Postherpetic neuralgia | After shingles, constant burning.
+- Temporomandibular disorder | Jaw pain with chewing, clicking, tender jaw muscles; constant rather than electric.
+= Brief electric shock pain in V2 or V3 triggered by touch or chewing, with MRI to exclude secondary causes.
+
+## mnd | Motor neuron disease
+@ nervous-system: als pls x4_pseudob
+- Cervical myelopathy | Sensory signs, bladder change, no bulbar signs.
+- Multifocal motor neuropathy | Conduction block, anti-GM1, responds to IVIG.
+- Inclusion body myositis | Finger flexor and quadriceps weakness.
+- Kennedy disease | Male, gynecomastia, slowly progressive.
+= Upper and lower motor neuron signs in several regions with denervation on EMG (Gold Coast criteria).
+
+## botulism | Botulism
+@ nervous-system: botulism
+- Guillain-Barré | Ascending weakness with areflexia and sensory symptoms, normal pupils.
+- Myasthenia | Pupils normal, fatigable.
+- Stroke | Sudden focal deficit with imaging changes, not symmetric descending weakness.
+- Organophosphate poisoning | Small pupils, secretions.
+= Descending paralysis with dilated pupils, dry mouth and normal mental status; toxin assay.
+
+## lems | Lambert-Eaton myasthenic syndrome
+@ nervous-system: lems
+- Myasthenia | Ocular first, worse with exertion.
+- Polymyositis | Proximal weakness with high CK and myopathic EMG, reflexes normal.
+- GBS | Acute ascending weakness over days, high CSF protein.
+= Proximal weakness improving with effort, dry mouth and absent reflexes that come back after exercise, VGCC antibodies and increment on repetitive stimulation; look for small cell lung cancer.
+
+## op | Organophosphate poisoning
+@ nervous-system: op
+- Opioid overdose | Small pupils and slow breathing but dry, without secretions, diarrhea or fasciculations.
+- Myasthenic or cholinergic crisis | Too much pyridostigmine in a patient with myasthenia; no pesticide exposure.
+- Carbamate poisoning | Same cholinergic picture from carbamates but shorter and without the intermediate syndrome.
+= Cholinergic toxidrome (DUMBELS: diarrhea, urination, miosis, bronchorrhea, bradycardia, emesis, lacrimation, salivation) with low red cell cholinesterase.
+
+## cord-vasc | Spinal cord vascular disease and decompression sickness
+@ nervous-system: davf dcs scolim
+@ vascular: scitevar
+- Cord compression | MRI shows a disc, tumor or abscess compressing the cord.
+- Transverse myelitis | CSF white cells and protein with cord inflammation.
+- Spinal dural AV fistula | Slow paraparesis worse with exercise, flow voids on MRI.
+- Decompression sickness | Back or limb pain and paraparesis within hours of a dive; hyperbaric oxygen.
+= MRI cord signal with vascular imaging; after aortic or scoliosis surgery, raise MAP and drain CSF.
+
+## spine-surg | Problems after spine surgery
+@ nervous-system: nonunion fbss dspond csfleak screw ssi adjseg
+@ musculoskeletal: pseudarthrosis adjacent-segment postop-spine-ssi degen-spondy-fusion laminectomy dcm-acdf cervical-lamfusion
+- Non-union | Loose screws, motion on flexion films, CT showing no fusion.
+- Adjacent segment disease | New stenosis above or below the fusion.
+- Infection | Fever, wound drainage, raised CRP.
+- CSF leak | Positional headache when upright after a dural tear.
+- Misplaced screw | New root deficit right after surgery.
+- Recurrent disc | Same symptoms after a pain-free interval.
+= CT and MRI with contrast and inflammatory markers.
+
+## myelopathy | Cervical myelopathy
+@ nervous-system: cssm dcm raaa asfx parasag
+@ musculoskeletal: ra-c1c2 as-fracture thoracic-disc down-aai
+- Carpal tunnel syndrome | Hands only, no gait problem.
+- ALS | No sensory loss, with fasciculations and bulbar signs.
+- MS | Lesions elsewhere in the brain or cord on MRI.
+- Parasagittal meningioma | Both legs spastic from a brain lesion.
+- B12 deficiency | Dorsal column signs, labs.
+= Clumsy hands, gait trouble, Hoffmann sign and cord compression on MRI.
+
+## stenosis-lumbar | Lumbar spinal stenosis
+@ nervous-system: lss lipo
+@ musculoskeletal: lumbar-stenosis
+- Vascular claudication | Weak pulses, better standing still.
+- Hip osteoarthritis | Groin pain on rotation.
+- Peripheral neuropathy | Stocking sensory loss.
+- Epidural lipomatosis | Long-term steroids, fat on MRI.
+= Leg pain on walking relieved by sitting or bending forward with stenosis on MRI.
+
+## muscle | Muscle disease
+@ nervous-system: x4_myos x5_statin x5_dmd x5_dm1 x5_ibm x5_sma
+@ musculoskeletal: dmd dermatomyositis
+- Polymyositis or dermatomyositis | Rash (heliotrope, Gottron papules), high CK.
+- Statin myopathy | On a statin, high CK.
+- Muscular dystrophy | Childhood, Gowers sign.
+- Inclusion body myositis | Older, finger flexor and quadriceps.
+- Spinal muscular atrophy | Floppy infant, normal CK.
+= CK, EMG, muscle biopsy and antibodies.
+
+## tetanus | Tetanus
+@ nervous-system: x4_tet
+- Strychnine poisoning | Same spasms but no wound and a positive toxicology screen.
+- Acute dystonic reaction | Recent antipsychotic or metoclopramide; neck and eye spasms that resolve with diphenhydramine or benztropine.
+- Hypocalcemic tetany | Carpopedal spasm with low ionized calcium, no trismus.
+- Dental abscess or peritonsillar abscess | Trismus with local swelling and fever, no generalized spasms.
+- Meningitis | Neck stiffness with fever and CSF changes.
+= Clinical diagnosis: trismus (lockjaw), risus sardonicus, back arching and painful spasms triggered by touch or noise, with a wound and incomplete vaccination.
+* Give tetanus immune globulin, wound care, metronidazole, benzodiazepines; magnesium helps spasms and autonomic storm.
+
+## wernicke | Wernicke encephalopathy
+@ nervous-system: x4_wern
+- Intoxication or withdrawal | Improves over hours; no ophthalmoplegia.
+- Posterior circulation stroke | Sudden, often asymmetric, diffusion restriction in a vascular territory.
+- Hepatic encephalopathy | Asterixis, high ammonia, liver disease.
+- Hypoglycemia | Low glucose; confusion clears with dextrose.
+= Any of confusion, ophthalmoplegia or nystagmus, and ataxia in a person with alcohol use, malnutrition, hyperemesis or after bariatric surgery, improving with high-dose IV thiamine (MRI may show mammillary body and periaqueductal signal).
+* Give thiamine before glucose; only 1 in 6 has the full triad.
+
+## brainstem | Brainstem stroke syndromes
+@ nervous-system: mg_mg dejer weber x4_mgub
+- Medial medullary (Dejerine) | Tongue deviates toward the lesion, opposite hemiparesis and loss of vibration and position.
+- Weber (midbrain) | Third nerve palsy with opposite hemiparesis.
+- Millard-Gubler (ventral pons) | Sixth and seventh nerve palsy with opposite hemiparesis.
+- Peripheral cranial neuropathy | Cranial nerve palsy without crossed long tract signs.
+- Demyelination or tumor | Younger patient, subacute onset, enhancing lesion.
+= Crossed signs (cranial nerve on one side, limbs on the other) with a matching brainstem infarct on diffusion MRI.
+
+## vertigo | Acute vestibular syndrome: neuritis or stroke?
+@ nervous-system: x4_vest
+- !Posterior circulation stroke | Any central HINTS sign: normal head impulse test in a dizzy patient, direction-changing nystagmus, or skew deviation; also new hearing loss (AICA) or inability to walk.
+- Vestibular neuritis | Abnormal head impulse (corrective saccade), one-direction horizontal nystagmus, no skew, can walk with help.
+- Benign paroxysmal positional vertigo | Seconds-long spells triggered by head position, positive Dix-Hallpike; not continuous.
+- Meniere disease | Episodes of hours with fluctuating hearing loss, tinnitus and ear fullness.
+- Vestibular migraine | Recurrent spells with migraine features.
+= Continuous vertigo for over 24 hours with a benign HINTS exam done by a trained examiner (more sensitive than early MRI), or diffusion MRI after 48 hours when in doubt.
+
+## stroke-mimic | Stroke mimics and functional weakness
+@ nervous-system: x4_todd x4_fnd vfall
+- Todd paresis | Weakness after a seizure that fades over hours to 2 days; no vessel occlusion.
+- Functional limb weakness | Positive Hoover sign (hip extension returns when the other leg flexes against resistance), give-way weakness; a positive diagnosis, not just a normal scan.
+- !Hypoglycemia | Glucose under 60 mg/dL; resolves with dextrose.
+- !Stroke | Sudden loss of function in a vascular territory with diffusion restriction on MRI.
+- Spinal cord or nerve lesion | Sensory level or nerve pattern explains "legs giving way".
+= Careful exam with positive signs, glucose, and imaging that fits or excludes a lesion.
+
+## crps | Complex regional pain syndrome
+@ nervous-system: x4_crps
+- Infection or cellulitis | Fever, raised white count and CRP.
+- DVT | Swelling with a clot on ultrasound.
+- Nerve injury | Symptoms confined to one nerve territory (CRPS type 2 has a nerve injury).
+- Missed fracture or nonunion | Pain on loading, imaging shows it.
+= Budapest criteria: pain out of proportion with sensory, vasomotor (color or temperature), sudomotor (sweating or swelling) and motor or trophic changes after an injury, with no other explanation.
+
+## pain-nerve | Neuropathic pain syndromes of the feet and skin
+@ nervous-system: x5_phn x5_morton x5_rls
+@ musculoskeletal: morton
+- Postherpetic neuralgia | Burning in a dermatome where shingles was, lasting over 3 months.
+- Morton neuroma | Burning between the third and fourth toes, "walking on a pebble", Mulder click.
+- Restless legs syndrome | Urge to move the legs in the evening, relieved by moving; check ferritin (treat if under 75 ng/mL).
+- Peripheral neuropathy | Constant stocking numbness rather than an urge or a single spot.
+- Metatarsal stress fracture | Bone tenderness, pain on loading.
+= Clinical diagnosis from the distribution and pattern, with ultrasound for a neuroma and iron studies for restless legs.
+
+## infect-spine | Vertebral osteomyelitis, discitis and spinal tuberculosis
+@ nervous-system: x5_pott x5_discitis
+@ musculoskeletal: pott discitis
+- Bacterial discitis | Staph aureus after bacteremia or urinary infection; disc space destroyed, fever, high CRP.
+- Tuberculous spondylitis (Pott) | Slow, night sweats, disc relatively spared early, large paraspinal cold abscess, several levels.
+- Metastases | Disc spared, pedicles involved, cancer history.
+- Modic degenerative change | No fever, normal CRP, no enhancement of the disc.
+- Spinal epidural abscess | Neurological deficit with an epidural collection.
+= MRI with contrast and blood cultures, then CT-guided biopsy with culture and TB testing if cultures are negative.
+
+## compartment | Acute compartment syndrome
+@ nervous-system: acs x4_antcomp x4_volk
+@ musculoskeletal: leg-compartment deep-post-compartment thigh-compartment gluteal-compartment forearm-compartment
+@ vascular: compart
+- Arterial injury | Absent pulses early; in compartment syndrome pulses are present until very late.
+- DVT | Swelling with calf pain; pain on passive stretch is not as marked.
+- Nerve injury | Numbness without escalating pain or a tense compartment.
+- Cellulitis or necrotizing fasciitis | Fever, skin changes, rapidly spreading.
+= Pain out of proportion and on passive stretch of the compartment's muscles with a tense limb; pressure within 30 mm Hg of the diastolic BP (delta P under 30) confirms it. Fasciotomy without delay.
+
+## kdisl | Knee dislocation with nerve and artery injury
+@ nervous-system: kdisl
+@ musculoskeletal: knee-dislocation
+@ vascular: kneedis
+- Multiligament sprain without dislocation | Treat as a dislocation that reduced: many arrive reduced.
+- Tibial plateau fracture | Fracture on X-ray or CT.
+- Patellar dislocation | Lateral deformity, cruciates intact.
+- Popliteal artery injury | Must be excluded in every case: ankle-brachial index under 0.9 needs CT angiography.
+= Gross instability in several directions with the ABI and pulse exam to find the popliteal artery injury and a common fibular nerve check (foot drop).
+
+## imn | Ischemic monomelic neuropathy
+@ nervous-system: x4_imn
+- Steal syndrome | Cold, pale hand with poor capillary refill; IMN has a warm hand with a palpable pulse.
+- Carpal tunnel syndrome | Gradual, median only.
+- Positioning nerve injury | One nerve, no fistula.
+= Sudden pain, weakness and numbness of the whole hand (median, ulnar and radial) minutes to hours after a dialysis fistula is created, usually in diabetes; the fistula must be tied off urgently.
+
+## radmy | Slow spastic or plexus syndromes (radiation, cancer, hereditary)
+@ nervous-system: x4_radmy x4_lsplex x4_hsp dlrpn ntos
+- Radiation myelopathy or plexopathy | Months to years after radiation, painless, myokymia on EMG.
+- Tumor infiltration | Painful, progressive, enhancing mass on MRI or PET.
+- Hereditary spastic paraplegia | Family history, slow symmetric leg spasticity, normal MRI.
+- Diabetic radiculoplexus neuropathy | Severe thigh pain, then weakness and weight loss.
+- Neurogenic thoracic outlet syndrome | Hand wasting with a cervical rib or band.
+= MRI of the cord or plexus, EMG and the history of radiation, cancer, diabetes or family.
