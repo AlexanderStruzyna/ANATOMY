@@ -1,21 +1,21 @@
-import * as C from './core.js?v=190';
+import * as C from './core.js?v=191';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=190';
-import {buildIndex, search, esc, highlight} from './search.js?v=190';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=190';
-import {MSKPT} from './mskpatients.js?v=190';
-import {INFO, infoFor} from './anatomy.js?v=190';
-import {describe, story, viewsFor} from './views.js?v=190';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=190';
-import {IMG, imgKey, imgFits} from './images.js?v=190';
-import {TXG} from './txguide.js?v=190';
-import {txPic} from './txpics.js?v=190';
-import {OIPIC} from './oipics.js?v=190';
+import * as FX from './fx.js?v=191';
+import {buildIndex, search, esc, highlight} from './search.js?v=191';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=191';
+import {MSKPT} from './mskpatients.js?v=191';
+import {INFO, infoFor} from './anatomy.js?v=191';
+import {describe, story, viewsFor} from './views.js?v=191';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=191';
+import {IMG, imgKey, imgFits} from './images.js?v=191';
+import {TXG} from './txguide.js?v=191';
+import {txPic} from './txpics.js?v=191';
+import {OIPIC} from './oipics.js?v=191';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=190';
+import {initBuilder} from './builder.js?v=191';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -393,4 +393,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=190').then(() => import('./drag.js?v=190')).then(() => import('./resize.js?v=190')).then(() => import('./exam.js?v=190')).then(() => import('./quiz.js?v=190')).then(() => import('./bodymap.js?v=190')).then(() => import('./regions.js?v=190'));
+import('./explore.js?v=191').then(() => import('./drag.js?v=191')).then(() => import('./resize.js?v=191')).then(() => import('./exam.js?v=191')).then(() => import('./quiz.js?v=191')).then(() => import('./bodymap.js?v=191')).then(() => import('./regions.js?v=191'));
