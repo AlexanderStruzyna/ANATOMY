@@ -109,7 +109,7 @@
   T('insulin', 'Insulin infusion 0.1 unit/kg/h', 'Electrolytes', {d: 'Fixed-rate insulin for DKA.', eff: {glu: -120, bhb: -2, k: -0.9, hco3: 4, phos: -0.8}, t: 120,
     note: 'Keep it running until the anion gap closes, not until the glucose is normal: add dextrose instead of stopping.'});
   T('insulinfirst', 'Insulin before fluids or potassium', 'Electrolytes', {d: 'Insulin straight away in DKA.', harm: 1, eff: {k: -1.4, glu: -140}, t: 60,
-    note: 'With a potassium under 3.3, insulin can cause fatal hypokalaemia and arrhythmia. Fluids first, potassium above 3.3, then insulin.'});
+    note: 'With a potassium under 3.5, insulin can cause fatal hypokalaemia and arrhythmia. Fluids first, potassium above 3.5, then insulin.'});
   T('insulin2', 'Insulin 10 units with 25 g dextrose', 'Electrolytes', {d: 'Shifts potassium into cells.', eff: {k: -0.9, glu: 40}, t: 20,
     note: 'Works in 15\u201330 minutes and lasts 4\u20136 hours. Check the glucose hourly for 6 hours: late hypoglycaemia is common.'});
   T('insulinlow', 'Low-dose insulin (HHS)', 'Electrolytes', {d: '0.05 unit/kg/h, only after fluids.', eff: {glu: -90, na: 2, k: -0.5}, t: 120,
@@ -242,11 +242,11 @@
   T('rechallenge', 'Try the drug again', 'Specific', {d: 'Restart it at a lower dose.', harm: 1, eff: {eos: 12, alt: 200}, t: 1440, note: 'Rechallenge in DRESS can be fatal.'});
   T('vte', 'VTE prophylaxis', 'Support', {d: 'Prophylactic anticoagulation.', t: 240, note: 'Hyperosmolar states, myeloma and leukaemia are all prothrombotic.'});
   T('treatcause', 'Treat the underlying cause', 'Specific', {d: 'The cancer, the infection, the drug.', t: 10080, note: 'Lab abnormalities that come from a disease come back until the disease is treated.'});
-  T('kreplace2', 'Replace potassium before insulin', 'Electrolytes', {d: 'Potassium first when it is under 3.3.', eff: {k: 1.0}, t: 60, note: 'The one time insulin waits in DKA.'});
+  T('kreplace2', 'Replace potassium before insulin', 'Electrolytes', {d: 'Potassium first when it is under 3.5.', eff: {k: 1.0}, t: 60, note: 'The one time insulin waits in DKA.'});
 
   T('hydrate', 'Aggressive fluids 2\u20133 mL/kg/h', 'Fluids', {d: 'High-volume crystalloid for tumour lysis or leukostasis.', eff: {uric: -2, k: -0.4, phos: -0.6, cr: -0.5}, t: 240,
     note: 'Dilutes urate and phosphate and keeps the tubules flowing: the mainstay of tumour lysis prevention and treatment. Avoid potassium in the bag.'});
-  T('dextrose', 'Add dextrose to the fluid', 'Electrolytes', {d: '5\u201310% dextrose once glucose reaches about 200 mg/dL (11 mmol/L).', eff: {glu: 30}, t: 60,
+  T('dextrose', 'Add dextrose to the fluid', 'Electrolytes', {d: '5\u201310% dextrose once glucose falls below about 250 mg/dL (13.9 mmol/L).', eff: {glu: 30}, t: 60,
     note: 'Lets the insulin keep running until the anion gap closes. Stopping insulin when the sugar normalises leaves the ketoacidosis unfinished.'});
   T('lytic0', 'Thrombolysis now', 'Specific', {d: 'Systemic alteplase for a normotensive PE.', harm: 1, eff: {fib: -120, dd: 4}, t: 60,
     note: 'In submassive (intermediate-risk) PE, routine thrombolysis increases major and intracranial bleeding without improving survival: reserve it for haemodynamic collapse.'});
