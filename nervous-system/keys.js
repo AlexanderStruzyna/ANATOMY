@@ -2,9 +2,9 @@
 // lesion states, cord, impulses, the skin and muscle maps) and the clinical grading scales used in the cases:
 // MRC muscle power 0 to 5 (Medical Research Council, "Aids to the examination of the peripheral nervous system"),
 // tendon reflexes 0 to 4+ (NINDS myotatic reflex scale), ISNCSCI sensory scores 0 to 2 and the ASIA Impairment Scale A to E.
-import {NCOL, STATE_COL} from './core.js?v=211';
-import {DERM_COL, CUT_COL} from './data.js?v=211';
-import {popup, TRACTS} from './xsec.js?v=211';
+import {NCOL, STATE_COL} from './core.js?v=212';
+import {DERM_COL, CUT_COL} from './data.js?v=212';
+import {popup, TRACTS} from './xsec.js?v=212';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };

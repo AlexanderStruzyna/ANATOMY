@@ -279,7 +279,7 @@
     story: 'A 34-year-old man (police dispatcher) after a road crash has had 6 liters of crystalloid and 4 units of red cells. He is cold and still oozing from everywhere.',
     L: {hgb: 8.4, rbc: 2.9, plt: 58, inr: 2.2, aptt: 54, fib: 80, ica: 3.12, ca: 7.2, ph: 7.18, hco3: 14, lac: 6.4, k: 5.0, na: 148, cl: 118},
     man: ['rbc'], ctx: {abg: 1, sex: 'M'},
-    find: ['Fibrinogen 80 mg/dL: the first factor to fall in bleeding', 'Ionized calcium 3.1 mg/dL (0.78 mmol/L): citrate from stored blood has chelated it', 'Hyperchloremic acidosis from the saline, on top of a lactic acidosis', 'Hypothermia, which the laboratory cannot see because the sample is warmed to 37'],
+    find: ['Fibrinogen 80 mg/dL: the first factor to fall in bleeding', 'Ionized calcium 3.1 mg/dL: citrate from stored blood has chelated it', 'Hyperchloremic acidosis from the saline, on top of a lactic acidosis', 'Hypothermia, which the laboratory cannot see because the sample is warmed to 37'],
     dx: 'Dilutional and consumptive coagulopathy with the lethal triad: acidosis, hypothermia and coagulopathy, worsened by crystalloid.',
     why: 'Crystalloid dilutes clotting factors, cools the patient and adds chloride. Balanced blood product resuscitation in a 1:1:1 ratio, with fibrinogen and calcium replacement and active warming, treats the coagulopathy the resuscitation created.',
     tx: ['ratio', 'fib_conc', 'calcium_mt', 'warm_blood', 'txa'], bad: ['crystalloid', 'saline2', 'ffponly'], smear: 'normo',

@@ -51,7 +51,7 @@
     const before = new Set(SC);
     // the blood files also write window.BSCENE_CASE / BSCENE_TX / BSCN; keep any this page already had
     const keep = {BSCENE_CASE: window.BSCENE_CASE, BSCENE_TX: window.BSCENE_TX};
-    loading = script(base + 'cellscn.js?v=211').then(() => script(base + 'cellscn2.js?v=211')).then(() => {
+    loading = script(base + 'cellscn.js?v=212').then(() => script(base + 'cellscn2.js?v=212')).then(() => {
       for (const k in keep) if (keep[k] === undefined) delete window[k]; else window[k] = keep[k];
       const mine = SC.filter(s => !before.has(s) && s.sim === 'blood');
       const id = x => x && !String(x).startsWith('b-') ? 'b-' + x : x;

@@ -2,7 +2,7 @@
 // apart, and what clinches the working diagnosis. Exam-style reasoning depends on ruling things out.
 // Data: <sim>/ddxdata.js (window.DDX_DATA = {E: {key: {t, dx: [[name, clue, cantMiss?]], k, p}}, C: {caseId: key}}),
 // built by tools/ddx/build.js from tools/ddx/src/*.txt. Load after crosslink.js:
-//   <script src="ddxdata.js?v=211" defer></script><script src="../ddx.js?v=211" data-sim="heart" defer></script>
+//   <script src="ddxdata.js?v=212" defer></script><script src="../ddx.js?v=212" data-sim="heart" defer></script>
 // It hooks window.CrossSim.open(caseId), which every simulator already calls when a case loads, and puts the box in the
 // same clinical tab, just under the 🔗 links. It starts folded (one line) so the case story stays in view; once opened it
 // stays open (localStorage ddx:fold). 🙈 Quiz me hides the clues until each one is tapped.
