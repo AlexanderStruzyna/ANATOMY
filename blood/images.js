@@ -1,0 +1,25 @@
+// Real images this simulator ships: [file, caption, credit, source page, licence].
+// Collected from Wikimedia Commons; every licence here is free for commercial use (CC0, CC BY, CC BY-SA or public domain).
+window.BIMG = {
+  schisto: ['img/schisto.jpg', 'Schistocytes: red cells sheared into fragments and helmet shapes on a Wright-Giemsa film. Finding them with a low platelet count turns a thought into an emergency (TTP, HUS, DIC, HELLP, a leaking valve).', 'Mikael H\u00e4ggstr\u00f6m, M.D., CC0', 'https://commons.wikimedia.org/wiki/File:Micrograph_of_schistocytes.jpg', 'CC0'],
+  schisto2: ['img/schisto2.jpg', 'Fragmented red cells at high power. Count them per field: more than 1% of red cells is significant in an adult.', 'Prof. Osaro Erhabor, CC0', 'https://commons.wikimedia.org/wiki/File:Schistocytes.jpg', 'CC0'],
+  maha: ['img/maha2.jpg', 'Microangiopathic haemolytic anaemia: fragments, polychromasia (young blue cells) and few platelets on the same film.', 'Prof. Osaro Erhabor, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Haemolytic_Anaemia.jpg', 'CC BY-SA 4.0'],
+  sphero: ['img/sphero.jpg', 'A spherocyte: small, round, densely stained, with no central pallor. The spleen has bitten membrane off an antibody-coated cell, so the MCHC rises.', 'Mikael H\u00e4ggstr\u00f6m, M.D., CC0', 'https://commons.wikimedia.org/wiki/File:Micrograph_of_a_spherocyte.jpg', 'CC0'],
+  poikilo: ['img/poikilo.jpg', 'Red cell shapes side by side: elliptocyte, spherocyte, stomatocyte, sickle cell, target cell, teardrop, schistocyte, acanthocyte and echinocyte.', 'Ed Uthman, S Bhimji and Mikael H\u00e4ggstr\u00f6m, M.D., CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Poikilocytes_-_Red_blood_cell_types.jpg', 'CC BY 4.0'],
+  sickle: ['img/sickle.jpg', 'Normal red cells flowing freely (A) and sickled cells jamming a vessel (B), with the long haemoglobin polymers that stiffen the cell.', 'National Heart, Lung, and Blood Institute (NHLBI), Public domain', 'https://commons.wikimedia.org/wiki/File:Sickle_cell_01.jpg', 'Public domain'],
+  hyperseg: ['img/hyperseg.jpg', 'Hypersegmented neutrophil (six lobes) with oval macrocytes: the film of B12 or folate deficiency.', 'Ed Uthman, CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Hypersegmented_neutrophil.jpg', 'CC BY 2.0'],
+  cll: ['img/cll.jpg', 'Chronic lymphocytic leukaemia: a field crowded with small mature lymphocytes and smudge (basket) cells, fragile nuclei crushed by the spreader.', 'Mary Ann Thompson, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Chronic_lymphocytic_leukemia.jpg', 'CC BY-SA 3.0'],
+  neut: ['img/neut.jpg', 'A normal neutrophil: three or four lobes joined by thin filaments, pale pink granules, among red cells of even size.', 'Bob Blaylock, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:20100825_023736_Neutrophil.jpg', 'CC BY-SA 3.0'],
+  eos: ['img/eos.jpg', 'An eosinophil: bilobed nucleus and coarse orange-red granules, beside red cells and platelets.', 'Echinaceapallida, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Blood-eosinophil1.jpg', 'CC BY-SA 4.0'],
+  sem: ['img/sem.jpg', 'Scanning electron micrograph of a red cell (biconcave disc), a platelet (small and spiky) and a white cell: the three cell lines in one picture.', 'Electron Microscopy Facility, National Cancer Institute, Public domain', 'https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg', 'Public domain'],
+  purpura: ['img/purpura.jpg', 'Purpura: blood that has leaked into the skin and does not blanch. Petechiae are the pinpoint version and suggest a platelet problem rather than a factor problem.', 'User:Hektor, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Purpura.jpg', 'CC BY-SA 3.0'],
+  transfuse: ['img/transfuse.jpg', 'A unit of red cells running in. Check the identity of the patient and the unit together, at the bedside: most fatal reactions are clerical.', 'SantyBoyMX, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Blood_unit_during_transfusion.jpg', 'CC BY-SA 4.0'],
+  hyperk: ['img/hyperk.jpg', 'Hyperkalaemia: tall, peaked, narrow T waves with a flattening P wave, in a patient with kidney disease and a potassium of 8.2.', 'Dr. Michael-Joseph F. Agbayani and Dr. Eddieson Gonzales, CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg', 'CC BY 4.0'],
+};
+// case id -> images to show in that case
+window.BIMG_CASE = {ttp: ['schisto', 'maha', 'schisto2'], dic: ['schisto2', 'purpura'], aiha: ['sphero', 'poikilo'], sickle: ['sickle', 'poikilo'],
+  b12: ['hyperseg'], ida: ['poikilo'], thal: ['poikilo'], cll: ['cll'], aml: ['sem'], apl: ['purpura'], itp: ['purpura'], g6pd: ['poikilo'],
+  ahtr: ['transfuse'], taco: ['transfuse'], trali: ['transfuse'], fnhtr: ['transfuse'], hyperk: ['hyperk'], tls: ['hyperk'], sepsis: ['neut'],
+  fneut: ['neut'], dress: ['eos'], asplenia: ['neut'], mtp: ['transfuse'], myeloma: ['sem'], hlh: ['sem']};
+// shown in the Learn tab next to each cell
+window.BIMG_CELL = {rbc: 'sem', neut: 'neut', eos: 'eos', lymph: 'cll', plt: 'sem'};

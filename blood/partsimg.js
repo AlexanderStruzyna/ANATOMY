@@ -1,0 +1,1 @@
+window.PARTS_IMG = {};
