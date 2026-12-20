@@ -1,34 +1,35 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=41';
+import * as C from './core.js?v=45';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {buildNephron, setNephState, N} from './nephron.js?v=41';
-import {buildLobule, L as LOB} from './lobule.js?v=41';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=47';
+import {buildNephron, setNephState, N} from './nephron.js?v=45';
+import {buildLobule, L as LOB} from './lobule.js?v=45';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=50';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=41';
-import {buildPins, KP} from './kpins.js?v=41';
-import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=41';
-import {CASES, GROUPS, caseById} from './cases.js?v=41';
-import {INFO, infoKey, cellSVG} from './info.js?v=41';
-import {IMG, imgFig} from './images.js?v=41';
-import {initRail} from './rail.js?v=41';
-import {LABINFO} from './labinfo.js?v=41';
-import {initTreat} from './treat.js?v=47';
-import {initQuiz} from './quiz.js?v=41';
-import {initDial} from './dial.js?v=41';
-import {openDemo, DEMOS} from './devdemo.js?v=41';
-import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=41';
-import './casesmore.js?v=41';
-import './cases3.js?v=41';
-import './tl1.js?v=16';
-import './tl2.js?v=16';
-import './tl3.js?v=16';
-import './tl4.js?v=16';
+import {openCell, CELLS} from './cell.js?v=45';
+import {buildPins, KP} from './kpins.js?v=45';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=45';
+import {CASES, GROUPS, caseById} from './cases.js?v=45';
+import {INFO, infoKey, cellSVG} from './info.js?v=45';
+import {IMG, imgFig} from './images.js?v=45';
+import {initRail} from './rail.js?v=45';
+import {LABINFO} from './labinfo.js?v=45';
+import {initTreat} from './treat.js?v=50';
+import {initQuiz} from './quiz.js?v=45';
+import {initDial} from './dial.js?v=45';
+import {openDemo, DEMOS} from './devdemo.js?v=45';
+import {initDevBest, devBest} from './devbest.js?v=45';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=45';
+import './casesmore.js?v=44';
+import './cases3.js?v=44';
+import './tl1.js?v=19';
+import './tl2.js?v=19';
+import './tl3.js?v=19';
+import './tl4.js?v=19';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -45,6 +46,7 @@ reset({});
 C.load(f => { $('#lbar').style.width = Math.round(f * 100) + '%'; }).then(() => {
   buildNephron(); buildLobule(); buildPins(); initTravel({popup, showInfo}); initRail(stage); initVitals(); $('#load').remove();
   buildLevels(); buildTools(); buildExplore(); buildCases(); buildLabsPane(); initDial(UI); initTreat(UI); initQuiz(); buildAbout();
+  initDevBest({buildTools, labels:v => { if (v === undefined) return UI.labels; UI.labels = v; buildTools(); }, card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, demo:k => showDemo(k)});
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case'));
   if (q.get('level')) C.setLevel(q.get('level'), true);
@@ -184,7 +186,7 @@ export function showInfo(k, part, obj, fly = true) {
   eb.querySelector('[data-stop]')?.addEventListener('click', e => goStop(STOPS.findIndex(x => x.id === e.target.dataset.stop)));
   eb.querySelector('[data-neph]')?.addEventListener('click', () => C.setLevel('nephron'));
   eb.querySelector('[data-demo]')?.addEventListener('click', e => showDemo(e.target.dataset.demo));
-  eb.querySelector('[data-best]').onclick = () => obj ? C.focusMesh(obj) : focusKey(k);
+  eb.querySelector('[data-best]').onclick = () => C.DEVICES[k] ? devBest(k) : obj ? C.focusMesh(obj) : focusKey(k);
   eb.querySelector('[data-iso]')?.addEventListener('click', () => { S.isoOn = true; C.setFocus(isoSet(part.k), {outline:[part.k]}); C.focusMesh(obj); });
   if (fly && obj) C.focusMesh(obj);
 }
@@ -267,13 +269,13 @@ function syncDevUI() {
 }
 C.on('devices', () => syncDevUI());
 function showDemo(k) {
-  openDemo(k, popup, () => { if (!(S.devs || []).includes(k)) addDev(k); else { if (S.level !== 'body') C.setLevel('body'); const g = C.devMesh(k); if (g) C.frameObjects([g], [0.3, 0.1, 1], 2.2, 14); } });
+  openDemo(k, popup, () => { $('#popX')?.classList.add('min'); devBest(k); });
 }
 function addDev(k, b) {
   const cur = new Set(S.devs || []); if (cur.has(k)) cur.delete(k); else cur.add(k);
   C.setDevices([...cur]); C.setLayer('dev', true); if (S.level !== 'body') C.setLevel('body');
   UI.devSel = cur.has(k) ? k : null; syncDevUI();
-  if (cur.has(k)) { showInfo(k, null, null, false); const g = C.devMesh(k); if (g) C.frameObjects([g], [0.3, 0.1, 1], 2.2, 14); }
+  if (cur.has(k)) { showInfo(k, null, null, false); devBest(k); }
 }
 
 // ---------------- cases ----------------
@@ -509,6 +511,6 @@ $('.dx').onclick = () => document.body.classList.remove('drawer');
 initSteps({UI, P, derive, popup, focusKey,
   goStop:id => goStop(STOPS.findIndex(x => x.id === id)), setLevel:l => C.setLevel(l),
   openCell:k => openCell(k, popup), showDemo:k => showDemo(k), drug:id => drugCard(id),
-  showDev:k => { if (!(S.devs || []).includes(k)) addDev(k); else { if (S.level !== 'body') C.setLevel('body'); const g = C.devMesh(k); if (g) C.frameObjects([g], [0.3, 0.1, 1], 2.2, 14); } },
+  showDev:k => { if (!(S.devs || []).includes(k)) addDev(k); else devBest(k); },
   showCase:c => document.querySelector('#cshow')?.click(),
   treat:c => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); }});

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<link rel="preload" href="heart.mpk?v=2" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js">
+<link rel="preload" href="heart.mpk?v=5" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heart simulator</title>
 <style>
@@ -26,6 +26,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #chip{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);background:rgba(8,12,16,.8);border:1px solid #2a3542;border-radius:10px;padding:5px 10px;font-size:14px;z-index:3;pointer-events:none}
 #chip:empty{display:none}
 #labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+body.dvbest #labels{display:none}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;color:#fff;background:rgba(8,12,16,.72);border:1px solid rgba(255,255,255,.18);padding:2px 7px;border-radius:7px;margin:-12px 0 0 -30px}
 .lbl-ch{font-size:14px;border-color:rgba(255,190,170,.45)}.lbl-c{color:#ffd0c8}.lbl-valve{color:#ffe9b8}
 #pick{position:absolute;right:10px;top:10px;width:min(310px,calc(100% - 20px));background:rgba(8,12,16,.93);border:1px solid #2a3542;border-radius:12px;padding:10px 12px;font-size:14px;z-index:4;display:none;max-height:calc(100% - 20px);overflow:auto}
@@ -297,7 +298,7 @@ html body .dfl{color:#9fb3c2!important}html body .dfpace{border-top-color:#2e425
 html body .dfmsg{background:#111c26!important;border-color:#2e4252!important;color:#e6edf3!important}
 html body .dfmsg.bad{background:#3a1512!important;border-color:#d7392b!important}html body .dfmsg.ok{background:#10301f!important;border-color:#1f9a5c!important}html body .dfmsg.tip{background:#10243a!important;border-color:#1f6fb8!important}
 html body .cimg img,html body #imgwin img{background:#0b1116!important}
-</style><script src="smartfind.js?v=7"></script></head>
+</style><script src="smartfind.js?v=10"></script></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for exam review and study. Teaching model, not for clinical decisions.</p></header>
 <div class="wrap">
@@ -334,19 +335,20 @@ html body .cimg img,html body #imgwin img{background:#0b1116!important}
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script src="selglow.js?v=48"></script>
-<script type="module" src="ui.js?v=51"></script>
-<script src="nav.js?v=48" defer></script>
-<script src="components.js?v=47" defer></script>
-<script src="deep.js?v=1" defer></script>
-<script src="partsimg.js?v=47" defer></script>
-<script src="partsreuse.js?v=47" defer></script>
-<script src="organparts.js?v=51" defer></script>
-<script src="qx.js?v=47" defer></script>
-<script src="exampics.js?v=47" defer></script>
-<script src="cellscn.js?v=47" defer></script><script src="cellview.js?v=47" defer></script>
-<script src="examx.js?v=47" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=53" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=53" data-sel="#csel,#chsel" defer></script>
-<script src="viewfav.js?v=47" data-sim="heart" defer></script>
-<script src="bodyctl.js?v=47" data-sim="heart" defer></script>
-<script src="hbox.js?v=47" defer></script><script src="pv.js?v=47" defer></script><script src="echo.js?v=47" defer></script><script src="lines.js?v=47" defer></script><script src="cath.js?v=47" defer></script>
+<script src="selglow.js?v=51"></script>
+<script src="devview.js?v=51"></script>
+<script type="module" src="ui.js?v=54"></script>
+<script src="nav.js?v=51" defer></script>
+<script src="components.js?v=51" defer></script>
+<script src="deep.js?v=51" defer></script>
+<script src="partsimg.js?v=51" defer></script>
+<script src="partsreuse.js?v=51" defer></script>
+<script src="organparts.js?v=54" defer></script>
+<script src="qx.js?v=51" defer></script>
+<script src="exampics.js?v=51" defer></script>
+<script src="cellscn.js?v=51" defer></script><script src="cellview.js?v=51" defer></script>
+<script src="examx.js?v=51" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=56" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=56" data-sel="#csel,#chsel" defer></script>
+<script src="viewfav.js?v=51" data-sim="heart" defer></script>
+<script src="bodyctl.js?v=51" data-sim="heart" defer></script>
+<script src="hbox.js?v=51" defer></script><script src="pv.js?v=51" defer></script><script src="echo.js?v=51" defer></script><script src="lines.js?v=51" defer></script><script src="cath.js?v=51" defer></script>
 </body></html>

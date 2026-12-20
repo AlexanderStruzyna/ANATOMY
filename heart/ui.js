@@ -1,24 +1,25 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=47';
-import * as __C from './core.js?v=47'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=47';
-import {RX, DX} from './explain.js?v=47';
-import {SCEN, GROUPS} from './scen.js?v=47';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=50';
+import * as __C from './core.js?v=50'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=49';
+import {RX, DX} from './explain.js?v=49';
+import {SCEN, GROUPS} from './scen.js?v=49';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm]) : ''; };
-import * as EX from './extras.js?v=47';
-import * as DV2 from './devices2.js?v=47';
-import * as FLOW from './flow.js?v=47';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=47';
-import {IMG} from './images.js?v=47';
-import {STUDY} from './study.js?v=47';
-import * as L3 from './leads3d.js?v=47';
-import {PEARL, together} from './pearls.js?v=47';
-import {LEADDIR, leadOf} from './rhythm.js?v=47';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=47';
-import * as CL from './clot.js?v=47';
-import * as HS from './sounds.js?v=47';
-import * as DRP from './drips.js?v=47';
+import * as EX from './extras.js?v=50';
+import * as DV2 from './devices2.js?v=49';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=49';
+import * as FLOW from './flow.js?v=49';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=49';
+import {IMG} from './images.js?v=49';
+import {STUDY} from './study.js?v=49';
+import * as L3 from './leads3d.js?v=49';
+import {PEARL, together} from './pearls.js?v=49';
+import {LEADDIR, leadOf} from './rhythm.js?v=49';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=49';
+import * as CL from './clot.js?v=49';
+import * as HS from './sounds.js?v=49';
+import * as DRP from './drips.js?v=49';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -86,7 +87,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=47').then(m => m.on('error', showErr));
+import('./core.js?v=50').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -95,7 +96,8 @@ import('./core.js?v=47').then(m => m.on('error', showErr));
   { const c = new THREE.Vector3(); ['cRA','cRV','cLA','cLV'].forEach(k => c.add(new THREE.Vector3(...S.lmk[k]))); c.multiplyScalar(0.25); L3.build(c, 9.5); L3.setOnPick(leadPick); }
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
-  buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout(); qtxRender();
+  buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout();
+  initDevBest({show:k => { if (!devShown.has(k) && !(lastState?.dev || []).includes(k)) showDevice(k, true); highlightDevice(k); }, see:v => toggleSee(v), syncLayers:() => syncLayerUI(), glow:o => glow(o), name:k => DEVNAME[k] || k}); qtxRender();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
   const mm = $('#monmode'), setMon = m => { if (!['full', 'ecg', 'num'].includes(m)) m = 'full'; mm.value = m; document.body.classList.toggle('mon-ecg', m === 'ecg'); document.body.classList.toggle('mon-num', m === 'num'); mon.setMode(m); try { localStorage.setItem('heart.monmode', m); } catch (e) {} };
@@ -529,7 +531,7 @@ function buildDevices() {
   ];
   for (const [k, , d] of devs) DEVTXT[k] = d;
   p.append(el('h2', {style:'margin-top:16px'}, 'Lines, drains and devices'), el('p', {class:'small'}, 'Tap to show or hide. Turn on See-through to see devices inside the heart.'));
-  for (const [k, t, d] of devs) p.append(el('div', {style:'margin:8px 0'}, el('button', {class:'btn', 'data-dev':k, 'aria-pressed':'false', on:{click:e => { devShown.has(k) ? devShown.delete(k) : devShown.add(k); e.target.setAttribute('aria-pressed', devShown.has(k)); if (devShown.has(k)) explain({title:t, what:DX[k]?.what || d, pearls:PEARL.dev[k]?.tid, sugg:{see:DX[k]?.see ?? true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}});
+  for (const [k, t, d] of devs) p.append(el('div', {style:'margin:8px 0'}, el('button', {class:'btn', 'data-dev':k, 'aria-pressed':'false', on:{click:e => { devShown.has(k) ? devShown.delete(k) : devShown.add(k); e.target.setAttribute('aria-pressed', devShown.has(k)); if (devShown.has(k)) explain({title:t, what:DX[k]?.what || d, pearls:PEARL.dev[k]?.tid, sugg:{see:DX[k]?.see ?? true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}}); if (devShown.has(k) && hasBest(k)) setTimeout(() => devBest(k), 60); else if (!devShown.has(k)) devExit();
       if (lastState) { lastState.dev = [...new Set([...(lastState.dev || []).filter(x => !devs.find(dd => dd[0] === x) || devShown.has(x)), ...devShown])]; showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')}; } }}}, t), el('div', {class:'small', style:'margin-top:3px'}, d)));
 }
 const devShown = new Set();
@@ -649,7 +651,7 @@ function buildDevMenu() {
     const on = !devShown.has(k) && !(lastState?.dev || []).includes(k); showDevice(k, on);
     if (!on && lastState) { lastState.dev = lastState.dev.filter(x => x !== k); showAllDev(lastState.dev.concat(paOn ? ['pa'] : [])); }
     if (['iabp', 'impella'].includes(k) && lastState) eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')};
-    if (on) { if (!S.see && !['chest', 'pleural', 'pads', 'swires', 'epi'].includes(k)) toggleSee(true); highlightDevice(k); explain({title:t, what:DX[k]?.what || DEVTXT[k] || '', pearls:PEARL.dev[k]?.tid, sugg:{see:true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}}); }
+    if (on) { if (!S.see && !['chest', 'pleural', 'pads', 'swires', 'epi'].includes(k)) toggleSee(true); highlightDevice(k); explain({title:t, what:DX[k]?.what || DEVTXT[k] || '', pearls:PEARL.dev[k]?.tid, sugg:{see:true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}}); if (hasBest(k)) setTimeout(() => devBest(k), 60); } else devExit();
   }}}, el('i', {class:'sw', style:'background:#' + (DCOL[k] ?? 0xffffff).toString(16).padStart(6, '0')}), t));
   box.append(el('div', {class:'eb'}, el('p', {class:'small'}, 'Tap to show or hide. Devices glow through the heart wall in their colour; tap one on the heart to highlight it. Pacemaker leads: atrial orange, RV cyan, LV green.'), grid));
   document.body.append(box); makeDrag(box, box.querySelector('.eh'));
@@ -672,6 +674,7 @@ function applySugg(g) {
   if (g.slow) { speed = 0.5; window.__ui.sp.value = 0.5; }
   if (g.dev) showDevice(g.dev, true);
   if (g.flow) setFlow(true, true);
+  if (g.focus && hasBest(g.focus === 'ppmV' ? 'ppm' : g.focus)) { devBest(g.focus === 'ppmV' ? 'ppm' : g.focus); return; }
   if (g.focus) { const inside = INSIDE.has(g.focus) || !!EX.OV.tips?.[g.focus]; if (inside && !S.see && !S.cut.on && g.see !== false) toggleSee(true); focusOn(g.focus, g.focusLabel, !S.cut.on); }
   else if (!g.view) { const k = curView; goView(k); }
 }
