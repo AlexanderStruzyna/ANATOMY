@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=62';
+import * as C from './core.js?v=175';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=61';
-import {AXES, axisByKey} from './axes.js?v=61';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=61';
-import {TX, TX_CATS} from './tx.js?v=61';
-import {QB} from './qbank.js?v=61';
-import {IMG, GIMG} from './images.js?v=61';
-import {FX, mergeFX} from './casefx.js?v=61';
-import {mountScene} from './cellanim.js?v=61';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=61';
-import {CIMG} from './cellimgs.js?v=61';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=175';
+import {AXES, axisByKey} from './axes.js?v=175';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=175';
+import {TX, TX_CATS} from './tx.js?v=175';
+import {QB} from './qbank.js?v=175';
+import {IMG, GIMG} from './images.js?v=175';
+import {FX, mergeFX} from './casefx.js?v=175';
+import {mountScene} from './cellanim.js?v=175';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=175';
+import {CIMG} from './cellimgs.js?v=175';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -553,7 +553,9 @@ function buildCases() {
   };
   $('#cs').oninput = () => draw($('#cs').value.trim().toLowerCase()); draw('');
 }
-function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+function loadCase(id, o = {}) { setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0); $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
   const c = caseById(id); if (!c) return; UI.caseId = id;
   if (c.sex && c.sex !== S.sex) setSex(c.sex); else if (!c.sex && (c.st?.testis) && S.sex !== 'm') setSex('m');
   C.setState(c.st || {}); C.clearFlows(); UI.vit = {...c.v}; document.body.classList.add('case');
@@ -703,7 +705,7 @@ function finish(win) {
 }
 function kvHTML(v) {
   const gl = v.glu, row = [['HR', Math.round(v.hr), v.hr > 110 || v.hr < 50], ['BP', `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, v.sbp < 90 || v.sbp > 180], ['Temp', v.t?.toFixed(1), v.t > 38.3 || v.t < 35], ['RR', Math.round(v.rr), v.rr > 24 || v.rr < 9], ['SpO2', Math.round(v.spo2) + '%', v.spo2 < 92], ['GCS', v.gcs, v.gcs < 13],
-    ['Glucose', `${Math.round(gl * 18)} <small>mg/dL (${gl.toFixed(1)} mmol/L)</small>`, gl < 3.9 || gl > 13.9], ['Na', Math.round(v.na), v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), v.k < 3.3 || v.k > 5.5], ['Ca', `${(v.ca * 4).toFixed(1)} <small>mg/dL (${v.ca.toFixed(2)})</small>`, v.ca < 2.1 || v.ca > 2.7], ['pH', v.ph.toFixed(2), v.ph < 7.32 || v.ph > 7.48], ['HCO3', Math.round(v.hco3), v.hco3 < 18 || v.hco3 > 30],
+    ['Glucose', `${Math.round(gl * 18)} <small>mg/dL (${gl.toFixed(1)} mmol/L)</small>`, gl < 3.9 || gl > 13.9], ['Na', Math.round(v.na), v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), v.k < 3.5 || v.k > 5.5], ['Ca', `${(v.ca * 4).toFixed(1)} <small>mg/dL (${v.ca.toFixed(2)})</small>`, v.ca < 2.1 || v.ca > 2.7], ['pH', v.ph.toFixed(2), v.ph < 7.32 || v.ph > 7.48], ['HCO3', Math.round(v.hco3), v.hco3 < 18 || v.hco3 > 30],
     ['Ketones', v.ket.toFixed(1), v.ket > 1.5], ['Urine', Math.round(v.uop) + ' mL/h', v.uop < 30 || v.uop > 250]];
   return row.map(([n, x, b]) => `<div class="${b ? 'bad' : 'ok'}"><b>${x}</b><span>${n}</span></div>`).join('');
 }
@@ -762,7 +764,7 @@ C.on('frame', dt => {
   g.fillStyle = '#3cff7a'; g.font = '600 11px system-ui'; g.fillText('II' + (v.rh === 'af' ? '  AF' : '') + (K > 5.5 ? '  peaked T' : K < 3.3 ? '  U waves' : '') + (Ca < 2.0 ? '  long QT' : Ca > 2.9 ? '  short QT' : ''), 6, 14);
   // numbers
   const x0 = tw + 6, cells = [['HR', Math.round(hr), '#3cff7a', v.hr > 110 || v.hr < 50], ['BP', `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff6a6a', v.sbp < 90 || v.sbp > 180], ['SpO2', Math.round(v.spo2), '#5ad8ff', v.spo2 < 92], ['T °C', (v.t ?? 37).toFixed(1), '#e0e0e0', v.t > 38.3 || v.t < 35],
-    ['Glu', Math.round(v.glu * 18), '#ffd166', v.glu < 3.9 || v.glu > 13.9], ['Na', Math.round(v.na), '#c9b3ff', v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), '#ffa04a', v.k < 3.3 || v.k > 5.5], ['Ca', (v.ca * 4).toFixed(1), '#9fe6f4', v.ca < 2.1 || v.ca > 2.7]];
+    ['Glu', Math.round(v.glu * 18), '#ffd166', v.glu < 3.9 || v.glu > 13.9], ['Na', Math.round(v.na), '#c9b3ff', v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), '#ffa04a', v.k < 3.5 || v.k > 5.5], ['Ca', (v.ca * 4).toFixed(1), '#9fe6f4', v.ca < 2.1 || v.ca > 2.7]];
   const cols = wide ? 4 : 2, rows = Math.ceil(cells.length / cols), cw = nw / cols, ch = H / rows;
   cells.forEach(([nm, val, c, bad], i) => { const cx = x0 + (i % cols) * cw, cy = Math.floor(i / cols) * ch; g.fillStyle = bad && (S.t * 2 % 2 < 1.3) ? '#ff5a46' : c; g.font = '600 10.5px system-ui'; g.fillText(nm, cx + 4, cy + 13); g.font = `700 ${Math.min(22, ch * 0.42, cw * 0.24)}px system-ui`; g.fillText(val, cx + 4, cy + ch - 8); });
   const al = $('#alarm'), bad = [];

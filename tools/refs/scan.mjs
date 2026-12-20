@@ -23,9 +23,10 @@ export function scan(sim) {
     if (depth > 8 || v == null || typeof v !== 'object') return;
     if (Array.isArray(v)) {
       if (typeof v[0] === 'string' && /\.(jpe?g|png|gif|webp)$/i.test(v[0]) && typeof v[1] === 'string') {
-        // [src, credit, page, cap] (partsreuse) or [src, cap, credit] (exampics)
-        if (LIC.test(v[1]) || /^https?:/.test(v[2] || '')) add(v[0], {credit: v[1], page: /^https?:/.test(v[2] || '') ? v[2] : '', cap: v[3] || ''});
-        else if (typeof v[2] === 'string') add(v[0], {cap: v[1], credit: v[2], page: /^https?:/.test(v[3] || '') ? v[3] : ''});
+        // [src, credit, page, cap] (partsreuse), [src, cap, credit, page, licence] (blood images.js) or [src, cap, credit] (exampics)
+        if (v.length === 5 && /^https?:/.test(v[3] || '')) add(v[0], {cap: v[1], credit: v[2], page: v[3], lic: v[4] || ''});
+        else if (LIC.test(v[1]) || /^https?:/.test(v[2] || '')) add(v[0], {credit: v[1], page: /^https?:/.test(v[2] || '') ? v[2] : '', cap: v[3] || ''});
+        else if (typeof v[2] === 'string') add(v[0], {cap: v[1], credit: v[2]});
       }
       v.forEach(x => walk(x, depth + 1)); return;
     }

@@ -16,3 +16,5 @@ for f in tools/cellview/more/*.js; do
 done
 # blood keeps its first set in blood/cellscn.js (no tools source) but still needs the shared viewer
 cp cellview.js blood/cellview.js
+# 🩸 blood lab links (2026-12-20): every body sim gets a copy of /bloodlink.js (brain-sim loads ../bloodlink.js)
+for sim in digestive endocrine heart lungs musculoskeletal nervous-system renal reproductive vascular; do cp bloodlink.js "$sim/bloodlink.js"; done
