@@ -6,8 +6,8 @@
 // <script type="module" src="cutaway.js?v=N" data-sim="<folder>">. Exposes window.__cut = {has(key), open(key)}; the shared
 // device view (devview.js) adds a "🔍 Insertion cutaway" button for any device that has a scene.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=61';
-import {CUT, MAP} from './cutlib.js?v=61';
+import {OrbitControls} from './OrbitControls.js?v=170';
+import {CUT, MAP} from './cutlib.js?v=170';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);

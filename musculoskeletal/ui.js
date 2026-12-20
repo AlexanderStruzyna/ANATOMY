@@ -1,20 +1,20 @@
-import * as C from './core.js?v=62';
+import * as C from './core.js?v=170';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=61';
-import {buildIndex, search, esc, highlight} from './search.js?v=61';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=61';
-import {INFO, infoFor} from './anatomy.js?v=61';
-import {describe, story, viewsFor} from './views.js?v=61';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=61';
-import {IMG, imgKey, imgFits} from './images.js?v=61';
-import {TXG} from './txguide.js?v=61';
-import {txPic} from './txpics.js?v=61';
-import {OIPIC} from './oipics.js?v=61';
+import * as FX from './fx.js?v=170';
+import {buildIndex, search, esc, highlight} from './search.js?v=170';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=170';
+import {INFO, infoFor} from './anatomy.js?v=170';
+import {describe, story, viewsFor} from './views.js?v=170';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=170';
+import {IMG, imgKey, imgFits} from './images.js?v=170';
+import {TXG} from './txguide.js?v=170';
+import {txPic} from './txpics.js?v=170';
+import {OIPIC} from './oipics.js?v=170';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=61';
+import {initBuilder} from './builder.js?v=170';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -391,4 +391,4 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=61').then(() => import('./drag.js?v=61')).then(() => import('./resize.js?v=61')).then(() => import('./exam.js?v=61')).then(() => import('./quiz.js?v=61')).then(() => import('./bodymap.js?v=61')).then(() => import('./regions.js?v=61'));
+import('./explore.js?v=170').then(() => import('./drag.js?v=170')).then(() => import('./resize.js?v=170')).then(() => import('./exam.js?v=170')).then(() => import('./quiz.js?v=170')).then(() => import('./bodymap.js?v=170')).then(() => import('./regions.js?v=170'));
