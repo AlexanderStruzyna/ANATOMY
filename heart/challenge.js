@@ -2,8 +2,8 @@
 // Easy: one correct first-line treatment fixes it. Medium: several correct steps. Extreme: many drips,
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
-import {MEDS, MED_GROUPS} from './meds.js?v=186';
-import {PEARL} from './pearls.js?v=186';
+import {MEDS, MED_GROUPS} from './meds.js?v=193';
+import {PEARL} from './pearls.js?v=193';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [
@@ -152,9 +152,9 @@ export const CH = {
     harm:{dig:{msg:'Digoxin raises potassium and adds to the arrhythmia risk.', dmg:1}},
     tx:0},
   tdp:{goal:'Torsades stopped and not recurring.',
-    easy:[s(['mag', 'defib'], 'Magnesium, or defibrillation if pulseless.')],
+    easy:[s(['defib'], 'No pulse and BP 40/20: unsynchronized defibrillation first.')],
     medium:[s(['defib'], 'Pulseless polymorphic VT: defibrillate (unsynchronised).'), s(['mag'], 'Magnesium 2 g IV.')],
-    extreme:[s(['defib'], 'Defibrillate.'), s(['mag'], 'Magnesium 2 g.'), s(['stopqt'], 'Remove QT-prolonging drugs, replace K.'), s(['iso', 'tcp', 'pace'], 'Raise the rate (overdrive pacing or isoproterenol) to shorten the QT.')],
+    extreme:[s(['defib'], 'Defibrillate (unsynchronized) first.'), s(['mag'], 'Then magnesium 2 g to stop it recurring.'), s(['stopqt'], 'Remove QT-prolonging drugs, replace K.'), s(['iso', 'tcp', 'pace'], 'Raise the rate (overdrive pacing or isoproterenol) to shorten the QT.')],
     harm:harmAll(['amio', 'procain'], {msg:'This drug prolongs the QT further.', dmg:1.2}),
     tx:0},
   wpwaf:{goal:'Sinus rhythm, no AV node blockers.',

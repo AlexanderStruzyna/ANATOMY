@@ -27,7 +27,7 @@ export const MORE4 = [
     tx:{steps:[['labs'], ['fluids'], ['stopdrug'], ['antiem']], harm:{abx:'Viral illness: antibiotics add harm and C. difficile risk.', nsaid:'NSAIDs worsen the kidney injury.'}}},
 
   {id:'stec', g:'Inflammation and infection', n:'Bloody diarrhoea after a barbecue: E. coli O157 (watch for HUS)', sum:'Crampy bloody diarrhoea without much fever in a child; antibiotics and antidiarrhoeals raise the risk of kidney failure.',
-    story:'7-year-old who ate an undercooked burger at a barbecue 4 days ago. Severe crampy abdominal pain and now bloody diarrhoea 10 times a day. Little or no fever. Stool test: Shiga toxin positive.',
+    story:'7-year-old boy who ate an undercooked burger at a barbecue 4 days ago. Severe crampy abdominal pain and now bloody diarrhoea 10 times a day. Little or no fever. Stool test: Shiga toxin positive.',
     v:v({hr:124, sbp:102, dbp:60, rr:24, t:37.4}), g2:{hr:96, sbp:106, dbp:64}, lab:{Hb:'11.8 g/dL', Platelets:'190', Cr:'0.5 mg/dL', 'Stool':'Shiga toxin positive'},
     fx:[{from:'asc', to:'tc', type:2, amt:0.85}, {from:'tc', to:'sig', type:4, amt:0.5}],
     view:'col', hl:['Ascending colon', 'Transverse colon', 'Caecum'], img:'ischcol',
@@ -49,7 +49,7 @@ export const MORE4 = [
     tx:{steps:[['axr'], ['stopdrug'], ['fibre']], harm:{lopera:'Loperamide for overflow worsens the impaction.', analg:'More opioid worsens constipation; choose a non-constipating analgesic.'}}},
 
   {id:'hepa', g:'Liver', n:'Yellow after a trip abroad: acute hepatitis A', sum:'Flu-like prodrome then jaundice; ALT in the thousands; vaccine-preventable.',
-    story:'27-year-old returned from 3 weeks of travel 4 weeks ago. A week of fever, aches, nausea and aversion to food, then yellow eyes and dark urine; feels better once jaundiced. ALT 2,800, bilirubin 6.0, INR 1.1.',
+    story:'27-year-old woman returned from 3 weeks of travel 4 weeks ago. A week of fever, aches, nausea and aversion to food, then yellow eyes and dark urine; feels better once jaundiced. ALT 2,800, bilirubin 6.0, INR 1.1.',
     v:v({hr:88, t:37.8}), g2:{hr:72, t:36.9}, lab:{ALT:'2800 U/L', Bili:'6.0 mg/dL', INR:'1.1', 'Anti-HAV IgM':'positive'},
     org:{liv:{uB:0.5, uSc:1.08}}, jaund:0.55, view:'liv', hl:['Segment VII', 'Segment VIII', 'Segment IV (quadrate)'], img:'',
     find:['Faeco-oral spread (food, water, close contact, men who have sex with men); incubation about 4 weeks', 'Children are often asymptomatic; adults get jaundice; it never becomes chronic', 'Acute liver failure is rare (higher risk over 50 or with existing liver disease)'],
