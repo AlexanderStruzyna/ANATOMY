@@ -1,0 +1,306 @@
+# Lungs and ventilator differentials (plus shared respiratory and shock entries). US English.
+
+## lung-normal | Healthy lungs and routine ventilation
+@ lungs: normal normal-vent
+- Atelectasis | Low volumes after surgery cause mild hypoxia with basal crackles; improves with recruitment and PEEP.
+- Patient-ventilator dyssynchrony | Double triggering or flow starvation on the waveforms; adjust flow, trigger or sedation.
+- Mainstem intubation | Unequal breath sounds and high peak pressure; check tube depth (about 21 cm at the teeth in women, 23 cm in men).
+- Auto-PEEP | Expiratory flow does not return to zero before the next breath.
+= Normal compliance (plateau under 20 cm H2O at 6 to 8 mL/kg), normal gas exchange and a clear chest film give the baseline that every abnormal case is compared with.
+
+## pneumonia | Community or hospital-acquired pneumonia
+@ lungs: cap-rll aspiration covid legionella mrsa-flu pna-confused aspir-stroke vap copd-pna
+- Acute heart failure | Bilateral infiltrates, orthopnea, raised BNP, effusions, no fever.
+- !Pulmonary embolism | Pleuritic pain, hypoxia out of proportion, clear film or wedge infarct.
+- Lung cancer with post-obstructive pneumonia | Slow to clear, weight loss, smoker; follow-up CT.
+- Pulmonary hemorrhage or vasculitis | Hemoptysis, falling hemoglobin, kidney involvement.
+- Organizing pneumonia or eosinophilic pneumonia | Fails antibiotics, migratory infiltrates, responds to steroids.
+= New infiltrate on imaging with fever, cough, raised white cells or procalcitonin and crackles or bronchial breathing; organism from sputum, blood cultures, urine antigens (Legionella, pneumococcus) or viral PCR.
+* Aspiration pneumonitis (chemical, first hours, may settle without antibiotics) is different from aspiration pneumonia (infection, days later).
+
+## tb | Pulmonary tuberculosis
+@ lungs: tb
+- Lung abscess | Air-fluid level, aspiration risk, acute illness.
+- Lung cancer | Cavitating squamous carcinoma, no fever.
+- Fungal infection (histoplasmosis, aspergillosis) | Travel or immunosuppression, specific antigens.
+- Granulomatosis with polyangiitis | Cavitating nodules with sinus and kidney disease, positive ANCA.
+- Nontuberculous mycobacteria | Older woman, bronchiectasis, less infectious.
+= Upper lobe cavity with night sweats and weight loss, acid-fast bacilli on sputum smear and positive nucleic acid amplification or culture; isolate in a negative-pressure room until 3 negative smears.
+
+## pcp | Pneumocystis pneumonia
+@ lungs: pcp
+- Viral pneumonia (COVID-19, CMV) | PCR positive, different risk group.
+- Bacterial pneumonia | Lobar consolidation, high white count.
+- Pulmonary edema | Raised BNP, cardiomegaly.
+- Drug-induced pneumonitis | Exposure to methotrexate, amiodarone, chemotherapy.
+= HIV with CD4 under 200 (or high-dose steroids), subacute breathlessness with exertional desaturation, bilateral ground glass, high LDH and beta-D-glucan, organism on induced sputum or lavage PCR.
+* Add prednisone if PaO2 is under 70 mm Hg or A-a gradient over 35.
+
+## abscess | Lung abscess or empyema
+@ lungs: abscess empyema
+- Cavitating cancer | Thick irregular wall, no fever.
+- Tuberculosis | Upper lobe, night sweats, positive AFB.
+- Parapneumonic effusion that is simple | pH over 7.2, glucose over 60 mg/dL, no organisms; may need no drain.
+- Infected bulla | Thin wall with fluid.
+= Empyema: pleural fluid that is pus, or pH under 7.2, glucose under 60 mg/dL, LDH high, or positive Gram stain, needing a chest drain; abscess: thick-walled cavity with air-fluid level after aspiration.
+
+## ards | ARDS
+@ lungs: ards flu-ards-ecmo
+@ blood: ards
+- !Cardiogenic pulmonary edema | Raised BNP, poor LV on echo, wedge over 18 mm Hg, responds fast to diuretics.
+- Diffuse alveolar hemorrhage | Falling hemoglobin, blood from the tube, rising DLCO.
+- Acute eosinophilic pneumonia | Eosinophils in lavage, smokers, steroids work.
+- Bilateral pneumonia | Same picture; ARDS is the syndrome, pneumonia often the cause.
+- TRALI | Within 6 hours of transfusion.
+= Berlin criteria: within 1 week of a known insult, bilateral opacities not fully explained by effusions or collapse, respiratory failure not fully explained by heart failure, and PaO2/FiO2 300 or less on PEEP 5 or more (mild 200 to 300, moderate 100 to 200, severe under 100).
+* Low tidal volume (6 mL/kg predicted body weight), plateau under 30, prone positioning for 16 hours a day when P/F is under 150.
+
+## transfusion-lung | Transfusion lung injury (TRALI vs TACO)
+@ lungs: trali
+@ blood: trali taco
+- TRALI | Within 6 hours, fever, hypotension, normal or low filling pressure, no response to diuretics.
+- TACO | Hypertension, raised JVP, raised BNP, positive fluid balance, improves with diuretics.
+- Anaphylactic transfusion reaction | Wheeze, urticaria, hypotension, angioedema in IgA deficiency.
+- Acute hemolytic reaction | Fever, back pain, dark urine, positive direct antiglobulin test.
+- Transfusion-associated sepsis | High fever and rigors from a contaminated (often platelet) unit; culture the bag.
+= Hypoxia within 6 hours of a transfusion with bilateral infiltrates; BNP, BP, fluid balance, echo and diuretic response separate TRALI from TACO.
+
+## asthma | Acute severe asthma
+@ lungs: asthma asthma-vent
+- !Anaphylaxis | Urticaria, hypotension, angioedema, allergen exposure.
+- Upper airway obstruction | Stridor (inspiratory) rather than wheeze; foreign body, vocal cord dysfunction, epiglottitis.
+- Heart failure ("cardiac asthma") | Wheeze with orthopnea, crackles, raised BNP.
+- Pneumothorax | Sudden worsening, unequal breath sounds.
+- Vocal cord dysfunction | Inspiratory wheeze over the larynx, normal oxygen, laryngoscopy shows paradoxical cord closure.
+= Wheeze with low peak flow (under 50% predicted severe, under 33% life threatening); a normal or rising PaCO2, silent chest, exhaustion or confusion mean impending arrest.
+* On the ventilator: low rate, long expiratory time, accept high CO2; disconnect and press on the chest if BP falls from breath stacking.
+
+## copd | COPD exacerbation with hypercapnia
+@ lungs: copd ptx-secondary
+@ blood: copd copd_acute
+- Pneumothorax | Sudden worse breathlessness, bullae; ultrasound or film shows it.
+- !PE | No sputum change, pleuritic pain, hypoxia; common in COPD exacerbations.
+- Heart failure | Raised BNP, effusions, poor LV.
+- Pneumonia | New consolidation and fever.
+- Oxygen-induced hypercapnia | Rising CO2 after high-flow oxygen; target saturation 88 to 92%.
+= Worse breathlessness, cough and sputum with acute respiratory acidosis (pH under 7.35, PaCO2 high, bicarbonate raised from chronic compensation) and hyperinflation; NIV if pH under 7.35 despite treatment.
+
+## fbody | Airway foreign body
+@ lungs: fbody
+- Asthma | Bilateral wheeze, no choking episode.
+- Pneumonia | Fever, infiltrate; but a retained foreign body causes recurrent pneumonia in the same lobe.
+- Croup or epiglottitis | Fever, stridor, drooling.
+= History of choking, one-sided wheeze or reduced air entry, air trapping on expiratory film, and bronchoscopy that finds and removes the object (more often in the right main bronchus).
+
+## hypovent | Hypoventilation (central, neuromuscular or chest wall)
+@ lungs: ohs opioid opioid-pca als-niv mg gbs-lung
+- Opioid or sedative effect | Small pupils, low respiratory rate, reverses with naloxone.
+- Obesity hypoventilation | BMI over 30, daytime PaCO2 over 45, high bicarbonate, after excluding other causes.
+- Neuromuscular weakness | Weak cough, paradoxical abdominal breathing, falling vital capacity (under 20 mL/kg intubate) and negative inspiratory force weaker than -30.
+- COPD | Obstructive spirometry and hyperinflation.
+- Hypothyroidism | Very high TSH.
+= High PaCO2 with a normal A-a gradient (the lungs work, breathing does not), and a cause found in the brain, nerves, muscles or chest wall.
+* Pulse oximetry looks "fine" on oxygen while CO2 rises: watch respiratory rate, sedation score and end-tidal CO2.
+
+## collapse | Lobar collapse (atelectasis)
+@ lungs: mucus atelect sci-plug lungca
+- Pneumonia | Air bronchograms with normal or increased volume, fever.
+- Pleural effusion | Meniscus, shifts mediastinum away.
+- Mainstem intubation | Whole-lung collapse on one side after intubation, tube too deep.
+- Central tumor | Persistent collapse, weight loss, Golden S sign.
+= Volume loss with shift toward the opaque side (trachea, fissure, diaphragm) and an airway cause (mucus, tumor, foreign body) found on bronchoscopy.
+
+## ptx | Pneumothorax
+@ lungs: tension ptx-primary iatroptx dope-ptx
+@ vascular: tension
+- Bulla | Large bullae mimic a pneumothorax on film; CT before a drain in emphysema.
+- Skin fold | Line extends beyond the chest wall; lung markings are seen past it.
+- Mainstem intubation | Absent breath sounds on the left from a deep tube.
+- Massive effusion or hemothorax | Dull to percussion rather than hyperresonant.
+= Absent lung sliding with a lung point on ultrasound, or a visible pleural line on film; tension pneumothorax is a clinical diagnosis (hypotension, tracheal shift away, raised JVP): decompress before imaging.
+
+## effusion | Pleural effusion
+@ lungs: effusion eff-mal-left hep-hydrothorax chylo
+- Transudate vs exudate | Light criteria: exudate if pleural protein ratio over 0.5, LDH ratio over 0.6 or LDH over two thirds of the upper normal limit.
+- Heart failure | Bilateral, transudate, raised BNP.
+- Malignancy | Exudate, recurs, cytology positive, weight loss.
+- Parapneumonic effusion or empyema | Fever, low pH and glucose.
+- Chylothorax | Milky fluid with triglycerides over 110 mg/dL after thoracic surgery or lymphoma.
+- Hepatic hydrothorax | Right side, cirrhosis with ascites, transudate.
+= Thoracentesis with Light criteria, cell count, pH, glucose, cytology and culture (or triglycerides) gives the cause.
+
+## hemothorax | Hemothorax
+@ lungs: hemothorax hemo-delayed
+- Simple effusion | Fluid without trauma; hematocrit under half of blood.
+- Chylothorax | Milky, triglycerides high.
+- Ruptured diaphragm | Bowel in the chest.
+= Pleural fluid hematocrit over half of blood; massive if over 1500 mL on drain insertion or over 200 mL/hour for 2 to 4 hours (surgery).
+
+## flail | Flail chest and pulmonary contusion
+@ lungs: flail
+@ musculoskeletal: flail-chest rib-fractures
+- Pneumothorax or hemothorax | Collapse or fluid on imaging.
+- Aortic injury | Wide mediastinum after deceleration.
+- Splenic or liver injury | Lower rib fractures with abdominal pain.
+= Three or more adjacent ribs broken in two or more places with paradoxical movement, plus contusion appearing as patchy opacities over 24 to 48 hours.
+* Pain control (nerve blocks, epidural) prevents pneumonia; avoid fluid overload.
+
+## fat-embolism | Fat embolism syndrome
+@ lungs: fat-embolism
+@ musculoskeletal: fat-embolism
+- PE from DVT | Large filling defects on CTPA, no petechiae.
+- Pulmonary contusion | Hypoxia immediately, confined to the injured side.
+- ARDS from other causes | Sepsis or transfusion.
+- Head injury | Low GCS with CT lesions; fat embolism gives a "starfield" pattern on MRI.
+= Hypoxia, confusion and a petechial rash (axilla, conjunctiva) 24 to 72 hours after a long bone or pelvic fracture (Gurd criteria).
+
+## air-embolism | Venous air embolism
+@ lungs: air-embolism
+@ vascular: air
+- PE | Gradual onset, DVT risk.
+- Tension pneumothorax | Absent breath sounds.
+- Anaphylaxis | Rash, wheeze.
+= Sudden hypoxia, falling end-tidal CO2 and hypotension when a central line is opened or removed (or in neurosurgery above the heart), with mill-wheel murmur or air on echo.
+* Lie the patient left side down and head down, give 100% oxygen, and try to aspirate air from the line.
+
+## hemoptysis | Massive hemoptysis
+@ lungs: hemoptysis
+- Hematemesis | Dark blood with food, acid pH, history of GI disease.
+- Upper airway or nose bleed | Blood from the nose or throat seen on exam.
+- Diffuse alveolar hemorrhage | Bilateral infiltrates, small volumes of blood.
+- Causes | Bronchiectasis, TB, lung cancer, aspergilloma, PE.
+= Large-volume bright red, frothy blood with an alkaline pH; CT angiogram and bronchoscopy localize it; bleeding side down and bronchial artery embolization.
+
+## tube-trouble | Sudden ventilator problems (DOPE)
+@ lungs: mainstem dope-disp dope-obst dope-equip cuffleak
+- Displacement | Loss of end-tidal CO2 waveform, gurgling, tube too deep or out.
+- Obstruction | High peak pressure with normal plateau; kinks, biting, mucus.
+- Pneumothorax | High peak and high plateau with unequal breath sounds and falling BP.
+- Equipment | Disconnect and bag with 100% oxygen: if the patient improves, the problem is the ventilator.
+- Breath stacking | High plateau that improves when disconnected; asthma or COPD.
+= Disconnect from the ventilator and bag with 100% oxygen, then work through DOPE: Displacement, Obstruction, Pneumothorax, Equipment (and Stacking).
+
+## inhal | Smoke inhalation: carbon monoxide and cyanide
+@ lungs: co
+- Carbon monoxide poisoning | Headache, confusion, normal pulse oximetry but high carboxyhemoglobin on co-oximetry.
+- Cyanide poisoning | Lactate over 8 mmol/L, high venous oxygen, shock; give hydroxocobalamin.
+- Airway burn | Singed nose hair, soot, hoarseness, stridor: intubate early.
+- Methemoglobinemia | Saturation stuck near 85%, chocolate blood.
+= Co-oximetry with carboxyhemoglobin over 10% (lower in nonsmokers) plus a high lactate in a fire victim.
+
+## anaphylaxis | Anaphylaxis
+@ lungs: anaphylaxis
+@ heart: anaphylaxis
+@ vascular: anaph
+- Angioedema from ACE inhibitors or hereditary | Swelling without hives, itch or hypotension; does not respond to epinephrine well.
+- Asthma | Wheeze without rash or hypotension.
+- Vasovagal reaction | Bradycardia, pale skin, no rash, quick recovery lying flat.
+- Septic shock | Fever, source, slower onset.
+- Scombroid poisoning | Flushing after spoiled fish.
+= Rapid onset after exposure with skin or mucosal involvement plus breathing trouble, hypotension or GI symptoms; serum tryptase raised at 1 to 3 hours.
+* Intramuscular epinephrine 0.5 mg into the thigh, repeat every 5 minutes; then an epinephrine infusion if refractory.
+
+## ipf | Pulmonary fibrosis exacerbation
+@ lungs: ipf
+- Pneumonia | Fever, focal infiltrate, positive cultures.
+- Heart failure | Raised BNP and effusions.
+- PE | Clot on CTPA.
+- Drug pneumonitis | New drug (amiodarone, nitrofurantoin, methotrexate).
+= Worsening over a month with new bilateral ground glass on top of a background of usual interstitial pneumonia, without infection, heart failure or PE.
+
+## upper-airway | Upper airway obstruction
+@ lungs: epiglottitis postext-stridor npe
+- Croup | Child, barking cough, gradual, subglottic narrowing.
+- Anaphylaxis | Urticaria, hypotension.
+- Foreign body | Sudden choking.
+- Angioedema | Lip and tongue swelling, ACE inhibitor.
+- Vocal cord paralysis | After thyroid or neck surgery.
+= Inspiratory stridor with the cause seen on laryngoscopy (by an expert, in theatre if severe); epiglottitis shows a thumb sign on lateral neck film.
+
+## drowning | Drowning
+@ lungs: drowning
+- Cardiac arrhythmia causing the drowning | Long QT in a swimmer.
+- Cervical spine injury | Diving.
+- Hypothermia | Cold water.
+- Seizure | Known epilepsy.
+= Respiratory impairment from submersion; hypoxia is the main problem, and ARDS can appear several hours later.
+
+## wean | Weaning from mechanical ventilation
+@ lungs: wean wean-fail
+- Cardiac failure during weaning | Pulmonary edema when switching to spontaneous breathing; raised BNP, LV dysfunction.
+- Respiratory muscle weakness | ICU-acquired weakness, low NIF.
+- Fluid overload | Positive balance, edema.
+- Delirium or oversedation | Poor cough and airway protection.
+= A spontaneous breathing trial of 30 to 120 minutes passed with RSBI (rate divided by tidal volume in liters) under 105, stable vitals and gas exchange.
+
+## bronchiect | Bronchiectasis or cystic fibrosis exacerbation
+@ lungs: bronchiect cf-exac
+- Pneumonia | New consolidation.
+- Allergic bronchopulmonary aspergillosis | High IgE and eosinophils, central bronchiectasis.
+- Nontuberculous mycobacteria | Slow decline, cavities.
+- Hemoptysis from bronchial arteries | Blood rather than sputum.
+= Increased cough and purulent sputum with dilated thick-walled airways on CT and a known colonizer (Pseudomonas).
+
+## dah | Diffuse alveolar hemorrhage
+@ lungs: dah
+@ renal: antigbm
+- Pneumonia | Fever, cultures.
+- Pulmonary edema | Raised BNP, LV dysfunction.
+- ARDS | No falling hemoglobin.
+- Lupus or ANCA vasculitis | Antibodies decide the cause.
+= Hemoptysis (sometimes absent), falling hemoglobin, bilateral infiltrates and progressively bloodier lavage; kidney involvement points to pulmonary-renal syndrome (anti-GBM or ANCA).
+
+## hape | High-altitude pulmonary edema
+@ lungs: hape
+- Pneumonia | Fever, focal.
+- High-altitude cerebral edema | Ataxia and confusion.
+- Heart failure | Underlying heart disease.
+= Breathlessness and cough 2 to 4 days after rapid ascent with patchy edema, improving fast with descent, oxygen and nifedipine.
+
+## sickle-chest | Acute chest syndrome in sickle cell disease
+@ lungs: acs-sickle
+- Pneumonia | Same picture; often both.
+- PE | Clot on CTPA.
+- Fat embolism from bone marrow infarction | Same syndrome.
+= New infiltrate with fever, chest pain, hypoxia or wheeze in sickle cell disease; treat with oxygen, antibiotics, pain control and transfusion.
+
+## salicylate | Salicylate poisoning
+@ lungs: salicylate
+@ renal: salicyl
+@ blood: salicyl_like
+- DKA | High glucose and ketones.
+- Sepsis | Fever, source.
+- Toxic alcohol | Osmolar gap, no respiratory alkalosis.
+= Mixed respiratory alkalosis and high anion gap metabolic acidosis with tinnitus and a high salicylate level.
+* Never let a salicylate patient's CO2 rise on the ventilator; dialysis for levels over 100 mg/dL, altered mental state or kidney failure.
+
+## dka-breath | DKA with Kussmaul breathing
+@ lungs: dka
+- Sepsis with lactic acidosis | Lactate high, glucose normal or modest.
+- Salicylate poisoning | Respiratory alkalosis too, high salicylate level.
+- Asthma or pneumonia | Hypoxia, wheeze or infiltrate.
+= Deep rapid breathing compensating for a metabolic acidosis, with high glucose, ketones and anion gap.
+
+## hps | Hepatopulmonary syndrome
+@ lungs: hps
+- Portopulmonary hypertension | Raised PA pressure rather than shunting.
+- Hepatic hydrothorax | Effusion.
+- Pneumonia | Fever, infiltrate.
+= Cirrhosis with hypoxia that worsens on sitting up (orthodeoxia) and intrapulmonary shunt on delayed bubble echo.
+
+## boerhaave | Esophageal rupture (Boerhaave)
+@ lungs: boerhaave
+@ digestive: boerh
+- !Myocardial infarction | ECG changes and troponin.
+- !Aortic dissection | Pulse deficits, flap on CT.
+- Perforated peptic ulcer | Free air under the diaphragm.
+- Pancreatitis | High lipase.
+- Spontaneous pneumothorax | No vomiting.
+= Chest pain after forceful vomiting with subcutaneous emphysema (Mackler triad), left pleural effusion or pneumomediastinum, and contrast leak on CT or esophagram.
+
+## reexp | Re-expansion pulmonary edema
+@ lungs: reexp-edema
+- Pneumothorax from the tap | Absent sliding.
+- Hemothorax | Fluid reaccumulates.
+- Vasovagal reaction | Bradycardia.
+= Cough and hypoxia within hours of draining a large effusion (over 1.5 L at once) with edema on the same side.
