@@ -1,9 +1,9 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=186';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=186';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=186';
-import {VS} from './path.js?v=186';
+import {Sx, pbw, baseVent} from './phys.js?v=206';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=206';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=206';
+import {VS} from './path.js?v=206';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -92,6 +92,11 @@ export const TX = {
   ctubeL:{n:'Chest drain (left)', grp:'Procedure', fx() { return chestTube(1); }},
   thoraR:{n:'Thoracentesis (right), up to 1.5 L', grp:'Procedure', fx() { return thora(0); }},
   thoraL:{n:'Thoracentesis (left), up to 1.5 L', grp:'Procedure', fx() { return thora(1); }},
+  eschar:{n:'Escharotomy (chest wall, bedside)', grp:'Procedure', fx() {
+    if (!DX().eschar) return {harm:'There is no constricting burn eschar here: cutting the chest wall would only cause bleeding and infection.'};
+    DX().eschar = false; ramp(P(), 'C', Math.min(0.06, (P().C || 0.03) * 1.9), 8); ramp(P(), 'shunt', Math.max(0.05, (P().shunt || 0.1) - 0.05), 20);
+    [0, 1, 2, 3, 4].forEach(i => ramp(VS.lob, i, Math.max(0, (VS.lob[i] || 0) - 0.2), 20, i));
+    return 'Escharotomy: incisions down both mid-axillary lines and across the chest wall, through the insensate eschar only. The corset is released, the chest rises again and the peak and plateau pressures fall within seconds. Expect oozing from the cut edges; keep the patient warm and dress the incisions.'; }},
   bronch:{n:'Bronchoscopy', grp:'Procedure', fx() {
     VS.dev.bronch = true; after(12, () => { VS.dev.bronch = false; });
     const d = DX(); let m = 'Bronchoscopy: ';

@@ -2,7 +2,7 @@
 // Each catheter, lead, cannula or drain grows from its entry site along its real route (the tube's own path), a bright tip
 // leads the way and the camera follows it, while a step card says what the operator does and what to watch for.
 // Parts that are not tubes (generator, balloon, pump, new valve) appear at the step where they go in.
-import {THREE, get} from './core.js?v=193';
+import {THREE, get} from './core.js?v=206';
 
 const STEPS = {
   cvc:[

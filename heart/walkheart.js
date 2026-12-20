@@ -644,7 +644,7 @@
     pe: 'pe', pah: 'pah', eisenmenger: 'eisen', hcm: 'hcm', amyloid: 'amyloid', arvc: 'arvc', sarcoid: 'sarcoid', peripartum: 'peripartum', takotsubo: 'takotsubo', myocarditis: 'myocarditis', hfpef: 'dias', pheo: 'pheo',
     as: 'as', ms: 'ms', ar: 'ar', aoendo: 'endo', pve: 'endo', endocarditis: 'tveg', mvp: 'mvp', pvt: 'pvt', myxoma: 'myxoma',
     afrvr: 'af', postopaf: 'af', holiday: 'af', storm: 'af', wpwaf: 'avrt', aflutter: 'flutter', svt: 'avnrt', svtwpw: 'avrt', mat: 'af', vtpulse: 'vt', vf: 'vf', commotio: 'vf', pronearrest: 'vf', brugada: 'vf', tdp: 'tdp', lqt: 'ion', bigeminy: 'vt',
-    pea: 'pea', asystole: 'asys', pregarrest: 'pea', hyperkarrest: 'ion', rosc: 'pump',
+    pea: 'pea', asystole: 'asys', pregarrest: 'pea', hyperkarrest: 'ion', rosc: 'pump', neoresus: 'pea', burnshock: 'hypovol', dtaf: 'af',
     chb: 'chb', mob2: 'mob2', sss: 'sss', lyme: 'chb', tavrchb: 'device', brady_drugs: 'ion', 'brady-drugs': 'ion', vasovagal: 'vaso', transplant: 'transplant',
     pacefail: 'device', oversense: 'device', undersense: 'device', hyperk: 'ion', hypok: 'ion', hypoca: 'ion', hypercal: 'ion', digoxin: 'ion', tca: 'ion', bbccb: 'ion', hypothermia: 'ion',
     dissection: 'dissA', typeb: 'dissB', coarct: 'coarct', asd: 'asd', pda: 'pda', tof: 'tof', tga: 'tga', lvad: 'lvad', ecmo: 'ecmo', cpb: 'cpb', cabg: 'cabg'};
