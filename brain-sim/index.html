@@ -23,6 +23,10 @@ button,select,input,textarea{font:inherit;color:inherit}
 .hud{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;flex-wrap:wrap}
 .hud h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:.005em}
 .hud .st{font-size:14px;color:#9fb0c0;margin-top:2px;max-width:46ch}
+.hudr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto;max-width:60%}
+.hudr #simnav.inl{order:-1;margin-top:0;pointer-events:auto}.hudr #simnav.left .m{left:auto;right:0}
+.hudr .legend{max-width:100%!important;justify-content:flex-end}
+.app.full .hudr{margin-top:46px}.app.full .hudr .legend{margin-top:0!important}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:#c9d3dd;align-self:flex-start;background:#0a0e13cc;padding:6px 10px;border-radius:8px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .views{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
@@ -118,7 +122,7 @@ html body #cdeep .note{color:#93a0ae!important}
 <section class="viewer">
  <div class="stage">
   <canvas id="c" aria-label="Interactive 3D brain model"></canvas>
-  <div class="hud"><div><h1 id="ttl">Healthy brain</h1><div class="st" id="sub">Drag to rotate, scroll or pinch to zoom, right-drag to pan. Hover or tap a structure to name it.</div></div><div class="legend" id="legend"></div></div>
+  <div class="hud"><div><h1 id="ttl">Healthy brain</h1><div class="st" id="sub">Drag to rotate, scroll or pinch to zoom, right-drag to pan. Hover or tap a structure to name it.</div></div><div class="hudr" data-simnav><div class="legend" id="legend"></div></div></div>
   <div class="views" id="views">
    <button class="vb" data-v="front">Front</button><button class="vb" data-v="left">Left</button><button class="vb" data-v="right">Right</button><button class="vb" data-v="top">Top</button><button class="vb" data-v="bottom">Base</button><button class="vb" data-v="back">Back</button><button class="vb" id="glass">See-through</button><button class="vb" id="sliceBtn">Slice</button><button class="vb" id="spin">Auto-rotate</button>
   </div>
@@ -4031,7 +4035,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=24" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=25" defer></script>
 <script type="text/x-brainwait" src="components.js?v=1" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1" defer></script>
@@ -4050,7 +4054,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="structs.js?v=1" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=9" defer></script>
 <script type="text/x-brainwait" src="evd.js?v=2" defer></script>
-<script type="text/x-brainwait" src="casebar.js?v=1" defer></script>
+<script type="text/x-brainwait" src="casebar.js?v=2" defer></script>
 <script type="text/x-brainwait" src="viewfav.js?v=3" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=48" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
