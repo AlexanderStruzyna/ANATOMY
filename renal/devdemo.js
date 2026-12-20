@@ -359,7 +359,7 @@ export function openDemo(k, popup, onShow) {
   cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
 }
 function go(i) {
-  const D = st.D; st.i = cl(i, 0, D.steps.length - 1); st.t0 = performance.now(); const s = D.steps[st.i];
+  const D = st.D; const ni = cl(i, 0, D.steps.length - 1); if (st.host?.isConnected && ni !== st.i) st.prev = {i:st.i, t0:st.t0, at:performance.now()}; st.i = ni; st.t0 = performance.now(); const s = D.steps[st.i];
   st.host.querySelector('#dxt').textContent = `${st.i + 1}. ${s.t}`; st.host.querySelector('#dxx').textContent = s.x; st.host.querySelector('#dxn').textContent = `${st.i + 1} / ${D.steps.length}`;
   st.host.querySelector('#dxdots').innerHTML = D.steps.map((_, j) => `<button class="dxd${j === st.i ? ' on' : ''}${j < st.i ? ' done' : ''}" data-i="${j}" aria-label="Step ${j + 1}"></button>`).join('');
 }
@@ -372,7 +372,18 @@ function loop(now) {
     ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); K = Math.min(r.width / 100, r.height / 75);
     ctx.save(); ctx.translate((r.width - 100 * K) / 2, (r.height - 75 * K) / 2);
     const t = (now - st.t0) / 1000, s = st.D.steps[st.i], f = cl(t / (s.d || 4));
-    try { st.D.draw(s.p || {}, t, f); } catch (e) { console.warn(e); }
+    // smooth hand-over between steps: the old scene keeps moving while the new one fades in over it
+    const pv = st.prev, fade = pv ? cl((now - pv.at) / 550) : 1;
+    if (pv && fade < 1) {
+      const ps = st.D.steps[pv.i], pt = (now - pv.t0) / 1000; try { st.D.draw(ps.p || {}, pt, cl(pt / (ps.d || 4))); } catch (e) {}
+      const off = st.off ||= document.createElement('canvas'); if (off.width !== cv.width || off.height !== cv.height) { off.width = cv.width; off.height = cv.height; }
+      const main = ctx; ctx = off.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, off.width, off.height); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.translate((r.width - 100 * K) / 2, (r.height - 75 * K) / 2);
+      try { st.D.draw(s.p || {}, t, f); } catch (e) { console.warn(e); }
+      ctx = main; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = ease(fade); ctx.drawImage(off, 0, 0); ctx.restore();
+    } else { st.prev = null; try { st.D.draw(s.p || {}, t, f); } catch (e) { console.warn(e); } }
+    ctx.globalAlpha = 1;
+    // step timer while playing all
+    if (st.play) { const need = Math.max(8, s.x.length / 22); ctx.fillStyle = 'rgba(159,230,244,.75)'; ctx.fillRect(0, X(75) - 3, X(100) * cl(t / need), 3); }
     ctx.restore();
     if (st.play && t > Math.max(8, s.x.length / 22)) { if (st.i < st.D.steps.length - 1) go(st.i + 1); else { st.play = false; host.querySelector('[data-dx=play]')?.setAttribute('aria-pressed', 'false'); } }
   }

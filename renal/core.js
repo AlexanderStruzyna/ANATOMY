@@ -14,7 +14,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=41';
+import {OrbitControls} from './OrbitControls.js?v=42';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -156,7 +156,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=41').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=42').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -194,7 +194,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=41')).unpackMesh('renal.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=42')).unpackMesh('renal.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -343,10 +343,10 @@ export function highlight(mesh) {
 // Case findings (stones, clots, masses) and devices are never hidden.
 S.isoOn = true; S.isoMode = 'hide';
 const GHOST = new THREE.MeshStandardMaterial({color:0xd8c4bc, roughness:0.7, transparent:true, opacity:0.07, depthWrite:false});
-function kept(p) { const F = S.focus; return !F || F.keys.has(p.k) || F.keys.has(p.c); }
+function kept(p) { const F = S.focus; return !F || F.keys.has(p.k) || F.keys.has(p.c) || !!(F.re && F.re.test(p.n || '')); }
 export function setFocus(keys, spec = {}) {
   const on = !!keys && S.isoOn !== false;
-  S.focus = on ? {keys:new Set(keys), mode:spec.mode || S.isoMode, outline:spec.outline ?? keys, src:[keys, spec]} : null;
+  S.focus = on ? {keys:new Set(keys), mode:spec.mode || S.isoMode, outline:spec.outline ?? keys, src:[keys, spec], re:spec.re || null} : null;
   const ghost = S.focus && S.focus.mode === 'ghost';
   for (const p of S.parts) if (p.mesh && !p.kz) {
     if (!p.mesh.userData.matF) p.mesh.userData.matF = p.mesh.material;
@@ -380,7 +380,7 @@ export function outline(names) {
 }
 // frame a set of meshes or a box from a direction
 export function frameObjects(objs, dir = [0, 0.1, 1], k = 2.4, minD = 18) {
-  const b = new THREE.Box3(); for (const o of objs) if (o) b.expandByObject(o); if (b.isEmpty()) return;
+  const b = new THREE.Box3(); for (const o of objs) if (o) o.traverse(x => { if (x.isMesh && !x.userData.fx && x.geometry) { x.updateWorldMatrix(true, false); x.geometry.computeBoundingBox(); b.union(x.geometry.boundingBox.clone().applyMatrix4(x.matrixWorld)); } }); if (b.isEmpty()) return;
   const c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() * 0.5;
   const d = Math.max(minD, r * k) * (camera.aspect < 0.8 ? 1.45 : 1);
   const t = c.clone(); t.y -= d * 0.07; flyTo(t, t.clone().add(new THREE.Vector3(...dir).normalize().multiplyScalar(d)));
@@ -662,19 +662,72 @@ function bag(at, col, fill, label) {
   g.traverse(x => { if (x.isMesh) x.userData.info = {n:label || 'Drainage bag', txt:'Keep the bag below the bladder and off the floor so urine never runs back; empty it when two thirds full using a clean container for each patient; never disconnect a closed system to take a sample (use the sampling port).'}; });
   return g;
 }
-const flows = [];   // animated particles along device paths: {curve, meshes, speed}
+const flows = [];   // animated particles along device paths: {curve, ms, speed, ...}
+// Each particle is a glowing bead with a short fading tail (a comet), so the direction of flow reads at a glance.
+// opts.pulse: speed surges with each heartbeat (arterial blood); opts.dir(): live direction (+1 forward, -1 back, 0 still).
 function flow(g, curve, color, n = 14, speed = 0.12, size = 0.13, opts = {}) {
-  const mat = new THREE.MeshBasicMaterial({color, transparent:true, opacity:opts.op ?? 0.95, depthTest:opts.depth ?? false});
-  const ms = []; for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(size, 8, 6), mat); m.userData.u = i / n; m.renderOrder = 12; m.raycast = () => {}; g.add(m); ms.push(m); }
-  flows.push({curve, ms, speed, jit:opts.jit || 0, off:opts.off || null});
+  const col = new THREE.Color(color), mat = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:opts.op ?? 0.95, depthTest:opts.depth ?? false});
+  const tm = [0.55, 0.32, 0.16].map(o => new THREE.MeshBasicMaterial({color:col.clone().lerp(new THREE.Color(0xffffff), 0.15), transparent:true, opacity:o * (opts.op ?? 0.95), depthTest:opts.depth ?? false, blending:THREE.AdditiveBlending, depthWrite:false}));
+  const gl = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.22, depthTest:opts.depth ?? false, blending:THREE.AdditiveBlending, depthWrite:false});
+  const geo = new THREE.SphereGeometry(size, 10, 8), ms = [];
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(geo, mat); m.userData.u = i / n; m.userData.fx = 1; m.renderOrder = 12; m.raycast = () => {};
+    const halo = new THREE.Mesh(geo, gl); halo.scale.setScalar(2.1); halo.raycast = () => {}; halo.userData.fx = 1; m.add(halo);
+    m.userData.tail = tm.map((tmat, j) => { const t = new THREE.Mesh(geo, tmat); t.scale.setScalar(0.85 - j * 0.2); t.renderOrder = 11; t.raycast = () => {}; t.userData.fx = 1; g.add(t); return t; });
+    m.position.copy(curve.getPointAt(m.userData.u)); for (const t of m.userData.tail) t.position.copy(m.position);
+    g.add(m); ms.push(m);
+  }
+  flows.push({curve, ms, speed, jit:opts.jit || 0, off:opts.off || null, pulse:opts.pulse || 0, dir:opts.dir || null, len:curve.getLength()});
 }
+const beat = () => { const hr = S.hr || 78, ph = (S.t * hr / 60) % 1; return ph < 0.3 ? Math.sin(ph / 0.3 * Math.PI) : 0; };
 on('frame', dt => {
   if (!G.dev?.visible) return;
-  for (const f of flows) for (const m of f.ms) { m.userData.u = (m.userData.u + dt * f.speed * (S.devFlow ?? 1)) % 1; const u = f.speed < 0 ? (1 + m.userData.u) % 1 : m.userData.u; m.position.copy(f.curve.getPointAt(u)); if (f.off) m.position.add(f.off); if (f.jit) m.position.x += Math.sin(S.t * 40 + u * 90) * f.jit; }
+  const b = beat();
+  for (const f of flows) {
+    const d = f.dir ? f.dir() : 1, k = dt * f.speed * (S.devFlow ?? 1) * (f.pulse ? 0.45 + f.pulse * 1.6 * b : 1) * d;
+    const gap = Math.min(0.02, 0.9 / f.len) * (f.speed < 0 ? -1 : 1) * (d < 0 ? -1 : 1);
+    for (const m of f.ms) {
+      m.userData.u = ((m.userData.u + k) % 1 + 1) % 1; const u = f.speed < 0 ? (1 + m.userData.u) % 1 : m.userData.u;
+      m.position.copy(f.curve.getPointAt(u)); if (f.off) m.position.add(f.off); if (f.jit) m.position.x += Math.sin(S.t * 40 + u * 90) * f.jit;
+      m.userData.tail.forEach((t, j) => { const uu = Math.min(1, Math.max(0, u - gap * (j + 1) * (f.speed < 0 ? -1 : 1))); t.position.copy(f.curve.getPointAt(uu)); if (f.off) t.position.add(f.off); t.visible = d !== 0 && Math.abs(uu - u) < 0.5; });
+    }
+  }
   for (const b of G.dev.children) b.traverse(x => { if (x.userData.level && S.devFill) { const f = Math.min(0.95, x.userData.fill + (S.t % 120) / 600); x.userData.level.scale.y = f / x.userData.fill; x.userData.level.position.y = -4.3 + 4.3 * f; } });
+  for (const s of spin) s.rotation.z += dt * 4 * (S.devFlow ?? 1);
 });
+// ---- extracorporeal circuit for haemodialysis and CRRT: blood pump, dialyser (filter) with counter-current dialysate, air trap ----
+const spin = [];
+function circuit(g, redEnd, blueEnd, at, label) {
+  const A = v => new THREE.Vector3(...v), P0 = A(at), R = v => P0.clone().add(A(v));
+  const mach = new THREE.Mesh(new THREE.BoxGeometry(8, 13, 4), new THREE.MeshStandardMaterial({color:0x3a4652, roughness:0.6, transparent:true, opacity:0.6}));
+  mach.position.copy(R([0, 0, -2.3])); mach.userData.info = {n:label, txt:'The machine pumps blood out through the red (arterial) limb, through the dialyser and back through the blue (venous) limb at 200-450 mL/min (CRRT 100-250). Pressure monitors before and after the filter and an air detector on the return line stop the pump if something is wrong.'}; g.add(mach);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.6), new THREE.MeshBasicMaterial({color:0x0c3b2e})); scr.position.copy(R([0, 4.6, -0.25])); g.add(scr);
+  const pc = R([-2.1, -2.6, 0.3]), pump = new THREE.Group(); pump.position.copy(pc);
+  const rot = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.5, 22), new THREE.MeshStandardMaterial({color:0xd8dde2, metalness:0.4, roughness:0.3})); rot.rotation.x = Math.PI / 2; pump.add(rot);
+  const arms = new THREE.Group(); for (let i = 0; i < 2; i++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.7, 10), MAT.devR); r.rotation.x = Math.PI / 2; r.position.set(i ? 0.95 : -0.95, 0, 0.35); arms.add(r); } pump.add(arms); spin.push(arms);
+  pump.traverse(x => { if (x.isMesh) x.userData.info = {n:'Blood pump (roller)', txt:'Rollers squeeze the tubing to push blood round the circuit. Blood flow (Qb) is one of the main settings: more flow, more clearance.'}; }); g.add(pump);
+  const dz = R([2.2, 0.4, 0.9]);
+  const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 6.4, 18, 1, true), new THREE.MeshPhysicalMaterial({color:0xe6f2ff, roughness:0.1, transparent:true, opacity:0.35, side:THREE.DoubleSide, depthWrite:false}));
+  dial.position.copy(dz); dial.userData.info = {n:'Dialyser (artificial kidney)', txt:'Thousands of hollow fibres with blood inside and dialysate flowing the other way outside them (counter-current, so the gradient stays high along the whole fibre). Urea, creatinine and potassium diffuse out into the dialysate; bicarbonate diffuses in; fluid is pulled out by pressure (ultrafiltration).'}; g.add(dial);
+  for (const s of [-1, 1]) { const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.6, 18), MAT.devB); cap.position.copy(dz).add(A([0, s * 3.3, 0])); cap.userData.info = dial.userData.info; g.add(cap); }
+  for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, f = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 6.2, 5), new THREE.MeshBasicMaterial({color:0xc0303a, transparent:true, opacity:0.55})); f.position.copy(dz).add(A([Math.cos(a) * 0.42, 0, Math.sin(a) * 0.42])); f.raycast = () => {}; g.add(f); }
+  const tz = R([2.2, -5.0, 0.6]);
+  const trap = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 2, 14), new THREE.MeshPhysicalMaterial({color:0x5a6aff, roughness:0.1, transparent:true, opacity:0.6})); trap.position.copy(tz); trap.userData.info = {n:'Venous air trap and air detector', txt:'Returning blood passes a drip chamber that lets air bubbles rise out; an ultrasonic detector clamps the line and stops the pump if air gets through (air embolism). The venous pressure measured here rises with a clot or a kinked return limb.'}; g.add(trap);
+  const sag = (a, b, dy) => a.clone().lerp(b, 0.5).add(A([0, dy, 1.5]));
+  const pl = pc.clone().add(A([-1.45, 0, 0.2])), pt = pc.clone().add(A([0, 1.45, 0.2])), dT = dz.clone().add(A([0, 3.9, 0])), dB = dz.clone().add(A([0, -3.9, 0]));
+  const out = [redEnd, sag(redEnd, pl, -4), pl, pc.clone().add(A([-1.0, 1.05, 0.2])), pt, pt.clone().lerp(dT, 0.5).add(A([0, 1.4, 0.2])), dT];
+  const thr = [dz.clone().add(A([0, 3, 0])), dz.clone().add(A([0, -3, 0]))];
+  const tb = tz.clone().add(A([0, -1.2, 0])), back = [dB, tz.clone().add(A([0, 1.2, 0])), tb, sag(tb, blueEnd, -5), blueEnd];
+  g.add(tube(out, 0.2, MAT.devR, 90), tube(back, 0.2, MAT.devB, 90));
+  const pIn = dz.clone().add(A([0.95, -2.5, 0])), pOut = dz.clone().add(A([0.95, 2.5, 0]));
+  const dIn = [R([3.6, -6.3, -0.2]), R([3.6, -3.5, 0.6]), pIn], dOut = [pOut, R([3.6, 3.4, 0.6]), R([3.6, 6.3, -0.2])];
+  g.add(tube(dIn, 0.12, MAT.dev, 20), tube(dOut, 0.12, MAT.devY, 20));
+  flow(g, crv(out), 0xff3a2a, 22, 0.08, 0.15); flow(g, crv(thr), 0xff4a3a, 6, 0.12, 0.13, {off:A([0.25, 0, 0])}); flow(g, crv(back), 0x6a7aff, 18, 0.09, 0.15);
+  flow(g, crv([...dIn, dz.clone().add(A([0.95, 0, 0])), ...dOut]), 0xbfe8ff, 12, 0.08, 0.1);
+  for (let i = 0; i < 5; i++) flow(g, crv([dz.clone().add(A([0.1, 2.2 - i * 1.1, 0])), dz.clone().add(A([0.9, 2.2 - i * 1.1, 0.1]))]), 0xffd34a, 1, 0.5 + i * 0.07, 0.07);
+}
 export function setDevices(list) {
-  G.dev.clear(); flows.length = 0; S.devs = list; S.devFill = true;
+  G.dev.clear(); flows.length = 0; spin.length = 0; S.devs = list; S.devFill = true;
   const add = (o, k) => { o.traverse(x => { if (x.isMesh) x.userData.dev = k; }); G.dev.add(o); };
   const bl = S.byK.bladder, uCol = S.vis?.urine || '#e8c84a';
   for (const k of list) {
@@ -737,23 +790,29 @@ export function setDevices(list) {
       // "arterial" lumen (red) draws blood out through side holes higher up; "venous" lumen (blue) returns it at the tip further downstream
       flow(g, crv([...path].reverse().concat([[-2.6, 120, 15.4], [-2, 112, 16.4]])), 0xff3a2a, 24, 0.09, 0.14, {off:new THREE.Vector3(0.12, 0, 0)});
       flow(g, crv([[-6, 112, 16], [-5, 120, 15], ...path]), 0x4a6aff, 24, 0.09, 0.14, {off:new THREE.Vector3(-0.12, 0, 0)});
+      circuit(g, new THREE.Vector3(-2, 112, 16.4), new THREE.Vector3(-6, 112, 16), [-19, 116, 24], 'Haemodialysis machine');
     } else if (k === 'fem') {
       const path = [[-9.6, 72, 15], [-8.6, 77.0, 13.2], [-6.5, 80.0, 13.7], [-3.8, 82.7, 15.0], [-2.0, 88, 11.6]];
       g.add(tube(path, 0.22, MAT.devR, 70));
       flow(g, crv([...path].reverse()), 0xff3a2a, 16, 0.1, 0.14, {off:new THREE.Vector3(0.1, 0, 0)});
       flow(g, crv(path), 0x4a6aff, 16, 0.1, 0.14, {off:new THREE.Vector3(-0.1, 0, 0)});
+      // two limbs come off the hub on the thigh and run to the CRRT machine beside the bed
+      const hub = new THREE.Vector3(-9.6, 72, 15);
+      g.add(tube([hub, [-10.4, 70, 16], [-11.5, 68.5, 17.5]].map(p => p.isVector3 ? p : new THREE.Vector3(...p)), 0.2, MAT.devR, 20), tube([hub, [-9.4, 70, 16.6], [-10.2, 68, 18.2]].map(p => p.isVector3 ? p : new THREE.Vector3(...p)), 0.2, MAT.devB, 20));
+      circuit(g, new THREE.Vector3(-11.5, 68.5, 17.5), new THREE.Vector3(-10.2, 68, 18.2), [-24, 70, 24], 'CRRT machine');
     } else if (k === 'avf') {
       // radial artery joined to the cephalic vein at the wrist: high-flow arterial blood makes the vein big and thick-walled
       const a = new THREE.Vector3(27.4, 82, 12.2), vein = [[27.6, 80.5, 12.0], a, [27.1, 93.3, 9.0], [22.7, 105, 9.3]];
       g.add(tube(vein, 0.38, MAT.vein, 80));
       const thr = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), MAT.devR); thr.position.copy(a); thr.userData.info = {n:'Anastomosis (thrill here)', txt:'Feel a continuous buzzing thrill and hear a continuous machinery bruit. A pulse that is only pounding with no thrill means a stenosis downstream; no thrill and no bruit means thrombosis.'}; g.add(thr);
-      flow(g, crv([a, ...vein.slice(2)]), 0xff3020, 26, 0.22, 0.16, {jit:0.05});
+      flow(g, crv([a, ...vein.slice(2)]), 0xff3020, 26, 0.22, 0.16, {jit:0.05, pulse:1});
     } else if (k === 'pd') {
       const path = [[3, 92, 18.5], [6, 90, 19.5], [4, 86, 16], [1.5, 80.5, 12], [-1, 80, 10.5]];
       g.add(tube(path, 0.16, MAT.dev, 70));
       for (const c of [[4.6, 88.5, 18], [2.6, 82.6, 13.4]]) { const cf = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.8, 12), MAT.devY); cf.position.set(...c); g.add(cf); }
       const coil = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.14, 8, 28, Math.PI * 1.8), MAT.dev); coil.position.set(-1.6, 79.6, 10.2); g.add(coil);
-      flow(g, crv(path), 0xbfe8ff, 18, 0.06, 0.13);
+      // the exchange cycle (fill, dwell, drain) is run by devbest.js through S.pdDir: dialysate in, still, then effluent out
+      flow(g, crv(path), 0xbfe8ff, 18, 0.06, 0.13, {dir:() => S.pdDir ?? 1});
     }
     add(g, k);
   }
