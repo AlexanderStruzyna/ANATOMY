@@ -106,7 +106,7 @@ S.push({id: 'myeloma', sim: SIM, lv: 'Tissue', title: 'Myeloma: one plasma cell 
     G.text(170, 590, cr > .3 ? 'Skull: punched-out lytic lesions' : 'Skull', {fs: 12, col: cr > .3 ? '#ffb090' : '#9fb3c2'});
     if (cr > .05) G.flow(8, 6, u => [260 + u * 120, 500 - u * 60], .3, (x, y) => G.ion(x, y, 'Ca', '#e8eef5', 10, cr));
     G.duct([[400, 460], [520, 470], [560, 520]], 18, {wall: '#d8a0a0', lum: '#3a2a1a', wt: 8}); if (cr > .3) { ctx.fillStyle = G.rgba('#6a7ad0', cr); ctx.fillRect(470, 458, 50, 22); } G.text(480, 590, cr > .3 ? 'Light-chain casts in the tubule' : 'Kidney tubule', {fs: 12, col: cr > .3 ? '#ffb090' : '#9fb3c2'});
-    G.readout(600, 390, 380, [['Ca ' + (2.4 + cr * .8).toFixed(2) + ' mmol/L   Cr ' + Math.round(80 + cr * 160) + ' µmol/L', cr > .3 ? '#ff6060' : '#5fe08a'], ['Hb ' + Math.round(138 - c * 40) + ' g/L   ESR ' + Math.round(10 + c * 90), c > .3 ? '#ffb03a' : '#5fe08a']], 14);
+    G.readout(600, 390, 380, [['Ca ' + ((2.4 + cr * .8) * 4).toFixed(1) + ' mg/dL   Cr ' + ((80 + cr * 160) / 88.4).toFixed(1) + ' mg/dL', cr > .3 ? '#ff6060' : '#5fe08a'], ['Hb ' + ((138 - c * 40) / 10).toFixed(1) + ' g/dL   ESR ' + Math.round(10 + c * 90), c > .3 ? '#ffb03a' : '#5fe08a']], 14);
   }});
 })();
 // Point cases at the new scenes (the first set's map lives in blood/cellscn.js)

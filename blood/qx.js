@@ -38,7 +38,7 @@ window.EXAMX_Q = [
  ['Hypovolemia would hold sodium back: urine sodium under 30.', 'Primary polydipsia gives urine osmolality under 100.', 'Pseudohyponatremia has a NORMAL measured osmolality.']],
 ['Sodium and water', 'A chronically hyponatremic patient (Na 112) is fitting. What is the first step?',
  ['100\u2013150 mL of 3% saline over 10 minutes, repeated to raise sodium 4\u20136 mEq/L', 'Isotonic saline at 250 mL/h', 'Fluid restriction to 800 mL a day', 'Correct the sodium to 135 over 12 hours'],
- 'Severe symptoms need a quick, small rise: boluses of hypertonic saline until the seizures stop or sodium rises 4\u20136. Then hold the total rise to 8 mEq/L in 24 hours.',
+ 'Severe symptoms need a quick, small rise: boluses of hypertonic saline until the seizures stop or sodium rises 4\u20136. Then hold the total rise to 10 to 12 mEq/L in 24 hours (8 if high risk).',
  ['Isotonic saline can lower sodium further in SIADH.', 'Restriction is too slow for a seizing patient.', 'Fast full correction causes osmotic demyelination, which appears days later and is permanent.']],
 ['Sodium and water', 'Glucose is 700 mg/dL and measured sodium 128. What is the sodium corrected for glucose?',
  ['About 138 (add 1.6 per 100 mg/dL above 100)', 'About 128: no correction is needed', 'About 118: subtract the correction', 'About 150'],

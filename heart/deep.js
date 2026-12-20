@@ -127,7 +127,7 @@ add('Shock physiology', {kind: 'phys', aka: ['Shock', 'Cardiogenic shock', 'Dist
   p('Cardiogenic shock', 'Pump failure: MI, myocarditis, arrhythmia, valve failure.', 'Low CO, high SVR, high PAOP; cold and wet.', 'Revascularize MI; inotropes and mechanical support (IABP, Impella, ECMO) per SCAI stage.', 'CI under 2.2, PAOP over 15'),
   p('Distributive shock', 'Sepsis, anaphylaxis, neurogenic, adrenal crisis.', 'Low SVR, CO often high once filled; warm peripheries early.', 'Sepsis: cultures, antibiotics within 1 hour, 30 mL/kg crystalloid if hypoperfused, norepinephrine for MAP 65. Neurogenic: bradycardia plus hypotension after cord injury above T6.'),
   p('Obstructive shock', 'Tamponade, tension pneumothorax, massive PE, severe aortic stenosis.', 'Low CO with high CVP; PAOP low in PE, equalized pressures in tamponade.', 'Treat the obstruction: needle or tube decompression, pericardiocentesis, thrombolysis or embolectomy.'),
-  p('Lactate', 'Produced when pyruvate cannot enter mitochondria fast enough, and from epinephrine-driven glycolysis.', 'Marker of stress and hypoperfusion.', 'Lactate over 2 mmol/L with hypotension needing vasopressors defines septic shock (with adequate fluid). Trend clearance; it also rises with liver failure, metformin and epinephrine.', 'Normal under 2 mmol/L'),
+  p('Lactate', 'Produced when pyruvate cannot enter mitochondria fast enough, and from epinephrine-driven glycolysis.', 'Marker of stress and hypoperfusion.', 'Lactate over 2 mmol/L with hypotension needing vasopressors defines septic shock (with adequate fluid). Trend clearance; it also rises with liver failure, metformin and epinephrine.', 'Normal under 2 mmol/L (18 mg/dL)'),
  ]],
  ]});
 })();

@@ -289,7 +289,7 @@
     dx: 'SIADH (small cell lung cancer).',
     why: 'The four markers of SIADH: hypotonic plasma, inappropriately concentrated urine, urine sodium over 30 in a euvolemic patient, and normal thyroid, adrenal and kidney function. A low urate supports it.',
     tx: ['hypertonic', 'restrict', 'tolvap', 'treatcause'], bad: ['saline0'], smear: 'normo',
-    next: [['Hour 0', 'Confused with sodium 114: 100\u2013150 mL of 3% saline over 10 minutes, repeat up to 3 times, aim to raise 4\u20136 mEq/L quickly.'], ['Hour 6', 'Then stop and hold: no more than 8 mEq/L in 24 hours (6 if malnourished, alcohol use or low potassium). Check sodium every 2 hours.'], ['Hour 12', 'If it overshoots, give 5% dextrose and desmopressin to bring it back down: osmotic demyelination appears days later and is permanent.'], ['Day 2', 'Fluid restrict, treat the cancer; salt tablets, urea or a vaptan if restriction fails.']]});
+    next: [['Hour 0', 'Confused with sodium 114: 100\u2013150 mL of 3% saline over 10 minutes, repeat up to 3 times, aim to raise 4\u20136 mEq/L quickly.'], ['Hour 6', 'Then stop and hold: no more than 10 to 12 mEq/L in 24 hours, or 8 here because she is high risk (malnourished, alcohol use or low potassium). Check sodium every 2 hours.'], ['Hour 12', 'If it overshoots, give 5% dextrose and desmopressin to bring it back down: osmotic demyelination appears days later and is permanent.'], ['Day 2', 'Fluid restrict, treat the cancer; salt tablets, urea or a vaptan if restriction fails.']]});
   add('Chemistry', {id: 'addison', n: 'Shock with sodium 122 and potassium 6.2', sex: 'F', age: 44,
     story: 'A 44-year-old with weight loss and dark skin creases collapses with a blood pressure of 78/44 that does not respond to fluids.',
     L: {na: 122, k: 6.2, cl: 94, hco3: 17, bun: 34, cr: 1.6, glu: 54, cort: 1.8, eos: 9, lymph: 44, neut: 40, osm: 258, ca: 10.9, alb: 3.6, hgb: 13.6, mcv: 90, mch: 30, rbc: 4.5, plt: 260, lac: 2.8, ph: 7.3, pco2: 34},
@@ -301,7 +301,7 @@
     next: [['Minute 0', 'Hydrocortisone 100 mg IV and isotonic saline with dextrose. Do not wait for the cortisol.'], ['Hour 1', 'Blood pressure usually responds within hours: shock that only answers steroids is the clue.'], ['Day 1', 'Cosyntropin (ACTH) stimulation test once stable; look for the cause (autoimmune, TB, hemorrhage, metastases).'], ['Week 1', 'Replacement, sick-day rules, an emergency injection kit and a bracelet.']]});
   add('Chemistry', {id: 'refeed', n: 'Collapse on day 3 of feeding', sex: 'M', age: 59,
     story: 'A malnourished 59-year-old with alcohol dependence is fed through a tube. On day 3 they are weak, breathless and have a new arrhythmia.',
-    L: {phos: 0.9, k: 2.8, mg: 1.1, na: 138, glu: 148, ca: 8.0, alb: 2.6, hgb: 11.4, mcv: 104, mch: 32, rbc: 3.6, plt: 140, ast: 68, alt: 40, ggt: 180, inr: 1.3, hco3: 24, pco2: 44},
+    L: {phos: 2.8, k: 2.8, mg: 1.1, na: 138, glu: 148, ca: 8.0, alb: 2.6, hgb: 11.4, mcv: 104, mch: 32, rbc: 3.6, plt: 140, ast: 68, alt: 40, ggt: 180, inr: 1.3, hco3: 24, pco2: 44},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Phosphate 0.9 with low potassium and low magnesium, all at once', 'Weak respiratory muscles and arrhythmia', 'Macrocytosis and an AST:ALT over 1.5 from alcohol'],
     dx: 'Refeeding syndrome.',

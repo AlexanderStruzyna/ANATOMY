@@ -60,7 +60,7 @@ add('Glucose regulation', {kind: 'phys', aka: ['Insulin', 'Glucagon', 'Blood glu
  ['Crises', [
   p('Diabetic ketoacidosis physiology', 'Absolute insulin lack plus high glucagon: lipolysis, hepatic ketogenesis (beta-hydroxybutyrate, acetoacetate), osmotic diuresis.', 'High-gap acidosis, dehydration and total body potassium depletion despite normal or high serum K.', 'Fluids first, then fixed-rate insulin 0.1 unit/kg/h once K is at least 3.3 to 3.5 mEq/L; add dextrose when glucose falls under about 250 mg/dL; continue until ketones clear.', 'Ketones over 3 mmol/L, pH under 7.3 or HCO3 under 15 to 18'),
   p('Hyperosmolar hyperglycemic state', 'Some insulin remains (prevents ketosis) but glucose rises very high over days with severe water loss.', 'Extreme hyperosmolality and dehydration.', 'Slower, careful fluid correction; aim osmolality fall of about 3 to 8 mOsm/kg/h; high clot risk: thromboprophylaxis.', 'Glucose often over 540 mg/dL, osmolality over 320'),
-  p('Hypoglycemia response', 'Symptoms at about 3 mmol/L: adrenergic (sweat, tremor, palpitations) then neuroglycopenic (confusion, seizures, coma).', 'Warning system.', 'Beta-blockers and repeated episodes blunt awareness. Treat with 15 to 20 g fast glucose or IV 10 to 20 percent dextrose; recheck in 15 minutes.', 'Level 2 hypoglycemia 54 mg/dL'),
+  p('Hypoglycemia response', 'Symptoms at about 54 mg/dL: adrenergic (sweat, tremor, palpitations) then neuroglycopenic (confusion, seizures, coma).', 'Warning system.', 'Beta-blockers and repeated episodes blunt awareness. Treat with 15 to 20 g fast glucose or IV 10 to 20 percent dextrose; recheck in 15 minutes.', 'Level 2 hypoglycemia 54 mg/dL'),
  ]],
  ]});
 

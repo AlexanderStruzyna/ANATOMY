@@ -159,7 +159,7 @@ S.push({id: 'adh-water', sim: SIM, lv: 'Cell', title: 'ADH and aquaporins: SIADH
     {t: 'ADH arrives', d: 'When plasma osmolality rises (or volume falls) the posterior pituitary releases <b>ADH</b>. It binds the <b>V2 receptor</b>, cAMP rises and vesicles carrying <b>aquaporin-2</b> fuse with the luminal membrane. Water flows out into the salty medulla: concentrated urine.'},
     {t: 'SIADH: too much ADH', d: 'Lung disease, brain injury, cancer, pain, nausea and drugs (SSRIs, carbamazepine, cyclophosphamide) make ADH without a need. Water is kept, sodium is diluted: <b>hyponatremia</b> with concentrated urine (urine osm &gt; 100) and urine Na⁺ &gt; 30, in a patient who is not dry.'},
     {t: 'Diabetes insipidus: no ADH effect', d: '<b>Central</b> DI (pituitary surgery, head injury, brain death): no ADH. <b>Nephrogenic</b> DI (lithium, high calcium, low potassium): the receptor does not respond. Liters of dilute urine (osm &lt; 300); if the patient cannot drink, sodium rises fast.'}],
-  tx: {on: 'Fluid restriction / tolvaptan', d: 'SIADH: restrict fluid, treat the cause; salt tablets, urea or a <b>vaptan</b> (V2 blocker) if needed. Severe symptoms (seizures, coma): 100–150 mL of <b>3% saline</b> boluses. Correct no more than <b>8–10 mEq/L in 24 h</b> to avoid osmotic demyelination. Central DI: <b>desmopressin</b> puts the aquaporins back.', at: 2},
+  tx: {on: 'Fluid restriction / tolvaptan', d: 'SIADH: restrict fluid, treat the cause; salt tablets, urea or a <b>vaptan</b> (V2 blocker) if needed. Severe symptoms (seizures, coma): 100–150 mL of <b>3% saline</b> boluses. Correct no more than <b>10–12 mEq/L in 24 h (8 if high risk)</b> to avoid osmotic demyelination. Central DI: <b>desmopressin</b> puts the aquaporins back.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#101418', '#040608');
     const adh = G.on(1), si = G.only(2), di = G.on(3), tx = G.tx;
     const eff = Math.max(0, adh + si * .3 - di) * (1 - tx * si * .8) * (di > .5 ? 0 : 1);
@@ -180,7 +180,7 @@ S.push({id: 'adh-water', sim: SIM, lv: 'Cell', title: 'ADH and aquaporins: SIADH
     if (tx > .05 && si > .3) { G.channel(760, 220, {col: '#5fe08a', open: 0, x: true, w: 26, h: 40}); G.label(760, 260, 'Vaptan blocks V2', 880, 330, {fs: 13, col: '#9ff0b0', a: tx}); }
     if (di > .3) G.label(760, 220, 'Central DI: no ADH arrives · Nephrogenic: receptor deaf', 600, 40, {fs: 12, col: '#ffb090', a: di});
     const na = Math.round(140 - si * 16 * (1 - tx * .5) + di * 14), uosm = Math.round(300 + eff * 500 - di * 220), uo = (1.5 - eff * .7 + di * 8).toFixed(1);
-    G.readout(20, 470, 360, [['Na⁺ ' + na + ' mmol/L', na < 133 || na > 147 ? '#ff6060' : '#5fe08a'], ['Urine osm ' + uosm + '   Output ' + uo + ' L/day', uosm < 200 ? '#ffb03a' : '#9fb3c2']], 15);
+    G.readout(20, 470, 360, [['Na⁺ ' + na + ' mEq/L', na < 133 || na > 147 ? '#ff6060' : '#5fe08a'], ['Urine osm ' + uosm + '   Output ' + uo + ' L/day', uosm < 200 ? '#ffb03a' : '#9fb3c2']], 15);
   }});
 
 S.push({id: 'rhabdo', sim: SIM, lv: 'Tissue', title: 'Rhabdomyolysis: muscle breakdown clogs the tubules', zout: 'atn',

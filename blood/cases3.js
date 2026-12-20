@@ -18,7 +18,7 @@
 
   add('Marrow and myeloproliferative', {id: 'cml', n: 'White count 180 found by chance', sex: 'F', age: 44,
     story: 'A 44-year-old has an insurance medical. She feels mildly tired, with early fullness after meals. The spleen is three fingers below the ribs.',
-    L: {wbc: 182, neut: 120, band: 22, baso: 6, eos: 4, blast: 2, lymph: 6, mono: 4, hgb: 10.8, rbc: 3.6, plt: 620, ldh: 1200, uric: 0.56, alp: 60, k: 5.4, glu: 2.8},
+    L: {wbc: 182, neut: 120, band: 22, baso: 6, eos: 4, blast: 2, lymph: 6, mono: 4, hgb: 10.8, rbc: 3.6, plt: 620, ldh: 1200, uric: 9.4, alp: 60, k: 5.4, glu: 50},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Enormous neutrophilia with the whole spectrum of maturation on the film, not just blasts', 'Basophilia: the finding that most reliably points at CML', 'A low leucocyte alkaline phosphatase, unlike a reactive leukemoid reaction', 'Spuriously low glucose and high potassium: the cells keep metabolizing in the tube'],
     dx: 'Chronic myeloid leukemia, BCR-ABL1 positive, in chronic phase.',
@@ -28,7 +28,7 @@
 
   add('Marrow and myeloproliferative', {id: 'myelofib', n: 'Tear-drop cells and a huge spleen', sex: 'M', age: 71,
     story: 'A 71-year-old has lost 8 kg, sweats at night and has a spleen filling the left side of the abdomen.',
-    L: {hgb: 8.2, rbc: 2.7, wbc: 3.2, neut: 1.8, plt: 92, blast: 1, retic: 1.8, ldh: 980, alp: 150, uric: 0.5, ferr: 320, alb: 3.0, crp: 30},
+    L: {hgb: 8.2, rbc: 2.7, wbc: 3.2, neut: 1.8, plt: 92, blast: 1, retic: 1.8, ldh: 980, alp: 150, uric: 8.4, ferr: 320, alb: 3.0, crp: 30},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Pancytopenia with a massive spleen', 'Tear-drop red cells and a leucoerythroblastic film: nucleated red cells and immature white cells together', 'High LDH, constitutional symptoms'],
     dx: 'Primary myelofibrosis with extramedullary hematopoiesis.',
@@ -58,7 +58,7 @@
 
   add('Marrow and myeloproliferative', {id: 'mgus', n: 'A paraprotein found by accident', sex: 'M', age: 68,
     story: 'A 68-year-old has a raised total protein on a routine panel. He feels well, with no bone pain and no anemia.',
-    L: {tp: 8.8, alb: 4.0, ca: 2.35, cr: 0.9, hgb: 13.6, plt: 230, b12: 400, ldh: 190, uric: 0.32},
+    L: {tp: 8.8, alb: 4.0, ca: 9.4, cr: 0.9, hgb: 13.6, plt: 230, b12: 400, ldh: 190, uric: 5.4},
     ctx: {sex: 'M'},
     find: ['Raised total protein with a normal albumin: the globulin fraction is up', 'No anemia, no renal impairment, no hypercalcemia, no bone pain: none of the myeloma end-organ features', 'A small paraprotein on electrophoresis'],
     dx: 'Monoclonal gammopathy of undetermined significance (MGUS), not myeloma.',
@@ -68,7 +68,7 @@
 
   add('Marrow and myeloproliferative', {id: 'hyperviscosity', n: 'Blurred vision and confusion with a paraprotein', sex: 'F', age: 74,
     story: 'A 74-year-old with known Waldenstrom macroglobulinemia has headache, nosebleeds and blurred vision. The retina shows dilated, segmented veins.',
-    L: {tp: 11.2, alb: 3.0, hgb: 8.8, rbc: 2.9, plt: 140, na: 126, osm: 285, cr: 1.3, ca: 2.3, ldh: 220, aptt: 38},
+    L: {tp: 11.2, alb: 3.0, hgb: 8.8, rbc: 2.9, plt: 140, na: 126, osm: 285, cr: 1.3, ca: 9.2, ldh: 220, aptt: 38},
     man: ['rbc', 'osm'], ctx: {sex: 'F'},
     find: ['Total protein 11.2 with a low albumin: an enormous paraprotein', 'Pseudohyponatremia: sodium 126 with a normal measured osmolality', 'Rouleaux on the film and a very high ESR', 'Retinal venous changes: the clinical sign of hyperviscosity'],
     dx: 'Hyperviscosity syndrome from an IgM paraprotein.',
@@ -119,7 +119,7 @@
 
   add('Clotting tests that mislead', {id: 'underfill', n: 'An INR of 4.8 in someone not on warfarin', sex: 'M', age: 62,
     story: 'A 62-year-old pre-operative patient has an INR of 4.8 and an APTT of 60. He takes no anticoagulant and feels well. The phlebotomist had trouble filling the tubes.',
-    L: {inr: 4.8, pt: 44, aptt: 60, fib: 1.1, plt: 230, hgb: 14.2, alt: 22, alb: 4.2},
+    L: {inr: 4.8, pt: 44, aptt: 60, fib: 110, plt: 230, hgb: 14.2, alt: 22, alb: 4.2},
     ctx: {sex: 'M'},
     find: ['Every clotting test abnormal together, including a low fibrinogen', 'Liver function, albumin and platelets completely normal', 'No bleeding, no bruising, no drug', 'The citrate tube was underfilled'],
     dx: 'Underfilled citrate tube: too much anticoagulant for the volume of blood, so every clotting test is falsely prolonged.',

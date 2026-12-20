@@ -81,7 +81,7 @@ window.ORGAN_PARTS = {
  ['Plasma', [
   ['Albumin', 'Main plasma protein (3.5 to 5 g/dL) made by the liver.', 'Oncotic pressure and drug transport.', 'Low in liver disease, nephrotic syndrome and inflammation; corrects calcium and anion gap.'],
   ['Clotting factors', 'Mostly made in the liver; II, VII, IX, X need vitamin K.', 'Coagulation cascade.', 'Warfarin reversal with vitamin K and prothrombin complex concentrate; massive transfusion needs plasma, platelets and fibrinogen in ratio.'],
-  ['Fibrinogen', 'Factor I, 2 to 4 g/L.', 'Forms fibrin.', 'Falls first in major bleeding and DIC; replace with cryoprecipitate or concentrate below about 150 mg/dL.'],
+  ['Fibrinogen', 'Factor I, 200 to 400 mg/dL.', 'Forms fibrin.', 'Falls first in major bleeding and DIC; replace with cryoprecipitate or concentrate below about 150 mg/dL.'],
   ['Electrolytes and buffers', 'Sodium, potassium, chloride, bicarbonate.', 'Osmolality and pH.', 'Bicarbonate is the main extracellular buffer; check anion gap in acidosis.'],
  ]],
 ]},

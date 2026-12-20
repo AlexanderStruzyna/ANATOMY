@@ -28,7 +28,7 @@ S.push({id: 'hyperk', sim: 'renal', lv: 'Cell', title: 'High potassium at the he
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(420, 440, 560, 150);
     const sev = kOut + jam * (1 - tx) * .6;
     G.wave(440, 530, 520, 60, u => { const p = (u * 2) % 1; const w = 1 + sev * 1.5; const P = Math.exp(-(((p - .12) / .03) ** 2)) * .15 * (1 - sev * .7); const Q = Math.exp(-(((p - .3) / (.012 * w)) ** 2)) * (1 - sev * .3); const T = Math.exp(-(((p - .55) / (.06 - sev * .02)) ** 2)) * (.25 + sev * .6); return P + Q + T; }, '#5fe08a', 2.5);
-    G.text(700, 458, 'K⁺ ' + (4.2 + kOut * 3.4).toFixed(1) + ' mmol/L' + (sev > .9 ? ' · wide QRS, peaked T' : sev > .4 ? ' · peaked T' : ''), {fs: 14, col: sev > .4 ? '#ffb03a' : '#9fb3c2'});
+    G.text(700, 458, 'K⁺ ' + (4.2 + kOut * 3.4).toFixed(1) + ' mEq/L' + (sev > .9 ? ' · wide QRS, peaked T' : sev > .4 ? ' · peaked T' : ''), {fs: 14, col: sev > .4 ? '#ffb03a' : '#9fb3c2'});
   }});
 S.push({id: 'atn', sim: 'renal', lv: 'Cell', title: 'Acute tubular necrosis: why the kidney stops working', zout: 'nephron-drugs', zin: 'hyperk',
   kw: /aki|acute kidney|atn|tubular|creatinine|oligur|anuria|nephrotox|contrast|vancomycin|aminoglycos|muddy|cast|rhabdo|hypotension|prerenal/i,

@@ -70,7 +70,7 @@ add('Water balance and urine concentration', {kind: 'phys', aka: ['Countercurren
   p('Thirst', 'Hypothalamic osmoreceptors and angiotensin II at the subfornical organ.', 'Main defense against hypernatremia.', 'Hypernatremia almost always means no access to water or impaired thirst: intubated, sedated, older, confused patients.'),
  ]],
  ['Sodium disorders in practice', [
-  p('Hyponatremia approach', 'Check serum osmolality, then urine osmolality, then urine sodium with volume status.', 'Separates pseudo, hyperglycemic, water excess, SIADH, diuretics, adrenal or thyroid causes and low solute intake.', 'Severe symptoms: 3 percent saline 100 to 150 mL bolus, repeat to raise Na 4 to 6 mEq/L. Limit correction to 8 to 10 mEq/L in 24 hours (8 in high-risk patients) to avoid osmotic demyelination.', 'Na 135 to 145 mEq/L'),
+  p('Hyponatremia approach', 'Check serum osmolality, then urine osmolality, then urine sodium with volume status.', 'Separates pseudo, hyperglycemic, water excess, SIADH, diuretics, adrenal or thyroid causes and low solute intake.', 'Severe symptoms: 3 percent saline 100 to 150 mL bolus, repeat to raise Na 4 to 6 mEq/L. Limit correction to 10 to 12 mEq/L in 24 hours (8 in high-risk patients) to avoid osmotic demyelination.', 'Na 135 to 145 mEq/L'),
   p('Hypernatremia approach', 'Free water loss (DI, insensible), hypotonic fluid loss (diarrhea, osmotic diuresis) or sodium gain (hypertonic saline, bicarbonate).', 'Brain cells shrink, then adapt within 1 to 2 days.', 'Replace the free water deficit plus ongoing losses; correct chronic hypernatremia no faster than about 10 to 12 mEq/L per day to avoid cerebral edema.'),
  ]],
  ]});
@@ -79,27 +79,27 @@ add('Potassium, calcium, phosphate and magnesium', {kind: 'phys', aka: ['Potassi
  sum: 'Potassium decides how excitable heart and muscle cells are. Calcium, phosphate and magnesium are linked to each other and to bone.',
  groups: [
  ['Potassium', [
-  p('Internal potassium balance', '98 percent of body potassium is inside cells, kept there by the Na/K ATPase.', 'Insulin, beta-2 agonists and alkalosis shift potassium into cells; acidosis (mineral), cell breakdown and hyperosmolality shift it out.', 'Hyperkalemia emergency: calcium (membrane stabilizer, works in minutes), insulin with glucose and albuterol (shift), then remove (dialysis, binders, diuretics).', 'K 3.5 to 5.0 mEq/L; total body about 3500 mmol'),
+  p('Internal potassium balance', '98 percent of body potassium is inside cells, kept there by the Na/K ATPase.', 'Insulin, beta-2 agonists and alkalosis shift potassium into cells; acidosis (mineral), cell breakdown and hyperosmolality shift it out.', 'Hyperkalemia emergency: calcium (membrane stabilizer, works in minutes), insulin with glucose and albuterol (shift), then remove (dialysis, binders, diuretics).', 'K 3.5 to 5.0 mEq/L; total body about 3500 mEq'),
   p('Renal potassium secretion', 'Principal cells secrete K through ROMK and BK channels, driven by aldosterone, sodium delivery and urine flow.', 'Excretes most daily potassium intake.', 'Hypokalemia with loop or thiazide diuretics, vomiting (via aldosterone), hyperaldosteronism. Always correct magnesium too, or potassium keeps leaking.'),
   p('ECG changes of potassium', 'Potassium sets resting membrane potential.', 'High K: peaked T, flat P, long PR, wide QRS, sine wave, VF or asystole. Low K: flat T, U waves, ST depression, long QU, ectopy, torsades.', 'ECG changes are an emergency regardless of the exact number.'),
  ]],
  ['Calcium, phosphate and magnesium', [
   p('Calcium forms', 'About 45 percent free (ionized, active), 40 percent albumin-bound, 15 percent complexed.', 'Muscle contraction, clotting (factor IV), nerve excitability, hormone release.', 'Measure ionized calcium in the ICU. Citrate in transfused blood binds calcium: hypocalcemia in massive transfusion worsens bleeding and hypotension.', 'Total 2.2 to 2.6 mmol/L; ionized 1.1 to 1.3 mmol/L'),
   p('PTH and vitamin D control', 'Low calcium releases PTH: bone resorption, distal tubule calcium reabsorption, phosphate wasting and 1-alpha-hydroxylation of vitamin D in the proximal tubule.', 'Raises calcium.', 'CKD: low calcitriol and high phosphate drive secondary hyperparathyroidism. Hypercalcemia of malignancy is PTHrP-driven: fluids, bisphosphonate or denosumab, calcitonin.'),
-  p('Phosphate', 'About 85 percent in bone; reabsorbed in the proximal tubule (NaPi-2a), excreted under PTH and FGF23.', 'ATP, 2,3-DPG, cell membranes, buffer.', 'Refeeding syndrome: phosphate falls when feeding restarts after starvation: weakness, respiratory failure, arrhythmia. Feed slowly and replace.', '0.8 to 1.5 mmol/L'),
+  p('Phosphate', 'About 85 percent in bone; reabsorbed in the proximal tubule (NaPi-2a), excreted under PTH and FGF23.', 'ATP, 2,3-DPG, cell membranes, buffer.', 'Refeeding syndrome: phosphate falls when feeding restarts after starvation: weakness, respiratory failure, arrhythmia. Feed slowly and replace.', '2.5 to 4.5 mg/dL'),
   p('Magnesium', 'Reabsorbed mainly in the thick ascending limb (about 60 percent) and DCT.', 'Cofactor for ATP; stabilizes membranes; needed to hold potassium.', 'Low with diuretics, PPIs, alcohol, diarrhea. IV magnesium 2 g for torsades, asthma, eclampsia. High in renal failure: loss of reflexes, then respiratory depression.', '1.7 to 2.4 mg/dL'),
  ]],
  ]});
 
 add('Acid-base physiology', {kind: 'phys', aka: ['Acid-base', 'Bicarbonate', 'Anion gap', 'Metabolic acidosis', 'Respiratory acidosis', 'Blood gas'],
- sum: 'The lungs remove about 15,000 mmol of acid a day as CO2; the kidneys remove about 1 mmol/kg/day of fixed acid and regenerate bicarbonate.',
+ sum: 'The lungs remove about 15,000 mmol of acid a day as CO2; the kidneys remove about 1 mEq/kg/day of fixed acid and regenerate bicarbonate.',
  groups: [
  ['Buffers and renal handling', [
   p('Bicarbonate buffer system', 'CO2 + H2O to H2CO3 to H+ + HCO3-, catalyzed by carbonic anhydrase.', 'Main extracellular buffer, open at both ends (lungs and kidneys).', 'Henderson-Hasselbalch: pH = 6.1 + log(HCO3 / (0.03 x PaCO2)).', 'pH 7.35 to 7.45; PaCO2 35 to 45 mmHg; HCO3 22 to 26 mEq/L'),
   p('Renal bicarbonate reabsorption and generation', 'Proximal tubule reclaims filtered bicarbonate; distal nephron secretes H+ buffered by phosphate (titratable acid) and ammonia (ammonium).', 'Each H+ excreted adds one new bicarbonate to blood.', 'Ammoniagenesis rises over days in chronic acidosis. The urine anion gap (Na + K minus Cl) is negative when ammonium excretion is high (diarrhea), positive in distal RTA.'),
  ]],
  ['Reading a gas', [
-  p('Anion gap', 'Na minus (Cl + HCO3).', 'Detects unmeasured acids.', 'High gap: lactate, ketones, renal failure, toxic alcohols, salicylate, pyroglutamic acid (acetaminophen, malnourished). Correct for albumin: add about 2.5 per 10 g/L fall in albumin below 40.', 'About 8 to 12 mmol/L (without K)'),
+  p('Anion gap', 'Na minus (Cl + HCO3).', 'Detects unmeasured acids.', 'High gap: lactate, ketones, renal failure, toxic alcohols, salicylate, pyroglutamic acid (acetaminophen, malnourished). Correct for albumin: add about 2.5 per 1 g/dL fall in albumin below 4 g/dL.', 'About 8 to 12 mEq/L (without K)'),
   p('Normal anion gap (hyperchloremic) acidosis', 'Bicarbonate lost (diarrhea, fistula, RTA, acetazolamide) or chloride added (large saline volumes).', 'Chloride replaces bicarbonate.', 'Balanced crystalloids cause less hyperchloremia than 0.9 percent saline.'),
   p('Expected compensation', 'Metabolic acidosis: expected PaCO2 = 1.5 x HCO3 + 8 (plus or minus 2) (Winter). Metabolic alkalosis: PaCO2 rises about 0.7 per 1 rise in HCO3. Respiratory: HCO3 rises 1 (acute) or 3.5 to 4 (chronic) per 10 rise in PaCO2.', 'Tells you if a second disorder is present.', 'Measured PaCO2 higher than expected means a respiratory acidosis too, a sign of tiring in DKA or sepsis.'),
   p('Delta ratio', '(Anion gap minus 12) / (24 minus HCO3).', 'Detects a hidden metabolic alkalosis or normal-gap acidosis with a high-gap acidosis.', 'Under 1: added normal-gap acidosis. Over 2: added metabolic alkalosis (vomiting, diuretics).'),

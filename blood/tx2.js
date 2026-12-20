@@ -26,7 +26,7 @@
     note: 'Citrate in stored blood chelates calcium. Ionized calcium under 0.9 mmol/L worsens both the clotting and the blood pressure: measure it, do not guess.'});
 
   // ---- chemistry and endocrine ----
-  T('hydrocort2', 'Hydrocortisone 100 mg', 'Specific', {d: 'Stress-dose steroid given for suspected adrenal crisis.', eff: {na: 4, k: -0.5, glu: 1.5, cort: 18}, t: 60,
+  T('hydrocort2', 'Hydrocortisone 100 mg', 'Specific', {d: 'Stress-dose steroid given for suspected adrenal crisis.', eff: {na: 4, k: -0.5, glu: 27, cort: 18}, t: 60,
     note: 'Give it before the cortisol result if the picture fits: hyponatremia with hyperkalemia and hypotension that does not answer fluid. Take the sample first if you can, but never wait for it.'});
   T('fludro', 'Fludrocortisone', 'Specific', {d: 'Mineralocorticoid replacement.', eff: {na: 3, k: -0.4}, t: 1440,
     note: 'Needed in primary adrenal insufficiency, not in secondary, where aldosterone is intact. Hydrocortisone at stress doses already has enough mineralocorticoid effect.'});
@@ -42,13 +42,13 @@
     note: 'For chronic kidney disease, not for acute tumor lysis, where the phosphate is coming from inside the cells and fluid or dialysis is what clears it.'});
   T('acetazolamide', 'Acetazolamide', 'Electrolytes', {d: 'Carbonic anhydrase inhibitor: makes the kidney dump bicarbonate.', eff: {hco3: -5, ph: -0.04, k: -0.3}, t: 720,
     note: 'Occasionally useful in a metabolic alkalosis that is holding back weaning from a ventilator. Treat the cause first: usually chloride and potassium depletion from diuretics or vomiting.'});
-  T('kcl_iv', 'Potassium chloride, intravenous', 'Electrolytes', {d: '10 mmol per hour through a peripheral line, more only centrally and monitored.', eff: {k: 0.4}, t: 60,
+  T('kcl_iv', 'Potassium chloride, intravenous', 'Electrolytes', {d: '10 mEq per hour through a peripheral line, more only centrally and monitored.', eff: {k: 0.4}, t: 60,
     note: 'Correct magnesium at the same time: potassium will not stay in the cell while magnesium is low, because the ROMK channel leaks it back out.'});
   T('hypertonic2', 'Hypertonic saline 3%, infusion', 'Fluids', {d: 'A controlled infusion rather than a bolus.', eff: {na: 5, cl: 5}, t: 360,
-    note: 'Cap the rise at 8 to 10 mEq/L in 24 hours. Check the sodium every 2 hours while correcting, and have desmopressin ready to hold the level if a water diuresis starts.'});
+    note: 'Cap the rise at 10 to 12 mEq/L in 24 hours, or 8 if high risk. Check the sodium every 2 hours while correcting, and have desmopressin ready to hold the level if a water diuresis starts.'});
   T('desmo_clamp', 'Desmopressin to stop an overshoot', 'Fluids', {d: 'Given when sodium is rising faster than planned.', eff: {na: -3}, t: 240,
     note: 'When the cause of the hyponatremia resolves, ADH switches off and a water diuresis can lift the sodium dangerously fast. Desmopressin re-clamps it; dextrose water can lower it back.'});
-  T('glucagon', 'Glucagon', 'Specific', {d: 'Raises glucose by mobilizing hepatic glycogen.', eff: {glu: 3.5}, t: 15,
+  T('glucagon', 'Glucagon', 'Specific', {d: 'Raises glucose by mobilizing hepatic glycogen.', eff: {glu: 63}, t: 15,
     note: 'Works only if there is glycogen: it fails in starvation, in alcohol-related hypoglycemia and in advanced liver disease, where glucose must be given directly.'});
 
   // ---- tests ----

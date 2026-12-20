@@ -134,7 +134,7 @@ SCENES.insact = {
   hud:[
     {n:'Insulin', v:F => F.ins ? 0.85 : 0.05, col:'#66c8ff'},
     {n:'Blood glucose', v:F => F.noins ? 0.95 : F.glut4 ? (F.resist ? 0.7 : 0.35) : 0.75, col:'#7fd3ff', txt:v => Math.round(40 + v * 400) + ' mg/dL'},
-    {n:'Blood K+', v:F => F.noins ? 0.8 : F.drug === 'kcl' ? 0.6 : F.kshift ? (F.drug === 'hyperk' ? 0.4 : 0.35) : 0.55, col:'#b58cff', txt:v => (2.5 + v * 4.5).toFixed(1) + ' mmol/L'},
+    {n:'Blood K+', v:F => F.noins ? 0.8 : F.drug === 'kcl' ? 0.6 : F.kshift ? (F.drug === 'hyperk' ? 0.4 : 0.35) : 0.55, col:'#b58cff', txt:v => (2.5 + v * 4.5).toFixed(1) + ' mEq/L'},
   ],
   steps:[
     {t:'A muscle cell before insulin', d:'Muscle is the biggest store of glucose after a meal. Without insulin its glucose transporters (GLUT4) are hidden inside vesicles, so little glucose gets in.', cam:[500, 312, 1]},
@@ -155,7 +155,7 @@ SCENES.insact = {
     noins:{n:'No insulin (DKA)', mark:'harm', badge:'No insulin', at:[160, 315], cam:[400, 312, 1], set:{ins:false, rec:false, sig:false, trans:false, glut4:false, glyco:false, kshift:false, noins:true},
       d:'Without insulin, glucose cannot enter and potassium shifts out of cells (with acidosis and high osmolality). Serum K looks normal or high while total body potassium is depleted by the urine.'},
     kcl:{n:'Potassium chloride', mark:'boost', badge:'IV potassium', at:[75, 200], cam:[200, 312, 1.3], set:{ins:true, rec:true, sig:true, trans:true, glut4:true, kshift:true},
-      d:'Replaces the potassium that insulin is moving into cells. In DKA add 20 to 40 mmol per liter of fluid once K is under 5.0 to 5.5 and urine is flowing.'},
+      d:'Replaces the potassium that insulin is moving into cells. In DKA add 20 to 40 mEq per liter of fluid once K is under 5.0 to 5.5 and urine is flowing.'},
   },
   facts:['Brain, liver, red cells and beta cells take up glucose without insulin (GLUT1, GLUT2, GLUT3).', 'Muscle takes up about 80% of an insulin-stimulated glucose load.', 'Exercise moves GLUT4 to the membrane without insulin, which is why exercise lowers glucose and can cause hypoglycemia in people on insulin.'],
   bedside:['Insulin with dextrose for hyperkalemia: recheck glucose hourly for 4 to 6 hours (late hypoglycemia, especially in kidney failure).', 'Never start an insulin infusion in DKA until potassium is known.'],
@@ -212,7 +212,7 @@ SCENES.dka = {
     {t:'Fatty acids enter liver mitochondria', d:'Low insulin and high glucagon lower malonyl-CoA, which opens CPT-1, the gate into mitochondria.', set:{ffaIn:true}, cam:[470, 380, 1.6], focus:[480, 360, 80]},
     {t:'Beta-oxidation makes ketone bodies', d:'Acetyl-CoA floods out of beta-oxidation faster than the Krebs cycle can use it and is turned into acetoacetate and beta-hydroxybutyrate (about 3:1, more in severe DKA). Acetone breathes off as the fruity smell.', set:{keto:true}, cam:[600, 420, 1.6], focus:[610, 420, 90]},
     {t:'Ketoacids release H+: metabolic acidosis', d:'Each ketoacid gives up a hydrogen ion. Bicarbonate is used up buffering them, the anion gap widens, and breathing becomes deep and fast (Kussmaul) to blow off CO2.', set:{acid:true}, cam:[800, 520, 1.5], focus:[820, 560, 80]},
-    {t:'The liver pours out glucose', d:'Glucagon drives glycogen breakdown and gluconeogenesis while muscle and fat cannot take glucose up. Glucose spills into urine and drags water, sodium and potassium with it (osmotic diuresis): typical losses are 6 liters of water and 300 to 600 mmol of potassium.', set:{glcOut:true}, cam:[720, 470, 1.4], focus:[700, 480, 70]},
+    {t:'The liver pours out glucose', d:'Glucagon drives glycogen breakdown and gluconeogenesis while muscle and fat cannot take glucose up. Glucose spills into urine and drags water, sodium and potassium with it (osmotic diuresis): typical losses are 6 liters of water and 300 to 600 mEq of potassium.', set:{glcOut:true}, cam:[720, 470, 1.4], focus:[700, 480, 70]},
     {t:'Potassium shifts out of cells', d:'Acidosis, no insulin and high osmolality move potassium from cells into blood. Serum K can be normal or high while the body is badly depleted, so it crashes when insulin starts.', set:{kout:true}, cam:[400, 420, 1.3], focus:[355, 300, 60]},
   ],
   drugs:{
@@ -221,13 +221,13 @@ SCENES.dka = {
     fluids:{n:'IV fluids', mark:'boost', badge:'0.9% saline / balanced', at:[300, 520], cam:[500, 480, 1.1], set:{fluid:true},
       d:'The first and most urgent treatment: restores circulating volume and kidney flow, which dilutes glucose and lets the kidney excrete glucose and ketones. Glucose often falls by 20 to 30% before any insulin.'},
     kcl:{n:'Potassium replacement', mark:'boost', badge:'IV potassium', at:[400, 540], cam:[420, 440, 1.2], set:{gcg:false, lipo:false, ffaIn:false, keto:false, acid:false, glcOut:false, kout:false, kin:true, ins:true},
-      d:'As insulin moves potassium into cells, serum K falls. Add 20 to 40 mmol per liter once K is under 5.0. If K is under 3.5, give potassium first and hold insulin (risk of arrhythmia and respiratory muscle weakness).'},
+      d:'As insulin moves potassium into cells, serum K falls. Add 20 to 40 mEq per liter once K is under 5.0. If K is under 3.5, give potassium first and hold insulin (risk of arrhythmia and respiratory muscle weakness).'},
     bicarb:{n:'Bicarbonate', mark:'harm', badge:'Bicarbonate', at:[700, 560], cam:[700, 500, 1.3], set:{},
       d:'Rarely helps: it does not stop ketone production, it lowers potassium further, raises CO2 that crosses into brain cells (paradoxical CSF acidosis), and in children is linked to cerebral edema. Considered only if pH is under 7.0 (2024 consensus).'},
     sglt2:{n:'SGLT2 inhibitor (euglycemic DKA)', mark:'harm', badge:'SGLT2 inhibitor', at:[700, 420], cam:[600, 400, 1.1], set:{gcg:true, lipo:true, ffaIn:true, keto:true, acid:true, glcOut:false, euglyc:true},
       d:'Empagliflozin and similar drugs dump glucose in the urine, so glucose can be near normal while ketones and acid are high. Insulin doses are cut, glucagon rises: classic after surgery, fasting or illness. Check ketones even if glucose is under 250 mg/dL; stop the drug and treat as DKA with dextrose alongside insulin.'},
   },
-  facts:['Anion gap = Na - (Cl + HCO3); normal about 8 to 12 mEq/L. DKA raises it with ketoacids.', 'Urine dipsticks detect acetoacetate, not beta-hydroxybutyrate; measure blood beta-hydroxybutyrate.', 'Corrected sodium: add about 1.6 to 2.4 mmol/L for every 100 mg/dL of glucose over 100.', 'HHS: enough insulin to block ketones but not hyperglycemia; glucose often above 600 mg/dL with very high osmolality.'],
+  facts:['Anion gap = Na - (Cl + HCO3); normal about 8 to 12 mEq/L. DKA raises it with ketoacids.', 'Urine dipsticks detect acetoacetate, not beta-hydroxybutyrate; measure blood beta-hydroxybutyrate.', 'Corrected sodium: add about 1.6 to 2.4 mEq/L for every 100 mg/dL of glucose over 100.', 'HHS: enough insulin to block ketones but not hyperglycemia; glucose often above 600 mg/dL with very high osmolality.'],
   bedside:['Order of priorities: fluids, potassium, then insulin. Then find the trigger (infection, missed insulin, MI, pregnancy, SGLT2).', 'Overlap subcutaneous basal insulin 1 to 2 hours before stopping the IV infusion or ketones come back.'],
 };
 
@@ -660,7 +660,7 @@ SCENES.adh = {
     vaso:{n:'Vasopressin infusion (shock)', mark:'boost', badge:'Vasopressin', at:[410, 510], cam:[500, 312, 1], set:{adh:true, camp:true, ins:true, water:true},
       d:'At 0.03 units/min, vasopressin acts on V1 receptors on blood vessels (tone in septic shock, catecholamine sparing) as well as V2 in the kidney. Watch sodium and look for gut or finger ischemia.'},
   },
-  facts:['Osmolality = 2 x Na + glucose/18 + urea/2.8 (mg/dL units); normal 275 to 295 mOsm/kg.', 'Thirst kicks in at about 295 mOsm/kg, a little above the ADH threshold.', 'Correct chronic hyponatremia by no more than 8 to 10 mEq/L in 24 hours (6 to 8 if high risk) to avoid osmotic demyelination.'],
+  facts:['Osmolality = 2 x Na + glucose/18 + urea/2.8 (mg/dL units); normal 275 to 295 mOsm/kg.', 'Thirst kicks in at about 295 mOsm/kg, a little above the ADH threshold.', 'Correct chronic hyponatremia by no more than 10 to 12 mEq/L in 24 hours (8 if high risk) to avoid osmotic demyelination.'],
 };
 
 // ======================================================================= 11. adrenal medulla and blood vessel

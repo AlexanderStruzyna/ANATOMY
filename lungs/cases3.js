@@ -14,7 +14,7 @@ export const MORE3 = [
 {id:'cf-exac', grp:'Infection', t:'Cystic fibrosis exacerbation (young adult)', sum:'22-year-old with cystic fibrosis (F508del), FEV1 normally 55%. A week of more sputum, less energy, weight loss and breathlessness.',
   exam:['T 37.9 °C, RR 28, SpO2 90% on room air, HR 112', 'Coarse crackles over both upper zones, clubbing', 'BMI 17, uses a port for IV antibiotics'],
   cxr:'Hyperinflation with bronchiectasis and mucus plugging, worst in the upper lobes (CF favors the upper lobes, unlike most other bronchiectasis).',
-  labs:'Sputum: Pseudomonas aeruginosa (mucoid) and Staphylococcus aureus. FEV1 today 38%. Glucose 14 (CF-related diabetes).',
+  labs:'Sputum: Pseudomonas aeruginosa (mucoid) and Staphylococcus aureus. FEV1 today 38%. Glucose 250 mg/dL (CF-related diabetes).',
   pat:{age:22, wt:48, drive:1.45, temp:37.9, shunt:0.15, secretions:0.95, cough:0.6, R:13, Rexp:17, vq:0.25, wheeze:0.3}, start:{}, vs:{muc:[0.9, 0.5, 0.4, 0.85, 0.4, 0.6, 0.4, 0.6], cons:[0.4, 0, 0.1, 0.4, 0.1], hyp:0.45, posture:'upright'},
   dx:{infection:true, secretions:true, bronchiect:true}, img:'bronchiect',
   key:['nc', 'abx'], harm:{sedate:'Sedation weakens the cough that clears the mucus.', lasix:'Not fluid overload.'},

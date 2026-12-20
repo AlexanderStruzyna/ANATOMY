@@ -30,7 +30,7 @@
  ['Pseudohyponatremia from an indirect electrode', 'SIADH', 'True hypotonic hyponatremia needing fluid restriction', 'Hypovolemic hyponatremia'],
  'A normal measured osmolality with a low reported sodium is either an added osmole or an artifact. With huge amounts of lipid, less of the plasma is water, so the diluting (indirect) electrode under-reads. A blood gas analyzer reads the true value.',
  ['SIADH is hypotonic with concentrated urine', 'There is nothing hypotonic about an osmolality of 288', 'He is euvolemic and well']],
-['Electrolytes', 'Potassium 2.8 despite 120 mmol of replacement, with magnesium 0.42 and a low calcium. What is the key step?',
+['Electrolytes', 'Potassium 2.8 despite 120 mEq of replacement, with magnesium 0.42 and a low calcium. What is the key step?',
  ['Replace the magnesium first', 'Give more potassium faster', 'Give calcium gluconate', 'Start spironolactone'],
  'Low intracellular magnesium removes the block on the ROMK channel, so the distal tubule leaks potassium whatever you give. Magnesium is also needed for parathyroid hormone release, so the calcium will not correct either.',
  ['More potassium without magnesium simply goes into the urine', 'The calcium follows the magnesium', 'A potassium-sparing diuretic is not the answer to an ongoing renal leak from magnesium deficiency']],

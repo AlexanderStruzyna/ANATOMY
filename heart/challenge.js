@@ -44,7 +44,7 @@ export const PROC = [
   ['glucagon', 'Glucagon 5 to 10 mg IV', 'Raises cAMP without beta receptors: helps heart rate and contractility in beta-blocker overdose. Vomiting is common.'],
   ['hdi', 'High-dose insulin euglycemia', 'Insulin 1 unit/kg bolus then 1 to 10 units/kg/h with dextrose and potassium. Improves contractility in calcium channel blocker and beta-blocker toxicity.'],
   ['bicarb', 'Sodium bicarbonate 1 to 2 mEq/kg IV', 'Sodium load and alkalosis reverse sodium channel blockade (tricyclics, cocaine); also for severe metabolic acidosis with hyperkalemia.'],
-  ['potassium', 'IV potassium chloride (10 to 20 mmol/h)', 'Via a central line with cardiac monitoring; check levels every few hours.'],
+  ['potassium', 'IV potassium chloride (10 to 20 mEq/h)', 'Via a central line with cardiac monitoring; check levels every few hours.'],
 ];
 const PNAME = Object.fromEntries(PROC.map(p => [p[0], p[1]]));
 export const actName = id => PNAME[id] || MEDS.find(m => m.id === id)?.name || id;

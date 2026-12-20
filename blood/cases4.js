@@ -15,11 +15,11 @@
     note: 'Works in hours, not minutes: protect the heart with calcium and shift potassium with insulin first if the ECG is changed.'});
   T('stop_sglt2', 'Stop the SGLT2 inhibitor', 'Specific', {d: 'And do not restart until well and eating.', t: 60,
     note: 'Euglycemic DKA: the gliflozin keeps pushing glucose into the urine, so glucose looks reassuring while ketones climb.'});
-  T('ivcalc', 'IV calcium gluconate infusion', 'Electrolytes', {d: 'For symptomatic low calcium: tingling, cramps, tetany, long QT.', eff: {ca: 1.2, ica: 0.6}, t: 120,
+  T('ivcalc', 'IV calcium gluconate infusion', 'Electrolytes', {d: 'For symptomatic low calcium: tingling, cramps, tetany, long QT.', eff: {ca: 4.8, ica: 2.4}, t: 120,
     note: 'Check and correct magnesium too, or calcium will not stay up. Start oral calcium and calcitriol for hypoparathyroidism.'});
-  T('calcitriol', 'Oral calcium and calcitriol', 'Electrolytes', {d: 'Active vitamin D does not need the kidney or PTH to work.', eff: {ca: 0.8, phos: 0.3}, t: 4320,
+  T('calcitriol', 'Oral calcium and calcitriol', 'Electrolytes', {d: 'Active vitamin D does not need the kidney or PTH to work.', eff: {ca: 3.2, phos: 0.9}, t: 4320,
     note: 'Used when PTH is missing (after neck surgery) or in advanced kidney disease. Aim for low-normal calcium to avoid kidney stones.'});
-  T('vitd', 'Vitamin D (cholecalciferol) and calcium', 'Electrolytes', {d: 'Replaces deficient vitamin D.', eff: {ca: 0.6, phos: 0.6, alp: -60}, t: 43200,
+  T('vitd', 'Vitamin D (cholecalciferol) and calcium', 'Electrolytes', {d: 'Replaces deficient vitamin D.', eff: {ca: 2.4, phos: 1.9, alp: -60}, t: 43200,
     note: 'ALP falls over months as the bone heals; a brief rise early in treatment is expected.'});
   T('ddavp_di', 'Desmopressin for diabetes insipidus', 'Fluids', {d: 'Replaces missing ADH.', eff: {na: -6, uosm: 450, osm: -12}, t: 360,
     note: 'Measure sodium every few hours at first: desmopressin with free access to water can swing sodium too low.'});
@@ -35,7 +35,7 @@
     note: 'Loop diuretic for edema, ACE inhibitor or ARB to cut protein loss, a statin, and anticoagulation if albumin is very low (especially membranous). A biopsy decides the specific treatment.'});
   T('cooling', 'Rapid cooling', 'Support', {d: 'Cold-water immersion or evaporative cooling to below 39 °C within 30 minutes.', eff: {ck: -2000, lac: -2}, t: 30,
     note: 'Cool first, transport second: every minute above 40 °C adds organ injury. Antipyretics do not work in heat stroke.'});
-  T('rebreathe', 'Calm explanation and slow breathing', 'Support', {d: 'Reassure, treat the cause of the anxiety.', eff: {pco2: 10, ph: -0.12, ica: 0.2}, t: 30,
+  T('rebreathe', 'Calm explanation and slow breathing', 'Support', {d: 'Reassure, treat the cause of the anxiety.', eff: {pco2: 10, ph: -0.12, ica: 0.8}, t: 30,
     note: 'Do not use a paper bag (can cause hypoxia). Hyperventilation is a diagnosis of exclusion: check for PE, DKA, sepsis and salicylate first.'});
   T('prone', 'Lung-protective ventilation and proning', 'Support', {d: '6 mL/kg ideal-body-weight breaths, plateau under 30, PEEP, prone 16 h a day if P/F < 150.', eff: {po2: 40, pco2: 4}, t: 960,
     note: 'Proning in severe ARDS reduced mortality (PROSEVA). Permissive hypercapnia is acceptable if pH stays above about 7.20.'});
@@ -51,7 +51,7 @@
     dx: 'Diuretic-induced hypokalemia with metabolic alkalosis and hypomagnesemia.',
     why: 'Thiazide and loop diuretics deliver more sodium to the collecting duct and raise aldosterone, so potassium and hydrogen are swapped out into urine. Volume loss keeps aldosterone high and the bicarbonate up. Low magnesium opens ROMK channels and keeps potassium leaking.',
     tx: ['kcl', 'mgrep', 'stopdrug'], bad: ['insulin', 'salbutamol', 'bicarb', 'furos'], smear: 'normo',
-    next: [['Now', 'ECG: U waves, flat T waves, long QT; monitor if below 2.5 or any arrhythmia.'], ['Hours', 'Replace magnesium first or alongside; potassium by mouth if she can swallow, IV no faster than 10 mmol/h on a ward.'], ['Days', 'Review the diuretic dose; a potassium-sparing diuretic may be added.']]});
+    next: [['Now', 'ECG: U waves, flat T waves, long QT; monitor if below 2.5 or any arrhythmia.'], ['Hours', 'Replace magnesium first or alongside; potassium by mouth if she can swallow, IV no faster than 10 mEq/h on a ward.'], ['Days', 'Review the diuretic dose; a potassium-sparing diuretic may be added.']]});
 
   add('Ward and ICU chemistry', {id: 'conn', n: 'Hypertension on four drugs and a low potassium', sex: 'M', age: 46,
     story: 'A 46-year-old has blood pressure of 168/104 despite four medicines. He gets cramps. He has never been on a diuretic.',

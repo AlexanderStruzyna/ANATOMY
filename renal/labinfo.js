@@ -8,7 +8,7 @@ export const LABINFO = {
     hi:['Water loss without replacement: no access to water, elderly, intubated','Diabetes insipidus (central or nephrogenic: lithium, high Ca, low K)','Osmotic diuresis (glucose, urea, mannitol)','GI water loss (osmotic diarrhea), insensible losses (fever, burns)','Hypertonic saline or bicarbonate'],
     lo:['SIADH (lung/CNS disease, SSRIs, carbamazepine, pain, nausea)','Hypovolemia with ADH on (vomiting, diarrhea, diuretics, especially thiazides)','Hypervolemic states: heart failure, cirrhosis, nephrotic syndrome','Primary polydipsia, beer potomania, "tea and toast"','Adrenal insufficiency, hypothyroidism','Pseudo: hyperglycemia (add 1.6–2.4 per 100 mg/dL glucose over 100), high lipids or protein'],
     sx:'Low: headache, nausea, confusion, seizures, coma (cerebral edema). High: thirst, irritability, lethargy, seizures, brain shrinkage with vein tearing.',
-    tip:'Correct chronic low Na by no more than 8–10 mEq/L in 24 h (osmotic demyelination). Severe symptoms: 100–150 mL 3% saline boluses to raise 4–6 mEq/L quickly.'},
+    tip:'Correct chronic low Na by no more than 10–12 mEq/L in 24 h, or 8 if high risk (osmotic demyelination). Severe symptoms: 100–150 mL 3% saline boluses to raise 4–6 mEq/L quickly.'},
   k:{n:'Potassium (K⁺)', u:'mEq/L', r:'3.5–5.0',
     what:'98% of body K is inside cells, held there by Na/K-ATPase. The small extracellular fraction sets the resting membrane potential of heart and muscle, so small changes matter.',
     inn:'Absorbed passively in the small bowel. The colon secretes K (aldosterone-sensitive), so large-volume diarrhea loses it. Insulin, β2 agonists and alkalosis shift K INTO cells within minutes.',

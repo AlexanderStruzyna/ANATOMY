@@ -548,7 +548,7 @@
       {t: 'Blood is electrically neutral', d: 'Every positive charge is matched by a negative one. The laboratory measures sodium on one side and chloride and bicarbonate on the other, and the difference, the anion gap, is simply the anions nobody measured: mostly albumin, with phosphate, sulfate and lactate.'},
       {t: 'Acid displaces bicarbonate', d: 'Add an acid such as lactate or a ketoacid. Hydrogen is soaked up by bicarbonate, which disappears, while the acid\u2019s own anion stays behind unmeasured. Bicarbonate falls, the unmeasured anion rises, and the gap widens.'},
       {t: 'Or chloride takes its place', d: 'Lose bicarbonate through diarrhea or a renal tubular acidosis, or pour in saline, and chloride rises to fill the space. Bicarbonate is low but the gap is normal: a hyperchloremic acidosis. The urine anion gap then separates gut losses from renal ones.'},
-      {t: 'Correct for albumin', d: 'Albumin carries most of the gap. In a sick patient with an albumin of 20, the gap looks four to five points lower than it really is, so add 2.5 for every 10 g/L the albumin is below 40. A missed wide gap hides in a low albumin.'},
+      {t: 'Correct for albumin', d: 'Albumin carries most of the gap. In a sick patient with an albumin of 20, the gap looks four to five points lower than it really is, so add 2.5 for every 1 g/dL the albumin is below 4 g/dL. A missed wide gap hides in a low albumin.'},
       {t: 'The delta ratio', d: 'Compare how far the gap has risen with how far bicarbonate has fallen. About one to one is a pure high gap acidosis. Much less than one means a normal gap acidosis as well; much more than one means a metabolic alkalosis is hiding underneath, such as the vomiting that started the illness.'}
     ],
     draw(G) {
@@ -585,7 +585,7 @@
         mode === 'cl' ? 'normal gap: bicarbonate was lost and chloride filled the space' : 'normal: the gap is mostly albumin', {fs: 16, col: mode === 'gap' ? '#ffd166' : '#cfe3ee'});
       if (G.on(3) > .1) {
         chip(G, 160, 520, 'albumin 2 g/dL', {a: G.on(3), col: '#4a4a6a', edge: '#b0b0e8'});
-        G.text(430, 520, '\u2192 add 2.5 per 10 g/L below 40: a gap of 12 is really 17', {fs: 16, col: '#ffd166', a: G.on(3), al: 'left'});
+        G.text(430, 520, '\u2192 add 2.5 per 1 g/dL below 4: a gap of 12 is really 17', {fs: 16, col: '#ffd166', a: G.on(3), al: 'left'});
       }
       if (G.on(4) > .1) {
         G.text(500, 560, 'delta ratio \u2248 1 pure \u00b7 under 1 adds a normal gap acidosis \u00b7 over 2 hides an alkalosis', {fs: 15, col: '#7fd6e8', a: G.on(4)});
@@ -676,7 +676,7 @@
       G.text(vx + 120, v0 - 40, 'the gap that lets the cell fire', {fs: 14, col: '#cfe3ee'});
       // potassium outside
       G.swarm(Math.round(8 + sev * 22), 3, 60, 72, 400, 86, (x, y) => G.ion(x, y, 'K', '#c9a8e8', 10, .9));
-      G.text(700, 56, 'K\u207a ' + k.toFixed(1) + ' mmol/L', {fs: 22, col: sev > .5 ? '#ff8a8a' : '#e8f6fa'});
+      G.text(700, 56, 'K\u207a ' + k.toFixed(1) + ' mEq/L', {fs: 22, col: sev > .5 ? '#ff8a8a' : '#e8f6fa'});
       // ECG strip
       const ey = 492, ew = 900, ex = 50;
       G.ctx.save(); G.ctx.strokeStyle = 'rgba(255,90,90,.18)'; G.ctx.lineWidth = 1;
@@ -713,9 +713,9 @@
       {t: 'ADH holds water back', d: 'Vasopressin opens aquaporin channels in the collecting duct, so water returns to the blood and the urine concentrates. Pain, nausea, lung and brain disease and many drugs switch it on when it should be off: that is SIADH, and the giveaway is concentrated urine with a high urine sodium while the plasma is dilute.'},
       {t: 'Water follows into brain cells', d: 'Plasma becomes hypotonic, so water moves into cells by osmosis. In a skull that cannot expand, swelling means headache, nausea, confusion, and at the extreme seizures and coning.'},
       {t: 'The brain adapts over days', d: 'Within 48 hours brain cells pump out organic osmolytes to shrink back to size. This is why chronic hyponatremia can be remarkably well tolerated, and exactly why it is dangerous to correct quickly.'},
-      {t: 'Correct slowly, except when fitting', d: 'Raise sodium by no more than 8 to 10 mEq/L in 24 hours. Faster and the adapted cells, now short of osmolytes, lose water and the myelin is damaged: osmotic demyelination, days later, often irreversible. Someone actively seizing gets 100 mL of hypertonic saline to lift the sodium 4 to 6 mEq/L and stop the fit, then the slow plan resumes.'}
+      {t: 'Correct slowly, except when fitting', d: 'Raise sodium by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Faster and the adapted cells, now short of osmolytes, lose water and the myelin is damaged: osmotic demyelination, days later, often irreversible. Someone actively seizing gets 100 mL of hypertonic saline to lift the sodium 4 to 6 mEq/L and stop the fit, then the slow plan resumes.'}
     ],
-    tx: {on: '3% saline, 100 mL bolus', at: 2, d: 'A small bolus pulls water back out of brain cells within minutes and buys a 4 to 6 mmol/L rise, enough to stop seizures. It is a rescue, not a correction: after it, the rate is capped again, sodium is checked every 2 hours, and desmopressin is held ready to re-lower if the correction overshoots.'},
+    tx: {on: '3% saline, 100 mL bolus', at: 2, d: 'A small bolus pulls water back out of brain cells within minutes and buys a 4 to 6 mEq/L rise, enough to stop seizures. It is a rescue, not a correction: after it, the rate is capped again, sodium is checked every 2 hours, and desmopressin is held ready to re-lower if the correction overshoots.'},
     draw(G) {
       G.bg('#0a1220', '#05090d');
       const ctx = G.ctx;
@@ -749,10 +749,10 @@
         G.flow(8, 12, u => [dx + 30 - u * 70, 300 + Math.sin(u * 6) * 30], .35, (x, y, i, u) => G.dot(x, y, 6, '#7fd6e8', 5, G.on(1)));
         G.text(dx, 430, 'urine concentrated, urine Na high', {fs: 14, col: '#8fd4e8', a: G.on(1)});
       }
-      G.text(500, 46, 'Na\u207a ' + na.toFixed(0) + ' mmol/L', {fs: 22, col: na < 125 ? '#ff8a8a' : '#e8f6fa'});
+      G.text(500, 46, 'Na\u207a ' + na.toFixed(0) + ' mEq/L', {fs: 22, col: na < 125 ? '#ff8a8a' : '#e8f6fa'});
       if (G.on(3) > .1) G.text(620, 500, 'brain cells pump out osmolytes and shrink back over 48 h', {fs: 15, col: '#9ae6b4', a: G.on(3)});
-      if (G.on(4) > .1) G.text(500, 560, 'No more than 8\u201310 mmol/L in 24 h \u00b7 faster risks osmotic demyelination', {fs: 16, col: '#ffd166', a: G.on(4)});
-      if (G.tx > .2) G.text(500, 90, '100 mL of 3% \u00b7 aiming for a 4\u20136 mmol/L rise, then stop', {fs: 15, col: '#7fe0a0', a: G.tx});
+      if (G.on(4) > .1) G.text(500, 560, 'No more than 10\u201312 mEq/L in 24 h (8 if high risk) \u00b7 faster risks osmotic demyelination', {fs: 16, col: '#ffd166', a: G.on(4)});
+      if (G.tx > .2) G.text(500, 90, '100 mL of 3% \u00b7 aiming for a 4\u20136 mEq/L rise, then stop', {fs: 15, col: '#7fe0a0', a: G.tx});
     }
   });
 
@@ -799,7 +799,7 @@
       G.flow(10, 4, u => [60 + u * 160, 120 + Math.sin(u * 8) * 40], .3, (x, y, i, u) => G.dot(x, y, 8, '#7fd6e8', 8, G.step <= 1 ? 1 : .3));
       if (G.on(4) > .1) {
         const hb = G.lerp(60, 90, G.tx);
-        G.text(500, 560, 'Delivery = Hb ' + hb.toFixed(0) + ' g/L \u00d7 SaO\u2082 \u00d7 1.34 \u00d7 cardiac output', {fs: 17, col: '#cfe3ee', a: G.on(4)});
+        G.text(500, 560, 'Delivery = Hb ' + (hb / 10).toFixed(1) + ' g/dL \u00d7 SaO\u2082 \u00d7 1.34 \u00d7 cardiac output', {fs: 17, col: '#cfe3ee', a: G.on(4)});
         G.bar(60, 420, 50, 130, hb / 150, '#ff8a8a', 'Hb');
         G.bar(120, 420, 50, 130, .98, '#7fe0a0', 'SaO\u2082');
         if (G.tx > .2) G.text(240, 470, 'one unit: content up, saturation unchanged', {fs: 15, col: '#7fe0a0', a: G.tx, al: 'left'});
@@ -1387,7 +1387,7 @@
     steps: [
       {t: 'Glucose outside, starvation inside', d: 'Without insulin, glucose cannot get into muscle and fat. The cell behaves as though it is starving even while the blood sugar climbs, so the liver obligingly makes more glucose.'},
       {t: 'Fat is broken down instead', d: 'Lipolysis releases free fatty acids. The liver turns them into ketone bodies: acetoacetate and beta-hydroxybutyrate, both acids. Beta-hydroxybutyrate dominates, which is why urine ketone sticks, which detect acetoacetate, understate how sick someone is.'},
-      {t: 'Water and salt pour out', d: 'Glucose above the renal threshold drags water, sodium and potassium into the urine. Liters are lost. The measured sodium looks low because of the glucose, so correct it: add about 2.4 mmol/L for every 5.5 mmol/L of glucose above normal.'},
+      {t: 'Water and salt pour out', d: 'Glucose above the renal threshold drags water, sodium and potassium into the urine. Liters are lost. The measured sodium looks low because of the glucose, so correct it: add about 1.6 to 2.4 mEq/L for every 100 mg/dL of glucose above normal.'},
       {t: 'Potassium is the trap', d: 'Acidosis and insulin deficiency push potassium out of cells, so the measured level often looks normal or high while total body potassium is several hundred millimoles down. Start insulin and it moves back in fast.'},
       {t: 'The order of treatment', d: 'Fluid first, because most of the harm is volume. Potassium before or with insulin unless it is above 5.3. Insulin by infusion, not a bolus. Dextrose is added once the glucose falls below about 14 so the insulin can keep running until the ketones clear.'},
       {t: 'What tells you it is over', d: 'Not the glucose: the ketones and the bicarbonate. Beta-hydroxybutyrate under 0.6 and bicarbonate back above 18 with a closed gap. Stopping insulin when the sugar normalizes but the ketones are still high is how people relapse.'}
@@ -1406,7 +1406,7 @@
       G.swarm(tx > .3 ? 10 : 2, 7, 70, my + 40, 540, 80, (x, y) => G.dot(x, y, 10, '#ffd166', 5, .8));
       G.channel(340, my, {col: '#4aa8d8', open: tx > .3 ? .9 : .05, h: 50, w: 40, x: tx < .3});
       G.text(340, my - 54, tx > .3 ? 'insulin: GLUT4 open' : 'no insulin: the door is shut', {fs: 14, col: tx > .3 ? '#9ae6b4' : '#ff8a8a'});
-      G.text(170, 60, 'glucose ' + glu.toFixed(0) + ' mmol/L', {fs: 20, col: '#ffd166'});
+      G.text(170, 60, 'glucose ' + Math.round(glu * 18) + ' mg/dL', {fs: 20, col: '#ffd166'});
       // liver making ketones
       if (G.on(1) > .05) {
         const k = G.on(1) * (1 - tx * .85);
@@ -1427,7 +1427,7 @@
         const kserum = G.lerp(5.4, 3.6, tx);
         G.bar(930, 330, 50, 180, (kserum - 2.5) / 5, kserum < 3.5 ? '#ffd166' : '#7fe0a0', '');
         G.text(955, 532, 'K\u207a ' + kserum.toFixed(1), {fs: 15, col: '#cfe3ee'});
-        G.text(760, 320, 'total body potassium is hundreds of mmol down', {fs: 14, col: '#ffd166', a: G.on(3)});
+        G.text(760, 320, 'total body potassium is hundreds of mEq down', {fs: 14, col: '#ffd166', a: G.on(3)});
       }
       if (G.on(4) > .1) G.text(500, 570, 'fluid first \u00b7 potassium with or before insulin \u00b7 infusion, not a bolus \u00b7 dextrose below 14', {fs: 15.5, col: '#9ae6b4', a: G.on(4)});
       if (G.on(5) > .1) G.text(500, 100, 'It is over when the ketones and bicarbonate say so, not the glucose', {fs: 17, col: '#7fd6e8', a: G.on(5)});

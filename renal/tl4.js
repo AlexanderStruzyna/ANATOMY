@@ -122,7 +122,7 @@ addTL({
   tpp:[
     ["Trigger", "Carbohydrate meal and exercise", "Thyroid hormone increases Na-K-ATPase pumps; insulin and epinephrine switch them on.", "Potassium moves into cells; blood K crashes.", "case", {k:1.9}],
     ["Hours", "Paralysis", "Proximal weakness, legs most; breathing usually spared.", "Arrhythmia risk.", null, null],
-    ["Treatment", "Small K, propranolol", "Small K doses (10 mmol/h); non-selective beta-blocker reverses the shift.", "Watch rebound hyperkalemia; treat the thyroid.", null, {k:3.8}]],
+    ["Treatment", "Small K, propranolol", "Small K doses (10 mEq/h); non-selective beta-blocker reverses the shift.", "Watch rebound hyperkalemia; treat the thyroid.", null, {k:3.8}]],
   hyperna:[
     ["Days", "No water", "Elderly, confused or bedbound: thirst blunted and no access to water. Fever and diarrhea add losses.", "Free water loss: Na rises.", "case", {na:162}],
     ["Hours", "Brain shrinks", "Brain cells lose water: confusion, coma; vessels can tear (hemorrhage).", "Over days the brain makes idiogenic osmoles to defend volume.", "stop:imcd", null],

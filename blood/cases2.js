@@ -11,7 +11,7 @@
   // =================== Acute care ===================
   add('Acute care', {id: 'shock_lac', n: 'Lactate 9 with a normal blood pressure', sex: 'M', age: 67,
     story: 'A 67-year-old with a week of diarrhea is brought in looking gray. Blood pressure 112/70, heart rate 118, warm peripheries, urine output nil for 8 hours. The registrar is reassured by the pressure.',
-    L: {lac: 9.2, ph: 7.21, hco3: 12, pco2: 26, na: 132, k: 5.3, cl: 104, bun: 48, cr: 2.8, glu: 7.8, wbc: 19.4, neut: 17.2, band: 1.4, crp: 210, pct: 14, alb: 2.6, plt: 96, inr: 1.5, trop: 68},
+    L: {lac: 9.2, ph: 7.21, hco3: 12, pco2: 26, na: 132, k: 5.3, cl: 104, bun: 48, cr: 2.8, glu: 140, wbc: 19.4, neut: 17.2, band: 1.4, crp: 210, pct: 14, alb: 2.6, plt: 96, inr: 1.5, trop: 68},
     ctx: {abg: 1, sex: 'M'},
     find: ['Lactate 9.2 with a wide anion gap of 16 and a pH of 7.21', 'PaCO2 26: compensation is appropriate (expected 1.5 \u00d7 12 + 8 = 26)', 'Creatinine 2.8 with anuria', 'Procalcitonin 14 and a left shift'],
     dx: 'Septic shock. A normal blood pressure does not exclude shock: this is compensated, and the lactate and the anuria are the shock.',
@@ -21,7 +21,7 @@
 
   add('Acute care', {id: 'mixed3', n: 'Three acid-base problems in one gas', sex: 'F', age: 54,
     story: 'A 54-year-old with alcohol-related liver disease has been vomiting for three days and is now drowsy and breathing deeply. She has taken furosemide for ascites.',
-    L: {ph: 7.38, pco2: 30, hco3: 18, na: 136, k: 2.9, cl: 88, bun: 36, cr: 1.4, glu: 3.2, lac: 4.1, bhb: 3.4, alb: 2.2, mg: 0.5, phos: 0.6, ast: 180, alt: 74, ggt: 420, tbili: 3.4, inr: 1.6, uric: 0.42},
+    L: {ph: 7.38, pco2: 30, hco3: 18, na: 136, k: 2.9, cl: 88, bun: 36, cr: 1.4, glu: 58, lac: 4.1, bhb: 3.4, alb: 2.2, mg: 1.2, phos: 1.9, ast: 180, alt: 74, ggt: 420, tbili: 3.4, inr: 1.6, uric: 7.1},
     ctx: {abg: 1, sex: 'F'},
     find: ['pH 7.38: almost normal, which hides what is going on', 'Anion gap 30, corrected for an albumin of 22: closer to 34', 'Bicarbonate only 18, so the delta ratio is high: an alkalosis is hiding underneath', 'Chloride 88 and potassium 2.9 from vomiting and diuretics'],
     dx: 'Three problems at once: a high anion gap acidosis (alcoholic ketoacidosis and lactate), a metabolic alkalosis from vomiting and diuretics, and a respiratory alkalosis.',
@@ -31,7 +31,7 @@
 
   add('Acute care', {id: 'osm_gap', n: 'A wide gap acidosis with an osmolar gap', sex: 'M', age: 44,
     story: 'A 44-year-old is found confused with blurred vision after drinking something from an unlabelled bottle in a garage.',
-    L: {ph: 7.08, pco2: 18, hco3: 6, na: 140, k: 4.4, cl: 102, bun: 20, cr: 2.1, glu: 6.4, osm: 352, lac: 2.2, bhb: 0.2, ca: 1.9, ica: 0.92, uric: 0.3},
+    L: {ph: 7.08, pco2: 18, hco3: 6, na: 140, k: 4.4, cl: 102, bun: 20, cr: 2.1, glu: 115, osm: 352, lac: 2.2, bhb: 0.2, ca: 7.6, ica: 3.68, uric: 5},
     man: ['osm'], ctx: {abg: 1, sex: 'M'},
     find: ['Severe high anion gap acidosis: gap 32, pH 7.08', 'Measured osmolality 352 against a calculated 300: an osmolar gap of about 52', 'Ketones negative and lactate only mildly raised, so neither explains the gap', 'Calcium falling'],
     dx: 'An unmeasured osmotically active alcohol has been ingested and metabolized to acid. The combination of a wide anion gap, a wide osmolar gap and no ketones is the signature.',
@@ -41,7 +41,7 @@
 
   add('Acute care', {id: 'cardiac_arrest', n: 'The gas five minutes after return of circulation', sex: 'M', age: 59,
     story: 'A 59-year-old collapsed at home. Twenty minutes of CPR, two shocks, now has a pulse. The first gas comes back and the team wants to give bicarbonate.',
-    L: {ph: 6.98, pco2: 62, hco3: 11, po2: 72, fio2: 1.0, sao2: 90, lac: 14, k: 6.2, na: 139, cl: 100, glu: 16, cr: 1.6, trop: 480, ca: 1.9, ica: 0.88},
+    L: {ph: 6.98, pco2: 62, hco3: 11, po2: 72, fio2: 1.0, sao2: 90, lac: 14, k: 6.2, na: 139, cl: 100, glu: 288, cr: 1.6, trop: 480, ca: 7.6, ica: 3.52},
     ctx: {abg: 1, sex: 'M'},
     find: ['Mixed acidosis: metabolic from the arrest, respiratory because ventilation was interrupted', 'Lactate 14 and potassium 6.2, both of which fall as perfusion returns', 'PaO2 72 on 100 per cent oxygen: a P/F ratio of 72'],
     dx: 'Post-arrest mixed acidosis. The metabolic part is a perfusion problem and the respiratory part is a ventilation problem, and both are treated by fixing those, not by buffering.',
@@ -61,7 +61,7 @@
 
   add('Acute care', {id: 'salicyl_like', n: 'A respiratory alkalosis and a metabolic acidosis together', sex: 'F', age: 29,
     story: 'A 29-year-old is agitated, with ringing in the ears, breathing fast and sweating. The first gas confuses everyone: the pH is normal.',
-    L: {ph: 7.41, pco2: 22, hco3: 14, na: 140, k: 3.4, cl: 102, glu: 4.2, lac: 2.8, bhb: 0.4, bun: 14, cr: 1.0, uric: 0.3, ast: 30},
+    L: {ph: 7.41, pco2: 22, hco3: 14, na: 140, k: 3.4, cl: 102, glu: 76, lac: 2.8, bhb: 0.4, bun: 14, cr: 1.0, uric: 5, ast: 30},
     ctx: {abg: 1, sex: 'F'},
     find: ['pH normal, but PaCO2 22 and bicarbonate 14: neither is normal', 'Anion gap 24', 'Expected PaCO2 for a bicarbonate of 14 is about 29, so the measured 22 is too low: a respiratory alkalosis sits on top'],
     dx: 'A simultaneous primary respiratory alkalosis and primary high anion gap metabolic acidosis, the classic mixed picture of salicylate toxicity.',
@@ -71,7 +71,7 @@
 
   add('Acute care', {id: 'ami_trop', n: 'A troponin that rose, and one that did not', sex: 'M', age: 63,
     story: 'A 63-year-old with chest pain has a first high-sensitivity troponin of 34 ng/L. Three hours later it is 310. In the next bay, a breathless 80-year-old has a troponin of 62 that is 60 on repeat.',
-    L: {trop: 310, bnp: 180, k: 4.1, cr: 1.1, hgb: 13.8, glu: 7.2, crp: 12, wbc: 11.4},
+    L: {trop: 310, bnp: 180, k: 4.1, cr: 1.1, hgb: 13.8, glu: 130, crp: 12, wbc: 11.4},
     ctx: {sex: 'M'},
     find: ['A rise of 276 ng/L in 3 hours: a dynamic change, not a level', 'The comparison patient has a stable, mildly raised level: supply-demand or chronic injury, not infarction'],
     dx: 'Type 1 myocardial infarction in the first patient; a chronically raised troponin in the second.',
@@ -92,7 +92,7 @@
   // =================== Kidney and electrolytes ===================
   add('Kidney and electrolytes', {id: 'aki_pre', n: 'Is this kidney injury before, in, or after the kidney?', sex: 'M', age: 78,
     story: 'A 78-year-old on an ACE inhibitor and a diuretic has had three days of vomiting. Creatinine has gone from 1.0 to 3.4.',
-    L: {cr: 3.4, bun: 68, na: 148, k: 3.1, cl: 100, hco3: 32, una: 8, ucr: 180, uosm: 680, uk: 38, glu: 6.2, alb: 4.0, hgb: 15.8, hct: 47},
+    L: {cr: 3.4, bun: 68, na: 148, k: 3.1, cl: 100, hco3: 32, una: 8, ucr: 180, uosm: 680, uk: 38, glu: 112, alb: 4.0, hgb: 15.8, hct: 47},
     ctx: {urine: 1, sex: 'M'},
     find: ['Urea to creatinine ratio 20:1', 'Urine sodium 8 and urine osmolality 680: the kidney is concentrating hard and holding on to salt', 'FENa under 1 per cent', 'Metabolic alkalosis with hypokalemia from vomiting'],
     dx: 'Pre-renal acute kidney injury from volume depletion, with a contraction alkalosis.',
@@ -102,7 +102,7 @@
 
   add('Kidney and electrolytes', {id: 'atn', n: 'Muddy brown casts after a long operation', sex: 'M', age: 70,
     story: 'A 70-year-old had a long aortic operation with a period of hypotension. Two days later the urine output has fallen and the creatinine is climbing despite fluid.',
-    L: {cr: 4.2, bun: 62, k: 5.8, hco3: 17, na: 137, cl: 107, phos: 2.1, ca: 1.95, una: 62, uosm: 308, ucr: 42, ph: 7.29, pco2: 33, hgb: 9.2, rbc: 3.1, plt: 180},
+    L: {cr: 4.2, bun: 62, k: 5.8, hco3: 17, na: 137, cl: 107, phos: 2.1, ca: 7.8, una: 62, uosm: 308, ucr: 42, ph: 7.29, pco2: 33, hgb: 9.2, rbc: 3.1, plt: 180},
     man: ['rbc'], ctx: {urine: 1, abg: 1, sex: 'M'},
     find: ['Urine sodium 62 and urine osmolality 308, the same as plasma: the tubule can no longer concentrate or reabsorb', 'FENa above 2 per cent', 'Hyperkalemia, hyperphosphatemia and a normal anion gap acidosis', 'Fluid has not helped'],
     dx: 'Acute tubular necrosis from ischemia, now in the maintenance phase.',
@@ -112,7 +112,7 @@
 
   add('Kidney and electrolytes', {id: 'rta1', n: 'A normal gap acidosis with alkaline urine', sex: 'F', age: 34,
     story: 'A 34-year-old with dry eyes and dry mouth has recurrent kidney stones and now persistent weakness.',
-    L: {hco3: 14, cl: 115, na: 139, k: 2.6, ph: 7.29, pco2: 29, cr: 1.0, una: 42, uk: 40, ucl: 20, ca: 2.3, phos: 0.8},
+    L: {hco3: 14, cl: 115, na: 139, k: 2.6, ph: 7.29, pco2: 29, cr: 1.0, una: 42, uk: 40, ucl: 20, ca: 9.2, phos: 2.5},
     ctx: {urine: 1, abg: 1, sex: 'F'},
     find: ['Normal anion gap (139 \u2212 115 \u2212 14 = 10) metabolic acidosis', 'Hypokalemia, not hyperkalemia', 'Positive urine anion gap (Na + K \u2212 Cl = 62): the kidney is not excreting ammonium', 'Urine pH stays above 5.5 despite systemic acidosis'],
     dx: 'Distal (type 1) renal tubular acidosis, here with Sjogren syndrome.',
@@ -122,7 +122,7 @@
 
   add('Kidney and electrolytes', {id: 'hypona_beer', n: 'Sodium 108 and no obvious cause', sex: 'M', age: 56,
     story: 'A 56-year-old who drinks heavily and eats little is confused. Sodium 108. He looks neither dry nor overloaded.',
-    L: {na: 108, k: 3.3, cl: 76, hco3: 23, uosm: 72, una: 12, osm: 232, bun: 5, cr: 0.6, uric: 0.18, glu: 4.4, alb: 3.2, mg: 0.55, phos: 0.6},
+    L: {na: 108, k: 3.3, cl: 76, hco3: 23, uosm: 72, una: 12, osm: 232, bun: 5, cr: 0.6, uric: 3, glu: 79, alb: 3.2, mg: 1.3, phos: 1.9},
     man: ['osm', 'uosm'], ctx: {urine: 1, sex: 'M'},
     find: ['Serum osmolality 232: a true, hypotonic hyponatremia', 'Urine osmolality 72, the lowest the kidney can make: ADH is switched off and the kidney is doing its job', 'Urine sodium 12 and a very low urea: little solute is being eaten'],
     dx: 'Hyponatremia from a huge water intake with almost no solute (beer potomania or a tea-and-toast diet). The kidney cannot excrete water without solute to carry it.',
@@ -132,7 +132,7 @@
 
   add('Kidney and electrolytes', {id: 'hyperca', n: 'Calcium 3.4 and very thirsty', sex: 'F', age: 66,
     story: 'A 66-year-old with breast cancer is constipated, confused and drinking constantly. Calcium comes back at 13.6 mg/dL.',
-    L: {ca: 3.4, ica: 1.78, alb: 3.4, phos: 0.7, cr: 1.9, bun: 36, na: 146, k: 3.4, hco3: 28, alp: 320, tp: 7.0, hgb: 10.4, rbc: 3.5},
+    L: {ca: 13.6, ica: 1.78, alb: 3.4, phos: 2.2, cr: 1.9, bun: 36, na: 146, k: 3.4, hco3: 28, alp: 320, tp: 7.0, hgb: 10.4, rbc: 3.5},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Corrected calcium 13.6 mg/dL with a suppressed phosphate', 'Acute kidney injury and hypernatremia from a calcium-driven water diuresis', 'Raised ALP: bone involvement'],
     dx: 'Hypercalcemia of malignancy, with nephrogenic diabetes insipidus and dehydration.',
@@ -141,8 +141,8 @@
     next: [['Now', '3 to 4 liters of saline in the first 24 hours: volume is the treatment that works first.'], ['4 h', 'Calcitonin works within hours but wears off in 48. It bridges to the bisphosphonate.'], ['Day 2\u20134', 'Zoledronic acid takes 2 to 4 days to work; adjust for renal function.'], ['Week 1', 'Treat the cancer. Loop diuretics are only for fluid overload, never as primary treatment.']]});
 
   add('Kidney and electrolytes', {id: 'hypomg', n: 'Potassium that will not come up', sex: 'F', age: 61,
-    story: 'A 61-year-old on a proton pump inhibitor and a thiazide has had 120 mmol of potassium over two days and the level has barely moved.',
-    L: {k: 2.8, mg: 0.42, ca: 2.05, ica: 1.06, na: 138, cl: 96, hco3: 30, cr: 1.0, uk: 36, glu: 5.0, inr: 1.0},
+    story: 'A 61-year-old on a proton pump inhibitor and a thiazide has had 120 mEq of potassium over two days and the level has barely moved.',
+    L: {k: 2.8, mg: 1, ca: 8.2, ica: 4.24, na: 138, cl: 96, hco3: 30, cr: 1.0, uk: 36, glu: 90, inr: 1.0},
     ctx: {urine: 1, sex: 'F'},
     find: ['Potassium 2.8 despite generous replacement', 'Magnesium 0.42: profoundly low', 'Calcium also low, and it will not correct either', 'Urine potassium 36: it is going out in the urine'],
     dx: 'Refractory hypokalemia and hypocalcemia caused by magnesium depletion, from a proton pump inhibitor and a thiazide.',
@@ -152,7 +152,7 @@
 
   add('Kidney and electrolytes', {id: 'hypernat', n: 'Sodium 164 in a nursing home resident', sex: 'F', age: 88,
     story: 'An 88-year-old with dementia is brought in drowsy after a hot week. She has not been drinking and the staff thought she was just sleepy.',
-    L: {na: 164, k: 4.2, cl: 128, hco3: 26, bun: 62, cr: 1.8, glu: 7.0, osm: 342, uosm: 740, una: 18, alb: 4.4, hgb: 16.2, hct: 49, rbc: 5.4},
+    L: {na: 164, k: 4.2, cl: 128, hco3: 26, bun: 62, cr: 1.8, glu: 126, osm: 342, uosm: 740, una: 18, alb: 4.4, hgb: 16.2, hct: 49, rbc: 5.4},
     man: ['rbc', 'osm'], ctx: {urine: 1, sex: 'F'},
     find: ['Sodium 164 with a concentrated urine: the kidney is working, the patient simply has not drunk', 'Urea out of proportion to creatinine', 'Hemoconcentration'],
     dx: 'Hypernatremic dehydration from inadequate water intake. Almost always a water deficit, not a salt excess.',
@@ -162,7 +162,7 @@
 
   add('Kidney and electrolytes', {id: 'pseudohypona', n: 'Sodium 122 in someone who looks completely well', sex: 'M', age: 52,
     story: 'A 52-year-old with poorly controlled diabetes and very high triglycerides is referred for a sodium of 122. He feels fine, is euvolemic and is not on any relevant drug.',
-    L: {na: 122, k: 4.4, cl: 88, hco3: 24, glu: 9.0, osm: 288, tp: 7.2, alb: 4.2, cr: 0.9, bun: 14, lip: 70},
+    L: {na: 122, k: 4.4, cl: 88, hco3: 24, glu: 162, osm: 288, tp: 7.2, alb: 4.2, cr: 0.9, bun: 14, lip: 70},
     man: ['osm'], ctx: {sex: 'M'},
     find: ['Sodium 122 with a measured osmolality of 288, which is normal', 'Lipemic sample noted by the laboratory', 'No symptoms at all at a level that should cause them'],
     dx: 'Pseudohyponatremia from severe hypertriglyceridemia: a laboratory artifact of indirect ion-selective electrodes, not a real fall in sodium.',
@@ -174,7 +174,7 @@
   // =================== Infection ===================
   add('Infection', {id: 'malaria', n: 'Fever a two weeks after coming home', sex: 'M', age: 31,
     story: 'A 31-year-old came back from West Africa twelve days ago. Three days of fever and rigors, now jaundiced and a little confused.',
-    L: {hgb: 9.6, rbc: 3.2, plt: 42, wbc: 6.2, neut: 4.8, lymph: 1.0, retic: 2.4, tbili: 4.6, dbili: 1.2, ldh: 760, hapto: 8, glu: 3.1, lac: 5.2, cr: 2.0, bun: 40, ph: 7.3, hco3: 16, pco2: 32, alt: 68, crp: 180},
+    L: {hgb: 9.6, rbc: 3.2, plt: 42, wbc: 6.2, neut: 4.8, lymph: 1.0, retic: 2.4, tbili: 4.6, dbili: 1.2, ldh: 760, hapto: 8, glu: 56, lac: 5.2, cr: 2.0, bun: 40, ph: 7.3, hco3: 16, pco2: 32, alt: 68, crp: 180},
     man: ['rbc'], ctx: {abg: 1, sex: 'M'},
     find: ['Thrombocytopenia with fever after travel: think of this first', 'Hemolysis: high LDH and bilirubin, low haptoglobin, raised retic', 'Hypoglycemia, lactic acidosis and kidney injury: markers of severe disease'],
     dx: 'Severe falciparum malaria.',
@@ -215,7 +215,7 @@
   // =================== Pregnancy ===================
   add('Pregnancy', {id: 'hellp', n: '34 weeks pregnant with epigastric pain', sex: 'F', age: 29,
     story: 'A 29-year-old at 34 weeks has pain under the ribs and feels unwell. Blood pressure 158/104, urine protein positive.',
-    L: {plt: 68, ast: 320, alt: 290, ldh: 980, tbili: 2.4, dbili: 0.6, hapto: 10, hgb: 9.8, rbc: 3.3, retic: 2.8, cr: 1.3, uric: 0.46, inr: 1.1, fib: 320, dd: 2.4, alb: 2.8},
+    L: {plt: 68, ast: 320, alt: 290, ldh: 980, tbili: 2.4, dbili: 0.6, hapto: 10, hgb: 9.8, rbc: 3.3, retic: 2.8, cr: 1.3, uric: 7.7, inr: 1.1, fib: 320, dd: 2.4, alb: 2.8},
     man: ['rbc'], ctx: {preg: 1, sex: 'F'},
     find: ['Hemolysis, raised liver enzymes and a low platelet count: the three parts of the name', 'Schistocytes on the film', 'Urate 0.46: raised for pregnancy and a useful marker here', 'Normal fibrinogen and INR, which separates this from acute fatty liver'],
     dx: 'HELLP syndrome, a severe form of pre-eclampsia.',
@@ -225,7 +225,7 @@
 
   add('Pregnancy', {id: 'afl_preg', n: 'Jaundice and hypoglycemia at 36 weeks', sex: 'F', age: 32,
     story: 'A 32-year-old at 36 weeks has a week of nausea and thirst and is now jaundiced and drowsy.',
-    L: {glu: 2.4, alt: 320, ast: 280, tbili: 6.8, dbili: 3.4, inr: 2.1, fib: 110, plt: 92, cr: 1.9, nh3: 96, uric: 0.52, alb: 2.4, wbc: 21, neut: 18, lac: 3.8},
+    L: {glu: 43, alt: 320, ast: 280, tbili: 6.8, dbili: 3.4, inr: 2.1, fib: 110, plt: 92, cr: 1.9, nh3: 96, uric: 8.7, alb: 2.4, wbc: 21, neut: 18, lac: 3.8},
     ctx: {preg: 1, sex: 'F'},
     find: ['Hypoglycemia: unusual in HELLP and typical here', 'A coagulopathy with a LOW fibrinogen and a raised INR: synthetic failure, not just consumption', 'Raised ammonia and a leucocytosis', 'Kidney injury'],
     dx: 'Acute fatty liver of pregnancy.',
@@ -235,7 +235,7 @@
 
   add('Pregnancy', {id: 'preg_norm', n: 'Are these results abnormal, or just pregnant?', sex: 'F', age: 28,
     story: 'A well 28-year-old at 30 weeks has routine bloods that the on-call doctor finds alarming.',
-    L: {hgb: 10.6, rbc: 3.6, plt: 132, wbc: 13.6, neut: 10.8, alp: 260, cr: 0.5, bun: 7, alb: 3.0, dd: 2.2, fib: 480, na: 134, uric: 0.22, tsh: 0.3, pco2: 30, hco3: 20, ph: 7.44},
+    L: {hgb: 10.6, rbc: 3.6, plt: 132, wbc: 13.6, neut: 10.8, alp: 260, cr: 0.5, bun: 7, alb: 3.0, dd: 2.2, fib: 480, na: 134, uric: 3.7, tsh: 0.3, pco2: 30, hco3: 20, ph: 7.44},
     man: ['rbc'], ctx: {preg: 1, abg: 1, sex: 'F'},
     find: ['Dilutional anemia: plasma volume rises more than red cell mass', 'Mild thrombocytopenia (gestational) and a physiological neutrophilia', 'Placental alkaline phosphatase, so ALP is high with a normal GGT', 'Creatinine LOW because filtration rises: a creatinine of 1.0 in pregnancy is abnormal', 'A mild compensated respiratory alkalosis is normal'],
     dx: 'Normal pregnancy physiology. Nothing here needs treating.',
@@ -256,7 +256,7 @@
 
   add('Children and young people', {id: 'all_child', n: 'Bone pain, pallor and a limp', sex: 'F', age: 6,
     story: 'A six-year-old has stopped walking properly, is pale, bruises easily and has had fevers for three weeks.',
-    L: {wbc: 32, blast: 68, neut: 0.6, lymph: 8, hgb: 7.2, rbc: 2.4, plt: 28, ldh: 1800, uric: 0.52, k: 4.6, phos: 1.9, ca: 2.1, cr: 0.6, alt: 60},
+    L: {wbc: 32, blast: 68, neut: 0.6, lymph: 8, hgb: 7.2, rbc: 2.4, plt: 28, ldh: 1800, uric: 8.7, k: 4.6, phos: 1.9, ca: 8.4, cr: 0.6, alt: 60},
     man: ['rbc'], ctx: {child: 1, sex: 'F'},
     find: ['Blasts on the film with a high white count', 'Pancytopenia of the normal lines despite the high total count', 'Very high LDH and urate: a large cell turnover already', 'Bone pain: marrow expansion'],
     dx: 'Acute lymphoblastic leukemia.',
@@ -277,9 +277,9 @@
   // =================== Surgery and trauma ===================
   add('Surgery and trauma', {id: 'dilution', n: 'A coagulopathy made by the resuscitation', sex: 'M', age: 34,
     story: 'A 34-year-old after a road crash has had 6 liters of crystalloid and 4 units of red cells. He is cold and still oozing from everywhere.',
-    L: {hgb: 8.4, rbc: 2.9, plt: 58, inr: 2.2, aptt: 54, fib: 0.8, ica: 0.78, ca: 1.8, ph: 7.18, hco3: 14, lac: 6.4, k: 5.0, na: 148, cl: 118},
+    L: {hgb: 8.4, rbc: 2.9, plt: 58, inr: 2.2, aptt: 54, fib: 80, ica: 3.12, ca: 7.2, ph: 7.18, hco3: 14, lac: 6.4, k: 5.0, na: 148, cl: 118},
     man: ['rbc'], ctx: {abg: 1, sex: 'M'},
-    find: ['Fibrinogen 80 mg/dL: the first factor to fall in bleeding', 'Ionized calcium 0.78: citrate from stored blood has chelated it', 'Hyperchloremic acidosis from the saline, on top of a lactic acidosis', 'Hypothermia, which the laboratory cannot see because the sample is warmed to 37'],
+    find: ['Fibrinogen 80 mg/dL: the first factor to fall in bleeding', 'Ionized calcium 3.1 mg/dL (0.78 mmol/L): citrate from stored blood has chelated it', 'Hyperchloremic acidosis from the saline, on top of a lactic acidosis', 'Hypothermia, which the laboratory cannot see because the sample is warmed to 37'],
     dx: 'Dilutional and consumptive coagulopathy with the lethal triad: acidosis, hypothermia and coagulopathy, worsened by crystalloid.',
     why: 'Crystalloid dilutes clotting factors, cools the patient and adds chloride. Balanced blood product resuscitation in a 1:1:1 ratio, with fibrinogen and calcium replacement and active warming, treats the coagulopathy the resuscitation created.',
     tx: ['ratio', 'fib_conc', 'calcium_mt', 'warm_blood', 'txa'], bad: ['crystalloid', 'saline2', 'ffponly'], smear: 'normo',
@@ -297,17 +297,17 @@
 
   add('Surgery and trauma', {id: 'postop_na', n: 'Confused on the second day after surgery', sex: 'F', age: 69,
     story: 'A 69-year-old had a hip replacement. She has had dextrose-saline since, and this morning she is confused. Sodium 119.',
-    L: {na: 119, k: 3.6, cl: 86, hco3: 24, glu: 6.0, uosm: 480, una: 48, osm: 248, cr: 0.8, bun: 8, alb: 3.4, tsh: 2.0, cort: 18},
+    L: {na: 119, k: 3.6, cl: 86, hco3: 24, glu: 108, uosm: 480, una: 48, osm: 248, cr: 0.8, bun: 8, alb: 3.4, tsh: 2.0, cort: 18},
     man: ['osm'], ctx: {urine: 1, sex: 'F'},
     find: ['Hypotonic hyponatremia with a concentrated urine and a urine sodium of 48', 'Euvolemic, normal thyroid and cortisol', 'Hypotonic fluid given to a patient whose ADH is switched on by pain, nausea and surgery'],
     dx: 'Post-operative hyponatremia: surgery-driven ADH release plus hypotonic fluid.',
     why: 'Pain, nausea, opioids and surgery all release ADH, so any hypotonic fluid given afterwards is retained as water. This is why maintenance fluids are isotonic now: post-operative hyponatremic encephalopathy killed young, otherwise healthy people for decades.',
     tx: ['stopsaline', 'restrict', 'osmo_urine', 'hypertonic'], bad: ['saline0', 'morefluid'], smear: 'normo',
-    next: [['Now', 'Stop the hypotonic fluid. If she is confused or fitting, 100 mL of 3 per cent saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 8 to 10 mEq/L. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
+    next: [['Now', 'Stop the hypotonic fluid. If she is confused or fitting, 100 mL of 3 per cent saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
 
   add('Surgery and trauma', {id: 'tourniquet_k', n: 'Potassium 7.1 in a well patient on the ward', sex: 'M', age: 48,
     story: 'A routine sample from a 48-year-old two days after a hernia repair comes back with a potassium of 7.1. He feels fine, the ECG is normal, and the phlebotomist mentions it was a difficult draw.',
-    L: {k: 7.1, na: 140, cl: 103, hco3: 25, cr: 0.9, bun: 14, ldh: 620, ast: 70, alt: 24, glu: 5.2, plt: 240, hgb: 14.0},
+    L: {k: 7.1, na: 140, cl: 103, hco3: 25, cr: 0.9, bun: 14, ldh: 620, ast: 70, alt: 24, glu: 94, plt: 240, hgb: 14.0},
     ctx: {sex: 'M'},
     find: ['Potassium 7.1 with a completely normal ECG and no symptoms', 'LDH and AST raised with a normal ALT: all three leak from red cells', 'The laboratory has flagged the sample as hemolyzed'],
     dx: 'Pseudohyperkalemia from a hemolyzed sample. The potassium belongs to the tube.',
@@ -318,7 +318,7 @@
   // =================== Hormones ===================
   add('Hormones', {id: 'thyroid_storm', n: 'Fever, atrial fibrillation and agitation', sex: 'F', age: 41,
     story: 'A 41-year-old with untreated Graves disease has a chest infection and arrives with a temperature of 39.4, a heart rate of 168 in atrial fibrillation and florid agitation.',
-    L: {tsh: 0.01, glu: 9.2, k: 3.2, ca: 2.7, alp: 180, alt: 70, wbc: 14, neut: 11.4, crp: 90, na: 139, hco3: 20, lac: 3.2, trop: 70, bnp: 600},
+    L: {tsh: 0.01, glu: 166, k: 3.2, ca: 10.8, alp: 180, alt: 70, wbc: 14, neut: 11.4, crp: 90, na: 139, hco3: 20, lac: 3.2, trop: 70, bnp: 600},
     ctx: {sex: 'F'},
     find: ['TSH undetectable with a clinical storm: the number does not grade the severity', 'Hypokalemia (can be profound in thyrotoxic periodic paralysis)', 'Mild hypercalcemia and a raised ALP from bone turnover', 'A precipitant: infection'],
     dx: 'Thyroid storm precipitated by infection.',
@@ -328,7 +328,7 @@
 
   add('Hormones', {id: 'myxoedema', n: 'Cold, slow and hyponatremic', sex: 'F', age: 78,
     story: 'A 78-year-old is found at home in winter, drowsy, with a temperature of 34.2 and a heart rate of 44. She stopped her thyroxine months ago.',
-    L: {tsh: 68, na: 122, k: 4.4, glu: 3.0, ck: 980, cr: 1.4, hco3: 22, pco2: 52, ph: 7.3, po2: 62, cort: 6, uosm: 420, una: 36, ldh: 300, alt: 50},
+    L: {tsh: 68, na: 122, k: 4.4, glu: 54, ck: 980, cr: 1.4, hco3: 22, pco2: 52, ph: 7.3, po2: 62, cort: 6, uosm: 420, una: 36, ldh: 300, alt: 50},
     man: ['tsh'], ctx: {abg: 1, urine: 1, sex: 'F'},
     find: ['TSH 68 with hypothermia and hypoventilation', 'Hyponatremia (reduced free water clearance) and hypoglycemia', 'Raised CK from a myopathy', 'A respiratory acidosis: the drive is depressed'],
     dx: 'Myxedema coma, with possible coexisting adrenal insufficiency.',
@@ -338,9 +338,9 @@
 
   add('Hormones', {id: 'insulinoma', n: 'Hypoglycemia with the wrong insulin level', sex: 'F', age: 37,
     story: 'A 37-year-old has had episodes of confusion before breakfast for months, relieved by eating. She is not diabetic and has no access to insulin.',
-    L: {glu: 2.1, k: 3.4, na: 139, cr: 0.7, alt: 20, cort: 22, bhb: 0.1, alb: 4.2, tp: 7.0},
+    L: {glu: 38, k: 3.4, na: 139, cr: 0.7, alt: 20, cort: 22, bhb: 0.1, alb: 4.2, tp: 7.0},
     ctx: {sex: 'F'},
-    find: ['Documented hypoglycemia with symptoms relieved by glucose: Whipple triad', 'Suppressed ketones at a glucose of 2.1: insulin is present and working', 'Normal cortisol, so this is not adrenal'],
+    find: ['Documented hypoglycemia with symptoms relieved by glucose: Whipple triad', 'Suppressed ketones at a glucose of 38 mg/dL: insulin is present and working', 'Normal cortisol, so this is not adrenal'],
     dx: 'Endogenous hyperinsulinism (insulinoma). C-peptide and proinsulin will be inappropriately high, which separates it from injected insulin.',
     why: 'Ketones are the key. In true fasting hypoglycemia without insulin, the body makes ketones. Suppressed ketones with a low glucose means insulin or an insulin-like substance is present, and C-peptide then separates endogenous from injected.',
     tx: ['glucose2', 'organs', 'dextrose50', 'ct_abdo'], bad: ['waitlab'], smear: 'normo',
@@ -359,7 +359,7 @@
 
   add('The sample itself', {id: 'drip_arm', n: 'Results that belong to the infusion bag', sex: 'F', age: 58,
     story: 'A 58-year-old on a dextrose infusion has bloods taken from the cannulated arm. The results make no sense against yesterday.',
-    L: {na: 118, k: 2.4, cl: 86, glu: 42, hgb: 7.2, rbc: 2.4, plt: 88, alb: 2.0, cr: 0.4, bun: 4, ca: 1.6, tp: 3.4},
+    L: {na: 118, k: 2.4, cl: 86, glu: 42, hgb: 7.2, rbc: 2.4, plt: 88, alb: 2.0, cr: 0.4, bun: 4, ca: 6.4, tp: 3.4},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Glucose 42 in someone with no symptoms of hyperglycemia', 'Everything else diluted: hemoglobin, albumin, protein, calcium, urea, creatinine all low together', 'Nothing matches yesterday\u2019s results'],
     dx: 'Sample taken above a running infusion: these are the bag\u2019s numbers, diluted with a little blood.',

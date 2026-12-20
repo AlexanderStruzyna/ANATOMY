@@ -217,7 +217,7 @@ const ANE=[
   cq:[Q('SAH','Nimodipine after SAH improves outcome mainly by:','Neuroprotection and reducing delayed cerebral ischemia, not reversing visible spasm',['Lowering ICP','Preventing rebleeding','Dissolving clot in the cisterns'],'Angiographic vasospasm often persists despite nimodipine, yet outcomes improve.')]}],
  ['ana5','SAH day 5: low sodium (salt wasting vs SIADH)',{kind:'sah',site:'ACom',hh:2,fisher:3,start:5,secured:true,size:6,ai:A('Day 5 after a coiled ACom aneurysm. Sodium is falling from 140 to 128 with high urine output.',
   ['Mild confusion, headache','High urine output and negative fluid balance (salt wasting) or euvolemia (SIADH)'],
-  ['Never fluid-restrict after SAH: hypovolemia raises the risk of delayed cerebral ischemia.','Treat with isotonic or hypertonic saline; fludrocortisone can reduce natriuresis.','Correct sodium no faster than 8 to 10 mEq/L per day.']),
+  ['Never fluid-restrict after SAH: hypovolemia raises the risk of delayed cerebral ischemia.','Treat with isotonic or hypertonic saline; fludrocortisone can reduce natriuresis.','Correct sodium no faster than 10 to 12 mEq/L in 24 hours, or 8 if high risk.']),
   cq:[Q('SAH','Hyponatremia day 5 after SAH: which treatment should be avoided?','Fluid restriction',['Hypertonic saline','Fludrocortisone','Isotonic saline'],'Fluid restriction causes hypovolemia and more vasospasm-related ischemia.')]}],
  ['unacm','Unruptured 4 mm MCA aneurysm: observe',{kind:'aneu',site:'L_MCA',size:4,unr:true,htn:true,age:62,ai:A('A small left MCA aneurysm found on a CTA after a minor head injury. No symptoms.',
   ['No neurological findings','Hypertension, ex-smoker'],

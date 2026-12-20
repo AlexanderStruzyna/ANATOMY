@@ -79,11 +79,11 @@ addTL({
   siadh:[
     ["Weeks", "Tumor makes ADH", "Small cell lung cancer secretes ADH regardless of osmolality.", "AQP2 channels stay open.", "stop:imcd", null],
     ["Days", "Water retained", "Concentrated urine despite low serum osmolality; Na falls.", "Euvolemic hyponatremia.", "case", {na:124}],
-    ["Treatment", "Fluid restriction", "Restrict fluid, salt tablets, urea or tolvaptan.", "Correct by no more than 8-10/24 h.", "drug:tolvaptan", {na:130}]],
+    ["Treatment", "Fluid restriction", "Restrict fluid, salt tablets, urea or tolvaptan.", "Correct by no more than 10-12 mEq/L in 24 h (8 if high risk).", "drug:tolvaptan", {na:130}]],
   hypoNaSeiz:[
     ["Hours", "Brain swells", "Na falls fast; water enters brain cells.", "Seizure.", "case", {na:112}],
     ["Treatment", "3% saline bolus", "100-150 mL 3% saline, repeat up to 3 times.", "Raise Na 4-6 to stop symptoms.", null, {na:117}],
-    ["24 h", "Limit correction", "No more than 8-10 in 24 h.", "Avoid osmotic demyelination.", null, {na:120}]],
+    ["24 h", "Limit correction", "No more than 10-12 mEq/L in 24 h (8 if high risk).", "Avoid osmotic demyelination.", null, {na:120}]],
   odsrisk:[
     ["Day 0", "Hypovolemic hyponatremia", "Volume loss drives ADH.", "Na 114.", "case", {na:114}],
     ["Hours", "Fluid switches ADH off", "Saline restores volume; ADH stops; dilute urine pours out.", "Na rises too fast.", "stop:imcd", {na:122, uo:400}],

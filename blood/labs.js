@@ -11,7 +11,7 @@
     what: 'Main extracellular cation. Serum sodium mostly reflects WATER balance (how much water sits with the sodium), controlled by ADH and thirst.',
     up: ['Water loss not replaced: no access to water, intubated, elderly', 'Diabetes insipidus (central or nephrogenic: lithium, high calcium)', 'Osmotic diuresis (glucose, mannitol, urea)', 'Hypertonic saline or sodium bicarbonate'],
     dn: ['SIADH (lung or brain disease, SSRIs, carbamazepine, pain, nausea)', 'Volume loss with ADH on (vomiting, diarrhea, thiazides)', 'Heart failure, cirrhosis, nephrotic syndrome', 'Primary polydipsia, beer potomania, tea and toast', 'Adrenal insufficiency, hypothyroidism', 'Pseudo: very high glucose, lipids or protein'],
-    tip: 'Correct chronic hyponatremia by no more than 8 mEq/L in 24 h to avoid osmotic demyelination. Severe symptoms: 100–150 mL 3% saline over 10 min, up to 3 times, aiming for +4–6.'});
+    tip: 'Correct chronic hyponatremia by no more than 10 to 12 mEq/L in 24 h (8 if high risk) to avoid osmotic demyelination. Severe symptoms: 100–150 mL 3% saline over 10 min, up to 3 times, aiming for +4–6.'});
   P('k', 'Potassium (K)', 'mEq/L', 3.5, 5.0, 2.5, 6.5, 1, [1, 'mmol/L', 1], {s: 'K', al: 'potassium kalium',
     what: '98% of potassium is inside cells. The small amount outside sets the resting membrane potential of heart and muscle, so small changes cause arrhythmias.',
     up: ['Kidney failure', 'ACE inhibitors, ARBs, spironolactone, trimethoprim, NSAIDs, heparin', 'Shift out of cells: acidosis, insulin lack (DKA), digoxin toxicity, succinylcholine', 'Cell breakdown: rhabdomyolysis, tumor lysis, hemolysis, burns', 'Pseudo: hemolyzed sample, fist clenching, very high platelets or white cells'],

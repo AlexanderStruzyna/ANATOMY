@@ -212,7 +212,7 @@ export const MORE = [
     story:'52-year-old woman 8 days after a subtotal colectomy with end ileostomy: stoma output 2.4 L a day, thirsty, dizzy, cramps. She drinks lots of water and sports drinks.',
     v:v({hr:112, sbp:96, dbp:58}), g2:{hr:84, sbp:118}, lab:{Na:'131', K:'3.1', Mg:'1.2 mg/dL', Cr:'2.0 mg/dL', 'Urine Na':'under 20'},
     view:'sb', hl:['Ileum', 'Terminal ileum'],
-    find:['Output over 1.5 to 2 L a day', 'Loses sodium (about 90 to 100 mmol per liter), water and magnesium; low urine sodium shows depletion', 'Hypotonic drinks (water, tea, sports drinks) pull sodium into the gut and increase output'],
+    find:['Output over 1.5 to 2 L a day', 'Loses sodium (about 90 to 100 mEq per liter), water and magnesium; low urine sodium shows depletion', 'Hypotonic drinks (water, tea, sports drinks) pull sodium into the gut and increase output'],
     dx:['Exclude infection (C. difficile), obstruction, abscess, and drugs (stopping steroids or opioids)'],
     mgmt:['IV saline to rehydrate, magnesium and potassium', 'Restrict hypotonic fluids to about 1 L; oral rehydration solution with sodium 90 mEq/L', 'Loperamide (high dose, before meals), then codeine; PPI for high output'],
     pearl:'Here loperamide is the treatment: it slows transit to give more time for absorption.',

@@ -156,6 +156,6 @@ export const TL = {
     S('Day 1 after surgery', 'New ileostomy', 'The colon normally absorbs about 1 to 1.5 L of water a day; without it, ileal output goes straight out.', {k:0, cam:'sb'}),
     S('Day 5', 'High output', 'Output over 1.5 to 2 L/day loses sodium (about 90 mEq/L in effluent) and magnesium.', {k:0.6, lab:{Na:'134', Mg:'1.5 mg/dL'}}),
     S('Arrival', 'Dehydration and kidney injury', 'Drinking plain water makes it worse (it pulls sodium into the gut).', {k:1}),
-    T('Treatment', 'Oral rehydration, restrict hypotonic fluid, loperamide', 'Glucose-salt solution (sodium 90+ mmol/L), restrict plain water, loperamide before meals, PPI and replace magnesium.', {k:0.2}),
+    T('Treatment', 'Oral rehydration, restrict hypotonic fluid, loperamide', 'Glucose-salt solution (sodium 90+ mEq/L), restrict plain water, loperamide before meals, PPI and replace magnesium.', {k:0.2}),
   ]},
 };

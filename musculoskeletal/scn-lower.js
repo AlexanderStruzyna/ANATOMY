@@ -99,7 +99,7 @@ export default [
  mech:'Prolonged pressure while unconscious, vascular surgery, trauma.', pres:['Buttock swelling and pain, sciatic symptoms'], exam:['Tense buttock, foot drop'],
  img:'CT or MRI shows swollen muscle; pressure measurement.', cls:'Gluteal compartments.', mgmt:['Fasciotomy, treat rhabdomyolysis'], comp:['Sciatic nerve injury, AKI'],
  pearl:'Found down patients: examine the buttocks and back as well as the limbs, and send a CK.',
- fx:[{swell:['gluteus maximus','gluteus medius','gluteus minimus'], a:1.1}, {nv:['sciatic']}], tx:['fasciotomy'], mon:[['CK',150,45000,'U/L',5000],['Potassium',4.2,6.4,'mmol/L',4.6]], layers:'muscle', view:'hip', dir:'back', related:['rhabdo']},
+ fx:[{swell:['gluteus maximus','gluteus medius','gluteus minimus'], a:1.1}, {nv:['sciatic']}], tx:['fasciotomy'], mon:[['CK',150,45000,'U/L',5000],['Potassium',4.2,6.4,'mEq/L',4.6]], layers:'muscle', view:'hip', dir:'back', related:['rhabdo']},
 {id:'hip-posterior', t:'Posterior hip dislocation', r:'hip', k:'dislocation', a:'E', syn:'hip dislocation dashboard posterior sciatic nerve flexed adducted internally rotated',
  sum:'The femoral head is driven out the back of the acetabulum; a time-critical emergency for the blood supply to the head.',
  mech:'Dashboard injury: axial load on a flexed knee and hip.',

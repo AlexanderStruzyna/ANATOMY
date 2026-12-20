@@ -164,7 +164,7 @@ export default [
  mgmt:['Chemotherapy and targeted therapy (hematology)', 'Bisphosphonates or denosumab, radiotherapy for painful lesions', 'Kyphoplasty or fixation for fractures'],
  comp:['Spinal cord compression, hypercalcemia, kidney failure'],
  pearl:'Back pain plus anemia, raised calcium or kidney injury in an older adult: check for myeloma.',
- fx:[{mark:'frontal bone', at:{f:[0.6,0.7,0.6]}, k:'cyst', r:[1,1,0.6]}, {mark:'second lumbar vertebra', at:{f:[0.5,0.5,0.7]}, k:'cyst', r:[1.2,1,1]}, {mark:'femur', at:{sl:[0.6,0.7], f:[0.5,0.5,0.5]}, k:'cyst', r:[1.2,2,1.2]}, {wedge:'second lumbar vertebra', k:0.25}], mon:[['Calcium', 2.4, 3.1, 'mmol/L', 2.5], ['Hemoglobin', 13, 9, 'g/dL', 10]], layers:'bone', view:'whole', related:['pathological-fracture','compression-t12']},
+ fx:[{mark:'frontal bone', at:{f:[0.6,0.7,0.6]}, k:'cyst', r:[1,1,0.6]}, {mark:'second lumbar vertebra', at:{f:[0.5,0.5,0.7]}, k:'cyst', r:[1.2,1,1]}, {mark:'femur', at:{sl:[0.6,0.7], f:[0.5,0.5,0.5]}, k:'cyst', r:[1.2,2,1.2]}, {wedge:'second lumbar vertebra', k:0.25}], mon:[['Calcium', 9.6, 12.4, 'mg/dL', 10], ['Hemoglobin', 13, 9, 'g/dL', 10]], layers:'bone', view:'whole', related:['pathological-fracture','compression-t12']},
 {id:'osteoid-osteoma', t:'Osteoid osteoma', r:'leg', k:'overuse', a:'R', syn:'night pain relieved by NSAIDs aspirin nidus young adult benign bone tumor',
  sum:'A small benign bone tumor that causes intense night pain dramatically relieved by anti-inflammatories.',
  mech:'A tiny nidus that makes prostaglandins, surrounded by reactive thick bone.',
