@@ -7,9 +7,9 @@
 //  - live animation: comet-like flow in the lines (pulsing with each heartbeat in arteries and the fistula), the
 //    dialysis machine circuit, and the peritoneal dialysis exchange cycle (fill, dwell, drain) with the fluid rising and falling.
 // Context vessels come from vascular/vessels.json (devves.js) and context organs from the vascular model (devctx.js).
-import * as C from './core.js?v=52';
-import {VES} from './devves.js?v=52';
-import {P} from './phys.js?v=52';
+import * as C from './core.js?v=53';
+import {VES} from './devves.js?v=53';
+import {P} from './phys.js?v=53';
 const {THREE, S, G} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -50,7 +50,7 @@ function vesTube(k, mat) {
 let MESHES = null;   // decoded context organs
 async function ctxMeshes() {
   if (MESHES) return MESHES;
-  const {HDR, B64} = await import('./devctx.js?v=52');
+  const {HDR, B64} = await import('./devctx.js?v=53');
   const raw = Uint8Array.from(atob(B64), c => c.charCodeAt(0));
   const buf = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   MESHES = {};
@@ -249,12 +249,13 @@ function caption(k) {
   const n = C.DEVICES[k] || k;
   const ph = innerWidth <= 700;
   capEl.innerHTML = `<span class="sp"><b class="${ph && k !== 'pd' ? '' : ''}">${ph ? (k === 'pd' ? '' : '🎯 ' + esc(n.replace(/\s*\(.*\)/, ''))) : '🎯 ' + esc(n)}</b>${k === 'pd' ? (ph ? '<span class="ph"></span>' : ' · <span class="ph"></span>') : k === 'hd' || k === 'fem' ? ' · <span class="ph lng">Blood out (red) → pump → dialyser → air trap → back (blue)</span>' : k === 'avf' ? ' · <span class="ph lng">Flow pulses with each heartbeat; the vein swells with arterial pressure</span>' : ''}</span>
-    ${LAB.cardHidden ? '<button data-db="info">ℹ Info</button>' : ''}<button data-db="lab" aria-pressed="true">Labels</button><button data-db="slow" aria-pressed="${(S.devFlow ?? 1) < 1}">🐢 ${ph ? 'Slow' : 'Slow flow'}</button>${H.demo ? `<button data-db="demo">▶ ${ph ? 'Steps' : 'How it works'}</button>` : ''}<button data-db="x">✕ ${ph ? 'Exit' : 'Exit view'}</button>`;
+    ${LAB.cardHidden ? '<button data-db="info">ℹ Info</button>' : ''}<button data-db="lab" aria-pressed="true">Labels</button><button data-db="slow" aria-pressed="${(S.devFlow ?? 1) < 1}">🐢 ${ph ? 'Slow' : 'Slow flow'}</button>${H.cut ? `<button data-db="cut">🔍 ${ph ? 'Cutaway' : 'Insertion cutaway'}</button>` : ''}${H.demo ? `<button data-db="demo">▶ ${ph ? 'Steps' : 'How it works'}</button>` : ''}<button data-db="x">✕ ${ph ? 'Exit' : 'Exit view'}</button>`;
   capEl.classList.add('on'); document.body.classList.add('dbest');
   capEl.onclick = e => { const b = e.target.closest('[data-db]'); if (!b) return; const a = b.dataset.db;
     if (a === 'lab') { LAB.show = !LAB.show; b.setAttribute('aria-pressed', LAB.show); }
     else if (a === 'slow') { S.devFlow = (S.devFlow ?? 1) < 1 ? 1 : 0.35; b.setAttribute('aria-pressed', S.devFlow < 1); }
     else if (a === 'demo') H.demo?.(k);
+    else if (a === 'cut') H.cut?.(k);
     else if (a === 'info') { LAB.cardHidden?.classList.add('on'); LAB.cardHidden?.classList.remove('min'); }
     else if (a === 'x') exitBest(); };
   if (k === 'pd') PD.t0 = S.t;
