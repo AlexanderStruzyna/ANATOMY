@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=161';
+import * as C from './core.js?v=175';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=161';
-import {AXES, axisByKey} from './axes.js?v=161';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=161';
-import {TX, TX_CATS} from './tx.js?v=161';
-import {QB} from './qbank.js?v=161';
-import {IMG, GIMG} from './images.js?v=161';
-import {FX, mergeFX} from './casefx.js?v=161';
-import {mountScene} from './cellanim.js?v=161';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=161';
-import {CIMG} from './cellimgs.js?v=161';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=175';
+import {AXES, axisByKey} from './axes.js?v=175';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=175';
+import {TX, TX_CATS} from './tx.js?v=175';
+import {QB} from './qbank.js?v=175';
+import {IMG, GIMG} from './images.js?v=175';
+import {FX, mergeFX} from './casefx.js?v=175';
+import {mountScene} from './cellanim.js?v=175';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=175';
+import {CIMG} from './cellimgs.js?v=175';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -553,7 +553,9 @@ function buildCases() {
   };
   $('#cs').oninput = () => draw($('#cs').value.trim().toLowerCase()); draw('');
 }
-function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+function loadCase(id, o = {}) { setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0); $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
   const c = caseById(id); if (!c) return; UI.caseId = id;
   if (c.sex && c.sex !== S.sex) setSex(c.sex); else if (!c.sex && (c.st?.testis) && S.sex !== 'm') setSex('m');
   C.setState(c.st || {}); C.clearFlows(); UI.vit = {...c.v}; document.body.classList.add('case');

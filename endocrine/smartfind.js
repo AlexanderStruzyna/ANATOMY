@@ -1,5 +1,5 @@
 // Shared forgiving search for the ANATOMY simulators (window.SMARTFIND).
-// Load it before any script that searches: <script src="smartfind.js?v=161"></script> (no defer needed, it only defines helpers).
+// Load it before any script that searches: <script src="smartfind.js?v=175"></script> (no defer needed, it only defines helpers).
 // Every search box in every simulator calls SMARTFIND so that people do not have to type perfect words:
 //  - typos are forgiven (one wrong, missing, extra or swapped letter in 4+ letter words, two in 8+ letter words);
 //  - partial words work ("pneumo", "subarach", "hyperkal") and so does the middle of a word ("kalemia" finds hyperkalaemia);

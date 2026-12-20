@@ -8,7 +8,9 @@
     ordered: new Set(['bmp', 'cmp', 'lytes', 'cbc', 'diff', 'coag', 'abg']), film: 'normo', shown: {}};
 
   // ---------- state ----------
+  window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
   function setCase(id) {
+    setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
     const c = CASES.find(x => x.id === id);
     S.caseId = c ? id : null; S.man = {}; S.given = []; S.undo = []; S.shown = {};
     S.raw = Object.assign({}, B.NORMAL, (c && c.L) || {});
