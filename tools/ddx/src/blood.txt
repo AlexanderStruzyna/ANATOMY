@@ -14,7 +14,7 @@
 - B12 deficiency | Neuropathy and cord signs, high methylmalonic acid and homocysteine, hypersegmented neutrophils.
 - Folate deficiency | Same blood picture but no neuropathy, normal methylmalonic acid.
 - Alcohol or liver disease | MCV rarely over 110, target cells, no hypersegmentation.
-- Hypothyroidism | High TSH.
+- Hypothyroidism | High TSH; macrocytosis is mild and corrects with levothyroxine.
 - Drugs and myelodysplasia | Methotrexate, hydroxyurea, zidovudine; MDS in older adults with cytopenias.
 = High MCV with low B12 (or normal B12 but high methylmalonic acid), megaloblastic changes and an antibody to intrinsic factor in pernicious anemia.
 * Never give folate alone to someone with B12 deficiency: it can worsen the neurological damage.
@@ -109,7 +109,7 @@
 - Sepsis or DIC | Low platelets with other signs.
 - Dilution or consumption after surgery | Platelets fall in the first 2 days, then recover.
 - Drug-induced thrombocytopenia | Other drugs (vancomycin, piperacillin).
-- Pseudothrombocytopenia | Clumping.
+- Pseudothrombocytopenia | Platelet clumps on the smear in an EDTA tube; a citrate tube count is normal.
 = 4Ts score (fall over 50%, day 5 to 10, new thrombosis, no other cause) with positive PF4 antibody and a functional test (serotonin release assay).
 * Stop all heparin, including flushes; start argatroban or bivalirudin; do not give warfarin until platelets recover.
 
@@ -137,7 +137,7 @@
 - Febrile non-hemolytic reaction | Fever only, negative DAT, common with platelets.
 - Transfusion-transmitted sepsis | High fever and shock; culture the bag.
 - Anaphylaxis | Wheeze and hypotension without fever.
-- TRALI and TACO | Hypoxia within 6 hours.
+- TRALI and TACO | New hypoxia within 6 hours of a unit; TRALI has fever and low BP, TACO has high BP and overload.
 = Stop the transfusion, check the patient and the unit, send DAT, hemolysis labs and cultures.
 
 ## leukemia | Acute or chronic leukemia
@@ -153,8 +153,8 @@
 @ blood: fneut
 @ digestive: typhlitis
 - Drug fever | Fever with a new drug.
-- Tumor fever | Lymphoma.
-- Transfusion reaction | Timing with products.
+- Tumor fever | Lymphoma or leukemia itself can cause fever, but never assume it while neutropenic.
+- Transfusion reaction | Fever starts during or soon after a blood product and settles when it stops.
 - Typhlitis | Right lower quadrant pain, thick cecum on CT.
 = Temperature 38.3 °C once or 38.0 sustained with neutrophils under 500/µL; start broad antibiotics within the hour without waiting for a source.
 
@@ -162,9 +162,9 @@
 @ blood: addison
 @ endocrine: acrisis adrhem waterhouse periop addslow
 - Septic shock | No hyperkalemia, normal cortisol; but sepsis can cause adrenal crisis.
-- Hypovolemic shock | Responds to fluid.
+- Hypovolemic shock | BP comes back with fluid alone; sodium and potassium normal.
 - SIADH | Normal volume, normal potassium.
-- Hypothyroidism | Slow onset.
+- Hypothyroidism | Slow, cold and puffy over weeks with a very high TSH; does not cause high potassium.
 = Low cortisol (under 5 µg/dL in a sick patient) with high ACTH in primary disease, with low sodium, high potassium and hypotension unresponsive to fluid.
 * Give 100 mg IV hydrocortisone at once; do not wait for the result.
 
@@ -191,8 +191,8 @@
 @ blood: hhs
 @ endocrine: hhs
 - DKA | Ketones high, pH under 7.3.
-- Mixed DKA and HHS | Both, common.
-- Sepsis or stroke causing hyperglycemia | Find the trigger.
+- Mixed DKA and HHS | Glucose over 600 mg/dL with ketoacidosis too; about a third of crises are mixed.
+- Sepsis or stroke causing hyperglycemia | Sepsis, MI or stroke can raise glucose and start the crisis: look for the trigger every time.
 = Glucose over 600 mg/dL, osmolality over 320 mOsm/kg, pH over 7.3 and bicarbonate over 15 with little ketosis, in an older dehydrated patient.
 
 ## dka | Diabetic ketoacidosis
@@ -201,7 +201,7 @@
 - Euglycemic DKA | SGLT2 inhibitors, pregnancy; glucose under 250 mg/dL.
 - Lactic acidosis | Lactate high.
 - HHS | Very high glucose without much ketosis.
-- Toxic alcohol | Osmolar gap.
+- Toxic alcohol | Osmolar gap over 10 early, calcium oxalate crystals or visual loss; normal ketones.
 = Glucose over 250 mg/dL (or known diabetes), beta-hydroxybutyrate 3 mmol/L or more and pH under 7.3 or bicarbonate under 18 (2024 ADA/EASD consensus).
 
 ## hypo | Hypoglycemia
@@ -211,7 +211,7 @@
 - Sulfonylurea | High insulin and C-peptide, positive sulfonylurea screen.
 - Insulinoma | High insulin and C-peptide, negative screen, during a 72-hour fast.
 - Adrenal insufficiency or liver failure | Low cortisol, high INR.
-- Post-bariatric hypoglycemia | After meals.
+- Post-bariatric hypoglycemia | Symptoms 1 to 3 hours after meals after gastric bypass (late dumping); fasting glucose normal.
 = Whipple triad (symptoms, glucose under 55 mg/dL, relief with glucose) with insulin, C-peptide, proinsulin and drug screen drawn during the event.
 
 ## thyroid-storm | Thyroid storm
@@ -226,10 +226,10 @@
 ## myxedema | Myxedema coma
 @ blood: myxoedema
 @ endocrine: myx
-- Hypothermia from exposure | Normal TSH.
-- Sepsis | Source.
+- Hypothermia from exposure | Cold exposure explains the temperature; TSH and free T4 normal.
+- Sepsis | Hypothermia with a source of infection (urine, chest); thyroid tests normal or sick euthyroid pattern.
 - Adrenal insufficiency | Often coexists; give hydrocortisone first.
-- Sedative overdose | Drugs.
+- Sedative overdose | Sedatives explain the coma; toxicology positive and thyroid tests normal.
 = Very high TSH with low T4, hypothermia, bradycardia, low sodium and decreased level of consciousness.
 
 ## mixed-gas | Acid-base interpretation
@@ -242,9 +242,9 @@
 ## troponin | Troponin interpretation
 @ blood: ami_trop
 - Type 1 MI | Rise and fall with ischemic symptoms and ECG change.
-- Type 2 MI | Supply-demand.
+- Type 2 MI | Troponin rise during anemia, tachycardia, sepsis or hypotension without plaque rupture.
 - Chronic myocardial injury | Stable high level in CKD or heart failure.
-- Myocarditis, PE, sepsis | Non-ischemic injury.
+- Myocarditis, PE, sepsis | Myocardial injury without ischemia: viral illness, RV strain or septic cardiomyopathy.
 = A rising or falling pattern with symptoms or ECG change separates MI from chronic injury.
 
 ## infection-lab | Infection found on blood tests
@@ -272,7 +272,7 @@
 @ vascular: rp
 - GI bleed | Melena, BUN rising.
 - Pseudoaneurysm | Pulsatile groin mass.
-- Hemodilution | No source, stable.
+- Hemodilution | Hemoglobin falls after large volumes of fluid, then stabilizes; no pain and no hematoma on CT.
 = Falling hemoglobin with flank or back pain and hypotension after femoral access, confirmed on CT.
 
 ## bone-lab | Bone and mineral labs
@@ -288,11 +288,11 @@
 
 ## heatstroke | Heat stroke
 @ blood: heatstroke
-- Sepsis | Fever with source.
+- Sepsis | Fever with an infection source; usually not over 41 °C and no exertional or heat history.
 - Neuroleptic malignant syndrome | Antipsychotic, rigidity.
-- Serotonin syndrome | Clonus.
-- Thyroid storm | Thyroid tests.
-- Sympathomimetic toxicity | Drug use.
+- Serotonin syndrome | Hours after serotonergic drugs with clonus, hyperreflexia and diarrhea.
+- Thyroid storm | Suppressed TSH with high free T4, goiter, AF.
+- Sympathomimetic toxicity | Cocaine, amphetamines or MDMA with dilated pupils and agitation.
 = Core temperature over 40 °C with CNS dysfunction after exertion or heat exposure; cool fast.
 
 ## myeloprolif | Myeloproliferative neoplasm and marrow failure

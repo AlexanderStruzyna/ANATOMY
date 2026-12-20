@@ -88,14 +88,14 @@
 - Syndesmosis sprain | Squeeze test positive.
 - Maisonneuve fracture | Proximal fibula fracture with ankle injury: palpate the fibular head.
 - Fifth metatarsal fracture | Lateral foot tenderness.
-- Lateral talar process fracture | Snowboarder.
+- Lateral talar process fracture | Snowboarder with lateral ankle pain; easily missed on X-ray, CT shows it.
 = Ottawa rules and X-ray; Weber classification by level of the fibular fracture to the syndesmosis.
 
 ## foot-frac | Foot fractures
 @ musculoskeletal: calcaneus talus-neck lisfranc jones fifth-mt-avulsion metatarsal-stress
 - Lisfranc injury | Plantar bruising, gap between first and second metatarsal; easily missed.
 - Jones fracture | Metaphyseal-diaphyseal, poor healing.
-- Fifth metatarsal avulsion | Base, heals well.
+- Fifth metatarsal avulsion | Fracture at the very base (tuberosity) from the peroneus brevis pull; heals well in a boot.
 - Calcaneus fracture | Fall from height: check the spine.
 - Talus neck fracture | Avascular necrosis risk.
 - Stress fracture | Gradual pain, MRI.

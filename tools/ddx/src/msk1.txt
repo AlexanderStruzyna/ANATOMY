@@ -38,7 +38,7 @@
 
 ## humerus | Proximal humerus, humeral shaft and distal humerus fractures
 @ musculoskeletal: proximal-humerus humeral-shaft distal-humerus-elderly
-- Shoulder dislocation | Empty glenoid.
+- Shoulder dislocation | Empty glenoid with the head out of joint on the Y view.
 - Pathological fracture | Minimal trauma, lytic lesion: myeloma or metastasis.
 - Radial nerve palsy | Wrist drop with shaft fractures (spiral groove); most recover.
 - Elbow dislocation | Joint alignment lost but bones intact.
@@ -55,14 +55,14 @@
 ## nursemaid | Nursemaid elbow (radial head subluxation)
 @ musculoskeletal: nursemaid
 - Supracondylar fracture | Swelling, bruising, fall rather than a pull; X-ray.
-- Clavicle fracture | Tender clavicle.
+- Clavicle fracture | Tenderness and swelling over the clavicle after a fall.
 - !Nonaccidental injury | Story does not fit the injury, other bruises.
 - Septic arthritis | Fever, swollen hot joint.
 = Toddler pulled by the hand, holds the arm still and pronated with no swelling; reduction by hyperpronation or supination-flexion brings back use within minutes.
 
 ## elbow-frac | Radial head and olecranon fractures
 @ musculoskeletal: radial-head olecranon
-- Elbow dislocation | Gross deformity.
+- Elbow dislocation | Gross deformity with the olecranon displaced behind.
 - Olecranon bursitis | Swelling without bony tenderness or loss of extension.
 - Triceps rupture | Gap above the olecranon, flake avulsion.
 - Essex-Lopresti injury | Radial head fracture with wrist pain: interosseous membrane and DRUJ injured.
@@ -102,7 +102,7 @@
 - Perilunate dislocation | Lunate tipped (spilled teacup); acute carpal tunnel risk.
 - TFCC tear | Ulnar-sided pain with rotation, fovea sign.
 - Kienböck disease | Lunate sclerosis and collapse, ulnar negative variance.
-- Ganglion | Visible lump.
+- Ganglion | Smooth, round, transilluminating lump on the back of the wrist.
 = X-ray views and MRI; perilunate dislocations need urgent reduction.
 
 ## hand-frac | Hand fractures and ligament injuries
@@ -112,7 +112,7 @@
 - Skier thumb | UCL tear at the thumb MCP; a Stener lesion needs surgery.
 - Mallet finger | Cannot extend the fingertip; splint in extension for 6 weeks.
 - Jersey finger | Cannot flex the fingertip (FDP avulsion, ring finger); needs repair within days.
-- PIP dislocation | Volar plate injury.
+- PIP dislocation | Visible deformity at the middle finger joint after a jammed finger; check the volar plate.
 = Targeted exam of each tendon and ligament with X-ray.
 
 ## fight-bite | Fight bite and hand infection
@@ -153,7 +153,7 @@
 ## scapula | Scapula fracture and sternoclavicular dislocation
 @ musculoskeletal: scapula-body sc-dislocation
 - !Associated chest injuries | Scapula fractures mean high energy: rib fractures, pneumothorax, pulmonary contusion, aortic injury.
-- Rib fracture | Tender rib.
+- Rib fracture | Tender rib on palpation with pain on breathing.
 - Posterior SC dislocation | Airway or vessel compression; CT.
 = CT showing the fracture and the associated injuries.
 
@@ -169,7 +169,7 @@
 ## hand-chronic | Chronic hand conditions
 @ musculoskeletal: dupuytren ganglion ra-hand psoriatic-dactylitis
 - Dupuytren contracture | Palmar cords, painless.
-- Ganglion | Transilluminates.
+- Ganglion | Smooth lump that transilluminates and fluctuates in size.
 - Rheumatoid arthritis | Symmetric MCP and PIP swelling, ulnar deviation, positive anti-CCP.
 - Psoriatic arthritis | Dactylitis, DIP joints, nail pitting.
 - Osteoarthritis | Heberden and Bouchard nodes.

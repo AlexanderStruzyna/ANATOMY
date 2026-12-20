@@ -8,7 +8,7 @@
 - !Ruptured or leaking aneurysm | Pain with hypotension, retroperitoneal blood on CT.
 - Renal colic | Hematuria and a stone; in anyone over 60 with a first "kidney stone", scan the aorta.
 - Diverticulitis or pancreatitis | Fever, raised lipase or colonic changes on CT.
-- Musculoskeletal back pain | Normal aorta.
+- Musculoskeletal back pain | Pain with movement and a normal-sized aorta on ultrasound.
 - Aortic dissection | Intimal flap on CTA.
 = Ultrasound or CT showing an aortic diameter of 3 cm or more; repair is advised at 5.5 cm in men (5.0 in women), growth over 1 cm a year or symptoms. Endoleak is a growing sac after EVAR with contrast outside the graft.
 
@@ -16,7 +16,7 @@
 @ vascular: raaa
 - Renal colic | Normal BP, hematuria, stone on CT.
 - !Myocardial infarction | ECG changes; hypotension from pump failure.
-- Perforated viscus | Free air.
+- Perforated viscus | Free air under the diaphragm.
 - Acute mesenteric ischemia | Pain out of proportion, lactate.
 = Triad of abdominal or back pain, pulsatile mass and hypotension, with bedside ultrasound showing an aneurysm; unstable patients go straight to theater with permissive hypotension (SBP about 70 to 90).
 
@@ -24,7 +24,7 @@
 @ vascular: transect
 - Mediastinal venous bleeding | Wide mediastinum without aortic wall injury on CTA.
 - Sternal or spine fracture hematoma | Bony injury explains the hematoma.
-- Aortic dissection | No trauma, spontaneous.
+- Aortic dissection | No trauma, spontaneous with hypertension.
 = CT angiogram showing an intimal flap, pseudoaneurysm or contour abnormality at the isthmus after rapid deceleration.
 
 ## coarct | Coarctation of the aorta
@@ -33,7 +33,7 @@
 - Essential hypertension | Equal arm and leg BPs, normal femoral pulses.
 - Renal artery stenosis | Abdominal bruit, kidney asymmetry.
 - Takayasu arteritis | Young woman with weak arm pulses, high ESR.
-- Primary aldosteronism | Low potassium.
+- Primary aldosteronism | Low potassium with a high aldosterone to renin ratio, normal femoral pulses.
 = Arm hypertension with weak, delayed femoral pulses (radio-femoral delay), rib notching on chest film and a narrowing beyond the left subclavian on CT or MRI.
 
 ## pad | Peripheral artery disease and chronic limb ischemia
@@ -59,7 +59,7 @@
 @ vascular: bluetoe
 @ renal: cholemb
 - Vasculitis | Raised inflammatory markers, other organs.
-- Frostbite | Cold exposure.
+- Frostbite | Cold exposure with the injury pattern on exposed areas.
 - Endocarditis | Fever, murmur, positive cultures.
 - Pressor-induced ischemia | High vasopressor dose, symmetric.
 = Painful blue toes with good pedal pulses after an angiogram, surgery or starting anticoagulation, with livedo, eosinophilia, low complement and cholesterol clefts on biopsy.
@@ -68,8 +68,8 @@
 @ vascular: pressor extrav
 - Embolic ischemia | One limb, AF.
 - DIC with purpura fulminans | Low platelets and fibrinogen, sepsis.
-- Frostbite | Exposure.
-- Cellulitis | Fever, no infusion.
+- Frostbite | Cold exposure history.
+- Cellulitis | Fever, spreading redness and no vasopressor infusion.
 = Symmetric cool, mottled fingers and toes on high-dose vasopressors, or blanched painful tissue around a peripheral norepinephrine line; give phentolamine into the area for extravasation.
 
 ## radocc | Radial artery occlusion or hand ischemia after a line
@@ -86,13 +86,13 @@
 - Migraine or tension headache | Normal ESR and CRP.
 - Trigeminal neuralgia | Shock-like facial pain.
 - Non-arteritic ischemic optic neuropathy | Younger, normal ESR.
-- Takayasu arteritis | Under 40.
+- Takayasu arteritis | Under 40 with absent arm pulses and arm BP difference.
 = Over 50 with new headache, scalp tenderness, jaw claudication or visual loss, ESR and CRP high, and temporal artery biopsy or ultrasound halo sign.
 * Start high-dose steroids on suspicion; do not wait for the biopsy.
 
 ## steal | Subclavian steal and arm artery stenosis
 @ vascular: steal tosa takayasu
-- Vertebrobasilar TIA | Not linked to arm use.
+- Vertebrobasilar TIA | Episodes not linked to using the arm.
 - Cervical radiculopathy | Arm pain with dermatomal signs.
 - Arterial thoracic outlet | Young, cervical rib, symptoms with arm elevation.
 - Takayasu arteritis | Young woman, high ESR, several arteries.
@@ -102,10 +102,10 @@
 @ vascular: ami nomi mvt smad
 @ digestive: ami nomi
 - Pancreatitis | High lipase, edematous pancreas.
-- Perforated viscus | Free air.
+- Perforated viscus | Free air under the diaphragm.
 - Bowel obstruction | Distension, transition point.
 - Ruptured AAA | Aneurysm on ultrasound.
-- Biliary colic or cholecystitis | Right upper quadrant.
+- Biliary colic or cholecystitis | Right upper quadrant pain with gallstones on ultrasound.
 = Pain out of proportion to exam with high lactate (late), and CT angiography showing SMA embolus or thrombosis, mesenteric venous thrombosis, or diffuse spasm (NOMI, in low-output states on vasopressors).
 
 ## cmi | Chronic mesenteric ischemia and median arcuate ligament syndrome
@@ -113,7 +113,7 @@
 @ digestive: smas
 - Peptic ulcer disease | Pain with meals that improves with PPI.
 - Gastric or pancreatic cancer | Weight loss with a mass.
-- Gallstones | Biliary colic.
+- Gallstones | Biliary colic after fatty meals with gallstones on ultrasound.
 - SMA syndrome | Vomiting after big weight loss; duodenum squeezed between aorta and SMA.
 = Postprandial pain, food fear and weight loss with stenosis of two or more mesenteric arteries on CTA (or a celiac artery compressed in expiration in MALS).
 
@@ -121,8 +121,8 @@
 @ vascular: ischcol
 @ digestive: ischcol
 - Infectious colitis | Stool cultures, C. difficile toxin.
-- Inflammatory bowel disease | Younger, chronic.
-- Diverticular bleed | Painless.
+- Inflammatory bowel disease | Younger with chronic bloody diarrhea and continuous inflammation.
+- Diverticular bleed | Painless large-volume bleeding.
 - Acute mesenteric ischemia | Small bowel, pain out of proportion.
 = Crampy left-sided pain and bloody diarrhea in an older patient with thickening at the watershed (splenic flexure, rectosigmoid) and colonoscopy showing ischemia.
 
@@ -140,8 +140,8 @@
 @ digestive: var
 - Peptic ulcer bleed | Epigastric pain, NSAIDs.
 - Mallory-Weiss tear | After retching.
-- Portal hypertensive gastropathy | Slow ooze.
-- Aortoenteric fistula | Previous aortic graft.
+- Portal hypertensive gastropathy | Slow ooze from mosaic gastric mucosa rather than a spurting varix.
+- Aortoenteric fistula | Previous aortic graft and a small herald bleed.
 = Endoscopy showing varices with stigmata; in cirrhosis give ceftriaxone, octreotide and banding within 12 hours, transfuse to hemoglobin 7 g/dL.
 
 ## dvt | Deep vein thrombosis
@@ -157,7 +157,7 @@
 @ vascular: phleg
 - Acute arterial ischemia | Pale cold limb without massive swelling.
 - Compartment syndrome | Can be caused by phlegmasia.
-- Cellulitis | Red, not blue.
+- Cellulitis | Red, not blue, with fever and no venous clot.
 = Massive iliofemoral DVT with a blue, very swollen, painful leg that can progress to venous gangrene; needs thrombectomy or catheter-directed lysis.
 
 ## svc | Superior vena cava syndrome
@@ -181,16 +181,16 @@
 @ heart: flash
 - Hypertensive urgency | High BP without acute organ damage; lower slowly over days.
 - Pain or anxiety | BP falls with analgesia.
-- !Aortic dissection | Pulses unequal.
+- !Aortic dissection | Pulses or BP unequal between arms, tearing pain.
 - Stroke or ICH | Focal signs; BP targets differ.
-- Pheochromocytoma or cocaine | Spells or drug use.
+- Pheochromocytoma or cocaine | Paroxysmal spells or recent drug use.
 = BP over 180/120 with acute organ damage (encephalopathy, pulmonary edema, MI, AKI, retinal hemorrhages); lower MAP by no more than 25% in the first hour, except dissection (fast) and ischemic stroke (permissive).
 
 ## pseudo | Femoral pseudoaneurysm and AV fistula
 @ vascular: pseudo avfem pwidfem
 - Hematoma | Not pulsatile, no flow on Doppler.
 - Lymph node or abscess | No flow, fever.
-- AV fistula | Continuous bruit.
+- AV fistula | Continuous bruit over the groin.
 = Duplex showing flow into a sac with "to and fro" signal; infected in people who inject drugs.
 
 ## carotid-cann | Carotid artery cannulation during a jugular line
@@ -206,13 +206,13 @@
 - Primary Raynaud | Young, symmetric, no ulcers, normal capillaroscopy.
 - Secondary Raynaud | Systemic sclerosis: dilated capillaries, ulcers, antibodies.
 - Frostbite | Cold injury history.
-- Embolism | One digit, sudden.
+- Embolism | One digit, sudden, with an embolic source.
 = Color change white, blue, red on cold with capillaroscopy and antibody tests; frostbite is clinical after cold exposure.
 
 ## saa | Ruptured splenic artery aneurysm
 @ vascular: saa
 - Placental abruption | Uterine pain, tenderness and fetal distress without free fluid.
-- Ruptured ectopic pregnancy | First trimester.
+- Ruptured ectopic pregnancy | First trimester with a positive hCG.
 - Uterine rupture | Previous cesarean, labor.
 - Splenic rupture from trauma or mononucleosis | History of trauma or infection.
 = Sudden left upper abdominal pain and collapse in late pregnancy with free fluid and an aneurysm on ultrasound or CT; often a "double rupture" (first into the lesser sac, then free).
@@ -220,16 +220,16 @@
 ## nutcracker | Nutcracker syndrome and pelvic congestion
 @ vascular: nutcracker
 @ reproductive: pelvcong
-- Kidney stone | Hematuria with a stone.
+- Kidney stone | Hematuria with a stone on CT.
 - IgA nephropathy | Hematuria with proteinuria.
-- Endometriosis | Cyclic pain.
+- Endometriosis | Cyclic pain with periods.
 = Left renal vein compressed between the aorta and SMA on Doppler or CT, with flank pain, hematuria or a left varicocele.
 
 ## lemierre | Lemierre syndrome and septic thrombophlebitis
 @ vascular: lemierre thrphleb
 - Pharyngitis alone | No neck vein clot.
 - Peritonsillar abscess | Uvular shift.
-- Pneumonia | No neck findings.
+- Pneumonia | No neck findings, no jugular clot.
 = Sore throat followed by neck pain and septic lung emboli with internal jugular vein thrombosis on CT and Fusobacterium in blood cultures.
 
 ## cerebrovasc-trauma | Blunt cerebrovascular injury and carotid-cavernous fistula
@@ -243,16 +243,16 @@
 @ vascular: gdableed
 @ digestive: pud sucicu warf
 @ blood: ugib
-- Varices | Cirrhosis signs.
-- Mallory-Weiss tear | Retching first.
+- Varices | Cirrhosis signs and varices on endoscopy.
+- Mallory-Weiss tear | Retching before the bleed, tear at the junction.
 - Dieulafoy lesion | Large vessel without ulcer.
-- Aortoenteric fistula | Graft history.
+- Aortoenteric fistula | Previous aortic graft.
 = Endoscopy showing the ulcer with a visible vessel; Rockall and Glasgow-Blatchford scores guide care; PPI and endoscopic therapy, then embolization.
 
 ## svt-leg | Superficial vein thrombosis and chronic venous disease
 @ vascular: svt cvi
 - DVT | Deep vein involved on ultrasound.
-- Cellulitis | Diffuse redness.
+- Cellulitis | Diffuse redness rather than a cord.
 - Arterial ulcer | Painful, on the toes, poor pulses.
 = Duplex ultrasound; superficial clots within 3 cm of the saphenofemoral junction are treated like DVT.
 
@@ -260,8 +260,8 @@
 @ vascular: ovt
 @ reproductive: ovvt
 - Endometritis | Fever with uterine tenderness, responds to antibiotics.
-- Appendicitis | Right lower quadrant.
-- Pyelonephritis | Urine.
+- Appendicitis | Right lower quadrant tenderness with an abnormal appendix on imaging.
+- Pyelonephritis | Pyuria, flank pain and positive urine culture.
 = CT showing a clotted ovarian vein (usually right) with fever after delivery not responding to antibiotics.
 
 ## iabp | Intra-aortic balloon pump complications
@@ -321,7 +321,7 @@
 ## splinf | Splenic infarct
 @ vascular: splinf
 - Splenic rupture or abscess | Free fluid or a gas-containing collection.
-- Pancreatitis | High lipase.
+- Pancreatitis | High lipase with epigastric pain.
 - Left lower lobe pneumonia | Infiltrate and fever.
 - Left kidney stone or infarct | Hematuria, kidney findings.
 - Gastritis or ulcer | Epigastric, meal related.

@@ -154,7 +154,7 @@
 @ heart: rupture
 - Massive PE | Dilated RV without effusion.
 - Tension pneumothorax | Absent breath sounds.
-- Pump failure | No effusion on echo.
+- Pump failure | Normal or small LV without effusion; low output from a failing muscle rather than a hole.
 = Sudden PEA or tamponade 3 to 5 days after a transmural MI with echo showing a pericardial effusion with clot.
 
 ## pericarditis | Acute pericarditis
@@ -204,7 +204,8 @@
 @ heart: tdp lqt hypoca
 - Polymorphic VT from ischemia | Normal QT on the baseline ECG; treat ischemia.
 - VF | Disorganized without the twisting pattern.
-- Artifact | Movement or tremor.
+- Artifact | Movement or tremor on the monitor while the patient has a pulse and is talking.
+- Pre-excited atrial fibrillation (WPW) | Irregular, very fast wide complexes that vary in width without twisting; delta wave on the baseline ECG.
 = Polymorphic VT twisting around the baseline in a patient with a long QTc (often over 500 ms) from drugs, low potassium, low magnesium, low calcium or a congenital channelopathy.
 * Unstable or pulseless torsades needs unsynchronized defibrillation first; IV magnesium 2 g is the add-on and prevents recurrence. Pacing or isoproterenol shortens the QT.
 
@@ -359,7 +360,7 @@
 @ heart: aivr
 - Ventricular tachycardia | Rate over 120 and unstable.
 - Complete heart block with ventricular escape | Escape rate under 40, P waves march through.
-- Junctional rhythm | Narrow QRS.
+- Junctional rhythm | Narrow QRS at 40 to 60 with absent or retrograde P waves.
 = Wide QRS rhythm at 50 to 120 just faster than the sinus rate, appearing soon after reperfusion, usually benign and self-limiting; no antiarrhythmics.
 
 ## brugada | Brugada syndrome
@@ -376,7 +377,7 @@
 - Restrictive cardiomyopathy (amyloid) | Thick ventricles, raised BNP, no respiratory variation; ventricular interdependence on catheter points to constriction.
 - Tamponade | Large effusion with chamber collapse.
 - Cirrhosis | Ascites and edema, but normal JVP.
-- Right heart failure | Pulmonary hypertension.
+- Right heart failure | Pulmonary hypertension with a dilated RV and normal pericardium.
 = Raised JVP with Kussmaul sign, pericardial knock, thick or calcified pericardium on CT or MRI and ventricular interdependence on catheter.
 
 ## amyloid | Cardiac amyloidosis
@@ -423,7 +424,7 @@
 @ heart: asd
 - Patent foramen ovale | Flap, not a defect; no RV volume overload.
 - Pulmonary hypertension from other causes | No shunt.
-- VSD | Holosystolic murmur.
+- VSD | Holosystolic murmur at the left sternal edge; shunt at ventricular level on echo.
 = Fixed split second sound, RV volume overload and shunt on bubble echo; paradoxical embolism needs a venous clot plus a right-to-left shunt.
 
 ## scad | Spontaneous coronary artery dissection
@@ -515,7 +516,7 @@
 @ reproductive: arrest
 - Amniotic fluid embolism | Sudden collapse during labor with DIC.
 - Massive hemorrhage | Abruption, previa or uterine rupture.
-- PE | Risk high in pregnancy.
+- PE | Risk is 4 to 5 times higher in pregnancy; RV dilation on echo during the arrest.
 - Magnesium toxicity | On a magnesium infusion; give calcium.
 - Peripartum cardiomyopathy or aortic dissection | Late pregnancy cardiac causes.
 = Arrest in pregnancy: left uterine displacement, airway early, IV access above the diaphragm, and resuscitative cesarean delivery if no return of circulation by 4 to 5 minutes with fundus at or above the umbilicus.

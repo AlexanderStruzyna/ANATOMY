@@ -17,7 +17,7 @@
 @ endocrine: pheocrisis men2 zuck cbt
 @ heart: pheo
 - Panic attacks | Same spells but normal metanephrines.
-- Thyrotoxicosis | Suppressed TSH.
+- Thyrotoxicosis | Suppressed TSH with high free T4; tremor and weight loss without paroxysmal hypertension.
 - Stimulant use | Cocaine, amphetamines, decongestants.
 - Clonidine or beta blocker withdrawal | Rebound hypertension after stopping.
 - Carcinoid syndrome | Flushing with diarrhea, high 5-HIAA.
@@ -31,7 +31,7 @@
 - Laryngeal edema | Stridor without neck swelling.
 - Bilateral recurrent laryngeal nerve palsy | Stridor with a weak voice right after extubation, no swelling.
 - Hypocalcemia with laryngospasm | Tingling, Chvostek sign, low calcium.
-- Anaphylaxis | Rash, wheeze.
+- Anaphylaxis | Rash, wheeze and hypotension after a drug, without neck swelling.
 = Expanding neck swelling with stridor or breathing difficulty hours after surgery: open the wound at the bedside (SCOOP: skin exposure, cut sutures, open skin, open muscles, pack) and secure the airway.
 
 ## pit-apoplexy | Pituitary apoplexy
@@ -48,8 +48,8 @@
 @ reproductive: sheehan
 - Primary adrenal insufficiency | High ACTH and skin pigmentation, high potassium (mineralocorticoid lost).
 - Primary hypothyroidism | High TSH; in pituitary failure TSH is low or normal with low T4.
-- Depression or chronic fatigue | Normal hormones.
-- Isolated deficiencies | Only one axis affected.
+- Depression or chronic fatigue | Fatigue with normal morning cortisol, TSH, free T4 and sex hormones.
+- Isolated deficiencies | Only one hormone axis low (for example central hypothyroidism alone); test all axes.
 = Low target hormones with inappropriately low or normal pituitary hormones, and MRI of the pituitary (empty sella after Sheehan, swollen gland in hypophysitis).
 * Replace cortisol before thyroid hormone, or adrenal crisis can be triggered.
 
@@ -153,17 +153,17 @@
 @ endocrine: prolactinoma
 @ reproductive: prolactinoma drugprl
 - Drugs | Antipsychotics, metoclopramide.
-- Pregnancy | Pregnancy test.
-- Hypothyroidism | High TSH.
+- Pregnancy | Prolactin rises normally in pregnancy; check hCG in every woman with high prolactin.
+- Hypothyroidism | High TSH: TRH from primary hypothyroidism also releases prolactin.
 - Stalk compression by a nonfunctioning mass | Prolactin usually under 100 ng/mL.
-- Macroprolactin | Inactive big prolactin.
+- Macroprolactin | Large inactive prolactin-antibody complex; PEG precipitation shows normal free prolactin.
 = High prolactin with a pituitary adenoma on MRI after drugs, pregnancy and hypothyroidism are excluded.
 
 ## acro | Acromegaly
 @ endocrine: acro
-- Familial large features | Normal IGF-1.
+- Familial large features | Large features that run in the family with a normal IGF-1.
 - Hypothyroidism | Coarse features, high TSH.
-- Pachydermoperiostosis | Normal growth hormone.
+- Pachydermoperiostosis | Clubbing and thick skin from a genetic disorder with normal IGF-1 and growth hormone.
 = High IGF-1 with failure of growth hormone to suppress under 1 ng/mL after oral glucose, and a pituitary adenoma on MRI.
 
 ## phpt | Primary hyperparathyroidism
@@ -207,7 +207,7 @@
 @ reproductive: menopause
 - Hyperthyroidism | Hot flashes with low TSH.
 - Pregnancy | Missed periods with positive hCG.
-- Premature ovarian insufficiency | Under 40.
+- Premature ovarian insufficiency | Loss of periods before 40 with high FSH twice; needs hormone replacement for bones and heart.
 - Carcinoid or pheochromocytoma | Flushing with other features.
 = Twelve months without periods over 45; FSH not needed when the history is typical.
 
@@ -216,8 +216,8 @@
 @ digestive: carcinoid
 - Anaphylaxis | Urticaria, wheeze, allergen.
 - Pheochromocytoma | Hypertension rather than flushing with hypotension.
-- Mastocytosis | High tryptase.
-- Medullary thyroid cancer | Calcitonin.
+- Mastocytosis | Flushing with itchy skin lesions (urticaria pigmentosa) and high tryptase.
+- Medullary thyroid cancer | Flushing and diarrhea with a thyroid nodule and high calcitonin.
 = Flushing, diarrhea and wheeze with high 24-hour urine 5-HIAA and liver metastases; crisis under anesthesia treated with octreotide.
 
 ## thymomg | Myasthenic crisis
@@ -227,7 +227,7 @@
 - Guillain-Barré | Areflexia, sensory symptoms, ascending.
 - Lambert-Eaton | Improves with repeated effort, autonomic symptoms, absent reflexes.
 - Botulism | Descending, dilated pupils.
-- Brainstem stroke | Sudden, other signs.
+- Brainstem stroke | Sudden onset with long tract or other cranial nerve signs; MRI diffusion restriction.
 = Fatigable ptosis, diplopia and bulbar or breathing weakness with positive AChR (or MuSK) antibodies and decrement on repetitive nerve stimulation.
 * Watch vital capacity (under 20 mL/kg) and negative inspiratory force (weaker than -30 cm H2O); oxygen saturation falls late.
 
@@ -235,16 +235,16 @@
 @ endocrine: germinoma cranio2
 - Pineal cyst | Benign, small, no hydrocephalus.
 - Craniopharyngioma | Calcified cystic sellar mass in a child.
-- Pinealoblastoma or glioma | Different markers.
-- Hydrocephalus from aqueduct stenosis | No mass.
+- Pinealoblastoma or glioma | Pineal mass with normal hCG and AFP; biopsy needed.
+- Hydrocephalus from aqueduct stenosis | Enlarged lateral and third ventricles with a small fourth ventricle and no mass on MRI.
 = MRI mass with CSF and blood beta-hCG and AFP markers; Parinaud syndrome (upgaze palsy, convergence-retraction nystagmus, light-near dissociation).
 
 ## icu-glucose | Glucose problems in the ICU and cerebral edema in DKA
 @ endocrine: dkaoedema
-- Hypoglycemia from insulin | Glucose low.
+- Hypoglycemia from insulin | Glucose under 70 mg/dL from too much insulin; check before blaming the brain.
 - Hyponatremia | Sodium falling while glucose falls.
-- Cerebral venous thrombosis | Dehydration.
-- Intracranial bleed | CT.
+- Cerebral venous thrombosis | Headache with seizures in a dehydrated patient; MR venogram shows a clot.
+- Intracranial bleed | Rare in DKA but possible; CT after treatment has started for cerebral edema.
 = Headache, slowing heart rate, rising BP or falling consciousness during DKA treatment in a child or young adult; give mannitol or hypertonic saline before the CT.
 
 ## fh | Familial hypercholesterolemia

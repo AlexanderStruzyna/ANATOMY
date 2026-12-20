@@ -64,7 +64,7 @@
 @ nervous-system: zoster zostV1 dtrad x4_tdiab
 - !Cardiac or abdominal pain | Pre-eruptive thoracic zoster mimics MI, cholecystitis or renal colic.
 - Diabetic truncal radiculopathy | Band-like pain with weight loss and diabetes, no rash.
-- Contact dermatitis | Not dermatomal.
+- Contact dermatitis | Itchy rash in the shape of the contact, not a dermatome, no pain beforehand.
 - Herpes simplex | Recurrent at the same site.
 = Painful vesicular rash in one dermatome, confirmed by PCR of vesicle fluid.
 * V1 zoster with a lesion on the tip of the nose (Hutchinson sign) means eye involvement: urgent ophthalmology.
@@ -94,8 +94,8 @@
 @ nervous-system: syrinx
 - Central cord syndrome | Acute after trauma rather than gradual.
 - Cervical myelopathy | Spondylosis on MRI, no cavity.
-- Intramedullary tumor | Enhancing mass.
-- ALS | No sensory loss.
+- Intramedullary tumor | Enhancing intramedullary mass on MRI, not just fluid.
+- ALS | Wasting and weakness without any sensory loss, with fasciculations.
 = Cape-like loss of pain and temperature with preserved touch, hand wasting and a fluid cavity in the cord on MRI (often with a Chiari malformation).
 
 ## myelopathy-metab | Metabolic or infectious myelopathy
@@ -128,7 +128,7 @@
 
 ## tm | Transverse myelitis and inflammatory myelopathy
 @ nervous-system: tm nmosd
-- Cord compression | MRI shows compression.
+- Cord compression | MRI shows a disc, tumor or abscess compressing the cord.
 - Spinal cord infarction | Sudden, anterior cord pattern.
 - Guillain-Barré | No sensory level, areflexia.
 - Neuromyelitis optica | Lesion over 3 segments, AQP4 antibody.
@@ -140,7 +140,7 @@
 - Simple sciatica | No saddle numbness or bladder change.
 - Urinary retention from drugs or prostate | No saddle sensory loss.
 - Conus medullaris | Mixed upper and lower motor signs, early bladder loss, less pain.
-- Spinal epidural abscess | Fever.
+- Spinal epidural abscess | Fever, IV drug use or recent bacteremia, raised CRP.
 = Saddle anesthesia, bladder retention or incontinence, bowel and sexual dysfunction and bilateral leg symptoms with MRI showing compression of the roots; emergency decompression.
 * Incomplete (still passing urine) has a better outcome than complete retention: do not wait.
 
@@ -151,7 +151,7 @@
 - Klumpke (lower trunk) | Claw hand with Horner syndrome.
 - Root avulsion | Horner, winged scapula or rhomboid weakness, pseudomeningocele on MRI: preganglionic, poor prognosis.
 - Radiation plexopathy vs tumor | Painless with myokymia (radiation) vs painful with Horner (tumor).
-- Peripheral nerve injury | Single nerve pattern.
+- Peripheral nerve injury | Deficit fits a single nerve rather than a trunk or cord.
 = Exam pattern, nerve conduction and EMG, and MRI.
 
 ## pancoast | Pancoast tumor
@@ -165,7 +165,7 @@
 @ nervous-system: pta
 - Cervical radiculopathy | Neck pain with dermatomal signs; one root.
 - Rotator cuff tear | No weakness pattern of nerves.
-- Shingles | Rash.
+- Shingles | Painful dermatomal vesicles; weakness can follow (segmental zoster paresis).
 = Severe shoulder pain for days, then patchy weakness and wasting (long thoracic, suprascapular, anterior interosseous), with EMG findings; often after infection, surgery or vaccination.
 
 ## median | Median nerve entrapment
@@ -190,8 +190,8 @@
 @ nervous-system: ulnar guyon guyon2
 @ musculoskeletal: cubital-tunnel
 - C8 radiculopathy | Medial forearm numb too, thumb flexor (FPL) weak.
-- Thoracic outlet | Arm elevation provokes.
-- ALS | No sensory loss.
+- Thoracic outlet | Symptoms provoked by raising the arm, cervical rib on X-ray.
+- ALS | Weakness and wasting with no sensory loss, plus upper motor neuron signs.
 - Guyon canal vs elbow | At the wrist, the dorsal hand sensation is spared (dorsal branch leaves before the canal).
 = Nerve conduction slowing across the elbow (cubital tunnel) or at the wrist (Guyon canal).
 
@@ -201,7 +201,7 @@
 - Long thoracic nerve | Medial winging (serratus anterior).
 - Spinal accessory nerve | Lateral winging and shoulder droop (trapezius) after neck surgery.
 - Suprascapular nerve | Infraspinatus wasting from a ganglion at the notch.
-- Rotator cuff tear | No wasting pattern.
+- Rotator cuff tear | Pain with arc and weakness but no single-nerve wasting pattern; tear on ultrasound.
 - C5 radiculopathy | Neck pain and several muscles.
 = Exam of scapular winging and EMG.
 
@@ -210,7 +210,7 @@
 @ musculoskeletal: foot-drop meralgia tarsal-tunnel piriformis
 - L5 radiculopathy | Weak inversion and hip abduction too, back pain.
 - L4 radiculopathy | Weak knee extension with back pain, medial leg numbness.
-- Lumbosacral plexopathy | Several nerves.
+- Lumbosacral plexopathy | Several nerves from one plexus affected; EMG and MRI of the plexus.
 - Positioning injury | Lithotomy and prone positions stretch or compress fibular, femoral, sciatic and lateral femoral cutaneous nerves.
 - Compartment syndrome | Pain on passive stretch, tense compartment.
 = Exam and nerve conduction studies localize the nerve; MRI or CT find a hematoma or mass (femoral nerve with a psoas hematoma).
@@ -221,7 +221,7 @@
 - Spinal cord compression | Sensory level, bladder early.
 - Tick paralysis | Ascending weakness, normal CSF, find and remove the tick.
 - Botulism | Descending, pupils dilated.
-- Critical illness polyneuropathy | In ICU after sepsis.
+- Critical illness polyneuropathy | Weakness developing in the ICU after sepsis and organ failure; axonal on nerve studies.
 - CIDP | Progression over more than 8 weeks.
 = Ascending weakness with areflexia over days to 4 weeks, CSF high protein with normal cells (albuminocytologic dissociation) and demyelination on nerve conduction; Miller Fisher has ophthalmoplegia, ataxia and areflexia with GQ1b antibodies.
 * Intubate by the 20-30-40 rule: vital capacity under 20 mL/kg, NIF weaker than -30, expiratory pressure under 40.
@@ -230,16 +230,16 @@
 @ nervous-system: cip x4_cim
 @ musculoskeletal: icu-weakness
 - Guillain-Barré | Present before ICU, high CSF protein.
-- Myasthenia | Fatigable, ptosis.
-- Spinal cord lesion | Sensory level.
-- Residual neuromuscular blockade | Train-of-four.
+- Myasthenia | Fatigable weakness with ptosis and diplopia.
+- Spinal cord lesion | Sensory level and bladder involvement.
+- Residual neuromuscular blockade | Train-of-four fade after paralytic drugs; resolves with reversal.
 = Symmetric limb weakness after critical illness (MRC sum score under 48), with EMG showing axonal neuropathy or myopathy.
 
 ## neuropathy | Peripheral polyneuropathy
 @ nervous-system: dpn vasc cipn x4_sfn x4_cmt x4_mmn x4_hu x4_lepr x5_alcneur x4_porph
 @ musculoskeletal: cmt
 - Diabetes | Length dependent, glove and stocking.
-- Alcohol and B12 | Nutrition.
+- Alcohol and B12 | Alcohol use or poor diet, low B12 or thiamine.
 - Vasculitic mononeuritis multiplex | Stepwise, painful, several nerves.
 - Chemotherapy | Oxaliplatin, taxanes, vincristine.
 - Hereditary (CMT) | Pes cavus, family history.
@@ -252,7 +252,7 @@
 - Ramsay Hunt | Vesicles in the ear, hearing loss, vertigo.
 - Lyme disease | Bilateral, tick exposure, endemic area.
 - Sarcoidosis or Guillain-Barré | Bilateral facial palsy.
-- Parotid tumor | Gradual onset, mass.
+- Parotid tumor | Gradual onset with a parotid lump; never call it Bell palsy if it creeps on over weeks.
 = Lower motor neuron facial palsy (forehead weak) of sudden onset without another cause (Bell palsy); give steroids within 72 hours.
 
 ## cn3 | Third nerve palsy
@@ -266,7 +266,7 @@
 ## eye-nerve | Fourth, sixth nerve and brainstem gaze problems
 @ nervous-system: cn6 cn4 x4_iih x4_parin
 - Raised ICP | Bilateral VI palsy (false localizing) with papilledema.
-- Myasthenia | Variable, fatigable.
+- Myasthenia | Diplopia and ptosis that change through the day and with fatigue.
 - Thyroid eye disease | Restricted movement, proptosis.
 - Decompensated congenital IV palsy | Old photos show head tilt.
 = Pattern of diplopia (horizontal VI, vertical with head tilt IV), with MRI and pressure measurement.
@@ -290,9 +290,9 @@
 ## tn | Trigeminal neuralgia
 @ nervous-system: tn
 - Dental pain | Constant, tooth-related.
-- Multiple sclerosis | Young, bilateral.
+- Multiple sclerosis | Younger patient, sometimes both sides, other neurological symptoms; MRI plaques.
 - Postherpetic neuralgia | After shingles, constant burning.
-- Temporomandibular disorder | Jaw-related, constant.
+- Temporomandibular disorder | Jaw pain with chewing, clicking, tender jaw muscles; constant rather than electric.
 = Brief electric shock pain in V2 or V3 triggered by touch or chewing, with MRI to exclude secondary causes.
 
 ## mnd | Motor neuron disease
@@ -305,33 +305,33 @@
 
 ## botulism | Botulism
 @ nervous-system: botulism
-- Guillain-Barré | Ascending, areflexia.
+- Guillain-Barré | Ascending weakness with areflexia and sensory symptoms, normal pupils.
 - Myasthenia | Pupils normal, fatigable.
-- Stroke | Sudden, focal.
+- Stroke | Sudden focal deficit with imaging changes, not symmetric descending weakness.
 - Organophosphate poisoning | Small pupils, secretions.
 = Descending paralysis with dilated pupils, dry mouth and normal mental status; toxin assay.
 
 ## lems | Lambert-Eaton myasthenic syndrome
 @ nervous-system: lems
 - Myasthenia | Ocular first, worse with exertion.
-- Polymyositis | High CK.
-- GBS | Acute.
+- Polymyositis | Proximal weakness with high CK and myopathic EMG, reflexes normal.
+- GBS | Acute ascending weakness over days, high CSF protein.
 = Proximal weakness improving with effort, dry mouth and absent reflexes that come back after exercise, VGCC antibodies and increment on repetitive stimulation; look for small cell lung cancer.
 
 ## op | Organophosphate poisoning
 @ nervous-system: op
-- Opioid overdose | No secretions.
-- Myasthenic or cholinergic crisis | No exposure.
-- Carbamate poisoning | Shorter course.
+- Opioid overdose | Small pupils and slow breathing but dry, without secretions, diarrhea or fasciculations.
+- Myasthenic or cholinergic crisis | Too much pyridostigmine in a patient with myasthenia; no pesticide exposure.
+- Carbamate poisoning | Same cholinergic picture from carbamates but shorter and without the intermediate syndrome.
 = Cholinergic toxidrome (DUMBELS: diarrhea, urination, miosis, bronchorrhea, bradycardia, emesis, lacrimation, salivation) with low red cell cholinesterase.
 
 ## cord-vasc | Spinal cord vascular disease and decompression sickness
 @ nervous-system: davf dcs scolim
 @ vascular: scitevar
-- Cord compression | MRI.
-- Transverse myelitis | Inflammatory CSF.
+- Cord compression | MRI shows a disc, tumor or abscess compressing the cord.
+- Transverse myelitis | CSF white cells and protein with cord inflammation.
 - Spinal dural AV fistula | Slow paraparesis worse with exercise, flow voids on MRI.
-- Decompression sickness | After diving.
+- Decompression sickness | Back or limb pain and paraparesis within hours of a dive; hyperbaric oxygen.
 = MRI cord signal with vascular imaging; after aortic or scoliosis surgery, raise MAP and drain CSF.
 
 ## spine-surg | Problems after spine surgery
@@ -340,7 +340,7 @@
 - Non-union | Loose screws, motion on flexion films, CT showing no fusion.
 - Adjacent segment disease | New stenosis above or below the fusion.
 - Infection | Fever, wound drainage, raised CRP.
-- CSF leak | Headache on standing.
+- CSF leak | Positional headache when upright after a dural tear.
 - Misplaced screw | New root deficit right after surgery.
 - Recurrent disc | Same symptoms after a pain-free interval.
 = CT and MRI with contrast and inflammatory markers.
@@ -349,8 +349,8 @@
 @ nervous-system: cssm dcm raaa asfx parasag
 @ musculoskeletal: ra-c1c2 as-fracture thoracic-disc down-aai
 - Carpal tunnel syndrome | Hands only, no gait problem.
-- ALS | No sensory loss.
-- MS | Lesions elsewhere.
+- ALS | No sensory loss, with fasciculations and bulbar signs.
+- MS | Lesions elsewhere in the brain or cord on MRI.
 - Parasagittal meningioma | Both legs spastic from a brain lesion.
 - B12 deficiency | Dorsal column signs, labs.
 = Clumsy hands, gait trouble, Hoffmann sign and cord compression on MRI.
@@ -389,7 +389,7 @@
 - Intoxication or withdrawal | Improves over hours; no ophthalmoplegia.
 - Posterior circulation stroke | Sudden, often asymmetric, diffusion restriction in a vascular territory.
 - Hepatic encephalopathy | Asterixis, high ammonia, liver disease.
-- Hypoglycemia | Low glucose.
+- Hypoglycemia | Low glucose; confusion clears with dextrose.
 = Any of confusion, ophthalmoplegia or nystagmus, and ataxia in a person with alcohol use, malnutrition, hyperemesis or after bariatric surgery, improving with high-dose IV thiamine (MRI may show mammillary body and periaqueductal signal).
 * Give thiamine before glucose; only 1 in 6 has the full triad.
 

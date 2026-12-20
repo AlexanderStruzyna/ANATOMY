@@ -98,7 +98,7 @@
 - Obesity hypoventilation | BMI over 30, daytime PaCO2 over 45, high bicarbonate, after excluding other causes.
 - Neuromuscular weakness | Weak cough, paradoxical abdominal breathing, falling vital capacity (under 20 mL/kg intubate) and negative inspiratory force weaker than -30.
 - COPD | Obstructive spirometry and hyperinflation.
-- Hypothyroidism | Very high TSH.
+- Hypothyroidism | Very high TSH with low free T4, slow and puffy.
 = High PaCO2 with a normal A-a gradient (the lungs work, breathing does not), and a cause found in the brain, nerves, muscles or chest wall.
 * Pulse oximetry looks "fine" on oxygen while CO2 rises: watch respiratory rate, sedation score and end-tidal CO2.
 
@@ -158,8 +158,8 @@
 @ lungs: air-embolism
 @ vascular: air
 - PE | Gradual onset, DVT risk.
-- Tension pneumothorax | Absent breath sounds.
-- Anaphylaxis | Rash, wheeze.
+- Tension pneumothorax | Absent breath sounds with tracheal shift; lung sliding gone on ultrasound.
+- Anaphylaxis | Rash, wheeze and angioedema after a drug rather than when a line is opened.
 = Sudden hypoxia, falling end-tidal CO2 and hypotension when a central line is opened or removed (or in neurosurgery above the heart), with mill-wheel murmur or air on echo.
 * Lie the patient left side down and head down, give 100% oxygen, and try to aspirate air from the line.
 
@@ -204,25 +204,25 @@
 @ lungs: ipf
 - Pneumonia | Fever, focal infiltrate, positive cultures.
 - Heart failure | Raised BNP and effusions.
-- PE | Clot on CTPA.
+- PE | Sudden pleuritic pain or hypoxia with a filling defect on CTPA.
 - Drug pneumonitis | New drug (amiodarone, nitrofurantoin, methotrexate).
 = Worsening over a month with new bilateral ground glass on top of a background of usual interstitial pneumonia, without infection, heart failure or PE.
 
 ## upper-airway | Upper airway obstruction
 @ lungs: epiglottitis postext-stridor npe
 - Croup | Child, barking cough, gradual, subglottic narrowing.
-- Anaphylaxis | Urticaria, hypotension.
-- Foreign body | Sudden choking.
+- Anaphylaxis | Urticaria, hypotension, wheeze and lip or tongue swelling after an exposure.
+- Foreign body | Sudden choking while eating or playing, then stridor or one-sided wheeze.
 - Angioedema | Lip and tongue swelling, ACE inhibitor.
 - Vocal cord paralysis | After thyroid or neck surgery.
 = Inspiratory stridor with the cause seen on laryngoscopy (by an expert, in theatre if severe); epiglottitis shows a thumb sign on lateral neck film.
 
 ## drowning | Drowning
 @ lungs: drowning
-- Cardiac arrhythmia causing the drowning | Long QT in a swimmer.
-- Cervical spine injury | Diving.
-- Hypothermia | Cold water.
-- Seizure | Known epilepsy.
+- Cardiac arrhythmia causing the drowning | Long QT (type 1 is triggered by swimming) or other arrhythmia caused the drowning; check the ECG.
+- Cervical spine injury | Diving into shallow water: protect the neck and image it.
+- Hypothermia | Cold water lowers core temperature; rewarm before deciding outcome.
+- Seizure | Known epilepsy or a seizure seen in the water.
 = Respiratory impairment from submersion; hypoxia is the main problem, and ARDS can appear several hours later.
 
 ## wean | Weaning from mechanical ventilation
@@ -235,7 +235,7 @@
 
 ## bronchiect | Bronchiectasis or cystic fibrosis exacerbation
 @ lungs: bronchiect cf-exac
-- Pneumonia | New consolidation.
+- Pneumonia | New consolidation on imaging rather than only more sputum.
 - Allergic bronchopulmonary aspergillosis | High IgE and eosinophils, central bronchiectasis.
 - Nontuberculous mycobacteria | Slow decline, cavities.
 - Hemoptysis from bronchial arteries | Blood rather than sputum.
@@ -244,24 +244,24 @@
 ## dah | Diffuse alveolar hemorrhage
 @ lungs: dah
 @ renal: antigbm
-- Pneumonia | Fever, cultures.
+- Pneumonia | Fever with focal consolidation and positive cultures; hemoglobin stable.
 - Pulmonary edema | Raised BNP, LV dysfunction.
-- ARDS | No falling hemoglobin.
+- ARDS | Bilateral infiltrates but a stable hemoglobin and clear lavage fluid.
 - Lupus or ANCA vasculitis | Antibodies decide the cause.
 = Hemoptysis (sometimes absent), falling hemoglobin, bilateral infiltrates and progressively bloodier lavage; kidney involvement points to pulmonary-renal syndrome (anti-GBM or ANCA).
 
 ## hape | High-altitude pulmonary edema
 @ lungs: hape
-- Pneumonia | Fever, focal.
-- High-altitude cerebral edema | Ataxia and confusion.
+- Pneumonia | Fever with focal consolidation; does not improve with descent alone.
+- High-altitude cerebral edema | Headache, ataxia and confusion at altitude; can occur with HAPE.
 - Heart failure | Underlying heart disease.
 = Breathlessness and cough 2 to 4 days after rapid ascent with patchy edema, improving fast with descent, oxygen and nifedipine.
 
 ## sickle-chest | Acute chest syndrome in sickle cell disease
 @ lungs: acs-sickle
 - Pneumonia | Same picture; often both.
-- PE | Clot on CTPA.
-- Fat embolism from bone marrow infarction | Same syndrome.
+- PE | Filling defect on CT pulmonary angiogram.
+- Fat embolism from bone marrow infarction | Bone pain crisis followed by hypoxia and confusion; fat in lavage macrophages.
 = New infiltrate with fever, chest pain, hypoxia or wheeze in sickle cell disease; treat with oxygen, antibiotics, pain control and transfusion.
 
 ## salicylate | Salicylate poisoning
@@ -269,7 +269,7 @@
 @ renal: salicyl
 @ blood: salicyl_like
 - DKA | High glucose and ketones.
-- Sepsis | Fever, source.
+- Sepsis | Fever with a source of infection and lactic acidosis; salicylate level negative.
 - Toxic alcohol | Osmolar gap, no respiratory alkalosis.
 = Mixed respiratory alkalosis and high anion gap metabolic acidosis with tinnitus and a high salicylate level.
 * Never let a salicylate patient's CO2 rise on the ventilator; dialysis for levels over 100 mg/dL, altered mental state or kidney failure.
@@ -284,8 +284,8 @@
 ## hps | Hepatopulmonary syndrome
 @ lungs: hps
 - Portopulmonary hypertension | Raised PA pressure rather than shunting.
-- Hepatic hydrothorax | Effusion.
-- Pneumonia | Fever, infiltrate.
+- Hepatic hydrothorax | Pleural effusion in cirrhosis rather than shunting; tap shows a transudate.
+- Pneumonia | Fever with focal infiltrate; hypoxia does not change with posture.
 = Cirrhosis with hypoxia that worsens on sitting up (orthodeoxia) and intrapulmonary shunt on delayed bubble echo.
 
 ## boerhaave | Esophageal rupture (Boerhaave)
@@ -294,13 +294,13 @@
 - !Myocardial infarction | ECG changes and troponin.
 - !Aortic dissection | Pulse deficits, flap on CT.
 - Perforated peptic ulcer | Free air under the diaphragm.
-- Pancreatitis | High lipase.
-- Spontaneous pneumothorax | No vomiting.
+- Pancreatitis | High lipase with epigastric pain; no air in the mediastinum.
+- Spontaneous pneumothorax | Sudden pleuritic pain and breathlessness without vomiting first; no pleural fluid.
 = Chest pain after forceful vomiting with subcutaneous emphysema (Mackler triad), left pleural effusion or pneumomediastinum, and contrast leak on CT or esophagram.
 
 ## reexp | Re-expansion pulmonary edema
 @ lungs: reexp-edema
-- Pneumothorax from the tap | Absent sliding.
-- Hemothorax | Fluid reaccumulates.
-- Vasovagal reaction | Bradycardia.
+- Pneumothorax from the tap | Absent lung sliding after the tap; no edema pattern.
+- Hemothorax | Fluid reaccumulates quickly and is bloody; hemoglobin falls.
+- Vasovagal reaction | Bradycardia and hypotension during the tap that settle lying flat.
 = Cough and hypoxia within hours of draining a large effusion (over 1.5 L at once) with edema on the same side.

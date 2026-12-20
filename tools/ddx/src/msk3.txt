@@ -104,7 +104,7 @@
 - TMJ dislocation | Open jaw that cannot close.
 - Zygomatic fracture | Flat cheek, numb cheek (infraorbital nerve).
 - Orbital floor blowout | Upward gaze limited (inferior rectus entrapment), enophthalmos; a "white-eyed" blowout in a child needs urgent surgery.
-- Le Fort | Mobile midface.
+- Le Fort | Midface moves when the upper teeth are rocked; CT classifies type I, II or III.
 - !Retrobulbar hematoma | Proptosis, vision loss: lateral canthotomy.
 - Nasal fracture | Check for septal hematoma.
 = CT of the facial bones.
@@ -154,7 +154,7 @@
 - Osteoid osteoma | Night pain relieved by NSAIDs, small lucent nidus with dense sclerosis on CT.
 - !Osteomyelitis | Fever and raised CRP; can look exactly like Ewing.
 - Stress fracture | Activity-related pain with a fracture line on MRI.
-- Metastasis or myeloma | Over 40.
+- Metastasis or myeloma | Over 40, several lesions, known primary or myeloma labs.
 = MRI of the whole bone, staging CT, and biopsy planned by the treating sarcoma surgeon.
 
 ## stress-inj | Shin pain in runners

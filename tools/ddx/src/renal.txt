@@ -44,7 +44,7 @@
 @ renal: cardiorenal loopres
 - Prerenal from overdiuresis | Dry, low JVP; cardiorenal is congested with high JVP.
 - ATN | Muddy brown casts after a low output episode.
-- Obstruction | Hydronephrosis.
+- Obstruction | Hydronephrosis on ultrasound or a big bladder.
 - Contrast or drug injury | Recent contrast or new ACE inhibitor.
 = Worsening kidney function in decompensated heart failure from venous congestion and low output, which improves with decongestion (natriuresis) rather than fluid.
 * Check spot urine sodium 2 hours after a loop diuretic: under 50 to 70 mmol/L means the dose is too low.
@@ -61,7 +61,7 @@
 @ renal: tls
 @ blood: tls
 - AKI from other causes | Contrast, sepsis, nephrotoxic chemo.
-- Rhabdomyolysis | High CK.
+- Rhabdomyolysis | Very high CK after crush, exertion or a long lie.
 - Hyperkalemia from drugs | No high phosphate or uric acid.
 = After starting therapy for a bulky, fast tumor (Burkitt, ALL, AML): high uric acid, potassium and phosphate with low calcium and AKI (Cairo-Bishop).
 
@@ -98,16 +98,16 @@
 @ reproductive: prostatitis
 - Asymptomatic bacteriuria | Positive dip or culture with no symptoms; do not treat (except pregnancy and before urological surgery). Confusion alone is not a symptom.
 - Sexually transmitted infection | Urethritis or cervicitis; NAAT for chlamydia and gonorrhea.
-- Vaginitis | Discharge and itch.
+- Vaginitis | Discharge and itch with no urinary symptoms; wet mount.
 - Kidney stone | Colic with hematuria; can coexist.
 - Appendicitis or pelvic disease | Pyuria can be sterile from nearby inflammation.
 = Symptoms (dysuria, frequency, fever, flank pain) with pyuria and a positive urine culture.
 
 ## emph | Emphysematous pyelonephritis
 @ renal: emph
-- Simple pyelonephritis | No gas.
+- Simple pyelonephritis | Pyelonephritis without gas in or around the kidney on CT.
 - Perinephric abscess | Collection, no gas in parenchyma.
-- Obstructed infected kidney | Hydronephrosis.
+- Obstructed infected kidney | Hydronephrosis from a blocked ureter without gas.
 = Gas in the kidney or around it on CT in a patient with poorly controlled diabetes and sepsis.
 
 ## pdperi | Peritoneal dialysis peritonitis
@@ -143,7 +143,7 @@
 - TTP | Neurologic signs more prominent, ADAMTS13 under 10%.
 - DIC | Long PT and aPTT, low fibrinogen; HUS has normal clotting.
 - Atypical (complement) HUS | No diarrhea, family history; needs eculizumab.
-- Pre-eclampsia or HELLP | Pregnancy.
+- Pre-eclampsia or HELLP | Pregnancy with hypertension and high liver enzymes.
 = Microangiopathic hemolytic anemia (schistocytes, high LDH, low haptoglobin), low platelets and AKI, after bloody diarrhea from Shiga toxin E. coli O157.
 * Do not give antibiotics or antimotility drugs for STEC.
 
@@ -179,7 +179,7 @@
 - Hypomagnesemia | Magnesium under 1 mg/dL blocks PTH; replace magnesium first.
 - Vitamin D deficiency | Low 25-OH vitamin D, high PTH.
 - Hungry bone syndrome | After parathyroidectomy, low phosphate too.
-- Pancreatitis, rhabdomyolysis, citrate (transfusion) | Clinical context.
+- Pancreatitis, rhabdomyolysis, citrate (transfusion) | Low calcium from pancreatitis, rhabdomyolysis or citrate in massive transfusion.
 = Low ionized calcium with tingling, cramps, Chvostek and Trousseau signs and long QT; PTH low (hypoparathyroidism) or high (vitamin D, kidney).
 
 ## acidosis-ag | High anion gap metabolic acidosis
@@ -231,7 +231,7 @@
 ## uremia | Uremic emergencies and dialysis complications
 @ renal: uraemic diseq
 - Hypertensive or hepatic encephalopathy | Other causes of confusion.
-- Viral or other pericarditis | No uremia.
+- Viral or other pericarditis | Pericarditis with a normal urea; viral illness first.
 - Subdural hematoma | Falls, anticoagulation on dialysis.
 = Very high urea with pericarditis, encephalopathy or bleeding needing urgent dialysis; disequilibrium appears during or after a first dialysis with headache and confusion from fast urea removal.
 
@@ -254,7 +254,7 @@
 ## access | Dialysis access problems
 @ renal: avfthromb avfsteal hdline
 @ vascular: dass
-- Thrombosis | No thrill or bruit.
+- Thrombosis | No thrill or bruit over the fistula, firm clotted vein.
 - Steal syndrome | Cold painful hand improving when the fistula is compressed.
 - Infection | Fever and redness over the access; line bacteremia.
 - Ischemic monomelic neuropathy | Sudden nerve pain and weakness right after creating the access.
@@ -265,20 +265,20 @@
 @ vascular: ras renalinf fmd
 - Essential hypertension | No renal asymmetry or bruit.
 - Primary aldosteronism | Low potassium with high aldosterone to renin ratio.
-- Pheochromocytoma | Paroxysmal symptoms.
+- Pheochromocytoma | Spells of headache, sweating and palpitations with high metanephrines.
 - Renal infarction | Sudden flank pain, high LDH, AF.
 = Doppler, CTA or MRA showing stenosis; creatinine rise over 30% after an ACE inhibitor, flash pulmonary edema and asymmetric kidney sizes are clues.
 
 ## renal-trauma | Kidney and bladder trauma
 @ renal: trauma bladrup
 @ reproductive: urethral
-- Spleen or liver injury | Free fluid.
+- Spleen or liver injury | Free fluid on FAST from a spleen or liver laceration.
 - Urethral injury | Blood at the meatus, high-riding prostate: no urinary catheter until a retrograde urethrogram.
 - Pelvic fracture bleeding | Hemodynamic instability.
 = CT with delayed phase or CT cystogram showing the injury.
 
 ## kidney-mass | Kidney and urologic tumors
-@ renal: rcc bladca pca wilms adpkd
+@ renal: rcc bladca wilms adpkd
 - Benign cyst | Simple, Bosniak I.
 - Angiomyolipoma | Fat in the mass.
 - Polycystic kidney disease | Multiple cysts in big kidneys with family history.
@@ -287,7 +287,7 @@
 
 ## papnec | Papillary necrosis
 @ renal: papnec
-- Stone | Calcified density.
+- Stone | Calcified density on CT rather than a soft-tissue filling defect.
 - Clot colic | Hematuria with clots, no papilla in the strained urine.
 - Pyelonephritis alone | Fever and flank pain without a filling defect on CT urogram.
 = Colic with a sloughed papilla in a patient with diabetes, analgesic use, sickle cell or obstruction (POSTCARDS).
@@ -295,7 +295,7 @@
 ## perinephric | Perinephric abscess
 @ renal: abscess
 - Pyelonephritis | Improves in 48 to 72 hours.
-- Infected stone | Hydronephrosis.
+- Infected stone | Hydronephrosis with a stone and pus in the system.
 - Splenic or hepatic abscess | Collection in the neighboring organ on CT.
 = Collection on CT in a patient whose pyelonephritis does not settle.
 
@@ -303,7 +303,7 @@
 @ renal: myeloma
 @ blood: myeloma mgus
 @ musculoskeletal: myeloma
-- AKI from other causes | Contrast, dehydration.
+- AKI from other causes | Contrast, dehydration or nephrotoxins with a normal free light chain ratio.
 - Amyloidosis | Nephrotic-range proteinuria.
 - MGUS | Paraprotein under 3 g/dL, under 10% plasma cells, no organ damage.
 = Free light chains (high ratio) with AKI, anemia, high calcium and lytic bone lesions (CRAB) and marrow plasma cells over 10%.
@@ -311,9 +311,9 @@
 ## sclero | Scleroderma renal crisis
 @ renal: sclero
 @ renal: malhtn
-- Malignant hypertension | No scleroderma.
+- Malignant hypertension | Very high BP with AKI but no skin thickening or scleroderma antibodies.
 - TTP or HUS | No skin thickening, ADAMTS13 low in TTP.
-- Pre-eclampsia | Pregnancy.
+- Pre-eclampsia | Pregnancy beyond 20 weeks with hypertension and proteinuria.
 = New hypertension and AKI in systemic sclerosis (especially after high-dose steroids), with microangiopathic hemolysis; treat with ACE inhibitors.
 
 ## hypomag | Hypomagnesemia
@@ -329,17 +329,17 @@
 @ endocrine: refeed
 @ digestive: refeed
 @ nervous-system: x4_phos
-- Sepsis | Fever and source.
-- Heart failure | Edema with raised BNP.
+- Sepsis | Fever and a source of infection.
+- Heart failure | Edema and raised BNP rather than low phosphate.
 - Wernicke encephalopathy | Confusion with thiamine deficiency; give thiamine before glucose.
 = Low phosphate (with low potassium and magnesium) in the first days after feeding a malnourished patient, causing weakness, heart failure and arrhythmias.
 
 ## dysref | Autonomic dysreflexia
 @ renal: dysref
 @ nervous-system: sci_t4
-- Hypertensive emergency | No spinal cord injury.
+- Hypertensive emergency | Very high BP in someone without a spinal cord injury.
 - Pheochromocytoma | Spells without a trigger below the injury.
-- Preeclampsia | Pregnancy.
+- Preeclampsia | Pregnancy beyond 20 weeks with hypertension and proteinuria.
 = Spinal cord injury at T6 or above with sudden severe hypertension, bradycardia, flushing above the injury, triggered by a stimulus below (blocked catheter, constipation).
 * Sit up, loosen clothing, find and remove the trigger.
 
@@ -352,22 +352,22 @@
 
 ## ureter-inj | Ureteric injury after surgery
 @ renal: ureterinj
-- Pyelonephritis | Infection without leak.
-- Pelvic abscess | Collection.
-- Bowel injury | Free air.
+- Pyelonephritis | Fever with pyuria but no leak or obstruction on CT urogram.
+- Pelvic abscess | Pelvic collection on CT without contrast leaking from the ureter.
+- Bowel injury | Free air or feculent drain fluid after surgery.
 = CT urogram with contrast leak or obstruction after pelvic surgery.
 
 ## renal-tb | Kidney tuberculosis
 @ renal: renaltb
 - Chlamydia urethritis | Sterile pyuria in sexually active.
-- Bladder cancer | Hematuria in a smoker.
-- Analgesic nephropathy | Papillary necrosis.
+- Bladder cancer | Painless hematuria in a smoker; cystoscopy.
+- Analgesic nephropathy | Long-term analgesic use with papillary necrosis.
 = Sterile pyuria with acid-fast bacilli on early morning urine cultures.
 
 ## other-kid | Other kidney and bladder conditions
 @ renal: alport rpf puj sui
 - Thin basement membrane disease | Isolated hematuria without deafness.
-- Retroperitoneal lymphoma | Mass around the aorta.
+- Retroperitoneal lymphoma | Mass around the aorta that displaces it forward; biopsy.
 - Overactive bladder | Urgency rather than stress leakage.
 = Biopsy or genetic testing (Alport), CT (retroperitoneal fibrosis), MAG3 renogram (PUJ), urodynamics (stress incontinence).
 
@@ -377,7 +377,7 @@
 @ nervous-system: hpp
 - Guillain-Barré | Areflexia and sensory symptoms, normal potassium.
 - Familial periodic paralysis | Family history, normal thyroid.
-- Hypokalemia from loss | High urine potassium.
+- Hypokalemia from loss | High urine potassium (diuretics, vomiting with secondary aldosteronism).
 = Sudden weakness with very low potassium from intracellular shift (low urine potassium) in a patient with hyperthyroidism, often young Asian men after carbohydrates or exercise.
 * Give potassium carefully: it rebounds. Propranolol helps.
 
@@ -387,7 +387,7 @@
 @ reproductive: magtox
 - Eclampsia | Seizures rather than weakness.
 - Myasthenia | Fatigable weakness without magnesium.
-- Opioid effect | Small pupils.
+- Opioid effect | Small pupils with drowsiness; reverses with naloxone.
 = Magnesium over 7 mg/dL with loss of reflexes and slow breathing (heart block over 12 mg/dL) during magnesium infusion; give calcium gluconate.
 
 ## pseudok | Pseudohyperkalemia

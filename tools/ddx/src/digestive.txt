@@ -62,7 +62,7 @@
 ## gsileus | Gallstone ileus
 @ digestive: gsileus
 - Adhesive bowel obstruction | Previous surgery, no air in the bile ducts.
-- Hernia | Visible lump.
+- Hernia | Tender groin or umbilical lump that cannot be pushed back; always examine the hernia sites.
 - Tumor | Mass at the transition point.
 = Rigler triad on CT: small bowel obstruction, pneumobilia and an ectopic gallstone (often at the ileocecal valve) in an older woman.
 
@@ -89,7 +89,7 @@
 @ reproductive: hernia
 - Paralytic ileus | After surgery, quiet abdomen, gas throughout bowel including colon, no transition point.
 - !Strangulation | Constant pain, fever, tachycardia, peritonism, high lactate: surgery now.
-- Large bowel obstruction | Distended colon.
+- Large bowel obstruction | Distended colon with a cecum over 9 cm on imaging, later vomiting, no passage of gas.
 - Gastroenteritis | Diarrhea, no distension.
 = CT with dilated small bowel (over 3 cm) and a transition point; adhesions, hernias (always check groins) or intussusception (target sign) are the causes.
 
@@ -108,7 +108,7 @@
 - Ovarian torsion or cyst | Sudden pain, ultrasound.
 - Mesenteric adenitis | Child with viral illness, enlarged nodes.
 - Crohn ileitis | Chronic, thickened terminal ileum.
-- Pyelonephritis or ureteric stone | Urine findings.
+- Pyelonephritis or ureteric stone | Hematuria and colicky flank pain (stone) or pyuria with fever (pyelonephritis); appendix normal on imaging.
 = Pain migrating from the periumbilical area to the right lower quadrant with fever, raised white count and an enlarged appendix (over 6 mm, non-compressible) on ultrasound, CT or MRI (in pregnancy).
 * In pregnancy the appendix moves up with the uterus.
 
@@ -116,7 +116,7 @@
 @ digestive: diverticulitis
 - Colon cancer | Can look the same; colonoscopy 6 to 8 weeks later.
 - Ischemic colitis | Bloody diarrhea, watershed.
-- Ovarian pathology | Pelvic ultrasound.
+- Ovarian pathology | Ovarian cyst, torsion or tubo-ovarian abscess on pelvic ultrasound; pregnancy test first.
 - IBD or infectious colitis | Longer segments, diarrhea.
 = Left lower quadrant pain with fever and CT showing inflamed diverticula; abscess over 3 to 4 cm needs drainage.
 
@@ -140,10 +140,10 @@
 
 ## crohn | Crohn disease
 @ digestive: crohn
-- Appendicitis | Acute.
+- Appendicitis | Acute right lower quadrant pain over hours without a chronic history; normal terminal ileum.
 - Intestinal tuberculosis | Travel, necrotizing granulomas.
-- Lymphoma | Mass.
-- Infectious ileitis (Yersinia) | Self-limited.
+- Lymphoma | Bulky mass or wall thickening with lymph nodes on CT; B symptoms; biopsy.
+- Infectious ileitis (Yersinia) | Acute right lower quadrant pain after undercooked pork, mesenteric nodes, settles in weeks; stool culture.
 = Transmural, skip lesions with granulomas on biopsy; terminal ileum on MR enterography.
 
 ## esoph | Swallowing problems and esophageal disease
@@ -253,7 +253,7 @@
 - Pneumobilia | Air central in the liver near the hilum (after ERCP or sphincterotomy); portal venous gas reaches the periphery.
 - Benign pneumatosis | Well patient, steroids, COPD or chemotherapy, normal lactate.
 - !Mesenteric ischemia | Pain, high lactate, acidosis: pneumatosis plus portal venous gas means dead bowel until proven otherwise.
-- Necrotizing enterocolitis | Premature infant.
+- Necrotizing enterocolitis | Premature or low birth weight infant with feeding intolerance and bloody stools.
 = CT showing gas in the bowel wall and peripheral branching gas in the liver, interpreted with the clinical picture and lactate.
 
 ## cpanc | Chronic pancreatitis

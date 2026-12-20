@@ -4,7 +4,8 @@
 // built by tools/ddx/build.js from tools/ddx/src/*.txt. Load after crosslink.js:
 //   <script src="ddxdata.js?v=1" defer></script><script src="../ddx.js?v=1" data-sim="heart" defer></script>
 // It hooks window.CrossSim.open(caseId), which every simulator already calls when a case loads, and puts the box in the
-// same clinical tab, just under the 🔗 links. 🙈 Quiz me hides the clues until each one is tapped.
+// same clinical tab, just under the 🔗 links. It starts folded (one line) so the case story stays in view; once opened it
+// stays open (localStorage ddx:fold). 🙈 Quiz me hides the clues until each one is tapped.
 (() => {
   if (window.DDXBox) return;
   const me = document.currentScript || [...document.scripts].find(s => /\bddx\.js/.test(s.src)) || {dataset: {}};
@@ -43,7 +44,7 @@
     if (!e) { if (box) box.remove(); box = null; return; }
     if (!document.getElementById('ddxcss')) { const st = document.createElement('style'); st.id = 'ddxcss'; st.textContent = css; document.head.appendChild(st); }
     if (!box) { box = document.createElement('div'); box.className = 'ddxb'; box.setAttribute('aria-label', 'What else could it be?'); }
-    const quiz = LS('ddx:quiz') === '1', fold = LS('ddx:fold') === '1';
+    const quiz = LS('ddx:quiz') === '1', fold = LS('ddx:fold') !== '0';   // starts folded: read the case first, then open it
     box.classList.toggle('quiz', quiz); box.classList.toggle('fold', fold);
     box.innerHTML = `<div class="dh" role="button" tabindex="0" aria-expanded="${!fold}"><b>🤔 What else could it be? <small>(${e.dx.length} to rule out)</small></b>` +
       `<button type="button" class="dqz" title="Hide the clues and test yourself">${quiz ? '👁 Show all' : '🙈 Quiz me'}</button><button type="button" class="fx" aria-label="${fold ? 'Open' : 'Fold'}">${fold ? '▸' : '▾'}</button></div>` +
