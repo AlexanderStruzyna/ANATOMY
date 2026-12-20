@@ -8,7 +8,7 @@
   // ---------- myeloproliferative and marrow ----------
   add('Marrow and myeloproliferative', {id: 'pv', n: 'Haemoglobin 19.4 and itchy after a hot shower', sex: 'M', age: 58,
     story: 'A 58-year-old has headaches, ringing in the ears and intense itching after bathing. He does not smoke and has no lung disease. Haematocrit 58 per cent.',
-    L: {hgb: 19.4, hct: 58, rbc: 6.6, wbc: 13.2, neut: 9.4, baso: 0.3, plt: 540, mcv: 78, ferr: 12, fe: 30, tibc: 420, uric: 0.49, ldh: 300, alp: 160, sao2: 97, po2: 92},
+    L: {hgb: 19.4, hct: 58, rbc: 6.6, wbc: 13.2, neut: 9.4, baso: 0.3, plt: 540, mcv: 78, ferr: 12, fe: 30, tibc: 420, uric: 8.2, ldh: 300, alp: 160, sao2: 97, po2: 92},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Raised haematocrit with a raised white count and platelet count: all three lines, so not a secondary polycythaemia', 'Low ferritin with a low MCV: the marrow has used up the iron making red cells', 'Normal oxygen saturation, so hypoxia is not driving it', 'Aquagenic pruritus and basophilia'],
     dx: 'Polycythaemia vera, almost certainly JAK2 V617F positive.',

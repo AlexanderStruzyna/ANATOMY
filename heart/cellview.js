@@ -58,7 +58,7 @@
     };
     G.mix = (a, b, u) => {
       const p = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
-      const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], u)).toString(16).padStart(2, '0')).join('');
+      u = clamp(u); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], u)).toString(16).padStart(2, '0')).join('');
     };
     G.dot = (x, y, r, col, glow = 0, a = 1) => {
       ctx.save(); ctx.globalAlpha *= a;
@@ -143,6 +143,34 @@
     };
     G.glow = (x, y, r, col, a = .5) => { ctx.save(); const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, G.rgba(col, a)); g.addColorStop(1, G.rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore(); };
     G.pulse = (f = 1, ph = 0) => .5 + .5 * Math.sin(G.t * TAU * f + ph);
+    // point at fraction u along a polyline [[x,y],...]
+    G.along = (pts, u) => {
+      let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+      let s = clamp(u) * L; for (let i = 0; i < seg.length; i++) { if (s <= seg[i] || i === seg.length - 1) { const k = seg[i] ? s / seg[i] : 0; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]; } s -= seg[i]; }
+      return pts[0];
+    };
+    // smooth shaded tube (vessel, duct, gut loop) along a polyline: wall colour, lumen colour, radius
+    G.duct = (pts, r, o = {}) => {
+      const wall = o.wall || '#b5555f', lum = o.lum || '#4a1218', a = o.a ?? 1;
+      ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const path = () => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); } const l = pts[pts.length - 1]; ctx.lineTo(l[0], l[1]); };
+      path(); ctx.strokeStyle = G.mix(wall, '#000000', .45); ctx.lineWidth = 2 * r + (o.wt || 10) * 2 + 3; ctx.stroke();
+      path(); ctx.strokeStyle = wall; ctx.lineWidth = 2 * r + (o.wt || 10) * 2; ctx.stroke();
+      path(); ctx.strokeStyle = G.mix(wall, '#ffffff', .18); ctx.lineWidth = 2 * r + (o.wt || 10) * .8; ctx.stroke();
+      if (!o.solid) { path(); ctx.strokeStyle = lum; ctx.lineWidth = 2 * r; ctx.stroke(); path(); ctx.strokeStyle = G.mix(lum, '#ffffff', .12); ctx.lineWidth = r * .7; ctx.stroke(); }
+      ctx.restore();
+    };
+    // speckled tissue texture inside a rectangle (looks like parenchyma under a lens)
+    G.tissue = (x, y, w, h, col, seed = 1, n = 160, a = 1) => {
+      ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h);
+      for (let i = 0; i < n; i++) { const px = x + hash(i * 3 + seed) * w, py = y + hash(i * 7 + seed * 2) * h, r = 3 + hash(i + seed * 5) * 9; ctx.fillStyle = G.rgba(G.mix(col, i % 3 ? '#000000' : '#ffffff', .25), .35); ctx.beginPath(); ctx.ellipse(px, py, r, r * .7, hash(i) * 3, 0, TAU); ctx.fill(); }
+      ctx.restore();
+    };
+    // dark readout box with lines [[text, colour], ...]
+    G.readout = (x, y, w, lines, fs = 16) => {
+      ctx.fillStyle = 'rgba(5,10,14,.86)'; ctx.fillRect(x, y, w, 16 + lines.length * (fs + 12));
+      lines.forEach(([s, c], i) => G.text(x + 14, y + 22 + i * (fs + 12), s, {al: 'left', fs, col: c || '#e8eef5'}));
+    };
     G.wave = (x, y, w, h, fn, col = '#5fe08a', lw = 2.5, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const u = i / 120, v = fn(u); i ? ctx.lineTo(x + u * w, y - v * h) : ctx.moveTo(x + u * w, y - v * h); } ctx.stroke(); ctx.restore(); };
     G.bar = (x, y, w, h, v, col, lab) => { ctx.save(); ctx.fillStyle = 'rgba(8,14,20,.8)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = col; ctx.fillRect(x, y + h * (1 - clamp(v)), w, h * clamp(v)); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.strokeRect(x, y, w, h); ctx.restore(); if (lab) G.text(x + w / 2, y + h + 14, lab, {fs: 12}); };
     return G;
