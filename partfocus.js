@@ -15,7 +15,7 @@
     gb: 'gallbladder', cbd: 'common bile duct', acl: 'anterior cruciate', pcl: 'posterior cruciate', mcl: 'medial collateral', lcl: 'lateral collateral',
     ica: 'internal carotid', eca: 'external carotid', mca: 'middle cerebral', aca: 'anterior cerebral', pca: 'posterior cerebral', csf: 'cerebrospinal fluid'};
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/'s\b/g, 's')
-    .replace(/haem/g, 'hem').replace(/oesoph/g, 'esoph').replace(/oedem/g, 'edem').replace(/([a-z])ae\b/g, '$1a').replace(/[^a-z0-9]+/g, ' ').trim();
+    .replace(/heme/g, 'hem').replace(/esoph/g, 'esoph').replace(/edem/g, 'edem').replace(/([a-z])ae\b/g, '$1a').replace(/[^a-z0-9]+/g, ' ').trim();
   // plural to singular: arteries -> artery, vertebrae -> vertebra, nuclei -> nucleus, valves -> valve (not nucleus, pelvis)
   const stem = w => w.length > 4 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 4 && /ae$/.test(w) ? w.slice(0, -1) : w.length > 4 && /[^i]i$/.test(w) ? w.slice(0, -1) + 'us' : w.length > 3 && /[^sui]s$/.test(w) ? w.slice(0, -1) : w;
   function toks(s) {

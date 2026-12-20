@@ -29,8 +29,8 @@ export const BEH = {
     I:() => clamp(1 - 0.9 * an() - 0.25 * sed(), 0, 1),
     fx:I => ({drive:1 + 0.7 * I, rr:1 + 0.3 * I, amp:1 + 0.2 * I, cough:0.25 * I}), side:I => { P().pain = I; P().anxiety = 0.4 * I; },
     see:'Rate well above the set rate (all extra breaths patient-triggered), heart rate and blood pressure up, grimacing, occasional coughs.',
-    why:'The tube, lines, wounds and turning hurt. Pain drives breathing through the brainstem and adrenaline.',
-    fix:['Analgesia first ("analgosedation"): fentanyl 25-50 mcg bolus or start/raise the infusion.', 'Then sedation only if still needed (target RASS 0 to −2).', 'Do not paralyse a patient in pain.'], tx:['fentBolus', 'fentUp']},
+    why:'The tube, lines, wounds and turning hurt. Pain drives breathing through the brainstem and epinephrine.',
+    fix:['Analgesia first ("analgosedation"): fentanyl 25-50 mcg bolus or start/raise the infusion.', 'Then sedation only if still needed (target RASS 0 to −2).', 'Do not paralyze a patient in pain.'], tx:['fentBolus', 'fentUp']},
   overbreath:{n:'Over-breathing the vent (air hunger)', ic:'😮‍💨', ent:() => lighten(10, 25),
     I:() => { const v = Sx.vent, w = pbw(P().sex, P().ht), vt = (Sx.VTavg || 0) * 1000 / w; let i = 1;
       if (vt >= 8) i -= 0.35; if (['PC', 'PS', 'PRVC'].includes(v.mode) || (v.mode === 'VC' && v.Flow >= 80)) i -= 0.25; if (v.mode !== 'VC' && v.mode !== 'SIMV' && v.Ti >= 1.0) i -= 0.1;
@@ -38,12 +38,12 @@ export const BEH = {
     fx:I => ({drive:1 + 1.1 * I, rr:1 + 0.4 * I, amp:1 + 0.6 * I, ti:0.38 + 0.18 * I}), side:I => { P().anxiety = 0.6 * I; },
     see:'Rate 30+, a scooped pressure curve in volume control (flow starvation), double-triggered stacked breaths (two breaths with no exhalation between), big tidal volumes, low PaCO2, auto-PEEP.',
     why:'The patient wants more flow or a longer breath than the ventilator gives (high drive from anxiety, acidosis, sepsis, ARDS). Their breath is still going when the machine breath ends, so it triggers a second one.',
-    fix:['Give more flow (VC peak flow 80-100 L/min) or switch to a pressure mode (PC / PRVC) so flow follows demand.', 'If the plateau allows, raise VT toward 8 mL/kg or lengthen inspiration; a longer Ti stops double triggering.', 'Treat the cause (pain, fever, acidosis, anxiety), then sedate; paralyse only in severe ARDS with dangerous stacking.'], tx:['flowUp', 'toPC', 'fentBolus']},
+    fix:['Give more flow (VC peak flow 80-100 L/min) or switch to a pressure mode (PC / PRVC) so flow follows demand.', 'If the plateau allows, raise VT toward 8 mL/kg or lengthen inspiration; a longer Ti stops double triggering.', 'Treat the cause (pain, fever, acidosis, anxiety), then sedate; paralyze only in severe ARDS with dangerous stacking.'], tx:['flowUp', 'toPC', 'fentBolus']},
   acidosis:{n:'Metabolic acidosis (Kussmaul, compensating)', ic:'🧪',
     ent:() => { lighten(10, 25); const p = P(); if (p._hco3 == null) { p._hco3 = p.HCO3; p._co2set = p.co2set; } p.HCO3 = 12; p.co2set = Math.round(1.5 * 12 + 8); },
     ex:() => { const p = P(); if (p._hco3 != null) { p.HCO3 = p._hco3; p.co2set = p._co2set; delete p._hco3; delete p._co2set; } },
     I:() => 1, fx:() => ({}),
-    see:'Deep, fast breathing; the patient triggers far above the set rate to blow off CO2 (Winter\'s formula: expected PaCO2 = 1.5 × HCO3 + 8 ± 2 = 24-28). Sedate or paralyse them with a "normal" rate 14 and the pH crashes.',
+    see:'Deep, fast breathing; the patient triggers far above the set rate to blow off CO2 (Winter\'s formula: expected PaCO2 = 1.5 × HCO3 + 8 ± 2 = 24-28). Sedate or paralyze them with a "normal" rate 14 and the pH crashes.',
     why:'Bicarbonate 12 (DKA, lactic acidosis, renal failure, toxins). The brainstem drives ventilation to keep the pH up. The ventilator must match their minute ventilation.',
     fix:['Match the minute ventilation: rate 28-30 with VT 6-8 mL/kg (about 12-20 L/min). Check a gas 15-20 min after intubation.', 'Do not suppress the drive with heavy sedation unless the rate is set to match.', 'Treat the cause (insulin and fluids in DKA, source control, dialysis).'], tx:['rateUp']},
   fighting:{n:'Agitated, fighting the vent', ic:'😡', ent:() => lighten(0, 25),
@@ -80,15 +80,15 @@ export const BEH = {
     fix:['Lighten sedation (the patient then breathes on their own and it stops).', 'Change the rate so the reflex does not lock on, or switch to a pressure mode.', 'In severe ARDS with harmful stacking: short-term paralysis.'], tx:['propDown', 'toPC']},
   autotrig:{n:'Auto-triggering (leak or water in circuit)', ic:'💧', ent:() => { Sx.leakFixed = false; },
     I:() => Sx.leakFixed ? 0.25 : 1, fx:I => ({auto:I}),
-    see:'Rate high with NO visible effort (the patient may even be paralysed), every breath "patient-triggered", PaCO2 falls (respiratory alkalosis), ripples on the flow line in time with the heartbeat.',
+    see:'Rate high with NO visible effort (the patient may even be paralyzed), every breath "patient-triggered", PaCO2 falls (respiratory alkalosis), ripples on the flow line in time with the heartbeat.',
     why:'A sensitive flow trigger sees a leak (cuff, chest drain air leak, circuit) or water sloshing in the tubing, or the heart shaking the lungs, as an effort.',
     fix:['Look for a leak and water: drain the circuit, check the cuff, fix connections.', 'Make the trigger less sensitive (flow trigger 3-5 L/min): watch whether the extra breaths stop.', 'Do not sedate it away: the patient is not the problem.'], tx:['fixLeak', 'trigUp']},
-  apnoea:{n:'Over-sedated / apnoeic', ic:'😴',
+  apnoea:{n:'Over-sedated / apneic', ic:'😴',
     I:() => (Sx.meds?.hold || recentGiven('naloxone', 2700)) ? 0.1 : 1,
     fx:I => ({drive:Math.max(0.02, 1 - 0.98 * I)}),
-    see:'No spontaneous efforts. In pressure support or CPAP: no breaths, then the apnoea alarm and backup ventilation after 20 s. In assist-control: rate exactly the set rate, CO2 rises if the set rate is low.',
+    see:'No spontaneous efforts. In pressure support or CPAP: no breaths, then the apnea alarm and backup ventilation after 20 s. In assist-control: rate exactly the set rate, CO2 rises if the set rate is low.',
     why:'Too much opioid or sedative (accumulating midazolam or fentanyl, kidney or liver failure), or a brain injury.',
-    fix:['Never leave an apnoeic patient on PS or CPAP: use assist-control with an adequate rate.', 'Daily sedation hold (spontaneous awakening trial); reduce the infusions.', 'Opioid overdose: small doses of naloxone (0.04 mg steps).'], tx:['toVC', 'hold', 'naloxone']},
+    fix:['Never leave an apneic patient on PS or CPAP: use assist-control with an adequate rate.', 'Daily sedation hold (spontaneous awakening trial); reduce the infusions.', 'Opioid overdose: small doses of naloxone (0.04 mg steps).'], tx:['toVC', 'hold', 'naloxone']},
   latecycle:{n:'Pushing at the end of a breath (late cycling)', ic:'💨',
     ent:() => { lighten(5, 25); const p = P(); if (p._rexp2 == null) p._rexp2 = p.Rexp; p.Rexp = Math.max(p.Rexp, 16); },
     ex:() => { const p = P(); if (p._rexp2 != null) { p.Rexp = p._rexp2; delete p._rexp2; } },
@@ -115,7 +115,7 @@ const FIXES = {
   toVC:['Switch to assist-control', () => { const v = Sx.vent; v.mode = 'VC'; v.RR = Math.max(v.RR, 14); return 'Assist-control VC, rate ' + v.RR + ': every minute is covered even without effort.'; }],
   rateUp:['Rate 28', () => { Sx.vent.RR = 28; return 'Rate 28: minute ventilation now closer to what the acidosis needs. Check auto-PEEP and a gas.'; }],
   rateDown:['Rate −4', () => { Sx.vent.RR = Math.max(8, Sx.vent.RR - 4); return 'Rate ' + Sx.vent.RR + ': longer expiration, less trapping.'; }],
-  peepUp:['PEEP +3', () => { Sx.vent.PEEP = Math.min(20, Sx.vent.PEEP + 3); return 'PEEP ' + Sx.vent.PEEP + ': the trapped pressure is now partly cancelled, so less effort is needed to trigger.'; }],
+  peepUp:['PEEP +3', () => { Sx.vent.PEEP = Math.min(20, Sx.vent.PEEP + 3); return 'PEEP ' + Sx.vent.PEEP + ': the trapped pressure is now partly canceled, so less effort is needed to trigger.'; }],
   expHold:['Expiratory hold', null],
   esensUp:['Cycle-off 45%', () => { const v = Sx.vent; if (v.mode !== 'PS') { v.mode = 'PS'; } v.Esens = 45; return 'Pressure support with cycle-off 45%: the breath ends when flow falls to 45% of its peak, in step with the patient.'; }],
   hold:['Sedation hold', () => { Sx.meds.hold = true; return 'Sedatives and opioids paused (spontaneous awakening trial). Drive returns over minutes.'; }],
@@ -157,11 +157,11 @@ export function initBehave(p, d) {
 .bh-fix{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
 .bh-msg{font-size:.86em;background:#0e2a1e;border:1px solid #2f8f62;border-radius:7px;padding:4px 8px;margin:4px 0;display:none}.bh-msg.on{display:block}`));
 }
-export function openBehave() { draw(); pop.open('🧍 Patient behaviour on the ventilator'); clearInterval(tmr); tmr = setInterval(() => { if (!pop.el.classList.contains('on')) return clearInterval(tmr); if (!pop.el.classList.contains('min')) live(); }, 700); }
+export function openBehave() { draw(); pop.open('🧍 Patient behavior on the ventilator'); clearInterval(tmr); tmr = setInterval(() => { if (!pop.el.classList.contains('on')) return clearInterval(tmr); if (!pop.el.classList.contains('min')) live(); }, 700); }
 function draw() {
   const b = pop.body; b.innerHTML = '';
   b.append(h('div', {class:'small'}, 'Choose how the patient is acting. The breathing muscles in the model change, so the waveforms, alarms, gas and vitals show what really happens, and only the right fix settles it.'));
-  if (!onVent()) b.append(h('div', {class:'note'}, 'Not on the ventilator yet: most of these show best after intubation (Intubate in the ventilator console), but pain, acidosis and apnoea also act on spontaneous breathing.'));
+  if (!onVent()) b.append(h('div', {class:'note'}, 'Not on the ventilator yet: most of these show best after intubation (Intubate in the ventilator console), but pain, acidosis and apnea also act on spontaneous breathing.'));
   const g = h('div', {class:'bh-grid'}), cur = Sx.beh || 'calm';
   for (const [k, B] of Object.entries(BEH)) g.append(h('button', {'aria-pressed':k === cur, onclick:() => { setBeh(k); lastSay = ''; draw(); }}, `<span class="ic">${B.ic}</span><span>${esc(B.n)}</span>`));
   b.append(g);
@@ -192,6 +192,6 @@ function live() {
     ['Missed/min', M.missed, M.missed > 2], ['Double/min', M.double, M.double > 2], ['Auto/min', M.auto, M.auto > 2],
     ['pH', f(Sx.pH, 2), Sx.pH < 7.3 || Sx.pH > 7.5], ['PaCO2', f(Sx.PaCO2), Sx.PaCO2 > 50 || Sx.PaCO2 < 30], ['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90], ['HR', f(Sx.HR), Sx.HR > 120], ['MAP', f(Sx.MAP), Sx.MAP < 65],
     ['Sedation', Math.round((Sx.medSed || 0) * 100) + '%'], ['Analgesia', Math.round((Sx.medAn || 0) * 100) + '%']]
-    .map(([n, v, bad]) => `<span class="${bad ? 'bad' : ''}">${n} <b>${v}</b></span>`).join('') + (Sx.backup ? '<span class="bad"><b>Apnoea backup on</b></span>' : '');
+    .map(([n, v, bad]) => `<span class="${bad ? 'bad' : ''}">${n} <b>${v}</b></span>`).join('') + (Sx.backup ? '<span class="bad"><b>Apnea backup on</b></span>' : '');
   if (bar) bar.style.width = Math.round((Sx.behI || 0) * 100) + '%';
 }

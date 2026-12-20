@@ -200,7 +200,7 @@ function renderKey() {
   const el = $('#ckey'); if (!UI.scn) { el.hidden = true; return; }
   const items = C.S.xray ? [['#dfe8ee', 'Bone (X-ray)', 'solid'], ['#c9ced6', 'Metal shows bright white on X-ray', 'metal']] : FX.legend();
   const sig = JSON.stringify(items); if (sig === keySig && !el.hidden) return; keySig = sig; el.hidden = false;
-  el.innerHTML = '<b>Colour key:</b>' + items.map(([c, n, k]) => `<span><i class="${k}" style="background:${c};color:${c}"></i>${esc(n)}</span>`).join('');
+  el.innerHTML = '<b>Color key:</b>' + items.map(([c, n, k]) => `<span><i class="${k}" style="background:${c};color:${c}"></i>${esc(n)}</span>`).join('');
 }
 C.on('xray', () => renderKey());
 // ---------- injury phase chips under the timeline ----------
@@ -345,7 +345,7 @@ function renderLayers() {
    <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Cut position</span><input type="range" id="cutpos" min="-100" max="100" value="${Math.round(C.S.clip.pos * 100)}" aria-label="Cut position"></div>
    <div class="sec">Show only one body part</div><p class="note" style="margin-top:0">Hides everything else so you can study one part at a time.</p><div class="bar2"><button class="btn" data-zone="" aria-pressed="${!C.S.zone}">Whole body</button></div>
    ${C.ZONES.map(z => `<div class="zone"><h5>${esc(z.n)}</h5><div class="grid2">${z.subs.length > 1 ? `<button class="btn" data-zone="${z.k}" aria-pressed="${C.S.zone === z.k}">All</button>` : ''}${z.subs.map(s => { const k = z.k + (z.subs.length > 1 ? ':' + s[0] : ''); return `<button class="btn" data-zone="${k}" aria-pressed="${C.S.zone === k}">${esc(s[1])}</button>`; }).join('')}</div></div>`).join('')}
-   <div class="sec">Muscle colours</div><div class="bar2"><button class="btn" data-mc="natural" aria-pressed="${C.S.mcol === 'natural'}">Natural</button><button class="btn" data-mc="distinct" aria-pressed="${C.S.mcol === 'distinct'}">Every muscle different</button><button class="btn" data-mc="group" aria-pressed="${C.S.mcol === 'group'}">By group</button></div>
+   <div class="sec">Muscle colors</div><div class="bar2"><button class="btn" data-mc="natural" aria-pressed="${C.S.mcol === 'natural'}">Natural</button><button class="btn" data-mc="distinct" aria-pressed="${C.S.mcol === 'distinct'}">Every muscle different</button><button class="btn" data-mc="group" aria-pressed="${C.S.mcol === 'group'}">By group</button></div>
    <div class="lay" style="grid-template-columns:auto minmax(0,1fr)"><span>Muscle outlines</span><input type="range" id="rimR" min="0" max="100" value="${Math.round(C.RIM.value * 100)}" aria-label="Muscle outline strength"></div>
    <div class="sec">Go to a region</div><div class="grid2">${Object.entries(C.REGIONS).map(([k, r]) => `<button class="btn" data-reg="${k}">${esc(r.n)}</button>`).join('')}</div>
    <div class="sec">Show joint ligaments</div><div class="grid2"><button class="btn" data-lg="knee">Knee</button><button class="btn" data-lg="ankle">Ankle</button><button class="btn" data-lg="shoulder">Shoulder</button><button class="btn" data-lg="elbow">Elbow</button><button class="btn" data-lg="hand">Wrist and thumb</button></div>

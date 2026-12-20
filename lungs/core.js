@@ -10,7 +10,7 @@ export const LAYERS = [
   {id:'pa', name:'Pulmonary arteries', cats:['pa'], on:true},
   {id:'pv', name:'Pulmonary veins', cats:['pv'], on:true},
   {id:'heart', name:'Heart, aorta and great veins', cats:['heart', 'aorta', 'cava'], on:true},
-  {id:'medi', name:'Oesophagus and larynx', cats:['eso', 'cart_l'], on:true},
+  {id:'medi', name:'Esophagus and larynx', cats:['eso', 'cart_l'], on:true},
   {id:'thy', name:'Thymus (fatty in adults)', cats:['thymus'], on:false},
   {id:'diaph', name:'Diaphragm', cats:['diaph'], on:true},
   {id:'ribs', name:'Ribs, sternum, spine', cats:['rib', 'cart', 'vert', 'bone'], on:false},
@@ -121,16 +121,16 @@ vec3 vqCol(vec3 p, int lobe, float dens){
   return c*(0.8+0.2*vn(p*3.0));
 }
 vec3 lesCol(float ty){
-  if(ty<1.5) return vec3(0.46,0.13,0.14);        // consolidation (red hepatisation)
-  if(ty<2.5) return vec3(0.33,0.07,0.12);        // haemorrhage / contusion
-  if(ty<3.5) return vec3(0.86,0.84,0.78);        // tumour
+  if(ty<1.5) return vec3(0.46,0.13,0.14);        // consolidation (red hepatization)
+  if(ty<2.5) return vec3(0.33,0.07,0.12);        // hemorrhage / contusion
+  if(ty<3.5) return vec3(0.86,0.84,0.78);        // tumor
   if(ty<4.5) return vec3(0.38,0.06,0.09);        // infarct
   if(ty<5.5) return vec3(0.93,0.90,0.88);        // bulla
   if(ty<6.5) return vec3(0.88,0.82,0.6);         // caseous cavity
   if(ty<7.5) return vec3(0.78,0.58,0.56);        // ground glass
   return vec3(0.85,0.75,0.35);                   // pus / abscess
 }
-// returns how dense (airless) the tissue is at p: 0 aerated .. 1 solid; colours col
+// returns how dense (airless) the tissue is at p: 0 aerated .. 1 solid; colors col
 float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float bh){
   float dens=0.0;
   int side = lobe<3?0:1;
@@ -139,7 +139,7 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float 
   // ARDS: heavy, wet, dusky dependent lung; patchy elsewhere
   if(uDiff.x>0.0){ float w=uDiff.x*clamp(smoothstep(0.25,0.75,dep+0.25*(n1-0.5))*0.9 + 0.35*smoothstep(0.55,0.8,n1),0.0,1.0);
     col=mix(col, mix(vec3(0.42,0.1,0.12),vec3(0.55,0.2,0.2),n2), w*0.9); rough=mix(rough,0.35,w); dens=max(dens,w*0.9); }
-  // pulmonary oedema: perihilar "bat wing" plus dependent fluid
+  // pulmonary edema: perihilar "bat wing" plus dependent fluid
   if(uDiff.y>0.0){ vec3 hs=side==0?vec3(-2.0,3.0,-1.5):vec3(2.5,3.0,-1.5); float w=uDiff.y*clamp(exp(-dot(p-hs,p-hs)/45.0)*1.3+0.45*dep+0.2*(n1-0.5),0.0,1.0);
     col=mix(col, vec3(0.62,0.27,0.27), w*0.8); rough=mix(rough,0.18,w); dens=max(dens,w*0.75); }
   // fibrosis (UIP): basal, subpleural, cobblestone honeycombing
@@ -159,7 +159,7 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float 
     float d=distance(p,L.xyz); float r=L.w*(0.85+0.3*(vn(p*1.7+float(i))-0.5));
     float w=K.y*(1.0-smoothstep(r*0.55,r,d)); if(w<=0.0) continue;
     vec3 lc=lesCol(K.x);
-    if(K.x>5.5 && K.x<6.5){ float rim=smoothstep(r*0.35,r*0.5,d); lc=mix(vec3(0.08,0.06,0.05),lc,rim); }   // cavity: hollow centre
+    if(K.x>5.5 && K.x<6.5){ float rim=smoothstep(r*0.35,r*0.5,d); lc=mix(vec3(0.08,0.06,0.05),lc,rim); }   // cavity: hollow center
     if(K.x>7.5){ lc=mix(vec3(0.85,0.75,0.35),vec3(0.5,0.12,0.12),smoothstep(r*0.3,r*0.6,d)); }
     col=mix(col, lc*(0.85+0.3*n2), w*0.92); rough=mix(rough, K.x>2.5&&K.x<3.5?0.7:0.45, w);
     if(K.x>2.5&&K.x<3.5) bh+=w*vn(p*6.0)*1.5;

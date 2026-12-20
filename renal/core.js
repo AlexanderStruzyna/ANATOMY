@@ -55,7 +55,7 @@ const SHADE = {
     col=mix(col,vec3(0.88,0.76,0.66),uPale*0.6); col=mix(col,vec3(0.25,0.05,0.22),uCong*0.6);
     float ab=smoothstep(0.74,0.86,fbm(vL*2.2+5.0)); col=mix(col,vec3(0.95,0.88,0.5),ab*uPyelo);
     float ang=atan(vL.y,vL.x-0.3); float wedge=smoothstep(0.02,0.0,abs(ang-uInfA.x)-uInfA.y*0.5);
-    col=mix(col,vec3(0.94,0.87,0.68),wedge*uInf); col=mix(col,vec3(0.5,0.04,0.05),uInf*(1.0-smoothstep(0.0,0.07,abs(abs(ang-uInfA.x)-uInfA.y*0.5)))*0.85);   // pale wedge with a haemorrhagic rim
+    col=mix(col,vec3(0.94,0.87,0.68),wedge*uInf); col=mix(col,vec3(0.5,0.04,0.05),uInf*(1.0-smoothstep(0.0,0.07,abs(abs(ang-uInfA.x)-uInfA.y*0.5)))*0.85);   // pale wedge with a hemorrhagic rim
     float gr=smoothstep(0.35,0.7,cells(vL*3.0)); col*=1.0-uScar*0.3*gr; col=mix(col,vec3(0.6,0.48,0.44),uScar*0.3);`,
   med:`vec3 A=uAp[int(vPy+0.5)], X=uAx[int(vPy+0.5)]; vec3 w=vL-A; float t=dot(w,X); vec3 r=w-t*X;
     vec3 e1=normalize(abs(X.z)<0.9?cross(X,vec3(0,0,1)):cross(X,vec3(1,0,0))); vec3 e2=cross(X,e1);
@@ -443,9 +443,9 @@ export function setVis(vis = {}) {
   graft(vis.graft);
   if (kv.necro) {   // papillary necrosis: dead, dark papillary tips in the close-up, and one sloughed papilla in the pelvis
     const nm = new THREE.MeshPhysicalMaterial({color:0x3a2418, roughness:0.85});
-    const put = (g, pyr) => { pyr.slice(0, 15).forEach((P, i) => { if (i % 2 && kv.necro < 1) return; const m = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.6, 12), nm); const d = new THREE.Vector3(...P.d).normalize(); m.position.set(P.apex[0] - d.x * 0.22, P.apex[1] - d.y * 0.22, 0.12); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.clone().negate()); tag(m, 'Necrotic papilla', 'papnec', 'The papillary tip has died: it turns grey-black, separates and can slough into the calyx and ureter, where it blocks like a stone. The papilla is at the end of the vasa recta, the most oxygen-poor tissue in the body.'); g.add(m); }); };
+    const put = (g, pyr) => { pyr.slice(0, 15).forEach((P, i) => { if (i % 2 && kv.necro < 1) return; const m = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.6, 12), nm); const d = new THREE.Vector3(...P.d).normalize(); m.position.set(P.apex[0] - d.x * 0.22, P.apex[1] - d.y * 0.22, 0.12); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.clone().negate()); tag(m, 'Necrotic papilla', 'papnec', 'The papillary tip has died: it turns gray-black, separates and can slough into the calyx and ureter, where it blocks like a stone. The papilla is at the end of the vasa recta, the most oxygen-poor tissue in the body.'); g.add(m); }); };
     put(extraK, S.meta.kid.pyr); if (S.meta.kidh?.pyr) put(extraK.userData.h, S.meta.kidh.pyr);
-    const sl = rock(0.45, 0.35, nm); sl.position.set(-2.6, -0.4, 0.5); tag(sl, 'Sloughed papilla in the renal pelvis', 'papnec', 'A sloughed papilla can pass down the ureter (colic, haematuria, sometimes passed as tissue in the urine) or block it. Send any passed tissue for histology.'); extraK.add(sl);
+    const sl = rock(0.45, 0.35, nm); sl.position.set(-2.6, -0.4, 0.5); tag(sl, 'Sloughed papilla in the renal pelvis', 'papnec', 'A sloughed papilla can pass down the ureter (colic, hematuria, sometimes passed as tissue in the urine) or block it. Send any passed tissue for histology.'); extraK.add(sl);
   }
   bodyFindings(vis);
   if (kv.cysts) cysts(lvl(kv.cysts), kv.side || 'both', kv.cystBleed);
@@ -453,7 +453,7 @@ export function setVis(vis = {}) {
   if (kv.tumor) tumour(kv.side || 'R');
   if (bd.clot) { const m = rock(0.9, 0.5, MAT.clot); m.position.copy(S.byK.bladder.c0).add(new THREE.Vector3(0.4, -0.8, -0.5)); tag(m, 'Clot in the bladder', 'clot'); extra.add(m); const m2 = rock(1.3, 0.4, MAT.clot); m2.position.set(0.6, -0.4, -1.6); tag(m2, 'Clot in the bladder', 'clot'); extraB.add(m2); }
   if (bd.tumor) {   // papillary urothelial carcinoma: a frond-like growth on the left lateral wall (close-up) and a filling defect in the body bladder
-    const tm = new THREE.MeshPhysicalMaterial({color:0xd8826e, roughness:0.55, clearcoat:0.3}), info = 'Papillary urothelial carcinoma: fronds of tumour with fibrovascular cores grow into the lumen and bleed (painless haematuria). Muscle invasion (T2 or more) decides between TURBT with intravesical therapy and radical treatment.';
+    const tm = new THREE.MeshPhysicalMaterial({color:0xd8826e, roughness:0.55, clearcoat:0.3}), info = 'Papillary urothelial carcinoma: fronds of tumor with fibrovascular cores grow into the lumen and bleed (painless hematuria). Muscle invasion (T2 or more) decides between TURBT with intravesical therapy and radical treatment.';
     const g = new THREE.Group(); g.position.set(2.9, 1.0, -1.9); const base = rock(0.7, 0.3, tm); base.scale.set(1, 1, 0.6); g.add(tag(base, 'Bladder cancer (papillary)', 'blca', info));
     const rr = mulberry(5); for (let i = 0; i < 26; i++) { const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.45 + rr() * 0.4, 4, 8), tm); const a = rr() * Math.PI * 2, b = rr() * 1.2; f.position.set(-0.3 - Math.cos(b) * 0.5, Math.sin(a) * 0.55 * Math.sin(b), Math.cos(a) * 0.55 * Math.sin(b)); f.lookAt(f.position.clone().multiplyScalar(3).add(new THREE.Vector3(-1, 0, 0))); f.rotateX(Math.PI / 2); g.add(tag(f, 'Bladder cancer (papillary)', 'blca', info)); }
     extraB.add(g); const bm = rock(0.8, 0.35, tm); bm.position.copy(S.byK.bladder.c0).add(new THREE.Vector3(1.6, 0.4, -0.4)); tag(bm, 'Bladder cancer (papillary)', 'blca', info); extra.add(bm);
@@ -466,7 +466,7 @@ export function setVis(vis = {}) {
   if (bd.rupture) {   // extraperitoneal rupture with a pelvic fracture: haematoma and extravasated urine around the bladder base and prostate
     const hm = new THREE.MeshPhysicalMaterial({color:0x8a1020, roughness:0.5, transparent:true, opacity:0.55, depthWrite:false});
     const c0 = S.byK.bladder.c0;
-    for (const [dx, dy, dz, r] of [[0, -1.6, 1.4, 2.4], [-1.9, -1.2, 0.4, 1.7], [1.8, -1.4, 0.6, 1.6], [0, -3, 0.2, 1.5]]) { const m = rock(r, 0.3, hm); m.position.copy(c0).add(new THREE.Vector3(dx, dy, dz)); m.scale.set(1.2, 0.8, 1); tag(m, 'Pelvic haematoma and extravasated urine', 'rupt', 'Extraperitoneal bladder rupture (about 85%, with pelvic fractures): urine and blood leak into the space of Retzius around the bladder base and prostate. CT cystogram shows flame-shaped contrast around the bladder. Intraperitoneal rupture (dome, full bladder, blow to the lower abdomen) leaks into the peritoneal cavity and needs surgery.'); m.renderOrder = 8; extra.add(m); }
+    for (const [dx, dy, dz, r] of [[0, -1.6, 1.4, 2.4], [-1.9, -1.2, 0.4, 1.7], [1.8, -1.4, 0.6, 1.6], [0, -3, 0.2, 1.5]]) { const m = rock(r, 0.3, hm); m.position.copy(c0).add(new THREE.Vector3(dx, dy, dz)); m.scale.set(1.2, 0.8, 1); tag(m, 'Pelvic hematoma and extravasated urine', 'rupt', 'Extraperitoneal bladder rupture (about 85%, with pelvic fractures): urine and blood leak into the space of Retzius around the bladder base and prostate. CT cystogram shows flame-shaped contrast around the bladder. Intraperitoneal rupture (dome, full bladder, blow to the lower abdomen) leaks into the peritoneal cavity and needs surgery.'); m.renderOrder = 8; extra.add(m); }
     const tear = rock(0.7, 0.6, MAT.clot); tear.position.copy(c0).add(new THREE.Vector3(1.6, -0.6, 1.5)); tag(tear, 'Tear in the bladder wall', 'rupt'); extra.add(tear);
   }
   if (vis.aaa) { const g = new THREE.SphereGeometry(2.4, 32, 20); const m = new THREE.Mesh(g, MAT.art); m.scale.set(1, 1.6, 1); m.position.set(1.2, 99, 9); tag(m, 'Abdominal aortic aneurysm', 'aaa'); extra.add(m); }
@@ -491,13 +491,13 @@ function bodyFindings(vis) {
   const sm = (col, op, rough = 0.6) => new THREE.MeshPhysicalMaterial({color:col, roughness:rough, transparent:op < 1, opacity:op, depthWrite:op >= 1, clearcoat:0.3});
   for (const s of sides(vis.rvt)) {
     const p = S.byK['rv' + s]; if (!p) continue; const L = lineOf(p);
-    const t = tube(L.map(v => v.clone()), 0.62, sm(0x5a0a12, 1, 0.8), 24); tag(t, 'Renal vein thrombus', 'rvt', 'Clot filling the renal vein (shown thicker than the vein so it can be seen). In nephrotic syndrome, especially membranous nephropathy with albumin under 2.5 g/dL, loss of antithrombin and high fibrinogen make blood clot. Acute: flank pain, haematuria, a swollen kidney, rising creatinine; it can extend into the IVC and embolise to the lungs. The left renal vein is longer, so it is the usual site.'); extra.add(t);
+    const t = tube(L.map(v => v.clone()), 0.62, sm(0x5a0a12, 1, 0.8), 24); tag(t, 'Renal vein thrombus', 'rvt', 'Clot filling the renal vein (shown thicker than the vein so it can be seen). In nephrotic syndrome, especially membranous nephropathy with albumin under 2.5 g/dL, loss of antithrombin and high fibrinogen make blood clot. Acute: flank pain, hematuria, a swollen kidney, rising creatinine; it can extend into the IVC and embolize to the lungs. The left renal vein is longer, so it is the usual site.'); extra.add(t);
     if (vis.rvtIvc) { const iv = S.byK.ivc; if (iv) { const c = L[0].clone(); const t2 = tube([c, c.clone().add(new THREE.Vector3(s === 'L' ? -0.6 : 0.6, 2.5, 0)), c.clone().add(new THREE.Vector3(s === 'L' ? -0.8 : 0.8, 5, 0))], 0.9, sm(0x5a0a12, 1, 0.8), 12); tag(t2, 'Thrombus extending into the IVC', 'rvt'); extra.add(t2); } }
   }
   for (const s of sides(vis.ras)) {
     const p = S.byK['ra' + s]; if (!p) continue; const L = lineOf(p); const o = L[Math.min(1, L.length - 1)], d = L[Math.min(2, L.length - 1)].clone().sub(L[0]).normalize();
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.24, 10, 24), sm(0xe8d27a, 1, 0.5)); ring.position.copy(o); ring.lookAt(o.clone().add(d)); ring.renderOrder = 10; ring.material.depthTest = false; ring.material.transparent = true;
-    tag(ring, 'Renal artery stenosis (ostial plaque)', 'ras', 'Atherosclerotic plaque narrowing the origin of the renal artery (about 90% of renovascular disease; older smokers, vascular disease). Fibromuscular dysplasia instead causes a "string of beads" in the mid to distal artery of younger women. Lower pressure beyond the narrowing releases renin: high-renin hypertension, a small kidney, flash pulmonary oedema and a creatinine rise over 30% on ACEi/ARB.'); extra.add(ring);
+    tag(ring, 'Renal artery stenosis (ostial plaque)', 'ras', 'Atherosclerotic plaque narrowing the origin of the renal artery (about 90% of renovascular disease; older smokers, vascular disease). Fibromuscular dysplasia instead causes a "string of beads" in the mid to distal artery of younger women. Lower pressure beyond the narrowing releases renin: high-renin hypertension, a small kidney, flash pulmonary edema and a creatinine rise over 30% on ACEi/ARB.'); extra.add(ring);
   }
   for (const s of sides(vis.abscess)) {
     const k = S.byK['kid' + s]; if (!k) continue; const m = rock(2.2, 0.35, sm(0xd9c25a, 0.7, 0.4)); m.position.copy(k.c0).add(new THREE.Vector3(s === 'R' ? -2.6 : 2.6, -2.2, -1.6)); m.scale.set(0.9, 1.5, 0.9); m.renderOrder = 8;
@@ -505,7 +505,7 @@ function bodyFindings(vis) {
   }
   for (const s of sides(vis.haematoma)) {
     const k = S.byK['kid' + s]; if (!k) continue;
-    for (const [dx, dy, dz, r] of [[0, 0, -1.2, 3.4], [s === 'R' ? -1.8 : 1.8, -3, -0.4, 2.4], [s === 'R' ? -1.2 : 1.2, 3, -0.6, 2]]) { const m = rock(r, 0.3, sm(0x7a0c18, 0.45, 0.5)); m.position.copy(k.c0).add(new THREE.Vector3(dx, dy, dz)); m.renderOrder = 8; tag(m, 'Perirenal haematoma', 'haem', 'Blood collected around the kidney inside Gerota fascia, which tamponades most low-grade injuries. Active contrast extravasation on CT means ongoing arterial bleeding: angiographic embolisation if the patient responds to fluid, surgery if unstable.'); extra.add(m); }
+    for (const [dx, dy, dz, r] of [[0, 0, -1.2, 3.4], [s === 'R' ? -1.8 : 1.8, -3, -0.4, 2.4], [s === 'R' ? -1.2 : 1.2, 3, -0.6, 2]]) { const m = rock(r, 0.3, sm(0x7a0c18, 0.45, 0.5)); m.position.copy(k.c0).add(new THREE.Vector3(dx, dy, dz)); m.renderOrder = 8; tag(m, 'Perirenal hematoma', 'haem', 'Blood collected around the kidney inside Gerota fascia, which tamponades most low-grade injuries. Active contrast extravasation on CT means ongoing arterial bleeding: angiographic embolization if the patient responds to fluid, surgery if unstable.'); extra.add(m); }
   }
   if (vis.rpf) {   // retroperitoneal fibrosis: a fibrous mantle round the infrarenal aorta and iliac arteries
     const ao = S.byK.aorta; if (ao) { const L = lineOf(ao).sort((a, b) => a.y - b.y); const lo = L[0], up = L.find(v => v.y > lo.y + 8) || L[L.length - 1];
@@ -516,7 +516,7 @@ function bodyFindings(vis) {
     const t = tube([[27.4, 82.6, 12.1], [27.3, 86, 11.2], [27.2, 90, 9.8]], 0.5, sm(0x4a0810, 1, 0.8), 16); t.renderOrder = 8; t.material.depthTest = false; t.material.transparent = true;
     tag(t, 'Thrombus in the fistula vein', 'avfclot', 'Clot in the outflow vein, usually on a stenosis from intimal hyperplasia near the anastomosis. Loss of thrill and bruit is the sign; low blood pressure, dehydration and compression after needling are triggers. Treat within 24-48 h: endovascular thrombectomy with angioplasty of the stenosis, or surgical thrombectomy. Never needle a thrombosed fistula.'); extra.add(t);
   }
-  if (vis.pelvicMass) { const bl = S.byK.bladder; if (bl) { const m = rock(3.0, 0.4, sm(0xcaa07a, 1, 0.7)); m.position.copy(bl.c0).add(new THREE.Vector3(0, 0.8, -3.6)); m.scale.set(1.5, 1, 1); tag(m, 'Pelvic tumour encasing both ureters', 'mass', 'Advanced cervical, bladder, prostate or rectal cancer (or retroperitoneal fibrosis) can trap both distal ureters, causing painless bilateral hydronephrosis and post-renal AKI. Decompress with nephrostomies (retrograde stents often fail with external compression).'); extra.add(m); } }
+  if (vis.pelvicMass) { const bl = S.byK.bladder; if (bl) { const m = rock(3.0, 0.4, sm(0xcaa07a, 1, 0.7)); m.position.copy(bl.c0).add(new THREE.Vector3(0, 0.8, -3.6)); m.scale.set(1.5, 1, 1); tag(m, 'Pelvic tumor encasing both ureters', 'mass', 'Advanced cervical, bladder, prostate or rectal cancer (or retroperitoneal fibrosis) can trap both distal ureters, causing painless bilateral hydronephrosis and post-renal AKI. Decompress with nephrostomies (retrograde stents often fail with external compression).'); extra.add(m); } }
   // hydroureter: urine-filled dilated ureter from the pelvis down to the level of the block
   for (const s of sides(vis.hydro)) {
     const line = S.ureLine?.[s]; if (!line?.length) continue;
@@ -540,14 +540,14 @@ function graft(g) {
   const pivot = new THREE.Group(); pivot.add(inner); pivot.scale.setScalar(0.95 * (1 + 0.12 * rej)); pivot.rotation.set(0.25, 0.15, -0.45);
   const ec = ea.geo.boundingBox.getCenter(new THREE.Vector3());
   pivot.position.copy(ec).add(new THREE.Vector3(-4.2, 3.2, 2.6)); grp.add(pivot);
-  tag(inner, 'Transplanted kidney (right iliac fossa)', 'graft', 'The donor kidney sits in the iliac fossa, outside the peritoneum, so it is easy to feel, scan and biopsy. Its artery joins the external iliac artery and its vein the external iliac vein; the ureter is tunnelled into the bladder dome (Lich-Gregoir) over a stent that is removed at about 4-6 weeks. The native kidneys usually stay in place.');
+  tag(inner, 'Transplanted kidney (right iliac fossa)', 'graft', 'The donor kidney sits in the iliac fossa, outside the peritoneum, so it is easy to feel, scan and biopsy. Its artery joins the external iliac artery and its vein the external iliac vein; the ureter is tunneled into the bladder dome (Lich-Gregoir) over a stent that is removed at about 4-6 weeks. The native kidneys usually stay in place.');
   pivot.updateMatrixWorld(true);
   const hil = new THREE.Vector3(1.8, -0.3, 0.6).applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(pivot.rotation)).add(pivot.position);
   const vc = ev ? ev.geo.boundingBox.getCenter(new THREE.Vector3()) : ec.clone().add(new THREE.Vector3(-0.5, -1, -1));
   const a = tube([hil, hil.clone().lerp(ec, 0.5).add(new THREE.Vector3(0, 0.6, 0.8)), ec.clone().add(new THREE.Vector3(-0.6, 0.6, 0.6))], 0.32, MAT.art, 30); tag(a, 'Transplant renal artery', 'graft', 'End-to-side to the external iliac artery. Transplant renal artery stenosis (months later) causes hypertension, rising creatinine and a high peak systolic velocity on Doppler.');
-  const v = tube([hil.clone().add(new THREE.Vector3(0, -0.5, 0.4)), hil.clone().lerp(vc, 0.5).add(new THREE.Vector3(0, 0, 1.2)), vc.clone().add(new THREE.Vector3(-0.6, 0.6, 0.8))], g.rvt ? 0.5 : 0.38, g.rvt ? new THREE.MeshPhysicalMaterial({color:0x4a0810, roughness:0.8}) : MAT.vein, 30); tag(v, g.rvt ? 'Thrombosed transplant renal vein' : 'Transplant renal vein', 'graft', 'End-to-side to the external iliac vein. Early renal vein thrombosis (first week) causes sudden pain, swelling, haematuria and anuria; Doppler shows reversed diastolic arterial flow.');
+  const v = tube([hil.clone().add(new THREE.Vector3(0, -0.5, 0.4)), hil.clone().lerp(vc, 0.5).add(new THREE.Vector3(0, 0, 1.2)), vc.clone().add(new THREE.Vector3(-0.6, 0.6, 0.8))], g.rvt ? 0.5 : 0.38, g.rvt ? new THREE.MeshPhysicalMaterial({color:0x4a0810, roughness:0.8}) : MAT.vein, 30); tag(v, g.rvt ? 'Thrombosed transplant renal vein' : 'Transplant renal vein', 'graft', 'End-to-side to the external iliac vein. Early renal vein thrombosis (first week) causes sudden pain, swelling, hematuria and anuria; Doppler shows reversed diastolic arterial flow.');
   grp.add(a, v);
-  if (bl) { const dome = bl.c0.clone().add(new THREE.Vector3(-1.8, 2.2, 1.2)); const ur = tube([hil.clone().add(new THREE.Vector3(0.2, -1, 0.2)), hil.clone().lerp(dome, 0.5).add(new THREE.Vector3(0.5, 0, 1.5)), dome], 0.22, MAT.ureter, 30); tag(ur, 'Transplant ureter', 'graft', 'Short ureter joined to the bladder dome. Leaks (early) and strictures (often ischaemic, or from BK virus) cause rising creatinine with hydronephrosis of the graft on ultrasound.'); grp.add(ur); }
+  if (bl) { const dome = bl.c0.clone().add(new THREE.Vector3(-1.8, 2.2, 1.2)); const ur = tube([hil.clone().add(new THREE.Vector3(0.2, -1, 0.2)), hil.clone().lerp(dome, 0.5).add(new THREE.Vector3(0.5, 0, 1.5)), dome], 0.22, MAT.ureter, 30); tag(ur, 'Transplant ureter', 'graft', 'Short ureter joined to the bladder dome. Leaks (early) and strictures (often ischemic, or from BK virus) cause rising creatinine with hydronephrosis of the graft on ultrasound.'); grp.add(ur); }
   G.body.add(grp); S.graft = grp;
 }
 function scaleAbout(mesh, c, s) { mesh.scale.setScalar(s); mesh.position.copy(c).multiplyScalar(1 - s); }
@@ -557,7 +557,7 @@ function rock(r, rough, mat, spiky) {
   for (let i = 0; i < a.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(a, i), n = v.clone().normalize(); const s = Math.sin(v.x * 9.1 + v.y * 3.3) * Math.cos(v.z * 7.7 - v.x * 2.1); v.add(n.multiplyScalar(r * rough * (spiky ? Math.max(0, s) ** 3 * 1.4 : s * 0.4))); a.setXYZ(i, v.x, v.y, v.z); }
   g.computeVertexNormals(); return new THREE.Mesh(g, mat);
 }
-const STONE = {caox:[0x5a4030, 'Calcium oxalate stone (about 75% of stones): hard, dark, often spiky; radio-opaque'], uric:[0xd08a2a, 'Uric acid stone: smooth, orange; radiolucent on plain film, seen on CT; dissolves with urine alkalinisation'],
+const STONE = {caox:[0x5a4030, 'Calcium oxalate stone (about 75% of stones): hard, dark, often spiky; radio-opaque'], uric:[0xd08a2a, 'Uric acid stone: smooth, orange; radiolucent on plain film, seen on CT; dissolves with urine alkalinization'],
   struvite:[0x9c8a58, 'Struvite (magnesium ammonium phosphate) stone: grows into a staghorn with urease-producing bacteria such as Proteus'], cystine:[0xe0d070, 'Cystine stone: waxy yellow, hexagonal crystals; inherited cystinuria']};
 function placeStone(st) {
   const [col, txt] = STONE[st.type || 'caox']; const mat = new THREE.MeshPhysicalMaterial({color:col, roughness:0.85, clearcoat:0.1});
@@ -607,7 +607,7 @@ function cysts(level, side, bleed) {
     const m = new THREE.Mesh(new THREE.CircleGeometry(r, 32), hb ? hm : cfl); m.position.set(Math.cos(a) * 2.6 * rr + 0.1, Math.sin(a) * 5 * rr, 0.05 + i * 0.0004);
     if (m.position.x < -1.2 && Math.abs(m.position.y) < 2.5) m.position.x += 2.2;
     const rim = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.03, r * 0.07), 8, 32), cwall); rim.position.copy(m.position); extraK.add(rim);
-    tag(m, hb ? 'Haemorrhage into a cyst' : 'Renal cyst (ADPKD)', hb ? 'cystbleed' : 'cyst', hb ? 'Bleeding into a cyst: sudden flank pain, often with haematuria when the cyst connects to the collecting system. Usually settles with rest, fluids and analgesia (avoid NSAIDs with reduced kidney function); fever suggests infection instead.' : undefined); extraK.add(m);
+    tag(m, hb ? 'Hemorrhage into a cyst' : 'Renal cyst (ADPKD)', hb ? 'cystbleed' : 'cyst', hb ? 'Bleeding into a cyst: sudden flank pain, often with hematuria when the cyst connects to the collecting system. Usually settles with rest, fluids and analgesia (avoid NSAIDs with reduced kidney function); fever suggests infection instead.' : undefined); extraK.add(m);
   }
 }
 // emphysematous pyelonephritis: gas bubbles dissecting through the parenchyma (and around the kidney when severe)
@@ -698,7 +698,7 @@ function bagParts(at) {
 }
 export const DEVICES = {
   foley:'Urethral (Foley) catheter', coude:'Coudé-tip urethral catheter', spc:'Suprapubic catheter', cbi:'Three-way catheter with continuous bladder irrigation',
-  nephR:'Right percutaneous nephrostomy', stentR:'Right ureteral (double-J) stent', hd:'Tunnelled dialysis catheter (right IJ)',
+  nephR:'Right percutaneous nephrostomy', stentR:'Right ureteral (double-J) stent', hd:'Tunneled dialysis catheter (right IJ)',
   fem:'Temporary dialysis catheter (right femoral vein)', avf:'Left radiocephalic arteriovenous fistula', pd:'Peritoneal dialysis catheter'};
 // ordered, smoothed urethral centreline from the bladder neck to the meatus (the model's own urethra, walked cell by cell)
 function urethraPath() {
@@ -762,7 +762,7 @@ const spin = [];
 function circuit(g, redEnd, blueEnd, at, label) {
   const A = v => new THREE.Vector3(...v), P0 = A(at), R = v => P0.clone().add(A(v));
   const mach = new THREE.Mesh(new THREE.BoxGeometry(8, 13, 4), new THREE.MeshStandardMaterial({color:0x3a4652, roughness:0.6, transparent:true, opacity:0.6}));
-  mach.position.copy(R([0, 0, -2.3])); mach.userData.info = {n:label, txt:'The machine pumps blood out through the red (arterial) limb, through the dialyser and back through the blue (venous) limb at 200-450 mL/min (CRRT 100-250). Pressure monitors before and after the filter and an air detector on the return line stop the pump if something is wrong.'}; g.add(mach);
+  mach.position.copy(R([0, 0, -2.3])); mach.userData.info = {n:label, txt:'The machine pumps blood out through the red (arterial) limb, through the dialyzer and back through the blue (venous) limb at 200-450 mL/min (CRRT 100-250). Pressure monitors before and after the filter and an air detector on the return line stop the pump if something is wrong.'}; g.add(mach);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.6), new THREE.MeshBasicMaterial({color:0x0c3b2e})); scr.position.copy(R([0, 4.6, -0.25])); g.add(scr);
   const pc = R([-2.1, -2.6, 0.3]), pump = new THREE.Group(); pump.position.copy(pc);
   const rot = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.5, 22), new THREE.MeshStandardMaterial({color:0xd8dde2, metalness:0.4, roughness:0.3})); rot.rotation.x = Math.PI / 2; pump.add(rot);
@@ -770,7 +770,7 @@ function circuit(g, redEnd, blueEnd, at, label) {
   pump.traverse(x => { if (x.isMesh) x.userData.info = {n:'Blood pump (roller)', txt:'Rollers squeeze the tubing to push blood round the circuit. Blood flow (Qb) is one of the main settings: more flow, more clearance.'}; }); g.add(pump);
   const dz = R([2.2, 0.4, 0.9]);
   const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 6.4, 18, 1, true), new THREE.MeshPhysicalMaterial({color:0xe6f2ff, roughness:0.1, transparent:true, opacity:0.35, side:THREE.DoubleSide, depthWrite:false}));
-  dial.position.copy(dz); dial.userData.info = {n:'Dialyser (artificial kidney)', txt:'Thousands of hollow fibres with blood inside and dialysate flowing the other way outside them (counter-current, so the gradient stays high along the whole fibre). Urea, creatinine and potassium diffuse out into the dialysate; bicarbonate diffuses in; fluid is pulled out by pressure (ultrafiltration).'}; g.add(dial);
+  dial.position.copy(dz); dial.userData.info = {n:'Dialyzer (artificial kidney)', txt:'Thousands of hollow fibers with blood inside and dialysate flowing the other way outside them (counter-current, so the gradient stays high along the whole fiber). Urea, creatinine and potassium diffuse out into the dialysate; bicarbonate diffuses in; fluid is pulled out by pressure (ultrafiltration).'}; g.add(dial);
   for (const s of [-1, 1]) { const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.6, 18), MAT.devB); cap.position.copy(dz).add(A([0, s * 3.3, 0])); cap.userData.info = dial.userData.info; g.add(cap); }
   for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, f = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 6.2, 5), new THREE.MeshBasicMaterial({color:0xc0303a, transparent:true, opacity:0.55})); f.position.copy(dz).add(A([Math.cos(a) * 0.42, 0, Math.sin(a) * 0.42])); f.raycast = () => {}; g.add(f); }
   const tz = R([2.2, -5.0, 0.6]);
@@ -813,7 +813,7 @@ export function setDevices(list) {
         const fun = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.26, 1.3, 16), M.sil); aimAt(fun, sp(0.185), sp(0.2)); g.add(info(fun, 'Drainage funnel', 'The catheter ends in a funnel that the drainage tubing plugs into. Keep this closed system joined: every disconnection raises the infection (CAUTI) risk.'));
         const jb = sp(0.12), armEnd = jb.clone().add(new THREE.Vector3(1.9, -0.9, 1.1));
         g.add(tube([jb, jb.clone().lerp(armEnd, 0.5).add(new THREE.Vector3(0.2, 0.3, 0)), armEnd], r * 0.8, M.sil, 16));
-        g.add(info(luer(armEnd, armEnd.clone().add(armEnd.clone().sub(jb)), k === 'cbi' ? 'yellow' : 'orange'), 'Balloon port (valve)', 'Inflate with 10 mL sterile water only after urine flows (so the balloon is in the bladder, not the urethra). The colour marks the size (orange = 16 Fr). Deflate fully before removal.'));
+        g.add(info(luer(armEnd, armEnd.clone().add(armEnd.clone().sub(jb)), k === 'cbi' ? 'yellow' : 'orange'), 'Balloon port (valve)', 'Inflate with 10 mL sterile water only after urine flows (so the balloon is in the bladder, not the urethra). The color marks the size (orange = 16 Fr). Deflate fully before removal.'));
         if (k === 'cbi') { const ie = jb.clone().add(new THREE.Vector3(-1.6, -0.6, 1.3)); g.add(tube([jb, ie], r * 0.8, M.sil, 10)); g.add(luer(ie, ie.clone().add(ie.clone().sub(jb)), 'white', false)); }
         g.add(fluidTube(dPts, 0.24, M.clear, fcol, 80));
         const spt = sp(0.27), sport = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.9, 12), M.white); aimAt(sport, spt, spt.clone().add(new THREE.Vector3(1, 0, 0.6))); g.add(info(sport, 'Needle-free sampling port', 'Take urine samples here with a syringe after cleaning the port, never from the bag and never by disconnecting the catheter.'));
@@ -826,7 +826,7 @@ export function setDevices(list) {
       if (cbiBag) {   // irrigation: clear saline runs in down a third lumen from bags hung high, washes the bladder, and leaves pink
         const hi = new THREE.Vector3(9, 104, mea.z + 4), inl = [hi, new THREE.Vector3(7, 90, mea.z + 4), new THREE.Vector3(3, 76, mea.z + 2), mea.clone().add(new THREE.Vector3(0.6, -1.5, 0.6))];
         g.add(tube(inl, 0.14, MAT.dev, 60));
-        const sb = new THREE.Mesh(new THREE.BoxGeometry(5, 8, 1.2), new THREE.MeshPhysicalMaterial({color:0xe8f4ff, roughness:0.1, transparent:true, opacity:0.5})); sb.position.copy(hi).add(new THREE.Vector3(0, 4.2, 0)); sb.userData.info = {n:'Irrigation saline (3 L bags)', txt:'Isotonic saline runs in by gravity; the rate is set to keep the outflow rose to light pink. Never use water (absorbed: hyponatraemia, haemolysis).'}; g.add(sb);
+        const sb = new THREE.Mesh(new THREE.BoxGeometry(5, 8, 1.2), new THREE.MeshPhysicalMaterial({color:0xe8f4ff, roughness:0.1, transparent:true, opacity:0.5})); sb.position.copy(hi).add(new THREE.Vector3(0, 4.2, 0)); sb.userData.info = {n:'Irrigation saline (3 L bags)', txt:'Isotonic saline runs in by gravity; the rate is set to keep the outflow rose to light pink. Never use water (absorbed: hyponatremia, hemolysis).'}; g.add(sb);
         flow(g, crv([...inl, ...ur.slice().reverse().slice(1), neck, balC.clone().add(new THREE.Vector3(0.4, 0.3, 0.2))]), 0xe8f6ff, 26, 0.07, 0.1, {off:new THREE.Vector3(0.28, 0, 0)});
       }
     } else if (k === 'spc') {
@@ -859,7 +859,7 @@ export function setDevices(list) {
     } else if (k === 'hd') {
       // exit site on the chest wall -> subcutaneous tunnel with a Dacron cuff -> over the clavicle into the right IJ -> tip in the upper right atrium
       const path = [[-3.6, 124, 13.5], [-4.2, 137.5, 14.2], [-2.6, 136, 11.7], [-2.4, 134, 12.3], [-1.7, 131, 11.7], [-1.6, 126.5, 10.5]];
-      g.add(info(tube(path, 0.24, hwm().white, 90), 'Tunnelled dialysis catheter', 'Large-bore dual-lumen catheter (14-16 Fr). Locked with heparin or citrate between sessions; only dialysis staff should open it.'));
+      g.add(info(tube(path, 0.24, hwm().white, 90), 'Tunneled dialysis catheter', 'Large-bore dual-lumen catheter (14-16 Fr). Locked with heparin or citrate between sessions; only dialysis staff should open it.'));
       const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.9, 12), new THREE.MeshPhysicalMaterial({color:0xf2efe6, roughness:0.95})); cuff.position.set(-3.9, 128, 13.8); cuff.userData.info = {n:'Dacron cuff', txt:'Tissue grows into the cuff in 2-3 weeks: it anchors the line and is a barrier to skin bacteria tracking down the tunnel.'}; g.add(cuff);
       const ext = [[-3.6, 124, 13.5], [-5, 120, 15], [-6, 112, 16]]; g.add(tube(ext, 0.2, MAT.devB));
       g.add(tube([[-3.6, 124, 13.5], [-2.6, 120, 15.4], [-2, 112, 16.4]], 0.2, MAT.devR));
@@ -871,7 +871,7 @@ export function setDevices(list) {
       // "arterial" lumen (red) draws blood out through side holes higher up; "venous" lumen (blue) returns it at the tip further downstream
       flow(g, crv([...path].reverse().concat([[-2.6, 120, 15.4], [-2, 112, 16.4]])), 0xff3a2a, 24, 0.09, 0.14, {off:new THREE.Vector3(0.12, 0, 0)});
       flow(g, crv([[-6, 112, 16], [-5, 120, 15], ...path]), 0x4a6aff, 24, 0.09, 0.14, {off:new THREE.Vector3(-0.12, 0, 0)});
-      circuit(g, new THREE.Vector3(-2, 112, 16.4), new THREE.Vector3(-6, 112, 16), [-19, 116, 24], 'Haemodialysis machine');
+      circuit(g, new THREE.Vector3(-2, 112, 16.4), new THREE.Vector3(-6, 112, 16), [-19, 116, 24], 'Hemodialysis machine');
     } else if (k === 'fem') {
       const path = [[-9.6, 72, 15], [-8.6, 77.0, 13.2], [-6.5, 80.0, 13.7], [-3.8, 82.7, 15.0], [-2.0, 88, 11.6]];
       g.add(tube(path, 0.22, MAT.devR, 70));
@@ -880,7 +880,7 @@ export function setDevices(list) {
       // two limbs come off the hub on the thigh and run to the CRRT machine beside the bed
       const hub = new THREE.Vector3(-9.6, 72, 15);
       g.add(tube([hub, [-10.4, 70, 16], [-11.5, 68.5, 17.5]].map(p => p.isVector3 ? p : new THREE.Vector3(...p)), 0.2, MAT.devR, 20), tube([hub, [-9.4, 70, 16.6], [-10.2, 68, 18.2]].map(p => p.isVector3 ? p : new THREE.Vector3(...p)), 0.2, MAT.devB, 20));
-      { const H = toV([-9.6, 72, 15]); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.38, 1.4, 16), hwm().white); aimAt(hub, H.clone().add(new THREE.Vector3(0.4, 1, -0.6)), H); g.add(hub); g.add(info(wings(H.clone().add(new THREE.Vector3(0.3, 0.6, -0.2)), H.clone().add(new THREE.Vector3(-0.3, -1, 0.5))), 'Suture wings', 'Temporary (non-tunnelled) lines are stitched in place. Groin lines: keep the leg fairly straight, check the dressing and distal pulses; remove as soon as possible.'));
+      { const H = toV([-9.6, 72, 15]); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.38, 1.4, 16), hwm().white); aimAt(hub, H.clone().add(new THREE.Vector3(0.4, 1, -0.6)), H); g.add(hub); g.add(info(wings(H.clone().add(new THREE.Vector3(0.3, 0.6, -0.2)), H.clone().add(new THREE.Vector3(-0.3, -1, 0.5))), 'Suture wings', 'Temporary (non-tunneled) lines are stitched in place. Groin lines: keep the leg fairly straight, check the dressing and distal pulses; remove as soon as possible.'));
         g.add(slideClamp(toV([-10.4, 70, 16]), toV([-11.5, 68.5, 17.5]), 'red'), slideClamp(toV([-9.4, 70, 16.6]), toV([-10.2, 68, 18.2]), 'blue')); }
       circuit(g, new THREE.Vector3(-11.5, 68.5, 17.5), new THREE.Vector3(-10.2, 68, 18.2), [-24, 70, 24], 'CRRT machine');
     } else if (k === 'avf') {

@@ -96,7 +96,7 @@ function mkMat(c) {
         diffuseColor.rgb = mix(diffuseColor.rgb, uTint.rgb, uTint.a * (0.82 + 0.18*pul*uPulse));`)
       .replace('#include <dithering_fragment>', `#include <dithering_fragment>
         // cut faces. Through a cut you see the inside (back faces) of a part, exactly over the outline of the cut. Each of those pixels is
-        // coloured as the point where the view ray crosses the cut plane: a flat, evenly lit section face with tissue texture and a darker
+        // colored as the point where the view ray crosses the cut plane: a flat, evenly lit section face with tissue texture and a darker
         // rim where the tissue thins out at its edge, so the part reads as solid tissue instead of a hollow shell.
         if (!gl_FrontFacing) {
           vec3 cc = uCut * (0.75 + 0.25 * clamp(dot(normalize(vNormal), vec3(0.0,0.0,1.0))*-1.0, 0.0, 1.0));
@@ -286,7 +286,7 @@ function buildPreg() {
   const clot = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('placenta')); clot.material.color.set(0x3a0710); clot.userData.part = 'clot'; clot.visible = false;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.5, 12, 32), ownMat('cervix')); ring.userData.part = 'cervix_lab';
   ring.geometry.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(ring.geometry.attributes.position.count), 1));
-  for (const m of [wall, plac, fet, cord, clot, ring]) { m.userData.p = {id:m.userData.part, n:{gravid:'Uterus (pregnant)', placenta:'Placenta', fetus:'Fetus', ucord:'Umbilical cord', clot:'Retroplacental clot', cervix_lab:'Cervix (in labour)'}[m.userData.part], c:'preg'}; g.add(m); }
+  for (const m of [wall, plac, fet, cord, clot, ring]) { m.userData.p = {id:m.userData.part, n:{gravid:'Uterus (pregnant)', placenta:'Placenta', fetus:'Fetus', ucord:'Umbilical cord', clot:'Retroplacental clot', cervix_lab:'Cervix (in labor)'}[m.userData.part], c:'preg'}; g.add(m); }
   PG = {g, wall, plac, fet, cord, clot, ring};
 }
 export const pregObjs = () => PG && PG.g.visible ? [PG.wall, PG.clot.visible ? PG.clot : null].filter(Boolean) : [];

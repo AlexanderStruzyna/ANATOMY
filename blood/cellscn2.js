@@ -4,12 +4,12 @@ const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x
 const SIM = 'blood';
 
 S.push({id: 'iron', sim: SIM, lv: 'Organ', title: 'Iron: absorbed, carried, stored, and why the cells get small', zin: 'marrow',
-  kw: /iron|ferritin|transferrin|tsat|tibc|microcyt|mcv|hepcidin|anaemia of chronic|anemia of chronic|chronic disease|ferrous|iv iron|blood loss|menorrhag/i,
+  kw: /iron|ferritin|transferrin|tsat|tibc|microcyt|mcv|hepcidin|anemia of chronic|anemia of chronic|chronic disease|ferrous|iv iron|blood loss|menorrhag/i,
   steps: [
     {t: 'Absorbed in the duodenum', d: 'Only 1–2 mg of iron a day is absorbed, through the <b>duodenum</b>. Ferric iron is reduced and enters on DMT1; it leaves the cell into blood through <b>ferroportin</b>. There is no way to excrete iron, so absorption is the only control.'},
-    {t: 'Carried and stored', d: '<b>Transferrin</b> carries iron in plasma (TSAT is how full it is, normally 20–45%). Marrow takes it up to make haemoglobin. Spare iron is stored as <b>ferritin</b> in liver and macrophages, which also recycle iron from old red cells.'},
-    {t: 'Iron deficiency', d: 'Blood loss (periods, GI bleeding: always look for the source in men and post-menopausal women), poor intake or poor absorption (coeliac, gastric surgery, PPIs). Ferritin falls first, then TSAT; marrow makes <b>small, pale</b> cells: low MCV and MCH, high RDW. Transferrin and TIBC go <b>up</b>.'},
-    {t: 'Anaemia of inflammation', d: 'In infection, cancer, kidney disease or autoimmune disease, IL-6 raises <b>hepcidin</b>, which destroys ferroportin. Iron gets trapped inside gut cells and macrophages: <b>ferritin normal or high</b>, TSAT low, TIBC low. Iron tablets do little.'}],
+    {t: 'Carried and stored', d: '<b>Transferrin</b> carries iron in plasma (TSAT is how full it is, normally 20–45%). Marrow takes it up to make hemoglobin. Spare iron is stored as <b>ferritin</b> in liver and macrophages, which also recycle iron from old red cells.'},
+    {t: 'Iron deficiency', d: 'Blood loss (periods, GI bleeding: always look for the source in men and post-menopausal women), poor intake or poor absorption (celiac, gastric surgery, PPIs). Ferritin falls first, then TSAT; marrow makes <b>small, pale</b> cells: low MCV and MCH, high RDW. Transferrin and TIBC go <b>up</b>.'},
+    {t: 'Anemia of inflammation', d: 'In infection, cancer, kidney disease or autoimmune disease, IL-6 raises <b>hepcidin</b>, which destroys ferroportin. Iron gets trapped inside gut cells and macrophages: <b>ferritin normal or high</b>, TSAT low, TIBC low. Iron tablets do little.'}],
   tx: {on: 'Oral or IV iron', d: 'Oral iron (one tablet on alternate days absorbs better than several a day, because each dose raises hepcidin for about 24 h), with vitamin C, away from tea and calcium. <b>IV iron</b> when oral fails, is not tolerated, malabsorption, CKD, heart failure or late pregnancy. Expect reticulocytes up in a week and Hb up about 10–20 g/L in 3–4 weeks. Treat the cause.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#16100e', '#050403');
     const carry = G.on(1), def = G.only(2), inf = G.on(3), tx = G.tx;
@@ -31,7 +31,7 @@ S.push({id: 'iron', sim: SIM, lv: 'Organ', title: 'Iron: absorbed, carried, stor
     ctx.fillStyle = 'rgba(8,12,18,.9)'; ctx.fillRect(560, 80, 420, 240); G.text(770, 100, 'RED CELLS MADE', {fs: 12, col: '#9fb3c2'});
     const small = lowFe * (1 - inf * .3) + inf * .3 * (1 - tx);
     for (let i = 0; i < 14; i++) { const x = 600 + (i % 7) * 55, y = 160 + Math.floor(i / 7) * 90; const r = 22 - small * 8 + (hash(i) - .5) * small * 8; ctx.save(); ctx.translate(x, y); const g = ctx.createRadialGradient(0, 0, r * (.25 + small * .35), 0, 0, r); g.addColorStop(0, small > .3 ? '#f0c8c8' : '#d05050'); g.addColorStop(1, '#a01820'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, G.TAU); ctx.fill(); ctx.restore(); }
-    G.text(770, 300, small > .3 ? 'Small and pale (microcytic, hypochromic)' : 'Normal size and colour', {fs: 13, col: small > .3 ? '#ffb090' : '#9ff0b0'});
+    G.text(770, 300, small > .3 ? 'Small and pale (microcytic, hypochromic)' : 'Normal size and color', {fs: 13, col: small > .3 ? '#ffb090' : '#9ff0b0'});
     // ferritin stores
     const fer = Math.max(.05, .5 - lowFe * .47 + inf * .6 + tx * .3 * (1 - inf));
     G.cell(770, 440, 110, 60, {fill: '#8a3a2c', edge: '#5a2018', nuc: false, seed: 9}); G.text(770, 420, 'Liver / macrophage stores', {fs: 13, col: '#fff'});
@@ -41,12 +41,12 @@ S.push({id: 'iron', sim: SIM, lv: 'Organ', title: 'Iron: absorbed, carried, stor
   }});
 
 S.push({id: 'mtp', sim: SIM, lv: 'Organ', title: 'Massive transfusion and the lethal triad', zin: 'cascade',
-  kw: /massive transfusion|mtp|trauma|haemorrhagic shock|hemorrhagic shock|lethal triad|hypotherm|acidosis|coagulopath|1:1:1|cryo|fibrinogen|citrate|ionised calcium|ionized calcium|txa|tranexamic|whole blood|rotem|teg/i,
+  kw: /massive transfusion|mtp|trauma|hemorrhagic shock|hemorrhagic shock|lethal triad|hypotherm|acidosis|coagulopath|1:1:1|cryo|fibrinogen|citrate|ionized calcium|ionized calcium|txa|tranexamic|whole blood|rotem|teg/i,
   steps: [
-    {t: 'Bleeding out', d: 'Major haemorrhage loses <b>whole blood</b>: red cells, plasma, clotting factors and platelets together. Hb lags behind; the heart rate, pulse pressure and lactate tell you earlier.'},
+    {t: 'Bleeding out', d: 'Major hemorrhage loses <b>whole blood</b>: red cells, plasma, clotting factors and platelets together. Hb lags behind; the heart rate, pulse pressure and lactate tell you earlier.'},
     {t: 'Replacing with fluids and red cells only', d: 'Crystalloid and red cells alone <b>dilute</b> what is left: fibrinogen and platelets fall, clots will not form, and more bleeding follows.'},
-    {t: 'The lethal triad', d: '<b>Acidosis</b> (lactate from shocked tissue) and <b>hypothermia</b> (cold fluids, exposure) slow every clotting enzyme. <b>Coagulopathy</b> means more bleeding, more shock, more acid, more cold. <b>Citrate</b> in stored blood binds calcium, and calcium is needed for clotting and heart contraction (some add hypocalcaemia as a fourth corner).'}],
-  tx: {on: 'Damage control resuscitation', d: 'Stop the bleeding (pressure, tourniquet, surgery, embolisation). Activate the <b>massive transfusion protocol</b>: plasma, platelets and red cells about <b>1:1:1</b> (or whole blood), minimal crystalloid, permissive BP until control (not in head injury). <b>TXA</b> within 3 hours. Replace <b>fibrinogen</b> (cryo or concentrate) to above 1.5–2 g/L, give <b>calcium</b> to keep ionised Ca above 1.1, warm everything, guide with TEG/ROTEM.', at: 1},
+    {t: 'The lethal triad', d: '<b>Acidosis</b> (lactate from shocked tissue) and <b>hypothermia</b> (cold fluids, exposure) slow every clotting enzyme. <b>Coagulopathy</b> means more bleeding, more shock, more acid, more cold. <b>Citrate</b> in stored blood binds calcium, and calcium is needed for clotting and heart contraction (some add hypocalcemia as a fourth corner).'}],
+  tx: {on: 'Damage control resuscitation', d: 'Stop the bleeding (pressure, tourniquet, surgery, embolization). Activate the <b>massive transfusion protocol</b>: plasma, platelets and red cells about <b>1:1:1</b> (or whole blood), minimal crystalloid, permissive BP until control (not in head injury). <b>TXA</b> within 3 hours. Replace <b>fibrinogen</b> (cryo or concentrate) to above 1.5–2 g/L, give <b>calcium</b> to keep ionized Ca above 1.1, warm everything, guide with TEG/ROTEM.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#16100e', '#050403');
     const dil = G.on(1), tri = G.on(2), tx = G.tx;
     // vessel with wound
@@ -78,7 +78,7 @@ S.push({id: 'myeloma', sim: SIM, lv: 'Tissue', title: 'Myeloma: one plasma cell 
   steps: [
     {t: 'Normal plasma cells', d: 'Plasma cells in the marrow are the end stage of B cells. Thousands of different clones each make their own antibody, so the immunoglobulins in blood are <b>polyclonal</b> (a broad hump on electrophoresis).'},
     {t: 'One clone takes over', d: 'A single malignant clone fills the marrow and pours out one identical antibody or light chain: the <b>M-protein</b>, a sharp spike on electrophoresis. Normal antibodies fall (infections). Red cells stack like coins (<b>rouleaux</b>) and the ESR is very high.'},
-    {t: 'CRAB', d: '<b>C</b>alcium high (bone is dissolved), <b>R</b>enal failure (light chains form casts in the tubules: cast nephropathy), <b>A</b>naemia (marrow crowded out), <b>B</b>one: lytic "punched-out" lesions and fractures, because myeloma cells switch on osteoclasts and switch off osteoblasts.'}],
+    {t: 'CRAB', d: '<b>C</b>alcium high (bone is dissolved), <b>R</b>enal failure (light chains form casts in the tubules: cast nephropathy), <b>A</b>nemia (marrow crowded out), <b>B</b>one: lytic "punched-out" lesions and fractures, because myeloma cells switch on osteoclasts and switch off osteoblasts.'}],
   tx: {on: 'Treatment', d: 'Anti-myeloma therapy (combinations of a proteasome inhibitor such as bortezomib, an immunomodulator such as lenalidomide, dexamethasone and anti-CD38 antibodies such as daratumumab), then stem cell transplant in fit patients. Supportive: fluids and a bisphosphonate or denosumab for high calcium and bone, avoid NSAIDs and contrast, treat infections, radiotherapy for painful lesions.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
     const clone = G.on(1), crab = G.on(2), tx = G.tx;

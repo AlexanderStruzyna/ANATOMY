@@ -72,8 +72,8 @@ const REGIONS = {
     k:['fac', 'angart', 'slab', 'ilab', 'lnas', 'dnas', 'supor', 'suptr', 'ophth', 'sta', 'tfac', 'maxa', 'infor', 'ialv', 'ment', 'bucc', 'masst', 'dtemp', 'facv', 'dfacv', 'ptpl', 'supv', 'sov', 'cav', 'rmv']},
   nose:{n:'Nose and Little\'s area', v:{b:[[-3.5, 146, 13], [0.5, 155, 21]], d:[-1, 0.12, 0.35]},
     p:['Kiesselbach plexus (Little\'s area) on the front of the septum is where five arteries meet: the anterior ethmoidal (ophthalmic, internal carotid), the sphenopalatine and greater palatine (maxillary, external carotid), the septal branch of the superior labial (facial), and often the posterior ethmoidal.',
-      'About 90% of nosebleeds start here and stop with 10 to 15 minutes of firm pressure on the soft nose, leaning forward. Posterior bleeds come from the sphenopalatine artery, run down the throat and may need a posterior pack, ligation or embolisation.',
-      'Ethmoidal bleeds are internal carotid territory, so they are not embolised; they are tied through the orbit instead.'],
+      'About 90% of nosebleeds start here and stop with 10 to 15 minutes of firm pressure on the soft nose, leaning forward. Posterior bleeds come from the sphenopalatine artery, run down the throat and may need a posterior pack, ligation or embolization.',
+      'Ethmoidal bleeds are internal carotid territory, so they are not embolized; they are tied through the orbit instead.'],
     k:['sept', 'sphp', 'gpal', 'aeth', 'peth', 'slab', 'lnas', 'angart', 'dnas', 'maxa', 'ophth']},
   ear:{n:'Ear', v:{b:[[-9, 147, 3], [-3, 159, 15]], d:[-1, 0.08, 0.2]},
     p:['The outer ear is supplied by the posterior auricular artery (main supply) and the anterior auricular branches of the superficial temporal artery, which join around the rim. The ear canal and the outer drum get the deep auricular artery.',
@@ -89,12 +89,12 @@ const REGIONS = {
   knee:{n:'Right knee', v:{b:[[-13, 30, -2], [-1, 53, 12]], d:[-0.45, 0.06, 1]},
     p:['Five genicular arteries leave the popliteal artery behind the knee: superior lateral, superior medial, middle, inferior lateral and inferior medial. With the descending genicular from the femoral artery and the anterior tibial recurrent from below, they form the patellar (circumpatellar) anastomosis.',
       'This network is too small to keep the leg alive if the popliteal artery is torn. Knee dislocations injure the popliteal artery in up to a third of cases, so check the ankle-brachial index (below 0.9 needs imaging) even if foot pulses are present.',
-      'The middle genicular artery supplies the cruciate ligaments, which is why an ACL tear gives a quick, tense haemarthrosis. The gastrocnemius veins are a common site of calf DVT.'],
+      'The middle genicular artery supplies the cruciate ligaments, which is why an ACL tear gives a quick, tense hemarthrosis. The gastrocnemius veins are a common site of calf DVT.'],
     k:['pop', 'slg', 'smg', 'mgen', 'ilg', 'img', 'dgen', 'saphb', 'patring', 'atrec', 'ptrec', 'cfib', 'sural', 'popv', 'gastv', 'gsv', 'ssv']},
   ankle:{n:'Right ankle and foot', v:{b:[[-13, -0.5, 0], [-3, 12, 19]], d:[-0.7, 0.45, 1]},
     p:['Three arteries reach the foot: the anterior tibial (becoming the dorsalis pedis), the posterior tibial (becoming the plantar arteries) and the fibular (peroneal), which ends in a perforating branch and the lateral calcaneal artery.',
       'Malleolar networks join them around each ankle bone, and the deep plantar branch of the dorsalis pedis joins the lateral plantar artery to close the plantar arch. This is why one good tibial artery can keep a foot alive, and why a dorsalis pedis pulse can be felt even when the anterior tibial is blocked (the fibular perforating branch takes over).',
-      'Bypass surgery for critical limb ischaemia aims for the angiosome: the artery that feeds the area of the ulcer (heel: posterior tibial and fibular calcaneal branches; dorsum: dorsalis pedis).'],
+      'Bypass surgery for critical limb ischemia aims for the angiosome: the artery that feeds the area of the ulcer (heel: posterior tibial and fibular calcaneal branches; dorsum: dorsalis pedis).'],
     k:['ata', 'dpa', 'pta', 'pera', 'almal', 'ammal', 'perfp', 'mcalc', 'lcalc', 'ltars', 'arcua', 'fdma', 'mpl', 'lpl', 'dvarch', 'gsv', 'ssv']},
   wrist:{n:'Right wrist and hand', v:{b:[[-32, 72, 7], [-21, 86, 18]], d:[-0.2, 0.05, 1]},
     p:['The radial and ulnar arteries join twice in the palm: the superficial palmar arch (mainly ulnar, closed by the superficial palmar branch of the radial) and the deep palmar arch (mainly radial, entering the palm from the back between the first two metacarpals). On the carpal bones they also form small palmar and dorsal carpal arches.',
@@ -125,26 +125,26 @@ Object.assign(REGIONS, {
     k:['asc', 'arch', 'bct', 'cca_R', 'cca_L', 'sub_R', 'sub_L', 'vert_R', 'vert_L', 'ita_R', 'ita_L', 'tct_R', 'tct_L', 'desc', 'svc', 'bcv_R', 'bcv_L', 'azygos']},
   gut:{n:'Gut arteries: celiac, SMA, IMA', iso:1, d:[0.25, 0.15, 1],
     p:['Three unpaired branches of the abdominal aorta feed the gut: the celiac trunk (T12, foregut: stomach, liver, spleen, pancreas, duodenum to the papilla), the superior mesenteric artery (L1, midgut: to two thirds of the way along the transverse colon) and the inferior mesenteric artery (L3, hindgut: the rest of the colon and upper rectum).',
-      'Collaterals join them: the pancreaticoduodenal arcades (celiac to SMA), the marginal artery of Drummond and the arc of Riolan (SMA to IMA), and the rectal arteries (IMA to internal iliac). Slow narrowing lets these grow, which is why chronic mesenteric ischaemia needs two of the three vessels to be badly narrowed.',
-      'Watershed areas at the splenic flexure (Griffiths point) and the rectosigmoid junction (Sudeck point) are where ischaemic colitis appears in low-flow states.',
-      'An embolus usually lodges in the SMA a few centimetres past its origin, beyond the middle colic artery, so the proximal jejunum and transverse colon are spared. A thrombosis on plaque blocks the origin and kills more bowel.'],
+      'Collaterals join them: the pancreaticoduodenal arcades (celiac to SMA), the marginal artery of Drummond and the arc of Riolan (SMA to IMA), and the rectal arteries (IMA to internal iliac). Slow narrowing lets these grow, which is why chronic mesenteric ischemia needs two of the three vessels to be badly narrowed.',
+      'Watershed areas at the splenic flexure (Griffiths point) and the rectosigmoid junction (Sudeck point) are where ischemic colitis appears in low-flow states.',
+      'An embolus usually lodges in the SMA a few centimeters past its origin, beyond the middle colic artery, so the proximal jejunum and transverse colon are spared. A thrombosis on plaque blocks the origin and kills more bowel.'],
     k:['desc', 'celiac', 'cha', 'spa', 'lga', 'gda', 'pha', 'rha', 'lha', 'rgea', 'lgea', 'rgast', 'sma', 'sma2', 'ipda', 'mcol', 'rcol', 'icol', 'jeja0', 'jeja1', 'jeja2', 'ilea0', 'ilea1', 'ima', 'lcol', 'sigma', 'sra']},
   portal:{n:'Portal system and varices', iso:1, d:[0.2, 0.2, 1],
     p:['The portal vein forms behind the neck of the pancreas from the superior mesenteric and splenic veins (the inferior mesenteric usually joins the splenic). It carries about 75% of the liver\'s blood, at a normal pressure gradient under 5 mmHg.',
-      'Portal hypertension (a gradient of 10 mmHg or more is clinically significant, 12 or more and varices can bleed) opens portosystemic collaterals: the left gastric (coronary) vein to the oesophageal veins (varices), the paraumbilical veins to the abdominal wall (caput medusae), the superior to middle and inferior rectal veins (rectal varices), and splenorenal shunts.',
+      'Portal hypertension (a gradient of 10 mmHg or more is clinically significant, 12 or more and varices can bleed) opens portosystemic collaterals: the left gastric (coronary) vein to the esophageal veins (varices), the paraumbilical veins to the abdominal wall (caput medusae), the superior to middle and inferior rectal veins (rectal varices), and splenorenal shunts.',
       'TIPS lowers the gradient by joining a hepatic vein to a portal vein branch through the liver; it controls bleeding but can bring on hepatic encephalopathy.',
       'The hepatic veins drain into the IVC just below the right atrium. Blocking them (Budd-Chiari) or a stiff right heart backs up into the liver and causes ascites.'],
     k:['portal', 'splv', 'smv', 'smv2', 'imv', 'lgv', 'rgv', 'sgv', 'cyst', 'puv', 'oesv', 'rpv', 'lpv', 'rhv', 'mhv', 'lhv', 'ivc', 'rgev', 'lgev', 'srv']},
   renal:{n:'Kidneys and renal vessels', both:1, iso:1, keep:['bone', 'organ'], d:[0, 0.1, 1],
     p:['The renal arteries leave the aorta at L1 to L2 just below the SMA. The right is longer and passes behind the IVC; the left renal vein is longer and crosses in front of the aorta under the SMA, where it can be pinched (nutcracker syndrome).',
-      'The left gonadal and left adrenal veins drain into the left renal vein; on the right both drain straight into the IVC. A new left varicocele in an older man can be the first sign of a renal tumour growing into the left renal vein.',
-      'Each kidney gets about 10% of the cardiac output. Renal artery stenosis (atherosclerosis at the origin in older people, fibromuscular dysplasia in the middle or far part in younger women) lowers flow to the kidney, which then over-produces renin: resistant hypertension, flash pulmonary oedema and a creatinine rise after starting an ACE inhibitor.',
+      'The left gonadal and left adrenal veins drain into the left renal vein; on the right both drain straight into the IVC. A new left varicocele in an older man can be the first sign of a renal tumor growing into the left renal vein.',
+      'Each kidney gets about 10% of the cardiac output. Renal artery stenosis (atherosclerosis at the origin in older people, fibromuscular dysplasia in the middle or far part in younger women) lowers flow to the kidney, which then over-produces renin: resistant hypertension, flash pulmonary edema and a creatinine rise after starting an ACE inhibitor.',
       'Accessory renal arteries are present in about a quarter of people and matter in stent grafts, surgery and transplant.'],
     k:['desc', 'ivc', 'ra', 'rv', 'gona', 'gonv', 'adrv', 'iphr', 'luma1', 'luma2', 'sma', 'celiac']},
   iliac:{n:'Aortic bifurcation and pelvis', both:1, iso:1, d:[0.2, 0.15, 1],
     p:['The aorta divides at L4 (about the level of the umbilicus) into the common iliac arteries; the IVC forms one level lower, to the right. The right common iliac artery crosses the left common iliac vein and can press it against the spine (May-Thurner syndrome: left leg DVT).',
       'Each common iliac splits at the sacroiliac joint into the external iliac (becoming the common femoral under the inguinal ligament) and the internal iliac, which feeds the pelvic organs, buttock and perineum (gluteal, obturator, internal pudendal, uterine or vesical and rectal branches).',
-      'Pelvic fractures bleed mostly from the presacral venous plexus and broken bone (about 85%); arterial bleeding, often from the superior gluteal or internal pudendal artery, is treated with angioembolisation.',
+      'Pelvic fractures bleed mostly from the presacral venous plexus and broken bone (about 85%); arterial bleeding, often from the superior gluteal or internal pudendal artery, is treated with angioembolization.',
       'Aortoiliac occlusion (Leriche syndrome) causes buttock and thigh claudication, absent femoral pulses and erectile dysfunction.'],
     k:['desc', 'msa', 'cia', 'eia', 'iia', 'ivc', 'civ', 'eiv', 'iiv', 'sglut', 'iglut', 'obt', 'ipud', 'ut', 'iepi', 'dcia', 'mreca', 'srv', 'svesa']},
   groin:{n:'Right groin (femoral triangle)', iso:1, d:[-0.35, 0.1, 1],
@@ -167,14 +167,14 @@ Object.assign(REGIONS, {
     k:['brach', 'rad', 'uln', 'radrec', 'ulnrec', 'cint', 'aint', 'pint', 'pbra', 'suca', 'ceph', 'bas', 'mcv', 'brv', 'radv', 'ulnv']},
   sinus:{n:'Brain veins and dural sinuses', iso:1, d:[0.85, 0.3, 0.45],
     p:['The superior sagittal sinus runs along the top of the falx and drains to the confluence at the back of the head, then through the transverse and sigmoid sinuses to the internal jugular veins. The deep veins (internal cerebral veins, basal veins, vein of Galen) drain via the straight sinus.',
-      'Bridging veins cross the subdural space from the brain surface to the sinuses; they tear with acceleration and deceleration (older people with brain atrophy, infants in shaking injury): subdural haematoma.',
-      'Cerebral venous sinus thrombosis causes headache, seizures, papilloedema and bleeds that do not fit an arterial territory. Deep venous thrombosis affects both thalami. Treatment is anticoagulation, even when there is haemorrhage.',
+      'Bridging veins cross the subdural space from the brain surface to the sinuses; they tear with acceleration and deceleration (older people with brain atrophy, infants in shaking injury): subdural hematoma.',
+      'Cerebral venous sinus thrombosis causes headache, seizures, papilledema and bleeds that do not fit an arterial territory. Deep venous thrombosis affects both thalami. Treatment is anticoagulation, even when there is hemorrhage.',
       'The cavernous sinus holds the internal carotid and cranial nerve 6, with nerves 3, 4, V1 and V2 in its wall. It drains the face through the ophthalmic veins: the danger triangle of the face.'],
     k:['sss', 'iss', 'strs', 'galen', 'sig', 'sps', 'ips', 'cav', 'labbe', 'trol', 'bridg0', 'bridg1', 'bridg2', 'ij', 'iju', 'mastem', 'sov']},
   spine:{n:'Spinal cord blood supply', iso:1, d:[0.4, 0.1, -1],
     p:['One anterior spinal artery (from both vertebral arteries) feeds the front two thirds of the cord; two posterior spinal arteries feed the back third. Below the neck they depend on segmental feeders from the intercostal and lumbar arteries.',
       'The largest feeder, the artery of Adamkiewicz, enters from the left between T9 and T12 in most people. Covering it during aortic aneurysm repair or TEVAR, or a long period of low pressure, causes anterior spinal cord syndrome: paraplegia and loss of pain and temperature with touch and position sense spared.',
-      'Lumbar drains (keeping cerebrospinal fluid pressure low) and a higher mean arterial pressure lower the risk of spinal cord ischaemia after thoracoabdominal repair.',
+      'Lumbar drains (keeping cerebrospinal fluid pressure low) and a higher mean arterial pressure lower the risk of spinal cord ischemia after thoracoabdominal repair.',
       'The azygos and hemiazygos veins collect the intercostal veins and empty into the SVC: an alternative path back to the heart when the IVC or SVC is blocked.'],
     k:['vert', 'asa', 'adamk', 'desc', 'icart5', 'icart6', 'icart7', 'icart8', 'icart9', 'icart10', 'icart11', 'luma1', 'luma2', 'luma3', 'luma4', 'azygos', 'hemiaz', 'ahemiaz']},
   calf:{n:'Right calf veins (DVT)', iso:1, d:[-0.35, 0.08, 1],
@@ -258,7 +258,7 @@ function focusBar() {
   const c = UI.case, f = UI.focus;
   if (!f && !(c && caseFocus(c))) { b.className = ''; b.innerHTML = ''; return; }
   b.className = 'on';
-  b.innerHTML = f ? `<span class="fl" title="Showing only ${esc(f.why)} (${f.keys.length} vessels)">🎯 <span class="lg">Only: <b>${esc(f.why || 'the selected vessels')}</b></span><span class="ph">Isolated view</span></span><button class="btn sm" id="fbAll">👁 Whole body</button>${c ? '<button class="btn sm" id="fbRe" title="Re-centre on the problem">↺<span class="lg"> Re-centre</span></button>' : ''}`
+  b.innerHTML = f ? `<span class="fl" title="Showing only ${esc(f.why)} (${f.keys.length} vessels)">🎯 <span class="lg">Only: <b>${esc(f.why || 'the selected vessels')}</b></span><span class="ph">Isolated view</span></span><button class="btn sm" id="fbAll">👁 Whole body</button>${c ? '<button class="btn sm" id="fbRe" title="Re-center on the problem">↺<span class="lg"> Re-center</span></button>' : ''}`
     : `<span class="fl">Everything is shown.</span><button class="btn sm" id="fbOn">🎯 Isolate the problem</button>`;
   const a = $('#fbAll'); if (a) a.onclick = () => unfocus(false);
   const r = $('#fbRe'); if (r) r.onclick = () => UI.focusProblem();
@@ -363,7 +363,7 @@ function buildTools() {
   const nb = toolBtn(NM.auto[0], true, b => { UI.labelMode = {auto:'all', all:'off', off:'auto'}[UI.labelMode]; UI.labelsOn = UI.labelMode !== 'off'; b.textContent = NM[UI.labelMode][0]; b.title = NM[UI.labelMode][1]; b.setAttribute('aria-pressed', UI.labelsOn); }, NM.auto[1]);
   nb.id = 'namesBtn'; t.appendChild(nb);
   t.appendChild(toolBtn('Pulse points', false, b => { C.showPulses(!S.showPulses); b.setAttribute('aria-pressed', S.showPulses); gradePulses(); }));
-  t.appendChild(toolBtn('Textbook colours', false, b => { C.setColours(S.colours === 'text' ? 'real' : 'text'); b.setAttribute('aria-pressed', S.colours === 'text'); keyBox(); }));
+  t.appendChild(toolBtn('Textbook colors', false, b => { C.setColours(S.colours === 'text' ? 'real' : 'text'); b.setAttribute('aria-pressed', S.colours === 'text'); keyBox(); }));
   t.appendChild(toolBtn('Brain territories', false, b => { C.setTerritories(!S.terr); b.setAttribute('aria-pressed', S.terr); keyBox(); }));
   t.appendChild(toolBtn('Organs', S.layer.organ, b => { C.setLayer('organ', !S.layer.organ); b.setAttribute('aria-pressed', S.layer.organ); }));
   t.appendChild(toolBtn('Skeleton', S.layer.bone, b => { C.setLayer('bone', !S.layer.bone); b.setAttribute('aria-pressed', S.layer.bone); }));
@@ -377,7 +377,7 @@ function keyBox() {
   const k = $('#key'); const rows = [];
   if (S.terr) rows.push('<b>Brain territories</b>', '<span><i style="background:#5aa6ff"></i>ACA</span>', '<span><i style="background:#ffbf40"></i>MCA</span>', '<span><i style="background:#73e680"></i>PCA</span>', '<span><i style="background:#c080ff"></i>Vertebrobasilar</span>');
   if (UI.caseId) {
-    const ts = new Set(S.les.map(l => l.t)), K = [['occl', '#544040', 'No flow / ischaemic'], ['sten', '#e8cf7a', 'Plaque / narrowing'], ['comp', '#e8cf7a', 'Squeezed from outside'], ['clot', '#400607', 'Clot'], ['dissect', '#4d0a29', 'Dissection (false lumen)'], ['aneur', '#9e3330', 'Aneurysm'], ['spasm', '#c0603a', 'Vasospasm'], ['bleed', '#d01010', 'Bleeding'], ['rev', '#2bc4e0', 'Reversed flow']];
+    const ts = new Set(S.les.map(l => l.t)), K = [['occl', '#544040', 'No flow / ischemic'], ['sten', '#e8cf7a', 'Plaque / narrowing'], ['comp', '#e8cf7a', 'Squeezed from outside'], ['clot', '#400607', 'Clot'], ['dissect', '#4d0a29', 'Dissection (false lumen)'], ['aneur', '#9e3330', 'Aneurysm'], ['spasm', '#c0603a', 'Vasospasm'], ['bleed', '#d01010', 'Bleeding'], ['rev', '#2bc4e0', 'Reversed flow']];
     rows.push('<span><i style="background:#ffd166"></i>Affected vessel</span>', ...K.filter(([t]) => ts.has(t) || (t === 'occl' && ts.has('clot'))).map(([, c, n]) => `<span><i style="background:${c}"></i>${n}</span>`));
   }
   k.innerHTML = rows.join('');
@@ -436,7 +436,7 @@ function treeOf(ob) { const s = new Set([ob.k]); const walk = o => { for (const 
 function partCard(p) {
   if (p.mesh && p.c !== 'skin') C.glow(p.mesh);
   const inf = partInfo(p);
-  const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is coloured by its coronary supply: dusky = ischaemic.</p>' : p.c === 'brain' ? '<p class="small">Turn on "Brain territories" to see which artery supplies each area.</p>' : '';
+  const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is colored by its coronary supply: dusky = ischemic.</p>' : p.c === 'brain' ? '<p class="small">Turn on "Brain territories" to see which artery supplies each area.</p>' : '';
   const eb = popup('popI', p.n.replace(/^./, c => c.toUpperCase()));
   eb.innerHTML = `<p class="small">${esc(inf.kind)}</p>${inf.d ? `<p>${esc(inf.d)}</p>` : ''}${inf.c ? `<p><b>Clinical:</b> ${esc(inf.c)}</p>` : ''}${inf.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}${live}${figure(inf.img)}`;
   const row = h('div', {class:'bar'}); row.appendChild(toolBtn('Best view', null, () => focusPart(p))); eb.appendChild(row);
@@ -664,7 +664,7 @@ function renderPulses() {
   const G = ['0', '1+', '2+', '3+'], T = ['absent', 'weak', 'normal', 'bounding'];
   const rows = C.PULSES.map(pl => `<tr><td>${pl.n}</td>${['R', 'L'].map(s => { const g = C.pulseGrade(pl.k, s); return `<td><span class="pg g${g}" data-k="${pl.k}" data-s="${s}" title="${T[g]}">${G[g]}</span></td>`; }).join('')}</tr>`).join('');
   const aR = armP('R'), aL = armP('L'), arm = Math.max(aR, aL), ab = s => (ankleP(s) / arm);
-  const abiTxt = x => x > 1.3 ? 'non-compressible (calcified)' : x >= 0.9 ? 'normal' : x >= 0.7 ? 'mild PAD' : x >= 0.4 ? 'moderate PAD' : 'severe / critical ischaemia';
+  const abiTxt = x => x > 1.3 ? 'non-compressible (calcified)' : x >= 0.9 ? 'normal' : x >= 0.7 ? 'mild PAD' : x >= 0.4 ? 'moderate PAD' : 'severe / critical ischemia';
   const cap = S.shock.pale > 0.4 || S.shock.mottle > 0.4 || (S.global?.perf ?? 1) < 0.7 ? '4–5 s (slow)' : S.shock.flush > 0.5 ? '< 2 s (flash)' : '< 2 s';
   p.innerHTML = `<h2>Pulses and perfusion</h2><p class="small">Tap a grade to put your fingers there (and hear the hand-held Doppler). Grades: 0 absent, 1+ weak, 2+ normal, 3+ bounding.</p>
     <table class="pgrid"><tr><th>Pulse</th><th>Right</th><th>Left</th></tr>${rows}</table>
@@ -672,7 +672,7 @@ function renderPulses() {
     <table class="hd"><tr><td>Arm BP right / left</td><td><b>${aR} / ${aL}</b> mmHg ${Math.abs(aR - aL) > 15 ? '<span class="hi">difference over 15</span>' : ''}</td></tr>
     <tr><td>ABI right</td><td><b>${ab('R').toFixed(2)}</b> ${abiTxt(ab('R'))}</td></tr><tr><td>ABI left</td><td><b>${ab('L').toFixed(2)}</b> ${abiTxt(ab('L'))}</td></tr>
     <tr><td>Capillary refill</td><td>${cap}</td></tr></table>
-    <h3>Modified Allen test</h3><p class="small">Before a radial arterial line: compress both arteries at the wrist while the hand is clenched, then release the ulnar artery. Colour should return within 5–7 seconds.</p>
+    <h3>Modified Allen test</h3><p class="small">Before a radial arterial line: compress both arteries at the wrist while the hand is clenched, then release the ulnar artery. Color should return within 5–7 seconds.</p>
     <div class="bar"><button class="btn" id="allen1">Compress both (right hand)</button><button class="btn" id="allen2">Release ulnar</button><button class="btn" id="allen3">Release both</button></div><div class="note" id="allenRes"></div>
     <h3>Doppler sounds</h3><div class="bar">${[['tri', 'Triphasic (normal)'], ['bi', 'Biphasic'], ['mono', 'Monophasic (diseased)'], ['none', 'No signal'], ['venous', 'Venous (phasic)']].map(([k, t]) => `<button class="btn sm" data-dop="${k}">🔊 ${t}</button>`).join('')}</div>`;
   for (const el of p.querySelectorAll('.pg')) el.onclick = () => {
@@ -694,7 +694,7 @@ function allen(stage_) {
     S.les = [...base, comp[0]]; C.recompute();
     const ok = C.minFlow('spa_arch_R') > 0.5 && C.minFlow('uln_R') > 0.5;
     $('#allenRes').className = 'note ' + (ok ? 'ok' : 'bad');
-    $('#allenRes').textContent = ok ? 'Colour returns in about 3 seconds: ulnar collateral flow is adequate.' : 'The hand stays pale over 7 seconds: poor ulnar collateral flow. Do not cannulate this radial artery.';
+    $('#allenRes').textContent = ok ? 'Color returns in about 3 seconds: ulnar collateral flow is adequate.' : 'The hand stays pale over 7 seconds: poor ulnar collateral flow. Do not cannulate this radial artery.';
   } else { S.les = base; allenBase = null; C.recompute(); $('#allenRes').textContent = ''; $('#allenRes').className = 'note'; }
 }
 
@@ -708,7 +708,7 @@ function renderLines() {
       box.innerHTML = `<h4><span>${esc(dv.n)}</span></h4><p><b>Insertion:</b> ${esc(dv.ins)}</p>${dv.tip ? `<p><b>Tip:</b> ${esc(dv.tip)}</p>` : ''}<p><b>Complications:</b> ${esc(dv.cx)}</p><p><b>Care:</b> ${esc(dv.care)}</p>`;
       const b = h('button', {class:'btn sm', 'aria-pressed':String(!!S.dev[id])}, S.dev[id] ? 'Remove' : 'Place');
       b.onclick = () => { if (S.dev[id]) { devExit(id); C.removeDevice(id); } else { C.addDevice(id, dv); devBest(id); } b.setAttribute('aria-pressed', String(!!S.dev[id])); b.textContent = S.dev[id] ? 'Remove' : 'Place'; };
-      const bv = h('button', {class:'btn sm', title:'Best view: the line with the vessels it runs through, labelled'}, '🎯 Best view');
+      const bv = h('button', {class:'btn sm', title:'Best view: the line with the vessels it runs through, labeled'}, '🎯 Best view');
       bv.onclick = () => { devBest(id); b.setAttribute('aria-pressed', 'true'); b.textContent = 'Remove'; };
       box.dataset.dev = id; box.querySelector('h4').append(bv, b); d.appendChild(box);
     }
@@ -765,8 +765,8 @@ function renderAbout() {
   <p>A teaching model of the whole circulation for exam review and clinical study. It is not a medical device and must not guide real patient care.</p>
   <h3>What is real and what is drawn</h3>
   <p>The aorta and its branches to the iliac arteries, the venae cavae, brachiocephalic, jugular, subclavian, renal and iliac veins, the splenic and superior mesenteric veins, the pulmonary arteries and veins, the coronary vessels, heart, lungs, abdominal organs, brain, skin and skeleton are real 3D meshes from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan), decimated and packed for the web.</p>
-  <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. The second set of branches (intercostal, lumbar, spinal, visceral, pelvic, hip, knee, shoulder, forearm, face and skull vessels, the azygos system, portal tributaries, dural sinuses and bridging veins) is drawn the same way. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colours, disease changes and devices are modelled for teaching.</p>
-  <h3>Images</h3><p>Clinical images are figures from open-access articles in PubMed Central found through NLM Open-i, used under their Creative Commons licences; the authors, journal and licence are shown under each image with a link to the article.</p>
+  <p>The limb, hand, foot, neck, face and brain vessels, dural sinuses, portal and hepatic veins are drawn as tubes along bone landmarks (shared with the musculoskeletal simulator) and snapped to the skin or brain surface. The second set of branches (intercostal, lumbar, spinal, visceral, pelvic, hip, knee, shoulder, forearm, face and skull vessels, the azygos system, portal tributaries, dural sinuses and bridging veins) is drawn the same way. Their routes and sizes are approximate. Flow, pressure, pulses, perfusion colors, disease changes and devices are modeled for teaching.</p>
+  <h3>Images</h3><p>Clinical images are figures from open-access articles in PubMed Central found through NLM Open-i, used under their Creative Commons licenses; the authors, journal and license are shown under each image with a link to the article.</p>
   <h3>How to use it</h3><ul><li><b>Explore</b>: find any vessel, see what it supplies and why it matters.</li><li><b>Cases</b>: ${CASES.length} vascular emergencies and clinic problems. Each opens in focus mode, showing only the affected vessels; 👁 Whole body brings everything back.</li><li><b>Close-ups</b>: ${Object.keys(REGIONS).length} regional views (Circle of Willis, carotid, arch, gut, portal, kidneys, pelvis, groin, shoulder, elbow, sinuses, spinal cord, calf, face, ear, hip, knee, ankle, wrist).</li><li><b>Body map</b>: the small skeleton bottom right; drag it or tap ▲ ▼ to travel up and down the body.</li><li><b>Pulses</b>: palpate, Doppler, ABI, Allen test.</li><li><b>Lines</b>: central lines, arterial lines, ECMO, IABP, filters and grafts.</li><li><b>🎯 Treat</b>: manage a case at Easy, Medium or Extreme level.</li><li><b>Quiz</b>: Exam review questions with rationales.</li></ul>`;
 }
 

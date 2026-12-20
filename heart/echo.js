@@ -22,13 +22,13 @@
     noise = mkNoise();
     const vr = el('div', {class:'hrow', role:'group', 'aria-label':'Echo views'});
     for (const [k, v] of Object.entries(VIEWS)) { const bt = el('button', {class:'hb', 'aria-pressed':String(k === view), title:v.n, on:{click:() => setView(k)}}, v.s, el('span', {class:'hlong'}, ' · ' + v.n.replace(/ \(mid\)/, ''))); vbtns[k] = bt; vr.append(bt); }
-    const db = el('button', {class:'hb', 'aria-pressed':'false', title:'Colour Doppler: red towards the probe, blue away, mosaic = turbulent (leaks and narrow valves)', on:{click:() => { dop = !dop; db.setAttribute('aria-pressed', dop); }}}, '🌈 Colour Doppler');
+    const db = el('button', {class:'hb', 'aria-pressed':'false', title:'Color Doppler: red towards the probe, blue away, mosaic = turbulent (leaks and narrow valves)', on:{click:() => { dop = !dop; db.setAttribute('aria-pressed', dop); }}}, '🌈 Color Doppler');
     const lb = el('button', {class:'hb', 'aria-pressed':'true', on:{click:() => { labels = !labels; lb.setAttribute('aria-pressed', labels); }}}, 'Labels');
     b.append(vr, R0.c, el('div', {class:'hrow'}, db, lb), probe = el('div', {class:'hnote'}), el('h4', {}, 'What this patient\'s echo shows'), find = el('ul', {}), nums = el('div', {class:'hgrid'}),
       el('h4', {}, 'Bedside echo basics'), el('ul', {},
         el('li', {}, 'Fluid around the heart is black (anechoic). Tamponade signs: right atrial collapse in systole, RV collapse in early diastole, a plethoric IVC that does not change with breathing.'),
         el('li', {}, 'RV strain (massive PE, RV infarct, pulmonary hypertension): RV as big as or bigger than the LV in A4C, a flattened septum (D-shaped LV) in PSAX, McConnell\'s sign in PE (RV free wall stops, the apex still moves).'),
-        el('li', {}, 'LV function: eyeball the walls thickening and moving in. A wall that stops in one coronary territory suggests ischaemia; all walls weak suggests cardiomyopathy, sepsis or drugs.'),
+        el('li', {}, 'LV function: eyeball the walls thickening and moving in. A wall that stops in one coronary territory suggests ischemia; all walls weak suggests cardiomyopathy, sepsis or drugs.'),
         el('li', {}, 'IVC: under 2.1 cm and collapsing over 50% with a sniff suggests RA pressure about 3; over 2.1 cm and collapsing under 50% suggests about 15 (ASE).'),
         el('li', {}, 'In cardiac arrest, keep pauses under 10 seconds: record a clip and review it while compressions restart.')),
       el('p', {class:'hsm'}, 'Teaching drawing built from the case, not a real scan. Screen orientation follows the usual adult cardiology convention.'));
@@ -318,7 +318,7 @@
   }
   function findings(f) {
     const L = [];
-    if (f.arrest) L.push(f.quiver ? 'Fibrillating ventricle: fine flicker, no coordinated squeeze. Shock it.' : f.pea ? 'Organised electrical activity but no effective contraction (true PEA) or a weak squeeze with no pulse (pseudo-PEA): look for tamponade, RV strain, an empty heart.' : 'Cardiac standstill: very low chance of survival when combined with prolonged arrest.');
+    if (f.arrest) L.push(f.quiver ? 'Fibrillating ventricle: fine flicker, no coordinated squeeze. Shock it.' : f.pea ? 'Organized electrical activity but no effective contraction (true PEA) or a weak squeeze with no pulse (pseudo-PEA): look for tamponade, RV strain, an empty heart.' : 'Cardiac standstill: very low chance of survival when combined with prolonged arrest.');
     if (f.eff > 0.004) L.push(`Pericardial effusion (black stripe) about ${Math.round((f.vis.eff || 0) * 10) / 10} cm.` + (f.col ? ' RA collapses in systole and the RV free wall in early diastole: tamponade physiology.' : ''));
     if (f.rv > 0.12 || f.rvd > 0.15) L.push('Dilated right ventricle' + (f.rvd > 0.15 ? ' with a flattened septum (D-shaped LV in PSAX): RV pressure overload.' : '.') + (f.mccon ? ' McConnell\'s sign: the RV free wall barely moves but the apex still squeezes (acute PE).' : ''));
     if (f.lv > 0.2) L.push('Dilated left ventricle.');
@@ -329,12 +329,12 @@
     if (!f.arrest) L.push(`LV ejection fraction looks about ${Math.round(f.ef * 20) * 5}% (normal 52 to 72%).`);
     if (f.thick > 0.3) L.push(f.amyl ? 'Thick, bright "sparkly" walls with large atria and a small effusion: infiltrative (amyloid) pattern.' : 'Thick walls' + (f.hcm ? ', especially the septum, with systolic anterior motion (SAM) of the mitral leaflet.' : '.'));
     if (f.sten) L.push('Thick, bright, calcified aortic valve that barely opens.');
-    if (f.areg) L.push('Aortic regurgitation: a jet back into the LV in diastole on colour Doppler.');
+    if (f.areg) L.push('Aortic regurgitation: a jet back into the LV in diastole on color Doppler.');
     if (f.mst) L.push('Mitral stenosis: thick leaflets that dome ("hockey stick") and a large left atrium.');
     if (f.mr || f.mvp || f.flail) L.push(f.flail ? 'Flail mitral leaflet whipping into the LA, with a wide jet of regurgitation.' : f.mvp ? 'Mitral leaflets sag back past the annulus into the LA in systole (prolapse).' : 'Mitral regurgitation jet into the LA in systole.');
     if (f.tr) L.push('Tricuspid regurgitation: use its peak velocity to estimate RV systolic pressure (4v² + RA pressure).');
     if (f.vegT || f.vegA) L.push('Mobile echo-bright mass on the ' + (f.vegT ? 'tricuspid' : 'aortic') + ' valve: vegetation. TEE if TTE is unclear.');
-    if (f.vsd) L.push('Septal defect with a turbulent left-to-right jet.'); if (f.asd) L.push('Atrial septal defect: colour flow crossing the atrial septum, enlarged RA and RV.');
+    if (f.vsd) L.push('Septal defect with a turbulent left-to-right jet.'); if (f.asd) L.push('Atrial septal defect: color flow crossing the atrial septum, enlarged RA and RV.');
     if (f.diss) L.push('Dilated aortic root with a flapping intimal flap. TTE cannot rule dissection out: CT angiography or TEE.');
     if (f.lead) L.push('Bright line in the RV: a pacing or defibrillator lead.'); if (f.lvad) L.push('LVAD inflow cannula at the apex: check the septum stays midline (suction if it bows left, underfilled; bowing right, overfilled or pump too slow).');
     if (f.hypov) L.push('Small, hyperdynamic LV with walls nearly touching in systole ("kissing walls") and a small collapsing IVC.');
@@ -346,6 +346,6 @@
       ['RVSP (from TR)', f.pas + ' mmHg', 'under 35'], ['IVC', (f.cvp <= 3 ? 1.3 : f.cvp <= 8 ? 1.8 : f.cvp <= 15 ? 2.2 : 2.6) + ' cm', 'under 2.1 cm'], ['Effusion', f.eff > 0.004 ? (f.vis.eff || 0) + ' cm' : 'none', 'none']];
     nums.innerHTML = ''; rows.forEach(r => nums.append(el('div', {class:'hcell'}, el('span', {}, r[0]), el('b', {}, r[1]), el('span', {}, 'normal ' + r[2]))));
   }
-  H.add({id:'echobox', icon:'🔊', label:'Echo views', title:'Echo: bedside ultrasound of this heart', tip:'Parasternal, apical, subcostal and IVC ultrasound views of the case on screen, with colour Doppler',
+  H.add({id:'echobox', icon:'🔊', label:'Echo views', title:'Echo: bedside ultrasound of this heart', tip:'Parasternal, apical, subcostal and IVC ultrasound views of the case on screen, with color Doppler',
     w:640, h:720, build, draw, onOpen:o => { lastSig = ''; const id = H.sim()?.cur?.id || ''; if (o.fromCase) setView(/tamponade|pericard|myxed|postopbleed|rupture/.test(id) ? 'sub' : /pe$|pah|arvc|infstemi/.test(id) ? 'psax' : /as$|ar$|aoendo|hcm|dissection|ms$/.test(id) ? 'plax' : /hypovol|septic|anaphylaxis/.test(id) ? 'ivc' : 'a4c'); }, fits:() => true});
 })();

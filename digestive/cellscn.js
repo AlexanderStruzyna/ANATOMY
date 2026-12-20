@@ -7,7 +7,7 @@ S.push({id: 'parietal', sim: 'digestive', lv: 'Cell', title: 'Stomach acid: the 
     {t: 'Gastric gland', d: 'Pits in the stomach lining lead into glands. <b>Parietal cells</b> make acid and intrinsic factor (for B₁₂); chief cells make pepsinogen; surface cells coat everything with <b>mucus and bicarbonate</b>, keeping the lining near pH 7 while the lumen is pH 1–2.'},
     {t: 'Three signals switch acid on', d: '<b>Histamine</b> (from ECL cells, H₂ receptor), <b>gastrin</b> (from G cells) and <b>acetylcholine</b> (vagus nerve, M₃ receptor) all stimulate the parietal cell. Histamine is the strongest amplifier.'},
     {t: 'The proton pump', d: 'The final step is the <b>H⁺/K⁺-ATPase</b> on the cell\'s lumen side: it swaps K⁺ in for H⁺ out using ATP, concentrating acid about a million-fold. Cl⁻ follows to make HCl. Bicarbonate leaves the other side into the blood (the "alkaline tide").'},
-    {t: 'Ulcer: the defences fail', d: '<b>NSAIDs</b> block prostaglandins that keep mucus, bicarbonate and blood flow up; <b>H. pylori</b> damages the lining and raises acid. Acid and pepsin then digest the wall. If the ulcer erodes into an artery (e.g. the gastroduodenal artery behind the duodenum) it bleeds.'}],
+    {t: 'Ulcer: the defenses fail', d: '<b>NSAIDs</b> block prostaglandins that keep mucus, bicarbonate and blood flow up; <b>H. pylori</b> damages the lining and raises acid. Acid and pepsin then digest the wall. If the ulcer erodes into an artery (e.g. the gastroduodenal artery behind the duodenum) it bleeds.'}],
   tx: {on: 'IV pantoprazole (PPI)', d: 'PPIs are activated by acid in the parietal cell\'s canaliculus and bind the H⁺/K⁺ pump permanently, so acid stops until the cell makes new pumps (1–2 days). Raising gastric pH above about 6 also helps clots over a bleeding ulcer hold, because pepsin and acid dissolve clot. H₂ blockers (famotidine) block only the histamine signal, so they are weaker.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1410', '#060504');
     const sig = G.on(1), pump = G.on(2) * (1 - G.tx * .95), ulc = G.on(3);
@@ -38,13 +38,13 @@ S.push({id: 'parietal', sim: 'digestive', lv: 'Cell', title: 'Stomach acid: the 
     if (G.tx > .05) G.swarm(8, 13, 260, 270, 160, 140, (x, y) => G.dot(x, y, 5, '#7af0a0', 6, G.tx));
   }});
 S.push({id: 'villus', sim: 'digestive', lv: 'Tissue', title: 'Small intestine villus: how food is absorbed', zout: null,
-  kw: /small intestine|small bowel|villus|villi|absorb|malabsorp|celiac|coeliac|jejun|ileum|duoden|tpn|enteral|feeding|diarrh/i,
+  kw: /small intestine|small bowel|villus|villi|absorb|malabsorp|celiac|celiac|jejun|ileum|duoden|tpn|enteral|feeding|diarrh/i,
   steps: [
     {t: 'Villi and microvilli', d: 'The small-bowel lining is folded into finger-like <b>villi</b>, each covered by enterocytes with a brush border of microvilli: together about 30 m² of surface. Each villus has a capillary network and a central lymph vessel, the <b>lacteal</b>.'},
     {t: 'Sugars and amino acids', d: 'Brush-border enzymes finish digestion. Glucose enters with sodium through <b>SGLT1</b> (the reason oral rehydration solution contains both), leaves via GLUT2 and goes to the portal vein → liver. Amino acids and small peptides follow similar sodium-linked routes.'},
     {t: 'Fats take the lymph route', d: 'Bile salts pack fats into micelles. Fatty acids enter the enterocyte, are rebuilt into triglycerides and packed into <b>chylomicrons</b>, which are too big for capillaries and enter the lacteal (lymph) instead, bypassing the liver.'},
-    {t: 'Villous atrophy', d: 'In coeliac disease (gluten-triggered T cells), severe infection, or after long periods without enteral feeding, villi flatten and crypts deepen. Surface area collapses → diarrhoea, weight loss, iron/folate/B₁₂ and fat-soluble vitamin deficiencies.'}],
-  tx: {on: 'Remove the trigger / feed the gut', d: 'A strict gluten-free diet lets villi regrow over months in coeliac disease. In critical illness, early enteral feeding (even trickle feeds) keeps enterocytes fed and the gut barrier intact; enterocytes take much of their fuel straight from the lumen.', at: 3},
+    {t: 'Villous atrophy', d: 'In celiac disease (gluten-triggered T cells), severe infection, or after long periods without enteral feeding, villi flatten and crypts deepen. Surface area collapses → diarrhea, weight loss, iron/folate/B₁₂ and fat-soluble vitamin deficiencies.'}],
+  tx: {on: 'Remove the trigger / feed the gut', d: 'A strict gluten-free diet lets villi regrow over months in celiac disease. In critical illness, early enteral feeding (even trickle feeds) keeps enterocytes fed and the gut barrier intact; enterocytes take much of their fuel straight from the lumen.', at: 3},
   draw(G) { const {ctx} = G; G.bg('#1a1012', '#060405');
     const sug = G.on(1), fat = G.on(2), atr = G.on(3) * (1 - G.tx * .8);
     ctx.fillStyle = '#2a2414'; ctx.fillRect(0, 0, 1000, 600);
@@ -70,7 +70,7 @@ S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrho
     {t: 'Healthy liver lobule', d: 'Portal vein (nutrient-rich gut blood) and hepatic artery blood mix in the <b>sinusoids</b>, flow past plates of hepatocytes and drain to the central vein. Sinusoids are leaky and low-pressure (portal pressure 5–10 mmHg).'},
     {t: 'Injury activates stellate cells', d: 'Alcohol, viral hepatitis or fatty liver disease injure hepatocytes. <b>Stellate cells</b> in the space of Disse switch into collagen-making myofibroblasts. Scar bands form and the sinusoids lose their pores.'},
     {t: 'Nodules and rising pressure', d: 'Bands of fibrosis surround regenerating nodules (<b>cirrhosis</b>). Resistance to portal flow rises; once the portal–hepatic gradient exceeds <b>10 mmHg</b> collaterals open, and above <b>12</b> varices can bleed.'},
-    {t: 'Varices, ascites, encephalopathy', d: 'Blood bypasses the liver through oesophageal and gastric veins (varices), the umbilical vein (caput medusae) and rectal veins. Low albumin and high sinusoidal pressure push fluid into the abdomen (ascites). Gut ammonia skips the liver and reaches the brain (encephalopathy).'}],
+    {t: 'Varices, ascites, encephalopathy', d: 'Blood bypasses the liver through esophageal and gastric veins (varices), the umbilical vein (caput medusae) and rectal veins. Low albumin and high sinusoidal pressure push fluid into the abdomen (ascites). Gut ammonia skips the liver and reaches the brain (encephalopathy).'}],
   tx: {on: 'Octreotide, banding, TIPS', d: 'For a variceal bleed: octreotide constricts splanchnic vessels to lower portal inflow, endoscopic band ligation strangles the varix, ceftriaxone prevents infection, and transfusion is kept restrictive (Hb ~7) so portal pressure does not climb. TIPS creates a stent channel from portal to hepatic vein to decompress the system. Lactulose clears ammonia; non-selective beta-blockers prevent first bleeds.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1210', '#060404');
     const inj = G.on(1), cir = G.on(2), comp = G.on(3), dec = G.tx;
@@ -93,7 +93,7 @@ S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrho
     // oesophagus + varix on right
     const ox = 820; ctx.fillStyle = '#e8a0a0'; ctx.fillRect(ox - 50, 60, 100, 420); ctx.fillStyle = '#5a2830'; ctx.fillRect(ox - 20, 60, 40, 420);
     const vs = comp * (1 - dec * .8); for (let i = 0; i < 5; i++) { ctx.fillStyle = '#4050b0'; ctx.beginPath(); ctx.ellipse(ox - 28 + (i % 2) * 56, 140 + i * 70, 8 + vs * 14, 22 + vs * 10, 0, 0, G.TAU); ctx.fill(); }
-    if (vs > .1) { G.label(ox - 28, 140, 'Oesophageal varices', 860, 30, {fs: 13, col: '#a0b0ff', a: vs}); if (G.step === 3 && dec < .5) G.flow(6, 2, u => [ox - 10 + u * 10, 210 + u * 200], .5, (x, y) => G.rbc(x, y, 8, 0, '#c02030', vs)); }
+    if (vs > .1) { G.label(ox - 28, 140, 'Esophageal varices', 860, 30, {fs: 13, col: '#a0b0ff', a: vs}); if (G.step === 3 && dec < .5) G.flow(6, 2, u => [ox - 10 + u * 10, 210 + u * 200], .5, (x, y) => G.rbc(x, y, 8, 0, '#c02030', vs)); }
     if (dec > .05) for (let i = 0; i < 5; i++) { ctx.strokeStyle = G.rgba('#7af0a0', dec); ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ox - 28 + (i % 2) * 56, 140 + i * 70, 12, 6, 0, 0, G.TAU); ctx.stroke(); }
     const hvpg = Math.round(5 + inj * 3 + cir * 9 + comp * 5 - dec * 8 * cir);
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(700, 500, 285, 85); G.text(715, 525, 'Portal pressure gradient ' + hvpg, {al: 'left', fs: 16, col: hvpg >= 12 ? '#ff6060' : hvpg >= 10 ? '#ffb03a' : '#5fe08a'});
@@ -103,8 +103,8 @@ S.push({id: 'pancreatitis', sim: 'digestive', lv: 'Cell', title: 'Acute pancreat
   kw: /pancrea|lipase|amylase|gallstone|trypsin|necrotiz|necrotis|alcohol/i,
   steps: [
     {t: 'Acinar cell', d: 'Pancreatic acinar cells store digestive enzymes as inactive <b>zymogens</b> (trypsinogen, chymotrypsinogen, pro-elastase) in granules, plus inhibitors. Normally they are only switched on in the duodenum, where enterokinase turns trypsinogen into trypsin.'},
-    {t: 'Trigger', d: 'A gallstone blocking the ampulla or alcohol (and also high triglycerides, ERCP, drugs, hypercalcaemia) disrupts the acinar cell: calcium overload makes zymogen granules fuse with lysosomes.'},
-    {t: 'Trypsin activates inside the gland', d: 'Trypsin switches on inside the cell and activates the other enzymes. They digest the acinar cell, fat around it (lipase → fat necrosis, which binds calcium) and blood vessels (elastase → haemorrhage).'},
+    {t: 'Trigger', d: 'A gallstone blocking the ampulla or alcohol (and also high triglycerides, ERCP, drugs, hypercalcemia) disrupts the acinar cell: calcium overload makes zymogen granules fuse with lysosomes.'},
+    {t: 'Trypsin activates inside the gland', d: 'Trypsin switches on inside the cell and activates the other enzymes. They digest the acinar cell, fat around it (lipase → fat necrosis, which binds calcium) and blood vessels (elastase → hemorrhage).'},
     {t: 'Inflammation spreads', d: 'Cytokines cause local swelling and, in severe cases, systemic inflammation: capillary leak, third spacing, hypotension, ARDS and kidney injury. Lipase in blood is &gt; 3× normal.'}],
   tx: {on: 'Fluids, pain control, early feeding', d: 'There is no drug that stops the enzymes. Treatment is supportive: goal-directed IV fluid (Lactated Ringer\'s, avoiding overload), good analgesia, early oral or enteral feeding, ERCP if a stone is causing cholangitis, and cholecystectomy before discharge for gallstone pancreatitis. Antibiotics only for infected necrosis.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1410', '#060504');

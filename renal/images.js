@@ -52,7 +52,7 @@ export const IMG = {
  },
  "ecg_hyperk": {
   "src": "img/ecg_hyperk.jpg",
-  "cap": "ECG: tall peaked T waves in hyperkalaemia (arrows)",
+  "cap": "ECG: tall peaked T waves in hyperkalemia (arrows)",
   "credit": "Gaba S et al., Cureus 2020, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"
  },
@@ -70,7 +70,7 @@ export const IMG = {
  },
  "trauma": {
   "src": "img/trauma.jpg",
-  "cap": "CT coronal: renal laceration through the hilum with devascularised kidney",
+  "cap": "CT coronal: renal laceration through the hilum with devascularized kidney",
   "credit": "El Jebbouri K et al., Radiology case reports 2025, CC BY 4.0",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12516538"
  },
@@ -154,7 +154,7 @@ export const IMG = {
  },
  "ecg_hypok": {
   "src": "img/ecg_hypok.jpg",
-  "cap": "ECG: prominent U waves after shallow T waves in severe hypokalaemia",
+  "cap": "ECG: prominent U waves after shallow T waves in severe hypokalemia",
   "credit": "Im D et al., JACC. Case reports 2025, CC BY-NC-ND 4.0",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12441573"
  },
@@ -172,28 +172,28 @@ export const IMG = {
  },
  "adpkd": {
   "src": "img/adpkd.jpg",
-  "cap": "CT coronal: enlarged polycystic kidneys (ADPKD) with an intracyst haemorrhage (arrow)",
+  "cap": "CT coronal: enlarged polycystic kidneys (ADPKD) with an intracyst hemorrhage (arrow)",
   "credit": "Otto W et al., Cureus 2023, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10282502"
  },
  "hypercal": {
   "src": "img/hypercal.jpg",
-  "cap": "ECG: short QT interval in hypercalcaemia",
+  "cap": "ECG: short QT interval in hypercalcemia",
   "credit": "Kelwade JV et al., Indian journal of endocrinology and metabolism, CC BY-NC-SA",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5105587"
  },
  "hrs": {"src": "img/hrs.jpg", "cap": "CT abdomen: cirrhosis with large-volume ascites, the setting of hepatorenal syndrome", "credit": "Sun GR et al., Case reports in medicine 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4468343"},
  "haematuria": {"src": "img/haematuria.jpg", "cap": "Surgery for clot retention: a distended bladder opened to evacuate clot", "credit": "Mukendi AM et al., Clinical case reports 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10160424"},
- "hypok_ecg": {"src": "img/hypok_ecg.jpg", "cap": "ECG in hypokalaemia: ST depression, flat T waves, prominent U waves and a long QT(U)", "credit": "Thu Kyaw M et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"},
- "brain_oedema": {"src": "img/brain_oedema.jpg", "cap": "CT then MRI: diffuse cerebral oedema from acute water intoxication and hyponatraemia (day 1) resolving by days 4 and 9", "credit": "Takenouchi H et al., Frontiers in endocrinology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8960374"},
- "hyperna": {"src": "img/hyperna.jpg", "cap": "CT brain in acute hypernatraemia: the brain shrinks from the skull as water leaves the cells (day 1 and day 3)", "credit": "Sakamoto A et al., Acute medicine & surgery 2020, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7438811"},
+ "hypok_ecg": {"src": "img/hypok_ecg.jpg", "cap": "ECG in hypokalemia: ST depression, flat T waves, prominent U waves and a long QT(U)", "credit": "Thu Kyaw M et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"},
+ "brain_oedema": {"src": "img/brain_oedema.jpg", "cap": "CT then MRI: diffuse cerebral edema from acute water intoxication and hyponatremia (day 1) resolving by days 4 and 9", "credit": "Takenouchi H et al., Frontiers in endocrinology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8960374"},
+ "hyperna": {"src": "img/hyperna.jpg", "cap": "CT brain in acute hypernatremia: the brain shrinks from the skull as water leaves the cells (day 1 and day 3)", "credit": "Sakamoto A et al., Acute medicine & surgery 2020, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7438811"},
  "di": {"src": "img/di.jpg", "cap": "MRI in central diabetes insipidus: thickened pituitary stalk and loss of the posterior pituitary bright spot (circled)", "credit": "Partenope C et al., Frontiers in endocrinology 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10151784"},
- "hypocal_ecg": {"src": "img/hypocal_ecg.jpg", "cap": "ECG in severe hypocalcaemia: long QT with ST changes that resolved after IV calcium", "credit": "Barbur MCM et al., Archive of clinical cases 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9066581"},
- "peakedT": {"src": "img/peakedT.jpg", "cap": "ECG in hyperkalaemia: tall, peaked T waves (arrows)", "credit": "Gaba S et al., Cureus 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"},
+ "hypocal_ecg": {"src": "img/hypocal_ecg.jpg", "cap": "ECG in severe hypocalcemia: long QT with ST changes that resolved after IV calcium", "credit": "Barbur MCM et al., Archive of clinical cases 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9066581"},
+ "peakedT": {"src": "img/peakedT.jpg", "cap": "ECG in hyperkalemia: tall, peaked T waves (arrows)", "credit": "Gaba S et al., Cureus 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"},
  "metalk": {"src": "img/metalk.jpg", "cap": "Gastric outlet obstruction from pyloric stenosis on CT, contrast study and endoscopy: the cause of vomiting-induced metabolic alkalosis", "credit": "Hattori A et al., JGH open : an open access journal of gastroenterology and hepatology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7857292"},
  "siadh": {"src": "img/siadh.jpg", "cap": "CT chest: large right hilar and mediastinal mass with SIADH as the first sign of lung cancer", "credit": "Iyer P et al., Respiratory medicine case reports 2017, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5565784"},
  "bph": {"src": "img/bph.jpg", "cap": "Ultrasound: enlarged prostate median lobe bulging into the bladder (intravesical prostatic protrusion)", "credit": "Thekumpadam Puthenveetil R et al., Asian journal of urology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5730744"},
- "pericardial": {"src": "img/pericardial.jpg", "cap": "Echocardiogram (apical 4-chamber): large circumferential pericardial effusion (arrowheads); in uraemia, look for this when a rub or hypotension appears", "credit": "Penaherrera CA et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12596697"},
+ "pericardial": {"src": "img/pericardial.jpg", "cap": "Echocardiogram (apical 4-chamber): large circumferential pericardial effusion (arrowheads); in uremia, look for this when a rub or hypotension appears", "credit": "Penaherrera CA et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12596697"},
  "papnec": {"src": "img/papnec.jpg", "cap": "CT urography: blunted calyx where a papilla has sloughed (arrow), papillary necrosis", "credit": "Khan U et al., Journal of community hospital internal medicine perspectives 2014, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4246147"},
  "abscess": {"src": "img/abscess.jpg", "cap": "CT: right perinephric abscess (arrow)", "credit": "Mehta K et al., Cureus 2024, CC BY 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11070210"},
  "myeloma": {"src": "img/myeloma.jpg", "cap": "Kidney biopsy: tubules dilated and filled with fractured, glassy light-chain casts (myeloma cast nephropathy)", "credit": "Subramanian KS et al., Indian journal of nephrology 2022, CC BY-NC-SA 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9872925"},
@@ -201,7 +201,7 @@ export const IMG = {
  "cholemb": {"src": "img/cholemb.jpg", "cap": "Kidney biopsy: interlobular artery blocked by cholesterol clefts and giant cells (cholesterol emboli)", "credit": "Strimaitis BJ et al., Kidney medicine 2025, CC BY 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12593602"},
  "sclero": {"src": "img/sclero.jpg", "cap": "Kidney biopsy in thrombotic microangiopathy: arteries almost closed by fibrointimal thickening, as in scleroderma renal crisis", "credit": "Hanna RM et al., SAGE open medical case reports 2020, CC BY-NC 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7443985"},
  "bk": {"src": "img/bk.jpg", "cap": "Transplant biopsy: SV40 staining in tubular cell nuclei, BK polyomavirus nephropathy", "credit": "Gouvêa ALF et al., Journal of medical case reports 2017, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5442665"},
- "malobs": {"src": "img/malobs.jpg", "cap": "CT: bilateral hydronephrosis from a cervical mass compressing both ureters", "credit": "Krasnokutsky MK et al., MedPix Images, open access (CC licence)", "page": "https://medpix.nlm.nih.gov/"},
+ "malobs": {"src": "img/malobs.jpg", "cap": "CT: bilateral hydronephrosis from a cervical mass compressing both ureters", "credit": "Krasnokutsky MK et al., MedPix Images, open access (CC license)", "page": "https://medpix.nlm.nih.gov/"},
  "salicyl": {"src": "img/salicyl.jpg", "cap": "Abdominal imaging: density in the stomach suspicious for an aspirin bezoar (arrow), which prolongs absorption", "credit": "Akshintala D et al., Journal of community hospital internal medicine perspectives 2018, CC BY-NC 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6292349"}
 };
 export function imgFig(k) {

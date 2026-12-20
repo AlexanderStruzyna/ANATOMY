@@ -56,7 +56,7 @@ export function guessType(v, sc) {
   if (/sepsis|septic|anaph|vasopleg|distrib/.test(id)) return 'septic';
   if (/rvmi|rvinf|rv|pe|pah/.test(id) && (v.cvp || 0) >= 12) return 'rv';
   if (/^as$|aortic.?sten|astenosis/.test(id)) return 'as';
-  if (/hypovol|bleed|hemorr|haemorr/.test(id)) return 'hypovol';
+  if (/hypovol|bleed|hemorr|hemorr/.test(id)) return 'hypovol';
   if (/beta|bbccb|ccb|tox/.test(id)) return 'beta';
   const ci = v.ci ?? (v.co ? v.co / 1.8 : 2.8), svr = +v.svr || 1100;
   if (ci < 2.2 && (v.paop || 10) >= 18) return 'cardio';
@@ -140,7 +140,7 @@ export function explainNow(r, rhythm) {
   if (type === 'beta' && (on.dobut || on.epi || on.dopa)) out.push('Beta receptors are blocked: the beta part of this drug does little. Milrinone, glucagon, high-dose insulin or a pure pressor work better.');
   if (type === 'septic' && Object.keys(on).some(k => DR[k].g === 'Vasopressor' && k !== 'vaso')) out.push('Septic: catecholamines work less well (acidosis, receptor down-regulation). Vasopressin is non-adrenergic and still works.');
   if (on.norepi > 0.25 && !on.vaso) out.push('Norepinephrine over about 0.25 mcg/kg/min: add vasopressin 0.03-0.04 units/min.');
-  if ((on.epi > 0.1 || on.dopa > 10 || on.dobut > 10) && v.hr > 120) out.push('⚠ High-dose beta agonist with a fast rate: ectopy, AF and ischaemia risk; lactate rises with epinephrine.');
+  if ((on.epi > 0.1 || on.dopa > 10 || on.dobut > 10) && v.hr > 120) out.push('⚠ High-dose beta agonist with a fast rate: ectopy, AF and ischemia risk; lactate rises with epinephrine.');
   if (on.ntp > 2) out.push('⚠ Nitroprusside above 2 mcg/kg/min: cyanide and thiocyanate risk if continued (watch lactate, acidosis, high venous O2).');
   if (on.ntg && type === 'rv') out.push('⚠ Nitrates in RV failure or RV infarct: preload falls, the RV output falls with it. Stop and give a fluid bolus.');
   if ((on.ntg || on.ntp) && type === 'as') out.push('⚠ Vasodilators in severe aortic stenosis: profound hypotension and coronary hypoperfusion.');

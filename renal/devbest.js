@@ -28,7 +28,7 @@ const MATS = {
 };
 const info = (n, txt) => ({n, txt});
 const VINFO = {
-  iju_R:'The right internal jugular is the preferred site for a tunnelled dialysis line: short, straight path into the SVC and right atrium. It runs lateral to the carotid inside the carotid sheath.',
+  iju_R:'The right internal jugular is the preferred site for a tunneled dialysis line: short, straight path into the SVC and right atrium. It runs lateral to the carotid inside the carotid sheath.',
   ij_R:'Lower right internal jugular: the catheter enters here (ultrasound guided) and runs straight down.', bcv_R:'Right brachiocephalic vein: short and vertical, so the catheter passes straight through.',
   bcv_L:'Left brachiocephalic vein crosses the chest: lines from the left side have to bend here, so they work less well and need to be longer.',
   svc:'Superior vena cava: the catheter tip passes through it to sit in the upper right atrium.', scv_R:'Subclavian veins are avoided for dialysis lines: stenosis here ruins the arm for a future fistula.', scv_L:'Subclavian veins are avoided for dialysis lines: stenosis here ruins the arm for a future fistula.',
@@ -36,7 +36,7 @@ const VINFO = {
   rad_L:'Radial artery: joined side-to-end to the cephalic vein at the wrist. Its flow (600+ mL/min once mature) is what makes the vein big enough to needle.',
   uln_L:'Ulnar artery and the palmar arches keep the hand perfused after the radial artery is diverted into the fistula. Check the Allen test before surgery.',
   brach_L:'Brachial artery: feeds the fistula. If the radial fistula fails, the next site is often brachiocephalic at the elbow.',
-  ceph_L:'Cephalic vein: arterialised by the fistula, it thickens and widens over 6-12 weeks (rule of 6s). This is the vein that is needled.',
+  ceph_L:'Cephalic vein: arterialized by the fistula, it thickens and widens over 6-12 weeks (rule of 6s). This is the vein that is needled.',
   bas_L:'Basilic vein: deeper; can be moved up to the surface (transposed) for a fistula if the cephalic vein is not usable.',
   sfa_R:'Femoral artery: lateral to the vein. Remember NAVEL from outside in: nerve, artery, vein, empty space, lymphatics.', fv_R:'Femoral vein: the dialysis catheter goes in here, medial to the pulse, below the inguinal ligament.', gsv_R:'Great saphenous vein joins the femoral vein just below the groin.',
 };
@@ -73,7 +73,7 @@ async function buildCtx(k) {
     for (const v of ['iju_R', 'ij_R', 'iju_L', 'ij_L', 'bcv_R', 'bcv_L', 'svc', 'scv_R', 'scv_L', 'axv_R', 'azygos']) add(vesTube(v));
     for (const a of ['cca_R', 'cca_L', 'asc', 'arch', 'bct', 'sub_R', 'sub_L']) add(vesTube(a));
     const M = await ctxMeshes();
-    add(new THREE.Mesh(M.Heart, MATS.heart), info('Heart (right atrium at the catheter tip)', 'The tip of a tunnelled dialysis catheter sits in the upper right atrium (a non-tunnelled line at the cavo-atrial junction): high flow there lets the machine draw 300-450 mL/min without the line sucking against the vein wall.'));
+    add(new THREE.Mesh(M.Heart, MATS.heart), info('Heart (right atrium at the catheter tip)', 'The tip of a tunneled dialysis catheter sits in the upper right atrium (a non-tunneled line at the cavo-atrial junction): high flow there lets the machine draw 300-450 mL/min without the line sucking against the vein wall.'));
     add(new THREE.Mesh(M['Thyroid cartilage'], MATS.cart), info('Thyroid cartilage', 'Landmark at the front of the neck. The internal jugular runs down the side of the neck, beside the carotid, under sternocleidomastoid.'));
     // sternocleidomastoid outline, the muscle that the triangle-of-Sedillot approach uses
     const scm = new THREE.MeshStandardMaterial({color:0xb06a5a, roughness:0.6, transparent:true, opacity:0.32, depthWrite:false});
@@ -129,11 +129,11 @@ const SPEC = {
   stentR:{devFit:1, dir:[-0.6, 0.05, 1], re:/Right hip bone|Sacrum/, keep:['kidR', 'ureR', 'bladder', 'urethra', 'prostate', 'iiaR', 'eiaR', 'ciaR'], out:['kidR', 'ureR', 'bladder'], fit:() => [S.byK.kidR.c0.clone().add(V(0, 6, 0)), bc('bladder'), V(-8, 92, 10)],
     lab:() => { const k = S.byK.kidR.c0, L = S.ureLine.R; return [['Upper J curl in the renal pelvis', k.clone().add(V(1.0, -0.2, 0.3))], ['Stent runs inside the ureter', L[Math.floor(L.length * 0.45)]], ['Crosses the iliac vessels', L[Math.floor(L.length * 0.7)]], ['Lower J curl in the bladder', C.along(L, 1).add(V(0.8, 0.2, 0.4))], ['Bladder (urine can reflux up a stent)', bc('bladder').add(V(0, 2, 0))]]; }},
   hd:{dir:[-0.45, 0.12, 1], re:/Right clavicle|Left clavicle|Manubrium|Body of sternum|first rib|second rib|Right third rib|Left third rib|First thoracic/, keep:['ivc'], out:[], fit:() => [V(-4.5, 146, 8), V(2, 119, 14), V(-22, 109, 24), V(-19, 124, 24)],
-    lab:() => [['Right internal jugular (entry)', vp('ij_R', 0.3)], ['Common carotid (stay medial)', vp('cca_R', 0.55)], ['Tunnel under the skin', V(-4.2, 133, 14.2)], ['Dacron cuff', V(-3.9, 128, 13.8)], ['Exit site on the chest', V(-3.6, 124, 13.5)], ['SVC', vp('svc', 0.4)], ['Tip in the right atrium', V(-1.6, 126.5, 10.5)], ['Heart', V(3.5, 121, 15)], ['Clavicle', V(-7, 135.4, 12.5)], ['Dialyser', V(-17.8, 120, 24.6)], ['Blood pump', V(-21.5, 113.4, 23.8)]]},
+    lab:() => [['Right internal jugular (entry)', vp('ij_R', 0.3)], ['Common carotid (stay medial)', vp('cca_R', 0.55)], ['Tunnel under the skin', V(-4.2, 133, 14.2)], ['Dacron cuff', V(-3.9, 128, 13.8)], ['Exit site on the chest', V(-3.6, 124, 13.5)], ['SVC', vp('svc', 0.4)], ['Tip in the right atrium', V(-1.6, 126.5, 10.5)], ['Heart', V(3.5, 121, 15)], ['Clavicle', V(-7, 135.4, 12.5)], ['Dialyzer', V(-17.8, 120, 24.6)], ['Blood pump', V(-21.5, 113.4, 23.8)]]},
   fem:{dir:[-0.55, 0.15, 1], re:/Right hip bone|Right femur|Sacrum/, keep:['ivc', 'cfv_R', 'cfa_R', 'eivR', 'eiaR', 'civR', 'ciaR', 'bladder'], out:[], fit:() => [V(-1, 91, 12), V(-13, 70, 16), V(-27, 63, 24), V(-25, 78, 24)],
     lab:() => [['Inguinal ligament (go below it)', V(-6.9, 85.8, 16.3)], ['Femoral nerve (lateral)', V(-10.4, 79.5, 15.6)], ['Femoral artery (pulse)', vp('sfa_R', 0.1)], ['Femoral vein (catheter here)', V(-7.4, 79.5, 13.5)], ['Catheter tip in the iliac vein / IVC', V(-2.0, 88, 11.6)], ['Anterior superior iliac spine', V(-11.2, 90.2, 15.2)], ['CRRT filter', V(-22.8, 74, 24.6)]]},
   avf:{devFit:1, dir:[0.25, 0.2, 1], re:/Left radius|Left ulna|Left humerus|Left (scaphoid|lunate|trapezium)/, keep:[], out:[], fit:() => [V(24, 108, 9), V(29, 77, 13), V(19, 100, 7)],
-    lab:() => [['Anastomosis: feel the thrill', V(27.4, 82, 12.2)], ['Radial artery (inflow)', vp('rad_L', 0.55)], ['Arterialised cephalic vein (needled)', V(25.4, 97, 9.2)], ['Ulnar artery keeps the hand perfused', vp('uln_L', 0.55)], ['Palmar arches', vp('spa_arch_L', 0.5)], ['Brachial artery', vp('brach_L', 0.5)], ['Basilic vein', vp('bas_L', 0.4)], ['Radius', V(25.5, 92, 9)]]},
+    lab:() => [['Anastomosis: feel the thrill', V(27.4, 82, 12.2)], ['Radial artery (inflow)', vp('rad_L', 0.55)], ['Arterialized cephalic vein (needled)', V(25.4, 97, 9.2)], ['Ulnar artery keeps the hand perfused', vp('uln_L', 0.55)], ['Palmar arches', vp('spa_arch_L', 0.5)], ['Brachial artery', vp('brach_L', 0.5)], ['Basilic vein', vp('bas_L', 0.4)], ['Radius', V(25.5, 92, 9)]]},
   pd:{dir:[-0.25, 0.12, 1], re:/hip bone|Sacrum|Fifth lumbar|Fourth lumbar/, keep:['bladder', 'org_colon', 'org_rectum'], out:[], fit:() => [V(0, 106, 12), V(-10, 80, 12), V(10, 80, 12), V(5, 92, 20)],
     lab:() => [['Exit site (points down)', V(3, 92, 18.5)], ['Two Dacron cuffs in the tunnel', V(4.6, 88.5, 18)], ['Coiled tip deep in the pelvis', V(-1.6, 79.6, 10.2)], ['Peritoneal cavity', V(-7, 100, 13)], ['Small bowel', V(3, 99, 17)], ['Colon', V(-9, 96, 12)], ['Bladder', bc('bladder').add(V(0, 1.6, 0))]]},
 };
@@ -248,7 +248,7 @@ export async function devBest(k) {
 function caption(k) {
   const n = C.DEVICES[k] || k;
   const ph = innerWidth <= 700;
-  capEl.innerHTML = `<span class="sp"><b class="${ph && k !== 'pd' ? '' : ''}">${ph ? (k === 'pd' ? '' : '🎯 ' + esc(n.replace(/\s*\(.*\)/, ''))) : '🎯 ' + esc(n)}</b>${k === 'pd' ? (ph ? '<span class="ph"></span>' : ' · <span class="ph"></span>') : k === 'hd' || k === 'fem' ? ' · <span class="ph lng">Blood out (red) → pump → dialyser → air trap → back (blue)</span>' : k === 'avf' ? ' · <span class="ph lng">Flow pulses with each heartbeat; the vein swells with arterial pressure</span>' : ''}</span>
+  capEl.innerHTML = `<span class="sp"><b class="${ph && k !== 'pd' ? '' : ''}">${ph ? (k === 'pd' ? '' : '🎯 ' + esc(n.replace(/\s*\(.*\)/, ''))) : '🎯 ' + esc(n)}</b>${k === 'pd' ? (ph ? '<span class="ph"></span>' : ' · <span class="ph"></span>') : k === 'hd' || k === 'fem' ? ' · <span class="ph lng">Blood out (red) → pump → dialyzer → air trap → back (blue)</span>' : k === 'avf' ? ' · <span class="ph lng">Flow pulses with each heartbeat; the vein swells with arterial pressure</span>' : ''}</span>
     ${LAB.cardHidden ? '<button data-db="info">ℹ Info</button>' : ''}<button data-db="lab" aria-pressed="true">Labels</button><button data-db="slow" aria-pressed="${(S.devFlow ?? 1) < 1}">🐢 ${ph ? 'Slow' : 'Slow flow'}</button>${H.cut ? `<button data-db="cut">🔍 ${ph ? 'Cutaway' : 'Insertion cutaway'}</button>` : ''}${H.demo ? `<button data-db="demo">▶ ${ph ? 'Steps' : 'How it works'}</button>` : ''}<button data-db="x">✕ ${ph ? 'Exit' : 'Exit view'}</button>`;
   capEl.classList.add('on'); document.body.classList.add('dbest');
   capEl.onclick = e => { const b = e.target.closest('[data-db]'); if (!b) return; const a = b.dataset.db;

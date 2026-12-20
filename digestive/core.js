@@ -25,7 +25,7 @@ export const LAYERS = [
   {id:'bone', name:'Skeleton', on:true},
   {id:'wall', name:'Abdominal wall and pelvic floor muscles', on:false},
   {id:'mouth', name:'Mouth, teeth, salivary glands, pharynx', on:true},
-  {id:'gut', name:'Gut tube (oesophagus to anus)', on:true},
+  {id:'gut', name:'Gut tube (esophagus to anus)', on:true},
   {id:'liver', name:'Liver, gallbladder, bile ducts', on:true},
   {id:'panc', name:'Pancreas and spleen', on:true},
   {id:'art', name:'Arteries', on:true},
@@ -399,10 +399,10 @@ function buildDrawn() {
   put(blob(new THREE.Vector3(0, lo.y + 2.3, lo.z + 1.5), [0.7, 0.9, 0.12], MAT.lig, 'Epiglottis', 'mouth', 3, 0.05)).rotation.x = -0.5;
   put(blob(new THREE.Vector3(0, my.y - 2.3, lo.z + 3.6), [1.6, 0.15, 2.0], MAT.phar, 'Soft palate and uvula', 'mouth', 2, 0.05));
   // sphincters
-  put(ring(ues, new THREE.Vector3(0, 1, 0), 0.9, 0.22, 'Upper oesophageal sphincter', 'gut'));
-  const gej = V3(L.gej); put(ring(gej.clone().add(new THREE.Vector3(-0.1, 0.4, 0)), new THREE.Vector3(0.3, 1, 0.15), 1.0, 0.24, 'Lower oesophageal sphincter', 'gut'));
+  put(ring(ues, new THREE.Vector3(0, 1, 0), 0.9, 0.22, 'Upper esophageal sphincter', 'gut'));
+  const gej = V3(L.gej); put(ring(gej.clone().add(new THREE.Vector3(-0.1, 0.4, 0)), new THREE.Vector3(0.3, 1, 0.15), 1.0, 0.24, 'Lower esophageal sphincter', 'gut'));
   const pyl = V3(L.pylorus), d1 = V3(L.path_duo[0]); put(ring(pyl, d1.clone().sub(V3(L.path_sto[L.path_sto.length - 2])), 1.0, 0.3, 'Pyloric sphincter', 'gut'));
-  const icv = V3(L.icv); put(ring(icv, V3(L.caecum).sub(V3(L.path_ile[L.path_ile.length - 2])), 0.75, 0.2, 'Ileocaecal valve', 'gut'));
+  const icv = V3(L.icv); put(ring(icv, V3(L.caecum).sub(V3(L.path_ile[L.path_ile.length - 2])), 0.75, 0.2, 'Ileocecal valve', 'gut'));
   const amp = V3(L.amp); put(ring(amp, new THREE.Vector3(-1, 0, 0.3), 0.32, 0.11, 'Ampulla of Vater and sphincter of Oddi', 'liver'));
   const anus = V3(L.anus); put(ring(anus.clone().add(new THREE.Vector3(0, 1.6, 0.2)), new THREE.Vector3(0, 1, 0.3), 0.95, 0.28, 'Internal anal sphincter', 'gut'));
   // ---- bile ducts ----
@@ -491,7 +491,7 @@ function buildDrawn() {
   put(tubeMesh([add3(conf, [-0.6, 1.2, 0.2]), add3(hil, [0.3, -0.3, 0.3])], 1.0, new THREE.MeshPhysicalMaterial({color:0xf3e3c0, transparent:true, opacity:0.18, depthWrite:false, roughness:0.4}), 'Hepatoduodenal ligament (portal triad)', {layer:'perit'}));
   for (const m of D) { m.userData.drawn = true; if (!m.userData.layer) m.userData.layer = 'gut'; }
   // labels
-  S.labels = [['Oesophagus', [0.9, 128, 8.2], 'gut'], ['Stomach', L.sto_body, 'gut'], ['Duodenum', L.d2, 'gut'], ['Jejunum', L.jej, 'gut'], ['Ileum', L.ile, 'gut'], ['Caecum', L.caecum, 'gut'], ['Appendix', L.app_tip, 'gut'],
+  S.labels = [['Esophagus', [0.9, 128, 8.2], 'gut'], ['Stomach', L.sto_body, 'gut'], ['Duodenum', L.d2, 'gut'], ['Jejunum', L.jej, 'gut'], ['Ileum', L.ile, 'gut'], ['Cecum', L.caecum, 'gut'], ['Appendix', L.app_tip, 'gut'],
     ['Transverse colon', L.tc, 'gut'], ['Descending colon', L.desc, 'gut'], ['Sigmoid', L.sig, 'gut'], ['Rectum', L.rec, 'gut'], ['Liver', L.seg8, 'liver'], ['Gallbladder', L.gb_fundus, 'liver'], ['Pancreas', L.pb, 'panc'],
     ['Spleen', L.spl, 'panc'], ['Portal vein', pvr.toArray(), 'portal'], ['CBD', cbd[2].toArray(), 'liver'], ['Tongue', tongue.position.toArray(), 'mouth'], ['Pharynx', ph[2], 'mouth']];
 }
@@ -646,7 +646,7 @@ export function labelShown(t) {
   if (ps.length) return ps.some(p => p.mesh.visible && p.mesh.material !== GHOST);
   const ds = D.filter(m => (m.userData.key || '').toLowerCase() === tl);
   if (ds.length) return ds.some(m => m.visible);
-  const org = {oesophagus:'eso', jejunum:'jej', ileum:'ile', caecum:'col', 'transverse colon':'col', 'descending colon':'col', sigmoid:'col', rectum:'rec', pancreas:'pan', spleen:'spl', 'portal vein':'portal', cbd:'Common bile duct'}[tl];
+  const org = {oesophagus:'eso', esophagus:'eso', jejunum:'jej', ileum:'ile', caecum:'col', cecum:'col', 'transverse colon':'col', 'descending colon':'col', sigmoid:'col', rectum:'rec', pancreas:'pan', spleen:'spl', 'portal vein':'portal', cbd:'Common bile duct'}[tl];
   if (org) { const p = S.parts.find(q => q.mesh && (q.org || q.id) === org); if (p) return p.mesh.visible && p.mesh.material !== GHOST; return D.some(m => m.visible && (m.userData.layer === org || m.userData.key === org)); }
   return false;
 }

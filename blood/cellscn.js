@@ -62,8 +62,8 @@
   // ===========================================================================
   S({
     id: 'plug', title: 'Bleeding stops: the platelet plug', lv: 'Tissue', group: 'Clotting',
-    kw: /platelet|bleed|haemostas|hemostas|plug|aspirin|ITP|purpura|petechia/i,
-    src: 'Primary haemostasis: von Willebrand factor, GPIb, activation, GPIIb/IIIa.',
+    kw: /platelet|bleed|hemostas|hemostas|plug|aspirin|ITP|purpura|petechia/i,
+    src: 'Primary hemostasis: von Willebrand factor, GPIb, activation, GPIIb/IIIa.',
     steps: [
       {t: 'An intact vessel', d: 'Red cells stream past a smooth endothelial lining. Platelets drift at the edge and touch nothing: healthy endothelium actively keeps them asleep with prostacyclin and nitric oxide.'},
       {t: 'The wall tears', d: 'A cut opens the wall and blood starts to leave. Under the endothelium sits collagen, which the blood has never seen before.'},
@@ -133,13 +133,13 @@
   // ===========================================================================
   S({
     id: 'cascade', title: 'The clotting cascade, and where each drug cuts it', lv: 'Cell', group: 'Clotting',
-    kw: /cascade|INR|PT\b|APTT|aPTT|warfarin|heparin|DOAC|apixaban|rivaroxaban|factor|thrombin|fibrin|haemophilia|hemophilia|vitamin K/i,
+    kw: /cascade|INR|PT\b|APTT|aPTT|warfarin|heparin|DOAC|apixaban|rivaroxaban|factor|thrombin|fibrin|hemophilia|hemophilia|vitamin K/i,
     src: 'Cell-based model: initiation on tissue factor, amplification on the platelet, propagation to a thrombin burst.',
     steps: [
       {t: 'Initiation on tissue factor', d: 'Tissue factor sits outside every vessel. When the wall breaks it meets factor VII, and the tiny amount of VIIa in blood switches on. TF/VIIa makes the first few molecules of Xa and thrombin: a spark, not a fire.'},
-      {t: 'Amplification on the platelet', d: 'That first thrombin does not make much fibrin. It goes back and switches on the platelet and its cofactors, factors V and VIII, and factor XI. This is why haemophilia bleeds: without VIII or IX the spark never becomes a fire.'},
+      {t: 'Amplification on the platelet', d: 'That first thrombin does not make much fibrin. It goes back and switches on the platelet and its cofactors, factors V and VIII, and factor XI. This is why hemophilia bleeds: without VIII or IX the spark never becomes a fire.'},
       {t: 'Propagation: the thrombin burst', d: 'On the activated platelet surface, IXa with VIIIa (the tenase complex) makes Xa fast, and Xa with Va (the prothrombinase complex) makes thrombin a thousand times faster. Calcium and the platelet phospholipid hold the complexes together.'},
-      {t: 'Fibrin and factor XIII', d: 'Thrombin clips fibrinogen into fibrin, which polymerises, and switches on factor XIII to cross-link it. The clot becomes tough and resists plasmin.'},
+      {t: 'Fibrin and factor XIII', d: 'Thrombin clips fibrinogen into fibrin, which polymerizes, and switches on factor XIII to cross-link it. The clot becomes tough and resists plasmin.'},
       {t: 'What the laboratory sees', d: 'PT/INR watches the tissue factor arm (VII, then X, V, II, fibrinogen). APTT watches the contact arm (XII, XI, IX, VIII, then the same common path). A long APTT that corrects on mixing means a missing factor; one that does not correct means an inhibitor.'},
       {t: 'Where the drugs cut', d: 'Warfarin starves the liver of vitamin K, so II, VII, IX and X are made without their calcium hooks: PT rises first because factor VII has the shortest half-life. Heparin works through antithrombin on Xa and thrombin. Apixaban and rivaroxaban block Xa directly, dabigatran blocks thrombin.'}
     ],
@@ -277,12 +277,12 @@
   S({
     id: 'ttp', title: 'TTP: strings of vWF shredding red cells', lv: 'Tissue', group: 'Red cells',
     kw: /TTP|thrombotic thrombocytopenic|ADAMTS13|schistocyte|microangiopath|MAHA|HUS|caplacizumab|plasma exchange/i,
-    src: 'Microangiopathic haemolysis: ADAMTS13 deficiency, platelet-rich microthrombi, mechanical red cell damage.',
+    src: 'Microangiopathic hemolysis: ADAMTS13 deficiency, platelet-rich microthrombi, mechanical red cell damage.',
     steps: [
       {t: 'Normally ADAMTS13 trims vWF', d: 'The endothelium releases enormous strings of von Willebrand factor. The enzyme ADAMTS13 cuts them down to size within seconds, so platelets never get a chance to stick.'},
       {t: 'The enzyme is missing', d: 'In TTP an autoantibody wipes out ADAMTS13 activity, usually to under 10 per cent. The giant strings stay anchored to the endothelium and wave in the bloodstream.'},
       {t: 'Platelets are caught', d: 'Platelets pile onto the strings all through the small vessels. The platelet count falls fast because they are being consumed, not destroyed by an antibody, and the clotting times stay normal because the cascade is not involved.'},
-      {t: 'Red cells are sliced', d: 'Red cells driven through these strands at arterial speed are cut apart. The fragments are schistocytes. Haemoglobin and LDH pour out, haptoglobin is mopped up to nothing, and bilirubin rises.'},
+      {t: 'Red cells are sliced', d: 'Red cells driven through these strands at arterial speed are cut apart. The fragments are schistocytes. Hemoglobin and LDH pour out, haptoglobin is mopped up to nothing, and bilirubin rises.'},
       {t: 'Organs behind the blockage', d: 'Brain, kidney and heart sit downstream of thousands of tiny plugs: confusion, a rising creatinine, a rising troponin. Fever completes the classic pentad, but waiting for all five costs lives.'},
       {t: 'It is an emergency', d: 'Plasma exchange replaces ADAMTS13 and removes the antibody, and it turned a disease that killed nine in ten into one most people survive. Steroids and caplacizumab are added; platelets are withheld unless there is life-threatening bleeding.'}
     ],
@@ -350,8 +350,8 @@
     id: 'dic', title: 'DIC: clotting everywhere, then bleeding everywhere', lv: 'Tissue', group: 'Clotting',
     kw: /DIC|disseminated intravascular|consumptive|sepsis|fibrinogen|placental abruption|APL/i,
     steps: [
-      {t: 'A trigger floods the blood with tissue factor', d: 'Sepsis, major trauma, an abruption or acute promyelocytic leukaemia dumps tissue factor into the circulation. The cascade starts everywhere at once instead of at one wound.'},
-      {t: 'Microthrombi fill the small vessels', d: 'Fibrin and platelets plug capillaries throughout the body. Fingers, toes and kidneys ischaemic; red cells shear on the strands, so schistocytes appear here as well.'},
+      {t: 'A trigger floods the blood with tissue factor', d: 'Sepsis, major trauma, an abruption or acute promyelocytic leukemia dumps tissue factor into the circulation. The cascade starts everywhere at once instead of at one wound.'},
+      {t: 'Microthrombi fill the small vessels', d: 'Fibrin and platelets plug capillaries throughout the body. Fingers, toes and kidneys ischemic; red cells shear on the strands, so schistocytes appear here as well.'},
       {t: 'The factory runs dry', d: 'Platelets, fibrinogen and factors V and VIII are consumed faster than the liver and marrow can replace them. Platelet count falls, PT and APTT lengthen, fibrinogen drops. A falling fibrinogen is the most useful single trend.'},
       {t: 'Fibrinolysis kicks in', d: 'Plasmin attacks the fibrin that is everywhere, and D-dimer climbs. Now the patient has no clotting factors left and an active lysis system, so the needle sites and the mouth start to ooze.'},
       {t: 'Treat the cause first', d: 'No product fixes DIC while the trigger runs. Treat the sepsis, deliver the baby, give ATRA for APL. Replace only what is low in someone who is bleeding: platelets, cryoprecipitate or fibrinogen concentrate, fresh frozen plasma.'}
@@ -406,15 +406,15 @@
 
   S({
     id: 'haemolysis', title: 'Where red cells die, and what the labs show', lv: 'Cell', group: 'Red cells',
-    kw: /haemolysis|hemolysis|haptoglobin|LDH|bilirubin|Coombs|AIHA|spherocyt|reticulocyt|jaundice/i,
+    kw: /hemolysis|hemolysis|haptoglobin|LDH|bilirubin|Coombs|AIHA|spherocyt|reticulocyt|jaundice/i,
     steps: [
       {t: 'A red cell lives 120 days', d: 'No nucleus, no mitochondria: it cannot repair itself. It stiffens with age and the spleen pulls it out of circulation. Around one per cent of red cells is replaced every day.'},
-      {t: 'Outside the vessel: the spleen', d: 'In extravascular haemolysis the spleen eats cells that are coated with antibody or misshapen. Haemoglobin is broken down inside the macrophage, so unconjugated bilirubin and LDH rise, but free haemoglobin never reaches the plasma in quantity.'},
-      {t: 'Inside the vessel: lysis in the blood', d: 'In intravascular haemolysis the cell bursts where it flows. Free haemoglobin spills into plasma, haptoglobin binds it and is cleared, so haptoglobin falls to nothing. When haptoglobin is saturated, haemoglobin reaches the urine.'},
+      {t: 'Outside the vessel: the spleen', d: 'In extravascular hemolysis the spleen eats cells that are coated with antibody or misshapen. Hemoglobin is broken down inside the macrophage, so unconjugated bilirubin and LDH rise, but free hemoglobin never reaches the plasma in quantity.'},
+      {t: 'Inside the vessel: lysis in the blood', d: 'In intravascular hemolysis the cell bursts where it flows. Free hemoglobin spills into plasma, haptoglobin binds it and is cleared, so haptoglobin falls to nothing. When haptoglobin is saturated, hemoglobin reaches the urine.'},
       {t: 'The marrow answers', d: 'Erythropoietin rises and the marrow pushes out reticulocytes, bigger and bluer than mature cells. A reticulocyte count that is not raised after a few days means the marrow cannot answer: iron, B12, folate or marrow failure.'},
-      {t: 'Reading the panel', d: 'Haemolysis is LDH up, haptoglobin down, unconjugated bilirubin up, reticulocytes up. The direct antiglobulin test then splits it: positive means antibody-mediated, negative sends you to the film, the shape, the enzymes and the valves.'}
+      {t: 'Reading the panel', d: 'Hemolysis is LDH up, haptoglobin down, unconjugated bilirubin up, reticulocytes up. The direct antiglobulin test then splits it: positive means antibody-mediated, negative sends you to the film, the shape, the enzymes and the valves.'}
     ],
-    tx: {on: 'Steroids for warm AIHA', at: 4, d: 'Prednisolone reduces antibody production and, faster than that, blunts the splenic macrophage Fc receptors, so coated cells survive. Haemoglobin starts to rise over days, LDH and bilirubin settle, and the reticulocyte count stays high while the marrow catches up.'},
+    tx: {on: 'Steroids for warm AIHA', at: 4, d: 'Prednisolone reduces antibody production and, faster than that, blunts the splenic macrophage Fc receptors, so coated cells survive. Hemoglobin starts to rise over days, LDH and bilirubin settle, and the reticulocyte count stays high while the marrow catches up.'},
     draw(G) {
       G.bg('#0f1016', '#05090d');
       const ctx = G.ctx;
@@ -446,7 +446,7 @@
       });
       if (G.on(2) > .1) {
         G.swarm(14, 8, 580, vy - 40, 400, 90, (x, y) => G.dot(x, y, 5, '#ff6a6a', 7, G.on(2) * .9));
-        G.label(780, vy - 50, 'free haemoglobin in plasma', 790, 110, {a: G.only(2)});
+        G.label(780, vy - 50, 'free hemoglobin in plasma', 790, 110, {a: G.only(2)});
         G.text(780, vy + vr + 36, 'haptoglobin mops it up and is cleared \u2192 haptoglobin falls to zero', {fs: 14, col: '#cfe3ee', a: G.on(2)});
       }
       // marrow answer: reticulocytes
@@ -527,7 +527,7 @@
       // pH dial
       const pH = G.lerp(7.40, 7.12, G.on(2) * (1 - heal)) + G.on(3) * .09 * (1 - heal);
       const ok = pH > 7.34;
-      G.text(500, 560, 'pH ' + pH.toFixed(2) + (ok ? ' \u00b7 held near normal' : ' \u00b7 acidaemic'), {fs: 20, col: ok ? '#7fe0a0' : '#ff8a8a'});
+      G.text(500, 560, 'pH ' + pH.toFixed(2) + (ok ? ' \u00b7 held near normal' : ' \u00b7 acidemic'), {fs: 20, col: ok ? '#7fe0a0' : '#ff8a8a'});
       if (G.on(4) > .1) {
         const exp = 1.5 * hco3 + 8;
         G.text(500, 110, 'expected PaCO\u2082 \u2248 1.5 \u00d7 ' + hco3.toFixed(0) + ' + 8 = ' + exp.toFixed(0) + ' \u00b1 2 mmHg', {fs: 17, col: '#ffd166', a: G.on(4)});
@@ -543,11 +543,11 @@
 
   S({
     id: 'gap', title: 'The anion gap: what is taking bicarbonate\u2019s place', lv: 'Cell', group: 'Acid-base',
-    kw: /anion gap|delta ratio|NAGMA|normal anion gap|RTA|diarrhoea|diarrhea|unmeasured|albumin correct/i,
+    kw: /anion gap|delta ratio|NAGMA|normal anion gap|RTA|diarrhea|diarrhea|unmeasured|albumin correct/i,
     steps: [
       {t: 'Blood is electrically neutral', d: 'Every positive charge is matched by a negative one. The laboratory measures sodium on one side and chloride and bicarbonate on the other, and the difference, the anion gap, is simply the anions nobody measured: mostly albumin, with phosphate, sulfate and lactate.'},
       {t: 'Acid displaces bicarbonate', d: 'Add an acid such as lactate or a ketoacid. Hydrogen is soaked up by bicarbonate, which disappears, while the acid\u2019s own anion stays behind unmeasured. Bicarbonate falls, the unmeasured anion rises, and the gap widens.'},
-      {t: 'Or chloride takes its place', d: 'Lose bicarbonate through diarrhoea or a renal tubular acidosis, or pour in saline, and chloride rises to fill the space. Bicarbonate is low but the gap is normal: a hyperchloraemic acidosis. The urine anion gap then separates gut losses from renal ones.'},
+      {t: 'Or chloride takes its place', d: 'Lose bicarbonate through diarrhea or a renal tubular acidosis, or pour in saline, and chloride rises to fill the space. Bicarbonate is low but the gap is normal: a hyperchloremic acidosis. The urine anion gap then separates gut losses from renal ones.'},
       {t: 'Correct for albumin', d: 'Albumin carries most of the gap. In a sick patient with an albumin of 20, the gap looks four to five points lower than it really is, so add 2.5 for every 10 g/L the albumin is below 40. A missed wide gap hides in a low albumin.'},
       {t: 'The delta ratio', d: 'Compare how far the gap has risen with how far bicarbonate has fallen. About one to one is a pure high gap acidosis. Much less than one means a normal gap acidosis as well; much more than one means a metabolic alkalosis is hiding underneath, such as the vomiting that started the illness.'}
     ],
@@ -595,15 +595,15 @@
 
   S({
     id: 'kshift', title: 'Potassium: 98 per cent of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
-    kw: /potassium|hyperkalaem|hyperkalem|hypokalaem|hypokalem|insulin|salbutamol|albuterol|Na.K.ATPase|K\+/i,
+    kw: /potassium|hyperkalaem|hyperkalem|hypokalaem|hypokalem|insulin|albuterol|albuterol|Na.K.ATPase|K\+/i,
     steps: [
       {t: 'Where potassium lives', d: 'Only about 2 per cent of body potassium is in the blood. The sodium-potassium pump keeps the rest inside cells, three sodium out for two potassium in, which is also what sets the resting membrane voltage.'},
       {t: 'A serum level is a window, not a total', d: 'Someone can be profoundly depleted with a normal level, or have a frightening level with normal total body potassium. What moved it is usually a shift, not a gain or a loss.'},
-      {t: 'Acidosis pushes it out', d: 'In acidosis hydrogen moves into cells and potassium comes out to keep the charge balanced. Insulin deficiency does the same. This is why someone in diabetic ketoacidosis often arrives hyperkalaemic while being severely potassium depleted.'},
-      {t: 'Insulin and beta-2 push it back', d: 'Insulin drives the pump, and so do salbutamol and adrenaline. Potassium moves into cells within 15 to 30 minutes. Nothing has been removed from the body: the level will drift back up if the cause is untreated.'},
+      {t: 'Acidosis pushes it out', d: 'In acidosis hydrogen moves into cells and potassium comes out to keep the charge balanced. Insulin deficiency does the same. This is why someone in diabetic ketoacidosis often arrives hyperkalemic while being severely potassium depleted.'},
+      {t: 'Insulin and beta-2 push it back', d: 'Insulin drives the pump, and so do albuterol and epinephrine. Potassium moves into cells within 15 to 30 minutes. Nothing has been removed from the body: the level will drift back up if the cause is untreated.'},
       {t: 'Removing it takes longer', d: 'Only the kidney, the gut or dialysis takes potassium out. Loop diuretics with fluid, potassium binders, and dialysis when the kidney cannot. Plan the shift and the removal at the same time.'}
     ],
-    tx: {on: 'Insulin with dextrose', at: 2, d: 'Insulin activates the pump and potassium moves into cells within about 15 minutes, lasting a few hours. Dextrose goes with it to stop the glucose falling; check the glucose hourly, because late hypoglycaemia is the usual complication. Total body potassium has not changed.'},
+    tx: {on: 'Insulin with dextrose', at: 2, d: 'Insulin activates the pump and potassium moves into cells within about 15 minutes, lasting a few hours. Dextrose goes with it to stop the glucose falling; check the glucose hourly, because late hypoglycemia is the usual complication. Total body potassium has not changed.'},
     draw(G) {
       G.bg('#0a1018', '#05090d');
       const ctx = G.ctx;
@@ -644,16 +644,16 @@
   });
 
   S({
-    id: 'hyperk', title: 'Hyperkalaemia at the myocyte, and what calcium does', lv: 'Cell', group: 'Electrolytes',
+    id: 'hyperk', title: 'Hyperkalemia at the myocyte, and what calcium does', lv: 'Cell', group: 'Electrolytes',
     kw: /hyperkalaem|hyperkalem|peaked T|calcium gluconate|sine wave|ECG|membrane potential|arrest/i,
     steps: [
       {t: 'The resting voltage drifts up', d: 'The cell sits at about minus 90 millivolts because potassium leaks out down a steep gradient. Raise the potassium outside and the gradient flattens, so the resting voltage becomes less negative.'},
-      {t: 'Repolarisation speeds up first', d: 'Potassium channels conduct better in a high-potassium bath, so the cell repolarises fast. On the ECG that is the tall, narrow, peaked T wave: the earliest change, and not a reliable one.'},
+      {t: 'Repolarization speeds up first', d: 'Potassium channels conduct better in a high-potassium bath, so the cell repolarizes fast. On the ECG that is the tall, narrow, peaked T wave: the earliest change, and not a reliable one.'},
       {t: 'Sodium channels stop resetting', d: 'A less negative resting voltage leaves sodium channels stuck inactivated. Fewer are available, the upstroke is slower, conduction drags: the P wave flattens and disappears and the QRS widens.'},
       {t: 'The sine wave', d: 'A wide QRS merging into the T wave is the last picture before ventricular fibrillation or asystole. At this point minutes matter and the number on the gas is less important than the tracing.'},
       {t: 'Calcium changes nothing and saves the day', d: 'Calcium raises the threshold voltage back away from the resting voltage, so the cell can fire properly again. The potassium is untouched. It works in 1 to 3 minutes and lasts 30 to 60, which is exactly the time you need for insulin, and for whatever will actually remove the potassium.'}
     ],
-    tx: {on: 'Calcium gluconate', at: 2, d: 'The gap between the resting voltage and the threshold is restored, sodium channels recover, the QRS narrows and the rhythm stabilises, usually within minutes. Nothing has been shifted or removed, so it must be followed by insulin and dextrose and by a plan to clear the potassium.'},
+    tx: {on: 'Calcium gluconate', at: 2, d: 'The gap between the resting voltage and the threshold is restored, sodium channels recover, the QRS narrows and the rhythm stabilizes, usually within minutes. Nothing has been shifted or removed, so it must be followed by insulin and dextrose and by a plan to clear the potassium.'},
     draw(G) {
       G.bg('#0d0f16', '#05090d');
       const k = G.lerp(4.2, 7.6, G.on(0) + G.on(1) * .3);
@@ -709,10 +709,10 @@
     id: 'osmo', title: 'Sodium is about water, and the brain pays for it', lv: 'Cell', group: 'Electrolytes',
     kw: /sodium|hyponatraem|hyponatrem|hypernatraem|SIADH|osmolality|ADH|vasopressin|hypertonic|osmotic demyelination/i,
     steps: [
-      {t: 'Sodium measures water, not salt', d: 'The number tells you how much water the sodium is dissolved in. Most hyponatraemia is too much water, not too little salt, which is why the treatment is usually about water.'},
+      {t: 'Sodium measures water, not salt', d: 'The number tells you how much water the sodium is dissolved in. Most hyponatremia is too much water, not too little salt, which is why the treatment is usually about water.'},
       {t: 'ADH holds water back', d: 'Vasopressin opens aquaporin channels in the collecting duct, so water returns to the blood and the urine concentrates. Pain, nausea, lung and brain disease and many drugs switch it on when it should be off: that is SIADH, and the giveaway is concentrated urine with a high urine sodium while the plasma is dilute.'},
       {t: 'Water follows into brain cells', d: 'Plasma becomes hypotonic, so water moves into cells by osmosis. In a skull that cannot expand, swelling means headache, nausea, confusion, and at the extreme seizures and coning.'},
-      {t: 'The brain adapts over days', d: 'Within 48 hours brain cells pump out organic osmolytes to shrink back to size. This is why chronic hyponatraemia can be remarkably well tolerated, and exactly why it is dangerous to correct quickly.'},
+      {t: 'The brain adapts over days', d: 'Within 48 hours brain cells pump out organic osmolytes to shrink back to size. This is why chronic hyponatremia can be remarkably well tolerated, and exactly why it is dangerous to correct quickly.'},
       {t: 'Correct slowly, except when fitting', d: 'Raise sodium by no more than 8 to 10 mmol/L in 24 hours. Faster and the adapted cells, now short of osmolytes, lose water and the myelin is damaged: osmotic demyelination, days later, often irreversible. Someone actively seizing gets 100 mL of hypertonic saline to lift the sodium 4 to 6 mmol/L and stop the fit, then the slow plan resumes.'}
     ],
     tx: {on: '3% saline, 100 mL bolus', at: 2, d: 'A small bolus pulls water back out of brain cells within minutes and buys a 4 to 6 mmol/L rise, enough to stop seizures. It is a rescue, not a correction: after it, the rate is capped again, sodium is checked every 2 hours, and desmopressin is held ready to re-lower if the correction overshoots.'},
@@ -757,16 +757,16 @@
   });
 
   S({
-    id: 'o2', title: 'Haemoglobin picking up and letting go of oxygen', lv: 'Cell', group: 'Gas',
-    kw: /oxygen|saturation|SaO2|PaO2|Bohr|2,3-DPG|dissociation|P\/F|A-a|hypoxaem|hypoxem|anaemia/i,
+    id: 'o2', title: 'Hemoglobin picking up and letting go of oxygen', lv: 'Cell', group: 'Gas',
+    kw: /oxygen|saturation|SaO2|PaO2|Bohr|2,3-DPG|dissociation|P\/F|A-a|hypoxaem|hypoxem|anemia/i,
     steps: [
-      {t: 'Four seats, and they cooperate', d: 'Each haemoglobin carries four oxygen molecules. The first one binds reluctantly; once it does, the molecule changes shape and the rest bind easily. That cooperation is what bends the dissociation curve into an S.'},
+      {t: 'Four seats, and they cooperate', d: 'Each hemoglobin carries four oxygen molecules. The first one binds reluctantly; once it does, the molecule changes shape and the rest bind easily. That cooperation is what bends the dissociation curve into an S.'},
       {t: 'In the lung: loading', d: 'At a PaO2 of 100 the curve is flat and saturation is 97 to 100 per cent. The flat top is a safety margin: large falls in PaO2 barely move the saturation, which is why a pulse oximeter is a late warning of a failing lung.'},
-      {t: 'In the tissue: unloading', d: 'Working muscle is warm, acidic and full of carbon dioxide, and its red cells are rich in 2,3-DPG. All of these shift the curve to the right, so haemoglobin lets go of oxygen exactly where it is needed. That is the Bohr effect.'},
-      {t: 'What shifts it the other way', d: 'Alkalosis, cold, low 2,3-DPG in stored blood, carbon monoxide and methaemoglobin all shift the curve left and hold oxygen on. Content can be adequate while delivery is not.'},
-      {t: 'Content, not saturation', d: 'Oxygen delivery is haemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100 per cent with a haemoglobin of 60 carries less oxygen than 90 per cent with a normal haemoglobin: the saturation tells you nothing about how much is being carried.'}
+      {t: 'In the tissue: unloading', d: 'Working muscle is warm, acidic and full of carbon dioxide, and its red cells are rich in 2,3-DPG. All of these shift the curve to the right, so hemoglobin lets go of oxygen exactly where it is needed. That is the Bohr effect.'},
+      {t: 'What shifts it the other way', d: 'Alkalosis, cold, low 2,3-DPG in stored blood, carbon monoxide and methemoglobin all shift the curve left and hold oxygen on. Content can be adequate while delivery is not.'},
+      {t: 'Content, not saturation', d: 'Oxygen delivery is hemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100 per cent with a hemoglobin of 60 carries less oxygen than 90 per cent with a normal hemoglobin: the saturation tells you nothing about how much is being carried.'}
     ],
-    tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of haemoglobin, roughly 10 g/L per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
+    tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of hemoglobin, roughly 10 g/L per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
     draw(G) {
       G.bg('#0a1018', '#05090d');
       const ctx = G.ctx;
@@ -795,7 +795,7 @@
         G.dot(hx, hy, 11, '#c9a8e8');
         if (i < loaded) G.dot(hx + 20, hy - 16, 10, '#7fd6e8', 10);
       }
-      G.text(mx, my + 140, 'haemoglobin \u00b7 four seats', {fs: 16, col: '#f0b4c0'});
+      G.text(mx, my + 140, 'hemoglobin \u00b7 four seats', {fs: 16, col: '#f0b4c0'});
       G.flow(10, 4, u => [60 + u * 160, 120 + Math.sin(u * 8) * 40], .3, (x, y, i, u) => G.dot(x, y, 8, '#7fd6e8', 8, G.step <= 1 ? 1 : .3));
       if (G.on(4) > .1) {
         const hb = G.lerp(60, 90, G.tx);
@@ -816,16 +816,16 @@
 
   S({
     id: 'marrow', title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',
-    kw: /marrow|erythropoie|EPO|erythropoietin|reticulocyt|B12|folate|megaloblast|aplastic|iron|anaemia|anemia/i,
+    kw: /marrow|erythropoie|EPO|erythropoietin|reticulocyt|B12|folate|megaloblast|aplastic|iron|anemia|anemia/i,
     steps: [
-      {t: 'The kidney counts oxygen', d: 'Cells in the renal cortex sense how much oxygen reaches them and release erythropoietin. Lose kidney tissue and the signal goes with it, which is why anaemia is part of chronic kidney disease.'},
-      {t: 'The line in the marrow', d: 'A stem cell becomes a proerythroblast, then divides down through smaller and smaller cells, loading haemoglobin at every step and finally throwing out its nucleus. Four to five days from start to a reticulocyte.'},
-      {t: 'Iron is the bottleneck', d: 'Each cell needs iron for haem. Short of iron, the cells divide one extra time before they are full, so they come out small and pale: a low MCV with a low MCH. Ferritin is low, transferrin saturation is low, and the red cell distribution width is wide because new small cells mix with old normal ones.'},
+      {t: 'The kidney counts oxygen', d: 'Cells in the renal cortex sense how much oxygen reaches them and release erythropoietin. Lose kidney tissue and the signal goes with it, which is why anemia is part of chronic kidney disease.'},
+      {t: 'The line in the marrow', d: 'A stem cell becomes a proerythroblast, then divides down through smaller and smaller cells, loading hemoglobin at every step and finally throwing out its nucleus. Four to five days from start to a reticulocyte.'},
+      {t: 'Iron is the bottleneck', d: 'Each cell needs iron for heme. Short of iron, the cells divide one extra time before they are full, so they come out small and pale: a low MCV with a low MCH. Ferritin is low, transferrin saturation is low, and the red cell distribution width is wide because new small cells mix with old normal ones.'},
       {t: 'B12 and folate run the copier', d: 'They are needed to make DNA. Without them the nucleus lags behind a cytoplasm that keeps growing, so cells come out large: a high MCV, oval macrocytes and hypersegmented neutrophils on the film. The marrow is busy but the cells die before they leave, so the reticulocyte count stays low and LDH and bilirubin rise.'},
-      {t: 'Reticulocytes answer the question', d: 'After bleeding or haemolysis a healthy marrow lifts the reticulocyte count within 3 to 5 days. A low count then means the marrow cannot answer: missing iron, B12 or folate, suppressed by inflammation or kidney disease, or crowded out.'},
-      {t: 'When the marrow is crowded out', d: 'Leukaemia, myeloma, fibrosis or metastasis leaves no room, and all three lines fall at once. A pancytopenia with blasts, tear-drop cells or a leucoerythroblastic film is a marrow problem until the marrow is looked at.'}
+      {t: 'Reticulocytes answer the question', d: 'After bleeding or hemolysis a healthy marrow lifts the reticulocyte count within 3 to 5 days. A low count then means the marrow cannot answer: missing iron, B12 or folate, suppressed by inflammation or kidney disease, or crowded out.'},
+      {t: 'When the marrow is crowded out', d: 'Leukemia, myeloma, fibrosis or metastasis leaves no room, and all three lines fall at once. A pancytopenia with blasts, tear-drop cells or a leucoerythroblastic film is a marrow problem until the marrow is looked at.'}
     ],
-    tx: {on: 'Iron replacement', at: 2, d: 'Oral iron on alternate days is better absorbed than daily, because each dose raises hepcidin for about a day. Intravenous iron when the gut will not do it. The reticulocytes rise within a week and haemoglobin by about 10 g/L every two weeks; the MCV stays low for months while the old small cells are still in circulation.'},
+    tx: {on: 'Iron replacement', at: 2, d: 'Oral iron on alternate days is better absorbed than daily, because each dose raises hepcidin for about a day. Intravenous iron when the gut will not do it. The reticulocytes rise within a week and hemoglobin by about 10 g/L every two weeks; the MCV stays low for months while the old small cells are still in circulation.'},
     draw(G) {
       G.bg('#140e10', '#05090d');
       const ctx = G.ctx;
@@ -885,12 +885,12 @@
     id: 'neut', title: 'Infection: what the white cell count is telling you', lv: 'Tissue', group: 'White cells',
     kw: /neutrophil|white cell|WCC|WBC|left shift|band|sepsis|infection|neutropen|G-CSF|toxic granulation|ANC/i,
     steps: [
-      {t: 'Rolling along the wall', d: 'Neutrophils are not evenly mixed in blood. Half of them are stuck lightly to vessel walls, the marginated pool. Adrenaline, exercise or steroids knock them off and the count jumps within minutes with no infection at all.'},
+      {t: 'Rolling along the wall', d: 'Neutrophils are not evenly mixed in blood. Half of them are stuck lightly to vessel walls, the marginated pool. Epinephrine, exercise or steroids knock them off and the count jumps within minutes with no infection at all.'},
       {t: 'The alarm', d: 'Bacteria and damaged tissue release signals, and endothelium near the infection puts out selectins and ICAM. Neutrophils slow, roll, stick firmly and then squeeze between the cells of the wall.'},
       {t: 'Into the tissue', d: 'They crawl up the chemical gradient to the bacteria, swallow them, and kill them with an oxidative burst and granule enzymes. Dead neutrophils and bacteria are pus.'},
       {t: 'The marrow empties its shelf', d: 'The marrow releases its storage pool, including immature band forms: a left shift. On the film the cells look angry, with toxic granulation and vacuoles. This is the picture of an acute bacterial response.'},
       {t: 'When the count falls instead', d: 'Overwhelming sepsis, chemotherapy or marrow failure drops the count. What matters is the absolute neutrophil count, not the total white cells: below 1.0 is risky, below 0.5 is febrile neutropenia, an emergency where antibiotics go in within the hour and before the source is known.'},
-      {t: 'Reading the differential', d: 'Neutrophils for bacteria and stress, lymphocytes for viruses and for the chronic leukaemias, eosinophils for allergy, drugs and parasites, monocytes for chronic infection and recovery, basophils rarely and never ignore them in a myeloproliferative picture.'}
+      {t: 'Reading the differential', d: 'Neutrophils for bacteria and stress, lymphocytes for viruses and for the chronic leukemias, eosinophils for allergy, drugs and parasites, monocytes for chronic infection and recovery, basophils rarely and never ignore them in a myeloproliferative picture.'}
     ],
     tx: {on: 'Antibiotics within the hour', at: 4, d: 'In febrile neutropenia survival falls with every hour of delay. Broad cover goes in after cultures but without waiting for them, with the central line considered as the source. G-CSF shortens the neutropenia in selected patients but does not replace the antibiotic.'},
     draw(G) {
@@ -947,16 +947,16 @@
   });
 
   S({
-    id: 'tls', title: 'Tumour lysis: a million cells bursting at once', lv: 'Cell', group: 'Marrow',
-    kw: /tumour lysis|tumor lysis|TLS|urate|uric acid|rasburicase|phosphate|hyperkalaemia after chemo|allopurinol/i,
+    id: 'tls', title: 'Tumor lysis: a million cells bursting at once', lv: 'Cell', group: 'Marrow',
+    kw: /tumor lysis|tumor lysis|TLS|urate|uric acid|rasburicase|phosphate|hyperkalemia after chemo|allopurinol/i,
     steps: [
-      {t: 'Cells full of potassium, phosphate and nucleic acid', d: 'A bulky, fast-growing leukaemia or lymphoma holds an enormous mass of cells. Everything that is normally kept inside them is about to arrive in the blood at once.'},
+      {t: 'Cells full of potassium, phosphate and nucleic acid', d: 'A bulky, fast-growing leukemia or lymphoma holds an enormous mass of cells. Everything that is normally kept inside them is about to arrive in the blood at once.'},
       {t: 'Treatment kills them all together', d: 'Within hours of the first chemotherapy, and sometimes before any treatment at all, the cells rupture. Potassium, phosphate and nucleic acids pour out.'},
       {t: 'Four numbers move together', d: 'Potassium up, phosphate up, urate up and calcium down, because the phosphate binds it. Calcium falling with phosphate rising is the pairing that gives it away.'},
       {t: 'The kidney blocks', d: 'Urate crystals and calcium phosphate precipitate in the tubules. Urine output falls, creatinine climbs, and the potassium that the kidney should be clearing stays in the blood: the arrhythmia risk rises steeply.'},
       {t: 'Prevent rather than treat', d: 'Fluids first and plenty of them, allopurinol for those at lower risk, rasburicase when the urate is already high or the burden is large. Do not give calcium for a low calcium unless it is causing symptoms, because it adds to the precipitation. Dialysis when the potassium or the kidney will not come back.'}
     ],
-    tx: {on: 'Fluids + rasburicase', at: 3, d: 'Rasburicase is the enzyme other mammals have and we lost: it converts urate into allantoin, which is far more soluble, and the urate falls within hours rather than days. Generous fluid keeps the tubules flushed. Check G6PD first, because rasburicase causes haemolysis in those who are deficient.'},
+    tx: {on: 'Fluids + rasburicase', at: 3, d: 'Rasburicase is the enzyme other mammals have and we lost: it converts urate into allantoin, which is far more soluble, and the urate falls within hours rather than days. Generous fluid keeps the tubules flushed. Check G6PD first, because rasburicase causes hemolysis in those who are deficient.'},
     draw(G) {
       G.bg('#120a16', '#05090d');
       const ctx = G.ctx, burst = G.on(1), heal = G.tx;
@@ -968,7 +968,7 @@
         if (!gone) G.cell(bx, by, 24, 23, {fill: '#5f4a8a', edge: '#b0a0e8', nr: .55, wob: .06, seed: i});
         else G.glow(bx, by, 36, '#c9a8e8', .3 * (1 - burst * .4));
       }
-      G.text(300, 70, 'bulky leukaemia or lymphoma', {fs: 16, col: '#c9a8e8'});
+      G.text(300, 70, 'bulky leukemia or lymphoma', {fs: 16, col: '#c9a8e8'});
       // contents spilling right
       if (burst > .1) {
         const spill = burst * (1 - heal * .6);
@@ -1015,13 +1015,13 @@
 
   S({
     id: 'ahtr', title: 'The wrong unit of blood', lv: 'Cell', group: 'Transfusion',
-    kw: /transfusion|ABO|haemolytic reaction|hemolytic reaction|AHTR|TRALI|TACO|febrile reaction|crossmatch|wrong blood/i,
+    kw: /transfusion|ABO|hemolytic reaction|hemolytic reaction|AHTR|TRALI|TACO|febrile reaction|crossmatch|wrong blood/i,
     steps: [
       {t: 'Antibodies that were always there', d: 'A group O person carries anti-A and anti-B from infancy without ever meeting those cells. They are IgM, they fix complement, and they act immediately: this is why ABO mismatch is violent while other red cell antibodies take days.'},
       {t: 'Complement punches holes', d: 'IgM binds the donor cells and drives complement all the way to the membrane attack complex. The donor cells burst inside the vessel within minutes of the transfusion starting.'},
-      {t: 'The patient knows first', d: 'Fever, rigors, loin or chest pain, dark urine, a feeling of doom, hypotension. In an anaesthetised patient the first sign may be oozing from the wound and a falling pressure. Stop the transfusion at the first sign and keep the line open with saline.'},
-      {t: 'Three organs in trouble', d: 'Free haemoglobin and stroma trigger DIC, so bleeding starts. Hypotension and pigment damage the kidney. Potassium from the burst cells adds an arrhythmia risk.'},
-      {t: 'What separates the reactions', d: 'Fever with rigors alone and nothing else is usually a febrile non-haemolytic reaction. Breathlessness with a raised pressure and a wet chest within hours is circulatory overload. Breathlessness with a normal pressure and white lungs within six hours is TRALI. Haemolysis with a positive antiglobulin test and a clerical error is the one that kills quickest.'}
+      {t: 'The patient knows first', d: 'Fever, rigors, loin or chest pain, dark urine, a feeling of doom, hypotension. In an anesthetized patient the first sign may be oozing from the wound and a falling pressure. Stop the transfusion at the first sign and keep the line open with saline.'},
+      {t: 'Three organs in trouble', d: 'Free hemoglobin and stroma trigger DIC, so bleeding starts. Hypotension and pigment damage the kidney. Potassium from the burst cells adds an arrhythmia risk.'},
+      {t: 'What separates the reactions', d: 'Fever with rigors alone and nothing else is usually a febrile non-hemolytic reaction. Breathlessness with a raised pressure and a wet chest within hours is circulatory overload. Breathlessness with a normal pressure and white lungs within six hours is TRALI. Hemolysis with a positive antiglobulin test and a clerical error is the one that kills quickest.'}
     ],
     tx: {on: 'Stop it, fluids, support', at: 2, d: 'Stopping the unit is the treatment that matters most; everything else supports. Saline to keep the kidneys perfused and the pressure up, the unit and a new sample back to the laboratory, and the identity of the patient and the bag checked against each other. Most of these events start as a clerical error, not an immunological one.'},
     draw(G) {
@@ -1066,17 +1066,17 @@
   });
 
   S({
-    id: 'sickle', title: 'Sickle cell: haemoglobin that crystallises', lv: 'Cell', group: 'Red cells',
+    id: 'sickle', title: 'Sickle cell: hemoglobin that crystallizes', lv: 'Cell', group: 'Red cells',
     kw: /sickle|HbS|vaso-occlusive|crisis|acute chest|exchange transfusion|hydroxyurea|hydroxycarbamide/i,
     steps: [
-      {t: 'One amino acid', d: 'Valine replaces glutamate at position 6 of the beta chain. Oxygenated, HbS behaves almost normally. Deoxygenated, the valine slots into a pocket on a neighbouring molecule and the chains polymerise into stiff fibres.'},
-      {t: 'The cell deforms', d: 'The fibres stretch the cell into a crescent. Early on it springs back when it is re-oxygenated, but each cycle damages the membrane until some cells stay sickled for good.'},
+      {t: 'One amino acid', d: 'Valine replaces glutamate at position 6 of the beta chain. Oxygenated, HbS behaves almost normally. Deoxygenated, the valine slots into a pocket on a neighboring molecule and the chains polymerize into stiff fibers.'},
+      {t: 'The cell deforms', d: 'The fibers stretch the cell into a crescent. Early on it springs back when it is re-oxygenated, but each cycle damages the membrane until some cells stay sickled for good.'},
       {t: 'Small vessels block', d: 'Stiff cells, a sticky endothelium and activated white cells jam the microcirculation. The tissue behind it is starved, which is the pain: bone, chest, abdomen, spleen, and in the brain a stroke.'},
-      {t: 'The cycle feeds itself', d: 'Ischaemia means more acid and less oxygen, which makes more cells sickle. Cold, dehydration, infection and hypoxia all push the same way, which is why warmth, fluid, oxygen and treating infection matter as much as the analgesia.'},
-      {t: 'Haemolysis in the background', d: 'These cells survive 10 to 20 days instead of 120. Reticulocytes are always high, bilirubin and LDH are always up, and pigment gallstones are common. A sudden fall in haemoglobin with a reticulocyte count that collapses is parvovirus B19 shutting the marrow down.'},
-      {t: 'What actually changes the disease', d: 'Hydroxycarbamide raises fetal haemoglobin, which will not polymerise, and cuts crises and chest syndrome. Exchange transfusion lowers the HbS fraction quickly for stroke, acute chest or before major surgery. Simple top-up transfusion raises viscosity and can make a crisis worse.'}
+      {t: 'The cycle feeds itself', d: 'Ischemia means more acid and less oxygen, which makes more cells sickle. Cold, dehydration, infection and hypoxia all push the same way, which is why warmth, fluid, oxygen and treating infection matter as much as the analgesia.'},
+      {t: 'Hemolysis in the background', d: 'These cells survive 10 to 20 days instead of 120. Reticulocytes are always high, bilirubin and LDH are always up, and pigment gallstones are common. A sudden fall in hemoglobin with a reticulocyte count that collapses is parvovirus B19 shutting the marrow down.'},
+      {t: 'What actually changes the disease', d: 'Hydroxycarbamide raises fetal hemoglobin, which will not polymerize, and cuts crises and chest syndrome. Exchange transfusion lowers the HbS fraction quickly for stroke, acute chest or before major surgery. Simple top-up transfusion raises viscosity and can make a crisis worse.'}
     ],
-    tx: {on: 'Oxygen, warmth, fluid, analgesia', at: 2, d: 'Each of these removes one of the things that drives polymerisation. Cells unsickle, the blocked vessels open, and the pain settles. None of it treats the gene: the effect lasts only as long as the oxygen, warmth and hydration do.'},
+    tx: {on: 'Oxygen, warmth, fluid, analgesia', at: 2, d: 'Each of these removes one of the things that drives polymerization. Cells unsickle, the blocked vessels open, and the pain settles. None of it treats the gene: the effect lasts only as long as the oxygen, warmth and hydration do.'},
     draw(G) {
       G.bg('#140a0e', '#05090d');
       const ctx = G.ctx, deox = G.clamp(G.on(0) + G.on(2) * .5 - G.tx * .8), sick = G.clamp(G.on(1) + G.on(2) * .4 - G.tx * .75);
@@ -1089,7 +1089,7 @@
         if (join) { ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 22, y); ctx.lineTo(x + 32, y); ctx.stroke(); }
       }
       ctx.restore();
-      G.text(200, 220, deox > .3 ? 'deoxygenated HbS polymerises' : 'oxygenated HbS behaves normally', {fs: 15, col: deox > .3 ? '#ffd166' : '#7fe0a0'});
+      G.text(200, 220, deox > .3 ? 'deoxygenated HbS polymerizes' : 'oxygenated HbS behaves normally', {fs: 15, col: deox > .3 ? '#ffd166' : '#7fe0a0'});
       // capillary with sickled cells
       const y = 390, r = 44;
       G.tube(60, 940, y, r, {wall: '#7d3a44', lum: '#2a0d12', wt: 9});
@@ -1116,23 +1116,23 @@
         G.bar(820, 90, 36, 120, .85, '#7fd6e8', 'retics');
         G.bar(866, 90, 36, 120, .8, '#ffd166', 'bili');
         G.bar(912, 90, 36, 120, .9, '#ff8a8a', 'LDH');
-        G.text(880, 236, 'always haemolysing', {fs: 14, col: '#cfe3ee', a: G.on(4)});
+        G.text(880, 236, 'always hemolyzing', {fs: 14, col: '#cfe3ee', a: G.on(4)});
       }
       if (G.on(5) > .1) G.text(500, 560, 'hydroxycarbamide raises HbF \u00b7 exchange, not top-up, for stroke and chest syndrome', {fs: 15, col: '#9ae6b4', a: G.on(5)});
     }
   });
 
   S({
-    id: 'g6pd', title: 'G6PD: the red cell with no defence against oxidation', lv: 'Cell', group: 'Red cells',
-    kw: /G6PD|oxidative|Heinz|bite cell|favism|primaquine|rasburicase|nitrofurantoin|methaemoglobin/i,
+    id: 'g6pd', title: 'G6PD: the red cell with no defense against oxidation', lv: 'Cell', group: 'Red cells',
+    kw: /G6PD|oxidative|Heinz|bite cell|favism|primaquine|rasburicase|nitrofurantoin|methemoglobin/i,
     steps: [
       {t: 'One pathway, one job', d: 'A red cell has no nucleus and no mitochondria. Its only source of reducing power is the pentose phosphate pathway, and glucose-6-phosphate dehydrogenase is the first enzyme in it. It makes NADPH, which keeps glutathione reduced.'},
-      {t: 'Glutathione mops up peroxide', d: 'Oxidants appear constantly. Reduced glutathione neutralises them before they touch haemoglobin or the membrane. With normal enzyme, the supply is endless.'},
-      {t: 'An oxidant arrives', d: 'An infection, fava beans, primaquine, dapsone, nitrofurantoin or rasburicase floods the cell with oxidant stress. With low enzyme activity, NADPH runs out within hours and glutathione stays oxidised.'},
-      {t: 'Haemoglobin precipitates', d: 'Unprotected haemoglobin denatures and clumps against the membrane as Heinz bodies. The spleen bites these clumps out as the cell passes, leaving the bite cells and blister cells that give the diagnosis away on the film.'},
-      {t: 'Sudden haemolysis, then recovery', d: 'Haemoglobin drops over two to four days, with dark urine and jaundice. Young cells have more enzyme, so the attack is self-limiting and the enzyme level measured during the attack can look falsely normal: test again weeks later. The treatment is to stop the trigger, give fluid, and transfuse only if the fall is severe.'}
+      {t: 'Glutathione mops up peroxide', d: 'Oxidants appear constantly. Reduced glutathione neutralizes them before they touch hemoglobin or the membrane. With normal enzyme, the supply is endless.'},
+      {t: 'An oxidant arrives', d: 'An infection, fava beans, primaquine, dapsone, nitrofurantoin or rasburicase floods the cell with oxidant stress. With low enzyme activity, NADPH runs out within hours and glutathione stays oxidized.'},
+      {t: 'Hemoglobin precipitates', d: 'Unprotected hemoglobin denatures and clumps against the membrane as Heinz bodies. The spleen bites these clumps out as the cell passes, leaving the bite cells and blister cells that give the diagnosis away on the film.'},
+      {t: 'Sudden hemolysis, then recovery', d: 'Hemoglobin drops over two to four days, with dark urine and jaundice. Young cells have more enzyme, so the attack is self-limiting and the enzyme level measured during the attack can look falsely normal: test again weeks later. The treatment is to stop the trigger, give fluid, and transfuse only if the fall is severe.'}
     ],
-    tx: {on: 'Stop the trigger', at: 2, d: 'Removing the oxidant is the whole treatment. The surviving cells, which are the youngest and have the most enzyme, keep going; the reticulocyte response arrives within days and the haemoglobin recovers without anything else. Give fluid to protect the kidneys from the pigment load.'},
+    tx: {on: 'Stop the trigger', at: 2, d: 'Removing the oxidant is the whole treatment. The surviving cells, which are the youngest and have the most enzyme, keep going; the reticulocyte response arrives within days and the hemoglobin recovers without anything else. Give fluid to protect the kidneys from the pigment load.'},
     draw(G) {
       G.bg('#0e1014', '#05090d');
       const ctx = G.ctx, stress = G.on(2) * (1 - G.tx * .9), dam = G.on(3) * (1 - G.tx * .75);
@@ -1160,7 +1160,7 @@
         if (dam > .1) G.dot(hx, hy, 12 * dam, '#5f3a8a', 8 * dam, dam);
       }
       ctx.restore();
-      if (dam > .2) G.label(cx + 70, cy - 50, 'Heinz bodies: denatured haemoglobin', 780, 350, {a: dam});
+      if (dam > .2) G.label(cx + 70, cy - 50, 'Heinz bodies: denatured hemoglobin', 780, 350, {a: dam});
       // spleen biting
       if (G.on(3) > .3) {
         const bite = (Math.sin(G.t * .8) * .5 + .5) * dam;
@@ -1187,9 +1187,9 @@
     id: 'bili', title: 'Bilirubin, and what the liver tests are telling you', lv: 'Cell', group: 'Liver',
     kw: /bilirubin|jaundice|ALT|AST|ALP|GGT|cholestasis|hepatitis|R factor|Gilbert|liver/i,
     steps: [
-      {t: 'Where bilirubin comes from', d: 'Old red cells are broken down in the spleen. Haem becomes biliverdin and then bilirubin, which is fat-soluble and travels to the liver stuck to albumin. This unconjugated form cannot enter urine, so jaundice with no bilirubin in the urine points before the liver.'},
+      {t: 'Where bilirubin comes from', d: 'Old red cells are broken down in the spleen. Heme becomes biliverdin and then bilirubin, which is fat-soluble and travels to the liver stuck to albumin. This unconjugated form cannot enter urine, so jaundice with no bilirubin in the urine points before the liver.'},
       {t: 'The liver conjugates it', d: 'The hepatocyte adds glucuronic acid, which makes it water-soluble so it can be pumped into bile. Gilbert syndrome is a mild shortage of that enzyme: a slightly raised unconjugated bilirubin when fasting or unwell, with everything else normal, and nothing to treat.'},
-      {t: 'Three places it can go wrong', d: 'Too much haem arriving (haemolysis), a hepatocyte that cannot process it (hepatitis, drugs, cirrhosis), or bile that cannot get out (a stone, a stricture, a tumour). The split between unconjugated and conjugated tells you which.'},
+      {t: 'Three places it can go wrong', d: 'Too much heme arriving (hemolysis), a hepatocyte that cannot process it (hepatitis, drugs, cirrhosis), or bile that cannot get out (a stone, a stricture, a tumor). The split between unconjugated and conjugated tells you which.'},
       {t: 'Pattern, not individual numbers', d: 'ALT and AST come from inside the hepatocyte: high means the cells are being injured. ALP and GGT come from the bile ducts: high together means obstruction, while a high ALP with a normal GGT is usually bone. AST above twice ALT with a high GGT is the alcohol pattern.'},
       {t: 'What the liver is still doing', d: 'ALT and bilirubin say what is being damaged; albumin, INR and glucose say what the liver can still do. A rising INR in acute liver injury is the warning that matters, because it is synthetic failure, not a clotting problem to be corrected with plasma.'}
     ],
@@ -1227,7 +1227,7 @@
       if (!obstructed && G.on(1) > .2) G.flow(8, 9, u => [lx + u * 380, dy], .3, (x, y, i, u) => G.dot(x, y, 7, '#e8d45a', 4, Math.min(1, G.on(1) + heal)));
       // the three failure points
       if (G.on(2) > .05) {
-        ['too much haem', 'hepatocyte cannot process', 'bile cannot get out'].forEach((t, i) =>
+        ['too much heme', 'hepatocyte cannot process', 'bile cannot get out'].forEach((t, i) =>
           chip(G, 180 + i * 320, 540, t, {a: G.on(2), col: '#5a3a3a', edge: '#ff9aa6'}));
       }
       // enzyme bars
@@ -1313,17 +1313,17 @@
 
   S({
     id: 'sample', title: 'Before the result: what happens to the sample', lv: 'Cell', group: 'Laboratory',
-    kw: /haemolysed sample|hemolysed|pseudohyperkalaemia|artefact|artifact|clumping|drip arm|contaminat|EDTA|lipaemic|repeat the sample/i,
+    kw: /hemolyzed sample|hemolyzed|pseudohyperkalemia|artifact|artifact|clumping|drip arm|contaminat|EDTA|lipemic|repeat the sample/i,
     src: 'Pre-analytical error: the commonest cause of a result that does not fit the patient.',
     steps: [
-      {t: 'The result has to survive the journey', d: 'Needle, tube, transport, centrifuge, analyser. Most results that do not fit the patient were damaged somewhere along that path, not produced by disease.'},
-      {t: 'A difficult draw bursts cells', d: 'A fine needle, a long tourniquet, fist clenching or shaking the tube breaks red cells open. Potassium, LDH and AST pour out of them into the plasma, and the plasma turns pink. The laboratory flags it as haemolysed: that potassium belongs to the tube, not to the patient.'},
-      {t: 'Blood from above a drip', d: 'Sampling from an arm with fluid running gives the drip, diluted with a little blood. Sodium and glucose follow the bag, potassium and haemoglobin look oddly low, and nothing matches the patient. Take it from the other arm.'},
-      {t: 'Platelets that clump in the tube', d: 'EDTA makes some people\u2019s platelets clump together. The analyser counts a clump as one platelet, so the count comes back frighteningly low in someone with no bruising at all. The film shows the clumps; a citrate tube gives the true count.'},
-      {t: 'A very high white count or lipaemia', d: 'Leukaemic cells keep consuming glucose and releasing potassium in the tube, which lowers the glucose and raises the potassium falsely. Lipaemic plasma scatters light and upsets several assays. Both are solved by getting the sample to the analyser quickly, and by telling the laboratory.'},
+      {t: 'The result has to survive the journey', d: 'Needle, tube, transport, centrifuge, analyzer. Most results that do not fit the patient were damaged somewhere along that path, not produced by disease.'},
+      {t: 'A difficult draw bursts cells', d: 'A fine needle, a long tourniquet, fist clenching or shaking the tube breaks red cells open. Potassium, LDH and AST pour out of them into the plasma, and the plasma turns pink. The laboratory flags it as hemolyzed: that potassium belongs to the tube, not to the patient.'},
+      {t: 'Blood from above a drip', d: 'Sampling from an arm with fluid running gives the drip, diluted with a little blood. Sodium and glucose follow the bag, potassium and hemoglobin look oddly low, and nothing matches the patient. Take it from the other arm.'},
+      {t: 'Platelets that clump in the tube', d: 'EDTA makes some people\u2019s platelets clump together. The analyzer counts a clump as one platelet, so the count comes back frighteningly low in someone with no bruising at all. The film shows the clumps; a citrate tube gives the true count.'},
+      {t: 'A very high white count or lipemia', d: 'Leukemic cells keep consuming glucose and releasing potassium in the tube, which lowers the glucose and raises the potassium falsely. Lipemic plasma scatters light and upsets several assays. Both are solved by getting the sample to the analyzer quickly, and by telling the laboratory.'},
       {t: 'When to believe a number', d: 'Ask whether it fits the patient and the trend. A critical result that does not fit, with no ECG change and no symptoms, is repeated properly before anyone is treated for it. Treating the tube has harmed more people than waiting twenty minutes ever has.'}
     ],
-    tx: {on: 'Repeat the sample properly', at: 1, d: 'A clean draw from a free-flowing vein, no prolonged tourniquet, the right tube, straight to the laboratory. The potassium comes back normal, the ECG stays clean, and nobody receives insulin or calcium for an artefact.'},
+    tx: {on: 'Repeat the sample properly', at: 1, d: 'A clean draw from a free-flowing vein, no prolonged tourniquet, the right tube, straight to the laboratory. The potassium comes back normal, the ECG stays clean, and nobody receives insulin or calcium for an artifact.'},
     draw(G) {
       G.bg('#0b1016', '#05090d');
       const ctx = G.ctx, fixed = G.tx;
@@ -1340,7 +1340,7 @@
       }
       const st = G.step;
       if (st <= 1) {
-        tube(250, 280, '#8a1018', st === 1 && fixed < .4 ? '#d87a8a' : '#e8d49a', st === 1 && fixed < .4 ? 'haemolysed: pink plasma' : 'clean sample', st === 1 && fixed < .4);
+        tube(250, 280, '#8a1018', st === 1 && fixed < .4 ? '#d87a8a' : '#e8d49a', st === 1 && fixed < .4 ? 'hemolyzed: pink plasma' : 'clean sample', st === 1 && fixed < .4);
         if (st === 1 && fixed < .4) {
           G.flow(12, 4, u => [430 + u * 180, 200 + G.hash(u * 40) * 160], .3, (x, y, i, u) => G.ion(x, y, i % 2 ? 'K' : 'LDH', i % 2 ? '#c9a8e8' : '#ff8a8a', i % 2 ? 10 : 12, .9));
           G.text(700, 240, 'potassium, LDH and AST leak out of burst cells', {fs: 16, col: '#ffd166'});
@@ -1353,7 +1353,7 @@
         ctx.beginPath(); ctx.moveTo(250, 90); ctx.lineTo(250, 160); ctx.stroke(); ctx.restore();
         G.dot(250, 70, 26, '#8fd4e8', 8);
         G.text(680, 240, 'sodium and glucose follow the bag', {fs: 17, col: '#ffd166'});
-        G.text(680, 280, 'haemoglobin and potassium look oddly low', {fs: 17, col: '#ffd166'});
+        G.text(680, 280, 'hemoglobin and potassium look oddly low', {fs: 17, col: '#ffd166'});
         G.text(680, 330, 'take it from the other arm', {fs: 17, col: '#7fe0a0'});
       } else if (st === 3) {
         G.text(500, 70, 'EDTA tube: platelets clumping', {fs: 18, col: '#ffd166'});
@@ -1371,7 +1371,7 @@
         tube(250, 280, '#9a2a2a', '#e8e0b0', 'white count 300', true);
         G.swarm(26, 3, 400, 180, 520, 220, (x, y, i) => G.cell(x, y, 20, 19, {fill: '#5f5f8a', edge: '#b0b0e8', nr: .6, wob: .06, seed: i}));
         G.text(660, 440, 'cells keep eating glucose and leaking potassium in the tube', {fs: 16, col: '#ffd166'});
-        G.text(660, 478, 'get it to the analyser quickly and tell the laboratory', {fs: 16, col: '#7fe0a0'});
+        G.text(660, 478, 'get it to the analyzer quickly and tell the laboratory', {fs: 16, col: '#7fe0a0'});
       } else {
         G.text(500, 200, 'Does this number fit this patient?', {fs: 26, col: '#e8f6fa'});
         ['the trend', 'the symptoms', 'the ECG', 'how the sample was taken'].forEach((t, i) =>
@@ -1387,10 +1387,10 @@
     steps: [
       {t: 'Glucose outside, starvation inside', d: 'Without insulin, glucose cannot get into muscle and fat. The cell behaves as though it is starving even while the blood sugar climbs, so the liver obligingly makes more glucose.'},
       {t: 'Fat is broken down instead', d: 'Lipolysis releases free fatty acids. The liver turns them into ketone bodies: acetoacetate and beta-hydroxybutyrate, both acids. Beta-hydroxybutyrate dominates, which is why urine ketone sticks, which detect acetoacetate, understate how sick someone is.'},
-      {t: 'Water and salt pour out', d: 'Glucose above the renal threshold drags water, sodium and potassium into the urine. Litres are lost. The measured sodium looks low because of the glucose, so correct it: add about 2.4 mmol/L for every 5.5 mmol/L of glucose above normal.'},
+      {t: 'Water and salt pour out', d: 'Glucose above the renal threshold drags water, sodium and potassium into the urine. Liters are lost. The measured sodium looks low because of the glucose, so correct it: add about 2.4 mmol/L for every 5.5 mmol/L of glucose above normal.'},
       {t: 'Potassium is the trap', d: 'Acidosis and insulin deficiency push potassium out of cells, so the measured level often looks normal or high while total body potassium is several hundred millimoles down. Start insulin and it moves back in fast.'},
       {t: 'The order of treatment', d: 'Fluid first, because most of the harm is volume. Potassium before or with insulin unless it is above 5.3. Insulin by infusion, not a bolus. Dextrose is added once the glucose falls below about 14 so the insulin can keep running until the ketones clear.'},
-      {t: 'What tells you it is over', d: 'Not the glucose: the ketones and the bicarbonate. Beta-hydroxybutyrate under 0.6 and bicarbonate back above 18 with a closed gap. Stopping insulin when the sugar normalises but the ketones are still high is how people relapse.'}
+      {t: 'What tells you it is over', d: 'Not the glucose: the ketones and the bicarbonate. Beta-hydroxybutyrate under 0.6 and bicarbonate back above 18 with a closed gap. Stopping insulin when the sugar normalizes but the ketones are still high is how people relapse.'}
     ],
     tx: {on: 'Fluid, potassium, insulin infusion', at: 3, d: 'Volume restores perfusion and drops the glucose before any insulin acts. Potassium goes in early, because insulin will drive it into cells within the hour. The infusion switches off ketone production, the gap closes, and the bicarbonate climbs. Dextrose joins once glucose falls below 14 so the insulin can continue.'},
     draw(G) {
@@ -1420,7 +1420,7 @@
       if (G.on(2) > .05) {
         const d = G.on(2) * (1 - tx * .5);
         G.flow(12, 11, u => [60 + u * 520, 470 + Math.sin(u * 5) * 20], .35, (x, y, i, u) => G.dot(x, y, 7, '#7fd6e8', 4, d * (1 - u * .3)));
-        G.text(300, 520, 'litres of water, sodium and potassium into the urine', {fs: 15, col: '#8fd4e8', a: d});
+        G.text(300, 520, 'liters of water, sodium and potassium into the urine', {fs: 15, col: '#8fd4e8', a: d});
       }
       // potassium gauge
       if (G.on(3) > .05) {

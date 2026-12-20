@@ -6,7 +6,7 @@ import {THREE, get} from './core.js?v=186';
 
 const STEPS = {
   cvc:[
-    {t:'Ultrasound finds the right internal jugular vein beside the carotid artery. Skin cleaned, sterile drapes, local anaesthetic.', u:.02, lab:'Entry: right internal jugular vein'},
+    {t:'Ultrasound finds the right internal jugular vein beside the carotid artery. Skin cleaned, sterile drapes, local anesthetic.', u:.02, lab:'Entry: right internal jugular vein'},
     {t:'Needle into the vein: dark, non-pulsatile blood. A soft guidewire goes through the needle (Seldinger technique). Watch the ECG: extra beats mean the wire is in the heart, pull it back.', u:.35, lab:'Guidewire down the vein'},
     {t:'A dilator widens the track, then the catheter slides over the wire down the superior vena cava.', u:.85, lab:'Catheter in the SVC'},
     {t:'Tip at the junction of the SVC and right atrium. Wire out (always count it), every lumen drawn back and flushed, stitched. Chest X-ray checks the tip and looks for a pneumothorax.', u:1, lab:'Tip at the cavo-atrial junction'},
@@ -39,7 +39,7 @@ const STEPS = {
     {t:'Large-bore sheath into the femoral artery under ultrasound.', u:.05, lab:'Entry: femoral artery'},
     {t:'A wire is passed up the aorta, round the arch and across the aortic valve into the left ventricle.', u:.7, lab:'Across the aortic valve'},
     {t:'The pump sits across the valve: inlet about 3.5 cm below the valve in the LV, outlet in the ascending aorta. Position checked on echo.', u:1, lab:'Inlet in the LV, outlet in the aorta', show:1},
-    {t:'Running: it pulls blood from the LV and pushes it into the aorta. Watch the position alarm, blood in the urine (haemolysis) and the leg pulses.', u:1, lab:'Pumping'},
+    {t:'Running: it pulls blood from the LV and pushes it into the aorta. Watch the position alarm, blood in the urine (hemolysis) and the leg pulses.', u:1, lab:'Pumping'},
   ],
   ecmo:[
     {t:'Femoral vein and femoral artery cannulated under ultrasound (often in the cath lab or at the bedside in an arrest).', u:.05, lab:'Femoral vein and artery'},
@@ -48,19 +48,19 @@ const STEPS = {
     {t:'The circuit is primed and flow ramped up. Watch the leg (a small extra cannula keeps it perfused), LV distension, and upper-body oxygen (differential hypoxia).', u:1, lab:'Flow on', show:1},
   ],
   pleural:[
-    {t:'Safe triangle: 5th rib space, mid-axillary line, behind the edge of pectoralis major. Local anaesthetic; drawing back air or fluid confirms the space.', u:.03, lab:'Safe triangle, 5th rib space'},
+    {t:'Safe triangle: 5th rib space, mid-axillary line, behind the edge of pectoralis major. Local anesthetic; drawing back air or fluid confirms the space.', u:.03, lab:'Safe triangle, 5th rib space'},
     {t:'Cut and blunt dissection over the TOP of the rib (the nerve, artery and vein run under each rib).', u:.25, lab:'Over the top of the rib'},
     {t:'Finger sweep into the pleura, then the tube is aimed up and to the front for air, down and back for fluid.', u:1, lab:'Tube in the pleural space'},
     {t:'Connected to an underwater seal: water swings with breathing; bubbling means air is still coming out. Stitched, chest X-ray.', u:1, lab:'Swinging and bubbling', show:1},
   ],
   chest:[
-    {t:'Placed in theatre before the sternum is closed: two exit wounds just below the xiphoid.', u:.1, lab:'Exit below the xiphoid'},
+    {t:'Placed in the OR before the sternum is closed: two exit wounds just below the xiphoid.', u:.1, lab:'Exit below the xiphoid'},
     {t:'The anterior tube lies in front of the right ventricle, the posterior tube under the heart.', u:1, lab:'In front of and under the heart'},
     {t:'On suction about −20 cmH2O. Measure the drainage every hour. Bleeding over about 200 mL an hour, or drains that suddenly stop with falling BP (tamponade), need the surgeon now.', u:1, lab:'Hourly output', show:1},
   ],
   pdrain:[
     {t:'Under echo, a needle goes in just below the xiphoid and points toward the left shoulder at 15 to 30 degrees.', u:.05, lab:'Subxiphoid entry'},
-    {t:'Fluid is drawn back (blood that does not clot, or straw-coloured). A wire goes into the pericardial space.', u:.45, lab:'Wire in the pericardial space'},
+    {t:'Fluid is drawn back (blood that does not clot, or straw-colored). A wire goes into the pericardial space.', u:.45, lab:'Wire in the pericardial space'},
     {t:'Dilator, then a soft pigtail catheter coils around the heart inside the sac.', u:1, lab:'Pigtail in the sac'},
     {t:'Drained to a bag; even 50 to 100 mL lifts the BP. Echo confirms the effusion is shrinking.', u:1, lab:'Draining', show:1},
   ],
@@ -73,7 +73,7 @@ const STEPS = {
     {t:'Sternotomy, on bypass. A core is cut out of the LV apex and the inflow cannula is sewn in.', u:.3, lab:'Inflow in the LV apex'},
     {t:'The pump sits just below the heart.', u:.6, lab:'Pump', show:1},
     {t:'The outflow graft is sewn to the ascending aorta.', u:.9, lab:'Outflow to the aorta'},
-    {t:'The driveline is tunnelled out of the abdomen. Air removed, pump speed set on echo (septum in the middle, aortic valve opening now and then). Pulse often absent: use a Doppler MAP.', u:1, lab:'Driveline'},
+    {t:'The driveline is tunneled out of the abdomen. Air removed, pump speed set on echo (septum in the middle, aortic valve opening now and then). Pulse often absent: use a Doppler MAP.', u:1, lab:'Driveline'},
   ],
   tavr:[
     {t:'Femoral artery sheath; a stiff wire is passed across the narrowed, calcified aortic valve into the LV.', u:.3, lab:'Wire across the old valve'},

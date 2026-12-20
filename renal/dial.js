@@ -7,7 +7,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt
 const st = {mode:'cvvhdf', qb:200, qd:1000, qrPre:1000, qrPost:0, uf:100, wt:80, hct:30, ac:'citrate', alarm:null};
 const MODES = {cvvh:'CVVH: convection only (replacement fluid), good for larger molecules', cvvhd:'CVVHD: diffusion only (dialysate), small solutes', cvvhdf:'CVVHDF: both diffusion and convection', scuf:'SCUF: slow continuous ultrafiltration, fluid removal only'};
 const ALARMS = {
-  access:{n:'Access pressure very negative', t:'The catheter can not supply the blood flow: kinked or clotted arterial limb, catheter against the vessel wall, patient position, hypovolaemia. Reposition, flush, reverse lines if needed, lower Qb.'},
+  access:{n:'Access pressure very negative', t:'The catheter can not supply the blood flow: kinked or clotted arterial limb, catheter against the vessel wall, patient position, hypovolemia. Reposition, flush, reverse lines if needed, lower Qb.'},
   ret:{n:'Return (venous) pressure high', t:'Resistance returning blood: kinked or clotted venous limb, clot in the venous drip chamber or catheter. Check lines, flush the return limb.'},
   tmp:{n:'Transmembrane pressure rising', t:'The filter is clotting or its pores are fouling. Check anticoagulation, filtration fraction (keep under 20-25%), use more pre-dilution; change the filter if it keeps rising.'},
   blood:{n:'Blood leak detector', t:'Possible filter membrane rupture (pink effluent): stop and do not return blood if confirmed; change the set.'},
@@ -17,12 +17,12 @@ export function initDial(UI) {
   const host = $('#p-dial');
   host.innerHTML = `<h2>Dialysis</h2>
   <details class="grp" open><summary>When to start: AEIOU</summary><ul>
-    <li><b>A</b>cidosis: severe metabolic acidosis (pH under 7.15-7.2) not responding to treatment</li><li><b>E</b>lectrolytes: refractory hyperkalaemia (usually over 6.5, or ECG changes despite treatment)</li>
+    <li><b>A</b>cidosis: severe metabolic acidosis (pH under 7.15-7.2) not responding to treatment</li><li><b>E</b>lectrolytes: refractory hyperkalemia (usually over 6.5, or ECG changes despite treatment)</li>
     <li><b>I</b>ntoxications: methanol, ethylene glycol, lithium, salicylate, metformin, valproate, theophylline (small, water-soluble, low protein binding)</li><li><b>O</b>verload: fluid overload with oxygen failure not responding to diuretics</li>
-    <li><b>U</b>raemia: pericarditis, encephalopathy, bleeding from uraemic platelets (usually BUN over 100, but symptoms matter more)</li></ul>
+    <li><b>U</b>remia: pericarditis, encephalopathy, bleeding from uremic platelets (usually BUN over 100, but symptoms matter more)</li></ul>
     <p class="small">Starting earlier without these (STARRT-AKI, AKIKI) did not improve survival.</p></details>
-  <details class="grp"><summary>Haemodialysis (intermittent)</summary><ul><li>3-4 h sessions, blood flow 300-450 mL/min, dialysate 500-800 mL/min, about 3 times a week</li><li>Diffusion across a semipermeable membrane down concentration gradients (K bath 2-3, bicarbonate 35)</li><li>Adequacy: Kt/V at least 1.2 per session; urea reduction ratio over 65%</li><li>Intradialytic hypotension: cool dialysate, lower UF rate, sodium profiling; hold antihypertensives before</li>
-    <li>Access: AV fistula (best), AV graft, tunnelled catheter (most infections)</li><li>Disequilibrium: slow first sessions when urea is very high</li></ul></details>
+  <details class="grp"><summary>Hemodialysis (intermittent)</summary><ul><li>3-4 h sessions, blood flow 300-450 mL/min, dialysate 500-800 mL/min, about 3 times a week</li><li>Diffusion across a semipermeable membrane down concentration gradients (K bath 2-3, bicarbonate 35)</li><li>Adequacy: Kt/V at least 1.2 per session; urea reduction ratio over 65%</li><li>Intradialytic hypotension: cool dialysate, lower UF rate, sodium profiling; hold antihypertensives before</li>
+    <li>Access: AV fistula (best), AV graft, tunneled catheter (most infections)</li><li>Disequilibrium: slow first sessions when urea is very high</li></ul></details>
   <details class="grp" open><summary>CRRT: build and run a circuit</summary>
     <p class="small">For unstable patients: slow, continuous solute and fluid removal over 24 h.</p>
     <select id="dmode">${Object.entries(MODES).map(([k, v]) => `<option value="${k}" ${k === st.mode ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
@@ -33,7 +33,7 @@ export function initDial(UI) {
     <button class="btn go" id="dapply" style="margin-top:8px">Apply these settings to the current patient</button><div id="dapn" class="small"></div></details>
   <details class="grp"><summary>Peritoneal dialysis</summary><ul><li>Dialysate (dextrose 1.5%, 2.5%, 4.25% or icodextrin) dwells in the peritoneum; ultrafiltration by osmosis, solutes by diffusion</li><li>CAPD: 4 manual exchanges a day; APD: a cycler overnight</li>
     <li>Peritonitis: cloudy effluent, pain; effluent WBC over 100 with over 50% neutrophils; intraperitoneal antibiotics</li><li>Preserves residual kidney function; gentle on BP; needs an intact abdomen</li></ul></details>`;
-  const sliders = [['qb', 'Blood flow Qb', 80, 300, 10, 'mL/min'], ['qd', 'Dialysate', 0, 3000, 100, 'mL/h'], ['qrPre', 'Replacement pre-filter', 0, 3000, 100, 'mL/h'], ['qrPost', 'Replacement post-filter', 0, 3000, 100, 'mL/h'], ['uf', 'Net fluid removal', 0, 400, 10, 'mL/h'], ['wt', 'Weight', 40, 160, 1, 'kg'], ['hct', 'Haematocrit', 18, 45, 1, '%']];
+  const sliders = [['qb', 'Blood flow Qb', 80, 300, 10, 'mL/min'], ['qd', 'Dialysate', 0, 3000, 100, 'mL/h'], ['qrPre', 'Replacement pre-filter', 0, 3000, 100, 'mL/h'], ['qrPost', 'Replacement post-filter', 0, 3000, 100, 'mL/h'], ['uf', 'Net fluid removal', 0, 400, 10, 'mL/h'], ['wt', 'Weight', 40, 160, 1, 'kg'], ['hct', 'Hematocrit', 18, 45, 1, '%']];
   $('#dsl').innerHTML = sliders.map(([k, n, a, b, s, u]) => `<div class="rowr"><span>${n}</span><input type="range" min="${a}" max="${b}" step="${s}" value="${st[k]}" data-k="${k}" aria-label="${n}"><b id="dv_${k}">${st[k]} ${u}</b></div>`).join('');
   $('#dsl').oninput = e => { const k = e.target.dataset.k; st[k] = +e.target.value; $('#dv_' + k).textContent = st[k] + ' ' + sliders.find(s => s[0] === k)[5]; calc(); };
   $('#dmode').onchange = e => { st.mode = e.target.value; if (st.mode === 'cvvh') st.qd = 0; if (st.mode === 'cvvhd') { st.qrPre = 0; st.qrPost = 0; } if (st.mode === 'scuf') { st.qd = 0; st.qrPre = 0; st.qrPost = 0; } for (const i of document.querySelectorAll('#dsl input')) { i.value = st[i.dataset.k]; } calc(); };
@@ -59,7 +59,7 @@ function calc() {
   if (dose < 20) warn.push(`<b style="color:#ffd166">Dose ${dose.toFixed(0)} mL/kg/h: under the 20-25 target</b> (prescribe about 25-30 to deliver 20-25 after downtime).`);
   if (dose > 35) warn.push(`Dose ${dose.toFixed(0)} mL/kg/h: higher doses (RENAL, ATN trials) did not improve survival and remove more phosphate, drugs and nutrients.`);
   $('#dout').innerHTML = `Effluent <b>${effl} mL/h</b> · delivered dose <b>${dose.toFixed(1)} mL/kg/h</b> (target 20-25) · filtration fraction <b>${ff.toFixed(0)}%</b> (keep under 20-25%) · net removal <b>${st.uf * 24 / 1000} L/day</b>${warn.length ? '<br>' + warn.join('<br>') : ''}`;
-  $('#dacn').innerHTML = {citrate:'Citrate infused before the filter binds calcium (no clotting in the circuit); calcium is replaced after. Longer filter life and less bleeding than heparin. Watch for citrate accumulation in liver failure (total/ionised Ca over 2.5) and for alkalosis.', heparin:'Systemic heparin: risks bleeding and HIT; monitor aPTT or anti-Xa.', none:'No anticoagulation: for bleeding patients; expect shorter filter life; maximise pre-dilution and Qb.'}[st.ac];
+  $('#dacn').innerHTML = {citrate:'Citrate infused before the filter binds calcium (no clotting in the circuit); calcium is replaced after. Longer filter life and less bleeding than heparin. Watch for citrate accumulation in liver failure (total/ionised Ca over 2.5) and for alkalosis.', heparin:'Systemic heparin: risks bleeding and HIT; monitor aPTT or anti-Xa.', none:'No anticoagulation: for bleeding patients; expect shorter filter life; maximize pre-dilution and Qb.'}[st.ac];
 }
 // animated circuit: catheter -> pump -> (citrate, pre-dilution) -> filter -> (post-dilution, calcium) -> air trap -> back
 function draw(t) {

@@ -77,7 +77,7 @@ ${simList(simRows)}`;
   function simUrl(k, extra) { return `${k}/index.html?exam=1${extra || ''}`; }
   function topicRow(x) {
     const [ic, nm] = SIMS[x.k] || ['', x.k];
-    return `<div class="row"><span class="nm">${esc(x.t)}<small>${ic} ${esc(nm)} · ${x.c} of ${x.n} right</small></span><span class="bar"><i style="width:${x.p}%;background:${col(x.p)}"></i></span><span class="pct">${x.p}%</span><a class="go" href="${simUrl(x.k, '&extopic=' + encodeURIComponent(x.t))}">Practise</a></div>`;
+    return `<div class="row"><span class="nm">${esc(x.t)}<small>${ic} ${esc(nm)} · ${x.c} of ${x.n} right</small></span><span class="bar"><i style="width:${x.p}%;background:${col(x.p)}"></i></span><span class="pct">${x.p}%</span><a class="go" href="${simUrl(x.k, '&extopic=' + encodeURIComponent(x.t))}">Practice</a></div>`;
   }
   function simList(rows) {
     const have = new Set(rows.map(r => r.k));
@@ -119,7 +119,7 @@ ${opts.map((o, j) => `<button class="op" data-j="${j}"><b>${L[j]}</b><span>${esc
     const rd = new Set(get('examx:revdays') || []); rd.add(new Date().toDateString()); put('examx:revdays', [...rd].slice(-60));
     const box = document.getElementById('quiz');
     box.querySelectorAll('.op').forEach((b, i) => { b.disabled = true; if (i === c) b.classList.add('ok'); else if (i === j) b.classList.add('bad'); });
-    const nextTxt = !x ? '' : ok ? (x.b === undefined || !srs[k] ? 'Learnt: it leaves the review deck.' : `Next review in ${GAP[srs[k].b]} day${GAP[srs[k].b] === 1 ? '' : 's'}.`) : 'It will come back later today.';
+    const nextTxt = !x ? '' : ok ? (x.b === undefined || !srs[k] ? 'Learned: it leaves the review deck.' : `Next review in ${GAP[srs[k].b]} day${GAP[srs[k].b] === 1 ? '' : 's'}.`) : 'It will come back later today.';
     box.querySelector('#fbx').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><p><b>${ok ? '✓ Correct.' : `✗ The answer is ${L[c]}: ${esc(opts[c][0])}.`}</b> <span class="muted">${nextTxt}</span></p>
 ${!ok && opts[j][2] ? `<p><b>Why ${L[j]} is wrong:</b> ${esc(opts[j][2])}</p>` : ''}<p><b>Rationale:</b> ${esc(e.y || '')}</p></div>`;
     const nav = box.querySelector('.nav'); const nx = document.createElement('button'); nx.className = 'go'; nx.textContent = R.i + 1 < R.keys.length ? 'Next ▶' : 'Finish'; nx.style.marginLeft = 'auto';

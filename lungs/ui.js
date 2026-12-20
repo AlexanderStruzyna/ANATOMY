@@ -97,7 +97,7 @@ function note(html, kind) {
 const VIEWB = [['front', 'Front'], ['back', 'Back'], ['right', 'Right side'], ['left', 'Left side'], ['top', 'From above'], ['airway', 'Airway tree'], ['hilum', 'Lung roots (hila)']];
 for (const [k, n] of VIEWB) $('#views').append(h('button', {class:'btn', onclick:() => setView(k)}, n));
 function setView(k) {
-  if (k === 'airway') { S.iso = new Set(S.meshes.filter(m => ['trach', 'air', 'pa', 'pv', 'heart', 'aorta', 'cava'].includes(m.userData.cat)).map(m => m.userData.id)); C.applyVis(); C.setView('front'); chip('Airway tree: trachea, bronchi, pulmonary arteries (blue in teaching colours) and veins. Tap "Front" to bring the lungs back.'); return; }
+  if (k === 'airway') { S.iso = new Set(S.meshes.filter(m => ['trach', 'air', 'pa', 'pv', 'heart', 'aorta', 'cava'].includes(m.userData.cat)).map(m => m.userData.id)); C.applyVis(); C.setView('front'); chip('Airway tree: trachea, bronchi, pulmonary arteries (blue in teaching colors) and veins. Tap "Front" to bring the lungs back.'); return; }
   if (S.iso) { S.iso = null; C.applyVis(); }
   if (k === 'hilum') { S.hidden = new Set(['FMA7333', 'FMA7383', 'FMA7337']); C.applyVis(); C.setView('right'); chip('Right lung hidden: the lung root (hilum) shows the right main bronchus with the pulmonary artery and veins entering the left lung.'); return; }
   if (S.hidden.size) { S.hidden.clear(); C.applyVis(); }
@@ -105,7 +105,7 @@ function setView(k) {
 }
 const CUTS = [['off', 'Off'], ['cor', 'Coronal'], ['ax', 'Axial (CT)'], ['sagR', 'Sagittal right'], ['sagL', 'Sagittal left']];
 for (const [k, n] of CUTS) $('#cuts').append(h('button', {class:'btn', 'data-k':k, 'aria-pressed':k === 'off', onclick:() => setCut(k)}, n));
-const ctBtn = h('button', {class:'btn', 'aria-pressed':'false', onclick:() => { S.ct = !S.ct; U.uCT.value = S.ct ? 1 : 0; ctBtn.setAttribute('aria-pressed', S.ct); chip(S.ct ? 'CT colours: air black, fluid and soft tissue grey, bone white. Consolidated lung turns grey with black air bronchograms.' : ''); }}, 'CT colours');
+const ctBtn = h('button', {class:'btn', 'aria-pressed':'false', onclick:() => { S.ct = !S.ct; U.uCT.value = S.ct ? 1 : 0; ctBtn.setAttribute('aria-pressed', S.ct); chip(S.ct ? 'CT colors: air black, fluid and soft tissue gray, bone white. Consolidated lung turns gray with black air bronchograms.' : ''); }}, 'CT colors');
 $('#cuts').append(ctBtn);
 function setCut(k, d) {
   $$('#cuts [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
@@ -129,7 +129,7 @@ const tools = [
   ['hl', window.__hlOff ? '◌ Highlights: off' : '✨ Highlights: on', () => setHL(!!window.__hlOff), !window.__hlOff],
   ['lab', 'Labels', () => { showLabels = !showLabels; return showLabels; }, true],
   ['see', 'See-through lungs', () => { S.see = !S.see; C.applyVis(); return S.see; }],
-  ['teach', 'Teaching colours', () => { S.teach = !S.teach; C.applyVis(); if (S.teach) chip('Lobes coloured: RUL orange, RML green, RLL blue, LUL yellow, LLL purple. Arteries blue, veins red.'); return S.teach; }],
+  ['teach', 'Teaching colors', () => { S.teach = !S.teach; C.applyVis(); if (S.teach) chip('Lobes colored: RUL orange, RML green, RLL blue, LUL yellow, LLL purple. Arteries blue, veins red.'); return S.teach; }],
   ['ribs', 'Ribs and spine', () => { S.layer.ribs = !S.layer.ribs; C.applyVis(); return S.layer.ribs; }],
   ['mus', 'Breathing muscles', () => { S.layer.acc = !S.layer.acc; S.layer.icm = S.layer.acc; C.applyVis(); if (S.layer.acc) chip('Accessory muscles (neck: sternocleidomastoid, scalenes; chest: pectoralis minor, serratus) glow red when they are working hard. Abdominal muscles glow on forced expiration.'); return S.layer.acc; }],
   ['pause', 'Pause', () => { paused = !paused; return paused; }],
@@ -174,7 +174,7 @@ const LENS = [
   ['tx', '💊 Treat', () => openTxPop()],
   ['vc', '🎛 Ventilator', () => openVentConsole()],
   ['md', '💉 Drips', () => openMeds()],
-  ['pt', '🧍 Patient behaviour', () => openBehave()],
+  ['pt', '🧍 Patient behavior', () => openBehave()],
   ['float', '⧉ Float menu', () => floatMenu()],
 ];
 for (const [k, n, fn] of LENS) $('#lens').append(h('button', {class:'btn', id:'l-' + k, onclick:fn}, n));
@@ -427,7 +427,7 @@ function ventAction(k) {
     case 'ventslow': v.RR = 10; v.Flow = 90; v.decel = false; if (v.mode !== 'VC') v.Ti = 0.8; return {msg:'Rate 10, peak flow 90 L/min: inspiration about 0.3 s, expiration about 5.7 s (I:E ≈ 1:15). The trapped air empties; auto-PEEP and blood pressure improve. Accept the higher CO2 (permissive hypercapnia).', kind:Sx.dx.asthma || Sx.dx.copd ? 'ok' : 'mid'};
     case 'fio2max': v.FiO2 = 100; return {msg:'FiO2 100%: buys time while you find the cause. Wean as soon as SpO2 allows (oxygen toxicity, absorption atelectasis).', kind:'ok'};
     case 'inspHold': Ph.hold('insp'); return {msg:'Inspiratory hold: at the end of the next breath flow stops for a moment and the pressure settles to the plateau (alveolar pressure). Read Pplat on the ventilator screen.', kind:'ok'};
-    case 'expHold': Ph.hold('exp'); return {msg:'Expiratory hold: the valve closes at the end of expiration; trapped pressure equalises and the ventilator shows total PEEP. Total − set PEEP = auto-PEEP.', kind:'ok'};
+    case 'expHold': Ph.hold('exp'); return {msg:'Expiratory hold: the valve closes at the end of expiration; trapped pressure equalizes and the ventilator shows total PEEP. Total − set PEEP = auto-PEEP.', kind:'ok'};
     case 'sbt': return startSBT();
     case 'restsupport': v.mode = 'VC'; v.VT = Math.round(w * 7 / 10) * 10; v.RR = 14; v.PEEP = 5; Sx.sbt = null; Sx.pat.fatigue = Math.max(0, Sx.pat.fatigue - 0.4); VS.acc = 0.2; VS.abd = 0.1; return {msg:'Back to full support: muscles rest overnight. Look for why the trial failed, then try again tomorrow.', kind:'ok'};
   }
@@ -436,7 +436,7 @@ function ventAction(k) {
 function startSBT() {
   if (!onVent()) return {msg:'Not ventilated.', kind:'mid'};
   const v = Sx.vent; v.mode = 'PS'; v.PS = 5; v.PEEP = 5; if (v.FiO2 > 50) v.FiO2 = 40;
-  if (Sx.pat.sedation > 0.5) return {msg:'Started, but the patient is still sedated: do a sedation hold first (spontaneous awakening trial) or the trial will fail from apnoea.', kind:'mid'};
+  if (Sx.pat.sedation > 0.5) return {msg:'Started, but the patient is still sedated: do a sedation hold first (spontaneous awakening trial) or the trial will fail from apnea.', kind:'mid'};
   Sx.sbt = {t0:Sx.t, hr0:Sx.HR, done:false};
   return {msg:'Spontaneous breathing trial: PS 5 / PEEP 5. Watch RR, VT, RSBI, SpO2, HR and work of breathing for 30 minutes (time-lapse: about 1 minute). Result appears on its own.', kind:'ok'};
 }
@@ -467,7 +467,7 @@ function showABG() {
   const PAO2 = fio2 * 713 - co2 / 0.8, Aa = PAO2 - o2, pf = o2 / fio2, be = (hco3 - 24.4) + 14.8 * (pH - 7.4);
   const steps = [];
   const acid = pH < 7.35, alk = pH > 7.45;
-  steps.push(acid ? `pH ${pH.toFixed(2)}: <b>acidaemia</b>.` : alk ? `pH ${pH.toFixed(2)}: <b>alkalaemia</b>.` : `pH ${pH.toFixed(2)}: within range (look for mixed or compensated disorders).`);
+  steps.push(acid ? `pH ${pH.toFixed(2)}: <b>acidemia</b>.` : alk ? `pH ${pH.toFixed(2)}: <b>alkalemia</b>.` : `pH ${pH.toFixed(2)}: within range (look for mixed or compensated disorders).`);
   let prim = '';
   if (acid) prim = co2 > 45 && (hco3 >= 22 || co2 - 40 > (24 - hco3) * 1.2) ? 'resp-acid' : 'met-acid';
   else if (alk) prim = co2 < 35 && (hco3 <= 26 || 40 - co2 > (hco3 - 24)) ? 'resp-alk' : 'met-alk';
@@ -477,7 +477,7 @@ function showABG() {
   if (prim === 'resp-alk') { steps.push(`Low PaCO2 (${co2.toFixed(0)}): <b>respiratory alkalosis</b> (hyperventilation: hypoxia, pain, anxiety, PE, early sepsis, over-ventilation).`); }
   if (prim === 'met-alk') { const exp = 0.7 * hco3 + 21; steps.push(`High HCO3: <b>metabolic alkalosis</b>. Expected PaCO2 ≈ ${exp.toFixed(0)}.`); }
   steps.push(`Oxygenation: P/F = ${o2.toFixed(0)} ÷ ${fio2.toFixed(2)} = <b>${pf.toFixed(0)}</b>` + (onVent() && Sx.vent.PEEP >= 5 && Sx.dx.ards ? ` → ${pf <= 100 ? 'severe' : pf <= 200 ? 'moderate' : pf <= 300 ? 'mild' : 'no'} ARDS (Berlin).` : '.'));
-  steps.push(`A–a gradient = PAO2 ${PAO2.toFixed(0)} − PaO2 ${o2.toFixed(0)} = <b>${Aa.toFixed(0)}</b> (expected ≈ ${Math.round(age / 4 + 4)} on room air; rises with FiO2). ` + (Aa < age / 4 + 10 && fio2 < 0.3 ? 'Normal: hypoxaemia, if any, is from hypoventilation.' : 'Raised: a lung problem (V/Q mismatch, shunt or diffusion).'));
+  steps.push(`A–a gradient = PAO2 ${PAO2.toFixed(0)} − PaO2 ${o2.toFixed(0)} = <b>${Aa.toFixed(0)}</b> (expected ≈ ${Math.round(age / 4 + 4)} on room air; rises with FiO2). ` + (Aa < age / 4 + 10 && fio2 < 0.3 ? 'Normal: hypoxemia, if any, is from hypoventilation.' : 'Raised: a lung problem (V/Q mismatch, shunt or diffusion).'));
   if (Sx.pat.COHb > 0.03) steps.push(`<b>COHb ${(Sx.pat.COHb * 100).toFixed(0)}%</b>: SpO2 ${Sx.SpO2}% is falsely reassuring; true SaO2 ${(Sx.SaO2 * 100).toFixed(0)}%.`);
   if (Sx.lact > 2) steps.push(`Lactate ${Sx.lact.toFixed(1)}: tissue hypoperfusion or hypoxia${Sx.dx.cyanide ? ' (or cyanide)' : ''}.`);
   const tab = [['pH', pH.toFixed(2), '7.35–7.45'], ['PaCO2', co2.toFixed(0) + ' mmHg', '35–45'], ['PaO2', o2.toFixed(0) + ' mmHg', '80–100'], ['HCO3', hco3.toFixed(0) + ' mmol/L', '22–26'], ['Base excess', be.toFixed(0), '−2 to +2'], ['SaO2', (Sx.SaO2 * 100).toFixed(0) + '%', '95–100'], ['Lactate', Sx.lact.toFixed(1), '< 2'], ['FiO2', Math.round(fio2 * 100) + '%', '']];
@@ -507,7 +507,7 @@ function renderVent() {
   }
   const v = Sx.vent;
   p.append(h('h2', {}, 'Ventilator'), h('div', {class:'bar', style:'margin-bottom:8px'}));
-  p.lastChild.append(h('button', {class:'btn go', onclick:() => openVentConsole()}, '🎛 Open the ventilator console (dials)'), h('button', {class:'btn', onclick:() => openGuide()}, '🧭 How to adjust'), h('button', {class:'btn', onclick:() => openMeds()}, '💉 Meds and drips'), h('button', {class:'btn', onclick:() => openBehave()}, '🧍 Patient behaviour'));
+  p.lastChild.append(h('button', {class:'btn go', onclick:() => openVentConsole()}, '🎛 Open the ventilator console (dials)'), h('button', {class:'btn', onclick:() => openGuide()}, '🧭 How to adjust'), h('button', {class:'btn', onclick:() => openMeds()}, '💉 Meds and drips'), h('button', {class:'btn', onclick:() => openBehave()}, '🧍 Patient behavior'));
   const modes = h('div', {class:'modes'});
   for (const [k, m] of Object.entries(MODES)) modes.append(h('button', {class:'btn', 'aria-pressed':v.mode === k, title:m.n, onclick:() => { v.mode = k; if (k === 'APRV') { v.Phigh = Math.max(v.Phigh, v.PEEP + 15); } renderVent(); }}, k));
   p.append(modes, h('p', {class:'small'}, '<b>' + esc(MODES[v.mode].n) + '.</b> ' + esc(MODES[v.mode].d)));
@@ -567,33 +567,33 @@ function renderExplore() {
   p.append(h('h3', {}, 'Lobes (tap to highlight)'));
   const lb = h('div', {class:'tx'}); LOBES.forEach((n, i) => lb.append(h('button', {class:'btn', onclick:() => { flashLobe(i); chip(INFO[LOBE_IDS[i]]); }}, n))); p.append(lb);
   p.append(h('h3', {}, 'Patient position (gravity)'));
-  const pb = h('div', {class:'tx'}); for (const [k, n] of Object.entries(POSNAME)) pb.append(h('button', {class:'btn', onclick:() => { VS.posture = k; chip('Position: ' + n + '. Fluid, oedema and ARDS density move to the lowest (dependent) part of the lung.'); }}, n)); p.append(pb);
+  const pb = h('div', {class:'tx'}); for (const [k, n] of Object.entries(POSNAME)) pb.append(h('button', {class:'btn', onclick:() => { VS.posture = k; chip('Position: ' + n + '. Fluid, edema and ARDS density move to the lowest (dependent) part of the lung.'); }}, n)); p.append(pb);
   p.append(h('h3', {}, 'How breathing works'));
   for (const t of ['<b>Inspiration</b> is active: the diaphragm contracts and descends (about 75% of quiet breathing) while the external intercostals lift the ribs up and out. Pleural pressure falls from about −5 to −8 cmH2O and air flows in.',
     '<b>Expiration</b> is passive at rest (elastic recoil). In asthma, COPD and coughing the abdominal and internal intercostal muscles push air out.',
     '<b>Positive pressure ventilation</b> reverses this: the ventilator pushes air in, pleural pressure rises, venous return falls (blood pressure can drop, especially with low preload).',
     '<b>Gravity:</b> in an upright lung the apex is better ventilated per alveolus at rest but the base gets more ventilation and much more blood flow (West zones).',
-    '<b>Dead space</b> is ventilation without perfusion (PE, overdistension); <b>shunt</b> is perfusion without ventilation (consolidation, collapse, oedema). Oxygen fixes low V/Q but barely touches true shunt; PEEP and recruitment treat shunt.']) p.append(h('div', {class:'tid'}, t));
+    '<b>Dead space</b> is ventilation without perfusion (PE, overdistension); <b>shunt</b> is perfusion without ventilation (consolidation, collapse, edema). Oxygen fixes low V/Q but barely touches true shunt; PEEP and recruitment treat shunt.']) p.append(h('div', {class:'tid'}, t));
 }
 function renderAbout() {
   $('#p-about').innerHTML = `<h2>About this simulator</h2>
   <p>Real 3D anatomy with a working physiology model, built for clinical exam review and study. Educational only: not for clinical decisions.</p>
-  <h3>What is real and what is modelled</h3>
-  <ul><li>Lungs (5 lobes), trachea and bronchial tree, pulmonary arteries and veins, heart and great vessels, diaphragm, ribs, spine and breathing muscles are BodyParts3D meshes (scan-based anatomy), © The Database Center for Life Science, CC BY-SA 2.1 Japan; decimated, re-centred and packed for the web.</li>
-  <li>The pleural spaces were built from the lobes. Tubes, drains, needles, lines, clots and disease patterns (consolidation, oedema, collapse, fluid) are drawn on top of the real anatomy.</li>
+  <h3>What is real and what is modeled</h3>
+  <ul><li>Lungs (5 lobes), trachea and bronchial tree, pulmonary arteries and veins, heart and great vessels, diaphragm, ribs, spine and breathing muscles are BodyParts3D meshes (scan-based anatomy), © The Database Center for Life Science, CC BY-SA 2.1 Japan; decimated, re-centered and packed for the web.</li>
+  <li>The pleural spaces were built from the lobes. Tubes, drains, needles, lines, clots and disease patterns (consolidation, edema, collapse, fluid) are drawn on top of the real anatomy.</li>
   <li>Ventilator waveforms come from an equation-of-motion model (single compartment with resistance, compliance, patient effort, triggering and cycling). Gas exchange uses the alveolar gas equation, a shunt and V/Q model, oxygen content and dissociation curves, and CO2 clearance from alveolar ventilation. Numbers are realistic in direction and size, not exact.</li>
   <li>Hours-long effects (antibiotics, steroids, diuresis) run as a time-lapse.</li></ul>
   <h3>Sources for clinical content</h3>
   <ul class="small"><li>ARDS Definition Task Force (Berlin 2012) and the 2023 global ARDS definition; ARDSNet ARMA trial (NEJM 2000); PROSEVA (NEJM 2013); ROSE (NEJM 2019); ART (JAMA 2017); EOLIA (NEJM 2018); FACTT (NEJM 2006).</li>
   <li>GOLD 2024 report; BTS/ICS guideline on NIV in hypercapnic respiratory failure; BTS 2023 pleural disease guideline; GINA 2024.</li>
-  <li>ATLS 10th edition (needle decompression site); EAST guidelines on haemothorax; ESC 2019 PE guideline; ATS/IDSA 2019 CAP guideline; Surviving Sepsis 2021; RECOVERY (dexamethasone); ABC trial (Girard, Lancet 2008).</li></ul>
+  <li>ATLS 10th edition (needle decompression site); EAST guidelines on hemothorax; ESC 2019 PE guideline; ATS/IDSA 2019 CAP guideline; Surviving Sepsis 2021; RECOVERY (dexamethasone); ABC trial (Girard, Lancet 2008).</li></ul>
   <h3>How to use it</h3>
   <ul><li><b>Cases</b>: pick a scenario, read the exam and imaging, try treatments. Each one changes the lungs and the numbers.</li>
   <li><b>Ventilator</b>: escalate oxygen, intubate, change modes and settings, do holds, troubleshoot with DOPE, run a breathing trial.</li>
   <li><b>🎯 Treat</b>: a timed challenge at Easy, Medium or Extreme.</li>
-  <li><b>Slices</b>: coronal, axial and sagittal cuts with solid cut faces; "CT colours" turns them into CT-like densities.</li>
+  <li><b>Slices</b>: coronal, axial and sagittal cuts with solid cut faces; "CT colors" turns them into CT-like densities.</li>
   <li>Tap any structure for its name. "Full view" hides the side panel; "↺ Reset" restarts the case.</li></ul>
-  <p class="credit">Case images: see the credit under each image (Wikimedia Commons and NLM Open-i, Creative Commons licences).</p>`;
+  <p class="credit">Case images: see the credit under each image (Wikimedia Commons and NLM Open-i, Creative Commons licenses).</p>`;
 }
 function renderMeds() {
   const p = $('#p-meds'); p.innerHTML = '<h2>Medications</h2><p class="small">Typical adult doses for orientation; check your local protocols. "Give" applies it to the current case so you can see the effect.</p>';

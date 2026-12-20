@@ -265,7 +265,7 @@ function popup(id, title) {
   let p = document.getElementById(id);
   if (!p) {
     p = document.createElement('div'); p.id = id; p.className = 'cutpop';
-    p.innerHTML = '<div class="cph"><span class="cpt"></span><button class="cpm" aria-label="Minimise">–</button><button class="cpx" aria-label="Close">&times;</button></div><div class="cpb"></div>';
+    p.innerHTML = '<div class="cph"><span class="cpt"></span><button class="cpm" aria-label="Minimize">–</button><button class="cpx" aria-label="Close">&times;</button></div><div class="cpb"></div>';
     document.body.appendChild(p);
     p.querySelector('.cpx').onclick = () => p.classList.remove('on');
     p.querySelector('.cpm').onclick = () => p.classList.toggle('min');

@@ -386,7 +386,7 @@ function labStrip() {
     return `<button type="button" class="${cls}${cr}" data-lab="${k}" title="${n}: normal ${rng}. Tap for what it means"><span>${n}</span><b>${v.toFixed(d)}${arr ? `<em>${arr}</em>` : ''}</b><small>${rng}</small></button>`;
   }).join('');
   const al = $('#alarm'); const st = ECG.state();
-  const msg = st === 'sine' || st === 'wide' ? 'HYPERKALAEMIA: ' + ECG.label[st] : P.k < 2.8 ? 'Low K ' + P.k.toFixed(1) : P.map < 60 ? 'MAP ' + Math.round(P.map) : P.uo < 20 && UI.caseId ? 'Oliguria' : P.ph < 7.15 ? 'pH ' + P.ph.toFixed(2) : P.na < 120 ? 'Na ' + P.na.toFixed(0) : '';
+  const msg = st === 'sine' || st === 'wide' ? 'HYPERKALEMIA: ' + ECG.label[st] : P.k < 2.8 ? 'Low K ' + P.k.toFixed(1) : P.map < 60 ? 'MAP ' + Math.round(P.map) : P.uo < 20 && UI.caseId ? 'Oliguria' : P.ph < 7.15 ? 'pH ' + P.ph.toFixed(2) : P.na < 120 ? 'Na ' + P.na.toFixed(0) : '';
   al.textContent = msg; al.className = msg ? 'on ' + (/HYPERK|MAP|pH/.test(msg) ? 'hi' : 'med') : '';
 }
 // ---------------- lab cards and vitals toggle ----------------
@@ -450,10 +450,10 @@ function buildLabsPane() {
     const s = num('n_na'), w = num('n_wt') * parseFloat($('#n_sex').value), inf = parseFloat($('#n_fl').value);
     const d = (inf - s) / (w + 1); const tgt = 8;
     const deficit = s > 145 ? w * (s / 140 - 1) : null;
-    $('#n_out').innerHTML = `Each litre changes Na by about <b>${d.toFixed(1)} mmol/L</b> (formula: (infusate Na - serum Na) / (TBW + 1); TBW = ${w.toFixed(0)} L).` +
+    $('#n_out').innerHTML = `Each liter changes Na by about <b>${d.toFixed(1)} mmol/L</b> (formula: (infusate Na - serum Na) / (TBW + 1); TBW = ${w.toFixed(0)} L).` +
       (s < 135 && d > 0 ? `<br>To raise Na by ${tgt} in 24 h: about <b>${Math.round(tgt / d * 1000)} mL</b> over 24 h, ignoring urine losses. Recheck Na every 2-4 h: a water diuresis can overshoot.` : '') +
-      (deficit ? `<br>Free water deficit: <b>${deficit.toFixed(1)} L</b>. Lower chronic hypernatraemia by about 10 mmol/L per day.` : '') +
-      `<br><span class="small">Limits: hyponatraemia 8 mmol/L per 24 h (6 if high risk of osmotic demyelination); severe symptoms: 3% saline 100-150 mL boluses aiming for +4-6 mmol/L.</span>`;
+      (deficit ? `<br>Free water deficit: <b>${deficit.toFixed(1)} L</b>. Lower chronic hypernatremia by about 10 mmol/L per day.` : '') +
+      `<br><span class="small">Limits: hyponatremia 8 mmol/L per 24 h (6 if high risk of osmotic demyelination); severe symptoms: 3% saline 100-150 mL boluses aiming for +4-6 mmol/L.</span>`;
   };
   for (const id of ['n_na', 'n_wt', 'n_sex', 'n_fl']) $('#' + id).oninput = na; na();
   const fk = () => {
@@ -480,7 +480,7 @@ export function interpret(ph, pc, h, na, cl, alb) {
   out.push(`1. pH ${ph.toFixed(2)}: <b>${ph < 7.35 ? 'acidaemia' : ph > 7.45 ? 'alkalaemia' : 'normal pH'}</b>. Primary: <b>${prim}</b>.`);
   if (/metabolic acidosis/.test(prim)) {
     const exp = 1.5 * h + 8; out.push(`2. Winter's formula: expected PaCO₂ = 1.5 x ${h} + 8 = <b>${exp.toFixed(0)} ± 2</b>. Measured ${pc}: ${pc > exp + 2 ? '<b>also a respiratory acidosis</b> (tiring, sedated, chest problem)' : pc < exp - 2 ? '<b>also a respiratory alkalosis</b> (sepsis, salicylates, liver)' : 'appropriate compensation'}.`);
-    out.push(`3. Anion gap = Na - (Cl + HCO₃) = <b>${ag.toFixed(0)}</b>${alb < 3.8 ? `, corrected for albumin ${agc.toFixed(0)}` : ''}: ${agc > 12 ? '<b>high gap</b> (ketones, lactate, toxic alcohols, salicylate, uraemia)' : '<b>normal gap</b> (diarrhoea, RTA, saline, acetazolamide, ureteral diversion)'}.`);
+    out.push(`3. Anion gap = Na - (Cl + HCO₃) = <b>${ag.toFixed(0)}</b>${alb < 3.8 ? `, corrected for albumin ${agc.toFixed(0)}` : ''}: ${agc > 12 ? '<b>high gap</b> (ketones, lactate, toxic alcohols, salicylate, uremia)' : '<b>normal gap</b> (diarrhea, RTA, saline, acetazolamide, ureteral diversion)'}.`);
     if (agc > 12) { const dd = (agc - 12) / Math.max(1, 24 - h); out.push(`4. Delta-delta = (gap - 12) / (24 - HCO₃) = <b>${dd.toFixed(1)}</b>: ${dd < 1 ? 'a non-gap acidosis too' : dd > 2 ? 'a metabolic alkalosis too (vomiting, diuretics)' : 'pure high-gap acidosis'}.`); }
   } else if (/metabolic alkalosis/.test(prim)) {
     const exp = 40 + 0.7 * (h - 24); out.push(`2. Expected PaCO₂ = 40 + 0.7 x (HCO₃ - 24) = <b>${exp.toFixed(0)} ± 5</b>; measured ${pc}.`, '3. Check urine chloride: under 20 = saline-responsive (vomiting, past diuretics); over 40 = saline-resistant (mineralocorticoid excess, active diuretics, Bartter/Gitelman).');
@@ -498,7 +498,7 @@ function buildAbout() {
   <h3>How it works</h3><ul><li>Five levels plus cells: whole body (BodyParts3D anatomy), the kidney cut open in the coronal plane, one renal lobe (cortex, medullary rays, two nephron types, vessels, papilla), one nephron enlarged with its blood supply and the medullary gradient (with a 19-stop travel guide), and live cell close-ups with transporters, drugs and hormones; plus the bladder outlet and prostate.</li>
   <li>A physiology engine runs in simulated time: creatinine and urea follow production and clearance; potassium follows intake, cell shifts and excretion; bicarbonate, unmeasured anions, chloride and the gap follow acid loads; sodium follows exchangeable Na+K and total body water; the ECG follows K and Ca.</li>
   <li>Treatments change the physiology; Treat scores your order and choices.</li></ul>
-  <h3>Credits</h3><p class="credit">Anatomy meshes: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan (Mitsuhashi N et al., Nucleic Acids Res 2009;37:D782-5), decimated and packed for the web. The kidney, bladder and nephron close-ups are modelled from standard anatomy. Clinical images: open-access figures found through NLM Open-i under Creative Commons licences; each shows its authors, journal and licence.</p>`;
+  <h3>Credits</h3><p class="credit">Anatomy meshes: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan (Mitsuhashi N et al., Nucleic Acids Res 2009;37:D782-5), decimated and packed for the web. The kidney, bladder and nephron close-ups are modeled from standard anatomy. Clinical images: open-access figures found through NLM Open-i under Creative Commons licenses; each shows its authors, journal and license.</p>`;
 }
 
 // ---------------- tabs, full view, drawer ----------------

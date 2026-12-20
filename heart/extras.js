@@ -50,7 +50,7 @@ export function build() {
     if (p.sphere) mesh.position.copy(p.sphere);
     mesh.renderOrder = 8; cond.add(mesh);
   }
-  const nm = {sa:'Sinoatrial (SA) node', atr:'Internodal pathways / Bachmann bundle', avn:'Atrioventricular (AV) node', his:'Bundle of His', bb:'Bundle branches', purk:'Purkinje fibres'};
+  const nm = {sa:'Sinoatrial (SA) node', atr:'Internodal pathways / Bachmann bundle', avn:'Atrioventricular (AV) node', his:'Bundle of His', bb:'Bundle branches', purk:'Purkinje fibers'};
   cond.traverse(o => { if (o.isMesh) o.userData = {id:'COND-' + o.material.userData.k, name:nm[o.material.userData.k] + ' (drawn)', cat:'cond'}; });
   X.cond = cond;
   // the SA and AV nodes as their own parts, always on and tappable (the full conduction system stays a separate layer).

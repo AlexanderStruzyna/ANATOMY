@@ -7,14 +7,14 @@ const LH = d => .2 + .8 * Math.exp(-(((d - 13.5) / .9) ** 2)) - .05 * Math.exp(-
 const E2 = d => .15 + .75 * Math.exp(-(((d - 12.5) / 2) ** 2)) + .35 * Math.exp(-(((d - 21) / 3) ** 2));
 const P4 = d => .05 + .9 * Math.exp(-(((d - 21) / 3.2) ** 2));
 S.push({id: 'cycle', sim: 'reproductive', lv: 'Organ', title: 'The menstrual cycle: ovary, hormones and lining', zin: 'fert',
-  kw: /menstru|cycle|ovulat|follic|corpus luteum|lh surge|fsh|estrogen|oestrogen|progesterone|endometri|period|amenorr|pcos|contracept/i,
+  kw: /menstru|cycle|ovulat|follic|corpus luteum|lh surge|fsh|estrogen|estrogen|progesterone|endometri|period|amenorr|pcos|contracept/i,
   steps: [
-    {t: 'Days 1–5: menses', d: 'Progesterone and oestrogen have fallen at the end of the last cycle, so the functional layer of the <b>endometrium</b> breaks down and is shed. FSH rises and recruits a group of follicles.'},
-    {t: 'Days 6–13: follicular phase', d: 'One <b>dominant follicle</b> grows (to ~20 mm) and its granulosa cells make rising <b>oestradiol</b>. Oestradiol rebuilds the endometrium (proliferative phase) and makes cervical mucus thin and stretchy. The follicular phase is the part that varies in length.'},
-    {t: 'Day ~14: LH surge and ovulation', d: 'When oestradiol stays high for ~2 days it flips to <b>positive feedback</b>: the pituitary releases an <b>LH surge</b>, and ovulation follows about <b>24–36 hours</b> after the surge starts. The egg is caught by the tube\'s fimbriae.'},
-    {t: 'Days 15–28: luteal phase', d: 'The empty follicle becomes the <b>corpus luteum</b> and makes progesterone (plus oestradiol). Progesterone turns the lining secretory, ready for implantation, and raises body temperature ~0.3–0.5 °C. The luteal phase is fairly fixed at about <b>14 days</b>.'},
+    {t: 'Days 1–5: menses', d: 'Progesterone and estrogen have fallen at the end of the last cycle, so the functional layer of the <b>endometrium</b> breaks down and is shed. FSH rises and recruits a group of follicles.'},
+    {t: 'Days 6–13: follicular phase', d: 'One <b>dominant follicle</b> grows (to ~20 mm) and its granulosa cells make rising <b>estradiol</b>. Estradiol rebuilds the endometrium (proliferative phase) and makes cervical mucus thin and stretchy. The follicular phase is the part that varies in length.'},
+    {t: 'Day ~14: LH surge and ovulation', d: 'When estradiol stays high for ~2 days it flips to <b>positive feedback</b>: the pituitary releases an <b>LH surge</b>, and ovulation follows about <b>24–36 hours</b> after the surge starts. The egg is caught by the tube\'s fimbriae.'},
+    {t: 'Days 15–28: luteal phase', d: 'The empty follicle becomes the <b>corpus luteum</b> and makes progesterone (plus estradiol). Progesterone turns the lining secretory, ready for implantation, and raises body temperature ~0.3–0.5 °C. The luteal phase is fairly fixed at about <b>14 days</b>.'},
     {t: 'No pregnancy: back to day 1', d: 'Without hCG from an embryo, the corpus luteum regresses after ~10–14 days (to the corpus albicans). Progesterone falls, spiral arteries constrict, the lining is shed and the cycle restarts. If an embryo implants, its <b>hCG</b> keeps the corpus luteum alive until the placenta takes over at ~8–10 weeks.'}],
-  tx: {on: 'Combined pill', d: 'Combined oral contraceptives give steady oestrogen and progestin. Constant negative feedback keeps FSH low (no dominant follicle) and prevents the LH surge (no ovulation); the progestin also thickens cervical mucus and thins the lining. The monthly bleed on the pill-free days is a withdrawal bleed, not a true period.', at: 0},
+  tx: {on: 'Combined pill', d: 'Combined oral contraceptives give steady estrogen and progestin. Constant negative feedback keeps FSH low (no dominant follicle) and prevents the LH surge (no ovulation); the progestin also thickens cervical mucus and thins the lining. The monthly bleed on the pill-free days is a withdrawal bleed, not a true period.', at: 0},
   draw(G) { const {ctx} = G; G.bg('#1a1218', '#060407');
     const pill = G.tx, dayT = [3, 10, 14, 21, 27.5][G.step] + Math.sin(G.t * .6) * .8, d = Math.max(1, Math.min(28, dayT));
     // hormone chart
@@ -24,7 +24,7 @@ S.push({id: 'cycle', sim: 'reproductive', lv: 'Organ', title: 'The menstrual cyc
     G.wave(cx0, cy0, cw, ch, f(FSH), '#60c0ff', 2.5); G.wave(cx0, cy0, cw, ch, f(LH), '#ffd040', 2.5); G.wave(cx0, cy0, cw, ch, f(E2), '#ff70b0', 2.5); G.wave(cx0, cy0, cw, ch, f(P4), '#7af0a0', 2.5);
     const mx = cx0 + (d - 1) / 27 * cw; ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx, cy0 - ch - 10); ctx.lineTo(mx, cy0 + 4); ctx.stroke();
     G.text(mx, cy0 + 18, 'Day ' + Math.round(d), {fs: 13});
-    [['FSH', '#60c0ff'], ['LH', '#ffd040'], ['Oestradiol', '#ff70b0'], ['Progesterone', '#7af0a0']].forEach(([n, c], i) => G.text(cx0 + 10 + i * 120, cy0 - ch - 15, n, {fs: 13, col: c, al: 'left'}));
+    [['FSH', '#60c0ff'], ['LH', '#ffd040'], ['Estradiol', '#ff70b0'], ['Progesterone', '#7af0a0']].forEach(([n, c], i) => G.text(cx0 + 10 + i * 120, cy0 - ch - 15, n, {fs: 13, col: c, al: 'left'}));
     // ovary
     const ox = 790, oy = 150; ctx.fillStyle = '#e8b8c0'; ctx.beginPath(); ctx.ellipse(ox, oy, 170, 110, 0, 0, G.TAU); ctx.fill(); G.label(ox - 140, oy, 'Ovary', 640, 40, {fs: 13});
     for (let i = 0; i < 6; i++) G.cell(ox - 110 + (i % 3) * 40, oy - 50 + Math.floor(i / 3) * 90, 12, 12, {fill: '#fff0f0', edge: '#c08080', nr: .4, seed: i});
@@ -42,11 +42,11 @@ S.push({id: 'cycle', sim: 'reproductive', lv: 'Organ', title: 'The menstrual cyc
     if (d < 5 || d > 27) G.flow(10, 3, u => [650 + hash(u * 30) * 320, ey + 60 - th - u * 60], .4, (x, y) => G.rbc(x, y, 7, 0, '#a01020', .8));
     G.label(810, ey + 60 - th, d < 5.5 ? 'Lining shedding (menses)' : d > 14 && pill < .5 ? 'Secretory lining + spiral arteries' : 'Lining rebuilding (proliferative)', 810, 400, {fs: 13});
   }});
-S.push({id: 'fert', sim: 'reproductive', lv: 'Cell', title: 'Fertilisation and implantation', zout: 'cycle', zin: null,
+S.push({id: 'fert', sim: 'reproductive', lv: 'Cell', title: 'Fertilization and implantation', zout: 'cycle', zin: null,
   kw: /fertili|implant|embryo|blastocyst|zygote|hcg|ectopic|ivf|conception|early pregnancy/i,
   steps: [
-    {t: 'Egg in the tube', d: 'After ovulation the egg (secondary oocyte, arrested in metaphase II) is swept into the <b>ampulla</b> of the fallopian tube by cilia and muscle. It can be fertilised for about 12–24 hours; sperm survive up to ~5 days in the tract.'},
-    {t: 'Fertilisation', d: 'One capacitated sperm binds the <b>zona pellucida</b>, releases acrosome enzymes and fuses with the egg. The zona hardens to block other sperm, the egg finishes meiosis II and the two nuclei combine: a <b>zygote</b>.'},
+    {t: 'Egg in the tube', d: 'After ovulation the egg (secondary oocyte, arrested in metaphase II) is swept into the <b>ampulla</b> of the fallopian tube by cilia and muscle. It can be fertilized for about 12–24 hours; sperm survive up to ~5 days in the tract.'},
+    {t: 'Fertilization', d: 'One capacitated sperm binds the <b>zona pellucida</b>, releases acrosome enzymes and fuses with the egg. The zona hardens to block other sperm, the egg finishes meiosis II and the two nuclei combine: a <b>zygote</b>.'},
     {t: 'Cleavage down the tube', d: 'The zygote divides as it travels: 2 cells, 4, a <b>morula</b> (~day 3–4), then a <b>blastocyst</b> (~day 5) with an inner cell mass (the future embryo) and trophoblast (the future placenta).'},
     {t: 'Implantation (days 6–10)', d: 'The blastocyst hatches from the zona and burrows into the secretory endometrium. Trophoblast (syncytiotrophoblast) makes <b>hCG</b>, which keeps the corpus luteum making progesterone. hCG is detectable in blood ~8–10 days after ovulation. If the blastocyst implants in the tube instead, it is an <b>ectopic pregnancy</b>.'}],
   draw(G) { const {ctx} = G; G.bg('#1a1218', '#060407');
@@ -69,10 +69,10 @@ S.push({id: 'fert', sim: 'reproductive', lv: 'Cell', title: 'Fertilisation and i
     const day = ['Day 0', 'Day 0–1', 'Days 2–5', 'Days 6–10'][st]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 520, 160, 60); G.text(100, 550, day + ' after ovulation', {fs: 13});
   }});
 S.push({id: 'placenta', sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how mother and baby exchange', zout: 'aortocaval',
-  kw: /placent|villi|fetal|foetal|umbilical cord|abruption|previa|praevia|preeclamp|pre-eclamp|iugr|fgr|magnesium|gestational diabet|hba|fetal hemoglobin/i,
+  kw: /placent|villi|fetal|fetal|umbilical cord|abruption|previa|praevia|preeclamp|pre-eclamp|iugr|fgr|magnesium|gestational diabet|hba|fetal hemoglobin/i,
   steps: [
     {t: 'Two circulations, never mixing', d: 'Maternal <b>spiral arteries</b> spray blood into the intervillous space. Fetal capillaries run inside <b>chorionic villi</b> that float in that pool. The two bloods are separated by a thin layer of trophoblast (syncytiotrophoblast) and endothelium.'},
-    {t: 'Oxygen and glucose to the baby', d: 'O₂ diffuses into fetal blood, helped by <b>fetal haemoglobin</b> (HbF), which grips oxygen more tightly than adult Hb. Glucose crosses by facilitated diffusion (GLUT1), so maternal hyperglycaemia makes the fetus hyperglycaemic and hyperinsulinaemic (macrosomia, neonatal hypoglycaemia).'},
+    {t: 'Oxygen and glucose to the baby', d: 'O₂ diffuses into fetal blood, helped by <b>fetal hemoglobin</b> (HbF), which grips oxygen more tightly than adult Hb. Glucose crosses by facilitated diffusion (GLUT1), so maternal hyperglycemia makes the fetus hyperglycemic and hyperinsulinemic (macrosomia, neonatal hypoglycemia).'},
     {t: 'CO₂ and waste to the mother', d: 'CO₂ and urea move back down their gradients; maternal pregnancy hyperventilation keeps her PaCO₂ low (~30 mmHg) to make this easier. IgG antibodies are actively carried across (passive immunity, but also anti-D in Rh disease).'},
     {t: 'Pre-eclampsia: shallow spiral arteries', d: 'Normally trophoblast remodels spiral arteries into wide, low-resistance channels. In <b>pre-eclampsia</b> this remodelling is shallow, so arteries stay narrow, the placenta is under-perfused and releases anti-angiogenic factors (sFlt-1) that injure maternal endothelium everywhere: hypertension, proteinuria, low platelets, liver and brain involvement. The fetus may grow poorly.'}],
   tx: {on: 'Magnesium + BP control + delivery', d: 'Magnesium sulfate prevents eclamptic seizures (watch reflexes, breathing and urine output; antidote calcium gluconate). Labetalol, hydralazine or nifedipine bring severe BP (≥160/110) down. Delivering the placenta is the only cure; aspirin from early pregnancy lowers the risk in high-risk women.', at: 3},
@@ -99,7 +99,7 @@ S.push({id: 'placenta', sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how
 S.push({id: 'aortocaval', sim: 'reproductive', lv: 'Organ', title: 'Cutaway: the pregnant uterus pressing on the IVC and aorta', zin: 'placenta',
   kw: /aortocaval|supine|ivc|vena cava|aorta|pregnan|third trimester|uterine displacement|left lateral|maternal cardiac arrest|perimortem|hypotension|blood volume|cardiac output/i,
   steps: [
-    {t: 'Pregnancy changes the circulation', d: 'By the third trimester, plasma volume rises ~40–50% and red cell mass ~20–30% (so Hb falls: <b>dilutional anaemia</b>). Cardiac output rises <b>30–50%</b> (higher heart rate and stroke volume), and systemic vascular resistance falls, so BP dips in the 2nd trimester. The uterus receives ~500–700 mL/min at term.'},
+    {t: 'Pregnancy changes the circulation', d: 'By the third trimester, plasma volume rises ~40–50% and red cell mass ~20–30% (so Hb falls: <b>dilutional anemia</b>). Cardiac output rises <b>30–50%</b> (higher heart rate and stroke volume), and systemic vascular resistance falls, so BP dips in the 2nd trimester. The uterus receives ~500–700 mL/min at term.'},
     {t: 'Lying on her back', d: 'From about <b>20 weeks</b> the uterus is big enough that, when she lies supine, it presses on the <b>inferior vena cava</b> (and, less, the aorta) against the spine. Venous return from the legs and pelvis drops sharply.'},
     {t: 'Supine hypotension', d: 'Less venous return → lower preload → stroke volume and cardiac output fall (up to ~25–30%). She may feel faint, sweaty and nauseated with low BP; blood is diverted through paravertebral (azygos) veins. Aortic compression also lowers uterine artery flow, so the fetal heart rate can drop.'},
     {t: 'Why it matters in arrest and surgery', d: 'In maternal cardiac arrest the uterus makes CPR much less effective. Manual left uterine displacement is used during CPR, and if there is no return of circulation by about 4 minutes, a resuscitative hysterotomy (delivery within ~5 minutes) relieves compression and helps the mother.'}],
@@ -134,14 +134,14 @@ S.push({id: 'aortocaval', sim: 'reproductive', lv: 'Organ', title: 'Cutaway: the
     G.text(785, 178, 'Cardiac output ' + co + ' L/min', {al: 'left', fs: 15, col: hyp > .3 ? '#ffb03a' : '#5fe08a'}); G.text(785, 208, 'BP ' + sbp + '/' + Math.round(sbp * .58), {al: 'left', fs: 17, col: sbp < 90 ? '#ff6060' : '#5fe08a'});
     G.text(785, 238, 'Fetal HR ' + fhr, {al: 'left', fs: 17, col: fhr < 110 ? '#ff6060' : '#5fe08a'}); G.text(785, 268, G.step === 0 ? 'Blood volume +45%' : tilt > .5 ? 'Left tilt' : 'Supine', {al: 'left', fs: 13, col: '#9fb3c2'});
   }});
-S.push({id: 'oxytocin', sim: 'reproductive', lv: 'Cell', title: 'Labour: oxytocin and the uterine muscle cell', zout: 'aortocaval',
-  kw: /labou?r|oxytocin|pitocin|contraction|tocoly|nifedipine|terbutaline|postpartum|pph|atony|hemorrhage|haemorrhage|carboprost|methylergon|misoprostol|txa|tranexamic/i,
+S.push({id: 'oxytocin', sim: 'reproductive', lv: 'Cell', title: 'Labor: oxytocin and the uterine muscle cell', zout: 'aortocaval',
+  kw: /labou?r|oxytocin|pitocin|contraction|tocoly|nifedipine|terbutaline|postpartum|pph|atony|hemorrhage|hemorrhage|carboprost|methylergon|misoprostol|txa|tranexamic/i,
   steps: [
     {t: 'Myometrial cell', d: 'The uterus is smooth muscle. Late in pregnancy oxytocin receptors increase up to ~100-fold and gap junctions link cells so contractions spread as one wave.'},
     {t: 'Oxytocin binds', d: 'Oxytocin (from the posterior pituitary, or IV) binds its receptor (Gq) → IP₃ releases calcium from stores and calcium enters through channels. Prostaglandins add to the effect.'},
     {t: 'Calcium contracts the cell', d: 'Calcium binds <b>calmodulin</b>, which activates myosin light-chain kinase; myosin pulls actin and the cell shortens. Stretch of the cervix sends signals back to release more oxytocin (the Ferguson reflex, a positive feedback loop).'},
-    {t: 'After delivery: the "living ligature"', d: 'Once the placenta separates, the contracted uterine muscle fibres squeeze the spiral arteries shut. If the uterus stays soft (<b>atony</b>, the commonest cause of postpartum haemorrhage) the vessels keep bleeding.'}],
-  tx: {on: 'Uterotonics for atony', d: 'Fundal massage plus oxytocin first, then methylergonovine (avoid in hypertension), carboprost (avoid in asthma) or misoprostol. Tranexamic acid within 3 hours reduces death from bleeding. For preterm labour the opposite is used: nifedipine or indomethacin to relax the muscle (tocolysis).', at: 3},
+    {t: 'After delivery: the "living ligature"', d: 'Once the placenta separates, the contracted uterine muscle fibers squeeze the spiral arteries shut. If the uterus stays soft (<b>atony</b>, the commonest cause of postpartum hemorrhage) the vessels keep bleeding.'}],
+  tx: {on: 'Uterotonics for atony', d: 'Fundal massage plus oxytocin first, then methylergonovine (avoid in hypertension), carboprost (avoid in asthma) or misoprostol. Tranexamic acid within 3 hours reduces death from bleeding. For preterm labor the opposite is used: nifedipine or indomethacin to relax the muscle (tocolysis).', at: 3},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const ox = G.on(1), con = G.on(2) * (.5 + .5 * Math.sin(G.t * 1.4)), aton = G.on(3) * (1 - G.tx), sq = G.on(3) ? (1 - aton) * (.6 + .4 * G.pulse(.3)) : con;
     for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { const x = 140 + i * 240, y = 140 + r * 150, l = 100 * (1 - sq * .25);

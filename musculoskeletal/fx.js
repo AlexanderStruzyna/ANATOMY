@@ -106,9 +106,9 @@ export function legend() {
   const T = ST.tx;
   if (['plate', 'nail', 'screws', 'kwire', 'exfix', 'arthro', 'rods', 'tkr', 'traction'].some(k => T.has(k))) add('#c9ced6', 'Metal implant', 'metal');
   if (T.has('arthro') || T.has('tkr')) add('#f2f0ea', 'Plastic or ceramic bearing');
-  if (T.has('exfix')) add('#2b3440', 'Carbon fibre frame');
+  if (T.has('exfix')) add('#2b3440', 'Carbon fiber frame');
   if (T.has('kypho')) add('#f6f5ef', 'Bone cement');
-  if (T.has('cast')) add('#2f6fd0', 'Fibreglass cast'); if (T.has('splint')) add('#efe8d8', 'Plaster splint');
+  if (T.has('cast')) add('#2f6fd0', 'Fiberglass cast'); if (T.has('splint')) add('#efe8d8', 'Plaster splint');
   if (T.has('boot')) add('#3a3f46', 'Walking boot'); if (T.has('fasciotomy')) add('#8e2b2b', 'Open fasciotomy wound');
   return out;
 }
@@ -462,7 +462,7 @@ function addMarker(e, side) {
   m.renderOrder = 5;
   get().fxGroup.add(m); ST.marks.push({m, base, p, r:e.r || [2,2,2], e});
 }
-const markerLabel = k => ({effusion:'Joint effusion', blood:'Haematoma', pus:'Pus / abscess', bursa:'Inflamed bursa', edema:'Soft tissue oedema', gas:'Gas in tissue', crystal:'Crystal deposits', cyst:'Cyst', tumor:'Lesion', ischemia:'Ischaemic tissue', heat:'Inflammation'})[k] || 'Marker';
+const markerLabel = k => ({effusion:'Joint effusion', blood:'Hematoma', pus:'Pus / abscess', bursa:'Inflamed bursa', edema:'Soft tissue edema', gas:'Gas in tissue', crystal:'Crystal deposits', cyst:'Cyst', tumor:'Lesion', ischemia:'Ischemic tissue', heat:'Inflammation'})[k] || 'Marker';
 
 // ---------- hardware ----------
 let ENV = null;
@@ -613,7 +613,7 @@ function buildHardware(kind, side) {
     for (const s2 of [-fr.len * 0.32, -fr.len * 0.22, fr.len * 0.22, fr.len * 0.32]) { const c = mk(s2); const w = surfaceOffset(hb, c, d); const o = c.clone().addScaledVector(d, w + 5);
       screw(o, c.clone().addScaledVector(d, -w * 0.7), 0.24, 'Half-pin', false, 'ss'); outs.push(o); }
     const bars = [-0.9, 0.9].map(k => [outs[0].clone().addScaledVector(fr.ax, -2).addScaledVector(side, k).addScaledVector(d, 0.8), outs[3].clone().addScaledVector(fr.ax, 2).addScaledVector(side, k).addScaledVector(d, 0.8)]);
-    for (const [p, q] of bars) cyl(0.5, p, q, CARBON()).userData.label = 'Carbon fibre bar';
+    for (const [p, q] of bars) cyl(0.5, p, q, CARBON()).userData.label = 'Carbon fiber bar';
     for (const o of outs) { const cl = hwMesh(new THREE.BoxGeometry(2.4, 1.1, 1.1), METAL('#8a9099', 0.4)); cl.position.copy(o).addScaledVector(d, 0.5); cl.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, fr.ax, d)); cl.userData.label = 'Pin-to-bar clamp';
       const knob = hwMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.8, 16), METAL('dark', 0.5)); knob.position.copy(o).addScaledVector(d, 1.5); knob.quaternion.setFromUnitVectors(V(0, 1, 0), d); }
   } else if (kind === 'arthro') {
@@ -643,7 +643,7 @@ function buildHardware(kind, side) {
     const {g} = conform(path, 0.95, arc); const col = kind === 'splint' ? '#efe8d8' : (scn.castCol || '#2f6fd0');
     const tx0 = kind === 'splint' ? crepeTex() : castTex(col);
     const mat = new THREE.MeshStandardMaterial({color:'#ffffff', map:tx0, bumpMap:tx0, bumpScale:0.6, roughness:kind === 'splint' ? 0.95 : 0.6, metalness:0, side:THREE.DoubleSide, envMap:envMap(), envMapIntensity:0.45});
-    const m = hwMesh(g, mat); m.userData.hw = false; m.userData.label = kind === 'splint' ? 'Plaster back-slab splint' : 'Fibreglass cast';
+    const m = hwMesh(g, mat); m.userData.hw = false; m.userData.label = kind === 'splint' ? 'Plaster back-slab splint' : 'Fiberglass cast';
     const knit = new THREE.MeshStandardMaterial({color:'#ffffff', map:knitTex(), bumpMap:knitTex(), bumpScale:0.8, roughness:1, side:THREE.DoubleSide});
     for (const ends of [path.slice(0, 2), path.slice(-2).reverse()]) { const r2 = conform([ends[0], ends[0].clone().lerp(ends[1], 0.6)], 0.95, arc); const e2 = hwMesh(r2.g, knit); e2.userData.hw = false; e2.userData.label = 'Cast padding'; }
     if (kind === 'splint') { const r3 = conform(path, 1.0, [0, 1]); const wrap = hwMesh(r3.g, new THREE.MeshStandardMaterial({color:'#ffffff', map:crepeTex(), bumpMap:crepeTex(), bumpScale:0.6, roughness:1, side:THREE.DoubleSide})); wrap.userData.hw = false; wrap.userData.label = 'Crepe bandage'; }

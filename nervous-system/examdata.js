@@ -4,7 +4,7 @@
 // texts (Aids to the Examination of the Peripheral Nervous System, MRC/Brain); reflex technique from standard neurology texts.
 export const XCATS = [
   {id:'ks', n:'Key sensory points', sub:'ISNCSCI (ASIA): one point per dermatome, chosen where dermatomes overlap least. Test pinprick and light touch, score 0 absent, 1 altered, 2 normal, compared with the face.'},
-  {id:'pz', n:'Nerve autonomous zones', sub:'Each peripheral nerve has a small patch it supplies alone (no overlap from neighbours). Numbness there points to that nerve, not a root.'},
+  {id:'pz', n:'Nerve autonomous zones', sub:'Each peripheral nerve has a small patch it supplies alone (no overlap from neighbors). Numbness there points to that nerve, not a root.'},
   {id:'rx', n:'Reflex sites', sub:'Where to strike or stroke. Grade 0 absent, 1+ reduced, 2+ normal, 3+ brisk, 4+ clonus. Always compare sides.'},
   {id:'km', n:'Key muscles', sub:'ISNCSCI: ten muscles per side, one per root C5 to T1 and L2 to S1. Grade 0 to 5 (MRC).'},
 ];
@@ -21,10 +21,10 @@ export const XP = {
   ks_C6:s('C6', null, 'C6', 'Thumb, dorsal surface of the proximal phalanx', 'C6 root. The most common cervical radiculopathies are C6 and C7.', 'C6 thumb, C7 middle finger, C8 little finger. C6 radiculopathy (C5-6 disc) weakens wrist extension and the brachioradialis jerk.'),
   ks_C7:s('C7', null, 'C7', 'Middle finger, dorsal surface of the proximal phalanx', 'C7 root, the most often compressed cervical root (C6-7 disc).', 'C7 radiculopathy: triceps weak, triceps jerk reduced, numb middle finger.'),
   ks_C8:s('C8', null, 'C8', 'Little finger, dorsal surface of the proximal phalanx', 'C8 root. Overlaps ulnar nerve skin, so test the forearm too.', 'C8 root vs ulnar nerve: numbness running up the medial forearm (medial cutaneous nerve of forearm, C8 T1) means root or lower trunk, not ulnar.'),
-  ks_T1:s('T1', null, 'T1', 'Medial (ulnar) side of the antecubital fossa, just above the medial epicondyle', 'T1 root (medial cutaneous nerve of forearm).', 'Pancoast tumour hits C8 and T1 plus the stellate ganglion: hand wasting, medial arm pain and Horner syndrome.'),
+  ks_T1:s('T1', null, 'T1', 'Medial (ulnar) side of the antecubital fossa, just above the medial epicondyle', 'T1 root (medial cutaneous nerve of forearm).', 'Pancoast tumor hits C8 and T1 plus the stellate ganglion: hand wasting, medial arm pain and Horner syndrome.'),
   ks_T2:s('T2', null, 'T2', 'Apex of the axilla', 'T2 intercostobrachial territory.', 'Axillary node clearance often cuts the intercostobrachial nerve: numb inner upper arm is expected, not a plexus injury.'),
   ks_T3:s('T3', null, 'T3', 'Midclavicular line, third intercostal space', 'Upper thoracic segment.', 'Thoracic dermatomes run in bands that slope down toward the front, following the ribs.'),
-  ks_T4:s('T4', null, 'T4', 'Midclavicular line, fourth intercostal space (nipple line)', 'Classic landmark level.', 'A T4 sensory level should prompt imaging of the thoracic cord, not the neck alone. Spinal anaesthesia needs a T4 block for a caesarean section.'),
+  ks_T4:s('T4', null, 'T4', 'Midclavicular line, fourth intercostal space (nipple line)', 'Classic landmark level.', 'A T4 sensory level should prompt imaging of the thoracic cord, not the neck alone. Spinal anesthesia needs a T4 block for a cesarean section.'),
   ks_T5:s('T5', null, 'T5', 'Midclavicular line, fifth intercostal space (midway between T4 and T6)', 'Mid thoracic.', 'Lesions above T6 risk autonomic dysreflexia: a sudden severe rise in blood pressure from a full bladder or bowel.'),
   ks_T6:s('T6', null, 'T6', 'Midclavicular line at the level of the xiphisternum', 'Xiphoid landmark.', 'T6 is the cut-off for autonomic dysreflexia: splanchnic sympathetic outflow (T6 to L2) is cut off from brainstem control.'),
   ks_T7:s('T7', null, 'T7', 'Midclavicular line, midway between T6 and T8 (a quarter of the way from xiphisternum to umbilicus)', 'Upper abdomen.', 'Upper abdominal reflex segments are T7 to T9.'),
@@ -57,7 +57,7 @@ export const XP = {
   pz_sur:s(null, 'Sural', 'Sural: lateral border of the foot', 'Lateral border of the foot below the lateral malleolus', 'Sural nerve skin (S1, S2).', 'The sural nerve is the standard nerve for biopsy and the first to fail in length-dependent neuropathy. "Sural sparing" (normal sural, abnormal median) suggests GBS.'),
   pz_tib:s(null, 'Medial plantar', 'Tibial: sole', 'Sole of the foot under the first and second metatarsal heads', 'Medial plantar branch of the tibial nerve.', 'Tarsal tunnel syndrome numbs the sole but spares the heel (calcaneal branches often leave above the tunnel). Diabetic foot screening uses a 10 g monofilament here.'),
   pz_ga:s('C3', 'Great auricular', 'Great auricular: angle of the jaw', 'Skin over the angle of the mandible', 'Great auricular nerve (C2, C3).', 'The angle of the jaw is not trigeminal. Numbness here plus face numbness that respects the jaw line suggests non-organic loss.'),
-  pz_pud:s('S4-5', 'Pudendal', 'Pudendal: perianal', 'Perianal skin', 'Pudendal nerve and S2 to S4 roots.', 'Cyclists and long labour can compress the pudendal nerve (Alcock canal): perineal pain worse sitting.'),
+  pz_pud:s('S4-5', 'Pudendal', 'Pudendal: perianal', 'Perianal skin', 'Pudendal nerve and S2 to S4 roots.', 'Cyclists and long labor can compress the pudendal nerve (Alcock canal): perineal pain worse sitting.'),
 };
 const r = (rx, n, where, why, pearl) => ({cat:'', kind:'r', rx, n, where, why, pearl});
 Object.assign(XP, {

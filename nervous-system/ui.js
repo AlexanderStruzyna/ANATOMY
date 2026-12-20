@@ -76,7 +76,7 @@ function paintAll() {
 function legend() {
   const box = $('#maplegend'); if (!box) return; box.innerHTML = '';
   if (APP.map === 'derm') {
-    box.append(el('p', {class:'small'}, 'Tap a dermatome to see only it. Colours repeat every 10 levels, so read the labels.'));
+    box.append(el('p', {class:'small'}, 'Tap a dermatome to see only it. Colors repeat every 10 levels, so read the labels.'));
     const g = el('div', {class:'dmkey'}); for (const d of DERMS()) { const b = el('button', {style:`background:${DERM_COL[d]}`, 'aria-pressed':APP.selDerm === d, on:{click:() => { APP.selDerm = APP.selDerm === d ? null : d; paintAll(); legend(); derLabel(d); }}}, d); g.append(b); } box.append(g);
     if (APP.selDerm && ROOT_INFO[APP.selDerm === 'S4-5' ? 'S4' : APP.selDerm]?.kp) box.append(el('div', {class:'note'}, el('b', {}, APP.selDerm + ' key point: '), ROOT_INFO[APP.selDerm === 'S4-5' ? 'S4' : APP.selDerm].kp));
   } else if (APP.map === 'cut') {
@@ -86,7 +86,7 @@ function legend() {
     box.append(el('div', {class:'seg'}, ...Object.entries({pt:'Pain/temp', lt:'Light touch', vp:'Vibration/position'}).map(([k, n]) => el('button', {class:'btn sm', 'aria-pressed':APP.mod === k, on:{click:() => { APP.mod = k; paintAll(); legend(); hud(); }}}, n))));
     box.append(el('div', {class:'legend'}, el('span', {}, el('i', {style:'background:#e51a14'}), 'absent'), el('span', {}, el('i', {style:'background:#ff9e1a'}), 'reduced'), el('span', {}, el('i', {style:'background:#d9a88c'}), 'normal')));
   } else if (APP.map === 'weak') box.append(el('div', {class:'legend'}, ...[['#2a2f3a', '0'], ['#4a5a78', '1'], ['#9b6bd6', '2'], ['#d9c23a', '3'], ['#e08a2c', '4'], ['#a2463c', '5 normal']].map(([c, n]) => el('span', {}, el('i', {style:`background:${c}`}), n))));
-  else if (APP.map === 'myo') box.append(el('p', {class:'small'}, 'Each muscle is coloured by its main root (same colours as the dermatome key). Tap a muscle for its nerve, roots and test.'));
+  else if (APP.map === 'myo') box.append(el('p', {class:'small'}, 'Each muscle is colored by its main root (same colors as the dermatome key). Tap a muscle for its nerve, roots and test.'));
 }
 
 // ---------------- tools ----------------
@@ -97,7 +97,7 @@ function seeOn(v) { C.setSee(v); bSee.setAttribute('aria-pressed', !!v); }
 tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b => { C.setGhost(!S.ghost); b.setAttribute('aria-pressed', !!S.ghost); }, false);
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
-tbtn('🎨 Key', 'Colour key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=175').then(m => m.openKey(APP)));
+tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=175').then(m => m.openKey(APP)));
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
 tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=175').then(m => m.openX(APP)));
 tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=175').then(m => m.openP(APP)));
@@ -187,7 +187,7 @@ function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
   b.append(el('div', {class:'bar cnav'}, el('button', {class:'btn sm', on:{click:() => { $('#caselist').scrollIntoView({block:'start', behavior:'smooth'}); }}}, '↑ All cases'),
     innerWidth <= 960 ? el('button', {class:'btn sm', on:{click:() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'})}}, '👁 See the body') : null,
-    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=175').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Colour and MRC key')));
+    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=175').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
   if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=175').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
@@ -309,7 +309,7 @@ function canalZ(y) { const c = S.N.canal; for (let i = 0; i < c.length - 1; i++)
 function hud() {
   const c = APP.case;
   $('#chip').textContent = c ? c.t : '';
-  const map = {none:'', derm:'Dermatomes: one colour per spinal root', cut:'Cutaneous nerves: one colour per peripheral nerve', myo:'Myotomes: muscles coloured by main root', def:`Sensory loss: ${MOD[APP.mod]}`, weak:'Weakness: muscles coloured by MRC grade'}[APP.map];
+  const map = {none:'', derm:'Dermatomes: one color per spinal root', cut:'Cutaneous nerves: one color per peripheral nerve', myo:'Myotomes: muscles colored by main root', def:`Sensory loss: ${MOD[APP.mod]}`, weak:'Weakness: muscles colored by MRC grade'}[APP.map];
   $('#hud1').innerHTML = map ? `<b>Map</b> ${map}` : '';
   const v = c ? vitals(c) : ''; $('#hud2').innerHTML = v;
 }
@@ -343,7 +343,7 @@ C.on('pick', h => {
     const d = h.nerve, base = d.k.replace(/_(R|L)$/, ''), info = NERVES[base];
     title = d.n + (d.side !== 'M' ? (d.side === 'R' ? ' (right)' : ' (left)') : '');
     if (d.roots) html += `<p><b>Roots:</b> ${d.roots.join(', ')}</p>`;
-    if (d.g === 'root') html += `<p>${d.strand === 'd' ? 'Dorsal root: sensory fibres, cell bodies in the dorsal root ganglion.' : 'Ventral root: motor axons from anterior horn cells.'} ${ROOT_INFO[d.seg]?.kp ? 'Dermatome key point: ' + ROOT_INFO[d.seg].kp + '.' : ''}</p>`;
+    if (d.g === 'root') html += `<p>${d.strand === 'd' ? 'Dorsal root: sensory fibers, cell bodies in the dorsal root ganglion.' : 'Ventral root: motor axons from anterior horn cells.'} ${ROOT_INFO[d.seg]?.kp ? 'Dermatome key point: ' + ROOT_INFO[d.seg].kp + '.' : ''}</p>`;
     if (d.g === 'spinal') html += `<p>Mixed spinal nerve in the intervertebral foramen, with its dorsal root ganglion. ${foramenText(d.seg)}</p>`;
     if (info) { html += `<p><b>Test:</b> ${info.test}</p>` + (info.inj ? `<p><b>Injured by:</b> ${info.inj}</p>` : ''); const ms = Object.entries(MUSC).filter(([m, x]) => family(base).has(x.n)).map(([m]) => m); if (ms.length) html += `<p class="small"><b>Supplies:</b> ${ms.slice(0, 16).join(', ')}${ms.length > 16 ? '…' : ''}</p>`; }
     if (d.cn) html += `<p>${CRANIAL[d.cn]?.f || ''}. <b>Test:</b> ${CRANIAL[d.cn]?.test || ''}</p>`;
@@ -410,7 +410,7 @@ function partInfo(p) {
   if (/cerebell/.test(n)) return ['Cerebellum: coordination. Lesions cause ataxia on the SAME side.', TID._cbl, null];
   if (/pons|medulla|midbrain|brainstem|mesencephal/.test(n)) return ['Brainstem: cranial nerve nuclei III to XII and every long tract pass through here.', TID._stem, 'cnbase'];
   if (/ventricle/.test(n)) return ['Ventricular system: CSF made by the choroid plexus flows from the lateral ventricles to the fourth ventricle, then into the subarachnoid space around the brain and cord.', null, null];
-  if (/thalam|caud|putamen|pallid|lentiform|basal/.test(n)) return ['Deep grey matter: the thalamus relays every sensation except smell to the cortex; the basal ganglia shape movement.', TID._deep, null];
+  if (/thalam|caud|putamen|pallid|lentiform|basal/.test(n)) return ['Deep gray matter: the thalamus relays every sensation except smell to the cortex; the basal ganglia shape movement.', TID._deep, null];
   if (p.c === 'gyr' || p.c === 'wm') return ['Cerebral hemisphere (BodyParts3D).', TID._cortex, 'homunculus'];
   if (p.c === 'cn2') return ['Optic nerve, chiasm and tract (CN II).', TID.cn2, 'cn2'];
   return [p.c, null, null];

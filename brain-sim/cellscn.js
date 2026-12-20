@@ -1,13 +1,13 @@
 // Brain close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'stroke-cell', sim: 'brain-sim', lv: 'Cell', title: 'Ischaemic stroke: what happens inside the neurons', zout: 'icp-organ', zin: 'bbb-tissue',
-  kw: /stroke|ischemi|ischaemi|occlusion|mca|aca|pca|basilar|lvo|tpa|alteplase|tenecteplase|thrombectomy|penumbra|clot/i,
+S.push({id: 'stroke-cell', sim: 'brain-sim', lv: 'Cell', title: 'Ischemic stroke: what happens inside the neurons', zout: 'icp-organ', zin: 'bbb-tissue',
+  kw: /stroke|ischemi|ischemi|occlusion|mca|aca|pca|basilar|lvo|tpa|alteplase|tenecteplase|thrombectomy|penumbra|clot/i,
   steps: [
     {t: 'Normal: blood feeds the neurons', d: 'Red cells in the capillary deliver oxygen and glucose. Neurons burn them to make ATP, and about half of that ATP runs the <b>Na⁺/K⁺ pump</b> that keeps each neuron ready to fire. The brain has almost no stored fuel.'},
     {t: 'A clot stops the flow', d: 'An embolus or thrombus blocks the artery. Within seconds oxygen runs out. Below about 20 mL/100 g/min the neurons stop firing (the deficit appears). Below about 10 they start to die: this is the <b>core</b>. The ring around it with flow in between is the <b>penumbra</b>: silent but still alive.'},
-    {t: 'Pumps fail and cells swell', d: 'Without ATP the Na⁺/K⁺ pump stops. Sodium and water rush in and potassium leaks out: the neurons and astrocytes swell (<b>cytotoxic oedema</b>, bright on diffusion MRI within minutes).'},
-    {t: 'Glutamate and calcium: excitotoxicity', d: 'Depolarised neurons dump <b>glutamate</b>. It opens NMDA receptors on neighbours, calcium floods in and switches on enzymes and free radicals that digest the cell from the inside. The core cells break apart (necrosis); the injury spreads into the penumbra over hours.'},
+    {t: 'Pumps fail and cells swell', d: 'Without ATP the Na⁺/K⁺ pump stops. Sodium and water rush in and potassium leaks out: the neurons and astrocytes swell (<b>cytotoxic edema</b>, bright on diffusion MRI within minutes).'},
+    {t: 'Glutamate and calcium: excitotoxicity', d: 'Depolarized neurons dump <b>glutamate</b>. It opens NMDA receptors on neighbors, calcium floods in and switches on enzymes and free radicals that digest the cell from the inside. The core cells break apart (necrosis); the injury spreads into the penumbra over hours.'},
     {t: 'The penumbra is what treatment saves', d: 'About <b>1.9 million neurons</b> are lost each minute of a large vessel stroke. The core cannot be saved, but the penumbra can if flow returns in time. That is why door-to-needle and door-to-groin times matter.'}],
   tx: {on: 'Give tenecteplase / alteplase', d: 'The thrombolytic converts plasminogen in the clot into <b>plasmin</b>, which cuts the fibrin mesh. The clot breaks up, red cells flow again, ATP is remade, the pumps restart and penumbral neurons recover. For a large vessel occlusion, thrombectomy pulls the clot out with a stent retriever or aspiration. The main risk is bleeding into the injured tissue.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1e1620', '#07050a');
@@ -48,13 +48,13 @@ S.push({id: 'stroke-cell', sim: 'brain-sim', lv: 'Cell', title: 'Ischaemic strok
       G.text(870, 525, G.tx > .5 ? 'Flow restored' : 'Minutes without flow: ' + m, {fs: 15, col: G.tx > .5 ? '#7af0a0' : '#ffb03a'}); G.text(870, 556, G.tx > .5 ? 'Penumbra recovering' : '≈' + (m * 1.9).toFixed(0) + ' million neurons lost', {fs: 14}); }
   }});
 S.push({id: 'bbb-tissue', sim: 'brain-sim', lv: 'Tissue', title: 'Blood-brain barrier and the two kinds of brain swelling', zout: 'icp-organ', zin: 'stroke-cell',
-  kw: /edema|oedema|blood.brain|tumou?r|metasta|dexameth|hypertonic|mannitol|swelling|abscess|bbb/i,
+  kw: /edema|edema|blood.brain|tumou?r|metasta|dexameth|hypertonic|mannitol|swelling|abscess|bbb/i,
   steps: [
     {t: 'The barrier', d: 'Brain capillary cells are sealed by <b>tight junctions</b> and wrapped by astrocyte end-feet. Water, O₂ and CO₂ cross easily, glucose has a carrier, but sodium, proteins and most drugs cannot pass freely. Because sodium cannot cross, raising blood sodium pulls water <b>out</b> of the brain.'},
-    {t: 'Cytotoxic oedema', d: 'In ischaemia or trauma the cells themselves swell (pumps fail). The barrier is still intact at first. Water moves from the space between cells into them.'},
-    {t: 'Vasogenic oedema', d: 'Tumours, abscesses, trauma and late infarcts open the tight junctions. Plasma proteins and fluid leak into the white matter (finger-like oedema on CT). Volume rises and so does intracranial pressure.'},
+    {t: 'Cytotoxic edema', d: 'In ischemia or trauma the cells themselves swell (pumps fail). The barrier is still intact at first. Water moves from the space between cells into them.'},
+    {t: 'Vasogenic edema', d: 'Tumors, abscesses, trauma and late infarcts open the tight junctions. Plasma proteins and fluid leak into the white matter (finger-like edema on CT). Volume rises and so does intracranial pressure.'},
     {t: 'Osmotherapy', d: 'Turn on the treatment to see hypertonic saline or mannitol make the blood saltier than the brain. Water is drawn out of the brain wherever the barrier is intact.'}],
-  tx: {on: 'Hypertonic saline / mannitol (+ steroid for tumour)', d: 'Hypertonic saline (e.g. 3% or 23.4%) or mannitol raises plasma osmolality, so water leaves the brain across the intact barrier and ICP falls within minutes. Dexamethasone tightens a leaky barrier around tumours and abscesses (vasogenic oedema) over hours to days; it does not help stroke or trauma oedema.', at: 1},
+  tx: {on: 'Hypertonic saline / mannitol (+ steroid for tumor)', d: 'Hypertonic saline (e.g. 3% or 23.4%) or mannitol raises plasma osmolality, so water leaves the brain across the intact barrier and ICP falls within minutes. Dexamethasone tightens a leaky barrier around tumors and abscesses (vasogenic edema) over hours to days; it does not help stroke or trauma edema.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1a1420', '#060409');
     const cyt = G.on(1) * (1 - G.tx * .7), vas = G.on(2) * (1 - G.tx * .6), osm = G.tx;
     // capillary cross-section centre
@@ -84,11 +84,11 @@ S.push({id: 'bbb-tissue', sim: 'brain-sim', lv: 'Tissue', title: 'Blood-brain ba
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 530, 180, 56); G.text(110, 558, 'ICP ' + icp + ' mmHg', {fs: 20, col: icp > 22 ? '#ff6060' : icp > 15 ? '#ffb03a' : '#5fe08a'});
   }});
 S.push({id: 'icp-organ', sim: 'brain-sim', lv: 'Organ', title: 'Cutaway: a growing bleed, rising pressure and herniation', zin: 'bbb-tissue',
-  kw: /icp|intracranial|hernia|midline|shift|hematoma|haematoma|bleed|hemorrhag|haemorrhag|sdh|edh|ich|sah|evd|ventric|cushing|uncal|subfalcine|mannitol|hypertonic/i,
+  kw: /icp|intracranial|hernia|midline|shift|hematoma|hematoma|bleed|hemorrhag|hemorrhag|sdh|edh|ich|sah|evd|ventric|cushing|uncal|subfalcine|mannitol|hypertonic/i,
   steps: [
     {t: 'Normal coronal cutaway', d: 'The skull is a closed box holding brain (~80%), blood (~10%) and CSF (~10%). Normal ICP is <b>5–15 mmHg</b>. Cerebral perfusion pressure = MAP − ICP, normally above 60.'},
-    {t: 'A haematoma grows', d: 'A bleed adds volume. At first the box compensates (<b>Monro–Kellie</b>): CSF is pushed out of the ventricles into the spinal canal and veins empty. ICP barely changes.'},
-    {t: 'Compensation runs out', d: 'Once CSF and venous blood are used up, each extra millilitre raises ICP steeply. The lateral ventricle on that side is squashed and the midline shifts. Perfusion pressure falls and the brain becomes ischaemic.'},
+    {t: 'A hematoma grows', d: 'A bleed adds volume. At first the box compensates (<b>Monro–Kellie</b>): CSF is pushed out of the ventricles into the spinal canal and veins empty. ICP barely changes.'},
+    {t: 'Compensation runs out', d: 'Once CSF and venous blood are used up, each extra milliliter raises ICP steeply. The lateral ventricle on that side is squashed and the midline shifts. Perfusion pressure falls and the brain becomes ischemic.'},
     {t: 'Herniation', d: 'The cingulate gyrus slides under the falx (<b>subfalcine</b>) and the medial temporal lobe (uncus) is pushed over the tentorium (<b>uncal</b>), pressing on CN III (a blown pupil on that side) and the brainstem. <b>Cushing triad</b>: high blood pressure, slow heart rate, irregular breathing.'}],
   tx: {on: 'Lower the pressure (osmotherapy, EVD, surgery)', d: 'Head up 30°, neck straight, normal CO₂ (brief hyperventilation only as a bridge), hypertonic saline or mannitol, sedation, an EVD to drain CSF, and surgical evacuation or hemicraniectomy remove volume. The midline returns, ventricles reopen and perfusion pressure recovers.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#141018', '#050407');
@@ -115,7 +115,7 @@ S.push({id: 'icp-organ', sim: 'brain-sim', lv: 'Organ', title: 'Cutaway: a growi
     // haematoma (patient right = image left, crescent)
     const hr = hv * 75 + late * 40;
     if (hr > 2) { ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, 278, 238, 0, 0, G.TAU); ctx.clip(); ctx.fillStyle = '#5a0a12'; ctx.beginPath(); ctx.ellipse(cx - 240, cy - 20, hr, 170, 0, 0, G.TAU); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.ellipse(cx - 240, cy - 40, hr * .6, 120, 0, 0, G.TAU); ctx.fill(); ctx.restore(); G.label(cx - 220, cy - 20, 'Haematoma', 70, 110, {fs: 13}); }
+      ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.ellipse(cx - 240, cy - 40, hr * .6, 120, 0, 0, G.TAU); ctx.fill(); ctx.restore(); G.label(cx - 220, cy - 20, 'Hematoma', 70, 110, {fs: 13}); }
     // brainstem + tentorium
     ctx.fillStyle = '#d090a8'; ctx.beginPath(); ctx.roundRect(cx - 32 + hern * 12, cy + 150, 64, 120, 20); ctx.fill();
     ctx.strokeStyle = '#f0e8d8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - 200, cy + 140); ctx.lineTo(cx - 40, cy + 150); ctx.moveTo(cx + 40, cy + 150); ctx.lineTo(cx + 200, cy + 140); ctx.stroke();

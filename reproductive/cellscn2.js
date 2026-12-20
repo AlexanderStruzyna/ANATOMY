@@ -12,12 +12,12 @@ function uterus(G, cx, cy, s, o = {}) {
 }
 
 S.push({id: 'ectopic', sim: SIM, lv: 'Organ', title: 'Ectopic pregnancy: implanting in the tube, then rupture', zin: 'fert',
-  kw: /ectopic|tubal|salping|hcg|beta.?hcg|methotrexate|haemoperitoneum|hemoperitoneum|positive pregnancy test|pelvic pain|shoulder tip|ruptur/i,
+  kw: /ectopic|tubal|salping|hcg|beta.?hcg|methotrexate|hemoperitoneum|hemoperitoneum|positive pregnancy test|pelvic pain|shoulder tip|ruptur/i,
   steps: [
-    {t: 'The normal journey', d: 'The egg is fertilised in the <b>ampulla</b> of the fallopian tube. Cilia and muscle waves carry the embryo to the uterus over 4–5 days, where it implants in the thick lining.'},
-    {t: 'Stuck in the tube', d: 'If the tube is scarred (previous chlamydia or gonorrhoea, PID, surgery, endometriosis, an IUD in place, IVF, smoking), the embryo implants in the tube wall instead: about 1–2% of pregnancies. hCG rises, but slower than expected; ultrasound shows an empty uterus.'},
+    {t: 'The normal journey', d: 'The egg is fertilized in the <b>ampulla</b> of the fallopian tube. Cilia and muscle waves carry the embryo to the uterus over 4–5 days, where it implants in the thick lining.'},
+    {t: 'Stuck in the tube', d: 'If the tube is scarred (previous chlamydia or gonorrhea, PID, surgery, endometriosis, an IUD in place, IVF, smoking), the embryo implants in the tube wall instead: about 1–2% of pregnancies. hCG rises, but slower than expected; ultrasound shows an empty uterus.'},
     {t: 'The tube stretches and bleeds', d: 'The tube cannot expand. Trophoblast invades its wall and vessels: one-sided pelvic pain and spotting at 6–8 weeks after a missed period.'},
-    {t: 'Rupture', d: 'The tube bursts. Blood fills the pelvis (<b>haemoperitoneum</b>): sudden severe pain, shoulder-tip pain from blood under the diaphragm, fainting, tachycardia then hypotension. Free fluid on FAST scan. A positive pregnancy test with shock is ruptured ectopic until proven otherwise.'}],
+    {t: 'Rupture', d: 'The tube bursts. Blood fills the pelvis (<b>hemoperitoneum</b>): sudden severe pain, shoulder-tip pain from blood under the diaphragm, fainting, tachycardia then hypotension. Free fluid on FAST scan. A positive pregnancy test with shock is ruptured ectopic until proven otherwise.'}],
   tx: {on: 'Methotrexate or surgery', d: 'Stable, unruptured, hCG below about 5000 and no heartbeat: <b>methotrexate</b> (stops the trophoblast dividing) with serial hCG. Ruptured or unstable: resuscitate, activate massive transfusion if needed, and emergency <b>laparoscopy</b> (salpingectomy). Give anti-D if Rh-negative.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const stuck = G.on(1), str = G.on(2), rup = G.on(3), tx = G.tx;
@@ -39,7 +39,7 @@ S.push({id: 'ectopic', sim: SIM, lv: 'Organ', title: 'Ectopic pregnancy: implant
     const bl = rup * (1 - tx * .7);
     if (bl > .05) { G.flow(20, 3, (u, i) => [ep[0] + (hash(i) - .5) * 80 * u, ep[1] + u * 260], .5, (x, y, i) => G.rbc(x, y, 7, i, '#c01828', bl));
       ctx.fillStyle = G.rgba('#8a0c18', .8 * bl); ctx.beginPath(); ctx.ellipse(500, 560, 330 * bl, 40 * bl, 0, 0, G.TAU); ctx.fill();
-      G.label(700, 555, 'Blood in the pelvis (haemoperitoneum)', 790, 480, {fs: 13, col: '#ff9090', a: bl}); }
+      G.label(700, 555, 'Blood in the pelvis (hemoperitoneum)', 790, 480, {fs: 13, col: '#ff9090', a: bl}); }
     if (tx > .05) G.label(ep[0], ep[1], 'Laparoscopic salpingectomy', 760, 140, {fs: 13, col: '#9ff0b0', a: tx});
     const hr = Math.round(82 + rup * 48 * (1 - tx * .6)), sbp = Math.round(118 - rup * 40 * (1 - tx * .7));
     G.readout(20, 20, 260, [['hCG ' + (stuck > .3 ? '1800 (slow rise)' : '0'), stuck > .3 ? '#ffb03a' : '#9fb3c2'], ['HR ' + hr + '  BP ' + sbp, sbp < 95 ? '#ff6060' : '#5fe08a']], 15);
@@ -51,7 +51,7 @@ S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shall
     {t: 'Normal placenta', d: 'In early pregnancy, trophoblast cells invade the mother\'s <b>spiral arteries</b> and strip their muscle, turning narrow arteries into wide, floppy, low-resistance channels that flood the placenta with blood.'},
     {t: 'Shallow invasion', d: 'In pre-eclampsia this remodelling is <b>incomplete</b>. The spiral arteries stay narrow and muscular. The placenta is under-perfused and stressed.'},
     {t: 'The placenta sends out signals', d: 'The stressed placenta releases <b>sFlt-1</b>, which mops up VEGF and PlGF that endothelium needs. Endothelium throughout the mother\'s body is damaged.'},
-    {t: 'Whole-body disease (after 20 weeks)', d: 'Vessels constrict and leak: <b>hypertension</b> ≥ 140/90, protein in urine, swelling, kidney injury; headache, visual changes and <b>eclamptic seizures</b>; liver swelling (epigastric pain); HELLP (haemolysis, raised liver enzymes, low platelets); pulmonary oedema; fetal growth restriction.'}],
+    {t: 'Whole-body disease (after 20 weeks)', d: 'Vessels constrict and leak: <b>hypertension</b> ≥ 140/90, protein in urine, swelling, kidney injury; headache, visual changes and <b>eclamptic seizures</b>; liver swelling (epigastric pain); HELLP (hemolysis, raised liver enzymes, low platelets); pulmonary edema; fetal growth restriction.'}],
   tx: {on: 'Magnesium, BP control, delivery', d: 'Only <b>delivery of the placenta</b> cures it (timing depends on severity and gestation; often at 37 weeks, earlier if severe). Treat severe BP (≥ 160/110) within 30–60 min with IV labetalol, hydralazine or oral nifedipine. <b>Magnesium sulfate</b> prevents and treats seizures (watch reflexes, breathing and urine output; calcium gluconate reverses toxicity). Low-dose aspirin from 12 weeks prevents it in high-risk women.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const shal = G.on(1), sig = G.on(2), sys = G.on(3), tx = G.tx;
@@ -82,13 +82,13 @@ S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shall
     G.readout(760, 230, 225, [['BP ' + sbp + '/' + Math.round(sbp * .66), sbp >= 160 ? '#ff6060' : sbp >= 140 ? '#ffb03a' : '#5fe08a'], ['Urine protein ' + (sys > .3 ? '3+' : 'neg'), sys > .3 ? '#ffb03a' : '#5fe08a'], ['Platelets ' + plt, plt < 100 ? '#ff6060' : '#5fe08a']], 14);
   }});
 
-S.push({id: 'pph', sim: SIM, lv: 'Organ', title: 'Postpartum haemorrhage: the uterus that will not contract', zout: 'oxytocin',
-  kw: /postpartum|pph|haemorrhage|hemorrhage|atony|uterine atony|oxytocin|carboprost|misoprostol|ergometrine|methylergonovine|txa|tranexamic|bakri|fundal massage|retained placenta|4 t/i,
+S.push({id: 'pph', sim: SIM, lv: 'Organ', title: 'Postpartum hemorrhage: the uterus that will not contract', zout: 'oxytocin',
+  kw: /postpartum|pph|hemorrhage|hemorrhage|atony|uterine atony|oxytocin|carboprost|misoprostol|methylergonovine|methylergonovine|txa|tranexamic|bakri|fundal massage|retained placenta|4 t/i,
   steps: [
-    {t: 'The placental bed after delivery', d: 'At term, about <b>700 mL a minute</b> flows to the uterus. After the placenta separates, the open arteries in its bed are only closed by the uterine muscle fibres clamping down around them: the <b>"living ligatures"</b>.'},
-    {t: 'Atony: the muscle stays floppy', d: 'Uterine <b>atony</b> causes most PPH (Tone). Risks: a long or very fast labour, an overstretched uterus (twins, polyhydramnios, big baby), infection, magnesium. The fundus feels soft and high, and blood pours from the open vessels.'},
+    {t: 'The placental bed after delivery', d: 'At term, about <b>700 mL a minute</b> flows to the uterus. After the placenta separates, the open arteries in its bed are only closed by the uterine muscle fibers clamping down around them: the <b>"living ligatures"</b>.'},
+    {t: 'Atony: the muscle stays floppy', d: 'Uterine <b>atony</b> causes most PPH (Tone). Risks: a long or very fast labor, an overstretched uterus (twins, polyhydramnios, big baby), infection, magnesium. The fundus feels soft and high, and blood pours from the open vessels.'},
     {t: 'The four Ts and shock', d: '<b>Tone</b> (atony), <b>Trauma</b> (tears, uterine rupture), <b>Tissue</b> (retained placenta) and <b>Thrombin</b> (clotting problems, which worsen as blood is lost and fibrinogen falls). PPH is ≥ 1000 mL. Young women compensate well: tachycardia first, hypotension late.'}],
-  tx: {on: 'Massage, oxytocin, TXA', d: 'Call for help. <b>Bimanual or fundal massage</b>, <b>oxytocin</b> (infusion), then ergometrine/methylergonovine (not in hypertension), carboprost (not in asthma) or misoprostol. <b>Tranexamic acid 1 g IV</b> within 3 hours. Empty the bladder, check for tears and retained tissue, replace fibrinogen early, activate massive transfusion. Then a balloon tamponade, compression sutures, embolisation or hysterectomy.', at: 1},
+  tx: {on: 'Massage, oxytocin, TXA', d: 'Call for help. <b>Bimanual or fundal massage</b>, <b>oxytocin</b> (infusion), then methylergonovine/methylergonovine (not in hypertension), carboprost (not in asthma) or misoprostol. <b>Tranexamic acid 1 g IV</b> within 3 hours. Empty the bladder, check for tears and retained tissue, replace fibrinogen early, activate massive transfusion. Then a balloon tamponade, compression sutures, embolization or hysterectomy.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const aton = G.on(1), shock = G.on(2), tx = G.tx;
     const floppy = aton * (1 - tx * .85);
@@ -103,7 +103,7 @@ S.push({id: 'pph', sim: SIM, lv: 'Organ', title: 'Postpartum haemorrhage: the ut
     for (let k = 0; k < 9; k++) { const a = k / 9 * G.TAU + .2, r = 60 + floppy * 25; ctx.save(); ctx.translate(790 + Math.cos(a) * r, 210 + Math.sin(a) * r); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = G.mix('#c04050', '#e0a0a8', floppy); ctx.beginPath(); ctx.ellipse(0, 0, 50 - floppy * 10, 9 - floppy * 3, 0, 0, G.TAU); ctx.fill(); ctx.restore(); }
     ctx.fillStyle = '#c43a40'; ctx.beginPath(); ctx.arc(790, 210, vr + 5, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#6a0c14'; ctx.beginPath(); ctx.arc(790, 210, vr, 0, G.TAU); ctx.fill();
     if (floppy > .1) G.flow(Math.round(12 * floppy), 6, (u, i) => [790 + Math.cos(i) * u * 140, 210 + Math.sin(i) * u * 120], .6, (x, y, i) => G.rbc(x, y, 6, i, '#d0202c', floppy));
-    G.text(790, 335, floppy > .3 ? 'Relaxed fibres: artery wide open' : 'Muscle fibres clamp the artery shut', {fs: 13, col: floppy > .3 ? '#ff9090' : '#9ff0b0'});
+    G.text(790, 335, floppy > .3 ? 'Relaxed fibers: artery wide open' : 'Muscle fibers clamp the artery shut', {fs: 13, col: floppy > .3 ? '#ff9090' : '#9ff0b0'});
     if (tx > .05) { for (let k = 0; k < 2; k++) { ctx.save(); ctx.globalAlpha = tx * (.6 + .4 * G.pulse(1, k)); ctx.fillStyle = '#e0c8b0'; ctx.beginPath(); ctx.ellipse(330 + (k ? 120 : -120) * (1 - .1 * G.pulse(1)), 210, 34, 60, 0, 0, G.TAU); ctx.fill(); ctx.restore(); } G.label(210, 210, 'Fundal massage', 120, 420, {fs: 13, col: '#9ff0b0', a: tx}); G.swarm(6, 9, 620, 380, 340, 60, (x, y, i) => G.ion(x, y, i % 2 ? 'Oxy' : 'TXA', '#5fe08a', 13, tx)); }
     const loss = Math.round(300 + aton * 900 + shock * 900 - tx * 400 * aton), hr = Math.round(84 + aton * 20 + shock * 40 - tx * 30), sbp = Math.round(118 - shock * 42 + tx * 20 * shock);
     G.readout(610, 430, 370, [['Blood loss ' + loss + ' mL', loss >= 1000 ? '#ff6060' : '#5fe08a'], ['HR ' + hr + '  BP ' + sbp + '   Fibrinogen ' + (3.8 - shock * 2.2 + tx * .6 * shock).toFixed(1), hr > 110 ? '#ff6060' : '#5fe08a']], 15);
@@ -115,7 +115,7 @@ S.push({id: 'previa', sim: SIM, lv: 'Organ', title: 'Bleeding in late pregnancy:
     {t: 'Normal: placenta high in the uterus', d: 'The placenta usually attaches to the upper part of the uterus, well away from the cervix.'},
     {t: 'Placenta previa: painless bright bleeding', d: 'The placenta covers or lies near the <b>internal os</b>. As the lower segment stretches and the cervix starts to change, the placenta tears from its bed: <b>painless</b> bright red bleeding, a soft non-tender uterus, often a baby lying high or sideways. <b>Never</b> do a digital vaginal exam before ultrasound has excluded previa.'},
     {t: 'Abruption: painful, hidden bleeding', d: 'A normally placed placenta <b>separates early</b>, usually after hypertension, trauma, cocaine or smoking. Blood collects behind it (concealed). <b>Painful</b>, tender, hard "woody" uterus, contractions, fetal distress; the visible blood under-estimates the loss, and DIC is common.'}],
-  tx: {on: 'Stabilise and deliver', d: 'Both: two large IVs, crossmatch, Kleihauer and anti-D if Rh-negative, continuous fetal monitoring, steroids if preterm. Previa: delivery by <b>caesarean</b> (planned around 36–37 weeks, urgently if bleeding heavily). Abruption: delivery, vaginal if feasible and the mother is stable, otherwise caesarean; watch for DIC and PPH.', at: 1},
+  tx: {on: 'Stabilize and deliver', d: 'Both: two large IVs, crossmatch, Kleihauer and anti-D if Rh-negative, continuous fetal monitoring, steroids if preterm. Previa: delivery by <b>cesarean</b> (planned around 36–37 weeks, urgently if bleeding heavily). Abruption: delivery, vaginal if feasible and the mother is stable, otherwise cesarean; watch for DIC and PPH.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const pv = G.only(1), ab = G.on(2), tx = G.tx;
     const draw1 = (cx, title, mode, a) => {
@@ -151,7 +151,7 @@ S.push({id: 'testis', sim: SIM, lv: 'Cell', title: 'Making sperm and testosteron
     {t: 'Seminiferous tubule', d: 'Each testis holds about 250 m of coiled <b>seminiferous tubules</b>. Tall <b>Sertoli cells</b> line them, nursing developing sperm and forming the blood–testis barrier. Between the tubules sit <b>Leydig cells</b>.'},
     {t: 'LH → Leydig → testosterone', d: 'The pituitary releases <b>LH</b>, which makes Leydig cells produce <b>testosterone</b>. Testosterone inside the testis is about 100× the blood level, which is what sperm production needs.'},
     {t: 'FSH → Sertoli → sperm', d: '<b>FSH</b> and that high local testosterone drive the Sertoli cells. Spermatogonia at the edge divide and mature inward over about <b>74 days</b>: spermatocytes, spermatids, then sperm released into the lumen. Sertoli cells make <b>inhibin</b>, which turns FSH down.'},
-    {t: 'Feedback', d: 'Testosterone (and its conversion to oestradiol) feeds back to the hypothalamus and pituitary to lower GnRH, LH and FSH.'}],
+    {t: 'Feedback', d: 'Testosterone (and its conversion to estradiol) feeds back to the hypothalamus and pituitary to lower GnRH, LH and FSH.'}],
   tx: {on: 'Testosterone or anabolic steroids', d: 'Taking testosterone from outside switches <b>off</b> LH and FSH by feedback. Leydig cells go quiet, testicular testosterone collapses, sperm production stops and the testes shrink: a common cause of male infertility. Recovery after stopping can take months to years; hCG or clomiphene can restart it.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#141218', '#050406');
     const lh = G.on(1), fsh = G.on(2), fb = G.on(3), tx = G.tx;
@@ -189,7 +189,7 @@ S.push({id: 'torsion', sim: SIM, lv: 'Organ', title: 'Testicular torsion: a six-
     {t: 'Normal anatomy', d: 'The testis hangs on the <b>spermatic cord</b>, which carries the testicular artery, the pampiniform venous plexus, the vas deferens and nerves. The tunica vaginalis normally anchors the back of the testis.'},
     {t: 'Bell-clapper and the twist', d: 'If the tunica attaches high (<b>bell-clapper deformity</b>, often both sides), the testis can rotate on the cord, often during sleep or exercise: sudden severe one-sided pain, nausea and vomiting, a high-riding horizontal testis, absent <b>cremasteric reflex</b>.'},
     {t: 'Veins first, then the artery', d: 'The thin-walled <b>veins</b> are squeezed first: the testis swells and becomes congested, which raises pressure further until the <b>artery</b> closes. Salvage is over 90% within <b>6 hours</b>, falling to about 10% after 24 hours.'}],
-  tx: {on: 'Detorsion and fixation', d: 'Do not wait for imaging if the story is clear: <b>urgent surgical exploration</b>, untwist, check colour and bleeding, fix both testes (<b>orchidopexy</b>, because the other side has the same anatomy), or remove a dead testis. Manual detorsion ("open the book", rotating outward) can buy time on the way to theatre.', at: 1},
+  tx: {on: 'Detorsion and fixation', d: 'Do not wait for imaging if the story is clear: <b>urgent surgical exploration</b>, untwist, check color and bleeding, fix both testes (<b>orchidopexy</b>, because the other side has the same anatomy), or remove a dead testis. Manual detorsion ("open the book", rotating outward) can buy time on the way to the OR.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#141218', '#050406');
     const tw = G.on(1), isch = G.on(2), tx = G.tx;
     const twist = tw * (1 - tx);
@@ -215,7 +215,7 @@ S.push({id: 'torsion', sim: SIM, lv: 'Organ', title: 'Testicular torsion: a six-
     // timer
     const hrs = Math.round(tw * 2 + isch * 3); const sal = hrs <= 6 ? 90 : 50;
     G.readout(760, 330, 225, [['Time since pain ' + (tw > .1 ? hrs + ' h' : '–'), hrs >= 6 ? '#ff6060' : '#ffb03a'], ['Salvage ' + (tx > .5 ? (hrs <= 6 ? '> 90%' : '~50%') : tw > .1 ? 'falling' : '–'), tx > .5 ? '#5fe08a' : '#9fb3c2'], ['Cremasteric reflex ' + (tw > .3 && tx < .5 ? 'absent' : 'present'), tw > .3 && tx < .5 ? '#ff9090' : '#9fb3c2']], 14);
-    if (tx > .05) G.label(cx, 230, 'Untwisted: colour returns', 700, 220, {fs: 14, col: '#9ff0b0', a: tx});
+    if (tx > .05) G.label(cx, 230, 'Untwisted: color returns', 700, 220, {fs: 14, col: '#9ff0b0', a: tx});
   }});
 
 S.push({id: 'erection', sim: SIM, lv: 'Tissue', title: 'Erection, PDE5 inhibitors and why nitrates are dangerous with them', zin: 'testis',
@@ -224,7 +224,7 @@ S.push({id: 'erection', sim: SIM, lv: 'Tissue', title: 'Erection, PDE5 inhibitor
     {t: 'Flaccid', d: 'Smooth muscle in the arteries and the spongy spaces of the <b>corpora cavernosa</b> is contracted. Little blood enters.'},
     {t: 'Nitric oxide → cGMP', d: 'Sexual stimulation makes nerves and endothelium release <b>nitric oxide</b>. NO activates guanylate cyclase in smooth muscle; <b>cGMP</b> rises, calcium falls and the muscle relaxes. Arteries open and the spaces fill with blood.'},
     {t: 'Veins are squeezed shut', d: 'The swollen spaces press the draining veins against the tough <b>tunica albuginea</b>, trapping blood: a rigid erection (veno-occlusion). <b>PDE5</b> breaks cGMP down and ends it. Diabetes, vascular disease, smoking, nerve damage after prostate surgery and drugs (beta-blockers, SSRIs) interfere with this chain.'}],
-  tx: {on: 'Sildenafil / tadalafil', d: '<b>PDE5 inhibitors</b> stop cGMP being broken down, so a normal NO signal lasts longer and is stronger (they do nothing without stimulation). The danger: <b>nitrates</b> (GTN, isosorbide) flood the same NO–cGMP pathway in blood vessels everywhere. Together they can drop blood pressure catastrophically. No nitrates within 24 h of sildenafil or 48 h of tadalafil. An erection over 4 hours (priapism) is an emergency.', at: 1},
+  tx: {on: 'Sildenafil / tadalafil', d: '<b>PDE5 inhibitors</b> stop cGMP being broken down, so a normal NO signal lasts longer and is stronger (they do nothing without stimulation). The danger: <b>nitrates</b> (nitroglycerin, isosorbide) flood the same NO–cGMP pathway in blood vessels everywhere. Together they can drop blood pressure catastrophically. No nitrates within 24 h of sildenafil or 48 h of tadalafil. An erection over 4 hours (priapism) is an emergency.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#141218', '#050406');
     const no = G.on(1), occ = G.on(2), tx = G.tx;
     const fill = Math.min(1, no * .7 + occ * .3 + tx * .2 * no);
@@ -256,8 +256,8 @@ S.push({id: 'pcos', sim: SIM, lv: 'Organ', title: 'Polycystic ovary syndrome: in
   steps: [
     {t: 'A normal cycle', d: 'Each month FSH recruits several follicles; one becomes dominant, grows to about 20 mm and ovulates after the LH surge.'},
     {t: 'High LH and insulin drive androgens', d: 'In PCOS the pituitary pulses <b>LH</b> fast (high LH:FSH ratio). LH drives <b>theca cells</b> to make androgens. <b>Insulin resistance</b> (high insulin) boosts theca androgen production and lowers SHBG, so more free testosterone: acne, <b>hirsutism</b>, scalp hair thinning.'},
-    {t: 'Follicles stall', d: 'Too little FSH effect and too much androgen means many follicles start but none becomes dominant: a ring of 2–9 mm follicles ("string of pearls"), <b>no ovulation</b>, irregular or absent periods, subfertility. Unopposed oestrogen thickens the endometrium (risk of hyperplasia). Diagnosis needs 2 of 3 (Rotterdam): irregular ovulation, androgen excess, polycystic ovaries.'}],
-  tx: {on: 'Weight loss, metformin, letrozole', d: 'Lifestyle and 5–10% weight loss restore ovulation in many. <b>Combined pill</b> regulates bleeding, protects the endometrium and lowers androgens; spironolactone for hirsutism. <b>Letrozole</b> induces ovulation for pregnancy; <b>metformin</b> helps insulin resistance. Screen for diabetes, lipids and sleep apnoea.', at: 1},
+    {t: 'Follicles stall', d: 'Too little FSH effect and too much androgen means many follicles start but none becomes dominant: a ring of 2–9 mm follicles ("string of pearls"), <b>no ovulation</b>, irregular or absent periods, subfertility. Unopposed estrogen thickens the endometrium (risk of hyperplasia). Diagnosis needs 2 of 3 (Rotterdam): irregular ovulation, androgen excess, polycystic ovaries.'}],
+  tx: {on: 'Weight loss, metformin, letrozole', d: 'Lifestyle and 5–10% weight loss restore ovulation in many. <b>Combined pill</b> regulates bleeding, protects the endometrium and lowers androgens; spironolactone for hirsutism. <b>Letrozole</b> induces ovulation for pregnancy; <b>metformin</b> helps insulin resistance. Screen for diabetes, lipids and sleep apnea.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const drv = G.on(1), stall = G.on(2), tx = G.tx;
     const fix = 1 - tx * .7;

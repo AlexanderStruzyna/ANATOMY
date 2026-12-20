@@ -22,7 +22,7 @@ export const CELLS = {
       {id:'OCT2', n:'OCT2 (creatinine, metformin, cisplatin in)', s:'b', y:0.82, f:[['Cr', '#e0e0e0', -1]]},
       {id:'para', n:'Paracellular: Cl⁻, water, Ca²⁺ (late PCT)', s:'p', y:0, f:[['Cl⁻', CL, 1], ['H₂O', H2O, 1]]}],
     horm:[['angII', 'Angiotensin II (NHE3 up)'], ['pth', 'PTH (NaPi out: phosphaturia)']], drugs:['acetaz', 'sglt2', 'mannitol', 'probenecid', 'trimeth', 'amino', 'vanco', 'cisplatin', 'tenofovir', 'metformin'],
-    dz:['Fanconi syndrome (type 2 RTA): myeloma light chains, tenofovir, ifosfamide, Wilson disease, cystinosis', 'Ischaemic ATN hits the S3 segment hardest (high O₂ use, poor supply)', 'Hypophosphataemia with refeeding, raised PTH or FGF23']},
+    dz:['Fanconi syndrome (type 2 RTA): myeloma light chains, tenofovir, ifosfamide, Wilson disease, cystinosis', 'Ischemic ATN hits the S3 segment hardest (high O₂ use, poor supply)', 'Hypophosphatemia with refeeding, raised PTH or FGF23']},
   tdl:{n:'Thin descending limb cell', where:'Thin descending limb of the loop of Henle',
     sum:'Flat cells full of aquaporin-1. Water leaves into the salty medulla but salt barely moves, so the fluid gets more and more concentrated on the way down (up to about 1200 mOsm/kg at the hairpin).',
     T:[{id:'AQP1', n:'Aquaporin-1 (water out)', s:'a', y:0.3, f:[['H₂O', H2O, 1]], w:2},
@@ -43,7 +43,7 @@ export const CELLS = {
       {id:'CaSR', n:'Calcium-sensing receptor (high Ca²⁺ turns the cell down)', s:'b', y:0.7, f:[], recep:true},
       {id:'para', n:'Ca²⁺ and Mg²⁺ between cells (driven by the lumen-positive voltage)', s:'p', y:0, f:[['Ca²⁺', CA, 1], ['Mg²⁺', MG, 1]], needs:'ROMK'}],
     horm:[['adh', 'ADH (NKCC2 up, builds the gradient)']], drugs:['furosemide', 'ethacrynic', 'cinacalcet'],
-    dz:['Bartter syndrome (like a loop diuretic from birth): low K, metabolic alkalosis, high urine Ca', 'Uromodulin cast nephropathy; myeloma casts form here', 'Hypercalcaemia: CaSR turns NKCC2 down (polyuria)']},
+    dz:['Bartter syndrome (like a loop diuretic from birth): low K, metabolic alkalosis, high urine Ca', 'Uromodulin cast nephropathy; myeloma casts form here', 'Hypercalcemia: CaSR turns NKCC2 down (polyuria)']},
   md:{n:'Macula densa cell', where:'End of the thick ascending limb, touching its own glomerulus',
     sum:'A sensor, not a worker. It tastes the NaCl arriving through NKCC2. High NaCl: it releases adenosine (and ATP) that constricts the afferent arteriole and turns renin down (tubuloglomerular feedback). Low NaCl: COX-2 makes prostaglandin E2 and nitric oxide, which release renin and relax the afferent arteriole.',
     T:[{id:'NKCC2', n:'NKCC2 (senses NaCl)', s:'a', y:0.3, f:[['Na⁺', Y, 1], ['Cl⁻', CL, 1]]},
@@ -60,7 +60,7 @@ export const CELLS = {
       {id:'NCX1', n:'NCX1 (Ca²⁺ out, 3 Na⁺ in) and PMCA', s:'b', y:0.48, f:[['Ca²⁺', CA, 1]], boost:'NCC'},
       {id:'Kir', n:'Kir4.1 K⁺ channel (sets the voltage)', s:'b', y:0.76, f:[['K⁺', K, 1]]}],
     horm:[['pth', 'PTH (TRPV5 up)']], drugs:['thiazide', 'pth'],
-    dz:['Gitelman syndrome (like a thiazide): low K, low Mg, low urine Ca', 'Familial hyperkalaemic hypertension (Gordon, WNK): NCC overactive; thiazides fix it', 'Thiazide hyponatraemia: the diluting site is blocked while ADH still acts']},
+    dz:['Gitelman syndrome (like a thiazide): low K, low Mg, low urine Ca', 'Familial hyperkalemic hypertension (Gordon, WNK): NCC overactive; thiazides fix it', 'Thiazide hyponatremia: the diluting site is blocked while ADH still acts']},
   pc:{n:'Collecting duct principal cell', where:'Connecting tubule and cortical collecting duct',
     sum:'Aldosterone-driven Na⁺ entry through ENaC makes the lumen negative, which pulls K⁺ out through ROMK (and BK channels at high flow). ADH inserts aquaporin-2 so water can follow the gradient.',
     T:[{id:'ENaC', n:'ENaC (Na⁺ in)', s:'a', y:0.16, f:[['Na⁺', Y, 1]], up:'aldo'},
@@ -71,7 +71,7 @@ export const CELLS = {
       {id:'V2', n:'V2 receptor (ADH)', s:'b', y:0.62, f:[], recep:true},
       {id:'AQP3', n:'Aquaporin-3/4 (water out)', s:'b', y:0.84, f:[['H₂O', H2O, 1]], need:'adh'}],
     horm:[['aldo', 'Aldosterone'], ['adh', 'ADH (vasopressin)']], drugs:['amiloride', 'spiro', 'trimeth', 'lithium', 'ddavp'],
-    dz:['Liddle syndrome: ENaC stuck open (low K, high BP, low renin and aldosterone)', 'Hyperaldosteronism: hypertension, low K, alkalosis', 'Addison disease and type 4 RTA: high K, mild acidosis', 'Nephrogenic DI: lithium, hypercalcaemia, hypokalaemia']},
+    dz:['Liddle syndrome: ENaC stuck open (low K, high BP, low renin and aldosterone)', 'Hyperaldosteronism: hypertension, low K, alkalosis', 'Addison disease and type 4 RTA: high K, mild acidosis', 'Nephrogenic DI: lithium, hypercalcemia, hypokalemia']},
   aic:{n:'Alpha-intercalated cell', where:'Collecting duct (acid-secreting)',
     sum:'Secretes H⁺ into the urine with the H⁺-ATPase and H⁺/K⁺-ATPase, buffered by phosphate and ammonia, and returns new HCO₃⁻ to the blood through AE1. This is where the urine pH can drop to about 4.5.',
     T:[{id:'HATP', n:'H⁺-ATPase (H⁺ out; aldosterone up)', s:'a', y:0.22, f:[['H⁺', HP, -1]], up:'aldo', w:1.5},
@@ -95,15 +95,15 @@ export const CELLS = {
       {id:'UTA3', n:'UT-A3 (urea out)', s:'b', y:0.5, f:[['urea', UR, 1]], need:'adh'},
       {id:'AQP3', n:'Aquaporin-3/4', s:'b', y:0.8, f:[['H₂O', H2O, 1]], need:'adh', w:1.5}],
     horm:[['adh', 'ADH (vasopressin)'], ['anp', 'ANP and BNP (Na⁺ out in the urine)']], drugs:['ddavp', 'tolvaptan', 'lithium'],
-    dz:['Central DI: no ADH; responds to desmopressin', 'Nephrogenic DI: no response (lithium, hypercalcaemia, hypokalaemia, obstruction)', 'SIADH: ADH without a stimulus, concentrated urine with low serum Na', 'Sickle cell trait/disease: papillary hypoxia, isosthenuria, papillary necrosis']},
+    dz:['Central DI: no ADH; responds to desmopressin', 'Nephrogenic DI: no response (lithium, hypercalcemia, hypokalemia, obstruction)', 'SIADH: ADH without a stimulus, concentrated urine with low serum Na', 'Sickle cell trait/disease: papillary hypoxia, isosthenuria, papillary necrosis']},
   glom:{n:'Glomerular filtration barrier', where:'Glomerular capillary wall', special:'glom',
     sum:'Three layers: fenestrated endothelium (holds back cells), the glomerular basement membrane (type IV collagen, negatively charged, holds back albumin) and podocyte foot processes with slit diaphragms (nephrin, podocin). Water and small solutes pass freely: about 180 L a day.',
     horm:[], drugs:['acei', 'sglt2', 'steroid'], states:[['nephrotic', 'Podocyte injury (nephrotic)'], ['nephritic', 'Inflamed, broken GBM (nephritic)'], ['lowbp', 'Low renal perfusion']],
-    dz:['Nephrotic: protein over 3.5 g/day, albumin under 30, oedema, high lipids, clots (minimal change, FSGS, membranous, diabetes, amyloid)', 'Nephritic: haematuria with red cell casts, hypertension, AKI (IgA, post-infectious, lupus, ANCA, anti-GBM)', 'Alport syndrome: faulty type IV collagen (haematuria, deafness)']},
+    dz:['Nephrotic: protein over 3.5 g/day, albumin under 30, edema, high lipids, clots (minimal change, FSGS, membranous, diabetes, amyloid)', 'Nephritic: hematuria with red cell casts, hypertension, AKI (IgA, post-infectious, lupus, ANCA, anti-GBM)', 'Alport syndrome: faulty type IV collagen (hematuria, deafness)']},
   jga:{n:'Juxtaglomerular apparatus', where:'Afferent arteriole, JG cells, macula densa', special:'jga',
     sum:'Blood flow into the glomerulus is set by the afferent arteriole (in) against the efferent arteriole (out). Granular JG cells in the afferent wall release renin when pressure falls, when the macula densa senses low NaCl, and with β1 sympathetic drive.',
     horm:[], drugs:['nsaid', 'cni', 'contrast', 'acei', 'aliskiren', 'sglt2', 'furosemide'], states:[['lowbp', 'Low perfusion (shock, heart failure, cirrhosis)']],
-    dz:['Renal artery stenosis: low pressure here, high renin, ACEi can drop GFR', 'Hepatorenal syndrome: intense afferent constriction', 'Juxtaglomerular cell tumour (reninoma): hypertension, low K']},
+    dz:['Renal artery stenosis: low pressure here, high renin, ACEi can drop GFR', 'Hepatorenal syndrome: intense afferent constriction', 'Juxtaglomerular cell tumor (reninoma): hypertension, low K']},
 };
 // ---------------- the panel ----------------
 let host = null, cv = null, ctx = null, cur = null, on = {}, parts = [], raf = 0, last = 0;
@@ -186,7 +186,7 @@ function glom() {
   const rbc = s('nephritic') ? (d('steroid') ? 0.3 : 1) : 0;
   return {pgc, nfp, kf, alb, rbc, gfr: Math.round(125 * nfp / 13 * kf)};
 }
-function glomText() { const g = glom(); return `Glomerular capillary pressure <b>${g.pgc} mmHg</b> − Bowman's space 15 − oncotic 27 → net filtration about <b>${g.nfp} mmHg</b>. GFR about <b>${g.gfr} mL/min</b>. ${g.alb > 0.2 ? 'Albumin is leaking: <b>proteinuria</b> (foamy urine, low albumin, oedema).' : 'Albumin held back.'} ${g.rbc ? 'Red cells squeezing through breaks: <b>haematuria with red cell casts</b>.' : ''}`; }
+function glomText() { const g = glom(); return `Glomerular capillary pressure <b>${g.pgc} mmHg</b> − Bowman's space 15 − oncotic 27 → net filtration about <b>${g.nfp} mmHg</b>. GFR about <b>${g.gfr} mL/min</b>. ${g.alb > 0.2 ? 'Albumin is leaking: <b>proteinuria</b> (foamy urine, low albumin, edema).' : 'Albumin held back.'} ${g.rbc ? 'Red cells squeezing through breaks: <b>hematuria with red cell casts</b>.' : ''}`; }
 function jga() {
   const s = k => on['s:' + k], d = k => on['d:' + k];
   let aff = 1, eff = 1, renin = 1;

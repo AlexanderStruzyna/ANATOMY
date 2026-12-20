@@ -9,7 +9,7 @@ export const WALL = {
   septal:{col:0x58a6ff, css:'#58a6ff', leads:['V1', 'V2'], art:'LAD septal branches'},
   anterior:{col:0xc792ea, css:'#c792ea', leads:['V3', 'V4'], art:'LAD'},
   lateral:{col:0x5cff9d, css:'#5cff9d', leads:['I', 'aVL', 'V5', 'V6'], art:'circumflex and LAD diagonal branches'},
-  avr:{col:0xb0b8c4, css:'#b0b8c4', leads:['aVR'], art:'looks into the cavity from the right shoulder: ST elevation here with diffuse depression suggests left main or three-vessel ischaemia'},
+  avr:{col:0xb0b8c4, css:'#b0b8c4', leads:['aVR'], art:'looks into the cavity from the right shoulder: ST elevation here with diffuse depression suggests left main or three-vessel ischemia'},
 };
 export const WALLOF = {}; for (const [w, o] of Object.entries(WALL)) for (const l of o.leads) WALLOF[l] = w;
 // what each lead sees, in plain words
@@ -94,20 +94,20 @@ const COLS = {p:[1, 0.85, 0.3], pr:[0.6, 0.6, 0.6], q:[0.35, 0.9, 1], st:[1, 0.3
 function phaseOf(r, t) {
   const b = r.b; if (!b) return {k:'q', txt:r.chaos};
   const x = t - b.q, qe = r.wide ? 0.15 : 0.095;
-  if (b.p != null && t >= b.p - 0.005 && t < b.p + 0.11 && t < b.q - 0.005) return {k:'p', txt:'P wave: the atria depolarise from the sinus node, spreading down and to the left, so the arrow points toward lead II.'};
+  if (b.p != null && t >= b.p - 0.005 && t < b.p + 0.11 && t < b.q - 0.005) return {k:'p', txt:'P wave: the atria depolarize from the sinus node, spreading down and to the left, so the arrow points toward lead II.'};
   if (b.p != null && t >= b.p + 0.11 && t < b.q) return {k:'pr', txt:'PR segment: the impulse is held up in the AV node. Almost no vector, so the ECG is flat.'};
   if (x >= 0 && x < qe) {
     if (r.wide) return {k:'q', txt:r.paced ? 'Paced QRS: the impulse starts at the lead tip and spreads slowly muscle to muscle, so the arrow is big and slow and points away from the pacing site.' : 'Wide QRS: activation does not use the fast Purkinje network, so it spreads slowly muscle to muscle away from where it starts.'};
-    if (x < 0.022) return {k:'q', txt:'QRS starts: the septum depolarises from left to right, a small arrow toward V1 (small r in V1, small q in I and V6).'};
-    if (x < 0.058) return {k:'q', txt:'QRS peak: the apex and the thick LV wall depolarise. The big arrow points down and to the left, toward II and V4 to V6: tall R waves there, deep S in V1.'};
-    return {k:'q', txt:'QRS ends: the base of the ventricles depolarises last, a small arrow up and back (small S waves).'};
+    if (x < 0.022) return {k:'q', txt:'QRS starts: the septum depolarizes from left to right, a small arrow toward V1 (small r in V1, small q in I and V6).'};
+    if (x < 0.058) return {k:'q', txt:'QRS peak: the apex and the thick LV wall depolarize. The big arrow points down and to the left, toward II and V4 to V6: tall R waves there, deep S in V1.'};
+    return {k:'q', txt:'QRS ends: the base of the ventricles depolarizes last, a small arrow up and back (small S waves).'};
   }
-  if (x >= qe && x < r.tOn) return {k:'st', txt:r.st ? 'ST segment: normally flat, but an injury current points the arrow toward the injured wall. Leads facing it show ST elevation, opposite leads ST depression.' : 'ST segment: the whole ventricle is depolarised at once, so there is no vector and the line is flat.'};
+  if (x >= qe && x < r.tOn) return {k:'st', txt:r.st ? 'ST segment: normally flat, but an injury current points the arrow toward the injured wall. Leads facing it show ST elevation, opposite leads ST depression.' : 'ST segment: the whole ventricle is depolarized at once, so there is no vector and the line is flat.'};
   if (x >= r.tOn && x < r.tOff) return {k:'t', txt:'T wave: the ventricles recover. Recovery runs from the outside in, so the T arrow points the same way as the QRS and the T waves are upright where the QRS is.'};
   return {k:'d', txt:'Diastole: the heart is electrically quiet while it fills.'};
 }
 function capture(eng, stVec) {
-  const r = eng.rhythm, chaos = r === 'vf' ? 'VF: no organised activation. The arrow swings randomly, so no lead shows a repeating shape.' : r === 'asys' ? 'Asystole: no electrical activity, no vector.' : r === 'pmvt' ? 'Polymorphic VT: the arrow swings in a new direction with every beat, so each lead shows complexes that keep changing shape.' : r === 'tdp' ? 'Torsades: the arrow twists round, so the QRS axis rotates and the complexes grow and shrink.' : null;
+  const r = eng.rhythm, chaos = r === 'vf' ? 'VF: no organized activation. The arrow swings randomly, so no lead shows a repeating shape.' : r === 'asys' ? 'Asystole: no electrical activity, no vector.' : r === 'pmvt' ? 'Polymorphic VT: the arrow swings in a new direction with every beat, so each lead shows complexes that keep changing shape.' : r === 'tdp' ? 'Torsades: the arrow twists round, so the QRS axis rotates and the complexes grow and shrink.' : null;
   let t0, t1, b = null;
   if (chaos) { t1 = eng.t - 0.1; t0 = t1 - (r === 'tdp' || r === 'pmvt' ? 2.4 : 1.2); }
   else {

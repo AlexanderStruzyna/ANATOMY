@@ -6,7 +6,7 @@ S.push({id: 'insulin-dka', sim: 'endocrine', lv: 'Cell', title: 'Insulin at the 
   steps: [
     {t: 'Muscle or fat cell at rest', d: 'Glucose transporter <b>GLUT4</b> sits inside the cell in storage vesicles. Without insulin, muscle and fat take up very little glucose. (Brain and red cells use other transporters and do not need insulin.)'},
     {t: 'Insulin binds its receptor', d: 'Insulin binds the receptor (a tyrosine kinase). The signal (IRS → PI3K → Akt) moves GLUT4 vesicles to the surface. Glucose flows in and is stored as glycogen or burned. Insulin also drives the <b>Na⁺/K⁺ pump</b>, moving potassium into cells.'},
-    {t: 'No insulin: cells starve in plenty', d: 'In type 1 diabetes (or severe stress in type 2) insulin is missing. GLUT4 stays inside, blood glucose climbs, and glucagon, cortisol and adrenaline rise. Glucose spills into urine and drags water with it (osmotic diuresis → dehydration).'},
+    {t: 'No insulin: cells starve in plenty', d: 'In type 1 diabetes (or severe stress in type 2) insulin is missing. GLUT4 stays inside, blood glucose climbs, and glucagon, cortisol and epinephrine rise. Glucose spills into urine and drags water with it (osmotic diuresis → dehydration).'},
     {t: 'Fat breaks down into ketones', d: 'Without insulin, fat cells release fatty acids. The liver turns them into <b>ketone bodies</b> (β-hydroxybutyrate, acetoacetate), which are acids: bicarbonate falls and the anion gap widens. Potassium shifts out of cells, so blood K⁺ may look normal or high even though total body potassium is low.'}],
   tx: {on: 'Fluids + insulin drip (+ potassium)', d: 'Isotonic fluid first restores volume. An insulin infusion (about 0.1 unit/kg/h) brings GLUT4 back, stops lipolysis and ketone production, and closes the gap. Insulin also pushes K⁺ into cells, so blood potassium falls fast: check K⁺ before starting (hold insulin if K⁺ < 3.3) and replace it. Add dextrose when glucose falls to about 250 so insulin can keep clearing ketones.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
@@ -42,10 +42,10 @@ S.push({id: 'beta-cell', sim: 'endocrine', lv: 'Cell', title: 'Pancreatic beta c
   kw: /beta cell|islet|sulfonylurea|glipizide|glyburide|pancrea|insulin secretion|incretin|glp|c-peptide/i,
   steps: [
     {t: 'Islet beta cell', d: 'Beta cells in the islets of Langerhans hold insulin in granules. Insulin and <b>C-peptide</b> are cut from the same proinsulin, so C-peptide shows how much insulin the body is making itself.'},
-    {t: 'Glucose enters and is burned', d: 'Glucose enters through <b>GLUT2</b> and is metabolised; ATP rises.'},
-    {t: 'K-ATP channel closes', d: 'ATP closes the <b>ATP-sensitive K⁺ channel</b>. Potassium can no longer leave, so the cell depolarises.'},
+    {t: 'Glucose enters and is burned', d: 'Glucose enters through <b>GLUT2</b> and is metabolized; ATP rises.'},
+    {t: 'K-ATP channel closes', d: 'ATP closes the <b>ATP-sensitive K⁺ channel</b>. Potassium can no longer leave, so the cell depolarizes.'},
     {t: 'Calcium in, insulin out', d: 'Voltage-gated Ca²⁺ channels open, calcium floods in and the granules fuse with the membrane, releasing insulin (and C-peptide) into the capillary.'}],
-  tx: {on: 'Sulfonylurea (glipizide)', d: 'Sulfonylureas bind the K-ATP channel and close it whatever the glucose level, so insulin is released even when sugar is normal: this is why they cause hypoglycaemia (especially in kidney failure and the elderly). Octreotide reverses sulfonylurea hypoglycaemia by blocking release. GLP-1 agonists boost release only when glucose is high.', at: 0},
+  tx: {on: 'Sulfonylurea (glipizide)', d: 'Sulfonylureas bind the K-ATP channel and close it whatever the glucose level, so insulin is released even when sugar is normal: this is why they cause hypoglycemia (especially in kidney failure and the elderly). Octreotide reverses sulfonylurea hypoglycemia by blocking release. GLP-1 agonists boost release only when glucose is high.', at: 0},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
     const glu = G.on(1) || G.tx, katp = Math.max(G.on(2), G.tx), ca = Math.max(G.on(3), G.tx * .9);
     G.cell(450, 330, 340, 220, {fill: '#e0b8d0', edge: '#905070', nr: .2, nx: -.55, ny: .2, org: 10, seed: 2});
@@ -64,11 +64,11 @@ S.push({id: 'beta-cell', sim: 'endocrine', lv: 'Cell', title: 'Pancreatic beta c
     const v = Math.round(-70 + katp * 40); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 470, 200, 60); G.text(35, 500, 'Membrane ' + v + ' mV', {al: 'left', fs: 16, col: v > -50 ? '#ffb03a' : '#cfdbe4'});
   }});
 S.push({id: 'thyroid', sim: 'endocrine', lv: 'Tissue', title: 'Thyroid follicle: making T4 and T3', zout: 'hpa-organ',
-  kw: /thyroid|t4|t3|tsh|graves|hashimoto|hyperthyr|hypothyr|thyrotox|thyroid storm|myxedema|myxoedema|methimazole|ptu|propylthiouracil|levothyrox|iodine|goiter|goitre/i,
+  kw: /thyroid|t4|t3|tsh|graves|hashimoto|hyperthyr|hypothyr|thyrotox|thyroid storm|myxedema|myxedema|methimazole|ptu|propylthiouracil|levothyrox|iodine|goiter|goiter/i,
   steps: [
     {t: 'Follicles', d: 'The thyroid is built of hollow <b>follicles</b>: a ring of follicular cells around a pool of <b>colloid</b> (stored thyroglobulin). Capillaries wrap each follicle.'},
     {t: 'TSH switches the cells on', d: 'TSH from the pituitary binds receptors on the follicular cells. They grow taller and pull <b>iodide</b> from blood through the sodium-iodide symporter (NIS).'},
-    {t: 'Iodine is built into thyroglobulin', d: 'At the colloid edge, <b>thyroid peroxidase (TPO)</b> oxidises iodide and attaches it to tyrosines on thyroglobulin, then couples them: two iodinated tyrosines make T4, one plus two make T3.'},
+    {t: 'Iodine is built into thyroglobulin', d: 'At the colloid edge, <b>thyroid peroxidase (TPO)</b> oxidizes iodide and attaches it to tyrosines on thyroglobulin, then couples them: two iodinated tyrosines make T4, one plus two make T3.'},
     {t: 'Hormone is released', d: 'Cells swallow colloid, cut T4 and T3 off thyroglobulin and release them into blood (about 90% T4). Tissues convert T4 into the active T3. Rising T4/T3 feed back to switch TSH off. In <b>Graves disease</b>, antibodies stimulate the TSH receptor nonstop.'}],
   tx: {on: 'Methimazole / PTU (+ beta-blocker)', d: 'Methimazole and PTU block TPO so new hormone cannot be made; PTU also blocks T4→T3 conversion in tissues (preferred in thyroid storm and the first trimester). Stored hormone takes weeks to run down, so a beta-blocker (propranolol) controls heart rate and tremor meanwhile. Iodine is given at least an hour after the thionamide in storm. Steroids also slow conversion.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
@@ -92,9 +92,9 @@ S.push({id: 'hpa-organ', sim: 'endocrine', lv: 'Organ', title: 'Cutaway: the str
   kw: /adrenal|cortisol|addison|crisis|hydrocortisone|acth|crh|cushing|hypothalam|pituitar|feedback|steroid|dexameth|stress dose/i,
   steps: [
     {t: 'Hypothalamus → pituitary', d: 'The hypothalamus releases <b>CRH</b> into the portal veins of the pituitary stalk. The anterior pituitary answers with <b>ACTH</b> into the bloodstream. (Same plan for TSH, LH/FSH, GH and prolactin.)'},
-    {t: 'ACTH → adrenal cortex', d: 'ACTH drives the <b>zona fasciculata</b> of the adrenal cortex to make cortisol. Aldosterone (zona glomerulosa) is controlled mainly by renin–angiotensin and potassium instead, and adrenaline comes from the medulla.'},
+    {t: 'ACTH → adrenal cortex', d: 'ACTH drives the <b>zona fasciculata</b> of the adrenal cortex to make cortisol. Aldosterone (zona glomerulosa) is controlled mainly by renin–angiotensin and potassium instead, and epinephrine comes from the medulla.'},
     {t: 'Cortisol acts and feeds back', d: 'Cortisol raises glucose, keeps blood vessels responsive to catecholamines, damps inflammation, and shuts off CRH and ACTH (<b>negative feedback</b>). Daily steroid pills switch the axis off the same way, and the adrenal glands shrink.'},
-    {t: 'Adrenal crisis', d: 'If the glands fail (Addison disease, haemorrhage, sepsis) or steroids stop suddenly, there is no cortisol under stress: vessels stop responding to pressors, glucose falls, sodium falls and potassium rises (if aldosterone is lost too). Refractory shock, vomiting, confusion.'}],
+    {t: 'Adrenal crisis', d: 'If the glands fail (Addison disease, hemorrhage, sepsis) or steroids stop suddenly, there is no cortisol under stress: vessels stop responding to pressors, glucose falls, sodium falls and potassium rises (if aldosterone is lost too). Refractory shock, vomiting, confusion.'}],
   tx: {on: 'Hydrocortisone 100 mg IV', d: 'Give hydrocortisone 100 mg IV straight away (then about 200 mg/day), with saline and dextrose. Do not wait for test results; draw cortisol/ACTH first if it causes no delay. At high doses hydrocortisone also replaces aldosterone. Blood pressure answers within hours. Patients on long-term steroids need stress dosing during illness or surgery.', at: 3},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
     const crisis = G.on(3) * (1 - G.tx), fb = G.on(2);

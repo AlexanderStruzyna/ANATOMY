@@ -113,7 +113,7 @@ add('evd', 'EVD: catheter into the frontal horn, CSF draining to the chamber', [
 
 // 2 ICP bolt
 add('icp', 'ICP bolt: a pressure sensor in the white matter', [
-  {t: 'A twist-drill hole and a bolt', d: 'A small hole is drilled in the right frontal bone and a hollow bolt is screwed into the skull. The fibre-optic sensor is zeroed to air <b>before</b> it goes in.'},
+  {t: 'A twist-drill hole and a bolt', d: 'A small hole is drilled in the right frontal bone and a hollow bolt is screwed into the skull. The fiber-optic sensor is zeroed to air <b>before</b> it goes in.'},
   {t: 'The sensor sits about 2 cm deep', d: 'The probe passes through the dura and cortex into the <b>frontal white matter</b>. Only the tip senses pressure. It cannot drain CSF.'},
   {t: 'It shows the ICP waveform', d: 'Each heartbeat sends a pulse through the brain: <b>P1</b> (percussion, arterial), <b>P2</b> (tidal, reflects brain compliance), <b>P3</b> (dicrotic). Normal: P1 is the tallest.'},
   {t: 'Swelling: P2 rises above P1', d: 'As the brain swells, the same pulse raises pressure more (poor compliance): <b>P2 becomes taller than P1</b> and the mean ICP climbs. Treat over 22 mmHg in severe TBI.'}],
@@ -129,7 +129,7 @@ add('icp', 'ICP bolt: a pressure sensor in the white matter', [
 add('ld', 'Lumbar drain: catheter in the lumbar CSF sac', [
   {t: 'Below the end of the spinal cord', d: 'Side view of the lower spine. The cord ends at <b>L1-L2</b> (conus). Below it the CSF sac holds only the floating nerve roots of the <b>cauda equina</b>, so a needle there does not hit the cord.'},
   {t: 'A Tuohy needle between L3 and L4', d: 'With the patient curled on their side, the needle passes skin, ligaments and the dura into the CSF sac.'},
-  {t: 'A catheter threads upward and CSF drains', d: 'A soft catheter is threaded a few centimetres up the sac and the needle is withdrawn. CSF drips out to a chamber and bag, set by height or by mL per hour.'},
+  {t: 'A catheter threads upward and CSF drains', d: 'A soft catheter is threaded a few centimeters up the sac and the needle is withdrawn. CSF drips out to a chamber and bag, set by height or by mL per hour.'},
   {t: 'Never with mass effect', d: 'Draining from below drops the pressure under the brain. If there is a mass or a blocked ventricle above, the brain is pushed down and the <b>cerebellar tonsils herniate</b> through the foramen magnum, compressing the medulla.'}],
   G => { const {ctx} = G; G.bg('#1c1a24', '#06050a'); const xs = 330;
     // vertebrae L1..S1 (vertical spine, anterior to the left)
@@ -199,7 +199,7 @@ add('omm', 'Ommaya reservoir: giving a drug straight into the ventricle', [
 
 // 6 Subdural drain
 add('sdd', 'Chronic subdural: burr holes, washout and a drain', [
-  {t: 'A chronic subdural haematoma', d: 'Old blood turned to dark "motor oil" fluid collects between the <b>dura and arachnoid</b>, often after a minor fall in an older person on antithrombotics. It slowly compresses the brain and shifts the midline.'},
+  {t: 'A chronic subdural hematoma', d: 'Old blood turned to dark "motor oil" fluid collects between the <b>dura and arachnoid</b>, often after a minor fall in an older person on antithrombotics. It slowly compresses the brain and shifts the midline.'},
   {t: 'Two burr holes and washout', d: 'Two holes are drilled over the collection, the outer membrane opened, and warm saline irrigates the fluid out.'},
   {t: 'A soft drain is left in', d: 'A silicone drain lies in the subdural space for about <b>48 h</b>, draining by gravity to a bag below head level. It halves the chance of the collection coming back.'},
   {t: 'The brain re-expands', d: 'As fluid leaves, the brain slowly re-expands and the midline returns. Fluid in the bag clears from dark brown to yellow.'}],
@@ -224,13 +224,13 @@ add('pbto2', 'Brain oxygen probe: measuring O2 in the white matter', [
     G.label(px - 200, py, 'PbtO2 probe', px - 200, py - 60); G.label(px, py, 'Oxygen-sensing tip', px + 140, py - 60, {a: G.on(1)});
     if (G.on(1) > 0) G.flow(10, 6, u => [px + 120 - u * 110, py + Math.sin(u * 7 + G.t) * 26 * (1 - u)], .35, (x, y) => G.dot(x, y, 3.5, C.o2, 6, G.on(1) * (1 - hy * .7)));
     const val = Math.round(28 - hy * 17); monitor(G, 690, 380, 270, 90, 'PbtO2', val + ' mmHg', val < 15 ? '#ff8a7a' : val < 20 ? '#ffc56b' : '#7fe0a0'); G.bar(690, 490, 270, 16, val / 40, val < 20 ? '#ff8a7a' : '#7fe0a0'); },
-  {on: 'Raise CPP and FiO2', d: 'Raising CPP (fluids, vasopressor), raising FiO2 or PEEP, correcting anaemia and avoiding hyperventilation bring more oxygen: PbtO2 climbs back above 20 mmHg.', at: 2});
+  {on: 'Raise CPP and FiO2', d: 'Raising CPP (fluids, vasopressor), raising FiO2 or PEEP, correcting anemia and avoiding hyperventilation bring more oxygen: PbtO2 climbs back above 20 mmHg.', at: 2});
 
 // 8 Microdialysis
 add('md', 'Microdialysis: sampling the fluid between brain cells', [
   {t: 'A membrane in the tissue', d: 'The catheter tip is a tiny tube of <b>semi-permeable membrane</b>. Fluid is pumped through it very slowly (about 0.3 microlitres a minute).'},
   {t: 'Small molecules cross into the fluid', d: 'Glucose (yellow), lactate (red), pyruvate (blue) and glutamate cross from the space between cells into the fluid, which is collected in a vial and read at the bedside about every hour.'},
-  {t: 'Ischaemia: lactate up, glucose down', d: 'When cells lack oxygen they switch to anaerobic metabolism: glucose falls, lactate rises and the <b>lactate/pyruvate ratio</b> climbs above 25 (above 40 with low glucose is a metabolic crisis).'}],
+  {t: 'Ischemia: lactate up, glucose down', d: 'When cells lack oxygen they switch to anaerobic metabolism: glucose falls, lactate rises and the <b>lactate/pyruvate ratio</b> climbs above 25 (above 40 with low glucose is a metabolic crisis).'}],
   G => { const isc = G.on(2) * (1 - G.tx), {ctx} = G; brainTissue(G, 0, 0, isc * .6);
     const y = 300; ctx.save(); ctx.fillStyle = 'rgba(200,230,255,.18)'; ctx.strokeStyle = '#cfe3ee'; ctx.setLineDash([3, 4]); ctx.lineWidth = 2; ctx.fillRect(250, y - 40, 420, 80); ctx.strokeRect(250, y - 40, 420, 80); ctx.restore();
     line(G, [[0, y - 20], [250, y - 20]], 14, '#3a4250'); line(G, [[0, y + 20], [250, y + 20]], 14, '#3a4250'); G.label(450, y - 40, 'Semi-permeable membrane', 450, y - 100);
@@ -300,8 +300,8 @@ add('tcd', 'Transcranial Doppler: ultrasound speed of blood in the MCA', [
 // 12 NIRS
 add('nirs', 'NIRS: near-infrared light through the forehead', [
   {t: 'Light source and two detectors', d: 'The forehead pad shines near-infrared light (700 to 850 nm), which passes through skin and bone. Two detectors catch light coming back at different distances.'},
-  {t: 'The banana-shaped light paths', d: 'Light reaching the <b>near detector</b> has only travelled through scalp and skull; light at the <b>far detector</b> also went through the outer 1 to 2 cm of cortex. Subtracting one from the other leaves the cortex.'},
-  {t: 'Low delivery: rSO2 falls', d: 'Oxygenated and deoxygenated haemoglobin absorb the wavelengths differently. With hypotension or low cardiac output the cortex gets less oxygen and the <b>rSO2</b> falls; more than a 20% drop from baseline is a warning.'}],
+  {t: 'The banana-shaped light paths', d: 'Light reaching the <b>near detector</b> has only traveled through scalp and skull; light at the <b>far detector</b> also went through the outer 1 to 2 cm of cortex. Subtracting one from the other leaves the cortex.'},
+  {t: 'Low delivery: rSO2 falls', d: 'Oxygenated and deoxygenated hemoglobin absorb the wavelengths differently. With hypotension or low cardiac output the cortex gets less oxygen and the <b>rSO2</b> falls; more than a 20% drop from baseline is a warning.'}],
   G => { const {ctx} = G; G.bg('#1a1e26', '#05070a'); const low = G.on(2) * (1 - G.tx);
     const lay = [['Skin', C.skin, 70], ['Skull', C.bone, 60], ['CSF', C.csf, 30], ['Cortex', G.mix(C.grey, '#9a6a80', low), 130], ['White matter', C.white, 200]]; let y = 170;
     lay.forEach(([n, col, h]) => { ctx.fillStyle = col; ctx.fillRect(0, y, 1000, h); G.text(960, y + h / 2, n, {fs: 13, al: 'right', col: '#20262e'}); y += h; });
@@ -352,9 +352,9 @@ add('dbs', 'Deep brain stimulation: a lead in the subthalamic nucleus', [
 
 // 16 VNS
 add('vns', 'Vagus nerve stimulator: pulses up the left vagus', [
-  {t: 'The left vagus in the neck', d: 'In the carotid sheath the vagus nerve lies between and behind the <b>carotid artery</b> and the <b>internal jugular vein</b>. The left side is used because the right vagus carries more fibres to the heart\'s pacemaker.'},
+  {t: 'The left vagus in the neck', d: 'In the carotid sheath the vagus nerve lies between and behind the <b>carotid artery</b> and the <b>internal jugular vein</b>. The left side is used because the right vagus carries more fibers to the heart\'s pacemaker.'},
   {t: 'Helical electrodes and a chest battery', d: 'Two soft helical coils wrap the nerve; a wire runs under the skin to a generator in the left upper chest.'},
-  {t: 'Pulses travel up to the brainstem', d: 'Regular bursts (for example 30 s on, 5 min off) travel up sensory vagal fibres to the <b>nucleus tractus solitarius</b>, which spreads the effect to the thalamus and cortex and makes seizures less likely. A magnet swipe gives an extra burst at seizure onset.'}],
+  {t: 'Pulses travel up to the brainstem', d: 'Regular bursts (for example 30 s on, 5 min off) travel up sensory vagal fibers to the <b>nucleus tractus solitarius</b>, which spreads the effect to the thalamus and cortex and makes seizures less likely. A magnet swipe gives an extra burst at seizure onset.'}],
   G => { const {ctx} = G; G.bg('#1a1e26', '#05070a');
     vessel(G, [[380, 0], [370, 600]], 26, {wall: '#b5555f', lum: '#8a1a24'}); G.label(370, 120, 'Carotid artery', 230, 60);
     vessel(G, [[560, 0], [580, 600]], 32, {wall: '#4a3a6a', lum: '#4a2a6a'}); G.label(570, 120, 'Internal jugular', 720, 60);
@@ -365,7 +365,7 @@ add('vns', 'Vagus nerve stimulator: pulses up the left vagus', [
 
 // 17 Clip
 add('clip', 'Aneurysm clip: closing the neck from outside', [
-  {t: 'A berry aneurysm at a branch point', d: 'Blood jets into a thin-walled sac at an arterial fork (here the MCA bifurcation). Each pulse stretches it; rupture causes subarachnoid haemorrhage.'},
+  {t: 'A berry aneurysm at a branch point', d: 'Blood jets into a thin-walled sac at an arterial fork (here the MCA bifurcation). Each pulse stretches it; rupture causes subarachnoid hemorrhage.'},
   {t: 'The clip is opened across the neck', d: 'Through a craniotomy the surgeon dissects the neck under the microscope and slides the open clip blades around it, sparing the branches.'},
   {t: 'The blades close: the sac is excluded', d: 'The spring clip closes, flow into the sac stops and it collapses. Indocyanine green angiography checks that the branches stay open.'}],
   G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); const cl = G.on(2);

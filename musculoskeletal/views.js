@@ -10,15 +10,15 @@ const PAT = {
   buckle:'by crumpling of the soft outer bone wall (a buckle or torus fracture, typical in children)', avulsion:'where a tendon or ligament pulls off a small flake of bone',
 };
 const MKW = {
-  effusion:['yellow', 'fluid inside the joint (an effusion)'], blood:['dark red', 'bleeding into the tissues (a haematoma)'], pus:['yellow-green', 'pus from infection (an abscess)'],
-  bursa:['blue', 'an inflamed, fluid-filled bursa'], edema:['pale blue', 'swelling or bone bruising (oedema)'], gas:['white bubbles', 'gas in the tissues'],
+  effusion:['yellow', 'fluid inside the joint (an effusion)'], blood:['dark red', 'bleeding into the tissues (a hematoma)'], pus:['yellow-green', 'pus from infection (an abscess)'],
+  bursa:['blue', 'an inflamed, fluid-filled bursa'], edema:['pale blue', 'swelling or bone bruising (edema)'], gas:['white bubbles', 'gas in the tissues'],
   crystal:['white crystals', 'crystal deposits'], cyst:['green', 'a fluid-filled cyst'], tumor:['purple', 'thickened tissue or a nodule'],
-  ischemia:['blue-purple', 'tissue with too little blood flow (ischaemia or infarction)'], heat:['orange', 'an inflamed, hot, painful area'],
+  ischemia:['blue-purple', 'tissue with too little blood flow (ischemia or infarction)'], heat:['orange', 'an inflamed, hot, painful area'],
 };
 const TXD = {
-  reduce:'Reduction: the bones are guided back into line, usually under sedation or anaesthesia.',
+  reduce:'Reduction: the bones are guided back into line, usually under sedation or anesthesia.',
   plate:'Plate and screws (ORIF): the fracture is opened, lined up, and held with a metal plate on the bone surface.',
-  nail:'Intramedullary nail: a metal rod runs down the hollow centre of the bone and holds it from the inside.',
+  nail:'Intramedullary nail: a metal rod runs down the hollow center of the bone and holds it from the inside.',
   screws:'Screws hold or compress the fragments, or fix a joint in place.',
   kwire:'K-wires: thin pins through the skin hold small fragments and are removed after a few weeks.',
   exfix:'External fixator: pins in the bone attach to a frame outside the skin. Used for open fractures, badly swollen tissue, or damage control.',
@@ -34,7 +34,7 @@ const TXD = {
   rest:'Rest, ice, compression and elevation, then a graded return to activity.',
   drain:'Drainage and washout: surgery removes pus or blood and cleans the area.',
   abx:'Antibiotics treat the infection, usually IV first, then by mouth.',
-  inject:'Injection: a needle places a steroid, local anaesthetic or other medicine right at the problem, often guided by ultrasound.',
+  inject:'Injection: a needle places a steroid, local anesthetic or other medicine right at the problem, often guided by ultrasound.',
   arthroscopy:'Arthroscopy (keyhole surgery): a camera and small instruments go into the joint through two or three small cuts.',
   brace:'Brace or orthosis: supports and protects the joint while still allowing some movement. Hinged braces control how far it bends.',
   traction:'Traction: a pin through the bone and a hanging weight gently pull the limb out to length, easing pain and muscle spasm until surgery.',
@@ -93,7 +93,7 @@ export function describe(s) {
         out.push(`${n}: ${g >= 3 ? 'torn completely (grade 3). Watch the two ends spring apart' : g === 2 ? 'partly torn (grade 2), shown thinning and turning red' : 'stretched (grade 1 sprain), shown turning red'}.`);
       }
     } else if (e.nv) {
-      for (const k of [].concat(e.nv)) { const n = ((NVS[k] && NVS[k].n) || k).replace(/ \(drawn path\)/, ''); const chk = k === 'cord' ? 'Check sensation, strength and reflexes below the level of injury.' : /artery/i.test(n) ? 'Check the pulses, colour and capillary refill beyond the injury.' : 'Check sensation and strength in the area this nerve supplies.'; out.push(`The ${n.toLowerCase()} glows to show it is at risk. ${chk}`); }
+      for (const k of [].concat(e.nv)) { const n = ((NVS[k] && NVS[k].n) || k).replace(/ \(drawn path\)/, ''); const chk = k === 'cord' ? 'Check sensation, strength and reflexes below the level of injury.' : /artery/i.test(n) ? 'Check the pulses, color and capillary refill beyond the injury.' : 'Check sensation and strength in the area this nerve supplies.'; out.push(`The ${n.toLowerCase()} glows to show it is at risk. ${chk}`); }
     } else if (e.tear) {
       out.push(`The ${nice(e.tear)} ${e.partial ? 'partly tears' : 'tears through'}${e.gap ? `, and the ends pull about ${e.gap} cm apart as the muscle recoils` : ''}.`);
     } else if (e.swell) {
@@ -102,7 +102,7 @@ export function describe(s) {
         : `${all ? 'Muscles throughout the body' : 'The ' + list(nm)} swell${e.col ? ' and darken' : ''}, as fluid and pressure build up.`);
     } else if (e.col) {
       const nm = [].concat(e.col); const all = nm[0] === '*';
-      out.push(`${all ? 'All the ' + (nm[1] || 'muscle') + 's' : 'The ' + list(nm)} ${all || nm.length > 1 ? 'are' : 'is'} highlighted in colour to show the tissue that is inflamed, irritated or affected.`);
+      out.push(`${all ? 'All the ' + (nm[1] || 'muscle') + 's' : 'The ' + list(nm)} ${all || nm.length > 1 ? 'are' : 'is'} highlighted in color to show the tissue that is inflamed, irritated or affected.`);
     } else if (e.wedge) {
       out.push(e.burst ? `The ${nice(e.wedge)} bursts: the body collapses and fragments are pushed backward toward the spinal canal.`
         : `The front of the ${nice(e.wedge)} collapses into a wedge shape (about ${Math.round((e.k || 0.4) * 100)} percent height loss), while the back of the bone stays intact.`);
@@ -140,7 +140,7 @@ export function viewsFor(s, side) {
   const latDir = side === 'L' ? 'left' : 'right';
   const def = s.layers || (bony ? 'bone' : 'muscle');
   const v = [];
-  v.push({n:'Injury close-up', layers:def, dir:s.dir || 'front', cap:`The main view, centred on the injured ${regionWord(s)}. ${describe(s)[0] || ''}`});
+  v.push({n:'Injury close-up', layers:def, dir:s.dir || 'front', cap:`The main view, centered on the injured ${regionWord(s)}. ${describe(s)[0] || ''}`});
   if (bony) {
     v.push({n:'Front view (like an AP X-ray)', layers:'bone', dir:'front', cap:'Looking from the front shows sideways shift (outward or inward) and angulation. This is the first of the two X-ray views every fracture needs.'});
     v.push({n:'Side view (like a lateral X-ray)', layers:'bone', dir:latDir, cap:'From the side you see forward or backward shift and tilt that the front view hides. A fracture can look normal on one view, which is why two views are always taken.'});

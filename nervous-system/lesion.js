@@ -38,7 +38,7 @@ export function evaluate(lesions = [], opts = {}) {
         st.rootVis.push({level:lv, side, kind:L.kind || 'comp'});
         if (L.pain !== false) st.painMap.push({level:lv, side});
       }
-      if (L.saddle) { sign('Saddle anaesthesia (S2 to S5)'); }
+      if (L.saddle) { sign('Saddle anesthesia (S2 to S5)'); }
       if (L.bladder) sign(L.bladder);
     }
     else if (L.type === 'cord') cord(L, st, setM, setR, sign, rule);
@@ -74,11 +74,11 @@ export function evaluate(lesions = [], opts = {}) {
       for (const x of ['Proximal leg weakness first: trouble rising from a chair and climbing stairs', 'Reflexes reduced or absent, but they return briefly after 10 s of maximal contraction (post-exercise facilitation)', 'Autonomic: dry mouth, constipation, erectile dysfunction', 'Eye and bulbar muscles mild or spared (unlike myasthenia)']) sign(x); }
     else if (L.type === 'nmj' && L.kind === 'op') {   // organophosphate: cholinergic crisis, then intermediate syndrome
       for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const neck = /sternocleid|longus|trapezius/.test(m); const prox = /deltoid|spinatus|iliacus|psoas|glute|quadriceps|rectus femoris|vastus|biceps brachii/.test(m); if (neck || d.n === 'n_phr') setM(m, s, 2); else if (prox) setM(m, s, 3); }
-      for (const x of ['Muscarinic: pinpoint pupils, salivation, lacrimation, sweating, bronchorrhoea and bronchospasm, bradycardia, vomiting, diarrhoea (the "killer Bs": bradycardia, bronchorrhoea, bronchospasm)', 'Nicotinic: fasciculations, then weakness and paralysis; tachycardia and hypertension can occur', 'Intermediate syndrome 24 to 96 h later: neck flexion, proximal limb and respiratory muscle weakness with cranial nerve palsies', 'Sensation normal']) sign(x); }
+      for (const x of ['Muscarinic: pinpoint pupils, salivation, lacrimation, sweating, bronchorrhea and bronchospasm, bradycardia, vomiting, diarrhea (the "killer Bs": bradycardia, bronchorrhea, bronchospasm)', 'Nicotinic: fasciculations, then weakness and paralysis; tachycardia and hypertension can occur', 'Intermediate syndrome 24 to 96 h later: neck flexion, proximal limb and respiratory muscle weakness with cranial nerve palsies', 'Sensation normal']) sign(x); }
     else if (L.type === 'nmj' && L.kind === 'hpp') {   // hypokalaemic periodic paralysis: muscle membrane, not NMJ
       for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; if (/^(C5|C6|C7|C8|T1|L|S)/.test(d.r[0])) setM(m, s, /iliacus|psoas|glute|quadriceps|rectus femoris|vastus|deltoid|spinatus|biceps brachii|triceps/.test(m) ? 1 : 3); }
       for (const s of ['R', 'L']) for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle']) setR(rk, s, 0);
-      for (const x of ['Flaccid weakness of all four limbs, proximal worse, waking up paralysed after a carbohydrate-rich meal or rest after exercise', 'Reflexes reduced or absent during the attack', 'Face, swallowing and breathing usually spared; sensation normal', 'Serum potassium low during the attack (often 1.5 to 2.5 mmol/L); ECG U waves']) sign(x); }
+      for (const x of ['Flaccid weakness of all four limbs, proximal worse, waking up paralyzed after a carbohydrate-rich meal or rest after exercise', 'Reflexes reduced or absent during the attack', 'Face, swallowing and breathing usually spared; sensation normal', 'Serum potassium low during the attack (often 1.5 to 2.5 mmol/L); ECG U waves']) sign(x); }
     else if (L.type === 'nmj') { for (const m of Object.keys(MUSC)) for (const s of ['R', 'L']) { const d = MUSC[m]; const bulb = /VII|V$/.test(d.r[0]) || d.n === 'n_phr'; const prox = /deltoid|spinatus|iliacus|psoas|glute|biceps brachii|triceps|neck|longus colli|sternocleid|trapezius/.test(m); setM(m, s, bulb ? 3 : prox ? 3 : 4); }
       for (const x of ['Fatigable ptosis and diplopia', 'Bulbar weakness (dysarthria, dysphagia)', 'Neck flexion weakness (a marker of impending respiratory failure)', 'Reflexes and sensation normal']) sign(x); }
     if (L.signs) L.signs.forEach(sign);
@@ -134,7 +134,7 @@ function cord(L, st, setM, setR, sign, rule) {
       if (s === oth && i >= lvl + 2) return {pt:0};
       return null; });
     umnRx([side]); sign('Same side: weakness and loss of vibration/position below the lesion'); sign('Opposite side: pain and temperature lost from 1 to 2 levels below');
-    if (lvl <= ri('T1')) sign('Horner syndrome on the side of the lesion (descending sympathetic fibres)');
+    if (lvl <= ri('T1')) sign('Horner syndrome on the side of the lesion (descending sympathetic fibers)');
   }
   if (syn === 'posterior') { rule((d, c, s) => !isFace(d) && ri(DERM_ROOT(d)) > lvl ? {vp:0, lt:1} : null); sign('Romberg positive: sensory ataxia, worse in the dark'); sign('Power normal'); }
   if (syn === 'syrinx') {
@@ -150,16 +150,16 @@ function cord(L, st, setM, setR, sign, rule) {
   if (syn === 'conus') {
     rule((d) => ['S3', 'S4'].includes(DERM_ROOT(d)) ? {pt:0, lt:0, vp:0} : null);
     for (const s of ['R', 'L']) { setR('ankle', s, 1); setR('anal', s, 0); setR('bc', s, 0); st.plantar[s] = 'down'; }
-    sign('Early, symmetric bladder and bowel failure with saddle anaesthesia'); sign('Leg weakness mild; mixed upper and lower motor neuron signs');
+    sign('Early, symmetric bladder and bowel failure with saddle anesthesia'); sign('Leg weakness mild; mixed upper and lower motor neuron signs');
   }
   // autonomic and breathing consequences of the level
   if (['complete', 'incomplete', 'anterior', 'central'].includes(syn)) {
-    if (lvl <= ri('C4')) sign('Diaphragm weak or paralysed (C3-5): ventilatory failure, needs early intubation');
-    else if (lvl <= ri('T1')) sign('Intercostals paralysed: paradoxical breathing, VC falls; watch for fatigue in the first days');
+    if (lvl <= ri('C4')) sign('Diaphragm weak or paralyzed (C3-5): ventilatory failure, needs early intubation');
+    else if (lvl <= ri('T1')) sign('Intercostals paralyzed: paradoxical breathing, VC falls; watch for fatigue in the first days');
     if (lvl <= ri('T6') && shock) sign('Neurogenic shock: hypotension with bradycardia, warm dry peripheries (loss of sympathetic outflow T1-L2)');
     if (lvl <= ri('T6') && !shock) sign('Risk of autonomic dysreflexia (lesion at or above T6)');
     if (shock) sign('Spinal shock: flaccid, areflexic, absent bulbocavernosus reflex below the lesion');
-    sign('Urinary retention: catheterise'); if (lvl <= ri('L1')) sign('Priapism may occur in complete cervical or thoracic injury');
+    sign('Urinary retention: catheterize'); if (lvl <= ri('L1')) sign('Priapism may occur in complete cervical or thoracic injury');
     for (const s of ['R', 'L']) { setR('anal', s, syn === 'complete' || syn === 'anterior' ? (shock ? 0 : 3) : 2); setR('bc', s, shock ? 0 : 3); }
   }
 }
@@ -226,7 +226,7 @@ function poly(L, st, setM, setR, sign, rule) {
       if (/^(C5|C6|C7|C8|T1|L|S)/.test(r0) && (distal || prox)) for (const s of ['R', 'L']) setM(m, s, sev > 0.6 ? 3 : 4); }
     for (const s of ['R', 'L']) for (const rk of ['biceps', 'brachiorad', 'triceps', 'finger', 'knee', 'ankle']) setR(rk, s, 0);
     rule((d, c, s, dist) => (dist >= 128 && (dist - 128) / 127 > 0.55) || (dist > 0 && dist < 128 && dist / 127 > 0.7) ? {vp:0, lt:1, pt:1} : null);
-    for (const x of ['Symmetric weakness of BOTH proximal and distal muscles, progressing for more than 8 weeks', 'Areflexia everywhere', 'Large-fibre sensory loss: vibration and joint position, sensory ataxia, Romberg positive', 'Nerve conduction: demyelination (slow velocities, conduction block); CSF protein high']) sign(x);
+    for (const x of ['Symmetric weakness of BOTH proximal and distal muscles, progressing for more than 8 weeks', 'Areflexia everywhere', 'Large-fiber sensory loss: vibration and joint position, sensory ataxia, Romberg positive', 'Nerve conduction: demyelination (slow velocities, conduction block); CSF protein high']) sign(x);
   }
   if (kind === 'gbs' || kind === 'mfs') {
     const legs = kind === 'mfs' ? 5 : Math.round(5 - 4.6 * sev), arms = kind === 'mfs' ? 5 : Math.round(5 - 4.6 * clamp((sev - 0.2) / 0.8, 0, 1));
@@ -281,7 +281,7 @@ function cranial(L, st, setM, setR, sign, rule) {
     else { sign('Whole half of the face weak including the forehead (lower motor neuron): Bell palsy pattern'); sign('Cannot close the eye: protect the cornea'); sign('Hyperacusis and loss of taste on the front of the tongue'); }
     st.face[side] = L.umn ? 'umn' : 'lmn';
   }
-  if (n === 5 && L.tn) { sign('Seconds-long electric-shock pains in V2 or V3, triggered by light touch, chewing, talking, brushing teeth or wind'); sign('Examination NORMAL between attacks: sensation, corneal reflex and chewing intact (a deficit suggests a secondary cause such as MS or a tumour)'); st.painMap.push({level:'V' + (L.div || 2), side}); return; }
+  if (n === 5 && L.tn) { sign('Seconds-long electric-shock pains in V2 or V3, triggered by light touch, chewing, talking, brushing teeth or wind'); sign('Examination NORMAL between attacks: sensation, corneal reflex and chewing intact (a deficit suggests a secondary cause such as MS or a tumor)'); st.painMap.push({level:'V' + (L.div || 2), side}); return; }
   if (n === 5) { rule((d, c, s) => s === side && isFace(d) ? {pt:0, lt:0, vp:1} : null); for (const [m, d] of Object.entries(MUSC)) if (d.r[0] === 'V') setM(m, side, 2); sign('Corneal reflex absent on that side (afferent)'); sign('Jaw deviates toward the weak side on opening'); }
   if (n === 11) { for (const m of ['descending part of trapezius', 'transverse part of trapezius', 'ascending part of trapezius', 'sternocleidomastoid']) setM(m, side, 2); sign('Shoulder droops; weak shrug; weak head turn to the opposite side'); }
   if (n === 3) sign(L.pupil === false ? 'Eye down and out with ptosis; PUPIL SPARED (microvascular: diabetes, hypertension)' : 'Eye down and out, ptosis, FIXED DILATED PUPIL: compressive (posterior communicating aneurysm or uncal herniation) until proven otherwise');

@@ -2,7 +2,7 @@
 export const IMG = {
  "goiter": {
   "src": "img/goiter.jpg",
-  "cap": "Large multinodular goitre seen at surgery",
+  "cap": "Large multinodular goiter seen at surgery",
   "credit": "Ozemir IA et al., International journal of surgery case reports 2014, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4147629"
  },
@@ -14,7 +14,7 @@ export const IMG = {
  },
  "pretibial": {
   "src": "img/pretibial.jpg",
-  "cap": "Pretibial myxoedema (Graves dermopathy): thickened, raised plaques over the shins, and its course with treatment",
+  "cap": "Pretibial myxedema (Graves dermopathy): thickened, raised plaques over the shins, and its course with treatment",
   "credit": "Thewjitcharoen Y et al., The Pan African medical journal 2023, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10182377"
  },
@@ -44,7 +44,7 @@ export const IMG = {
  },
  "adrenal_hem": {
   "src": "img/adrenal_hem.jpg",
-  "cap": "CT: bilateral adrenal haemorrhage (arrows)",
+  "cap": "CT: bilateral adrenal hemorrhage (arrows)",
   "credit": "Bashari WA et al., Cureus 2020, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7294864"
  },
@@ -56,7 +56,7 @@ export const IMG = {
  },
  "sestamibi": {
   "src": "img/sestamibi.jpg",
-  "cap": "Tc-99m sestamibi scan: left inferior parathyroid adenoma (and a brown tumour in the thumb)",
+  "cap": "Tc-99m sestamibi scan: left inferior parathyroid adenoma (and a brown tumor in the thumb)",
   "credit": "Nagaraj C et al., Indian journal of nuclear medicine : IJNM : the official journal of the Society of Nuclear Medicine, India 2012, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3665136"
  },
@@ -92,13 +92,13 @@ export const IMG = {
  },
  "thyroid_ct": {
   "src": "img/thyroid_ct.jpg",
-  "cap": "CT: substernal goitre (yellow) pushing the trachea (red) aside",
+  "cap": "CT: substernal goiter (yellow) pushing the trachea (red) aside",
   "credit": "Almawaz MY et al., International journal of surgery case reports 2025, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12482332"
  },
  "pineal": {
   "src": "img/pineal.jpg",
-  "cap": "CT and MRI: partly calcified pineal region tumour causing hydrocephalus",
+  "cap": "CT and MRI: partly calcified pineal region tumor causing hydrocephalus",
   "credit": "Hsu CJ et al., Diagnostics (Basel, Switzerland) 2023, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10706809"
  },
@@ -110,7 +110,7 @@ export const IMG = {
  },
  "brown_tumor": {
   "src": "img/brown_tumor.jpg",
-  "cap": "Radiographs: lytic brown tumours of skull, humerus and femur with fracture in hyperparathyroidism",
+  "cap": "Radiographs: lytic brown tumors of skull, humerus and femur with fracture in hyperparathyroidism",
   "credit": "Paramita RD et al., Radiology case reports 2024, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11318562"
  },
@@ -128,7 +128,7 @@ export const IMG = {
  },
  "apoplexy": {
   "src": "img/apoplexy.jpg",
-  "cap": "MRI: pituitary apoplexy, bleeding within a pituitary tumour (arrows)",
+  "cap": "MRI: pituitary apoplexy, bleeding within a pituitary tumor (arrows)",
   "credit": "Al-Juboori AA et al., Cureus 2024, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11321500"
  },
@@ -156,15 +156,15 @@ export const IMG = {
   "credit": "Deeb A et al., BMC research notes 2013, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3867415"
  },
- "myx_echo": {"src": "img/myx_echo.jpg", "cap": "Echocardiogram (apical 4-chamber): large circumferential pericardial effusion in myxoedema coma", "credit": "Penaherrera CA et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12596697"},
+ "myx_echo": {"src": "img/myx_echo.jpg", "cap": "Echocardiogram (apical 4-chamber): large circumferential pericardial effusion in myxedema coma", "credit": "Penaherrera CA et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12596697"},
  "hypopara_ct": {"src": "img/hypopara_ct.jpg", "cap": "CT brain: basal ganglia calcification from long-standing hypoparathyroidism", "credit": "John DR et al., Polish journal of radiology 2016, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4755389"},
  "sclc_ct": {"src": "img/sclc_ct.jpg", "cap": "CT chest: large right hilar and mediastinal mass with SIADH as the first sign of lung cancer", "credit": "Iyer P et al., Respiratory medicine case reports 2017, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5565784"},
  "cdi_mri": {"src": "img/cdi_mri.jpg", "cap": "Sagittal T1 MRI in central diabetes insipidus: the normal posterior pituitary bright spot is missing", "credit": "Stock A et al., Neuroradiology 2024, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11246258"},
  "sah_ct": {"src": "img/sah_ct.jpg", "cap": "CT head: subarachnoid blood in the basal cisterns and fissures", "credit": "Patel S et al., International journal of emergency medicine 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8117305"},
- "sheehan_mri": {"src": "img/sheehan_mri.jpg", "cap": "Sagittal MRI: empty sella in Sheehan syndrome (pituitary infarction after postpartum haemorrhage)", "credit": "Singhania P et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12268321"},
+ "sheehan_mri": {"src": "img/sheehan_mri.jpg", "cap": "Sagittal MRI: empty sella in Sheehan syndrome (pituitary infarction after postpartum hemorrhage)", "credit": "Singhania P et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12268321"},
  "bd_cta": {"src": "img/bd_cta.jpg", "cap": "CT angiography in brain death: no contrast filling of the intracranial arteries", "credit": "Sawicki M et al., Polish journal of radiology 2014, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4237071"},
- "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary oedema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
- "cah": {"src": "img/cah.jpg", "cap": "Ambiguous genitalia in a 46,XX infant with 21-hydroxylase deficiency (virilised by excess adrenal androgens)", "credit": "Al-Jurayyan NA et al., Annals of Saudi medicine, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3119970"},
+ "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary edema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
+ "cah": {"src": "img/cah.jpg", "cap": "Ambiguous genitalia in a 46,XX infant with 21-hydroxylase deficiency (virilized by excess adrenal androgens)", "credit": "Al-Jurayyan NA et al., Annals of Saudi medicine, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3119970"},
  "hashi_us": {"src": "img/hashi_us.jpg", "cap": "Ultrasound: diffusely hypoechoic, heterogeneous thyroid with fibrous bands (\"giraffe\" pattern) in lymphocytic thyroiditis", "credit": "Almahari SA et al., Journal of thyroid research 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10292943"},
  "subacute_us": {"src": "img/subacute_us.jpg", "cap": "Ultrasound in subacute (de Quervain) thyroiditis: ill-defined hypoechoic areas with little blood flow", "credit": "Authors et al., Case Reports in Acute Medicine, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8339010"},
  "vcf_xray": {"src": "img/vcf_xray.jpg", "cap": "Lateral X-ray: osteoporotic vertebral compression fracture (loss of vertebral height)", "credit": "Liu H et al., Medicine 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8913109"},
@@ -172,15 +172,15 @@ export const IMG = {
  "gdm_us": {"src": "img/gdm_us.jpg", "cap": "Ultrasound in diabetic pregnancy: measuring fetal fat (subscapular, abdominal wall, thigh) and liver length, markers of macrosomia", "credit": "Stanirowski PJ et al., Diabetology & metabolic syndrome 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7893855"},
  "thymoma_mg": {"src": "img/thymoma_mg.jpg", "cap": "Chest CT: soft-tissue mass in the anterior mediastinum (arrows) between the aorta and pulmonary artery, typical of a thymoma", "credit": "Abrar S et al., Clinical case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12489546"},
  "germinoma": {"src": "img/germinoma.jpg", "cap": "MRI with contrast, axial and sagittal: enhancing pineal region germinoma pressing on the brainstem and blocking the aqueduct (hydrocephalus)", "credit": "Al-Saiari S et al., Surgical neurology international 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8813610"},
- "carotid_body": {"src": "img/carotid_body.jpg", "cap": "Carotid body paraganglioma: T2 MRI (arrowhead) and carotid angiography showing the vascular tumour at the bifurcation", "credit": "Yamamoto K et al., Journal of neuroendovascular therapy 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11883440"},
+ "carotid_body": {"src": "img/carotid_body.jpg", "cap": "Carotid body paraganglioma: T2 MRI (arrowhead) and carotid angiography showing the vascular tumor at the bifurcation", "credit": "Yamamoto K et al., Journal of neuroendovascular therapy 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11883440"},
  "paraganglioma": {"src": "img/paraganglioma.jpg", "cap": "CT: paraganglioma of the organ of Zuckerkandl (1), a para-aortic mass that mimicked a pancreatic tail cancer", "credit": "Zongo N et al., International journal of surgery case reports 2019, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6584908"},
- "tio": {"src": "img/tio.jpg", "cap": "X-rays in FGF23-related hypophosphataemic rickets: widened, frayed growth plates at the knees", "credit": "Clinical Case Reports 2024, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10784849"},
+ "tio": {"src": "img/tio.jpg", "cap": "X-rays in FGF23-related hypophosphatemic rickets: widened, frayed growth plates at the knees", "credit": "Clinical Case Reports 2024, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10784849"},
  "salt_pepper": {"src": "img/salt_pepper.jpg", "cap": "Skull X-ray: \"salt and pepper\" skull from bone resorption in hyperparathyroidism", "credit": "Kaur G et al., Indian journal of endocrinology and metabolism 2013, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3830302"},
  "nelson": {"src": "img/nelson.jpg", "cap": "Skin hyperpigmentation from very high ACTH, before, during and after treatment", "credit": "Desai PD et al., Cureus 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10501167"},
  "kallmann": {"src": "img/kallmann.jpg", "cap": "Kallmann syndrome MRI: small pituitary (sagittal) and absent olfactory bulbs (coronal, arrows)", "credit": "Hilman S et al., Radiology case reports 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9842794"},
  "rathke": {"src": "img/rathke.jpg", "cap": "Sagittal and coronal MRI: Rathke cleft cyst pressing up on the optic chiasm; posterior pituitary bright spot kept", "credit": "Matsushita S et al., Japanese journal of radiology 2024, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11717806"},
  "amio": {"src": "img/amio.jpg", "cap": "Thyroid uptake scan: normal uptake (left) vs globally reduced uptake in amiodarone-induced (destructive) thyroiditis (right)", "credit": "Middeldorp ME et al., Indian pacing and electrophysiology journal 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7691770"},
- "gyneco": {"src": "img/gyneco.jpg", "cap": "Gynaecomastia (breast gland enlargement in a man), front and side views", "credit": "Lee SW et al., Endocrinology and metabolism 2014, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4508269"},
+ "gyneco": {"src": "img/gyneco.jpg", "cap": "Gynecomastia (breast gland enlargement in a man), front and side views", "credit": "Lee SW et al., Endocrinology and metabolism 2014, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4508269"},
  "striae": {"src": "img/striae.jpg", "cap": "Wide purple striae on the lower abdomen in Cushing syndrome", "credit": "Xu J et al., BMC endocrine disorders 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9901083"},
  "necrobiosis": {"src": "img/necrobiosis.jpg", "cap": "Necrobiosis lipoidica: yellow-brown shiny plaques on the shin, linked to diabetes", "credit": "Pathak R et al., Journal of community hospital internal medicine perspectives 2013, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3879515"},
  "scint_toxic": {"src": "img/scint_toxic.jpg", "cap": "Technetium thyroid scan: a single hot nodule with suppression of the rest of the gland (toxic adenoma pattern)", "credit": "Sohrab M et al., Caspian journal of internal medicine 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7911775"},

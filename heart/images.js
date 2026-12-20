@@ -30,7 +30,7 @@ export const IMG = {
 },
 "nstemi": {
 "src": "img/nstemi.jpg",
-"cap": "ST depression from ischaemia",
+"cap": "ST depression from ischemia",
 "credit": "Michael Rosengarten BEng, MD.McGill, CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:E231_(CardioNetworks_ECGpedia).jpg",
 "title": "E231 (CardioNetworks ECGpedia).jpg"
@@ -58,7 +58,7 @@ export const IMG = {
 },
 "hfref": {
 "src": "img/hfref.jpg",
-"cap": "Chest X-ray: Kerley B lines from interstitial oedema (arrows)",
+"cap": "Chest X-ray: Kerley B lines from interstitial edema (arrows)",
 "credit": "Mikael Häggström, CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_of_a_lung_with_Kerley_B_lines_-_annotated.jpg",
 "title": "Chest radiograph of a lung with Kerley B lines - annotated.jpg"
@@ -121,7 +121,7 @@ export const IMG = {
 },
 "hyperk": {
 "src": "img/hyperk.jpg",
-"cap": "Hyperkalaemia (K 8.2): peaked T waves",
+"cap": "Hyperkalemia (K 8.2): peaked T waves",
 "credit": "Dr. Michael-Joseph F. Agbayani and Dr. Eddieson Gonzales (Manila, Philippines), CC BY 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg",
 "title": "Hyperkalemia ECG.jpg"
@@ -156,7 +156,7 @@ export const IMG = {
 },
 "vsr": {
 "src": "img/vsr.jpg",
-"cap": "Echo colour Doppler: flow across a ventricular septal defect (congenital example)",
+"cap": "Echo color Doppler: flow across a ventricular septal defect (congenital example)",
 "credit": "Wikimedia Commons contributor, CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Dop12.jpg",
 "title": "Dop12.jpg"
@@ -239,13 +239,13 @@ export const IMG = {
 },
 "ar": {
 "src": "img/ar.jpg",
-"cap": "Echocardiogram with colour Doppler: aortic regurgitation jet (arrow) back into the left ventricle",
+"cap": "Echocardiogram with color Doppler: aortic regurgitation jet (arrow) back into the left ventricle",
 "credit": "Authors et al., Anatolian Journal of Cardiology, CC BY",
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5336746"
 },
 "aoendo": {
 "src": "img/aoendo.jpg",
-"cap": "Transoesophageal echo: vegetation on the aortic valve (red arrow) with a regurgitant jet",
+"cap": "Transesophageal echo: vegetation on the aortic valve (red arrow) with a regurgitant jet",
 "credit": "Yamano K et al., Cureus 2024, CC BY",
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11227267"
 },
@@ -293,7 +293,7 @@ export const IMG = {
 },
 "contusion": {
 "src": "img/contusion.jpg",
-"cap": "Autopsy: contusion (bruising and haemorrhage) of the left ventricular wall after blunt chest trauma",
+"cap": "Autopsy: contusion (bruising and hemorrhage) of the left ventricular wall after blunt chest trauma",
 "credit": "Gentile G et al., Journal of forensic sciences 2021, CC BY",
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8453835"
 },
@@ -305,7 +305,7 @@ export const IMG = {
 },
 "asd": {
 "src": "img/asd.jpg",
-"cap": "Transoesophageal echo: secundum atrial septal defect with left-to-right shunt on colour Doppler",
+"cap": "Transesophageal echo: secundum atrial septal defect with left-to-right shunt on color Doppler",
 "credit": "Shah SH et al., European heart journal. Case reports 2019, CC BY",
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6601236"
 },
@@ -341,7 +341,7 @@ export const IMG = {
 },
 "hypok": {
 "src": "img/hypok.jpg",
-"cap": "ECG in hypokalaemia: ST depression, flat T waves, prominent U waves and a long QT(U)",
+"cap": "ECG in hypokalemia: ST depression, flat T waves, prominent U waves and a long QT(U)",
 "credit": "Thu Kyaw M et al., Cureus 2022, CC BY",
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"
 },
@@ -389,14 +389,14 @@ export const IMG = {
 },
 "anaphylaxis": {
 "src": "img/anaphylaxis.jpg",
-"cap": "Urticaria (hives): raised, itchy wheals. With low blood pressure or wheeze this is anaphylaxis and needs intramuscular adrenaline now",
+"cap": "Urticaria (hives): raised, itchy wheals. With low blood pressure or wheeze this is anaphylaxis and needs intramuscular epinephrine now",
 "credit": "Psixtras, CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Hives_urticaria.jpg",
 "title": "Hives urticaria.jpg"
 },
 "flash": {
 "src": "img/flash.jpg",
-"cap": "Chest X-ray in acute heart failure, annotated: big heart, upper-lobe diversion, Kerley B lines, bat-wing oedema and effusions",
+"cap": "Chest X-ray in acute heart failure, annotated: big heart, upper-lobe diversion, Kerley B lines, bat-wing edema and effusions",
 "credit": "Mikael Häggström, CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Chest_radiograph_with_signs_of_congestive_heart_failure_-_annotated.jpg",
 "title": "Chest radiograph with signs of congestive heart failure - annotated.jpg"
@@ -438,7 +438,7 @@ export const IMG = {
 },
 "transplant": {
 "src": "img/transplant.jpg",
-"cap": "A heart transplant operation. The new heart has no nerve supply, so it speeds up only slowly, from circulating adrenaline",
+"cap": "A heart transplant operation. The new heart has no nerve supply, so it speeds up only slowly, from circulating epinephrine",
 "credit": "Henryk Michalak, Klinika Kardiochirurgii w Łodzi, CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Heart_transplantation_by_prof._Jan_Witold_Moll.jpg",
 "title": "Heart transplantation by prof. Jan Witold Moll.jpg"
@@ -494,7 +494,7 @@ export const IMG = {
 },
 "myxed": {
 "src": "img/myxed.jpg",
-"cap": "Myxoedema: puffy face and eyelids, dry skin and thin eyebrows in severe hypothyroidism",
+"cap": "Myxedema: puffy face and eyelids, dry skin and thin eyebrows in severe hypothyroidism",
 "credit": "Herbert L. Fred, MD and Hendrik A. van Dijk, CC BY 2.5",
 "page": "https://commons.wikimedia.org/wiki/File:Myxedema_face.png",
 "title": "Myxedema face.png"
@@ -585,14 +585,14 @@ export const IMG = {
 },
 "uremicperi": {
 "src": "img/uremicperi.jpg",
-"cap": "Fibrinous pericarditis (\"bread and butter\" heart): the shaggy fibrin that makes a rub, here as in uraemia",
+"cap": "Fibrinous pericarditis (\"bread and butter\" heart): the shaggy fibrin that makes a rub, here as in uremia",
 "credit": "Krystyna Bielnik, Dariusz Młoczkowski et al., CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Pericarditis_fibrinosa.jpg",
 "title": "Pericarditis fibrinosa.jpg"
 },
 "myxoma": {
 "src": "img/myxoma.jpg",
-"cap": "Atrial myxoma under the microscope: scattered tumour cells in a loose, jelly-like background",
+"cap": "Atrial myxoma under the microscope: scattered tumor cells in a loose, jelly-like background",
 "credit": "Nephron, CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Atrial_myxoma_low_mag.jpg",
 "title": "Atrial myxoma low mag.jpg"
@@ -655,7 +655,7 @@ export const IMG = {
 },
 "icdshocks": {
 "src": "img/icdshocks.jpg",
-"cap": "A dual-chamber ICD, labelled: the can, atrial lead and the right ventricular lead with its shocking coil",
+"cap": "A dual-chamber ICD, labeled: the can, atrial lead and the right ventricular lead with its shocking coil",
 "credit": "PeaBrainC, CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Labelled_DDD_ICD.jpg",
 "title": "Labelled DDD ICD.jpg"
@@ -690,7 +690,7 @@ export const IMG = {
 },
 "pheo": {
 "src": "img/pheo.jpg",
-"cap": "Phaeochromocytoma under the microscope: nests of large adrenaline-making cells with granular purple cytoplasm",
+"cap": "Phaeochromocytoma under the microscope: nests of large epinephrine-making cells with granular purple cytoplasm",
 "credit": "Nephron, CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Pheochromocytoma_high_mag.jpg",
 "title": "Pheochromocytoma high mag.jpg"

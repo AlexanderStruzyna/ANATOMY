@@ -39,9 +39,9 @@ S.push({id: 'axon-gbs', sim: 'nervous-system', lv: 'Cell', title: 'Nerve signal 
 S.push({id: 'nmj-mg', sim: 'nervous-system', lv: 'Cell', title: 'Nerve-to-muscle junction and myasthenia gravis', zout: 'axon-gbs',
   kw: /neuromuscular|nmj|myasthen|acetylcholine|pyridostigmine|neostigmine|rocuronium|succinylcholine|sugammadex|paraly|botul/i,
   steps: [
-    {t: 'The junction', d: 'The motor nerve ending sits in a folded groove on the muscle fibre. Vesicles in the terminal hold <b>acetylcholine (ACh)</b>; the muscle side is packed with nicotinic ACh receptors.'},
+    {t: 'The junction', d: 'The motor nerve ending sits in a folded groove on the muscle fiber. Vesicles in the terminal hold <b>acetylcholine (ACh)</b>; the muscle side is packed with nicotinic ACh receptors.'},
     {t: 'ACh is released', d: 'The nerve impulse opens Ca²⁺ channels, calcium entry makes vesicles fuse, and ACh crosses the 50 nm cleft.'},
-    {t: 'Receptors open and the muscle fires', d: 'ACh opens the receptor channels; Na⁺ flows in, the end-plate depolarises and an action potential spreads along the fibre, which contracts. <b>Acetylcholinesterase</b> in the cleft breaks ACh down within milliseconds.'},
+    {t: 'Receptors open and the muscle fires', d: 'ACh opens the receptor channels; Na⁺ flows in, the end-plate depolarizes and an action potential spreads along the fiber, which contracts. <b>Acetylcholinesterase</b> in the cleft breaks ACh down within milliseconds.'},
     {t: 'Myasthenia gravis', d: 'Antibodies against the ACh receptor block it and mark it for destruction. Fewer receptors means the end-plate signal barely reaches threshold, and with repeated use it fails: <b>fatigable weakness</b> (ptosis, double vision, swallowing, then breathing: myasthenic crisis).'}],
   tx: {on: 'Pyridostigmine (cholinesterase inhibitor)', d: 'Pyridostigmine blocks acetylcholinesterase, so each ACh molecule lasts longer and has more chances to find a free receptor. Strength improves within an hour. In crisis: IVIG or plasma exchange to remove antibodies, then steroids or other immunosuppression; protect the airway.', at: 3},
   draw(G) { const {ctx} = G; G.bg('#14121c', '#050408');
@@ -55,7 +55,7 @@ S.push({id: 'nmj-mg', sim: 'nervous-system', lv: 'Cell', title: 'Nerve-to-muscle
     ctx.fillStyle = '#c05060'; ctx.beginPath(); ctx.moveTo(0, 340); for (let x = 0; x <= 1000; x += 10) ctx.lineTo(x, 320 + (x > 280 && x < 720 ? Math.max(0, Math.sin((x - 280) / 440 * Math.PI * 8)) * 50 : 0)); ctx.lineTo(1000, 600); ctx.lineTo(0, 600); ctx.fill();
     // stripes
     ctx.strokeStyle = 'rgba(255,200,210,.25)'; ctx.lineWidth = 6; for (let x = 10; x < 1000; x += 26) { ctx.beginPath(); ctx.moveTo(x, 400); ctx.lineTo(x, 600); ctx.stroke(); }
-    G.label(150, 480, 'Muscle fibre', 150, 540, {fs: 13});
+    G.label(150, 480, 'Muscle fiber', 150, 540, {fs: 13});
     // receptors
     for (let i = 0; i < 12; i++) { const x = 300 + i * 36, blocked = i % 3 !== 0 && mg > .3, gone = i % 3 === 1 && mg > .3;
       if (gone) continue; G.channel(x, 322, {col: blocked ? '#806070' : '#f0a040', open: fire * (blocked ? 0 : 1) * (.5 + .5 * Math.sin(G.t * 5 + i)), h: 30, w: 22});
@@ -76,11 +76,11 @@ S.push({id: 'nmj-mg', sim: 'nervous-system', lv: 'Cell', title: 'Nerve-to-muscle
 S.push({id: 'cord-organ', sim: 'nervous-system', lv: 'Organ', title: 'Cutaway: spinal cord injury, the first hours', zin: 'axon-gbs',
   kw: /spinal cord|sci|cord injury|quadripleg|tetrapleg|parapleg|neurogenic shock|central cord|anterior cord|brown.?s[eé]quard|vertebra|c-?spine|cauda/i,
   steps: [
-    {t: 'Cross-section of the cervical cord', d: 'Butterfly-shaped <b>grey matter</b> (cell bodies: motor neurons in the anterior horns) is surrounded by <b>white matter</b> tracts: corticospinal (movement), dorsal columns (fine touch, position), spinothalamic (pain, temperature).'},
-    {t: 'Primary injury', d: 'A burst fracture or dislocation crushes the cord. Axons tear and small vessels in the grey matter rupture: haemorrhage starts in the centre, where the grey matter is.'},
-    {t: 'Secondary injury: swelling and ischaemia', d: 'Over hours, oedema, loss of autoregulation, low blood pressure, glutamate and inflammation spread the damage outward and up and down the cord. This is the part that can still be limited.'},
-    {t: 'Neurogenic shock', d: 'Injury above about T6 cuts sympathetic outflow: vessels relax (hypotension) and unopposed vagal tone slows the heart (bradycardia). Skin stays warm and dry, unlike haemorrhagic shock.'}],
-  tx: {on: 'Protect the cord (MAP 85–90, immobilise, decompress)', d: 'Keep the spine still, give fluid then norepinephrine to hold MAP around 85–90 mmHg for the first days, treat bradycardia (atropine, pacing), avoid hypoxia, and decompress surgically when indicated. Better perfusion limits the spread of secondary injury.', at: 1},
+    {t: 'Cross-section of the cervical cord', d: 'Butterfly-shaped <b>gray matter</b> (cell bodies: motor neurons in the anterior horns) is surrounded by <b>white matter</b> tracts: corticospinal (movement), dorsal columns (fine touch, position), spinothalamic (pain, temperature).'},
+    {t: 'Primary injury', d: 'A burst fracture or dislocation crushes the cord. Axons tear and small vessels in the gray matter rupture: hemorrhage starts in the center, where the gray matter is.'},
+    {t: 'Secondary injury: swelling and ischemia', d: 'Over hours, edema, loss of autoregulation, low blood pressure, glutamate and inflammation spread the damage outward and up and down the cord. This is the part that can still be limited.'},
+    {t: 'Neurogenic shock', d: 'Injury above about T6 cuts sympathetic outflow: vessels relax (hypotension) and unopposed vagal tone slows the heart (bradycardia). Skin stays warm and dry, unlike hemorrhagic shock.'}],
+  tx: {on: 'Protect the cord (MAP 85–90, immobilize, decompress)', d: 'Keep the spine still, give fluid then norepinephrine to hold MAP around 85–90 mmHg for the first days, treat bradycardia (atropine, pacing), avoid hypoxia, and decompress surgically when indicated. Better perfusion limits the spread of secondary injury.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#121418', '#040506');
     const inj = G.on(1), sec = G.on(2) * (1 - G.tx * .6), ns = G.on(3) * (1 - G.tx * .7);
     const cx = 400, cy = 300;

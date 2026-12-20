@@ -25,14 +25,14 @@ const LEVELS = {
     {n:'Vulva and perineum', y:73.5, t:[0, 73.5, 10], d:20, below:1, txt:'Labia, clitoris, vestibule with the urethral and vaginal openings, Bartholin glands at 4 and 8 o\'clock, and the perineal body: the central tendon torn in obstetric injury.'},
   ],
   M:[
-    {n:'Chest wall and male breast', y:122, t:[0, 122, 16], d:46, txt:'Men have a small amount of ductal breast tissue under the areola. Gynaecomastia is a rubbery disc under the areola; a hard, eccentric lump is cancer until proven otherwise.'},
+    {n:'Chest wall and male breast', y:122, t:[0, 122, 16], d:46, txt:'Men have a small amount of ductal breast tissue under the areola. Gynecomastia is a rubbery disc under the areola; a hard, eccentric lump is cancer until proven otherwise.'},
     {n:'Upper abdomen: liver, kidneys, adrenals', y:108, t:[0, 108, 10], d:40, txt:'The kidneys sit at T12–L3. The left renal vein crosses in front of the aorta and receives the left testicular vein at a right angle.'},
     {n:'Testicular vessels arise (L2)', y:101, t:[0, 101, 10], d:30, txt:'The testes form next to the kidneys and descend, dragging their vessels with them: testicular pain is referred to the loin and loin pain to the testis (T10–T11).'},
     {n:'Aortic bifurcation and IVC (L4)', y:96, t:[0, 96, 11], d:28, txt:'The aorta divides at L4. Para-aortic nodes here receive testicular lymph: testicular cancer spreads to the para-aortic nodes, not the inguinal ones.'},
     {n:'Deep inguinal ring and vas deferens', y:86, t:[4, 86, 12], d:22, txt:'The vas leaves the spermatic cord at the deep ring (midpoint of the inguinal ligament), hooks round the inferior epigastric vessels and runs down the pelvic side wall, crossing over the ureter.'},
     {n:'Bladder, seminal vesicles and prostate', y:80, t:[0, 80, 7.5], d:20, cut:1, side:1, txt:'Seminal vesicles lie behind the bladder; their ducts join the vas ampullae to form the ejaculatory ducts, which pierce the prostate to open on the verumontanum.'},
     {n:'Pelvic floor and urogenital diaphragm', y:76.5, t:[0, 76.5, 8], d:20, below:1, txt:'The membranous urethra passes through the external sphincter: the weakest point of the male urethra, torn in pelvic fractures (high-riding prostate, blood at the meatus).'},
-    {n:'Penis', y:74, t:[0, 74, 14], d:22, txt:'Two corpora cavernosa (erection) and the corpus spongiosum around the urethra, ending in the glans. Buck\'s fascia limits a penile fracture haematoma to the shaft.'},
+    {n:'Penis', y:74, t:[0, 74, 14], d:22, txt:'Two corpora cavernosa (erection) and the corpus spongiosum around the urethra, ending in the glans. Buck\'s fascia limits a penile fracture hematoma to the shaft.'},
     {n:'Scrotum and testes', y:70.5, t:[0, 70.5, 15], d:20, txt:'The left testis usually hangs lower. Each sits in the tunica vaginalis with the epididymis behind; torsion twists the cord and needs surgery within about 6 hours.'},
   ],
 };
@@ -106,9 +106,9 @@ function centreline(id, from, vox = 0.55, maxStep = 1.6) {
 }
 const JOURNEY = {
   egg:{sex:'F', n:"The egg's journey", stops:[
-    [0, 'Day 14 · Ovulation', 'The LH surge ruptures the dominant (Graafian) follicle on the ovary surface. Out comes a secondary oocyte, paused in metaphase II, wrapped in the zona pellucida and the corona radiata cells. It can be fertilised for only about 12–24 hours.'],
+    [0, 'Day 14 · Ovulation', 'The LH surge ruptures the dominant (Graafian) follicle on the ovary surface. Out comes a secondary oocyte, paused in metaphase II, wrapped in the zona pellucida and the corona radiata cells. It can be fertilized for only about 12–24 hours.'],
     [0.1, 'Captured by the fimbriae', 'The finger-like fimbriae sweep over the ovary and cilia beat the egg into the infundibulum. If they miss (adhesions from PID or endometriosis), the egg is lost in the pelvis.'],
-    [0.38, 'Day 14–15 · Fertilisation in the ampulla', 'Sperm that survived the cervix, uterus and tube (a few hundred of the ~200 million ejaculated) arrive, capacitated. One binds the zona (acrosome reaction), the membranes fuse, the zona hardens to block others (cortical reaction), and the egg finishes meiosis II. Two pronuclei fuse: a zygote (46 chromosomes).'],
+    [0.38, 'Day 14–15 · Fertilization in the ampulla', 'Sperm that survived the cervix, uterus and tube (a few hundred of the ~200 million ejaculated) arrive, capacitated. One binds the zona (acrosome reaction), the membranes fuse, the zona hardens to block others (cortical reaction), and the egg finishes meiosis II. Two pronuclei fuse: a zygote (46 chromosomes).'],
     [0.55, 'Day 15–16 · Cleavage: 2 then 4 cells', 'The zygote divides without growing (cleavage): 2 cells at ~30 h, 4 at ~40 h. Cilia and gentle muscle waves move it toward the uterus; progesterone relaxes the isthmus to let it through.'],
     [0.75, 'Day 17 · Morula in the isthmus', 'About 16 cells, like a mulberry, still inside the zona. A tube damaged by infection or surgery can hold it back here: ectopic pregnancy (95% are tubal, most in the ampulla).'],
     [0.92, 'Day 18–19 · Blastocyst in the uterus', 'Fluid fills a cavity (blastocoel). The inner cell mass will become the embryo; the outer trophoblast will become the placenta. The endometrium is secretory now, under progesterone from the corpus luteum.'],
@@ -117,11 +117,11 @@ const JOURNEY = {
   sperm:{sex:'M', n:"Sperm's journey", stops:[
     [0, 'Seminiferous tubules · ~64–74 days', 'Spermatogonia divide on the basement membrane; Sertoli cells (driven by FSH and high local testosterone from Leydig cells, driven by LH) nurse them through meiosis into spermatids and then spermatozoa. Needs ~2–3 °C below body temperature.'],
     [0.03, 'Rete testis', 'Straight tubules drain into the rete testis in the mediastinum, then 10–15 efferent ductules carry sperm (still immotile) into the epididymal head.'],
-    [0.07, 'Epididymis · ~2 weeks', 'A 6-metre coiled duct. Sperm gain forward motility and the ability to fertilise; they are stored in the tail. Epididymitis makes this swollen and tender (Prehn sign: lifting may ease the pain).'],
+    [0.07, 'Epididymis · ~2 weeks', 'A 6-meter coiled duct. Sperm gain forward motility and the ability to fertilize; they are stored in the tail. Epididymitis makes this swollen and tender (Prehn sign: lifting may ease the pain).'],
     [0.18, 'Vas deferens up the spermatic cord', 'A thick muscular tube (feels like a cord of string in the scrotum: cut at vasectomy). At emission, sympathetic nerves (T10–L2, hypogastric) fire peristaltic waves that move sperm up through the inguinal canal into the pelvis.'],
     [0.62, 'Ampulla and seminal vesicles', 'Behind the bladder the vas widens into the ampulla. The seminal vesicles add 60–70% of semen volume: fructose for energy, prostaglandins and semenogelin (the gel).'],
     [0.72, 'Ejaculatory duct and prostate', 'The ejaculatory ducts pierce the prostate and open on the verumontanum. Prostate fluid (20–30%) adds PSA, which liquefies the gel in 15–30 minutes, plus zinc and citrate. The bladder neck closes (sympathetic) so semen does not go backward: alpha-blockers and TURP can cause retrograde ejaculation.'],
-    [1, 'Urethra and ejaculation', 'Rhythmic contractions of bulbospongiosus (pudendal nerve, S2–S4) expel ~2–5 mL with 15 million or more sperm per mL. Pre-ejaculate from the bulbourethral (Cowper) glands lubricates and neutralises the urethra first.'],
+    [1, 'Urethra and ejaculation', 'Rhythmic contractions of bulbospongiosus (pudendal nerve, S2–S4) expel ~2–5 mL with 15 million or more sperm per mL. Pre-ejaculate from the bulbourethral (Cowper) glands lubricates and neutralizes the urethra first.'],
   ]},
 };
 function buildPath(kind) {

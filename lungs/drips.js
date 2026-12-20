@@ -28,7 +28,7 @@ export const DRIPS = {
   vaso:{on:600, off:900, n:'Vasopressin', u:'units/min', min:0.03, max:0.04, st:0.01, start:0.03, grp:'Pressor', map:() => 8, t:'Added at a fixed 0.03–0.04 units/min when norepinephrine passes about 0.25 mcg/kg/min (spares catecholamines). Not titrated.'},
   epi:{on:90, off:150, n:'Epinephrine', u:'mcg/kg/min', min:0.02, max:0.5, st:0.02, start:0.05, grp:'Pressor', map:x => 40 * (1 - Math.exp(-x / 0.15)), hr:x => 70 * x, t:'Alpha and strong beta: raises heart rate and contractility as well as tone. Second line in septic shock; first in anaphylaxis. Raises lactate.'},
   phenyl:{on:60, off:300, n:'Phenylephrine', u:'mcg/min', min:20, max:200, st:10, start:50, grp:'Pressor', map:x => 25 * (1 - Math.exp(-x / 90)), hr:x => -0.05 * x, t:'Pure alpha: squeezes vessels, reflex slowing of the heart. Useful when tachycardic or for short-term BP support; can lower cardiac output in a weak heart.'},
-  cis:{on:180, off:2400, n:'Cisatracurium', u:'mcg/kg/min', min:1, max:5, st:0.5, start:2, grp:'Paralytic', t:'Non-depolarising paralytic cleared by the blood (Hofmann), so fine in kidney and liver failure. Only with deep sedation; check train-of-four.'},
+  cis:{on:180, off:2400, n:'Cisatracurium', u:'mcg/kg/min', min:1, max:5, st:0.5, start:2, grp:'Paralytic', t:'Non-depolarizing paralytic cleared by the blood (Hofmann), so fine in kidney and liver failure. Only with deep sedation; check train-of-four.'},
 };
 // one-off doses: map effect decays over tau (physiological seconds)
 export const BOLUS = {
@@ -153,8 +153,8 @@ export function bpBreakdown() {
   const pp = onVent() || Sx.dev === 'niv' ? -p.preload * 1.1 * Math.max(0, meanP - 7) : 0; if (Math.abs(pp) >= 0.5) rows.push([`Positive pressure squeezing venous return (mean airway pressure ${meanP.toFixed(0)})`, pp]);
   if (autoP > 0.5) rows.push([`Air trapping (auto-PEEP ${autoP.toFixed(1)})`, -p.preload * 3.2 * autoP]);
   if (p.tension) rows.push(['Tension pneumothorax', -45 * p.tension]);
-  if (Sx.distress > 0.05) rows.push(['Stress response from hard breathing (adrenaline)', 6 * Sx.distress]);
-  if (p.pain > 0.05 || p.anxiety > 0.05) rows.push(['Pain and agitation (adrenaline)', 8 * p.pain + 4 * p.anxiety]);
+  if (Sx.distress > 0.05) rows.push(['Stress response from hard breathing (epinephrine)', 6 * Sx.distress]);
+  if (p.pain > 0.05 || p.anxiety > 0.05) rows.push(['Pain and agitation (epinephrine)', 8 * p.pain + 4 * p.anxiety]);
   if (p.sedation > 0.05) rows.push(['Loss of arousal (sedated)', -2 * p.sedation]);
   const M = Sx.meds, now = physNow(), r = reserve();
   for (const g of M?.given || []) { const age = now - g.t; if (age < 0 || !g.map) continue; const f = Math.min(1, age / g.onset) * Math.exp(-Math.max(0, age - g.onset) / g.tau); if (Math.abs(g.map * f) >= 0.5) rows.push([g.n, g.map * f]); }
@@ -167,7 +167,7 @@ function draw(soft) {
   const b = pop.body, sc = b.scrollTop, M = Sx.meds; if (!M) return;
   b.innerHTML = '';
   const p = P(), r = reserve();
-  b.append(h('div', {class:'md-sum'}, `<span>Sedation <b>RASS ${RASS(p.sedation)}</b></span><span>${p.paralysed ? '<b style="color:#f0b35a">Paralysed</b>' : 'Not paralysed'}</span><span>MAP <b>${Math.round(Sx.MAP)}</b></span><span>HR <b>${Math.round(Sx.HR)}</b></span><span>Reserve <b>${r < 0.5 ? 'good' : r < 1.3 ? 'reduced' : 'poor (shock)'}</b></span><span>Weight ${Math.round(wt())} kg</span>`));
+  b.append(h('div', {class:'md-sum'}, `<span>Sedation <b>RASS ${RASS(p.sedation)}</b></span><span>${p.paralysed ? '<b style="color:#f0b35a">Paralyzed</b>' : 'Not paralyzed'}</span><span>MAP <b>${Math.round(Sx.MAP)}</b></span><span>HR <b>${Math.round(Sx.HR)}</b></span><span>Reserve <b>${r < 0.5 ? 'good' : r < 1.3 ? 'reduced' : 'poor (shock)'}</b></span><span>Weight ${Math.round(wt())} kg</span>`));
   if (M.hold) b.append(h('div', {class:'note'}, '⏸ Sedation hold: sedatives and opioids paused. <button class="btn sm" id="md-res">Restart sedation</button>'));
   // infusions
   b.append(h('h4', {}, 'Infusions running'));
@@ -199,7 +199,7 @@ function draw(soft) {
   b.append(h('table', {class:'md-bp'}, rows.map(([n, v], i) => `<tr><td>${esc(n)}</td><td>${i ? sgn(v) : Math.round(v)}</td></tr>`).join('') + `<tr><td><b>Target MAP (settles over a minute or two)</b></td><td>${Math.round(rows.reduce((a, r) => a + r[1], 0))}</td></tr>`));
   b.append(h('details', {class:'vp-ref'}, `<summary>Why BP falls after intubation</summary><ul style="margin:4px 0 4px 18px;padding:0">
 <li><b>Induction drug:</b> propofol vasodilates and depresses the heart (biggest fall); etomidate is nearly neutral; ketamine usually holds the BP by releasing catecholamines, unless they are used up.</li>
-<li><b>Loss of the stress response:</b> a patient fighting to breathe runs on adrenaline; sedation and paralysis switch it off.</li>
+<li><b>Loss of the stress response:</b> a patient fighting to breathe runs on epinephrine; sedation and paralysis switch it off.</li>
 <li><b>Positive pressure:</b> pressure in the chest squeezes the great veins, so less blood returns to the heart; worse with high PEEP, air trapping, dehydration, tension pneumothorax or a failing right ventricle.</li>
 <li><b>How big:</b> a fall of 10–20% is common; post-intubation hypotension (SBP < 90) happens in roughly a quarter to a half of critically ill patients and predicts worse outcomes. Shock index (HR ÷ SBP) above 0.9 before intubation predicts it.</li>
 <li><b>Prevent and treat:</b> resuscitate first (fluid if responsive, pressor running), choose ketamine or etomidate at reduced dose, push-dose pressor ready, start with lower PEEP and rate in air trapping, analgesia before more sedative.</li></ul>`));

@@ -11,17 +11,17 @@ export const ATLAS = [
   {g:'Imaging', k:'pco', n:'Transvaginal ultrasound: polycystic ovary', cap:'Many small peripheral follicles (20 or more per ovary, 2–9 mm) around a bright central stroma.', credit:'Schomynv, Wikimedia Commons, CC0', page:'https://commons.wikimedia.org/wiki/File:Polycystic_ovary.jpg', part:'ovary_L'},
   {g:'Imaging', k:'early', n:'Ultrasound: embryo at 5 weeks', cap:'Intrauterine gestational sac with a yolk sac and a 3 mm embryo: confirms an intrauterine pregnancy.', credit:'Mikael Häggström (derivative), Wikimedia Commons, CC BY 2.5', page:'https://commons.wikimedia.org/wiki/File:Ultrasound_of_embryo_at_5_weeks,_colored.png', part:'uterus'},
   {g:'Imaging', k:'fetal20', n:'Ultrasound: fetal profile at 20 weeks', cap:'Mid-trimester anomaly scan: profile view showing the forehead, nose, lips and chin.', credit:'Goleisureintl, Wikimedia Commons, CC BY 4.0', page:'https://commons.wikimedia.org/wiki/File:Obstetric_ultrasound_scan_monitor_showing_20-week_human_fetus_profile_in_Navi_Mumbai_2015.jpg', part:'fetus'},
-  {g:'Imaging', k:'testisUS', n:'Scrotal ultrasound (normal testis)', cap:'Homogeneous, medium-grey testis; the bright line is the mediastinum testis where the rete testis lies.', credit:'Cerevisae, Wikimedia Commons, CC BY-SA 4.0', page:'https://commons.wikimedia.org/wiki/File:Normal_right_testis_as_seen_on_ultrasound_axial_view.jpg', part:'FMA7211'},
+  {g:'Imaging', k:'testisUS', n:'Scrotal ultrasound (normal testis)', cap:'Homogeneous, medium-gray testis; the bright line is the mediastinum testis where the rete testis lies.', credit:'Cerevisae, Wikimedia Commons, CC BY-SA 4.0', page:'https://commons.wikimedia.org/wiki/File:Normal_right_testis_as_seen_on_ultrasound_axial_view.jpg', part:'FMA7211'},
   {g:'Imaging', k:'mammoF', n:'Mammogram: fatty breast', cap:'Mostly dark fat with thin strands of glandular tissue: small cancers are easy to see.', credit:'National Cancer Institute, Wikimedia Commons, Public domain', page:'https://commons.wikimedia.org/wiki/File:Mammogram_showing_normal_fatty_breast.jpg', part:'breast_L'},
   {g:'Imaging', k:'mammoD', n:'Mammogram: dense breasts', cap:'Mostly white glandular tissue, common in younger women: density can hide a cancer and is itself a small risk factor.', credit:'National Cancer Institute, Wikimedia Commons, Public domain', page:'https://commons.wikimedia.org/wiki/File:Mammogram_showing_normal_dense_breasts.jpg', part:'breast_L'},
-  {g:'Histology', k:'endoP', n:'Endometrium, proliferative phase', cap:'Straight to gently curving tubular glands in dense stroma, with mitoses: oestrogen-driven growth (days 5–14).', credit:'Gibson DA et al., Wikimedia Commons, CC BY 4.0', page:'https://commons.wikimedia.org/wiki/File:Histology_of_proliferative_endometrium.jpg', part:'endometrium'},
-  {g:'Histology', k:'endoS', n:'Endometrium, secretory phase', cap:'Coiled, saw-toothed glands with secretions and oedematous stroma: progesterone from the corpus luteum (days 15–28).', credit:'Gibson DA et al., Wikimedia Commons, CC BY 4.0', page:'https://commons.wikimedia.org/wiki/File:Histology_of_secretory_endometrium.jpg', part:'endometrium'},
-  {g:'Histology', k:'follicle', n:'Ovarian follicle', cap:'An oocyte surrounded by granulosa cells, with theca cells outside: theca makes androgens, granulosa converts them to oestradiol (two-cell model).', credit:'TiagoLubiana, Wikimedia Commons, CC BY-SA 4.0', page:'https://commons.wikimedia.org/wiki/File:Ovarian_follicle.png', part:'ovary_L'},
+  {g:'Histology', k:'endoP', n:'Endometrium, proliferative phase', cap:'Straight to gently curving tubular glands in dense stroma, with mitoses: estrogen-driven growth (days 5–14).', credit:'Gibson DA et al., Wikimedia Commons, CC BY 4.0', page:'https://commons.wikimedia.org/wiki/File:Histology_of_proliferative_endometrium.jpg', part:'endometrium'},
+  {g:'Histology', k:'endoS', n:'Endometrium, secretory phase', cap:'Coiled, saw-toothed glands with secretions and edematous stroma: progesterone from the corpus luteum (days 15–28).', credit:'Gibson DA et al., Wikimedia Commons, CC BY 4.0', page:'https://commons.wikimedia.org/wiki/File:Histology_of_secretory_endometrium.jpg', part:'endometrium'},
+  {g:'Histology', k:'follicle', n:'Ovarian follicle', cap:'An oocyte surrounded by granulosa cells, with theca cells outside: theca makes androgens, granulosa converts them to estradiol (two-cell model).', credit:'TiagoLubiana, Wikimedia Commons, CC BY-SA 4.0', page:'https://commons.wikimedia.org/wiki/File:Ovarian_follicle.png', part:'ovary_L'},
   {g:'Histology', k:'tube', n:'Fallopian tube epithelium', cap:'Ciliated and secretory (peg) columnar cells: cilia sweep the egg towards the uterus; damage after infection raises ectopic risk.', credit:'Mikael Häggström, Wikimedia Commons, CC0', page:'https://commons.wikimedia.org/wiki/File:Histology_of_ciliated_columnar_epithelium_of_the_fallopian_tube.jpg', part:'tube_L'},
   {g:'Histology', k:'pap', n:'Cervical (Pap) smear, normal', cap:'Large flat superficial squamous cells with small nuclei; abnormal (dyskaryotic) cells have big, dark, irregular nuclei.', credit:'Department of Pathology, Calicut Medical College, Wikimedia Commons, CC BY-SA 4.0', page:'https://commons.wikimedia.org/wiki/File:Normal_PAP_(Cervical)_Smear.jpg', part:'cervix'},
-  {g:'Histology', k:'vagina', n:'Vaginal wall', cap:'Non-keratinised stratified squamous epithelium rich in glycogen (feeds lactobacilli, keeping the pH acid); no glands.', credit:'Jpogi, Wikimedia Commons, Public domain', page:'https://commons.wikimedia.org/wiki/File:Vagina_(mucosa).JPG', part:'vagina'},
+  {g:'Histology', k:'vagina', n:'Vaginal wall', cap:'Non-keratinized stratified squamous epithelium rich in glycogen (feeds lactobacilli, keeping the pH acid); no glands.', credit:'Jpogi, Wikimedia Commons, Public domain', page:'https://commons.wikimedia.org/wiki/File:Vagina_(mucosa).JPG', part:'vagina'},
   {g:'Histology', k:'villus', n:'Chorionic villus at term', cap:'Villus covered by syncytiotrophoblast with fetal capillaries pressed against it: thin barrier for gas and nutrient exchange.', credit:'Mikael Häggström, Wikimedia Commons, CC0', page:'https://commons.wikimedia.org/wiki/File:Histology_of_chorionic_villus_at_term,_annotated.jpg', part:'placenta'},
-  {g:'Histology', k:'breast', n:'Breast lobule', cap:'Terminal duct lobular units: ducts and acini lined by luminal and myoepithelial cells in specialised stroma, where most cancers start.', credit:'Mikael Häggström, Wikimedia Commons, CC BY 4.0', page:'https://commons.wikimedia.org/wiki/File:Normal_breast_histology.png', part:'lobes_L'},
+  {g:'Histology', k:'breast', n:'Breast lobule', cap:'Terminal duct lobular units: ducts and acini lined by luminal and myoepithelial cells in specialized stroma, where most cancers start.', credit:'Mikael Häggström, Wikimedia Commons, CC BY 4.0', page:'https://commons.wikimedia.org/wiki/File:Normal_breast_histology.png', part:'lobes_L'},
   {g:'Histology', k:'testis', n:'Seminiferous tubule', cap:'Spermatogonia at the base, spermatocytes and spermatids towards the lumen, Sertoli cells supporting them; Leydig cells between tubules make testosterone.', credit:'Nephron, Wikimedia Commons, CC BY-SA 3.0', page:'https://commons.wikimedia.org/wiki/File:Seminiferous_tubule_and_sperm.jpg', part:'FMA7211'},
   {g:'Histology', k:'prostate', n:'Prostate (normal)', cap:'Glands with two cell layers (luminal and basal) and papillary infoldings in fibromuscular stroma; cancer loses the basal layer.', credit:'Mikael Häggström, Wikimedia Commons, CC0', page:'https://commons.wikimedia.org/wiki/File:Histology_of_normal_prostate.jpg', part:'FMA9600'},
   {g:'Histology', k:'sperm', n:'Human sperm (electron microscope)', cap:'Head (acrosome and nucleus), midpiece packed with mitochondria, and tail: normal forms are at least 4% by strict criteria.', credit:'Unknown author, Wikimedia Commons, Public domain', page:'https://commons.wikimedia.org/wiki/File:Spermatozoa-human-1000x.jpg', part:'FMA18256'},
@@ -40,13 +40,13 @@ const HOMO = [
 ];
 const DSD = [
   ['Turner syndrome', '45,X (or mosaic)', 'Streak ovaries', 'Uterus present', 'Female, no puberty', 'Short, coarctation, high FSH', 'turner'],
-  ['Klinefelter syndrome', '47,XXY', 'Small firm testes', 'Male ducts', 'Male', 'Tall, gynaecomastia, azoospermia', 'klinefelter'],
-  ['MRKH', '46,XX', 'Normal ovaries', 'No uterus or upper vagina', 'Female', 'Normal breasts and hair, primary amenorrhoea', 'mrkh'],
+  ['Klinefelter syndrome', '47,XXY', 'Small firm testes', 'Male ducts', 'Male', 'Tall, gynecomastia, azoospermia', 'klinefelter'],
+  ['MRKH', '46,XX', 'Normal ovaries', 'No uterus or upper vagina', 'Female', 'Normal breasts and hair, primary amenorrhea', 'mrkh'],
   ['Complete androgen insensitivity', '46,XY', 'Testes (groin or abdomen)', 'No uterus (AMH works)', 'Female', 'Breasts, sparse pubic hair, hernias', 'cais'],
-  ['Congenital adrenal hyperplasia', '46,XX', 'Ovaries', 'Uterus present', 'Virilised (varies)', 'Salt-wasting crisis in week 1–3', 'cah'],
-  ['5-alpha-reductase deficiency', '46,XY', 'Testes', 'Male ducts, no uterus', 'Atypical at birth, virilises at puberty', 'No DHT: small phallus, hypospadias', ''],
-  ['Swyer syndrome (complete gonadal dysgenesis)', '46,XY', 'Streak gonads (remove: tumour risk)', 'Uterus present (no AMH)', 'Female, no puberty', 'High FSH, tall, uterus can carry a donor-egg pregnancy', ''],
-  ['Ovotesticular difference', 'Often 46,XX', 'Ovarian and testicular tissue', 'Varies', 'Atypical', 'Rare; individualised care', ''],
+  ['Congenital adrenal hyperplasia', '46,XX', 'Ovaries', 'Uterus present', 'Virilized (varies)', 'Salt-wasting crisis in week 1–3', 'cah'],
+  ['5-alpha-reductase deficiency', '46,XY', 'Testes', 'Male ducts, no uterus', 'Atypical at birth, virilizes at puberty', 'No DHT: small phallus, hypospadias', ''],
+  ['Swyer syndrome (complete gonadal dysgenesis)', '46,XY', 'Streak gonads (remove: tumor risk)', 'Uterus present (no AMH)', 'Female, no puberty', 'High FSH, tall, uterus can carry a donor-egg pregnancy', ''],
+  ['Ovotesticular difference', 'Often 46,XX', 'Ovarian and testicular tissue', 'Varies', 'Atypical', 'Rare; individualized care', ''],
 ];
 const TANNER = [
   ['1', 'Pre-pubertal', 'Pre-pubertal, testes under 4 mL', 'None'],
@@ -59,22 +59,22 @@ const CONTRA = [
   ['Implant (etonogestrel)', 'Stops ovulation, thickens cervical mucus', '0.1%', '3 years; irregular bleeding is the main side effect', 'implant'],
   ['Hormonal IUD (levonorgestrel)', 'Thickens mucus, thins endometrium', '0.1–0.4%', '3–8 years by type; lighter periods, treats heavy bleeding', 'lng'],
   ['Copper IUD', 'Copper is toxic to sperm and egg; blocks implantation', '0.8%', 'Up to 10 years; best emergency contraception; heavier periods', 'iud'],
-  ['Sterilisation (tubes)', 'Tubes removed (salpingectomy) or blocked', '0.5%', 'Permanent; salpingectomy also lowers ovarian cancer risk', 'tubal'],
+  ['Sterilization (tubes)', 'Tubes removed (salpingectomy) or blocked', '0.5%', 'Permanent; salpingectomy also lowers ovarian cancer risk', 'tubal'],
   ['Vasectomy', 'Vas deferens divided', '0.15%', 'Permanent; safer and simpler than tubal surgery; semen test at 12 weeks', 'vas'],
   ['Injection (DMPA)', 'Stops ovulation', '4%', 'Every 13 weeks; delayed return of fertility; bone density falls (recovers)', ''],
-  ['Combined pill, patch or ring', 'Oestrogen + progestogen stop ovulation', '7%', 'Avoid with migraine with aura, smokers over 35, VTE, under 6 weeks postpartum', 'ring'],
-  ['Progestogen-only pill', 'Thickens mucus (desogestrel and drospirenone also stop ovulation)', '7%', 'Safe when oestrogen is contraindicated, including breastfeeding', ''],
+  ['Combined pill, patch or ring', 'Estrogen + progestogen stop ovulation', '7%', 'Avoid with migraine with aura, smokers over 35, VTE, under 6 weeks postpartum', 'ring'],
+  ['Progestogen-only pill', 'Thickens mucus (desogestrel and drospirenone also stop ovulation)', '7%', 'Safe when estrogen is contraindicated, including breastfeeding', ''],
   ['Male (external) condom', 'Barrier', '13%', 'Only common method that also prevents STIs', ''],
-  ['Lactational amenorrhoea', 'Suckling suppresses GnRH pulses', '2%', 'Only if under 6 months postpartum, no periods, and fully breastfeeding day and night', ''],
+  ['Lactational amenorrhea', 'Suckling suppresses GnRH pulses', '2%', 'Only if under 6 months postpartum, no periods, and fully breastfeeding day and night', ''],
   ['Withdrawal / fertility awareness', 'Avoids sperm in the fertile window', '20% / 2–23%', 'Needs regular cycles and commitment', ''],
 ];
 const GAH = [
   ['Testosterone', 'Periods stop', '1–6 months', '–'], ['Testosterone', 'Oily skin, acne', '1–6 months', '1–2 years'], ['Testosterone', 'Clitoral growth', '1–6 months', '1–2 years'],
   ['Testosterone', 'Vaginal atrophy', '1–6 months', '1–2 years'], ['Testosterone', 'Voice deepens (permanent)', '6–12 months', '1–2 years'], ['Testosterone', 'Facial and body hair', '6–12 months', '4–5 years'],
   ['Testosterone', 'Muscle mass, fat redistribution', '1–12 months', '2–5 years'],
-  ['Oestradiol (+ antiandrogen)', 'Fewer spontaneous erections, lower libido', '1–3 months', '3–6 months'], ['Oestradiol (+ antiandrogen)', 'Breast growth (permanent)', '3–6 months', '2–3 years'],
-  ['Oestradiol (+ antiandrogen)', 'Smaller testes, less sperm', '3–6 months', '2–3 years'], ['Oestradiol (+ antiandrogen)', 'Softer skin, fat redistribution', '3–6 months', '2–5 years'],
-  ['Oestradiol (+ antiandrogen)', 'Body hair thinner (facial hair persists)', '6–12 months', '3 years or more'], ['Oestradiol (+ antiandrogen)', 'Voice', 'No change', '(voice therapy)'],
+  ['Estradiol (+ antiandrogen)', 'Fewer spontaneous erections, lower libido', '1–3 months', '3–6 months'], ['Estradiol (+ antiandrogen)', 'Breast growth (permanent)', '3–6 months', '2–3 years'],
+  ['Estradiol (+ antiandrogen)', 'Smaller testes, less sperm', '3–6 months', '2–3 years'], ['Estradiol (+ antiandrogen)', 'Softer skin, fat redistribution', '3–6 months', '2–5 years'],
+  ['Estradiol (+ antiandrogen)', 'Body hair thinner (facial hair persists)', '6–12 months', '3 years or more'], ['Estradiol (+ antiandrogen)', 'Voice', 'No change', '(voice therapy)'],
 ];
 
 // atlas pictures present in img/atlas (update when adding files)
@@ -112,11 +112,11 @@ export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
     <button class="btn" data-case="precocious">Case: early puberty</button>
   </details>
   <details class="grp"><summary>Menopause and hormone therapy</summary>
-    <p>The last period, confirmed after 12 months without one, at an average age of 51. Follicles run out, oestradiol and inhibin fall, so <b>FSH rises</b>. Before 40 it is premature ovarian insufficiency and needs hormones until the natural age of menopause.</p>
+    <p>The last period, confirmed after 12 months without one, at an average age of 51. Follicles run out, estradiol and inhibin fall, so <b>FSH rises</b>. Before 40 it is premature ovarian insufficiency and needs hormones until the natural age of menopause.</p>
     <ul><li><b>Symptoms:</b> hot flushes and night sweats, poor sleep, mood and memory change, joint aches, vaginal dryness and urinary symptoms (genitourinary syndrome).</li>
     <li><b>Long-term:</b> bone loss (osteoporosis) and higher cardiovascular risk.</li>
-    <li><b>Hormone therapy:</b> oestrogen relieves symptoms and protects bone. Anyone with a uterus also needs a progestogen to protect the endometrium. Transdermal oestrogen does not raise VTE risk. Breast cancer risk rises slightly with combined therapy used for years; starting under 60 or within 10 years of menopause has the best balance.</li>
-    <li><b>Without hormones:</b> SSRIs or SNRIs, gabapentin, fezolinetant (a neurokinin-3 receptor blocker) for flushes; vaginal moisturisers or low-dose vaginal oestrogen.</li></ul>
+    <li><b>Hormone therapy:</b> estrogen relieves symptoms and protects bone. Anyone with a uterus also needs a progestogen to protect the endometrium. Transdermal estrogen does not raise VTE risk. Breast cancer risk rises slightly with combined therapy used for years; starting under 60 or within 10 years of menopause has the best balance.</li>
+    <li><b>Without hormones:</b> SSRIs or SNRIs, gabapentin, fezolinetant (a neurokinin-3 receptor blocker) for flushes; vaginal moisturizers or low-dose vaginal estrogen.</li></ul>
     <button class="btn" data-case="menopause">Case: menopause</button> <button class="btn" data-case="gsm">Case: genitourinary syndrome</button>
   </details>
   <details class="grp"><summary>Contraception (shown on the model)</summary>
@@ -125,11 +125,11 @@ export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
     <button class="btn" data-case="ec">Case: emergency contraception</button> <button class="btn" data-case="iudperf">Case: lost IUD threads</button> <button class="btn" data-case="vasectomy">Case: vasectomy</button>
   </details>
   <details class="grp"><summary>Lactation</summary>
-    <ul><li><b>Development:</b> in pregnancy oestrogen grows the ducts, progesterone the lobules, and placental lactogen and prolactin prepare secretion; high progesterone stops milk coming in until the placenta is delivered.</li>
+    <ul><li><b>Development:</b> in pregnancy estrogen grows the ducts, progesterone the lobules, and placental lactogen and prolactin prepare secretion; high progesterone stops milk coming in until the placenta is delivered.</li>
     <li><b>Milk production:</b> suckling triggers <b>prolactin</b> from the anterior pituitary (makes milk) and <b>oxytocin</b> from the posterior pituitary (contracts myoepithelial cells, the let-down reflex, and also the uterus, which reduces bleeding).</li>
     <li><b>Colostrum</b> (days 1–3) is rich in IgA and protein; milk "comes in" on day 2–5. Supply is demand-led: frequent effective removal makes more milk.</li>
-    <li><b>Problems:</b> poor latch and nipple trauma, engorgement, blocked duct, mastitis and abscess, low supply; Sheehan syndrome causes failure to lactate after severe haemorrhage.</li>
-    <li>Most medicines are compatible with breastfeeding; avoid oestrogen-containing contraception in the first 6 weeks because it can reduce supply.</li></ul>
+    <li><b>Problems:</b> poor latch and nipple trauma, engorgement, blocked duct, mastitis and abscess, low supply; Sheehan syndrome causes failure to lactate after severe hemorrhage.</li>
+    <li>Most medicines are compatible with breastfeeding; avoid estrogen-containing contraception in the first 6 weeks because it can reduce supply.</li></ul>
     <button class="btn" data-f="lobes_L">Show the glandular lobes</button> <button class="btn" data-case="mastitis">Case: mastitis</button>
   </details>
   <details class="grp"><summary>Sexual response and its nerves</summary>
@@ -142,14 +142,14 @@ export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
   </details>
   <details class="grp"><summary>Inclusive care and gender-affirming treatment</summary>
     <ul><li><b>Ask, don't assume:</b> the name and pronouns a person uses, and an <b>organ inventory</b> (which organs they have now). Use the person's words for their body where possible.</li>
-    <li><b>Screen the organs present:</b> cervical screening for anyone with a cervix (offer self-sampling), breast screening by local guidance (including trans women after years on oestrogen and trans men with chest tissue left), and prostate assessment for anyone with a prostate (PSA is lower on oestrogen).</li>
-    <li><b>Contraception:</b> testosterone is not contraception. Pregnancy remains possible with a uterus and ovaries; sperm may remain on oestrogen.</li>
+    <li><b>Screen the organs present:</b> cervical screening for anyone with a cervix (offer self-sampling), breast screening by local guidance (including trans women after years on estrogen and trans men with chest tissue left), and prostate assessment for anyone with a prostate (PSA is lower on estrogen).</li>
+    <li><b>Contraception:</b> testosterone is not contraception. Pregnancy remains possible with a uterus and ovaries; sperm may remain on estrogen.</li>
     <li><b>Fertility:</b> discuss egg, sperm or embryo storage before hormones or surgery.</li>
     <li><b>Surgery options:</b> chest reconstruction (mastectomy) or breast augmentation; hysterectomy and oophorectomy; orchiectomy; vaginoplasty (penile skin inversion, needs lifelong dilation, the prostate stays in front of the neovagina); metoidioplasty or phalloplasty; facial and voice surgery.</li>
     <li><b>Trauma-informed exams:</b> explain, ask consent at each step, offer a chaperone, let the person pause or stop, use a small speculum and lubricant.</li></ul>
     ${table(['Hormone', 'Effect', 'Starts', 'Maximum'], GAH.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`))}
     <p class="small">Timelines from the Endocrine Society guideline (2017) and WPATH Standards of Care 8 (2022).</p>
-    <button class="btn" data-case="transmasc">Case: bleeding on testosterone</button> <button class="btn" data-case="transfem">Case: leg swelling on oestradiol</button>
+    <button class="btn" data-case="transmasc">Case: bleeding on testosterone</button> <button class="btn" data-case="transfem">Case: leg swelling on estradiol</button>
   </details>`;
 
   const openImg = (im, n, extra = '') => { if (innerWidth < 900) document.body.classList.remove('drawer'); const b = UI.popup('popI', n); b.innerHTML = `<h3>${esc(n)}</h3>${fig(im)}${extra}`; return b; };
@@ -185,7 +185,7 @@ export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
       focus = ['FMA23131']; note = 'The 4 cm rod sits just under the skin of the inner upper arm, over the triceps, away from the ulnar nerve.';
     } else if (k === 'ring') {
       const pts = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * 6.283; pts.push([1.6 * Math.cos(a), 80.2 + 1.05 * Math.sin(a), 8.0 - 1.2 * Math.sin(a)]); }
-      T(pts, 0.14, 0xf0f0f0, 'Vaginal ring around the cervix'); C.addOverlay({t:'cyst', on:'vagina', r:[1.9, 4.2, 2.6], col:0xe8a0a8, op:0.18, n:'Vagina (see-through)'}); focus = ['vagina', 'cervix']; note = 'The flexible ring sits high in the vagina around the cervix and releases oestrogen and progestogen through the vaginal wall.';
+      T(pts, 0.14, 0xf0f0f0, 'Vaginal ring around the cervix'); C.addOverlay({t:'cyst', on:'vagina', r:[1.9, 4.2, 2.6], col:0xe8a0a8, op:0.18, n:'Vagina (see-through)'}); focus = ['vagina', 'cervix']; note = 'The flexible ring sits high in the vagina around the cervix and releases estrogen and progestogen through the vaginal wall.';
     } else if (k === 'tubal') {
       C.addOverlay({t:'tint', ids:['tube_L', 'tube_R'], col:0x707070, a:0.75}); focus = ['tube_L', 'tube_R', 'uterus']; note = 'Both tubes removed (salpingectomy) or blocked: eggs and sperm cannot meet. Periods and hormones are unchanged.';
     } else if (k === 'vas') {

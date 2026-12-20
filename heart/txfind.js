@@ -7,8 +7,8 @@
   const me = document.currentScript, SEL = (me && me.dataset.sel) || '';
   const MIN = +(me && me.dataset.min) || 8;
   const ALIAS = {
-    pressor: 'norepinephrine noradrenaline vasopressin epinephrine adrenaline phenylephrine dopamine angiotensin',
-    vasopressor: 'norepinephrine noradrenaline vasopressin epinephrine adrenaline phenylephrine dopamine angiotensin',
+    pressor: 'norepinephrine norepinephrine vasopressin epinephrine epinephrine phenylephrine dopamine angiotensin',
+    vasopressor: 'norepinephrine norepinephrine vasopressin epinephrine epinephrine phenylephrine dopamine angiotensin',
     inotrope: 'dobutamine milrinone epinephrine dopamine levosimendan', abx: 'antibiotic vancomycin cefepime ceftriaxone piperacillin meropenem ampicillin',
     antibiotic: 'vancomycin cefepime ceftriaxone piperacillin meropenem ampicillin acyclovir', lytic: 'alteplase tenecteplase tpa tnk thrombolysis',
     tpa: 'alteplase tenecteplase thrombolysis', blood: 'transfusion prbc packed plasma ffp platelets cryoprecipitate', fluid: 'bolus crystalloid saline lactated albumin',

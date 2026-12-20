@@ -15,7 +15,7 @@
   const body = (o) => [
     {t: 'What this simulator is for', d: o.intro + '<br><br>This tour takes about a minute. Use <b>Next</b>, or tap <b>Show me</b> to open each part as we go. You can reopen it any time from <b>🧭 Start here</b>.'},
     {el: sel('canvas'), t: 'The 3D model', d: '<b>Drag</b> to turn it, <b>pinch or scroll</b> to zoom, two-finger drag to move. <b>Tap any part</b> for an info card; the card has <b>Best view</b> (turns the model to the clearest angle) and <b>On its own</b> (hides everything else). <b>Double-tap</b> empty space to take the skin off or put it back.'},
-    {el: sel('.vfmore'), t: 'Views', d: 'The pinned buttons jump to the most useful views. <b>More views</b> lists every view: cut-throughs, close-ups and regional views. Tap ☆ to pin your favourites.'},
+    {el: sel('.vfmore'), t: 'Views', d: 'The pinned buttons jump to the most useful views. <b>More views</b> lists every view: cut-throughs, close-ups and regional views. Tap ☆ to pin your favorites.'},
     {el: tab('exp'), go: click(tab('exp')), t: 'Explore', d: o.explore || 'Turn layers on and off and search any structure by name, abbreviation or everyday word. Picking a result lights it up on the model.'},
     {el: tab('cases'), go: click(tab('cases')), t: 'Cases', d: 'Pick a patient. The problem lights up on the model, the vitals change, and the case card walks you through the story, the findings and what to do next. Search cases by name, sign or drug.' + (o.cases ? ' ' + o.cases : '')},
     {pre: openCases, el: sel('.sdock button.cv'), go: () => window.CellView && window.CellView.open(), t: '▶ What\'s happening', d: 'Animated close-ups of what is going on at the <b>cell</b>, <b>tissue</b> and <b>organ</b> level, step by step. The list puts the close-ups that match your current case or selected part at the top (★). Most have a green treatment switch so you can watch the body respond.'},
@@ -31,9 +31,9 @@
     renal: body({intro: 'Kidneys, ureters, bladder and urethra down to the single nephron, with acid–base, electrolytes, dialysis and devices such as catheters and nephrostomies.',
       cases: 'Each case has a ⏭ Next-step timeline showing what happens hours and days later.',
       extra: [{el: tab('labsp'), go: click(tab('labsp')), t: 'Labs and gas', d: 'Blood results and blood gases for the case, with what each abnormal value means and the calculation behind it (anion gap, osmolal gap, FENa).'},
-        {el: tab('dial'), go: click(tab('dial')), t: 'Dialysis', d: 'How haemodialysis and CRRT work, with a running circuit you can change.'},
+        {el: tab('dial'), go: click(tab('dial')), t: 'Dialysis', d: 'How hemodialysis and CRRT work, with a running circuit you can change.'},
         {el: tab('chal'), go: click(tab('chal')), t: 'Treat', d: 'Choose treatments for the patient and see what each does in the nephron and to the labs.'}]}),
-    reproductive: body({intro: 'Female and male reproductive organs, the menstrual cycle, pregnancy, labour and delivery, with obstetric, gynaecological and urological emergencies.',
+    reproductive: body({intro: 'Female and male reproductive organs, the menstrual cycle, pregnancy, labor and delivery, with obstetric, gynecological and urological emergencies.',
       extra: [{el: tab('cyc'), go: click(tab('cyc')), t: 'Cycle and pregnancy', d: 'Move through the menstrual cycle day by day and pregnancy week by week; the organs, hormones and baby change on the model.'},
         {el: tab('chal'), go: click(tab('chal')), t: 'Treat', d: 'Choose treatments for the patient and see the result.'}]}),
     endocrine: body({intro: 'Every endocrine gland, the hormones they make, the feedback axes that control them, and endocrine emergencies such as DKA, adrenal crisis and thyroid storm.',
@@ -42,14 +42,14 @@
         {el: tab('chal'), go: click(tab('chal')), t: 'Treat', d: 'Choose treatments for the patient and watch glucose, sodium, potassium, blood pressure and the glands respond.'}]}),
     blood: [
       {t: 'What this simulator is for', d: 'A laboratory, not a body: full blood results for real-style patients, the blood film under the microscope, every calculation, and the reasoning written out step by step.<br><br>This tour takes about a minute. Use <b>Next</b>, or tap <b>Show me</b> to open each part.'},
-      {el: sel('[data-v="report"]'), go: click(sel('[data-v="report"]')), t: 'Lab report', d: 'The patient\'s results laid out like a real report. Abnormal values are coloured; <b>tap any result</b> for what it means, common causes up and down, and the next test to order. <b>Only abnormal</b> hides the normal ones; the units button switches to SI units.'},
+      {el: sel('[data-v="report"]'), go: click(sel('[data-v="report"]')), t: 'Lab report', d: 'The patient\'s results laid out like a real report. Abnormal values are colored; <b>tap any result</b> for what it means, common causes up and down, and the next test to order. <b>Only abnormal</b> hides the normal ones; the units button switches to SI units.'},
       {el: sel('[data-v="read"]'), go: click(sel('[data-v="read"]')), t: 'Interpretation', d: 'The results read for you in order of danger: sample problems first, then acid–base, oxygen, sodium and water, potassium and calcium, kidney, liver, blood cells and clotting, each with the reasoning steps.'},
       {el: sel('[data-v="calc"]'), go: click(sel('[data-v="calc"]')), t: 'Calculations', d: 'Anion gap, Winter\'s formula, osmolal gap, corrected sodium and calcium, A–a gradient, MELD, DIC score and more, filled in with this patient\'s numbers.'},
       {el: sel('[data-v="film"]'), go: click(sel('[data-v="film"]')), t: 'Microscope', d: 'The blood film for this patient (schistocytes, spherocytes, blasts, sickle cells and so on), with labels you can turn on and off.'},
-      {el: sel('[data-v="anim"]'), go: click(sel('[data-v="anim"]')), t: 'Animations', d: 'Animated scenes of what is happening in the blood: clotting, haemolysis, acid–base buffering, potassium shifts, iron, transfusion and more. The one matching your case is suggested first.'},
+      {el: sel('[data-v="anim"]'), go: click(sel('[data-v="anim"]')), t: 'Animations', d: 'Animated scenes of what is happening in the blood: clotting, hemolysis, acid–base buffering, potassium shifts, iron, transfusion and more. The one matching your case is suggested first.'},
       {el: tab('cases'), go: click(tab('cases')), t: 'Cases', d: 'Pick a patient by group, or search by disease, sign or test. The whole report changes to that patient\'s results.'},
       {el: tab('treat'), go: click(tab('treat')), t: 'Treat', d: 'Give treatments and watch the results change, with harms flagged when a choice is wrong for this patient.'},
-      {el: tab('learn'), go: click(tab('learn')), t: 'Learn and Review', d: 'Short lessons on each lab and stepwise approaches (how to read a gas, how to work up anaemia), then exam-style questions.'},
+      {el: tab('learn'), go: click(tab('learn')), t: 'Learn and Review', d: 'Short lessons on each lab and stepwise approaches (how to read a gas, how to work up anemia), then exam-style questions.'},
       {t: 'A good way to work through a case', d: '<ol style="margin:4px 0 0 18px;padding:0"><li>Pick a case and read the story.</li><li>Scan the <b>Lab report</b>, tapping anything abnormal.</li><li>Try to explain it yourself, then open <b>Interpretation</b> to check.</li><li>Look at the <b>Microscope</b> and <b>Animations</b>.</li><li>Choose treatments in <b>Treat</b>, then do the <b>Review</b> questions.</li></ol>'}]
   };
   const steps = TOURS[here]; if (!steps) return;

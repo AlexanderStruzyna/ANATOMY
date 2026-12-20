@@ -2,11 +2,11 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 S.push({id: 'alv-ards', sim: 'lungs', lv: 'Cell', title: 'Alveolus: gas exchange, then ARDS', zout: 'vent-organ', zin: null,
-  kw: /ards|alveol|gas exchange|hypox|oxygenat|pao2|fio2|peep|surfactant|pneumonia|aspiration|sepsis|edema|oedema|p\/f/i,
+  kw: /ards|alveol|gas exchange|hypox|oxygenat|pao2|fio2|peep|surfactant|pneumonia|aspiration|sepsis|edema|edema|p\/f/i,
   steps: [
     {t: 'Normal alveolus', d: 'Thin <b>type I cells</b> line the air sac; <b>type II cells</b> make surfactant, which lowers surface tension so the alveolus does not collapse at the end of a breath. The air–blood barrier is less than 1 µm thick.'},
-    {t: 'Gas exchange', d: 'Oxygen diffuses from alveolar gas (PAO₂ ≈ 100 mmHg) into the capillary and binds haemoglobin; CO₂ diffuses the other way. A red cell spends about 0.75 s in the capillary and is fully loaded within the first third.'},
-    {t: 'Injury: the capillary leaks', d: 'Sepsis, pneumonia, aspiration or trauma activate <b>neutrophils</b>, which release proteases and oxygen radicals. Endothelial and epithelial cells are damaged and protein-rich fluid floods the alveolus (non-cardiogenic oedema).'},
+    {t: 'Gas exchange', d: 'Oxygen diffuses from alveolar gas (PAO₂ ≈ 100 mmHg) into the capillary and binds hemoglobin; CO₂ diffuses the other way. A red cell spends about 0.75 s in the capillary and is fully loaded within the first third.'},
+    {t: 'Injury: the capillary leaks', d: 'Sepsis, pneumonia, aspiration or trauma activate <b>neutrophils</b>, which release proteases and oxygen radicals. Endothelial and epithelial cells are damaged and protein-rich fluid floods the alveolus (non-cardiogenic edema).'},
     {t: 'Hyaline membranes and collapse', d: 'Plasma proteins and dead cells form <b>hyaline membranes</b>. Surfactant is washed out and inactivated, so alveoli collapse (atelectasis). Blood passes airless alveoli without picking up oxygen: <b>shunt</b>. PaO₂/FiO₂ falls below 300 (mild), 200 (moderate) or 100 (severe).'}],
   tx: {on: 'Lung-protective ventilation + PEEP', d: 'PEEP holds collapsed alveoli open at end-expiration (recruitment) and spreads fluid over a larger area, so more blood meets air and oxygenation improves. Low tidal volume (6 mL/kg predicted body weight) and plateau pressure under 30 cmH₂O limit stretch injury. Prone positioning opens the back of the lungs. None of these remove the cause: treat the sepsis or pneumonia.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1218', '#060407');
@@ -43,7 +43,7 @@ S.push({id: 'alv-ards', sim: 'lungs', lv: 'Cell', title: 'Alveolus: gas exchange
     G.text(805, 235, 'SpO₂ ' + Math.round(Math.min(99, 80 + pf / 25)) + '%', {al: 'left', fs: 17}); G.text(805, 260, peep > .5 ? 'PEEP 14' : 'PEEP 5', {al: 'left', fs: 14, col: '#9fb3c2'});
   }});
 S.push({id: 'bronchospasm', sim: 'lungs', lv: 'Tissue', title: 'Airway in asthma and COPD: spasm, mucus and inflammation', zout: 'vent-organ',
-  kw: /asthma|copd|bronch|wheez|albuterol|salbutamol|ipratropium|status asthmaticus|auto.?peep|air.?trap|steroid|methylpred|magnesium/i,
+  kw: /asthma|copd|bronch|wheez|albuterol|albuterol|ipratropium|status asthmaticus|auto.?peep|air.?trap|steroid|methylpred|magnesium/i,
   steps: [
     {t: 'Normal small airway', d: 'Cross-section of a bronchiole: ciliated epithelium with goblet cells, a thin ring of <b>smooth muscle</b>, and an open lumen. Air moves with very little resistance.'},
     {t: 'Trigger: mast cells release', d: 'An allergen or irritant makes <b>mast cells</b> release histamine and leukotrienes; eosinophils gather. Vagal (acetylcholine) tone rises.'},
@@ -86,7 +86,7 @@ S.push({id: 'vent-organ', sim: 'lungs', lv: 'Organ', title: 'Cutaway: a ventilat
   kw: /ventilat|tidal|pneumothorax|tension|chest tube|needle decomp|barotrauma|plateau|intubat|mechanical/i,
   steps: [
     {t: 'Spontaneous breath', d: 'Normally the diaphragm drops and pleural pressure becomes more negative, pulling air in. The thin pleural space between lung and chest wall holds them together.'},
-    {t: 'Ventilator breath', d: 'A ventilator <b>pushes</b> air in with positive pressure. Pressure inside the chest rises during inspiration, which squeezes the great veins and can lower venous return and blood pressure, especially in hypovolaemic patients.'},
+    {t: 'Ventilator breath', d: 'A ventilator <b>pushes</b> air in with positive pressure. Pressure inside the chest rises during inspiration, which squeezes the great veins and can lower venous return and blood pressure, especially in hypovolemic patients.'},
     {t: 'Air leaks into the pleural space', d: 'A tear in the lung (barotrauma, a line, trauma) lets air into the pleural space. With each positive-pressure breath more air goes in and cannot get out: a one-way valve.'},
     {t: 'Tension: the heart cannot fill', d: 'The trapped air collapses the lung and pushes the mediastinum to the other side, kinking the vena cavae. Venous return falls: hypotension, rising peak pressures, falling SpO₂, absent breath sounds and, late, tracheal deviation.'}],
   tx: {on: 'Needle decompression / finger thoracostomy + chest tube', d: 'Releasing the trapped air (needle in the 2nd intercostal space midclavicular line or 4th–5th space anterior axillary line, then a chest tube) lets the lung re-expand and the mediastinum swing back. Venous return and blood pressure recover within seconds.', at: 2},

@@ -12,14 +12,14 @@ window.ORGAN_PARTS = {
  ]],
  ['Wall layers', [
   ['Epicardium (visceral pericardium)', 'Mesothelium over fat that holds the coronary arteries.', 'Outer heart surface; protects vessels.', 'Epicardial fat thickness tracks metabolic risk.'],
-  ['Myocardium', 'Thick layer of cardiac muscle in spiral bundles; left ventricle about 1 cm, right about 3 to 5 mm.', 'Pumps blood.', 'Ischaemia spreads from subendocardium outward: subendocardial (NSTEMI) vs transmural (STEMI) infarction.', 'myocardium histology'],
+  ['Myocardium', 'Thick layer of cardiac muscle in spiral bundles; left ventricle about 1 cm, right about 3 to 5 mm.', 'Pumps blood.', 'Ischemia spreads from subendocardium outward: subendocardial (NSTEMI) vs transmural (STEMI) infarction.', 'myocardium histology'],
   ['Endocardium', 'Endothelium and connective tissue lining chambers and valves.', 'Smooth, non-thrombogenic surface.', 'Infective endocarditis: vegetations on valves (Staph aureus, strep viridans).', 'infective endocarditis vegetation'],
   ['Fibrous skeleton', 'Four fibrous rings around the valves joined by fibrous trigones.', 'Anchors valves and insulates atria from ventricles electrically.', 'Only the AV node and bundle of His cross it; accessory pathways (WPW) bypass it.'],
  ]],
  ['Cells', [
   ['Cardiomyocytes', 'Branched, striated cells with one or two central nuclei, packed with mitochondria.', 'Contract in response to calcium released from the sarcoplasmic reticulum.', 'Release troponin I or T when injured: the key marker of myocardial infarction.', 'cardiomyocyte'],
   ['Intercalated discs', 'Step-like junctions with desmosomes and gap junctions.', 'Hold cells together and let current spread so the heart contracts as one (functional syncytium).', 'Desmosome mutations cause arrhythmogenic right ventricular cardiomyopathy.'],
-  ['Sarcomere', 'Repeating unit of actin and myosin between Z lines, about 2.2 micrometres at optimum stretch.', 'Generates force; more stretch gives stronger contraction (Frank-Starling law).', 'Mutations in myosin and other sarcomere proteins cause hypertrophic cardiomyopathy.'],
+  ['Sarcomere', 'Repeating unit of actin and myosin between Z lines, about 2.2 micrometers at optimum stretch.', 'Generates force; more stretch gives stronger contraction (Frank-Starling law).', 'Mutations in myosin and other sarcomere proteins cause hypertrophic cardiomyopathy.'],
   ['Cardiac fibroblasts', 'Make the collagen network.', 'Support; form scar after infarction.', 'Scar is the substrate for ventricular tachycardia; seen as late gadolinium enhancement on MRI.'],
  ]],
 ]},
@@ -50,7 +50,7 @@ window.ORGAN_PARTS = {
  ['Left ventricle', [
   ['LV free wall', 'Thick (about 10 mm), conical.', 'Generates about 120 mmHg systolic pressure.', 'Hypertrophies with hypertension and aortic stenosis; wall-motion abnormalities on echo map to coronary territories.'],
   ['Interventricular septum', 'Muscular below, a thin membranous part just below the aortic valve.', 'Separates ventricles and contracts with the LV.', 'Most VSDs are membranous; post-infarct septal rupture: new loud murmur and shock days after MI.'],
-  ['Papillary muscles (anterolateral and posteromedial)', 'Two large muscles holding the mitral chordae.', 'Prevent mitral prolapse.', 'Posteromedial has single supply (often RCA): ruptures in inferior MI, causing acute severe mitral regurgitation and flash pulmonary oedema.'],
+  ['Papillary muscles (anterolateral and posteromedial)', 'Two large muscles holding the mitral chordae.', 'Prevent mitral prolapse.', 'Posteromedial has single supply (often RCA): ruptures in inferior MI, causing acute severe mitral regurgitation and flash pulmonary edema.'],
   ['LV apex', 'Points down, left and forward.', 'Apex beat at the 5th intercostal space, mid-clavicular line.', 'Displaced in dilated cardiomyopathy; apical aneurysm and thrombus after anterior MI; Takotsubo ballooning.'],
   ['LV outflow tract', 'Smooth region below the aortic valve.', 'Outflow.', 'Dynamic obstruction in hypertrophic cardiomyopathy (worse with dehydration and inotropes).'],
  ]],
@@ -61,7 +61,7 @@ window.ORGAN_PARTS = {
  groups:[
  ['Atrioventricular valves', [
   ['Tricuspid valve', 'Anterior, posterior and septal leaflets; area about 7 cm².', 'Stops backflow into the right atrium.', 'Endocarditis in people who inject drugs; regurgitation with RV dilation and pacing leads.'],
-  ['Mitral valve', 'Anterior and posterior leaflets; area 4 to 6 cm².', 'Stops backflow into the left atrium.', 'Mitral stenosis (rheumatic): AF, pulmonary oedema; mitral regurgitation; prolapse (late systolic click). Transcatheter edge-to-edge repair (clip).', 'mitral valve'],
+  ['Mitral valve', 'Anterior and posterior leaflets; area 4 to 6 cm².', 'Stops backflow into the left atrium.', 'Mitral stenosis (rheumatic): AF, pulmonary edema; mitral regurgitation; prolapse (late systolic click). Transcatheter edge-to-edge repair (clip).', 'mitral valve'],
   ['Annulus', 'Fibrous ring that the leaflets hang from.', 'Gives valve shape.', 'Dilates with the ventricle: functional regurgitation; mitral annular calcification in the elderly.'],
   ['Chordae tendineae', 'Collagen cords from papillary muscles to the leaflet edges.', 'Stop leaflets flipping into the atrium.', 'Chordal rupture causes a flail leaflet.', 'chordae tendineae'],
  ]],
@@ -69,7 +69,7 @@ window.ORGAN_PARTS = {
   ['Pulmonary valve', 'Three cusps at the top of the RV outflow tract.', 'Prevents backflow from the pulmonary artery.', 'Pulmonary stenosis in Noonan syndrome and tetralogy of Fallot.'],
   ['Aortic valve', 'Right, left and non-coronary cusps; area 3 to 4 cm².', 'Prevents backflow from the aorta.', 'Aortic stenosis (calcific or bicuspid): angina, syncope, heart failure; area under 1 cm² is severe; TAVI. Bicuspid valve in about 1 to 2% of people.', 'aortic stenosis calcified valve'],
   ['Sinuses of Valsalva', 'Three bulges in the aortic root behind the cusps; coronary arteries open from the right and left sinuses.', 'Eddies help close the valve and fill the coronaries in diastole.', 'Aneurysms of the sinus can rupture into the right heart.'],
-  ['Nodule and lunule', 'Thickened centre (nodule of Arantius) and thin crescent edges of each cusp.', 'Seal the closed valve.'],
+  ['Nodule and lunule', 'Thickened center (nodule of Arantius) and thin crescent edges of each cusp.', 'Seal the closed valve.'],
  ]],
  ['Valve tissue', [
   ['Valve layers', 'Fibrosa (collagen, outflow side), spongiosa (cushion) and ventricularis (elastic).', 'Strength with flexibility.', 'Myxomatous degeneration thickens the spongiosa (mitral prolapse); calcification starts in the fibrosa.'],
@@ -77,8 +77,8 @@ window.ORGAN_PARTS = {
  ]],
 ]},
 
-'Conduction system': {aka:['Conduction system', 'SA node', 'AV node', 'Bundle of His', 'Purkinje fibres', 'Sinoatrial node', 'Atrioventricular node'], sum:'Specialised muscle cells that start each beat and spread it in order: SA node, atria, AV node, His bundle, bundle branches, Purkinje fibres.',
- pics:[['Purkinje fibres histology', 'purkinje fibers heart histology'], ['Normal ECG', 'normal sinus rhythm ECG']],
+'Conduction system': {aka:['Conduction system', 'SA node', 'AV node', 'Bundle of His', 'Purkinje fibers', 'Sinoatrial node', 'Atrioventricular node'], sum:'Specialized muscle cells that start each beat and spread it in order: SA node, atria, AV node, His bundle, bundle branches, Purkinje fibers.',
+ pics:[['Purkinje fibers histology', 'purkinje fibers heart histology'], ['Normal ECG', 'normal sinus rhythm ECG']],
  groups:[
  ['Pathway', [
   ['Sinoatrial node', 'Crescent of pacemaker cells at the junction of SVC and right atrium, under the epicardium.', 'Fires 60 to 100 times a minute (funny current If, then calcium spikes).', 'Sick sinus syndrome; supplied by the RCA in about 60%: inferior MI can cause sinus bradycardia. Ivabradine blocks If.'],
@@ -87,12 +87,12 @@ window.ORGAN_PARTS = {
   ['Bundle of His', 'Penetrates the fibrous skeleton into the top of the muscular septum.', 'Only normal electrical link between atria and ventricles.', 'His-bundle pacing mimics normal activation; injured in valve surgery and TAVI.'],
   ['Right bundle branch', 'Thin bundle down the septum and moderator band.', 'Activates the right ventricle.', 'RBBB: RSR\' in V1, wide S in I and V6; new RBBB can signal PE.'],
   ['Left bundle branch and fascicles', 'Wide sheet splitting into anterior and posterior fascicles.', 'Activates the left ventricle.', 'New LBBB with symptoms may be STEMI equivalent (Sgarbossa criteria); bifascicular block.'],
-  ['Purkinje fibres', 'Large pale cells under the endocardium with fast conduction (2 to 4 m/s).', 'Spread excitation from apex upward so ventricles squeeze from apex to base.', 'Can fire on their own at 20 to 40/min (ventricular escape); sources of ectopy and VF triggers.', 'purkinje fibres'],
+  ['Purkinje fibers', 'Large pale cells under the endocardium with fast conduction (2 to 4 m/s).', 'Spread excitation from apex upward so ventricles squeeze from apex to base.', 'Can fire on their own at 20 to 40/min (ventricular escape); sources of ectopy and VF triggers.', 'purkinje fibers'],
  ]],
  ['Cell electrophysiology', [
-  ['Pacemaker action potential', 'Slow phase-4 depolarisation, calcium-driven upstroke, no plateau.', 'Automaticity.', 'Sympathetic tone steepens phase 4 (faster rate); vagal tone and acetylcholine flatten it.'],
-  ['Ventricular action potential', 'Phases 0 (sodium in), 1, 2 (calcium plateau), 3 (potassium out), 4 (rest).', 'Long plateau prevents tetany and sets the QT interval.', 'Class I drugs block Na (wide QRS); class III block K (long QT, torsades); hyperkalaemia flattens P, peaks T and widens QRS.'],
-  ['Autonomic innervation', 'Vagus to SA and AV nodes; sympathetic fibres to all of the heart.', 'Rate and contractility control.', 'Atropine blocks vagal slowing; heart transplants are denervated (atropine does not work).'],
+  ['Pacemaker action potential', 'Slow phase-4 depolarization, calcium-driven upstroke, no plateau.', 'Automaticity.', 'Sympathetic tone steepens phase 4 (faster rate); vagal tone and acetylcholine flatten it.'],
+  ['Ventricular action potential', 'Phases 0 (sodium in), 1, 2 (calcium plateau), 3 (potassium out), 4 (rest).', 'Long plateau prevents tetany and sets the QT interval.', 'Class I drugs block Na (wide QRS); class III block K (long QT, torsades); hyperkalemia flattens P, peaks T and widens QRS.'],
+  ['Autonomic innervation', 'Vagus to SA and AV nodes; sympathetic fibers to all of the heart.', 'Rate and contractility control.', 'Atropine blocks vagal slowing; heart transplants are denervated (atropine does not work).'],
  ]],
 ]},
 
@@ -114,7 +114,7 @@ window.ORGAN_PARTS = {
  ]],
  ['Vessel wall and disease', [
   ['Atherosclerotic plaque', 'Lipid core under a fibrous cap in the intima.', 'Pathology.', 'Thin-cap plaques rupture and trigger thrombus: acute coronary syndrome. Treat with aspirin, P2Y12 inhibitor, anticoagulant, PCI.', 'atherosclerotic plaque'],
-  ['Collateral vessels', 'Small links between coronary territories that grow with chronic ischaemia.', 'Back-up supply.', 'Explain why chronic total occlusions may cause no infarct.'],
+  ['Collateral vessels', 'Small links between coronary territories that grow with chronic ischemia.', 'Back-up supply.', 'Explain why chronic total occlusions may cause no infarct.'],
  ]],
 ]},
 

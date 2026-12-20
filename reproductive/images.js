@@ -3,19 +3,19 @@
 export const IMG = {
  "pph": {
   "src": "img/pph.jpg",
-  "cap": "Balloon tamponade inside the uterus controlling postpartum haemorrhage",
+  "cap": "Balloon tamponade inside the uterus controlling postpartum hemorrhage",
   "credit": "Ida A et al., Case reports in obstetrics and gynecology 2015, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4410535"
  },
  "previa": {
   "src": "img/previa.jpg",
-  "cap": "Ultrasound: anterior placenta previa over a previous caesarean scar",
+  "cap": "Ultrasound: anterior placenta previa over a previous cesarean scar",
   "credit": "Adu-Bredu T et al., Ultrasound in obstetrics & gynecology : the official journal of the International Society of Ultrasound in Obstetrics and Gynecology 2024, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11693827"
  },
  "hellp": {
   "src": "img/hellp.jpg",
-  "cap": "CT after delivery: right subcapsular liver haematoma (HELLP syndrome)",
+  "cap": "CT after delivery: right subcapsular liver hematoma (HELLP syndrome)",
   "credit": "Villart A et al., Case reports in women's health 2023, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10637892"
  },
@@ -99,7 +99,7 @@ export const IMG = {
  },
  "prolapse": {
   "src": "img/prolapse.jpg",
-  "cap": "Uterine procidentia: the uterus and an ulcerated cervix lie outside the introitus (here with a cervical tumour)",
+  "cap": "Uterine procidentia: the uterus and an ulcerated cervix lie outside the introitus (here with a cervical tumor)",
   "credit": "Dawkins JC et al., Gynecologic oncology reports 2018, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6106706"
  },
@@ -135,7 +135,7 @@ export const IMG = {
  },
  "varicocele": {
   "src": "img/varicocele.jpg",
-  "cap": "Colour Doppler: dilated pampiniform veins around the left testis (varicocele)",
+  "cap": "Color Doppler: dilated pampiniform veins around the left testis (varicocele)",
   "credit": "Ravikanth R et al., Journal of medical ultrasound 2018, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6314089"
  },
@@ -205,21 +205,21 @@ export const IMG = {
   "credit": "Na ED et al., Clinical and experimental reproductive medicine 2012, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3548078"
  },
- "abruption": {"src": "img/abruption.jpg", "cap": "Couvelaire uterus at caesarean: blood has tracked into the myometrium after a severe placental abruption", "credit": "Figueroa J et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12476899"},
- "preeclampsia": {"src": "img/preeclampsia.jpg", "cap": "MRI (FLAIR, DWI, ADC): posterior reversible encephalopathy (PRES) with vasogenic oedema in severe pre-eclampsia", "credit": "Mai H et al., BMC pregnancy and childbirth 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8487467"},
- "eclampsia": {"src": "img/eclampsia.jpg", "cap": "MRI (FLAIR, DWI, ADC) in eclampsia: parieto-occipital vasogenic oedema of PRES", "credit": "Mai H et al., BMC pregnancy and childbirth 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8487467"},
+ "abruption": {"src": "img/abruption.jpg", "cap": "Couvelaire uterus at cesarean: blood has tracked into the myometrium after a severe placental abruption", "credit": "Figueroa J et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12476899"},
+ "preeclampsia": {"src": "img/preeclampsia.jpg", "cap": "MRI (FLAIR, DWI, ADC): posterior reversible encephalopathy (PRES) with vasogenic edema in severe pre-eclampsia", "credit": "Mai H et al., BMC pregnancy and childbirth 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8487467"},
+ "eclampsia": {"src": "img/eclampsia.jpg", "cap": "MRI (FLAIR, DWI, ADC) in eclampsia: parieto-occipital vasogenic edema of PRES", "credit": "Mai H et al., BMC pregnancy and childbirth 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8487467"},
  "variable": {"src": "img/variable.jpg", "cap": "CTG: repetitive decelerations with each contraction (fetal heart rate above, contractions below)", "credit": "Fogelberg M et al., European journal of obstetrics & gynecology and reproductive biology: X 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12083902"},
  "gdm": {"src": "img/gdm.jpg", "cap": "Ultrasound in diabetic pregnancy: measuring fetal fat (subscapular, abdominal wall, thigh) and liver length, markers of macrosomia", "credit": "Stanirowski PJ et al., Diabetology & metabolic syndrome 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7893855"},
  "hg": {"src": "img/hg.jpg", "cap": "MRI FLAIR: medial thalamic hyperintensity of Wernicke encephalopathy after hyperemesis gravidarum", "credit": "Jdidia NB et al., The Pan African medical journal 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8817192"},
  "fibroids": {"src": "img/fibroids.jpg", "cap": "Cut surface of uterine leiomyomas: firm, whorled, well-circumscribed nodules", "credit": "Barry L et al., Case reports in endocrinology 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8445707"},
- "pmb": {"src": "img/pmb.jpg", "cap": "Transvaginal ultrasound: thickened, heterogeneous endometrium with an endometrial tumour", "credit": "Siu WYS et al., World journal of clinical cases 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10424008"},
+ "pmb": {"src": "img/pmb.jpg", "cap": "Transvaginal ultrasound: thickened, heterogeneous endometrium with an endometrial tumor", "credit": "Siu WYS et al., World journal of clinical cases 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10424008"},
  "cxca": {"src": "img/cxca.jpg", "cap": "MRI (T2 and diffusion): cervical cancer seen as an intermediate-signal mass in the cervix", "credit": "Jeong SY et al., Cancers 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8750208"},
  "bph": {"src": "img/bph.jpg", "cap": "Ultrasound: enlarged prostate median lobe bulging into the bladder (intravesical prostatic protrusion)", "credit": "Thekumpadam Puthenveetil R et al., Asian journal of urology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5730744"},
  "prca": {"src": "img/prca.jpg", "cap": "Prostate cancer bone metastases: bone scan (A) and PSMA PET (B) with fused pelvic images (C, D)", "credit": "Uslu-Beşli L et al., Turkish journal of medical sciences 2019, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7350868"},
  "hypog": {"src": "img/hypog.jpg", "cap": "Karyotype 47,XXY: Klinefelter syndrome (the extra X is arrowed)", "credit": "Kang BS et al., Korean circulation journal 2012, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3438267"},
  "hydrocele": {"src": "img/hydrocele.jpg", "cap": "Large hydrocele: clinical view, the opened tunica vaginalis at surgery, and ultrasound of the anechoic fluid around the testis", "credit": "Korrapati B et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11911711"},
  "chorio": {"src": "img/chorio.jpg", "cap": "Fetal membranes in chorioamnionitis (right) versus normal (left): neutrophils flooding the chorion and decidua", "credit": "Cappelletti M et al., Frontiers in immunology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7177011"},
- "pphhtn": {"src": "img/pph.jpg", "cap": "Balloon tamponade inside the uterus controlling postpartum haemorrhage", "credit": "Ida A et al., Case reports in obstetrics and gynecology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4410535"}
+ "pphhtn": {"src": "img/pph.jpg", "cap": "Balloon tamponade inside the uterus controlling postpartum hemorrhage", "credit": "Ida A et al., Case reports in obstetrics and gynecology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4410535"}
 };
 Object.assign(IMG, {
  "spermatocele": {
@@ -260,7 +260,7 @@ Object.assign(IMG, {
  },
  "lichen": {
   "src": "img/lichen.jpg",
-  "cap": "Histology of vulval lichen sclerosus: thinned epidermis over a pale, homogenised (sclerotic) band in the upper dermis",
+  "cap": "Histology of vulval lichen sclerosus: thinned epidermis over a pale, homogenized (sclerotic) band in the upper dermis",
   "credit": "Ed Uthman from Houston, TX, USA, Wikimedia Commons, CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lichen_sclerosus_of_the_vulva_(14083624654).jpg"
  },
@@ -320,7 +320,7 @@ Object.assign(IMG, {
  },
  "cystrupture": {
   "src": "img/cystrupture.jpg",
-  "cap": "Ultrasound: ruptured haemorrhagic ovarian cyst with free fluid",
+  "cap": "Ultrasound: ruptured hemorrhagic ovarian cyst with free fluid",
   "credit": "Mahfoud H et al., Cureus 2025, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12800711"
  },
@@ -332,7 +332,7 @@ Object.assign(IMG, {
  },
  "hymenimp": {
   "src": "img/hymenimp.jpg",
-  "cap": "Diagram: imperforate hymen with trapped menstrual blood distending the vagina and uterus (haematocolpos)",
+  "cap": "Diagram: imperforate hymen with trapped menstrual blood distending the vagina and uterus (hematocolpos)",
   "credit": "Dorthu L et al., Journal of the Belgian Society of Radiology 2024, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11428662"
  },
@@ -350,7 +350,7 @@ Object.assign(IMG, {
  },
  "testrupture": {
   "src": "img/testrupture.jpg",
-  "cap": "Ultrasound: ruptured testis with disrupted tunica albuginea and haematoma",
+  "cap": "Ultrasound: ruptured testis with disrupted tunica albuginea and hematoma",
   "credit": "Shams M et al., Cureus 2023, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10685986"
  },

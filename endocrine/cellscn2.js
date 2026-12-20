@@ -3,13 +3,13 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const SIM = 'endocrine';
 
-S.push({id: 'pit-adenoma', sim: SIM, lv: 'Organ', title: 'Pituitary tumour: pressing on the optic chiasm', zout: 'hpa-organ',
+S.push({id: 'pit-adenoma', sim: SIM, lv: 'Organ', title: 'Pituitary tumor: pressing on the optic chiasm', zout: 'hpa-organ',
   kw: /pituitar|adenoma|macroadenoma|prolactin|acromegal|chiasm|bitemporal|hemianop|apoplexy|cabergoline|bromocriptine|transsphenoidal|sella|cushing.?s disease/i,
   steps: [
-    {t: 'The pituitary in its saddle', d: 'The pituitary sits in the <b>sella turcica</b>, a bony cup in the skull base. Just above it, the <b>optic chiasm</b> carries the crossing fibres from the nasal half of each retina (which see the outer, temporal fields). On each side is the <b>cavernous sinus</b> with the carotid and nerves III, IV, V1, V2 and VI.'},
-    {t: 'A tumour grows', d: 'Most pituitary tumours are benign <b>adenomas</b>. Functioning ones make too much of one hormone: prolactin (no periods, milk, low libido), GH (acromegaly), ACTH (Cushing\'s disease). Non-functioning ones grow silently until they press on things.'},
-    {t: 'Up into the chiasm', d: 'A <b>macroadenoma</b> (&gt; 1 cm) grows upward out of the sella and presses on the middle of the chiasm, where the crossing fibres run: <b>bitemporal hemianopia</b>. Pressure on normal pituitary causes hypopituitarism; a stalk effect raises prolactin a little.'},
-    {t: 'Apoplexy', d: 'Sudden <b>bleeding or infarction</b> into the tumour: thunderclap headache, vision loss, eye-movement palsies (cavernous sinus), and <b>acute cortisol deficiency</b> that can cause shock.'}],
+    {t: 'The pituitary in its saddle', d: 'The pituitary sits in the <b>sella turcica</b>, a bony cup in the skull base. Just above it, the <b>optic chiasm</b> carries the crossing fibers from the nasal half of each retina (which see the outer, temporal fields). On each side is the <b>cavernous sinus</b> with the carotid and nerves III, IV, V1, V2 and VI.'},
+    {t: 'A tumor grows', d: 'Most pituitary tumors are benign <b>adenomas</b>. Functioning ones make too much of one hormone: prolactin (no periods, milk, low libido), GH (acromegaly), ACTH (Cushing\'s disease). Non-functioning ones grow silently until they press on things.'},
+    {t: 'Up into the chiasm', d: 'A <b>macroadenoma</b> (&gt; 1 cm) grows upward out of the sella and presses on the middle of the chiasm, where the crossing fibers run: <b>bitemporal hemianopia</b>. Pressure on normal pituitary causes hypopituitarism; a stalk effect raises prolactin a little.'},
+    {t: 'Apoplexy', d: 'Sudden <b>bleeding or infarction</b> into the tumor: thunderclap headache, vision loss, eye-movement palsies (cavernous sinus), and <b>acute cortisol deficiency</b> that can cause shock.'}],
   tx: {on: 'Cabergoline / surgery, hydrocortisone', d: '<b>Prolactinomas</b> shrink with a dopamine agonist (cabergoline), even large ones. Most others: <b>transsphenoidal surgery</b> through the nose. In apoplexy, give <b>hydrocortisone</b> first, then decompress if vision is threatened. Replace missing hormones (cortisol before thyroxine). Watch sodium after surgery (diabetes insipidus or SIADH).', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
     const grow = G.on(1), up = G.on(2), apo = G.on(3), tx = G.tx;
@@ -24,13 +24,13 @@ S.push({id: 'pit-adenoma', sim: SIM, lv: 'Organ', title: 'Pituitary tumour: pres
     const pr = 50 + size * 50;
     ctx.fillStyle = '#e0a0b8'; ctx.beginPath(); ctx.ellipse(300, 400 - size * 30, 60, 46, 0, 0, G.TAU); ctx.fill();
     if (size > .02) { ctx.fillStyle = apo > .3 && tx < .5 ? G.mix('#c08090', '#6a1020', apo) : '#c08090'; ctx.beginPath(); ctx.ellipse(300, 390 - size * 110, pr * .9, pr, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#8a4a60'; ctx.lineWidth = 2; ctx.stroke();
-      G.label(300, 390 - size * 110, apo > .3 && tx < .5 ? 'Bleed into the tumour' : 'Adenoma', 120, 220, {fs: 13, col: apo > .3 && tx < .5 ? '#ff9090' : undefined}); }
+      G.label(300, 390 - size * 110, apo > .3 && tx < .5 ? 'Bleed into the tumor' : 'Adenoma', 120, 220, {fs: 13, col: apo > .3 && tx < .5 ? '#ff9090' : undefined}); }
     // stalk + hypothalamus
     ctx.strokeStyle = '#d0a0b8'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(300, 360); ctx.lineTo(300, 200); ctx.stroke();
     // optic chiasm (X)
     const cy = 200 - Math.max(0, size - .5) * 60, press = Math.max(0, size - .45) * 2.2;
     ctx.strokeStyle = '#f0e0a0'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(130, 120); ctx.lineTo(470, cy + 80); ctx.moveTo(470, 120); ctx.lineTo(130, cy + 80); ctx.stroke();
-    G.label(300, cy + 40, press > .3 ? 'Crossing fibres squashed' : 'Optic chiasm', 300, 40, {fs: 13, col: press > .3 ? '#ffb090' : undefined});
+    G.label(300, cy + 40, press > .3 ? 'Crossing fibers squashed' : 'Optic chiasm', 300, 40, {fs: 13, col: press > .3 ? '#ffb090' : undefined});
     // visual fields
     const vf = (x, side) => { ctx.fillStyle = '#20303a'; ctx.beginPath(); ctx.arc(x, 200, 70, 0, G.TAU); ctx.fill();
       const lost = Math.min(1, press); ctx.fillStyle = '#9fd0e8'; ctx.beginPath(); ctx.arc(x, 200, 66, -Math.PI / 2, Math.PI / 2, side === 'L'); ctx.fill();
@@ -44,11 +44,11 @@ S.push({id: 'pit-adenoma', sim: SIM, lv: 'Organ', title: 'Pituitary tumour: pres
   }});
 
 S.push({id: 'storm', sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in overdrive', zout: 'hpa-organ', zin: 'thyroid',
-  kw: /storm|thyrotox|hyperthyroid|graves|toxic|ptu|propylthiouracil|methimazole|carbimazole|lugol|iodine|propranolol|burch|wartofsky|atrial fibrillation|tachycard/i,
+  kw: /storm|thyrotox|hyperthyroid|graves|toxic|ptu|propylthiouracil|methimazole|methimazole|lugol|iodine|propranolol|burch|wartofsky|atrial fibrillation|tachycard/i,
   steps: [
     {t: 'Thyroid hormone everywhere', d: 'T4 from the thyroid is converted to active <b>T3</b> in tissues. T3 enters nearly every cell and switches on genes: more Na⁺/K⁺ pumps, more mitochondria, more <b>β-adrenergic receptors</b>, more heat.'},
     {t: 'Graves\' disease', d: 'Antibodies stimulate the TSH receptor: a big, overactive gland, high T4/T3 with suppressed TSH. Weight loss, tremor, heat intolerance, palpitations, eye disease.'},
-    {t: 'Storm', d: 'A trigger (infection, surgery, iodine contrast, stopping antithyroid drugs, childbirth) tips it over: fever above 40, heart rate over 140 or fast AF, heart failure, agitation or delirium, vomiting and diarrhoea, jaundice. Mortality is 10–30%.'}],
+    {t: 'Storm', d: 'A trigger (infection, surgery, iodine contrast, stopping antithyroid drugs, childbirth) tips it over: fever above 40, heart rate over 140 or fast AF, heart failure, agitation or delirium, vomiting and diarrhea, jaundice. Mortality is 10–30%.'}],
   tx: {on: 'Beta-blocker, PTU, iodine, steroids', d: 'In this order: <b>propranolol</b> (blocks the β effects and T4→T3), <b>PTU</b> or methimazole (stops new synthesis; PTU also blocks conversion), then <b>iodine</b> at least an hour later (stops release; given first it fuels more hormone), <b>hydrocortisone</b> (blocks conversion, covers relative adrenal insufficiency). Cool, fluids, treat the trigger. Avoid aspirin (frees bound T4).', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1210', '#060404');
     const grv = G.on(1), st = G.on(2), tx = G.tx;
@@ -81,10 +81,10 @@ S.push({id: 'storm', sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in ove
 S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Phaeochromocytoma crisis: why alpha-block before beta-block', zin: 'hpa-organ',
   kw: /pheo|phaeo|pheochromocytoma|catecholamine|metanephrine|paraganglioma|phenoxybenzamine|doxazosin|alpha.?block|paroxysm|headache.*sweat|labile/i,
   steps: [
-    {t: 'Adrenal medulla', d: 'Chromaffin cells in the adrenal medulla store <b>adrenaline and noradrenaline</b> and release them with stress. Noradrenaline acts on <b>α₁</b> receptors (vessels constrict) and β₁ (heart faster, stronger); adrenaline also on β₂ (some vessels widen).'},
-    {t: 'A tumour releases them in bursts', d: 'A <b>phaeochromocytoma</b> releases catecholamines in surges: pounding <b>headache, sweating, palpitations</b>, pallor, and blood pressure that swings very high. Triggers: tumour handling, anaesthesia, contrast, some drugs (metoclopramide, glucagon, steroids, tricyclics).'},
+    {t: 'Adrenal medulla', d: 'Chromaffin cells in the adrenal medulla store <b>epinephrine and norepinephrine</b> and release them with stress. Norepinephrine acts on <b>α₁</b> receptors (vessels constrict) and β₁ (heart faster, stronger); epinephrine also on β₂ (some vessels widen).'},
+    {t: 'A tumor releases them in bursts', d: 'A <b>phaeochromocytoma</b> releases catecholamines in surges: pounding <b>headache, sweating, palpitations</b>, pallor, and blood pressure that swings very high. Triggers: tumor handling, anesthesia, contrast, some drugs (metoclopramide, glucagon, steroids, tricyclics).'},
     {t: 'The beta-blocker trap', d: 'If you give a <b>β-blocker first</b>, you remove β₂ vasodilation in muscle while α₁ constriction carries on unopposed: blood pressure can rise even higher, with heart failure or stroke.'}],
-  tx: {on: 'Alpha-blockade first, then beta', d: 'Crisis: IV phentolamine, nicardipine or nitroprusside, magnesium. Before surgery: <b>phenoxybenzamine or doxazosin for 10–14 days</b> with a high salt and fluid intake to refill the shrunken circulation, then add a β-blocker for tachycardia. After the tumour is removed, BP can fall sharply and glucose can drop.', at: 1},
+  tx: {on: 'Alpha-blockade first, then beta', d: 'Crisis: IV phentolamine, nicardipine or nitroprusside, magnesium. Before surgery: <b>phenoxybenzamine or doxazosin for 10–14 days</b> with a high salt and fluid intake to refill the shrunken circulation, then add a β-blocker for tachycardia. After the tumor is removed, BP can fall sharply and glucose can drop.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
     const burst = G.on(1), trap = G.on(2), tx = G.tx;
     const surge = burst * (.6 + .4 * G.pulse(.35)) * (1 - tx * .4);
@@ -112,11 +112,11 @@ S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Phaeochromocytoma crisis: why
   }});
 
 S.push({id: 'sodium-brain', sim: SIM, lv: 'Cell', title: 'Sodium and the brain: swelling, adapting, and correcting too fast', zin: 'thyroid',
-  kw: /hyponatr|hypernatr|sodium|siadh|osmotic demyelin|central pontine|ods|3% saline|hypertonic|water intoxic|cerebral oedema|cerebral edema|desmopressin|diabetes insipidus/i,
+  kw: /hyponatr|hypernatr|sodium|siadh|osmotic demyelin|central pontine|ods|3% saline|hypertonic|water intoxic|cerebral edema|cerebral edema|desmopressin|diabetes insipidus/i,
   steps: [
     {t: 'Water follows osmoles', d: 'Brain cells sit in a rigid skull. Water moves freely across their membranes toward whichever side has more dissolved particles (sodium outside, potassium and organic osmolytes inside).'},
-    {t: 'Sodium falls fast: the brain swells', d: 'If plasma sodium drops quickly (within 48 hours: marathon runners, MDMA, post-op, psychogenic polydipsia), water rushes into brain cells. <b>Cerebral oedema</b>: headache, vomiting, confusion, seizures, herniation.'},
-    {t: 'Over days: the brain adapts', d: 'Over 24–48 hours brain cells pump out K⁺, Cl⁻ and organic osmolytes (glutamate, taurine, myo-inositol) and shrink back to near-normal size. Chronic hyponatraemia is better tolerated, but now the cells have <b>few osmolytes</b> left.'},
+    {t: 'Sodium falls fast: the brain swells', d: 'If plasma sodium drops quickly (within 48 hours: marathon runners, MDMA, post-op, psychogenic polydipsia), water rushes into brain cells. <b>Cerebral edema</b>: headache, vomiting, confusion, seizures, herniation.'},
+    {t: 'Over days: the brain adapts', d: 'Over 24–48 hours brain cells pump out K⁺, Cl⁻ and organic osmolytes (glutamate, taurine, myo-inositol) and shrink back to near-normal size. Chronic hyponatremia is better tolerated, but now the cells have <b>few osmolytes</b> left.'},
     {t: 'Correcting too fast', d: 'If sodium is raised quickly, the outside becomes saltier than the adapted cells can match; they lose water and shrink. Oligodendrocytes in the <b>pons</b> are most vulnerable: <b>osmotic demyelination</b> days later (dysarthria, quadriparesis, "locked-in"). Highest risk: alcohol use, malnutrition, low potassium, liver disease, sodium below 120.'}],
   tx: {on: '3% saline bolus, then slow', d: 'Severe symptoms (seizure, coma): <b>100–150 mL of 3% saline</b> over 10 minutes, repeated up to 3 times, to raise sodium 4–6 mmol/L and stop the swelling. Then limit the rise to <b>8–10 mmol/L in 24 h</b> (less in high-risk patients). If sodium overshoots, re-lower it with dextrose water and desmopressin. Watch for a sudden water diuresis when the cause is removed.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#101418', '#040608');

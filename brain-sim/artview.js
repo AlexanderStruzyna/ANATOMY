@@ -42,7 +42,7 @@ const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function ui(){if(!ST.open)return;const fams=FAM.filter(f=>ARTS.some(e=>e.fam===f[0]));
  let h=`<div class="ah"><b>Arteries</b><button data-a="min" title="Fold">${ST.min?'▸ Open':'– Fold'}</button><button data-a="x" title="Close">✕</button></div>${ST.min?'':`<div class="tb">
  <button data-s="B" class="${ST.side==='B'?'on':''}">Both sides</button><button data-s="L" class="${ST.side==='L'?'on':''}">Left</button><button data-s="R" class="${ST.side==='R'?'on':''}">Right</button>
- <button data-a="all">All on</button><button data-a="none">All off</button><button data-a="col" class="${ST.col?'on':''}">Colour by artery</button>${ST.iso?'<button data-a="uniso" class="on">Show all families</button>':''}</div>`}`;
+ <button data-a="all">All on</button><button data-a="none">All off</button><button data-a="col" class="${ST.col?'on':''}">Color by artery</button>${ST.iso?'<button data-a="uniso" class="on">Show all families</button>':''}</div>`}`;
  if(!ST.min)
  for(const[k,n,c]of fams){const es=ARTS.filter(e=>e.fam===k&&sideOK(e));const names=[...new Set(es.filter(e=>!e.deco).map(nameOf))];
   const on=!ST.off.has(k)&&(!ST.iso||ST.iso===k);
@@ -75,5 +75,5 @@ const _open=open;const openSafe=()=>{ST.opening=true;try{_open()}finally{ST.open
 const btn=document.createElement('button');btn.className='vb';btn.id='artvBtn';btn.textContent='Arteries';btn.onclick=()=>ST.open?close():openSafe();
 const vw=document.getElementById('views');if(vw){const ang=document.getElementById('angBtn');vw.insertBefore(btn,ang||vw.firstChild)}
 window.ARTV={open:openSafe,close,state:ST,apply};
-if(typeof XE!=='undefined'&&typeof XV!=='undefined'){XV.artv=()=>{openSafe();return'Arteries view: switch each artery family on or off, isolate one with "Only", or colour them by family.'}}
+if(typeof XE!=='undefined'&&typeof XV!=='undefined'){XV.artv=()=>{openSafe();return'Arteries view: switch each artery family on or off, isolate one with "Only", or color them by family.'}}
 })();

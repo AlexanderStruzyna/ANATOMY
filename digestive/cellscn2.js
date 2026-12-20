@@ -18,13 +18,13 @@ function wall(G, x, y, w, o = {}) {
 }
 
 S.push({id: 'ulcer-bleed', sim: SIM, lv: 'Tissue', title: 'Bleeding peptic ulcer: acid, the artery and the endoscope', zout: 'portal-htn', zin: 'parietal',
-  kw: /ulcer|upper gi bleed|ugib|melaena|melena|haematemesis|hematemesis|coffee.?ground|nsaid|h\.? ?pylori|pylori|duodenal|gastroduodenal|glasgow.?blatchford|rockall|pantoprazole|endoscop/i,
+  kw: /ulcer|upper gi bleed|ugib|melaena|melena|hematemesis|hematemesis|coffee.?ground|nsaid|h\.? ?pylori|pylori|duodenal|gastroduodenal|glasgow.?blatchford|rockall|pantoprazole|endoscop/i,
   steps: [
     {t: 'Healthy stomach lining', d: 'A layer of <b>mucus and bicarbonate</b> covers the mucosa, prostaglandins keep the blood flow brisk, and cells are shed and replaced every few days. Acid at pH 1–2 sits on top without touching the cells.'},
     {t: 'The barrier fails', d: '<b>NSAIDs</b> block COX-1, so prostaglandins fall: less mucus, less bicarbonate, less blood flow. <b>H. pylori</b> damages the lining and raises acid. Acid and pepsin start to digest the wall.'},
-    {t: 'The ulcer burrows down', d: 'An ulcer goes through the muscularis mucosae into the submucosa. On the back wall of the duodenal bulb it can erode the <b>gastroduodenal artery</b>; on the lesser curve, the left gastric. Blood fills the lumen: haematemesis or coffee grounds, black melaena, a rising <b>urea (BUN)</b> from digested blood.'},
-    {t: 'Shock', d: 'Brisk arterial bleeding drops the blood pressure and raises the heart rate. Haemoglobin falls late, because the first sample is whole blood that has not yet been diluted.'}],
-  tx: {on: 'PPI drip, endoscopy and clips', d: 'Resuscitate (two large IVs, restrictive transfusion target Hb 7, or 8 with heart disease), high-dose <b>PPI</b> (acid melts clots; a pH above 6 lets the platelet plug hold), and <b>endoscopy within 24 hours</b>: adrenaline injection plus clips or heat on a visible vessel. If endoscopy fails, interventional radiology embolises the gastroduodenal artery. Treat H. pylori and stop NSAIDs.', at: 2},
+    {t: 'The ulcer burrows down', d: 'An ulcer goes through the muscularis mucosae into the submucosa. On the back wall of the duodenal bulb it can erode the <b>gastroduodenal artery</b>; on the lesser curve, the left gastric. Blood fills the lumen: hematemesis or coffee grounds, black melaena, a rising <b>urea (BUN)</b> from digested blood.'},
+    {t: 'Shock', d: 'Brisk arterial bleeding drops the blood pressure and raises the heart rate. Hemoglobin falls late, because the first sample is whole blood that has not yet been diluted.'}],
+  tx: {on: 'PPI drip, endoscopy and clips', d: 'Resuscitate (two large IVs, restrictive transfusion target Hb 7, or 8 with heart disease), high-dose <b>PPI</b> (acid melts clots; a pH above 6 lets the platelet plug hold), and <b>endoscopy within 24 hours</b>: epinephrine injection plus clips or heat on a visible vessel. If endoscopy fails, interventional radiology embolizes the gastroduodenal artery. Treat H. pylori and stop NSAIDs.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1012', '#060304');
     const fail = G.on(1), deep = G.on(2), shock = G.on(3), tx = G.tx;
     // lumen
@@ -107,11 +107,11 @@ S.push({id: 'ammonia', sim: SIM, lv: 'Organ', title: 'Ammonia: gut to liver to b
     const nh = Math.round(30 + leak * 90); G.readout(20, 20, 210, [['NH₃ ' + nh + ' µmol/L', nh > 60 ? '#ffb03a' : '#5fe08a'], [sw > .5 ? 'Grade 2–3: asterixis' : sw > .2 ? 'Grade 1: muddled' : 'Alert', sw > .2 ? '#ffb090' : '#9fb3c2']], 15);
   }});
 
-S.push({id: 'apap', sim: SIM, lv: 'Cell', title: 'Paracetamol (acetaminophen) overdose inside the liver cell', zout: 'ammonia',
-  kw: /paracetamol|acetaminophen|tylenol|napqi|acetylcysteine|\bnac\b|overdose|acute liver failure|alt|ast|transaminase|hepatotox/i,
+S.push({id: 'apap', sim: SIM, lv: 'Cell', title: 'Acetaminophen (acetaminophen) overdose inside the liver cell', zout: 'ammonia',
+  kw: /acetaminophen|acetaminophen|tylenol|napqi|acetylcysteine|\bnac\b|overdose|acute liver failure|alt|ast|transaminase|hepatotox/i,
   steps: [
-    {t: 'Normal dose', d: 'About 90% of paracetamol is made safe by <b>glucuronidation and sulfation</b> and leaves in urine. About 5–10% goes through <b>CYP2E1</b> to a toxic intermediate, <b>NAPQI</b>, which is instantly neutralised by <b>glutathione</b>.'},
-    {t: 'Overdose', d: 'The safe pathways saturate, so far more paracetamol is shunted to CYP2E1. Fasting, alcohol and malnutrition lower glutathione stores and make this worse.'},
+    {t: 'Normal dose', d: 'About 90% of acetaminophen is made safe by <b>glucuronidation and sulfation</b> and leaves in urine. About 5–10% goes through <b>CYP2E1</b> to a toxic intermediate, <b>NAPQI</b>, which is instantly neutralized by <b>glutathione</b>.'},
+    {t: 'Overdose', d: 'The safe pathways saturate, so far more acetaminophen is shunted to CYP2E1. Fasting, alcohol and malnutrition lower glutathione stores and make this worse.'},
     {t: 'Glutathione runs out', d: 'Once glutathione falls below about 30% of normal, free NAPQI binds mitochondrial proteins. The cells around the <b>central vein (zone 3)</b>, which have the most CYP2E1 and the least oxygen, die first.'},
     {t: 'Liver failure', d: 'ALT/AST climb into the thousands at 24–72 hours; INR rises (no clotting factors), glucose falls, lactate rises, ammonia rises, then kidney injury. The patient can look well on day 1.'}],
   tx: {on: 'Acetylcysteine (NAC)', d: '<b>N-acetylcysteine</b> rebuilds glutathione and also directly binds NAPQI. It is close to 100% protective if started within <b>8 hours</b> of ingestion, and still helps later. Decide using the 4-hour level on the treatment nomogram; for staggered or unknown timing, give it anyway. Activated charcoal within 1–2 hours. Refer for transplant by the King\'s College criteria.', at: 1},
@@ -195,9 +195,9 @@ S.push({id: 'gallstone', sim: SIM, lv: 'Organ', title: 'Gallstones: colic, chole
 S.push({id: 'sbo', sim: SIM, lv: 'Organ', title: 'Small bowel obstruction: distension, third spacing and strangulation', zin: 'ischaemia',
   kw: /obstruct|sbo|adhesion|hernia|volvulus|ileus|distension|distention|vomiting|nasogastric|\bng\b|air.?fluid|closed loop|strangulat/i,
   steps: [
-    {t: 'Normal transit', d: 'Peristalsis moves about 8–9 litres a day of swallowed fluid, saliva, gastric, biliary, pancreatic and intestinal secretions; nearly all of it is reabsorbed.'},
-    {t: 'A band blocks the bowel', d: 'Most small bowel obstructions are from <b>adhesions</b> after surgery, then hernias and tumours. Above the block the bowel keeps squeezing (colicky pain, high-pitched sounds) and starts to fill with gas and fluid.'},
-    {t: 'Distension and third spacing', d: 'The stretched wall stops absorbing and starts <b>secreting</b>. Litres of fluid sit in the lumen, the patient vomits: dehydration, low K⁺ and Cl⁻, a metabolic <b>alkalosis</b>, rising creatinine. X-ray: dilated loops with air–fluid levels.'},
+    {t: 'Normal transit', d: 'Peristalsis moves about 8–9 liters a day of swallowed fluid, saliva, gastric, biliary, pancreatic and intestinal secretions; nearly all of it is reabsorbed.'},
+    {t: 'A band blocks the bowel', d: 'Most small bowel obstructions are from <b>adhesions</b> after surgery, then hernias and tumors. Above the block the bowel keeps squeezing (colicky pain, high-pitched sounds) and starts to fill with gas and fluid.'},
+    {t: 'Distension and third spacing', d: 'The stretched wall stops absorbing and starts <b>secreting</b>. Liters of fluid sit in the lumen, the patient vomits: dehydration, low K⁺ and Cl⁻, a metabolic <b>alkalosis</b>, rising creatinine. X-ray: dilated loops with air–fluid levels.'},
     {t: 'Strangulation', d: 'Pressure in the wall and a twisted mesentery choke first the veins, then the arteries. The wall goes dusky, then black: constant pain, fever, tachycardia, rising <b>lactate</b>, peritonism. This is a surgical emergency.'}],
   tx: {on: 'Drip and suck (NG + IV fluid)', d: 'A <b>nasogastric tube</b> on suction empties the stomach and upper bowel, stops vomiting and lowers wall tension. <b>IV fluid with potassium</b> replaces the losses. Water-soluble contrast helps predict which adhesive obstructions will settle. Signs of strangulation, closed loop or a hernia mean <b>surgery</b>, not waiting.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#141012', '#050404');
@@ -226,17 +226,17 @@ S.push({id: 'sbo', sim: SIM, lv: 'Organ', title: 'Small bowel obstruction: diste
     if (str > .2 && tx < .8) { G.glow(200, 330, 200, '#5a1030', .4 * str); G.label(120, 400, 'Dusky, strangulated loop', 140, 560, {fs: 13, col: '#ff9090', a: str}); }
     if (tx > .05) { G.duct([[980, 20], [700, 30], [420, 60], [270, 98]], 4, {wall: '#e0e8f0', lum: '#a0b0c0', wt: 2, a: tx}); G.flow(8, 3, u => G.along([[270, 98], [420, 60], [700, 30], [980, 20]], u), .5, (x, y) => G.dot(x, y, 4, '#c0a060', 0, tx)); G.label(700, 30, 'NG tube on suction', 760, 110, {fs: 12, col: '#9ff0b0', a: tx}); }
     const k = (4.2 - d * 1.0 + tx * .5).toFixed(1), lac = (1 + str * 4 * (1 - tx * .2)).toFixed(1);
-    G.readout(640, 500, 300, [['K⁺ ' + k + '  HCO₃⁻ ' + Math.round(24 + d * 8 - str * 10), k < 3.5 ? '#ffb03a' : '#5fe08a'], ['Lactate ' + lac + (str > .5 ? '  → theatre' : ''), lac > 2 ? '#ff6060' : '#5fe08a']], 15);
+    G.readout(640, 500, 300, [['K⁺ ' + k + '  HCO₃⁻ ' + Math.round(24 + d * 8 - str * 10), k < 3.5 ? '#ffb03a' : '#5fe08a'], ['Lactate ' + lac + (str > .5 ? '  → operating room' : ''), lac > 2 ? '#ff6060' : '#5fe08a']], 15);
   }});
 
-S.push({id: 'ischaemia', sim: SIM, lv: 'Tissue', title: 'Mesenteric ischaemia: pain out of proportion', zout: 'sbo',
-  kw: /mesenteric|ischaem|ischem|sma|superior mesenteric|embol|af |atrial fib|lactate|bowel infarct|non.?occlusive|nomi|colitis/i,
+S.push({id: 'ischaemia', sim: SIM, lv: 'Tissue', title: 'Mesenteric ischemia: pain out of proportion', zout: 'sbo',
+  kw: /mesenteric|ischem|ischem|sma|superior mesenteric|embol|af |atrial fib|lactate|bowel infarct|non.?occlusive|nomi|colitis/i,
   steps: [
     {t: 'Villus blood supply', d: 'Each villus has an artery running up its core and a vein back down. This hairpin loop lets oxygen <b>short-circuit</b> across at the base, so the <b>villus tip</b> lives on the edge of hypoxia even in health.'},
     {t: 'The artery blocks', d: 'An <b>embolus</b> from atrial fibrillation lodges in the superior mesenteric artery just past the middle colic branch (or thrombosis on plaque; or low flow in shock on vasopressors). The pain is severe but the belly is soft: <b>pain out of proportion</b> to the examination.'},
-    {t: 'Mucosa dies first', d: 'Within hours the villus tips slough. Bacteria and toxins cross the broken lining. Bloody diarrhoea may appear. Lactate often rises late; a normal lactate does not exclude it. CT angiography is the test.'},
+    {t: 'Mucosa dies first', d: 'Within hours the villus tips slough. Bacteria and toxins cross the broken lining. Bloody diarrhea may appear. Lactate often rises late; a normal lactate does not exclude it. CT angiography is the test.'},
     {t: 'Transmural infarction', d: 'After 6–12 hours the whole wall dies: peritonitis, perforation, septic shock.'}],
-  tx: {on: 'Heparin and revascularise', d: 'Immediate <b>heparin</b>, fluids, broad antibiotics, then open the artery (embolectomy or endovascular stent) and <b>resect dead bowel</b>, often with a second-look operation at 24–48 hours. For non-occlusive ischaemia: treat the shock and reduce vasoconstrictors where possible.', at: 1},
+  tx: {on: 'Heparin and revascularize', d: 'Immediate <b>heparin</b>, fluids, broad antibiotics, then open the artery (embolectomy or endovascular stent) and <b>resect dead bowel</b>, often with a second-look operation at 24–48 hours. For non-occlusive ischemia: treat the shock and reduce vasoconstrictors where possible.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#141012', '#050404');
     const occ = G.on(1), muc = G.on(2), trans = G.on(3), tx = G.tx;
     const isch = occ * (1 - tx * .8);
@@ -266,11 +266,11 @@ S.push({id: 'ischaemia', sim: SIM, lv: 'Tissue', title: 'Mesenteric ischaemia: p
 S.push({id: 'cdiff', sim: SIM, lv: 'Tissue', title: 'C. difficile colitis: toxins and pseudomembranes', zout: 'ibd',
   kw: /c\.? ?diff|clostrid|difficile|pseudomembran|antibiotic.?associated|toxic megacolon|fidaxomicin|oral vancomycin|diarrh/i,
   steps: [
-    {t: 'Healthy colon', d: 'Trillions of normal bacteria fill every niche and turn primary bile acids into secondary bile acids, which stop <i>C. difficile</i> spores from germinating. This is <b>colonisation resistance</b>.'},
+    {t: 'Healthy colon', d: 'Trillions of normal bacteria fill every niche and turn primary bile acids into secondary bile acids, which stop <i>C. difficile</i> spores from germinating. This is <b>colonization resistance</b>.'},
     {t: 'Antibiotics clear the field', d: 'Clindamycin, cephalosporins, fluoroquinolones and broad-spectrum combinations wipe out the normal flora. Swallowed spores (from hands and surfaces; alcohol gel does not kill them) germinate.'},
-    {t: 'Toxins A and B', d: 'The bacteria release <b>toxins A and B</b>, which disable the colon cells\' cytoskeleton. Tight junctions open, cells die, fluid pours out: watery diarrhoea, cramps, fever, a high white count.'},
+    {t: 'Toxins A and B', d: 'The bacteria release <b>toxins A and B</b>, which disable the colon cells\' cytoskeleton. Tight junctions open, cells die, fluid pours out: watery diarrhea, cramps, fever, a high white count.'},
     {t: 'Pseudomembranes', d: 'Fibrin, mucus, white cells and dead cells form yellow-white plaques (<b>pseudomembranes</b>). Severe disease: WBC above 15, creatinine above 1.5; fulminant: shock, ileus, <b>toxic megacolon</b>.'}],
-  tx: {on: 'Oral vancomycin or fidaxomicin', d: 'Stop the trigger antibiotic if you can. Give <b>oral vancomycin</b> (it stays in the gut) or <b>fidaxomicin</b> (fewer relapses). Fulminant: higher-dose oral or rectal vancomycin plus IV metronidazole, and surgery (colectomy or loop ileostomy) for megacolon or perforation. Contact precautions and soap-and-water hand washing. Faecal transplant for repeated relapses.', at: 2},
+  tx: {on: 'Oral vancomycin or fidaxomicin', d: 'Stop the trigger antibiotic if you can. Give <b>oral vancomycin</b> (it stays in the gut) or <b>fidaxomicin</b> (fewer relapses). Fulminant: higher-dose oral or rectal vancomycin plus IV metronidazole, and surgery (colectomy or loop ileostomy) for megacolon or perforation. Contact precautions and soap-and-water hand washing. Fecal transplant for repeated relapses.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#14120f', '#050504');
     const abx = G.on(1), tox = G.on(2), psm = G.on(3), tx = G.tx;
     // crypts row
@@ -281,7 +281,7 @@ S.push({id: 'cdiff', sim: SIM, lv: 'Tissue', title: 'C. difficile colitis: toxin
     // normal flora
     const flora = 1 - abx * (1 - tx * .4);
     G.swarm(Math.round(6 + flora * 40), 2, 20, 40, 960, 250, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.fillStyle = ['#7fd6a0', '#9ac0f0', '#d0b0f0'][i % 3]; ctx.beginPath(); ctx.ellipse(0, 0, 9, 4, 0, 0, G.TAU); ctx.fill(); ctx.restore(); }, 5);
-    if (flora > .6) G.label(500, 120, 'Normal flora (colonisation resistance)', 500, 30, {fs: 13});
+    if (flora > .6) G.label(500, 120, 'Normal flora (colonization resistance)', 500, 30, {fs: 13});
     // C diff
     const cd = abx * (1 - tx * .85);
     G.swarm(Math.round(cd * 16), 7, 60, 120, 880, 180, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(.4 + i); ctx.fillStyle = G.rgba('#e8a040', Math.min(1, cd * 1.3)); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-14, -5, 28, 10, 5) : ctx.rect(-14, -5, 28, 10); ctx.fill(); ctx.fillStyle = '#fff0c0'; ctx.beginPath(); ctx.arc(10, 0, 4, 0, G.TAU); ctx.fill(); ctx.restore(); });
@@ -298,10 +298,10 @@ S.push({id: 'cdiff', sim: SIM, lv: 'Tissue', title: 'C. difficile colitis: toxin
   }});
 
 S.push({id: 'ibd', sim: SIM, lv: 'Tissue', title: 'Crohn\'s disease vs ulcerative colitis in the bowel wall', zin: 'cdiff',
-  kw: /crohn|ulcerative colitis|\buc\b|ibd|inflammatory bowel|fistula|stricture|skip lesion|granuloma|infliximab|adalimumab|vedolizumab|mesalamine|mesalazine|5-asa|toxic megacolon/i,
+  kw: /crohn|ulcerative colitis|\buc\b|ibd|inflammatory bowel|fistula|stricture|skip lesion|granuloma|infliximab|adalimumab|vedolizumab|mesalamine|mesalamine|5-asa|toxic megacolon/i,
   steps: [
     {t: 'Normal wall', d: 'Mucosa, submucosa, two layers of muscle and the serosa. The immune system tolerates trillions of gut bacteria behind a single layer of cells.'},
-    {t: 'Ulcerative colitis: the mucosa only', d: 'UC starts in the <b>rectum</b> and spreads continuously up the colon. Inflammation stays in the <b>mucosa</b>: crypt abscesses, bleeding, bloody diarrhoea with urgency, pseudopolyps. Risk: toxic megacolon and colon cancer.'},
+    {t: 'Ulcerative colitis: the mucosa only', d: 'UC starts in the <b>rectum</b> and spreads continuously up the colon. Inflammation stays in the <b>mucosa</b>: crypt abscesses, bleeding, bloody diarrhea with urgency, pseudopolyps. Risk: toxic megacolon and colon cancer.'},
     {t: 'Crohn\'s: the whole wall, in patches', d: 'Crohn\'s can hit anywhere from mouth to anus (most often the <b>terminal ileum</b>), with normal <b>skip</b> areas between. It is <b>transmural</b>: deep fissures, non-caseating <b>granulomas</b>, a cobblestone surface, strictures and <b>fistulas</b> to bowel, bladder, skin or perianal abscesses.'},
     {t: 'What the body shows', d: 'TNF-α and other cytokines drive both. Outside the gut: arthritis, uveitis, erythema nodosum, pyoderma gangrenosum, primary sclerosing cholangitis (UC), B12 and bile-salt malabsorption and kidney stones after ileal disease (Crohn\'s).'}],
   tx: {on: 'Steroids, then a biologic', d: 'Flares: corticosteroids (IV in severe UC). Maintenance: <b>5-ASA</b> for mild UC; <b>anti-TNF</b> (infliximab, adalimumab), vedolizumab (gut-selective), ustekinumab or JAK inhibitors for moderate–severe disease. Screen for TB and hepatitis B before biologics. Surgery: colectomy cures UC; Crohn\'s surgery saves bowel but does not cure.', at: 1},
@@ -329,10 +329,10 @@ S.push({id: 'ibd', sim: SIM, lv: 'Tissue', title: 'Crohn\'s disease vs ulcerativ
 S.push({id: 'appendicitis', sim: SIM, lv: 'Organ', title: 'Appendicitis: why the pain moves', zout: 'sbo',
   kw: /appendic|appendix|mcburney|rlq|right lower quadrant|periumbilical|rovsing|psoas|obturator sign|appendectomy/i,
   steps: [
-    {t: 'The appendix', d: 'A blind tube off the caecum, rich in lymphoid tissue. It hangs on a small mesentery carrying the single <b>appendicular artery</b>, an end artery with no backup.'},
-    {t: 'Blocked', d: 'A faecolith or swollen lymphoid tissue blocks the opening. Mucus keeps being made, pressure rises and bacteria multiply. Stretching the wall is felt by <b>visceral</b> nerves (T10) as dull pain around the <b>umbilicus</b>, with nausea and loss of appetite.'},
-    {t: 'Inflamed through the wall', d: 'Venous outflow is squeezed, the wall swells and inflammation reaches the serosa, touching the <b>parietal peritoneum</b>. Somatic nerves localise it: sharp pain moves to <b>McBurney\'s point</b> in the right lower quadrant. Guarding, Rovsing\'s, psoas or obturator signs, fever, raised WBC.'},
-    {t: 'Gangrene and perforation', d: 'The end artery thromboses, the wall dies and perforates (usually after 36–72 hours): an abscess, or generalised <b>peritonitis</b> with a rigid abdomen and sepsis.'}],
+    {t: 'The appendix', d: 'A blind tube off the cecum, rich in lymphoid tissue. It hangs on a small mesentery carrying the single <b>appendicular artery</b>, an end artery with no backup.'},
+    {t: 'Blocked', d: 'A fecolith or swollen lymphoid tissue blocks the opening. Mucus keeps being made, pressure rises and bacteria multiply. Stretching the wall is felt by <b>visceral</b> nerves (T10) as dull pain around the <b>umbilicus</b>, with nausea and loss of appetite.'},
+    {t: 'Inflamed through the wall', d: 'Venous outflow is squeezed, the wall swells and inflammation reaches the serosa, touching the <b>parietal peritoneum</b>. Somatic nerves localize it: sharp pain moves to <b>McBurney\'s point</b> in the right lower quadrant. Guarding, Rovsing\'s, psoas or obturator signs, fever, raised WBC.'},
+    {t: 'Gangrene and perforation', d: 'The end artery thromboses, the wall dies and perforates (usually after 36–72 hours): an abscess, or generalized <b>peritonitis</b> with a rigid abdomen and sepsis.'}],
   tx: {on: 'Antibiotics + appendicectomy', d: 'IV antibiotics and laparoscopic <b>appendicectomy</b>. Selected uncomplicated cases (no appendicolith) can be treated with antibiotics alone, with a recurrence risk of about 30–40%. A walled-off abscess is drained by radiology first and the appendix removed later.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14100f', '#050404');
     const blk = G.on(1), inf = G.on(2), perf = G.on(3), tx = G.tx;
@@ -347,13 +347,13 @@ S.push({id: 'appendicitis', sim: SIM, lv: 'Organ', title: 'Appendicitis: why the
     G.text(280, 30, 'WHERE THE PATIENT FEELS IT', {fs: 13, col: '#9fb3c2'});
     // appendix zoom right
     G.text(760, 30, 'THE APPENDIX', {fs: 13, col: '#9fb3c2'});
-    G.duct([[620, 120], [640, 220], [660, 300]], 50, {wall: '#d89a8a', lum: '#4a3028'}); G.label(620, 140, 'Caecum', 560, 70, {fs: 12});
+    G.duct([[620, 120], [640, 220], [660, 300]], 50, {wall: '#d89a8a', lum: '#4a3028'}); G.label(620, 140, 'Cecum', 560, 70, {fs: 12});
     const sw = 1 + blk * .5 + inf * .6 - tx * .6 * inf;
     const ap = [[650, 285], [740, 330], [820, 420], [850, 520]];
     const col = G.mix(G.mix('#e0a090', '#d03838', inf), '#3a2420', perf * (1 - tx));
     G.duct(ap, 14 * sw, {wall: col, lum: G.mix('#5a3024', '#e0d070', blk * .5), wt: 6 + inf * 6, a: 1 - tx * .75});
     G.duct([[620, 120], [640, 220], [660, 300]], 50, {wall: '#d89a8a', lum: '#4a3028'});
-    if (blk > .05) { G.dot(690, 305, 11, '#8a6a40', 0, blk * (1 - tx)); if (tx < .5) G.label(690, 305, 'Faecolith blocking the lumen', 900, 230, {fs: 12}); }
+    if (blk > .05) { G.dot(690, 305, 11, '#8a6a40', 0, blk * (1 - tx)); if (tx < .5) G.label(690, 305, 'Fecolith blocking the lumen', 900, 230, {fs: 12}); }
     // appendicular artery
     G.duct([[960, 300], [900, 380], [870, 470]], 4, {wall: perf > .5 && tx < .5 ? '#5a2a30' : '#d03040', lum: '#6a0c14', wt: 2});
     G.label(930, 330, 'Appendicular artery (end artery)', 870, 110, {fs: 12});

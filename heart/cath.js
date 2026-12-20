@@ -169,13 +169,13 @@
     for (const [a, l] of Object.entries(les.L)) {
       if (l.type === 'occ') out.push(`<b>${nm[a]}: 100% occlusion, TIMI 0 flow.</b> The dye stops in a stump; everything beyond is starved.` + (l.old ? ' Old occlusion: collaterals may fill the far vessel faintly.' : ' Fresh thrombus: this is the culprit. Open it now.'));
       if (l.type === 'sten') out.push(`<b>${nm[a]}: about ${Math.round(l.sev * 100)}% narrowing, TIMI 2 flow</b> (fills slowly). ` + (id === 'wellens' ? 'Wellens pattern: the artery has opened again, but it will close: stent it before a stress test does harm.' : id === 'dewinter' ? 'de Winter T waves: treat as a STEMI equivalent.' : 'Culprit for the NSTEMI: early invasive strategy within 24 hours for high-risk patients.'));
-      if (l.type === 'scad') out.push('<b>Long, smooth tapering narrowing</b> of the mid-distal LAD with no plaque: spontaneous coronary artery dissection (blood between the layers of the wall). Most heal by themselves: conservative care unless there is ongoing ischaemia or the left main is involved; stenting can spread the tear.');
+      if (l.type === 'scad') out.push('<b>Long, smooth tapering narrowing</b> of the mid-distal LAD with no plaque: spontaneous coronary artery dissection (blood between the layers of the wall). Most heal by themselves: conservative care unless there is ongoing ischemia or the left main is involved; stenting can spread the tear.');
       if (l.type === 'spasm') out.push('<b>Diffuse, beaded narrowing</b> that changes from one picture to the next: coronary vasospasm. Give intracoronary nitroglycerin and watch it open. Treat cocaine chest pain with benzodiazepines, nitrates and calcium channel blockers; avoid beta-blockers in acute intoxication.');
     }
     if (!Object.keys(les.L).length) {
       if (les.stents.size) out.push(`Stented ${[...les.stents].map(a => a.toUpperCase()).join(', ')}: the artery is open with brisk <b>TIMI 3 flow</b>. Dual antiplatelet therapy keeps the stent from clotting.`);
       else if (id === 'takotsubo') out.push('<b>Normal coronary arteries</b> despite ST elevation and a big apical wall motion problem: that is the key to Takotsubo cardiomyopathy. Diagnosis needs angiography first.');
-      else if (/myocarditis|peripartum|hfref/.test(id)) out.push('<b>Normal coronary arteries</b>: the weak muscle is not from blocked arteries (non-ischaemic cardiomyopathy).');
+      else if (/myocarditis|peripartum|hfref/.test(id)) out.push('<b>Normal coronary arteries</b>: the weak muscle is not from blocked arteries (non-ischemic cardiomyopathy).');
       else out.push('<b>Smooth arteries with brisk TIMI 3 flow</b>: no significant narrowing. Right-dominant circulation: the RCA gives the posterior descending artery and the AV nodal branch.');
     }
     info.innerHTML = out.join('<br><br>');

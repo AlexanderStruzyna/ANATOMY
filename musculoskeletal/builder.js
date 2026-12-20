@@ -107,20 +107,20 @@ function build() {
     const scale = e => { const c = JSON.parse(JSON.stringify(e)); if (c.d) for (const q in c.d) c.d[q] *= s; if (c.ang) c.ang[0] *= s; if (c.er) c.er *= s; if (c.tilt) c.tilt[0] *= s; if (c.tiltS) c.tiltS[0] *= s; return c; };
     const fx = J.fx.map(scale); if (J.nv) fx.push({nv:J.nv});
     return {...base, side:J.mid ? 'R' : side, t:`${J.n} dislocation (custom)`, r:J.r, k:'dislocation', layers:'bone', fx, tx:['reduce', 'splint'],
-      sum:`A ${Math.round(s * 100)} percent ${J.n.toLowerCase()} dislocation on the ${sd} side.`, exam:['Neurovascular exam before and after reduction', 'Look for associated fractures'], img:'X-ray in two planes before and after reduction.', mgmt:['Analgesia or procedural sedation, prompt reduction, immobilise, repeat neurovascular exam and imaging'], comp:['Neurovascular injury, recurrent instability, avascular necrosis (hip)']};
+      sum:`A ${Math.round(s * 100)} percent ${J.n.toLowerCase()} dislocation on the ${sd} side.`, exam:['Neurovascular exam before and after reduction', 'Look for associated fractures'], img:'X-ray in two planes before and after reduction.', mgmt:['Analgesia or procedural sedation, prompt reduction, immobilize, repeat neurovascular exam and imaging'], comp:['Neurovascular injury, recurrent instability, avascular necrosis (hip)']};
   }
   if (k === 'lig') {
     const key = $('#bl').value, g = +$('#bg').value, L = LIGS[key];
     const reg = /^(AC|CC)$/.test(key) ? 'shoulder' : /UCLE|RCL/.test(key) ? 'elbow' : /SL/.test(key) ? 'wrist' : /UCLT/.test(key) ? 'hand' : /ATFL|CFL|PTFL|DELT|SYND/.test(key) ? 'ankle' : key === 'PF' ? 'foot' : 'knee';
     return {...base, t:`${L.n}, grade ${g} (custom)`, r:reg, k:'ligament', a:'R', layers:'deep', fx:[{lig:{[key]:g}}], hide:reg === 'knee' ? ['patella'] : null, tx:g === 3 ? ['splint', 'repair'] : ['splint'],
-      sum:`Grade ${g} injury of the ${sd} ${L.n.toLowerCase()}: ${['', 'stretched with microscopic tears, stable', 'partially torn with some laxity', 'completely torn and unstable'][g]}.`, exam:['Stress test the ligament and compare with the other side', 'Check neighbouring ligaments and joint effusion'], img:'MRI or ultrasound for grade II and III.', mgmt:[g < 3 ? 'Protection, early motion, rehab' : 'Bracing or surgical repair or reconstruction, depending on ligament and patient goals'], comp:['Chronic instability, early arthritis']};
+      sum:`Grade ${g} injury of the ${sd} ${L.n.toLowerCase()}: ${['', 'stretched with microscopic tears, stable', 'partially torn with some laxity', 'completely torn and unstable'][g]}.`, exam:['Stress test the ligament and compare with the other side', 'Check neighboring ligaments and joint effusion'], img:'MRI or ultrasound for grade II and III.', mgmt:[g < 3 ? 'Protection, early motion, rehab' : 'Bracing or surgical repair or reconstruction, depending on ligament and patient goals'], comp:['Chronic instability, early arthritis']};
   }
   if (k === 'tear') {
     const m = $('#bm').value, g = +$('#bg2').value, f = $('#bf2').value / 100; const p = C.find(m, side)[0] || C.find1(m, 'M'); if (!p) return null;
     const fx = g === 1 ? [{col:[m], c:'#e0533c', k:0.7}] : [{tear:m, f, gap:g === 3 ? 2.6 : 1, partial:g === 2 ? 0.5 : 1}];
     if (g > 1) fx.push({mark:m, at:{f:[0.5, 1 - f, 0.5]}, k:'blood', r:[1.2, 1.8, 1.2]});
     return {...base, t:`${m.replace(/^./, c => c.toUpperCase())}, grade ${g} ${g === 1 ? 'strain' : g === 2 ? 'partial tear' : 'rupture'} (custom)`, r:regionOf(p), k:p.c === 'connective' ? 'tendon' : 'muscle', a:g === 3 ? 'U' : 'R', layers:'muscle', fx, tx:g === 3 ? ['rest', 'repair'] : ['rest'],
-      sum:`A grade ${g} injury of the ${sd} ${m}, ${Math.round(f * 100)} percent of the way down the muscle.`, exam:['Tenderness, palpable gap, strength against resistance, pain on stretch'], img:'Ultrasound or MRI.', mgmt:[g < 3 ? 'Relative rest, then progressive loading' : 'Surgical repair for tendon ruptures in active patients; otherwise rehab'], comp:['Re-injury, weakness, haematoma, compartment syndrome (rare)']};
+      sum:`A grade ${g} injury of the ${sd} ${m}, ${Math.round(f * 100)} percent of the way down the muscle.`, exam:['Tenderness, palpable gap, strength against resistance, pain on stretch'], img:'Ultrasound or MRI.', mgmt:[g < 3 ? 'Relative rest, then progressive loading' : 'Surgical repair for tendon ruptures in active patients; otherwise rehab'], comp:['Re-injury, weakness, hematoma, compartment syndrome (rare)']};
   }
   if (k === 'comp') {
     const [n, list, reg] = COMP[$('#bc').value], s = $('#bs2').value / 100;

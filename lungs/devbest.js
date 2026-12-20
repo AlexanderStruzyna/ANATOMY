@@ -9,7 +9,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // what to show for each device: fit points, view direction, layers to switch on, labels and the moving beads
 const SPEC = {
   ett: pos => ({t:'Endotracheal tube', g:'ett-' + pos, dir:[0.55, 0.1, 1], lay:{ribs:true, medi:true},
-    note:pos === 'R' ? 'Too deep: in the right main bronchus, the left lung gets no air' : pos === 'high' ? 'Too high: cuff at the cords, leak and risk of falling out' : pos === 'eso' ? 'In the oesophagus: no CO2 trace, stomach fills' : 'Tip 3–5 cm above the carina (T2–T4 on X-ray)',
+    note:pos === 'R' ? 'Too deep: in the right main bronchus, the left lung gets no air' : pos === 'high' ? 'Too high: cuff at the cords, leak and risk of falling out' : pos === 'eso' ? 'In the esophagus: no CO2 trace, stomach fills' : 'Tip 3–5 cm above the carina (T2–T4 on X-ray)',
     fit:() => [V(0.4, 33, 9), LM.carina, LM.hilum[0], LM.hilum[1]],
     lab:g => [['Mouth / teeth (21–23 cm mark)', V(0.4, 32, 9)], ['Vocal cords', V(LM.trTop.x, LM.trTop.y + 2.2, LM.trTop.z + 1)], ['Cuff', () => cuffOf(g)], ['Tube tip', () => g.userData.tip], ['Carina', LM.carina], ['Right main bronchus', LM.mainR], ['Left main bronchus', LM.mainL]],
     flow:'air'}),
@@ -29,9 +29,9 @@ const SPEC = {
     fit:() => [LM.rij[0], LM.svc[LM.svc.length - 1].clone().add(V(0, -4, 0)), LM.apex[0].clone().add(V(-3, 0, 0)), LM.apex[1]],
     lab:() => [['Right internal jugular', LM.rij[Math.floor(LM.rij.length / 3)]], ['Lung apex (pneumothorax risk)', LM.apex[0]], ['Superior vena cava', LM.svc[Math.floor(LM.svc.length / 2)]], ['Tip: cavo-atrial junction', LM.svc[LM.svc.length - 1]], ['Carina', LM.carina]], flow:'in'}),
   ngt: () => ({t:'Nasogastric tube', g:'ngt', dir:[0.9, 0.05, 0.6], lay:{ribs:true, medi:true, diaph:true},
-    note:'Down the oesophagus behind the trachea, through the diaphragm; tip 10 cm into the stomach, left of midline',
+    note:'Down the esophagus behind the trachea, through the diaphragm; tip 10 cm into the stomach, left of midline',
     fit:() => [V(0.2, 30, 7), LM.eso[LM.eso.length - 1].clone().add(V(2.5, -6, 0)), LM.carina],
-    lab:() => [['Oesophagus (behind the trachea)', LM.eso[Math.floor(LM.eso.length / 3)]], ['Carina (tube must stay midline, not branch)', LM.carina], ['Diaphragm', LM.eso[LM.eso.length - 1]], ['Tip in the stomach', LM.eso[LM.eso.length - 1].clone().add(V(2.5, -6, 1.5))]], flow:'in'}),
+    lab:() => [['Esophagus (behind the trachea)', LM.eso[Math.floor(LM.eso.length / 3)]], ['Carina (tube must stay midline, not branch)', LM.carina], ['Diaphragm', LM.eso[LM.eso.length - 1]], ['Tip in the stomach', LM.eso[LM.eso.length - 1].clone().add(V(2.5, -6, 1.5))]], flow:'in'}),
   bronch: () => ({t:'Bronchoscope', g:'bronch', dir:[0.4, 0.2, 1], lay:{medi:true}, see:true, note:'Through the tube, past the carina into the blocked bronchus to suction the plug',
     fit:() => [LM.trTop, LM.carina, LM.mainL, LM.mainR, LM.hilum[1]],
     lab:g => [['Carina', LM.carina], ['Scope tip', () => g.userData.tip], ['Left main bronchus', LM.mainL], ['Right main bronchus', LM.mainR]], flow:'out'}),
