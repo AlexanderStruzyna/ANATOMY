@@ -1,0 +1,165 @@
+# Differentials for the ICU staple cases added in PR #165 (alcohol withdrawal, delirium, toxidromes,
+# snakebite, major burns, neonatal resuscitation). US English, mg/dL.
+
+## awd | Alcohol withdrawal and delirium tremens
+@ brain-sim: eawd
+@ heart: dtaf
+@ blood: etoh_refeed
+- Alcohol withdrawal | Timed to the last drink (tremor 6 to 24 h, seizures 12 to 48 h, delirium tremens 48 to 96 h), coarse tremor, drenching sweat, visual hallucinations, heart rate over 120.
+- !Sepsis or meningitis | Fever with a source, raised lactate and white cells, neck stiffness; withdrawal and infection often coexist, so culture anyway.
+- !Subdural hematoma | A fall or head injury, focal signs or a fluctuating level that does not track the withdrawal timeline; CT head.
+- !Wernicke encephalopathy | Confusion with eye movement signs and ataxia, especially after glucose without thiamine.
+- Hepatic encephalopathy | Asterixis, jaundice, raised ammonia, a calm rather than storming patient.
+- Thyroid storm or sympathomimetic poisoning | Goiter and a suppressed TSH, or a stimulant history with dilated pupils and no tremor-on-withdrawal timeline.
+- Hypoglycemia | Check the glucose in every confused drinker before anything else.
+= Heavy daily drinking, symptoms that start 6 to 96 hours after the last drink, autonomic overactivity and a response to a benzodiazepine, with infection, head injury, thiamine deficiency and glucose excluded.
+* Treat with benzodiazepines, not antipsychotics: antipsychotics lower the seizure threshold and do nothing for the missing GABA effect.
+
+## awd-seizure | Seizure in a drinker
+@ brain-sim: eawsz
+- Alcohol withdrawal seizure | Generalized, brief, 12 to 48 hours after the last drink, one or two in a cluster, no focal onset.
+- !Hypoglycemia | A fingerstick glucose answers it in seconds.
+- !Hyponatremia | Sodium often under 120 (beer potomania, thiazides, SIADH).
+- !Traumatic intracranial bleed | Fall, anticoagulation, focal deficit, failure to recover; CT head.
+- !Meningitis or encephalitis | Fever, headache, neck stiffness, immunocompromise.
+- Nonconvulsive status epilepticus | Not waking 20 to 30 minutes after the seizure; EEG.
+- Drug-induced seizure | Tramadol, bupropion, isoniazid, local anesthetic, stimulant.
+= A generalized seizure inside the 12 to 48 hour window in a known heavy drinker, with glucose, sodium and imaging normal, that stops with a benzodiazepine and needs no long-term antiepileptic.
+* Phenytoin does not prevent alcohol withdrawal seizures.
+
+## icu-delirium | Confusion in the ICU (CAM-ICU positive)
+@ brain-sim: ecam ecamhypo
+- Delirium | Acute onset, fluctuating course, inattention (CAM-ICU feature 2), with a cause: infection, hypoxia, pain, drugs, retention, constipation, sleep loss.
+- !Stroke | Focal deficit, sudden onset, gaze deviation; image before calling it delirium.
+- !Nonconvulsive status epilepticus | Fluctuating consciousness with subtle twitching or gaze deviation and no other cause; EEG.
+- !Hypoglycemia or hypoxia or hypercapnia | Check glucose, saturation and a blood gas at the bedside.
+- !Wernicke encephalopathy | Malnourished, alcohol use, bariatric surgery, prolonged vomiting; give thiamine.
+- Drug effect or withdrawal | Benzodiazepines, anticholinergics, steroids, opioids; or withdrawal from alcohol, nicotine or a long-term benzodiazepine.
+- Dementia | Comes on over months, attention relatively preserved, no fluctuation; collateral history from family settles it.
+- Depression | Looks like hypoactive delirium but attention is usually intact and the onset is slow.
+= Features 1 (acute change or fluctuation) and 2 (inattention) plus either 3 (altered level of consciousness) or 4 (disorganized thinking), with structural, metabolic and seizure causes excluded.
+* About three quarters of ICU delirium is hypoactive, and without routine screening most of it is recorded simply as "sedated".
+
+## anticholinergic-tox | Hot, dry and delirious
+@ nervous-system: x6_anticholinergic
+- Anticholinergic toxidrome | Dry skin and quiet bowel sounds with dilated pupils, retention, flushing, fever and an agitated mumbling delirium.
+- Sympathomimetic toxidrome | Soaked in sweat with active bowel sounds; otherwise nearly identical.
+- !Serotonin syndrome | Clonus and hyperreflexia, worse in the legs, within hours of a serotonergic drug.
+- !Neuroleptic malignant syndrome | Lead-pipe rigidity over days, very high creatine kinase, bradyreflexia.
+- !Sepsis or meningitis or encephalitis | Source, raised inflammatory markers, neck stiffness; lumbar puncture if in doubt.
+- !Heat stroke | Exertion or hot weather, temperature over 40 degrees C, often dry skin too.
+- Alcohol or sedative withdrawal | Timeline from the last drink or dose, tremor, seizures.
+- Thyroid storm | Goiter, suppressed TSH, atrial fibrillation, a precipitant.
+= A delirious patient who is dry in the axillae with quiet bowel sounds, dilated unreactive pupils and urinary retention, after an antihistamine, tricyclic, antispasmodic or jimsonweed.
+* Physostigmine reverses pure anticholinergic delirium but is contraindicated with a QRS over 100 ms or a suspected tricyclic.
+
+## stimulant-tox | Agitated, sweating and hypertensive
+@ nervous-system: x6_sympathomimetic
+- Sympathomimetic toxidrome | Sweating, active bowel sounds, dilated reactive pupils, hypertension and tachycardia after cocaine or an amphetamine.
+- Anticholinergic toxidrome | Dry skin, quiet gut, retention.
+- !Intracranial hemorrhage | The stimulant can cause the bleed: a focal deficit, the worst headache, or a level that does not improve with sedation needs a CT.
+- !Serotonin syndrome | Clonus and hyperreflexia; many stimulants (MDMA) are serotonergic too.
+- !Thyroid storm | Suppressed TSH, goiter, fever and atrial fibrillation.
+- !Sepsis or meningitis | Fever with a source or neck stiffness.
+- Alcohol or sedative withdrawal | Last drink or dose 6 to 96 hours ago.
+- Aortic dissection or acute coronary syndrome | Cocaine chest pain with pulse or blood pressure differences, or ischemic ECG changes.
+= Agitation with sweating, mydriasis, hypertension, tachycardia and hyperthermia after a stimulant, with intracranial bleeding and infection excluded.
+* Benzodiazepines are the treatment; a beta-blocker alone leaves alpha stimulation unopposed.
+
+## opioid-tox | Slow breathing with small pupils
+@ nervous-system: x6_opioid
+- Opioid toxidrome | Reduced consciousness, respiratory rate under 10, pinpoint pupils, and it reverses with naloxone.
+- !Hypoglycemia | Check the glucose first in anyone drowsy.
+- Sedative-hypnotic or alcohol | Normal or large pupils, no response to naloxone.
+- Clonidine or other alpha-2 agonist | Small pupils with bradycardia and hypotension, little response to naloxone.
+- !Organophosphate poisoning | Small pupils but wet: salivation, bronchorrhea, fasciculations, bradycardia.
+- !Pontine hemorrhage | Deep coma, pinpoint pupils, no response to naloxone; CT head.
+- Carbon dioxide retention | COPD on too much oxygen; the gas shows it.
+= Hypoventilation with miosis and a reduced level of consciousness that improves with titrated naloxone, after glucose and the other causes of small pupils are considered.
+* Titrate naloxone to breathing, not to full alertness, and observe for 4 to 6 hours, because the antidote wears off before the opioid.
+
+## serotonin-nms | Fever with rigidity or clonus
+@ nervous-system: x6_serotonin
+- Serotonin syndrome | Clonus and hyperreflexia worse in the legs, within 6 to 24 hours of a serotonergic drug, with gut hurry.
+- !Neuroleptic malignant syndrome | Days to weeks after a dopamine blocker, lead-pipe rigidity, bradyreflexia, creatine kinase in the thousands.
+- !Malignant hyperthermia | Minutes after a volatile anesthetic or succinylcholine, masseter spasm, rising end-tidal CO2.
+- !Sepsis or meningitis | Source, neck stiffness, raised inflammatory markers.
+- Anticholinergic toxidrome | Dry, quiet gut, no clonus.
+- Sympathomimetic toxidrome | Sweating and mydriasis without clonus.
+- Thyroid storm | Goiter, suppressed TSH, atrial fibrillation.
+- Baclofen or alcohol withdrawal | Stopping an intrathecal pump or heavy drinking; rigidity and fever can mimic both syndromes.
+= The Hunter criteria: a serotonergic drug plus spontaneous, inducible or ocular clonus, or tremor with hyperreflexia, or hypertonia with a temperature over 38 degrees C and clonus.
+* Antipyretics do not work in any of these: the heat comes from muscle, so the answer is benzodiazepines, cooling and, above 40 degrees C, paralysis.
+
+## snakebite-neuro | Weakness after a snakebite
+@ nervous-system: x6_snakebite
+- Neurotoxic envenoming (elapid) | Ptosis and ophthalmoplegia first, then bulbar and diaphragm weakness, hours after a bite with little local swelling.
+- !Myasthenic crisis | Fatigable weakness, no bite, known myasthenia or positive antibodies.
+- !Botulism | Descending paralysis with dilated pupils, dry mouth and no bite; canned or home-fermented food, or wound botulism.
+- Guillain-Barre or Miller Fisher | Ascending weakness with areflexia over days, or ophthalmoplegia with ataxia and areflexia.
+- Tick paralysis | Ascending weakness that reverses when the tick is found and removed; search the scalp.
+- !Organophosphate poisoning | Wet, pinpoint pupils, fasciculations, bradycardia.
+- Brainstem stroke | Sudden, with crossed signs or a reduced level of consciousness.
+- Hypokalemic periodic paralysis | Flaccid limbs with normal eyes and bulbar function and a low potassium.
+= A witnessed or suspected elapid bite with descending paralysis that begins in the eyes, a falling single-breath count and vital capacity, and a response to antivenom.
+* Pit viper bites do the opposite: local tissue injury and coagulopathy without weakness, and pressure immobilization is not used for them.
+
+## snakebite-coag | Bleeding or abnormal clotting after a bite
+@ blood: snakebite_dic
+- Venom-induced consumption coagulopathy | Unclottable blood with a very low fibrinogen and platelets, a high D-dimer, in a well-looking patient with a swollen bitten limb.
+- !Disseminated intravascular coagulation from sepsis or trauma | A sick patient with raised lactate and multi-organ failure.
+- Anticoagulant effect | Warfarin raises the INR with a normal fibrinogen and platelets; a direct oral anticoagulant prolongs the PTT or anti-Xa.
+- Liver failure | Low albumin, raised bilirubin, splenomegaly, factor V low too.
+- !Heparin-induced thrombocytopenia | Thrombosis rather than bleeding, 5 to 10 days after heparin, 4T score.
+- Dilutional coagulopathy | Large volume resuscitation after trauma.
+= A pit viper bite with progressive local swelling, a fibrinogen and platelet count that fall together, and a laboratory far more abnormal than the patient.
+* Antivenom first: platelets and plasma given without it are consumed by the venom still circulating.
+
+## burn-airway | Airway and breathing after a fire
+@ lungs: burn-airway
+@ heart: burnshock
+- Inhalation injury with laryngeal swelling | Enclosed-space fire, soot in the nose or mouth, singed hairs, hoarseness, stridor, face and neck burns.
+- !Carbon monoxide poisoning | Headache, confusion, a normal-looking SpO2 with a raised carboxyhemoglobin on co-oximetry.
+- !Cyanide poisoning | Lactate over 8 mmol/L after burning plastics, with a narrow arterial-venous oxygen difference.
+- !Anaphylaxis | Hives, wheeze and hypotension that respond to epinephrine, without soot or burns.
+- Angioedema | Lips and tongue swelling, often on an ACE inhibitor, no burn.
+- !Direct neck injury or expanding hematoma | Trauma to the neck, tracheal deviation, a bruit.
+- Epiglottitis | Fever, drooling, muffled voice, no burn.
+= A burn in an enclosed space with soot in the airway, a hoarse voice or stridor and face or neck burns; intubate early, before fluid resuscitation makes it impossible.
+* Carbon monoxide makes the pulse oximeter read high: keep 100% oxygen until co-oximetry is normal.
+
+## burn-vent | Rising airway pressures in a ventilated burn patient
+@ lungs: burn-eschar
+- Circumferential chest eschar | Leathery full-thickness burn around the trunk, high peak AND plateau with equal breath sounds and clear lungs; escharotomy fixes it in seconds.
+- !Displaced or blocked tube | First step of DOPE: take the patient off the ventilator and bag by hand.
+- !Pneumothorax | Unequal breath sounds, a recent line, sudden desaturation with hypotension.
+- !Abdominal compartment syndrome | Bladder pressure over 20 mmHg with new oliguria and organ failure after large-volume resuscitation.
+- Inhalation injury evolving into ARDS | Bilateral infiltrates at 24 to 72 hours, a falling PaO2 to FiO2 ratio.
+- Pulmonary edema from over-resuscitation | Far more fluid than the formula predicted, with frothy secretions and a positive balance.
+= High peak and plateau pressures with equal breath sounds, a clear chest film and a leathery circumferential burn, improving at once after escharotomy.
+* With a stiff chest wall, the plateau overestimates alveolar pressure: esophageal pressure separates lung from chest wall.
+
+## burn-labs | Labs on day 1 of a major burn
+@ blood: burn_day1
+- Burn shock with hemoconcentration | A high hematocrit, hemoglobin and albumin with oliguria and a raised lactate in the first 24 hours.
+- !Bleeding from another injury | A falling rather than rising hematocrit: look for the trauma the burn is hiding.
+- !Rhabdomyolysis | Creatine kinase in the thousands with dark urine, especially in electrical and deep flame burns.
+- !Carbon monoxide or cyanide | Lactate out of proportion to the perfusion deficit.
+- !Abdominal compartment syndrome | Oliguria with rising airway and bladder pressures despite filling.
+- Over-resuscitation | A normal or low hematocrit early with pulmonary edema and a large positive balance.
+- Sepsis | Fever, rising white cells and organ failure after day 3, not on day 1.
+= Hemoconcentration with a lactic acidosis and oliguria in the first 24 hours of a large burn, correcting with lactated Ringer titrated to urine output.
+* A normal hematocrit early in a major burn is the alarming result, not a reassuring one.
+
+## neonatal-resus | The newborn who does not breathe or whose heart rate stays low
+@ heart: neoresus
+- Failure to establish lung inflation | Almost all newborn bradycardia: the heart rate rises as soon as ventilation is effective.
+- !Blocked or displaced airway | Work MR SOPA before anything else: mask seal, position, suction, open mouth, pressure, alternative airway.
+- !Pneumothorax | Unequal breath sounds, sudden deterioration, transilluminates.
+- !Congenital diaphragmatic hernia | Scaphoid abdomen, absent left breath sounds, bowel sounds in the chest; avoid mask ventilation, intubate.
+- !Hypovolemia from cord or placental bleeding | Pale, poorly perfused, tachycardic, flat despite good ventilation; 10 mL/kg of saline or blood.
+- !Duct-dependent congenital heart disease | Cyanosis that fails the hyperoxia test, or shock as the duct closes; prostaglandin E1.
+- Maternal opioid | A flat apneic baby with a good heart rate: ventilate, do not give naloxone.
+- Severe prematurity and surfactant deficiency | Grunting, retractions, diffuse ground glass; surfactant and CPAP.
+= A heart rate that climbs within 30 seconds of effective positive pressure ventilation confirms the lungs were the problem; if it does not, work through the list above.
+* Heart rate is the single most important sign, and an ECG reads it more reliably than palpation.

@@ -2,7 +2,7 @@
 // Same format as cases.js (see the comment there); added to CASES by cases.js.
 const RUL = 0, RML = 1, RLL = 2, LUL = 3, LLL = 4;
 export const MORE3 = [
-{id:'postext-stridor', grp:'Airway and ventilator problems (DOPE)', t:'Stridor 20 minutes after extubation', sum:'58-year-old woman extubated this morning after 6 days of ventilation for pneumonia (difficult airway, 7.5 tube, several cuff pressure alarms). Now noisy breathing.',
+{id:'postext-stridor', grp:'Airway and ventilator problems (DOPE)', t:'Stridor 20 minutes after extubation', sum:'58-year-old woman (high school teacher) extubated this morning after 6 days of ventilation for pneumonia (difficult airway, 7.5 tube, several cuff pressure alarms). Now noisy breathing.',
   exam:['RR 30, SpO2 92% on 40% face mask, HR 118', 'High-pitched inspiratory stridor, suprasternal tug, voice hoarse', 'Anxious but talking in short sentences'],
   cxr:'Lungs clear; the problem is above the chest (laryngeal oedema at the cords and below them).',
   labs:'Before extubation the cuff leak test showed almost no leak (under 110 mL): a warning sign.',
@@ -11,7 +11,7 @@ export const MORE3 = [
   key:['epi', 'steroid', 'situp'], harm:{sedate:'Sedation with a narrowed airway can cause complete obstruction.', supine:'Lying flat worsens upper airway obstruction.', niv:'A mask does not stent the larynx and delays re-intubation if it is failing.'},
   pearls:['Post-extubation stridor affects about 1 in 20 ICU extubations; risk factors are female sex, a large tube for the airway, long intubation, traumatic intubation and high cuff pressures.', 'A failed cuff leak test (leak under 110 mL or under 12 to 24% of the tidal volume) predicts stridor: methylprednisolone 20 mg every 4 hours for 12 to 24 hours before extubation halves it.', 'Treat with nebulised epinephrine (1 mg in 5 mL), IV dexamethasone, sitting up, and heliox if available. If it is worsening, re-intubate early with a smaller tube and the difficult airway kit, ready for a surgical airway.']},
 
-{id:'cf-exac', grp:'Infection', t:'Cystic fibrosis exacerbation (young adult)', sum:'22-year-old woman with cystic fibrosis (F508del), FEV1 normally 55%. A week of more sputum, less energy, weight loss and breathlessness.',
+{id:'cf-exac', grp:'Infection', t:'Cystic fibrosis exacerbation (young adult)', sum:'22-year-old woman (graduate student) with cystic fibrosis (F508del), FEV1 normally 55%. A week of more sputum, less energy, weight loss and breathlessness.',
   exam:['T 37.9 °C, RR 28, SpO2 90% on room air, HR 112', 'Coarse crackles over both upper zones, clubbing', 'BMI 17, uses a port for IV antibiotics'],
   cxr:'Hyperinflation with bronchiectasis and mucus plugging, worst in the upper lobes (CF favours the upper lobes, unlike most other bronchiectasis).',
   labs:'Sputum: Pseudomonas aeruginosa (mucoid) and Staphylococcus aureus. FEV1 today 38%. Glucose 14 (CF-related diabetes).',
@@ -29,7 +29,7 @@ export const MORE3 = [
   key:['thoraR', 'situp'], harm:{ctubeR:'A chest drain in hepatic hydrothorax causes protein and fluid loss, infection, kidney injury and a high death rate: avoid it.', ctubeL:'Wrong side.', fluids:'More salt and water feeds the ascites and the effusion.'},
   pearls:['Hepatic hydrothorax: about 85% are right-sided, through diaphragmatic defects. There may be little visible ascites.', 'Treatment is the ascites treatment: salt restriction, spironolactone plus furosemide, therapeutic thoracentesis for symptoms, then TIPS or liver transplant if it keeps coming back.', 'Avoid chest drains. Tap if febrile: spontaneous bacterial empyema (neutrophils over 250 in pleural fluid) is treated like SBP.']},
 
-{id:'boerhaave', view:'left', grp:'Pleura and chest wall', t:'Vomiting, then chest pain: oesophageal rupture (Boerhaave)', sum:'48-year-old man after a night of heavy drinking. Forceful vomiting, then sudden severe chest and upper abdominal pain. Now breathless and feverish 10 hours later.',
+{id:'boerhaave', view:'left', grp:'Pleura and chest wall', t:'Vomiting, then chest pain: oesophageal rupture (Boerhaave)', sum:'48-year-old man (small business owner) after a night of heavy drinking. Forceful vomiting, then sudden severe chest and upper abdominal pain. Now breathless and feverish 10 hours later.',
   exam:['T 38.7 °C, RR 30, HR 128, BP 92/56, SpO2 90% on room air', 'Crackling under the skin of the neck (surgical emphysema); crunching sound with each heartbeat (Hamman sign)', 'Dull, quiet left base'],
   cxr:'Left pleural effusion with a small left pneumothorax, air outlining the mediastinum (pneumomediastinum). CT with oral contrast: leak from the lower left oesophagus.',
   labs:'Pleural fluid: low pH, high amylase (salivary), food particles. WBC 22, lactate 3.8.',
@@ -38,7 +38,7 @@ export const MORE3 = [
   key:['ctubeL', 'abx', 'fluids'], harm:{ngt:'Blind nasogastric tube placement can extend the tear; only under endoscopic or radiological guidance.', thoraL:'Gastric contents in the pleura need a chest drain and source control, not taps.'},
   pearls:['Mackler triad: vomiting, chest pain, surgical emphysema. Often mistaken for MI, pancreatitis or a perforated ulcer.', 'Usually the left posterolateral lower oesophagus, where the wall is weakest.', 'Nil by mouth, broad-spectrum antibiotics plus an antifungal, PPI, drain the pleura and call thoracic surgery: early repair (within 24 hours) or an oesophageal stent. Mortality rises steeply with delay.']},
 
-{id:'reexp-edema', view:'right', grp:'ARDS and oedema', t:'Coughing and breathless after a large pleural tap', sum:'70-year-old woman with a large right malignant effusion. 2.4 litres were drained in one go on the ward; she began coughing during the last 500 mL and is now worse than before.',
+{id:'reexp-edema', view:'right', grp:'ARDS and oedema', t:'Coughing and breathless after a large pleural tap', sum:'70-year-old woman (retired pastor) with a large right malignant effusion. 2.4 litres were drained in one go on the ward; she began coughing during the last 500 mL and is now worse than before.',
   exam:['RR 32, SpO2 85% on 6 L, HR 120, BP 104/64', 'Pink frothy sputum, crackles throughout the RIGHT lung only', 'Left lung sounds clear'],
   cxr:'Fresh airspace opacity throughout the right lung that was just re-expanded; small residual effusion. The left lung is clear.',
   pat:{sex:'F', ht:158, age:70, shunt:0.3, C:0.045, drive:1.55, HR0:112, anxiety:0.5, crackles:0.7}, start:{dev:'nc', devSet:{L:6}}, vs:{flu:[300, 0], fluT:[1, 0], edema:0.2, cons:[0.6, 0.6, 0.7, 0, 0], posture:'upright'},
@@ -46,7 +46,7 @@ export const MORE3 = [
   key:['hfnc', 'situp', 'gooddown'], harm:{thoraR:'Draining more fluid now worsens the injury.', fluids:'Leaky capillaries: extra fluid floods the lung.'},
   pearls:['Re-expansion pulmonary oedema: the collapsed lung re-inflates fast, and injured capillaries leak (low-pressure, permeability oedema, usually on one side only).', 'Risk is higher with a lung collapsed for more than 3 days, large volumes and very negative pleural pressure. Stop at 1.5 L, or earlier if the patient coughs or feels chest tightness.', 'Supportive care: oxygen (HFNC or CPAP), lie on the healthy side; most recover within 24 to 72 hours. Diuretics have little role because the problem is leak, not volume.']},
 
-{id:'copd-pna', view:'right', grp:'Obstructive', t:'COPD with pneumonia and sepsis', sum:'76-year-old woman with GOLD 3 COPD, on home inhalers. Three days of fever, rigors and rusty sputum. Breathless at rest, not drowsy.',
+{id:'copd-pna', view:'right', grp:'Obstructive', t:'COPD with pneumonia and sepsis', sum:'76-year-old woman (retired accountant) with GOLD 3 COPD, on home inhalers. Three days of fever, rigors and rusty sputum. Breathless at rest, not drowsy.',
   exam:['T 38.9 °C, RR 30, HR 116, BP 96/58, SpO2 85% on room air', 'Wheeze everywhere plus bronchial breathing at the right base', 'Uses accessory muscles'],
   cxr:'Hyperinflated lungs with right lower lobe consolidation and air bronchograms.',
   labs:'ABG on room air: pH 7.33, PaCO2 52, PaO2 50, HCO3 29. WBC 18, CRP 240, lactate 2.9, urea 11.',
@@ -66,11 +66,11 @@ export const MORE3 = [
   key:['vt6', 'paralyse', 'prone', 'ecmo'], harm:{fluids:'Leaky lungs: more fluid worsens oxygenation.', sedate:'Already deeply sedated; the problem is the lung, not the patient.'},
   pearls:['EOLIA criteria for VV-ECMO: P/F under 50 for 3 hours, under 80 for 6 hours, or pH under 7.25 with PaCO2 60 or more for 6 hours, despite optimal ventilation and proning.', 'Refer early to an ECMO centre: outcomes are best within 7 days of ventilation, and transfer itself takes time.', 'Oseltamivir for any hospitalised influenza, whatever the day of illness. Look for bacterial co-infection (Staphylococcus aureus, Streptococcus pneumoniae).']},
 
-{id:'hf-effusions', grp:'Pleura and chest wall', t:'Bilateral effusions from heart failure', sum:'79-year-old man with heart failure (ejection fraction 30%). Ran out of furosemide 2 weeks ago. Breathless on lying flat and swollen to the knees.',
+{id:'hf-effusions', grp:'Pleura and chest wall', t:'Bilateral effusions from heart failure', sum:'91-year-old man with heart failure (ejection fraction 30%). Ran out of furosemide 2 weeks ago. Breathless on lying flat and swollen to the knees.',
   exam:['RR 24, SpO2 91% on room air, HR 96 (irregular), BP 148/86', 'Dull to percussion at both bases, right more than left; fine crackles above the dullness', 'JVP raised to the earlobes, pitting oedema to the knees'],
   cxr:'Bilateral effusions (right larger), cardiomegaly, upper lobe venous diversion and Kerley B lines.',
   labs:'NT-proBNP 8,400. Creatinine 1.4 (baseline 1.2). Albumin 36.',
-  pat:{age:79, drive:1.35, shunt:0.14, C:0.05, HR0:96, MAP0:100, preload:0.9, crackles:0.4, fracR:0.25}, start:{}, vs:{flu:[900, 600], fluT:[1, 1], edema:0.35, lob:[0, 0, 0.35, 0, 0.25], posture:'upright'},
+  pat:{age:91, drive:1.35, shunt:0.14, C:0.05, HR0:96, MAP0:100, preload:0.9, crackles:0.4, fracR:0.25}, start:{}, vs:{flu:[900, 600], fluT:[1, 1], edema:0.35, lob:[0, 0, 0.35, 0, 0.25], posture:'upright'},
   dx:{edema:true, overload:true, chf:true, effusion:0}, img:'effusion',
   key:['lasix', 'situp', 'nc'], harm:{ctubeR:'Transudates from heart failure settle with diuretics; a chest drain risks infection and protein loss.', ctubeL:'Not needed: treat the heart failure.', fluids:'Already overloaded.'},
   pearls:['Heart failure is the commonest cause of pleural effusion: usually bilateral, right larger than left. A one-sided or very asymmetric effusion, fever or pleuritic pain should prompt a diagnostic tap.', 'Diuretics clear most heart failure effusions within days. Tap only if it is huge and the patient is very breathless, or if the diagnosis is uncertain.', 'After diuretics a transudate can look like an exudate on Light’s criteria: a serum-to-pleural albumin gradient over 12 g/L still says transudate.']},
