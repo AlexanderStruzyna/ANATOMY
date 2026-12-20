@@ -216,7 +216,7 @@ window.CASEINDEX = {
 ["chb","Complete heart block"],
 ["pacefail","Pacemaker failure to capture"],
 ["hyperk","Hyperkalemia"],
-["tdp","Torsades de pointes (long QT)"],
+["tdp","Unstable torsades de pointes (long QT)"],
 ["postopbleed","Bleeding and tamponade after cardiac surgery"],
 ["postopaf","Atrial fibrillation after CABG (epicardial wires)"],
 ["dissection","Type A aortic dissection"],

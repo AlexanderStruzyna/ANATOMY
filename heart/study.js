@@ -208,7 +208,7 @@ export const STUDY = {
     {when:'Before', text:'QT prolongs (drugs such as haloperidol, ondansetron, macrolides, quinolones, methadone; low K or Mg; bradycardia; congenital). A QTc over 500 ms is high risk.'},
     {when:'Trigger', text:'A pause followed by an early beat landing on the long T wave (short-long-short sequence) sets off torsades.'},
     {when:'Seconds to minutes', text:'Runs may stop by themselves (syncope) or degenerate into VF.'}],
-    use:['Magnesium 2 g IV even if Mg is normal', 'Defibrillate if pulseless (it is polymorphic: unsynchronized)', 'Stop QT-prolonging drugs; keep K over 4 and Mg over 2', 'Overdrive pacing or isoproterenol to raise the rate and shorten QT'],
+    use:['Unstable or pulseless: unsynchronized defibrillation first (polymorphic VT cannot be synchronized)', 'Then magnesium 2 g IV even if Mg is normal, to stop it recurring', 'Stop QT-prolonging drugs; keep K over 4 and Mg over 2', 'Overdrive pacing or isoproterenol to raise the rate and shorten QT'],
     avoid:['Amiodarone, procainamide, sotalol (prolong QT further)', 'Ondansetron, haloperidol and other QT-prolonging drugs']},
 
   postopbleed:{course:[

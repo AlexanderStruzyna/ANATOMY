@@ -1,5 +1,5 @@
-import {SCEN2} from './scen2.js?v=190';
-import {SCEN3} from './scen3.js?v=190';
+import {SCEN2} from './scen2.js?v=194';
+import {SCEN3} from './scen3.js?v=194';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -238,13 +238,15 @@ export const SCEN = [
  watch:['Check glucose after insulin; repeat calcium if ECG changes persist'],
  tx:[{label:'Calcium, insulin and dextrose', set:{mods:{}, vit:{hr:72}}, note:'ECG normalizes as potassium shifts into cells.'}]},
 
-{id:'tdp', g:'Arrhythmias', title:'Torsades de pointes (long QT)', rhythm:'tdp', hr:230, vit:V({hr:230, sbp:40, dbp:20, spo2:85, ci:0.6}), lead:'II',
+{id:'tdp', g:'Arrhythmias', title:'Unstable torsades de pointes (long QT)', rhythm:'tdp', hr:230, vit:V({hr:230, sbp:40, dbp:20, spo2:85, ci:0.6}), lead:'II',
  vis:{qv:0.6}, view:'front',
- sum:'Polymorphic VT that twists around the baseline, triggered by a long QT (drugs, low magnesium or potassium).',
- find:['Polymorphic VT with changing amplitude; prolonged QT in the preceding beats'],
- mgmt:['Magnesium sulfate 2 g IV', 'Defibrillate if pulseless', 'Stop QT-prolonging drugs; correct potassium; overdrive pacing or isoproterenol for recurrent episodes'],
- watch:['Common culprits: haloperidol, ondansetron, methadone, macrolides, fluoroquinolones, amiodarone, sotalol'],
- tx:[{label:'Magnesium 2 g IV', set:{rhythm:'nsr', hr:68, mods:{longQT:true}, vit:{hr:68, sbp:110, dbp:68, spo2:96, ci:2.6}, vis:{qv:0}}, note:'Back to sinus rhythm; the QT is still long, so keep the magnesium and potassium high.'}]},
+ sum:'Polymorphic VT that twists around the baseline, triggered by a long QT (drugs, low magnesium or potassium). This run does not stop: BP 40/20, no palpable pulse and the patient is unresponsive. Unstable or pulseless torsades needs an unsynchronized shock first; magnesium is the add-on that stops it coming back.',
+ find:['Polymorphic VT with changing amplitude twisting around the baseline; prolonged QT (QTc over 500 ms) and a short-long-short trigger in the beats before it', 'No palpable pulse or BP too low to perfuse the brain: treat as pulseless (VF algorithm)', 'Polymorphic VT cannot be synchronized: the defibrillator cannot find a consistent R wave'],
+ mgmt:['Unstable or pulseless: unsynchronized defibrillation now (biphasic 120 to 200 J, or the device maximum), then CPR and the VF/pulseless VT algorithm', 'Then magnesium sulfate 2 g IV over 1 to 2 minutes (repeat once if it recurs, or start an infusion) to stop it recurring, even if the magnesium level is normal', 'Stop every QT-prolonging drug; keep potassium over 4.0 mEq/L and magnesium over 2.0 mg/dL', 'Recurrent runs despite magnesium: raise the heart rate to shorten the QT (overdrive pacing at 90 to 110, or isoproterenol if the long QT is acquired, not congenital)', 'Stable torsades with a good pulse (rare, brief runs): magnesium alone is reasonable while the pads are on'],
+ watch:['Common culprits: haloperidol, ondansetron, methadone, macrolides, fluoroquinolones, amiodarone, sotalol, citalopram', 'Avoid amiodarone and procainamide: they lengthen the QT further', 'Magnesium alone will not reliably stop a run that has already taken away the pulse: shock first'],
+ tx:[{label:'Unsynchronized defibrillation 200 J', shock:true, set:{rhythm:'nsr', hr:58, mods:{longQT:true}, vit:{hr:58, sbp:96, dbp:58, spo2:92, ci:2.2}, vis:{qv:0}}, note:'The shock stops the torsades and a pulse returns. But the QT is still very long and the rate is slow, so it will come back within minutes unless you add magnesium and remove the cause.'},
+  {label:'Then magnesium 2 g IV, potassium to over 4', set:{rhythm:'nsr', hr:70, mods:{longQT:true}, vit:{hr:70, sbp:112, dbp:68, spo2:96, ci:2.6}, vis:{qv:0}}, note:'Magnesium stabilizes the cell membrane and suppresses the early afterdepolarizations that trigger torsades. No further runs. The QT is still long: keep magnesium over 2 and potassium over 4 and stop the QT-prolonging drugs.'},
+  {label:'Runs keep coming back: overdrive pacing or isoproterenol', set:{rhythm:'nsr', hr:96, mods:{}, vit:{hr:96, sbp:118, dbp:70, spo2:97, ci:3.0}, vis:{qv:0}}, note:'A faster rate shortens the QT and removes the pauses that set off torsades. Use pacing at 90 to 110, or isoproterenol for acquired long QT (not congenital long QT, where beta blockers are used).'}]},
 {id:'postopbleed', g:'Cardiac surgery and devices', title:'Bleeding and tamponade after cardiac surgery', rhythm:'stach', hr:122,
  vit:V({hr:122, sbp:84, dbp:62, spo2:95, cvp:18, pas:30, pad:19, paop:19, co:3.1, ci:1.6, svr:1550, svo2:52, rr:18}), lead:'II', mods:{pulsus:true, tampo:true},
  vis:{eff:0.6, col:0.8}, dev:['chest', 'epi', 'pa'], see:false, view:'front', layers:{peri:true},

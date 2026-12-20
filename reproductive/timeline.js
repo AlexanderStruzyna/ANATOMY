@@ -7,11 +7,11 @@
 //   k: how far the case's findings have developed: 0 none, 1 as at presentation, >1 worse (bleeding grows, flows faster)
 //   preg: null = not pregnant; cam: a view key, 'case' (frame the problem) or omitted (camera stays); w: "Watch:" cue
 //   fx: animations (see stepfx.js); when a stage has none, they are worked out from the case and the stage's words.
-import * as C from './core.js?v=190';
-import {TL} from './tlrep.js?v=190';
-import {TL2} from './tlrep2.js?v=190';
-import {TX} from './tx.js?v=190';
-import * as FX from './stepfx.js?v=190';
+import * as C from './core.js?v=194';
+import {TL} from './tlrep.js?v=194';
+import {TL2} from './tlrep2.js?v=194';
+import {TX} from './tx.js?v=194';
+import * as FX from './stepfx.js?v=194';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);

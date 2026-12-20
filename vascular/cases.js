@@ -1,7 +1,7 @@
-import {MORE} from './cases2.js?v=190';
-import {MORE4} from './cases4.js?v=190';
-import {MORE5} from './cases5.js?v=190';
-import {MORE6} from './cases6.js?v=190';
+import {MORE} from './cases2.js?v=194';
+import {MORE4} from './cases4.js?v=194';
+import {MORE5} from './cases5.js?v=194';
+import {MORE6} from './cases6.js?v=194';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
@@ -411,7 +411,7 @@ export const CASES = [
     pearl:'Do not spring the pelvis repeatedly: it breaks up clot.',
     tx:{steps:[['binder'], ['abc'], ['blood'], ['txa'], ['emboliz', 'reboa']], harm:{fluids:'Crystalloid dilution worsens coagulopathy.', norepi:'Pressors do not replace lost blood.'}}},
   {id:'sepsis', g:'Shock states', n:'Septic (distributive) shock', sum:'Warm, flushed, bounding pulses and hypotension.',
-    story:'63-year-old with pneumonia: T 39.4, HR 124, BP 82/38, warm flushed peripheries, bounding pulses, confused. Lactate 4.6.',
+    story:'63-year-old woman with pneumonia: T 39.4, HR 124, BP 82/38, warm flushed peripheries, bounding pulses, confused. Lactate 4.6.',
     v:v({hr:124, sbp:82, dbp:38, rr:28, spo2:92, t:39.4, lac:4.6, uop:15, cvp:4}), g2:{hr:96, sbp:108, dbp:60, rr:20, spo2:95, t:38, lac:1.8, uop:40, cvp:8},
     glob:{vasodil:1, perf:0.8, veinFlat:0.5}, shock:{flush:0.7},
     view:'body', hl:[],
@@ -546,7 +546,7 @@ export const CASES = [
     pearl:'Primary Raynaud is common, symmetric and benign; ulcers, pits or late onset mean a secondary cause (usually systemic sclerosis).',
     tx:{steps:[['doppler'], ['rewarm'], ['vasodil']], harm:{norepi:'Vasoconstrictors worsen digital ischemia.', amput:'Most digital ulcers heal with vasodilators and wound care.'}}},
   {id:'mvt', g:'Visceral', n:'Mesenteric venous thrombosis', sum:'Days of vague abdominal pain in a woman on the pill with a clotting disorder.',
-    story:'34-year-old on the combined pill with factor V Leiden. Five days of worsening central abdominal pain, nausea and loose stools. Abdomen softer than the pain suggests. Lactate 2.6.',
+    story:'34-year-old woman on the combined pill with factor V Leiden. Five days of worsening central abdominal pain, nausea and loose stools. Abdomen softer than the pain suggests. Lactate 2.6.',
     v:v({hr:108, sbp:112, dbp:70, t:37.9, lac:2.6, uop:35}), g2:{hr:88, lac:1.4, uop:55},
     les:[{t:'clot', v:'smv', u:0.4, len:10, sev:0.95}, {t:'clot', v:'smv2', u:0.5, len:6, sev:0.9}, {t:'clot', v:'portal', u:0.15, len:3, sev:0.5}],
     view:'abdomen', hl:['smv', 'smv2', 'portal', 'jeja1'],
@@ -556,7 +556,7 @@ export const CASES = [
     pearl:'Venous mesenteric ischemia is treated with anticoagulation; surgery is only for dead bowel.',
     tx:{steps:[['ctA'], ['heparin'], ['fluids']], harm:{tpa:'Systemic lysis is not first line for mesenteric venous thrombosis.', norepi:'Vasopressors cut mesenteric flow further: fluid first.'}}},
   {id:'saa', g:'Visceral', n:'Ruptured splenic artery aneurysm in pregnancy', sum:'Sudden left upper abdominal pain and collapse at 32 weeks.',
-    story:'33-year-old at 32 weeks pregnant. Sudden severe left upper abdominal and left shoulder-tip pain, then she fainted. Pale, BP 78/40, HR 136.',
+    story:'33-year-old woman at 32 weeks pregnant. Sudden severe left upper abdominal and left shoulder-tip pain, then she fainted. Pale, BP 78/40, HR 136.',
     v:v({hr:136, sbp:78, dbp:40, rr:26, lac:5.2, uop:10, cvp:2}), g2:{hr:104, sbp:102, dbp:62, lac:2.6, uop:30},
     les:[{t:'aneur', v:'spa', u:0.6, len:2.5, s:2.6}, {t:'bleed', v:'spa', u:0.6, off:[2, 0, -1.5], size:[4, 4, 3.5]}],
     glob:{perf:0.6, constrict:1, veinFlat:1}, shock:{pale:0.8, mottle:0.4},
@@ -578,7 +578,7 @@ export const CASES = [
     tx:{steps:[['abi'], ['ctA'], ['antiplt']], harm:{bypass:'Distal disease rarely has a target vessel for bypass.', amput:'Not first: stop smoking and treat the wound; amputation is for non-healing gangrene.'}}},
   // ---------------- more cases (2026-12-06) ----------------
   {id:'dissBc', g:'Aorta', n:'Type B aortic dissection (complicated)', sum:'Tearing back pain, both arm pressures equal, now a cold left leg.',
-    story:'66-year-old with hypertension has sudden tearing pain between the shoulder blades. BP 196/104 in both arms. Two hours later the left leg is cold and the creatinine is rising.',
+    story:'66-year-old woman with hypertension has sudden tearing pain between the shoulder blades. BP 196/104 in both arms. Two hours later the left leg is cold and the creatinine is rising.',
     v:v({hr:104, sbp:196, dbp:104, rr:20, lac:2.8, uop:20}), g2:{hr:60, sbp:116, dbp:70, lac:1.4, uop:50},
     les:[{t:'dissect', v:'desc', u:0.3, len:30, s:1.2, flow:0.8}, {t:'occl', v:'cia_L', u:0.3, len:3, sev:0.8, coll:0.2}, {t:'sten', v:'ra_L', u:0.1, len:1, sev:0.6}],
     view:'aorta', hl:['desc', 'cia_L', 'ra_L'],
@@ -618,7 +618,7 @@ export const CASES = [
     pearl:'Celiac compression that changes with breathing points to the ligament, not atherosclerosis.',
     tx:{steps:[['duplex'], ['ctA'], ['lap']], harm:{pta:'A stent alone gets crushed by the ligament.', heparin:'No clot.'}}},
   {id:'pvt', g:'Visceral', n:'Portal vein thrombosis in cirrhosis', sum:'Sudden decompensation of cirrhosis: ascites and a variceal bleed.',
-    story:'60-year-old with alcohol-related cirrhosis has new tense ascites, abdominal pain and then vomits blood. Ultrasound shows no flow in the main portal vein.',
+    story:'60-year-old man with alcohol-related cirrhosis has new tense ascites, abdominal pain and then vomits blood. Ultrasound shows no flow in the main portal vein.',
     v:v({hr:118, sbp:94, dbp:56, lac:3.2, uop:25}), g2:{hr:92, sbp:108, dbp:64, lac:1.6, uop:45},
     les:[{t:'clot', v:'portal', u:0.5, len:6, sev:0.9}, {t:'clot', v:'smv', u:0.1, len:4, sev:0.6}],
     view:'abdomen', hl:['portal', 'smv', 'splv', 'lgv'], varices:true,
@@ -638,7 +638,7 @@ export const CASES = [
     pearl:'Step-up approach: anticoagulation, then angioplasty, then TIPS, then transplant.',
     tx:{steps:[['duplex'], ['heparin', 'lmwh'], ['pta'], ['tips']], harm:{fluids:'Large fluid boluses worsen the congested liver and ascites.'}}},
   {id:'lemierre', g:'Veins and clots', n:'Lemierre syndrome: septic jugular vein thrombosis', sum:'Sore throat, then neck swelling and septic lung emboli in a teenager.',
-    story:'18-year-old had a bad sore throat a week ago. Now high fevers, rigors, a tender swollen right neck along the sternocleidomastoid and pleuritic chest pain. CT chest shows many small cavitating nodules.',
+    story:'18-year-old man had a bad sore throat a week ago. Now high fevers, rigors, a tender swollen right neck along the sternocleidomastoid and pleuritic chest pain. CT chest shows many small cavitating nodules.',
     v:v({hr:126, sbp:96, dbp:54, t:39.6, rr:26, lac:3.4, uop:30}), g2:{hr:94, sbp:112, dbp:66, t:37.8, lac:1.5, uop:50},
     les:[{t:'clot', v:'ij_R', u:0.5, len:8, sev:0.85}],
     view:'neck', hl:['ij_R'],
@@ -657,7 +657,7 @@ export const CASES = [
     mgmt:['Stop smoking and the trauma; antiplatelets, calcium channel blocker', 'Thrombolysis for acute emboli; surgical resection and reconstruction of the aneurysm'],
     pearl:'One-handed Raynaud in a manual worker: look at the ulnar artery at the hamate.',
     tx:{steps:[['duplex', 'doppler'], ['antiplt'], ['ctA'], ['bypass']], harm:{elevate:'Elevating an ischemic limb lowers perfusion.'}}},
-  {id:'popent', g:'Limb arteries', n:'Popliteal artery entrapment in a young athlete', sum:'Calf claudication in a fit 24-year-old with pulses that vanish on plantar flexion.',
+  {id:'popent', g:'Limb arteries', n:'Popliteal artery entrapment in a young athlete', sum:'Calf claudication in a fit 24-year-old man with pulses that vanish on plantar flexion.',
     story:'24-year-old soccer player has cramping calf pain after 5 minutes of running that eases with rest. Foot pulses are normal at rest but disappear when he points his foot down against resistance.',
     v:v({}), g2:{},
     les:[{t:'compress', v:'pop_R', u:0.55, len:3, sev:0.6}, {t:'sten', v:'pop_R', u:0.55, len:2, sev:0.5}],

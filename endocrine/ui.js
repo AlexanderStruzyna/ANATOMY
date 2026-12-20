@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=190';
+import * as C from './core.js?v=194';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=190';
-import {AXES, axisByKey} from './axes.js?v=190';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=190';
-import {TX, TX_CATS} from './tx.js?v=190';
-import {QB} from './qbank.js?v=190';
-import {IMG, GIMG} from './images.js?v=190';
-import {FX, mergeFX} from './casefx.js?v=190';
-import {mountScene} from './cellanim.js?v=190';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=190';
-import {CIMG} from './cellimgs.js?v=190';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=194';
+import {AXES, axisByKey} from './axes.js?v=194';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=194';
+import {TX, TX_CATS} from './tx.js?v=194';
+import {QB} from './qbank.js?v=194';
+import {IMG, GIMG} from './images.js?v=194';
+import {FX, mergeFX} from './casefx.js?v=194';
+import {mountScene} from './cellanim.js?v=194';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=194';
+import {CIMG} from './cellimgs.js?v=194';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

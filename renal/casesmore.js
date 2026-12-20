@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=190';
+import {CASES} from './cases.js?v=194';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',
@@ -23,7 +23,7 @@ CASES.push(
     pearl:'Every stent needs a removal date: a forgotten stent can quietly destroy a kidney.',
     tx:{steps:[['cultures', 'ctkub'], ['abx'], ['neph'], ['urology']], harm:{tamsulosin:'Nothing will pass: the stent itself is the problem.', furo:'Diuretics push more urine into a blocked kidney.'}}},
   {id:'hdline', g:'CKD, dialysis and transplant', n:'Dialysis catheter bloodstream infection', sum:'Rigors 20 minutes into dialysis through a tunneled line.',
-    story:'63-year-old on hemodialysis through a right IJ tunneled catheter for 5 months while his fistula matures. Twenty minutes into the session he has shaking chills, temperature 39.2, BP falling. Exit site slightly red with no pus.',
+    story:'63-year-old man on hemodialysis through a right IJ tunneled catheter for 5 months while his fistula matures. Twenty minutes into the session he has shaking chills, temperature 39.2, BP falling. Exit site slightly red with no pus.',
     v:SEPTIC, lab:{cr:6.8, bun:52, k:5.2, wbc:17, lac:3.1}, p:{gfrB:8, sepsis:0.8, dx:'atn', cr0:6.8},
     iso:false, vis:{dev:['hd'], kid:{side:'both', shrink:1, scar:1}}, level:'body', focus:'kidR', img:'crrt',
     find:['Rigors starting soon after the line is flushed and blood pumped: bacteria shed from biofilm in the lumen', 'Staphylococcus aureus and coagulase-negative staphylococci most common, then Gram-negatives', 'Complications: endocarditis, septic thrombophlebitis, osteomyelitis and discitis'],
@@ -41,7 +41,7 @@ CASES.push(
     pearl:'Steal improves when you press the fistula closed: a quick bedside test with a pulse oximeter on the finger.',
     tx:{steps:[['us'], ['surgery']], harm:{revasc:'Thrombolyzing or opening up a working fistula makes the steal worse.'}}},
   {id:'crrtclot', g:'CKD, dialysis and transplant', n:'CRRT filter clotting every few hours', sum:'Rising transmembrane pressure and lost circuits without anticoagulation.',
-    story:'55-year-old in septic shock on CVVHDF through a right femoral line with no anticoagulation (recent GI bleed). Third filter lost in 18 hours; transmembrane pressure climbs and the filter turns dark before each clot. Prescribed 25 mL/kg/h but only about 60% delivered.',
+    story:'55-year-old woman in septic shock on CVVHDF through a right femoral line with no anticoagulation (recent GI bleed). Third filter lost in 18 hours; transmembrane pressure climbs and the filter turns dark before each clot. Prescribed 25 mL/kg/h but only about 60% delivered.',
     v:{hr:104, sbp:98, dbp:54, rr:22, spo2:94}, lab:{cr:3.4, bun:58, k:5.4, hco3:17, hgb:7.9, ca:8.2}, p:{gfrT:0.1, sepsis:0.4, dx:'atn', cr0:1.0},
     iso:false, vis:{dev:['fem'], kid:{side:'both', pale:0.6}}, level:'body', focus:'kidR', img:'crrt',
     find:['Each clotted circuit loses about 150-200 mL of blood and hours of treatment: the delivered dose falls', 'Causes: no anticoagulation, high filtration fraction (over 20-25%), slow blood flow, poor access flow, femoral line kinking when the patient sits up', 'Rising transmembrane pressure and pressure drop across the filter come first'],
@@ -59,7 +59,7 @@ CASES.push(
     pearl:'An established suprapubic track closes fast: put a catheter back in within the hour, even a smaller one, to keep it open.',
     tx:{steps:[['bscan'], ['spc']], harm:{}}},
   {id:'gentatn', g:'Acute kidney injury', n:'Gentamicin toxicity: non-oliguric ATN with low magnesium', sum:'Day 9 of gentamicin: creatinine up, urine output normal, low Mg and K.',
-    story:'66-year-old on gentamicin for 9 days for enterococcal endocarditis (with ampicillin). Urine output is normal at 1.8 L a day but creatinine has risen from 0.9 to 2.1 over 3 days. Gentamicin trough 2.6 mg/L. Also low magnesium and potassium.',
+    story:'66-year-old woman on gentamicin for 9 days for enterococcal endocarditis (with ampicillin). Urine output is normal at 1.8 L a day but creatinine has risen from 0.9 to 2.1 over 3 days. Gentamicin trough 2.6 mg/L. Also low magnesium and potassium.',
     v:{hr:84, sbp:128, dbp:72}, lab:{cr:2.1, bun:30, k:3.2, mg:1.2, hco3:21}, p:{gfrT:0.4, frac:0.05, dx:'atn', cr0:0.9},
     vis:{kid:{side:'both', pale:0.5}}, neph:{gfr:0.4, atn:true}, level:'nephron', focus:'pct',
     find:['Aminoglycosides are filtered and taken up by megalin endocytosis in the proximal tubule, building up in lysosomes until the cells die', 'Typically non-oliguric, appears after 5-7 days, with tubular wasting of Mg, K and Ca', 'Risk: long courses, high troughs, older age, volume depletion, vancomycin, contrast, loop diuretics'],
@@ -77,7 +77,7 @@ CASES.push(
     pearl:'In a dialysis patient on warfarin, a painful purple net-like plaque is calciphylaxis until proven otherwise.',
     tx:{steps:[['bmp'], ['stopdrug'], ['phosbind'], ['hd'], ['analgesia']], harm:{calcium:'More calcium feeds the arteriolar calcification.'}}},
   {id:'loopres', g:'Acute kidney injury', n:'Diuretic resistance in heart failure', sum:'Edematous and breathless despite high-dose furosemide.',
-    story:'70-year-old with heart failure (EF 30%) and CKD 3b admitted 8 kg over dry weight. On furosemide 80 mg IV twice a day for 3 days: urine output only 900 mL a day, spot urine Na 35 mEq/L 2 hours after the dose. Creatinine 1.9 (baseline 1.6).',
+    story:'70-year-old woman with heart failure (EF 30%) and CKD 3b admitted 8 kg over dry weight. On furosemide 80 mg IV twice a day for 3 days: urine output only 900 mL a day, spot urine Na 35 mEq/L 2 hours after the dose. Creatinine 1.9 (baseline 1.6).',
     v:{hr:96, sbp:118, dbp:70, rr:24, spo2:91}, lab:{cr:1.9, bun:48, na:133, k:4.1, hco3:28, cl:94}, p:{vol:6, gfrB:40, gfrT:0.9, frac:0.01, uE:40, dx:'prerenal', cr0:1.6},
     vis:{kid:{side:'both', cong:0.6}}, neph:{gfr:0.6}, level:'nephron', focus:'tal', img:'chf',
     find:['Furosemide must reach the lumen: less is secreted when GFR and renal blood flow are low', 'Braking: after each dose the kidney avidly reclaims Na until the next one (post-diuretic Na retention)', 'Distal remodelling: the DCT grows and reclaims the Na escaping the loop', 'Spot urine Na under about 50-70 mEq/L 2 hours after a dose = inadequate response'],
@@ -86,7 +86,7 @@ CASES.push(
     pearl:'If a loop dose did not work, give a bigger dose, not the same dose more often: below the threshold there is no effect at all.',
     tx:{steps:[['ulytes', 'bmp'], ['furo'], ['sglt2'], ['kiv']], harm:{lr:'More fluid in an overloaded patient worsens oxygenation.', ns:'Saline in an overloaded patient worsens oxygenation.'}}},
   {id:'spiroK', g:'Potassium', n:'Hyperkalemia from spironolactone plus an ACE inhibitor', sum:'Weak and slow pulse; K 7.1 on spironolactone, ramipril and trimethoprim.',
-    story:'78-year-old with heart failure on ramipril and spironolactone, started trimethoprim for a UTI 4 days ago, eating poorly. Now weak with a pulse of 44. ECG: peaked T waves, wide QRS 140 ms. K 7.1, creatinine 2.2 (baseline 1.3).',
+    story:'78-year-old woman with heart failure on ramipril and spironolactone, started trimethoprim for a UTI 4 days ago, eating poorly. Now weak with a pulse of 44. ECG: peaked T waves, wide QRS 140 ms. K 7.1, creatinine 2.2 (baseline 1.3).',
     v:{hr:44, sbp:96, dbp:58}, lab:{k:7.1, cr:2.2, bun:44, hco3:19, na:134}, p:{gfrT:0.55, kSec:0.25, aldo:0.2, dx:'prerenal', cr0:1.3},
     vis:{kid:{side:'both'}}, neph:{gfr:0.6}, level:'nephron', focus:'cd', img:'ecg_hyperk',
     find:['Three hits on collecting-duct K secretion: ACE inhibitor (less aldosterone), spironolactone (blocks its receptor), trimethoprim (blocks ENaC like amiloride)', 'Plus less Na and water reaching the collecting duct from AKI and poor intake', 'Bradycardia and wide QRS: cardiac emergency'],
@@ -95,7 +95,7 @@ CASES.push(
     pearl:'Trimethoprim behaves like amiloride in the collecting duct: watch K when it is added to RAAS blockers.',
     tx:{steps:[['ecg', 'bmp'], ['calcium'], ['insdex'], ['albuterol'], ['holdace'], ['binder']], harm:{kiv:'Potassium is the problem.', kpo:'Potassium is the problem.'}}},
   {id:'pyelopreg', g:'Infection', n:'Pyelonephritis in pregnancy', sum:'24 weeks pregnant: right flank pain, fever, rigors.',
-    story:'27-year-old at 24 weeks of pregnancy with 2 days of right flank pain, fever 39.1, rigors and vomiting. Tender right renal angle. Untreated asymptomatic bacteriuria at her booking visit.',
+    story:'27-year-old woman at 24 weeks of pregnancy with 2 days of right flank pain, fever 39.1, rigors and vomiting. Tender right renal angle. Untreated asymptomatic bacteriuria at her booking visit.',
     v:{temp:39.1, hr:118, sbp:104, dbp:58, rr:22}, lab:{cr:0.9, wbc:18, lac:2.2}, p:{sepsis:0.4, dx:'normal', cr0:0.5},
     hydro:'R', vis:{hydro:'R', kid:{side:'R', pyelo:0.8, swell:1}, urine:'#d8c890', urineA:0.85}, level:'kidney', focus:'k_cortex', img:'pyelo_ct',
     find:['Progesterone relaxes the ureters and the uterus compresses them at the pelvic brim (right more than left): physiological hydronephrosis and urinary stasis', 'Untreated bacteriuria in pregnancy leads to pyelonephritis in up to about 30%', 'Normal creatinine in pregnancy is lower (about 0.4-0.7): 0.9 is already abnormal', 'Risk of sepsis, ARDS, preterm labor'],

@@ -27,7 +27,7 @@ export const RX = {
     look:['An early wide beat, then a long pause', 'A weaker squeeze on the early beat'], view:'front', see:true, cond:true},
   vt:{what:'A re-entry circuit in the ventricle, usually around scar from an old infarct, fires 120 to 250 a minute. The QRS is wide and regular; the atria may beat independently (AV dissociation, fusion and capture beats). Filling time and coordination are poor, so output falls; it can be pulseless or degenerate into VF.',
     look:['Fast, wide, regular complexes', 'Weak, rapid ventricular squeeze'], view:'front', see:true, cond:true},
-  tdp:{what:'Polymorphic VT in a patient with a long QT. Early afterdepolarizations trigger a twisting rhythm whose QRS axis rotates around the baseline. Causes: QT-prolonging drugs, low potassium or magnesium, bradycardia, congenital long QT. Treat with IV magnesium; defibrillate if pulseless.',
+  tdp:{what:'Polymorphic VT in a patient with a long QT. Early afterdepolarizations trigger a twisting rhythm whose QRS axis rotates around the baseline. Causes: QT-prolonging drugs, low potassium or magnesium, bradycardia, congenital long QT. If unstable or pulseless, give an unsynchronized shock first, then IV magnesium to stop it recurring; magnesium alone only for brief runs with a good pulse.',
     look:['QRS amplitude growing and shrinking in a spindle shape'], view:'front', see:true, cond:true},
   vf:{what:'Chaotic electrical activity with no organized contraction: the ventricles quiver and pump nothing. No pulse, no blood pressure. Every minute without CPR and defibrillation lowers survival by about 7 to 10%.',
     look:['The ventricles quiver without ejecting', 'Arterial pressure drifts down with no pulses'], view:'front', see:true, cond:true},

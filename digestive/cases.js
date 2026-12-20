@@ -1,6 +1,6 @@
-import {MORE} from './cases2.js?v=190';
-import {MORE3} from './cases3.js?v=190';
-import {MORE4} from './cases4.js?v=190';
+import {MORE} from './cases2.js?v=194';
+import {MORE3} from './cases3.js?v=194';
+import {MORE4} from './cases4.js?v=194';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;
 // org = liver/pancreas/gallbladder/spleen look; les = lesions; asc = ascites 0..1; jaund = jaundice 0..1; dev = devices),
@@ -33,7 +33,7 @@ export const CASES = [
     pearl:'Antibiotics are part of the treatment, not an extra: they reduce rebleeding and death.',
     tx:{steps:[['abc'], ['intub'], ['octreo', 'terli'], ['ctx'], ['rbc'], ['evl'], ['tips']], harm:{ffp:'Plasma to "correct" the INR raises portal pressure and does not reduce bleeding: the INR does not measure clotting in cirrhosis.', fluidsbig:'Large volumes raise portal pressure and restart the bleeding.', bblock:'Beta-blockers are stopped while the patient is hypotensive and bleeding; they are for prevention later.', txa:'No benefit in variceal bleeding and more clots.', benzo:'Benzodiazepines worsen encephalopathy.'}}},
   {id:'mw', g:'Upper GI bleeding', n:'Mallory-Weiss tear', sum:'Hematemesis after a night of retching.',
-    story:'24-year-old after a night of heavy drinking: repeated vomiting, then streaks and a cup of bright red blood. HR 96, BP 128/78. No chest pain.',
+    story:'24-year-old woman after a night of heavy drinking: repeated vomiting, then streaks and a cup of bright red blood. HR 96, BP 128/78. No chest pain.',
     v:v({hr:96}), g2:{hr:78}, lab:{Hb:'13.1 g/dL', BUN:'18'},
     les:[{t:'tear', at:'gej', off:[0.6, -0.4, 0.9], n:[0.3, 0, 1], len:1.4, key:'Mallory-Weiss tear'}], view:'gej', hl:['Cardia'], img:'mw',
     find:['Retching or vomiting BEFORE the blood', 'Usually hemodynamically stable', 'No crepitus or chest pain (that suggests Boerhaave)'],
@@ -182,7 +182,7 @@ export const CASES = [
     pearl:'Pus under pressure: antibiotics do not cure it without drainage.',
     tx:{steps:[['abc'], ['bcx'], ['abx'], ['fluids'], ['norepi'], ['ercp']], harm:{lapchole:'Surgery in septic shock without draining the duct first carries high mortality and does not clear the CBD stone.', nsaid:'Kidney injury in septic shock.'}, opt:['norepi']}},
   {id:'acalc', g:'Biliary', n:'Acalculous cholecystitis in the ICU', sum:'Fever and rising ALP in a ventilated patient on TPN; distended gallbladder without stones.',
-    story:'Ventilated 66-year-old, day 12 after burns, on TPN and norepinephrine. New fever and rising bilirubin; ultrasound: distended gallbladder with thick wall, sludge, pericholecystic fluid, no stones.',
+    story:'Ventilated 66-year-old woman, day 12 after burns, on TPN and norepinephrine. New fever and rising bilirubin; ultrasound: distended gallbladder with thick wall, sludge, pericholecystic fluid, no stones.',
     v:v({hr:118, sbp:98, dbp:56, t:38.9, spo2:95}), g2:{hr:92, sbp:114, dbp:66, t:37.3}, lab:{WBC:'19', Bili:'3.1', ALP:'290'},
     org:{gb:{uA:1, uB:0.4, uSc:1.35}}, view:'gb', hl:['Gallbladder'], img:'emphchole',
     find:['Critically ill patients: stasis (fasting, TPN, opioids) and ischemia (shock, vasopressors)', 'High risk of gangrene and perforation'],
@@ -228,7 +228,7 @@ export const CASES = [
     pearl:'In the PANTER trial the step-up approach avoided necrosectomy in about a third of patients and cut major complications or death from 69% to 40%.',
     tx:{steps:[['bcx'], ['carba'], ['fluids', 'norepi'], ['perc'], ['feed']], harm:{necrosect:'Early open necrosectomy has high mortality; drain first and delay.', tpn:'Enteral feeding has fewer infections.'}}},
   {id:'htg', g:'Pancreas', n:'Hypertriglyceridemia pancreatitis', sum:'Pancreatitis with milky blood and triglycerides 2400.',
-    story:'34-year-old with poorly controlled diabetes: epigastric pain, vomiting. Serum looks milky. Triglycerides 2400 mg/dL, glucose 420, lipase 900.',
+    story:'34-year-old woman with poorly controlled diabetes: epigastric pain, vomiting. Serum looks milky. Triglycerides 2400 mg/dL, glucose 420, lipase 900.',
     v:v({hr:110, t:37.6}), g2:{hr:84, t:37}, lab:{TG:'2400 mg/dL', Glucose:'420', Lipase:'900', Na:'128 (pseudohyponatremia)'},
     org:{pan:{uA:0.8, uSc:1.1}}, view:'panc', hl:['Body of pancreas'], img:'panc',
     find:['Triglycerides usually over 1000 mg/dL', 'Lipemic serum can falsely lower sodium and amylase'],
@@ -328,7 +328,7 @@ export const CASES = [
     pearl:'Anterior duodenal ulcers perforate; posterior ones bleed.',
     tx:{steps:[['cxr', 'ctap'], ['npo'], ['ngt'], ['ppi'], ['abx'], ['repair']], harm:{egd:'Insufflating air through a perforation worsens contamination.', nsaid:'Caused the ulcer.'}}},
   {id:'cdi', g:'Inflammation and infection', n:'Fulminant C. difficile colitis', sum:'Diarrhea, distension, fever and shock after antibiotics.',
-    story:'72-year-old on day 6 of antibiotics for pneumonia: profuse watery diarrhea that has now slowed, increasing distension, fever 39, BP 86/48, WBC 34, lactate 4.',
+    story:'72-year-old woman on day 6 of antibiotics for pneumonia: profuse watery diarrhea that has now slowed, increasing distension, fever 39, BP 86/48, WBC 34, lactate 4.',
     v:v({hr:126, sbp:86, dbp:48, t:39.0}), g2:{hr:92, sbp:112, dbp:66, t:37.4}, lab:{WBC:'34', Lactate:'4.0', Cr:'2.1', Alb:'2.2'},
     fx:[{from:'caecum', to:'rec', type:2, amt:0.9}, {from:'caecum', to:'sf', type:1, amt:1.6}], peri:0.2, view:'col', hl:['Transverse colon'], img:'megacolon',
     find:['Fulminant: hypotension, shock, ileus or megacolon', 'Diarrhea may STOP when ileus sets in: a bad sign, not improvement', 'Pseudomembranes (yellow plaques) at endoscopy'],
@@ -337,7 +337,7 @@ export const CASES = [
     pearl:'IV vancomycin does not reach the colon; metronidazole does.',
     tx:{steps:[['cdiff'], ['fluids'], ['vanco'], ['norepi'], ['colectomy']], harm:{lopera:'Antimotility drugs can precipitate toxic megacolon.', analg:'Opioids slow the colon and raise megacolon risk.'}}},
   {id:'asuc', g:'Inflammation and infection', n:'Acute severe ulcerative colitis', sum:'10 bloody stools a day, tachycardia and fever in a young adult with UC.',
-    story:'27-year-old with ulcerative colitis: 10 bloody stools a day, HR 104, T 37.9, Hb 9.8, CRP 64, albumin 2.9. X-ray: transverse colon 5 cm.',
+    story:'27-year-old woman with ulcerative colitis: 10 bloody stools a day, HR 104, T 37.9, Hb 9.8, CRP 64, albumin 2.9. X-ray: transverse colon 5 cm.',
     v:v({hr:104, t:37.9}), g2:{hr:78, t:37}, lab:{Hb:'9.8', CRP:'64', Alb:'2.9', ESR:'48'},
     fx:[{from:'caecum', to:'anus', type:2, amt:0.85}, {from:'rec', to:'anus', type:4, amt:0.5}], view:'col', hl:['Rectum', 'Sigmoid colon', 'Descending colon'], img:'uc',
     find:['Truelove and Witts: 6 or more bloody stools plus one of HR over 90, T over 37.8, Hb under 10.5, ESR over 30', 'UC starts in the rectum and spreads proximally without skip lesions'],
@@ -363,7 +363,7 @@ export const CASES = [
     pearl:'Glucagon rarely works and delays endoscopy; meat tenderizer can perforate the esophagus.',
     tx:{steps:[['abc'], ['egdremove'], ['ppi']], harm:{noemesis:'Inducing vomiting risks perforation and aspiration.', ngt:'Pushing a blind NG tube against the bolus can perforate.'}}},
   {id:'battery', g:'Esophagus and stomach', n:'Button battery in the esophagus', sum:'Toddler swallowed a coin battery: double-ring halo on X-ray.',
-    story:'2-year-old was seen putting a 20 mm lithium coin battery in their mouth 1 hour ago; now drooling and refusing food. X-ray: round object with a double ring (halo) at the thoracic inlet.',
+    story:'2-year-old girl was seen putting a 20 mm lithium coin battery in their mouth 1 hour ago; now drooling and refusing food. X-ray: round object with a double ring (halo) at the thoracic inlet.',
     v:v({hr:140, sbp:96, dbp:58, rr:30}), lab:{},
     les:[{t:'mass', at:[0.85, 135.5, 8.6], s:[1.0, 1.0, 0.25], mat:'metal', key:'Button battery'}], view:'eso', hl:['Cervical esophagus'],
     img:'battery', find:['A battery generates hydroxide at the negative pole: liquefactive burn within 2 hours', 'Late complications: tracheo-esophageal and aorto-esophageal fistula (massive bleeding)'],
@@ -407,7 +407,7 @@ export const CASES = [
     pearl:'Never feed through a newly placed blind tube until X-ray confirms it.',
     tx:{steps:[['xrtube'], ['ngt']], harm:{feedbefore:'Feeding into the lung causes pneumonia and death.'}}},
   {id:'refeed', img:'refeed_cxr', g:'Tubes and nutrition', n:'Refeeding syndrome', sum:'Weakness, confusion and arrhythmia 2 days after starting feeds in a malnourished patient.',
-    story:'48-year-old with alcohol use disorder who barely ate for 3 weeks. Enteral feeds started at full rate yesterday. Now weak, confused, with ectopy on the monitor. Phosphate 0.9 mg/dL, K 2.8, Mg 1.2.',
+    story:'48-year-old woman with alcohol use disorder who barely ate for 3 weeks. Enteral feeds started at full rate yesterday. Now weak, confused, with ectopy on the monitor. Phosphate 0.9 mg/dL, K 2.8, Mg 1.2.',
     v:v({hr:112, rr:22}), g2:{hr:84, rr:16}, lab:{Phosphate:'0.9 mg/dL', K:'2.8', Mg:'1.2', Glucose:'188'},
     view:'sto', dev:['ngt'],
     find:['Insulin surge on feeding drives phosphate, potassium and magnesium into cells', 'Low phosphate: weakness, respiratory failure, heart failure, hemolysis, seizures', 'Thiamine deficiency: Wernicke encephalopathy, high-output heart failure'],

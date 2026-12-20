@@ -28,7 +28,7 @@ export const MORE6 = [
     tx:{steps:[['abc', 'oxy'], ['ctA'], ['txa'], ['emboliz']], harm:{tpa:'Lysis worsens the bleeding.', heparin:'Anticoagulation feeds the bleeding.'}}},
 
   {id:'pph', g:'Shock states', n:'Heavy bleeding after birth: postpartum hemorrhage', sum:'1.8 liters of blood loss 30 minutes after a vaginal delivery.',
-    story:'32-year-old, 40 minutes after a long induced labor and vaginal birth of a 4.3 kg baby. The uterus feels soft and boggy above the umbilicus. Continuous bleeding, estimated 1800 mL. Pale, clammy.',
+    story:'32-year-old woman, 40 minutes after a long induced labor and vaginal birth of a 4.3 kg baby. The uterus feels soft and boggy above the umbilicus. Continuous bleeding, estimated 1800 mL. Pale, clammy.',
     v:v({hr:132, sbp:84, dbp:48, rr:26, lac:4.4, uop:15, spo2:96}), g2:{hr:96, sbp:108, dbp:66, rr:18, lac:2.0, uop:40},
     les:[{t:'bleed', v:'ut_L', u:0.9, off:[-1, 0, 0.5], size:[2, 2.2, 2]}, {t:'bleed', v:'ut_R', u:0.9, off:[1, 0, 0.5], size:[2, 2.2, 2]}],
     shock:{pale:0.6, mottle:0.3},
@@ -51,7 +51,7 @@ export const MORE6 = [
     tx:{steps:[['labs', 'reverse'], ['ctA'], ['emboliz']], harm:{heparin:'More anticoagulation feeds the bleed.', lap:'Most rectus sheath hematomas stop without surgery.'}}},
 
   {id:'spontrp', g:'Shock states', n:'Back pain and shock on anticoagulation: spontaneous retroperitoneal bleed', sum:'Sudden flank and back pain, falling Hb, no trauma, no procedure.',
-    story:'71-year-old on warfarin for a mechanical valve, INR 5.8. Sudden left flank and back pain radiating to the thigh, then lightheaded. No injury, no recent groin puncture. Left hip held flexed.',
+    story:'71-year-old man on warfarin for a mechanical valve, INR 5.8. Sudden left flank and back pain radiating to the thigh, then lightheaded. No injury, no recent groin puncture. Left hip held flexed.',
     v:v({hr:124, sbp:86, dbp:52, rr:24, lac:3.8, uop:18}), g2:{hr:92, sbp:112, dbp:66, lac:1.8, uop:40},
     les:[{t:'bleed', v:'luma3_L', u:0.7, off:[1.2, 0, -0.8], size:[3, 5, 2.5]}],
     shock:{pale:0.4},
