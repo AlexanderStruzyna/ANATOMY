@@ -9,20 +9,20 @@
   const here = (location.pathname.match(/\/([^/]+)\/(index\.html)?$/) || [])[1] || '';
   if (here === 'blood') return;
 
-  // lab names -> blood scenes, most specific first. Words match any case; abbreviations match case exactly
+  // lab names -> blood scenes; on a tie the earlier entry wins, so the most urgent come first. Words match any case; abbreviations match case exactly
   // (so "be", "ca", "pt" in ordinary text do not count). Scene ids are blood/cellscn*.js ids.
   const W = s => Object.assign(new RegExp('\\b(' + s + ')\\b', 'i'), {raw: s}), A = s => Object.assign(new RegExp('(?:^|[^A-Za-z0-9])(' + s + ')(?![A-Za-z])'), {raw: s});
   const MAP = [
     ['Potassium', W('potassium|hyperkal(a)?emia|hypokal(a)?emia'), A('K\\+?'), ['hyperk', 'kshift']],
-    ['Sodium and osmolality', W('sodium|osmolality|hyponatr(a)?emia|hypernatr(a)?emia'), A('Na\\+?|Osm|SIADH'), ['osmo']],
+    ['Haemoglobin and iron', W('h(a)?emoglobin|h(a)?ematocrit|ferritin|iron|an(a)?emia'), A('Hb|Hgb|Hct|MCV|TSAT'), ['marrow', 'iron']],
     ['Anion gap and lactate', W('anion gap|lactate|lactic'), A('AG'), ['gap', 'buffer']],
     ['Ketones and glucose', W('ketones?|beta-hydroxybutyrate|glucose|ketoacidosis'), A('BHB|BG|DKA|Gluc'), ['dkacell']],
     ['pH and bicarbonate', W('bicarb(onate)?|base excess|acidosis|alkalosis'), A('pH|HCO3|HCO₃|PaCO2|PaCO₂|PCO2|pCO2|pCO₂|BE'), ['buffer', 'gap']],
     ['Oxygen', W('oxygen saturation|carboxyh(a)?emoglobin|meth?(a)?emoglobin'), A('PaO2|PaO₂|SpO2|SpO₂|SaO2|SaO₂|SvO2|ScvO2|COHb|MetHb'), ['o2']],
-    ['Haemoglobin and iron', W('h(a)?emoglobin|h(a)?ematocrit|ferritin|iron|an(a)?emia'), A('Hb|Hgb|Hct|MCV|TSAT'), ['marrow', 'iron']],
     ['Platelets', W('platelets?|thrombocytop(a)?enia'), A('Plt|PLT|HIT|ITP'), ['plug', 'hit', 'ttp']],
     ['Clotting times', W('prothrombin time|anti-?Xa'), A('INR|PT|aPTT|APTT|PTT'), ['cascade']],
     ['Fibrinogen and D-dimer', W('fibrinogen|D-?dimer'), A('DIC|FDP'), ['dic', 'lysis']],
+    ['Sodium and osmolality', W('sodium|osmolality|hyponatr(a)?emia|hypernatr(a)?emia'), A('Na\\+?|Osm|SIADH'), ['osmo']],
     ['White cells and inflammation', W('white cells?|white count|neutrophils?|procalcitonin|leukocytosis|neutrop(a)?enia'), A('WBC|WCC|ANC|CRP|PCT'), ['neut']],
     ['Bilirubin and liver tests', W('bilirubin|jaundice'), A('Bili|ALT|AST|ALP|GGT'), ['bili']],
     ['Haemolysis markers', W('haptoglobin|reticulocytes?|schistocytes?|h(a)?emolysis|Coombs'), A('LDH|DAT|Retic'), ['haemolysis', 'ttp']],
@@ -105,8 +105,8 @@
     const c = el.cloneNode(true); c.querySelectorAll('.blchip,.blrow,.cvchip,select,script,style').forEach(x => x.remove());
     const out = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); while (w.nextNode()) out.push(w.currentNode.nodeValue); return out.join(' ');
   };
-  // flagged results (high, low, critical) count three times, so the scene list starts with what is abnormal
-  const stripText = el => [ownText(el), ...[...el.querySelectorAll('.hi,.lo,.crit,.abn,.bad,.high,.low')].map(x => (ownText(x) + ' ').repeat(2))].join(' ');
+  // flagged results count three times (critical ones far more), , so the scene list starts with what is abnormal
+  const stripText = el => [ownText(el), ...[...el.querySelectorAll('.hi,.lo,.crit,.abn,.bad,.high,.low')].map(x => (ownText(x) + ' ').repeat(x.matches('.crit') ? 20 : 2))].join(' ');
 
   // 1. lab strips under the monitor (#labs in kidney and digestive): one chip at the end of the strip
   function strips() {
