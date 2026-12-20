@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><link rel="preload" href="brain.mpk?v=1" as="fetch" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brain stroke simulator</title>
+<title>Brain simulator</title>
 
 <link href="../fonts/source-sans-3.css?v=1" rel="stylesheet">
 <style>
@@ -137,7 +137,7 @@ html body #cdeep .note{color:#93a0ae!important}
  </div>
 </section>
 <aside class="panel">
- <nav class="tabs"><button data-t="scen" class="on">Scenario</button><button data-t="clin">Clinical</button><button data-t="layers">Layers</button><button data-t="ask">Ask Claude</button></nav>
+ <nav class="tabs"><button data-t="layers">Explore</button><button data-t="scen" class="on">Cases</button><button data-t="clin">Clinical</button></nav>
  <div class="pane on" id="p-scen">
   <h2>Describe what happens</h2>
   <textarea id="free" placeholder="e.g. 72-year-old right-handed man, sudden left M1 occlusion 90 minutes ago, poor collaterals"></textarea>
@@ -157,7 +157,7 @@ html body #cdeep .note{color:#93a0ae!important}
   <details class="small"><summary>Sources and what is approximate</summary><p><b>Educational model for study only, not for clinical decisions.</b> Timings, volumes and percentages are simplified approximations of published data.</p><p>Brain, cerebellum and brainstem surfaces: "Brain AS.stl" by Agnieszka Starostecka, Wikimedia Commons, CC BY 4.0 (simplified for the web). Vessel diameters, segment lengths and branching follow: Rhoton AL Jr, The supratentorial arteries, Neurosurgery 2002;51(4 Suppl):S53-120; Gibo H et al., Microsurgical anatomy of the middle cerebral artery, J Neurosurg 1981;54:151-169; Perlmutter D, Rhoton AL Jr, the anterior cerebral-anterior communicating-recurrent artery complex, J Neurosurg 1976;45:259-272; Zeal AA, Rhoton AL Jr, the posterior cerebral artery, J Neurosurg 1978;48:534-559; Krabbe-Hartkamp MJ et al., Circle of Willis variation on MR angiography, Radiology 1998;207:103-111; Rhoton AL Jr, The cerebral veins, Neurosurgery 2002;51(4 Suppl):S159-205. Neurons lost per mL: Saver JL, Time is brain quantified, Stroke 2006;37:263-266. Treatment notes follow AHA/ASA acute ischemic stroke (2019), ICH (2022) and aSAH (2023) guidelines.</p><p>Approximate: vessel courses are drawn from typical published anatomy and fitted onto this brain, not traced from one patient's angiogram. Deep nuclei and ventricles are modelled shapes placed in this brain. Perfusion, core growth, pressure and scores use simplified rules.</p></details>
   <p class="small">A teaching model, not a clinical tool. Geometry is procedural and approximate; territories, timings and scores follow textbook patterns and simplified physiology.</p>
  </div>
- <div class="pane" id="p-clin"><div id="clin"><p class="note">Pick a scenario to see vitals, NIHSS, imaging numbers, deficits and treatment.</p></div></div>
+ <div class="pane" id="p-clin"><div id="clin"><p class="note">Pick a case to see vitals, NIHSS, imaging numbers, deficits and treatment.</p></div></div>
  <div class="pane" id="p-layers">
   <h2>Show</h2>
   <div class="lay" id="lay"></div>
@@ -1110,7 +1110,7 @@ function pupils(){const S=SC;let L=3,R=3,rl='reactive',rr='reactive';if(!S)retur
   if(m.icp>45||m.tonsil>0.7){L=R=7;rl=rr='fixed, dilated'}if(S.kind==='ich'&&S.site==='pons'){L=R=1.5;rl=rr='pinpoint'}}
  else if(S.kind==='sah'&&S.site.endsWith('PCom')){if(S.site[0]==='L'){L=6;rl='sluggish (CN III)'}else{R=6;rr='sluggish (CN III)'}}
  if(S.kind==='hern'||S.kind==='ich'){}else if(sym[REGI.PONS_M]>0.5){L=R=1.5;rl=rr='pinpoint'}else if(sym[REGI.MIDB_M]>0.5){L=R=5;rl=rr='mid-position, poorly reactive'}return[L,R,rl,rr]}
-function clinical(){const S=SC;const el=$('#clin');if(!S){el.innerHTML='<p class="note">Pick a scenario to see vitals, NIHSS, imaging numbers, deficits and treatment.</p>';return}
+function clinical(){const S=SC;const el=$('#clin');if(!S){el.innerHTML='<p class="note">Pick a case to see vitals, NIHSS, imaging numbers, deficits and treatment.</p>';return}
  const sym=symNow(),nih=nihss(sym),dfs=deficits(sym),gcs=gcsNow(),t=S.t,[pl,pr,rl,rr]=pupils();let h=`<div class="sum"><b>${esc(S.title||'Scenario')}</b><span class="note">${esc(fmtT(t))} ${S.unitMin<1440?'since onset':''}</span></div>`;
  let vit=[],img=[],tx=[],notes=[];const core=REG.reduce((a,R_,r)=>a+(RT[r]?RC[r]/RT[r]:0)*R_.vol,0),pen=REG.reduce((a,R_,r)=>a+(RT[r]?RP[r]/RT[r]:0)*R_.vol,0);
  if(S.kind==='ischemic'||S.kind==='watershed'){const bp=t>=evT('hypo')&&t<evT('restore')?'100/60':evT('tpa')<=t?'172/88':'184/96';vit.push(vitBox('BP',bp,bp==='100/60'?'bad':''),vitBox('GCS',gcs,gcs<9?'bad':gcs<14?'warn':''),vitBox('NIHSS',nih.total,nih.total>=16?'bad':nih.total>=6?'warn':''));
@@ -1377,7 +1377,7 @@ canvas.addEventListener('pointerleave',()=>setHover('',null));
 const VINF={'Superior sagittal sinus':'Runs in the attached upper edge of the falx and drains the cortical veins; arachnoid granulations empty CSF into it. Thrombosis: headache, seizures, bilateral parasagittal venous infarcts.','Straight sinus':'Joins the vein of Galen to the confluence along the falx-tentorium junction. Drains the deep venous system.','Inferior sagittal sinus':'Runs in the free lower edge of the falx, above the corpus callosum.','Great cerebral vein of Galen':'Short midline vein under the splenium collecting both internal cerebral and basal veins.','transverse sinus':'Runs in the attached edge of the tentorium from the confluence to the sigmoid sinus. The most common sinus in venous thrombosis; often unequal in size (right dominant).','sigmoid sinus':'S-shaped channel behind the mastoid to the jugular foramen. Mastoiditis can thrombose it.','internal jugular vein':'Main venous outflow from the skull. Tight cervical collars or head rotation obstruct it and raise ICP.','superior petrosal sinus':'Along the petrous ridge from the cavernous sinus to the transverse-sigmoid junction.','inferior petrosal sinus':'From the cavernous sinus down to the jugular bulb; sampled in Cushing disease work-up.','internal cerebral vein':'Deep vein draining the thalamus and basal ganglia. Deep venous thrombosis gives bilateral thalamic swelling.','basal vein of Rosenthal':'Deep vein curling around the midbrain to the vein of Galen.','bridging':'Bridging vein crossing the subdural space to the sinus. Tearing these causes acute subdural hematoma (elderly, alcohol, anticoagulation).','Trolard':'Superior anastomotic vein linking the Sylvian vein to the superior sagittal sinus.','Labb':'Inferior anastomotic vein linking the Sylvian vein to the transverse sinus. Injury during temporal surgery causes venous infarction.','Sylvian':'Superficial middle cerebral vein along the Sylvian fissure, draining to the cavernous sinus.','cavernous':'Superficial middle cerebral vein draining into the cavernous sinus.','torcula':'Posterior superior sagittal sinus emptying into the confluence of sinuses (torcula).'};
 function VINFO(ed){for(const k in VINF)if(ed.label.includes(k))return VINF[k];return''}
 /* ---------- explore tab ---------- */
-{const nav=$('.tabs');const b=document.createElement('button');b.dataset.t='explore';b.textContent='Explore';nav.insertBefore(b,nav.children[2]);b.onclick=()=>showTab('explore');
+{const nav=$('.tabs');const b=document.createElement('button');b.dataset.t='explore';b.textContent='Explore';nav.insertBefore(b,nav.children[0]);b.onclick=()=>showTab('explore');
  const p=document.createElement('div');p.className='pane';p.id='p-explore';p.innerHTML=`<h2>Views</h2><div class="chips" id="xviews">
  <button class="chip on" data-xv="whole">Whole brain</button><button class="chip" data-xv="med">Medial surface</button><button class="chip" data-xv="base">Base and cranial nerves</button><button class="chip" data-xv="deep">Deep structures</button><button class="chip" data-xv="bscb">Brainstem and cerebellum</button><button class="chip" data-xv="vess">Vessels and sinuses</button><button class="chip" data-xv="hern">Herniation view</button></div>
  <p class="note" id="xvnote" style="margin-top:8px">Hover anything to name it; the whole structure lights up.</p>
@@ -1690,7 +1690,7 @@ const _selectX=selectX;selectX=function(i){_selectX(i);const e=XE[i];const k=e.t
  if(e.edge)CUR={name:e.name,info:e.info,kind:'edges',objs:k[1].map(x=>x[0])};else if(k[0].startsWith('gy')||k[0].startsWith('cb')||k[0].startsWith('bs')){const p=t0[0];const typ=k[0].slice(0,2);const val=+k[0].replace(/^(gy[LR]|cb|bs)/,'');CUR={name:e.name,info:e.info,kind:'sub',parent:p,lab:typ==='gy'?HEM[k[0][2]].gy:typ==='cb'?CBL.part:BS.part,val}}
  else if(k[0].startsWith('lb')){CUR=null}else CUR={name:e.name,info:e.info,kind:'obj',objs:[t0[0]]};if(CUR){$('#selbar').style.display='block';$('#selname').textContent=e.name.charAt(0).toUpperCase()+e.name.slice(1);$('#selinfo').textContent=e.info||''}};
 /* ---------- layout: one "Anatomy and view" tab, full-width viewer button ---------- */
-{const pe=$('#p-explore'),pl=$('#p-layers');const lt=$$('.tabs button').find(b=>b.dataset.t==='layers');if(lt)lt.remove();const et=$$('.tabs button').find(b=>b.dataset.t==='explore');if(et)et.textContent='Anatomy';
+{const pe=$('#p-explore'),pl=$('#p-layers');const lt=$$('.tabs button').find(b=>b.dataset.t==='layers');if(lt)lt.remove();const et=$$('.tabs button').find(b=>b.dataset.t==='explore');if(et)et.textContent='Explore';
  const findH=[...pe.querySelectorAll('h2')].find(h=>/Find a structure/.test(h.textContent));const box=document.createElement('div');while(pl.firstChild)box.appendChild(pl.firstChild);
  const h=document.createElement('h2');h.textContent='Show and hide';const tip=document.createElement('p');tip.className='note';tip.textContent='Tip: click any structure on the model to hide it or isolate it on its own.';
  pe.insertBefore(h,findH);pe.insertBefore(tip,findH);[...box.children].forEach(c=>{if(c.tagName==='H2'&&/^Show$/.test(c.textContent))return;pe.insertBefore(c,findH)});
@@ -4035,7 +4035,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=27" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=28" defer></script>
 <script type="text/x-brainwait" src="components.js?v=1" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=1" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1i1" defer></script>
@@ -4054,7 +4054,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cases4.js?v=1" defer></script>
 <script type="text/x-brainwait" src="cases5.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=1" defer></script>
-<script type="text/x-brainwait" src="symfind.js?v=9" defer></script>
+<script type="text/x-brainwait" src="symfind.js?v=10" defer></script>
 <script type="text/x-brainwait" src="evd.js?v=2" defer></script>
 <script type="text/x-brainwait" src="casebar.js?v=2" defer></script>
 <script type="text/x-brainwait" src="viewfav.js?v=3" data-sim="brain-sim" defer></script>
@@ -4066,7 +4066,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="../bodyctl.js?v=4" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="txclear.js?v=1" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=1" defer></script>
-<script type="text/x-brainwait" src="devinfo.js?v=10" defer></script>
+<script type="text/x-brainwait" src="devinfo.js?v=11" defer></script>
 <script type="module" src="cutaway.js?v=162" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script type="text/x-brainwait" src="nt.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
@@ -4074,10 +4074,10 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=2" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=4" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=1" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="ddxdata.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../ddx.js?v=1" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="partwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="../partfocus.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../partfocus.js?v=1" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=200" defer></script>
 </body></html>

@@ -474,7 +474,7 @@ function renderExplore() {
 // ---------------- exam: review and questions ----------------
 function renderExam() {
   const el = $('#p-exam');
-  el.innerHTML = `<h2>Exam</h2><div class="seg" id="exSeg"><button class="btn" data-m="rev" aria-pressed="true">Review</button><button class="btn" data-m="q" aria-pressed="false">Questions</button></div><div id="exRev"></div><div id="exQ" style="display:none"></div>`;
+  el.innerHTML = `<h2>Questions</h2><div class="seg" id="exSeg"><button class="btn" data-m="rev" aria-pressed="true">Review</button><button class="btn" data-m="q" aria-pressed="false">Questions</button></div><div id="exRev"></div><div id="exQ" style="display:none"></div>`;
   $('#exRev').innerHTML = `<p class="small">Quick review of every condition in the simulator: the key findings, tests, management and a pearl. Tap "Open case" to see it on the model.</p>` +
     GROUPS.map(g => `<details class="grp"><summary>${esc(g)}</summary>${CASES.filter(c => c.g === g).map(c => `<div class="rev"><h4>${esc(c.n)}</h4><p class="small">${esc(c.sum)}</p><p><b>Look for:</b> ${esc(c.find.slice(0, 3).join('; '))}</p><p><b>Tests:</b> ${esc(c.dx.join('; '))}</p><p><b>Treat:</b> ${esc(c.mgmt.join('; '))}</p><div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div><button class="btn sm" data-c="${c.id}">Open case</button></div>`).join('')}</details>`).join('');
   $('#exRev').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { loadCase(b.dataset.c); selTab('cases'); });

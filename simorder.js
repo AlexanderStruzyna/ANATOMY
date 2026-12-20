@@ -46,7 +46,7 @@
   document.head.appendChild(st);
 
   var bar = document.createElement('div'); bar.id = 'sobar';
-  bar.innerHTML = '<button type="button" class="soorg" aria-pressed="false">↕ Organize</button><span class="sohint">Tap ☆ to favourite a simulator. Favourites go to the top.</span>';
+  bar.innerHTML = '<button type="button" class="soorg" aria-pressed="false">↕ Organize</button><span class="sohint">Tap ☆ to favorite a simulator. Favorites go to the top.</span>';
   cards[0].parentNode.insertBefore(bar, cards[0]);
   var orgBtn = bar.querySelector('.soorg'), hint = bar.querySelector('.sohint');
   var reset = document.createElement('button'); reset.type = 'button'; reset.textContent = '↺ Reset order'; reset.style.display = 'none';
@@ -68,7 +68,7 @@
     row.appendChild(mv); row.appendChild(s);
     rows[id] = {row: row, star: s, name: name};
   });
-  var hFav = document.createElement('div'); hFav.className = 'sohead'; hFav.textContent = '★ Favourites';
+  var hFav = document.createElement('div'); hFav.className = 'sohead'; hFav.textContent = '★ Favorites';
   var hAll = document.createElement('div'); hAll.className = 'sohead'; hAll.textContent = 'All simulators';
 
   function render() {
@@ -80,8 +80,8 @@
       var r = rows[id], on = f.indexOf(id) >= 0; place(r.row);
       r.row.classList.toggle('fav', on);
       r.star.textContent = on ? '★' : '☆'; r.star.setAttribute('aria-pressed', on);
-      r.star.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + r.name + (on ? ' from favourites' : ' to favourites'));
-      r.star.title = on ? 'Remove from favourites' : 'Add to favourites';
+      r.star.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + r.name + (on ? ' from favorites' : ' to favorites'));
+      r.star.title = on ? 'Remove from favorites' : 'Add to favorites';
       // ↑ ↓ move within its own group (favourites, or the rest)
       var grp = on ? list.slice(0, f.length) : list.slice(f.length), gi = grp.indexOf(id);
       r.row.querySelector('.soup').disabled = gi === 0; r.row.querySelector('.sodn').disabled = gi === grp.length - 1;
@@ -105,7 +105,7 @@
   function edit(on) {
     main.classList.toggle('soedit', on); orgBtn.setAttribute('aria-pressed', on);
     orgBtn.textContent = on ? '✓ Done' : '↕ Organize'; orgBtn.classList.toggle('sodone', on);
-    hint.textContent = on ? 'Use ↑ ↓ to move. ☆ adds a favourite. Saved on this device.' : 'Tap ☆ to favourite a simulator. Favourites go to the top.';
+    hint.textContent = on ? 'Use ↑ ↓ to move. ☆ adds a favorite. Saved on this device.' : 'Tap ☆ to favorite a simulator. Favorites go to the top.';
     reset.style.display = on ? '' : 'none';
   }
   orgBtn.onclick = function () { edit(!main.classList.contains('soedit')); };

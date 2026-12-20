@@ -1,4 +1,4 @@
-// Every simulator's cases [id, name], built by tools/crosslink/build-index.js. Used by crosslink.js.
+// Every simulator's cases [id, name], built by tools/crosslink/build-index.js. Used by crosslink.js and the home page.
 window.CASEINDEX = {
 "brain-sim": [
 ["lm1","Left M1 occlusion"],
@@ -179,7 +179,7 @@ window.CASEINDEX = {
 ["shunt","Blocked VP shunt: headache, vomiting, drowsy"],
 ["ncse","Nonconvulsive status after a seizure: \"not waking up\""],
 ["mening","Meningococcal meningitis with a purple rash"],
-["listeria","Listeria meningitis in a 72-year-old on steroids"],
+["listeria","Listeria meningitis in a 72-year-old woman on steroids"],
 ["hie","Hypoxic brain injury after cardiac arrest"],
 ["sis","Second impact syndrome in a teenage player"],
 ["brmet","Breast cancer brain metastases presenting with a seizure"],

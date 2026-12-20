@@ -1,6 +1,6 @@
-import {SCEN2} from './scen2.js?v=196';
-import {SCEN3} from './scen3.js?v=196';
-import {SCEN4} from './scen4.js?v=196';
+import {SCEN2} from './scen2.js?v=205';
+import {SCEN3} from './scen3.js?v=205';
+import {SCEN4} from './scen4.js?v=205';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
