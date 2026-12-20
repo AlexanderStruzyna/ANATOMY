@@ -273,13 +273,15 @@ export function infoCard(key, opt = {}) {
   applyFocus(); UI.pin = centreOf(tgt) ? [key, centreOf(tgt)] : null; updLabels(true);
   $('#iBest').onclick = () => bestView(tgt);
   const wb = $('#iWall'); if (wb) wb.onclick = () => openWall(SEG_OF(key) || SEG_OF(INFO[key]?.at || '') || SEG_OF(INFO[key]?.g || ''));
-  $('#iSolo').onclick = () => {
+  $('#iSolo').onclick = () => {   // only this exact structure (not its whole organ), every other organ and layer hidden
     const own = regions.length ? REGION_ORG(tgt) : S.parts.find(p => p.n === tgt)?.org;
     const all = ['eso', 'sto', 'duo', 'jej', 'ile', 'col', 'rec', 'app', 'liv', 'gb', 'pan', 'spl', 'ivc'];
-    setHidden(all.filter(k => k !== own)); bestView(tgt);
+    setHidden(all.filter(k => k !== own));
+    if (fo) { UI.focusOn = true; $('#iFocus').setAttribute('aria-pressed', true); C.setFocus(...(regions.length ? fo : part ? [[], [tgt], {outline:[tgt]}] : fo)); }
+    bestView(tgt);
   };
   $('#iAll').onclick = () => { setHidden([]); UI.focusOn = false; $('#iFocus').setAttribute('aria-pressed', false); C.setFocus(null); };
-  $('#iFocus').onclick = () => { UI.focusOn = !UI.focusOn; $('#iFocus').setAttribute('aria-pressed', UI.focusOn); applyFocus(); };
+  $('#iFocus').onclick = () => { UI.focusOn = !UI.focusOn; $('#iFocus').setAttribute('aria-pressed', UI.focusOn); if (UI.focusOn) { S.isoOn = true; $('#isoBtn')?.setAttribute('aria-pressed', true); } applyFocus(); if (UI.focusOn) bestView(tgt); };
   if (opt.fly !== false) bestView(tgt);
 }
 C.on('pick', hit => {
