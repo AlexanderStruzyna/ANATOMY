@@ -12,6 +12,7 @@
    Clear view: pressing any "Best view" button (or calling G.clearView()) waits for the camera to settle, then hides
    whatever sits between the camera and the selected part, and shows a small "Show them" pill to bring them back.
    Hidden parts come back on their own when the selection changes or the glow is cleared.
+   window.__hlOff = true (a sim's Highlights switch) keeps the selection but draws no glow.
 */
 (function () {
   'use strict';
@@ -309,6 +310,7 @@
         const ts = targets(x, []).slice(0, 60);
         if (!ts.length) return false;
         cur = ts;
+        if (window.__hlOff) return true;   // highlights switched off: keep the selection (Best view still works) but draw no glow
         t0 = now();
         for (const t of ts) {
           if (o.rim) add(t, 'rim', o);

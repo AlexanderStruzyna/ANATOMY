@@ -336,7 +336,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     size(); loop(); pan.querySelector('.nx').focus({preventScroll: true});
   }
   function close() { pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; }
-  window.CellView = {open, close, scenes, suggest};
+  window.CellView = {open, close, scenes, suggest, kit};
 
   // study-dock / heart study-row button
   function addDockBtn() {

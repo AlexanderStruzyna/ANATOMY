@@ -3,8 +3,9 @@
 // chest tubes, sternum for wires and drains, the aorta for IABP and ECMO, the subclavian vein for pacemaker leads), a
 // see-through rib cage is drawn round the chest devices, short labels mark the entry, route and tip, and beads move
 // along cannulas and drains to show which way blood or fluid runs.
-import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=175';
-import {OV} from './extras.js?v=175';
+import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=186';
+import {OV} from './extras.js?v=186';
+import {insertDevice, stopInsert, hasInsert} from './devins.js?v=186';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => S.lmk?.[k] ? V(...S.lmk[k]) : V();
 const OVK = {impella:'imp'}; const obj = k => { const o = OV[OVK[k] || k]; return o?.isObject3D ? o : o?.g?.isObject3D ? o.g : null; };
@@ -96,8 +97,9 @@ export function devBest(k) {
   const b = box(k), pts = [...HEART, ...(s.fit || [])]; if (b) pts.push(b.min, b.max);
   beads(s.beads ? k : null);
   H.glow?.(obj(k));
-  dv().show({key:k, title:H.name?.(k) || k, note:s.note || '', fit:pts, dir:s.dir, labels:s.lab(), card:H.card?.(),
-    onExit:() => { if (r) r.visible = false; if (beadsG) { beadsG.parent?.remove(beadsG); beadsG = null; } H.glow?.(null);
+  const ins = () => insertDevice(k, obj(k), {relabel:l => dv().relabel(l), end:() => { dv().relabel(s.lab()); dv().fit(pts, s.dir, H.card?.()); }});
+  dv().show({key:k, title:H.name?.(k) || k, note:s.note || '', fit:pts, dir:s.dir, labels:s.lab(), card:H.card?.(), extra:hasInsert(k) ? [{t:'▶ How it goes in', fn:ins}] : [],
+    onExit:() => { stopInsert(); if (r) r.visible = false; if (beadsG) { beadsG.parent?.remove(beadsG); beadsG = null; } H.glow?.(null);
       if (saved) { Object.assign(S.layer, saved.layer); H.see?.(saved.see); applyVis(); H.syncLayers?.(); saved = null; } }});
   return true;
 }

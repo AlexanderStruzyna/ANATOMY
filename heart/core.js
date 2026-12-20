@@ -1,12 +1,13 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=175';
+import {OrbitControls} from './OrbitControls.js?v=186';
 export {THREE};
 
 export const LAYERS = [
   {id:'wall', name:'Heart muscle', cats:['wall'], on:true},
   {id:'valve', name:'Valves and papillary muscles', cats:['valve','pap','avx'], on:true},
+  {id:'node', name:'SA and AV nodes', cats:['node'], on:true},
   {id:'cor', name:'Coronary arteries', cats:['cor'], on:true},
   {id:'vein', name:'Cardiac veins', cats:['vein'], on:true},
   {id:'great', name:'Aorta and venae cavae', cats:['aorta','cava'], on:true},
@@ -177,7 +178,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=175').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=186').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -221,7 +222,7 @@ export async function init(stage, onProgress) {
 
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=175')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=186')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=3');
@@ -288,7 +289,7 @@ function addAorticValve() {
     const aw = new Uint8Array((N + 1) * (M + 1) * 4).fill(0); for (let i = 3; i < aw.length; i += 4) aw[i] = 200;
     geo.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true)); geo.computeVertexNormals();
     geo.userData.base = Float32Array.from(pos);
-    const mesh = addPart({id:'AVX' + k, n:'Aortic valve cusp (drawn)', c:'avx'}, geo);
+    const mesh = addPart({id:'AVX' + k, n:'Aortic valve', c:'avx'}, geo);
     cusps.push(mesh);
   }
   S.aortic = {cusps, c, n, u, w, r, stenosis:0};
