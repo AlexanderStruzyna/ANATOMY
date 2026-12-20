@@ -1,4 +1,4 @@
-import {TX2} from './cases2.js?v=41';
+import {TX2} from './cases2.js?v=44';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
 // dev = device it places. Cases decide which steps are right, in what order, and which are harmful.
@@ -93,6 +93,21 @@ export const TX = {
   pci:{n:'Emergency PCI', cat:'Surgery and procedures', why:'Open the culprit coronary artery: the definitive treatment of STEMI and cardiogenic shock after MI.'},
   ocs:{n:'Spinal immobilisation, warm', cat:'Surgery and procedures', why:'Neurogenic shock follows high cord injury; keep the spine still and the patient warm (no vasoconstriction).'},
   oxy:{n:'Oxygen to SpO2 > 94%', cat:'Assess', why:'Oxygen for hypoxaemia.'},
+  // added 2026-12-19 with the second set of cases (cases2.js)
+  mra:{n:'MRI / MR angiogram', cat:'Assess', why:'Shows dissection (crescent of intramural haematoma on fat-saturated T1), vasculitis, venous sinus thrombosis and soft tissue without radiation or iodinated contrast.'},
+  cultures:{n:'Blood cultures x2 before antibiotics', cat:'Assess', why:'Infected aneurysms, septic thrombophlebitis and graft infections need the organism: take cultures before the first antibiotic dose, without delaying it.'},
+  repair:{n:'Open surgical repair', cat:'Surgery and procedures', why:'Direct repair, graft replacement or reconstruction when endovascular repair is unsuitable: infected aneurysms, connective tissue disease, young patients, complex anatomy.'},
+  peric:{n:'Pericardiocentesis', cat:'Surgery and procedures', why:'Tamponade: draining even 50 to 100 mL lets the right heart fill again and the blood pressure recover. Echo-guided, subxiphoid or apical.'},
+  needle:{n:'Needle or finger decompression', cat:'Surgery and procedures', why:'Tension pneumothorax is a clinical diagnosis: decompress (4th or 5th intercostal space, mid-axillary line, or 2nd space mid-clavicular), then place a chest drain. Do not wait for an X-ray.'},
+  dpc:{n:'Distal perfusion cannula', cat:'Surgery and procedures', why:'A small antegrade cannula into the superficial femoral artery below the ECMO cannula feeds the leg; checked with near-infrared spectroscopy or Doppler.'},
+  reposition:{n:'Reposition the device', cat:'Surgery and procedures', why:'A malpositioned balloon, catheter or cannula can block a branch artery: pull it back or advance it to the right landmark under X-ray or ultrasound.'},
+  compr:{n:'Compression and leg elevation', cat:'Surgery and procedures', why:'Graduated compression (30 to 40 mmHg once the ABI is above 0.8) heals venous ulcers and eases superficial thrombophlebitis; check arterial pulses first.'},
+  ablate:{n:'Endovenous ablation of the refluxing vein', cat:'Surgery and procedures', why:'Closing the incompetent saphenous vein (heat or glue) speeds venous ulcer healing and cuts recurrence (EVRA trial).'},
+  immuno:{n:'Immunosuppression (steroid plus steroid-sparing agent)', cat:'Drugs', why:'Large and medium vessel vasculitis: high-dose glucocorticoid with tocilizumab, methotrexate, cyclophosphamide or rituximab depending on the disease.'},
+  ccb:{n:'Oral calcium channel blocker', cat:'Drugs', why:'Nimodipine or verapamil for reversible cerebral vasoconstriction; nifedipine or amlodipine for Raynaud phenomenon and other vasospasm.'},
+  stopTrig:{n:'Stop the trigger drug', cat:'Drugs', why:'Vasoconstrictors (triptans, ergots, decongestants, cocaine, SSRIs in RCVS; oestrogen in clotting) keep the disease going until they are stopped.'},
+  ldrain:{n:'Lumbar CSF drain', cat:'Surgery and procedures', why:'Spinal cord ischaemia after aortic repair: draining CSF to a pressure of about 10 mmHg raises spinal cord perfusion pressure (MAP minus CSF pressure). Watch for headache, bleeding and over-drainage.'},
+  iloprost:{n:'IV iloprost (prostacyclin)', cat:'Drugs', why:'Vasodilates and inhibits platelets in severe frostbite and critical digital ischaemia; given within 72 hours of rewarming it lowers amputation rates.'},
 };
 Object.assign(TX, TX2);
 export const TX_CATS = ['Assess', 'Fluids and blood', 'Drugs', 'Surgery and procedures'];
