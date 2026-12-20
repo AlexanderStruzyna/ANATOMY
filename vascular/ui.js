@@ -540,7 +540,10 @@ function drawMonitor(dt) {
 // ---------------- cases ----------------
 function setVitals(v) { UI.vit = {...UI.vit, ...v}; UI.vitNow = null; }
 let varicesOn = false;
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opts = {}) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = id ? caseById(id) : null; UI.caseId = c ? c.id : null; UI.case = c;
   C.clearDevices(); varicesOn = false;
   S.global = c?.glob ? {...c.glob} : {};

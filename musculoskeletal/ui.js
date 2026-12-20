@@ -61,8 +61,11 @@ function setPreset(name) {
   for (const [k, [on, op]] of Object.entries(p)) { C.S.layer[k].on = on; if (op !== undefined) C.S.layer[k].op = op; }
   C.applyLayers(); renderLayers();
 }
+
+window.__simCases = () => SCENARIOS.map(c => [c.id, (c.n || c.label || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function openScenario(s, opts = {}) {
   if (!s) return;
+  setTimeout(() => window.CrossSim && window.CrossSim.open(s.id), 0);
   UI.scn = s; UI.side = s.side || 'R';
   C.showAll(); C.pick(null); stopPlay(); $('#zoneSel').value = '';
   FX.state.t = 0; $('#tt').value = 0;

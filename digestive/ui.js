@@ -307,7 +307,10 @@ function drawMon() {
 }
 
 // ---------------- cases ----------------
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opts = {}) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   UI.tlStop?.(); const c = id ? caseById(id) : null; UI.caseId = c?.id || null; UI.case = c;
   C.clearLesions(); C.clearDevices(); C.resetOrgans(); fxTw++; ascTw++; for (const k in orgTw) orgTw[k]++; C.setFx(c?.fx || []); S.jet = null; C.stopBolus();
   for (const [k, vals] of Object.entries(c?.org || {})) C.setOrgan(k, vals);

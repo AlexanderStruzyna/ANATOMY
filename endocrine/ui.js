@@ -553,7 +553,9 @@ function buildCases() {
   };
   $('#cs').oninput = () => draw($('#cs').value.trim().toLowerCase()); draw('');
 }
-function loadCase(id, o = {}) { $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+function loadCase(id, o = {}) { setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0); $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
   const c = caseById(id); if (!c) return; UI.caseId = id;
   if (c.sex && c.sex !== S.sex) setSex(c.sex); else if (!c.sex && (c.st?.testis) && S.sex !== 'm') setSex('m');
   C.setState(c.st || {}); C.clearFlows(); UI.vit = {...c.v}; document.body.classList.add('case');

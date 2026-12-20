@@ -158,7 +158,10 @@ function filterCases(q) {
   q = q.toLowerCase().trim();
   for (const d of $$('#caselist details')) { let any = 0; for (const b of d.querySelectorAll('.cbtn')) { const c = byId[b.dataset.id]; const hit = !q || SMARTFIND.test(q, c.t + ' ' + c.sum + ' ' + c.story + ' ' + c.key.join(' ')); b.style.display = hit ? '' : 'none'; any |= hit; } d.style.display = any ? '' : 'none'; if (q && any) d.open = true; }
 }
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opts = {}) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = byId[id]; if (!c) return;
   APP.case = c; c.side = c.les[0]?.side === 'L' ? 'L' : 'R';
   APP.st = evaluate(c.les, {phase:c.phase || 'chronic'});

@@ -277,7 +277,10 @@ function drawMale(cv) {
 
 // ---------------- Cases ----------------
 function clearCase() { UI.caseId = null; C.setFocus(null); UI.focusObjs = null; UI.focusCtx = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opt = {}) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = caseById(id); if (!c) return; clearCase(); UI.caseId = id;
   if (c.sex !== 'B' && S.sex !== c.sex) { C.setSex(c.sex); buildExplore(); }
   if (c.sex === 'B' && c.preg && S.sex !== 'F') { C.setSex('F'); buildExplore(); }

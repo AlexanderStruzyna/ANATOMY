@@ -299,7 +299,10 @@ function buildCases() {
   render(''); $('#cs').oninput = e => render(e.target.value);
   list.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; loadCase(b.dataset.c); $$('#clist [data-c]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
 }
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function loadCase(id, opt = {}) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = caseById(id); if (!c) return;
   UI.caseId = id; UI.case = c; document.body.classList.add('case'); closeSteps();
   reset(c); P.cr0 = c.p?.cr0 ?? null;

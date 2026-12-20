@@ -298,7 +298,10 @@ function clearForNewCase() {
   if (DF.open) { $('#defib')?.classList.remove('on'); DF.open = false; }
   $('#imgwin')?.classList.remove('on'); $('#m12')?.classList.remove('on');
 }
+
+window.__simCases = () => SCEN.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 function loadCase(id, first) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   if (!first && mon) clearForNewCase();
   if (G.on && G.id !== id) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
   const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; curTx = -1; $('#csel').value = sc.id; patName = null; live12R = 0;

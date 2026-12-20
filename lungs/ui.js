@@ -324,7 +324,10 @@ LBL[LBL.length - 1].e.textContent = 'ETT tip';
 
 // ---------------------------------------------------------------- cases panel
 function lesionsFor(c) { return (c.vs?.les || []).map((l, i) => ({id:c.id + i, p:l.p || lobePoint(l.lobe, l.dir, Math.min(1.2, l.r * 0.3)), r:l.r, ty:l.ty, k:1})); }
+
+window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 function loadCase(id) {
+  setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx(); behReset();
   const pat = patientFromCase(c, Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {}))));
   Ph.resetSim(pat, JSON.parse(JSON.stringify(c.start || {})));
