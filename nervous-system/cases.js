@@ -1,7 +1,8 @@
-import {MORE, TX2} from './cases2.js?v=175';
-import {MORE3, TX3} from './cases3.js?v=175';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=175';
-import {MORE5, TX5} from './cases5.js?v=175';
+import {MORE, TX2} from './cases2.js?v=190';
+import {MORE3, TX3} from './cases3.js?v=190';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=190';
+import {MORE5, TX5} from './cases5.js?v=190';
+import {MORE6, TX6, GROUPS6} from './cases6.js?v=190';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal
@@ -331,7 +332,7 @@ export const CASES = [
 ];
 CASES.push(...MORE, ...MORE3);
 Object.assign(TX, TX2, TX3);
-CASES.push(...MORE4, ...MORE5);
-Object.assign(TX, TX4, TX5);
-GROUPS.splice(GROUPS.findIndex(g => g[0] === 'icu') + 1, 0, ...GROUPS4);
+CASES.push(...MORE4, ...MORE5, ...MORE6);
+Object.assign(TX, TX4, TX5, TX6);
+GROUPS.splice(GROUPS.findIndex(g => g[0] === 'icu') + 1, 0, ...GROUPS4, ...GROUPS6);
 export const byId = Object.fromEntries(CASES.map(c => [c.id, c]));
