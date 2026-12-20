@@ -57,7 +57,7 @@
     next: [['Hour 0', 'Send ADAMTS13, then start plasma exchange the same day: untreated mortality is about 90%.'], ['Hour 1', 'Steroids with it; caplacizumab shortens the time to platelet recovery.'], ['Day 2', 'Platelet transfusion is avoided unless there is life-threatening bleeding: it feeds the microthrombi.'], ['Day 5', 'Platelets recovering and LDH falling means it is working. Rituximab for relapse or refractory disease.']]});
   add('Haemolysis', {id: 'dic', n: 'Oozing from every line in septic shock', sex: 'M', age: 66,
     story: 'A 66-year-old with bowel perforation is on noradrenaline. Blood oozes from the arterial line site and endotracheal tube.',
-    L: {hgb: 8.6, plt: 38, inr: 2.3, pt: 28, aptt: 56, fib: 78, dd: 14, ldh: 760, hapto: 12, cr: 2.4, bun: 48, lac: 6.2, hco3: 14, pco2: 28, na: 136, cl: 108, wbc: 22, band: 14, neut: 70, plt2: 0, tbili: 2.6, dbili: 1.4, pct: 18, crp: 220, alb: 2.2, mcv: 92, mch: 30, rbc: 2.9},
+    L: {hgb: 8.6, plt: 38, inr: 2.3, pt: 28, aptt: 56, fib: 78, dd: 14, ldh: 760, hapto: 12, cr: 2.4, bun: 48, lac: 6.2, hco3: 14, pco2: 28, na: 136, cl: 108, wbc: 22, band: 14, neut: 70, tbili: 2.6, dbili: 1.4, pct: 18, crp: 220, alb: 2.2, mcv: 92, mch: 30, rbc: 2.9},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Platelets 38 AND prolonged PT/aPTT AND fibrinogen 78 AND D-dimer 14: all four', 'ISTH score 8', 'Schistocytes (fewer than in TTP)', 'Lactate 6.2 with a high anion gap acidosis'],
     dx: 'Overt disseminated intravascular coagulation from intra-abdominal sepsis.',

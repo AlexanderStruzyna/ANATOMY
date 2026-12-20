@@ -81,7 +81,10 @@
     if (t.note) h += `<h3>${t.harm ? 'Why this harms' : 'Teaching point'}</h3><p>${esc(t.note)}</p>`;
     const c = CASES.find(x => x.id === S.caseId);
     if (c) h += (c.tx || []).includes(key) ? `<div class="note ok">Right call for this case.</div>` : (c.bad || []).includes(key) ? `<div class="note bad">This is one of the traps in this case.</div>` : '';
+    const sc = (window.BSCENE_TX || {})[key];
+    if (sc) h += `<p><button class="btn sm go" data-scn="${sc}">\u25b6 Watch what this does</button></p>`;
     pop($('#popT'), (t.harm ? '\u26a0 ' : '') + t.n, h);
+    $('#popT').querySelectorAll('[data-scn]').forEach(b => { b.onclick = () => window.CellView && window.CellView.open(b.dataset.scn); });
   }
 
   // ---------- stage views ----------
@@ -172,9 +175,26 @@
     return `<h2>Real images</h2>${c ? `<p class="small">For ${esc(c.n)}.</p>` : ''}${keys.map(fig).join('')}${rest.length ? `<h3>Everything else</h3>${rest.map(fig).join('')}` : ''}`;
   }
 
+  function viewAnim() {
+    const list = (window.CellScenes || []).filter(x => !x.sim || x.sim === 'blood');
+    const c = CASES.find(x => x.id === S.caseId);
+    const pick = c && (window.BSCENE_CASE || {})[c.id];
+    const groups = [...new Set(list.map(x => x.group || x.lv))];
+    let h = `<h2>What is actually happening</h2><p class="small">${list.length} animated close-ups, each one a story told in steps, with a switch that shows what the treatment changes. They play in a window you can move and resize.</p>`;
+    if (pick) {
+      const sc = list.find(x => x.id === pick);
+      if (sc) h += `<div class="note"><b>For ${esc(c.n)}</b><p>${esc(sc.title)}</p><button class="btn go" data-scn="${sc.id}">\u25b6 Play this one</button></div>`;
+    }
+    groups.forEach(g => {
+      h += `<h3>${esc(g)}</h3><div class="list">` + list.filter(x => (x.group || x.lv) === g).map(x =>
+        `<button class="btn" data-scn="${x.id}">${esc(x.title)}<small>${x.steps.length} steps \u00b7 ${esc(x.lv.toLowerCase())} level${x.tx ? ' \u00b7 ' + esc(x.tx.on) : ''}</small></button>`).join('') + `</div>`;
+    });
+    return h;
+  }
+
   function renderStage() {
     const st = $('#stage');
-    st.innerHTML = S.view === 'report' ? viewReport() : S.view === 'read' ? viewRead() : S.view === 'calc' ? viewCalc() : S.view === 'film' ? viewFilm() : viewPics();
+    st.innerHTML = S.view === 'report' ? viewReport() : S.view === 'read' ? viewRead() : S.view === 'calc' ? viewCalc() : S.view === 'film' ? viewFilm() : S.view === 'anim' ? viewAnim() : viewPics();
     st.scrollTop = 0;
     $$('#stabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.view));
     st.querySelectorAll('tr[data-lab]').forEach(tr => { tr.onclick = () => labCard(tr.dataset.lab); });
@@ -198,6 +218,7 @@
       $('#filmZi').onclick = () => { S.zoom = Math.min(2.4, S.zoom * 1.3); paint(); };
       $('#filmZo').onclick = () => { S.zoom = Math.max(0.6, S.zoom / 1.3); paint(); };
     }
+    st.querySelectorAll('[data-scn]').forEach(b => { b.onclick = () => window.CellView && window.CellView.open(b.dataset.scn); });
     if (S.view === 'pics') st.querySelectorAll('.cimg img').forEach(im => { im.onclick = () => window.open(im.src, '_blank', 'noopener'); });
   }
 
@@ -207,7 +228,8 @@
     let h = '';
     if (c) {
       h += `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)} \u00b7 ${c.age} years old</p><p>${esc(c.story)}</p>`;
-      h += `<div class="bar"><button class="btn sm" id="cFind">Findings</button><button class="btn sm" id="cDx">Diagnosis</button><button class="btn sm" id="cNext">What happens next</button><button class="btn sm" id="cClear">Clear case</button></div>`;
+      const scn = (window.BSCENE_CASE || {})[c.id];
+      h += `<div class="bar">${scn ? `<button class="btn sm go" data-scn="${scn}">\u25b6 What's happening</button>` : ''}<button class="btn sm" id="cFind">Findings</button><button class="btn sm" id="cDx">Diagnosis</button><button class="btn sm" id="cNext">What happens next</button><button class="btn sm" id="cClear">Clear case</button></div>`;
       if (S.shown.find) h += `<h3>What to notice</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
       if (S.shown.dx) h += `<div class="note"><b>${esc(c.dx)}</b><p>${esc(c.why)}</p></div>`;
       if (S.shown.next) h += `<h3>Hour by hour</h3><ul class="tl">${(c.next || []).map(([t, x]) => `<li><b>${esc(t)}</b>${esc(x)}</li>`).join('')}</ul>`;
@@ -225,6 +247,7 @@
     p.innerHTML = h;
     p.querySelectorAll('[data-c]').forEach(b => { b.onclick = () => { setCase(b.dataset.c); $('#stage').scrollTop = 0; }; });
     p.querySelectorAll('[data-tx]').forEach(b => { b.onclick = () => give(b.dataset.tx); });
+    p.querySelectorAll('[data-scn]').forEach(b => { b.onclick = () => window.CellView && window.CellView.open(b.dataset.scn); });
     const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
     on('cFind', () => { S.shown.find = 1; renderCases(); });
     on('cDx', () => { S.shown.dx = 1; renderCases(); });
@@ -302,6 +325,7 @@
   function renderAll() { renderStage(); renderCases(); renderOrder(); renderTreat(); renderLearn(); }
 
   // search help for casefind.js
+  window.CellViewContext = () => { const c = CASES.find(x => x.id === S.caseId); return c ? [c.n, c.dx, c.g].join(' ') : 'blood count chemistry'; };
   window.CASEFIND_TEXT = id => { const c = CASES.find(x => x.id === id); return c ? [c.n, c.g, c.story, c.dx, (c.find || []).join(' '), (c.tx || []).map(k => TX[k] && TX[k].n).join(' ')].join(' ') : ''; };
 
   // ---------- start ----------
