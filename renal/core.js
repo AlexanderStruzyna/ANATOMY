@@ -14,7 +14,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=43';
+import {OrbitControls} from './OrbitControls.js?v=52';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -156,7 +156,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=43').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=52').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -194,7 +194,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=43')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=52')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -634,6 +634,67 @@ function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Ma
 // real; it is smoothed here from the model's own urethra. The balloon sits in the bladder just above the bladder neck.
 const tube = (pts, r, mat, n = 60) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => p.isVector3 ? p : new THREE.Vector3(...p)), false, 'centripetal'), n, r, 10), mat);
 const crv = pts => new THREE.CatmullRomCurve3(pts.map(p => p.isVector3 ? p.clone() : new THREE.Vector3(...p)), false, 'centripetal');
+
+// ---- device hardware: the small parts that make a line look like the real thing (hubs, clamps, caps, wings, needles) ----
+const toV = p => p.isVector3 ? p.clone() : new THREE.Vector3(...p);
+const HWM = {};
+function hwm() {
+  if (HWM.sil) return HWM;
+  HWM.sil = new THREE.MeshPhysicalMaterial({color:0xf6f1e4, roughness:0.22, clearcoat:1, transparent:true, opacity:0.5, depthWrite:false});    // silicone, see-through
+  HWM.clear = new THREE.MeshPhysicalMaterial({color:0xeef6fb, roughness:0.1, clearcoat:1, transparent:true, opacity:0.32, depthWrite:false});  // PVC drainage tubing
+  HWM.white = new THREE.MeshPhysicalMaterial({color:0xf4f6f7, roughness:0.4, clearcoat:0.5});
+  HWM.metal = new THREE.MeshStandardMaterial({color:0xc9d1d8, metalness:0.95, roughness:0.22});
+  HWM.ti = new THREE.MeshStandardMaterial({color:0x9aa3ad, metalness:0.9, roughness:0.35});
+  HWM.blood = new THREE.MeshPhysicalMaterial({color:0x8a0d12, roughness:0.3, clearcoat:0.6});
+  HWM.dress = new THREE.MeshStandardMaterial({color:0xf2f4f6, roughness:0.95, transparent:true, opacity:0.85});
+  for (const [k, c] of Object.entries({red:0xe0332b, blue:0x2f6fe0, orange:0xff8a1e, yellow:0xffd02a, white:0xf6f6f6, green:0x2fae5a, purple:0x8a4fd6})) HWM[k] = new THREE.MeshPhysicalMaterial({color:c, roughness:0.35, clearcoat:0.7});
+  return HWM;
+}
+const fluidMat = col => new THREE.MeshPhysicalMaterial({color:new THREE.Color(col), roughness:0.15, clearcoat:0.8, transparent:true, opacity:0.88});
+const info = (o, n, txt) => { o.traverse(x => { if (x.isMesh) x.userData.info = {n, txt}; }); return o; };
+// point an object's +Y axis from a toward b and put it at a
+function aimAt(o, a, b) { const d = toV(b).sub(toV(a)); if (d.lengthSq() < 1e-6) d.set(0, 1, 0); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); o.position.copy(toV(a)); return o; }
+// a see-through tube with the fluid visible inside it
+function fluidTube(pts, r, shell, col, n = 80) { const g = new THREE.Group(); g.add(tube(pts, r, shell, n)); const core = tube(pts, r * 0.58, fluidMat(col), n); core.renderOrder = 2; g.add(core); return g; }
+// luer-lock connector with a coloured cap or hub
+function luer(a, b, col, capped = true) {
+  const M = hwm(), g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 1.1, 14), M[col] || M.white); body.position.y = 0.55; g.add(body);
+  for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.04, 6, 16), M[col] || M.white); r.rotation.x = Math.PI / 2; r.position.y = 0.2 + i * 0.25; g.add(r); }
+  if (capped) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.55, 8), M[col] || M.white); c.position.y = 1.35; g.add(c); }
+  return aimAt(g, a, b);
+}
+// slide or pinch clamp across a tube at p (tube runs toward q)
+function slideClamp(p, q, col) {
+  const M = hwm(), g = new THREE.Group();
+  const b = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.45, 0.32), M[col] || M.white); g.add(b);
+  const lip = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.45, 0.6), M[col] || M.white); lip.position.x = 0.75; g.add(lip);
+  return aimAt(g, p, q);
+}
+// suture wings that hold a hub to the skin
+function wings(p, q, col = 'white') {
+  const M = hwm(), g = new THREE.Group();
+  const w = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.5, 0.18), M[col] || M.white); g.add(w);
+  for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 6, 14), M.metal); h.position.set(s * 1.05, 0, 0.1); g.add(h); }
+  return aimAt(g, p, q);
+}
+// cannulation needle with butterfly wings: tip inside the vessel, hub and wings on the skin, short tubing away
+function needle(tip, skin, col, tail) {
+  const M = hwm(), g = new THREE.Group(); tip = toV(tip); skin = toV(skin);
+  const hub = skin.clone().add(skin.clone().sub(tip).normalize().multiplyScalar(0.9));
+  g.add(tube([tip, skin, hub], 0.07, M.metal, 8));
+  g.add(wings(hub, hub.clone().add(skin.clone().sub(tip)), col));
+  if (tail) { g.add(fluidTube([hub, ...tail], 0.14, hwm().clear, '#9a1018', 40)); g.add(slideClamp(toV(tail[0]), toV(tail[1] || tail[0]).add(new THREE.Vector3(0, 0.01, 0)), col)); g.add(luer(toV(tail.at(-1)), toV(tail.at(-1)).add(toV(tail.at(-1)).sub(toV(tail.at(-2) || hub))), col, false)); }
+  return g;
+}
+// drainage bag hardware: hanger hook, anti-reflux chamber on the inlet, sampling port
+function bagParts(at) {
+  const M = hwm(), g = new THREE.Group(), top = toV(at).add(new THREE.Vector3(0, 4.6, 0));
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.1, 8, 22, Math.PI * 1.3), M.white); hook.position.copy(top).add(new THREE.Vector3(2, 0.9, 0)); hook.rotation.z = Math.PI * 0.85; g.add(hook);
+  const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.4, 14), hwm().clear); ch.position.copy(top).add(new THREE.Vector3(0, 0.5, 0)); g.add(ch);
+  const vv = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.4, 12), M.white); vv.position.copy(top).add(new THREE.Vector3(0, 0.2, 0)); vv.rotation.x = Math.PI; g.add(vv);
+  return info(g, 'Bag inlet and anti-reflux valve', 'A one-way valve at the inlet stops urine in the bag running back up the tubing. Hang the bag on the bed frame by its hook, below the bladder and off the floor.');
+}
 export const DEVICES = {
   foley:'Urethral (Foley) catheter', coude:'Coudé-tip urethral catheter', spc:'Suprapubic catheter', cbi:'Three-way catheter with continuous bladder irrigation',
   nephR:'Right percutaneous nephrostomy', stentR:'Right ureteral (double-J) stent', hd:'Tunnelled dialysis catheter (right IJ)',
@@ -737,14 +798,25 @@ export function setDevices(list) {
       const balC = neck.clone().add(new THREE.Vector3(0, 1.15, 0.25)), tip = neck.clone().add(new THREE.Vector3(0, 2.3, k === 'coude' ? 1.0 : 0.35));
       const inside = [tip, balC, neck, ...ur.slice(1)];
       const m = k === 'cbi' ? MAT.devB : MAT.devY, r = k === 'cbi' ? 0.22 : 0.17;
-      g.add(tube(inside, r, m, 140));
+      const fcol = k === 'cbi' ? '#d86a6a' : uCol;
+      g.add(fluidTube(inside, r, hwm().sil, fcol, 140));
       if (k === 'coude') { const t = tube([balC.clone().add(new THREE.Vector3(0, 0.6, 0.1)), tip], 0.17, MAT.devR, 12); g.add(t); }
       const bal = new THREE.Mesh(new THREE.SphereGeometry(k === 'cbi' ? 1.25 : 0.95, 24, 16), MAT.balloon); bal.position.copy(balC); bal.scale.set(1, 0.85, 1); g.add(bal);
       for (const s of [-1, 1]) { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({color:0x222222})); eye.position.copy(tip.clone().lerp(balC, 0.35)).add(new THREE.Vector3(s * r * 0.9, 0, 0)); g.add(eye); }
       // outside: down the inner right thigh with a securement strap, then into a bag hung below the bladder
       const strap = new THREE.Vector3(-6.5, 60, mea.z - 2.5), bagAt = new THREE.Vector3(-13, 42, mea.z - 4);
       const outPts = [mea, mea.clone().add(new THREE.Vector3(-0.6, -2.5, 0.4)), new THREE.Vector3(-4, 64, mea.z - 1.2), strap, new THREE.Vector3(-10, 52, mea.z - 3), bagAt.clone().add(new THREE.Vector3(0, 4.6, 0))];
-      g.add(tube(outPts, 0.2, m, 80));
+      { const C0 = crv(outPts), M = hwm(), sp = u => C0.getPointAt(u);
+        const catPts = [0, 0.05, 0.1, 0.15, 0.2].map(sp), dPts = [0.2, 0.3, 0.45, 0.6, 0.75, 0.9, 1].map(sp);
+        g.add(fluidTube(catPts, r * 1.05, M.sil, fcol, 30));
+        const fun = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.26, 1.3, 16), M.sil); aimAt(fun, sp(0.185), sp(0.2)); g.add(info(fun, 'Drainage funnel', 'The catheter ends in a funnel that the drainage tubing plugs into. Keep this closed system joined: every disconnection raises the infection (CAUTI) risk.'));
+        const jb = sp(0.12), armEnd = jb.clone().add(new THREE.Vector3(1.9, -0.9, 1.1));
+        g.add(tube([jb, jb.clone().lerp(armEnd, 0.5).add(new THREE.Vector3(0.2, 0.3, 0)), armEnd], r * 0.8, M.sil, 16));
+        g.add(info(luer(armEnd, armEnd.clone().add(armEnd.clone().sub(jb)), k === 'cbi' ? 'yellow' : 'orange'), 'Balloon port (valve)', 'Inflate with 10 mL sterile water only after urine flows (so the balloon is in the bladder, not the urethra). The colour marks the size (orange = 16 Fr). Deflate fully before removal.'));
+        if (k === 'cbi') { const ie = jb.clone().add(new THREE.Vector3(-1.6, -0.6, 1.3)); g.add(tube([jb, ie], r * 0.8, M.sil, 10)); g.add(luer(ie, ie.clone().add(ie.clone().sub(jb)), 'white', false)); }
+        g.add(fluidTube(dPts, 0.24, M.clear, fcol, 80));
+        const spt = sp(0.27), sport = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.9, 12), M.white); aimAt(sport, spt, spt.clone().add(new THREE.Vector3(1, 0, 0.6))); g.add(info(sport, 'Needle-free sampling port', 'Take urine samples here with a syringe after cleaning the port, never from the bag and never by disconnecting the catheter.'));
+        g.add(bagParts(bagAt)); }
       const st = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.16, 8, 20), MAT.dev); st.position.copy(strap); g.add(st);
       const cbiBag = k === 'cbi';
       g.add(bag(bagAt, cbiBag ? '#d86a6a' : uCol, 0.3, cbiBag ? 'Irrigation drainage bag' : 'Urine drainage bag'));
@@ -761,7 +833,9 @@ export function setDevices(list) {
       const dome = bl.c0.clone().add(new THREE.Vector3(0, 1.4, 1.6)), wall = bl.c0.clone().add(new THREE.Vector3(0, 3.4, 9.4)), skin = wall.clone().add(new THREE.Vector3(0, 0.3, 2.2));
       const bagAt = new THREE.Vector3(-13, 44, skin.z - 2);
       const pts = [dome, wall, skin, skin.clone().add(new THREE.Vector3(-1.5, -2, 1.2)), new THREE.Vector3(-8, 66, skin.z - 1), bagAt.clone().add(new THREE.Vector3(0, 4.6, 0))];
-      g.add(tube(pts, 0.19, MAT.devY, 100));
+      { const M = hwm(); g.add(fluidTube(pts.slice(0, 4), 0.19, M.sil, uCol, 60)); g.add(fluidTube(pts.slice(3), 0.24, M.clear, uCol, 60));
+        const j = pts[3], ae = j.clone().add(new THREE.Vector3(1.8, 0.6, 1.2)); g.add(tube([j, ae], 0.15, M.sil, 8)); g.add(info(luer(ae, ae.clone().add(ae.clone().sub(j)), 'orange'), 'Balloon port (valve)', 'Holds the balloon inside the bladder with 10 mL sterile water. A suprapubic tract forms in 4-6 weeks; after that the catheter is changed through the same track.'));
+        const dr = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.12, 24), M.dress); aimAt(dr, skin, skin.clone().add(new THREE.Vector3(0, 0.2, 1))); g.add(info(dr, 'Exit-site dressing', 'Clean the site daily and keep it dry; look for redness, discharge or a leak around the catheter.')); g.add(bagParts(bagAt)); }
       const bal = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 14), MAT.balloon); bal.position.copy(dome).add(new THREE.Vector3(0, -0.4, -0.9)); g.add(bal);
       const dr = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.12, 8, 20), MAT.dev); dr.position.copy(skin); dr.rotation.x = Math.PI / 2; g.add(dr);
       g.add(bag(bagAt, uCol, 0.3)); flow(g, crv([bal.position.clone(), ...pts]), new THREE.Color(uCol), 22, 0.07);
@@ -770,7 +844,8 @@ export function setDevices(list) {
       const kc = S.byK.kidR.c0; const pel = kc.clone().add(new THREE.Vector3(1.1, -0.3, 0.4)), cal = kc.clone().add(new THREE.Vector3(-0.6, -3.2, -1.6));
       const skin = new THREE.Vector3(kc.x - 7, kc.y - 5, kc.z - 9), bagAt = new THREE.Vector3(kc.x - 11, kc.y - 22, kc.z - 9);
       const pts = [pel, cal, cal.clone().lerp(skin, 0.5), skin, skin.clone().add(new THREE.Vector3(-1.5, -4, -0.8)), bagAt.clone().add(new THREE.Vector3(0, 4.6, 0))];
-      g.add(tube(pts, 0.15, MAT.dev, 90));
+      { const M = hwm(); g.add(fluidTube(pts, 0.15, M.sil, uCol, 90)); const lk = pts[4].clone(); g.add(info(luer(skin.clone().lerp(lk, 0.45), lk, 'white', false), 'Locking connector', 'Joins the nephrostomy to the bag tubing. Flush only if the doctor or team has ordered it (usually 5-10 mL saline, gently).'));
+        const dr = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.12, 24), M.dress); aimAt(dr, skin, cal); g.add(info(dr, 'Dressing and fixation', 'Secured to the skin so it cannot be pulled out. Sudden pain, no output or urine leaking round it can mean it has moved or blocked.')); g.add(bagParts(bagAt)); }
       const pig = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.11, 8, 24, Math.PI * 1.75), MAT.dev); pig.position.copy(pel); g.add(pig);
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.15, 18), MAT.dev); disc.position.copy(skin); disc.lookAt(cal); disc.rotateX(Math.PI / 2); g.add(disc);
       g.add(bag(bagAt, uCol, 0.25, 'Nephrostomy bag')); flow(g, crv(pts), new THREE.Color(uCol), 22, 0.07, 0.11);
@@ -783,10 +858,15 @@ export function setDevices(list) {
     } else if (k === 'hd') {
       // exit site on the chest wall -> subcutaneous tunnel with a Dacron cuff -> over the clavicle into the right IJ -> tip in the upper right atrium
       const path = [[-3.6, 124, 13.5], [-4.2, 137.5, 14.2], [-2.6, 136, 11.7], [-2.4, 134, 12.3], [-1.7, 131, 11.7], [-1.6, 126.5, 10.5]];
-      g.add(tube(path, 0.24, MAT.devR, 90));
+      g.add(info(tube(path, 0.24, hwm().white, 90), 'Tunnelled dialysis catheter', 'Large-bore dual-lumen catheter (14-16 Fr). Locked with heparin or citrate between sessions; only dialysis staff should open it.'));
       const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.9, 12), new THREE.MeshPhysicalMaterial({color:0xf2efe6, roughness:0.95})); cuff.position.set(-3.9, 128, 13.8); cuff.userData.info = {n:'Dacron cuff', txt:'Tissue grows into the cuff in 2-3 weeks: it anchors the line and is a barrier to skin bacteria tracking down the tunnel.'}; g.add(cuff);
       const ext = [[-3.6, 124, 13.5], [-5, 120, 15], [-6, 112, 16]]; g.add(tube(ext, 0.2, MAT.devB));
       g.add(tube([[-3.6, 124, 13.5], [-2.6, 120, 15.4], [-2, 112, 16.4]], 0.2, MAT.devR));
+      { const H = toV([-3.6, 124, 13.5]); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.36, 1.4, 16), hwm().white); aimAt(hub, H.clone().add(new THREE.Vector3(0, 0.9, -0.4)), H); g.add(info(hub, 'Hub (lumens split here)', 'The two lumens split into a red arterial and a blue venous limb.'));
+        g.add(info(wings(H.clone().add(new THREE.Vector3(0, 0.2, 0.2)), H.clone().add(new THREE.Vector3(0, -1, 0.3))), 'Suture wings', 'Stitched to the skin until the cuff has grown in (2-3 weeks).'));
+        g.add(info(slideClamp(toV([-2.55, 119.5, 15.45]), toV([-2.2, 116, 16]), 'red'), 'Clamp (arterial limb)', 'Clamps stay closed whenever the line is not connected: an open central line can draw in air.'));
+        g.add(info(slideClamp(toV([-5.1, 119.5, 15.1]), toV([-5.6, 116, 15.6]), 'blue'), 'Clamp (venous limb)', 'Clamps stay closed whenever the line is not connected: an open central line can draw in air.'));
+        g.add(luer(toV([-2.15, 113.2, 16.3]), toV([-2, 112, 16.4]), 'red', false), luer(toV([-5.9, 113.2, 15.9]), toV([-6, 112, 16]), 'blue', false)); }
       // "arterial" lumen (red) draws blood out through side holes higher up; "venous" lumen (blue) returns it at the tip further downstream
       flow(g, crv([...path].reverse().concat([[-2.6, 120, 15.4], [-2, 112, 16.4]])), 0xff3a2a, 24, 0.09, 0.14, {off:new THREE.Vector3(0.12, 0, 0)});
       flow(g, crv([[-6, 112, 16], [-5, 120, 15], ...path]), 0x4a6aff, 24, 0.09, 0.14, {off:new THREE.Vector3(-0.12, 0, 0)});
@@ -799,6 +879,8 @@ export function setDevices(list) {
       // two limbs come off the hub on the thigh and run to the CRRT machine beside the bed
       const hub = new THREE.Vector3(-9.6, 72, 15);
       g.add(tube([hub, [-10.4, 70, 16], [-11.5, 68.5, 17.5]].map(p => p.isVector3 ? p : new THREE.Vector3(...p)), 0.2, MAT.devR, 20), tube([hub, [-9.4, 70, 16.6], [-10.2, 68, 18.2]].map(p => p.isVector3 ? p : new THREE.Vector3(...p)), 0.2, MAT.devB, 20));
+      { const H = toV([-9.6, 72, 15]); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.38, 1.4, 16), hwm().white); aimAt(hub, H.clone().add(new THREE.Vector3(0.4, 1, -0.6)), H); g.add(hub); g.add(info(wings(H.clone().add(new THREE.Vector3(0.3, 0.6, -0.2)), H.clone().add(new THREE.Vector3(-0.3, -1, 0.5))), 'Suture wings', 'Temporary (non-tunnelled) lines are stitched in place. Groin lines: keep the leg fairly straight, check the dressing and distal pulses; remove as soon as possible.'));
+        g.add(slideClamp(toV([-10.4, 70, 16]), toV([-11.5, 68.5, 17.5]), 'red'), slideClamp(toV([-9.4, 70, 16.6]), toV([-10.2, 68, 18.2]), 'blue')); }
       circuit(g, new THREE.Vector3(-11.5, 68.5, 17.5), new THREE.Vector3(-10.2, 68, 18.2), [-24, 70, 24], 'CRRT machine');
     } else if (k === 'avf') {
       // radial artery joined to the cephalic vein at the wrist: high-flow arterial blood makes the vein big and thick-walled
@@ -806,10 +888,22 @@ export function setDevices(list) {
       g.add(tube(vein, 0.38, MAT.vein, 80));
       const thr = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), MAT.devR); thr.position.copy(a); thr.userData.info = {n:'Anastomosis (thrill here)', txt:'Feel a continuous buzzing thrill and hear a continuous machinery bruit. A pulse that is only pounding with no thrill means a stenosis downstream; no thrill and no bruit means thrombosis.'}; g.add(thr);
       flow(g, crv([a, ...vein.slice(2)]), 0xff3020, 26, 0.22, 0.16, {jit:0.05, pulse:1});
+      { const vc = crv([a, ...vein.slice(2)]), nz = new THREE.Vector3(0, 0, 1);
+        const ta = vc.getPointAt(0.3), tv = vc.getPointAt(0.72), dA = vc.getTangentAt(0.3).negate(), dV = vc.getTangentAt(0.72);
+        const sA = ta.clone().addScaledVector(dA, -2.2).addScaledVector(nz, 1.1), sV = tv.clone().addScaledVector(dV, -2.2).addScaledVector(nz, 1.1);
+        g.add(info(needle(ta, sA, 'red', [sA.clone().addScaledVector(nz, 1.4).add(new THREE.Vector3(1, 1.2, 0)), sA.clone().add(new THREE.Vector3(3, 4, 2.5))]), 'Arterial needle (red)', 'Takes blood to the machine. Placed at least 3-4 cm from the anastomosis, often pointing toward it. Rotate sites each session (rope-ladder) to avoid aneurysms.'));
+        g.add(info(needle(tv, sV, 'blue', [sV.clone().addScaledVector(nz, 1.4).add(new THREE.Vector3(1, 1.2, 0)), sV.clone().add(new THREE.Vector3(3, 4, 2.5))]), 'Venous needle (blue)', 'Returns cleaned blood, pointing toward the heart, at least 5 cm above the arterial needle so cleaned blood is not drawn straight back (recirculation).'));
+        for (const t of [ta, tv]) { const an = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), MAT.vein); an.position.copy(t); an.scale.set(1, 1.4, 1); g.add(an); } }
     } else if (k === 'pd') {
       const path = [[3, 92, 18.5], [6, 90, 19.5], [4, 86, 16], [1.5, 80.5, 12], [-1, 80, 10.5]];
       g.add(tube(path, 0.16, MAT.dev, 70));
       for (const c of [[4.6, 88.5, 18], [2.6, 82.6, 13.4]]) { const cf = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.8, 12), MAT.devY); cf.position.set(...c); g.add(cf); }
+      { const M = hwm(), ex = toV([3, 92, 18.5]), a1 = toV([2.2, 94.2, 19.6]), a2 = toV([1.4, 96.4, 20]), a3 = toV([0.4, 99.5, 20.2]);
+        g.add(tube([ex, a1], 0.16, M.sil, 10)); const ti = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.9, 14), M.ti); aimAt(ti, a1, a2); g.add(info(ti, 'Titanium adapter', 'Joins the catheter to the transfer set. It stays on; the transfer set is changed every 6 months.'));
+        g.add(fluidTube([a1.clone().lerp(a2, 0.35), a2, a3], 0.18, M.clear, '#dcefff', 20));
+        g.add(info(slideClamp(a2, a3, 'blue'), 'Twist clamp', 'Open only while connected to the bags or cycler.'));
+        g.add(info(luer(a3, a3.clone().add(a3.clone().sub(a2)), 'white'), 'Mini cap', 'A new sterile cap after every exchange; hands washed and a mask on whenever the system is open (peritonitis risk).'));
+        const dr = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.12, 24), M.dress); aimAt(dr, ex, ex.clone().add(new THREE.Vector3(0.2, 0.3, 1))); g.add(info(dr, 'Exit-site dressing', 'Exit site points downward so fluid and debris drain away. Check daily for redness, crusting or pus (exit-site infection).')); }
       const coil = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.14, 8, 28, Math.PI * 1.8), MAT.dev); coil.position.set(-1.6, 79.6, 10.2); g.add(coil);
       // the exchange cycle (fill, dwell, drain) is run by devbest.js through S.pdDir: dialysate in, still, then effluent out
       flow(g, crv(path), 0xbfe8ff, 18, 0.06, 0.13, {dir:() => S.pdDir ?? 1});

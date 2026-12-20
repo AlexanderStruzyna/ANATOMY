@@ -7,9 +7,9 @@
 //  - live animation: comet-like flow in the lines (pulsing with each heartbeat in arteries and the fistula), the
 //    dialysis machine circuit, and the peritoneal dialysis exchange cycle (fill, dwell, drain) with the fluid rising and falling.
 // Context vessels come from vascular/vessels.json (devves.js) and context organs from the vascular model (devctx.js).
-import * as C from './core.js?v=45';
-import {VES} from './devves.js?v=44';
-import {P} from './phys.js?v=45';
+import * as C from './core.js?v=52';
+import {VES} from './devves.js?v=52';
+import {P} from './phys.js?v=52';
 const {THREE, S, G} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -50,7 +50,7 @@ function vesTube(k, mat) {
 let MESHES = null;   // decoded context organs
 async function ctxMeshes() {
   if (MESHES) return MESHES;
-  const {HDR, B64} = await import('./devctx.js?v=44');
+  const {HDR, B64} = await import('./devctx.js?v=52');
   const raw = Uint8Array.from(atob(B64), c => c.charCodeAt(0));
   const buf = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   MESHES = {};
@@ -160,12 +160,12 @@ function overlay() {
 }
 function drawLabels() {
   if (!labEl) return;
-  if (!LAB || S.level !== 'body' || !LAB.show) { if (labEl.childElementCount) labEl.innerHTML = ''; return; }
+  if (!LAB || S.level !== 'body' || !LAB.show) { if (labEl.childElementCount) labEl.innerHTML = ''; labEl.dataset.k = ''; return; }
   const W = labEl.clientWidth, H = labEl.clientHeight, used = [];
-  if (labEl.dataset.k !== LAB.key) labEl.dataset.k = LAB.key, labEl.innerHTML = LAB.items.map(([t]) => `<div class="dd"></div><div class="dl">${esc(t)}</div>`).join('');
+  if (labEl.dataset.k !== LAB.key || labEl.childElementCount !== LAB.items.length * 2) labEl.dataset.k = LAB.key, labEl.innerHTML = LAB.items.map(([t]) => `<div class="dd"></div><div class="dl">${esc(t)}</div>`).join('');
   const kids = labEl.children;
   LAB.items.forEach(([t, p], i) => {
-    const dd = kids[i * 2], dl = kids[i * 2 + 1]; if (!p) { dd.style.display = dl.style.display = 'none'; return; }
+    const dd = kids[i * 2], dl = kids[i * 2 + 1]; if (!dd || !dl) return; if (!p) { dd.style.display = dl.style.display = 'none'; return; }
     const [x, y, ok] = C.project(p);
     if (!ok || x < 4 || y < 4 || x > W - 4 || y > H - 4) { dd.style.display = dl.style.display = 'none'; return; }
     dd.style.display = dl.style.display = ''; dd.style.left = x + 'px'; dd.style.top = y + 'px';

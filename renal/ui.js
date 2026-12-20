@@ -1,29 +1,29 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=45';
+import * as C from './core.js?v=52';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {buildNephron, setNephState, N} from './nephron.js?v=45';
-import {buildLobule, L as LOB} from './lobule.js?v=45';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=50';
+import {buildNephron, setNephState, N} from './nephron.js?v=52';
+import {buildLobule, L as LOB} from './lobule.js?v=52';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=52';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=45';
-import {buildPins, KP} from './kpins.js?v=45';
-import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=45';
-import {CASES, GROUPS, caseById} from './cases.js?v=45';
-import {INFO, infoKey, cellSVG} from './info.js?v=45';
-import {IMG, imgFig} from './images.js?v=45';
-import {initRail} from './rail.js?v=45';
-import {LABINFO} from './labinfo.js?v=45';
-import {initTreat} from './treat.js?v=50';
-import {initQuiz} from './quiz.js?v=45';
-import {initDial} from './dial.js?v=45';
-import {openDemo, DEMOS} from './devdemo.js?v=45';
-import {initDevBest, devBest} from './devbest.js?v=45';
-import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=45';
+import {openCell, CELLS} from './cell.js?v=52';
+import {buildPins, KP} from './kpins.js?v=52';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=52';
+import {CASES, GROUPS, caseById} from './cases.js?v=52';
+import {INFO, infoKey, cellSVG} from './info.js?v=52';
+import {IMG, imgFig} from './images.js?v=52';
+import {initRail} from './rail.js?v=52';
+import {LABINFO} from './labinfo.js?v=52';
+import {initTreat} from './treat.js?v=52';
+import {initQuiz} from './quiz.js?v=52';
+import {initDial} from './dial.js?v=52';
+import {openDemo, DEMOS} from './devdemo.js?v=52';
+import {initDevBest, devBest} from './devbest.js?v=52';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=52';
 import './casesmore.js?v=44';
 import './cases3.js?v=44';
 import './tl1.js?v=19';
