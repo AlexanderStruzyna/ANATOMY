@@ -10,7 +10,7 @@ window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c
 import {DEV, DEV_GROUPS} from './devices.js?v=44';
 import {drawXsec, stopXsec} from './xsec.js?v=44';
 import {playDoppler, dopplerKind} from './audio.js?v=44';
-import {initTreat} from './treat.js?v=44';
+import {initTreat} from './treat.js?v=45';
 import {initQuiz} from './quiz.js?v=44';
 import {partInfo} from './parts.js?v=44';
 import {IMG, IMGV} from './images.js?v=44';
@@ -713,7 +713,7 @@ function renderExplore() {
   const res = $('#vres');
   $('#vsearch').oninput = e => {
     const q = e.target.value.trim().toLowerCase(); res.innerHTML = ''; if (q.length < 2) return;
-    for (const ob of S.ves.filter(o => o.name.toLowerCase().includes(q) || (infoFor(o.k)?.d || '').toLowerCase().includes(q)).slice(0, 12)) res.appendChild(vesselBtn(ob));
+    for (const ob of SMARTFIND.rank(q, S.ves, o => infoFor(o.k)?.d || '', o => o.name).slice(0, 12)) res.appendChild(vesselBtn(ob));
   };
   const tree = $('#vtree'); const groups = {};
   for (const ob of S.ves) { const g = (infoFor(ob.k) || {}).g || 'Other'; (groups[g] ||= []).push(ob); }

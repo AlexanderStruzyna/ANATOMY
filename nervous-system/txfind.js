@@ -18,6 +18,7 @@
     seizure: 'lorazepam levetiracetam fosphenytoin phenytoin valproate midazolam', bp: 'labetalol nicardipine clevidipine hydralazine esmolol nitroprusside',
     surgery: 'surgical operative repair fixation decompression craniectomy evacuation', ortho: 'splint cast reduction fixation traction',
   };
+  if (window.SMARTFIND) SMARTFIND.more(ALIAS);
   const norm = s => (s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ');
   const textOf = b => norm([b.textContent, b.title, b.getAttribute('aria-label'), ...Object.values(b.dataset)].join(' '));
   const css = document.createElement('style');
@@ -30,8 +31,9 @@
     const want = words.map(w => [w, ...(ALIAS[w] ? ALIAS[w].split(' ') : [])]);
     let shown = 0;
     const btns = [...box.querySelectorAll('button')].filter(b => !b.closest('.txf,.csf'));
+    const SF = window.SMARTFIND, got = SF && words.length ? SF.rank(q, btns, textOf, b => b.textContent) : null, keep = got && new Set(got);
     for (const b of btns) {
-      const t = textOf(b), ok = !want.length || want.every(alts => alts.some(a => t.includes(a)));
+      const t = textOf(b), ok = !want.length || (keep ? keep.has(b) : want.every(alts => alts.some(a => t.includes(a))));
       b.classList.toggle('txf-hide', !ok); if (ok) shown++;
     }
     for (const d of box.querySelectorAll('details')) {
@@ -41,7 +43,7 @@
       if (words.length) d.open = any; else { d.open = d.dataset.txfOpen === '1'; delete d.dataset.txfOpen; }
     }
     const bar = box.querySelector(':scope > .txf');
-    if (bar) { bar.querySelector('.n').textContent = words.length ? shown + ' found' : btns.length + ' items';
+    if (bar) { bar.querySelector('.n').textContent = words.length ? shown + (got && (got.partial || got.fuzzy) ? ' close' : ' found') : btns.length + ' items';
       let none = box.querySelector(':scope > .txf-none');
       if (words.length && !shown) { if (!none) { none = document.createElement('p'); none.className = 'txf-none'; bar.after(none); } none.textContent = 'No treatment matches "' + q + '". Try a drug class (pressor, sedation, abx) or a shorter word.'; }
       else if (none) none.remove(); }
