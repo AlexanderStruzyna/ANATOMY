@@ -1,0 +1,305 @@
+# Blood and lab chemistry differentials. US English, mg/dL.
+
+## micro-anemia | Microcytic anemia
+@ blood: ida thal reactive_plt
+- Iron deficiency | Low ferritin (under 30 ng/mL), high RDW, high platelets; find the blood loss (GI in men and postmenopausal women).
+- Thalassemia trait | Very low MCV with a near-normal hemoglobin, normal RDW, normal ferritin, high red cell count (Mentzer index under 13); hemoglobin electrophoresis.
+- Anemia of inflammation | Normal or high ferritin, low iron and TIBC.
+- Sideroblastic anemia | Ring sideroblasts in marrow, lead or alcohol or B6 deficiency.
+- Lead poisoning | Basophilic stippling, abdominal pain, neuropathy.
+= Ferritin and iron studies first: low ferritin proves iron deficiency; normal ferritin with low MCV points to thalassemia or inflammation.
+
+## macro-anemia | Macrocytic anemia
+@ blood: b12 b12_mma
+- B12 deficiency | Neuropathy and cord signs, high methylmalonic acid and homocysteine, hypersegmented neutrophils.
+- Folate deficiency | Same blood picture but no neuropathy, normal methylmalonic acid.
+- Alcohol or liver disease | MCV rarely over 110, target cells, no hypersegmentation.
+- Hypothyroidism | High TSH; macrocytosis is mild and corrects with levothyroxine.
+- Drugs and myelodysplasia | Methotrexate, hydroxyurea, zidovudine; MDS in older adults with cytopenias.
+= High MCV with low B12 (or normal B12 but high methylmalonic acid), megaloblastic changes and an antibody to intrinsic factor in pernicious anemia.
+* Never give folate alone to someone with B12 deficiency: it can worsen the neurological damage.
+
+## anemia-chronic | Anemia of inflammation and ICU anemia
+@ blood: acd preop_anaemia
+- Iron deficiency | Ferritin under 30 ng/mL; under 100 with saturation under 20% in inflammation suggests both.
+- Blood loss from phlebotomy or bleeding | Falling hemoglobin with reticulocytes rising.
+- Kidney disease | Low erythropoietin in CKD.
+- Hemolysis | High LDH and bilirubin, low haptoglobin.
+= Low serum iron with normal or high ferritin, low TIBC and high CRP in long illness.
+
+## ttp | Thrombotic thrombocytopenic purpura
+@ blood: ttp
+- HUS | Kidney failure dominates, after bloody diarrhea, ADAMTS13 not severely low.
+- DIC | Long PT and aPTT, low fibrinogen.
+- Evans syndrome (autoimmune hemolysis plus ITP) | Positive direct antiglobulin test, no schistocytes.
+- HELLP | Pregnancy with high liver enzymes.
+- Malignant hypertension | Very high BP with MAHA that settles with BP control.
+= Microangiopathic hemolysis (schistocytes, high LDH, low haptoglobin) and low platelets with ADAMTS13 activity under 10%; PLASMIC score helps before the result.
+* Plasma exchange urgently; do not transfuse platelets unless bleeding.
+
+## dic | Disseminated intravascular coagulation
+@ blood: dic dilution mtp
+- Liver failure | Long PT with low factor V and VII but normal factor VIII; fibrinogen often normal until late.
+- Dilutional coagulopathy | After massive transfusion of red cells and crystalloid without plasma.
+- Vitamin K deficiency | Long PT with normal platelets and fibrinogen.
+- TTP | Normal clotting times.
+- HIT | Low platelets with clots, normal clotting times.
+= Low platelets, long PT, low fibrinogen and high D-dimer in a patient with sepsis, trauma, malignancy or obstetric emergency (ISTH score 5 or more).
+
+## hemolysis | Hemolytic anemia
+@ blood: aiha g6pd spherocyt pnh cold_agg
+- Warm autoimmune hemolysis | Positive direct antiglobulin test (IgG), spherocytes; drugs, lymphoma, lupus.
+- G6PD deficiency | Bite and blister cells, Heinz bodies after oxidant drugs, negative DAT; test G6PD after recovery.
+- Hereditary spherocytosis | Family history, splenomegaly, negative DAT, abnormal EMA binding.
+- PNH | Dark morning urine, clots in odd places, flow cytometry CD55/CD59 loss.
+- Cold agglutinin disease | DAT positive for C3, clumping that clears when warmed; Mycoplasma, EBV, lymphoma.
+- Microangiopathic hemolysis (TTP, HUS, DIC) | Schistocytes.
+= High LDH and indirect bilirubin, low haptoglobin, high reticulocytes, with the DAT and smear naming the cause.
+
+## sickle | Sickle cell crisis
+@ blood: sickle
+@ musculoskeletal: sickle-crisis
+- Aplastic crisis | Parvovirus B19, low reticulocytes.
+- Splenic sequestration | Big spleen, falling hemoglobin with high reticulocytes, in children.
+- !Osteomyelitis | Salmonella or Staph; fever, persistent single site pain, MRI and cultures.
+- Acute chest syndrome | New infiltrate with hypoxia.
+- Delayed hemolytic transfusion reaction | One to two weeks after transfusion, new antibody.
+= Pain crisis with normal reticulocytes and stable hemoglobin; a falling hemoglobin needs reticulocytes and spleen size to tell aplastic from sequestration.
+
+## anticoag-rev | Bleeding on an anticoagulant
+@ blood: warfarin doac doac_test
+- Warfarin | High INR; reverse with 4-factor PCC and IV vitamin K.
+- Factor Xa inhibitors (apixaban, rivaroxaban) | Anti-Xa level; reverse with andexanet alfa or PCC.
+- Dabigatran | Thrombin time very sensitive; reverse with idarucizumab.
+- Underlying lesion | Ulcer, tumor or trauma that the drug unmasked.
+- Antiplatelet drugs | Normal coagulation tests but bleeding.
+= The drug, last dose time, kidney function and specific tests show whether it is still active; a normal thrombin time excludes dabigatran effect.
+
+## bleeding-disorder | Inherited or acquired bleeding disorder
+@ blood: hemo vwd_mild acq_hemo
+@ musculoskeletal: haemophilia
+@ reproductive: vwd
+- Hemophilia A or B | Joint and muscle bleeds, long aPTT that corrects with mixing, low factor VIII or IX.
+- Von Willebrand disease | Mucosal bleeding, heavy periods, normal or slightly long aPTT, low VWF antigen and activity.
+- Acquired hemophilia | Older adult or postpartum with sudden big bruises; aPTT does not correct with mixing (inhibitor).
+- Platelet function disorder | Normal counts and clotting times, abnormal platelet function tests.
+- Liver disease or vitamin K deficiency | Long PT first.
+= Mixing study (corrects = factor deficiency; does not = inhibitor), factor levels and VWF tests.
+
+## itp | Immune thrombocytopenia
+@ blood: itp itp_child
+- Pseudothrombocytopenia | EDTA clumping; repeat in citrate.
+- TTP | Hemolysis and schistocytes.
+- Leukemia | Other lines abnormal, blasts, bone pain.
+- HIV, hepatitis C, H. pylori | Secondary ITP; test.
+- Drug-induced (including HIT) | New drug, timing.
+= Isolated platelets under 100,000/µL with a normal smear otherwise and no other cause; in children usually after a virus and resolves.
+
+## vitk | Vitamin K deficiency coagulopathy
+@ blood: vitk underfill
+- Warfarin | History or occult ingestion; long-acting rodenticide (brodifacoum).
+- Liver failure | Low factor V too.
+- DIC | Low platelets and fibrinogen.
+- Underfilled citrate tube | Too much citrate for the blood gives a falsely long PT and aPTT; repeat with a full tube.
+= Long PT that corrects within 24 hours of IV vitamin K in a patient on antibiotics who is not eating.
+
+## hit | Heparin-induced thrombocytopenia
+@ blood: hit
+@ vascular: hit
+- Sepsis or DIC | Low platelets with other signs.
+- Dilution or consumption after surgery | Platelets fall in the first 2 days, then recover.
+- Drug-induced thrombocytopenia | Other drugs (vancomycin, piperacillin).
+- Pseudothrombocytopenia | Platelet clumps on the smear in an EDTA tube; a citrate tube count is normal.
+= 4Ts score (fall over 50%, day 5 to 10, new thrombosis, no other cause) with positive PF4 antibody and a functional test (serotonin release assay).
+* Stop all heparin, including flushes; start argatroban or bivalirudin; do not give warfarin until platelets recover.
+
+## aps | Antiphospholipid syndrome and lupus anticoagulant
+@ blood: aps lupus_ac
+@ vascular: aps
+- Factor deficiency | aPTT corrects on mixing and patient bleeds.
+- Heparin contamination | Normal thrombin time with heparin neutralizer.
+- Factor XII deficiency | Very long aPTT with no bleeding or clotting.
+- Inherited thrombophilia | Factor V Leiden, prothrombin gene; normal aPTT.
+= Clots or pregnancy loss with lupus anticoagulant, anticardiolipin or anti-beta-2-glycoprotein I positive twice, 12 weeks apart.
+
+## lab-artifact | Laboratory artifact
+@ blood: clumped drip_arm pseudohypona xii hep_resist
+- Pseudothrombocytopenia | EDTA platelet clumps on smear; repeat in citrate.
+- Drip arm contamination | Glucose very high, electrolytes match the infusion; resample the other arm.
+- Pseudohyponatremia | Very high lipids or protein; direct ion-selective electrode gives normal sodium.
+- Factor XII deficiency | Long aPTT without bleeding.
+- Heparin resistance | Antithrombin deficiency or high factor VIII; check anti-Xa.
+= A result that does not fit the patient is repeated and checked before acting.
+
+## transfusion-rx | Transfusion reaction
+@ blood: ahtr fnhtr
+- Acute hemolytic reaction | ABO mismatch: fever, back pain, hypotension, dark urine, positive DAT.
+- Febrile non-hemolytic reaction | Fever only, negative DAT, common with platelets.
+- Transfusion-transmitted sepsis | High fever and shock; culture the bag.
+- Anaphylaxis | Wheeze and hypotension without fever.
+- TRALI and TACO | New hypoxia within 6 hours of a unit; TRALI has fever and low BP, TACO has high BP and overload.
+= Stop the transfusion, check the patient and the unit, send DAT, hemolysis labs and cultures.
+
+## leukemia | Acute or chronic leukemia
+@ blood: aml apl cll cml all_child leukemoid
+- Leukemoid reaction | White count over 50,000 from infection (C. difficile) or steroids with mature cells and no blasts.
+- Acute myeloid leukemia | Blasts over 20%, Auer rods.
+- Acute promyelocytic leukemia | Modest white count with DIC; t(15;17); start ATRA on suspicion.
+- Chronic myeloid leukemia | Whole spectrum of myeloid cells, basophilia, BCR-ABL.
+- CLL | Mature small lymphocytes, smudge cells, older adult.
+= Blood film, flow cytometry, marrow and genetics.
+
+## fneut | Neutropenic fever
+@ blood: fneut
+@ digestive: typhlitis
+- Drug fever | Fever with a new drug.
+- Tumor fever | Lymphoma or leukemia itself can cause fever, but never assume it while neutropenic.
+- Transfusion reaction | Fever starts during or soon after a blood product and settles when it stops.
+- Typhlitis | Right lower quadrant pain, thick cecum on CT.
+= Temperature 38.3 °C once or 38.0 sustained with neutrophils under 500/µL; start broad antibiotics within the hour without waiting for a source.
+
+## addison | Adrenal crisis
+@ blood: addison
+@ endocrine: acrisis adrhem waterhouse periop addslow
+- Septic shock | No hyperkalemia, normal cortisol; but sepsis can cause adrenal crisis.
+- Hypovolemic shock | BP comes back with fluid alone; sodium and potassium normal.
+- SIADH | Normal volume, normal potassium.
+- Hypothyroidism | Slow, cold and puffy over weeks with a very high TSH; does not cause high potassium.
+= Low cortisol (under 5 µg/dL in a sick patient) with high ACTH in primary disease, with low sodium, high potassium and hypotension unresponsive to fluid.
+* Give 100 mg IV hydrocortisone at once; do not wait for the result.
+
+## alf | Acute liver failure
+@ blood: alf
+@ digestive: apap wilson shockliv
+- Ischemic hepatitis | Huge transaminases after hypotension, falling fast within days.
+- Acetaminophen | Level, history; N-acetylcysteine.
+- Viral hepatitis | A, B, E serology; HSV in pregnancy.
+- Autoimmune or Wilson | Wilson in young with hemolysis and very low ALP to bilirubin ratio.
+- Budd-Chiari | Hepatic vein clot.
+= INR 1.5 or more with encephalopathy within 26 weeks of jaundice in a patient without prior liver disease.
+
+## cirrhosis | Decompensated cirrhosis
+@ blood: cirrhosis
+@ digestive: he refasc masld
+- Hepatic encephalopathy | Asterixis, trigger (bleed, infection, constipation).
+- SBP | Ascitic neutrophils over 250.
+- Hyponatremia | Low sodium from free water retention.
+- Hepatorenal syndrome | AKI not fixed by albumin.
+= Cirrhosis with a decompensating event (ascites, encephalopathy, bleeding, jaundice), triggers found by labs and paracentesis.
+
+## hhs | Hyperosmolar hyperglycemic state
+@ blood: hhs
+@ endocrine: hhs
+- DKA | Ketones high, pH under 7.3.
+- Mixed DKA and HHS | Glucose over 600 mg/dL with ketoacidosis too; about a third of crises are mixed.
+- Sepsis or stroke causing hyperglycemia | Sepsis, MI or stroke can raise glucose and start the crisis: look for the trigger every time.
+= Glucose over 600 mg/dL, osmolality over 320 mOsm/kg, pH over 7.3 and bicarbonate over 15 with little ketosis, in an older dehydrated patient.
+
+## dka | Diabetic ketoacidosis
+@ endocrine: dka dkapreg icidm pumpdka t1child
+- Alcoholic or starvation ketoacidosis | Normal or low glucose.
+- Euglycemic DKA | SGLT2 inhibitors, pregnancy; glucose under 250 mg/dL.
+- Lactic acidosis | Lactate high.
+- HHS | Very high glucose without much ketosis.
+- Toxic alcohol | Osmolar gap over 10 early, calcium oxalate crystals or visual loss; normal ketones.
+= Glucose over 250 mg/dL (or known diabetes), beta-hydroxybutyrate 3 mmol/L or more and pH under 7.3 or bicarbonate under 18 (2024 ADA/EASD consensus).
+
+## hypo | Hypoglycemia
+@ endocrine: hypo su insulinoma factit pbh hypoliver hypostroke
+@ blood: insulinoma
+- Exogenous insulin | High insulin, low C-peptide.
+- Sulfonylurea | High insulin and C-peptide, positive sulfonylurea screen.
+- Insulinoma | High insulin and C-peptide, negative screen, during a 72-hour fast.
+- Adrenal insufficiency or liver failure | Low cortisol, high INR.
+- Post-bariatric hypoglycemia | Symptoms 1 to 3 hours after meals after gastric bypass (late dumping); fasting glucose normal.
+= Whipple triad (symptoms, glucose under 55 mg/dL, relief with glucose) with insulin, C-peptide, proinsulin and drug screen drawn during the event.
+
+## thyroid-storm | Thyroid storm
+@ blood: thyroid_storm
+@ endocrine: storm ait jodbas
+- Sepsis | Source, normal thyroid tests.
+- Sympathomimetic toxicity | Cocaine, amphetamines.
+- Neuroleptic malignant syndrome or serotonin syndrome | Drug history, rigidity or clonus.
+- Pheochromocytoma | Paroxysms, metanephrines.
+= Suppressed TSH and high free T4 or T3 with high fever, tachycardia or AF, agitation and heart failure (Burch-Wartofsky score 45 or more).
+
+## myxedema | Myxedema coma
+@ blood: myxoedema
+@ endocrine: myx
+- Hypothermia from exposure | Cold exposure explains the temperature; TSH and free T4 normal.
+- Sepsis | Hypothermia with a source of infection (urine, chest); thyroid tests normal or sick euthyroid pattern.
+- Adrenal insufficiency | Often coexists; give hydrocortisone first.
+- Sedative overdose | Sedatives explain the coma; toxicology positive and thyroid tests normal.
+= Very high TSH with low T4, hypothermia, bradycardia, low sodium and decreased level of consciousness.
+
+## mixed-gas | Acid-base interpretation
+@ blood: mixed3 hypervent
+- Respiratory alkalosis from anxiety | Diagnosis of exclusion: PE, sepsis, salicylates, pregnancy, liver failure also cause it.
+- Metabolic acidosis with respiratory compensation | Winter formula: expected PaCO2 = 1.5 x HCO3 + 8 (plus or minus 2).
+- Mixed disorder | PaCO2 outside the expected range; delta gap reveals a hidden metabolic alkalosis or normal gap acidosis.
+= Stepwise reading: pH, primary process, compensation, anion gap, delta ratio.
+
+## troponin | Troponin interpretation
+@ blood: ami_trop
+- Type 1 MI | Rise and fall with ischemic symptoms and ECG change.
+- Type 2 MI | Troponin rise during anemia, tachycardia, sepsis or hypotension without plaque rupture.
+- Chronic myocardial injury | Stable high level in CKD or heart failure.
+- Myocarditis, PE, sepsis | Myocardial injury without ischemia: viral illness, RV strain or septic cardiomyopathy.
+= A rising or falling pattern with symptoms or ECG change separates MI from chronic injury.
+
+## infection-lab | Infection found on blood tests
+@ blood: malaria ebv hivsero dress asplenia hlh
+- Malaria | Fever after travel; thick and thin films three times.
+- Infectious mononucleosis | Atypical lymphocytes, positive heterophile antibody.
+- Acute HIV | Flu-like illness with cytopenias; fourth-generation antigen/antibody test.
+- DRESS | Rash, fever, eosinophils, liver injury 2 to 8 weeks after a drug.
+- HLH | Very high ferritin, cytopenias, high triglycerides, low fibrinogen.
+- Overwhelming post-splenectomy infection | Rapid sepsis, Howell-Jolly bodies.
+= Targeted tests for the leading cause: blood films, serology, PCR, ferritin and marrow.
+
+## preg-lab | Pregnancy-related lab changes
+@ blood: hellp afl_preg preg_norm
+@ reproductive: hellp
+- Normal pregnancy | Lower hemoglobin, higher white cells, lower creatinine, higher ALP and fibrinogen.
+- HELLP | Hemolysis, high liver enzymes, low platelets with pre-eclampsia.
+- Acute fatty liver of pregnancy | Hypoglycemia, high ammonia, coagulopathy, kidney failure.
+- TTP or HUS | Severe ADAMTS13 deficiency or postpartum AKI.
+- Viral hepatitis or cholestasis of pregnancy | Itch with high bile acids.
+= Interpret labs against pregnancy ranges; HELLP and AFLP need delivery.
+
+## retroperi | Retroperitoneal bleed after catheterization
+@ blood: retroperi
+@ vascular: rp
+- GI bleed | Melena, BUN rising.
+- Pseudoaneurysm | Pulsatile groin mass.
+- Hemodilution | Hemoglobin falls after large volumes of fluid, then stabilizes; no pain and no hematoma on CT.
+= Falling hemoglobin with flank or back pain and hypotension after femoral access, confirmed on CT.
+
+## bone-lab | Bone and mineral labs
+@ blood: osteomalacia paget
+@ endocrine: vitdosteo paget tio
+@ musculoskeletal: paget rickets
+- Osteomalacia | Low calcium and phosphate, high ALP, low vitamin D.
+- Paget disease | Isolated high ALP, normal calcium.
+- Bone metastases | High ALP with pain, lesions on scan.
+- Liver disease | High ALP with high GGT.
+- Tumor-induced osteomalacia | Very low phosphate with high FGF23.
+= ALP with GGT, calcium, phosphate, vitamin D, PTH and imaging.
+
+## heatstroke | Heat stroke
+@ blood: heatstroke
+- Sepsis | Fever with an infection source; usually not over 41 °C and no exertional or heat history.
+- Neuroleptic malignant syndrome | Antipsychotic, rigidity.
+- Serotonin syndrome | Hours after serotonergic drugs with clonus, hyperreflexia and diarrhea.
+- Thyroid storm | Suppressed TSH with high free T4, goiter, AF.
+- Sympathomimetic toxicity | Cocaine, amphetamines or MDMA with dilated pupils and agitation.
+= Core temperature over 40 °C with CNS dysfunction after exertion or heat exposure; cool fast.
+
+## myeloprolif | Myeloproliferative neoplasm and marrow failure
+@ blood: pv myelofib aplastic hyperviscosity
+- Secondary polycythemia | High EPO from hypoxia, smoking or tumors.
+- Myelofibrosis | Teardrop cells, big spleen, dry tap.
+- Aplastic anemia | Empty marrow, no splenomegaly.
+- Hyperviscosity | High paraprotein (Waldenström).
+= JAK2 testing, marrow biopsy, EPO level.
+

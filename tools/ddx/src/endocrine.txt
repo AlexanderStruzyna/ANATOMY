@@ -1,0 +1,255 @@
+# Endocrine differentials. US English, glucose in mg/dL.
+
++ dka endocrine: edka
++ acidosis-ag endocrine: aka
++ milkalk-k endocrine: milkalk
++ hypercal endocrine: sarcoid fhh
+
+## milkalk-k | Milk-alkali syndrome
+@ renal: milkalk
+- Primary hyperparathyroidism | High PTH; milk-alkali has suppressed PTH.
+- Cancer-related hypercalcemia | High PTHrP, weight loss, low PTH.
+- Vitamin D toxicity or sarcoid | High 1,25-vitamin D.
+- Thiazide-associated hypercalcemia | Mild, settles off the drug.
+= High calcium, metabolic alkalosis and AKI in someone taking large amounts of calcium carbonate antacids or supplements, with low PTH, settling quickly when they stop.
+
+## pheo | Pheochromocytoma or paraganglioma
+@ endocrine: pheocrisis men2 zuck cbt
+@ heart: pheo
+- Panic attacks | Same spells but normal metanephrines.
+- Thyrotoxicosis | Suppressed TSH with high free T4; tremor and weight loss without paroxysmal hypertension.
+- Stimulant use | Cocaine, amphetamines, decongestants.
+- Clonidine or beta blocker withdrawal | Rebound hypertension after stopping.
+- Carcinoid syndrome | Flushing with diarrhea, high 5-HIAA.
+= Plasma free metanephrines (or 24-hour urine) over 3 to 4 times normal, then CT or MRI to find the tumor (adrenal, organ of Zuckerkandl, carotid body).
+* Alpha blockade (phenoxybenzamine) before beta blockade; a beta blocker first can cause a hypertensive crisis.
+
+## neckhaem | Neck hematoma after thyroid or neck surgery
+@ endocrine: neckhaem
+@ musculoskeletal: acdf-hematoma
+@ vascular: ceahaem
+- Laryngeal edema | Stridor without neck swelling.
+- Bilateral recurrent laryngeal nerve palsy | Stridor with a weak voice right after extubation, no swelling.
+- Hypocalcemia with laryngospasm | Tingling, Chvostek sign, low calcium.
+- Anaphylaxis | Rash, wheeze and hypotension after a drug, without neck swelling.
+= Expanding neck swelling with stridor or breathing difficulty hours after surgery: open the wound at the bedside (SCOOP: skin exposure, cut sutures, open skin, open muscles, pack) and secure the airway.
+
+## pit-apoplexy | Pituitary apoplexy
+@ endocrine: apoplexy
+- !Subarachnoid hemorrhage | Thunderclap headache with blood in the basal cisterns, no pituitary mass.
+- Bacterial meningitis | Fever, CSF pleocytosis (apoplexy can also cause sterile meningitis).
+- Cavernous sinus thrombosis | Proptosis, chemosis, fever.
+- Basilar artery thrombosis | Brainstem signs.
+= Sudden headache, visual loss or ophthalmoplegia with hemorrhage or infarction of a pituitary adenoma on MRI.
+* Give hydrocortisone at once; adrenal insufficiency is the immediate threat.
+
+## hypopit | Hypopituitarism
+@ endocrine: sheehan hypophysitis nelson aps2
+@ reproductive: sheehan
+- Primary adrenal insufficiency | High ACTH and skin pigmentation, high potassium (mineralocorticoid lost).
+- Primary hypothyroidism | High TSH; in pituitary failure TSH is low or normal with low T4.
+- Depression or chronic fatigue | Fatigue with normal morning cortisol, TSH, free T4 and sex hormones.
+- Isolated deficiencies | Only one hormone axis low (for example central hypothyroidism alone); test all axes.
+= Low target hormones with inappropriately low or normal pituitary hormones, and MRI of the pituitary (empty sella after Sheehan, swollen gland in hypophysitis).
+* Replace cortisol before thyroid hormone, or adrenal crisis can be triggered.
+
+## circi | Critical illness-related corticosteroid insufficiency
+@ endocrine: circi
+- Refractory septic shock alone | Steroids still used when norepinephrine dose rises (at or above 0.25 µg/kg/min).
+- Primary adrenal failure | High ACTH, high potassium.
+- Adrenal hemorrhage | Anticoagulation, meningococcus; CT shows bleed.
+= Shock needing escalating vasopressors in sepsis; random cortisol is unreliable, so treatment is guided by the clinical picture (hydrocortisone 200 mg/day).
+
+## donor | Organ donor management after brain death
+@ endocrine: donor
+- Diabetes insipidus | Urine over 4 mL/kg/h with rising sodium; desmopressin.
+- Hypotension from vasodilation | Loss of sympathetic tone; vasopressin.
+- Hypothyroid state | Thyroid hormone in unstable donors.
+- Hypothermia | Loss of temperature control.
+= After brain death: catecholamine storm, then vasoplegia, DI, hypothermia and coagulopathy; targets MAP 60 to 110, urine 1 to 3 mL/kg/h, sodium 135 to 155.
+
+## cah | Congenital adrenal hyperplasia
+@ endocrine: cah
+@ reproductive: cah
+- Pyloric stenosis | Hypochloremic alkalosis with low potassium; CAH gives high potassium and low sodium.
+- Sepsis | Fever, positive cultures.
+- Congenital heart disease | Murmur, cyanosis.
+- Ambiguous genitalia from androgen insensitivity | Normal 17-hydroxyprogesterone.
+= High 17-hydroxyprogesterone with low sodium, high potassium and low glucose in a newborn at 1 to 3 weeks (21-hydroxylase deficiency); girls have virilized genitalia.
+
+## dm | Type 2 diabetes and other diabetes types
+@ endocrine: t2dm mody steroidhg stresshg obesity
+- Type 1 diabetes (LADA) | Thin, positive GAD antibodies, low C-peptide, rapid insulin need.
+- MODY | Young, strong family history, antibody negative, sensitive to sulfonylureas (HNF1A).
+- Steroid-induced hyperglycemia | Afternoon and evening peaks on morning prednisone.
+- Stress hyperglycemia | Acute illness, HbA1c normal.
+- Pancreatic diabetes (type 3c) | Chronic pancreatitis or pancreatic cancer.
+= HbA1c 6.5% or more, fasting glucose 126 mg/dL or more, or random 200 mg/dL with symptoms; antibodies and C-peptide when the type is unclear.
+
+## gdm | Gestational diabetes
+@ endocrine: gdm
+@ reproductive: gdm
+- Pre-existing type 2 diabetes | HbA1c 6.5% or more at the first visit.
+- Normal pregnancy glucose | Normal glucose tolerance test.
+- Type 1 diabetes in pregnancy | Antibodies, ketosis.
+= 75 g oral glucose tolerance test at 24 to 28 weeks with fasting 92 mg/dL or more, 1-hour 180 or more, or 2-hour 153 or more.
+
+## hyperthyroid | Hyperthyroidism
+@ endocrine: graves tmng subacute ppt apathetic ted men1
+- Graves disease | Diffuse goiter, eye disease, TRAb positive, high uptake.
+- Toxic multinodular goiter or adenoma | Nodules with patchy or single hot uptake.
+- Subacute (painful) thyroiditis | Tender thyroid, high ESR, low uptake.
+- Postpartum or silent thyroiditis | Painless, low uptake, after pregnancy.
+- Exogenous thyroid hormone | Low thyroglobulin, low uptake.
+= Suppressed TSH with high free T4 or T3; radioiodine uptake and TRAb sort out the cause.
+
+## hypothyroid | Hypothyroidism
+@ endocrine: hashi hypopreg nti
+- Hashimoto | High TSH, positive TPO antibodies.
+- Sick euthyroid (non-thyroidal illness) | Low T3, normal or low TSH in critical illness; do not treat.
+- Central hypothyroidism | Low T4 with low or normal TSH.
+- Recovery phase of thyroiditis | Transient high TSH.
+- Drugs | Amiodarone, lithium, checkpoint inhibitors.
+= High TSH with low free T4.
+* In pregnancy, increase levothyroxine by about 30% as soon as pregnancy is confirmed.
+
+## thyroid-nodule | Thyroid nodule and cancer
+@ endocrine: nodule anaplastic
+- Benign colloid nodule | Spongiform, no suspicious features.
+- Papillary carcinoma | Hypoechoic, microcalcifications, taller than wide.
+- Anaplastic carcinoma | Rapid growth in an older patient with stridor.
+- Lymphoma | Hashimoto background, fast growth.
+- Toxic adenoma | Low TSH, hot on scan.
+= Ultrasound risk features and fine-needle aspiration (Bethesda category).
+
+## cushing | Cushing syndrome
+@ endocrine: cushing ectacth acc fluticas
+- Exogenous steroids | Including inhaled fluticasone with ritonavir; low cortisol and ACTH.
+- Obesity, depression or alcohol (pseudo-Cushing) | Mild tests that normalize with the cause.
+- Cushing disease (pituitary) | Moderate ACTH, suppresses on high-dose dexamethasone.
+- Ectopic ACTH | Very high ACTH, low potassium, fast course, small cell lung cancer.
+- Adrenal tumor | Low ACTH, adrenal mass.
+= Two positive screens (late-night salivary cortisol, 24-hour urine cortisol, 1 mg dexamethasone suppression), then ACTH to localize.
+
+## aldo | Primary aldosteronism and mineralocorticoid excess
+@ endocrine: conn liquorice
+@ blood: conn
+- Licorice | Low renin and low aldosterone (cortisol acting on the receptor).
+- Renovascular hypertension | High renin and high aldosterone.
+- Diuretic use | Low potassium with high renin.
+- Cushing syndrome | Cortisol excess features.
+= High aldosterone to renin ratio with suppressed renin, confirmed by saline suppression, then CT and adrenal vein sampling.
+
+## incid | Adrenal incidentaloma
+@ endocrine: incid
+- Nonfunctioning adenoma | Under 10 HU on noncontrast CT.
+- Pheochromocytoma | High metanephrines.
+- Cortisol-secreting adenoma | Failed dexamethasone suppression.
+- Adrenocortical carcinoma | Over 4 cm, irregular, high attenuation.
+- Metastasis | Known cancer.
+= Every incidentaloma gets dexamethasone suppression and metanephrines (plus renin and aldosterone if hypertensive) and CT characterization.
+
+## prolactin | High prolactin
+@ endocrine: prolactinoma
+@ reproductive: prolactinoma drugprl
+- Drugs | Antipsychotics, metoclopramide.
+- Pregnancy | Prolactin rises normally in pregnancy; check hCG in every woman with high prolactin.
+- Hypothyroidism | High TSH: TRH from primary hypothyroidism also releases prolactin.
+- Stalk compression by a nonfunctioning mass | Prolactin usually under 100 ng/mL.
+- Macroprolactin | Large inactive prolactin-antibody complex; PEG precipitation shows normal free prolactin.
+= High prolactin with a pituitary adenoma on MRI after drugs, pregnancy and hypothyroidism are excluded.
+
+## acro | Acromegaly
+@ endocrine: acro
+- Familial large features | Large features that run in the family with a normal IGF-1.
+- Hypothyroidism | Coarse features, high TSH.
+- Pachydermoperiostosis | Clubbing and thick skin from a genetic disorder with normal IGF-1 and growth hormone.
+= High IGF-1 with failure of growth hormone to suppress under 1 ng/mL after oral glucose, and a pituitary adenoma on MRI.
+
+## phpt | Primary hyperparathyroidism
+@ endocrine: phpt
+- FHH | Low urine calcium to creatinine clearance ratio under 0.01.
+- Thiazide or lithium effect | Settles off the drug.
+- Secondary hyperparathyroidism | Low or normal calcium.
+- Cancer hypercalcemia | Suppressed PTH.
+= High calcium with high or inappropriately normal PTH.
+
+## osteop | Osteoporosis
+@ endocrine: osteop
+@ musculoskeletal: osteoporosis
+- Osteomalacia | Low vitamin D, high ALP, low phosphate.
+- Myeloma | Anemia, protein gap, lytic lesions.
+- Secondary causes | Steroids, hyperthyroidism, hyperparathyroidism, hypogonadism, celiac disease.
+- Metastases | Pathologic fracture at an unusual site.
+= DXA T-score of -2.5 or less, or a fragility fracture of the hip or spine.
+
+## pcos | Polycystic ovary syndrome
+@ endocrine: pcos
+@ reproductive: pcos
+- Nonclassic CAH | High 17-hydroxyprogesterone.
+- Hypothyroidism or high prolactin | TSH, prolactin.
+- Androgen-secreting tumor | Rapid virilization, testosterone very high.
+- Cushing syndrome | Striae, myopathy.
+= Two of three: irregular ovulation, clinical or biochemical hyperandrogenism, polycystic ovaries on ultrasound, after the mimics are excluded (Rotterdam).
+
+## hypogonad | Hypogonadism and chromosome conditions
+@ endocrine: hypog klinefelter turner kallmann mas cpp
+@ reproductive: hypog klinefelter turner precocious
+- Klinefelter (47,XXY) | Small firm testes, high FSH and LH, tall.
+- Turner (45,X) | Short stature, primary amenorrhea, high FSH, coarctation.
+- Kallmann | Low LH and FSH with no sense of smell.
+- Functional hypogonadism | Obesity, opioids, illness.
+- Precocious puberty | Central (high LH) vs peripheral (McCune-Albright, CAH, tumors).
+= Morning testosterone or estradiol with LH and FSH, then karyotype or MRI.
+
+## meno | Menopause
+@ endocrine: meno
+@ reproductive: menopause
+- Hyperthyroidism | Hot flashes with low TSH.
+- Pregnancy | Missed periods with positive hCG.
+- Premature ovarian insufficiency | Loss of periods before 40 with high FSH twice; needs hormone replacement for bones and heart.
+- Carcinoid or pheochromocytoma | Flushing with other features.
+= Twelve months without periods over 45; FSH not needed when the history is typical.
+
+## carcinoid | Carcinoid syndrome and crisis
+@ endocrine: carcinoid
+@ digestive: carcinoid
+- Anaphylaxis | Urticaria, wheeze, allergen.
+- Pheochromocytoma | Hypertension rather than flushing with hypotension.
+- Mastocytosis | Flushing with itchy skin lesions (urticaria pigmentosa) and high tryptase.
+- Medullary thyroid cancer | Flushing and diarrhea with a thyroid nodule and high calcitonin.
+= Flushing, diarrhea and wheeze with high 24-hour urine 5-HIAA and liver metastases; crisis under anesthesia treated with octreotide.
+
+## thymomg | Myasthenic crisis
+@ endocrine: thymomg
+@ nervous-system: mg x5_mg
+- Cholinergic crisis | Too much pyridostigmine: small pupils, sweating, diarrhea, fasciculations.
+- Guillain-Barré | Areflexia, sensory symptoms, ascending.
+- Lambert-Eaton | Improves with repeated effort, autonomic symptoms, absent reflexes.
+- Botulism | Descending, dilated pupils.
+- Brainstem stroke | Sudden onset with long tract or other cranial nerve signs; MRI diffusion restriction.
+= Fatigable ptosis, diplopia and bulbar or breathing weakness with positive AChR (or MuSK) antibodies and decrement on repetitive nerve stimulation.
+* Watch vital capacity (under 20 mL/kg) and negative inspiratory force (weaker than -30 cm H2O); oxygen saturation falls late.
+
+## germinoma | Pineal region tumor
+@ endocrine: germinoma cranio2
+- Pineal cyst | Benign, small, no hydrocephalus.
+- Craniopharyngioma | Calcified cystic sellar mass in a child.
+- Pinealoblastoma or glioma | Pineal mass with normal hCG and AFP; biopsy needed.
+- Hydrocephalus from aqueduct stenosis | Enlarged lateral and third ventricles with a small fourth ventricle and no mass on MRI.
+= MRI mass with CSF and blood beta-hCG and AFP markers; Parinaud syndrome (upgaze palsy, convergence-retraction nystagmus, light-near dissociation).
+
+## icu-glucose | Glucose problems in the ICU and cerebral edema in DKA
+@ endocrine: dkaoedema
+- Hypoglycemia from insulin | Glucose under 70 mg/dL from too much insulin; check before blaming the brain.
+- Hyponatremia | Sodium falling while glucose falls.
+- Cerebral venous thrombosis | Headache with seizures in a dehydrated patient; MR venogram shows a clot.
+- Intracranial bleed | Rare in DKA but possible; CT after treatment has started for cerebral edema.
+= Headache, slowing heart rate, rising BP or falling consciousness during DKA treatment in a child or young adult; give mannitol or hypertonic saline before the CT.
+
+## fh | Familial hypercholesterolemia
+@ endocrine: fh
+- Secondary hypercholesterolemia | Hypothyroidism, nephrotic syndrome, cholestasis.
+- Polygenic hypercholesterolemia | No tendon xanthomas, milder.
+- Familial combined hyperlipidemia | High triglycerides too.
+= LDL over 190 mg/dL (cholesterol 10 mmol/L is about 390 mg/dL) with tendon xanthomas and premature heart disease in a first-degree relative (Dutch Lipid Clinic score) or a gene variant.
