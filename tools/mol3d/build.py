@@ -121,12 +121,13 @@ def soluble_frame(atoms, chains):
     w, v = np.linalg.eigh(np.cov((X - cen).T)); ax = v[:, 2]; ay = v[:, 1]; az = np.cross(ax, ay)
     return cen, np.stack([ax, ay, az])
 
-def surface(X, els, grid=1.0, tris=60000):
+RF = 1.0   # gaussian width per atom (smaller = crisper atom-level bumps)
+def surface(X, els, grid=.7, tris=160000):
     rad = {'C': 1.7, 'N': 1.55, 'O': 1.52, 'S': 1.8, 'P': 1.8}
     G = grid; pad = 8; lo = X.min(0) - pad; hi = X.max(0) + pad; dims = np.ceil((hi - lo) / G).astype(int) + 1
     gr = np.zeros(dims, np.float32); gx = [lo[i] + np.arange(dims[i]) * G for i in range(3)]
     for i in range(len(X)):
-        r = rad.get(els[i], 1.7) * 1.15; p = X[i]; s = np.floor((p - lo - 3 * r) / G).astype(int).clip(0); e = np.ceil((p - lo + 3 * r) / G).astype(int).clip(max=dims - 1)
+        r = rad.get(els[i], 1.7) * RF; p = X[i]; s = np.floor((p - lo - 3 * r) / G).astype(int).clip(0); e = np.ceil((p - lo + 3 * r) / G).astype(int).clip(max=dims - 1)
         xs, ys, zs = (gx[k][s[k]:e[k] + 1] - p[k] for k in range(3))
         gr[s[0]:e[0] + 1, s[1]:e[1] + 1, s[2]:e[2] + 1] += np.exp(-(xs[:, None, None] ** 2 + ys[None, :, None] ** 2 + zs[None, None, :] ** 2) / (r * r))
     V, F, _, _ = marching_cubes(gr, level=.55, spacing=(G, G, G)); V = V + lo
@@ -150,7 +151,7 @@ def build(name, spec):
         tf = lambda X: ((np.asarray(X) - cen) @ Rm.T) @ Ry.T @ flip.T + np.array(P.get('shift', [0, 0, 0]))
         SUR = [a for a in atoms if a['ch'] in chains and a['ch'] not in P.get('nosurf', []) and (not a['het'] or a['res'] in SUGAR)]
         X = tf(np.array([a['x'] for a in SUR])); els = [a['el'] for a in SUR]
-        V, F = surface(X, els, P.get('grid', 1.0), P.get('tris', 90000))
+        V, F = surface(X, els, P.get('grid', .7), P.get('tris', 160000))
         tree = cKDTree(X); _, ii = tree.query(V); near = [SUR[k] for k in ii]
         # colors: per domain ranges, else per chain
         def col_of(a):
@@ -186,8 +187,14 @@ def build(name, spec):
         Vq = np.round(V * q).astype(np.int16); col = np.concatenate([C.astype(np.uint8), np.round(ao * 255).astype(np.uint8)[:, None]], 1)
         for arr in (Vq, col, did, grp, F.astype(np.uint32)): blob += arr.tobytes()
         while len(blob) % 4: blob += b'\0'
+        # every heavy atom (for the ⚛ Atoms view): Int16 pos, element code, domain id
+        EL = {'C': 0, 'N': 1, 'O': 2, 'S': 3}
+        aoff = len(blob); Aq = np.round(X * q).astype(np.int16); ael = np.array([EL.get(e, 4) for e in els], np.uint8)
+        adom = np.array([names.index(col_of(a)[1]) if col_of(a)[1] in names else 0 for a in SUR], np.uint8)
+        for arr in (Aq, ael, adom): blob += arr.tobytes()
+        while len(blob) % 4: blob += b'\0'
         chcol = {c: [v[0], v[1]] for c, v in P['chains'].items()}
-        parts_out.append({'name': P['name'], 'off': off, 'nv': len(V), 'nt': len(F), 'q': q, 'doms': names, 'anchors': anchors, 'traces': traces, 'helices': hel, 'chains': chcol,
+        parts_out.append({'aoff': aoff, 'na': len(SUR), 'name': P['name'], 'off': off, 'nv': len(V), 'nt': len(F), 'q': q, 'doms': names, 'anchors': anchors, 'traces': traces, 'helices': hel, 'chains': chcol,
                           'domains': [[d[0], d[1], d[2], d[3], d[4]] for d in P.get('domains', [])], 'groups': len(P.get('groups', [])), 'bounds': [np.round(V.min(0), 1).tolist(), np.round(V.max(0), 1).tolist()]})
         # ligands and ions of this entry
         for key, (res, ch) in P.get('ligands', {}).items():
@@ -205,6 +212,17 @@ def build(name, spec):
         for key, (ch, r) in P.get('keyres', {}).items():   # side chain atoms (plus CA) of named residues
             kr[key] = [[*np.round(tf(a['x']), 2).tolist(), a['el']] for a in atoms if not a['het'] and a['ch'] == ch and a['seq'] == r and a['name'] not in ('N', 'C', 'O')]
         parts_out[-1]['keyres'] = kr
+        # pocket: side chains (with CA) of every residue within 6.5 Å of this part's ligands and ion sites
+        cpts = [np.array(a[:3]) for k in list(P.get('ligands', {})) + list(P.get('ligsub', {})) for a in ligs.get(k, [])]
+        cpts += [np.array(v[0]) for k, v in ions.items() if k in P.get('sites', {}) or (k in P.get('ions', {}) and P['ions'][k][0] != 'HOH')]
+        pk = []
+        if cpts:
+            C = np.array(cpts); tr = cKDTree(C); near_res = set()
+            prot = [a for a in atoms if not a['het'] and a['ch'] in chains and a['ch'] not in P.get('nosurf', [])]
+            for a in prot:
+                if tr.query(tf(a['x']))[0] < 6.5: near_res.add((a['ch'], a['seq']))
+            pk = [[*np.round(tf(a['x']), 2).tolist(), a['el'], a['ch'] + str(a['seq'])] for a in prot if (a['ch'], a['seq']) in near_res and a['name'] not in ('N', 'C', 'O')]
+        parts_out[-1]['pocket'] = pk
         print(f'  {name}/{P["name"]}: {len(V)} verts {len(F)} tris, domains {names}')
     # membrane footprint of the membrane parts
     foot = {'out': [], 'in': []}

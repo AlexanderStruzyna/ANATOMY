@@ -53,11 +53,11 @@ SPECS = {
     ]},
     # Vasopressin V2 receptor with vasopressin and Gs (7DW9). Nanobody 35 (N) and scFv16 (S) left out. Three parts so Gαs and Gβγ can move.
     'v2r': {'source': 'RCSB PDB 7DW9 (human V2 receptor, arginine vasopressin, Gs)', 'parts': [
-        {'pdb': '7DW9', 'name': 'V2R', 'chains_frame': ['R'], 'nosurf': ['C'], 'inside': [('A', 100), ('B', 100)],
+        {'pdb': '7DW9', 'name': 'V2R', 'tris': 100000, 'chains_frame': ['R'], 'nosurf': ['C'], 'inside': [('A', 100), ('B', 100)],
          'chains': {'R': ['V2 receptor', 0x5b9be8], 'C': ['Vasopressin', 0xff5d8f]}, 'ligands': {'avp': ('*', 'C')},
          'keyres': {'Gln96': ('R', 96), 'Gln174': ('R', 174), 'Gln291': ('R', 291), 'Arg137': ('R', 137)}},
-        {'pdb': '7DW9', 'name': 'Gas', 'frame_of': 0, 'nofoot': True, 'chains': {'A': ['Gαs', 0xe88a5a]}, 'sites': {'ploop': [('A', r, 'CA') for r in range(47, 55)]},
+        {'pdb': '7DW9', 'name': 'Gas', 'tris': 90000, 'frame_of': 0, 'nofoot': True, 'chains': {'A': ['Gαs', 0xe88a5a]}, 'sites': {'ploop': [('A', r, 'CA') for r in range(47, 55)]},
          'domains': [('Gαs Ras domain', 'A', 3, 69, 0xe88a5a), ('Gαs helical domain', 'A', 70, 203, 0xd9a170), ('Gαs Ras domain', 'A', 204, 394, 0xe88a5a)]},
-        {'pdb': '7DW9', 'name': 'Gbg', 'frame_of': 0, 'nofoot': True, 'chains': {'B': ['Gβ', 0x6cc48a], 'Y': ['Gγ', 0xd8c45a]}},
+        {'pdb': '7DW9', 'name': 'Gbg', 'tris': 90000, 'frame_of': 0, 'nofoot': True, 'chains': {'B': ['Gβ', 0x6cc48a], 'Y': ['Gγ', 0xd8c45a]}},
     ]},
 }

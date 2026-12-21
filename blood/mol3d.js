@@ -10,7 +10,7 @@
 import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=240';
 // mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
 import {NAK} from './mol3dnak.js?v=231';
-import {KIDNEY} from './mol3dkid.js?v=240';   // real-structure kidney scenes (engine: mol3dreal.js)
+import {KIDNEY} from './mol3dkid.js?v=245';   // real-structure kidney scenes (engine: mol3dreal.js)
 const SCENES = [NAK, ...KIDNEY, ...S1.filter(s => s.id !== 'nak')];
 const ME = document.querySelector('script[src*="mol3d.js"]'), SIM = ME?.dataset.sim || '';
 let THREE, OrbitControls;
