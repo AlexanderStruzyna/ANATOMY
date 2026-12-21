@@ -150,6 +150,8 @@ def build(name, spec):
     for P in spec['parts']:
         atoms, helix = read(P['pdb']); chains = list(P['chains'])
         if 'excl' in P: atoms = [x for x in atoms if not any(x['ch'] == c and r0 <= x['seq'] <= r1 for c, r0, r1 in P['excl'])]
+        if 'seqoff' in P:   # fusion constructs: shift residue numbers back to the natural protein's numbering (after excl)
+            so = P['seqoff']; atoms = [{**x, 'seq': x['seq'] + so.get(x['ch'], 0)} for x in atoms]; helix = [(c, a0 + so.get(c, 0), b0 + so.get(c, 0)) for c, a0, b0 in helix]
         if 'frame_of' in P: fr = frames[P['frame_of']]
         elif spec.get('membrane', True) and not P.get('soluble'): fr = membrane_frame(atoms, P.get('chains_frame', chains), P)
         else: fr = soluble_frame(atoms, chains, P)
