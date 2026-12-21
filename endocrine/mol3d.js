@@ -278,13 +278,47 @@ export async function open(id) {
 export function close() { pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; }
 window.Mol3D = {open, close, list: () => SCENES.map(s => [s.id, s.title])};
 
-// buttons: study dock / heart study row, and the What's happening panel
+// Which scene belongs to what is on screen: keywords per scene, matched against the title and text of the animation panel the
+// 🧬 button sits in. No match = no button there (it used to open the last or first scene, which had nothing to do with the topic).
+const KW = {nak: /na\+?\s*\/\s*k|sodium.potassium|digoxin|na.?k.?atpase/gi, sglt2: /sglt|gliflozin|glucosuria/gi, nkcc: /nkcc|loop diuretic|furosemide|bumetanide|torsemide|thick ascending/gi,
+  ncc: /thiazide|\bncc\b|distal convoluted|chlorthalidone|gitelman/gi, enac: /enac|amiloride|liddle/gi, aqp2: /aquaporin|aqp2|diabetes insipidus/gi, v2r: /vasopressin|\badh\b|desmopressin|tolvaptan|siadh/gi,
+  b1ar: /beta.?1\b|β1|beta.?blocker|metoprolol|dobutamine|esmolol/gi, cav: /action potential and contraction|calcium channel|verapamil|diltiazem|amlodipine|nicardipine|l-type/gi, nav15: /sodium channel|nav1|flecainide|lidocaine/gi,
+  b2ar: /asthma|copd|beta.?2\b|β2|albuterol|bronchodilat|bronchospasm/gi, mor: /opioid|fentanyl|morphine|naloxone|hydromorphone/gi, gabaa: /gaba|benzodiazepine|midazolam|lorazepam|propofol|status epilepticus/gi,
+  nmda: /nmda|ketamine|excitotox/gi, nachr: /nicotinic|neuromuscular junction|rocuronium|succinylcholine|myasthenia|neuromuscular block/gi, ache: /acetylcholinesterase|neostigmine|organophosph|donepezil|pyridostigmine/gi,
+  hgb: /gas exchange|hemoglobin|oxygen dissociation|oxyhemoglobin|sickle|carbon monoxide|methemoglobin/gi, fxa: /factor xa|rivaroxaban|apixaban|\bdoac/gi, thrombin: /thrombin|dabigatran|argatroban|bivalirudin/gi,
+  ace: /ace inhibitor|lisinopril|angiotensin.converting|bradykinin/gi, at1r: /angiotensin ii|\barbs?\b|losartan|valsartan|at1 receptor/gi, hmgcr: /statin|hmg.coa|cholesterol synthesis/gi,
+  hkatp: /proton pump|\bppis?\b|omeprazole|pantoprazole|parietal cell|gastric acid|stomach acid/gi, glp1r: /glp-?1|semaglutide|liraglutide|incretin/gi, insr: /insulin receptor|insulin signal/gi,
+  otr: /oxytocin|uterine atony|uterine contraction/gi, er: /estrogen receptor|tamoxifen|raloxifene/gi, cox2: /\bcox\b|cox-?[12]|nsaid|prostaglandin|ibuprofen|ketorolac|celecoxib/gi,
+  p2y12: /plaque rupture|stent thrombosis|p2y12|clopidogrel|ticagrelor|prasugrel/gi, myosin: /cardiac myosin|hypertrophic cardiomyopathy|mavacamten/gi, pde5: /pde-?5|sildenafil|tadalafil|cgmp/gi,
+  m3r: /muscarinic|tiotropium|ipratropium|atropine|anticholinergic|glycopyrrolate/gi, cftr: /cftr|cystic fibrosis|ivacaftor/gi, at3: /antithrombin|heparin|enoxaparin|fondaparinux/gi,
+  gp2b3a: /iib\s*\/\s*iiia|gpiib|tirofiban|eptifibatide|platelet aggregation/gi, vkor: /warfarin|vitamin k\b/gi, d2r: /dopamine|antipsychotic|haloperidol|metoclopramide|neuroleptic/gi,
+  sert: /serotonin (transporter|reuptake|syndrome)|ssri|sertraline|escitalopram/gi, ht3: /5-?ht3|ondansetron|antiemetic/gi, h2r: /histamine|famotidine|h2 (blocker|receptor)/gi,
+  renin: /\brenin\b|aliskiren|juxtaglomerular/gi, mr: /aldosterone|spironolactone|mineralocorticoid|eplerenone|finerenone/gi, ca2: /carbonic anhydrase|acetazolamide/gi,
+  gr: /glucocorticoid|cortisol|dexamethasone|hydrocortisone|prednisone|methylprednisolone/gi, dpp4: /dpp-?4|gliptin/gi, pparg: /ppar|pioglitazone|glitazone/gi, glut4: /glut4|glucose uptake|insulin resistance/gi,
+  pr: /progesterone|progestin|mifepristone/gi, ar: /androgen|testosterone|finasteride|enzalutamide/gi, arom: /aromatase|letrozole|anastrozole/gi, fpps: /bisphosphonate|alendronate|zoledron|osteoclast/gi,
+  xo: /xanthine|uric acid|\bgout|allopurinol|febuxostat|tumor lysis/gi, vdr: /vitamin d\b|calcitriol|rickets|osteomalacia/gi,
+  kinesin: /kinesin|microtubule|axonal transport/gi, actomyosin: /actin|cross.?bridge|sarcomere|power stroke/gi, atpsyn: /atp synthase|oxidative phosphorylation|electron transport chain/gi, clot: /platelet plug|fibrin mesh|clot form/gi, gpcr: /g protein/gi};
+const count = (re, t) => (t.match(re) || []).length;
+function related(panel) {   // the scene that best fits an animation panel, or null
+  const c = panel.cloneNode(true); c.querySelectorAll('select,button,.ctl,canvas').forEach(e => e.remove());
+  const title = [...panel.querySelectorAll('select')].map(s => s.selectedOptions[0]?.textContent || '').join(' ') + ' ' + [...c.querySelectorAll('h3,h4,.title,.ti,.nm')].map(e => e.textContent).join(' ');
+  const body = c.textContent || '', pref = SUGGEST[SIM] || []; let best = null, bs = 0;
+  for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; const sc = count(re, title) * 4 + Math.min(4, count(re, body)) + (pref.includes(s.id) ? .5 : 0); if (sc >= 1 && sc > bs) { bs = sc; best = s; } }
+  return best;
+}
+const SHORT = {v2r: 'V2 receptor', ncc: 'Thiazide target (NCC)', nak: 'Sodium-potassium pump', kinesin: 'Kinesin', actomyosin: 'Actin and myosin', atpsyn: 'ATP synthase', clot: 'A clot forming', gpcr: 'Beta receptor'};
+const short = s => { if (SHORT[s.id]) return SHORT[s.id]; const t = s.title.replace(/ \(real structure\)$/, ''), i = t.indexOf(':'); return (i > 0 ? t.slice(0, i) : t).slice(0, 30); };
+// buttons: study dock / heart study row (opens the list), and the animation panels (only when a scene fits what is showing)
 function tick() {
   for (const row of document.querySelectorAll('.sdock,.studyrow')) { if (row.querySelector('.m3')) continue;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'm3'; b.textContent = '🧬 3D molecules'; b.title = 'Cinematic 3D animations of the molecular machines behind this system: transporters, channels, receptors, motors, enzymes';
     b.onclick = () => open(); row.appendChild(b); }
-  const cv = document.querySelector('#cvpan .ctl, #cwpan .ctl');
-  for (const c of document.querySelectorAll('#cvpan .ctl, #cwpan .ctl')) if (!c.querySelector('.m3b')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'm3b'; b.textContent = '🧬 3D'; b.title = 'See the molecular machines in 3D'; b.onclick = () => open(); c.insertBefore(b, c.querySelector('.nx')); }
+  for (const c of document.querySelectorAll('#cvpan .ctl, #cwpan .ctl')) {
+    let b = c.querySelector('.m3b'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'm3b'; c.insertBefore(b, c.querySelector('.nx')); }
+    const p = c.closest('#cvpan,#cwpan'); if (!p || !p.getClientRects().length) { b.style.display = 'none'; continue; }
+    const s = related(p); b.style.display = s ? '' : 'none';
+    if (s && b.dataset.id !== s.id) { b.dataset.id = s.id; b.textContent = '🧬 3D: ' + short(s); b.title = 'See this in 3D from the real structure: ' + s.title; b.onclick = () => open(b.dataset.id); }
+  }
 }
 setInterval(tick, 1300); tick();
 if (/[?&]mol=/.test(location.search)) { const go = () => setTimeout(() => open(new URLSearchParams(location.search).get('mol')), 800); document.readyState === 'complete' ? go() : addEventListener('load', go); }

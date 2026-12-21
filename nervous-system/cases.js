@@ -1,8 +1,8 @@
-import {MORE, TX2} from './cases2.js?v=221';
-import {MORE3, TX3} from './cases3.js?v=221';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=221';
-import {MORE5, TX5} from './cases5.js?v=221';
-import {MORE6, TX6, GROUPS6} from './cases6.js?v=221';
+import {MORE, TX2} from './cases2.js?v=256';
+import {MORE3, TX3} from './cases3.js?v=256';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=256';
+import {MORE5, TX5} from './cases5.js?v=256';
+import {MORE6, TX6, GROUPS6} from './cases6.js?v=256';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal
@@ -32,7 +32,7 @@ export const TX = {
   antitox:'Botulinum antitoxin as early as possible (from public health, do not wait for confirmation)', health:'Notify public health and look for the source (food, wound, injected drugs)', wound:'Debride the wound and give penicillin (wound botulism)', abxB:'Aminoglycoside for any infection',
   steroidC:'Corticosteroids (prednisone or pulsed dexamethasone)', mriTN:'MRI brain with thin cuts through the trigeminal nerve (vessel contact, MS, tumor)', carba:'Carbamazepine (or oxcarbazepine) as first-line treatment', mvd:'Refer for microvascular decompression if drugs fail or are not tolerated', opioid:'Opioids as first-line treatment',
   orth:'Orthotics (arch support), activity change, steroid injection; surgical release if it fails', ctaNeck:'CT or MR angiogram of the neck (carotid or vertebral dissection)', antipl:'Antiplatelet (or anticoagulant) therapy to prevent stroke from the dissection',
-  hla:'Check HLA-B*15:02 before carbamazepine in patients of Asian ancestry', ivigM:'Maintenance IVIG every 3 to 4 weeks',
+  hla:'Check HLA-B*15:02 before carbamazepine in patients of Han Chinese or Southeast Asian ancestry', ivigM:'Maintenance IVIG every 3 to 4 weeks',
 };
 
 const C = (id, g, t, o) => ({id, g, t, ...o});
