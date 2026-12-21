@@ -1,10 +1,10 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
-import * as C from './core.js?v=275';
-import * as FX from './fx.js?v=275';
-import {STRUCT} from './struct.js?v=275';
-import {LIGS, NVS} from './fx.js?v=275';
-import {moreRegions, EXTRA} from './regmore.js?v=275';
+import * as C from './core.js?v=280';
+import * as FX from './fx.js?v=280';
+import {STRUCT} from './struct.js?v=280';
+import {LIGS, NVS} from './fx.js?v=280';
+import {moreRegions, EXTRA} from './regmore.js?v=280';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

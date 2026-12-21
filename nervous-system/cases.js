@@ -1,8 +1,8 @@
-import {MORE, TX2} from './cases2.js?v=275';
-import {MORE3, TX3} from './cases3.js?v=275';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=275';
-import {MORE5, TX5} from './cases5.js?v=275';
-import {MORE6, TX6, GROUPS6} from './cases6.js?v=275';
+import {MORE, TX2} from './cases2.js?v=280';
+import {MORE3, TX3} from './cases3.js?v=280';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=280';
+import {MORE5, TX5} from './cases5.js?v=280';
+import {MORE6, TX6, GROUPS6} from './cases6.js?v=280';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal

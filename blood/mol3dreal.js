@@ -3,7 +3,7 @@
 // a see-through view with the backbone ribbon and key amino acids, a lipid bilayer cut open toward the camera, moving
 // ions in the water on each side, and gives the scene script helpers for ions, ball-and-stick molecules and labels.
 // Units: Å. y is the membrane normal, up = outside the cell, y = 0 the middle of the membrane.
-import {cellStage} from './mol3dcell.js?v=275';
+import {cellStage} from './mol3dcell.js?v=280';
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
 export const win = (u, a, b) => ease((u - a) / (b - a));
