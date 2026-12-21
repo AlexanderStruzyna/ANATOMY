@@ -107,6 +107,9 @@ def membrane_frame(atoms, chains, P):
         caa = ca_map(atoms, {c for c, a, b in P['tm']}); bestc = np.mean([caa[(c, r)] @ n for c, a, b in P['tm'] for r in range(a, b + 1) if (c, r) in caa])
     if 'slab' in P: bestc += P['slab']
     cen = X.mean(0); cen = cen + n * (bestc - cen @ n)
+    if 'outside' not in P and 'inside' not in P:   # no hint: sugars are always outside
+        gl = np.array([a['x'] for a in atoms if a['het'] and a['res'] in SUGAR])
+        if len(gl) and (gl.mean(0) - cen) @ n < 0: n = -n
     for key, sgn in (('outside', 1), ('inside', -1)):
         if key in P:
             caa = ca_map(atoms, {c for c, r in P[key]}); hp = np.array([caa[(c, r)] for c, r in P[key] if (c, r) in caa]); ref = hp.mean(0)
@@ -116,8 +119,12 @@ def membrane_frame(atoms, chains, P):
     ax /= np.linalg.norm(ax); az = np.cross(ax, n)
     return cen, np.stack([ax, n, az])
 
-def soluble_frame(atoms, chains):
+def soluble_frame(atoms, chains, P={}):
     X = np.array([a['x'] for a in atoms if a['ch'] in chains and not a['het']]); cen = X.mean(0)
+    if 'up' in P:   # up: [bottom stretches, top stretches] as (chain, first, last): the y axis runs from the first group to the second
+        g = [np.array([a['x'] for a in atoms if not a['het'] and any(a['ch'] == c and r0 <= a['seq'] <= r1 for c, r0, r1 in grp)]).mean(0) for grp in P['up']]
+        n = g[1] - g[0]; n /= np.linalg.norm(n); Y = (X - cen) - np.outer((X - cen) @ n, n); w, v = np.linalg.eigh(np.cov(Y.T)); ax = v[:, 2]; ax -= n * (ax @ n); ax /= np.linalg.norm(ax)
+        return cen, np.stack([ax, n, np.cross(ax, n)])
     w, v = np.linalg.eigh(np.cov((X - cen).T)); ax = v[:, 2]; ay = v[:, 1]; az = np.cross(ax, ay)
     return cen, np.stack([ax, ay, az])
 
@@ -142,9 +149,10 @@ def build(name, spec):
     frames = []
     for P in spec['parts']:
         atoms, helix = read(P['pdb']); chains = list(P['chains'])
+        if 'excl' in P: atoms = [x for x in atoms if not any(x['ch'] == c and r0 <= x['seq'] <= r1 for c, r0, r1 in P['excl'])]
         if 'frame_of' in P: fr = frames[P['frame_of']]
         elif spec.get('membrane', True) and not P.get('soluble'): fr = membrane_frame(atoms, P.get('chains_frame', chains), P)
-        else: fr = soluble_frame(atoms, chains)
+        else: fr = soluble_frame(atoms, chains, P)
         frames.append(fr)
         cen, Rm = fr; rot = P.get('roty', 0); Ry = np.array([[math.cos(rot), 0, -math.sin(rot)], [0, 1, 0], [math.sin(rot), 0, math.cos(rot)]])
         flip = np.diag([1, -1, -1]) if P.get('flip') else np.eye(3)
@@ -197,8 +205,9 @@ def build(name, spec):
         parts_out.append({'aoff': aoff, 'na': len(SUR), 'name': P['name'], 'off': off, 'nv': len(V), 'nt': len(F), 'q': q, 'doms': names, 'anchors': anchors, 'traces': traces, 'helices': hel, 'chains': chcol,
                           'domains': [[d[0], d[1], d[2], d[3], d[4]] for d in P.get('domains', [])], 'groups': len(P.get('groups', [])), 'bounds': [np.round(V.min(0), 1).tolist(), np.round(V.max(0), 1).tolist()]})
         # ligands and ions of this entry
-        for key, (res, ch) in P.get('ligands', {}).items():
-            ligs[key] = [[*np.round(tf(a['x']), 2).tolist(), a['el']] for a in atoms if (a['het'] or res == '*') and (res == '*' or a['res'] == res) and a['ch'] == ch]
+        for key, lg in P.get('ligands', {}).items():   # (residue name or '*', chain[, residue number])
+            res, ch = lg[0], lg[1]; sq = lg[2] if len(lg) > 2 else None
+            ligs[key] = [[*np.round(tf(a['x']), 2).tolist(), a['el']] for a in atoms if (a['het'] or res == '*') and (res == '*' or a['res'] == res) and a['ch'] == ch and (sq is None or a['seq'] == sq)]
         for key, (res, ch, nms) in P.get('ligsub', {}).items():
             ligs[key] = [[*np.round(tf(a['x']), 2).tolist(), a['el']] for a in atoms if a['het'] and a['res'] == res and a['ch'] == ch and a['name'] in nms]
         for key, (res, ch) in P.get('ions', {}).items():
@@ -211,6 +220,14 @@ def build(name, spec):
         kr = {}
         for key, (ch, r) in P.get('keyres', {}).items():   # side chain atoms (plus CA) of named residues
             kr[key] = [[*np.round(tf(a['x']), 2).tolist(), a['el']] for a in atoms if not a['het'] and a['ch'] == ch and a['seq'] == r and a['name'] not in ('N', 'C', 'O')]
+        if 'autokey' in P:   # the residues closest to a ligand become labeled key residues
+            L = np.array([x[:3] for x in ligs[P['autokey']]]); tl = cKDTree(L); best = {}
+            for a in atoms:
+                if a['het'] or a['ch'] not in chains or a['ch'] in P.get('nosurf', []) or a['name'] in ('N', 'C', 'O', 'CA'): continue
+                d = tl.query(tf(a['x']))[0]
+                if d < 4.0: k = (a['ch'], a['seq'], a['res']); best[k] = min(best.get(k, 9), d)
+            for (ch, r, res), d in sorted(best.items(), key=lambda kv: kv[1])[:P.get('nkey', 6)]:
+                kr[res.capitalize() + str(r)] = [[*np.round(tf(a['x']), 2).tolist(), a['el']] for a in atoms if not a['het'] and a['ch'] == ch and a['seq'] == r and a['name'] not in ('N', 'C', 'O')]
         parts_out[-1]['keyres'] = kr
         # pocket: side chains (with CA) of every residue within 6.5 Å of this part's ligands and ion sites
         cpts = [np.array(a[:3]) for k in list(P.get('ligands', {})) + list(P.get('ligsub', {})) for a in ligs.get(k, [])]

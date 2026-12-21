@@ -31,8 +31,9 @@ export function cellStage(ctx, o) {
   // tight junctions between the cells, near the lumen
   [-W / 2, W / 2].forEach(x => { const m = new T.Mesh(new T.BoxGeometry(3.4, 7, D - 6), std(0xfff0a0, {glow: 0xffe060, glowI: .25})); m.position.set(x, top - 6, 0); cell.add(m); });
   // capillary on the blood side with red cells
-  const cap = new T.Mesh(new T.CylinderGeometry(20, 20, W * 3.4, 32, 1, true), std(0xd8404a, {op: .28, side: T.DoubleSide})); cap.rotation.z = Math.PI / 2; cap.position.set(0, bot - 46, 0); cap.renderOrder = 4; cell.add(cap);
-  const rbcG = new T.SphereGeometry(7, 20, 14); rbcG.scale(1, .32, 1); const rbc = [...Array(9)].map((_, i) => { const m = new T.Mesh(rbcG, std(0xc8242e, {rough: .45})); m.userData.ph = i / 9; cell.add(m); return m; });
+  const capG = new T.Group(); cell.add(capG); capG.visible = o.capillary !== false;
+  const cap = new T.Mesh(new T.CylinderGeometry(20, 20, W * 3.4, 32, 1, true), std(0xd8404a, {op: .28, side: T.DoubleSide})); cap.rotation.z = Math.PI / 2; cap.position.set(0, bot - 46, 0); cap.renderOrder = 4; capG.add(cap);
+  const rbcG = new T.SphereGeometry(7, 20, 14); rbcG.scale(1, .32, 1); const rbc = [...Array(9)].map((_, i) => { const m = new T.Mesh(rbcG, std(0xc8242e, {rough: .45})); m.userData.ph = i / 9; capG.add(m); return m; });
   // transporter markers on the membranes
   const m4 = new T.Matrix4(), mk = (side, col, n, r = 2.6) => { const im = new T.InstancedMesh(new T.SphereGeometry(r, 12, 9), std(col, {glow: col, glowI: .35, rough: .4}), n);
     for (let i = 0; i < n; i++) { let p; if (side === 'apical') p = V((rnd() - .5) * (W - 10), top + 1.5, (rnd() - .5) * (D - 10)); else if (rnd() < .6) p = V((rnd() - .5) * (W - 10), bot - 1, (rnd() - .5) * (D - 10)); else p = V((rnd() < .5 ? -1 : 1) * (W / 2 - 1.5), bot + rnd() * H * .55, (rnd() - .5) * (D - 10)); m4.makeTranslation(p.x, p.y, p.z); im.setMatrixAt(i, m4); } cell.add(im); return im; };
@@ -46,6 +47,8 @@ export function cellStage(ctx, o) {
     para: (a) => { const s = a.x < 0 ? -1 : 1; return [V(s * 20, 150, a.z), V(s * (W / 2), top + 20, a.z), V(s * (W / 2), top - 8, a.z), V(s * (W / 2), bot, a.z), V(s * (W / 2) + 20, bot - 30, a.z * .4), V(s * W / 2 + 90, bot - 46, 0)]; },
     signal: (a, b) => [V(b.x, bot + 2, b.z), V(b.x * .6, bot + 40, b.z * .6), V(a.x * .5, 20, a.z * .5), V(a.x * .7, top - 18, a.z * .7)],
     pumpK: (a, b) => [V(b.x - 90, bot - 46, 0), V(b.x, bot - 28, b.z * .4), V(b.x, bot, b.z), V(b.x * .8, bot + 30, b.z * .8)],
+    in: (a, b) => [V(a.x - 60, 150, a.z), V(a.x, top + 26, a.z), V(a.x, top, a.z), V(a.x * .7, 30, a.z * .7), V(b.x * .6, -10 + b.z * .3, b.z * .6)],
+    out: (a, b) => [V(b.x * .6, -10 + b.z * .3, b.z * .6), V(a.x * .7, 30, a.z * .7), V(a.x, top, a.z), V(a.x, top + 26, a.z), V(a.x + 70, 150, a.z)],
     lumen: (a) => [V(-190, top + 30 + a.z * .3, a.z), V(0, top + 36 + a.z * .3, a.z), V(190, top + 30 + a.z * .3, a.z)],
   };
   const along = (pts, u) => { u = clamp(u); const n = pts.length - 1, f = u * n, i = Math.min(n - 1, Math.floor(f)); return pts[i].clone().lerp(pts[i + 1], f - i); };
@@ -67,12 +70,13 @@ export function cellStage(ctx, o) {
   const fl = new T.InstancedMesh(new T.SphereGeometry(1.6, 10, 8), new T.MeshStandardMaterial({color: 0xfff2a8, emissive: 0xfff2a8, emissiveIntensity: .7}), 90); neph.add(fl);
   // what leaves the tubule at the lit segment (reabsorbed), as dots drifting out to the side
   const out = new T.InstancedMesh(new T.SphereGeometry(2, 10, 8), new T.MeshStandardMaterial({color: o.outCol ?? 0xffb23a, emissive: o.outCol ?? 0xffb23a, emissiveIntensity: .8}), 24); neph.add(out);
-  const [sa, sb] = SEG[o.segment] || SEG.pct, mid = curve.getPointAt((sa + sb) / 2);
+  neph.visible = false; const [sa, sb] = SEG[o.segment] || SEG.pct, mid = curve.getPointAt((sa + sb) / 2);
   // labels
   const L = (t, at, lv, extra) => K.label(t, at, {when: s => root.visible && lvl === lv && (!extra || extra())});
   let lvl = 'cell', drug = false;
-  L(o.lumen ?? 'Tubule fluid', V(-150, top + 44, 30), 'cell'); L('Blood (peritubular capillary)', V(-150, bot - 50, 30), 'cell'); L('Nucleus', V(-6, 18, 24), 'cell'); L('Mitochondria (ATP for the pumps)', () => mito[0].position.clone().add(V(0, 7, 0)), 'cell');
-  L('Tight junction', V(W / 2, top + 2, D / 2), 'cell'); L('Golgi', V(30, 44, 12), 'cell'); L('Rough ER', V(-36, -34, 10), 'cell'); if (o.brush) L('Brush border (microvilli)', V(-W, top + 30, 20), 'cell');
+  L(o.lumen ?? 'Tubule fluid', V(-150, top + 44, 30), 'cell'); if (o.capillary !== false) L(o.blood ?? 'Blood (peritubular capillary)', V(-150, bot - 50, 30), 'cell'); L('Nucleus', V(-6, 18, 24), 'cell'); L('Mitochondria (ATP for the pumps)', () => mito[0].position.clone().add(V(0, 7, 0)), 'cell');
+  if (o.tj !== false) L('Tight junction', V(W / 2, top + 2, D / 2), 'cell'); L('Golgi', V(30, 44, 12), 'cell'); L('Rough ER', V(-36, -34, 10), 'cell'); if (o.brush) L('Brush border (microvilli)', V(-W, top + 30, 20), 'cell');
+  (o.extraLabels || []).forEach(([t, x, y, z]) => L(t, V(x, y, z), 'cell'));
   marks.forEach((M, i) => L(M.name, V(M.at?.[0] ?? (i % 2 ? 34 : -34), M.side === 'apical' ? top + 9 : bot - 9, M.at?.[1] ?? (D / 2 - 6)), 'cell'));
   for (const F of flows) if (F.name) L(F.name, () => { const p = new T.Vector3(), m = new T.Matrix4(); F.im.getMatrixAt(0, m); p.setFromMatrixPosition(m); return p.add(V(0, 5, 0)); }, 'cell', () => F.im.visible);
   L('Glomerulus (filter)', V(-128, 106, 0), 'nephron'); L(SEGNAME[o.segment] + (o.segNote ? ': ' + o.segNote : ''), mid.clone().add(V(0, 12, 0)), 'nephron'); L('Cortex', V(170, 120, 0), 'nephron'); L('Medulla (salty)', V(170, -90, 0), 'nephron'); L('To the bladder', V(100, -140, 0), 'nephron');
