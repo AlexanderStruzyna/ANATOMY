@@ -375,10 +375,10 @@ function caseTour(step) {
   const c = UI.case; if (!c) return; const L = UI.lesLab || [], d = DEPTH[c.id];
   $$('#ctour [data-t]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === step));
   if (step === 0) { $('#cutK').value = ''; $('#cutK').onchange(); C.setGlass(UI.glassUser || false); UI.pin = null; goView(c.view || 'abd'); caseFocus(c, true); look(`<b>Where:</b> ${esc([...(c.hl || []), ...(c.keys || [])].join(', ') || 'see the highlighted organs')}. Glowing parts are involved; the rest is faded. ${esc(c.sum)}`); }
-  if (step === 1) { C.setGlass(true); const t = L[0]; if (t) { C.framePoint(t.c, Math.min(9, t.r * 2.2), [t.c[0] * 0.03, 0.2, 1]); UI.pin = [t.key, t.c]; } else if ((c.hl || [])[0] && S.rc[c.hl[0]]) { const r = S.rc[c.hl[0]]; C.framePoint(r.c, 6, [r.c[0] * 0.03, 0.2, 1]); UI.pin = [c.hl[0], r.c]; }
+  if (step === 1) { $('#cutK').value = ''; $('#cutK').onchange(); caseFocus(c, false); C.setGlass(true); const t = L[0]; if (t) { C.framePoint(t.c, Math.min(9, t.r * 2.2), [t.c[0] * 0.03, 0.2, 1]); UI.pin = [t.key, t.c]; } else if ((c.hl || [])[0] && S.rc[c.hl[0]]) { const r = S.rc[c.hl[0]]; C.framePoint(r.c, 6, [r.c[0] * 0.03, 0.2, 1]); UI.pin = [c.hl[0], r.c]; }
     look(`<b>Close-up:</b> ${esc(c.find.slice(0, 3).join('; '))}.`); }
-  if (step === 2) { const t = L[0]?.c || (c.hl?.[0] && S.rc[c.hl[0]]?.c); C.setGlass(true); if (t) { $('#cutK').value = 'ax'; $('#cutK').onchange(); const R = cutRange('ax'); $('#cutP').value = clamp((t[1] + 0.5 - R[0]) / (R[1] - R[0]), 0, 1); $('#cutP').oninput(); C.flyTo(t, [t[0] + 1, t[1] + 22, t[2] + 8], 900); S.focusR = 0; }
-    look(`<b>Inside and in slice:</b> organs see-through and an axial slice through the problem, like a CT. ${c.img && IMG[c.img] ? 'Compare with the real image in the case panel.' : ''}`); }
+  if (step === 2) { const t = L[0]?.c || (c.hl?.[0] && S.rc[c.hl[0]]?.c); C.setFocus(null); C.setGlass(false); if (t) { $('#cutK').value = 'ax'; $('#cutK').onchange(); const R = cutRange('ax'); $('#cutP').value = clamp((t[1] - 0.6 - R[0]) / (R[1] - R[0]), 0, 1); $('#cutP').oninput(); C.flyTo([t[0] * 0.4, t[1] - 2, t[2] - 1.5], [t[0] * 0.4, t[1] + 34, t[2] + 13], 900); S.focusR = 0; UI.pin = L[0] ? [L[0].key, L[0].c] : UI.pin; }
+    look(`<b>In slice:</b> a cut straight across the body at the level of the problem, like one CT slice, with every organ shown solid. ${c.img && IMG[c.img] ? 'Compare with the real image in the case panel.' : ''}`); }
   if (step === 3) look(`<b>Mechanism:</b> ${esc(d?.p || c.pearl)}`);
 }
 UI.txVisual = (k, p) => {
@@ -526,8 +526,9 @@ boot().catch(e => showErr(e.message || e));
         if (UI.caseId !== c.id) return;
         if (sy.k === 'wide') caseTour(0);
         else if (sy.k === 'cause') caseTour(1);
-        else if (sy.k === 'organ' || sy.k === 'test') caseTour(2);
-        else if (sy.k === 'find') caseTour(0);
+        else if (sy.k === 'test') caseTour(2);
+        else if (sy.k === 'organ') { caseTour(1); C.setGlass(false); const t = (UI.lesLab || [])[0]; if (t) C.framePoint(t.c, Math.min(12, t.r * 3.4), [-0.75, 0.35, 0.7]); look(`<b>The organ and its neighbors:</b> ${esc([...(c.hl || []), ...(c.keys || [])].join(', '))}.`); }
+        else if (sy.k === 'find') { caseTour(0); const t = (UI.lesLab || [])[(sy.i || 0) % Math.max(1, (UI.lesLab || []).length)]; if (t) { C.framePoint(t.c, Math.min(14, t.r * 4.2), [0.5, 0.15, 1]); UI.pin = [t.key, t.c]; } }
         else if (sy.k === 'tx') { caseTour(1); if (sy.tx && UI.txVisual) try { UI.txVisual(sy.tx, 1); } catch (e) {} }
         else caseTour(0);
       }});

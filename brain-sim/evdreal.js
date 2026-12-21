@@ -218,7 +218,7 @@ if(typeof devSync==='function'){const _ds=devSync;devSync=function(){_ds();try{a
  if(ro&&pr&&pr.k==='infect')ro.innerHTML=ro.innerHTML.replace(/CSF [a-z\- ()]+/,'CSF cloudy');
  if(ro&&pr&&pr.k==='bleed')ro.innerHTML=ro.innerHTML.replace(/CSF [a-z\- ()]+/,'CSF bright red');
  if(al){al.style.display=pr?'block':'none';if(pr)al.firstChild.textContent=pr.hidden?'⚠ '+P[pr.k].alert:P[pr.k].ic+' '+P[pr.k].n}
- if(DEV.chLab&&pr&&pr.hidden&&P[pr.k].stop){const c=DEV.chLab.material.map.image.getContext('2d');c.clearRect(0,0,512,80);c.font='600 34px "Source Sans 3",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.strokeStyle='rgba(8,10,14,.85)';c.strokeText('NO DRIP · why?',256,40);c.fillStyle='#ffc56b';c.fillText('NO DRIP · why?',256,40);DEV.chLab.material.map.needsUpdate=true}
+ if(DEV.chLab&&pr&&pr.hidden&&P[pr.k].stop){const c=DEV.chLab.material.map.image.getContext('2d');c.clearRect(0,0,512,80);c.font='600 34px "Source Sans 3",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.strokeStyle='rgba(8,10,14,.85)';DEV.chLab.userData.tx='NO DRIP · why?';c.strokeText('NO DRIP · why?',256,40);c.fillStyle='#ffc56b';c.fillText('NO DRIP · why?',256,40);DEV.chLab.material.map.needsUpdate=true}
  if(DEV.drops&&e.blocked)for(const d of DEV.drops)d.m.visible=false;
  if(DEV.evd&&DEV.evd.userData.place!==(e.place||'ok'))placeDraw()}catch(err){console.warn(err)}}}
 
