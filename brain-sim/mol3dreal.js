@@ -3,6 +3,7 @@
 // a see-through view with the backbone ribbon and key amino acids, a lipid bilayer cut open toward the camera, moving
 // ions in the water on each side, and gives the scene script helpers for ions, ball-and-stick molecules and labels.
 // Units: Å. y is the membrane normal, up = outside the cell, y = 0 the middle of the membrane.
+import {cellStage} from './mol3dcell.js?v=245';
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
 export const win = (u, a, b) => ease((u - a) / (b - a));
@@ -18,8 +19,8 @@ export function realScene(cfg) {
 function build(cfg, K, sc, R) {
   const {T, V} = K, st = {ok: false, err: ''};
   const grp = new T.Group(); sc.add(grp);
-  let info = null, xr = false, xrUser = null, lastHL = 'x', ls = -1, lt0 = 0, U = 0, state = null;
-  const parts = [], rib = [], keyGs = [];
+  let stage = null, info = null, xr = false, xrUser = null, at = false, atUser = null, lastHL = 'x', ls = -1, lt0 = 0, U = 0, state = null;
+  const parts = [], rib = [], keyGs = [], atomMs = [], pockets = [];
   // ---------- helpers for the scene script
   const ion = (r, col) => { const m = new T.Mesh(new T.SphereGeometry(r, 24, 16), new T.MeshStandardMaterial({color: col, emissive: col, emissiveIntensity: .85, roughness: .3, depthTest: false})); m.renderOrder = 20; grp.add(m); return m; };
   const stick = (atoms, scale = 1, o = {}) => { const g = new T.Group(), P = atoms.map(a => V(a[0], a[1], a[2])), sg = new T.SphereGeometry(.62 * scale, 14, 10), cg = new T.CylinderGeometry(.2 * scale, .2 * scale, 1, 8);
@@ -95,6 +96,25 @@ function build(cfg, K, sc, R) {
       const L = labs[k]; if (L && (L.t || L.s)) K.label(L.t || k, () => { pg.updateMatrixWorld(); return pg.localToWorld(c.clone().add(V(0, 2.2, 0))); }, {when: s => xr && (!L.s || L.s.includes(s))}); }
     keyG.visible = false;
   }
+  // ---------- ⚛ every heavy atom as a sphere (instanced), carbons tinted by chain or domain
+  const VDW = [1.7, 1.55, 1.52, 1.8, 1.7], ECOL = [null, 0x3a5cff, 0xff3a2a, 0xffd23a, 0xff9a2a];
+  function atomsOf(p, pg, buf) {
+    if (!p.na) return; let o = p.aoff; const n = p.na, A = new Int16Array(buf.slice(o, o + n * 6)); o += n * 6; const el = new Uint8Array(buf.slice(o, o + n)); o += n; const dm = new Uint8Array(buf.slice(o, o + n));
+    const domCol = p.doms.map(d => { const ch = Object.values(p.chains).find(c => c[0] === d); const dd = (p.domains || []).find(x => x[0] === d); return new T.Color(dd ? dd[4] : ch ? ch[1] : 0xb0b8c4); });
+    const geo = new T.SphereGeometry(1, 12, 9), im = new T.InstancedMesh(geo, new T.MeshPhysicalMaterial({roughness: .45, clearcoat: .35, sheen: .3, envMapIntensity: .7}), n), C = new T.Color();
+    for (let i = 0; i < n; i++) { const r = VDW[el[i]] * .92; m4.compose(V(A[i * 3] / p.q, A[i * 3 + 1] / p.q, A[i * 3 + 2] / p.q), q.identity(), V(r, r, r)); im.setMatrixAt(i, m4);
+      if (el[i] === 0) C.copy(domCol[dm[i]] || domCol[0]).offsetHSL(0, -.05, .04 + ((i * 7919) % 13) / 13 * .05); else C.setHex(ECOL[el[i]]).lerp(domCol[dm[i]] || domCol[0], .12); im.setColorAt(i, C); }
+    im.visible = false; pg.add(im); atomMs.push(im);
+  }
+  // ---------- side chains of every amino acid lining a pocket or ion site (see-inside and atoms views)
+  function pocket(p, pg) {
+    if (!p.pocket?.length) return; const g = new T.Group(), sg = new T.SphereGeometry(.5, 10, 8), cg = new T.CylinderGeometry(.18, .18, 1, 6), byRes = {};
+    p.pocket.forEach(a => (byRes[a[4]] ??= []).push(a));
+    for (const atoms of Object.values(byRes)) { const P = atoms.map(P3);
+      atoms.forEach((a, i) => { const c = a[3] === 'C' ? 0xc8d0dc : CPK[a[3]] ?? 0xcccccc, m = new T.Mesh(sg, new T.MeshStandardMaterial({color: c, roughness: .4})); m.position.copy(P[i]); g.add(m); });
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = P[i].distanceTo(P[j]); if (d < 1.9) { const m = new T.Mesh(cg, new T.MeshStandardMaterial({color: 0xaab4c4, roughness: .45})); m.position.copy(P[i]).lerp(P[j], .5); m.scale.y = d; m.lookAt(P[j]); m.rotateX(Math.PI / 2); g.add(m); } } }
+    g.visible = false; pg.add(g); pockets.push(g);
+  }
   // ---------- load
   (async () => { try {
     const v = cfg.v || 1, [buf, js] = await Promise.all([fetch(K.url(`../mol/${cfg.file}.bin?v=${v}`)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }), fetch(K.url(`../mol/${cfg.file}.json?v=${v}`)).then(r => r.json())]);
@@ -105,9 +125,9 @@ function build(cfg, K, sc, R) {
       for (let i = 0; i < nv; i++) { const ao = col[i * 4 + 3] / 255; for (let k = 0; k < 3; k++) colA[i * 3 + k] = Math.pow(col[i * 4 + k] / 255, 2.2) * ao; }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(colA.slice(), 3)); g.setIndex(new T.BufferAttribute(idx, 1)); g.computeVertexNormals();
       const mat = new T.MeshPhysicalMaterial({vertexColors: true, roughness: .58, metalness: 0, sheen: .5, sheenRoughness: .45, sheenColor: new T.Color(0xcfe0ff), clearcoat: .18, clearcoatRoughness: .5, envMapIntensity: .6});
-      const pg = new T.Group(); grp.add(pg); const mesh = new T.Mesh(g, mat); pg.add(mesh); parts.push({g: pg, mesh, colA, dom, doms: p.doms}); ribbons(p, pg); keyRes(p, pg); });
+      const pg = new T.Group(); grp.add(pg); const mesh = new T.Mesh(g, mat); pg.add(mesh); parts.push({g: pg, mesh, colA, dom, doms: p.doms}); ribbons(p, pg); keyRes(p, pg); atomsOf(p, pg, buf); pocket(p, pg); });
     if (js.membrane !== false && cfg.membrane !== false) bilayer(js.foot, js.cell);
-    state = cfg.setup ? cfg.setup(ctx) : {}; st.ok = true;
+    state = cfg.setup ? cfg.setup(ctx) : {}; if (cfg.cell) stage = cellStage(ctx, cfg.cell); st.ok = true;
   } catch (err) { st.err = 'Could not load the structure (' + err.message + ').'; console.warn('mol3d ' + cfg.id, err); } })();
   // ---------- labels (static ones from the config)
   for (const L of cfg.labels || []) K.label(L.t, () => { if (!info || !state) return V(0, -999, 0); const p = L.at ? (typeof L.at === 'function' ? L.at(ctx, state) : V(...L.at)) : ctx.anchor(L.a, L.p || 0); return p ? p.clone().add(V(0, 0, 3)) : V(0, -999, 0); }, {when: s => !(L.xr === false && xr) && (!L.s || L.s.includes(s))});
@@ -115,17 +135,23 @@ function build(cfg, K, sc, R) {
   return {
     loading: () => st.err || (st.ok ? '' : 'Loading the real structure…'),
     focus: () => R.controls.target,
-    buttons: [{t: '🔬 See inside', title: 'Ghost the surface and show the protein chain, its helices and the key amino acids', get: () => xr, set: v => { xrUser = v; }}],
+    buttons: [{t: '⚛ Atoms', hide: () => !!cfg.steps[ls]?.zoom, title: 'Show every atom of the protein (carbon in the chain color, nitrogen blue, oxygen red, sulfur yellow)', get: () => at, set: v => { atUser = v; if (v) xrUser = false; }},
+      {t: '🔬 See inside', title: 'Ghost the surface and show the protein chain, its helices and the key amino acids', get: () => xr, set: v => { xrUser = v; if (v) atUser = false; }}],
     caption: step => { if (!st.ok) return ''; const s = cfg.steps[step]; if (s.cap) return typeof s.cap === 'function' ? s.cap(xr) : s.cap; const p = phaseOf(step, U); return p ? p[2] : ''; },
     cycle: step => { const c = cfg.steps[step].cyc; return !st.ok || !c ? '' : c.map(([n, a, b]) => `<span class="${U >= a && U < b ? 'on' : ''}">${n}</span>`).join('→'); },
     update(t, step, lt) {
-      if (step !== ls) { ls = step; lt0 = t; xrUser = null; const s = cfg.steps[step]; R.controls.autoRotate = !!s.spin; R.controls.autoRotateSpeed = .35; }
+      if (step !== ls) { ls = step; lt0 = t; xrUser = null; atUser = null; const s = cfg.steps[step]; R.controls.autoRotate = !!s.spin; R.controls.autoRotateSpeed = .35; }
       for (const {im, P} of envs) { P.forEach(([x, y, z, ph], i) => { m4.makeTranslation(x + Math.sin(t * .4 + ph) * 3, y + Math.sin(t * .5 + ph * 2) * 2, z + Math.cos(t * .35 + ph) * 3); im.setMatrixAt(i, m4); }); im.instanceMatrix.needsUpdate = true; }
       if (!st.ok) return;
+      const zs = cfg.steps[step]; grp.visible = !zs.zoom; if (stage) { stage.show(zs.zoom || null, zs.drug); stage.update(t); }
+      if (R.ao) R.ao.enabled = !zs.zoom && !xr;
       if (Math.floor(t * 30) % 2 === 0) placeLipids(t);
       const s = cfg.steps[step], tt = t - lt0, loop = s.loop ?? 16; U = s.loop === 0 ? 0 : (tt % loop) / loop;
       const want = xrUser ?? !!s.xr;
       if (want !== xr) { xr = want; parts.forEach(({mesh}) => { mesh.material.transparent = xr; mesh.material.opacity = xr ? .14 : 1; mesh.material.depthWrite = !xr; mesh.material.needsUpdate = true; }); rib.forEach(m => m.visible = xr); keyGs.forEach(k => k.visible = xr); if (R.ao) R.ao.enabled = !xr; }
+      const wantA = atUser ?? (!!s.atoms && !xr);
+      if (wantA !== at) { at = wantA; atomMs.forEach(m => m.visible = at); parts.forEach(({mesh}) => mesh.visible = !at); }
+      pockets.forEach(m => m.visible = xr || at);
       // highlight: the acting domain stays bright, the rest dims
       const ph = phaseOf(step, U), hl = xr ? null : (ph?.[3] ?? s.hl ?? null);
       if (hl !== lastHL) { lastHL = hl; parts.forEach(({mesh, colA, dom, doms}) => { const C = mesh.geometry.attributes.color, hs = hl ? doms.map((d, i) => (Array.isArray(hl) ? hl : [hl]).some(h => d.trim() === h) ? i : -1).filter(i => i >= 0) : [];
