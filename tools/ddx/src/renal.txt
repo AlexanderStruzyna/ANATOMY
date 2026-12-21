@@ -378,7 +378,7 @@
 - Guillain-Barré | Areflexia and sensory symptoms, normal potassium.
 - Familial periodic paralysis | Family history, normal thyroid.
 - Hypokalemia from loss | High urine potassium (diuretics, vomiting with secondary aldosteronism).
-= Sudden weakness with very low potassium from intracellular shift (low urine potassium) in a patient with hyperthyroidism, often young Asian men after carbohydrates or exercise.
+= Sudden weakness with very low potassium from intracellular shift (low urine potassium) in a patient with hyperthyroidism, often young men of East Asian ancestry after carbohydrates or exercise.
 * Give potassium carefully: it rebounds. Propranolol helps.
 
 ## hypermag | Hypermagnesemia

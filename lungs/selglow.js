@@ -13,10 +13,19 @@
    whatever sits between the camera and the selected part, and shows a small "Show them" pill to bring them back.
    Hidden parts come back on their own when the selection changes or the glow is cleared.
    window.__hlOff = true (a sim's Highlights switch) keeps the selection but draws no glow.
+   Highlight style (2026-12-21, chip bar on the 3D view while something is selected, remembered on this device):
+   - "Edge" (default): only a bright outline around the part's outer edge, drawn through anything in front of it
+     (stencil), so the part itself keeps its own true color.
+   - "Glow": the edge plus the pulsing colored fill and see-through ghost (the older look).
+   - "None": no highlight at all, the selection stays (Best view etc still work).
+   G.mode() returns it, G.setMode('edge' | 'glow' | 'off') changes it.
 */
 (function () {
   'use strict';
-  const FILL = 0x3ff0ff, RIM = 0x9ffcff, XRAY = 0x3ff0ff;
+  const FILL = 0x3ff0ff, RIM = 0x9ffcff, XRAY = 0x3ff0ff, SBIT = 0x80;   // stencil bit 7: the cut-face caps use bits 0-6
+  const MODES = ['edge', 'glow', 'off'];
+  let MODE = 'edge';
+  try { const m = localStorage.getItem('sg:mode'); if (MODES.includes(m)) MODE = m; } catch (e) {}
   function make(THREE, opts) {
     opts = opts || {};
     let live = [], raf = 0, t0 = 0, kickT = 0, cur = [], scn = null, cam = null, hidden = [], cvT = 0, pill = null;
@@ -34,12 +43,12 @@
       // more reliable, because some custom shaders paint their own colour and ignore the glow
       const moves = !!(src && src.onBeforeCompile && /transformed\s*(=|\+=|\*=)|deform\(/.test(String(src.onBeforeCompile)));
       const canCopy = !(o && o.basic) && moves && src && src.isMaterial && !src.isShaderMaterial && src.emissive && typeof src.clone === 'function';
-      const FC = (o && o.color) || FILL, RC = (o && o.color) ? new THREE.Color(o.color).lerp(new THREE.Color(0xffffff), 0.45).getHex() : RIM;
+      const FC = (o && o.color) || FILL, EC = (o && o.color) ? new THREE.Color(o.color).lerp(new THREE.Color(0xffffff), 0.15).getHex() : RIM, RC = (o && o.color) ? new THREE.Color(o.color).lerp(new THREE.Color(0xffffff), 0.45).getHex() : RIM;
       if (canCopy) {
         m = src.clone();
         const own = src.onBeforeCompile, key = srcKey(src) + '|' + (own ? own.toString().length : 0);
         m.color && m.color.setRGB(0, 0, 0);
-        m.emissive.setHex(kind === 'rim' ? RC : FC); m.emissiveIntensity = 1;
+        m.emissive.setHex(kind === 'edgeD' ? 0x02080c : kind === 'edge' ? EC : kind === 'rim' ? RC : FC); m.emissiveIntensity = 1;
         if ('roughness' in m) m.roughness = 1; if ('metalness' in m) m.metalness = 0;
         if ('clearcoat' in m) m.clearcoat = 0; if ('sheen' in m) m.sheen = 0; if ('envMapIntensity' in m) m.envMapIntensity = 0;
         if ('specularIntensity' in m) m.specularIntensity = 0;
@@ -48,7 +57,7 @@
       } else {
         // the fill keeps light and shade (so folds and bumps still read); the ring and ghost are flat colour
         m = kind === 'fill' ? new THREE.MeshLambertMaterial({color: FC, emissive: new THREE.Color(FC).multiplyScalar(0.45)})
-          : new THREE.MeshBasicMaterial({color: kind === 'rim' ? RC : FC});
+          : new THREE.MeshBasicMaterial({color: kind === 'edgeD' ? 0x02080c : kind === 'edge' ? EC : kind === 'rim' ? RC : FC});
         if (src && src.clippingPlanes) m.clippingPlanes = src.clippingPlanes;
         if (src && src.clipIntersection) m.clipIntersection = src.clipIntersection;
         m.onBeforeCompile = function (sh) { addPx(sh, this); };
@@ -91,21 +100,58 @@
       const src = Array.isArray(t.m) ? t.m[0] : t.m;
       const mat = glowMat(src, kind, o);
       let g = t.g;
-      if (kind === 'rim' || (kind === 'fill' && mat.isMeshLambertMaterial)) g = withNormals(g);
+      if (kind === 'rim' || kind === 'edge' || kind === 'edgeD' || (kind === 'fill' && mat.isMeshLambertMaterial)) g = withNormals(g);
       if (kind === 'rim') mat.side = o.rim === 'both' ? THREE.DoubleSide : THREE.BackSide;
+      else if (kind === 'edge' || kind === 'edgeD') {
+        // drawn over everything, but only outside the part's own pixels (stencil bit 7 clear)
+        mat.side = THREE.DoubleSide; mat.depthTest = false; mat.polygonOffset = false;
+        Object.assign(mat, {stencilWrite: true, stencilRef: 0, stencilFunc: THREE.EqualStencilFunc, stencilFuncMask: SBIT, stencilWriteMask: 0,
+          stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp, stencilZPass: THREE.KeepStencilOp});
+      }
       else if (kind === 'fill') mat.side = src && src.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.FrontSide;
       const ov = new THREE.Mesh(g, mat);
       ov.userData = {selglowOv: true, kind}; ov.raycast = () => {}; ov.castShadow = false; ov.receiveShadow = false; ov.frustumCulled = false;
-      ov.renderOrder = kind === 'xray' ? 998 : kind === 'rim' ? 996 : 997;
+      ov.renderOrder = kind === 'xray' ? 996 : kind === 'edgeD' ? 997 : kind === 'edge' ? 998 : kind === 'rim' ? 994 : 995;
+      let st = null;
       ov.onBeforeRender = function (r, sc, ca) {
         if (sc && sc.isScene) scn = sc; if (ca && ca.isCamera) cam = ca;
         if (r && r.domElement) res.set(Math.max(1, r.domElement.clientWidth || r.domElement.width), Math.max(1, r.domElement.clientHeight || r.domElement.height));
         const k = pulse();
         if (kind === 'fill') mat.opacity = o.fill * (0.55 + 0.45 * k);
         else if (kind === 'rim') { mat.opacity = o.rim === 'both' ? 0.7 : 0.95; mat.__px.value = o.px * (0.75 + 0.5 * k); }
+        else if (kind === 'edge' || kind === 'edgeD') {
+          if (st === null) st = hasSt(r);
+          if (!st) { mat.stencilWrite = false; mat.depthTest = true; mat.side = o.rim === 'both' ? THREE.DoubleSide : THREE.BackSide; }   // no stencil buffer: the old depth-tested ring
+          const w = Math.max(2.5, o.px) * (0.85 + 0.3 * k);
+          if (kind === 'edge') { mat.opacity = 1; mat.__px.value = w; } else { mat.opacity = 0.75; mat.__px.value = w + 2; }
+        }
         else mat.opacity = o.xray * (0.6 + 0.4 * k);
       };
       const XC = o.color || XRAY; if (kind === 'xray' && mat.emissive) mat.emissive.setHex(XC); else if (kind === 'xray' && mat.color) mat.color.setHex(XC);
+      t.p.add(ov); live.push(ov);
+    }
+    // stencil helpers. 'swr' marks the part's pixels (bit 7), 'sclr' is a full-screen pass that clears bit 7 (before and after,
+    // so the sims' own cut-face stencil counts are never disturbed)
+    let QUAD = null;
+    function hasSt(r) { try { const a = r.getContext().getContextAttributes(); return !!(a && a.stencil); } catch (e) { return false; } }
+    function sten(t, kind, order) {
+      let g, m;
+      if (kind === 'sclr') {
+        if (!QUAD) { QUAD = new THREE.BufferGeometry(); QUAD.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); }
+        g = QUAD;
+        m = new THREE.ShaderMaterial({vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'void main(){ gl_FragColor = vec4(0.0); }'});
+        Object.assign(m, {stencilRef: 0, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp, stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp});
+      } else {
+        const src = Array.isArray(t.m) ? t.m[0] : t.m;
+        m = glowMat(src, 'mask', lastO); g = t.g;
+        m.side = THREE.DoubleSide;
+        Object.assign(m, {stencilRef: SBIT, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp, stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp});
+      }
+      Object.assign(m, {transparent: true, depthTest: false, depthWrite: false, colorWrite: false, stencilWrite: true, stencilWriteMask: SBIT, stencilFuncMask: 0xff});
+      m.userData = {selglow: kind};
+      const ov = new THREE.Mesh(g, m);
+      ov.userData = {selglowOv: true, kind}; ov.raycast = () => {}; ov.frustumCulled = false; ov.renderOrder = order;
+      ov.onBeforeRender = function (r) { m.stencilWrite = hasSt(r); };
       t.p.add(ov); live.push(ov);
     }
     function loop() {
@@ -288,6 +334,70 @@
       const step = () => { const k = Math.min(1, (now() - T0) / 600); R.controls.target.lerpVectors(t0c, ball[0], k); R.camera.position.lerpVectors(p0, p1, k); R.controls.update(); R.kick(); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }
+    // ---- highlight style chips (Edge / Glow / None), shown on the 3D view while something is selected ----
+    let barEl = null;
+    function viewRect() {
+      const r = canvasRect(); if (r && r.width > 50) return r;
+      let best = null, ba = 0;
+      for (const c of document.querySelectorAll('canvas')) { const q = c.getBoundingClientRect(); const ar = q.width * q.height; if (ar > ba && q.width > 0 && getComputedStyle(c).visibility !== 'hidden') { ba = ar; best = q; } }
+      return best;
+    }
+    function bar() {
+      if (!document.body) return;
+      if (!barEl) {
+        barEl = document.createElement('div'); barEl.id = 'sgbar';
+        const st = document.createElement('style');
+        st.textContent = '#sgbar{position:fixed;z-index:9988;display:none;align-items:center;gap:3px;background:rgba(8,14,20,.88);border:1px solid #2b4b5a;border-radius:16px;padding:3px 4px 3px 9px;font:600 13px system-ui,sans-serif;color:#9fb6c3;box-shadow:0 3px 10px rgba(0,0,0,.45);max-width:calc(100vw - 16px);flex-wrap:wrap}' +
+          '#sgbar button{all:unset;cursor:pointer;padding:3px 9px;border-radius:12px;color:#dce9f0;font:600 13px system-ui,sans-serif;white-space:nowrap}' +
+          '#bchl{display:none!important}#sgbar button:hover,#sgbar button:focus-visible{background:rgba(70,140,170,.3)}#sgbar button[aria-pressed="true"]{background:#14394a;color:#fff;box-shadow:inset 0 0 0 1px var(--sgc,#3ff0ff)}';
+        document.head.appendChild(st);
+        barEl.innerHTML = '<span>Highlight</span>' +
+          '<button type="button" data-m="edge" title="Bright outline around the edge only, so you see the part in its own color">◯ Edge</button>' +
+          '<button type="button" data-m="glow" title="Outline plus a colored glow over the part">✨ Glow</button>' +
+          '<button type="button" data-m="off" title="No highlight: see the part exactly as it is">◌ None</button>';
+        barEl.addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) { e.stopPropagation(); api.setMode(b.dataset.m); } });
+        document.body.appendChild(barEl);
+        addEventListener('resize', () => bar());
+      }
+      const on = cur.length > 0 && !window.__hlOff;
+      if (!on) { barEl.style.display = 'none'; return; }
+      const c = new THREE.Color((opts.color || (lastO && lastO.color)) || FILL);
+      barEl.style.setProperty('--sgc', '#' + c.getHexString());
+      for (const b of barEl.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.m === MODE ? 'true' : 'false');
+      barEl.style.display = 'flex';
+      place(true);
+      if (!barT) barT = setInterval(() => { if (barEl.style.display !== 'none') place(false); }, 1200);
+    }
+    // put the chips on a free spot of the 3D view (not over a button, card or menu), trying corners and edges in turn
+    let barT = 0;
+    function hits(x, y, w, h, cv) {
+      let bad = 0;
+      for (const [fx, fy] of [[.04, .15], [.96, .15], [.04, .85], [.96, .85], [.5, .5], [.27, .5], [.73, .5]]) {
+        const px = x + w * fx, py = y + h * fy;
+        if (px < 0 || py < 0 || px > innerWidth || py > innerHeight) { bad += 3; continue; }
+        const top = document.elementsFromPoint(px, py).find(e => e !== barEl && !barEl.contains(e));
+        if (!top) { bad++; continue; }
+        if (top === cv || (cv && top.contains(cv))) continue;
+        bad += /^(BUTTON|SELECT|INPUT|A|TEXTAREA)$/.test(top.tagName) || top.closest('button,select,input,a,[role=button],.pop,.popup,.card') ? 3 : 1;
+      }
+      return bad;
+    }
+    function place(force) {
+      const cvs = [...document.querySelectorAll('canvas')]; let cv = null, ba = 0;
+      for (const c of cvs) { const q = c.getBoundingClientRect(); if (q.width * q.height > ba) { ba = q.width * q.height; cv = c; } }
+      const r0 = viewRect(); if (!r0) { barEl.style.left = '8px'; barEl.style.top = 'auto'; barEl.style.bottom = '8px'; return; }
+      const L = Math.max(0, r0.left), T = Math.max(0, r0.top), R = Math.min(innerWidth, r0.right), B = Math.min(innerHeight, r0.bottom);
+      const w = barEl.offsetWidth, h = barEl.offsetHeight, pad = 8;
+      if (!force) { const q = barEl.getBoundingClientRect(); if (q.left >= L - 1 && q.right <= R + 1 && q.top >= T - 1 && q.bottom <= B + 1 && hits(q.left, q.top, q.width, q.height, cv) === 0) return; }
+      const xs = [L + pad, R - w - pad, (L + R - w) / 2], ys = [B - h - pad, T + pad, B - h - pad - 44, T + pad + 44, B - h - pad - 88, T + pad + 88, (T + B - h) / 2];
+      let best = null;
+      scan: for (const y of ys) for (const x of xs) {
+        if (x < L || y < T || x + w > R + 1 || y + h > B + 1) continue;
+        const k = hits(x, y, w, h, cv); if (!best || k < best[0]) best = [k, x, y]; if (k === 0) break scan;
+      }
+      if (!best) best = [0, L + pad, B - h - pad];
+      barEl.style.left = Math.round(best[1]) + 'px'; barEl.style.top = Math.round(best[2]) + 'px'; barEl.style.bottom = 'auto';
+    }
     let toastEl = null, toastT = 0;
     function toast(msg) {
       if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:9990;background:rgba(10,18,24,.94);color:#e6eef4;border:1px solid #3ff0ff;border-radius:14px;padding:6px 12px;font:600 13px system-ui,sans-serif;max-width:calc(100vw - 30px);text-align:center;pointer-events:none;transition:opacity .4s'; document.body.appendChild(toastEl); }
@@ -302,31 +412,47 @@
       const close = b.matches('.x, .ex, .px, [aria-label="Close"], [aria-label="close"]') || b.textContent.trim() === '×';
       if (close && b.closest('.pop, .popup, .card, .info, [id^="pop"], #pick, #explain, #selbar, #xinfo, .ib, .icard')) api.clear();
     }, true);
+    let lastO = null;
+    function drop() { for (const ov of live) { if (ov.parent) ov.parent.remove(ov); if (ov.material) ov.material.dispose(); } live = []; }
+    function draw() {
+      drop(); const o = lastO;
+      if (!cur.length || !o || window.__hlOff || MODE === 'off') { kickNow(); return; }   // highlights off: keep the selection (Best view still works) but draw nothing
+      t0 = now();
+      // the edge: mark the part's own pixels in the stencil, then draw the widened outline only outside them,
+      // over everything (so it shows even when the part is behind others) without tinting the part itself
+      sten(cur[0], 'sclr', 990);
+      for (const t of cur) sten(t, 'swr', 991);
+      for (const t of cur) { if (o.rim !== false) { add(t, 'edgeD', o); add(t, 'edge', o); } }
+      if (MODE === 'glow') for (const t of cur) { add(t, 'fill', o); if (o.xray) add(t, 'xray', o); }
+      sten(cur[0], 'sclr', 999);
+      if (!raf) raf = requestAnimationFrame(loop);
+      kickNow(); bar();
+    }
+    function kickNow() { if (opts.kick) try { opts.kick(); } catch (e) {} const C = window.__simC; if (C && C.S) C.S.dirty = true; }
     const api = {
       show(x, o) {
         api.clear();
         o = Object.assign({rim: 'back', xray: 0.22, fill: 0.62, px: 3.5}, opts.defaults || {}, o || {});
         if (o.xray === true) o.xray = 0.22;
         const ts = targets(x, []).slice(0, 60);
-        if (!ts.length) return false;
-        cur = ts;
-        if (window.__hlOff) return true;   // highlights switched off: keep the selection (Best view still works) but draw no glow
-        t0 = now();
-        for (const t of ts) {
-          if (o.rim) add(t, 'rim', o);
-          add(t, 'fill', o);
-          if (o.xray) add(t, 'xray', o);
-        }
-        if (!raf) raf = requestAnimationFrame(loop);
+        if (!ts.length) { bar(); return false; }
+        cur = ts; lastO = o;
+        draw(); bar();
         return true;
       },
       clear() {
-        for (const ov of live) { if (ov.parent) ov.parent.remove(ov); if (ov.material) ov.material.dispose(); }
-        live = []; cur = []; unhide();
+        drop(); cur = []; lastO = null; unhide(); bar();
+      },
+      mode() { return MODE; },
+      setMode(m) {
+        if (!MODES.includes(m)) return; MODE = m;
+        try { localStorage.setItem('sg:mode', m); } catch (e) {}
+        draw(); bar();
       },
       clearView() { arm(); },
       unhide() { unhide(); },
-      get active() { return live.length > 0; }
+      get active() { return live.length > 0; },
+      get selected() { return cur.length > 0; }
     };
     window.__selglow = api;
     return api;
