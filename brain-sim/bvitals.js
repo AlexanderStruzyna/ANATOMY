@@ -42,7 +42,8 @@ function vitalsNow(){const S=SC,r=P[S.pid];if(!r)return null;let[,, , ,sbp,dbp,h
  const ease=(m,full)=>m==null?0:clamp(m/full,0,1);
  if(k==='ischemic'){const h=ev(S,'hypo'),rs=ev(S,'restore');if(h!=null&&S.t>=h&&(rs==null||S.t<rs)){sbp=100;dbp=60;hr+=14}
   const lyt=Math.max(ease(since(S,'tpa'),20),ease(since(S,'evt'),40));if(lyt){const ts=Math.min(sbp,172),td=Math.min(dbp,94);sbp=Math.round(sbp+(ts-sbp)*lyt);dbp=Math.round(dbp+(td-dbp)*lyt)}
-  const air=since(S,'airway');if(air!=null){rr=16;sp=Math.max(sp,98)}const g=since(S,'gluc');if(g!=null&&glu>180)glu=Math.round(glu+(160-glu)*ease(g,120));
+  const bl=since(S,'bpl');if(bl!=null&&(sbp>180||dbp>105)){const f=ease(bl,15);sbp=Math.round(sbp+(Math.min(sbp,176)-sbp)*f);dbp=Math.round(dbp+(Math.min(dbp,98)-dbp)*f)}
+  const air=since(S,'airway');if(air!=null){rr=16;sp=Math.max(sp,98)}const g=since(S,'gluc');if(g!=null&&glu>180)glu=Math.round(glu+(160-glu)*ease(g,120));if(g!=null&&glu<60)glu=Math.round(glu+(112-glu)*ease(g,15));
   const fv=since(S,'fever');if(fv!=null&&tc>37.5)tc=+(tc+(37.0-tc)*ease(fv,90)).toFixed(1)}
  if(k==='ich'){const b=since(S,'bp');if(b!=null){const f=ease(b,45);sbp=Math.round(sbp+(140-sbp)*f);dbp=Math.round(dbp+(80-dbp)*f);hr=Math.round(hr-4*f)}}
  if(k==='sah'){const b=since(S,'bp'),sec=ev(S,'secure')!=null||['coil','clip','sac','web','fd'].some(x=>ev(S,x)!=null&&S.t>=ev(S,x));if(b!=null&&!sec){sbp=Math.min(sbp,150);dbp=Math.min(dbp,86)}
