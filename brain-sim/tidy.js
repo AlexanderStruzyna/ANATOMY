@@ -94,7 +94,10 @@ function result(){const f=q('#fxBan'),t=q('#tour');
  if(g){const under=g.bottom-s.top+8;w=Math.min(340,Math.round(g.width));
   /* never on top of the slice or angiogram inset */
   const free=(L,T)=>!['#slbox','#angbox'].some(id=>{const e=q(id);if(!vis(e))return false;const b=e.getBoundingClientRect();return b.left<L+w&&b.right>L&&b.top-24<T+h&&b.bottom>T});
-  if(under+h<=s.height-8&&free(g.left,g.bottom+8)){x=g.left-s.left;y=under}else{x=g.right-s.left+8;y=g.top-s.top}}
+  if(under+h<=s.height-8&&free(g.left,g.bottom+8)){x=g.left-s.left;y=under}else{y=g.top-s.top;x=g.right-s.left+8;
+   /* guide card moved to the right side: the result goes to its left, never off the screen */
+   if(x+w>s.width-8)x=g.left-s.left-w-8}
+  x=Math.max(8,Math.min(x,s.width-w-8));y=Math.max(8,Math.min(y,s.height-h-8))}
  const o={left:Math.round(x)+'px',top:Math.round(y)+'px',bottom:'auto',transform:'none',width:Math.round(w)+'px'};
  for(const k in o)if(f.style.getPropertyValue(k)!==o[k])f.style.setProperty(k,o[k],'important');f.dataset.td='1'}
 
