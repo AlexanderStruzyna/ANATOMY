@@ -53,6 +53,10 @@
   }
   function mkLabel(name, col) { var el = document.createElement('div'); el.className = 'wl'; el.style.setProperty('--c', col); lay.appendChild(el); var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.setAttribute('stroke', col); ln.setAttribute('stroke-width', '2'); lay.querySelector('svg').appendChild(ln); el.dataset.n = name; return [el, ln]; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  var hooks = [];
+  function hookBuild(kind) { hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = [];
+    var H = window.__WALKACT, L = []; try { L = (H && H.labels && H.labels(kind)) || []; } catch (e) { console.warn('walkact', e); }
+    L.slice(0, 6).forEach(function (o) { var lb = mkLabel(o.name, o.col || '#ffd34a'); hooks.push({o: o, el: lb[0], ln: lb[1]}); }); }
   function build(mech) {
     clear(); var L = LOOK[mech] || LOOK.inflam, fn = PARTS[SIM], list = fn ? fn(X.S || {}) : [], seen = new Set();
     list.forEach(function (pr) { var m = pr[0]; if (!m || !m.isMesh || seen.has(m) || items.length >= 14) return; seen.add(m);
@@ -77,11 +81,13 @@
       if (it.el) { v.copy(it.c); it.m.localToWorld(v); v.project(X.camera); rows.push({el: it.el, ln: it.ln, x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z, vis: it.m.visible, html: '<i></i>' + esc(it.name) + '<small>' + esc(say) + '</small>' + (it.pts && k !== 'after' && DOTS[L[3]] ? '<em>' + esc(DOTS[L[3]]) + '</em>' : '')}); } });
     les.forEach(function (l) { var g = k === 'cause' ? Math.min(1, .05 + el / 6) : 1; l.m.scale.copy(l.s0).multiplyScalar(g);
       if (l.el) { l.m.getWorldPosition(v); v.project(X.camera); rows.push({el: l.el, ln: l.ln, x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z, vis: l.m.visible, html: '<i></i>' + esc(l.key) + (k === 'cause' ? '<small>Forming now</small>' : '')}); } });
+    hooks.forEach(function (h) { var o = h.o, w = typeof o.at === 'function' ? o.at() : o.at; if (!w) return; v.copy(w).project(X.camera);
+      rows.push({el: h.el, ln: h.ln, x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z, vis: true, html: '<i></i>' + esc(o.name) + (o.say ? '<small>' + esc(o.say) + '</small>' : '')}); });
     // labels in a column on the free side of the 3D view, leader lines to the parts
     var pan = document.getElementById('cwpan'), pr = pan && pan.classList.contains('on') ? pan.getBoundingClientRect() : null, right = pr && pr.left > r.left + 200 ? Math.min(r.right, pr.left) : r.right;
-    document.body.style.setProperty('--wax', Math.max(r.left + 8, right - 272) + 'px'); document.body.style.setProperty('--way', (r.top + 10) + 'px');
+    document.body.style.setProperty('--wax', Math.max(r.left + 8, right - 272) + 'px'); document.body.style.setProperty('--way', (r.top + (SIM === 'lungs' ? 54 : 10)) + 'px');
     rows.sort(function (a, b) { return a.y - b.y; }); var ny = r.top + 96, show = el > 1.2 && r.width > 60;
-    rows.forEach(function (w) { var ok = show && w.vis && w.z < 1 && w.x > r.left && w.x < right && w.y > r.top && w.y < r.bottom && k !== 'wide';
+    rows.forEach(function (w) { var ok = show && w.vis && w.z < 1 && w.x > r.left && w.x < right && w.y > r.top && w.y < r.bottom && (k !== 'wide' || w.hook);
       w.el.style.display = ok ? '' : 'none'; w.ln.style.display = ok ? '' : 'none'; if (!ok) return;
       if (w.el._h !== w.html) { w.el._h = w.html; w.el.innerHTML = w.html; }
       var lw = w.el.offsetWidth, lh = w.el.offsetHeight, side = w.x > (r.left + right) / 2, lx = side ? Math.max(r.left + 8, Math.min(right - lw - 8, w.x + 110)) : Math.max(r.left + 8, w.x - 110 - lw), ly = Math.max(ny, Math.min(r.bottom - lh - 60, w.y - lh - 30)); ny = ly + lh + 6;
@@ -90,14 +96,15 @@
     if (X.redraw) X.redraw();
   }
   function step(kind, mech, title) {
-    X = window.__X3D; if (!X || !PARTS[SIM]) return false; T = X.THREE; css();
+    X = window.__X3D; // lungs already recolors the affected lobe and captions it: there only the step label moves out of the way
+    if (!X || !(PARTS[SIM] || window.__WALKACT || SIM === 'lungs')) return false; T = X.THREE; css();
     if (!lay) { lay = document.createElement('div'); lay.id = 'walay'; lay.innerHTML = '<svg></svg>'; document.body.appendChild(lay); }
     mech = mechOf(title); var fresh = !st || st.title !== title; if (fresh) LVL = 0;
     st = {kind: kind, mech: mech, title: title, t0: performance.now(), l0: LVL};
     // the simulator sets up its own view first; read the involved parts once that has happened
-    setTimeout(function () { if (st && st.title === title) { try { build(mech); } catch (e) { console.warn('walkact', e); } } }, 700);
+    setTimeout(function () { if (st && st.title === title) { try { hookBuild(kind); if (PARTS[SIM]) build(mech); } catch (e) { console.warn('walkact', e); } } }, 700);
     document.body.classList.add('waon'); if (!raf) raf = requestAnimationFrame(tick); return true;
   }
-  function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; clear(); LVL = 0; }
+  function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; clear(); hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = []; LVL = 0; }
   window.WalkAct = {step: step, stop: stop, handles: function () { return !!PARTS[SIM]; }, state: function () { return {n: items.length, les: les.length, lvl: LVL}; }};
 })();
