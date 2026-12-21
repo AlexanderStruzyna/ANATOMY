@@ -1133,7 +1133,7 @@ function clinical(){const S=SC;const el=$('#clin');if(!S){el.innerHTML='<p class
   const sc=(gcs<=4?2:gcs<=12?1:0)+(m.V>=30?1:0)+(m.ivh?1:0)+(st[4]?0:1)+(OPT.age>=80?1:0);const mort=[0,13,26,72,97,100,100][sc];
   img.push(['Hematoma volume',mL(m.V)+' mL'],['Perihematomal edema',mL(m.E)+' mL'],['Midline shift',(m.shift*10).toFixed(1)+' mm'],['Ventricular blood',m.ivh?'yes':'no'],['ICH score',sc+' (30-day mortality about '+mort+'%)'],['CPP',Math.round(((t>=evT('bp')?100:143)-m.icp))+' mmHg']);
   const ac=S.anticoag&&S.anticoag!=='none';tx.push(`Lower SBP to about 140 (130 to 150), smoothly, with nicardipine or clevidipine; avoid below 130 ${flag(t>=evT('bp'),t>=evT('bp')?'done':'not yet')}`);
-  if(ac)tx.push(`Reverse ${S.anticoag}: ${S.anticoag==='warfarin'?'4-factor PCC plus vitamin K 10 mg IV':S.anticoag==='dabigatran'?'idarucizumab 5 g IV':'andexanet alfa or 4-factor PCC 50 units/kg'} ${flag(t>=evT('rev'),t>=evT('rev')?'reversed':'still anticoagulated')}`);
+  if(ac)tx.push(`Reverse ${S.anticoag}: ${S.anticoag==='warfarin'?'4-factor PCC plus vitamin K 10 mg IV':S.anticoag==='dabigatran'?'idarucizumab 5 g IV':'4-factor PCC 50 units/kg (andexanet alfa outside the US)'} ${flag(t>=evT('rev'),t>=evT('rev')?'reversed':'still anticoagulated')}`);
   tx.push('Hematoma expansion happens mostly in the first 3 to 6 h (watch the spot sign). Repeat CT at 6 h and with any decline.','HOB 30°, normoglycemia, normothermia, treat clinical seizures (no routine prophylaxis), VTE prophylaxis with heparin after 24 to 48 h once stable.',
    st[4]?'Lobar clots within 1 cm of the surface: minimally invasive evacuation may help (ENRICH).':'Cerebellar hemorrhage over 3 cm, brainstem compression or hydrocephalus: emergency suboccipital evacuation.','EVD for hydrocephalus or large intraventricular blood.');
   {const hl=hernList(m);if(hl.length){img.push(['Herniation',hl.map(x=>x[0]).join(', ')]);for(const x of hl)if(HTEACH[x[0]])notes.push(HTEACH[x[0]])}}}
@@ -2684,7 +2684,7 @@ const _clinD=clinical;clinical=function(){_clinD();const S=SC;if(!isNew())return
   img.push(['Midline shift',(m.shift*10).toFixed(1)+' mm'],['Basal cisterns',m.uncal>0.15||m.central>0.15?'compressed':m.effac>0.3?'narrowed':'open']);
   if(T==='cont'){find.push('Confusion, agitation and disinhibition from the orbitofrontal contusions','Word-finding difficulty (left temporal, dominant side)','Loss of smell (olfactory nerves torn at the cribriform plate)','Decline over the first 1 to 3 days as the contusions blossom');
    notes.push('Coup and contrecoup: the back of the head hit the ground, so the coup is occipital and the brain then slides forward over the rough orbital roofs and sphenoid ridge, bruising the frontal and temporal poles (contrecoup). Contusions grow in about half of patients in the first 24 to 72 h: repeat the CT at about 6 h and with any decline.');
-   if(S.anticoag)notes.push('On '+S.anticoag+': reverse immediately (andexanet alfa or 4-factor PCC 50 units/kg for factor Xa inhibitors). Until then the contusions keep growing much more.');
+   if(S.anticoag)notes.push('On '+S.anticoag+': reverse immediately (4-factor PCC 50 units/kg for factor Xa inhibitors in the US; andexanet alfa was withdrawn there in December 2025). Until then the contusions keep growing much more.');
    tx.push(`Tranexamic acid within 3 h of injury (CRASH-3) ${f(done('txa')&&evT('txa')<=3,done('txa')?(evT('txa')<=3?'given in time':'given too late'):'not given')}`,'Avoid secondary injury: SpO2 at least 90%, SBP at least 100 to 110, normal CO2 (35 to 45), normothermia, glucose 140 to 180, sodium 140 to 155.',`ICP monitor for severe TBI (GCS 3 to 8) with an abnormal CT; treat ICP above 22 and keep CPP 60 to 70 ${TS('icp')}`,
     'Tiered ICP care: HOB 30 and sedation, then hyperosmolar therapy and CSF drainage, then neuromuscular blockade or barbiturates, then decompressive craniectomy (RESCUEicp lowered mortality for refractory ICP, with more survivors severely disabled; early bifrontal DHC for diffuse injury did not help in DECRA).','Surgery for a frontal or temporal contusion over 20 mL with 5 mm or more of shift or cistern compression and GCS 6 to 8, or any lesion over 50 mL.',`Seizure prophylaxis for 7 days ${TS('aed')}. Steroids are harmful in TBI (CRASH).`)}
   if(T==='dai'){img.push(['CT','few petechiae; can look nearly normal'],['MRI (SWI/GRE)','microbleeds at gray-white junction, splenium and dorsolateral midbrain'],['Adams grade','III (brainstem involved)']);
@@ -3810,7 +3810,7 @@ const QB={
  ich:[
   ['ICH care','In acute spontaneous ICH, a reasonable systolic BP target is about:','140 mmHg (avoid dropping below 130)',['220 mmHg','185 mmHg','100 mmHg'],'Current guidelines target SBP about 140 with smooth control and no big swings. Going below 130 brings no benefit and may harm.'],
   ['Reversal','ICH on warfarin with INR 3.1. Best reversal?','4-factor PCC plus IV vitamin K',['Fresh frozen plasma alone','Protamine','Vitamin K by mouth only'],'4F-PCC corrects the INR within minutes. IV vitamin K keeps it corrected after the PCC wears off. FFP is slower and needs large volumes.'],
-  ['Reversal','ICH on apixaban. Which agent reverses it?','Andexanet alfa (or 4F-PCC if not available)',['Idarucizumab','Protamine','Vitamin K'],'Andexanet reverses factor Xa inhibitors (apixaban, rivaroxaban). Idarucizumab reverses dabigatran only.'],
+  ['Reversal','ICH on apixaban. Which agent reverses it?','4-factor PCC (andexanet alfa outside the US)',['Idarucizumab','Protamine','Vitamin K'],'Factor Xa inhibitors (apixaban, rivaroxaban) are reversed with 4F-PCC in the US; andexanet alfa was withdrawn from the US market in December 2025. Idarucizumab reverses dabigatran only.'],
   ['ICH score','Which is NOT part of the ICH score?','Systolic blood pressure',['GCS','Hematoma volume 30 mL or more','Age 80 or older'],'ICH score = GCS (3-4: 2, 5-12: 1), volume 30 mL or more, intraventricular blood, infratentorial site, age 80 or older.'],
   ['Surgery','A cerebellar hemorrhage over 3 cm with a falling GCS needs:','Urgent surgical evacuation',['Watchful waiting','Lumbar puncture','Thrombolysis into the clot'],'Cerebellar bleeds can compress the brainstem and block the fourth ventricle. Surgical evacuation is recommended when the patient worsens or there is brainstem compression or hydrocephalus.']],
  sah:[
@@ -4049,8 +4049,8 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases2.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases3.js?v=214" defer></script>
+<script type="text/x-brainwait" src="cases2.js?v=215" defer></script>
+<script type="text/x-brainwait" src="cases3.js?v=215" defer></script>
 <script type="text/x-brainwait" src="cases4.js?v=214" defer></script>
 <script type="text/x-brainwait" src="cases5.js?v=214" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
@@ -4060,7 +4060,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="viewfav.js?v=214" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=214" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="casedeep.js?v=214" defer></script>
+<script type="text/x-brainwait" src="casedeep.js?v=215" defer></script>
 <script type="text/x-brainwait" src="qzcount.js?v=1" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=4" data-sim="brain-sim" defer></script>
@@ -4076,7 +4076,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bestview.js?v=2" defer></script>
 <script type="text/x-brainwait" src="../caseindex.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=214" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="ddxdata.js?v=214" defer></script>
+<script type="text/x-brainwait" src="ddxdata.js?v=215" defer></script>
 <script type="text/x-brainwait" src="../ddx.js?v=214" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="pvardata.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../patientvar.js?v=1" data-sim="brain-sim" defer></script>

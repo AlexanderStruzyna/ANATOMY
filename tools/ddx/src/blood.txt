@@ -69,7 +69,7 @@
 ## anticoag-rev | Bleeding on an anticoagulant
 @ blood: warfarin doac doac_test
 - Warfarin | High INR; reverse with 4-factor PCC and IV vitamin K.
-- Factor Xa inhibitors (apixaban, rivaroxaban) | Anti-Xa level; reverse with andexanet alfa or PCC.
+- Factor Xa inhibitors (apixaban, rivaroxaban) | Anti-Xa level; reverse with 4-factor PCC (andexanet alfa was withdrawn from the US market in December 2025).
 - Dabigatran | Thrombin time very sensitive; reverse with idarucizumab.
 - Underlying lesion | Ulcer, tumor or trauma that the drug unmasked.
 - Antiplatelet drugs | Normal coagulation tests but bleeding.

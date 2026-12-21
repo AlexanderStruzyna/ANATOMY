@@ -109,8 +109,8 @@
     find: ['BUN 58 with creatinine 1.4 (ratio 41): digested blood in the gut', 'Mildly raised INR and anti-Xa 1.1 (apixaban is present)', 'Lactate 3.4 with a low bicarbonate'],
     dx: 'Upper gastrointestinal bleeding on a factor Xa inhibitor.',
     why: 'A normal INR does not exclude a direct oral anticoagulant; a calibrated anti-Xa level does. A BUN:creatinine over 30 points to blood in the gut.',
-    tx: ['andexanet', 'ppi', 'scope', 'prbc'], bad: ['vitk'], smear: 'normo',
-    next: [['Hour 0', 'Resuscitate, group and crossmatch, restrictive transfusion target 7 g/dL, high-dose PPI, stop the anticoagulant.'], ['Hour 1', 'Life-threatening bleeding: andexanet alfa (or 4-factor PCC where it is not available). Vitamin K does nothing here.'], ['Hour 12', 'Endoscopy within 24 hours.'], ['Day 3', 'Restart anticoagulation once hemostasis is secure: the thrombotic risk of stopping is real.']]});
+    tx: ['pcc', 'ppi', 'scope', 'prbc'], bad: ['vitk'], smear: 'normo',
+    next: [['Hour 0', 'Resuscitate, group and crossmatch, restrictive transfusion target 7 g/dL, high-dose PPI, stop the anticoagulant.'], ['Hour 1', 'Life-threatening bleeding: 4-factor PCC 50 units/kg (andexanet alfa was withdrawn from the US market in December 2025). Vitamin K does nothing here.'], ['Hour 12', 'Endoscopy within 24 hours.'], ['Day 3', 'Restart anticoagulation once hemostasis is secure: the thrombotic risk of stopping is real.']]});
   add('Bleeding', {id: 'mtp', n: 'Massive transfusion after trauma', sex: 'M', age: 28,
     story: 'A 28-year-old man (store manager) after a high-speed crash has received 8 units of red cells. Blood keeps oozing from everywhere.',
     L: {hgb: 8.0, plt: 62, inr: 2.0, pt: 25, aptt: 44, fib: 110, ica: 3.5, ca: 6.8, k: 5.8, ph: 7.18, hco3: 15, pco2: 40, lac: 7.5, na: 142, cl: 112, alb: 2.0, mg: 1.4, mcv: 91, mch: 30, rbc: 2.7},
