@@ -13,8 +13,10 @@ import {NAK} from './mol3dnak.js?v=255';
 import {KIDNEY} from './mol3dkid.js?v=255';   // real-structure kidney scenes (engine: mol3dreal.js)
 import {ALL, SUGGEST2} from './mol3dall.js?v=255';   // real-structure scenes for every simulator (template: mol3dtpl.js)
 import {ALL2, SUGGEST3} from './mol3dall2.js?v=255';   // batch 3
-const SCENES = [NAK, ...KIDNEY, ...ALL, ...ALL2, ...S1.filter(s => s.id !== 'nak')];
+import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=281';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
+const SCENES = [NAK, ...KIDNEY, ...ALL, ...ALL2, ...ALL4, ...S1.filter(s => s.id !== 'nak')];
 for (const k in SUGGEST2) SUGGEST[k] = [...new Set([...SUGGEST2[k], ...(SUGGEST3[k] || []), ...(SUGGEST[k] || [])])];
+for (const k in SUGGEST4) SUGGEST[k] = [...new Set([...(SUGGEST[k] || []).slice(0, 4), ...SUGGEST4[k], ...(SUGGEST[k] || [])])];
 for (const k in SUGGEST3) if (!SUGGEST2[k]) SUGGEST[k] = [...new Set([...(SUGGEST[k] || []).slice(0, 7), ...SUGGEST3[k], ...(SUGGEST[k] || [])])];
 const ME = document.querySelector('script[src*="mol3d.js"]'), SIM = ME?.dataset.sim || '';
 let THREE, OrbitControls;
@@ -298,6 +300,7 @@ const KW = {nak: /na\+?\s*\/\s*k|sodium.potassium|digoxin|na.?k.?atpase/gi, sglt
   pr: /progesterone|progestin|mifepristone/gi, ar: /androgen|testosterone|finasteride|enzalutamide/gi, arom: /aromatase|letrozole|anastrozole/gi, fpps: /bisphosphonate|alendronate|zoledron|osteoclast/gi,
   xo: /xanthine|uric acid|\bgout|allopurinol|febuxostat|tumor lysis/gi, vdr: /vitamin d\b|calcitriol|rickets|osteomalacia/gi,
   kinesin: /kinesin|microtubule|axonal transport/gi, actomyosin: /actin|cross.?bridge|sarcomere|power stroke/gi, atpsyn: /atp synthase|oxidative phosphorylation|electron transport chain/gi, clot: /platelet plug|fibrin mesh|clot form/gi, gpcr: /g protein/gi};
+Object.assign(KW, KW4);
 const count = (re, t) => (t.match(re) || []).length;
 function related(panel) {   // the scene that best fits an animation panel, or null
   const c = panel.cloneNode(true); c.querySelectorAll('select,button,.ctl,canvas').forEach(e => e.remove());

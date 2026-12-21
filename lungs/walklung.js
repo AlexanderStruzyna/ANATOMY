@@ -655,7 +655,7 @@
   const BYID = {'normal': 'normal', 'normal-vent': 'normal', 'covid': 'viral', 'pcp': 'pcp', 'tb': 'tb', 'abscess': 'abscess', 'fbody': 'fb', 'lungca': 'tumour', 'mucus': 'plug', 'sci-plug': 'plug', 'atelect': 'atel', 'mainstem': 'mainstem',
     'trali': 'ards', 'drowning': 'ards', 'mrsa-flu': 'ards', 'flu-ards-ecmo': 'ards', 'fat-embolism': 'fat', 'air-embolism': 'air', 'septic-emboli': 'septicemb', 'pah': 'ph', 'cteph': 'ph', 'hps': 'hps', 'hape': 'edema', 'npe': 'edema', 'reexp-edema': 'edema',
     'dah': 'blood', 'hemoptysis': 'blood', 'ohs': 'ohs', 'opioid': 'opioid', 'opioid-pca': 'opioid', 'dka': 'acid', 'salicylate': 'acid', 'co': 'co', 'epiglottitis': 'upper', 'postext-stridor': 'upper', 'burn-airway': 'upper', 'burn-eschar': 'atel', 'anaphylaxis': 'asthma', 'ipf': 'fib',
-    'dope-disp': 'dope', 'dope-obst': 'dope', 'dope-equip': 'dope', 'cuffleak': 'dope', 'wean': 'wean', 'wean-fail': 'wean', 'flail': 'flail', 'tension': 'tension', 'dope-ptx': 'tension', 'acs-sickle': 'pna', 'boerhaave': 'eff', 'copd-pna': 'copd', 'asthma-vent': 'asthma'};
+    'dope-disp': 'dope', 'dope-obst': 'dope', 'dope-equip': 'dope', 'cuffleak': 'dope', 'wean': 'wean', 'wean-fail': 'wean', 'flail': 'flail', 'tension': 'tension', 'dope-ptx': 'tension', 'acs-sickle': 'pna', 'boerhaave': 'eff', 'copd-pna': 'copd', 'asthma-vent': 'asthma', 'trach-disp': 'dope', 'trach-block': 'dope', 'trach-bleed': 'blood'};
   function mechOf(c) {
     const dx = c.dx || {};
     let k = BYID[c.id];
@@ -670,7 +670,7 @@
     if (k === 'nm') m.ap.kind = /gbs|guillain/i.test(c.id + c.t) ? 'gbs' : /als/i.test(c.id) ? 'als' : c.id === 'sci-plug' ? 'sci' : 'mg';
     if (k === 'plug' && c.id === 'sci-plug') m.ap.kind = 'mucus';
     if (k === 'upper') m.ap.kind = (c.id === 'postext-stridor' || c.id === 'burn-airway') ? 'stridor' : 'epig';
-    if (k === 'dope') m.ap.kind = {'dope-disp': 'disp', 'dope-obst': 'obst', 'dope-equip': 'equip', cuffleak: 'cuff'}[c.id];
+    if (k === 'dope') m.ap.kind = {'dope-disp': 'disp', 'dope-obst': 'obst', 'dope-equip': 'equip', cuffleak: 'cuff', 'trach-disp': 'disp', 'trach-block': 'obst'}[c.id];
     if (k === 'wean') m.ap.fail = c.id === 'wean-fail';
     if (k === 'acid') m.ap.kind = c.id === 'salicylate' ? 'sal' : 'dka';
     if (c.id === 'acs-sickle') m.ap.kind = 'sickle';

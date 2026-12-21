@@ -163,3 +163,23 @@ SPECS.update({
     'xo': sol('1N5X', 'RCSB PDB 1N5X (bovine xanthine oxidoreductase with febuxostat)', {'A': ['Xanthine oxidase', 0x8fd06a]}, {'lig': ('TEI', 'A'), 'fad': ('FAD', 'A')}, tris=200000),
     'vdr': sol('1DB1', 'RCSB PDB 1DB1 (human vitamin D receptor ligand-binding domain with calcitriol)', {'A': ['Vitamin D receptor', 0xe0b04a]}, {'lig': ('VDX', 'A')}, tris=100000),
 })
+
+# ---------------------------------------------------------------------------------------------- batch 4 (2026-12-21)
+# 3TCX is 3TCT with its crystal 2-fold applied (BIOMT 2) to make the transthyretin tetramer: chains C and D are copies of A and B.
+SPECS.update({
+    'kpc': sol('4ZBE', 'RCSB PDB 4ZBE (KPC-2 carbapenemase with avibactam)', {'A': ['KPC-2 β-lactamase', 0x5fa8e8]}, {'lig': ('NXL', 'A')}, tris=100000,
+               keyres={'Ser70': ('A', 70), 'Lys73': ('A', 73), 'Ser130': ('A', 130), 'Glu166': ('A', 166), 'Thr237': ('A', 237)}),
+    'pbp2a': sol('3ZG0', 'RCSB PDB 3ZG0 (MRSA PBP2a acylated by ceftaroline, with a second ceftaroline and muramic acid at the allosteric site)', {'A': ['PBP2a', 0x8a7be0]},
+                 {'lig': ('AI8', 'A'), 'allo': ('1W8', 'A'), 'mur': ('MUR', 'A')}, tris=170000,
+                 domains=[('Allosteric domain', 'A', 27, 326, 0xb59be0), ('Transpeptidase domain', 'A', 327, 668, 0x8a7be0)], keyres={'Ser403': ('A', 403), 'Lys406': ('A', 406), 'Tyr446': ('A', 446)}),
+    'na': sol('2HU4', 'RCSB PDB 2HU4 (influenza A H5N1 N1 neuraminidase with oseltamivir carboxylate)', {'A': ['Neuraminidase', 0x47b3a2], 'B': ['Neuraminidase ', 0x5fc0a8], 'C': ['Neuraminidase  ', 0x3fa092], 'D': ['Neuraminidase   ', 0x6fd0b8]},
+              {'lig': ('G39', 'A'), 'lig2': ('G39', 'B')}, tris=200000,
+              keyres={'Arg118': ('A', 118), 'Arg292': ('A', 292), 'Arg371': ('A', 371), 'Glu276': ('A', 276), 'His274': ('A', 274), 'Tyr406': ('A', 406)}),
+    'katp': mem('6BAA', 'RCSB PDB 6BAA (pancreatic beta-cell KATP channel, Kir6.2 + SUR1, with ATP and glibenclamide)',
+                {'A': ['Kir6.2 (the pore)', 0x47b3a2], 'B': ['Kir6.2 ', 0x47b3a2], 'C': ['Kir6.2  ', 0x47b3a2], 'D': ['Kir6.2   ', 0x47b3a2],
+                 'E': ['SUR1 (the sensor)', 0x8a7be0], 'F': ['SUR1 ', 0x8a7be0], 'G': ['SUR1  ', 0x8a7be0], 'H': ['SUR1   ', 0x8a7be0]},
+                {'lig': ('GBM', 'E'), 'lig2': ('GBM', 'F'), 'atp': ('ATP', 'A'), 'atp2': ('ATP', 'B')}, axis='sym', tris=240000, inside=[('A', 300), ('B', 300), ('C', 300), ('D', 300)]),
+    'ttr': sol('3TCX', 'RCSB PDB 3TCT (human transthyretin tetramer with tafamidis; tetramer built from the crystal symmetry)',
+               {'A': ['Transthyretin', 0xe0925a], 'B': ['Transthyretin ', 0xd8a45a], 'C': ['Transthyretin  ', 0xe0b07a], 'D': ['Transthyretin   ', 0xc8945a]},
+               {'lig': ('3MI', 'A'), 'lig2': ('3MI', 'B')}, tris=120000, keyres={'Lys15': ('A', 15), 'Ser117': ('A', 117), 'Val30': ('A', 30)}),
+})

@@ -1,0 +1,22 @@
+# Differentials for the central line infection blood cases (2026-12-21). US English.
+
+## clabsi | Fever and rigors with a central line
+@ blood: clabsi_sa
+- !Central line bloodstream infection | Rigors on flushing, a red or pus-tipped exit site, the line culture turns positive over 2 hours before the peripheral one.
+- Abdominal collection after surgery | Pain, ileus or a rising drain output; CT finds the collection.
+- Ventilator-associated pneumonia | New infiltrate, purulent secretions and worse oxygenation.
+- Catheter-associated urinary infection | Urinalysis with pyuria and a culture from the catheter, no line findings.
+- Clostridioides difficile colitis | Diarrhea, a rising white count, recent antibiotics.
+- Drug fever | Fever with a well-looking patient, eosinophils, a new beta-lactam or anticonvulsant, and negative cultures.
+= Same organism in the line and peripheral cultures with a differential time to positivity of 2 hours or more, or a positive tip culture.
+* Staphylococcus aureus in a blood culture is never a contaminant: line out, echo, and repeat cultures until negative.
+
+## candidemia | Yeast in a blood culture
+@ blood: candidemia
+- !Candidemia from the line | Parenteral nutrition, broad antibiotics, abdominal surgery; yeast in the culture, beta-D-glucan positive.
+- Infected pancreatic necrosis or abdominal abscess | Gas in the collection on CT, gram-negative or mixed organisms, may coexist with Candida.
+- Resistant bacterial infection | MRSA, enterococcus or a carbapenem-resistant gram-negative grows instead of yeast.
+- Acalculous cholecystitis | Right upper quadrant pain, a thick gallbladder wall with fluid on ultrasound.
+- Drug fever | Negative cultures, eosinophilia, a recently started drug.
+= A positive blood culture for Candida species (never a contaminant), ideally with species and susceptibility.
+* Every patient with candidemia needs the line out, daily cultures until negative, and an eye exam.

@@ -1,0 +1,31 @@
+# Differentials for the tracheostomy emergency lung cases (2026-12-21). US English.
+
+## trach-disp | Sudden desaturation with a fresh tracheostomy
+@ lungs: trach-disp
+- Displaced tube (false passage) | Lifted flange, no capnography waveform, air crackling in the neck, a suction catheter that will not pass; the patient may vocalize.
+- Blocked tube | The flange is flat on the neck and the waveform is small or shark-fin rather than absent; clears when the inner cannula is removed.
+- !Tension pneumothorax | Rising airway pressures with one side quiet, falling blood pressure, trachea shifted; the tube itself is patent.
+- Equipment failure | Bagging by hand fixes everything at once: the problem is the ventilator, circuit or oxygen supply.
+- Bronchospasm | Wheeze through both lungs with a prolonged expiration and a sloped capnography trace; the catheter passes easily.
+= No waveform plus a catheter that will not pass in a tract under 7 days old: treat it as out, oxygenate from above and the stoma, and intubate from above.
+* A fresh tract is not a channel yet: blind reinsertion creates a false passage in front of the trachea.
+
+## trach-block | High pressures with a tracheostomy
+@ lungs: trach-block
+- Plug in the inner cannula | High peak, normal plateau, suction catheter stops partway; clears when the inner cannula comes out.
+- Displaced tube | Flange lifted, no capnography waveform, surgical emphysema.
+- !Tension pneumothorax | Peak AND plateau high, one side quiet, hypotension.
+- Bronchospasm | Wheeze through both lungs, the catheter passes to full depth, improves with a bronchodilator.
+- Mucus plugging of a lobe | Sudden lobar collapse on the X-ray with a patent tube; bronchoscopy clears it.
+= Peak to plateau gap over 10 cmH2O with a catheter that stops in the tube, cured by removing the inner cannula or changing the tube.
+* Humidification during transport prevents most blocks.
+
+## trach-bleed | Bleeding from a tracheostomy
+@ lungs: trach-bleed
+- !Tracheo-innominate artery fistula | Day 3 to 6 weeks, a sentinel bleed first, then pulsatile bright red bleeding; the tube may pulse with the heartbeat.
+- Stoma edge or granulation bleeding | Small, venous or oozing, around the skin edge, stops with pressure or silver nitrate.
+- Tracheitis from suction trauma | Streaks of blood in the secretions, worse with aggressive suctioning, no pulsation.
+- Coagulopathy | Oozing from other sites too, abnormal INR or platelets.
+- Pulmonary source (pneumonia, tumor, pulmonary embolism) | Blood comes up from below the tube, the stoma is dry, and imaging shows the lung cause.
+= Bright red pulsatile bleeding after a sentinel bleed in a tube placed low on the neck; bronchoscopy shows the front wall of the trachea.
+* Overinflate the cuff first; if it fails, intubate from above and press the artery forward through the stoma (Utley maneuver) on the way to the operating room.
