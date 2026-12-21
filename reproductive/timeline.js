@@ -7,11 +7,11 @@
 //   k: how far the case's findings have developed: 0 none, 1 as at presentation, >1 worse (bleeding grows, flows faster)
 //   preg: null = not pregnant; cam: a view key, 'case' (frame the problem) or omitted (camera stays); w: "Watch:" cue
 //   fx: animations (see stepfx.js); when a stage has none, they are worked out from the case and the stage's words.
-import * as C from './core.js?v=214';
-import {TL} from './tlrep.js?v=214';
-import {TL2} from './tlrep2.js?v=214';
-import {TX} from './tx.js?v=214';
-import * as FX from './stepfx.js?v=214';
+import * as C from './core.js?v=280';
+import {TL} from './tlrep.js?v=280';
+import {TL2} from './tlrep2.js?v=280';
+import {TX} from './tx.js?v=280';
+import * as FX from './stepfx.js?v=280';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
@@ -126,6 +126,10 @@ function autoFx(s, c) {
   }
   else if (kind === 'after') out.push({a:'glow', on:[P], col:FX.COL.ok, a:0.22});
   out.push(...wordFx(s, c));
+  // every stage moves something on the model and says what it is showing (2026-12-21): quiet stages get a pulse and a caption
+  if (kind === 'inside' || kind === 'worse' || kind === 'present') { if (!out.some(f => f.a === 'ring')) out.push({a:'ring', at:P, col:kind === 'present' ? FX.COL.blood : kind === 'worse' ? '#ff3040' : FX.COL.pain}); }
+  if (kind === 'after' && !out.some(f => f.a === 'beat' || f.a === 'flow')) out.push({a:'ring', at:P, col:FX.COL.ok});
+  if (!out.some(f => f.txt)) out.push({a:'arrow', at:P, txt:cut(s.h, 44), col:kind === 'after' ? '#3ddc84' : '#9fe6f4'});
   // at most one caption from words + tools, so the view stays readable
   return out;
 }

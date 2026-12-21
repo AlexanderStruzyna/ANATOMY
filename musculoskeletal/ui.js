@@ -1,21 +1,21 @@
-import * as C from './core.js?v=256';
+import * as C from './core.js?v=280';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=256';
-import {buildIndex, search, esc, highlight} from './search.js?v=256';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=256';
-import {MSKPT} from './mskpatients.js?v=256';
-import {INFO, infoFor} from './anatomy.js?v=256';
-import {describe, story, viewsFor} from './views.js?v=256';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=256';
-import {IMG, imgKey, imgFits} from './images.js?v=256';
-import {TXG} from './txguide.js?v=256';
-import {txPic} from './txpics.js?v=256';
-import {OIPIC} from './oipics.js?v=256';
+import * as FX from './fx.js?v=280';
+import {buildIndex, search, esc, highlight} from './search.js?v=280';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=280';
+import {MSKPT} from './mskpatients.js?v=280';
+import {INFO, infoFor} from './anatomy.js?v=280';
+import {describe, story, viewsFor} from './views.js?v=280';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=280';
+import {IMG, imgKey, imgFits} from './images.js?v=280';
+import {TXG} from './txguide.js?v=280';
+import {txPic} from './txpics.js?v=280';
+import {OIPIC} from './oipics.js?v=280';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=256';
+import {initBuilder} from './builder.js?v=280';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -393,4 +393,32 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=256').then(() => import('./drag.js?v=256')).then(() => import('./resize.js?v=256')).then(() => import('./exam.js?v=256')).then(() => import('./quiz.js?v=256')).then(() => import('./bodymap.js?v=256')).then(() => import('./regions.js?v=256'));
+import('./explore.js?v=280').then(() => import('./drag.js?v=280')).then(() => import('./resize.js?v=280')).then(() => import('./exam.js?v=280')).then(() => import('./quiz.js?v=280')).then(() => import('./bodymap.js?v=280')).then(() => import('./regions.js?v=280'));
+
+// ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
+{
+  const byIdS = id => SCENARIOS.find(x => x.id === id);
+  const txOn = k => { for (const b of document.querySelectorAll('[data-tx]')) { const want = b.dataset.tx === k, on = b.getAttribute('aria-pressed') === 'true'; if (want !== on) b.click(); } };
+  const xray = on => { if (!!C.S.xray !== on) { C.setXray(on); $('#bX').setAttribute('aria-pressed', on); } };
+  const setup = () => {
+    if (!window.WalkGen) return setTimeout(setup, 300);
+    window.WalkGen.setup({sim:'musculoskeletal', host:'#pD > h2', current:() => UI.scn?.id, get:id => byIdS(id),
+      norm:s => { const pt = MSKPT[s.id];
+        return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.sum].filter(Boolean).join(' '),
+          signs:s.pres || [], find:[...(pt ? [pt[3]] : []), ...(s.pres || []), ...(s.exam || [])], dx:[s.img, s.cls].filter(Boolean),
+          tx:txFor(s).slice(0, 5).map(k => ({n:TXG[k]?.n || TXN[k] || k, why:TXG[k]?.why || '', k})), pearl:s.pearl, comp:s.comp, side:UI.side, heal:true,
+          mechKind:s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
+          stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
+      sync:(sy, s) => {
+        if (UI.scn?.id !== s.id) return; const V = allViews(s);
+        if (sy.k === 'wide') { txOn(null); xray(false); stopPlay(); applyView(s, V[0]); setT(0); }
+        else if (sy.k === 'cause') { txOn(null); xray(false); applyView(s, V[0]); setT(0); play(); }
+        else if (sy.k === 'organ') { txOn(null); applyView(s, V[1] || V[0]); }
+        else if (sy.k === 'find') { txOn(null); applyView(s, V[(sy.i || 0) + 2] || V[0]); }
+        else if (sy.k === 'test') { txOn(null); applyView(s, V.find(v => v.xray || v.layers === 'xray') || V[0]); xray(true); }
+        else if (sy.k === 'tx') { xray(false); if (sy.tx) txOn(sy.tx); }
+        else if (sy.k === 'after') { xray(false); setT(1); applyView(s, V[0]); }
+      }});
+  };
+  setup();
+}

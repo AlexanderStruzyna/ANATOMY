@@ -1,7 +1,7 @@
 // Short clinical and anatomical pearls shown in the info box when a structure is selected.
 // Keys are nerve keys without the _R/_L suffix (numbers and level suffixes are stripped when looking up),
 // cranial nerves as cn1..cn12, and _group defaults.
-import {TID3} from './tidbits3.js?v=256';
+import {TID3} from './tidbits3.js?v=280';
 export const TID = {
   // ----- defaults -----
   _root:'Dorsal roots are purely sensory and ventral roots purely motor (Bell-Magendie law). Root pain is sharp, shooting and follows a dermatome; a reflex drop points to the level faster than sensation does.',
