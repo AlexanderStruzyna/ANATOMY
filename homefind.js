@@ -29,6 +29,8 @@
   }
 
   // ---------- what can be searched ----------
+  // the ECMO window (ecmo.js) opens the same way in the heart, lung and vascular simulators
+  const ECMO = {all: 'ECMO types, all 14 compared', 'vv-fj': 'VV ECMO, femoral to jugular', 'vv-ff': 'VV ECMO, femoral to femoral', 'vv-dl': 'VV ECMO, dual-lumen cannula', vp: 'V-P ECMO (right atrium to pulmonary artery)', 'va-fem': 'VA ECMO, femoral', 'va-ax': 'VA ECMO, axillary', 'va-cen': 'VA ECMO, central', ecpr: 'ECPR (ECMO during CPR)', ecpella: 'ECpella (VA ECMO + Impella)', 'va-iabp': 'VA ECMO + balloon pump', lava: 'LAVA ECMO (left atrial drainage)', vav: 'V-AV ECMO', vva: 'VV-A ECMO', ecco2r: 'ECCO2R (CO₂ removal)'};
   let CASES = null, STRUCT = null;
   function cases() {
     if (CASES) return CASES;
@@ -57,6 +59,7 @@
       }
       for (const m of f.m || []) add(m, s, `${s}/index.html?find=${encodeURIComponent(m)}`, 2);
     }
+    for (const id in ECMO) for (const s of ['heart', 'lungs', 'vascular']) add(ECMO[id], s, `${s}/index.html?ecmo=${id}`, 0, 'ECMO types');
     STRUCT = [...by.values()].map(e => Object.assign(e, {topic: [...e.topic].slice(0, 2).join(', ')}));
     return STRUCT;
   }
