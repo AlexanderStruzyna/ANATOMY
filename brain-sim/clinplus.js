@@ -83,7 +83,7 @@ function mini(){const pc=q('#p-clin');if(!pc)return;let m=q('#cmini');if(!m){m=d
 /* ---------- 4. GCS parts and airway warning ---------- */
 const GP={15:[4,5,6],14:[4,4,6],13:[3,4,6],12:[3,3,6],11:[3,3,5],10:[2,3,5],9:[2,2,5],8:[2,2,4],7:[1,2,4],6:[1,1,4],5:[1,1,3],4:[1,1,2],3:[1,1,1]};
 function gcsBits(){const el=q('#clin');if(!el||!SC)return;const s=[...el.querySelectorAll('.vit small')].find(x=>x.textContent.trim()==='GCS');if(!s)return;const d=s.parentNode;if(d.querySelector('.gcsx'))return;
- const tube=has('airway')||has('intub');const g=parseInt((d.querySelector('strong')||{}).textContent,10);if(!(g>=3&&g<=15))return;const p=GP[g];const aph=/aphasia/i.test(el.textContent)&&g>=9&&g<15;
+ const tube=has('airway')||has('intub');const g=parseInt((d.querySelector('strong')||{}).textContent,10);if(!(g>=3&&g<=15))return;const p=GP[g];const aph=!/^(edhvx|mlsbil)$/.test(SC.x7||'')&&/aphasia/i.test(el.textContent)&&g>=9&&g<15;
  d.insertAdjacentHTML('beforeend',`<em class="gcsx">E${p[0]} V${tube?'T':p[1]} M${p[2]}${tube?' · tube in: verbal not testable':aph?' · verbal limited by aphasia':''}</em>`);
  const awarn=el.querySelector('.awarn');const can=(KIND[SC.kind]&&KIND[SC.kind].iv.some(x=>x[0]==='airway'))&&(!SC.ivk||SC.ivk.includes('airway'));
  if(g<=8&&!tube&&can&&!awarn){const v=el.querySelector('.vit');if(v)v.insertAdjacentHTML('afterend','<div class="awarn">⚠ GCS 8 or less with no protected airway: the tongue and secretions can block breathing and the lungs are open to aspiration. Call for intubation (treatment: Intubate).</div>')}}

@@ -105,7 +105,7 @@
 * Deep locations point to hypertension; lobar locations in the elderly point to amyloid angiopathy.
 
 ## ich-anticoag | Anticoagulant-associated intracerebral hemorrhage
-@ brain-sim: ichw ichap ichdb ichrt ichlp ichplt ichrca ichlc
+@ brain-sim: ichw ichap ichdb ichrt ichlp ichplt ichrca ichlc ichol
 - Hypertensive hemorrhage alone | Same location, but normal coagulation tests and no anticoagulant.
 - Hemorrhagic transformation of an embolic stroke | Patients on anticoagulants often have AF; an infarct with blood inside it, not a pure hematoma.
 - Traumatic contusion or subdural | Fall history, scalp swelling, crescent-shaped or coup-contrecoup blood.
@@ -114,7 +114,7 @@
 * Reverse first: 4-factor PCC plus IV vitamin K for warfarin, 4-factor PCC for factor Xa inhibitors in the US, idarucizumab for dabigatran. Platelet transfusion does not help on antiplatelets unless surgery is planned.
 
 ## ich-cerebellar | Cerebellar hemorrhage
-@ brain-sim: ichc cblh
+@ brain-sim: ichc cblh ichver
 - Cerebellar infarct | Same vertigo, ataxia and vomiting; CT shows a dark area later, not blood.
 - Vestibular neuritis | No headache, no limb ataxia, HINTS benign; CT normal.
 - Brainstem hemorrhage | Early coma, pinpoint pupils, quadriparesis.
@@ -122,7 +122,7 @@
 = Noncontrast CT shows a hyperdense cerebellar hematoma; size over 3 cm or brainstem compression or hydrocephalus means urgent surgical evacuation.
 
 ## ich-lobar | Lobar intracerebral hemorrhage from a secondary cause
-@ brain-sim: ichaa ichavm ichcoc ichmyc ichmel ichecl vseiz
+@ brain-sim: ichaa ichavm ichcoc ichmyc ichmel ichecl vseiz ichfr ichoc mlsich
 - Cerebral amyloid angiopathy | Older patient, lobar site, multiple cortical microbleeds and superficial siderosis on MRI.
 - Arteriovenous malformation | Young patient, flow voids and draining veins on CTA or angiogram.
 - Hemorrhagic metastasis | Known melanoma, renal, lung or thyroid cancer; edema and enhancement out of proportion.
@@ -141,7 +141,7 @@
 * Stop the infusion, send fibrinogen, give cryoprecipitate (and tranexamic acid as an option), and call neurosurgery.
 
 ## sah | Aneurysmal subarachnoid hemorrhage
-@ brain-sim: sah sahp amca abt apg armca sahlm sahrebl sahlpc sahbt4 sahrm2 vcollapse sahheart
+@ brain-sim: sah sahp amca abt apg armca sahlm sahrebl sahlpc sahbt4 sahrm2 vcollapse sahheart sahpica sahperi sahicat sahoph
 @ vascular: sah
 - Reversible cerebral vasoconstriction syndrome | Recurrent thunderclap headaches over days, small convexity SAH only, beading that resolves.
 - Migraine | Gradual build to peak over minutes to hours, previous identical attacks; thunderclap (peak within 1 minute) is never assumed to be migraine.
@@ -181,7 +181,7 @@
 * Up to a third of aneurysm ruptures are preceded by a warning leak that was missed.
 
 ## edh-sdh | Acute traumatic extra-axial hematoma (epidural or subdural)
-@ brain-sim: edh tedh ledh edhkid sdh tsdh lsdh sdhdapt sdhkid
+@ brain-sim: edh tedh ledh edhkid sdh tsdh lsdh sdhdapt sdhkid mls6 mls12 mls18 mlsswl
 @ vascular: edhmma sdhbridge
 - Epidural vs subdural | Epidural is biconvex (lens shaped), does not cross sutures, from the middle meningeal artery with a lucid interval; subdural is crescent shaped, crosses sutures, from bridging veins in older or anticoagulated patients.
 - Cerebral contusion | Bleeding inside the brain at the poles (frontal, temporal), blossoms over 24 to 72 hours.
@@ -191,7 +191,7 @@
 = Noncontrast CT shows the hematoma; any with midline shift over 5 mm, thickness over 10 mm or a falling GCS with a blown pupil needs evacuation.
 
 ## csdh | Chronic subdural hematoma
-@ brain-sim: csdh tcsdh csdhmma vconf
+@ brain-sim: csdh tcsdh csdhmma vconf mlsbil sdhaoc
 @ vascular: csdhemb
 - Dementia | Months to years of steady decline without headache, fluctuation or new focal signs.
 - Delirium from infection or drugs | Inattention with fever, new medications, urine or chest source; CT normal.
@@ -537,3 +537,103 @@
 - Alcohol, sedative or opioid intoxication | Toxicology and pupils; does not explain a household cluster.
 - !Methemoglobinemia | Blue-gray skin, chocolate-brown blood and an oximeter stuck near 85%; also needs co-oximetry.
 = A raised carboxyhemoglobin on co-oximetry (over 3% in a non-smoker, over 10% in a smoker) with a source; the pulse oximeter reads falsely normal.
+
+## b7-shift-small | Small subdural with little or no midline shift
+@ brain-sim: mls3 sdhfalx sdhtent
+- !Growing hematoma | New drowsiness, worse headache or a new deficit; clot thicker or shift larger on repeat CT, above all with a blood thinner.
+- Convexity or tentorial SAH from trauma | Blood follows the grooves into the sulci rather than lying in one smooth layer.
+- Thick or calcified falx or tentorium | Thin, even, symmetrical, unchanged on an older scan.
+- Dural venous sinus thrombosis | Dense sinus, headache out of proportion; CT venogram shows the filling defect.
+- Low CSF pressure | Headache on standing, thin collections on both sides, sagging brain, enhancing dura.
+= A smooth extra-axial layer on CT, confirmed on coronal views, that is stable on the repeat scan.
+* A weak leg with a normal arm after a head injury: look along the falx.
+
+## b7-mca-swell | Midline shift from a swollen MCA infarct
+@ brain-sim: mlsmca
+- !Hemorrhagic transformation | Sudden rather than gradual decline; bright blood inside the infarct on repeat CT.
+- New infarct in another territory | New deficits that do not fit the MCA; new diffusion lesion.
+- Seizure or nonconvulsive status | Fluctuating alertness, twitching; EEG decides.
+- Sedation, infection or low sodium | No change in the size of the infarct or the shift on CT.
+= Low density over more than half of the MCA territory with growing shift on days 2 to 5.
+* The pupil can blow while the ICP reading is still under 20.
+
+## b7-tumor-shift | Midline shift from a tumor with edema
+@ brain-sim: mlsgbm
+- !Brain abscess | Fever may be absent; thin smooth ring, very bright center on DWI. Steroids alone can harm.
+- Metastasis | Often several, at the gray-white junction; known cancer.
+- Subacute infarct | Sudden onset, fits an arterial territory, enhancement of the cortex.
+- Tumefactive demyelination | Younger patient, open ring of enhancement, little shift for its size.
+- Lymphoma | Even enhancement next to the ventricles; steroids can hide the diagnosis, so biopsy first if it can wait.
+= MRI with contrast and then tissue.
+* Hold steroids before biopsy only when lymphoma is likely and the patient is not in danger from the pressure.
+
+## b7-sink | Sinking skin flap and paradoxical herniation
+@ brain-sim: mlssnk
+- !Raised pressure with a bulging flap | Flap tense and full, worse lying flat; new bleed, edema or hydrocephalus on CT.
+- Shunt draining too much | Headache on standing, thin subdural fluid; improves when the valve is turned up. Often the trigger.
+- Infection of the flap or shunt | Fever, redness, wound leak; CSF tests.
+- Seizure | Sudden spells, then recovery.
+- Low mood after brain injury | No link to posture.
+= A sunken flap, symptoms that ease when lying flat, and shift away from the missing bone with no mass.
+* Mannitol, a lumbar puncture and sitting up can all make it worse.
+
+## b7-midbrain | Midbrain hemorrhage
+@ brain-sim: ichmid
+- !Top of the basilar stroke | Sudden, sleepy, vertical gaze loss; CTA shows the clot, CT has no blood.
+- !PCom aneurysm | Painful third nerve palsy with a large pupil and no weakness; CTA.
+- Cavernous malformation (as the cause) | Popcorn lesion with a dark rim on MRI, often clear only after the blood has gone.
+- Uncal herniation | A mass above the tentorium, falling alertness first.
+- Diabetic third nerve palsy | Pupil spared, no weakness.
+= CT shows the blood; MRI, repeated after weeks, looks for the malformation.
+* Same-side third nerve palsy plus opposite weakness places the lesion in the midbrain.
+
+## b7-medulla | Medullary hemorrhage
+@ brain-sim: ichmed
+- !Lateral medullary infarct (vertebral dissection) | Same bedside picture, neck pain; CT without blood, CTA and DWI decide.
+- Vestibular neuritis | Vertigo alone, positive head impulse test, no trouble swallowing.
+- Cerebellar hemorrhage | Cannot stand, swallowing normal at first.
+- Demyelination | Builds over days in a young adult; plaques elsewhere.
+- Myasthenic crisis | Tiring weakness, droopy lids, no vertigo or hiccups.
+= CT or MRI showing blood in the medulla, then vessel imaging for the cause.
+* Persistent hiccups with vertigo and a hoarse voice point to the medulla.
+
+## b7-ivh | Primary intraventricular hemorrhage
+@ brain-sim: ichivh
+- !Aneurysm (ACom, PICA) rupturing into the ventricle | Blood also in the cisterns; CTA.
+- !AVM touching the ventricle | Younger patient; catheter angiogram if CTA is negative.
+- Small caudate or thalamic bleed breaking through | A clot in the tissue beside the ventricle.
+- Moyamoya | Fragile deep collaterals, narrowed carotid ends.
+- Clotting disorder or blood thinner | History, INR, platelets.
+= Blood in the ventricles with none in the brain tissue on CT, then vessel imaging in everyone.
+* At the bedside it looks like a subarachnoid hemorrhage.
+
+## b7-edh-unusual | Epidural hematoma away from the temple
+@ brain-sim: edhfr edhoc edhvx edhpf
+- !Venous sinus injury or clot | Fracture crosses a sinus; CT venogram.
+- Concussion | Normal CT, symptoms settle; frontal epidurals are often called this at first.
+- Subdural hematoma | Crescent that crosses sutures.
+- !Spinal cord injury (vertex case) | Both legs weak with a sensory level; image the spine.
+- Posterior fossa tumor (child) | Weeks of morning headache and vomiting before the fall.
+= CT with coronal and sagittal views: a lens between bone and dura under the fracture.
+* In the posterior fossa the volume line of 30 mL does not apply: mass effect decides.
+
+## b7-pmsah | Perimesencephalic subarachnoid hemorrhage
+@ brain-sim: sahpm
+- !Basilar or vertebral aneurysm | Looks the same on CT in a few percent; needs a catheter angiogram.
+- !Vertebral dissection | Neck pain, irregular or narrowed artery.
+- Traumatic SAH | Injury first; blood in the grooves near the impact.
+- RCVS | Repeated thunderclap headaches, blood near the top, beaded arteries.
+- Spinal vascular malformation | Back or neck pain at onset, blood low around the brainstem.
+= Typical blood pattern on an early CT plus a negative angiogram.
+* Blood in the outer Sylvian fissure or the front of the interhemispheric fissure is not this pattern.
+
+## b7-cvxsah | Convexity subarachnoid hemorrhage
+@ brain-sim: sahcvx
+- !TIA | Sudden loss of function, all areas at once, usually no spread; no blood on CT or SWI.
+- RCVS | Under 60, repeated thunderclap headaches; arteries beaded, open again in 3 months.
+- !Cortical vein clot | Headache, seizures; dark cord sign on SWI, venogram.
+- Focal seizure | Jerking or tingling that spreads in seconds rather than minutes; EEG.
+- Migraine aura | Spreads over minutes too, but with a long history since youth and no blood.
+- Endocarditis | Fever, murmur, positive cultures.
+= Blood in one or two surface grooves plus lobar microbleeds or superficial siderosis on SWI (amyloid angiopathy).
+* Do not start aspirin for spreading spells in an older adult until blood-sensitive MRI has been seen.

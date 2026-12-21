@@ -108,7 +108,7 @@
   };
   // bleeding between the skull and the brain. p.mode: mma (epidural) | bridge (subdural) ; p.chronic
   A.b_extra = (G, p) => {
-    const c = G.ctx, k = G.k(.8, 2), g = G.k(2, 6), epi = p.mode === 'mma';
+    const c = G.ctx, k = G.k(.8, 2), g = G.k(2, 6), epi = /^(mma|edhv)$/.test(p.mode), vn = p.mode === 'edhv';   // edhv: an epidural fed by a torn vein or sinus
     G.bg('#181418', '#07080b'); band(G, 40, 80, '#e6dcc0'); c.fillStyle = '#cdbf9a'; for (let i = 0; i < 40; i++) c.fillRect(20 + i * 25, 62 + hash(i) * 36, 12, 8);
     const sag = x => (epi ? 120 * g : 46 * g + (p.chronic ? 30 * g : 0)) * Math.exp(-(((x - 500) / (epi ? 230 : 520)) ** 2));
     // brain surface pushed down
@@ -117,9 +117,9 @@
     // dura
     c.strokeStyle = '#8fa6c4'; c.lineWidth = 7; c.beginPath(); for (let x = 0; x <= 1000; x += 20) { const yy = 126 + (epi ? sag(x) : 0); x ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.stroke();
     if (epi) { c.strokeStyle = '#5a4a3a'; c.lineWidth = 4; c.beginPath(); c.moveTo(470, 40); c.lineTo(500, 80); c.lineTo(486, 120); c.stroke();
-      c.save(); c.beginPath(); c.moveTo(0, 122); for (let x = 0; x <= 1000; x += 20) c.lineTo(x, 124 + sag(x)); c.lineTo(1000, 122); c.closePath(); c.fillStyle = '#8a0f18'; c.fill(); c.restore();
-      vessel(G, {y: 118, r: () => 7, wall: '#c8404a', wt: 3, x1: 40, x2: 480}); G.flow(16, 3, u => [490 + Math.sin(u * 30) * 120 * g, 124 + u * sag(500)], .5, (px, py, i) => G.rbc(px, py, 7, i));
-      lbl(G, 500, 80, 'Skull fracture at the temple', 700, 70); lbl(G, 300, 118, 'Middle meningeal artery torn', 220, 200); lbl(G, 500, 126 + sag(500) * .6, 'Arterial blood peels the dura off the bone: a fast-growing lens', 720, 330, g); lbl(G, 500, 230 + sag(500), 'Brain pushed inward', 300, 480, g); title(G, 'Epidural hematoma');
+      c.save(); c.beginPath(); c.moveTo(0, 122); for (let x = 0; x <= 1000; x += 20) c.lineTo(x, 124 + sag(x)); c.lineTo(1000, 122); c.closePath(); c.fillStyle = vn ? '#5e0f1c' : '#8a0f18'; c.fill(); c.restore();
+      vessel(G, {y: 118, r: () => vn ? 14 : 7, wall: vn ? '#4a58c8' : '#c8404a', wt: 3, x1: 40, x2: 480}); G.flow(16, 3, u => [490 + Math.sin(u * 30) * 120 * g, 124 + u * sag(500)], .5, (px, py, i) => G.rbc(px, py, 7, i));
+      lbl(G, 500, 80, vn ? p.at || 'Skull fracture' : 'Skull fracture at the temple', 700, 70); lbl(G, 300, 118, vn ? p.src || 'Torn venous sinus' : 'Middle meningeal artery torn', 220, 200); lbl(G, 500, 126 + sag(500) * .6, vn ? 'Slow venous blood peels the dura off the bone: a lens that grows over hours' : 'Arterial blood peels the dura off the bone: a fast-growing lens', 720, 330, g); lbl(G, 500, 230 + sag(500), 'Brain pushed inward', 300, 480, g); title(G, 'Epidural hematoma');
     } else { const tear = k;
       c.save(); c.beginPath(); c.moveTo(0, 130); for (let x = 0; x <= 1000; x += 20) c.lineTo(x, 206 + sag(x) + 8 * Math.sin(x / 38)); c.lineTo(1000, 130); c.closePath(); c.fillStyle = G.mix('#20303c', p.chronic ? '#5a3418' : '#7a0f18', clamp(g * 1.4)); c.fill(); c.restore();
       c.strokeStyle = '#4a58c8'; c.lineWidth = 12; c.beginPath(); c.moveTo(500, 214 + sag(500)); c.lineTo(500 + 8 * Math.sin(G.t * 6) * (1 - tear), 130 + 60 * tear + sag(500) * .5); c.stroke(); c.beginPath(); c.moveTo(500, 128); c.lineTo(500, 150); c.stroke();
@@ -167,6 +167,7 @@
     c.save(); c.fillStyle = '#6a5348'; c.beginPath(); c.ellipse(cx, cy, 252, 286, 0, 0, TAU); c.fill(); c.fillStyle = '#f2ecd8'; c.beginPath(); c.ellipse(cx, cy, 240, 274, 0, 0, TAU); c.fill();
     if (p.tx === 'dhc' && sx) { c.fillStyle = '#6a5348'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 300, sx > 0 ? -1.05 : Math.PI - .55, sx > 0 ? .55 : Math.PI + 1.05); c.closePath(); c.fill(); }
     c.fillStyle = '#10161c'; c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.fill();
+    if (p.gap && sx) { c.fillStyle = '#10161c'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 300, sx > 0 ? -.8 : Math.PI - .6, sx > 0 ? .6 : Math.PI + .8); c.closePath(); c.fill(); }
     // brain
     const bulge = p.tx === 'dhc' ? 26 * txk : 0;
     c.beginPath(); c.ellipse(cx + sx * bulge * .5, cy, (212 + swell * 8 - atr * 12) + bulge * .5, 246 + swell * 8 - atr * 12, 0, 0, TAU); c.save(); c.clip();
@@ -178,8 +179,9 @@
       c.fillStyle = '#0c1014'; c.fillRect(0, cy - 40, 1000, 400); c.fillStyle = '#d8a8b4'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 96, cy + 100, 104, 112, 0, 0, TAU); c.fill(); }
       c.strokeStyle = '#b07a8a'; c.lineWidth = 2; for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 96, cy + 100, 20 + i * 10, 24 + i * 10, 0, s > 0 ? -1 : 2.1, s > 0 ? 1 : 4.1); c.stroke(); }
       c.fillStyle = '#e2c0c8'; c.beginPath(); c.ellipse(cx, cy - 18, p.pf === 'med' ? 44 : 70, p.pf === 'med' ? 40 : 56, 0, 0, TAU); c.fill(); }
+    if (p.swl && sx && !pf) { c.save(); c.globalAlpha = .5 * grow; c.fillStyle = '#9a8690'; c.fillRect(sx > 0 ? cx + dx : 0, 0, sx > 0 ? 600 : cx + dx, 600); c.restore(); }   // one swollen hemisphere
     // sulci
-    c.strokeStyle = G.rgba('#10161c', (1 - swell) * .9); c.lineWidth = 4 + atr * 9; if (!pf) for (let i = 0; i < 22; i++) { const a = i / 22 * TAU + .14, r1 = 1, r2 = .86 - .04 * hash(i) - atr * .06 * (p.front && Math.sin(a) > 0 ? .2 : 1); c.beginPath(); c.moveTo(cx + Math.cos(a) * 212 * r1, cy + Math.sin(a) * 246 * r1); c.lineTo(cx + Math.cos(a + .05) * 212 * r2, cy + Math.sin(a + .05) * 246 * r2); c.stroke(); }
+    c.strokeStyle = G.rgba('#10161c', (1 - swell) * .9); c.lineWidth = 4 + atr * 9; if (!pf) for (let i = 0; i < 22; i++) { const a = i / 22 * TAU + .14; if (p.swl && Math.cos(a) * sx > .1) continue; const r1 = 1, r2 = .86 - .04 * hash(i) - atr * .06 * (p.front && Math.sin(a) > 0 ? .2 : 1); c.beginPath(); c.moveTo(cx + Math.cos(a) * 212 * r1, cy + Math.sin(a) * 246 * r1); c.lineTo(cx + Math.cos(a + .05) * 212 * r2, cy + Math.sin(a + .05) * 246 * r2); c.stroke(); }
     // midline
     if (!pf) { c.strokeStyle = '#f2ecd8'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy - 250); c.quadraticCurveTo(cx + dx * 1.3, cy - 120, cx + dx, cy - 40); c.moveTo(cx, cy + 250); c.quadraticCurveTo(cx + dx * 1.1, cy + 150, cx + dx, cy + 90); c.stroke(); }
     // ventricles
@@ -197,9 +199,14 @@
       L(x, ly, tt[2], tt[3], '#e0a040', 4, .55 * (1 - txk * .8)); L(x - s * tt[2] * .15, ly, tt[2] * (.35 + .6 * g * (1 - txk * .7)), tt[3] * (.35 + .6 * g * (1 - txk * .7)), '#8a1c60', 5, .9); } }
     if (les === 'infarct' && pf) { const q = p.pf || 'pons'; if (q === 'cbl') L(cx + (sx || 1) * 100, cy + 110, 60 + 20 * g, 70 + 20 * g, '#8a1c60', 5, .9); else if (q === 'med') L(cx + (sx || 1) * 20, cy - 12, 16, 20, '#8a1c60', 5, .95); else L(cx + (sx || 0) * 22, cy - 18, sx ? 26 : 50, 30 + 14 * g, '#8a1c60', 5, .95); }
     if (les === 'watershed') for (const s of sx ? [sx] : [-1, 1]) { L(cx + s * 86, cy - 150, 18, 60 * g + 14, '#8a1c60', 4, .9); L(cx + s * 110, cy + 120, 18, 60 * g + 14, '#8a1c60', 6, .9); L(cx + s * 96, cy - 20, 10, 100 * g, '#e0a040', 8, .5); }
-    if (les === 'ich') { const r = (p.vol || 30), rr = 16 + Math.sqrt(r) * 9 * (.55 + .45 * grow); const [ox, oy] = pf ? (p.pf === 'pons' ? [0, -18] : [100, 110]) : [tt[0], tt[1]]; const x = cx + (pf && p.pf === 'pons' ? 0 : (sx || 1) * ox), yy = cy + oy;
+    if (les === 'ich') { const r = (p.vol || 30), rr = 16 + Math.sqrt(r) * 9 * (.55 + .45 * grow); const mid = pf && /pons|med|verm/.test(p.pf || ''), [ox, oy] = pf ? (p.pf === 'pons' || p.pf === 'med' ? [0, -18] : p.pf === 'verm' ? [0, 104] : [100, 110]) : [tt[0], tt[1]]; const x = cx + (mid ? 0 : (sx || 1) * ox), yy = cy + oy;
       L(x, yy, rr + 22 * g, rr + 22 * g, '#4a6a8a', 6, .5 * g); L(x, yy, rr, rr * 1.1, '#f4f0ec', 4, .97); if (p.spot) G.dot(x + 8, yy - 6, 5, '#ffffff', 10, G.pulse(1)); }
-    if (les === 'sah') { c.save(); c.fillStyle = G.rgba('#f4f0ec', .92 * g); const star = [[0, -30, 26, 60], [0, 60, 60, 26], [-80, 20, 70, 14], [80, 20, 70, 14], [-140, -30, 14, 70], [140, -30, 14, 70], [0, -150, 8, 90]]; for (const s of star) { c.beginPath(); c.ellipse(cx + s[0], cy + 40 + s[1], s[2], s[3], 0, 0, TAU); c.fill(); } c.restore();
+    if (p.pmb) { L(cx, cy - 84, 34, 13, '#f4f0ec', 4, .95 * g); L(cx, cy - 100, 16, 12, '#f4f0ec', 6, .9 * g); }   // blood only in front of the brainstem
+    if (les === 'sah' && p.sahm) { c.save(); c.strokeStyle = G.rgba('#f4f0ec', .95 * g); c.lineCap = 'round';
+      if (p.sahm === 'ihf') { c.lineWidth = 15; c.beginPath(); c.moveTo(cx + 2, cy - 244); c.quadraticCurveTo(cx - 5, cy - 180, cx + 3, cy - 118); c.stroke(); c.lineWidth = 5; for (const s of [-1, 1]) for (const y of [-214, -178]) { c.beginPath(); c.moveTo(cx, cy + y); c.quadraticCurveTo(cx + s * 22, cy + y + 6, cx + s * 40, cy + y - 6); c.stroke(); } }
+      else { c.lineWidth = 7; for (const [a, l] of [[-.32, 64], [-.12, 50]]) { const ux = Math.cos(a) * (sx || 1), uy = Math.sin(a); c.beginPath(); c.moveTo(cx + ux * 208, cy + uy * 240); c.quadraticCurveTo(cx + ux * (208 - l * .5), cy + uy * 240 - 10, cx + ux * (208 - l), cy + uy * 240 + 4); c.stroke(); } }
+      c.restore(); }
+    else if (les === 'sah') { c.save(); c.fillStyle = G.rgba('#f4f0ec', .92 * g); const star = [[0, -30, 26, 60], [0, 60, 60, 26], [-80, 20, 70, 14], [80, 20, 70, 14], [-140, -30, 14, 70], [140, -30, 14, 70], [0, -150, 8, 90]]; for (const s of star) { c.beginPath(); c.ellipse(cx + s[0], cy + 40 + s[1], s[2], s[3], 0, 0, TAU); c.fill(); } c.restore();
       if (p.site) G.dot(cx + (sx * 46), cy + 30, 9, '#ff5a5a', 12, G.pulse(1.1)); }
     if (les === 'tumor') { const r = 50 + 26 * g * (1 - txk); c.save(); c.fillStyle = G.rgba('#5a7a9a', .55); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 1; c.beginPath(); c.ellipse(lx + Math.cos(a) * r * .9, ly + Math.sin(a) * r * .9, 46 * g * (1 - (p.noedema ? 1 : 0)), 26, a, 0, TAU); c.fill(); } c.restore();
       if (txk < .95) { L(lx, ly, r, r * 1.05, p.men ? '#f0f0f0' : '#f4f0ec', 7, 1 - txk); if (!p.men && !p.solid) L(lx, ly, r * .6, r * .62, '#3a3038', 9, 1 - txk); } else L(lx, ly, r * .7, r * .7, '#0c1218', 7, .9);
@@ -214,12 +221,18 @@
     if (les === 'pit') { L(cx, cy + 10, 34 + 10 * g * (1 - txk), 30 + 10 * g * (1 - txk), '#e8d0f0', 4, 1 - txk * .8); }
     c.restore();
     // outside the brain: extra-axial blood and pus
-    if (les === 'edh' || les === 'sdh') { c.save(); c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.clip(); const col = les === 'edh' ? '#f4f0ec' : p.chronic ? '#8a8f96' : '#e6e2dc', th = (les === 'edh' ? 74 : 44) * grow;
-      if (th > 1) { c.fillStyle = col; c.beginPath(); if (les === 'edh') c.ellipse(cx + sx * (222 - th * .35), cy - 30, th, 120, 0, 0, TAU); else { c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.ellipse(cx - sx * th, cy, 222, 262, 0, 0, TAU); } c.fill(les === 'edh' ? 'nonzero' : 'evenodd'); }
+    if (les === 'edh' || les === 'sdh') { c.save(); c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.clip(); const col = les === 'edh' ? '#f4f0ec' : p.chronic ? '#8a8f96' : '#e6e2dc', th = (les === 'edh' ? 74 : 44) * grow * (p.th || 1), ea = p.ang == null ? null : p.ang * Math.PI / 180;
+      if (les === 'sdh' && p.falx) { c.fillStyle = G.rgba(col, g); for (const [y0, y1, w] of [[-246, -60, 9], [92, 248, 16]]) { c.beginPath(); c.moveTo(cx + dx, cy + y0); c.quadraticCurveTo(cx + dx + (sx || 1) * w * 2, cy + (y0 + y1) / 2, cx + dx, cy + y1); c.closePath(); c.fill(); } }
+      else if (les === 'sdh' && p.tent) { for (let i = 0; i < 7; i++) { c.fillStyle = G.rgba(col, g * (.5 - i * .06)); c.beginPath(); c.ellipse(cx + (sx || 1) * (64 + i * 9), cy + 172 - i * 9, 74 + i * 5, 15 + i * 5, -(sx || 1) * .5, 0, TAU); c.fill(); } }
+      else if (les === 'edh' && ea != null) { const ux = Math.cos(ea) * (sx || 1), uy = Math.sin(ea), R = 1 / Math.hypot(ux / 222, uy / 256); if (th > 1) { c.fillStyle = col; c.beginPath(); c.ellipse(cx + ux * (R - th * .35), cy + uy * (R - th * .35), th, 112, Math.atan2(uy, ux), 0, TAU); c.fill(); } }
+      else if (les === 'sdh' && (p.side === 'B' || p.aoc)) { for (const s of p.side === 'B' ? [-1, 1] : [sx || 1]) { const path = () => { c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.ellipse(cx - s * th, cy, 222, 262, 0, 0, TAU); }; if (th <= 1) continue; c.fillStyle = col; path(); c.fill('evenodd');
+        if (p.aoc) { c.save(); path(); c.clip('evenodd'); const y = cy + 40, gr = c.createLinearGradient(0, y - 14, 0, y + 14); gr.addColorStop(0, 'rgba(240,236,230,0)'); gr.addColorStop(1, 'rgba(244,240,236,.97)'); c.fillStyle = gr; c.fillRect(0, y - 14, 1000, 400); c.restore(); } } }
+      else if (th > 1) { c.fillStyle = col; c.beginPath(); if (les === 'edh') c.ellipse(cx + sx * (222 - th * .35), cy - 30, th, 120, 0, 0, TAU); else { c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.ellipse(cx - sx * th, cy, 222, 262, 0, 0, TAU); } c.fill(les === 'edh' ? 'nonzero' : 'evenodd'); }
       c.restore(); if (les === 'sdh' && sx) { c.save(); c.beginPath(); c.rect(sx > 0 ? 0 : cx, 0, 500, 600); c.clip(); c.fillStyle = '#0c0e12'; c.restore(); } }
     if (les === 'men') { c.save(); c.strokeStyle = G.rgba('#ffe27a', .85 * g); c.lineWidth = 7; c.beginPath(); c.ellipse(cx, cy, 216, 250, 0, 0, TAU); c.stroke(); c.restore(); }
     if (p.tx === 'burr' && sx) { for (const yy of [-110, 60]) { c.fillStyle = '#0c0e12'; c.fillRect(cx + sx * 224 - 6, cy + yy, 30, 18); } c.strokeStyle = '#f0ece0'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + sx * 232, cy - 100); c.quadraticCurveTo(cx + sx * 205, cy - 20, cx + sx * 232, cy + 68); c.lineTo(cx + sx * 300, cy + 120); c.stroke(); }
     if (p.tx === 'evd') { c.strokeStyle = '#f4f1ea'; c.lineWidth = 5; c.beginPath(); c.moveTo(cx - 170, cy - 250); c.lineTo(cx - 30 + dx, cy - 70); c.stroke(); G.flow(6, 3, u => [cx - 30 + dx - 140 * u, cy - 70 - 180 * u], .3, (px, py) => G.dot(px, py, 4, '#bfe0ff')); }
+    if (p.gap && sx) { c.fillStyle = '#6a5348'; c.beginPath(); c.ellipse(cx + sx * 262, cy - 10, 30 + 52 * grow, 176, 0, 0, TAU); c.fill(); c.fillStyle = '#040506'; c.beginPath(); c.ellipse(cx + sx * 285, cy - 10, 26 + 52 * grow, 178, 0, 0, TAU); c.fill(); }   // scalp sunk into the bone gap
     // arrows and labels
     if (sh > 8 && !pf) { G.arrow(cx + sx * 40, cy - 30, cx + sx * 40 - sx * (20 + sh), cy - 30, '#ffe066', 4); lbl(G, cx + dx, cy - 150, 'Midline pushed ' + Math.round(sh / 4.6) + ' mm', cx - sx * 190, 60, clamp(sh / 20)); }
     G.text(300, 575, 'R', {fs: 18, col: '#8fa0b0'}); G.text(700, 575, 'L', {fs: 18, col: '#8fa0b0'});
@@ -974,6 +987,23 @@
         {les: 'none', cap: 'Early CT is normal. Days later: damage in the globus pallidus on both sides', capAt: [0, -40]}, {signs: ['Headache and nausea, then confusion', 'Unsteady, slow to answer', 'Fast pulse; the skin is usually not cherry red', 'Several people from one home']}, 'Up to 4 in 10 with a serious poisoning develop memory, mood or movement problems 2 to 40 days later, after seeming to recover.', {series: [{n: 'COHb on room air', col: '#ff5a5a', f: u => 32 * Math.pow(.5, u * 360 / 300), lo: 0, hi: 35, unit: '%'}, {n: 'On 100% oxygen', col: '#ffb040', f: u => 32 * Math.pow(.5, u * 360 / 75), lo: 0, hi: 35, unit: '%'}, {n: 'Hyperbaric', col: '#5fe08a', f: u => 32 * Math.pow(.5, u * 360 / 22), lo: 0, hi: 35, unit: '%'}], xlab: 'Hours 0 to 6'}, null, 'The first scan is normal. The deep gray matter (globus pallidus) and white matter show the injury days to weeks later.']})[ty];
   }
 
+  // cases7.js (midline shift, bleeds by part of the brain): the plan for the same kind of case, with what is different here put in
+  Object.assign(TX, (window.CASES7 || {}).TX || {});
+  function own7(o, S) {
+    const c = S.x7 && window.CASES7 && window.CASES7.X[S.x7], w = c && c.wk; if (!w || !o.cause) return o;
+    const PLACE = {edhfr: ['Fracture of the frontal bone', 'Small meningeal branch and bone veins torn'], edhoc: ['Fracture at the back of the head', 'Transverse sinus torn'], edhvx: ['The sagittal suture splits', 'Superior sagittal sinus torn'], edhpf: ['Fracture of the occipital bone', 'Transverse or sigmoid sinus torn']}[S.x7];
+    if (Array.isArray(w.canim)) Object.assign(o.cause, {anim: w.canim[0], p: w.canim[1], lv: 'Cause'}); else if (w.canim && PLACE) o.cause.p = {mode: 'edhv', at: PLACE[0], src: PLACE[1]};
+    if (w.cp) o.cause.p = w.cp; if (w.ct) o.cause.t = w.ct; if (w.cd) o.cause.d = w.cd;
+    if (w.where) o.cause.d = o.cause.d.replace('circle of Willis', w.where).replace('left internal carotid beside the optic nerve', w.where);
+    if (w.cell) Object.assign(o.cell || (o.cell = {}), w.cell);
+    if (o.organ) { if (w.p) { const q = Object.assign({}, o.organ.p, w.p); if (w.p.capAt === undefined && w.p.cap && q.ang != null) { const a = q.ang * Math.PI / 180, s = q.side === 'R' ? -1 : 1; q.capAt = [Math.cos(a) * s * 190, Math.sin(a) * 215]; } if (/deep|lobar/.test(q.terr || '') && w.p.terr) q.terr = w.p.terr; o.organ.p = S._wslice = q; } if (w.od) o.organ.d = w.od; }
+    if (o.exam) { if (w.signs) { o.exam.p.signs = w.signs; o.own = 1; } if (w.ep) Object.assign(o.exam.p, w.ep); if (w.exam) o.exam.d = w.exam; }
+    if (w.watch) o.watch = {anim: 'b_check', p: {icon: '👀', title: 'What to watch', items: ((S.ai && S.ai.teaching) || []).slice(0, 4)}, d: w.watch};
+    if (c.noan || c.sink || c.w === 'falx' || c.w === 'tent' || S.x7 === 'mls3') o.icpAt = c.sink ? 1 : null;
+    if (c.isch) o.icpAt = 3;
+    return o;
+  }
+
   // ---------------------------------------------------------------- build the steps for the open case
   const SKIP = new Set(['hypo', 'cplasty']);
   let cache = {id: null, n: -1, v: null};
@@ -982,7 +1012,7 @@
     const btns = [...document.querySelectorAll('#ivs .iv')];
     if (cache.id === id && cache.n === btns.length && cache.v) return cache.v;
     const r = (window.BPAT || {})[id], V = safe(() => window.BVITALS.vitalsNow(), null) || {}, ai = S.ai || {}, T = S.title || 'This case';
-    const o = plan(S); if (!o.cause) return null;
+    const o = own7(plan(S), S); if (!o.cause) return null;
     const finds = (ai.findings || []).slice(0, 6), teach = (ai.teaching || []).slice(0, 5), gcs = safe(() => gcsNow(), null), nih = S.kind === 'ischemic' ? safe(() => nihN(), null) : null;
     const who = r ? safe(() => window.BVITALS.who(r), '') : '', steps = [];
     const vit = V.sbp ? 'BP ' + V.sbp + '/' + V.dbp + ', pulse ' + V.hr + ', breathing ' + V.rr + ', oxygen ' + V.sp + '%, temperature ' + V.tc + ' °C, glucose ' + V.glu + ' mg/dL' : '';
@@ -993,7 +1023,7 @@
     if (o.cell) steps.push(Object.assign({lv: 'Cell'}, o.cell, {role: 'cell'}));
     if (o.organ) steps.push({t: o.organ.t, lv: 'Brain', role: 'organ', anim: 'b_slice', p: o.organ.p, d: o.organ.d + ' <i>The slice is seen from the feet, like a CT: the patient\'s left is on your right.</i>', sync: B, three: tv});
     if (o.icpAt != null) steps.push({t: 'Pressure inside the skull', lv: 'Pressure', role: 'press', anim: 'b_icp', p: {at: o.icpAt}, d: 'The skull is a closed box holding brain, blood and CSF. A new mass is tolerated at first because CSF and venous blood are squeezed out. When that reserve is used up, a small extra volume gives a <b>large jump in pressure</b>. Perfusion pressure (MAP minus ICP) falls, and brain is pushed through the gaps in the dura: herniation.', li: ['Normal ICP 5 to 15 mmHg; treat above 22', 'Perfusion pressure goal 60 to 70 mmHg']});
-    if (o.exam) { const ep = Object.assign({gcs, nihss: nih}, o.exam.p); if (finds.length >= 3) ep.signs = finds;
+    if (o.exam) { const ep = Object.assign({gcs, nihss: nih}, o.exam.p); if (finds.length >= 3 && !o.own) ep.signs = finds;
       steps.push({t: o.exam.t || 'What you find', lv: 'Bedside', role: 'exam', anim: 'b_exam', p: ep, d: o.exam.d, li: gcs != null ? ['Right now in this case: GCS ' + gcs + (nih != null ? ', NIHSS ' + nih : '')] : null}); }
     // treatments, in the order of the Clinical tab
     let keys = btns.map(b => [b.dataset.i, b.textContent.trim()]).filter(([k]) => !SKIP.has(k) && TX[k]);

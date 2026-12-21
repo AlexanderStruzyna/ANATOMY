@@ -69,12 +69,16 @@ function teachA(ty,t){const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,s
  else if(ty==='ton'){A.ton=t;A.mass={k:'cbl',r:0.05+0.06*t,e:t}}
  else if(ty==='ext'){A.ext=t;A.ede=0.4*t;A.mass={k:'dhc'}}
  return A}
+/* cases7.js: blood that a coronal slice through the middle of the brain does not show over the side of the hemisphere */
+function noShell(c,S){return !!c&&!!(c.pf||c.w||c.mid||c.sink||c.isch||c.mm&&c.mm.bil)}
 function liveA(m,S,mv){m=m||(typeof ME!=='undefined'?ME:null);S=S||(hasSC()?SC:null);const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,side:1,mass:null,duret:0};if(!m||!S)return A;
  A.side=m.side||1;A.sub=m.side?cl(m.shift*0.745):0;A.unc=cl(m.uncal);A.cen=cl(m.central);A.upw=cl(m.upward);A.ton=cl(m.tonsil);A.ede=cl(m.effac);A.hyd=cl(m.hydro||0);A.duret=cl((m.duret||0)/0.6);
  A.ext=m.dhcSide?cl(m.bulge):0;if(m.dhcSide)A.side=m.dhcSide;
  if(!mv)try{mv=massNow()}catch(e){}
  if(S.kind==='ich'&&typeof ICHSITE!=='undefined'&&ICHSITE[S.site]){const s=ICHSITE[S.site];const V=mv?mv.V:30,E=mv?mv.E:0;const r=cl(0.05+0.0022*V,0.045,0.2);
-  if(s[4]===0&&S.site!=='pons')A.mass={k:'cbl',r,e:cl(E/(V+1))};else A.mass={k:'ich',x:Math.abs(s[0])/7.6,y:cl(s[1]/8+0.06,-0.2,0.6),z:-(s[2]||0)/8.5,r,e:cl(E/(V+1)),pons:S.site==='pons'}}
+  const stem=/pons|midb|medul/.test(S.site);
+  if(S.site==='ivh')A.mass=null;else if(s[4]===0&&!stem)A.mass={k:'cbl',r,e:cl(E/(V+1))};else A.mass={k:'ich',x:Math.abs(s[0])/7.6,y:cl(s[1]/8+0.06,-0.2,0.6),z:-(s[2]||0)/8.5,r,e:cl(E/(V+1)),pons:stem}}
+ else if(S.x7&&window.CASES7&&noShell(window.CASES7.X[S.x7],S)){const c=window.CASES7.X[S.x7];A.mass=c.pf&&c.mm?{k:'cbl',r:cl(0.05+0.0022*(mv?mv.V:20)*2,0.045,0.2),e:0}:null}
  else if(S.kind==='hern'){const ty=S.type||'sdh';if(ty==='diffuse')A.mass={k:'diffuse'};else A.mass={k:ty==='edh'?'edh':'sdh',T:cl((mv?mv.V:40)/90,0.03,1)*0.17}}
  else if(m.edh)A.mass={k:'edh',T:cl(m.edh*0.09,0.03,0.18)};
  else if(m.T)A.mass={k:'sdh',T:cl(m.T*0.12,0.02,0.18)};
