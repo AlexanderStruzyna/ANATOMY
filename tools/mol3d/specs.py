@@ -127,3 +127,39 @@ SPECS.update({
     'insr': {'source': 'RCSB PDB 6PXV (human insulin receptor with four insulins)', 'membrane': False, 'parts': [
         {'pdb': '6PXV', 'name': 'IR', 'soluble': True, 'up': [[('A', 820, 900), ('C', 820, 900)], [('D', 1, 30), ('E', 1, 30), ('F', 1, 30), ('G', 1, 30)]], 'chains': {'A': ['Insulin receptor', 0x4f9be0], 'C': ['Second half', 0x47b3a2], 'D': ['Insulin', 0xffd166], 'E': ['Insulin ', 0xffd166], 'F': ['Insulin  ', 0xffc04a], 'G': ['Insulin   ', 0xffc04a]}, 'tris': 200000}]},
 })
+
+# ---------------------------------------------------------------------------------------------- batch 3
+def sol(pdb, src, chains, lig, tris=110000, **kw):
+    return {'source': src, 'membrane': False, 'parts': [{'pdb': pdb, 'name': 'P', 'soluble': True, 'chains': chains, 'ligands': lig, 'autokey': 'lig', 'tris': tris, **kw}]}
+def mem(pdb, src, chains, lig, tris=130000, **kw):
+    return {'source': src, 'parts': [{'pdb': pdb, 'name': 'P', 'chains': chains, 'ligands': lig, 'autokey': 'lig', 'tris': tris, **kw}]}
+SPECS.update({
+    'p2y12': mem('4NTJ', 'RCSB PDB 4NTJ (human P2Y12 receptor with the antagonist AZD1283)', {'A': ['P2Y12 receptor', 0xd0705a]}, {'lig': ('AZJ', 'A')}, excl=[('A', 1000, 1200)], outside=[('A', 16), ('A', 17), ('A', 18), ('A', 19)]),
+    'm3r': mem('4U15', 'RCSB PDB 4U15 (rat M3 muscarinic receptor with tiotropium)', {'A': ['M3 receptor', 0x47b3a2]}, {'lig': ('0HK', 'A')}, excl=[('A', 1000, 1200)], outside=[('A', 63), ('A', 64), ('A', 65), ('A', 66)]),
+    'd2r': mem('6CM4', 'RCSB PDB 6CM4 (human dopamine D2 receptor with risperidone)', {'A': ['D2 receptor', 0x8a7be0]}, {'lig': ('8NU', 'A')}, excl=[('A', 1000, 1200)], outside=[('A', 35), ('A', 36), ('A', 37), ('A', 38)]),
+    'h2r': mem('7UL3', 'RCSB PDB 7UL3 (human histamine H2 receptor with famotidine)', {'A': ['H2 receptor', 0xe0925a]}, {'lig': ('FO9', 'A')}, outside=[('A', 16), ('A', 17), ('A', 18), ('A', 19)]),
+    'sert': mem('5I6X', 'RCSB PDB 5I6X (human serotonin transporter with paroxetine)', {'A': ['Serotonin transporter', 0x4fb0c0]}, {'lig': ('8PR', 'A')}, outside=[('A', 210), ('A', 215), ('A', 220)], tris=150000),
+    'glut4': mem('7WSM', 'RCSB PDB 7WSM (human GLUT4 with cytochalasin B)', {'A': ['GLUT4', 0x5fd08a]}, {'lig': ('5RH', 'A')}, outside=[('A', 50), ('A', 55), ('A', 60)], tris=150000),
+    'cftr': mem('6O2P', 'RCSB PDB 6O2P (human CFTR with ivacaftor and ATP)', {'A': ['CFTR', 0x4f9be0]}, {'lig': ('VX7', 'A'), 'atp': ('ATP', 'A', 1503), 'atp2': ('ATP', 'A', 1504)}, inside=[('A', 450), ('A', 500), ('A', 1300)], tris=200000,
+                domains=[('Membrane domain 1', 'A', 1, 390, 0x4f9be0), ('ATP-binding domain 1', 'A', 391, 650, 0xe88a5a), ('Membrane domain 2', 'A', 845, 1172, 0x47b3a2), ('ATP-binding domain 2', 'A', 1173, 1451, 0xd8a45a)], keyres={'Phe508': ('A', 508)}),
+    'ht3': mem('6W1M', 'RCSB PDB 6W1M (mouse 5-HT3A receptor with ondansetron)', {'A': ['5-HT3 subunit', 0x4f9be0], 'B': ['5-HT3 subunit ', 0x47b3a2], 'C': ['5-HT3 subunit  ', 0x8a7be0], 'D': ['5-HT3 subunit   ', 0xd8a45a], 'E': ['5-HT3 subunit    ', 0xd07ab8]},
+               {'lig': ('S87', 'A'), 'lig2': ('S87', 'C')}, axis='sym', outside=[('A', 100), ('B', 100), ('C', 100)], tris=200000),
+    'vkor': mem('6WV3', 'RCSB PDB 6WV3 (human vitamin K epoxide reductase with warfarin)', {'A': ['VKOR', 0x5fd08a]}, {'lig': ('SWF', 'A')}, excl=[('A', 1, 144), ('A', 298, 400)], seqoff={'A': -142}, outside=[('A', 45), ('A', 50), ('A', 55)],
+                keyres={'Cys132': ('A', 132), 'Cys135': ('A', 135)}),
+    'myosin': sol('5N69', 'RCSB PDB 5N69 (cardiac myosin motor domain with omecamtiv mecarbil)', {'A': ['Cardiac myosin head', 0xd0606a], 'G': ['Light chain', 0xd8c45a]}, {'lig': ('2OW', 'A'), 'adp': ('ADP', 'A')}, tris=170000),
+    'pde5': sol('1UDT', 'RCSB PDB 1UDT (human phosphodiesterase 5 with sildenafil)', {'A': ['PDE5 (catalytic domain)', 0x5b9be8]}, {'lig': ('VIA', 'A')}, ions={'zn': ('ZN', 'A')}),
+    'at3': sol('1E03', 'RCSB PDB 1E03 (human antithrombin with the heparin pentasaccharide)', {'I': ['Antithrombin', 0x8a7be0]}, {'lig': ('*', 'E')}, domains=[('Reactive loop (the bait)', 'I', 378, 396, 0xffd166)]),
+    'gp2b3a': sol('2VDM', 'RCSB PDB 2VDM (integrin αIIbβ3 headpiece with tirofiban)', {'A': ['αIIb', 0x4f9be0], 'B': ['β3', 0xe0705a]}, {'lig': ('AGG', 'B')}, tris=170000),
+    'renin': sol('2V0Z', 'RCSB PDB 2V0Z (human renin with aliskiren)', {'C': ['Renin', 0xe0925a]}, {'lig': ('C41', 'C')}, keyres={'Asp32': ('C', 32), 'Asp215': ('C', 215)}),
+    'mr': sol('3VHU', 'RCSB PDB 3VHU (human mineralocorticoid receptor ligand-binding domain with spironolactone)', {'A': ['Mineralocorticoid receptor', 0x47b3a2]}, {'lig': ('SNL', 'A')}, tris=100000),
+    'ca2': sol('3HS4', 'RCSB PDB 3HS4 (human carbonic anhydrase II with acetazolamide)', {'A': ['Carbonic anhydrase II', 0x5fa8e8]}, {'lig': ('AZM', 'A', 701)}, ions={'zn': ('ZN', 'A')}, keyres={'His94': ('A', 94), 'His96': ('A', 96), 'His119': ('A', 119)}),
+    'gr': sol('1M2Z', 'RCSB PDB 1M2Z (human glucocorticoid receptor ligand-binding domain with dexamethasone)', {'A': ['Glucocorticoid receptor', 0xd8a45a], 'B': ['Coactivator peptide', 0x8a7be0]}, {'lig': ('DEX', 'A')}, tris=100000),
+    'dpp4': sol('1X70', 'RCSB PDB 1X70 (human DPP-4 with sitagliptin)', {'A': ['DPP-4', 0x4fb0c0]}, {'lig': ('715', 'A')}, tris=160000, keyres={'Ser630': ('A', 630)}),
+    'pparg': sol('2PRG', 'RCSB PDB 2PRG (human PPARγ ligand-binding domain with rosiglitazone)', {'A': ['PPARγ', 0x5fd08a]}, {'lig': ('BRL', 'A')}, tris=100000),
+    'pr': sol('1A28', 'RCSB PDB 1A28 (human progesterone receptor ligand-binding domain with progesterone)', {'A': ['Progesterone receptor', 0xd07ab8]}, {'lig': ('STR', 'A')}, tris=100000),
+    'ar': sol('2AM9', 'RCSB PDB 2AM9 (human androgen receptor ligand-binding domain with testosterone)', {'A': ['Androgen receptor', 0x5b9be8]}, {'lig': ('TES', 'A')}, tris=100000),
+    'arom': sol('3EQM', 'RCSB PDB 3EQM (human aromatase with androstenedione)', {'A': ['Aromatase', 0xc0705a]}, {'lig': ('ASD', 'A'), 'heme': ('HEM', 'A')}, tris=140000),
+    'fpps': sol('2F8C', 'RCSB PDB 2F8C (human farnesyl pyrophosphate synthase with zoledronate)', {'F': ['FPP synthase', 0x4f9be0]}, {'lig': ('ZOL', 'F')}, ions={'mg': ('MG', 'F')}),
+    'xo': sol('1N5X', 'RCSB PDB 1N5X (bovine xanthine oxidoreductase with febuxostat)', {'A': ['Xanthine oxidase', 0x8fd06a]}, {'lig': ('TEI', 'A'), 'fad': ('FAD', 'A')}, tris=200000),
+    'vdr': sol('1DB1', 'RCSB PDB 1DB1 (human vitamin D receptor ligand-binding domain with calcitriol)', {'A': ['Vitamin D receptor', 0xe0b04a]}, {'lig': ('VDX', 'A')}, tris=100000),
+})
