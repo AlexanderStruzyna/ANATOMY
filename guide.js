@@ -132,9 +132,14 @@
 #gdcard button{background:#1c2c38;color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:6px 11px;font:14px system-ui,sans-serif;cursor:pointer;min-height:34px}
 #gdcard button.go{border-color:#5fd08a}#gdcard button.nx{border-color:#ffd24a;background:#3a3010}#gdcard button:disabled{opacity:.4}
 #gdcard .x{padding:2px 9px;min-height:28px}
+#gdcard .nomore{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:14px;color:#c9d6df;cursor:pointer;padding:2px 2px 4px;user-select:none;-webkit-user-select:none}
+#gdcard .nomore input{width:20px;height:20px;margin:0;accent-color:#ffd24a;cursor:pointer;flex:none}
 .sdock button.gd{border-color:#ffd24a!important}.gdrow{margin:0 0 10px}.gdrow button{width:100%;min-height:38px;border-radius:9px;background:#2a2410;color:#ffe9a0;border:1px solid #ffd24a;font:600 14px system-ui,-apple-system,sans-serif;cursor:pointer}.gdrow button:hover{background:#3a3010}.sdock button.gd:hover{background:#3a3010!important}
 @media(max-width:600px){#gdcard{left:6px!important;right:6px;width:auto!important;top:auto!important;bottom:6px;max-height:55vh;max-height:55dvh;resize:none}#gdcard.top{top:6px!important;bottom:auto;max-height:40vh;max-height:40dvh}}`;
 
+  // Opens by itself each time the simulator loads, until "Don't show this again" is ticked.
+  const OFF = 'guide:off:' + here;
+  const isOff = () => { try { return !!localStorage.getItem(OFF); } catch (e) { return false; } };
   let card, ring, i = 0;
   function build() {
     if (card) return;
@@ -142,9 +147,11 @@
     ring = document.createElement('div'); ring.id = 'gdring'; document.body.appendChild(ring);
     card = document.createElement('div'); card.id = 'gdcard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Start here guide');
     card.innerHTML = `<div class="hd"><b>🧭 Start here</b><span class="n" style="font-size:13px;color:#c9b680"></span><button type="button" class="x" aria-label="Close guide">✕</button></div><div class="bd" aria-live="polite"></div>
-<div class="ft"><button type="button" class="bk">◀ Back</button><span class="dots"></span><button type="button" class="go" hidden>Show me</button><button type="button" class="nx">Next ▶</button></div>`;
+<div class="ft"><label class="nomore"><input type="checkbox"> Don't show this again when I open this simulator</label><button type="button" class="bk">◀ Back</button><span class="dots"></span><button type="button" class="go" hidden>Show me</button><button type="button" class="nx">Next ▶</button></div>`;
     document.body.appendChild(card);
     const q = s => card.querySelector(s);
+    const cb = q('.nomore input'); cb.checked = isOff();
+    cb.onchange = () => { try { cb.checked ? localStorage.setItem(OFF, '1') : localStorage.removeItem(OFF); } catch (e) {} };
     q('.x').onclick = close; q('.bk').onclick = () => show(i - 1); q('.nx').onclick = () => i < steps.length - 1 ? show(i + 1) : close();
     q('.go').onclick = () => { const s = steps[i]; try { s.go && s.go(); } catch (e) {} setTimeout(place, 350); };
     card.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') q('.nx').click(); else if (e.key === 'ArrowLeft') show(i - 1); });
@@ -183,7 +190,7 @@
     const e = target(); if (e && (e.getBoundingClientRect().bottom > innerHeight || e.getBoundingClientRect().top < 0)) e.scrollIntoView({block: 'center', behavior: 'smooth'});
     setTimeout(place, 30); setTimeout(place, 450);
   }
-  function open() { build(); card.classList.add('on'); show(0); card.querySelector('.nx').focus({preventScroll: true}); try { localStorage.setItem('guide:seen:' + here, '1'); } catch (e) {} }
+  function open() { build(); card.querySelector('.nomore input').checked = isOff(); card.classList.add('on'); show(0); card.querySelector('.nx').focus({preventScroll: true}); }
   function close() { card?.classList.remove('on'); if (ring) ring.style.display = 'none'; }
   window.SimGuide = {open, close};
 
@@ -199,8 +206,7 @@
   }
   const boot = () => {
     setInterval(addBtn, 1500); addBtn();
-    let seen = false; try { seen = !!localStorage.getItem('guide:seen:' + here); } catch (e) {}
-    if (!seen && !/[?&](case|cell|part|find|guide=0)/.test(location.search) && !/^#./.test(location.hash)) setTimeout(() => { if (!document.querySelector('#cvpan.on')) open(); }, 3500);
+    if (!isOff() && !/[?&](case|cell|part|find|guide=0)/.test(location.search) && !/^#./.test(location.hash)) setTimeout(() => { if (!document.querySelector('#cvpan.on')) open(); }, 3500);
     if (/[?&]guide=1/.test(location.search)) setTimeout(open, 1500);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
