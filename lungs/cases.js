@@ -1,6 +1,7 @@
-import {MORE} from './cases2.js?v=221';
-import {MORE3} from './cases3.js?v=221';
-import {MORE4} from './cases4.js?v=221';
+import {MORE} from './cases2.js?v=282';
+import {MORE3} from './cases3.js?v=282';
+import {MORE4} from './cases4.js?v=282';
+import {MORE5} from './cases5.js?v=282';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
@@ -512,7 +513,7 @@ export const CASES = [
   key:['situp', 'pain', 'hfnc'], harm:{abx:'Low-grade fever on day 1 is not pneumonia: antibiotics are not needed.', lasix:'No fluid overload.'},
   pearls:['Atelectasis is the commonest cause of low oxygen after surgery: pain, opioids, lying flat and a heavy abdomen close the bases.', 'Sit up, treat pain (regional blocks spare opioids), incentive spirometry, early mobilization; CPAP or HFNC if needed.', 'In ventilated obese patients, use PEEP (often 10 or more) and lung-protective volumes by predicted, not actual, body weight.']},
 ];
-CASES.push(...MORE, ...MORE3, ...MORE4);
+CASES.push(...MORE, ...MORE3, ...MORE4, ...MORE5);
 
 // actions that exist only for the Treat tab (they set ventilator values the right way)
 export const VENT_ACTIONS = {

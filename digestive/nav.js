@@ -461,6 +461,10 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   function vis(e) { return e.offsetParent !== null || getComputedStyle(e).position === 'fixed'; }
   function fit() {
     var boxes = document.querySelectorAll(BOX), i, j;
+    // a toolbar rule makes button rows wrap; a box that stacks its content top to bottom (bones Explore box) must not
+    // wrap, or its content jumps into a second column outside the box
+    var cols = document.querySelectorAll('#views,#cuts,#tools,#travel,#lvbar,#lens,#cutrow,#monrow,#qtx');
+    for (i = 0; i < cols.length; i++) { var cc = getComputedStyle(cols[i]); if (/flex/.test(cc.display) && /^column/.test(cc.flexDirection) && cc.flexWrap !== 'nowrap') cols[i].style.setProperty('flex-wrap', 'nowrap', 'important'); }
     for (i = 0; i < boxes.length; i++) {
       var B = boxes[i]; if (!vis(B)) continue;
       // buttons whose label is wider than the button: let the label wrap
@@ -491,4 +495,109 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   if (window.ResizeObserver) { var ro = new ResizeObserver(later); var watch = function () { var bx = document.querySelectorAll(BOX); for (var k = 0; k < bx.length; k++) if (!bx[k].__fitro) { bx[k].__fitro = 1; ro.observe(bx[k]); } }; setInterval(watch, 2000); setTimeout(watch, 500); }
   var go = function () { fit(); setTimeout(fit, 1500); setInterval(function () { if (!document.hidden) fit(); }, 2500); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+// Move any box (2026-12-21): Alex wants every box to be draggable anywhere, on a phone as well as a computer. Many boxes
+// already move by their title bar; some only on a computer, some only inside the 3D area, and some not at all. This one
+// pass covers every floating box: press on its title bar (the top strip, not a button) and drag. A box that already moves
+// itself keeps its own handling. The box is lifted out of whatever it sits in so it can go anywhere on the screen, and it
+// is kept from leaving the screen entirely so it can always be found and dragged back.
+(function () {
+  if (window.__moveAny) return; window.__moveAny = 1;
+  // never start a drag on these; buttons and links in a title bar do start one (a tap still presses them, a drag moves the box),
+  // because many title bars on a phone are all buttons with no free space to hold
+  var NOGO = 'input,textarea,option,canvas,video,audio,[contenteditable],[role=slider],.rsz,.grip,.x3rz,.__rz', SOFT = 'button,a,label,summary,select,[role=button],[role=tab]';
+  var moved = new Set(), cur = null, hov = 0;
+  function bg(cs) { return (cs.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)) || (cs.backgroundImage && cs.backgroundImage !== 'none') || (cs.boxShadow && cs.boxShadow !== 'none') || parseFloat(cs.borderTopWidth) > 0; }
+  function boxOf(t) {
+    for (var e = t, n = 0; e && e !== document.body && e.nodeType === 1 && n < 30; e = e.parentElement, n++) {
+      if (e.tagName === 'ASIDE' || e.id === 'pgrip') return null;
+      var cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+      var r = e.getBoundingClientRect();
+      if (r.width < 120 || r.height < 46 || !bg(cs) || cs.pointerEvents === 'none') continue;
+      if (r.width > innerWidth * .9 && r.height > innerHeight * .85) return null;              // full-screen layers and the 3D view
+      if (r.width > innerWidth * .85 && r.height < innerHeight * .3 && cs.position === 'fixed' && (r.top < 4 || r.bottom > innerHeight - 4)) return null; // docked bars
+      if (e.closest('aside,#bctrav,header')) return null;
+      return e;
+    }
+    return null;
+  }
+  function inHead(B, e) {
+    var r = B.getBoundingClientRect(), y = e.clientY - r.top, f = B.firstElementChild, fh = 0;
+    if (f) { var fr = f.getBoundingClientRect(); if (fr.top - r.top < 12 && fr.height <= 70) fh = fr.bottom - r.top; }
+    return y >= 0 && y <= Math.max(34, fh);
+  }
+  function others(e, B) {   // a box with its own drag code has already taken this press
+    if (e.defaultPrevented) return true;
+    if (e.pointerType === 'touch') return false;   // a finger press is always captured by what it touched; move() below notices a box that moves itself
+    for (var x = e.target; x && x.nodeType === 1; x = x.parentElement) { try { if (x.hasPointerCapture && x.hasPointerCapture(e.pointerId)) return true; } catch (er) {} if (x === B) break; }
+    return false;
+  }
+  function freeAncestors(B) { for (var p = B.parentElement; p && p !== document.body; p = p.parentElement) { var cs = getComputedStyle(p); if (cs.transform !== 'none' || cs.filter !== 'none' || cs.perspective !== 'none' || /paint|layout|strict|content/.test(cs.contain)) return false; } return true; }
+  function S(B, k, v) { B.style.setProperty(k, v, 'important'); }
+  function place(B, L, T) {
+    var w = B.offsetWidth, h = B.offsetHeight;
+    L = Math.max(70 - w, Math.min(innerWidth - 70, L)); T = Math.max(0, Math.min(innerHeight - 34, T));
+    if (B.__mvFixed) { S(B, 'left', L + 'px'); S(B, 'top', T + 'px'); }
+    else { var pr = B.offsetParent ? B.offsetParent.getBoundingClientRect() : {left: 0, top: 0}; S(B, 'left', (L - pr.left) + 'px'); S(B, 'top', (T - pr.top) + 'px'); }
+  }
+  function lift(B) {   // pin the box where it is, as a free-floating box with a fixed size
+    var r = B.getBoundingClientRect(), cs = getComputedStyle(B);
+    B.__mvFixed = cs.position === 'fixed' || freeAncestors(B);
+    if (cs.position !== 'fixed' && B.__mvFixed) S(B, 'position', 'fixed');
+    S(B, 'right', 'auto'); S(B, 'bottom', 'auto'); S(B, 'margin', '0'); S(B, 'transform', 'none');
+    S(B, 'width', r.width + 'px'); if (/auto|scroll|hidden/.test(cs.overflowY) || B.scrollHeight > B.clientHeight + 2) S(B, 'height', r.height + 'px');
+    S(B, 'max-width', 'none'); S(B, 'max-height', 'none'); S(B, 'transition', 'none'); S(B, 'animation', 'none');
+    place(B, r.left, r.top);
+    var z = parseInt(cs.zIndex, 10); if (!(z >= 60)) S(B, 'z-index', '60');
+  }
+  addEventListener('pointerdown', function (e) {
+    if (e.button > 0 || cur) return;
+    var t = e.target; if (!t || t.nodeType !== 1 || t.closest(NOGO)) return;
+    var soft = !!t.closest(SOFT); if (soft && e.pointerType !== 'touch' && t.closest('select')) return;   // a mouse press opens a drop-down at once
+    var B = boxOf(t); if (!B || !inHead(B, e) || others(e, B)) return;
+    var r = B.getBoundingClientRect();
+    cur = {B: B, id: e.pointerId, x: e.clientX, y: e.clientY, l: r.left, t: r.top, go: false, need: soft ? 10 : 6};
+  });
+  function move(e) {
+    if (!cur || e.pointerId !== cur.id) return;
+    var dx = e.clientX - cur.x, dy = e.clientY - cur.y;
+    if (!cur.go) {
+      if (Math.abs(dx) + Math.abs(dy) < cur.need) return;
+      var r = cur.B.getBoundingClientRect(); if (Math.abs(r.left - cur.l) > 2 || Math.abs(r.top - cur.t) > 2) { cur = null; return; }  // someone else is moving it
+      cur.go = true; lift(cur.B); moved.add(cur.B); document.documentElement.classList.add('__mving');
+    }
+    place(cur.B, cur.l + dx, cur.t + dy); if (e.cancelable) e.preventDefault();
+  }
+  function end() { if (cur && cur.go) { cur.B.dataset.moved = '1'; setTimeout(function () { document.documentElement.classList.remove('__mving'); }, 0); } cur = null; }
+  addEventListener('pointermove', move, {passive: false}); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  // a finger drag on the title bar moves the box instead of scrolling the page or turning the 3D view
+  addEventListener('touchmove', function (e) { if (cur && e.cancelable) e.preventDefault(); }, {passive: false});
+  // no accidental click (closing or toggling) at the end of a drag
+  addEventListener('click', function (e) { if (document.documentElement.classList.contains('__mving')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  // the title bar shows a hand on a computer
+  addEventListener('mousemove', function (e) {
+    if (cur || e.buttons) return; var now = Date.now(); if (now - hov < 90) return; hov = now;
+    var t = e.target, B = t && t.nodeType === 1 && !t.closest(NOGO) && !t.closest(SOFT) ? boxOf(t) : null;
+    document.documentElement.classList.toggle('__mvhov', !!(B && inHead(B, e)));
+  }, {passive: true});
+  var st = document.createElement('style'); st.textContent = 'html.__mvhov,html.__mvhov *{cursor:grab!important}html.__mving,html.__mving *{cursor:grabbing!important;user-select:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+  // after the window changes size, a moved box is brought back into view
+  addEventListener('resize', function () { moved.forEach(function (B) { if (!B.isConnected) { moved.delete(B); return; } var r = B.getBoundingClientRect(); if (r.width) place(B, r.left, r.top); }); });
+  // a box that opens taller than the space below it slides up, and one taller than the screen scrolls inside itself
+  function keepIn() {
+    if (cur) return;
+    var L = document.querySelectorAll('body>div,body>section,body>aside~div,body>div>div,' + 'aside~*,[role=dialog],.pop,.float,.hbox,#cvpan,#cwpan,#m3pan,#ddxbox,#pvbox,#oppanel,#expanel');
+    for (var i = 0; i < L.length; i++) {
+      var B = L[i]; if (B.dataset.moved || B.closest('aside,header')) continue;
+      var cs = getComputedStyle(B); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var r = B.getBoundingClientRect(); if (r.width < 120 || r.height < 46 || !bg(cs)) continue;
+      if (r.width > innerWidth * .9 && r.height > innerHeight * .85) continue;
+      if (r.bottom > innerHeight + 2 && r.top > 4 && r.top < innerHeight * .7 && +cs.opacity > .2 && cs.pointerEvents !== 'none') { var T = Math.max(4, innerHeight - r.height - 4); B.style.setProperty('top', T + 'px', 'important'); B.style.setProperty('bottom', 'auto', 'important'); B.__kept = 1; }
+      if (r.height > innerHeight - 8 && r.top < innerHeight * .7) { B.style.setProperty('max-height', (innerHeight - 8) + 'px', 'important'); if (!/auto|scroll/.test(cs.overflowY)) B.style.setProperty('overflow-y', 'auto', 'important'); }
+    }
+  }
+  setInterval(function () { if (!document.hidden) keepIn(); }, 1200); addEventListener('resize', function () { setTimeout(keepIn, 200); });
+  window.__moveAny = {boxOf: boxOf, moved: moved, state: function () { return cur && {go: cur.go, id: cur.id}; }};
 })();

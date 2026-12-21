@@ -408,7 +408,10 @@ window.CASEINDEX = {
 ["flu-ards-ecmo","Influenza ARDS: still hypoxic after proning"],
 ["hf-effusions","Bilateral effusions from heart failure"],
 ["burn-airway","Major burn, hour 1: the airway is closing"],
-["burn-eschar","Day 1 of a major burn: pressures climbing, chest will not move"]],
+["burn-eschar","Day 1 of a major burn: pressures climbing, chest will not move"],
+["trach-disp","Day 4 tracheostomy: the tube has come out"],
+["trach-block","Blocked tracheostomy: thick secretions, rising pressures"],
+["trach-bleed","Bleeding tracheostomy: tracheo-innominate artery fistula"]],
 "renal": [
 ["prerenal","Prerenal AKI from vomiting and diarrhea"],
 ["atn","Ischemic ATN after septic shock"],
@@ -648,7 +651,9 @@ window.CASEINDEX = {
 ["b12_mma","Numb feet with a normal hemoglobin"],
 ["snakebite_dic","Swollen arm and an unclottable INR after a rattlesnake bite"],
 ["burn_day1","Hematocrit 56 and potassium 5.9 on the first night of a major burn"],
-["etoh_refeed","Magnesium 1.1 and phosphate 1.2 three days after the last drink"]],
+["etoh_refeed","Magnesium 1.1 and phosphate 1.2 three days after the last drink"],
+["clabsi_sa","Fever and rigors with a red line site on day 9"],
+["candidemia","Still febrile on broad antibiotics, on parenteral nutrition"]],
 "nervous-system": [
 ["c5rad","C5 radiculopathy (C4-5 disc)"],
 ["c6rad","C6 radiculopathy (C5-6 disc)"],
