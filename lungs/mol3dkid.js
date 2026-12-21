@@ -1,0 +1,228 @@
+// Kidney 🧬 3D molecule scenes built from real Protein Data Bank structures (see tools/mol3d/specs.py for the entries and
+// the binding sites, each checked against the atoms). Engine: mol3dreal.js. Up = outside the cell.
+import {realScene, ION, win, clamp} from './mol3dreal.js?v=240';
+const V3 = (T, a) => new T.Vector3(...a);
+const LUMEN = (s) => ({t: 'Tubule fluid (becoming urine)', at: [-110, 62, 40], s});
+const CELL = (s) => ({t: 'Inside the tubule cell', at: [-110, -62, 40], s});
+
+// one substrate's trip: from the water above, into its site, hold, then out below (u is the loop phase 0..1)
+function trip(T, site, u, inA, inB, outA, outB, side = [20, 0, 30]) {
+  const V = (x, y, z) => new T.Vector3(x, y, z), s = site;
+  const from = [V(s.x + side[0] * 2.4, 85, s.z + side[2] * 2.2), V(s.x + side[0] * .6, 30, s.z + side[2] * .5), s.clone()];
+  const to = [s.clone(), V(s.x + side[0] * .3, -30, s.z + side[2] * .3), V(s.x - side[0] * 1.6, -88, s.z + side[2] * 1.8)];
+  const along = (pts, k) => { const n = pts.length - 1, f = clamp(k) * n, i = Math.min(n - 1, Math.floor(f)); return pts[i].clone().lerp(pts[i + 1], f - i); };
+  if (u < inA) return null;
+  if (u < inB) return along(from, win(u, inA, inB));
+  if (u < outA) return s.clone();
+  if (u < outB) return along(to, win(u, outA, outB));
+  return null;
+}
+const over = (c, o, dy) => o.visible ? o.position.clone().add(c.V(0, dy, 0)) : null;   // label just above an object, hidden with it
+const place = (o, p) => { o.visible = !!p; if (p) o.position.copy(p); };
+
+// ------------------------------------------------------------------------------------------------ SGLT2
+const SGLT2 = realScene({id: 'sglt2', title: 'SGLT2: how the kidney takes back glucose, and how gliflozins block it (real structure)', file: 'sglt2', v: 240,
+  scale: 'Real structure from the Protein Data Bank (7VSI: human SGLT2 with MAP17 and empagliflozin). Scale: Å (the membrane is about 40 Å thick). Slowed many thousand times.',
+  cam: {pos: [120, 10, 175], at: [0, 0, 0]}, rainbow: ['A'],
+  env: [{col: ION.Na, r: 1.5, n: 70, y: [32, 110]}, {col: ION.Na, r: 1.5, n: 10, y: [-110, -36]}],
+  labels: [{t: 'SGLT2', a: 'SGLT2', s: [0]}, {t: 'MAP17 (partner protein)', a: 'MAP17', s: [0, 1]}, LUMEN([0, 2, 3]), CELL([0, 2, 3]), {t: 'Lipid bilayer', at: [-90, 22, 60], s: [0]},
+    {t: 'Na⁺', at: (c, S) => over(c, S.na, 3), s: [2]}, {t: 'Glucose', at: (c, S) => over(c, S.glc, 4), s: [2, 3]},
+    {t: 'Empagliflozin', at: (c, S) => over(c, S.drug, 7), s: [3]}],
+  keyres: {Asn75: {t: 'Asn75', s: [1, 2, 3]}, His80: {t: 'His80', s: [1, 3]}, Glu99: {t: 'Glu99', s: [1, 2, 3]}, Ser287: {s: [1]}, Trp291: {t: 'Trp291', s: [1, 3]}, Lys321: {t: 'Lys321', s: [1, 2]}, Gln457: {t: 'Gln457', s: [1, 2, 3]}},
+  steps: [
+    {t: 'Meet SGLT2', spin: true, loop: 0, d: 'Every day the kidneys filter about <b>180 g of glucose</b> and normally take all of it back. About 90% is reclaimed in the first part of the proximal tubule by <b>SGLT2</b> (teal), built here from its real structure. It sits in the brush border facing the tubule fluid, with a small partner, <b>MAP17</b> (purple), that it needs to work in the kidney.', dur: 18},
+    {t: 'Inside SGLT2: the parts', xr: true, loop: 0, cam: {pos: [80, 15, 120], at: [-2, 4, 0]}, cap: x => x ? 'See-through view: the ribbon is the protein chain, each <b>membrane helix</b> in its own color. Glowing atoms are the amino acids that grip glucose.' : 'Tap <b>🔬 See inside</b> to look through the surface.',
+      d: 'The chain crosses the membrane 14 times. Deep in the middle is a <b>glucose pocket</b> lined by <b>Asn75, His80, Glu99, Lys321 and Gln457</b>, which hydrogen-bond each OH group of the sugar, and <b>Trp291</b>, which stacks against the ring. Next to it is the <b>Na⁺ site</b> (Na2), a cage of backbone oxygens from Ala73, Ile76 and Ala389 plus Ser392 and Ser393.', dur: 22},
+    {t: 'One Na⁺ pulls one glucose in', loop: 18, cam: {pos: [95, 20, 130], at: [-4, 2, 0]},
+      cyc: [['Open to the fluid', 0, .18], ['Na⁺ bound', .18, .36], ['Glucose bound', .36, .5], ['Open to the cell', .5, .85], ['Reset', .85, 1]],
+      ph: [[0, .18, '① A <b>Na⁺</b> from the tubule fluid binds its site first; that opens the sugar pocket.'], [.18, .36, '② <b>Glucose</b> enters from the fluid and binds the pocket next to it.'], [.36, .5, '③ The outer gate closes over both (occluded).'],
+        [.5, .7, '④ The protein rocks to open toward the cell, and <b>Na⁺ leaves first</b>, down its gradient.'], [.7, .85, '⑤ <b>Glucose is released into the cell</b>. GLUT2 on the far side lets it out into the blood.'], [.85, 1, '⑥ The empty transporter rocks back to face the fluid.']],
+      d: 'SGLT2 is a <b>secondary active</b> transporter: the Na⁺/K⁺ pump keeps sodium low inside the cell, and each Na⁺ rushing in drags one glucose with it, even against a steep glucose gradient (1 Na⁺ : 1 glucose; SGLT1 further down uses 2 Na⁺). This structure is the real outward-open shape; the rocking shape change is described, not drawn.', dur: 20},
+    {t: 'Empagliflozin blocks the door', loop: 14, cam: {pos: [60, 55, 110], at: [0, 8, 0]}, hl: 'SGLT2',
+      cap: 'Empagliflozin, atom by atom from the structure: its <b>glucose part</b> sits in the sugar pocket, its <b>tail</b> fills the outer vestibule like a cork.',
+      d: '<b>Gliflozins</b> (empagliflozin, dapagliflozin, canagliflozin) are glucose with a greasy tail. The glucose half binds the same pocket as glucose (Asn75, Glu99, Lys321, Gln457), and the tail plugs the outer vestibule, locking SGLT2 open to the outside so nothing can get through. Glucose stays in the urine.', dur: 16},
+    {t: 'At the bedside', spin: true, loop: 0, cam: {pos: [140, 10, 210], at: [0, 0, 0]}, d: 'Blocking SGLT2 drops the renal glucose threshold from about 180 mg/dL to much lower, so about <b>60 to 80 g of glucose</b> a day leaves in the urine, with sodium and water.',
+      cl: 'Gliflozins lower glucose, weight and blood pressure, and cut <b>heart failure</b> admissions and <b>CKD</b> progression even without diabetes: more Na⁺ reaching the macula densa restores tubuloglomerular feedback and lowers glomerular pressure (an early small eGFR dip is expected). Watch for <b>euglycemic DKA</b> (glucose can be under 250 mg/dL; hold 3 days before surgery, 4 for ertugliflozin), genital yeast infections, volume depletion.'},
+  ],
+  setup(c) { const S = {na: c.ion(2.2, ION.Na), glc: c.stick(c.lig('glc'), 1.3, {carbon: 0x7fe0ff}), drug: c.stick(c.lig('empa'), 1.3, {carbon: 0xffd166}), site: c.site('na2')};
+    S.g0 = S.glc.position.clone(); S.d0 = S.drug.position.clone(); S.glc2 = c.stick(c.lig('glc'), 1.3, {carbon: 0x7fe0ff}); return S; },
+  tick(c, S, {u, step, tt, t}) {
+    const T = c.T, show = step === 2;
+    place(S.na, show ? trip(T, S.site, u, 0, .16, .52, .68, [14, 0, 22]) : null);
+    const g = show ? trip(T, S.g0, u, .16, .34, .7, .84, [-12, 0, 26]) : null; place(S.glc, g); if (g) S.glc.rotation.set(Math.sin(t) * (u < .34 || u > .7 ? 1 : 0), u * 4 * (u < .34 || u > .7 ? 1 : 0), 0);
+    S.drug.visible = step === 3; if (step === 3) { const k = win(tt, .5, 5); S.drug.position.copy(S.d0.clone().add(c.V(16, 70, 30).multiplyScalar(1 - k))); S.drug.rotation.set((1 - k) * 2.5, (1 - k) * 3, 0); }
+    // on the drug step a glucose bumps at the blocked entrance
+    S.glc2.visible = step === 3 && tt > 5; if (S.glc2.visible) { const b = Math.abs(Math.sin((tt - 5) * 1.3)); S.glc2.position.copy(S.g0.clone().add(c.V(-14, 34 + b * 18, 20))); S.glc2.rotation.set(tt, tt * .7, 0); }
+  }});
+
+// ------------------------------------------------------------------------------------------------ NKCC (loop diuretics)
+const NKCC = realScene({id: 'nkcc', title: 'Loop diuretics: furosemide and bumetanide block the Na-K-2Cl cotransporter (real structure)', file: 'nkcc', v: 240,
+  scale: 'Real structure from the Protein Data Bank (7S1X: human NKCC1 with bumetanide, K⁺ and Cl⁻). Scale: Å. Slowed many thousand times.',
+  cam: {pos: [-185, 0, 175], at: [0, -20, 0]}, rainbow: ['A'],
+  env: [{col: ION.Na, r: 1.5, n: 50, y: [32, 110]}, {col: ION.Cl, r: 1.8, n: 60, y: [32, 110]}, {col: ION.K, r: 1.8, n: 50, y: [-120, -36]}],
+  labels: [{t: 'Transport core (12 membrane helices)', a: 'Transport core', s: [0]}, {t: 'Second copy (a dimer)', a: 'Transport core ', s: [0]}, {t: 'Regulatory domain (inside the cell)', a: 'Regulatory C-terminal domain', s: [0]},
+    {t: 'Lumen of the thick ascending limb', at: [-120, 62, -60], s: [0, 2, 3]}, {t: 'Inside the tubule cell', at: [-120, -75, -60], s: [0, 2, 3]},
+    {t: 'Na⁺', at: (c, S) => over(c, S.na, 3), s: [2]}, {t: 'K⁺', at: (c, S) => over(c, S.k, 3.5), s: [2, 3]}, {t: '2 Cl⁻', at: (c, S) => over(c, S.cl, 3.5), s: [2]},
+    {t: 'Bumetanide', at: (c, S) => over(c, S.drug, 7), s: [3]}],
+  keyres: {Tyr383: {t: 'Tyr383 (K⁺)', s: [1]}, Thr499: {t: 'Thr499 (K⁺)', s: [1]}, Tyr686: {t: 'Tyr686 (Cl⁻)', s: [1]}, Ser613: {t: 'Ser613/614 (Na⁺)', s: [1]}, Arg307: {}, Ser614: {}},
+  steps: [
+    {t: 'Meet the Na-K-2Cl cotransporter', spin: true, loop: 0, d: 'In the <b>thick ascending limb</b> of the loop of Henle, <b>NKCC2</b> takes back about a quarter of all filtered sodium. Shown is its close relative <b>NKCC1</b> (real structure; same fold and the same drug pocket; NKCC1 is the copy in the inner ear and many other tissues). It is a <b>pair</b>: two transport cores in the membrane and a big regulatory domain hanging inside the cell.', dur: 18},
+    {t: 'Inside: where the ions sit', xr: true, loop: 0, cam: {pos: [-90, 5, -125], at: [-22, -2, -22]}, cap: x => x ? 'See-through view: twelve rainbow <b>membrane helices</b> per core. Glowing atoms grip the ions.' : 'Tap <b>🔬 See inside</b> to look through the surface.',
+      d: 'Each core has its own sites, side by side halfway through the membrane: <b>K⁺</b> held by Tyr383 and Thr499 (seen in the crystal), <b>Cl⁻</b> held by Tyr686 (also seen), and <b>Na⁺</b> in a cage of backbone oxygens and Ser613/Ser614 (found by measuring the structure). A second Cl⁻ site is not resolved in this structure.', dur: 22},
+    {t: '1 Na⁺, 1 K⁺, 2 Cl⁻ in together', loop: 18, cam: {pos: [-100, 25, -140], at: [-22, -2, -22]},
+      cyc: [['Open to the lumen', 0, .3], ['All 4 bound', .3, .48], ['Open to the cell', .48, .85], ['Reset', .85, 1]],
+      ph: [[0, .3, '① <b>Na⁺, Cl⁻, K⁺ and a second Cl⁻</b> bind from the tubule fluid.'], [.3, .48, '② All four bound and balanced (2 + and 2 −), the transporter closes.'], [.48, .85, '③ It rocks open to the cell and lets them go, driven by the low Na⁺ inside.'], [.85, 1, '④ Empty, it turns back to the lumen.']],
+      d: 'The charges cancel, so this transport is <b>electroneutral</b>. The real outward-open shape is shown; the rocking is described, not drawn. Next door, <b>ROMK</b> leaks the K⁺ back into the lumen, which makes the lumen positive and pushes <b>Ca²⁺ and Mg²⁺</b> back into the blood between the cells.', dur: 20},
+    {t: 'Bumetanide jams the entrance', loop: 14, cam: {pos: [-75, 45, -105], at: [-22, 2, -22]}, hl: 'Transport core',
+      cap: 'From the crystal: bumetanide\'s <b>carboxylate grips the K⁺</b> (2.7 Å) and its ring fills the outer vestibule, locking the transporter open to the lumen.',
+      d: 'Loop diuretics (furosemide, bumetanide, torsemide) are secreted into the tubule by the proximal tubule, reach NKCC2 <b>from the lumen</b> and wedge into this outward-facing pocket above the ion sites. Nothing gets through: salt, K⁺, Ca²⁺ and Mg²⁺ stay in the urine, and the medulla can no longer concentrate urine.', dur: 16},
+    {t: 'At the bedside', spin: true, loop: 0, cam: {pos: [-210, 0, 200], at: [0, -20, 0]}, d: 'The strongest diuretics: they block the segment that reabsorbs about 25% of filtered sodium.',
+      cl: 'Dose equivalence about <b>bumetanide 1 mg = furosemide 40 mg IV (80 mg oral) = torsemide 20 mg</b>. Side effects follow the biology: <b>hypokalemia</b>, <b>hypomagnesemia</b>, contraction <b>metabolic alkalosis</b>, more urinary calcium, hyperuricemia, and <b>ototoxicity</b> (NKCC1 in the inner ear, high doses or fast IV pushes). Need enough GFR to be secreted; in resistance add a thiazide (sequential nephron blockade).'},
+  ],
+  setup(c) { const S = {na: c.ion(2.2, ION.Na), k: c.ion(2.7, ION.K), cl: c.ion(3.0, ION.Cl), cl2: c.ion(3.0, ION.Cl), drug: c.stick(c.lig('bum'), 1.3, {carbon: 0xffd166}), drug2: c.stick(c.lig('bum2'), 1.3, {carbon: 0xffd166})};
+    S.sNa = c.site('na'); S.sK = c.site('k'); S.sCl = c.site('cl'); S.sCl2 = S.sCl.clone().add(c.V(3.5, -4, 2)); S.d0 = S.drug.position.clone(); S.d20 = S.drug2.position.clone(); return S; },
+  tick(c, S, {u, step, tt}) {
+    const T = c.T, show = step === 2;
+    place(S.na, show ? trip(T, S.sNa, u, 0, .1, .5, .66, [-14, 0, -20]) : null);
+    place(S.cl, show ? trip(T, S.sCl, u, .06, .17, .52, .7, [10, 0, -24]) : null);
+    place(S.k, show ? trip(T, S.sK, u, .12, .23, .56, .74, [-20, 0, 6]) : step === 3 ? S.sK : null);
+    place(S.cl2, show ? trip(T, S.sCl2, u, .18, .3, .6, .8, [16, 0, 10]) : null);
+    for (const [d, d0, off] of [[S.drug, S.d0, [-10, 70, -30]], [S.drug2, S.d20, [10, 70, 30]]]) { d.visible = step === 3; if (d.visible) { const k = win(tt, .5, 5); d.position.copy(d0.clone().add(c.V(...off).multiplyScalar(1 - k))); d.rotation.set((1 - k) * 2.5, (1 - k) * 3, 0); } }
+  }});
+
+// ------------------------------------------------------------------------------------------------ NCC (thiazides)
+const NCC = realScene({id: 'ncc', title: 'Thiazides block the Na-Cl cotransporter (NCC) in the distal tubule (real structure)', file: 'ncc', v: 240,
+  scale: 'Real structure from the Protein Data Bank (8FHN: human NCC with polythiazide). Scale: Å. Slowed many thousand times.',
+  cam: {pos: [-60, 15, -230], at: [-6, -12, -20]}, rainbow: ['A'],
+  env: [{col: ION.Na, r: 1.5, n: 50, y: [32, 110]}, {col: ION.Cl, r: 1.8, n: 50, y: [32, 110]}],
+  labels: [{t: 'Transport core (12 membrane helices)', a: 'Transport core', s: [0]}, {t: 'Second copy (a dimer)', a: 'Transport core ', s: [0]}, {t: 'Regulatory domain (inside the cell)', a: 'Regulatory C-terminal domain', s: [0]},
+    {t: 'Lumen of the distal convoluted tubule', at: [-120, 62, -60], s: [0, 2, 3]}, {t: 'Inside the tubule cell', at: [-120, -75, -60], s: [0, 2, 3]},
+    {t: 'Na⁺', at: (c, S) => over(c, S.na, 3), s: [2]}, {t: 'Cl⁻', at: (c, S) => over(c, S.cl, 3.5), s: [2]}, {t: 'Polythiazide', at: (c, S) => over(c, S.drug, 7), s: [3]}],
+  keyres: {Asn149: {t: 'Asn149', s: [1, 3]}, His234: {t: 'His234', s: [1, 3]}, Asn227: {t: 'Asn227', s: [3]}, Asn359: {t: 'Asn359', s: [1, 3]}, Ser467: {t: 'Ser467 (Na⁺)', s: [1]}},
+  steps: [
+    {t: 'Meet NCC', spin: true, loop: 0, d: 'In the <b>distal convoluted tubule</b>, <b>NCC</b> (the thiazide-sensitive Na-Cl cotransporter) takes back about 5 to 10% of filtered sodium with chloride. This is its real structure: a <b>pair</b> of transport cores in the apical membrane, with regulatory domains inside the cell that kinases (WNK and SPAK) switch on.', dur: 18},
+    {t: 'Inside NCC', xr: true, loop: 0, cam: {pos: [-40, 5, -140], at: [-6, -2, -24]}, cap: x => x ? 'See-through view: rainbow <b>membrane helices</b> of one core. Glowing atoms line the ion path and the drug pocket.' : 'Tap <b>🔬 See inside</b> to look through the surface.',
+      d: 'NCC is a cousin of the loop-diuretic target NKCC, but it carries no K⁺: just <b>one Na⁺ and one Cl⁻</b>. The Na⁺ cage (Ser467 and backbone oxygens) and the Cl⁻ site are mapped here from its relative. The pocket lined by <b>Asn149, Asn227, His234 and Asn359</b> is where thiazides bind.', dur: 22},
+    {t: 'Na⁺ and Cl⁻ in together', loop: 16, cam: {pos: [-50, 25, -150], at: [-6, -2, -24]},
+      cyc: [['Open to the lumen', 0, .28], ['Both bound', .28, .46], ['Open to the cell', .46, .85], ['Reset', .85, 1]],
+      ph: [[0, .28, '① <b>Na⁺</b> and <b>Cl⁻</b> bind from the tubule fluid.'], [.28, .46, '② The outer gate closes.'], [.46, .85, '③ The core rocks open to the cell and both are released.'], [.85, 1, '④ Empty, it resets to face the lumen.']],
+      d: 'Electroneutral, driven by the low Na⁺ inside the cell. The real outward-open shape is shown; the rocking is described, not drawn.', dur: 18},
+    {t: 'A thiazide plugs the pocket', loop: 14, cam: {pos: [-30, 50, -110], at: [-6, 0, -22]}, hl: 'Transport core',
+      cap: 'Polythiazide, atom by atom from the structure, sits in the <b>outward-facing pocket</b> where the ions pass, locking NCC open to the lumen.',
+      d: 'Thiazides reach NCC from the lumen (secreted in the proximal tubule) and lodge in the ion pathway, so NCC is stuck facing out and carries nothing. Hydrochlorothiazide, chlorthalidone and indapamide use the same pocket.', dur: 16},
+    {t: 'At the bedside', spin: true, loop: 0, cam: {pos: [-70, 10, -260], at: [-6, -12, -20]}, d: 'A modest diuretic but a strong blood pressure drug, and the classic cause of drug-induced hyponatremia.',
+      cl: 'Effects follow the DCT: <b>hyponatremia</b> (often older women), <b>hypokalemia</b>, metabolic alkalosis, <b>less urinary calcium</b> (used for calcium stones; can unmask hypercalcemia), hyperuricemia and gout, higher glucose. <b>Gitelman syndrome</b> is a genetic loss of NCC (low K⁺, low Mg²⁺, low urine calcium); <b>familial hyperkalemic hypertension</b> (Gordon) is NCC overactivity and responds to thiazides. Added to a loop diuretic in diuretic resistance.'},
+  ],
+  setup(c) { const S = {na: c.ion(2.2, ION.Na), cl: c.ion(3.0, ION.Cl), drug: c.stick(c.lig('thz'), 1.3, {carbon: 0xffd166}), drug2: c.stick(c.lig('thz2'), 1.3, {carbon: 0xffd166})};
+    S.sNa = c.site('na'); S.sCl = c.site('cl'); S.d0 = S.drug.position.clone(); S.d20 = S.drug2.position.clone(); return S; },
+  tick(c, S, {u, step, tt}) {
+    const T = c.T, show = step === 2;
+    place(S.na, show ? trip(T, S.sNa, u, 0, .14, .5, .68, [-14, 0, -20]) : null);
+    place(S.cl, show ? trip(T, S.sCl, u, .08, .26, .54, .74, [12, 0, -22]) : null);
+    for (const [d, d0, off] of [[S.drug, S.d0, [-10, 70, -30]], [S.drug2, S.d20, [10, 70, 30]]]) { d.visible = step === 3; if (d.visible) { const k = win(tt, .5, 5); d.position.copy(d0.clone().add(c.V(...off).multiplyScalar(1 - k))); d.rotation.set((1 - k) * 2.5, (1 - k) * 3, 0); } }
+  }});
+
+// ------------------------------------------------------------------------------------------------ ENaC
+const ENAC = realScene({id: 'enac', title: 'ENaC, the epithelial sodium channel: aldosterone, amiloride and potassium (real structure)', file: 'enac', v: 240,
+  scale: 'Real structure from the Protein Data Bank (6BQN: human ENaC α, β, γ). Scale: Å. A single channel passes hundreds of Na⁺ a second; slowed hugely.',
+  cam: {pos: [150, 50, 200], at: [0, 25, 0]}, rainbow: [],
+  env: [{col: ION.Na, r: 1.5, n: 70, y: [40, 140]}, {col: ION.K, r: 1.8, n: 50, y: [-110, -32]}],
+  labels: [{t: 'α subunit', a: 'α subunit', s: [0, 1]}, {t: 'β subunit', a: 'β subunit', s: [0, 1]}, {t: 'γ subunit', a: 'γ subunit', s: [0, 1]}, {t: 'Lumen of the collecting duct', at: [-120, 75, 50], s: [0, 2]}, {t: 'Principal cell', at: [-120, -60, 50], s: [0, 2]},
+    {t: 'Pore', at: (c, S) => S.pore, s: [1]}, {t: 'Amiloride', at: (c, S) => over(c, S.drug, 5), s: [3]}, {t: 'Na⁺', at: (c, S) => over(c, S.ions[0], 3), s: [2]}],
+  steps: [
+    {t: 'Meet ENaC', spin: true, loop: 0, d: 'In the <b>collecting duct</b> (and the late distal tubule) the final adjustment of sodium happens through <b>ENaC</b>, a channel of three different subunits, <b>α, β and γ</b>, built here from its real structure. Most of it sits outside the cell: big extracellular domains (each shaped a bit like a clenched hand) that sense proteases and sodium. Each subunit crosses the membrane only twice.', dur: 18},
+    {t: 'Inside: one pore down the middle', xr: true, loop: 0, cam: {pos: [110, 40, 140], at: [0, 20, 0]}, cap: x => x ? 'See-through view: the three chains as ribbons, α orange, β blue, γ green. The pore runs down the three-fold axis.' : 'Tap <b>🔬 See inside</b> to look through the surface.',
+      d: 'The three subunits wrap around a single central pore. Sodium enters through side windows just above the membrane, then passes a narrow <b>selectivity filter</b> (a G/S-x-S stretch in each subunit) that lets Na⁺ and Li⁺ through but not K⁺.', dur: 20},
+    {t: 'Na⁺ flows in, down its gradient', loop: 10, cam: {pos: [90, 20, 120], at: [0, 10, 0]},
+      cap: 'A channel, not a pump: Na⁺ simply runs <b>downhill</b> into the cell, where the Na⁺/K⁺ pump keeps it low.',
+      d: 'Each Na⁺ that enters leaves the lumen <b>more negative</b>. That voltage pushes <b>K⁺ out through ROMK</b> and H⁺ out of intercalated cells. This is why sodium delivery and aldosterone drive potassium secretion.', dur: 14},
+    {t: 'Amiloride plugs the pore', loop: 10, cam: {pos: [60, 60, 90], at: [0, 12, 0]},
+      cap: '<b>Amiloride</b> (drawn to scale; it is not part of this structure) plugs the outer mouth of the pore, just above the selectivity filter. Na⁺ backs up.',
+      d: '<b>Amiloride and triamterene</b> block the pore from the lumen. So do <b>trimethoprim</b> and pentamidine, which is why they can raise potassium. Less Na⁺ in means a less negative lumen, so <b>K⁺ secretion falls</b>: a potassium-sparing diuretic.', dur: 14},
+    {t: 'At the bedside', spin: true, loop: 0, cam: {pos: [170, 50, 240], at: [0, 25, 0]}, d: '<b>Aldosterone</b> acts here: through the mineralocorticoid receptor and SGK1 it stops Nedd4-2 from removing ENaC, so more channels stay in the membrane. Proteases (furin, plasmin) cut α and γ to open them fully.',
+      cl: '<b>Liddle syndrome</b>: ENaC cannot be removed (lost PY motif), so hypertension, low K⁺, low renin and aldosterone; treat with amiloride. <b>Pseudohypoaldosteronism type 1</b>: loss of ENaC, salt wasting and high K⁺. Hyperkalemia risk with amiloride, triamterene, trimethoprim, spironolactone (blocks the aldosterone signal), especially with ACE inhibitors or CKD. Lithium enters through ENaC: amiloride treats lithium nephrogenic DI.'},
+  ],
+  setup(c) { const S = {ions: [0, 1, 2, 3, 4, 5].map(() => c.ion(2.2, ION.Na))};
+    // amiloride drawn as a stick model (pyrazine ring with amino groups, a Cl and the acylguanidine), Å coordinates
+    const A = [[0, 0, 0, 'C'], [1.39, 0, 0, 'N'], [2.08, 1.2, 0, 'C'], [1.39, 2.4, 0, 'C'], [0, 2.4, 0, 'N'], [-.69, 1.2, 0, 'C'], [-2.1, 1.2, 0, 'N'], [3.48, 1.2, 0, 'N'], [2.08, 3.6, 0, 'CL'], [-.69, -1.2, 0, 'C'], [-2.1, -1.2, 0, 'O'], [0, -2.4, 0, 'N'], [-.69, -3.6, 0, 'C'], [0, -4.8, 0, 'N'], [-2.1, -3.6, 0, 'N']];
+    S.pore = c.site('pore'); S.top = c.site('top'); const d0 = S.pore.clone().lerp(S.top, .55);
+    S.drug = c.stick(A.map(a => [a[0] + d0.x, a[1] + d0.y, a[2] + d0.z, a[3]]), 1.3, {carbon: 0xffd166}); S.d0 = S.drug.position.clone(); return S; },
+  tick(c, S, {u, step, tt}) {
+    const V = c.V;
+    S.ions.forEach((g, i) => { if (step !== 2 && step !== 3) { g.visible = false; return; }
+      const k = (u + i / S.ions.length) % 1, a = i * 2.1, px = S.pore.x, pz = S.pore.z, ty = S.top.y;
+      // in through the side windows just above the membrane, down the pore, out into the cell
+      const path = [V(px + Math.cos(a) * 75, ty + 45, pz + Math.sin(a) * 75), V(px + Math.cos(a) * 28, ty + 8, pz + Math.sin(a) * 28), V(px, ty + 2, pz), V(px, S.pore.y, pz), V(px, -22, pz), V(px + Math.cos(a) * 30, -75, pz + Math.sin(a) * 30)];
+      if (step === 3) { const p = c.along(path.slice(0, 3), Math.min(k * 1.4, 1)).add(V(Math.sin(tt * 3 + i) * 1.2, 0, 0)); g.visible = true; g.position.copy(p); return; }
+      g.visible = true; g.position.copy(c.along(path, k)); });
+    S.drug.visible = step === 3; if (step === 3) { const k = win(tt, .5, 4.5); S.drug.position.copy(S.d0.clone().add(V(20, 60, 30).multiplyScalar(1 - k))); S.drug.rotation.set(Math.PI / 2 + (1 - k) * 2, (1 - k) * 3, 0); }
+  }});
+
+// ------------------------------------------------------------------------------------------------ AQP2
+const AQP2 = realScene({id: 'aqp2', title: 'Aquaporin-2: water in single file, switched on by vasopressin (real structure)', file: 'aqp2', v: 240,
+  scale: 'Real structure from the Protein Data Bank (4NEF: human aquaporin-2). Scale: Å. Each pore passes about a billion water molecules a second; slowed hugely.',
+  cam: {pos: [110, 40, 150], at: [0, 0, 0]}, rainbow: ['A'],
+  labels: [{t: 'Four aquaporin-2 proteins (a tetramer)', a: 'AQP2 1', s: [0]}, {t: 'Each one is its own water pore', a: 'AQP2 3', s: [0]}, LUMEN([0, 2]), CELL([0, 2]), {t: 'Water', at: (c, S) => over(c, S.w[0][0], 3), s: [2]}],
+  keyres: {Asn68: {t: 'Asn68 (NPA)', s: [1, 3]}, Asn184: {t: 'Asn184 (NPA)', s: [1, 3]}, Phe48: {t: 'Phe48', s: [1]}, His172: {t: 'His172', s: [1]}, Cys181: {}, Arg187: {t: 'Arg187 (blocks H⁺)', s: [1, 3]}},
+  steps: [
+    {t: 'Meet aquaporin-2', spin: true, loop: 0, d: 'The last chance to save water is the <b>collecting duct</b>. Its principal cells put <b>aquaporin-2</b> into the membrane facing the urine only when <b>vasopressin</b> (ADH) says so. Four identical proteins sit together, and <b>each one is its own water channel</b>.', dur: 16},
+    {t: 'Inside: the narrowest point', xr: true, loop: 0, cam: {pos: [55, 20, 80], at: [4, 2, 12]}, cap: x => x ? 'See-through view of one channel: rainbow helices, two half-helices meet in the middle at the <b>NPA</b> motifs.' : 'Tap <b>🔬 See inside</b> to look through the surface.',
+      d: 'Two short loops dip into the membrane from opposite sides and meet in the middle, each with an <b>Asn-Pro-Ala (NPA)</b> motif (Asn68, Asn184). Near the outside is the narrowest point, the <b>ar/R filter</b> (Phe48, His172, Cys181, Arg187): only one water molecule wide (about 2.8 Å).', dur: 22},
+    {t: 'Water in single file', loop: 8, xr: true, cam: {pos: [60, 10, 95], at: [4, 0, 12]},
+      cap: 'Waters line up in single file. At the NPA motifs each one <b>flips</b>, so no chain of hydrogen bonds runs the whole way: <b>protons cannot hop through</b>.',
+      d: 'Water moves by osmosis toward the salty medulla. The channel is so narrow that molecules pass one at a time, and the positive charges at the NPA region and Arg187 turn back H⁺: a water-only pore.', dur: 14},
+    {t: 'Vasopressin puts it in the membrane', loop: 12, cam: {pos: [150, 10, 210], at: [0, -30, 0]},
+      cap: 'A vesicle carrying AQP2 (from inside the cell) fuses with the membrane facing the urine.',
+      d: 'Vasopressin binds the <b>V2 receptor</b> on the blood side of the cell. Gs makes <b>cAMP</b>, PKA tags the tail of AQP2 (Ser256, too floppy to see in the crystal) and vesicles full of AQP2 fuse with the apical membrane within minutes. Water then leaves the cell on the blood side through <b>AQP3 and AQP4</b>.', dur: 16},
+    {t: 'At the bedside', spin: true, loop: 0, cam: {pos: [140, 40, 200], at: [0, 0, 0]}, d: 'No AQP2 in the membrane means up to 10 to 20 L a day of dilute urine.',
+      cl: '<b>Central DI</b>: no vasopressin; desmopressin works. <b>Nephrogenic DI</b>: the kidney cannot respond (V2 receptor mutations, X-linked, about 90%; AQP2 mutations; <b>lithium</b>, hypercalcemia, hypokalemia); desmopressin does not help, thiazides and amiloride (for lithium) do. <b>SIADH</b>: too much AQP2 insertion, so hyponatremia; tolvaptan blocks the V2 receptor.'},
+  ],
+  setup(c) { const S = {w: [], aq: c.part(0)};
+    S.ves = new c.T.Mesh(new c.T.SphereGeometry(58, 48, 32), c.K.mat(0xf0dc9a, {op: .28, rough: .5, sheen: .4})); S.ves.material.depthWrite = false; c.grp.add(S.ves); S.ves.visible = false;
+    for (const k of 'ABCD') { const s = c.site('pore' + k); S.w.push([0, 1, 2, 3, 4, 5, 6, 7].map(() => c.water()).map(g => (g.userData.p = s, g))); } return S; },
+  tick(c, S, {u, step, t}) {
+    // step 4: the vesicle rises from inside the cell and fuses
+    const k = step === 3 ? win(u, .05, .7) : 1; S.aq.position.y = -110 * (1 - k); S.ves.visible = step === 3 && k < .98; S.ves.position.set(0, -110 * (1 - k) - 10, 0); S.ves.scale.setScalar(1 - .6 * win(k, .75, .98)); S.ves.material.opacity = .28 * (1 - win(k, .8, .98));
+    S.w.forEach((ws, pi) => ws.forEach((g, i) => { if (step !== 2) { g.visible = false; return; }
+      const s = g.userData.p, k = (u + i / ws.length) % 1, y = 60 - k * 125; g.visible = true;
+      // in the pore (|y| < 22) waters are in single file on the axis; outside they spread out
+      const spread = Math.max(0, Math.abs(y) - 20) * .35, a = i * 2.4 + pi;
+      g.position.set(s.x + Math.cos(a) * spread, y, s.z + Math.sin(a) * spread);
+      const flip = y > s.y ? 0 : Math.PI; g.rotation.set(Math.abs(y - s.y) < 6 ? Math.PI / 2 : flip, t * .3 + i, 0); }));
+  }});
+
+// ------------------------------------------------------------------------------------------------ V2 receptor
+const V2R = realScene({id: 'v2r', title: 'Vasopressin and its V2 receptor switch on Gs (real structure)', file: 'v2r', v: 240,
+  scale: 'Real structure from the Protein Data Bank (7DW9: human V2 receptor, arginine vasopressin, Gs). Scale: Å. Slowed hugely.',
+  cam: {pos: [140, -20, 200], at: [0, -30, 10]}, rainbow: ['R'],
+  env: [],
+  labels: [{t: 'V2 receptor (7 helices)', a: 'V2 receptor', s: [0, 1]}, {t: 'Gαs', a: 'Gαs Ras domain', p: 1, s: [0, 2]}, {t: 'Gαs helical domain', a: 'Gαs helical domain', p: 1, s: [0]}, {t: 'Gβ', a: 'Gβ', p: 2, s: [0]}, {t: 'Gγ', a: 'Gγ', p: 2, s: [0]},
+    {t: 'Blood side (interstitium)', at: [-110, 60, 40], s: [0, 2]}, {t: 'Inside the principal cell', at: [-110, -100, 40], s: [0, 2]}, {t: 'Vasopressin', at: (c, S) => over(c, S.avp, 7), s: [0, 1, 2]}, {t: 'GTP', at: (c, S) => over(c, S.gtp, 4), s: [2]}],
+  keyres: {Gln96: {t: 'Gln96', s: [1]}, Gln174: {t: 'Gln174', s: [1]}, Gln291: {t: 'Gln291', s: [1]}, Arg137: {t: 'Arg137 (DRH motif)', s: [1]}},
+  steps: [
+    {t: 'Meet the V2 receptor', spin: true, loop: 0, d: 'On the blood side of collecting duct cells sits the <b>vasopressin V2 receptor</b>, a G protein-coupled receptor with seven membrane helices. This real structure catches it switched on: <b>vasopressin</b> (pink, nine amino acids) in its pocket and the <b>Gs</b> protein (Gαs orange, Gβ green, Gγ yellow) docked underneath.', dur: 18},
+    {t: 'Inside: the hormone pocket', xr: true, loop: 0, cam: {pos: [70, 20, 100], at: [0, 5, 0]}, cap: x => x ? 'See-through view: seven rainbow helices. Glowing atoms touch the hormone or relay the signal.' : 'Tap <b>🔬 See inside</b> to look through the surface.',
+      d: 'Vasopressin sits in a deep pocket open to the outside, touching <b>Gln96, Gln174 and Gln291</b> among others. Its binding tilts the helices so the inner end of <b>helix 6 swings out</b>, opening a cleft where Gαs grabs on. <b>Arg137</b> in the DRH motif is part of that switch: Arg137His causes nephrogenic DI, Arg137Cys/Leu keeps it always on (NSIAD).', dur: 22},
+    {t: 'Gs switches on and lets go', loop: 14, cam: {pos: [160, -30, 220], at: [0, -40, 10]},
+      cyc: [['Hormone binds', 0, .2], ['Gs docks, GDP out', .2, .4], ['GTP in', .4, .55], ['Gαs and Gβγ split', .55, .85], ['Reset', .85, 1]],
+      ph: [[0, .2, '① <b>Vasopressin</b> binds from the blood side.'], [.2, .4, '② The receptor opens its inner cleft; <b>Gs</b> docks and drops its <b>GDP</b>.'], [.4, .55, '③ <b>GTP</b> slips in.'], [.55, .85, '④ <b>Gαs-GTP</b> lets go and slides along the membrane to <b>adenylyl cyclase 6</b>: cAMP rises. Gβγ separates too.'], [.85, 1, '⑤ Gαs cuts its GTP to GDP and returns.']],
+      d: 'One receptor can activate many G proteins, and each adenylyl cyclase makes many cAMP: a big amplifier. cAMP activates PKA, which sends <b>aquaporin-2</b> to the urine side of the cell.', dur: 18},
+    {t: 'At the bedside', spin: true, loop: 0, cam: {pos: [160, -20, 240], at: [0, -30, 10]}, d: 'The same hormone acts on <b>V1a</b> receptors (Gq) on vessels, which is why vasopressin is a pressor in shock.',
+      cl: '<b>Desmopressin</b> is a selective V2 agonist: central DI, bedwetting, and it releases von Willebrand factor and factor VIII from endothelium (mild hemophilia A, von Willebrand type 1). <b>Tolvaptan</b> (oral) and <b>conivaptan</b> (IV, also V1a) block the receptor: hyponatremia from SIADH or heart failure (correct no faster than 10 to 12 mEq/L in 24 h, 8 if high risk); tolvaptan also slows ADPKD.'},
+  ],
+  setup(c) { const S = {avp: c.stick(c.lig('avp'), 1.2, {carbon: 0xff8fb0})}; S.a0 = S.avp.position.clone();
+    S.gtp = c.stick([[0, 0, 0, 'P'], [1.5, 0, 0, 'O'], [-1.5, 0, 0, 'O'], [0, 1.5, 0, 'O'], [0, -1.6, 0, 'O'], [0, -3.1, 0, 'P'], [1.5, -3.1, 0, 'O'], [-1.5, -3.1, 0, 'O'], [0, -4.7, 0, 'O'], [0, -6.2, 0, 'P'], [1.5, -6.2, 0, 'O'], [-1.5, -6.2, 0, 'O'], [0, -6.2, 1.5, 'O']], 1.1);
+    S.gas = c.part(1); S.gbg = c.part(2); return S; },
+  tick(c, S, {u, step, tt}) {
+    const V = c.V, live = step === 2;
+    // vasopressin: bound in steps 0, 1, 3; flies in on step 2
+    S.avp.position.copy(S.a0.clone().add(V(20, 70, 30).multiplyScalar(live ? 1 - win(u, 0, .18) : 0))); S.avp.rotation.set(live ? (1 - win(u, 0, .18)) * 2 : 0, live ? (1 - win(u, 0, .18)) * 3 : 0, 0);
+    // Gαs and Gβγ: docked except during the split
+    const sp = live ? win(u, .55, .75) - win(u, .86, .98) : 0, dock = live ? 1 - win(u, .15, .3) : 0;
+    S.gas.position.set(40 * sp + 10 * dock, -12 * sp - 25 * dock, 25 * sp); S.gas.rotation.set(0, .3 * sp, -.15 * sp);
+    S.gbg.position.set(-30 * sp + 10 * dock, -10 * sp - 25 * dock, -20 * sp);
+    // GTP enters the Gαs nucleotide pocket (between Ras and helical domains)
+    S.gtp.visible = live && u > .38 && u < .9; if (S.gtp.visible) { const site = c.site('ploop').add(S.gas.position).add(V(0, 0, 0)); S.gtp.position.copy(site.clone().add(V(30, -40, 20).multiplyScalar(1 - win(u, .4, .52)))); }
+  }});
+
+export const KIDNEY = [SGLT2, NKCC, NCC, ENAC, AQP2, V2R];
