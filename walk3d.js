@@ -169,14 +169,17 @@
     var mech = 'inflam'; for (var m = 0; m < MECH.length; m++) if (MECH[m][1].test(text)) { mech = MECH[m][0]; break; }
     if (FX && (FX.mech !== mech || FX.title !== title)) fxDrop();
     // lungs: the view centers on the chest, not on the diseased spot, and the model already shows the airways and lung changes itself
-    if (!FX && !/\/lungs\//.test(location.pathname)) { try { FX = fxBuild(X, mech); FX.title = title; } catch (e) { console.warn('walk3d', e); FX = null; } }
-    st = {t0: performance.now(), base: null, turn: !!c && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), mark: !!c, kind: k, l0: LVL, fresh: !!c, ri: 0, parts: []}; dropParts();
+    // where walkact.js shows the change on the real organs, or the simulator's own player already does (vascular, bones), there is no generic shape
+    var real = false; try { real = !!(window.WalkAct && window.WalkAct.step(k, mech, title)); } catch (e) {}
+    if (real || /\/(vascular|musculoskeletal|digestive|endocrine|renal)\//.test(location.pathname)) fxDrop();
+    else if (!FX && !/\/lungs\//.test(location.pathname)) { try { FX = fxBuild(X, mech); FX.title = title; } catch (e) { console.warn('walk3d', e); FX = null; } }
+    st = {t0: performance.now(), base: null, turn: !!c && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), mark: !!c, kind: k, l0: LVL, fresh: !!c, ri: real ? 99 : 0, parts: []}; dropParts();   // walkact.js names the parts itself
     lay.style.display = 'none';
     if (c) { lay.style.setProperty('--c', c); line.setAttribute('stroke', c);
       lab.innerHTML = '<small>Step ' + (i + 1) + ' of ' + n + '</small>' + esc(String(s.t || '').slice(0, 70)) + explain(k, mech); }
     if (!raf) raf = requestAnimationFrame(tick);
   }
-  function stop() { st = null; cancelAnimationFrame(raf); raf = 0; if (lay) lay.style.display = 'none'; dropParts(); fxDrop(); }
+  function stop() { st = null; cancelAnimationFrame(raf); raf = 0; if (lay) lay.style.display = 'none'; dropParts(); fxDrop(); try { window.WalkAct && window.WalkAct.stop(); } catch (e) {} }
   // the picture has moved on: take the old step's label away at once, before the 3D view catches up
   function hide() { if (st) st.mark = false; if (lay) lay.style.display = 'none'; }
   window.Walk3D = {step: step, stop: stop, hide: hide, state: function () { return st; }};
