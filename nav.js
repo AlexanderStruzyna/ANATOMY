@@ -434,3 +434,61 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
   var n = 0, iv = setInterval(function () { if (addMenu() || ++n > 20) clearInterval(iv); }, 500);
 })();
+
+// Panel fit (2026-12-21): Alex found labels cut off ("With treatment"), drop-down arrows sitting outside their boxes and
+// content that scrolled sideways when a panel was made narrower. Every drop-down now draws its own arrow inside its box,
+// and a fit pass (on resize and every few seconds) makes anything inside a side panel or pop-up box fit its width:
+// cut-off button labels wrap, sideways-scrolling rows wrap, tables squeeze their columns, images shrink.
+(function () {
+  if (window.__panelFit) return; window.__panelFit = 1;
+  var ARROW = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239fc3d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")";
+  var BOX = 'aside,[role=dialog],.pop,#tlbar,#oppanel,#cvpan,#expanel,#m3pan,#cwpan,#ddxbox,#pvbox,.hbox,.drag,.card';
+  var st = document.createElement('style'); st.id = 'panelfit';
+  st.textContent =
+    // drop-downs: one arrow, always inside the box, text never runs under it
+    'select:not([multiple]):not([size]){-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:' + ARROW + '!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:12px 8px!important;padding-right:30px!important;text-overflow:ellipsis;max-width:100%;min-width:0}' +
+    'select::-ms-expand{display:none}' +
+    // treatment / untreated switches: both choices always fit, wrapping onto two lines if the box is narrow
+    '.seg:has(>[data-br]),.tlfork,.tbbr .seg{display:flex!important;flex-wrap:wrap;max-width:100%;min-width:0}' +
+    '[data-br]{flex:1 1 auto!important;min-width:0!important;max-width:100%;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;line-height:1.2}' +
+    // images, video and tables shrink to the panel instead of pushing it sideways
+    BOX.split(',').map(function (s) { return s + ' img'; }).join(',') + '{max-width:100%;object-fit:contain}' +
+    BOX.split(',').map(function (s) { return s + ' video'; }).join(',') + '{max-width:100%;height:auto}' +
+    '.__tw table{width:100%!important;max-width:100%;table-layout:auto}.__tw td,.__tw th{white-space:normal!important;overflow-wrap:anywhere;word-break:normal;min-width:0!important}' +
+    '.__bw{white-space:normal!important;overflow-wrap:anywhere;text-overflow:clip!important;height:auto!important;min-width:0!important;max-width:100%}' +
+    'aside pre,[role=dialog] pre{white-space:pre-wrap;overflow-wrap:anywhere}';
+  (document.head || document.documentElement).appendChild(st);
+  function vis(e) { return e.offsetParent !== null || getComputedStyle(e).position === 'fixed'; }
+  function fit() {
+    var boxes = document.querySelectorAll(BOX), i, j;
+    for (i = 0; i < boxes.length; i++) {
+      var B = boxes[i]; if (!vis(B)) continue;
+      // buttons whose label is wider than the button: let the label wrap
+      var bs = B.querySelectorAll('button,.btn,summary');
+      for (j = 0; j < bs.length; j++) {
+        var b = bs[j]; if (b.classList.contains('__bw') || !b.clientWidth) continue;
+        if (b.scrollWidth > b.clientWidth + 2 && (b.textContent || '').trim().length > 3) b.classList.add('__bw');
+      }
+      // titles cut short with "..." show in full, on two lines if needed
+      var ts = B.querySelectorAll('b,strong,h2,h3,h4,.title,.ttl');
+      for (j = 0; j < ts.length; j++) {
+        var x = ts[j]; if (x.classList.contains('__bw') || !x.clientWidth || x.children.length > 2) continue;
+        if (x.scrollWidth > x.clientWidth + 2 && getComputedStyle(x).textOverflow === 'ellipsis') x.classList.add('__bw');
+      }
+      // rows that scroll sideways: flex rows wrap, tables squeeze (a table that still cannot fit keeps its own scroll)
+      var all = B.querySelectorAll('div,nav,section,ul,p,span,figure');
+      for (j = 0; j < all.length; j++) {
+        var e = all[j]; if (e.scrollWidth <= e.clientWidth + 3 || !e.clientWidth) continue;
+        var cs = getComputedStyle(e); if (!/auto|scroll/.test(cs.overflowX)) continue;
+        if (e.querySelector('canvas') && !e.querySelector('button')) continue;   // drawn monitors and strips keep their own scroll
+        if (e.querySelector('table')) e.classList.add('__tw');
+        else if (/flex/.test(cs.display)) e.classList.add('__rw');
+      }
+    }
+  }
+  var t = 0; function later() { clearTimeout(t); t = setTimeout(fit, 150); }
+  addEventListener('resize', later); addEventListener('click', function () { setTimeout(later, 60); }, true);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(later); var watch = function () { var bx = document.querySelectorAll(BOX); for (var k = 0; k < bx.length; k++) if (!bx[k].__fitro) { bx[k].__fitro = 1; ro.observe(bx[k]); } }; setInterval(watch, 2000); setTimeout(watch, 500); }
+  var go = function () { fit(); setTimeout(fit, 1500); setInterval(function () { if (!document.hidden) fit(); }, 2500); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();

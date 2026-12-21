@@ -63,6 +63,13 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #opzoom.on{display:flex}#opzoom img{max-width:100%;max-height:calc(100% - 50px);border-radius:6px;background:#0b1116}
 .opchip{display:inline-block;margin:6px 0 2px;background:#14394a;color:#e6eef4;border:1px solid #2bc4e0;border-radius:14px;padding:4px 11px;font:600 12.5px system-ui,sans-serif;cursor:pointer}
 .opchip:hover{background:#1d4d63}
+.opfold{display:block;margin:4px 0 2px;max-width:100%;clear:both}
+.opfold>summary{display:inline-flex;align-items:center;gap:5px;list-style:none;cursor:pointer;background:#10222c;color:#9fd8e8;border:1px solid #2b6a7c;border-radius:12px;padding:2px 10px;font:600 12px system-ui,sans-serif;user-select:none;-webkit-user-select:none;width:auto!important;max-width:100%}
+.opfold>summary::-webkit-details-marker{display:none}.opfold>summary::marker{content:''}
+.opfold>summary .ar{display:inline-block;transition:transform .15s;font-size:10px}.opfold[open]>summary .ar{transform:rotate(90deg)}
+.opfold>summary:hover{border-color:#2bc4e0;color:#e6eef4}
+.opfold .opchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.opfold .opchip,aside .opfold .opchip{display:inline-block;width:auto!important;max-width:100%;margin:0;white-space:normal;text-align:left;padding:3px 10px;font-size:12px}
 @media(max-width:600px){#oppanel{left:6px!important;right:6px;width:auto!important;top:auto!important;bottom:6px;height:min(72vh,600px)!important;height:min(72dvh,600px)!important;resize:none}
 #opbtn{padding:8px 12px}#oppanel .hero figure{width:128px}#oppanel .hero img{width:128px;height:96px}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -230,23 +237,52 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   const match = txt => { const n = norm(txt); if (!n || n.length > 60) return null; const a = aliases(); if (a.has(n)) return a.get(n);
     const s = n.replace(/^(left|right|the) /, '').replace(/s$/, ''); return a.get(s) || a.get(s + 's') || null; };
   const HEADS = 'h2,h3,h4,.title,.ttl,.hd b,.card-title,b.name,strong.name,.et,[class$="title"],[class*="-title"],[class$="ttl"]';
+  // Chips sit in one small fold per card ("🔬 Break down ▸", closed unless the person opened one before), so they no
+  // longer take up the screen. Each chip remembers its heading: when that heading is replaced (a pane re-rendered) or
+  // renamed, its chip goes too, so chips can never pile up. A heading inside a big pane gets its fold right under it;
+  // only a small card with its own buttons gets the fold under the whole card.
+  const FOLDKEY = 'opfold:open';
+  const foldOpen = () => { try { return localStorage.getItem(FOLDKEY) === '1'; } catch (e) { return false; } };
+  const mkFold = () => {
+    const f = document.createElement('details'); f.className = 'opfold'; f.open = foldOpen();
+    f.innerHTML = '<summary title="Show or hide the buttons that open this organ\'s parts, layers, tissue and cells"><span class="ar">▶</span> 🔬 Break down</summary><div class="opchips"></div>';
+    f.addEventListener('toggle', () => { try { localStorage.setItem(FOLDKEY, f.open ? '1' : '0'); } catch (e) {} });
+    return f;
+  };
+  const BIG = el => !el || el.matches('aside,body,main,section,.pane,[role=tabpanel],[class*="pane"],[id^="p-"],[id$="pane"],[id$="Pane"]') || el.children.length > 8;
+  const prune = () => {
+    for (const c of document.querySelectorAll('.opfold .opchip')) {
+      const h = c._h; if (!h || !h.isConnected || h.textContent !== c._t) c.remove();
+    }
+    for (const f of document.querySelectorAll('.opfold')) {
+      const ch = f.querySelectorAll('.opchip'); if (!ch.length) { f.remove(); continue; }
+      f.querySelector('summary').lastChild.textContent = ch.length > 1 ? ` 🔬 Break down (${ch.length})` : ' 🔬 Break down';
+    }
+    // chips from older versions of this file, outside a fold
+    for (const c of document.querySelectorAll('.opchip:not([data-show])')) if (!c.closest('.opfold,#oppanel')) c.remove();
+  };
   const scan = root => {
     if (!root || !root.querySelectorAll || !Object.keys(D()).length) return;
     for (const h of root.querySelectorAll(HEADS)) {
-      if (h.closest('#oppanel,#simnav,#opzoom') || h.dataset.opd) continue;
+      if (h.closest('#oppanel,#simnav,#opzoom,.opfold') || h.dataset.opd) continue;
       const m = match(h.textContent); h.dataset.opd = '1'; h.dataset.opt = h.textContent; if (!m) continue;
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'opchip';
-      c.textContent = m[1] ? `🔬 ${m[0]}: ${m[1]}` : `🔬 Break down ${m[0]}`; c.title = 'Open its parts, layers, tissue and cells, with real images';
+      const par = h.parentElement, card = par && !BIG(par) && par.querySelector(':scope > button') ? par : null;
+      const at = card || h;
+      let f = at.nextElementSibling; if (!f || !f.classList.contains('opfold')) { f = mkFold(); at.insertAdjacentElement('afterend', f); if (card) f.style.margin = '6px 10px 0'; }
+      const key = m[0] + '|' + (m[1] || ''), box = f.querySelector('.opchips');
+      if ([...box.children].some(c => c._k === key)) continue;
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'opchip'; c._h = h; c._t = h.textContent; c._k = key;
+      c.textContent = m[1] ? `${m[0]}: ${m[1]}` : m[0]; c.title = 'Open its parts, layers, tissue and cells, with real images';
       c.onclick = e => { e.stopPropagation(); OrganParts.open(m[0], m[1]); };
-      const bar = h.parentElement && h.parentElement.querySelector(':scope > button') ? h.parentElement : h;
-      (bar === h ? h : bar).insertAdjacentElement('afterend', c); if (bar !== h) c.style.margin = '6px 10px 0';
+      box.appendChild(c);
     }
+    prune();
   };
   let pend = false;
-  new MutationObserver(ms => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { scan(n.parentElement || n); } }); })
+  new MutationObserver(ms => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !(n.classList && (n.classList.contains('opfold') || n.classList.contains('opchip')))) { scan(n.parentElement || n); } }); })
     .observe(document.documentElement, {childList: true, subtree: true});
   // titles that change text in place (one card element reused)
-  setInterval(() => { for (const h of document.querySelectorAll(HEADS)) { if (h.dataset.opd && h.dataset.opt !== h.textContent) { h.dataset.opt = h.textContent; const nx = h.nextElementSibling?.classList.contains('opchip') ? h.nextElementSibling : h.parentElement?.nextElementSibling; if (nx?.classList.contains('opchip')) nx.remove(); delete h.dataset.opd; } } scan(document.body); }, 1200);
+  setInterval(() => { for (const h of document.querySelectorAll(HEADS)) { if (h.dataset.opd && h.dataset.opt !== h.textContent) { h.dataset.opt = h.textContent; delete h.dataset.opd; } } scan(document.body); }, 1200);
 
   window.OrganParts = {open(o, p) { q.value = ''; deck = []; fcb.classList.remove('on'); organ(o, p); show(); }, list() { list(); show(); }, data: D};
 })();
