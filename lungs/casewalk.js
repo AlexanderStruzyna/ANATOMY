@@ -91,13 +91,18 @@
     c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(x0, y0 + h * i / 4); c.lineTo(x0 + w, y0 + h * i / 4); c.stroke(); }
     G.text(x0 + w / 2, y0 + h + 32, p.xlab || 'Time after treatment starts', {fs: 15, col: '#9fb3c2'});
     const marks = p.marks || []; marks.forEach((m, i) => { const mx = x0 + w * (m.at ?? (i + 1) / (marks.length + 1)); if ((mx - x0) / w > u) return; c.strokeStyle = 'rgba(95,208,138,.6)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(mx, y0); c.lineTo(mx, y0 + h); c.stroke(); c.setLineDash([]); if (G.lab) G.text(mx + 4, y0 + 14 + (i % 3) * 20, '💊 ' + m.n, {fs: 13, al: 'left', col: '#8fe0a8'}); });
+    const ends = [];
     for (const s of p.series || []) {
       c.strokeStyle = s.col; c.lineWidth = 4; c.beginPath();
       const N = 80; let lx = 0, ly = 0;
       for (let i = 0; i <= N * u; i++) { const f = i / N, v = s.f ? s.f(f) : s.a + (s.b - s.a) * ease(f * 1.3), yy = y0 + h * (1 - (v - s.lo) / (s.hi - s.lo)), xx = x0 + w * f; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); lx = xx; ly = yy; }
       c.stroke(); G.dot(lx, ly, 6, s.col, 10);
-      if (G.lab) G.text(lx + 10, ly - 12, s.n + ' ' + Math.round(s.f ? s.f(u) : s.a + (s.b - s.a) * ease(u * 1.3)) + (s.unit || ''), {fs: 15, al: 'left', col: s.col, w: 700});
+      if (G.lab) { const val = s.f ? s.f(u) : s.a + (s.b - s.a) * ease(u * 1.3); ends.push({x: lx, y: ly - 14, far: lx > x0 + w * .55, col: s.col, t: s.n + ' ' + (Math.abs(val) < 10 && (s.hi - s.lo) < 20 ? val.toFixed(1) : Math.round(val)) + (s.unit || '')}); }
     }
+    // labels: near the right edge they sit to the left of the point so they are never cut off; lines that end close together get their labels spread apart
+    ends.sort((a, b) => a.y - b.y); const gap = 22 * Math.max(1, G.fk || 1); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gap) ends[i].y = ends[i - 1].y + gap;
+    const over = ends.length ? ends[ends.length - 1].y - (y0 + h + 4) : 0; if (over > 0) for (const e of ends) e.y -= over;
+    for (const e of ends) G.text(e.x + (e.far ? -10 : 10), e.y, e.t, {fs: 15, al: e.far ? 'right' : 'left', col: e.col, w: 700});
   };
   // antibiotics killing bacteria, neutrophils clearing the debris
   A.tx_abx = (G, p) => {
