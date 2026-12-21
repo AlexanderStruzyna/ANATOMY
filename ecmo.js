@@ -4,7 +4,7 @@
 // the aorta, the stretched left ventricle, wet lungs, the arterial line and the numbers. Text and values: ecmodata.js.
 // One shared root file (not copied into the simulators). Loaded as <script type="module" src="../ecmo.js?v=N" data-sim="heart">.
 // three.js and the body load only when the window first opens. window.EcmoTypes = {open(id, step), close, list}; ?ecmo=<id>[&estep=n].
-import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=1';
+import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=2';
 const URLB = f => new URL(f, import.meta.url).href;
 let T, Orbit;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -18,7 +18,7 @@ export function solve(id, p) {
   const s = {k, va}; let q = p.q, qa = 0, qv = 0, R = 0;
   if (va) { qv = k === 'vav' ? q * (p.ven || 0) : 0; qa = q - qv; } else qv = q;
   if (k === 'vv') {
-    const base = id === 'vv-ff' ? .24 : id === 'vv-dl' ? (p.mal ? .5 : .08) : id === 'ecco2r' ? .05 : .16;
+    const base = id === 'vv-ff' ? .17 : id === 'vv-dl' ? (p.mal ? .5 : .08) : id === 'ecco2r' ? .05 : .16;
     R = clamp(base * (q / 4.5) * (p.d == null ? 1 : Math.exp((12 - p.d) / 9)), 0, .75);
   } else if (k === 'vp') R = .02; else if (k === 'vav') R = .12;
   // native left heart output
@@ -298,7 +298,7 @@ function balloon() {
 function path(pts, sat, o = {}) { const P = sampler(thin(pts), 160), n = o.n || 40; let L = 0; for (let i = 1; i < P.length; i++) L += P[i].distanceTo(P[i - 1]); W.paths.push({P, L, sat, on: o.on || (() => 5), u0: o.u0 || (() => 0), u1: o.u1 || (() => 1), r: o.r ?? .4, sp: o.sp || 5, sz: o.sz || .24, pulse: o.pulse, ph: [...Array(n)].map((_, i) => ({u: (i + Math.random() * .6) / n, x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 2 - 1, a: Math.random() * 6})) }); }
 function build(id, p) {
   W.dev.traverse(o => { if (o.geometry) o.geometry.dispose(); }); W.dev.clear(); W.lines = []; W.sats = []; W.paths = []; W.sites = {}; W.dpc = W.vent = W.iabp = null; W.built = id + '|' + (p.d ?? '') + '|' + (p.mal ?? '');
-  const small = id === 'ecco2r'; circuit(small); const V1 = x => x.qv, toRA = [RAp()], svcEnd = vp('svc', 1), dn = y => yU('ivc', y);
+  const small = id === 'ecco2r'; circuit(small); const V1 = x => x.qv, svcEnd = vp('svc', 1), toRA = id === 'vva' ? [RAp()] : [RAp(), svcEnd.clone().add(V(0, -.7, .1))], dn = y => yU('ivc', y);
   if (id === 'vv-fj') { const ry = svcEnd.y - 1; fem({u: dn(ry - p.d), holes: 11}); jugRet([svcEnd.clone().add(V(-.1, -1, .2))], .32); }
   else if (id === 'vv-ff') { fem({u: dn(122.5 - p.d), holes: 11}); const s = SITE.fv('L'); line([s.skin, ...s.in, ...run('ivc', .06, 1).map(q => q.add(V(.42, 0, .28))), RAp().add(V(.3, 0, .2))], .32, () => 1, {can: 1, holes: 3, hs: .5}); W.sites.vret = RAp(); W.sites.fvL = s.skin; line([W.pt.oxOut, V(CX + 11, 79, 18), V(-30, 70, 27), V(-10, 64, 27), V(4, 65, 24), s.skin.clone().addScaledVector(s.d, 5), s.skin], TR, () => 1); conn(s.skin.clone().addScaledVector(s.d, 2.4), s.d, .5); }
   else if (id === 'vv-dl') { const port = RAp().add(V(.35, .3, .35)); dual([RAp().add(V(-.1, .4, 0)), RAp().add(V(-.3, -1.8, 0)), ...run('ivc', 1, .86)], [port], .46); W.sites.port = port; path([port, ...(p.mal ? [port.clone().add(V(-1.1, 1, .5)), port.clone().add(V(-1.2, 2.2, -.2)), vp('svc', .8)] : [port.clone().lerp(TVp(), .5), TVp(), RVp()])], () => 1, {n: 60, r: .28, sp: 10, on: x => x.q, sz: .2}); }
