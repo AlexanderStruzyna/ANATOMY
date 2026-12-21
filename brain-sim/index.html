@@ -1508,7 +1508,7 @@ function buildEVD(){clearDev('evd');const g=new THREE.Group();G.dev.add(g);DEV.e
  /* tip: just in front of the foramen of Monro in the right frontal horn */
  let tip=V(-0.75,0.55,2.35);const rv=VENT.find(v=>/Right lateral/.test(v.userData.name));if(rv){const p=rv.geometry.attributes.position;let sx=0,sy=0,sz=0,n=0;for(let i=0;i<p.count;i++){const z=p.getZ(i)*rv.scale.z+rv.position.z;if(z>1.7&&z<2.8){sx+=p.getX(i)*rv.scale.x+rv.position.x;sy+=p.getY(i)*rv.scale.y+rv.position.y;sz+=z;n++}}if(n)tip=V(sx/n,sy/n,sz/n)}
  const out=entryS.clone().addScaledVector(dir,0.35);
- const cath=new THREE.Mesh(vtube([tip,tip.clone().lerp(out,0.5),out],0.1,{n:30,r:10}),DM.sil);cath.userData={name:'External ventricular drain (catheter)',info:'Silicone catheter through a burr hole at Kocher point (about 11 cm behind the nasion, 3 cm from the midline, usually right side) aimed at the ipsilateral medial canthus and tragus. The tip sits in the frontal horn near the foramen of Monro, about 6 to 7 cm deep.'};g.add(cath);PICK.push(cath);
+ const cath=new THREE.Mesh(vtube([tip,tip.clone().lerp(out,0.5),out],0.1,{n:30,r:10}),DM.sil);cath.userData={name:'External ventricular drain (catheter)',info:'Silicone catheter through a burr hole at Kocher point (about 11 cm behind the nasion, 3 cm from the midline, usually right side) aimed at the ipsilateral medial canthus and tragus. The tip sits in the frontal horn near the foramen of Monro, about 5 to 6.5 cm from the skull surface.'};g.add(cath);PICK.push(cath);
  for(let k=1;k<=3;k++){const p=tip.clone().lerp(out,k*0.12);const m=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.025,6,16),DM.stripe);m.position.copy(p);m.lookAt(out);g.add(m)}
  burr(entryS,dir,g);
  /* tunnelled under the scalp, then to the drainage system on the patient's right */
@@ -4066,12 +4066,13 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="txclear.js?v=1" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=241" defer></script>
-<script type="text/x-brainwait" src="devinfo.js?v=214" defer></script>
+<script type="text/x-brainwait" src="devinfo.js?v=242" defer></script>
 <script type="module" src="cutaway.js?v=214" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script type="text/x-brainwait" src="nt.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=214" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
+<script type="text/x-brainwait" src="evdreal.js?v=1" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=3" defer></script>
 <script type="text/x-brainwait" src="../caseindex.js?v=214" defer></script>
