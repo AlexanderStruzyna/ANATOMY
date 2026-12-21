@@ -260,7 +260,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     pan.innerHTML = `<div class="hd"><span class="tt">🎬 Step by step</span><button type="button" class="fd" title="Fold the box so you can see the 3D model">–</button><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀ Back</button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)">🧊 3D follows</button><button type="button" class="nx">Next ▶</button></div>
+<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)">🧊 3D follows</button><button type="button" class="rp" title="Play this step again, picture and 3D model together">↻ Replay</button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');
@@ -282,9 +282,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     q('.fd').onclick = () => { pan.classList.toggle('fold'); q('.fd').textContent = pan.classList.contains('fold') ? '▢' : '–'; if (!pan.classList.contains('fold')) setTimeout(size, 30); };
     q('.bk').onclick = () => go(step - 1);
     q('.nx').onclick = () => go(step + 1);
+    q('.rp').onclick = replay;
     q('.pl').onclick = () => { play = !play; playT = 0; q('.pl').classList.toggle('on', play); q('.pl').textContent = play ? '⏸ Pause' : '▶ Auto'; };
     q('.lb').onclick = () => { G.lab = !G.lab; q('.lb').classList.toggle('on', G.lab); };
-    q('.fw').onclick = () => { follow = !follow; store('follow', follow ? '1' : '0'); q('.fw').classList.toggle('on', follow); if (follow) doSync(); };
+    q('.fw').onclick = () => { follow = !follow; store('follow', follow ? '1' : '0'); q('.fw').classList.toggle('on', follow); if (follow) doSync(); else REG.unfollow && REG.unfollow(); ui(); };
     q('.fw').classList.toggle('on', follow);
     pan.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1); else if (e.key === 'Escape') close(); });
     cv.addEventListener('click', () => go(step + 1));
@@ -304,6 +305,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     prev = cur.steps[step]; prevT0 = stepT0; fadeT = 0; step = i; stepT0 = performance.now(); playT = 0;
     ui(); clearTimeout(syncTimer); syncTimer = setTimeout(doSync, 260);
   }
+  // play the step again from its start, in the picture and in the 3D model together
+  function replay() { if (!cur) return; prev = null; fadeT = 1; stepT0 = performance.now(); playT = 0; clearTimeout(syncTimer); doSync(); }
   function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } }
   function ui() {
     const q = s => pan.querySelector(s), s = cur.steps[step];
@@ -386,5 +389,5 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, follow: () => follow};
+  window.CaseWalk = {register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
 })();

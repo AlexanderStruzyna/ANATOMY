@@ -32,6 +32,9 @@ body.tdres #h2open{visibility:hidden!important}
 #bvrow:not(.more) button:not([data-b=best]):not([data-b=more]){display:none}#bvrow button[data-b=more]{border-style:dashed}
 /* a folded guide keeps Back and Next */
 #tour.fold #bvrow{display:none}#tour.fold{padding-bottom:3px!important}#tour.fold .tb{display:flex!important;margin-top:2px!important}
+/* a narrow guide: the title gets its own line instead of one word per line under the counter and buttons */
+#tour .th{flex-wrap:wrap;row-gap:4px;align-items:center}#tour .th b{flex:1 1 6em;min-width:min(6em,100%);overflow-wrap:break-word}#tour .th>span{white-space:nowrap}
+#tour .tb{flex-wrap:wrap;row-gap:4px}#tour .tb button{white-space:nowrap}#tour #tourD{flex:1 1 60px;flex-wrap:wrap;justify-content:center;min-width:0}
 #txUndoBar button{width:auto!important;padding-left:14px;padding-right:14px}
 #p-clin>.pvb .ph,#p-clin>.xsim .xh{cursor:pointer}#p-clin>.pvb .ph{padding-bottom:7px}
 #p-clin>.pvb .ph::after,#p-clin>.xsim .xh b::after{content:' ▾';color:#8fd0ff}
