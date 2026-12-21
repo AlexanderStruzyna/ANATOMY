@@ -4,15 +4,15 @@
 //   body model: cutbody.mpk + cutbody.json (tools/cutbody/build.mjs), loaded the first time someone zooms out.
 //   const B = makeBody({THREE, R3, st:() => st, key, spec, esc});   B.ui(wrap) adds the buttons, B.frame(now, v) moves the
 //   camera and draws (returns true when it also handled the labels), B.active() is true once the body is on screen.
-import {SITE} from './cutsites.js?v=310';
+import {SITE} from './cutsites.js?v=330';
 const here = f => new URL(f, import.meta.url).href;
 const COL = {bone:0xe9dcc0, rib:0xe9dcc0, brain:0xe59aa2, csf:0x6fd6ff, air:0xbfe3ee, gut:0xd99a80, lung:0xf0a9a4, heart:0xc0393f, liver:0x8e3b2f, gb:0x5d9a4a, panc:0xe8c080, spleen:0x7d2f4a, bowel:0xe0a58e, kidney:0x9c4a3a, uro:0xe9c65a, pros:0xc98f7a, uterus:0xe58ba0, ovary:0xf0c0b0, vagina:0xe7a0a8, skin:0xe8b49e};
 const FEM = /^(uterus|tubes|vagina)$/, MALE = /^(prostate|urethra)$/, ALWAYS_GHOST = /^(ribs|lungR|lungL|skull|bowel|colon|stomach|liver)$/;
 let DATA = null;
 function load(THREE) {
   return DATA || (DATA = (async () => {
-    const meta = await (await fetch(here('cutbody.json?v=310'))).json();
-    const buf = await (await import(here('nervous-system/meshpack.js?v=2'))).unpackMesh(here('cutbody.mpk?v=310'));
+    const meta = await (await fetch(here('cutbody.json?v=330'))).json();
+    const buf = await (await import(here('nervous-system/meshpack.js?v=2'))).unpackMesh(here('cutbody.mpk?v=330'));
     if (!buf) throw new Error('body model not available');
     let off = 0; const P = {};
     for (const p of meta.parts) {

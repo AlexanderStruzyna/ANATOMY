@@ -2,8 +2,8 @@
 // fascia, muscle, then the vessel, bladder, kidney or peritoneal cavity), with the device going in step by step
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
-import {makeBody} from '../cutbody.js?v=310';
-import {makeWhy} from '../cutfx.js?v=310';
+import {makeBody} from '../cutbody.js?v=330';
+import {makeWhy} from '../cutfx.js?v=330';
 import {THREE} from './core.js?v=282';
 import {OrbitControls} from './OrbitControls.js?v=282';
 import {CUT} from './cutspecs.js?v=282';

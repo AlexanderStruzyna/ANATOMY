@@ -7,7 +7,7 @@
 //   clot {at, s} · germs {p} bacteria crawl along a track, red glow at the end · leak {p, c} droplets · shock {p} nerve flashes
 //   block {at} blocked, flow stops · dusk {at, s} tissue goes dark · stray {p, r, c} device takes a wrong path · slip {d:[x,y]} device slides
 //   swell {at, s, c} soft swelling. Every one takes l: a label.
-import {WHY} from './cutwhy.js?v=310';
+import {WHY} from './cutwhy.js?v=330';
 const TABS = [['what', 'What'], ['why', 'Why'], ['how', 'How'], ['when', 'When'], ['comp', '⚠ Complications']];
 const para = (t, esc) => { const ls = (Array.isArray(t) ? t : [t]); return ls.length > 1 ? `<ul>${ls.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(ls[0])}</p>`; };
 

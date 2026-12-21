@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=282';
+import {OrbitControls} from './OrbitControls.js?v=300';
 export {THREE};
 
 export const LAYERS = [
@@ -32,6 +32,7 @@ export const U = {
   uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0},
   uSee:{value:0}, uSept:{value:0}, uCon:{value:1}, uPaceA:{value:new THREE.Vector4(0,0,0,99)}, uPaceV:{value:new THREE.Vector4(0,0,0,99)}, uPaceL:{value:new THREE.Vector4(0,0,0,99)}, uAVo:{value:1}, uSLo:{value:0}, uMRg:{value:0}, uTRg:{value:0}, uMSt:{value:0}, uMVP:{value:0}, uMVR:{value:0}, aR:{value:new THREE.Vector3()}, nR:{value:new THREE.Vector3()}, aL:{value:new THREE.Vector3()}, nL:{value:new THREE.Vector3()}, pvC:{value:new THREE.Vector3()}, pvN:{value:new THREE.Vector3()},
   cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
+  uHoleA:{value:new THREE.Vector4()}, uHoleN:{value:new THREE.Vector4(1, 0, 0, 1)}, uTrim:{value:new THREE.Vector4(0, 0, 0, 0)},   // a real hole through a septum (centre + radius, axis + half depth); while cut, vessels end uTrim.w from the heart
   apex:{value:new THREE.Vector3()}, avc:{value:new THREE.Vector3()}, avn:{value:new THREE.Vector3()}, sn:{value:new THREE.Vector3()}, sc:{value:new THREE.Vector3()},
 };
 
@@ -92,7 +93,11 @@ vec3 deform(vec3 p){
   return q;
 }
 `;
-const FRAG_HEAD = `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP;
+const HOLE = `uniform vec4 uHoleA,uHoleN,uTrim;
+bool inHole(vec3 p){ if(uHoleA.w<=0.0) return false; vec3 r=p-uHoleA.xyz; float h=dot(r,uHoleN.xyz); return abs(h)<uHoleN.w && length(r-uHoleN.xyz*h)<uHoleA.w; }
+bool trimmed(vec3 p){ return uTrim.w>0.0 && distance(p,uTrim.xyz)>uTrim.w; }
+`;
+const FRAG_HEAD = HOLE + `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP;
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
@@ -114,7 +119,7 @@ function heartMat(cat) {
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'valve' ? '\n transformed += valveMove(position);' : '') + (cat === 'peri' ? '\n transformed += normal*uEff;' : '') + (cat === 'wall' ? '\n transformed += objectNormal*smoothstep(0.55,0.95,aw.z)*0.035;' : ''));
     let body = `#include <color_fragment>
-      float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;`;
+      float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;` + (cat === 'wall' ? '\n if(inHole(vOP)) discard;' : ['aorta', 'cava', 'pa', 'pv'].includes(cat) ? '\n if(trimmed(vOP)) discard;' : '');
     if (cat === 'wall') body += `
       int ch = int(vAw.x*255.0+0.5), te = int(vAw.y*255.0+0.5);
       float fat = vAw.z;
@@ -164,7 +169,9 @@ function heartMat(cat) {
 
 let renderer, scene, camera, controls, capGroup, root, dirL, envTex;
 export const get = () => ({renderer, scene, camera, controls, root});
-const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+// The clip plane is always attached to every material and simply parked far away when nothing is cut: adding and removing it
+// made every shader compile again, which froze the picture each time a cutaway was opened or closed.
+const FAR = 1e5, clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), FAR), PLANES = [clipPlane];
 
 function envMap() {
   // soft studio: a few large bright panels give the wet, glistening highlights
@@ -178,7 +185,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=282').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=300').then(m => m.tune(renderer, redraw)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -186,8 +193,9 @@ export async function init(stage, onProgress) {
   envTex = envMap(); scene.environment = envTex;
   camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
   controls = new OrbitControls(camera, renderer.domElement);
-  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null, clip:PLANES, deform:{glsl:DEFORM, U}};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 7; controls.maxDistance = 120; controls.rotateSpeed = 0.8;
+  watchHand();
   scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a1d1b, 0.55));
   dirL = new THREE.DirectionalLight(0xfff1e6, 1.6); scene.add(dirL); scene.add(dirL.target);
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
@@ -196,6 +204,7 @@ export async function init(stage, onProgress) {
   const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=3').then(r => r.json())]);
   S.lmk = lmk;
   for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc','aR','nR','aL','nL']) U[k].value.copy(V3(lmk[k]));
+  U.uTrim.value.set(U.avc.value.x, U.avc.value.y, U.avc.value.z, 0);
   U.nR.value.normalize(); U.nL.value.normalize(); U.pvC.value.copy(V3(lmk.PV)); U.pvN.value.copy(V3(lmk.PV).sub(V3(lmk.cRV)).normalize());
   let expect = 0; for (const p of meta) { expect += ((p.v * 6 + 3) & ~3) + ((p.t * (p.w ? 12 : 6) + 3) & ~3) + ((p.v * p.a + 3) & ~3); }
   const buf = await fetchBin(onProgress, expect);
@@ -222,7 +231,7 @@ export async function init(stage, onProgress) {
 
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=282')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=300')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=3');
@@ -257,6 +266,7 @@ function matFor(cat) {
   const m = heartMat(cat);
   if (cat === 'peri') { m.transparent = true; m.opacity = 0.6; m.depthWrite = false; m.clearcoat = 0.25; m.side = THREE.FrontSide; m.roughness = 0.35; m.sheen = 0; m.envMapIntensity = 0.2; m.emissive = new THREE.Color(0x4a3c14); }
   if (cat === 'lung') { m.transparent = true; m.opacity = 0.5; m.depthWrite = false; }
+  m.clippingPlanes = PLANES;
   return (MATS[cat] = m);
 }
 export function addPart(p, g, matOverride) {
@@ -313,17 +323,28 @@ export function setAorticOpen(open) {
   }
 }
 
+let rW = 0, rH = 0;
 export function resize() {
   const el = renderer.domElement.parentElement; const w = el.clientWidth, h = el.clientHeight;
   if (!w || !h) return;
-  renderer.setSize(w, h, false); camera.aspect = w / h;
+  const grew = w !== rW || h !== rH;
+  if (grew) { rW = w; rH = h; renderer.setSize(w, h, false); }   // setSize wipes the picture, so only when the size really changed
+  frameShift();
+  if (grew) redraw();   // and draw straight away, or the view flashes black
+}
+export function redraw() { if (renderer && scene && camera) renderer.render(scene, camera); }
+function frameShift() {
+  const w = rW, h = rH; if (!w) return; camera.aspect = w / h;
   camera.fov = w / h < 0.8 ? 46 : 34;
-  if (S.shiftX) camera.setViewOffset(w, h, -S.shiftX, 0, w, h); else camera.clearViewOffset();
-  camera.zoom = S.shiftX ? Math.max(0.82, 1 - 0.8 * S.shiftX / w) : 1;   // and step back a little so it fits the part left uncovered
+  const x = S.shiftX || 0, y = S.shiftY || 0;
+  if (x || y) camera.setViewOffset(w, h, -x, -y, w, h); else camera.clearViewOffset();
+  camera.zoom = (1 - 0.18 * Math.min(1, Math.abs(x) / (w * 0.22))) * (1 - 1.5 * Math.min(0.25, Math.abs(y) / h));   // step back a little so it fits the part left uncovered
   camera.updateProjectionMatrix();
 }
-// slide the picture right by px so a panel over the left of the view does not cover the heart
-export function setShift(px) { px = Math.round(px || 0); if (px === (S.shiftX || 0)) return; S.shiftX = px; resize(); }
+// slide the picture sideways by px (eased) so a box over one side of the view does not cover the heart
+let shiftTo = 0, shiftToY = 0;
+export function setShift(px, py = 0) { py = Math.round(py); if (Math.abs(py - shiftToY) >= 6 || !py) shiftToY = py; px = Math.round(px || 0); if (Math.abs(px - shiftTo) < 12 && px !== 0) return; shiftTo = px; }
+function easeShift(dt) { const x = S.shiftX || 0, y = S.shiftY || 0; if (x === shiftTo && y === shiftToY) return; const d = shiftTo - x, e = shiftToY - y, k = Math.min(1, dt * 7); S.shiftX = Math.abs(d) < 0.6 ? shiftTo : x + d * k; S.shiftY = Math.abs(e) < 0.6 ? shiftToY : y + e * k; frameShift(); }
 
 const CUTHIDE = /^(Descending aorta|Brachiocephalic|Right common carotid|Left common carotid|Right subclavian|Left subclavian|Right brachiocephalic|Left brachiocephalic|Pulmonary trunk and arteries \(|Pulmonary veins \(in)/;
 // ---------------------------------------------------------------- visibility, highlight, see-through
@@ -335,6 +356,7 @@ export function applyVis() {
     if (S.iso && !S.iso.has(m.userData.id)) vis = false;
     if (m.userData.forceShow) vis = true;
     // in a cutaway, vessels far from the heart only get in the way of the cut face
+    if (S.cut.on && !S.see && c === 'peri') vis = false;   // on a cut the fluid and sac are drawn on the cut face
     if (S.cut.on && vis && CUTHIDE.test(m.userData.name || '')) vis = false;
     m.visible = vis;
   }
@@ -343,21 +365,31 @@ export function applyVis() {
     const m = MATS[k]; if (m.transparent !== S.see) m.needsUpdate = true; m.transparent = S.see; m.opacity = S.see ? op : 1; m.depthWrite = !S.see; }
   U.uTeach.value = S.teach ? 1 : 0;
   for (const [cat, c] of Object.entries(TEACH)) if (MATS[cat]) MATS[cat].color.setHex(S.teach ? c : COL[cat]);
-  buildCaps();
+  buildCaps(); buildFluid(); placeCaps();
 }
 
 // ---------------------------------------------------------------- cutaway with solid cut faces (stencil caps)
 export function setCut(on, n, d, name) {
   S.cut.on = on; if (n) S.cut.n.copy(n).normalize(); if (d !== undefined) S.cut.d = d; S.cut.name = name || S.cut.name;
   clipPlane.normal.copy(S.cut.n); clipPlane.constant = S.cut.d;
-  const planes = on ? [clipPlane] : [];
-  for (const m of Object.values(MATS)) { m.clippingPlanes = planes; m.needsUpdate = true; }
-  for (const m of S.extraMats || []) { m.clippingPlanes = planes; m.needsUpdate = true; }
+  if (!on) clipPlane.constant = FAR;
+  for (const m of S.extraMats || []) if (m.clippingPlanes !== PLANES) { m.clippingPlanes = PLANES; m.needsUpdate = true; }
+  U.uTrim.value.w = on ? 5.9 : 0;
   if (on && !distTex) buildDistTex();
   if (on && !vesTex) buildVesTex();
   applyVis();
 }
 export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
+// do the slow one-time work (cut-face fields, see-through and cut shaders) quietly after loading, not on the first tap
+export function warm() {
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout:4000}) : f => setTimeout(f, 200);
+  idle(() => { if (!distTex) buildDistTex(); idle(() => { if (!vesTex) buildVesTex(); idle(() => {
+    const ms = SEEM.map(k => MATS[k]).filter(Boolean), was = ms.map(m => [m.transparent, m.depthWrite]); if (S.see) return;
+    ms.forEach(m => { m.transparent = true; m.depthWrite = false; m.needsUpdate = true; }); try { renderer.compile(scene, camera); } catch (e) {}
+    ms.forEach((m, i) => { m.transparent = was[i][0]; m.depthWrite = was[i][1]; m.needsUpdate = true; });
+  }); }); });
+}
+const SEEM = ['wall', 'pap', 'aorta', 'cava', 'pa', 'pv'];
 // Cut faces of the heart wall: a 3D distance field to the wall surfaces (built once on the first cut) tells the cap how far
 // each point is from the endocardium (inner lining, facing a chamber) or the epicardium (outer surface, with fat in the grooves).
 // The cap shader turns that into a thin glistening endocardium, trabeculated inner muscle, mid-wall fibres running around the
@@ -392,6 +424,8 @@ function makeField(P, F, O) {
   const data = new Uint8Array(N * N * N * 4);
   for (let j = 0; j < N * N * N; j++) { const k = ids[j], d = k < 0 ? 1 : Math.min(1, Math.sqrt(dist[j]) / 0.9);
     data[4 * j] = d * 255; data[4 * j + 1] = k < 0 ? 0 : F[k] * 255; data[4 * j + 2] = k < 0 ? 0 : O[k] * 255; data[4 * j + 3] = 255; }
+  // soften the inner/outer and fat flags between neighbouring cells, so the cut face has smooth bands and not little squares
+  for (const c of [1, 2]) for (const st of [4, 4 * N, 4 * N * N]) for (let pass = 0; pass < 2; pass++) { const src = data.slice(); for (let i = st + c; i < data.length - st; i += 4) data[i] = (src[i - st] + 2 * src[i] + src[i + st]) >> 2; }
   const t = new THREE.Data3DTexture(data, N, N, N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType;
   t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t;
 }
@@ -414,8 +448,8 @@ vec3 capColour(vec3 w, inout float rough){
   vec3 ax = normalize(avc-apex), rel = p-apex; float h = dot(rel,ax); vec3 rad = rel-ax*h; float r = length(rad);
   vec3 b1 = normalize(cross(ax, vec3(0.0,0.0,1.0))), b2 = cross(ax,b1); float ang = atan(dot(rad,b1), dot(rad,b2));
   float fib = cn(vec3(r*16.0, h*2.5, ang*3.0)) * 0.6 + cn(vec3(r*40.0, h*6.0, ang*8.0)) * 0.4;
-  vec3 myo = s2l(vec3(0.53,0.105,0.095)) * (0.78 + 0.4*fib) * (0.9 + 0.2*cn(p*5.0));
-  myo = mix(myo, s2l(vec3(0.52,0.12,0.14)), 0.22*cn(p*2.0));                 // some regions darker and more purple
+  vec3 myo = s2l(vec3(0.60,0.225,0.19)) * (0.72 + 0.5*fib) * (0.9 + 0.2*cn(p*5.0));
+  myo = mix(myo, s2l(vec3(0.55,0.20,0.20)), 0.3*cn(p*2.0));                 // some regions darker and more purple
   // inner wall: trabeculated, darker, then a thin pale shiny endocardium
   float inner = 1.0-outer;
   float trab = inner * (1.0-smoothstep(0.15,0.55,d));
@@ -433,7 +467,7 @@ vec3 capColour(vec3 w, inout float rough){
 `;
 // Cut faces of vessels and other open meshes: instead of stencil counting (which leaks streaks where a tube is open-ended),
 // paint the inside (back faces) seen through the cut as if it were the cut surface, and put its depth on the cut plane.
-const VESFRAG = `
+const VESFRAG = HOLE + `
 uniform highp sampler3D uVes; uniform vec3 uDLo; uniform float uDSz; uniform vec3 uCapCol; uniform float uIsVes; uniform vec4 uPlane; uniform mat4 uProj;
 varying vec3 vW2;
 float vh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
@@ -450,6 +484,7 @@ function addBackCap(m) {
     sh.vertexShader = DEFORM + 'varying vec3 vW2;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);')
       .replace('#include <project_vertex>', '#include <project_vertex>\n vW2 = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = VESFRAG + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      if (uIsVes > 0.5 && trimmed(vW2)) discard;
       vec3 rd = normalize(vW2 - cameraPosition); float t = (uPlane.w - dot(uPlane.xyz, cameraPosition)) / dot(uPlane.xyz, rd);
       vec3 w = cameraPosition + rd*t;
       vec3 col = pow(uCapCol, vec3(1.0)) * (0.88 + 0.24*vnz(w*6.0));
@@ -503,8 +538,8 @@ function buildCaps() {
       cm.onBeforeCompile = sh => {
         Object.assign(sh.uniforms, U, {uDist:{value:distTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}});
         sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW = (modelMatrix*vec4(position,1.0)).xyz;');
-        sh.fragmentShader = 'varying vec3 vW;\nuniform highp sampler3D uDist; uniform vec3 uDLo; uniform float uDSz;\n' + DEFORM.replace('attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;', 'vec4 aw = vec4(0.0);') + CAPFRAG + sh.fragmentShader
-          .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = capColour(vW, rough2);')
+        sh.fragmentShader = 'varying vec3 vW;\nuniform highp sampler3D uDist; uniform vec3 uDLo; uniform float uDSz;\n' + DEFORM.replace('attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;', 'vec4 aw = vec4(0.0);') + HOLE + CAPFRAG + sh.fragmentShader
+          .replace('#include <color_fragment>', '#include <color_fragment>\n { vec3 hp = vW; for(int i=0;i<3;i++) hp = vW - (deform(hp) - hp); if(inHole(hp)) discard; }\n diffuseColor.rgb = capColour(vW, rough2);')
           .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = rough2;')
           .replace('void main() {', 'void main() {\n float rough2 = 0.45;');
       };
@@ -518,7 +553,24 @@ function buildCaps() {
   }
   placeCaps();
 }
+// fluid around the heart on the cut face: between the heart's outer surface and a thin tough pericardium, from the same
+// distance field (the drawn sac itself, sliced open, only left loose shards)
+let fluid = null;
+function buildFluid() {
+  if (!distTex) return; if (!fluid) {
+    const m = new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.22, transparent:true, depthWrite:false, side:THREE.DoubleSide});
+    m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, {uDist:{value:distTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}});
+      sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW = (modelMatrix*vec4(position,1.0)).xyz;');
+      sh.fragmentShader = 'varying vec3 vW;\nuniform highp sampler3D uDist; uniform vec3 uDLo; uniform float uDSz;\n' + DEFORM.replace('attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;', 'vec4 aw = vec4(0.0);') + CAPFRAG + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 p = vW; for(int i=0;i<3;i++) p = vW - (deform(p) - p); vec4 dv = texture(uDist, (p-uDLo)/uDSz); float d = dv.r*0.9, T = min(0.8, 0.12 + uEff*0.6);
+        if (dv.b < 0.5 || d > T || uEff < 0.08) discard; float sac = smoothstep(T-0.11, T-0.07, d);
+        diffuseColor.rgb = mix(s2l(vec3(0.86,0.68,0.32))*(0.8+0.3*cn(p*2.0)), s2l(vec3(0.93,0.87,0.72)), sac); diffuseColor.a = mix(0.9, 1.0, sac);`); };
+    m.customProgramCacheKey = () => 'effusion'; fluid = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), m); fluid.renderOrder = 24; fluid.raycast = () => {}; scene.add(fluid); }
+  fluid.visible = S.cut.on && !S.see;
+}
 function placeCaps() {
+  if (fluid) { const o = clipPlane.projectPoint(new THREE.Vector3(), new THREE.Vector3()); fluid.position.copy(o); fluid.lookAt(o.clone().sub(clipPlane.normal)); }
   const p = clipPlane.coplanarPoint(new THREE.Vector3());
   capPlaneU.set(-clipPlane.normal.x, -clipPlane.normal.y, -clipPlane.normal.z, clipPlane.constant);
   for (const c of caps) { c.position.copy(p); c.lookAt(p.clone().sub(clipPlane.normal)); }
@@ -542,14 +594,28 @@ export function flyTo(target, dir, dist, now) {
   const toPos = target.clone().addScaledVector(dir.clone().normalize(), dist);
   if (Math.abs(dir.clone().normalize().y) > 0.97) toPos.z += 0.01;
   if (now) { camera.position.copy(toPos); controls.target.copy(target); controls.update(); return; }
-  tween = {t:0, p0:camera.position.clone(), t0:controls.target.clone(), p1:toPos, t1:target.clone()};
+  // swing round the heart on an arc: a straight line between two views can pass right through it
+  const a = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)), b = new THREE.Spherical().setFromVector3(toPos.clone().sub(target));
+  if (Math.sin(a.phi) < 0.06) a.theta = b.theta; if (Math.sin(b.phi) < 0.06) b.theta = a.theta;   // looking straight up or down: do not spin
+  let dth = b.theta - a.theta; while (dth > Math.PI) dth -= 2 * Math.PI; while (dth < -Math.PI) dth += 2 * Math.PI;
+  const move = Math.abs(dth) + Math.abs(b.phi - a.phi) + Math.abs(Math.log(b.radius / a.radius)) + controls.target.distanceTo(target) / 12;
+  if (move < 0.01) { tween = null; return; }
+  tween = {t:0, a, b, dth, t0:controls.target.clone(), t1:target.clone(), dur:Math.min(1.5, 0.6 + 0.3 * move)};
 }
+// a hand on the model always wins over a camera move that is still running
+export function stopFly() { tween = null; }
+export const flying = () => !!tween;
+let held = false;
+function watchHand() { controls.addEventListener('start', () => { held = true; tween = null; }); controls.addEventListener('end', () => { held = false; }); }
 export function tick(dt) {
+  easeShift(dt);
   if (tween) {
-    tween.t = Math.min(1, tween.t + dt / 0.7); const e = tween.t < 0.5 ? 2 * tween.t * tween.t : 1 - Math.pow(-2 * tween.t + 2, 2) / 2;
-    camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e);
-    if (tween.t >= 1) tween = null;
+    tween.t = Math.min(1, tween.t + Math.min(dt, 0.1) / tween.dur); const u = tween.t, e = u * u * u * (u * (6 * u - 15) + 10), {a, b} = tween;
+    const s = new THREE.Spherical(a.radius * Math.pow(b.radius / a.radius, e), a.phi + (b.phi - a.phi) * e, a.theta + tween.dth * e);
+    controls.target.lerpVectors(tween.t0, tween.t1, e); camera.position.setFromSpherical(s).add(controls.target);
+    if (u >= 1) tween = null; skip3D = false;
   }
+  if (held) skip3D = false;   // every frame while the model is being moved
   controls.update();
   dirL.position.copy(camera.position).add(new THREE.Vector3(6, 12, 4)); dirL.target.position.copy(controls.target);
   if (skip3D) { skip3D = false; return; }

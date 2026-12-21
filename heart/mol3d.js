@@ -7,15 +7,15 @@
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
-import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=260';
+import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=300';
 // mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
-import {NAK} from './mol3dnak.js?v=260';
-import {KIDNEY} from './mol3dkid.js?v=260';   // real-structure kidney scenes (engine: mol3dreal.js)
-import {ALL, SUGGEST2} from './mol3dall.js?v=260';   // real-structure scenes for every simulator (template: mol3dtpl.js)
-import {ALL2, SUGGEST3} from './mol3dall2.js?v=260';   // batch 3
-import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=260';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
-import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=260';   // batch 5: more everyday US medicines
-import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=260';   // physiology scenes: the cardiac action potential and EKG
+import {NAK} from './mol3dnak.js?v=300';
+import {KIDNEY} from './mol3dkid.js?v=300';   // real-structure kidney scenes (engine: mol3dreal.js)
+import {ALL, SUGGEST2} from './mol3dall.js?v=300';   // real-structure scenes for every simulator (template: mol3dtpl.js)
+import {ALL2, SUGGEST3} from './mol3dall2.js?v=300';   // batch 3
+import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=300';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
+import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=300';   // batch 5: more everyday US medicines
+import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=300';   // physiology scenes: the cardiac action potential and EKG
 const SCENES = [NAK, ...KIDNEY, ...PHYS, ...ALL, ...ALL2, ...ALL4, ...ALL5, ...S1.filter(s => s.id !== 'nak')];
 for (const k in SUGGEST2) SUGGEST[k] = [...new Set([...SUGGEST2[k], ...(SUGGEST3[k] || []), ...(SUGGEST[k] || [])])];
 for (const k in SUGGEST4) SUGGEST[k] = [...new Set([...(SUGGEST[k] || []).slice(0, 4), ...SUGGEST4[k], ...(SUGGEST[k] || [])])];
@@ -310,9 +310,10 @@ Object.assign(KW, KW4, KW5);
 const count = (re, t) => (t.match(re) || []).length;
 function related(panel) {   // the scene that best fits an animation panel, or null
   const c = panel.cloneNode(true); c.querySelectorAll('select,button,.ctl,canvas').forEach(e => e.remove());
-  const title = [...panel.querySelectorAll('select')].map(s => s.selectedOptions[0]?.textContent || '').join(' ') + ' ' + [...c.querySelectorAll('h3,h4,.title,.ti,.nm')].map(e => e.textContent).join(' ');
+  const title = [...panel.querySelectorAll('select')].map(s => s.selectedOptions[0]?.textContent || '').join(' ') + ' ' + [...c.querySelectorAll('h3,h4,.title,.ti,.nm,b.st')].map(e => e.textContent).join(' ');
   const body = c.textContent || '', pref = SUGGEST[SIM] || []; let best = null, bs = 0;
-  for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; const sc = count(re, title) * 4 + Math.min(4, count(re, body)) + (pref.includes(s.id) ? .5 : 0); if (sc >= 1 && sc > bs) { bs = sc; best = s; } }
+  for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; let sc = count(re, title) * 4 + Math.min(4, count(re, body)) + (pref.includes(s.id) ? .5 : 0); { const at = body.search(new RegExp(re.source, 'i')); if (sc && at >= 0) sc += 1.5 * (1 - Math.min(1, at / 400)); }   // what the text names first counts more
+    if (sc >= 1 && sc > bs) { bs = sc; best = s; } }
   return best;
 }
 const SHORT = {ap: 'Action potential and EKG', a2d: 'Gabapentin target (α2δ)', txa: 'Tranexamic acid target', cn: 'Calcineurin and tacrolimus', tr: 'Thyroid hormone receptor', cyslt1: 'Leukotriene receptor', h1r: 'Histamine H1 receptor', v2r: 'V2 receptor', ncc: 'Thiazide target (NCC)', nak: 'Sodium-potassium pump', kinesin: 'Kinesin', actomyosin: 'Actin and myosin', atpsyn: 'ATP synthase', clot: 'A clot forming', gpcr: 'Beta receptor'};

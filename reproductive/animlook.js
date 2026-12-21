@@ -1,31 +1,15 @@
-// Shared "Realistic / Simple" look for every animation in the ANATOMY simulators.
-// Realistic (the default) draws cells with organelles that move, membranes whose lipids jostle, blood cells that tumble
-// and roll, tissue cut faces with their real microscopic make-up (fat cells, muscle fibers, osteons, collagen), wet
-// light on 3D cutaways and microscope-style lighting on the 2D scenes. Simple keeps the earlier flat, clear drawings.
-// The choice is one setting for the whole app (localStorage anim:look) and every engine listens for changes:
-//   window.AnimLook = {real(), set(bool), toggle(), on(fn), button(className), tex(kind) -> 512px canvas,
-//                      env3(THREE, renderer), blood3(THREE), bloodCanvas(venous), VESSEL}
+// The realistic look for every animation in the ANATOMY simulators: real tissue textures, wet light on 3D cutaways and
+// microscope-style lighting on the 2D scenes.
+//   window.AnimLook = {real() -> always true, tex(kind) -> 512px canvas, env3(THREE, renderer), blood3(THREE),
+//                      bloodCanvas(venous), VESSEL}  (set, toggle, on, button: stubs from the old Simple switch)
 // Used by cellview.js (What's happening), casewalk.js (Step by step), cutaway.js (Insertion cutaways, root + renal).
 (() => {
   if (window.AnimLook) return;
-  const KEY = 'anim:look', fns = new Set();
-  let real = true;
-  try { real = localStorage.getItem(KEY) !== 'simple'; } catch (e) {}
-  const set = v => {
-    real = !!v; try { localStorage.setItem(KEY, real ? 'real' : 'simple'); } catch (e) {}
-    for (const f of fns) try { f(real); } catch (e) { console.warn('animlook', e); }
-    for (const b of document.querySelectorAll('button.alook')) paint(b);
-  };
-  const paint = b => {
-    b.textContent = real ? '🎞 Realistic' : '◻ Simple diagram';
-    b.title = real ? 'Realistic look: real cell and tissue detail, moving organelles, wet light. Tap for the simple look.' : 'Simple look: a flat textbook diagram (flat colors, crisp outlines, no shading or texture). Tap for the realistic look.';
-    b.setAttribute('aria-pressed', String(real)); b.classList.toggle('on', real);
-  };
-  const button = (cls = '') => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = ('alook ' + cls).trim();
-    b.addEventListener('click', e => { e.stopPropagation(); set(!real); }); paint(b); return b;
-  };
-  addEventListener('storage', e => { if (e.key === KEY) set(e.newValue !== 'simple'); });
+  // 2026-12-21 (Alex): only the realistic look. The switch is gone; set, toggle and button stay as harmless stubs because
+  // the players still call them, and an old saved "simple" choice is cleared.
+  try { localStorage.removeItem('anim:look'); } catch (e) {}
+  const real = true, set = () => {}, button = () => { const b = document.createElement('span'); b.hidden = true; return b; };
+  const fns = new Set();
 
   // ---------------------------------------------------------------- tissue textures (cut faces)
   // 512 x 512, tile left-right (and top-bottom unless the tissue is layered), gross colour with the microscopic make-up visible
