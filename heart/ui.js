@@ -1782,6 +1782,7 @@ function defectFrame() {
       d.tag.style.display = '';
       if (!d.g.userData.at) { d.tag.style.transform = `translate(${p.x + 18}px,${p.y - 40}px)`; continue; }
       // a real hole: keep the tag clear of it and point to it with a line
+      { const L = LES.state(), n = [...d.tag.childNodes].find(q => q.nodeType === 3), t = L.closed && L.deploy > 6.5 && L.on === 'asd' ? 'Closed by the device' : (d.tag.dataset.t ||= n?.nodeValue || ''); if (n && t && n.nodeValue !== t) n.nodeValue = t; }
       let ln = d.tag.querySelector('i'); if (!ln) { ln = el('i', {class:'tagline'}); d.tag.append(ln); }
       const w = d.tag.offsetWidth, tx = Math.min(p.x + 70, cv.clientWidth - w - 8), ty = Math.max(($('#w3cap')?.hidden === false ? $('#w3cap').offsetTop + $('#w3cap').offsetHeight : 88) + 8, p.y - 120);
       d.tag.style.margin = '0'; d.tag.style.transform = `translate(${tx}px,${ty}px)`; const x0 = 16, y0 = 24, dx = p.x - tx - x0, dy = p.y - ty - y0;
