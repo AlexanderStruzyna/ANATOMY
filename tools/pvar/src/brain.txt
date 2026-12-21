@@ -121,3 +121,223 @@
 - tx | Desmopressin 0.3 microgram/kg IV for uremic platelet dysfunction; delay the next heparin-based dialysis or run it without heparin.
 - watch | Hemodialysis causes fluid shifts that can raise ICP; slower dialysis (or CRRT) is safer in the first days.
 * The kidney failure changes clotting, drug clearance and the dialysis plan, not the BP target.
+
+## brain-sim sah
+### 💊 | On warfarin for a mechanical mitral valve, INR 2.8
+> Same ruptured anterior communicating aneurysm, but the patient takes warfarin for a mechanical mitral valve; INR 2.8.
+- tx | Reverse now: 4-factor prothrombin complex concentrate (dose by INR and weight) plus vitamin K 10 mg IV. Recheck the INR 15 to 30 minutes later; aim under 1.4.
+- tx | Secure the aneurysm as early as possible. Until it is secured, a second bleed is the main killer and anticoagulation makes it far more likely.
+- watch | The valve can clot while anticoagulation is held. Decide the restart date with cardiology and neurosurgery: usually IV heparin without a bolus a few days after the aneurysm is secured, warfarin later.
+- avoid | Do not leave the INR "to drift down". Do not use plasma alone when PCC is available.
+- target | Systolic BP under 160 until secured, smooth, with no sudden drops.
+* Two clocks run against each other: the aneurysm can rebleed today, the valve can clot over days. The bleed is the faster killer, so reverse first and bridge back early once the aneurysm is closed.
+
+### 🤰 | Pregnant, 30 weeks
+> Same ruptured aneurysm in a 33-year-old at 30 weeks of pregnancy.
+- test | CT, CT angiography and catheter angiography are done as usual, with abdominal shielding. Do not delay imaging for the pregnancy.
+- tx | Secure the aneurysm (coiling or clipping) exactly as in a non-pregnant patient, before delivery unless the mother or fetus is failing.
+- tx | Nimodipine is still given for 21 days; watch BP closely because a drop in the mother's pressure cuts placental flow.
+- ddx | Thunderclap headache in pregnancy: also think eclampsia with PRES, reversible cerebral vasoconstriction, cerebral venous thrombosis, pituitary apoplexy and artery dissection.
+- target | Left lateral tilt, continuous fetal monitoring, obstetrics and neonatal team involved from the first hour.
+- watch | With a secured aneurysm the way of delivery follows obstetric reasons. With an unsecured one, cesarean delivery or a pain-free assisted delivery avoids pushing.
+* The best thing for the baby is a mother whose aneurysm is closed. Almost every part of SAH care stays the same in pregnancy.
+
+### 🫀 | Stunned heart: ejection fraction 25%, lungs wet
+> Same bleed, but 6 hours later troponin is 2.4 ng/mL, the ECG shows deep T-wave inversion and echo shows an ejection fraction of 25% with pulmonary edema.
+- ddx | Neurogenic stress cardiomyopathy: a catecholamine surge from the bleed stuns the heart. The wall-motion pattern does not follow one coronary artery. A true heart attack is possible but much less likely.
+- tx | Do not delay securing the aneurysm for the heart. Do not send the patient for coronary angiography with blood thinners before the aneurysm is closed.
+- tx | If blood pressure needs support for vasospasm, add an inotrope (dobutamine or milrinone) instead of pushing a pure vasoconstrictor against a weak ventricle.
+- target | Normal volume, not extra volume: wet lungs lower brain oxygen. Keep SpO2 over 94% and the fluid balance even.
+- watch | It usually recovers in days to 2 weeks. Repeat the echo. It marks a more severe bleed and a higher risk of delayed ischemia.
+* The heart is injured by the brain here. Treat the brain's cause, support the heart, and it comes back.
+
+## brain-sim edh
+### 🧒 | 8-year-old, 26 kg, fell off a bicycle
+> Same right epidural hematoma, in an 8-year-old (26 kg) who fell from a bicycle without a helmet.
+- watch | Children often skip the classic lucid interval: vomiting, sleepiness and irritability can be the only warning. A normal first exam does not rule it out.
+- dose | Hypertonic saline 3%: 2 to 5 mL/kg (50 to 130 mL here) over 10 to 20 minutes. Mannitol 0.5 to 1 g/kg (13 to 26 g). Use the tube size and drug doses for weight.
+- test | Use the pediatric GCS for the verbal score. Blood volume is only about 80 mL/kg (2 L here), so a scalp wound plus the hematoma can cause shock in a small child: check hemoglobin early.
+- tx | Same surgery and same urgency: craniotomy and evacuation. Children recover better than adults if the clot is out before the pupil blows for long.
+- ddx | If the story does not fit the injury, or there are bruises of different ages or retinal hemorrhages, think abusive head trauma and involve child protection.
+* The physiology is the same but the margins are smaller: less blood to lose, faster decline, and every dose by weight.
+
+### 💊 | On rivaroxaban, last dose this morning
+> Same epidural hematoma, but the patient takes rivaroxaban for a past leg clot; last dose 5 hours ago.
+- tx | Reverse on the way to the operating room: 4-factor prothrombin complex concentrate, about 50 units/kg. Andexanet alfa was withdrawn from the US market in December 2025.
+- avoid | Do not wait for an anti-Xa level before reversing or operating. A normal INR does not mean the drug is gone.
+- watch | Expect more bleeding in the scalp, bone and epidural space, and a higher chance of the clot coming back. Repeat the CT after surgery and with any change.
+- test | Creatinine matters: rivaroxaban lingers when the kidneys are weak. Send a type and screen and fibrinogen.
+* Surgery is still the cure. Reversal runs at the same time; it never waits its turn.
+
+### 🚑 | Small hospital, neurosurgeon 90 minutes away
+> Same patient, same blown right pupil, but in a rural emergency department with no neurosurgeon on site.
+- tx | Buy time in this order: airway and normal oxygen, head up 30° with the neck free, hypertonic saline or mannitol, then brief hyperventilation (PaCO2 30 to 35) only while the pupil is blown.
+- tx | Call the neurosurgeon and the transfer team at once, send the images electronically, and move the patient. Do not repeat scans or wait for results that will not change the plan.
+- tx | If herniation continues and transfer will take more than about an hour, an emergency burr hole or small craniectomy over the clot by a trained local doctor, guided by the neurosurgeon by phone, can save a life.
+- avoid | Do not let low blood pressure or low oxygen happen in the ambulance or helicopter: one episode of either doubles the damage.
+- target | Systolic BP at least 110, SpO2 over 94%, sodium rising, glucose normal, sedated and not coughing for the journey.
+* Time to decompression decides the outcome. Everything before the neurosurgeon is about shortening that time or making the brain survive it.
+
+## brain-sim csdh
+### 💊 | On apixaban for atrial fibrillation
+> Same left chronic subdural, but the patient takes apixaban for atrial fibrillation (CHA2DS2-VASc 5).
+- tx | Hold the apixaban. With weakness and midline shift, reverse with 4-factor prothrombin complex concentrate before surgery; if stable and surgery can wait, 48 hours off the drug with normal kidneys is enough.
+- watch | Recurrence is more common on anticoagulants. Repeat the CT before any restart.
+- target | Restart is a judgment between stroke and re-bleeding: commonly 2 to 4 weeks after surgery once the CT is stable, earlier for very high clot risk.
+- tx | If the subdural recurs or anticoagulation can never be safe, ask about middle meningeal artery embolization and left atrial appendage closure.
+* The blood thinner did not cause the fall, but it decides how the membrane bleeds afterward. The restart date is planned, not forgotten.
+
+### 🔁 | Back 3 weeks after burr holes, collection has returned
+> Same patient returns 3 weeks after burr-hole drainage with headache and a weak right hand again; the CT shows the collection has refilled.
+- tx | Middle meningeal artery embolization, alone or added to repeat drainage. It cuts off the leaky membrane's blood supply; in the EMBOLISE and STEM trials (2024) it meant fewer recurrences and repeat operations.
+- tx | Repeat drainage if there is weakness or shift; leave a subdural drain for 24 to 48 hours, which itself halves recurrence.
+- test | Look for why it recurred: antiplatelet or anticoagulant drugs, low platelets, brain atrophy with a large space, a mixed-density clot with membranes.
+- avoid | Dexamethasone is not recommended: in the Dex-CSDH trial it lowered recurrence but left patients with worse function and more side effects.
+* A chronic subdural is a disease of the membrane, not just a pool of old blood. If the membrane keeps bleeding, treat its artery.
+
+### 🪶 | Small collection, headache only
+> A similar patient with a thin (8 mm) chronic subdural, no midline shift, a mild headache and a normal exam.
+- tx | No surgery now. Watch, with a repeat CT in 2 to 4 weeks or sooner with any new symptom. Many small ones shrink on their own.
+- tx | Stop aspirin or other blood thinners for a time if the reason for taking them allows.
+- avoid | No routine dexamethasone and no seizure drugs "just in case".
+- watch | Teach the family the warning signs: worse headache, new weakness, confusion, sleepiness, unsteady walking, a seizure.
+- ddx | A thin collection in an older adult can also be a hygroma (CSF) or simply atrophy; density on CT tells them apart.
+* Surgery is for symptoms or pressure, not for the picture. The plan is a date for the next scan and a clear list of reasons to come back early.
+
+## brain-sim gbm
+### ⚡ | First seizure brought them in
+> Same left frontal glioblastoma, but the first sign was a generalized seizure at work.
+- tx | Start a seizure medicine after the first seizure: levetiracetam 500 to 1,000 mg twice daily is the usual choice.
+- avoid | Avoid phenytoin, carbamazepine and phenobarbital for long-term use: they speed up the liver's clearing of chemotherapy and dexamethasone.
+- avoid | If a patient with a brain tumor has never had a seizure, do not start preventive seizure medicine; around surgery it can be given briefly and stopped after about a week.
+- watch | Levetiracetam can cause irritability and low mood, which is easy to blame on the frontal tumor or the steroids. Ask the family.
+- target | No driving until seizure-free for the period the state requires; put this in writing.
+* One seizure with a structural cause means a high chance of another, so treatment starts now. The drug is chosen to stay out of the way of chemotherapy.
+
+### 👵 | 78 years old and frail
+> Same tumor in a 78-year-old who needs help with shopping and tires easily (Karnofsky 60).
+- tx | Shorter radiation: 40 Gy in 15 treatments over 3 weeks, with temozolomide if fit enough, gives survival as good as the 6-week course in older patients.
+- test | MGMT promoter methylation matters most here: if methylated, temozolomide alone is a reasonable choice; if unmethylated, short-course radiation alone.
+- tx | Surgery is still considered when it will relieve pressure or symptoms; a biopsy alone is an option for a deep tumor.
+- target | Bring palliative care in at diagnosis, alongside treatment. Ask early what matters most to the patient: time, thinking clearly, or being at home.
+- watch | Steroid side effects hit harder: confusion, high glucose, weak thigh muscles and falls. Use the lowest dose that controls symptoms.
+* The goal shifts from the longest survival to the best weeks. Less treatment time in hospital is itself a benefit.
+
+### 💊 | Three weeks into dexamethasone
+> Same patient 3 weeks after starting dexamethasone 4 mg four times daily, now with glucose 310 mg/dL, trouble rising from a chair and a swollen left calf.
+- test | Leg ultrasound today: glioblastoma has one of the highest clot rates of any cancer (20 to 30%), and weakness plus steroids add to it.
+- tx | A leg clot is treated with full anticoagulation (low-molecular-weight heparin or a DOAC) even with a brain tumor, unless the tumor has bled. A filter is the fallback only when anticoagulation is impossible.
+- tx | Taper dexamethasone to the lowest dose that controls symptoms, often 2 to 4 mg daily after surgery. Treat the glucose with insulin while the dose is high.
+- tx | During radiation with temozolomide, give Pneumocystis prevention (trimethoprim-sulfamethoxazole), especially on steroids or with low lymphocytes.
+- watch | Thigh weakness from steroids starts within weeks; it improves only as the dose falls. Also watch mood, sleep, stomach bleeding and thrush.
+* Dexamethasone treats the swelling, not the tumor, and its cost rises every week. Plan the taper on the day you start it.
+
+## brain-sim cvst
+### 🤱 | 10 days after delivery, breastfeeding
+> Same superior sagittal sinus thrombosis in a 29-year-old 10 days after a cesarean delivery.
+- tx | Low-molecular-weight heparin at treatment dose. It does not pass into breast milk in a meaningful amount.
+- tx | Warfarin is safe while breastfeeding and can replace the injections later. DOACs are avoided while breastfeeding.
+- target | Treat for at least 3 months, and always through 6 weeks after delivery.
+- watch | In a future pregnancy, preventive low-molecular-weight heparin through pregnancy and 6 weeks after is recommended.
+- ddx | Postpartum headache with seizure: also eclampsia (can appear up to 6 weeks after delivery), PRES, reversible cerebral vasoconstriction and low-pressure headache after an epidural.
+* Pregnancy and the weeks after it are the most common setting for this disease in young women. A past clot does not rule out another pregnancy.
+
+### 🩸 | With a bleeding venous infarct on CT
+> Same sinus thrombosis, but the CT shows a 3 cm hemorrhagic infarct in the right parietal lobe.
+- tx | Still anticoagulate with heparin. The bleeding comes from back-pressure in blocked veins, and opening the veins is what stops it.
+- tx | Choose low-molecular-weight heparin for most patients; unfractionated heparin if surgery or a procedure may be needed soon, because it can be stopped and reversed quickly.
+- watch | Hourly neuro checks and a repeat CT at about 24 hours or with any decline. If the hemorrhage grows with shift, call neurosurgery: decompressive craniectomy saves lives here, with good recovery in many.
+- tx | If the patient worsens despite heparin, endovascular clot removal can be tried in an experienced center; routine use showed no benefit (TO-ACT).
+- avoid | Do not hold anticoagulation because of the hemorrhage, and do not give thrombolysis through a vein.
+* This is the one brain hemorrhage that is treated with a blood thinner. The bleed is a result of the clot, so treating the clot treats the bleed.
+
+### 🧪 | Platelets fell to 48 on day 8 of heparin
+> Same patient on day 8 of heparin: platelets have fallen from 260 to 48 ×10³/µL and a new leg clot has appeared.
+- ddx | Heparin-induced thrombocytopenia: antibodies to platelet factor 4 and heparin switch platelets on, so the count falls while new clots form. Timing (day 5 to 10) and a fall of more than half fit.
+- test | Score the 4Ts, send the PF4 antibody test and a functional test (serotonin release). Do not wait for results if the score is intermediate or high.
+- tx | Stop every form of heparin, including flushes and coated lines. Start a non-heparin anticoagulant: argatroban or bivalirudin, or fondaparinux or a DOAC when stable.
+- avoid | No warfarin until platelets are back above 150: started early it can cause skin necrosis and limb gangrene. No platelet transfusion unless there is serious bleeding.
+- target | List heparin as an allergy. Anticoagulate for at least 3 months because a clot has formed.
+* A falling platelet count on heparin with a new clot is HIT until proven otherwise. The fix is a different anticoagulant, never less anticoagulation.
+
+## brain-sim eawd
+### 🫁 | Cirrhosis with ascites
+> Same delirium tremens on day 3, in a patient with alcohol-related cirrhosis, ascites, INR 1.7 and bilirubin 3.2 mg/dL.
+- tx | Use lorazepam (or oxazepam by mouth): the failing liver clears them without building up active breakdown products. Diazepam and chlordiazepoxide pile up for days.
+- ddx | Confusion here has several possible causes at once: withdrawal, hepatic encephalopathy, Wernicke encephalopathy, infection (tap the ascites), low glucose, low sodium and a subdural after a fall.
+- tx | Give lactulose if encephalopathy is likely, thiamine 500 mg IV three times daily before any glucose, and replace magnesium, potassium and phosphate.
+- watch | Oversedation tips the patient into encephalopathy and aspiration. Dose to symptoms with a score, not by the clock.
+- test | CT head with a low threshold: poor clotting and falls make a subdural easy to miss.
+* The treatment is the same class of drug, chosen for how the liver handles it. The bigger task is not missing the second and third cause of confusion.
+
+### 🚨 | Still agitated after 40 mg of lorazepam
+> Same patient, still shaking, hallucinating and pulling at lines after 40 mg of IV lorazepam in 3 hours.
+- ddx | Benzodiazepine-resistant delirium tremens. Before escalating, re-check for another cause: infection, bleeding, low glucose, drug overdose, other withdrawal.
+- dose | Phenobarbital: about 10 mg/kg of ideal body weight IV as a load, or 130 to 260 mg IV repeated every 15 to 30 minutes to effect, in a monitored bed.
+- tx | If still uncontrolled: intubate and run propofol. Dexmedetomidine can calm the patient and lower the benzodiazepine need, but it does not prevent seizures, so it is only an add-on.
+- watch | Breathing and blood pressure fall when phenobarbital is stacked on large benzodiazepine doses. Have airway equipment ready.
+- avoid | Haloperidol alone lowers the seizure threshold and does not treat withdrawal. Restraints without sedation raise temperature and muscle breakdown.
+* When the receptor no longer answers benzodiazepines, switch to a drug that works on it a different way; do not keep doubling the same one.
+
+### 🤕 | Found on the floor, unknown time down
+> Same delirium tremens, but the patient was found on the bathroom floor by a neighbor after an unknown time, with a bruise over the left temple.
+- test | CT head and cervical spine before attributing everything to withdrawal: subdural hematoma is common after falls in heavy drinkers.
+- test | Creatine kinase, potassium, creatinine and urine for myoglobin: long lie plus tremor and seizures cause muscle breakdown. Chest X-ray for aspiration.
+- tx | If CK is in the thousands, give generous IV fluid to keep urine above 200 mL/h and watch potassium and calcium.
+- watch | Check temperature (cold from the floor or hot from infection), pressure areas and compartments of the limbs lain on.
+- ddx | A fixed, one-sided weakness, an unequal pupil or a decline that does not track the tremor points to a structural cause, not withdrawal.
+* Withdrawal explains tremor, sweating and hallucinations. It does not explain a focal sign, and it does not protect anyone from the injuries of the fall that brought them in.
+
+## brain-sim xmg
+### 🤰 | Pregnant, 28 weeks
+> Same myasthenic crisis in a 31-year-old at 28 weeks of pregnancy.
+- tx | IVIG and plasma exchange are both safe in pregnancy; choose as usual. Pyridostigmine and prednisone continue.
+- avoid | Magnesium sulfate can paralyze a myasthenic patient: if pre-eclampsia develops, tell obstetrics, and use levetiracetam for seizure prevention unless life is at stake.
+- avoid | Mycophenolate and methotrexate harm the fetus. Azathioprine can continue.
+- watch | The uterus is smooth muscle and works normally, but the pushing muscles tire in the second stage: plan an assisted delivery. Cesarean only for obstetric reasons.
+- watch | One baby in 5 to 10 has weak sucking, a weak cry or floppy limbs for days to weeks from the mother's antibodies: observe the newborn for at least 48 to 72 hours.
+* Pregnancy does not change the crisis treatment. It changes the list of drugs that can hurt: magnesium for the mother, some immune drugs for the baby.
+
+### 🧬 | MuSK antibody positive
+> Same crisis, but the antibody is against MuSK, not the acetylcholine receptor. Weakness is mostly in the throat, neck and breathing muscles.
+- tx | Plasma exchange works faster and more reliably than IVIG in MuSK myasthenia.
+- avoid | Pyridostigmine often helps little and can make things worse (cramps, twitching, more secretions). Keep the dose low or stop it.
+- tx | For long-term control rituximab works well. Removing the thymus does not help in MuSK disease.
+- watch | These patients go into crisis more often and with less limb weakness to warn you: follow the vital capacity and the swallow, not the grip.
+* Same disease name, different target at the junction. The antibody type decides which rescue treatment and which long-term drug.
+
+### 🎗 | Three weeks after starting pembrolizumab for melanoma
+> Same picture of drooping eyelids, weak neck and failing breathing, 3 weeks after the first dose of pembrolizumab. No myasthenia before.
+- ddx | Immune checkpoint inhibitor myasthenia. It often comes with muscle inflammation and heart muscle inflammation (the 3M overlap), which is what kills.
+- test | CK, troponin, ECG and echo in every case, even without chest symptoms. Heart block and ventricular rhythms can appear suddenly: keep on a monitor.
+- tx | Stop the checkpoint inhibitor. High-dose steroids (methylprednisolone 1 to 2 mg/kg daily, or 1 g daily for 3 to 5 days when the heart is involved) plus IVIG or plasma exchange from the start.
+- watch | Decline is faster and deaths are more common than in ordinary myasthenia. Admit to intensive care early and intubate by the same numbers.
+- avoid | Do not restart the checkpoint inhibitor after a severe episode without the oncologist and neurologist agreeing.
+* Unlike ordinary myasthenia, steroids are started high and early here, because the same immune attack may be in the heart.
+
+## brain-sim xgbs
+### 👁 | Miller Fisher variant: double vision, unsteady, no reflexes
+> A similar patient after the same diarrhea, but with double vision, an unsteady walk and no reflexes; arm and leg strength is nearly normal.
+- test | Anti-GQ1b antibody is positive in over 85%. Spinal fluid protein may still be normal in the first week.
+- ddx | Wernicke encephalopathy (give thiamine if any doubt), brainstem stroke, botulism (pupils affected, descending weakness), myasthenia, and Bickerstaff encephalitis when drowsiness is added.
+- watch | Some go on to full Guillain-Barré with breathing failure: check vital capacity and swallow daily for the first week.
+- tx | Mild cases recover on their own over weeks to months. Give IVIG if swallowing, breathing or limb strength is affected.
+* It is the same immune reaction aimed at a different part of the nerve. The reflexes give it away when the scan is normal.
+
+### 🫘 | Chronic kidney disease and heart failure
+> Same Guillain-Barré with failing breathing, in a patient with creatinine 2.6 mg/dL and heart failure (ejection fraction 30%).
+- watch | IVIG is a large fluid and protein load (2 g/kg is about 1.5 to 2 L): it can cause pulmonary edema and acute kidney injury, mostly with sucrose-containing products.
+- tx | If IVIG is used: a sucrose-free product, split over 5 days, run slowly, with daily weight, creatinine and a lung check.
+- tx | Plasma exchange is the equal alternative, but it shifts fluid and blood pressure, which is risky when the autonomic nerves are unstable. Choose with nephrology.
+- avoid | Do not give both one after the other: plasma exchange after IVIG washes the IVIG out, and the combination is no better than either alone.
+- test | Check IgA before IVIG if time allows: severe IgA deficiency raises the chance of anaphylaxis.
+* Both treatments work equally well for the nerves. The patient's other organs decide which one is safer.
+
+### 🔁 | Better after IVIG, then worse again
+> Same patient improved after IVIG and came off the ventilator, then at week 5 the legs weaken again.
+- ddx | Treatment-related fluctuation: a second dip within 8 weeks of starting treatment, seen in about 1 in 10. The disease outlasted the IVIG.
+- tx | Repeat the IVIG course (2 g/kg over 5 days) for a treatment-related fluctuation.
+- ddx | If the decline comes after 8 weeks, or there are 3 or more dips, this is acute-onset CIDP: it needs long-term treatment and, unlike Guillain-Barré, responds to steroids.
+- avoid | A second IVIG course for patients who are simply slow to improve (no dip) did not help and caused more clots (SID-GBS trial).
+- test | Repeat nerve conduction studies and re-check breathing numbers as on day 1.
+* The timing of the second dip names the disease: early is a fluctuation, late or repeated is CIDP.
