@@ -87,11 +87,11 @@ const css=document.createElement('style');css.textContent=`.bwho{display:flex;ga
 /* ---------- 5. legend that fits the case ---------- */
 if(typeof legend==='function'){const _l=legend;legend=function(){const S=SC;if(!S||S.kind==='ischemic'||S.kind==='watershed'||S.kind==='venous')return _l.apply(this,arguments);
  const sw=(c,l)=>`<span><i style="background:${c}"></i>${l}</span>`;let h;
- if(S.kind==='sah')h=sw('#5c0a12','Blood')+sw('var(--core)','Infarct (late)')+sw('var(--pen)','Ischemia from spasm')+sw('#4fb3ea','CSF');
+ if(S.kind==='sah')h=sw('#8a0f1c','Blood')+sw('var(--core)','Infarct (late)')+sw('var(--pen)','Ischemia from spasm')+sw('#4fb3ea','CSF');
  else if(S.kind==='tumor')h=sw('#a35a8a','Tumor')+sw('#cfe9ff','Edema')+sw('#4fb3ea','CSF');
  else if(S.kind==='degen')h=sw('#8f6aa8','Atrophy or lesion')+sw('#4fb3ea','CSF');
  else if(S.kind==='aneu')h=sw('#d8283c','Artery')+sw('#f0c040','Aneurysm');
- else h=sw('#5c0a12','Blood')+sw('#cfe9ff','Edema')+sw('#4fb3ea','CSF')+sw('#e8b33a','Shift');
+ else h=sw('#8a0f1c','Blood')+sw('#cfe9ff','Edema')+sw('#4fb3ea','CSF')+sw('#e8b33a','Shift');
  const L=document.querySelector('#legend');if(L)L.innerHTML=h}}
 try{if(SC)legend()}catch(e){}
 window.BVITALS={vitalsNow,who,patch};
