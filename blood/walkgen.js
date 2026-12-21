@@ -31,10 +31,14 @@
   const scenes = () => { try { const sim = (location.pathname.match(/\/([^/]+)\/(index\.html)?$/) || [])[1]; return (window.CellScenes || []).filter(s => !s.sim || s.sim === sim); } catch (e) { return []; } };
   const sceneById = id => scenes().find(s => s.id === id);
   // scenes whose keywords fit the case: words in the case title count three times; weak matches are dropped
+  // Words that show up in many unrelated cases (a symptom, a lab, a habit) never pick a scene on their own.
+  const WEAK = /^(confus|vomiting|diarrh|alcohol|distension|distention|lactate|albumin|alt|ast|feeding|absorb|acid|overdose|endoscop|jaundice|bilirubin|shunt|pain|fever|liver|stomach|gastric|embol|af |fluid|swelling|weak|fatigue|nausea|thirst|bleed|infection|sepsis|shock)$/i;
   function matchScenes(title, rest = '') {
     const out = [];
-    for (const s of scenes()) { if (!s.kw) continue; const re = new RegExp(s.kw.source, 'gi'), a = (String(title).match(re) || []).length, b = (String(rest).match(re) || []).length;
-      const sc = a * 3 + Math.min(b, 4); if (sc >= 2 || a) out.push([sc + (s.lv === 'Cell' ? .1 : 0), s]); }
+    for (const s of scenes()) { if (!s.kw) continue; const re = new RegExp(s.kw.source, 'gi');
+      const hits = t => { const all = String(t).match(re) || [], strong = new Set(all.map(w => w.toLowerCase()).filter(w => !WEAK.test(w))); return [all.length, strong.size]; };
+      const [a, as] = hits(title), [b, bs] = hits(rest);
+      const sc = a * 3 + Math.min(b, 4); if (as || bs >= 2 || (bs && a)) out.push([sc + (s.lv === 'Cell' ? .1 : 0), s]); }
     return out.sort((x, y) => y[0] - x[0]).map(x => x[1]);
   }
   // play a cell scene inside a step: its own steps come in one after another (p.from .. p.to), p.tx switches the treatment on
@@ -281,20 +285,30 @@
   // the test that confirms it: a scanner, ultrasound, X-ray, tracing, scope or lab tube, picked from the test's words
   A.tests = (G, p) => { BG(G, '#101820', '#04070a');
     const kind = p.kind || 'lab', c = G.ctx, f = G.k(.3, 4);
-    if (kind === 'ct' || kind === 'mri') { // ring scanner with the table sliding through and a slice building up
-      c.fillStyle = '#d8dde2'; c.beginPath(); c.arc(330, 300, 200, 0, TAU); c.fill(); c.fillStyle = '#0a1016'; c.beginPath(); c.arc(330, 300, 110, 0, TAU); c.fill();
-      c.fillStyle = '#7a8a9a'; c.fillRect(60 + 260 * f, 330, 520, 26); c.fillStyle = '#7fa6c8'; c.beginPath(); c.ellipse(260 + 260 * f, 318, 170, 22, 0, 0, TAU); c.fill();
-      c.save(); c.translate(330, 300); c.rotate(G.t * 3); c.fillStyle = '#5fd0ff'; c.fillRect(100, -6, 18, 12); c.restore();
-      c.fillStyle = '#000'; c.fillRect(600, 120, 360, 360); c.save(); c.beginPath(); c.rect(600, 120, 360, 360 * f); c.clip();
-      c.fillStyle = kind === 'mri' ? '#8a8a8a' : '#5a5a5a'; c.beginPath(); c.ellipse(780, 300, 160, 120, 0, 0, TAU); c.fill(); c.fillStyle = kind === 'mri' ? '#cfcfcf' : '#e8e8e8'; c.beginPath(); c.ellipse(780, 300, 150, 110, 0, 0, TAU); c.lineWidth = 8; c.strokeStyle = '#e8e8e8'; c.stroke();
-      c.fillStyle = '#9a9a9a'; c.beginPath(); c.ellipse(760, 290, 80, 60, 0, 0, TAU); c.fill(); G.glow(820, 310, 40 + 10 * G.pulse(1), '#ffd34a', .6); c.restore();
-      if (G.lab) G.label(820, 310, 'The problem shows up on the slice', 780, 520, {});
-    } else if (kind === 'us') { c.fillStyle = '#000'; c.beginPath(); c.moveTo(500, 90); c.arc(500, 90, 440, Math.PI * .28, Math.PI * .72); c.closePath(); c.fill();
-      c.save(); c.beginPath(); c.moveTo(500, 90); c.arc(500, 90, 440, Math.PI * .28, Math.PI * .72); c.closePath(); c.clip(); for (let i = 0; i < 260; i++) { const r = 60 + ((i * 97) % 380), a = Math.PI * (.3 + ((i * 37) % 100) / 240); c.fillStyle = `rgba(220,220,220,${.08 + ((i * 13) % 10) / 40})`; c.fillRect(500 + Math.cos(a) * r, 90 + Math.sin(a) * r, 6, 3); }
-      c.fillStyle = '#111'; c.beginPath(); c.ellipse(500, 330, 110 + 6 * Math.sin(G.t * 2), 70, 0, 0, TAU); c.fill(); G.glow(500, 330, 60, '#ffd34a', .25 * f); c.restore();
-      c.fillStyle = '#c8d0d8'; c.fillRect(460, 50, 80, 44); if (G.lab) G.label(500, 330, 'Fluid, a collection or the swollen organ on ultrasound', 500, 560, {});
-    } else if (kind === 'xray') { c.fillStyle = '#0a0a0a'; c.fillRect(200, 60, 600, 480); c.save(); c.globalAlpha = f; c.fillStyle = '#d8d8d8'; c.fillRect(470, 80, 60, 440); for (let i = 0; i < 8; i++) { c.strokeStyle = '#c8c8c8'; c.lineWidth = 10; c.beginPath(); c.arc(500, 120 + i * 30, 230 - i * 4, Math.PI * .15, Math.PI * .85); c.stroke(); } c.restore(); G.glow(620, 330, 50, '#ffd34a', .45 * f);
-      if (G.lab) G.label(620, 330, 'The finding on the film', 760, 560, {});
+    const SC = window.WalkScan && /^(ct|mri|us|xray)$/.test(kind) ? (() => { try { return window.WalkScan.img(kind, p.reg || 'abd', p.fnd || ''); } catch (e) { return null; } })() : null;
+    if (SC) { // a monitor with the picture for this case's region and finding; the small drawing on the left shows how it is taken
+      const ph = (G.fk || 1) > 1.2, S = ph ? 470 : 440, X0 = ph ? 500 : 520, Y0 = ph ? 84 : 96, k = S / 420;
+      c.save(); c.fillStyle = '#0c1117'; c.strokeStyle = '#2b3a47'; c.lineWidth = 3; c.beginPath(); c.roundRect(X0 - 14, Y0 - 14, S + 28, S + 28, 12); c.fill(); c.stroke(); c.fillStyle = '#000'; c.fillRect(X0, Y0, S, S);
+      c.beginPath(); c.rect(X0, Y0, S, kind === 'us' ? S : S * clamp(f * 1.25)); c.clip(); c.globalAlpha = kind === 'us' ? clamp(f * 2) : 1;
+      if (kind === 'us') { const w = 1 + .004 * Math.sin(G.t * 5); c.drawImage(SC.cv, X0 - (w - 1) * S / 2, Y0, S * w, S * (2 - w)); c.globalAlpha = .05 + .04 * Math.sin(G.t * 31); c.fillStyle = '#fff'; c.fillRect(X0, Y0, S, S); }
+      else c.drawImage(SC.cv, X0, Y0, S, S);
+      c.restore();
+      if (kind !== 'us' && f < .8) { c.fillStyle = 'rgba(95,208,255,.8)'; c.fillRect(X0, Y0 + S * clamp(f * 1.25) - 2, S, 3); }
+      if (SC.col && f > .5) { const [a, b, r] = SC.col, pu = .5 + .5 * Math.sin(G.t * 7); c.save(); c.globalAlpha = .55 + .35 * pu; c.fillStyle = '#e8402a'; c.beginPath(); c.arc(X0 + a * k, Y0 + b * k, r * k * (.92 + .08 * pu), 0, TAU); c.fill(); c.restore(); }
+      G.text(X0 + 8, Y0 + 20, SC.tag + (kind === 'ct' || kind === 'mri' ? (p.reg === 'spine' && kind === 'mri' || p.reg === 'limb' ? ' · side view' : ' · slice seen from the feet') : ''), {fs: 13, al: 'left', col: '#9fd8e8'});
+      if (kind === 'ct' || (kind === 'mri' && p.reg !== 'spine' && p.reg !== 'limb')) { G.text(X0 + 12, Y0 + S / 2, 'R', {fs: 15, w: 800, col: '#ffd34a', raw: 1}); G.text(X0 + S - 12, Y0 + S / 2, 'L', {fs: 15, w: 800, col: '#ffd34a', raw: 1}); }
+      const fx = X0 + SC.fx * k, fy = Y0 + SC.fy * k, a = G.k(2.6, 3.4);
+      if (a > 0) { c.save(); c.globalAlpha = a; c.strokeStyle = '#ffd34a'; c.lineWidth = 3; c.setLineDash([7, 5]); c.lineDashOffset = -G.t * 14; c.beginPath(); c.arc(fx, fy, 30 + 3 * Math.sin(G.t * 3), 0, TAU); c.stroke(); c.restore(); }
+      // how the picture is taken
+      if (kind === 'us') { c.fillStyle = '#c99a86'; c.beginPath(); c.ellipse(250, 360, 190, 120, 0, 0, TAU); c.fill(); c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(250, 392, 170, 84, 0, 0, TAU); c.fill();
+        const px = 250 + 26 * Math.sin(G.t * .8); c.save(); c.translate(px, 236); c.rotate(.12 * Math.sin(G.t * .8)); c.fillStyle = 'rgba(95,208,255,.16)'; c.beginPath(); c.moveTo(-16, 22); c.lineTo(16, 22); c.lineTo(84, 190); c.lineTo(-84, 190); c.fill(); c.fillStyle = '#e6ebf0'; c.beginPath(); c.roundRect(-22, -64, 44, 88, 10); c.fill(); c.fillStyle = '#5a6a78'; c.fillRect(-22, 12, 44, 12); c.strokeStyle = '#3a4650'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, -64); c.quadraticCurveTo(-30, -130, -120, -120); c.stroke(); c.restore();
+        if (G.lab && !ph) wrapText(G, 'Sound waves bounce back from each layer: fluid is black, stones and bone are bright', 40, 506, 440, 13, '#9fb0bd', 1, 3); }
+      else if (kind === 'xray') { c.fillStyle = '#39434d'; c.fillRect(120, 110, 60, 46); c.fillStyle = 'rgba(255,240,170,.13)'; c.beginPath(); c.moveTo(180, 133); c.lineTo(420, 190); c.lineTo(420, 470); c.fill(); c.fillStyle = '#a8b4bf'; c.beginPath(); c.ellipse(330, 330, 44, 120, 0, 0, TAU); c.fill(); c.beginPath(); c.arc(330, 186, 30, 0, TAU); c.fill(); c.fillStyle = '#20282f'; c.fillRect(414, 180, 14, 300);
+        if (G.lab && !ph) wrapText(G, 'X-rays pass through air (black) and are stopped by bone (white)', 40, 506, 440, 13, '#9fb0bd', 1, 3); }
+      else { const g = .62; c.save(); c.translate(70, 140); c.scale(g, g); c.fillStyle = '#d8dde2'; c.beginPath(); c.arc(330, 300, 200, 0, TAU); c.fill(); c.fillStyle = '#0a1016'; c.beginPath(); c.arc(330, 300, 110, 0, TAU); c.fill();
+        c.fillStyle = '#7a8a9a'; c.fillRect(60 + 260 * f, 330, 520, 26); c.fillStyle = '#7fa6c8'; c.beginPath(); c.ellipse(260 + 260 * f, 318, 170, 22, 0, 0, TAU); c.fill(); c.save(); c.translate(330, 300); c.rotate(G.t * 3); c.fillStyle = '#5fd0ff'; c.fillRect(100, -6, 18, 12); c.restore(); c.restore();
+        if (G.lab && !ph) wrapText(G, kind === 'mri' ? 'MRI: fluid and swelling are bright on this kind of picture' : 'CT: bone and contrast are white, fluid is dark gray, air is black', 40, 506, 440, 13, '#9fb0bd', 1, 3); }
+      if (G.lab && a > 0) G.label(fx, fy, SC.lab, ph ? X0 + S / 2 : X0 + S / 2, Y0 + S + (ph ? 6 : 26), {});
     } else if (kind === 'ecg') { c.fillStyle = '#071008'; c.fillRect(60, 120, 880, 360); c.strokeStyle = 'rgba(255,80,80,.15)'; for (let x = 60; x < 940; x += 22) { c.beginPath(); c.moveTo(x, 120); c.lineTo(x, 480); c.stroke(); }
       G.wave(60, 300, 880 * f, 90, u => { const ph = (u * 6) % 1; return ph > .2 && ph < .24 ? 1 : ph > .24 && ph < .28 ? -.3 : ph > .4 && ph < .55 ? Math.sin((ph - .4) / .15 * Math.PI) * (p.peak ? .7 : .25) : 0; }, '#5fe08a', 3);
     } else if (kind === 'scope') { c.fillStyle = '#2a0a0e'; c.beginPath(); c.arc(500, 300, 250, 0, TAU); c.fill(); const g = c.createRadialGradient(500, 300, 20, 500, 300, 250); g.addColorStop(0, '#f0a0a0'); g.addColorStop(.6, '#c05a60'); g.addColorStop(1, '#3a0a10'); c.fillStyle = g; c.beginPath(); c.arc(500, 300, 245, 0, TAU); c.fill();
@@ -588,7 +602,7 @@
     const labs = (c.labs || []).map(([n, val, f]) => [n, String(val).replace(/\s*\(.*$/, ''), f || flag(val, n)]);
     steps.push({t: 'What you find', lv: 'Exam and labs', anim: 'findings', p: {signs: (c.find?.length ? c.find : c.signs || []).slice(0, 5), labs: labs.slice(0, 7)}, li: (c.find?.length ? c.find : c.signs || []).slice(0, 6).map(esc), sy: {k: 'find', i: 1}});
     // 6 tests
-    if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 110)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
+    if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 110)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
     // 7.. treatments
     const ctx = {dx: c.dx, mon};
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
