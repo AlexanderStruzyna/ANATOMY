@@ -343,7 +343,33 @@
     if (G.lab) { G.label(500, 300, 'Held still in line: callus can bridge the gap', 500, 520, {}); G.title(p.title || 'Splint, sling or cast: keeps the pieces still and in line while they heal over weeks'); }
   });
   T_('fixation', (G, p) => { BG(G, '#151a20', '#05080b');
-    const f = G.k(.6, 6), c = G.ctx; c.fillStyle = '#efe6d2'; c.fillRect(80, 270, 830, 60); c.fillStyle = '#05080b'; c.fillRect(495, 266, 10 * (1 - f), 68);
+    const f = G.k(.6, 6), c = G.ctx, kind = p.kind || 'plate';
+    if (kind === 'replace') {
+      c.fillStyle = '#efe6d2'; c.fillRect(420, 300, 160, 260); c.beginPath(); c.arc(500, 250, 80, 0, 7); c.fillStyle = '#05080b'; c.fill();
+      c.fillStyle = '#efe6d2'; c.beginPath(); c.arc(500, 130, 120, 0, Math.PI); c.fill();
+      const y = 470 - 220 * Math.min(1, f * 1.2); c.fillStyle = '#9ab0c4'; c.fillRect(478, y, 44, 230); c.beginPath(); c.arc(500, y - 20, 62, 0, 7); c.fillStyle = '#d6dee6'; c.fill();
+      if (G.lab) { G.label(500, y - 20, p.what || 'A metal stem and ball replace the broken joint surface', 760, 470, {}); G.title(p.title || 'Joint replacement: the damaged joint is swapped for metal and plastic parts'); }
+      return; }
+    if (kind === 'fusion') {
+      for (let i = 0; i < 3; i++) { c.fillStyle = '#efe6d2'; c.fillRect(380, 90 + i * 150, 240, 100); if (i < 2) { c.fillStyle = f > .5 ? '#c9b98f' : '#6a5a7a'; c.fillRect(395, 190 + i * 150, 210, 50); } }
+      for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - i * .2); c.fillStyle = '#c8d4de'; c.fillRect(330, 130 + i * 150, 60 * d, 14); c.fillRect(670 - 60 * d, 130 + i * 150, 60 * d, 14); }
+      c.fillStyle = '#9ab0c4'; const h = 320 * clamp(f * 1.4 - .3); c.fillRect(320, 130, 14, h); c.fillRect(666, 130, 14, h);
+      if (G.lab) { G.label(500, 300, p.what || 'Screws and rods lock the bones together while bone graft grows across', 790, 540, {}); G.title(p.title || 'Spinal fusion: the moving segment is held still until it heals into one bone'); }
+      return; }
+    c.fillStyle = '#efe6d2'; c.fillRect(80, 270, 830, 60); c.fillStyle = '#05080b'; c.fillRect(495, 266, 10 * (1 - f), 68);
+    if (kind === 'nail') {
+      c.fillStyle = '#9ab0c4'; c.fillRect(80, 290, 830 * Math.min(1, f * 1.3), 20);
+      for (let i = 0; i < 2; i++) { const d = clamp(f * 2 - .8 - i * .2); c.fillStyle = '#c8d4de'; c.fillRect(160 + i * 640, 250, 12, 100 * d); }
+      if (G.lab) { G.label(500, 300, p.what || 'A rod runs down the middle of the bone, locked with screws at each end', 500, 480, {}); G.title(p.title || 'Intramedullary nail: a rod inside the bone carries the load while it heals'); }
+      return; }
+    if (kind === 'screw') {
+      for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - .3 - i * .25); c.save(); c.translate(430 + i * 70, 220); c.rotate(.5); c.fillStyle = '#c8d4de'; c.fillRect(0, 0, 14, 170 * d); c.fillStyle = '#e8eef4'; c.fillRect(-8, -6, 30, 10); c.restore(); }
+      if (G.lab) { G.label(500, 300, p.what || 'Screws cross the break and squeeze the pieces together', 500, 480, {}); G.title(p.title || 'Screw fixation: compression across the fracture so it knits'); }
+      return; }
+    if (kind === 'wire') {
+      for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - .3 - i * .25); c.strokeStyle = '#c8d4de'; c.lineWidth = 6; c.beginPath(); c.moveTo(380 + i * 80, 200); c.lineTo(380 + i * 80 + 160 * d, 200 + 200 * d); c.stroke(); }
+      if (G.lab) { G.label(500, 300, p.what || 'Thin wires pin the pieces in line through the skin', 500, 480, {}); G.title(p.title || 'Pinning: wires hold the fragments until they knit'); }
+      return; }
     c.fillStyle = '#9ab0c4'; c.fillRect(260, 238, 480 * Math.min(1, f * 1.3), 26);
     for (let i = 0; i < 6; i++) { const d = clamp(f * 2 - .3 - i * .1); c.fillStyle = '#c8d4de'; c.fillRect(290 + i * 80, 210, 12, 40 + 90 * d); }
     if (G.lab) { G.label(500, 250, p.what || 'Plate and screws hold the pieces exactly in place', 500, 480, {}); G.title(p.title || 'Surgical fixation: the fragments are lined up and held with metal so the bone heals straight'); }
@@ -511,6 +537,7 @@
     const k = txAnim(t.n, t.why), m = TXMAP[k], key = m ? m[0] : 'tx_' + k, p = Object.assign({drug: t.n, n: t.n}, m ? m[1] : {});
     if (k === 'electrolyte') { p.ion = ionOf(t.n + ' ' + (t.why || '')); p.down = /lower|shift|remove|binder|kayexalate|patiromer|zirconium|insulin|albuterol/i.test(t.n + ' ' + t.why) && !/replace|give potassium|add potassium|kcl/i.test(t.n); }
     if (k === 'assess') { p.items = [t.n, ...(ctx.dx || []).slice(0, 3)].map(x => short(x, 40)); p.v = ctx.mon; }
+    if (k === 'fixation') p.kind = /arthroplast|replacement|hemiarthro/i.test(t.n) ? 'replace' : /fusion/i.test(t.n) ? 'fusion' : /nail|intramedullary|cephalomedullary|\bim\b/i.test(t.n) ? 'nail' : /pinning|k.?wire|\bpins?\b/i.test(t.n) ? 'wire' : /screw/i.test(t.n) && !/plate/i.test(t.n) ? 'screw' : 'plate';
     if (k === 'scope' || k === 'surgery' || k === 'fixation') p.title = short(t.n, 60) + ': ' + (k === 'scope' ? 'treated through the scope' : k === 'fixation' ? 'the pieces are held in place with metal' : 'the problem is removed or repaired');
     return {t: short(t.n, 70), lv: 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
   }
