@@ -1,27 +1,28 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=282';
-import * as __C from './core.js?v=282'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=282';
-import {RX, DX} from './explain.js?v=282';
-import {SCEN, GROUPS} from './scen.js?v=282';
-import {PT} from './patients.js?v=282';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=300';
+import * as LES from './lesion3d.js?v=300';
+import * as __C from './core.js?v=300'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=300';
+import {RX, DX} from './explain.js?v=300';
+import {SCEN, GROUPS} from './scen.js?v=300';
+import {PT} from './patients.js?v=300';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=282';
-import * as DV2 from './devices2.js?v=282';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=282';
-import * as FLOW from './flow.js?v=282';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=282';
+import * as EX from './extras.js?v=300';
+import * as DV2 from './devices2.js?v=300';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=300';
+import * as FLOW from './flow.js?v=300';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=300';
 import {IMG} from './images.js?v=175i1';
-import {STUDY} from './study.js?v=282';
-import * as L3 from './leads3d.js?v=282';
-import {PEARL, together} from './pearls.js?v=282';
-import {LEADDIR, leadOf} from './rhythm.js?v=282';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=282';
-import * as CL from './clot.js?v=282';
-import * as HS from './sounds.js?v=282';
-import * as DRP from './drips.js?v=282';
+import {STUDY} from './study.js?v=300';
+import * as L3 from './leads3d.js?v=300';
+import {PEARL, together} from './pearls.js?v=300';
+import {LEADDIR, leadOf} from './rhythm.js?v=300';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=300';
+import * as CL from './clot.js?v=300';
+import * as HS from './sounds.js?v=300';
+import * as DRP from './drips.js?v=300';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -91,7 +92,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=282').then(m => m.on('error', showErr));
+import('./core.js?v=300').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -130,18 +131,24 @@ import('./core.js?v=282').then(m => m.on('error', showErr));
   if (q.get('noanim')) playing = false;
   document.title = document.title; window.__ready = true;
   let last = performance.now(), mt = 0, ft = 0.016, fc = 0; still = !!q.get('still');
+  const half = {on:false, until:0};
   const loop = now => {
     if (still) { requestAnimationFrame(loop); return; }
     const raw = (now - last) / 1000, dt = Math.max(0, Math.min(0.1, raw)); last = now;
     // frame-time average: below ~45 fps, draw the 3D heart on every other frame and keep the monitor on every frame
-    ft = ft * 0.92 + Math.min(0.2, raw) * 0.08; if (ft > 0.022 && (++fc & 1)) skipNextRender();
+    ft = ft * 0.92 + Math.min(0.2, raw) * 0.08;     // (switching back and forth every few frames looks like stutter, so it changes over slowly)
+    if (now > half.until) { const h = half.on ? ft > 0.0185 : ft > 0.03; if (h !== half.on) { half.on = h; half.until = now + 5000; } }
+    if (half.on && (++fc & 1)) skipNextRender();
     if (playing) { eng.step(dt * speed); U.uT.value = eng.t; }
     frame(playing ? dt * speed : 0, dt);
     mt += dt; if (mt > 0.5) { mt = 0; mon.measure(); }
     requestAnimationFrame(loop);
   };
   mon.measure(); requestAnimationFrame(loop);
-  window.__ex = EX; window.__sim = {goPart:n => goPart(n), restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+  LES.build(cutDefs()['4ch']); setTimeout(warm, 1500);
+  // nerves, outer vessels and lymph nodes around the heart stay out of cutaways and case views (their switch brings them back)
+  window.__X3D.hideGroups = g => S.cut.on || walking() ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
+  window.__ex = EX; window.__sim = {setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, goPart:n => goPart(n), restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
@@ -170,6 +177,7 @@ function frame(sdt, dt) {
   EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame(); CL.update(sdt || 0.016, performance.now() / 1000); if (CL.isOn() && EX.OV.laa) EX.OV.laa.visible = false; defectFrame();
   if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null, dt);
   live12Frame(); HS.tick(eng, playing, speed); if (LS.open) listenFrame();
+  { const dv = new Set([...(lastState?.dev || []), ...devShown]); LES.frame(sdt, dt, {asd:dv.has('asd'), vsd:dv.has('vsd'), occ:dv.has('asdocc'), clot:cur?.id === 'asd', V:m.V}); }
   if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
   tick(dt);
   EX.drawLabels(labelsOn);
@@ -209,10 +217,10 @@ function goView(k) {
   $('#cutd').value = 0; $('#cutname').textContent = cd.label + ' depth'; $('#cutrow').classList.add('on');
   const camDir = cd.cam ? cd.cam.clone() : cd.n.clone().negate(); if (k === 'axial') camDir.set(0, -1, 0.02);
   const centre = cd.p.clone().addScaledVector(cd.n, -cd.n.dot(cd.p) - d);
-  const zf = {sax:0.62, valve:0.85, axial:0.9, '4ch':0.8, lax:0.88}[k] || 1.0; flyTo(centre, camDir, defaultDist() * (get().camera.aspect < 0.8 ? Math.max(zf, 0.95) * 1.08 : zf));
+  const zf = {sax:0.56, valve:0.7, axial:0.75, '4ch':0.66, lax:0.7}[k] || 1.0; flyTo(centre, camDir, defaultDist() * (get().camera.aspect < 0.8 ? Math.max(zf, 0.95) * 1.08 : zf));
   chip(cd.tip);
 }
-function chip(extra) { const c = cur ? cur.title : ''; $('#chip').textContent = c + (extra ? ' · ' + extra.split('.')[0] : ''); }
+function chip(extra) { const c = cur ? cur.title : ''; $('#chip').textContent = c; $('#chip').title = extra || ''; }
 
 // ---------------------------------------------------------------- tool row
 function buildTools() {
@@ -270,7 +278,7 @@ function phaseHud(m) {
   h.innerHTML = `<b>${ph}</b><br><span class="${A ? 'op' : 'cl'}">Tricuspid and mitral ${A ? 'OPEN' : 'closed'}</span><br><span class="${ej ? 'op' : 'cl'}">Pulmonary and aortic ${ej ? 'OPEN' : 'closed'}</span>`;
 }
 function showAllDev(list) { EX.showDev(list); DV2.show(list); }
-function setFlow(on, quiet) { FLOW.setOn(on); $('#bflow').setAttribute('aria-pressed', on); if (on && !S.see) toggleSee(true); const h = $('#phase'); if (h) h.style.display = on ? '' : 'none';
+function setFlow(on, quiet) { FLOW.setOn(on); $('#bflow').setAttribute('aria-pressed', on); if (on && !S.see && !S.cut.on) toggleSee(true); const h = $('#phase'); if (h) h.style.display = on ? '' : 'none';
   if (on && !quiet) explain({title:'Blood flow', what:'Blue cells carry deoxygenated blood from the venae cavae through the right atrium, across the tricuspid valve into the right ventricle and out through the pulmonary valve to the lungs. Red cells return from the lungs through the pulmonary veins into the left atrium, across the mitral valve into the left ventricle and out through the aortic valve. Valves open passively when the pressure behind them is higher and snap shut when it reverses.', look:['Diastole: the tricuspid and mitral valves swing open into the ventricles and blood pours in; the atrial kick tops up filling at the end', 'Systole: the AV valves slam shut (S1), then the pulmonary and aortic valves open and blood is ejected', 'End of ejection: the semilunar valves close (S2)', 'The box in the corner of the heart view shows the phase and which valves are open'], sugg:{view:'4ch', see:false, slow:true, label:'four-chamber cut at half speed'}}); }
 function restore() {
   setTimeout(listenSync, 0);
@@ -364,7 +372,7 @@ function loadCase(id, first) {
   setTimeout(qtxRender, 0);
   if (!first) explain({title:sc.title, what:sc.sum, look:sc.find.slice(0, 3), pearls:PEARL.case[sc.id]?.tid, tip:sc.tx?.length ? 'Try the treatments under Treat and watch what changes.' : '', sugg:{view:sc.view || 'front', see:!!sc.see, flow:!!sc.flow, focus:PEARL.case[sc.id]?.focus, label:'where it happens'}});
   // open every case on the problem itself, not just the preset view: same as pressing "Show me"
-  if (!first) setTimeout(() => { if (cur === sc) $('#explain .esug:not(.done)')?.click(); }, 650);
+  if (!first) setTimeout(() => { if (cur === sc && !walking()) $('#explain .esug:not(.done)')?.click(); }, 650);
 }
 function showStage(i) {
   const c = STUDY[cur.id].course[i]; curTx = -1; clearTimeout(seqTimer);
@@ -729,11 +737,39 @@ function focusOn(k, label, fly, quiet) {
   if (devObj(k)) highlightDevice(k);
   if (quiet) clearFocus(); focusSpr.position.copy(p); focusSpr.visible = !quiet; focusKeyOn = quiet ? null : k; focusUntil = performance.now() + 6000;
   focusLbl.textContent = '👁 ' + (label || FP[k] || DEVNAME[k] || k);
-  if (fly) { const d = p.clone(); d.y *= 0.4; if (d.length() < 1) d.set(0, 0.12, 1); d.normalize().addScaledVector(new THREE.Vector3(0, 0.15, 1), 0.7).normalize();
+  if (fly && S.cut.on) {   // in a cutaway keep facing the cut and only move in on the spot
+    const cd = cutDefs()[curView], n = S.cut.n, q = p.clone().addScaledVector(n, -(n.dot(p) + S.cut.d)), dir = (cd?.cam ? cd.cam.clone() : n.clone().negate()); if (curView === 'axial') dir.set(0, -1, 0.02);
+    const c0 = cd ? cd.p.clone().addScaledVector(n, -(n.dot(cd.p) + S.cut.d)) : q; flyTo(c0.lerp(q, 0.45), dir, defaultDist() * 0.62); }
+  else if (fly) { const d = p.clone(); d.y *= 0.4; if (d.length() < 1) d.set(0, 0.12, 1); d.normalize().addScaledVector(new THREE.Vector3(0, 0.15, 1), 0.7).normalize();
     flyTo(p.clone().multiplyScalar(0.55), d, defaultDist() * 0.72); }
   return true;
 }
+// labels with a pointer line for the parts a Step by step step talks about
+let calls = [];
+function callouts(list) {
+  for (const c of calls) c.e.remove(); calls = [];
+  for (const [k, text] of list) { const p = focusPos(k); if (!p) continue; const e = el('div', {class:'lbl call'}, text, el('i', {class:'tagline'})); e.style.display = 'none'; $('#labels').append(e); calls.push({p, e, ln:e.querySelector('i')}); }
+}
+function callFrame() {
+  if (!calls.length) return; const cv = get().renderer.domElement, W = cv.clientWidth, H = cv.clientHeight, wp = $('#cwpan.on:not(.fold)')?.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+  const right = wp && wp.left > cr.left + W * 0.4 && wp.top < cr.bottom ? Math.min(W, wp.left - cr.left) : W, cap = $('#w3cap'), top = cap && !cap.hidden ? cap.offsetTop + cap.offsetHeight + 8 : 50, busy = [];
+  const it = calls.map(c => { let q = c.p; if (S.cut.on) { const d = S.cut.n.dot(q) + S.cut.d; q = q.clone().addScaledVector(S.cut.n, Math.max(0, 0.1 - d)); } return Object.assign(c, {s:project(q)}); }).sort((a, b) => a.s.y - b.s.y);
+  for (const c of it) { const {s, e, ln} = c; if (s.behind || s.x < 4 || s.x > right - 4 || s.y < 4 || s.y > H - 4) { e.style.display = 'none'; continue; }
+    e.style.display = ''; const w = c.w || (c.w = e.offsetWidth), h = c.h || (c.h = e.offsetHeight), side = c.side ?? (c.side = s.x < right / 2 ? -1 : 1);
+    const reach = Math.min(H * 0.3, 190); let x = side < 0 ? s.x - reach - w : s.x + reach, y = s.y - 46; x = Math.max(8, Math.min(right - w - 8, x)); y = Math.max(top, Math.min(H - h - 60, y));
+    let up = false; for (let k = 0; k < 14 && busy.some(b => x < b.x + b.w + 6 && x + w + 6 > b.x && y < b.y + b.h + 6 && y + h + 6 > b.y); k++) { if (!up && y + 2 * h + 8 > H - 56) up = true; y += up ? -(h + 8) : h + 8; } busy.push({x, y, w, h});
+    e.style.transform = `translate(${x}px,${y}px)`; const x0 = s.x < x ? 0 : s.x > x + w ? w : Math.max(6, Math.min(w - 6, s.x - x)), y0 = s.y > y + h ? h : s.y < y ? 0 : h / 2, dx = s.x - x - x0, dy = s.y - y - y0;
+    ln.style.cssText = `left:${x0}px;top:${y0}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`; }
+}
+// one box over the top left of the 3D view says what it shows at this step, with a key to the colors
+function caption(o) {
+  let c = $('#w3cap'); if (!c) { c = el('div', {id:'w3cap'}); $('#stage').append(c); }
+  document.body.classList.toggle('w3on', !!o); c.hidden = !o; if (!o) return; c.innerHTML = '';
+  c.append(el('b', {}, o.head)); if (o.cap) c.append(el('div', {}, o.cap));
+  if (o.keys?.length) c.append(el('div', {class:'ky'}, o.keys.map(([col, t]) => el('span', {}, el('i', {style:'background:' + col}), t))));
+}
 function focusFrame() {
+  callFrame();
   if (!focusSpr?.visible) return; const now = performance.now();
   if (now > focusUntil) { focusSpr.visible = false; focusLbl.style.display = 'none'; return; }
   const s = window.__hlOff ? 0.001 : 2.6 + 0.6 * Math.sin(now / 170); focusSpr.scale.set(s, s, 1);
@@ -745,14 +781,23 @@ function panelShift() {
   const cr = cv.getBoundingClientRect(); let sh = 0;
   // the box ends above the bottom of the 3D view, so it never covers the view buttons under it (unless resized by hand)
   if (e && e.classList.contains('on') && innerWidth > 760 && !e.style.height) { const et = e.getBoundingClientRect().top; if (et < cr.bottom) e.style.maxHeight = Math.max(180, Math.floor(cr.bottom - et - 8)) + 'px'; }
+  // the Step by step box on the right: slide the picture left by half of what it covers
+  const w = $('#cwpan.on:not(.fold)'); if (w && cr.width >= 640 && !w.classList.contains('winbig')) { const r = w.getBoundingClientRect(); if (r.left > cr.left + cr.width * 0.4 && r.left < cr.right && r.top < cr.bottom - 80) sh = -Math.min((cr.right - r.left) / 2, cr.width * 0.24); }
   if (e && e.classList.contains('on') && !e.classList.contains('min') && cr.width >= 640) {
     const er = e.getBoundingClientRect();
-    if (er.height > 120 && er.right > cr.left && er.left < cr.left + cr.width * 0.4 && er.bottom > cr.top + 40 && er.top < cr.bottom - 40) sh = Math.min((er.right - cr.left) / 2, cr.width * 0.24);
+    if (er.height > 120 && er.right > cr.left && er.left < cr.left + cr.width * 0.4 && er.bottom > cr.top + 40 && er.top < cr.bottom - 40) sh += Math.min((er.right - cr.left) / 2, cr.width * 0.24);
   }
-  setShift(sh);
+  // the step box over the top: the picture moves down by half of what it covers
+  const cap = $('#w3cap'); let dn = cap && !cap.hidden ? Math.max(0, Math.min(cr.height * 0.16, (cap.offsetTop + cap.offsetHeight - 40) / 2)) : 0;
+  // on a phone the step box covers the bottom of the view: center the heart in what is left between the two
+  if (w && cr.width < 640 && !w.classList.contains('winbig')) { const b = w.getBoundingClientRect().top - cr.top, t = cap && !cap.hidden ? cap.offsetTop + cap.offsetHeight : 0; if (b > t + 60 && b < cr.height) dn = Math.max(-cr.height * 0.3, Math.min(cr.height * 0.2, (t + b) / 2 - cr.height / 2)); }
+  setShift(sh, dn);
 }
-setInterval(panelShift, 350);
+setInterval(panelShift, 250);
+const walking = () => !!document.querySelector('#cwpan.on');
+let walkSync = false;   // the 3D is being moved by Step by step: that box already explains the step, so no second box opens
 function explain({title, what, look, tip, sugg, leads, pearls}) {
+  if (walkSync) { $('#explain')?.classList.remove('on'); clearFocus(); return; }
   let b = $('#explain');
   if (!b) {
     b = el('div', {id:'explain', role:'dialog', 'aria-label':'What is going on'},
@@ -1719,11 +1764,11 @@ const DEFECTS = [['veg', 0xffe066, 'Vegetation'], ['vegao', 0xffe066, 'Aortic va
 const defTags = [];
 function buildDefects() {
   const X = EX.OV, add = (g, col, name) => { if (!g) return; const ms = []; g.traverse(o => { if (o.isMesh && !o.userData.dghost) ms.push(o); });
-    for (const m of ms) { const gm = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.5, depthTest:false, depthWrite:false, toneMapped:false});
+    if (!g.userData.at) for (const m of ms) { const gm = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.5, depthTest:false, depthWrite:false, toneMapped:false});
       gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * 0.06;'); };
       const gh = new THREE.Mesh(m.geometry, gm); gh.userData.dghost = true; gh.renderOrder = 26; gh.raycast = () => {}; gh.position.copy(m.position); gh.quaternion.copy(m.quaternion); gh.scale.copy(m.scale); (m.parent || g).add(gh); defTags.push({g, gh}); }
     const e = el('div', {class:'lbl deftag', style:'border-color:#' + col.toString(16).padStart(6, '0') + ';color:#' + col.toString(16).padStart(6, '0')}, '⚠ ' + name); e.style.display = 'none'; $('#labels').append(e);
-    defTags.push({g, tag:e, at:() => { const b = new THREE.Box3().setFromObject(ms[0]); return b.getCenter(new THREE.Vector3()); }}); };
+    defTags.push({g, tag:e, at:() => { if (g.userData.at) return g.userData.at; const b = new THREE.Box3().setFromObject(ms[0]); return b.getCenter(new THREE.Vector3()); }}); };
   for (const [k, col, name] of DEFECTS) add(X[k], col, name);
   for (const [k, g] of Object.entries(X.clot || {})) add(g, 0xff4a3d, 'Clot (' + k.toUpperCase() + ')');
 }
@@ -1731,9 +1776,17 @@ function defectFrame() {
   if (!defTags.length) buildDefects();
   const t = performance.now() / 1000, pulse = 0.5 + 0.5 * Math.sin(t * 4);
   for (const d of defTags) { let vis = d.g.visible; for (let o = d.g.parent; o && vis; o = o.parent) vis = o.visible;
+    if (vis && S.cut.on && d.at && !d.g.userData.at && S.cut.n.dot(d.at()) + S.cut.d < -0.1) vis = false;   // cut away
     if (d.gh) { d.gh.visible = !window.__hlOff; d.gh.material.opacity = 0.25 + 0.4 * pulse; }
     if (d.tag) { if (!vis || !labelsOn) { d.tag.style.display = 'none'; continue; } const p = project(d.at()), cv = get().renderer.domElement; if (p.behind || p.y < 46 || p.y > cv.clientHeight - 8 || p.x < 8 || p.x > cv.clientWidth - 40) { d.tag.style.display = 'none'; continue; }
-      d.tag.style.display = ''; d.tag.style.transform = `translate(${p.x + 18}px,${p.y - 40}px)`; } }
+      d.tag.style.display = '';
+      if (!d.g.userData.at) { d.tag.style.transform = `translate(${p.x + 18}px,${p.y - 40}px)`; continue; }
+      // a real hole: keep the tag clear of it and point to it with a line
+      { const L = LES.state(), n = [...d.tag.childNodes].find(q => q.nodeType === 3), t = L.closed && L.deploy > 6.5 && L.on === 'asd' ? 'Closed by the device' : (d.tag.dataset.t ||= n?.nodeValue || ''); if (n && t && n.nodeValue !== t) n.nodeValue = t; }
+      let ln = d.tag.querySelector('i'); if (!ln) { ln = el('i', {class:'tagline'}); d.tag.append(ln); }
+      const w = d.tag.offsetWidth, tx = Math.min(p.x + 70, cv.clientWidth - w - 8), ty = Math.max(($('#w3cap')?.hidden === false ? $('#w3cap').offsetTop + $('#w3cap').offsetHeight : 88) + 8, p.y - 120);
+      d.tag.style.margin = '0'; d.tag.style.transform = `translate(${tx}px,${ty}px)`; const x0 = 16, y0 = 24, dx = p.x - tx - x0, dy = p.y - ty - y0;
+      ln.style.cssText = `left:${x0}px;top:${y0}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`; } }
 }
 
 // hide the side panel so the heart gets the whole width (button in the tools bar, tab on the right edge of the view), like the other simulators
