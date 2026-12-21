@@ -6,6 +6,7 @@
       changes, why in plain words and what the treatment is doing underneath.
    2. Undo: a real stack. Each undo removes the last treatment, puts the clock back to the moment it was given, redraws
       the brain and devices, and says what was undone. An Undo button sits on the result card and above the treatment list.
+      Tapping a lit treatment again takes back only that one and keeps the others (6b).
    3. Treatments that were refused (contraindicated, no target, already given) say "Not given" instead of describing an
       effect that never happened.
    4. Emergency scenarios report their own numbers (seizure, inflammation, sodium, CPP...), so their treatments show a change.
@@ -111,7 +112,7 @@ const st=document.createElement('style');st.textContent=`
 @media(max-width:760px){#fxBan.txc{max-width:calc(100% - 12px)!important;width:calc(100% - 12px);font-size:12.5px!important}
  #fxBan.txc.fold .txs{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  #fxBan.txc .txb button{min-height:32px;font-size:12px}}
-#txUndoBar{display:none;margin:0 0 8px}#txUndoBar button{width:100%;min-height:38px}
+#txUndoBar{display:none;margin:0 0 8px}#txUndoBar button{width:100%;min-height:38px}#txUndoBar .rep button{margin-top:6px}#txUndoBar small{display:block;margin-top:5px;color:#9fb6c4}
 .tour.fold #tourP,.tour.fold #tourA,.tour.fold #tourR,.tour.fold .tb{display:none!important}
 #tourFold{margin-left:auto}
 @media(max-width:760px){#trBadge{top:96px!important;bottom:auto!important;font-size:13px!important}}`;document.head.appendChild(st);
@@ -182,10 +183,36 @@ function undo(){const S=SC;if(!S||!STACK.length){if(typeof TREAT!=='undefined'&&
  return'Undone: '+e.name+'. Back to '+T(e.t)+'.'}
 trUndo=undo;
 
+/* ---------- 6b. tap a lit treatment again to take just that one back ----------
+   The case is rebuilt from the moment before it was given, and every later treatment is given again at its own time, so
+   the others stay. The clock stays where it is unless it was the last one given (then it is a plain undo). */
+const DEVOF={evd:'evd',icp:'bolt',ld:'ld',burr:'sdd',dhc:'dhc',cplasty:'cplasty'};
+const isOn=k=>!!SC&&SC.events.some(e=>e.type===k);
+const strip=(o,k)=>{o.events=o.events.filter(e=>e.type!==k);if(DEVOF[k]&&o.dev)delete o.dev[DEVOF[k]]};
+const KEEP=['level','open','blocked','bedErr'];
+function takeBack(k){const S=SC;if(!S)return;safe(()=>trEndCompare());
+ let i=-1;STACK.forEach((e,j)=>{if(e.k===k)i=j});
+ if(i>=0&&i===STACK.length-1){undo();return}
+ const name=nameOf(k),now=S.t,had=STACK.map(e=>e.k),evd=S.dev&&S.dev.evd?Object.assign({},S.dev.evd):null,m0=safe(()=>trMetrics(),'');
+ if(i<0){/* part of the case from the start */strip(S,k);for(const e of STACK)strip(e.pre,k);simulate();buildIVs();S.log.push([now,'Taken back: '+name+'.'])}
+ else{const e0=STACK[i],later=STACK.slice(i+1).filter(e=>!(k==='dhc'&&e.k==='cplasty'));
+  trLoad(e0.pre);if(S.log.length>e0.nl)S.log.length=e0.nl;STACK.length=i;
+  const a=AUTOJ,p=PROCX;AUTOJ=false;PROCX=true;MUTE++;
+  try{for(const e of later){if(isOn(e.k)&&!REPEAT.has(e.k))continue;S.t=e.t;safe(()=>{paint();applyMass(true)});intervene(e.k)}}finally{AUTOJ=a;PROCX=p;MUTE--}
+  if(evd&&S.dev&&S.dev.evd&&S.dev.evd.t===evd.t)for(const x of KEEP)if(x in evd)S.dev.evd[x]=evd[x]}
+ const top=STACK[STACK.length-1];TREAT.pre=top?top.pre:null;TREAT.k=top?top.k:null;TREAT.post=null;TREAT.cmp=false;safe(()=>trBadge(null));
+ if(TOUR.steps.length){TOUR.steps=TOUR.steps.filter(s=>!(s.proc&&s.pk===k));if(TOUR.on){const mi=TOUR.steps.findIndex(s=>s.menu);setTimeout(()=>tourGo(mi>=0?mi:Math.max(0,TOUR.steps.length-1)),30)}}
+ safe(()=>EVDX.uiSync());setT(now);safe(()=>applyMass(true));safe(()=>devSync());DIRTY=CLDIRTY=true;safe(()=>buildIVs());undoBar();
+ const again=isOn(k),dose=again&&REPEAT.has(k),lost=[...new Set(had)].filter(x=>x!==k&&!isOn(x)).map(nameOf),ch=diffs(m0,safe(()=>trMetrics(),''));
+ card({cls:'undo',title:(dose?'↺ One dose taken back: ':again?'↺ Still needed: ':'↺ Taken back: ')+E(name),sum:(dose?'The earlier dose stays. Tap again to take that one back too.':again?'Another treatment you gave needs this one first, so it was given again. Take that one back too.':'The other treatments stay.'+(ch.length?' At '+E(T(now))+': '+ch.slice(0,3).map(fmtD).join(' · '):' The numbers at this moment do not change.'))+(lost.length?' Also removed, because it depended on it: '+E(lost.join(', '))+'.':''),det:'',cmp:false})}
+const REPEAT={has:k=>(k==='osm'||k==='hts')&&!!SC&&SC.kind!=='emerg'};   /* these can be given more than once: "Another dose" below the list */
+txTap=function(k){if(isOn(k))takeBack(k);else intervene(k)};
+
 /* Undo button above the treatment list */
 function undoBar(){let b=q('#txUndoBar');const iv=q('#ivs');if(!iv)return;
- if(!b){b=document.createElement('div');b.id='txUndoBar';b.innerHTML='<button class="vb"></button>';iv.parentNode.insertBefore(b,iv);b.firstChild.onclick=()=>undo()}
- const top=STACK[STACK.length-1];b.style.display=top&&SC?'block':'none';if(top)b.firstChild.textContent='↺ Undo '+top.name+' (back to '+T(top.t)+')'}
+ if(!b){b=document.createElement('div');b.id='txUndoBar';b.innerHTML='<button class="vb"></button><div class="rep"></div><small>Tap a green treatment again to take only that one back.</small>';iv.parentNode.insertBefore(b,iv);b.firstChild.onclick=()=>undo()}
+ const top=STACK[STACK.length-1];b.style.display=top&&SC?'block':'none';if(top)b.firstChild.textContent='↺ Undo '+top.name+' (back to '+T(top.t)+')';
+ const rp=b.querySelector('.rep');rp.innerHTML=['osm','hts'].filter(k=>REPEAT.has(k)&&isOn(k)).map(k=>`<button class="vb" data-k="${k}">＋ Another dose: ${E(nameOf(k))}</button>`).join('');rp.querySelectorAll('button').forEach(x=>x.onclick=()=>intervene(x.dataset.k))}
 
 {const _r=reset;reset=function(){STACK.length=0;const r=_r.apply(this,arguments);undoBar();const d=q('#fxBan');if(d)d.style.display='none';return r}}
 {const _s=start;start=function(){STACK.length=0;const d=q('#fxBan');if(d)d.style.display='none';const r=_s.apply(this,arguments);undoBar();return r}}

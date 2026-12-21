@@ -47,7 +47,8 @@ NT.read=function(){const S=SC;const o={S,kind:S?S.kind:null,icp:10,map:88,hr:78,
 NT.title=()=>SC?(SC.title||'Scenario'):'Healthy brain (no case)';
 NT.time=()=>SC?safe(()=>fmtT(SC.t),''):'';
 NT.startCase=id=>{const c=q('.chip[data-p="'+id+'"]');if(c){c.click();setTimeout(()=>NT.render(),80)}};
-NT.give=type=>{if(!SC)return;intervene(type);setTimeout(()=>NT.render(),60)};
+/* tap a given treatment again to take it back; osmotic doses can be repeated */
+NT.give=type=>{if(!SC)return;if(['osm','hts'].includes(type))intervene(type);else txTap(type);setTimeout(()=>NT.render(),60)};
 NT.has=type=>!!(SC&&SC.events.some(e=>e.type===type));
 NT.offers=type=>{const S=SC;if(!S)return false;if(FX[type])return S.kind!=='emerg'&&S.kind!=='ischemic'&&S.kind!=='watershed';const K=KIND[S.kind];if(!K||!K.iv)return false;const ok=K.iv.some(x=>x[0]===type);if(!ok)return false;if(S.ivk)return S.ivk.includes(type);return true};
 NT.caseBtns=list=>'<div class="ntcb">'+list.map(([id,l])=>`<button class="ntb2" data-case="${id}">${E(l)}</button>`).join('')+'</div>';
@@ -72,7 +73,7 @@ const css=document.createElement('style');css.textContent=`
 #ntw .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:6px 0}
 #ntw .nums div{background:#13202a;border:1px solid #253645;border-radius:8px;padding:4px 7px}#ntw .nums small{display:block;color:#8fa3b4;font-size:11px}#ntw .nums strong{font-size:20px}
 #ntw .ntb2,#ntw .ntx{background:#1b2c39;border:1px solid #35506a;color:#e3edf4;border-radius:8px;padding:6px 9px;margin:3px 4px 3px 0;cursor:pointer;font-size:12.5px;white-space:normal;text-align:left}
-#ntw .ntb2:hover,#ntw .ntx:hover{border-color:#2bc4e0}#ntw .ntx.done{opacity:.55}#ntw .ntx.go{background:#1d4a2e;border-color:#3fae6a}#ntw .ntx.stop{background:#4a1d1d;border-color:#b0503f}
+#ntw .ntb2:hover,#ntw .ntx:hover{border-color:#2bc4e0}#ntw .ntx.done{opacity:.55}#ntw .ntx.done[data-give]{opacity:1;background:#123a2c;border-color:#2c8a63}#ntw .ntx.go{background:#1d4a2e;border-color:#3fae6a}#ntw .ntx.stop{background:#4a1d1d;border-color:#b0503f}
 #ntw .ntcb{display:flex;flex-wrap:wrap}
 #ntw table{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0}#ntw td,#ntw th{border-bottom:1px solid #243340;padding:3px 4px;text-align:left;vertical-align:top}#ntw th{color:#9fb3c3;font-weight:600}
 #ntw .sub{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}#ntw .sub button{background:#14202a;border:1px solid #2c3e4e;color:#b9c8d5;border-radius:16px;padding:4px 10px;cursor:pointer;font-size:12.5px}#ntw .sub button.on{background:#244e3c;border-color:#5bd08a;color:#fff}
