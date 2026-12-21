@@ -8,9 +8,9 @@ const TAU = Math.PI * 2;
 
 // which scenes each simulator shows first
 export const SUGGEST = {
-  'nervous-system': ['kinesin', 'nak', 'gpcr'], 'brain-sim': ['kinesin', 'nak', 'atpsyn'], heart: ['actomyosin', 'nak', 'gpcr', 'clot'],
-  lungs: ['gpcr', 'atpsyn', 'clot'], vascular: ['clot', 'gpcr', 'nak'], blood: ['clot', 'atpsyn'], renal: ['nak', 'gpcr'],
-  digestive: ['atpsyn', 'nak', 'clot'], endocrine: ['gpcr', 'nak', 'atpsyn'], musculoskeletal: ['actomyosin', 'atpsyn', 'kinesin'], reproductive: ['actomyosin', 'gpcr', 'clot'],
+  'nervous-system': ['nak', 'kinesin', 'gpcr'], 'brain-sim': ['nak', 'kinesin', 'atpsyn'], heart: ['nak', 'actomyosin', 'gpcr', 'clot'],
+  lungs: ['gpcr', 'nak', 'atpsyn', 'clot'], vascular: ['clot', 'gpcr', 'nak'], blood: ['clot', 'nak', 'atpsyn'], renal: ['nak', 'gpcr'],
+  digestive: ['nak', 'atpsyn', 'clot'], endocrine: ['nak', 'gpcr', 'atpsyn'], musculoskeletal: ['actomyosin', 'nak', 'atpsyn', 'kinesin'], reproductive: ['actomyosin', 'gpcr', 'nak'],
 };
 
 export const SCENES = [
