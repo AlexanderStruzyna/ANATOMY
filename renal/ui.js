@@ -515,8 +515,35 @@ $('.dx').onclick = () => document.body.classList.remove('drawer');
 
 // ⏭ timelines: what each step can point at
 initSteps({UI, P, derive, popup, focusKey,
-  goStop:id => goStop(STOPS.findIndex(x => x.id === id)), setLevel:l => C.setLevel(l),
+  goStop:id => goStop(STOPS.findIndex(x => x.id === id), {open:false}), setLevel:l => C.setLevel(l),
   openCell:k => openCell(k, popup), showDemo:k => showDemo(k), drug:id => drugCard(id),
   showDev:k => { if (!(S.devs || []).includes(k)) addDev(k); else devBest(k); },
   showCase:c => document.querySelector('#cshow')?.click(),
   treat:c => { selTab('chal'); document.dispatchEvent(new CustomEvent('treatcase', {detail:c.id})); }});
+
+// ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
+{
+  let RTX = {}; import('./tx.js?v=221').then(m => { RTX = m.TX; }).catch(() => {});
+  const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
+  const show = () => document.querySelector('#cshow')?.click();
+  const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };
+  const setup = () => {
+    if (!window.WalkGen) return setTimeout(setup, 300);
+    window.WalkGen.setup({sim:'renal', host:'#ccard > h2', current:() => UI.caseId, get:id => caseById(id),
+      norm:c => ({title:c.n, story:c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.temp},
+        mech:[c.sum, ...(TL[c.id] || []).slice(0, 3).map(s => Array.isArray(s) ? s[2] : s.x)].filter(Boolean).join(' '),
+        find:c.find || [], signs:c.find || [], dx:c.dx || [], pearl:c.pearl,
+        labs:Object.entries(c.lab || {}).map(([k, v]) => [({cr:'Creatinine', bun:'BUN', na:'Sodium', k:'Potassium', hco3:'HCO3', cl:'Chloride', glu:'Glucose', ca:'Calcium', phos:'Phosphate', mg:'Magnesium', hgb:'Hgb', ph:'pH', lac:'Lactate', ck:'CK', alb:'Albumin', wbc:'WBC', osm:'Osm', uo:'Urine mL/h'})[k] || k, v]),
+        tx:(c.tx?.steps || []).map(s => s.filter(k => RTX[k])).filter(s => s.length).map(s => ({n:s.map(k => RTX[k].n).slice(0, 2).join(' or '), why:RTX[s[0]].why || '', k:s[0]}))}),
+      sync:(sy, c) => {
+        if (UI.caseId !== c.id) return; const T = targets(c), first = re => T.find(g => re.test(g));
+        if (sy.k === 'wide' || sy.k === 'after') { stopTravel(); C.setLevel('body', true); show(); if ((c.level || 'body') !== 'body') C.setLevel('body', true); }
+        else if (sy.k === 'cause') { const g = first(/^stop:/); if (!(g && stop(g.split(':')[1]))) { if (c.focus && stop(c.focus)) return; show(); } }
+        else if (sy.k === 'organ') { const g = first(/^(k|lv):/); stopTravel(); if (g) { const [k, v] = g.split(':'); if (k === 'k') focusKey(v); else C.setLevel(v); } else { C.setLevel('kidney', true); } }
+        else if (sy.k === 'test') { stopTravel(); C.setLevel('kidney', true); }
+        else if (sy.k === 'tx') { const gs = T.filter(g => /^stop:/.test(g)); if (gs.length) stop(gs[(sy.i || 0) % gs.length].split(':')[1]); else show(); }
+        else show();
+      }});
+  };
+  setup();
+}

@@ -126,6 +126,10 @@ function autoFx(s, c) {
   }
   else if (kind === 'after') out.push({a:'glow', on:[P], col:FX.COL.ok, a:0.22});
   out.push(...wordFx(s, c));
+  // every stage moves something on the model and says what it is showing (2026-12-21): quiet stages get a pulse and a caption
+  if (kind === 'inside' || kind === 'worse' || kind === 'present') { if (!out.some(f => f.a === 'ring')) out.push({a:'ring', at:P, col:kind === 'present' ? FX.COL.blood : kind === 'worse' ? '#ff3040' : FX.COL.pain}); }
+  if (kind === 'after' && !out.some(f => f.a === 'beat' || f.a === 'flow')) out.push({a:'ring', at:P, col:FX.COL.ok});
+  if (!out.some(f => f.txt)) out.push({a:'arrow', at:P, txt:cut(s.h, 44), col:kind === 'after' ? '#3ddc84' : '#9fe6f4'});
   // at most one caption from words + tools, so the view stays readable
   return out;
 }

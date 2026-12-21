@@ -512,3 +512,25 @@ async function boot() {
   window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=221').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
+
+// ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
+{
+  const setup = () => {
+    if (!window.WalkGen) return setTimeout(setup, 300);
+    window.WalkGen.setup({sim:'digestive', host:'#casebox > h2', current:() => UI.caseId, get:id => caseById(id),
+      norm:c => ({title:c.n, story:c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
+        mech:[DEPTH[c.id]?.p || '', c.sum].filter(Boolean).join(' '), find:c.find || [], signs:c.find || [], dx:c.dx || [],
+        labs:Object.entries(c.lab || {}), pearl:c.pearl, after:c.g2 || {},
+        tx:(c.tx?.steps || []).map(s => s.filter(k => TX[k])).filter(s => s.length).map(s => ({n:s.map(k => TX[k].n).slice(0, 2).join(' or '), why:TX[s[0]].why || '', k:s[0]}))}),
+      sync:(sy, c) => {
+        if (UI.caseId !== c.id) return;
+        if (sy.k === 'wide') caseTour(0);
+        else if (sy.k === 'cause') caseTour(1);
+        else if (sy.k === 'organ' || sy.k === 'test') caseTour(2);
+        else if (sy.k === 'find') caseTour(0);
+        else if (sy.k === 'tx') { caseTour(1); if (sy.tx && UI.txVisual) try { UI.txVisual(sy.tx, 1); } catch (e) {} }
+        else caseTour(0);
+      }});
+  };
+  setup();
+}

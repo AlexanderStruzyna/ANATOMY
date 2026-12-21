@@ -394,3 +394,31 @@ function renderLayers() {
   }
 })();
 import('./explore.js?v=214').then(() => import('./drag.js?v=214')).then(() => import('./resize.js?v=214')).then(() => import('./exam.js?v=214')).then(() => import('./quiz.js?v=214')).then(() => import('./bodymap.js?v=214')).then(() => import('./regions.js?v=214'));
+
+// ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
+{
+  const byIdS = id => SCENARIOS.find(x => x.id === id);
+  const txOn = k => { for (const b of document.querySelectorAll('[data-tx]')) { const want = b.dataset.tx === k, on = b.getAttribute('aria-pressed') === 'true'; if (want !== on) b.click(); } };
+  const xray = on => { if (!!C.S.xray !== on) { C.setXray(on); $('#bX').setAttribute('aria-pressed', on); } };
+  const setup = () => {
+    if (!window.WalkGen) return setTimeout(setup, 300);
+    window.WalkGen.setup({sim:'musculoskeletal', host:'#pD > h2', current:() => UI.scn?.id, get:id => byIdS(id),
+      norm:s => { const pt = MSKPT[s.id];
+        return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.sum].filter(Boolean).join(' '),
+          signs:s.pres || [], find:[...(pt ? [pt[3]] : []), ...(s.pres || []), ...(s.exam || [])], dx:[s.img, s.cls].filter(Boolean),
+          tx:txFor(s).slice(0, 5).map(k => ({n:TXG[k]?.n || TXN[k] || k, why:TXG[k]?.why || '', k})), pearl:s.pearl, comp:s.comp, side:UI.side, heal:true,
+          mechKind:s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
+          stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
+      sync:(sy, s) => {
+        if (UI.scn?.id !== s.id) return; const V = allViews(s);
+        if (sy.k === 'wide') { txOn(null); xray(false); stopPlay(); applyView(s, V[0]); setT(0); }
+        else if (sy.k === 'cause') { txOn(null); xray(false); applyView(s, V[0]); setT(0); play(); }
+        else if (sy.k === 'organ') { txOn(null); applyView(s, V[1] || V[0]); }
+        else if (sy.k === 'find') { txOn(null); applyView(s, V[(sy.i || 0) + 2] || V[0]); }
+        else if (sy.k === 'test') { txOn(null); applyView(s, V.find(v => v.xray || v.layers === 'xray') || V[0]); xray(true); }
+        else if (sy.k === 'tx') { xray(false); if (sy.tx) txOn(sy.tx); }
+        else if (sy.k === 'after') { xray(false); setT(1); applyView(s, V[0]); }
+      }});
+  };
+  setup();
+}

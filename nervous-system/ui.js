@@ -3,7 +3,7 @@ import * as C from './core.js?v=221';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=221';
 import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=221';
-import {GROUPS, CASES, byId} from './cases.js?v=221';
+import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=221';
 import {TID} from './tidbits.js?v=221';
 import {IMG, imgsFor} from './images.js?v=221';
 import {popup} from './xsec.js?v=221';
@@ -723,3 +723,30 @@ C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {
   window.__ready = 1;
 }).catch(e => { $('#err').style.display = 'block'; $('#err').textContent = 'Load error: ' + e.message; console.error(e); });
 window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, reset, openTab};
+
+// ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
+{
+  const nerveKeys = c => (c.hl || []).filter(k => C.S.nerves && C.S.nerves[k]);
+  let pulseT = 0;
+  const pulses = c => { clearInterval(pulseT); const ks = nerveKeys(c).slice(0, 4); if (!ks.length) return; let n = 0;
+    const fire = () => { ks.forEach((k, i) => C.impulse([{k}], i % 2 ? 's' : 'm', 60, {delay:i * 160})); if (++n > 4) clearInterval(pulseT); }; fire(); pulseT = setInterval(fire, 1800); };
+  const closeOn = c => { const ks = nerveKeys(c); if (!ks.length) return caseView(c); const b = C.centerOf(ks); if (b.isEmpty()) return caseView(c);
+    const cen = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), v = VIEWS[c.view] || VIEWS.body, dir = [...v.dir]; if (c.side === 'L') dir[0] = -dir[0];
+    C.flyTo(cen, Math.max(18, Math.min(90, sz.length() * 1.3)), new THREE.Vector3(...dir)); };
+  const setup = () => {
+    if (!window.WalkGen) return setTimeout(setup, 300);
+    window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id],
+      norm:c => ({title:c.t, story:c.story, mech:[c.sum + '.', ...(c.key || [])].join(' '), find:c.key || [], signs:[c.sum, ...(c.key || []).slice(0, 2)],
+        dx:(c.tx?.ok || []).filter(k => /mri|ct|ncs|emg|lp|scan|xray|test|level|study|culture|blood/i.test(k + ' ' + (NTX[k] || ''))).map(k => NTX[k] || k),
+        tx:(c.tx?.steps || []).map(k => ({n:NTX[k] || k, why:'', k})), pearl:(c.key || [])[0] || '', heal:false,
+        stages:['Day 1', 'Week 1', 'Week 4', 'Month 3', 'Month 6']}),
+      sync:(sy, c) => {
+        if (APP.case?.id !== c.id) return; clearInterval(pulseT);
+        if (sy.k === 'wide' || sy.k === 'after') view('body');
+        else if (sy.k === 'organ') { closeOn(c); pulses(c); }
+        else if (sy.k === 'find') { caseView(c); pulses(c); }
+        else caseView(c);
+      }, close:() => clearInterval(pulseT)});
+  };
+  setup();
+}

@@ -21,12 +21,41 @@ function auto(c) {
   return s;
 }
 const norm = a => Array.isArray(a) ? {at:a[0], t:a[1], x:a[2], y:a[3], go:a[4], lab:a[5]} : a;
+// Every step shows something on the model (2026-12-21): a step written without "where to look" gets one from its own
+// words (a nephron stop, a structure, a cell close-up or a device), and a step is never left on the same view as the
+// one before, so pressing Next always moves the model.
+const STOP_KW = [['md', /macula densa|tubuloglomerular/i], ['aff', /afferent|renin|juxtaglomerular|\bjg\b/i],
+  ['glom', /glomerul|filtrat|\bgfr\b|podocyt|crescent|proteinuria|albuminuria|nephrotic|nephritic|hematuria|basement membrane|mesang/i], ['bc', /bowman/i],
+  ['pct', /proximal|fanconi|sglt|glycosuria|glucose in the urine|bicarbonate wast|acetazolamide|myoglobin|tubular necrosis|\batn\b|muddy|casts? (block|clog)|tubular (cell|injur)|brush border/i],
+  ['hairpin', /loop of henle|countercurrent|medullary (gradient|interstiti)|thin limb/i], ['md', /thick ascending|furosemide|bumetanide|torsemide|loop diuretic|nkcc|bartter/i],
+  ['dct', /thiazide|chlorthalidone|distal convoluted|gitelman|\bncc\b/i], ['ccd', /aldosterone|enac|amiloride|spironolactone|eplerenone|principal cell|potassium secretion|hyperkal|hypokal|liddle|mineralocorticoid/i],
+  ['imcd', /\badh\b|vasopressin|aquaporin|concentrat|dilute|siadh|diabetes insipidus|desmopressin|tolvaptan|free water|osmolal/i], ['omcd', /acid secretion|intercalated|distal rta|ammonium|type 1 rta/i], ['bell', /papill/i],
+  ['art', /arteriol|perfusion|blood flow to the kidney|renal blood flow|vasoconstrict/i]];
+const KEY_KW = [['b_wall', /bladder|cystitis|retention|detrusor|post-void|irrigation/i], ['ureter', /ureter|stone|colic|calcul|obstruct/i], ['k_cal', /calyx|calyc|renal pelvis|hydroneph|pyelo/i],
+  ['b_tz', /prostat|\bbph\b/i], ['renalA', /renal artery|renovascular|fibromuscular/i], ['renalV', /renal vein/i], ['adrenal', /adrenal/i], ['urethra', /urethra/i], ['aorta', /aorta|aneurysm/i],
+  ['k_cortex', /cortex|cortical|scar|kidney size|small kidney|cyst/i], ['k_im', /medulla|pyramid/i]];
+const CELL_KW = [['tal', /thick ascending|nkcc|loop diuretic|furosemide/i], ['pc', /principal cell|enac|aldosterone|potassium secretion/i], ['aic', /intercalated|acid secretion|rta/i], ['jga', /renin|juxtaglomerular/i], ['glom', /podocyt|filtration barrier/i], ['pct', /proximal|sglt|brush border/i]];
+function infer(s, c, prev, i) {
+  const t = [s.t, s.x, s.y].join(' '), tried = [];
+  for (const [id, re] of STOP_KW) if (re.test(t)) tried.push('stop:' + id);
+  for (const [k, re] of KEY_KW) if (re.test(t)) tried.push('k:' + k);
+  if (/dialys|crrt|hemodialysis|ultrafiltr/i.test(t)) tried.push('demo:hd');
+  for (const [k, re] of CELL_KW) if (re.test(t)) tried.push('cell:' + k);
+  // nothing in the words: walk between the case view, the kidney and the nephron so the model still moves
+  const cycle = ['case', 'lv:kidney', c.focus ? 'stop:' + c.focus : 'lv:nephron', 'lv:body'];
+  for (let j = 0; j < cycle.length; j++) tried.push(cycle[(i + j) % cycle.length]);
+  return tried.find(g => g !== prev) || 'case';
+}
+const POPS = {cell:'popC', demo:'popX', drug:'popD'};
+
 export function openSteps(c, start = 0) {
   if (!D || !c) return;
   cur = c; steps = (TL[c.id] || auto(c)).map(norm); i = Math.max(0, Math.min(steps.length - 1, start));
+  // the view each step moves to, worked out once so Back and Next always show the same thing
+  let pg = null; steps.forEach((st, j) => { st.goEff = st.go && st.go !== pg ? st.go : infer(st, c, pg, j); pg = st.goEff; });
   D.UI.paused = true; render();
 }
-export function closeSteps() { cur = null; if (D) D.UI.paused = false; document.getElementById('popS')?.classList.remove('on'); }
+export function closeSteps() { for (const id of Object.values(POPS)) document.getElementById(id)?.classList.remove('on'); cur = null; if (D) D.UI.paused = false; document.getElementById('popS')?.classList.remove('on'); }
 function chips(lab) {
   if (!lab) return '';
   return `<div class="tllabs">${Object.entries(lab).map(([k, v]) => { const r = RANGE[k]; const cls = r ? (v > r[1] ? 'hi' : v < r[0] ? 'lo' : '') : ''; return `<span class="${cls}">${esc(r ? r[2] : k)} ${esc(v)}${cls === 'hi' ? ' ↑' : cls === 'lo' ? ' ↓' : ''}</span>`; }).join('')}</div>`;
@@ -36,7 +65,7 @@ function render() {
   const s = steps[i], c = cur, host = D.popup('popS', '⏭ ' + c.n);
   // push this moment's labs and vitals onto the monitor and lab strip
   if (s.lab) { for (const [k, v] of Object.entries(s.lab)) if (k in D.P || k in RANGE) D.P[k] = v; try { D.derive?.(); } catch (e) {} }
-  const kind = s.go ? String(s.go).split(':')[0] : null;
+  const g = s.goEff || s.go, kind = g ? String(g).split(':')[0] : null;
   host.innerHTML = `<div class="dxdots">${steps.map((_, j) => `<button class="dxd${j === i ? ' on' : ''}${j < i ? ' done' : ''}" data-i="${j}" aria-label="Step ${j + 1}"></button>`).join('')}</div>
     <div class="tlat">${esc(s.at || `Step ${i + 1}`)}</div><h3 style="margin:2px 0 4px">${esc(s.t)}</h3><p>${esc(s.x)}</p>
     ${s.y ? `<div class="tlcause"><b>This causes →</b> ${esc(s.y)}</div>` : ''}${chips(s.lab)}
@@ -47,10 +76,12 @@ function render() {
   host.querySelector('[data-n=next]')?.addEventListener('click', () => { i++; render(); });
   host.querySelector('[data-n=treat]')?.addEventListener('click', () => { closeSteps(); D.treat(c); });
   host.querySelector('[data-n=live]')?.addEventListener('click', () => closeSteps());
-  host.querySelector('[data-go]')?.addEventListener('click', () => go(s.go, true));
+  host.querySelector('[data-go]')?.addEventListener('click', () => go(g, true));
   host.querySelector('.dxdots').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { i = +b.dataset.i; render(); } };
   host.scrollTop = 0;
-  if (s.go && !/^(demo|drug|cell):/.test(s.go)) go(s.go);
+  // close the animated close-ups the last step opened, then move the model and play this step's one
+  for (const [k, id] of Object.entries(POPS)) if (k !== kind) document.getElementById(id)?.classList.remove('on');
+  if (g) go(g);
 }
 function go(g, user) {
   if (!g) return; const [k, v] = String(g).split(':');
@@ -64,4 +95,16 @@ function go(g, user) {
     else if (k === 'drug') D.drug(v);
     else if (k === 'dev') D.showDev(v);
   } catch (e) { console.warn('timeline step', g, e); }
+  if (POPS[k]) requestAnimationFrame(() => clear(POPS[k]));
+}
+// keep a close-up the timeline opened from covering the timeline box (and its Next button)
+function clear(id) {
+  const a = document.getElementById('popS'), b = document.getElementById(id); if (!a || !b || !b.classList.contains('on')) return;
+  b.style.zIndex = Math.max(+b.style.zIndex || 0, 1) ; a.style.zIndex = (+b.style.zIndex || 44) + 1;
+  const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  if (ra.right <= rb.left || rb.right <= ra.left || ra.bottom <= rb.top || rb.bottom <= ra.top) return;
+  if (innerWidth <= 640) { Object.assign(b.style, {top:'8px', bottom:'auto', maxHeight:Math.max(160, ra.top - 16) + 'px'}); return; }
+  const w = rb.width, room = innerWidth - ra.right - 16;
+  if (room >= Math.min(w, 300)) Object.assign(b.style, {left:ra.right + 8 + 'px', right:'auto', width:Math.min(w, room) + 'px', top:ra.top + 'px'});
+  else Object.assign(b.style, {top:Math.min(innerHeight - 200, ra.bottom + 8) + 'px'});
 }

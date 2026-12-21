@@ -343,5 +343,21 @@
     setCase(q && CASES.some(c => c.id === q) ? q : null);
     window.__blood = S;
   }
+
+  // ---------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates, and the lab view follows ----------
+  (function walk() {
+    if (!window.WalkGen) return setTimeout(walk, 300);
+    const fl = (k, v) => { try { const f = B.flag(k, v); return /h|c/i.test(f) && !/l/i.test(f) ? 'hi' : /l/i.test(f) ? 'lo' : ''; } catch (e) { return ''; } };
+    window.WalkGen.setup({sim: 'blood', host: '#p-cases > h2', current: () => S.caseId, get: id => CASES.find(x => x.id === id),
+      norm: c => ({title: c.n, story: c.story, mech: [c.why, c.dx].filter(Boolean).join(' '), find: c.find || [], signs: c.find || [],
+        labs: Object.entries(c.L || {}).filter(([k]) => B.LAB[k]).map(([k, v]) => [B.LAB[k].s || B.LAB[k].n, B.fmt(k, v) + ' ' + (B.LAB[k].u || ''), fl(k, v)]).sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0)),
+        dx: [c.dx], tx: (c.tx || []).filter(k => TX[k]).map(k => ({n: TX[k].n, why: [TX[k].d, TX[k].note].filter(Boolean).join(' '), k})), pearl: (c.next || []).length ? c.next[c.next.length - 1].join(': ') : '',
+        watch: (c.next || []).map(([t, x]) => t + ': ' + x).join(' '), stages: (c.next || []).map(x => x[0]).slice(0, 5)}),
+      sync: (sy, c) => {
+        if (S.caseId !== c.id) return;
+        const v = sy.k === 'cause' || sy.k === 'organ' ? 'film' : sy.k === 'test' ? 'read' : sy.k === 'find' || sy.k === 'wide' ? 'report' : sy.k === 'after' ? 'read' : null;
+        const b = v && $(`#stabs button[data-v="${v}"]`); if (b && S.view !== v) b.click();
+      }});
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -864,3 +864,25 @@ function buildAbout() {
     <h3>How to use</h3><ul><li>Explore: tap anything; info boxes can be dragged and resized.</li><li>Hormones: watch each hormone travel to its targets.</li><li>Cells: animated, step-by-step close-ups of what cells are doing, with drugs and diseases you can switch on; treatments in Treat open the matching cell view.</li><li>Axes: break a feedback loop and read the labs.</li><li>Cases and Treat: manage ICU and clinic patients; search the treatment list.</li><li>Review: exam-style questions with explanations.</li></ul>
     <p class="small">Teaching model only, not for clinical decisions.</p>`;
 }
+
+// ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
+{
+  const frameFind = (c, i) => { const F = UI.findsCase || []; if (!F.length) return caseView(c); const f = F[i % F.length], p = f.o.userData.part, g = p?.g && GLANDS[p.g] ? p.g : null;
+    C.frameParts([{mesh:f.o}], (g && GLANDS[g].view) || c.fx?.dir || [0, 0.1, 1], f.kind === 'les' ? 4 : 2.4); };
+  const setup = () => {
+    if (!window.WalkGen) return setTimeout(setup, 300);
+    window.WalkGen.setup({sim:'endocrine', host:'#cbody > h2', current:() => UI.caseId, get:id => caseById(id),
+      norm:c => ({title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
+        signs:c.signs, find:c.signs, mech:c.path, labs:c.labs || [], pearl:c.pearl,
+        dx:(c.labs || []).slice(0, 4).map(([n, v]) => n + ': ' + v),
+        tx:(c.tx?.steps || []).map(s => ({n:s.tx.map(k => TX[k]?.n || k).slice(0, 2).join(' or '), why:s.why, k:s.tx[0]})),
+        after:{hr:Math.max(70, (c.v?.hr || 80) + (c.tx?.steps || []).reduce((a, s) => a + (s.eff?.hr || 0), 0)), sbp:Math.min(135, (c.v?.sbp || 120) + (c.tx?.steps || []).reduce((a, s) => a + (s.eff?.sbp || 0), 0))}}),
+      sync:(sy, c) => {
+        if (UI.caseId !== c.id) return;
+        if (sy.k === 'wide') { UI.caseView = false; C.setIso(null, UI.outl); setView('body'); }
+        else if (sy.k === 'find' || sy.k === 'organ') frameFind(c, sy.k === 'organ' ? 0 : sy.i || 0);
+        else caseView(c);
+      }});
+  };
+  setup();
+}
