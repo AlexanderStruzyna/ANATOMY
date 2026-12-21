@@ -32,10 +32,11 @@
     C('Pulmonary embolism', /pulmonary embol|\bPE\b|long flight|normal chest film/i), C('DVT', /\bDVT\b|deep vein thrombosis|iliofemoral|phlegmasia|effort thrombosis|may.thurner/i),
     C('Aortic dissection', /aortic dissection|type [AB] (aortic )?dissection|intramural ha?ematoma/i), C('Aortic aneurysm', /\bAAA\b|aortic aneurysm/i),
     C('Ischemic stroke', /stroke|\bM[12]\b.*occlusion|MCA|\bLVO\b|basilar artery occlusion|carotid T occlusion|lacunar|wallenberg|lateral medullary/i),
-    C('Subarachnoid bleed', /subarachnoid|\bSAH\b|(acom|pcom|mca|basilar tip|berry) aneurysm|vasospasm|delayed cerebral isch/i),
+    C('Subarachnoid bleed', /subarachnoid|\bSAH\b|(acom|pcom|mca|basilar tip|berry) aneurysm|(cerebral|brain|posterior) vasospasm|vasospasm,? day|delayed cerebral isch/i),
     C('Brain bleed', /\bICH\b|intracerebral|putaminal|lobar (ICH|ha?emorrhage)|thalamic ich|cerebellar (ich|ha?emorrhage)|pontine ha?emorrhage/i),
     C('Subdural or epidural', /subdural|^(?!.*(spinal|spine|lumbar)).*epidural ha?ematoma|middle meningeal|lucid interval/i), C('Venous sinus thrombosis', /sinus thrombosis|cerebral venous|cortical vein thrombosis/i),
     C('Head injury', /head injury|\bTBI\b|diffuse axonal|skull fracture|contusion.*apixaban|coup and contrecoup|INR 6/i),
+    C('Front-of-brain stroke', /\b(M1|M2|MCA|ICA|ACA|A2|carotid (T|occlusion|stenosis|dissection|web|endarterectomy)|anterior choroidal|lenticulostriate|broca|gerstmann|neglect|tandem)\b/i), C('Back-of-brain stroke', /\b(basilar|vertebral|PCA|P1|P2|PICA|AICA|SCA|wallenberg|lateral medullary|thalam\w*|percheron|locked-in|cerebell\w*|calcarine|pons|pontine|midbrain|weber)\b/i),
     C('Raised ICP', /herniation|raised ICP|cerebral o?edema|hydrocephalus/i),
     C('Spinal cord injury', /spinal cord injury|cord syndrome|complete injury|neurogenic shock|autonomic dysreflexia|spinal cord isch/i), C('Cauda equina', /cauda equina|conus medullaris/i),
     C('Guillain-Barré', /guillain|miller fisher/i), C('Myasthenia', /myasthen/i), C('Anaphylaxis', /anaphyla/i), C('Tamponade', /tamponade|pericardial effusion/i),
@@ -84,6 +85,7 @@
     for (const e of all()) {
       if (e.s === HERE) continue;
       const sh = e.c.filter(c => cs.includes(c)); if (!sh.length) continue;
+      if ((cs.includes('Front-of-brain stroke') && e.c.includes('Back-of-brain stroke') && !e.c.includes('Front-of-brain stroke')) || (cs.includes('Back-of-brain stroke') && e.c.includes('Front-of-brain stroke') && !e.c.includes('Back-of-brain stroke'))) continue;   // a left MCA stroke is not a basilar one
       let w = sh.reduce((a, c) => a + (BROAD.has(c) ? 1 : 3), 0) - 0.15 * Math.max(0, e.c.length - sh.length);
       if (cs.includes('Sepsis') && e.c.includes('Septic shock')) w += 0.5;
       const ew = words(e.n); for (const x of nw) if (ew.has(x)) w += 0.3;   // shared words (warfarin, MCA, LAD) break ties
