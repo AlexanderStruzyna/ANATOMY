@@ -7,13 +7,23 @@
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
-import {SCENES, SUGGEST} from './mol3dscn.js?v=221';
+import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=230';
+// mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
+import {NAK} from './mol3dnak.js?v=230';
+const SCENES = [NAK, ...S1.filter(s => s.id !== 'nak')];
 const ME = document.querySelector('script[src*="mol3d.js"]'), SIM = ME?.dataset.sim || '';
 let THREE, OrbitControls;
 async function libs() {
   if (THREE) return;
-  const base = new URL(ME?.dataset.three || './', import.meta.url).href;
-  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + 'OrbitControls.js'));
+  // one shared copy of three.js (and its post-processing passes) for every simulator, so the passes match it
+  THREE = await import(BASE + 'three.module.min.js'); ({OrbitControls} = await import(BASE + 'OrbitControls.js'));
+}
+const BASE = new URL('../nervous-system/', import.meta.url).href;
+let PP = null;   // post-processing modules, loaded for scenes that ask for them (post: true)
+async function ppLibs() {
+  if (PP) return PP;
+  const m = await Promise.all(['EffectComposer', 'RenderPass', 'GTAOPass', 'BokehPass', 'OutputPass'].map(n => import(BASE + 'pp/' + n + '.js')));
+  PP = Object.assign({}, ...m); return PP;
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const REAL = () => !window.AnimLook || window.AnimLook.real();
@@ -32,18 +42,39 @@ function kit(R) {
   const S = real ? 14 : 8;
   const sph = new T.SphereGeometry(1, S + 4, S);
   const K = {T, V, rnd, real, mat, seed: s => { seed = s; },
-    // a protein as a cluster of beads filling an ellipsoid (the classic molecular-illustration look)
+    // a protein as a smooth, sculpted molecular surface: bead centers fill an ellipsoid (crowding the surface), then a
+    // gaussian "blobby" surface is wrapped around them (the solvent-excluded look of molecular illustration), with
+    // fine bumps and patchy color from the beads underneath. o.beads:true keeps the older bead-cluster look.
     blob(n, size, col, o = {}) {
-      const g = new T.Group(), im = new T.InstancedMesh(sph, mat(col, o), n), c = new T.Color(col), m4 = new T.Matrix4(), q = new T.Quaternion(), tmp = new T.Color();
-      const [sx, sy, sz] = size, rb = o.bead ?? Math.cbrt(sx * sy * sz / n) * .85;
+      const g = new T.Group(), [sx, sy, sz] = size, rb = o.bead ?? Math.cbrt(sx * sy * sz / n) * .85, C = [], RR = [], CC = [], base = new T.Color(col), tmp = new T.Color();
       for (let i = 0; i < n; i++) {
         let x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 1);
-        const shell = o.solid ? 1 : .55 + .45 * Math.sqrt(x * x + y * y + z * z);   // beads crowd the surface
-        const r = rb * (.75 + rnd() * .5);
-        m4.compose(V(x * sx * shell, y * sy * shell, z * sz * shell), q, V(r, r, r)); im.setMatrixAt(i, m4);
-        tmp.copy(c).offsetHSL((rnd() - .5) * .03, (rnd() - .5) * .08, (rnd() - .5) * (o.var ?? .12)); im.setColorAt(i, tmp);
+        const shell = o.solid ? 1 : .55 + .45 * Math.sqrt(x * x + y * y + z * z);
+        C.push(x * sx * shell, y * sy * shell, z * sz * shell); RR.push(rb * (.75 + rnd() * .5));
+        tmp.copy(base).offsetHSL((rnd() - .5) * .03, (rnd() - .5) * .08, (rnd() - .5) * (o.var ?? .12)); CC.push(tmp.r, tmp.g, tmp.b);
       }
-      im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; g.add(im); g.userData.mesh = im; return g;
+      if (o.beads) {
+        const im = new T.InstancedMesh(sph, mat(col, o), n), m4 = new T.Matrix4(), q = new T.Quaternion();
+        for (let i = 0; i < n; i++) { const r = RR[i]; m4.compose(V(C[i * 3], C[i * 3 + 1], C[i * 3 + 2]), q, V(r, r, r)); im.setMatrixAt(i, m4); im.setColorAt(i, tmp.setRGB(CC[i * 3], CC[i * 3 + 1], CC[i * 3 + 2])); }
+        im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; g.add(im); g.userData.mesh = im; return g;
+      }
+      const geo = new T.SphereGeometry(1, real ? 56 : 36, real ? 40 : 26), P = geo.attributes.position, cols = new Float32Array(P.count * 3);
+      const iso = .37, inv = RR.map(r => 1 / (r * r * 1.35)), tmax = Math.max(sx, sy, sz) * 1.15 + rb * 2.2, amp = real ? rb * .16 : 0;
+      const F = (px, py, pz, wantCol) => { let f = 0, cr = 0, cg = 0, cb = 0;
+        for (let i = 0; i < n; i++) { const dx = px - C[i * 3], dy = py - C[i * 3 + 1], dz = pz - C[i * 3 + 2], e = dx * dx + dy * dy + dz * dz; if (e * inv[i] > 9) continue; const w = Math.exp(-e * inv[i]); f += w; if (wantCol) { cr += w * CC[i * 3]; cg += w * CC[i * 3 + 1]; cb += w * CC[i * 3 + 2]; } }
+        if (wantCol) { const k = 1 / Math.max(1e-6, f); tmp.setRGB(cr * k, cg * k, cb * k); } return f; };
+      for (let v = 0; v < P.count; v++) {
+        let dx = P.getX(v), dy = P.getY(v), dz = P.getZ(v); const L = Math.hypot(dx, dy, dz) || 1; dx /= L; dy /= L; dz /= L;
+        let hi = tmax, lo = 0, stp = tmax / 26, t = tmax;
+        while (t > 0 && F(dx * t, dy * t, dz * t) < iso) t -= stp;
+        if (t <= 0) t = 0; else { lo = t; hi = Math.min(tmax, t + stp); for (let k = 0; k < 7; k++) { const m = (lo + hi) / 2; if (F(dx * m, dy * m, dz * m) >= iso) lo = m; else hi = m; } t = lo; }
+        const bump = amp * (Math.sin(dx * 23 + dy * 7) * Math.sin(dy * 19 + dz * 11) * Math.sin(dz * 17 + dx * 13));
+        const x = dx * (t + bump), y = dy * (t + bump), z = dz * (t + bump); P.setXYZ(v, x, y, z);
+        F(x, y, z, true); if (!real) tmp.lerp(base, .6); cols[v * 3] = tmp.r; cols[v * 3 + 1] = tmp.g; cols[v * 3 + 2] = tmp.b;
+      }
+      geo.setAttribute('color', new T.BufferAttribute(cols, 3)); geo.computeVertexNormals();
+      const m = mat(0xffffff, {sheen: .9, sheenCol: o.sheenCol ?? 0xdfefff, rough: .5, coat: .35, ...o}); m.vertexColors = true;
+      const mesh = new T.Mesh(geo, m); g.add(mesh); g.userData.mesh = mesh; return g;
     },
     // a chain of beads along points (alpha helices, strands, filaments)
     beads(pts, r, col, o = {}) {
@@ -80,6 +111,13 @@ display:none;flex-direction:column;background:rgba(7,11,16,.98);color:#e6eef4;bo
 #m3pan button.on{background:#14394a;border-color:#2bc4e0}#m3pan button:disabled{opacity:.4;cursor:default}
 #m3pan .tag{font:700 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0a1218;background:#c9a0ff;border-radius:6px;padding:2px 6px;flex:none}
 #m3pan .vw{position:relative;flex:1 1 auto;min-height:160px;background:#04070b;touch-action:none}
+#m3pan .vw.vig::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#m3pan .cap{position:absolute;left:10px;right:10px;bottom:28px;pointer-events:none;display:flex;justify-content:center}
+#m3pan .cap div{max-width:640px;background:rgba(4,8,14,.78);border:1px solid rgba(201,160,255,.45);border-radius:10px;padding:7px 12px;font:600 15px/1.35 system-ui,sans-serif;color:#f2ecff;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#m3pan .cap div:empty{display:none}#m3pan .cap b{color:#ffd27a}
+#m3pan .cyc{position:absolute;left:8px;top:8px;pointer-events:none;font:600 11.5px/1.2 system-ui,sans-serif;color:#9fb3c2;display:flex;flex-wrap:wrap;gap:3px;max-width:calc(100% - 16px)}
+#m3pan .cyc span{background:rgba(6,14,20,.75);border:1px solid #2a3d4a;border-radius:6px;padding:2px 6px}#m3pan .cyc span.on{color:#0a1218;background:#ffd27a;border-color:#ffd27a}
+#m3pan .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb3c2;font:600 14px system-ui,sans-serif;pointer-events:none}
 #m3pan canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #m3pan .lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #m3pan .lab div{position:absolute;transform:translate(-50%,-100%);font:600 12px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(6,14,20,.8);border:1px solid rgba(201,160,255,.6);border-radius:6px;padding:2px 6px;white-space:nowrap}
@@ -102,7 +140,7 @@ function build() {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   pan = document.createElement('div'); pan.id = 'm3pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', '3D molecules');
   pan.innerHTML = `<div class="hd"><span class="tag">3D</span><select aria-label="Choose an animation"></select><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
-<div class="vw"><canvas></canvas><div class="lab"></div><div class="scale"></div></div>
+<div class="vw"><canvas></canvas><div class="lab"></div><div class="cyc"></div><div class="cap"><div></div></div><div class="scale"></div><div class="ld"></div></div>
 <div class="ctl"><button type="button" class="bk">◀ Back</button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
 <button type="button" class="lb on" title="Show or hide labels">Labels</button><span class="alh"></span><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
@@ -124,7 +162,7 @@ function ensureR() {
   R = {cv, renderer, camera, controls, scene: null, labels: [], env: null};
   new ResizeObserver(size).observe(pan.querySelector('.vw'));
 }
-function size() { if (!R) return; const r = pan.querySelector('.vw').getBoundingClientRect(); if (!r.width) return; R.renderer.setSize(r.width, r.height, false); R.camera.aspect = r.width / r.height; R.camera.updateProjectionMatrix(); }
+function size() { if (!R) return; const r = pan.querySelector('.vw').getBoundingClientRect(); if (!r.width) return; R.renderer.setSize(r.width, r.height, false); R.camera.aspect = r.width / r.height; R.camera.updateProjectionMatrix(); if (R.comp) { R.comp.setPixelRatio(R.renderer.getPixelRatio()); R.comp.setSize(r.width, r.height); } }
 function stage() {
   const T = THREE, real = REAL(), sc = new T.Scene();
   sc.background = new T.Color(real ? 0x060a12 : 0x0c141c);
@@ -142,12 +180,28 @@ function stage() {
 }
 function load(id, keepStep = 0) {
   const s = byId(id) || SCENES[0]; cur = s; ensureR();
-  R.labels = []; R.scene = stage(); const K = kit(R); K.seed(7);
-  R.api = s.build(K, R.scene) || {};
+  R.labels = []; R.scene = stage(); const K = kit(R); K.seed(7); K.base = BASE; K.url = f => new URL(f, import.meta.url).href;
+  R.camera.near = s.near ?? .5; R.camera.far = s.far ?? 4000; R.camera.updateProjectionMatrix();
+  R.api = s.build(K, R.scene, R) || {};
+  R.comp = null; R.controls.autoRotate = false; pan.querySelector('.vw').classList.toggle('vig', REAL());
+  pan.querySelector('.cyc').innerHTML = ''; pan.querySelector('.cap div').innerHTML = ''; R.capK = R.cycK = '';
+  R.renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); if (s.post && REAL()) postFX(s);
   step = clamp(keepStep, 0, s.steps.length - 1); stepT0 = performance.now(); t0 = performance.now();
   const c = s.cam || {pos: [0, 30, 160], at: [0, 0, 0]}; R.camera.position.set(...c.pos); R.controls.target.set(...c.at); R.controls.update(); R.camTo = null;
   fill(); ui(); size();
   pan.querySelector('.scale').textContent = s.scale || '';
+}
+async function postFX(s) {
+  const P = await ppLibs(), T = THREE, me = R.scene; if (R.scene !== me) return;
+  R.renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
+  const r = pan.querySelector('.vw').getBoundingClientRect(), w = Math.max(2, r.width), h = Math.max(2, r.height);
+  const comp = new P.EffectComposer(R.renderer); comp.addPass(new P.RenderPass(me, R.camera));
+  const ao = new P.GTAOPass(me, R.camera, w, h); ao.output = P.GTAOPass.OUTPUT.Default;
+  ao.updateGtaoMaterial({radius: s.post.ao ?? 6, distanceExponent: 1.5, thickness: s.post.aoT ?? 3, scale: 1.1, samples: 16, screenSpaceRadius: false});
+  ao.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16}); ao.blendIntensity = s.post.aoI ?? 1; comp.addPass(ao);
+  const bk = new P.BokehPass(me, R.camera, {focus: 200, aperture: s.post.aperture ?? .00012, maxblur: s.post.maxblur ?? .006}); comp.addPass(bk);
+  comp.addPass(new P.OutputPass()); comp.setPixelRatio(R.renderer.getPixelRatio()); comp.setSize(w, h);
+  R.comp = comp; R.bokeh = bk;
 }
 function fill() {
   const sel = pan.querySelector('select'), sug = (SUGGEST[SIM] || []).map(byId).filter(Boolean), rest = SCENES.filter(s => !sug.includes(s));
@@ -175,18 +229,27 @@ function loop() {
     if (R.camTo) { const k = ease((now - R.camTo.s) / 1600); R.camera.position.lerpVectors(R.camTo.p0, R.camTo.p, k); R.controls.target.lerpVectors(R.camTo.t0, R.camTo.t, k); if (k >= 1) R.camTo = null; }
     try { R.api.update && R.api.update(t, step, lt); } catch (e) { console.warn('mol3d', cur.id, e); }
     if (R.specks) R.specks.rotation.y = t * .01;
-    R.controls.update(); R.renderer.render(R.scene, R.camera); labels();
+    R.controls.update();
+    if (R.comp) { R.bokeh.uniforms.focus.value = R.camera.position.distanceTo(R.api.focus ? R.api.focus() : R.controls.target); R.comp.render(); } else R.renderer.render(R.scene, R.camera);
+    labels(); overlay();
     raf = requestAnimationFrame(fr);
   };
   raf = requestAnimationFrame(fr);
 }
+function overlay() {
+  const c = R.api.caption ? R.api.caption(step) || '' : '', y = R.api.cycle ? R.api.cycle(step) || '' : '';
+  if (c !== R.capK) { R.capK = c; pan.querySelector('.cap div').innerHTML = c; }
+  if (y !== R.cycK) { R.cycK = y; pan.querySelector('.cyc').innerHTML = y; }
+  const ld = R.api.loading ? R.api.loading() : ''; const el = pan.querySelector('.ld'); if (el.textContent !== ld) el.textContent = ld;
+}
 function labels() {
   const el = pan.querySelector('.lab'), W = el.clientWidth, H = el.clientHeight, list = showLab ? R.labels.filter(l => !l.o.when || l.o.when(step)) : [];
-  if (el.childElementCount !== list.length || el.dataset.k !== list.map(l => l.text).join('|')) { el.dataset.k = list.map(l => l.text).join('|'); el.innerHTML = list.map(l => `<div>${esc(l.text)}</div>`).join(''); }
+  const tx = l => typeof l.text === 'function' ? l.text() : l.text, texts = list.map(tx);   // a label's text may be live (a voltage, a count)
+  if (el.childElementCount !== list.length || el.dataset.k !== texts.join('|')) { el.dataset.k = texts.join('|'); el.innerHTML = texts.map(t => `<div>${esc(t)}</div>`).join(''); }
   const used = [];
   list.forEach((l, i) => { const d = el.children[i]; const p = (typeof l.at === 'function' ? l.at() : l.at).clone().project(R.camera);
     if (p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { d.style.display = 'none'; return; }
-    let x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H - 10; const w = l.text.length * 6.6 + 14;
+    let x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H - 10; const w = texts[i].length * 6.6 + 14;
     for (let k = 0; k < 3 && used.some(u => Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 20); k++) y -= 22;
     used.push([x, y, w]); x = clamp(x, w / 2 + 2, W - w / 2 - 2); d.style.display = ''; d.style.left = x + 'px'; d.style.top = clamp(y, 22, H - 4) + 'px'; });
 }
@@ -208,7 +271,7 @@ window.Mol3D = {open, close, list: () => SCENES.map(s => [s.id, s.title])};
 // buttons: study dock / heart study row, and the What's happening panel
 function tick() {
   for (const row of document.querySelectorAll('.sdock,.studyrow')) { if (row.querySelector('.m3')) continue;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'm3'; b.textContent = '🧬 3D molecules'; b.title = 'Cinematic 3D animations of the molecular machines: motor proteins, pumps, muscle, ATP synthase, clotting, receptors';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'm3'; b.textContent = '🧬 3D molecules'; b.title = 'Cinematic 3D animations of the molecular machines behind this system: transporters, channels, receptors, motors, enzymes';
     b.onclick = () => open(); row.appendChild(b); }
   const cv = document.querySelector('#cvpan .ctl, #cwpan .ctl');
   for (const c of document.querySelectorAll('#cvpan .ctl, #cwpan .ctl')) if (!c.querySelector('.m3b')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'm3b'; b.textContent = '🧬 3D'; b.title = 'See the molecular machines in 3D'; b.onclick = () => open(); c.insertBefore(b, c.querySelector('.nx')); }
