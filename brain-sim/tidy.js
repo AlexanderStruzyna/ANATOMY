@@ -69,7 +69,7 @@ const slot=q('#ntslot');
 if(eb&&slot){for(const k of['left','top','right','bottom'])eb.style.removeProperty(k);eb.classList.remove('col');slot.appendChild(eb)}
 const pill=document.createElement('button');pill.id='evdpill';pill.type='button';pill.title='Open the drain controls';pill.onclick=()=>NT.show('drain');stage.appendChild(pill);
 function drainPill(){const S=SC,e=S&&S.dev&&S.dev.evd;
- if(!e||S.t<e.t||(NT.open&&NT.cur==='drain')){pill.style.display='none';return}
+ if(!e||S.t<e.t||(typeof ANG!=='undefined'&&ANG.on)||(NT.open&&NT.cur==='drain')){pill.style.display='none';return}
  let m;try{m=massNow()}catch(err){pill.style.display='none';return}
  const pr=e.pr&&!e.pr.fixed,bad=pr||e.blocked;pill.classList.toggle('bad',!!bad);
  const al=q('#evdal span');
