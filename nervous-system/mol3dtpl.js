@@ -3,7 +3,7 @@
 //   channel : ions stream through the pore (o.ions), agonists (o.agonists) sit in their sites, a drug blocks or boosts
 //   enzyme  : substrate dots reach the active site and leave as product; the drug sits in the site and stops it
 // Each step has a role: meet | inside | act | flow | drug | zoom | zoomdrug | bed. Texts come from the scene data.
-import {realScene, ION, win, clamp} from './mol3dreal.js?v=270';
+import {realScene, ION, win, clamp} from './mol3dreal.js?v=275';
 export {ION};
 const over = (c, o, dy) => o && o.visible ? o.position.clone().add(c.V(0, dy, 0)) : null;
 

@@ -1,6 +1,6 @@
 // Kidney 🧬 3D molecule scenes built from real Protein Data Bank structures (see tools/mol3d/specs.py for the entries and
 // the binding sites, each checked against the atoms). Engine: mol3dreal.js. Up = outside the cell.
-import {realScene, ION, win, clamp} from './mol3dreal.js?v=270';
+import {realScene, ION, win, clamp} from './mol3dreal.js?v=275';
 const V3 = (T, a) => new T.Vector3(...a);
 const LUMEN = (s) => ({t: 'Tubule fluid (becoming urine)', at: [-110, 62, 40], s});
 const CELL = (s) => ({t: 'Inside the tubule cell', at: [-110, -62, 40], s});

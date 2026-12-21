@@ -28,6 +28,26 @@
     // towards its rim like a rounded body and takes on a fine tissue grain. Works by watching the path as it is built.
     // G._rw switches it on only while a scene draws (labels, readouts and panels are left flat).
     G._rw = false;
+    // simple look (2026-12-21, Alex: Simple looked the same as Realistic apart from grayer light): a flat textbook
+    // diagram. While a scene draws, shaded fills (gradients) become one flat color, big solid shapes get a crisp dark
+    // outline and soft shadows are dropped, so Simple is clearly a clean diagram and Realistic the lifelike view.
+    {
+      const flat = g => { const st = g && g.__st; if (!st || !st.length) return null;
+        if (st.some(x => /rgba?\(/.test(x[1]) && /,\s*0(\.0+)?\s*\)$/.test(x[1]))) return null;   // glows that fade out keep their fade
+        let b = st[0]; for (const x of st) if (Math.abs(x[0] - .55) < Math.abs(b[0] - .55)) b = x; return b[1]; };
+      for (const k of ['createRadialGradient', 'createLinearGradient', 'createConicGradient']) {
+        const o = ctx[k]; if (typeof o !== 'function') continue;
+        ctx[k] = function (...a) { const g = o.apply(this, a), add = g.addColorStop; g.__st = []; g.addColorStop = function (off, col) { g.__st.push([off, String(col)]); return add.call(this, off, col); }; return g; };
+      }
+      const P = Object.getPrototypeOf(ctx), dF = Object.getOwnPropertyDescriptor(P, 'fillStyle'), dS = Object.getOwnPropertyDescriptor(P, 'strokeStyle'), dB = Object.getOwnPropertyDescriptor(P, 'shadowBlur');
+      const simple = () => G._rw && !G.real;
+      if (dF && dS && dB) {
+        Object.defineProperty(ctx, 'fillStyle', {configurable: true, get() { return dF.get.call(this); }, set(v) { const f = simple() && typeof v === 'object' ? flat(v) : null; dF.set.call(this, f || v); }});
+        Object.defineProperty(ctx, 'strokeStyle', {configurable: true, get() { return dS.get.call(this); }, set(v) { const f = simple() && typeof v === 'object' ? flat(v) : null; dS.set.call(this, f || v); }});
+        Object.defineProperty(ctx, 'shadowBlur', {configurable: true, get() { return dB.get.call(this); }, set(v) { dB.set.call(this, simple() ? 0 : v); }});
+      }
+      G._outline = true;
+    }
     {
       let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9, tex = null;
       const B = (x, y, r = 0) => { if (x - r < bx0) bx0 = x - r; if (y - r < by0) by0 = y - r; if (x + r > bx1) bx1 = x + r; if (y + r > by1) by1 = y + r; };
@@ -47,6 +67,8 @@
         const r = of.apply(this, a);
         try {
           const fs = this.fillStyle, w = bx1 - bx0, h = by1 - by0;
+          if (G._rw && !G.real && G._outline && !(a[0] instanceof Path2D) && typeof fs === 'string' && this.globalAlpha >= .5 && w * h > 500 && w * h < W * H * .4) {
+            this.save(); this.globalAlpha = Math.min(1, this.globalAlpha); this.strokeStyle = 'rgba(8,12,18,.6)'; this.lineWidth = 1.6; this.setLineDash([]); this.stroke(); this.restore(); return r; }
           if (!G._rw || !G.real || a[0] instanceof Path2D || typeof fs !== 'string' || fs[0] !== '#' || fs.length !== 7 || this.globalAlpha < .3 || this.globalCompositeOperation !== 'source-over') return r;
           if (w * h < 2200 || w < 30 || h < 22 || w * h > W * H * .55) return r;
           const n = parseInt(fs.slice(1), 16), lum = ((n >> 16 & 255) * .3 + (n >> 8 & 255) * .55 + (n & 255) * .15) / 255; if (lum < .1) return r;
