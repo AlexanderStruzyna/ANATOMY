@@ -32,6 +32,9 @@ body.tdres #h2open{visibility:hidden!important}
 #bvrow:not(.more) button:not([data-b=best]):not([data-b=more]){display:none}#bvrow button[data-b=more]{border-style:dashed}
 /* a folded guide keeps Back and Next */
 #tour.fold #bvrow{display:none}#tour.fold{padding-bottom:3px!important}#tour.fold .tb{display:flex!important;margin-top:2px!important}
+/* a narrow guide: the title gets its own line instead of one word per line under the counter and buttons */
+#tour .th{flex-wrap:wrap;row-gap:4px;align-items:center}#tour .th b{flex:1 1 6em;min-width:min(6em,100%);overflow-wrap:break-word}#tour .th>span{white-space:nowrap}
+#tour .tb{flex-wrap:wrap;row-gap:4px}#tour .tb button{white-space:nowrap}#tour #tourD{flex:1 1 60px;flex-wrap:wrap;justify-content:center;min-width:0}
 #txUndoBar button{width:auto!important;padding-left:14px;padding-right:14px}
 #p-clin>.pvb .ph,#p-clin>.xsim .xh{cursor:pointer}#p-clin>.pvb .ph{padding-bottom:7px}
 #p-clin>.pvb .ph::after,#p-clin>.xsim .xh b::after{content:' ▾';color:#8fd0ff}
@@ -94,7 +97,10 @@ function result(){const f=q('#fxBan'),t=q('#tour');
  if(g){const under=g.bottom-s.top+8;w=Math.min(340,Math.round(g.width));
   /* never on top of the slice or angiogram inset */
   const free=(L,T)=>!['#slbox','#angbox'].some(id=>{const e=q(id);if(!vis(e))return false;const b=e.getBoundingClientRect();return b.left<L+w&&b.right>L&&b.top-24<T+h&&b.bottom>T});
-  if(under+h<=s.height-8&&free(g.left,g.bottom+8)){x=g.left-s.left;y=under}else{x=g.right-s.left+8;y=g.top-s.top}}
+  if(under+h<=s.height-8&&free(g.left,g.bottom+8)){x=g.left-s.left;y=under}else{y=g.top-s.top;x=g.right-s.left+8;
+   /* guide card moved to the right side: the result goes to its left, never off the screen */
+   if(x+w>s.width-8)x=g.left-s.left-w-8}
+  x=Math.max(8,Math.min(x,s.width-w-8));y=Math.max(8,Math.min(y,s.height-h-8))}
  const o={left:Math.round(x)+'px',top:Math.round(y)+'px',bottom:'auto',transform:'none',width:Math.round(w)+'px'};
  for(const k in o)if(f.style.getPropertyValue(k)!==o[k])f.style.setProperty(k,o[k],'important');f.dataset.td='1'}
 

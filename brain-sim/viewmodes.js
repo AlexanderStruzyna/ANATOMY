@@ -15,6 +15,8 @@ if(!stage||!cv3||!LG||typeof TOUR==='undefined')return;
 const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
 const small=()=>innerWidth<=700;
+/* 🎬 Step by step (stage3d.js) runs its own picture and labels: everything here steps aside while it plays */
+const S3=()=>document.body.classList.contains('s3on');
 const VMD=window.VIEWMODES={labels:get('vm.labels','key'),show:get('vm.show','step'),color:'case',foc:null,placed:[],items:null};
 /* narrowed by spasm = lemon yellow, so it can't be mixed up with orange (too little blood) */
 VM.spasm.color.setHex(0xdcb400);VM.spasm.emissive.setHex(0x3a2c00);VM.spasm.clearcoat=0.35;VM.spasm.roughness=0.5;
@@ -22,7 +24,7 @@ VM.spasm.color.setHex(0xdcb400);VM.spasm.emissive.setHex(0x3a2c00);VM.spasm.clea
 const css=document.createElement('style');css.textContent=`
 #vmlab{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #vmor{position:absolute;left:12px;bottom:12px;z-index:3;pointer-events:none;background:#0a0e13cc;color:#c9d8e4;border-radius:8px;padding:4px 9px;font:600 12.5px/1.35 "Source Sans 3",sans-serif;max-width:min(300px,34%)}
-body.bigx #vmor,body.bigx #vmlab{display:none}
+body.bigx #vmor,body.bigx #vmlab,body.s3on #vmor,body.s3on #vmlab,body.s3on #vmkey,body.s3on #vmpan{display:none!important}
 .stage .legend,.legend{pointer-events:none;align-items:center;background:none!important;padding:0!important;gap:5px!important}.legend>span{display:inline-flex;align-items:center;background:#0a0e13d9;border-radius:7px;padding:3px 8px}.legend button{pointer-events:auto}#vmkey{display:none;padding:8px 10px 2px}#vmkey .legend{max-width:none!important;justify-content:center;font-size:13px!important;margin:0!important}@media(max-width:600px){#vmkey{display:block}.legend>span{background:#151d27}}.legend i{flex:none}
 #vmbtn{pointer-events:auto;font:600 13px/1.2 "Source Sans 3",sans-serif;background:#12303a;border:1px solid #2bc4e0;color:#e8f6fa;border-radius:14px;padding:4px 11px;min-height:28px;cursor:pointer;white-space:nowrap}
 #vmbtn[aria-expanded=true]{background:#1f8fa8}
@@ -57,7 +59,7 @@ function focusStep(){const tx=stepText();VMD.foc=null;
  if(SC.kind==='sah'){const title=(q('#tourT')||{}).textContent||'';
   if(/blood/i.test(title)){F.blood='strong';F.quiet=true;setLayer('flow',false);setLayer('vein',false);cortVessels(false)}
   else if(/aneurysm|spasm|angiogram|secure|coil|treat/i.test(title))F.blood='faint'}}
-{const _am=applyMass;applyMass=function(){const r=_am.apply(this,arguments);const F=VMD.foc;
+{const _am=applyMass;applyMass=function(){const r=_am.apply(this,arguments);const F=S3()?null:VMD.foc;
  if(F&&F.blood&&SC&&SC.kind==='sah')PM.sahMat.opacity=F.blood==='strong'?0.95:PM.sahMat.opacity*0.22;PM.sahMat.color.setHex(F&&F.blood==='strong'?0x5c0a14:0x8a0d1c);return r}}
 /* clot is dull, dark and lumpy, so it does not read as one more smooth red artery */
 PM.sahMat.roughness=0.85;PM.sahMat.emissive.setHex(0x140003);
@@ -83,13 +85,13 @@ function agOf(e){if(e._ag)return e._ag;let k='oth';const m=e.rid!=null&&REG[e.ri
 /* the clot itself: tour.js replaced the function that placed it, so no stroke case has shown its clot since. Placed here, with the
    pulsing gold halo from nt.js (which looked for window.PM and never found it). Its name comes from the label layer. */
 window.PM=PM;try{NT.clotTag();for(const m of PM.clots)if(m.userData.ntTag)m.userData.ntTag.sp.visible=false}catch(e){}
-function clots(){let i=0;const put=(p,k)=>{const m=PM.clots[i++];m.visible=true;m.position.copy(p);m.scale.setScalar(k)};
+function clots(){let i=0;if(S3()){for(const m of PM.clots)m.visible=false;return}/* stage3d draws its own moving clot */const put=(p,k)=>{const m=PM.clots[i++];m.visible=true;m.position.copy(p);m.scale.setScalar(k)};
  for(const id of FL.occl){const e=EI[id];if(!e||i>=PM.clots.length)continue;const p=e.curve.getPointAt(e.len>2?0.12:0.4).clone();p.add(dfV(p,e.dpart));put(p,e.r>0.1?1:0.6)}
  /* a clotted sinus is already painted purple along its whole length, so it gets a name, not a marker */
  for(;i<PM.clots.length;i++)PM.clots[i].visible=false}
 {const _pv=paintVessels;paintVessels=function(){const r=_pv.apply(this,arguments);clots();
  if(VMD.color==='terr'){for(const e of ART)if(!FL.occl.has(e.id))e.mesh.material=FL.R[e.idx]<=0.25?VM.none:AG[agOf(e)][2]}
- else if(VMD.foc&&VMD.foc.quiet)for(const e of ART)e.mesh.material=QUIET;
+ else if(!S3()&&VMD.foc&&VMD.foc.quiet)for(const e of ART)e.mesh.material=QUIET;
  return r}}
 
 /* ---------- the key ---------- */
@@ -176,7 +178,7 @@ function collect(){const I=[],seen=new Set(),mode=VMD.labels,F=VMD.foc,tx=stepTe
  if(PM.sah.visible&&shown(PM.sah)&&PM.sahMat.opacity>0.3){const m=PM.sah.children[PM.sah.children.length-3];add('p:sah','Blood in the cisterns',()=>ctr(m).clone().applyMatrix4(m.matrixWorld),'#ff9c9c',9);
   if(F&&F.quiet){const b=PM.sah.children[PM.sah.children.length-1];add('p:sah2','Blood in front of the pons',()=>ctr(b).clone().applyMatrix4(b.matrixWorld),'#ff9c9c',7)}}
  if(typeof CUR!=='undefined'&&CUR&&CUR.name&&CUR.objs&&CUR.objs[0]&&CUR.objs[0].geometry&&shown(CUR.objs[0])){const m=CUR.objs[0],ed=m.userData.edge;if(ed||!m.userData.sim)add('cur',strip(CUR.name),ed?()=>midPt(ed):()=>ctr(m).clone().applyMatrix4(m.matrixWorld),'#b6ff8a',10)}
- if(VFL&&G.vein.visible)for(const id of VFL.occl){const e=EI[id];if(e&&e.mesh.visible)add('vc','Clotted sinus or vein',()=>midPt(e),'#d3a6ff',9)}
+ if(VFL&&G.vein.visible){const O=[...VFL.occl].map(id=>EI[id]).filter(e=>e&&e.mesh.visible);if(O.length)add('vc','Clotted sinus or vein',()=>{let b=null,bd=9;for(const e of O)for(const u of[0.2,0.5,0.8]){const p=midPt(e,u),v=p.clone().project(camera),d=Math.hypot(v.x-0.15,v.y);if(d<bd){bd=d;b=p}}return b},'#d3a6ff',9)}
  if(!all)return I;
  if(inside&&G.art.visible)for(const e of ART){if(e.deco||e.vor||!e.mesh.visible||e.r<0.045)continue;const l=e.label,m=e.id.match(/^([LR])_(ICA|M1|M2|A1|A2|P1|P2|VA|PCom|SCA|AICA|PICA|oph|peri|callo)/);const t=/^BA/.test(e.id)?'Basilar':e.id==='ACom'?'ACom':m?m[1]+' '+({oph:'ophthalmic',peri:'pericallosal',callo:'callosomarginal'}[m[2]]||m[2]):null;if(!t||seen.has('v:'+t))continue;add('v:'+t,t,()=>midPt(e,0.55),VMD.color==='terr'?AG[agOf(e)][1]:'#ffb3bb',2+e.r*6)}
  if(inside&&G.vein.visible)for(const e of VEN){if(!e.mesh.visible||e.r<0.13)continue;const t=strip(e.label).replace(/ (anterior|middle|posterior) (third|part)$/i,'');add('e:'+t,t,()=>midPt(e),'#a9b4ff',1.5+e.r*4)}
@@ -216,7 +218,7 @@ function orient(){const d=camera.position.clone().sub(ORB.tg).normalize(),e=came
  const n=d.y>0.8?'above':d.y<-0.62?'below':Math.abs(d.x)>0.8?(d.x>0?"the patient's left":"the patient's right"):d.z>=0?(Math.abs(d.x)>0.42?'the front '+(d.x>0?'left':'right'):'the front'):(Math.abs(d.x)>0.42?'the back '+(d.x>0?'left':'right'):'behind');
  const s=Math.abs(rx)>0.45?(rx>0?"Patient's right is on your left":"Patient's left is on your left"):Math.abs(rz)>0.45?(rz>0?'Face is to the right':'Face is to the left'):'';
  const t='👁 Seen from '+n+'. '+s;if(OR.textContent!==t)OR.textContent=t;const on=G.labels.visible||TOUR.on||SC;const ds=on&&SLICE==='off'&&!(ANG.on)?'':'none';if(OR.style.display!==ds)OR.style.display=ds}
-function draw(){const now=performance.now(),W=stage.clientWidth,H=stage.clientHeight,k=Math.min(3,devicePixelRatio||1);
+function draw(){if(S3()){LAST=null;return}const now=performance.now(),W=stage.clientWidth,H=stage.clientHeight,k=Math.min(3,devicePixelRatio||1);
  if(!VMD.items||now-lastC>300){lastC=now;VMD.items=collect();gather();orient()}
  if(!KEYSIG||now-lastK>500){lastK=now;key()}
  if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k);SIG=''}
