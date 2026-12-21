@@ -8,8 +8,10 @@
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=214';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=214';
+import {makeBody} from '../cutbody.js?v=330';
+import {makeWhy} from '../cutfx.js?v=330';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=330';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=330';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
@@ -81,11 +83,12 @@ function ensure(host) {
   if (R3) { R3.renderer.dispose(); }
   const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:false});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
+  const scene = new THREE.Scene(), pivot = new THREE.Group(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3340, 1.05)); const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(6, 14, 12); scene.add(d);
   const d2 = new THREE.DirectionalLight(0xbfd8ff, 0.5); d2.position.set(-10, 4, 6); scene.add(d2);
   const controls = new OrbitControls(camera, cv); controls.enableDamping = true; controls.dampingFactor = 0.1;
-  R3 = {renderer, scene, camera, controls, canvas:cv, wrap, root:null, ray:new THREE.Raycaster(), labEl:wrap.querySelector('.cutlab'), lights:scene.children.filter(o => o.isLight)};
+  scene.add(pivot);   // the block sits in a pivot so "View in body" can turn it into its place in the body
+  R3 = {renderer, scene, pivot, clip:CLIP, camera, controls, canvas:cv, wrap, root:null, ray:new THREE.Raycaster(), labEl:wrap.querySelector('.cutlab'), lights:scene.children.filter(o => o.isLight)};
   cv.addEventListener('pointerdown', e => { R3.down = [e.clientX, e.clientY]; });
   cv.addEventListener('pointerup', e => { if (!R3.down || Math.hypot(e.clientX - R3.down[0], e.clientY - R3.down[1]) > 6) return; pick(e); });
   return R3;
@@ -146,8 +149,8 @@ function openTube(root, s) {
 const S = {t:0}; const beat = () => { const ph = (S.t * 75 / 60) % 1; return ph < 0.28 ? Math.sin(ph / 0.28 * Math.PI) : 0; };
 
 function buildScene(spec) {
-  const {scene} = R3; if (R3.root) { scene.remove(R3.root); R3.root.traverse(o => { o.geometry?.dispose(); }); }
-  const root = new THREE.Group(); scene.add(root); R3.root = root; R3.anim = []; R3.labels = []; R3.btex = {};
+  const {scene} = R3; if (R3.root) { R3.pivot.remove(R3.root); R3.root.traverse(o => { o.geometry?.dispose(); }); }
+  const root = new THREE.Group(); R3.pivot.add(root); R3.root = root; R3.anim = []; R3.labels = []; R3.btex = {};
   const layers = spec.layers ? buildLayers(spec, root) : [];
   R3.layers = layers;
   for (const s of spec.tubes || []) { const o = openTube(root, s); if (s.lab) R3.labels.push([s.n, toV(s.lab), o.wall]); }
@@ -262,6 +265,7 @@ function drawLabels() {
     used.push([pos[0], pos[1], w]); d.style.display = ''; d.style.left = pos[0] + 'px'; d.style.top = pos[1] + 'px'; }
 }
 function pick(e) {
+  if (st.body.active()) { st.body.pick(e); return; }
   const r = R3.canvas.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   R3.ray.setFromCamera(m, R3.camera); const hits = R3.ray.intersectObjects(R3.root.children, true).filter(h => { let o = h.object; while (o && !o.userData.info) o = o.parent; h.info = o?.userData.info; return h.info && (h.point.z <= 0.05); });
   const box = st.host.querySelector('#cutinfo'); if (!hits[0]) { box.innerHTML = '<span class="small">Tap a layer, vessel or part of the device to read about it.</span>'; return; }
@@ -272,7 +276,8 @@ function flashLayer(i) { const m = R3.layers[i]?.m; if (!m) return; const mats =
 
 const DEF = {needle:0, flash:0, wire:0, dil:0, cath:0, cath2:0, bal:0, bal2:0, cuff:0, flow:0, probe:0, fill:0, scope:0, x1:0, x2:0, x3:0};
 function stateAt(spec, i) { const v = {...DEF}; for (let j = 0; j <= i; j++) Object.assign(v, spec.steps[j].s || {}); return v; }
-function go(i) {
+function go(i, keep) {
+  if (!keep) st.why.steps();
   const spec = st.spec; i = Math.max(0, Math.min(spec.steps.length - 1, i));
   st.from = st.cur ? {...st.cur} : stateAt(spec, i); st.to = stateAt(spec, i); st.t0 = performance.now(); st.i = i; st.step = spec.steps[i];
   const h = st.host, s = spec.steps[i];
@@ -285,7 +290,9 @@ function go(i) {
 // switch between the simple and realistic look without losing the step
 function relook() {
   if (!st || !R3) return; for (const k of Object.keys(DM)) delete DM[k];
-  applyLook(); buildScene(st.spec); R3.dev.key = null; st.cur = null; const i = st.i; st.i = -1; go(i);
+  applyLook(); st.why.clear(); const p = R3.camera.position.clone(), t = R3.controls.target.clone(); buildScene(st.spec);
+  if (st.body.active()) { R3.camera.position.copy(p); R3.controls.target.copy(t); }   // stay where we are in the body
+  R3.dev.key = null; st.cur = null; const i = st.i; st.i = -1; go(i);
 }
 function loop(now) {
   if (!st || !st.host.isConnected || !st.pop.classList.contains('on')) { st && (st.raf = 0); return; }
@@ -294,9 +301,9 @@ function loop(now) {
   const k = ease(Math.min(1, (now - st.t0) / (st.slow ? 3600 : 1700))), v = {};
   for (const key of Object.keys(DEF)) v[key] = typeof st.to[key] === 'number' ? st.from[key] + (st.to[key] - st.from[key]) * k : st.to[key];
   st.cur = v; R3.cur = v;
-  if (st.camTo) { R3.camera.position.lerpVectors(st.camFrom.p, st.camTo.p, k); R3.controls.target.lerpVectors(st.camFrom.t, st.camTo.t, k); if (k >= 1) st.camTo = null; }
+  if (st.camTo && !st.body.active() && !st.body.busy()) { R3.camera.position.lerpVectors(st.camFrom.p, st.camTo.p, k); R3.controls.target.lerpVectors(st.camFrom.t, st.camTo.t, k); if (k >= 1) st.camTo = null; }
   drawDevice(v, st.spec); flowTick(dt, v, st.spec); for (const f of R3.anim) f(dt);
-  R3.controls.update(); R3.renderer.render(R3.scene, R3.camera); drawLabels();
+  st.why.tick(dt); if (!st.body.frame(now, v)) { drawLabels(); st.why.labels(project); }
   if (st.play && k >= 1 && now - st.t0 > (st.slow ? 9000 : 6000)) { if (st.i < st.spec.steps.length - 1) go(st.i + 1); else st.play = false; }
   st.raf = requestAnimationFrame(loop);
 }
@@ -348,21 +355,24 @@ export async function openCut(key) {
   cutCss();
   const host = popup('popCut', '🔍 Insertion cutaway: ' + spec.n), pop = host.closest('.cutpop');
   if (!pop.dataset.moved) { pop.style.maxHeight = (innerHeight - (innerWidth > 640 ? 24 : 16)) + 'px'; pop.style.height = pop.style.maxHeight; pop.style.top = (innerWidth > 640 ? 12 : 8) + 'px'; }
-  host.innerHTML = `<div class="cutwrap"><canvas></canvas><div class="cutlab"></div><div class="cuthint small">Drag to turn · pinch or scroll to zoom · tap a layer</div></div>
+  host.innerHTML = `<div class="cutwrap"><canvas></canvas><div class="cutlab"></div><div class="cuthint small"></div></div>
     <div class="bar cutnav"><button class="btn sm" data-c="prev">◀ Back</button><span id="cutn" class="small"></span><button class="btn sm go" data-c="next">Next ▶</button><button class="btn sm" data-c="play" aria-pressed="false">⏯ Play all</button><button class="btn sm" data-c="slow" aria-pressed="false">🐢 Slow</button><button class="btn sm" data-c="home">⟲ View</button><button class="btn sm" data-c="all">☰ All cutaways</button><span class="alhost"></span></div>
     <div id="cutdots">${spec.steps.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
-    <h3 id="cutt"></h3><div id="cutx"></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
+    <div id="cutwhy"></div><div id="cuthow"><h3 id="cutt"></h3><div id="cutx"></div></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
     ${(spec.more || []).map(([h, t]) => `<details class="grp"><summary>${esc(h)}</summary><div class="cutmore">${t.split('\n').map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`)}</div></details>`).join('')}
     <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>`;
   ensure(host); R3.w = 0; applyLook(); buildScene(spec);
   if (AL()) { host.querySelector('.alhost').appendChild(AL().button('btn sm')); }
   st && cancelAnimationFrame(st.raf);
   st = {k, spec, host, pop, i:0, cur:null, play:false, slow:false};
+  st.body = makeBody({THREE, R3, st:() => st, key:k, spec, esc}); st.body.ui(host.querySelector('.cutwrap'));
+  st.why = makeWhy({THREE, R3, key:k, host, esc, go, spec, body:st.body}); if (st.body.has) host.querySelector('[data-c=home]').hidden = true;
   host.querySelector('.cutnav').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const a = b.dataset.c;
     if (a === 'prev') go(st.i - 1); else if (a === 'next') go(st.i + 1);
     else if (a === 'play') { st.play = !st.play; b.setAttribute('aria-pressed', st.play); if (st.play && st.i === st.spec.steps.length - 1) { st.cur = null; go(0); } }
     else if (a === 'all') { st.play = false; openList(); }
     else if (a === 'slow') { st.slow = !st.slow; b.setAttribute('aria-pressed', st.slow); }
+    else if (a === 'home' && st.body.has) st.body.home();
     else if (a === 'home') { st.camFrom = {p:R3.camera.position.clone(), t:R3.controls.target.clone()}; st.camTo = {p:V(...R3.home.pos), t:V(...R3.home.at)}; st.t0 = performance.now(); } };
   host.querySelector('#cutdots').onclick = e => { const d = e.target.closest('[data-i]'); if (d) go(+d.dataset.i); };
   go(0); st.raf = requestAnimationFrame(loop);
@@ -414,3 +424,4 @@ setInterval(() => { try { tick(); } catch (e) {} }, 1200);
 { const q = new URLSearchParams(location.search).get('cut'); if (q) setTimeout(() => (q === 'list' ? openList() : openCut(q)), 1500); }
 
 window.__cut = {has:hasCut, open:openCut, list:openList, sim:SIM, scenes:sceneList};
+window.__cutst = () => st;   // the open cutaway, for tests

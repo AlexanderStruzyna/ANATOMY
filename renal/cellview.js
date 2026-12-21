@@ -399,9 +399,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   const scenes = () => SC.filter(s => !s.sim || s.sim === here);
   const byId = id => scenes().find(s => s.id === id);
 
+  function addCss() { if (document.getElementById('cvcss')) return; const st = document.createElement('style'); st.id = 'cvcss'; st.textContent = css; document.head.appendChild(st); }
   function build() {
     if (pan) return;
-    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    addCss();
     pan = document.createElement('div'); pan.id = 'cvpan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', "What's happening close-up");
     pan.innerHTML = `<div class="hd"><span class="lv">Cell</span><select aria-label="Choose a close-up"></select><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
 <div class="cvw"><canvas></canvas><div class="zm"></div></div>
@@ -551,7 +552,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
       const old = host.nextElementSibling && host.nextElementSibling.classList.contains('cvchip') ? host.nextElementSibling : null; if (old) old.remove();
       if (!tx || tx.length > 120 || !floating(h)) continue;
       const s = scenes().find(s => s.kw && s.kw.test(tx)); if (!s) continue;
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'cvchip'; c.textContent = "▶ Show me what's happening"; c.title = s.title + ' (animated, ' + s.lv.toLowerCase() + ' level)';
+      addCss(); const c = document.createElement('button'); c.type = 'button'; c.className = 'cvchip'; c.textContent = "▶ Show me what's happening"; c.title = s.title + ' (animated, ' + s.lv.toLowerCase() + ' level)';
       c.onclick = e => { e.stopPropagation(); open(s.id); };
       host.insertAdjacentElement('afterend', c);
     }
