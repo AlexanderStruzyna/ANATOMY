@@ -137,7 +137,7 @@ med:{
   ntg:['Venodilator at low doses (lowers preload), arterial dilator at higher doses.', 'Avoid with RV infarct, severe AS, hypotension, or a PDE-5 inhibitor in the last 24 to 48 hours.'],
   ntp:['Strong arterial and venous dilator, works in seconds.', 'Cyanide and thiocyanate toxicity with high doses or long use, especially with kidney failure; protect from light.'],
   nicard:['Calcium channel blocker arteriolar dilator: easy to titrate for hypertensive emergencies and stroke BP control.', 'Can cause reflex tachycardia.'],
-  hydral:['Direct arteriolar dilator; reflex tachycardia.', 'Used with nitrates in heart failure (especially in Black patients: A-HeFT).'],
+  hydral:['Direct arteriolar dilator; reflex tachycardia.', 'With isosorbide dinitrate in HFrEF: added for self-identified Black patients with NYHA class III to IV symptoms despite full therapy (A-HeFT trial), or for anyone who cannot take an ACE inhibitor, ARB or ARNI. Race here is a trial label, not a biological marker.'],
   meto:['β1 blocker: slows the rate and lowers contractility.', 'Avoid in decompensated heart failure, cardiogenic shock, cocaine-associated chest pain (debated), and pre-excited AF.'],
   esmolol:['Very short-acting β1 blocker (half-life about 9 minutes): easy to stop if BP falls.', 'Used in aortic dissection to bring the heart rate under 60 first.'],
   labet:['α1 and β blocker (about 1:7 IV).', 'Good for hypertensive emergencies and dissection; avoid in asthma and acute heart failure.'],
