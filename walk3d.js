@@ -3,6 +3,9 @@
 // the problem appears and grows (bleeding spills, infection swarms, a mass enlarges, a clot starves tissue dark, a stone
 // blocks and pressure builds), it spreads at the organ step, the treatment streams in and the problem shrinks, and the
 // spot is left calm at the end. A label names the step and the model turns slowly so depth is easy to read.
+// Everything drawn on the model is explained in the step label with a color swatch, and up to four real parts around the
+// spot are named (2026-12-21, Alex: "what is the purple ... need better explanations or labels on different parts").
+// Problems with no single lump to show (hormones, injury, swelling) no longer get a made-up ball: only the ring and names.
 // It stops as soon as the person touches the 3D view, turns "3D follows" off or closes the player.
 // Needs window.__X3D = {THREE, camera, controls, renderer, redraw} from the sim's core.js.
 //   Walk3D.step(step, i, n)   called by casewalk.js after the sim's own sync
@@ -17,11 +20,32 @@
       '#w3lay .rg{position:fixed;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px dashed var(--c);opacity:.7;animation:w3p 1.5s ease-in-out infinite}' +
       '#w3lay .lb{position:fixed;max-width:min(260px,60vw);padding:6px 10px;border-radius:10px;background:rgba(8,14,20,.92);border:1.5px solid var(--c);color:#eef4f8;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5)}' +
       '#w3lay .lb small{display:block;font-weight:600;font-size:13px;color:var(--c)}' +
+      '#w3lay .lb i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--s)}#w3lay .lb em{display:block;font-style:normal;font-weight:500;font-size:13px;margin-top:4px;color:#cfdbe4}' +
+      '#w3lay .pn{position:fixed;transform:translate(-50%,-50%);font:600 13px/1.2 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.85);border:1px solid rgba(160,200,225,.55);border-radius:7px;padding:2px 7px;max-width:170px;text-align:center}' +
       '#w3lay svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible}' +
       '@keyframes w3p{0%,100%{transform:scale(.8);opacity:1}50%{transform:scale(1.25);opacity:.55}}' +
       '@media (prefers-reduced-motion:reduce){#w3lay .rg{animation:none}}';
     document.head.appendChild(s);
   }
+  // the names of real parts near the spot: one ray per frame at a time, so the view never stutters
+  var RAYS = [[.42, .1], [-.42, .05], [.1, .42], [-.12, -.42], [.34, -.34], [-.34, .34], [.62, .3], [-.62, -.28], [.05, .7], [0, -.72]];
+  function nameOf(o) { for (; o && !o.isScene; o = o.parent) { var u = o.userData || {}, c = [u.part && u.part.n, u.part && u.part.name, u.p && u.p.n, u.ves && u.ves.name, u.ves && u.ves.n, u.nerve && u.nerve.n, u.info && u.info.n, u.n, u.name, o.name]; for (var i = 0; i < c.length; i++) if (typeof c[i] === 'string' && /[a-z]{3}/i.test(c[i]) && !/^(walk3d|x3d|mesh|group|cap)/i.test(c[i])) return c[i]; } return ''; }
+  function tidy(n) { return n.replace(/_/g, ' ').replace(/\s*\((left|right|l|r)\)$/i, '').slice(0, 40); }
+  function onPage(n) {   // the simulator already shows this name
+    var L = document.querySelectorAll('.lbl,.bmlbl,.tag'); n = n.toLowerCase();
+    for (var i = 0; i < L.length; i++) if (L[i].textContent.toLowerCase().indexOf(n) >= 0 && L[i].getClientRects().length) return true; return false;
+  }
+  function ray(X, tg) {
+    if (st.ri >= RAYS.length || st.parts.length >= 4) return; var T = X.THREE, cam = X.camera, d = cam.position.distanceTo(tg), h = Math.tan((cam.fov || 40) * Math.PI / 360), c = tg.clone().project(cam);
+    var q = RAYS[st.ri++], rc = new T.Raycaster(); rc.setFromCamera(new T.Vector2(c.x + q[0] * .62 / Math.max(.6, cam.aspect), c.y + q[1] * .62), cam); rc.far = d * 2.2;
+    var L = []; X.scene.traverseVisible(function (o) { if (o.isMesh && o.geometry && o.geometry.attributes.position && !(o.material && o.material.transparent && o.material.opacity < .35) && nameOf(o)) L.push(o); });
+    var hit = rc.intersectObjects(L, false); if (X.renderer.clippingPlanes && X.renderer.clippingPlanes.length) hit = hit.filter(function (k) { return X.renderer.clippingPlanes.every(function (p) { return p.distanceToPoint(k.point) >= 0; }); });
+    hit = hit.filter(function (k) { var p = k.object.material && k.object.material.clippingPlanes; return !p || p.every(function (z) { return z.distanceToPoint(k.point) >= 0; }); });
+    if (!hit.length) return; var n = tidy(nameOf(hit[0].object)); if (!n || st.parts.some(function (p) { return p.n === n; }) || onPage(n)) return;
+    var el = document.createElement('div'); el.className = 'pn'; el.textContent = n; el.style.display = 'none'; lay.appendChild(el); st.parts.push({n: n, p: hit[0].point.clone(), el: el});
+  }
+  function dropParts() { if (lay) [].forEach.call(lay.querySelectorAll('.pn'), function (e) { e.remove(); }); }
+  function hit2(a, b) { return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; }
   function build() {
     css(); if (lay) return;
     lay = document.createElement('div'); lay.id = 'w3lay';
@@ -41,18 +65,21 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function hook(X) {
     if (hooked) return; hooked = true; var el = X.renderer.domElement;
-    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { el.addEventListener(ev, function () { if (st) st.turn = false; }, {passive: true}); });
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { el.addEventListener(ev, function () { if (st) { st.turn = false; st.hand = true; } }, {passive: true}); });
   }
   function tick() {
     raf = requestAnimationFrame(tick); var X = window.__X3D; if (!st || !X) return;
     var now = performance.now(), T = X.THREE, cam = X.camera, tg = X.controls && X.controls.target; if (!tg) return;
-    if (!st.base && now - st.t0 > 1500) { st.base = cam.position.clone().sub(tg); st.tg = tg.clone(); st.t1 = now; }
+    if (!st.base && now - st.t0 > 1500 && st.still > 5) { st.base = cam.position.clone().sub(tg); st.tg = tg.clone(); st.t1 = now; }
+    { var pk = cam.position.x + cam.position.y * 3 + cam.position.z * 7; st.still = Math.abs(pk - (st.pk || 0)) < 1e-4 * (1 + Math.abs(pk)) ? (st.still || 0) + 1 : 0; st.pk = pk; }   // wait until the simulator's own move has finished
+    if (st.mark && now - st.t0 > 1300 && (st.still > 3 || st.base)) try { ray(X, tg); } catch (e) { st.ri = 99; }
     if (FX && st.fresh && now - st.t0 > 1150) { st.fresh = false; FX.at = tg.clone(); if (!FX.Rset || st.kind !== 'after') { FX.R = cam.position.distanceTo(tg) * .075; FX.Rset = 1; } }
     try { fxTick(X, now); } catch (e) { if (!tick.w) { tick.w = 1; console.warn('walk3d fx', e); } }
     if (st.base && st.turn) {
-      if (tg.distanceTo(st.tg) > st.base.length() * 0.02) { st.base = null; st.t0 = now - 900; }   // the simulator moved the view itself: start again from there
+      // anything else that moves the view (the simulator's own fly-to, a slider, the hand) wins: no more turning on this step
+      if (tg.distanceTo(st.tg) > st.base.length() * 0.004 || (st.last && cam.position.distanceTo(st.last) > st.base.length() * 0.004)) st.turn = false;
       else { var a = 0.2 * Math.sin((now - st.t1) / 1000 * 0.5), q = new T.Quaternion().setFromAxisAngle(cam.up.clone().normalize(), a);
-        cam.position.copy(st.base.clone().applyQuaternion(q).add(tg)); cam.lookAt(tg); if (X.controls.update) X.controls.update(); if (X.redraw) X.redraw(); }
+        cam.position.copy(st.base.clone().applyQuaternion(q).add(tg)); cam.lookAt(tg); if (X.controls.update) X.controls.update(); st.last = cam.position.clone(); if (X.redraw) X.redraw(); }
     }
     if (!st.mark) { lay.style.display = 'none'; return; }
     var r = X.renderer.domElement.getBoundingClientRect(), v = tg.clone().project(cam);
@@ -67,6 +94,9 @@
     if (ly < r.top + 50) ly = y + 44; if (ly + lh > r.bottom - 6) ly = r.bottom - 6 - lh;
     lab.style.left = lx + 'px'; lab.style.top = ly + 'px';
     var ax = lx + (lx > x ? 0 : lw), ay = ly + lh / 2, d = Math.hypot(ax - x, ay - y) || 1;
+    var used = [[lx - 4, ly - 4, lx + lw + 4, ly + lh + 4], [x - 30, y - 30, x + 30, y + 30]]; if (pr) used.push([pr.left, pr.top, pr.right, pr.bottom]);
+    st.parts.forEach(function (p) { var u = p.p.clone().project(cam), px = r.left + (u.x + 1) / 2 * r.width, py = r.top + (1 - u.y) / 2 * r.height; p.el.style.display = ''; var w = p.el.offsetWidth / 2 + 2, h = p.el.offsetHeight / 2 + 2, b = [px - w, py - h, px + w, py + h];
+      if (u.z > 1 || b[0] < r.left + 2 || b[2] > r.right - 2 || b[1] < r.top + 44 || b[3] > r.bottom - 4 || used.some(function (z) { return hit2(b, z); })) { p.el.style.display = 'none'; return; } used.push(b); p.el.style.left = px + 'px'; p.el.style.top = py + 'px'; });
     line.setAttribute('x1', x + (ax - x) / d * 27); line.setAttribute('y1', y + (ay - y) / d * 27); line.setAttribute('x2', ax); line.setAttribute('y2', ay);
   }
   // ---------------------------------------------------------------- the act-out in the 3D scene
@@ -76,7 +106,10 @@
     ['obstruct', /obstruct|\bstone|calcul|stricture|retention|hydroneph|volvulus|hernia|blocked|ileus|stenosis|compress|entrap|herniat|impinge|\bdisc\b/i],
     ['hormone', /hormone|thyro|cortisol|adrenal|addison|cushing|insulin|pituitar|\badh\b|aldoster|\bpth\b|parathyroid|prolactin|acromegal|diabetes|siadh|ketoac|sodium|potassium|calcium|overdose|toxic|poison/i],
     ['injury', /fracture|dislocat|sprain|tear|rupture of|strain|contusion|trauma|injur|avulsion/i]];
-  var LOOK = {bleed: [0x8a0f1c, 0xd0202a, 'spill'], clot: [0x2a1a3a, 0x5a3f8a, 'swarm'], infect: [0xc9c26a, 0x9fd04a, 'swarm'], tumor: [0xe2cfb4, 0xf0e0c0, 'none'], obstruct: [0xb8913a, 0xffb04a, 'pulse'], hormone: [0x9a6ad8, 0xc8a0ff, 'out'], injury: [0xb02a2a, 0xff7a5a, 'spill'], inflam: [0xc8403a, 0xff8a7a, 'swarm']};
+  var LOOK = {bleed: [0x8a0f1c, 0xd0202a, 'spill'], clot: [0x4a0a12, 0x8a1a26, 'none'], infect: [0xc9c26a, 0x9fd04a, 'swarm'], tumor: [0xe2cfb4, 0xf0e0c0, 'none'], obstruct: [0xb8913a, 0xffb04a, 'pulse'], hormone: [0x9a6ad8, 0xe8c070, 'none'], injury: [0xb02a2a, 0xff7a5a, 'none'], inflam: [0xc8403a, 0xff8a7a, 'none']};
+  var LUMP = {bleed: ['#b01826', 'blood collecting here'], clot: ['#8a1a26', 'the clot: blood cannot get past it'], infect: ['#9fd04a', 'infection: germs and pus'], tumor: ['#e2cfb4', 'the growth'], obstruct: ['#d89a3a', 'the spot that is blocked or squeezed']};
+  function sw(c, t) { return '<em><i style="--s:' + c + '"></i>' + t + '</em>'; }
+  function explain(k, mech) { var L = LUMP[mech], h = ''; if (!FX) return ''; if (L && k !== 'after') h += sw(L[0], k === 'tx' ? L[1] + ', shrinking' : L[1]); if (k === 'tx') h += sw('#5fe0c8', 'treatment arriving'); if (k === 'organ') h += sw('#ffb27a', 'spreading rings: the effect reaching the rest of the organ'); if (k === 'after') h += sw('#5fe08a', 'settling after treatment'); return h; }
   var FX = null, LVL = 0, NP = 150;
   function dot(T, soft) { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
     if (soft === 2) { g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.72, 'rgba(255,255,255,0)'); g.addColorStop(.86, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); }
@@ -96,6 +129,7 @@
     g.add(halo); g.add(core);
     var o = {g: g, core: core, halo: halo, rings: rings, dis: pts(L[1]), drug: pts(0x5fe0c8), mode: L[2], mech: mech, R: 1, at: null, lvl: 0};
     o.dis.p.material.color.setHex(mech === 'bleed' || mech === 'injury' ? 0xc8242c : L[1]);
+    if (!LUMP[mech]) core.visible = halo.visible = false;   // nothing solid to show, so no made-up ball
     X.scene.add(g); g.visible = false; return o;
   }
   function fxTick(X, now) {
@@ -139,12 +173,14 @@
     var real = false; try { real = !!(window.WalkAct && window.WalkAct.step(k, mech, title)); } catch (e) {}
     if (real || /\/(vascular|musculoskeletal|digestive|endocrine|renal)\//.test(location.pathname)) fxDrop();
     else if (!FX && !/\/lungs\//.test(location.pathname)) { try { FX = fxBuild(X, mech); FX.title = title; } catch (e) { console.warn('walk3d', e); FX = null; } }
-    st = {t0: performance.now(), base: null, turn: !!c && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), mark: !!c, kind: k, l0: LVL, fresh: !!c};
+    st = {t0: performance.now(), base: null, turn: !!c && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), mark: !!c, kind: k, l0: LVL, fresh: !!c, ri: real ? 99 : 0, parts: []}; dropParts();   // walkact.js names the parts itself
     lay.style.display = 'none';
     if (c) { lay.style.setProperty('--c', c); line.setAttribute('stroke', c);
-      lab.innerHTML = '<small>Step ' + (i + 1) + ' of ' + n + '</small>' + esc(String(s.t || '').slice(0, 70)); }
+      lab.innerHTML = '<small>Step ' + (i + 1) + ' of ' + n + '</small>' + esc(String(s.t || '').slice(0, 70)) + explain(k, mech); }
     if (!raf) raf = requestAnimationFrame(tick);
   }
-  function stop() { st = null; cancelAnimationFrame(raf); raf = 0; if (lay) lay.style.display = 'none'; fxDrop(); try { window.WalkAct && window.WalkAct.stop(); } catch (e) {} }
-  window.Walk3D = {step: step, stop: stop, state: function () { return st; }};
+  function stop() { st = null; cancelAnimationFrame(raf); raf = 0; if (lay) lay.style.display = 'none'; dropParts(); fxDrop(); try { window.WalkAct && window.WalkAct.stop(); } catch (e) {} }
+  // the picture has moved on: take the old step's label away at once, before the 3D view catches up
+  function hide() { if (st) st.mark = false; if (lay) lay.style.display = 'none'; }
+  window.Walk3D = {step: step, stop: stop, hide: hide, state: function () { return st; }};
 })();

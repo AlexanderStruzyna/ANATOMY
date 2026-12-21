@@ -636,7 +636,7 @@ function frame(now) {
 loadCase(q.get('case') || 'normal');
 initTreat(APP);
 if (q.get('view')) setView(q.get('view'));
-if (q.get('cut')) setCut(q.get('cut'));
+if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('beh')) setTimeout(() => import('./behave.js?v=282').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));

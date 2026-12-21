@@ -119,7 +119,8 @@
     m.onBeforeCompile = function (sh) {
       sh.uniforms.x3Hl = HL;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aX3; varying vec2 vX3; varying vec3 vX3W;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvX3 = aX3; vX3W = (modelMatrix * vec4(position, 1.0)).xyz;');
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvX3 = aX3; vX3W = (modelMatrix * vec4(position, 1.0)).xyz;' + (X.deform ? '\nvAw = aw; vOP = position; transformed = deform(position);' : ''));
+      if (X.deform) { Object.assign(sh.uniforms, X.deform.U); sh.vertexShader = X.deform.glsl + sh.vertexShader; }   // beat together with the organ
       var body = 'vec3 x3w = vX3W * ' + sc.toFixed(4) + ';';
       if (k.st) body += 'float x3s = 0.5 + 0.5 * sin(vX3.y * 6.2832 * ' + k.st.toFixed(1) + ' + x3f(x3w * 3.0) * 2.0); diffuseColor.rgb *= 1.0 - ' + k.sa.toFixed(3) + ' + ' + k.sa.toFixed(3) + ' * 2.0 * x3s;';
       if (k.n) body += 'float x3g = x3f(x3w * ' + k.n.toFixed(2) + '); diffuseColor.rgb *= 1.0 - ' + k.na.toFixed(3) + ' + ' + (k.na * 2).toFixed(3) + ' * x3g;';
@@ -129,6 +130,7 @@
         .replace('#include <color_fragment>', '#include <color_fragment>\n' + body);
       sh.uniforms.vX3Sel = m.userData.selU;
     };
+    if (X.clip) m.clippingPlanes = X.clip;   // cutaways slice the extra parts too
     m.userData.selU = {value: 0};
     m.customProgramCacheKey = function () { return 'x3:' + kind; };
     MATS[key] = m; return m;
@@ -282,7 +284,12 @@
     // while the simulator shows a few parts on their own (a case close-up), extras stay only where their own organ is still solid:
     // loose sheets and lymph nodes hanging in empty space look like debris
     var iso = !!(X.S && ((X.S.focus && X.S.focus.mode === 'hide') || X.S.iso));
+    var hide = X.hideGroups ? X.hideGroups(PREF.g || {}) : null;
     for (var i = 0; i < ITEMS.length; i++) { var x = ITEMS[i], am = x.anchor && x.anchor.material;
+      // cutaways and case walkthroughs: surrounding nerves, vessels and lymph nodes stay out of the way unless one is picked
+      var out = !!(hide && hide.indexOf(x.g.id) >= 0 && x.mesh !== sel);
+      if (out) { if (x.mesh.visible) { x.mesh.visible = false; redraw(); } x.wasOut = true; continue; }
+      if (x.wasOut) { x.wasOut = false; if (!(x.follow && x.anchor) && !iso) { if (x.mesh.visible !== x.on) { x.mesh.visible = x.on; redraw(); } continue; } }
       if (!(x.follow && x.anchor) && !iso && !x.isoOff) continue;
       var v = x.on && (!(x.follow && x.anchor) || (visChain(x.anchor) && (!am || am.visible !== false)));
       if (v && iso && x.mesh !== sel) v = !!x.anchor && visChain(x.anchor) && !!am && am.visible !== false && !(am.transparent && am.opacity < 0.3);
