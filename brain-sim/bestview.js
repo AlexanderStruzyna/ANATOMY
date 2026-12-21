@@ -15,9 +15,25 @@ const VASC=()=>SC&&/ischemic|watershed|sah|aneu|venous/.test(SC.kind);
 function outward(f){const d=f.clone().sub(V(0,-1,0));const n=d.length();if(n<1.2)return[ORB.th,ORB.ph];return[Math.atan2(d.x,d.z),clamp(Math.acos(clamp(d.y/n,-1,1)),0.35,Math.PI-0.45)]}
 function clutterOff(){for(const k of['labels','land','dev','skull','men','dura','hern'])if(G[k])setLayer(k,false);try{cortVessels(false)}catch(e){}
  const v=VASC();setLayer('art',v&&SC.kind!=='venous');setLayer('vein',!!(SC&&SC.kind==='venous'));setLayer('flow',v)}
-function focus(){if(!SC)return'';const f=focusPt();setSlice('off');setAngio(false);if(CUT!=='none')setCut('none');try{hideHemi(null)}catch(e){}
- clutterOff();setLayer('deep',false);const surf=/ischemic|watershed|venous|degen/.test(SC.kind);setOpacity(surf?1:0.14);const[th,ph]=outward(f);fly(th,ph,surf?22:17,f);
+function focus(){if(!SC)return'';let f=focusPt();const S=SC,k=S.kind;setSlice('off');setAngio(false);if(CUT!=='none')setCut('none');try{hideHemi(null)}catch(e){}
+ clutterOff();
+ const sideN=S.side==='R'?-1:S.side==='L'?1:0;
+ /* extra-axial blood (subdural, epidural): step back and look at the convexity from the front corner so the crescent or lens and the shift both show */
+ if(k==='hern'&&sideN){setLayer('deep',false);setOpacity(0.55);fly(sideN*0.75,1.25,31,V(sideN*2.2,-0.6,0.2));return'Best view: the hematoma over the hemisphere seen from the front corner, far enough back to see its whole shape and the brain it pushes on.'}
+ if(k==='hern'){setLayer('deep',true);setOpacity(0.14);fly(0.6,1.3,27,V(0,-1.2,-0.3));return'Best view: the swollen brain see-through, with the squeezed ventricles and the brainstem it presses on.'}
+ /* aneurysm and SAH: from below and in front, the way the circle of Willis is drawn */
+ if((k==='sah'||k==='aneu')&&typeof aneuPos==='function'){try{f=aneuPos(S.site)}catch(e){}setLayer('deep',false);setLayer('vein',false);setOpacity(0.08);const post=/BA/.test(S.site||'');fly(post?0.25:0.5*(f.x<0?-1:1),post?1.9:2.15,post?13:12,f);return'Best view: the aneurysm on the circle of Willis from below and in front, veins and deep nuclei hidden.'}
+ const d=f.distanceTo(V(0,-1,0)),stem=f.y<-2.6&&Math.abs(f.x)<1.6&&f.z>-3.4,deepI=/ischemic|watershed|degen/.test(k)&&d<2.4&&!stem;
+ /* brainstem: from the front and a little below, cortex see-through, so the pons and medulla are not hidden behind the cerebellum */
+ if(stem&&Math.abs(f.x)<0.6){setLayer('deep',false);try{cortVessels(false)}catch(e){}setOpacity(0.1);fly(0.55,1.72,21,f);return'Best view: the brainstem from the front corner, with the hemispheres see-through so nothing sits in front of it.'}
+ /* deep strokes and plaques (capsule, thalamus, basal ganglia): the surface looks normal, so make the cortex see-through and keep the deep nuclei */
+ if(deepI){setLayer('deep',true);setLayer('vein',false);setOpacity(0.12);const[th]=outward(f);fly(Math.abs(f.x)<0.4?0.7:th*0.8,1.25,16,f);return'Best view: the damage is deep, so the cortex is see-through and the deep nuclei stay, close up from its own side.'}
+ setLayer('deep',false);const surf=/ischemic|watershed|venous|degen/.test(k);setOpacity(surf?1:0.14);const[th,ph]=outward(f);fly(th,ph,surf?22:17,f);
  return surf?'Best view: close up on the damaged area from its own side, with labels, nerves and the skull hidden.':'Best view: the lesion close up, with the skull, nerves, labels, deep nuclei'+(VASC()?' and veins':' and vessels')+' hidden and the cortex see-through.'}
+function declut(){if(!SC||!TOUR.steps.length)return;const s=TOUR.steps[TOUR.i]||{};const tx=((s.t||'')+' '+(s.h||'')+' '+($('#tourT')?$('#tourT').textContent:'')+' '+($('#tourP')?$('#tourP').textContent:'')).toLowerCase();const k=SC.kind;
+ if(k!=='venous'&&!/vein|venous|sinus|bridging/.test(tx))setLayer('vein',false);
+ if(!/nerve|cn iii|pupil|palsy|chiasm|landmark/.test(tx)&&G.land)setLayer('land',false);
+ if(!/ischemic|watershed|sah|aneu|venous/.test(k)&&!/vessel|angio|aneurysm|meningeal artery|spot sign|flow/.test(tx)){setLayer('art',false);setLayer('flow',false);try{cortVessels(false)}catch(e){}}}
 const CUTS=[['cor','Coronal cut'],['ax','Axial cut'],['sag','Sagittal cut']];
 function cutAt(k){if(!SC)return'';const f=focusPt();setSlice('off');setAngio(false);clutterOff();setOpacity(1);
  if(k==='cor'){setCut('cor',clamp(f.z/8.5,-1,1));fly(0,1.45,24,V(0,-1.2,f.z))}
@@ -43,7 +59,7 @@ function row(){const t=$('#tour');if(!t||$('#bvrow'))return;const d=document.cre
 const st=document.createElement('style');st.textContent='#bvrow{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}#bvrow button{font:600 12px/1.2 "Source Sans 3",sans-serif;padding:5px 8px;min-height:28px;border-radius:8px;border:1px solid #2f4a57;background:#16212c;color:#e6ebf1;cursor:pointer}#bvrow button[data-b=best]{border-color:#e0a040;color:#ffd08a}#bvrow button[aria-pressed=true]{background:#1f8fa8;border-color:#1f8fa8;color:#fff}#tour.bvfold #bvrow{display:none}';document.head.appendChild(st);
 /* automatic change when a step would look the same as the one before */
 {const _og=tourOpen;tourOpen=function(i){BV.last=sig();BV.auto=0;return _og(i)}}
-{const _tg=tourGo;tourGo=function(i){const before=BV.last==null?sig():BV.last;_tg(i);row();if(!SC||!TOUR.steps.length){BV.last=null;return}
+{const _tg=tourGo;tourGo=function(i){const before=BV.last==null?sig():BV.last;_tg(i);row();try{declut();if(SC&&SC.kind==='hern'&&TOUR.i===0&&TOUR.steps.length&&!(TOUR.steps[0]||{}).menu)focus()}catch(e){}if(!SC||!TOUR.steps.length){BV.last=null;return}
  const s=TOUR.steps[TOUR.i];if(s&&s.menu){BV.last=sig();return}
  const empty=s&&(!s.go||/^\(\)\s*=>\s*\{\s*\}$/.test(String(s.go)));
  if(TOUR.i>0&&(empty||same(sig(),before))){const m=BV.auto++%2;const msg=m===0?focus():cutAt(CUTS[BV.auto%3][0]);const p=$('#tourP');if(p&&!p.querySelector('.bvauto'))p.insertAdjacentHTML('beforeend','<span class="bvauto" style="display:block;margin-top:4px;font-size:12px;color:#ffd08a">'+esc(msg)+'</span>')}
