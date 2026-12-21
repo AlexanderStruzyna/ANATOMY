@@ -214,7 +214,7 @@ function mmTiles(o){const c=(bad,warn)=>bad?'bad':warn?'warn':'ok',F=x=>(x*9/5+3
  return `<div><small>PbtO2 mmHg</small><strong class="${c(o.pb<15,o.pb<20)}">${Math.round(o.pb)}</strong></div>
  <div><small>SjvO2 %</small><strong class="${c(o.sj<50,o.sj<55||o.sj>75)}">${Math.round(o.sj)}</strong></div>
  <div><small>Lactate / pyruvate</small><strong class="${c(o.lpr>40,o.lpr>25)}">${Math.round(o.lpr)}</strong></div>
- <div><small>Brain glucose mmol/L</small><strong class="${c(o.bg<0.2,o.bg<0.8)}">${o.bg.toFixed(1)}</strong></div>
+ <div><small>Brain glucose mg/dL</small><strong class="${c(o.bg<0.2,o.bg<0.8)}">${Math.round(o.bg*18)}</strong></div>
  <div><small>Brain temp °F</small><strong class="${c(o.bt>=39,o.bt>=38)}">${F(o.bt)}</strong></div>
  <div><small>PRx</small><strong class="${c(o.prx>0.3,o.prx>0.2)}">${o.prx.toFixed(2)}</strong></div>
  <div><small>CPP now</small><strong class="${c(o.cpp<50,o.cpp<60)}">${o.cpp}</strong></div>
@@ -245,7 +245,7 @@ function mmRead(o){const L=[],S=o.S,r=o.r;
  if(o.lpr>25&&o.pb>=20)L.push(`<span class="warn">Lactate/pyruvate ${Math.round(o.lpr)} with a normal PbtO2: mitochondrial dysfunction.</span> Oxygen is arriving but the cells cannot use it (diffuse injury, carbon monoxide, after seizures). More oxygen will not fix this; keep glucose supply up and avoid further insults.`);
  else if(o.lpr>40)L.push(`<span class="bad">Lactate/pyruvate ${Math.round(o.lpr)} with a low PbtO2: true ischemia (metabolic crisis).</span> The cells have switched to making energy without oxygen. Restore flow now.`);
  else if(o.lpr>25)L.push(`Lactate/pyruvate ${Math.round(o.lpr)}: above 25 is early metabolic stress; above 40 is a crisis.`);
- if(o.bg<0.8)L.push(`<span class="${o.bg<0.2?'bad':'warn'}">Brain glucose ${o.bg.toFixed(1)} mmol/L (about ${Math.round(o.bg*18)} mg/dL) is low.</span> The injured brain burns glucose fast. Keep serum glucose 140 to 180 mg/dL and do not run tight insulin (serum is ${Math.round(o.glu)} mg/dL now).`);
+ if(o.bg<0.8)L.push(`<span class="${o.bg<0.2?'bad':'warn'}">Brain glucose ${Math.round(o.bg*18)} mg/dL (${o.bg.toFixed(1)} mmol/L) is low.</span> The injured brain burns glucose fast. Keep serum glucose 140 to 180 mg/dL and do not run tight insulin (serum is ${Math.round(o.glu)} mg/dL now).`);
  L.push(o.prx>0.25?`<span class="warn">PRx ${o.prx.toFixed(2)}: autoregulation is impaired.</span> ICP now follows the blood pressure. The curve shows the CPP where the vessels work best: about ${o.opt} mmHg. Keep MAP steady; surges raise ICP and dips starve the brain.`:`PRx ${o.prx.toFixed(2)}: the vessels still react to pressure changes. Best CPP on the curve is about ${o.opt} mmHg${Math.abs(o.cpp-o.opt)>7?', and the CPP now is '+(o.cpp<o.opt?'below':'above')+' it':''}.`);
  if(WI.o2)L.push(o.pb>35?'<span class="ok">Oxygen challenge: PbtO2 climbed clearly within minutes, so the probe works and sits in living tissue.</span> Go back to the lowest FiO2 that keeps PbtO2 above 20; days of very high oxygen injure the lungs.':'<span class="bad">Oxygen challenge: PbtO2 hardly moved.</span> The probe is in a clot or dead tissue, or it has failed. Check its place on CT before trusting the number.');
  if(WI.map)L.push(o.ar?'MAP challenge: ICP held steady or fell a little and PbtO2 rose. Autoregulation works, so a higher CPP helps this patient.':'<span class="warn">MAP challenge: ICP rose with the blood pressure.</span> Autoregulation is lost, so pushing MAP higher adds pressure and swelling. Go back down and lower the ICP another way.');
@@ -265,7 +265,7 @@ NT.reg('mmm','📡 Multimodal',{order:1.5,
  <tr><td>PbtO2: oxygen probe in white matter (one small spot)</td><td>23 to 35 mmHg</td><td>under 20; under 15 is critical</td></tr>
  <tr><td>SjvO2: catheter in the jugular bulb (whole brain)</td><td>55 to 75%</td><td>under 50 for 10 min, or over 75</td></tr>
  <tr><td>Microdialysis lactate / pyruvate ratio</td><td>under 25</td><td>over 25; over 40 is a crisis</td></tr>
- <tr><td>Microdialysis brain glucose</td><td>1 to 2 mmol/L (18 to 36 mg/dL)</td><td>under 0.8; under 0.2 is critical</td></tr>
+ <tr><td>Microdialysis brain glucose</td><td>18 to 36 mg/dL (1 to 2 mmol/L)</td><td>under 14 (0.8 mmol/L); under 4 is critical</td></tr>
  <tr><td>PRx</td><td>under 0</td><td>over 0.25 to 0.3</td></tr>
  <tr><td>Brain temperature</td><td>0.5 to 1 °C above core</td><td>over 100.4 °F (38 °C)</td></tr></table>
  <p class="note">ICP and PbtO2 together give four patterns (Seattle consensus, SIBICC 2020): A both fine, B pressure high, C oxygen low, D both. The first hour or two after a PbtO2 probe goes in is unreliable. BOOST-II showed that treating to PbtO2 cut the time the brain spent short of oxygen; OXY-TC (2023) found no better recovery, and larger trials (BOOST-3, BONANZA) are testing it. Microdialysis samples about once an hour, so it shows trends, not seconds. Near-infrared pads on the forehead (rSO2) are easy but read scalp as well as brain.</p></details>`;
