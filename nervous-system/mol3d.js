@@ -9,7 +9,7 @@
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
 import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=230';
 // mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
-import {NAK} from './mol3dnak.js?v=230';
+import {NAK} from './mol3dnak.js?v=231';
 const SCENES = [NAK, ...S1.filter(s => s.id !== 'nak')];
 const ME = document.querySelector('script[src*="mol3d.js"]'), SIM = ME?.dataset.sim || '';
 let THREE, OrbitControls;
@@ -26,7 +26,7 @@ async function ppLibs() {
   PP = Object.assign({}, ...m); return PP;
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const REAL = () => !window.AnimLook || window.AnimLook.real();
+const REAL = () => true;   // 3D molecules always use the realistic look (Alex, 2026-12-21)
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
 
@@ -150,7 +150,6 @@ function build() {
   q('.bk').onclick = () => go(step - 1); q('.nx').onclick = () => go(step + 1);
   q('.pl').onclick = () => { play = !play; stepT0 = performance.now(); q('.pl').classList.toggle('on', play); q('.pl').textContent = play ? '⏸ Pause' : '▶ Auto'; };
   q('.lb').onclick = () => { showLab = !showLab; q('.lb').classList.toggle('on', showLab); };
-  if (window.AnimLook) { q('.alh').appendChild(window.AnimLook.button()); window.AnimLook.on(() => { if (pan.classList.contains('on') && cur) load(cur.id, step); }); }
   pan.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1); else if (e.key === 'Escape') close(); });
   drag();
 }
@@ -185,6 +184,8 @@ function load(id, keepStep = 0) {
   R.api = s.build(K, R.scene, R) || {};
   R.comp = null; R.controls.autoRotate = false; pan.querySelector('.vw').classList.toggle('vig', REAL());
   pan.querySelector('.cyc').innerHTML = ''; pan.querySelector('.cap div').innerHTML = ''; R.capK = R.cycK = '';
+  const ex = pan.querySelector('.alh'); ex.innerHTML = '';
+  (R.api.buttons || []).forEach(b => { const el = document.createElement('button'); el.type = 'button'; el.textContent = b.t; el.title = b.title || ''; const sync = () => el.classList.toggle('on', !!b.get()); el.onclick = () => { b.set(!b.get()); sync(); }; b.sync = sync; sync(); ex.appendChild(el); });
   R.renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); if (s.post && REAL()) postFX(s);
   step = clamp(keepStep, 0, s.steps.length - 1); stepT0 = performance.now(); t0 = performance.now();
   const c = s.cam || {pos: [0, 30, 160], at: [0, 0, 0]}; R.camera.position.set(...c.pos); R.controls.target.set(...c.at); R.controls.update(); R.camTo = null;
@@ -193,15 +194,14 @@ function load(id, keepStep = 0) {
 }
 async function postFX(s) {
   const P = await ppLibs(), T = THREE, me = R.scene; if (R.scene !== me) return;
-  R.renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
   const r = pan.querySelector('.vw').getBoundingClientRect(), w = Math.max(2, r.width), h = Math.max(2, r.height);
   const comp = new P.EffectComposer(R.renderer); comp.addPass(new P.RenderPass(me, R.camera));
   const ao = new P.GTAOPass(me, R.camera, w, h); ao.output = P.GTAOPass.OUTPUT.Default;
   ao.updateGtaoMaterial({radius: s.post.ao ?? 6, distanceExponent: 1.5, thickness: s.post.aoT ?? 3, scale: 1.1, samples: 16, screenSpaceRadius: false});
-  ao.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16}); ao.blendIntensity = s.post.aoI ?? 1; comp.addPass(ao);
-  const bk = new P.BokehPass(me, R.camera, {focus: 200, aperture: s.post.aperture ?? .00012, maxblur: s.post.maxblur ?? .006}); comp.addPass(bk);
+  ao.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 3, rings: 2, samples: 16}); ao.blendIntensity = s.post.aoI ?? 1; comp.addPass(ao);
+  let bk = null; if (s.post.dof) { bk = new P.BokehPass(me, R.camera, {focus: 200, aperture: s.post.aperture ?? .00012, maxblur: s.post.maxblur ?? .006}); comp.addPass(bk); }
   comp.addPass(new P.OutputPass()); comp.setPixelRatio(R.renderer.getPixelRatio()); comp.setSize(w, h);
-  R.comp = comp; R.bokeh = bk;
+  R.comp = comp; R.bokeh = bk; R.ao = ao;
 }
 function fill() {
   const sel = pan.querySelector('select'), sug = (SUGGEST[SIM] || []).map(byId).filter(Boolean), rest = SCENES.filter(s => !sug.includes(s));
@@ -230,8 +230,8 @@ function loop() {
     try { R.api.update && R.api.update(t, step, lt); } catch (e) { console.warn('mol3d', cur.id, e); }
     if (R.specks) R.specks.rotation.y = t * .01;
     R.controls.update();
-    if (R.comp) { R.bokeh.uniforms.focus.value = R.camera.position.distanceTo(R.api.focus ? R.api.focus() : R.controls.target); R.comp.render(); } else R.renderer.render(R.scene, R.camera);
-    labels(); overlay();
+    if (R.comp) { if (R.bokeh) R.bokeh.uniforms.focus.value = R.camera.position.distanceTo(R.api.focus ? R.api.focus() : R.controls.target); R.comp.render(); } else R.renderer.render(R.scene, R.camera);
+    labels(); overlay(); (R.api.buttons || []).forEach(b => b.sync && b.sync());
     raf = requestAnimationFrame(fr);
   };
   raf = requestAnimationFrame(fr);

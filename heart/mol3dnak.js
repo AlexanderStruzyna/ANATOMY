@@ -21,19 +21,23 @@ const PH = [
   [.84, 1, '⑨ The two <b>K⁺ are released inside</b>. Net per ATP: <b>3 Na⁺ out, 2 K⁺ in</b>.', 'TM'],
 ];
 const CYC = [['E1·3Na⁺', 0, .24], ['E1P', .24, .32], ['E2P', .32, .64], ['E2·2K⁺', .64, .84], ['E1', .84, 1]];
-const SEG = [[0, 1], [0, .32], [.22, .55], [.5, 1], null, [0, 1]];
+const SEG = [[0, 1], 'parts', [0, .32], [.22, .55], [.5, 1], null, [0, 1]];
+// which steps show the see-through (X-ray) view by default
+const XRAY = [false, true, true, true, true, false, false];
+const HCOL = [0xff6b6b, 0xffa94d, 0xffd43b, 0xa9e34b, 0x51cf66, 0x22b8cf, 0x4dabf7, 0x748ffc, 0xb197fc, 0xf783ac];   // M1..M10
 
-export const NAK = {id: 'nak', title: 'The sodium-potassium pump (real structure)', post: {ao: 7, aoT: 4, aperture: .00009, maxblur: .005},
+export const NAK = {id: 'nak', title: 'The sodium-potassium pump (real structure)', post: {ao: 6, aoT: 3, dof: false},
   scale: 'Real structure from the Protein Data Bank (3WGU, 2ZXE, 4HYT). Scale: Å (the membrane is about 40 Å thick). One cycle takes about 10 ms; slowed about 2,500 times.',
   fog: .0016, near: 2, far: 3000,
-  cam: {pos: [170, -5, 300], at: [0, -14, 0]},
+  cam: {pos: [150, -5, 255], at: [0, -14, 0]},
   steps: [
-    {t: 'Meet the pump', d: 'This is the <b>Na⁺/K⁺-ATPase</b>, built atom by atom from crystal structures. The big <b>α chain</b> does the work: three heads in the cytoplasm (<b>N</b>, red, binds ATP; <b>P</b>, blue, gets the phosphate; <b>A</b>, gold, the actuator) and ten <b>membrane helices</b> (teal) that hold the ions. The <b>β chain</b> (purple, with sugar chains) sits outside. It sits in a real lipid bilayer. Watch one full cycle.', dur: 30},
+    {t: 'Meet the pump', d: 'This is the <b>Na⁺/K⁺-ATPase</b>, built from its real crystal structures (every bump is a group of atoms). The big <b>α chain</b> does the work: three heads in the cytoplasm (<b>N</b>, red, binds ATP; <b>P</b>, blue, gets the phosphate; <b>A</b>, gold, the actuator) and ten <b>membrane helices</b> (teal) that hold the ions. The <b>β chain</b> (purple, with sugar chains) sits outside. It sits in a real lipid bilayer. Watch one full cycle.', dur: 30},
+    {t: 'Inside the pump: the parts', d: 'In this see-through view the surface is ghosted and the protein chain shows as a ribbon. The ten <b>membrane helices M1 to M10</b> are colored like a rainbow. The ion sites are built by <b>M4, M5 and M6</b>: the side chains of <b>Glu327, Glu779, Asp804 and Asp808</b> (glowing) grip the ions. Up in the cytoplasm, <b>Phe475</b> and <b>Lys501</b> hold ATP in the N domain, <b>Asp369</b> in the P domain receives the phosphate, and the <b>TGES loop</b> of the A domain later cuts it off. Use 🔬 See inside to switch views on any step.', cam: {pos: [120, -20, 210], at: [0, -20, 0]}, dur: 24},
     {t: '3 Na⁺ bind, ATP docks', d: 'Open to the inside (the <b>E1</b> shape), the pump takes <b>three sodium ions</b> from the cytoplasm into sites deep in the membrane helices. ATP then docks on the N domain.', cam: {pos: [80, -42, 175], at: [6, -36, 8]}, dur: 16},
     {t: 'Phosphorylation flips the pump: Na⁺ out', d: 'The phosphate from ATP is attached to <b>aspartate 369</b>. That locks the Na⁺ in, then the A domain swings and the whole membrane part opens to the outside (the <b>E2P</b> shape). Sodium binds poorly in this shape and leaves.', cam: {pos: [200, 10, 200], at: [0, -16, 0]}, dur: 18},
     {t: '2 K⁺ bind, the phosphate comes off, the pump resets', d: 'Two <b>potassium ions</b> bind from outside. That triggers removal of the phosphate, the pump closes around the K⁺ and swings back to the inside-open shape, releasing them into the cell.', cam: {pos: [-140, 10, 210], at: [0, -10, 0]}, dur: 22},
     {t: 'Digoxin locks the pump', d: '<b>Ouabain</b> (shown, from the crystal) and <b>digoxin</b> are cardiac glycosides. They wedge into the outside-facing pump between the membrane helices and freeze it in the E2P shape: no more sodium out, so sodium builds up inside heart cells.', cam: {pos: [70, 70, 150], at: [0, 8, 0]}, dur: 16},
-    {t: 'At the bedside', d: 'This pump uses about a fifth to a quarter of the ATP you burn at rest, and most of the brain\'s.', cl: '<b>Digoxin</b>: more Na⁺ inside means the Na⁺/Ca²⁺ exchanger removes less calcium, so the heart contracts harder; it also slows the AV node. <b>Hypokalemia</b> lets digoxin bind more (toxicity: nausea, visual changes, bradycardia, bidirectional VT); severe digoxin toxicity causes <b>hyperkalemia</b> (treat with digoxin immune Fab). <b>Insulin and β2-agonists</b> speed this pump, which is why they move K⁺ into cells in hyperkalemia.', cam: {pos: [170, -5, 300], at: [0, -14, 0]}},
+    {t: 'At the bedside', d: 'This pump uses about a fifth to a quarter of the ATP you burn at rest, and about half of the brain\'s.', cl: '<b>Digoxin</b>: more Na⁺ inside means the Na⁺/Ca²⁺ exchanger removes less calcium, so the heart contracts harder; it also slows the AV node. <b>Hypokalemia</b> lets digoxin bind more (toxicity: nausea, visual changes, bradycardia, bidirectional VT); severe digoxin toxicity causes <b>hyperkalemia</b> (treat with digoxin immune Fab). <b>Insulin and β2-agonists</b> speed this pump, which is why they move K⁺ into cells in hyperkalemia.', cam: {pos: [170, -5, 300], at: [0, -14, 0]}},
   ],
   build(K, sc, R) {
     const {T, V} = K, st = {ok: false, err: ''};
@@ -91,43 +95,77 @@ export const NAK = {id: 'nak', title: 'The sodium-potassium pump (real structure
         m4.compose(V(p.x, s * 19.5 + bob, p.z), q, one); lip.CO.setMatrixAt(i, m4); m4.compose(V(p.x, s * 10 + bob, p.z), q, one); lip.CB.setMatrixAt(i, m4); });
       ['N', 'P', 'G', 'T', 'CO', 'CB'].forEach(k => lip[k].instanceMatrix.needsUpdate = true);
     }
+    // ---- see-through view: backbone ribbons (both shapes, lerped) and the key residues' atoms
+    const rib = []; let xr = false, xrUser = null; const keyG = new T.Group(); grp.add(keyG);
+    function ribbons(js) {
+      const domCol = r => r < 85 || (r >= 155 && r <= 280) ? 0xecb24a : r >= 376 && r <= 585 ? 0xe2605c : (r >= 350 && r < 376) || (r >= 586 && r < 749) ? 0x5680e6 : 0x40bab8;
+      const tmOf = r => js.helices.findIndex(([a, b]) => r >= a && r <= b);
+      const C = new T.Color();
+      for (const ch of ['A', 'B', 'G']) for (const sg of js.trace[ch]) {
+        const n = sg.a.length, segs = n * 3, rad = 8, mk = pts => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => V(p[0], p[1], p[2]))), segs, 1, rad, false);
+        const gA = mk(sg.a), gB = mk(sg.b), cA = new T.CatmullRomCurve3(sg.a.map(p => V(...p))), cB = new T.CatmullRomCurve3(sg.b.map(p => V(...p)));
+        const cols = new Float32Array(gA.attributes.position.count * 3);
+        for (const [g, cu] of [[gA, cA], [gB, cB]]) { const P = g.attributes.position;
+          for (let i = 0; i <= segs; i++) { const u = i / segs, res = sg.r[0] + Math.round(u * (n - 1)), tm = ch === 'A' ? tmOf(res) : -1, helix = tm >= 0 || ch !== 'A', r = helix ? 2.3 : 1.1, c = cu.getPointAt(u);
+            if (g === gA) C.setHex(ch === 'B' ? 0xa478e2 : ch === 'G' ? 0xee88ba : tm >= 0 ? HCOL[tm] : domCol(res));
+            for (let k = 0; k <= rad; k++) { const vi = i * (rad + 1) + k; P.setXYZ(vi, c.x + (P.getX(vi) - c.x) * r, c.y + (P.getY(vi) - c.y) * r, c.z + (P.getZ(vi) - c.z) * r); if (g === gA) { cols[vi * 3] = C.r; cols[vi * 3 + 1] = C.g; cols[vi * 3 + 2] = C.b; } } } }
+        gA.setAttribute('color', new T.BufferAttribute(cols, 3)); gA.computeVertexNormals();
+        const m = new T.Mesh(gA, new T.MeshPhysicalMaterial({vertexColors: true, roughness: .35, clearcoat: .6, sheen: .3, envMapIntensity: .8})); m.userData.a = gA.attributes.position.array.slice(); m.userData.b = gB.attributes.position.array.slice(); m.visible = false; grp.add(m); rib.push(m); gB.dispose();
+      }
+      // labels for M1..M10 at the outer face of each helix
+      js.helices.forEach(([a, b], k) => { const sg = js.trace.A.find(s => a >= s.r[0] && a <= s.r[1]); if (!sg) return; const mid = Math.round((a + b) / 2) - sg.r[0];
+        const pA = V(...sg.a[clamp(mid, 0, sg.a.length - 1)]), pB = V(...sg.b[clamp(mid, 0, sg.b.length - 1)]);
+        K.label('M' + (k + 1), () => pA.clone().lerp(pB, M).add(V(0, 0, 0)), {when: s => xr && s === 1}); });
+    }
+    function keyRes(js) {
+      const sg = new T.SphereGeometry(.85, 14, 10), lab = {Asp369: 'Asp369 (gets the phosphate)', TGES: 'TGES loop (cuts it off)', Phe475: 'Phe475 (holds ATP)', Lys501: 'Lys501 (ATP pocket)', Glu327: 'Glu327', Glu779: 'Glu779', Asp804: 'Asp804', Asp808: 'Asp808 (ion sites)'};
+      for (const [k, v] of Object.entries(js.keyres)) { const g = new T.Group(); v.atoms.forEach(a => { const m = new T.Mesh(sg, new T.MeshStandardMaterial({color: CPK[a[3]] ?? 0xcccccc, emissive: CPK[a[3]] ?? 0xcccccc, emissiveIntensity: .35, roughness: .35})); m.position.set(a[0], a[1], a[2]); g.add(m); });
+        const c = v.atoms.reduce((s, a) => s.add(V(a[0], a[1], a[2])), V()).multiplyScalar(1 / v.atoms.length); g.userData.c = c; g.userData.k = k; keyG.add(g);
+        K.label(lab[k] || k, () => c.clone().add(g.position).add(V(0, 2.5, 0)), {when: s => xr && (s === 1 || (s === 2 && /Glu|Asp8|Phe|Lys/.test(k)) || (s === 3 && /Asp369/.test(k)) || (s === 4 && /TGES/.test(k)))}); }
+      keyG.visible = false;
+    }
     // ---- load the structure
     (async () => { try {
-      const [buf, js] = await Promise.all([fetch(K.url('../mol/nak.bin?v=230')).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }), fetch(K.url('../mol/nak.json?v=230')).then(r => r.json())]);
+      const [buf, js] = await Promise.all([fetch(K.url('../mol/nak.bin?v=231')).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }), fetch(K.url('../mol/nak.json?v=231')).then(r => r.json())]);
       info = js; const dv = new DataView(buf), nv = dv.getUint32(4, true), nt = dv.getUint32(8, true); let o = 12;
       const I16 = n => { const a = new Int16Array(buf.slice(o, o + n * 2)); o += n * 2; return a; }, I8 = n => { const a = new Int8Array(buf.slice(o, o + n)); o += n; return a; }, U8 = n => { const a = new Uint8Array(buf.slice(o, o + n)); o += n; return a; };
-      const vq = I16(nv * 3), dq = I16(nv * 3), a1 = I8(nv * 3), a2 = I8(nv * 3), col = U8(nv * 4); dom = U8(nv); const idx = new Uint16Array(buf.slice(o, o + nt * 6));
-      base = new Float32Array(nv * 3); disp = new Float32Array(nv * 3); n1 = new Float32Array(nv * 3); n2 = new Float32Array(nv * 3); colA = new Float32Array(nv * 3);
-      for (let i = 0; i < nv * 3; i++) { base[i] = vq[i] / js.q; disp[i] = dq[i] / js.q; n1[i] = a1[i] / 127; n2[i] = a2[i] / 127; }
+      const vq = I16(nv * 3), dq = I16(nv * 3), col = U8(nv * 4); dom = U8(nv); const idx = new Uint32Array(buf.slice(o, o + nt * 12)); void I8;
+      base = new Float32Array(nv * 3); disp = new Float32Array(nv * 3); colA = new Float32Array(nv * 3);
+      for (let i = 0; i < nv * 3; i++) { base[i] = vq[i] / js.q; disp[i] = dq[i] / js.q; }
+      { const g0 = new T.BufferGeometry(); g0.setIndex(new T.BufferAttribute(idx, 1)); g0.setAttribute('position', new T.BufferAttribute(base.slice(), 3)); g0.computeVertexNormals(); n1 = g0.attributes.normal.array.slice();
+        const p2 = base.slice(); for (let i = 0; i < p2.length; i++) p2[i] += disp[i]; g0.setAttribute('position', new T.BufferAttribute(p2, 3)); g0.computeVertexNormals(); n2 = g0.attributes.normal.array.slice(); g0.dispose(); }
       for (let i = 0; i < nv; i++) { const ao = K.real ? col[i * 4 + 3] / 255 : .8 + .2 * col[i * 4 + 3] / 255; for (let k = 0; k < 3; k++) colA[i * 3 + k] = Math.pow(col[i * 4 + k] / 255, 2.2) * ao; }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(base.slice(), 3)); g.setAttribute('normal', new T.BufferAttribute(n1.slice(), 3)); g.setAttribute('color', new T.BufferAttribute(colA.slice(), 3)); g.setIndex(new T.BufferAttribute(idx, 1));
-      const mat = K.real ? new T.MeshPhysicalMaterial({vertexColors: true, roughness: .62, metalness: 0, sheen: .55, sheenRoughness: .5, sheenColor: new T.Color(0xcfe0ff), clearcoat: .12, clearcoatRoughness: .6, envMapIntensity: .55}) : new T.MeshLambertMaterial({vertexColors: true});
+      const mat = new T.MeshPhysicalMaterial({vertexColors: true, roughness: .58, metalness: 0, sheen: .5, sheenRoughness: .45, sheenColor: new T.Color(0xcfe0ff), clearcoat: .18, clearcoatRoughness: .5, envMapIntensity: .6});
       mesh = new T.Mesh(g, mat); grp.add(mesh);
       // nearest surface vertex for points that should ride along with the morph
       const near = p => { let b = 0, bd = 1e9; for (let i = 0; i < nv; i++) { const dx = base[i * 3] - p[0], dy = base[i * 3 + 1] - p[1], dz = base[i * 3 + 2] - p[2], d = dx * dx + dy * dy + dz * dz; if (d < bd) { bd = d; b = i; } } return b; };
       js.anchorV = Object.fromEntries(Object.entries(js.anchors).map(([k, p]) => [k, near(p)])); js.aspV = near(js.asp369); js.naV = js.na.map(near);
       atp = stick([...js.adp, ...js.alf], 1.4); pi = stick(js.alf, 1.4); oub = stick(js.ouabain, 1.5); mgI = js.mg.length ? stick([js.mg[0]], 1.4) : null;
-      bilayer(js.foot, js.cell); st.ok = true;
+      ribbons(js); keyRes(js); bilayer(js.foot, js.cell); st.ok = true;
     } catch (e) { st.err = 'Could not load the structure (' + e.message + ').'; console.warn('mol3d nak', e); } })();
+    const nearV = c => { let b = 0, bd = 1e9; for (let i = 0; i < base.length / 3; i++) { const d = (base[i * 3] - c.x) ** 2 + (base[i * 3 + 1] - c.y) ** 2 + (base[i * 3 + 2] - c.z) ** 2; if (d < bd) { bd = d; b = i; } } return b; };
     const vpos = (i, m) => V(base[i * 3] + disp[i * 3] * m, base[i * 3 + 1] + disp[i * 3 + 1] * m, base[i * 3 + 2] + disp[i * 3 + 2] * m);
     const dv3 = (i, m) => V(disp[i * 3] * m, disp[i * 3 + 1] * m, disp[i * 3 + 2] * m);
     let M = 0, U = 0, HL = null;
     const along = (pts, u) => { u = clamp(u); const n = pts.length - 1, f = u * n, i = Math.min(n - 1, Math.floor(f)); return pts[i].clone().lerp(pts[i + 1], f - i); };
     // labels (follow the morph)
     const anc = k => () => info?.anchorV ? vpos(info.anchorV[k], M).add(V(0, 0, 3)) : V(0, -999, 0);
-    K.label('N domain (binds ATP)', anc('N'), {when: s => s <= 1}); K.label('P domain (Asp369)', anc('P'), {when: s => s <= 2}); K.label('A domain (actuator)', anc('A'), {when: s => s === 0 || s === 2 || s === 3});
-    K.label('Membrane helices (ion sites)', anc('TM'), {when: s => s === 0}); K.label('β subunit', anc('beta'), {when: s => s === 0}); K.label('Sugar chains', anc('sugar'), {when: s => s === 0});
-    K.label('Outside the cell', V(-120, 60, 40), {when: s => s !== 1}); K.label('Cytoplasm', V(-120, -70, 40), {when: s => s !== 4}); K.label('Lipid bilayer', V(-95, 24, 60), {when: s => s === 0});
-    K.label('ATP', () => atp ? atp.position.clone().add(V(0, 3, 0)) : V(0, -999, 0), {when: s => s === 1 || s === 2}); K.label('Ouabain', () => oub ? oub.position.clone().add(V(0, 5, 0)) : V(0, -999, 0), {when: s => s === 4});
-    K.label('Na⁺', () => naI[0].position.clone().add(V(0, 3, 0)), {when: s => s >= 1 && s <= 2}); K.label('K⁺', () => kI[0].position.clone().add(V(0, 3.5, 0)), {when: s => s === 3});
+    K.label('N domain (binds ATP)', anc('N'), {when: s => s === 0 || s === 2}); K.label('P domain (Asp369)', anc('P'), {when: s => s === 0 || s === 3}); K.label('A domain (actuator)', anc('A'), {when: s => s === 0 || s === 3 || s === 4});
+    K.label('Membrane helices (ion sites)', anc('TM'), {when: s => s === 0}); K.label('β subunit', anc('beta'), {when: s => s === 0 || s === 1}); K.label('Sugar chains', anc('sugar'), {when: s => s === 0}); K.label('γ subunit (FXYD)', anc('gamma'), {when: s => s === 1});
+    K.label('Outside the cell', V(-120, 60, 40), {when: s => s !== 2 && s !== 1}); K.label('Cytoplasm', V(-120, -70, 40), {when: s => s !== 5 && s !== 1}); K.label('Lipid bilayer', V(-95, 24, 60), {when: s => s === 0});
+    K.label('ATP', () => atp ? atp.position.clone().add(V(0, 3, 0)) : V(0, -999, 0), {when: s => s === 2 || s === 3}); K.label('Ouabain', () => oub ? oub.position.clone().add(V(0, 5, 0)) : V(0, -999, 0), {when: s => s === 5});
+    K.label('Na⁺', () => naI[0].position.clone().add(V(0, 3, 0)), {when: s => s === 2 || s === 3}); K.label('K⁺', () => kI[0].position.clone().add(V(0, 3.5, 0)), {when: s => s === 4});
     let last = 0, lt0 = 0, ls = -1;
     const api = {
       loading: () => st.err || (st.ok ? '' : 'Loading the real pump structure…'),
       focus: () => R.controls.target,
-      caption: step => { if (!st.ok) return ''; if (step === 4) return 'Ouabain (and digoxin) wedge into the <b>outside-open</b> pump and freeze it: no more Na⁺ out.'; if (step === 5) return ''; const p = PH.find(p => U >= p[0] && U < p[1]) || PH[0]; return p[2]; },
-      cycle: step => !st.ok || step === 4 ? '' : CYC.map(([n, a, b]) => `<span class="${U >= a && U < b ? 'on' : ''}">${n}</span>`).join('→'),
+      buttons: [{t: '🔬 See inside', title: 'Ghost the surface and show the protein chain, the membrane helices M1 to M10 and the key amino acids', get: () => xr, set: v => { xrUser = v; }}],
+      caption: step => { if (!st.ok) return ''; if (step === 5) return 'Ouabain (and digoxin) wedge into the <b>outside-open</b> pump and freeze it: no more Na⁺ out.'; if (step === 6) return '';
+        if (step === 1) return xr ? 'See-through view: the ribbon is the protein chain. <b>M1 to M10</b> are the membrane helices; glowing atoms are the key amino acids.' : 'Tap <b>🔬 See inside</b> to look through the surface.'; const p = PH.find(p => U >= p[0] && U < p[1]) || PH[0]; return p[2]; },
+      cycle: step => !st.ok || step === 5 || step === 1 ? '' : CYC.map(([n, a, b]) => `<span class="${U >= a && U < b ? 'on' : ''}">${n}</span>`).join('→'),
       update(t, step, lt) {
-        if (step !== ls) { ls = step; lt0 = t; R.controls.autoRotate = step === 0 || step === 5; R.controls.autoRotateSpeed = .35; }
+        if (step !== ls) { ls = step; lt0 = t; xrUser = null; R.controls.autoRotate = step === 0 || step === 1 || step === 6; R.controls.autoRotateSpeed = .35; }
         // environment ions drift
         for (let i = 0; i < 120; i++) { const [x, y, z, ph] = envP[i]; m4.makeTranslation(x + Math.sin(t * .4 + ph) * 3, y + Math.sin(t * .5 + ph * 2) * 2, z + Math.cos(t * .35 + ph) * 3); (i < 60 ? envNa : envK).setMatrixAt(i % 60, m4); }
         envNa.instanceMatrix.needsUpdate = envK.instanceMatrix.needsUpdate = true;
@@ -135,14 +173,21 @@ export const NAK = {id: 'nak', title: 'The sodium-potassium pump (real structure
         if (Math.floor(t * 30) % 2 === 0) placeLipids(t);
         // where in the cycle are we?
         const sg = SEG[step], tt = t - lt0;
-        if (sg) { const len = sg[1] - sg[0], per = step === 0 || step === 5 ? 30 : 30 * len + 2, x = (tt % per) / per; U = sg[0] + clamp(x * (per / (per - (step === 0 || step === 5 ? 0 : 2)))) * len; if (U >= sg[1]) U = sg[1] - 1e-4; }
+        const full = step === 0 || step === 6;
+        if (sg === 'parts') U = .2;
+        else if (sg) { const len = sg[1] - sg[0], per = full ? 30 : 30 * len + 2, x = (tt % per) / per; U = sg[0] + clamp(x * (per / (per - (full ? 0 : 2)))) * len; if (U >= sg[1]) U = sg[1] - 1e-4; }
         else U = .5;   // digoxin: frozen in E2P
-        const drugOn = step === 4;
+        const drugOn = step === 5;
+        // see-through view
+        const want = xrUser ?? XRAY[step];
+        if (want !== xr) { xr = want; mesh.material.transparent = xr; mesh.material.opacity = xr ? .13 : 1; mesh.material.depthWrite = !xr; mesh.material.needsUpdate = true; rib.forEach(m => m.visible = xr); keyG.visible = xr; if (R.ao) R.ao.enabled = !xr; }
         M = drugOn ? 1 : U < .32 ? 0 : U < .72 ? win(U, .32, .44) : 1 - win(U, .72, .84);
         if (Math.abs(M - lastM) > .002) { lastM = M; const P = mesh.geometry.attributes.position, N = mesh.geometry.attributes.normal;
-          for (let i = 0; i < base.length; i++) { P.array[i] = base[i] + disp[i] * M; N.array[i] = n1[i] + (n2[i] - n1[i]) * M; } P.needsUpdate = true; N.needsUpdate = true; mesh.geometry.computeBoundingSphere(); }
+          for (let i = 0; i < base.length; i++) { P.array[i] = base[i] + disp[i] * M; N.array[i] = n1[i] + (n2[i] - n1[i]) * M; } P.needsUpdate = true; N.needsUpdate = true; mesh.geometry.computeBoundingSphere();
+          rib.forEach(m => { const a = m.userData.a, b = m.userData.b, A = m.geometry.attributes.position; for (let i = 0; i < a.length; i++) A.array[i] = a[i] + (b[i] - a[i]) * M; A.needsUpdate = true; m.geometry.computeVertexNormals(); m.geometry.computeBoundingSphere(); });
+          keyG.children.forEach(g => { g.userData.v ??= nearV(g.userData.c); g.position.copy(dv3(g.userData.v, M)); }); }
         // highlight the domain that is acting now (the rest dims a little)
-        const ph = PH.find(p => U >= p[0] && U < p[1]); const hl = drugOn ? 'TM' : (step === 0 || step === 5) ? null : ph?.[3] ?? null;
+        const ph = PH.find(p => U >= p[0] && U < p[1]); const hl = drugOn ? 'TM' : (full || step === 1 || xr) ? null : ph?.[3] ?? null;
         if (hl !== lastHL) { lastHL = hl; const C = mesh.geometry.attributes.color, hi = DOMS.indexOf(hl);
           for (let i = 0; i < dom.length; i++) { const f = hi < 0 ? 1 : dom[i] === hi ? 1.45 : .62; for (let k = 0; k < 3; k++) C.array[i * 3 + k] = Math.min(1, colA[i * 3 + k] * f); } C.needsUpdate = true; }
         // Na⁺: cytoplasm → sites → (E2P) outside
