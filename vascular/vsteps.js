@@ -623,7 +623,7 @@ function makePanel() {
   q('.vlb').onclick = () => { LAB = !LAB; q('.vlb').style.opacity = LAB ? 1 : 0.5; };
   q('.vpr').onclick = () => go(cur - 1); q('.vnx').onclick = () => go(cur + 1);
   q('.vpl').onclick = () => { paused = !paused; q('.vpl').textContent = paused ? '▶' : '⏸'; q('.vpl').setAttribute('aria-label', paused ? 'Play' : 'Pause'); };
-  q('.vfo').onchange = e => { follow = e.target.checked; if (follow) camFor(steps[cur]); };
+  q('.vfo').onchange = e => { follow = e.target.checked; if (follow) camFor(steps[cur]); else if (window.Walk3D) window.Walk3D.stop(); };
   q('.vau').onchange = e => { autoAdv = e.target.checked; };
   cv.onclick = () => { stT = 0; initParts(90); };
   // drag and resize
@@ -652,6 +652,8 @@ function go(i) {
   if (st.anim === 'vessel' || st.anim === 'tx') initParts(90);
   lesionScale(st.k === 'mech' ? 0.05 : st.k === 'out' ? 1 : 1);
   camFor(st);
+  // the shared 3D stage plays the step at the lesion (walk3d.js)
+  try { if (follow && window.Walk3D) window.Walk3D.step({t: st.t, sy: {k: i === 0 ? 'wide' : st.anim === 'tx' || st.k === 'tx' ? 'tx' : st.k === 'mech' ? 'cause' : i === steps.length - 1 ? 'after' : /test|imaging|scan|doppler|exam/i.test(st.t) ? 'test' : 'organ'}}, i, steps.length, cs.n); } catch (e) {}
 }
 function frame(now) {
   raf = requestAnimationFrame(frame); if (!pan || !pan.classList.contains('on') || pan.classList.contains('min')) return;
@@ -688,7 +690,7 @@ function open(c) {
   if (innerWidth > 640) { const sg = document.getElementById('stage'); if (sg && !pan.dataset.moved) { const r = sg.getBoundingClientRect(); pan.style.left = (r.left + 10) + 'px'; pan.style.top = (r.top + 56) + 'px'; } }
   go(0); if (!raf) raf = requestAnimationFrame(frame);
 }
-function close() { if (pan) pan.classList.remove('on'); restore3D(); if (raf) { cancelAnimationFrame(raf); raf = 0; } lastNow = 0; }
+function close() { if (pan) pan.classList.remove('on'); restore3D(); try { window.Walk3D && window.Walk3D.stop(); } catch (e) {} if (raf) { cancelAnimationFrame(raf); raf = 0; } lastNow = 0; }
 document.addEventListener('case', e => { if (pan && pan.classList.contains('on') && (!e.detail || e.detail.id !== cs?.id)) close(); });
 window.VSteps = {open, close, steps:() => steps, go:i => go(i), cur:() => cur};
 // deep link: ?steps=<case id>
