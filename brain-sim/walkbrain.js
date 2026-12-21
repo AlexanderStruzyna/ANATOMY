@@ -130,6 +130,34 @@
   // ---------------------------------------------------------------- the brain on an axial slice
   // p.les: infarct | ich | sah | edh | sdh | diffuse | tumor | hydro | atrophy | ms | venous | watershed | dai | cont | pres | hsv | men | pit | none
   // p.side 'L'|'R'|'B', p.terr mca|aca|pca|lac|deep|lobar, p.level 'pf' (posterior fossa: pons | cbl | med), p.shift 0..1, p.ivh, p.hyd, p.tx evac|dhc|burr|resect|evd
+  // pressure inside the skull for the open case: the same clot, side, herniation and numbers as the 3D model, on one clock.
+  // Below the tentorium the cut is sagittal, above it coronal. Falls back to the general drawing if the model has nothing to give.
+  let icpCv = null;
+  A.b_icp = (G, p) => {
+    const S = safe(() => SC, null), f = S && window.STAGE3D && window.HERN2D && window.HERN2D.scene ? safe(() => window.STAGE3D.track(S), null) : null;
+    if (!f) return A.b_scn(G, {id: 'icp-organ', at: p.at});
+    const c = G.ctx, r = f(G.lt), m = r.m, plane = f.infra ? 'sag' : 'cor', tr = c.getTransform(), k = Math.max(1, Math.min(2.4, tr.a || 1)), w = 640, h = 540, d = window.devicePixelRatio || 1;
+    const cv = icpCv || (icpCv = document.createElement('canvas')), fake = {getContext: () => cv.getContext('2d'), clientWidth: Math.round(w * k / d), clientHeight: Math.round(h * k / d), get width() { return cv.width; }, set width(v) { cv.width = v; }, get height() { return cv.height; }, set height(v) { cv.height = v; }};
+    const Q = window.HERN2D.from(m, f.g, m), P0 = Object.assign({}, Q, {sub: 0, unc: 0, cen: 0, upw: 0, ton: 0, ext: 0, ede: 0, hyd: 0, duret: 0, mass: null}), real = G.real !== false;
+    c.fillStyle = real ? '#070b10' : '#0b1218'; c.fillRect(0, 0, 1000, 600);
+    safe(() => { cv.width = 1; window.HERN2D.scene(fake, Q, {plane, look: 'anat', lab: G.lab && G.fk < 1.3, type: 'live', key: new Set(['ar_x']), arrows: G.lt > 2, out: {}, title: '', ghost: P0}); c.drawImage(cv, 6, 52, w, h); });
+    if (real) { const g = c.createRadialGradient(326, 320, 150, 326, 320, 430); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(2,5,8,.55)'); c.fillStyle = g; c.fillRect(0, 48, 652, 552); }
+    // pressure against added volume: flat while CSF and venous blood can leave, then steep
+    const icp = m.icp || 10, cu = u => 10 + 6 * u + 66 * Math.pow(u, 5); let u = 0; while (u < 1 && cu(u) < icp) u += .01;
+    const x0 = 682, y0 = 292, X = t => x0 + t * 280, Y = v => y0 - (v - 5) / 75 * 190;
+    c.lineWidth = 2; c.strokeStyle = '#4a6170'; c.beginPath(); c.moveTo(x0, 96); c.lineTo(x0, y0); c.lineTo(965, y0); c.stroke(); c.setLineDash([6, 6]); c.strokeStyle = '#8a5a3a'; c.beginPath(); c.moveTo(x0, Y(22)); c.lineTo(965, Y(22)); c.stroke(); c.setLineDash([]);
+    c.lineWidth = 3; c.strokeStyle = '#5f7f92'; c.beginPath(); for (let i = 0; i <= 40; i++) c[i ? 'lineTo' : 'moveTo'](X(i / 40), Y(cu(i / 40))); c.stroke(); c.lineWidth = 5; c.strokeStyle = icp > 22 ? '#ff7a5a' : '#7fd6e8'; c.beginPath(); for (let i = 0; i <= 40; i++) c[i ? 'lineTo' : 'moveTo'](X(u * i / 40), Y(cu(u * i / 40))); c.stroke();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(X(u), Y(cu(u)), 7 + 1.5 * Math.sin(G.t * 7), 0, 7); c.fill();
+    G.text(x0 + 6, 80, 'Pressure', {fs: 14, al: 'left', col: '#b9c9d6'}); if (G.fk <= 1.2) G.text(965, y0 + 18, 'Volume added', {fs: 15, al: 'right', col: '#b9c9d6'}); G.text(x0 + 8, Y(22) - 14, 'Treat above 22', {fs: 13, al: 'left', col: '#ffc2a3'});
+    const v = safe(() => window.BVITALS.vitalsNow(), null) || {}, cush = Math.max(0, icp - 32), sb = Math.round((v.sbp || 150) + cush * 1.1), db = Math.round((v.dbp || 84) + cush * .3), map = Math.round((sb + 2 * db) / 3), hr = Math.round(Math.max(42, (v.hr || 80) - cush * 1.1)), cpp = Math.round(map - icp), pu = r.pup;
+    const word = s => String(s || '').replace(/ \(.*/, ''); const L = [['Time', r.time], ['ICP', Math.round(icp) + ' mmHg', icp > 22 ? '#ff8a7a' : '#8fe3b0'], ['CPP (MAP - ICP)', cpp + ' mmHg', cpp < 60 ? '#ff8a7a' : '#8fe3b0'], ['BP and pulse', sb + '/' + db + ', ' + hr, cush > 6 ? '#ffb040' : null]];
+    if (pu) L.push(['Pupils', pu[0] === pu[1] ? pu[0] + ' mm, ' + word(pu[2]) : 'L ' + pu[0] + ' mm, R ' + pu[1] + ' mm', Math.max(pu[0], pu[1]) > 5.5 || /pin|fixed/.test(pu[2]) ? '#ff8a7a' : null]);
+    if (G.fk > 1.2) [L[1], L[2], L[4] || L[3]].forEach((q, i) => { const y = 328 + i * 76; G.text(x0, y, q[0].replace(' (MAP - ICP)', ''), {fs: 14, al: 'left', col: '#9fb0c0'}); G.text(x0, y + 34, String(q[1]), {fs: 17, w: 700, al: 'left', col: q[2] || '#e6eef5'}); });
+    else L.forEach((q, i) => { const y = 340 + i * 38; G.text(x0, y, q[0], {fs: 15, al: 'left', col: '#9fb0c0'}); G.text(965, y, String(q[1]), {fs: String(q[1]).length > 20 ? 14 : 18, w: 700, al: 'right', col: q[2] || '#e6eef5'}); });
+    const say = m.tonsil > .3 ? 'Tonsils in the foramen magnum: breathing can stop' : cush > 6 ? 'Cushing response: BP up, pulse down' : m.upward > .2 ? 'Cerebellum pushed up through the tentorial notch' : m.uncal > .25 ? 'The uncus presses the third nerve and midbrain' : m.shift > .3 ? 'The midline is pushed across' : icp > 22 ? 'The reserve is used up' : 'CSF and venous blood make room';
+    if (G.fk <= 1.2) G.text(965, 552, say, {fs: say.length > 34 ? 13 : 15, w: 700, col: '#ffd08a', al: 'right'});
+    G.title(f.infra ? 'Side view: a mass beside the brainstem' : 'Front view: patient\'s left is on your right');
+  };
   A.b_slice = (G, p) => {
     const c = G.ctx, cx = 500, cy = 308, les = p.les || 'none', sx = p.side === 'L' ? 1 : p.side === 'R' ? -1 : 0, g = G.k(.6, 4), txk = p.tx ? G.k(1.5, 5) : 0;
     G.bg('#0c0e12', '#040506');
@@ -960,13 +988,13 @@
     const vit = V.sbp ? 'BP ' + V.sbp + '/' + V.dbp + ', pulse ' + V.hr + ', breathing ' + V.rr + ', oxygen ' + V.sp + '%, temperature ' + V.tc + ' °C, glucose ' + V.glu + ' mg/dL' : '';
     steps.push({t: 'The patient', lv: 'Bedside', anim: 'patient', p: {posture: 'semi', hr: V.hr || 88, rr: typeof V.rr === 'number' ? V.rr : 10, spo2: V.sp || 97, bp: V.sbp ? V.sbp + '/' + V.dbp : null, temp: V.tc, o2: V.tube ? 'ett' : null, distress: (V.hr || 0) > 120 ? 1 : 0, signs: [who ? who.replace(/^./, c => c.toUpperCase()) + (r[2] ? ', ' + r[2] : '') : T, ...(finds.length ? finds : (o.exam && o.exam.p.signs) || []).slice(0, 3)]},
       d: '<b>' + T + '.</b> ' + (r && r[11] ? r[11] : ai.summary || ''), li: [r && r[3] ? 'History: ' + r[3] : null, vit ? 'On arrival: ' + vit : null].filter(Boolean)});
-    const B = {best: 1}, tv = 'The 3D brain moves to the best view of this.';
-    steps.push(Object.assign({lv: 'Cause', sync: B, three: tv}, o.cause));
-    if (o.cell) steps.push(Object.assign({lv: 'Cell'}, o.cell));
-    if (o.organ) steps.push({t: o.organ.t, lv: 'Brain', anim: 'b_slice', p: o.organ.p, d: o.organ.d + ' <i>The slice is seen from the feet, like a CT: the patient\'s left is on your right.</i>', sync: B, three: tv});
-    if (o.icpAt != null) steps.push({t: 'Pressure inside the skull', lv: 'Pressure', anim: 'b_scn', p: {id: 'icp-organ', at: o.icpAt}, d: 'The skull is a closed box holding brain, blood and CSF. A new mass is tolerated at first because CSF and venous blood are squeezed out. When that reserve is used up, a small extra volume gives a <b>large jump in pressure</b>. Perfusion pressure (MAP minus ICP) falls, and brain is pushed through the gaps in the dura: herniation.', li: ['Normal ICP 5 to 15 mmHg; treat above 22', 'Perfusion pressure goal 60 to 70 mmHg']});
+    const B = {best: 1}, tv = 'The 3D brain plays this step along with the picture.';
+    steps.push(Object.assign({lv: 'Cause', sync: B, three: tv}, o.cause, {role: 'cause'}));
+    if (o.cell) steps.push(Object.assign({lv: 'Cell'}, o.cell, {role: 'cell'}));
+    if (o.organ) steps.push({t: o.organ.t, lv: 'Brain', role: 'organ', anim: 'b_slice', p: o.organ.p, d: o.organ.d + ' <i>The slice is seen from the feet, like a CT: the patient\'s left is on your right.</i>', sync: B, three: tv});
+    if (o.icpAt != null) steps.push({t: 'Pressure inside the skull', lv: 'Pressure', role: 'press', anim: 'b_icp', p: {at: o.icpAt}, d: 'The skull is a closed box holding brain, blood and CSF. A new mass is tolerated at first because CSF and venous blood are squeezed out. When that reserve is used up, a small extra volume gives a <b>large jump in pressure</b>. Perfusion pressure (MAP minus ICP) falls, and brain is pushed through the gaps in the dura: herniation.', li: ['Normal ICP 5 to 15 mmHg; treat above 22', 'Perfusion pressure goal 60 to 70 mmHg']});
     if (o.exam) { const ep = Object.assign({gcs, nihss: nih}, o.exam.p); if (finds.length >= 3) ep.signs = finds;
-      steps.push({t: o.exam.t || 'What you find', lv: 'Bedside', anim: 'b_exam', p: ep, d: o.exam.d, li: gcs != null ? ['Right now in this case: GCS ' + gcs + (nih != null ? ', NIHSS ' + nih : '')] : null}); }
+      steps.push({t: o.exam.t || 'What you find', lv: 'Bedside', role: 'exam', anim: 'b_exam', p: ep, d: o.exam.d, li: gcs != null ? ['Right now in this case: GCS ' + gcs + (nih != null ? ', NIHSS ' + nih : '')] : null}); }
     // treatments, in the order of the Clinical tab
     let keys = btns.map(b => [b.dataset.i, b.textContent.trim()]).filter(([k]) => !SKIP.has(k) && TX[k]);
     if (S.kind === 'ich' || S.kind === 'venous') keys = keys.filter(([k]) => k !== 'tpa');
@@ -981,7 +1009,8 @@
     return cache.v;
   }
   // the 3D brain follows the steps that are about the lesion itself
-  function sync(steps, i) { const s = steps[i]; if (s && s.sync && s.sync.best && window.__bestview && window.__bestview.focus) safe(() => window.__bestview.focus(), null); }
+  function sync(steps, i) { if (window.STAGE3D && window.STAGE3D.sync(steps, i)) return;
+    const s = steps[i]; if (s && s.sync && s.sync.best && window.__bestview && window.__bestview.focus) safe(() => window.__bestview.focus(), null); }
   // "Do it in the case" gives the treatment in the running case, exactly like its button in the Clinical tab
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.wbdo'); if (!b) return; const k = b.dataset.i;
     const done = safe(() => SC.events.some(x => x.type === k), false); if (!done) safe(() => intervene(k), null);
@@ -990,6 +1019,6 @@
   document.head.appendChild(css);
   // hide the button when no case is open; close the player when the case changes
   setInterval(() => { const S = safe(() => SC, null), id = S && S.pid; document.querySelectorAll('#p-clin>.cwbtn').forEach(b => { b.style.display = id ? '' : 'none'; }); if (window.CaseWalk) window.CaseWalk.caseChanged(id || ''); }, 900);
-  const reg = () => window.CaseWalk ? (window.CaseWalk.register({sim: 'brain-sim', host: '#ntbar', current: () => safe(() => SC && SC.pid, null), build, anims: A, sync, reset: () => {}, closed: () => {}}), true) : false;
+  const reg = () => window.CaseWalk ? (window.CaseWalk.register({sim: 'brain-sim', host: '#ntbar', current: () => safe(() => SC && SC.pid, null), build, anims: A, sync, unfollow: () => { if (window.STAGE3D) window.STAGE3D.stop(); }, reset: () => {}, closed: () => { if (window.STAGE3D) window.STAGE3D.stop(); }}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();
