@@ -9,7 +9,7 @@
 const NT=window.NT;if(!NT)return;
 const E=NT.E,cl=NT.cl,smo=NT.smo,safe=NT.safe;
 const TIMES=[[1,'1 h'],[3,'3 h'],[6,'6 h'],[24,'24 h'],[72,'3 days'],[168,'7 days'],[336,'14 days'],[2160,'3 months']];
-const MODS={isch:['CT','CTA','CTP','DWI','ADC','FLAIR','SWI'],ich:['CT','CTA','T1','T2','FLAIR','SWI'],sah:['CT','CTA','CTP','FLAIR','SWI'],sdh:['CT','T1','T2','FLAIR','SWI'],edh:['CT','T1','T2','SWI'],norm:['CT','T1','T2','FLAIR'],ws:['CT','CTP','DWI','ADC','FLAIR']};
+const MODS={tum:['CT','T1','T2','FLAIR','SWI'],isch:['CT','CTA','CTP','DWI','ADC','FLAIR','SWI'],ich:['CT','CTA','T1','T2','FLAIR','SWI'],sah:['CT','CTA','CTP','FLAIR','SWI'],sdh:['CT','T1','T2','FLAIR','SWI'],edh:['CT','T1','T2','SWI'],norm:['CT','T1','T2','FLAIR'],ws:['CT','CTP','DWI','ADC','FLAIR']};
 const MODN={CT:'Non-contrast CT',CTA:'CT angiogram',CTP:'CT perfusion (Tmax)',DWI:'MRI DWI',ADC:'MRI ADC map',FLAIR:'MRI FLAIR',T1:'MRI T1',T2:'MRI T2',SWI:'MRI SWI'};
 const EX=[['case','This case'],['L_MCA','Left MCA stroke'],['R_MCA','Right MCA stroke'],['L_MCAsup','Left MCA superior division'],['R_ACA','Right ACA stroke'],['L_PCA','Left PCA stroke'],['L_lac','Left lacunar stroke'],['M_pons','Basilar: pons'],['R_cbl','Right cerebellar stroke'],['ws','Watershed (low flow)'],['ich_L_put','Left putaminal hemorrhage'],['ich_R_thal','Right thalamic hemorrhage'],['ich_L_lobar','Left lobar hemorrhage'],['ich_R_cbl','Right cerebellar hemorrhage'],['sah','Subarachnoid hemorrhage (ACom)'],['sdh_R','Right subdural hematoma'],['edh_R','Right epidural hematoma']];
 const ST={mode:'seq',t:2,mod:'DWI',ex:'case',reperf:false};
@@ -83,7 +83,7 @@ const S7=()=>typeof SC!=='undefined'&&SC&&SC.x7?SC:null;
 function sahAt(k,x,y,rh){return k==='pf'?rh<0.95&&(Math.abs(x)<0.34&&y<0.25):k==='pm'?Math.abs(x)<0.17&&y>-0.32&&y<-0.12:k==='ihf'?Math.abs(x)<0.09&&y<-0.42:k==='cvx'?x<-0.45&&y>-0.42&&y<-0.02&&rh>0.7:true}
 function shade(mod,L,x,y,h,rp){const sx=L.side==='L'?1:L.side==='R'?-1:0;
  /* mass effect: shift the middle structures away from a big lesion */
- let shift=0;if(L.ty==='isch'&&L.big&&!rp)shift=0.06*smo(12,72,h)*(1-smo(200,800,h));if(L.ty==='ich')shift=(L.site==='put'||L.site==='lobar'?0.045:0.025)*(1-smo(300,1500,h));if(L.ty==='sdh')shift=L.chronic?0.07:0.07*(1-smo(400,1800,h));if(L.ty==='edh')shift=0.06*(1-smo(200,1500,h));if(L.mm!=null)shift=L.mm/90*(1-smo(400,1800,h));/* 1 unit is about 9 cm */
+ let shift=0;if(L.ty==='isch'&&L.big&&!rp)shift=0.06*smo(12,72,h)*(1-smo(200,800,h));if(L.ty==='ich')shift=(L.site==='put'||L.site==='lobar'?0.045:0.025)*(1-smo(300,1500,h));if(L.ty==='sdh')shift=L.chronic?0.07:0.07*(1-smo(400,1800,h));if(L.ty==='edh')shift=0.06*(1-smo(200,1500,h));if(L.mm!=null)shift=L.mm/90*(L.ty==='tum'?1:1-smo(400,1800,h));/* 1 unit is about 9 cm */
  const rh0=rhOf(x,y);const xx=x+(sx||0)*shift*Math.max(0,1-rh0*1.05);
  const T=tissue(xx,y,L,L.ty,h);const cls=T[0],rh=T[1],deep=!!T[2];const B=BASE[mod];let v=B[cls]==null?0:B[cls];
  /* extra-axial blood over the convexity */
@@ -125,7 +125,11 @@ function shade(mod,L,x,y,h,rp){const sx=L.side==='L'?1:L.side==='R'?-1:0;
   if(L.ivh&&cls==='csf'&&rh<0.6&&h<500){v=mod==='CT'||mod==='CTA'?lerp(0.75,B.csf,smo(48,400,h)):mod==='FLAIR'?0.45:mod==='SWI'?0.1:v}}
  if(L.ty==='sah'&&cls==='csf'&&(L.sah?sahAt(L.sah,x,y,rh):rh>0.45)){const amt=tab([[1,1],[6,1],[24,0.9],[72,0.6],[168,0.35],[336,0.1],[2160,0]],h);if(mod==='CT'||mod==='CTA')v=lerp(v,0.7,amt);if(mod==='FLAIR')v=lerp(v,0.6,Math.min(1,amt*1.4+(h<500?0.3:0)));if(mod==='SWI'&&h>24)v=0.08}
  if(L.ty==='sah'&&mod==='CTP'&&cls!=='bg'){const sp=smo(60,120,h)*(1-smo(260,400,h));const ac=x<0.25&&y<-0.2&&cls!=='csf';return{c:sp>0.3&&ac?[230,200,40]:cls==='csf'?[10,10,30]:cls==='bone'||cls==='scalp'?[0,0,0]:[30,60,140]}}
- if(L.ty==='sah'&&!L.sah&&mod==='CT'&&h>=168&&h<1500&&x<0.25&&x>-0.25&&y<-0.3&&rh>0.4&&cls!=='csf')v-=0.12;/* delayed infarct from vasospasm in the ACA territory */
+ if(L.ty==='sah'&&!L.sah&&mod==='CT'&&h>=168&&h<1500&&x<0.25&&x>-0.25&&y<-0.3&&rh>0.4&&cls!=='csf'&&(!S7()||S7().site==='ACom'))v-=0.12*(1-smo(0.13,0.25,Math.abs(x)))*smo(0.3,0.44,-y);/* delayed infarct from vasospasm in the ACA territory */
+ /* a tumor: enhancing ring, dead center, wide fingers of edema */
+ if(L.ty==='tum'&&cls!=='bone'&&cls!=='scalp'&&cls!=='bg'){const d=Math.sqrt(ell(x,y,sx*0.36,-0.42,0.17,0.19))+(fbm(x*7+3,y*7)-0.5)*0.35;
+  if(d<0.72)v={CT:0.3,T1:0.2,T2:0.85,FLAIR:0.55,SWI:0.35}[mod]||v;else if(d<1)v={CT:0.56,T1:0.95,T2:0.5,FLAIR:0.62,SWI:0.3}[mod]||v;
+  else if(cls!=='csf'&&d<2.1+(fbm(x*10,y*10+5)-0.5)*1.4){const e=1-smo(1.7,2.5,d)*0.5;v+={CT:-0.1,T1:-0.1,T2:0.3,FLAIR:0.38,SWI:0}[mod]*e||0}}
  return v}
 function blood(mod,h,cls,d,x,y){d=d==null?0.5:d;const rim=d>0.75;
  switch(mod){case'CT':case'CTA':{if(h<6&&fbm((x||0)*14,(y||0)*14)>0.56)return 0.6;/* swirl sign: active bleeding mixes liquid and clot */const fade=rim?smo(150,500,h):smo(300,1000,h);return h>1500?0.16:lerp(0.78,0.44,fade)}
@@ -141,6 +145,7 @@ function render(cv,mod,L,h,rp){const dpr=Math.min(2,devicePixelRatio||1);const W
  ctx.fillStyle='#ffd166';ctx.font='bold '+(11*dpr)+'px system-ui';ctx.fillText('R',4*dpr,14*dpr);ctx.fillText('L',W-12*dpr,14*dpr)}
 /* ---------- captions ---------- */
 function cap(mod,L,h){const t=h;const isch=L.ty==='isch';
+ if(L.ty==='tum')return{CT:'Low density from edema with a faint ring inside. The midline is pushed away.',T1:'With contrast: a thick, irregular bright ring around a dark dead center.',T2:'Bright edema spreads along the white matter like fingers.',FLAIR:'Shows the full extent of the edema. This is the part dexamethasone shrinks, and most of the shift comes from it.',SWI:'Dark dots mark small old bleeds inside the tumor.'}[mod]||'';
  if(L.ty==='norm')return mod==='CT'?(L.mm<0?'The midline is pushed away from the side with the missing bone, and there is no mass anywhere.':'This level looks normal. The clot lies flat under the top of the skull, above this slice: ask for coronal views.'):'No lesion at this level.';
  if(mod==='CT'&&L.falx)return'Bright stripe beside the falx, wider on one side. The normal falx is thin and even.';if(mod==='CT'&&L.tent)return'Hazy brightness with a sharp inner edge: blood lying on the sloping tentorium. A coronal view shows it cleanly.';
  if(mod==='CT'&&L.aoc)return'Dark old fluid in front, bright fresh blood settled at the back: acute on chronic.';if(mod==='CT'&&L.ty==='sdh'&&L.side==='B')return'Old blood on both sides. The midline is central, but the ventricles and grooves are squeezed.';

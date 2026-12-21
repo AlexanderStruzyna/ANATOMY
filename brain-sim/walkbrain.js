@@ -89,9 +89,9 @@
       cells(G, {y: 430, r: R, xa: 50, xb: 950, sp: .08, n: 26, size: 7});
       const burst = G.k(1, 1.6); if (burst < 1) blob(G, 500, 400, 16 + 5 * G.pulse(1.2), 16 + 5 * G.pulse(1.2), '#a02028', 3);
       const rx = (40 + 250 * k2 * big) * burst, ry = (30 + 150 * k2 * big) * burst; if (burst > 0) { blob(G, 500, 400 - ry * .8, rx, ry, '#6a0d16', 5, .95); G.swarm(Math.round(50 * burst), 2, 500 - rx * .7, 400 - ry * 1.5, rx * 1.4, ry * 1.3, (px, py, i) => G.rbc(px, py, 8, i, '#b8202a', .9), 3); G.flow(10, 4, u => [500 + Math.sin(u * 9) * 8, 400 - u * 60], .5, (px, py, i) => G.rbc(px, py, 6, i)); }
-      lbl(G, 500, 404, m === 'caa' ? 'Amyloid makes small cortical arteries brittle' : 'Tiny deep artery weakened by years of high pressure', 240, 530);
-      lbl(G, 500, 400 - ry, m === 'anticoag' ? 'With a blood thinner no clot seals the hole: the bleed keeps growing' : 'It bursts: blood under arterial pressure splits the tissue', 620, 70, burst);
-      title(G, m === 'caa' ? 'Lobar bleed from amyloid angiopathy' : m === 'anticoag' ? 'A bleed that cannot seal itself' : 'A small deep artery bursts');
+      lbl(G, 500, 404, p.src ? p.src : m === 'caa' ? 'Amyloid makes small cortical arteries brittle' : 'Tiny deep artery weakened by years of high pressure', 240, 530);
+      lbl(G, 500, 400 - ry, p.out ? p.out : m === 'anticoag' ? 'With a blood thinner no clot seals the hole: the bleed keeps growing' : 'It bursts: blood under arterial pressure splits the tissue', 620, 70, burst);
+      title(G, p.ttl ? p.ttl : m === 'caa' ? 'Lobar bleed from amyloid angiopathy' : m === 'anticoag' ? 'A bleed that cannot seal itself' : 'A small deep artery bursts');
     } else if (m === 'aneurysm') {
       const R = () => 54, dx = 520, dy = y - 54 - 74, tx = p.tx, f = tx ? G.k(1, 4.5) : 0, rupt = p.rupt && !tx;
       if (rupt) { const sp = G.k(1.2, 5); G.swarm(Math.round(120 * sp), 3, 60, 40, 880, 150, (px, py, i) => G.rbc(px, py, 7, i, '#b8202a', .8), 3); G.glow(dx, dy - 60, 260 * sp, '#d0202a', .35); }
@@ -163,6 +163,9 @@
     G.bg('#0c0e12', '#040506');
     const grow = g * (1 - txk * (p.tx === 'evd' ? .25 : .85)), sh = (p.shift || 0) * 46 * grow * (p.tx === 'dhc' ? .5 : 1), dx = -sx * sh, pf = p.level === 'pf';
     const hyd = clamp((p.hyd || 0) * g * (1 - txk * (p.tx === 'evd' ? .9 : .5))), swell = les === 'diffuse' ? grow : 0, atr = les === 'atrophy' ? g : 0;
+    // skull flap missing: the scalp runs across the hole and sinks inward, and nothing is drawn outside it
+    const gA = sx && p.gap ? [cx + sx * 252 * Math.cos(.8), cy - 286 * Math.sin(.8), cx + sx * 252 * Math.cos(.6), cy + 286 * Math.sin(.6)] : null, gC = cx + sx * (300 - 190 * grow), gap = () => { c.moveTo(gA[0], gA[1]); c.quadraticCurveTo(gC, cy - 25, gA[2], gA[3]); };
+    if (gA) { c.save(); c.beginPath(); c.rect(0, 0, 1000, 600); gap(); c.lineTo(cx + sx * 480, gA[3]); c.lineTo(cx + sx * 480, gA[1]); c.closePath(); c.clip('evenodd'); }
     // scalp, skull
     c.save(); c.fillStyle = '#6a5348'; c.beginPath(); c.ellipse(cx, cy, 252, 286, 0, 0, TAU); c.fill(); c.fillStyle = '#f2ecd8'; c.beginPath(); c.ellipse(cx, cy, 240, 274, 0, 0, TAU); c.fill();
     if (p.tx === 'dhc' && sx) { c.fillStyle = '#6a5348'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 300, sx > 0 ? -1.05 : Math.PI - .55, sx > 0 ? .55 : Math.PI + 1.05); c.closePath(); c.fill(); }
@@ -232,13 +235,13 @@
     if (les === 'men') { c.save(); c.strokeStyle = G.rgba('#ffe27a', .85 * g); c.lineWidth = 7; c.beginPath(); c.ellipse(cx, cy, 216, 250, 0, 0, TAU); c.stroke(); c.restore(); }
     if (p.tx === 'burr' && sx) { for (const yy of [-110, 60]) { c.fillStyle = '#0c0e12'; c.fillRect(cx + sx * 224 - 6, cy + yy, 30, 18); } c.strokeStyle = '#f0ece0'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + sx * 232, cy - 100); c.quadraticCurveTo(cx + sx * 205, cy - 20, cx + sx * 232, cy + 68); c.lineTo(cx + sx * 300, cy + 120); c.stroke(); }
     if (p.tx === 'evd') { c.strokeStyle = '#f4f1ea'; c.lineWidth = 5; c.beginPath(); c.moveTo(cx - 170, cy - 250); c.lineTo(cx - 30 + dx, cy - 70); c.stroke(); G.flow(6, 3, u => [cx - 30 + dx - 140 * u, cy - 70 - 180 * u], .3, (px, py) => G.dot(px, py, 4, '#bfe0ff')); }
-    if (p.gap && sx) { c.fillStyle = '#6a5348'; c.beginPath(); c.ellipse(cx + sx * 262, cy - 10, 30 + 52 * grow, 176, 0, 0, TAU); c.fill(); c.fillStyle = '#040506'; c.beginPath(); c.ellipse(cx + sx * 285, cy - 10, 26 + 52 * grow, 178, 0, 0, TAU); c.fill(); }   // scalp sunk into the bone gap
+    if (gA) { c.restore(); c.strokeStyle = '#6a5348'; c.lineWidth = 13; c.lineCap = 'round'; c.beginPath(); gap(); c.stroke(); }
     // arrows and labels
     if (sh > 8 && !pf) { G.arrow(cx + sx * 40, cy - 30, cx + sx * 40 - sx * (20 + sh), cy - 30, '#ffe066', 4); lbl(G, cx + dx, cy - 150, 'Midline pushed ' + Math.round(sh / 4.6) + ' mm', cx - sx * 190, 60, clamp(sh / 20)); }
     G.text(300, 575, 'R', {fs: 18, col: '#8fa0b0'}); G.text(700, 575, 'L', {fs: 18, col: '#8fa0b0'});
     if (p.cap) lbl(G, p.capAt ? cx + p.capAt[0] : (pf ? cx + (sx || 1) * 60 : lx), p.capAt ? cy + p.capAt[1] : (pf ? cy + 60 : ly), p.cap, sx > 0 || (!sx && true) ? 160 : 840, 110, G.k(.8, 1.8));
     if (p.cap2) lbl(G, cx + dx, cy + 20, p.cap2, sx > 0 ? 170 : 830, 500, G.k(2.2, 3.2));
-    title(G, p.title || (pf ? 'Slice through the pons and cerebellum' : 'Axial slice, seen from the feet like a CT'));
+    title(G, p.title || (pf ? 'Slice through the brainstem and cerebellum' : 'Axial slice, seen from the feet like a CT'));
   };
 
   // ---------------------------------------------------------------- cell level
