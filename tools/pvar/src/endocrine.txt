@@ -1,0 +1,93 @@
+# Endocrine simulator variants
+
+## endocrine dka
+### 🧒 | 9-year-old, 30 kg
+> Same new type 1 diabetes with DKA in a 9-year-old weighing 30 kg.
+- dose | Bolus 10 to 20 mL/kg only if shocked, then replace the deficit over 24 to 48 hours. Insulin 0.05 to 0.1 units/kg/h; no bolus.
+- watch | Check neuro status hourly: headache, slowing heart rate, rising BP or confusion suggest cerebral edema. Treat with mannitol 0.5 to 1 g/kg or 3% saline.
+- avoid | Avoid bicarbonate (linked to cerebral edema).
+* Children have higher cerebral edema risk; correct slowly.
+
+### 🤰 | Pregnant, 30 weeks
+> Same DKA at 30 weeks.
+- watch | DKA can occur with glucose under 250 mg/dL in pregnancy.
+- tx | Same fluids, insulin and potassium; continuous fetal monitoring; left lateral position.
+- avoid | Do not deliver an acidotic mother for fetal distress; fetal heart rate usually recovers as the mother improves.
+* Treat the mother; the fetus recovers with her.
+
+### 💔 | Heart failure with ejection fraction 25%
+> Same DKA in a patient with severe heart failure.
+- tx | Smaller fluid boluses (250 to 500 mL) with frequent reassessment; consider earlier ICU.
+- watch | Pulmonary edema; potassium and fluid shifts can cause arrhythmia.
+* The fluid plan changes; insulin and potassium rules do not.
+
+## endocrine hhs
+### 👵 | 88 years old with dementia
+> Same HHS in an 88-year-old nursing home resident with dementia.
+- test | Look for infection, stroke and MI as triggers.
+- target | Lower glucose by no more than 90 mg/dL per hour and sodium by no more than 10 mEq/L in 24 hours.
+- watch | High clot risk: give prophylactic heparin.
+* Slow correction protects the brain.
+
+### 💔 | Heart failure
+> Same HHS in a patient with heart failure.
+- tx | Fluid in smaller boluses with close monitoring (echo, lung ultrasound).
+* Fluid is still the main treatment but must be measured.
+
+### 🫘 | Kidney disease, eGFR 20
+> Same HHS in a patient with eGFR 20.
+- watch | Insulin lasts longer; reduce rates once glucose falls; watch potassium.
+* The kidney clears insulin.
+
+## endocrine hypo
+### 💊 | On glipizide
+> Same severe hypoglycemia in a patient taking glipizide.
+- tx | Dextrose plus octreotide (blocks the drug's effect on insulin release); admit and observe at least 24 hours.
+* Sulfonylurea hypoglycemia recurs.
+
+### 🍺 | Alcohol use, malnourished
+> Same low glucose in a person with heavy alcohol use.
+- tx | Thiamine 100 to 500 mg IV with or before glucose.
+- avoid | Glucagon may not work (no glycogen stores).
+* Glucagon needs liver glycogen to work.
+
+### 🫘 | Kidney failure
+> Same hypoglycemia in a patient with kidney failure on insulin.
+- watch | Insulin and some oral drugs last longer; watch for recurrence.
+* The kidney clears about a third of insulin.
+
+## endocrine acrisis
+### 🤰 | Pregnant, 28 weeks
+> Same adrenal crisis in pregnancy.
+- tx | Hydrocortisone 100 mg IV immediately, then 200 mg/day; same as outside pregnancy.
+- watch | In labor, extra steroid cover (stress dose).
+* Steroids are safe in pregnancy and life-saving.
+
+### 🧒 | 6-year-old with congenital adrenal hyperplasia
+> Same crisis in a child.
+- dose | Hydrocortisone 50 to 100 mg/m2 IV (about 50 mg for a 6-year-old).
+* Children dose by body surface area.
+
+### 💊 | Stopped long-term prednisone suddenly
+> Same shock and low sodium in a patient who stopped prednisone 20 mg after a year.
+- ddx | Secondary (tertiary) adrenal insufficiency: potassium is usually normal because aldosterone still works.
+- tx | Same hydrocortisone; taper slowly later.
+* Potassium tells you whether the adrenal glands themselves are failing.
+
+## endocrine storm
+### 🤰 | Pregnant, first trimester
+> Same thyroid storm at 10 weeks.
+- tx | Propylthiouracil is preferred in the first trimester (methimazole can cause birth defects).
+- tx | Beta-blockers, iodine (after thionamide), steroids still used.
+* PTU first trimester, methimazole later.
+
+### 🫁 | Asthma
+> Same storm in a patient with asthma.
+- avoid | Avoid non-selective propranolol; use a cardioselective beta-blocker (esmolol or metoprolol) carefully, or diltiazem if beta-blockers cannot be used.
+* Match the drug to the patient's other conditions.
+
+### 💔 | Heart failure
+> Same storm with pulmonary edema.
+- tx | Esmolol infusion allows careful titration; diuretics.
+- watch | Beta-blockers can tip into shock if the heart is already failing.
+* High-output failure can become low-output failure quickly.

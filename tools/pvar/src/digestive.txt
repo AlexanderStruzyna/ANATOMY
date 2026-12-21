@@ -1,0 +1,91 @@
+# Digestive simulator variants
+
+## digestive pud
+### 💊 | Coronary stent 1 month ago, on aspirin and ticagrelor
+> Same bleeding duodenal ulcer in a patient who had a coronary stent placed 1 month ago.
+- tx | IV proton pump inhibitor and endoscopy within 24 hours to treat the bleeding vessel.
+- avoid | Do not stop aspirin unless the bleed is life-threatening; restart any paused antiplatelet within about 3 to 5 days, after talking with cardiology.
+- watch | Stent thrombosis is the main danger of stopping both antiplatelets.
+* The stent and the ulcer compete; cardiology and GI decide together.
+
+### 👵 | 85 years old with ischemic heart disease
+> Same bleed in an 85-year-old with angina.
+- target | Transfuse at hemoglobin under 8 g/dL (not 7) in active heart disease.
+- watch | Anemia can trigger a type 2 MI; check troponin and ECG.
+* Restrictive transfusion is safe for most, but the heart needs a little more.
+
+### 🍷 | Cirrhosis
+> Same upper GI bleed in a patient with cirrhosis.
+- ddx | Varices must be ruled out at endoscopy.
+- tx | Start octreotide and ceftriaxone until varices are excluded.
+* In cirrhosis, every upper GI bleed is variceal until proven otherwise.
+
+## digestive var
+### ⚠️ | Child-Pugh C, score 12
+> Same variceal bleed in a patient with severe cirrhosis (Child-Pugh C 12).
+- tx | Early (pre-emptive) TIPS within 72 hours after band ligation improves survival in Child-Pugh C 10 to 13.
+* Early TIPS for the highest risk patients.
+
+### 💊 | Already on a beta-blocker
+> Same variceal bleed in a patient on carvedilol.
+- tx | Hold the beta-blocker while bleeding and hypotensive; restart once stable.
+* Beta-blockers blunt the compensatory heart rate.
+
+### 🫘 | Kidney injury
+> Same bleed with creatinine rising.
+- watch | Hepatorenal syndrome risk; avoid nephrotoxins.
+- tx | Albumin and vasoconstrictors if HRS develops.
+* Bleeding can trigger HRS.
+
+## digestive panc
+### 🤰 | Pregnant, 30 weeks
+> Same pancreatitis at 30 weeks.
+- ddx | Gallstones and high triglycerides are the main causes in pregnancy.
+- tx | Same fluid and pain plan; ERCP possible with shielding if needed.
+* Pregnancy raises gallstone and triglyceride risk.
+
+### 👵 | 82 years old
+> Same pancreatitis in an 82-year-old.
+- ddx | Think of gallstones, drugs and pancreatic cancer.
+- watch | Fluid overload risk in older heart.
+* Look for a cause beyond alcohol.
+
+### 🫀 | Heart failure
+> Same pancreatitis in a patient with heart failure.
+- tx | Moderate (goal-directed) fluids rather than aggressive; frequent reassessment.
+* WATERFALL trial: aggressive fluids caused more overload without benefit.
+
+## digestive appy
+### 🧒 | 4-year-old
+> Same appendicitis in a 4-year-old.
+- watch | Higher perforation rate (late diagnosis); ultrasound is the first imaging test.
+* Young children cannot localize pain well.
+
+### 👵 | 80 years old
+> Same appendicitis in an 80-year-old.
+- watch | Often no fever or high white count; CT is needed; higher perforation risk.
+- ddx | Think of cecal cancer, diverticulitis and mesenteric ischemia.
+* Older adults present late and atypically.
+
+### 🤰 | Pregnant, 28 weeks
+> Same appendicitis at 28 weeks.
+- test | Ultrasound first, then MRI without contrast.
+- watch | Pain may be higher in the abdomen as the uterus displaces the appendix.
+* Delay in pregnancy increases fetal loss.
+
+## digestive cholang
+### 👵 | 90 years old
+> Same cholangitis in a 90-year-old.
+- watch | May present only with confusion or falls.
+- tx | Early ERCP for drainage.
+* Charcot's triad is often incomplete in older adults.
+
+### 🤰 | Pregnant
+> Same cholangitis in pregnancy.
+- tx | ERCP is safe with shielding; antibiotics like ceftriaxone or piperacillin-tazobactam.
+* Treat the infection quickly.
+
+### 💊 | On apixaban
+> Same cholangitis in a patient on apixaban.
+- tx | Hold apixaban; sphincterotomy may need to be delayed or a stent placed.
+* Anticoagulation changes how ERCP is done.

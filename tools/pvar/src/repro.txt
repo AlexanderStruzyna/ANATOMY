@@ -1,0 +1,86 @@
+# Reproductive simulator variants
+
+## reproductive pph
+### 🫁 | Asthma
+> Same postpartum hemorrhage from atony in a patient with asthma.
+- avoid | Avoid carboprost (15-methyl PGF2-alpha): it causes bronchospasm.
+- tx | Oxytocin, methylergonovine (if BP normal), misoprostol, tranexamic acid.
+* Each uterotonic has its own contraindication.
+
+### 🩺 | Pre-eclampsia, BP 165/105
+> Same hemorrhage in a patient with pre-eclampsia.
+- avoid | Avoid methylergonovine: it can cause dangerous high BP and stroke.
+- tx | Oxytocin, carboprost (if no asthma), misoprostol, tranexamic acid.
+* Methylergonovine raises BP.
+
+### 🙏 | Declines blood products
+> Same hemorrhage in a patient who declines blood transfusion.
+- tx | Early escalation: tranexamic acid, cell salvage (if accepted), uterotonics, balloon tamponade, early surgery or embolization.
+- tx | Discuss which products are acceptable before delivery.
+* Planning ahead saves lives.
+
+## reproductive preeclampsia
+### 🫘 | Kidney injury, creatinine 2.1 mg/dL
+> Same severe pre-eclampsia with kidney injury.
+- dose | Reduce magnesium maintenance (or omit it) and check magnesium levels and reflexes often.
+* Magnesium is cleared by the kidney.
+
+### 🫁 | Asthma
+> Same pre-eclampsia in a patient with asthma.
+- avoid | Avoid labetalol; use nifedipine or hydralazine.
+* Beta-blockers can trigger bronchospasm.
+
+### 💪 | Myasthenia gravis
+> Same pre-eclampsia in a patient with myasthenia gravis.
+- avoid | Avoid magnesium; use levetiracetam for seizure prevention.
+* Magnesium can trigger a myasthenic crisis.
+
+## reproductive ectopic
+### 🅾️ | Rh negative
+> Same ectopic in a patient who is Rh negative.
+- tx | Give anti-D immune globulin.
+* Prevent sensitization.
+
+### 💊 | Stable, wants medical treatment
+> Same ectopic but hemodynamically stable and unruptured.
+- tx | Methotrexate if hCG under about 5,000, no fetal heart activity, and able to follow up.
+- avoid | Methotrexate is contraindicated with breastfeeding, kidney or liver disease, or rupture.
+* Not all ectopics need surgery.
+
+### 🩸 | Hemodynamically unstable
+> Same ectopic with shock.
+- tx | Emergency surgery; massive transfusion protocol.
+* Ruptured ectopic is a surgical emergency.
+
+## reproductive ptl
+### 📅 | 30 weeks
+> Same preterm labor at 30 weeks.
+- tx | Magnesium for fetal neuroprotection (under 32 weeks); corticosteroids; tocolysis for 48 hours.
+* Magnesium protects the fetal brain.
+
+### 🦠 | GBS status unknown
+> Same preterm labor with unknown group B strep status.
+- tx | Give GBS prophylaxis (penicillin) until cultures are back.
+* Preterm babies are at high risk of GBS infection.
+
+### 🫀 | Heart disease
+> Same preterm labor in a patient with heart disease.
+- avoid | Avoid beta-agonist tocolytics (terbutaline); nifedipine with caution.
+* Tocolytics affect the heart.
+
+## reproductive eclampsia
+### 🫘 | Kidney failure
+> Same eclampsia in a patient with kidney failure.
+- dose | Loading dose is the same; maintenance reduced or held; check magnesium levels.
+* Kidney clears magnesium.
+
+### 💪 | Myasthenia gravis
+> Same eclampsia in a patient with myasthenia.
+- avoid | Magnesium is relatively contraindicated; use benzodiazepines and levetiracetam.
+* Seizure control without magnesium.
+
+### 🏥 | Postpartum day 5
+> Same seizure 5 days after delivery.
+- ddx | Late postpartum eclampsia, cerebral venous thrombosis, PRES, RCVS.
+- tx | Magnesium and BP control; brain imaging.
+* Eclampsia can occur up to 6 weeks after delivery.

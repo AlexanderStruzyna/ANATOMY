@@ -1,0 +1,87 @@
+# Nerves simulator variants
+
+## nervous-system gbs
+### 🤰 | Pregnant, 26 weeks
+> Same rising weakness and falling vital capacity at 26 weeks.
+- tx | IVIG or plasma exchange are both used in pregnancy; IVIG is often simpler.
+- watch | Pregnancy already lowers lung reserve; intubate on the same 20-30-40 rule (VC under 20 mL/kg, NIF weaker than -30, expiratory pressure under 40) or earlier.
+- watch | High clot risk: prophylactic LMWH.
+* GBS treatment does not change in pregnancy; monitoring does.
+
+### 🧒 | 7-year-old
+> Same ascending weakness in a 7-year-old who now refuses to walk.
+- ddx | Think of tick paralysis (search the scalp), spinal cord lesions, transverse myelitis and botulism.
+- dose | IVIG 2 g/kg over 2 to 5 days.
+* Always search a child with ascending paralysis for a tick.
+
+### 👵 | 78 years old with heart failure
+> Same GBS in a 78-year-old with heart failure and eGFR 35.
+- avoid | IVIG gives a large volume and protein load and raises clot risk; give it more slowly. Plasma exchange causes fluid shifts and low BP.
+- watch | Autonomic instability (wild BP and heart rate swings) is more dangerous here.
+* Treatment choice depends on the heart and kidneys.
+
+## nervous-system mg
+### 🤰 | Pregnant with pre-eclampsia
+> Same myasthenic weakness in a pregnant patient with pre-eclampsia.
+- avoid | Magnesium sulfate can trigger a myasthenic crisis; use levetiracetam for seizure prevention.
+- tx | Labetalol or nifedipine for BP.
+* Magnesium blocks acetylcholine release at the neuromuscular junction.
+
+### 💊 | Just started an antibiotic
+> Same crisis 2 days after starting levofloxacin for pneumonia.
+- avoid | Stop fluoroquinolones and aminoglycosides; also avoid macrolides, magnesium, and some beta-blockers.
+- tx | Use a beta-lactam for pneumonia.
+* Many common drugs worsen myasthenia.
+
+### 🫀 | Thymoma found on CT
+> Same myasthenia with a mass in the front of the chest.
+- tx | Thymectomy once the patient is stable; plasma exchange or IVIG before surgery.
+* About 10 to 15% of myasthenia patients have a thymoma.
+
+## nervous-system sci_c5
+### 🦴 | Ankylosing spondylitis
+> Same C5 injury in a patient with ankylosing spondylitis after a minor fall.
+- avoid | Do not straighten the neck into a "normal" position: immobilize in the patient's usual flexed posture.
+- test | CT of the whole spine (fractures can be multiple and subtle); MRI for epidural hematoma.
+* A stiff spine breaks like a long bone.
+
+### 🧒 | 8-year-old with a normal CT
+> Same deficits in an 8-year-old, but CT shows no fracture.
+- ddx | SCIWORA (spinal cord injury without radiographic abnormality): MRI is needed.
+* Children's flexible spines let the cord stretch without a fracture.
+
+### 💊 | On apixaban
+> Same injury in a patient on apixaban.
+- watch | Higher risk of spinal epidural hematoma; urgent MRI if deficits worsen.
+- tx | Discuss reversal with neurosurgery if surgery is planned.
+* A worsening level after injury may be bleeding.
+
+## nervous-system central
+### 🧒 | 17-year-old football tackle
+> Same arm weakness after a tackle in a 17-year-old.
+- ddx | Cervical cord neurapraxia ("stinger" if one arm, transient quadriparesis if both) or a disc herniation.
+- test | MRI for cord compression or narrowing before return to play.
+* Transient symptoms still need imaging.
+
+### 🦴 | Rheumatoid arthritis
+> Same central cord picture in a patient with long-standing rheumatoid arthritis.
+- ddx | Atlantoaxial instability (C1-C2) from ligament damage.
+- watch | Be careful with neck movement during intubation.
+* RA damages the transverse ligament.
+
+## nervous-system mscc
+### ❓ | No known cancer
+> Same back pain and leg weakness with a T8 mass, but no known cancer.
+- test | Find the primary (CT chest, abdomen and pelvis); biopsy as soon as possible.
+- avoid | If lymphoma is possible, discuss with hematology before steroids (steroids can make the biopsy non-diagnostic), but do not delay steroids if neurology is getting worse.
+* The diagnosis guides radiotherapy versus surgery.
+
+### 🩸 | Multiple myeloma
+> Same compression in a patient with myeloma.
+- tx | Radiotherapy works well (sensitive tumor); check calcium and kidney function.
+* Myeloma is radiosensitive.
+
+### 🫁 | Small cell lung cancer
+> Same compression in a patient with small cell lung cancer.
+- tx | Very radiosensitive and chemosensitive; radiotherapy is preferred.
+* Radiosensitive tumors may not need surgery.
