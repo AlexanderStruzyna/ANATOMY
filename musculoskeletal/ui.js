@@ -402,6 +402,24 @@ import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => im
   const xray = on => { if (!!C.S.xray !== on) { C.setXray(on); $('#bX').setAttribute('aria-pressed', on); } };
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
+    // labels on the injured parts of the model while Step by step plays (drawn by ../walkact.js)
+    window.__WALKACT = {labels:kind => {
+      const ST = FX.state, out = [], seen = new Set(), tx = ST.tx.size > 0, heal = kind === 'after';
+      const add = (name, say, col, at) => { const k = name + '|' + say; if (seen.has(k) || out.length >= 6 || !at) return; seen.add(k); out.push({name, say, col, at}); };
+      const T3 = window.__X3D.THREE, nm = p => { const n = p.name || ''; return n.charAt(0).toUpperCase() + n.slice(1); }, mid = p => { const c = p.box.getCenter(new T3.Vector3()); return () => c; };
+      for (const e of ST.effects) {
+        if (e.kind === 'rigid' && e.e.fr) add(nm(e.p), heal ? 'The break has healed' : tx ? 'Broken bone, held in line by the treatment' : 'Broken: the pieces shift out of line', '#ff5a4a', () => FX.injuryCenter() || mid(e.p)());
+        else if (e.kind === 'rigid') add(nm(e.p), ST.scn?.k === 'dislocation' ? (heal ? 'Back in the joint' : tx ? 'Put back in the joint' : 'Out of joint (dislocated)') : (heal ? 'Back in its normal position' : 'Shifted out of its normal position'), '#ffb04a', () => FX.injuryCenter() || mid(e.p)());
+        else if (e.kind === 'wedge') add(nm(e.p), e.burst ? 'Burst fracture: the bone is crushed and spreads out' : 'Crushed at the front into a wedge shape', '#ff5a4a', mid(e.p));
+      }
+      for (const L of ST.ligs) if (L.g && L.mesh) add(L.spec?.n || 'Ligament', tx && ST.tx.has('repair') ? 'Repaired ligament' : L.g >= 3 ? 'Ligament torn through' : L.g === 2 ? 'Ligament partly torn' : 'Ligament stretched (sprain)', '#de8a74', () => L.mesh.getWorldPosition(new T3.Vector3()));
+      for (const k of ST.marks) add(k.m.userData.label || 'Finding', '', '#' + k.m.material.color.getHexString(), () => k.m.getWorldPosition(new T3.Vector3()));
+      for (const e of ST.effects) {
+        if (e.kind === 'tear') add(nm(e.p), 'Torn muscle or tendon', '#d8434a', mid(e.p));
+        else if (e.kind === 'color') add(nm(e.p), e.p.c === 'bone' ? 'Diseased bone' : e.p.c === 'cartilage' ? 'Damaged cartilage' : 'Inflamed or affected tissue', '#' + e.col.getHexString(), mid(e.p));
+        else if (e.kind === 'swell') add(nm(e.p), 'Swollen tissue', '#c98a7a', mid(e.p));
+      }
+      return out; }};
     window.WalkGen.setup({sim:'musculoskeletal', host:'#pD > h2', current:() => UI.scn?.id, get:id => byIdS(id),
       norm:s => { const pt = MSKPT[s.id];
         return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.sum].filter(Boolean).join(' '),
