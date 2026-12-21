@@ -1573,7 +1573,7 @@ function evdStatus(m){const e=SC.dev.evd;const L=evdLev(e);const r=evdRate(m);if
  if(r>20)return['High output ('+r.toFixed(0)+' mL/h): more than the brain makes (about 20 mL/h). Check the level and the patient position.','warn'];return['Draining as expected.','ok']}
 let DT0=performance.now();(function dtick(now){now=now||performance.now();const dt=Math.min(0.1,(now-DT0)/1000);DT0=now;
  if(DEV.evd&&SC&&SC.dev&&SC.dev.evd){const e=SC.dev.evd;const r=e.rate||0;for(const d of DEV.drops){if(r<=0){d.m.visible=false;continue}d.t+=dt*(0.4+r/12);if(d.t>1)d.t-=1;d.m.visible=true;d.m.position.set(0,1.4-2.4*d.t,0)}}
- if(DEV.sdd&&SC){DEV.sddFluid.material.color.setHex(SC.t-SC.dev.sdd.t>24?0xc9a64a:0x5b3a1e)}requestAnimationFrame(dtick)})();
+ if(DEV.sdd&&SC&&SC.dev&&SC.dev.sdd){DEV.sddFluid.material.color.setHex(SC.t-SC.dev.sdd.t>24?0xc9a64a:0x5b3a1e)}requestAnimationFrame(dtick)})();
 /* ---------- EVD controls on the viewer ---------- */
 {const b=document.createElement('div');b.id='evdbox';b.style.cssText='display:none;position:absolute;right:12px;top:64px;width:250px;background:#121820ee;border:1px solid #2e3a47;border-radius:10px;padding:10px 12px;font-size:13px;color:#d8e1ea;z-index:5';
  b.innerHTML='<b style="display:block;margin-bottom:6px">EVD</b><div style="display:flex;gap:6px;align-items:center"><button class="vb" id="evdopen">Clamp</button><label style="flex:1">Level <span id="evdlv">10</span> cmH2O<input type="range" id="evdlev" min="0" max="25" step="1" value="10" style="width:100%"></label></div><label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="evdbed">Bed raised, chamber not re-leveled</label><div id="evdro" style="margin-top:6px;color:#9fb0c0"></div>';
@@ -1973,7 +1973,7 @@ function icpTxt(){const m=massNow();return`ICP ${Math.round(m.icp)} mmHg, midlin
 function procSteps(k){const S=SC;if(!S)return[];const st=[];const side=S.side||(S.site&&S.site[0])||'R';const sd=side==='L'?1:-1;
  if(k==='evd'){st.push({t:'EVD: where it goes',go:()=>{pview(0.12);setLayer('vent',true);setLayer('deep',false);setLayer('art',false);setLayer('dev',true);setLayer('skull',false);fly(-0.65,1.05,16,V(-0.9,0.4,1.4))},
    x:()=>'The catheter enters at Kocher\'s point (about 11 cm back from the nasion and 3 cm off the midline, on the right, non-dominant side), passes through the frontal lobe and ends in the frontal horn of the right lateral ventricle, near the foramen of Monro. The blue shapes are the ventricles; the cortex is see-through.'});
-  st.push({t:'EVD on a slice',go:()=>{pview(0.12);setLayer('vent',true);setLayer('art',false);setLayer('deep',false);setLayer('dev',true);sliceAt('cor',evdTip());fly(-0.65,1.05,18,V(-0.9,0.4,1.4))},x:()=>'Coronal slice through the catheter tip: it sits in the frontal horn. A tip in the brain tissue or the opposite ventricle drains poorly. Use Enlarge on the slice for a bigger view.'});
+  st.push({t:'EVD on a slice',go:()=>{pview(0.12);setLayer('vent',true);setLayer('art',false);setLayer('deep',false);setLayer('dev',true);sliceAt('cor',evdTip());setOpacity(1);setLayer('deep',true);setCut('cor',clamp((evdTip().z-0.12)/8.5,-1,1));fly(-0.3,1.22,21,V(-0.5,0.6,evdTip().z))},x:()=>'Coronal slice through the catheter tip: it sits in the frontal horn. A tip in the brain tissue or the opposite ventricle drains poorly. Use Enlarge on the slice for a bigger view.'});
   st.push({t:'How drainage works',go:()=>{pview(0.25);setLayer('dev',true);setLayer('vent',true);setSlice('off');fly(-1.35,1.45,34,V(-5,-1,0.5))},
    x:()=>'The drip chamber hangs on a scale zeroed at the tragus (the level of the foramen of Monro). CSF only drips out when ICP is higher than the chamber height. Lower chamber = more drainage; higher = less. Try each setting:',
    acts:()=>[act('Open at 10 cmH2O',()=>evdSet({open:true,level:10,bedErr:false,blocked:false})),act('Drop chamber to 0',()=>evdSet({open:true,level:0,bedErr:false,blocked:false})),act('Raise bed, forget to re-level',()=>evdSet({open:true,level:10,bedErr:true})),act('Wean: raise to 20',()=>evdSet({open:true,level:20,bedErr:false,blocked:false})),act('Catheter blocked',()=>evdSet({open:true,blocked:true,bedErr:false})),act('Clamp',()=>evdSet({open:false,bedErr:false,blocked:false}))]})}
@@ -3211,8 +3211,8 @@ function secRegister(){SEC.frame++;SEC.kids=[];for(const p of SEC.planes.values(
  if(G.deep.visible){secPlane(20,SECCOL.deep);for(const s of SIM.slice(4)){if(/capsule|callosum|fornix|commissure/i.test(s.name||s.mesh.userData.name||'')||!s.mesh.visible)continue;secKids(s.mesh,20,0,'gm')}}
  if(G.vent.visible){secPlane(30,SECCOL.csf,0.02);for(const m of VENT){if(/septum/i.test(m.name||'')||!m.visible)continue;secKids(m,30,0,'gm')}}
  const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
-  const nm=(o.userData&&o.userData.name)||'',xa=/subdural|epidural|subarachnoid|aneurysm|cistern|clot|sinus|thromb/i.test(nm),ed=o===PM.ede||/edema|edema/i.test(nm);if(!ed&&m.transparent&&m.opacity<0.3)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(new THREE.Vector3());L.push([o,g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z),ed?SECCOL.edema:m.color.getHex(),xa])});
- L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{secPlane(40+i,c,0.05,xa||!brain.length?'':'in');secKids(o,40+i,0,secSolid(o.geometry)?'cnt':'par')});
+  const nm=(o.userData&&o.userData.name)||'',xa=o===PM.hem||/subdural|epidural|subarachnoid|aneurysm|cistern|clot|sinus|thromb/i.test(nm),ed=o===PM.ede||/edema|edema/i.test(nm);if(!ed&&m.transparent&&m.opacity<0.3)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(new THREE.Vector3());L.push([o,g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z),ed?SECCOL.edema:m.color.getHex(),xa])});
+ L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{/* blood over the surface is painted before the brain faces, so the part of its shell that dips inside the brain outline is covered by brain */const rk=o===PM.sdhL?6:o===PM.sdhR?7:40+i;secPlane(rk,c,0.05,xa||!brain.length?'':'in');secKids(o,rk,0,secSolid(o.geometry)?'cnt':'par')});
  if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask');/* the cortex mesh is open around the deep core: count the deep nuclei and ventricles as brain too, in their own pass so opposite windings cannot cancel, or bleeds there lose their cut face */secPlane(4,0,0,'mask');for(const sm of SIM.slice(4))if(secVisUp(sm.mesh))secKids(sm.mesh,4,0,'mask');for(const v of VENT)if(secVisUp(v)&&!/septum/i.test(v.name||''))secKids(v,4,0,'mask')}
  SEC.pathList=L.slice(0,24).map(x=>x[0]);
  for(const[o]of L){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.transparent&&!SEC.edm.has(m)&&(o===PM.ede||/edema|edema/i.test((o.userData&&o.userData.name)||''))){SEC.edm.set(m,m.visible);m.visible=false}}
@@ -4052,7 +4052,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="exampics.js?v=214i1" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=214" defer></script><script src="../animlook.js?v=241"></script><script type="text/x-brainwait" src="../cellview.js?v=241" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=214" data-sim="brain-sim" data-name="Brain" data-banks="@brain" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
-<script type="text/x-brainwait" src="hern2d.js?v=241" defer></script>
+<script type="text/x-brainwait" src="hern2d.js?v=290" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
@@ -4096,9 +4096,11 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bpatients.js?v=2"></script>
 <script type="text/x-brainwait" src="bvitals.js?v=3"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=2"></script>
-<script type="text/x-brainwait" src="../casewalk.js?v=257"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=2"></script>
+<script type="text/x-brainwait" src="../casewalk.js?v=291"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=3"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=2"></script>
 <script type="text/x-brainwait" src="tidy.js?v=4"></script>
+<script type="text/x-brainwait" src="cutreal.js?v=1"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=1"></script>
 <script type="module" src="mol3d.js?v=282" data-sim="brain-sim" data-three="../nervous-system/"></script>
 </body></html>

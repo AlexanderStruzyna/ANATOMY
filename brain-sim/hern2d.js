@@ -69,15 +69,16 @@ function teachA(ty,t){const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,s
  else if(ty==='ton'){A.ton=t;A.mass={k:'cbl',r:0.05+0.06*t,e:t}}
  else if(ty==='ext'){A.ext=t;A.ede=0.4*t;A.mass={k:'dhc'}}
  return A}
-function liveA(){const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,side:1,mass:null,duret:0};if(typeof ME==='undefined'||!hasSC())return A;
- const m=ME,S=SC;A.side=m.side||1;A.sub=m.side?cl(m.shift*0.745):0;A.unc=cl(m.uncal);A.cen=cl(m.central);A.upw=cl(m.upward);A.ton=cl(m.tonsil);A.ede=cl(m.effac);A.hyd=cl(m.hydro||0);A.duret=cl((m.duret||0)/0.6);
+function liveA(m,S,mv){m=m||(typeof ME!=='undefined'?ME:null);S=S||(hasSC()?SC:null);const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,side:1,mass:null,duret:0};if(!m||!S)return A;
+ A.side=m.side||1;A.sub=m.side?cl(m.shift*0.745):0;A.unc=cl(m.uncal);A.cen=cl(m.central);A.upw=cl(m.upward);A.ton=cl(m.tonsil);A.ede=cl(m.effac);A.hyd=cl(m.hydro||0);A.duret=cl((m.duret||0)/0.6);
  A.ext=m.dhcSide?cl(m.bulge):0;if(m.dhcSide)A.side=m.dhcSide;
- let mv=null;try{mv=massNow()}catch(e){}
+ if(!mv)try{mv=massNow()}catch(e){}
  if(S.kind==='ich'&&typeof ICHSITE!=='undefined'&&ICHSITE[S.site]){const s=ICHSITE[S.site];const V=mv?mv.V:30,E=mv?mv.E:0;const r=cl(0.05+0.0022*V,0.045,0.2);
   if(s[4]===0&&S.site!=='pons')A.mass={k:'cbl',r,e:cl(E/(V+1))};else A.mass={k:'ich',x:Math.abs(s[0])/7.6,y:cl(s[1]/8+0.06,-0.2,0.6),z:-(s[2]||0)/8.5,r,e:cl(E/(V+1)),pons:S.site==='pons'}}
  else if(S.kind==='hern'){const ty=S.type||'sdh';if(ty==='diffuse')A.mass={k:'diffuse'};else A.mass={k:ty==='edh'?'edh':'sdh',T:cl((mv?mv.V:40)/90,0.03,1)*0.17}}
  else if(m.edh)A.mass={k:'edh',T:cl(m.edh*0.09,0.03,0.18)};
  else if(m.T)A.mass={k:'sdh',T:cl(m.T*0.12,0.02,0.18)};
+ const lm=!A.mass&&m.lm&&m.lm[0];if(lm&&lm.r>0.3){if(lm.y<-2.8&&lm.z<-1.6)A.mass={k:'cbl',r:cl(lm.r/9,0.04,0.2),e:0.6};else A.mass={k:'ich',x:Math.abs(lm.x)/7.6,y:cl(lm.y/8+0.06,-0.2,0.6),z:-lm.z/8.5,r:cl(lm.r/9,0.04,0.2),e:0.6,les:1}}
  if(A.ext>0.05&&!A.mass)A.mass={k:'dhc'};else if(A.ext>0.05)A.mass.dhc=1;
  return A}
 /* "This patient" animated: the same live scene grown from normal (t=0) to how it is now (t=1) */
@@ -364,7 +365,7 @@ function loop(ts){requestAnimationFrame(loop);if(!H.on||P.classList.contains('mi
  if(H.type==='live'&&ts-(H.lc||0)>250){H.lc=ts;const g=sig();if(g!==H.sig){H.sig=g;ui();if(!H.play)draw()}}
  if(H.play){H.ph=(H.ph+dt/5.5)%1;const p=H.ph;H.t=p<0.12?0:p<0.5?ss((p-0.12)/0.38):p<0.78?1:1-ss((p-0.78)/0.22);$q('#h2sl').value=Math.round(H.t*1000);draw()}}
 requestAnimationFrame(loop);
-window.HERN2D={open,close,draw,state:H};
+window.HERN2D={open,close,draw,state:H,scene:drawScene,from:liveA,real:()=>LOOK};
 /* ---------- hooks: guided tour steps, Explore herniation view, scenario load ---------- */
 function pfCase(){return hasSC()&&SC.kind==='ich'&&typeof ICHSITE!=='undefined'&&ICHSITE[SC.site]&&ICHSITE[SC.site][4]===0}
 if(typeof tourGo==='function'){const og=tourGo;tourGo=function(i){const r=og.apply(this,arguments);try{const s=TOUR.steps[TOUR.i];const t=s?s.t:'';let ty=null,pl=null;
