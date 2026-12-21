@@ -314,7 +314,7 @@
     } else if (kind === 'scope') { c.fillStyle = '#2a0a0e'; c.beginPath(); c.arc(500, 300, 250, 0, TAU); c.fill(); const g = c.createRadialGradient(500, 300, 20, 500, 300, 250); g.addColorStop(0, '#f0a0a0'); g.addColorStop(.6, '#c05a60'); g.addColorStop(1, '#3a0a10'); c.fillStyle = g; c.beginPath(); c.arc(500, 300, 245, 0, TAU); c.fill();
       c.fillStyle = '#1a0408'; c.beginPath(); c.ellipse(500 + 20 * Math.sin(G.t * .5), 300, 60 + 20 * f, 50, 0, 0, TAU); c.fill(); G.glow(560, 340, 40, '#ffffff', .4); if (G.lab) G.label(560, 340, 'Seen directly through the scope', 780, 560, {});
     } else if (kind === 'nerve') { c.fillStyle = '#060b10'; c.fillRect(60, 120, 880, 360); G.wave(80, 230, 840, 60, u => u > .15 && u < .3 ? Math.sin((u - .15) / .15 * TAU) : 0, '#5fd0ff', 3); G.wave(80, 380, 840, 60 * (1 - .6 * f), u => u > .15 + .15 * f && u < .3 + .15 * f ? Math.sin((u - .15 - .15 * f) / .15 * TAU) : 0, '#ffb04a', 3);
-      if (G.lab) { G.text(120, 160, 'Normal side', {fs: 15, al: 'left', col: '#5fd0ff'}); G.text(120, 310, 'Affected side: smaller and later', {fs: 15, al: 'left', col: '#ffb04a'}); }
+      if (G.lab) { G.text(120, 160, 'Normal nerve', {fs: 15, al: 'left', col: '#5fd0ff'}); G.text(120, 310, 'This patient: smaller and later', {fs: 15, al: 'left', col: '#ffb04a'}); }
     } else { // blood draw into tubes, then the analyzer reading out
       const cols = ['#c8242c', '#7a3fa0', '#2a7ac8', '#f0c020', '#5a8a5a'];
       cols.forEach((col, i) => { const x = 160 + i * 90, fill = clamp(f * 1.6 - i * .15); c.fillStyle = 'rgba(220,235,245,.25)'; c.fillRect(x, 160, 50, 240); c.fillStyle = col; c.fillRect(x, 160, 50, 30); c.fillStyle = '#8a1018'; c.fillRect(x + 4, 400 - 200 * fill, 42, 200 * fill); });
@@ -629,6 +629,7 @@
         build: id => build(cfg, id),
         sync: (steps, i, cur) => { const s = steps[i]; if (!s || !cfg.sync) return; try { cfg.sync(s.sy || {}, cur._raw, i, s); } catch (e) { console.warn('walkgen sync', e); } },
         reset: cur => { try { cfg.reset && cfg.reset(cur._raw); } catch (e) {} },
+        unfollow: () => { try { cfg.unfollow && cfg.unfollow(); } catch (e) {} },
         closed: () => { try { cfg.close && cfg.close(); } catch (e) {} }});
       return true;
     };

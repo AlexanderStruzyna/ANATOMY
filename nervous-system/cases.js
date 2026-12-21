@@ -13,7 +13,7 @@ export const GROUPS = [['rad', 'Radiculopathy (nerve roots)'], ['sci', 'Spinal c
 
 // treatment and test catalogue for the Treat tab
 export const TX = {
-  smr:'Spinal motion restriction: collar, log roll, flat', mri:'Urgent MRI of the whole spine', ct:'CT of the spine', map:'MAP goal 85 to 90 mmHg for 7 days (fluids, then norepinephrine)',
+  smr:'Spinal motion restriction: collar, log roll, flat', mri:'Urgent MRI of the whole spine', ct:'CT of the spine', ctP:'CT of the abdomen and pelvis', ctHip:'CT of the hip after reduction', map:'MAP goal 85 to 90 mmHg for 7 days (fluids, then norepinephrine)',
   atro:'Atropine or pacing for symptomatic bradycardia', vc:'Serial vital capacity and NIF', intub:'Early elective intubation', decomp:'Urgent surgical decompression and stabilization (within 24 h)',
   mp:'High-dose methylprednisolone (NASCIS protocol)', dex:'Dexamethasone 16 mg/day with PPI', rt:'Radiotherapy (oncology)', abx:'IV antibiotics after cultures (vancomycin + ceftriaxone or cefepime)', rev:'Stop and reverse anticoagulation',
   cath:'Bladder scan, then indwelling catheter', ivig:'IVIG 0.4 g/kg/day for 5 days', plex:'Plasma exchange (5 exchanges)', steroidG:'Corticosteroids for GBS', dvt:'DVT prophylaxis (LMWH) and compression',
@@ -204,11 +204,11 @@ export const CASES = [
   C('femoral', 'll', 'Femoral neuropathy from a retroperitoneal hematoma', {sum:'Anticoagulated, groin pain, weak knee extension, lost knee jerk', story:'A 70-year-old woman (retired school librarian) on heparin after a femoral angiogram has severe groin and flank pain, a falling hemoglobin, a buckling knee and a numb front of thigh.',
     les:[{type:'nerve', k:'n_fem', site:'fem', side:'R', sev:0.85}], view:'lsp', hl:['n_fem_R', 'n_saph_R'],
     key:['Iliacus or psoas hematoma compresses the femoral nerve within the pelvis (hip flexion weak too).', 'Quadriceps weak, knee jerk lost, numb anterior thigh and medial leg (saphenous).', 'CT abdomen and pelvis, reverse anticoagulation, consider drainage.'],
-    tx:{steps:['rev', 'ct'], ok:['physio', 'ncs'], harm:['dvt']}, q:[{q:'Femoral neuropathy affects which reflex?', a:['Ankle jerk', 'Knee jerk', 'Cremasteric', 'Biceps'], c:1, why:'Knee jerk is quadriceps via the femoral nerve (L3-4).'}]}),
+    tx:{steps:['rev', 'ctP'], ok:['physio', 'ncs'], harm:['dvt']}, q:[{q:'Femoral neuropathy affects which reflex?', a:['Ankle jerk', 'Knee jerk', 'Cremasteric', 'Biceps'], c:1, why:'Knee jerk is quadriceps via the femoral nerve (L3-4).'}]}),
   C('sciatic', 'll', 'Sciatic nerve injury after posterior hip dislocation', {sum:'Flail foot and weak knee flexion; adduction and knee extension normal', story:'A front-seat passenger hit the dashboard with his knee. The hip is flexed, adducted and internally rotated, and the foot hangs.',
     les:[{type:'nerve', k:'n_sci', site:'thigh', side:'L', sev:0.85}], view:'lsp', hl:['n_sci_L', 'n_tib_L', 'n_cfn_L'],
     key:['10-20% of posterior hip dislocations injure the sciatic nerve, mostly the fibular division (more tethered).', 'Relocate the hip within 6 hours (also limits avascular necrosis).', 'Also injured by IM injections placed in the lower inner buttock: use the upper outer quadrant or ventrogluteal site.'],
-    tx:{steps:['hipR', 'ct', 'ncs'], ok:['afo', 'physio'], harm:['bed']}, q:[{q:'Safe gluteal injection site?', a:['Lower inner quadrant', 'Upper outer quadrant or ventrogluteal', 'Midline', 'Any'], c:1, why:'The sciatic nerve runs through the lower inner part of the buttock.'}]}),
+    tx:{steps:['hipR', 'ctHip', 'ncs'], ok:['afo', 'physio'], harm:['bed']}, q:[{q:'Safe gluteal injection site?', a:['Lower inner quadrant', 'Upper outer quadrant or ventrogluteal', 'Midline', 'Any'], c:1, why:'The sciatic nerve runs through the lower inner part of the buttock.'}]}),
   C('meralgia', 'll', 'Meralgia paresthetica after prone positioning', {sum:'Burning numb outer thigh, no weakness', story:'After 5 days of prone ventilation for ARDS, a 46-year-old woman (school librarian) complains of burning numbness on the outer thigh. Power and reflexes are normal.',
     les:[{type:'nerve', k:'n_lfcn', site:'lfcn', side:'R', sev:0.6, kind:'demy'}], view:'lsp', hl:['n_lfcn_R'],
     key:['Purely sensory nerve squeezed under the inguinal ligament near the ASIS.', 'Prone positioning, tight belts, obesity, pregnancy.', 'Reassure, remove pressure; symptoms usually settle.'],

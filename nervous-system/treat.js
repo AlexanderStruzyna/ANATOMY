@@ -13,7 +13,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const WHY = {
   smr:'Protect the spine until injury is excluded: collar or blocks, flat, log roll. Prevents a second injury.',
   mri:'MRI shows the cord, discs, hematoma, abscess and ligaments; it is the test for any cord or cauda equina picture.',
-  ct:'Fast CT of the spine shows fractures and alignment; done first in trauma.',
+  ctP:'Shows the retroperitoneal hematoma, its size and whether it is still bleeding.', ctHip:'Shows a concentric joint, loose fragments and an acetabular fracture after the hip is back in.', ct:'Fast CT of the spine shows fractures and alignment; done first in trauma.',
   map:'Keep MAP 85 to 90 mmHg for the first week: the injured cord loses autoregulation and hypotension extends the injury.',
   atro:'High cord injury removes sympathetic tone (T1-T4 cardiac): vagal bradycardia, worst with suctioning. Atropine ready.',
   vc:'Measure vital capacity and negative inspiratory force every few hours: below 20 mL/kg (or NIF weaker than -30) means the diaphragm is failing.',

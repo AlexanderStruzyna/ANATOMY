@@ -35,16 +35,16 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }`;
-export const U = {uT:{value:0}, uSkinA:{value:1}, uOver:{value:0}, uSee:{value:0}};
+export const U = {uT:{value:0}, uSkinA:{value:1}, uOver:{value:0}, uSee:{value:0}, uGlass:{value:0}};
 function surface(mat, kind) {
   // procedural micro-detail: pores on skin, fibres on muscle, fascicles on nerves, gyral sheen on brain
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + (kind === 'skin' ? '\nattribute vec4 ovc; varying vec4 vOv;' : ''))
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;' + (kind === 'skin' ? '\nvOv = ovc;' : ''));
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uT,uOver,uSee;' + (kind === 'skin' ? '\nvarying vec4 vOv;' : '') + NOISE)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uT,uOver,uSee,uGlass;' + (kind === 'skin' ? '\nvarying vec4 vOv;' : '') + NOISE)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + ({
-        skin:`float n=fbm(vW*2.2); diffuseColor.rgb*=0.93+0.1*n; diffuseColor.rgb=mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver);`,
+        skin:`float n=fbm(vW*2.2); diffuseColor.rgb*=0.93+0.1*n; diffuseColor.rgb=mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver); diffuseColor.a=mix(diffuseColor.a, mix(0.07, 0.72, vOv.a), uGlass);`,
         muscle:`float f=vn(vec3(vW.x*1.5,vW.y*9.0,vW.z*1.5)); diffuseColor.rgb*=0.8+0.3*f;`,
         nerve:`float f=vn(vec3(vW.x*14.0,vW.y*3.0,vW.z*14.0)); diffuseColor.rgb*=0.86+0.22*f;`,
         brain:`float g=fbm(vW*3.5); diffuseColor.rgb*=0.82+0.28*g;`,
@@ -223,6 +223,8 @@ export function paintNerve(ob) {
   }
   c.needsUpdate = true;
 }
+// the sick skin stays readable while the healthy skin turns to glass (uGlassSkin 1)
+export const skinGlass = v => { U.uGlass.value = v; };
 export function setNerveState(key, state) { const ob = S.nerves[key]; if (!ob) return; ob.state = state; paintNerve(ob); }
 export function clearNerveStates() { for (const ob of S.nerveList) if (ob.state) { ob.state = null; paintNerve(ob); } }
 export function highlight(keys) {
@@ -243,6 +245,7 @@ export function applyLayers() {
   if (S.cord) { S.cord.visible = S.filum.visible = S.layer.cord; S.dura.visible = S.layer.cord && !S.noDura; }
   MAT.skin.opacity = S.see ? 0.28 : 1; MAT.skin.depthWrite = !S.see; MAT.skin.needsUpdate = true;
   for (const k of ['bone', 'cart']) { MAT[k].opacity = S.ghost ? 0.22 : 1; MAT[k].depthWrite = !S.ghost; }
+  S.stageVis && S.stageVis();   // an open case decides what is glass, hidden or solid (stage3d.js)
 }
 export function setSee(v) { S.see = v; applyLayers(); }
 export function setGhost(v) { S.ghost = v; applyLayers(); }
@@ -364,7 +367,7 @@ function frame() {
   }
   for (const m of marks) if (m.userData.pulse) m.material.opacity = 0.35 + 0.3 * Math.sin(U.uT.value * 5);
   stepPulses(dt); for (const f of listeners) f(dt);
-  controls.update(); renderer.render(scene, camera);
+  controls.update(); renderer.render(scene, camera); S.after && S.after(renderer);   // S.after draws the magnified view of an open case
 }
 export function nerveAt(key, u) { const ob = S.nerves[key]; return ob ? ob.curve.getPointAt(Math.min(1, Math.max(0, u))) : null; }
 export function centerOf(keys) { const b = new THREE.Box3(); for (const k of keys) { const ob = S.nerves[k]; if (ob) b.expandByObject(ob.mesh); } return b; }

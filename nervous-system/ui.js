@@ -8,6 +8,8 @@ import {TID} from './tidbits.js?v=282';
 import {IMG, imgsFor} from './images.js?v=282';
 import {popup} from './xsec.js?v=282';
 import {XCATS, XP} from './examdata.js?v=282';
+import * as STG from './stage3d.js?v=282';
+import {ACT} from './stagecases.js?v=282';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
@@ -136,7 +138,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=282').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=282').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') stageOff(); else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=282').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=282').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -167,12 +169,9 @@ export function loadCase(id, opts = {}) {
   APP.st = evaluate(c.les, {phase:c.phase || 'chronic'});
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
   const d = $(`#caselist details[data-g="${c.g}"]`); if (d) d.open = true;
-  show3D(c); paintAll(); renderCaseBox(); renderExam(); hud();
-  if (!opts.noView) { if (c.view) caseView(c); }
-  if (S.layer.skin && APP.tab !== 'exam') seeOn(!c.zoster);
-  if (APP.map === 'none' && !c.zoster) setMap(c.les.some(l => l.type === 'nerve' || l.type === 'root' || l.type === 'plexus') && !c.les.some(l => l.type === 'cn') ? 'def' : 'def');
-  if (c.cut && !APP.cut) setSpineCut(true); if (!c.cut && APP.cut && !opts.keepCut) setSpineCut(false);
-  if (c.zoster) { setMap('none'); C.setLayer('skin', true); APP.skinAuto = 1; seeOn(false); syncLayerBoxes(); }
+  STG.stop(true); show3D(c); renderCaseBox(); renderExam();
+  setMap('none'); if (APP.cut && !opts.keepCut) setSpineCut(false);
+  if (APP.tab !== 'exam') stageOn(c, {noView:opts.noView}); else if (c.view && !opts.noView) caseView(c);
   import('./xsec.js?v=282').then(m => m.refresh(APP));
   if (APP.tab === 'chal') import('./treat.js?v=282').then(m => m.renderTreat(APP));
   if (opts.jump) jumpToCase();
@@ -191,7 +190,7 @@ function renderCaseBox() {
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
   if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=282').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
-    el('button', {class:'btn go', on:{click:() => { show3D(c); caseView(c); }}}, 'Show the lesion'),
+    el('button', {class:'btn go', on:{click:() => { stageOn(c); if (innerWidth <= 960) $('#stage').scrollIntoView({block:'start', behavior:'smooth'}); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),
     el('button', {class:'btn', on:{click:() => openTab('chal')}}, '🎯 Treat'),
     c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=282').then(m => m.openX(APP))}}, 'Cord section') : null,
@@ -304,6 +303,23 @@ function vertY(v) { const i = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'T1', '
 function interpY(i) { // vertebral centres measured in the pack (see tools/canal.py): approximate from the canal table
   const Y = [148.1, 146.2, 144.6, 143.2, 142.0, 140.6, 139.2, 137.8, 136.0, 134.0, 131.8, 129.2, 126.6, 123.7, 120.8, 117.8, 115.0, 111.9, 108.6, 105.6, 102.8, 99.7, 96.8, 93.9]; return Y[i]; }
 function canalZ(y) { const c = S.N.canal; for (let i = 0; i < c.length - 1; i++) if (y <= c[i][1] && y >= c[i + 1][1]) { const t = (c[i][1] - y) / (c[i][1] - c[i + 1][1]); return c[i][2] + (c[i + 1][2] - c[i][2]) * t; } return 5; }
+
+// ---------------- the case on the body (stage3d.js) ----------------
+// builds the real problem in 3D. The Exam tab needs a plain body to tap on, so the stage closes there and comes back on the other tabs
+const stageHooks = {
+  map:m => {   // m: the kind of feeling to draw on glass skin, null: back to the plain case
+    const rash = STG.state()?.rash; if (m) APP.mod = m; APP.map = m ? 'def' : 'none';
+    const on = !!m || !!rash; if (on !== S.layer.skin) { C.setLayer('skin', on); APP.skinAuto = on ? 1 : 0; syncLayerBoxes(); }
+    C.skinGlass(on ? 1 : 0); if (on) C.setSee(true); if (m) paintAll(); else if (rash) paintRash(rash); else paintAll(); hud(); legend();
+  },
+  top:() => { const h = $('#hud'), c = $('#chip'); return Math.max(h.offsetHeight ? h.offsetTop + h.offsetHeight : 0, c.offsetTop + c.offsetHeight); }
+};
+function paintRash([root, side, old]) {
+  const D = DERMS(), p = S.skin.geo.attributes.position.array;
+  C.paintSkin((i, d, c, dist, s) => { if (D[d] !== root || s !== side) return null; const n = Math.sin(p[i * 3] * 7.1) * Math.sin(p[i * 3 + 1] * 6.3) * Math.sin(p[i * 3 + 2] * 5.7); return old ? [0.72, 0.5, 0.46, n > 0 ? 0.8 : 0.55] : n > 0.25 ? [0.95, 0.85, 0.8, 1] : [0.85, 0.2, 0.2, 0.85]; });
+}
+function stageOn(c, opts = {}) { show3D(c); C.clearMarks(); S.showParts = new Set(); C.setSee(false); STG.start(APP, c, stageHooks, {...opts, ready:() => stageHooks.map(null)}); if (STG.active()) stageHooks.map(null); hud(); }
+function stageOff() { if (!STG.active()) return; STG.stop(); C.skinGlass(0); APP.map = 'none'; if (APP.case) show3D(APP.case); paintAll(); hud(); }
 
 // ---------------- HUD (top-left chip and bottom notes) ----------------
 function hud() {
@@ -672,7 +688,7 @@ function focusNerve(d) {
 const LB = $('#labels'), pool = [];
 C.onFrame(() => {
   let n = 0; const items = [];
-  if (APP.labels) {
+  if (APP.labels && !STG.active()) {
     const seen = new Set();
     for (const k of S.hl) { const ob = S.nerves[k]; if (!ob || !ob.mesh.visible || seen.has(ob.d.n)) continue; seen.add(ob.d.n); items.push([ob.curve.getPointAt(0.55), ob.d.n.replace(/ \(.*\)$/, ''), 'k']); }
     for (const nv of APP.st.nerveVis) { const ob = S.nerves[nv.k + '_' + nv.side]; if (ob) items.push([ob.curve.getPointAt(Math.min(1, SITE_U[nv.k]?.[nv.site] ?? 0.5)), 'Lesion: ' + (NERVES[nv.k]?.sites?.find(s => s[0] === nv.site)?.[1] || NERVES[nv.k]?.n || ''), 'les']); }
@@ -702,6 +718,7 @@ function renderAbout() {
 
 // ---------------- reset and start ----------------
 export function reset() {
+  STG.stop(); C.skinGlass(0);
   APP.case = null; APP.st = evaluate([]); APP.selDerm = null; C.clearPulses(); C.clearMarks(); C.clearNerveStates(); C.paintCord(null); C.highlight([]);
   S.showParts = new Set(); setMap('none'); C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').classList.remove('on');
@@ -726,27 +743,18 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  const nerveKeys = c => (c.hl || []).filter(k => C.S.nerves && C.S.nerves[k]);
-  let pulseT = 0;
-  const pulses = c => { clearInterval(pulseT); const ks = nerveKeys(c).slice(0, 4); if (!ks.length) return; let n = 0;
-    const fire = () => { ks.forEach((k, i) => C.impulse([{k}], i % 2 ? 's' : 'm', 60, {delay:i * 160})); if (++n > 4) clearInterval(pulseT); }; fire(); pulseT = setInterval(fire, 1800); };
-  const closeOn = c => { const ks = nerveKeys(c); if (!ks.length) return caseView(c); const b = C.centerOf(ks); if (b.isEmpty()) return caseView(c);
-    const cen = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), v = VIEWS[c.view] || VIEWS.body, dir = [...v.dir]; if (c.side === 'L') dir[0] = -dir[0];
-    C.flyTo(cen, Math.max(18, Math.min(90, sz.length() * 1.3)), new THREE.Vector3(...dir)); };
+  // real tests only (a treatment such as "elective intubation" is not a test); the right ones for this case come first
+  const isTest = k => /^(scan|ncs|lp|us|angio|blood|biopsy|monitor|vc|pressure|exam)$/.test(ACT[k] || '');
+  const tests = c => [...new Set([...(c.tx?.steps || []), ...(c.tx?.ok || [])])].filter(isTest).map(k => NTX[k] || k);
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id],
       norm:c => ({title:c.t, story:c.story, mech:[c.sum + '.', ...(c.key || [])].join(' '), find:c.key || [], signs:[c.sum, ...(c.key || []).slice(0, 2)],
-        dx:(c.tx?.ok || []).filter(k => /mri|ct|ncs|emg|lp|scan|xray|test|level|study|culture|blood/i.test(k + ' ' + (NTX[k] || ''))).map(k => NTX[k] || k),
+        dx:tests(c),
         tx:(c.tx?.steps || []).map(k => ({n:NTX[k] || k, why:'', k})), pearl:(c.key || [])[0] || '', heal:false,
         stages:['Day 1', 'Week 1', 'Week 4', 'Month 3', 'Month 6']}),
-      sync:(sy, c) => {
-        if (APP.case?.id !== c.id) return; clearInterval(pulseT);
-        if (sy.k === 'wide' || sy.k === 'after') view('body');
-        else if (sy.k === 'organ') { closeOn(c); pulses(c); }
-        else if (sy.k === 'find') { caseView(c); pulses(c); }
-        else caseView(c);
-      }, close:() => clearInterval(pulseT)});
+      sync:(sy, c, i, step) => { if (APP.case?.id !== c.id) return; if (!STG.active()) stageOn(c, {noView:true}); STG.act(sy, step, c); },
+      unfollow:() => STG.rest(), close:() => STG.rest()});
   };
   setup();
 }
