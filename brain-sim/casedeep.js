@@ -242,7 +242,7 @@ const CASE={
  ich:{pearl:['Putaminal bleeds are the most common hypertensive ICH (about a third).']},
  ichw:{ev:['Warfarin: 4-factor PCC (dosed by INR and weight) plus vitamin K 10 mg IV. FFP is slower and needs large volume. Recheck INR 15 to 30 minutes after PCC.']},
  ichc:{pearl:['Do not put in an EVD alone for a large cerebellar clot: draining from above can pull the cerebellum upward through the tentorium. Surgery decompresses the cause.']},
- ichap:{ev:['Factor Xa inhibitors: andexanet alfa gave better hemostasis than usual care but more thrombotic events, including ischemic strokes (ANNEXA-I, 2024); 4-factor PCC 50 units/kg is the common alternative.']},
+ ichap:{ev:['Factor Xa inhibitors: andexanet alfa gave better hemostasis than usual care but more thrombotic events, including ischemic strokes (ANNEXA-I, 2024); it was withdrawn from the US market in December 2025, so 4-factor PCC 50 units/kg is the US choice.']},
  ichl:{ev:['CLEAR III: alteplase through the EVD cleared ventricular blood and reduced death but did not improve good function overall.']},
  ichpo:{ddx:['Pinpoint pupils plus coma: also opioid overdose and organophosphate poisoning. Pinpoint pupils that still react point to the pons.']},
  ichaa:{look:['Transient focal neurological episodes ("amyloid spells"): spreading tingling or weakness lasting minutes from small cortical bleeds or superficial siderosis. They look like TIAs: do not give thrombolysis or start antithrombotics without imaging.'],ev:['Boston criteria 2.0: lobar microbleeds, cortical superficial siderosis and white matter features on MRI in someone 50 or older make CAA probable.']},

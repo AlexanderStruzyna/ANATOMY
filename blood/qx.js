@@ -152,7 +152,7 @@ window.EXAMX_Q = [
 ['Coagulation', 'A bleeding patient on apixaban has a normal INR. What does that tell you?',
  ['Nothing: the INR does not exclude a direct oral anticoagulant; check a calibrated anti-Xa', 'The drug has worn off', 'The patient has not taken the drug', 'Reversal is not needed'],
  'Factor Xa inhibitors often leave the INR normal. A calibrated anti-Xa (or dabigatran thrombin time) shows the drug effect.',
- ['Drug can be present with a normal INR.', 'Non-adherence cannot be concluded from the INR.', 'Life-threatening bleeding may still need andexanet or PCC.']],
+ ['Drug can be present with a normal INR.', 'Non-adherence cannot be concluded from the INR.', 'Life-threatening bleeding may still need 4-factor PCC.']],
 ['Coagulation', 'Which pattern best fits overt DIC?',
  ['Low platelets, long PT and aPTT, low fibrinogen, very high D-dimer', 'Low platelets with normal PT, aPTT and fibrinogen', 'Long aPTT alone with normal platelets', 'High fibrinogen with a normal D-dimer'],
  'DIC consumes platelets AND factors AND fibrinogen while breaking down fibrin. The ISTH score uses exactly these four. Treat the cause; replace only for bleeding or procedures.',

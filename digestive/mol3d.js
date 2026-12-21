@@ -7,7 +7,7 @@
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
-import {SCENES, SUGGEST} from './mol3dscn.js?v=220';
+import {SCENES, SUGGEST} from './mol3dscn.js?v=221';
 const ME = document.querySelector('script[src*="mol3d.js"]'), SIM = ME?.dataset.sim || '';
 let THREE, OrbitControls;
 async function libs() {

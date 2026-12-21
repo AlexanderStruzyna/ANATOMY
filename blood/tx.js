@@ -38,7 +38,7 @@
   // ---- reversal and anticoagulation ----
   T('vitk', 'Vitamin K 10 mg IV', 'Reversal', {d: 'Slow intravenous vitamin K.', eff: {inr: -1.5, pt: -18}, t: 360,
     note: 'Takes 6\u201312 hours to work, which is why it is given alongside PCC in bleeding, and alone when there is no bleeding. Useless for direct oral anticoagulants.'});
-  T('andexanet', 'Andexanet alfa', 'Reversal', {d: 'Specific reversal for apixaban and rivaroxaban (4-factor PCC where it is unavailable).', eff: {axa: -1, inr: -0.4}, t: 20,
+  T('andexanet', 'Andexanet alfa', 'Reversal', {d: 'Specific reversal for apixaban and rivaroxaban. Withdrawn from the US market in December 2025 (FDA: clotting risks outweigh benefits); still used in some other countries. In the US use 4-factor PCC.', eff: {axa: -1, inr: -0.4}, t: 20,
     note: 'For life-threatening bleeding only: it is thrombogenic and expensive. Idarucizumab is the equivalent for dabigatran.'});
   T('txa', 'Tranexamic acid 1 g', 'Reversal', {d: 'Given within 3 hours of injury.', eff: {dd: -2}, t: 20,
     note: 'Reduces death from bleeding in trauma and in postpartum hemorrhage when given early. Given after 3 hours it stops helping and may harm.'});

@@ -1,4 +1,4 @@
-import {TX2} from './cases2.js?v=214';
+import {TX2} from './cases2.js?v=221';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
 // dev = device it places. Cases decide which steps are right, in what order, and which are harmful.
@@ -26,7 +26,7 @@ export const TX = {
   blood:{n:'Massive transfusion (1:1:1)', cat:'Fluids and blood', why:'Replace blood with blood: red cells, plasma and platelets in balanced ratio; warm it; give calcium.'},
   permissive:{n:'Permissive hypotension (SBP 70–90)', cat:'Fluids and blood', why:'In rupture or uncontrolled bleeding, keep the BP just enough for mentation: higher pressure pops the clot and dilutes clotting factors.'},
   txa:{n:'Tranexamic acid', cat:'Fluids and blood', why:'Within 3 hours of trauma: 1 g over 10 minutes then 1 g over 8 hours.'},
-  reverse:{n:'Reverse anticoagulation (PCC, vitamin K)', cat:'Fluids and blood', why:'Life-threatening bleeding on warfarin: 4-factor PCC plus IV vitamin K. Andexanet or PCC for factor Xa inhibitors.'},
+  reverse:{n:'Reverse anticoagulation (PCC, vitamin K)', cat:'Fluids and blood', why:'Life-threatening bleeding on warfarin: 4-factor PCC plus IV vitamin K. 4-factor PCC for factor Xa inhibitors (andexanet alfa was withdrawn from the US market in December 2025).'},
   calcium:{n:'IV calcium', cat:'Fluids and blood', why:'Citrate in transfused blood binds calcium; low ionized calcium worsens bleeding and contractility.'},
   // drugs
   esmolol:{n:'IV beta-blocker (esmolol / labetalol)', cat:'Drugs', why:'In dissection, lower the heart rate below 60 first to reduce the force of each beat (dP/dt) on the aortic wall.'},

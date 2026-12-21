@@ -111,7 +111,7 @@
 - Traumatic contusion or subdural | Fall history, scalp swelling, crescent-shaped or coup-contrecoup blood.
 - Underlying tumor or vascular malformation | Hematoma out of proportion to the drug effect; CTA or MRI later.
 = CT hematoma in a patient on warfarin (raised INR), a DOAC (drug level or history of last dose) or antiplatelets, with hematoma expansion risk the main threat.
-* Reverse first: 4-factor PCC plus IV vitamin K for warfarin, andexanet or PCC for factor Xa inhibitors, idarucizumab for dabigatran. Platelet transfusion does not help on antiplatelets unless surgery is planned.
+* Reverse first: 4-factor PCC plus IV vitamin K for warfarin, 4-factor PCC for factor Xa inhibitors in the US, idarucizumab for dabigatran. Platelet transfusion does not help on antiplatelets unless surgery is planned.
 
 ## ich-cerebellar | Cerebellar hemorrhage
 @ brain-sim: ichc cblh
