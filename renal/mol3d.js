@@ -7,17 +7,21 @@
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
-import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=282';
+import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=260';
 // mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
-import {NAK} from './mol3dnak.js?v=282';
-import {KIDNEY} from './mol3dkid.js?v=282';   // real-structure kidney scenes (engine: mol3dreal.js)
-import {ALL, SUGGEST2} from './mol3dall.js?v=282';   // real-structure scenes for every simulator (template: mol3dtpl.js)
-import {ALL2, SUGGEST3} from './mol3dall2.js?v=282';   // batch 3
-import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=282';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
-const SCENES = [NAK, ...KIDNEY, ...ALL, ...ALL2, ...ALL4, ...S1.filter(s => s.id !== 'nak')];
+import {NAK} from './mol3dnak.js?v=260';
+import {KIDNEY} from './mol3dkid.js?v=260';   // real-structure kidney scenes (engine: mol3dreal.js)
+import {ALL, SUGGEST2} from './mol3dall.js?v=260';   // real-structure scenes for every simulator (template: mol3dtpl.js)
+import {ALL2, SUGGEST3} from './mol3dall2.js?v=260';   // batch 3
+import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=260';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
+import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=260';   // batch 5: more everyday US medicines
+import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=260';   // physiology scenes: the cardiac action potential and EKG
+const SCENES = [NAK, ...KIDNEY, ...PHYS, ...ALL, ...ALL2, ...ALL4, ...ALL5, ...S1.filter(s => s.id !== 'nak')];
 for (const k in SUGGEST2) SUGGEST[k] = [...new Set([...SUGGEST2[k], ...(SUGGEST3[k] || []), ...(SUGGEST[k] || [])])];
 for (const k in SUGGEST4) SUGGEST[k] = [...new Set([...(SUGGEST[k] || []).slice(0, 4), ...SUGGEST4[k], ...(SUGGEST[k] || [])])];
 for (const k in SUGGEST3) if (!SUGGEST2[k]) SUGGEST[k] = [...new Set([...(SUGGEST[k] || []).slice(0, 7), ...SUGGEST3[k], ...(SUGGEST[k] || [])])];
+for (const k in SUGGEST5) SUGGEST[k] = [...new Set([...(SUGGEST[k] || []).slice(0, 3), ...SUGGEST5[k], ...(SUGGEST[k] || [])])];
+for (const k in SUGGEST_PHYS) SUGGEST[k] = [...new Set([...(k === 'heart' ? SUGGEST_PHYS[k] : []), ...(SUGGEST[k] || []), ...SUGGEST_PHYS[k]])];
 const ME = document.querySelector('script[src*="mol3d.js"]'), SIM = ME?.dataset.sim || '';
 let THREE, OrbitControls;
 async function libs() {
@@ -123,6 +127,7 @@ display:none;flex-direction:column;background:rgba(7,11,16,.98);color:#e6eef4;bo
 #m3pan .tag{font:700 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0a1218;background:#c9a0ff;border-radius:6px;padding:2px 6px;flex:none}
 #m3pan .vw{position:relative;flex:1 1 auto;min-height:160px;background:#04070b;touch-action:none}
 #m3pan .vw.vig::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#m3pan .hud{position:absolute;right:8px;top:36px;width:min(46%,330px);pointer-events:none}#m3pan .hud:empty{display:none}@media(max-width:600px){#m3pan .hud{width:72%;top:4px;right:4px}}#m3pan .hud svg{display:block;width:100%;height:auto;background:rgba(4,8,14,.8);border:1px solid rgba(201,160,255,.4);border-radius:10px}
 #m3pan .cap{position:absolute;left:10px;right:10px;bottom:28px;pointer-events:none;display:flex;justify-content:center}
 #m3pan .cap div{max-width:640px;background:rgba(4,8,14,.78);border:1px solid rgba(201,160,255,.45);border-radius:10px;padding:7px 12px;font:600 15px/1.35 system-ui,sans-serif;color:#f2ecff;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 #m3pan .cap div:empty{display:none}#m3pan .cap b{color:#ffd27a}
@@ -151,7 +156,7 @@ function build() {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   pan = document.createElement('div'); pan.id = 'm3pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', '3D molecules');
   pan.innerHTML = `<div class="hd"><span class="tag">3D</span><select aria-label="Choose an animation"></select><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
-<div class="vw"><canvas></canvas><div class="lab"></div><div class="cyc"></div><div class="cap"><div></div></div><div class="scale"></div><div class="ld"></div></div>
+<div class="vw"><canvas></canvas><div class="lab"></div><div class="cyc"></div><div class="cap"><div></div></div><div class="hud"></div><div class="scale"></div><div class="ld"></div></div>
 <div class="ctl"><button type="button" class="bk">◀ Back</button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
 <button type="button" class="lb on" title="Show or hide labels">Labels</button><span class="alh"></span><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
@@ -194,7 +199,7 @@ function load(id, keepStep = 0) {
   R.camera.near = s.near ?? .5; R.camera.far = s.far ?? 4000; R.camera.updateProjectionMatrix();
   R.api = s.build(K, R.scene, R) || {};
   R.comp = null; R.controls.autoRotate = false; pan.querySelector('.vw').classList.toggle('vig', REAL());
-  pan.querySelector('.cyc').innerHTML = ''; pan.querySelector('.cap div').innerHTML = ''; R.capK = R.cycK = '';
+  pan.querySelector('.cyc').innerHTML = ''; pan.querySelector('.cap div').innerHTML = ''; R.capK = R.cycK = ''; { const h = pan.querySelector('.hud'); h.innerHTML = ''; delete h.dataset.k; }
   const ex = pan.querySelector('.alh'); ex.innerHTML = '';
   (R.api.buttons || []).forEach(b => { const el = document.createElement('button'); el.type = 'button'; el.textContent = b.t; el.title = b.title || ''; const sync = () => el.classList.toggle('on', !!b.get()); el.onclick = () => { b.set(!b.get()); sync(); }; b.sync = sync; sync(); ex.appendChild(el); });
   R.renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); if (s.post && REAL()) postFX(s);
@@ -251,6 +256,7 @@ function loop() {
 function overlay() {
   const c = R.api.caption ? R.api.caption(step) || '' : '', y = R.api.cycle ? R.api.cycle(step) || '' : '';
   if (c !== R.capK) { R.capK = c; pan.querySelector('.cap div').innerHTML = c; }
+  R.api.hud?.(pan.querySelector('.hud'), step);
   if (y !== R.cycK) { R.cycK = y; pan.querySelector('.cyc').innerHTML = y; }
   const ld = R.api.loading ? R.api.loading() : ''; const el = pan.querySelector('.ld'); if (el.textContent !== ld) el.textContent = ld;
 }
@@ -300,7 +306,7 @@ const KW = {nak: /na\+?\s*\/\s*k|sodium.potassium|digoxin|na.?k.?atpase/gi, sglt
   pr: /progesterone|progestin|mifepristone/gi, ar: /androgen|testosterone|finasteride|enzalutamide/gi, arom: /aromatase|letrozole|anastrozole/gi, fpps: /bisphosphonate|alendronate|zoledron|osteoclast/gi,
   xo: /xanthine|uric acid|\bgout|allopurinol|febuxostat|tumor lysis/gi, vdr: /vitamin d\b|calcitriol|rickets|osteomalacia/gi,
   kinesin: /kinesin|microtubule|axonal transport/gi, actomyosin: /actin|cross.?bridge|sarcomere|power stroke/gi, atpsyn: /atp synthase|oxidative phosphorylation|electron transport chain/gi, clot: /platelet plug|fibrin mesh|clot form/gi, gpcr: /g protein/gi};
-Object.assign(KW, KW4);
+Object.assign(KW, KW4, KW5);
 const count = (re, t) => (t.match(re) || []).length;
 function related(panel) {   // the scene that best fits an animation panel, or null
   const c = panel.cloneNode(true); c.querySelectorAll('select,button,.ctl,canvas').forEach(e => e.remove());
@@ -309,7 +315,7 @@ function related(panel) {   // the scene that best fits an animation panel, or n
   for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; const sc = count(re, title) * 4 + Math.min(4, count(re, body)) + (pref.includes(s.id) ? .5 : 0); if (sc >= 1 && sc > bs) { bs = sc; best = s; } }
   return best;
 }
-const SHORT = {v2r: 'V2 receptor', ncc: 'Thiazide target (NCC)', nak: 'Sodium-potassium pump', kinesin: 'Kinesin', actomyosin: 'Actin and myosin', atpsyn: 'ATP synthase', clot: 'A clot forming', gpcr: 'Beta receptor'};
+const SHORT = {ap: 'Action potential and EKG', a2d: 'Gabapentin target (α2δ)', txa: 'Tranexamic acid target', cn: 'Calcineurin and tacrolimus', tr: 'Thyroid hormone receptor', cyslt1: 'Leukotriene receptor', h1r: 'Histamine H1 receptor', v2r: 'V2 receptor', ncc: 'Thiazide target (NCC)', nak: 'Sodium-potassium pump', kinesin: 'Kinesin', actomyosin: 'Actin and myosin', atpsyn: 'ATP synthase', clot: 'A clot forming', gpcr: 'Beta receptor'};
 const short = s => { if (SHORT[s.id]) return SHORT[s.id]; const t = s.title.replace(/ \(real structure\)$/, ''), i = t.indexOf(':'); return (i > 0 ? t.slice(0, i) : t).slice(0, 30); };
 // buttons: study dock / heart study row (opens the list), and the animation panels (only when a scene fits what is showing)
 function tick() {
@@ -323,5 +329,36 @@ function tick() {
     if (s && b.dataset.id !== s.id) { b.dataset.id = s.id; b.textContent = '🧬 3D: ' + short(s); b.title = 'See this in 3D from the real structure: ' + s.title; b.onclick = () => open(b.dataset.id); }
   }
 }
-setInterval(tick, 1300); tick();
+// "🧬 3D" chip on the simulator's own floating info cards (a drug, a treatment, a part) when a scene covers what the card is about
+const HEADS = 'h2,h3,h4,.title,.ttl,.hd b,.card-title,b.name,strong.name,.et,[class$="title"],[class*="-title"],[class$="ttl"]';
+const floating = el => { for (let p = el; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === 'fixed' || ps === 'absolute') return true; } return false; };
+function byTitle(tx) { const pref = SUGGEST[SIM] || []; let best = null, bs = 0; for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; const n = count(re, tx) + (pref.includes(s.id) ? .5 : 0); if (n >= 1 && n > bs) { bs = n; best = s; } } return best; }
+function chips() {
+  for (const h of document.querySelectorAll(HEADS)) {
+    if (h.closest('#m3pan,#cvpan,#cwpan,#oppanel,#exam-x,#expanel,.sdock,.studyrow,select') || !h.offsetParent) continue;
+    const tx = h.textContent.trim(); if (h.dataset.m3t === tx) continue; h.dataset.m3t = tx;
+    const par = h.parentElement, ps = par && getComputedStyle(par), row = ps && /flex/.test(ps.display) && !/column/.test(ps.flexDirection) && par.children.length > 1, host = row ? par : h;
+    let nx = host.nextElementSibling; if (nx && nx.classList.contains('cvchip')) nx = nx.nextElementSibling; if (nx && nx.classList.contains('m3chip')) nx.remove();
+    if (!tx || tx.length > 120 || !floating(h)) continue;
+    const s = byTitle(tx); if (!s) continue;
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'm3chip'; c.textContent = '🧬 3D: ' + short(s); c.title = 'See this in 3D from the real structure: ' + s.title;
+    c.onclick = e => { e.stopPropagation(); open(s.id); };
+    const after = host.nextElementSibling && host.nextElementSibling.classList.contains('cvchip') ? host.nextElementSibling : host; after.insertAdjacentElement('afterend', c);
+  }
+}
+if (!document.getElementById('m3chipcss')) { const st = document.createElement('style'); st.id = 'm3chipcss'; st.textContent = '.m3chip{display:block;width:max-content;max-width:100%;margin:4px 4px 2px 0;background:#1a1530;color:#efe6ff;border:1px solid #c9a0ff;border-radius:14px;padding:3px 10px;font:600 12.5px system-ui,sans-serif;cursor:pointer;white-space:normal;text-align:left}.m3chip:hover{background:#2a2050}#m3hint{position:fixed;left:8px;bottom:46px;z-index:9000;display:none;gap:0;max-width:min(92vw,380px);background:#1a1530;border:1px solid #c9a0ff;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.55);overflow:hidden}#m3hint button{background:none;border:0;color:#efe6ff;font:600 13.5px system-ui,sans-serif;padding:9px 12px;cursor:pointer;text-align:left}#m3hint .x{border-left:1px solid rgba(201,160,255,.35);color:#b9a8d8}#m3hint button:hover{background:#2a2050}'; document.head.appendChild(st); }
+// tap a medicine, treatment or case anywhere in the simulator: if a scene covers it, offer it for a few seconds (bottom left, out of the way)
+let hintT = 0;
+function hint(s) {
+  let h = document.getElementById('m3hint'); if (!h) { h = document.createElement('div'); h.id = 'm3hint'; h.innerHTML = '<button type="button" class="go"></button><button type="button" class="x" aria-label="Dismiss">✕</button>'; document.body.appendChild(h);
+    h.querySelector('.x').onclick = () => { h.style.display = 'none'; }; h.querySelector('.go').onclick = () => { h.style.display = 'none'; open(h.dataset.id); }; }
+  h.dataset.id = s.id; h.querySelector('.go').textContent = '🧬 See it in 3D: ' + short(s); h.querySelector('.go').title = s.title; h.style.display = 'flex';
+  clearTimeout(hintT); hintT = setTimeout(() => { h.style.display = 'none'; }, 14000);
+}
+addEventListener('click', e => { try {
+  const el = e.target.closest && e.target.closest('button,li,[role="option"],.medrow,summary'); if (!el || el.closest('#m3pan,#m3hint,#cvpan,#cwpan,.sdock,.studyrow,nav,#simnav') || el.matches('.m3,.m3b,.m3chip,.cvchip')) return;
+  const tx = el.textContent.trim(); if (tx.length < 3 || tx.length > 220) return;
+  const s = byTitle(tx); if (s && !(pan && pan.style.display !== 'none' && cur && cur.id === s.id)) hint(s);
+} catch (err) {} }, true);
+setInterval(() => { tick(); try { chips(); } catch (e) {} }, 1300); tick();
 if (/[?&]mol=/.test(location.search)) { const go = () => setTimeout(() => open(new URLSearchParams(location.search).get('mol')), 800); document.readyState === 'complete' ? go() : addEventListener('load', go); }
