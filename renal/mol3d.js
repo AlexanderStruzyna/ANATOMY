@@ -310,9 +310,10 @@ Object.assign(KW, KW4, KW5);
 const count = (re, t) => (t.match(re) || []).length;
 function related(panel) {   // the scene that best fits an animation panel, or null
   const c = panel.cloneNode(true); c.querySelectorAll('select,button,.ctl,canvas').forEach(e => e.remove());
-  const title = [...panel.querySelectorAll('select')].map(s => s.selectedOptions[0]?.textContent || '').join(' ') + ' ' + [...c.querySelectorAll('h3,h4,.title,.ti,.nm')].map(e => e.textContent).join(' ');
+  const title = [...panel.querySelectorAll('select')].map(s => s.selectedOptions[0]?.textContent || '').join(' ') + ' ' + [...c.querySelectorAll('h3,h4,.title,.ti,.nm,b.st')].map(e => e.textContent).join(' ');
   const body = c.textContent || '', pref = SUGGEST[SIM] || []; let best = null, bs = 0;
-  for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; const sc = count(re, title) * 4 + Math.min(4, count(re, body)) + (pref.includes(s.id) ? .5 : 0); if (sc >= 1 && sc > bs) { bs = sc; best = s; } }
+  for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; let sc = count(re, title) * 4 + Math.min(4, count(re, body)) + (pref.includes(s.id) ? .5 : 0); { const at = body.search(new RegExp(re.source, 'i')); if (sc && at >= 0) sc += 1.5 * (1 - Math.min(1, at / 400)); }   // what the text names first counts more
+    if (sc >= 1 && sc > bs) { bs = sc; best = s; } }
   return best;
 }
 const SHORT = {ap: 'Action potential and EKG', a2d: 'Gabapentin target (α2δ)', txa: 'Tranexamic acid target', cn: 'Calcineurin and tacrolimus', tr: 'Thyroid hormone receptor', cyslt1: 'Leukotriene receptor', h1r: 'Histamine H1 receptor', v2r: 'V2 receptor', ncc: 'Thiazide target (NCC)', nak: 'Sodium-potassium pump', kinesin: 'Kinesin', actomyosin: 'Actin and myosin', atpsyn: 'ATP synthase', clot: 'A clot forming', gpcr: 'Beta receptor'};
