@@ -17,8 +17,8 @@
     for (const b of document.querySelectorAll('button.alook')) paint(b);
   };
   const paint = b => {
-    b.textContent = real ? '🎞 Realistic' : '◻ Simple';
-    b.title = real ? 'Realistic look: real cell and tissue detail, moving organelles, wet light. Tap for the simple look.' : 'Simple look: clear flat drawings. Tap for the realistic look.';
+    b.textContent = real ? '🎞 Realistic' : '◻ Simple diagram';
+    b.title = real ? 'Realistic look: real cell and tissue detail, moving organelles, wet light. Tap for the simple look.' : 'Simple look: a flat textbook diagram (flat colors, crisp outlines, no shading or texture). Tap for the realistic look.';
     b.setAttribute('aria-pressed', String(real)); b.classList.toggle('on', real);
   };
   const button = (cls = '') => {
