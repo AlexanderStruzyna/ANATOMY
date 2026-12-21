@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>walkscan sheet</title><style>body{margin:0;background:#111;color:#ccc;font:12px system-ui}div{display:inline-block;margin:4px;text-align:center}canvas{display:block;width:260px;height:260px}</style></head><body>
+<!-- Test page: every test picture of walkscan.js. /tools/casewalk/scan.html?k=us (ct, mri, us, xray) -->
+<script src="../../walkscan.js"></script><script>
+const k = new URLSearchParams(location.search).get('k') || 'us';
+const L = {us: ['gb|stone', 'gb|thick', 'kidney|stone', 'kidney|cyst', 'kidney|mass', 'kidney|small', 'kidney|', 'liver|cirr', 'liver|mass', 'liver|', 'panc|panc', 'abd|bleed', 'app|app', 'pelvis|', 'heart|fluid', 'neck|goiter', 'neck|nodule', 'neck|para', 'vessel|', 'limb|nerve', 'limb|fracture'],
+ ct: ['neck|nodule', 'neck|para', 'panc|panc', 'gb|thick', 'liver|mass', 'liver|cirr', 'abd|fluid', 'abd|bleed', 'abd|air', 'kidney|stone', 'adrenal|adrenal', 'spleen|spleen', 'app|app', 'bowel|bowel', 'bowel|isch', 'abd|', 'chest|pe', 'chest|fluid', 'chest|consol', 'head|bleed', 'head|infarct', 'head|mass', 'head|pit', 'head|sdh', 'spine|fracture', 'limb|fracture', 'hip|'],
+ mri: ['neck|goiter', 'head|infarct', 'head|bleed', 'head|mass', 'head|pit', 'spine|disc', 'spine|fracture', 'spine|cord', 'limb|', 'panc|panc', 'liver|mass', 'adrenal|adrenal'],
+ xray: ['chest|air', 'chest|fluid', 'chest|consol', 'chest|', 'abd|bowel', 'kidney|stone', 'abd|', 'limb|fracture', 'limb|joint', 'hip|', 'spine|']}[k];
+for (const s of L) { const [r, f] = s.split('|'); let o; try { o = WalkScan.img(k, r, f); } catch (e) { document.body.append(s + ' ERR ' + e.message); continue; } const d = document.createElement('div'); const c = o.cv; const x = c.getContext('2d'); x.strokeStyle = '#ffd34a'; x.lineWidth = 2; x.beginPath(); x.arc(o.fx, o.fy, 16, 0, 7); x.stroke(); d.append(c, s + ': ' + o.lab); d.style.width = '264px'; document.body.append(d); }
+window.__done = 1;
+</script></body></html>

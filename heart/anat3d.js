@@ -279,7 +279,14 @@
       else { parent.updateWorldMatrix(true, false); h.matrix.copy(parent.matrixWorld); h.visible = visChain(parent); }
       h.matrixWorldNeedsUpdate = true;
     });
-    for (var i = 0; i < ITEMS.length; i++) { var x = ITEMS[i]; if (x.follow && x.anchor) { var v = x.on && visChain(x.anchor) && (!x.anchor.material || x.anchor.material.visible !== false); if (x.mesh.visible !== v) { x.mesh.visible = v; redraw(); } } }
+    // while the simulator shows a few parts on their own (a case close-up), extras stay only where their own organ is still solid:
+    // loose sheets and lymph nodes hanging in empty space look like debris
+    var iso = !!(X.S && ((X.S.focus && X.S.focus.mode === 'hide') || X.S.iso));
+    for (var i = 0; i < ITEMS.length; i++) { var x = ITEMS[i], am = x.anchor && x.anchor.material;
+      if (!(x.follow && x.anchor) && !iso && !x.isoOff) continue;
+      var v = x.on && (!(x.follow && x.anchor) || (visChain(x.anchor) && (!am || am.visible !== false)));
+      if (v && iso && x.mesh !== sel) v = !!x.anchor && visChain(x.anchor) && !!am && am.visible !== false && !(am.transparent && am.opacity < 0.3);
+      x.isoOff = iso; if (x.mesh.visible !== v) { x.mesh.visible = v; redraw(); } }
     if (sel) { var t = performance.now() / 1000; sel.material.userData.selU.value = 0.35 + 0.3 * Math.sin(t * 5); }
   }
   function loop() { if (built) sync(); requestAnimationFrame(loop); }
