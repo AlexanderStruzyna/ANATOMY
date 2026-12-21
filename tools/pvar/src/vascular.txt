@@ -1,0 +1,86 @@
+# Vascular simulator variants
+
+## vascular dissA
+### 🤰 | Pregnant, 32 weeks, Marfan syndrome
+> Same type A dissection at 32 weeks in a patient with Marfan syndrome.
+- tx | Emergency surgery; at this gestation, cesarean delivery is often done right before aortic repair in the same operating room.
+- target | Heart rate under 60 and systolic BP 100 to 120 with IV labetalol or esmolol.
+* Pregnancy is a high-risk time for dissection in Marfan.
+
+### 👵 | 88 years old, frail
+> Same dissection in a frail 88-year-old.
+- tx | Surgery is still the only cure, but mortality is higher; goals of care discussion is essential.
+* Age is a factor in a shared decision.
+
+### 💊 | On apixaban for AF
+> Same dissection in a patient on apixaban.
+- tx | Reverse anticoagulation for surgery (PCC); surgery should not be delayed.
+* Anticoagulation increases bleeding during repair.
+
+## vascular aaa
+### 👩 | 70-year-old woman
+> Same aneurysm, but in a 70-year-old woman, 5.2 cm.
+- target | Repair threshold is lower in women (5.0 cm) because rupture occurs at smaller sizes.
+* Women's aneurysms rupture smaller.
+
+### 🫘 | Kidney disease, eGFR 30
+> Same aneurysm in a patient with eGFR 30.
+- tx | EVAR needs contrast; minimize volume and hydrate.
+* Contrast kidney injury is a risk with EVAR.
+
+### 🚬 | Still smoking
+> Same aneurysm in a heavy smoker.
+- tx | Stop smoking: it speeds aneurysm growth.
+* Smoking is the main modifiable risk factor.
+
+## vascular ali
+### 💓 | AF, on no anticoagulant
+> Same acute limb ischemia in a patient with untreated atrial fibrillation.
+- tx | Heparin bolus and infusion now; embolectomy or catheter-directed therapy.
+- tx | Long-term anticoagulation.
+* AF is the most common source of limb emboli.
+
+### 🦵 | Previous leg bypass graft
+> Same acute ischemia in a patient with a previous fem-pop bypass.
+- ddx | Graft thrombosis.
+- tx | Thrombolysis or surgical revision.
+* Graft occlusion is different from native embolus.
+
+### 🔪 | Recent brain surgery
+> Same acute ischemia after brain surgery last week.
+- avoid | No thrombolysis; surgical embolectomy instead, and agree with neurosurgery whether any heparin is safe.
+* Thrombolysis contraindications shape the choice.
+
+## vascular dvt
+### 🤰 | Pregnant, 20 weeks
+> Same DVT in pregnancy.
+- tx | LMWH throughout pregnancy and at least 6 weeks postpartum (minimum 3 months total).
+- avoid | No warfarin or DOACs in pregnancy.
+* LMWH does not cross the placenta.
+
+### 🎗️ | Active cancer
+> Same DVT in a patient with active cancer.
+- tx | DOAC (apixaban, rivaroxaban, edoxaban) or LMWH; LMWH is often safer in unresected GI or urinary tract cancers, where DOACs bleed more.
+* Cancer clots recur more.
+
+### 🫘 | Kidney failure, eGFR 15
+> Same DVT in a patient with eGFR 15.
+- tx | Unfractionated heparin then warfarin, or apixaban with caution; avoid LMWH and most DOACs.
+* Many anticoagulants rely on the kidney.
+
+## vascular sah
+### 🤰 | Pregnant, 30 weeks
+> Same SAH at 30 weeks.
+- tx | Treat the aneurysm first (coiling or clipping); obstetric decision on delivery depends on the fetus and mother.
+- watch | Nimodipine is usually still given after weighing the risks; watch BP closely because low BP harms both the brain and the placenta.
+* The aneurysm comes first.
+
+### 💊 | On warfarin
+> Same SAH in a patient on warfarin.
+- tx | Reverse with PCC and vitamin K.
+* Reversal reduces rebleeding risk.
+
+### 👵 | 80 years old
+> Same SAH in an 80-year-old.
+- tx | Coiling preferred over clipping in older patients.
+* Endovascular treatment is less invasive.

@@ -1,0 +1,80 @@
+# Skeletal simulator variants
+
+## musculoskeletal nof
+### 💊 | On apixaban
+> Same hip fracture in a patient on apixaban.
+- tx | Surgery within 24 to 48 hours; hold apixaban for 48 hours if possible, but do not delay surgery longer than needed.
+- avoid | Spinal anesthesia needs a longer gap (often 72 hours) after a DOAC.
+* Hip surgery should not be delayed beyond 48 hours.
+
+### 🧠 | Dementia, nursing home
+> Same hip fracture in a patient with dementia.
+- tx | Surgery still reduces pain and helps nursing; fascia iliaca block for pain.
+- watch | Delirium prevention: avoid benzodiazepines, keep glasses and hearing aids.
+* Dementia is not a reason to avoid surgery.
+
+### 🏍️ | 35-year-old, high-energy crash
+> Same fracture in a young adult after a motorcycle crash.
+- tx | Urgent reduction and fixation (within hours) to protect blood supply to the femoral head.
+* In the young, save the head.
+
+## musculoskeletal leg-compartment
+### 💤 | Sedated in the ICU
+> Same compartment syndrome in a sedated ICU patient.
+- test | Measure compartment pressures; delta pressure (diastolic BP minus compartment pressure) under 30 mmHg.
+* Sedated patients cannot report pain.
+
+### 🧒 | 10-year-old with a tibia fracture
+> Same compartment syndrome in a child.
+- watch | The "3 As" in children: anxiety, agitation and increasing analgesia needs.
+* Children may not describe pain clearly.
+
+### 💊 | On warfarin
+> Same compartment syndrome in a patient on warfarin.
+- watch | Can occur without a fracture (bleeding into the muscle).
+* Anticoagulation raises risk.
+
+## musculoskeletal pelvis-apc
+### 🤰 | Pregnant, 30 weeks
+> Same open-book pelvic fracture at 30 weeks.
+- watch | Placental abruption and fetal injury; uterine displacement.
+- tx | Binder still used; fetal monitoring.
+* Treat the mother first.
+
+### 👵 | 80 years old on apixaban
+> Same fracture in an 80-year-old on apixaban.
+- tx | Reverse anticoagulation; angioembolization often needed.
+* Older adults bleed more.
+
+### 🧒 | 12-year-old
+> Same fracture in a child.
+- watch | Children compensate for blood loss until they suddenly crash.
+* Tachycardia is the early sign.
+
+## musculoskeletal open-fracture
+### 🩸 | Diabetes and smoking
+> Same open tibia fracture in a smoker with diabetes.
+- watch | Higher infection and nonunion rates.
+- tx | Same antibiotics; glucose control.
+* Comorbidities slow healing.
+
+### 🚨 | Anaphylaxis to penicillin
+> Same open fracture with penicillin anaphylaxis.
+- tx | Clindamycin instead of cefazolin, plus gram-negative cover that is not a penicillin (an aminoglycoside or aztreonam) for a Gustilo III wound. Tetanus prophylaxis as usual.
+* Choose antibiotics by allergy.
+
+### 🌾 | Farm injury
+> Same open fracture from a farm accident.
+- tx | Add anaerobic cover (penicillin or metronidazole) for soil contamination; tetanus prophylaxis.
+* Farm injuries carry clostridial risk.
+
+## musculoskeletal pathological-fracture
+### ❓ | No known cancer
+> Same femur fracture through a bone lesion in a patient with no known cancer.
+- test | Biopsy before fixation; whole body imaging; myeloma screen.
+* Do not nail a primary bone sarcoma.
+
+### 🩸 | Myeloma
+> Same fracture in myeloma.
+- test | Check calcium and kidney function.
+* Myeloma bone disease is lytic.
