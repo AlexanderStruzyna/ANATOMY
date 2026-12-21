@@ -3,7 +3,7 @@
 // a see-through view with the backbone ribbon and key amino acids, a lipid bilayer cut open toward the camera, moving
 // ions in the water on each side, and gives the scene script helpers for ions, ball-and-stick molecules and labels.
 // Units: Å. y is the membrane normal, up = outside the cell, y = 0 the middle of the membrane.
-import {cellStage} from './mol3dcell.js?v=245';
+import {cellStage} from './mol3dcell.js?v=250';
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
 export const win = (u, a, b) => ease((u - a) / (b - a));
@@ -12,7 +12,7 @@ const HCOL = [0xff6b6b, 0xff8f4d, 0xffb43b, 0xffd43b, 0xc8e34b, 0x8fdc5a, 0x51cf
 export const ION = {Na: 0xffb23a, K: 0xb27aff, Cl: 0x46e05a, Ca: 0xf2f2f2, H2O: 0x5ab8ff};
 
 export function realScene(cfg) {
-  return {id: cfg.id, title: cfg.title, post: {ao: cfg.ao ?? 6, aoT: 3, dof: false}, scale: cfg.scale, fog: cfg.fog ?? .0016, near: 2, far: 3000, cam: cfg.cam, steps: cfg.steps,
+  return {id: cfg.id, title: cfg.title, about: cfg.about, post: {ao: cfg.ao ?? 6, aoT: 3, dof: false}, scale: cfg.scale, fog: cfg.fog ?? .0016, near: 2, far: 3000, cam: cfg.cam, steps: cfg.steps,
     build(K, sc, R) { return build(cfg, K, sc, R); }};
 }
 
@@ -93,7 +93,7 @@ function build(cfg, K, sc, R) {
       // bonds inside the residue
       for (let i = 0; i < atoms.length; i++) for (let j = i + 1; j < atoms.length; j++) { const A = P3(atoms[i]), B = P3(atoms[j]), d = A.distanceTo(B); if (d < 1.9) { const c = new T.Mesh(new T.CylinderGeometry(.25, .25, d, 6), new T.MeshStandardMaterial({color: 0xd8dde6, roughness: .4})); c.position.copy(A).lerp(B, .5); c.lookAt(B); c.rotateX(Math.PI / 2); g.add(c); } }
       const c = atoms.reduce((s, a) => s.add(P3(a)), V()).multiplyScalar(1 / atoms.length); keyG.add(g);
-      const L = labs[k]; if (L && (L.t || L.s)) K.label(L.t || k, () => { pg.updateMatrixWorld(); return pg.localToWorld(c.clone().add(V(0, 2.2, 0))); }, {when: s => xr && (!L.s || L.s.includes(s))}); }
+      const L = labs[k] ?? (cfg.autoKeyLabels ? {t: k, s: cfg.autoKeyLabels} : null); if (L && (L.t || L.s)) K.label(L.t || k, () => { pg.updateMatrixWorld(); return pg.localToWorld(c.clone().add(V(0, 2.2, 0))); }, {when: s => xr && (!L.s || L.s.includes(s))}); }
     keyG.visible = false;
   }
   // ---------- ⚛ every heavy atom as a sphere (instanced), carbons tinted by chain or domain

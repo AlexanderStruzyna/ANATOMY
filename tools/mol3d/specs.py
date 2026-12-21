@@ -61,3 +61,69 @@ SPECS = {
         {'pdb': '7DW9', 'name': 'Gbg', 'tris': 90000, 'frame_of': 0, 'nofoot': True, 'chains': {'B': ['Gβ', 0x6cc48a], 'Y': ['Gγ', 0xd8c45a]}},
     ]},
 }
+
+# ---------------------------------------------------------------------------------------------- batch 2: all simulators
+def gpcr(pdb, src, rec, ga, gbg, lig, pep=None, rname='Receptor', gname='Gαs', rcol=0x5b9be8, **kw):
+    """Receptor (+ peptide hormone chain), Gα and Gβγ as three parts so the G protein can leave."""
+    ch = {rec: [rname, rcol]}; p0 = {'pdb': pdb, 'name': 'R', 'chains_frame': [rec], 'inside': [(ga, 100), (gbg[0], 100)], 'chains': ch, 'tris': 90000, 'nkey': 6, **kw}
+    if pep: ch[pep] = ['Hormone', 0xff5d8f]; p0['nosurf'] = [pep]; p0['ligands'] = {'lig': ('*', pep)}
+    else: p0['ligands'] = {'lig': (lig, rec)}
+    p0['autokey'] = 'lig'
+    gcols = [0x6cc48a, 0xd8c45a]
+    return {'source': src, 'parts': [p0,
+        {'pdb': pdb, 'name': 'Ga', 'frame_of': 0, 'nofoot': True, 'tris': 50000, 'chains': {ga: [gname, 0xe88a5a]}},
+        {'pdb': pdb, 'name': 'Gbg', 'frame_of': 0, 'nofoot': True, 'tris': 50000, 'chains': {c: [n, gcols[i]] for i, (c, n) in enumerate(zip(gbg, ['Gβ', 'Gγ']))}}]}
+
+SPECS.update({
+    'b1ar': gpcr('7JJO', 'RCSB PDB 7JJO (β1-adrenergic receptor, isoproterenol, Gs)', 'R', 'A', ['B', 'G'], '5FW', rname='β1 receptor'),
+    'b2ar': gpcr('7DHI', 'RCSB PDB 7DHI (human β2-adrenergic receptor, salbutamol, Gs)', 'R', 'A', ['B', 'G'], '68H', rname='β2 receptor'),
+    'mor': gpcr('8EF5', 'RCSB PDB 8EF5 (μ-opioid receptor, fentanyl, Gi)', 'R', 'A', ['B', 'C'], '7V7', rname='μ-opioid receptor', gname='Gαi', rcol=0x8a7be0),
+    'glp1r': gpcr('7KI0', 'RCSB PDB 7KI0 (human GLP-1 receptor, semaglutide, Gs)', 'R', 'A', ['B', 'G'], None, pep='P', rname='GLP-1 receptor', rcol=0x4fb0c0),
+    'otr': gpcr('7RYC', 'RCSB PDB 7RYC (human oxytocin receptor, oxytocin, Gq-type G protein)', 'O', 'D', ['C'], None, pep='L', rname='Oxytocin receptor', gname='Gαq', rcol=0xd07ab8),
+    'at1r': {'source': 'RCSB PDB 4ZUD (human angiotensin II type 1 receptor with olmesartan)', 'parts': [
+        {'pdb': '4ZUD', 'name': 'AT1R', 'excl': [('A', 1000, 1200)], 'outside': [('A', 17), ('A', 18), ('A', 19), ('A', 20)], 'chains': {'A': ['AT1 receptor', 0x5b9be8]}, 'ligands': {'lig': ('OLM', 'A')}, 'autokey': 'lig', 'tris': 120000}]},
+    'cav': {'source': 'RCSB PDB 6JPA (L-type calcium channel Cav1.1 with verapamil)', 'parts': [
+        {'pdb': '6JPA', 'name': 'Cav', 'chains_frame': ['A'], 'chains': {'A': ['α1 subunit (the pore)', 0x4f9be0], 'F': ['α2δ subunit', 0x8fd06a], 'E': ['γ subunit', 0xd8c45a], 'B': ['β subunit', 0xe88a5a], 'C': ['β subunit ', 0xe88a5a]},
+         'ligands': {'lig': ('4YH', 'A', 1915)}, 'ions': {'ca': ('CA', 'A')}, 'autokey': 'lig', 'tris': 200000}]},
+    'nav15': {'source': 'RCSB PDB 6UZ0 (cardiac sodium channel Nav1.5 with flecainide)', 'parts': [
+        {'pdb': '6UZ0', 'name': 'Nav', 'chains': {'A': ['Nav1.5', 0x4fb0c0]}, 'ligands': {'lig': ('K4D', 'A')}, 'autokey': 'lig', 'tris': 170000,
+         'domains': [('Domain I', 'A', 119, 430, 0x4f9be0), ('Domain II', 'A', 690, 945, 0x47b3a2), ('Domain III', 'A', 1190, 1480, 0x8fd06a), ('Domain IV', 'A', 1510, 1790, 0xd8a45a)]}]},
+    'gabaa': {'source': 'RCSB PDB 6HUP (human GABA-A receptor α1β3γ2 with GABA and diazepam)', 'parts': [
+        {'pdb': '6HUP', 'name': 'GABAA', 'axis': 'sym', 'chains': {'A': ['α1 subunit', 0x4f9be0], 'B': ['β3 subunit', 0xe88a5a], 'C': ['γ2 subunit', 0x8fd06a], 'D': ['α1 subunit ', 0x5fa8e8], 'E': ['β3 subunit ', 0xe89a6a]},
+         'ligands': {'lig': ('DZP', 'D', 2001), 'gaba': ('ABU', 'B'), 'gaba2': ('ABU', 'E')}, 'autokey': 'lig', 'tris': 190000}]},
+    'nmda': {'source': 'RCSB PDB 7EU7 (human GluN1-GluN2A NMDA receptor with glutamate, glycine and S-ketamine)', 'parts': [
+        {'pdb': '7EU7', 'name': 'NMDA', 'axis': 'sym', 'chains': {'A': ['GluN1', 0x4f9be0], 'B': ['GluN2A', 0xe88a5a], 'C': ['GluN1 ', 0x5fa8e8], 'D': ['GluN2A ', 0xe89a6a]},
+         'tm': [(c, 560, 580) for c in 'ABCD'] + [(c, 630, 655) for c in 'ABCD'],
+         'ligands': {'lig': ('JC9', 'D'), 'glu': ('GLU', 'B', 904), 'glu2': ('GLU', 'D', 904), 'gly': ('GLY', 'A', 910), 'gly2': ('GLY', 'C', 910)}, 'autokey': 'lig', 'tris': 210000}]},
+    'nachr': {'source': 'RCSB PDB 6UWZ (muscle-type nicotinic acetylcholine receptor with α-bungarotoxin)', 'parts': [
+        {'pdb': '6UWZ', 'name': 'nAChR', 'axis': 'sym', 'chains_frame': ['A', 'B', 'C', 'D', 'E'],
+         'chains': {'A': ['α subunit', 0x4f9be0], 'B': ['δ subunit', 0x8fd06a], 'C': ['β subunit', 0xd8c45a], 'D': ['α subunit ', 0x5fa8e8], 'E': ['γ subunit', 0x47b3a2], 'F': ['α-bungarotoxin', 0xe2506a], 'G': ['α-bungarotoxin ', 0xe2506a]}, 'tris': 200000}]},
+    'hkatp': {'source': 'RCSB PDB 5YLU (gastric H⁺/K⁺-ATPase with vonoprazan)', 'parts': [
+        {'pdb': '5YLU', 'name': 'HK', 'chains_frame': ['A'], 'chains': {'A': ['α subunit', 0x47b3a2], 'B': ['β subunit', 0xa98be0]}, 'ligands': {'lig': ('HKT', 'A')}, 'autokey': 'lig', 'tris': 180000}]},
+    # soluble enzymes and receptors (no membrane)
+    'ache': {'source': 'RCSB PDB 4EY7 (human acetylcholinesterase with donepezil)', 'membrane': False, 'parts': [
+        {'pdb': '4EY7', 'name': 'AChE', 'soluble': True, 'chains': {'A': ['Acetylcholinesterase', 0x47b3a2]}, 'ligands': {'lig': ('E20', 'A')}, 'autokey': 'lig', 'tris': 140000,
+         'keyres': {'Ser203': ('A', 203), 'His447': ('A', 447), 'Glu334': ('A', 334)}}]},
+    'hgb': {'source': 'RCSB PDB 2HHB (human deoxyhemoglobin)', 'membrane': False, 'parts': [
+        {'pdb': '2HHB', 'name': 'Hb', 'soluble': True, 'chains': {'A': ['α chain', 0xd8504a], 'B': ['β chain', 0xe8905a], 'C': ['α chain ', 0xd0606a], 'D': ['β chain ', 0xe8a06a]},
+         'ligands': {'heme' + c: ('HEM', c) for c in 'ABCD'}, 'keyres': {'His87': ('A', 87), 'His58': ('A', 58), 'His92': ('B', 92), 'His63': ('B', 63), 'Glu6': ('B', 6)}, 'tris': 140000}]},
+    'fxa': {'source': 'RCSB PDB 2W26 (human factor Xa with rivaroxaban)', 'membrane': False, 'parts': [
+        {'pdb': '2W26', 'name': 'FXa', 'soluble': True, 'chains': {'A': ['Factor Xa (protease)', 0x4f9be0], 'B': ['Light chain', 0xd8c45a]}, 'ligands': {'lig': ('RIV', 'A')}, 'autokey': 'lig', 'tris': 110000,
+         'keyres': {'Ser195': ('A', 195), 'His57': ('A', 57), 'Asp102': ('A', 102)}}]},
+    'thrombin': {'source': 'RCSB PDB 1KTS (human thrombin with dabigatran)', 'membrane': False, 'parts': [
+        {'pdb': '1KTS', 'name': 'IIa', 'soluble': True, 'chains': {'B': ['Thrombin (heavy chain)', 0xe0705a], 'A': ['Light chain', 0xd8c45a]}, 'ligands': {'lig': ('C24', 'B')}, 'autokey': 'lig', 'tris': 110000,
+         'keyres': {'Ser195': ('B', 195), 'His57': ('B', 57), 'Asp189': ('B', 189)}}]},
+    'ace': {'source': 'RCSB PDB 1O86 (human angiotensin-converting enzyme with lisinopril)', 'membrane': False, 'parts': [
+        {'pdb': '1O86', 'name': 'ACE', 'soluble': True, 'chains': {'A': ['ACE', 0x8a7be0]}, 'ligands': {'lig': ('LPR', 'A')}, 'ions': {'zn': ('ZN', 'A')}, 'autokey': 'lig', 'tris': 150000,
+         'keyres': {'His383': ('A', 383), 'His387': ('A', 387), 'Glu411': ('A', 411)}}]},
+    'hmgcr': {'source': 'RCSB PDB 1HWK (human HMG-CoA reductase with atorvastatin)', 'membrane': False, 'parts': [
+        {'pdb': '1HWK', 'name': 'HMGCR', 'soluble': True, 'chains': {'A': ['HMG-CoA reductase', 0x47b3a2], 'B': ['Second copy', 0x8fd06a]}, 'ligands': {'lig': ('117', 'A'), 'lig2': ('117', 'B')}, 'autokey': 'lig', 'tris': 170000}]},
+    'er': {'source': 'RCSB PDB 3ERT (human estrogen receptor α ligand-binding domain with 4-hydroxytamoxifen)', 'membrane': False, 'parts': [
+        {'pdb': '3ERT', 'name': 'ER', 'soluble': True, 'chains': {'A': ['Estrogen receptor α', 0xd07ab8]}, 'ligands': {'lig': ('OHT', 'A')}, 'autokey': 'lig', 'tris': 100000,
+         'domains': [('Helix 12 (the switch)', 'A', 536, 551, 0xffd166)]}]},
+    'cox2': {'source': 'RCSB PDB 3LN1 (mouse COX-2 with celecoxib)', 'membrane': False, 'parts': [
+        {'pdb': '3LN1', 'name': 'COX2', 'soluble': True, 'chains': {'A': ['COX-2', 0x4f9be0], 'B': ['Second copy', 0x47b3a2]}, 'ligands': {'lig': ('CEL', 'A'), 'lig2': ('CEL', 'B'), 'heme': ('HEM', 'A')}, 'autokey': 'lig', 'tris': 170000,
+         'keyres': {'Ser516': ('A', 516), 'Tyr371': ('A', 371), 'Arg106': ('A', 106)}}]},
+    'insr': {'source': 'RCSB PDB 6PXV (human insulin receptor with four insulins)', 'membrane': False, 'parts': [
+        {'pdb': '6PXV', 'name': 'IR', 'soluble': True, 'up': [[('A', 820, 900), ('C', 820, 900)], [('D', 1, 30), ('E', 1, 30), ('F', 1, 30), ('G', 1, 30)]], 'chains': {'A': ['Insulin receptor', 0x4f9be0], 'C': ['Second half', 0x47b3a2], 'D': ['Insulin', 0xffd166], 'E': ['Insulin ', 0xffd166], 'F': ['Insulin  ', 0xffc04a], 'G': ['Insulin   ', 0xffc04a]}, 'tris': 200000}]},
+})

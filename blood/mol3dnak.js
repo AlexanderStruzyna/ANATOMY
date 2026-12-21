@@ -26,7 +26,12 @@ const SEG = [[0, 1], 'parts', [0, .32], [.22, .55], [.5, 1], null, [0, 1]];
 const XRAY = [false, true, true, true, true, false, false];
 const HCOL = [0xff6b6b, 0xffa94d, 0xffd43b, 0xa9e34b, 0x51cf66, 0x22b8cf, 0x4dabf7, 0x748ffc, 0xb197fc, 0xf783ac];   // M1..M10
 
-export const NAK = {id: 'nak', title: 'The sodium-potassium pump (real structure)', post: {ao: 6, aoT: 3, dof: false},
+export const NAK = {id: 'nak', title: 'The sodium-potassium pump (real structure)', about: {what: 'The Na⁺/K⁺-ATPase: a large α subunit that does the pumping, a β subunit that guides it to the membrane, and a small regulator (FXYD). It is a P-type pump, meaning it phosphorylates itself on every turn.',
+    where: 'The outer membrane of every cell in the body. In kidney tubule and gut cells it sits only on the blood side, which is what gives those cells a direction.',
+    why: 'It keeps sodium low and potassium high inside cells. That gradient sets the resting membrane voltage, controls cell volume and powers almost every other transporter (SGLT2, NKCC2, the Na⁺/Ca²⁺ exchanger).',
+    how: 'Each turn uses one ATP to move 3 Na⁺ out and 2 K⁺ in. The pump opens to the inside (E1), takes up Na⁺, phosphorylates itself, flips open to the outside (E2), swaps Na⁺ for K⁺, drops the phosphate and flips back.',
+    wrong: 'With no ATP (ischemia) the pump stops: sodium and water enter, cells swell, and potassium leaks out. Insulin, β2-agonists and thyroid hormone speed it up, which pulls potassium into cells.',
+    drugs: 'Digoxin and ouabain lock it from the outside. Insulin with dextrose and albuterol are used to drive it in hyperkalemia.'}, post: {ao: 6, aoT: 3, dof: false},
   scale: 'Real structure from the Protein Data Bank (3WGU, 2ZXE, 4HYT). Scale: Å (the membrane is about 40 Å thick). One cycle takes about 10 ms; slowed about 2,500 times.',
   fog: .0016, near: 2, far: 3000,
   cam: {pos: [150, -5, 255], at: [0, -14, 0]},

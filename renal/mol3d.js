@@ -7,11 +7,13 @@
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
-import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=240';
+import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=250';
 // mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
-import {NAK} from './mol3dnak.js?v=231';
-import {KIDNEY} from './mol3dkid.js?v=245';   // real-structure kidney scenes (engine: mol3dreal.js)
-const SCENES = [NAK, ...KIDNEY, ...S1.filter(s => s.id !== 'nak')];
+import {NAK} from './mol3dnak.js?v=250';
+import {KIDNEY} from './mol3dkid.js?v=250';   // real-structure kidney scenes (engine: mol3dreal.js)
+import {ALL, SUGGEST2} from './mol3dall.js?v=250';   // real-structure scenes for every simulator (template: mol3dtpl.js)
+const SCENES = [NAK, ...KIDNEY, ...ALL, ...S1.filter(s => s.id !== 'nak')];
+for (const k in SUGGEST2) SUGGEST[k] = [...new Set([...SUGGEST2[k], ...(SUGGEST[k] || [])])];
 const ME = document.querySelector('script[src*="mol3d.js"]'), SIM = ME?.dataset.sim || '';
 let THREE, OrbitControls;
 async function libs() {
@@ -103,7 +105,11 @@ function kit(R) {
 }
 
 // ---------------------------------------------------------------- player
-const CSS = `#m3pan{position:fixed;z-index:9997;left:60px;top:50px;width:min(820px,calc(100vw - 20px));height:min(680px,calc(100vh - 60px));height:min(680px,calc(100dvh - 60px));min-width:280px;min-height:320px;
+// the scene's explainer: what it is, where it sits, why it matters, how it works (open on the first step, folded after)
+const ABK = [['what', 'What it is'], ['where', 'Where it is'], ['why', 'Why it matters'], ['how', 'How it works'], ['wrong', 'When it goes wrong'], ['drugs', 'Drugs that act here']];
+function about(s, step) { const a = s.about; if (!a) return ''; return `<details class="ab"${step === 0 ? ' open' : ''}><summary>📖 What, where, why, how</summary>${ABK.filter(([k]) => a[k]).map(([k, t]) => `<p><b>${t}.</b> ${a[k]}</p>`).join('')}</details>`; }
+const CSS = `#m3pan .nar .ab{margin-top:7px;background:#16212b;border:1px solid #2b3d4d;border-radius:6px;padding:5px 9px}#m3pan .nar .ab summary{cursor:pointer;font-weight:600;color:#9fd0ff;font-size:13.5px}#m3pan .nar .ab p{margin:5px 0 0;font-size:13.5px}#m3pan .nar .ab b{font-size:13.5px;color:#ffd9a0}
+#m3pan{position:fixed;z-index:9997;left:60px;top:50px;width:min(820px,calc(100vw - 20px));height:min(680px,calc(100vh - 60px));height:min(680px,calc(100dvh - 60px));min-width:280px;min-height:320px;
 display:none;flex-direction:column;background:rgba(7,11,16,.98);color:#e6eef4;border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);font:14px/1.45 system-ui,-apple-system,sans-serif;overflow:hidden;resize:both}
 #m3pan.on{display:flex}
 #m3pan .hd{display:flex;align-items:center;gap:6px;padding:7px 9px;background:#13222d;border-bottom:1px solid #253542;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -219,7 +225,8 @@ function ui() {
   q('.dots').innerHTML = s.steps.map((x, i) => `<i class="${i === step ? 'on' : i < step ? 'done' : ''}" title="${esc(x.t)}"></i>`).join('');
   q('.dots').querySelectorAll('i').forEach((el, i) => el.onclick = () => go(i));
   q('.bk').disabled = step === 0; q('.nx').disabled = step === s.steps.length - 1;
-  q('.nar').innerHTML = `<b>${step + 1}/${s.steps.length} · ${esc(st.t)}</b><p>${st.d}</p>` + (st.cl ? `<div class="cl"><b style="font-size:13.5px">At the bedside:</b> ${st.cl}</div>` : '');
+  q('.scale').style.display = step ? 'none' : '';   // the source and scale note shows on the first step only (it collided with captions)
+  q('.nar').innerHTML = `<b>${step + 1}/${s.steps.length} · ${esc(st.t)}</b><p>${st.d}</p>` + (st.cl ? `<div class="cl"><b style="font-size:13.5px">At the bedside:</b> ${st.cl}</div>` : '') + about(s, step);
 }
 function loop() {
   cancelAnimationFrame(raf);
