@@ -1,6 +1,6 @@
 // Drawn overlays on the real heart: conduction system, devices (PA catheter, pacing lead, central line, IABP, Impella, TAVR),
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
-import {THREE, S, U, addPart, get, project} from './core.js?v=282';
+import {THREE, S, U, addPart, get, project} from './core.js?v=300';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -124,12 +124,13 @@ export function build() {
   const sites = {lad:pick('FMA3862nsn', lm, 1.2, 1.7), lcx:pick('FMA3895', lm, 0.9, 1.4), rca:pick('FMA3802', L('AV'), 1.6, 2.3)};
   X.sites = sites;
   const clotMat = basicMat(0x7a1c1c, {roughness:0.55, emissive:new THREE.Color(0x2a0505)}), stentMat = basicMat(0xd7dbe2, {metalness:0.9, roughness:0.25, wireframe:true});
+  clotMat.clippingPlanes = stentMat.clippingPlanes = window.__X3D?.clip || null;   // cut away together with the wall they sit in
   X.clot = {}; X.stent = {};
   for (const [k, p] of Object.entries(sites)) { if (!p) continue;
     const g = group('Clot ' + k); const geo = new THREE.IcosahedronGeometry(0.34, 2); const pa = geo.attributes.position;
     for (let i = 0; i < pa.count; i++) { const f = 1 + 0.25 * Math.sin(pa.getX(i) * 13 + pa.getY(i) * 7) * Math.cos(pa.getZ(i) * 11); pa.setXYZ(i, pa.getX(i) * f, pa.getY(i) * f, pa.getZ(i) * f); }
     geo.computeVertexNormals(); const m = new THREE.Mesh(geo, clotMat); m.position.copy(p); g.add(m);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.06, 8, 40), new THREE.MeshBasicMaterial({color:0xffd23c, transparent:true, opacity:0.9, depthTest:false}));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.06, 8, 40), new THREE.MeshBasicMaterial({color:0xffd23c, transparent:true, opacity:0.9, depthTest:false, clippingPlanes:window.__X3D?.clip || null}));
     ring.position.copy(p); ring.renderOrder = 20; g.add(ring); g.userData.ring = ring; X.clot[k] = g;
     tag(g, 'Clot blocking the ' + {lad:'proximal LAD', lcx:'proximal circumflex', rca:'proximal right coronary artery'}[k]);
     const s = group('Stent ' + k); const sm = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.1, 10, 6, true), stentMat); sm.position.copy(p);
@@ -223,16 +224,21 @@ export function drawLabels(on) {
   const cam = get().camera; const cdir = new THREE.Vector3(); const placed = [];
   // other tags in the same layer (focus ring label, clot, device, lead and listening tags) win: plain labels step aside for them
   const box = LBL[0]?.el?.parentElement, own = new Set(LBL.map(l => l.el)), dup = new Set();
-  if (on && box) { const br = box.getBoundingClientRect();
+  if (on && box) { const br = box.getBoundingClientRect(), cap = document.getElementById('w3cap');
+    if (cap && !cap.hidden) { const r = cap.getBoundingClientRect(); placed.push({x0:r.left - br.left - 4, x1:r.right - br.left + 4, y0:r.top - br.top, y1:r.bottom - br.top + 8}); }   // the step box
     for (const o of box.children) { if (own.has(o) || o.style.display === 'none' || !o.textContent) continue; const r = o.getBoundingClientRect(); if (!r.width) continue;
       placed.push({x0:r.left - br.left - 4, x1:r.right - br.left + 4, y0:r.top - br.top - 3, y1:r.bottom - br.top + 3}); dup.add(o.textContent.replace(/^[^A-Za-z]+/, '').trim().toLowerCase()); } }
+  // while a step names its own parts, only the chambers keep their plain labels
+  const few = on && box && !!box.querySelector('.lbl.call');
   for (const l of LBL) {
-    if (dup.has(l.text.toLowerCase())) { l.el.style.display = 'none'; continue; }
+    if (few && !l.c) { l.el.style.display = 'none'; continue; }
+    if ([...dup].some(t => t.includes(l.text.toLowerCase()))) { l.el.style.display = 'none'; continue; }
     let show = on && l.pos;
     if (show && l.kind === 'valve') show = S.see || S.cut.on;
     if (show && l.n && !S.see && !S.cut.on) { cdir.copy(cam.position).sub(l.pos).normalize(); show = cdir.dot(l.n) > 0.15; }
     // in a cut, a chamber's label goes where the cut passes through that chamber
-    let lp = l.pos; if (l.c && S.cut.on && !S.see) { const dc = S.cut.n.dot(l.c) + S.cut.d; lp = l.c.clone().addScaledVector(S.cut.n, -dc - 0.05); if (Math.abs(dc) > 2.6) show = false; }
+    let lp = l.pos; if (l.c && S.cut.on && !S.see) { const dc = S.cut.n.dot(l.c) + S.cut.d; lp = l.c.clone().addScaledVector(S.cut.n, -dc - 0.05); if (Math.abs(dc) > 2.6) show = false;
+      if (U.uHoleA.value.w > 0) { const h = U.uHoleN.value, side = Math.sign((lp.x - U.uHoleA.value.x) * h.x + (lp.y - U.uHoleA.value.y) * h.y + (lp.z - U.uHoleA.value.z) * h.z); lp.x += h.x * side * 1.1; lp.y += h.y * side * 1.1 + 0.5; lp.z += h.z * side * 1.1; } }
     if (show && S.cut.on && !l.c) { const dd = S.cut.n.dot(l.pos) + S.cut.d; if (dd < -0.1 || (dd > 1.8 && !S.see)) show = false; }   // removed, or buried behind the cut face
     if (show && (l.kind === 'c') && !S.layer.cor) show = false;
     if (!show) { l.el.style.display = 'none'; continue; }

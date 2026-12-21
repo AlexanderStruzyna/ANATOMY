@@ -41,3 +41,14 @@ the case counts and runs the search with smartfind.js. Rebuild both indexes afte
 Root `guide.js` holds a tour per simulator (TOURS, keyed by folder); copy it into every simulator folder except the
 brain, which loads `../guide.js`. Tab names and order are the same everywhere: Explore, Cases, (Clinical), the
 simulator's own tabs, 🎯 Treat, Meds, Questions, About.
+
+## Insertion cutaways: view in body, What / Why / How / When / Complications
+Root `cutaway.js` + `cutlib.js` + `cutlib2.js` are copied into nine sim folders (the kidney sim has its own `renal/cutaway.js`
++ `cutspecs.js`). These root files are shared by all ten and loaded from the root, so they are NOT copied:
+
+- `cutbody.js` zooms out of the close-up into a whole body. Sites, device paths and labels per scene: `cutsites.js`.
+- `cutfx.js` draws the tabs and plays the complication animations. Text and animation recipes per scene: `cutwhy.js`.
+- `cutbody.mpk` / `cutbody.json` are the body model, built from the other simulators' models: `cd tools && node cutbody/build.mjs`.
+
+A new cutaway scene needs an entry in `cutsites.js` and one in `cutwhy.js` (kidney keys start with `k:`); without them the
+cutaway still works, only without the body view or the tabs. After an edit bump every `?v=` on these files.

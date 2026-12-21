@@ -256,6 +256,11 @@ body.solo.drawer aside{display:flex!important}
 .dfmsg{grid-column:1/-1;background:#fff;border:1px solid #9fb2c4;border-radius:8px;padding:7px 9px;font-size:13.5px;line-height:1.4}
 .dfmsg.bad{border-color:#d7392b;background:#fff1ee}.dfmsg.ok{border-color:#1f9a5c;background:#ecfbf2}.dfmsg.tip{border-color:#1f6fb8;background:#eef6ff}
 @media (max-width:620px){.dfbody{grid-template-columns:1fr;gap:6px;padding:7px}.dfb{min-height:30px;padding:4px 7px;font-size:12px}.dfm{padding:5px 2px}.dfrow b{min-width:52px}.dfscreen{min-height:120px!important}#dfc{min-height:112px!important}.dfdial{grid-template-columns:repeat(4,1fr)}.dfnum b{font-size:18px}#defib{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:78vh}.dfscreen{min-height:150px}#dfc{min-height:140px}}
+.lbl.call{margin:0;font-size:14px;font-weight:700;background:rgba(8,14,20,.94);border:1.5px solid #ffd76a;color:#ffe9b0;z-index:4}
+#w3cap{position:absolute;left:10px;top:10px;z-index:4;max-width:min(540px,calc(100% - 20px));background:rgba(8,14,20,.94);border:1px solid #2f6f80;border-radius:10px;padding:7px 11px;font-size:14px;line-height:1.4;color:#d9e3ea;pointer-events:none}#w3cap[hidden]{display:none}#w3cap b{color:#7fd6e8;display:block}
+#explain .cvchip{background:#10202a;color:#e6eef4;border:1px solid #5fd08a;margin:8px 0 2px}#w3cap .ky{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:5px;font-size:13px}#w3cap .ky i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;border:1px solid rgba(255,255,255,.35);vertical-align:-1px}
+body.w3on #bctrav{display:none!important}@media(max-height:760px){body.w3on #phase{display:none!important}}body.w3on #chip,body.w3on .focuslbl{display:none!important}@media(max-width:620px){#w3cap{font-size:13px;padding:5px 9px}#w3cap>div:not(.ky){display:none}.lbl.call{font-size:12.5px;white-space:normal;max-width:130px}}
+.tagline{position:absolute;height:2px;background:currentColor;transform-origin:0 50%;pointer-events:none}.lbl.call .tagline{background:#ffd76a}.tagline::after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:currentColor}
 .lbl.deftag{font-weight:800;border-width:2px;background:rgba(20,6,6,.85);z-index:3}
 .clotbox{margin:6px 0 12px;border:1px solid #5a2a2a;border-radius:10px;padding:6px 10px;background:rgba(80,10,10,.15)}.clotbox summary{cursor:pointer;font-weight:700;padding:4px 0}
 body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol .wrap>aside{display:none!important}body.pcol.drawer .wrap>aside{display:flex!important}
@@ -302,7 +307,7 @@ html body .dfl{color:#9fb3c2!important}html body .dfpace{border-top-color:#2e425
 html body .dfmsg{background:#111c26!important;border-color:#2e4252!important;color:#e6edf3!important}
 html body .dfmsg.bad{background:#3a1512!important;border-color:#d7392b!important}html body .dfmsg.ok{background:#10301f!important;border-color:#1f9a5c!important}html body .dfmsg.tip{background:#10243a!important;border-color:#1f6fb8!important}
 html body .cimg img,html body #imgwin img{background:#0b1116!important}
-</style><script src="smartfind.js?v=282"></script></head>
+</style><script src="smartfind.js?v=300"></script></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for exam review and study. Teaching model, not for clinical decisions.</p></header>
 <div class="wrap">
@@ -339,24 +344,25 @@ html body .cimg img,html body #imgwin img{background:#0b1116!important}
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script src="selglow.js?v=282"></script>
-<script src="devview.js?v=282"></script>
-<script type="module" src="cutaway.js?v=282" data-sim="heart"></script>
-<script type="module" src="ui.js?v=282"></script>
-<script src="nav.js?v=283" defer></script>
-<script src="more3d.js?v=282" defer></script><script src="anat3d.js?v=292" defer></script>
-<script src="components.js?v=282" defer></script>
-<script src="deep.js?v=282" defer></script>
+<script src="selglow.js?v=300"></script>
+<script src="devview.js?v=300"></script>
+<script type="module" src="cutaway.js?v=330" data-sim="heart"></script>
+<script type="module" src="ui.js?v=300"></script>
+<script src="nav.js?v=300" defer></script>
+<script src="more3d.js?v=300" defer></script><script src="anat3d.js?v=300" defer></script>
+<script src="components.js?v=300" defer></script>
+<script src="deep.js?v=300" defer></script>
 <script src="partsimg.js?v=175i9" defer></script>
-<script src="partsreuse.js?v=282" defer></script>
-<script src="organparts.js?v=282" defer></script><script src="../partfocus.js?v=214" defer></script><script src="../deeplink.js?v=1" defer></script><script src="guide.js?v=282" defer></script><script src="../caseindex.js?v=305" defer></script><script src="../crosslink.js?v=214" data-sim="heart" defer></script><script src="../casetab.js?v=1" data-sim="heart" defer></script><script src="ddxdata.js?v=282" defer></script><script src="../ddx.js?v=214" data-sim="heart" defer></script><script src="pvardata.js?v=282" defer></script><script src="../patientvar.js?v=1" data-sim="heart" defer></script>
-<script src="qx.js?v=282" defer></script>
+<script src="partsreuse.js?v=300" defer></script>
+<script src="organparts.js?v=300" defer></script><script src="../partfocus.js?v=214" defer></script><script src="../deeplink.js?v=1" defer></script><script src="guide.js?v=300" defer></script><script src="../caseindex.js?v=305" defer></script><script src="../crosslink.js?v=214" data-sim="heart" defer></script><script src="../casetab.js?v=1" data-sim="heart" defer></script><script src="ddxdata.js?v=300" defer></script><script src="../ddx.js?v=214" data-sim="heart" defer></script><script src="pvardata.js?v=300" defer></script><script src="../patientvar.js?v=1" data-sim="heart" defer></script>
+<script src="qx.js?v=300" defer></script>
 <script src="exampics.js?v=214i1" defer></script>
-<script src="cellscn.js?v=282" defer></script><script src="animlook.js?v=282"></script><script src="cellview.js?v=282" defer></script><script src="../walk3d.js?v=3" defer></script><script src="casewalk.js?v=294" defer></script><script src="walkheart.js?v=282" defer></script><script src="bloodlink.js?v=282" defer></script>
-<script src="examx.js?v=282" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=282" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=282" data-sel="#csel,#chsel" defer></script>
-<script src="viewfav.js?v=282" data-sim="heart" defer></script>
-<script src="bodyctl.js?v=282" data-sim="heart" defer></script>
-<script src="hbox.js?v=282" defer></script><script src="pv.js?v=282" defer></script><script src="echo.js?v=282" defer></script><script src="lines.js?v=282" defer></script><script src="cath.js?v=282" defer></script>
-<script type="module" src="mol3d.js?v=290" data-sim="heart"></script>
-<script src="../tidyall.js?v=1" data-sim="heart" defer></script>
+<script src="cellscn.js?v=300" defer></script><script src="animlook.js?v=300"></script><script src="cellview.js?v=330" defer></script><script src="../walk3d.js?v=301" defer></script><script src="casewalk.js?v=300" defer></script><script src="walkheart.js?v=300" defer></script><script src="bloodlink.js?v=300" defer></script>
+<script src="examx.js?v=300" data-sim="heart" data-name="Heart" defer></script><script src="txfind.js?v=300" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=300" data-sel="#csel,#chsel" defer></script>
+<script src="viewfav.js?v=300" data-sim="heart" defer></script>
+<script src="bodyctl.js?v=300" data-sim="heart" defer></script>
+<script src="hbox.js?v=300" defer></script><script src="pv.js?v=300" defer></script><script src="echo.js?v=300" defer></script><script src="lines.js?v=300" defer></script><script src="cath.js?v=300" defer></script>
+<script type="module" src="mol3d.js?v=300" data-sim="heart"></script>
+<script type="module" src="../ecmo.js?v=2" data-sim="heart"></script>
+<script src="../tidyall.js?v=2" data-sim="heart" defer></script>
 </body></html>

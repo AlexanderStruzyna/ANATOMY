@@ -276,7 +276,7 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
       var body = document.createElement('div'); body.style.cssText = 'display:none;margin-top:6px;max-height:50vh;overflow:auto';
       body.innerHTML = msg.join('<br><br>') + '<div style="opacity:.6;font-size:11px;margin-top:6px">Graphics: ' + String(rend).replace(/[<>&]/g, '') + '</div>';
       d.appendChild(head); d.appendChild(body);
-      setTimeout(function () { if (open || !d.isConnected) return; head.innerHTML = '<b style="color:#f2a33a">&#9888;</b>'; d.title = 'Slow ' + (soft ? '3D' : 'download') + ': tap to read why'; d.style.padding = '3px 22px 3px 7px'; d.style.top = 'auto'; d.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 6px)'; d.style.left = '6px'; d.style.opacity = '.8'; head.onclick = null; d.addEventListener('click', function () { if (open) head.innerHTML = '<b style="color:#f2a33a">&#9888; Slow ' + (soft ? '3D' : 'download') + '</b>'; }); }, 6000);
+      setTimeout(function () { if (open || !d.isConnected) return; head.innerHTML = '<b style="color:#f2a33a">&#9888;</b>'; d.title = 'Slow ' + (soft ? '3D' : 'download') + ': tap to read why'; d.style.padding = '3px 22px 3px 7px'; d.style.top = 'auto'; d.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 6px)'; d.style.left = '6px'; d.style.opacity = '.8'; d.style.zIndex = '70'; head.onclick = null; d.addEventListener('click', function () { if (open) head.innerHTML = '<b style="color:#f2a33a">&#9888; Slow ' + (soft ? '3D' : 'download') + '</b>'; }); }, 6000);
       d.onclick = function (ev) { if (ev.target === x) return; open = !open; body.style.display = open ? 'block' : 'none'; d.style.borderRadius = open ? '10px' : '999px'; d.style.padding = open ? '8px 30px 10px 12px' : '4px 30px 4px 10px'; d.style.maxWidth = open ? 'min(420px,calc(100vw - 16px))' : 'min(420px,calc(100vw - 170px))'; d.style.opacity = '1'; };
       var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Dismiss');
       x.style.cssText = 'position:absolute;top:0;right:4px;background:none;border:0;color:#e8eef5;font-size:19px;line-height:26px;cursor:pointer;padding:0 4px';
@@ -610,4 +610,42 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   }
   setInterval(function () { if (!document.hidden) keepIn(); }, 1200); addEventListener('resize', function () { setTimeout(keepIn, 200); });
   window.__moveAny = {boxOf: boxOf, moved: moved, state: function () { return cur && {go: cur.go, id: cur.id}; }};
+})();
+
+// Bigger (2026-12-21): the picture windows (step by step, what's happening, 3D molecules, insertion cutaways) get one button
+// that fills the screen with the picture and puts it back. On a wide screen the words sit beside the picture.
+(function () {
+  if (window.__winBig) return; window.__winBig = 1;
+  var W = {cwpan: '.hd', cvpan: '.hd', m3pan: '.hd', popCut: '.cph'}, ids = Object.keys(W);
+  var st = document.createElement('style');
+  st.textContent = ids.map(function (i) { return '#' + i + '.winbig'; }).join(',') + '{position:fixed!important;left:8px!important;top:8px!important;right:8px!important;bottom:8px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;z-index:10020!important;resize:none!important}' +
+    '.winbig .grip{display:none!important}.wbig{flex:none}#popCut .wbig{width:auto!important;padding:0 8px;font-size:13px!important;white-space:nowrap}' +
+    '@media(max-width:600px){#cwpan .cww,#cvpan .cvw{max-height:none!important}#cwpan.winbig .cww,#cvpan.winbig .cvw{flex:none!important}#m3pan.winbig .vw{flex:1 1 60%!important;aspect-ratio:auto!important;max-height:none!important}#m3pan.winbig .nar{flex:0 1 34%!important}}' +
+    '@media(min-width:601px) and (min-aspect-ratio:1/1){#cwpan.winbig.on,#cvpan.winbig.on,#m3pan.winbig.on{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(250px,26vw,400px);grid-template-rows:auto minmax(0,1fr) auto}' +
+    '.winbig>.hd{grid-column:1/3}.winbig>.cww,.winbig>.cvw,.winbig>.vw{grid-column:1;grid-row:2;height:auto!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important}' +
+    '.winbig>.ctl{grid-column:1;grid-row:3}.winbig>.nar{grid-column:2;grid-row:2/4;max-height:none!important;border-top:0!important;border-left:1px solid #1e2d38;font-size:15.5px}}' +
+    '#popCut.winbig .cutwrap{aspect-ratio:auto;height:62vh;max-height:none}@media(min-width:601px) and (min-aspect-ratio:1/1){#popCut.winbig .cutwrap{float:left;width:68%;height:calc(100vh - 84px);margin-right:14px}}' +
+    '@media(min-width:601px) and (max-aspect-ratio:1/1){#cwpan.winbig .cww{max-height:72%!important}}';
+  (document.head || document.documentElement).appendChild(st);
+  function set(p, on) {
+    if (on === p.classList.contains('winbig')) return;
+    if (on) { p.__small = p.getAttribute('style'); p.removeAttribute('style'); if (p.id === 'popCut') p.style.display = ''; p.dataset.moved = p.dataset.moved || 'big'; p.classList.remove('fold', 'min'); }
+    else { if (p.__small != null) p.setAttribute('style', p.__small); if (p.dataset.moved === 'big') delete p.dataset.moved; }
+    p.classList.toggle('winbig', on); lab(p); dispatchEvent(new Event('resize'));
+  }
+  function lab(p) { var b = p.querySelector('.wbig'), on = p.classList.contains('winbig'); if (!b) return; b.textContent = on ? '⤡ Smaller' : '⤢ Bigger'; b.title = on ? 'Back to the small window' : 'Fill the screen with this picture'; b.setAttribute('aria-pressed', String(on)); }
+  function add() {
+    ids.forEach(function (i) {
+      var p = document.getElementById(i), h = p && p.querySelector(W[i]); if (!h) return;
+      if (p.classList.contains('winbig') && !p.getClientRects().length) set(p, false);   // closed while big: opens small next time
+      if (h.querySelector('.wbig')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'wbig'; b.addEventListener('click', function (e) { e.stopPropagation(); set(p, !p.classList.contains('winbig')); });
+      var kids = h.querySelectorAll('button'); h.insertBefore(b, kids.length && kids[0].parentNode === h ? kids[0] : null); lab(p);
+    });
+  }
+  setInterval(function () { if (!document.hidden) add(); }, 400);
+  // a full-screen window does not move or resize (its own drag code would also save the big size)
+  addEventListener('pointerdown', function (e) { var t = e.target; if (t.closest && t.closest('.winbig') && t.closest('.hd,.cph,.grip') && !t.closest('button,select')) e.stopImmediatePropagation(); }, true);
+  addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var p = document.querySelector('.winbig'); if (p) { set(p, false); e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  window.__winBig = {set: set};
 })();

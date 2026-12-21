@@ -697,3 +697,12 @@ window.VSteps = {open, close, steps:() => steps, go:i => go(i), cur:() => cur};
 const qs = new URLSearchParams(location.search).get('steps');
 if (qs) { const w = () => { if (window.ready && window.__sim) { const UIx = window.__sim.UI; UIx.loadCase && UIx.loadCase(qs); setTimeout(() => open(UIx.case), 300); } else setTimeout(w, 300); }; w(); }
 })();
+
+// labels on the real lesions of the 3D body while Step by step plays (drawn by ../walkact.js)
+{ const SAY = {occl:'Blocked: little or no blood gets past this point', sten:'Narrowed: less blood gets through', aneur:'Aneurysm: the wall is weak and bulges outward', dissect:'Dissection: blood has split the layers of the wall',
+    clot:'Clot inside the vessel', clotA:'Clot blocking the artery', bleed:'Bleeding from the vessel', spasm:'Spasm: the vessel wall has clamped down', dil:'Widened vessel', comp:'Squeezed from the outside', compress:'Squeezed from the outside', rev:'Blood flows backward here'};
+  window.__WALKACT = {labels:() => { const X = window.__X3D, S0 = X && X.S, out = []; if (!S0 || !S0.les) return out; const seen = new Set();
+    for (const l of S0.les) { const ob = S0.vk[l.v], say = SAY[l.t]; if (!ob || !say || !ob.P || seen.has(l.v + l.t)) continue; seen.add(l.v + l.t);
+      const c = Math.round((l.u || 0) * (ob.n - 1)), p = new X.THREE.Vector3(ob.P[c * 3], ob.P[c * 3 + 1], ob.P[c * 3 + 2]);
+      out.push({name:ob.name || 'Vessel', say, col:/clot|occl/.test(l.t) ? '#b48aff' : '#ff6a5a', at:() => (ob.mesh ? ob.mesh.localToWorld(p.clone()) : p)}); }
+    return out; }}; }
