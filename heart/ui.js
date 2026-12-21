@@ -1,27 +1,27 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=221';
-import * as __C from './core.js?v=221'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=221';
-import {RX, DX} from './explain.js?v=221';
-import {SCEN, GROUPS} from './scen.js?v=221';
-import {PT} from './patients.js?v=221';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, defaultDist, project, setShift, skipNextRender} from './core.js?v=232';
+import * as __C from './core.js?v=232'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=232';
+import {RX, DX} from './explain.js?v=232';
+import {SCEN, GROUPS} from './scen.js?v=232';
+import {PT} from './patients.js?v=232';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=221';
-import * as DV2 from './devices2.js?v=221';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=221';
-import * as FLOW from './flow.js?v=221';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=221';
+import * as EX from './extras.js?v=232';
+import * as DV2 from './devices2.js?v=232';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=232';
+import * as FLOW from './flow.js?v=232';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=232';
 import {IMG} from './images.js?v=175i1';
-import {STUDY} from './study.js?v=221';
-import * as L3 from './leads3d.js?v=221';
-import {PEARL, together} from './pearls.js?v=221';
-import {LEADDIR, leadOf} from './rhythm.js?v=221';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=221';
-import * as CL from './clot.js?v=221';
-import * as HS from './sounds.js?v=221';
-import * as DRP from './drips.js?v=221';
+import {STUDY} from './study.js?v=232';
+import * as L3 from './leads3d.js?v=232';
+import {PEARL, together} from './pearls.js?v=232';
+import {LEADDIR, leadOf} from './rhythm.js?v=232';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=232';
+import * as CL from './clot.js?v=232';
+import * as HS from './sounds.js?v=232';
+import * as DRP from './drips.js?v=232';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -91,7 +91,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=221').then(m => m.on('error', showErr));
+import('./core.js?v=232').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -142,7 +142,7 @@ import('./core.js?v=221').then(m => m.on('error', showErr));
   };
   mon.measure(); requestAnimationFrame(loop);
   window.__ex = EX; window.__sim = {goPart:n => goPart(n), restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
-    study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l) => focusOn(k, l, true),
+    study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
 
@@ -301,7 +301,7 @@ function clearForNewCase() {
   devShown.clear(); document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
   S.iso = null; S.picked = null; closePick();
-  if (focusSpr) { focusSpr.visible = false; focusLbl.style.display = 'none'; }
+  clearFocus();
   DF.nShock = 0;
   if (DF.mode !== 'off' || DF.charged || DF.sync) { DF.charged = 0; DF.sync = false; mon.sync = false; DF.thr = 0; DF.pulseOK = false; DF.waitSync = null; dfMode('off'); }
   if (DF.open) { $('#defib')?.classList.remove('on'); DF.open = false; }
@@ -702,7 +702,9 @@ const FP = {asd:'Atrial septal defect', sn:'Sinus node', avn:'AV node', MV:'Mitr
   laa:'Left atrial appendage', lad:'LAD', lcx:'Circumflex', rca:'Right coronary artery', aorta:'Aorta', pa:'Pulmonary arteries', peri:'Pericardium', septum:'Interventricular septum',
   ppmA:'Atrial lead tip', ppmV:'Ventricular lead tip', rv:'RV lead tip', lv:'LV lead (coronary sinus)', epiA:'Atrial epicardial wires', epiV:'Ventricular epicardial wires', tcp:'Pads'};
 const INSIDE = new Set(['asd', 'sn', 'avn', 'MV', 'TV', 'AV', 'PV', 'cRA', 'cRV', 'cLA', 'cLV', 'laa', 'septum', 'pacer', 'icd', 'impella', 'cvc', 'pa', 'tavr', 'ppm']);
-let focusSpr = null, focusLbl = null, focusUntil = 0;
+let focusSpr = null, focusLbl = null, focusUntil = 0, focusKeyOn = null;
+// the spotlight ring goes as soon as something else is picked or opened, so it never points at the wrong part (e.g. the LAD)
+function clearFocus() { if (focusSpr?.visible) { focusSpr.visible = false; focusLbl.style.display = 'none'; } focusKeyOn = null; }
 function buildFocus() {
   const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
   x.lineWidth = 12; x.strokeStyle = 'rgba(0,0,0,.6)'; x.beginPath(); x.arc(64, 64, 48, 0, Math.PI * 2); x.stroke();
@@ -721,11 +723,11 @@ function focusPos(k) {
   const g = devObj(k); if (g) { const was = g.visible; g.visible = true; const bx = new THREE.Box3().setFromObject(g); g.visible = was; if (!bx.isEmpty()) return bx.getCenter(new THREE.Vector3()); }
   return null;
 }
-function focusOn(k, label, fly) {
+function focusOn(k, label, fly, quiet) {
   const p = focusPos(k); if (!p) return false;
   if (devObj(k) && !(lastState?.dev || []).includes(k) && !devShown.has(k) && k !== 'pa') showDevice(k, true);
   if (devObj(k)) highlightDevice(k);
-  focusSpr.position.copy(p); focusSpr.visible = true; focusUntil = performance.now() + 10000;
+  if (quiet) clearFocus(); focusSpr.position.copy(p); focusSpr.visible = !quiet; focusKeyOn = quiet ? null : k; focusUntil = performance.now() + 6000;
   focusLbl.textContent = '👁 ' + (label || FP[k] || DEVNAME[k] || k);
   if (fly) { const d = p.clone(); d.y *= 0.4; if (d.length() < 1) d.set(0, 0.12, 1); d.normalize().addScaledVector(new THREE.Vector3(0, 0.15, 1), 0.7).normalize();
     flyTo(p.clone().multiplyScalar(0.55), d, defaultDist() * 0.72); }
@@ -758,6 +760,7 @@ function explain({title, what, look, tip, sugg, leads, pearls}) {
       el('div', {class:'eb'}));
     document.body.append(b); makeDrag(b, b.querySelector('.eh'));
   }
+  if (!sugg?.focus || sugg.focus !== focusKeyOn) clearFocus();
   b.querySelector('.et').textContent = title;
   const body = b.querySelector('.eb'); body.innerHTML = '';
   if (sugg) { const btn = el('button', {class:'btn esug', on:{click:() => { applySugg(sugg); btn.textContent = '✓ Showing: ' + (sugg.label || suggLabel(sugg)); btn.classList.add('done'); if (innerWidth < 760) b.classList.add('min'); }}}, '👁 Show me: ' + (sugg.label || suggLabel(sugg))); body.append(btn); }
@@ -1121,6 +1124,8 @@ function doPick(x, y) {
   const h = pickAt(x, y); const box = $('#pick');
   if (!h) { closePick(); return; }
   const o = h.object, u = o.userData;
+  clearFocus();
+  if (/^OV-Clot /.test(u.id || '')) { let g = o; while (g && !g.userData.ring) g = g.parent; EX.flashClot?.(g); }
   const partKey = u.cat === 'avx' ? 'avx' : u.cat === 'wall' && o.geometry.attributes.aw ? 'wall' + Math.round(o.geometry.attributes.aw.getX(h.face.a) * 255) : String(u.id);
   // tapping the part whose card is open closes it again, so a card never feels stuck on the heart
   if (box.style.display === 'block' && box.dataset.part === partKey) { closePick(); return; }
@@ -1150,6 +1155,7 @@ function fillCard(name, desc, ids, jumps = []) {
 }
 // fly to a named part, switch on what it needs to be seen (its layer, See-through for parts inside the heart), light it up and open its card
 function goPart(name) {
+  clearFocus();
   const ms = S.meshes.filter(m => m.userData.name === name); if (!ms.length) return false;
   const lay = LAYERS.find(l => l.cats.includes(ms[0].userData.cat)); if (lay && !S.layer[lay.id]) { S.layer[lay.id] = true; syncLayerUI(); }
   for (const m of ms) S.hidden.delete(m.userData.id);

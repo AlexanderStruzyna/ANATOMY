@@ -1,6 +1,6 @@
 // Drawn overlays on the real heart: conduction system, devices (PA catheter, pacing lead, central line, IABP, Impella, TAVR),
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
-import {THREE, S, U, addPart, get, project} from './core.js?v=221';
+import {THREE, S, U, addPart, get, project} from './core.js?v=232';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -170,7 +170,12 @@ export function update(eng, t, mech) {
     const inf = mech.V < 0.12 ? 1 : 0; X.iabp.k += (inf - X.iabp.k) * 0.4;
     X.iabp.on.visible = X.iabp.k > 0.5; X.iabp.off.visible = !X.iabp.on.visible;
   }
-  for (const g of Object.values(X.clot || {})) if (g.visible && g.userData.ring) { const r = g.userData.ring; r.scale.setScalar(1 + 0.25 * Math.sin(t * 5)); r.lookAt(get().camera.position); }
+  // the yellow ring only flags the clot briefly when it first appears (or when the clot is tapped), so it never sits on the LAD while other parts are picked
+  const now = performance.now();
+  for (const g of Object.values(X.clot || {})) if (g.userData.ring) { const r = g.userData.ring;
+    if (g.visible && !g.userData.was) g.userData.t0 = now; g.userData.was = g.visible;
+    r.visible = g.visible && !window.__hlOff && now - (g.userData.t0 || 0) < 6000;
+    if (r.visible) { r.scale.setScalar(1 + 0.25 * Math.sin(t * 5)); r.lookAt(get().camera.position); } }
 }
 export function setPA(frac, inflated) {
   const P = X.pa; P.pos = Math.max(0.02, Math.min(1, frac)); P.inflated = inflated;
@@ -184,6 +189,8 @@ export function showDev(list) {
   const map = {pa:X.pa?.g, pacer:X.pacer, cvc:X.cvc, iabp:X.iabp?.g, impella:X.imp, tavr:X.tavr, pcent:X.pcent};
   for (const [k, g] of Object.entries(map)) if (g) g.visible = want.has(k) && S.layer.dev;
 }
+// flash the ring around a coronary clot again (when the clot itself is tapped)
+export function flashClot(g) { if (g?.userData?.ring) g.userData.t0 = performance.now(); }
 export function showVis(vis) {
   for (const [k, g] of Object.entries(X.clot || {})) g.visible = !!vis.clot?.includes(k) && S.layer.dev;
   for (const [k, g] of Object.entries(X.stent || {})) g.visible = !!vis.stent?.includes(k) && S.layer.dev;
