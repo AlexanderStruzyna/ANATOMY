@@ -1245,7 +1245,9 @@ $('#reset').onclick=reset;
 const tr=$('#time');
 function buildTimeline(){const sel=$('#speed');if(!SC){sel.innerHTML='';tr.value=0;$('#tlabel').textContent='No scenario';$('#ivs').innerHTML='<span class="note" style="color:#93a0ae">Pick a scenario in the panel.</span>';$('#play').textContent='▶';return}
  const K=KIND[SC.kind];sel.innerHTML=(SC.speeds||K.speeds).map(([v,l])=>`<option value="${v}" ${v===SC.speed?'selected':''}>${l}</option>`).join('');sel.onchange=()=>SC.speed=+sel.value;tr.value=SC.t/SC.tmax*1000;buildIVs()}
-function buildIVs(){if(!SC)return;const K=KIND[SC.kind];$('#ivs').innerHTML=K.iv.filter(([k])=>(k!=='rev'||(SC.anticoag&&SC.anticoag!=='none'))&&(k!=='burr'||SC.type==='csdh')&&(k!=='cplasty'||(SC.dev&&SC.dev.dhc))&&(k!=='dhc'||!(SC.dev&&SC.dev.dhc))&&!(SC.type==='diffuse'&&k==='surg')&&(k!=='stent'||SC.sten)&&(k!=='restore'||SC.kind!=='ischemic'||SC.events.some(e=>e.type==='hypo'))).map(([k,l])=>`<button class="iv ${SC.events.some(e=>e.type===k)?'done':''}" data-i="${k}">${esc(l)}</button>`).join('');$$('#ivs .iv').forEach(b=>b.onclick=()=>intervene(b.dataset.i))}
+/* tap a treatment to give it; tap it again to take it back (txclear.js replaces this) */
+function txTap(k){intervene(k)}
+function buildIVs(){if(!SC)return;const K=KIND[SC.kind];$('#ivs').innerHTML=K.iv.filter(([k])=>(k!=='rev'||(SC.anticoag&&SC.anticoag!=='none'))&&(k!=='burr'||SC.type==='csdh')&&(k!=='cplasty'||(SC.dev&&SC.dev.dhc))&&!(SC.type==='diffuse'&&k==='surg')&&(k!=='stent'||SC.sten)&&(k!=='restore'||SC.kind!=='ischemic'||SC.events.some(e=>e.type==='hypo'))).map(([k,l])=>`<button class="iv ${SC.events.some(e=>e.type===k)?'done':''}" data-i="${k}">${esc(l)}</button>`).join('');$$('#ivs .iv').forEach(b=>b.onclick=()=>txTap(b.dataset.i))}
 tr.oninput=()=>{if(!SC)return;SC.t=tr.value/1000*SC.tmax;DIRTY=CLDIRTY=true};
 $('#play').onclick=()=>{if(!SC)return;if(SC.t>=SC.tmax)SC.t=0;PLAY=!PLAY;$('#play').textContent=PLAY?'❚❚':'▶';$('#play').setAttribute('aria-label',PLAY?'Pause':'Play')};
 /* ---------- camera ---------- */
@@ -2167,7 +2169,7 @@ function trUndo(){if(!SC||!TREAT.pre)return'Nothing to undo.';trEndCompare();con
 /* the treatment menu step: every option for this scenario, always reachable */
 function trMenuStep(){return{menu:true,t:'Treatment options',go:()=>{trEndCompare()},
  x:()=>{const done=SC?SC.events.filter(e=>TRN[e.type]).map(e=>TRN[e.type]):[];return'Pick any treatment to see it done and explained, step by step. After each one you can compare before and after, undo it and try a different one, or come back here.'+(done.length?' Given so far: '+[...new Set(done)].join(', ')+'.':'')},
- acts:()=>{if(!SC)return[];const B=$$('#ivs .iv');return B.map(b=>({label:(b.classList.contains('done')?'✓ ':'')+b.textContent,fn:()=>{intervene(b.dataset.i);return''}})).concat(TREAT.pre?[{label:'↺ Undo last treatment',fn:trUndo}]:[])}}}
+ acts:()=>{if(!SC)return[];const B=$$('#ivs .iv');return B.map(b=>({label:(b.classList.contains('done')?'✓ ':'')+b.textContent,fn:()=>{txTap(b.dataset.i);return''}})).concat(TREAT.pre?[{label:'↺ Undo last treatment',fn:trUndo}]:[])}}}
 function trEnsureMenu(){if(!TOUR.steps.length||TOUR.steps.some(s=>s.menu))return;TOUR.steps.push(trMenuStep())}
 /* remember the state just before each treatment; give every demo step compare, undo and back */
 {const _iv=intervene;intervene=function(k){if(!SC)return _iv(k);trEndCompare();const pre=trSnap();const n=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);_iv(k);if(!SC)return;const n2=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);
@@ -2853,7 +2855,7 @@ const XVN={whole:'Whole brain',med:'Medial surface, midline cut (left)',medR:'Me
 const GRPN={isch:'Ischemic stroke',hem:'Hemorrhage',hsy:'Herniation',oth:'Other',tra:'Trauma',onc:'Tumor',deg:'Degenerative'};
 function gsIndex(){const it=[];for(const g in PRE)for(const p of PRE[g])it.push({c:'Scenario · '+(GRPN[g]||g),n:p[1],go:()=>{$$('.chip[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p[0]));start(Object.assign({title:p[1]},JSON.parse(JSON.stringify(p[2]))))}});
  for(const k in XVN)if(XV[k])it.push({c:'View',n:XVN[k],go:()=>{const n=XV[k]();const x=$('#xvnote');if(x)x.textContent=n;sugShowStage()}});
- if(SC){TOUR.steps.forEach((s,i)=>it.push({c:'Suggested view (this scenario)',n:s.t.replace(/^Suggested view: /,''),go:()=>sugOpen(i)}));$$('#ivs .iv').forEach(b=>it.push({c:'Treatment (this scenario)',n:b.textContent,x:b.dataset.i+' '+(TRN[b.dataset.i]||''),go:()=>{intervene(b.dataset.i);sugShowStage()}}))}
+ if(SC){TOUR.steps.forEach((s,i)=>it.push({c:'Suggested view (this scenario)',n:s.t.replace(/^Suggested view: /,''),go:()=>sugOpen(i)}));$$('#ivs .iv').forEach(b=>it.push({c:'Treatment (this scenario)',n:b.textContent,x:b.dataset.i+' '+(TRN[b.dataset.i]||''),go:()=>{txTap(b.dataset.i);sugShowStage()}}))}
  XE.forEach((e,i)=>it.push({c:'Structure · '+e.cat,n:e.name.charAt(0).toUpperCase()+e.name.slice(1),x:e.info||'',go:()=>{const pane=$('#xq').closest('.pane');if(pane)showTab(pane.id.replace(/^p-/,''));selectX(i);sugShowStage()}}));
  if(typeof CNDEF!=='undefined'&&window.cnView)it.push({c:'View',n:'Cranial nerves and eyes',go:()=>{cnView(true);sugShowStage()}});return it}
 function gsRun(){const q=$('#gsq').value.toLowerCase().trim();const r=$('#gsr');if(!q){r.style.display='none';return}const it=gsIndex();
@@ -3393,15 +3395,18 @@ function ivTidy(){const w=$('#ivs');if(!w)return;const N=innerWidth<=600?4:6;con
 setInterval(sugfSync,500);
 </script>
 <script type="text/x-brainwait">/* ===== resize.js: the tidbit boxes (tour card, treatment banner, suggested views, selected part) get a resize corner.
-   The text scales to fill the new size exactly: the largest text size whose content still fits the box is chosen. Double-click or double-tap the corner to reset. ===== */
-(()=>{const st=document.createElement('style');st.textContent='.drsz{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;z-index:2;border-radius:0 0 10px 0}.drsz::before{content:"";position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz::after{content:"";position:absolute;right:8px;bottom:8px;width:4px;height:4px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz:hover::before,.drsz:hover::after{border-color:#d6eef8}[data-rw]{overflow:hidden!important}';document.head.appendChild(st)})();
+   Dragging the corner picks one text size for that box, which then stays the same. Double-click or double-tap the corner to reset. ===== */
+(()=>{const st=document.createElement('style');st.textContent='.drsz{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;z-index:2;border-radius:0 0 10px 0}.drsz::before{content:"";position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz::after{content:"";position:absolute;right:8px;bottom:8px;width:4px;height:4px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz:hover::before,.drsz:hover::after{border-color:#d6eef8}';document.head.appendChild(st)})();
 const RSZ={ids:['tour','fxBan','sugfloat','selbar'],busy:false};
-function rszFit(el){const W=+el.dataset.rw,H=+el.dataset.rh;if(!W||!H)return;RSZ.busy=true;const s=(k,v)=>el.style.setProperty(k,v,'important');
- s('max-width','none');s('max-height','none');s('overflow','hidden');
- const fits=z=>{s('zoom',z);s('width',(W/z)+'px');s('height','auto');return el.scrollHeight*z<=H+1};
- let lo=0.5,hi=2.6;if(!fits(lo)){hi=lo}else for(let i=0;i<9;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
- const z=Math.min(lo,hi);s('zoom',z);s('width',(W/z)+'px');s('height',(H/z)+'px');el.dataset.rz=z.toFixed(3);setTimeout(()=>RSZ.busy=false,0)}
-function rszReset(el){for(const k of['zoom','width','height','max-width','max-height','overflow'])el.style.removeProperty(k);delete el.dataset.rw;delete el.dataset.rh;delete el.dataset.rz}
+/* The text size is chosen once, while the corner is dragged, and then stays: the next step or result keeps the same size and
+   scrolls inside the box if it is longer. (It used to refit for every new text, so the font jumped from step to step.) */
+function rszApply(el,z){const W=+el.dataset.rw,H=+el.dataset.rh;const s=(k,v)=>el.style.setProperty(k,v,'important');
+ s('zoom',z);s('max-width','none');s('width',(W/z)+'px');s('height','auto');s('max-height',(H/z)+'px');s('overflow-x','hidden');s('overflow-y','auto');el.dataset.rz=z.toFixed(3)}
+function rszFit(el){const W=+el.dataset.rw,H=+el.dataset.rh;if(!W||!H)return;RSZ.busy=true;
+ const fits=z=>{rszApply(el,z);return el.scrollHeight<=el.clientHeight+1};
+ let lo=0.9,hi=1.8;if(fits(lo))for(let i=0;i<8;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+ rszApply(el,lo);setTimeout(()=>RSZ.busy=false,0)}
+function rszReset(el){for(const k of['zoom','width','height','max-width','max-height','overflow','overflow-x','overflow-y'])el.style.removeProperty(k);delete el.dataset.rw;delete el.dataset.rh;delete el.dataset.rz}
 function rszBind(el){if(el.__rsz)return;el.__rsz=1;
  el.addEventListener('pointerdown',e=>{const c=e.target.closest('.drsz');if(!c||e.button>0)return;e.preventDefault();e.stopPropagation();
   const r=el.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,par=(el.offsetParent||document.body).getBoundingClientRect();let raf=0,last=null;
@@ -3411,8 +3416,9 @@ function rszBind(el){if(el.__rsz)return;el.__rsz=1;
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(typeof DRAG!=='undefined'){DRAG.busy=true;setTimeout(()=>DRAG.busy=false,0)}};
   addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)},true);
  el.addEventListener('dblclick',e=>{if(e.target.closest('.drsz'))rszReset(el)});let lt=0;el.addEventListener('pointerup',e=>{if(!e.target.closest('.drsz')||e.pointerType==='mouse')return;const n=Date.now();if(n-lt<320)rszReset(el);lt=n});
- /* content changes (next tour step, new banner text): refit so the text still fills the box */
- new MutationObserver(()=>{if(RSZ.busy||!el.dataset.rw)return;clearTimeout(el.__rt);el.__rt=setTimeout(()=>rszFit(el),30)}).observe(el,{childList:true,subtree:true,characterData:true})}
+ /* the corner stays in the corner while a long text scrolls; a new text starts at its top */
+ el.addEventListener('scroll',()=>{const c=el.querySelector(':scope > .drsz');if(c)c.style.transform='translateY('+el.scrollTop+'px)'});
+ new MutationObserver(()=>{if(RSZ.busy||!el.dataset.rw)return;el.scrollTop=0}).observe(el,{childList:true,subtree:true})}
 function rszScan(){for(const id of RSZ.ids){const el=document.getElementById(id);if(!el)continue;const cs=getComputedStyle(el);if(cs.position!=='absolute'&&cs.position!=='fixed'){if(el.dataset.rw)rszReset(el);continue}
  if(!el.querySelector(':scope > .drsz')){RSZ.busy=true;const c=document.createElement('div');c.className='drsz';c.title='Drag to resize. Double-click to reset.';c.setAttribute('aria-label','Resize');el.appendChild(c);setTimeout(()=>RSZ.busy=false,0)}rszBind(el)}}
 setInterval(rszScan,400);rszScan();
@@ -3544,7 +3550,7 @@ const EMSG={glu:'Fingerstick glucose. Give thiamine before dextrose in anyone ma
  ddavp:'Desmopressin controls the diabetes insipidus.',press:'Vasopressin restores BP and also treats DI.',opo:'Organ procurement organization notified (required by law in the US for every imminent death).'};
 {const _iv=intervene;intervene=function(k){const S=SC;if(!isEm())return _iv(k);const t=S.t;if(S.events.some(e=>e.type===k)){S.log.push([t,'Already done']);CLDIRTY=true;return}
  S.events.push({t,type:k});const m=EMSG[k];S.log.push([t,(EMIV.find(x=>x[0]===k)||[,k])[1]+': '+(typeof m==='function'?m(t):m||'done')]);paint();applyMass(false);buildIVs();try{buildTimeline()}catch(e){}DIRTY=CLDIRTY=true}}
-{const _b=buildIVs;buildIVs=function(){if(!isEm())return _b();const S=SC;$('#ivs').innerHTML=EMIV.filter(([k])=>S.ivk.includes(k)).sort((a,b)=>S.ivk.indexOf(a[0])-S.ivk.indexOf(b[0])).map(([k,l])=>`<button class="iv ${S.events.some(e=>e.type===k)?'done':''}" data-i="${k}">${esc(l)}</button>`).join('');$$('#ivs .iv').forEach(b=>b.onclick=()=>intervene(b.dataset.i))}}
+{const _b=buildIVs;buildIVs=function(){if(!isEm())return _b();const S=SC;$('#ivs').innerHTML=EMIV.filter(([k])=>S.ivk.includes(k)).sort((a,b)=>S.ivk.indexOf(a[0])-S.ivk.indexOf(b[0])).map(([k,l])=>`<button class="iv ${S.events.some(e=>e.type===k)?'done':''}" data-i="${k}">${esc(l)}</button>`).join('');$$('#ivs .iv').forEach(b=>b.onclick=()=>txTap(b.dataset.i))}}
 /* ---------- the Clinical tab ---------- */
 function emPup(st){const T=SC.type;if(T==='bd')return st.flow<0.3?[6,6,'fixed','fixed']:[4,4,'sluggish','sluggish'];if(T==='hyd'&&st.icp>30)return[5,5,'sluggish','sluggish'];if(T==='se'&&st.sz)return[5,5,'sluggish','sluggish'];if(T==='ods'&&st.pons>0.5)return[2.5,2.5,'reactive','reactive'];return[3,3,'reactive','reactive']}
 {const _c=clinical;clinical=function(){if(!isEm())return _c();try{_c()}catch(e){}const S=SC,T=S.type,t=S.t,st=emState(t);const el=$('#clin');const vit=[],img=[],tx=[],notes=[],def=[];
@@ -4035,7 +4041,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=282" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=283" defer></script>
 <script type="text/x-brainwait" src="components.js?v=214" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=243" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1i9" defer></script>
@@ -4066,11 +4072,11 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="qzcount.js?v=1" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="txclear.js?v=1" defer></script>
+<script type="text/x-brainwait" src="txclear.js?v=2" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=241" defer></script>
 <script type="text/x-brainwait" src="devinfo.js?v=242" defer></script>
 <script type="module" src="cutaway.js?v=214" data-sim="brain-sim" data-three="../nervous-system/"></script>
-<script type="text/x-brainwait" src="nt.js?v=1" defer></script>
+<script type="text/x-brainwait" src="nt.js?v=2" defer></script>
 <script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=214" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>

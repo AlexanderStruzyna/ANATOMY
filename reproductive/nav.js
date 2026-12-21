@@ -345,6 +345,10 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   var ROWS = '#views,#cuts,#tools,#travel,#lvbar,#lens,#cutrow,#monrow,#qtx';
   css.textContent =
     ROWS.split(',').map(function (s) { return 'body ' + s; }).join(',') + ',.__rw{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px}' +
+    // phones: Safari must not resize text on its own when the phone turns, and it zooms the whole page in when a box with
+    // text under 16px is tapped, so everything looks bigger afterwards
+    'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
+    '@media (hover:none) and (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),select,textarea{font-size:max(16px,1em)!important}}' +
     '@media (max-width:600px){' +
       '.bcv-ctl button,#monbox>button,.monx,.monq{min-height:32px!important;font-size:13px!important;padding:4px 10px!important}' +
       '#bctrav .bt-kill,#bctrav .bt-fold{min-width:30px!important;min-height:30px!important;font-size:15px!important}' +
@@ -358,21 +362,27 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
   var BASE = new WeakMap(), SET = new WeakSet();
   function fix(e) {
     if (SKIP.test(e.tagName) || e.closest('svg')) return;
-    var base = BASE.get(e);
-    if (base == null) {
-      if (!ownText(e)) return;
-      var fs = parseFloat(getComputedStyle(e).fontSize); if (!fs) return;
-      BASE.set(e, fs); base = fs;
-    }
+    var base = BASE.get(e); if (base == null) return;
     var k = step().k, want = Math.max(base * k, minPx());
     if (Math.abs(want - base) < 0.25) { if (SET.has(e)) { e.style.removeProperty('font-size'); SET.delete(e); } return; }
     var v = want.toFixed(1) + 'px'; if (e.style.getPropertyValue('font-size') === v) return;
     e.style.setProperty('font-size', v, 'important'); SET.add(e);
   }
+  // Measure original sizes first, with any text we already enlarged put back for a moment. Otherwise text inside enlarged
+  // text (a bold word in a list) inherits the big size and gets enlarged a second time.
+  function measure(list) {
+    var need = list.filter(function (e) { return !BASE.has(e) && !SKIP.test(e.tagName) && ownText(e) && !e.closest('svg'); }); if (!need.length) return;
+    var lift = new Map();
+    function up(e) { if (SET.has(e) && !lift.has(e)) lift.set(e, e.style.getPropertyValue('font-size')); }
+    list.forEach(up); for (var a = list[0].parentElement; a; a = a.parentElement) up(a);
+    lift.forEach(function (v, e) { e.style.removeProperty('font-size'); });
+    need.forEach(function (e) { var fs = parseFloat(getComputedStyle(e).fontSize); if (fs) BASE.set(e, fs); });
+    lift.forEach(function (v, e) { if (v) e.style.setProperty('font-size', v, 'important'); });
+  }
   function walk(root) {
-    if (root.nodeType !== 1) { if (root.parentElement) fix(root.parentElement); return; }
+    if (root.nodeType !== 1) { var p = root.parentElement; if (p) { measure([p]); fix(p); } return; }
     if (root.id === 'readcss' || SKIP.test(root.tagName)) return;
-    fix(root); var all = root.getElementsByTagName('*'); for (var i = 0; i < all.length; i++) fix(all[i]);
+    var els = [root].concat([].slice.call(root.getElementsByTagName('*'))); measure(els); els.forEach(fix);
   }
   // ---- 2. rows of buttons that would scroll sideways wrap instead ----
   var CTL = /^(BUTTON|SELECT|INPUT|A|LABEL)$/;
