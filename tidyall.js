@@ -26,7 +26,7 @@ document.head.appendChild(css);
 
 /* ---------- 1. one big window at a time ---------- */
 const on=id=>()=>{const e=document.getElementById(id);if(e)e.classList.add('on')};
-const WIN={cwpan:0,cvpan:0,m3pan:0,vstp:0,oppanel:on('oppanel'),expanel:on('expanel'),popCut:on('popCut')};
+const WIN={cwpan:0,cvpan:0,m3pan:0,ecmpan:0,vstp:0,oppanel:on('oppanel'),expanel:on('expanel'),popCut:on('popCut')};
 let shown=[];const back={};
 const isOpen=id=>vis(document.getElementById(id));
 function shut(id){const e=document.getElementById(id);if(!e)return;if(WIN[id]){e.classList.remove('on');return}
