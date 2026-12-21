@@ -7,72 +7,58 @@
   const BLUE = '#5560c8', RED = '#d0262e';
   const lbl = (G, x, y, t, tx, ty, a = 1) => G.label(x, y, t, tx, ty, {a});
 
-  // ---------------------------------------------------------------- 4-chamber schematic used by many steps
+  // ---------------------------------------------------------------- four-chamber picture used by many steps
+  // The picture is the 3D heart of this simulator, cut through all four chambers and photographed at eight moments of the
+  // beat (img/h4/<look>.webp, 3 x 3 cells: rest, atrial squeeze 50 and 100%, ventricular squeeze 20 to 100%), so the drawing
+  // and the model match. Looks: n normal, lv big weak left ventricle, rv big right ventricle, hcm thick septum, col squeezed
+  // right side, lad / rca pale muscle, asd / vsd open septum, occ closure device. Made by tools/heart4/atlas.txt.
   // p: dil [RA,RV,LA,LV] (-.1..+.4), eff (0..1.5), sept (0..1 thickness), inf {lad,lcx,rca}, kin, jets {ms,as,ar,mr,tr},
-  //    vsd, asd, pda, clot ('laa'|'lv'), veg, rate, col (RV collapse), stiff, qa (atria quiver), rvd (septum bows left)
+  //    vsd, asd, occ, clot ('laa'|'lv'), veg, rate, col (RV collapse), qa (atria quiver), rvd (septum bows left)
+  const H4 = {}, CELL = 480, K4 = 600, OX = .48, OY = .5;
+  function pic(n) { let i = H4[n]; if (!i) { i = H4[n] = new Image(); i.decoding = 'async'; i.src = 'img/h4/' + n + '.webp?v=1'; } return i.complete && i.naturalWidth ? i : null; }
+  let SIL = null;
+  function sil() { if (SIL) return SIL; const im = pic('n'); if (!im) return null; SIL = {}; for (const [k, col] of [['fluid', '#d9b45e'], ['sac', '#efe3bd']]) { const c = document.createElement('canvas'); c.width = c.height = CELL; const x = c.getContext('2d'); x.drawImage(im, 0, 0, CELL, CELL, 0, 0, CELL, CELL); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, CELL, CELL); SIL[k] = c; } return SIL; }
+  function beat(c, im, A, V) {   // the two nearest moments of the beat, blended
+    const cell = i => c.drawImage(im, (i % 3) * CELL, Math.floor(i / 3) * CELL, CELL, CELL, -OX * K4, -OY * K4, K4, K4), a0 = c.globalAlpha;
+    const f = V > 0 ? Math.min(.999, V) * 5 : Math.min(.999, A) * 2, i = Math.floor(f), at = j => V > 0 ? (j ? 2 + j : 0) : j;
+    cell(at(i)); if (f - i > .03) { c.globalAlpha = a0 * (f - i); cell(at(i + 1)); c.globalAlpha = a0; }
+  }
+  function look4(p) {
+    const d = p.dil || [0, 0, 0, 0], L = [];
+    if (p.occ) return ['occ', 1]; if (p.asd > .02) return ['asd', 1]; if (Math.abs(p.vsd || 0) > .02) return ['vsd', 1];
+    if (p.inf) { const l = Math.max(p.inf.lad || 0, p.inf.lcx || 0), q = p.inf.rca || 0; if (Math.max(l, q) > .05) L.push([l >= q ? 'lad' : 'rca', Math.max(l, q) + .3]); }
+    if (p.col) L.push(['col', p.col]); if (p.sept) L.push(['hcm', p.sept * 1.3]); if (p.rvd || d[1] > .12) L.push(['rv', Math.max(p.rvd || 0, d[1] / .3)]); if (d[3] > .05) L.push(['lv', d[3] / .26]);
+    return L.sort((a, b) => b[1] - a[1])[0] || ['n', 1];
+  }
   function heart4(G, cx, cy, s, p = {}) {
     const c = G.ctx, hr = p.rate || 72, ph = (G.t * hr / 60) % 1, sys = ph > .12 && ph < .45 ? Math.sin((ph - .12) / .33 * Math.PI) : 0, atr = ph < .12 ? Math.sin(ph / .12 * Math.PI) : 0;
-    const d = p.dil || [0, 0, 0, 0], kinLV = p.kin ?? 1, sq = (i, k) => 1 - k * (i < 2 ? (i === 0 ? atr : sys) * .12 : (i === 2 ? atr : sys) * .14);
-    const qa = p.qa ? Math.sin(G.t * 40) * .02 : 0;
+    if (cx >= 280 && cx <= 380) cx = Math.min(cx, 290);   // leaves the right half for the readings
+    const kin = p.kin ?? 1, V = sys * (kin < .15 ? kin : .3 + .7 * kin), A = p.qa ? .35 + .3 * Math.sin(G.t * 38) + .2 * Math.sin(G.t * 23) : atr;
     c.save(); c.translate(cx, cy); c.scale(s, s);
-    // pericardial effusion
-    if (p.eff) { c.fillStyle = `rgba(230,200,120,${.45 + .2 * p.eff})`; G.blobPath(0, 20, 300 + 50 * p.eff, 250 + 45 * p.eff, 1, .04); c.fill(); }
-    if (p.thick) { c.strokeStyle = '#c8c0a0'; c.lineWidth = 16 * p.thick; G.blobPath(0, 20, 300, 250, 1, .03); c.stroke(); }
-    // muscle mass
-    c.fillStyle = '#8a2a2a'; G.blobPath(0, 20, 290, 240, 2, .03); c.fill();
-    if (G.real) { c.save(); G.blobPath(0, 20, 290, 240, 2, .03); c.clip(); c.strokeStyle = 'rgba(60,10,15,.3)'; c.lineWidth = 2;   // spiralling muscle fibre grain
-      for (let i = 0; i < 30; i++) { const r0 = 40 + i * 9; c.beginPath(); c.ellipse(0, 20, r0, r0 * .82, -.35 + i * .03, 0, TAU); c.stroke(); } c.restore(); }
-    // chambers: RA (screen left top), RV (left bottom), LA (right top), LV (right bottom)
-    const ch = [[-130, -90, 95, 80], [-120, 95, 120, 105], [130, -95, 95, 78], [125, 95, 120 - 30 * (p.sept || 0), 110]];
-    const col = ['#4a3a8a', '#4a3a8a', '#b0303a', '#b0303a'];
-    ch.forEach(([x, y, rx, ry], i) => {
-      let k = (1 + d[i]) * sq(i, i === 3 ? kinLV : 1) * (1 + (i < 2 ? 0 : qa)) * (i === 1 && p.col ? 1 - .45 * p.col * (1 - sys) : 1);
-      if (i === 3 && p.sept) k *= 1 - .25 * p.sept;
-      const ox = i === 1 && p.rvd ? 25 * p.rvd : 0;
-      c.fillStyle = col[i]; G.blobPath(x + ox * .5, y, rx * k + (i === 1 ? ox : 0), ry * k, i, .05); c.fill();
-    });
-    if (G.real) { // realistic: epicardial fat in the grooves, coronary arteries on the surface, muscle fibre grain, glistening endocardium and trabeculae
-      c.save();
-      c.restore();
-      // cut edge: a rim of epicardial fat with the coronary arteries and veins cut across in the AV grooves and at the apex
-      c.save(); c.lineWidth = 12; c.strokeStyle = 'rgba(236,206,118,.55)'; G.blobPath(0, 20, 284, 234, 2, .03); c.stroke(); c.restore();
-      for (const [x, y, r] of [[-282, -2, 11], [283, -6, 10], [30, 250, 8], [-10, -215, 9]]) { c.fillStyle = 'rgba(236,206,118,.9)'; c.beginPath(); c.arc(x, y, r + 7, 0, TAU); c.fill(); c.fillStyle = '#d8b8a8'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = '#9a1420'; c.beginPath(); c.arc(x, y, r * .55, 0, TAU); c.fill(); c.fillStyle = '#3a2a70'; c.beginPath(); c.arc(x + r * 1.5, y + r * .6, r * .5, 0, TAU); c.fill(); }
-      c.save(); G.blobPath(0, 20, 290, 240, 2, .03); c.clip();
-      c.restore();
-      ch.forEach(([x, y, rx, ry], i) => { let k = (1 + d[i]) * sq(i, i === 3 ? kinLV : 1); const ox = i === 1 && p.rvd ? 25 * p.rvd : 0;
-        c.save(); G.blobPath(x + ox * .5, y, rx * k + (i === 1 ? ox : 0), ry * k, i, .05); c.clip();
-        const g = c.createRadialGradient(x - rx * .3, y - ry * .3, 4, x, y, rx * k * 1.1); g.addColorStop(0, i < 2 ? 'rgba(140,120,220,.35)' : 'rgba(255,120,120,.3)'); g.addColorStop(1, 'rgba(0,0,0,.25)'); c.fillStyle = g; c.fillRect(x - rx * 1.5, y - ry * 1.5, rx * 3, ry * 3);
-        if (i % 2) { c.strokeStyle = 'rgba(120,30,40,.55)'; c.lineWidth = 6; for (let j = 0; j < 7; j++) { const a = Math.PI * (.15 + j * .1); c.beginPath(); c.moveTo(x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k); c.lineTo(x + Math.cos(a) * rx * k * .78, y + Math.sin(a) * ry * k * .8); c.stroke(); } }
-        c.restore(); c.strokeStyle = 'rgba(255,230,230,.28)'; c.lineWidth = 2; G.blobPath(x + ox * .5, y, rx * k + (i === 1 ? ox : 0) - 2, ry * k - 2, i, .05); c.stroke(); });
-    }
-    // septum bulge, thick septum
-    if (p.sept) { c.fillStyle = '#7a2222'; c.beginPath(); c.ellipse(10, 90, 30 + 40 * p.sept, 120, 0, 0, TAU); c.fill(); }
-    // infarct territory (pale) on the LV wall
-    if (p.inf) { const a = Math.max(p.inf.lad || 0, p.inf.lcx || 0, p.inf.rca || 0); if (a > .05) { c.strokeStyle = `rgba(230,220,200,${.4 + .5 * a})`; c.lineWidth = 26; c.beginPath();
-      if (p.inf.lad) c.arc(125, 95, 150, Math.PI * .25, Math.PI * .85); if (p.inf.lcx) c.arc(125, 95, 150, -Math.PI * .4, Math.PI * .1); if (p.inf.rca) c.arc(-20, 140, 160, Math.PI * .3, Math.PI * .7); c.stroke(); } }
-    // valves
-    const vl = (x, y, ang, open, colv = '#efe2c8', calc) => { c.save(); c.translate(x, y); c.rotate(ang); c.strokeStyle = calc ? '#d8d0b0' : colv; c.lineWidth = calc ? 9 : 5; c.lineCap = 'round';
-      const o = .2 + .9 * open; c.beginPath(); c.moveTo(-32, 0); c.lineTo(-32 + 26 * Math.cos(o), 26 * Math.sin(o)); c.moveTo(32, 0); c.lineTo(32 - 26 * Math.cos(o), 26 * Math.sin(o)); c.stroke(); c.restore(); };
-    const avOpen = sys * (p.jets?.as ? .3 : 1), mvOpen = (1 - sys) * (p.jets?.ms ? .3 : 1);
-    vl(-125, -5, 0, mvOpen * (p.jets?.ts ? .3 : 1)); vl(130, -8, 0, mvOpen, '#efe2c8', p.jets?.ms); vl(30, -150, .3, avOpen, '#efe2c8', p.jets?.as);
-    // great vessels
-    c.fillStyle = '#c04a4a'; c.beginPath(); c.roundRect ? c.roundRect(5, -300, 70, 160, 30) : c.rect(5, -300, 70, 160); c.fill();
-    c.fillStyle = '#5a4aa0'; c.beginPath(); c.roundRect ? c.roundRect(-90, -300, 70, 150, 30) : c.rect(-90, -300, 70, 150); c.fill();
-    if (p.diss) { c.strokeStyle = '#ffd34a'; c.lineWidth = 4; c.beginPath(); c.moveTo(25, -290); c.quadraticCurveTo(45, -220, 30, -150); c.stroke(); }
-    // flow beads: blue through the right heart, red through the left
+    // fluid or a thick sac around the heart: the outline of the heart itself, a little larger
+    const around = (k, z, a) => { const S = sil(); if (!S) return; c.save(); c.globalAlpha *= a; c.scale(z, z); c.drawImage(S[k], -OX * K4, -OY * K4, K4, K4); c.restore(); };
+    if (p.eff > .02) { const z = 1 + .15 * Math.min(1.3, p.eff); around('sac', z + .018, .95); around('fluid', z, .95); }
+    if (p.thick) { around('sac', 1 + .07 * p.thick, .95); }
+    const base = pic('n'), [nm, w0] = look4(p), w = ease((w0 - .15) * 1.8), im = nm === 'n' ? null : pic(nm);
+    if (base && !(im && w > .98)) beat(c, base, A, V);
+    if (im && w > .02) { c.save(); c.globalAlpha *= w; beat(c, im, A, V); c.restore(); }
+    if (!base && !im) G.text(0, 0, 'Loading the picture', {fs: 18});
+    if (p.diss) { c.strokeStyle = '#ffd34a'; c.lineWidth = 4; c.beginPath(); c.moveTo(25, -290); c.quadraticCurveTo(45, -240, 30, -200); c.stroke(); }
+    // blood: blue through the right heart, red through the left
     const path = (pts, colr, n, sp) => G.flow(n, pts[0][0], u => G.along(pts, u), sp * hr / 72, (x, y, i) => G.rbc(x, y, 9, i, colr));
     const fl = p.flow ?? 1;
-    if (fl > 0) { path([[-110, -260], [-130, -90], [-125, 10], [-120, 120], [-60, 150], [-55, -150], [-55, -290]], BLUE, Math.round(10 * fl), .18); path([[200, -150], [130, -95], [130, 10], [125, 110], [60, 130], [40, -140], [40, -290]], RED, Math.round(10 * fl), .18); }
-    // regurgitant jets and shunts
-    const jet = (x1, y1, x2, y2, on, colj = '#ffd34a') => { if (on <= 0) return; G.flow(8, x1, u => [x1 + (x2 - x1) * u, y1 + (y2 - y1) * u + Math.sin(u * 20 + G.t * 10) * 8], 1.2, (x, y) => G.dot(x, y, 5, colj, 6, on)); };
-    if (p.jets?.mr) jet(130, 0, 150, -130, sys); if (p.jets?.ar) jet(35, -150, 110, 60, 1 - sys); if (p.jets?.as) jet(35, -150, 45, -300, sys, '#ff9a5a'); if (p.jets?.ms) jet(130, -60, 125, 80, 1 - sys, '#ff9a5a'); if (p.jets?.tr) jet(-125, 0, -140, -130, sys);
-    if (p.vsd) jet(70, 100, -60, 100, sys, p.vsd < 0 ? '#8a8aff' : '#ffd34a'); if (p.asd) jet(60, -90, -60, -90, .7);
-    if (p.clot === 'laa') { c.fillStyle = '#5a0c10'; G.blobPath(215, -140, 26, 20, 3, .2); c.fill(); }
-    if (p.clot === 'lv') { c.fillStyle = '#5a0c10'; G.blobPath(170, 180, 30, 22, 3, .2); c.fill(); }
-    if (p.veg) { c.fillStyle = '#e8d070'; G.blobPath(p.veg === 'tv' ? -125 : 40, p.veg === 'tv' ? 10 : -150, 16, 12, 3, .3); c.fill(); }
-    if (p.myxoma) { c.fillStyle = '#e8d8a8'; G.blobPath(140, -60 + 30 * (1 - sys), 34, 28, 3, .2); c.fill(); }
+    if (fl > 0) { path([[-120, -250], [-85, -165], [-66, -45], [-112, 50], [-70, 120], [-52, 30]], BLUE, Math.round(10 * fl), .18); path([[95, -235], [84, -150], [84, -40], [78, 110], [50, 70], [42, -40]], RED, Math.round(10 * fl), .18); }
+    // leaks, narrowed valves and shunts
+    const jet = (x1, y1, x2, y2, on, colj = '#ffd34a') => { if (on <= 0) return; G.flow(12, x1, u => [x1 + (x2 - x1) * u, y1 + (y2 - y1) * u + Math.sin(u * 20 + G.t * 10) * 8 * u], 1.2, (x, y, i) => G.rbc(x, y, 8, i, colj)); };
+    const R = '#e8402e', B = '#5a68d8';
+    if (p.jets?.mr) jet(84, -40, 92, -170, sys, R); if (p.jets?.ar) jet(40, -50, 80, 70, 1 - sys, R); if (p.jets?.as) jet(45, 20, 34, -90, sys, R); if (p.jets?.ms) jet(84, -70, 78, 60, 1 - sys, R); if (p.jets?.tr) jet(-66, -45, -90, -170, sys, B);
+    if (p.vsd) p.vsd < 0 ? jet(-60, 60, 60, 60, sys, B) : jet(50, 60, -80, 60, .2 + sys, R); if (p.asd > .02 && !p.occ) jet(70, -140, -75, -120, .7, R);
+    const lump = (x, y, a, b, seed, col, lite) => { c.save(); G.blobPath(x, y, a, b, seed, .2); const g = c.createRadialGradient(x - a * .3, y - b * .4, 2, x, y, a * 1.2); g.addColorStop(0, lite); g.addColorStop(1, col); c.fillStyle = g; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 8; c.fill(); c.restore(); };
+    if (p.clot === 'laa') lump(128, -170, 24, 17, 3, '#3a060a', '#8a2028'); if (p.clot === 'lv') lump(66, 170, 34, 20, 3, '#3a060a', '#8a2028');
+    if (p.veg) lump(p.veg === 'tv' ? -66 : 70, p.veg === 'tv' ? -30 : -40, 16, 12, 3, '#a88a3a', '#f0dc90');
+    if (p.myxoma) lump(88, -120 + 30 * (1 - sys), 32, 26, 3, '#a89058', '#f2e6c0');
     c.restore();
-    if (G.lab && !p.nolab) { G.text(cx - 130 * s, cy - 90 * s, 'RA', {fs: 15, w: 800}); G.text(cx - 120 * s, cy + 95 * s, 'RV', {fs: 15, w: 800}); G.text(cx + 130 * s, cy - 95 * s, 'LA', {fs: 15, w: 800}); G.text(cx + 125 * s, cy + 95 * s, 'LV', {fs: 15, w: 800}); }
+    if (G.lab && !p.nolab) for (const [t, x, y] of [['RA', -86, -190], ['RV', -140, 20], ['LA', 92, -190], ['LV', 98, 60]]) G.text(cx + x * s, cy + y * s, t, {fs: 15, w: 800});
   }
   // ECG strip: pattern keys
   function ecgFn(k, hr, G) {
@@ -544,7 +530,7 @@
   A.tx_surgery = (G, p) => {
     G.bg('#16141a', '#060508');
     const f = G.k(.5, 4), k = p.kind || 'valve';
-    heart4(G, 330, 330, .82, Object.assign({rate: 80}, k === 'valve' ? {} : k === 'patch' ? {vsd: 1 - f} : k === 'asd' ? {asd: 1 - f} : k === 'myxoma' ? {myxoma: f < .5 ? 1 : 0} : k === 'peri' ? {thick: 1 - f} : {}));
+    heart4(G, 330, 330, .82, Object.assign({rate: 80}, k === 'valve' ? {} : k === 'patch' ? {vsd: 1 - f} : k === 'asd' ? (f > .5 ? {occ: 1} : {asd: 1}) : k === 'myxoma' ? {myxoma: f < .5 ? 1 : 0} : k === 'peri' ? {thick: 1 - f} : {}));
     const c = G.ctx; if (k === 'valve' || k === 'tavr') { c.strokeStyle = '#c8d4de'; c.lineWidth = 4; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(330 + (-10 + i * 6) * .82 + 25, 330 - 165 * .82); c.lineTo(330 + (-4 + i * 6) * .82 + 25, 330 - 135 * .82); c.stroke(); } G.glow(330 + 30 * .82, 330 - 150 * .82, 60 * f, '#c8d4de', .5); }
     const T = {valve: 'Valve replacement or repair: mechanical (lifelong warfarin) or tissue valve; repair keeps the patient\'s own mitral valve', tavr: 'TAVR: a valve on a stent is pushed up from the femoral artery and expanded inside the old one', patch: 'The hole is closed with a patch; the shunt stops', asd: 'A device (two discs) is pushed up from the femoral vein and clamps the hole shut', peri: 'Pericardiectomy: the thick shell is peeled away and the heart can fill again', myxoma: 'The tumor is cut out with its stalk', cabg: 'Bypass grafts carry blood past the blockages', other: 'Definitive repair'};
     G.title(p.title || T[k] || T.valve);
@@ -704,7 +690,7 @@
     if (m.a === 'cor_occl' && !['stable', 'kawasaki'].includes(m.key)) { const c0 = (s.vis?.clot || [])[0] || Object.entries(s.vis?.inf || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'lad'; const tr = TERR[c0] || TERR.lad;
       steps.push({t: 'Inside the heart muscle', lv: 'Tissue level', anim: 'myo_isch', p: {a0: tr[0], a1: tr[1]}, d: 'Within seconds of losing flow the muscle switches to anaerobic metabolism: ATP falls, lactate and H⁺ build up and contraction stops (the wall goes still: hypokinesis). The Na/K pump fails, calcium floods in and, after about 20 to 40 minutes, cells start to die, first under the endocardium and then outward toward the epicardium over 3 to 6 hours. Dying cells leak troponin. Potassium leaking from injured cells changes the ST segment on the ECG.', three: 'The pale area on the 3D heart is the infarcting territory', sync: {tx: -1, focus: true, see: false}}); }
     const h4 = h4From(s);
-    steps.push({t: 'What it does to the heart as a pump', lv: 'Organ level', anim: 'heart4', p: Object.assign({}, h4, {title: 'The four chambers in this patient: ' + s.title.split('(')[0].trim(), side: [[`CO ${v.co ?? '--'} L/min (normal 4–8)`, '#ffd7a8'], [`CVP ${v.cvp ?? '--'} · PAOP ${v.paop ?? '--'} mmHg`, '#cfe0ec'], [`SVR ${v.svr || '--'} · SvO₂ ${v.svo2 ?? '--'}%`, '#cfe0ec']]}), d: 'Blue beads are deoxygenated blood (right heart to the lungs), red beads oxygenated blood (left heart to the body). ' + (s.find || []).slice(0, 2).join('. ') + '.', three: 'See-through heart with blood flow on', sync: {tx: -1, see: true, flow: true}});
+    steps.push({t: 'What it does to the heart as a pump', lv: 'Organ level', anim: 'heart4', p: Object.assign({}, h4, {title: 'The four chambers in this patient: ' + s.title.split('(')[0].trim(), side: [[`CO ${v.co ?? '--'} L/min (normal 4–8)`, '#ffd7a8'], [`CVP ${v.cvp ?? '--'} · PAOP ${v.paop ?? '--'} mmHg`, '#cfe0ec'], [`SVR ${v.svr || '--'} · SvO₂ ${v.svo2 ?? '--'}%`, '#cfe0ec']]}), d: 'Blue beads are deoxygenated blood (right heart to the lungs), red beads oxygenated blood (left heart to the body). ' + (s.find || []).slice(0, 2).join('. ') + '.', three: 'The 3D heart shows this step, with blood flow on', sync: {tx: -1, see: true, flow: true}});
     (sd.course || []).slice(0, 3).forEach((c, i) => steps.push({t: 'How it progresses: ' + c.when, lv: 'Over time', anim: i === 0 && m.a !== 'heart4' ? 'heart4' : 'heart4', p: Object.assign({}, h4From(s, c.set), {title: c.when + ': ' + c.text.split('.')[0]}), d: c.text, three: c.set ? 'The 3D heart and monitor change to this stage' : null, sync: {stage: i}}));
     const comp = /shock|tamponade|pe$|hypovol|septic|anaph|cshock/i.test(m.key + s.g + s.id) || (v.sbp && v.sbp < 95);
     if (comp || m.a === 'pump') steps.push({t: 'How the body reacts', lv: 'Whole body', anim: 'reflex', p: {sensor: 'Baroreceptors sense low pressure', hr: Math.min(150, v.hr || 100), vaso: !/septic|anaph/.test(s.id), breath: (v.spo2 || 98) < 94, title: /septic|anaph/.test(s.id) ? 'Baroreflex and the stress response try to hold BP while vessels stay dilated' : 'Baroreflex and neurohormones defend blood pressure, at a cost', lines: ['Sympathetic drive: faster, stronger heart; arterioles and veins constrict', 'Renin-angiotensin-aldosterone and ADH: kidneys hold salt and water', 'Helps BP short term; raises afterload and congestion if the pump is failing']},
@@ -721,12 +707,56 @@
   function sync(steps, i, w) {
     const sim = window.__sim; if (!sim || sim.cur?.id !== w.id) return;
     const y = steps[i].sync || {};
-    if (y.keep) return;
+    if (y.keep) { sim.caption?.({head: `Step ${i + 1} of ${steps.length}: ${steps[i].t}`, cap: '', keys: []}); return; }
+    sim.walkSync?.(true); try { move(sim, y, steps[i], i, steps.length); } finally { sim.walkSync?.(false); }
+  }
+  const REDK = '#e0302a', BLUEK = '#4a68e8', YEL = '#ffc83a', PALE = '#cfae9c', MUS = '#a8483c';
+  const FLOWK = [[REDK, 'Oxygen-rich blood'], [BLUEK, 'Oxygen-poor blood']], WIRE = [[YEL, "Conduction system: the heart's wiring"]];
+  const ARTN = {LAD: ['lad', 'LAD'], RCA: ['rca', 'Right coronary artery'], LCx: ['lcx', 'Circumflex artery']};
+  // How the 3D heart shows each kind of problem: which cutaway or view, which layers, what is labeled and what the colors mean.
+  function stageOf(s, organ) {
+    const {a, p, key} = mechOf(s), k = p.kind, f = (cut, tags, cap, keys = FLOWK) => ({cut, flow: true, tags, cap, keys}), w = (tags, cap, view) => ({see: true, cond: true, view: view || 'front', tags, cap, keys: WIRE});
+    const pump4 = f('4ch', [['cLV', 'Left ventricle'], ['cRV', 'Right ventricle']], 'Cut open from the front: right heart on the left of the picture, left heart on the right. Watch how far the walls move in.');
+    if (a === 'cor_occl') { if (organ) return Object.assign(pump4, {cap: 'Cut open: the wall fed by the diseased artery squeezes less than the rest.', keys: [...FLOWK, [PALE, 'Muscle short of blood']]});
+      const an = Object.entries({LAD: /lad|descending|left main/i, RCA: /rca|right coronary/i, LCx: /lcx|circumflex/i}).filter(([, re]) => re.test(p.art || s.title)).map(([n]) => [n, ARTN[n]])[0]; const [fk, nm] = an ? an[1] : ARTN.LAD, w1 = {stenosis: 'narrowed here', spasm: 'spasm here', scad: 'torn wall here', demand: 'supply too low', kawasaki: 'aneurysm'}[k] || 'blocked here';
+      return {focus: fk, see: false, tags: [[fk, nm + ': ' + w1]], cap: 'The outside of the heart. The muscle beyond the problem in the artery is short of blood.', keys: [[REDK, 'Coronary artery'], [PALE, 'Muscle short of blood'], ['#6a5a98', 'Cardiac vein']]}; }
+    if (a === 'pump') return f('4ch', [['cLV', {sys: 'Weak left ventricle', dias: 'Stiff left ventricle', stress: 'Stunned apex', inflam: 'Inflamed muscle'}[k] || 'Weak left ventricle'], ['cLA', 'Pressure backs up here']], {dias: 'The left ventricle squeezes well but is too stiff to fill, so pressure rises behind it.', stress: 'The apex barely moves while the base squeezes hard.'}[k] || 'The left ventricle moves in only a little with each beat, so blood waits behind it.');
+    if (a === 'shock_vol') return f('4ch', [['cLV', k === 'hypo' ? 'Underfilled left ventricle' : 'Left ventricle'], ['cRA', k === 'hypo' ? 'Little blood returning' : 'Venous return falls']], k === 'hypo' ? 'The heart squeezes hard, but there is too little blood in it.' : 'The pump works. The vessels of the body have opened up, so too little blood comes back to it.');
+    if (a === 'tamponade') return f('4ch', [['cRV', 'Right ventricle squeezed'], ['cRA', 'Right atrium squeezed']], 'Fluid in the sac around the heart presses on the thin right side, which cannot fill.', [...FLOWK, ['#e8cf86', 'Fluid in the pericardium']]);
+    if (a === 'pericard') return organ ? pump4 : {view: 'front', see: false, layer: 'peri', tags: [['peri', k === 'constrict' ? 'Thick, stiff pericardium' : 'Inflamed pericardium']], cap: k === 'constrict' ? 'The pericardium is a rigid shell: the heart cannot stretch to fill.' : 'The pericardium is the sac around the heart. It rubs on the heart with each beat.', keys: [['#e9d9b0', 'Pericardium']]};
+    if (a === 'valve') { const T = {as: ['AV', 'Narrowed aortic valve'], ar: ['AV', 'Leaking aortic valve'], ms: ['MV', 'Narrowed mitral valve'], mr: ['MV', 'Leaking mitral valve'], mvp: ['MV', 'Floppy mitral valve'], pvt: ['MV', 'Clot on the valve'], veg: ['AV', 'Infected growth (vegetation)'], tveg: ['TV', 'Infected growth (vegetation)'], myxoma: ['cLA', 'Tumor in the left atrium']}[k] || ['AV', 'Diseased valve'];
+      return f(k === 'tveg' || k === 'myxoma' || /^M/.test(T[0]) ? '4ch' : 'lax', [T, ['cLV', 'Left ventricle']], {as: 'The stiff valve opens only a slit, so the left ventricle has to push much harder.', ar: 'Blood falls back into the left ventricle after each beat.', ms: 'Blood struggles to get from the left atrium into the left ventricle.', mr: 'With each squeeze some blood shoots back into the left atrium.', mvp: 'The leaflets billow back into the left atrium with each squeeze.'}[k] || 'The cut passes through the diseased valve so you can watch it open and close.', [...FLOWK, ['#eadcc4', 'Valve leaflets and their cords']]); }
+    if (a === 'af') return organ ? f('4ch', [['cLA', 'Atria quiver, no squeeze'], ['cLV', 'Irregular beats']], 'Without the atrial squeeze the ventricles fill less.') : w([['cLA', 'Atria quiver'], ['avn', 'AV node: lets some beats through']], 'See-through heart. The atria shake instead of squeezing, and the AV node passes beats on irregularly.');
+    if (a === 'reentry') return organ ? f('4ch', [['cLV', 'Too little time to fill']], 'At this rate the ventricles have little time to fill between beats.') : w({flutter: [['cRA', 'Loop around the right atrium'], ['avn', 'AV node']], avnrt: [['avn', 'Loop inside the AV node']], avrt: [['avn', 'Down the AV node'], ['cLA', 'Back up an extra pathway']], vt: [['cLV', 'Loop around a scar']]}[k] || [['avn', 'AV node']], 'See-through heart. The signal runs round and round in a loop, and each lap makes a beat.');
+    if (a === 'vf') return organ ? f('4ch', [['cLV', 'No useful squeeze']], 'The walls quiver and no blood is pumped.') : w([['cLV', 'Chaotic signals'], ['sn', 'Sinus node: overridden']], 'See-through heart. Many signals wander through the ventricles at once, so they shake instead of squeezing.');
+    if (a === 'pea') return f('4ch', [['cLV', 'Left ventricle: no output'], ['cRV', 'Right ventricle']], 'The blood is standing still: no pulse until compressions or the heart itself move it.');
+    if (a === 'block') return organ ? f('4ch', [['cLV', 'Slow, full beats']], 'Each beat is large, but there are too few of them.') : w([['sn', 'Sinus node: starts each beat'], ['avn', k === 'sss' || k === 'brady' ? 'AV node' : 'AV node: signal blocked near here']], 'See-through heart. Follow the yellow wiring from the sinus node through the AV node to the ventricles.');
+    if (a === 'ion') return organ ? pump4 : w([['sn', 'Sinus node: starts each beat'], ['avn', 'AV node'], ['septum', s.id === 'tca' ? 'Bundle branches: signal slowed' : 'Bundle branches']], s.id === 'tca' ? "See-through heart. The yellow lines are the heart's wiring. The drug blocks sodium channels in it, so the signal travels slowly and the QRS gets wide." : "See-through heart. The yellow lines are the heart's wiring. The abnormal salt level or drug changes how every one of these cells fires.");
+    if (a === 'cardiomyo') return f(k === 'hcm' ? 'lax' : '4ch', {hcm: [['septum', 'Thick septum'], ['AV', 'Narrow way out to the aorta']], amyloid: [['cLV', 'Thick, stiff walls'], ['cLA', 'Big left atrium']], arvc: [['cRV', 'Right wall replaced by fat and scar']], sarcoid: [['septum', 'Granulomas in the septum']]}[k] || [['cLV', 'Big, weak left ventricle']], {hcm: 'The thick septum crowds the way out of the left ventricle.', arvc: 'The right ventricle is thin, fatty and dilated.'}[k] || 'Cut open to compare wall thickness and squeeze.');
+    if (a === 'aorta') return organ ? pump4 : {focus: 'aorta', see: false, tags: [['aorta', {A: 'Tear in the ascending aorta', B: 'Tear beyond the arch', coarct: 'Narrowed aorta'}[k] || 'Aorta']], cap: k === 'coarct' ? 'A narrow segment of the aorta: high pressure before it, low pressure after it.' : 'Blood has split the wall of the aorta into a true and a false channel.', keys: [['#d7a293', 'Aorta'], ['#ffa040', 'Tear and flap']]};
+    if (a === 'pe_rv') return organ ? f('sax', [['cRV', 'Right ventricle stretched'], ['septum', 'Septum pushed left'], ['cLV', 'Left ventricle squashed']], 'A slice across both ventricles: the overloaded right side pushes the septum into the left.') : k === 'pe' ? {view: 'peview', see: true, tags: [['pa', 'Pulmonary artery']], cap: 'See-through vessels: the clot blocks blood on its way to the lungs.', keys: [[BLUEK, 'Pulmonary arteries'], ['#8a1a1a', 'Clot']]} : f('4ch', [['cRV', 'Thick, stretched right ventricle'], ['pa', 'High lung pressure']], 'The right ventricle has to push against high pressure in the lungs.');
+    if (a === 'congenital') { if (k === 'asd') return f('4ch', [], 'Cut through the hole between the two atria. Red blood crosses from the left atrium to the right; the dark clot from a leg vein crosses the other way and heads for the brain.', [[REDK, 'Oxygen-rich blood crossing the hole'], [BLUEK, 'Oxygen-poor blood'], ['#6a1a1c', 'Clot from the leg vein']]);
+      if (k === 'vsd') return f('4ch', [], 'Cut through the hole between the ventricles. With each squeeze blood jets from left to right.'); if (k === 'tof') return f('4ch', [['cRV', 'Thick right ventricle'], ['septum', 'Hole high in the septum'], ['PV', 'Narrow way to the lungs']], 'Oxygen-poor blood cannot reach the lungs easily, so some crosses to the left side.');
+      return {focus: 'aorta', see: false, tags: [['aorta', 'Aorta'], ['pa', 'Pulmonary artery']], cap: k === 'pda' ? 'A leftover fetal vessel joins the aorta to the pulmonary artery.' : 'In this condition the aorta and pulmonary artery are swapped. The model shows normal anatomy for comparison.', keys: [['#d7a293', 'Aorta'], ['#c99488', 'Pulmonary artery']]}; }
+    return null;
+  }
+  function stage(sim, g) {
+    if (g.cut) { if (sim.S.see) sim.toggleSee(false); sim.goView(g.cut); }
+    else { if (sim.S.cut.on || g.view) sim.goView(g.view || 'front'); sim.toggleSee(!!g.see); if (g.focus) sim.focusOn?.(g.focus, null, true); }
+    sim.setCond?.(!!g.cond); if (g.layer) sim.showLayer?.(g.layer); sim.setFlow?.(!!g.flow); sim.callouts?.(g.tags || []);
+  }
+  function move(sim, y, st, i, n) {
     if (y.stage != null) sim.showStage?.(y.stage); else if (y.tx != null) sim.applyTx(y.tx);
+    const s = sim.cur, organ = /pump|progress/i.test(st.t), g = (y.focus || y.flow || y.stage != null || organ || y.tx >= 0) && s.id !== 'normal' ? stageOf(s, organ || y.stage != null) : null;
+    const head = `Step ${i + 1} of ${n}: ${st.t}`;
+    if (g) { stage(sim, g); const occ = y.tx >= 0 && /device closure/i.test(st.t);
+      sim.caption?.({head, cap: occ ? 'The catheter comes up from the leg vein, through the hole. One woven metal disc opens on each side and they clamp the septum shut.' : y.tx >= 0 ? 'After the treatment: compare the movement and the monitor with the step before.' : g.cap, keys: occ ? [['#dfe5ea', 'Closure device'], ['#4f8fd0', 'Delivery catheter'], [REDK, 'Blood still leaking']] : g.keys}); return; }
+    sim.callouts?.([]); sim.setCond?.(false); sim.caption?.({head, cap: st.three || '', keys: []});
     if (y.see != null) sim.toggleSee(!!y.see);
     if (y.flow != null) sim.setFlow?.(!!y.flow);
-    if (y.focus) { const f = sim.focusKey?.(); if (f) sim.focusOn?.(f, null, y.focus === 'quiet'); else sim.goView(sim.cur.view || 'front'); } else if (y.view) sim.goView(y.view);
+    if (y.focus) { const f = sim.focusKey?.(); if (f) sim.focusOn?.(f, null, true); else sim.goView(s.view || 'front'); } else if (y.view) sim.goView(y.view);
   }
-  const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, reset: () => {}, closed: () => {}}), true) : false;
+  function closed() { const sim = window.__sim; sim?.callouts?.([]); sim?.caption?.(null); }
+  const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, reset: () => {}, closed, unfollow: closed}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();

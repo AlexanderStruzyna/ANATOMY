@@ -1,0 +1,28 @@
+// Makes heart/img/h4/<look>.webp: the 3D heart cut through all four chambers, photographed at 8 moments of the beat.
+// Function body for a Playwright page: st.open(url, viewport) opens a page; VARS = [{n, dil, sept, rvd, col, inf, kin, asd, vsd, occ}]; DIST 1.3, UPF 1.03, C 480.
+const Q=[[0,0],[.5,0],[1,0],[0,.2],[0,.4],[0,.6],[0,.8],[0,1]];
+const require=process.mainModule?.require||(await import('module')).createRequire('/tmp/h/');p=await st.open('heart/?case=normal&still=1',{width:900,height:900});await p.waitForFunction(()=>window.__sim&&window.__X3D,null,{timeout:60000});await p.waitForTimeout(2500);
+const r=await p.evaluate(async(VS)=>{const sim=__sim,X=__X3D,T=X.THREE,U=sim.U,S=sim.S;sim.goView('4ch');await new Promise(r=>setTimeout(r,2500));
+ sim.toggleSee(false);
+ const R=X.renderer,C=560;R.setPixelRatio(1);R.setSize(C,C,false);
+ const v=k=>U[k].value.clone();const n=S.cut.n.clone();const apex=v('apex'),avc=v('avc');const up=avc.clone().sub(apex);up.addScaledVector(n,-up.dot(n)).normalize();
+ // the camera looks straight at the cut face
+ const mid=apex.clone().lerp(avc,UPF);mid.addScaledVector(n,-(n.dot(mid)+S.cut.d));
+ const cam=new T.PerspectiveCamera(24,1,.1,200);cam.up.copy(up);cam.position.copy(mid).addScaledVector(n,-26*DIST);cam.lookAt(mid);cam.updateMatrixWorld();
+ // hide everything but the heart
+ const hid=[];X.scene.children.forEach(o=>{if(o.isPoints||o.isSprite)o.visible=false});
+ const keep=new Set();S.meshes.forEach(m=>{const c=m.userData.cat;if(!['peri','lung','air','thymus','eso','bone','diaph','patree','pvtree'].includes(c)){m.traverse(o=>keep.add(o));for(let q=m;q;q=q.parent)keep.add(q)}else m.visible=false});
+ X.scene.traverse(o=>{if(o.isLight||o.geometry?.type==='PlaneGeometry'&&o.material?.stencilWrite){for(let q=o;q;q=q.parent)keep.add(q)}});
+ const LG=X.scene.getObjectByName('septal');LG.traverse(o=>keep.add(o));for(let q=LG;q;q=q.parent)keep.add(q);X.scene.traverse(o=>{if(!keep.has(o))o.visible=false});
+ const cv=document.createElement('canvas'),N=VS[0].fr.length,col=3;cv.width=C*col;cv.height=C*Math.ceil(N/col);const cx=cv.getContext('2d');
+ const grab=bg=>{X.scene.background=new T.Color(bg);R.render(X.scene,cam);const c=document.createElement('canvas');c.width=c.height=C;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(R.domElement,0,0,C,C);return x.getImageData(0,0,C,C)};
+ const out={};
+ for(const V of VS){U.uDil.value.set(...V.dil);U.uSept.value=V.sept||0;U.uRVd.value=V.rvd||0;U.uCol.value=V.col||0;U.uKin.value.set(...(V.kin||[1,1,1,1]));U.uInf.value.set(...(V.inf||[0,0,0,0]));sim.LES.frame(0,0,{asd:false,V:0});sim.LES.frame(0,0,{asd:!!V.asd,vsd:!!V.vsd,occ:!!V.occ,V:0});if(V.occ)sim.LES.frame(0,14,{asd:true,occ:true,V:0});LG.traverse(o=>{if(o.isInstancedMesh)o.visible=false});cx.clearRect(0,0,cv.width,cv.height);
+  V.fr.forEach(([a,s],i)=>{U.uA.value=a;U.uV.value=s;U.uVt.value.set(s,s,s,s);U.uVr.value=s;U.uAVo.value=Math.max(0,1-s*3.2);
+   const B=grab(0x000000),W=grab(0xffffff);for(let j=0;j<B.data.length;j+=4){const al=255-Math.max(0,Math.min(255,((W.data[j]-B.data[j])+(W.data[j+1]-B.data[j+1])+(W.data[j+2]-B.data[j+2]))/3));B.data[j+3]=al;if(al>4&&al<250)for(let k=0;k<3;k++)B.data[j+k]=Math.min(255,B.data[j+k]*255/al)}
+   const t=document.createElement('canvas');t.width=t.height=C;t.getContext('2d').putImageData(B,0,0);cx.drawImage(t,(i%col)*C,Math.floor(i/col)*C)});
+  out[V.n]=cv.toDataURL('image/webp',.82)}
+ const pr=k=>{const q=v(k).project(cam);return[(q.x+1)/2,(1-q.y)/2]};
+ return {out,pts:{cRA:pr('cRA'),cRV:pr('cRV'),cLA:pr('cLA'),cLV:pr('cLV'),apex:pr('apex'),avc:pr('avc')}}},VARS);
+const fs=require('fs');for(const k in r.out)fs.writeFileSync('/tmp/h/OUTD/'+k+'.webp',Buffer.from(r.out[k].split(',')[1],'base64'));
+return [r.pts,st.log.slice(0,5)];

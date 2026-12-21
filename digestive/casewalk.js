@@ -226,21 +226,21 @@
 
   // ---------------------------------------------------------------- panel
   const css = `#cwpan{position:fixed;z-index:9995;right:12px;top:54px;width:min(560px,calc(100vw - 24px));height:min(680px,calc(100vh - 66px));height:min(680px,calc(100dvh - 66px));
-min-width:300px;min-height:200px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px);display:none;flex-direction:column;background:rgba(9,14,20,.98);color:#e6eef4;
+min-width:300px;min-height:200px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px);display:none;flex-direction:column;background:#0a0f15;color:#e6eef4;
 border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);font:14px/1.45 system-ui,-apple-system,sans-serif;overflow:hidden}
 #cwpan.on{display:flex}
 #cwpan .hd{display:flex;align-items:center;gap:6px;padding:7px 9px;background:#13222d;border-bottom:1px solid #253542;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
 #cwpan .hd .tt{flex:1;min-width:0;font:700 14.5px system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cwpan button{background:#1c2c38;color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 10px;font:13.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 #cwpan button:hover{background:#24404f}#cwpan button.on{background:#14394a;border-color:#2bc4e0}#cwpan button:disabled{opacity:.4;cursor:default}
-#cwpan .cww{position:relative;flex:1 1 auto;min-height:140px;background:#05090d}
+#cwpan .cww{position:relative;flex:0 1 auto;width:100%;aspect-ratio:5/3;max-height:64%;min-height:140px;background:#05090d}
 #cwpan canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 #cwpan .lv.fade{animation:cwlv 4.5s forwards}@keyframes cwlv{0%,55%{opacity:1}100%{opacity:0}}
 #cwpan .lv{position:absolute;left:8px;top:8px;font:700 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0a1218;background:#7fd6e8;border-radius:6px;padding:2px 7px}
 #cwpan .ctl{display:flex;gap:6px;align-items:center;padding:7px 9px;border-top:1px solid #1e2d38;flex-wrap:wrap}
 #cwpan .ctl .dots{display:flex;gap:4px;flex:1;justify-content:center;min-width:60px;flex-wrap:wrap}
 #cwpan .ctl .dots i{width:10px;height:10px;border-radius:50%;background:#2a3d4a;cursor:pointer}#cwpan .ctl .dots i.on{background:#7fd6e8}#cwpan .ctl .dots i.done{background:#3f7f90}#cwpan .ctl .dots i.tx{box-shadow:0 0 0 2px #2f6a45}
-#cwpan .nar{padding:8px 12px 12px;overflow-y:auto;max-height:42%;flex:none;border-top:1px solid #1e2d38;overscroll-behavior:contain}
+#cwpan .nar{padding:8px 12px 12px;overflow-y:auto;flex:1 1 0;min-height:64px;border-top:1px solid #1e2d38;overscroll-behavior:contain}
 #cwpan .nar b.st{color:#7fd6e8;font-size:15.5px}#cwpan .nar p{margin:5px 0 0}#cwpan .nar ul{margin:5px 0 0;padding-left:20px}#cwpan .nar li{margin:2px 0}
 #cwpan .nar .tip{margin-top:7px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}
 #cwpan .nar .warn{margin-top:7px;background:#341818;border-left:3px solid #ff7a6a;padding:5px 8px;border-radius:4px}
@@ -249,7 +249,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan.fold .cww,#cwpan.fold .nar{display:none}#cwpan.fold{height:auto!important;min-height:0}
 .cwbtn{margin:0 6px 8px 0!important;padding:.3em .75em!important;font-size:.85em!important;border-color:#2bc4e0!important}
 @media(max-width:600px){#cwpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(64vh,620px)!important;height:min(64dvh,620px)!important}
-#cwpan .cww{flex:none;aspect-ratio:5/3;min-height:0}#cwpan .nar{max-height:none;flex:1 1 auto}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}}`;
+#cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}}`;
 
   let pan, cv, ctx, G, cur = null, step = 0, t0 = 0, stepT0 = 0, prev = null, prevT0 = 0, fadeT = 1, play = false, playT = 0, raf = 0, tPrev = 0, syncTimer = 0;
   let follow = store('follow') !== '0';
@@ -271,7 +271,14 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     G.fk = 1; const tx0 = G.text, lb0 = G.label, rd0 = G.readout;
     G.text = (x, y, s, o = {}) => tx0(x, y, s, G.fk === 1 || o.raw ? o : Object.assign({}, o, {fs: (o.fs || 16) * G.fk}));
     G.label = (x, y, s, tx, ty, o = {}) => lb0(x, y, s, tx, ty, G.fk === 1 ? o : Object.assign({}, o, {fs: (o.fs || 15) * G.fk}));
-    G.readout = (x, y, w, lines, fs = 16) => { const k = G.fk; G.fk = 1; try { rd0(x, y, Math.min(w * k, 1000 - x - 4), lines, fs * k); } finally { G.fk = k; } };
+    G.readout = (x, y, w, lines, fs = 16) => { const k = G.fk; G.fk = 1;
+      // the box grows with the words, moves left rather than off the edge, and long lines wrap
+      try {
+        const c = G.ctx, f = fs * k, bw = w <= 420 ? Math.min(w * k, 430) : Math.min(w * k, 980); x = Math.max(8, Math.min(x, 992 - bw)); const out = [];
+        c.save(); c.font = `600 ${f}px system-ui,sans-serif`;
+        for (const [t, col] of lines) { let ln = ''; for (const q of String(t).split(' ')) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
+        c.restore(); y = Math.max(4, Math.min(y, 596 - 16 - out.length * (f + 12))); rd0(x, y, bw, out, f);
+      } finally { G.fk = k; } };
     // a heading across the top, wrapped onto two lines and shrunk to fit, on a dark band so it never clashes with the drawing
     G.title = (s, y = 8) => { if (!G.lab || !s) return; const c = G.ctx; let fs = Math.round(18 * G.fk), lines;
       for (; fs >= 13; fs--) { c.font = `700 ${fs}px system-ui,sans-serif`; lines = []; let ln = ''; for (const w of String(s).split(' ')) { const t = ln ? ln + ' ' + w : w; if (c.measureText(t).width > 930 && ln) { lines.push(ln); ln = w; } else ln = t; } lines.push(ln); if (lines.length <= 2) break; }
@@ -292,7 +299,15 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     drag(); new ResizeObserver(size).observe(q('.cww'));
     document.addEventListener('visibilitychange', () => { if (!document.hidden && pan.classList.contains('on')) loop(); });
   }
-  function size() { if (!cv) return; const r = cv.parentElement.getBoundingClientRect(); if (G) G.fk = r.width > 0 && r.width < 720 ? Math.min(1.75, 0.95 * 720 / r.width) : 1; const d = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); }
+  // the canvas is only resized when its box really changed, and drawn again at once: setting its size wipes it, and on a slow
+  // phone the next frame can be a while away (that was the black picture)
+  function size() {
+    if (!cv) return; const r = cv.parentElement.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+    const shown = Math.min(r.width, r.height / .6), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
+    if (G) G.fk = shown < 720 ? Math.min(1.75, 0.95 * 720 / shown) : 1;
+    if (cv.width === w && cv.height === h) return;
+    cv.width = w; cv.height = h; if (cur) try { draw(performance.now()); } catch (e) {}
+  }
   function load(id) {
     const w = REG.build && REG.build(id); if (!w || !w.steps?.length) return false;
     cur = Object.assign({id}, w); step = 0; prev = null; fadeT = 1; t0 = stepT0 = performance.now(); playT = 0;
@@ -300,14 +315,18 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     REG.reset && REG.reset(cur);
     ui(); doSync(); return true;
   }
+  function show3d() {
+    if (innerWidth > 600 || !follow || !window.__X3D) return; const c = window.__X3D.renderer.domElement, r = c.getBoundingClientRect();
+    if (r.top < -30 || r.top > innerHeight * .25) c.scrollIntoView({block: 'start'});
+  }
   function go(i) {
     if (!cur) return; i = clamp(i, 0, cur.steps.length - 1); if (i === step) return;
     prev = cur.steps[step]; prevT0 = stepT0; fadeT = 0; step = i; stepT0 = performance.now(); playT = 0;
-    ui(); clearTimeout(syncTimer); syncTimer = setTimeout(doSync, 260);
+    ui(); show3d(); clearTimeout(syncTimer); window.Walk3D && window.Walk3D.hide && window.Walk3D.hide(); syncTimer = setTimeout(doSync, 60);
   }
   // play the step again from its start, in the picture and in the 3D model together
   function replay() { if (!cur) return; prev = null; fadeT = 1; stepT0 = performance.now(); playT = 0; clearTimeout(syncTimer); doSync(); }
-  function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } try { window.Walk3D && window.Walk3D.step(cur.steps[step], step, cur.steps.length, cur.title); } catch (e) {} }
+  function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } if (REG.own3d) return; try { window.Walk3D && window.Walk3D.step(cur.steps[step], step, cur.steps.length, cur.title); } catch (e) {} }
   function ui() {
     const q = s => pan.querySelector(s), s = cur.steps[step];
     { const lv = q('.lv'); lv.textContent = s.lv || ''; lv.classList.remove('fade'); void lv.offsetWidth; lv.classList.add('fade'); }   // the level tag fades so it never hides the heading
@@ -349,6 +368,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip');
     const key = 'cw:pos:' + here; let sx, sy, ox, oy, ow, oh, mode = '';
     try { const p = JSON.parse(localStorage.getItem(key) || 'null'); if (p && innerWidth > 600) Object.assign(pan.style, {left: clamp(p.l, 0, innerWidth - 120) + 'px', top: clamp(p.t, 0, innerHeight - 60) + 'px', right: 'auto', width: p.w + 'px', height: p.h + 'px'}); } catch (e) {}
+    // first time: exactly over the side panel, so the 3D view stays free
+    if (!pan.style.width && innerWidth > 900) { const a = document.querySelector('aside'), r = a && a.getBoundingClientRect(); if (r && r.width >= 330 && r.left > innerWidth * .45) pan.style.width = Math.min(560, Math.round(innerWidth - r.left - 12)) + 'px'; }
     const save = () => { try { const r = pan.getBoundingClientRect(); localStorage.setItem(key, JSON.stringify({l: r.left, t: r.top, w: r.width, h: r.height})); } catch (e) {} };
     const down = (e, m) => { if (innerWidth <= 600 && m === 'move') return; if (e.target.closest('button')) return; mode = m; const r = pan.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; ow = r.width; oh = r.height; pan.style.right = 'auto'; e.target.setPointerCapture?.(e.pointerId); e.preventDefault(); };
     const mv = e => {
@@ -365,6 +386,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     build(); id = id || (REG.current && REG.current()); if (!id) return;
     pan.classList.add('on'); pan.classList.remove('fold'); pan.querySelector('.fd').textContent = '–';
     if (!cur || cur.id !== id) { if (!load(id)) { close(); return; } } else { ui(); doSync(); }
+    // on a phone the 3D view comes to the top, above this box, so both can be seen
+    show3d();
     size(); loop(); pan.querySelector('.nx').focus({preventScroll: true});
   }
   function close() { pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; const b = pan?.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶ Auto'; } REG.closed && REG.closed(); window.Walk3D && window.Walk3D.stop(); }
