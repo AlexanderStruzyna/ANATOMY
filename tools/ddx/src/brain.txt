@@ -157,7 +157,7 @@
 @ vascular: dci
 - Hydrocephalus | Drowsiness and upgaze trouble, ventricles larger on CT; improves with CSF drainage.
 - Rebleeding | Sudden worsening with new blood on CT, mostly in the first 24 hours before the aneurysm is secured.
-- Hyponatremia (cerebral salt wasting or SIADH) | Sodium falling below 130 mmol/L can cause drowsiness or seizures; salt wasting is volume depleted with high urine output, SIADH is euvolemic.
+- Hyponatremia (cerebral salt wasting or SIADH) | Sodium falling below 130 mEq/L can cause drowsiness or seizures; salt wasting is volume depleted with high urine output, SIADH is euvolemic.
 - Nonconvulsive seizures | Fluctuating level without a vascular pattern; EEG shows seizure activity.
 - Fever, infection or ventriculitis (EVD) | Fever, CSF white cells and positive culture with a drain in place.
 = Delayed cerebral ischemia: new focal deficit or drop in level from day 3 to 14 with high velocities on transcranial Doppler and narrowing on CTA or angiogram, after other causes are excluded.
@@ -309,7 +309,7 @@
 - Psychogenic nonepileptic event | Eyes closed and resisting opening, side-to-side head movements, pelvic thrusting, waxing and waning; normal EEG during the event.
 - Convulsive syncope | Brief jerks after a faint, quick recovery, no postictal confusion.
 - Rigors from sepsis | Shaking with preserved awareness and fever.
-- !Hypoglycemia or hyponatremia | Provoked seizure from glucose under 60 mg/dL or sodium under 120 mmol/L; correct the cause.
+- !Hypoglycemia or hyponatremia | Provoked seizure from glucose under 60 mg/dL or sodium under 120 mEq/L; correct the cause.
 - Toxic causes | Alcohol or benzodiazepine withdrawal, tricyclics, bupropion, isoniazid (give pyridoxine), cocaine.
 = Seizure lasting over 5 minutes or repeated without recovery between them; for nonconvulsive status, EEG shows ongoing seizure activity in a patient who is not waking up.
 
@@ -354,8 +354,8 @@
 - Basilar artery stroke | Sudden, not delayed 2 to 6 days after sodium correction; CTA shows occlusion.
 - Wernicke encephalopathy | Ophthalmoplegia, ataxia and confusion; often coexists in alcohol use.
 - Hypoxic injury | Follows arrest or prolonged hypoxia.
-= Dysarthria, dysphagia, quadriparesis or locked-in state 2 to 6 days after sodium rose too fast (over 8 mmol/L in 24 hours in high-risk patients), with central pontine changes on MRI (can lag by 2 weeks).
-* High-risk: sodium under 105 mmol/L, alcohol use, malnutrition, low potassium, liver disease. If correction overshoots, relower with D5W and desmopressin.
+= Dysarthria, dysphagia, quadriparesis or locked-in state 2 to 6 days after sodium rose too fast (over 8 mEq/L in 24 hours in high-risk patients), with central pontine changes on MRI (can lag by 2 weeks).
+* High-risk: sodium under 105 mEq/L, alcohol use, malnutrition, low potassium, liver disease. If correction overshoots, relower with D5W and desmopressin.
 
 ## braindeath | Brain death
 @ brain-sim: ebd

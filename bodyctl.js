@@ -51,7 +51,7 @@
 #bctrav:hover .bt-m,#bctrav.bt-show .bt-m{opacity:1;pointer-events:auto}
 #bctrav .bt-m.on{color:#fff;background:rgba(30,90,110,.9)}
 #bctrav .bt-now{max-width:64px;text-align:center;font-size:10px;color:#bff3ff;min-height:12px}
-#bctrav .bt-kill{display:none}#bctrav.bt-fold .bt-kill{display:grid;position:absolute;top:-9px;right:-7px;width:17px;height:17px;border-radius:50%;background:#2a3a48;border:1px solid #5f8796;color:#cfe3ee;font-size:9px;line-height:1}
+#bctrav .bt-kill{display:none}#bctrav.bt-fold .bt-kill{display:grid;position:absolute;top:-9px;right:-7px;width:17px;height:17px;border-radius:50%;background:#2a3a48;border:1px solid #5f8796;color:#cfe3ee;font-size:9px;line-height:1}#bctrav.bt-fold .bt-kill{min-width:0!important;min-height:0!important;width:18px!important;height:18px!important;padding:0!important;font-size:10px!important;line-height:1!important;top:-13px!important;right:-11px!important}
 .bt-tip{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:9;max-width:220px;padding:7px 10px;border-radius:9px;background:rgba(10,18,24,.95);border:1px solid #2bc4e0;color:#e6eef3;font:13px/1.35 system-ui,-apple-system,sans-serif}
 #bctrav.bt-fold .bt-rail,#bctrav.bt-fold .bt-up,#bctrav.bt-fold .bt-dn,#bctrav.bt-fold .bt-now,#bctrav.bt-fold .bt-t{display:none}
 @media (max-width:760px){#bctrav{right:3px;padding:4px 3px}}

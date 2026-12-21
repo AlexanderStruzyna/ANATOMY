@@ -61,7 +61,7 @@ const SAG=(()=>{const skC=[[0.0,-0.85],[-0.1,-0.6],[-0.2,-0.38],[-0.225,-0.27],[
  notch:[[0.3,0.075],[0.12,0.0],[-0.08,-0.15],[-0.2,-0.235]],
  bas:[[-0.2,-0.6],[-0.215,-0.42],[-0.17,-0.22]],fm:[[0.0,-0.85],[0.245,-0.89]]}})();
 /* ---------- parameters ---------- */
-function teachA(ty,t){const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,side:1,mass:null,duret:0};
+function teachA(ty,t){const A={sub:0,unc:0,cen:0,upw:0,ton:0,ext:0,ede:0,hyd:0,side:(typeof ME!=='undefined'&&hasSC()&&ME&&ME.side)||(hasSC()&&SC.side==='R'?-1:1),mass:null,duret:0};
  if(ty==='sub'){A.sub=t;A.mass={k:'sdh',T:0.05+0.14*t}}
  else if(ty==='unc'){A.unc=t;A.sub=0.45*t;A.mass={k:'ich',x:0.5,y:-0.07,r:0.07+0.07*t,e:t}}
  else if(ty==='cen'){A.cen=t;A.ede=t;A.duret=cl((t-0.6)/0.4);A.mass={k:'diffuse'}}

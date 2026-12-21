@@ -238,7 +238,7 @@ add('md', 'Microdialysis: sampling the fluid between brain cells', [
     const mol = [['#ffd35a', 1 - isc * .8], ['#ff6a5a', .5 + isc], ['#5aa8ff', .6 - isc * .3]];
     mol.forEach(([col, n], k) => { const cnt = Math.round(10 * n); for (let i = 0; i < cnt; i++) { const u = (hash(i * 7 + k) + G.t * .12) % 1; const x0 = 270 + hash(i + k * 11) * 380, y0 = hash(i * 3 + k) > .5 ? y - 150 : y + 150; G.dot(x0, y0 + (y - y0) * Math.min(1, u * 1.4), 5, col, 4, G.on(1) || .3); } });
     if (G.lab) { G.text(800, 100, 'Glucose', {fs: 14, col: '#ffd35a'}); G.text(800, 125, 'Lactate', {fs: 14, col: '#ff8a7a'}); G.text(800, 150, 'Pyruvate', {fs: 14, col: '#7fb8ff'}); }
-    const lpr = Math.round(20 + isc * 32), glu = (1.6 - isc * 1.2).toFixed(1); monitor(G, 690, 420, 280, 70, 'L/P ratio', String(lpr), lpr > 40 ? '#ff8a7a' : lpr > 25 ? '#ffc56b' : '#7fe0a0'); monitor(G, 690, 500, 280, 70, 'Glucose', glu + ' mmol/L', glu < .8 ? '#ff8a7a' : '#7fe0a0'); },
+    const lpr = Math.round(20 + isc * 32), glu = (1.6 - isc * 1.2).toFixed(1); monitor(G, 690, 420, 280, 70, 'L/P ratio', String(lpr), lpr > 40 ? '#ff8a7a' : lpr > 25 ? '#ffc56b' : '#7fe0a0'); monitor(G, 690, 500, 280, 70, 'Glucose', Math.round(glu * 18) + ' mg/dL', glu < .8 ? '#ff8a7a' : '#7fe0a0'); },
   {on: 'Restore flow and glucose', d: 'Treating the cause (raising CPP, easing insulin that drove brain glucose too low) brings the lactate/pyruvate ratio back under 25.', at: 2});
 
 // 9 SjvO2
