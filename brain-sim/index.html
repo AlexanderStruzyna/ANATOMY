@@ -612,7 +612,7 @@ const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.Buf
 const PTS=new THREE.Points(pGeo,new THREE.PointsMaterial({size:0.32,map:sprite,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));PTS.frustumCulled=false;G.flow.add(PTS);
 /* labels */
 function label(t,p,sz){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.font='600 34px "Source Sans 3",sans-serif';x.fillStyle='rgba(200,215,230,.75)';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,32);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false,transparent:true}));s.scale.set(sz||3.2,(sz||3.2)/4,1);s.position.copy(p);G.labels.add(s)}
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false,transparent:true}));s.scale.set(sz||3.2,(sz||3.2)/4,1);s.position.copy(p);s.userData.tx=t;G.labels.add(s)}
 label('Patient left',V(10.5,-1,0));label('Patient right',V(-10.5,-1,0));label('Anterior',V(0,-1,10.8));label('Posterior',V(0,-1,-11.2));
 
 /* ---------- pathology meshes ---------- */
@@ -772,7 +772,7 @@ function ventApply(){const me=ME;const sh=Math.min(1,me.shift/1.0);
 /* ---------- herniation callouts ---------- */
 const CAMAT=new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:0.95,depthTest:false,depthWrite:false});
 function ctext(t){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.font='700 44px "Source Sans 3",sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=10;x.strokeStyle='rgba(10,12,16,.9)';x.strokeText(t,256,48);x.fillStyle='#ffc56b';x.fillText(t,256,48);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,depthWrite:false,transparent:true}));s.scale.set(4.2,0.79,1);s.renderOrder=31;return s}
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,depthWrite:false,transparent:true}));s.userData.tx=t;s.userData.tc='#ffc56b';s.scale.set(4.2,0.79,1);s.renderOrder=31;return s}
 function arrow(a,b,lbl,lp){const g=new THREE.Group();const d=b.clone().sub(a);const L=d.length();const q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.clone().normalize());
  const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,L*0.72,10),CAMAT.clone());sh.position.copy(a.clone().addScaledVector(d,0.36));sh.quaternion.copy(q);
  const hd=new THREE.Mesh(new THREE.ConeGeometry(0.22,L*0.3,14),sh.material);hd.position.copy(a.clone().addScaledVector(d,0.85));hd.quaternion.copy(q);sh.renderOrder=hd.renderOrder=30;g.add(sh,hd);
@@ -954,7 +954,7 @@ function start(o){const K=KIND[o.kind];SC=Object.assign({events:[],reopen:{},log
  if(o.kind==='ischemic'){if((o.occl||[]).length)SC.log.push([0,'Occlusion: '+o.occl.map(id=>EI[id]?EI[id].label:id).join(', ')]);if(o.sten)SC.log.push([0,'Stenosis: '+Object.entries(o.sten).map(([id,k])=>(EI[id]?EI[id].label:id)+' '+Math.round(k*100)+'%').join(', ')])}
  simulate();buildTimeline();applyMass(true);DIRTY=CLDIRTY=true;$('#ttl').textContent=SC.title||'Scenario';$('#sub').textContent=SC.ai&&SC.ai.summary?SC.ai.summary:subFor(SC);legend();showTab('clin');
  if(o.kind==='ischemic'||o.kind==='watershed'){setOpacity(1)}else if(o.kind==='sah'){setOpacity(0.25);setLayer('flow',true)}else if(o.kind==='ich'||o.kind==='venous'){setOpacity(0.35)}else setOpacity(0.55);if(o.kind==='hern'||(o.kind==='ich'&&/temp|cbl/.test(o.site))){setLayer('dura',true);setLayer('hern',true)}}
-function subFor(S){return{ischemic:'Flow stops beyond the clot. Red is irreversibly infarcted core, amber is penumbra: ischemic, symptomatic, still salvageable.',watershed:'Global hypoperfusion: the border zones between territories fail first.',
+function subFor(S){return{ischemic:'Flow stops beyond the clot. Magenta is irreversibly infarcted core, amber is penumbra: ischemic, symptomatic, still salvageable.',watershed:'Global hypoperfusion: the border zones between territories fail first.',
  ich:'Blood in the parenchyma, growing in the first hours, with edema building over days.',sah:'Blood in the basal cisterns. Watch for rebleeding, hydrocephalus and vasospasm (days 3 to 14).',hern:'An expanding mass pushes brain across the midline and down through the tentorium.',venous:'Blocked venous outflow raises venous pressure: edema, venous infarcts and hemorrhage.'}[S.kind]}
 function reset(){SC=null;PLAY=false;applyMass(true);buildTimeline();DIRTY=CLDIRTY=true;$('#ttl').textContent='Healthy brain';$('#sub').textContent='Drag to rotate, scroll or pinch to zoom, right-drag to pan. Hover or tap a structure to name it.';legend();$('#scSum').innerHTML='';$$('.chip[data-p]').forEach(c=>c.classList.remove('on'));setOpacity(1)}
 const evT=(type)=>{const e=SC&&SC.events.filter(x=>x.type===type);return e&&e.length?Math.min(...e.map(x=>x.t)):Infinity};
@@ -1499,7 +1499,7 @@ const DM={sil:new THREE.MeshPhysicalMaterial({color:0xf4f1ea,roughness:0.3,clear
  hole:new THREE.MeshBasicMaterial({color:0x1a1210}),drain:new THREE.MeshPhysicalMaterial({color:0xf0ece0,roughness:0.35,transparent:true,opacity:0.85}),bag:new THREE.MeshPhysicalMaterial({color:0xdde8f0,roughness:0.2,transparent:true,opacity:0.35,depthWrite:false})};
 function tub(pts,r,mat,name,info,grp){const m=new THREE.Mesh(vtube(pts,r,{n:Math.max(12,pts.length*10),r:10}),mat);m.userData={name,info};(grp||G.dev).add(m);PICK.push(m);return m}
 function txt(t,p,sz,col){const c=document.createElement('canvas');c.width=512;c.height=80;const x=c.getContext('2d');x.font='600 36px "Source Sans 3",sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='rgba(8,10,14,.85)';x.strokeText(t,256,40);x.fillStyle=col||'#dfe8f2';x.fillText(t,256,40);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));const k=sz||2.6;s.scale.set(k,k*80/512,1);s.position.copy(p);s.renderOrder=40;return s}
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.userData.tx=t;s.userData.tc=col||'#dfe8f2';const k=sz||2.6;s.scale.set(k,k*80/512,1);s.position.copy(p);s.renderOrder=40;return s}
 function burr(p,dir,grp){const g=new THREE.CylinderGeometry(0.55,0.55,0.9,24);const m=new THREE.Mesh(g,DM.hole);m.position.copy(p);m.quaternion.setFromUnitVectors(V(0,1,0),dir);m.userData={name:'Burr hole',info:'1.2 to 1.5 cm hole drilled through the skull for a drain, catheter or monitor.'};(grp||G.dev).add(m);PICK.push(m);return m}
 function surfAt(x,z,S){let best=-99;const h=HEM[S];for(let i=0;i<h.n;i++){if(Math.abs(h.base[i*3]-x)<0.3&&Math.abs(h.base[i*3+2]-z)<0.3)best=Math.max(best,h.base[i*3+1])}return best}
 /* ---------- device groups (built on demand) ---------- */
@@ -1563,7 +1563,7 @@ function devSync(){const S=SC;const dv=(S&&S.dev)||{};const t=S?S.t:0;const on=(
  if(DEV.evd&&on('evd')){const e=dv.evd;DEV.chamber.position.set(-11.5,TRAGUS_Y+e.level,0.5);const m=massNow();const r=evdRate(m);e.rate=r;
   DEV.stop.material.color.setHex(e.open?0x2fb36b:0xd9402b);const bloody=S.kind==='sah'||(S.kind==='ich'&&m.ivh);DM.csf.color.setHex(bloody?0xc0504a:0xcfe8ff);
   const tot=Math.min(1,(e.vol||0)/250);DEV.bagFluid.scale.y=0.2+2.6*tot;DEV.bagFluid.position.y=TRAGUS_Y-9.6+0.5*(0.2+2.6*tot)-0.1;
-  const c=DEV.chLab.material.map.image.getContext('2d');c.clearRect(0,0,512,80);c.font='600 34px "Source Sans 3",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.strokeStyle='rgba(8,10,14,.85)';const tx=e.open?`${e.level} cmH2O · ${r.toFixed(0)} mL/h`:`CLAMPED · ${e.level} cmH2O`;c.strokeText(tx,256,40);c.fillStyle=e.open?'#9fe1ff':'#ff9b8a';c.fillText(tx,256,40);DEV.chLab.material.map.needsUpdate=true;
+  const c=DEV.chLab.material.map.image.getContext('2d');c.clearRect(0,0,512,80);c.font='600 34px "Source Sans 3",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.strokeStyle='rgba(8,10,14,.85)';const tx=e.open?`${e.level} cmH2O · ${r.toFixed(0)} mL/h`:`CLAMPED · ${e.level} cmH2O`;DEV.chLab.userData.tx=tx;c.strokeText(tx,256,40);c.fillStyle=e.open?'#9fe1ff':'#ff9b8a';c.fillText(tx,256,40);DEV.chLab.material.map.needsUpdate=true;
   const stx=evdStatus(m);$('#evdro').innerHTML=`ICP ${m.icp.toFixed(0)} mmHg (${(m.icp*1.36).toFixed(0)} cmH2O) · output ${e.open?r.toFixed(0):0} mL/h · CSF ${bloody?'bloody':'clear'}<div style="margin-top:5px;color:${stx[1]==='bad'?'#ff8a7a':stx[1]==='warn'?'#ffc56b':stx[1]==='ok'?'#7fe0a0':'#c8d3df'}">${esc(stx[0])}</div>`;if(DEV.zero){DEV.zero.position.y=TRAGUS_Y+(e.bedErr?8:0);DEV.zeroLab.position.y=TRAGUS_Y-0.8+(e.bedErr?8:0)}}}
 function evdRate(m){const e=SC.dev.evd;if(!e.open)return 0;const L=evdLev(e);const p=m.icp*1.36;if(p<L-2)return 0;return clamp(4+(p-L)*1.6+m.hydro*8+(m.overdrain||0)*25,0,40)}
 function evdStatus(m){const e=SC.dev.evd;const L=evdLev(e);const r=evdRate(m);if(!e.open)return['Clamped: nothing drains, so ICP climbs if the ventricles are the problem. Open it or re-level after transport.','warn'];
@@ -1655,7 +1655,7 @@ const SEPT=G.vent.children.find(m=>/Septum/.test(m.userData.name||''));
 function measUpdate(){const on=SC&&(SC.kind==='hern'||SC.kind==='ich')&&ME.shift>0.05;G.meas.visible=!!on;if(!on)return;
  let sx=0,n=0;const p=SEPT.geometry.attributes.position;for(let i=0;i<p.count;i++){if(Math.abs(p.getZ(i)-2.0)<0.9){sx+=p.getX(i);n++}}sx=n?sx/n:0;const y=0.75,z=2.2;
  MSL.bar.scale.y=Math.max(0.01,Math.abs(sx));MSL.bar.position.set(sx/2,y,z);MSL.dot.position.set(sx,y,z);
- const c=MSL.lab.material.map.image.getContext('2d');c.clearRect(0,0,512,80);c.font='700 34px "Source Sans 3",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.strokeStyle='rgba(8,10,14,.9)';const t='Midline shift '+(Math.abs(sx)*10).toFixed(0)+' mm';c.strokeText(t,256,40);c.fillStyle='#ffd14a';c.fillText(t,256,40);MSL.lab.material.map.needsUpdate=true;MSL.lab.position.set(sx/2,y+1.4,z)}
+ const c=MSL.lab.material.map.image.getContext('2d');c.clearRect(0,0,512,80);c.font='700 34px "Source Sans 3",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=8;c.strokeStyle='rgba(8,10,14,.9)';const t='Midline shift '+(Math.abs(sx)*10).toFixed(0)+' mm';MSL.lab.userData.tx=t;c.strokeText(t,256,40);c.fillStyle='#ffd14a';c.fillText(t,256,40);MSL.lab.material.map.needsUpdate=true;MSL.lab.position.set(sx/2,y+1.4,z)}
 /* hook into the mass update */
 const _am2=applyMass;applyMass=function(f){_am2(f);const on=ME.edh>0.05;EDHM.visible=!!on;if(on)edhBuild(ME.side,ME.edh);measUpdate()};
 /* ---------- selection bar: click anything, then hide it, isolate it, or show all ---------- */
@@ -1847,10 +1847,10 @@ function tourSteps(){const S=SC;if(!S)return[];const K=S.kind,st=[];const U=S.un
   st.push({t:'The aneurysm',go:()=>{vview(0.12);flyAt(wpos(PM.aneu)||V(0,-3,1.8),13,1.9)},x:()=>`The ruptured aneurysm at the ${S.site==='ACom'?'anterior communicating artery':S.site.includes('PCom')?'posterior communicating artery (next to CN III, so the pupil dilates)':S.site}. It must be coiled or clipped early; rebleeding is most likely in the first 24 hours.`});
   if(!sv)st.push({t:'Hydrocephalus',at:1,go:()=>{tbase();setOpacity(0.15);setLayer('vent',true);fly(0.7,1.3,20,V(0,-0.6,-0.4))},x:()=>`Day 1: blood clogs CSF absorption, so the ventricles enlarge (hydrocephalus). An EVD drains CSF and lowers ICP.`,acts:()=>[iv('evd','Place EVD',0.2,()=>`ICP now about ${Math.round(massNow().icp)} mmHg.`)]});
   st.push({t:'Vasospasm: days 3 to 14',at:7,go:()=>{vview(0.12);fly(0,Math.PI-0.55,23,V(0,-2.4,0.6))},
-   x:()=>{const L=tcd('L_M1p');return`Day 7, near the peak. Gold vessels are in spasm, labeled with the % loss of diameter; note the beaded look. Flow beyond them falls (orange, gray), which causes delayed cerebral ischemia. The Clinical tab shows the TCD velocities rising.`}});
+   x:()=>{const L=tcd('L_M1p');return`Day 7, near the peak. Yellow vessels are in spasm, labeled with the % loss of diameter; note the beaded look. Flow beyond them falls (orange, gray), which causes delayed cerebral ischemia. The Clinical tab shows the TCD velocities rising.`}});
   st.push({t:'Vasospasm on the angiogram',go:()=>{vview(0.12);fly(0,1.45,26,V(0,-1.6,0.4));setAngio(true,'ap','art',S.site==='ACom'?'all':/BA/.test(S.site)?'post':S.site[0])},x:()=>`DSA shows the narrowed, irregular A1, A2 and M1 segments and slow, thin filling of the branches beyond.`});
   st.push({t:'Treat it',go:()=>{setAngio(true,'ap','art')},x:()=>`Nimodipine for everyone (improves outcome, does not reverse the spasm). Keep euvolemic. For symptomatic spasm after the aneurysm is secured: induced hypertension, then intra-arterial vasodilator or angioplasty.`,
-   acts:()=>{const a=[];if(!S.events.some(e=>e.type==='secure'))a.push(iv('secure','Secure aneurysm',0,()=>'Aneurysm secured.'));a.push(iv('nimo','Nimodipine',0.5,()=>`NIHSS ${nihN()}.`),iv('htn','Induced hypertension',0.5,()=>`NIHSS ${nihN()}.`),iv('ia','IA vasodilator / angioplasty',0.5,()=>`The vessels open up (less gold). NIHSS ${nihN()}.`));return a}})}
+   acts:()=>{const a=[];if(!S.events.some(e=>e.type==='secure'))a.push(iv('secure','Secure aneurysm',0,()=>'Aneurysm secured.'));a.push(iv('nimo','Nimodipine',0.5,()=>`NIHSS ${nihN()}.`),iv('htn','Induced hypertension',0.5,()=>`NIHSS ${nihN()}.`),iv('ia','IA vasodilator / angioplasty',0.5,()=>`The vessels open up (less yellow). NIHSS ${nihN()}.`));return a}})}
  else if(K==='hern'){const ty=S.type||'sdh',sd=S.side==='L'?1:-1,T=S.tmax;const F={sdh:[0.1,0.25,0.42,0.6,0.2],edh:[0.15,0.33,0.43,0.6,0.3],csdh:[0.3,0.8,0,0,0.5],diffuse:[0.15,0,0,0.32,0.2]}[ty]||[0.1,0.25,0.42,0.6,0.2];
   const clean=()=>{tbase();setOpacity(1);cortVessels(false);setLayer('vein',false);setLayer('flow',false);setLayer('dura',true);setLayer('hern',true);setLayer('dev',false)};
   const icpG=()=>{const m=massNow();return`ICP ${Math.round(m.icp)} mmHg, GCS ${gcsNow()}.`};
@@ -1993,7 +1993,7 @@ function procSteps(k){const S=SC;if(!S)return[];const st=[];const side=S.side||(
   st.push({t:'Reperfusion on the angiogram',go:()=>{setT(Math.min(SC.tmax,SC.t+40));tbase();fly(/BA|SCA|PICA|P2/.test(id)?0:sideTh(e.S||'L'),1.4,28,DEFT);setAngio(true,'ap','art',POSTRE.test(id)?'post':(e.S||id[0]))},x:()=>`40 minutes later: the branches beyond the clot fill again (TICI 2b to 3 means at least half to all of the territory reperfused). Compare with the angiogram before treatment. Penumbra that reperfuses turns green (salvaged); core does not come back. NIHSS ${nihN()}.`})}}
  else if(k==='tpa'){const id=(S.occl||[])[0];if(id)st.push({t:'IV thrombolysis',go:()=>{vview(0.14);flyAt(midPt(EI[id]),16)},x:()=>`Alteplase 0.9 mg/kg (10% bolus, rest over 60 min) or tenecteplase 0.25 mg/kg single bolus. BP must be under 185/110 before and under 180/105 for 24 h. Neuro checks every 15 min; stop for headache, vomiting or a drop in level. Small clots usually lyse; large vessel clots often need thrombectomy too.`})}
  else if(k==='secure'){st.push({t:'Securing the aneurysm',go:()=>{vview(0.12);flyAt(wpos(PM.aneu)||V(0,-3,1.8),9,1.9);setAngio(true,'ap','art',S.site==='ACom'?'all':/BA/.test(S.site)?'post':S.site[0])},x:()=>'Endovascular coiling (platinum coils packed into the sac through a catheter) or surgical clipping across the neck. Coiling is preferred when either is possible (ISAT). Once secured, rebleeding stops and vasospasm can be treated with higher blood pressure.'})}
- else if(k==='ia'){st.push({t:'Intra-arterial treatment of vasospasm',go:()=>{setT(SC.t+0.5);vview(0.12);fly(0,Math.PI-0.55,23,V(0,-2.4,0.6));setAngio(true,'ap','art')},x:()=>'A catheter delivers verapamil or nicardipine into the narrowed arteries, or a balloon dilates them (angioplasty). The gold segments relax and widen on the model and on the angiogram.'})}
+ else if(k==='ia'){st.push({t:'Intra-arterial treatment of vasospasm',go:()=>{setT(SC.t+0.5);vview(0.12);fly(0,Math.PI-0.55,23,V(0,-2.4,0.6));setAngio(true,'ap','art')},x:()=>'A catheter delivers verapamil or nicardipine into the narrowed arteries, or a balloon dilates them (angioplasty). The yellow segments relax and widen on the model and on the angiogram.'})}
  else if(k==='htn'){st.push({t:'Induced hypertension',go:()=>{vview(0.12);fly(0,Math.PI-0.55,23,V(0,-2.4,0.6))},x:()=>'For symptomatic vasospasm once the aneurysm is secured: norepinephrine or phenylephrine raises the BP so more blood is pushed through the narrowed vessels. Raise in steps and re-examine.'})}
  else if(k==='nimo'){st.push({t:'Nimodipine',go:()=>{},x:()=>'60 mg by mouth or tube every 4 h for 21 days. It improves outcome after SAH even though it does not reverse angiographic spasm. Hold or split the dose if it drops the BP.'})}
  else if(k==='stent'){const id=S.sten&&Object.keys(S.sten)[0];if(id)st.push({t:'Revascularization',go:()=>{setT(SC.t+40);vview(0.1);flyAt(midPt(EI[id]),12);setAngio(true,/ICA/.test(id)?'lat':'ap','art',POSTRE.test(id)?'post':id[0])},x:()=>'The plaque is removed (endarterectomy) or held open by a stent: the waist and plaque are gone, and flow is normal again on the model and the angiogram. After a stent: dual antiplatelets.'})}
@@ -2630,7 +2630,7 @@ const TEFF={tpa:45,evt:40,stent:40,restore:30,hypo:60,htn:30,ia:220,nimo:2*D1,se
  ache:Y/2,mem:Y,abeta:3*Y,ssri:Y/4,vrf:4*Y,tap:2*D1,ldopa:MO1,dbs:3*MO1,rivas:Y/2,ster:MO1,dmt:4*Y,vmat:3*MO1,ex:3*Y};
 /* what to look at on screen after each treatment */
 const TLOOK={tpa:'Look at the clot and the vessels beyond it: flow returns and the amber penumbra turns back to normal.',evt:'The clot is pulled out: flow particles run again and the penumbra recovers.',bp:'Watch the hematoma: with BP controlled it stops growing.',rev:'The hematoma stops expanding once the anticoagulant is reversed.',osm:'ICP falls and the midline shift eases a little; the effect fades over hours.',hts:'ICP falls quickly; the shift eases.',hv:'ICP falls for minutes only.',evd:'The ventricles shrink and ICP falls as CSF drains.',surg:'The blood or mass is gone and the brain moves back toward the midline.',burr:'The chronic subdural drains and the brain re-expands.',dhc:'The bone is off: the brain bulges outward instead of herniating down.',
- nimo:'Nimodipine improves outcome without visibly opening the vessels, so look at the numbers more than the picture.',htn:'Collateral flow rises: amber regions shrink.',ia:'The gold (spasm) vessels widen again.',ac:'The sinus clot stops propagating and congestion slowly settles.',stent:'The narrowing is gone.',restore:'The border zones get flow back.',
+ nimo:'Nimodipine improves outcome without visibly opening the vessels, so look at the numbers more than the picture.',htn:'Collateral flow rises: amber regions shrink.',ia:'The yellow (spasm) vessels widen again.',ac:'The sinus clot stops propagating and congestion slowly settles.',stent:'The narrowing is gone.',restore:'The border zones get flow back.',
  txa:'Compare contusion size at 48 h: smaller with early TXA.',dex:'The pale edema shell shrinks a lot within days; the tumor itself does not.',resect:'The tumor is replaced by a blue, CSF-filled cavity and the brain moves back.',tss:'The suprasellar tumor is gone and the chiasm drops back down.',rt:'Growth slows sharply: compare the tumor size.',srs:'The treated lesions shrink over weeks.',wbrt:'All lesions stop growing.',sys:'The lesions shrink.',vora:'Growth slows, delaying radiation and chemotherapy.',vps:'The ventricles get smaller.',tap:'Gait improves for a few days; the ventricles do not change.',
  abeta:'Atrophy and the decline in scores progress more slowly (about 27 to 35% slower). The brain still shrinks.',ache:'Scores improve a little for a while; the atrophy is unchanged.',mem:'A small symptomatic benefit; atrophy unchanged.',vrf:'Fewer new lacunes and less new white matter damage appear.',ldopa:'Motor scores improve a lot; the substantia nigra keeps fading.',dbs:'Off-time and dyskinesia improve; the disease still progresses.',ster:'The relapse recovers faster; long-term disability is not changed.',dmt:'New plaques mostly stop appearing.',vmat:'Chorea improves; the caudate still shrinks.',ex:'A small slowing of decline.',hob:'A small ICP drop.',icp:'Monitoring only: it guides treatment but does not lower ICP by itself.'};
 {const _tc=trCompare;trCompare=function(){const S=SC;if(S&&!TREAT.cmp&&TREAT.pre&&TREAT.k){const e=S.events.filter(x=>x.type===TREAT.k).pop();const dt=(S.type==='bsf'&&TREAT.k==='ld'?38*60:S.type==='bsf'&&TREAT.k==='surg'?14*60:(TEFF[TREAT.k]||30))/S.unitMin;
@@ -4019,7 +4019,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
   rr(x,X,10,w,92,44);x.fillStyle='rgba(10,14,20,.9)';x.fill();x.lineWidth=7;x.strokeStyle=col;x.stroke();x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(t,192,58);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));const K=k||2.1;s.scale.set(K,K*112/384,1);s.renderOrder=45;return s}
  for(const s of[...CN.lab.children]){if(s.userData.eye)continue;const code=s.userData.cn;if(!code)continue;const d=CNDEF.find(x=>x[0]===code);if(!d)continue;
-  const p=pill(code==='II'?'II chiasm':code,d[3],code==='II'?2.7:2.1);p.position.copy(s.position);p.userData.cn=code;CN.lab.remove(s);CN.lab.add(p)}
+  const p=pill(code==='II'?'II chiasm':code,d[3],code==='II'?2.7:2.1);p.position.copy(s.position);p.userData.cn=code;p.userData.tx=code==='II'?'II chiasm':'CN '+code;p.userData.tc=d[3];CN.lab.remove(s);CN.lab.add(p)}
  const GUIDE='<b>Where they leave the brain</b><br>I and II are outgrowths of the forebrain, not brainstem nerves.<br><b>Midbrain:</b> III in front, between the cerebral peduncles; IV from the back, the only nerve that exits dorsally.<br><b>Pons:</b> V from its side.<br><b>Pontomedullary junction:</b> VI, VII, VIII from medial to lateral.<br><b>Medulla:</b> XII in front of the olive; IX, X, XI behind it.<br><span class="note">Names: Oh Oh Oh To Touch And Feel Very Good Velvet, Ah Heaven. Type (S sensory, M motor, B both): Some Say Marry Money But My Brother Says Big Brains Matter More.</span><br>Tap a nerve in the list or on the model to highlight it.';
  const ORD=CNDEF.map(d=>d[0]);
  const _cs=cnShowOnly;cnShowOnly=function(code){const r=_cs(code);
@@ -4064,7 +4064,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
-<script type="text/x-brainwait" src="evd.js?v=214" defer></script>
+<script type="text/x-brainwait" src="evd.js?v=215" defer></script>
 <script type="text/x-brainwait" src="casebar.js?v=3" defer></script>
 <script type="text/x-brainwait" src="viewfav.js?v=214" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
@@ -4081,7 +4081,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=214" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
-<script type="text/x-brainwait" src="evdreal.js?v=1" defer></script>
+<script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=4" defer></script>
 <script type="text/x-brainwait" src="../caseindex.js?v=282" defer></script>
@@ -4099,8 +4099,9 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="../casewalk.js?v=291"></script>
 <script type="text/x-brainwait" src="walkbrain.js?v=3"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=2"></script>
-<script type="text/x-brainwait" src="tidy.js?v=7"></script>
+<script type="text/x-brainwait" src="tidy.js?v=8"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=1"></script>
 <script type="text/x-brainwait" src="stage3d.js?v=1"></script>
+<script type="text/x-brainwait" src="viewmodes.js?v=1"></script>
 <script type="module" src="mol3d.js?v=282" data-sim="brain-sim" data-three="../nervous-system/"></script>
 </body></html>
