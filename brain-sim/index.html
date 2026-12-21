@@ -9,7 +9,7 @@
    PICTURE: the live 3D brain fills the screen; its colours and moving blood carry the scenario
    COLOUR and TYPE: near-black viewport, crimson core, amber penumbra, cyan accent; Source Sans 3
    LAYOUT: viewport left with the timeline docked under it, tabbed clinical panel right; stacked under 960px */
-:root{color-scheme:dark;--bg:#0d1117;--panel:#121821;--ink:#e6ebf1;--mute:#93a0ae;--line:#232c37;--chip:#1a222d;--acc:#1fb6d6;--core:#c3152f;--pen:#f2a33a;--olig:#7fb2e6;--salv:#4fcf86;--ven:#a065e0}
+:root{color-scheme:dark;--bg:#0d1117;--panel:#121821;--ink:#e6ebf1;--mute:#93a0ae;--line:#232c37;--chip:#1a222d;--acc:#1fb6d6;--core:#b8267f;--pen:#f2a33a;--olig:#7fb2e6;--salv:#4fcf86;--ven:#a065e0}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -452,7 +452,8 @@ const LOBEC={front:C3('#5b8def'),par:C3('#f0b43c'),temp:C3('#4cc38a'),occ:C3('#e
 const LOBEN={front:'Frontal lobe',par:'Parietal lobe',temp:'Temporal lobe',occ:'Occipital lobe',limb:'Limbic lobe (cingulate)'};
 const TERC={MCAs:C3('#e4683f'),MCAi:C3('#f3a25b'),ACA:C3('#3fa7e0'),PCA:C3('#9a7cf0'),MCAd:C3('#f2d24b'),THAL:C3('#c39cf0'),MIDB:C3('#4fd1b0'),PONS:C3('#3cbfa0'),MED:C3('#2f9e86'),CBL:C3('#56c7e3')};
 const TERCK={CBLs:C3('#56c7e3'),CBLa:C3('#2f97b8'),CBLp:C3('#2a7396')};
-const STC={core:C3('#b0102b'),pen:C3('#f2a33a'),olig:C3('#8ab8ea'),salv:C3('#4fcf86'),ven:C3('#9b5de5')};
+const /* infarct is magenta so it can't be mistaken for blood (dark red) or arteries (bright red) */
+STC={core:C3('#961a66'),pen:C3('#f2a33a'),olig:C3('#8ab8ea'),salv:C3('#4fcf86'),ven:C3('#9b5de5')};
 const regCol=r=>TERCK[REG[r].key]||TERC[REG[r].macro]||[0.7,0.7,0.7];
 
 /* ---------- sim meshes registry ---------- */
@@ -1234,7 +1235,7 @@ function legend(){const S=SC;const sw=(c,l)=>`<span><i style="background:${c}"><
  if(!S)h=sw('#d8283c','Artery')+sw('#3d6fd6','Vein')+sw('#4fb3ea','CSF');
  else if(S.kind==='ischemic'||S.kind==='sah'||S.kind==='watershed')h=sw('var(--core)','Core infarct')+sw('var(--pen)','Penumbra')+sw('var(--olig)','Oligemia')+sw('var(--salv)','Salvaged')+sw('#5b4f57','No flow');
  else if(S.kind==='venous')h=sw('var(--ven)','Venous congestion')+sw('#3a1f4f','Thrombosed sinus')+sw('#6c6aa8','Stagnant vein');
- else h=sw('#5c0a12','Blood')+sw('#cfe9ff','Edema')+sw('#4fb3ea','CSF');$('#legend').innerHTML=h}
+ else h=sw('#8a0f1c','Blood')+sw('#cfe9ff','Edema')+sw('#4fb3ea','CSF');$('#legend').innerHTML=h}
 /* ---------- presets ---------- */
 for(const g in PRE)$('#pre-'+g).innerHTML=PRE[g].map(([id,l])=>`<button class="chip" data-p="${id}">${esc(l)}</button>`).join('');
 $$('.chip[data-p]').forEach(c=>c.onclick=()=>{$$('.chip[data-p]').forEach(x=>x.classList.remove('on'));c.classList.add('on');const p=Object.values(PRE).flat().find(x=>x[0]===c.dataset.p);start(Object.assign({title:p[1]},JSON.parse(JSON.stringify(p[2]))))});
@@ -1811,7 +1812,7 @@ function tourSteps(){const S=SC;if(!S)return[];const K=S.kind,st=[];const U=S.un
   st.push({t:'Suggested view: the clot',at:10,go:()=>{vview(0.16);for(const x of ART)if(x.vor||x.deco)x.mesh.visible=true;flyAt(p,19)},
    x:()=>`The clot sits in the ${elbl(id)}. Watch the flow particles stop at it. Vessels beyond it turn gray (no forward flow); orange ones still get some blood back through collaterals.`});
   st.push({t:'Core and penumbra',at:30,go:()=>{tbase();fly(/BA|SCA|PICA/.test(id)?0:sideTh(sd),/BA|SCA|PICA/.test(id)?Math.PI-0.45:1.45,26,DEFT)},
-   x:()=>`At 30 minutes: dark red is the core (already dead), amber is the penumbra (not working, still savable). The penumbra is why the patient has deficits now (NIHSS ${nihN()}) that treatment can still reverse.`});
+   x:()=>`At 30 minutes: magenta is the core (already dead), amber is the penumbra (not working, still savable). The penumbra is why the patient has deficits now (NIHSS ${nihN()}) that treatment can still reverse.`});
   st.push({t:'Time is brain',at:Math.min(S.tmax,360),go:()=>{},x:()=>`Six hours later with no reperfusion: the core has grown into the penumbra. NIHSS ${nihN()}. Roughly 1.9 million neurons are lost each minute of a large vessel occlusion.`});
   st.push({t:'On the angiogram',at:30,go:()=>{const po=POSTRE.test(id);tbase();fly(po?0:sideTh(sd),1.4,28,DEFT);setAngio(true,'ap','art',po?'post':sd)},x:()=>{const po=POSTRE.test(id);return`The inset is a DSA (digital subtraction angiogram), injected the way it is done for this clot: ${po?'a vertebral artery injection (AP / Towne and lateral views) for the posterior circulation':(sd==='L'?'a left':'a right')+' internal carotid injection (AP and lateral views)'}. Contrast stops abruptly at the clot (cutoff sign); branches beyond fill late through collaterals (gray) or not at all. Try Lateral and Run, or switch the injection to see the other side fill normally.`}});
   st.push({t:'Slices through the clot',go:()=>{tbase();MPRP=p.clone();setSlice('mpr');flyAt(p,20)},x:()=>`Axial, coronal and sagittal slices through the clot. In real life the CT can look normal for hours; DWI MRI shows the core within minutes, and CT perfusion shows core versus penumbra like the colors here.`});
@@ -2174,7 +2175,7 @@ function trEnsureMenu(){if(!TOUR.steps.length||TOUR.steps.some(s=>s.menu))return
 /* remember the state just before each treatment; give every demo step compare, undo and back */
 {const _iv=intervene;intervene=function(k){if(!SC)return _iv(k);trEndCompare();const pre=trSnap();const n=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);_iv(k);if(!SC)return;const n2=SC.events.length+(SC.dev?Object.keys(SC.dev).length:0);
   if(n2!==n){TREAT.pre=pre;TREAT.k=k;TREAT.post=null;TREAT.cmp=false;trEnsureMenu()}}}
-{const _ps=procSteps;procSteps=function(k){const st=_ps(k);st.forEach(s=>{s.pk=k;const a0=s.acts;s.acts=()=>[...(a0?a0():[]),{label:'⇄ Before / after',fn:trCompare},{label:'↺ Undo, try another',fn:trUndo},{label:'☰ All treatments',fn:()=>{const mi=TOUR.steps.findIndex(x=>x.menu);trEndCompare();setTimeout(()=>tourGo(mi),20);return''}}]});return st}}
+{const _ps=procSteps;procSteps=function(k){const st=_ps(k);st.forEach(s=>{s.pk=k;const a0=s.acts;s.acts=()=>[...(a0?a0():[]),{label:'⇄ Before / after',fn:trCompare}]});return st}}
 {const _to=tourOpen;tourOpen=function(i){_to(i);if(TOUR.on){trEnsureMenu();tourGo(TOUR.i)}}}
 {const _tg=tourGo;tourGo=function(i){if(TREAT.cmp)trEndCompare();trEnsureMenu();_tg(i);const st=TOUR.steps;if(TOUR.i===st.length-1&&!st[TOUR.i].menu){/* never a dead end */}
   const f=$('#tourF');if(st[TOUR.i]&&!st[TOUR.i].menu&&TOUR.i===st.length-1){f.textContent='Treatments ▶';f.onclick=()=>{trEnsureMenu();tourGo(st.findIndex(x=>x.menu))}}
@@ -2592,7 +2593,7 @@ const _subForD=subFor;subFor=function(S){if(!NEWK.has(S.kind))return _subForD(S)
  gbm:'A fast-growing infiltrative tumor with a necrotic center and a large rim of edema, pushing the brain across the midline.',mets:'Several round tumors at the gray-white junction, each with far more edema than its size suggests.',men:'A slow, benign tumor outside the brain that pushes the cortex in from the dura.',pit:'The adenoma grows up out of the sella and lifts the optic chiasm.',vs:'A tumor of the vestibular nerve grows from the ear canal into the cerebellopontine angle and presses on the brainstem.',pf:'A tumor filling the fourth ventricle blocks CSF flow: the ventricles above it balloon.',lgg:'A slow infiltrating tumor without edema. Seizures are often the only symptom for years.',
  ad:'Neurons die first in the hippocampus and medial temporal lobe, then parietal and frontal cortex: gyri thin, sulci and ventricles widen.',ftd:'Frontal and anterior temporal lobes shrink (knife-edge gyri), often more on one side; behavior changes before memory.',vad:'Many small vessel injuries: white matter damage and lacunes build up in steps.',nph:'Ventricles enlarge out of proportion to the sulci; CSF absorption fails while the pressure stays near normal.',pd:'Dopamine neurons of the substantia nigra die; the nigrostriatal pathway fades.',dlb:'Lewy bodies in the cortex and brainstem: fluctuating attention, visual hallucinations and parkinsonism.',ms:'Immune attacks strip myelin in plaques around the ventricles, near the cortex, in the brainstem and optic nerves, spread over time.',hd:'The caudate and putamen waste away first, so the frontal horns of the ventricles balloon.'}[S.type]||''};
 const _legendD=legend;legend=function(){const S=SC;if(!isNew())return _legendD();const sw=(c,l)=>`<span><i style="background:${c}"></i>${l}</span>`;let h='';const T=S.type;
- if(S.kind==='tbi')h=sw('#6a0b16','Blood')+sw('#cfe9ff','Edema')+(T==='bsf'?sw('#ff6a1f','Fracture')+sw('#f2f8ff','Air')+sw('#5fd0ff','CSF leak'):T==='dep'?sw('#d8b98a','Bone fragment'):sw('#4fb3ea','CSF'));
+ if(S.kind==='tbi')h=sw('#8a0f1c','Blood')+sw('#cfe9ff','Edema')+(T==='bsf'?sw('#ff6a1f','Fracture')+sw('#f2f8ff','Air')+sw('#5fd0ff','CSF leak'):T==='dep'?sw('#d8b98a','Bone fragment'):sw('#4fb3ea','CSF'));
  else if(S.kind==='tumor')h=sw({gbm:'#b24a86',mets:'#b24a86',men:'#d9a066',pit:'#c98fb8',vs:'#e6c35a',pf:'#9b6cc0',lgg:'#e9c9f2'}[T],'Tumor')+(T==='gbm'||T==='mets'?sw('#d8c48a','Necrosis'):'')+sw('#cfe9ff','Edema')+sw('#3d8fc0','Resection cavity / CSF');
  else{h=sw('#bd9966','Atrophy')+sw('#4fb3ea','Ventricles');if(T==='ms')h+=sw('#fff06a','Active plaque')+sw('#f1ede2','Old plaque');if(T==='vad')h+=sw('#f5ecc0','White matter damage')+sw('#2a5d7a','Lacune');if(T==='pd'||T==='dlb')h+=sw('#1e1a1a','Substantia nigra')+sw('#8a6cf0','Dopamine pathway')}
  $('#legend').innerHTML=h};
@@ -2815,7 +2816,7 @@ const MYPROC=new Set(['surg','rev','bp','txa','aed','abx','psh','rtp','dex','res
 {const _ps=procSteps;procSteps=function(k){const S=SC;if(!isNew()||!MYPROC.has(k))return _ps(k);const U=S.unitMin;
  const st=[{t:TRN[k]||k,go:()=>{const e=S.events.filter(x=>x.type===k).pop();if(e&&!e.noEff){const tt=Math.min(S.tmax,e.t+(S.type==='bsf'&&k==='ld'?38*60:S.type==='bsf'&&k==='surg'?14*60:(TEFF[k]||60))/U);if(S.t<tt)setT(tt)}let v=null;try{v=tourSteps()[0]}catch(er){}if(v&&v.go)v.go()},
   x:()=>{const e=S.events.filter(x=>x.type===k).pop();const last=[...S.log].reverse().find(l=>Math.abs(l[0]-(e?e.t:S.t))<1e-6);return(last?last[1]+' ':'')+(e&&e.noEff?'':'Now '+fmtT(S.t)+': '+trMetrics()+'. '+(tlook(k)||'')+' Tap Before / after to compare with no treatment at the same moment.')}}];
- st.forEach(s=>{s.pk=k;s.acts=()=>[{label:'⇄ Before / after',fn:trCompare},{label:'↺ Undo, try another',fn:trUndo},{label:'☰ All treatments',fn:()=>{const mi=TOUR.steps.findIndex(x=>x.menu);trEndCompare();setTimeout(()=>tourGo(mi),20);return''}}]});return st}}
+ st.forEach(s=>{s.pk=k;s.acts=()=>[{label:'⇄ Before / after',fn:trCompare}]});return st}}
 </script>
 <script type="text/x-brainwait">/* ===== fix.js: clean midline views, ICU options everywhere, visible treatment effects, global search ===== */
 /* ---------- 1. medial views: a true midline cut with solid cut faces, no vessel clutter ---------- */
@@ -3126,7 +3127,7 @@ function treatActs(){const S=SC;const L=[['coil','Coil it'],['sac','Stent-assist
 {const _ps=procSteps;procSteps=function(k){const S=SC;if(!S||(S.kind!=='sah'&&S.kind!=='aneu')||!(k in AMSG))return _ps(k);const e=S.events.filter(x=>x.type===k).pop();const te=e?e.t:S.t;const U=S.unitMin;
  const st=[];if(k!=='clip'&&k!=='obs'&&k!=='bp'&&k!=='aed'&&k!=='txa')st.push({t:'Catheter into the aneurysm',go:()=>{setT(Math.min(S.tmax,te+5/U));aZoom(6)},x:()=>'Guide catheter in the parent artery, microcatheter tip in the sac.'});
  st.push({t:TRN[k]||k,go:()=>{setT(Math.min(S.tmax,te+effT(k)));aZoom(4)},x:()=>AMSG[k]+' Now '+fmtT(S.t)+': '+trMetrics()+'.'});
- st.forEach(s=>{s.pk=k;s.acts=()=>[{label:'⇄ Before / after',fn:trCompare},{label:'↺ Undo, try another',fn:trUndo},{label:'☰ All treatments',fn:()=>{const mi=TOUR.steps.findIndex(x=>x.menu);trEndCompare();setTimeout(()=>tourGo(mi),20);return''}}]});return st}}
+ st.forEach(s=>{s.pk=k;s.acts=()=>[{label:'⇄ Before / after',fn:trCompare}]});return st}}
 
 /* ---------- 3. highlight affected areas ---------- */
 let HL=(()=>{try{return localStorage.getItem('hlMode')||'off'}catch(e){return'off'}})();
@@ -3504,7 +3505,7 @@ function emW(T){if(EMWC[T])return EMWC[T];const mp=EMW[T]||{_:0},df=mp._||0,out=
  for(const Sd in HEM){const h=HEM[Sd];const w=new Float32Array(h.n);const sf=T==='hsv'?(Sd==='L'?1:0.3):T==='se'?(Sd==='L'?1:0.0):1;for(let i=0;i<h.n;i++){const g=GYD[h.gy[i]];const k=g?g[0]:'';w[i]=(mp[k]!=null?mp[k]:df)*sf}
   if(!h._adj)h._adj=adjOf(h.geo);const{deg,nb}=h._adj;let a=w,b=new Float32Array(h.n);for(let it=0;it<4;it++){for(let i=0;i<h.n;i++){let s=a[i],c=1;for(let j=deg[i];j<deg[i+1];j++){s+=a[nb[j]];c++}b[i]=s/c}const tmp=a;a=b;b=tmp}out[Sd]=a}
  return EMWC[T]=out}
-const EMC={act:[0.72,0.35,0.95],inf:[0.93,0.55,0.18],ede:[0.62,0.82,0.98],inj:STC.core,dead:[0.42,0.4,0.44]};
+const EMC={act:[0.72,0.35,0.95],inf:[0.93,0.55,0.18],ede:[0.62,0.82,0.98],inj:C3('#b0102b'),dead:[0.42,0.4,0.44]};
 {const _p=paint;paint=function(){_p();const S=SC;if(!isEm()||MODE!=='nat')return;const st=emState(S.t),T=S.type;
  const mix=(col,i,c,k)=>{if(k<=0.01)return;k=Math.min(0.9,k);col[i*3]+=(c[0]-col[i*3])*k;col[i*3+1]+=(c[1]-col[i*3+1])*k;col[i*3+2]+=(c[2]-col[i*3+2])*k};
  const W=EMW[T]?emW(T):null;
@@ -3978,7 +3979,7 @@ function slcKey(){const S=SC,lv=Object.keys(G).map(k=>G[k]&&G[k].visible?1:0).jo
  const _r=sugRender;sugRender=function(){const r=_r.apply(this,arguments);add();return r};add()})();
 /* ===== every treatment says what it did: the action's own note goes into the banner, and treatments that change
    the course without a before/after comparison (emergencies, tests, chronic drugs) still get a banner. ===== */
-const TIPX={hypo:'Shows why BP must not fall in acute stroke: the penumbra lives on collateral pressure, so a drop grows the core. Watch the orange penumbra turn red.',
+const TIPX={hypo:'Shows why BP must not fall in acute stroke: the penumbra lives on collateral pressure, so a drop grows the core. Watch the orange penumbra turn magenta.',
  ld:'A lumbar drain removes CSF from the lower back. Safe only for communicating hydrocephalus or a CSF leak; with a mass or blocked ventricles it can pull the brain down (herniation).',
  aed:'Levetiracetam prevents or stops seizures, which raise metabolic demand and ICP. It treats a complication; it does not shrink the lesion.',
  obs:'Watch and rescan: the right choice when the lesion is small, stable or slow growing. Compare the size on the timeline.',
@@ -4091,12 +4092,13 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="pvardata.js?v=2" defer></script>
 <script type="text/x-brainwait" src="../patientvar.js?v=1" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="partwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=240" defer></script>
+<script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=290" defer></script>
 <script type="text/x-brainwait" src="bpatients.js?v=2"></script>
-<script type="text/x-brainwait" src="bvitals.js?v=2"></script>
+<script type="text/x-brainwait" src="bvitals.js?v=3"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=2"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=257"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=1"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=2"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=2"></script>
+<script type="text/x-brainwait" src="tidy.js?v=4"></script>
 <script type="module" src="mol3d.js?v=282" data-sim="brain-sim" data-three="../nervous-system/"></script>
 </body></html>

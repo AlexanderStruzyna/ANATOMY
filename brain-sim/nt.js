@@ -57,14 +57,14 @@ NT.E=E;NT.cl=cl;NT.smo=smo;NT.safe=safe;NT.phone=phone;
 /* ---------- 3. window ---------- */
 const css=document.createElement('style');css.textContent=`
 #ntw{position:fixed;z-index:9000;right:14px;top:64px;width:470px;height:600px;min-width:260px;min-height:220px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px);background:#0f161d;border:1px solid #33475a;border-radius:12px;box-shadow:0 10px 40px #000a;color:#dbe5ee;font:13.5px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;display:none;flex-direction:column;overflow:hidden}
-#ntw.on{display:flex}#ntw.min{height:auto!important;min-height:0}#ntw.min .ntt,#ntw.min .ntbd,#ntw.min .ntrz{display:none}
+#ntw.on{display:flex}#ntw.min{height:auto!important;min-height:0}#ntw.min .ntt,#ntw.min .ntsc,#ntw.min .ntrz{display:none}
 #ntw .nth{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 10px;background:#16212b;border-bottom:1px solid #2a3a48;cursor:move;touch-action:none;user-select:none}
 #ntw .nth b{flex:1;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ntw .nth .grip{color:#6f8597;font-size:16px;letter-spacing:-2px}
 #ntw .nth button{background:#223241;border:1px solid #3a5063;color:#dbe5ee;border-radius:7px;min-width:30px;height:28px;cursor:pointer;font-size:15px}
 #ntw .ntt{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid #22303c;background:#111a22}
 #ntw .ntt button{background:#18242f;border:1px solid #2c3e4e;color:#b9c8d5;border-radius:8px;padding:5px 8px;cursor:pointer;font-size:12.5px;white-space:normal}
 #ntw .ntt button.on{background:#1d5568;border-color:#2bc4e0;color:#fff}
-#ntw .ntbd{flex:1;overflow:auto;padding:8px 10px 14px;-webkit-overflow-scrolling:touch}
+#ntw .ntsc{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}#ntw .ntbd{padding:8px 10px 14px}#ntslot{display:none}
 #ntw .ntrz{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#4f6a80 50%,#4f6a80 58%,transparent 58%,transparent 70%,#4f6a80 70%,#4f6a80 78%,transparent 78%)}
 #ntw h3{margin:12px 0 5px;font-size:14.5px;color:#e9f1f7}#ntw h4{margin:10px 0 4px;font-size:13.5px;color:#cfe3ef}#ntw p{margin:4px 0}
 #ntw .note{color:#93a6b6;font-size:12.5px}#ntw .ok{color:#6fe39a}#ntw .warn{color:#f0b04a}#ntw .bad{color:#ff7d6e}
@@ -83,14 +83,14 @@ const css=document.createElement('style');css.textContent=`
 #ntw details{border:1px solid #243340;border-radius:8px;padding:4px 8px;margin:6px 0;background:#101a22}#ntw summary{cursor:pointer;font-weight:600}
 #ntw .imgrow{display:flex;gap:6px;overflow-x:auto;padding:4px 0}#ntw .imgrow figure{margin:0;flex:none;width:170px}#ntw .imgrow img{width:170px;height:120px;object-fit:contain;background:#000;border-radius:6px;cursor:zoom-in}#ntw .imgrow figcaption{font-size:11px;color:#9fb0c0;line-height:1.25}
 #ntw .cvchip{display:inline-block;background:#173a2c!important;color:#c8f7dc!important;border:1px solid #3fae6a!important;border-radius:14px;padding:3px 10px;font-size:12px;opacity:1!important;margin:2px 0 4px;cursor:pointer}
-#ntbar{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px;padding:7px 8px;border:1px solid #2a4a5c;border-radius:10px;background:#0f1d26}
-#ntbar b{width:100%;font-size:13px;color:#cfe8f3}#ntbar button{background:#16303d;border:1px solid #2f6278;color:#e2f2f8;border-radius:8px;padding:5px 8px;cursor:pointer;font-size:12.5px;white-space:normal}
+#ntbar{margin:0 0 8px}
+#ntbar button{display:block;width:100%;background:linear-gradient(180deg,#1b4254,#143442);border:1px solid #2f6278;color:#eaf7fc;border-radius:10px;padding:8px 10px;cursor:pointer;text-align:center;white-space:normal}#ntbar b{display:block;font-size:14px}#ntbar small{display:block;font-size:12px;color:#a9c6d3;margin-top:1px}
 #ntbar button:hover{border-color:#2bc4e0}
 @media (max-width:760px){#ntw .ntt{flex-wrap:nowrap;overflow-x:auto}#ntw .ntt button{white-space:nowrap;flex:none}#ntw{left:4px!important;right:4px!important;top:auto!important;bottom:4px;width:auto!important;height:62vh}#ntw .nums strong{font-size:17px}}`;
 document.head.appendChild(css);
-const W=document.createElement('div');W.id='ntw';W.innerHTML='<div class="nth"><span class="grip">⋮⋮</span><b>🧠 Neuro ICU tools</b><button class="mn" title="Fold">–</button><button class="xx" title="Close">×</button></div><div class="ntt"></div><div class="ntbd"></div><div class="ntrz" title="Drag to resize"></div>';
+const W=document.createElement('div');W.id='ntw';W.innerHTML='<div class="nth"><span class="grip">⋮⋮</span><b>🧠 Neuro ICU tools</b><button class="mn" title="Fold">–</button><button class="xx" title="Close">×</button></div><div class="ntt"></div><div class="ntsc"><div id="ntslot"></div><div class="ntbd"></div></div><div class="ntrz" title="Drag to resize"></div>';
 document.body.appendChild(W);
-const HD=W.querySelector('.nth'),TB=W.querySelector('.ntt'),BD=W.querySelector('.ntbd');
+const HD=W.querySelector('.nth'),TB=W.querySelector('.ntt'),BD=W.querySelector('.ntbd'),SCR=W.querySelector('.ntsc');
 W.querySelector('.xx').onclick=()=>NT.close();W.querySelector('.mn').onclick=()=>{W.classList.toggle('min');W.querySelector('.mn').textContent=W.classList.contains('min')?'+':'–'};
 const KEY='nt.box';
 function restore(){if(phone())return;const b=safe(()=>JSON.parse(localStorage.getItem(KEY)),null);if(!b)return;W.style.left=cl(b.x,0,innerWidth-120)+'px';W.style.top=cl(b.y,0,innerHeight-60)+'px';W.style.right='auto';W.style.width=b.w+'px';W.style.height=b.h+'px'}
@@ -108,11 +108,11 @@ BD.addEventListener('click',e=>{const c=e.target.closest('[data-case]');if(c){NT
 
 NT.reg=function(id,label,o){NT.tabs.push(Object.assign({id,label},o));NT.tabs.sort((a,b)=>(a.order||9)-(b.order||9));drawTabs();drawBar()};
 function drawTabs(){TB.innerHTML=NT.tabs.map(t=>`<button data-t="${t.id}" class="${t.id===NT.cur?'on':''}">${E(t.label)}</button>`).join('');TB.querySelectorAll('button').forEach(b=>b.onclick=()=>NT.show(b.dataset.t))}
-NT.show=function(id){NT.cur=id;NT.open=true;if(!W.classList.contains('on')){W.classList.add('on');restore()}W.classList.remove('min');drawTabs();NT.render();BD.scrollTop=0};
+NT.show=function(id){NT.cur=id;NT.open=true;if(!W.classList.contains('on')){W.classList.add('on');restore()}W.classList.remove('min');drawTabs();NT.render();SCR.scrollTop=0};
 NT.close=function(){NT.open=false;W.classList.remove('on');const t=tab();if(t&&t.hide)safe(()=>t.hide())};
 const tab=()=>NT.tabs.find(t=>t.id===NT.cur);
 let lastSig='';
-NT.render=function(){const t=tab();if(!t||!NT.open)return;const keep=BD.scrollTop;BD.innerHTML=`<div class="ntcase"><b>${E(NT.title())}</b>${SC?' · '+E(NT.time()):''}</div><div class="ntin"></div>`;safe(()=>t.render(BD.querySelector('.ntin')),null);BD.scrollTop=keep;lastSig=sig()};
+NT.render=function(){const t=tab();if(!t||!NT.open)return;const keep=SCR.scrollTop;BD.innerHTML=`<div class="ntcase"><b>${E(NT.title())}</b>${SC?' · '+E(NT.time()):''}</div><div class="ntin"></div>`;safe(()=>t.render(BD.querySelector('.ntin')),null);SCR.scrollTop=keep;lastSig=sig()};
 NT.body=()=>BD.querySelector('.ntin');
 function sig(){const S=SC;if(!S)return'none';return (S.title||'')+'|'+S.events.length+'|'+Math.round(S.t*20)+'|'+(S.dev&&S.dev.evd?(+S.dev.evd.open)+':'+S.dev.evd.level:'')}
 /* re-render when the case or the clock changes (tabs with live canvases update themselves every frame) */
@@ -121,7 +121,8 @@ let T0=performance.now();(function loop(now){const dt=Math.min(0.1,(now-T0)/1000
 
 /* launcher bar at the top of the Clinical tab */
 function drawBar(){const host=q('#p-clin');if(!host)return;let b=q('#ntbar');if(!b){b=document.createElement('div');b.id='ntbar';host.insertBefore(b,host.firstChild)}
- b.innerHTML='<b>🧠 Neuro ICU tools</b>'+NT.tabs.map(t=>`<button data-t="${t.id}">${E(t.label)}</button>`).join('');b.querySelectorAll('button').forEach(x=>x.onclick=()=>NT.show(x.dataset.t))}
+ /* one button: the tabs themselves are in the tools page, so they are not listed twice */
+ b.innerHTML='<button type="button"><b>🧠 Neuro ICU tools</b><small>ICP, pupils, drains, stroke workup, imaging, EEG, scores</small></button>';b.firstChild.onclick=()=>NT.show(NT.cur||'icp')}
 setInterval(()=>{const h=q('#p-clin');if(h&&(!q('#ntbar')||h.firstChild!==q('#ntbar')))drawBar()},1000);
 {const _st=start;start=function(){const r=_st.apply(this,arguments);NTCK.list=[];NTCK.next=null;setTimeout(()=>NT.open&&NT.render(),50);return r}}
 {const _rs=reset;reset=function(){const r=_rs.apply(this,arguments);NTCK.list=[];setTimeout(()=>NT.open&&NT.render(),50);return r}}
