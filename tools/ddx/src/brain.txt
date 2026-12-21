@@ -436,3 +436,104 @@
 - Focal seizure with Todd paresis | Jerking or loss of awareness before the deficit.
 - Peripheral nerve or root lesion | Deficit follows one nerve or dermatome, face spared, reflexes reduced rather than brisk.
 = NIHSS of 3 or less (or a high-risk TIA) with no blood on CT and an infarct on diffusion MRI; dual antiplatelets for 21 days cut early recurrence.
+
+# Encephalopathy, toxic and neuromuscular group (cases6.js)
+
+## x-abscess | Brain abscess
+@ brain-sim: xabs
+- !High-grade glioma or a metastasis with a dead center | Also ring-enhancing, but the center is dark on diffusion MRI and the wall is thick and irregular; no fever or source.
+- !Toxoplasmosis or lymphoma in a patient with HIV | Several ring lesions in the basal ganglia, CD4 under 100, positive toxoplasma serology; responds to a treatment trial in 2 weeks.
+- !Subdural empyema | Pus over the surface after sinusitis: rapid decline, seizures and a thin rim collection that is bright on diffusion; a surgical emergency.
+- Subacute infarct or resolving hematoma | Can enhance in a ring at 1 to 3 weeks; fits an arterial territory, with a clear sudden onset.
+- Tumefactive demyelination | An open ring (horseshoe) of enhancement facing the cortex, little mass effect for its size, a young adult.
+= A ring-enhancing lesion with a smooth thin wall and a center that is bright on diffusion MRI, with a source such as dental infection; pus on aspiration proves it.
+
+## x-nmda | Anti-NMDA receptor encephalitis
+@ brain-sim: xnmda
+- !Herpes simplex encephalitis | Fever, temporal lobe signal on MRI, red cells in the CSF, HSV PCR positive; give acyclovir until excluded.
+- Primary psychiatric illness (first-episode psychosis) | No seizures, no abnormal movements, no autonomic swings, normal EEG and CSF; psychosis with any of those is encephalitis until shown otherwise.
+- !Neuroleptic malignant syndrome | Rigidity, fever and a high CK after an antipsychotic; these patients are prone to it, so both can be present.
+- Drug intoxication (ketamine, PCP, stimulants) | Toxicology positive; clears over hours to days rather than progressing over weeks.
+- Nonconvulsive status epilepticus | Continuous seizure pattern on EEG; can also be part of the encephalitis itself.
+- Other autoimmune encephalitis (LGI1, CASPR2) or lupus | Older patients, low sodium and face-arm jerks with LGI1; antibody panel separates them.
+= NMDA receptor (GluN1) antibodies in the CSF in a young person with psychosis, then seizures, face and limb movements, falling consciousness and autonomic instability; an ovarian teratoma in many women.
+
+## x-wernicke | Wernicke encephalopathy
+@ brain-sim: xwern
+- !Hypoglycemia | Fingerstick glucose low and confusion clears with dextrose (given with thiamine in a patient at risk).
+- !Posterior circulation stroke | Sudden onset; eye movement signs come with crossed weakness or numbness; diffusion MRI shows the infarct.
+- Miller Fisher syndrome | Eye paralysis and unsteadiness with lost reflexes and a clear mind, after an infection; GQ1b antibodies.
+- Hepatic encephalopathy or alcohol withdrawal | Flapping tremor and liver signs, or tremor and sweating 1 to 4 days after the last drink; often coexist, so give thiamine anyway.
+- Drug toxicity (phenytoin, lithium, sedatives) | Nystagmus and unsteadiness with a drug level to match.
+- Central pontine myelinolysis | Follows fast sodium correction by days; slurred speech and four-limb weakness.
+= A patient at nutritional risk (alcohol, weight-loss surgery, prolonged vomiting) with any of confusion, eye movement signs or ataxia that improves within hours to days of high-dose IV thiamine.
+
+## x-hepenc | Hepatic encephalopathy
+@ brain-sim: xhe
+- !Subdural hematoma or other bleed | Cirrhosis means low platelets and poor clotting, and falls are common; a head CT is needed with any focal sign or head injury.
+- !Sepsis, including spontaneous bacterial peritonitis | Often the trigger rather than an alternative: tap the ascites (250 neutrophils or more per mm³) and culture.
+- !Hypoglycemia or low sodium | A failing liver cannot make glucose; diuretics lower the sodium. Check both at the bedside.
+- Alcohol withdrawal or Wernicke encephalopathy | Agitated, tremulous and sweating rather than sleepy; eye signs and ataxia. Give thiamine.
+- Sedative or opioid effect | A normal dose lasts far longer in cirrhosis; small pupils and slow breathing; review the drug chart.
+- Uremia | Kidney failure (hepatorenal syndrome) with a very high urea; often both together.
+= Confusion to coma with a flapping tremor in a patient with cirrhosis, a trigger found, other causes excluded, and improvement over 24 to 48 hours with lactulose.
+
+## x-nms | Neuroleptic malignant syndrome
+@ brain-sim: xnms
+- !Sepsis or meningitis and encephalitis | Fever and confusion with a source or a CSF pleocytosis; rigidity is not lead-pipe. Culture and consider a lumbar puncture.
+- !Serotonin syndrome | Starts within hours of a serotonergic drug; clonus, brisk reflexes, large pupils and diarrhea rather than lead-pipe rigidity and slow reflexes.
+- Malignant hyperthermia | Minutes to hours after an anesthetic gas or succinylcholine; rising CO₂ and rigid jaw.
+- Malignant catatonia | Mute and posturing before any antipsychotic was given; responds to lorazepam and ECT; can look identical.
+- Anticholinergic poisoning | Hot, dry, flushed skin, large pupils, urinary retention, no rigidity.
+- Heat stroke | Heat exposure or exertion, hot dry skin, floppy rather than rigid.
+= Fever, lead-pipe rigidity, altered mental state and unstable pulse and pressure developing over days after a dopamine blocker was started or increased, with a CK in the thousands.
+
+## x-serotonin | Serotonin syndrome
+@ brain-sim: xss
+- !Neuroleptic malignant syndrome | Builds over days after a dopamine blocker; lead-pipe rigidity, slow reflexes, no clonus.
+- !Sepsis | Fever, fast pulse and confusion after surgery with a wound infection: culture and treat, but sepsis does not cause clonus.
+- Anticholinergic poisoning | Dry skin, quiet bowel, urinary retention, normal reflexes; serotonin syndrome is wet and has loud bowel sounds.
+- Alcohol or sedative withdrawal | Tremor and sweating 1 to 4 days after stopping; no clonus; history of use.
+- Stimulant poisoning or thyroid storm | Similar agitation and fever; toxicology and thyroid tests; clonus is less marked.
+- Malignant hyperthermia | During or just after an anesthetic with a triggering agent.
+= A serotonergic drug started or added within the last day plus clonus (spontaneous, inducible or ocular) with agitation, sweating, tremor and brisk reflexes: the Hunter criteria.
+
+## x-psh | Paroxysmal sympathetic hyperactivity (storming)
+@ brain-sim: xpsh
+- !Sepsis | The commonest cause of fever and a fast pulse in the ICU: pneumonia, lines, urine, sinuses. Culture every time the pattern changes.
+- !Pulmonary embolism | Sudden fast pulse and breathing with a drop in oxygen in an immobile patient; CT angiogram.
+- !Seizures | Stereotyped events with eye deviation or rhythmic jerks; EEG during an episode settles it.
+- !Rising intracranial pressure or hydrocephalus | Falling consciousness, pupil change, high BP with a slow pulse; CT.
+- Withdrawal from opioids, benzodiazepines or alcohol | Timed to weaning the infusions; yawning, gooseflesh, large pupils, diarrhea.
+- Neuroleptic malignant syndrome or malignant hyperthermia | Continuous rather than episodic, after a dopamine blocker or anesthetic.
+= Repeated bursts of fast pulse, high pressure, fever, sweating, fast breathing and posturing, set off by harmless stimuli, starting about a week after a severe brain injury, with other causes looked for and excluded (PSH assessment measure 17 or more).
+
+## x-mgcrisis | Myasthenic crisis
+@ brain-sim: xmg
+- !Cholinergic crisis | Too much pyridostigmine: weakness with small pupils, heavy secretions, cramps, diarrhea and a slow pulse. Rare now; in both the answer is to support breathing and hold the drug.
+- !Guillain-Barré syndrome | Weakness climbs from the legs with lost reflexes and tingling; myasthenia spares reflexes and sensation and affects eyes and swallowing first.
+- !Botulism | Descending paralysis with large fixed pupils, dry mouth and constipation after food or a wound.
+- Brainstem stroke | Sudden, with crossed signs, numbness or reduced consciousness.
+- Lambert-Eaton syndrome | Leg weakness that briefly improves with effort, dry mouth, reduced reflexes; often with lung cancer.
+- Pneumonia with exhaustion alone | Breathlessness with low oxygen but a strong cough and normal vital capacity.
+= Known or new myasthenia (fatigable ptosis, double vision, bulbar weakness, normal reflexes and sensation) with a falling vital capacity and inspiratory force, usually after an infection or a triggering drug.
+
+## x-gbs | Guillain-Barré syndrome
+@ brain-sim: xgbs
+- !Spinal cord compression or transverse myelitis | A sensory level on the trunk, early bladder failure, brisk reflexes later; MRI of the whole spine.
+- !Myasthenic crisis or botulism | Eyes and swallowing first, reflexes kept (myasthenia) or pupils fixed and large (botulism), no tingling.
+- !Low potassium or periodic paralysis | Flaccid weakness with a very low potassium; recovers with replacement.
+- Critical illness weakness | Develops after a week or more of sepsis and ventilation, not before admission.
+- Tick paralysis | Looks identical: search the scalp and skin folds; removing the tick cures it.
+- West Nile or other viral anterior horn infection | Asymmetric flaccid weakness with fever and white cells in the CSF.
+= Symmetric weakness climbing over days with absent reflexes, 1 to 4 weeks after an infection; CSF protein high with few cells and slowed or blocked conduction on nerve studies.
+
+## x-co | Carbon monoxide poisoning
+@ brain-sim: xco
+- !Cyanide poisoning (house fires) | Very high lactate (over 8 to 10 mmol/L), collapse and low BP despite oxygen; treat with hydroxocobalamin.
+- Viral illness or food poisoning | The usual mislabel: but there is no fever, several people and pets are ill, and they feel better away from the building.
+- !Subarachnoid hemorrhage or meningitis | Sudden worst-ever headache, or fever with neck stiffness; one patient only.
+- Migraine or tension headache | Previous similar headaches, no confusion, no household cluster.
+- Alcohol, sedative or opioid intoxication | Toxicology and pupils; does not explain a household cluster.
+- !Methemoglobinemia | Blue-gray skin, chocolate-brown blood and an oximeter stuck near 85%; also needs co-oximetry.
+= A raised carboxyhemoglobin on co-oximetry (over 3% in a non-smoker, over 10% in a smoker) with a source; the pulse oximeter reads falsely normal.

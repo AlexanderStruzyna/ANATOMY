@@ -30,6 +30,7 @@ function focus(){if(!SC)return'';let f=focusPt();const S=SC,k=S.kind;setSlice('o
  if(deepI){setLayer('deep',true);setLayer('vein',false);setOpacity(0.12);const[th]=outward(f);fly(Math.abs(f.x)<0.4?0.7:th*0.8,1.25,16,f);return'Best view: the damage is deep, so the cortex is see-through and the deep nuclei stay, close up from its own side.'}
  setLayer('deep',false);const surf=/ischemic|watershed|venous|degen/.test(k);setOpacity(surf?1:0.14);const[th,ph]=outward(f);fly(th,ph,surf?22:17,f);
  return surf?'Best view: close up on the damaged area from its own side, with labels, nerves and the skull hidden.':'Best view: the lesion close up, with the skull, nerves, labels, deep nuclei'+(VASC()?' and veins':' and vessels')+' hidden and the cortex see-through.'}
+BV.focus=focus;
 function declut(){if(!SC||!TOUR.steps.length)return;const s=TOUR.steps[TOUR.i]||{};const tx=((s.t||'')+' '+(s.h||'')+' '+($('#tourT')?$('#tourT').textContent:'')+' '+($('#tourP')?$('#tourP').textContent:'')).toLowerCase();const k=SC.kind;
  if(k!=='venous'&&!/vein|venous|sinus|bridging/.test(tx))setLayer('vein',false);
  if(!/nerve|cn iii|pupil|palsy|chiasm|landmark/.test(tx)&&G.land)setLayer('land',false);

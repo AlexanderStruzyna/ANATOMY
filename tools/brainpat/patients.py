@@ -205,6 +205,16 @@ P = {
 'eawsz': (34,'F','','',148,92,118,20,98,37.3,88,''),
 'ecam':  (74,'M','','',150,90,111,22,95,37.9,164,''),
 'ecamhypo':(81,'F','','',108,62,96,20,95,38.1,118,''),
+'xabs':  (47,'M','chef','molar removed for a dental abscess 4 weeks ago',137,79,98,18,96,37.9,112,''),
+'xnmda': (23,'F','graduate student','flu-like illness 3 weeks ago; admitted to a psychiatric unit 9 days ago',137,79,109,13,96,37.8,104,''),
+'xwern': (41,'F','nurse','sleeve gastrectomy 7 weeks ago, vomiting most days; no alcohol',103,60,104,17,96,36.1,68,''),
+'xhe':   (58,'M','retired truck driver','cirrhosis from hepatitis C with ascites',100,58,100,20,96,37.6,92,''),
+'xnms':  (34,'M','warehouse worker','schizophrenia; haloperidol doubled 5 days ago',153,89,117,25,96,39.2,124,''),
+'xss':   (67,'F','retired teacher','depression on sertraline; knee replacement 3 days ago',159,92,120,23,96,38.9,118,''),
+'xpsh':  (22,'M','motorcyclist','severe diffuse axonal injury 9 days ago',133,77,96,20,96,37.5,132,''),
+'xmg':   (63,'F','bookkeeper','myasthenia gravis; chest infection, on levofloxacin for 2 days',141,82,108,28,96,38.0,128,''),
+'xgbs':  (41,'M','plumber','diarrhea 2 weeks ago',144,84,102,24,97,37.0,98,''),
+'xco':   (38,'F','pharmacist','previously well; faulty furnace at home',105,61,112,23,98,36.9,106,''),
 }
 import json, os, re
 here = os.path.dirname(os.path.abspath(__file__))
