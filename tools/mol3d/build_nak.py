@@ -104,7 +104,7 @@ print('mean |displacement| E1->E2 (Å):', np.linalg.norm(D1, axis=1).mean().roun
 tree = cKDTree(X1); nb = tree.query(X1, k=24)[1]; D1 = D1[nb].mean(1)
 
 # --- gaussian density and marching cubes
-G = 1.15; pad = 8; lo = X1.min(0) - pad; hi = X1.max(0) + pad; dims = np.ceil((hi - lo) / G).astype(int) + 1
+G = .85; pad = 8; lo = X1.min(0) - pad; hi = X1.max(0) + pad; dims = np.ceil((hi - lo) / G).astype(int) + 1
 rad = {'C': 1.7, 'N': 1.55, 'O': 1.52, 'S': 1.8}
 grid = np.zeros(dims, np.float32); gx = [lo[i] + np.arange(dims[i]) * G for i in range(3)]
 for i, a in enumerate(SUR):
@@ -114,9 +114,8 @@ for i, a in enumerate(SUR):
     grid[s[0]:e[0] + 1, s[1]:e[1] + 1, s[2]:e[2] + 1] += np.exp(-d2 / (r * r))
 V, Fc, _, _ = marching_cubes(grid, level=.55, spacing=(G, G, G)); V = V + lo
 print('raw surface', len(V), 'verts', len(Fc), 'tris')
-sm = pyfqmr.Simplify(); sm.setMesh(V, Fc); sm.simplify_mesh(target_count=84000, aggressiveness=5, preserve_border=True, verbose=0)
+sm = pyfqmr.Simplify(); sm.setMesh(V, Fc); sm.simplify_mesh(target_count=150000, aggressiveness=5, preserve_border=True, verbose=0)
 V, Fc, _ = sm.getMesh(); print('simplified', len(V), 'verts', len(Fc), 'tris')
-assert len(V) < 65535
 
 # --- per-vertex: nearest atom -> chain/residue -> domain color; displacement; cavity shading
 tree = cKDTree(X1); dd, ii = tree.query(V, k=6); w = 1 / (dd + .3); w /= w.sum(1, keepdims=True)
@@ -179,16 +178,49 @@ for d in COLD:
     if not m.any(): continue
     cdom = V[m].mean(0); cand = V[m]; outward = cand - V.mean(0); sc_ = np.linalg.norm(outward, axis=1) - .6 * np.linalg.norm(cand - cdom, axis=1)
     anchors[d] = np.round(cand[np.argmax(sc_)], 1).tolist()
+# --- backbone traces (CA) per chain in both shapes, transmembrane helices, key residues
+trace = {}
+for c in CH:
+    ks = sorted(r for (ch, r) in c1 if ch == c); segs = []; cur = []
+    for r in ks:
+        if cur and r - cur[-1] > 1: segs.append(cur); cur = []
+        cur.append(r)
+    if cur: segs.append(cur)
+    out = []
+    for sg in segs:
+        if len(sg) < 4: continue
+        a = [np.round(tfin(c1[(c, r)]), 2).tolist() for r in sg]
+        b = []
+        for r in sg:
+            j = maps[c].get(r)
+            b.append(np.round(tfin(R2 @ c2[(c, j)] + t2), 2).tolist() if j is not None and (c, j) in c2 else None)
+        # fill gaps in the E2 trace by carrying the E1 shape with the nearest known offset
+        off = None
+        for k in range(len(b)):
+            if b[k] is not None: off = np.array(b[k]) - np.array(a[k])
+        for k in range(len(b)):
+            if b[k] is None: b[k] = (np.array(a[k]) + (off if off is not None else 0)).round(2).tolist()
+            else: off = np.array(b[k]) - np.array(a[k])
+        out.append({'r': [sg[0], sg[-1]], 'a': a, 'b': b})
+    trace[c] = out
+# the ten membrane helices of alpha (from the 3WGU HELIX records, broken pieces joined): M1..M10
+helices = [[86, 115], [120, 151], [275, 306], [309, 346], [749, 789], [796, 815], [839, 869], [900, 930], [944, 964], [977, 1005]]
+print('TM helices', helices)
+keyres = {}
+for name, (c, r) in {'Asp369': ('A', 369), 'TGES': ('A', 214), 'Phe475': ('A', 475), 'Lys501': ('A', 501), 'Glu327': ('A', 327), 'Glu779': ('A', 779), 'Asp804': ('A', 804), 'Asp808': ('A', 808)}.items():
+    rr = range(r, r + 4) if name == 'TGES' else [r]
+    at = [a for a in E1 if a['ch'] == c and a['seq'] in rr and not a['het']]
+    keyres[name] = {'res': [a['res'] for a in at][:1], 'atoms': [[*np.round(tfin(a['x']), 2).tolist(), a['el']] for a in at]}
 # --- write
 q = 100.0
 Vq = np.round(V * q).astype(np.int16); Dq = np.round(VD * q).astype(np.int16)
 n1 = np.round(N1 * 127).astype(np.int8); n2 = np.round(N2 * 127).astype(np.int8)
 col = np.concatenate([C.astype(np.uint8), np.round(ao * 255).astype(np.uint8)[:, None]], 1)
 with open(f'{OUT}/nak.bin', 'wb') as f:
-    f.write(struct.pack('<4sII', b'NAK1', len(V), len(Fc)))
+    f.write(struct.pack('<4sII', b'NAK2', len(V), len(Fc)))
     DN = ['A', 'N', 'P', 'TM', 'beta', 'gamma', 'sugar']; did = np.array([DN.index(d) for d in doms], np.uint8)
-    for arr in (Vq, Dq, n1, n2, col, did, Fc.astype(np.uint16)): f.write(arr.tobytes())
+    for arr in (Vq, Dq, col, did, Fc.astype(np.uint32)): f.write(arr.tobytes())   # normals are computed in the browser
 json.dump({'source': 'RCSB PDB 3WGU (E1·3Na⁺), 2ZXE (E2·2K⁺·Pi), 4HYT (ouabain)', 'q': q, 'na': na, 'k': k_, 'adp': adp, 'alf': alf, 'mg': mg, 'ouabain': oub,
            'asp369': np.round(tfin(d369[0]['x']), 2).tolist() if d369 else None, 'foot': foot, 'cell': 3,
-           'domains': ['A', 'N', 'P', 'TM', 'beta', 'gamma', 'sugar'], 'anchors': anchors, 'bounds': [np.round(V.min(0), 1).tolist(), np.round(V.max(0), 1).tolist()]}, open(f'{OUT}/nak.json', 'w'), separators=(',', ':'))
+           'trace': trace, 'helices': helices, 'keyres': keyres, 'domains': ['A', 'N', 'P', 'TM', 'beta', 'gamma', 'sugar'], 'anchors': anchors, 'bounds': [np.round(V.min(0), 1).tolist(), np.round(V.max(0), 1).tolist()]}, open(f'{OUT}/nak.json', 'w'), separators=(',', ':'))
 import os; print('bin', os.path.getsize(f'{OUT}/nak.bin'), 'json', os.path.getsize(f'{OUT}/nak.json'))
