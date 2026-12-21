@@ -332,7 +332,9 @@ const SEC=[['mech','How it happens'],['anat','Anatomy to know'],['ddx','Look-ali
 const BSEC=[['watch','Watch for'],['look','Look for'],['test','How to test at the bedside']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function presetId(){const c=document.querySelector('.chip[data-p].on');return c?c.dataset.p:''}
-function layers(S,id){const L=[];if(CASE[id])L.push(CASE[id]);const k=S.kind,t=S.type||'';
+function layers(S,id){const L=[];if(CASE[id])L.push(CASE[id]);const k=S.kind,t=S.type||'',c7=S.x7&&window.CASES7&&window.CASES7.X[S.x7];
+ /* cases7.js: its own layer first; the general layer is left out where it would be wrong (no aneurysm, low pressure, an epidural not at the temple) */
+ if(c7){if(c7.cd)L.push(c7.cd);if(c7.noan||c7.sink)return L;if(c7.loc==='EDH'){L.push(HERN);return L}}
  if(k==='ischemic'){for(const x of terrKeys(S.occl))L.push(TERR[x]);L.push(ISCH)}
  else if(k==='watershed'){L.push(WS,ISCH)}
  else if(k==='ich'){const s=String(S.site||'').replace(/^[LR]_/,'');if(ICHS[s])L.push(ICHS[s]);L.push(ICH)}

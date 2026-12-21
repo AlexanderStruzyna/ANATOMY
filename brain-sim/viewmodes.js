@@ -175,8 +175,8 @@ function collect(){const I=[],seen=new Set(),mode=VMD.labels,F=VMD.foc,tx=stepTe
   add('s:'+t,t,wp(o),o.userData.tc,g===G.dev?3:g===CN.lab?4:6)});
  if(mode==='off')return[];
  G.path.traverse(o=>{if(!o.isMesh||!shown(o)||!o.material)return;const n=o.userData.name;if(!n||o.material.transparent&&o.material.opacity<0.12)return;const t=pathName(n);add('p:'+t,t,()=>ctr(o).clone().applyMatrix4(o.matrixWorld),t==='Clot'?'#ffd166':isBlood(n)?'#ff9c9c':'#ffd9b0',t==='Clot'?9.5:8)});
- if(PM.sah.visible&&shown(PM.sah)&&PM.sahMat.opacity>0.3){const m=PM.sah.children[PM.sah.children.length-3];add('p:sah','Blood in the cisterns',()=>ctr(m).clone().applyMatrix4(m.matrixWorld),'#ff9c9c',9);
-  if(F&&F.quiet){const b=PM.sah.children[PM.sah.children.length-1];add('p:sah2','Blood in front of the pons',()=>ctr(b).clone().applyMatrix4(b.matrixWorld),'#ff9c9c',7)}}
+ if(PM.sah.visible&&shown(PM.sah)&&PM.sahMat.opacity>0.3){const sl=PM.sah.userData.lab,m=sl==null?PM.sah.children[PM.sah.children.length-3]:PM.sah.children.find(c=>c.visible);if(sl!==''&&m)add('p:sah',sl||'Blood in the cisterns',()=>ctr(m).clone().applyMatrix4(m.matrixWorld),'#ff9c9c',9);
+  if(F&&F.quiet&&sl==null){const b=PM.sah.children[PM.sah.children.length-1];add('p:sah2','Blood in front of the pons',()=>ctr(b).clone().applyMatrix4(b.matrixWorld),'#ff9c9c',7)}}
  if(typeof CUR!=='undefined'&&CUR&&CUR.name&&CUR.objs&&CUR.objs[0]&&CUR.objs[0].geometry&&shown(CUR.objs[0])){const m=CUR.objs[0],ed=m.userData.edge;if(ed||!m.userData.sim)add('cur',strip(CUR.name),ed?()=>midPt(ed):()=>ctr(m).clone().applyMatrix4(m.matrixWorld),'#b6ff8a',10)}
  if(VFL&&G.vein.visible){const O=[...VFL.occl].map(id=>EI[id]).filter(e=>e&&e.mesh.visible);if(O.length)add('vc','Clotted sinus or vein',()=>{let b=null,bd=9;for(const e of O)for(const u of[0.2,0.5,0.8]){const p=midPt(e,u),v=p.clone().project(camera),d=Math.hypot(v.x-0.15,v.y);if(d<bd){bd=d;b=p}}return b},'#d3a6ff',9)}
  if(!all)return I;

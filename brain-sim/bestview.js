@@ -17,12 +17,13 @@ function clutterOff(){for(const k of['labels','land','dev','skull','men','dura',
  const v=VASC();setLayer('art',v&&SC.kind!=='venous');setLayer('vein',!!(SC&&SC.kind==='venous'));setLayer('flow',v)}
 function focus(){if(!SC)return'';let f=focusPt();const S=SC,k=S.kind;setSlice('off');setAngio(false);if(CUT!=='none')setCut('none');try{hideHemi(null)}catch(e){}
  clutterOff();
+ if(window.CASES7){const r=window.CASES7.best(S);if(r)return r}
  const sideN=S.side==='R'?-1:S.side==='L'?1:0;
  /* extra-axial blood (subdural, epidural): step back and look at the convexity from the front corner so the crescent or lens and the shift both show */
  if(k==='hern'&&sideN){setLayer('deep',false);setOpacity(0.55);fly(sideN*0.75,1.25,31,V(sideN*2.2,-0.6,0.2));return'Best view: the hematoma over the hemisphere seen from the front corner, far enough back to see its whole shape and the brain it pushes on.'}
  if(k==='hern'){setLayer('deep',true);setOpacity(0.14);fly(0.6,1.3,27,V(0,-1.2,-0.3));return'Best view: the swollen brain see-through, with the squeezed ventricles and the brainstem it presses on.'}
  /* aneurysm and SAH: from below and in front, the way the circle of Willis is drawn */
- if((k==='sah'||k==='aneu')&&typeof aneuPos==='function'){try{f=aneuPos(S.site)}catch(e){}setLayer('deep',false);setLayer('vein',false);setOpacity(0.08);const post=/BA/.test(S.site||'');fly(post?0.25:0.5*(f.x<0?-1:1),post?1.9:2.15,post?13:12,f);return'Best view: the aneurysm on the circle of Willis from below and in front, veins and deep nuclei hidden.'}
+ if((k==='sah'||k==='aneu')&&typeof aneuPos==='function'){try{f=aneuPos(S.site)}catch(e){}setLayer('deep',false);setLayer('vein',false);setOpacity(0.08);const post=/BA|PICA/.test(S.site||'');fly(post?0.25:0.5*(f.x<0?-1:1),post?1.9:2.15,post?13:12,f);return'Best view: the aneurysm on the circle of Willis from below and in front, veins and deep nuclei hidden.'}
  const d=f.distanceTo(V(0,-1,0)),stem=f.y<-2.6&&Math.abs(f.x)<1.6&&f.z>-3.4,deepI=/ischemic|watershed|degen/.test(k)&&d<2.4&&!stem;
  /* brainstem: from the front and a little below, cortex see-through, so the pons and medulla are not hidden behind the cerebellum */
  if(stem&&Math.abs(f.x)<0.6){setLayer('deep',false);try{cortVessels(false)}catch(e){}setOpacity(0.1);fly(0.55,1.72,21,f);return'Best view: the brainstem from the front corner, with the hemispheres see-through so nothing sits in front of it.'}
