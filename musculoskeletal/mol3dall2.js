@@ -1,6 +1,6 @@
 // Real-structure 🧬 3D molecule scenes, batch 3 (template: mol3dtpl.js; structures: tools/mol3d/specs.py).
 // The labeled pocket amino acids are read from each structure (the residues closest to the bound drug), not typed by hand.
-import {drugScene, ION} from './mol3dtpl.js?v=256';
+import {drugScene, ION} from './mol3dtpl.js?v=280';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const cellBase = {segment: 'pct', tj: false, capillary: false, mito: 14};
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
