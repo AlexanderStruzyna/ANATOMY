@@ -3,7 +3,7 @@
 // a see-through view with the backbone ribbon and key amino acids, a lipid bilayer cut open toward the camera, moving
 // ions in the water on each side, and gives the scene script helpers for ions, ball-and-stick molecules and labels.
 // Units: Å. y is the membrane normal, up = outside the cell, y = 0 the middle of the membrane.
-import {cellStage} from './mol3dcell.js?v=255';
+import {cellStage} from './mol3dcell.js?v=260';
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
 export const win = (u, a, b) => ease((u - a) / (b - a));
@@ -47,8 +47,9 @@ function build(cfg, K, sc, R) {
     const seg = 10, fset = {out: new Set(foot.out.map(([x, z]) => x + ',' + z)), in: new Set(foot.in.map(([x, z]) => x + ',' + z))};
     const blocked = (side, x, z) => { const cx = Math.round(x / cell), cz = Math.round(z / cell); for (let i = -2; i <= 2; i++) for (let k = -2; k <= 2; k++) if (fset[side].has((cx + i) + ',' + (cz + k))) return true; return false; };
     const pts = [], a = 8.4, Rr = cfg.lipidR ?? 125;
-    for (const side of ['out', 'in']) for (let j = -20; j <= 20; j++) for (let i = -20; i <= 20; i++) {
-      const x = (i + (j % 2) * .5) * a + (K.rnd() - .5) * 1.6, z = j * a * .866 + (K.rnd() - .5) * 1.6; if (x * x + z * z > Rr * Rr || blocked(side, x, z)) continue;
+    const B = cfg.lipidBox, gi = B ? [Math.floor(B.x[0] / a), Math.ceil(B.x[1] / a)] : [-20, 20], gj = B ? [Math.floor(B.z[0] / (a * .866)), Math.ceil(B.z[1] / (a * .866))] : [-20, 20];   // lipidBox {x: [a, b], z: [a, b]}: a rectangular patch (several proteins side by side) instead of a disc
+    for (const side of ['out', 'in']) for (let j = gj[0]; j <= gj[1]; j++) for (let i = gi[0]; i <= gi[1]; i++) {
+      const x = (i + (Math.abs(j) % 2) * .5) * a + (K.rnd() - .5) * 1.6, z = j * a * .866 + (K.rnd() - .5) * 1.6; if ((B ? false : x * x + z * z > Rr * Rr) || blocked(side, x, z)) continue;
       pts.push({x, z, side, chol: K.rnd() < .2, rot: K.rnd() * 6.28, ph: K.rnd() * 6.28}); }
     const L = pts.filter(p => !p.chol), C = pts.filter(p => p.chol);
     const tail = (x0, z0, kink) => { const p = []; for (let k = 0; k <= 7; k++) { const y = 16.5 - k * 2.2; p.push(V(x0 + (kink && k > 3 ? (k - 3) * .9 : 0), y, z0 + Math.sin(k * 1.3) * .25)); } return new T.TubeGeometry(new T.CatmullRomCurve3(p), 14, 1.4, seg - 3, false); };
@@ -137,6 +138,7 @@ function build(cfg, K, sc, R) {
     focus: () => R.controls.target,
     buttons: [{t: '⚛ Atoms', hide: () => !!cfg.steps[ls]?.zoom, title: 'Show every atom of the protein (carbon in the chain color, nitrogen blue, oxygen red, sulfur yellow)', get: () => at, set: v => { atUser = v; if (v) xrUser = false; }},
       {t: '🔬 See inside', title: 'Ghost the surface and show the protein chain, its helices and the key amino acids', get: () => xr, set: v => { xrUser = v; if (v) atUser = false; }}],
+    hud: (el, step) => { if (cfg.hud && st.ok) cfg.hud(el, {step, u: U}); },   // optional overlay drawn by the scene (a trace, a gauge)
     caption: step => { if (!st.ok) return ''; const s = cfg.steps[step]; if (s.cap) return typeof s.cap === 'function' ? s.cap(xr) : s.cap; const p = phaseOf(step, U); return p ? p[2] : ''; },
     cycle: step => { const c = cfg.steps[step].cyc; return !st.ok || !c ? '' : c.map(([n, a, b]) => `<span class="${U >= a && U < b ? 'on' : ''}">${n}</span>`).join('→'); },
     update(t, step, lt) {

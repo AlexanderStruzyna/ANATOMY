@@ -183,3 +183,23 @@ SPECS.update({
                {'A': ['Transthyretin', 0xe0925a], 'B': ['Transthyretin ', 0xd8a45a], 'C': ['Transthyretin  ', 0xe0b07a], 'D': ['Transthyretin   ', 0xc8945a]},
                {'lig': ('3MI', 'A'), 'lig2': ('3MI', 'B')}, tris=120000, keyres={'Lys15': ('A', 15), 'Ser117': ('A', 117), 'Val30': ('A', 30)}),
 })
+
+# ---------------------------------------------------------------------------------------------- batch 4: action potential + common medicines
+# 5VA1T = 5VA1 expanded to its tetramer with tools/mol3d/biomt.py
+SPECS.update({
+    'ap': {'source': 'RCSB PDB 6UZ0 (Nav1.5), 6JPA (Cav1.1 pore subunit), 5VA1 (hERG)', 'parts': [
+        {'pdb': '6UZ0', 'name': 'Nav', 'chains': {'A': ['Sodium channel (Nav1.5)', 0xe0a040]}, 'ligands': {'navp': ('K4D', 'A')}, 'tris': 110000, 'shift': [-125, 0, 0]},
+        {'pdb': '6JPA', 'name': 'Cav', 'chains': {'A': ['Calcium channel (L-type)', 0x4f9be0]}, 'inside': [('A', 360), ('A', 365), ('A', 370)], 'ligands': {'cavp': ('4YH', 'A', 1915)}, 'tris': 110000},
+        {'pdb': '5VA1T', 'name': 'hERG', 'axis': 'sym', 'chains': {'A': ['Potassium channel (hERG)', 0x9a7be0], 'B': ['Potassium channel (hERG) ', 0x8a6bd0], 'C': ['Potassium channel (hERG)  ', 0x9a7be0], 'D': ['Potassium channel (hERG)   ', 0x8a6bd0]},
+         'inside': [('A', 800), ('B', 800), ('C', 800)], 'tris': 130000, 'shift': [140, 0, 0]}]},
+    'tr': sol('1XZX', 'RCSB PDB 1XZX (human thyroid hormone receptor β with thyroid hormone)', {'X': ['Thyroid hormone receptor', 0x5fa8e8]}, {'lig': ('T3', 'X')}, tris=100000),
+    'h1r': mem('3RZE', 'RCSB PDB 3RZE (human histamine H1 receptor with doxepin)', {'A': ['H1 receptor', 0xd8a45a]}, {'lig': ('5EH', 'A')}, excl=[('A', 1000, 1170)], outside=[('A', 28), ('A', 29), ('A', 30), ('A', 31)]),
+    'cyslt1': mem('6RZ5', 'RCSB PDB 6RZ5 (human cysteinyl leukotriene receptor 1 with zafirlukast)', {'A': ['CysLT1 receptor', 0x4fb0c0]}, {'lig': ('ZLK', 'A', 2001)}, excl=[('A', 1000, 1200)], outside=[('A', 14), ('A', 15), ('A', 16), ('A', 17)]),
+    'a2d': mem('8FD7', 'RCSB PDB 8FD7 (human Cav1.2 calcium channel with its α2δ-1 subunit and gabapentin)', {'K': ['Calcium channel pore (α1)', 0x4f9be0], 'D': ['α2δ-1 subunit', 0x8fd06a], 'C': ['β subunit', 0xe88a5a]}, {'lig': ('GBN', 'D')}, chains_frame=['K'], inside=[('C', 200), ('C', 250), ('C', 300)], tris=210000),
+    'dhfr': sol('1U72', 'RCSB PDB 1U72 (human dihydrofolate reductase with methotrexate and NADPH)', {'A': ['Dihydrofolate reductase', 0x5fd08a]}, {'lig': ('MTX', 'A'), 'nadph': ('NDP', 'A')}, tris=90000),
+    'txa': sol('1CEB', 'RCSB PDB 1CEB (human plasminogen kringle 1 with tranexamic acid)', {'A': ['Plasminogen kringle 1', 0xe0705a]}, {'lig': ('AMH', 'A')}, tris=60000),
+    'nep': sol('5JMY', 'RCSB PDB 5JMY (human neprilysin with sacubitrilat)', {'A': ['Neprilysin', 0x8a7be0]}, {'lig': ('6LD', 'A')}, tris=160000),
+    'tubulin': sol('4O2B', 'RCSB PDB 4O2B (tubulin with colchicine)', {'A': ['α-tubulin', 0x4f9be0], 'B': ['β-tubulin', 0x47b3a2]}, {'lig': ('LOC', 'B')}, tris=150000),
+    'cn': sol('1TCO', 'RCSB PDB 1TCO (calcineurin with FKBP12 and tacrolimus)', {'A': ['Calcineurin A (the enzyme)', 0x4f9be0], 'B': ['Calcineurin B', 0x8fd06a], 'C': ['FKBP12', 0xe0925a]}, {'lig': ('FK5', 'C')}, tris=150000),
+    'cyp3a4': sol('2V0M', 'RCSB PDB 2V0M (human cytochrome P450 3A4 with ketoconazole)', {'A': ['CYP3A4', 0xc0705a]}, {'lig': ('KLN', 'A', 1500), 'heme': ('HEM', 'A')}, tris=140000),
+})
