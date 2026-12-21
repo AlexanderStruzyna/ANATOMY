@@ -307,7 +307,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   }
   // play the step again from its start, in the picture and in the 3D model together
   function replay() { if (!cur) return; prev = null; fadeT = 1; stepT0 = performance.now(); playT = 0; clearTimeout(syncTimer); doSync(); }
-  function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } try { window.Walk3D && window.Walk3D.step(cur.steps[step], step, cur.steps.length); } catch (e) {} }
+  function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } try { window.Walk3D && window.Walk3D.step(cur.steps[step], step, cur.steps.length, cur.title); } catch (e) {} }
   function ui() {
     const q = s => pan.querySelector(s), s = cur.steps[step];
     { const lv = q('.lv'); lv.textContent = s.lv || ''; lv.classList.remove('fade'); void lv.offsetWidth; lv.classList.add('fade'); }   // the level tag fades so it never hides the heading
