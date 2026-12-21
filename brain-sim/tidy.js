@@ -30,6 +30,8 @@ const css=document.createElement('style');css.textContent=`
 body.bigx #evdpill{display:none!important}
 body.tdres #h2open{visibility:hidden!important}
 #bvrow:not(.more) button:not([data-b=best]):not([data-b=more]){display:none}#bvrow button[data-b=more]{border-style:dashed}
+/* a folded guide keeps Back and Next */
+#tour.fold #bvrow{display:none}#tour.fold{padding-bottom:3px!important}#tour.fold .tb{display:flex!important;margin-top:2px!important}
 #txUndoBar button{width:auto!important;padding-left:14px;padding-right:14px}
 #p-clin>.pvb .ph,#p-clin>.xsim .xh{cursor:pointer}#p-clin>.pvb .ph{padding-bottom:7px}
 #p-clin>.pvb .ph::after,#p-clin>.xsim .xh b::after{content:' ▾';color:#8fd0ff}
@@ -90,7 +92,9 @@ function result(){const f=q('#fxBan'),t=q('#tour');
  const s=stage.getBoundingClientRect(),h=f.offsetHeight,has=vis(t)&&!t.classList.contains('tm'),g=has?t.getBoundingClientRect():null;
  let x=14,y=s.height-h-12,w=340;
  if(g){const under=g.bottom-s.top+8;w=Math.min(340,Math.round(g.width));
-  if(under+h<=s.height-8){x=g.left-s.left;y=under}else{x=g.right-s.left+8;y=g.top-s.top}}
+  /* never on top of the slice or angiogram inset */
+  const free=(L,T)=>!['#slbox','#angbox'].some(id=>{const e=q(id);if(!vis(e))return false;const b=e.getBoundingClientRect();return b.left<L+w&&b.right>L&&b.top-24<T+h&&b.bottom>T});
+  if(under+h<=s.height-8&&free(g.left,g.bottom+8)){x=g.left-s.left;y=under}else{x=g.right-s.left+8;y=g.top-s.top}}
  const o={left:Math.round(x)+'px',top:Math.round(y)+'px',bottom:'auto',transform:'none',width:Math.round(w)+'px'};
  for(const k in o)if(f.style.getPropertyValue(k)!==o[k])f.style.setProperty(k,o[k],'important');f.dataset.td='1'}
 
