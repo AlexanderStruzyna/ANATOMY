@@ -285,7 +285,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     q('.rp').onclick = replay;
     q('.pl').onclick = () => { play = !play; playT = 0; q('.pl').classList.toggle('on', play); q('.pl').textContent = play ? '⏸ Pause' : '▶ Auto'; };
     q('.lb').onclick = () => { G.lab = !G.lab; q('.lb').classList.toggle('on', G.lab); };
-    q('.fw').onclick = () => { follow = !follow; store('follow', follow ? '1' : '0'); q('.fw').classList.toggle('on', follow); if (follow) doSync(); else REG.unfollow && REG.unfollow(); ui(); };
+    q('.fw').onclick = () => { follow = !follow; store('follow', follow ? '1' : '0'); q('.fw').classList.toggle('on', follow); if (follow) doSync(); else { REG.unfollow && REG.unfollow(); window.Walk3D && window.Walk3D.stop(); } ui(); };
     q('.fw').classList.toggle('on', follow);
     pan.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1); else if (e.key === 'Escape') close(); });
     cv.addEventListener('click', () => go(step + 1));
@@ -307,7 +307,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   }
   // play the step again from its start, in the picture and in the 3D model together
   function replay() { if (!cur) return; prev = null; fadeT = 1; stepT0 = performance.now(); playT = 0; clearTimeout(syncTimer); doSync(); }
-  function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } }
+  function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } try { window.Walk3D && window.Walk3D.step(cur.steps[step], step, cur.steps.length); } catch (e) {} }
   function ui() {
     const q = s => pan.querySelector(s), s = cur.steps[step];
     { const lv = q('.lv'); lv.textContent = s.lv || ''; lv.classList.remove('fade'); void lv.offsetWidth; lv.classList.add('fade'); }   // the level tag fades so it never hides the heading
@@ -367,7 +367,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     if (!cur || cur.id !== id) { if (!load(id)) { close(); return; } } else { ui(); doSync(); }
     size(); loop(); pan.querySelector('.nx').focus({preventScroll: true});
   }
-  function close() { pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; const b = pan?.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶ Auto'; } REG.closed && REG.closed(); }
+  function close() { pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; const b = pan?.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶ Auto'; } REG.closed && REG.closed(); window.Walk3D && window.Walk3D.stop(); }
   // the button sits under the case title, beside "🎯 Jump to treat"
   function addBtn() {
     if (!REG.host) return;
