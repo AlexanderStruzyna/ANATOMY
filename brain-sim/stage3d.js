@@ -242,6 +242,7 @@
 #s3lay svg{position:absolute;inset:0;width:100%;height:100%}
 #s3lay .s3l{position:absolute;left:0;top:0;max-width:190px;background:rgba(8,14,20,.86);border:1px solid #35566a;border-radius:8px;padding:4px 8px;color:#dfe9f1;font-size:13px;line-height:1.25;opacity:0;transition:opacity .45s;box-sizing:border-box}
 #s3lay .s3l b{display:block;color:#fff;font-size:13.5px}#s3lay .s3l.key{border-color:#ff8a5a}#s3lay .s3l.key b{color:#ffc2a3}#s3lay .s3l.good{border-color:#4fbf86}#s3lay .s3l.good b{color:#a9f0c8}
+#s3lay .s3l.anat{padding:2px 7px;font-size:12.5px;line-height:1.15;background:rgba(8,14,20,.78)}#s3lay .s3l.anat b{font-size:13px}#s3lay .s3l.anat span{font-size:12px;opacity:.85}
 #s3bar{position:absolute;pointer-events:auto;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;background:rgba(8,14,20,.9);border:1px solid #35566a;border-radius:10px;padding:6px 10px;color:#e6eef5;font-size:14px;line-height:1.25;box-sizing:border-box}
 #s3bar .sy{flex:1 1 100%;text-align:center;font-weight:700;color:#fff}#s3bar .n{white-space:nowrap;color:#b9c9d6}#s3bar .n b{color:#ffd08a}#s3bar .n.bad b{color:#ff8a7a}
 #s3bar button{font:600 13px "Source Sans 3",sans-serif;min-height:28px;padding:3px 10px;border-radius:8px;border:1px solid #2f6278;background:#143442;color:#eaf7fc;cursor:pointer}
@@ -255,8 +256,15 @@ body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #to
   const NS = 'http://www.w3.org/2000/svg';
   function mkLabels(a) {
     const bx = lay.querySelector('.bx'), ln = lay.querySelector('.ln'), ar = lay.querySelector('.ar'); bx.innerHTML = ''; ln.innerHTML = ''; ar.innerHTML = '';
-    const max = phone() ? 4 : 7;
-    a._l = (a.labels || []).filter(Boolean).filter(l => typeof l.p === 'function' || at(l.n)).slice(0, max).map(l => { const d = document.createElement('div'); d.className = 's3l' + (l.key ? ' key' : l.good ? ' good' : ''); const b = document.createElement('b'); b.textContent = l.title || l.n; d.appendChild(b); if (l.t) { const s = document.createElement('span'); s.textContent = l.t; d.appendChild(s); } bx.appendChild(d);
+    const max = phone() ? 5 : 12;
+    // on a slice, each deep part that the cut passes through gets its own dot-and-line label (found on the cut picture itself, so it follows the shift)
+    if (!a._an) { a._an = 1; const have = (a.labels || []).filter(Boolean).map(l => (l.title || l.n || '').toLowerCase()).join('|'), sd = IC.side ? (IC.side > 0 ? 0 : 1) : 1;
+      const cen = k => { const C = window.DEEPCUT && window.DEEPCUT.on && window.DEEPCUT.cent; if (!C || CUT === 'none') return null; const x = C[k * 2 + sd] || C[k * 2 + 1 - sd]; return x && x.n > 60 ? x : null; };
+      const AN = [[4, 'Thalamus', 'Relay station to the cortex'], [2, 'Putamen', 'Movement control'], [1, 'Caudate', 'Movement and habits'], [3, 'Globus pallidus', 'Output of the basal ganglia'], [7, 'Corpus callosum', 'Joins the two halves'], [8, 'Hippocampus', 'Memory'], [6, 'Third ventricle', 'CSF']];
+      const extra = AN.filter(x => !have.includes(x[1].toLowerCase())).map((x, i) => ({n: x[1], title: x[1], t: x[2], anat: 1, cut: false, at: 2.2 + i * .25, if: () => !!cen(x[0]), p: () => { const c = cen(x[0]); return c ? c.p : v3(0, 0, 0); }}));
+      if (!/capsule/.test(have)) extra.splice(3, 0, {n: 'Internal capsule', title: 'Internal capsule', t: 'Motor and sensory wires', anat: 1, cut: false, at: 3, if: () => !!(cen(3) && cen(4)), p: () => { const g = cen(3), t = cen(4); return g && t ? g.p.clone().lerp(t.p, .5) : v3(0, 0, 0); }});
+      a.labels = (a.labels || []).filter(Boolean).concat(extra); }
+    a._l = (a.labels || []).filter(Boolean).filter(l => typeof l.p === 'function' || at(l.n)).slice(0, max).map(l => { const d = document.createElement('div'); d.className = 's3l' + (l.key ? ' key' : l.good ? ' good' : l.anat ? ' anat' : ''); const b = document.createElement('b'); b.textContent = l.title || l.n; d.appendChild(b); if (l.t) { const s = document.createElement('span'); s.textContent = l.t; d.appendChild(s); } bx.appendChild(d);
       const c = document.createElementNS(NS, 'path'); c.setAttribute('fill', 'none'); c.setAttribute('stroke', l.key ? '#ff9a6a' : l.good ? '#6fe0a4' : '#a9c6d6'); c.setAttribute('stroke-width', '1.6'); const o = document.createElementNS(NS, 'circle'); o.setAttribute('r', '3.4'); o.setAttribute('fill', l.key ? '#ff9a6a' : l.good ? '#6fe0a4' : '#dff3ff'); ln.append(c, o); return {l, d, c, o}; });
     a._a = (a.arrows || []).filter(Boolean).map(l => { const c = document.createElementNS(NS, 'path'); c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#ffd34a'); c.setAttribute('stroke-width', phone() ? '4' : '6'); c.setAttribute('stroke-linecap', 'round'); c.setAttribute('marker-end', 'url(#s3ar)'); c.style.filter = 'drop-shadow(0 0 3px #000)'; ar.appendChild(c); return {l, c}; });
   }
@@ -378,6 +386,8 @@ body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #to
   function pressAct(I, say) {
     if (bigInf(I.S)) { I.g.swell = 1; const w = [st.on, st.g, st.amp]; st.on = true; st.g = I.g; st.amp = 1; I.m = withG(() => massNow()); [st.on, st.g, st.amp] = w; I.icp = I.m.icp; I.side = I.m.side; }
     const c7 = X7(I.S), p = pressLabels(I), v = c7 && c7.loc && !I.infra ? V.cor(cl(I.L.z, -6.6, 5), 7.1) : I.infra ? V.sag(CUTR.sag * (I.side || 1), 6.3, v3(0, -3.0, -1.7)) : V.cor(CUTR.cor, 7.1);
+    // the herniation slice runs through the midbrain; a mass well in front of or behind it is not on the cut, so its label says so
+    if (!(c7 && c7.loc) && !I.infra && Math.abs(I.L.z - CUTR.cor) > 1.2) { const ln = (lesionLabel(I) || {}).n; for (const x of p.labels) if (x && x.n === ln) { x.t = (I.L.z > CUTR.cor ? 'In front of' : 'Behind') + ' this slice, not on the cut'; x.cut = false; } }
     if (c7 && c7.sink) return {view: v, segs: [{d: 3, t: [0, 0], amp: [.05, .3], say: 'The pressure inside is lower than the air outside'}, {d: 8, t: [0, I.S.tmax * .5], amp: [.3, 1], say: 'The brain is pushed inward and the midline moves away from the hole'}], labels: p.labels.filter(x => !/uncus|ventricle/i.test(x.n)).map((x, i) => Object.assign(x, {at: 1.5 + i * .55})), arrows: p.arrows};
     return {view: v, segs: [grow(I, 0, .35, say || 'At first CSF and venous blood are squeezed out and the pressure barely moves', 4.5, [.02, .5]), grow(I, .35, 1, I.icp > 22 ? 'Reserve used up: the pressure climbs and brain is pushed through the gaps' : 'The mass takes up space, but the reserve still holds the pressure down', 6.5, [.5, 1])], labels: p.labels.map((x, i) => Object.assign(x, {at: 1.5 + i * .55})), arrows: p.arrows, swell: bigInf(I.S)};
   }
