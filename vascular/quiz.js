@@ -1,7 +1,7 @@
 // Exam review quiz: the question bank plus questions written from the cases (diagnosis from the story, and which
 // treatment would do harm). One question at a time, rationale after every answer (including why the option you
 // picked is wrong), score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
-import {BANK} from './qbank.js?v=380';
+import {BANK} from './qbank.js?v=381';
 import {CASES} from './cases.js?v=380';
 import {TX} from './tx.js?v=380';
 
