@@ -305,9 +305,9 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   // the canvas is only resized when its box really changed, and drawn again at once: setting its size wipes it, and on a slow
   // phone the next frame can be a while away (that was the black picture)
   function size() {
-    if (!cv) return; const r = cv.parentElement.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+    if (!cv) return; const r = {width: cv.parentElement.clientWidth, height: cv.parentElement.clientHeight}; if (r.width < 2 || r.height < 2) return;   // layout size: the box is turned sideways on phones when made bigger
     const shown = Math.min(r.width, r.height / .6), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
-    if (G) G.fk = shown < 720 ? Math.min(1.75, 0.95 * 720 / shown) : 1;
+    if (G) G.fk = shown < 720 ? Math.min(1.75, (document.documentElement.classList.contains('winside') ? 1.15 : 0.95) * 720 / shown) : 1;
     if (cv.width === w && cv.height === h) return;
     cv.width = w; cv.height = h; if (cur) try { draw(performance.now()); } catch (e) {}
   }
