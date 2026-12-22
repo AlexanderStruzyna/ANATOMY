@@ -21,6 +21,7 @@
     reproductive: {list: 'h2,p.small,input,.csf,#clist', kase: '#caseBody', title: '#caseBody>h2'},
     endocrine: {list: 'h2,p.small,input,.csf,#cases-list', kase: '#cbody', title: '#cbody>h2'},
     'nervous-system': {list: 'h2,p.small,input,.csf,#caselist', kase: '#casebox', title: '#casebox>h2'},
+    surgery: {list: 'h2,p.small,.csf,#caselist', kase: '#casebox', title: '#casebox>h2'},
     blood: {split: true},                                       // case lines come first, then an <hr>, then the list
   };
   const short = t => { t = (t || '').replace(/\s+/g, ' ').trim(); return t.length > 26 ? t.slice(0, 24).replace(/[\s,(-]+\S*$/, '') + '…' : t; };

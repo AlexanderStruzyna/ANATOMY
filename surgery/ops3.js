@@ -49,7 +49,7 @@ OP({id:'cea', n:'Carotid endarterectomy', g:'Blood vessels', packs:['neck'], pos
  ves:{cca:['cca_L','artery',{r:.42}], ica:['ica_L','artery',{r:.3}], eca:['eca_L','artery',{r:.24}], sth:['stha_L',null,{r:.09}], ij:['iju_L',null,{r:.5}], ij2:['ij_L',null,{r:.5}]}, nerves:{x:['cn10_L','nerve',{r:.1}], xii:['cn12_L','nerve',{r:.09}]},
  objs:{
   bulb:{ty:'tube', pts:[[2.35,141.6,11.05],[2.55,142.8,11.05],[2.62,143.8,11],[2.58,145,10.95],[2.5,146.2,10.85]], rf:function (f) { return .45 + .16 * Math.sin(Math.PI * Math.min(1, f * 1.15)) - .1 * f; }, tis:'artery', grow:0, nm:'Carotid bulb'},
-  plq:{ty:'tube', pts:[[2.5,142.4,11.3],[2.62,143.5,11.3],[2.6,144.6,11.2],[2.55,145.4,11.1]], rf:function (f) { return .4 - .2 * f; }, tis:'plaque', bump:.35, grow:0, nm:'Plaque'},
+  plq:{ty:'tube', pts:[[2.55,142.5,11.08],[2.62,143.5,11.08],[2.6,144.6,11.02],[2.53,145.5,10.95]], rf:function (f) { return .36 - .16 * f; }, tis:'plaque', bump:.35, grow:0, nm:'Plaque'},
   cc:{ty:'tool', k:'vclamp', at:[2.2,141,11.1], d:[.4,-.9,.8], sc:.6, j:.05, nm:'Clamp on the common carotid'}, ci:{ty:'tool', k:'bulldog', at:[2.5,146.7,10.8], d:[.5,.9,.8], sc:.6, j:.05, nm:'Clamp on the internal carotid'}, ce:{ty:'tool', k:'bulldog', at:[3.3,145.6,11.5], d:[-.6,.9,.8], sc:.5, j:.05, nm:'Clamp on the external carotid'},
   sh:{ty:'tube', pts:[[2.3,141.8,11.4],[2.7,142.4,12.3],[3,143.6,12.7],[2.9,145,12.2],[2.55,145.9,11.2]], r:.15, tis:'plastic', nm:'Shunt carrying blood to the brain'},
   pt:{ty:'patch', at:[2.75,143.9,11.55], w:.72, h:3.7, a:0, tis:'graft', o:0, wr:0, th:.12, sm:1, round:1, nm:'Patch'},

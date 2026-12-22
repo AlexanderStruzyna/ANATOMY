@@ -4,14 +4,16 @@
 //  findindex.js: every simulator's structures, for the home page search: the "Anatomy and physiology" topics and parts
 //    (window.ORGAN_PARTS from components.js + deep.js) and the names of the parts in its 3D model (PartFocus.index()).
 // Run from the repo root with a local server:  python3 -m http.server 8765 &  node tools/crosslink/build-index.js
+// Only some simulators: add their folders, e.g.  node tools/crosslink/build-index.js surgery  (the others keep what they have).
 // Needs Playwright (preinstalled in the cloud sessions: NODE_PATH=$(npm root -g)). Re-run after adding cases or parts.
 const {chromium} = require('playwright');
 const fs = require('fs');
-const SIMS = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive'];
+const SIMS = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive', 'surgery'];
 (async () => {
   const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
-  const out = {}, find = {};
-  for (const s of SIMS) {
+  const out = {}, find = {}, only = process.argv.slice(2);
+  if (only.length) { global.window = {}; for (const f of ['caseindex.js', 'findindex.js']) (0, eval)(fs.readFileSync(f, 'utf8')); for (const s of SIMS) { out[s] = window.CASEINDEX[s] || []; find[s] = window.FINDINDEX[s] || {o: [], m: []}; } }
+  for (const s of only.length ? only : SIMS) {
     const p = await b.newPage({viewport: {width: 1200, height: 800}});
     await p.goto(`http://localhost:${process.env.PORT || 8765}/${s}/index.html?guide=0`, {waitUntil: 'domcontentloaded', timeout: 180000});
     let list = null;

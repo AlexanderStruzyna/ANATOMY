@@ -13,7 +13,7 @@ export const G = {                                   // uniforms shared by all s
 const T = {
   skin:{c:'#c98f72', c2:'#b9785d', pat:7, f:1, rough:.62, coat:.05, bump:.25, inner:'#e8c08a'},
   dermis:{c:'#edc3ad', c2:'#c8463a', pat:0, f:3.2, rough:.35, coat:.7, bump:.2, inner:'#d88a78'},
-  fatw:{c:'#f0c050', c2:'#d98a34', pat:3, f:2.1, rough:.36, coat:.7, bump:.75, inner:'#e9b84e', ves:.9},
+  fatw:{c:'#f0c050', c2:'#dc9640', pat:3, f:1.7, rough:.42, coat:.6, bump:.26, inner:'#e9b84e', ves:.9},
   fat:{c:'#f2c964', c2:'#dea044', pat:3, f:1.9, rough:.4, coat:.55, bump:.5, inner:'#e9b84e'},
   omentum:{c:'#f2cd74', c2:'#e0a850', pat:3, f:1.25, rough:.36, coat:.6, bump:.42, ves:1, inner:'#e9b84e'},
   fascia:{c:'#efe8dc', c2:'#d3bfb0', pat:2, f:2.4, rough:.3, coat:.7, bump:.28, inner:'#d9c8b8'},
@@ -79,6 +79,7 @@ const T = {
   plaque:{c:'#ecd58e', c2:'#b98a4a', pat:3, f:4.5, rough:.45, coat:.4, bump:.8, inner:'#e0c070', solid:1},
   stone:{c:'#a88a4a', c2:'#6e5426', pat:3, f:6, rough:.45, coat:.4, bump:.6, inner:'#8a6c36', solid:1},
   drape:{c:'#2f7f9d', c2:'#256a86', pat:6, f:1, rough:.92, coat:0, bump:.3, inner:'#2a6f8a', dry:1},
+  sheet:{c:'#c9d6dc', c2:'#aebfc8', pat:6, f:1, rough:.95, coat:0, bump:.2, inner:'#b3c2ca', dry:1},
   drape2:{c:'#6fb3cb', c2:'#5aa0ba', pat:6, f:1, rough:.9, coat:0, bump:.25, inner:'#5aa0ba', dry:1},
   sponge:{c:'#f3f1ea', c2:'#dcd8cc', pat:6, f:3, rough:.95, coat:0, bump:.5, inner:'#e8e4da', dry:1},
   graft:{c:'#f4f4f0', c2:'#dfe0dc', pat:6, f:5, rough:.7, coat:.1, bump:.35, inner:'#d8d8d2', dry:1},

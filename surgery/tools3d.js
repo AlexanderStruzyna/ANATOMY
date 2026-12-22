@@ -116,6 +116,7 @@ export const TOOLS = {
   hohmann() { return grp((() => { const g = blade(1.9, 5, .8); return g; })(), box(1.9, .22, 14, M.steel, [0, 4.4, 5.6], [-.68, 0, 0])); },
   gelpi() { const g = TOOLS.weitlaner(); return g; },
   brainret() { return grp(box(1.1, .06, 5, M.satin, [0, 0, 1]), tubeP([[0, 0, 3.4], [0, 1, 5], [0, 4, 7], [4, 8, 7]], .25, M.steel, 40)); },
+  clip() { return grp(tubeP([[-.5, 0, 0], [-.7, .3, 3], [-.2, .1, 6], [-.16, 0, 9]], .06, M.blue), tubeP([[.5, 0, 0], [.6, -.3, 3], [.2, 0, 6], [.16, 0, 9]], .06, M.white), box(.9, .5, 1.6, M.dark || M.white, [0, 0, 9.6])); },
   aneurysmclip() { return grp(tubeP([[-.03, 0, 0], [-.05, 0, .7], [-.16, 0, .9], [.1, 0, 1.3], [.2, 0, 1.1]], .045, M.ti, 30), tubeP([[.03, 0, 0], [.05, 0, .7], [.16, 0, .9], [-.1, 0, 1.3], [-.2, 0, 1.1]], .045, M.ti, 30), tor(.14, .04, M.gold, [0, 0, 1.2], [Math.PI / 2, 0, 0])); },
   dermatome() { const g = grp(box(10, 2.2, .5, M.steel, [0, .6, .3], [.5, 0, 0]), box(10.4, 1.2, 1, M.satin, [0, 2, 1.2]), cyl(1.4, 1.5, 12, M.satin, [0, 2.6, 1.6], 20)); g.children[2].rotation.x = -.8; g.userData.buzz = 1; return g; },
   curved_needle() { return grp(tor(1, .045, M.steel, [0, 0, 0], [0, Math.PI / 2, 0], 3.2)); },
@@ -136,5 +137,4 @@ export const TOOLS = {
   hook1() { return TOOLS.skinhook(); },
   bookwalter() { const g = new THREE.Group(); const r = tor(12, .32, M.steel, [0, 0, 2]); r.scale.set(.78, 1, 1); g.add(r, cyl(.45, .45, 16, M.steel, [12, 0, 2])); g.children[1].rotation.y = 1.2; for (const [a, h] of [[0, 5], [3.1416, 5], [1.57, 6], [-1.57, 5], [.9, 4.5], [-2.3, 4.5]]) { const k = new THREE.Group(); const b = blade(3.2, h, 1.3); b.rotation.z = -Math.PI; b.position.set(0, 0, 1.4); const arm = box(.8, 1, .3, M.steel, [0, 0, 1.9]); k.add(b, arm); k.userData.a = a; g.add(k); } g.userData.spread = (w, l) => { for (const k of g.children) if (k.userData.a !== undefined) { const a = k.userData.a, x = Math.cos(a) * w, y = Math.sin(a) * (l || w * 1.4), R = Math.hypot(12 * .78 * Math.cos(a), 12 * Math.sin(a)) - Math.hypot(x, y); k.position.set(x, y, 0); k.rotation.z = Math.atan2(y, x) - Math.PI / 2; k.children[1].scale.y = Math.max(1, R); k.children[1].position.y = R / 2; } }; g.userData.spread(6, 9); return g; },
 };
-export const TINFO = {};   // filled by instruments.js
 export function makeTool(k) { const f = TOOLS[k]; if (!f) throw new Error('no instrument ' + k); const g = f(); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); g.userData.k = k; return g; }
