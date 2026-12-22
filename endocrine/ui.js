@@ -822,7 +822,8 @@ function stripEmoji(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { const t = n.nodeValue; if (!t) continue; const u = t.replace(EMO, m => KEEP.has(m[0]) ? m : ''); if (u !== t) n.nodeValue = u; }
 }
-for (const el of [document.querySelector('aside'), ...$$('.pop')]) { if (!el) continue; stripEmoji(el); new MutationObserver(() => stripEmoji(el)).observe(el, {childList:true, subtree:true, characterData:true}); }
+// 2026-12-21: the side menu keeps its icons (🎯 Treat, 🎬 Step by step, 📋 case tab) so it reads like every other simulator; only the info boxes stay plain
+for (const el of $$('.pop')) { if (!el) continue; stripEmoji(el); new MutationObserver(() => stripEmoji(el)).observe(el, {childList:true, subtree:true, characterData:true}); }
 
 function buildQuiz() {
   const host = $('#p-quiz'); const all = [...QB, ...genQs()]; const topics = [...new Set(all.map(q => q.t))];

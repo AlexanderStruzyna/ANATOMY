@@ -137,7 +137,7 @@ html body #cdeep .note{color:#93a0ae!important}
  </div>
 </section>
 <aside class="panel">
- <nav class="tabs"><button data-t="layers">Explore</button><button data-t="scen" class="on">Cases</button><button data-t="clin">Clinical</button></nav>
+ <nav class="tabs"><button data-t="layers">Explore</button><button data-t="scen" class="on">Cases</button><button data-t="clin">Clinical</button><button data-t="quiz">Questions</button><button data-t="about">About</button></nav>
  <div class="pane on" id="p-scen">
   <h2>Describe what happens</h2>
   <textarea id="free" placeholder="e.g. 72-year-old right-handed man, sudden left M1 occlusion 90 minutes ago, poor collaterals"></textarea>
@@ -154,10 +154,14 @@ html body #cdeep .note{color:#93a0ae!important}
   <h2>Other</h2><div class="chips" id="pre-oth"></div>
   <div id="scSum"></div>
   <div class="row"><button class="btn sec" id="reset">Back to healthy brain</button></div>
-  <details class="small"><summary>Sources and what is approximate</summary><p><b>Educational model for study only, not for clinical decisions.</b> Timings, volumes and percentages are simplified approximations of published data.</p><p>Brain, cerebellum and brainstem surfaces: "Brain AS.stl" by Agnieszka Starostecka, Wikimedia Commons, CC BY 4.0 (simplified for the web). Vessel diameters, segment lengths and branching follow: Rhoton AL Jr, The supratentorial arteries, Neurosurgery 2002;51(4 Suppl):S53-120; Gibo H et al., Microsurgical anatomy of the middle cerebral artery, J Neurosurg 1981;54:151-169; Perlmutter D, Rhoton AL Jr, the anterior cerebral-anterior communicating-recurrent artery complex, J Neurosurg 1976;45:259-272; Zeal AA, Rhoton AL Jr, the posterior cerebral artery, J Neurosurg 1978;48:534-559; Krabbe-Hartkamp MJ et al., Circle of Willis variation on MR angiography, Radiology 1998;207:103-111; Rhoton AL Jr, The cerebral veins, Neurosurgery 2002;51(4 Suppl):S159-205. Neurons lost per mL: Saver JL, Time is brain quantified, Stroke 2006;37:263-266. Treatment notes follow AHA/ASA acute ischemic stroke (2019), ICH (2022) and aSAH (2023) guidelines.</p><p>Approximate: vessel courses are drawn from typical published anatomy and fitted onto this brain, not traced from one patient's angiogram. Deep nuclei and ventricles are modeled shapes placed in this brain. Perfusion, core growth, pressure and scores use simplified rules.</p></details>
-  <p class="small">A teaching model, not a clinical tool. Geometry is procedural and approximate; territories, timings and scores follow textbook patterns and simplified physiology.</p>
  </div>
  <div class="pane" id="p-clin"><div id="clin"><p class="note">Pick a case to see vitals, NIHSS, imaging numbers, deficits and treatment.</p></div></div>
+ <div class="pane" id="p-quiz"><h2>Questions</h2><p class="note">Exam-style questions with rationales, scored by topic. Study or timed mode, image questions, and you can retry the ones you missed.</p></div>
+ <div class="pane" id="p-about"><h2>About</h2><p>A teaching model of the brain for study: strokes, bleeds, trauma, herniation, infection and neuro ICU care on a real-shaped 3D brain, with treatments that change the picture and the numbers.</p>
+  <h2>How to use it</h2><ul><li>Cases: pick a patient, or find the lesion from symptoms.</li><li>The case tab: the patient, Step by step, Neuro ICU tools, vitals, imaging and treatments.</li><li>Explore: views, layers, cranial nerves, arteries and brain devices.</li><li>Questions: exam-style questions with rationales.</li></ul>
+  <details class="small" open><summary>Sources and what is approximate</summary><p><b>Educational model for study only, not for clinical decisions.</b> Timings, volumes and percentages are simplified approximations of published data.</p><p>Brain, cerebellum and brainstem surfaces: "Brain AS.stl" by Agnieszka Starostecka, Wikimedia Commons, CC BY 4.0 (simplified for the web). Vessel diameters, segment lengths and branching follow: Rhoton AL Jr, The supratentorial arteries, Neurosurgery 2002;51(4 Suppl):S53-120; Gibo H et al., Microsurgical anatomy of the middle cerebral artery, J Neurosurg 1981;54:151-169; Perlmutter D, Rhoton AL Jr, the anterior cerebral-anterior communicating-recurrent artery complex, J Neurosurg 1976;45:259-272; Zeal AA, Rhoton AL Jr, the posterior cerebral artery, J Neurosurg 1978;48:534-559; Krabbe-Hartkamp MJ et al., Circle of Willis variation on MR angiography, Radiology 1998;207:103-111; Rhoton AL Jr, The cerebral veins, Neurosurgery 2002;51(4 Suppl):S159-205. Neurons lost per mL: Saver JL, Time is brain quantified, Stroke 2006;37:263-266. Treatment notes follow AHA/ASA acute ischemic stroke (2019), ICH (2022) and aSAH (2023) guidelines.</p><p>Approximate: vessel courses are drawn from typical published anatomy and fitted onto this brain, not traced from one patient's angiogram. Deep nuclei and ventricles are modeled shapes placed in this brain. Perfusion, core growth, pressure and scores use simplified rules.</p></details>
+  <p class="small">A teaching model, not a clinical tool. Geometry is procedural and approximate; territories, timings and scores follow textbook patterns and simplified physiology.</p>
+ </div>
  <div class="pane" id="p-layers">
   <h2>Show</h2>
   <div class="lay" id="lay"></div>
@@ -4042,7 +4046,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=300" defer></script>
+<script type="text/x-brainwait" src="../nav.js?v=344" defer></script>
 <script type="text/x-brainwait" src="components.js?v=214" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=243" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1i9" defer></script>
@@ -4051,7 +4055,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="qx.js?v=214" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=214i1" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=214" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=330" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
-<script type="text/x-brainwait" src="../examx.js?v=214" data-sim="brain-sim" data-name="Brain" data-banks="@brain" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../examx.js?v=214" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=305" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
@@ -4067,7 +4071,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
 <script type="text/x-brainwait" src="evd.js?v=215" defer></script>
 <script type="text/x-brainwait" src="casebar.js?v=3" defer></script>
-<script type="text/x-brainwait" src="viewfav.js?v=214" data-sim="brain-sim" defer></script>
+<script type="text/x-brainwait" src="viewfav.js?v=344" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="casedeep.js?v=305" defer></script>
@@ -4087,20 +4091,20 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bestview.js?v=305" defer></script>
 <script type="text/x-brainwait" src="../caseindex.js?v=305" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=241" data-sim="brain-sim" defer></script>
-<script src="../casetab.js?v=1" data-sim="brain-sim" defer></script>
+<script src="../casetab.js?v=344" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="ddxdata.js?v=305" defer></script>
 <script type="text/x-brainwait" src="../ddx.js?v=214" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="pvardata.js?v=2" defer></script>
 <script type="text/x-brainwait" src="../patientvar.js?v=1" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="partwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=290" defer></script>
+<script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=344" defer></script>
 <script type="text/x-brainwait" src="bpatients.js?v=305"></script>
 <script type="text/x-brainwait" src="bvitals.js?v=3"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
-<script type="text/x-brainwait" src="../casewalk.js?v=300"></script>
+<script type="text/x-brainwait" src="../casewalk.js?v=344"></script>
 <script type="text/x-brainwait" src="walkbrain.js?v=305"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=305"></script>
-<script type="text/x-brainwait" src="tidy.js?v=8"></script>
+<script type="text/x-brainwait" src="tidy.js?v=344"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=1"></script>
 <script type="text/x-brainwait" src="stage3d.js?v=305"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=305"></script>

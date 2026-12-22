@@ -396,13 +396,14 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     if (!REG.host) return;
     for (const h of document.querySelectorAll(REG.host)) {
       if (!h.offsetParent && h.getClientRects().length === 0) continue;
-      const nx = h.nextElementSibling?.classList.contains('sum') ? h.nextElementSibling : h;
-      if (nx.parentElement.querySelector(':scope > .cwbtn')) continue;
+      // same place in every simulator: straight under the case name, with "🎯 Jump to treat" beside it
+      const nx = h, jt = h.parentElement.querySelector(':scope > .jumptx'), had = nx.parentElement.querySelector(':scope > .cwbtn');
+      if (had) { if (jt && had.nextElementSibling !== jt && had.previousElementSibling === h) had.after(jt); continue; }
       const id = REG.current && REG.current(); if (!id || !REG.build(id)) continue;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm cwbtn'; b.textContent = '🎬 Step by step';
       b.title = 'Walk through this case one step at a time: what is happening inside, with an animation for every step, and each treatment and how it works';
       b.onclick = () => open(REG.current());
-      nx.insertAdjacentElement('afterend', b);
+      nx.insertAdjacentElement('afterend', b); if (jt) b.after(jt);
     }
   }
   function register(cfg) {

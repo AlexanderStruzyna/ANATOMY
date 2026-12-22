@@ -266,7 +266,7 @@ function mount() {
   if ($('#pQ')) return;
   const tabs = document.querySelector('.tabs'), aside = tabs?.parentElement; if (!tabs) return;
   const b = document.createElement('button'); b.className = 'tab'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.dataset.p = 'pQ'; b.textContent = 'Questions';
-  tabs.appendChild(b);
+  tabs.insertBefore(b, tabs.querySelector('[data-p="pAb"]'));   // Questions sits before About, as in every simulator
   pane = document.createElement('div'); pane.className = 'pane'; pane.id = 'pQ'; aside.appendChild(pane);
   const st = document.createElement('style');
   st.textContent = `.qz-chips{display:flex;flex-wrap:wrap;gap:6px}.qz-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}

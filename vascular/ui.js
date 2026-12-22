@@ -613,7 +613,7 @@ function addVarices() {
   items.push({pts:[[0.6, 108.4, 13.2], [0.8, 109.6, 11.2], [0.6, 110.6, 9.6]], r:0.18, mat:'cv'});
   C.addDevice('varices', {items}); varicesOn = true;
 }
-function look(c) { $('#look .lt').innerHTML = `<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap a vessel for details; open the Pulses tab to examine.</span> <button class="btn sm" id="lookstep">▶ Step by step</button>`; $('#look').classList.add('on'); $('#lookstep').onclick = () => { $('#look').classList.remove('on'); window.VSteps?.open(c); }; }
+function look(c) { $('#look .lt').innerHTML = `<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap a vessel for details; open the Pulses tab to examine.</span> <button class="btn sm" id="lookstep">🎬 Step by step</button>`; $('#look').classList.add('on'); $('#lookstep').onclick = () => { $('#look').classList.remove('on'); window.VSteps?.open(c); }; }
 $('#look .x').onclick = () => $('#look').classList.remove('on');
 
 function renderCases() {
@@ -633,7 +633,7 @@ function renderCase() {
   if (!c) { el.innerHTML = '<div class="note">Normal circulation. Pick a case below.</div>'; return; }
   const v = c.v, map = Math.round(v.dbp + (v.sbp - v.dbp) / 3);
   const kv = (lab, val, bad) => `<div class="${bad ? 'bad' : ''}"><span>${lab}</span><b>${val}</b></div>`;
-  el.innerHTML = `<h2>${esc(c.n)}</h2><button class="btn sm stepgo" id="stepgo" title="Walk through this case one step at a time, with an animation for each step">▶ Step by step</button><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}${IMG[c.id] ? `<div class="cimg">${figure(IMG[c.id]).replace('<figure>', '<figure style="margin:8px 0">')}</div>` : ''}
+  el.innerHTML = `<h2>${esc(c.n)}</h2><button class="btn sm stepgo" id="stepgo" title="Walk through this case one step at a time, with an animation for each step">🎬 Step by step</button>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}<p>${esc(c.story)}</p>${IMG[c.id] ? `<div class="cimg">${figure(IMG[c.id]).replace('<figure>', '<figure style="margin:8px 0">')}</div>` : ''}
     <div class="kv">${kv('HR', v.hr, v.hr > 110 || v.hr < 50)}${kv('BP', v.sbp + '/' + v.dbp, v.sbp < 90 || v.sbp > 180)}${kv('MAP', map, map < 65)}${kv('SpO₂', v.spo2 + '%', v.spo2 < 92)}${kv('RR', v.rr, v.rr > 24)}${kv('Lactate', v.lac, v.lac > 2)}${kv('Urine', v.uop + ' mL/h', v.uop < 30)}${kv('CVP', v.cvp, v.cvp > 14 || v.cvp < 3)}</div>
     <h3>Findings</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Tests</h3><ul>${c.dx.map(x => `<li>${esc(x)}</li>`).join('')}</ul>

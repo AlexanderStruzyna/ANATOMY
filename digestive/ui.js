@@ -434,7 +434,7 @@ function renderCase() {
   const el = $('#casebox'), c = UI.case; if (!el) return;
   if (!c) { el.innerHTML = ''; return; }
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">Jump to treat</button>` : ''}
+  el.innerHTML = `<h2>${esc(c.n)}</h2><p>${esc(c.story)}</p>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}
     <div id="tlbox"></div>
     <h3>Views</h3><div class="steps" id="ctour"><button class="btn sm" data-t="0">1 Where</button><button class="btn sm" data-t="1">2 Close-up</button><button class="btn sm" data-t="2">3 Inside / slice</button><button class="btn sm" data-t="3">4 Mechanism</button><button class="btn sm" id="cFade" aria-pressed="${UI.caseFade !== false}">Fade the rest</button></div>
     <div class="bar"><button class="btn sm" id="cView">Show the problem</button>${c.tx ? '<button class="btn sm go" id="cTreat">Treat this patient</button>' : ''}<button class="btn sm" id="cNorm">Normal anatomy</button></div>
