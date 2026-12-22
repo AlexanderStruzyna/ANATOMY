@@ -443,15 +443,38 @@
   A.b_exam = (G, p) => {
     const c = G.ctx, hx = 300, hy = 225, k = G.k(.6, 3);
     G.bg('#16222c', '#070b10');
-    // shoulders and arms held out
-    c.fillStyle = '#5f86ab'; c.beginPath(); c.moveTo(hx - 190, 600); c.quadraticCurveTo(hx - 190, 400, hx - 60, 380); c.lineTo(hx + 60, 380); c.quadraticCurveTo(hx + 190, 400, hx + 190, 600); c.fill();
-    const arm = (s, weak) => { const drop = weak ? 150 * k : 0, tr = p.tremor ? Math.sin(G.t * 28 + s) * 5 : 0, x0 = hx + s * 150, y0 = 430, x1 = hx + s * 235 + tr, y1 = 300 + drop;
-      c.strokeStyle = '#e0b090'; c.lineWidth = 30; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.fillStyle = '#e0b090'; c.beginPath(); c.arc(x1, y1 - 14, 20, 0, TAU); c.fill();
-      if (weak) G.arrow(x1 + s * 34, 300, x1 + s * 34, 300 + drop * .9, '#ffe066', 3, k); };
+    // the patient faces you with both arms held out, palms up (drift test): gown, collarbones, upper arm, forearm, hand
+    const skin = '#e8b898', shade = '#c8906e', gown = '#5f86ab', gownD = '#4c7095';
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.fillStyle = gown; c.beginPath(); c.moveTo(hx - 205, 600); c.quadraticCurveTo(hx - 200, 420, hx - 120, 392); c.quadraticCurveTo(hx - 70, 376, hx - 46, 372); c.lineTo(hx + 46, 372); c.quadraticCurveTo(hx + 70, 376, hx + 120, 392); c.quadraticCurveTo(hx + 200, 420, hx + 205, 600); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.13)'; for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) { const px = hx - 160 + i * 40 + (j % 2) * 20, py = 430 + j * 36; if (Math.abs(px - hx) < 195 - (600 - py) * .1) { c.beginPath(); c.arc(px, py, 2.2, 0, TAU); c.fill(); } }
+    c.fillStyle = skin; c.beginPath(); c.moveTo(hx - 46, 372); c.quadraticCurveTo(hx, 428, hx + 46, 372); c.closePath(); c.fill();   // open neckline
+    c.strokeStyle = gownD; c.lineWidth = 5; c.beginPath(); c.moveTo(hx - 48, 371); c.quadraticCurveTo(hx, 432, hx + 48, 371); c.stroke();
+    c.strokeStyle = shade; c.lineWidth = 2.5; c.beginPath(); c.moveTo(hx - 34, 388); c.quadraticCurveTo(hx - 16, 396, hx - 4, 392); c.moveTo(hx + 34, 388); c.quadraticCurveTo(hx + 16, 396, hx + 4, 392); c.stroke();
+    const arm = (s, weak) => { const drop = weak ? 150 * k : 0, tr = p.tremor ? Math.sin(G.t * 28 + s) * 5 : 0, x0 = hx + s * 152, y0 = 432, x1 = hx + s * 238 + tr, y1 = 296 + drop, ex = hx + s * 208, ey = 400 + drop * .45, pr = weak ? k : 0;
+      c.strokeStyle = gown; c.lineWidth = 44; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (ex - x0) * .6, y0 + (ey - y0) * .6); c.stroke(); c.strokeStyle = gownD; c.lineWidth = 3; c.beginPath(); c.arc(x0 + (ex - x0) * .6, y0 + (ey - y0) * .6, 22, 0, TAU); c.stroke();   // sleeve
+      c.strokeStyle = skin; c.lineWidth = 30; c.beginPath(); c.moveTo(x0 + (ex - x0) * .62, y0 + (ey - y0) * .62); c.lineTo(ex, ey); c.stroke(); c.lineWidth = 25; c.beginPath(); c.moveTo(ex, ey); c.lineTo(x1, y1 + 16); c.stroke();
+      c.strokeStyle = shade; c.lineWidth = 2; c.beginPath(); c.arc(ex, ey, 9, .4, 2.4); c.stroke();   // elbow crease
+      // hand: palm and five fingers; a weak arm turns the palm down as it drifts (pronator drift)
+      c.save(); c.translate(x1, y1 - 2); c.rotate(s * (-.25 + pr * 1.3)); c.fillStyle = skin; c.beginPath(); c.ellipse(0, 0, 17, 20, 0, 0, TAU); c.fill();
+      c.strokeStyle = skin; c.lineWidth = 7.5; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-10 + i * 6.6, -14); c.lineTo(-13 + i * 8.6, -36 - (i === 1 || i === 2 ? 5 : 0) + pr * 8); c.stroke(); } c.lineWidth = 8.5; c.beginPath(); c.moveTo(s * 12, 2); c.lineTo(s * 27, -10); c.stroke();
+      c.strokeStyle = shade; c.lineWidth = 1.6; c.beginPath(); if (pr < .5) { c.moveTo(-9, 2); c.quadraticCurveTo(0, -6, 10, 0); c.moveTo(-8, 8); c.quadraticCurveTo(0, 3, 8, 8); } else for (let i = 0; i < 4; i++) { c.moveTo(-10 + i * 6.6, -12); c.lineTo(-9 + i * 6.6, -9); } c.stroke(); c.restore();
+      if (weak) G.arrow(x1 + s * 44, 300, x1 + s * 44, 300 + drop * .9, '#ffe066', 3, k); };
     const wk = p.weak; arm(-1, wk === 'R' || wk === 'B'); arm(1, wk === 'L' || wk === 'B');
-    // neck and head
-    c.fillStyle = '#d8a888'; c.fillRect(hx - 34, 320, 68, 70); c.fillStyle = '#e8b898'; c.beginPath(); c.ellipse(hx, hy, 104, 128, 0, 0, TAU); c.fill();
-    c.save(); c.beginPath(); c.ellipse(hx, hy, 104, 128, 0, 0, TAU); c.clip(); c.fillStyle = '#5a4638'; c.beginPath(); c.ellipse(hx, hy - 128, 130, 74, 0, 0, TAU); c.fill(); c.restore();
+    // neck with its muscles, ears, head with a jaw, hair, brows
+    c.fillStyle = shade; c.beginPath(); c.moveTo(hx - 40, 310); c.lineTo(hx + 40, 310); c.quadraticCurveTo(hx + 38, 360, hx + 50, 378); c.lineTo(hx - 50, 378); c.quadraticCurveTo(hx - 38, 360, hx - 40, 310); c.fill();
+    c.strokeStyle = 'rgba(120,70,50,.35)'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx - 26, 322); c.quadraticCurveTo(hx - 18, 356, hx - 6, 384); c.moveTo(hx + 26, 322); c.quadraticCurveTo(hx + 18, 356, hx + 6, 384); c.stroke();
+    for (const s of [-1, 1]) { c.fillStyle = shade; c.beginPath(); c.ellipse(hx + s * 104, hy + 4, 15, 28, s * .12, 0, TAU); c.fill(); c.strokeStyle = 'rgba(120,70,50,.5)'; c.lineWidth = 2; c.beginPath(); c.arc(hx + s * 104, hy + 4, 9, s > 0 ? -1.2 : 1.9, s > 0 ? 1.2 : 4.3); c.stroke(); }
+    const headPath = () => { c.beginPath(); c.moveTo(hx - 100, hy - 30); c.bezierCurveTo(hx - 104, hy - 150, hx + 104, hy - 150, hx + 100, hy - 30); c.bezierCurveTo(hx + 102, hy + 40, hx + 84, hy + 92, hx + 44, hy + 120); c.quadraticCurveTo(hx, hy + 140, hx - 44, hy + 120); c.bezierCurveTo(hx - 84, hy + 92, hx - 102, hy + 40, hx - 100, hy - 30); c.closePath(); };
+    { const gr = c.createRadialGradient(hx - 20, hy - 30, 30, hx, hy, 150); gr.addColorStop(0, '#f0c4a6'); gr.addColorStop(1, '#dca888'); c.fillStyle = gr; headPath(); c.fill(); }
+    c.save(); headPath(); c.clip(); c.fillStyle = '#4a382c'; c.beginPath(); c.moveTo(hx - 120, hy - 40); c.quadraticCurveTo(hx - 96, hy - 92, hx - 50, hy - 84); c.quadraticCurveTo(hx, hy - 70, hx + 56, hy - 88); c.quadraticCurveTo(hx + 98, hy - 90, hx + 120, hy - 40); c.lineTo(hx + 120, hy - 160); c.lineTo(hx - 120, hy - 160); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 3; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(hx - 70 + i * 24, hy - 128); c.quadraticCurveTo(hx - 80 + i * 26, hy - 104, hx - 74 + i * 25, hy - 86); c.stroke(); }
+    c.fillStyle = 'rgba(190,110,90,.16)'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(hx + s * 60, hy + 44, 24, 16, 0, 0, TAU); c.fill(); } c.restore();
+    const dr0 = p.droop === 'R' ? -1 : p.droop === 'L' ? 1 : 0;
+    if (p.eyes !== 'closed') for (const s of [-1, 1]) { c.strokeStyle = '#3c2c22'; c.lineWidth = 6; c.beginPath(); c.moveTo(hx + s * 22, hy - 42); c.quadraticCurveTo(hx + s * 46, hy - 52 + (p.ptosis && (p.ptosis === 'R') === (s < 0) ? 5 : 0), hx + s * 72, hy - 40); c.stroke(); }
+    else for (const s of [-1, 1]) { c.strokeStyle = '#3c2c22'; c.lineWidth = 6; c.beginPath(); c.moveTo(hx + s * 22, hy - 40); c.quadraticCurveTo(hx + s * 46, hy - 46, hx + s * 72, hy - 38); c.stroke(); }
+    // the fold from nose to mouth: flat on the weak side of the face
+    for (const s of [-1, 1]) { c.strokeStyle = 'rgba(150,90,70,' + (dr0 === s ? .12 : .5) + ')'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(hx + s * 22, hy + 40); c.quadraticCurveTo(hx + s * 40, hy + 58, hx + s * 46, hy + 80); c.stroke(); }
     // eyes: the patient's right eye is on the viewer's left
     const light = p.fixed || p.pr != null || p.pl != null ? ((G.t % 4) < 1.6 ? -1 : (G.t % 4) > 2 && (G.t % 4) < 3.6 ? 1 : 0) : 0;
     const eye = (s) => { const side = s < 0 ? 'R' : 'L', ex = hx + s * 44, ey = hy - 14, mm = side === 'R' ? (p.pr ?? 3) : (p.pl ?? 3), fx = p.fixed === side || p.fixed === 'B';
@@ -460,12 +483,13 @@
       c.fillStyle = '#f6f2ee'; c.beginPath(); c.ellipse(ex, ey, 27, 17, 0, 0, TAU); c.fill(); c.save(); c.beginPath(); c.ellipse(ex, ey, 27, 17, 0, 0, TAU); c.clip();
       c.fillStyle = '#5a7a9a'; c.beginPath(); c.arc(ex + gz, ey + gy, 15, 0, TAU); c.fill(); c.fillStyle = '#08080a'; c.beginPath(); c.arc(ex + gz, ey + gy, r, 0, TAU); c.fill();
       if (p.ptosis === side) { c.fillStyle = '#e0ac8c'; c.fillRect(ex - 30, ey - 20, 60, 22); } c.restore();
+      c.strokeStyle = '#6a4a3a'; c.lineWidth = 3; c.beginPath(); c.ellipse(ex, ey, 27, 17, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); c.strokeStyle = 'rgba(120,80,60,.45)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ex, ey - 5, 29, 18, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
       if (lit) { G.glow(ex, ey, 60, '#fff8c0', .55); c.strokeStyle = '#fff8c0'; c.lineWidth = 3; c.beginPath(); c.moveTo(ex + s * 90, ey - 70); c.lineTo(ex + s * 24, ey - 12); c.stroke(); }
       if (G.lab && (p.pr != null || p.pl != null || p.fixed)) G.text(ex, ey + 38, mm + ' mm' + (fx ? ' fixed' : ''), {fs: 13, col: fx ? '#ff8a8a' : '#cfe0ea'}); };
     eye(-1); eye(1);
     // nose, mouth (drooping corner), tube
-    c.strokeStyle = '#b88868'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx - 8, hy + 36); c.lineTo(hx + 6, hy + 38); c.stroke();
-    const dr = p.droop === 'R' ? -1 : p.droop === 'L' ? 1 : 0; c.strokeStyle = '#a04a50'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(hx - 40, hy + 74 + (dr < 0 ? 16 * k : -4)); c.quadraticCurveTo(hx, hy + 86, hx + 40, hy + 74 + (dr > 0 ? 16 * k : -4)); c.stroke();
+    c.strokeStyle = '#b88868'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx - 6, hy - 6); c.quadraticCurveTo(hx - 12, hy + 26, hx - 18, hy + 36); c.quadraticCurveTo(hx - 14, hy + 46, hx, hy + 44); c.quadraticCurveTo(hx + 14, hy + 46, hx + 18, hy + 36); c.stroke(); c.fillStyle = 'rgba(110,60,45,.55)'; c.beginPath(); c.ellipse(hx - 8, hy + 41, 4, 2.4, 0, 0, TAU); c.ellipse(hx + 8, hy + 41, 4, 2.4, 0, 0, TAU); c.fill();
+    const dr = p.droop === 'R' ? -1 : p.droop === 'L' ? 1 : 0; { const yl = hy + 74 + (dr < 0 ? 16 * k : -4), yr = hy + 74 + (dr > 0 ? 16 * k : -4); c.fillStyle = '#c0686c'; c.beginPath(); c.moveTo(hx - 40, yl); c.quadraticCurveTo(hx - 12, hy + 70, hx, hy + 76); c.quadraticCurveTo(hx + 12, hy + 70, hx + 40, yr); c.quadraticCurveTo(hx, hy + 104, hx - 40, yl); c.fill(); c.strokeStyle = '#8a3a42'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(hx - 40, yl); c.quadraticCurveTo(hx, hy + 88, hx + 40, yr); c.stroke(); }
     if (p.tube) { c.strokeStyle = '#e8f4ff'; c.lineWidth = 9; c.beginPath(); c.moveTo(hx + 6, hy + 78); c.quadraticCurveTo(hx + 60, hy + 110, hx + 150, hy + 100); c.stroke(); }
     if (p.neck) { c.strokeStyle = '#ffe066'; c.lineWidth = 4; c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(hx - 60 + i * 24, 352 + (i % 2 ? 10 : -10)); c.stroke(); }
     if (G.lab) { G.text(hx - 150, 70, 'Patient\'s right', {fs: 13, col: '#8fa0b0'}); G.text(hx + 150, 70, 'Patient\'s left', {fs: 13, col: '#8fa0b0'});

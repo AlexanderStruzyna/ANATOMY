@@ -245,7 +245,7 @@
 #s3bar{position:absolute;pointer-events:auto;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;background:rgba(8,14,20,.9);border:1px solid #35566a;border-radius:10px;padding:6px 10px;color:#e6eef5;font-size:14px;line-height:1.25;box-sizing:border-box}
 #s3bar .sy{flex:1 1 100%;text-align:center;font-weight:700;color:#fff}#s3bar .n{white-space:nowrap;color:#b9c9d6}#s3bar .n b{color:#ffd08a}#s3bar .n.bad b{color:#ff8a7a}
 #s3bar button{font:600 13px "Source Sans 3",sans-serif;min-height:28px;padding:3px 10px;border-radius:8px;border:1px solid #2f6278;background:#143442;color:#eaf7fc;cursor:pointer}
-body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #evdpill,body.s3on #slbox,body.s3on #trav,body.s3on #bvrow,body.s3on #legend,body.s3on #calls,body.s3on #views,body.s3on #bctrav,body.s3on .hud>*:not(#ttl){display:none!important}
+body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #evdpill,body.s3on #slbox,body.s3on #trav,body.s3on #bvrow,body.s3on #legend,body.s3on #calls,body.s3on #views,body.s3on #bctrav,body.s3on .hud>*:not(#ttl){display:none!important}
 @media(max-width:600px){#s3lay .s3l{max-width:44%;padding:3px 6px;font-size:13px;line-height:1.15}#s3lay .s3l b{font-size:13px}#s3lay .s3l span{display:none}#s3bar{padding:4px 8px;font-size:13px}}`;
   document.head.appendChild(css);
   const lay = document.createElement('div'); lay.id = 's3lay'; lay.style.display = 'none'; lay.innerHTML = '<svg aria-hidden="true"><defs><marker id="s3ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd34a"/></marker></defs><g class="ar"></g><g class="ln"></g></svg><div class="bx"></div><div id="s3bar" role="status" aria-live="off"><span class="sy"></span><span class="nums" style="display:contents"></span><button type="button" class="rp">↻ Replay</button></div>';
@@ -280,7 +280,7 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
       if (mass || S.swell || /sah|venous/.test(S.kind)) n.push(['ICP', icp + ' mmHg', icp > 22]);
       if (Math.abs(m.shift || 0) > .1) n.push(['Midline shift', Math.round(m.shift * 10) + ' mm', m.shift > .5]); }
     const h = (seg && seg.say || '') + '|' + n.map(x => x.join()).join(); if (h === lastBar) return; lastBar = h;
-    bar.querySelector('.sy').textContent = seg && seg.say || ''; bar.querySelector('.nums').innerHTML = n.map(x => `<span class="n${x[2] ? ' bad' : ''}">${x[0]} <b>${x[1]}</b></span>`).join('');
+    bar.querySelector('.sy').textContent = seg && seg.say || ''; bar.querySelector('.nums').innerHTML = n.map(x => `<span class="n${x[2] ? ' bad' : ''}">${x[0]} <b>${x[1]}</b></span>`).join(''); if (typeof CUT !== 'undefined' && CUT !== 'none' && window.DEEPCUT && window.DEEPCUT.ghost) bar.querySelector('.nums').insertAdjacentHTML('beforeend', '<span class="n" style="color:#9fc0ff">┄ blue dashes: where it was before</span>');
   }
 
   // ---------------------------------------------------------------- the acts
@@ -310,7 +310,7 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
         {n: sn + ' uncus', title: 'Uncus', t: m.uncal > .12 ? 'Slips over the edge of the tentorium' : 'Not displaced yet', key: m.uncal > .12}, m.uncal > .12 ? {n: 'Midbrain', t: 'Pressed: pupil blows, coma'} : null);
       a.push({at: 2.5, a: () => I.L.clone().lerp(v3(0, I.L.y, I.L.z), .42).setY(1), b: () => v3(-s * .9, 1, 0)}, m.uncal > .12 && {at: 3.6, a: () => at(sn + ' uncus').add(v3(s * 1.1, .7, 0)), b: () => at(sn + ' uncus').add(v3(-s * .55, -.7, 0))}, m.central > .3 && {at: 4.4, a: () => v3(0, -.6, 0), b: () => v3(0, -2.6, 0)});
     } else {
-      l.push({n: 'Left lateral ventricle', title: 'Ventricles', t: 'Squeezed to slits', key: 1}, {n: 'Diencephalon', title: 'Diencephalon', t: m.central > .1 ? 'Pushed straight down' : 'Sits above the tentorial opening', key: m.central > .1}, {n: 'Midbrain', t: 'Consciousness, pupils'}, {n: 'Pons', t: 'Stretched as it moves down'}, {n: 'Left cerebellar tonsil', title: 'Cerebellar tonsils', t: m.tonsil > .08 ? 'Pushed through the foramen magnum' : 'Last to go', key: m.tonsil > .08});
+      l.push({n: 'Left lateral ventricle', title: 'Ventricles', t: m.hydro > .1 ? 'Swollen with trapped CSF' : m.effac > .2 ? 'Squeezed to slits' : 'CSF spaces', key: 1}, {n: 'Diencephalon', title: 'Diencephalon', t: m.central > .1 ? 'Pushed straight down' : 'Sits above the tentorial opening', key: m.central > .1}, {n: 'Midbrain', t: 'Consciousness, pupils'}, {n: 'Pons', t: 'Stretched as it moves down'}, {n: 'Left cerebellar tonsil', title: 'Cerebellar tonsils', t: m.tonsil > .08 ? 'Pushed through the foramen magnum' : 'Last to go', key: m.tonsil > .08});
       if (m.central > .1 || I.icp > 22) a.push({at: 2.5, a: () => v3(0, .2, 0), b: () => v3(0, -2.4, 0)}, {at: 3, a: () => v3(2.6, -.6, 0), b: () => v3(1.2, -2.1, 0)}, {at: 3, a: () => v3(-2.6, -.6, 0), b: () => v3(-1.2, -2.1, 0)});
     }
     return {labels: l.filter(Boolean), arrows: a.filter(Boolean)};
