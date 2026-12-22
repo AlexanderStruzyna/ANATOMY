@@ -8,7 +8,7 @@ const V3 = THREE.Vector3, V4 = THREE.Vector4;
 export const G = {                                   // uniforms shared by all soft tissue
   uHc:{value:Array.from({length:NH}, () => new V4(0, 0, 0, 0))}, uHv:{value:Array.from({length:NH}, () => new V4())}, uHn:{value:0},
   uBr:{value:new V3()}, uBeat:{value:1}, uO:{value:new V3()}, uN:{value:new V3(0, 0, 1)}, uDeep:{value:12}, uTime:{value:0}, uScope:{value:0},
-  uTc:{value:Array.from({length:4}, () => new V4(0, 0, 0, 0))}, uTv:{value:Array.from({length:4}, () => new V4())},   // where an instrument touches: centre + reach, push or lift + kind (1 burn, 2 squeeze)
+  uTc:{value:Array.from({length:4}, () => new V4(0, 0, 0, 0))}, uTv:{value:Array.from({length:4}, () => new V4())}, uMk:{value:Array.from({length:10}, () => new V4(0, 0, 0, 0))},   // where an instrument touches: centre + reach, push or lift + kind (1 burn, 2 squeeze)
 };
 // c1, c2 = two shades; pat: 0 mottled 1 serosa with vessels 2 fibres 3 lobules 4 bone 5 lung 6 cloth 7 skin 8 mesh 9 brain
 const T = {
@@ -122,7 +122,7 @@ vec3 sgDef(vec3 o){vec3 p=o;
  return p+uBr*(sin(uTime*1.3)*.5+.5);}
 `;
 const FCLIP = `
-varying float vG;varying vec3 vP;varying vec3 vW;uniform float uGrow;uniform vec4 uTc[4];uniform vec4 uTv[4];
+varying float vG;varying vec3 vP;varying vec3 vW;uniform float uGrow;uniform vec4 uTc[4];uniform vec4 uTv[4];uniform vec4 uMk[10];
 uniform vec4 uCp[12];uniform vec4 uCs[2];uniform vec2 uCm;uniform vec2 uCw;
 bool sgIn(int k,vec3 p){bool in0=true;for(int i=0;i<6;i++){vec4 c=uCp[k*6+i];if(dot(c.xyz,c.xyz)>.01&&dot(p,c.xyz)>c.w)in0=false;}if(uCs[k].w>0.&&distance(p,uCs[k].xyz)>uCs[k].w)in0=false;return in0;}
 void sgClip(){if(vG>uGrow)discard;
@@ -212,6 +212,7 @@ vec3 sgBump(vec3 vp,vec3 n,float h){vec3 sx=dFdx(vp),sy=dFdy(vp);vec3 r1=cross(s
  for(int i=0;i<4;i++){if(uTc[i].w>0.){float d=distance(vW,uTc[i].xyz+uTv[i].xyz);float a=1.-smoothstep(0.,uTc[i].w*.55,d);outgoingLight*=1.-.3*a*a;
   if(uTv[i].w>1.5)outgoingLight=mix(outgoingLight,outgoingLight*.6+vec3(.5,.46,.42)*sgK,.55*(1.-smoothstep(.1,.5,d)));
   else if(uTv[i].w>.5)outgoingLight=mix(outgoingLight,vec3(.09,.06,.045),.85*(1.-smoothstep(.06,.26,d)));}}
+ for(int i=0;i<10;i++){if(uMk[i].w>0.){float d=distance(vW,uMk[i].xyz);if(d<.6){float a=1.-smoothstep(.1,.42,d);outgoingLight=uMk[i].w>1.5?mix(outgoingLight,vec3(.34,.03,.03)*sgK,.7*a):mix(outgoingLight,mix(vec3(.3,.2,.12),vec3(.07,.05,.04),a)*sgK,.68*a);}}}
  #ifndef SG_DRY
  {float fr=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.5);outgoingLight+=diffuseColor.rgb*vec3(.55,.16,.12)*fr*.4*sgK;}
  #endif
