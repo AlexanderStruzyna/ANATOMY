@@ -1,8 +1,8 @@
 // Surgery simulator: wiring. Holds the open operation and step, plays it, and fills the side menu:
 // Cases (the patient and the steps), Explore (find any structure or incision), Instruments, Operate (do it yourself), About.
 import * as THREE from './three.module.min.js';
-import {Stage, nameIndex, studio} from './stage.js?v=3';
-import {makeTool} from './tools3d.js?v=3';
+import {Stage, nameIndex, studio} from './stage.js?v=4';
+import {makeTool} from './tools3d.js?v=4';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
