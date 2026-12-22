@@ -33,11 +33,10 @@
   function place() {
     if (!box) return;
     const panel = document.querySelector(PANEL[HERE] || '#p-cases'); if (!panel) return;
-    const after = panel.querySelector(':scope > .ddxb') || panel.querySelector(':scope > .xsim') || panel.querySelector(':scope > .sdock');
-    if (box.parentElement !== panel || (after ? box.previousElementSibling !== after : panel.firstElementChild !== box)) {
-      if (after) after.after(box); else panel.prepend(box);
-    }
-    if (!mo) { mo = new MutationObserver(() => { clearTimeout(place._t); place._t = setTimeout(place, 90); }); mo.observe(panel, {childList: true}); }
+    if (window.__cxHome) { const home = window.__cxHome(panel); if (box.parentElement !== home) home.appendChild(box); }   // one row under the case name (ddx.js)
+    else { const after = panel.querySelector(':scope > .ddxb') || panel.querySelector(':scope > .xsim') || panel.querySelector(':scope > .sdock');
+      if (box.parentElement !== panel || (after ? box.previousElementSibling !== after : panel.firstElementChild !== box)) { if (after) after.after(box); else panel.prepend(box); } }
+    if (!mo) { mo = new MutationObserver(() => { clearTimeout(place._t); place._t = setTimeout(place, 90); }); mo.observe(panel, {childList: true, subtree: true}); }
   }
   const caseUrl = id => HERE === 'musculoskeletal' ? `index.html#${encodeURIComponent(id)}` : `index.html?case=${encodeURIComponent(id)}`;
   function render(id) {
@@ -47,7 +46,7 @@
     if (!box) { box = document.createElement('div'); box.className = 'pvb'; box.setAttribute('aria-label', 'Change the patient'); }
     const sel = +SS('pvar:' + HERE + ':' + id) || 0, v = sel > 0 && c.v[sel - 1];
     const others = Object.entries(data()).filter(([k]) => k !== String(id));
-    box.innerHTML = `<div class="ph">👥 Change the patient <small>same diagnosis, different person</small></div>` +
+    box.innerHTML = `<div class="ph">👥 <span class="lg">Change the patient</span><span class="sh" hidden>Change patient</span> <small>same diagnosis, different person</small></div>` +
       `<div class="pc" role="group" aria-label="Choose the patient"><button type="button" data-k="0" class="${sel ? '' : 'on'}" aria-pressed="${!sel}">🧾 As written</button>` +
       c.v.map((x, i) => `<button type="button" data-k="${i + 1}" class="${sel === i + 1 ? 'on' : ''}" aria-pressed="${sel === i + 1}">${esc(x.i)} ${esc(x.l)}</button>`).join('') + '</div>' +
       '<div class="pd">' + (v ? `<div class="ps">${esc(v.s)}</div><div class="pn">What changes for this patient:</div><ul>` +

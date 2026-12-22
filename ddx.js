@@ -29,15 +29,35 @@
 .ddxb.quiz li>span{position:relative}
 .ddxb .dk{margin-top:7px;padding:6px 8px;border-radius:8px;background:#14231a;border:1px solid #2f6a45;color:#d8f0df}.ddxb .dk b{color:#7fe0a0}
 .ddxb .dp{margin-top:6px;padding:6px 8px;border-radius:8px;background:#151c26;border:1px solid #33506e;color:#d6e4f2}.ddxb .dp b{color:#8cc4ff}`;
+  // One home for the three case extras (other simulators, What else could it be, Change the patient): a single row of
+  // small buttons under the case name and its Step by step / Jump to treat buttons, so the story starts near the top.
+  // A folded box is a chip in that row; an opened one takes the full width under it. Used by crosslink.js and patientvar.js too.
+  const CXCSS = `.cxwrap{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;align-items:flex-start}.cxwrap:empty{display:none}
+.cxwrap>.xsim{order:1}.cxwrap>.ddxb{order:2}.cxwrap>.pvb{order:3}.cxwrap>*{margin:0!important;flex:1 1 100%;min-width:0}
+.cxwrap>.ddxb.fold,.cxwrap>.pvb:not(.tdo),.cxwrap>.xsim:not(.tdo){flex:0 1 auto;border-radius:16px}
+.cxwrap>.ddxb.fold .dh{padding:5px 10px;gap:4px}.cxwrap>.ddxb.fold .dh small,.cxwrap>.ddxb.fold .dqz,.cxwrap>.ddxb.fold .fx{display:none}
+.cxwrap>.pvb:not(.tdo)>.ph{padding:5px 10px!important}.cxwrap>.pvb:not(.tdo)>.ph small{display:none}
+.cxwrap>.xsim:not(.tdo){padding:5px 10px!important}.cxwrap>.xsim:not(.tdo) .xh b small,.cxwrap>.xsim:not(.tdo) .xh button{display:none}.cxwrap>.xsim:not(.tdo) .xh b{margin:0}
+.cxwrap>.pvb:not(.tdo)>*:not(.ph),.cxwrap>.xsim:not(.tdo)>*:not(.xh){display:none!important}.cxwrap>.pvb>.ph,.cxwrap>.xsim>.xh{cursor:pointer}
+.cxwrap>.ddxb.fold .lg,.cxwrap>.pvb:not(.tdo) .lg,.cxwrap>.xsim:not(.tdo) .lg{display:none}.cxwrap>.ddxb.fold .sh,.cxwrap>.pvb:not(.tdo) .sh,.cxwrap>.xsim:not(.tdo) .sh{display:inline!important}
+.cxwrap>.ddxb.fold .dh b::after{content:' ▸';color:#c9b98a}`;
+  window.__cxHome = window.__cxHome || function (panel) {
+    if (!document.getElementById('cxcss')) { const st = document.createElement('style'); st.id = 'cxcss'; st.textContent = CXCSS; document.head.appendChild(st); }
+    let w = panel.querySelector('.cxwrap'); if (!w) { w = document.createElement('div'); w.className = 'cxwrap'; }
+    const skip = '.cxwrap,.xsim,.ddxb,.pvb,.sdock,.studyrow,details,[hidden]';
+    const h = [...panel.querySelectorAll('#clin>.sum,h2:not(.bcv-h),.ctitle')].find(x => !x.closest(skip) && x.getClientRects().length);
+    if (!h) { if (w.parentElement !== panel || panel.firstElementChild !== w) panel.prepend(w); return w; }
+    let a = h, n; const BTN = '.cwbtn,.jumptx,#jumptx,#stepgo,#tlgo,.tlstart,.opfold,.sub,.tags,.meta,button,.btn';
+    while ((n = a.nextElementSibling) && n !== w && n.matches(BTN) && !n.matches('.xsim,.ddxb,.pvb,.sdock,.studyrow')) a = n;
+    if (a.nextElementSibling !== w) a.after(w);
+    return w;
+  };
   let box = null, panel = null, mo = null;
   function place() {
     if (!box) return;
     panel = document.querySelector(PANEL[HERE] || '#p-cases'); if (!panel) return;
-    const xs = panel.querySelector(':scope > .xsim'), dock = panel.querySelector(':scope > .sdock'), after = xs || dock;
-    if (box.parentElement !== panel || (after ? box.previousElementSibling !== after : panel.firstElementChild !== box)) {
-      if (after) after.after(box); else panel.prepend(box);
-    }
-    if (!mo) { mo = new MutationObserver(() => { clearTimeout(place._t); place._t = setTimeout(place, 80); }); mo.observe(panel, {childList: true}); }
+    const home = window.__cxHome(panel); if (box.parentElement !== home) home.appendChild(box);
+    if (!mo) { mo = new MutationObserver(() => { clearTimeout(place._t); place._t = setTimeout(place, 80); }); mo.observe(panel, {childList: true, subtree: true}); }
   }
   function render(id) {
     const D = window.DDX_DATA, key = D && id != null && D.C[String(id)], e = key && D.E[key];
@@ -46,7 +66,7 @@
     if (!box) { box = document.createElement('div'); box.className = 'ddxb'; box.setAttribute('aria-label', 'What else could it be?'); }
     const quiz = LS('ddx:quiz') === '1', fold = LS('ddx:fold') !== '0';   // starts folded: read the case first, then open it
     box.classList.toggle('quiz', quiz); box.classList.toggle('fold', fold);
-    box.innerHTML = `<div class="dh" role="button" tabindex="0" aria-expanded="${!fold}"><b>🤔 What else could it be? <small>(${e.dx.length} to rule out)</small></b>` +
+    box.innerHTML = `<div class="dh" role="button" tabindex="0" aria-expanded="${!fold}"><b>🤔 <span class="lg">What else could it be?</span><span class="sh" hidden>What else?</span> <small>(${e.dx.length} to rule out)</small></b>` +
       `<button type="button" class="dqz" title="Hide the clues and test yourself">${quiz ? '👁 Show all' : '🙈 Quiz me'}</button><button type="button" class="fx" aria-label="${fold ? 'Open' : 'Fold'}">${fold ? '▸' : '▾'}</button></div>` +
       `<div class="db"><div class="dq">Working diagnosis: <b>${esc(e.t)}</b>. Before you settle on it, rule these out:</div><ol>` +
       e.dx.map(([n, c, x]) => `<li><b>${esc(n)}${x ? '<i>can\'t miss</i>' : ''}</b><span>${esc(c)}</span></li>`).join('') + '</ol>' +
