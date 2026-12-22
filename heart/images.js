@@ -329,7 +329,7 @@ export const IMG = {
 },
 "septic": {
 "src": "img/septic.jpg",
-"cap": "Echocardiogram in septic shock: dilated right ventricle (outlined) and a poorly contracting left ventricle",
+"cap": "Another patient, later in septic shock (septic cardiomyopathy): dilated right ventricle (outlined) and a poorly contracting left ventricle. Early on, as in this case, the heart is small and beats hard",
 "credit": "Vieillard-Baron A et al., Annals of intensive care 2011, CC BY",
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3159902"
 },

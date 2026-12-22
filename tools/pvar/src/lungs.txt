@@ -61,7 +61,7 @@
 
 ### 👵 | 86 years old
 > Same massive PE in an 86-year-old.
-- tx | Thrombolysis is still indicated for high-risk PE, but bleeding risk is higher; some teams use reduced-dose alteplase or catheter-directed therapy.
+- tx | Thrombolysis is still an option for PE with shock, but the bleeding risk is higher, so decide with the PE response team; some teams use reduced-dose alteplase or catheter-directed therapy.
 - watch | Check for falls, recent bleeding and kidney function; heparin infusion is easier to switch off than LMWH.
 * Older patients have more to gain and more to lose; decisions are individual.
 

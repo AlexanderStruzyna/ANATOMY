@@ -1,7 +1,7 @@
 // Active medicines: boluses given (induction, paralytic, push-dose pressors) and running infusions (sedation, analgesia,
 // pressors, paralytic). Each drug adds to sedation depth, blood pressure and heart rate; the panel also breaks the
 // blood pressure down into its causes so a drop after intubation can be explained.
-import {Sx, GT, onVent} from './phys.js?v=360';
+import {Sx, GT, onVent} from './phys.js?v=380';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -24,7 +24,7 @@ export const DRIPS = {
   midazolam:{on:600, off:5400, resp:1, n:'Midazolam', u:'mg/h', min:1, max:10, st:1, start:2, grp:'Sedation', sed:x => x / 4, map:(x, r) => -0.8 * x * (1 + 0.3 * r), t:'Benzodiazepine. Less BP drop than propofol but accumulates (kidney, liver failure) and raises delirium risk: guidelines prefer propofol or dexmedetomidine.'},
   ketamine:{on:60, off:900, resp:0.2, anK:x => Math.min(1, x / 1), n:'Ketamine', u:'mg/kg/h', min:0.1, max:2, st:0.1, start:0.5, grp:'Sedation', sed:x => x / 1.2, map:(x, r) => (2.5 - 2 * r) * x, hr:x => 6 * x, t:'Dissociative sedative and analgesic. Releases catecholamines, so it usually holds the BP (useful in shock and asthma: bronchodilates). In catecholamine-depleted shock it can still lower BP.'},
   dexmed:{on:1200, off:2400, resp:0.05, n:'Dexmedetomidine', u:'mcg/kg/h', min:0.2, max:1.5, st:0.1, start:0.4, grp:'Sedation', sed:x => x / 2.2, map:x => -6 * x, hr:x => -14 * x, t:'Alpha-2 agonist: light, rousable sedation without stopping breathing; less delirium. Causes bradycardia and hypotension. Too light alone for paralysis or deep sedation.'},
-  norepi:{on:90, off:150, n:'Norepinephrine', u:'mcg/kg/min', min:0.02, max:1, st:0.02, start:0.05, grp:'Pressor', map:x => 45 * (1 - Math.exp(-x / 0.18)), hr:x => 8 * x, t:'First-line pressor (alpha more than beta). Usual range 0.02–0.5 mcg/kg/min; can start through a good peripheral IV short-term. Target MAP ≥ 65.'},
+  norepi:{on:90, off:150, n:'Norepinephrine', u:'mcg/kg/min', min:0.02, max:1, st:0.02, start:0.05, grp:'Pressor', map:x => 45 * (1 - Math.exp(-x / 0.18)), hr:x => 8 * x, t:'First-line pressor (alpha more than beta). Usual range 0.02–0.5 mcg/kg/min; can start through a good peripheral IV short-term. Target MAP 65; 60 to 65 is the suggested first target in septic shock from age 65.'},
   vaso:{on:600, off:900, n:'Vasopressin', u:'units/min', min:0.03, max:0.04, st:0.01, start:0.03, grp:'Pressor', map:() => 8, t:'Added at a fixed 0.03–0.04 units/min when norepinephrine passes about 0.25 mcg/kg/min (spares catecholamines). Not titrated.'},
   epi:{on:90, off:150, n:'Epinephrine', u:'mcg/kg/min', min:0.02, max:0.5, st:0.02, start:0.05, grp:'Pressor', map:x => 40 * (1 - Math.exp(-x / 0.15)), hr:x => 70 * x, t:'Alpha and strong beta: raises heart rate and contractility as well as tone. Second line in septic shock; first in anaphylaxis. Raises lactate.'},
   phenyl:{on:60, off:300, n:'Phenylephrine', u:'mcg/min', min:20, max:200, st:10, start:50, grp:'Pressor', map:x => 25 * (1 - Math.exp(-x / 90)), hr:x => -0.05 * x, t:'Pure alpha: squeezes vessels, reflex slowing of the heart. Useful when tachycardic or for short-term BP support; can lower cardiac output in a weak heart.'},

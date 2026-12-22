@@ -14,16 +14,16 @@
     L: {lac: 9.2, ph: 7.21, hco3: 12, pco2: 26, na: 132, k: 5.3, cl: 104, bun: 48, cr: 2.8, glu: 140, wbc: 19.4, neut: 17.2, band: 1.4, crp: 210, pct: 14, alb: 2.6, plt: 96, inr: 1.5, trop: 68},
     ctx: {abg: 1, sex: 'M'},
     find: ['Lactate 9.2 with a wide anion gap of 16 and a pH of 7.21', 'PaCO2 26: compensation is appropriate (expected 1.5 \u00d7 12 + 8 = 26)', 'Creatinine 2.8 with anuria', 'Procalcitonin 14 and a left shift'],
-    dx: 'Septic shock. A normal blood pressure does not exclude shock: this is compensated, and the lactate and the anuria are the shock.',
-    why: 'Blood pressure is the last thing to fall in a young or well-compensated patient. Lactate above 4 with organ dysfunction defines shock regardless of pressure, and the mortality tracks the lactate clearance over the next 6 hours, not the single value.',
+    dx: 'Sepsis with severe hypoperfusion (compensated, or cryptic, shock). A normal blood pressure does not exclude shock: the lactate and the anuria are the shock.',
+    why: 'Blood pressure is the last thing to fall in a young or well-compensated patient. A lactate this high with failing kidneys means the tissues are starved whatever the pressure says. (The formal Sepsis-3 label of septic shock also needs a vasopressor.) The mortality tracks the lactate clearance over the next 6 hours, not the single value.',
     tx: ['cultures', 'abx', 'fluids', 'noradrenaline', 'source'], bad: ['waitlab', 'bicarb'], smear: 'toxic',
-    next: [['0\u201360 min', 'Cultures then antibiotics within the hour, 30 mL/kg balanced crystalloid, source hunted on examination and imaging.'], ['2 h', 'Repeat lactate. Falling by 20% or more is the target; a rising one means the source is not controlled.'], ['6 h', 'Norepinephrine if the mean pressure stays under 65 after fluid. Reassess the kidney.'], ['24 h', 'Source control is what fixes this: drain, remove the line, operate. Antibiotics alone do not drain an abscess.']]});
+    next: [['0\u201360 min', 'Cultures then antibiotics within the hour, 30 mL/kg balanced crystalloid, source hunted on examination and imaging.'], ['2 h', 'Repeat lactate. Falling by 20% or more is the target; a rising one means the source is not controlled.'], ['Any time', 'Norepinephrine as soon as the pressure falls and fluid does not hold it. At 67 the first target is a mean pressure of 60 to 65. Reassess the kidney.'], ['24 h', 'Source control is what fixes this: drain, remove the line, operate. Antibiotics alone do not drain an abscess.']]});
 
   add('Acute care', {id: 'mixed3', n: 'Three acid-base problems in one gas', sex: 'F', age: 54,
     story: 'A 54-year-old woman (pharmacy technician) with alcohol-related liver disease has been vomiting for three days and is now drowsy and breathing deeply. She has taken furosemide for ascites.',
     L: {ph: 7.38, pco2: 30, hco3: 18, na: 136, k: 2.9, cl: 88, bun: 36, cr: 1.4, glu: 58, lac: 4.1, bhb: 3.4, alb: 2.2, mg: 1.2, phos: 1.9, ast: 180, alt: 74, ggt: 420, tbili: 3.4, inr: 1.6, uric: 7.1},
     ctx: {abg: 1, sex: 'F'},
-    find: ['pH 7.38: almost normal, which hides what is going on', 'Anion gap 30, corrected for an albumin of 22: closer to 34', 'Bicarbonate only 18, so the delta ratio is high: an alkalosis is hiding underneath', 'Chloride 88 and potassium 2.9 from vomiting and diuretics'],
+    find: ['pH 7.38: almost normal, which hides what is going on', 'Anion gap 30, corrected for an albumin of 2.2 g/dL: closer to 34', 'Bicarbonate only 18, so the delta ratio is high: an alkalosis is hiding underneath', 'Chloride 88 and potassium 2.9 from vomiting and diuretics'],
     dx: 'Three problems at once: a high anion gap acidosis (alcoholic ketoacidosis and lactate), a metabolic alkalosis from vomiting and diuretics, and a respiratory alkalosis.',
     why: 'A normal pH never means normal acid-base. The gap says an acid is present whatever the pH is doing. Delta ratio = (34 \u2212 12) / (24 \u2212 18) = 3.7, well above 2, which means a metabolic alkalosis is masking how severe the acidosis really is.',
     tx: ['thiamine', 'dextrose', 'kcl_iv', 'mgrep', 'fluids'], bad: ['bicarb', 'glucose2'], smear: 'normo',
@@ -33,11 +33,11 @@
     story: 'A 44-year-old man (court clerk) is found confused with blurred vision after drinking something from an unlabelled bottle in a garage.',
     L: {ph: 7.08, pco2: 18, hco3: 6, na: 140, k: 4.4, cl: 102, bun: 20, cr: 2.1, glu: 115, osm: 352, lac: 2.2, bhb: 0.2, ca: 7.6, ica: 3.68, uric: 5},
     man: ['osm'], ctx: {abg: 1, sex: 'M'},
-    find: ['Severe high anion gap acidosis: gap 32, pH 7.08', 'Measured osmolality 352 against a calculated 300: an osmolar gap of about 52', 'Ketones negative and lactate only mildly raised, so neither explains the gap', 'Calcium falling'],
-    dx: 'An unmeasured osmotically active alcohol has been ingested and metabolized to acid. The combination of a wide anion gap, a wide osmolar gap and no ketones is the signature.',
+    find: ['Severe high anion gap acidosis: gap 32, pH 7.08', 'Measured osmolality 352 against a calculated 294 (2 \u00d7 140 + 115/18 + 20/2.8): an osmolar gap of about 58', 'Ketones negative and lactate only mildly raised, so neither explains the gap', 'Blurred vision points to methanol; a falling calcium and a raised creatinine point to ethylene glycol. Treat for both until the level is back'],
+    dx: 'Toxic alcohol poisoning (methanol or ethylene glycol). An unmeasured osmotically active alcohol has been ingested and metabolized to acid. The combination of a wide anion gap, a wide osmolar gap and no ketones is the signature.',
     why: 'The parent alcohol raises osmolality; its acid metabolites raise the anion gap. Early on the osmolar gap is wide and the anion gap narrow; late, the reverse, because the parent compound has been converted. A normal osmolar gap late does not exclude it.',
-    tx: ['organs', 'dialysis', 'thiamine', 'fluids'], bad: ['waitlab'], smear: 'normo',
-    next: [['Now', 'This is a time-critical poisoning: involve toxicology and the renal team immediately rather than working through the differential alone.'], ['1 h', 'An antidote that blocks alcohol dehydrogenase stops further acid being made; dialysis removes both the parent and the metabolites.'], ['6 h', 'Follow the gap and the pH, not the osmolar gap, once metabolism is under way.'], ['24 h', 'Vision and renal function are the two things that may not recover.']]});
+    tx: ['tox', 'fomepizole', 'dialysis_tox', 'folinic', 'thiamine'], bad: ['waitlab'], smear: 'normo',
+    next: [['Now', 'This is a time-critical poisoning: involve toxicology and the renal team immediately rather than working through the differential alone.'], ['Within 1 h', 'Fomepizole 15 mg/kg IV blocks alcohol dehydrogenase and stops more acid being made: do not wait for the level. Bicarbonate for this pH while dialysis is set up. Folinic acid for methanol, thiamine and pyridoxine for ethylene glycol.'], ['Next', 'Urgent hemodialysis: he has severe acidosis, visual symptoms and kidney injury. It removes both the alcohol and its acids.'], ['6 h', 'Follow the gap and the pH, not the osmolar gap, once metabolism is under way.'], ['24 h', 'Vision and renal function are the two things that may not recover.']]});
 
   add('Acute care', {id: 'cardiac_arrest', n: 'The gas five minutes after return of circulation', sex: 'M', age: 59,
     story: 'A 59-year-old man (police dispatcher) collapsed at home. Twenty minutes of CPR, two shocks, now has a pulse. The first gas comes back and the team wants to give bicarbonate.',
@@ -66,7 +66,7 @@
     find: ['pH normal, but PaCO2 22 and bicarbonate 14: neither is normal', 'Anion gap 24', 'Expected PaCO2 for a bicarbonate of 14 is about 29, so the measured 22 is too low: a respiratory alkalosis sits on top'],
     dx: 'A simultaneous primary respiratory alkalosis and primary high anion gap metabolic acidosis, the classic mixed picture of salicylate toxicity.',
     why: 'Two opposing primary disorders can leave the pH normal. Always check whether the compensation fits: if the measured carbon dioxide is lower than the formula predicts, there is a second, respiratory problem driving it.',
-    tx: ['organs', 'fluids', 'kcl_iv', 'dialysis'], bad: ['sedate', 'waitlab'], smear: 'normo',
+    tx: ['tox', 'alkalinize', 'kcl_iv', 'fluids', 'dialysis_tox'], bad: ['sedate', 'waitlab'], smear: 'normo',
     next: [['Now', 'Involve toxicology. Intubating such a patient is dangerous: if their own high minute ventilation is not matched by the ventilator, the pH crashes.'], ['1 h', 'Fluid, potassium, and urinary alkalinization where indicated to trap the acid in the urine.'], ['4 h', 'Dialysis for severe acidosis, altered mental state or a high level.'], ['12 h', 'Follow the gas and the level together: a falling level with a worsening patient means it is moving into tissues.']]});
 
   add('Acute care', {id: 'ami_trop', n: 'A troponin that rose, and one that did not', sex: 'M', age: 63,
@@ -81,13 +81,13 @@
 
   add('Acute care', {id: 'pe_submassive', n: 'Breathless with a normal chest film', sex: 'F', age: 48,
     story: 'A 48-year-old woman, three weeks after a knee replacement, is suddenly breathless. Heart rate 118, blood pressure 108/64, saturations 90% on air, chest film clear.',
-    L: {dd: 4.8, ph: 7.48, pco2: 29, po2: 58, sao2: 90, hco3: 21, trop: 84, bnp: 420, wbc: 12.8, plt: 290, inr: 1.1, cr: 1.0, lac: 2.4},
+    L: {dd: 4.8, ph: 7.48, pco2: 29, po2: 58, sao2: 90, hco3: 21, trop: 84, bnp: 420, wbc: 12.8, plt: 290, inr: 1.1, cr: 1.0, lac: 1.6},
     ctx: {abg: 1, sex: 'F'},
     find: ['Respiratory alkalosis with hypoxemia and a clear film: the gap between the two is the clue', 'A-a gradient widened', 'Troponin 84 and BNP 420: the right ventricle is straining', 'D-dimer 4.8, which in a high pre-test probability patient adds nothing'],
     dx: 'Pulmonary embolism with right ventricular strain (submassive), after recent surgery.',
-    why: 'Hypoxemia with hypocapnia and a clear chest film is pulmonary embolism until proven otherwise. A raised troponin and BNP mark right heart strain and identify the group that may deteriorate, even with a normal blood pressure.',
+    why: 'Hypoxemia with hypocapnia and a clear chest film is pulmonary embolism until proven otherwise. A raised troponin and BNP mark right heart strain and identify the group that may deteriorate, even with a normal blood pressure (category C in the 2026 AHA/ACC system). Her surgery three weeks ago also raises the bleeding risk of any lytic.',
     tx: ['ctpa', 'anticoag', 'echo', 'o2'], bad: ['waitlab', 'lytic0'], smear: 'normo',
-    next: [['Now', 'Anticoagulate before the scan if the suspicion is high and there is no bleeding risk.'], ['1 h', 'CTPA confirms. Echocardiogram for right ventricular function if it is submassive.'], ['6 h', 'Monitored bed: this group deteriorates. Thrombolysis is for hemodynamic collapse, not for a raised troponin alone.'], ['Day 3', 'Switch to oral anticoagulation; three months at least, longer if the provocation was weak.']]});
+    next: [['Now', 'Anticoagulate before the scan if the suspicion is high and there is no bleeding risk.'], ['1 h', 'CTPA confirms. Echocardiogram for right ventricular function if it is submassive.'], ['6 h', 'Monitored bed: this group deteriorates. Reperfusion is for hemodynamic collapse, not for a raised troponin alone, and after a recent operation catheter treatment is safer than a full-dose lytic.'], ['Day 3', 'Switch to oral anticoagulation; three months at least, longer if the provocation was weak.']]});
 
   // =================== Kidney and electrolytes ===================
   add('Kidney and electrolytes', {id: 'aki_pre', n: 'Is this kidney injury before, in, or after the kidney?', sex: 'M', age: 78,

@@ -1,26 +1,26 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=360';
+import * as C from './core.js?v=380';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=360';
-import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=360';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=360';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=360';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=360';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=360';
+import * as Ph from './phys.js?v=380';
+import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=380';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=380';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=380';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=380';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=380';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=360';
-import {IMG} from './images.js?v=360';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=360';
-import {initVentConsole, openVentConsole} from './ventui.js?v=360';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=360';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=360';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=360';
-import {lookFor} from './focus.js?v=360';
-import {initDevBest} from './devbest.js?v=360';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=360';
-import {initAlveoli, openAlveoli} from './alv.js?v=360';
+import {MEDS} from './meds.js?v=380';
+import {IMG} from './images.js?v=380';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=380';
+import {initVentConsole, openVentConsole} from './ventui.js?v=380';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=380';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=380';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=380';
+import {lookFor} from './focus.js?v=380';
+import {initDevBest} from './devbest.js?v=380';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=380';
+import {initAlveoli, openAlveoli} from './alv.js?v=380';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -586,7 +586,7 @@ function renderAbout() {
   <h3>Sources for clinical content</h3>
   <ul class="small"><li>ARDS Definition Task Force (Berlin 2012) and the 2023 global ARDS definition; ARDSNet ARMA trial (NEJM 2000); PROSEVA (NEJM 2013); ROSE (NEJM 2019); ART (JAMA 2017); EOLIA (NEJM 2018); FACTT (NEJM 2006).</li>
   <li>GOLD 2024 report; BTS/ICS guideline on NIV in hypercapnic respiratory failure; BTS 2023 pleural disease guideline; GINA 2024.</li>
-  <li>ATLS 10th edition (needle decompression site); EAST guidelines on hemothorax; ESC 2019 PE guideline; ATS/IDSA 2019 CAP guideline; Surviving Sepsis 2021; RECOVERY (dexamethasone); ABC trial (Girard, Lancet 2008).</li></ul>
+  <li>ATLS 10th edition (needle decompression site); EAST guidelines on hemothorax; AHA/ACC 2026 and ESC 2019 PE guidelines; ATS 2025 and ATS/IDSA 2019 CAP guidelines; Surviving Sepsis 2026; RECOVERY (dexamethasone); ABC trial (Girard, Lancet 2008).</li></ul>
   <h3>How to use it</h3>
   <ul><li><b>Cases</b>: pick a scenario, read the exam and imaging, try treatments. Each one changes the lungs and the numbers.</li>
   <li><b>Ventilator</b>: escalate oxygen, intubate, change modes and settings, do holds, troubleshoot with DOPE, run a breathing trial.</li>
@@ -638,6 +638,6 @@ initTreat(APP);
 if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=360').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=380').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

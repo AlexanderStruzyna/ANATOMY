@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=360';
+import * as C from './core.js?v=380';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=360';
-import {AXES, axisByKey} from './axes.js?v=360';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=360';
-import {TX, TX_CATS} from './tx.js?v=360';
-import {QB} from './qbank.js?v=360';
-import {IMG, GIMG} from './images.js?v=360';
-import {FX, mergeFX} from './casefx.js?v=360';
-import {mountScene} from './cellanim.js?v=360';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=360';
-import {CIMG} from './cellimgs.js?v=360';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=380';
+import {AXES, axisByKey} from './axes.js?v=380';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=380';
+import {TX, TX_CATS} from './tx.js?v=380';
+import {QB} from './qbank.js?v=380';
+import {IMG, GIMG} from './images.js?v=380';
+import {FX, mergeFX} from './casefx.js?v=380';
+import {mountScene} from './cellanim.js?v=380';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=380';
+import {CIMG} from './cellimgs.js?v=380';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -861,7 +861,7 @@ function buildAbout() {
   $('#p-about').innerHTML = `<h2>About</h2>
     <p>Real 3D anatomy from <b>BodyParts3D</b> (© The Database Center for Life Science, CC BY-SA 2.1 Japan): skin, skeleton, brain, hypothalamus, pituitary, pineal, thymus, adrenals, pancreas, testes and organs. BodyParts3D has no thyroid, parathyroids or female organs, so these are modeled here from the trachea, larynx, carotids and pelvis at real proportions; the hypothalamic nuclei, thyroid vessels, recurrent laryngeal nerves, adrenal veins and pituitary stalk are drawn from standard anatomy.</p>
     <p>Clinical images are from open-access articles (NLM Open-i / PubMed Central, CC BY) with the source under each picture.</p>
-    <p>Content checked against standard physiology and endocrinology references and current guidance (ADA/JBDS DKA and HHS, Endocrine Society adrenal insufficiency, primary aldosteronism and incidentaloma, ATA thyroid storm and hyperthyroidism, Surviving Sepsis 2021, European hyponatremia guidance). Doses are typical adult teaching doses: always follow local protocols.</p>
+    <p>Content checked against standard physiology and endocrinology references and current guidance (ADA/JBDS DKA and HHS, Endocrine Society adrenal insufficiency, primary aldosteronism and incidentaloma, ATA thyroid storm and hyperthyroidism, Surviving Sepsis 2026, European hyponatremia guidance). Doses are typical adult teaching doses: always follow local protocols.</p>
     <h3>How to use</h3><ul><li>Explore: tap anything; info boxes can be dragged and resized.</li><li>Hormones: watch each hormone travel to its targets.</li><li>Cells: animated, step-by-step close-ups of what cells are doing, with drugs and diseases you can switch on; treatments in Treat open the matching cell view.</li><li>Axes: break a feedback loop and read the labs.</li><li>Cases and Treat: manage ICU and clinic patients; search the treatment list.</li><li>Review: exam-style questions with explanations.</li></ul>
     <p class="small">Teaching model only, not for clinical decisions.</p>`;
 }

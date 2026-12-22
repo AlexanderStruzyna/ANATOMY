@@ -1,7 +1,7 @@
 // Treatment catalogue for the cases and the Treat game. cat = group in the Treat panel; why = the teaching point shown in
 // hints and the debrief; dev = device it places; fixes = what it changes on the 3D model when it is a right step.
 // Cases decide which steps are right, in what order, and which ones do harm.
-import * as C from './core.js?v=360';
+import * as C from './core.js?v=380';
 const {THREE} = C;
 export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR', 'Surgery', 'Tubes and drains', 'Supportive'];
 export const TX = {
@@ -33,7 +33,7 @@ export const TX = {
   plt:{n:'Platelets', cat:'Resuscitate', why:'Give for active bleeding with platelets under 50.'},
   pcc:{n:'Reverse warfarin: 4F-PCC and vitamin K', cat:'Resuscitate', why:'For a life-threatening bleed on warfarin, 4-factor PCC works in minutes; vitamin K 10 mg IV keeps it reversed.'},
   intub:{n:'Intubate for airway protection', cat:'Resuscitate', why:'Massive hematemesis with confusion or encephalopathy (GCS 8 or less) needs a protected airway before endoscopy.'},
-  norepi:{n:'Norepinephrine', cat:'Resuscitate', why:'First-line vasopressor for septic shock once fluids are given; target MAP 65 or more.'},
+  norepi:{n:'Norepinephrine', cat:'Resuscitate', why:'First-line vasopressor for septic shock alongside fluids; target MAP 65 (60 to 65 at first from age 65).'},
   vaso:{n:'Vasopressin infusion', cat:'Resuscitate', why:'Second vasopressor in septic shock.'},
   // ---------- medicines ----------
   ppi:{n:'IV PPI (pantoprazole 80 mg)', cat:'Medicines', why:'Acid suppression stabilizes clot (pH over 6). Give IV before endoscopy in suspected ulcer bleeding, then high-dose for 72 h after endoscopic therapy of a high-risk ulcer.'},

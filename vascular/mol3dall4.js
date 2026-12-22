@@ -1,7 +1,7 @@
 // Real-structure 🧬 3D molecule scenes, batch 4 (2026-12-21): the ICU antimicrobial resistance story (KPC carbapenemase,
 // MRSA PBP2a), influenza neuraminidase, the beta-cell KATP channel behind sulfonylurea hypoglycemia, and transthyretin
 // amyloid heart disease. Template: mol3dtpl.js; structures: tools/mol3d/specs.py (batch 4).
-import {drugScene, ION} from './mol3dtpl.js?v=260';
+import {drugScene, ION} from './mol3dtpl.js?v=380';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
 const MEM = (o) => drugScene({kind: 'channel', far: o.far ?? 200, ...o});

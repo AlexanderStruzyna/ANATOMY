@@ -38,7 +38,7 @@ S.push({id: 'pe-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: a pulmona
     {t: 'The embolus lodges', d: 'The clot jams in the pulmonary artery. Lung beyond it is ventilated but not perfused (<b>dead space</b>), and the remaining lung is over-perfused: V/Q mismatch → hypoxia, tachypnea, tachycardia.'},
     {t: 'Right ventricle dilates', d: 'Pulmonary pressure rises. The RV stretches, its wall tension and oxygen demand rise, and the septum bows into the left ventricle (D-sign on echo). Troponin and BNP rise.'},
     {t: 'Obstructive shock', d: 'The squashed LV cannot fill, so cardiac output and blood pressure fall; the RV gets less coronary flow and fails further. This is <b>massive PE</b> (systolic BP < 90).'}],
-  tx: {on: 'Thrombolysis / thrombectomy', d: 'In massive PE, systemic alteplase (or catheter-directed lysis or embolectomy) breaks up the clot so the RV can empty again. Give oxygen, small fluid boluses only (an over-stretched RV fails faster), and norepinephrine to protect coronary perfusion.', at: 1},
+  tx: {on: 'Thrombolysis / thrombectomy', d: 'In massive PE, systemic alteplase breaks up the clot so the RV can empty again. After recent surgery, stroke or bleeding, a catheter or surgical embolectomy is safer. Give oxygen, small fluid boluses only (an over-stretched RV fails faster), and norepinephrine to protect coronary perfusion.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14101a', '#050407');
     const lod = G.on(1) * (1 - G.tx), dil = G.on(2) * (1 - G.tx * .8), shock = G.on(3) * (1 - G.tx);
     const beat = (G.t * (1.1 + dil * .5)) % 1, sq = beat < .35 ? Math.sin(beat / .35 * Math.PI) : 0;
@@ -71,7 +71,7 @@ S.push({id: 'sepsis-endo', sim: 'vascular', lv: 'Cell', title: 'Septic shock at 
     {t: 'Bacteria trigger alarm', d: 'Bacterial products (e.g. endotoxin) bind immune receptors. Macrophages and neutrophils release cytokines (TNF-α, IL-1, IL-6). The response, not the bug, does most of the damage.'},
     {t: 'Vessels relax: blood pressure falls', d: 'Inducible <b>nitric oxide</b> synthase floods the wall with NO, smooth muscle relaxes and stops responding to catecholamines (vasoplegia). Systemic vascular resistance falls and MAP drops.'},
     {t: 'Capillaries leak and clot', d: 'The glycocalyx sheds and junctions open, so plasma leaks into tissues (edema, low circulating volume). Microclots form (DIC). Cells get less oxygen and make <b>lactate</b>.'}],
-  tx: {on: 'Antibiotics, fluids, norepinephrine', d: 'Early antibiotics and source control remove the trigger. A crystalloid bolus (about 30 mL/kg for hypotension or lactate ≥ 4) refills the leaky circulation. Norepinephrine acts on α₁ receptors to tighten the smooth muscle and raise MAP to ≥ 65; vasopressin is added when the dose climbs, and hydrocortisone for refractory shock.', at: 2},
+  tx: {on: 'Antibiotics, fluids, norepinephrine', d: 'Early antibiotics and source control remove the trigger. A crystalloid bolus (at least 30 mL/kg over 3 hours when perfusion is poor) refills the leaky circulation. Norepinephrine acts on α₁ receptors to tighten the smooth muscle and raise MAP to 65 (60 to 65 at first from age 65); vasopressin is added when the dose climbs, and hydrocortisone while a vasopressor is needed.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#180e14', '#060305');
     const alarm = G.on(1), dil = G.on(2) * (1 - G.tx * .8), leak = G.on(3) * (1 - G.tx * .5);
     const y = 280, r = 110 + dil * 50;

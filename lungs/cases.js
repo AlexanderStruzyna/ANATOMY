@@ -1,8 +1,8 @@
-import {MORE} from './cases2.js?v=360';
-import {MORE3} from './cases3.js?v=360';
-import {MORE4} from './cases4.js?v=360';
-import {MORE5} from './cases5.js?v=360';
-import {MORE6} from './cases6.js?v=360';
+import {MORE} from './cases2.js?v=380';
+import {MORE3} from './cases3.js?v=380';
+import {MORE4} from './cases4.js?v=380';
+import {MORE5} from './cases5.js?v=380';
+import {MORE6} from './cases6.js?v=380';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
@@ -20,13 +20,13 @@ export const CASES = [
   key:[], pearls:['Peak pressure = resistance + compliance + PEEP. Plateau (inspiratory hold, flow zero) = compliance + PEEP only.', 'Peak − plateau > 10 means a resistance problem (bronchospasm, secretions, kinked or bitten tube). Both high means a compliance problem (ARDS, pneumothorax, mainstem tube, abdominal pressure).', 'Static compliance = VT ÷ (Pplat − PEEP). Normal in a ventilated adult is about 50–80 mL/cmH2O.', 'Driving pressure (Pplat − PEEP) under 15 is linked with better survival in ARDS.']},
 // ------------------------------------------------------------------ infection
 {id:'cap-rll', view:'right', grp:'Infection', t:'Right lower lobe pneumonia (sepsis)', sum:'68-year-old man (retired teacher), 3 days of fever, productive cough, right-sided pleuritic pain. Confused today.',
-  exam:['T 39.1 °C, RR 28, HR 112, BP 98/58, SpO2 88% on room air', 'Bronchial breathing and crackles right base, dull to percussion', 'CURB-65 = 4 (confusion, RR ≥ 30 borderline, BP, age)'],
+  exam:['T 39.1 °C, RR 28, HR 112, BP 98/58, SpO2 88% on room air', 'Bronchial breathing and crackles right base, dull to percussion', 'CURB-65 = 4: confusion, raised urea (BUN), diastolic BP 60 or less, age 65 or more. RR 28 does not score (it needs 30).'],
   cxr:'Dense right lower zone consolidation with air bronchograms; the right hemidiaphragm is blurred (silhouette sign) but the right heart border is sharp (middle lobe spared).',
-  labs:'WBC 19, CRP 280, lactate 3.1, urea raised. Blood and sputum cultures sent.',
+  labs:'WBC 19, CRP 280, lactate 3.1, BUN 34 mg/dL (raised). Blood and sputum cultures sent.',
   pat:{shunt:0.24, C:0.055, drive:1.5, temp:39.1, HR0:100, MAP0:74, preload:0.6, lact:3.1, HCO3:21, pain:0.4, vq:0.1}, start:{}, vs:{cons:[0, 0, 0.95, 0, 0], posture:'semi'},
   dx:{infection:true, pna:RLL, badSide:0, sepsis:true}, img:'pneumonia',
   key:['nc', 'abx', 'fluids', 'semi'], harm:{lasix:'Septic and dry: diuretics worsen shock.', sedate:'Not intubated.'},
-  pearls:['Consolidation = alveoli full of pus: blood flows past airless lung (shunt), so extra oxygen helps less than you expect.', 'Lobes and silhouettes: RML touches the right heart border, lingula the left heart border, lower lobes the hemidiaphragms.', 'Sepsis bundle: lactate, cultures before antibiotics, antibiotics within 1 hour, 30 mL/kg crystalloid if hypotensive or lactate ≥ 4, vasopressors for MAP < 65.', 'Good lung down: lying on the healthy side improves oxygenation in one-sided pneumonia.']},
+  pearls:['Consolidation = alveoli full of pus: blood flows past airless lung (shunt), so extra oxygen helps less than you expect.', 'Lobes and silhouettes: RML touches the right heart border, lingula the left heart border, lower lobes the hemidiaphragms.', 'Sepsis (Surviving Sepsis 2026): lactate, cultures, then antibiotics within 1 hour when sepsis is likely or there is shock; at least 30 mL/kg balanced crystalloid over 3 hours for poor perfusion, reassessing as you go (capillary refill helps); norepinephrine if the pressure stays low. First MAP target 65 for most adults, 60 to 65 from age 65 (he is 68).', 'Steroids in community-acquired pneumonia (ATS 2025): suggested when it is severe, not when it is non-severe, and not for influenza. Antibiotics can stop after 3 to 4 days in non-severe cases that are clinically stable; give at least 5 days when severe.', 'Good lung down: lying on the healthy side improves oxygenation in one-sided pneumonia.']},
 {id:'aspiration', view:'back', grp:'Infection', t:'Aspiration pneumonia (supine, intoxicated)', sum:'45-year-old man (photographer) found down after alcohol, vomited while lying flat. Now hypoxic and febrile 12 hours later.',
   exam:['GCS 11, RR 30, SpO2 86% on room air', 'Coarse crackles posterior right chest', 'Vomit around the mouth'],
   cxr:'Patchy consolidation in the posterior right lung: superior segment of the right lower lobe and posterior right upper lobe.',
@@ -174,27 +174,27 @@ export const CASES = [
   key:['pain', 'hfnc', 'niv'], harm:{fluids:'Contused lung leaks: limit fluids once perfused.'},
   pearls:['Flail chest: 3 or more adjacent ribs broken in 2 or more places. The real problem is the contused lung underneath.', 'Analgesia (epidural or serratus/erector spinae blocks) is the cornerstone; it prevents pneumonia.', 'Positive pressure splints the flail segment internally. Surgical rib fixation helps selected patients.']},
 // ------------------------------------------------------------------ vascular
-{id:'pe-massive', view:'hilum', grp:'Pulmonary embolism', t:'Massive (high-risk) pulmonary embolism', sum:'48-year-old woman (nurse), 10 days after a knee replacement, collapsed in the bathroom. Gray, breathless, confused.',
+{id:'pe-massive', view:'hilum', grp:'Pulmonary embolism', t:'Massive (high-risk) pulmonary embolism', sum:'48-year-old woman (nurse) on the combined contraceptive pill, 3 days after a 14-hour flight, collapsed in the bathroom. No recent surgery, head injury, stroke or bleeding. Gray, breathless, confused.',
   exam:['RR 32, SpO2 86% on non-rebreather, BP 76/48, HR 132', 'Raised JVP, clear chest', 'Bedside echo: dilated RV, septum bowing into the LV (D-sign), McConnell sign'],
   cxr:'Often nearly normal. (Westermark sign: oligemia beyond a clot; Hampton hump: wedge infarct.)',
   labs:'EtCO2 low compared with PaCO2 (dead space). Troponin and BNP up.',
   pat:{sex:'F', ht:168, alveolarDead:0.4, shunt:0.12, CO0:2.6, MAP0:58, HR0:128, drive:1.7, preload:0.2, anxiety:0.6}, start:{dev:'nrb', devSet:{L:15}}, vs:{clots:[{at:'saddle', k:1}, {at:'RLL', k:1}], pah:0.8, les:[{lobe:RLL, dir:[-0.6, -0.5, -0.4], r:2.6, ty:4}], posture:'semi'},
   dx:{pe:true, massive:true}, img:'pe',
   key:['heparin', 'tpa', 'norepi'], harm:{intubate:'Induction plus positive pressure can cause RV collapse and arrest. Avoid unless necessary.', fluids:'Large volumes overdistend the failing RV.', lasix:'Drops RV preload in shock.'},
-  pearls:['High-risk PE = PE with sustained hypotension: give systemic thrombolysis (alteplase 100 mg over 2 h) unless contraindicated; otherwise surgical or catheter embolectomy (ESC 2019).', 'The PaCO2–EtCO2 gap widens because ventilated lung is not perfused (dead space). A rising EtCO2 after lysis means reperfusion.', 'Shock in PE is RV failure: careful fluids, norepinephrine, avoid intubation if possible.']},
+  pearls:['Sustained hypotension with shock = high-risk PE, category E1 in the 2026 AHA/ACC guideline. Call the PE response team (PERT). Systemic thrombolysis (alteplase 100 mg over 2 h) is reasonable when the bleeding risk is acceptable; catheter-directed lysis, mechanical thrombectomy and surgical embolectomy are the other options.', 'Before any lytic, ask about bleeding: surgery or major trauma in the last 3 weeks, any past brain bleed, recent ischemic stroke, brain tumor, active bleeding. She has none. If she had just had an operation, removing the clot by catheter or surgery would be the better choice.', 'The PaCO2–EtCO2 gap widens because ventilated lung is not perfused (dead space). A rising EtCO2 after lysis means reperfusion.', 'Shock in PE is RV failure: careful fluids, norepinephrine, avoid intubation if possible.']},
 {id:'pe-submassive', view:'hilum', grp:'Pulmonary embolism', t:'Intermediate-risk PE (right lung)', sum:'63-year-old man (high school teacher), pleuritic right chest pain and breathlessness after a long flight. BP is normal.',
-  exam:['RR 24, SpO2 91% on room air, BP 132/84, HR 108', 'Calf swelling on the left'],
-  cxr:'Small right effusion, otherwise normal.', pat:{alveolarDead:0.2, shunt:0.08, drive:1.4, HR0:104, pain:0.4}, start:{}, vs:{clots:[{at:'R', k:1}], pah:0.4, flu:[150, 0], fluT:[1, 0], les:[{lobe:RLL, dir:[-0.5, -0.6, 0.2], r:2.2, ty:4}], posture:'semi'},
+  exam:['RR 24, SpO2 88% on room air, BP 132/84, HR 112', 'Calf swelling on the left', 'sPESI 2 (HR 110 or more, SpO2 under 90%)'],
+  cxr:'Small right effusion, otherwise normal.', labs:'Troponin T 42 ng/L (raised), lactate 1.4 mmol/L. CT: clot in the right pulmonary artery, RV/LV ratio 1.2.', pat:{alveolarDead:0.2, shunt:0.2, drive:1.4, HR0:106, pain:0.4}, start:{}, vs:{clots:[{at:'R', k:1}], pah:0.4, flu:[150, 0], fluT:[1, 0], les:[{lobe:RLL, dir:[-0.5, -0.6, 0.2], r:2.2, ty:4}], posture:'semi'},
   dx:{pe:true, massive:false}, img:'pe',
-  key:['nc', 'heparin'], harm:{tpa:'No shock: routine lysis is not recommended (PEITHO: more bleeding and strokes); keep it for those who deteriorate.'},
-  pearls:['Risk: hypotension (high) → RV strain plus troponin (intermediate-high) → neither (low).', 'Anticoagulate; watch closely for the first 48–72 h.']},
+  key:['nc', 'lmwh'], harm:{tpa:'No shock: routine lysis is not recommended (PEITHO: more bleeding and strokes); keep it for those who deteriorate.'},
+  pearls:['2026 AHA/ACC categories: A no symptoms, B symptoms with a low severity score, C raised score (C1 normal RV and biomarkers, C2 one abnormal, C3 both abnormal), D early failure (D1 brief hypotension, D2 poor perfusion with a normal BP), E shock or arrest. He is C3 (intermediate-high risk in the ESC system).', 'Low-molecular-weight heparin is now preferred over unfractionated heparin for most patients; keep unfractionated heparin for those likely to need a procedure or lysis soon, or with severe kidney failure. Move to a DOAC once stable.', 'Involve the PE response team from category C up, and watch closely for the first 48–72 h.']},
 {id:'pe-lowrisk', view:'hilum', grp:'Pulmonary embolism', t:'Low-risk PE (segmental clots, outpatient)', sum:'29-year-old woman (pharmacy technician) on the combined pill, 3 days of right-sided pleuritic pain and mild breathlessness. Walks in, looks well.',
   exam:['RR 18, SpO2 96% on room air, BP 124/78, HR 94', 'Chest clear, calves normal', 'Wells score 4.5 (no likelier alternative diagnosis, HR > 100 at triage, estrogen); D-dimer raised; CTPA: segmental clots both lower lobes, RV normal'],
   cxr:'Normal (most PE X-rays are). CTPA shows filling defects in segmental arteries.', labs:'sPESI 0, troponin and BNP normal.',
   pat:{sex:'F', ht:165, age:29, alveolarDead:0.1, shunt:0.04, drive:1.15, HR0:92, pain:0.3}, start:{}, vs:{clots:[{at:'sR', k:0.8}, {at:'sL', k:0.6}], pah:0.1, posture:'upright'},
   dx:{pe:true, massive:false}, img:'pe',
   key:['doac', 'pain'], harm:{tpa:'Low-risk PE: lysis only adds bleeding risk.', intubate:'Not needed: stable and oxygenating.', nrb:'SpO2 is 96%: no oxygen needed.'},
-  pearls:['Risk stratify: sPESI 0 and no RV strain → low risk: treat at home with a DOAC if the social situation allows (Hestia rules).', 'Rule out first: low pre-test probability → PERC rule; otherwise D-dimer (age-adjusted over 50: age × 10 ng/mL); then CTPA.', 'Stop estrogen; anticoagulate at least 3 months. Small segmental clots still need treatment; isolated subsegmental PE without DVT can sometimes be watched.']},
+  pearls:['Risk stratify: sPESI 0 and no RV strain → low risk (AHA/ACC category B): treat at home with a DOAC if the social situation allows (Hestia rules).', 'Rule out first: low pre-test probability → PERC rule; otherwise D-dimer (age-adjusted over 50: age × 10 ng/mL); then CTPA.', 'Stop estrogen; anticoagulate at least 3 months. Small segmental clots still need treatment; isolated subsegmental PE without DVT can sometimes be watched.']},
 {id:'pe-infarct', view:'right', grp:'Pulmonary embolism', t:'PE with pulmonary infarction (wedge, hemoptysis)', sum:'55-year-old man (real estate agent) with cancer on chemotherapy: sharp right lower chest pain on breathing, coughing up streaks of blood.',
   exam:['RR 22, SpO2 93% on room air, BP 138/82, HR 104, T 37.9 °C', 'Pleural rub right base', 'Small right effusion'],
   cxr:'Peripheral wedge-shaped opacity at the right base touching the pleura (Hampton hump) and a small effusion.', labs:'D-dimer high; troponin normal.',
@@ -208,14 +208,14 @@ export const CASES = [
   pat:{sex:'F', ht:160, age:70, alveolarDead:0.55, shunt:0.15, CO0:2.0, MAP0:45, HR0:135, preload:0.2}, start:{dev:'bvm'}, vs:{clots:[{at:'saddle', k:1}, {at:'R', k:1}, {at:'L', k:0.8}], pah:1, posture:'supine'},
   dx:{pe:true, massive:true}, img:'pe', onStart:'arrest',
   key:['cpr', 'tpa', 'rosc', 'norepi'], harm:{needleR:'No pneumothorax.', fluids:'The RV is already overdistended.'},
-  pearls:['In arrest with suspected PE, give thrombolysis (alteplase 50 mg bolus) and continue CPR for 60–90 minutes (ERC/AHA).', 'Clues: recent surgery or immobility, sudden collapse, PEA, dilated RV on echo, very low EtCO2.', 'Mechanical CPR devices and ECPR (ECMO) are options in centers that have them.']},
+  pearls:['In arrest with suspected PE, give thrombolysis (alteplase 50 mg bolus) and continue CPR for 60–90 minutes (ERC/AHA).', 'Hip surgery a week ago would normally rule out a lytic. In cardiac arrest from PE the certain risk of death outweighs it: expect wound bleeding, have blood ready, and use ECMO with clot removal instead if it is available at once.', 'Clues: recent surgery or immobility, sudden collapse, PEA, dilated RV on echo, very low EtCO2.', 'Mechanical CPR devices and ECPR (ECMO) are options in centers that have them.']},
 {id:'pe-nolysis', view:'hilum', grp:'Pulmonary embolism', t:'Massive PE when lysis is contraindicated', sum:'62-year-old man (graphic designer) 3 days after surgery for a brain tumor: sudden breathlessness, BP 78/50.',
   exam:['RR 30, SpO2 87% on non-rebreather, BP 78/50, HR 128', 'Raised JVP', 'Echo: dilated RV, McConnell sign'],
   cxr:'Clear lungs.', labs:'Troponin up, lactate 4.',
   pat:{age:62, alveolarDead:0.38, shunt:0.12, CO0:2.8, MAP0:60, HR0:126, drive:1.6, preload:0.25, lact:4}, start:{dev:'nrb', devSet:{L:15}}, vs:{clots:[{at:'R', k:1}, {at:'L', k:1}, {at:'RLL', k:1}], pah:0.85, posture:'semi'},
   dx:{pe:true, massive:true, noLysis:'brain surgery 3 days ago'}, img:'pe',
   key:['norepi', 'cdt'], harm:{tpa:'Recent neurosurgery: systemic lysis risks a fatal intracranial bleed.', intubate:'Positive pressure can collapse the failing RV.', fluids:'More volume overdistends the RV.'},
-  pearls:['Absolute contraindications to lysis include prior intracranial bleed, recent brain or spine surgery or trauma, active bleeding, and ischemic stroke within 3 months.', 'Then: catheter-directed thrombectomy, surgical embolectomy, or VA-ECMO as a bridge. Many hospitals call a PE response team (PERT).']},
+  pearls:['Main contraindications to lysis: any past brain bleed, a brain tumor, major surgery, major trauma or head injury in the last 3 weeks, active bleeding, a bleeding disorder, and a recent ischemic stroke (within 3 to 6 months, depending on the guideline).', 'Then: catheter-directed thrombectomy, surgical embolectomy, or VA-ECMO as a bridge. Many hospitals call a PE response team (PERT).']},
 {id:'pe-vent', view:'hilum', grp:'Pulmonary embolism', t:'PE in a ventilated patient (EtCO2 falls)', sum:'ICU day 6, ventilated for pneumonia. Suddenly SpO2 drops, BP falls and EtCO2 drops from 38 to 22, but peak and plateau pressures are unchanged.',
   exam:['SpO2 85% on FiO2 50%, BP 84/52, HR 124', 'Equal air entry, no wheeze', 'Ppeak and Pplat unchanged; EtCO2 22 while PaCO2 rises'],
   cxr:'Unchanged pneumonia, no pneumothorax, tube in position.', labs:'PaCO2–EtCO2 gap 25 mmHg (dead space).',
@@ -452,7 +452,7 @@ export const CASES = [
   labs:'WBC 2.1 (leukopenia is a bad sign), influenza A PCR positive, MRSA nasal swab positive. Sputum: Gram-positive cocci in clusters.',
   pat:{sex:'F', ht:163, shunt:0.38, C:0.04, drive:1.9, temp:39.4, HR0:130, MAP0:60, preload:0.5, lact:5, HCO3:18, vq:0.12, ards:true, recruit:0.4}, start:{dev:'nrb', devSet:{L:15}},
   vs:{cons:[0.6, 0, 0.7, 0.5, 0.6], ards:0.4, les:[{lobe:RUL, dir:[-0.3, 1, 0.2], r:1.6, ty:6}, {lobe:LLL, dir:[0.4, -0.4, -0.6], r:1.4, ty:6}], posture:'semi'},
-  dx:{infection:true, sepsis:true, ards:true, ventStart:{VT:420, RR:24, PEEP:10, FiO2:100}}, img:'pneumonia',
+  dx:{flu:true, infection:true, sepsis:true, ards:true, ventStart:{VT:420, RR:24, PEEP:10, FiO2:100}}, img:'pneumonia',
   key:['intubate', 'vt6', 'peep', 'abx', 'norepi'], harm:{niv:'NIV in fast-progressing shock and ARDS delays intubation and raises mortality.', lasix:'In shock: worsens perfusion.'},
   pearls:['Post-influenza Staphylococcus aureus pneumonia (Panton-Valentine leukocidin strains) can kill healthy young adults in hours: cavities, hemoptysis, leukopenia.', 'Add vancomycin or linezolid to the CAP regimen (linezolid also suppresses toxin), plus oseltamivir.', 'Lung-protective ventilation, early prone positioning; ECMO referral if refractory.']},
 {id:'acs-sickle', view:'back', grp:'Infection', t:'Acute chest syndrome in sickle cell disease', sum:'22-year-old woman (college student) with sickle cell anemia admitted with a pain crisis. On day 2 she has chest pain, fever and falling oxygen saturations.',

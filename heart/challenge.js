@@ -2,8 +2,8 @@
 // Easy: one correct first-line treatment fixes it. Medium: several correct steps. Extreme: many drips,
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
-import {MEDS, MED_GROUPS} from './meds.js?v=360';
-import {PEARL} from './pearls.js?v=360';
+import {MEDS, MED_GROUPS} from './meds.js?v=380';
+import {PEARL} from './pearls.js?v=380';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [
@@ -30,7 +30,8 @@ export const PROC = [
   ['txa', 'Tranexamic acid 1 g IV', 'Stops clot breakdown. In trauma, give within 3 hours of injury.'],
   ['protamine', 'Protamine', 'Reverses heparin, for example after bypass. Give slowly: it can cause hypotension and pulmonary hypertension.'],
   ['abx', 'Blood cultures, then broad-spectrum antibiotics', 'Within 1 hour of recognizing septic shock. Every hour of delay raises mortality.'],
-  ['steroid', 'Hydrocortisone 200 mg a day', 'For septic shock still needing norepinephrine of 0.25 mcg/kg/min or more. Speeds shock reversal.'],
+  ['source', 'Source control (drain, decompress, remove the line)', 'Find the infected focus and remove it: a stent or nephrostomy for a blocked kidney, drainage of an abscess, taking out an infected line. As soon as is practical, alongside antibiotics and resuscitation.'],
+  ['steroid', 'Hydrocortisone 200 mg a day', 'For septic shock that needs a vasopressor. The 2026 Surviving Sepsis guideline no longer waits for a set norepinephrine dose. Speeds shock reversal.'],
   ['insdex', 'Insulin 10 units IV with dextrose', 'Drives potassium into cells within 15 to 30 minutes. Check glucose hourly.'],
   ['neb', 'Albuterol nebulizer 10 to 20 mg', 'Shifts potassium into cells; adds to insulin.'],
   ['dialysis', 'Remove potassium (dialysis or binders)', 'Calcium and insulin only buy time. Hemodialysis or a binder actually removes potassium from the body.'],
@@ -58,10 +59,10 @@ const DILATE = ['ntg', 'ntp', 'nicard', 'hydral'];
 const harmAll = (ids, h) => Object.fromEntries(ids.map(i => [i, h]));
 
 export const CH = {
-  septic:{goal:'MAP 65 or more, lactate clearing, source treated.',
+  septic:{goal:'MAP 60 to 65 at first (he is over 65), lactate clearing, blocked kidney drained.',
     easy:[s(['norepi', 'fluid'], 'Restoring perfusion: fluids fill the dilated circulation and norepinephrine tightens the vessels.')],
-    medium:[s(['abx'], 'Antibiotics within the hour treat the cause; cultures first if it causes no delay.'), s(['fluid'], '30 mL/kg crystalloid in the first 3 hours for hypotension or lactate of 4 or more.'), s(['norepi'], 'Norepinephrine is the first-line pressor for MAP under 65 despite fluids.')],
-    extreme:[s(['abx'], 'Cultures, then antibiotics within 1 hour.'), s(['fluid'], '30 mL/kg balanced crystalloid, reassessing after each bolus.'), s(['norepi'], 'Start norepinephrine; it can run peripherally at first.'), s(['vaso'], 'Add vasopressin 0.03 units/min when norepinephrine climbs (about 0.25 to 0.5 mcg/kg/min).', 2), s(['steroid'], 'Hydrocortisone for ongoing pressor need.', 2), s(['dobut', 'epi'], 'Septic cardiomyopathy: low ScvO₂ and cardiac index despite pressure. Add dobutamine or epinephrine for output.', 3)],
+    medium:[s(['abx'], 'Antibiotics within the hour treat the cause; cultures first if it causes no delay.'), s(['fluid'], 'At least 30 mL/kg crystalloid in the first 3 hours for septic shock, reassessing as you go.'), s(['norepi'], 'Norepinephrine is the first-line pressor. At age 65 and over, aim for a MAP of 60 to 65 at first; 65 in younger adults.'), s(['source'], 'The CT shows a stone blocking the left kidney. Pus under pressure keeps the sepsis going: a ureteral stent or nephrostomy is urgent.')],
+    extreme:[s(['abx'], 'Cultures, then antibiotics within 1 hour.'), s(['fluid'], '30 mL/kg balanced crystalloid, reassessing after each bolus.'), s(['norepi'], 'Start norepinephrine; it can run peripherally at first.'), s(['vaso'], 'Add vasopressin 0.03 units/min when norepinephrine climbs (about 0.25 to 0.5 mcg/kg/min).', 2), s(['steroid'], 'Hydrocortisone 200 mg a day once a vasopressor is needed.', 2), s(['dobut', 'epi'], 'Septic cardiomyopathy: low ScvO₂ and cardiac index despite pressure. Add dobutamine or epinephrine for output.', 3), s(['source'], 'Decompress the blocked left kidney (stent or nephrostomy) as soon as he can be moved. Without it the drugs only buy time.')],
     harm:Object.assign(harmAll(NEGINO, {msg:'Slowing the heart and squeezing less in distributive shock drops the pressure further.', dmg:1}), harmAll(DILATE, {msg:'A vasodilator in septic shock makes the low SVR even lower.', dmg:1}), {furo:{msg:'This patient is dry and vasodilated: diuresis worsens the hypotension.', dmg:1}}),
     tx:0},
   hypovol:{goal:'Bleeding controlled and volume restored.',
@@ -96,8 +97,8 @@ export const CH = {
     harm:Object.assign({intubate:{msg:'Induction and positive pressure in tamponade stop venous return.', arrest:'pea', rescue:[s(['cpr'], 'CPR.'), s(['pcent'], 'Only draining the pericardium restores output.')]}}, harmAll(['furo', 'ntg', 'ntp', 'morphine'], {msg:'Reducing preload in tamponade drops the pressure.', dmg:1.3}), harmAll(NEGINO, {msg:'Tachycardia keeps the output up in tamponade. Do not block it.', dmg:1.3})),
     tx:0},
   pe:{goal:'Clot lysed, RV unloaded, perfusion restored.',
-    easy:[s(['tpa'], 'Massive PE with shock: systemic thrombolysis.')],
-    medium:[s(['hep'], 'Heparin as soon as PE is suspected.'), s(['tpa'], 'Thrombolysis for PE with hypotension.')],
+    easy:[s(['tpa'], 'Massive PE with shock and no reason to fear bleeding (no recent surgery, stroke or bleed): systemic thrombolysis.')],
+    medium:[s(['hep'], 'Heparin as soon as PE is suspected.'), s(['tpa'], 'Thrombolysis for PE with shock, once you have checked for recent surgery, stroke or bleeding.')],
     extreme:[s(['o2'], 'Oxygen for SpO₂ under 90%.'), s(['hep'], 'Heparin.'), s(['norepi'], 'Norepinephrine keeps the coronary perfusion of the strained RV.'), s(['tpa', 'ecmo'], 'Thrombolysis, or ECMO and embolectomy if lysis is contraindicated.')],
     harm:{intubate:{msg:'Intubating a failing RV in massive PE can cause arrest.', arrest:'pea', rescue:[s(['cpr'], 'CPR.'), s(['tpa'], 'Thrombolysis during the arrest.')]}, fluid:{msg:'Large volumes over-distend the RV and squash the LV. Small boluses only.', dmg:0.6}, furo:{msg:'The RV needs its preload.', dmg:1}, ntg:{msg:'Vasodilators drop preload and pressure.', dmg:1}},
     tx:0},

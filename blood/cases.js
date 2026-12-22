@@ -166,7 +166,7 @@
     dx: 'Acute pulmonary embolism with right heart strain (submassive).',
     why: 'A raised troponin and BNP in PE mark right ventricular strain and a worse outcome, even with a normal blood pressure. The low CO2 comes from hyperventilation; the wide A-a gradient from dead space.',
     tx: ['anticoag', 'ctpa', 'echo'], bad: ['lytic0'], smear: 'normo',
-    next: [['Hour 0', 'Start anticoagulation while confirming the diagnosis if the suspicion is high.'], ['Hour 2', 'CTPA; echo for right ventricular strain.'], ['Hour 6', 'Normotensive with strain: monitor closely; thrombolysis if they deteriorate (hypotension).'], ['Month 3', 'Look for provoking factors; three months at least, longer if unprovoked.']]});
+    next: [['Hour 0', 'Start anticoagulation while confirming the diagnosis if the suspicion is high.'], ['Hour 2', 'CTPA; echo for right ventricular strain.'], ['Hour 6', 'Normotensive with strain: monitor closely with the PE response team; reperfusion if they deteriorate (hypotension).'], ['Month 3', 'Look for provoking factors; three months at least, longer if unprovoked.']]});
   add('Clotting', {id: 'aps', n: 'A long aPTT that will not correct', sex: 'F', age: 33,
     story: 'A 33-year-old woman (preschool teacher) with two miscarriages and a previous DVT has a long aPTT found before surgery. No bleeding ever.',
     L: {aptt: 52, inr: 1.1, pt: 13.2, plt: 112, fib: 350, hgb: 12.4, dd: 0.8, mcv: 89, mch: 30, rbc: 4.2},
@@ -388,9 +388,9 @@
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Bands 12% with lymphopenia: the sepsis pattern', 'Lactate 5.2 with a high anion gap acidosis', 'Procalcitonin 24, CRP 260', 'Falling platelets, rising bilirubin and creatinine: organ dysfunction'],
     dx: 'Septic shock.',
-    why: 'A left shift (bands) with lymphopenia, a falling platelet count and a rising lactate are the earliest lab markers of sepsis. Lactate over 2 with pressors defines septic shock.',
+    why: 'A left shift (bands) with lymphopenia, a falling platelet count and a rising lactate are the earliest lab markers of sepsis. Septic shock means a vasopressor is needed to hold the pressure and lactate is over 2, after adequate fluid.',
     tx: ['cultures', 'abx', 'fluids', 'noradrenaline', 'source'], bad: ['waitlab'], smear: 'toxic',
-    next: [['Hour 0', 'Cultures then antibiotics within the hour, 30 mL/kg balanced crystalloid, find the source.'], ['Hour 1', 'Norepinephrine for a mean pressure of 65 mmHg; do not chase fluid alone.'], ['Hour 3', 'Recheck lactate: clearance predicts survival.'], ['Day 1', 'De-escalate with cultures; procalcitonin trends help stop antibiotics.']]});
+    next: [['Hour 0', 'Cultures then antibiotics within the hour, 30 mL/kg balanced crystalloid, find the source.'], ['Hour 1', 'Norepinephrine now: she is still hypotensive after 30 mL/kg. At 89, aim first for a mean pressure of 60 to 65 mmHg (Surviving Sepsis 2026), 65 in younger adults. Hydrocortisone is suggested while a vasopressor is needed.'], ['Hour 3', 'Recheck lactate: clearance predicts survival.'], ['Day 1', 'De-escalate with cultures; procalcitonin trends help stop antibiotics.']]});
   add('Immune', {id: 'hlh', n: 'Ferritin 28,000 and three cell lines down', sex: 'M', age: 35,
     story: 'A 35-year-old man has had fevers for two weeks with a big liver and spleen. Counts are falling.',
     L: {hgb: 7.8, plt: 32, wbc: 1.8, neut: 40, ferr: 28000, tbili: 3.4, dbili: 2.0, ast: 260, alt: 190, ldh: 1800, fib: 90, dd: 5, inr: 1.6, tp: 6.4, alb: 2.2, na: 132, cr: 1.4, mcv: 92, mch: 30, rbc: 2.6, pct: 1.2, crp: 90},
@@ -407,7 +407,7 @@
     find: ['Eosinophils 22% (absolute about 4.0 \u00d710\u00b3/\u00b5L)', 'Liver injury and a rising creatinine (interstitial nephritis)', 'Rash with facial edema 2\u20138 weeks after a new drug'],
     dx: 'DRESS (drug reaction with eosinophilia and systemic symptoms).',
     why: 'Eosinophilia with organ involvement after a new drug, especially an anticonvulsant, allopurinol or a sulfonamide. It can relapse weeks later and can cause late thyroiditis, so follow-up matters.',
-    tx: ['stopdrug', 'steroid3', 'organs'], bad: ['rechallenge'], smear: 'eos',
+    tx: ['stopdrug', 'steroid3', 'organs_dress'], bad: ['rechallenge'], smear: 'eos',
     next: [['Day 0', 'Stop the drug (and anything that cross-reacts).'], ['Day 1', 'Systemic steroids for organ involvement; screen liver, kidneys, heart and thyroid.'], ['Week 6', 'Warn about relapse and about never taking that class again; check the thyroid at 3 months.']]});
   add('Immune', {id: 'asplenia', n: 'Overwhelming infection without a spleen', sex: 'M', age: 42,
     story: 'A 42-year-old man (piano teacher) who had a splenectomy after trauma years ago becomes shocked within hours of feeling unwell.',
