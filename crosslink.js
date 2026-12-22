@@ -113,17 +113,16 @@
   function place() {
     if (!box) return;
     panel = document.querySelector(PANEL[HERE] || '#p-cases'); if (!panel) return;
-    const dock = panel.querySelector(':scope > .sdock'), after = dock || null;
-    if (box.parentElement !== panel || (after ? box.previousElementSibling !== after : panel.firstElementChild !== box)) {
-      if (after) after.after(box); else panel.prepend(box);
-    }
-    if (!mo) { mo = new MutationObserver(() => { clearTimeout(place._t); place._t = setTimeout(place, 60); }); mo.observe(panel, {childList: true}); }
+    if (window.__cxHome) { const home = window.__cxHome(panel); if (box.parentElement !== home) home.appendChild(box); }   // one row under the case name (ddx.js)
+    else { const dock = panel.querySelector(':scope > .sdock'), after = dock || null;
+      if (box.parentElement !== panel || (after ? box.previousElementSibling !== after : panel.firstElementChild !== box)) { if (after) after.after(box); else panel.prepend(box); } }
+    if (!mo) { mo = new MutationObserver(() => { clearTimeout(place._t); place._t = setTimeout(place, 60); }); mo.observe(panel, {childList: true, subtree: true}); }
   }
   function render(r) {
     if (!document.getElementById('xsimcss')) { const st = document.createElement('style'); st.id = 'xsimcss'; st.textContent = css; document.head.appendChild(st); }
     if (!r.items.length) { if (box) box.remove(); box = null; return; }
     if (!box) { box = document.createElement('div'); box.className = 'xsim'; box.setAttribute('aria-label', 'This patient in other simulators'); }
-    box.innerHTML = `<div class="xh"><b>🔗 This patient in other simulators <small>(${esc(r.cs.slice(0, 3).join(', '))})</small></b><button type="button" aria-label="Hide these links" title="Hide">✕</button></div><div class="xl">` +
+    box.innerHTML = `<div class="xh"><b>🔗 <span class="lg">This patient in other simulators</span><span class="sh" hidden>Other simulators</span> <small>(${esc(r.cs.slice(0, 3).join(', '))})</small></b><button type="button" aria-label="Hide these links" title="Hide">✕</button></div><div class="xl">` +
       r.items.map(h => { const [ic, nm] = SIMS[h.s] || ['', h.s];
         return `<a href="${esc(url(h))}" class="${h.s === 'blood' ? 'lab' : ''}" title="Open this case in the ${esc(nm)} simulator"><span>${ic} <em>${esc(h.s === 'blood' ? 'Labs' : nm)}:</em> ${esc(h.n)}</span></a>`; }).join('') + '</div>';
     box.querySelector('.xh button').onclick = () => { box.remove(); box = null; };
