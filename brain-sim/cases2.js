@@ -301,7 +301,7 @@ const _st=start;start=function(o){
 /* ---------------- case-specific quiz questions first ---------------- */
 if(typeof qzBuild==='function'){const _qb=qzBuild;qzBuild=function(){const base=_qb();const S=SC;if(!S||!S.cq||!S.cq.length)return base;
  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const mine=S.cq.map(q=>{const p=QZ.pos++%4;const opts=sh([...q[3]]);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}});
+ const mine=S.cq.map(q=>{const opts=sh([...q[3]]);const p=qzNext(opts.length+1);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}});
  return[...mine,...base.filter(b=>!mine.some(m=>m.q===b.q))].slice(0,Math.max(6,mine.length+5))}}
 window.CASES2={ISY,ISD,HEM,ANE,VEN2,HSY};
 })();
