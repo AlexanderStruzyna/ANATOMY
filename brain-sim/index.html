@@ -194,8 +194,16 @@ html body #cdeep .note{color:#93a0ae!important}
 <script>const BRAIN_META=[[110001, 219998], [35002, 70000], [12001, 23998]];var BRAIN_U8=null;
 /* the brain mesh loads from brain.mpk (about a third of the old inline copy); the scripts below run once it is here */
 (function(){
+  /* the add-on files run one after another, in order. They used to DOWNLOAD one after another too (about 60 round trips
+     in a row on every visit). warm() asks for all of them at once as soon as the page text is read; the order they run in is unchanged. */
+  function warm(){ try{ [].forEach.call(document.querySelectorAll('script[type="text/x-brainwait"][src]'), function(o){
+      var l=document.createElement('link'); l.rel='preload'; l.as='script'; l.href=o.src; document.head.appendChild(l); }); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', warm); else warm();
   function runAll(){ var list=[].slice.call(document.querySelectorAll('script[type="text/x-brainwait"]')), i=0;
-    (function next(){ if(i>=list.length) return; var o=list[i++], s=document.createElement('script');
+    /* while the add-ons start, the 3D view is drawn a few times a second instead of every frame (never more than about a ninth
+       of the time, see frame()), so drawing does not hold each file back; on a computer without a graphics card one drawing took as long as ten files */
+    window.__boot=1; setTimeout(function(){ window.__boot=0; }, 20000);
+    (function next(){ if(i>=list.length){ window.__boot=0; return; } var o=list[i++], s=document.createElement('script');
       for(var k=0;k<o.attributes.length;k++){ var at=o.attributes[k]; if(at.name!=='type') s.setAttribute(at.name, at.value); }
       if(o.src){ s.async=false; s.onload=s.onerror=next; o.parentNode.replaceChild(s,o); }
       else { s.text=o.text; o.parentNode.replaceChild(s,o); next(); } })(); }
@@ -1368,12 +1376,15 @@ $('#askb').onclick=async()=>{const q=$('#q').value.trim();if(!q||!SAMPLE)return;
 /* ---------- loop ---------- */
 const stage=$('.stage');function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let lt=performance.now(),clT=0,beat=0;
-function frame(now){const dt=Math.max(0,Math.min(0.05,(now-lt)/1000));lt=now;
+/* phones: while the 3D view is scrolled off the screen (reading the case or the treatments below it) it is not redrawn; the numbers and the case still update */
+let OFFS=false;if(window.IntersectionObserver)new IntersectionObserver(e=>{OFFS=!e[e.length-1].isIntersecting},{rootMargin:'120px'}).observe(stage);
+function frame(now){if(window.__boot&&now-(frame.bt||0)<Math.max(180,8*(frame.bc||0))){requestAnimationFrame(frame);return}frame.bt=now;const b0=window.__boot?performance.now():0,dt=Math.max(0,Math.min(0.05,(now-lt)/1000));lt=now;
  if(anim){anim.k=Math.min(1,anim.k+dt*2.2);const k=anim.k*anim.k*(3-2*anim.k);ORB.th=anim.th0+(anim.th1-anim.th0)*k;ORB.ph=anim.ph0+(anim.ph1-anim.ph0)*k;if(anim.k>=1)anim=null}
  if(ORB.spin&&!RM)ORB.th+=dt*0.25;camUpdate();
  if(SC&&PLAY){SC.t=Math.min(SC.tmax,SC.t+SC.speed*dt);tr.value=SC.t/SC.tmax*1000;DIRTY=true;if(SC.t>=SC.tmax){PLAY=false;$('#play').textContent='▶'}}
  if(DIRTY){paint();applyMass(false);DIRTY=false;CLDIRTY=true;if(SC)$('#tlabel').textContent=fmtT(SC.t)}
  if(CLDIRTY&&now-clT>250){clinical();CLDIRTY=false;clT=now}
+ if(OFFS){requestAnimationFrame(frame);return}
  if(G.flow.visible){beat+=dt;const pulse=RM?1:1+0.7*Math.pow(Math.max(0,Math.sin(beat*2*Math.PI*1.2)),3);
   const MON=meOn();for(let k=0;k<PN;k++){const e=E[pE[k]];const ven=e.kind==='vein';const R=ven?VFL.R[e.idx]:FL.R[e.idx];let D=ven?VFL.D[e.idx]:FL.D[e.idx];
    const hide=!e.mesh.visible||R<0.06||D===0||(e.willis&&Math.abs(R-1)<0.03)||!(ven?G.vein.visible:G.art.visible);
@@ -1382,7 +1393,7 @@ function frame(now){const dt=Math.max(0,Math.min(0.05,(now-lt)/1000));lt=now;
    if(hide){pCol[o]=pCol[o+1]=pCol[o+2]=0}else if(ven){pCol[o]=0.25*R;pCol[o+1]=0.55*R;pCol[o+2]=1.0*R}else{const g=R>0.8?0.32:0.62;pCol[o]=1;pCol[o+1]=g*R;pCol[o+2]=0.25*R}}
   pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true}
  for(const m of PM.clots)if(m.visible)m.children[0].material.opacity=0.18+0.14*Math.sin(now/250);
- renderer.render(scene,camera);renderSlice();requestAnimationFrame(frame)}
+ renderer.render(scene,camera);renderSlice();if(b0)frame.bc=performance.now()-b0;requestAnimationFrame(frame)}
 legend();buildTimeline();terrKey();requestAnimationFrame(frame);
 window.__ready=true;
 window.renderNow=()=>{camUpdate();paint();applyMass(true);clinical();if(SC)document.getElementById("tlabel").textContent=fmtT(SC.t);renderer.render(scene,camera);renderSlice()};
@@ -4154,7 +4165,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="walktx.js?v=368"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=368"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=360"></script>
-<script type="text/x-brainwait" src="tidy.js?v=350"></script>
+<script type="text/x-brainwait" src="tidy.js?v=369"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=365"></script>
 <script type="text/x-brainwait" src="stage3d.js?v=368"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=305"></script>
