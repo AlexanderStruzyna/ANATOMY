@@ -8,7 +8,7 @@ import * as THREE from './three.module.min.js';
 import {OrbitControls} from './OrbitControls.js';
 import {unpackMesh} from './meshpack.js';
 import {tune} from './perf.js';
-import {tissue, depthMat, defP, G, NH} from './tissue.js?v=3';
+import {tissue, depthMat, defP, G, NH} from './tissue.js?v=4';
 import {makeTool, M as TM} from './tools3d.js?v=4';
 const V3 = THREE.Vector3, V4 = THREE.Vector4, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t;
 const v3 = a => a.isVector3 ? a.clone() : new V3(a[0], a[1], a[2]);
@@ -277,7 +277,7 @@ export class Stage {
     if (this.beat) { const c = this.P(this.beat.c), a = G.uHc.value[n]; if (n < NH) { a.set(c.x, c.y, c.z, this.beat.r); G.uHv.value[n].set(-(this.beat.a || .07) * (st.beat ?? 1) * Math.pow(Math.max(0, Math.sin((this.time || 0) * 6.8)), 2), 0, 0, 1); act.push({}); n++; } } G.uHn.value = n; for (let i = n; i < NH; i++) G.uHc.value[i].w = 0;
     for (const L of this.L) for (const m of [L.mat, L.wmat]) m.userData.u.uHw.value.fill(0); this.skin.material.userData.u.uHw.value.fill(0); this.drape.material.userData.u.uHw.value.fill(0);
     const wt = (P, k) => { const u = P.mat.userData.u.uHw.value; for (let i = 0; i < NH; i++) { const h = act[i]; u[i] = !h ? 1 : h.only ? (h.only.includes(k) ? 1 : 0) : h.not && h.not.includes(k) ? 0 : 1; } };
-    for (const [k, P] of Object.entries(this.parts)) { wt(P, k); const v = st['vis.' + k] ?? 1; for (const m of P.meshes) m.visible = v > .01; P.mat.userData.u.uTint.value.set(0, 0, 0, 0); P.mat.userData.u.uCm.value.set(0, 0); for (let i = 0; i < 3; i++) P.mat.userData.u.uPa.value[i].w = 0; if (d < 1 && !this.see) for (const m of P.meshes) m.visible = false; }
+    for (const [k, P] of Object.entries(this.parts)) { wt(P, k); const v = st['vis.' + k] ?? 1; for (const m of P.meshes) m.visible = v > .01; if (!(P.o && P.o.op)) { const gh = v < .99; if (P.mat.transparent !== gh) { P.mat.transparent = gh; P.mat.depthWrite = !gh; P.mat.needsUpdate = true; } P.mat.opacity = gh ? v : 1; } P.mat.userData.u.uTint.value.set(0, 0, 0, 0); P.mat.userData.u.uCm.value.set(0, 0); for (let i = 0; i < 3; i++) P.mat.userData.u.uPa.value[i].w = 0; if (d < 1 && !this.see) for (const m of P.meshes) m.visible = false; }
     // colour changes: tint:{key:{of,c}}
     for (const [k, s] of Object.entries(op.tint || {})) { const v = st[k] || 0; if (v > 0) for (const o of [].concat(s.of)) { const c = new THREE.Color(s.c), P = this.parts[o] || this.obj[o]; P.mat.userData.u.uTint.value.set(c.r, c.g, c.b, v * (s.m ?? .7)); } }
     // pinches

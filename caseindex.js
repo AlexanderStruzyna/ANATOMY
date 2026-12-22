@@ -1691,5 +1691,9 @@ window.CASEINDEX = {
 ["avr","Aortic valve replacement: Severe aortic stenosis with fainting on exertion"],
 ["edt","Emergency thoracotomy for a stab wound of the heart: Stab wound left of the breastbone, pulse lost 4 minutes before arrival"],
 ["cric","Emergency cricothyrotomy: Swollen tongue and throat, cannot intubate and cannot oxygenate"],
-["mening","Craniotomy for a brain tumor (meningioma): 4 cm right convexity meningioma with seizures and a weak left arm"]]
+["mening","Craniotomy for a brain tumor (meningioma): 4 cm right convexity meningioma with seizures and a weak left arm"],
+["lami","Lumbar laminectomy for spinal stenosis: Severe L4 to L5 central and lateral recess stenosis with neurogenic claudication"],
+["tlif","Lumbar fusion with screws, rods and a cage (TLIF): L4 on L5 degenerative spondylolisthesis with stenosis and movement on bending X-rays"],
+["dcl","Damage control laparotomy (part 1: stop, pack, leave open): Gunshot wound to the abdomen with shock: liver and small bowel injuries"],
+["relook","Planned return after damage control (part 2: unpack, rebuild, close): Open abdomen 36 hours after damage control surgery, now warm and clotting"]]
 };
