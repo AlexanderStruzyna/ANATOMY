@@ -1,8 +1,9 @@
-import {MORE, TX2} from './cases2.js?v=341';
-import {MORE3, TX3} from './cases3.js?v=341';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=341';
-import {MORE5, TX5} from './cases5.js?v=341';
-import {MORE6, TX6, GROUPS6} from './cases6.js?v=341';
+import {MORE, TX2} from './cases2.js?v=360';
+import {MORE3, TX3} from './cases3.js?v=360';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=360';
+import {MORE5, TX5} from './cases5.js?v=360';
+import {MORE6, TX6, GROUPS6} from './cases6.js?v=360';
+import {MORE7, TX7} from './cases7.js?v=360';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal
@@ -184,10 +185,10 @@ export const CASES = [
     les:[{type:'nerve', k:'n_uln', site:'elbow', side:'L', sev:0.7, kind:'demy'}], view:'arm', hl:['n_uln_L'],
     key:['The commonest perioperative and ICU nerve injury. The nerve lies superficial behind the medial epicondyle.', 'Froment sign: adductor pollicis weak, so FPL (median) flexes the thumb tip to grip.', 'Claw of ring and little fingers is WORSE with lesions at the wrist (ulnar paradox: FDP still pulls).', 'Prevent with padding and keeping the forearm supinated or neutral, not pronated on the elbow.'],
     tx:{steps:['pad', 'ncs'], ok:['splint', 'physio'], harm:['ctr']}, q:[{q:'Froment sign tests which muscle?', a:['Flexor pollicis longus', 'Adductor pollicis', 'Opponens pollicis', 'Abductor pollicis brevis'], c:1, why:'Weak adductor pollicis (ulnar) is replaced by FPL (median), flexing the thumb IP joint.'}]}),
-  C('guyon', 'ul', "Ulnar nerve at the wrist (Guyon's canal)", {sum:'Hand weakness with the back of the hand spared', story:'A long-distance cyclist has weak spreading of the fingers and numb palmar little finger, but the back of the hand feels normal.',
+  C('guyon', 'ul', "Ulnar nerve at the wrist (Guyon's canal)", {sum:'Hand weakness with the back of the hand spared', story:'A 34-year-old man (bicycle courier), just back from a 600 km cycling tour leaning on the handlebars, cannot spread his fingers well and the little finger is numb. The back of the hand feels normal.',
     les:[{type:'nerve', k:'n_uln', site:'wrist', side:'R', sev:0.6, kind:'demy'}], view:'hand', hl:['n_uln_R'],
-    key:['The dorsal cutaneous branch leaves 5-8 cm above the wrist, so the back of the hand is spared.', 'FCU and FDP to ring and little fingers are spared: clawing is more marked (ulnar paradox).', 'Avoid handlebar pressure, padded gloves.'],
-    tx:{steps:['pad', 'ncs'], ok:['splint'], harm:['ctr']}, q:[{q:'Why is the ulnar claw worse with a wrist lesion?', a:['More muscles paralyzed', 'FDP to the ring and little fingers is spared and pulls the fingers into flexion', 'Median nerve is also hit', 'It is not'], c:1, why:'Unopposed FDP flexes the IP joints while the intrinsics are out.'}]}),
+    key:['The ulnar nerve enters the hand through Guyon\'s canal, between the pisiform and the hook of the hamate.', 'The back of the hand feels NORMAL: the dorsal cutaneous branch leaves 5 to 8 cm above the wrist (an elbow lesion numbs the back of the hand too).', 'FCU and FDP to the ring and little fingers are spared, so clawing is often MORE marked than with an elbow lesion: the ulnar paradox.', 'Causes: cycling, crutches, ganglion, hook of hamate fracture, ulnar artery aneurysm (hypothenar hammer).', 'Take the pressure off: padded gloves, change hand position, raise the handlebars.'],
+    tx:{steps:['pad', 'ncs'], ok:['splint', 'physio'], harm:['ctr']}, q:[{q:'Which finding places an ulnar lesion at the wrist rather than the elbow?', a:['Froment sign', 'Normal sensation on the back of the hand', 'Weak finger abduction', 'Numb little finger'], c:1, why:'The dorsal cutaneous branch leaves above the wrist, so a wrist lesion spares the back of the hand.'}, {q:'Why is the ulnar claw worse with a wrist lesion?', a:['More muscles paralyzed', 'FDP to the ring and little fingers is spared and pulls the fingers into flexion', 'Median nerve is also hit', 'It is not'], c:1, why:'Unopposed FDP flexes the IP joints while the intrinsics are out.'}]}),
   C('axillary', 'ul', 'Axillary nerve injury after shoulder dislocation', {sum:'Weak abduction and numb "regimental badge" patch', story:'A 25-year-old had an anterior shoulder dislocation reduced in ED. He cannot lift the arm sideways and the outer shoulder is numb.',
     les:[{type:'nerve', k:'n_ax', site:'ax', side:'R', sev:0.8}], view:'bp', hl:['n_ax_R'],
     key:['The axillary nerve wraps around the surgical neck of the humerus.', 'Deltoid and teres minor weak; sensation lost over the lower deltoid.', 'Document axillary nerve function BEFORE and after reduction.'],
@@ -305,10 +306,6 @@ export const CASES = [
     les:[{type:'nerve', k:'n_tib', site:'ankle', side:'R', sev:0.55, kind:'demy'}], view:'leg', hl:['n_tib_R', 'n_mpl_R', 'n_lpl_R'],
     key:['The tibial nerve passes behind the medial malleolus under the flexor retinaculum with the tendons of tibialis posterior, FDL and FHL ("Tom, Dick And Nervous Harry").', 'Numbness and burning of the sole (medial and lateral plantar nerves); the heel is often spared because the calcaneal branch leaves earlier.', 'Tinel sign behind the medial malleolus. Ankle jerk and calf strength are NORMAL (the lesion is below their branches).', 'Causes: flat foot, ganglion, varicose veins, ankle fracture scar, tight footwear.'],
     tx:{steps:['ncs', 'orth'], ok:['gaba', 'physio'], harm:['bed', 'ctr']}, q:[{q:'Tarsal tunnel syndrome compresses the tibial nerve behind which bone?', a:['Lateral malleolus', 'Fibular neck', 'Navicular', 'Medial malleolus'], c:3, why:'The tarsal tunnel lies behind the medial malleolus under the flexor retinaculum.'}]}),
-  C('guyon2', 'ul', 'Ulnar nerve at the wrist (Guyon canal) in a cyclist', {sum:'Weak, wasted hand muscles; little-finger numbness but a normal back of the hand', story:'A 34-year-old after a 600 km cycling tour leaning on the handlebars cannot spread his fingers well and the little finger is numb. The back of the hand feels normal.',
-    les:[{type:'nerve', k:'n_uln', site:'wrist', side:'R', sev:0.6, kind:'demy'}], view:'arm', hl:['n_uln_R'],
-    key:['The ulnar nerve enters the hand through Guyon canal between the pisiform and the hook of the hamate.', 'Dorsal hand sensation is NORMAL: the dorsal cutaneous branch leaves 5 to 8 cm above the wrist (an elbow lesion numbs the back of the hand too).', 'Clawing of the ring and little fingers is often MORE obvious than with an elbow lesion, because FDP (supplied higher up) still pulls the fingers into flexion: the ulnar paradox.', 'Causes: cycling, crutches, ganglion, hamate hook fracture, ulnar artery aneurysm (hypothenar hammer).'],
-    tx:{steps:['pad', 'ncs'], ok:['splint', 'physio'], harm:['ctr']}, q:[{q:'Which finding places an ulnar lesion at the wrist rather than the elbow?', a:['Froment sign', 'Normal sensation on the back of the hand', 'Weak finger abduction', 'Numb little finger'], c:1, why:'The dorsal cutaneous branch leaves above the wrist, so a wrist lesion spares the back of the hand.'}]}),
   C('obturator', 'll', 'Obturator nerve injury after pelvic surgery', {sum:'Weak hip adduction and a numb patch on the inner thigh', story:'After a long robotic pelvic lymph node dissection in the lithotomy position, a 63-year-old swings the right leg outward when walking and has a numb patch on the inner thigh.',
     les:[{type:'nerve', k:'n_obt', site:'obt', side:'R', sev:0.75}], view:'lsp', hl:['n_obt_R'],
     key:['The obturator nerve (L2 to L4) runs along the pelvic side wall to the obturator foramen: injured in pelvic lymph node dissection, hip surgery, pelvic fracture and by a large pelvic mass.', 'Adductors weak (circumduction gait), numb patch on the medial thigh; knee jerk NORMAL (femoral nerve).', 'Compare: femoral nerve = weak knee extension, lost knee jerk; L3 root = both adduction and knee extension weak.'],
@@ -332,7 +329,7 @@ export const CASES = [
 ];
 CASES.push(...MORE, ...MORE3);
 Object.assign(TX, TX2, TX3);
-CASES.push(...MORE4, ...MORE5, ...MORE6);
-Object.assign(TX, TX4, TX5, TX6);
+CASES.push(...MORE4, ...MORE5, ...MORE6, ...MORE7);
+Object.assign(TX, TX4, TX5, TX6, TX7);
 GROUPS.splice(GROUPS.findIndex(g => g[0] === 'icu') + 1, 0, ...GROUPS4, ...GROUPS6);
 export const byId = Object.fromEntries(CASES.map(c => [c.id, c]));

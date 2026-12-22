@@ -22,6 +22,38 @@ export const STUDY = {
     use:['Fluids: the RV is preload dependent, give 250 to 500 mL boluses while watching for overload', 'Aspirin, P2Y12 inhibitor, heparin, urgent PCI', 'Atropine for symptomatic bradycardia; pacing for high-grade block', 'Inotrope (dobutamine) if still hypotensive after fluids'],
     avoid:['Nitroglycerin and morphine in RV infarct: venodilation removes the preload the RV depends on and BP can crash', 'Diuretics', 'Beta-blockers while bradycardic or hypotensive']},
 
+  last:{course:[
+    {when:'Seconds to 5 minutes', text:'Numb lips, metallic taste, ringing ears, restlessness, then a seizure: the brain is hit first because it needs less drug than the heart.'},
+    {when:'Minutes', text:'Conduction slows: long PR, wide QRS, bradycardia, then VT, VF or asystole. Low oxygen and acidosis from the seizure make it worse.'},
+    {when:'After lipid', text:'The QRS narrows and the pressure returns, often within minutes. Relapse is possible as the drug moves back out of muscle: keep the patient monitored.'}],
+    use:['Lipid emulsion 20%', 'Benzodiazepine for the seizure', 'Epinephrine in small doses (1 mcg/kg or less)', 'Amiodarone if an antiarrhythmic is needed'], avoid:['Lidocaine and procainamide: the same channel block', 'Vasopressin, calcium channel blockers and beta-blockers', 'Large propofol doses']},
+  vasoplegia:{course:[
+    {when:'On bypass', text:'Contact with the circuit starts the inflammatory cascade; the pressure is already hard to hold with ordinary doses.'},
+    {when:'First 24 hours', text:'High output, low resistance, rising vasopressor dose. Lactate can rise from epinephrine or from poor flow to the gut.'},
+    {when:'Days 1 to 3', text:'Usually settles as inflammation fades. Beyond 36 to 48 hours the risk of kidney failure and death climbs.'}],
+    use:['Norepinephrine, then vasopressin', 'Methylene blue or hydroxocobalamin as rescue', 'Calcium if the ionized level is low'], avoid:['Repeated fluid boluses once the stroke volume stops rising', 'Methylene blue with SSRIs, MAO inhibitors or G6PD deficiency', 'ACE inhibitors and ARBs until recovered']},
+  mediastinitis:{course:[
+    {when:'Days 3 to 7', text:'More pain than expected, slight redness, a small leak of thin fluid from the lower wound.'},
+    {when:'Weeks 1 to 3', text:'The sternum becomes loose, pus drains and fever and bacteremia follow.'},
+    {when:'Weeks to months', text:'With washout and a flap most heal. Without them: bone infection, a false aneurysm of the aorta or graft, and sepsis.'}],
+    use:['Vancomycin plus gram-negative cover, then narrow', 'Insulin to keep glucose under 180 mg/dL'], avoid:['Antibiotics without surgery for a deep infection', 'Wound vacuum directly on the heart without a protective layer']},
+  devinfect:{course:[
+    {when:'Weeks to a year', text:'Most early infections come from bacteria brought in at the operation, usually staphylococci. A generator change carries more risk than a first implant.'},
+    {when:'Late', text:'Bacteria from another source (dialysis line, skin, teeth) settle on a lead: fever with a normal-looking pocket.'},
+    {when:'If left in', text:'Vegetations grow, the tricuspid valve is damaged and septic emboli reach the lungs.'}],
+    use:['Vancomycin first; cefazolin for methicillin-sensitive staphylococci', 'Complete removal of generator and leads'], avoid:['Needle aspiration of the pocket', 'A long antibiotic trial with the device left in place', 'A new device before blood cultures are clear']},
+  vsd:{course:[
+    {when:'Newborn', text:'Lung resistance is still high, so there is little flow through the hole and often no murmur in the first days.'},
+    {when:'Weeks 4 to 8', text:'Lung resistance falls and the shunt grows: a large hole causes sweating with feeds, fast breathing and poor weight gain.'},
+    {when:'Childhood', text:'Many small muscular holes close by themselves. Moderate ones slowly stretch the left heart.'},
+    {when:'Adult, large and unrepaired', text:'Lung arteries scar, pressure equalizes and the shunt reverses: Eisenmenger syndrome.'}],
+    use:['Loop diuretic for congestion', 'ACE inhibitor or other afterload reduction if the left ventricle is overloaded'], avoid:['Closure once the shunt has reversed', 'Unneeded oxygen in a large left-to-right shunt', 'Pregnancy with severe pulmonary hypertension: very high maternal risk']},
+  tr:{course:[
+    {when:'Years', text:'Often silent. The right atrium and valve ring slowly stretch.'},
+    {when:'Later', text:'Swollen legs, ascites, poor appetite, tiredness and a pulsating liver.'},
+    {when:'Late', text:'The right ventricle fails, the liver scars (cardiac cirrhosis) and the kidneys fail from congestion.'}],
+    use:['Loop diuretic, IV when the gut is swollen', 'Aldosterone antagonist', 'Anticoagulant for AF'], avoid:['Large fluid loads', 'High PEEP where it can be avoided', 'Waiting until the right ventricle has failed before referral']},
+
   latstemi:{course:[
     {when:'Minutes', text:'Circumflex occlusion is the most often missed STEMI: ST elevation in I, aVL, V5 and V6 may be subtle. Posterior involvement shows as ST depression in V1 to V3 (look at V7 to V9 for elevation).', set:{st:'lcx'}},
     {when:'Hours', text:'Lateral and posterior wall necrosis. The anterolateral papillary muscle has a dual blood supply, so it ruptures less often than the posteromedial one.'}],

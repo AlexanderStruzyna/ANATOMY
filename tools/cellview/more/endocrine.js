@@ -1,4 +1,4 @@
-// Endocrine close-ups, set 2 (2026-12-20): pituitary tumour and the chiasm, thyroid storm, phaeochromocytoma crisis, sodium and the brain
+// Endocrine close-ups, set 2 (2026-12-20): pituitary tumour and the chiasm, thyroid storm, pheochromocytoma crisis, sodium and the brain
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const SIM = 'endocrine';
@@ -78,11 +78,11 @@ S.push({id: 'storm', sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in ove
     G.readout(20, 420, 360, [['Temp ' + temp + '°C', temp > 38.5 ? '#ff6060' : '#5fe08a'], ['TSH ' + (grv > .3 ? '< 0.01' : '1.8') + '   Free T4 ' + (grv > .3 ? (60 + st * 30).toFixed(0) : '15') + ' pmol/L', grv > .3 ? '#ffb03a' : '#5fe08a'], [st > .3 && tx < .5 ? 'Delirium, vomiting, heart failure' : ' ', '#ffb090']], 15);
   }});
 
-S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Phaeochromocytoma crisis: why alpha-block before beta-block', zin: 'hpa-organ',
+S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Pheochromocytoma crisis: why alpha-block before beta-block', zin: 'hpa-organ',
   kw: /pheo|phaeo|pheochromocytoma|catecholamine|metanephrine|paraganglioma|phenoxybenzamine|doxazosin|alpha.?block|paroxysm|headache.*sweat|labile/i,
   steps: [
     {t: 'Adrenal medulla', d: 'Chromaffin cells in the adrenal medulla store <b>adrenaline and noradrenaline</b> and release them with stress. Noradrenaline acts on <b>α₁</b> receptors (vessels constrict) and β₁ (heart faster, stronger); adrenaline also on β₂ (some vessels widen).'},
-    {t: 'A tumour releases them in bursts', d: 'A <b>phaeochromocytoma</b> releases catecholamines in surges: pounding <b>headache, sweating, palpitations</b>, pallor, and blood pressure that swings very high. Triggers: tumour handling, anaesthesia, contrast, some drugs (metoclopramide, glucagon, steroids, tricyclics).'},
+    {t: 'A tumour releases them in bursts', d: 'A <b>pheochromocytoma</b> releases catecholamines in surges: pounding <b>headache, sweating, palpitations</b>, pallor, and blood pressure that swings very high. Triggers: tumour handling, anaesthesia, contrast, some drugs (metoclopramide, glucagon, steroids, tricyclics).'},
     {t: 'The beta-blocker trap', d: 'If you give a <b>β-blocker first</b>, you remove β₂ vasodilation in muscle while α₁ constriction carries on unopposed: blood pressure can rise even higher, with heart failure or stroke.'}],
   tx: {on: 'Alpha-blockade first, then beta', d: 'Crisis: IV phentolamine, nicardipine or nitroprusside, magnesium. Before surgery: <b>phenoxybenzamine or doxazosin for 10–14 days</b> with a high salt and fluid intake to refill the shrunken circulation, then add a β-blocker for tachycardia. After the tumour is removed, BP can fall sharply and glucose can drop.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
@@ -91,7 +91,7 @@ S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Phaeochromocytoma crisis: why
     // adrenal + kidney
     G.cell(170, 300, 80, 110, {fill: '#9a3a40', edge: '#6a2026', nuc: false, seed: 1}); G.text(170, 320, 'Kidney', {fs: 13, col: '#fff'});
     ctx.fillStyle = '#d8a040'; ctx.beginPath(); ctx.moveTo(110, 200); ctx.quadraticCurveTo(170, 120, 230, 200); ctx.quadraticCurveTo(170, 220, 110, 200); ctx.fill();
-    if (burst > .05) { G.cell(175, 170, 36 * burst + 6, 30 * burst + 6, {fill: '#a05a70', edge: '#703048', nr: .3, seed: 3}); G.label(175, 170, 'Phaeochromocytoma', 170, 60, {fs: 13}); }
+    if (burst > .05) { G.cell(175, 170, 36 * burst + 6, 30 * burst + 6, {fill: '#a05a70', edge: '#703048', nr: .3, seed: 3}); G.label(175, 170, 'Pheochromocytoma', 170, 60, {fs: 13}); }
     else G.label(170, 190, 'Adrenal medulla', 170, 60, {fs: 13});
     // catecholamines
     G.flow(Math.round(3 + surge * 22), 2, (u, i) => G.along([[220, 180], [400, 200 + (i % 3) * 30], [560, 260 + (i % 3) * 40]], u), .3 + surge * .4, (x, y, i) => G.ion(x, y, i % 2 ? 'NA' : 'A', '#ffb040', 11));

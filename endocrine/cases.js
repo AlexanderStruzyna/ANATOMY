@@ -2,10 +2,10 @@
 // numbers (v), the lab picture (labs), the pathophysiology, and the Treat game plan: ordered steps (any of the listed
 // treatments counts) with their effect on the numbers, and harmful choices with what they do.
 // Units (US conventional): glucose mg/dL, Na/K/HCO3 mEq/L, Ca = total corrected calcium mg/dL, ket = beta-hydroxybutyrate mmol/L.
-import {MORE} from './cases2.js?v=282';
-import {MORE3} from './cases3.js?v=282';
-import {MORE4} from './cases4.js?v=282';
-import {MORE5} from './cases5.js?v=282';
+import {MORE} from './cases2.js?v=360';
+import {MORE3} from './cases3.js?v=360';
+import {MORE4} from './cases4.js?v=360';
+import {MORE5} from './cases5.js?v=360';
 const N = {hr:78, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const CASE_GROUPS = ['Diabetes emergencies', 'Adrenal', 'Thyroid', 'Pituitary and water', 'Calcium and bone', 'Critical care endocrinology', 'Outpatient: diabetes and metabolism', 'Outpatient: thyroid', 'Outpatient: adrenal and pituitary', 'Reproductive', 'Rare and genetic'];
@@ -375,7 +375,7 @@ export const CASES = [
     tx:{steps:[{tx:['karyo'], eff:{}, why:'Karyotype.'}, {tx:['endo_ref'], eff:{}, why:'Fertility first: micro-TESE sperm retrieval before testosterone (testosterone suppresses spermatogenesis).'}, {tx:['testo_rx'], eff:{}, why:'Then testosterone replacement; DEXA.'}]},
     goal:{}, pearl:'Klinefelter: higher risk of breast cancer, VTE, osteoporosis.'},
   {id:'meno', g:'Reproductive', n:'Menopause symptoms', who:'51-year-old woman (bookkeeper)', axis:['hpgf', 'meno'], sex:'f',
-    story:'No period for 11 months, hot flushes many times a day, night sweats, poor sleep, vaginal dryness.', signs:['Vasomotor symptoms', 'Genitourinary syndrome of menopause'],
+    story:'No period for 11 months, hot flashes many times a day, night sweats, poor sleep, vaginal dryness.', signs:['Vasomotor symptoms', 'Genitourinary syndrome of menopause'],
     labs:[['FSH', 'not needed over 45 with typical symptoms']], path:'Follicle depletion: estradiol and inhibin fall, FSH rises.', st:{ovary:{scale:0.6, tone:'pale'}}, v:V({}),
     tx:{steps:[{tx:['meds_review'], eff:{}, why:'Assess VTE, breast cancer and cardiovascular risk.'}, {tx:['hrt'], eff:{}, why:'HRT: transdermal estrogen + progestogen (has uterus). Vaginal estrogen for local symptoms.'}, {tx:['dexa', 'education'], eff:{}, why:'Bone health; review yearly.'}]},
     goal:{}, pearl:'Unopposed estrogen with a uterus causes endometrial hyperplasia and cancer.'},

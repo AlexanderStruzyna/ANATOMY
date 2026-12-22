@@ -10,6 +10,7 @@
     ida: {n: 'Iron deficiency', look: ['Small (microcytic) and pale (hypochromic): the pallor fills more than half the cell', 'Variation in size (anisocytosis) and shape (poikilocytosis), with pencil cells', 'Platelets often increased'], rbc: {size: 0.72, pallor: 0.62, aniso: 0.3, pencil: 0.12}, wbc: ['neut'], plt: 22},
     thal: {n: 'Thalassemia trait', look: ['Small cells but all much the same size (normal RDW)', 'Target cells', 'Many cells for the hemoglobin: the count is high'], rbc: {size: 0.7, pallor: 0.5, aniso: 0.07, target: 0.2, n: 1.35}, wbc: ['neut'], plt: 13},
     megalo: {n: 'Megaloblastic (B12 or folate)', look: ['Large oval cells (oval macrocytes)', 'Hypersegmented neutrophils: six lobes or more', 'Fewer platelets and white cells as the marrow fails'], rbc: {size: 1.3, oval: 0.5, aniso: 0.25}, wbc: ['hyperseg', 'hyperseg'], plt: 6},
+    mds: {n: 'Myelodysplastic syndrome', look: ['Large oval red cells of uneven size', 'Neutrophils with only two lobes, like a pair of glasses, and few granules (pseudo-Pelger-Huët)', 'Few platelets, some of them large'], rbc: {size: 1.25, oval: 0.4, aniso: 0.3}, wbc: ['pelger', 'pelger'], plt: 4},
     schisto: {n: 'Microangiopathy (TTP, HUS)', look: ['Schistocytes: fragments, helmet cells and triangles', 'Almost no platelets to be seen', 'Polychromasia: big bluish young cells'], rbc: {frag: 0.14, poly: 0.08, aniso: 0.2}, wbc: ['neut'], plt: 1},
     dic: {n: 'DIC', look: ['A few fragments, fewer than in TTP', 'Low platelets', 'Toxic changes in the neutrophils from the sepsis behind it'], rbc: {frag: 0.07, poly: 0.05}, wbc: ['toxic', 'band'], plt: 3},
     sphero: {n: 'Spherocytes', look: ['Small, round, densely stained cells with NO central pallor', 'Polychromasia: the marrow is answering', 'MCHC rises because the cell is packed'], rbc: {sphero: 0.3, size: 0.92, poly: 0.1}, wbc: ['neut'], plt: 12},
@@ -70,7 +71,7 @@
   function drawWBC(g, x, y, r, kind, R) {
     g.save(); g.translate(x, y);
     const cyto = {neut: '#f2dce4', band: '#f2dce4', toxic: '#e8d2c6', eos: '#fbd9c2', baso: '#dcd2ee', lymph: '#bcd4ef', mono: '#cfe0ea',
-      blast: '#c8d8f0', blastauer: '#c8d8f0', faggot: '#e7cfcf', hyperseg: '#f2dce4', smudge: '#b9c9dd', haemophag: '#cfe0ea', nrbc: '#d8b8c8', bacteria: '#f2dce4'}[kind] || '#dde6f0';
+      blast: '#c8d8f0', blastauer: '#c8d8f0', faggot: '#e7cfcf', hyperseg: '#f2dce4', pelger: '#f2dce4', smudge: '#b9c9dd', haemophag: '#cfe0ea', nrbc: '#d8b8c8', bacteria: '#f2dce4'}[kind] || '#dde6f0';
     g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fillStyle = cyto; g.fill();
     g.strokeStyle = 'rgba(60,40,80,.25)'; g.lineWidth = 1; g.stroke();
     const nuc = kind === 'blast' || kind === 'blastauer' ? '#7b84c8' : kind === 'lymph' || kind === 'smudge' ? '#3b2a63' : '#5b3a7a';
@@ -89,7 +90,7 @@
       for (let i = 0; i < 26; i++) { g.beginPath(); g.arc((R() - 0.5) * r * 1.5, (R() - 0.5) * r * 1.5, r * 0.07, 0, Math.PI * 2); g.fillStyle = '#b05878'; g.fill(); }
     } else if (kind === 'nrbc') { lobe(0, 0, r * 0.55); }
     else {
-      const lobes = kind === 'hyperseg' ? 6 : kind === 'band' ? 1 : kind === 'eos' ? 2 : 3 + Math.floor(R() * 2);
+      const lobes = kind === 'hyperseg' ? 6 : kind === 'pelger' ? 2 : kind === 'band' ? 1 : kind === 'eos' ? 2 : 3 + Math.floor(R() * 2);
       if (kind === 'band') { g.beginPath(); g.arc(0, 0, r * 0.6, 0.3, Math.PI * 1.75); g.lineWidth = r * 0.42; g.strokeStyle = nuc; g.stroke(); g.lineWidth = 1; }
       else for (let i = 0; i < lobes; i++) { const a = i / lobes * Math.PI * 2 + 0.4; lobe(Math.cos(a) * r * 0.42, Math.sin(a) * r * 0.42, r * 0.3); }
       const gr = kind === 'eos' ? '#e8742a' : kind === 'baso' ? '#5b3a9a' : kind === 'toxic' ? '#7a4a3a' : '#e0b7c4';
@@ -147,7 +148,7 @@
       if (k === 'bacteria') { for (let j = 0; j < 40; j++) { g.beginPath(); g.ellipse(cx + (R() - 0.5) * unit * 7, cy + (R() - 0.5) * unit * 7, unit * 0.18, unit * 0.1, R() * 3, 0, Math.PI * 2); g.fillStyle = '#4b5bc0'; g.fill(); } labels.push([cx, cy, 'bacteria in the plasma']); return; }
       drawWBC(g, cx, cy, r, k, R);
       const nm = {neut: 'neutrophil', band: 'band (left shift)', toxic: 'toxic granulation', eos: 'eosinophil', baso: 'basophil', lymph: 'lymphocyte',
-        mono: 'monocyte', blast: 'blast', blastauer: 'blast with an Auer rod', faggot: 'faggot cell (APL)', hyperseg: 'hypersegmented neutrophil',
+        mono: 'monocyte', blast: 'blast', blastauer: 'blast with an Auer rod', faggot: 'faggot cell (APL)', hyperseg: 'hypersegmented neutrophil', pelger: 'two-lobed neutrophil',
         smudge: 'smudge cell', haemophag: 'macrophage eating a red cell', nrbc: 'nucleated red cell'}[k];
       if (nm) labels.push([cx, cy + r + 4, nm]);
     });

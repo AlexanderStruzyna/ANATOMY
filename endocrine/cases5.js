@@ -117,7 +117,7 @@ export const MORE5 = [
       harm:{zoledronic:{msg:'Bisphosphonates before vitamin D replacement can cause severe hypocalcemia.', eff:{ca:-1.2}}}},
     goal:{ca:9.4}, pearl:'Always replace vitamin D before starting a bisphosphonate.'},
 
-  {id:'fh', g:'Outpatient: diabetes and metabolism', n:'Cholesterol 10 and a father who died at 46: familial hypercholesterolemia', who:'32-year-old man (court clerk) after a routine check', axis:['fed', 'normal'], img:[],
+  {id:'fh', g:'Outpatient: diabetes and metabolism', n:'Cholesterol 395 and a father who died at 46: familial hypercholesterolemia', who:'32-year-old man (court clerk) after a routine check', axis:['fed', 'normal'], img:[],
     story:'Routine blood test: total cholesterol 395 mg/dL, LDL 313 mg/dL. His father had a heart attack at 44 and died at 46; his aunt had a stent at 50. Non-smoker, normal weight.',
     signs:['Thickened Achilles tendons with xanthomas', 'Corneal arcus (abnormal before 45)', 'Normal BP'],
     labs:[['LDL cholesterol', '313 mg/dL'], ['Triglycerides', 'normal'], ['TSH, kidney, liver, glucose', 'normal'], ['Genetic test', 'LDL receptor mutation']],

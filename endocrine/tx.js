@@ -85,7 +85,7 @@ export const TX = {
   spiro:{n:'Spironolactone / eplerenone', c:'Antidotes and other drugs', d:'Spironolactone 25 to 100 mg daily.', w:'Mineralocorticoid receptor blocker: for bilateral adrenal hyperplasia (aldosteronism) and hirsutism (anti-androgen).'},
   metyrapone:{n:'Metyrapone / osilodrostat / ketoconazole', c:'Antidotes and other drugs', d:'—', w:'Block cortisol synthesis in severe Cushing while waiting for or after failed surgery.'},
   testo_rx:{n:'Testosterone replacement', c:'Antidotes and other drugs', d:'Gel or injection; check hematocrit and PSA; not if trying to conceive.', w:'Treats confirmed hypogonadism; suppresses sperm production.'},
-  hrt:{n:'Menopausal hormone therapy', c:'Antidotes and other drugs', d:'Estrogen (transdermal has less VTE risk) + progestogen if uterus present.', w:'Best treatment for hot flushes; progestogen protects the endometrium.'},
+  hrt:{n:'Menopausal hormone therapy', c:'Antidotes and other drugs', d:'Estrogen (transdermal has less VTE risk) + progestogen if uterus present.', w:'Best treatment for hot flashes; progestogen protects the endometrium.'},
   coc:{n:'Combined oral contraceptive', c:'Antidotes and other drugs', d:'—', w:'PCOS: regulates cycles, protects the endometrium, raises SHBG (less free testosterone).'},
   letrozole:{n:'Letrozole (ovulation induction)', c:'Antidotes and other drugs', d:'—', w:'First-line for ovulation induction in PCOS.'},
   meds_review:{n:'Review medicines and doses', c:'Antidotes and other drugs', d:'—', w:'Many endocrine problems are caused by drugs.'},

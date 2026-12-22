@@ -2,7 +2,7 @@
 // febrile UTI in a toddler with reflux, normal anion gap acidosis, tenofovir Fanconi syndrome, CKD mineral bone disease,
 // stress incontinence, magnesium toxicity in pre-eclampsia, methanol, a falsely high potassium, Wilms tumour).
 // Same format as cases.js; appended to CASES. Next-step timelines are built automatically for these cases.
-import {CASES} from './cases.js?v=282';
+import {CASES} from './cases.js?v=360';
 CASES.push(
   {id:'cystitis', g:'Infection', n:'Burning and frequency in a young woman: uncomplicated cystitis', sum:'Lower UTI with no fever or flank pain: short antibiotic course, no imaging.',
     story:'24-year-old woman (police dispatcher), sexually active, 2 days of burning on passing urine, frequency, urgency and suprapubic discomfort. No fever, no flank pain, no vaginal discharge. Not pregnant.',
@@ -103,4 +103,15 @@ CASES.push(
     mgmt:['Children\'s cancer center: chemotherapy and nephrectomy (order differs between North American and European protocols), radiotherapy for higher stages', 'Over 90% survival for most stages'],
     pearl:'Feel a child\'s abdomen gently once: a Wilms tumor can rupture and spread with repeated examination.',
     tx:{steps:[['us'], ['ctcon']], harm:{biopsy:'Percutaneous biopsy risks spilling tumor (upstaging); it is done only in selected cases at a specialist center.'}}},
+
+  // added 2026-12-22
+  {id:'ahus', sc:{s:['glomerulus'], tx:0}, g:'Glomerular disease', n:'Atypical HUS (complement-mediated): kidney failure and low platelets after childbirth', sum:'A clotting storm in the glomerulus with no diarrhea: rule out TTP the same day, then block complement early.',
+    story:'29-year-old woman (veterinary technician), 4 days after a cesarean delivery that was complicated by pre-eclampsia. Blood pressure and labs should be improving, but she is passing 10 mL of urine an hour. BP 176/104, creatinine 5.8 (was 0.7), hemoglobin 7.4, platelets 46,000, LDH 1,860, schistocytes on the smear, clotting tests normal. No diarrhea. ADAMTS13 activity comes back at 58%. An aunt had "kidney failure in pregnancy".',
+    v:{hr:104, sbp:176, dbp:104, rr:22, spo2:94}, lab:{cr:5.8, bun:74, k:5.7, hco3:16, hgb:7.4, wbc:12, uo:10}, p:{gfrT:0.08, heal:0.3, dx:'atn', cr0:0.7, vol:1.2},
+    vis:{kid:{side:'both', gn:0.6, pale:0.5}, urine:'#8a4a2a', urineA:0.9}, neph:{gfr:0.12, rbc:true}, level:'nephron', focus:'glom', img:'schisto',
+    find:['Thrombotic microangiopathy: anemia with broken red cells, low platelets and organ damage, here mostly the kidney', 'Clotting tests (INR, aPTT, fibrinogen) stay normal: that separates it from DIC', 'HELLP should turn around within 48 to 72 hours of delivery. If the kidney or platelets keep getting worse after that, think atypical HUS or TTP', 'Triggers in someone born with weak complement brakes: pregnancy, infection, surgery, cancer, a transplant, some drugs. Half have a known gene change'],
+    dx:['ADAMTS13 activity BEFORE plasma is given: under 10% means TTP; higher points to HUS', 'Stool Shiga toxin PCR even without diarrhea; smear, LDH, haptoglobin, direct Coombs test (negative)', 'C3, C4, factor H antibodies and complement genes. Low C3 helps, but a normal C3 does not exclude it. Do not wait for genetics to treat', 'Look for a second cause: severe hypertension, lupus, antiphospholipid syndrome, HIV, B12 deficiency, calcineurin inhibitors, gemcitabine'],
+    mgmt:['If TTP is possible, start plasma exchange and steroids now and switch when ADAMTS13 is back', 'Eculizumab or ravulizumab as soon as TTP is excluded, ideally within a day or two: it blocks C5, and kidneys treated early often recover', 'Meningococcal vaccines (ACWY and B) plus antibiotic cover, because blocking C5 leaves the patient open to meningococcus', 'Dialysis for potassium, acid, fluid or uremia; control the blood pressure. Platelets only for serious bleeding or a procedure'],
+    pearl:'Low platelets plus broken red cells plus normal clotting: send ADAMTS13 before the first bag of plasma.',
+    tx:{steps:[['smear'], ['plex'], ['eculizumab'], ['hd', 'crrt']], harm:{abx:'This is not Shiga toxin or sepsis. Antibiotics are needed only as cover once C5 is blocked.', lr:'She makes almost no urine and is already overloaded: more fluid goes to the lungs.'}}},
 );

@@ -24,7 +24,7 @@
 
   add('Line and device infections', {id: 'clabsi_sa', n: 'Fever and rigors with a red line site on day 9', sex: 'F', age: 63,
     story: 'A 63-year-old woman (a dental hygienist) with type 2 diabetes is on day 9 in the ICU after surgery for a perforated diverticulum. She had a right internal jugular central line placed on day 1. Tonight she had a shaking chill during a flush of the line, a temperature of 102.7 °F (39.3 °C), and the skin around the line is red and tender with a bead of pus.',
-    L: {wbc: 18.6, neut: 86, band: 9, lymph: 6, plt: 168, hgb: 9.6, hct: 29, ca: 8.2, crp: 196, pct: 8.4, lac: 2.6, glu: 238, cr: 1.3, bun: 26, na: 137, k: 4.1, hco3: 21, alb: 2.6, tbili: 0.9, inr: 1.2},
+    L: {rbc: 3.22, wbc: 18.6, neut: 86, band: 9, lymph: 6, plt: 168, hgb: 9.6, hct: 29, ca: 8.2, crp: 196, pct: 8.4, lac: 2.6, glu: 238, cr: 1.3, bun: 26, na: 137, k: 4.1, hco3: 21, alb: 2.6, tbili: 0.9, inr: 1.2},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Neutrophilia with bands and a procalcitonin of 8.4: a bacterial bloodstream infection',
       'Both culture sets positive within 12 hours, the line set positive more than 2 hours before the peripheral set: the catheter is the source (differential time to positivity)',
@@ -40,7 +40,7 @@
 
   add('Line and device infections', {id: 'candidemia', n: 'Still febrile on broad antibiotics, on parenteral nutrition', sex: 'M', age: 71,
     story: 'A 71-year-old retired mechanic has been in the ICU for 3 weeks after a pancreatitis that needed two operations. He is fed by total parenteral nutrition through a central line and has had piperacillin-tazobactam and then meropenem. He remains febrile at 101.5 °F (38.6 °C) and needs a little more norepinephrine each day. Today a blood culture grows yeast.',
-    L: {wbc: 14.2, neut: 80, band: 4, lymph: 9, plt: 96, hgb: 8.4, hct: 26, ca: 7.9, crp: 164, pct: 1.1, lac: 2.9, glu: 212, cr: 1.6, bun: 34, na: 134, k: 3.8, hco3: 20, alb: 2.1, tbili: 2.1, alp: 220, inr: 1.4},
+    L: {rbc: 2.89, wbc: 14.2, neut: 80, band: 4, lymph: 9, plt: 96, hgb: 8.4, hct: 26, ca: 7.9, crp: 164, pct: 1.1, lac: 2.9, glu: 212, cr: 1.6, bun: 34, na: 134, k: 3.8, hco3: 20, alb: 2.1, tbili: 2.1, alp: 220, inr: 1.4},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Yeast in a blood culture is never a contaminant: it is candidemia until proven otherwise',
       'A modest procalcitonin (1.1) despite a sick patient: often lower in fungal than bacterial sepsis',

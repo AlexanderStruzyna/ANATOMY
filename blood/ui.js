@@ -349,7 +349,7 @@
     if (!window.WalkGen) return setTimeout(walk, 300);
     const fl = (k, v) => { try { const f = B.flag(k, v); return /h|c/i.test(f) && !/l/i.test(f) ? 'hi' : /l/i.test(f) ? 'lo' : ''; } catch (e) { return ''; } };
     window.WalkGen.setup({sim: 'blood', host: '#p-cases > h2:first-of-type', current: () => S.caseId, get: id => CASES.find(x => x.id === id),
-      norm: c => ({title: c.n, story: c.story, mech: [c.why, c.dx].filter(Boolean).join(' '), find: c.find || [], signs: c.find || [],
+      norm: c => ({sc: c.sc, title: c.n, story: c.story, mech: [c.why, c.dx].filter(Boolean).join(' '), find: c.find || [], signs: c.find || [],
         labs: Object.entries(c.L || {}).filter(([k]) => B.LAB[k]).map(([k, v]) => [B.LAB[k].s || B.LAB[k].n, B.fmt(k, v) + ' ' + (B.LAB[k].u || ''), fl(k, v)]).sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0)),
         dx: [c.dx], tx: (c.tx || []).filter(k => TX[k]).map(k => ({n: TX[k].n, why: [TX[k].d, TX[k].note].filter(Boolean).join(' '), k})), pearl: (c.next || []).length ? c.next[c.next.length - 1].join(': ') : '',
         watch: (c.next || []).map(([t, x]) => t + ': ' + x).join(' '), stages: (c.next || []).map(x => x[0]).slice(0, 5)}),

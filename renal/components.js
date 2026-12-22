@@ -103,7 +103,7 @@ window.ORGAN_PARTS = {
   ['Zona glomerulosa', 'Outer layer of round cell clusters.', 'Aldosterone (driven by angiotensin II and potassium).', 'Conn syndrome: hypertension with hypokalemia.'],
   ['Zona fasciculata', 'Middle, widest layer of pale lipid-filled cells in columns.', 'Cortisol (driven by ACTH).', 'Cushing syndrome; adrenal crisis when absent (hydrocortisone 100 mg IV).'],
   ['Zona reticularis', 'Inner network of cells.', 'Androgens (DHEA).', 'Congenital adrenal hyperplasia shifts precursors here: virilization.'],
-  ['Adrenal medulla', 'Chromaffin cells, modified sympathetic postganglionic neurons.', 'Epinephrine (about 80%) and norepinephrine.', 'Phaeochromocytoma: paroxysmal headache, sweating, palpitations, hypertension; alpha-block before beta-block.'],
+  ['Adrenal medulla', 'Chromaffin cells, modified sympathetic postganglionic neurons.', 'Epinephrine (about 80%) and norepinephrine.', 'Pheochromocytoma: paroxysmal headache, sweating, palpitations, hypertension; alpha-block before beta-block.'],
  ]],
 ]},
 };

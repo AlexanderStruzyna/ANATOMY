@@ -1,6 +1,6 @@
 // Small 3D building kit shared by stage3d.js (the case on the body) and stagemag.js (the magnified view).
 // Smooth, wet-looking tissue: every lump is an indexed sphere pushed out by layered noise, so nothing looks faceted.
-import {THREE} from './core.js?v=341';
+import {THREE} from './core.js?v=360';
 export const V = (x, y, z) => new THREE.Vector3(x, y, z), TAU = Math.PI * 2;
 export const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ez = u => (u = cl(u), u * u * (3 - 2 * u)), mix = (a, b, k) => a + (b - a) * k;
 export const rng = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };

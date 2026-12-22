@@ -27,8 +27,8 @@ export const MORE5 = [
     pearl:'Excision can weaken the cervix: a larger LLETZ slightly raises the risk of preterm birth later.',
     tx:{steps:[['colpo'], ['lletz']], harm:{hyst:'A hysterectomy is far too much for a curable pre-cancer.', wait:'CIN 3 needs treatment.'}}},
 
-  {id:'poi', g:'Hormones and fertility', sex:'F', n:'Periods stopped at 34 with hot flushes: premature ovarian insufficiency', sum:'High FSH and low estradiol before 40; hormone replacement protects bones and heart.',
-    story:'34-year-old whose periods became irregular then stopped 6 months ago. Hot flushes, night sweats, vaginal dryness, low mood. Pregnancy test negative. FSH 68 IU/L and 72 IU/L 6 weeks apart, estradiol low.',
+  {id:'poi', g:'Hormones and fertility', sex:'F', n:'Periods stopped at 34 with hot flashes: premature ovarian insufficiency', sum:'High FSH and low estradiol before 40; hormone replacement protects bones and heart.',
+    story:'34-year-old whose periods became irregular then stopped 6 months ago. Hot flashes, night sweats, vaginal dryness, low mood. Pregnancy test negative. FSH 68 IU/L and 72 IU/L 6 weeks apart, estradiol low.',
     v:v({}), g2:{},
     ov:[{t:'tint', ids:['ovary_R', 'ovary_L'], col:0x909090, a:0.55}], hl:['ovary_R', 'ovary_L', 'uterus'], view:'pelvis',
     find:['Loss of ovarian function before 40 (about 1 in 100 women): raised FSH (over 25 IU/L twice, 4 weeks apart) with menopausal symptoms', 'Causes: usually unknown; autoimmune (thyroid, adrenal), genetic (Turner mosaicism, fragile X premutation), chemotherapy or radiotherapy, surgery', 'Unlike menopause, ovarian function can come and go: about 5% conceive naturally'],

@@ -1,6 +1,6 @@
 // Physiology scenes built from several real structures in one membrane (engine: mol3dreal.js; structures: tools/mol3d/specs.py).
 // 'ap': the ventricular action potential, channel by channel, with a live voltage trace and the EKG underneath.
-import {realScene, ION, win, clamp} from './mol3dreal.js?v=341';
+import {realScene, ION, win, clamp} from './mol3dreal.js?v=360';
 const over = (c, o, dy) => o && o.visible ? o.position.clone().add(c.V(0, dy, 0)) : null;
 
 // ---- one beat on a 0..1 clock (ventricular muscle cell) ----
