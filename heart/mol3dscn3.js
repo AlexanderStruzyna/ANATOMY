@@ -1,6 +1,6 @@
 // More scenes for the 🧬 3D molecules player: heart, nerves and brain, lungs, blood, vessels, gut, hormones, muscle,
 // reproduction. Same format as mol3dscn.js; helpers come from mol3dscn2.js.
-import {clamp, ease, TAU, COL, along, win, epi, rocker, channel, drug, hexa, water, cloud, vesicle, sevenTM} from './mol3dscn2.js?v=380';
+import {clamp, ease, TAU, COL, along, win, epi, rocker, channel, drug, hexa, water, cloud, vesicle, sevenTM} from './mol3dscn2.js?v=382';
 
 // a synapse: two membranes facing across a cleft (top: nerve terminal, bottom: the target cell)
 function synapse(K, sc, o) {

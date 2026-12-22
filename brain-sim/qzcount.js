@@ -27,7 +27,7 @@ function tiers(){const S=SC;const k=S.kind==='hern'&&S.type&&QBT[S.type]?'hern':
  T.push(sh(rest));return T}
 function pool(){const seen=new Set(),out=[];for(const t of tiers())for(const q of t){if(!q||!q[1]||seen.has(q[1]))continue;seen.add(q[1]);out.push(q)}return out}
 function make(n){const P=pool().slice(0,n);const own=(SC.cq||[]).length;const head=P.slice(0,Math.min(own,3)),tail=sh(P.slice(head.length));
- return[...head,...tail].map(q=>{const p=QZ.pos++%4;const opts=sh([...q[3]]).slice(0,3);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}})}
+ return[...head,...tail].map(q=>{const opts=sh([...q[3]]).slice(0,3);const p=qzNext(opts.length+1);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}})}
 function show(){const S=SC;if(!S)return;const box=qzEl();box.style.display='block';QZ.on=true;const el=box.querySelector('.qzc');const max=pool().length;
  const last=+localStorage.getItem('qzN')||10;
  el.innerHTML=`<div class="qzh"><b>Quiz me on this case</b><button data-q="x" class="qzx" title="Close">✕</button></div>

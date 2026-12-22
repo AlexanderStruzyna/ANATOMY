@@ -3952,10 +3952,11 @@ function qzLive(){const S=SC,out=[];if(!S)return out;const o=(typeof trRead==='f
  if(S.kind==='ich'&&o['ICH score']!=null){const v=o['ICH score'];const w=[v+1,v-1,v+2,v-2,v+3,v-3].filter(x=>x>=0&&x<=6).slice(0,3);
   out.push(['ICH score','Using GCS, volume, IVH, location and age, what is this patient\'s ICH score?',String(v),w.map(String),'ICH score: GCS 3-4 = 2 points, 5-12 = 1; volume 30 mL or more = 1; IVH = 1; infratentorial = 1; age 80 or older = 1.'])}
  return out}
+const qzNext=DEAL();
 function qzBuild(){const S=SC;if(!S)return[];const k=S.kind==='hern'&&S.type&&QBT[S.type]?'hern':S.kind;let pool=[...(QBT[S.type]||[]),...(QB[k]||[])];
  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const live=qzLive().slice(0,3);let qs=[...live,...sh(pool)];const all=sh([...QB.all]);while(qs.length<6&&all.length)qs.push(all.pop());qs=qs.slice(0,6);
- return qs.map(q=>{const p=QZ.pos++%4;const opts=sh([...q[3]]);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}})}
+ return qs.map(q=>{const opts=sh([...q[3]]);const p=qzNext(opts.length+1);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}})}
 function qzStart(list){QZ.qs=list||qzBuild();if(!QZ.qs.length)return;localStorage.setItem('qzPos',String(QZ.pos%4));QZ.i=0;QZ.res=[];QZ.on=true;qzShow()}
 function qzEl(){let el=$('#quiz');if(!el){el=document.createElement('div');el.id='quiz';el.innerHTML='<div class="qzc"></div>';$('.stage').appendChild(el);
   el.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;e.stopPropagation();const a=b.dataset.q;
@@ -4104,26 +4105,26 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script type="text/x-brainwait" src="../nav.js?v=370" defer></script>
+<script src="../deal.js?v=1"></script><script type="text/x-brainwait" src="../nav.js?v=370" defer></script>
 <script type="text/x-brainwait" src="components.js?v=214" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=243" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=1i9" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../organparts.js?v=241" defer></script>
-<script type="text/x-brainwait" src="qx.js?v=381" defer></script>
+<script type="text/x-brainwait" src="qx.js?v=382" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=214i1" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=214" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=332" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
-<script type="text/x-brainwait" src="../examx.js?v=381" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../examx.js?v=382" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=305" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases2.js?v=381" defer></script>
-<script type="text/x-brainwait" src="cases3.js?v=381" defer></script>
-<script type="text/x-brainwait" src="cases4.js?v=381" defer></script>
-<script type="text/x-brainwait" src="cases5.js?v=381" defer></script>
+<script type="text/x-brainwait" src="cases2.js?v=382" defer></script>
+<script type="text/x-brainwait" src="cases3.js?v=382" defer></script>
+<script type="text/x-brainwait" src="cases4.js?v=382" defer></script>
+<script type="text/x-brainwait" src="cases5.js?v=382" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
-<script type="text/x-brainwait" src="cases7.js?v=381" defer></script>
+<script type="text/x-brainwait" src="cases7.js?v=382" defer></script>
 <script type="text/x-brainwait" src="cases8.js?v=368" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
@@ -4134,7 +4135,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="casedeep.js?v=371" defer></script>
-<script type="text/x-brainwait" src="qzcount.js?v=1" defer></script>
+<script type="text/x-brainwait" src="qzcount.js?v=382" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="txclear.js?v=3" defer></script>

@@ -99,7 +99,7 @@ ${simList(simRows)}`;
     while (R.i < R.keys.length && !srs[R.keys[R.i]]) R.i++;
     if (R.i >= R.keys.length) return done();
     const e = srs[R.keys[R.i]], [ic, nm] = SIMS[e.s] || ['', e.n || e.s];
-    const opts = shuf(e.o.map((o, j) => [o, j === 0, (e.w || {})[j] || '']));
+    const all = e.o.map((o, j) => [o, j === 0, (e.w || {})[j] || '']), opts = shuf(all.slice(1)); opts.splice((R.next = R.next || DEAL())(all.length), 0, all[0]);
     R.cur = {e, opts}; R.a = null;
     box.innerHTML = `<div class="muted">Review ${R.i + 1} of ${R.keys.length} · ${R.ok} right so far</div>
 <div class="qt">${ic} ${esc(nm)} · ${esc(e.t)}</div><div class="qq">${esc(e.q)}</div>${e.i ? `<div class="qi"><img src="${esc(e.i)}" alt="Question image" loading="lazy"></div>` : ''}
