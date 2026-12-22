@@ -23,6 +23,8 @@
       '#w3lay .lb i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--s)}#w3lay .lb em{display:block;font-style:normal;font-weight:500;font-size:13px;margin-top:4px;color:#cfdbe4}' +
       '#w3lay .pn{position:fixed;transform:translate(-50%,-50%);font:600 13px/1.2 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.85);border:1px solid rgba(160,200,225,.55);border-radius:7px;padding:2px 7px;max-width:170px;text-align:center}' +
       '#w3lay svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible}' +
+      // phones: the Step by step box right below already names the step, so only the color key stays, tucked above that box
+      '@media(max-width:600px){html body #w3lay .lb.lb{left:6px!important;top:auto!important;bottom:calc(66vh + 10px)!important;bottom:calc(66dvh + 10px)!important;max-width:72vw;padding:4px 8px}#w3lay .lb small,#w3lay .lb .tt{display:none}#w3lay .lb em{margin-top:0}#w3lay .lb:not(:has(em)){display:none!important}}' +
       '@keyframes w3p{0%,100%{transform:scale(.8);opacity:1}50%{transform:scale(1.25);opacity:.55}}' +
       '@media (prefers-reduced-motion:reduce){#w3lay .rg{animation:none}}';
     document.head.appendChild(s);
@@ -176,7 +178,7 @@
     st = {t0: performance.now(), base: null, turn: !!c && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), mark: !!c, kind: k, l0: LVL, fresh: !!c, ri: real ? 99 : 0, parts: []}; dropParts();   // walkact.js names the parts itself
     lay.style.display = 'none';
     if (c) { lay.style.setProperty('--c', c); line.setAttribute('stroke', c);
-      lab.innerHTML = '<small>Step ' + (i + 1) + ' of ' + n + '</small>' + esc(String(s.t || '').slice(0, 70)) + explain(k, mech); }
+      lab.innerHTML = '<small>Step ' + (i + 1) + ' of ' + n + '</small><span class="tt">' + esc(String(s.t || '').slice(0, 70)) + '</span>' + explain(k, mech); }
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function stop() { st = null; cancelAnimationFrame(raf); raf = 0; if (lay) lay.style.display = 'none'; dropParts(); fxDrop(); try { window.WalkAct && window.WalkAct.stop(); } catch (e) {} }

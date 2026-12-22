@@ -440,7 +440,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     document.addEventListener('visibilitychange', () => { if (!document.hidden && pan.classList.contains('on')) loop(); });
   }
   function size() {
-    const r = cv.parentElement.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    const r = {width: cv.parentElement.clientWidth, height: cv.parentElement.clientHeight}, d = Math.min(2, window.devicePixelRatio || 1);   // layout size: the box can be turned sideways
     cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
   }
   function fill() {
@@ -575,4 +575,26 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   function tick() { addDockBtn(); try { chips(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setInterval(tick, 1200)); else setInterval(tick, 1200);
   if (/[?&]cell=/.test(location.search)) addEventListener('load', () => setTimeout(() => open(new URLSearchParams(location.search).get('cell')), 600));
+})();
+
+// ---------------------------------------------------------------- Sideways full screen on phones
+// "⤢ Bigger" on a phone held upright: the Step by step and What's happening boxes turn sideways and fill the screen,
+// picture on the left and the words beside it, so the picture is as large as the phone allows. "⤡ Smaller" turns it back.
+// Nothing scrolls sideways; a phone that is already turned gets the wide layout from nav.js.
+(function () {
+  if (window.__winSide) return; window.__winSide = 1;
+  var st = document.createElement('style');
+  st.textContent = '@media (max-width:600px) and (orientation:portrait){' +
+    'html body #cwpan.winbig.on,html body #cvpan.winbig.on{left:100vw!important;top:0!important;right:auto!important;bottom:auto!important;width:100vh!important;width:100dvh!important;height:100vw!important;' +
+    'max-width:none!important;max-height:none!important;min-width:0!important;transform:rotate(90deg);transform-origin:0 0;border-radius:0!important;border:0!important;' +
+    'display:grid!important;grid-template-columns:minmax(0,1fr) 36%;grid-template-rows:auto minmax(0,1fr) auto;padding:0 env(safe-area-inset-bottom,0px) 0 env(safe-area-inset-top,0px)}' +
+    'html body .winbig.on>.hd{grid-column:1/3}' +
+    'html body #cwpan.winbig.on>.cww,html body #cvpan.winbig.on>.cvw{grid-column:1;grid-row:2;width:auto!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;min-height:0!important;flex:none!important}' +
+    'html body #cwpan.winbig.on>.ctl,html body #cvpan.winbig.on>.ctl{grid-column:1;grid-row:3}' +
+    'html body #cwpan.winbig.on>.nar,html body #cvpan.winbig.on>.nar{grid-column:2;grid-row:2/4;min-height:0!important;max-height:none!important;border-top:0!important;border-left:1px solid #1e2d38;font-size:14.5px;overflow-y:auto}' +
+    'html.winside #simnavfl,html.winside #w3lay,html.winside #walay{display:none!important}}';
+  document.head.appendChild(st);
+  var mq = matchMedia('(max-width:600px) and (orientation:portrait)');
+  function sync() { var on = mq.matches && !!document.querySelector('#cwpan.winbig.on,#cvpan.winbig.on'), h = document.documentElement; if (on !== h.classList.contains('winside')) { h.classList.toggle('winside', on); dispatchEvent(new Event('resize')); } }
+  addEventListener('click', function () { setTimeout(sync, 0); setTimeout(sync, 250); }, true); addEventListener('resize', sync); setInterval(sync, 1500);
 })();
