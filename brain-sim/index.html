@@ -1899,7 +1899,7 @@ function tourSteps(){const S=SC;if(!S)return[];const K=S.kind,st=[];const U=S.un
   st.push({t:'Suggested view: the hematoma',at:1,go:()=>{tbase();setOpacity(0.3);flyAt(hemC(),pf?17:17,pf?1.7:1.3)},x:()=>`Blood (dark red) in the ${s[3].toLowerCase()}. ${/put|thal|pons|cbl/.test(S.site)?'Putamen, thalamus, pons and cerebellum are the classic hypertensive sites (small penetrating arteries).':'A lobar bleed in an older patient suggests cerebral amyloid angiopathy.'}${S.anticoag&&S.anticoag!=='none'?' On '+S.anticoag+': it will keep growing until reversed.':''}`});
   st.push({t:'It grows early',at:6,go:()=>{},x:()=>`At 6 hours: hematoma expansion happens in about a third of patients, mostly in the first hours. That is why SBP is brought to about 140 and anticoagulants are reversed straight away.`});
   st.push({t:'Edema and mass effect',at:Math.min(S.tmax,48),go:()=>{tbase();const c=hemC();MPRP=c.clone();cortVessels(false);setLayer('vein',false);setLayer('flow',false);setLayer('art',false);setLayer('dev',false);setLayer('hern',true);setLayer('dura',true);if(pf){setCut('sag',0.012);fly(Math.PI/2,1.55,21,V(0,-3.5,-1.2))}else{setCut('cor',clamp(c.z/8.5,-1,1));fly(0,1.5,22,V(0,-0.8,c.z))}},
-   x:()=>{const m=massNow();return`Day 2: edema (pale rim) around the clot adds to the volume and peaks at days 3 to 5. ICP about ${Math.round(m.icp)} mmHg. ${pf?'In the posterior fossa there is little room: the fourth ventricle and brainstem are squeezed early.':'The arrows show the brain being pushed across the midline.'}`}});
+   x:()=>{const m=massNow();return`Day 2: edema (pale rim) around the clot adds to the volume. It grows fastest in the first 2 days and keeps growing into the second week. ICP about ${Math.round(m.icp)} mmHg. ${pf?'In the posterior fossa there is little room: the fourth ventricle and brainstem are squeezed early.':'The arrows show the brain being pushed across the midline.'}`}});
   if(S.ivh||pf)st.push({t:'Hydrocephalus',go:()=>{tbase();setOpacity(0.15);setLayer('vent',true);fly(0.7,1.3,20,V(0,-0.6,-0.4))},x:()=>pf?'A cerebellar clot compresses the fourth ventricle: the ventricles above it enlarge (obstructive hydrocephalus). Evacuation is indicated when the patient deteriorates, the brainstem is compressed or hydrocephalus develops.':'Blood in the ventricles blocks CSF outflow: the ventricles enlarge. An EVD drains CSF and lowers ICP.',
    acts:()=>[iv('evd','Place EVD',2,()=>`ICP now about ${Math.round(massNow().icp)} mmHg.`)]});
   if(/temp|cbl/.test(S.site))st.push({t:'Herniation',go:()=>{tbase();$('#xvnote')&&($('#xvnote').textContent=XV.hern())},x:()=>pf?'The posterior fossa mass can push the cerebellum up through the tentorial notch (upward herniation) or the tonsils down into the foramen magnum.':'A temporal clot sits right next to the tentorial edge: the uncus herniates early, sometimes before the ICP is very high. Watch for a dilated pupil on the side of the clot.'});
@@ -4119,7 +4119,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
 <script type="text/x-brainwait" src="cases2.js?v=221" defer></script>
-<script type="text/x-brainwait" src="cases3.js?v=221" defer></script>
+<script type="text/x-brainwait" src="cases3.js?v=371" defer></script>
 <script type="text/x-brainwait" src="cases4.js?v=241" defer></script>
 <script type="text/x-brainwait" src="cases5.js?v=214" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
@@ -4133,7 +4133,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="viewfav.js?v=350" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="casedeep.js?v=305" defer></script>
+<script type="text/x-brainwait" src="casedeep.js?v=371" defer></script>
 <script type="text/x-brainwait" src="qzcount.js?v=1" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
@@ -4161,7 +4161,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bvitals.js?v=3"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=364"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=368"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=371"></script>
 <script type="text/x-brainwait" src="walktx.js?v=368"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=368"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=360"></script>
