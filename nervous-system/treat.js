@@ -2,8 +2,8 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=282';
-import {popup} from './xsec.js?v=282';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=341';
+import {popup} from './xsec.js?v=341';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -13,7 +13,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const WHY = {
   smr:'Protect the spine until injury is excluded: collar or blocks, flat, log roll. Prevents a second injury.',
   mri:'MRI shows the cord, discs, hematoma, abscess and ligaments; it is the test for any cord or cauda equina picture.',
-  ct:'Fast CT of the spine shows fractures and alignment; done first in trauma.',
+  ctP:'Shows the retroperitoneal hematoma, its size and whether it is still bleeding.', ctHip:'Shows a concentric joint, loose fragments and an acetabular fracture after the hip is back in.', ct:'Fast CT of the spine shows fractures and alignment; done first in trauma.',
   map:'Keep MAP 85 to 90 mmHg for the first week: the injured cord loses autoregulation and hypotension extends the injury.',
   atro:'High cord injury removes sympathetic tone (T1-T4 cardiac): vagal bradycardia, worst with suctioning. Atropine ready.',
   vc:'Measure vital capacity and negative inspiratory force every few hours: below 20 mL/kg (or NIF weaker than -30) means the diaphragm is failing.',

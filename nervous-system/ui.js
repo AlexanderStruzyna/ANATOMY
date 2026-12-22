@@ -1,19 +1,21 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
-import * as C from './core.js?v=282';
+import * as C from './core.js?v=341';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=282';
-import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=282';
-import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=282';
-import {TID} from './tidbits.js?v=282';
-import {IMG, imgsFor} from './images.js?v=282';
-import {popup} from './xsec.js?v=282';
-import {XCATS, XP} from './examdata.js?v=282';
+import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=341';
+import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=341';
+import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=341';
+import {TID} from './tidbits.js?v=341';
+import {IMG, imgsFor} from './images.js?v=341';
+import {popup} from './xsec.js?v=341';
+import {XCATS, XP} from './examdata.js?v=341';
+import * as STG from './stage3d.js?v=341';
+import {ACT} from './stagecases.js?v=341';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
 const Q = new URLSearchParams(location.search);
 export const APP = {case:null, st:evaluate([]), map:'none', tool:'pin', labels:true, mod:'pt', xcat:'ks', xdots:true, xsel:null};
-let XPOS = null; fetch('points.json?v=282').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
+let XPOS = null; fetch('points.json?v=341').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
 window.__APP = APP;
 C.init($('#stage'));
 
@@ -58,7 +60,7 @@ export function setMap(k) {
   if (['derm', 'cut', 'def'].includes(k)) { if (!S.layer.skin) { C.setLayer('skin', true); seeOn(!APP.case?.zoster && APP.tab !== 'exam'); APP.skinAuto = 1; syncLayerBoxes(); } }
   else if (APP.skinAuto && APP.tab !== 'exam') { C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); }
   if (k === 'myo' || k === 'weak') { if (!S.layer.muscle) { C.setLayer('muscle', true); APP.musAuto = 1; } } else if (APP.musAuto) { C.setLayer('muscle', false); APP.musAuto = 0; syncLayerBoxes(); }
-  hud(); legend(); import('./keys.js?v=282').then(m => m.refreshKey(APP)).catch(() => {});
+  hud(); legend(); import('./keys.js?v=341').then(m => m.refreshKey(APP)).catch(() => {});
 }
 function paintAll() {
   const k = APP.map, D = DERMS(), CT = CUTS(), st = APP.st, sel = APP.selDerm;
@@ -97,10 +99,10 @@ function seeOn(v) { C.setSee(v); bSee.setAttribute('aria-pressed', !!v); }
 tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b => { C.setGhost(!S.ghost); b.setAttribute('aria-pressed', !!S.ghost); }, false);
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
-tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=282').then(m => m.openKey(APP)));
+tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=341').then(m => m.openKey(APP)));
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
-tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=282').then(m => m.openX(APP)));
-tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=282').then(m => m.openP(APP)));
+tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=341').then(m => m.openX(APP)));
+tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=341').then(m => m.openP(APP)));
 tbtn('↺ Reset', 'Clear the case, maps and highlights and return to the whole body', () => reset());
 function setSpineCut(on) {
   APP.cut = on; bCut.setAttribute('aria-pressed', on);
@@ -136,7 +138,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); APP.tab = t.dataset.p; showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=282').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=282').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') stageOff(); else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=341').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=341').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -167,16 +169,13 @@ export function loadCase(id, opts = {}) {
   APP.st = evaluate(c.les, {phase:c.phase || 'chronic'});
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
   const d = $(`#caselist details[data-g="${c.g}"]`); if (d) d.open = true;
-  show3D(c); paintAll(); renderCaseBox(); renderExam(); hud();
-  if (!opts.noView) { if (c.view) caseView(c); }
-  if (S.layer.skin && APP.tab !== 'exam') seeOn(!c.zoster);
-  if (APP.map === 'none' && !c.zoster) setMap(c.les.some(l => l.type === 'nerve' || l.type === 'root' || l.type === 'plexus') && !c.les.some(l => l.type === 'cn') ? 'def' : 'def');
-  if (c.cut && !APP.cut) setSpineCut(true); if (!c.cut && APP.cut && !opts.keepCut) setSpineCut(false);
-  if (c.zoster) { setMap('none'); C.setLayer('skin', true); APP.skinAuto = 1; seeOn(false); syncLayerBoxes(); }
-  import('./xsec.js?v=282').then(m => m.refresh(APP));
-  if (APP.tab === 'chal') import('./treat.js?v=282').then(m => m.renderTreat(APP));
+  STG.stop(true); show3D(c); renderCaseBox(); renderExam();
+  setMap('none'); if (APP.cut && !opts.keepCut) setSpineCut(false);
+  if (APP.tab !== 'exam') stageOn(c, {noView:opts.noView}); else if (c.view && !opts.noView) caseView(c);
+  import('./xsec.js?v=341').then(m => m.refresh(APP));
+  if (APP.tab === 'chal') import('./treat.js?v=341').then(m => m.renderTreat(APP));
   if (opts.jump) jumpToCase();
-  import('./keys.js?v=282').then(m => m.refreshKey(APP)).catch(() => {});
+  import('./keys.js?v=341').then(m => m.refreshKey(APP)).catch(() => {});
 }
 // picking a case from the list jumps straight to its details (the box below the list), on phones and computers
 function jumpToCase() {
@@ -187,15 +186,15 @@ function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
   b.append(el('div', {class:'bar cnav'}, el('button', {class:'btn sm', on:{click:() => { $('#caselist').scrollIntoView({block:'start', behavior:'smooth'}); }}}, '↑ All cases'),
     innerWidth <= 960 ? el('button', {class:'btn sm', on:{click:() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'})}}, '👁 See the body') : null,
-    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=282').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
+    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=341').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
-  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=282').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
+  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=341').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
-    el('button', {class:'btn go', on:{click:() => { show3D(c); caseView(c); }}}, 'Show the lesion'),
+    el('button', {class:'btn go', on:{click:() => { stageOn(c); if (innerWidth <= 960) $('#stage').scrollIntoView({block:'start', behavior:'smooth'}); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),
     el('button', {class:'btn', on:{click:() => openTab('chal')}}, '🎯 Treat'),
-    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=282').then(m => m.openX(APP))}}, 'Cord section') : null,
-    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=282').then(m => m.openP(APP))}}, 'Plexus map') : null);
+    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=341').then(m => m.openX(APP))}}, 'Cord section') : null,
+    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=341').then(m => m.openP(APP))}}, 'Plexus map') : null);
   b.append(row);
   if (imgsFor('case:' + c.id).length) { const pi = el('div', {class:'pimg'}); b.append(el('h3', {}, '🩻 Real imaging'), pi); showImgs(pi, 'case:' + c.id); }
   b.append(el('h3', {}, 'What to know'), el('ul', {}, ...c.key.map(k => el('li', {}, k))));
@@ -219,7 +218,7 @@ function findings() {
 }
 function mrcMini() {
   return el('div', {class:'legend mrcmini'}, el('b', {}, 'MRC: '), ...[0, 1, 2, 3, 4, 5].map(g => el('span', {title:GRADE[g]}, el('span', {class:'grade g' + g}, String(g)), ' ' + ['none', 'flicker', 'no gravity', 'vs gravity', 'some resistance', 'normal'][g])),
-    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=282').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
+    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=341').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
 }
 const rxShort = g => ['0', '1+', '2+', '3+', '4+'][g];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -305,6 +304,23 @@ function interpY(i) { // vertebral centres measured in the pack (see tools/canal
   const Y = [148.1, 146.2, 144.6, 143.2, 142.0, 140.6, 139.2, 137.8, 136.0, 134.0, 131.8, 129.2, 126.6, 123.7, 120.8, 117.8, 115.0, 111.9, 108.6, 105.6, 102.8, 99.7, 96.8, 93.9]; return Y[i]; }
 function canalZ(y) { const c = S.N.canal; for (let i = 0; i < c.length - 1; i++) if (y <= c[i][1] && y >= c[i + 1][1]) { const t = (c[i][1] - y) / (c[i][1] - c[i + 1][1]); return c[i][2] + (c[i + 1][2] - c[i][2]) * t; } return 5; }
 
+// ---------------- the case on the body (stage3d.js) ----------------
+// builds the real problem in 3D. The Exam tab needs a plain body to tap on, so the stage closes there and comes back on the other tabs
+const stageHooks = {
+  map:m => {   // m: the kind of feeling to draw on glass skin, null: back to the plain case
+    const rash = STG.state()?.rash; if (m) APP.mod = m; APP.map = m ? 'def' : 'none';
+    const on = !!m || !!rash; if (on !== S.layer.skin) { C.setLayer('skin', on); APP.skinAuto = on ? 1 : 0; syncLayerBoxes(); }
+    C.skinGlass(on ? 1 : 0); if (on) C.setSee(true); if (m) paintAll(); else if (rash) paintRash(rash); else paintAll(); hud(); legend();
+  },
+  top:() => { const h = $('#hud'), c = $('#chip'); return Math.max(h.offsetHeight ? h.offsetTop + h.offsetHeight : 0, c.offsetTop + c.offsetHeight); }
+};
+function paintRash([root, side, old]) {
+  const D = DERMS(), p = S.skin.geo.attributes.position.array;
+  C.paintSkin((i, d, c, dist, s) => { if (D[d] !== root || s !== side) return null; const n = Math.sin(p[i * 3] * 7.1) * Math.sin(p[i * 3 + 1] * 6.3) * Math.sin(p[i * 3 + 2] * 5.7); return old ? [0.72, 0.5, 0.46, n > 0 ? 0.8 : 0.55] : n > 0.25 ? [0.95, 0.85, 0.8, 1] : [0.85, 0.2, 0.2, 0.85]; });
+}
+function stageOn(c, opts = {}) { show3D(c); C.clearMarks(); S.showParts = new Set(); C.setSee(false); STG.start(APP, c, stageHooks, {...opts, ready:() => stageHooks.map(null)}); if (STG.active()) stageHooks.map(null); hud(); }
+function stageOff() { if (!STG.active()) return; STG.stop(); C.skinGlass(0); APP.map = 'none'; if (APP.case) show3D(APP.case); paintAll(); hud(); }
+
 // ---------------- HUD (top-left chip and bottom notes) ----------------
 function hud() {
   const c = APP.case;
@@ -354,7 +370,7 @@ C.on('pick', h => {
   } else if (h.cord) {
     const y = h.point.y; const seg = Object.entries(S.N.seg).reduce((b, [k, v]) => Math.abs(v.y - y) < Math.abs(b[1] - y) ? [k, v.y] : b, ['', 999])[0];
     title = 'Spinal cord: ' + seg + ' segment'; html = `<p>At this height the cord segment is <b>${seg}</b>, which lies about ${segVsVert(seg)}. The cord ends at the conus (about L1-L2); below that only roots (cauda equina).</p>`;
-    btns.push(['Cross-section here', () => import('./xsec.js?v=282').then(m => { APP.xlevel = seg; m.openX(APP); })]);
+    btns.push(['Cross-section here', () => import('./xsec.js?v=341').then(m => { APP.xlevel = seg; m.openX(APP); })]);
     tid = TID._cord; imgKey = 'cord';
     fly = () => new THREE.Box3().setFromCenterAndSize(h.point, new THREE.Vector3(8, 14, 8));
   } else if (h.part) {
@@ -672,7 +688,7 @@ function focusNerve(d) {
 const LB = $('#labels'), pool = [];
 C.onFrame(() => {
   let n = 0; const items = [];
-  if (APP.labels) {
+  if (APP.labels && !STG.active()) {
     const seen = new Set();
     for (const k of S.hl) { const ob = S.nerves[k]; if (!ob || !ob.mesh.visible || seen.has(ob.d.n)) continue; seen.add(ob.d.n); items.push([ob.curve.getPointAt(0.55), ob.d.n.replace(/ \(.*\)$/, ''), 'k']); }
     for (const nv of APP.st.nerveVis) { const ob = S.nerves[nv.k + '_' + nv.side]; if (ob) items.push([ob.curve.getPointAt(Math.min(1, SITE_U[nv.k]?.[nv.site] ?? 0.5)), 'Lesion: ' + (NERVES[nv.k]?.sites?.find(s => s[0] === nv.site)?.[1] || NERVES[nv.k]?.n || ''), 'les']); }
@@ -702,10 +718,11 @@ function renderAbout() {
 
 // ---------------- reset and start ----------------
 export function reset() {
+  STG.stop(); C.skinGlass(0);
   APP.case = null; APP.st = evaluate([]); APP.selDerm = null; C.clearPulses(); C.clearMarks(); C.clearNerveStates(); C.paintCord(null); C.highlight([]);
   S.showParts = new Set(); setMap('none'); C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').classList.remove('on');
-  import('./xsec.js?v=282').then(m => m.refresh(APP));
+  import('./xsec.js?v=341').then(m => m.refresh(APP));
 }
 renderCases(); renderAbout();
 C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {
@@ -726,27 +743,46 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  const nerveKeys = c => (c.hl || []).filter(k => C.S.nerves && C.S.nerves[k]);
-  let pulseT = 0;
-  const pulses = c => { clearInterval(pulseT); const ks = nerveKeys(c).slice(0, 4); if (!ks.length) return; let n = 0;
-    const fire = () => { ks.forEach((k, i) => C.impulse([{k}], i % 2 ? 's' : 'm', 60, {delay:i * 160})); if (++n > 4) clearInterval(pulseT); }; fire(); pulseT = setInterval(fire, 1800); };
-  const closeOn = c => { const ks = nerveKeys(c); if (!ks.length) return caseView(c); const b = C.centerOf(ks); if (b.isEmpty()) return caseView(c);
-    const cen = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), v = VIEWS[c.view] || VIEWS.body, dir = [...v.dir]; if (c.side === 'L') dir[0] = -dir[0];
-    C.flyTo(cen, Math.max(18, Math.min(90, sz.length() * 1.3)), new THREE.Vector3(...dir)); };
+  // real tests only (a treatment such as "elective intubation" is not a test); the right ones for this case come first
+  const isTest = k => /^(scan|ncs|lp|us|angio|blood|biopsy|monitor|vc|pressure|exam)$/.test(ACT[k] || '');
+  const tests = c => [...new Set([...(c.tx?.steps || []), ...(c.tx?.ok || [])])].filter(isTest).map(k => NTX[k] || k);
+  // the step box shows the same magnified 3D view as the model, not a stock picture of another disease
+  const mag = (G, p) => {
+    const c = G.ctx, u = d => Math.min(1, Math.max(0, (G.lt - d) / 4)), T0 = p.T0 || 0, T = T0 + ((p.T1 ?? T0) - T0) * u(1), g = u(.8), L = p.full ? 1 : g * g * (3 - 2 * g);
+    const pic = STG.picture(p.id, c.canvas.clientWidth || 600, (c.canvas.clientWidth || 600) * .6, L, T, G.t); G.bg('#0c141b', '#0c141b');
+    if (!pic) return; c.drawImage(pic.cv, 0, 0, 1000, 600);
+    if (G.lab) { const spots = [[250, 110], [750, 500], [250, 500]]; (pic.labs || []).forEach((l, i) => { const x = l.x * 1000, y = l.y * 600; if (x > 0 && x < 1000 && y > 0 && y < 600) G.label(x, y, l.t, spots[i][0], spots[i][1], {}); }); G.title(p.title); }
+  };
+  const tune = (steps, n, c) => {
+    const m = STG.magInfo(c); if (!m) return; const at = steps.findIndex(s => s.sy.k === 'cause'); if (at < 0) return;
+    Object.assign(steps[at], {t:'What goes wrong' + (/cut across/.test(m.title) ? '' : ': ' + m.title), lv:'Magnified', anim:'mag', p:{id:c.id, title:m.title}});
+    const isT = s => s.sy.k === 'tx' && s.sy.tx && !isTest(s.sy.tx), tx = steps.map(isT).lastIndexOf(true);
+    // tests: the right picture for this test and this part of the body; anything without one shows the problem itself, magnified
+    const reg = STG.isHead(c) || c.les.some(l => /^(brain|stem|cn)$/.test(l.type)) ? 'head' : null, full = (s, name, x) => Object.assign(s, {anim:'mag', p:{id:c.id, title:name, full:1, ...x}});
+    const testPic = (s, k) => {
+      const name = NTX[k] || k, a = ACT[k], w = name.toLowerCase(); if (a === 'ncs') return Object.assign(s, {anim:'tests', p:{kind:'nerve', title:name}}); if (a === 'blood') return Object.assign(s, {anim:'tests', p:{kind:'lab', title:name}});
+      if (a === 'monitor' && /ecg/.test(w)) return Object.assign(s, {anim:'tests', p:{kind:'ecg', title:name}}); const kind = a === 'us' || /duplex|ultrasound/.test(w) ? 'us' : a !== 'scan' ? null : /\bmri\b/.test(w) && !/^ct/.test(w) ? 'mri' : /x-ray/.test(w) ? 'xray' : /^ct|\bct\b/.test(w) && !/^mri/.test(w) ? 'ct' : 'mri'; if (!kind || !window.WalkScan) return full(s, name);
+      const chest = /ct chest/.test(w) && !/mri/.test(w), f = reg && !chest ? {reg:'head', fnd:''} : window.WalkScan.of('nervous-system', kind, c.t, name); if (chest) Object.assign(f, {reg:'chest', fnd:''}); if (k === 'echoV') Object.assign(f, {reg:'heart', fnd:''}); if (f.fnd === 'disc' && c.les.some(l => l.type === 'cord')) f.fnd = 'cord'; Object.assign(s, {anim:'tests', p:{kind, title:name, ...f}});
+    };
+    const first = [...(c.tx?.steps || []), ...(c.tx?.ok || [])].find(isTest), heals = (c.tx?.steps || []).filter(k => !isTest(k));
+    for (const s of steps) {
+      if (s.sy.k === 'test' && first) testPic(s, first); if (s.sy.k !== 'tx' || !s.sy.tx) continue; const k = s.sy.tx, a = ACT[k] || 'drug', name = NTX[k] || k; if (isTest(k)) { testPic(s, k); s.lv = 'Tests'; s.three = 'What the test looks at'; continue; }
+      const i = heals.indexOf(k), T0 = i / heals.length * m.rec, T1 = (i + 1) / heals.length * m.rec;
+      if (a === 'decomp' && !/^(rt|onc)$/.test(k)) Object.assign(s, {anim:'tx_surgery', p:{title:name}}); else if (k === 'lysis') Object.assign(s, {anim:'tx_anticoag', p:{lysis:1, title:name}});
+      else if (/^tx_(assess|generic|surgery|drain|fluids)$/.test(s.anim) || /^(turn|sit|eye|bedrest|foot|swim|coil|orth|mortT|vRehab|mdt|ttbRx|pud2|mob|hemin|pam|naRe|reduce|hipR|sling|plex)$/.test(k) || /^(stop|exam|care|gas|cool|inj)$/.test(a)) full(s, name, {T0, T1});
+    }
+    if (m.heal && tx > 0) steps.splice(tx + 1, 0, {t:'Up close: what treatment changes', lv:'Magnified', anim:'mag', p:{id:c.id, title:m.title, full:1, T0:0, T1:Math.max(m.rec, .55)}, d:m.heal + '.', tx:true, sy:{k:'heal'}});
+  };
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
+    window.WalkGen.anims.mag = mag;
     window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id],
       norm:c => ({title:c.t, story:c.story, mech:[c.sum + '.', ...(c.key || [])].join(' '), find:c.key || [], signs:[c.sum, ...(c.key || []).slice(0, 2)],
-        dx:(c.tx?.ok || []).filter(k => /mri|ct|ncs|emg|lp|scan|xray|test|level|study|culture|blood/i.test(k + ' ' + (NTX[k] || ''))).map(k => NTX[k] || k),
-        tx:(c.tx?.steps || []).map(k => ({n:NTX[k] || k, why:'', k})), pearl:(c.key || [])[0] || '', heal:false,
+        dx:tests(c),
+        tx:(c.tx?.steps || []).map(k => ({n:NTX[k] || k, why:'', k})), pearl:(c.key || [])[0] || '', heal:false, noScene:true,
         stages:['Day 1', 'Week 1', 'Week 4', 'Month 3', 'Month 6']}),
-      sync:(sy, c) => {
-        if (APP.case?.id !== c.id) return; clearInterval(pulseT);
-        if (sy.k === 'wide' || sy.k === 'after') view('body');
-        else if (sy.k === 'organ') { closeOn(c); pulses(c); }
-        else if (sy.k === 'find') { caseView(c); pulses(c); }
-        else caseView(c);
-      }, close:() => clearInterval(pulseT)});
+      sync:(sy, c, i, step) => { if (APP.case?.id !== c.id) return; if (!STG.active()) stageOn(c, {noView:true}); STG.act(sy, step, c); },
+      tune, unfollow:() => STG.rest(), close:() => STG.rest()});
   };
   setup();
 }

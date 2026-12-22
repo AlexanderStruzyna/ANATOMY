@@ -314,7 +314,7 @@
     } else if (kind === 'scope') { c.fillStyle = '#2a0a0e'; c.beginPath(); c.arc(500, 300, 250, 0, TAU); c.fill(); const g = c.createRadialGradient(500, 300, 20, 500, 300, 250); g.addColorStop(0, '#f0a0a0'); g.addColorStop(.6, '#c05a60'); g.addColorStop(1, '#3a0a10'); c.fillStyle = g; c.beginPath(); c.arc(500, 300, 245, 0, TAU); c.fill();
       c.fillStyle = '#1a0408'; c.beginPath(); c.ellipse(500 + 20 * Math.sin(G.t * .5), 300, 60 + 20 * f, 50, 0, 0, TAU); c.fill(); G.glow(560, 340, 40, '#ffffff', .4); if (G.lab) G.label(560, 340, 'Seen directly through the scope', 780, 560, {});
     } else if (kind === 'nerve') { c.fillStyle = '#060b10'; c.fillRect(60, 120, 880, 360); G.wave(80, 230, 840, 60, u => u > .15 && u < .3 ? Math.sin((u - .15) / .15 * TAU) : 0, '#5fd0ff', 3); G.wave(80, 380, 840, 60 * (1 - .6 * f), u => u > .15 + .15 * f && u < .3 + .15 * f ? Math.sin((u - .15 - .15 * f) / .15 * TAU) : 0, '#ffb04a', 3);
-      if (G.lab) { G.text(120, 160, 'Normal side', {fs: 15, al: 'left', col: '#5fd0ff'}); G.text(120, 310, 'Affected side: smaller and later', {fs: 15, al: 'left', col: '#ffb04a'}); }
+      if (G.lab) { G.text(120, 160, 'Normal nerve', {fs: 15, al: 'left', col: '#5fd0ff'}); G.text(120, 310, 'This patient: smaller and later', {fs: 15, al: 'left', col: '#ffb04a'}); }
     } else { // blood draw into tubes, then the analyzer reading out
       const cols = ['#c8242c', '#7a3fa0', '#2a7ac8', '#f0c020', '#5a8a5a'];
       cols.forEach((col, i) => { const x = 160 + i * 90, fill = clamp(f * 1.6 - i * .15); c.fillStyle = 'rgba(220,235,245,.25)'; c.fillRect(x, 160, 50, 240); c.fillStyle = col; c.fillRect(x, 160, 50, 30); c.fillStyle = '#8a1018'; c.fillRect(x + 4, 400 - 200 * fill, 42, 200 * fill); });
@@ -580,7 +580,7 @@
     // 1 the patient
     steps.push({t: 'The patient', lv: 'The patient', anim: 'patient', p: {...mon, signs: (c.signs?.length ? c.signs : c.find || []).slice(0, 4).map(s => short(s, 60)), distress, o2: v.spo2 && v.spo2 < 92 ? 'nc' : null, posture: mon.rr > 24 ? 'semi' : null}, d: esc(c.story || ''), sy: {k: 'wide'}});
     // 2-3 what goes wrong: the sim's own scenes first
-    const ms = sentences(c.mech), sc = matchScenes(c.title, [c.mech, c.story].join(' '));
+    const ms = sentences(c.mech), sc = c.noScene ? [] : matchScenes(c.title, [c.mech, c.story].join(' '));
     // healing scenes belong after the treatment, not under "what goes wrong"
     const healS = sc.find(s => /heal|remodel|recover/i.test(s.title)), sc2 = c.mechKind ? [] : sc.filter(s => s !== healS);
     const cellS = sc2.find(s => s.lv === 'Cell') || sc2[0], orgS = sc2.find(s => s !== cellS && s.lv !== 'Cell') || (sc2[1] !== cellS ? sc2[1] : null);
@@ -616,8 +616,9 @@
       a('HR', 'hr', '#5fe08a', 30, 180); a('SBP', 'sbp', '#ff9ab0', 40, 200); a('RR', 'rr', '#ffe066', 0, 50); a('SpO₂', 'spo2', '#5fd0ff', 60, 100, '%');
       steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 18)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     } else steps.push({t: 'Afterward', lv: 'Afterward', anim: 'heal', p: {what: c.heal ? 'Healing' : 'Function', stages: c.stages}, d: esc(c.watch || (c.comp?.length ? 'Watch for: ' + c.comp.slice(0, 3).join('; ') + '.' : '')), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
+    if (cfg.tune) try { cfg.tune(steps, c, raw); } catch (e) { console.warn('walkgen tune', e); }   // a simulator can swap in its own pictures
     // every step says which part of the 3D model it moves to
-    for (const s of steps) s.three = s.three || ({wide: 'The whole patient', cause: 'Close-up on the problem', organ: 'The organ around it', find: 'Where the findings are', test: 'What the test looks at', tx: 'The treatment on the model', after: 'Back to the whole view'})[s.sy.k];
+    for (const s of steps) s.three = s.three || ({wide: 'The whole patient', cause: 'Close-up on the problem', organ: 'The organ around it', find: 'Where the findings are', test: 'What the test looks at', tx: 'The treatment on the model', heal: 'The problem as it heals', after: 'Back to the whole view'})[s.sy.k];
     return {title: c.title, steps, _c: c, _raw: raw};
   }
 
@@ -629,6 +630,7 @@
         build: id => build(cfg, id),
         sync: (steps, i, cur) => { const s = steps[i]; if (!s || !cfg.sync) return; try { cfg.sync(s.sy || {}, cur._raw, i, s); } catch (e) { console.warn('walkgen sync', e); } },
         reset: cur => { try { cfg.reset && cfg.reset(cur._raw); } catch (e) {} },
+        unfollow: () => { try { cfg.unfollow && cfg.unfollow(); } catch (e) {} },
         closed: () => { try { cfg.close && cfg.close(); } catch (e) {} }});
       return true;
     };
