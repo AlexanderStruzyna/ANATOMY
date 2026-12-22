@@ -40,7 +40,7 @@
   var PLV = 'ut_R ut_L iia_R iia_L eia_R eia_L eiv_R eiv_L iepi_R iepi_L obt_R obt_L svesa_R svesa_L gona_R gona_L gonv_R gonv_L', PLN = 'n_obt_R n_obt_L n_gf_R n_gf_L p_shp n_hyp_R n_hyp_L',
     NKV = 'stha_R stha_L itha_R itha_L cca_R cca_L ij_R ij_L ej_R ej_L ajv_R ajv_L sthv_R sthv_L eca_R ling_R fac_R', NKN = 'cn10_R cn10_L cn10_rl_R cn10_rl_L cn10_sle_R cn10_sle_L cn12_R n_ansa_s_R n_ansa_i_R n_phr_R n_phr_L symp_R',
     CHV = 'ita_R ita_L azygos brona_R brona_L', CHN = 'n_phr_R n_phr_L cn10_R cn10_L cn10_rl_L',
-    X = {rhemi:['gona_R gonv_R', ''], hartmann:['gona_L gonv_L iia_L eia_L', 'p_shp n_hyp_L'], openappy:['iepi_R dcia_R', 'n_iin_R n_ihy_R'],
+    X = {rhemi:['gona_R gonv_R', ''], hartmann:['gona_L gonv_L iia_L eia_L', 'p_shp n_hyp_L'], openappy:['dcia_R', 'n_iin_R n_ihy_R'],
       aaa:['ima ra_R ra_L rv_R rv_L gona_R gona_L gonv_L luma2_R luma2_L luma3_R luma3_L luma4_R luma4_L lumv3_L iia_R iia_L', 'p_shp n_hyp_R n_hyp_L symp_L'], nephrectomy:['adrv_L gona_L gonv_L luma2_L lumv2_L ima iphr_L sma', 'n_ihy_L n_iin_L n_gf_L'],
       hyster:[PLV, PLN], csection:[PLV, 'n_iin_R n_iin_L n_ihy_R n_ihy_L'], kidtx:['iia_R iepi_R dcia_R gona_R gonv_R obt_R svesa_R', 'n_gf_R n_lfcn_R n_fem_R n_obt_R'],
       thyroid:[NKV, NKN], trach:['itha_R itha_L ajv_R ajv_L cca_R cca_L ij_R ij_L bct', 'cn10_rl_R cn10_rl_L cn10_R cn10_L'], cric:['stha_R stha_L ajv_R ajv_L cca_R cca_L', 'cn10_sle_R cn10_sle_L cn10_rl_R cn10_rl_L'], cea:['stha_R ling_R fac_R occa_R apha_R facv_R ej_R', 'cn10_sle_R n_ansa_i_R cn7_marginal_R cn7_cervical_R n_ga_R symp_R'], acdf:['stha_R itha_R cca_R ij_R vert_R vert_L', 'cn10_R cn10_rl_R cn10_sle_R symp_R n_ansa_s_R'],
