@@ -58,7 +58,7 @@ window.ORGAN_PARTS = {
   ['Right lower lobe', 'Below the oblique fissure, against the diaphragm.', 'Ventilation.', 'Most aspiration goes to the right lower lobe (superior segment when supine, basal segments when upright).'],
   ['Left upper lobe and lingula', 'Above the oblique fissure; the lingula is the tongue-like lower part (homologue of the middle lobe).', 'Ventilation.', 'Lingular consolidation blurs the left heart border.'],
   ['Left lower lobe', 'Below the oblique fissure, behind the heart.', 'Ventilation.', 'Left lower lobe collapse: sail sign behind the heart, common after cardiac surgery.'],
-  ['Oblique and horizontal fissures', 'Pleura-lined clefts between lobes.', 'Let lobes move independently.', 'Fluid in a fissure can mimic a mass (pseudotumour).'],
+  ['Oblique and horizontal fissures', 'Pleura-lined clefts between lobes.', 'Let lobes move independently.', 'Fluid in a fissure can mimic a mass (pseudotumor).'],
   ['Azygos lobe', 'Variant (about 1%) where the azygos vein cuts into the right upper lobe.', 'Normal variant.', 'Curved line in the right upper zone on X-ray.'],
  ]],
  ['Bronchopulmonary segments', [

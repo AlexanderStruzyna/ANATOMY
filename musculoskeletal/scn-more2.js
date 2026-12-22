@@ -289,7 +289,7 @@ export default [
 {id:'lumbar-stenosis', t:'Lumbar spinal stenosis', r:'tlspine', k:'nerve', a:'R', syn:'neurogenic claudication shopping cart sign older adult leg pain walking narrow canal',
  sum:'Age-related narrowing of the lumbar spinal canal squeezes the nerves, causing leg pain when standing or walking.',
  mech:'Disc bulging, facet joint arthritis and thickened ligamentum flavum.',
- pres:['Leg pain, heaviness or tingling with walking, eased by sitting or leaning forward', 'Can walk further leaning on a stretcher'],
+ pres:['Leg pain, heaviness or tingling with walking, eased by sitting or leaning forward', 'Can walk further leaning on a shopping cart'],
  exam:['Often normal at rest', 'Check pulses to separate from vascular claudication'],
  img:'MRI of the lumbar spine.', cls:'Central, lateral recess, foraminal.',
  mgmt:['Physiotherapy, activity pacing, pain relief', 'Epidural steroid injection', 'Decompression surgery for persistent disabling symptoms'],

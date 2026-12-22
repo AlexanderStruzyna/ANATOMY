@@ -18,7 +18,7 @@ export const SCEN3 = [
  tx:[{label:'Rest and sublingual nitroglycerin', set:{st:null, hr:72, vit:{hr:72, sbp:124, dbp:76, ci:2.8, svo2:70, rr:14}, vis:{inf:{lad:0}, kin:{lad:1}}}, note:'Lower heart rate and preload cut oxygen demand; the ST depression resolves within minutes.'},
   {label:'PCI with a drug-eluting stent to the LAD', set:{st:null, hr:70, vis:{inf:{lad:0}, kin:{lad:1}, stent:['lad']}}, note:'Opens the narrowing. In stable disease PCI relieves angina but does not lower death or MI rates compared with optimal medicines (ISCHEMIA trial); it is for symptoms or high-risk anatomy.'}]},
 
-{id:'stentthromb', g:'Acute coronary syndromes', title:'Stopped his antiplatelet 5 days after a stent: stent thrombosis', rhythm:'stach', hr:108, st:'lad', lead:'V2',
+{id:'stentthromb', g:'Acute coronary syndromes', title:'Stopped his antiplatelet 2 weeks after a stent: stent thrombosis', rhythm:'stach', hr:108, st:'lad', lead:'V2',
  vit:V({hr:108, sbp:96, dbp:60, spo2:94, cvp:10, paop:20, ci:2.1, svo2:56, rr:24}), vis:{inf:{lad:0.85}, kin:{lad:0.25}, clot:['lad'], stent:['lad']}, view:'front',
  sum:'A 58-year-old had a drug-eluting stent in the proximal LAD 3 weeks ago. He stopped his ticagrelor last week because of nosebleeds and breathlessness. Now crushing chest pain and anterior ST elevation.',
  find:['ST elevation V1 to V4 in the territory of the stent', 'Acute stent thrombosis: highest risk in the first month; commonest cause is stopping dual antiplatelet therapy early', 'Mortality is high (up to 1 in 3) because the occlusion is sudden and proximal'],

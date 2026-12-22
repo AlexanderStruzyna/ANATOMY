@@ -207,7 +207,7 @@ export const BANK = [
     ['Blow cool air into the cast with a hair dryer on the cool setting', 'Cool air relieves itching safely. Objects pushed under the cast scratch the skin and cause infection or pressure sores.'],
     [['Slide a knitting needle or ruler under the cast to scratch', 'This can break the skin and cause infection.'], ['Pour powder or lotion into the cast', 'Powder and lotion cake and irritate the skin.'], ['Remove the cast for a few minutes at night', 'Only the clinical team should remove a cast.']]),
   Q('nurse', 'hip', 'What should parents be taught about a Pavlik harness for hip dysplasia in a baby?',
-    ['Keep it on and leave the straps as set', 'The harness holds the hips flexed and abducted so the socket can form. Put the diaper (diaper) under the straps. Full answer: Keep it on all the time unless told otherwise, do not adjust the straps, and check the skin under them daily.'],
+    ['Keep it on and leave the straps as set', 'The harness holds the hips flexed and abducted so the socket can form. Put the diaper under the straps. Full answer: Keep it on all the time unless told otherwise, do not adjust the straps, and check the skin under them daily.'],
     [['Take it off every night so the baby can sleep', 'Taking it off lets the hip slip out of the socket.'], ['Tighten the straps whenever the baby grows', 'Only the clinic adjusts the straps.'], ['Rub lotion under the straps to stop chafing', 'Lotion softens the skin and increases breakdown.']], 'scn:ddh'),
 
   // ---------------- acute care ----------------

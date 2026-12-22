@@ -1,7 +1,7 @@
 // Short clinical and anatomical pearls shown in the info box when a structure is selected.
 // Keys are nerve keys without the _R/_L suffix (numbers and level suffixes are stripped when looking up),
 // cranial nerves as cn1..cn12, and _group defaults.
-import {TID3} from './tidbits3.js?v=360';
+import {TID3} from './tidbits3.js?v=383';
 export const TID = {
   // ----- defaults -----
   _root:'Dorsal roots are purely sensory and ventral roots purely motor (Bell-Magendie law). Root pain is sharp, shooting and follows a dermatome; a reflex drop points to the level faster than sensation does.',
@@ -54,7 +54,7 @@ export const TID = {
   n_slca:'The "regimental badge" patch over the lower deltoid: numbness here after a shoulder dislocation means axillary nerve injury. Always test it before and after reduction.',
   n_ax:'The axillary nerve wraps round the surgical neck of the humerus with the posterior circumflex humeral artery, and is injured in about 5 to 10% of anterior shoulder dislocations.',
   n_musc:'The musculocutaneous nerve pierces coracobrachialis. Isolated injury is rare (heavy lifting, shoulder surgery): weak elbow flexion with a numb lateral forearm.',
-  n_lcfa:'The lateral cutaneous nerve of the forearm is the end of the musculocutaneous nerve. It can be injured by venepuncture in the cephalic vein at the elbow.',
+  n_lcfa:'The lateral cutaneous nerve of the forearm is the end of the musculocutaneous nerve. It can be injured by venipuncture in the cephalic vein at the elbow.',
   n_mcf:'The medial cutaneous nerve of the forearm comes straight from the medial cord (C8-T1): numb medial forearm points to the cord or roots, not the ulnar nerve.',
   n_mca:'The medial cutaneous nerve of the arm (T1) joins the intercostobrachial nerve to supply the inner arm.',
   n_icb:'The intercostobrachial nerve (T2) is often cut during axillary node dissection: numbness of the inner upper arm after breast surgery.',

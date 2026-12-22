@@ -22,7 +22,7 @@ export const DEV = {
     ins:'Ultrasound-guided into the basilic (or brachial) vein above the elbow; the basilic vein is preferred because it is large and away from the artery and median nerve.',
     tip:'Lower SVC or cavoatrial junction, confirmed by ECG tip tracking or CXR.',
     cx:'Upper-extremity DVT (the most common), occlusion, CLABSI, malposition into the IJ. Avoid PICCs in CKD stage 3b and above: they ruin the veins needed for a dialysis fistula.',
-    care:'Measure arm circumference and external catheter length; no BP cuffs or venepuncture on that arm; flush with pulsatile push–pause.'},
+    care:'Measure arm circumference and external catheter length; no BP cuffs or venipuncture on that arm; flush with pulsatile push–pause.'},
   dial:{n:'Dialysis catheter (right IJ)', g:'Central venous access', items:[{route:[['iju_R', 0.82, 1], ['ij_R', 0, 1], ['bcv_R', 0, 1], ['svc', 0, 1]], entry:['iju_R', 0.8, [-0.6, 1.2, 2.2]], extra:[RA], r:0.12, tip:1, mat:'devB'}],
     ins:'Right IJ is the first choice (straight route, preserves arm veins and the subclavian for future fistulas).',
     tip:'Tip in the right atrium (tunneled) or at the cavoatrial junction (non-tunneled) for high flow.',

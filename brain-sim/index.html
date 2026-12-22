@@ -2061,7 +2061,7 @@ function procSteps(k){const S=SC;if(!S)return[];const st=[];const side=S.side||(
  else if(k==='stent'){const id=S.sten&&Object.keys(S.sten)[0];if(id)st.push({t:'Revascularization',go:()=>{setT(SC.t+40);vview(0.1);flyAt(midPt(EI[id]),12);setAngio(true,/ICA/.test(id)?'lat':'ap','art',POSTRE.test(id)?'post':id[0])},x:()=>'The plaque is removed (endarterectomy) or held open by a stent: the waist and plaque are gone, and flow is normal again on the model and the angiogram. After a stent: dual antiplatelets.'})}
  else if(k==='hypo'||k==='restore'){st.push({t:k==='hypo'?'Blood pressure falls':'Pressure restored',go:()=>{setT(SC.t+30);tbase();fly(0.3,0.35,28,DEFT)},x:()=>(k==='hypo'?'From above: the border zones between arterial territories (and areas fed through collaterals) lose flow first.':'With perfusion pressure back, the border zones recover unless they have already infarcted.')+` NIHSS ${nihN()}.`})}
  else if(k==='ac'){st.push({t:'Anticoagulation',go:()=>{tbase();setOpacity(0.15);setLayer('vein',true);setLayer('art',false);fly(Math.PI*0.8,0.8,26,DEFT)},x:()=>'Heparin (or LMWH), then an oral anticoagulant for 3 to 12 months. It stops the clot growing so the sinus can recanalize, and it is given even when there is hemorrhage from venous congestion.'})}
- else if(k==='bp'||k==='rev'){st.push({t:k==='bp'?'Blood pressure lowered':'Anticoagulant reversed',go:()=>{tbase();setOpacity(0.3);flyAt(hemC(),17)},x:()=>(k==='bp'?'Nicardipine or clevidipine infusion to SBP about 140 (avoid going below 130) within the first hour limits hematoma growth.':'Warfarin: 4-factor PCC plus IV vitamin K. Dabigatran: idarucizumab. Factor Xa inhibitors: andexanet alfa or PCC. Faster reversal means less expansion.')})}
+ else if(k==='bp'||k==='rev'){st.push({t:k==='bp'?'Blood pressure lowered':'Anticoagulant reversed',go:()=>{tbase();setOpacity(0.3);flyAt(hemC(),17)},x:()=>(k==='bp'?'Nicardipine or clevidipine infusion to SBP about 140 (avoid going below 130) within the first hour limits hematoma growth.':'Warfarin: 4-factor PCC plus IV vitamin K. Dabigatran: idarucizumab. Factor Xa inhibitors: 4-factor PCC (andexanet alfa was withdrawn from the US market). Faster reversal means less expansion.')})}
  return st}
 let PROCX=false;
 const _ivP=intervene;intervene=function(k){const S=SC;const cnt=()=>SC?SC.events.length+(SC.dev?Object.keys(SC.dev).length:0):0;const n=cnt();_ivP(k);if(!SC||cnt()===n||PROCX)return;
@@ -4111,7 +4111,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="partsimg.js?v=1i9" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../organparts.js?v=241" defer></script>
-<script type="text/x-brainwait" src="qx.js?v=382" defer></script>
+<script type="text/x-brainwait" src="qx.js?v=383" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=214i1" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=214" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=332" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=382" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
@@ -4119,13 +4119,13 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases2.js?v=382" defer></script>
+<script type="text/x-brainwait" src="cases2.js?v=383" defer></script>
 <script type="text/x-brainwait" src="cases3.js?v=382" defer></script>
-<script type="text/x-brainwait" src="cases4.js?v=382" defer></script>
+<script type="text/x-brainwait" src="cases4.js?v=383" defer></script>
 <script type="text/x-brainwait" src="cases5.js?v=382" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
-<script type="text/x-brainwait" src="cases7.js?v=382" defer></script>
-<script type="text/x-brainwait" src="cases8.js?v=368" defer></script>
+<script type="text/x-brainwait" src="cases7.js?v=383" defer></script>
+<script type="text/x-brainwait" src="cases8.js?v=383" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
@@ -4149,7 +4149,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=305" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=373" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=383" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=370" data-sim="brain-sim" defer></script>
 <script src="../casetab.js?v=370" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="ddxdata.js?v=360" defer></script>

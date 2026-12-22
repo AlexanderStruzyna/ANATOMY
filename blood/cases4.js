@@ -219,7 +219,7 @@
     story: 'A 58-year-old man (office manager) has swollen legs up to the thighs and puffy eyes every morning. His urine is frothy. Blood pressure is normal.',
     L: {rbc: 4.93, alb: 1.7, tp: 4.4, na: 134, k: 4.2, cr: 1.1, bun: 18, ca: 7.6, ica: 4.8, hgb: 14.8, plt: 380, fib: 560, dd: 0.9},
     man: ['rbc'], ctx: {},
-    find: ['Very low albumin with heavy protein loss in urine (protein:creatinine ratio would be above 2652 mg/g)', 'Low total calcium but normal ionized calcium: the low albumin carries less calcium, the active fraction is fine', 'High fibrinogen and platelets: hypercoagulable state'],
+    find: ['Very low albumin with heavy protein loss in urine (protein:creatinine ratio would be above 3,000 mg/g)', 'Low total calcium but normal ionized calcium: the low albumin carries less calcium, the active fraction is fine', 'High fibrinogen and platelets: hypercoagulable state'],
     dx: 'Nephrotic syndrome (in a 58-year-old man, membranous nephropathy is most likely).',
     why: 'Damaged podocytes let albumin pour into the urine. Low oncotic pressure and salt retention cause edema; the liver makes more lipids and clotting factors; antithrombin is lost in urine. Renal vein thrombosis and pulmonary emboli are real risks, especially in membranous disease with albumin under 2.5.',
     tx: ['albumin_neph', 'genetic'], bad: ['cagluc', 'albumin'], smear: 'normo',

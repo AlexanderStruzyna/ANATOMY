@@ -187,7 +187,7 @@ export const STUDY = {
     {when:'Days to weeks', text:'A thrombus forms in the appendage. The risk depends on CHA₂DS₂-VASc (heart failure, hypertension, age, diabetes, stroke, vascular disease, sex).', set:{vis:{laa:1}}},
     {when:'Any time', text:'A piece of clot breaks off, travels up the aorta and blocks a brain artery: embolic stroke, often large (middle cerebral artery). AF causes about one in four strokes.'},
     {when:'Months', text:'Persistent fast rates weaken the LV (tachycardia-induced cardiomyopathy); AF itself remodels the atria ("AF begets AF").'}],
-    use:['Unstable: synchronized cardioversion (120 to 200 J)', 'Rate control: beta-blocker or diltiazem if EF is preserved; amiodarone or digoxin if EF is low or BP is soft', 'Anticoagulation (DOAC preferred) when CHA₂DS₂-VASc is 2 or more in men, 3 or more in women', 'Treat triggers: sepsis, hypovolemia, thyroid, alcohol, electrolytes'],
+    use:['Unstable: synchronized cardioversion (at least 200 J biphasic)', 'Rate control: beta-blocker or diltiazem if EF is preserved; amiodarone or digoxin if EF is low or BP is soft', 'Anticoagulation (DOAC preferred) when CHA₂DS₂-VASc is 2 or more in men, 3 or more in women', 'Treat triggers: sepsis, hypovolemia, thyroid, alcohol, electrolytes'],
     avoid:['Diltiazem or verapamil in decompensated HFrEF', 'AV-nodal blockers (adenosine, diltiazem, beta-blockers, digoxin) if pre-excited (WPW)', 'Cardioversion after 48 h (or unknown onset) without anticoagulation or TEE', 'Rate control in sepsis-driven AF before fixing the cause']},
 
   svt:{course:[
@@ -298,7 +298,7 @@ export const STUDY = {
   aflutter:{course:[
     {when:'Onset', text:'A macro re-entry loop runs around the tricuspid annulus at about 300 a minute; the AV node usually conducts 2:1 (rate about 150).'},
     {when:'Risk', text:'Sudden 1:1 conduction (with exercise or class IC drugs) can give rates near 300. Stroke risk is similar to AF.'}],
-    use:['Synchronized cardioversion (often 50 to 100 J) if unstable', 'Rate control with beta-blocker or diltiazem (harder than in AF)', 'Anticoagulate as for AF; ablation of the cavotricuspid isthmus cures typical flutter'],
+    use:['Synchronized cardioversion (200 J biphasic) if unstable', 'Rate control with beta-blocker or diltiazem (harder than in AF)', 'Anticoagulate as for AF; ablation of the cavotricuspid isthmus cures typical flutter'],
     avoid:['Class IC drugs (flecainide) without an AV-nodal blocker (risk of 1:1 conduction)']},
 
   wpwaf:{course:[

@@ -1,9 +1,9 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=382';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=382';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=382';
-import {VS} from './path.js?v=382';
+import {Sx, pbw, baseVent} from './phys.js?v=383';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=383';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=383';
+import {VS} from './path.js?v=383';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -128,7 +128,7 @@ export const TX = {
     if (d.hemoptysis) { VS.posture = bad ? 'left-down' : 'right-down'; return 'With massive hemoptysis it is the opposite: BLEEDING lung DOWN, so blood does not spill into the good lung.'; }
     VS.posture = bad ? 'right-down' : 'left-down'; ramp(P(), 'shunt', P().shunt * 0.82, 10); return 'Good lung down: gravity sends more blood to the healthy lung, matching ventilation and perfusion better. (Exception: hemoptysis and lung abscess, where bad side goes down.)'; }},
   // ---- medications
-  alb:{n:'Albuterol/albuterol nebulizer (continuous)', grp:'Medication', fx() {
+  alb:{n:'Albuterol nebulizer (continuous)', grp:'Medication', fx() {
     Sx.hrDrug = (Sx.hrDrug || 0) + 12; after(40, () => { Sx.hrDrug -= 8; });
     if (DX().bronchospasm) { const k = DX().steroid ? 0.5 : 0.6; ramp(P(), 'R', Math.max(6, P().R * k), 12); ramp(P(), 'Rexp', Math.max(7, P().Rexp * k), 12); ramp(VS, 'spasm', VS.spasm * 0.55, 10); P().wheeze *= 0.6; return 'Beta-2 agonist relaxes airway smooth muscle: airways widen (see the bronchi), resistance and auto-PEEP fall. Side effects: tachycardia, tremor, low potassium, lactate.'; }
     return {mid:'No bronchospasm: only side effects (heart rate up).'}; }},

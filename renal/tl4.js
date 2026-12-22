@@ -1,5 +1,5 @@
 // Case timelines, fuller versions for cases whose first draft was short (loaded last, replaces those entries).
-import {addTL} from './casestep.js?v=382';
+import {addTL} from './casestep.js?v=383';
 addTL({
   uraemic:[
     ["Months", "GFR under 10", "Urea, guanidines, indoxyl sulfate, p-cresyl sulfate and other retained solutes build up as clearance falls.", "They inflame serosal surfaces and poison neurons and platelets.", "lv:kidney", {bun:120, cr:9.8}],
@@ -61,7 +61,7 @@ addTL({
   malhtn:[
     ["Days", "Pressure overwhelms autoregulation", "BP over about 180/120 breaks through afferent autoregulation.", "Fibrinoid necrosis and onion-skinning of arterioles.", "case", {sbp:230}],
     ["Days", "Kidney, eyes, brain", "AKI, hematuria, microangiopathic hemolysis; papilledema and flame hemorrhages; encephalopathy.", "Ischemia raises renin: a vicious circle.", "stop:aff", {cr:2.6}],
-    ["Treatment", "Lower it steadily", "IV labetalol, nicardipine or clevidipine: 20-25% in the first hours, then to 160/100 over 24 h.", "Too fast causes stroke and kidney ischemia.", null, {sbp:170}]],
+    ["Treatment", "Lower it steadily", "IV labetalol, nicardipine or clevidipine: no more than 25% in the first hour, then to about 160/100 over 2 to 6 h.", "Too fast causes stroke and kidney ischemia.", null, {sbp:170}]],
   nrvt:[
     ["Weeks", "Nephrotic hypercoagulability", "Antithrombin and protein S lost in urine; the liver makes more fibrinogen.", "Clot forms in the renal vein (highest in membranous).", "case", {alb:1.8}],
     ["Day 0", "Renal vein thrombosis", "Flank pain, hematuria, AKI, enlarged kidney; may embolize to the lungs.", "Confirm on CT or MR venography.", "k:renalV", {cr:1.7}],
@@ -140,7 +140,7 @@ addTL({
     ["Hours", "Nerves fire", "Low calcium lowers the threshold of nerves: tingling, Chvostek, Trousseau, laryngospasm.", "Long QT, seizures.", "case", {ca:7.2}],
     ["Treatment", "IV calcium", "Calcium gluconate IV, then oral calcium and calcitriol.", "Recovers over days if the glands were only stunned.", "stop:dct", {ca:8.6}]],
   esrdk:[
-    ["Day 0", "Missed sessions", "No kidney function: K from food and cells has nowhere to go.", "K 7.2 and fluid overloaded.", "case", {k:7.2}],
+    ["Day 0", "Missed sessions", "No kidney function: K from food and cells has nowhere to go.", "K 7.8 and fluid overloaded.", "case", {k:7.8}],
     ["Minutes", "Stabilize and shift", "IV calcium, insulin with glucose, albuterol.", "Buys hours, not a cure.", null, {k:6.4}],
     ["Hours", "Dialysis", "Low-K bath removes K; UF removes fluid.", "Rebound K after dialysis as K leaves cells.", "demo:avf", {k:4.6}]],
 });

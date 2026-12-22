@@ -270,7 +270,7 @@ const HSY=[
   cq:[Q('Liver failure','In acute liver failure, cerebral edema is most linked with:','High arterial ammonia',['Low serum bilirubin','High albumin','Hypercalcemia'],'Ammonia is converted to glutamine in astrocytes, which swell osmotically. Full answer: High arterial ammonia (over 150 to 200).')]}],
  ['dkaed','Cerebral edema in a teenager with DKA',{kind:'hern',type:'diffuse',unitMin:60,tmax:72,sp:1,speeds:SLOW,ai:A('Several hours into DKA treatment a 15-year-old boy develops headache, slowing heart rate and confusion.',
   ['Headache, falling GCS, inappropriate slowing of heart rate, rising BP','Incontinence, vomiting, abnormal posturing'],
-  ['Treat at the first signs: mannitol 0.5 to 1 g/kg or 3% saline, reduce fluid rate, head up.','Risk factors: young age, new diagnosis, severe acidosis, low CO2, high urea, bicarbonate use.']),
+  ['Treat at the first signs: mannitol 0.5 to 1 g/kg or 3% saline, reduce fluid rate, head up.','Risk factors: young age, new diagnosis, severe acidosis, low CO2, high BUN, bicarbonate use.']),
   cq:[Q('DKA','A child in DKA becomes confused with bradycardia during treatment. First action?','Give mannitol or hypertonic saline now',['Increase the rate of IV fluid','Give sodium bicarbonate','Get an MRI of the brain first'],'Cerebral edema in DKA is treated clinically without waiting for imaging.')]}]
 ];
 

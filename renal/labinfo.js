@@ -101,7 +101,7 @@ export const LABINFO = {
     what:'Made from pyruvate when cells cannot use it fast enough in mitochondria. A marker of stress and poor perfusion, though not only of hypoxia.',
     inn:'Produced by skeletal muscle, gut, skin, red cells; more with low O₂ delivery, epinephrine (β2), sepsis, seizures, and drugs (metformin in kidney failure, linezolid, propofol).',
     out:'Cleared ~60% by the liver (Cori cycle) and ~30% by the kidney cortex. Liver failure or low liver blood flow slows clearance.',
-    hi:['Type A (low O₂ delivery): shock, cardiac arrest, severe anemia, CO poisoning, mesenteric ischemia','Type B: sepsis, liver failure, metformin (especially with AKI), seizures, albuterol/adrenaline, thiamine deficiency, cyanide, malignancy','D-lactate: short bowel syndrome (not detected on standard test)'],
+    hi:['Type A (low O₂ delivery): shock, cardiac arrest, severe anemia, CO poisoning, mesenteric ischemia','Type B: sepsis, liver failure, metformin (especially with AKI), seizures, albuterol/epinephrine, thiamine deficiency, cyanide, malignancy','D-lactate: short bowel syndrome (not detected on standard test)'],
     lo:['Not clinically important'],
     sx:'Reflects the cause: hypotension, mottling, confusion, low urine output.',
     tip:'Sepsis: lactate ≥2 is a marker; ≥4 with hypotension = septic shock bundle. Re-measure within 2–4 h; clearance shows response.'},
