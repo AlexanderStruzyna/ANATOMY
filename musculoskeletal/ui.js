@@ -75,7 +75,6 @@ export function openScenario(s, opts = {}) {
   UI.inset.list = insetList(s); UI.inset.i = 0; UI.inset.pi = 0;
   renderDetail(s); $('#viewcap').hidden = true; $('#txbar').innerHTML = ''; $('#mon').innerHTML = '';
   if (!opts.stay) tab('pD');
-  if (window.innerWidth < 960 && !opts.stay) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
   const token = UI.token = (UI.token || 0) + 1;
   if (!opts.sync) { setTimeout(() => { if (token === UI.token) finishOpen(s, opts); }, 40); return; }
   finishOpen(s, opts);
@@ -393,7 +392,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=282')).then(() => import('./quiz.js?v=282')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=282'));
+import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=282')).then(() => import('./quiz.js?v=344')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=282'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

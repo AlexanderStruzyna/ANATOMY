@@ -52,7 +52,7 @@
     vascular: body({intro: 'Every named artery and vein head to toe on a real 3D body, with a pulse wave you can watch, blood flowing through each vessel, lines and devices, and vascular emergencies.',
       afterViews: [{el: sel('#regSel'), t: 'Close-ups', d: 'Jump to a region (circle of Willis, carotid, arch, gut, kidneys, groin, knee and more) to see its vessels up close. The small body map lets you travel up and down the body.'}],
       explore: 'Search any vessel by name, abbreviation or everyday word, see what it supplies and why it matters, and turn layers (skin, bone, organs, arteries, veins) on and off.',
-      cases: 'Each case has a <b>▶ Step by step</b> player that shows what happens over time on the model.',
+      cases: 'Each case has a <b>🎬 Step by step</b> player that shows what happens over time on the model.',
       extra: [{el: tab('pulse'), go: click(tab('pulse')), t: 'Pulses', d: 'Feel each pulse, listen with a Doppler, and work out an ABI or an Allen test, with the anatomy around each pulse point.'},
         {el: tab('lines'), go: click(tab('lines')), t: 'Lines', d: 'Central lines, arterial lines, ECMO cannulas, IABP, IVC filters and grafts, placed in the right vessel with how they go in and what can go wrong.'},
         {el: tab('chal'), go: click(tab('chal')), t: '🎯 Treat', d: 'Manage a case at Easy, Medium or Extreme level and watch the pulses, pressures and limb respond.'},
@@ -196,7 +196,9 @@
 
   function addBtn() {
     const ex = document.querySelector('#p-exp, #p-explore, #pA, #p-learn');
-    if (ex && !ex.querySelector('.gdrow')) { const d = document.createElement('div'); d.className = 'gdrow'; const b = document.createElement('button'); b.type = 'button'; b.className = 'gd'; b.textContent = '🧭 Start here: a one-minute tour'; b.onclick = open; d.appendChild(b); ex.insertBefore(d, ex.firstChild); }
+    const hasDock = !!document.querySelector('.sdock, .studyrow');
+    if (ex && hasDock) { const g = ex.querySelector(':scope > .gdrow'); if (g) g.remove(); }
+    else if (ex && !ex.querySelector('.gdrow')) { const d = document.createElement('div'); d.className = 'gdrow'; const b = document.createElement('button'); b.type = 'button'; b.className = 'gd'; b.textContent = '🧭 Start here: a one-minute tour'; b.onclick = open; d.appendChild(b); ex.insertBefore(d, ex.firstChild); }
     for (const row of document.querySelectorAll('.sdock, .studyrow')) {
       if (row.querySelector('.gd')) continue;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'gd'; b.textContent = '🧭 Start here';

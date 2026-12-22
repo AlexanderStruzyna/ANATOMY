@@ -133,3 +133,25 @@ tb.addEventListener('click',e=>{if(e.target.closest('button')){W.classList.add('
 function tick(){for(const f of[guide,twice,live,drainPill,windows,result,dock])try{f()}catch(e){console.warn(e)}}
 setInterval(tick,300);addEventListener('click',()=>setTimeout(tick,30));tick();
 })();
+
+/* ---------- 2026-12-21: the side menu reads top to bottom like every other simulator ----------
+   search, tabs, the one-line study tools row, then the open tab. In a case the first things under the tabs are
+   "🎬 Step by step" and "🧠 Neuro ICU tools" side by side under the case name (the name block is lifted out of the case text with
+   display:contents), then the rest of the case. The suggested views line sits under the tabs, on one line when folded. */
+(function(){
+const css=document.createElement('style');css.textContent=`
+aside.panel>#gs{order:-3}aside.panel>.tabs{order:-2}aside.panel>.sdock{order:-1}
+#p-clin.on{flex-flow:row wrap!important;align-content:flex-start;align-items:stretch}
+#p-clin.on>*{flex:0 0 100%;max-width:100%}
+#p-clin.on>#cmini{flex-basis:calc(100% + 36px);max-width:none}
+#p-clin.on>.cwbtn{order:0!important;flex:1 1 40%!important;width:auto!important;margin:0 8px 10px 0!important;display:block}
+#p-clin.on>#ntbar{order:1;flex:1 1 40%;margin:0 0 10px}
+#p-clin.on>.cwbtn{align-self:flex-start;min-height:44px;padding:9px 10px!important;font-size:14px!important}
+#p-clin.on>#ntbar button{height:100%}
+#p-clin.on>#clin{display:contents}
+#p-clin.on>#clin>*{order:5;flex:0 0 100%;max-width:100%;min-width:0}
+#p-clin.on>#clin>.sum:first-child{order:-1;margin:2px 0 12px}
+#sugbox.sgf{padding:5px 8px!important;margin:8px 0 0!important}#sugbox.sgf .sgh{flex-wrap:nowrap!important;font-size:12.5px!important;gap:6px!important}
+#sugbox.sgf .sgh>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sugbox.sgf .sgh button{flex:none;white-space:nowrap}
+`;document.head.appendChild(css);
+})();
