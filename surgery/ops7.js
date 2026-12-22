@@ -65,7 +65,7 @@ OP({id:'tlif', n:'Lumbar fusion with screws, rods and a cage (TLIF)', g:'Spine',
  cuts:{lm:{of:'l4', box:[[-1.55,94.5,1.5],[1.5,97.05,6.25]], to:[0,-2,-9], n:'L4 spinous process and laminae'}, l5t:{of:'l5', box:[[-1.4,94.75,2.5],[1.4,95.9,6.3]], to:[0,-4,-9]},
   iap:{of:'l4', box:[[-2.15,94.5,3.4],[-1.55,96.55,7]], to:[-4,-2,-9], n:'Lower facet of L4'}, sap:{of:'l5', box:[[-2.2,95.05,4],[-1.4,96.4,7.2]], to:[-4,-3,-9], n:'Upper facet of L5'}},
  init:{lfR:1, lfL:1, sacd:1, rtR:1, rtL:1, r4:1},
- cams:{lam:{at:[0,96.1,3.6], d:20, el:76, az:-8}, scR:{at:[-2.3,96.2,4.6], d:13, el:62, az:-42}, scL:{at:[2.3,96.2,4.6], d:13, el:62, az:42}, win:{at:[-1.5,95.4,6.2], d:8.5, el:60, az:-44}, side:{at:[-.9,95.3,8.2], d:9, el:70, az:-30}},
+ cams:{lam:{at:[0,96.1,3.6], d:20, el:76, az:-8}, scR:{at:[-2.3,96.2,4.6], d:13, el:62, az:-42}, scL:{at:[2.3,96.2,4.6], d:13, el:62, az:42}, win:{at:[-1.5,95.4,6.2], d:8.5, el:60, az:-44}, side:{at:[-.3,95.3,7], d:14, el:80, az:-8}},
  steps:[
   S.room('Face down on an open-frame table with the hips straight, chest and pelvis on pads, belly hanging free. Nerve monitoring leads are placed in the leg muscles. Tranexamic acid and antibiotics are given before the cut.','Straight hips keep the natural inward curve of the lower back. A spine fused flat forces the patient to bend the knees and lean back for life. Paralyzing drugs are allowed to wear off after intubation, so the leg muscles can still signal when a root is touched.'),
   S.drape('A marker and a lateral X-ray find L4 and L5. The C-arm stays draped in the field for the rest of the operation.',{t:'Mark the level and drape', w:'The slip is measured on this first picture. Positioning alone often corrects part of it.'}),

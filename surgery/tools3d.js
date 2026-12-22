@@ -126,7 +126,17 @@ export const TOOLS = {
   aneurysmclip() { return grp(tubeP([[-.03, 0, 0], [-.05, 0, .7], [-.16, 0, .9], [.1, 0, 1.3], [.2, 0, 1.1]], .045, M.ti, 30), tubeP([[.03, 0, 0], [.05, 0, .7], [.16, 0, .9], [-.1, 0, 1.3], [-.2, 0, 1.1]], .045, M.ti, 30), tor(.14, .04, M.gold, [0, 0, 1.2], [Math.PI / 2, 0, 0])); },
   dermatome() { const g = grp(box(10, 2.2, .5, M.steel, [0, .6, .3], [.5, 0, 0]), box(10.4, 1.2, 1, M.satin, [0, 2, 1.2]), cyl(1.4, 1.5, 12, M.satin, [0, 2.6, 1.6], 20)); g.children[2].rotation.x = -.8; g.userData.buzz = 1; return g; },
   curved_needle() { return grp(tor(1, .045, M.steel, [0, 0, 0], [0, Math.PI / 2, 0], 3.2)); },
-  finger() { const m = std('#e9e4d8', .5, 0), g = grp(); for (const [x, l, r] of [[-.95, 5.6, .62], [.35, 6.2, .66], [1.6, 5.8, .62]]) g.add(tubeP([[x * .75, 0, 0], [x * .85, .3, 1.8], [x, 1.1, 4], [x * 1.05, 2.6, l + 1]], r, m, 20), mesh(new THREE.SphereGeometry(r, 14, 10), m, [x * .75, 0, 0])); g.add(mesh(new THREE.SphereGeometry(2.4, 20, 14), m, [.4, 3.6, 8])); g.children[g.children.length - 1].scale.set(1.15, .7, 1.2); g.add(cyl(1.7, 2.2, 9, std('#3f86a8', .9, 0), [.4, 4, 9.5], 18)); return g; },
+  finger() { const m = new THREE.MeshPhysicalMaterial({ color: '#e6dfcf', roughness: .42, clearcoat: .35, clearcoatRoughness: .5 }), g = grp();
+    const dig = (pts, r) => { g.add(tubeP(pts, r, m, 24)); const e = pts[pts.length - 1], s0 = pts[0]; g.add(mesh(new THREE.SphereGeometry(r, 14, 10), m, s0), mesh(new THREE.SphereGeometry(r * 1.02, 14, 10), m, e)); };
+    dig([[0, 0, 0], [0, .25, 1.4], [0, .7, 2.9], [.05, 1.5, 4.6], [.15, 2.5, 6.6]], .5);
+    for (const z of [2.9, 4.7]) { const k = mesh(new THREE.TorusGeometry(.5, .07, 6, 18), m, [0, z < 3 ? .7 : 1.55, z], [-.35, 0, 0]); g.add(k); }
+    dig([[1.15, 2.2, 6.4], [1.2, 1.2, 4.6], [1.2, .5, 4.9], [1.2, .9, 6.2]], .5);
+    dig([[2.2, 2.3, 6.6], [2.3, 1.4, 5], [2.3, .8, 5.3], [2.3, 1.1, 6.4]], .47);
+    dig([[3.15, 2.4, 6.9], [3.3, 1.7, 5.6], [3.3, 1.2, 5.9], [3.3, 1.4, 6.8]], .42);
+    dig([[-.9, 2.6, 8.6], [-1.5, 1.9, 7], [-1.2, 1.2, 5.4], [-.5, .9, 4.4]], .52);
+    const palm = mesh(new THREE.SphereGeometry(1, 24, 16), m, [1.4, 2.9, 8.6]); palm.scale.set(2.35, 1.05, 2.5); g.add(palm);
+    const wr = cyl(1.75, 1.9, 4.4, m, [1.4, 3.1, 10.2], 20); wr.rotation.x = -.32; wr.scale.set(1.15, 1, .75); g.add(wr);
+    const sl = cyl(1.95, 2.15, 5, std('#3f86a8', .9, 0), [1.4, 4.2, 13.6], 20); sl.rotation.x = -.32; sl.scale.set(1.1, 1, .85); g.add(sl); return g; },
   foley() { return grp(tubeP([[0, 0, 0], [0, .1, 4], [0, 1.4, 10], [2, 3, 18]], .27, M.orange, 40), mesh(new THREE.SphereGeometry(1, 18, 14), M.clear, [0, 0, 1])); },
   ett() { return grp(tubeP([[0, 0, 0], [0, .4, 6], [0, 2, 12], [0, 4, 17]], .5, M.clear, 40)); },
   trach() { return grp(tubeP([[0, -5.4, -4.6], [0, -3.4, -4.4], [0, -1, -2.6], [0, 0, 0]], .56, M.white, 40), box(5.4, 1.8, .22, M.white, [0, 0, .3]), cyl(.8, .8, 1.5, M.white, [0, 0, .3], 22), mesh(new THREE.SphereGeometry(1.05, 20, 14), M.clear, [0, -4.1, -4.5])); },
