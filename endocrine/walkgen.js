@@ -240,10 +240,19 @@
     const c = G.ctx, X = 250, Y = 330, k = 1.55, at = (x, y) => [X + x * k, Y + y * k];
     // the figure
     c.save(); c.translate(X, Y); c.scale(k, k); c.fillStyle = 'rgba(120,150,175,.22)'; c.strokeStyle = 'rgba(160,200,225,.55)'; c.lineWidth = 1.6;
-    const sh = () => { c.beginPath(); c.arc(0, -226, 24, 0, TAU); c.moveTo(-9, -202); c.lineTo(-9, -190); c.lineTo(-48, -176); c.quadraticCurveTo(-58, -170, -60, -150); c.lineTo(-74, -40); c.lineTo(-80, 0); c.lineTo(-68, 2); c.lineTo(-58, -60); c.lineTo(-50, -120);
-      c.lineTo(-40, -40); c.lineTo(-44, 14); c.lineTo(-38, 120); c.lineTo(-34, 230); c.lineTo(-12, 232); c.lineTo(-8, 120); c.lineTo(-2, 30); c.lineTo(2, 30); c.lineTo(8, 120); c.lineTo(12, 232); c.lineTo(34, 230); c.lineTo(38, 120); c.lineTo(44, 14);
-      c.lineTo(40, -40); c.lineTo(50, -120); c.lineTo(58, -60); c.lineTo(68, 2); c.lineTo(80, 0); c.lineTo(74, -40); c.lineTo(60, -150); c.quadraticCurveTo(58, -170, 48, -176); c.lineTo(9, -190); c.lineTo(9, -202); c.closePath(); };
-    sh(); c.fill(); c.stroke(); c.restore();
+    // a real outline instead of a peg doll: head, neck, shoulders, arms with hands, waist, legs with feet (drawn once per side)
+    const half = m => { const q = (cx, cy, x, y) => c.quadraticCurveTo(m * cx, cy, m * x, y), l = (x, y) => c.lineTo(m * x, y);
+      l(9, -203); q(10, -192, 14, -188); q(40, -184, 50, -174); q(62, -166, 63, -146); q(66, -110, 70, -84); q(76, -50, 80, -22); q(84, -8, 84, 6); q(84, 20, 76, 24); q(70, 22, 69, 8); q(66, -4, 66, -20);
+      q(60, -52, 56, -84); q(52, -110, 49, -128); q(46, -100, 42, -72); q(38, -46, 43, -14); q(50, 30, 44, 76); q(40, 110, 38, 122); q(42, 150, 36, 186); q(33, 208, 33, 220); q(40, 226, 42, 232); q(30, 238, 14, 234); q(12, 226, 14, 214);
+      q(10, 180, 12, 150); q(14, 132, 11, 120); q(8, 80, 3, 34); l(0, 30); };
+    const sh = () => { c.beginPath(); c.moveTo(0, -203); half(1); c.moveTo(0, -203); half(-1); c.moveTo(21, -226); c.ellipse(0, -226, 21, 25, 0, 0, TAU); };
+    sh(); c.fill(); c.stroke();
+    // surface landmarks: face, collarbones, chest, ribs, navel, knees
+    c.lineWidth = 1; c.strokeStyle = 'rgba(160,200,225,.32)'; c.beginPath();
+    for (const m of [-1, 1]) { c.moveTo(m * 5, -230); c.lineTo(m * 11, -230); c.moveTo(m * 5, -190); c.quadraticCurveTo(m * 26, -184, m * 46, -178); c.moveTo(m * 6, -150); c.quadraticCurveTo(m * 26, -138, m * 44, -150);
+      for (let i = 0; i < 4; i++) { c.moveTo(m * 8, -128 + i * 11); c.quadraticCurveTo(m * 26, -118 + i * 11, m * 40, -126 + i * 11); } c.moveTo(m * 18, 112); c.quadraticCurveTo(m * 25, 122, m * 32, 112); c.moveTo(m * 30, 12); c.quadraticCurveTo(m * 14, 24, m * 3, 30); c.moveTo(m * 22, -228); c.quadraticCurveTo(m * 27, -224, m * 22, -218); }
+    c.moveTo(-5, -214); c.quadraticCurveTo(0, -211, 5, -214); c.moveTo(0, -228); c.lineTo(-2, -219); c.lineTo(2, -219); c.moveTo(0, -150); c.lineTo(0, -92); c.moveTo(2, -36); c.arc(0, -36, 2, 0, TAU); c.stroke();
+    c.restore();
     const hits = (p.where && p.where.length ? p.where : []).map(n => ORG.find(o => o[0] === n)).filter(Boolean).slice(0, 3);
     const side = p.side === 'L' ? -1 : 1;
     // faint context organs, then the involved one glowing and pulsing

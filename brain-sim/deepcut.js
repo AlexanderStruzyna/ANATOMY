@@ -59,7 +59,7 @@ function classify(x,y,z,vk){const s=x>=0?1:-1,ax=Math.abs(x);
 const PAL={};function pal(){const c=new THREE.Color();const g=new THREE.Color(SECCOL.gm),w=new THREE.Color(SECCOL.wm),f=new THREE.Color(SECCOL.csf);
  PAL[1]=w.clone();PAL[2]=g.clone().lerp(w,0.08);PAL[3]=g.clone().lerp(w,0.5);PAL[4]=g.clone().lerp(w,0.28);PAL[5]=f.clone();PAL[6]=w.clone().lerp(new THREE.Color(0xf2c9d6),0.35);PAL[7]=g.clone().lerp(w,0.05);PAL[8]=g.clone().lerp(f,0.25)}
 /* texture on its own plane, drawn just above the cut face, only inside the brain mask */
-const DC={N:512,R:5.4,key:'',t:0,on:false};DC.data=new Uint8Array(DC.N*DC.N*4);DC.tex=new THREE.DataTexture(DC.data,DC.N,DC.N,THREE.RGBAFormat);DC.tex.magFilter=DC.tex.minFilter=THREE.LinearFilter;
+const DC={N:512,R:5.4,key:'',t:0,on:false};DC.data=new Uint8Array(DC.N*DC.N*4);const CL=new Uint8Array(DC.N*DC.N),C0=new Uint8Array(DC.N*DC.N);DC.tex=new THREE.DataTexture(DC.data,DC.N,DC.N,THREE.RGBAFormat);DC.tex.magFilter=DC.tex.minFilter=THREE.LinearFilter;
 const VS='varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
 const FS='uniform sampler2D map;uniform float csfOnly;varying vec2 vU;varying vec3 vW;float h(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}'+
  'void main(){vec4 c=texture2D(map,vU);if(c.a<0.5)discard;if(csfOnly>0.5&&c.b<c.r)discard;float n=vn(vW*3.0)*0.6+vn(vW*11.0)*0.4;gl_FragColor=vec4(c.rgb*(0.965+0.07*n),1.0);}';
@@ -77,13 +77,21 @@ function build(){if(!PAL[1])pal();LVP=LVP||lvPos();const n=clipPlane.normal,q=ne
  DC.m1.quaternion.copy(q);DC.m2.quaternion.copy(q);DC.m1.position.copy(c0);DC.m2.position.copy(c0);DC.m1.updateMatrixWorld();DC.m2.updateMatrixWorld();
  const N=DC.N,R=DC.R,D=DC.data,sc=ventScale();const W8=[PAL[1].r*255,PAL[1].g*255,PAL[1].b*255].map(Math.round);const mo=typeof meOn==='function'?meOn()||(LM&&LM.length):true;let any=0;const p=V(0,0,0);
  const P={1:LVP.L?LVP.L.position:V(0,0,0),[-1]:LVP.R?LVP.R.position:V(0,0,0)};const k3m=(typeof VSC!=='undefined'?VSC:1)*(1-0.5*ME.effac)*(1-0.5*(ME.overdrain||0));
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const t=4*(j*N+i);D[t]=W8[0];D[t+1]=W8[1];D[t+2]=W8[2];D[t+3]=0;const u=-R+(i+0.5)/N*2*R,v=-R+(j+0.5)/N*2*R;p.copy(c0).addScaledVector(ax,u).addScaledVector(ay,v);
+ CL.fill(0);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const t=4*(j*N+i);D[t]=W8[0];D[t+1]=W8[1];D[t+2]=W8[2];D[t+3]=0;const u=-R+(i+0.5)/N*2*R,v=-R+(j+0.5)/N*2*R;p.copy(c0).addScaledVector(ax,u).addScaledVector(ay,v);
   if(Math.abs(p.x)>3.9||p.y<-4.3||p.y>2.7||p.z<-5.4||p.z>4.9)continue;
   /* invert the mass-effect field: find the undeformed point that moved here */
   let x=p.x,y=p.y,z=p.z;if(mo){/* with a large shift three rounds left the answer a millimeter or two off: thin strips of ventricle in the wrong place */for(let it=0;it<12;it++){const d=DF(x,y,z,0,Math.sign(x)||1),nx=p.x-d[0],ny=p.y-d[1],nz=p.z-d[2],e=Math.abs(nx-x)+Math.abs(ny-y)+Math.abs(nz-z);x=nx;y=ny;z=nz;if(e<0.006)break}}
   /* a squeezed ventricle narrows toward the septum and flattens up against the corpus callosum; scaled about the moved 3D mesh it landed inside the thalamus */const sd=x>=0?1:-1,S=sc[sd];const yA=S[1]<1?1.08:-1.0;const vk={x:x/S[0],y:yA+(y-yA)/S[1],z:0.3+(z-0.3)/S[2]};
   vk.x3=x/Math.max(0.3,k3m);if(Math.abs(x)<0.3)vk.x=vk.x3;
-  const c=classify(x,y,z,vk);if(!c)continue;const col=PAL[c];D[t]=Math.round(col.r*255);D[t+1]=Math.round(col.g*255);D[t+2]=Math.round(col.b*255);D[t+3]=255;any++}
+  const c=classify(x,y,z,vk);CL[j*N+i]=c;if(mo)C0[j*N+i]=classify(p.x,p.y,p.z,{x:p.x,y:p.y,z:p.z,x3:p.x})===5?1:Math.abs(p.x)<R/N*1.0&&p.y>-3.4&&p.y<2.6?2:0;if(!c)continue;const col=PAL[c];D[t]=Math.round(col.r*255);D[t+1]=Math.round(col.g*255);D[t+2]=Math.round(col.b*255);D[t+3]=255;any++}
+ /* a thin darker line wherever two kinds of tissue meet, so each nucleus and the ventricle wall read as drawn anatomy and not as flat blobs */
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const q=j*N+i,c=CL[q];if(!c)continue;const a1=CL[q+1],a2=CL[q+N];if((a1&&a1!==c)||(a2&&a2!==c)){const t=4*q,k=c===5||a1===5||a2===5?0.62:0.8;D[t]=D[t]*k|0;D[t+1]=D[t+1]*k|0;D[t+2]=D[t+2]*k|0}}
+ /* where the ventricles and the midline were before anything moved: a dashed dark blue outline, drawn only where they have left it */
+ let gh=0;if(mo&&(ME.shift>0.15||ME.hydro>0.1||ME.effac>0.25||ME.central>0.1)){for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const q=j*N+i,v=C0[q];if(!v)continue;let on=false;
+   if(v===1){if((C0[q+1]!==1||C0[q-1]!==1||C0[q+N]!==1||C0[q-N]!==1)&&((i+j)>>3&1)&&CL[q]!==5&&CL[q+2]!==5&&CL[q-2]!==5&&CL[q+2*N]!==5&&CL[q-2*N]!==5)on=true}
+   else if(ME.shift>0.15&&(j>>3&1))on=true;
+   if(on){for(const o of [0,1,N,N+1]){if(!CL[q+o]&&v===1)continue;const t=4*(q+o);D[t]=22;D[t+1]=52;D[t+2]=112;D[t+3]=255}gh++}}}
+ DC.ghost=gh>40;C0.fill(0);
  DC.tex.needsUpdate=true;return any>0}
 function sync(){if(!SEC.on||typeof secActive!=='function'||!secActive()||!G.deep.visible){DC.m1.visible=DC.m2.visible=false;DC.on=false;restore();return}
  const k=clipPlane.normal.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+['shift','uncal','central','effac','hydro','side','bulge','overdrain'].map(a=>(+ME[a]||0).toFixed(3)).join()+'|'+(typeof VSC!=='undefined'?VSC:1)+'|'+(LM?LM.length:0);

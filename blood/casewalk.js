@@ -22,32 +22,55 @@
   // a patient in bed, side view, breathing at the case's rate, with the oxygen device on the face
   function bed(G, x, y, s, p) {
     const c = G.ctx, br = Math.sin(G.t * TAU * (p.rr || 14) / 60), up = p.posture === 'upright' ? .55 : p.posture === 'semi' ? .3 : p.posture === 'prone' ? 0 : .05;
-    c.save(); c.translate(x, y); c.scale(s, s);
-    // bed frame and mattress
-    c.fillStyle = '#2b3846'; c.fillRect(-250, 40, 500, 14); c.fillRect(-240, 54, 10, 70); c.fillRect(230, 54, 10, 70);
-    c.fillStyle = '#d9e2ea'; G.ctx.beginPath(); c.roundRect ? c.roundRect(-250, 10, 500, 34, 10) : c.rect(-250, 10, 500, 34); c.fill();
-    // blanket over the legs
-    const skin = G.mix('#e0b090', '#9aa6d0', clamp(((p.spo2 ?? 97) < 90 ? (90 - p.spo2) / 18 : 0))), sweat = p.distress || 0;
+    const rr = (x0, y0, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x0, y0, w, h, r) : c.rect(x0, y0, w, h); };
+    c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round';
+    // hospital bed: wheels, frame, head and foot boards, mattress
+    c.fillStyle = '#1c2630'; for (const wx of [-295, 225]) { c.beginPath(); c.arc(wx, 122, 11, 0, TAU); c.fill(); } c.fillStyle = '#55687a'; for (const wx of [-295, 225]) { c.beginPath(); c.arc(wx, 122, 4, 0, TAU); c.fill(); }
+    c.fillStyle = '#33424f'; c.fillRect(-299, 56, 8, 58); c.fillRect(221, 56, 8, 58); c.fillStyle = '#2b3846'; rr(-324, 42, 576, 16, 5); c.fill(); c.fillStyle = '#3b4c5b'; rr(-240, 58, 420, 10, 4); c.fill();
+    c.fillStyle = '#44586a'; rr(-342, -34, 14, 92, 6); c.fill(); rr(254, -6, 12, 64, 6); c.fill();
+    c.fillStyle = '#d9e2ea'; rr(-324, 10, 574, 34, 10); c.fill(); c.fillStyle = '#c3cfda'; rr(-324, 32, 574, 12, 6); c.fill();
+    const skin = G.mix('#e0b090', '#9aa6d0', clamp(((p.spo2 ?? 97) < 90 ? (90 - p.spo2) / 18 : 0))), shade = G.mix(skin, '#7a4a38', .32), sweat = p.distress || 0;
+    // legs under the blanket, with the knees and the feet showing through
+    c.fillStyle = '#5f86ab'; c.beginPath(); c.moveTo(-58, 14); c.lineTo(244, 14); c.lineTo(244, -6); c.quadraticCurveTo(240, -44, 222, -40); c.quadraticCurveTo(212, -22, 190, -20); c.quadraticCurveTo(120, -22, 80, -34); c.quadraticCurveTo(40, -40, -40, -30); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(20,40,60,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-20, -8); c.quadraticCurveTo(70, -20, 200, -8); c.moveTo(60, 6); c.quadraticCurveTo(130, -2, 236, 6); c.stroke();
+    c.fillStyle = '#7fa3c4'; c.beginPath(); c.moveTo(-58, 14); c.quadraticCurveTo(-52, -18, -40, -30); c.lineTo(-22, -29); c.quadraticCurveTo(-34, -10, -38, 14); c.closePath(); c.fill();   // folded top edge of the blanket
+    // the raised back section, then the patient on it (head end at negative x)
     c.save(); c.translate(-120, 12); c.rotate(up);
-    if (up > .1) { c.fillStyle = '#c9d4de'; c.save(); c.rotate(0); c.fillRect(-150, -2, 150, 12); c.restore(); }
-    // torso (rises with breathing; head end at negative x)
+    if (up > .1) { c.fillStyle = '#c9d4de'; rr(-204, -3, 208, 14, 6); c.fill(); c.fillStyle = '#2b3846'; rr(-200, 10, 200, 6, 3); c.fill(); }
     const chest = 6 + br * (p.vt ? 7 : 4) * (p.shallow ? .4 : 1);
-    c.fillStyle = '#7fa6c8'; c.beginPath(); c.ellipse(-30, -22 - chest * .5, 105, 26 + chest * .5, 0, Math.PI, TAU); c.fill();
-    c.fillStyle = '#6a92b6'; c.fillRect(-135, -24, 210, 26);
-    // head on pillow
-    c.fillStyle = '#eef2f6'; c.beginPath(); c.ellipse(-190, -12, 44, 16, 0, 0, TAU); c.fill();
-    c.fillStyle = skin; c.beginPath(); c.ellipse(-178, -40, 30, 34, 0, 0, TAU); c.fill();
-    c.fillStyle = '#4b3a2e'; c.beginPath(); c.ellipse(-186, -60, 30, 18, -.3, Math.PI * .9, TAU * 1.02); c.fill();
-    c.fillStyle = '#2a2a2a'; c.beginPath(); c.arc(-160, -46, 3, 0, TAU); c.fill();
-    if (p.o2 === 'nc' || p.o2 === 'hfnc') { c.strokeStyle = '#bfe6ff'; c.lineWidth = p.o2 === 'hfnc' ? 5 : 3; c.beginPath(); c.moveTo(-150, -32); c.quadraticCurveTo(-170, -20, -196, -26); c.lineTo(-250, 20); c.stroke(); }
-    if (p.o2 === 'mask' || p.o2 === 'nrb' || p.o2 === 'niv' || p.o2 === 'bvm') { c.fillStyle = 'rgba(200,235,255,.55)'; c.strokeStyle = '#9fd8ff'; c.lineWidth = 2; c.beginPath(); c.ellipse(-152, -32, 16, 22, 0, 0, TAU); c.fill(); c.stroke();
-      if (p.o2 === 'nrb') { c.fillStyle = 'rgba(190,230,255,.5)'; c.beginPath(); c.ellipse(-140, 4 + Math.max(0, br) * 4, 16, 18 - Math.max(0, br) * 6, 0, 0, TAU); c.fill(); }
-      c.strokeStyle = '#bfe6ff'; c.lineWidth = 4; c.beginPath(); c.moveTo(-140, -24); c.quadraticCurveTo(-120, 30, -250, 40); c.stroke(); }
-    if (p.o2 === 'ett') { c.strokeStyle = '#e8f4ff'; c.lineWidth = 6; c.beginPath(); c.moveTo(-158, -34); c.lineTo(-120, -34); c.quadraticCurveTo(-90, -34, -80, -80); c.stroke(); }
-    if (sweat > .3) for (let i = 0; i < 4; i++) G.dot(-190 + i * 9, -66 + ((G.t * 30 + i * 13) % 40), 2.5, '#bfe8ff', 0, .8);
+    // pillow
+    c.fillStyle = '#eef2f6'; c.beginPath(); c.ellipse(-196, -9, 52, 15, -.04, 0, TAU); c.fill(); c.strokeStyle = '#cdd6de'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-236, -8); c.quadraticCurveTo(-196, -2, -152, -8); c.stroke();
+    // neck
+    c.fillStyle = shade; c.beginPath(); c.moveTo(-158, -60); c.lineTo(-126, -46); c.lineTo(-126, -16); c.lineTo(-160, -22); c.closePath(); c.fill();
+    // torso in a gown: the chest rises with each breath
+    c.fillStyle = '#7fa6c8'; c.beginPath(); c.moveTo(-134, -2); c.lineTo(-136, -40); c.quadraticCurveTo(-96, -62 - chest, -50, -54 - chest * .8); c.quadraticCurveTo(10, -44 - chest * .3, 78, -34); c.lineTo(80, 0); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) { c.beginPath(); c.arc(-110 + i * 21 + j * 10, -34 + j * 15, 1.6, 0, TAU); c.fill(); }
+    c.strokeStyle = '#5c82a6'; c.lineWidth = 3; c.beginPath(); c.moveTo(-136, -40); c.quadraticCurveTo(-128, -30, -132, -14); c.stroke();
+    // arm on the bed beside the body: sleeve, forearm, hand with fingers, IV line
+    c.strokeStyle = '#6a92b6'; c.lineWidth = 24; c.beginPath(); c.moveTo(-112, -22); c.lineTo(-62, -9); c.stroke();
+    c.strokeStyle = skin; c.lineWidth = 17; c.beginPath(); c.moveTo(-60, -9); c.lineTo(22, -11); c.stroke();
+    c.fillStyle = skin; c.beginPath(); c.ellipse(36, -12, 13, 8, 0, 0, TAU); c.fill(); c.strokeStyle = shade; c.lineWidth = 1.5; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(38, -16 + i * 4); c.lineTo(48, -15 + i * 4); c.stroke(); }
+    c.fillStyle = '#f4f7fa'; c.fillRect(-18, -20, 12, 9); c.strokeStyle = 'rgba(200,230,255,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-12, -20); c.quadraticCurveTo(-30, -70, -8, -120); c.stroke();
+    // head in profile, face up: hair, ear, brow, eye, nose, lips, chin
+    c.fillStyle = skin; c.beginPath(); c.moveTo(-152, -70); c.quadraticCurveTo(-146, -56, -152, -40); c.quadraticCurveTo(-160, -14, -188, -10); c.quadraticCurveTo(-222, -12, -222, -44); c.quadraticCurveTo(-220, -68, -202, -72);
+    c.lineTo(-190, -75); c.lineTo(-186, -76); c.quadraticCurveTo(-180, -86, -175, -86); c.lineTo(-172, -77); c.lineTo(-167, -78); c.lineTo(-164, -75); c.lineTo(-161, -77); c.quadraticCurveTo(-153, -79, -152, -70); c.closePath(); c.fill();
+    c.fillStyle = '#4b3a2e'; c.beginPath(); c.moveTo(-200, -73); c.quadraticCurveTo(-226, -70, -225, -42); c.quadraticCurveTo(-224, -12, -190, -8); c.quadraticCurveTo(-176, -10, -172, -20); c.quadraticCurveTo(-196, -24, -200, -46); c.quadraticCurveTo(-202, -60, -192, -68); c.closePath(); c.fill();
+    c.fillStyle = shade; c.beginPath(); c.ellipse(-180, -40, 6, 9, .2, 0, TAU); c.fill(); c.strokeStyle = G.mix(skin, '#7a4a38', .55); c.lineWidth = 1.5; c.beginPath(); c.arc(-180, -40, 3.5, -1, 2); c.stroke();
+    c.strokeStyle = '#3a2c22'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-193, -70); c.lineTo(-185, -71); c.stroke();
+    const shut = p.eyes === 'closed' || (G.t % 4.2) < .14; c.lineWidth = 2; c.beginPath(); if (shut) { c.moveTo(-191, -65); c.lineTo(-184, -65); c.stroke(); } else { c.fillStyle = '#f4f1ec'; c.ellipse(-188, -65, 4.5, 3, 0, 0, TAU); c.fill(); c.fillStyle = '#2a2a2a'; c.beginPath(); c.arc(-187.5, -66, 2, 0, TAU); c.fill(); }
+    c.strokeStyle = '#a2565a'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-166, -76); c.lineTo(-163, -70); c.stroke();
+    // oxygen devices on the face
+    if (p.o2 === 'nc' || p.o2 === 'hfnc') { c.strokeStyle = '#bfe6ff'; c.lineWidth = p.o2 === 'hfnc' ? 5 : 3; c.beginPath(); c.moveTo(-172, -80); c.quadraticCurveTo(-176, -58, -182, -44); c.quadraticCurveTo(-170, -20, -110, -8); c.lineTo(-60, 14); c.stroke(); c.lineWidth = p.o2 === 'hfnc' ? 6 : 4; c.beginPath(); c.moveTo(-174, -84); c.lineTo(-170, -78); c.stroke(); }
+    if (p.o2 === 'mask' || p.o2 === 'nrb' || p.o2 === 'niv' || p.o2 === 'bvm') { c.fillStyle = 'rgba(200,235,255,.5)'; c.strokeStyle = '#9fd8ff'; c.lineWidth = 2; c.beginPath(); c.moveTo(-188, -76); c.quadraticCurveTo(-178, -104, -160, -92); c.quadraticCurveTo(-150, -84, -154, -70); c.quadraticCurveTo(-170, -72, -188, -76); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(190,220,240,.8)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-186, -76); c.quadraticCurveTo(-200, -50, -212, -30); c.stroke();
+      if (p.o2 === 'nrb') { c.fillStyle = 'rgba(190,230,255,.5)'; c.beginPath(); c.ellipse(-140, -92 - Math.max(0, br) * 2, 12 - Math.max(0, br) * 3, 20, .5, 0, TAU); c.fill(); c.stroke(); }
+      c.strokeStyle = '#bfe6ff'; c.lineWidth = p.o2 === 'niv' ? 7 : 4; c.beginPath(); c.moveTo(-166, -98); c.quadraticCurveTo(-150, -150, -90, -130); c.stroke(); }
+    if (p.o2 === 'ett') { c.strokeStyle = '#e8f4ff'; c.lineWidth = 6; c.beginPath(); c.moveTo(-164, -74); c.lineTo(-160, -98); c.stroke(); c.fillStyle = '#7fb8e8'; c.fillRect(-166, -108, 12, 10); c.strokeStyle = '#cfe6f8'; c.lineWidth = 7; c.beginPath(); c.moveTo(-160, -108); c.quadraticCurveTo(-158, -140, -100, -136); c.stroke();
+      c.strokeStyle = '#f4f7fa'; c.lineWidth = 3; c.beginPath(); c.moveTo(-170, -78); c.quadraticCurveTo(-176, -58, -184, -46); c.stroke(); }
+    if (sweat > .3) for (let i = 0; i < 4; i++) G.dot(-214 + ((G.t * 14 + i * 9) % 22), -68 + i * 7, 2.2, '#bfe8ff', 0, .8);
     c.restore();
-    // legs under the blanket
-    c.fillStyle = '#5f86ab'; c.beginPath(); c.moveTo(-50, 14); c.lineTo(240, 14); c.quadraticCurveTo(250, -8, 220, -18); c.lineTo(-40, -26); c.closePath(); c.fill();
+    // side rail in front
+    c.strokeStyle = 'rgba(150,170,190,.5)'; c.lineWidth = 4; rr(60, -22, 150, 34, 10); c.stroke(); c.beginPath(); c.moveTo(110, -22); c.lineTo(110, 12); c.moveTo(160, -22); c.lineTo(160, 12); c.stroke();
     c.restore();
   }
   // a bedside monitor with scrolling traces
@@ -73,7 +96,7 @@
   A.patient = (G, p) => {
     G.bg('#16222c', '#070b10');
     const c = G.ctx; c.fillStyle = '#101820'; c.fillRect(0, 470, W, 130);
-    bed(G, 360, 400, 1.05, p);
+    bed(G, 392, 400, 1.05, p);
     monitor(G, 640, 60, 330, 250, p);
     if (G.lab) {
       const items = (p.signs || []).slice(0, 4);
