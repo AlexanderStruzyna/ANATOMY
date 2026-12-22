@@ -77,8 +77,9 @@ function drainPill(){const S=SC,e=S&&S.dev&&S.dev.evd;
  const pr=e.pr&&!e.pr.fixed,bad=pr||e.blocked;pill.classList.toggle('bad',!!bad);
  const al=q('#evdal span');
  txt(pill,bad?((al&&al.textContent)||'⚠ Drain not draining')+' · open controls ›':`🚰 Drain ${e.open?'open at '+e.level+' cmH2O':'clamped'} · ICP ${Math.round(m.icp)} · controls ›`);
- /* under the color key, and under the Herniation views button when that is there */
- const sr=stage.getBoundingClientRect();let b=60;for(const id of['#legend','#h2open']){const x=q(id),r=vis(x)?x.getBoundingClientRect():null;if(r&&r.top<sr.top+sr.height/2)b=Math.max(b,r.bottom-sr.top+8)}
+ /* under the color key, the Herniation views button and (phones) the Simulators button when they are there.
+    The Simulators button hides itself while a box covers it, so its place counts even when it is hidden: otherwise the pill would keep it hidden for good */
+ const sr=stage.getBoundingClientRect();let b=60;for(const id of['#legend','#h2open','#simnav>button']){const x=q(id),r=(id[1]==='s'?!!x&&x.getClientRects().length>0:vis(x))?x.getBoundingClientRect():null;if(r&&r.top<sr.top+sr.height/2)b=Math.max(b,r.bottom-sr.top+8)}
  pill.style.top=Math.round(b)+'px';pill.style.display='flex'}
 
 /* ---------- 3. guide card and result card ---------- */
@@ -90,14 +91,19 @@ function twice(){const c=q('#fxBan'),h=vis(c)&&!!c.querySelector('[data-a=cmp]')
 function result(){const f=q('#fxBan'),t=q('#tour');
  /* phone: the Herniation views button sits where the result card opens, so it waits until the card is closed */
  document.body.classList.toggle('tdres',!wide()&&vis(f));
+ /* the "Seen from ..." note never hides under the result card: on a phone it steps up above the card */
+ const vm=q('#vmor'),nb=vis(vm)?vm.offsetHeight+18:0;
+ if(vm){let up='';if(!wide()&&vis(f)&&nb){const s=stage.getBoundingClientRect(),r=f.getBoundingClientRect(),nt=s.bottom-8-vm.offsetHeight;
+   if(r.left<s.left+8+vm.offsetWidth&&r.right>s.left+8&&r.top<s.bottom-8&&r.bottom>nt&&r.top-s.top>vm.offsetHeight+70)up=Math.round(s.bottom-r.top+6)+'px'}
+  if(vm.style.bottom!==up)vm.style.bottom=up}
  if(!f||f.dataset.moved||f.__mvFixed||f.dataset.rw||!vis(f))return;
  const P=['left','top','bottom','transform','width'];if(!wide()){if(f.dataset.td){for(const k of P)f.style.removeProperty(k);f.style.left='50%';f.style.bottom='150px';f.style.transform='translateX(-50%)';delete f.dataset.td}return}
  const s=stage.getBoundingClientRect(),h=f.offsetHeight,has=vis(t)&&!t.classList.contains('tm'),g=has?t.getBoundingClientRect():null;
- let x=14,y=s.height-h-12,w=340;
+ let x=14,y=s.height-h-12-nb,w=340;
  if(g){const under=g.bottom-s.top+8;w=Math.min(340,Math.round(g.width));
   /* never on top of the slice or angiogram inset */
   const free=(L,T)=>!['#slbox','#angbox'].some(id=>{const e=q(id);if(!vis(e))return false;const b=e.getBoundingClientRect();return b.left<L+w&&b.right>L&&b.top-24<T+h&&b.bottom>T});
-  if(under+h<=s.height-8&&free(g.left,g.bottom+8)){x=g.left-s.left;y=under}else{y=g.top-s.top;x=g.right-s.left+8;
+  if(under+h<=s.height-8-nb&&free(g.left,g.bottom+8)){x=g.left-s.left;y=under}else{y=g.top-s.top;x=g.right-s.left+8;
    /* guide card moved to the right side: the result goes to its left, never off the screen */
    if(x+w>s.width-8)x=g.left-s.left-w-8}
   x=Math.max(8,Math.min(x,s.width-w-8));y=Math.max(8,Math.min(y,s.height-h-8))}
