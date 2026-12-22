@@ -15,7 +15,7 @@
   P('k', 'Potassium (K)', 'mEq/L', 3.5, 5.0, 2.5, 6.5, 1, [1, 'mmol/L', 1], {s: 'K', al: 'potassium kalium',
     what: '98% of potassium is inside cells. The small amount outside sets the resting membrane potential of heart and muscle, so small changes cause arrhythmias.',
     up: ['Kidney failure', 'ACE inhibitors, ARBs, spironolactone, trimethoprim, NSAIDs, heparin', 'Shift out of cells: acidosis, insulin lack (DKA), digoxin toxicity, succinylcholine', 'Cell breakdown: rhabdomyolysis, tumor lysis, hemolysis, burns', 'Pseudo: hemolyzed sample, fist clenching, very high platelets or white cells'],
-    dn: ['GI loss: diarrhea, vomiting or NG suction (renal loss from the alkalosis)', 'Loop and thiazide diuretics', 'Shift into cells: insulin, albuterol (albuterol), alkalosis, refeeding', 'Low magnesium (kidney cannot hold K until Mg is replaced)', 'Hyperaldosteronism, RTA types 1 and 2'],
+    dn: ['GI loss: diarrhea, vomiting or NG suction (renal loss from the alkalosis)', 'Loop and thiazide diuretics', 'Shift into cells: insulin, albuterol, alkalosis, refeeding', 'Low magnesium (kidney cannot hold K until Mg is replaced)', 'Hyperaldosteronism, RTA types 1 and 2'],
     tip: 'Hyperkalemia with ECG changes: calcium first (protects the heart within minutes, does not lower K), then shift (insulin with glucose, albuterol), then remove (diuretic, binder, dialysis).'});
   P('cl', 'Chloride (Cl)', 'mEq/L', 98, 107, 80, 120, 0, [1, 'mmol/L', 0], {s: 'Cl', al: 'chloride',
     what: 'Main extracellular anion. Chloride and bicarbonate trade places: when chloride rises without an anion gap, bicarbonate falls (hyperchloremic acidosis).',
@@ -30,7 +30,7 @@
   P('bun', 'Urea nitrogen (BUN)', 'mg/dL', 7, 20, null, 100, 0, [0.357, 'mmol/L urea', 1], {s: 'BUN', al: 'urea bun blood urea nitrogen',
     what: 'Made in the liver from protein, cleared by the kidney. Rises with low GFR, but also with dehydration (reabsorbed with sodium and water), GI bleeding (digested blood is protein) and steroids.',
     up: ['AKI or CKD', 'Prerenal state (BUN:Cr over 20)', 'Upper GI bleed', 'High protein feeds, steroids, catabolism'], dn: ['Liver failure', 'Malnutrition', 'Pregnancy, SIADH (dilution)'],
-    tip: 'BUN over about 100 mg/dL (urea over 35 mmol/L) with confusion, pericarditis or bleeding = uremia; an indication for dialysis.'});
+    tip: 'BUN over about 100 mg/dL with confusion, pericarditis or bleeding = uremia; an indication for dialysis.'});
   P('cr', 'Creatinine', 'mg/dL', 0.6, 1.2, null, 10, 2, [88.4, '\u00b5mol/L', 0], {s: 'Cr', al: 'creatinine creat scr',
     what: 'Made at a steady rate by muscle and filtered by the kidney, so it tracks GFR. A rise lags 24–48 h behind the injury. Low muscle mass makes it falsely reassuring.',
     up: ['AKI: prerenal, intrinsic (ATN, AIN, GN), postrenal (obstruction)', 'CKD', 'Rhabdomyolysis (big muscle release)', 'Trimethoprim, cimetidine (block secretion without lowering GFR)'], dn: ['Low muscle mass (elderly, amputation, cachexia)', 'Pregnancy (GFR rises)'],
@@ -54,7 +54,7 @@
   P('phos', 'Phosphate', 'mg/dL', 2.5, 4.5, 1.0, 8, 1, [0.323, 'mmol/L', 2], {s: 'Phos', al: 'phosphate phosphorus po4',
     what: 'Fuels ATP and 2,3-DPG. Insulin drives it into cells; the kidney clears it.',
     up: ['Kidney failure', 'Tumor lysis, rhabdomyolysis, hemolysis', 'Hypoparathyroidism'], dn: ['Refeeding syndrome', 'DKA treatment (insulin drives it into cells)', 'Alcohol use, malnutrition', 'Hyperparathyroidism'],
-    tip: 'Phosphate under 1 mg/dL (0.32 mmol/L) can cause respiratory muscle weakness, failure to wean and hemolysis.'});
+    tip: 'Phosphate under 1 mg/dL can cause respiratory muscle weakness, failure to wean and hemolysis.'});
   P('tp', 'Total protein', 'g/dL', 6.0, 8.3, null, null, 1, [10, 'g/L', 0], {s: 'TP', al: 'total protein',
     what: 'Albumin plus globulins. A big gap between total protein and albumin (over 4 g/dL) suggests extra immunoglobulin, such as myeloma.',
     up: ['Myeloma and other paraproteins', 'Chronic infection or inflammation', 'Dehydration'], dn: ['Liver failure', 'Nephrotic syndrome', 'Malnutrition, protein-losing gut']});
@@ -71,7 +71,7 @@
     up: ['Obstruction (stone, cancer of pancreas head, cholangiocarcinoma)', 'Hepatitis, drug injury, cholestasis of sepsis', 'Dubin-Johnson, Rotor (rare)'], dn: []});
   P('ast', 'AST', 'U/L', 10, 40, null, 1000, 0, [1, 'U/L', 0], {s: 'AST', al: 'ast sgot aspartate aminotransferase',
     what: 'Enzyme in liver, heart, muscle and red cells. AST much higher than ALT (over 2:1) suggests alcohol; AST alone high suggests muscle or hemolysis.',
-    up: ['Hepatitis (viral, drug, alcohol)', 'Shock liver (thousands)', 'Acetaminophen (acetaminophen) overdose', 'Rhabdomyolysis, MI', 'Hemolysis'], dn: []});
+    up: ['Hepatitis (viral, drug, alcohol)', 'Shock liver (thousands)', 'Acetaminophen overdose', 'Rhabdomyolysis, MI', 'Hemolysis'], dn: []});
   P('alt', 'ALT', 'U/L', 7, 56, null, 1000, 0, [1, 'U/L', 0], {s: 'ALT', al: 'alt sgpt alanine aminotransferase',
     what: 'Mostly in the liver, so more liver-specific than AST. Values in the thousands mean shock liver, acetaminophen or acute viral hepatitis.',
     up: ['Viral hepatitis', 'Drug injury, acetaminophen', 'Ischemic hepatitis', 'Fatty liver (mild)', 'Autoimmune hepatitis'], dn: []});

@@ -1,5 +1,5 @@
 // Case timelines (2 of 3): glomerular disease, potassium, sodium and water, calcium / magnesium / phosphate.
-import {addTL} from './casestep.js?v=382';
+import {addTL} from './casestep.js?v=383';
 addTL({
   antigbm:[
     ["Trigger", "Antibodies to type IV collagen", "Smoking, solvents or an infection expose the alpha-3 chain of type IV collagen in the glomerular and alveolar basement membranes.", "IgG anti-GBM antibodies bind in a smooth linear line along both.", "stop:glom", null],
@@ -64,7 +64,7 @@ addTL({
     ["Minutes 15-30", "Shift", "Insulin with glucose and albuterol drive K into cells via Na-K-ATPase.", "K falls 0.5-1.5 for 2-4 hours.", "cell:pc", {k:6.0}],
     ["Hours", "Remove", "Binders, loop diuretic if passing urine, dialysis if not.", "Find and stop the cause.", null, {k:5.1}]],
   esrdk:[
-    ["Day 0", "Missed dialysis", "No kidney function: K and fluid build up over 4 days.", "K 7.2, overloaded.", "case", {k:7.2}],
+    ["Day 0", "Missed dialysis", "No kidney function: K and fluid build up over 4 days.", "K 7.8, overloaded.", "case", {k:7.8}],
     ["Minutes", "Stabilize", "Calcium, insulin with glucose, albuterol.", "Bridge to dialysis.", null, null],
     ["Hours", "Dialysis", "Low-K bath removes K and fluid.", "Rebound K after dialysis.", "demo:avf", {k:4.6}]],
   hypok:[
@@ -73,7 +73,7 @@ addTL({
     ["Treatment", "Mg first", "Replace Mg, then K.", "K rises.", null, {k:3.6, mg:2.0}]],
   dkaK:[
     ["Day 0", "Insulin lack", "No insulin: K leaves cells; osmotic diuresis loses K.", "Body K low despite normal blood level.", "case", {k:3.2, glu:540}],
-    ["Danger", "Insulin drives K in", "Starting insulin now would crash K.", "Replace K to over 3.3 first.", "cell:pct", null],
+    ["Danger", "Insulin drives K in", "Starting insulin now would crash K.", "Replace K to 3.5 or more first.", "cell:pct", null],
     ["Treatment", "K then insulin", "K replaced, then insulin infusion.", "Safe correction.", null, {k:4.1}]],
   gitelman:[
     ["Birth", "NCC defect", "SLC12A3 mutation: NCC in the DCT does not work.", "Like a lifelong thiazide.", "stop:dct", null],

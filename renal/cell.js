@@ -1,7 +1,7 @@
 // Deepest zoom: a live cell close-up for each part of the nephron. Ions, glucose and water stream through each
 // transporter; drug chips block the transporter they act on and hormone chips turn transporters up, with the clinical
 // result written underneath. Two special views: the glomerular filtration barrier and the juxtaglomerular apparatus.
-import {DRUG} from './drugs.js?v=382';
+import {DRUG} from './drugs.js?v=383';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const Y = '#ffd166', K = '#b7e4a0', CL = '#9fd0ff', H2O = '#4aa8ff', GLU = '#ff9ff3', HC = '#f4a6c6', CA = '#ffffff', MG = '#c3a6ff', HP = '#ff7a6a', PH = '#a0e0c0', UR = '#e0c080', DR = '#d9b0ff';
 // transporter: id, n (label), s side a|b|p (apical, basolateral, paracellular), y (0..1 down the cell), f flux [[symbol, colour, dir]]
@@ -99,7 +99,7 @@ export const CELLS = {
   glom:{n:'Glomerular filtration barrier', where:'Glomerular capillary wall', special:'glom',
     sum:'Three layers: fenestrated endothelium (holds back cells), the glomerular basement membrane (type IV collagen, negatively charged, holds back albumin) and podocyte foot processes with slit diaphragms (nephrin, podocin). Water and small solutes pass freely: about 180 L a day.',
     horm:[], drugs:['acei', 'sglt2', 'steroid'], states:[['nephrotic', 'Podocyte injury (nephrotic)'], ['nephritic', 'Inflamed, broken GBM (nephritic)'], ['lowbp', 'Low renal perfusion']],
-    dz:['Nephrotic: protein over 3.5 g/day, albumin under 30, edema, high lipids, clots (minimal change, FSGS, membranous, diabetes, amyloid)', 'Nephritic: hematuria with red cell casts, hypertension, AKI (IgA, post-infectious, lupus, ANCA, anti-GBM)', 'Alport syndrome: faulty type IV collagen (hematuria, deafness)']},
+    dz:['Nephrotic: protein over 3.5 g/day, albumin under 3 g/dL, edema, high lipids, clots (minimal change, FSGS, membranous, diabetes, amyloid)', 'Nephritic: hematuria with red cell casts, hypertension, AKI (IgA, post-infectious, lupus, ANCA, anti-GBM)', 'Alport syndrome: faulty type IV collagen (hematuria, deafness)']},
   jga:{n:'Juxtaglomerular apparatus', where:'Afferent arteriole, JG cells, macula densa', special:'jga',
     sum:'Blood flow into the glomerulus is set by the afferent arteriole (in) against the efferent arteriole (out). Granular JG cells in the afferent wall release renin when pressure falls, when the macula densa senses low NaCl, and with β1 sympathetic drive.',
     horm:[], drugs:['nsaid', 'cni', 'contrast', 'acei', 'aliskiren', 'sglt2', 'furosemide'], states:[['lowbp', 'Low perfusion (shock, heart failure, cirrhosis)']],

@@ -33,11 +33,11 @@
 ## hrs | Hepatorenal syndrome (HRS-AKI)
 @ renal: hrs
 @ digestive: hrs
-- Prerenal from diuretics, bleeding or lactulose | Improves after stopping diuretics and giving albumin 1 g/kg for 2 days.
+- Prerenal from diuretics, bleeding or lactulose | Improves within 24 hours of stopping diuretics and giving albumin 1 g/kg.
 - ATN | Muddy brown casts, FENa high; follows shock or contrast.
 - !SBP | Ascitic neutrophils 250/µL or more; infection often triggers HRS.
 - Nephrotoxic drugs | NSAIDs, aminoglycosides, contrast.
-= Cirrhosis with ascites and AKI that does not improve after 2 days of diuretic withdrawal and albumin, with no shock, nephrotoxins or structural kidney disease (bland urine, protein under 500 mg/day).
+= Cirrhosis with ascites and AKI that does not improve after 24 hours of diuretic withdrawal and albumin, with no shock, nephrotoxins or structural kidney disease (bland urine, protein under 500 mg/day).
 * Treat with terlipressin (or norepinephrine) plus albumin; liver transplant is the cure.
 
 ## cardiorenal | Cardiorenal syndrome
@@ -388,7 +388,7 @@
 - Eclampsia | Seizures rather than weakness.
 - Myasthenia | Fatigable weakness without magnesium.
 - Opioid effect | Small pupils with drowsiness; reverses with naloxone.
-= Magnesium over 7 mg/dL with loss of reflexes and slow breathing (heart block over 12 mg/dL) during magnesium infusion; give calcium gluconate.
+= Magnesium over about 8.5 mg/dL with loss of reflexes, then slow breathing (over 12), then heart block (about 18) during magnesium infusion; give calcium gluconate.
 
 ## pseudok | Pseudohyperkalemia
 @ renal: pseudok

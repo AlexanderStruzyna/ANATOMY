@@ -1,7 +1,7 @@
-import {MORE} from './cases2.js?v=382';
-import {MORE4} from './cases4.js?v=382';
-import {MORE5} from './cases5.js?v=382';
-import {MORE6} from './cases6.js?v=382';
+import {MORE} from './cases2.js?v=383';
+import {MORE4} from './cases4.js?v=383';
+import {MORE5} from './cases5.js?v=383';
+import {MORE6} from './cases6.js?v=383';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
@@ -201,7 +201,7 @@ export const CASES = [
     pearl:'The stroke risk is highest in the first days after a TIA: urgent work-up.',
     tx:{steps:[['nihss'], ['ctHead'], ['duplex', 'ctA'], ['antiplt'], ['cea']], harm:{tpa:'Symptoms resolved (TIA): no lytics.'}}},
   {id:'mca', g:'Brain and neck', n:'Left MCA stroke (large vessel occlusion)', sum:'Sudden right hemiplegia and aphasia.',
-    story:'71-year-old woman (retired musician) with AF found at 08:10 with right face and arm weakness and unable to speak; last known well at 07:20. Eyes deviate to the left. NIHSS 19. Glucose 6.1.',
+    story:'71-year-old woman (retired musician) with AF found at 08:10 with right face and arm weakness and unable to speak; last known well at 07:20. Eyes deviate to the left. NIHSS 19. Glucose 110 mg/dL.',
     v:v({hr:104, sbp:184, dbp:96, rr:18}), g2:{hr:84, sbp:160, dbp:84},
     les:[{t:'occl', v:'mca_L', u:0.3, len:1.2, sev:1, coll:0.12}],
     view:'brain', hl:['mca_L', 'ica_L'],
@@ -288,7 +288,7 @@ export const CASES = [
     view:'abdomen', hl:['ra_L', 'ra_R'],
     find:['Resistant hypertension, abdominal bruit, AKI on ACE inhibitor/ARB, flash pulmonary edema, asymmetric kidneys', 'Young women: fibromuscular dysplasia ("string of beads")'],
     dx:['Renal duplex or CT/MR angiography'],
-    mgmt:['Medical therapy (statin, antiplatelet, BP control) for atherosclerotic RAS', 'Stenting for FMD, flash pulmonary edema or rapidly declining function'],
+    mgmt:['Medical therapy (statin, antiplatelet, BP control) for atherosclerotic RAS', 'Stenting for atherosclerotic disease with flash pulmonary edema or rapidly declining function', 'FMD: balloon angioplasty without a stent'],
     pearl:'The stenosed kidney sees low pressure and turns on renin: angiotensin II keeps its GFR up, which is why ACE inhibitors drop it.',
     tx:{steps:[['duplex', 'ctA'], ['antiplt'], ['vasodil']], harm:{tpa:'No role.'}}},
   {id:'varices', g:'Visceral', n:'Variceal bleed (portal hypertension)', sum:'Cirrhosis with hematemesis and shock.',
@@ -511,9 +511,9 @@ export const CASES = [
     view:'armR', hl:['ceph_R', 'rad_R'],
     find:['Alpha-agonist causes intense local vasoconstriction: blanching then necrosis', 'Higher risk with small distal veins, long infusions, high concentrations'],
     dx:['Clinical'],
-    mgmt:['Stop the infusion, aspirate, remove the cannula, elevate the limb', 'Phentolamine 5–10 mg in 10 mL saline injected subcutaneously around the area (or topical nitroglycerin, terbutaline)', 'Restart the vasopressor through another line, ideally central', 'Mark the edges and photograph; plastic surgery review if severe'],
+    mgmt:['Stop the infusion, aspirate, remove the cannula, elevate the limb', 'Warm compresses (never cold: cold adds to the vasoconstriction)', 'Phentolamine 5–10 mg in 10 mL saline injected subcutaneously around the area (or topical nitroglycerin, terbutaline)', 'Restart the vasopressor through another line, ideally central', 'Mark the edges and photograph; plastic surgery review if severe'],
     pearl:'Peripheral vasopressors are acceptable short term in a large, proximal, well-checked vein with hourly site checks.',
-    tx:{steps:[['stopInf'], ['phentol'], ['elevate'], ['norepi']], harm:{rewarm:'Warmth increases tissue metabolism; elevate and treat with phentolamine.'}}},
+    tx:{steps:[['stopInf'], ['phentol'], ['elevate', 'rewarm'], ['norepi']], harm:{}}},
   // ---------------- more cases (round 2) ----------------
   {id:'pagetsch', g:'Veins and clots', n:'Effort thrombosis of the subclavian vein (Paget–Schroetter)', sum:'Young swimmer with a sudden swollen, blue right arm.',
     story:'24-year-old competitive swimmer. After a heavy training week the right arm became swollen, heavy and bluish over 24 hours, with dilated veins over the shoulder and chest. No catheter, no cancer.',
@@ -598,7 +598,7 @@ export const CASES = [
     pearl:'Left leg DVT that starts in the iliac vein in a young woman: think May-Thurner.',
     tx:{steps:[['duplex'], ['lmwh', 'heparin'], ['cdt'], ['venstent']], harm:{tpa:'Systemic thrombolysis gives more bleeding than catheter-directed treatment.'}}},
   {id:'nutcracker', g:'Visceral', n:'Nutcracker syndrome: left renal vein compression', sum:'Left flank pain and blood in the urine in a thin young adult.',
-    story:'22-year-old thin woman has left flank pain worse on standing and episodes of blood in the urine. She also has a left-sided varicocele-like pelvic congestion. Urine shows red cells but no casts.',
+    story:'22-year-old thin woman has left flank pain worse on standing and episodes of blood in the urine. She also has a pelvic heaviness from dilated ovarian veins (pelvic congestion). Urine shows red cells but no casts.',
     v:v({hr:82}), g2:{},
     les:[{t:'compress', v:'rv_L', u:0.7, len:2, sev:0.75}, {t:'sten', v:'rv_L', u:0.7, len:1.5, sev:0.6}],
     view:'abdomen', hl:['rv_L', 'sma', 'desc', 'gonv_L'],
@@ -657,7 +657,7 @@ export const CASES = [
     mgmt:['Stop smoking and the trauma; antiplatelets, calcium channel blocker', 'Thrombolysis for acute emboli; surgical resection and reconstruction of the aneurysm'],
     pearl:'One-handed Raynaud in a manual worker: look at the ulnar artery at the hamate.',
     tx:{steps:[['duplex', 'doppler'], ['antiplt'], ['ctA'], ['bypass']], harm:{elevate:'Elevating an ischemic limb lowers perfusion.'}}},
-  {id:'popent', g:'Limb arteries', n:'Popliteal artery entrapment in a young athlete', sum:'Calf claudication in a fit 24-year-old man (musician) with pulses that vanish on plantar flexion.',
+  {id:'popent', g:'Limb arteries', n:'Popliteal artery entrapment in a young athlete', sum:'Calf claudication in a fit 24-year-old man (soccer player) with pulses that vanish on plantar flexion.',
     story:'24-year-old soccer player has cramping calf pain after 5 minutes of running that eases with rest. Foot pulses are normal at rest but disappear when he points his foot down against resistance.',
     v:v({}), g2:{},
     les:[{t:'compress', v:'pop_R', u:0.55, len:3, sev:0.6}, {t:'sten', v:'pop_R', u:0.55, len:2, sev:0.5}],

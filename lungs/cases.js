@@ -1,8 +1,8 @@
-import {MORE} from './cases2.js?v=382';
-import {MORE3} from './cases3.js?v=382';
-import {MORE4} from './cases4.js?v=382';
-import {MORE5} from './cases5.js?v=382';
-import {MORE6} from './cases6.js?v=382';
+import {MORE} from './cases2.js?v=383';
+import {MORE3} from './cases3.js?v=383';
+import {MORE4} from './cases4.js?v=383';
+import {MORE5} from './cases5.js?v=383';
+import {MORE6} from './cases6.js?v=383';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
@@ -135,7 +135,7 @@ export const CASES = [
   cxr:'Left lower lobe collapse: triangular density behind the heart ("sail sign"), loss of the left hemidiaphragm outline, volume loss.',
   pat:{shunt:0.22, drive:1.4, pain:0.7, cough:0.3, secretions:0.7, temp:37.8}, start:{dev:'nc', devSet:{L:4}}, vs:{lob:[0, 0, 0, 0, 0.95], muc:[0, 0, 0, 0, 1, 0, 0, 0], shift:0.9, posture:'semi'},
   dx:{plug:LLL, plugLobes:[LLL], plugShunt:0.16, secretions:true, ribs:true}, img:'atelectasis',
-  key:['pain', 'situp', 'bronch'], harm:{abx:'Atelectasis causes a low fever; it is not pneumonia (yet).', lasix:'Not fluid.'},
+  key:['pain', 'situp', 'bronch'], harm:{abx:'No sign of pneumonia yet: clear the airway first. Atelectasis by itself is a poor explanation for a fever, so look for another cause if one appears.', lasix:'Not fluid.'},
   pearls:['Collapse PULLS (trachea and mediastinum move toward it); effusion and tension PUSH away.', 'Prevention: analgesia, early mobilization, incentive spirometry, chest physiotherapy.', 'Bronchoscopy if a lobe stays collapsed despite physiotherapy, or if hypoxia is severe.']},
 // ------------------------------------------------------------------ pleura and chest wall
 {id:'tension', grp:'Pleura and chest wall', t:'Tension pneumothorax (trauma)', sum:'30-year-old motorcyclist, left chest hit the handlebars. In the bay: increasingly breathless, then hypotensive.',
@@ -189,7 +189,7 @@ export const CASES = [
   key:['nc', 'lmwh'], harm:{tpa:'No shock: routine lysis is not recommended (PEITHO: more bleeding and strokes); keep it for those who deteriorate.'},
   pearls:['2026 AHA/ACC categories: A no symptoms, B symptoms with a low severity score, C raised score (C1 normal RV and biomarkers, C2 one abnormal, C3 both abnormal), D early failure (D1 brief hypotension, D2 poor perfusion with a normal BP), E shock or arrest. He is C3 (intermediate-high risk in the ESC system).', 'Low-molecular-weight heparin is now preferred over unfractionated heparin for most patients; keep unfractionated heparin for those likely to need a procedure or lysis soon, or with severe kidney failure. Move to a DOAC once stable.', 'Involve the PE response team from category C up, and watch closely for the first 48–72 h.']},
 {id:'pe-lowrisk', view:'hilum', grp:'Pulmonary embolism', t:'Low-risk PE (segmental clots, outpatient)', sum:'29-year-old woman (pharmacy technician) on the combined pill, 3 days of right-sided pleuritic pain and mild breathlessness. Walks in, looks well.',
-  exam:['RR 18, SpO2 96% on room air, BP 124/78, HR 94', 'Chest clear, calves normal', 'Wells score 4.5 (no likelier alternative diagnosis, HR > 100 at triage, estrogen); D-dimer raised; CTPA: segmental clots both lower lobes, RV normal'],
+  exam:['RR 18, SpO2 96% on room air, BP 124/78, HR 94', 'Chest clear, calves normal', 'Wells score 4.5 (no likelier alternative diagnosis, HR > 100 at triage); she takes estrogen, a risk factor; D-dimer raised; CTPA: segmental clots both lower lobes, RV normal'],
   cxr:'Normal (most PE X-rays are). CTPA shows filling defects in segmental arteries.', labs:'sPESI 0, troponin and BNP normal.',
   pat:{sex:'F', ht:165, age:29, alveolarDead:0.1, shunt:0.04, drive:1.15, HR0:92, pain:0.3}, start:{}, vs:{clots:[{at:'sR', k:0.8}, {at:'sL', k:0.6}], pah:0.1, posture:'upright'},
   dx:{pe:true, massive:false}, img:'pe',
@@ -225,7 +225,7 @@ export const CASES = [
   pearls:['DOPE first, but a sudden fall in EtCO2 with unchanged airway pressures points to the circulation: PE, falling cardiac output or arrest.', 'Dead space fraction (Vd/Vt) rises: the ventilated lung beyond the clot gets no blood, so it exhales no CO2.', 'Ventilating a failing RV: lowest effective PEEP and plateau, avoid hypercapnia and hypoxia (both constrict pulmonary arteries).']},
 {id:'pe-pregnancy', view:'hilum', grp:'Pulmonary embolism', t:'PE in pregnancy (32 weeks)', sum:'31-year-old woman, 32 weeks pregnant: sudden breathlessness and left calf swelling.',
   exam:['RR 24, SpO2 93% on room air, BP 118/70, HR 112', 'Left calf swollen and tender', 'Fetal heart rate normal'],
-  cxr:'Normal (abdomen shielded). Leg ultrasound shows a DVT, which is enough to start treatment; CTPA or V/Q scan if needed.', labs:'D-dimer is not useful in pregnancy (normally high).',
+  cxr:'Normal. Leg ultrasound shows a DVT, which is enough to start treatment; CTPA or V/Q scan if needed.', labs:'D-dimer is not useful in pregnancy (normally high).',
   pat:{sex:'F', ht:166, age:31, alveolarDead:0.18, shunt:0.06, drive:1.5, HR0:110, abdo:0.3}, start:{}, vs:{clots:[{at:'L', k:0.8}, {at:'sR', k:0.6}], pah:0.35, abd:0.3, posture:'left-down'},
   dx:{pe:true, massive:false, pregnant:true}, img:'pe',
   key:['nc', 'lmwh'], harm:{doac:'DOACs cross the placenta.', supine:'Lying flat at 32 weeks compresses the IVC (aortocaval compression): keep left tilt.', tpa:'Not in a stable patient (bleeding, placental abruption).'},
@@ -386,7 +386,7 @@ export const CASES = [
 {id:'chylo', view:'left', grp:'Pleura and chest wall', t:'Chylothorax after esophageal surgery', sum:'59-year-old man (nurse), day 5 after esophagectomy, eating again. The left chest drain output jumped to 1.4 L of milky fluid and he is breathless.',
   exam:['RR 26, SpO2 91% on 4 L', 'Dull left base, reduced breath sounds', 'Drain fluid is milky white and odorless'],
   cxr:'Left pleural effusion re-accumulating despite the drain.',
-  labs:'Pleural triglycerides 425 mg/dL (over 1.24 confirms chyle), chylomicrons present; lymphocytes high. Albumin and lymphocyte count falling.',
+  labs:'Pleural triglycerides 425 mg/dL (over 110 mg/dL confirms chyle), chylomicrons present; lymphocytes high. Albumin and lymphocyte count falling.',
   pat:{age:59, drive:1.35, shunt:0.13, C:0.06, pain:0.4}, start:{dev:'nc', devSet:{L:4}}, vs:{flu:[0, 1500], fluT:[0, 1], lob:[0, 0, 0, 0, 0.7], posture:'semi'},
   dx:{effusion:1, chyle:true, badSide:1}, img:'chylo',
   key:['ctubeL', 'situp'], harm:{ctubeR:'Wrong side.', abx:'Chyle is sterile and bacteriostatic: no infection to treat.'},

@@ -548,7 +548,7 @@
       {t: 'Blood is electrically neutral', d: 'Every positive charge is matched by a negative one. The laboratory measures sodium on one side and chloride and bicarbonate on the other, and the difference, the anion gap, is simply the anions nobody measured: mostly albumin, with phosphate, sulfate and lactate.'},
       {t: 'Acid displaces bicarbonate', d: 'Add an acid such as lactate or a ketoacid. Hydrogen is soaked up by bicarbonate, which disappears, while the acid\u2019s own anion stays behind unmeasured. Bicarbonate falls, the unmeasured anion rises, and the gap widens.'},
       {t: 'Or chloride takes its place', d: 'Lose bicarbonate through diarrhea or a renal tubular acidosis, or pour in saline, and chloride rises to fill the space. Bicarbonate is low but the gap is normal: a hyperchloremic acidosis. The urine anion gap then separates gut losses from renal ones.'},
-      {t: 'Correct for albumin', d: 'Albumin carries most of the gap. In a sick patient with an albumin of 20, the gap looks four to five points lower than it really is, so add 2.5 for every 1 g/dL the albumin is below 4 g/dL. A missed wide gap hides in a low albumin.'},
+      {t: 'Correct for albumin', d: 'Albumin carries most of the gap. In a sick patient with an albumin of 2.0 g/dL, the gap looks four to five points lower than it really is, so add 2.5 for every 1 g/dL the albumin is below 4 g/dL. A missed wide gap hides in a low albumin.'},
       {t: 'The delta ratio', d: 'Compare how far the gap has risen with how far bicarbonate has fallen. About one to one is a pure high gap acidosis. Much less than one means a normal gap acidosis as well; much more than one means a metabolic alkalosis is hiding underneath, such as the vomiting that started the illness.'}
     ],
     draw(G) {
@@ -764,7 +764,7 @@
       {t: 'In the lung: loading', d: 'At a PaO2 of 100 the curve is flat and saturation is 97 to 100%. The flat top is a safety margin: large falls in PaO2 barely move the saturation, which is why a pulse oximeter is a late warning of a failing lung.'},
       {t: 'In the tissue: unloading', d: 'Working muscle is warm, acidic and full of carbon dioxide, and its red cells are rich in 2,3-DPG. All of these shift the curve to the right, so hemoglobin lets go of oxygen exactly where it is needed. That is the Bohr effect.'},
       {t: 'What shifts it the other way', d: 'Alkalosis, cold, low 2,3-DPG in stored blood, carbon monoxide and methemoglobin all shift the curve left and hold oxygen on. Content can be adequate while delivery is not.'},
-      {t: 'Content, not saturation', d: 'Oxygen delivery is hemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100% with a hemoglobin of 60 carries less oxygen than 90% with a normal hemoglobin: the saturation tells you nothing about how much is being carried.'}
+      {t: 'Content, not saturation', d: 'Oxygen delivery is hemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100% with a hemoglobin of 6 g/dL carries less oxygen than 90% with a normal hemoglobin: the saturation tells you nothing about how much is being carried.'}
     ],
     tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of hemoglobin, roughly 1 g/dL per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
     draw(G) {
@@ -1392,7 +1392,7 @@
       {t: 'The order of treatment', d: 'Fluid first, because most of the harm is volume. Potassium before or with insulin unless it is above 5.3. Insulin by infusion, not a bolus. Dextrose is added once the glucose falls below about 14 so the insulin can keep running until the ketones clear.'},
       {t: 'What tells you it is over', d: 'Not the glucose: the ketones and the bicarbonate. Beta-hydroxybutyrate under 0.6 and bicarbonate back above 18 with a closed gap. Stopping insulin when the sugar normalizes but the ketones are still high is how people relapse.'}
     ],
-    tx: {on: 'Fluid, potassium, insulin infusion', at: 3, d: 'Volume restores perfusion and drops the glucose before any insulin acts. Potassium goes in early, because insulin will drive it into cells within the hour. The infusion switches off ketone production, the gap closes, and the bicarbonate climbs. Dextrose joins once glucose falls below 14 so the insulin can continue.'},
+    tx: {on: 'Fluid, potassium, insulin infusion', at: 3, d: 'Volume restores perfusion and drops the glucose before any insulin acts. Potassium goes in early, because insulin will drive it into cells within the hour. The infusion switches off ketone production, the gap closes, and the bicarbonate climbs. Dextrose joins once glucose falls below 250 mg/dL so the insulin can continue.'},
     draw(G) {
       G.bg('#0c1016', '#05090d');
       const ctx = G.ctx, tx = G.tx;

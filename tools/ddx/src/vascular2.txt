@@ -50,7 +50,7 @@
 - Airway or laryngotracheal injury | Hoarseness, stridor, subcutaneous air, bubbling from the wound.
 - Esophageal injury | Painful swallowing, blood in saliva, air in the neck.
 - Superficial wound | Does not breach platysma.
-= Hard signs (pulsatile bleeding, expanding hematoma, bruit or thrill, neurological deficit) mean theater; stable patients get CT angiography. Never probe the wound below platysma.
+= Hard signs (pulsatile bleeding, expanding hematoma, bruit or thrill, neurological deficit) mean the operating room; stable patients get CT angiography. Never probe the wound below platysma.
 
 ## wunderlich | Spontaneous renal hemorrhage (Wunderlich syndrome)
 @ vascular: wunderlich

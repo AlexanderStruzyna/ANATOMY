@@ -14,7 +14,7 @@ export const TX2 = {
 export const MORE = [
   // ---------------- brain and neck: bleeds by vessel ----------------
   {id:'edhmma', g:'Brain and neck', n:'Epidural hematoma from the middle meningeal artery', sum:'Hit on the side of the head, talking, then drowsy: temporal fracture tearing the MMA.',
-    story:'19-year-old struck on the right temple by a cricket ball. Knocked out briefly, then talking normally for an hour, now vomiting and drowsy. Right pupil enlarging. BP 168/80, HR 54.',
+    story:'19-year-old struck on the right temple by a baseball. Knocked out briefly, then talking normally for an hour, now vomiting and drowsy. Right pupil enlarging. BP 168/80, HR 54.',
     v:v({hr:54, sbp:168, dbp:80, rr:12}), g2:{hr:76, sbp:126, dbp:72, rr:15},
     les:[{t:'bleed', v:'mma_R', u:0.55, off:[0.8, 0.3, 0], size:[1.1, 2.6, 3.2]}],
     view:'head', hl:['mma_R', 'mmap_R'],

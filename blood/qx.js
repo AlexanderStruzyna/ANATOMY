@@ -58,7 +58,7 @@ window.EXAMX_Q = [
  'Low magnesium opens ROMK channels in the collecting duct, so the kidney keeps wasting potassium. Until magnesium is replaced the potassium will not hold.',
  ['Low phosphate causes weakness, not potassium wasting.', 'Calcium does not drive potassium handling.', 'Thiamine matters in refeeding, but not for this.']],
 ['Electrolytes', 'In DKA with potassium 3.1, what must happen before insulin?',
- ['Replace potassium until it is at least 3.3', 'Give bicarbonate', 'Give a 2 L fluid bolus and start insulin together', 'Nothing: start insulin immediately'],
+ ['Replace potassium until it is at least 3.5', 'Give bicarbonate', 'Give a 2 L fluid bolus and start insulin together', 'Nothing: start insulin immediately'],
  'Insulin drives potassium into cells. Starting it with a potassium under 3.5 can cause fatal hypokalemia, arrhythmia and respiratory muscle weakness.',
  ['Bicarbonate is not indicated and lowers potassium further.', 'Fluids are right, but insulin still waits for the potassium.', 'This is the classic fatal error.']],
 ['Electrolytes', 'Calcium 7.2 mg/dL with albumin 2.0 g/dL and a normal ionized calcium. What is going on?',
@@ -109,7 +109,7 @@ window.EXAMX_Q = [
  ['Fluids are essential for tumor lysis.', 'Rasburicase destroys existing urate.', 'Cytoreduction is the treatment for leukostasis.']],
 ['White cells', 'Which film finding proves a blast is myeloid?',
  ['Auer rods', 'Smudge cells', 'Hypersegmented neutrophils', 'Howell-Jolly bodies'],
- 'Auer rods are fused azurophilic granules, found only in myeloid blasts. Bundles of them (faggot cells) suggest acute promyelocytic leukemia, which needs ATRA at once.',
+ 'Auer rods are fused azurophilic granules, found only in myeloid blasts. Bundles of them suggest acute promyelocytic leukemia, which needs ATRA at once.',
  ['Smudge cells belong to CLL.', 'Hypersegmentation means B12 or folate deficiency.', 'Howell-Jolly bodies mean no working spleen.']],
 ['White cells', 'WBC 95 with 90% small mature lymphocytes in a well 73-year-old. What is the right first step?',
  ['Flow cytometry, then watch and wait if asymptomatic', 'Urgent leukapheresis to lower the white count', 'Immediate combination chemotherapy', 'Red cell transfusion and allopurinol'],
@@ -254,4 +254,4 @@ window.EXAMX_Q = [
  ['Urine sodium without osmolality can mislead.', 'Hypertonic saline is for severe symptoms, not for everyone.', 'Cortisol matters but is not the first step.']],
 ];
 // Questions whose correct option was reworded: new id -> the id used before, so progress saved on a device still counts (read by examx.js).
-window.EXAMX_IDS = {'1tigh0y':'lk3cs9','12kwy3t':'1cc71kv','i2h2vx':'1pgko5r','1ve9vgk':'ba0i60','5i24br':'acndu','d1b7mh':'7ftgk8','1gzhjub':'1bx32ck','1ukd5f':'1i8st4j','1gf70ve':'k0m6tb','1wb8uwa':'1ejdkmu','1fvot4':'jdx9sc','8u39oa':'1nvzs98','172xzy0':'o6ruqd','exed9d':'gptxpc','ksthfs':'10es140','1tvqpad':'sd36lh','1k4j3t9':'1p5i882','1wkha7k':'1kodj9o','1tnhkeh':'1k6m3qk','w4k138':'1981l4t','1wxrer4':'6ub8fb','hn2oi5':'1wepddc','9sdgsr':'8w6tp3','1ab8mz6':'1un8lsh','1ktm3k4':'1oqkwto','shqei':'9q5i0h','1hzc4z4':'12urhnx','1mipbm8':'eouv5d','15b6sx':'ed82he','yuy876':'wia9b7','pk3cla':'xlyn56','1hu1sw6':'dhmpz1','dc8ozi':'1a8u82','4gkbm1':'1e0zft','1al8g0o':'1guk441','qd97px':'trs8si','5l81re':'dwdhgo','uwy67u':'16yhrup','4hj281':'ii27hn','12uh1hx':'wm86hl','18lk3nv':'1jdf92y'};
+window.EXAMX_IDS = {'1s3ivha':'1sni2v8','1tigh0y':'lk3cs9','12kwy3t':'1cc71kv','i2h2vx':'1pgko5r','1ve9vgk':'ba0i60','5i24br':'acndu','d1b7mh':'7ftgk8','1gzhjub':'1bx32ck','1ukd5f':'1i8st4j','1gf70ve':'k0m6tb','1wb8uwa':'1ejdkmu','1fvot4':'jdx9sc','8u39oa':'1nvzs98','172xzy0':'o6ruqd','exed9d':'gptxpc','ksthfs':'10es140','1tvqpad':'sd36lh','1k4j3t9':'1p5i882','1wkha7k':'1kodj9o','1tnhkeh':'1k6m3qk','w4k138':'1981l4t','1wxrer4':'6ub8fb','hn2oi5':'1wepddc','9sdgsr':'8w6tp3','1ab8mz6':'1un8lsh','1ktm3k4':'1oqkwto','shqei':'9q5i0h','1hzc4z4':'12urhnx','1mipbm8':'eouv5d','15b6sx':'ed82he','yuy876':'wia9b7','pk3cla':'xlyn56','1hu1sw6':'dhmpz1','dc8ozi':'1a8u82','4gkbm1':'1e0zft','1al8g0o':'1guk441','qd97px':'trs8si','5l81re':'dwdhgo','uwy67u':'16yhrup','4hj281':'ii27hn','12uh1hx':'wm86hl','18lk3nv':'1jdf92y'};

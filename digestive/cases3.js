@@ -35,7 +35,7 @@ export const MORE3 = [
     pearl:'New vomiting after scoliosis correction in a thin teenager: think SMA syndrome, not just opioid nausea.',
     tx:{steps:[['npo'], ['ngt'], ['lyte'], ['feed']], harm:{metoclo:'A prokinetic pushing against a fixed obstruction worsens vomiting.', lopera:'No role.'}}},
   {id:'ileusspine', g:'Obstruction and ischemia', n:'Bloated and vomiting 3 days after a lumbar fusion: post-operative ileus', sum:'Opioids, immobility and retroperitoneal handling stop the gut moving.',
-    story:'66-year-old woman (florist), 3 days after an anterior and posterior L4-S1 fusion, on a hydromorphone PCA. Distended, nauseated, vomiting, no flatus. No peritonitis. Potassium 3.1, magnesium 0.6.',
+    story:'66-year-old woman (florist), 3 days after an anterior and posterior L4-S1 fusion, on a hydromorphone PCA. Distended, nauseated, vomiting, no flatus. No peritonitis. Potassium 3.1, magnesium 1.4 mg/dL.',
     v:v({hr:96, sbp:128, dbp:74}), g2:{hr:80}, lab:{K:'3.1', Mg:'1.5 mg/dL', Na:'134', Lactate:'1.0'},
     fx:[{from:'d1', to:'rec', type:1, amt:0.9}], peri:0.2, view:'abd', hl:['Jejunum', 'Ileum', 'Transverse colon'], img:'ogilvie',
     find:['Diffuse dilation of small and large bowel without a transition point', 'Quiet abdomen, no peritonism', 'Common after spinal surgery, especially anterior approaches through the retroperitoneum'],

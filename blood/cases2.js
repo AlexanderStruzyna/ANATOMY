@@ -47,7 +47,7 @@
     dx: 'Post-arrest mixed acidosis. The metabolic part is a perfusion problem and the respiratory part is a ventilation problem, and both are treated by fixing those, not by buffering.',
     why: 'Bicarbonate generates carbon dioxide, which crosses into cells faster than bicarbonate does and can worsen intracellular acidosis in a patient who cannot increase their minute ventilation. The potassium here is largely a shift and will fall with perfusion; treating it hard risks rebound hypokalemia and arrhythmia.',
     tx: ['o2', 'titrateo2', 'fluids', 'monitorq6'], bad: ['bicarb', 'kayexalate0', 'moreo2'], smear: 'normo',
-    next: [['Now', 'Ventilate to a normal carbon dioxide, not a low one: hyperventilation drops cerebral blood flow.'], ['1 h', 'Titrate oxygen down to a saturation of 94 to 98. Hyperoxia after arrest is associated with worse outcomes.'], ['6 h', 'Lactate and potassium fall together as perfusion returns. Repeat rather than treat the first number.'], ['24 h', 'Troponin and ECG decide whether this was ischemic; the acid-base picture should have resolved.']]});
+    next: [['Now', 'Ventilate to a normal carbon dioxide, not a low one: hyperventilation drops cerebral blood flow.'], ['1 h', 'Titrate oxygen down to a saturation of 90 to 98. Hyperoxia after arrest is associated with worse outcomes.'], ['6 h', 'Lactate and potassium fall together as perfusion returns. Repeat rather than treat the first number.'], ['24 h', 'Troponin and ECG decide whether this was ischemic; the acid-base picture should have resolved.']]});
 
   add('Acute care', {id: 'copd_acute', n: 'Chronic retainer, or acute on chronic?', sex: 'F', age: 72,
     story: 'A 72-year-old woman with COPD is drowsy. The gas shows a carbon dioxide of 78. The nurse asks whether this is her baseline.',
@@ -144,7 +144,7 @@
     story: 'A 61-year-old woman (paralegal) on a proton pump inhibitor and a thiazide has had 120 mEq of potassium over two days and the level has barely moved.',
     L: {k: 2.8, mg: 1, ca: 8.2, ica: 4.24, na: 138, cl: 96, hco3: 30, cr: 1.0, uk: 36, glu: 90, inr: 1.0},
     ctx: {urine: 1, sex: 'F'},
-    find: ['Potassium 2.8 despite generous replacement', 'Magnesium 0.42: profoundly low', 'Calcium also low, and it will not correct either', 'Urine potassium 36: it is going out in the urine'],
+    find: ['Potassium 2.8 despite generous replacement', 'Magnesium 1.0 mg/dL: profoundly low', 'Calcium also low, and it will not correct either', 'Urine potassium 36: it is going out in the urine'],
     dx: 'Refractory hypokalemia and hypocalcemia caused by magnesium depletion, from a proton pump inhibitor and a thiazide.',
     why: 'Low intracellular magnesium releases the block on the ROMK channel, so the distal tubule leaks potassium however much you give. Magnesium is also needed for parathyroid hormone release and action, which is why the calcium will not correct either.',
     tx: ['mgrep', 'kcl_iv', 'stopdrug', 'urine_lytes'], bad: ['kreplace2', 'kcl'], smear: 'normo',
@@ -172,7 +172,7 @@
 
 
   // =================== Infection ===================
-  add('Infection', {id: 'malaria', n: 'Fever a two weeks after coming home', sex: 'M', age: 31,
+  add('Infection', {id: 'malaria', n: 'Fever two weeks after coming home', sex: 'M', age: 31,
     story: 'A 31-year-old man came back from West Africa twelve days ago. Three days of fever and rigors, now jaundiced and a little confused.',
     L: {hgb: 9.6, rbc: 3.2, plt: 42, wbc: 6.2, neut: 4.8, lymph: 1.0, retic: 2.4, tbili: 4.6, dbili: 1.2, ldh: 760, hapto: 8, glu: 56, lac: 5.2, cr: 2.0, bun: 40, ph: 7.3, hco3: 16, pco2: 32, alt: 68, crp: 180},
     man: ['rbc'], ctx: {abg: 1, sex: 'M'},
@@ -183,7 +183,7 @@
     next: [['Now', 'Thick and thin films or a rapid antigen test urgently; treat on suspicion while waiting.'], ['1 h', 'Intravenous artesunate for severe disease; it beats quinine on mortality.'], ['6 h', 'Hourly glucose: both the disease and quinine cause hypoglycemia.'], ['Day 3', 'Watch for a delayed post-artesunate hemolysis a week or two later: check the hemoglobin again.']]});
 
   add('Infection', {id: 'ebv', n: 'A sore throat with 60% lymphocytes', sex: 'F', age: 19,
-    story: 'A 19-year-old student has had a two weeks of sore throat, fever and exhaustion. She was given amoxicillin and developed a widespread rash.',
+    story: 'A 19-year-old student has had two weeks of sore throat, fever and exhaustion. She was given amoxicillin and developed a widespread rash.',
     L: {wbc: 16.4, lymph: 10.2, mono: 1.8, neut: 3.8, plt: 118, hgb: 12.8, alt: 180, ast: 150, alp: 190, ggt: 160, tbili: 1.6, ldh: 420, crp: 28},
     ctx: {sex: 'F'},
     find: ['Lymphocytosis with atypical (reactive) lymphocytes on the film', 'Mild thrombocytopenia and a hepatitic picture', 'Rash after amoxicillin: characteristic, and not a penicillin allergy'],
@@ -217,7 +217,7 @@
     story: 'A 29-year-old woman at 34 weeks has pain under the ribs and feels unwell. Blood pressure 158/104, urine protein positive.',
     L: {plt: 68, ast: 320, alt: 290, ldh: 980, tbili: 2.4, dbili: 0.6, hapto: 10, hgb: 9.8, rbc: 3.3, retic: 2.8, cr: 1.3, uric: 7.7, inr: 1.1, fib: 320, dd: 2.4, alb: 2.8},
     man: ['rbc'], ctx: {preg: 1, sex: 'F'},
-    find: ['Hemolysis, raised liver enzymes and a low platelet count: the three parts of the name', 'Schistocytes on the film', 'Urate 0.46: raised for pregnancy and a useful marker here', 'Normal fibrinogen and INR, which separates this from acute fatty liver'],
+    find: ['Hemolysis, raised liver enzymes and a low platelet count: the three parts of the name', 'Schistocytes on the film', 'Uric acid 7.7 mg/dL: raised for pregnancy and a useful marker here', 'Normal fibrinogen and INR, which separates this from acute fatty liver'],
     dx: 'HELLP syndrome, a severe form of pre-eclampsia.',
     why: 'Epigastric or right upper quadrant pain in late pregnancy is HELLP until the bloods say otherwise, and the pain can precede the hypertension. A falling platelet count with rising LDH is the trend to watch. Delivery is the only cure.',
     tx: ['organs', 'nsurg', 'steroid3', 'monitorq6'], bad: ['watch', 'plt'], smear: 'schisto',
@@ -359,9 +359,9 @@
 
   add('The sample itself', {id: 'drip_arm', n: 'Results that belong to the infusion bag', sex: 'F', age: 58,
     story: 'A 58-year-old woman (civil engineer) on a dextrose infusion has bloods taken from the cannulated arm. The results make no sense against yesterday.',
-    L: {na: 118, k: 2.4, cl: 86, glu: 42, hgb: 7.2, rbc: 2.4, plt: 88, alb: 2.0, cr: 0.4, bun: 4, ca: 6.4, tp: 3.4},
+    L: {na: 118, k: 2.4, cl: 86, glu: 757, hgb: 7.2, rbc: 2.4, plt: 88, alb: 2.0, cr: 0.4, bun: 4, ca: 6.4, tp: 3.4},
     man: ['rbc'], ctx: {sex: 'F'},
-    find: ['Glucose 42 in someone with no symptoms of hyperglycemia', 'Everything else diluted: hemoglobin, albumin, protein, calcium, urea, creatinine all low together', 'Nothing matches yesterday\u2019s results'],
+    find: ['Glucose 757 mg/dL in someone with no symptoms of hyperglycemia', 'Everything else diluted: hemoglobin, albumin, protein, calcium, urea, creatinine all low together', 'Nothing matches yesterday\u2019s results'],
     dx: 'Sample taken above a running infusion: these are the bag\u2019s numbers, diluted with a little blood.',
     why: 'The pattern is the giveaway: one or two values follow the infusion while everything else is uniformly diluted. Nobody is simultaneously profoundly anemic, hypoalbuminemic, hypocalcemic and wildly hyperglycemic without being obviously unwell.',
     tx: ['drawless', 'waitlab', 'monitorq6'], bad: ['insulin', 'hypertonic', 'prbc', 'kcl_iv'], smear: 'normo',
