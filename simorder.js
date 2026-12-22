@@ -3,8 +3,8 @@
    menu inside every simulator shows the same order. Favourites always come first. Default: brain, heart, lungs,
    kidneys, then the rest. Tap-only controls (↑ ↓ buttons, no dragging) so it works on phones and in the app. */
 (function () {
-  var DEF = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive'];
-  var ICON = {'brain-sim': '🧠', heart: '🫀', lungs: '🫁', renal: '🫘', 'nervous-system': '⚡', vascular: '🩸', digestive: '🍽️', endocrine: '🦋', musculoskeletal: '🦴', reproductive: '🤰', blood: '🧪'};
+  var DEF = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive', 'surgery'];
+  var ICON = {'brain-sim': '🧠', heart: '🫀', lungs: '🫁', renal: '🫘', 'nervous-system': '⚡', vascular: '🩸', digestive: '🍽️', endocrine: '🦋', musculoskeletal: '🦴', reproductive: '🤰', blood: '🧪', surgery: '🔪'};
   var mem = {};
   function rd(k) { try { var v = localStorage.getItem(k); if (v) return JSON.parse(v); } catch (e) {} return mem[k] || null; }
   function wr(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }

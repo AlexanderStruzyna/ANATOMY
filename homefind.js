@@ -9,7 +9,7 @@
   const SIMS = {
     'brain-sim': ['🧠', 'Brain'], heart: ['🫀', 'Heart'], lungs: ['🫁', 'Lungs'], renal: ['🫘', 'Kidneys'], blood: ['🧪', 'Blood and labs'],
     'nervous-system': ['⚡', 'Nerves'], vascular: ['🩸', 'Vessels'], digestive: ['🍽️', 'Digestive'], endocrine: ['🦋', 'Endocrine'],
-    musculoskeletal: ['🦴', 'Bones and muscles'], reproductive: ['🤰', 'Reproductive']
+    musculoskeletal: ['🦴', 'Bones and muscles'], reproductive: ['🤰', 'Reproductive'], surgery: ['🔪', 'Surgery']
   };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fmt = n => n.toLocaleString('en-US');
@@ -67,7 +67,7 @@
   function loadFind(then) {
     if (window.FINDINDEX) return then();
     if (loading) return; loading = true;
-    const sc = document.createElement('script'); sc.src = 'findindex.js?v=257'; sc.onload = () => { loading = false; then(); }; sc.onerror = () => { loading = false; };
+    const sc = document.createElement('script'); sc.src = 'findindex.js?v=370'; sc.onload = () => { loading = false; then(); }; sc.onerror = () => { loading = false; };
     document.head.appendChild(sc);
   }
 

@@ -52,3 +52,17 @@ Root `cutaway.js` + `cutlib.js` + `cutlib2.js` are copied into nine sim folders 
 
 A new cutaway scene needs an entry in `cutsites.js` and one in `cutwhy.js` (kidney keys start with `k:`); without them the
 cutaway still works, only without the body view or the tabs. After an edit bump every `?v=` on these files.
+
+## Surgery simulator (surgery/)
+Models: `cd tools && npm i meshoptimizer@1.3.0 && node surgery/build.mjs` (packs `skin, belly, pelvis, chest, neck, head, spine, leg, arm` +
+`parts.json`, `lines.json`). All parts share the BodyParts3D body coordinates in cm.
+
+- `stage.js` engine: opens the body wall layer by layer, moves soft tissue with handles, cuts parts, drapes, scope view, labels.
+  The format of an operation is written at the top of the file.
+- `tissue.js` wet tissue shader, `tools3d.js` instrument shapes, `opslib.js` shared layers and steps.
+- `ops1.js` to `ops5.js` the operations. Every step is a function of its time 0 to 1, so it can be dragged both ways.
+- `cases.js` patient, decisions and complications per operation; `instruments.js` instrument guide; `pinfo.js` structure cards;
+  `qx.js` exam questions; `ui.js` the page.
+
+A new operation needs an entry in an `ops*.js` file and one in `cases.js`. Then run `node tools/crosslink/build-index.js surgery`
+and update the count on the home page card.
