@@ -481,11 +481,12 @@
       const gz = p.gaze === 'L' ? 9 : p.gaze === 'R' ? -9 : 0, gy = p.gaze === 'down' ? 7 : 0, lit = light === s, r = (fx ? mm : lit ? Math.max(1.5, mm - 1.5) : mm) * 2.3;
       if (p.eyes === 'closed') { c.strokeStyle = '#7a5a48'; c.lineWidth = 4; c.beginPath(); c.arc(ex, ey - 4, 22, .15 * Math.PI, .85 * Math.PI); c.stroke(); return; }
       c.fillStyle = '#f6f2ee'; c.beginPath(); c.ellipse(ex, ey, 27, 17, 0, 0, TAU); c.fill(); c.save(); c.beginPath(); c.ellipse(ex, ey, 27, 17, 0, 0, TAU); c.clip();
-      c.fillStyle = '#5a7a9a'; c.beginPath(); c.arc(ex + gz, ey + gy, 15, 0, TAU); c.fill(); c.fillStyle = '#08080a'; c.beginPath(); c.arc(ex + gz, ey + gy, r, 0, TAU); c.fill();
+      c.fillStyle = '#7fb4dc'; c.beginPath(); c.arc(ex + gz, ey + gy, 15, 0, TAU); c.fill(); c.strokeStyle = '#2f5878'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#000'; c.beginPath(); c.arc(ex + gz, ey + gy, r, 0, TAU); c.fill();
       if (p.ptosis === side) { c.fillStyle = '#e0ac8c'; c.fillRect(ex - 30, ey - 20, 60, 22); } c.restore();
       c.strokeStyle = '#6a4a3a'; c.lineWidth = 3; c.beginPath(); c.ellipse(ex, ey, 27, 17, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); c.strokeStyle = 'rgba(120,80,60,.45)'; c.lineWidth = 2; c.beginPath(); c.ellipse(ex, ey - 5, 29, 18, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
-      if (lit) { G.glow(ex, ey, 60, '#fff8c0', .55); c.strokeStyle = '#fff8c0'; c.lineWidth = 3; c.beginPath(); c.moveTo(ex + s * 90, ey - 70); c.lineTo(ex + s * 24, ey - 12); c.stroke(); }
-      if (G.lab && (p.pr != null || p.pl != null || p.fixed)) G.text(ex, ey + 38, mm + ' mm' + (fx ? ' fixed' : ''), {fs: 13, col: fx ? '#ff8a8a' : '#cfe0ea'}); };
+      if (lit) { G.glow(ex, ey, 60, '#fff8c0', .22); c.strokeStyle = '#fff8c0'; c.lineWidth = 3; c.beginPath(); c.moveTo(ex + s * 90, ey - 70); c.lineTo(ex + s * 24, ey - 12); c.stroke(); }
+      if (G.lab && (p.pr != null || p.pl != null || p.fixed)) { const big = fx || mm >= 5.5, small = mm <= 2, col = big ? '#ff6b6b' : small ? '#ffb454' : '#ffe066', tx = side + ' ' + mm + ' mm' + (fx ? ' fixed' : ''), w = tx.length * 8.4 + 16, px = ex + s * 14, py = ey + 27;   // a dark pill so the size reads on the skin: yellow normal, orange pinpoint, red blown or fixed
+        c.fillStyle = 'rgba(6,12,18,.9)'; c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(px - w / 2, py, w, 25, 8) : c.rect(px - w / 2, py, w, 25); c.fill(); c.stroke(); G.text(px, py + 13, tx, {fs: 15, col, w: 800, raw: 1}); } };
     eye(-1); eye(1);
     // nose, mouth (drooping corner), tube
     c.strokeStyle = '#b88868'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx - 6, hy - 6); c.quadraticCurveTo(hx - 12, hy + 26, hx - 18, hy + 36); c.quadraticCurveTo(hx - 14, hy + 46, hx, hy + 44); c.quadraticCurveTo(hx + 14, hy + 46, hx + 18, hy + 36); c.stroke(); c.fillStyle = 'rgba(110,60,45,.55)'; c.beginPath(); c.ellipse(hx - 8, hy + 41, 4, 2.4, 0, 0, TAU); c.ellipse(hx + 8, hy + 41, 4, 2.4, 0, 0, TAU); c.fill();
@@ -703,8 +704,8 @@
     // ---- legs and pelvis (flat section): thigh, knee, shin, foot, under a blanket
     const skin = '#e3b796', skinD = '#c99878', gown = '#7fa7c9', gownD = '#5f88ac', blanket = '#5b7f9f';
     c.fillStyle = skin; c.beginPath(); c.moveTo(840, hy - 30); c.quadraticCurveTo(866, hy - 96, 878, hy - 92); c.quadraticCurveTo(884, hy - 60, 866, hy - 28); c.closePath(); c.fill();   // feet
-    c.fillStyle = blanket; c.beginPath(); c.moveTo(hx - 30, hy - 26); c.lineTo(hx - 34, hy - 84); c.quadraticCurveTo(hx + 60, hy - 100, hx + 150, hy - 84); c.quadraticCurveTo(hx + 178, hy - 94, hx + 206, hy - 78); c.quadraticCurveTo(hx + 262, hy - 62, hx + 300, hy - 64); c.lineTo(hx + 306, hy - 26); c.closePath(); c.fill();
-    c.strokeStyle = '#4c6d8b'; c.lineWidth = 2; c.beginPath(); c.moveTo(hx + 20, hy - 88); c.quadraticCurveTo(hx + 40, hy - 60, hx + 26, hy - 30); c.moveTo(hx + 176, hy - 90); c.quadraticCurveTo(hx + 190, hy - 60, hx + 180, hy - 30); c.stroke();
+    c.fillStyle = blanket; c.beginPath(); c.moveTo(hx + 14, hy - 26); c.lineTo(hx + 10, hy - 80); c.quadraticCurveTo(hx + 70, hy - 92, hx + 150, hy - 84); c.quadraticCurveTo(hx + 178, hy - 94, hx + 206, hy - 78); c.quadraticCurveTo(hx + 262, hy - 62, hx + 300, hy - 64); c.lineTo(hx + 306, hy - 26); c.closePath(); c.fill();
+    c.strokeStyle = '#4c6d8b'; c.lineWidth = 2; c.beginPath(); c.moveTo(hx + 60, hy - 86); c.quadraticCurveTo(hx + 76, hy - 60, hx + 64, hy - 30); c.moveTo(hx + 176, hy - 90); c.quadraticCurveTo(hx + 190, hy - 60, hx + 180, hy - 30); c.stroke();
     // ---- everything on the back section turns about the hip
     c.save(); c.translate(hx, hy); c.rotate(a);
     c.fillStyle = '#44566a'; rr(-338, 0, 338, 10, 4); c.fill(); c.fillStyle = '#d7e0e8'; rr(-340, -26, 344, 27, 9); c.fill(); c.fillStyle = '#b9c6d2'; c.fillRect(-336, -4, 336, 4);
@@ -713,12 +714,17 @@
     // torso in a gown: back flat on the mattress, chest and belly above
     c.fillStyle = gown; c.beginPath(); c.moveTo(-232, -30); c.quadraticCurveTo(-240, -62, -214, -86); c.quadraticCurveTo(-170, -112, -118, -104); c.quadraticCurveTo(-60, -98, -18, -88); c.quadraticCurveTo(10, -80, 8, -28); c.closePath(); c.fill();
     c.strokeStyle = gownD; c.lineWidth = 2; c.beginPath(); c.moveTo(-205, -90); c.quadraticCurveTo(-190, -70, -196, -34); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) { c.beginPath(); c.arc(-196 + i * 22 + (j % 2) * 11, -88 + j * 17 + i * 1.2, 1.8, 0, TAU); c.fill(); }   // gown print
+    c.strokeStyle = gownD; c.lineWidth = 3; c.beginPath(); c.moveTo(-216, -84); c.quadraticCurveTo(-206, -60, -214, -36); c.stroke(); c.lineWidth = 1.5; c.beginPath(); c.moveTo(-170, -108); c.quadraticCurveTo(-120, -112, -70, -100); c.stroke();   // neckline, fold over the chest
     // neck and head in profile, face up: skull, forehead, nose, lips, chin, ear, short hair
     c.fillStyle = skin; c.beginPath(); c.moveTo(-246, -40); c.lineTo(-214, -40); c.lineTo(-212, -84); c.lineTo(-244, -92); c.closePath(); c.fill();
     c.beginPath(); c.moveTo(-246, -42); c.quadraticCurveTo(-262, -34, -288, -36); c.quadraticCurveTo(-326, -44, -326, -80); c.quadraticCurveTo(-324, -112, -292, -118);
     c.quadraticCurveTo(-278, -120, -270, -116); c.lineTo(-262, -130); c.quadraticCurveTo(-256, -128, -258, -114); c.lineTo(-252, -112); c.lineTo(-254, -106); c.lineTo(-249, -104); c.quadraticCurveTo(-240, -100, -242, -90); c.closePath(); c.fill();
     c.fillStyle = '#5a4636'; c.beginPath(); c.moveTo(-286, -38); c.quadraticCurveTo(-330, -42, -328, -84); c.quadraticCurveTo(-326, -116, -290, -120); c.quadraticCurveTo(-306, -104, -304, -84); c.quadraticCurveTo(-304, -60, -286, -38); c.fill();
     c.fillStyle = skinD; c.beginPath(); c.ellipse(-284, -70, 7, 10, .2, 0, TAU); c.fill(); c.strokeStyle = '#6a4a38'; c.lineWidth = 2; c.beginPath(); c.moveTo(-276, -112); c.lineTo(-268, -110); c.stroke();   // ear, closed eye
+    c.strokeStyle = '#4a382b'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-282, -119); c.lineTo(-272, -117); c.stroke(); c.strokeStyle = '#a2565a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(-253, -111); c.lineTo(-250, -105); c.stroke();   // eyebrow, lips
+    c.strokeStyle = 'rgba(60,40,30,.5)'; c.lineWidth = 1.5; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-318 + i * 5, -60 - i * 12); c.quadraticCurveTo(-312 + i * 4, -74 - i * 10, -306 + i * 6, -92 - i * 6); c.stroke(); }   // hair strands
+    c.strokeStyle = skinD; c.lineWidth = 1.5; c.beginPath(); c.arc(-284, -70, 4, -1, 2); c.stroke();
     // inside the head: brain in the skull, colored by how tight it is
     const tight = 1 - .55 * f; c.fillStyle = G.mix('#e7a9b6', '#d2505f', tight * .8); c.beginPath(); c.ellipse(-292, -80, 26, 30, .25, 0, TAU); c.fill();
     c.strokeStyle = 'rgba(120,40,60,.55)'; c.lineWidth = 1.5; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(-292 + (i - 1.5) * 9, -84 + (i % 2) * 8, 9, .4 + i, 2.6 + i); c.stroke(); }
@@ -728,9 +734,15 @@
     G.flow(7, 2, vp, .12 + .55 * f, (x, y) => G.dot(x, y, 3.6, '#b9c6ff', 6));
     c.fillStyle = '#c8323e'; c.beginPath(); c.moveTo(-138, -62); c.bezierCurveTo(-164, -78, -150, -98, -138, -84); c.bezierCurveTo(-126, -98, -112, -78, -138, -62); c.fill();   // heart
     // arm resting beside the body, hand at the hip
-    for (const [col, w] of [[skinD, 19], [skin, 15]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-196, -70); c.quadraticCurveTo(-120, -50, -84, -44); c.quadraticCurveTo(-50, -40, -16, -50); c.stroke(); } c.fillStyle = gown; c.beginPath(); c.ellipse(-190, -72, 20, 14, .2, 0, TAU); c.fill();
+    for (const [col, w] of [[skinD, 19], [skin, 15]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-196, -70); c.quadraticCurveTo(-120, -50, -84, -44); c.quadraticCurveTo(-50, -40, -16, -50); c.stroke(); } c.fillStyle = gown; c.beginPath(); c.ellipse(-190, -72, 20, 14, .2, 0, TAU); c.fill(); c.strokeStyle = gownD; c.lineWidth = 2; c.beginPath(); c.arc(-176, -68, 13, -.9, 1.2); c.stroke();
+    c.fillStyle = skin; c.beginPath(); c.ellipse(-8, -52, 13, 8, -.3, 0, TAU); c.fill(); c.strokeStyle = skinD; c.lineWidth = 1.5; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-6, -56 + i * 4); c.lineTo(4, -59 + i * 4); c.stroke(); }   // hand with fingers
+    c.fillStyle = '#f4f7fa'; c.fillRect(-44, -50, 9, 13);   // wristband
     c.restore();
-    c.fillStyle = blanket; c.beginPath(); c.ellipse(hx - 2, hy - 54, 30, 29, 0, 0, TAU); c.fill(); c.strokeStyle = '#4c6d8b'; c.lineWidth = 2; c.beginPath(); c.arc(hx - 2, hy - 54, 29, 3.4, 5.2); c.stroke();   // hip, under the folded top of the blanket
+    // hips: the gown carries on from the trunk into the lap, so trunk and legs are one body at any bed angle; then the folded top edge of the blanket
+    { const ro = (x, y) => [hx + x * Math.cos(a) - y * Math.sin(a), hy + x * Math.sin(a) + y * Math.cos(a)], t1 = ro(-46, -93), t2 = ro(-30, -27);
+      c.fillStyle = gown; c.beginPath(); c.moveTo(t1[0], t1[1]); c.quadraticCurveTo(hx - 4, hy - 92 - 8 * f, hx + 34, hy - 82); c.lineTo(hx + 34, hy - 26); c.lineTo(hx - 6, hy - 26); c.lineTo(t2[0], t2[1]); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(hx - 4 + i * 12, hy - 60 + (i % 2) * 14, 1.8, 0, TAU); c.fill(); }
+      c.fillStyle = '#7b9dbb'; c.beginPath(); c.moveTo(hx + 12, hy - 26); c.quadraticCurveTo(hx + 4, hy - 60, hx + 10, hy - 82); c.lineTo(hx + 30, hy - 85); c.quadraticCurveTo(hx + 24, hy - 58, hx + 32, hy - 26); c.closePath(); c.fill(); }
     // ---- the angle at the hinge
     c.strokeStyle = 'rgba(255,224,102,.55)'; c.lineWidth = 2; c.setLineDash([7, 7]); c.beginPath(); c.moveTo(hx, hy + 5); c.lineTo(hx - 380, hy + 5); c.stroke(); c.setLineDash([]);
     if (f > .02) { c.strokeStyle = '#ffe066'; c.lineWidth = 3; c.beginPath(); c.arc(hx, hy + 5, 366, Math.PI, Math.PI + a); c.stroke(); }
@@ -1173,7 +1185,7 @@
     if (S.type === 'conc') keys = keys.filter(([k]) => k === 'rtp');
     if (S.secured) { const first = ['nimo', 'htn', 'ia', 'evd', 'ld']; keys = [...first.map(k => keys.find(x => x[0] === k)).filter(Boolean), ...keys.filter(x => !first.includes(x[0]) && !/coil|clip|sac|web|fd|secure|bp|txa/.test(x[0]))]; }
     keys.slice(0, 6).forEach(([k, lab]) => { const x = TX[k], f = v => typeof v === 'function' ? v(S) : v, warn = f(x[3]) || null;
-      steps.push({t: 'Treatment: ' + lab, lv: 'Treatment', anim: x[0], p: f(x[1]) || {}, d: f(x[2]) + ' <button type="button" class="wbdo" data-i="' + k + '">▶ Do it in the case</button>', warn, tx: k}); });
+      steps.push({t: 'Treatment: ' + lab, lv: 'Treatment', anim: x[0], p: f(x[1]) || {}, d: f(x[2]) + ' <button type="button" class="wbdo" data-i="' + k + '">▶ Show it on the 3D brain</button>', warn, tx: k}); });
     const wl = teach.length ? teach : (DEFWATCH[S.kind] || DEFWATCH.emerg);
     steps.push(Object.assign({t: 'What to watch next', lv: 'Next hours', anim: 'trend', li: wl.slice(0, 5)}, o.watch || {p: TREND.icp, d: ''}));
     cache = {id, n: btns.length, v: {title: T, steps}};
@@ -1182,10 +1194,13 @@
   // the 3D brain follows the steps that are about the lesion itself
   function sync(steps, i) { if (window.STAGE3D && window.STAGE3D.sync(steps, i)) return;
     const s = steps[i]; if (s && s.sync && s.sync.best && window.__bestview && window.__bestview.focus) safe(() => window.__bestview.focus(), null); }
-  // "Do it in the case" gives the treatment in the running case, exactly like its button in the Clinical tab
+  // the button on a treatment step
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.wbdo'); if (!b) return; const k = b.dataset.i;
-    const done = safe(() => SC.events.some(x => x.type === k), false); if (!done) safe(() => intervene(k), null);
-    b.textContent = '✓ Done: see the timeline and the Clinical tab'; b.disabled = true; });
+    // the 3D brain acts the treatment out right here (stage3d plays it on a copy of the case). Giving it for real opened the guide card, the result card, a banner and the "Given so far" bar on top of everything, which was too much; the treatment buttons under the brain still do that when wanted
+    const S3 = window.STAGE3D; let ok = false;
+    if (S3 && window.CaseWalk && window.CaseWalk.replay) { safe(() => window.CaseWalk.replay(), null); ok = !!S3.on; if (!ok && S3.st && S3.st.last) ok = !!safe(() => S3.sync(S3.st.last[0], S3.st.last[1]), false); }
+    if (!ok) { b.textContent = 'Turn on "3D follows" below the picture, then press again'; return; }
+    b.textContent = '✓ Playing on the 3D brain'; b.disabled = true; setTimeout(() => { b.disabled = false; b.textContent = '↻ Play it again on the 3D brain'; }, 2500); });
   const css = document.createElement('style'); css.textContent = '#p-clin>.cwbtn{order:1;display:block;width:100%;margin:0 0 10px;padding:9px 10px;border-radius:10px;border:1px solid #2f6278;background:linear-gradient(180deg,#1b4254,#143442);color:#eaf7fc;font-size:14px;font-weight:700;cursor:pointer;text-align:center}#p-clin>.cwbtn:hover{border-color:#2bc4e0}.wbdo{display:block;margin:8px 0 0;padding:6px 10px;border-radius:8px;border:1px solid #2f7a55;background:#123a2a;color:#d9f7e6;font-size:13px;cursor:pointer}.wbdo:disabled{opacity:.75;cursor:default}';
   document.head.appendChild(css);
   // hide the button when no case is open; close the player when the case changes

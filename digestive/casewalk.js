@@ -25,18 +25,18 @@
     const rr = (x0, y0, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x0, y0, w, h, r) : c.rect(x0, y0, w, h); };
     c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round';
     // hospital bed: wheels, frame, head and foot boards, mattress
-    c.fillStyle = '#1c2630'; for (const wx of [-295, 225]) { c.beginPath(); c.arc(wx, 122, 11, 0, TAU); c.fill(); } c.fillStyle = '#55687a'; for (const wx of [-295, 225]) { c.beginPath(); c.arc(wx, 122, 4, 0, TAU); c.fill(); }
-    c.fillStyle = '#33424f'; c.fillRect(-299, 56, 8, 58); c.fillRect(221, 56, 8, 58); c.fillStyle = '#2b3846'; rr(-324, 42, 576, 16, 5); c.fill(); c.fillStyle = '#3b4c5b'; rr(-240, 58, 420, 10, 4); c.fill();
-    c.fillStyle = '#44586a'; rr(-342, -34, 14, 92, 6); c.fill(); rr(254, -6, 12, 64, 6); c.fill();
-    c.fillStyle = '#d9e2ea'; rr(-324, 10, 574, 34, 10); c.fill(); c.fillStyle = '#c3cfda'; rr(-324, 32, 574, 12, 6); c.fill();
+    c.fillStyle = '#1c2630'; for (const wx of [-325, 225]) { c.beginPath(); c.arc(wx, 122, 11, 0, TAU); c.fill(); } c.fillStyle = '#55687a'; for (const wx of [-325, 225]) { c.beginPath(); c.arc(wx, 122, 4, 0, TAU); c.fill(); }
+    c.fillStyle = '#33424f'; c.fillRect(-329, 56, 8, 58); c.fillRect(221, 56, 8, 58); c.fillStyle = '#2b3846'; rr(-354, 42, 606, 16, 5); c.fill(); c.fillStyle = '#3b4c5b'; rr(-240, 58, 420, 10, 4); c.fill();
+    c.fillStyle = '#44586a'; rr(-372, -34, 14, 92, 6); c.fill(); rr(254, -6, 12, 64, 6); c.fill();
+    c.fillStyle = '#d9e2ea'; rr(-354, 10, 604, 34, 10); c.fill(); c.fillStyle = '#c3cfda'; rr(-354, 32, 604, 12, 6); c.fill();
     const skin = G.mix('#e0b090', '#9aa6d0', clamp(((p.spo2 ?? 97) < 90 ? (90 - p.spo2) / 18 : 0))), shade = G.mix(skin, '#7a4a38', .32), sweat = p.distress || 0;
     // legs under the blanket, with the knees and the feet showing through
-    c.fillStyle = '#5f86ab'; c.beginPath(); c.moveTo(-58, 14); c.lineTo(244, 14); c.lineTo(244, -6); c.quadraticCurveTo(240, -44, 222, -40); c.quadraticCurveTo(212, -22, 190, -20); c.quadraticCurveTo(120, -22, 80, -34); c.quadraticCurveTo(40, -40, -40, -30); c.closePath(); c.fill();
+    c.fillStyle = '#5f86ab'; c.beginPath(); c.moveTo(-40, 14); c.lineTo(244, 14); c.lineTo(244, -6); c.quadraticCurveTo(240, -44, 222, -40); c.quadraticCurveTo(212, -22, 190, -20); c.quadraticCurveTo(130, -20, 96, -34); c.quadraticCurveTo(50, -36, -24, -26); c.closePath(); c.fill();
     c.strokeStyle = 'rgba(20,40,60,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-20, -8); c.quadraticCurveTo(70, -20, 200, -8); c.moveTo(60, 6); c.quadraticCurveTo(130, -2, 236, 6); c.stroke();
-    c.fillStyle = '#7fa3c4'; c.beginPath(); c.moveTo(-58, 14); c.quadraticCurveTo(-52, -18, -40, -30); c.lineTo(-22, -29); c.quadraticCurveTo(-34, -10, -38, 14); c.closePath(); c.fill();   // folded top edge of the blanket
+    c.fillStyle = '#7fa3c4'; c.beginPath(); c.moveTo(-40, 14); c.quadraticCurveTo(-36, -14, -24, -26); c.lineTo(-6, -25); c.quadraticCurveTo(-18, -8, -20, 14); c.closePath(); c.fill();   // folded top edge of the blanket
     // the raised back section, then the patient on it (head end at negative x)
-    c.save(); c.translate(-120, 12); c.rotate(up);
-    if (up > .1) { c.fillStyle = '#c9d4de'; rr(-204, -3, 208, 14, 6); c.fill(); c.fillStyle = '#2b3846'; rr(-200, 10, 200, 6, 3); c.fill(); }
+    c.save(); c.translate(-22, 12); c.rotate(up); c.translate(-80, 0);   // the back section hinges at the hips, so the trunk always meets the legs
+    if (up > .1) { c.fillStyle = '#c9d4de'; rr(-204, -3, 286, 14, 6); c.fill(); c.fillStyle = '#2b3846'; rr(-200, 10, 278, 6, 3); c.fill(); }
     const chest = 6 + br * (p.vt ? 7 : 4) * (p.shallow ? .4 : 1);
     // pillow
     c.fillStyle = '#eef2f6'; c.beginPath(); c.ellipse(-196, -9, 52, 15, -.04, 0, TAU); c.fill(); c.strokeStyle = '#cdd6de'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-236, -8); c.quadraticCurveTo(-196, -2, -152, -8); c.stroke();
@@ -96,7 +96,7 @@
   A.patient = (G, p) => {
     G.bg('#16222c', '#070b10');
     const c = G.ctx; c.fillStyle = '#101820'; c.fillRect(0, 470, W, 130);
-    bed(G, 392, 400, 1.05, p);
+    bed(G, 412, 400, 1.05, p);
     monitor(G, 640, 60, 330, 250, p);
     if (G.lab) {
       const items = (p.signs || []).slice(0, 4);

@@ -489,7 +489,7 @@
   A.tx_o2 = (G, p) => {
     G.bg('#142030', '#05090e');
     const d = p.dev || 'nc', f = G.k(.5, 4), fio2 = {nc: 32, venturi: 28, nrb: 80, hfnc: 60, bvm: 100, hbo: 100, o2down: 28}[d] || 40;
-    CaseWalk.bed(G, 300, 420, .85, {rr: 22 - 6 * f, spo2: 84 + 10 * f, o2: d === 'hfnc' || d === 'nc' ? d : d === 'venturi' || d === 'o2down' ? 'mask' : d === 'bvm' ? 'bvm' : 'nrb', posture: 'semi'});
+    CaseWalk.bed(G, 320, 420, .85, {rr: 22 - 6 * f, spo2: 84 + 10 * f, o2: d === 'hfnc' || d === 'nc' ? d : d === 'venturi' || d === 'o2down' ? 'mask' : d === 'bvm' ? 'bvm' : 'nrb', posture: 'semi'});
     G.flow(14, 2, u => [120 + u * 120, 200 + u * 200], .5, (x, y) => G.ion(x, y, 'O₂', '#7fd8ff', 9, f));
     alv(G, 760, 220, 100, {seed: 2});
     G.swarm(Math.round(4 + 10 * f * fio2 / 60), 3, 690, 160, 140, 120, (x, y) => G.ion(x, y, 'O₂', '#7fd8ff', 9), 6);
@@ -501,7 +501,7 @@
   A.tx_niv = (G, p) => {
     G.bg('#142030', '#05090e');
     const f = G.k(.5, 4), br = (G.t * 18 / 60) % 1, ip = br < .4;
-    CaseWalk.bed(G, 300, 420, .85, {rr: 18, spo2: 86 + 8 * f, o2: 'niv', posture: 'semi'});
+    CaseWalk.bed(G, 320, 420, .85, {rr: 18, spo2: 86 + 8 * f, o2: 'niv', posture: 'semi'});
     G.wave(560, 160, 380, 70, u => { const ph = (u * 2 + G.t * 18 / 60) % 1; return ph < .4 ? 1 : .35; }, '#ffe066', 3); G.text(750, 190, 'IPAP 12 on the breath in, EPAP 5 between', {fs: 14, col: '#ffe9a0'});
     [660, 840].forEach((x, i) => alv(G, x, 360, 80 * (ip ? 1.12 : 1), {col: (1 - f) * .5 * (i ? 1 : 0), fill: p.edema ? .4 * (1 - f) : 0, fc: 'rgba(150,200,255,.6)', still: true, seed: i}));
     if (G.lab) { lbl(G, 660, 360, 'EPAP holds alveoli open (like PEEP)', 660, 500); lbl(G, 840, 360, 'IPAP helps tired muscles: bigger breaths, CO₂ falls', 800, 560); }
