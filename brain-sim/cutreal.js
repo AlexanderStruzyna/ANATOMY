@@ -61,7 +61,7 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
   { const _ac = applyCut; applyCut = function () { const el = document.getElementById('cutv'); if (on.value && CUT === 'sag' && el) { const x = +el.value * 7; if (Math.abs(x) < .64) el.value = (x < 0 ? -.66 : .66) / 7; } return _ac(); }; }
   // Behind the faces: a dark sheet over the whole outline of the cut, so the gaps between the parts (the fissure between the
   // hemispheres, the cisterns around the brainstem) read as empty CSF space and never show the inside of the model behind.
-  const BK = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color: 0x150b10, side: THREE.DoubleSide, depthWrite: false /* with depth it hid the cut face of an epidural clot lying in a dent of the brain */}));
+  const BK = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color: 0x0a0e13 /* the scene background: a brown-black block read as a solid part */, side: THREE.DoubleSide, depthWrite: false /* with depth it hid the cut face of an epidural clot lying in a dent of the brain */}));
   BK.renderOrder = 1002; BK.layers.set(SECL); BK.frustumCulled = false; BK.userData.sec = 1; BK.visible = false; SECG.add(BK);
   let bkKey = '', bkT = 0;
   function backing() {
