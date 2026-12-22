@@ -158,52 +158,75 @@
     if (G.fk <= 1.2) G.text(965, 552, say, {fs: say.length > 34 ? 13 : 15, w: 700, col: '#ffd08a', al: 'right'});
     G.title(f.infra ? 'Side view: a mass beside the brainstem' : 'Front view: patient\'s left is on your right');
   };
-  A.b_slice = (G, p) => {
-    const c = G.ctx, cx = 500, cy = 308, les = p.les || 'none', sx = p.side === 'L' ? 1 : p.side === 'R' ? -1 : 0, g = G.k(.6, 4), txk = p.tx ? G.k(1.5, 5) : 0;
-    G.bg('#0c0e12', '#040506');
+  // A flat CT-style drawing (gray brain, white bone and blood, dark fluid). The brain is drawn undisturbed on a spare canvas and
+  // then laid in row by row: each row is squeezed away from a clot under the skull and its middle is carried across by the
+  // midline shift, so the falx stays fixed at the front and back, the ventricles move and flatten, and the cortex follows.
+  let slCv = null, slG = null;
+  A.b_slice = (G, p) => { const rw = G._rw; G._rw = false; try { sliceCT(G, p); } finally { G._rw = rw; } };   // no rounded-body shading: it made the slice look like a tilted disc
+  function sliceCT(G0, p) {
+    const C0 = G0.ctx, cx = 500, cy = 304, les = p.les || 'none', sx = p.side === 'L' ? 1 : p.side === 'R' ? -1 : 0, g = G0.k(.6, 4), txk = p.tx ? G0.k(1.5, 5) : 0;
+    G0.bg('#07090c', '#020304');
     const grow = g * (1 - txk * (p.tx === 'evd' ? .25 : .85)), sh = (p.shift || 0) * 46 * grow * (p.tx === 'dhc' ? .5 : 1), dx = -sx * sh, pf = p.level === 'pf';
     const hyd = clamp((p.hyd || 0) * g * (1 - txk * (p.tx === 'evd' ? .9 : .5))), swell = les === 'diffuse' ? grow : 0, atr = les === 'atrophy' ? g : 0;
-    // skull flap missing: the scalp runs across the hole and sinks inward, and nothing is drawn outside it
-    const gA = sx && p.gap ? [cx + sx * 252 * Math.cos(.8), cy - 286 * Math.sin(.8), cx + sx * 252 * Math.cos(.6), cy + 286 * Math.sin(.6)] : null, gC = cx + sx * (300 - 190 * grow), gap = () => { c.moveTo(gA[0], gA[1]); c.quadraticCurveTo(gC, cy - 25, gA[2], gA[3]); };
-    if (gA) { c.save(); c.beginPath(); c.rect(0, 0, 1000, 600); gap(); c.lineTo(cx + sx * 480, gA[3]); c.lineTo(cx + sx * 480, gA[1]); c.closePath(); c.clip('evenodd'); }
-    // scalp, skull
-    c.save(); c.fillStyle = '#6a5348'; c.beginPath(); c.ellipse(cx, cy, 252, 286, 0, 0, TAU); c.fill(); c.fillStyle = '#f2ecd8'; c.beginPath(); c.ellipse(cx, cy, 240, 274, 0, 0, TAU); c.fill();
-    if (p.tx === 'dhc' && sx) { c.fillStyle = '#6a5348'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 300, sx > 0 ? -1.05 : Math.PI - .55, sx > 0 ? .55 : Math.PI + 1.05); c.closePath(); c.fill(); }
-    c.fillStyle = '#10161c'; c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.fill();
-    if (p.gap && sx) { c.fillStyle = '#10161c'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 300, sx > 0 ? -.8 : Math.PI - .6, sx > 0 ? .6 : Math.PI + .8); c.closePath(); c.fill(); }
-    // brain
-    const bulge = p.tx === 'dhc' ? 26 * txk : 0;
-    c.beginPath(); c.ellipse(cx + sx * bulge * .5, cy, (212 + swell * 8 - atr * 12) + bulge * .5, 246 + swell * 8 - atr * 12, 0, 0, TAU); c.save(); c.clip();
-    c.fillStyle = G.mix('#c9929e', '#a98a94', swell * .6); c.fillRect(0, 0, 1000, 600);
-    if (!pf) { // white matter and deep gray
-      c.fillStyle = G.mix('#ecd7dc', '#b99aa4', swell * .7); for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 100 + dx * .6, cy, 74, 170, 0, 0, TAU); c.fill(); }
-      c.fillStyle = '#c08a98'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 62 + dx, cy + 14, 26 - atr * 8 * (p.hd ? 1.6 : .4), 46, s * .25, 0, TAU); c.fill(); c.beginPath(); c.ellipse(cx + s * 34 + dx, cy + 52, 24, 32, 0, 0, TAU); c.fill(); }
-    } else { c.fillStyle = '#c9929e'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 120, cy - 110, 86, 100, 0, 0, TAU); c.fill(); }
-      c.fillStyle = '#0c1014'; c.fillRect(0, cy - 40, 1000, 400); c.fillStyle = '#d8a8b4'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 96, cy + 100, 104, 112, 0, 0, TAU); c.fill(); }
-      c.strokeStyle = '#b07a8a'; c.lineWidth = 2; for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 96, cy + 100, 20 + i * 10, 24 + i * 10, 0, s > 0 ? -1 : 2.1, s > 0 ? 1 : 4.1); c.stroke(); }
-      c.fillStyle = '#e2c0c8'; c.beginPath(); c.ellipse(cx, cy - 18, p.pf === 'med' ? 44 : 70, p.pf === 'med' ? 40 : 56, 0, 0, TAU); c.fill(); }
-    if (p.swl && sx && !pf) { c.save(); c.globalAlpha = .5 * grow; c.fillStyle = '#9a8690'; c.fillRect(sx > 0 ? cx + dx : 0, 0, sx > 0 ? 600 : cx + dx, 600); c.restore(); }   // one swollen hemisphere
-    // sulci
-    c.strokeStyle = G.rgba('#10161c', (1 - swell) * .9); c.lineWidth = 4 + atr * 9; if (!pf) for (let i = 0; i < 22; i++) { const a = i / 22 * TAU + .14; if (p.swl && Math.cos(a) * sx > .1) continue; const r1 = 1, r2 = .86 - .04 * hash(i) - atr * .06 * (p.front && Math.sin(a) > 0 ? .2 : 1); c.beginPath(); c.moveTo(cx + Math.cos(a) * 212 * r1, cy + Math.sin(a) * 246 * r1); c.lineTo(cx + Math.cos(a + .05) * 212 * r2, cy + Math.sin(a + .05) * 246 * r2); c.stroke(); }
-    // midline
-    if (!pf) { c.strokeStyle = '#f2ecd8'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy - 250); c.quadraticCurveTo(cx + dx * 1.3, cy - 120, cx + dx, cy - 40); c.moveTo(cx, cy + 250); c.quadraticCurveTo(cx + dx * 1.1, cy + 150, cx + dx, cy + 90); c.stroke(); }
-    // ventricles
-    const vcol = p.ivh ? G.mix('#0c1218', '#a01822', g) : '#0c1218', vs = Math.max(.08, 1 + hyd * 1.1 + atr * .7 - swell * .75 - (p.slit ? .6 : 0));
-    if (!pf) for (const s of [-1, 1]) { const sq = sx && s === sx ? 1 - .55 * (p.shift || 0) * grow : 1 + .2 * (p.shift || 0) * grow * (sx ? 1 : 0); c.fillStyle = vcol;
-      c.beginPath(); c.ellipse(cx + s * 30 * Math.max(.5, vs) + dx, cy - 64, 15 * vs * sq, 44 * Math.max(.3, vs), s * .32, 0, TAU); c.fill(); c.beginPath(); c.ellipse(cx + s * 44 * Math.max(.5, vs) + dx, cy + 96, 14 * vs * sq, 50 * Math.max(.3, vs), -s * .35, 0, TAU); c.fill(); }
+    const Rx = 212 + swell * 8 - atr * 12, Ry = 246 + swell * 8 - atr * 12, bulge = p.tx === 'dhc' ? 26 * txk : 0, hw = yy => Rx * Math.sqrt(Math.max(0, 1 - (yy / Ry) ** 2));
+    // clot under the skull: how far it pushes the edge of the brain in on each row
+    const xa = les === 'edh' || les === 'sdh', ea = p.ang == null ? null : p.ang * Math.PI / 180, th = xa ? (les === 'edh' ? 74 : 44) * grow * (p.th || 1) : 0;
+    const plain = !xa || pf || p.falx || p.tent || (les === 'edh' && ea != null) ? [] : p.side === 'B' ? [-1, 1] : [sx || 1];
+    const eOf = (s, yy) => !plain.includes(s) ? 0 : les === 'edh' ? th * Math.max(0, 1 - ((yy + 30) / 122) ** 2) : th * Math.max(0, 1 - (yy / 200) ** 2);   /* a crescent that thins to a point at both ends */
+    const mOf = yy => pf ? 0 : dx * Math.pow(Math.max(0, 1 - (yy / Ry) ** 2), 1.15);
+    { const c = C0, G = G0;
+      // skull flap missing: the scalp runs across the hole and sinks inward, and nothing is drawn outside it
+      var gA = sx && p.gap ? [cx + sx * 252 * Math.cos(.8), cy - 286 * Math.sin(.8), cx + sx * 252 * Math.cos(.6), cy + 286 * Math.sin(.6)] : null, gC = cx + sx * (300 - 190 * grow), gap = () => { c.moveTo(gA[0], gA[1]); c.quadraticCurveTo(gC, cy - 25, gA[2], gA[3]); };
+      if (gA) { c.save(); c.beginPath(); c.rect(0, 0, 1000, 600); gap(); c.lineTo(cx + sx * 480, gA[3]); c.lineTo(cx + sx * 480, gA[1]); c.closePath(); c.clip('evenodd'); }
+      // scalp (soft tissue gray with a brighter skin line), skull (two bright tables around a slightly darker middle), CSF
+      c.fillStyle = '#8b8f95'; c.beginPath(); c.ellipse(cx, cy, 253, 287, 0, 0, TAU); c.fill(); c.fillStyle = '#5f6369'; c.beginPath(); c.ellipse(cx, cy, 250, 284, 0, 0, TAU); c.fill();
+      c.fillStyle = '#fbfaf5'; c.beginPath(); c.ellipse(cx, cy, 241, 275, 0, 0, TAU); c.fill(); c.strokeStyle = '#cfccc0'; c.lineWidth = 5; c.beginPath(); c.ellipse(cx, cy, 231.5, 265.5, 0, 0, TAU); c.stroke();
+      if (p.tx === 'dhc' && sx) { c.fillStyle = '#5f6369'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 300, sx > 0 ? -1.05 : Math.PI - .55, sx > 0 ? .55 : Math.PI + 1.05); c.closePath(); c.fill(); }
+      c.fillStyle = '#0b0d10'; c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.fill();
+      if (p.gap && sx) { c.fillStyle = '#0b0d10'; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 300, sx > 0 ? -.8 : Math.PI - .6, sx > 0 ? .6 : Math.PI + .8); c.closePath(); c.fill(); } }
+    // ----- the brain, undisturbed, on the spare canvas
+    const tr = C0.getTransform(), kk = Math.max(.5, Math.min(3, Math.hypot(tr.a, tr.b) || 1)), cw = Math.round(1000 * kk), ch = Math.round(600 * kk);
+    if (!slCv) { slCv = document.createElement('canvas'); slG = window.CellView.kit(slCv.getContext('2d')); }
+    if (slCv.width !== cw || slCv.height !== ch) { slCv.width = cw; slCv.height = ch; }
+    const G = slG, c = slCv.getContext('2d'); G.ctx = c; G.t = G0.t; G.lt = G0.lt; G.k = G0.k; G.fk = G0.fk; G.lab = G0.lab; G._rw = false; c.setTransform(kk, 0, 0, kk, 0, 0); c.clearRect(0, 0, 1000, 600);
+    const GM = G.mix('#9a9da3', '#83868c', swell), WM = G.mix('#7b7e85', '#83868c', swell), CSF = '#0b0d10';
+    const lx0 = cx + (sx || 1) * 0;
+    c.save(); c.beginPath(); c.ellipse(cx + sx * bulge * .5, cy, Rx + bulge * .5, Ry, 0, 0, TAU); c.clip();
+    c.fillStyle = GM; c.fillRect(0, 0, 1000, 600);
+    if (!pf) { // white matter under a cortical ribbon, with the deep gray nuclei
+      c.fillStyle = WM; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 104, cy, 86, 204, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(cx + s * 60, cy - 6, 56, 150, 0, 0, TAU); c.fill(); }
+      c.fillRect(cx - 60, cy - 66, 120, 26); c.fillRect(cx - 50, cy + 92, 100, 22);   // corpus callosum: genu and splenium cross the midline
+      c.fillStyle = GM; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 92, cy - 4, 20 - atr * 6 * (p.hd ? 1.6 : .4), 58, s * .2, 0, TAU); c.fill();   // lentiform nucleus
+        c.beginPath(); c.ellipse(cx + s * 40, cy - 62, 17 - atr * 8 * (p.hd ? 1 : .2), 26, s * .35, 0, TAU); c.fill();   // head of the caudate
+        c.beginPath(); c.ellipse(cx + s * 34, cy + 40, 27, 38, -s * .2, 0, TAU); c.fill();   // thalamus
+        c.strokeStyle = GM; c.lineWidth = 5; c.beginPath(); c.moveTo(cx + s * 132, cy - 70); c.quadraticCurveTo(cx + s * 148, cy, cx + s * 130, cy + 70); c.stroke(); }   // insular cortex
+    } else { c.fillStyle = '#0b0d10'; c.fillRect(0, 0, 1000, 600); c.fillStyle = GM; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 120, cy - 110, 86, 100, 0, 0, TAU); c.fill(); }
+      c.fillStyle = '#0b0d10'; c.fillRect(0, cy - 40, 1000, 400); c.fillStyle = GM; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 96, cy + 100, 104, 112, 0, 0, TAU); c.fill(); }
+      c.strokeStyle = WM; c.lineWidth = 3; for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * 96, cy + 100, 20 + i * 10, 24 + i * 10, 0, s > 0 ? -1 : 2.1, s > 0 ? 1 : 4.1); c.stroke(); }
+      c.fillStyle = G.mix(GM, WM, .5); c.beginPath(); c.ellipse(cx, cy - 18, p.pf === 'med' ? 44 : 70, p.pf === 'med' ? 40 : 56, 0, 0, TAU); c.fill(); }
+    if (p.swl && sx && !pf) { c.save(); c.globalAlpha = .6 * grow; c.fillStyle = '#6d7077'; c.fillRect(sx > 0 ? cx : 0, 0, sx > 0 ? 600 : cx, 600); c.restore(); }   // one swollen hemisphere: darker, gray and white look alike
+    // sulci (CSF between the gyri) and the Sylvian fissures; they close when the brain swells and widen with atrophy
+    c.strokeStyle = G.rgba(CSF, (1 - swell) * .95); c.lineCap = 'round'; if (!pf) { for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + .12; if (p.swl && Math.cos(a) * sx > .1) continue; const r2 = .87 - .05 * hash(i) - atr * .06 * (p.front && Math.sin(a) > 0 ? .2 : 1); c.lineWidth = 3.5 + atr * 9; c.beginPath(); c.moveTo(cx + Math.cos(a) * Rx * 1.01, cy + Math.sin(a) * Ry * 1.01); c.quadraticCurveTo(cx + Math.cos(a + .07) * Rx * .93, cy + Math.sin(a + .07) * Ry * .93, cx + Math.cos(a + .02) * Rx * r2, cy + Math.sin(a + .02) * Ry * r2); c.stroke(); }
+      for (const s of [-1, 1]) { if (p.swl && s === sx) continue; c.lineWidth = 5 + atr * 8; c.beginPath(); c.moveTo(cx + s * Rx, cy - 26); c.quadraticCurveTo(cx + s * 170, cy - 30, cx + s * 142, cy - 6); c.stroke(); } }
+    // falx in the fissure between the hemispheres (front and back), bright like the dura on CT
+    if (!pf) { c.strokeStyle = CSF; c.lineWidth = 5 + atr * 6; c.beginPath(); c.moveTo(cx, cy - 250); c.lineTo(cx, cy - 92); c.moveTo(cx, cy + 250); c.lineTo(cx, cy + 118); c.stroke(); c.strokeStyle = '#d8d8d4'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy - 250); c.lineTo(cx, cy - 96); c.moveTo(cx, cy + 250); c.lineTo(cx, cy + 122); c.stroke(); }
+    // ventricles: frontal horns, the slit of the third ventricle, the atria behind
+    const vcol = p.ivh ? G.mix(CSF, '#f1ede6', g) : CSF, vs = Math.max(.08, 1 + hyd * 1.1 + atr * .7 - swell * .75 - (p.slit ? .6 : 0)), cs = (p.shift || 0) * grow;
+    if (!pf) { for (const s of [-1, 1]) { const sq = sx && s === sx ? 1 - .7 * Math.min(1, cs) : 1 + .25 * Math.min(1, cs) * (sx ? 1 : 0); c.fillStyle = vcol;
+        c.beginPath(); c.ellipse(cx + s * (8 + 16 * Math.max(.5, vs) * sq), cy - 62, 15 * vs * sq, 42 * Math.max(.3, vs), s * .3, 0, TAU); c.fill(); c.beginPath(); c.ellipse(cx + s * (22 + 22 * Math.max(.5, vs) * sq), cy + 100, 14 * vs * sq, 48 * Math.max(.3, vs), -s * .4, 0, TAU); c.fill(); }
+      c.fillStyle = vcol; c.beginPath(); c.ellipse(cx, cy + 22, 4.5 * vs * (1 - .5 * Math.min(1, cs)), 24 * Math.max(.4, vs), 0, 0, TAU); c.fill(); c.fillStyle = '#f4f2ea'; c.beginPath(); c.arc(cx, cy + 62, 3, 0, TAU); c.fill(); }   // calcified pineal: the usual midline marker
     else { c.fillStyle = vcol; c.beginPath(); c.ellipse(cx, cy + 44, 22 * (1 + hyd) * (1 - (p.shift || 0) * grow * .8), 14, 0, 0, TAU); c.fill(); }
-    if (!pf) { c.fillStyle = vcol; c.beginPath(); c.ellipse(cx + dx, cy + 20, 5 * vs, 26 * Math.max(.4, vs), 0, 0, TAU); c.fill(); }
-    if (hyd > .3 && !pf) for (const s of [-1, 1]) G.glow(cx + s * 44 + dx, cy - 110, 50, '#bfe0ff', .35 * hyd);
+    if (hyd > .3 && !pf) for (const s of [-1, 1]) { c.save(); c.globalAlpha = .5 * hyd; c.fillStyle = '#5b5f66'; c.beginPath(); c.ellipse(cx + s * 30, cy - 104, 26, 16, 0, 0, TAU); c.fill(); c.restore(); }   // fluid seeping into the white matter around the horns
     // ----- lesions
     const L = (x, y, rx, ry, col, seed = 3, a = 1) => blob(G, x, y, rx, ry, col, seed, a);
     const T = {mca: [150, -10, 92, 150], aca: [34, -120, 34, 110], pca: [70, 170, 70, 80], lac: [70, 10, 16, 16], deep: [66, 16, 34, 40], thal: [36, 52, 26, 30], lobar: [150, 110, 70, 76], front: [110, -150, 80, 80], temp: [170, 40, 60, 80], ins: [130, 0, 40, 90]};
     const tt = T[p.terr] || T.mca, lx = cx + (sx || 1) * tt[0], ly = cy + tt[1];
     if (les === 'infarct' && !pf) { const both = p.side === 'B' ? [-1, 1] : [sx || 1]; for (const s of both) { const x = cx + s * tt[0];
-      L(x, ly, tt[2], tt[3], '#e0a040', 4, .55 * (1 - txk * .8)); L(x - s * tt[2] * .15, ly, tt[2] * (.35 + .6 * g * (1 - txk * .7)), tt[3] * (.35 + .6 * g * (1 - txk * .7)), '#8a1c60', 5, .9); } }
-    if (les === 'infarct' && pf) { const q = p.pf || 'pons'; if (q === 'cbl') L(cx + (sx || 1) * 100, cy + 110, 60 + 20 * g, 70 + 20 * g, '#8a1c60', 5, .9); else if (q === 'med') L(cx + (sx || 1) * 20, cy - 12, 16, 20, '#8a1c60', 5, .95); else L(cx + (sx || 0) * 22, cy - 18, sx ? 26 : 50, 30 + 14 * g, '#8a1c60', 5, .95); }
-    if (les === 'watershed') for (const s of sx ? [sx] : [-1, 1]) { L(cx + s * 86, cy - 150, 18, 60 * g + 14, '#8a1c60', 4, .9); L(cx + s * 110, cy + 120, 18, 60 * g + 14, '#8a1c60', 6, .9); L(cx + s * 96, cy - 20, 10, 100 * g, '#e0a040', 8, .5); }
+      L(x, ly, tt[2], tt[3], '#e0a040', 4, .55 * (1 - txk * .8)); L(x - s * tt[2] * .15, ly, tt[2] * (.35 + .6 * g * (1 - txk * .7)), tt[3] * (.35 + .6 * g * (1 - txk * .7)), '#8a1c60', 5, .66); } }
+    if (les === 'infarct' && pf) { const q = p.pf || 'pons'; if (q === 'cbl') L(cx + (sx || 1) * 100, cy + 110, 60 + 20 * g, 70 + 20 * g, '#8a1c60', 5, .66); else if (q === 'med') L(cx + (sx || 1) * 20, cy - 12, 16, 20, '#8a1c60', 5, .72); else L(cx + (sx || 0) * 22, cy - 18, sx ? 26 : 50, 30 + 14 * g, '#8a1c60', 5, .72); }
+    if (les === 'watershed') for (const s of sx ? [sx] : [-1, 1]) { L(cx + s * 86, cy - 150, 18, 60 * g + 14, '#8a1c60', 4, .66); L(cx + s * 110, cy + 120, 18, 60 * g + 14, '#8a1c60', 6, .66); L(cx + s * 96, cy - 20, 10, 100 * g, '#e0a040', 8, .5); }
     if (les === 'ich') { const r = (p.vol || 30), rr = 16 + Math.sqrt(r) * 9 * (.55 + .45 * grow); const mid = pf && /pons|med|verm/.test(p.pf || ''), [ox, oy] = pf ? (p.pf === 'pons' || p.pf === 'med' ? [0, -18] : p.pf === 'verm' ? [0, 104] : [100, 110]) : [tt[0], tt[1]]; const x = cx + (mid ? 0 : (sx || 1) * ox), yy = cy + oy;
-      L(x, yy, rr + 22 * g, rr + 22 * g, '#4a6a8a', 6, .5 * g); L(x, yy, rr, rr * 1.1, '#f4f0ec', 4, .97); if (p.spot) G.dot(x + 8, yy - 6, 5, '#ffffff', 10, G.pulse(1)); }
+      L(x, yy, rr + 22 * g, rr + 22 * g, '#3c4047', 6, .5 * g); L(x, yy, rr, rr * 1.1, '#f4f0ec', 4, .97); if (p.spot) G.dot(x + 8, yy - 6, 5, '#ffffff', 10, G.pulse(1)); }
     if (p.pmb) { L(cx, cy - 84, 34, 13, '#f4f0ec', 4, .95 * g); L(cx, cy - 100, 16, 12, '#f4f0ec', 6, .9 * g); }   // blood only in front of the brainstem
     if (les === 'sah' && p.sahm) { c.save(); c.strokeStyle = G.rgba('#f4f0ec', .95 * g); c.lineCap = 'round';
       if (p.sahm === 'ihf') { c.lineWidth = 15; c.beginPath(); c.moveTo(cx + 2, cy - 244); c.quadraticCurveTo(cx - 5, cy - 180, cx + 3, cy - 118); c.stroke(); c.lineWidth = 5; for (const s of [-1, 1]) for (const y of [-214, -178]) { c.beginPath(); c.moveTo(cx, cy + y); c.quadraticCurveTo(cx + s * 22, cy + y + 6, cx + s * 40, cy + y - 6); c.stroke(); } }
@@ -211,38 +234,45 @@
       c.restore(); }
     else if (les === 'sah') { c.save(); c.fillStyle = G.rgba('#f4f0ec', .92 * g); const star = [[0, -30, 26, 60], [0, 60, 60, 26], [-80, 20, 70, 14], [80, 20, 70, 14], [-140, -30, 14, 70], [140, -30, 14, 70], [0, -150, 8, 90]]; for (const s of star) { c.beginPath(); c.ellipse(cx + s[0], cy + 40 + s[1], s[2], s[3], 0, 0, TAU); c.fill(); } c.restore();
       if (p.site) G.dot(cx + (sx * 46), cy + 30, 9, '#ff5a5a', 12, G.pulse(1.1)); }
-    if (les === 'tumor') { const r = 50 + 26 * g * (1 - txk); c.save(); c.fillStyle = G.rgba('#5a7a9a', .55); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 1; c.beginPath(); c.ellipse(lx + Math.cos(a) * r * .9, ly + Math.sin(a) * r * .9, 46 * g * (1 - (p.noedema ? 1 : 0)), 26, a, 0, TAU); c.fill(); } c.restore();
+    if (les === 'tumor') { const r = 50 + 26 * g * (1 - txk); c.save(); c.fillStyle = G.rgba('#3c4047', .55); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 1; c.beginPath(); c.ellipse(lx + Math.cos(a) * r * .9, ly + Math.sin(a) * r * .9, 46 * g * (1 - (p.noedema ? 1 : 0)), 26, a, 0, TAU); c.fill(); } c.restore();
       if (txk < .95) { L(lx, ly, r, r * 1.05, p.men ? '#f0f0f0' : '#f4f0ec', 7, 1 - txk); if (!p.men && !p.solid) L(lx, ly, r * .6, r * .62, '#3a3038', 9, 1 - txk); } else L(lx, ly, r * .7, r * .7, '#0c1218', 7, .9);
       if (p.multi) { L(cx - (sx || 1) * 120, cy + 120, 22, 22, '#f4f0ec', 5); L(cx + (sx || 1) * 60, cy - 170, 16, 16, '#f4f0ec', 8); } }
     if (les === 'ms') for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1, yy = cy - 150 + i * 26; G.ctx.save(); G.ctx.translate(cx + s * (46 + 10 * hash(i)), yy); G.ctx.rotate(s * (.9 + .3 * hash(i + 2))); G.ctx.fillStyle = G.rgba(i < 3 ? '#fff06a' : '#f4f0ec', .9 * G.k(.4 + i * .25, 1.2 + i * .25)); G.ctx.beginPath(); G.ctx.ellipse(0, 0, 8, 22, 0, 0, TAU); G.ctx.fill(); G.ctx.restore(); }
-    if (les === 'venous') { for (const s of p.side === 'B' || !sx ? [-1, 1] : [sx]) { L(cx + s * 70, cy - 150 + (p.deep ? 190 : 0), 46 * g + 10, 56 * g + 10, '#4a6a8a', 5, .6); L(cx + s * 66, cy - 150 + (p.deep ? 190 : 0), 22 * g, 28 * g, '#f4f0ec', 7, .95); } }
+    if (les === 'venous') { for (const s of p.side === 'B' || !sx ? [-1, 1] : [sx]) { L(cx + s * 70, cy - 150 + (p.deep ? 190 : 0), 46 * g + 10, 56 * g + 10, '#3c4047', 5, .6); L(cx + s * 66, cy - 150 + (p.deep ? 190 : 0), 22 * g, 28 * g, '#f4f0ec', 7, .95); } }
     if (les === 'dai') for (let i = 0; i < 26; i++) G.dot(cx + (hash(i) - .5) * 300, cy + (hash(i + 9) - .5) * 380, 4, '#f4f0ec', 0, G.k(.3 + i * .08, .8 + i * .08));
-    if (les === 'cont') { for (let i = 0; i < 30; i++) G.dot(cx + (sx || 1) * (110 + hash(i) * 70), cy - 190 + hash(i + 3) * 90, 3 + 4 * hash(i + 5), '#f4f0ec', 0, g); L(cx + (sx || 1) * 140, cy - 150, 70 * g, 60 * g, '#4a6a8a', 5, .45); L(cx - (sx || 1) * 150, cy + 150, 40 * g, 40 * g, '#4a6a8a', 9, .4); for (let i = 0; i < 10; i++) G.dot(cx - (sx || 1) * (130 + hash(i) * 40), cy + 130 + hash(i + 3) * 40, 3, '#f4f0ec', 0, g); }
-    if (les === 'pres') for (const s of [-1, 1]) L(cx + s * 96, cy + 150, 70 * g + 10, 62 * g + 10, '#5a8ab0', 5, .65);
-    if (les === 'hsv') { L(cx + (sx || 1) * 168, cy + 30, 44 + 14 * g, 86, '#5a8ab0', 5, .7); for (let i = 0; i < 8; i++) G.dot(cx + (sx || 1) * (150 + hash(i) * 40), cy - 20 + hash(i + 3) * 100, 3, '#f4f0ec', 0, g); }
-    if (les === 'ods') L(cx, cy - 18, 30 * g + 6, 22 * g + 4, '#8ab0d0', 5, .8);
+    if (les === 'cont') { for (let i = 0; i < 30; i++) G.dot(cx + (sx || 1) * (110 + hash(i) * 70), cy - 190 + hash(i + 3) * 90, 3 + 4 * hash(i + 5), '#f4f0ec', 0, g); L(cx + (sx || 1) * 140, cy - 150, 70 * g, 60 * g, '#3c4047', 5, .45); L(cx - (sx || 1) * 150, cy + 150, 40 * g, 40 * g, '#3c4047', 9, .4); for (let i = 0; i < 10; i++) G.dot(cx - (sx || 1) * (130 + hash(i) * 40), cy + 130 + hash(i + 3) * 40, 3, '#f4f0ec', 0, g); }
+    if (les === 'pres') for (const s of [-1, 1]) L(cx + s * 96, cy + 150, 70 * g + 10, 62 * g + 10, '#3f444c', 5, .65);
+    if (les === 'hsv') { L(cx + (sx || 1) * 168, cy + 30, 44 + 14 * g, 86, '#3f444c', 5, .7); for (let i = 0; i < 8; i++) G.dot(cx + (sx || 1) * (150 + hash(i) * 40), cy - 20 + hash(i + 3) * 100, 3, '#f4f0ec', 0, g); }
+    if (les === 'ods') L(cx, cy - 18, 30 * g + 6, 22 * g + 4, '#4a5058', 5, .8);
     if (les === 'pit') { L(cx, cy + 10, 34 + 10 * g * (1 - txk), 30 + 10 * g * (1 - txk), '#e8d0f0', 4, 1 - txk * .8); }
     c.restore();
+    // ----- lay the brain in, row by row
+    { const c = C0, any = plain.length || Math.abs(dx) > .5;
+      if (!any) c.drawImage(slCv, 0, 0, cw, ch, 0, 0, 1000, 600);
+      else { const hs = 3; for (let y = 40; y < 600; y += hs) { const yy = y + hs / 2 - cy, h = hw(Math.max(-Ry, Math.min(Ry, yy))); if (Math.abs(yy) > Ry + 2 || h < 1) continue;
+          const eL = eOf(-1, yy), eR = eOf(1, yy), m = mOf(yy), xl = cx - h - (sx < 0 ? bulge : 0) - 2, xr = cx + h + (sx > 0 ? bulge : 0) + 2, dl = xl + eL, dr = xr - eR, dm = Math.max(dl + 8, Math.min(dr - 8, cx + m));
+          c.drawImage(slCv, xl * kk, y * kk, (cx - xl) * kk, hs * kk, dl, y, dm - dl + .4, hs + .35); c.drawImage(slCv, cx * kk, y * kk, (xr - cx) * kk, hs * kk, dm, y, dr - dm, hs + .35); } } }
+    { const G = G0, c = C0, lx = cx + (sx || 1) * (({mca: 150, aca: 34, pca: 70, lac: 70, deep: 66, thal: 36, lobar: 150, front: 110, temp: 170, ins: 130})[p.terr] || 150), ly = cy + (({mca: -10, aca: -120, pca: 170, lac: 10, deep: 16, thal: 52, lobar: 110, front: -150, temp: 40, ins: 0})[p.terr] || -10);
     // outside the brain: extra-axial blood and pus
-    if (les === 'edh' || les === 'sdh') { c.save(); c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.clip(); const col = les === 'edh' ? '#f4f0ec' : p.chronic ? '#8a8f96' : '#e6e2dc', th = (les === 'edh' ? 74 : 44) * grow * (p.th || 1), ea = p.ang == null ? null : p.ang * Math.PI / 180;
+    if (les === 'edh' || les === 'sdh') { c.save(); c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.clip(); const col = les === 'edh' ? '#d2cfc9' : p.chronic ? '#5d6168' : '#cfccc6';   /* fresh blood is bright, but a shade under bone so the clot and the skull read as two things */
       if (les === 'sdh' && p.falx) { c.fillStyle = G.rgba(col, g); for (const [y0, y1, w] of [[-246, -60, 9], [92, 248, 16]]) { c.beginPath(); c.moveTo(cx + dx, cy + y0); c.quadraticCurveTo(cx + dx + (sx || 1) * w * 2, cy + (y0 + y1) / 2, cx + dx, cy + y1); c.closePath(); c.fill(); } }
       else if (les === 'sdh' && p.tent) { for (let i = 0; i < 7; i++) { c.fillStyle = G.rgba(col, g * (.5 - i * .06)); c.beginPath(); c.ellipse(cx + (sx || 1) * (64 + i * 9), cy + 172 - i * 9, 74 + i * 5, 15 + i * 5, -(sx || 1) * .5, 0, TAU); c.fill(); } }
       else if (les === 'edh' && ea != null) { const ux = Math.cos(ea) * (sx || 1), uy = Math.sin(ea), R = 1 / Math.hypot(ux / 222, uy / 256); if (th > 1) { c.fillStyle = col; c.beginPath(); c.ellipse(cx + ux * (R - th * .35), cy + uy * (R - th * .35), th, 112, Math.atan2(uy, ux), 0, TAU); c.fill(); } }
-      else if (les === 'sdh' && (p.side === 'B' || p.aoc)) { for (const s of p.side === 'B' ? [-1, 1] : [sx || 1]) { const path = () => { c.beginPath(); c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.ellipse(cx - s * th, cy, 222, 262, 0, 0, TAU); }; if (th <= 1) continue; c.fillStyle = col; path(); c.fill('evenodd');
-        if (p.aoc) { c.save(); path(); c.clip('evenodd'); const y = cy + 40, gr = c.createLinearGradient(0, y - 14, 0, y + 14); gr.addColorStop(0, 'rgba(240,236,230,0)'); gr.addColorStop(1, 'rgba(244,240,236,.97)'); c.fillStyle = gr; c.fillRect(0, y - 14, 1000, 400); c.restore(); } } }
-      else if (th > 1) { c.fillStyle = col; c.beginPath(); if (les === 'edh') c.ellipse(cx + sx * (222 - th * .35), cy - 30, th, 120, 0, 0, TAU); else { c.ellipse(cx, cy, 222, 256, 0, 0, TAU); c.ellipse(cx - sx * th, cy, 222, 262, 0, 0, TAU); } c.fill(les === 'edh' ? 'nonzero' : 'evenodd'); }
-      c.restore(); if (les === 'sdh' && sx) { c.save(); c.beginPath(); c.rect(sx > 0 ? 0 : cx, 0, 500, 600); c.clip(); c.fillStyle = '#0c0e12'; c.restore(); } }
+      else for (const s of plain) { if (th <= 1) continue; const path = () => { c.beginPath(); let first = true; const R = []; for (let yy = -254; yy <= 254; yy += 4) { const e = eOf(s, yy); if (e < .8) continue; const xo = cx + s * 222 * Math.sqrt(Math.max(0, 1 - (yy / 256) ** 2)), xi = xo + (cx + s * (hw(yy) - e - 1) - xo) * Math.min(1, e / 12); if (s * (xo - xi) < 1) continue; first ? c.moveTo(xo, cy + yy) : c.lineTo(xo, cy + yy); first = false; R.push([xi, cy + yy]); } for (let i = R.length - 1; i >= 0; i--) c.lineTo(R[i][0], R[i][1]); c.closePath(); };
+        c.fillStyle = col; path(); c.fill();
+        if (p.aoc) { c.save(); path(); c.clip(); const y = cy + 40, gr = c.createLinearGradient(0, y - 14, 0, y + 14); gr.addColorStop(0, 'rgba(240,236,230,0)'); gr.addColorStop(1, 'rgba(244,240,236,.97)'); c.fillStyle = gr; c.fillRect(0, y - 14, 1000, 400); c.restore(); } }
+      c.restore(); }
     if (les === 'men') { c.save(); c.strokeStyle = G.rgba('#ffe27a', .85 * g); c.lineWidth = 7; c.beginPath(); c.ellipse(cx, cy, 216, 250, 0, 0, TAU); c.stroke(); c.restore(); }
     if (p.tx === 'burr' && sx) { for (const yy of [-110, 60]) { c.fillStyle = '#0c0e12'; c.fillRect(cx + sx * 224 - 6, cy + yy, 30, 18); } c.strokeStyle = '#f0ece0'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + sx * 232, cy - 100); c.quadraticCurveTo(cx + sx * 205, cy - 20, cx + sx * 232, cy + 68); c.lineTo(cx + sx * 300, cy + 120); c.stroke(); }
     if (p.tx === 'evd') { c.strokeStyle = '#f4f1ea'; c.lineWidth = 5; c.beginPath(); c.moveTo(cx - 170, cy - 250); c.lineTo(cx - 30 + dx, cy - 70); c.stroke(); G.flow(6, 3, u => [cx - 30 + dx - 140 * u, cy - 70 - 180 * u], .3, (px, py) => G.dot(px, py, 4, '#bfe0ff')); }
     if (gA) { c.restore(); c.strokeStyle = '#6a5348'; c.lineWidth = 13; c.lineCap = 'round'; c.beginPath(); gap(); c.stroke(); }
     // arrows and labels
     if (sh > 8 && !pf) { G.arrow(cx + sx * 40, cy - 30, cx + sx * 40 - sx * (20 + sh), cy - 30, '#ffe066', 4); lbl(G, cx + dx, cy - 150, 'Midline pushed ' + Math.round(sh / 4.6) + ' mm', cx - sx * 190, 60, clamp(sh / 20)); }
-    G.text(300, 575, 'R', {fs: 18, col: '#8fa0b0'}); G.text(700, 575, 'L', {fs: 18, col: '#8fa0b0'});
+    G.text(232, 575, 'R', {fs: 18, col: '#b9c4cf', w: 700}); G.text(768, 575, 'L', {fs: 18, col: '#b9c4cf', w: 700}); if (G.lab && (G.fk || 1) <= 1.2) { G.text(16, 66, 'CT-style drawing', {fs: 13, al: 'left', col: '#9fb0c0', w: 700}); G.text(16, 86, 'Bone white, fresh blood bright,', {fs: 12.5, al: 'left', col: '#8494a3'}); G.text(16, 104, 'fluid dark', {fs: 12.5, al: 'left', col: '#8494a3'}); }
     if (p.cap) lbl(G, p.capAt ? cx + p.capAt[0] : (pf ? cx + (sx || 1) * 60 : lx), p.capAt ? cy + p.capAt[1] : (pf ? cy + 60 : ly), p.cap, sx > 0 || (!sx && true) ? 160 : 840, 110, G.k(.8, 1.8));
     if (p.cap2) lbl(G, cx + dx, cy + 20, p.cap2, sx > 0 ? 170 : 830, 500, G.k(2.2, 3.2));
     title(G, p.title || (pf ? 'Slice through the brainstem and cerebellum' : 'Axial slice, seen from the feet like a CT'));
-  };
+  } }
 
   // ---------------------------------------------------------------- cell level
   // one neuron with dendrites and an axon. o: sick 0..1 (gray), swell, ghost (fades out), fire (glow), fcol
@@ -598,16 +628,98 @@
     lbl(G, 500, 320 - 70 + 30 * f, 'Less CO₂: the arterioles tighten within a minute', 640, 80, f); lbl(G, 200, 470, 'Less blood in the skull, so pressure falls. Flow falls too.', 600, 540, f);
     title(G, 'Brief hyperventilation: a bridge of minutes, not a treatment');
   };
-  // head of bed up, neck straight: veins drain
+  // hyperosmolar therapy: mannitol or strong saline stays inside the blood vessel, and water leaves the brain to follow it.
+  // p.hts = 23.4% saline (blood volume up) instead of mannitol (urine output up)
+  A.b_osm = (G, p) => {
+    const c = G.ctx, hts = !!p.hts, k = G.k(.8, 2.6), f = G.k(2.4, 6.2), y = 300, R = () => 56;
+    G.bg('#1a1620', '#07060a');
+    G.tissue(30, 60, 660, 170, '#b98a98', 3, 90, .22); G.tissue(30, 372, 660, 170, '#b98a98', 7, 90, .22);
+    // swollen brain cells give up water and shrink back
+    const CP = [[110, 140], [270, 120], [430, 150], [590, 125], [170, 470], [350, 490], [530, 465]];
+    CP.forEach((q, i) => { const r = 44 - 9 * f; G.glow(q[0], q[1], r * 1.7, '#6aa8e8', .3 * (1 - f)); G.cell(q[0], q[1], r * 1.08, r, {fill: G.mix('#c8a2c8', '#d8a8c0', f), edge: '#8a5a7a'}); });
+    // the capillary with its sealed wall
+    vessel(G, {y, r: R, wt: 15, x1: 30, x2: 690, wall: '#c06a78'});
+    c.strokeStyle = '#f2d9a0'; c.lineWidth = 3; for (let x = 70; x < 690; x += 62) for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x, y + s * 56); c.lineTo(x, y + s * 71); c.stroke(); }   // tight junctions
+    cells(G, {y, r: R, xa: 40, xb: 680, sp: .07, n: 16, size: 9});
+    // the osmotic agent: arrives with the blood and cannot leave it
+    const col = hts ? '#ffe9a8' : '#ffd24a';
+    G.swarm(Math.round(34 * k), 5, 50, y - 44, 620, 88, (px, py, i) => { c.save(); c.translate(px, py); c.rotate(i); c.fillStyle = col; c.strokeStyle = '#8a6a10'; c.lineWidth = 1.2; c.beginPath(); if (hts) c.arc(0, 0, 5.5, 0, TAU); else for (let j = 0; j < 6; j++) c.lineTo(Math.cos(j / 6 * TAU) * 7, Math.sin(j / 6 * TAU) * 7); c.closePath(); c.fill(); c.stroke(); c.restore(); }, 2.2);
+    // water leaves the cells and the tissue and crosses into the blood
+    if (f > .02) CP.forEach((q, i) => { const s = q[1] < y ? -1 : 1, x2 = q[0] + 26 * (i % 2 ? 1 : -1); G.flow(4, i + 3, u => [q[0] + (x2 - q[0]) * u, q[1] + (y + s * 40 - q[1]) * u], .32, (px, py) => G.dot(px, py, 4.5, '#8fd0ff', 8, f)); G.arrow(q[0], q[1] - s * 46, x2, y + s * 80, G.rgba('#8fd0ff', .9 * f), 3); });
+    // what the numbers do
+    const osm = Math.round(290 + 22 * k), icp = Math.round((p.icp || 30) - 11 * f);
+    c.fillStyle = 'rgba(8,14,20,.86)'; c.strokeStyle = '#35566a'; c.lineWidth = 1.5; c.beginPath(); c.roundRect ? c.roundRect(716, 70, 264, 470, 12) : c.rect(716, 70, 264, 470); c.fill(); c.stroke();
+    const ph = (G.fk || 1) > 1.3;   // phone: bigger text, so fewer words
+    G.bar(752, 150, 40, 170, clamp((osm - 270) / 60), '#ffd24a', ph ? '' : 'Blood'); G.text(772, 124, osm + '', {fs: ph ? 15 : 20, col: '#ffe9a8', w: 700}); G.text(772, 100, ph ? 'Blood' : 'mOsm/kg', {fs: ph ? 11 : 12.5, col: '#9fb0c0'});
+    G.bar(826, 150, 40, 170, clamp(1 - .28 * f), '#8fd0ff', ph ? '' : 'Brain water'); if (ph) G.text(846, 100, 'Water', {fs: 11, col: '#9fb0c0'});
+    G.bar(900, 150, 40, 170, clamp(icp / 40), icp > 22 ? '#ff8a5a' : '#5fe08a', ph ? '' : 'ICP'); G.text(920, 124, icp + '', {fs: ph ? 15 : 20, col: icp > 22 ? '#ffb39a' : '#a9f0c8', w: 700}); G.text(920, 100, ph ? 'ICP' : 'mmHg', {fs: ph ? 11 : 12.5, col: '#9fb0c0'});
+    const T = [['Works in', '15 to 30 min'], ['Lasts', hts ? 'a few hours' : '2 to 6 hours'], [hts ? 'Blood volume' : 'Urine', hts ? 'goes up' : 'a lot: replace it'], ['Check', hts ? 'sodium every 4 to 6 h' : 'osmolar gap, sodium']];
+    const TP = ['Works in 15 to 30 min', hts ? 'Lasts a few hours' : 'Lasts 2 to 6 hours', hts ? 'Blood volume rises' : 'Replace the urine lost', 'Check the sodium'];
+    T.forEach((q, i) => { const yy = 392 + i * 36, a = G.k(3 + i * .5, 3.8 + i * .5); if (ph) { G.text(848, yy, TP[i], {fs: 12.5, col: '#e6eef5', w: 600, a}); return; } G.text(732, yy, q[0], {fs: 14.5, al: 'left', col: '#9fb0c0', a}); G.text(966, yy, q[1], {fs: 14.5, al: 'right', col: '#e6eef5', w: 700, a}); });
+    lbl(G, 250, y - 20, hts ? 'Sodium stays in the blood: the barrier keeps it out of the brain' : 'Mannitol stays in the blood: it cannot cross the barrier', 330, 262, k);
+    lbl(G, 132, y + 64, 'Sealed vessel wall (blood-brain barrier)', 190, 566, G.k(.4, 1.2));
+    lbl(G, 430, 196, 'Water follows it out of the swollen cells', 470, 60, f);
+    lbl(G, 590, 440, 'Brain shrinks a little: more room in the skull', 500, 566, G.k(4.2, 5.4));
+    title(G, p.title || (hts ? '23.4% saline pulls water out of the brain' : 'Hyperosmolar therapy: water leaves the brain'));
+  };
+  // head of bed up, neck straight: veins drain. Side view, head on the left: the back section of the bed swings UP from the
+  // hinge at the hips (canvas angles run clockwise, so a head on the left rises with a positive turn).
+  // p.deg (default 30), p.flat = lowering the head instead (for a low-pressure headache or after thrombectomy checks)
   A.b_hob = (G, p) => {
-    const c = G.ctx, f = G.k(1, 3.5), a = -f * Math.PI / 6; G.bg('#16222c', '#070b10'); c.fillStyle = '#101820'; c.fillRect(0, 500, 1000, 100);
-    c.save(); c.translate(560, 440); c.strokeStyle = '#8a9aa8'; c.lineWidth = 12; c.beginPath(); c.moveTo(0, 0); c.lineTo(340, 0); c.stroke(); c.rotate(a); c.beginPath(); c.moveTo(0, 0); c.lineTo(-400, 0); c.stroke();
-    c.fillStyle = '#5f86ab'; c.fillRect(-250, -62, 250, 56); c.fillStyle = '#e8b898'; c.beginPath(); c.arc(-320, -52, 46, 0, TAU); c.fill(); c.fillRect(-282, -50, 40, 26);
-    c.strokeStyle = '#4a58c8'; c.lineWidth = 8; c.beginPath(); c.moveTo(-310, -40); c.lineTo(-130, -30); c.stroke(); G.flow(6, 2, u => [-310 + u * 180, -40 + u * 10], .1 + .5 * f, (x, y) => G.dot(x, y, 5, '#9ab0ff', 6)); c.restore();
-    c.fillStyle = '#5f86ab'; c.fillRect(560, 384, 300, 50);
-    G.bar(90, 150, 40, 150, .8 - .3 * f, '#ffb040', 'ICP'); G.text(300, 120, Math.round(30 * f) + '°', {fs: 44, col: '#ffe066', w: 800});
-    lbl(G, 360, 400 - 80 * f, 'Jugular veins drain downhill; head straight, no tight collar or tube ties', 600, 100, f);
-    title(G, 'Head of bed 30°, head in the midline');
+    const c = G.ctx, deg = p.deg || 30, f = G.k(1, 3.6), a = f * deg * Math.PI / 180, hx = 560, hy = 432, rw = G._rw;
+    G.bg('#16222c', '#070b10'); G._rw = false;
+    c.fillStyle = '#0d151c'; c.fillRect(0, 520, 1000, 80); c.fillStyle = '#1b2832'; c.fillRect(0, 518, 1000, 3);
+    const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
+    // ---- bed: wheels, base, lifting column, deck in two sections, mattress, foot board
+    c.fillStyle = '#39485a'; for (const x of [250, 870]) { c.beginPath(); c.arc(x, 508, 12, 0, TAU); c.fill(); c.fillRect(x - 4, 470, 8, 30); }
+    c.fillStyle = '#2b3846'; rr(232, 462, 656, 12, 5); c.fill(); c.fillStyle = '#334454'; rr(520, 436, 80, 30, 4); c.fill();
+    c.strokeStyle = '#55687c'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(430, 462); c.lineTo(hx - 150 * Math.cos(a), hy + 6 - 150 * Math.sin(a)); c.stroke();   // the strut that lifts the back section
+    c.fillStyle = '#44566a'; rr(hx, hy, 330, 10, 4); c.fill(); c.fillStyle = '#d7e0e8'; rr(hx - 4, hy - 26, 334, 27, 9); c.fill(); c.fillStyle = '#b9c6d2'; c.fillRect(hx, hy - 4, 326, 4);
+    c.fillStyle = '#44566a'; rr(884, hy - 64, 10, 76, 4); c.fill();
+    // ---- legs and pelvis (flat section): thigh, knee, shin, foot, under a blanket
+    const skin = '#e3b796', skinD = '#c99878', gown = '#7fa7c9', gownD = '#5f88ac', blanket = '#5b7f9f';
+    c.fillStyle = skin; c.beginPath(); c.moveTo(840, hy - 30); c.quadraticCurveTo(866, hy - 96, 878, hy - 92); c.quadraticCurveTo(884, hy - 60, 866, hy - 28); c.closePath(); c.fill();   // feet
+    c.fillStyle = blanket; c.beginPath(); c.moveTo(hx - 30, hy - 26); c.lineTo(hx - 34, hy - 84); c.quadraticCurveTo(hx + 60, hy - 100, hx + 150, hy - 84); c.quadraticCurveTo(hx + 178, hy - 94, hx + 206, hy - 78); c.quadraticCurveTo(hx + 262, hy - 62, hx + 300, hy - 64); c.lineTo(hx + 306, hy - 26); c.closePath(); c.fill();
+    c.strokeStyle = '#4c6d8b'; c.lineWidth = 2; c.beginPath(); c.moveTo(hx + 20, hy - 88); c.quadraticCurveTo(hx + 40, hy - 60, hx + 26, hy - 30); c.moveTo(hx + 176, hy - 90); c.quadraticCurveTo(hx + 190, hy - 60, hx + 180, hy - 30); c.stroke();
+    // ---- everything on the back section turns about the hip
+    c.save(); c.translate(hx, hy); c.rotate(a);
+    c.fillStyle = '#44566a'; rr(-338, 0, 338, 10, 4); c.fill(); c.fillStyle = '#d7e0e8'; rr(-340, -26, 344, 27, 9); c.fill(); c.fillStyle = '#b9c6d2'; c.fillRect(-336, -4, 336, 4);
+    c.fillStyle = '#44566a'; rr(-350, -84, 10, 96, 4); c.fill();   // head board
+    c.fillStyle = '#f1f4f7'; rr(-334, -46, 104, 22, 11); c.fill(); c.fillStyle = '#dfe5ea'; c.fillRect(-326, -30, 88, 3);   // pillow, kept low so the neck is not bent forward
+    // torso in a gown: back flat on the mattress, chest and belly above
+    c.fillStyle = gown; c.beginPath(); c.moveTo(-232, -30); c.quadraticCurveTo(-240, -62, -214, -86); c.quadraticCurveTo(-170, -112, -118, -104); c.quadraticCurveTo(-60, -98, -18, -88); c.quadraticCurveTo(10, -80, 8, -28); c.closePath(); c.fill();
+    c.strokeStyle = gownD; c.lineWidth = 2; c.beginPath(); c.moveTo(-205, -90); c.quadraticCurveTo(-190, -70, -196, -34); c.stroke();
+    // neck and head in profile, face up: skull, forehead, nose, lips, chin, ear, short hair
+    c.fillStyle = skin; c.beginPath(); c.moveTo(-246, -40); c.lineTo(-214, -40); c.lineTo(-212, -84); c.lineTo(-244, -92); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-246, -42); c.quadraticCurveTo(-262, -34, -288, -36); c.quadraticCurveTo(-326, -44, -326, -80); c.quadraticCurveTo(-324, -112, -292, -118);
+    c.quadraticCurveTo(-278, -120, -270, -116); c.lineTo(-262, -130); c.quadraticCurveTo(-256, -128, -258, -114); c.lineTo(-252, -112); c.lineTo(-254, -106); c.lineTo(-249, -104); c.quadraticCurveTo(-240, -100, -242, -90); c.closePath(); c.fill();
+    c.fillStyle = '#5a4636'; c.beginPath(); c.moveTo(-286, -38); c.quadraticCurveTo(-330, -42, -328, -84); c.quadraticCurveTo(-326, -116, -290, -120); c.quadraticCurveTo(-306, -104, -304, -84); c.quadraticCurveTo(-304, -60, -286, -38); c.fill();
+    c.fillStyle = skinD; c.beginPath(); c.ellipse(-284, -70, 7, 10, .2, 0, TAU); c.fill(); c.strokeStyle = '#6a4a38'; c.lineWidth = 2; c.beginPath(); c.moveTo(-276, -112); c.lineTo(-268, -110); c.stroke();   // ear, closed eye
+    // inside the head: brain in the skull, colored by how tight it is
+    const tight = 1 - .55 * f; c.fillStyle = G.mix('#e7a9b6', '#d2505f', tight * .8); c.beginPath(); c.ellipse(-292, -80, 26, 30, .25, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(120,40,60,.55)'; c.lineWidth = 1.5; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(-292 + (i - 1.5) * 9, -84 + (i % 2) * 8, 9, .4 + i, 2.6 + i); c.stroke(); }
+    // internal jugular vein: skull base, down the straight neck, to the right atrium
+    const V = [[-280, -56], [-250, -62], [-226, -66], [-190, -72], [-150, -74]], vp = u => { const t = u * (V.length - 1), i = Math.min(V.length - 2, Math.floor(t)), k = t - i; return [V[i][0] + (V[i + 1][0] - V[i][0]) * k, V[i][1] + (V[i + 1][1] - V[i][1]) * k]; };
+    c.strokeStyle = '#3b49b8'; c.lineWidth = 9 - 3 * f; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); V.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke();   // a full vein thins as it empties
+    G.flow(7, 2, vp, .12 + .55 * f, (x, y) => G.dot(x, y, 3.6, '#b9c6ff', 6));
+    c.fillStyle = '#c8323e'; c.beginPath(); c.moveTo(-138, -62); c.bezierCurveTo(-164, -78, -150, -98, -138, -84); c.bezierCurveTo(-126, -98, -112, -78, -138, -62); c.fill();   // heart
+    // arm resting beside the body, hand at the hip
+    for (const [col, w] of [[skinD, 19], [skin, 15]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-196, -70); c.quadraticCurveTo(-120, -50, -84, -44); c.quadraticCurveTo(-50, -40, -16, -50); c.stroke(); } c.fillStyle = gown; c.beginPath(); c.ellipse(-190, -72, 20, 14, .2, 0, TAU); c.fill();
+    c.restore();
+    c.fillStyle = blanket; c.beginPath(); c.ellipse(hx - 2, hy - 54, 30, 29, 0, 0, TAU); c.fill(); c.strokeStyle = '#4c6d8b'; c.lineWidth = 2; c.beginPath(); c.arc(hx - 2, hy - 54, 29, 3.4, 5.2); c.stroke();   // hip, under the folded top of the blanket
+    // ---- the angle at the hinge
+    c.strokeStyle = 'rgba(255,224,102,.55)'; c.lineWidth = 2; c.setLineDash([7, 7]); c.beginPath(); c.moveTo(hx, hy + 5); c.lineTo(hx - 380, hy + 5); c.stroke(); c.setLineDash([]);
+    if (f > .02) { c.strokeStyle = '#ffe066'; c.lineWidth = 3; c.beginPath(); c.arc(hx, hy + 5, 366, Math.PI, Math.PI + a); c.stroke(); }
+    G.text(118, hy - 16 - 150 * Math.sin(a) * .5, Math.round(f * deg) + '°', {fs: 40, col: '#ffe066', w: 800});
+    G._rw = rw;
+    // ---- what it does
+    const icp = Math.round((p.icp || 24) - 5 * f); G.bar(905, 110, 38, 150, clamp(icp / 40), icp > 22 ? '#ff8a5a' : '#5fe08a', 'ICP'); G.text(924, 92, icp + ' mmHg', {fs: 16, col: icp > 22 ? '#ffb39a' : '#a9f0c8', w: 700});
+    const jx = hx + (-226) * Math.cos(a) - (-66) * Math.sin(a), jy = hy + (-226) * Math.sin(a) + (-66) * Math.cos(a), bx = hx + (-292) * Math.cos(a) - (-80) * Math.sin(a), by = hy + (-292) * Math.sin(a) + (-80) * Math.cos(a);
+    lbl(G, jx, jy, 'Jugular vein: blood runs downhill to the heart', 560, 96, f);
+    lbl(G, bx, by, 'Less blood held in the skull', 170, 96, G.k(2.4, 3.6));
+    lbl(G, hx - 228 * Math.cos(a) + 104 * Math.sin(a), hy - 228 * Math.sin(a) - 104 * Math.cos(a), 'Head straight: no turned neck, tight collar or tube tie', 640, 200, G.k(3, 4.2));
+    if ((G.fk || 1) <= 1.2) G.text(500, 566, 'Re-level a drain or pressure transducer to the ear every time the bed moves', {fs: 15, col: '#b9c9d6', a: G.k(3.6, 4.6)});
+    title(G, 'Head of bed ' + deg + '°, head in the midline');
   };
   // a care bundle or a test: big icon and steps ticking in. p.icon, p.items [..], p.title
   A.b_check = (G, p) => {
@@ -655,8 +767,8 @@
       S => S.kind === 'ich' ? 'Avoid dropping under 130 and avoid swings: both are linked to kidney injury and worse outcomes.' : ''],
     rev: ['b_reverse', S => ({drug: acDrug(S)}), S => ({warfarin: 'Warfarin: <b>4-factor PCC</b> (25 to 50 units/kg by INR) works in minutes, plus <b>vitamin K 10 mg IV</b> so the effect lasts. Recheck the INR in 30 minutes; the goal is under 1.3.', xa: 'Apixaban or rivaroxaban: <b>4-factor PCC 50 units/kg</b> (or andexanet alfa, a decoy factor Xa, where it is available). Give it as soon as the bleed is seen, without waiting for drug levels.', dabigatran: 'Dabigatran: <b>idarucizumab 5 g IV</b> binds the drug within minutes. If it is not available, PCC or dialysis.', tpa: 'Stop the infusion at the first sign (new headache, vomiting, drop in alertness, BP surge). Scan at once. <b>Cryoprecipitate 10 units</b> to bring fibrinogen above 150 mg/dL, and tranexamic acid 1 g.', plt: 'Antiplatelets: platelet transfusion made outcomes worse in patients not having surgery, so it is kept for those going to the operating room. Desmopressin 0.4 mcg/kg can be tried.'})[acDrug(S)], 'Reversal is as urgent as the scan itself: the hematoma grows for as long as clotting is switched off.'],
     txa: ['b_reverse', {drug: 'txa'}, S => S.kind === 'tbi' ? '1 g over 10 minutes, then 1 g over 8 hours, started <b>within 3 hours</b> of injury. It reduced deaths from head injury in mild to moderate TBI; after 3 hours it does not help.' : 'Blocks the breakdown of the fresh clot sealing the aneurysm. A short course was tried to prevent rebleeding, but in the largest trial it did not improve outcome, so it is not routine: securing the aneurysm early is what works.'],
-    osm: ['b_scn', {id: 'bbb-tissue', at: 3, tx: 1}, 'Mannitol 0.25 to 1 g/kg (or hypertonic saline) raises the salt concentration of the blood. Water is drawn out of the brain across the intact barrier, the brain shrinks a little and ICP falls within 15 to 30 minutes. The effect lasts a few hours.', 'It buys time for the definitive fix. Mannitol makes the patient pass a lot of urine: replace the volume or the BP falls.'],
-    hts: ['b_scn', {id: 'bbb-tissue', at: 3, tx: 1, title: '23.4% saline pulls water out of the brain'}, '30 mL of 23.4% saline through a central line over 10 to 20 minutes can reverse a blown pupil within minutes. Unlike mannitol it expands blood volume, so it suits a patient with low blood pressure. Sodium is then kept around 145 to 155 mEq/L.'],
+    osm: ['b_osm', {}, 'Mannitol 0.25 to 1 g/kg (or hypertonic saline) makes the blood more concentrated (raises its osmolality). The drug cannot cross an intact blood-brain barrier, so water is drawn out of the brain into the blood, the brain shrinks a little and ICP falls within 15 to 30 minutes. The effect lasts a few hours.', 'It buys time for the definitive fix. Mannitol makes the patient pass a lot of urine: replace the volume or the BP falls.'],
+    hts: ['b_osm', {hts: 1}, '30 mL of 23.4% saline through a central line over 10 to 20 minutes can reverse a blown pupil within minutes. Unlike mannitol it expands blood volume, so it suits a patient with low blood pressure. Sodium is then kept around 145 to 155 mEq/L.'],
     hv: ['b_hv', {}, 'Raising the breathing rate lowers CO₂ and tightens the brain\'s arterioles within a minute, so there is less blood inside the skull. Use it only to bridge to surgery or osmotherapy during active herniation: CO₂ 30 to 35 mmHg for minutes.', 'The same tightening cuts blood flow to brain that is already short of it. Never as routine.'],
     hob: ['b_hob', {}, 'Raising the head to 30° with the neck straight lets the jugular veins drain by gravity. Loosen collars and tube ties, treat pain and coughing, and avoid lying flat for procedures when ICP is high.'],
     icp: ['b_scn', {id: 'dv-icp'}, 'A fiberoptic or strain-gauge probe through a small bolt in the skull reads the pressure in the brain tissue. It <b>measures but cannot drain</b>. Goals: ICP under 22 mmHg and cerebral perfusion pressure (MAP minus ICP) 60 to 70 mmHg.'],
@@ -738,7 +850,7 @@
     abx: ['tx_abx', {}, S => S.kind === 'tbi' ? 'An open or dirty skull fracture gets antibiotics and a tetanus booster. A simple CSF leak does not need preventive antibiotics.' : '<b>Ceftriaxone 2 g every 12 hours plus vancomycin</b>, with ampicillin 2 g every 4 hours added over age 50 or with weak immunity (Listeria). Give within the hour, straight after blood cultures. Do not wait for the CT or the lumbar puncture.'],
     cult: ['b_check', {icon: '🧫', title: 'Blood cultures before the first dose', items: ['Two sets, takes two minutes', 'Positive in up to 3 of 4 patients with bacterial meningitis', 'They name the organism even if the LP is delayed', 'Never a reason to delay antibiotics']}, 'Cultures drawn before antibiotics keep the chance of identifying the organism and its sensitivities.'],
     dex: ['tx_steroid', {}, S => S.kind === 'tumor' ? 'Dexamethasone 10 mg IV then 4 mg every 6 hours tightens the leaky tumor vessels. The swelling around the tumor shrinks and symptoms often improve within hours to a day. It does nothing to the tumor itself (except lymphoma, where it can hide the diagnosis).' : 'Dexamethasone 10 mg IV every 6 hours for 4 days, started <b>with or just before the first antibiotic dose</b>. It damps the inflammation set off when the bacteria burst, and lowers deaths and deafness in pneumococcal meningitis.'],
-    drop: ['b_check', {icon: '😷', title: 'Droplet precautions', items: ['Mask and single room until 24 hours of effective antibiotics', 'Meningococcus spreads by close contact', 'Close contacts get a single dose of ciprofloxacin or rifampin', 'Report to public health']}, 'Until meningococcus is excluded the patient is isolated, and close contacts are offered preventive antibiotics.'],
+    drop: ['b_check', {icon: '😷', title: 'Droplet precautions', items: ['Mask and single room until 24 hours of effective antibiotics', 'Meningococcus spreads by close contact', 'Close contacts: one dose of ciprofloxacin or ceftriaxone, or rifampin for 2 days', 'Report to public health']}, 'Until meningococcus is excluded the patient is isolated, and close contacts are offered preventive antibiotics.'],
     ct: ['b_slice', S => Object.assign({}, slice(S), {title: 'What the CT shows'}), 'A CT before lumbar puncture is needed only with a focal deficit, new seizure, papilledema, reduced consciousness or weak immunity. If a CT is needed, the antibiotics go in first.'],
     ctHd: ['b_check', {icon: '🧠', title: 'When to scan the head', items: ['A fall or head injury', 'A focal deficit or a first-ever seizure', 'Not improving as expected with treatment', 'Subdural hematoma is common in heavy drinkers and easy to miss']}, 'Withdrawal is a diagnosis made after the dangerous look-alikes are excluded.'],
     lp: ['b_scn', {id: 'dv-ld', at: 1, title: 'Lumbar puncture: a sample of CSF'}, 'A needle between the L3 to L5 spines, below the end of the spinal cord. Opening pressure, cell count, protein, glucose, Gram stain, culture and PCR. Bacterial: high pressure, thousands of neutrophils, high protein, low glucose. Viral: lymphocytes, normal glucose.'],
@@ -759,7 +871,7 @@
     ache: ['b_synapse', {mode: 'ach'}, 'Donepezil 5 mg at night, then 10 mg. It gives a modest lift in memory and daily function for a year or so; it does not slow the disease. Side effects: nausea, vivid dreams, slow pulse.'],
     rivas: ['b_synapse', {mode: 'ach'}, 'Rivastigmine (often as a skin patch) helps attention, hallucinations and fluctuations in Lewy body and Parkinson dementia, where the acetylcholine loss is even greater than in Alzheimer disease.'],
     mem: ['b_synapse', {mode: 'nmda'}, 'Memantine is added in moderate to severe disease. It quiets the constant low-level NMDA activity that drowns out real signals.'],
-    abeta: ['tx_generic', {drug: 'Anti-amyloid antibody', title: 'Antibodies tag amyloid for removal by microglia', sub: 'Lecanemab every 2 weeks or donanemab monthly, by infusion', col: '#e0a040'}, 'For early Alzheimer disease with proven amyloid. Plaques clear and decline slows by about a quarter to a third over 18 months.', 'About 1 in 5 get brain swelling or small bleeds (ARIA), more with two APOE4 genes. Regular MRI is required, and blood thinners or thrombolysis become risky.'],
+    abeta: ['tx_generic', {drug: 'Anti-amyloid antibody', title: 'Antibodies tag amyloid for removal by microglia', sub: 'Lecanemab every 2 weeks or donanemab monthly, by infusion', col: '#e0a040'}, 'For early Alzheimer disease with proven amyloid. Plaques clear and decline slows by about a quarter to a third over 18 months.', 'About 1 in 5 on lecanemab and 1 in 3 on donanemab get brain swelling or small bleeds (ARIA), more with two APOE4 genes. Regular MRI is required, and blood thinners or thrombolysis become risky.'],
     ldopa: ['b_synapse', {mode: 'dopa'}, 'Levodopa crosses into the brain and is made into dopamine; carbidopa stops it being used up in the body. It is the most effective drug for slowness and stiffness.', 'Never stop it suddenly in hospital: rigidity, fever and confusion can follow within a day or two. Give doses on time, by tube if needed.'],
     dbs: ['b_scn', {id: 'dv-dbs'}, 'Thin electrodes in the subthalamic nucleus, driven by a pacemaker under the collarbone, smooth out the "off" periods and involuntary movements once tablets no longer give steady control.'],
     vmat: ['b_synapse', {mode: 'vmat'}, 'Tetrabenazine or deutetrabenazine reduce chorea. They can worsen depression, which is already common in Huntington disease, so mood is checked at every visit.'],

@@ -59,5 +59,68 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
   // a cut exactly in the midline had no painted faces (flat pink). Move it 4 mm to the side, where gray and white matter,
   // the ventricle and the brainstem are all cut and painted.
   { const _ac = applyCut; applyCut = function () { const el = document.getElementById('cutv'); if (on.value && CUT === 'sag' && el) { const x = +el.value * 7; if (Math.abs(x) < .64) el.value = (x < 0 ? -.66 : .66) / 7; } return _ac(); }; }
-  window.CUTREAL = {on() {}, set};
+  // Behind the faces: a dark sheet over the whole outline of the cut, so the gaps between the parts (the fissure between the
+  // hemispheres, the cisterns around the brainstem) read as empty CSF space and never show the inside of the model behind.
+  const BK = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color: 0x150b10, side: THREE.DoubleSide, depthWrite: false /* with depth it hid the cut face of an epidural clot lying in a dent of the brain */}));
+  BK.renderOrder = 1002; BK.layers.set(SECL); BK.frustumCulled = false; BK.userData.sec = 1; BK.visible = false; SECG.add(BK);
+  let bkKey = '', bkT = 0;
+  function backing() {
+    const n = clipPlane.normal, d0 = -clipPlane.constant, key = n.toArray().map(x => x.toFixed(3)).join() + d0.toFixed(2) + '|' + ['shift', 'T', 'edh', 'uncal', 'central', 'tonsil', 'upward', 'bulge'].map(a => (+ME[a] || 0).toFixed(2)).join() + (SC ? SC.pid || SC.x7 || '' : '');
+    const now = performance.now(); if (key === bkKey || now - bkT < 150) return; bkKey = key; bkT = now;
+    const u = Math.abs(n.x) < .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0); u.addScaledVector(n, -n.dot(u)).normalize(); const w = new THREE.Vector3().crossVectors(n, u), v = new THREE.Vector3(), pts = [];
+    const ms = [SIM[0].mesh, SIM[1].mesh, SIM[2].mesh, SIM[3].mesh].filter(m => m.visible && secVisUp(m)); for (const P of [PM.sdhL, PM.sdhR]) if (P.visible) ms.push(P);
+    for (const m of ms) { const a = m.geometry.attributes.position; m.updateMatrixWorld(); for (let i = 0; i < a.count; i += 2) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); const dd = v.dot(n) - d0; if (dd > -.3 && dd < .3) pts.push([v.dot(u), v.dot(w)]); } }
+    const g = BK.geometry; if (pts.length < 8) { g.setDrawRange(0, 0); return; }
+    pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], hi = [];
+    for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+    const h = lo.slice(0, -1).concat(hi.slice(0, -1)); let cx = 0, cy = 0; for (const p of h) { cx += p[0]; cy += p[1]; } cx /= h.length; cy /= h.length;
+    const o = n.clone().multiplyScalar(d0 + .09) /* behind every face: clot faces sit up to .05 back */, pos = [], P = (x, y) => { const q = o.clone().addScaledVector(u, x).addScaledVector(w, y); pos.push(q.x, q.y, q.z); };
+    for (let i = 0; i < h.length; i++) { const a = h[i], b = h[(i + 1) % h.length]; P(cx, cy); P(a[0], a[1]); P(b[0], b[1]); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setDrawRange(0, pos.length / 3);
+  }
+  (function bl() { const a = SEC.on && secActive() && on.value > 0; BK.visible = a; if (a) { try { backing(); } catch (e) { BK.visible = false; } } requestAnimationFrame(bl); })();
+  if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = BK.visible; BK.visible = false; try { return _rs.apply(this, arguments); } finally { BK.visible = a; } }; }
+  // The cut face of a subdural clot over the convexity. The clot mesh is only its outer wall, so the face is worked out
+  // point by point on the plane: inside the outer wall, in a direction the clot covers, and no deeper than the space the
+  // brain has left (the clot's own dent plus the sideways shift). It is painted before the brain faces, which cover the rest.
+  const SF = {N: 448, R: 9.2, key: '', t: 0}; SF.data = new Uint8Array(SF.N * SF.N); SF.tex = new THREE.DataTexture(SF.data, SF.N, SF.N, THREE.LuminanceFormat); SF.tex.magFilter = SF.tex.minFilter = THREE.LinearFilter;
+  SF.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2 * SF.R, 2 * SF.R), new THREE.ShaderMaterial({uniforms: {map: {value: SF.tex}, realK: on, nrm, col: {value: new THREE.Color(0x5a0a14)}},
+    vertexShader: 'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader: 'uniform sampler2D map;uniform vec3 col;varying vec2 vU;varying vec3 vW;' + COMMON + `
+void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c,1.);return;}
+ float k=hc(p),b=sin(k*24.);float dk=dot(col,vec3(.6,.3,.1));vec3 lo=col*.42,hi=col*1.05+vec3(.06,0.,0.);c=mix(lo,hi,smoothstep(.25,.75,k));c=mix(c,col*.66,smoothstep(.2,.9,b)*.55);c=mix(c,hi*1.35+vec3(.06,.03,.02),smoothstep(.72,.9,vn1(p*5.))*.3);
+ gl_FragColor=vec4(wet(c,p,GRAD(hc,p,.05)*.1,.75),1.);}`, side: THREE.DoubleSide, depthTest: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8}));
+  SF.mesh.renderOrder = 1008; SF.mesh.layers.set(SECL); SF.mesh.frustumCulled = false; SF.mesh.userData.sec = 1; SF.mesh.visible = false; SECG.add(SF.mesh);
+  function sdhFace() {
+    const P = [PM.sdhL, PM.sdhR].find(m => m.visible && secVisUp(m) && m.geometry.userData.sdh); if (!P || !(ME.T > .02)) return false;
+    const U = P.geometry.userData.sdh, n = clipPlane.normal, d0 = -clipPlane.constant, T = ME.T;
+    const key = P.geometry.uuid + n.toArray().map(x => x.toFixed(3)).join() + d0.toFixed(3) + '|' + T.toFixed(3) + '|' + (+ME.shift || 0).toFixed(3) + '|' + (+ME.uncal || 0).toFixed(2) + (+ME.central || 0).toFixed(2);
+    const now = performance.now(); if (key === SF.key) return true; if (now - SF.t < 120) return SF.mesh.visible; SF.key = key; SF.t = now;
+    const q = new THREE.Quaternion().setFromUnitVectors(SECZ, n), c0 = n.clone().multiplyScalar(d0 + .003), ax = new THREE.Vector3(1, 0, 0).applyQuaternion(q), ay = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+    SF.mesh.quaternion.copy(q); SF.mesh.position.copy(c0); SF.mesh.updateMatrixWorld(); SF.mesh.material.uniforms.col.value.copy(P.material.color);
+    const N = SF.N, R = SF.R, D = SF.data, C = SDHC, sd = U.S === 'L' ? 1 : -1; let any = 0;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = -R + (i + .5) / N * 2 * R, b = -R + (j + .5) / N * 2 * R, x = c0.x + ax.x * a + ay.x * b, y = c0.y + ax.y * a + ay.y * b, z = c0.z + ax.z * a + ay.z * b; let v = 0;
+      if (x * sd > .1) { const dx = x - C[0], dy = y - C[1], dz = z - C[2], r = Math.hypot(dx, dy, dz) || 1, ro = U.env(x, y, z) + .05;
+        if (r <= ro && r > ro - 4) { const wd = U.wdir(x, y, z); if (wd > U.thr) { const ex = dx / r, ey = dy / r, ez = dz / r, df = DF(C[0] + ex * ro, C[1] + ey * ro, C[2] + ez * ro, 0, sd), vac = wd * T * .85 + Math.max(0, -(df[0] * ex + df[1] * ey + df[2] * ez)); if (r > ro - vac - .5 - 1.6 * Math.min(1, wd * 4)) { v = 255; any++; } } } }
+      D[j * N + i] = v; }
+    SF.tex.needsUpdate = true; return any > 0;
+  }
+  // An epidural clot is a lens with a known formula: the same point-by-point painting, measured from the middle of the skull.
+  function edhFace() {
+    if (typeof EDHM === 'undefined' || !EDHM.visible || !secVisUp(EDHM)) return false; const U = EDHM.geometry.userData.lens; if (!U) return false;
+    const n = clipPlane.normal, d0 = -clipPlane.constant, key = 'e' + EDHM.geometry.uuid + n.toArray().map(x => x.toFixed(3)).join() + d0.toFixed(3);
+    const now = performance.now(); if (key === SF.key) return true; if (now - SF.t < 120) return SF.mesh.visible; SF.key = key; SF.t = now;
+    const q = new THREE.Quaternion().setFromUnitVectors(SECZ, n), c0 = n.clone().multiplyScalar(d0 + .003), ax = new THREE.Vector3(1, 0, 0).applyQuaternion(q), ay = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+    SF.mesh.quaternion.copy(q); SF.mesh.position.copy(c0); SF.mesh.updateMatrixWorld(); SF.mesh.material.uniforms.col.value.copy(EDHM.material.color);
+    const N = SF.N, R = SF.R, D = SF.data, d = new THREE.Vector3(), cm = Math.cos(Math.min(3, U.A0)); let any = 0; const G = 64, oc = new Map();   // outer wall radius, cached by coarse direction
+    const outerR = () => { const k = Math.round(d.x * G) + ',' + Math.round(d.y * G) + ',' + Math.round(d.z * G); let r = oc.get(k); if (r == null) { r = U.outer(d).distanceTo(SKC); oc.set(k, r); } return r; };
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = -R + (i + .5) / N * 2 * R, b = -R + (j + .5) / N * 2 * R; d.set(c0.x + ax.x * a + ay.x * b - SKC.x, c0.y + ax.y * a + ay.y * b - SKC.y, c0.z + ax.z * a + ay.z * b - SKC.z); let v = 0;
+      const r = d.length() || 1; d.multiplyScalar(1 / r); const cs = d.dot(U.C); if (cs > cm && r > 2) { const an = Math.acos(Math.min(1, cs)) / U.A0; if (an < 1) { const ro = outerR(); if (r <= ro && r >= ro - U.prof(an) - .04) { v = 255; any++; } } }
+      D[j * N + i] = v; }
+    SF.tex.needsUpdate = true; return any > 0;
+  }
+  (function sl() { let a = false; if (SEC.on && secActive()) { try { a = sdhFace() || edhFace(); } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
+  if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = SF.mesh.visible; SF.mesh.visible = false; try { return _rs.apply(this, arguments); } finally { SF.mesh.visible = a; } }; }
+  window.CUTREAL = {on() {}, set, sdh: true};
 })();

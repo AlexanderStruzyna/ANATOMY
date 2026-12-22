@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>brain step pictures</title><style>body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<!-- Test page: draws one brain Step by step picture without the 3D model.
+     /tools/casewalk/brainanim.html?a=b_hob&t=5&p={}   a = animation name in walkbrain.js, t = seconds into the step, p = its params (JSON), fk = phone text scale -->
+<canvas id="c" width="1000" height="600"></canvas>
+<script src="../../animlook.js"></script><script src="../../cellview.js"></script><script src="../../casewalk.js"></script>
+<script src="../../brain-sim/cellscn.js"></script><script src="../../brain-sim/walkbrain.js"></script>
+<script>
+const q = new URLSearchParams(location.search), cv = document.getElementById('c'), ctx = cv.getContext('2d'), ease = u => (u = Math.max(0, Math.min(1, u)), u * u * (3 - 2 * u));
+window.__draw = (a, t, p, fk) => { const G = window.CellView.kit(ctx); G.lt = t; G.t = t; G.lab = true; G.fk = fk || 1; G.p = p || {}; G.k = (x, y) => ease((G.lt - x) / (y - x)); G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
+  const tx0 = G.text, lb0 = G.label; G.text = (x, y, s, o = {}) => tx0(x, y, s, G.fk === 1 || o.raw ? o : Object.assign({}, o, {fs: (o.fs || 16) * G.fk})); G.label = (x, y, s, tx, ty, o = {}) => lb0(x, y, s, tx, ty, G.fk === 1 ? o : Object.assign({}, o, {fs: (o.fs || 15) * G.fk}));
+  G.title = s => { if (!s) return; ctx.save(); ctx.fillStyle = 'rgba(5,9,13,.72)'; ctx.fillRect(0, 4, 1000, 34); ctx.restore(); G.text(500, 22, s, {fs: 18, w: 700, raw: 1}); };
+  ctx.clearRect(0, 0, 1000, 600); window.CaseWalk.anims[a](G, p || {}, {}); };
+setTimeout(() => { try { window.__draw(q.get('a') || 'b_hob', +(q.get('t') || 5), JSON.parse(q.get('p') || '{}'), +(q.get('fk') || 1)); } catch (e) { document.title = 'ERR ' + e; console.error(e); } window.__ready = true; }, 300);
+</script></body></html>
