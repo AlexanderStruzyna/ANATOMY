@@ -10,14 +10,14 @@
 
   // =================== Acute care ===================
   add('Acute care', {id: 'shock_lac', n: 'Lactate 9 with a normal blood pressure', sex: 'M', age: 67,
-    story: 'A 67-year-old man (retired secretary) with a week of diarrhea is brought in looking gray. Blood pressure 112/70, heart rate 118, warm peripheries, urine output nil for 8 hours. The registrar is reassured by the pressure.',
+    story: 'A 67-year-old man (retired secretary) with a week of diarrhea is brought in looking gray. Blood pressure 112/70, heart rate 118, warm peripheries, urine output nil for 8 hours. The resident is reassured by the pressure.',
     L: {lac: 9.2, ph: 7.21, hco3: 12, pco2: 26, na: 132, k: 5.3, cl: 104, bun: 48, cr: 2.8, glu: 140, wbc: 19.4, neut: 17.2, band: 1.4, crp: 210, pct: 14, alb: 2.6, plt: 96, inr: 1.5, trop: 68},
     ctx: {abg: 1, sex: 'M'},
     find: ['Lactate 9.2 with a wide anion gap of 16 and a pH of 7.21', 'PaCO2 26: compensation is appropriate (expected 1.5 \u00d7 12 + 8 = 26)', 'Creatinine 2.8 with anuria', 'Procalcitonin 14 and a left shift'],
     dx: 'Septic shock. A normal blood pressure does not exclude shock: this is compensated, and the lactate and the anuria are the shock.',
     why: 'Blood pressure is the last thing to fall in a young or well-compensated patient. Lactate above 4 with organ dysfunction defines shock regardless of pressure, and the mortality tracks the lactate clearance over the next 6 hours, not the single value.',
     tx: ['cultures', 'abx', 'fluids', 'noradrenaline', 'source'], bad: ['waitlab', 'bicarb'], smear: 'toxic',
-    next: [['0\u201360 min', 'Cultures then antibiotics within the hour, 30 mL/kg balanced crystalloid, source hunted on examination and imaging.'], ['2 h', 'Repeat lactate. Falling by 20 per cent or more is the target; a rising one means the source is not controlled.'], ['6 h', 'Norepinephrine if the mean pressure stays under 65 after fluid. Reassess the kidney.'], ['24 h', 'Source control is what fixes this: drain, remove the line, operate. Antibiotics alone do not drain an abscess.']]});
+    next: [['0\u201360 min', 'Cultures then antibiotics within the hour, 30 mL/kg balanced crystalloid, source hunted on examination and imaging.'], ['2 h', 'Repeat lactate. Falling by 20% or more is the target; a rising one means the source is not controlled.'], ['6 h', 'Norepinephrine if the mean pressure stays under 65 after fluid. Reassess the kidney.'], ['24 h', 'Source control is what fixes this: drain, remove the line, operate. Antibiotics alone do not drain an abscess.']]});
 
   add('Acute care', {id: 'mixed3', n: 'Three acid-base problems in one gas', sex: 'F', age: 54,
     story: 'A 54-year-old woman (pharmacy technician) with alcohol-related liver disease has been vomiting for three days and is now drowsy and breathing deeply. She has taken furosemide for ascites.',
@@ -43,7 +43,7 @@
     story: 'A 59-year-old man (police dispatcher) collapsed at home. Twenty minutes of CPR, two shocks, now has a pulse. The first gas comes back and the team wants to give bicarbonate.',
     L: {ph: 6.98, pco2: 62, hco3: 11, po2: 72, fio2: 1.0, sao2: 90, lac: 14, k: 6.2, na: 139, cl: 100, glu: 288, cr: 1.6, trop: 480, ca: 7.6, ica: 3.52},
     ctx: {abg: 1, sex: 'M'},
-    find: ['Mixed acidosis: metabolic from the arrest, respiratory because ventilation was interrupted', 'Lactate 14 and potassium 6.2, both of which fall as perfusion returns', 'PaO2 72 on 100 per cent oxygen: a P/F ratio of 72'],
+    find: ['Mixed acidosis: metabolic from the arrest, respiratory because ventilation was interrupted', 'Lactate 14 and potassium 6.2, both of which fall as perfusion returns', 'PaO2 72 on 100% oxygen: a P/F ratio of 72'],
     dx: 'Post-arrest mixed acidosis. The metabolic part is a perfusion problem and the respiratory part is a ventilation problem, and both are treated by fixing those, not by buffering.',
     why: 'Bicarbonate generates carbon dioxide, which crosses into cells faster than bicarbonate does and can worsen intracellular acidosis in a patient who cannot increase their minute ventilation. The potassium here is largely a shift and will fall with perfusion; treating it hard risks rebound hypokalemia and arrhythmia.',
     tx: ['o2', 'titrateo2', 'fluids', 'monitorq6'], bad: ['bicarb', 'kayexalate0', 'moreo2'], smear: 'normo',
@@ -57,7 +57,7 @@
     dx: 'Acute on chronic hypercapnic respiratory failure. The bicarbonate says she retains carbon dioxide normally; the pH says today is different.',
     why: 'Chronic retention is compensated and the pH sits near normal. Work backwards from the bicarbonate: it tells you what the chronic PaCO2 was, and the gap between that and today is the acute rise. Here the acute rise is roughly 15 to 20 mmHg.',
     tx: ['niv', 'titrateo2', 'bronch', 'abx'], bad: ['moreo2', 'sedate'], smear: 'normo',
-    next: [['Now', 'Target saturations 88 to 92 per cent. Driving them to 98 worsens the retention through dead space and the Haldane effect.'], ['1 h', 'Non-invasive ventilation for a pH under 7.35 with hypercapnia: it is the single intervention that reduces intubation and death here.'], ['4 h', 'Repeat the gas: a pH that is not improving on NIV is the trigger to escalate.'], ['Day 2', 'Treat the trigger: infection, heart failure, or a sedating drug.']]});
+    next: [['Now', 'Target saturations 88 to 92%. Driving them to 98 worsens the retention through dead space and the Haldane effect.'], ['1 h', 'Non-invasive ventilation for a pH under 7.35 with hypercapnia: it is the single intervention that reduces intubation and death here.'], ['4 h', 'Repeat the gas: a pH that is not improving on NIV is the trigger to escalate.'], ['Day 2', 'Treat the trigger: infection, heart failure, or a sedating drug.']]});
 
   add('Acute care', {id: 'salicyl_like', n: 'A respiratory alkalosis and a metabolic acidosis together', sex: 'F', age: 29,
     story: 'A 29-year-old woman (store manager) is agitated, with ringing in the ears, breathing fast and sweating. The first gas confuses everyone: the pH is normal.',
@@ -80,7 +80,7 @@
     next: [['0 h', 'ECG first, always. A single troponin never rules in or out on its own.'], ['3 h', 'Repeat troponin: the change is the test.'], ['Same day', 'Angiography for type 1 infarction; for type 2 injury, treat what is driving demand.'], ['Discharge', 'A troponin that never changes still needs an explanation, and often an echocardiogram.']]});
 
   add('Acute care', {id: 'pe_submassive', n: 'Breathless with a normal chest film', sex: 'F', age: 48,
-    story: 'A 48-year-old woman, three weeks after a knee replacement, is suddenly breathless. Heart rate 118, blood pressure 108/64, saturations 90 per cent on air, chest film clear.',
+    story: 'A 48-year-old woman, three weeks after a knee replacement, is suddenly breathless. Heart rate 118, blood pressure 108/64, saturations 90% on air, chest film clear.',
     L: {dd: 4.8, ph: 7.48, pco2: 29, po2: 58, sao2: 90, hco3: 21, trop: 84, bnp: 420, wbc: 12.8, plt: 290, inr: 1.1, cr: 1.0, lac: 2.4},
     ctx: {abg: 1, sex: 'F'},
     find: ['Respiratory alkalosis with hypoxemia and a clear film: the gap between the two is the clue', 'A-a gradient widened', 'Troponin 84 and BNP 420: the right ventricle is straining', 'D-dimer 4.8, which in a high pre-test probability patient adds nothing'],
@@ -94,7 +94,7 @@
     story: 'A 78-year-old man (retired florist) on an ACE inhibitor and a diuretic has had three days of vomiting. Creatinine has gone from 1.0 to 3.4.',
     L: {cr: 3.4, bun: 68, na: 148, k: 3.1, cl: 100, hco3: 32, una: 8, ucr: 180, uosm: 680, uk: 38, glu: 112, alb: 4.0, hgb: 15.8, hct: 47},
     ctx: {urine: 1, sex: 'M'},
-    find: ['Urea to creatinine ratio 20:1', 'Urine sodium 8 and urine osmolality 680: the kidney is concentrating hard and holding on to salt', 'FENa under 1 per cent', 'Metabolic alkalosis with hypokalemia from vomiting'],
+    find: ['Urea to creatinine ratio 20:1', 'Urine sodium 8 and urine osmolality 680: the kidney is concentrating hard and holding on to salt', 'FENa under 1%', 'Metabolic alkalosis with hypokalemia from vomiting'],
     dx: 'Pre-renal acute kidney injury from volume depletion, with a contraction alkalosis.',
     why: 'A kidney that can still concentrate urine and hold sodium is a kidney that is working but underperfused. In acute tubular necrosis the urine sodium is over 40 and the osmolality near that of plasma, because the damaged tubule cannot do either.',
     tx: ['fluids', 'stopdrug', 'kcl_iv', 'urine_lytes'], bad: ['furos', 'crrt'], smear: 'normo',
@@ -104,7 +104,7 @@
     story: 'A 70-year-old man (retired mail carrier) had a long aortic operation with a period of hypotension. Two days later the urine output has fallen and the creatinine is climbing despite fluid.',
     L: {cr: 4.2, bun: 62, k: 5.8, hco3: 17, na: 137, cl: 107, phos: 2.1, ca: 7.8, una: 62, uosm: 308, ucr: 42, ph: 7.29, pco2: 33, hgb: 9.2, rbc: 3.1, plt: 180},
     man: ['rbc'], ctx: {urine: 1, abg: 1, sex: 'M'},
-    find: ['Urine sodium 62 and urine osmolality 308, the same as plasma: the tubule can no longer concentrate or reabsorb', 'FENa above 2 per cent', 'Hyperkalemia, hyperphosphatemia and a normal anion gap acidosis', 'Fluid has not helped'],
+    find: ['Urine sodium 62 and urine osmolality 308, the same as plasma: the tubule can no longer concentrate or reabsorb', 'FENa above 2%', 'Hyperkalemia, hyperphosphatemia and a normal anion gap acidosis', 'Fluid has not helped'],
     dx: 'Acute tubular necrosis from ischemia, now in the maintenance phase.',
     why: 'Once the tubule is injured, more fluid does not help and fills the lungs. The injured kidney loses the ability to concentrate (urine osmolality near 300) and to reabsorb sodium, which is exactly what the urine chemistry shows.',
     tx: ['stopdrug', 'kreplace2', 'crrt', 'monitorq6'], bad: ['fluids2', 'furos'], smear: 'normo',
@@ -130,7 +130,7 @@
     tx: ['osmo_urine', 'slowfeed', 'hypertonic2', 'desmo_clamp'], bad: ['saline2', 'hypertonic'], smear: 'normo',
     next: [['Now', 'Check sodium every 2 hours. Plan for over-correction rather than reacting to it.'], ['6 h', 'A brisk water diuresis is the warning sign: urine output over 100 mL/h of dilute urine.'], ['12 h', 'If the rise approaches 8 mEq/L, stop, give dextrose water and desmopressin to hold it.'], ['Day 3', 'Nutrition and thiamine. The sodium looks after itself once solute intake is normal.']]});
 
-  add('Kidney and electrolytes', {id: 'hyperca', n: 'Calcium 3.4 and very thirsty', sex: 'F', age: 66,
+  add('Kidney and electrolytes', {id: 'hyperca', n: 'Calcium 13.6 and very thirsty: hypercalcemia', sex: 'F', age: 66,
     story: 'A 66-year-old woman (bookkeeper) with breast cancer is constipated, confused and drinking constantly. Calcium comes back at 13.6 mg/dL.',
     L: {ca: 13.6, ica: 1.78, alb: 3.4, phos: 2.2, cr: 1.9, bun: 36, na: 146, k: 3.4, hco3: 28, alp: 320, tp: 7.0, hgb: 10.4, rbc: 3.5},
     man: ['rbc'], ctx: {sex: 'F'},
@@ -178,11 +178,11 @@
     man: ['rbc'], ctx: {abg: 1, sex: 'M'},
     find: ['Thrombocytopenia with fever after travel: think of this first', 'Hemolysis: high LDH and bilirubin, low haptoglobin, raised retic', 'Hypoglycemia, lactic acidosis and kidney injury: markers of severe disease'],
     dx: 'Severe falciparum malaria.',
-    why: 'Fever plus thrombocytopenia after travel to an endemic area is malaria until three thick and thin films say otherwise. Severity is defined by the organ picture, not the parasite count alone: impaired consciousness, acidosis, hypoglycemia, renal failure, anemia, parasitemia above 2 per cent.',
+    why: 'Fever plus thrombocytopenia after travel to an endemic area is malaria until three thick and thin films say otherwise. Severity is defined by the organ picture, not the parasite count alone: impaired consciousness, acidosis, hypoglycemia, renal failure, anemia, parasitemia above 2%.',
     tx: ['blood_film', 'organs', 'fluids', 'glucose2', 'monitorq6'], bad: ['steroid', 'waitlab'], smear: 'normo',
     next: [['Now', 'Thick and thin films or a rapid antigen test urgently; treat on suspicion while waiting.'], ['1 h', 'Intravenous artesunate for severe disease; it beats quinine on mortality.'], ['6 h', 'Hourly glucose: both the disease and quinine cause hypoglycemia.'], ['Day 3', 'Watch for a delayed post-artesunate hemolysis a week or two later: check the hemoglobin again.']]});
 
-  add('Infection', {id: 'ebv', n: 'A sore throat with 60 per cent lymphocytes', sex: 'F', age: 19,
+  add('Infection', {id: 'ebv', n: 'A sore throat with 60% lymphocytes', sex: 'F', age: 19,
     story: 'A 19-year-old student has had a two weeks of sore throat, fever and exhaustion. She was given amoxicillin and developed a widespread rash.',
     L: {wbc: 16.4, lymph: 10.2, mono: 1.8, neut: 3.8, plt: 118, hgb: 12.8, alt: 180, ast: 150, alp: 190, ggt: 160, tbili: 1.6, ldh: 420, crp: 28},
     ctx: {sex: 'F'},
@@ -262,13 +262,13 @@
     dx: 'Acute lymphoblastic leukemia.',
     why: 'Bone pain in a child with an abnormal blood count is leukemia until the marrow says otherwise. The high white count is blasts, not neutrophils: the absolute neutrophil count of 0.6 is what matters for infection risk.',
     tx: ['blood_film', 'flow', 'marrow', 'haemonc', 'hydrate', 'rasburicase'], bad: ['steroid', 'prbcfast'], smear: 'auer',
-    next: [['Now', 'Do not give steroids before the diagnosis is confirmed: they destroy the diagnostic sample and can start tumor lysis uncontrolled.'], ['2 h', 'Fluids and rasburicase for tumor lysis risk; check G6PD first.'], ['Day 1', 'Flow cytometry and a marrow aspirate at a pediatric oncology center.'], ['Week 1', 'Cure rates in childhood ALL are now around 90 per cent with protocol treatment.']]});
+    next: [['Now', 'Do not give steroids before the diagnosis is confirmed: they destroy the diagnostic sample and can start tumor lysis uncontrolled.'], ['2 h', 'Fluids and rasburicase for tumor lysis risk; check G6PD first.'], ['Day 1', 'Flow cytometry and a marrow aspirate at a pediatric oncology center.'], ['Week 1', 'Cure rates in childhood ALL are now around 90% with protocol treatment.']]});
 
   add('Children and young people', {id: 'hus_child', n: 'Bloody diarrhea, then no urine', sex: 'M', age: 3,
     story: 'A three-year-old had bloody diarrhea a week ago after a farm visit. He is now puffy, pale and has passed almost no urine for a day.',
     L: {hgb: 7.4, rbc: 2.5, plt: 38, retic: 4.2, ldh: 1800, hapto: 5, tbili: 2.2, cr: 2.8, bun: 54, k: 6.0, na: 131, hco3: 15, adamts: 68, inr: 1.1, fib: 340, dd: 1.4, alb: 2.8},
     man: ['rbc'], ctx: {child: 1, sex: 'M'},
-    find: ['Microangiopathic hemolysis with schistocytes and a very high LDH', 'Thrombocytopenia with NORMAL clotting times and fibrinogen: not DIC', 'ADAMTS13 activity 68 per cent: not TTP', 'Acute kidney injury with hyperkalemia'],
+    find: ['Microangiopathic hemolysis with schistocytes and a very high LDH', 'Thrombocytopenia with NORMAL clotting times and fibrinogen: not DIC', 'ADAMTS13 activity 68%: not TTP', 'Acute kidney injury with hyperkalemia'],
     dx: 'Shiga toxin associated hemolytic uremic syndrome following E. coli O157 infection.',
     why: 'The triad is hemolysis, thrombocytopenia and kidney injury after bloody diarrhea. Normal clotting separates it from DIC and a near-normal ADAMTS13 separates it from TTP. Supportive care, especially fluid and dialysis, is the treatment; most children recover kidney function.',
     tx: ['organs', 'fluids', 'crrt', 'prbc'], bad: ['abxonly', 'plt', 'ple'], smear: 'schisto',
@@ -303,7 +303,7 @@
     dx: 'Post-operative hyponatremia: surgery-driven ADH release plus hypotonic fluid.',
     why: 'Pain, nausea, opioids and surgery all release ADH, so any hypotonic fluid given afterwards is retained as water. This is why maintenance fluids are isotonic now: post-operative hyponatremic encephalopathy killed young, otherwise healthy people for decades.',
     tx: ['stopsaline', 'restrict', 'osmo_urine', 'hypertonic'], bad: ['saline0', 'morefluid'], smear: 'normo',
-    next: [['Now', 'Stop the hypotonic fluid. If she is confused or fitting, 100 mL of 3 per cent saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
+    next: [['Now', 'Stop the hypotonic fluid. If she is confused or fitting, 100 mL of 3% saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
 
   add('Surgery and trauma', {id: 'tourniquet_k', n: 'Potassium 7.1 in a well patient on the ward', sex: 'M', age: 48,
     story: 'A routine sample from a 48-year-old two days after a hernia repair comes back with a potassium of 7.1. He feels fine, the ECG is normal, and the phlebotomist mentions it was a difficult draw.',
@@ -324,7 +324,7 @@
     dx: 'Thyroid storm precipitated by infection.',
     why: 'Storm is a clinical diagnosis: the thyroid function tests look the same as uncomplicated thyrotoxicosis. Treatment is in order: block synthesis, then block release at least an hour later, block the peripheral effects, block conversion, and treat the trigger.',
     tx: ['carbimazole', 'hydrocort2', 'abx', 'kcl_iv', 'organs'], bad: ['waitlab'], smear: 'normo',
-    next: [['Now', 'Beta blockade for the rate, thionamide to block synthesis.'], ['1 h', 'Iodine only after the thionamide, or it fuels the gland. Steroid blocks conversion and covers relative adrenal insufficiency.'], ['6 h', 'Treat the precipitant and cool actively.'], ['Day 3', 'Mortality is still around 10 per cent: this is an intensive care illness.']]});
+    next: [['Now', 'Beta blockade for the rate, thionamide to block synthesis.'], ['1 h', 'Iodine only after the thionamide, or it fuels the gland. Steroid blocks conversion and covers relative adrenal insufficiency.'], ['6 h', 'Treat the precipitant and cool actively.'], ['Day 3', 'Mortality is still around 10%: this is an intensive care illness.']]});
 
   add('Hormones', {id: 'myxoedema', n: 'Cold, slow and hyponatremic', sex: 'F', age: 78,
     story: 'A 78-year-old woman (retired mail carrier) is found at home in winter, drowsy, with a temperature of 34.2 and a heart rate of 44. She stopped her thyroxine months ago.',

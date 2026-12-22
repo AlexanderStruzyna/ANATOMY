@@ -61,7 +61,7 @@
 = Pain to the lateral foot and sole with weak plantar flexion, reduced ankle reflex and an L5-S1 disc on MRI.
 
 ## zoster | Herpes zoster
-@ nervous-system: zoster zostV1 dtrad x4_tdiab
+@ nervous-system: zoster zostV1 x4_tdiab
 - !Cardiac or abdominal pain | Pre-eruptive thoracic zoster mimics MI, cholecystitis or renal colic.
 - Diabetic truncal radiculopathy | Band-like pain with weight loss and diabetes, no rash.
 - Contact dermatitis | Itchy rash in the shape of the contact, not a dermatome, no pain beforehand.
@@ -187,7 +187,7 @@
 = Wrist drop with sensory loss on the back of the hand, triceps spared (spiral groove), with nerve conduction studies.
 
 ## ulnar | Ulnar neuropathy
-@ nervous-system: ulnar guyon guyon2
+@ nervous-system: ulnar guyon
 @ musculoskeletal: cubital-tunnel
 - C8 radiculopathy | Medial forearm numb too, thumb flexor (FPL) weak.
 - Thoracic outlet | Symptoms provoked by raising the arm, cervical rib on X-ray.
@@ -394,7 +394,7 @@
 * Give thiamine before glucose; only 1 in 6 has the full triad.
 
 ## brainstem | Brainstem stroke syndromes
-@ nervous-system: mg_mg dejer weber x4_mgub
+@ nervous-system: mg_mg dejer weber
 - Medial medullary (Dejerine) | Tongue deviates toward the lesion, opposite hemiparesis and loss of vibration and position.
 - Weber (midbrain) | Third nerve palsy with opposite hemiparesis.
 - Millard-Gubler (ventral pons) | Sixth and seventh nerve palsy with opposite hemiparesis.

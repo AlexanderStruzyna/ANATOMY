@@ -94,6 +94,7 @@
     pit: [['Optic nerves and chiasm', 'Pressed: outer fields lost'], ['Pituitary gland', 'Hormones fail'], ['Left abducens nerve', 'Double vision']],
     pf: [['Fourth ventricle', 'Blocked'], ['Vermis', 'Unsteady trunk'], ['Pons', 'Pressed forward'], ['Left cerebellar tonsil', 'Pushed down']],
   };
+  Object.assign(WHERE, window.CASES8 ? window.CASES8.where : {});   // cases8.js
   const typeOf = S => S.type || S.kind;
 
   // the time course worth watching, in the units of the case

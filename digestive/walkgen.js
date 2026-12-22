@@ -572,7 +572,7 @@
     let c; try { c = cfg.norm(raw); } catch (e) { console.warn('walkgen norm', e); return null; }
     if (!c) return null;
     const text = [c.title, c.story, c.mech, (c.find || []).join(' '), (c.signs || []).join(' ')].join(' ');
-    const mt = c.mechKind || mechOf([c.title, c.mech].join(' ')) , v = c.v || {};
+    const mt = c.mechKind || c.sc?.k || mechOf([c.title, c.mech].join(' ')) , v = c.v || {};
     const hasV = v.hr != null || v.sbp != null;
     const mon = {hr: v.hr ?? 82, rr: v.rr ?? 16, spo2: v.spo2 ?? 97, bp: v.sbp ? v.sbp + '/' + (v.dbp ?? Math.round(v.sbp * .6)) : '122/76', temp: v.temp};
     const distress = (v.hr > 110 || v.sbp < 95 || v.rr > 24 || v.spo2 < 92) ? .6 : 0;
@@ -582,8 +582,9 @@
     // 2-3 what goes wrong: the sim's own scenes first
     const ms = sentences(c.mech), sc = c.noScene ? [] : matchScenes(c.title, [c.mech, c.story].join(' '));
     // healing scenes belong after the treatment, not under "what goes wrong"
-    const healS = sc.find(s => /heal|remodel|recover/i.test(s.title)), sc2 = c.mechKind ? [] : sc.filter(s => s !== healS);
-    const cellS = sc2.find(s => s.lv === 'Cell') || sc2[0], orgS = sc2.find(s => s !== cellS && s.lv !== 'Cell') || (sc2[1] !== cellS ? sc2[1] : null);
+    const healS = c.sc ? null : sc.find(s => /heal|remodel|recover/i.test(s.title)), sc2 = c.mechKind ? [] : sc.filter(s => s !== healS);
+    // a case can name its own scenes: sc = {s: [cell scene id or null, organ scene id], k: mechanism kind, tx: 0 = leave out the scene's treatment}
+    const own = c.sc && c.sc.s, cellS = own ? sceneById(own[0]) : sc2.find(s => s.lv === 'Cell') || sc2[0], orgS = own ? sceneById(own[1]) : sc2.find(s => s !== cellS && s.lv !== 'Cell') || (sc2[1] !== cellS ? sc2[1] : null);
     const mp = {m: mt, ion: ionOf(text), dir: /hypo|deficien|insufficien|failure|low |too little|addison|myxedema|destroyed|after (thyroid|adrenal)|removed/i.test(c.title + ' ' + c.mech) ? 'low' : 'high',
       fluid: /urin|ureter|bladder|kidney|renal|prostat/i.test(text) ? 'urine' : /bile|biliar|gallbladder|cholang|jaund/i.test(text) ? 'bile' : null, stone: /stone|calcul/i.test(text)};
     const half = Math.max(1, Math.ceil(ms.length / 2));
@@ -607,7 +608,7 @@
     const ctx = {dx: c.dx, mon};
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
     // the scene's treatment switch, when the cell scene has one: show the treatment working at cell level
-    if (cellS?.tx && (c.tx || []).length) { let at = steps.findIndex(s => s.tx && s.anim !== 'tx_assess'); if (at < 0) at = steps.findIndex(s => s.tx); steps.splice(at + 1, 0, {t: 'Inside the cells: ' + short(cellS.tx.on, 50), lv: 'Cell level', anim: 'scene', p: {id: cellS.id, from: Math.max(0, cellS.tx.at ?? cellS.steps.length - 1), tx: 1}, d: cellS.tx.d, tx: true, sy: {k: 'tx', i: 0, tx: c.tx[0]?.k}}); }
+    if (cellS?.tx && c.sc?.tx !== 0 && (c.tx || []).length) { let at = steps.findIndex(s => s.tx && s.anim !== 'tx_assess'); if (at < 0) at = steps.findIndex(s => s.tx); steps.splice(at + 1, 0, {t: 'Inside the cells: ' + short(cellS.tx.on, 50), lv: 'Cell level', anim: 'scene', p: {id: cellS.id, from: Math.max(0, cellS.tx.at ?? cellS.steps.length - 1), tx: 1}, d: cellS.tx.d, tx: true, sy: {k: 'tx', i: 0, tx: c.tx[0]?.k}}); }
     if (healS) steps.push({t: 'Healing: ' + short(healS.title, 60), lv: healS.lv + ' level', anim: 'scene', p: {id: healS.id, from: 0, per: 3.6}, d: esc(healS.steps.map(x => x.t).join(' → ')), sy: {k: 'after'}});
     // last: afterward
     const after = c.after || {};

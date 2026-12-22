@@ -1,6 +1,7 @@
-import {MORE_DEPTH} from './cases2.js?v=282';
-import {MORE3_DEPTH} from './cases3.js?v=282';
-import {MORE4_DEPTH} from './cases4.js?v=282';
+import {MORE_DEPTH} from './cases2.js?v=360';
+import {MORE3_DEPTH} from './cases3.js?v=360';
+import {MORE4_DEPTH} from './cases4.js?v=360';
+import {MORE5_DEPTH} from './cases5.js?v=360';
 // Mechanism (pathophysiology) and the guideline or trial sources each case was checked against.
 export const DEPTH = {
   pud:{p:'Acid and pepsin digest mucosa where defenses fail. H. pylori (antral gastritis, more gastrin, more acid into the bulb) and NSAIDs (block COX-1, so less prostaglandin, mucus, bicarbonate and blood flow) are the two big causes. A posterior bulb ulcer erodes into the gastroduodenal artery, a large branch of the common hepatic artery, so bleeding can be brisk. Blood in the gut is digested and absorbed as protein, so the BUN rises out of proportion to the creatinine.',
@@ -66,7 +67,7 @@ export const DEPTH = {
   acs:{p:'A rising intra-abdominal pressure (massive resuscitation with bowel and wall edema, ascites, bleeding, ileus, tight closure) compresses the IVC (less preload), the kidneys (renal vein compression and lower perfusion pressure: oliguria first), the gut (ischemia and more edema, a vicious circle) and pushes the diaphragm up (high airway pressures, low compliance). Abdominal perfusion pressure = MAP minus IAP.',
     s:'WSACS (Abdominal Compartment Society) consensus definitions and guidelines (Kirkpatrick 2013).'},
   appy:{p:'Obstruction of the lumen (fecolith, lymphoid hyperplasia in the young, rarely tumor) lets mucus and bacteria build up. Rising pressure distends the appendix (visceral T10 pain around the umbilicus, nausea), blocks lymph and venous flow, and then the end-artery appendicular supply fails. Transmural inflammation reaches the parietal peritoneum, so pain shifts to McBurney point; untreated, gangrene and perforation follow.',
-    s:'WSES Jerusalem guidelines on acute appendicitis (Di Saverio 2020); CODA trial, NEJM 2020 (antibiotics vs appendicectomy); ACR Appropriateness Criteria (2022).'},
+    s:'WSES Jerusalem guidelines on acute appendicitis (Di Saverio 2020); CODA trial, NEJM 2020 (antibiotics vs appendectomy); ACR Appropriateness Criteria (2022).'},
   diverticulitis:{p:'Inspissated stool or raised pressure in a diverticulum causes micro-perforation and inflammation of the surrounding fat; a larger perforation walls off as a pericolic abscess (Hinchey I to II) or becomes purulent (III) or fecal (IV) peritonitis. Most uncomplicated episodes settle; antibiotics have not been shown to speed recovery in immunocompetent, well patients.',
     s:'ASCRS clinical practice guideline: left-sided colonic diverticulitis (Hall 2020); AGA guideline (Peery 2021); DIABOLO trial (Daniels, Br J Surg 2017).'},
   perf:{p:'An ulcer on the anterior duodenal wall has no posterior structures to seal it, so acid, bile and food spill into the peritoneal cavity: an initial chemical peritonitis (sudden severe pain, board-like rigidity), then bacterial peritonitis and sepsis after 6 to 12 h. Air escapes and rises under the diaphragm.',
@@ -93,4 +94,4 @@ export const DEPTH = {
     s:'ASPEN consensus recommendations for refeeding syndrome (da Silva 2020); NICE CG32 nutrition support in adults (updated 2017).'},
 };
 
-Object.assign(DEPTH, MORE_DEPTH, MORE3_DEPTH, MORE4_DEPTH);
+Object.assign(DEPTH, MORE_DEPTH, MORE3_DEPTH, MORE4_DEPTH, MORE5_DEPTH);

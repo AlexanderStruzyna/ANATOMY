@@ -1,8 +1,8 @@
 // More drawn devices, drains and lesions: chest tubes, pericardial drain, epicardial pacing wires, VA-ECMO, LVAD,
 // ICD/CRT leads, defibrillator pads, aortic dissection flap, valve vegetation, VSD after MI.
 // Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
-import {THREE, S, get} from './core.js?v=300';
-import {OV as X} from './extras.js?v=300';
+import {THREE, S, get} from './core.js?v=360';
+import {OV as X} from './extras.js?v=360';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -116,7 +116,7 @@ export function build() {
   const vsd = group('Septal rupture');
   { const sc = L('sc'), sn = L('sn'), p = sc.clone().lerp(L('avc'), 0.25); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.2, 12, 36), mat(0x5a0d0d, {roughness:0.7}));
     ring.position.copy(p); ring.lookAt(p.clone().add(sn)); vsd.add(ring); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.75, 28), mat(0x120202, {side:THREE.DoubleSide})); hole.position.copy(p); hole.lookAt(p.clone().add(sn)); vsd.add(hole); X.vsdPos = p; }
-  tag(vsd, 'Ventricular septal rupture after MI'); X.vsd = vsd;
+  tag(vsd, 'Hole between the ventricles (ventricular septal defect or rupture)'); X.vsd = vsd;
   // secundum atrial septal defect: a hole in the fossa ovalis region of the interatrial septum, and the double-disc occluder that closes it
   const asd = group('Atrial septal defect'), asdo = group('ASD occluder');
   { const ra = L('cRA'), la = L('cLA'), n = la.clone().sub(ra).normalize(), p = ra.clone().lerp(la, 0.5).add(V(0, -0.35, -0.25));

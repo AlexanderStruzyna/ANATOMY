@@ -333,7 +333,7 @@ S.push({id: 'appendicitis', sim: SIM, lv: 'Organ', title: 'Appendicitis: why the
     {t: 'Blocked', d: 'A faecolith or swollen lymphoid tissue blocks the opening. Mucus keeps being made, pressure rises and bacteria multiply. Stretching the wall is felt by <b>visceral</b> nerves (T10) as dull pain around the <b>umbilicus</b>, with nausea and loss of appetite.'},
     {t: 'Inflamed through the wall', d: 'Venous outflow is squeezed, the wall swells and inflammation reaches the serosa, touching the <b>parietal peritoneum</b>. Somatic nerves localise it: sharp pain moves to <b>McBurney\'s point</b> in the right lower quadrant. Guarding, Rovsing\'s, psoas or obturator signs, fever, raised WBC.'},
     {t: 'Gangrene and perforation', d: 'The end artery thromboses, the wall dies and perforates (usually after 36–72 hours): an abscess, or generalised <b>peritonitis</b> with a rigid abdomen and sepsis.'}],
-  tx: {on: 'Antibiotics + appendicectomy', d: 'IV antibiotics and laparoscopic <b>appendicectomy</b>. Selected uncomplicated cases (no appendicolith) can be treated with antibiotics alone, with a recurrence risk of about 30–40%. A walled-off abscess is drained by radiology first and the appendix removed later.', at: 1},
+  tx: {on: 'Antibiotics + appendectomy', d: 'IV antibiotics and laparoscopic <b>appendectomy</b>. Selected uncomplicated cases (no appendicolith) can be treated with antibiotics alone, with a recurrence risk of about 30–40%. A walled-off abscess is drained by radiology first and the appendix removed later.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14100f', '#050404');
     const blk = G.on(1), inf = G.on(2), perf = G.on(3), tx = G.tx;
     // body outline

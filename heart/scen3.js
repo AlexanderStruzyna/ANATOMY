@@ -1,6 +1,6 @@
 // More cardiac scenarios (2026-12-20): common and important conditions that were still missing (stable angina,
 // stent thrombosis, syncope, ectopy, ICD shocks, arrest in pregnancy, hyperkalaemic arrest, penetrating tamponade,
-// Kawasaki disease, Dressler syndrome, prosthetic valve endocarditis, phaeochromocytoma, LV thrombus, hypercalcaemia).
+// Kawasaki disease, Dressler syndrome, prosthetic valve endocarditis, pheochromocytoma, LV thrombus, hypercalcaemia).
 // Same format as scen.js; appended to SCEN there.
 const N = {hr:75, sbp:118, dbp:72, spo2:98, cvp:6, pas:24, pad:10, paop:10, co:5.2, ci:2.9, svr:1100, svo2:72, rr:14};
 const V = o => { const v = Object.assign({}, N, o);
@@ -98,7 +98,7 @@ export const SCEN3 = [
  watch:['Daily ECG: new heart block means abscess', 'Embolic stroke risk is highest in the first 2 weeks of treatment'],
  tx:[{label:'IV antibiotics and redo valve surgery with abscess debridement', set:{hr:88, vit:{hr:88, sbp:118, dbp:68, paop:12, ci:2.8, svo2:66, rr:16}, vis:{vegao:0, areg:0}}, note:'The infected valve and abscess are removed and replaced; 6 weeks of IV antibiotics follow.'}]},
 
-{id:'pheo', g:'Shock and hemodynamics', title:'Headache, sweating and palpitations in spells: phaeochromocytoma crisis', rhythm:'stach', hr:142, lead:'V5', st:'isch',
+{id:'pheo', g:'Shock and hemodynamics', title:'Headache, sweating and palpitations in spells: pheochromocytoma crisis', rhythm:'stach', hr:142, lead:'V5', st:'isch',
  vit:V({hr:142, sbp:236, dbp:132, spo2:93, cvp:8, paop:24, ci:2.0, svr:2900, svo2:52, rr:26}), mods:{lvh:true}, vis:{kin:{lad:0.6, lcx:0.6, rca:0.6}, dil:[0, 0, 0.1, 0.2]}, view:'4ch',
  sum:'A 39-year-old with months of attacks of pounding headache, sweating and palpitations was given metoprolol for "anxiety and high blood pressure". Now extreme hypertension, chest pain and pulmonary edema; echo shows a poorly moving LV.',
  find:['A catecholamine-secreting adrenal tumor; attacks come with pressure on the abdomen, exercise, surgery, contrast or certain drugs', 'Catecholamine cardiomyopathy (often takotsubo-like) with very high SVR', 'Plasma free metanephrines are the screening test'],

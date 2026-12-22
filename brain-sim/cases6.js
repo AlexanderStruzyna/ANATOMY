@@ -245,5 +245,5 @@ function grp(g,label,after){const prev=document.querySelector(`#p-scen details.g
  return ch}
 const ch=grp('icu2','Encephalopathy, toxic and neuromuscular',document.querySelector('#pre-icu')?'icu':'emg');preChips('icu2',ch);
 {const d=ch.closest('details.grp');const n=d&&d.querySelector('summary .n');if(n)n.textContent=ch.children.length}
-window.CASES6={MORE6,X,xState};
+window.CASES6={MORE6,X,xState,grp};
 })();

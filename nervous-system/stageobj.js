@@ -1,9 +1,9 @@
 // Builders for stage3d.js: each one makes one real problem on the body (a slipped disc, pus in the canal, a swollen nerve ...).
 // OB[name](cx, ...args) -> {f focus point, R size of the close-up, labs, up(t, L, T, D, dist), paint(), off()} or a list of these.
-import * as C from './core.js?v=341';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=341';
-import {SITE_U} from './lesion.js?v=341';
-import {NERVES} from './data.js?v=341';
+import * as C from './core.js?v=360';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=360';
+import {SITE_U} from './lesion.js?v=360';
+import {NERVES} from './data.js?v=360';
 const {THREE, S} = C, UP = V(0, 1, 0);
 export const OB = {};
 let VES = {}; export const setVessels = v => { VES = v; };
@@ -273,7 +273,7 @@ OB.auto = (cx, w, how) => { const sym = w === 'sym', ks = S.nerveList.filter(o =
 // ---------------- brain and brainstem ----------------
 const weakSide = cx => cx.c.les.find(l => l.type === 'brain')?.side || cx.c.side;
 OB.tract = (cx, w, both, reg) => {
-  const ws = weakSide(cx), hs = both === 'B' ? [1, -1] : [-sgn(ws)], out = [], ok = reg === 'ok', top = {leg:[.4, 161.8, 7.2], face:[4.6, 158.8, 9.2]}[reg] || [3.4, 161.2, 8.6], stp = {umn7:.07, x4_lac:.13, x4_todd:.012, x4_pseudob:.12, x4_ods:.24, mg_mg:.24, x4_mgub:.24, weber:.19, dejer:.3, uncal:.19, als:.62, pls:.35, x4_hsp:.8, parasag:.012, x4_thal:.12}[cx.c.id] ?? .2;
+  const ws = weakSide(cx), hs = both === 'B' ? [1, -1] : [-sgn(ws)], out = [], ok = reg === 'ok', top = {leg:[.4, 161.8, 7.2], face:[4.6, 158.8, 9.2]}[reg] || [3.4, 161.2, 8.6], stp = {umn7:.07, x4_lac:.13, x4_todd:.012, x4_pseudob:.12, x4_ods:.24, mg_mg:.24, weber:.19, dejer:.3, uncal:.19, als:.62, pls:.35, x4_hsp:.8, parasag:.012, x4_thal:.12}[cx.c.id] ?? .2;
   for (const s of hs) { const legs = reg === 'leg' || cx.c.id === 'x4_fnd', p = [[s * top[0], top[1], top[2]], [s * (reg === 'leg' ? .9 : 2.6), 159, 9.2], [s * 1.95, 156.6, 9.6], [s * 1.3, 154.6, 9.9], [s * .6, 152.6, 9.9], [s * .3, 150, 9], [s * .1, 148.6, 8.2], [-s * .3, 147.6, 7.3]].map(q => V(...q)); if (reg === 'face') p.splice(6); else for (let y = 145.5; y > (legs || w === 'sens' || both === 'B' ? 108 : 136); y -= 2.5) p.push(V(-s * cw(y).w * .5, y, cz(y) - .05)); const l = line(cx, w === 'sens' ? p.map((q, i) => i < 3 ? q.clone().add(V(-s * .25, 0, -1)) : q) : p, .13, w === 'sens' ? 0xffc53a : 0x39d2ff, {block:w === 'sens' ? 1 - stp : stp, rev:w === 'sens', fat:1, seg:260, gap:7}); out.push(l); }
   const s = hs[0]; cx.ST.showBrain = cx.ST.reg === 'brain'; cx.ST.wide = new THREE.Box3(V(-24, 0, 0), V(24, 171, 14)); if (ok) { cx.ST.sig = 1; }
   return {f:cx.ST.reg === 'brain' && !cx.ST.focus ? V(0, 157, 9) : null, R:8.6, labs:[lab(V(s * 2, 156.8, 9.6), w === 'sens' ? 'Sensory pathway' : ok ? 'Motor pathway, intact' : 'Motor pathway from the cortex', {c:w === 'sens' ? 'go' : 'cy'}), ...(ok || reg === 'face' ? [] : [lab(V(-s * .2, 148, 7.8), 'It crosses here', {at:'focus'})])], up:(t, L, T, D, d) => out.forEach(l => l.up(t, ok ? 0 : cl(D * 1.6), d))};

@@ -1,0 +1,502 @@
+# Differentials for the ICU and acute care cases added 2026-12-22. US English, US units.
+
+## airleak | Air leak on the ventilator that will not stop
+@ lungs: air-leak
+- Bronchopleural fistula | Bubbling with every breath, exhaled volume well below the set volume, lung infection, ARDS, or recent lung surgery.
+- !Leak in the circuit or chest drain system | Clamp briefly at the chest wall: if bubbling stops the leak is in the patient, if it goes on the tubing or drainage unit is the source.
+- !Chest tube side hole outside the chest | X-ray shows the last hole beyond the ribs; hiss or air at the skin.
+- !Torn bronchus or trachea | After blunt trauma or a hard intubation; the lung stays down with two good drains.
+- Cuff leak | Gurgling at the mouth and lost volume, but no bubbling in the chest drain.
+= Continuous bubbling for more than 24 hours with a gap between the inspired and exhaled volume, with the circuit, drain and cuff checked.
+* Lower the pressure that feeds the leak: less PEEP, smaller breaths, short inspiration, least suction that keeps the lung up.
+
+## ace-angio | Swollen tongue without hives
+@ lungs: ace-angio
+- ACE inhibitor angioedema | Lips, tongue or face, no itch or hives, any time from the first dose to years later, little response to epinephrine.
+- !Anaphylaxis | Hives, itch, wheeze, low pressure within minutes to 2 hours of a trigger. If in doubt give epinephrine.
+- Hereditary or acquired C1 inhibitor deficiency | Repeated attacks, belly pain, family history, low C4.
+- !Ludwig angina or neck abscess | Fever, bad tooth, hard painful floor of the mouth.
+- !Swelling after a thrombolytic | During or just after alteplase or tenecteplase, more often on an ACE inhibitor.
+- Superior vena cava blockage | Swelling of face, neck and arms over days with big chest veins.
+= Tongue or lip swelling in someone taking an ACE inhibitor, with no hives, no other trigger and a normal C4.
+* It can happen after years on the drug. Stop it for life; the airway is the treatment that matters.
+
+## methb | Blue with a normal PaO2
+@ lungs: methb
+- Methemoglobinemia | Chocolate-brown blood that stays brown in air, pulse oximeter stuck near 85%, normal PaO2, after benzocaine, dapsone, nitrites or rasburicase.
+- !Carbon monoxide poisoning | Pulse oximeter reads falsely normal, headache, fire or heater; co-oximetry separates them.
+- !Pneumonia, embolism or shunt | PaO2 is truly low and rises at least partly with oxygen.
+- Sulfhemoglobinemia | Similar picture after sulfa drugs, greenish blood, no response to methylene blue.
+- Cold or poor circulation | Blue fingers but a pink tongue.
+= Co-oximetry shows the methemoglobin level; the clue is a gap between the pulse oximeter and a normal PaO2.
+* Check for G6PD deficiency and serotonin drugs before methylene blue.
+
+## ipa | Fever and lung nodules with very low neutrophils
+@ lungs: ipa
+- Invasive aspergillosis | Fever despite broad antibiotics after a week or more without neutrophils, nodules with a halo on CT, positive galactomannan.
+- Mucormycosis | Sinus or palate involvement, reversed halo, negative galactomannan, breakthrough on voriconazole.
+- !Bacterial pneumonia, including Pseudomonas | Faster onset, dense consolidation, positive cultures.
+- !Pulmonary embolism with infarct | Wedge at the pleura, sudden pain, clot on CT angiography.
+- Pneumocystis pneumonia | Diffuse ground glass, high LDH, no prophylaxis, slower course.
+- Leukemia in the lung or bleeding | Falling hemoglobin, blood in the lavage, no organism.
+= A person at risk, a typical CT and galactomannan or culture from blood or lavage; tissue proves it.
+* Coughing blood as the neutrophils return is a danger sign: the nodule can erode into a vessel.
+
+## bronch-rupture | Lung stays down after a chest tube in trauma
+@ lungs: bronch-rupture
+- Torn main bronchus | Big continuous leak, lung drops away from the hilum, air in the mediastinum and neck, high-energy crash.
+- !Tension pneumothorax | Low pressure with a shifted trachea; decompress first, look for the cause next.
+- !Chest tube kinked, blocked or outside the pleura | No bubbling or swing; check the X-ray and the tube.
+- !Torn esophagus | Pain on swallowing, food or saliva in the drain, air in the mediastinum.
+- Mucus plug or collapsed lung | Mediastinum pulled TOWARD the white side, no air leak.
+- Torn lung surface | Leak is smaller and the lung comes up with one drain.
+= Bronchoscopy sees the tear, usually within 2.5 cm of the carina.
+* Pass the breathing tube beyond the tear, or into the good side, over a bronchoscope.
+
+## diaph-rupture | Bowel or stomach in the chest after trauma
+@ lungs: diaph-rupture
+- Ruptured diaphragm | Raised or blurred left diaphragm, gastric tube curling up in the chest, bowel sounds over the chest.
+- !Hemothorax or pneumothorax | No bowel gas pattern; CT decides. Do not push a trocar into the stomach.
+- Collapsed left lower lobe | Diaphragm pulled up but whole, no loops above it.
+- Paralyzed diaphragm (phrenic nerve) | High, smooth diaphragm that does not move on ultrasound.
+- Hiatal hernia | Behind the heart, present before the injury.
+= CT with sagittal and coronal views, or a gastric tube seen above the diaphragm. Small tears may need laparoscopy.
+* Positive pressure can hide it: the hernia may appear only after extubation.
+
+## ludwig | Swollen floor of the mouth with fever
+@ lungs: ludwig
+- Ludwig angina | Both sides, hard and tender under the jaw, tongue pushed up, drooling, recent bad lower molar.
+- !Angioedema | Soft, painless, no fever, starts in minutes to hours.
+- !Epiglottitis | Severe sore throat with a normal-looking mouth, muffled voice, stridor, sits forward.
+- Peritonsillar abscess | One side, uvula pushed over, hard to open the mouth.
+- !Retropharyngeal or parapharyngeal abscess | Neck stiffness, bulge behind the throat, may track into the chest.
+- Blocked salivary gland | One gland, swells with meals, not toxic.
+= A clinical diagnosis: rapidly spreading infection of the floor of the mouth on both sides. CT only when the airway is safe.
+* Secure the airway early, awake and sitting, with a surgeon ready. Lying flat can close it.
+
+## comfort-wd | Distress after the ventilator is withdrawn for comfort
+@ lungs: comfort-wd
+- Breathlessness from the illness | Fast breathing, grimace, use of neck muscles: treat with an opioid, dose by signs.
+- Anxiety or fear | Restless but not short of breath: calm presence, then a benzodiazepine.
+- Upper airway swelling (stridor) | High-pitched noise after the tube comes out; steroid before, racemic epinephrine after.
+- Secretions | Rattle with a peaceful face: reposition, glycopyrrolate; it troubles the family more than the patient.
+- Pain | Grimace with touch or movement.
+- !Leftover paralysis | A paralyzed patient cannot show distress: always confirm that the blocker has worn off first.
+= Signs of distress read with a scale (for example RDOS), treated before and after the tube comes out.
+* Doses are raised for distress and written down with the reason. The goal is comfort, not a faster death.
+
+## last | Seizure and wide QRS after a nerve block
+@ heart: last
+- Local anesthetic toxicity | Metallic taste, tingling lips, agitation, seizure, then a wide QRS and slow heart within minutes of the injection.
+- !Tricyclic or other sodium channel blocker | Overdose history, tall R wave in aVR; bicarbonate narrows it.
+- !High spinal or total spinal block | Weakness climbs to the arms and breathing, slow heart, QRS narrow.
+- !Anaphylaxis | Hives, wheeze, fast heart.
+- !Hyperkalemia | Peaked T waves, kidney failure; check a gas.
+- Fainting from the needle | Pale and slow for seconds, recovers lying flat.
+= Timing after the injection plus nerve signs then heart signs; response to lipid emulsion supports it.
+* Lipid 20%: 1.5 mL/kg over 2 to 3 minutes. Use small epinephrine doses (1 mcg/kg or less) and avoid lidocaine.
+
+## vasoplegia | Warm and low pressure after bypass
+@ heart: vasoplegia
+- Vasoplegia | Cardiac output normal or high, low resistance, warm hands, within a day of bypass.
+- !Bleeding | Falling hemoglobin and filling pressures, drain output climbing.
+- !Tamponade | High filling pressures that match each other, drains suddenly dry, low output.
+- !Low output from a weak heart | Cold, cardiac index under 2.2, high wedge; echo.
+- !Sepsis or anaphylaxis | Later fever and source, or a rash and wheeze after a drug or protamine.
+- Adrenal insufficiency | Recent steroid use or etomidate, does not respond to vasopressors.
+= Low systemic vascular resistance with a normal or high cardiac index and enough volume, after bleeding, tamponade and pump failure are excluded.
+* Methylene blue is an option when vasopressors fail, but not with serotonin drugs or G6PD deficiency.
+
+## mediastinitis | Sternal wound trouble after heart surgery
+@ heart: mediastinitis
+- Deep sternal infection (mediastinitis) | Fever, pus, a clicking or moving sternum, usually within a month.
+- Superficial wound infection | Red skin and discharge, sternum firm, patient well.
+- Sternum comes apart without infection | Clicking after a cough, clean wound, normal markers.
+- Post-pericardiotomy syndrome | Fever and pleuritic pain at 1 to 6 weeks, rub, effusions, wound clean.
+- !Endocarditis or infected graft | Positive cultures with a new murmur or emboli.
+- Pneumonia | Cough, infiltrate, sound wound.
+= An unstable sternum, pus, or organisms from behind the bone; CT shows gas and fluid after the second week.
+* Staphylococcus aureus in the blood after sternotomy is mediastinitis until proven otherwise.
+
+## devinfect | Swollen or open pacemaker pocket
+@ heart: devinfect
+- Device infection | Red, warm, stuck down or eroded pocket, any time after implant; cultures or echo may be positive.
+- Pocket hematoma | First days, on an anticoagulant, bruised and tense, no fever. Do not put a needle in it.
+- Early skin reaction to the dressing or glue | Itchy, limited to the contact area, settles.
+- !Endocarditis on the lead or valve | Fever, positive cultures, septic lung emboli; transesophageal echo.
+- Subclavian vein clot | Swollen arm, pocket normal.
+= Pocket signs or positive blood cultures without another source; remove the whole system, not just the skin problem.
+* Any exposed or eroded device is infected, even when the patient looks well.
+
+## vsd-adult | Harsh murmur at the left lower sternal border
+@ heart: vsd
+- Ventricular septal defect | Harsh murmur through systole with a thrill since childhood; smaller holes are louder.
+- Tricuspid regurgitation | Same place, louder on breathing in, big neck vein waves.
+- Mitral regurgitation | Loudest at the apex, spreads to the armpit.
+- Hypertrophic cardiomyopathy | Louder on standing or straining.
+- !Septal rupture after a heart attack | New murmur and shock 3 to 5 days after a heart attack.
+- Aortic stenosis | Upper right edge, spreads to the neck, slow pulse.
+= Echo with color shows the jet and the shunt; a step up in oxygen from right atrium to right ventricle confirms it.
+* When the murmur fades and the patient turns blue, the flow has reversed (Eisenmenger): do not close the hole.
+
+## tr-severe | Big neck veins, pulsing liver and leg swelling
+@ heart: tr
+- Severe tricuspid regurgitation | Large c-v waves in the neck, pulsing liver, murmur louder on breathing in; atrial fibrillation, lead or lung pressure as the cause.
+- !Constrictive pericarditis | Neck veins rise on breathing in, a knock, thick or calcified pericardium.
+- !Tamponade | Fluid on echo, falling pressure on breathing in.
+- Right heart failure from lung disease or embolism | Raised lung artery pressure, right ventricle strain.
+- Cirrhosis | Ascites with FLAT neck veins.
+- Superior vena cava blockage | Swollen face and arms, neck veins full but not pulsing.
+= Echo with a wide jet, a valve gap, and flow reversal in the liver veins.
+* Look for a pacemaker lead crossing the valve: it is a cause that can be fixed.
+
+## crs | Fever and low pressure after CAR-T cells
+@ blood: crs
+- Cytokine release syndrome | Fever 1 to 14 days after the infusion, then low pressure and low oxygen, very high ferritin and CRP.
+- !Neutropenic sepsis | Looks the same and may coexist: culture and give antibiotics in every case.
+- !Brain toxicity from the same cells (ICANS) | Trouble finding words, poor handwriting, tremor, confusion; steroids, not tocilizumab alone.
+- Tumor lysis syndrome | High uric acid, potassium and phosphate.
+- Macrophage activation (HLH-like) | Ferritin climbs again as the fever settles, low fibrinogen, low counts.
+- Transfusion or drug reaction | Timed to that infusion.
+= Fever starting within two weeks of an immune cell or bispecific antibody treatment, graded by blood pressure and oxygen need.
+* Tocilizumab for low pressure or low oxygen; add dexamethasone if it does not turn.
+
+## dlbcl | Neck mass, sweats and a swollen face
+@ blood: dlbcl
+- Large B-cell lymphoma | Fast-growing firm nodes over weeks, drenching sweats, weight loss, high LDH.
+- Hodgkin lymphoma | Younger adults, itching, pain with alcohol, Reed-Sternberg cells.
+- !Lung cancer with vena cava blockage | Smoker, lung mass on CT.
+- Tuberculosis or other infection | Slow, tender or draining nodes, exposure, positive test.
+- Mononucleosis | Sore throat, fatigue, atypical lymphocytes, settles in weeks.
+- Germ cell tumor or thymoma | Front of the chest, raised AFP or hCG, or myasthenia.
+= A whole node or a core biopsy. A fine needle sample is not enough.
+* Do the biopsy before steroids if the airway allows: steroids can melt the diagnosis away.
+
+## septic-plt | Fever and shock during a platelet transfusion
+@ blood: septic_plt
+- Contaminated platelets | Rigors, a rise of 2 °C or more, and shock during or within hours; platelets are stored warm.
+- !Acute hemolytic reaction | Red cells, wrong patient or type, flank pain, dark urine, positive Coombs test.
+- Febrile non-hemolytic reaction | Fever and chills, blood pressure steady, a diagnosis made after ruling out the others.
+- !Anaphylaxis | Hives, wheeze, no fever, within minutes.
+- !TRALI | Low oxygen and white lungs within 6 hours, with or without fever.
+- Sepsis from the patient's own source | Already febrile, line or neutropenia.
+= The same organism from the bag and from the patient's blood.
+* Stop, keep the line open with new tubing, culture patient and bag, start antibiotics, and call the blood bank to pull its sister units.
+
+## dhtr | Yellow and anemic a week after a transfusion
+@ blood: dhtr
+- Delayed hemolytic transfusion reaction | 3 to 14 days after red cells, falling hemoglobin, high bilirubin, new antibody, positive Coombs test.
+- !Bleeding after surgery | Bilirubin and LDH normal, drains or belly tell the story.
+- Reabsorbed hematoma | Bilirubin up, but hemoglobin steady and Coombs test negative.
+- Autoimmune or drug-caused hemolysis | Ceftriaxone, piperacillin and others; no transfusion link.
+- !Hyperhemolysis in sickle cell disease | Hemoglobin falls BELOW the level before transfusion: more blood makes it worse.
+- Liver or bile duct problem | Direct bilirubin and liver enzymes lead.
+= A new red cell antibody (often Kidd) with hemolysis 3 to 14 days after transfusion.
+* The first antibody screen can be negative because the old antibody had faded: tell the patient to carry a card.
+
+## agvhd | Rash, diarrhea and jaundice after a stem cell transplant
+@ blood: agvhd
+- Acute graft-versus-host disease | Usually within 100 days: rash on palms, soles and trunk, watery green diarrhea, rising bilirubin.
+- !Infection (CMV, C. difficile, adenovirus) | Stool tests and CMV PCR; may exist together.
+- Liver vein blockage (VOD/SOS) | First 3 weeks, tender big liver, weight gain, ascites, platelets that do not rise.
+- Drug rash or drug-caused liver injury | Starts with a new drug, no gut involvement.
+- Effects of the chemotherapy itself | First 2 to 3 weeks, mouth sores, settles.
+- Engraftment syndrome | Fever, rash and lung water as the neutrophils return.
+= Biopsy of skin or gut shows dying cells at the crypts, with infection excluded.
+* Skin, gut, liver: stage each one. Steroids are first, ruxolitinib if they fail.
+
+## fvl | Leg clot in a young person
+@ blood: fvl
+- Factor V Leiden | Clot with a small trigger (estrogen, flight, surgery), family history, activated protein C resistance.
+- Antiphospholipid syndrome | Miscarriage or artery clots, long aPTT; this one changes the drug (warfarin, not a DOAC).
+- Prothrombin gene mutation, or low protein C, S or antithrombin | Family pattern; do not test the proteins during the clot or on treatment.
+- !Cancer | Weight loss, clots without a trigger, unusual veins.
+- Compressed left iliac vein (May-Thurner) | Left leg, young woman.
+- Cellulitis or torn calf muscle | Red hot skin, or sudden pain in exercise; normal ultrasound.
+= Ultrasound proves the clot, the gene test names the tendency; the test rarely changes the first 3 months of treatment.
+* Two copies of the gene carry far more risk than one. Estrogen pills are stopped for good.
+
+## mds | Older adult with large red cells and low counts
+@ blood: mds
+- Myelodysplastic syndrome | More than one count is low, large red cells, odd-looking neutrophils with two lobes, normal B12 and folate.
+- B12 or folate deficiency | Same large cells, fixed by a vitamin: always check first, with copper if there was gut surgery.
+- Alcohol or liver disease | Large round cells, counts recover without alcohol.
+- Drugs (methotrexate, hydroxyurea, valproate) | On the medication list.
+- !Acute leukemia | 20% or more blasts.
+- Aplastic anemia | Low counts with an EMPTY marrow.
+- Hypothyroidism | Raised TSH.
+= Marrow with abnormal-looking cells and a chromosome or gene change, after the reversible causes are excluded.
+* Blast count and genetics set the risk: from erythropoietin or luspatercept to azacitidine and transplant.
+
+## aplcrisis | Sudden deep anemia in sickle cell disease
+@ blood: aplcrisis
+- Aplastic crisis (parvovirus B19) | Reticulocytes near zero, white cells and platelets mostly spared, recent fever or a sick child.
+- !Spleen trapping blood (sequestration) | Fast-growing spleen, low platelets, HIGH reticulocytes, shock.
+- !Delayed hemolytic transfusion reaction | Transfused in the last 2 weeks, dark urine.
+- Bigger than usual hemolysis or a pain crisis | Reticulocytes high, bilirubin up.
+- Folate deficiency | Slow, large cells.
+- !Bleeding | Black stool or an injury.
+= A reticulocyte count under 1% with a falling hemoglobin, and parvovirus IgM or PCR.
+* The reticulocyte count splits the list: low is aplastic, high is sequestration or hemolysis.
+
+## mtxtox | Mouth sores and low counts on methotrexate
+@ blood: mtxtox
+- Methotrexate toxicity | Daily instead of weekly dosing, kidney injury, or a sulfa antibiotic added; sores, low counts, liver injury.
+- !Neutropenic sepsis | Fever with neutrophils under 500: treat at once whatever the cause.
+- Other drug-caused low counts | Clozapine, methimazole, azathioprine, linezolid.
+- Severe B12 or folate deficiency | Slower, large cells, no sores.
+- Stevens-Johnson syndrome | Skin peels, eyes and genitals involved.
+- Viral infection or acute leukemia | Blasts on the film, or a self-limited illness.
+= The dose history plus kidney function; the blood level may be low even in severe poisoning from weekly tablets.
+* Give leucovorin at once. Folic acid does not bypass the block.
+
+## cellulitis | Hot red leg
+@ blood: cellulitis
+- Cellulitis | ONE leg, warm, tender, spreading over days, a break in the skin.
+- !Necrotizing soft tissue infection | Pain beyond the look of the skin, blisters, numb or dusky skin, gas, toxic patient: surgeon now.
+- Stasis dermatitis | BOTH legs, itchy, brown, scaly, no fever.
+- !Deep vein clot | Swelling more than redness, risk factors; ultrasound.
+- Gout or septic joint | Centered on a joint that hurts to move.
+- Abscess | A soft or fluid-filled center on ultrasound: needs drainage, not just pills.
+= A clinical diagnosis: one leg, warm, tender and spreading. Mark the edge and look again in 24 to 48 hours.
+* Red in both legs is almost never cellulitis.
+
+## sjsten | Skin peeling after a new drug
+@ blood: sjsten
+- Stevens-Johnson syndrome and TEN | 4 to 28 days after a drug (allopurinol, lamotrigine, carbamazepine, sulfa), painful dusky spots, sores in mouth, eyes and genitals, skin slides off with rubbing.
+- Staphylococcal scalded skin syndrome | Young children or kidney failure, mouth spared, split is shallow.
+- DRESS | 2 to 8 weeks, swollen face, eosinophils, liver injury, little peeling.
+- !Toxic shock syndrome | Sunburn-like rash, low pressure, peeling comes 1 to 2 weeks later.
+- Pemphigus | Slow, floppy blisters and mouth sores over weeks, antibodies on biopsy.
+- Graft-versus-host disease | After a transplant.
+- Erythema multiforme | Target spots on the hands and feet, often after herpes, little skin loss.
+= Biopsy shows death of the whole epidermis; SCORTEN on day 1 and 3 gives the outlook.
+* Under 10% of skin lost is SJS, over 30% is TEN. Stopping the drug early saves lives.
+
+## skinfail | Purple sacrum in a patient in shock
+@ blood: skinfail
+- Acute skin failure | Sudden, during shock and vasopressors, irregular or butterfly shape, spreads within hours to days in spite of turning.
+- Pressure injury from missed turning | Over a bony point, round, matches the surface that pressed.
+- Moisture damage | Shallow, pink, in the skin folds, wet from stool or urine.
+- !Necrotizing infection (Fournier) | Pain, gas, foul smell, rapid spread and rising sepsis.
+- !Purpura fulminans or DIC | Purple patches in many places, low platelets and fibrinogen.
+- Warfarin or heparin skin necrosis | Days 3 to 10 of the drug, breasts or thighs.
+- Calciphylaxis | Dialysis, very painful, hard purple net pattern.
+= Skin death that appears with failure of other organs, after infection and clotting disorders are excluded.
+* Write down when it was first seen and how sick the patient was: it helps the wound team and the family understand.
+
+## xvent | Fever and confusion with a ventricular drain
+@ brain-sim: xvent
+- Ventriculitis | Drain in place 5 days or more, fever, new confusion, cloudy CSF, falling CSF glucose, rising cell count.
+- Blood in the CSF after a bleed | Also raises cells and protein: watch the trend and the ratio of white to red cells.
+- !Drain blocked with rising pressure | Poor wave and no flow; settle this first.
+- Infection elsewhere | Lungs, line, urine: culture all.
+- Central fever | High steady fever, dry skin, negative cultures.
+- Drug fever | New drug, looks well, may have a rash.
+= A positive CSF culture, or a clear trend in cells, glucose and lactate with symptoms.
+* Vancomycin plus cefepime or meropenem; change or remove the drain. Fewer samples mean fewer infections.
+
+## xtbm | Weeks of headache and fever, then eye palsies
+@ brain-sim: xtbm
+- Tuberculous meningitis | Over 1 to 3 weeks, base of the brain, cranial nerves, hydrocephalus; lymphocytes, very low glucose, very high protein.
+- !Bacterial meningitis | Hours to days, neutrophils; treat both if unsure.
+- Cryptococcal meningitis | HIV or other immune loss, very high opening pressure, antigen positive.
+- Cancer in the meninges | Known cancer, cells on cytology.
+- Neurosarcoid | Facial palsy, big chest nodes, noncaseating granuloma.
+- !Viral encephalitis | Fast, seizures, temporal lobes, normal glucose.
+= CSF PCR or culture from a LARGE volume (10 mL or more); a negative first test does not rule it out.
+* Start treatment on suspicion, with dexamethasone.
+
+## xcrypt | Headache and very high CSF pressure in HIV
+@ brain-sim: xcrypt
+- Cryptococcal meningitis | CD4 under 100, slow headache, few CSF cells, opening pressure often over 25 cm H2O, antigen positive.
+- !Tuberculous meningitis | More cells, higher protein, chest signs.
+- Toxoplasmosis | Focal signs and ring lesions rather than raised pressure alone.
+- !Bacterial meningitis | Fast, neutrophils.
+- Primary brain lymphoma | One or few enhancing lesions, EBV in the CSF.
+- Idiopathic intracranial hypertension | Normal CSF contents, normal immune system.
+= Cryptococcal antigen in blood or CSF.
+* Take the pressure down with repeated lumbar punctures. Wait 4 to 6 weeks before HIV treatment. Steroids harm.
+
+## xtoxo | Ring lesions in the brain with HIV
+@ brain-sim: xtoxo
+- Toxoplasmosis | Several ring lesions in the deep gray matter, CD4 under 100, IgG positive, better in 1 to 2 weeks of treatment.
+- !Primary brain lymphoma | Usually one lesion crossing the corpus callosum or along the ventricles, EBV in the CSF, bright on SPECT or PET.
+- !Bacterial brain abscess | Bright center on diffusion MRI, fever, sinus or heart source.
+- Tuberculoma | TB elsewhere.
+- PML | White matter patches with no ring and no swelling.
+- Metastases | Older, known cancer.
+= A clear response to pyrimethamine and sulfadiazine within two weeks; biopsy if there is none.
+* Toxoplasma IgG negative makes it unlikely: think lymphoma early.
+
+## xsde | Fever, headache and a thin collection over the brain
+@ brain-sim: xsde
+- Subdural empyema | Fever, headache, sinusitis or ear infection or recent surgery, seizures, thin crescent bright on diffusion MRI.
+- Chronic subdural hematoma | No fever, older adult, dark crescent with no diffusion change.
+- !Brain abscess | Round, inside the brain.
+- !Bacterial meningitis | No collection; do not do a lumbar puncture with a mass effect.
+- !Cerebral vein clot | May come with it: look at the veins on the same scan.
+- Epidural abscess | Lens shape, slower.
+= MRI with contrast and diffusion: a thin rim that enhances around a bright crescent.
+* It is a surgical emergency: drain, find the sinus source, antibiotics for weeks.
+
+## xcavm | Popcorn lesion with a small bleed
+@ brain-sim: xcavm
+- Cavernous malformation | Popcorn center and dark rim on MRI, invisible on angiography, seizure or small bleed.
+- !Arteriovenous malformation | Flow voids, early filling vein on angiography.
+- !Bleeding metastasis or tumor | Swelling out of proportion, enhances, more than one.
+- Small vessel bleeds from hypertension or amyloid | Many tiny dots without the popcorn center.
+- Developmental vein anomaly | Harmless vein fan; often sits next to a cavernoma, leave it alone.
+= Susceptibility MRI with the dark rim and mixed center.
+* Several of them, or a family history, means a gene test.
+
+## xdavf | Whooshing in the ear, then a bleed or confusion
+@ brain-sim: xdavf
+- Dural arteriovenous fistula | Pulse-timed whoosh, older adult, past sinus clot or surgery; danger is backflow into brain veins.
+- !Cerebral vein clot | Headache and seizures, clot in a sinus; it can cause the fistula later.
+- Carotid-cavernous fistula | Red bulging eye with a bruit.
+- Arteriovenous malformation | Nidus inside the brain, younger.
+- Carotid stenosis or dissection | Neck bruit, clear on CT angiography.
+- Rapid dementia from other causes | No whoosh, no swollen veins.
+= Catheter angiography; the vein pattern (Borden, Cognard) sets the risk.
+* A new pulsing noise in the ear deserves vessel imaging.
+
+## xpcnsl | Bright, evenly enhancing mass beside the ventricles
+@ brain-sim: xpcnsl
+- Primary brain lymphoma | Even enhancement, dark on ADC, next to the ventricles, older adult or low immunity.
+- !Glioblastoma | Dead center with a ragged ring.
+- Metastases | Gray-white junction, several.
+- Large demyelinating lesion | Open ring, younger.
+- Toxoplasmosis | HIV, ring lesions, IgG positive.
+- Neurosarcoid | Meninges and base of the brain.
+= Biopsy, or lymphoma cells in the CSF or the eye.
+* Hold steroids until the biopsy if the patient can wait. Look in the eyes with a slit lamp.
+
+## xadem | Confusion and many white matter spots after an infection
+@ brain-sim: xadem
+- ADEM | Days to weeks after an infection, confusion plus many large fuzzy lesions, one episode, MOG antibody in many children.
+- !Viral encephalitis, above all herpes | Fever, temporal lobes: give acyclovir until the PCR is back.
+- Multiple sclerosis | No confusion, small sharp lesions of different ages, returns.
+- Neuromyelitis optica | Long cord lesions, optic nerves, aquaporin-4 antibody.
+- !Bacterial meningitis or abscess | Neutrophils, ring lesions.
+- !Vasculitis or CNS lymphoma | Slow, strokes, biopsy.
+= Encephalopathy with several lesions of the same age on MRI after an infection or vaccine, with infection excluded.
+* High-dose steroids, then immune globulin or plasma exchange. Bleeding in the lesions marks the severe form.
+
+## benzo-od | Deeply asleep after an overdose
+@ nervous-system: x7_benzo
+- Benzodiazepine overdose | Deep sleep, floppy, slurred, normal pupils, breathing slow but going.
+- !Opioid overdose | Pinpoint pupils, very slow breathing, wakes with naloxone.
+- !Hypoglycemia | A fingerstick answers it.
+- !Head injury, stroke or brain bleed | Unequal pupils, one-sided weakness, a fall; CT.
+- Alcohol, GHB, gabapentin, baclofen or zolpidem | History and the smell; many are taken together.
+- !Tricyclic overdose | Wide QRS, fast heart, dry skin, big pupils.
+- Carbon dioxide retention or liver failure | Gas, asterixis, history.
+= History and sleep-like coma with near-normal vital signs, and everything reversible checked.
+* Do not use flumazenil as a test in an unknown overdose.
+
+## baclofen-wd | Rigid, hot and confused with a spinal pump
+@ nervous-system: x7_baclofen
+- Baclofen withdrawal | Itching and spasms first, then fever, rigidity and seizures 1 to 3 days after the pump stops or tablets are missed.
+- !Sepsis or meningitis | Pump pocket red, positive cultures; treat both until sure.
+- !Autonomic dysreflexia | Injury at T6 or above, very high pressure with a SLOW heart, blocked catheter or bowel.
+- Neuroleptic malignant syndrome | New antipsychotic, days, lead-pipe rigidity.
+- Serotonin syndrome | New drug, hours, clonus, loose stools.
+- Malignant hyperthermia | During anesthesia, rising carbon dioxide.
+- Alcohol or benzodiazepine withdrawal | Drinking or tablet history.
+= A device or dosing failure plus the picture, and improvement when baclofen goes back into the spine.
+* The pump alarm and the refill date are part of the vital signs.
+
+## opioid-wd | Sweating, wide pupils and cramps but a clear mind
+@ nervous-system: x7_opioidwd
+- Opioid withdrawal | Yawning, gooseflesh, runny nose, wide pupils, cramps, diarrhea, alert, little fever.
+- !Alcohol or benzodiazepine withdrawal | Tremor, confusion, hallucinations, seizures, fever: can kill.
+- !Sepsis | Fever, low pressure, rising lactate, a source such as the injection site or a heart valve.
+- Stimulant use | Fast heart, wide pupils, no runny nose or diarrhea.
+- Serotonin syndrome | Clonus and brisk leg reflexes.
+- Thyroid storm | Goiter, fever, suppressed TSH.
+- Gastroenteritis | No wide pupils or gooseflesh.
+= The timing after the last dose and a COWS score, relieved by an opioid agonist.
+* Confusion does not belong to opioid withdrawal: look for something else.
+
+## iron-od | Vomiting blood, a calm spell, then shock
+@ nervous-system: x7_iron
+- Iron overdose | Gut symptoms within 6 hours, tablets on X-ray, acid building during the calm.
+- !Bleeding ulcer or varices | No acid until late, known liver disease or NSAIDs.
+- !Salicylate poisoning | Ringing ears, fast deep breathing, mixed gas.
+- !Methanol or ethylene glycol | Osmolal gap, blurred vision or crystals.
+- !Bowel ischemia or sepsis | Older, atrial fibrillation, pain out of proportion.
+- Acetaminophen poisoning | Calm at first too: send the level in every overdose.
+- Diabetic ketoacidosis | High glucose AND ketones.
+= Iron level at 4 to 6 hours with a widened anion gap; a sick patient is treated before the number returns.
+* No vomiting by 6 hours makes serious iron poisoning unlikely.
+
+## liver-trauma | Blunt trauma with right upper belly pain
+@ digestive: liverlac
+- Liver laceration | Right lower ribs broken, fluid beside the liver on FAST, high ALT.
+- !Spleen injury | Left ribs, left shoulder pain.
+- !Hemothorax or tension pneumothorax | Dull or absent breath sounds, low oxygen.
+- !Kidney or renal vessel injury | Flank bruise, blood in the urine.
+- !Bowel or mesentery injury | Free fluid with solid organs intact, later peritonitis.
+- !Pelvic fracture bleeding | Unstable pelvis, blood behind the peritoneum that FAST misses.
+= CT with contrast shows the depth and any blush.
+* In an unstable patient FAST and the operating room come before CT.
+
+## pancduo | Worse belly pain a day after a blow
+@ digestive: pancduo
+- Pancreas or duodenum injury | Handlebar, hoof or steering wheel; pain and lipase climb over a day, bilious vomiting.
+- !Torn small bowel | Peritonitis and free gas.
+- Liver or spleen laceration | Falls in hemoglobin, seen on the first CT.
+- !Burst fracture of the spine | Midline back tenderness, leg weakness.
+- Bruised abdominal wall | Sore with sitting up, normal labs, better each day.
+- Pancreatitis from stones or alcohol | No blow.
+= Repeat CT and MRCP to show the main duct.
+* A normal first lipase does not clear the pancreas.
+
+## bowel-trauma | Belt bruise with free fluid
+@ digestive: seatbelt
+- Bowel or mesentery tear | Free fluid without a liver or spleen injury, pain spreading over 6 to 24 hours, lactate rising.
+- !Missed liver or spleen bleeding | Hemoglobin falls, blush on CT.
+- !Bladder rupture | Cannot pass urine, blood at the opening, urine in the belly; CT cystogram.
+- !Lumbar Chance fracture | Midline tenderness; often comes with the bowel tear.
+- Bruised wall | Soft belly, normal labs, settles.
+- Normal fluid in a young woman | A trace in the pelvis, no belt mark, well.
+= Peritonitis, free gas or worsening signs lead to the operating room; repeat exams find what CT misses.
+* One normal CT does not end the watch.
+
+## rygb-ih | Severe belly pain after a gastric bypass
+@ digestive: rygbih
+- Internal hernia | Cramps after meals for weeks, then constant severe pain, swirl on CT, soft belly.
+- Marginal ulcer | Burning right after eating, bleeding, smoking or NSAIDs; endoscopy.
+- Gallstones | Common after fast weight loss; right upper pain, ultrasound.
+- Obstruction from adhesions | Transition point without a swirl.
+- !Leak | First 2 weeks after surgery, fast heart, fever.
+- Dumping syndrome | Sweating, cramps, diarrhea 15 to 30 minutes after sugar; no lasting pain.
+- !Bowel ischemia or pancreatitis | Lactate, lipase, CT.
+= Laparoscopy is both the test and the treatment when suspicion stays high.
+* Normal labs and a soft belly do not exclude it.
+
+## paraeso | Chest pressure and breathlessness after meals
+@ digestive: paraeso
+- Paraesophageal hernia | Air-fluid level behind the heart, relief with belching, iron deficiency.
+- !Coronary disease | With exertion, risk factors: ECG and troponin first.
+- !Gastric volvulus | Sudden pain, retching with nothing up, tube will not pass.
+- Reflux from a sliding hernia | Heartburn leads, worse lying down.
+- Heart failure | Orthopnea, swelling, raised BNP.
+- Esophageal cancer or achalasia | Steady trouble swallowing, weight loss.
+- Lung mass or abscess | Air-fluid level inside the lung on CT.
+= A contrast swallow or CT that shows the stomach beside the esophagus.
+* Look at the shadow behind the heart on every chest X-ray of an older adult with unexplained iron deficiency.
+
+## ahus | Broken red cells, low platelets and kidney failure without diarrhea
+@ renal: ahus
+- Atypical HUS (complement-mediated) | Kidney hit hardest, ADAMTS13 above 10%, no Shiga toxin, trigger such as pregnancy or infection.
+- !TTP | ADAMTS13 under 10%, platelets often under 30,000, brain signs, creatinine only mildly raised.
+- !HELLP syndrome | Near delivery, high liver enzymes, better within 72 hours of birth.
+- !DIC | INR and aPTT long, fibrinogen low, sepsis or bleeding.
+- Shiga toxin HUS | Bloody diarrhea a week before, stool PCR.
+- Malignant hypertension | Very high pressure first, retinal bleeds, improves when it is controlled.
+- Antiphospholipid syndrome or lupus kidney | Antibodies, low C3 and C4, past clots.
+- Drug-caused microangiopathy | Calcineurin inhibitor, gemcitabine, quinine.
+= ADAMTS13 above 10%, a negative Shiga test and no other cause; genetics confirm later.
+* Draw ADAMTS13 before plasma. Give meningococcal cover with every C5 blocker.

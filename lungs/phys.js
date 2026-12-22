@@ -386,7 +386,7 @@ export function gasStep(dtPhys, settle) {
   Sx.SaO2 = sat(Sx.PaO2) * (1 - p.COHb - p.metHb);
   Sx.CaO2 = Ca; Sx.CvO2 = Cv;
   // pulse oximeter: reads carboxyhaemoglobin as oxyhaemoglobin (falsely normal in CO poisoning); methaemoglobin pulls it toward 85%
-  let spo2 = sat(Sx.PaO2) * 100; if (p.COHb > 0) spo2 = sat(Sx.PaO2) * 100 * (1 - p.COHb) + p.COHb * 100; if (p.metHb > 0) spo2 = spo2 * (1 - p.metHb * 2) + 85 * p.metHb * 2;
+  let spo2 = sat(Sx.PaO2) * 100; if (p.COHb > 0) spo2 = sat(Sx.PaO2) * 100 * (1 - p.COHb) + p.COHb * 100; if (p.metHb > 0) spo2 = spo2 * (1 - Math.min(1, p.metHb * 3)) + 85 * Math.min(1, p.metHb * 3);
   if (Sx.arrest && !Sx.cpr) spo2 = NaN;
   Sx.SpO2 = isNaN(spo2) ? NaN : Math.round(clamp(spo2, 30, 100));
   // acid-base: acute buffering of CO2, lactate, slow renal compensation

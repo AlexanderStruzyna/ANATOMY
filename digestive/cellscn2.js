@@ -107,7 +107,7 @@ S.push({id: 'ammonia', sim: SIM, lv: 'Organ', title: 'Ammonia: gut to liver to b
     const nh = Math.round(30 + leak * 90); G.readout(20, 20, 210, [['NH₃ ' + nh + ' µmol/L', nh > 60 ? '#ffb03a' : '#5fe08a'], [sw > .5 ? 'Grade 2–3: asterixis' : sw > .2 ? 'Grade 1: muddled' : 'Alert', sw > .2 ? '#ffb090' : '#9fb3c2']], 15);
   }});
 
-S.push({id: 'apap', sim: SIM, lv: 'Cell', title: 'Acetaminophen (acetaminophen) overdose inside the liver cell', zout: 'ammonia',
+S.push({id: 'apap', sim: SIM, lv: 'Cell', title: 'Acetaminophen (Tylenol) overdose inside the liver cell', zout: 'ammonia',
   kw: /acetaminophen|acetaminophen|tylenol|napqi|acetylcysteine|\bnac\b|overdose|acute liver failure|alt|ast|transaminase|hepatotox/i,
   steps: [
     {t: 'Normal dose', d: 'About 90% of acetaminophen is made safe by <b>glucuronidation and sulfation</b> and leaves in urine. About 5–10% goes through <b>CYP2E1</b> to a toxic intermediate, <b>NAPQI</b>, which is instantly neutralized by <b>glutathione</b>.'},
@@ -333,7 +333,7 @@ S.push({id: 'appendicitis', sim: SIM, lv: 'Organ', title: 'Appendicitis: why the
     {t: 'Blocked', d: 'A fecolith or swollen lymphoid tissue blocks the opening. Mucus keeps being made, pressure rises and bacteria multiply. Stretching the wall is felt by <b>visceral</b> nerves (T10) as dull pain around the <b>umbilicus</b>, with nausea and loss of appetite.'},
     {t: 'Inflamed through the wall', d: 'Venous outflow is squeezed, the wall swells and inflammation reaches the serosa, touching the <b>parietal peritoneum</b>. Somatic nerves localize it: sharp pain moves to <b>McBurney\'s point</b> in the right lower quadrant. Guarding, Rovsing\'s, psoas or obturator signs, fever, raised WBC.'},
     {t: 'Gangrene and perforation', d: 'The end artery thromboses, the wall dies and perforates (usually after 36–72 hours): an abscess, or generalized <b>peritonitis</b> with a rigid abdomen and sepsis.'}],
-  tx: {on: 'Antibiotics + appendicectomy', d: 'IV antibiotics and laparoscopic <b>appendicectomy</b>. Selected uncomplicated cases (no appendicolith) can be treated with antibiotics alone, with a recurrence risk of about 30–40%. A walled-off abscess is drained by radiology first and the appendix removed later.', at: 1},
+  tx: {on: 'Antibiotics + appendectomy', d: 'IV antibiotics and laparoscopic <b>appendectomy</b>. Selected uncomplicated cases (no appendicolith) can be treated with antibiotics alone, with a recurrence risk of about 30–40%. A walled-off abscess is drained by radiology first and the appendix removed later.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14100f', '#050404');
     const blk = G.on(1), inf = G.on(2), perf = G.on(3), tx = G.tx;
     // body outline

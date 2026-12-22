@@ -247,6 +247,15 @@ P = {
 'sahoph': (52,'F','flight attendant','smoker; migraine since her teens',166,94,84,17,98,36.8,117,''),
 'sahpm':  (51,'M','warehouse worker','treated high blood pressure',154,88,78,16,98,36.8,105,''),
 'sahcvx': (79,'F','retired teacher','aspirin started 2 weeks ago for "TIAs"',142,76,72,15,97,36.7,103,''),
+'xvent': (56,'M','bus mechanic','aneurysm bleed 9 days ago, external drain in place; high blood pressure',142,82,106,20,97,38.9,140,''),
+'xtbm':  (31,'F','home health aide','lived with an uncle who had a long cough last year',126,76,92,18,98,38.2,104,''),
+'xcrypt':(44,'M','line cook','HIV found today; 22 lb weight loss in 4 months',148,86,64,13,97,37.8,92,''),
+'xtoxo': (39,'F','hairdresser','HIV, stopped treatment 2 years ago',128,78,90,17,98,38.0,96,''),
+'xsde':  (15,'M','high school swimmer','sinusitis for 9 days; no past illness',134,76,112,21,98,39.4,118,''),
+'xcavm': (34,'F','landscape architect','father had a brain bleed at 50',146,84,82,15,98,36.8,101,''),
+'xdavf': (62,'M','piano tuner','leg vein clot 2 years ago',144,82,78,15,98,36.7,109,''),
+'xpcnsl':(68,'F','retired botanist','well until 6 weeks ago; high blood pressure',136,78,80,15,97,36.8,112,''),
+'xadem': (7,'F','second-grader','cold 2 weeks ago, vaccines up to date, 51 lb (23 kg)',106,62,122,25,98,38.4,97,''),
 }
 import json, os, re
 here = os.path.dirname(os.path.abspath(__file__))

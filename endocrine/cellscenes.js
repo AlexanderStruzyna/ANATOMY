@@ -538,7 +538,7 @@ SCENES.cortact = {
     stop:{n:'Steroid stopped suddenly', mark:'harm', badge:'Abrupt withdrawal', at:[340, 310], cam:[480, 312, 1], set:{in:true, gr:true, nucIn:true, nuc:true, mrna:true, nfkb:true, recp:true},
       d:'After weeks of steroid the HPA axis is asleep and the adrenals have shrunk. Stopping suddenly leaves nothing: crisis, or a flare of the underlying disease. Taper, and use sick-day rules (double the dose when ill, injection if vomiting).'},
   },
-  facts:['Equivalent anti-inflammatory doses: hydrocortisone 20 mg = prednisone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg.', 'In the kidney, 11-beta-HSD2 turns cortisol into inactive cortisone so it cannot flood the aldosterone receptor; liquorice blocks this enzyme (apparent mineralocorticoid excess).', 'Steroid side effects follow the same mechanisms: high glucose, muscle and bone loss, poor wound healing, infection, mood changes.'],
+  facts:['Equivalent anti-inflammatory doses: hydrocortisone 20 mg = prednisone 5 mg = methylprednisolone 4 mg = dexamethasone 0.75 mg.', 'In the kidney, 11-beta-HSD2 turns cortisol into inactive cortisone so it cannot flood the aldosterone receptor; licorice blocks this enzyme (apparent mineralocorticoid excess).', 'Steroid side effects follow the same mechanisms: high glucose, muscle and bone loss, poor wound healing, infection, mood changes.'],
 };
 
 // ======================================================================= 9. aldosterone at the collecting duct

@@ -1,7 +1,7 @@
 // Treatment catalogue for the cases and the Treat game. cat = group in the Treat panel; why = the teaching point shown in
 // hints and the debrief; dev = device it places; fixes = what it changes on the 3D model when it is a right step.
 // Cases decide which steps are right, in what order, and which ones do harm.
-import * as C from './core.js?v=282';
+import * as C from './core.js?v=360';
 const {THREE} = C;
 export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR', 'Surgery', 'Tubes and drains', 'Supportive'];
 export const TX = {
@@ -108,11 +108,14 @@ export const TX = {
   ltp:{n:'Large-volume paracentesis', cat:'Endoscopy and IR', why:'Relieves tense ascites (and abdominal compartment pressure); give albumin 6 to 8 g per liter if more than 5 L is removed.'},
   // ---------- surgery ----------
   lapchole:{n:'Laparoscopic cholecystectomy', cat:'Surgery', why:'Early cholecystectomy (within 72 h, up to 7 days) for acute calculous cholecystitis; same-admission cholecystectomy after mild gallstone pancreatitis.'},
-  appy:{n:'Appendicectomy', cat:'Surgery', why:'Laparoscopic appendicectomy with antibiotics; non-operative treatment is an option only for selected uncomplicated cases.'},
+  appy:{n:'Appendectomy', cat:'Surgery', why:'Laparoscopic appendectomy with antibiotics; non-operative treatment is an option only for selected uncomplicated cases.'},
   lap:{n:'Emergency laparotomy', cat:'Surgery', why:'For peritonitis, strangulation, perforation, dead bowel, or bleeding that other methods can not control.'},
   revasc:{n:'Revascularization (embolectomy or stent)', cat:'Surgery', why:'Restore SMA flow first, then judge which bowel is alive; a second-look laparotomy at 24 to 48 h.'},
   resect:{n:'Resect dead bowel', cat:'Surgery', why:'Gangrenous bowel must come out; leave the abdomen open for a second look when viability is uncertain.'},
   repair:{n:'Surgical repair (omental patch or esophageal repair)', cat:'Surgery', why:'Closes a perforation and washes out the contamination.'},
+  distpanc:{n:'Surgery for a torn pancreatic duct (distal pancreatectomy, drainage)', cat:'Surgery', why:'When the main duct is cut left of the mesenteric vessels, removing the tail within a day prevents leaks, abscess and pseudocyst. With an intact duct, drainage and rest are enough.'},
+  hhrepair:{n:'Laparoscopic hiatal hernia repair', cat:'Surgery', why:'Bring the stomach down, remove the sac, close the opening in the diaphragm and add a wrap. It cures the pressure symptoms and the anemia. For symptoms or complications, in a patient fit for surgery.'},
+  serialex:{n:'Repeat belly exams with lactate and white cells', cat:'Assess', why:'The same examiner every few hours. New guarding, a faster heart or a rising lactate reveals the bowel injury that the first CT missed.'},
   colectomy:{n:'Subtotal colectomy', cat:'Surgery', why:'For toxic megacolon, perforation, or fulminant colitis (C. difficile or ulcerative colitis) not responding to medical therapy.'},
   hernia:{n:'Emergency hernia repair', cat:'Surgery', why:'A strangulated hernia needs surgery to free and inspect the bowel.'},
   reduce:{n:'Force the hernia back (taxis)', cat:'Surgery', why:'Manual reduction.'},

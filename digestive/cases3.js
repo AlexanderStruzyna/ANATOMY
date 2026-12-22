@@ -76,7 +76,7 @@ export const MORE3 = [
     fx:[{from:0.655, to:0.672, type:2, amt:0.7}], les:[{t:'mass', at:'app', s:[0.8, 0.5, 0.6], mat:'fluid', key:'Inflamed appendix'}], view:'app', hl:['Appendix', 'Cecum'], img:'appy',
     find:['The commonest non-obstetric surgical emergency in pregnancy', 'Classic signs are less reliable: upward-displaced appendix, physiological leukocytosis, nausea of pregnancy', 'Perforation risk is higher with delay and causes fetal loss'],
     dx:['Ultrasound first; MRI without gadolinium if unclear (avoid CT where possible)'],
-    mgmt:['Laparoscopic appendicectomy is safe in all trimesters', 'Antibiotics; obstetric review and fetal monitoring; left lateral tilt to avoid aortocaval compression'],
+    mgmt:['Laparoscopic appendectomy is safe in all trimesters', 'Antibiotics; obstetric review and fetal monitoring; left lateral tilt to avoid aortocaval compression'],
     pearl:'Do not wait for classic signs in pregnancy: delay is more dangerous to the baby than surgery.',
     tx:{steps:[['us'], ['mri'], ['abx'], ['appy']], harm:{ctap:'CT exposes the fetus to radiation when ultrasound and MRI can answer the question.', lopera:'No role.'}}},
 ];

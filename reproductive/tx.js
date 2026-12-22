@@ -1,8 +1,8 @@
 // Treatment catalogue for the cases and the Treat game. cat = group shown in the Treat panel (all searchable).
 // why = teaching point shown as a hint and in the debrief. Cases decide which are right, in what order, and which harm.
-import {TX3} from './cases3.js?v=282';
-import {TX4} from './cases4.js?v=282';
-import {TX5} from './cases5.js?v=282';
+import {TX3} from './cases3.js?v=360';
+import {TX4} from './cases4.js?v=360';
+import {TX5} from './cases5.js?v=360';
 export const TX = {
   // ---------- assess ----------
   abc:{n:'ABCs, O2, 2 large-bore IVs, monitor', cat:'Assess', why:'Airway, breathing, two 16–18G IVs and continuous monitoring come first in any unstable patient.'},
@@ -135,7 +135,7 @@ export const TX = {
   hymenotomy:{n:'Hymenotomy (incise and drain)', cat:'Procedures', why:'A cruciate or elliptical incision releases the trapped blood and keeps the outflow open.'},
   orchiopexy:{n:'Orchidopexy', cat:'Procedures', why:'Bringing the testis down and fixing it in the scrotum at 6–18 months protects fertility and makes later self-examination possible.'},
   biopsyV:{n:'Vulvar punch biopsy', cat:'Assess', why:'Any ulcer, lump or non-healing area of the vulva needs histology: differentiated VIN and squamous carcinoma look like irritation.'},
-  latabx:{n:'Latency antibiotics (ampicillin + azithromycin)', cat:'Antibiotics', why:'After preterm prelabour rupture of membranes they prolong pregnancy and reduce chorioamnionitis and neonatal infection; avoid amoxicillin-clavulanate (necrotizing enterocolitis).'},
+  latabx:{n:'Latency antibiotics (ampicillin + azithromycin)', cat:'Antibiotics', why:'After preterm prelabor rupture of membranes they prolong pregnancy and reduce chorioamnionitis and neonatal infection; avoid amoxicillin-clavulanate (necrotizing enterocolitis).'},
   lft:{n:'Serum bile acids and liver function tests', cat:'Assess', why:'Raised bile acids diagnose obstetric cholestasis; the level guides timing of birth.'},
   udca:{n:'Ursodeoxycholic acid', cat:'Medicines', why:'Eases the itch of obstetric cholestasis; birth timing follows the bile acid level.'},
   hydrocort:{n:'Hydrocortisone (stress dose if unwell)', cat:'Medicines', why:'In hypopituitarism replace cortisol first: it treats hypotension, hyponatremia and hypoglycemia and prevents an adrenal crisis.'},

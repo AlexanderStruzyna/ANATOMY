@@ -2,7 +2,7 @@
 // dip", falls on a thiazide, a collapsed marathon runner, sterile pyuria with weight loss) and problems around spine
 // and pelvic surgery and spinal cord injury. Same format as cases.js; appended to CASES. Next-step timelines are
 // built automatically for these cases.
-import {CASES} from './cases.js?v=282';
+import {CASES} from './cases.js?v=360';
 CASES.push(
   {id:'asbconf', g:'Infection', n:'Confused older adult with a "positive urine dip"', sum:'Asymptomatic bacteriuria is not the cause: look for dehydration, drugs and constipation.',
     story:'88-year-old woman in a care home is more confused and sleepy. No fever, no urinary symptoms. The urine dip is positive for leukocytes and nitrites, and the staff ask for antibiotics. She has drunk little for 3 days and is constipated; she was recently started on oxybutynin.',
@@ -40,7 +40,7 @@ CASES.push(
     mgmt:['In-and-out or indwelling catheter; trial without catheter in 24 to 72 h with tamsulosin', 'Reduce opioids, mobilize', 'Neuro exam including perineal sensation and anal tone'],
     pearl:'Retention after spine surgery is usually benign, but always check the saddle and the legs.',
     tx:{steps:[['bscan'], ['foley'], ['tamsulosin']], harm:{furo:'No urine because it cannot get out, not because the kidneys stopped.', lr:'A fluid bolus fills an already distended bladder.'}}},
-  {id:'neurobl', g:'Bladder and prostate', n:'Recurrent UTIs and rising creatinine after a spinal cord injury', sum:'Neurogenic detrusor overactivity with sphincter dyssynergia: a high-pressure bladder damages the kidneys.',
+  {id:'neurobl', g:'Bladder and prostate', n:'Neurogenic bladder: recurrent UTIs and rising creatinine after a spinal cord injury', sum:'Neurogenic detrusor overactivity with sphincter dyssynergia: a high-pressure bladder damages the kidneys.',
     story:'32-year-old man (hairdresser) with a T6 complete spinal cord injury 5 years ago empties by reflex leaking into a sheath. Third febrile UTI this year; creatinine has crept from 0.6 to 1.1. Ultrasound: thick-walled, trabeculated bladder and bilateral hydronephrosis.',
     v:{hr:88, sbp:118, dbp:70, temp:37.6}, lab:{cr:1.1, bun:20}, p:{obstr:0.6, obstrSite:'bladder', gfrT:1, frac:0.01, dx:'obstr', cr0:0.6},
     vis:{hydro:'both', bladder:{dist:0.6}, kid:{side:'both', swell:0.4, pyelo:0.3}, urine:'#d8c890', urineA:0.85}, level:'bladder', focus:'b_wall', img:'hydro_us',

@@ -69,7 +69,7 @@ export const MORE4 = [
     pearl:'IBS is a positive diagnosis: a normal calprotectin and celiac test spare most patients a colonoscopy.',
     tx:{steps:[['labs'], ['fibre']], harm:{analg:'Opioids worsen pain over time (narcotic bowel) and constipation.', colectomy:'No structural disease.'}}},
 
-  {id:'bluntspl', g:'Spleen', n:'Fell off a bike onto the handlebars: blunt splenic injury', sum:'Left upper quadrant pain and rib fractures after a fall; CT grades the injury.',
+  {id:'bluntspl', g:'Abdominal trauma', n:'Fell off a bike onto the handlebars: blunt splenic injury', sum:'Left upper quadrant pain and rib fractures after a fall; CT grades the injury.',
     story:'32-year-old cyclist hit the handlebars. Left lower rib pain, left shoulder tip pain. HR 118, BP 98/60, responds to 1 L of fluid and stays stable. FAST positive in the left upper quadrant. CT: grade III splenic laceration with a contrast blush.',
     v:v({hr:118, sbp:98, dbp:60, rr:24}), g2:{hr:88, sbp:118, dbp:70}, lab:{Hb:'10.6 g/dL', Lactate:'2.6', INR:'1.0'},
     org:{spl:{uSc:1.05}}, les:[{t:'tear', at:'spl', off:[0.4, 0.4, 1.6], n:[0.6, 0, 1], len:2.0, key:'Splenic laceration'}, {t:'blood', at:'spl', off:[-0.5, -3.2, 0.6], s:[2.2, 1.2, 1.8], key:'Hemoperitoneum'}],

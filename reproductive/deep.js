@@ -38,7 +38,7 @@ add('Menstrual cycle', {kind: 'phys', aka: ['Menstrual cycle', 'Ovulation', 'LH 
   p('Secretory phase', 'Progesterone makes glands coiled and secretory, stroma edematous, decidual change begins.', 'Receptive window for implantation about days 20 to 24.', 'Progestogens are given to protect the endometrium in HRT.'),
  ]],
  ['Later life', [
-  p('Menopause', 'Follicle depletion: estradiol and inhibin fall, FSH rises.', 'End of menstruation, 12 months amenorrhea, average age about 51.', 'Hot flushes, bone loss, vaginal atrophy, raised cardiovascular risk. Postmenopausal bleeding needs investigation for endometrial cancer.'),
+  p('Menopause', 'Follicle depletion: estradiol and inhibin fall, FSH rises.', 'End of menstruation, 12 months amenorrhea, average age about 51.', 'Hot flashes, bone loss, vaginal atrophy, raised cardiovascular risk. Postmenopausal bleeding needs investigation for endometrial cancer.'),
  ]],
  ]});
 
