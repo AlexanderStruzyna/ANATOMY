@@ -1185,7 +1185,7 @@
     if (S.type === 'conc') keys = keys.filter(([k]) => k === 'rtp');
     if (S.secured) { const first = ['nimo', 'htn', 'ia', 'evd', 'ld']; keys = [...first.map(k => keys.find(x => x[0] === k)).filter(Boolean), ...keys.filter(x => !first.includes(x[0]) && !/coil|clip|sac|web|fd|secure|bp|txa/.test(x[0]))]; }
     keys.slice(0, 6).forEach(([k, lab]) => { const x = TX[k], f = v => typeof v === 'function' ? v(S) : v, warn = f(x[3]) || null;
-      steps.push({t: 'Treatment: ' + lab, lv: 'Treatment', anim: x[0], p: f(x[1]) || {}, d: f(x[2]) + ' <button type="button" class="wbdo" data-i="' + k + '">▶ Do it in the case</button>', warn, tx: k}); });
+      steps.push({t: 'Treatment: ' + lab, lv: 'Treatment', anim: x[0], p: f(x[1]) || {}, d: f(x[2]) + ' <button type="button" class="wbdo" data-i="' + k + '">▶ Show it on the 3D brain</button>', warn, tx: k}); });
     const wl = teach.length ? teach : (DEFWATCH[S.kind] || DEFWATCH.emerg);
     steps.push(Object.assign({t: 'What to watch next', lv: 'Next hours', anim: 'trend', li: wl.slice(0, 5)}, o.watch || {p: TREND.icp, d: ''}));
     cache = {id, n: btns.length, v: {title: T, steps}};
@@ -1194,10 +1194,13 @@
   // the 3D brain follows the steps that are about the lesion itself
   function sync(steps, i) { if (window.STAGE3D && window.STAGE3D.sync(steps, i)) return;
     const s = steps[i]; if (s && s.sync && s.sync.best && window.__bestview && window.__bestview.focus) safe(() => window.__bestview.focus(), null); }
-  // "Do it in the case" gives the treatment in the running case, exactly like its button in the Clinical tab
+  // the button on a treatment step
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.wbdo'); if (!b) return; const k = b.dataset.i;
-    const done = safe(() => SC.events.some(x => x.type === k), false); if (!done) safe(() => intervene(k), null);
-    b.textContent = '✓ Done: see the timeline and the Clinical tab'; b.disabled = true; });
+    // the 3D brain acts the treatment out right here (stage3d plays it on a copy of the case). Giving it for real opened the guide card, the result card, a banner and the "Given so far" bar on top of everything, which was too much; the treatment buttons under the brain still do that when wanted
+    const S3 = window.STAGE3D; let ok = false;
+    if (S3 && window.CaseWalk && window.CaseWalk.replay) { safe(() => window.CaseWalk.replay(), null); ok = !!S3.on; if (!ok && S3.st && S3.st.last) ok = !!safe(() => S3.sync(S3.st.last[0], S3.st.last[1]), false); }
+    if (!ok) { b.textContent = 'Turn on "3D follows" below the picture, then press again'; return; }
+    b.textContent = '✓ Playing on the 3D brain'; b.disabled = true; setTimeout(() => { b.disabled = false; b.textContent = '↻ Play it again on the 3D brain'; }, 2500); });
   const css = document.createElement('style'); css.textContent = '#p-clin>.cwbtn{order:1;display:block;width:100%;margin:0 0 10px;padding:9px 10px;border-radius:10px;border:1px solid #2f6278;background:linear-gradient(180deg,#1b4254,#143442);color:#eaf7fc;font-size:14px;font-weight:700;cursor:pointer;text-align:center}#p-clin>.cwbtn:hover{border-color:#2bc4e0}.wbdo{display:block;margin:8px 0 0;padding:6px 10px;border-radius:8px;border:1px solid #2f7a55;background:#123a2a;color:#d9f7e6;font-size:13px;cursor:pointer}.wbdo:disabled{opacity:.75;cursor:default}';
   document.head.appendChild(css);
   // hide the button when no case is open; close the player when the case changes
