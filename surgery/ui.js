@@ -1,7 +1,7 @@
 // Surgery simulator: wiring. Holds the open operation and step, plays it, and fills the side menu:
 // Cases (the patient and the steps), Explore (find any structure or incision), Instruments, Operate (do it yourself), About.
 import * as THREE from './three.module.min.js';
-import {Stage, nameIndex, studio} from './stage.js?v=9';
+import {Stage, nameIndex, studio} from './stage.js?v=10';
 import {makeTool} from './tools3d.js?v=4';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -23,7 +23,7 @@ addEventListener('resize', vig);
 const dur = s => (s.dur || 7) * 1.35;
 let tok = 0;
 async function openOp(id, i = 0, o = {}) {
-  const op = BY[id]; if (!op) return false; const my = ++tok; stop(); A.t = 0;
+  const op = BY[id]; if (!op) return false; const my = ++tok; stop(); A.t = 0; if (cut.on && A.op !== op) { cut.on = false; cut.off = 0; $('#bCut').setAttribute('aria-pressed', false); $('#cutbar').hidden = true; }
   if (A.op !== op || !A.ready) { A.op = op; A.i = i; A.ready = false; segs(); if (!S) { A.ready = true; show(i, 1); return true; } $('#load').style.display = 'flex'; $('#load').style.setProperty('--p', '4%'); $('#load span').textContent = 'Preparing: ' + op.n;
     await new Promise(r => setTimeout(r, 30));
     try { const ok = await S.load(op, x => $('#load i').style.setProperty('--p', Math.round(4 + x * 90) + '%')); if (!ok || my !== tok) return false; } catch (e) { if (my === tok) { $('#load').style.display = 'flex'; $('#load').innerHTML = '<span>The 3D model did not load. Check the connection and try again.</span><i></i>'; } console.error(e); return false; }
@@ -80,11 +80,33 @@ function speak() { if (!A.read || !window.speechSynthesis || A.om) return; speec
 function voicePick() { const el = $('#bVoice'); if (!el) return; const L = voices(), b = bestVoice(); el.hidden = !A.read || L.length < 2; el.innerHTML = L.map(v => `<option value="${esc(v.name)}"${b && v.name === b.name ? ' selected' : ''}>${esc(v.name.replace(/Microsoft |Online \(Natural\) - .*| \(.*?\)$/g, m => /Natural/.test(m) ? ' (natural)' : m.startsWith('Microsoft') ? '' : m))}</option>`).join(''); }
 if (window.speechSynthesis) speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', voicePick);
 
+// ---------------------------------------------------------------- cutaway: a slice through the operating site with everything in it named
+const cut = {on:false, mode:'across', off:0};
+async function setCut(on, mode) { if (mode) { cut.mode = mode; cut.off = 0; } cut.on = !!on && !!S && A.ready && !A.om; $('#bCut').setAttribute('aria-pressed', cut.on); $('#cutbar').hidden = !cut.on; document.body.classList.toggle('cutting', cut.on); $$('#cutbar [data-cut]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cut === cut.mode)); if (!S) return;
+  if (!cut.on) { if (S.cv && S.cv.on) S.setCut(null); drawLabels([]); return; } stop(); await S.setCut(cut.mode, cut.off); if (!S.cv || !S.cv.on) return; const r = S.cv.range(), sl = $('#cutoff'); sl.min = -r; sl.max = r; sl.value = cut.off;
+  $('#cutsay').textContent = (cut.mode === 'across' ? 'A slice straight across the incision' : 'A slice along the length of the incision') + ', with the wound as open as it is at this step. Tap a name to read about it. Drag to turn it. Press Play to watch the step from here.'; }
+function drawCut(L) {
+  drawCut.on = 1; lastL = L; const box = $('#lay'), svg = box.firstElementChild, W = box.clientWidth, H = box.clientHeight, small = W < 620, on = A.lab && A.ready, seenN = new Set(); let use = [];
+  if (on) for (const l of [...L].sort((a, b) => b.w - a.w)) { if (seenN.has(l.name)) continue; seenN.add(l.name); use.push(l); if (use.length >= (small ? 14 : 2 * Math.max(3, Math.floor((H - 112) / 27)))) break; }
+  const seen = new Set(), rows = []; let g = '';
+  if (small) { // phones: numbers on the picture, the names in a list under it
+    for (const [id, e] of LB) { e.d.remove(); LB.delete(id); } use.sort((a, b) => a.y - b.y || a.x - b.x); const sig = use.map(l => l.name).join('|'); const nums = $$('#lay .num'); while (nums.length > use.length) nums.pop().remove();
+    const Q = use.map(l => ({x:l.x, y:l.y})); for (let k = 0; k < 6; k++) for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { let dx = Q[j].x - Q[i].x, dy = Q[j].y - Q[i].y; const d = Math.hypot(dx, dy); if (d < 22) { if (d < .5) { dx = 1; dy = 0; } const m = (22 - d) / 2 / Math.max(d, .5); Q[i].x -= dx * m; Q[i].y -= dy * m; Q[j].x += dx * m; Q[j].y += dy * m; } }
+    use.forEach((l, i) => { l = {...l, x:Q[i].x, y:Q[i].y}; let d = nums[i]; if (!d) { d = document.createElement('div'); d.className = 'num'; box.append(d); nums.push(d); } d.textContent = i + 1; d.style.transform = `translate(${Math.round(l.x)}px,${Math.round(l.y)}px)`; d.onclick = () => partCard(l.name, l.ref); });
+    if (drawCut.sig !== sig) { drawCut.sig = sig; const leg = $('#cutleg'); leg.innerHTML = use.map((l, i) => `<button type="button" data-i="${i}"><i>${i + 1}</i>${esc(l.name)}</button>`).join(''); leg.onclick = e => { const b = e.target.closest('button'); if (b) { const l = drawCut.use[+b.dataset.i]; l && partCard(l.name, l.ref); } }; } drawCut.use = use; if (svg.__g !== '') { svg.innerHTML = ''; svg.__g = ''; } return; }
+  $$('#lay .num').forEach(x => x.remove()); if (drawCut.sig) { drawCut.sig = ''; $('#cutleg').innerHTML = ''; }
+  for (const l of use) { const id = 'cut:' + l.name; seen.add(id); let e = LB.get(id); if (!e) { const d = document.createElement('div'); d.className = 'lb'; d.textContent = l.name; d.onclick = () => partCard(l.name, l.ref); box.append(d); e = {d, w:d.offsetWidth, h:d.offsetHeight}; LB.set(id, e); } if (!e.w) { e.w = e.d.offsetWidth; e.h = e.d.offsetHeight; } if (e.side == null || Math.abs(l.x - W / 2) > W * .06) e.side = l.x < W / 2 ? -1 : 1; rows.push({l, e}); }
+  for (const [id, e] of LB) if (!seen.has(id)) { e.d.remove(); LB.delete(id); }
+  for (const sd of [-1, 1]) { let R = rows.filter(r => r.e.side === sd); const cap = Math.max(3, Math.floor((H - 112) / 27)); if (R.length > cap) { for (const r of R.slice(cap)) r.e.d.style.transform = 'translate(-999px,-999px)'; R = R.slice(0, cap); } R.sort((a, b) => a.l.y - b.l.y); let y = 104; for (const r of R) { r.x = sd < 0 ? 8 : W - r.e.w - 8; r.y = Math.max(r.l.y - r.e.h / 2, y); y = r.y + r.e.h + 4; } let ov = y - H + 4; for (let k = R.length - 1; k >= 0 && ov > 0; k--) { R[k].y -= ov; ov = k && R[k - 1].y + R[k - 1].e.h + 4 > R[k].y ? R[k - 1].y + R[k - 1].e.h + 4 - R[k].y : 0; }
+    for (const r of R) { r.e.d.style.transform = `translate(${Math.round(r.x)}px,${Math.round(r.y)}px)`; const ax = sd < 0 ? r.x + r.e.w : r.x, ay = r.y + r.e.h / 2, mx = sd < 0 ? Math.min(ax + 26, r.l.x) : Math.max(ax - 26, r.l.x); g += `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${mx.toFixed(1)} ${ay.toFixed(1)}L${r.l.x.toFixed(1)} ${r.l.y.toFixed(1)}" stroke="#dff" stroke-opacity=".8" stroke-width="1.2" fill="none"/><circle cx="${r.l.x.toFixed(1)}" cy="${r.l.y.toFixed(1)}" r="3" fill="#fff" stroke="#0a2a30" stroke-width="1.2"/>`; } }
+  if (svg.__g !== g) { svg.innerHTML = g; svg.__g = g; }
+}
 // ---------------------------------------------------------------- labels: a name beside each part, a line to the exact spot, never on top of each other
 const LB = new Map(); let lastL = [], HID = new Set(), hidT = 0;
 // once the picture rests, names of things that lie behind something else get a dashed line and a hollow dot
 const rest = () => { clearTimeout(hidT); hidT = setTimeout(() => { if (!S || !A.ready || A.play || S.tw || document.hidden) return; try { HID = S.hidden(); } catch (e) { console.error(e); } S.dirty = 1; }, 380); };
 function drawLabels(L) {
+  if (cut.on && L.length && L[0].cut) return drawCut(L); if (drawCut.on) { drawCut.on = 0; drawCut.sig = ''; $('#cutleg').innerHTML = ''; $$('#lay .num').forEach(x => x.remove()); }
   lastL = L; const sig = L.map(l => l.name + (l.x | 0) + ',' + (l.y | 0)).join(); if (sig !== drawLabels.s) { drawLabels.s = sig; if (HID.size) HID = new Set(); rest(); } const box = $('#lay'), svg = box.firstElementChild, on = A.lab && A.ready && !(A.om && (A.om.ask || A.om.tap)); if (!on) L = [];
   const W = box.clientWidth, H = box.clientHeight, small = W < 520, use = L.slice(0, small ? 5 : 9), seen = new Set(), rows = [];
   for (const l of use) { const id = l.name + (typeof l.ref === 'string' ? l.ref : ''); if (seen.has(id)) continue; seen.add(id); let e = LB.get(id); if (!e) { const d = document.createElement('div'); d.className = 'lb'; d.textContent = l.name; d.onclick = () => partCard(l.name, l.ref); box.append(d); e = {d, w:d.offsetWidth, h:d.offsetHeight}; LB.set(id, e); } if (!e.w) { e.w = e.d.offsetWidth; e.h = e.d.offsetHeight; } if (e.side == null || Math.abs(l.x - W / 2) > W * .12) e.side = l.x < W / 2 ? -1 : 1; rows.push({l, e}); }
@@ -110,7 +132,7 @@ const info = n => window.SURG_PINFO.find(x => x[0].test(n));
 function partCard(name, key) {
   if (A.om && A.om.tap) return; const f = info(name), isL = typeof key === 'string' && key.startsWith('L:'), k = typeof key === 'string' ? key : null, L = isL && A.op.layers.find(x => 'L:' + x.k === key), here = [];
   if (k && A.op) A.op.steps.forEach((s, i) => { if ((s.lb || []).some(l => (Array.isArray(l) ? l[1] : l) === k)) here.push(i); }); const oth = NI && NI.get(name) ? NI.get(name).filter(x => x[0] !== A.op.id).slice(0, 8) : [];
-  const b = card(name, (f ? `<h3>What it is</h3><p>${esc(f[1])}</p><h3>Why it matters here</h3><p>${esc(f[2])}</p>` : `<p>Part of this operation: ${esc(A.op.n.toLowerCase())}.</p>`) + (L ? `<h3>Layer</h3><p>Number ${A.op.layers.indexOf(L) + 1} of ${A.op.layers.length} from the skin inward in this operation.</p>` : '') +
+  const b = card(name, (f ? `<h3>What it is</h3><p>${esc(f[1])}</p><h3>Why it matters here</h3><p>${esc(f[2])}</p>` : (k && k.startsWith('cx:') ? `<p>Lies in this slice of the body. It is not operated on here, but the surgeon has to know it is there: it is what a deep stitch, a retractor blade or a slipped instrument can reach.</p>` : `<p>Part of this operation: ${esc(A.op.n.toLowerCase())}.</p>`)) + (L ? `<h3>Layer</h3><p>Number ${A.op.layers.indexOf(L) + 1} of ${A.op.layers.length} from the skin inward in this operation.</p>` : '') +
     (k && !isL ? `<p><button type="button" class="btn sm" data-look>🎯 Best view</button></p>` : '') + (here.length ? `<h3>In this operation</h3><div class="list">${here.slice(0, 6).map(i => `<button type="button" class="btn sm" data-go="${A.op.id}|${i}">${i + 1}. ${esc(A.op.steps[i].t)}</button>`).join('')}</div>` : '') + (oth.length ? `<h3>Also seen in</h3><div class="list">${oth.map(x => `<button type="button" class="btn sm" data-go="${x[0]}|${x[1]}">${esc(BY[x[0]].n)}: ${esc(BY[x[0]].steps[x[1]].t)}</button>`).join('')}</div>` : ''));
   if (k && !isL && S) S.glow(k); const lk = b.querySelector('[data-look]'); if (lk) lk.onclick = () => lookAt(k);
 }
@@ -189,7 +211,7 @@ function omPane() {
   const pc = o.n ? Math.round(o.ok / o.n * 100) : 100; p.innerHTML = `<h2>${esc(A.op.n)}</h2><div class="score"><b>${o.ok} of ${o.n}</b><span>right at the first try (${pc}%)</span></div><p class="small">Step ${A.i + 1} of ${A.op.steps.length}. Answer under the picture.</p><p><button type="button" class="btn sm" id="omx">Stop operating</button></p>${o.miss.length ? `<h3>To look at again</h3>${o.miss.map(m => `<div class="rk">${esc(m[0])}<br><span class="small">Answer:</span> ${esc(m[1])}</div>`).join('')}` : ''}`; $('#omx').onclick = () => { omQuit(); omPane(); };
 }
 let mlv = null; const omLv = () => mlv || get('surg:lv') || 'g';
-async function omStart(id) { closeCard(); if (A.om) omQuit(); tab('treat'); if (!A.op || A.op.id !== id || !$('#casebox').firstChild) { await openCase(id); setTimeout(() => tab('treat'), 60); tab('treat'); } else { stop(); show(0); } A.om = {id, i:0, ok:0, n:0, miss:[], ask:null, tap:null, q:[]}; omStep(0); up(); }
+async function omStart(id) { closeCard(); if (A.om) omQuit(); if (cut.on) setCut(false); tab('treat'); if (!A.op || A.op.id !== id || !$('#casebox').firstChild) { await openCase(id); setTimeout(() => tab('treat'), 60); tab('treat'); } else { stop(); show(0); } A.om = {id, i:0, ok:0, n:0, miss:[], ask:null, tap:null, q:[]}; omStep(0); up(); }
 function omQuit() { A.om = null; document.body.classList.remove('picking'); if (A.op) { A.shown = null; show(A.i, A.t); } }
 const letters = 'ABCD'; let turn = Math.floor(Math.random() * 4);
 function omAsk(q, right, wrong, o = {}) { // right: text or tool key; wrong: [[text or key, why]]; the right answer moves around evenly
@@ -243,9 +265,10 @@ const auto = () => { $('#bAuto').setAttribute('aria-pressed', A.auto); put('surg
 $('#bDeep').onclick = () => deepCard();
 $('#bVoice').onchange = e => { put('surgery:voice', e.target.value); speak(); };
 $('#bRead').onclick = e => { A.read = !A.read; e.currentTarget.setAttribute('aria-pressed', !!A.read); voicePick(); if (A.read) speak(); else if (window.speechSynthesis) speechSynthesis.cancel(); }; if (!window.speechSynthesis) { $('#bRead').remove(); $('#bVoice').remove(); }
-$('#views').onclick = e => { const b = e.target.closest('[data-cam]'); if (!b || !S || !A.ready) return; const c = b.dataset.cam; $$('#views [data-cam]').forEach(x => x.setAttribute('aria-pressed', x === b && !!c)); if (c) S.goCam(c); else { S.setCam(A.op.steps[A.i].cam); S.user = false; } };
+$('#views').onclick = e => { const b = e.target.closest('[data-cam]'); if (!b || !S || !A.ready) return; const c = b.dataset.cam; if (cut.on) { if (!c) { S.cv.view(); S.dirty = 2; return; } setCut(false); } $$('#views [data-cam]').forEach(x => x.setAttribute('aria-pressed', x === b && !!c)); if (c) S.goCam(c); else { S.setCam(A.op.steps[A.i].cam); S.user = false; } };
 $('#bMore').onclick = e => { const v = $('#views').classList.toggle('all'); e.currentTarget.setAttribute('aria-expanded', v); };
 const tog = (id, f) => { const b = $(id); b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); f(v); }; };
+$('#bCut').onclick = () => setCut(!cut.on); $('#cutx').onclick = () => setCut(false); $('#cutbar').addEventListener('click', e => { const b = e.target.closest('[data-cut]'); if (b) setCut(true, b.dataset.cut); }); $('#cutoff').oninput = e => { cut.off = +e.target.value; if (S && S.cv && S.cv.on) S.setCut(cut.mode, cut.off, true); };
 tog('#bSee', v => { if (S) { S.see = v; if (A.ready) S.apply(); S.dirty = 2; } }); tog('#bLab', v => { A.lab = v; if (S) S.dirty = 2; }); tog('#bVit', () => A.op && vitals()); tog('#bBig', v => { document.body.classList.toggle('big', v); $('#bBig').textContent = v ? '⤡ Smaller' : '⤢ Bigger'; setTimeout(vig, 60); });
 addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.id !== 'scrub') return; if (document.querySelector('#gdcard.on')) return; if (e.key === ' ' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); $('#bPlay').click(); } else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') { if (pop.classList.contains('on')) closeCard(); else if (document.body.classList.contains('big')) $('#bBig').click(); } });
 

@@ -29,6 +29,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #cv{position:absolute;inset:0}#cv canvas{display:block;touch-action:none;cursor:grab}
 #lay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #lay svg{position:absolute;inset:0;width:100%;height:100%}
+body.cutting #stage{min-height:min(58vh,560px)}#cutbar{margin:6px 0 0;padding:8px 10px;border:1px solid rgba(160,215,220,.3);border-radius:10px;background:rgba(10,20,25,.9);font-size:13px}#cutbar .row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}#cutbar label{display:flex;align-items:center;gap:6px;flex:1 1 200px}#cutbar input[type=range]{flex:1;min-width:110px}#cutsay{margin:6px 0 0;opacity:.85;line-height:1.4}#cutleg{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}#cutleg:empty{display:none}#cutleg button{font:inherit;font-size:13px;color:inherit;background:rgba(160,215,220,.08);border:1px solid rgba(160,215,220,.35);border-radius:7px;padding:3px 8px;min-height:30px;text-align:left;cursor:pointer}#cutleg button i{font-style:normal;font-weight:700;color:#8fe3ea;margin-right:5px}#lay .num{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(7,14,18,.9);border:1.5px solid #dff;color:#fff;font-size:12px;font-weight:700;line-height:17px;text-align:center;pointer-events:auto;cursor:pointer}
 #lay .lb{position:absolute;left:0;top:0;max-width:190px;background:rgba(7,14,18,.84);border:1px solid rgba(160,215,220,.45);border-radius:7px;padding:2px 8px;font-size:13px;line-height:1.3;font-weight:600;pointer-events:auto;cursor:pointer;will-change:transform}
 #hud{position:absolute;left:10px;top:10px;max-width:min(62%,460px);pointer-events:none;text-shadow:0 1px 4px #000,0 0 2px #000}
 #hud small{display:block;font-size:13px;color:#a8e8da;font-weight:600}#hud b{display:block;font-size:17px;line-height:1.25}
@@ -133,6 +134,7 @@ body.big #simnav,body.big #simnavfl{display:none!important}
       <button type="button" class="btn sm mv" data-cam="top">From above</button>
       <button type="button" class="btn sm mv" data-cam="room">Whole room</button>
       <button type="button" class="btn sm" id="bSee" aria-pressed="false">See through</button>
+      <button type="button" class="btn sm" id="bCut" aria-pressed="false" title="A solid slice through the operating site, with every layer and structure named">🔪 Cutaway</button>
       <button type="button" class="btn sm" id="bLab" aria-pressed="true">Labels</button>
       <button type="button" class="btn sm mv" id="bVit" aria-pressed="true">Vitals</button>
       <button type="button" class="btn sm" id="bBig" aria-pressed="false">⤢ Bigger</button>
@@ -144,6 +146,11 @@ body.big #simnav,body.big #simnavfl{display:none!important}
       <div id="vit" aria-label="Vital signs"></div>
       <div id="key">⚠ Safety step</div>
       <div id="load"><span>Loading the operating room…</span><i></i></div>
+    </div>
+    <div id="cutbar" hidden>
+      <div class="row"><b>Cutaway</b><button type="button" class="btn sm" data-cut="across" aria-pressed="true">Across the incision</button><button type="button" class="btn sm" data-cut="along" aria-pressed="false">Along the incision</button><label>Move the cut <input type="range" id="cutoff" min="-10" max="10" step="0.25" value="0" aria-label="Move the cut"></label><button type="button" class="btn sm" id="cutx">✕ Close</button></div>
+      <p id="cutsay"></p>
+      <div id="cutleg"></div>
     </div>
     <div id="play">
       <div id="segs" role="group" aria-label="Steps"></div>
@@ -179,9 +186,9 @@ body.big #simnav,body.big #simnavfl{display:none!important}
   </aside>
 </div>
 <div class="pop" id="popI"><div class="eh"><span class="et"></span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script src="opslib.js?v=4"></script><script src="ops1.js?v=4"></script><script src="ops2.js?v=6"></script><script src="ops3.js?v=4"></script><script src="ops4.js?v=4"></script><script src="ops5.js?v=4"></script><script src="ops6.js?v=4"></script><script src="ops7.js?v=4"></script><script src="ops8.js?v=1"></script><script src="toolfix.js?v=1"></script>
+<script src="opslib.js?v=4"></script><script src="ops1.js?v=4"></script><script src="ops2.js?v=6"></script><script src="ops3.js?v=4"></script><script src="ops4.js?v=5"></script><script src="ops5.js?v=4"></script><script src="ops6.js?v=4"></script><script src="ops7.js?v=4"></script><script src="ops8.js?v=1"></script><script src="toolfix.js?v=1"></script>
 <script src="cases.js?v=5"></script><script src="instruments.js?v=4"></script><script src="pinfo.js?v=5"></script><script src="deep.js?v=5"></script><script src="notes.js?v=1"></script>
-<script type="module" src="ui.js?v=11"></script>
+<script type="module" src="ui.js?v=12"></script>
 <script src="guide.js?v=370" defer></script>
 <script src="nav.js?v=370" defer></script>
 <script src="../deeplink.js?v=1" defer></script><script src="../caseindex.js?v=373" defer></script><script src="../crosslink.js?v=370" data-sim="surgery" defer></script><script src="../casetab.js?v=370" data-sim="surgery" defer></script>
