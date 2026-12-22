@@ -36,6 +36,15 @@
   const SVD = [['$ lenticulostriate artery', 'Small deep arteries thicken under high pressure'], ['$ periventricular white matter', 'Starved white matter: slow thinking and walking'], ['$ thalamus', 'Small deep strokes'], ['$ putamen', 'And here']];
   const HD = [['$ caudate nucleus', 'Shrinks in Huntington disease'], ['$ putamen', 'Too much dopamine effect: chorea'], ['$ substantia nigra', 'Dopamine source: the drug empties its stores']];
   const DLB = [['Anterior commissure', 'Just below: the acetylcholine source is hit hard', 'Nucleus basalis area'], ['$ occipital lobe', 'Underactive: visual hallucinations'], ['$ substantia nigra', 'Lewy bodies: stiffness and slowness'], ['$ superior frontal gyrus', 'Attention comes and goes', 'Frontal cortex']];
+  const VENT = [['$ lateral ventricle', 'Infected CSF: pus settles at the back'], ['Third ventricle', 'The same infected fluid'], ['Fourth ventricle', 'Debris can block the way out'], ['$ choroid plexus', 'Makes the CSF; inflamed too']];
+  const TBM = [['Interpeduncular cistern', 'Thick exudate collects here'], ['Suprasellar cistern', 'And around the optic chiasm'], ['$ oculomotor nerve', 'Caught in the exudate: double vision'], ['$ abducens nerve', 'And this one'], ['Basilar artery (upper)', 'Arteries passing through inflame and clot: strokes', 'Basilar artery']];
+  const CRYPT = [['Subarachnoid space', 'Yeast and its capsule fill the CSF'], ['Superior sagittal sinus', 'CSF drains here: the capsule clogs the filters'], ['Optic nerves and chiasm', 'High pressure threatens vision'], ['Cisterna magna', 'Continuous with the lower back, where the needle goes']];
+  const TOXO = [LES('Ring-shaped abscess with swelling', 'Toxoplasma abscess'), ['$ putamen', 'Favorite site: the deep gray matter', 'Basal ganglia'], ['$ thalamus', 'And here']];
+  const SDE = [['Subdural space', 'Pus spreads freely in this space'], ['Falx cerebri', 'Pus tracks along the midline'], ['Anterior cranial fossa', 'The source: the frontal sinus', 'Frontal sinus'], LES('Cortex under the pus: swelling, seizures, clotted veins', 'Brain under the pus')];
+  const DAVF = [['$ transverse sinus', 'The fistula sits in its wall'], ['$ middle meningeal artery', 'Feeds it'], ['$ vein of Labb', 'Blood ran backward into cortical veins: the risk of a bleed', 'Vein of Labbé'], ['$ sigmoid sinus', 'The normal way out']];
+  const PCNSL = [LES('Dense lymphoma, often beside a ventricle', 'Lymphoma'), ['$ lateral ventricle', 'It hugs the ventricle walls'], ['Corpus callosum', 'Often crosses here'], ['Optic nerves and chiasm', 'The eye is involved in about 1 in 5', 'Eyes']];
+  const CAVM = [LES('A cluster of thin-walled blood caverns', 'Cavernous malformation'), ['$ superior temporal gyrus', 'Speech area close by: mapped before any surgery'], ['$ hippocampus', 'Iron in the rim irritates the cortex: seizures']];
+  const ADEM = [['$ centrum semiovale', 'Large, fluffy patches in the white matter', 'White matter'], ['$ thalamus', 'Deep gray matter is often hit too'], ['$ middle cerebellar peduncle', 'Brainstem and cerebellum'], ['Optic nerves and chiasm', 'Optic neuritis, often in both eyes']];
   const E = (say, L, o) => Object.assign({say, L}, o);
   const byType = (m, d) => S => m[S.type] || d;
 
@@ -215,5 +224,44 @@
     ddavp: E('Desmopressin or vasopressin replaces the hormone the pituitary no longer releases', BD, {v: 'b'}),
     press: E('Without brainstem tone the vessels relax: vasopressin holds the pressure', BD, {v: 'b'}),
     opo: E('The call is made early, by someone outside the treating team', BD, {v: 'b'}),
+    // ---- bleed and shift cases (cases7.js)
+    flat: E('Flat or head down, with fluids: the brain is pushed back out from inside', [LES('Scalp sunken by air pressure', 'Sunken flap'), ['Midbrain', 'Squeezed as the brain sinks: drowsy'], ['Third ventricle', 'Pushed past the midline']]),
+    cplasty: E('The bone goes back: the brain is protected and the pressure is equal again', [['$ frontotemporoparietal bone', 'Bone or implant fixed back', 'Bone flap'], LES('Protected again', 'Brain under the flap')], {v: 'w'}),
+    mma7: E('Blocking the artery that feeds the membranes lets the collection dry up', [['$ middle meningeal artery', 'Feeds the leaky membranes around the blood'], ['$ external carotid artery', 'The way in for the catheter'], LES('Slowly reabsorbed', 'Old subdural blood')], {v: 'a'}),
+    dsa7: E('The angiogram looks for a hidden aneurysm in the back circulation', [['Basilar artery (upper)', 'Tip and branches checked closely', 'Basilar artery'], ['$ PCA P1', 'Checked', 'Posterior cerebral artery'], ['Interpeduncular cistern', 'Where the blood sits'], ['Midbrain', 'The blood lies in front of it']], {v: 'a'}),
+    mri7: E('MRI shows old tiny bleeds and iron on the surface: amyloid in the vessel walls', [LES('Blood in one groove of the surface', 'Convexity bleed'), ['$ postcentral gyrus', 'Spreading tingling starts here', 'Sensory cortex'], ['$ occipital lobe', 'Amyloid favors the back of the brain']], {v: 'w'}),
+    // ---- the newest emergency cases (cases8.js): each treatment gets its own parts
+    csfV: E('CSF is drawn from the drain: more white cells and less glucose each day mean infection', VENT),
+    abxV: E('The antibiotics have to reach the infected CSF inside the ventricles', VENT),
+    swapV: E('The infected drain comes out: germs live in a film on the plastic, out of reach of antibiotics', [['Right lateral ventricle', 'Old drain out'], ['Left lateral ventricle', 'New drain at a clean site'], ['Third ventricle', 'Still needs draining']]),
+    ivtV: E('The antibiotic goes straight into the ventricle and spreads with the CSF', VENT),
+    pcrT: E('A large sample of CSF is needed: the germs are few and sit in the exudate at the base', TBM, {v: 'b'}),
+    ripe: E('Four drugs reach the thick exudate at the base of the brain', TBM, {v: 'b'}),
+    dexT: E('Dexamethasone calms the exudate that strangles nerves and arteries at the base', TBM, {v: 'b'}),
+    drainT: E('The exudate blocks the way out for CSF: a drain or shunt relieves the ventricles', [['$ lateral ventricle', 'Enlarged'], ['Third ventricle', 'Enlarged'], ['Fourth ventricle', 'Its outlets are blocked by exudate'], ['Interpeduncular cistern', 'Where the exudate sits']]),
+    cragC: E('The antigen test finds the capsule of the yeast in blood and CSF within minutes', CRYPT),
+    amphoC: E('Amphotericin and flucytosine kill the yeast in the CSF', CRYPT),
+    lpC: E('Removing CSF every day brings the pressure down: the yeast capsule clogs the outflow', CRYPT),
+    pyrT: E('The drugs starve the parasite of folate: the abscesses shrink within 2 weeks', TOXO),
+    mriT: E('If the spots have not shrunk by 2 weeks, it is probably lymphoma: biopsy', TOXO),
+    artT: E('HIV treatment rebuilds the immune system that keeps the parasite asleep in its cysts', TOXO),
+    craniE: E('Pus over the hemisphere and along the midline is washed out through a wide opening', SDE),
+    abxE: E('The antibiotics cover the germs of the sinuses and mouth', SDE),
+    dsaC: E('The angiogram is clean: blood moves through the caverns too slowly to show', CAVM, {art: 1}),
+    obsC: E('Watching is often right: the bleed is small and at low pressure', CAVM),
+    resC: E('The malformation comes out, with its iron-stained rim where that is safe', CAVM),
+    dsaD: E('The angiogram shows which arteries feed the fistula and whether blood runs backward into brain veins', DAVF, {v: 'v'}),
+    embD: E('Liquid embolic fills the connection between the arteries and the sinus wall', DAVF, {v: 'v'}),
+    surD: E('The vein carrying arterial blood is cut where it leaves the dura', DAVF, {v: 'v'}),
+    biopL: E('A needle takes a core of the mass: steroids first can melt it and hide the diagnosis', PCNSL),
+    workL: E('The search for lymphoma elsewhere: the eyes, the CSF and the rest of the body', PCNSL),
+    dexL: E('Steroids kill lymphoma cells within days, so the mass can vanish before it is named', PCNSL),
+    mtxL: E('High-dose methotrexate crosses into the brain and the CSF', PCNSL),
+    ritL: E('Rituximab tags the B cells of the lymphoma for destruction', PCNSL),
+    csfA: E('CSF and antibody tests separate ADEM from an infection', ADEM),
+    acyA: E('Infection is covered until the tests are back: on day 1 the two can look the same', ADEM),
+    ivmpA: E('High-dose steroid calms the attack on myelin in many places at once', ADEM),
+    ivigA: E('IVIG for the child who does not respond to the steroid', ADEM),
+    plexA: E('Plasma exchange removes the antibodies in the severe case', ADEM),
   };
 })();

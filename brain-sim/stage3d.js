@@ -527,5 +527,6 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   { const _i = intervene; intervene = function (k) { stop({cam: false}); return _i(k); }; }
   { const _s = start; start = function (o) { stop({cam: false}); IC = {}; return _s(o); }; }
   document.addEventListener('click', e => { if (st.on && e.target.closest && e.target.closest('#views button,#cut .chip,#slice .chip,#ivs .iv,.vb,#lay input')) { if (!e.target.closest('#s3lay')) stop({cam: false}); } }, true);
-  window.STAGE3D = {track, sync: (steps, i) => { try { run(steps, i); return st.on; } catch (e) { console.warn('stage3d', e); stop(); return false; } }, stop, get on() { return st.on; }, st, info, direct, find: at, halo, seek: s => { st.t0 = performance.now() - s * 1000; st.force = 1; if (st.cam) { st.cam.k = .999; } }};
+  window.STAGE3D = {track, sync: (steps, i) => { try { const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';   /* the camera is about to move: a hover note left on the screen would point at the wrong part */
+    run(steps, i); return st.on; } catch (e) { console.warn('stage3d', e); stop(); return false; } }, stop, get on() { return st.on; }, st, info, direct, find: at, halo, seek: s => { st.t0 = performance.now() - s * 1000; st.force = 1; if (st.cam) { st.cam.k = .999; } }};
 })();
