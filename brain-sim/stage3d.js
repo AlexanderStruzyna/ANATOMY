@@ -246,7 +246,7 @@
 #s3bar{position:absolute;pointer-events:auto;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;background:rgba(8,14,20,.9);border:1px solid #35566a;border-radius:10px;padding:6px 10px;color:#e6eef5;font-size:14px;line-height:1.25;box-sizing:border-box}
 #s3bar .sy{flex:1 1 100%;text-align:center;font-weight:700;color:#fff}#s3bar .n{white-space:nowrap;color:#b9c9d6}#s3bar .n b{color:#ffd08a}#s3bar .n.bad b{color:#ff8a7a}
 #s3bar button{font:600 13px "Source Sans 3",sans-serif;min-height:28px;padding:3px 10px;border-radius:8px;border:1px solid #2f6278;background:#143442;color:#eaf7fc;cursor:pointer}
-body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #evdpill,body.s3on #slbox,body.s3on #trav,body.s3on #bvrow,body.s3on #legend,body.s3on #calls,body.s3on #views,body.s3on #bctrav,body.s3on .hud>*:not(#ttl){display:none!important}
+body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #evdpill,body.s3on #slbox,body.s3on #trav,body.s3on #bvrow,body.s3on #legend,body.s3on #calls,body.s3on #views,body.s3on #bctrav,body.s3on .hud>*:not(#ttl){display:none!important}
 @media(max-width:600px){#s3lay .s3l{max-width:44%;padding:3px 6px;font-size:13px;line-height:1.15}#s3lay .s3l b{font-size:13px}#s3lay .s3l span{display:none}#s3bar{padding:4px 8px;font-size:13px}}`;
   document.head.appendChild(css);
   const lay = document.createElement('div'); lay.id = 's3lay'; lay.style.display = 'none'; lay.innerHTML = '<svg aria-hidden="true"><defs><marker id="s3ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd34a"/></marker></defs><g class="ar"></g><g class="ln"></g></svg><div class="bx"></div><div id="s3bar" role="status" aria-live="off"><span class="sy"></span><span class="nums" style="display:contents"></span><button type="button" class="rp">↻ Replay</button></div>';
@@ -436,10 +436,26 @@ body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #to
     return null;
   }
 
+  // a treatment without an acted-out scene of its own: the parts where it works (table in tx3d.js), each labeled with what changes there
+  function tx3d(I, k) {
+    let e = window.TX3D && window.TX3D[k]; if (typeof e === 'function') e = safe(() => e(I.S, I), null); if (!e) return null;
+    const sd = I.side || 1, nm = n => n[0] === '$' ? SN2(sd) + n.slice(1) : n[0] === '~' ? SN2(-sd) + n.slice(1) : n, short = n => { const x = find(n); return (x ? x.name : n).replace(/\s*\((?!CN )[^)]*\)/g, '').replace(/,.*$/, ''); };
+    const l = (e.L || []).map(x => x[0] === '@' ? {n: x[2] || 'Affected area', p: () => I.L, t: x[1], key: 1, cut: false} : {n: nm(x[0]), title: x[2] ? x[2] : short(nm(x[0])), t: x[1], cut: false}).filter(x => typeof x.p === 'function' ? !!I.L : !!at(x.n));
+    if (!l.length) { if (!I.L) return null; l.push({n: 'Affected area', p: () => I.L, key: 1, cut: false}); }
+    const ps = l.map(x => typeof x.p === 'function' ? x.p() : at(x.n)).filter(Boolean), c = ps.reduce((a, p) => a.add(p), v3(0, 0, 0)).multiplyScalar(1 / Math.max(1, ps.length)), sp = Math.max(2.6, ...ps.map(p => p.distanceTo(c))), tw = I.sp[1];
+    const cat = x => { const f = typeof x.p === 'function' ? null : find(x.n); return f ? String(f.cat || '') : ''; }, land = l.some(x => /landmark|Cranial nerves/i.test(cat(x))), stem = l.every(x => /Cranial nerves|Brainstem|Cisterns|Cortex/i.test(cat(x)) || /^(Medulla|Pons|Midbrain)/.test(x.n)), v = e.v || 'g';
+    const view = v === 'a' ? {th: .5 * sd, ph: 2.0, half: cl(sp + 2.4, 4.4, 7.4), tg: c, op: .07, clot: .2, on: 'art flow', drift: .14}
+      : v === 'v' ? {th: -sd * 1.3, ph: 1.4, half: 8.6, tg: v3(0, -1.9, -.8), op: .14, clot: .35, on: 'vein', drift: .1}
+      : v === 'w' ? Object.assign(V.whole(sd * 1.15, 1.2, '', 1), {cortv: 1, drift: .14})
+      : v === 'b' ? {th: sd * .7, ph: 1.74, half: cl(sp + 2.6, 5, 7.6), tg: c, op: .16, clot: .14, on: (stem ? '' : 'deep vent ') + 'land', drift: .18}
+      : {th: sd * .95, ph: 1.32, half: cl(sp + 3, 5.8, 8.4), tg: c, op: .13, clot: .14, on: 'deep vent' + (land ? ' land' : '') + (e.art ? ' art' : ''), drift: .22};
+    return {still: 1, view, segs: [{d: 7, t: [tw, tw], amp: [1, 1], say: e.say || 'Where this treatment works'}], labels: l.slice(0, 5).map((x, i) => Object.assign(x, {at: .7 + i * .7})), fx: () => ps.slice(0, 5).map(p => halo(p, .42))};
+  }
+
   function direct(I, s, i, n) {
     const S = I.S;
     if (i === 0) return {still: 1, real: 1, view: Object.assign(V.whole(.85, 1.25, 'art', 1), {cortv: 1, drift: .35}), segs: [{d: 6, t: [0, 0], amp: [.01, .01], say: 'The brain before it happened'}]};
-    if (s.tx) return txAct(I, s.tx, s.t) || whereAct(I, 'Where this treatment works', {still: 1});
+    if (s.tx) return txAct(I, s.tx, s.t) || tx3d(I, s.tx) || whereAct(I, 'Where this treatment works', {still: 1});
     if (s.role === 'cause') return causeAct(I);
     if (s.role === 'organ') return organAct(I);
     if (s.role === 'press') return pressAct(I);
