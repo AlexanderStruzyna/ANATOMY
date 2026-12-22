@@ -339,6 +339,7 @@ export class Stage {
   loop(now) {
     requestAnimationFrame(this.loop); if (document.hidden || !this.op) return; const dt = Math.min(.05, (now - (this.last || now)) / 1000); this.last = now; if (this.paused) return; this.time = (this.time || 0) + dt; G.uTime.value = this.time; this.o.onTick && this.o.onTick(dt);
     if (this.tw) { const w = this.tw; w.t += dt / 1.3; const k = ease(w.t); this.cam.position.lerpVectors(w.p0, w.p1, k); this.ctl.target.lerpVectors(w.a0, w.a1, k); this.cam.up.lerpVectors(w.u0, w.u1, k).normalize(); if (w.t >= 1) this.tw = null; this.dirty = 2; }
+    if (this.playing && !this.tw && !this.user && !this.inside && this.step > 1) { const o = this.cam.position.clone().sub(this.ctl.target); o.applyAxisAngle(this.F.N, Math.cos(this.time * .3) * .014 * dt).multiplyScalar(1 - .0035 * dt); this.cam.position.copy(this.ctl.target).add(o); this.dirty = Math.max(1, this.dirty); } // a slow drift and push-in while a step plays
     this.ctl.update(); G.uBeat.value = this.op.beat ? clamp(this.state.beat ?? 1) : 1; const live = this.playing || (this.op.beat && (this.state.beat ?? 1) > 0) || (this.moving.length && Object.values(this.obj).some(o => o.live && o.v > .02)); if (live && this.step >= 0) { this.beat = this.op.beat; this.apply(); this.dirty = Math.max(1, this.dirty); }
     if (this.dirty > 0) { this.dirty--; this.render(); }
   }
