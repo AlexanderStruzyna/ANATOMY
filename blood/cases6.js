@@ -1,7 +1,7 @@
 // A sixth set of cases (2026-12-21): central line infections, a gap in the ICU infections seen through the laboratory.
 // Staphylococcus aureus bacteremia from a central line, and candidemia in a patient on parenteral nutrition.
 // US English and US units (glucose in mg/dL). Guidance: IDSA 2009 catheter-related bloodstream infection guideline
-// (Mermel et al.), IDSA 2016 candidiasis guideline (Pappas et al.), 2021 Surviving Sepsis Campaign.
+// (Mermel et al.), IDSA 2016 candidiasis guideline (Pappas et al.), 2026 Surviving Sepsis Campaign.
 (function () {
   const C = window.BCASES, TX = window.BTX; if (!C || !TX) return;
   const G = window.BGROUPS;

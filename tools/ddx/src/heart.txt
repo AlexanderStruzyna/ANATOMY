@@ -91,7 +91,7 @@
 - !Aortic dissection | Tearing pain to the back, unequal arm BPs.
 - Tamponade | Effusion on echo with chamber collapse.
 = CT pulmonary angiogram showing a filling defect (or a V/Q scan in pregnancy or kidney failure); in unstable patients, bedside echo with a dilated RV and McConnell sign supports immediate treatment.
-* Risk-stratify by BP (high risk = hypotension), RV strain and troponin (intermediate), and PESI score for outpatient care.
+* Risk-stratify by BP (high risk = hypotension), RV strain and troponin (intermediate), and PESI score for outpatient care. The 2026 AHA/ACC guideline calls these categories A (no symptoms) to E (shock or arrest).
 
 ## hfref | Decompensated heart failure
 @ heart: hfref myocarditis peripartum hfpef

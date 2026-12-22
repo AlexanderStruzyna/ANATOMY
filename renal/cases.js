@@ -114,7 +114,7 @@ export const CASES = [
     hydro:'R', vis:{hydro:'R', stones:[{at:'upj', side:'R', type:'struvite'}], kid:{side:'R', pyelo:0.7, swell:1}, urine:'#d0b070', urineA:0.85}, level:'kidney', focus:'k_cal', img:'hydro_us',
     find:['Sepsis plus an obstructed kidney: pus under pressure, antibiotics alone will not reach it', 'Hydronephrosis: dilated pelvis and calyces, blunted papillae'],
     dx:['Ultrasound or CT: hydronephrosis and stone', 'Blood and urine cultures'],
-    mgmt:['Sepsis bundle: cultures, antibiotics within 1 h, balanced fluids, vasopressor to MAP 65', 'Emergency decompression: percutaneous nephrostomy or retrograde ureteral stent', 'Definitive stone removal later, after infection resolves'],
+    mgmt:['Sepsis bundle: cultures, antibiotics within 1 h, balanced fluids, vasopressor to MAP 65 (60 to 65 at first from age 65)', 'Emergency decompression: percutaneous nephrostomy or retrograde ureteral stent', 'Definitive stone removal later, after infection resolves'],
     pearl:'An obstructed infected kidney is one of the few true urological emergencies: drain it tonight.',
     tx:{steps:[['cultures'], ['abx'], ['lr'], ['norepi', 'lr'], ['neph', 'stent'], ['urology']], harm:{urology:'Definitive stone surgery (ureteroscopy, lithotripsy) during active infection risks overwhelming sepsis: drain first.', tamsulosin:'Waiting for an infected obstructed stone to pass is dangerous.'}}},
   {id:'staghorn', g:'Obstruction and stones', n:'Staghorn calculus (struvite) with recurrent UTI', sum:'Branched stone filling the pelvis and calyces; Proteus; alkaline urine.',

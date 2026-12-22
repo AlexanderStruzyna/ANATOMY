@@ -1,9 +1,9 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=360';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=360';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=360';
-import {VS} from './path.js?v=360';
+import {Sx, pbw, baseVent} from './phys.js?v=380';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=380';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=380';
+import {VS} from './path.js?v=380';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -138,11 +138,15 @@ export const TX = {
     if (d.bronchospasm) { after(15, () => { ramp(P(), 'R', Math.max(6, P().R * 0.75), 30); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.75), 30); ramp(VS, 'spasm', VS.spasm * 0.6, 25); }); return 'Steroids take hours to work (time-lapse): they reduce airway inflammation and relapse. Give early.'; }
     if (d.pcp) { ramp(P(), 'shunt', P().shunt * 0.9, 30); return 'Prednisone 40 mg twice daily, tapered over 21 days, when PaO2 is under 70 or the A–a gradient is 35 or more: lowers mortality in moderate to severe PCP.'; }
     if (d.covid) { ramp(VS, 'ggo', VS.ggo * 0.75, 40); ramp(P(), 'shunt', P().shunt * 0.85, 40); return 'Dexamethasone 6 mg daily for 10 days lowers mortality in COVID-19 patients needing oxygen (RECOVERY).'; }
+    if (d.flu) return {harm:'Not in influenza pneumonia: steroids are linked with more deaths and more secondary infection. The ATS 2025 pneumonia guideline leaves influenza out of its steroid advice.'};
     if (d.acei) return {mid:'Steroids do little in bradykinin angioedema.'};
     if (d.fungal) return {harm:'Steroids switch off the macrophages that are holding back the mold.'};
     if (d.angio) { return 'Steroids help the late phase of anaphylaxis a little; they do not treat airway swelling now. Epinephrine first.'; }
     if (d.dah) { after(8, () => { [0, 1, 2, 3, 4].forEach(i => ramp(VS.cons, i, VS.cons[i] * 0.3, 40, i)); ramp(VS, 'ggo', VS.ggo * 0.5, 40); ramp(P(), 'shunt', Math.max(0.08, P().shunt * 0.6), 40); }); return 'Pulse methylprednisolone 1 g IV daily for 3 days (time-lapse), with plasma exchange and cyclophosphamide or rituximab: stops the immune attack on the alveolar capillaries.'; }
     if (d.ipf) { return {mid:'Commonly given for IPF exacerbation, but the evidence is weak. Goals-of-care conversation matters as much.'}; }
+    if (d.infection && d.pna != null && !d.aspiration && !d.bpf) {
+      if (Sx.intubated || Sx.meds.drips.norepi || ['hfnc', 'niv'].includes(Sx.dev)) { ramp(P(), 'shunt', P().shunt * 0.9, 40); return 'Severe community-acquired pneumonia (needs a ventilator, high-flow oxygen or a vasopressor): the ATS 2025 guideline suggests a steroid. The trial dose was hydrocortisone 200 mg a day, started early (CAPE COD). Watch the glucose.'; }
+      return {mid:'Non-severe community-acquired pneumonia: the ATS 2025 guideline recommends against steroids. They are suggested only when it is severe (ventilator, high-flow oxygen or vasopressors), and not in influenza.'}; }
     if (d.stridorRisk) return 'Steroids before extubation can reduce post-extubation stridor in high-risk patients.';
     return {mid:'No clear indication for steroids here.'}; }},
   mag:{n:'Magnesium sulfate 2 g IV over 20 min', grp:'Medication', fx() { if (DX().asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.85), 10); ramp(P(), 'Rexp', Math.max(7, P().Rexp * 0.85), 10); ramp(VS, 'spasm', VS.spasm * 0.8, 10); Sx.mapDrug = (Sx.mapDrug || 0) - 5; after(30, () => Sx.mapDrug += 5); return 'IV magnesium relaxes bronchial smooth muscle: a guideline add-on in severe asthma not responding to nebulizers. Watch for hypotension and flushing.'; } return {mid:'Not indicated here.'}; }},
@@ -176,7 +180,7 @@ export const TX = {
     if (d.pe) { Sx.mapDrug = (Sx.mapDrug || 0) + 4; return {mid:'In massive PE a small bolus (≤ 500 mL) may help; more overdistends the RV and worsens shock. Pressors and reperfusion instead.'}; }
     if (d.ards) { Sx.mapDrug = (Sx.mapDrug || 0) + 6; ramp(VS, 'ards', Math.min(1, VS.ards + 0.05), 10); return {mid:'Fluids if shocked, but every extra liter worsens ARDS lung water: reassess each bolus.'}; }
     P().preload = Math.max(0, P().preload - 0.2); Sx.mapDrug = (Sx.mapDrug || 0) + 10; return 'Fluid bolus: better venous return, so positive pressure ventilation drops the blood pressure less.'; }},
-  norepi:{n:'Norepinephrine infusion', grp:'Medication', fx() { if (Sx.meds.drips.norepi) bump('norepi', 3); else setDrip('norepi', 0.08); P().vasoTone = Math.max(P().vasoTone, 1); return 'Norepinephrine now ' + Sx.meds.drips.norepi + ' mcg/kg/min (adjust in 💉 Drips). ' + 'Norepinephrine raises vascular tone (and RV perfusion pressure in PE). Target MAP ≥ 65.'; }},
+  norepi:{n:'Norepinephrine infusion', grp:'Medication', fx() { if (Sx.meds.drips.norepi) bump('norepi', 3); else setDrip('norepi', 0.08); P().vasoTone = Math.max(P().vasoTone, 1); return 'Norepinephrine now ' + Sx.meds.drips.norepi + ' mcg/kg/min (adjust in 💉 Drips). ' + 'Norepinephrine raises vascular tone (and RV perfusion pressure in PE). Target MAP 65; in septic shock 60 to 65 is the suggested first target from age 65.'; }},
   sedate:{n:'Deeper sedation (propofol + fentanyl)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Deep sedation without a secured airway stops breathing.'}; Sx.meds.hold = false; if (!Sx.meds.drips.fentanyl) setDrip('fentanyl', 50); else bump('fentanyl', 1); if (Sx.meds.drips.propofol) bump('propofol', 2); else if (Sx.meds.drips.ketamine) bump('ketamine', 3); else setDrip('propofol', 25); return 'Deeper sedation (analgesia first, then sedative; see 💉 Drips): less effort, less dyssynchrony, less oxygen use. Lowers blood pressure. Aim for the lightest sedation that works once stable.'; }},
   paralyse:{n:'Neuromuscular blocker (cisatracurium)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Paralysis without a secured airway is fatal.'}; Sx.meds.hold = false; if (P().sedation < 0.8) { if (Sx.meds.drips.propofol) setDrip('propofol', Math.max(40, Sx.meds.drips.propofol)); else setDrip('propofol', 40); setDrip('fentanyl', Math.max(100, Sx.meds.drips.fentanyl || 0)); } giveBolus('none', 'Cisatracurium 0.15 mg/kg IV', {map:0}); setDrip('cis', 2); P().VO2 *= 0.92; if (DX().ards) return 'Paralysis (with deep sedation): stops double triggering and big effort-driven tidal volumes. Consider early in severe ARDS (P/F < 150) with dyssynchrony; not routine (ROSE).'; return 'Paralyzed: the ventilator does all the breathing. Must be deeply sedated.'; }},
   wake:{n:'Sedation hold (spontaneous awakening trial)', grp:'Medication', fx() { Sx.meds.hold = true; if (Sx.meds.drips.cis) setDrip('cis', 0); P().sedation = 0.1; P().paralysed = false; return 'Sedation off: is the patient awake, following commands, coughing? Daily awakening plus breathing trials ("wake up and breathe") shorten ventilation.'; }},
@@ -186,7 +190,7 @@ export const TX = {
     if (d.pe && d.noLysis) return {harm:'Thrombolysis is contraindicated here (' + d.noLysis + '): risk of fatal bleeding. Use catheter-directed or surgical embolectomy, or ECMO.'};
     if (d.pe && Sx.arrest) { for (const c of VS.clots) ramp(c, 'k', 0.1, 20); ramp(P(), 'alveolarDead', 0.05, 20); ramp(P(), 'CO0', 4.8, 20); ramp(P(), 'MAP0', 85, 20); ramp(VS, 'pah', 0.15, 20); d.lysed = true;
       return 'Alteplase 50 mg bolus during CPR for suspected PE arrest. Keep doing CPR for 60–90 minutes after lysis: it needs time and circulation to work. Then check for ROSC.'; }
-    if (d.pe && d.massive) { d.lysed = true; for (const c of VS.clots) ramp(c, 'k', 0.08, 25); ramp(P(), 'alveolarDead', 0.05, 25); ramp(P(), 'CO0', 5.0, 25); ramp(P(), 'MAP0', 88, 25); ramp(P(), 'HR0', 95, 25); ramp(VS, 'pah', 0.1, 25); return 'Alteplase for massive (high-risk) PE with shock: the clot dissolves, the RV unloads, blood pressure and EtCO2 rise. Bleeding risk about 10% major, 1–2% intracranial.'; }
+    if (d.pe && d.massive) { d.lysed = true; for (const c of VS.clots) ramp(c, 'k', 0.08, 25); ramp(P(), 'alveolarDead', 0.05, 25); ramp(P(), 'CO0', 5.0, 25); ramp(P(), 'MAP0', 88, 25); ramp(P(), 'HR0', 95, 25); ramp(VS, 'pah', 0.1, 25); return 'Alteplase for massive (high-risk, category E) PE with shock, after checking for recent surgery, stroke, brain bleed or active bleeding: the clot dissolves, the RV unloads, blood pressure and EtCO2 rise. Bleeding risk about 10% major, 1–2% intracranial.'; }
     if (d.pe) return {harm:'Systemic lysis for a PE without shock: bleeding risk outweighs benefit (consider only if deteriorating).'};
     return {harm:'Thrombolysis without an indication: dangerous bleeding risk.'}; }},
   doac:{n:'Oral anticoagulant (apixaban / rivaroxaban)', grp:'Medication', fx() { const d = DX();
@@ -195,7 +199,7 @@ export const TX = {
     if (d.massive) return {harm:'Tablets do nothing quickly for a PE in shock: reperfuse.'};
     return {mid:'No indication for full anticoagulation here.'}; }},
   lmwh:{n:'Low-molecular-weight heparin (enoxaparin 1 mg/kg twice daily)', grp:'Medication', fx() { const d = DX();
-    if (d.pe) { for (const c of VS.clots) ramp(c, 'k', Math.max(0.35, c.k - 0.25), 40); return 'LMWH: the anticoagulant of choice in pregnancy and cancer-associated clots; no monitoring needed for most. Avoid if lysis or a procedure may be needed soon (use unfractionated heparin).'; }
+    if (d.pe) { for (const c of VS.clots) ramp(c, 'k', Math.max(0.35, c.k - 0.25), 40); return 'LMWH: preferred over unfractionated heparin for most PE (AHA/ACC 2026), and the choice in pregnancy; no monitoring needed for most. If lysis or a procedure is likely soon, or the kidneys are failing, unfractionated heparin is easier to stop and reverse.'; }
     return {mid:'Prophylactic dose only here.'}; }},
   cdt:{n:'Catheter-directed or surgical embolectomy', grp:'Procedure', fx() { const d = DX();
     if (d.pe && (d.massive || d.noLysis)) { for (const c of VS.clots) ramp(c, 'k', 0.06, 15); ramp(P(), 'alveolarDead', 0.05, 15); ramp(P(), 'CO0', 5.0, 15); ramp(P(), 'MAP0', 86, 15); ramp(P(), 'HR0', 98, 15); ramp(VS, 'pah', 0.1, 15); d.lysed = true;
