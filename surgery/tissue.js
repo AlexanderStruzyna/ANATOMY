@@ -8,6 +8,7 @@ const V3 = THREE.Vector3, V4 = THREE.Vector4;
 export const G = {                                   // uniforms shared by all soft tissue
   uHc:{value:Array.from({length:NH}, () => new V4(0, 0, 0, 0))}, uHv:{value:Array.from({length:NH}, () => new V4())}, uHn:{value:0},
   uBr:{value:new V3()}, uBeat:{value:1}, uO:{value:new V3()}, uN:{value:new V3(0, 0, 1)}, uDeep:{value:12}, uTime:{value:0}, uScope:{value:0},
+  uTc:{value:Array.from({length:4}, () => new V4(0, 0, 0, 0))}, uTv:{value:Array.from({length:4}, () => new V4())},   // where an instrument touches: centre + reach, push or lift + kind (1 burn, 2 squeeze)
 };
 // c1, c2 = two shades; pat: 0 mottled 1 serosa with vessels 2 fibres 3 lobules 4 bone 5 lung 6 cloth 7 skin 8 mesh 9 brain
 const T = {
@@ -109,7 +110,7 @@ float sgV(vec3 p){vec3 w=vec3(sgN(p*.8+3.),sgN(p*.8+17.),sgN(p*.8+31.))-.5;vec3 
 `;
 const VDEF = `
 uniform vec4 uHc[${NH}];uniform vec4 uHv[${NH}];uniform float uHw[${NH}];uniform int uHn;
-uniform vec4 uPc[3];uniform vec4 uPd[3];uniform vec4 uPa[3];uniform vec3 uBr;uniform float uTime,uPul,uBeat;
+uniform vec4 uPc[3];uniform vec4 uPd[3];uniform vec4 uPa[3];uniform vec3 uBr;uniform float uTime,uPul,uBeat;uniform vec4 uTc[4];uniform vec4 uTv[4];
 #ifdef SG_REST
 attribute vec3 rest;
 #endif
@@ -117,10 +118,11 @@ attribute float aG;varying float vG;varying vec3 vP;varying vec3 vW;
 vec3 sgDef(vec3 o){vec3 p=o;
  for(int i=0;i<3;i++){if(uPa[i].w>0.){vec3 q=p-uPc[i].xyz;float d=dot(q,uPd[i].xyz);if(length(q)<uPd[i].w){float f=(1.-smoothstep(uPc[i].w*.35,uPc[i].w,abs(d)))*uPa[i].w;p-=uPa[i].xyz*dot(q,uPa[i].xyz)*f*.93;}}}
  for(int i=0;i<uHn;i++){float w=uHw[i];if(uHc[i].w>0.&&w>0.){vec3 q=o-uHc[i].xyz;float d=length(q)/uHc[i].w;if(d<1.){float f=1.-d*d;f*=f*w;p+=uHv[i].w>.5?q*uHv[i].x*f:uHv[i].xyz*f;}}}
+ for(int i=0;i<4;i++){if(uTc[i].w>0.){vec3 q=p-uTc[i].xyz;float d=length(q)/uTc[i].w;if(d<1.){float f=1.-d*d;p+=uTv[i].xyz*f*f;}}}
  return p+uBr*(sin(uTime*1.3)*.5+.5);}
 `;
 const FCLIP = `
-varying float vG;varying vec3 vP;varying vec3 vW;uniform float uGrow;
+varying float vG;varying vec3 vP;varying vec3 vW;uniform float uGrow;uniform vec4 uTc[4];uniform vec4 uTv[4];
 uniform vec4 uCp[12];uniform vec4 uCs[2];uniform vec2 uCm;uniform vec2 uCw;
 bool sgIn(int k,vec3 p){bool in0=true;for(int i=0;i<6;i++){vec4 c=uCp[k*6+i];if(dot(c.xyz,c.xyz)>.01&&dot(p,c.xyz)>c.w)in0=false;}if(uCs[k].w>0.&&distance(p,uCs[k].xyz)>uCs[k].w)in0=false;return in0;}
 void sgClip(){if(vG>uGrow)discard;
@@ -207,6 +209,9 @@ vec3 sgBump(vec3 vp,vec3 n,float h){vec3 sx=dFdx(vp),sy=dFdy(vp);vec3 r1=cross(s
       .replace('#include <opaque_fragment>', `
  float sgD=dot(uO-vW,uN);float sgK=mix(1.-.62*smoothstep(1.5,uDeep,sgD),1.,uScope);
  outgoingLight*=sgK;outgoingLight+=diffuseColor.rgb*vec3(.10,.028,.02)*(1.-uScope*.5);
+ for(int i=0;i<4;i++){if(uTc[i].w>0.){float d=distance(vW,uTc[i].xyz+uTv[i].xyz);float a=1.-smoothstep(0.,uTc[i].w*.55,d);outgoingLight*=1.-.3*a*a;
+  if(uTv[i].w>1.5)outgoingLight=mix(outgoingLight,outgoingLight*.6+vec3(.5,.46,.42)*sgK,.55*(1.-smoothstep(.1,.5,d)));
+  else if(uTv[i].w>.5)outgoingLight=mix(outgoingLight,vec3(.09,.06,.045),.85*(1.-smoothstep(.06,.26,d)));}}
  #ifndef SG_DRY
  {float fr=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.5);outgoingLight+=diffuseColor.rgb*vec3(.55,.16,.12)*fr*.4*sgK;}
  #endif

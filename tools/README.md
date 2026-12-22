@@ -82,3 +82,6 @@ Three checks live in `tools/surgery/` and run inside a Playwright page that load
 
 ### Surgery simulator: cutaway
 `surgery/cutview.js` (class `CutView`, used through `Stage.setCut(mode, off)`) draws a solid slice across or along the incision at any step. It clips every tissue material with one plane, fills each cut structure by stencil (hollow classes get a wall and a lumen from the `WALL` and `FILL` tables), and draws skin, fat, muscle band and filling from the outline of the body surface. Structures of the region that the operation does not show are taken from the packs as cut faces only. Per operation, `cut:{no:/regex/, wall:{key:[thickness, color]}, fill:{...}}` in the `OP` entry overrides what is drawn. Each cut face is a quad sized to its own section, which keeps weak graphics cards fast; structures that move with soft handles get a wider margin.
+
+### Surgery simulator: tissue reacting to instruments
+`stage.js` passes up to four contact points per frame to the tissue shader (`G.uTc` centre and reach, `G.uTv` push or lift and kind). By instrument kind the tissue dents (suction, retractors), rises into the jaws (forceps, graspers), blanches (clamps, staplers) or darkens (cautery), and a pushing tip sinks with the dent. `S.noTouch = 1` turns it off for a side-by-side check.
