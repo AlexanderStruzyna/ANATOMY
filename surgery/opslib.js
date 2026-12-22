@@ -35,5 +35,20 @@
   window.TRO = function (ports, sizes) { var o = {}; ports.forEach(function (p, i) { o['t_' + p] = {ty:'tool', k:'trocar', at:{port:p}, d:[0, 0, 1], port:1, soft:0, sc:(sizes && sizes[i]) || .8, nm:p === 'cam' ? 'Camera port' : 'Working port'}; }); return o; };
   S.air = function (d, w, ports, o) { return Object.assign({t:'Ports and pneumoperitoneum', d:d, w:w, i:'trocar', ph:'Open', cam:{b:'side', el:34, az:-30, d:62}, a:[['insuf', 1, .05, .55]].concat(ports.map(function (p, i) { return ['t_' + p, 1, .5 + i * .08, .66 + i * .08]; })), u:[['scalpel', {pts:[{port:'cam'}, {port:'cam'}]}, .01, .1, {still:1}]].slice(0, 0), dur:8}, o); };
   S.lapclose = function (d, w, ports, o) { return Object.assign({t:'Let the gas out and close', d:d, w:w, i:'needle', ph:'Close', cam:{b:'side', el:40, az:-25, d:60}, a:ports.map(function (p, i) { return ['t_' + p, 0, .05 + i * .06, .2 + i * .06]; }).concat([['insuf', 0, .45, .9]]), dur:7}, o); };
-  window.OP = function (o) { window.SURG_OPS.push(o); };
+  // more of the real anatomy around each field: named arteries, veins and nerves from the body's own center lines.
+  // They are added to an operation unless it already draws that line itself. Only fixed structures: lines do not follow organs that are moved.
+  var PLV = 'ut_R ut_L iia_R iia_L eia_R eia_L eiv_R eiv_L iepi_R iepi_L obt_R obt_L svesa_R svesa_L gona_R gona_L gonv_R gonv_L', PLN = 'n_obt_R n_obt_L n_gf_R n_gf_L p_shp n_hyp_R n_hyp_L',
+    NKV = 'stha_R stha_L itha_R itha_L cca_R cca_L ij_R ij_L ej_R ej_L ajv_R ajv_L sthv_R sthv_L eca_R ling_R fac_R', NKN = 'cn10_R cn10_L cn10_rl_R cn10_rl_L cn10_sle_R cn10_sle_L cn12_R n_ansa_s_R n_ansa_i_R n_phr_R n_phr_L symp_R',
+    CHV = 'ita_R ita_L azygos brona_R brona_L', CHN = 'n_phr_R n_phr_L cn10_R cn10_L cn10_rl_L',
+    X = {rhemi:['gona_R gonv_R', ''], hartmann:['gona_L gonv_L iia_L eia_L', 'p_shp n_hyp_L'], openappy:['iepi_R dcia_R', 'n_iin_R n_ihy_R'],
+      aaa:['ima ra_R ra_L rv_R rv_L gona_R gona_L gonv_L luma2_R luma2_L luma3_R luma3_L luma4_R luma4_L lumv3_L iia_R iia_L', 'p_shp n_hyp_R n_hyp_L symp_L'], nephrectomy:['adrv_L gona_L gonv_L luma2_L lumv2_L ima iphr_L sma', 'n_ihy_L n_iin_L n_gf_L'],
+      hyster:[PLV, PLN], csection:[PLV, 'n_iin_R n_iin_L n_ihy_R n_ihy_L'], kidtx:['iia_R iepi_R dcia_R gona_R gonv_R obt_R svesa_R', 'n_gf_R n_lfcn_R n_fem_R n_obt_R'],
+      thyroid:[NKV, NKN], trach:['itha_R itha_L ajv_R ajv_L cca_R cca_L ij_R ij_L bct', 'cn10_rl_R cn10_rl_L cn10_R cn10_L'], cric:['stha_R stha_L ajv_R ajv_L cca_R cca_L', 'cn10_sle_R cn10_sle_L cn10_rl_R cn10_rl_L'], cea:['stha_R ling_R fac_R occa_R apha_R facv_R ej_R', 'cn10_sle_R n_ansa_i_R cn7_marginal_R cn7_cervical_R n_ga_R symp_R'], acdf:['stha_R itha_R cca_R ij_R vert_R vert_L', 'cn10_R cn10_rl_R cn10_sle_R symp_R n_ansa_s_R'],
+      cabg:['ita_R azygos', CHN], avr:[CHV, CHN],
+      tha:['sglut_R iglut_R', 'n_sgl_R n_igl_R n_pfc_R n_fem_R n_obt_R n_qf_R n_oi_R n_pir_R'], tka:['slg_R smg_R ilg_R img_R mgen_R dgen_R pop_R popv_R gsv_R', 'n_tib_R n_cfn_R n_saph_R n_ipb_R'],
+      fasc:['ata_R pta_R pera_R atv_R ptv_R gsv_R ssv_R', 'n_dfn_R n_sfn_R n_tib_R n_sur_R n_saph_R n_cfn_R'], embol:['lcfa_R mcfa_R sepi_R scia_R epud_R iepi_R dcia_R', 'n_lfcn_R n_gf_f_R n_saph_R'], ctr:['rad_R dpa_arch_R dig2_R dig3_R dig4_R', 'n_pdig_m_1_R n_pdig_m_2_R n_pdig_m_3_R n_mpcb_R n_udb_R'],
+      disc:['luma4_R luma4_L lumv3_R lumv3_L', 'sn_L4_R sn_L5_R sn_S1_R sn_L4_L sn_L5_L mbr_L4_R mbr_L5_R']};
+  window.OP = function (o) { var x = X[o.id]; if (x) { var used = {}, add = function (obj, keys, nerve) { for (var k in obj) { var v = obj[k]; used[Array.isArray(v) ? v[0] : v] = 1; } keys.split(' ').forEach(function (k) { if (k && !used[k]) { used[k] = 1; obj['x_' + k] = nerve ? [k, 'nerve', {}] : [k, null, {}]; } }); };
+      o.ves = o.ves || {}; o.nerves = o.nerves || {}; add(o.ves, x[0], 0); add(o.nerves, x[1], 1); }
+    window.SURG_OPS.push(o); };
 })();

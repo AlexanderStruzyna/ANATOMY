@@ -54,6 +54,9 @@ A new cutaway scene needs an entry in `cutsites.js` and one in `cutwhy.js` (kidn
 cutaway still works, only without the body view or the tabs. After an edit bump every `?v=` on these files.
 
 ## Surgery simulator (surgery/)
+
+Deeper layer: `surgery/deep.js` holds, per operation id, the pathophysiology chain (`p`), physiology on the table (`ph`), key anatomy (`an`), technique (`te`) and trouble on the table (`ba`). Every operation needs an entry. `opslib.js` adds fixed named vessels and nerves to a field (table `X` in `OP`); only add lines for structures that do not move during that operation, because center lines do not follow retracted organs.
+
 Models: `cd tools && npm i meshoptimizer@1.3.0 && node surgery/build.mjs` (packs `skin, belly, pelvis, chest, neck, head, spine, leg, arm` +
 `parts.json`, `lines.json`). All parts share the BodyParts3D body coordinates in cm.
 

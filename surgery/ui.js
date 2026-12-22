@@ -1,8 +1,8 @@
 // Surgery simulator: wiring. Holds the open operation and step, plays it, and fills the side menu:
 // Cases (the patient and the steps), Explore (find any structure or incision), Instruments, Operate (do it yourself), About.
 import * as THREE from './three.module.min.js';
-import {Stage, nameIndex, studio} from './stage.js?v=2';
-import {makeTool} from './tools3d.js';
+import {Stage, nameIndex, studio} from './stage.js?v=3';
+import {makeTool} from './tools3d.js?v=3';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -67,7 +67,16 @@ function narrate() {
   $('#nar').innerHTML = `<h2><span class="ph">${esc(s.ph)}</span>${A.i + 1}. ${esc(s.t)}</h2><p>${esc(s.d)}</p>${s.w ? `<p class="why"><b>Why:</b> ${esc(s.w)}</p>` : ''}${s.dn ? `<p class="dn"><b>Watch out:</b> ${esc(s.dn)}</p>` : ''}<div>${tools.map(toolChip).join('')}</div>`;
   $('#nar').scrollTop = 0; thumbs($('#nar'));
 }
-function speak() { if (!A.read || !window.speechSynthesis || A.om) return; speechSynthesis.cancel(); const s = A.op.steps[A.i], u = new SpeechSynthesisUtterance(`${s.t}. ${s.d} ${s.w || ''} ${s.dn || ''}`); u.lang = 'en-US'; u.rate = 1; speechSynthesis.speak(u); }
+// read aloud: the most natural voice the device offers (neural and enhanced voices first), spoken one sentence at a time with short pauses
+const VRANK = [/natural|neural/i, /premium|enhanced|siri/i, /^Google US English/i, /\b(Ava|Evan|Zoe|Joelle|Nathan|Allison|Samantha|Aria|Jenny|Guy|Michelle)\b/i, /Google/i];
+function voices() { return (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en/i.test(v.lang)); }
+function bestVoice() { const L = voices(), want = get('surgery:voice'); if (!L.length) return null; const w = want && L.find(v => v.name === want); if (w) return w; const sc = v => { let s = 0; VRANK.forEach((r, i) => { if (r.test(v.name)) s = Math.max(s, 50 - i * 8); }); if (/en[-_]US/i.test(v.lang)) s += 6; if (/compact|eloquence|espeak|Albert|Bad News|Bells|Boing|Bubbles|Cellos|Jester|Organ|Trinoids|Whisper|Zarvox|Fred|Junior|Ralph|Kathy|Superstar|Wobble|Good News|Rocko|Grandma|Grandpa|Eddy|Flo|Reed|Sandy|Shelley/i.test(v.name)) s -= 40; return s; }; return L.slice().sort((a, b) => sc(b) - sc(a))[0]; }
+const sayText = t => t.replace(/\bmm Hg\b/g, 'millimeters of mercury').replace(/(\d)\s*cm\b/g, '$1 centimeters').replace(/(\d)\s*mm\b/g, '$1 millimeters').replace(/(\d)\s*mL\b/g, '$1 milliliters').replace(/\bmg\/dL\b/g, 'milligrams per deciliter').replace(/(\d)\s*mg\b/g, '$1 milligrams').replace(/(\d) to (\d)/g, '$1 to $2').replace(/\bIV\b/g, 'I V').replace(/\bICU\b/g, 'I C U').replace(/\bCT\b/g, 'C T').replace(/\s*\(([^)]{1,60})\)/g, ', $1,');
+let sayN = 0;
+function speak() { if (!A.read || !window.speechSynthesis || A.om) return; speechSynthesis.cancel(); const s = A.op.steps[A.i], v = bestVoice(), id = ++sayN, parts = [s.t + '.', ...sayText(`${s.d} ${s.w || ''} ${s.dn ? 'Caution. ' + s.dn : ''}`).match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []].map(x => x.trim()).filter(Boolean);
+  parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US'; u.rate = +(get('surgery:rate') || .96); u.pitch = 1; if (i === 0) u.rate *= .94; speechSynthesis.speak(u); }); }
+function voicePick() { const el = $('#bVoice'); if (!el) return; const L = voices(), b = bestVoice(); el.hidden = !A.read || L.length < 2; el.innerHTML = L.map(v => `<option value="${esc(v.name)}"${b && v.name === b.name ? ' selected' : ''}>${esc(v.name.replace(/Microsoft |Online \(Natural\) - .*| \(.*?\)$/g, m => /Natural/.test(m) ? ' (natural)' : m.startsWith('Microsoft') ? '' : m))}</option>`).join(''); }
+if (window.speechSynthesis) speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', voicePick);
 
 // ---------------------------------------------------------------- labels: a name beside each part, a line to the exact spot, never on top of each other
 const LB = new Map(); let lastL = [], HID = new Set(), hidT = 0;
@@ -132,9 +141,15 @@ const groups = () => { const m = new Map(); for (const o of OPS) { if (!m.has(o.
 function caseList() { $('#caselist').innerHTML = [...groups()].map(([g, l], i) => `<details class="grp"${i < 3 ? ' open' : ''}><summary>${esc(g)}<i>${l.length}</i></summary><div class="list">${l.map(o => `<button type="button" class="btn" data-c="${o.id}">${esc(o.n)}<small>${esc(o.dx)}</small></button>`).join('')}</div></details>`).join(''); }
 const kv = v => `<div class="kv">${[['HR', v.hr], ['BP', v.bp], ['SpO₂', v.spo2 + '%']].map(x => `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
 const stepList = o => `<ol class="stp">${o.steps.map((s, i) => `<li><button type="button" data-o="${o.id}" data-i="${i}" data-go="${o.id}|${i}" style="--c:${PH[s.ph] || '#5fb4e8'}"><em>${i + 1}</em><span>${esc(s.t)}</span>${s.key ? '<span class="kf">⚠ Safety</span>' : ''}</button></li>`).join('')}</ol>`;
+// the deeper layer (deep.js): disease mechanism, physiology on the table, anatomy, technique, trouble
+const DEEP = window.SURG_DEEP || {};
+const DSEC = [['p', '🧬 What went wrong in the body'], ['ph', '🫀 Physiology on the table'], ['an', '🧠 Anatomy the surgeon must know'], ['te', '🔪 Technique in detail'], ['ba', '⚠ Trouble on the table']];
+function deepPart(d, k) { const v = d[k]; if (!v) return ''; if (k === 'p') return `<ol class="chain">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; if (k === 'ph') return `<p>${esc(v)}</p>`; if (k === 'te') return `<ol class="chain">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; return v.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${k === 'ba' ? '<span class="small">What to do:</span> ' : ''}${esc(r[1])}</div>`).join(''); }
+function deepHtml(id, open) { const d = DEEP[id]; if (!d) return ''; return DSEC.map(([k, n], i) => `<details class="grp dp"${open === k || (open === undefined && i === 0) ? ' open' : ''}><summary>${n}</summary>${deepPart(d, k)}</details>`).join(''); }
+function deepCard(k) { if (!A.op || !DEEP[A.op.id]) return; card('Deeper: ' + A.op.n, deepHtml(A.op.id, k || 'te')); }
 function openCase(id, i, t) {
   const o = BY[id], c = CASES[id]; if (!o) return; if (A.om) omQuit(); setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
-  $('#casebox').innerHTML = `<h2>${esc(o.n)}</h2><button type="button" class="cwbtn" id="goSteps">🎬 Step by step</button><button type="button" class="btn jumptx" id="goOm">🎯 Operate it yourself</button><p><b>${esc(c.pt)}</b><br>${esc(o.dx)}</p>${kv(c.v)}<p>${esc(c.story)}</p><h3>On examination</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Tests</h3><ul>${c.tests.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Why operate</h3><p>${esc(c.why)}</p><h3>Other choices</h3><p>${esc(c.alt)}</p><h3>The operation</h3>${stepList(o)}<h3>What can go wrong afterward</h3>${c.risk.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${esc(r[1])}<br><span class="small">What to do:</span> ${esc(r[2])}</div>`).join('')}`;
+  $('#casebox').innerHTML = `<h2>${esc(o.n)}</h2><button type="button" class="cwbtn" id="goSteps">🎬 Step by step</button><button type="button" class="btn jumptx" id="goOm">🎯 Operate it yourself</button><p><b>${esc(c.pt)}</b><br>${esc(o.dx)}</p>${kv(c.v)}<p>${esc(c.story)}</p><h3>On examination</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Tests</h3><ul>${c.tests.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${deepHtml(id)}<h3>Why operate</h3><p>${esc(c.why)}</p><h3>Other choices</h3><p>${esc(c.alt)}</p><h3>The operation</h3>${stepList(o)}<h3>What can go wrong afterward</h3>${c.risk.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${esc(r[1])}<br><span class="small">What to do:</span> ${esc(r[2])}</div>`).join('')}`;
   document.title = o.n + ' \u2013 Surgery simulator'; tab('cases'); return openOp(id, i || 0, {t});
 }
 document.addEventListener('click', e => {
@@ -212,7 +227,9 @@ $('#scrub').oninput = e => { if (!A.op) return; A.play = false; if (S) S.playing
 $('#scrub').onchange = e => e.target.blur();
 $('#spd').onchange = e => { A.spd = +e.target.value; };
 const auto = () => { $('#bAuto').setAttribute('aria-pressed', A.auto); put('surg:auto', A.auto ? '1' : '0'); }; auto(); $('#bAuto').onclick = () => { A.auto = !A.auto; auto(); if (A.auto && !A.play) play(); };
-$('#bRead').onclick = e => { A.read = !A.read; e.currentTarget.setAttribute('aria-pressed', !!A.read); if (A.read) speak(); else if (window.speechSynthesis) speechSynthesis.cancel(); }; if (!window.speechSynthesis) $('#bRead').remove();
+$('#bDeep').onclick = () => deepCard();
+$('#bVoice').onchange = e => { put('surgery:voice', e.target.value); speak(); };
+$('#bRead').onclick = e => { A.read = !A.read; e.currentTarget.setAttribute('aria-pressed', !!A.read); voicePick(); if (A.read) speak(); else if (window.speechSynthesis) speechSynthesis.cancel(); }; if (!window.speechSynthesis) { $('#bRead').remove(); $('#bVoice').remove(); }
 $('#views').onclick = e => { const b = e.target.closest('[data-cam]'); if (!b || !S || !A.ready) return; const c = b.dataset.cam; $$('#views [data-cam]').forEach(x => x.setAttribute('aria-pressed', x === b && !!c)); if (c) S.goCam(c); else { S.setCam(A.op.steps[A.i].cam); S.user = false; } };
 $('#bMore').onclick = e => { const v = $('#views').classList.toggle('all'); e.currentTarget.setAttribute('aria-expanded', v); };
 const tog = (id, f) => { const b = $(id); b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); f(v); }; };

@@ -81,6 +81,7 @@ details.grp summary i{margin-left:auto;font-style:normal;color:var(--mute);font-
 .stp button{display:flex;gap:9px;width:100%;background:none;border:0;border-left:4px solid var(--c);padding:6px 8px;margin:2px 0;text-align:left;cursor:pointer;border-radius:0 7px 7px 0;font-size:15px;line-height:1.35;min-height:36px;align-items:center}
 .stp button:hover{background:#17222c}.stp button.on{background:#0f2f2a;font-weight:600}.stp em{font-style:normal;color:var(--mute);width:1.6em;flex:none;text-align:right}
 .stp .kf{margin-left:auto;color:#ffc46a;font-size:13px;flex:none}
+ol.chain{margin:4px 0 8px;padding-left:22px}ol.chain li{margin:5px 0;font-size:15px;line-height:1.45}details.dp>p{font-size:15px;line-height:1.45;margin:4px 0 8px}
 .rk{border:1px solid var(--line);border-radius:9px;padding:6px 10px;margin:5px 0;background:#0f151c;font-size:15px}.rk b{color:#ffc9b8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px;margin:6px 0}
 .grid button{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0f1a22;border:1px solid #2c4350;border-radius:10px;padding:7px 5px;cursor:pointer;font-size:13.5px;line-height:1.25;text-align:center}
@@ -153,6 +154,8 @@ body.big #simnav,body.big #simnavfl{display:none!important}
         <select id="spd" aria-label="Speed"><option value=".5">Slow</option><option value="1" selected>Normal</option><option value="1.8">Fast</option></select>
         <button type="button" class="btn" id="bAuto" aria-pressed="false" title="Go on to the next step by itself">Auto</button>
         <button type="button" class="btn" id="bRead" aria-pressed="false" title="Read each step aloud">🔊 Read</button>
+        <button type="button" class="btn" id="bDeep" title="Pathophysiology, anatomy, technique and trouble for this operation">🔬 Deeper</button>
+        <select id="bVoice" class="btn" hidden aria-label="Voice for reading aloud" title="Choose the voice" style="max-width:11em;min-height:34px;font-size:13px"></select>
       </div>
     </div>
     <div id="nar" aria-live="polite"></div>
@@ -175,13 +178,13 @@ body.big #simnav,body.big #simnavfl{display:none!important}
   </aside>
 </div>
 <div class="pop" id="popI"><div class="eh"><span class="et"></span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script src="opslib.js?v=2"></script><script src="ops1.js?v=2"></script><script src="ops2.js?v=2"></script><script src="ops3.js?v=2"></script><script src="ops4.js?v=2"></script><script src="ops5.js?v=2"></script><script src="ops6.js?v=2"></script>
-<script src="cases.js?v=2"></script><script src="instruments.js?v=2"></script><script src="pinfo.js?v=2"></script>
-<script type="module" src="ui.js?v=2"></script>
+<script src="opslib.js?v=3"></script><script src="ops1.js?v=3"></script><script src="ops2.js?v=3"></script><script src="ops3.js?v=3"></script><script src="ops4.js?v=3"></script><script src="ops5.js?v=3"></script><script src="ops6.js?v=3"></script>
+<script src="cases.js?v=3"></script><script src="instruments.js?v=3"></script><script src="pinfo.js?v=3"></script><script src="deep.js?v=1"></script>
+<script type="module" src="ui.js?v=3"></script>
 <script src="guide.js?v=370" defer></script>
 <script src="nav.js?v=370" defer></script>
 <script src="../deeplink.js?v=1" defer></script><script src="../caseindex.js?v=371" defer></script><script src="../crosslink.js?v=370" data-sim="surgery" defer></script><script src="../casetab.js?v=370" data-sim="surgery" defer></script>
-<script src="qx.js?v=2" defer></script>
+<script src="qx.js?v=3" defer></script>
 <script src="examx.js?v=360" data-sim="surgery" data-name="Surgery" data-pane="#p-quiz" defer></script>
 <script src="casefind.js?v=360" data-sel="#caselist" data-items=".btn[data-c]" defer></script>
 <script src="../tidyall.js?v=350" data-sim="surgery" defer></script>
