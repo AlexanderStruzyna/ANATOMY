@@ -2,7 +2,7 @@
 (function () { var S = SSTEP, Y = SLAY;
 var STP = {ty:'sut', inc:'skin', kind:'staple', gap:.85, w:.32, h:.06, r:.045, nm:'Skin staples'}, SK = {ty:'sut', inc:'skin', kind:'run', gap:.5, w:.18, r:.025, nm:'Skin closure under the surface'}, FAS = {ty:'sut', inc:'ars', kind:'run', gap:.7, w:.5, h:.15, r:.045, tis:'gut', nm:'Running stitch in the rectus sheath'};
 
-OP({id:'csection', n:'Cesarean delivery', g:'Birth and gynecology', packs:['pelvis'], pos:'left tilt', tone:STONE.d, dx:'Labor that has stopped progressing, with a worrying fetal heart tracing',
+OP({id:'csection', cut:{wall:{ut:[1, '#e9d6c2']}}, n:'Cesarean delivery', g:'Birth and gynecology', packs:['pelvis'], pos:'left tilt', tone:STONE.d, dx:'Labor that has stopped progressing, with a worrying fetal heart tracing',
  puff:{c:[0,97], rx:13.5, ry:22, h:9.2},
  f:{c:[0,83.5,0], n:[0,-.22,1], L:15, a:90, T:9, open:7.4, deep:12, m:4}, layers:Y.pfann(), bed:{d:21, floor:25}, lk:1.9,
  show:{baby:['^Fetus$','fetus',{name:'Baby', xf:{r:[0,0,0], t:[0,85.6,12.6], s:.86}}], blad:['^Bladder \\(female\\)$','bladder',{name:'Bladder'}], vag:'^Vagina$', rect:'^Rectum \\(female\\)$'},
