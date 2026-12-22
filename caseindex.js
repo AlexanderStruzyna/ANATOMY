@@ -1683,5 +1683,13 @@ window.CASEINDEX = {
 ["tka","Total knee replacement: End-stage osteoarthritis of the right knee, bone on bone on the inner side"],
 ["fasc","Leg fasciotomy for compartment syndrome: Broken tibia with severe pain on moving the toes and a compartment pressure of 48 mm Hg"],
 ["embol","Femoral embolectomy: Cold, pale, painful right leg for 4 hours in atrial fibrillation without a blood thinner"],
-["ctr","Carpal tunnel release: Night-time numbness of the thumb, index and middle fingers with a weak pinch"]]
+["ctr","Carpal tunnel release: Night-time numbness of the thumb, index and middle fingers with a weak pinch"],
+["hepat","Right liver resection (hepatectomy): Two colon cancer metastases in the right liver"],
+["whipple","Pancreas head removal (Whipple): Painless jaundice from a 2.4 cm cancer of the head of the pancreas"],
+["sleeve","Laparoscopic sleeve gastrectomy: Severe obesity (BMI 44) with type 2 diabetes and sleep apnea"],
+["lapappy","Laparoscopic appendectomy: Early acute appendicitis without a burst"],
+["avr","Aortic valve replacement: Severe aortic stenosis with fainting on exertion"],
+["edt","Emergency thoracotomy for a stab wound of the heart: Stab wound left of the breastbone, pulse lost 4 minutes before arrival"],
+["cric","Emergency cricothyrotomy: Swollen tongue and throat, cannot intubate and cannot oxygenate"],
+["mening","Craniotomy for a brain tumor (meningioma): 4 cm right convexity meningioma with seizures and a weak left arm"]]
 };

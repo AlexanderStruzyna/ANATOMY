@@ -1,5 +1,16 @@
 // Surgery simulator: what a structure is and why the surgeon cares. First matching name wins (tap cards and the Explore tab).
 window.SURG_PINFO = [
+  [/meningioma/i, 'A tumor that grows from the lining of the brain. It presses on the brain and rarely grows into it. Most are not cancer.', 'It is fed by arteries of the dura, so the dura is sealed first.'],
+  [/hollowed-out/i, 'The space made inside the tumor, so its shell can fold inward.', 'Without it, the tumor could only be moved by pushing on the brain.'],
+  [/metastas/i, 'Deposits of cancer that came from the colon through the portal vein.', 'All of them have to come out with a clear edge for a chance of cure.'],
+  [/pancreatic duct/i, 'Carries digestive juice from the pancreas to the duodenum. Here only 2 to 3 mm wide.', 'It is sewn to the bowel with hair-thin stitches. A leak here is the main problem after surgery.'],
+  [/cricothyroid membrane|opening in the membrane/i, 'A thin sheet between the thyroid and cricoid cartilages. The airway lies right behind it, just under the skin.', 'The place for an emergency airway through the neck.'],
+  [/bougie/i, 'A thin, bendable guide about 60 cm long. The tube slides over it.', 'Clicks from the tracheal rings show that it is in the airway.'],
+  [/chalky aortic|calcified leaflet/i, 'Leaflets stiff with calcium. The heart has to push blood through a slit.', 'Every crumb is caught, because it could travel to the brain.'],
+  [/new tissue valve/i, 'Leaflets made from cow or pig tissue on a frame.', 'No lifelong warfarin, but it wears out in about 10 to 20 years.'],
+  [/into the left ventricle/i, 'The way out of the main pumping chamber, seen through the ring of the valve.', 'The bundle of His runs just under its edge.'],
+  [/^vent /i, 'A thin suction tube through the right upper pulmonary vein into the left ventricle.', 'It keeps the still heart from being stretched.'],
+  [/stab wound/i, 'A cut through the thin front wall of the heart. The right ventricle lies closest to the breastbone.', 'A finger closes it until the stitches are in.'],
   [/iliohypogastric|ilioinguinal/i, 'Skin nerve of the groin. It lies between the wall muscles and then on top of the cord.', 'Catching it in a stitch or mesh causes long-lasting pain.'],
   [/recurrent laryngeal/i, 'Moves almost every muscle of the vocal cord. It climbs in the groove between trachea and esophagus.', 'Cut on one side: hoarse voice. On both sides: the airway closes.'],
   [/hypoglossal/i, 'Moves the tongue. It crosses the external and internal carotid just above their split.', 'Injury makes the tongue point toward the side of surgery.'],
