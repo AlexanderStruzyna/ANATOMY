@@ -46,8 +46,8 @@
     const aside = (bar && bar.closest('aside')) || (pane && pane.closest('aside'));
     for (let e = pane; e && e !== document.body; e = e.parentElement) { if (e.scrollTop) e.scrollTop = 0; if (e === aside) break; }
     if (!bar || !stacked(aside)) return;
-    // leave room above the tabs for the floating 🏠 Simulators button, which would otherwise sit on the last tab
-    const gap = document.getElementById('simnavfl') ? 50 : 0, r = bar.getBoundingClientRect();
+    // nav.js pads the tab row on phones so the floating 🏠 Simulators button never covers a tab; only a small breathing gap here
+    const gap = 6, r = bar.getBoundingClientRect();
     // a short case on a phone: the page ends before the tabs can reach the top, so give the menu the room
     const room = document.documentElement.scrollHeight - innerHeight - scrollY;
     if (aside && r.top - gap > room + 3) aside.style.minHeight = Math.ceil(aside.getBoundingClientRect().height + (r.top - gap - room)) + 'px';
