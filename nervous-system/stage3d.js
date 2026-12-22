@@ -1,13 +1,13 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=282';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=282';
-import {MAG} from './stagemag.js?v=282';
-import {STAGE, ACT} from './stagecases.js?v=282';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=282';
-import {OV} from './stageact.js?v=282';
-import {MUSC, CRANIAL} from './data.js?v=282';
+import * as C from './core.js?v=341';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=341';
+import {MAG} from './stagemag.js?v=341';
+import {STAGE, ACT} from './stagecases.js?v=341';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=341';
+import {OV} from './stageact.js?v=341';
+import {MUSC, CRANIAL} from './data.js?v=341';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -55,7 +55,7 @@ const mOwn = new THREE.Color(0xa2463c), mCol = new THREE.Color();
 function weakList() {
   const out = []; for (const p of S.parts) if (p.c === 'muscle') { const o = APP.st.motor[p.base]; if (!o) continue; const g = p.side === 'M' ? Math.min(o.R, o.L) : o[p.side]; if (g < 5) out.push({p, g}); } return out;
 }
-const isHead = c => c.view === 'head';
+export const isHead = c => c.view === 'head';
 const SPN = /^(disc|sten|hw|epi|leak|discitis|burst|cord|ant|stab|syrinx|vmet|fist|opll|pannus|tb|asfx|slip|epend|roots|root1|lepto|plate)$/;
 
 // ---------------- open a case ----------------
@@ -169,7 +169,10 @@ function wideBox() {
 // ---------------- the player's steps ----------------
 const say = t => { ST.cap = t; };
 export function act(sy, step, c) {
-  if (!ST || ST.c !== c) return; const k = step && /^Inside the cells/.test(step.t) ? 'heal' : sy.k || 'cause', prev = ST.T; clearOv(); ST.phase = k; ST.t = 0; hidemap(); ST.sig = 1;
+  if (!ST || ST.c !== c) return;
+  // on a phone the step box covers the lower part of the screen: bring the model to the top of what is left
+  if (innerWidth < 700 && document.querySelector('#cwpan.on')) { const q = $('#stage').getBoundingClientRect(); if (Math.abs(q.top) > 8) scrollTo({top:scrollY + q.top - 4}); }
+  const k = sy.k || 'cause', prev = ST.T; clearOv(); ST.phase = k; ST.t = 0; hidemap(); ST.sig = 1;
   const go2 = (l0, l1, t0, t1, dur) => { ST.L0 = l0; ST.L1 = l1; ST.T0 = t0; ST.T1 = t1; ST.ph = 0; ST.dur = dur; };
   const txs = (c.tx?.steps || []), heals = txs.filter(x => !/^(scan|ncs|lp|us|angio|blood|biopsy|monitor|vc|pressure|exam)$/.test(ACT[x] || 'drug')), rec = ST.def.r;
   if (k === 'wide') { go2(1, 1, 0, 0, 0.1); go('wide'); say('Colored: what this patient has lost. ' + weakLine()); }
@@ -203,21 +206,22 @@ function findMap() {
   if (n[best] < 2 * tot * 0.0008) { ST.map = 0; return ST.weak.length ? 'Feeling is normal. The colored muscles are weak: ' + names(4) + '.' : 'Power and feeling test normal here. The signs are in the label list.'; }
   ST.map = best; const lost = Object.keys(n).filter(k => n[k] > n[best] * 0.6).map(k => words[k]); H.map(best); return 'Red skin has lost ' + (lost.length > 1 ? lost.slice(0, -1).join(', ') + ' and ' + lost.at(-1) : lost[0]) + '.' + (ST.weak.length ? ' Colored muscles are weak.' : ' Power is normal.');
 }
+const muscle = b => b.replace(/^.*(part|head|belly|fibers|set) of (the )?/i, '').replace(/ of (hand|foot)$/, '');
 function hidemap() { if (ST && ST.map) { ST.map = 0; H.map(null); } }
-function names(n) { const seen = new Set(), out = []; for (const w of [...ST.weak].sort((a, b) => a.g - b.g)) { const d = MUSC[w.p.base]; const t = d ? d.a || d.t || w.p.base : w.p.base; if (seen.has(t)) continue; seen.add(t); out.push(w.p.base); if (out.length >= n) break; } return out.join(', '); }
+function names(n) { const seen = new Set(), out = []; for (const w of [...ST.weak].sort((a, b) => a.g - b.g)) { const d = MUSC[w.p.base]; const t = d ? d.a || d.t || w.p.base : w.p.base; if (seen.has(t)) continue; seen.add(t); const nm = muscle(w.p.base).toLowerCase(); if (!out.includes(nm)) out.push(nm); if (out.length >= n) break; } return out.join(', '); }
 
 // ---------------- text on the screen ----------------
 let boxes = null;
 function dom() {
   if (!boxes) { boxes = {lay:div('s3l'), cap:div('s3cap'), chips:div('s3chips'), inn:div('s3in', '<div class="h"><b></b><button title="Bigger or smaller">⤢</button><button title="Hide the magnified view">✕</button></div><div class="l"></div>')};
     boxes.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); boxes.lay.append(boxes.svg); boxes.pool = []; boxes.ip = [];
-    const [b1, b2] = boxes.inn.querySelectorAll('button'); b1.onclick = () => { IN.big = !IN.big; }; b2.onclick = () => { setMag(false); };
+    const [b1, b2] = boxes.inn.querySelectorAll('button'); b1.onclick = () => { IN.big = !IN.big; }; b2.onclick = () => { setMag(false); }; boxes.inn.querySelector('.l').onclick = () => { IN.big = !IN.big; };
     const el = C.get().renderer.domElement; for (const ev of ['pointerdown', 'wheel']) el.addEventListener(ev, () => { if (ST) ST.still = true; }, {passive:true}); }
   document.body.classList.add('s3on'); ST.cap = ST.def.c; chips(); capt(); inset(true);
 }
 const setMag = v => { IN.on = v; try { localStorage.setItem('ns:mag', v ? '1' : '0'); } catch (e) {} chips(); };
 function chips() {
-  if (!boxes || !ST) return; const b = boxes.chips; b.innerHTML = ''; const add = (t, on, fn) => { const e = document.createElement('button'); e.className = 'btn'; e.textContent = t; e.setAttribute('aria-pressed', !!on); e.onclick = fn; b.append(e); };
+  if (!boxes || !ST) return; const b = boxes.chips; b.innerHTML = ''; const add = (t, on, fn) => { const e = document.createElement('button'); e.className = 'btn'; const i = t.indexOf(' '); e.innerHTML = `<span>${t.slice(0, i)}</span><span class="w"> ${t.slice(i + 1)}</span>`; e.title = t.slice(i + 1); e.setAttribute('aria-label', e.title); e.setAttribute('aria-pressed', !!on); e.onclick = fn; b.append(e); };
   add('🎯 The problem', ST.at === 'focus', () => { play('cause'); }); add('🧍 What it affects', ST.at === 'wide' && !ST.map, () => play('organ')); add('✋ What you find', !!ST.map, () => play('find')); add('🔬 Magnified', IN.on, () => setMag(!IN.on)); b.classList.toggle('pl', !!document.querySelector('#cwpan.on'));
 }
 const play = k => { act({k}, null, ST.c); chips(); };
@@ -227,8 +231,9 @@ function inset() {
   // stay clear of the travel bar and the Full view button at the right edge of the stage
   const edge = f.x + f.w > f.W - 10, tb = document.getElementById('bctrav'), rx = edge && tb && tb.offsetWidth && !sm ? 96 : 8, by = edge && f.y + f.h > f.HH - 10 ? (sm ? 48 : 14) : 8;
   IN.r = {x:f.x + f.w - w - rx, y:f.y + f.h - h - by, w, h, f};
-  if (!boxes) return; const e = boxes.inn, on = IN.on && !!IN.mag && f.h > 170; IN.vis = on; e.style.display = on ? 'block' : 'none'; if (on) { e.style.transform = `translate(${IN.r.x}px,${IN.r.y}px)`; e.style.width = w + 'px'; e.style.height = h + 'px'; e.classList.toggle('sm', w < 250); const t = IN.mag.title; const hb = e.querySelector('b'); if (hb.textContent !== t) hb.textContent = t; }
-  const cp = boxes.cap.style, cw = on && !sm ? IN.r.x - f.x - 22 : f.w - 20; cp.maxWidth = Math.max(180, Math.min(560, cw)) + 'px'; cp.left = f.x + 10 + 'px'; const bt = f.HH - (f.y + f.h) + 10 + (on && sm ? h + 10 : 0); cp.bottom = bt + 'px';
+  if (!boxes) return; const e = boxes.inn, on = IN.on && !!IN.mag && f.h > (sm ? 330 : 170) && performance.now() - PIC.at > 400;   // not twice: the step box may already show it
+  document.body.classList.toggle('s3strip', sm && f.h < 330); IN.vis = on; e.style.display = on ? 'block' : 'none'; if (on) { e.style.transform = `translate(${IN.r.x}px,${IN.r.y}px)`; e.style.width = w + 'px'; e.style.height = h + 'px'; e.classList.toggle('sm', w < 250); const t = IN.mag.title; const hb = e.querySelector('b'); if (hb.textContent !== t) hb.textContent = t; }
+  const cp = boxes.cap.style, cw = on && !sm ? IN.r.x - f.x - 22 : f.w - (sm && f.h < 330 ? 58 : 20); cp.maxWidth = Math.max(180, Math.min(560, cw)) + 'px'; cp.left = f.x + 10 + 'px'; const bt = f.HH - (f.y + f.h) + 10 + (on && sm ? h + 10 : 0); cp.bottom = bt + 'px';
 }
 // labels stand left and right of the model with a thin line to the part, and push each other apart
 function place(pool, host, svg, items, r) {
@@ -254,7 +259,7 @@ const KNOWN = /deltoid|biceps brachii|triceps brachii|quadriceps|rectus femoris|
 const rare = p => KNOWN.test(p.base) ? 0 : 1.6;   // name the muscles people test first, not the deep ones
 function weakLabs() {
   if (ST.wl) return ST.wl; const used = new Set(), out = []; const L = [...ST.weak].sort((a, b) => a.g + rare(a.p) - b.g - rare(b.p));
-  for (const {p, g} of L) { const d = MUSC[p.base]; if (!d || used.has(d.n)) continue; if (L.length > 60 && used.size && [...used].length > 3) break; used.add(d.n); const b = p.geo.boundingBox; out.push({p:b.getCenter(V(0, 0, 0)), t:cap1(p.base.replace(/^.*(part|head|belly|fibers|set) of (the )?/i, '').replace(/ of (hand|foot)$/, '')) + ', power ' + g + '/5', c:'w', d:1}); if (out.length >= 4) break; } return ST.wl = out;
+  for (const {p, g} of L) { const d = MUSC[p.base]; if (!d || used.has(d.n)) continue; if (L.length > 60 && used.size && [...used].length > 3) break; used.add(d.n); const b = p.geo.boundingBox; out.push({p:b.getCenter(V(0, 0, 0)), t:cap1(muscle(p.base)) + ', power ' + g + '/5', c:'w', d:1}); if (out.length >= 4) break; } return ST.wl = out;
 }
 export const cap1 = s => s[0].toUpperCase() + s.slice(1);
 
@@ -276,10 +281,29 @@ S.after = (renderer) => {
   if (!ST || !IN.vis || !IN.mag) return; const r = IN.r, H0 = renderer.domElement.clientHeight, hd = 0, top = r.y + 24, h = r.h - 24, tan = r.w / h;
   if (Math.abs(IN.cam.aspect - tan) > 0.01) { IN.cam.aspect = tan; IN.cam.updateProjectionMatrix(); } const a = Math.sin(HU.uTime.value * 0.35) * 0.16; IN.cam.position.copy(IN.base).applyAxisAngle(_y, a); IN.cam.lookAt(...(IN.mag.tgt.isVector3 ? IN.mag.tgt.toArray() : IN.mag.tgt));
   const ss = renderer.getScissorTest(); renderer.setScissorTest(true); renderer.setScissor(r.x, H0 - top - h, r.w, h); renderer.setViewport(r.x, H0 - top - h, r.w, h); renderer.render(IN.scene, IN.cam); renderer.setScissorTest(ss); renderer.setViewport(0, 0, renderer.domElement.clientWidth, H0); renderer.setScissor(0, 0, renderer.domElement.clientWidth, H0);
-  const it = []; for (const l of IN.mag.labels || []) { if (l.w === 'L' && ST.L * (1 - ST.T) < 0.35 || l.w === 'T' && ST.T < 0.15) continue; if (it.length >= (IN.big ? 5 : r.w < 420 ? 2 : 3)) break; const p = _v.copy(typeof l.p === 'function' ? l.p() : l.p).applyMatrix4(IN.mag.g.matrixWorld).project(IN.cam); it.push({x:(p.x + 1) / 2 * r.w, y:(1 - p.y) / 2 * h, t:l.t, c:'m'}); }
+  const it = []; if (IN.big || r.w >= 250) for (const l of IN.mag.labels || []) { if (l.w === 'L' && ST.L * (1 - ST.T) < 0.35 || l.w === 'T' && ST.T < 0.15) continue; if (it.length >= (IN.big ? 5 : r.w < 420 ? 2 : 3)) break; const p = _v.copy(typeof l.p === 'function' ? l.p() : l.p).applyMatrix4(IN.mag.g.matrixWorld).project(IN.cam); it.push({x:(p.x + 1) / 2 * r.w, y:(1 - p.y) / 2 * h, t:l.t, c:'m'}); }
   const host = boxes.inn.querySelector('.l'); if (!boxes.isvg) { boxes.isvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); host.append(boxes.isvg); } place(boxes.ip, host, boxes.isvg, it, {x:0, y:0, w:r.w, h, gap:14, mw:r.w * (IN.big ? 0.4 : 0.52), corner:!IN.big});
 };
 const _y = V(0, 1, 0);
+
+// ---------------- the magnified view as the picture inside the step box ----------------
+const PIC = {at:-1e9, cv:null, w:0, h:0, L:0, T:0, t:0, id:null};
+// title and treatment line of a case's magnified view (built once per case)
+const INFO = {};
+export function magInfo(c) {
+  if (INFO[c.id]) return INFO[c.id]; const def = STAGE[c.id]; if (!def) return null; const [k, mode] = def.m.split('.'); if (!MAG[k]) return null;
+  let m = null, own = false; if (ST?.c === c && IN.mag) m = IN.mag; else { const mo = {side:c.side, ...(def.mo || {})}; if (mo.side === 'B') delete mo.side; m = MAG[k](mode, mo); own = true; if (mo.title) m.title = mo.title; (mo.labs || []).forEach((t, i) => { if (m.labels[i]) m.labels[i].t = t; }); }
+  const l = m.labels.find(x => x.w === 'T' && x.t), r = INFO[c.id] = {title:m.title, heal:l ? l.t : '', rec:def.r, cap:def.c}; if (own) drop(m.g); return r;
+}
+// called by the step box each time it paints: asks for the next picture and returns the last one
+export function picture(id, w, h, L, T, t) { if (!ST || ST.c.id !== id || !IN.mag) return null; Object.assign(PIC, {at:performance.now(), w, h, L, T, t}); if (PIC.id !== id) { PIC.id = id; PIC.ok = false; } return PIC.ok ? PIC : null; }
+S.before = renderer => {
+  if (!ST || !IN.mag || performance.now() - PIC.at > 400) return; const el = renderer.domElement, dpr = renderer.getPixelRatio(), W = el.clientWidth, H = el.clientHeight; let w = Math.min(PIC.w, W), h = w * PIC.h / PIC.w; if (h > H) { h = H; w = h * PIC.w / PIC.h; }
+  IN.mag.up(PIC.t, PIC.L, PIC.T); const as = PIC.w / PIC.h, a = Math.sin(PIC.t * 0.35) * 0.16; IN.cam.aspect = as; IN.cam.updateProjectionMatrix(); IN.cam.position.copy(IN.base).applyAxisAngle(_y, a); IN.cam.lookAt(...(IN.mag.tgt.isVector3 ? IN.mag.tgt.toArray() : IN.mag.tgt));
+  renderer.setViewport(0, H - h, w, h); renderer.render(IN.scene, IN.cam); renderer.setViewport(0, 0, W, H);
+  const cv = PIC.cv || (PIC.cv = document.createElement('canvas')), pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; } cv.getContext('2d').drawImage(el, 0, 0, pw, ph, 0, 0, pw, ph);
+  PIC.labs = (IN.mag.labels || []).filter(l => l.t && !(l.w === 'L' && PIC.L * (1 - PIC.T) < 0.35) && !(l.w === 'T' && PIC.T < 0.3) && !(l.w === '0' && PIC.L > 0.5)).slice(0, 3).map(l => { const p = _v.copy(typeof l.p === 'function' ? l.p() : l.p).applyMatrix4(IN.mag.g.matrixWorld).project(IN.cam); return {x:(p.x + 1) / 2, y:(1 - p.y) / 2, t:l.t}; }); PIC.ok = true;
+};
 
 // ---------------- leave ----------------
 // quiet: another case is about to open, so the camera and the maps are left alone

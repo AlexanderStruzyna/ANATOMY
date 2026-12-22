@@ -1,9 +1,9 @@
 // Builders for stage3d.js: each one makes one real problem on the body (a slipped disc, pus in the canal, a swollen nerve ...).
 // OB[name](cx, ...args) -> {f focus point, R size of the close-up, labs, up(t, L, T, D, dist), paint(), off()} or a list of these.
-import * as C from './core.js?v=282';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=282';
-import {SITE_U} from './lesion.js?v=282';
-import {NERVES} from './data.js?v=282';
+import * as C from './core.js?v=341';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=341';
+import {SITE_U} from './lesion.js?v=341';
+import {NERVES} from './data.js?v=341';
 const {THREE, S} = C, UP = V(0, 1, 0);
 export const OB = {};
 let VES = {}; export const setVessels = v => { VES = v; };

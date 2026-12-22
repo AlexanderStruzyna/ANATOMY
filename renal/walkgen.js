@@ -580,7 +580,7 @@
     // 1 the patient
     steps.push({t: 'The patient', lv: 'The patient', anim: 'patient', p: {...mon, signs: (c.signs?.length ? c.signs : c.find || []).slice(0, 4).map(s => short(s, 60)), distress, o2: v.spo2 && v.spo2 < 92 ? 'nc' : null, posture: mon.rr > 24 ? 'semi' : null}, d: esc(c.story || ''), sy: {k: 'wide'}});
     // 2-3 what goes wrong: the sim's own scenes first
-    const ms = sentences(c.mech), sc = matchScenes(c.title, [c.mech, c.story].join(' '));
+    const ms = sentences(c.mech), sc = c.noScene ? [] : matchScenes(c.title, [c.mech, c.story].join(' '));
     // healing scenes belong after the treatment, not under "what goes wrong"
     const healS = sc.find(s => /heal|remodel|recover/i.test(s.title)), sc2 = c.mechKind ? [] : sc.filter(s => s !== healS);
     const cellS = sc2.find(s => s.lv === 'Cell') || sc2[0], orgS = sc2.find(s => s !== cellS && s.lv !== 'Cell') || (sc2[1] !== cellS ? sc2[1] : null);
@@ -616,8 +616,9 @@
       a('HR', 'hr', '#5fe08a', 30, 180); a('SBP', 'sbp', '#ff9ab0', 40, 200); a('RR', 'rr', '#ffe066', 0, 50); a('SpO₂', 'spo2', '#5fd0ff', 60, 100, '%');
       steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 18)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     } else steps.push({t: 'Afterward', lv: 'Afterward', anim: 'heal', p: {what: c.heal ? 'Healing' : 'Function', stages: c.stages}, d: esc(c.watch || (c.comp?.length ? 'Watch for: ' + c.comp.slice(0, 3).join('; ') + '.' : '')), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
+    if (cfg.tune) try { cfg.tune(steps, c, raw); } catch (e) { console.warn('walkgen tune', e); }   // a simulator can swap in its own pictures
     // every step says which part of the 3D model it moves to
-    for (const s of steps) s.three = s.three || ({wide: 'The whole patient', cause: 'Close-up on the problem', organ: 'The organ around it', find: 'Where the findings are', test: 'What the test looks at', tx: 'The treatment on the model', after: 'Back to the whole view'})[s.sy.k];
+    for (const s of steps) s.three = s.three || ({wide: 'The whole patient', cause: 'Close-up on the problem', organ: 'The organ around it', find: 'Where the findings are', test: 'What the test looks at', tx: 'The treatment on the model', heal: 'The problem as it heals', after: 'Back to the whole view'})[s.sy.k];
     return {title: c.title, steps, _c: c, _raw: raw};
   }
 

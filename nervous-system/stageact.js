@@ -1,9 +1,9 @@
 // What the tests and treatments do on the model (stage3d.js calls OV[act](cx) for a step, removes it at the next step).
 // Each returns {cap: one line under the model, up(t, L, T, D), labs, wide: show the whole region, cam:{p, R, d}, off()}.
-import {V, TAU, cl, ez, mix, rng, mat, mesh, blobGeo, curve, tube, many, glow} from './stagekit.js?v=282';
-import {THREE} from './core.js?v=282';
-import {OB, vessel, vbY, dY, cz, part, vName} from './stageobj.js?v=282';
-import {TX} from './cases.js?v=282';
+import {V, TAU, cl, ez, mix, rng, mat, mesh, blobGeo, curve, tube, many, glow} from './stagekit.js?v=341';
+import {THREE} from './core.js?v=341';
+import {OB, vessel, vbY, dY, cz, part, vName} from './stageobj.js?v=341';
+import {TX} from './cases.js?v=341';
 const metal = () => mat(0xc4ced8, {r:.24, metal:.25, cc:1, bump:0}), lab = (p, t, c = '') => ({p, t, c}), pts = v => v.p.map(p => V(...p));
 export const OV = {};
 const short = k => { const t = (TX[k] || '').split(/[:;(]/)[0].split(/, (?=then|with|to )/)[0].trim(); return t.length > 74 ? t.slice(0, 72).replace(/\s\S*$/, '') : t; };

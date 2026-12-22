@@ -10,8 +10,8 @@
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=330';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=330';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=341';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=341';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
