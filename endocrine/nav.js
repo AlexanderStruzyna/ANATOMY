@@ -88,7 +88,8 @@
   const fst = document.createElement('style');
   fst.textContent = `#simnavfl{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:10000;display:none;
 background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radius:20px;padding:6px 11px;font:13.5px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
-#simnavfl.on{display:block}@media(max-width:600px){#simnavfl span{display:none}#simnavfl{padding:7px 10px;font-size:16px}}
+#simnavfl.on{display:block}@media(max-width:600px){#simnavfl span{display:none}#simnavfl{padding:7px 10px;font-size:16px}
+body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 #simnav.float{position:fixed!important;top:calc(46px + env(safe-area-inset-top,0px))!important;right:8px!important;left:auto!important;z-index:10001;width:0;height:0}
 #simnav.cov{visibility:hidden!important;pointer-events:none!important}#simnav.float>button{display:none}#simnav.float .m{top:0;right:0;left:auto}`;
   document.head.appendChild(fst); document.body.appendChild(fl);
@@ -699,4 +700,22 @@ background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radi
     'aside .cwbtn:hover,aside .stepgo:hover,aside .tlstart:hover{background:#5fd6ec!important}' +
     'aside .jumptx{display:inline-block;margin:0 6px 8px 0!important;padding:.4em .85em!important;font-size:.9em!important;min-height:32px;border-radius:9px}';
   (document.head || document.documentElement).appendChild(st);
+})();
+
+// ---------------------------------------------------------------- Placeholder fit
+// A search box hint that is wider than its box was cut mid-word ("Search treatments (e.g."). When it does not fit, the
+// examples are dropped so the hint reads whole: "Search treatments". The full hint comes back when the box is wide enough.
+(function () {
+  const full = new WeakMap(), cx = document.createElement('canvas').getContext('2d');
+  const wide = (el, t, cs) => { cx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; return cx.measureText(t).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 22 > el.clientWidth; };
+  function fit() {
+    for (const el of document.querySelectorAll('input[placeholder]')) {
+      if (!el.clientWidth || /checkbox|radio|range/.test(el.type)) continue;
+      if (!full.has(el)) full.set(el, el.placeholder);
+      const cs = getComputedStyle(el), f = full.get(el); let t = f;
+      for (const cut of [/\s*\(e\.g\..*$/i, /\s*[:(].*$/, /\s*(e\.g\.|such as|like)\s.*$/i, /,.*$/]) { if (!wide(el, t, cs)) break; const s = f.replace(cut, '').replace(/[\s….]+$/, ''); if (s.length >= 6 && s.length < t.length) t = s; }
+      if (el.placeholder !== t) el.placeholder = t;
+    }
+  }
+  addEventListener('load', () => setTimeout(fit, 600)); addEventListener('resize', fit); setInterval(fit, 2500);
 })();

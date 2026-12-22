@@ -279,17 +279,31 @@
       if (!G.lab || (o.a ?? 1) < .05) return;
       const rw = G._rw; G._rw = false; try { G._label(x, y, text, tx, ty, o); } finally { G._rw = rw; }
     };
+    // Small screens: the 1000 x 600 picture is drawn at well under half size on a phone, so the player can grow the words
+    // (G.ts, set from the real canvas size). Words never run past the edge of the picture.
+    G.ts = 1;
     G._label = (x, y, text, tx, ty, o = {}) => {
-      ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.font = `${o.b ? 700 : 600} ${o.fs || 15}px system-ui,sans-serif`;
-      const tw = ctx.measureText(text).width, px = 7, bh = (o.fs || 15) + 9;
+      const fs = Math.round((o.fs || 15) * G.ts);
+      ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.font = `${o.b ? 700 : 600} ${fs}px system-ui,sans-serif`;
+      const tw = ctx.measureText(text).width, px = 7, bh = fs + 9;
       tx = tx ?? x; ty = ty ?? y;
       if (tx !== x || ty !== y) { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); G.dot(x, y, 2.5, '#ffffff'); }
-      const bx = clamp(tx - tw / 2 - px, 4, W - tw - 2 * px - 4), by = clamp(ty - bh / 2, 4, H - bh - 4);
+      const bx = clamp(tx - tw / 2 - px, 4, Math.max(4, W - tw - 2 * px - 4)), by = clamp(ty - bh / 2, 4, H - bh - 4);
       ctx.fillStyle = o.bg || 'rgba(8,14,20,.82)'; ctx.strokeStyle = o.col || 'rgba(127,214,232,.8)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, tw + 2 * px, bh, 7) : ctx.rect(bx, by, tw + 2 * px, bh); ctx.fill(); ctx.stroke();
       ctx.fillStyle = o.col || '#e8f6fa'; ctx.textBaseline = 'middle'; ctx.fillText(text, bx + px, by + bh / 2 + .5); ctx.restore();
     };
-    G.text = (x, y, s, o = {}) => { ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || '#e8eef5'; ctx.font = `${o.w || 600} ${o.fs || 16}px system-ui,sans-serif`; ctx.textAlign = o.al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); };
+    G.text = (x, y, s, o = {}) => {
+      const fs = Math.round((o.fs || 16) * G.ts);
+      ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || '#e8eef5'; ctx.font = `${o.w || 600} ${fs}px system-ui,sans-serif`; ctx.textBaseline = 'middle';
+      const al = o.al || 'center', tw = ctx.measureText(s).width;
+      let l = al === 'center' ? x - tw / 2 : al === 'right' || al === 'end' ? x - tw : x;
+      if (tw <= W - 8) l = clamp(l, 4, W - tw - 4);                    // never cut by the edge of the picture
+      const yy = y;
+      ctx.textAlign = 'left';
+      if (tw > W - 8) ctx.fillText(s, 4, yy, W - 8); else ctx.fillText(s, l, yy);
+      ctx.restore();
+    };
     // particles flowing along a path f(u)->[x,y]; draw(x,y,i,u)
     G.flow = (n, seed, f, speed, draw) => { for (let i = 0; i < n; i++) { const u = ((hash(i + seed) + G.t * speed) % 1 + 1) % 1; const [x, y] = f(u, i); draw(x, y, i, u); } };
     // particles drifting inside a box
@@ -479,6 +493,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
+    { const css = s / (window.devicePixelRatio || 1); G.ts = css < .6 ? Math.min(1.5, .6 / css) : 1; }
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
