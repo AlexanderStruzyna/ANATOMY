@@ -24,6 +24,8 @@
 #caseFl .up{background:#0f3a46;color:#e8f6fa}
 #caseFl .x{background:#3a1620;color:#ffe3ea}
 @media(max-width:600px){
+ #caseFl.on{flex-direction:row;flex-wrap:nowrap;gap:4px;align-items:center;bottom:calc(6px + env(safe-area-inset-bottom,0px))}#caseFl .r{display:contents}#caseFl .w{display:none}
+ #caseFl button{padding:7px 9px;font-size:13.5px}#caseFl .pl{min-width:38px}#caseFl .tm{font-size:13px}
  .hud h1{max-width:100%!important;flex:1 1 100%}
  .hud>div:first-child{flex:1 1 100%;min-width:0}
  .legend{max-width:100%!important}
@@ -55,7 +57,7 @@
 
   // Floating bar for phones once the picture is off screen
   const fl = document.createElement('div'); fl.id = 'caseFl';
-  fl.innerHTML = '<div class="r"><button class="pl" type="button" aria-label="Play">▶</button><span class="tm"></span><button class="tr" type="button">💊 Treat</button></div><div class="r"><button class="up" type="button">⬆ Back to brain</button><button class="x" type="button">✕ Exit case</button></div>';
+  fl.innerHTML = '<div class="r"><button class="pl" type="button" aria-label="Play">▶</button><span class="tm"></span><button class="tr" type="button">💊 Treat</button></div><div class="r"><button class="up" type="button" aria-label="Back to brain">⬆ <span class="w">Back to </span>brain</button><button class="x" type="button" aria-label="Exit case">✕ Exit<span class="w"> case</span></button></div>';
   // mini controls: play or pause, the case clock, and a jump to the treatment buttons
   fl.querySelector('.pl').onclick = () => { const b = $('#play'); if (b) b.click(); setTimeout(mini, 30); };
   fl.querySelector('.tr').onclick = () => { const v = $('#ivs') || $('.tline'); if (v) v.scrollIntoView({ block: 'center', behavior: 'smooth' }); };

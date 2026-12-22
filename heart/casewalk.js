@@ -248,8 +248,11 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3a5566 50%,#3a5566 60%,transparent 60%,transparent 70%,#3a5566 70%,#3a5566 80%,transparent 80%)}
 #cwpan.fold .cww,#cwpan.fold .nar{display:none}#cwpan.fold{height:auto!important;min-height:0}
 .cwbtn{margin:0 6px 8px 0!important;padding:.3em .75em!important;font-size:.85em!important;border-color:#2bc4e0!important}
-@media(max-width:600px){#cwpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(64vh,620px)!important;height:min(64dvh,620px)!important}
-#cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}}`;
+@media(max-width:600px){#cwpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(66vh,620px)!important;height:min(66dvh,620px)!important}
+#cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}
+#cwpan .hd .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+#cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}
+#cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}`;
 
   let pan, cv, ctx, G, cur = null, step = 0, t0 = 0, stepT0 = 0, prev = null, prevT0 = 0, fadeT = 1, play = false, playT = 0, raf = 0, tPrev = 0, syncTimer = 0;
   let follow = store('follow') !== '0';
@@ -259,8 +262,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     pan = document.createElement('div'); pan.id = 'cwpan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'Case step by step');
     pan.innerHTML = `<div class="hd"><span class="tt">🎬 Step by step</span><button type="button" class="fd" title="Fold the box so you can see the 3D model">–</button><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
-<div class="ctl"><button type="button" class="bk" aria-label="Back">◀ Back</button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)">🧊 3D follows</button><button type="button" class="rp" title="Play this step again, picture and 3D model together">↻ Replay</button><button type="button" class="nx">Next ▶</button></div>
+<div class="ctl"><button type="button" class="bk" aria-label="Back">◀<span class="w"> Back</span></button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
+<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');

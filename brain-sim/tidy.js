@@ -123,6 +123,13 @@ function windows(){const now=Object.keys(WIN).filter(isOpen),fresh=now.filter(id
 q('#p-clin').addEventListener('click',e=>{const h=e.target.closest('.pvb>.ph,.xsim>.xh');if(h&&!e.target.closest('button'))h.parentElement.classList.toggle('tdo')});
 if(get('sugFold')==null){const b=q('#sugbox .sgfold');if(b)b.click();else{const t=setInterval(()=>{const f=q('#sugbox .sgfold');if(f){clearInterval(t);if(get('sugFold')==null)f.click()}},400)}}
 
+/* ---------- 6. phones: the eight tool tabs fold to the open one, so the tool itself gets the room ---------- */
+(function(){const W=q('#ntw');if(!W)return;const hd=W.querySelector('.nth'),tb=W.querySelector('.ntt'),mn=W.querySelector('.mn');if(!hd||!tb)return;
+const st=document.createElement('style');st.textContent='#ntw .ttg{display:none}@media(max-width:760px){#ntw .ttg{display:inline-block;margin-left:auto;background:#18242f;border:1px solid #2c3e4e;color:#d7e6ee;border-radius:8px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}#ntw .ttg+.mn{margin-left:0}#ntw.tf .ntt button:not(.on){display:none}#ntw.tf .ntt{padding:4px 8px}}';document.head.appendChild(st);
+const b=document.createElement('button');b.type='button';b.className='ttg';const lab=()=>{b.textContent=W.classList.contains('tf')?'☰ All tools':'▴ Fold list';b.setAttribute('aria-expanded',String(!W.classList.contains('tf')))};
+b.onclick=e=>{e.stopPropagation();W.classList.toggle('tf');lab()};hd.insertBefore(b,mn||null);W.classList.add('tf');lab();
+tb.addEventListener('click',e=>{if(e.target.closest('button')){W.classList.add('tf');lab()}});})();
+
 function tick(){for(const f of[guide,twice,live,drainPill,windows,result,dock])try{f()}catch(e){console.warn(e)}}
 setInterval(tick,300);addEventListener('click',()=>setTimeout(tick,30));tick();
 })();
