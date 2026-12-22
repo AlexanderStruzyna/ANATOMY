@@ -17,7 +17,7 @@ function build() {
   const st = document.createElement('style');
   st.textContent = `#bmap{position:absolute;right:10px;bottom:58px;z-index:3;width:58px;height:${Math.round(58 * H / W)}px;max-height:44%;aspect-ratio:${W}/${H};background:rgba(10,15,21,.72);border:1px solid #2b3a48;border-radius:10px;padding:5px 4px;touch-action:none;cursor:pointer;box-sizing:content-box}
 #bmap svg{display:block;width:100%;height:100%}#bmap:hover{border-color:#1fb6d6}
-#bmap .bmlbl{position:absolute;left:0;right:0;top:-16px;text-align:center;white-space:nowrap;margin:0 -20px;font:600 11px/1 system-ui,sans-serif;color:#9fb3c2;text-shadow:0 1px 2px #000;pointer-events:none}
+#bmap .bmlbl{position:absolute;left:auto;right:0;top:-16px;text-align:right;white-space:nowrap;margin:0;font:600 11px/1 system-ui,sans-serif;color:#9fb3c2;text-shadow:0 1px 2px #000;pointer-events:none}
 #bmap .ud{position:absolute;left:-30px;width:26px;height:26px;border-radius:7px;border:1px solid #2b3a48;background:rgba(10,15,21,.85);color:#e6eef4;font-size:13px;cursor:pointer;padding:0}#bmap .ud.u{top:0}#bmap .ud.d{bottom:0}
 @media(max-width:700px){#bmap{width:44px;right:8px;bottom:52px}}
 body.pcol #bmap{right:10px}`;
