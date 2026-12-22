@@ -9,7 +9,7 @@ import {OrbitControls} from './OrbitControls.js';
 import {unpackMesh} from './meshpack.js';
 import {tune} from './perf.js';
 import {tissue, depthMat, defP, G, NH} from './tissue.js?v=4';
-import {makeTool, M as TM} from './tools3d.js?v=4';
+import {makeTool, M as TM} from './tools3d.js?v=5';
 import {CutView} from './cutview.js?v=1';
 const V3 = THREE.Vector3, V4 = THREE.Vector4, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t;
 const v3 = a => a.isVector3 ? a.clone() : new V3(a[0], a[1], a[2]);
