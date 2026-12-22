@@ -1,7 +1,7 @@
-import {SCEN2} from './scen2.js?v=360';
-import {SCEN3} from './scen3.js?v=360';
-import {SCEN4} from './scen4.js?v=360';
-import {SCEN5} from './scen5.js?v=360';
+import {SCEN2} from './scen2.js?v=380';
+import {SCEN3} from './scen3.js?v=380';
+import {SCEN4} from './scen4.js?v=380';
+import {SCEN5} from './scen5.js?v=380';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -86,9 +86,9 @@ export const SCEN = [
  vis:{dil:[-0.03, -0.03, -0.03, -0.03]}, view:'front',
  sum:'Vasodilation drops SVR. Early on the heart is hyperdynamic with a high output; later, septic cardiomyopathy can set in.',
  find:['Low SVR, high CO/CI, wide pulse pressure, low diastolic pressure', 'High SvO₂ (poor oxygen extraction), rising lactate', 'Warm flushed skin early'],
- mgmt:['Cultures, then antibiotics within 1 hour; source control', '30 mL/kg crystalloid for hypotension or lactate 4 or more, guided by reassessment', 'Norepinephrine first-line to MAP 65 or more; add vasopressin; hydrocortisone if pressor-dependent'],
+ mgmt:['Cultures, then antibiotics within 1 hour; source control', 'At least 30 mL/kg balanced crystalloid over 3 hours for shock or poor perfusion, guided by reassessment', 'Norepinephrine first-line to a MAP of 65 for most adults (60 to 65 is the suggested first target at age 65 and over); add vasopressin; hydrocortisone while a vasopressor is needed'],
  watch:['Fluid overload; reassess with dynamic measures (pulse pressure variation, passive leg raise)'],
- tx:[{label:'Fluids and norepinephrine', set:{hr:104, vit:{hr:104, sbp:108, dbp:58, svr:880, cvp:8, paop:10, ci:3.6, svo2:74}, vis:{dil:[0,0,0,0]}}, note:'MAP back above 65.'}]},
+ tx:[{label:'Fluids and norepinephrine', set:{hr:104, vit:{hr:104, sbp:108, dbp:58, svr:880, cvp:8, paop:10, ci:3.6, svo2:74}, vis:{dil:[0,0,0,0]}}, note:'MAP back above 65. The infected source still has to be drained or removed.'}]},
 
 {id:'tamponade', g:'Pericardium, valves and muscle', title:'Cardiac tamponade', rhythm:'stach', hr:124,
  vit:V({hr:124, sbp:82, dbp:66, spo2:94, cvp:20, pas:28, pad:20, paop:20, co:3.0, ci:1.6, svr:1600, svo2:50, rr:26}), lead:'II',
@@ -105,7 +105,7 @@ export const SCEN = [
  mods:{s1q3t3:true, invTV:true}, vis:{pe:1, rvd:1, dil:[0.08, 0.16, 0, -0.05]}, view:'peview', see:true, hide:['FMA3736','FMA3768','FMA3932nsn','FMA4058','FMA4694','FMA3941','FMA3953'], layers:{pulm:true},
  sum:'A saddle clot blocks the pulmonary arteries. The right ventricle balloons against the high pressure and squashes the LV (D-shaped septum).',
  find:['Sinus tachycardia (most common), S1Q3T3, T inversion V1 to V4, new RBBB', 'Hypoxemia, raised CVP, high PA systolic with normal or low PAOP', 'Echo: dilated RV, McConnell sign, flattened septum'],
- mgmt:['Anticoagulate (unfractionated heparin when thrombolysis may follow)', 'High-risk (hypotension): systemic thrombolysis such as alteplase 100 mg over 2 h, unless contraindicated', 'Catheter-directed therapy or surgical embolectomy if lysis fails or is contraindicated', 'Norepinephrine; small fluid boluses only (an overfilled RV worsens LV filling)'],
+ mgmt:['Anticoagulate (unfractionated heparin when thrombolysis or a procedure may follow; low-molecular-weight heparin for most others) and call the PE response team', 'Shock (AHA/ACC 2026 category E): systemic thrombolysis such as alteplase 100 mg over 2 h if the bleeding risk is acceptable. Check for surgery or major trauma in the last 3 weeks, stroke, past brain bleed and active bleeding first', 'Catheter-directed therapy or surgical embolectomy, especially if lysis fails or is contraindicated', 'Norepinephrine; small fluid boluses only (an overfilled RV worsens LV filling)'],
  watch:['Intubation can cause arrest: induction and positive pressure drop RV preload'],
  tx:[{label:'Systemic thrombolysis', set:{rhythm:'stach', hr:104, mods:{}, vit:{hr:104, sbp:108, dbp:68, spo2:93, cvp:10, pas:32, pad:14, ci:2.4, svo2:64}, vis:{pe:0.3, rvd:0.3, dil:[0.02,0.05,0,0]}}, note:'The clot shrinks, PA pressure falls and the RV starts to recover.'}]},
 

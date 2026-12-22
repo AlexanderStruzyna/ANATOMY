@@ -1,7 +1,7 @@
-import {MORE} from './cases2.js?v=282';
-import {MORE4} from './cases4.js?v=282';
-import {MORE5} from './cases5.js?v=282';
-import {MORE6} from './cases6.js?v=282';
+import {MORE} from './cases2.js?v=380';
+import {MORE4} from './cases4.js?v=380';
+import {MORE5} from './cases5.js?v=380';
+import {MORE6} from './cases6.js?v=380';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
@@ -90,11 +90,11 @@ export const CASES = [
     v:v({hr:112, sbp:150, dbp:86, rr:20, lac:2.2}), g2:{hr:82, sbp:132, dbp:78, lac:1.2},
     les:[{t:'occl', v:'pop_R', u:0.82, len:2, sev:1, coll:0.06}],
     view:'legR', hl:['pop_R', 'sfa_R'],
-    find:['The 6 Ps: pain, pallor, pulselessness, poikilothermia (cold), paresthesia, paralysis (late = muscle dying)', 'Embolus lodges at bifurcations (femoral, popliteal); sudden onset without previous claudication', 'Rutherford IIb (sensory loss beyond toes, mild weakness): needs revascularization now'],
+    find:['The 6 Ps: pain, pallor, pulselessness, poikilothermia (cold), paresthesia, paralysis (late = muscle dying)', 'Embolus lodges at bifurcations (femoral, popliteal); sudden onset without previous claudication', 'Rutherford IIa here (numb toes only, no weakness): the leg can be saved if it is opened promptly. Numbness above the toes or any weakness makes it IIb: open it immediately'],
     dx:['ECG: atrial fibrillation', 'Hand-held Doppler: no arterial signal at the ankle', 'CT angiogram or angiography in the OR'],
     mgmt:['IV heparin bolus and infusion immediately', 'Analgesia; keep the leg level and warm, never elevated', 'Embolectomy or catheter thrombectomy within 6 hours', 'After reperfusion watch for compartment syndrome, hyperkalemia, myoglobinuria'],
     pearl:'Paralysis and complete sensory loss mean muscle is dying: minutes count.',
-    tx:{steps:[['doppler'], ['heparin'], ['opioid', 'rewarm'], ['ctA', 'ecg'], ['embolect']], harm:{elevate:'Elevating an ischemic limb lowers its perfusion pressure further.', tpa:'Systemic lysis has no role in acute limb ischemia; catheter-directed lysis is for some thromboses in viable limbs.', amput:'The limb is still salvageable (Rutherford IIb).', cilostazol:'Too slow: this is an emergency.'}}},
+    tx:{steps:[['doppler'], ['heparin'], ['opioid', 'rewarm'], ['ctA', 'ecg'], ['embolect']], harm:{elevate:'Elevating an ischemic limb lowers its perfusion pressure further.', tpa:'Systemic lysis has no role in acute limb ischemia; catheter-directed lysis is for some thromboses in viable limbs.', amput:'The limb is still salvageable (Rutherford IIa).', cilostazol:'Too slow: this is an emergency.'}}},
   {id:'pad', g:'Limb arteries', n:'Intermittent claudication (PAD)', sum:'Calf pain after walking two blocks, relieved by rest.',
     story:'68-year-old man (retired chef) with diabetes and a 40 pack-year smoking history. Left calf cramp after walking about 200 m that goes away after standing still for 2 minutes. Shiny hairless shin, weak left foot pulses.',
     v:v({hr:76, sbp:152, dbp:84}), g2:{sbp:130, dbp:78},
@@ -334,8 +334,8 @@ export const CASES = [
     mgmt:['Heparin, fluids, strict elevation', 'Urgent catheter-directed thrombolysis or thrombectomy; fasciotomy for compartment syndrome', 'Look for cancer or HIT'],
     pearl:'In venous congestion elevation helps; in arterial ischemia it harms. Phlegmasia is a venous problem first.',
     tx:{steps:[['duplex'], ['heparin'], ['elevate'], ['fluids'], ['cdt'], ['fasciotomy']], harm:{rewarm:'Leaving the leg dependent worsens venous congestion.', ivcf:'Not a substitute for anticoagulation.'}}},
-  {id:'pe', g:'Veins and clots', n:'Massive (high-risk) PE', sum:'Collapse with hypoxia and distended neck veins after surgery.',
-    story:'55-year-old woman (call center worker) 6 days after hip surgery collapsed in the bathroom. HR 132, BP 78/50, SpO2 82% on 15 L, JVP up to the ear. Echo: dilated RV, D-sign, McConnell sign.',
+  {id:'pe', g:'Veins and clots', n:'Massive (high-risk) PE', sum:'Collapse with hypoxia and distended neck veins after a week in bed.',
+    story:'55-year-old woman (call center worker) in bed for a week with influenza collapsed in the bathroom. No recent surgery, stroke or bleeding. HR 132, BP 78/50, SpO2 82% on 15 L, JVP up to the ear. Echo: dilated RV, D-sign, McConnell sign.',
     v:v({hr:132, sbp:78, dbp:50, rr:32, spo2:82, lac:5.6, uop:10, cvp:18}), g2:{hr:96, sbp:108, dbp:66, spo2:95, rr:20, lac:2, uop:35, cvp:10},
     lobe:[0.25, 0.3, 0.2, 0.08, 0.3, 0.12], emb:[[0.8, 128.6, 9.6, 1.0], [-2.6, 128.0, 9.4, 0.6], [4.2, 128.0, 8.6, 0.55]],
     les:[{t:'clot', v:'popv_R', u:0.5, len:5, sev:0.7}],
@@ -343,18 +343,18 @@ export const CASES = [
     view:'chest', hl:['ivc', 'svc'],
     find:['Shock or hypotension (SBP under 90 for 15 min) from acute RV failure = high-risk PE', 'Distended neck veins, hypoxemia, tachycardia, syncope', 'Clot traveled from the leg veins through the IVC, right atrium and ventricle into the pulmonary arteries'],
     dx:['Bedside echo: RV dilated and hypokinetic (too unstable for CT)', 'CT pulmonary angiogram if stable enough: saddle embolus'],
-    mgmt:['Heparin bolus, then systemic thrombolysis (alteplase 100 mg over 2 h, or 50 mg bolus in arrest)', 'Careful fluids (small boluses only): the RV is already overdistended; norepinephrine for BP', 'Catheter or surgical embolectomy, or ECMO if lysis is contraindicated or fails', 'Avoid intubation if possible: induction and positive pressure can cause arrest'],
+    mgmt:['Heparin bolus, call the PE response team, then systemic thrombolysis if the bleeding risk is acceptable (alteplase 100 mg over 2 h, or 50 mg bolus in arrest)', 'Before the lytic check for surgery or major trauma in the last 3 weeks, stroke, past brain bleed or active bleeding', 'Careful fluids (small boluses only): the RV is already overdistended; norepinephrine for BP', 'Catheter or surgical embolectomy, or ECMO if lysis is contraindicated or fails', 'Avoid intubation if possible: induction and positive pressure can cause arrest'],
     pearl:'Big fluid boluses in RV failure push the septum into the LV and drop the cardiac output further.',
     tx:{steps:[['abc', 'oxy'], ['echo'], ['heparin'], ['norepi'], ['tpa', 'cdt', 'ecmo']], harm:{fluids:'Large boluses overdistend the failing RV.', ivcf:'A filter does not treat the clot already in the lungs.'}}},
   {id:'subpe', g:'Veins and clots', n:'Intermediate-risk PE', sum:'Pleuritic chest pain and breathlessness, BP normal, RV strain.',
-    story:'48-year-old man, 2 weeks after a long-haul flight. Right-sided pleuritic chest pain and breathlessness. HR 108, BP 128/80, SpO2 91% on air. Troponin mildly up; CT shows clot in the right pulmonary artery branches and RV/LV ratio 1.2.',
-    v:v({hr:108, sbp:128, dbp:80, rr:24, spo2:91, cvp:11}), g2:{hr:84, spo2:96, rr:16, cvp:7},
+    story:'48-year-old man, 2 weeks after a long-haul flight. Right-sided pleuritic chest pain and breathlessness. HR 114, BP 128/80, SpO2 88% on air. Troponin mildly up; CT shows clot in the right pulmonary artery branches and RV/LV ratio 1.2.',
+    v:v({hr:114, sbp:128, dbp:80, rr:24, spo2:88, cvp:11}), g2:{hr:84, spo2:96, rr:16, cvp:7},
     lobe:[1, 0.7, 0.15, 0.1, 1, 1], emb:[[-4.5, 125.9, 8.3, 0.45], [-5.0, 125.1, 4.9, 0.5]],
     les:[{t:'clot', v:'popv_R', u:0.4, len:5, sev:0.7}],
     view:'chest', hl:['popv_R'],
-    find:['Tachycardia, pleuritic pain, hypoxemia; normal BP', 'RV dilatation and troponin rise = intermediate-high risk'],
+    find:['Tachycardia, pleuritic pain, hypoxemia; normal BP', 'RV dilatation and troponin rise = intermediate-high risk (AHA/ACC 2026 category C3)'],
     dx:['CT pulmonary angiogram', 'Leg duplex: popliteal DVT', 'sPESI to estimate risk'],
-    mgmt:['Anticoagulate (heparin at first in case of deterioration)', 'Monitor closely; rescue lysis or catheter therapy if he becomes unstable', 'Routine full-dose systemic lysis is not recommended (PEITHO: bleeding outweighs benefit)'],
+    mgmt:['Anticoagulate: low-molecular-weight heparin for most, unfractionated heparin if a procedure or lysis looks likely', 'Monitor closely; rescue lysis or catheter therapy if he becomes unstable', 'Routine full-dose systemic lysis is not recommended (PEITHO: bleeding outweighs benefit)'],
     pearl:'Normotensive with RV strain = watch closely, anticoagulate, and be ready to escalate.',
     tx:{steps:[['oxy'], ['ctA', 'echo'], ['heparin'], ['duplex']], harm:{tpa:'Systemic lysis in normotensive PE causes more bleeding (including stroke) than benefit.', fluids:'Not needed; can strain the RV.'}}},
   {id:'svc', g:'Veins and clots', n:'SVC syndrome', sum:'Swollen face and arms, distended chest wall veins.',
@@ -417,7 +417,7 @@ export const CASES = [
     view:'body', hl:[],
     find:['Vasodilation and capillary leak: low SVR, wide pulse pressure early, warm skin', 'Later: mottled knees, cold peripheries, myocardial depression'],
     dx:['Blood cultures, lactate, source imaging'],
-    mgmt:['30 mL/kg crystalloid in the first 3 h for hypotension or lactate ≥ 4', 'Antibiotics within 1 h, source control', 'Norepinephrine for MAP ≥ 65; add vasopressin, then hydrocortisone'],
+    mgmt:['At least 30 mL/kg crystalloid in the first 3 h for shock or poor perfusion', 'Antibiotics within 1 h, source control', 'Norepinephrine for a MAP of 65 (60 to 65 at first from age 65); add vasopressin; hydrocortisone while a vasopressor is needed'],
     pearl:'Low diastolic pressure (under 40) is a sign of profound vasodilation: start norepinephrine early.',
     tx:{steps:[['abc'], ['labs'], ['fluids'], ['abx'], ['norepi'], ['vaso', 'steroidS']], harm:{dobut:'An inodilator worsens vasodilation without a low cardiac output.'}}},
   {id:'cardio', g:'Shock states', n:'Cardiogenic shock (anterior STEMI)', sum:'Cold, wet, breathless with pulmonary edema.',

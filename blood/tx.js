@@ -118,7 +118,7 @@
     note: 'Drops osmolality too fast (aim 3\u20138 mOsm/kg/h) and shifts water into brain cells.'});
   T('salbutamol', 'Albuterol 10\u201320 mg nebulized', 'Electrolytes', {d: 'Beta-2 agonist to shift potassium.', eff: {k: -0.7, lac: 0.6, glu: 20}, t: 30,
     note: 'Additive to insulin. It raises lactate and heart rate: do not read the lactate as new sepsis.'});
-  T('dialysis', 'Urgent hemodialysis', 'Electrolytes', {d: 'The only way to remove potassium quickly in anuria.', eff: {k: -2.5, bun: -50, cr: -4, phos: -3, hco3: 6}, t: 180,
+  T('dialysis', 'Urgent hemodialysis', 'Electrolytes', {d: 'Removes potassium, acid, urea and water when the kidneys cannot.', eff: {k: -2.5, bun: -50, cr: -4, phos: -3, hco3: 6}, t: 180,
     note: 'Shifting buys hours. In end-stage kidney disease, dialysis is the definitive answer.'});
   T('crrt', 'CRRT', 'Electrolytes', {d: 'Continuous renal replacement in the unstable patient.', eff: {k: -1.5, phos: -2, uric: -4, cr: -1.2, nh3: -60}, t: 360,
     note: 'Gentler on blood pressure and on osmolality than intermittent dialysis; also the route used to clear very high ammonia.'});
@@ -167,7 +167,7 @@
   // ---- infection, source control, support ----
   T('cultures', 'Blood cultures first', 'Infection', {d: 'Peripheral and from every lumen, before antibiotics.', t: 10,
     note: 'Ten minutes of culture-taking does not delay antibiotics, but antibiotics before cultures lose the organism.'});
-  T('abx', 'Broad-spectrum antibiotics', 'Infection', {d: 'Antipseudomonal cover within the hour.', eff: {lac: -1, crp: -40, pct: -8, wbc: -4}, t: 240,
+  T('abx', 'Broad-spectrum antibiotics', 'Infection', {d: 'Within the hour in shock or likely sepsis; choose the drug by the source and resistance risk.', eff: {lac: -1, crp: -40, pct: -8, wbc: -4}, t: 240,
     note: 'In septic shock and in febrile neutropenia, every hour of delay costs survival.'});
   T('abx2', 'Cefotaxime for peritonitis', 'Infection', {d: 'Third-generation cephalosporin for SBP.', eff: {crp: -30, pct: -1, cr: -0.3}, t: 360, note: 'With albumin on days 1 and 3.'});
   T('abxonly', 'Antibiotics alone and wait', 'Infection', {d: 'Treat as sepsis only.', harm: 1, t: 1440, note: 'In HLH, waiting for the infection to settle while ferritin climbs loses the patient.'});
@@ -187,7 +187,7 @@
     note: 'For pH under 7.35 with PaCO2 over 45 despite treatment: it lowers CO2, reduces intubation and reduces death.'});
   T('lungprot', 'Lung-protective ventilation', 'Support', {d: '6 mL/kg predicted body weight, plateau under 30.', eff: {po2: 12}, t: 180, note: 'The supportive treatment for TRALI and ARDS; most recover in 2\u20134 days.'});
   T('bronch', 'Bronchodilators', 'Support', {d: 'Albuterol and ipratropium.', eff: {pco2: -4, k: -0.3}, t: 60, note: 'Nebulized albuterol lowers potassium: useful in hyperkalemia, a nuisance elsewhere.'});
-  T('noradrenaline', 'Norepinephrine', 'Support', {d: 'First-line vasopressor for a mean arterial pressure of 65 mmHg.', eff: {lac: -0.8}, t: 30, note: 'Start early rather than flooding with fluid; it can run peripherally while central access is obtained.'});
+  T('noradrenaline', 'Norepinephrine', 'Support', {d: 'First-line vasopressor for a mean arterial pressure of 65 mmHg (60 to 65 at first from age 65).', eff: {lac: -0.8}, t: 30, note: 'Start early rather than flooding with fluid; it can run peripherally while central access is obtained.'});
   T('pressor', 'Vasopressor support', 'Support', {d: 'Support the blood pressure.', t: 20, note: 'Supportive while the cause is treated.'});
   T('pressoronly', 'Vasopressors without steroid', 'Support', {d: 'Pressors alone in adrenal crisis.', harm: 1, t: 60, note: 'Vasoplegia from cortisol deficiency barely answers catecholamines until hydrocortisone is given.'});
   T('hydrocort', 'Hydrocortisone 100 mg IV', 'Support', {d: 'Immediately in suspected adrenal crisis.', eff: {na: 4, k: -0.8, glu: 30, eos: -6}, t: 60,
@@ -225,7 +225,13 @@
   T('flow', 'Flow cytometry', 'Tests', {d: 'Immunophenotype the circulating cells.', t: 720, note: 'Separates CLL from reactive lymphocytosis and types an acute leukemia.'});
   T('marrow', 'Bone marrow aspirate and trephine', 'Tests', {d: 'Marrow for morphology, cytogenetics and hemophagocytosis.', t: 1440, note: 'Needed to diagnose leukemia, myelodysplasia and HLH, and to explain an unexplained pancytopenia.'});
   T('trigger', 'Find the HLH trigger', 'Tests', {d: 'EBV, CMV, HIV, lymphoma, rheumatic disease.', t: 1440, note: 'Treating the trigger is half the treatment.'});
-  T('organs', 'Screen the organs', 'Tests', {d: 'Liver, kidneys, heart and thyroid in DRESS.', t: 1440, note: 'Thyroiditis can appear up to 3 months later.'});
+  T('organs', 'Check for organ damage and call the specialist', 'Tests', {d: 'Look for what this illness has done to the organs it targets, and involve the right team early.', t: 1440, note: 'Which organ matters depends on the diagnosis: read the plan for this patient below.'});
+  T('organs_dress', 'Screen the organs', 'Tests', {d: 'Liver, kidneys, heart and thyroid in DRESS.', t: 1440, note: 'Thyroiditis can appear up to 3 months later.'});
+  T('tox', 'Call poison control and toxicology', 'Specific', {d: 'Expert help now, and a blood level if the lab can run one.', t: 15, note: 'Levels often take hours to come back. Treat on the history, the gas and the gaps.'});
+  T('fomepizole', 'Fomepizole 15 mg/kg IV', 'Specific', {d: 'Blocks alcohol dehydrogenase, so methanol and ethylene glycol stop turning into acid.', eff: {hco3: 1, ph: 0.02}, t: 30, note: 'Then 10 mg/kg every 12 hours for 4 doses, then 15 mg/kg every 12 hours; every 4 hours during dialysis, which removes it. Ethanol is the back-up if there is no fomepizole. It does not clear acid that has already formed.'});
+  T('folinic', 'Folinic acid (leucovorin) IV', 'Specific', {d: 'Helps clear formate, the methanol product that damages the optic nerve.', t: 60, note: 'Low risk but the evidence is limited. Folic acid if there is no folinic acid. For ethylene glycol, thiamine and pyridoxine are given instead: with an unknown bottle, give all three.'});
+  T('dialysis_tox', 'Hemodialysis to clear the poison', 'Specific', {d: 'Removes the poison and its acid, and corrects the pH.', eff: {ph: 0.2, hco3: 12, osm: -45, cr: -1, bun: -10}, t: 240, note: 'For toxic alcohols: severe acidosis, vision loss or kidney injury. For salicylate: confusion, severe acidosis, kidney injury, fluid in the lungs or a very high level.'});
+  T('alkalinize', 'Bicarbonate infusion to alkalinize the urine', 'Specific', {d: 'Traps salicylate in the urine and keeps it out of the brain.', eff: {hco3: 4, ph: 0.04, k: -0.3}, t: 240, note: 'Aim for a urine pH of 7.5 to 8. It fails if potassium is low, so replace potassium at the same time.'});
   T('doppler', 'Ultrasound both legs', 'Tests', {d: 'Look for the thrombosis HIT causes.', t: 120, note: 'Half of patients with HIT have a clot, which changes the duration of treatment.'});
   T('ctpa', 'CT pulmonary angiogram', 'Tests', {d: 'Confirm the embolism.', t: 60, note: 'Do not delay anticoagulation for the scan when suspicion is high and bleeding risk is low.'});
   T('echo', 'Echocardiogram', 'Tests', {d: 'Look at the right ventricle.', t: 120, note: 'Strain in a normotensive patient marks the submassive group that needs watching closely.'});

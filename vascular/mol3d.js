@@ -7,15 +7,15 @@
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
-import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=260';
+import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=380';
 // mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
-import {NAK} from './mol3dnak.js?v=260';
-import {KIDNEY} from './mol3dkid.js?v=260';   // real-structure kidney scenes (engine: mol3dreal.js)
-import {ALL, SUGGEST2} from './mol3dall.js?v=260';   // real-structure scenes for every simulator (template: mol3dtpl.js)
-import {ALL2, SUGGEST3} from './mol3dall2.js?v=260';   // batch 3
-import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=260';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
-import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=260';   // batch 5: more everyday US medicines
-import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=260';   // physiology scenes: the cardiac action potential and EKG
+import {NAK} from './mol3dnak.js?v=380';
+import {KIDNEY} from './mol3dkid.js?v=380';   // real-structure kidney scenes (engine: mol3dreal.js)
+import {ALL, SUGGEST2} from './mol3dall.js?v=380';   // real-structure scenes for every simulator (template: mol3dtpl.js)
+import {ALL2, SUGGEST3} from './mol3dall2.js?v=380';   // batch 3
+import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=380';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
+import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=380';   // batch 5: more everyday US medicines
+import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=380';   // physiology scenes: the cardiac action potential and EKG
 const SCENES = [NAK, ...KIDNEY, ...PHYS, ...ALL, ...ALL2, ...ALL4, ...ALL5, ...S1.filter(s => s.id !== 'nak')];
 for (const k in SUGGEST2) SUGGEST[k] = [...new Set([...SUGGEST2[k], ...(SUGGEST3[k] || []), ...(SUGGEST[k] || [])])];
 for (const k in SUGGEST4) SUGGEST[k] = [...new Set([...(SUGGEST[k] || []).slice(0, 4), ...SUGGEST4[k], ...(SUGGEST[k] || [])])];

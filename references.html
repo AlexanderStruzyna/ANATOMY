@@ -93,7 +93,7 @@ mark{background:#4a3f12;color:#fff2c4;border-radius:3px}
  <div id="licbox"></div>
 </section>
 </main>
-<script src="smartfind.js?v=214"></script><script src="references.js?v=370"></script>
+<script src="smartfind.js?v=214"></script><script src="references.js?v=380"></script>
 <script>
 (() => {
 const R = window.REFS || {img: [], lit: [], sims: {}};
@@ -102,7 +102,7 @@ const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">$
 // Guidelines, trials, classifications and texts, by simulator (from each simulator's own sources and content)
 const LIT = {
  'brain-sim': [
-  'Powers WJ et al. Guidelines for the early management of patients with acute ischemic stroke: 2019 update. AHA/ASA. Stroke 2019;50:e344-e418.',
+  '2026 guideline for the early management of patients with acute ischemic stroke. AHA/ASA. Stroke 2026.',
   'Greenberg SM et al. 2022 Guideline for the management of patients with spontaneous intracerebral hemorrhage. AHA/ASA. Stroke 2022;53:e282-e361.',
   'Hoh BL et al. 2023 Guideline for the management of patients with aneurysmal subarachnoid hemorrhage. AHA/ASA. Stroke 2023;54:e314-e370.',
   'Carney N et al. Guidelines for the management of severe traumatic brain injury, 4th edition. Brain Trauma Foundation. Neurosurgery 2017;80:6-15.',
@@ -118,7 +118,7 @@ const LIT = {
   'American Heart Association. 2025 Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care (adult advanced life support, defibrillation doses, arrest drugs).',
   'Rao SV et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI guideline for the management of patients with acute coronary syndromes. Circulation 2025.',
   'Heidenreich PA et al. 2022 AHA/ACC/HFSA guideline for the management of heart failure. Circulation 2022;145:e895-e1032.',
-  'Evans L et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Crit Care Med 2021;49:e1063-e1143.',
+  'Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med 2026. doi:10.1007/s00134-026-08361-1.',
   'Trials: SHOCK (Hochman JS, NEJM 1999); IABP-SHOCK II (Thiele H, NEJM 2012); DanGer Shock (Møller JE, NEJM 2024); DOSE (Felker GM, NEJM 2011); SOAP II (De Backer D, NEJM 2010).',
   'Scores: TIMI risk score (Antman EM, JAMA 2000); GRACE score (Granger CB, Arch Intern Med 2003); CHA2DS2-VASc (Lip GY, Chest 2010).'
  ],
@@ -128,15 +128,17 @@ const LIT = {
   'Global Initiative for Chronic Obstructive Lung Disease (GOLD) 2024 report. Global Initiative for Asthma (GINA) 2024 report.',
   'BTS/ICS guideline for the ventilatory management of acute hypercapnic respiratory failure in adults (Davidson AC, Thorax 2016). BTS guideline for pleural disease (Roberts ME, Thorax 2023).',
   'American College of Surgeons. ATLS Advanced Trauma Life Support, 10th edition (2018). EAST practice management guidelines on hemothorax.',
+  'Creager MA et al. 2026 AHA/ACC guideline for acute pulmonary embolism in adults. Circulation 2026;153:e977-e1051. doi:10.1161/CIR.0000000000001415.',
   'Konstantinides SV et al. 2019 ESC guidelines for acute pulmonary embolism. Eur Heart J 2020;41:543-603.',
+  'Diagnosis and management of community-acquired pneumonia: an official American Thoracic Society clinical practice guideline. Am J Respir Crit Care Med 2025.',
   'Metlay JP et al. Diagnosis and treatment of adults with community-acquired pneumonia: ATS/IDSA guideline. Am J Respir Crit Care Med 2019;200:e45-e67.',
-  'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.'
+  'Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med 2026. doi:10.1007/s00134-026-08361-1.'
  ],
  vascular: [
   'Rutherford RB et al. Recommended standards for reports dealing with lower extremity ischemia (Rutherford classification). J Vasc Surg 1997;26:517-538.',
   'Wells PS et al. Wells criteria for deep vein thrombosis (NEJM 2003) and pulmonary embolism (Thromb Hemost 2000).',
   'Trials: CRASH-2 (Lancet 2010); PROPPR (Holcomb JB, JAMA 2015).',
-  'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.',
+  'Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med 2026. doi:10.1007/s00134-026-08361-1.',
   'Scores used in cases: Glasgow Coma Scale, NIH Stroke Scale, CHA2DS2-VASc.'
  ],
  'nervous-system': [
@@ -165,7 +167,7 @@ const LIT = {
   'Fassnacht M et al. European Society of Endocrinology clinical practice guidelines on the management of adrenal incidentalomas. Eur J Endocrinol 2023;189:G1-G42.',
   'Ross DS et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid 2016;26:1343-1421.',
   'Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatremia. Eur J Endocrinol 2014;170:G1-47.',
-  'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.',
+  'Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med 2026. doi:10.1007/s00134-026-08361-1.',
   'Textbooks: Boron WF, Boulpaep EL. Medical Physiology. Hall JE. Guyton and Hall Textbook of Medical Physiology. Melmed S et al. Williams Textbook of Endocrinology.'
  ],
  renal: [
@@ -198,7 +200,7 @@ const LIT = {
   'Neunert C et al. American Society of Hematology 2019 guidelines for immune thrombocytopenia. Blood Adv 2019;3:3829-3866. Cuker A et al. ASH 2018 guidelines on heparin-induced thrombocytopenia. Blood Adv 2018;2:3360-3392.',
   'Cairo MS, Bishop M. Tumor lysis syndrome: new therapeutic strategies and classification. Br J Hematol 2004;127:3-11.',
   'Freifeld AG et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: IDSA 2010 update. Clin Infect Dis 2011;52:e56-e93.',
-  'Evans L et al. Surviving Sepsis Campaign guidelines 2021. Crit Care Med 2021.',
+  'Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Intensive Care Med 2026. doi:10.1007/s00134-026-08361-1.',
   'Textbooks: Hoffbrand AV, Moss PAH. Hoffbrand\'s Essential Hematology. Bain BJ. Blood Cells: A Practical Guide.'
  ],
  surgery: [

@@ -2,10 +2,10 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js?v=360';
-import {VS} from './path.js?v=360';
-import {TX, ramp} from './tx.js?v=360';
-import {CASES, VENT_ACTIONS} from './cases.js?v=360';
+import {Sx, onVent, estPplat} from './phys.js?v=380';
+import {VS} from './path.js?v=380';
+import {TX, ramp} from './tx.js?v=380';
+import {CASES, VENT_ACTIONS} from './cases.js?v=380';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -42,20 +42,20 @@ const WHY = {
   gooddown:'Good lung down: blood goes to the dependent, healthy lung.',
   alb:'Beta-2 agonist reverses bronchospasm.',
   ipra:'Antimuscarinic added to albuterol in severe asthma and COPD.',
-  steroid:'Steroids reduce airway inflammation (asthma, COPD) and mortality in COVID on oxygen.',
+  steroid:'Steroids reduce airway inflammation (asthma, COPD) and mortality in COVID on oxygen. In pneumonia they are for severe cases only (ATS 2025), not influenza.',
   mag:'IV magnesium for severe asthma not responding to nebulizers.',
   epi:'Epinephrine IM first in anaphylaxis: reverses airway swelling and shock.',
-  abx:'Antibiotics within 1 hour in sepsis; source control if there is pus.',
+  abx:'Antibiotics within 1 hour when sepsis is likely or there is shock; source control if there is pus.',
   lasix:'Removes fluid in volume overload once the pressure is supported.',
   ntg:'High-dose nitrate drops preload and afterload in hypertensive pulmonary edema (SCAPE).',
   fluids:'Fill a dry, septic circulation (not in edema).',
-  norepi:'Vasopressor for MAP < 65; in PE it keeps the RV perfused.',
+  norepi:'Vasopressor for MAP < 65 (60 to 65 is acceptable at first from age 65 in septic shock); in PE it keeps the RV perfused.',
   paralyse:'Paralysis briefly in severe ARDS with dyssynchrony.',
   wake:'Lighten sedation each day (SAT) before the breathing trial (SBT).',
   heparin:'Anticoagulate PE as soon as it is suspected.',
-  tpa:'Thrombolysis for PE with shock (high risk), or during cardiac arrest from PE: keep CPR going 60–90 minutes after giving it.',
+  tpa:'Thrombolysis for PE with shock (high risk) once you have checked for recent surgery, stroke or bleeding, or during cardiac arrest from PE: keep CPR going 60–90 minutes after giving it.',
   doac:'Low-risk PE (sPESI 0, normal RV): a DOAC such as apixaban or rivaroxaban, often as an outpatient.',
-  lmwh:'In pregnancy use low-molecular-weight heparin: DOACs and warfarin cross the placenta.',
+  lmwh:'Low-molecular-weight heparin is the first-choice injection for most PE. It is also the one for pregnancy: DOACs and warfarin cross the placenta.',
   cdt:'When lysis is contraindicated or has failed: catheter-directed therapy or surgical embolectomy removes the clot.',
   airpos:'Air embolism: left side down and head down keeps the air in the right atrium apex away from the outflow tract; aspirate it via the central line, 100% O2.',
   endart:'CTEPH: pulmonary endarterectomy can cure it; balloon angioplasty or riociguat if inoperable. Lifelong anticoagulation.',

@@ -4,9 +4,9 @@
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {THREE} from './core.js?v=360';
-import {OrbitControls} from './OrbitControls.js?v=360';
-import {CUT} from './cutspecs.js?v=360';
+import {THREE} from './core.js?v=380';
+import {OrbitControls} from './OrbitControls.js?v=380';
+import {CUT} from './cutspecs.js?v=380';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);

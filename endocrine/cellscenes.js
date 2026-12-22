@@ -717,7 +717,7 @@ SCENES.chrom = {
     pheo:{n:'Pheochromocytoma', mark:'harm', badge:'Tumor releasing nonstop', at:[300, 200], cam:[450, 312, 1], set:{blood:true, alpha:true, contract:true},
       d:'A chromaffin tumor releases catecholamines without nerve signals: episodes of headache, sweating, palpitations, severe hypertension. Diagnose with plasma free or urine metanephrines; image after biochemistry. Rule of 10s is outdated: up to 40% are inherited (MEN2, VHL, NF1, SDH).'},
     norepi:{n:'Norepinephrine infusion', mark:'boost', badge:'Norepinephrine', at:[565, 120], cam:[680, 312, 1.1], set:{alpha:true, contract:true},
-      d:'First-line vasopressor in septic shock: mostly alpha-1 (vessel tone) with some beta-1. Target MAP 65; through a central line when possible (extravasation causes tissue necrosis: phentolamine infiltration).'},
+      d:'First-line vasopressor in septic shock: mostly alpha-1 (vessel tone) with some beta-1. Target MAP 65 (60 to 65 at first from age 65); through a central line when possible (extravasation causes tissue necrosis: phentolamine infiltration).'},
   },
   facts:['Catecholamines are made from tyrosine: tyrosine hydroxylase (rate-limiting), DOPA decarboxylase, dopamine beta-hydroxylase, then PNMT (epinephrine).', 'They are broken down by COMT and MAO to metanephrines and VMA, which is why metanephrines are the best test.', 'Neuroblastoma (children) arises from the same neural crest cells.'],
 };

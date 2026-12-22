@@ -1,6 +1,6 @@
 // Real-structure 🧬 3D molecule scenes, batch 5 (2026-12-21): more medicines in everyday US use.
 // Template: mol3dtpl.js; structures: tools/mol3d/specs.py. Pocket amino acids named in the text were read from each structure.
-import {drugScene} from './mol3dtpl.js?v=360';
+import {drugScene} from './mol3dtpl.js?v=380';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
 const MEM = (o) => drugScene({kind: 'channel', far: o.far ?? 200, ...o});

@@ -62,7 +62,7 @@ export const MORE3 = [
   labs:'P/F 60 for over 6 hours. Murray score 3.5. Lactate 2.2. Influenza A PCR positive; no bacterial co-infection so far.',
   pat:{C:0.02, shunt:0.5, recruit:0.4, ards:true, sedation:0.95, drive:1.6, temp:38.8, HR0:118, MAP0:70, preload:0.5, VCO2:280, vq:0.1, age:34}, start:{intubated:true, vent:{VT:450, RR:30, PEEP:14, FiO2:100, Plim:50}},
   vs:{ards:1, cons:[0.3, 0.2, 0.5, 0.3, 0.5], posture:'prone', dev:{ett:'trach'}},
-  dx:{ards:true, infection:true}, img:'ards',
+  dx:{flu:true, ards:true, infection:true}, img:'ards',
   key:['vt6', 'paralyse', 'prone', 'ecmo'], harm:{fluids:'Leaky lungs: more fluid worsens oxygenation.', sedate:'Already deeply sedated; the problem is the lung, not the patient.'},
   pearls:['EOLIA criteria for VV-ECMO: P/F under 50 for 3 hours, under 80 for 6 hours, or pH under 7.25 with PaCO2 60 or more for 6 hours, despite optimal ventilation and proning.', 'Refer early to an ECMO center: outcomes are best within 7 days of ventilation, and transfer itself takes time.', 'Oseltamivir for any hospitalized influenza, whatever the day of illness. Look for bacterial co-infection (Staphylococcus aureus, Streptococcus pneumoniae).']},
 

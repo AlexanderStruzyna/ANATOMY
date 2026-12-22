@@ -86,7 +86,7 @@ export const STUDY = {
     {when:'Early (warm) shock', text:'Infection triggers widespread vasodilation and leaky capillaries: low SVR, high cardiac output, warm skin, bounding pulses, low diastolic BP.'},
     {when:'Hours', text:'Relative hypovolemia from leak, lactate rises, organs start to fail (kidneys, lungs, brain).'},
     {when:'Late (cold) shock', text:'Septic cardiomyopathy and volume loss: output falls, skin mottles, SVR may rise. Mortality climbs with every hour without antibiotics.', set:{vit:{sbp:74, dbp:40, ci:2.0, svr:1100, svo2:58}}}],
-    use:['Antibiotics within 1 hour of recognizing septic shock, after cultures if no delay', '30 mL/kg crystalloid for hypotension or lactate 4 or more, then reassess fluid responsiveness', 'Norepinephrine first for MAP 65 or more; add vasopressin next', 'Hydrocortisone if pressors are needed in escalating doses', 'Source control (drain the abscess, remove the line)'],
+    use:['Antibiotics within 1 hour of recognizing septic shock, after cultures if no delay', 'At least 30 mL/kg crystalloid over 3 hours for shock or poor perfusion, then reassess fluid responsiveness and capillary refill', 'Norepinephrine first, to a MAP of 65 for most adults (60 to 65 is the suggested first target at age 65 and over); add vasopressin next', 'Hydrocortisone 200 mg a day while a vasopressor is needed', 'Source control (drain the abscess, remove the line)'],
     avoid:['Dopamine (more arrhythmias)', 'Phenylephrine as first-line (no inotropy)', 'Fluid beyond responsiveness (edema, ARDS)', 'Delaying antibiotics for imaging']},
 
   tamponade:{course:[
@@ -100,7 +100,7 @@ export const STUDY = {
     {when:'Days before', text:'A deep vein thrombosis forms in the leg or pelvis (stasis, vessel injury, hypercoagulability: Virchow triad).'},
     {when:'Minutes', text:'The clot breaks off and lodges in the pulmonary arteries. Pulmonary vascular resistance rises; the thin RV dilates and the septum bows into the LV.', set:{vis:{pe:0.6, rvd:0.5}}},
     {when:'Hours', text:'RV ischemia (high wall stress, low coronary perfusion), troponin and BNP rise, the LV underfills: shock. Massive PE can cause PEA arrest.', set:{vis:{pe:1, rvd:1}}}],
-    use:['Anticoagulation (heparin) for all unless contraindicated', 'Systemic thrombolysis (alteplase 100 mg over 2 h) for massive PE with hypotension; consider catheter-directed therapy or surgical embolectomy', 'Norepinephrine for BP; cautious small fluid boluses only', 'Oxygen; avoid intubation if possible'],
+    use:['Anticoagulation (heparin) for all unless contraindicated', 'Systemic thrombolysis (alteplase 100 mg over 2 h) for massive PE with shock if the bleeding risk is acceptable', 'Catheter-directed therapy or surgical embolectomy when it is not, for example after recent surgery', 'Norepinephrine for BP; cautious small fluid boluses only', 'Oxygen; avoid intubation if possible'],
     avoid:['Large fluid loads (overstretch the RV and worsen septal shift)', 'Intubation and high PEEP unless essential (can cause arrest)', 'Vasodilators that drop systemic pressure']},
 
   hfref:{course:[

@@ -1,4 +1,4 @@
-import {TX2} from './cases2.js?v=282';
+import {TX2} from './cases2.js?v=380';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
 // dev = device it places. Cases decide which steps are right, in what order, and which are harmful.
@@ -60,7 +60,7 @@ export const TX = {
   tevar:{n:'TEVAR (thoracic stent graft)', cat:'Surgery and procedures', why:'Complicated type B dissection (rupture, malperfusion, refractory pain or BP) and traumatic transection.', dev:'tevar', cures:['dissect', 'tear', 'bleed']},
   evar:{n:'EVAR (endovascular AAA repair)', cat:'Surgery and procedures', why:'Seals the aneurysm from inside; preferred for ruptured AAA when the anatomy fits.', dev:'evar', cures:['aneur', 'bleed']},
   embolect:{n:'Embolectomy / thrombectomy', cat:'Surgery and procedures', why:'Removes an embolus (Fogarty balloon or catheter aspiration) within about 6 hours for a threatened limb or bowel.', cures:['occl', 'clotA']},
-  cdt:{n:'Catheter-directed thrombolysis', cat:'Surgery and procedures', why:'Delivers lytic into the clot: for a viable limb with thrombosis, iliofemoral DVT or intermediate-high risk PE.', cures:['clot', 'occl']},
+  cdt:{n:'Catheter-directed thrombolysis', cat:'Surgery and procedures', why:'Delivers lytic into the clot: for a viable limb with thrombosis, iliofemoral DVT, PE with shock, or selected intermediate-high risk PE.', cures:['clot', 'occl']},
   fasciotomy:{n:'Four-compartment fasciotomy', cat:'Surgery and procedures', why:'The only treatment of compartment syndrome; within 6 hours to save the muscle.', cures:['comp']},
   pta:{n:'Angioplasty and stent', cat:'Surgery and procedures', why:'Opens a stenosis or chronic occlusion from inside.', dev:'stent_sfa', cures:['sten']},
   bypass:{n:'Surgical bypass', cat:'Surgery and procedures', why:'Long occlusions or failed endovascular therapy; vein is the best conduit below the knee.', cures:['sten', 'occl']},
