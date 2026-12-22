@@ -633,10 +633,44 @@ PM.clots=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.SphereGeometry
  const ring=new THREE.Mesh(new THREE.SphereGeometry(0.42,20,14),new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:0.25,depthWrite:false}));m.add(ring);m.userData={name:'Clot (occlusion)',info:'Thrombus or embolus. Flow stops beyond it.'};m.visible=false;G.path.add(m);PM.clots.push(m)}
 PM.vh=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(blob(V(0,0,0),[0.5,0.42,0.6],{seed:40+i,amp:0.2}),PM.hem.material);m.visible=false;m.userData={name:'Venous hemorrhagic infarct',info:'Raised venous pressure causes edema and hemorrhage.'};G.path.add(m);PICK.push(m);PM.vh.push(m)}
 /* subdural shell (right and left variants built on demand) */
+/* The subdural clot: a smooth outer wall against the dura (the old shell followed every gyrus). The brain under it is pushed
+   along one smooth direction per vertex (D); pushing the folded cortex along its own vertex normals crumpled it.
+   Its cut face is painted by cutreal.js from the same numbers. */
+const SDHC=[0,-1.0,-0.6];
+function sdhRad(S){const h=HEM[S];if(h.rad)return h.rad;const n=h.n,D=new Float32Array(n*3);for(let i=0;i<n;i++){const x=h.base[i*3]-SDHC[0],y=h.base[i*3+1]-SDHC[1],z=h.base[i*3+2]-SDHC[2],r=Math.hypot(x,y,z)||1;D[i*3]=x/r;D[i*3+1]=y/r;D[i*3+2]=z/r}return h.rad=D}
+/* outer outline of the hemisphere seen from the middle of the skull: the largest radius in each direction, smoothed */
+function sdhEnv(S){const h=HEM[S];if(h.env)return h.env;const NT=48,NP=96,n=h.n;let R=new Float32Array(NT*NP);
+ const tp=(x,y,z)=>{const dx=x-SDHC[0],dy=y-SDHC[1],dz=z-SDHC[2],r=Math.hypot(dx,dy,dz)||1;return[Math.acos(clamp(dy/r,-1,1))/Math.PI*NT,(Math.atan2(dz,dx)+Math.PI)/(2*Math.PI)*NP,r]};
+ for(let i=0;i<n;i++){const[t,p,r]=tp(h.base[i*3],h.base[i*3+1],h.base[i*3+2]);const k=Math.min(NT-1,Math.floor(t))*NP+Math.floor(p)%NP;if(r>R[k])R[k]=r}
+ const pass=f=>{const o=new Float32Array(NT*NP);for(let t=0;t<NT;t++)for(let p=0;p<NP;p++){const v=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const tt=t+a;if(tt<0||tt>=NT)continue;const q=R[tt*NP+(p+b+NP)%NP];if(q>0)v.push(q)}o[t*NP+p]=v.length?f(v):0}R=o};
+ const mx=v=>Math.max(...v),av=v=>v.reduce((a,b)=>a+b,0)/v.length;pass(mx);pass(mx);pass(av);pass(av);pass(av);
+ return h.env=(x,y,z)=>{const[t,p]=tp(x,y,z);const tf=clamp(t-0.5,0,NT-1.001),pf=p-0.5+NP,t0=Math.floor(tf),p0=Math.floor(pf),a=tf-t0,b=pf-p0,g=(tt,pp)=>R[Math.min(NT-1,tt)*NP+pp%NP];
+  return (g(t0,p0)*(1-b)+g(t0,p0+1)*b)*(1-a)+(g(t0+1,p0)*(1-b)+g(t0+1,p0+1)*b)*a}}
+/* mean clot weight in each direction, from the vertices near the outer outline */
+function sdhWdir(S,w){const h=HEM[S],env=sdhEnv(S),NT=48,NP=96,n=h.n,A=new Float32Array(NT*NP),Nn=new Float32Array(NT*NP);
+ const tp=(x,y,z)=>{const dx=x-SDHC[0],dy=y-SDHC[1],dz=z-SDHC[2],r=Math.hypot(dx,dy,dz)||1;return[Math.acos(clamp(dy/r,-1,1))/Math.PI*NT,(Math.atan2(dz,dx)+Math.PI)/(2*Math.PI)*NP,r]};
+ for(let i=0;i<n;i++){const x=h.base[i*3],y=h.base[i*3+1],z=h.base[i*3+2],[t,p,r]=tp(x,y,z);if(r<env(x,y,z)-0.5)continue;const k=Math.min(NT-1,Math.floor(t))*NP+Math.floor(p)%NP;A[k]+=w[i];Nn[k]++}
+ let B=new Float32Array(NT*NP).fill(-1);for(let k=0;k<A.length;k++)if(Nn[k])B[k]=A[k]/Nn[k];
+ /* directions with no vertex near the outline take the mean of their neighbors, then everything is smoothed once */
+ const pass=all=>{const o=new Float32Array(B);for(let t=0;t<NT;t++)for(let p=0;p<NP;p++){if(!all&&B[t*NP+p]>=0)continue;let a=0,m=0;for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const tt=t+u;if(tt<0||tt>=NT)continue;const q=B[tt*NP+(p+v+NP)%NP];if(q>=0){a+=q;m++}}if(m)o[t*NP+p]=a/m}B=o};for(let i=0;i<6;i++)pass(false);pass(true);for(let k=0;k<A.length;k++)A[k]=Math.max(0,B[k]);
+ return(x,y,z)=>{const[t,p]=tp(x,y,z);const tf=clamp(t-0.5,0,NT-1.001),pf=p-0.5+NP,t0=Math.floor(tf),p0=Math.floor(pf),a=tf-t0,b=pf-p0,g=(tt,pp)=>A[Math.min(NT-1,tt)*NP+pp%NP];return (g(t0,p0)*(1-b)+g(t0,p0+1)*b)*(1-a)+(g(t0+1,p0)*(1-b)+g(t0+1,p0+1)*b)*a}}
+function sdhGeo(S,w,thr,D,outer){const h=HEM[S],n=h.n,ix=h.geo.index.array,keep=[];
+ const pos=new Float32Array(n*3),o=[0,0,0];for(let i=0;i<n;i++){outer(i,o);pos[i*3]=o[0];pos[i*3+1]=o[1];pos[i*3+2]=o[2]}
+ /* only the triangles that still face the dura once they lie on the outer wall: the banks of a sulcus fold back under it */
+ for(let i=0;i<ix.length;i+=3){const a=ix[i]*3,b=ix[i+1]*3,c=ix[i+2]*3;if(!(w[ix[i]]>thr&&w[ix[i+1]]>thr&&w[ix[i+2]]>thr))continue;const ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2];
+  if((uy*vz-uz*vy)*D[a]+(uz*vx-ux*vz)*D[a+1]+(ux*vy-uy*vx)*D[a+2]>1e-7)keep.push(ix[i],ix[i+1],ix[i+2])}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(D),3));g.setIndex(keep);g.boundingSphere=new THREE.Sphere(V(0,-1,0),14);
+ g.userData.sdh={S,thr,wdir:sdhWdir(S,w),env:sdhEnv(S)};return g}
+/* clotted blood, not a glossy balloon: darker and lighter patches and a duller, uneven shine */
+function clotMat(){const m=new THREE.MeshStandardMaterial({color:0x5a0a14,roughness:0.5,transparent:true,opacity:0.92,emissive:0x220004});
+ m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 vCw;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCw=(modelMatrix*vec4(transformed,1.0)).xyz;');
+  sh.fragmentShader='varying vec3 vCw;\nfloat cH(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}float cN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(cH(i),cH(i+vec3(1,0,0)),f.x),mix(cH(i+vec3(0,1,0)),cH(i+vec3(1,1,0)),f.x),f.y),mix(mix(cH(i+vec3(0,0,1)),cH(i+vec3(1,0,1)),f.x),mix(cH(i+vec3(0,1,1)),cH(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'+sh.fragmentShader
+   .replace('#include <color_fragment>','#include <color_fragment>\nfloat cK=cN(vCw*1.1)*0.5+cN(vCw*3.3)*0.32+cN(vCw*9.0)*0.18;diffuseColor.rgb*=0.5+0.95*cK;')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+0.45*(cN(vCw*5.0)-0.35),0.25,1.0);')};
+ m.customProgramCacheKey=()=>'clotmat';return m}
 function sdhShell(S){const h=HEM[S];const n=h.n;const w=new Float32Array(n);for(let i=0;i<n;i++){const ux=h.U[i*3],uy=h.U[i*3+1],uz=h.U[i*3+2];w[i]=sm(0.05,0.45,ux)*sm(-0.75,0.1,uy)*(1-sm(0.75,0.97,Math.abs(uz)))}
- const ix=h.geo.index.array;const keep=[];for(let i=0;i<ix.length;i+=3)if(w[ix[i]]>0.03&&w[ix[i+1]]>0.03&&w[ix[i+2]]>0.03)keep.push(ix[i],ix[i+1],ix[i+2]);
- const pos=new Float32Array(n*3);for(let i=0;i<n*3;i++)pos[i]=h.base[i]+h.dir[i]*0.05;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(keep);g.computeVertexNormals();
- const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x5a0a14,roughness:0.3,transparent:true,opacity:0.92,emissive:0x220004}));m.userData={name:'Acute subdural hematoma',info:'Crescent of blood between dura and arachnoid, from torn bridging veins.'};m.visible=false;G.path.add(m);PICK.push(m);h.sdhW=w;return m}
+ const D=sdhRad(S),env=sdhEnv(S);const g=sdhGeo(S,w,0.03,D,(i,o)=>{const x=h.base[i*3],y=h.base[i*3+1],z=h.base[i*3+2],r=env(x,y,z)+0.05;o[0]=SDHC[0]+D[i*3]*r;o[1]=SDHC[1]+D[i*3+1]*r;o[2]=SDHC[2]+D[i*3+2]*r});
+ const m=new THREE.Mesh(g,clotMat());m.userData={name:'Acute subdural hematoma',info:'Crescent of blood between dura and arachnoid, from torn bridging veins.'};m.visible=false;m.frustumCulled=false;G.path.add(m);PICK.push(m);h.sdhW=w;h.sdhD=D;return m}
 PM.sdhL=sdhShell('L');PM.sdhR=sdhShell('R');
 </script>
 <script type="text/x-brainwait">/* Extra anatomy, whole-brain deformation field for herniation, herniation callouts */
@@ -718,12 +752,14 @@ function DF(x,y,z,part,s){let dx=0,dy=0,dz=0;const me=ME,side=me.side;
  if(part===3){_d[0]=_d[1]=_d[2]=0;return _d}
  if(LM.length&&!LMOFF){const l=lmAdd(x,y,z,part,s);dx=l[0];dy=l[1];dz=l[2]}
  if(part===0||part===4){
-  if(me.shift&&side){const ax=Math.abs(x),latF=clamp(ax/6.7,0,1),ip=s===side;const h=ip?1-0.7*latF:Math.pow(1-latF,1.6);const g=Math.exp(-(z*z)/70),top=1-0.6*sm(3.0,5.4,y);dx+=-side*me.shift*h*g*top}
+  if(me.shift&&side){const ax=Math.abs(x),latF=clamp(ax/6.7,0,1),ip=s===side;/* far side: the deep nuclei travel with the midline and the squeeze is taken up further out, in the white matter and sulci */const h=ip?1-0.7*latF:(1-latF*latF)*(1-latF*latF);const g=Math.exp(-(z*z)/70),top=1-0.6*sm(3.0,5.4,y);dx+=-side*me.shift*h*g*top}
   if(me.central){const wc=Math.exp(-(x*x)/5)*Math.exp(-((z-0.3)**2)/14)*sm(3.5,0,y);dy+=-0.75*me.central*wc}
   for(const sd of[1,-1]){if(s!==sd&&Math.abs(x)>0.3)continue;const u=(sd===side?me.uncal:0)+0.4*me.central;if(u<=0)continue;const w=Math.exp(-(((x*sd)-1.6)**2/1.2+(y+4.2)**2/2.2+(z-1.4)**2/5));dx+=-sd*0.95*u*w;dy+=-0.45*u*w;dz+=-0.1*u*w}
   if(me.bulge){for(const sd of[1,-1]){if(me.dhcSide&&me.dhcSide!==sd)continue;if(s!==sd)continue;const m=sm(0.8,2.6,x*sd)*sm(-3.6,-2.4,y)*sm(5.0,3.6,y)*sm(6.8,5.4,z)*sm(-5.8,-4.2,z);if(m>0){const rx=x,ry=y+1,rz=z+0.5,L=Math.hypot(rx,ry,rz)||1;const b=1.3*me.bulge*m;dx+=rx/L*b;dy+=ry/L*b;dz+=rz/L*b}}}
   /* the falx holds the upper medial hemisphere; only tissue below its free edge (cingulate) slides across */
-  if(me.shift&&side&&s===side){const fe=falxEdge(z);if(fe<90){const xn=x+dx,lim=0.06*s;if(x*s>=0.06&&xn*s<0.06){const k=sm(fe-0.35,fe+0.35,y);dx=dx*(1-k)+(lim-x)*k}}}}
+  if(me.shift&&side&&s===side){const fe=falxEdge(z);if(fe<90){const xn=x+dx,lim=0.06*s;if(x*s>=0.06&&xn*s<0.06){const k=sm(fe-0.35,fe+0.35,y);dx=dx*(1-k)+(lim-x)*k}}}
+  /* the far hemisphere cannot come away from the falx either: above the free edge it stays, so no gap opens between the hemispheres */
+  else if(me.shift&&side&&s===-side){const fe=falxEdge(z);if(fe<90){const k=sm(fe-1.3,fe+0.3,y);if(k>0){const lf=clamp(Math.abs(x)/6.7,0,1),sh=-side*me.shift*(1-lf*lf)*(1-lf*lf)*Math.exp(-(z*z)/70)*(1-0.6*sm(3.0,5.4,y));dx-=sh*k}}}}
  else if(part===1){
   if(side){const wd=sm(-2.6,0.3,y);dx+=-side*me.shift*0.85*wd;const wm=Math.exp(-((y+2.3)**2)/1.0);dx+=-side*0.55*me.uncal*wm;if(x*side>0)dx+=-side*0.3*me.uncal*wm*clamp(x*side/1.6,0,1)}
   if(me.central)dy+=-0.85*me.central*sm(-9.5,-1.5,y);
@@ -743,8 +779,8 @@ function applyMass(force){const me={side:0,T:0,shift:0,uncal:0,central:0,tonsil:
  const d=Object.keys(me).reduce((a,k)=>a+Math.abs(me[k]-ME[k]),0);if(!force&&d<0.015)return;ME=me;MEcur=me;LM=lmN;ATR=atN;
  for(const S in HEM){const h=HEM[S];const pa=h.geo.attributes.position;const s=h.s;const arr=pa.array;
   for(let i=0;i<h.n;i++){const i3=i*3;let x=h.base[i3],y=h.base[i3+1],z=h.base[i3+2];
-   if(me.side&&me.T>0&&s===me.side&&h.sdhW){const w=h.sdhW[i]*me.T*0.85;x-=h.dir[i3]*w;y-=h.dir[i3+1]*w;z-=h.dir[i3+2]*w}
-   if(me.edh>0&&s===me.side){const W=EDHW(h,me.side);const w=W[i]*me.edh*0.8;x-=h.dir[i3]*w;y-=h.dir[i3+1]*w;z-=h.dir[i3+2]*w}
+   if(me.side&&me.T>0&&s===me.side&&h.sdhW){const w=h.sdhW[i]*me.T*0.85,D=h.sdhD||h.dir;x-=D[i3]*w;y-=D[i3+1]*w;z-=D[i3+2]*w}
+   if(me.edh>0&&s===me.side){const W=EDHW(h,me.side);const w=W[i]*me.edh,D=h.rad||h.dir;x-=D[i3]*w;y-=D[i3+1]*w;z-=D[i3+2]*w}
    if(me.effac>0){const w=me.effac*0.1*h.gr[i];x+=h.dir[i3]*w;y+=h.dir[i3+1]*w;z+=h.dir[i3+2]*w}
    if(ATR&&ATR.w[S]){const w=ATR.w[S][i]*ATR.a;if(w){const k=w*(0.1+0.3*Math.max(0,h.gr[i]));x-=h.dir[i3]*k;y-=h.dir[i3+1]*k;z-=h.dir[i3+2]*k}}
    const q=DF(h.base[i3],h.base[i3+1],h.base[i3+2],0,s);arr[i3]=x+q[0];arr[i3+1]=y+q[1];arr[i3+2]=z+q[2]}
@@ -1644,11 +1680,16 @@ menLab('Skull',44,95,1.15,'#f0d29a');menLab('Epidural space (EDH here)',36,135,0
 const EDHC={1:V(1,-0.05,0.2).normalize(),'-1':V(-1,-0.05,0.2).normalize()};const EDHA=25*Math.PI/180;
 const EDHWC={};function EDHW(h,side){const k=h.S+side;if(EDHWC[k])return EDHWC[k];const c=EDHC[side];const w=new Float32Array(h.n);for(let i=0;i<h.n;i++){const d=V(h.base[i*3],h.base[i*3+1],h.base[i*3+2]).sub(SKC).normalize();const a=Math.acos(clamp(d.dot(c),-1,1))/EDHA;w[i]=a<1?1-a*a:0}return EDHWC[k]=w}
 const EDHM=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshPhysicalMaterial({color:0x4a0810,roughness:0.35,clearcoat:0.3,emissive:0x1a0003,clippingPlanes:CLIPS}));EDHM.userData={name:'Epidural hematoma',info:'Arterial blood between the skull and the dura, usually from the middle meningeal artery. Lens shaped because the dura is stuck to the skull at the sutures. Expands fast: emergency craniotomy.'};EDHM.visible=false;G.path.add(EDHM);PICK.push(EDHM);
+/* the outer face of the clot rests on the dura just outside the brain: at the inner table of this model's roomy skull it hung in the air, away from the brain it presses on */
+function edhOuter(o,d,side){if(typeof sdhEnv!=='function'||typeof SDHC==='undefined')return o;const env=sdhEnv(side>0?'L':'R'),C=V(SDHC[0],SDHC[1],SDHC[2]),p=o.clone(),e=V(0,0,0);
+ for(let k=0;k<4;k++){e.copy(p).sub(C);const l=e.length()||1,r=env(p.x,p.y,p.z)+0.1;if(!(r>1))return o;e.multiplyScalar(r/l).add(C);const t=e.sub(SKC).dot(d);if(!(t>0))return o;p.copy(SKC).addScaledVector(d,t)}
+ return p.distanceTo(SKC)<o.distanceTo(SKC)?p:o}
 let EDHK='';function edhBuild(side,th){const k=side+':'+th.toFixed(2);if(k===EDHK)return;EDHK=k;const c=EDHC[side];const u=V(0,1,0).cross(c).normalize(),w=c.clone().cross(u).normalize();const N=28;const pos=[],idx=[];
  for(const face of[0,1])for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const a=(i/N)*2-1,b=(j/N)*2-1;const rr=Math.hypot(a,b);const k2=rr>1?1/rr:1;const aa=a*k2,bb=b*k2;const r=Math.hypot(aa,bb);const ang=r*EDHA;const d=c.clone().multiplyScalar(Math.cos(ang)).addScaledVector(u,Math.sin(ang)*(r?aa/r:0)).addScaledVector(w,Math.sin(ang)*(r?bb/r:0)).normalize();
-  const o=skullPt(d,0.93);const t=th*(1-r*r);const q=face?o.clone().addScaledVector(d,-t):o;pos.push(q.x,q.y,q.z)}
+  const o=edhOuter(skullPt(d,0.93),d,side);const t=th*(1-r*r);const q=face?o.clone().addScaledVector(d,-t):o;pos.push(q.x,q.y,q.z)}
  const S=(N+1)*(N+1);for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=i*(N+1)+j,b=a+N+1;idx.push(a,b,a+1,b,b+1,a+1);idx.push(S+a,S+a+1,S+b,S+b,S+a+1,S+b+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();EDHM.geometry.dispose();EDHM.geometry=g}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();EDHM.geometry.dispose();EDHM.geometry=g;
+ /* the same lens as a formula, so its cut face can be painted exactly (cutreal.js) */g.userData.lens={C:c.clone(),A0:EDHA,th,outer:d=>edhOuter(skullPt(d,0.93),d,side),prof:r=>th*(1-r*r)}}
 /* ---------- midline shift ruler (septum pellucidum vs ideal midline) ---------- */
 const MSL={};{const mk=(c)=>new THREE.LineBasicMaterial({color:c,depthTest:false,transparent:true});const y=0.75;
  MSL.mid=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0,y,-6.5),V(0,y,6.8)]),new THREE.LineDashedMaterial({color:0xffffff,dashSize:0.35,gapSize:0.25,depthTest:false,transparent:true}));MSL.mid.computeLineDistances();MSL.mid.renderOrder=41;
@@ -3214,9 +3255,9 @@ function secRegister(){SEC.frame++;SEC.kids=[];for(const p of SEC.planes.values(
  if(secOpaque(bs)){secPlane(8,SECCOL.bs);secKids(bs,8,0,'gm')}
  if(G.deep.visible){secPlane(20,SECCOL.deep);for(const s of SIM.slice(4)){if(/capsule|callosum|fornix|commissure/i.test(s.name||s.mesh.userData.name||'')||!s.mesh.visible)continue;secKids(s.mesh,20,0,'gm')}}
  if(G.vent.visible){secPlane(30,SECCOL.csf,0.02);for(const m of VENT){if(/septum/i.test(m.name||'')||!m.visible)continue;secKids(m,30,0,'gm')}}
- const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
+ const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;if(o.geometry&&(o.geometry.userData.sdh||o.geometry.userData.lens)&&window.CUTREAL&&window.CUTREAL.sdh)return;/* its face is painted by cutreal.js */const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
   const nm=(o.userData&&o.userData.name)||'',xa=o===PM.hem||/subdural|epidural|subarachnoid|aneurysm|cistern|clot|sinus|thromb/i.test(nm),ed=o===PM.ede||/edema|edema/i.test(nm);if(!ed&&m.transparent&&m.opacity<0.3)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(new THREE.Vector3());L.push([o,g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z),ed?SECCOL.edema:m.color.getHex(),xa])});
- L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{/* blood over the surface is painted before the brain faces, so the part of its shell that dips inside the brain outline is covered by brain */const rk=o===PM.sdhL?6:o===PM.sdhR?7:40+i;secPlane(rk,c,0.05,xa||!brain.length?'':'in');secKids(o,rk,0,secSolid(o.geometry)?'cnt':'par')});
+ L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{/* blood over the surface is painted before the brain faces, so the part of its shell that dips inside the brain outline is covered by brain */const rk=o===PM.sdhL||o===PM.sdhR?6:40+i;secPlane(rk,c,0.05,xa||!brain.length?'':'in');secKids(o,rk,0,secSolid(o.geometry)?'cnt':'par')});
  if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask');/* the cortex mesh is open around the deep core: count the deep nuclei and ventricles as brain too, in their own pass so opposite windings cannot cancel, or bleeds there lose their cut face */secPlane(4,0,0,'mask');for(const sm of SIM.slice(4))if(secVisUp(sm.mesh))secKids(sm.mesh,4,0,'mask');for(const v of VENT)if(secVisUp(v)&&!/septum/i.test(v.name||''))secKids(v,4,0,'mask')}
  SEC.pathList=L.slice(0,24).map(x=>x[0]);
  for(const[o]of L){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.transparent&&!SEC.edm.has(m)&&(o===PM.ede||/edema|edema/i.test((o.userData&&o.userData.name)||''))){SEC.edm.set(m,m.visible);m.visible=false}}
@@ -4057,7 +4098,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cellscn.js?v=214" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=332" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=214" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=305" defer></script>
-<script type="text/x-brainwait" src="deepcut.js?v=1" defer></script>
+<script type="text/x-brainwait" src="deepcut.js?v=361" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
 <script type="text/x-brainwait" src="cases2.js?v=221" defer></script>
@@ -4065,7 +4106,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cases4.js?v=241" defer></script>
 <script type="text/x-brainwait" src="cases5.js?v=214" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
-<script type="text/x-brainwait" src="cases7.js?v=305" defer></script>
+<script type="text/x-brainwait" src="cases7.js?v=361" defer></script>
 <script type="text/x-brainwait" src="cases8.js?v=360" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
@@ -4103,11 +4144,11 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bvitals.js?v=3"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=351"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=360"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=361"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=360"></script>
 <script type="text/x-brainwait" src="tidy.js?v=350"></script>
-<script type="text/x-brainwait" src="cutreal.js?v=1"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=360"></script>
+<script type="text/x-brainwait" src="cutreal.js?v=361"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=361"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=305"></script>
 <script type="module" src="mol3d.js?v=300" data-sim="brain-sim" data-three="../nervous-system/"></script>
 </body></html>

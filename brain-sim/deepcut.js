@@ -33,7 +33,7 @@ function classify(x,y,z,vk){const s=x>=0?1:-1,ax=Math.abs(x);
  const vx=vk.x,vy=vk.y,vz=vk.z;const vs=vx>=0?1:-1,vax=Math.abs(vx);
  const lv=prof(LV,vz);const cd=prof(CD,z);
  if(vz>-1.9?lvTri(vax,vy,vz):(lv&&e2(vax,vy,lv)<1&&vax>0.07)){if(!(cd&&e2(ax,y,cd)<1))return 5}
- if(Math.abs(vx)<0.075&&vy>-1.35&&vy<0.3&&vz>-2.0&&vz<2.3)return 5;/* third ventricle */
+ if(Math.abs(vk.x3)<0.075&&y>-1.35&&y<0.3&&z>-2.0&&z<2.3)return 5;/* third ventricle, in its own frame: measured in the squeezed lateral ventricle's frame it appeared a second time beside the midline */
  if(tho<1&&vz>-2.5)return 5;/* temporal horn */
  if(vz<-1.6&&vz>-2.6&&Math.hypot((vax-1.75)/0.3,(vy+0.6)/0.55)<1)return 5;/* atrium descending into the temporal horn */
  /* fornix under the ventricle bodies */
@@ -76,13 +76,13 @@ function build(){if(!PAL[1])pal();LVP=LVP||lvPos();const n=clipPlane.normal,q=ne
  const C=V(0,-0.6,0.3);const c0=C.clone().addScaledVector(n,d0-C.dot(n)).addScaledVector(n,0.0025);const ax=V(1,0,0).applyQuaternion(q),ay=V(0,1,0).applyQuaternion(q);
  DC.m1.quaternion.copy(q);DC.m2.quaternion.copy(q);DC.m1.position.copy(c0);DC.m2.position.copy(c0);DC.m1.updateMatrixWorld();DC.m2.updateMatrixWorld();
  const N=DC.N,R=DC.R,D=DC.data,sc=ventScale();const W8=[PAL[1].r*255,PAL[1].g*255,PAL[1].b*255].map(Math.round);const mo=typeof meOn==='function'?meOn()||(LM&&LM.length):true;let any=0;const p=V(0,0,0);
- const P={1:LVP.L?LVP.L.position:V(0,0,0),[-1]:LVP.R?LVP.R.position:V(0,0,0)};
+ const P={1:LVP.L?LVP.L.position:V(0,0,0),[-1]:LVP.R?LVP.R.position:V(0,0,0)};const k3m=(typeof VSC!=='undefined'?VSC:1)*(1-0.5*ME.effac)*(1-0.5*(ME.overdrain||0));
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const t=4*(j*N+i);D[t]=W8[0];D[t+1]=W8[1];D[t+2]=W8[2];D[t+3]=0;const u=-R+(i+0.5)/N*2*R,v=-R+(j+0.5)/N*2*R;p.copy(c0).addScaledVector(ax,u).addScaledVector(ay,v);
   if(Math.abs(p.x)>3.9||p.y<-4.3||p.y>2.7||p.z<-5.4||p.z>4.9)continue;
   /* invert the mass-effect field: find the undeformed point that moved here */
-  let x=p.x,y=p.y,z=p.z;if(mo){for(let it=0;it<3;it++){const d=DF(x,y,z,0,Math.sign(x)||1);x=p.x-d[0];y=p.y-d[1];z=p.z-d[2]}}
-  const sd=x>=0?1:-1,S=sc[sd],Pp=P[sd];const vk={x:Pp.x+(x-Pp.x)/S[0],y:Pp.y+(y-Pp.y)/S[1],z:Pp.z+(z-Pp.z)/S[2]};
-  if(Math.abs(x)<0.3){const k3=sc[1][0];vk.x=x/Math.max(0.3,k3)}
+  let x=p.x,y=p.y,z=p.z;if(mo){/* with a large shift three rounds left the answer a millimeter or two off: thin strips of ventricle in the wrong place */for(let it=0;it<12;it++){const d=DF(x,y,z,0,Math.sign(x)||1),nx=p.x-d[0],ny=p.y-d[1],nz=p.z-d[2],e=Math.abs(nx-x)+Math.abs(ny-y)+Math.abs(nz-z);x=nx;y=ny;z=nz;if(e<0.006)break}}
+  /* a squeezed ventricle narrows toward the septum and flattens up against the corpus callosum; scaled about the moved 3D mesh it landed inside the thalamus */const sd=x>=0?1:-1,S=sc[sd];const yA=S[1]<1?1.08:-1.0;const vk={x:x/S[0],y:yA+(y-yA)/S[1],z:0.3+(z-0.3)/S[2]};
+  vk.x3=x/Math.max(0.3,k3m);if(Math.abs(x)<0.3)vk.x=vk.x3;
   const c=classify(x,y,z,vk);if(!c)continue;const col=PAL[c];D[t]=Math.round(col.r*255);D[t+1]=Math.round(col.g*255);D[t+2]=Math.round(col.b*255);D[t+3]=255;any++}
  DC.tex.needsUpdate=true;return any>0}
 function sync(){if(!SEC.on||typeof secActive!=='function'||!secActive()||!G.deep.visible){DC.m1.visible=DC.m2.visible=false;DC.on=false;restore();return}

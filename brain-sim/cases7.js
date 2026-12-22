@@ -325,9 +325,10 @@ const _mu=measUpdate;measUpdate=function(){const S=SC,c=x();if(!(c&&(c.isch||S.k
 {const _b=edhBuild;edhBuild=function(side,th){const c=x();if(!c||c.loc!=='EDH')return _b(side,th);const key=SC.x7+th.toFixed(2);if(key===EDHK)return;EDHK=key;
  const C=V(...c.dir).normalize(),A0=c.ang*Math.PI/180,off=edhOff(c),u=(Math.abs(C.y)>0.9?V(0,0,1):V(0,1,0)).cross(C).normalize(),w=C.clone().cross(u).normalize(),N=28,pos=[],idx=[];
  for(const face of[0,1])for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const a=i/N*2-1,b=j/N*2-1,rr=Math.hypot(a,b),k=rr>1?1/rr:1,aa=a*k,bb=b*k,r=Math.hypot(aa,bb),an=r*A0;
-  const d=C.clone().multiplyScalar(Math.cos(an)).addScaledVector(u,Math.sin(an)*(r?aa/r:0)).addScaledVector(w,Math.sin(an)*(r?bb/r:0)).normalize();const o=skullPt(d,off),q=face?o.clone().addScaledVector(d,-th*Math.pow(Math.max(0,1-r*r),0.7)):o;pos.push(q.x,q.y,q.z)}
+  const d=C.clone().multiplyScalar(Math.cos(an)).addScaledVector(u,Math.sin(an)*(r?aa/r:0)).addScaledVector(w,Math.sin(an)*(r?bb/r:0)).normalize();const o=c.pf?skullPt(d,off):edhOuter(skullPt(d,off),d,side),q=face?o.clone().addScaledVector(d,-th*Math.pow(Math.max(0,1-r*r),0.7)):o;pos.push(q.x,q.y,q.z)}
  const S=(N+1)*(N+1);for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=i*(N+1)+j,b=a+N+1;idx.push(a,b,a+1,b,b+1,a+1,S+a,S+a+1,S+b,S+b,S+a+1,S+b+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();EDHM.geometry.dispose();EDHM.geometry=g}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();EDHM.geometry.dispose();EDHM.geometry=g;
+ g.userData.lens={C:C.clone(),A0,th,outer:d=>c.pf?skullPt(d,off):edhOuter(skullPt(d,off),d,side),prof:r=>th*Math.pow(Math.max(0,1-r*r),0.7)}}}
 /* how far outside the brain the outer face of the clot lies: the model leaves more room under the skull at the back and top than at the temple */
 const OFF={};function edhOff(c){const k=c.dir.join();if(OFF[k]!=null)return OFF[k];const C=V(...c.dir).normalize(),v=V(0,0,0);let R=0;const see=()=>{v.sub(SKC);const l=v.length();if(v.dot(C)/l>0.99)R=Math.max(R,l)};
  for(const S of['L','R']){const h=HEM[S];for(let i=0;i<h.n;i+=2){v.set(h.base[i*3],h.base[i*3+1],h.base[i*3+2]);see()}}
@@ -343,10 +344,12 @@ function shellFor(S,pl){const k=S+pl;if(SW[k])return SW[k];const h=HEM[S],n=h.n,
  for(let i=0;i<n;i++){const x0=Math.abs(h.base[i*3]),y=h.base[i*3+1],z=h.base[i*3+2],nx=h.dir[i*3]*h.s,ny=h.dir[i*3+1];
   w[i]=pl==='falx'?sm(0.0,-0.4,nx)*sm(1.4,0.7,x0)*sm(1.0,2.2,y)*sm(5.2,2.5,z)*sm(-7.6,-6.2,z):sm(-0.1,-0.5,ny)*sm(-0.4,-1.6,z)*sm(-7.6,-6.4,z)*sm(1.0,0.4,y-low[cell(x0,z)])*sm(0.7,1.4,x0)*sm(6.4,5.2,x0)}
  const ix=h.geo.index.array,keep=[];for(let i=0;i<ix.length;i+=3)if(w[ix[i]]>0.08&&w[ix[i+1]]>0.08&&w[ix[i+2]]>0.08)keep.push(ix[i],ix[i+1],ix[i+2]);
+ /* the brain is pushed one way under the whole clot: away from the falx, or up off the tentorium */
+ const D=new Float32Array(n*3);for(let i=0;i<n;i++){if(pl==='falx')D[i*3]=-h.s;else D[i*3+1]=-1}
  const pos=new Float32Array(n*3);for(let i=0;i<n*3;i++)pos[i]=h.base[i]+h.dir[i]*0.05;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(keep);g.computeVertexNormals();
- let cx=0,cy=0,cz=0,m=0;for(let i=0;i<n;i++)if(w[i]>0.3){cx+=h.base[i*3];cy+=h.base[i*3+1];cz+=h.base[i*3+2];m++}m=m||1;return SW[k]={w,geo:g,c:V(cx/m,cy/m,cz/m)}}
-const ORIG={L:{w:HEM.L.sdhW,g:PM.sdhL.geometry},R:{w:HEM.R.sdhW,g:PM.sdhR.geometry}};
-function shellSet(){const c=x();for(const S of['L','R']){const P=PM['sdh'+S],o=c&&c.loc==='SDH'&&SC.side===S?shellFor(S,c.w):null;HEM[S].sdhW=o?o.w:ORIG[S].w;const g=o?o.geo:ORIG[S].g;if(P.geometry!==g)P.geometry=g}}
+ let cx=0,cy=0,cz=0,m=0;for(let i=0;i<n;i++)if(w[i]>0.3){cx+=h.base[i*3];cy+=h.base[i*3+1];cz+=h.base[i*3+2];m++}m=m||1;return SW[k]={w,geo:g,D,c:V(cx/m,cy/m,cz/m)}}
+const ORIG={L:{w:HEM.L.sdhW,g:PM.sdhL.geometry,D:HEM.L.sdhD},R:{w:HEM.R.sdhW,g:PM.sdhR.geometry,D:HEM.R.sdhD}};
+function shellSet(){const c=x();for(const S of['L','R']){const P=PM['sdh'+S],o=c&&c.loc==='SDH'&&SC.side===S?shellFor(S,c.w):null;HEM[S].sdhW=o?o.w:ORIG[S].w;HEM[S].sdhD=o?o.D:ORIG[S].D;const g=o?o.geo:ORIG[S].g;if(P.geometry!==g)P.geometry=g}}
 /* the same dent on both sides (bilateral subdurals, vertex epidural), through the per-vertex atrophy channel */
 const BW={};function bilW(k){if(BW[k])return BW[k];const r={};for(const S of['L','R']){const h=HEM[S],w=new Float32Array(h.n);for(let i=0;i<h.n;i++){let v;
   if(k==='conv')v=ORIG[S].w[i]*0.85;else{const d=V(h.base[i*3],h.base[i*3+1],h.base[i*3+2]).sub(SKC).normalize(),a=Math.acos(clamp(d.y,-1,1))/(27*Math.PI/180);v=a<1?1-a*a:0}w[i]=v/(0.1+0.3*Math.max(0,h.gr[i]))}r[S]=w}return BW[k]=r}

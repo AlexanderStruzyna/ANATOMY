@@ -131,6 +131,8 @@
   const CUTR = {cor: .7, sag: .68};
   const out = p => { const d = p.clone().sub(v3(0, -1, 0)), n = d.length() || 1; return n < 1.2 ? [.7, 1.25] : [Math.atan2(d.x, d.z), cl(Math.acos(cl(d.y / n, -1, 1)), .4, PI - .5)]; };
   const LAYERS = ['cortex', 'cbl', 'bs', 'deep', 'vent', 'art', 'vein', 'flow', 'skull', 'men', 'dura', 'land', 'labels', 'dev', 'hern', 'path'];
+  // a clot over the surface hides the brain under it: steps that point at the brain make it see-through
+  function clotOp(o) { for (const P of [PM.sdhL, PM.sdhR]) if (P && P.material) { P.material.opacity = o; P.material.depthWrite = o > .5; } }
   function look(v) {
     const L = v.on || ''; const has = k => L.includes(k + ' ') || L.endsWith(k);
     safe(() => setSlice('off')); safe(() => setAngio(false)); safe(() => hideHemi(null));
@@ -138,6 +140,7 @@
     for (const k of LAYERS) if (G[k]) { const base = /cortex|cbl|bs|path/.test(k) || (v.cut && /deep|vent/.test(k)); setLayer(k, k === 'dev' ? true : base ? !has('no' + k) : has(k)); }
     if (!v.cut) safe(() => cortVessels(!!v.cortv));
     setOpacity(v.op == null ? 1 : v.op);
+    clotOp(v.clot == null ? .92 : v.clot);
     if (v.cut === 'cor') setCut('cor', cl(v.z / 8.5, -1, 1));
     else if (v.cut === 'sag') { let x = v.x; if (Math.abs(x) < .64) x = x < 0 ? -.66 : .66; setCut('sag', cl(x / 7, -1, 1)); if (x < 0) clipFlip = [v3(1, 0, 0), -x]; else clipFlip = null; if (clipFlip) clipPlane.set(...clipFlip); }
     else if (v.cut === 'ax') { setCut('ax', cl((v.y - 1) / 5, -1, 1)); clipFlip = [v3(0, 1, 0), -v.y]; clipPlane.set(...clipFlip); }
@@ -283,7 +286,12 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
   // ---------------------------------------------------------------- the acts
   const tissue = (I, k) => I.L.clone().add(k || v3(0, 0, 0));
   const hemP = () => PM.hem.visible ? PM.hem.getWorldPosition(v3(0, 0, 0)) : null, hemR = () => PM.hem.scale.x;
-  function lesionLabel(I) { const S = I.S, n = {ich: 'Clot', hern: S.type === 'sink' ? 'Sunken flap' : S.type === 'edh' ? 'Epidural clot' : S.type === 'csdh' ? 'Old subdural blood' : 'Subdural clot', tumor: 'Tumor', tbi: 'Injury', venous: 'Congested brain', sah: 'Aneurysm', aneu: 'Aneurysm'}[S.kind]; return n && S.type !== 'diffuse' ? {n, p: () => hemP() || (S.kind === 'hern' && !X7(S) ? v3(I.side * 6.0, 1.7, .7) : I.L), key: 1, t: ''} : null; }
+// a clot over the surface: point at the clot itself where the cut crosses it, not at the brain under it
+  function clotP(I) { const P = [PM.sdhL, PM.sdhR].find(m => m.visible && m.geometry.userData.sdh); if (!P || typeof SDHC === 'undefined') return null; const U = P.geometry.userData.sdh, C = v3(SDHC[0], SDHC[1], SDHC[2]), q = (I.L ? I.L.clone() : v3(I.side * 5, 2, .5));
+      if (typeof secActive === 'function' && SEC.on && secActive()) q.addScaledVector(clipPlane.normal, -(clipPlane.normal.dot(q) + clipPlane.constant)); const d = q.sub(C); d.x = I.side * Math.max(Math.abs(d.x), 2.5); d.y = Math.max(d.y, 1.5); if (typeof secActive === 'function' && SEC.on && secActive()) { const n = clipPlane.normal, c = C.clone().addScaledVector(n, -(n.dot(C) + clipPlane.constant)); d.addScaledVector(n, -n.dot(d)); const L = d.length() || 1; d.multiplyScalar(1 / L); let r = 9; for (let k = 0; k < 40 && r > 1; k++, r -= .2) { const x = c.x + d.x * r, y = c.y + d.y * r, z = c.z + d.z * r; if (Math.hypot(x - C.x, y - C.y, z - C.z) < U.env(x, y, z) - .12) return v3(x, y, z); } return null; }
+      d.normalize(); const e = C.clone().addScaledVector(d, 5); return C.addScaledVector(d, U.env(e.x, e.y, e.z) - .1); }
+  function lesionLabel(I) { const S = I.S, n = {ich: 'Clot', hern: S.type === 'sink' ? 'Sunken flap' : S.type === 'edh' ? 'Epidural clot' : S.type === 'csdh' ? 'Old subdural blood' : 'Subdural clot', tumor: 'Tumor', tbi: 'Injury', venous: 'Congested brain', sah: 'Aneurysm', aneu: 'Aneurysm'}[S.kind]; 
+    return n && S.type !== 'diffuse' ? {n, p: () => hemP() || (S.kind === 'hern' && clotP(I)) || (S.kind === 'hern' && !X7(S) ? v3(I.side * 6.0, 1.7, .7) : I.L), key: 1, t: ''} : null; }
   // the slice through the lesion that shows most: coronal above the tentorium, beside the midline below it
   function cutFor(I, half) {
     if (I.infra) return V.sag(CUTR.sag * (I.side || 1), half || 5.6, v3(0, -3.6, -2.4));
@@ -313,7 +321,7 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
     if (!l.some(x => typeof x.p === 'function' ? x.p() : at(x.n))) l.push({n: 'Affected area', p: () => I.L, key: 1, cut: false});
     const ps = l.map(x => typeof x.p === 'function' ? x.p() : at(x.n)).filter(Boolean); const c = ps.reduce((a, p) => a.add(p), v3(0, 0, 0)).multiplyScalar(1 / Math.max(1, ps.length)); if (!ps.length) c.set(0, -1.4, -.3);
     const sp = Math.max(3.2, ...ps.map(p => p.distanceTo(c))), sd = I.side || (c.x < -.4 ? -1 : 1), nerves = /mg|gbs|vs|pit|bsf/.test(typeOf(I.S));
-    return Object.assign({view: {th: sd * .95, ph: 1.32, half: cl(sp + 2.4, 5, 8), tg: c, op: .13, on: 'deep vent' + (nerves ? ' land' : ''), drift: .22}, segs: [grow(I, .55, 1, say, 5, [1, 1])], labels: l.slice(0, 5), fx: () => ps.slice(0, 5).map(p => halo(p, .42))}, extra);
+    return Object.assign({view: {th: sd * .95, ph: 1.32, half: cl(sp + 2.4, 5, 8), tg: c, op: .13, clot: .14, on: 'deep vent' + (nerves ? ' land' : ''), drift: .22}, segs: [grow(I, .55, 1, say, 5, [1, 1])], labels: l.slice(0, 5), fx: () => ps.slice(0, 5).map(p => halo(p, .42))}, extra);
   }
 
   const KITS = {V, jet, grow, halo, v3};   // building blocks for the acts in cases7.js
@@ -357,7 +365,7 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
     return {view: v, segs: [grow(I, 0, 1, S.kind === 'tumor' ? 'The tumor grows and swelling spreads around it' : 'The injury develops over hours', 9)], labels: [Object.assign(lesionLabel(I) || {n: 'Lesion', p: () => I.L, key: 1}, {cut: false}), ...(targets(I) || []).slice(0, 3).map((x, i) => Object.assign(x, {at: 3 + i}))]};
   }
   function organAct(I) {
-    const S = I.S, y = cl(S.kind === 'sah' && !(X7(S) && X7(S).sah) ? -3.2 : I.L.y, -6.2, 3.2), v = V.ax(y), l = [lesionLabel(I)], sn = I.side ? SN2(I.side) : 'Left';
+    const S = I.S, y = S.type === 'edh' && !X7(S) ? -.7 /* through the thick middle of the clot under the temple, not its thin upper rim */ : cl(S.kind === 'sah' && !(X7(S) && X7(S).sah) ? -3.2 : I.L.y, -6.2, 3.2), v = V.ax(y), l = [lesionLabel(I)], sn = I.side ? SN2(I.side) : 'Left';
     if (S.kind === 'sah') l.push({n: 'Suprasellar cistern', t: 'White star on CT'}, {n: 'Left Sylvian', title: 'Sylvian fissure', t: 'Blood tracks along it'});
     else if (y < -2.4) l.push({n: 'Fourth ventricle', t: I.m.hydro > .1 ? 'Squeezed' : 'CSF outflow'}, {n: 'Pons'}, {n: sn + ' temporal lobe'});
     else l.push({n: sn + ' lateral ventricle', t: Math.abs(I.m.shift) > .2 ? 'Squeezed' : ''}, {n: (I.side < 0 ? 'Left' : 'Right') + ' lateral ventricle'}, {n: sn + ' thalamus'}, {n: 'Falx cerebri', p: () => v3(0, y, 3.6), t: Math.abs(I.m.shift) > .2 ? 'Midline pushed across' : 'Midline'});
@@ -382,7 +390,7 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
     const w = targets(I); if (w && (l.length < 2 || /degen|emerg/.test(S.kind))) return whereAct(I, 'Which part causes which finding');
     if (!l.length) return whereAct(I, 'Which part causes which finding');
     const ps = l.map(x => typeof x.p === 'function' ? x.p() : at(x.n)).filter(Boolean), c = ps.reduce((a, p) => a.add(p), v3(0, 0, 0)).multiplyScalar(1 / Math.max(1, ps.length)), surf = /ischemic|watershed|venous/.test(S.kind) && ps.filter(p => p.distanceTo(v3(0, -1, 0)) > 3.6).length > ps.length / 2;
-    const v = I.infra ? {th: (I.side || 1) * 2.35, ph: 1.62, half: 5.6, tg: v3(0, -4, -2.4), op: .3, on: 'land vent'} : Object.assign(V.close(c, 7, surf ? 1 : .2, m.uncal > .12 || /PCom/.test(S.site || '') ? 'land' : ''), {}); v.drift = .15;
+    const v = I.infra ? {th: (I.side || 1) * 2.35, ph: 1.62, half: 5.6, tg: v3(0, -4, -2.4), op: .3, on: 'land vent'} : Object.assign(V.close(c, 7, surf ? 1 : .2, m.uncal > .12 || /PCom/.test(S.site || '') ? 'land' : ''), {}); v.drift = .15; v.clot = .14;
     return {view: v, segs: [{d: 6, t: [I.sp[1], I.sp[1]], amp: [1, 1], say: 'Which part causes which finding'}], labels: l.slice(0, 5).map((x, i) => Object.assign(x, {at: 1 + i * .7, cut: false})), fx: () => ps.slice(0, 5).map(p => halo(p, .5))};
   }
   const BEFORE = d => ({d, say: 'Before treatment'});
@@ -403,6 +411,10 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
     if (/^(evd|icp|vps|ld)$/.test(k) && k !== 'ld') { const devd = I.g; return {ev: [[k, tw]], view: {th: -.75, ph: 1.05, half: 7.8, tg: v3(-.6, .6, .8), op: .2, on: 'vent skull', drift: .12}, segs: [Object.assign({}, pre, {say: I.m.hydro > .1 ? 'CSF cannot leave: the ventricles swell' : 'Before'}), after(60 * 12, k === 'evd' ? 'The drain sits in the frontal horn: CSF flows out and the pressure falls' : k === 'vps' ? 'CSF is led away through the shunt' : 'The probe tip rests in the brain and reads the pressure')], labels: [{n: 'Right lateral ventricle', title: 'Ventricle', t: I.m.hydro > .1 ? 'Wide before, smaller after' : 'CSF space', cut: false}, {n: 'Third ventricle', cut: false}, {n: I.infra ? 'Fourth ventricle' : 'Septum pellucidum', cut: false, t: I.infra ? 'Still pressed by the clot' : ''}]}; }
     if (k === 'dhc') { const s = I.side || 1; return {ev: [['dhc', tw]], view: {th: s * 1.0, ph: 1.15, half: 8.8, tg: v3(s * .6, -.8, 0), op: 1, on: 'skull', cortv: 0, drift: .15}, segs: [Object.assign({}, pre, {say: 'The skull is closed: swelling has nowhere to go'}), after(60, 'A large bone flap comes off and the brain swells outward instead of down')], labels: [{n: 'Bone removed', p: () => v3(s * 5.2, 1.6, .6), at: 4, good: 1, t: 'Usually 12 cm or more', cut: false}]}; }
     const iv = (KIND[S.kind].iv || []).some(x => x[0] === k), press = /^(osm|hts|hv|hob|dex)$/.test(k) && (I.icp > 14 || S.kind === 'tumor');
+    // each of these works on a different thing, so each gets its own view: veins for the bed, arteries for the breathing rate, the slice for the water
+    const pv = k === 'hob' && !I.infra ? {view: {th: -(I.side || 1) * 1.3, ph: 1.4, half: 8.6, tg: v3(0, -1.9, -.8), op: .14, clot: .35, on: 'vein', drift: .1}, labels: [{n: 'Superior sagittal sinus', t: 'Collects blood from the top of the brain', cut: false, at: 1}, {n: 'Straight sinus', t: 'Deep veins drain here', cut: false, at: 1.5}, {n: 'Sigmoid sinus', t: 'Runs down into the jugular vein', cut: false, key: 1, at: 2}].filter(x => at(x.n))}
+      : k === 'hv' ? {view: {th: .55 * (I.side || 1), ph: 2.0, half: 6.2, tg: v3(0, -2.2, .6), op: .1, clot: .2, on: 'art flow', drift: .12}, labels: [{n: 'Left MCA M1', title: 'Middle cerebral artery', t: 'Narrows as CO2 falls', cut: false, key: 1, at: 1}, {n: 'Basilar artery (upper)', title: 'Basilar artery', t: 'Less blood volume, but also less flow', cut: false, at: 1.6}].filter(x => at(x.n))} : null;
+    if (iv && press && pv && pv.labels.length) return Object.assign(base, {ev: [[k, tw]], view: pv.view, segs: [pre, after(40, k === 'hv' ? 'Arteries tighten, so less blood sits in the skull' : 'Veins drain better with the head up')], labels: pv.labels, arrows: null});
     if (iv && press) return Object.assign(base, {ev: [[k, tw]], segs: [pre, after(k === 'dex' ? 60 * 72 : 40, {osm: 'Water moves out of the brain into the blood: a little more room', hts: 'Salt pulls water out of the brain: a little more room', hv: 'Arteries tighten, so less blood sits in the skull', hob: 'Veins drain better with the head up', dex: 'Swelling around the tumor settles over days'}[k])], labels: base.labels.map((x, i) => Object.assign(x, {at: 1 + i * .4})), arrows: null});
     if (S.kind === 'ich' && /^(bp|rev)$/.test(k)) { const c = causeAct(I); return Object.assign(c, {ev: [[k, .8]], segs: [{d: 3, t: [0, .8], amp: [.05, .6], say: 'The artery is still leaking'}, {d: 7, t: [.8, 24], amp: [.6, 1], say: k === 'bp' ? 'Lower, steady pressure: less blood is pushed into the clot' : 'Clotting works again: the leak seals and the clot stops growing'}], labels: c.labels.map(x => Object.assign(x, {until: null})), fx: () => { const r = safe(() => artAt(I.L), I.L); const from = I.L.clone().add(r.clone().sub(I.L).setLength(I.r * .92)); return [jet({from: () => from, to: () => hemP() || I.L, r: () => Math.max(.2, hemR()), on: lt => lt < 4.5 ? 1 : 0})]; }}); }
     if (/^(resect|tss|srs|rt|wbrt|sys|vora)$/.test(k)) { const o = organAct(I); return Object.assign(o, {ev: iv ? [[k, tw]] : [], segs: [pre, after(60 * 24 * 30, /resect|tss/.test(k) ? 'The tumor is taken out and the brain relaxes back' : 'Growth slows or stops over weeks')]}); }
@@ -423,7 +435,7 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
     if (s.role === 'cell') { if (/degen|emerg/.test(S.kind) || !lesionLabel(I) && !/ischemic|watershed/.test(S.kind)) return whereAct(I, 'The picture shows cells from these places', {still: 1});
       const edge = I.L.clone(); const sah = S.kind === 'sah' || S.kind === 'aneu'; if (sah) { const c = causeAct(I); c.segs = [{d: 6, t: [.3, .3], amp: [1, 1], say: 'The picture shows cells from here'}]; c.fx = () => [halo(I.L, .4)]; c.still = 1; c.labels = [{n: 'You are here', p: () => I.L, key: 1, cut: false}]; return c; }
       if (/ischemic|watershed|venous/.test(S.kind)) return {view: Object.assign(V.close(I.L, 4.4, 1, 'art'), {cortv: 1, drift: .1}), segs: [grow(I, .1, 1, 'The picture shows cells from this edge, between dead and living brain', 8, [1, 1])], labels: [{n: 'You are here', p: () => I.L, key: 1, cut: false, t: 'Zoom of the picture'}], fx: () => [halo(I.L, .5)]};
-      const v = cutFor(I, 3.1); const e = () => { const h = hemP() || I.L; return h.clone().add(v3(0, (hemP() ? hemR() : 1) * 1.02, 0)); }; v.tg = I.L.clone(); v.tg.y += .7; if (I.infra) { v.x = cl(Math.abs(I.L.x), .68, 2.4) * (I.side || 1); }
+      const sub = S.kind === 'hern' && S.type !== 'diffuse'; const v = cutFor(I, sub ? 4.6 : 3.1); const e = () => { const q = sub && clotP(I); if (q) return q; const h = hemP() || I.L; return h.clone().add(v3(0, (hemP() ? hemR() : 1) * 1.02, 0)); }; v.tg = I.L.clone(); v.tg.y += .7; if (sub && !I.infra) v.tg = v3(I.side * 3.4, 1.2, v.z == null ? I.L.z : v.z); if (I.infra) { v.x = cl(Math.abs(I.L.x), .68, 2.4) * (I.side || 1); }
       return {view: v, segs: [grow(I, .15, 1, 'The picture shows cells from this edge, where blood meets brain', 8)], labels: [{n: 'You are here', p: e, key: 1, t: 'Zoom of the picture'}], fx: () => [lt => 0]}; }
     // what to watch next: the untreated course, start to finish
     const a = S.kind === 'sah' ? {view: {th: .5, ph: 2.05, half: 5, tg: v3(0, -2.2, .6), op: .06, on: 'art flow', drift: .12}, segs: [{d: 10, t: [0, Math.min(S.tmax, 14)], amp: [1, .5], say: 'Days 0 to 14: rebleeding first, then spasm of the arteries'}], labels: [{n: 'Left MCA M1', title: 'Middle cerebral artery', t: 'Watch for spasm, days 3 to 14', cut: false}]} : /ischemic|watershed|venous/.test(S.kind) ? {view: Object.assign(V.close(I.L, 7.4, 1, S.kind === 'venous' ? 'vein' : 'art'), {cortv: 1, drift: .15}), segs: [{d: 10, t: [0, S.tmax], amp: [1, 1], say: 'The whole course if nothing is done'}], labels: []} : /degen|emerg|aneu/.test(S.kind) ? whereAct(I, 'The areas to keep watching') : null;
@@ -465,7 +477,7 @@ body.s3on #tour,body.s3on #fxBan,body.s3on #h2open,body.s3on #evdbox,body.s3on #
     camera.clearViewOffset(); st.key = ''; st.off = [0, 0]; const s = st.snap; st.snap = null; if (window.CUTREAL) window.CUTREAL.on(false);
     for (const e of E) if (e.kind === 'art') e.mesh.visible = true;
     LASTSIG = '?'; safe(() => { applyMass(true); paint(); }); DIRTY = CLDIRTY = true;
-    if (s) { for (const k in s.lay) if (G[k]) setLayer(k, s.lay[k]); safe(() => cortVessels(s.cort)); safe(() => hideHemi(null)); setOpacity(s.op); setCut(s.cut, s.cv); if (o.cam !== false && !st.free) fly(s.orb[0], s.orb[1], s.orb[2], s.orb[3]); }
+    if (s) { for (const k in s.lay) if (G[k]) setLayer(k, s.lay[k]); safe(() => cortVessels(s.cort)); safe(() => hideHemi(null)); setOpacity(s.op); clotOp(.92); setCut(s.cut, s.cv); if (o.cam !== false && !st.free) fly(s.orb[0], s.orb[1], s.orb[2], s.orb[3]); }
   }
   let pv = performance.now();
   (function tick(now) {
