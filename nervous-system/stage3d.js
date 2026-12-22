@@ -150,9 +150,22 @@ function free() {
   // the page can be scrolled on a phone: only count what is on the screen
   const top = Math.max(r.y, -st.top), bot = Math.min(r.y + r.h, innerHeight - st.top); if (bot - top > 120) { r.y = top; r.h = bot - top; } return {...r, W:st.width, HH:st.height};
 }
+// The travel bar stands inside the stage at its right edge. Labels ran under it and the body was centered as if it were not there:
+// this is the right edge that the picture and its labels may use.
+function rlim(f) {
+  const tb = document.getElementById('bctrav'); if (!tb || !tb.offsetWidth || f.w < 620) return f.x + f.w;
+  const st = $('#stage').getBoundingClientRect(), x0 = tb.getBoundingClientRect().left - st.left; return x0 > f.x + f.w * 0.55 && x0 < f.x + f.w ? x0 - 6 : f.x + f.w;
+}
+// the whole body as a span on the screen, in whole-body views only: labels and the magnified box stand beside it, not on it
+const _bc = V(0, 0, 0);
+function bodySpan(f, lim, small) {
+  if (!ST || ST.at !== 'wide' || !S.skin || (f.w < 620 && !small)) return null; const g = S.skin.geo; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; let x0 = 1e9, x1 = -1e9;
+  for (let i = 0; i < 8; i++) { const p = C.project(_bc.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z)); if (p.behind) return null; x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); }
+  return x0 > f.x + 60 && x1 < lim - 60 && x1 - x0 < (lim - f.x) * 0.6 ? [x0, x1] : null;   // only when the body stands free in the middle
+}
 function fit(p, R, dir, ms = 1100) {
-  const f = free(), {camera} = C.get(), pad = 0.82, px = Math.min(f.w, f.h) * pad, tan = Math.tan(camera.fov * Math.PI / 360); const d = f.HH * R * 2 / (2 * tan * Math.max(80, px));
-  ST.off = [f.W / 2 - (f.x + f.w / 2), f.HH / 2 - (f.y + f.h / 2)]; ST.offT = 1; ST.dir = dir.clone(); ST.sway = 0; ST.still = false; ST.moveUntil = performance.now() + ms + 80; C.flyTo(p.clone(), Math.max(5.5, d), dir, ms);
+  const f = free(), lim = rlim(f), {camera} = C.get(), pad = 0.82, px = Math.min(lim - f.x, f.h) * pad, tan = Math.tan(camera.fov * Math.PI / 360); const d = f.HH * R * 2 / (2 * tan * Math.max(80, px));
+  ST.off = [f.W / 2 - (f.x + lim) / 2, f.HH / 2 - (f.y + f.h / 2)]; ST.offT = 1; ST.dir = dir.clone(); ST.sway = 0; ST.still = false; ST.moveUntil = performance.now() + ms + 80; C.flyTo(p.clone(), Math.max(5.5, d), dir, ms);
 }
 function tallFit(b, dir, ms) { const f = free(), c = b.getCenter(V(0, 0, 0)), s = b.getSize(V(0, 0, 0)); fit(c, Math.max(s.y, Math.max(s.x, s.z) * Math.min(1, f.h / Math.max(80, f.w))) / 2 * Math.min(f.w, f.h) / f.h * (f.w < f.h ? Math.max(1, s.x / s.y * f.h / f.w) : 1) + 1, dir, ms); }
 export function go(at, ms) {
@@ -230,10 +243,12 @@ function inset() {
   const f = free(), sm = f.w < 620, big = IN.big; let w = Math.min(f.w * (sm ? (big ? 0.72 : 0.44) : (big ? 0.6 : 0.42)), big ? 640 : 380), h = w * 0.68; const mh = f.h * (sm ? 0.46 : 0.5); if (h > mh) { h = mh; w = h / 0.68; } if (sm && !big) w = Math.max(w, 150), h = w * 0.72;
   // stay clear of the travel bar and the Full view button at the right edge of the stage
   const edge = f.x + f.w > f.W - 10, tb = document.getElementById('bctrav'), rx = edge && tb && tb.offsetWidth && !sm ? 96 : 8, by = edge && f.y + f.h > f.HH - 10 ? (sm ? 48 : 14) : 8;
+  // whole-body view: the box stands beside the body and not on its legs. It shrinks to the room there is; with less than 200 px it keeps its size.
+  if (!sm && !big && ST && ST.at === 'wide') { const bs = bodySpan(f, rlim(f)); if (bs) { const room = f.x + f.w - rx - bs[1] - 8; if (room >= 200 && room < w) { w = room; h = w * 0.68; } } }
   IN.r = {x:f.x + f.w - w - rx, y:f.y + f.h - h - by, w, h, f};
   if (!boxes) return; const e = boxes.inn, on = IN.on && !!IN.mag && f.h > (sm ? 330 : 170) && performance.now() - PIC.at > 400;   // not twice: the step box may already show it
   document.body.classList.toggle('s3strip', sm && f.h < 330); IN.vis = on; e.style.display = on ? 'block' : 'none'; if (on) { e.style.transform = `translate(${IN.r.x}px,${IN.r.y}px)`; e.style.width = w + 'px'; e.style.height = h + 'px'; e.classList.toggle('sm', w < 250); const t = IN.mag.title; const hb = e.querySelector('b'); if (hb.textContent !== t) hb.textContent = t; }
-  const cp = boxes.cap.style, cw = on && !sm ? IN.r.x - f.x - 22 : f.w - (sm && f.h < 330 ? 58 : 20); cp.maxWidth = Math.max(180, Math.min(560, cw)) + 'px'; cp.left = f.x + 10 + 'px'; const bt = f.HH - (f.y + f.h) + 10 + (on && sm ? h + 10 : 0); cp.bottom = bt + 'px';
+  const cp = boxes.cap.style, bs = !sm && ST && ST.at === 'wide' ? bodySpan(f, rlim(f)) : null; let cw = on && !sm ? IN.r.x - f.x - 22 : f.w - (sm && f.h < 330 ? 58 : 20); if (bs && bs[0] - f.x - 26 >= 200) cw = Math.min(cw, bs[0] - f.x - 26);   /* whole-body view: the caption stays beside the legs */ cp.maxWidth = Math.max(180, Math.min(560, cw)) + 'px'; cp.left = f.x + 10 + 'px'; const bt = f.HH - (f.y + f.h) + 10 + (on && sm ? h + 10 : 0); cp.bottom = bt + 'px';
 }
 // labels stand left and right of the model with a thin line to the part, and push each other apart
 function place(pool, host, svg, items, r) {
@@ -241,7 +256,7 @@ function place(pool, host, svg, items, r) {
   const L = [], R = []; items.sort((a, b) => a.y - b.y); const mid = r.x + r.w / 2;
   items.forEach((it, i) => { const q = pool[i]; if (q.t !== it.t) { q.e.textContent = q.t = it.t; q.w = 0; } if (q.c !== it.c) { q.e.className = 's3t ' + (it.c || ''); q.c = it.c; q.w = 0; } if (q.mw !== r.mw) { q.e.style.maxWidth = r.mw + 'px'; q.mw = r.mw; q.w = 0; } q.e.style.display = ''; q.l.style.display = ''; if (!q.w) { q.w = q.e.offsetWidth; q.h = q.e.offsetHeight; } it.q = q; (it.x < mid ? (L.length <= R.length + 2 ? L : R) : (R.length <= L.length + 2 ? R : L)).push(it); });
   for (const [col, left] of [[L, 1], [R, 0]]) { let y = r.y + 4; for (const it of col) { it.ty = Math.max(y, it.y - it.q.h / 2 - (r.up || 0)); y = it.ty + it.q.h + 5; } let b = r.y + r.h - 4; if (!left && r.cut) b = r.cut - 6; if (left && r.cutL) b = r.cutL - 6; for (let i = col.length - 1; i >= 0; i--) { const it = col[i]; if (it.ty + it.q.h > b) it.ty = b - it.q.h; b = it.ty - 5; }
-    for (const it of col) { const q = it.q, gap = r.gap; let x = left ? Math.min(it.x - gap - q.w, mid - 20 - q.w) : Math.max(it.x + gap, mid + 20); x = cl(x, r.x + 5, r.x + r.w - q.w - 5); q.e.style.transform = `translate(${Math.round(x)}px,${Math.round(it.ty)}px)`; const ex = left ? x + q.w : x, ey = it.ty + q.h / 2; const over = it.x > x && it.x < x + q.w; q.l.setAttribute('d', over ? '' : `M${ex.toFixed(1)} ${ey.toFixed(1)}L${it.x.toFixed(1)} ${it.y.toFixed(1)}`); } }
+    for (const it of col) { const q = it.q, gap = r.gap; let x = left ? Math.min(it.x - gap - q.w, mid - 20 - q.w) : Math.max(it.x + gap, mid + 20); if (r.bx) { if (left && r.bx[0] - 8 - q.w >= r.x + 5) x = Math.min(x, r.bx[0] - 8 - q.w); if (!left && r.bx[1] + 8 + q.w <= r.x + r.w - 5) x = Math.max(x, r.bx[1] + 8); } x = cl(x, r.x + 5, r.x + r.w - q.w - 5); q.e.style.transform = `translate(${Math.round(x)}px,${Math.round(it.ty)}px)`; const ex = left ? x + q.w : x, ey = it.ty + q.h / 2; const over = it.x > x && it.x < x + q.w; q.l.setAttribute('d', over ? '' : `M${ex.toFixed(1)} ${ey.toFixed(1)}L${it.x.toFixed(1)} ${it.y.toFixed(1)}`); } }
   // small window: the labels sit in two opposite corners, so they never cover the model
   if (r.corner) items.forEach((it, i) => { const q = it.q, x = i % 2 ? r.w - q.w - 5 : 5, y = i % 2 ? r.h - q.h - 5 : 5; q.e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; q.l.setAttribute('d', `M${(i % 2 ? x + q.w * 0.3 : x + q.w * 0.7).toFixed(1)} ${i % 2 ? y : y + q.h}L${it.x.toFixed(1)} ${it.y.toFixed(1)}`); });
   for (let i = n; i < pool.length; i++) { pool[i].e.style.display = 'none'; pool[i].l.style.display = 'none'; }
@@ -250,13 +265,17 @@ const _v = V(0, 0, 0);
 function labels() {
   const f = IN.r.f, D = ST.L * (1 - ST.T), out = []; if (APP.labels) {
     const src = []; if (ST.ov?.labs) src.push(...ST.ov.labs); const oc = ST.at === 'act' && ST.ov?.cam; for (const o of ST.obs) if (o.labs) for (const l of o.labs) if (!oc || (typeof l.p === 'function' ? l.p() : l.p).distanceTo(oc.p) < oc.R * .9) src.push(l); if (ST.at === 'wide') src.push(...weakLabs());
-    for (const l of src) { if (out.length >= (f.w < 520 ? 4 : 7)) break; if (l.at && l.at !== ST.at) continue; if (l.on && !l.on(ST.L, ST.T)) continue; if (l.d && D < 0.25) continue; if (out.some(o => o.t === l.t)) continue;
+    for (const l of src) { if (out.length >= (f.w < 520 ? 4 : 7)) break; if (l.at && l.at !== ST.at) continue; if (l.on && !l.on(ST.L, ST.T)) continue; if (l.d && D < 0.25) continue; if (out.some(o => o.t === l.t)) continue; if (l.c === 'w') { const nm = l.t.split(',')[0].toLowerCase(); if (out.some(o => o.t.toLowerCase().startsWith(nm))) continue; }   /* the case already names this muscle ("Diaphragm, weak") */
       const p = C.project(typeof l.p === 'function' ? l.p() : l.p); if (p.behind || p.x < f.x - 5 || p.x > f.x + f.w + 5 || p.y < f.y - 5 || p.y > f.y + f.h + 5) continue; if (IN.vis && p.x > IN.r.x && p.y > IN.r.y) continue; out.push({x:p.x, y:p.y, t:l.t, c:l.c || ''}); } }
   const chipH = boxes.chips.offsetHeight ? boxes.chips.offsetTop + boxes.chips.offsetHeight : 0, top = Math.max(f.y + 8, f.y < 60 ? Math.max(chipH, H.top()) + 6 : f.y + 8), capT = boxes.cap.style.display === 'none' ? f.y + f.h : boxes.cap.offsetTop;
-  place(boxes.pool, boxes.lay, boxes.svg, out, {x:f.x, y:top, w:f.w, h:f.y + f.h - top, gap:f.w < 520 ? 26 : 60, mw:Math.min(210, f.w * 0.36), cut:IN.vis ? (f.w < 620 ? Math.min(IN.r.y, capT) : IN.r.y) : f.w < 620 ? capT : 0, cutL:capT});
+  const lim = rlim(f), bx = bodySpan(f, lim, true), room = bx ? Math.min(bx[0] - f.x, lim - bx[1]) - 18 : 0;
+  place(boxes.pool, boxes.lay, boxes.svg, out, {x:f.x, y:top, w:lim - f.x, h:f.y + f.h - top, gap:f.w < 520 ? 26 : 60, mw:Math.min(210, f.w * 0.36, room >= 100 ? room : 1e9), bx:room >= 100 ? bx : null, cut:IN.vis ? (f.w < 620 ? Math.min(IN.r.y, capT) : IN.r.y) : f.w < 620 ? capT : 0, cutL:capT});
 }
 const KNOWN = /deltoid|biceps brachii|triceps brachii|quadriceps|rectus femoris|vastus lateralis|tibialis anterior|gastrocnemius|gluteus|orbicularis|frontalis|trapezius|serratus|extensor digitorum|flexor digitorum|flexor pollicis|abductor pollicis|dorsal interosse|first dorsal|extensor hallucis|fibularis|extensor carpi|flexor carpi|biceps femoris|adductor magnus|levator palpebrae|lateral rectus|superior oblique|masseter|temporalis|genioglossus|sternocleido|infraspinatus|supraspinatus/i;
-const rare = p => KNOWN.test(p.base) ? 0 : 1.6;   // name the muscles people test first, not the deep ones
+// name the muscles people test first, not the deep ones. With everything at the same grade (a complete cord injury) the list used to start wherever the model's
+// part list starts, which named the serratus posterior muscles: now the breathing muscle comes first, then one key muscle per limb, in exam order.
+const FIRST = [/^diaphragm/i, /deltoid/i, /rectus femoris/i, /tibialis anterior/i, /biceps brachii/i, /extensor carpi radialis/i, /triceps brachii/i, /flexor digitorum profundus/i, /dorsal interosse(?!.*foot)/i, /extensor hallucis longus/i, /gastrocnemius/i, /iliacus|psoas major/i];
+const rare = p => { const i = FIRST.findIndex(r => r.test(p.base)); return i >= 0 ? i * 0.01 : KNOWN.test(p.base) ? 0.3 : 1.6; };
 function weakLabs() {
   if (ST.wl) return ST.wl; const used = new Set(), out = []; const L = [...ST.weak].sort((a, b) => a.g + rare(a.p) - b.g - rare(b.p));
   for (const {p, g} of L) { const d = MUSC[p.base]; if (!d || used.has(d.n)) continue; if (L.length > 60 && used.size && [...used].length > 3) break; used.add(d.n); const b = p.geo.boundingBox; out.push({p:b.getCenter(V(0, 0, 0)), t:cap1(muscle(p.base)) + ', power ' + g + '/5', c:'w', d:1}); if (out.length >= 4) break; } return ST.wl = out;

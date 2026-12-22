@@ -3371,7 +3371,7 @@ function seciTex(n,c0,ax,ay){const {h,o,nx,ny,nz,own,S,I}=SECV;if(!own)return fa
  for(let pass=0;pass<2;pass++){const T=new Uint8Array(D);for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const t=4*(j*N+i);let a=0,r=0,g=0,b=0,wsum=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const u=4*((j+dj)*N+i+di),al=T[u+3];a+=al;if(al){r+=T[u]*al;g+=T[u+1]*al;b+=T[u+2]*al;wsum+=al}}D[t+3]=Math.round(a/9);if(wsum){D[t]=r/wsum;D[t+1]=g/wsum;D[t+2]=b/wsum}}}
  SECI.tex.needsUpdate=true;return any>0}
 /* place the overlay on the current clip plane and refresh its texture when the plane or the state changes */
-function seciSync(force){const n=clipPlane.normal;const q=new THREE.Quaternion().setFromUnitVectors(SECZ,n);const c0=n.clone().multiplyScalar(-clipPlane.constant+0.0035);
+function seciSync(force){const n=clipPlane.normal;const q=new THREE.Quaternion().setFromUnitVectors(SECZ,n);const c0=n.clone().multiplyScalar(-clipPlane.constant+0.0015);/* was 0.0035, only half a thousandth in front of the tissue faces (0.004): too little for the depth buffer of some graphics cards, and the stroke colours lost to the plain face */
  SECI.mesh.quaternion.copy(q);SECI.mesh.position.copy(c0);SECI.mesh.updateMatrixWorld();
  const sk=(SC?SC.id||SC.title:'')+'|'+(SC&&SC.log?SC.log.length:0);const now=performance.now();if(sk!==SECI.vk||!SECV.own||now-SECI.vt>4000){SECI.vk=sk;SECI.vt=now;seciVox()}
  const tk=n.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+(SC?SC.t:0)+'|'+MODE+'|'+sk;if(force||tk!==SECI.tk){if(!force&&now-SECI.tt<180)return SECI.mesh.visible;SECI.tk=tk;SECI.tt=now;
@@ -4115,7 +4115,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cellscn.js?v=214" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=332" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=214" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=305" defer></script>
-<script type="text/x-brainwait" src="deepcut.js?v=365" defer></script>
+<script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
 <script type="text/x-brainwait" src="cases2.js?v=221" defer></script>
@@ -4160,14 +4160,14 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bpatients.js?v=360"></script>
 <script type="text/x-brainwait" src="bvitals.js?v=3"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
-<script type="text/x-brainwait" src="../casewalk.js?v=364"></script>
+<script type="text/x-brainwait" src="../casewalk.js?v=372"></script>
 <script type="text/x-brainwait" src="walkbrain.js?v=371"></script>
 <script type="text/x-brainwait" src="walktx.js?v=368"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=368"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=360"></script>
 <script type="text/x-brainwait" src="tidy.js?v=369"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=365"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=368"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=372"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=305"></script>
-<script type="module" src="mol3d.js?v=300" data-sim="brain-sim" data-three="../nervous-system/"></script>
+<script type="module" src="mol3d.js?v=372" data-sim="brain-sim" data-three="../nervous-system/"></script>
 </body></html>

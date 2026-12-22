@@ -317,7 +317,7 @@ function related(panel) {   // the scene that best fits an animation panel, or n
   return best;
 }
 const SHORT = {ap: 'Action potential and EKG', a2d: 'Gabapentin target (α2δ)', txa: 'Tranexamic acid target', cn: 'Calcineurin and tacrolimus', tr: 'Thyroid hormone receptor', cyslt1: 'Leukotriene receptor', h1r: 'Histamine H1 receptor', v2r: 'V2 receptor', ncc: 'Thiazide target (NCC)', nak: 'Sodium-potassium pump', kinesin: 'Kinesin', actomyosin: 'Actin and myosin', atpsyn: 'ATP synthase', clot: 'A clot forming', gpcr: 'Beta receptor'};
-const short = s => { if (SHORT[s.id]) return SHORT[s.id]; const t = s.title.replace(/ \(real structure\)$/, ''), i = t.indexOf(':'); return (i > 0 ? t.slice(0, i) : t).slice(0, 30); };
+const short = s => { if (SHORT[s.id]) return SHORT[s.id]; const t = s.title.replace(/ \(real structure\)$/, ''), i = t.indexOf(':'), u = i > 0 ? t.slice(0, i) : t; if (u.length <= 30) return u; /* a long name is cut between words and the loose small words go too: it used to stop inside a word ("...at the neur") */ return u.slice(0, 31).replace(/\s+\S*$/, '').replace(/(\s+(at|the|of|and|in|on|for|to|a|an|with|by|its|their|from|into|as|or))+$/i, '') + '…'; };
 // buttons: study dock / heart study row (opens the list), and the animation panels (only when a scene fits what is showing)
 function tick() {
   for (const row of document.querySelectorAll('.sdock,.studyrow')) { if (row.querySelector('.m3')) continue;

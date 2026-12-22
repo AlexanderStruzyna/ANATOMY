@@ -237,7 +237,7 @@
     ['knee', /knee|patell|menisc|cruciate|\bacl\b|\bpcl\b|\bmcl\b|tibial plateau/i, -22, 108, 12, 12, '#e8e0c0'], ['leg', /tibia|fibula|shin|calf|achilles|ankle|foot|toe|heel|calcane|peroneal|compartment|dvt/i, -22, 170, 10, 46, '#e8e0c0'],
     ['skin', /skin|rash|burn|wound|cellulitis|derm/i, 30, -40, 10, 10, '#f0b090'], ['blood', /blood|anemia|platelet|clot|bleed|transfus|sepsis|leuk|lymph|myeloma|sickle|marrow/i, 34, -118, 8, 8, '#c8242c']];
   A.body = (G, p) => { BG(G, '#111a22', '#04070a');
-    const c = G.ctx, X = 250, Y = 330, k = 1.55, at = (x, y) => [X + x * k, Y + y * k];
+    const c = G.ctx, nar = (G.fk || 1) > 1.3, X = nar ? 205 : 250, Y = nar ? 352 : 334, k = nar ? 1 : 1.08 /* on a narrow picture the heading takes two lines: the figure starts below it */, at = (x, y) => [X + x * k, Y + y * k];   // the whole figure, head to feet (at 1.55 the head, knees and feet were outside the picture)
     // the figure
     c.save(); c.translate(X, Y); c.scale(k, k); c.fillStyle = 'rgba(120,150,175,.22)'; c.strokeStyle = 'rgba(160,200,225,.55)'; c.lineWidth = 1.6;
     // a real outline instead of a peg doll: head, neck, shoulders, arms with hands, waist, legs with feet (drawn once per side)
@@ -262,34 +262,58 @@
       c.save(); c.globalAlpha = G.k(.2 + j * .3, 1 + j * .3); c.fillStyle = o[6]; c.strokeStyle = '#ffd0c0'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, o[4] * k, o[5] * k, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); });
     // what it causes, appearing one by one, each joined to the involved part
     const [ox, oy] = hits.length ? at(hits[0][2] * (/shoulder|arm|elbow|forearm|hip|thigh|knee|leg/.test(hits[0][0]) ? side : 1), hits[0][3]) : at(0, -90);
-    const fk = G.fk || 1, L = (p.lines || []).slice(0, fk > 1.3 ? 4 : 5), bh = Math.min(108, 32 + 42 * fk);
-    L.forEach((t, i) => { const a = G.k(1 + i * .9, 1.6 + i * .9), y = 86 + i * (bh + 10), bx = 500;
+    const L = (p.lines || []).slice(0, nar ? 4 : 5), bx = nar ? 400 : 500, bw = 978 - bx, B = stack(G, L.map(t => short(t, 190)), bw - 28, 16, nar ? 100 : 78, 592, 10);
+    B.forEach((b, i) => { const a = G.k(1 + i * .9, 1.6 + i * .9), y = b.y, bh = b.bh;
       c.save(); c.globalAlpha = a * .8; c.strokeStyle = '#ff8a6a'; c.lineWidth = 2; c.setLineDash([6, 6]); c.lineDashOffset = -G.t * 20; c.beginPath(); c.moveTo(ox, oy); c.lineTo(bx, y + bh / 2); c.stroke(); c.restore();
-      c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(30,18,20,.92)'; c.strokeStyle = '#8a4a3a'; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(bx, y, 470, bh, 10) : c.rect(bx, y, 470, bh); c.fill(); c.stroke(); c.restore();
-      wrapText(G, short(t, 110), bx + 14, y + 24, 446, 16, '#ffe8dc', a, 2); });
+      c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(30,18,20,.92)'; c.strokeStyle = '#8a4a3a'; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(bx, y, bw, bh, 10) : c.rect(bx, y, bw, bh); c.fill(); c.stroke(); c.restore();
+      drawLines(G, b.lines, bx + 14, b.ty, bw - 28, 16, '#ffe8dc', a, b.n); });
     if (G.lab) G.title(p.title || 'Where it shows up in the body, and what it causes');
   };
   const whereOf = t => { const out = []; for (const o of ORG) if (o[1].test(t) && !out.includes(o[0])) out.push(o[0]); return out; };
 
   // ---------------------------------------------------------------- what you find, and the tests
   A.findings = (G, p) => { BG(G, '#121a22', '#05080c');
-    const fk = G.fk || 1, signs = (p.signs || []).slice(0, fk > 1.3 ? 4 : 5), labs = (p.labs || []).slice(0, fk > 1.3 ? 6 : 7), sh = Math.min(108, 32 + 42 * fk);
-    const lw = labs.length ? 520 : 940;
-    signs.forEach((s, i) => { const a = G.k(.3 + i * .6, .9 + i * .6); const y = 64 + i * (sh + 12);
+    const fk = G.fk || 1, signs = (p.signs || []).slice(0, fk > 1.3 ? 4 : 5), labs = (p.labs || []).slice(0, fk > 1.3 ? 6 : 7);
+    const lw = labs.length ? 520 : 940, B = stack(G, signs.map(t => short(t, 190)), lw - 72, 17, 64, 592, 12);
+    B.forEach((b, i) => { const a = G.k(.3 + i * .6, .9 + i * .6), y = b.y, sh = b.bh;
       const c = G.ctx; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(20,40,52,.9)'; c.strokeStyle = '#3a6a80'; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(30, y, lw, sh, 10) : c.rect(30, y, lw, sh); c.fill(); c.stroke(); c.restore();
       G.dot(58, y + sh / 2, 10, '#7fd6e8', 8, a);
-      wrapText(G, short(s, 120), 80, y + 26, lw - 64, 17, '#e6eef4', a, 2); });
+      drawLines(G, b.lines, 84, b.ty, lw - 72, 17, '#e6eef4', a, b.n); });
     if (labs.length) { const x = 580, c = G.ctx; c.save(); c.fillStyle = 'rgba(5,10,14,.9)'; c.strokeStyle = '#3a5566'; c.lineWidth = 2; c.fillRect(x, 60, 390, 50 + labs.length * (fk > 1.3 ? 70 : 60)); c.strokeRect(x, 60, 390, 50 + labs.length * (fk > 1.3 ? 70 : 60)); c.restore();
       G.text(x + 195, 86, 'Labs', {fs: 17, w: 800, col: '#9fd8e8'});
       labs.forEach(([n, v, fl], i) => { const a = G.k(.6 + i * .4, 1.1 + i * .4), y = 130 + i * (fk > 1.3 ? 70 : 60);
-        G.text(x + 18, y, short(n, fk > 1.3 ? 10 : 17), {fs: 15, al: 'left', a, col: '#c8d4de'});
-        G.text(x + 372, y, short(String(v), fk > 1.3 ? 9 : 16) + (fl === 'hi' ? ' ↑' : fl === 'lo' ? ' ↓' : ''), {fs: 18, al: 'right', w: 800, a, col: fl === 'hi' ? '#ff8a7a' : fl === 'lo' ? '#7fb8ff' : '#e6eef4'}); }); }
+        labRow(G, x + 18, y, 354, String(n), short(String(v), 26) + (fl === 'hi' ? ' ↑' : fl === 'lo' ? ' ↓' : ''), fl === 'hi' ? '#ff8a7a' : fl === 'lo' ? '#7fb8ff' : '#e6eef4', a); }); }
     if (G.lab) G.title(p.title || 'What you find at the bedside and in the blood', 2);
   };
-  function wrapText(G, s, x, y, w, fs, col, a, max = 3) {
-    const c = G.ctx; c.save(); c.font = `600 ${fs * (G.fk || 1)}px system-ui,sans-serif`; const words = String(s).split(' '); let ln = '', n = 0; const lines = [];
-    for (const wd of words) { const t = ln ? ln + ' ' + wd : wd; if (c.measureText(t).width > w && ln) { lines.push(ln); ln = wd; } else ln = t; } if (ln) lines.push(ln); c.restore();
-    lines.slice(0, max).forEach((l, i) => G.text(x, y + i * fs * 1.3 * (G.fk || 1), i === max - 1 && lines.length > max ? l + '…' : l, {fs, al: 'left', a, col}));
+  // Words wrapped into a box. The size is measured in the very font the words are then drawn in (same whole-pixel size): measured at a fractional size the
+  // lines came out longer than the box on some computers, ran past its edge and were pushed left onto their dot. Each line also has a hard width limit.
+  const wfont = (G, fs) => `600 ${Math.round(fs * (G.fk || 1) * (G.ts || 1))}px system-ui,sans-serif`;
+  function wrapLines(G, s, w, fs) {
+    const c = G.ctx; c.save(); c.font = wfont(G, fs); const lines = []; let ln = '';
+    for (const wd of String(s).split(' ')) { const t = ln ? ln + ' ' + wd : wd; if (c.measureText(t).width > w && ln) { lines.push(ln); ln = wd; } else ln = t; } if (ln) lines.push(ln); c.restore(); return lines;
+  }
+  function drawLines(G, lines, x, y, w, fs, col, a, max = 3) {
+    const c = G.ctx, lh = fs * 1.3 * (G.fk || 1); c.save(); c.font = wfont(G, fs); c.globalAlpha *= a ?? 1; c.fillStyle = col || '#e8eef5'; c.textBaseline = 'middle'; c.textAlign = 'left';
+    lines.slice(0, max).forEach((l, i) => { if (i === max - 1 && lines.length > max) { while (l.includes(' ') && c.measureText(l + '…').width > w) l = l.slice(0, l.lastIndexOf(' ')); l = l.replace(/[ ,;:.]+$/, '') + '…'; } c.fillText(l, x, y + i * lh, w); });
+    c.restore();
+  }
+  // One lab: the number with its unit is never cut (it used to read "6.5…"). The name takes the room that is left and goes onto two lines when it is long.
+  function labRow(G, x, y, w, n, v, col, a) {
+    const c = G.ctx, k = (G.fk || 1) * (G.ts || 1); c.save(); c.globalAlpha *= a ?? 1; c.textBaseline = 'middle';
+    c.font = `800 ${Math.round(18 * k)}px system-ui,sans-serif`; const vm = w * .64, vw = Math.min(c.measureText(v).width, vm); c.textAlign = 'right'; c.fillStyle = col; c.fillText(v, x + w, y, vm);
+    const room = w - vw - 14, lh = 15 * 1.18 * (G.fk || 1); c.font = wfont(G, 15); c.textAlign = 'left'; c.fillStyle = '#c8d4de'; let L = [n];
+    if (c.measureText(n).width > room) { L = []; let ln = ''; for (const part of n.match(/[^ -]+[ -]*/g) || [n]) { if (ln && c.measureText((ln + part).trim()).width > room) { L.push(ln.trim()); ln = part; } else ln += part; } if (ln.trim()) L.push(ln.trim()); if (L.length > 2) L = [L[0], L.slice(1).join(' ')]; }
+    L.forEach((l, i) => { if (c.measureText(l).width > room / .74) { while (l.length > 3 && c.measureText(l + '…').width > room / .74) l = l.slice(0, -1); l = l.trim() + '…'; } c.fillText(l, x, y + (i - (L.length - 1) / 2) * lh, room); });
+    c.restore();
+  }
+  function wrapText(G, s, x, y, w, fs, col, a, max = 3) { drawLines(G, wrapLines(G, s, w, fs), x, y, w, fs, col, a, max); }
+  // A column of text boxes: each box is as tall as its own words and all of them fit the height there is. Only when they cannot all fit are the longest
+  // ones cut to fewer lines (they used to be two lines each, whatever the text, so most sentences ended in "…").
+  function stack(G, texts, w, fs, y0, y1, gap) {
+    const lh = fs * 1.3 * (G.fk || 1), pad = Math.round(10 + 3 * (G.fk || 1)), L = texts.map(t => wrapLines(G, t, w, fs)); let cap = 6;
+    const tot = () => L.reduce((q, l) => q + Math.min(l.length, cap) * lh + 2 * pad, 0) + gap * (L.length - 1);
+    while (cap > 1 && tot() > y1 - y0) cap--;
+    let y = y0; return L.map(l => { const n = Math.min(l.length, cap), bh = n * lh + 2 * pad, o = {y, bh, lines: l, n, ty: y + pad + lh / 2}; y += bh + gap; return o; });
   }
   // the test that confirms it: a scanner, ultrasound, X-ray, tracing, scope or lab tube, picked from the test's words
   A.tests = (G, p) => { BG(G, '#101820', '#04070a');

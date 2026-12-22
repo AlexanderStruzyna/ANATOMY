@@ -38,8 +38,9 @@ let PART=0;function classify(x,y,z,vk){PART=0;const s=x>=0?1:-1,ax=Math.abs(x);
  const lv=prof(LV,vz);const cd=prof(CD,z);
  if(vz>-1.9?lvTri(vax,vy,vz):(lv&&e2(vax,vy,lv)<1&&vax>0.07)){if(!(cd&&e2(ax,y,cd)<1)){PART=5;return 5}}
  {const q3=1-((z-0.15)/2.2)**2-((y+0.52)/0.9)**4;if(q3>0&&Math.abs(vk.x3)<0.03+0.06*Math.sqrt(q3)){PART=6;return 5}}/* third ventricle, in its own frame: measured in the squeezed lateral ventricle's frame it appeared a second time beside the midline */
- if(tho<1&&vz>-2.5)return 5;/* temporal horn */
- if(vz<-1.6&&vz>-2.6&&Math.hypot((vax-1.75)/0.3,(vy+0.6)/0.55)<1)return 5;/* atrium descending into the temporal horn */
+ if(tho<1&&vz>-2.5){PART=5;return 5}/* temporal horn */
+ /* atrium (trigone) descending into the temporal horn: a rounded, slightly oblique body. With flat front and back ends it showed as a blue square on an axial slice */
+ if(Math.hypot((vax-1.75+0.18*(vz+2.25))/0.3,(vy+0.6)/0.55,(vz+2.25)/0.62)<1){PART=5;return 5}
  /* fornix under the ventricle bodies */
  if(z>-2.2&&z<1.2&&Math.hypot((ax-0.16)/0.1,(y-0.66)/0.08)<1)return 1;
  /* corpus callosum, callosal sulcus and cingulate gyrus */
@@ -105,7 +106,9 @@ function build(st){st=st||1;if(!PAL[1])pal();LVP=LVP||lvPos();const n=clipPlane.
  DC.tex.needsUpdate=true;return any>0}
 DC.cost=0;function sync(){if(!SEC.on||typeof secActive!=='function'||!secActive()||!G.deep.visible){DC.m1.visible=DC.m2.visible=false;DC.on=false;restore();return}
  const k=clipPlane.normal.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+['shift','uncal','central','effac','hydro','side','bulge','overdrain'].map(a=>(+ME[a]||0).toFixed(3)).join()+'|'+(typeof VSC!=='undefined'?VSC:1)+'|'+(LM?LM.length:0);
- const now=performance.now();if(k!==DC.key){if(now-DC.t>Math.max(70,DC.cost*1.5)){const first=!DC.key;DC.key=k;DC.t=now;DC.on=build(first?1:2);DC.fine=first;DC.cost=performance.now()-now}}else if(!DC.fine&&now-DC.t>220){DC.on=build(1);DC.fine=true;DC.t=performance.now()}
+ const now=performance.now();if(k!==DC.key){if(now-DC.t>Math.max(70,DC.cost*1.5)){const first=!DC.key;DC.key=k;DC.t=now;DC.on=DC.ok=build(first?1:2);DC.fine=first;DC.cost=performance.now()-now}}else if(!DC.fine&&now-DC.t>220){DC.on=DC.ok=build(1);DC.fine=true;DC.t=performance.now()}
+ /* the same slice came back (Back, then Next): the picture painted for it is still good. Without this the painted anatomy stayed off and the old blobs showed */
+ if(k===DC.key&&DC.ok)DC.on=true;
  DC.m1.visible=DC.m2.visible=DC.on;hideOld(DC.on)}
 /* the old blob faces for deep nuclei (rank 20) and ventricles (rank 30) still clear the stencil but draw nothing */
 const OLD=[20,30];function hideOld(on){for(const r of OLD){const p=SEC.planes.get(r);if(!p)continue;const m=p.material;if(on){if(m.colorWrite||m.depthWrite){m.colorWrite=false;m.depthWrite=false;m.userData.dcHid=1}}else if(m.userData.dcHid){m.colorWrite=true;m.depthWrite=true;m.userData.dcHid=0}}}
