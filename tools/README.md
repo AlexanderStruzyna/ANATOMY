@@ -63,9 +63,11 @@ Models: `cd tools && npm i meshoptimizer@1.3.0 && node surgery/build.mjs` (packs
 - `stage.js` engine: opens the body wall layer by layer, moves soft tissue with handles, cuts parts, drapes, scope view, labels.
   The format of an operation is written at the top of the file.
 - `tissue.js` wet tissue shader, `tools3d.js` instrument shapes, `opslib.js` shared layers and steps.
-- `ops1.js` to `ops6.js` the operations. Every step is a function of its time 0 to 1, so it can be dragged both ways.
+- `ops1.js` to `ops7.js` the operations. Every step is a function of its time 0 to 1, so it can be dragged both ways.
 - `cases.js` patient, decisions and complications per operation; `instruments.js` instrument guide; `pinfo.js` structure cards;
   `qx.js` exam questions; `ui.js` the page.
+
+Direction arguments `d` are in field coordinates [right, up, toward the surgeon], not body coordinates. A part takes at most two box or plane cuts. A state key `vis.<part>` between 0 and 1 draws that part see-through (used to show a cage inside the disk space).
 
 A tool moves with every soft handle at its place. Give the operation `ton`, or a step `on`, the key of a part so tools follow only the handles that move that part.
 
