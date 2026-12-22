@@ -75,3 +75,7 @@ A tool moves with every soft handle at its place. Give the operation `ton`, or a
 
 A new operation needs an entry in an `ops*.js` file and one in `cases.js`. Then run `node tools/crosslink/build-index.js surgery`
 and update the count on the home page card.
+
+
+### Surgery simulator: instruments and tissue
+Three checks live in `tools/surgery/` and run inside a Playwright page that loads `surgery/stage.js` with every ops file: `toolcheck.js` (shafts passing through tissue), `toolvisible.js` (tool tips off screen or hidden from the step camera) and `toolfix-gen.js`, which writes `surgery/toolfix.js`. That file moves a buried or hidden tool tip onto the surface the step camera sees. Regenerate it, with an empty `toolfix.js` in place, after changing an operation's steps, cameras or anatomy, and bump its `?v=` stamp.
