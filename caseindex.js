@@ -1695,5 +1695,7 @@ window.CASEINDEX = {
 ["lami","Lumbar laminectomy for spinal stenosis: Severe L4 to L5 central and lateral recess stenosis with neurogenic claudication"],
 ["tlif","Lumbar fusion with screws, rods and a cage (TLIF): L4 on L5 degenerative spondylolisthesis with stenosis and movement on bending X-rays"],
 ["dcl","Damage control laparotomy (part 1: stop, pack, leave open): Gunshot wound to the abdomen with shock: liver and small bowel injuries"],
-["relook","Planned return after damage control (part 2: unpack, rebuild, close): Open abdomen 36 hours after damage control surgery, now warm and clotting"]]
+["relook","Planned return after damage control (part 2: unpack, rebuild, close): Open abdomen 36 hours after damage control surgery, now warm and clotting"],
+["ventral","Ventral hernia repair with mesh behind the muscle: 8 cm hernia through an old midline scar with bouts of bowel blockage"],
+["hemic","Decompressive hemicraniectomy for a swelling stroke: Large right middle cerebral artery stroke, day 2, drowsier with 7 mm of midline shift"]]
 };

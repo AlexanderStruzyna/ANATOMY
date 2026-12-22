@@ -169,5 +169,16 @@ window.SURG_PINFO = [
   [/tumor in the lower pole/i, 'A solid mass of the kidney that takes up contrast. Most of these are cancer.', 'It is removed without cutting into it.'],
   [/umbilical cord/i, 'Two arteries and one vein carry blood between the placenta and the baby.', 'Clamping is delayed for at least 30 to 60 seconds if the baby is well. This gives the baby more blood.'],
   [/vacuum sponge/i, 'Foam under a sealed film with gentle suction. It keeps the open wound clean and less swollen.', 'The wound is checked again within 1 to 3 days.'],
+  [/hole in the belly wall/i, 'The gap in the linea alba where the old stitch line gave way. Its true edge is healthy fascia, not scar.', 'The gap is usually larger than the bulge suggests, and there are often several.'],
+  [/loop of small bowel stuck/i, 'Bowel held in the sac by scar bands. A narrow neck can kink it and cut off its blood supply.', 'Pink bowel that moves is healthy. Dark bowel that stays dark after release is removed.'],
+  [/adhesions/i, 'Bands of scar between bowel, omentum and the wall after any earlier operation or infection.', 'They are cut close to the wall with cold scissors, never torn.'],
+  [/polypropylene mesh/i, 'A permanent plastic net. Scar grows through its pores and makes a new strong sheet.', 'It shrinks as it heals, so it must overlap the gap by at least 5 cm on every side.'],
+  [/stitch in the posterior sheath/i, 'Closes the back layer so that the mesh never touches bowel.', 'Every hole in this layer is closed. Bowel can slip through a small one and get trapped.'],
+  [/small-bite stitch/i, 'Bites of 5 to 8 mm in the fascia only, 5 mm apart, with a slowly absorbed thread.', 'The thread should be at least 4 times as long as the wound.'],
+  [/suction drains on the mesh/i, 'Closed drains that keep fluid from collecting between mesh and muscle.', 'They come out when each gives less than about 30 mL a day.'],
+  [/swollen, dying brain/i, 'The territory of the blocked middle cerebral artery. It is pale and soft, and its folds are flat from swelling.', 'It is not cut out. Dead and stunned brain cannot be told apart by eye this early.'],
+  [/loose dural patch/i, 'Pericranium or a collagen sheet laid over the brain where the dura was opened.', 'It is left loose so the brain can swell, and it gives a safe layer for the later cranioplasty.'],
+  [/tacking stitches/i, 'A few stitches that hold the patch and lift the dura to the bone edge.', 'Lifting the dura to the edge prevents bleeding between dura and bone.'],
+  [/drain under the scalp/i, 'Empties blood from between the scalp and the patch.', 'Low suction or none. Strong suction over an open skull can pull the brain outward.'],
   [/worn cartilage/i, 'The smooth joint surface is gone and bone rubs on bone.', 'Only a thin, exact slice of bone is removed. The cut angle sets the line of the leg.']
 ];
