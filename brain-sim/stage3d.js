@@ -42,7 +42,10 @@
       if (!st.on || SC !== st.g || st.amp >= 1) return o;
       const a = Math.max(.001, st.amp), r = Object.assign({}, o); for (const k of MASSK) if (typeof r[k] === 'number') r[k] *= a; r.icp = 10 + (r.icp - 10) * a;
       if (r.lm) r.lm = r.lm.map(L => Object.assign({}, L, {r: L.r * Math.cbrt(a)})); return r; }; }
-  { const _p = paint; paint = function () { if (!st.on) return _p(); withG(() => { _p(); if (SC.kind === 'sah') PM.sahMat.opacity *= st.amp; }); }; }
+  // the stroke colors on a cut face are a picture that is redrawn only when the open case changes. An act repaints the brain from the ghost, which the open case
+  // never sees, so that picture stayed as it was when the slice opened (often before any tissue had died): tell it to redraw after every repaint.
+  const seciStale = () => { if (typeof SECI !== 'undefined') SECI.tk = ''; };
+  { const _p = paint; paint = function () { if (!st.on) return _p(); withG(() => { _p(); if (SC.kind === 'sah') PM.sahMat.opacity *= st.amp; }); seciStale(); }; }
   { const _a = applyMass; applyMass = function (f) { if (!st.on) return _a(f); const sw = st.g && st.g.swell; if (sw) MASSKINDS.add('ischemic'); try { withG(() => _a(f)); } finally { if (sw) MASSKINDS.delete('ischemic'); } }; }
   const coreMl = () => safe(() => REG.reduce((a, r, i) => a + (RT[i] ? r.vol * RC[i] / RT[i] : 0), 0), 0);
   const penMl = () => safe(() => REG.reduce((a, r, i) => a + (RT[i] ? r.vol * RP[i] / RT[i] : 0), 0), 0);
@@ -117,6 +120,9 @@
     o.m = withG(() => safe(() => Object.assign({}, massNow()), {}));
     ROOT.updateMatrixWorld(true);
     o.L = withG(() => safe(() => focusPt(), v3(0, -1, 0))).clone();
+    // a stroke: the middle of the damaged tissue. focusPt() takes the clot marker instead whenever that marker happens to be showing, and the clot sits at the base
+    // of the brain, so the same step cut the brain at the basal ganglia on one visit and through the midbrain on the next.
+    if (/ischemic|watershed|venous/.test(S.kind)) { const c = safe(() => { let x = 0, y = 0, z = 0, n = 0; const v = v3(0, 0, 0); for (const q of SIM) { const col = q.col, src = MODE === 'lobe' ? q.lobe : MODE === 'terr' ? q.terr : q.nat; if (!col || !src) continue; const a = q.mesh.geometry.attributes.position, mw = q.mesh.matrixWorld; for (let i = 0; i < a.count; i += 3) { const j = 3 * i; if (Math.abs(col[j] - src[j]) + Math.abs(col[j + 1] - src[j + 1]) + Math.abs(col[j + 2] - src[j + 2]) < .14) continue; v.fromBufferAttribute(a, i).applyMatrix4(mw); x += v.x; y += v.y; z += v.z; n++; } } return n > 30 ? v3(x / n, y / n, z / n).lerp(v3(0, -1, 0), .18) : null; }, null); if (c) o.L = c; }
     if (S.kind === 'sah' || S.kind === 'aneu') o.L = safe(() => aneuPos(S.site).clone(), o.L);
     if (S.kind === 'ich') { const s = ICHSITE[S.site]; o.L = warp(v3(s[0], s[1], s[2])); o.L.add(safe(() => dfV(o.L, s[4] ? 0 : 2), v3(0, 0, 0))); }
     o.r = S.kind === 'ich' ? Math.cbrt(3 * o.m.V / (4 * PI)) : 1.3;
@@ -167,6 +173,8 @@
       if (ox > 40 && oy > 40) { if (phone() || ox > s.width * .75) { if (q.top - s.top > s.bottom - q.bottom) r.b = Math.max(80, q.top - s.top); else r.t = Math.min(s.height - 80, q.bottom - s.top); } else if (q.left - s.left > s.right - q.right) r.r = Math.max(160, q.left - s.left); else r.l = Math.min(s.width - 160, q.right - s.left); } }
     const tt = document.getElementById('ttl'); if (tt && tt.offsetHeight) { const q = tt.getBoundingClientRect(); if (q.bottom - s.top < s.height * .3 && q.bottom - s.top > r.t) r.t = q.bottom - s.top + 4; }
     if (st.on) r.b -= bar.offsetHeight + 6;
+    // the "Hide panel" tab hangs over the right edge of the stage: labels of the right column stop before it (they ran under it and lost their last letters)
+    { const tb = document.getElementById('pnlTab'); if (tb && tb.offsetWidth && !phone()) { const q = tb.getBoundingClientRect(), x0 = q.left - s.left; if (x0 < r.r && q.right - s.left > r.r - 60 && q.bottom - s.top > r.t && q.top - s.top < r.b) r.rl = x0 - 2; } }
     r.w = r.r - r.l; r.h = r.b - r.t; r.W = s.width; r.H = s.height; return r;
   }
   const radius = (half, f) => half * f.H / (2 * Math.tan(17 * PI / 180) * .5 * Math.max(90, Math.min(f.h * .94, f.w * (phone() ? .92 : .8))));
@@ -253,10 +261,31 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   stageEl.appendChild(lay); const bar = lay.querySelector('#s3bar'); bar.querySelector('.rp').onclick = () => { if (window.CaseWalk && window.CaseWalk.replay) window.CaseWalk.replay(); else if (st.last) run(...st.last); };
   const pj = v3(0, 0, 0); function scr(p) { pj.copy(p).project(camera); return [(pj.x + 1) / 2 * st.f.W, (1 - pj.y) / 2 * st.f.H, pj.z]; }
   const onCut = p => { if (CUT === 'none') return p; const d = clipPlane.distanceToPoint(p); return p.clone().addScaledVector(clipPlane.normal, -d); };
+  // A named deep part on a slice: where the cut picture itself shows it. The label used to point at the middle of the whole 3D part pushed onto the slice,
+  // which for a C-shaped ventricle or a part the slice misses lands on some other tissue. undefined = not a deep part (use the old way), null = not on this slice.
+  const DPART = [[/lateral ventricle/i, 5], [/third ventricle/i, 6], [/thalamus/i, 4], [/putamen/i, 2], [/caudate/i, 1], [/globus pallidus|pallidum/i, 3], [/corpus callosum/i, 7], [/hippocamp/i, 8], [/amygdala/i, 9]];
+  function cutPart(n) {
+    const D = window.DEEPCUT; if (CUT === 'none' || !D || !D.on || !D.cent || !n) return undefined; const m = DPART.find(x => x[0].test(n)); if (!m) return undefined;
+    const sd = /\bleft\b/i.test(n) ? 1 : /\bright\b/i.test(n) ? 0 : -1, C = D.cent, x = sd < 0 ? (C[m[1] * 2 + 1] || C[m[1] * 2]) : C[m[1] * 2 + sd]; return x && x.n > 40 ? x.p : null;
+  }
+  // Where the dead core and the tissue at risk sit on the slice, read from the same picture that colors the cut face
+  const INF = {tt: -1, core: null, pen: null};
+  function infPt(k) {
+    if (typeof SECI === 'undefined' || !SECI.on || CUT === 'none') return null;
+    if (INF.tt !== SECI.tt) { INF.tt = SECI.tt; const N = SECI.N, R = SECI.R, D = SECI.data, c = STC.core, e = STC.pen, A = {core: [0, 0, 0], pen: [0, 0, 0]}, cls = new Uint8Array(N * N);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const t = 4 * (j * N + i); if (D[t + 3] < 110) continue; const r = D[t] / 255, g = D[t + 1] / 255, b = D[t + 2] / 255, dc = Math.abs(r - c[0]) + Math.abs(g - c[1]) + Math.abs(b - c[2]), dp = Math.abs(r - e[0]) + Math.abs(g - e[1]) + Math.abs(b - e[2]);
+        if (Math.min(dc, dp) > .5) continue; const w = dc < dp ? 'core' : 'pen'; cls[j * N + i] = dc < dp ? 1 : 2; A[w][0] += i; A[w][1] += j; A[w][2]++; }
+      const n = clipPlane.normal, q = new THREE.Quaternion().setFromUnitVectors(v3(0, 0, 1), n), ax = v3(1, 0, 0).applyQuaternion(q), ay = v3(0, 1, 0).applyQuaternion(q), c0 = n.clone().multiplyScalar(-clipPlane.constant);
+      for (const [w, id] of [['core', 1], ['pen', 2]]) { const a = A[w]; INF[w] = null; if (a[2] < 14) continue; const mx = a[0] / a[2], my = a[1] / a[2]; let best = null, bd = 1e9;
+        // the point of that color nearest the middle of its patch, a little way in from the edge
+        for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const u = j * N + i; if (cls[u] !== id || cls[u - 1] !== id || cls[u + 1] !== id || cls[u - N] !== id || cls[u + N] !== id) continue; const d = (i - mx) ** 2 + (j - my) ** 2; if (d < bd) { bd = d; best = [i, j]; } }
+        if (best) INF[w] = c0.clone().addScaledVector(ax, -R + (best[0] + .5) / N * 2 * R).addScaledVector(ay, -R + (best[1] + .5) / N * 2 * R); } }
+    return INF[k];
+  }
   const NS = 'http://www.w3.org/2000/svg';
   function mkLabels(a) {
     const bx = lay.querySelector('.bx'), ln = lay.querySelector('.ln'), ar = lay.querySelector('.ar'); bx.innerHTML = ''; ln.innerHTML = ''; ar.innerHTML = '';
-    const max = phone() ? 5 : 12;
+    const max = phone() ? 5 : 15;
     // on a slice, each deep part that the cut passes through gets its own dot-and-line label (found on the cut picture itself, so it follows the shift)
     if (!a._an) { a._an = 1; const have = (a.labels || []).filter(Boolean).map(l => (l.title || l.n || '').toLowerCase()).join('|'), sd = IC.side ? (IC.side > 0 ? 0 : 1) : 1;
       const cen = k => { const C = window.DEEPCUT && window.DEEPCUT.on && window.DEEPCUT.cent; if (!C || CUT === 'none') return null; const x = C[k * 2 + sd] || C[k * 2 + 1 - sd]; return x && x.n > 60 ? x : null; };
@@ -270,11 +299,25 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   }
   function drawLabels(a, lt, seg) {
     const f = st.f, L = [], R = []; if (!f) return;
-    for (const x of a._l) { const on = lt >= (x.l.at || .9) && (x.l.until == null || lt < x.l.until) && (x.l.if ? x.l.if() : true); let p = typeof x.l.p === 'function' ? x.l.p() : at(x.l.n); if (!p) { x.d.style.opacity = 0; x.c.style.opacity = x.o.style.opacity = 0; continue; } if (x.l.cut !== false) p = onCut(p); x.s = scr(p); const vis = on && x.s[0] > f.l - 4 && x.s[0] < f.r + 4 && x.s[1] > f.t && x.s[1] < f.b; x.d.style.opacity = vis ? 1 : 0; x.c.style.opacity = x.o.style.opacity = vis ? 1 : 0; if (vis) { if (x.side == null) x.side = x.s[0] < (f.l + f.r) / 2 ? 0 : 1; (x.side ? R : L).push(x); } }
-    while (L.length > R.length + 2) { L.sort((p, q) => p.s[0] - q.s[0]); const x = L.pop(); x.side = 1; R.push(x); } while (R.length > L.length + 2) { R.sort((p, q) => q.s[0] - p.s[0]); const x = R.pop(); x.side = 0; L.push(x); }
+    const cand = [];
+    for (const x of a._l) { const ok = (x.l.until == null || lt < x.l.until) && (x.l.if ? x.l.if() : true), on = ok && lt >= (x.l.at || .9); let p = typeof x.l.p === 'function' ? x.l.p() : null; if (!p && typeof x.l.p !== 'function') { const cp = x.l.cut !== false ? cutPart(x.l.n) : undefined; p = cp === undefined ? at(x.l.n) : cp; } if (!p) { x.vis = false; x.d.style.opacity = 0; x.c.style.opacity = x.o.style.opacity = 0; continue; } if (x.l.cut !== false) p = onCut(p); x.s = scr(p); const inF = x.s[0] > f.l - 4 && x.s[0] < f.r + 4 && x.s[1] > f.t && x.s[1] < f.b; if (ok && inF) cand.push(x); x.vis = on && inF; x.d.style.opacity = x.vis ? 1 : 0; x.c.style.opacity = x.o.style.opacity = x.vis ? 1 : 0; }
+    // Which side each label goes on is settled for every label of this view at once, before the first one shows. It used to be settled as each label faded in,
+    // so the first few (all on the damaged side) were pushed across to the far column, their lines crossed the whole brain, and labels jumped sides as more arrived.
+    { const sig = a._l.map(x => cand.includes(x) ? 1 : 0).join('') + (st.cam && st.cam.k < 1 ? 'f' : ''); if (sig !== a._sig) { a._sig = sig; const mid = (f.l + f.r) / 2, A = [], B = [], M = [];
+        for (const x of cand) (Math.abs(x.s[0] - mid) < 14 ? M : x.s[0] < mid ? A : B).push(x); for (const x of M) (A.length <= B.length ? A : B).push(x);
+        while (A.length > B.length + 2) { A.sort((p, q) => p.s[0] - q.s[0]); B.push(A.pop()); } while (B.length > A.length + 2) { B.sort((p, q) => q.s[0] - p.s[0]); A.push(B.pop()); }
+        for (const x of A) { if (x.side !== 0) x.y = null; x.side = 0; } for (const x of B) { if (x.side !== 1) x.y = null; x.side = 1; } } }
+    for (const x of a._l) if (x.vis) { if (x.side == null) x.side = x.s[0] < (f.l + f.r) / 2 ? 0 : 1; (x.side ? R : L).push(x); }
     const bb = 4;
-    for (const [col, right] of [[L, 0], [R, 1]]) { col.sort((p, q) => p.s[1] - q.s[1]); const h = col.map(x => x.d.offsetHeight + 7), tot = h.reduce((p, q) => p + q, 0); let y = f.t + 8; const lim = f.b - bb; const ys = []; col.forEach((x, i) => { const w = Math.max(y, x.s[1] - h[i] / 2); ys[i] = w; y = w + h[i]; }); let over = y - lim; for (let i = col.length - 1; i >= 0 && over > 0; i--) { const max = (i === col.length - 1 ? lim : ys[i + 1]) - h[i]; if (ys[i] > max) ys[i] = max; }
-      col.forEach((x, i) => { const w = x.d.offsetWidth, X = right ? f.r - w - 8 : f.l + 8, Y = Math.max(f.t + 4, ys[i]); x.y = x.y == null ? Y : x.y + (Y - x.y) * Math.min(1, st.dt * 7); x.d.style.transform = `translate(${X}px,${x.y}px)`; const ex = right ? X : X + w, ey = x.y + h[i] / 2 - 3; const mx = ex + (right ? -12 : 12); x.c.setAttribute('d', `M${ex} ${ey}L${mx} ${ey}L${x.s[0]} ${x.s[1]}`); x.o.setAttribute('cx', x.s[0]); x.o.setAttribute('cy', x.s[1]); }); }
+    for (const [col, right] of [[L, 0], [R, 1]]) {
+      // top to bottom by the height of the dot. Two dots at almost the same height keep last frame's order, or their labels would swap places with every small move of the view
+      col.sort((p, q) => p.s[1] - q.s[1]);
+      for (let i = 0; i < col.length - 1; i++) { const u = col[i], w = col[i + 1]; if (w.s[1] - u.s[1] < 5 && u.rk != null && w.rk != null && u.rs === right && w.rs === right && u.rk > w.rk) { col[i] = w; col[i + 1] = u; } }
+      col.forEach((x, i) => { x.rk = i; x.rs = right; });
+      // on a phone the picture is small and the label columns reach into it: a label ends before the outermost dot of its column, so it wraps instead of covering the finding
+      if (phone() && col.length) { const ed = right ? Math.max(...col.map(x => x.s[0])) : Math.min(...col.map(x => x.s[0])), room = right ? (f.rl || f.r) - 8 - ed - 14 : ed - 14 - f.l - 8, mw = Math.max(96, Math.min((f.r - f.l) * .44, Math.floor(room / 12) * 12)); for (const x of col) if (x.mw !== mw) { x.mw = mw; x.d.style.maxWidth = mw + 'px'; } }
+      const h = col.map(x => x.d.offsetHeight + 7), tot = h.reduce((p, q) => p + q, 0); let y = f.t + 8; const lim = f.b - bb; const ys = []; col.forEach((x, i) => { const w = Math.max(y, x.s[1] - h[i] / 2); ys[i] = w; y = w + h[i]; }); let over = y - lim; for (let i = col.length - 1; i >= 0 && over > 0; i--) { const max = (i === col.length - 1 ? lim : ys[i + 1]) - h[i]; if (ys[i] > max) ys[i] = max; }
+      col.forEach((x, i) => { const w = x.d.offsetWidth, X = right ? (f.rl || f.r) - w - 8 : f.l + 8, Y = Math.max(f.t + 4, ys[i]); x.y = x.y == null ? Y : x.y + (Y - x.y) * Math.min(1, st.dt * 7); x.d.style.transform = `translate(${X}px,${x.y}px)`; const ex = right ? X : X + w, ey = x.y + h[i] / 2 - 3; const mx = ex + (right ? -12 : 12); x.c.setAttribute('d', `M${ex} ${ey}L${mx} ${ey}L${x.s[0]} ${x.s[1]}`); x.o.setAttribute('cx', x.s[0]); x.o.setAttribute('cy', x.s[1]); }); }
     for (const x of a._a) { const on = lt >= (x.l.at || 0) && (x.l.until == null || lt < x.l.until), k = calm ? 1 : ez(((lt - (x.l.at || 0)) % 2.2) / 1.3); if (!on) { x.c.style.opacity = 0; continue; } const A = scr(onCut(x.l.a())), B = scr(onCut(x.l.b())); const X = mix(A[0], B[0], k), Y = mix(A[1], B[1], k); x.c.style.opacity = Math.hypot(X - A[0], Y - A[1]) < 8 ? 0 : .95; x.c.setAttribute('d', `M${A[0]} ${A[1]}L${X} ${Y}`); }
     const w = Math.min(f.w - 12, 520); bar.style.maxWidth = w + 'px'; bar.style.transform = `translate(${f.l + (f.w - bar.offsetWidth) / 2}px,${f.b}px)`;
   }
@@ -379,7 +422,8 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     else l.push({n: sn + ' lateral ventricle', t: Math.abs(I.m.shift) > .2 ? 'Squeezed' : ''}, {n: (I.side < 0 ? 'Left' : 'Right') + ' lateral ventricle'}, {n: sn + ' thalamus'}, {n: 'Falx cerebri', p: () => v3(0, y, 3.6), t: Math.abs(I.m.shift) > .2 ? 'Midline pushed across' : 'Midline'});
     if (S.kind === 'ich' && typeof PM !== 'undefined' && PM.ede && PM.ede.scale.x > .05) l.push({n: 'Swelling', title: 'Swelling (edema)', p: () => (hemP() || I.L).clone().add(v3(0, 0, -PM.ede.scale.x * .9)), t: 'Tan ring: fluid leaking into the brain around the clot', key: 1});
     if (y < -2.4 && I.infra) l.push({n: (I.side < 0 ? 'Left' : 'Right') + ' cerebellar hemisphere', title: 'Cerebellum', t: 'Folded gray and white layers'});
-    if (/ischemic|watershed|venous/.test(S.kind)) l.unshift(...I.defs.slice(0, 2).map(d => ({n: d.name.replace(/^./, c => c.toUpperCase()), p: () => regAt(REG.findIndex(r => (r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1) === d.name)), key: 1})));
+    if (/ischemic|watershed/.test(S.kind)) l.unshift({n: 'Core', title: 'Infarct core', t: 'Magenta: dead tissue', key: 1, cut: false, if: () => !!infPt('core'), p: () => infPt('core') || v3(0, 0, 0)}, {n: 'Penumbra', title: 'Penumbra', t: 'Amber: alive but at risk', key: 1, cut: false, if: () => !!infPt('pen'), p: () => infPt('pen') || v3(0, 0, 0)});
+    if (/ischemic|watershed|venous/.test(S.kind)) l.splice(/ischemic|watershed/.test(S.kind) ? 2 : 0, 0, ...I.defs.slice(0, phone() ? 1 : 2).map(d => ({n: d.name.replace(/^./, c => c.toUpperCase()), p: () => regAt(REG.findIndex(r => (r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1) === d.name)), key: 1})));
     const near = l.filter(Boolean).filter(x => { const p = typeof x.p === 'function' ? x.p() : at(x.n); return p && (x.key || Math.abs(p.y - y) < 1.5); });
     return {view: v, segs: [grow(I, .02, 1, 'The same slice as the picture, seen from the feet like a CT', 7), {d: 3, t: [I.sp[1], I.sp[1]], amp: [1, 1], say: 'Patient\'s left is on your right'}], labels: near.map((x, i) => Object.assign(x, {at: 1.6 + i * .5})), arrows: I.side && Math.abs(I.m.shift) > .3 && !I.infra ? [{at: 4, a: () => I.L.clone().multiplyScalar(.55).setZ(0), b: () => v3(-I.side * 1, 0, 0)}] : null};
   }
@@ -504,7 +548,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     if (!st.on) return; st.on = false; st.act = null; st.g = null; st.amp = 1; st.fx = []; clearFx(); IC = {}; clipFlip = null; document.body.classList.remove('s3on'); lay.style.display = 'none';
     camera.clearViewOffset(); st.key = ''; st.off = [0, 0]; const s = st.snap; st.snap = null; if (window.CUTREAL) window.CUTREAL.on(false);
     for (const e of E) if (e.kind === 'art') e.mesh.visible = true;
-    LASTSIG = '?'; safe(() => { applyMass(true); paint(); }); DIRTY = CLDIRTY = true;
+    LASTSIG = '?'; safe(() => { applyMass(true); paint(); }); seciStale(); DIRTY = CLDIRTY = true;
     if (s) { for (const k in s.lay) if (G[k]) setLayer(k, s.lay[k]); safe(() => cortVessels(s.cort)); safe(() => hideHemi(null)); setOpacity(s.op); clotOp(.92); setCut(s.cut, s.cv); if (o.cam !== false && !st.free) fly(s.orb[0], s.orb[1], s.orb[2], s.orb[3]); }
   }
   let pv = performance.now();

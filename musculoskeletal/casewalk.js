@@ -100,7 +100,7 @@
     monitor(G, 640, 60, 330, 250, p);
     if (G.lab) {
       const items = (p.signs || []).slice(0, 4);
-      const k = G.fk, fs = 15 * k, gap = 44 * k, bh = 34 * k, y0 = 56;
+      const k = G.fk, fs = Math.round(15 * k) /* a whole number: the words are drawn at a rounded size, and measured at a fractional one they came out longer than their box on some computers */, gap = 44 * k, bh = 34 * k, y0 = 56;
       items.forEach((s, i) => { const a = G.k(.4 + i * .5, 1 + i * .5), c = G.ctx; c.save(); c.font = `600 ${fs}px system-ui,sans-serif`;
         let t = String(s); if (c.measureText(t).width > 560) { while (t.length > 8 && c.measureText(t + '…').width > 560) t = t.slice(0, -1); t += '…'; }
         const tw = c.measureText(t).width + 24; c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.85)'; c.strokeStyle = '#3a5566'; c.fillRect(24, y0 + i * gap, tw, bh); c.strokeRect(24, y0 + i * gap, tw, bh); c.restore();
@@ -300,7 +300,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     G.readout = (x, y, w, lines, fs = 16) => { const k = G.fk; G.fk = 1;
       // the box grows with the words, moves left rather than off the edge, and long lines wrap
       try {
-        const c = G.ctx, f = fs * k, bw = w <= 420 ? Math.min(w * k, 430) : Math.min(w * k, 980); x = Math.max(8, Math.min(x, 992 - bw)); const out = [];
+        const c = G.ctx, f = Math.round(fs * k), bw = w <= 420 ? Math.min(w * k, 430) : Math.min(w * k, 980); x = Math.max(8, Math.min(x, 992 - bw)); const out = [];
         c.save(); c.font = `600 ${f}px system-ui,sans-serif`;
         for (const [t, col] of lines) { let ln = ''; for (const q of String(t).split(' ')) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
         c.restore(); y = Math.max(4, Math.min(y, 596 - 16 - out.length * (f + 12))); rd0(x, y, bw, out, f);
