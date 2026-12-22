@@ -34,7 +34,7 @@
   // ---- cases ----
   add('Poisoning and envenoming', {id: 'snakebite_dic', n: 'Swollen arm and an unclottable INR after a rattlesnake bite', sex: 'M', age: 52,
     story: 'A 52-year-old hiker was bitten on the forearm by a rattlesnake 4 hours ago. The arm is swollen to the elbow and bruised. He is alert, with no weakness and normal vital signs. He takes amlodipine for blood pressure and nothing else.',
-    L: {hgb: 13.2, hct: 39, plt: 22, inr: 5.8, pt: 48, aptt: 62, fib: 48, dd: 14.2, cr: 1.1, k: 4.2, ck: 420, lac: 1.8, wbc: 14.5, na: 139},
+    L: {rbc: 4.33, hgb: 13.2, hct: 39, plt: 22, inr: 5.8, pt: 48, aptt: 62, fib: 48, dd: 14.2, cr: 1.1, k: 4.2, ck: 420, lac: 1.8, wbc: 14.5, na: 139},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Very low fibrinogen and platelets with a long PT and PTT and a high D-dimer: a venom-induced consumption coagulopathy',
       'No bleeding yet, and the patient looks well: the laboratory is far more abnormal than the patient',
@@ -49,7 +49,7 @@
 
   add('Burns, trauma and nutrition', {id: 'burn_day1', n: 'Hematocrit 56 and potassium 5.9 on the first night of a major burn', sex: 'F', age: 39,
     story: 'A 39-year-old woman with a 42% flame burn is 8 hours into resuscitation. She weighs 70 kg. She is tachycardic and has passed only 15 mL of urine in the last hour. The nurse notes the urine is dark.',
-    L: {hgb: 18.4, hct: 56, plt: 390, wbc: 22.1, na: 148, k: 5.9, cl: 112, hco3: 17, bun: 28, cr: 1.6, glu: 212, alb: 4.6, ca: 7.6, phos: 5.8, mg: 1.6, lac: 4.6, ck: 26000, ph: 7.28, pco2: 32, cohb: 4},
+    L: {rbc: 6.22, hgb: 18.4, hct: 56, plt: 390, wbc: 22.1, na: 148, k: 5.9, cl: 112, hco3: 17, bun: 28, cr: 1.6, glu: 212, alb: 4.6, ca: 7.6, phos: 5.8, mg: 1.6, lac: 4.6, ck: 26000, ph: 7.28, pco2: 32, cohb: 4},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Hemoconcentration: a high hemoglobin, hematocrit and albumin mean plasma has leaked out of the vessels, not that she is well filled',
       'Potassium rising from burned tissue and rhabdomyolysis; creatine kinase 26,000 with dark urine',
@@ -64,7 +64,7 @@
 
   add('Burns, trauma and nutrition', {id: 'etoh_refeed', n: 'Magnesium 1.1 and phosphate 1.2 three days after the last drink', sex: 'M', age: 58,
     story: 'A 58-year-old man who drinks around a liter of spirits a day was admitted after a fall and has had nothing to drink for 3 days. He is tremulous and sweaty, confused this morning, and has eaten nothing for a week. Feeding was started yesterday at full rate.',
-    L: {na: 133, k: 3.0, cl: 98, hco3: 26, mg: 1.1, phos: 1.2, ca: 7.9, alb: 3.1, glu: 76, bun: 6, cr: 0.7, ast: 110, alt: 48, ggt: 320, tbili: 1.8, inr: 1.3, plt: 108, mcv: 104, hgb: 11.8, ck: 980},
+    L: {rbc: 3.4, na: 133, k: 3.0, cl: 98, hco3: 26, mg: 1.1, phos: 1.2, ca: 7.9, alb: 3.1, glu: 76, bun: 6, cr: 0.7, ast: 110, alt: 48, ggt: 320, tbili: 1.8, inr: 1.3, plt: 108, mcv: 104, hgb: 11.8, ck: 980},
     man: ['rbc'], ctx: {sex: 'M', liver: 1},
     find: ['Low magnesium, potassium and phosphate together: the classic pattern of a malnourished drinker who has been fed',
       'AST higher than ALT (ratio over 2) with a high GGT and a large MCV: alcohol-related liver disease',

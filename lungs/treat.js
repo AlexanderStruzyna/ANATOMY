@@ -2,10 +2,10 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js?v=282';
-import {VS} from './path.js?v=282';
-import {TX, ramp} from './tx.js?v=282';
-import {CASES, VENT_ACTIONS} from './cases.js?v=282';
+import {Sx, onVent, estPplat} from './phys.js?v=360';
+import {VS} from './path.js?v=360';
+import {TX, ramp} from './tx.js?v=360';
+import {CASES, VENT_ACTIONS} from './cases.js?v=360';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -63,6 +63,16 @@ const WHY = {
   rosc:'Check for a pulse every 2 minutes and treat the reversible cause (the 4 Hs and 4 Ts).',
   txa:'Tranexamic acid for bleeding.',
   insulin:'Fixed-rate insulin switches off ketone production; the acidosis and the Kussmaul breathing settle as bicarbonate recovers.',
+  ventleak:'Less pressure and less flow across the leak lets it seal.',
+  icat:'Stop the ACE inhibitor for life. Icatibant is an uncertain add-on once the airway is safe.',
+  methblue:'Methylene blue turns ferric iron back to ferrous iron, so hemoglobin can carry oxygen.',
+  vori:'Voriconazole or isavuconazole treats the mold; more antibacterials do not.',
+  airrepair:'A torn main bronchus needs surgery, not more drains.',
+  diaphrepair:'The tear never heals by itself: put the organs back and close it.',
+  neckdrain:'Drain the pus and remove the tooth once the airway is secure.',
+  comfort:'Treat pain and air hunger before reducing support.',
+  glyco:'Dries secretions before the tube comes out.',
+  palext:'Reduce support in steps with distress treated at each one, then remove the tube.',
   blood:'Replace blood loss.',
   pain:'Analgesia lets the patient breathe deeply and cough (rib fractures).',
   hydroxo:'Cyanide antidote in smoke inhalation with high lactate.',

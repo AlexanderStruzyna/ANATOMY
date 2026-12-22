@@ -99,6 +99,6 @@ window.EXAMX_PICS = [["img/ms.jpg","Rheumatic mitral stenosis: thickened, fused 
 ["img/kawasaki.jpg","Kawasaki disease: red eyes, cracked lips, strawberry tongue, rash, swollen hands and feet, and the coronary aneurysms that make it dangerous","BruceBlaus, CC BY-SA 4.0"],
 ["img/dressler.jpg","Pericarditis ECG: widespread concave ST elevation with PR depression, the picture of Dressler syndrome","James Heilman, MD, CC BY-SA 3.0"],
 ["img/pve.jpg","A bioprosthetic (tissue) heart valve. Its sewing ring and leaflets can be seeded with bacteria: prosthetic valve endocarditis","Stif Komar, CC BY-SA 3.0"],
-["img/pheo.jpg","Phaeochromocytoma under the microscope: nests of large epinephrine-making cells with granular purple cytoplasm","Nephron, CC BY-SA 3.0"],
+["img/pheo.jpg","Pheochromocytoma under the microscope: nests of large epinephrine-making cells with granular purple cytoplasm","Nephron, CC BY-SA 3.0"],
 ["img/lvthrombus.jpg","A left ventricular thrombus on imaging, sitting in the akinetic apex after a large anterior infarct","Doepp et al., CC BY 2.0"],
 ["img/scad.jpg","Spontaneous coronary artery dissection: blood tracks into the artery wall and squeezes the true lumen shut","Vumedgr, CC BY-SA 4.0"]];

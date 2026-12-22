@@ -63,7 +63,7 @@
   T('osmo_urine', 'Paired serum and urine osmolality', 'Tests', {d: 'With a urine sodium, taken before any fluid is given.', t: 60,
     note: 'The single most useful set in hyponatremia. Concentrated urine with a urine sodium over 30 in a euvolemic patient is SIADH; under 20 means the kidney is holding on to salt, so the patient is dry or underfilled.'});
   T('mix_study', 'Mixing study', 'Tests', {d: 'Patient plasma mixed with normal plasma, then the clotting time repeated.', t: 120,
-    note: 'Corrects: a missing factor. Does not correct: an inhibitor, such as a lupus anticoagulant or an acquired factor VIII antibody. It is the next test after an unexplained long APTT.'});
+    note: 'Corrects: a missing factor. Does not correct: an inhibitor, such as a lupus anticoagulant or an acquired factor VIII antibody. It is the next test after an unexplained long aPTT.'});
   T('urine_lytes', 'Urine electrolytes and osmolality', 'Tests', {d: 'Sodium, potassium, chloride and osmolality on a urine sample.', t: 60,
     note: 'Urine chloride separates saline-responsive alkalosis (vomiting, diuretics worn off: under 20) from the rest. The urine anion gap separates renal from gut causes of a normal gap acidosis.'});
   T('tte_valve', 'Echocardiogram for the valve', 'Tests', {d: 'Looking for a leaking or obstructed prosthetic valve.', t: 240,

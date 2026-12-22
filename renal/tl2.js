@@ -1,5 +1,5 @@
 // Case timelines (2 of 3): glomerular disease, potassium, sodium and water, calcium / magnesium / phosphate.
-import {addTL} from './casestep.js?v=282';
+import {addTL} from './casestep.js?v=360';
 addTL({
   antigbm:[
     ["Trigger", "Antibodies to type IV collagen", "Smoking, solvents or an infection expose the alpha-3 chain of type IV collagen in the glomerular and alveolar basement membranes.", "IgG anti-GBM antibodies bind in a smooth linear line along both.", "stop:glom", null],
@@ -23,6 +23,16 @@ addTL({
     ["Months", "Immune complexes", "Anti-dsDNA complexes deposit in the subendothelial space.", "Proliferative GN (class IV).", "cell:glom", {cr:1.4}],
     ["Weeks", "Active nephritis", "Low C3 and C4, hematuria, proteinuria, rising creatinine.", "Without treatment, progressive CKD.", "case", {cr:2.2}],
     ["Treatment", "Induction", "Steroids plus mycophenolate or cyclophosphamide; hydroxychloroquine for all.", "Remission over months.", null, {cr:1.3}]],
+  ahus:[
+    ['Before delivery', 'Weak brakes', 'Complement is a chain of blood proteins that punches holes in germs. Healthy vessel walls carry brakes (factor H, factor I, MCP) that stop it. She was born with a weak brake, and it never mattered until now.', 'Nothing shows until something switches complement on.', 'stop:glom', {cr:0.7, bun:10, k:4.0, hgb:11.4, sbp:128, dbp:80, hr:84, uo:60}],
+    ['Delivery', 'The trigger', 'Pregnancy and delivery activate complement, and bleeding and inflammation add to it. With weak brakes C5 is split without a stop.', 'C5b-9 (the membrane attack complex) lands on the lining cells of the glomerulus.', 'cell:glom', {cr:0.9, hgb:10.6, sbp:158, dbp:98}],
+    ['Day 1 to 2', 'Tiny clots in the filter', 'Injured lining cells swell, let go, and become sticky. Platelets pile up in the capillary loops and red cells are cut as they squeeze past.', 'Platelets fall, LDH climbs, and filtration drops.', 'stop:glom', {cr:2.1, bun:30, k:4.8, hgb:8.9, sbp:166, dbp:100, uo:22}],
+    ['Day 4', 'The kidneys shut down', 'Almost no urine. HELLP should be getting better by now, and it is not. The clotting tests are normal, so this is not DIC.', 'Potassium, acid and fluid build up.', 'case', {cr:5.8, bun:74, k:5.7, hco3:16, hgb:7.4, sbp:176, dbp:104, hr:104, spo2:94, uo:10}],
+    ['Hour 0', 'ADAMTS13 first, then plasma exchange', 'The tube for ADAMTS13 is drawn before any plasma. TTP kills quickly, so plasma exchange starts while the result is pending.', 'Plasma also brings in some healthy factor H, but it rarely controls this disease for long.', 'k:k_cortex', {cr:5.9, k:5.4, hgb:7.2}],
+    ['Hour 20', 'It is not TTP: block C5', 'ADAMTS13 is 58%. Eculizumab holds C5 whole, so no more membrane attack complex forms. She gets meningococcal vaccines and daily antibiotic cover.', 'New injury stops within hours. Repair takes weeks.', 'cell:glom', {cr:6.2, k:5.1, hgb:7.6, sbp:158, dbp:94}],
+    ['Day 5', 'Platelets rise first', 'Platelets are back over 150,000 and LDH is falling. Dialysis carries her while the kidney heals.', 'The blood count recovers before the kidney does.', 'demo:hd', {cr:4.1, bun:48, k:4.6, hco3:21, hgb:8.4, sbp:142, dbp:86, spo2:97, uo:25}],
+    ['Week 6', 'The filter reopens', 'Urine returns and dialysis stops. The gene test finds a factor H change. She stays on a C5 blocker, and stopping it later is a specialist decision with close checks.', 'Untreated, about half would lose their kidneys within a year.', 'stop:glom', {cr:1.4, bun:22, k:4.3, hco3:24, hgb:10.8, sbp:126, dbp:78, hr:78, spo2:98, uo:70}],
+  ],
   hus:[
     ["Day 0", "Bloody diarrhea", "Shiga toxin from E. coli O157 enters the blood.", "Binds Gb3 receptors on glomerular endothelium.", "case", null],
     ["Day 5-10", "Thrombotic microangiopathy", "Endothelial damage; platelet clots in glomerular capillaries; red cells shredded (schistocytes).", "AKI, low platelets, hemolysis.", "cell:glom", {cr:3.6, hgb:7.8}],

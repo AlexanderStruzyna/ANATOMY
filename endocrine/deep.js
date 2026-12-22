@@ -90,11 +90,11 @@ add('Cortisol and the stress response', {kind: 'phys', aka: ['Cortisol', 'Stress
  ]],
  ]});
 
-add('Catecholamines and receptors', {kind: 'phys', aka: ['Epinephrine', 'Norepinephrine', 'Epinephrine', 'Norepinephrine', 'Alpha receptors', 'Beta receptors', 'Phaeochromocytoma'],
+add('Catecholamines and receptors', {kind: 'phys', aka: ['Epinephrine', 'Norepinephrine', 'Epinephrine', 'Norepinephrine', 'Alpha receptors', 'Beta receptors', 'Pheochromocytoma'],
  sum: 'The adrenal medulla and sympathetic nerves release catecholamines that act on alpha and beta receptors, the targets of most vasopressors and inotropes.',
  groups: [
  ['Synthesis', [
-  p('Catecholamine synthesis', 'Tyrosine to L-DOPA (tyrosine hydroxylase, rate-limiting) to dopamine to norepinephrine; PNMT (cortisol-induced) in the adrenal medulla makes epinephrine.', 'Adrenal medulla releases about 80 percent epinephrine.', 'Metabolized by COMT and MAO to metanephrines: plasma free metanephrines diagnose phaeochromocytoma. MAO inhibitors interact with tyramine and pressors.'),
+  p('Catecholamine synthesis', 'Tyrosine to L-DOPA (tyrosine hydroxylase, rate-limiting) to dopamine to norepinephrine; PNMT (cortisol-induced) in the adrenal medulla makes epinephrine.', 'Adrenal medulla releases about 80 percent epinephrine.', 'Metabolized by COMT and MAO to metanephrines: plasma free metanephrines diagnose pheochromocytoma. MAO inhibitors interact with tyramine and pressors.'),
  ]],
  ['Receptors', [
   p('Alpha-1 receptors', 'Vascular smooth muscle (Gq).', 'Vasoconstriction, pupil dilation, sphincter contraction.', 'Phenylephrine is a pure alpha-1 agonist: raises pressure, may cause reflex bradycardia. Extravasation of pressors causes tissue necrosis: phentolamine.'),

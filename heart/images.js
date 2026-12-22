@@ -690,7 +690,7 @@ export const IMG = {
 },
 "pheo": {
 "src": "img/pheo.jpg",
-"cap": "Phaeochromocytoma under the microscope: nests of large epinephrine-making cells with granular purple cytoplasm",
+"cap": "Pheochromocytoma under the microscope: nests of large epinephrine-making cells with granular purple cytoplasm",
 "credit": "Nephron, CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Pheochromocytoma_high_mag.jpg",
 "title": "Pheochromocytoma high mag.jpg"

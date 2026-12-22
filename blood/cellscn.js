@@ -140,7 +140,7 @@
       {t: 'Amplification on the platelet', d: 'That first thrombin does not make much fibrin. It goes back and switches on the platelet and its cofactors, factors V and VIII, and factor XI. This is why hemophilia bleeds: without VIII or IX the spark never becomes a fire.'},
       {t: 'Propagation: the thrombin burst', d: 'On the activated platelet surface, IXa with VIIIa (the tenase complex) makes Xa fast, and Xa with Va (the prothrombinase complex) makes thrombin a thousand times faster. Calcium and the platelet phospholipid hold the complexes together.'},
       {t: 'Fibrin and factor XIII', d: 'Thrombin clips fibrinogen into fibrin, which polymerizes, and switches on factor XIII to cross-link it. The clot becomes tough and resists plasmin.'},
-      {t: 'What the laboratory sees', d: 'PT/INR watches the tissue factor arm (VII, then X, V, II, fibrinogen). APTT watches the contact arm (XII, XI, IX, VIII, then the same common path). A long APTT that corrects on mixing means a missing factor; one that does not correct means an inhibitor.'},
+      {t: 'What the laboratory sees', d: 'PT/INR watches the tissue factor arm (VII, then X, V, II, fibrinogen). aPTT watches the contact arm (XII, XI, IX, VIII, then the same common path). A long aPTT that corrects on mixing means a missing factor; one that does not correct means an inhibitor.'},
       {t: 'Where the drugs cut', d: 'Warfarin starves the liver of vitamin K, so II, VII, IX and X are made without their calcium hooks: PT rises first because factor VII has the shortest half-life. Heparin works through antithrombin on Xa and thrombin. Apixaban and rivaroxaban block Xa directly, dabigatran blocks thrombin.'}
     ],
     tx: {on: 'Give warfarin', at: 4, d: 'Vitamin K dependent factors fall over days, not minutes, and the INR rises. Protein C falls first, which is why bridging matters early. Vitamin K reverses it slowly; four-factor prothrombin complex concentrate replaces the missing factors in minutes when someone is bleeding.'},
@@ -193,7 +193,7 @@
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(600, 250, 330, 240, 14) : ctx.rect(600, 250, 330, 240); ctx.stroke();
         ctx.restore();
         G.text(235, 70, 'PT / INR watches this arm', {fs: 15, col: '#ffd166', a: E});
-        G.text(765, 240, 'APTT watches this arm', {fs: 15, col: '#7fd6e8', a: E});
+        G.text(765, 240, 'aPTT watches this arm', {fs: 15, col: '#7fd6e8', a: E});
       }
       // drug cuts
       if (F > .05 || G.tx > .05) {
@@ -280,7 +280,7 @@
     src: 'Microangiopathic hemolysis: ADAMTS13 deficiency, platelet-rich microthrombi, mechanical red cell damage.',
     steps: [
       {t: 'Normally ADAMTS13 trims vWF', d: 'The endothelium releases enormous strings of von Willebrand factor. The enzyme ADAMTS13 cuts them down to size within seconds, so platelets never get a chance to stick.'},
-      {t: 'The enzyme is missing', d: 'In TTP an autoantibody wipes out ADAMTS13 activity, usually to under 10 per cent. The giant strings stay anchored to the endothelium and wave in the bloodstream.'},
+      {t: 'The enzyme is missing', d: 'In TTP an autoantibody wipes out ADAMTS13 activity, usually to under 10%. The giant strings stay anchored to the endothelium and wave in the bloodstream.'},
       {t: 'Platelets are caught', d: 'Platelets pile onto the strings all through the small vessels. The platelet count falls fast because they are being consumed, not destroyed by an antibody, and the clotting times stay normal because the cascade is not involved.'},
       {t: 'Red cells are sliced', d: 'Red cells driven through these strands at arterial speed are cut apart. The fragments are schistocytes. Hemoglobin and LDH pour out, haptoglobin is mopped up to nothing, and bilirubin rises.'},
       {t: 'Organs behind the blockage', d: 'Brain, kidney and heart sit downstream of thousands of tiny plugs: confusion, a rising creatinine, a rising troponin. Fever completes the classic pentad, but waiting for all five costs lives.'},
@@ -352,7 +352,7 @@
     steps: [
       {t: 'A trigger floods the blood with tissue factor', d: 'Sepsis, major trauma, an abruption or acute promyelocytic leukemia dumps tissue factor into the circulation. The cascade starts everywhere at once instead of at one wound.'},
       {t: 'Microthrombi fill the small vessels', d: 'Fibrin and platelets plug capillaries throughout the body. Fingers, toes and kidneys ischemic; red cells shear on the strands, so schistocytes appear here as well.'},
-      {t: 'The factory runs dry', d: 'Platelets, fibrinogen and factors V and VIII are consumed faster than the liver and marrow can replace them. Platelet count falls, PT and APTT lengthen, fibrinogen drops. A falling fibrinogen is the most useful single trend.'},
+      {t: 'The factory runs dry', d: 'Platelets, fibrinogen and factors V and VIII are consumed faster than the liver and marrow can replace them. Platelet count falls, PT and aPTT lengthen, fibrinogen drops. A falling fibrinogen is the most useful single trend.'},
       {t: 'Fibrinolysis kicks in', d: 'Plasmin attacks the fibrin that is everywhere, and D-dimer climbs. Now the patient has no clotting factors left and an active lysis system, so the needle sites and the mouth start to ooze.'},
       {t: 'Treat the cause first', d: 'No product fixes DIC while the trigger runs. Treat the sepsis, deliver the baby, give ATRA for APL. Replace only what is low in someone who is bleeding: platelets, cryoprecipitate or fibrinogen concentrate, fresh frozen plasma.'}
     ],
@@ -408,7 +408,7 @@
     id: 'haemolysis', title: 'Where red cells die, and what the labs show', lv: 'Cell', group: 'Red cells',
     kw: /hemolysis|hemolysis|haptoglobin|LDH|bilirubin|Coombs|AIHA|spherocyt|reticulocyt|jaundice/i,
     steps: [
-      {t: 'A red cell lives 120 days', d: 'No nucleus, no mitochondria: it cannot repair itself. It stiffens with age and the spleen pulls it out of circulation. Around one per cent of red cells is replaced every day.'},
+      {t: 'A red cell lives 120 days', d: 'No nucleus, no mitochondria: it cannot repair itself. It stiffens with age and the spleen pulls it out of circulation. Around one percent of red cells is replaced every day.'},
       {t: 'Outside the vessel: the spleen', d: 'In extravascular hemolysis the spleen eats cells that are coated with antibody or misshapen. Hemoglobin is broken down inside the macrophage, so unconjugated bilirubin and LDH rise, but free hemoglobin never reaches the plasma in quantity.'},
       {t: 'Inside the vessel: lysis in the blood', d: 'In intravascular hemolysis the cell bursts where it flows. Free hemoglobin spills into plasma, haptoglobin binds it and is cleared, so haptoglobin falls to nothing. When haptoglobin is saturated, hemoglobin reaches the urine.'},
       {t: 'The marrow answers', d: 'Erythropoietin rises and the marrow pushes out reticulocytes, bigger and bluer than mature cells. A reticulocyte count that is not raised after a few days means the marrow cannot answer: iron, B12, folate or marrow failure.'},
@@ -594,10 +594,10 @@
   });
 
   S({
-    id: 'kshift', title: 'Potassium: 98 per cent of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
+    id: 'kshift', title: 'Potassium: 98% of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
     kw: /potassium|hyperkalaem|hyperkalem|hypokalaem|hypokalem|insulin|albuterol|albuterol|Na.K.ATPase|K\+/i,
     steps: [
-      {t: 'Where potassium lives', d: 'Only about 2 per cent of body potassium is in the blood. The sodium-potassium pump keeps the rest inside cells, three sodium out for two potassium in, which is also what sets the resting membrane voltage.'},
+      {t: 'Where potassium lives', d: 'Only about 2% of body potassium is in the blood. The sodium-potassium pump keeps the rest inside cells, three sodium out for two potassium in, which is also what sets the resting membrane voltage.'},
       {t: 'A serum level is a window, not a total', d: 'Someone can be profoundly depleted with a normal level, or have a frightening level with normal total body potassium. What moved it is usually a shift, not a gain or a loss.'},
       {t: 'Acidosis pushes it out', d: 'In acidosis hydrogen moves into cells and potassium comes out to keep the charge balanced. Insulin deficiency does the same. This is why someone in diabetic ketoacidosis often arrives hyperkalemic while being severely potassium depleted.'},
       {t: 'Insulin and beta-2 push it back', d: 'Insulin drives the pump, and so do albuterol and epinephrine. Potassium moves into cells within 15 to 30 minutes. Nothing has been removed from the body: the level will drift back up if the cause is untreated.'},
@@ -761,10 +761,10 @@
     kw: /oxygen|saturation|SaO2|PaO2|Bohr|2,3-DPG|dissociation|P\/F|A-a|hypoxaem|hypoxem|anemia/i,
     steps: [
       {t: 'Four seats, and they cooperate', d: 'Each hemoglobin carries four oxygen molecules. The first one binds reluctantly; once it does, the molecule changes shape and the rest bind easily. That cooperation is what bends the dissociation curve into an S.'},
-      {t: 'In the lung: loading', d: 'At a PaO2 of 100 the curve is flat and saturation is 97 to 100 per cent. The flat top is a safety margin: large falls in PaO2 barely move the saturation, which is why a pulse oximeter is a late warning of a failing lung.'},
+      {t: 'In the lung: loading', d: 'At a PaO2 of 100 the curve is flat and saturation is 97 to 100%. The flat top is a safety margin: large falls in PaO2 barely move the saturation, which is why a pulse oximeter is a late warning of a failing lung.'},
       {t: 'In the tissue: unloading', d: 'Working muscle is warm, acidic and full of carbon dioxide, and its red cells are rich in 2,3-DPG. All of these shift the curve to the right, so hemoglobin lets go of oxygen exactly where it is needed. That is the Bohr effect.'},
       {t: 'What shifts it the other way', d: 'Alkalosis, cold, low 2,3-DPG in stored blood, carbon monoxide and methemoglobin all shift the curve left and hold oxygen on. Content can be adequate while delivery is not.'},
-      {t: 'Content, not saturation', d: 'Oxygen delivery is hemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100 per cent with a hemoglobin of 60 carries less oxygen than 90 per cent with a normal hemoglobin: the saturation tells you nothing about how much is being carried.'}
+      {t: 'Content, not saturation', d: 'Oxygen delivery is hemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100% with a hemoglobin of 60 carries less oxygen than 90% with a normal hemoglobin: the saturation tells you nothing about how much is being carried.'}
     ],
     tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of hemoglobin, roughly 1 g/dL per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
     draw(G) {

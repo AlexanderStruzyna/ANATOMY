@@ -20,7 +20,6 @@ export const STAGE = {
   adjseg:A('axial.disc', [['hw', ['L4', 'L5']], ['disc', 'L3']], 'The L4-5 fusion is solid, so the L3-4 level above it takes the strain and its disc has given way.', .75),
   zoster:A('nerve.virus', [['rash', 'T5']], 'Varicella zoster virus wakes up in the T5 ganglion and travels down the nerve to the skin.', .9),
   x5_phn:A('nerve.small', [['rash', 'T6', 1]], 'The rash has gone, but the scarred T6 ganglion and nerve keep firing on their own.', .5, {title:'Damaged pain fibers fire on their own', labs:['Thick fibers are mostly spared', 'Scarred pain fibers misfire']}),
-  dtrad:A('nerve.isch', [['roots', ['T9', 'T10', 'T11'], 'isch']], 'Small vessels feeding the T9 to T11 roots are inflamed and starved of blood.', .7),
   x4_tdiab:A('nerve.isch', [['roots', ['T9', 'T10', 'T11'], 'isch']], 'Small vessels feeding the T9 to T11 roots are inflamed and starved of blood.', .7),
   lss:A('axial.sten', [['sten', ['L3', 'L4']]], 'Thick ligament, bulging discs and arthritic joints squeeze the sac at L3-4 and L4-5.', .75),
   lyme:A('nerve.borr', [['cnv', 7, 'B', 'inflam'], ['root1', 'T6', 'inflam']], 'Borrelia inflames both facial nerves and a thoracic root.', .92),
@@ -99,8 +98,7 @@ export const STAGE = {
   radial:A('nerve.comp', [['site', 'press', 'Pressure against the humerus']], 'Hours of pressure trapped the radial nerve against the bone in the spiral groove.', .97),
   pin:A('nerve.comp', [['site', 'band', 'Edge of the supinator']], 'The nerve is trapped where it dives under the edge of the supinator.', .82),
   ulnar:A('nerve.comp', [['site', 'press', 'Mattress pressure at the elbow']], 'The elbow rested on the mattress, so the ulnar nerve was crushed behind the bone.', .92),
-  guyon:A('nerve.comp', [['site', 'cyst', 'Pressure in the canal']], 'The ulnar nerve is squeezed in Guyon canal at the wrist.', .88),
-  guyon2:A('nerve.comp', [['site', 'press', 'Handlebar pressure']], 'Hours of handlebar pressure squeezed the ulnar nerve in Guyon canal.', .95),
+  guyon:A('nerve.comp', [['site', 'press', 'Handlebar pressure']], 'The ulnar nerve is squeezed in Guyon canal at the wrist.', .88),
   axillary:A('nerve.stretch', [['fx', 'shoulder'], ['site', 'stretch']], 'The humeral head slid down and stretched the axillary nerve around the bone.', .87),
   winging:A('nerve.cut', [['site', 'cut', 'Injured during surgery']], 'The long thoracic nerve was cut on the chest wall, so the serratus no longer holds the scapula.', .35),
   musc:A('nerve.stretch', [['site', 'stretch']], 'The nerve was strained where it runs through the coracobrachialis.', .92),
@@ -186,7 +184,6 @@ export const STAGE = {
   wallenberg:A('section.wall', [['bs', 'wall'], ['ves', ['vert', 'pica'], 'clot'], ['horner']], 'The PICA territory at the side of the medulla has died.', .7, {at:'medulla'}),
   dejer:A('section.dej', [['bs', 'dej'], ['ves', ['asa', 'vert'], 'clot'], ['tract', 'cst']], 'A small artery beside the midline has closed, and the inner medulla dies.', .6, {at:'medulla'}),
   mg_mg:A('section.mg_', [['bs', 'mg'], ['ves', ['basilar'], 'clot'], ['tract', 'cst']], 'A stroke in the front of the pons catches the motor tract and nerves VI and VII.', .6, {at:'pons'}),
-  x4_mgub:A('section.mg_', [['bs', 'mg'], ['ves', ['basilar'], 'clot'], ['tract', 'cst']], 'A stroke in the front of the pons catches the motor tract and nerves VI and VII.', .6, {at:'pons'}),
   weber:A('section.weber', [['bs', 'weber'], ['ves', ['pca'], 'clot'], ['tract', 'cst']], 'A stroke in the front of the midbrain catches the third nerve and the motor tract.', .6, {at:'midbrain'}),
   ino:A('section.ino', [['bs', 'ino']], 'A patch of lost myelin cuts the wire that links the two eyes on side gaze.', .88, {at:'pons'}),
   x4_parin:A('section.parin', [['lump', 'tumor', [0, 155.4, 7], .85, 'Pineal region mass'], ['bs', 'parin']], 'A mass at the back of the midbrain presses on the upgaze center and blocks the CSF channel.', .7, {at:'midbrain'}),
@@ -222,17 +219,21 @@ export const STAGE = {
   x6_sympathomimetic:A('synapse.symp', [['auto', 'sym', 'fire']], 'Norepinephrine floods the sympathetic nerves, so heart, vessels and sweat glands race.', 1),
   x6_opioid:A('synapse.opio', [['bs', 'resp'], ['dia']], 'Opioid receptors silence the breathing center in the brainstem.', 1),
   x6_serotonin:A('synapse.sero', [['bs', 'raphe'], ['nmj', 'spasm']], 'Too much serotonin overdrives the brainstem and spinal cord, most of all to the legs.', 1),
+  x7_benzo:A('synapse.gaba', [['bs', 'resp'], ['dia']], 'The drug turns GABA up all over the brain. Breathing slows most when an opioid or alcohol is on board.', 1),
+  x7_baclofen:A('synapse.gabaw', [['tract', 'cst'], ['nmj', 'spasm']], 'The spinal cord has lost its baclofen brake, so every muscle below fires nonstop.', .95),
+  x7_opioidwd:A('synapse.opiow', [['auto', 'sym', 'fire']], 'The brainstem stress center fires freely and drives the sympathetic nerves.', 1),
+  x7_iron:A('neuron.iron', [['auto', 'sym', 'fire']], 'Iron poisons the mitochondria of every organ; the sympathetic nerves race to hold the blood pressure.', .85),
 };
 // treatments: what the model does. test = a picture of a test, no healing
 const g = (k, s) => s.split(' ').forEach(x => { ACT[x] = k; });
 export const ACT = {};
 g('scan', 'mri ct ctP ctHip ctH mriBrain mriC mriP mriTN mriAx mriPelv mriP2 malig sarcW chinW ttb bcxV ctS imaging chest ctaNeck cta aqp4 flexx duplexA');
 g('ncs', 'ncs emg gene2 gm1'); g('lp', 'lp lpO wnv'); g('inj', 'patch esi'); g('care', 'peg zostV'); g('us', 'us usF echoV'); g('angio', 'spAng vasc2');
-g('blood', 'abG serol vascW syph htlv glu glucC ck gene hu sfnW achr hmgcr vgcc toxScreen bgl dm1T ferr ckRhabdo dmdT smaT');
-g('biopsy', 'skinBx skinB ibmB'); g('monitor', 'ecg ecgDM eeg wake obsOp heartN anaesW'); g('vc', 'vc bedsideN'); g('pressure', 'comp'); g('exam', 'flag abdo health pbg expl hints oph2 ophth lary swallow slt');
-g('decomp', 'decomp evac neuroS explore ctr fasc decH revise hw rt onc acdf lamplasty lamfus longfus c12 shunt ent embol woundI thymx avf');
+g('blood', 'abG serol vascW syph htlv glu glucC ck gene hu sfnW achr hmgcr vgcc toxScreen bgl dm1T ferr ckRhabdo dmdT smaT feLev coIng');
+g('biopsy', 'skinBx skinB ibmB'); g('monitor', 'ecg ecgDM eeg wake obsOp obsB cows heartN anaesW'); g('vc', 'vc bedsideN'); g('pressure', 'comp'); g('exam', 'flag abdo health pbg expl hints oph2 ophth lary swallow slt');
+g('scan', 'pumpChk'); g('care', 'wakeSafe'); g('decomp', 'decomp evac neuroS explore ctr fasc decH revise hw rt onc acdf lamplasty lamfus longfus c12 shunt ent embol woundI thymx avf');
 g('hold', 'smr splint afo sling reduce hipR pad loosen remove swim eye bedrest sit turn foot inline orth mortT pud2');
-g('cath', 'cath trig bladderS'); g('apheresis', 'plex'); g('vent', 'intub niv wean airwayO ventN'); g('rehab', 'vRehab crps physio rehab mob bowel rtp tos');
-g('clot', 'lysis coil'); g('cool', 'coolAgg'); g('stop', 'stopN2O avoid oxali stopStat stopMg nmba decon tick alc steroidTaper rev stopSerot'); g('gas', 'hbo');
+g('cath', 'cath bacIT trig bladderS'); g('apheresis', 'plex'); g('vent', 'intub niv wean airwayO suppB ventN'); g('rehab', 'vRehab crps physio rehab mob bowel rtp tos');
+g('clot', 'lysis coil'); g('cool', 'coolAgg'); g('stop', 'avoidNalt wbi stopN2O avoid oxali stopStat stopMg nmba decon tick alc steroidTaper rev stopSerot'); g('gas', 'hbo');
 // a better side to look from, [toward the sick side, up, front]
 for (const [k, d] of Object.entries({sciatic:[.35, .1, -1], x4_pirif:[.35, .1, -1], tgait:[.35, .1, -1]})) STAGE[k].d = d;

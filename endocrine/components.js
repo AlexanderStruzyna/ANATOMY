@@ -85,7 +85,7 @@ window.ORGAN_PARTS = {
   ['Zona reticularis', 'Inner network of cords with lipofuscin.', 'Adrenal androgens (DHEA, DHEA-S).', '21-hydroxylase deficiency (CAH) diverts precursors to androgens: virilization and salt wasting.'],
  ]],
  ['Medulla', [
-  ['Chromaffin cells', 'Brown-staining with chromium salts; modified postganglionic sympathetic neurons supplied by preganglionic splanchnic fibers.', 'Release epinephrine (needs cortisol for PNMT) and norepinephrine.', 'Phaeochromocytoma: plasma metanephrines; alpha-blockade (phenoxybenzamine) before surgery.', 'adrenal medulla chromaffin cells'],
+  ['Chromaffin cells', 'Brown-staining with chromium salts; modified postganglionic sympathetic neurons supplied by preganglionic splanchnic fibers.', 'Release epinephrine (needs cortisol for PNMT) and norepinephrine.', 'Pheochromocytoma: plasma metanephrines; alpha-blockade (phenoxybenzamine) before surgery.', 'adrenal medulla chromaffin cells'],
   ['Sustentacular cells', 'Supporting cells around chromaffin cells.', 'Support.'],
  ]],
  ['Blood supply', [

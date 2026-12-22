@@ -75,7 +75,7 @@
 @ reproductive: ec contramig iudperf assault
 - Combined pill in migraine with aura | Contraindicated (stroke risk); progestin-only methods or a copper IUD are safe.
 - Emergency contraception | Copper IUD is most effective (within 5 days), ulipristal over levonorgestrel after 72 hours or BMI over 30.
-- Missing IUD threads | Expulsion, threads curled in the canal, or perforation; ultrasound then X-ray.
+- Missing IUD strings | Expulsion, strings curled in the canal, or perforation; ultrasound then X-ray.
 - After sexual assault | Emergency contraception, STI prophylaxis, HIV PEP within 72 hours, forensic exam, safety.
 = Medical eligibility criteria (US MEC) guide the method; imaging finds a lost IUD.
 

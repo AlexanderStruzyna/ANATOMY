@@ -1,13 +1,13 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=341';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=341';
-import {MAG} from './stagemag.js?v=341';
-import {STAGE, ACT} from './stagecases.js?v=341';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=341';
-import {OV} from './stageact.js?v=341';
-import {MUSC, CRANIAL} from './data.js?v=341';
+import * as C from './core.js?v=360';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=360';
+import {MAG} from './stagemag.js?v=360';
+import {STAGE, ACT} from './stagecases.js?v=360';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=360';
+import {OV} from './stageact.js?v=360';
+import {MUSC, CRANIAL} from './data.js?v=360';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -64,7 +64,7 @@ export function start(app, c, hooks, opts = {}) {
   if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=282').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
   const def = STAGE[c.id]; if (!def) return;
   const {root} = C.get(), g = new THREE.Group(); root.add(g);
-  const reg = def.o.some(o => SPN.test(o[0])) && !isHead(c) && c.id !== 'x4_lepto' || c.id === 'x4_lepto' ? 'spine' : def.o.some(o => o[0] === 'tract') && !isHead(c) && !def.o.some(o => o[0] === 'horn') || c.les.some(l => l.type === 'brain') && !/^(uncal|dejer|mg_mg|x4_mgub|weber)$/.test(c.id) && !def.o.some(o => o[0] === 'bs') ? 'brain' : isHead(c) && !/^(mg|x5_mg|tick|botulism|op)$/.test(c.id) || def.o.some(o => o[0] === 'cnv' || o[0] === 'bs') ? 'head' : 'limb';
+  const reg = def.o.some(o => SPN.test(o[0])) && !isHead(c) && c.id !== 'x4_lepto' || c.id === 'x4_lepto' ? 'spine' : def.o.some(o => o[0] === 'tract') && !isHead(c) && !def.o.some(o => o[0] === 'horn') || c.les.some(l => l.type === 'brain') && !/^(uncal|dejer|mg_mg|weber)$/.test(c.id) && !def.o.some(o => o[0] === 'bs') ? 'brain' : isHead(c) && !/^(mg|x5_mg|tick|botulism|op)$/.test(c.id) || def.o.some(o => o[0] === 'cnv' || o[0] === 'bs') ? 'head' : 'limb';
   ST = {c, def, g, reg, obs:[], labs:[], L:1, T:0, L0:1, L1:1, T0:0, T1:0, ph:0, dur:0.01, t:0, phase:'open', weak:weakList(), ov:null, side:c.side, sg:c.side === 'L' ? 1 : -1, clip:null, mode:0, fire:0, sig:1, heroAll:false, extra:new Set(), hidden:new Set(), wide:null, focus:null, sway:0, painted:false};
   const cx = {c, ST, g, side:c.side, s:ST.sg, st:APP.st, C, S, M, shift, wear, hero:k => ST.extra.add(k), cap:cap1};
   for (const o of def.o) { try { const r = OB[o[0]](cx, ...o.slice(1)); for (const x of [].concat(r || [])) { ST.obs.push(x); if (x.f && !ST.focus) ST.focus = {p:x.f, R:x.R || 4, d:x.d}; } } catch (e) { console.warn('stage', c.id, o[0], e); } }

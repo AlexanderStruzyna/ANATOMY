@@ -113,7 +113,7 @@ export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
   </details>
   <details class="grp"><summary>Menopause and hormone therapy</summary>
     <p>The last period, confirmed after 12 months without one, at an average age of 51. Follicles run out, estradiol and inhibin fall, so <b>FSH rises</b>. Before 40 it is premature ovarian insufficiency and needs hormones until the natural age of menopause.</p>
-    <ul><li><b>Symptoms:</b> hot flushes and night sweats, poor sleep, mood and memory change, joint aches, vaginal dryness and urinary symptoms (genitourinary syndrome).</li>
+    <ul><li><b>Symptoms:</b> hot flashes and night sweats, poor sleep, mood and memory change, joint aches, vaginal dryness and urinary symptoms (genitourinary syndrome).</li>
     <li><b>Long-term:</b> bone loss (osteoporosis) and higher cardiovascular risk.</li>
     <li><b>Hormone therapy:</b> estrogen relieves symptoms and protects bone. Anyone with a uterus also needs a progestogen to protect the endometrium. Transdermal estrogen does not raise VTE risk. Breast cancer risk rises slightly with combined therapy used for years; starting under 60 or within 10 years of menopause has the best balance.</li>
     <li><b>Without hormones:</b> SSRIs or SNRIs, gabapentin, fezolinetant (a neurokinin-3 receptor blocker) for flushes; vaginal moisturizers or low-dose vaginal estrogen.</li></ul>
@@ -122,7 +122,7 @@ export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
   <details class="grp"><summary>Contraception (shown on the model)</summary>
     <p class="small">Typical-use failure: the percentage of people who become pregnant in the first year of typical use.</p>
     ${table(['Method', 'How it works', 'Failure', 'Notes', ''], CONTRA.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[4] ? `<button class="btn sm" data-ct="${r[4]}">Show</button>` : ''}</td></tr>`))}
-    <button class="btn" data-case="ec">Case: emergency contraception</button> <button class="btn" data-case="iudperf">Case: lost IUD threads</button> <button class="btn" data-case="vasectomy">Case: vasectomy</button>
+    <button class="btn" data-case="ec">Case: emergency contraception</button> <button class="btn" data-case="iudperf">Case: lost IUD strings</button> <button class="btn" data-case="vasectomy">Case: vasectomy</button>
   </details>
   <details class="grp"><summary>Lactation</summary>
     <ul><li><b>Development:</b> in pregnancy estrogen grows the ducts, progesterone the lobules, and placental lactogen and prolactin prepare secretion; high progesterone stops milk coming in until the placenta is delivered.</li>
@@ -177,9 +177,9 @@ export function initLearn({host, UI, C, IMG, CASES, loadCase, setSex, fig}) {
       const n = k === 'iud' ? 'Copper IUD in the uterine cavity' : 'Hormonal (levonorgestrel) IUD in the uterine cavity';
       T([[0, 82.6, 10.2], [0, 85.3, 10.2]], k === 'iud' ? 0.09 : 0.13, k === 'iud' ? 0xd09040 : 0xe8e0d0, n);
       T([[-1.5, 85.1, 10.2], [0, 85.35, 10.2], [1.5, 85.1, 10.2]], 0.08, 0xe8e0d0, n);
-      T([[0, 82.6, 10.2], [0, 80.5, 8.6], [0, 78.6, 8.0]], 0.03, 0x303030, 'IUD threads through the cervix');
+      T([[0, 82.6, 10.2], [0, 80.5, 8.6], [0, 78.6, 8.0]], 0.03, 0x303030, 'IUD strings through the cervix');
       C.addOverlay({t:'cyst', on:'uterus', r:[2.4, 2.7, 2.2], col:0xe8a0a8, op:0.22, n:'Uterus (see-through)'});
-      focus = ['uterus', 'endometrium', 'cervix']; note = n + '. The threads come through the cervix so they can be checked and used for removal.';
+      focus = ['uterus', 'endometrium', 'cervix']; note = n + '. The strings come through the cervix so they can be checked and used for removal.';
     } else if (k === 'implant') {
       C.addOverlay({t:'cyst', at:[20.4, 119, 6], r:[4.2, 15, 4], col:0xe8b8a0, op:0.16, n:'Upper arm soft tissue (see-through)'}); T([[16.9, 110.6, 5.0], [16.6, 114.6, 5.2]], 0.13, 0xf0f0e8, 'Contraceptive implant under the skin of the inner upper arm');
       focus = ['FMA23131']; note = 'The 4 cm rod sits just under the skin of the inner upper arm, over the triceps, away from the ulnar nerve.';

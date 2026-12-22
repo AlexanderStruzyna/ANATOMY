@@ -295,7 +295,7 @@
       for (let i = 0; i < Math.round(7 * k); i++) G.wbc(120 + i * 125, 140 + 60 * clamp(k2 + .3) + Math.sin(G.t * 2 + i) * 6, 19, .95);
       G.swarm(Math.round(40 * k2), 9, 40, 270, 920, 200, (x, y) => G.dot(x, y, 4, '#8fd0ff', 0, .7), 3);
       lbl(G, 300, 200, 'Bacteria multiply in the CSF (few defenses there)', 260, 560, 1); lbl(G, 500, 150, 'Neutrophils pour out of the vessels: pus', 700, 30, k); lbl(G, 720, 400, 'Inflamed vessels leak and clot: swelling, strokes, deafness', 700, 560, k2);
-      title(G, 'Infection in the space around the brain');
+      title(G, p.title || 'Infection in the space around the brain');
     } else if (m === 'virus') {
       cap(G); field(G, (i, q) => ({sick: clamp(k * (i % 2 ? 1 : .5)), ghost: i % 2 ? k2 * .8 : 0, swell: k * .4}));
       G.swarm(Math.round(70 * k), 6, 60, 200, 880, 330, (x, y) => { c.save(); c.translate(x, y); c.fillStyle = '#c88aff'; c.beginPath(); for (let j = 0; j < 6; j++) c.lineTo(Math.cos(j / 6 * TAU) * 6, Math.sin(j / 6 * TAU) * 6); c.fill(); c.restore(); }, 4);
@@ -377,7 +377,7 @@
         G.flow(Math.round(10 * f), 4, u => [500 + 320 * u, 340 - 280 * u], .35, (x, y) => G.dot(x, y, 5, '#c8c060', 0)); lbl(G, 700, 165, 'Needle through a burr hole, guided by the scan', 780, 250, n); }
       if (tx === 'abx') G.flow(Math.round(16 * G.k(1.4, 3)), 6, (u, i) => [150 + (i % 8) * 100, 100 + u * (230 - Ry * .5)], .25, (x, y) => G.dot(x, y, 6, '#7af0a0', 8));
       lbl(G, 500, 340, 'Pus: bacteria and dead white cells', 200, 560, k); lbl(G, 500 + R + 14, 340, 'Capsule forms from about day 10', 820, 470, k2); lbl(G, 250, 250, 'Swollen brain around it', 150, 180, k);
-      title(G, tx === 'asp' ? 'Draining the pus: pressure off, organism identified' : tx === 'abx' ? 'Antibiotics reach the edge well and the center poorly' : tx === 'dex' ? 'Steroid shrinks the swelling, not the abscess' : 'An abscess: a walled-off pool of pus in the brain');
+      title(G, p.title ? p.title : tx === 'asp' ? 'Draining the pus: pressure off, organism identified' : tx === 'abx' ? 'Antibiotics reach the edge well and the center poorly' : tx === 'dex' ? 'Steroid shrinks the swelling, not the abscess' : 'An abscess: a walled-off pool of pus in the brain');
     } else if (m === 'thiamine') {
       const f = p.tx ? G.k(2.5, 5.5) : 0, e = clamp(1 - .8 * k + .7 * f);
       cap(G); field(G, (i, q) => ({sick: clamp((k - f * .8) * (i % 2 ? .9 : .6)), swell: clamp(k2 * .5 * (1 - f))}));
@@ -967,6 +967,7 @@
   // [cause step, body or cell step, slice or null, exam, key message, trend, ICP step or null, slice text]
   function planX(S, ty) {
     const body = (t, p, d) => ({t, anim: 'patient', p: Object.assign({posture: 'semi'}, p), d});
+    if (window.CASES8 && window.CASES8.plan[ty]) return window.CASES8.plan[ty];   // cases8.js
     return ({
       abs: [{anim: 'b_cell', lv: 'Cell', t: 'Bacteria wall themselves in', p: {mode: 'abscess'}, d: 'Bacteria reach the brain from next door (teeth, sinuses, ears) or through the blood (endocarditis, lung infection, a hole in the heart that lets blood skip the lungs). They settle where gray matter meets white, where flow is slowest. First there is a soft patch of infected brain; from about day 10 a <b>capsule</b> forms around a pool of pus. The capsule is thinnest on the side facing the ventricle.'}, null,
         {les: 'tumor', side: 'R', front: 1, shift: .5, cap: 'Ring-enhancing abscess with swelling around it', capAt: [-150, -150]}, {weak: 'L', signs: ['Headache for days that keeps getting worse', 'Fever in only about half', 'Weakness or a seizure as it grows', 'The classic triad (headache, fever, focal sign) is seen in 1 in 5']}, 'An abscess behaves like a fast-growing tumor that can also burst. Rupture into the ventricle is the event to prevent.', {series: [{n: 'Size, drained and treated', col: '#5fe08a', a: 3, b: .8, lo: 0, hi: 5, unit: ' cm'}, {n: 'Size, antibiotics alone', col: '#ffb040', a: 3, b: 2.4, lo: 0, hi: 5, unit: ' cm'}], xlab: 'Weeks 0 to 8 (repeat scans every 1 to 2 weeks)'}, 2, 'A ring of capsule around a dark center of pus, with swollen brain around it pushing the midline over. On diffusion MRI the center is bright, which separates it from a tumor.'],
@@ -1008,6 +1009,7 @@
   }
 
   // ---------------------------------------------------------------- build the steps for the open case
+  if (window.CASES8) { Object.assign(A, window.CASES8.anims); Object.assign(TX, window.CASES8.wtx); window.CASES8.lbl = lbl; }   // cases8.js
   const SKIP = new Set(['hypo', 'cplasty']);
   let cache = {id: null, n: -1, v: null};
   function build(id) {

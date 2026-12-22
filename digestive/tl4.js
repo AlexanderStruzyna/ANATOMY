@@ -8,7 +8,7 @@ const AIR = {t:'air', key:'Free air under the diaphragm'};
 export const TL4 = {
   // ---------------- obstruction and ischaemia ----------------
   sbo:{st:[
-    S('Years before', 'Adhesions after surgery', 'Fibrous bands form after any abdominal operation (here an appendicectomy). They cause about 60% of small bowel obstructions.', {k:0, show:['Adhesion band (transition point)'], fx:[], peri:0.6, cam:'sb', w:'A band crosses the distal ileum; the bowel is normal caliber.'}),
+    S('Years before', 'Adhesions after surgery', 'Fibrous bands form after any abdominal operation (here an appendectomy). They cause about 60% of small bowel obstructions.', {k:0, show:['Adhesion band (transition point)'], fx:[], peri:0.6, cam:'sb', w:'A band crosses the distal ileum; the bowel is normal caliber.'}),
     S('Hour 0', 'A loop kinks under the band', 'Gas and fluid build up above the transition point. Peristalsis speeds up to push past it: colicky pain and high-pitched, tinkling bowel sounds.', {k:0.3, peri:2.4, fx:[{from:'d1', to:0.56, type:1, amt:0.35}, {from:0.56, to:0.565, type:6, amt:1}], w:'Watch the loops above the band start to dilate and squeeze harder.'}),
     S('Hours 6 to 12', 'Distension and vomiting', 'The bowel secretes rather than absorbs: liters of fluid sit in the lumen (third space). Vomiting loses H+, Cl- and K+ (hypochloremic, hypokalemic metabolic alkalosis). Downstream, the colon empties and collapses.', {k:0.7, peri:2.2, v:{hr:96}, lab:{K:'3.4', Cl:'98', HCO3:'28'}}),
     S('Arrival (24 h)', 'Complete obstruction', 'Distended, tympanic abdomen; no flatus. CT shows dilated loops over 3 cm, a transition point and collapsed distal bowel.', {k:1, cam:'close'}),
@@ -137,7 +137,7 @@ export const TL4 = {
     S('Arrival (24 h)', 'Localized RLQ pain', 'The inflamed appendix touches the parietal peritoneum: sharp pain shifts to McBurney point, rebound, Rovsing and psoas signs, low fever.', {k:1, cam:'close'}),
     U('36 to 48 hours', 'Gangrene and perforation', 'Venous then arterial compromise kills the wall; perforation risk rises sharply after 36 hours.', {k:1.3, fx:[{from:0.655, to:0.672, type:3, amt:0.9}], add:[{t:'abscess', at:'app', off:[0.8, -0.6, 0.6], s:[1.3, 1.1, 1.1], key:'Appendix abscess'}], v:{hr:124, t:39}, lab:{WBC:'21', CRP:'240'}}),
     U('Day 3', 'Generalized peritonitis', 'Pus spreads through the abdomen: rigid abdomen, septic shock.', {k:1.5, fx:[{from:0.655, to:0.672, type:3, amt:1}, {from:0.4, to:0.8, type:2, amt:0.5}], add:[{t:'abscess', at:'app', off:[0.8, -0.6, 0.6], s:[1.3, 1.1, 1.1], key:'Appendix abscess'}], v:{hr:138, sbp:86, dbp:46, t:39.6}}),
-    T('Hours 2 to 12', 'Antibiotics and appendicectomy', 'IV antibiotics and laparoscopic appendicectomy. Antibiotics alone work for selected uncomplicated cases (about 30% recur within 5 years); a contained abscess is drained first.', {k:0, show:[], fx:[], hide:['app'], v:{hr:78, t:37}}),
+    T('Hours 2 to 12', 'Antibiotics and appendectomy', 'IV antibiotics and laparoscopic appendectomy. Antibiotics alone work for selected uncomplicated cases (about 30% recur within 5 years); a contained abscess is drained first.', {k:0, show:[], fx:[], hide:['app'], v:{hr:78, t:37}}),
   ]},
 
   diverticulitis:{st:[

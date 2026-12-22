@@ -2,7 +2,7 @@
 // clinical tab to the same condition in the other simulators: a DKA case opens its labs in the blood simulator and the
 // endocrine and kidney versions, a sepsis case its lactate and clotting in blood, its lungs and its shock physiology.
 // Load after caseindex.js (every simulator's [id, name], built by tools/crosslink/build-index.js):
-//   <script src="../caseindex.js?v=214" defer></script><script src="../crosslink.js?v=214" data-sim="heart" defer></script>
+//   <script src="../caseindex.js?v=360" defer></script><script src="../crosslink.js?v=360" data-sim="heart" defer></script>
 // Each simulator calls window.CrossSim.open(caseId) when a case loads (its loadCase / setCase / openScenario).
 // Links are found by condition: each CONCEPT is a pattern matched against case names in every simulator; two cases that
 // share a concept are linked, best first (most shared concepts), at most 2 per simulator and 8 in all.
@@ -26,7 +26,7 @@
     C('Magnesium', /magnes/i), C('Kidney injury', /\bAKI\b|kidney injury|tubular necrosis|\bATN\b|renal failure|no urine|muddy brown|contrast-associated|cardiorenal|nephropathy/i),
     C('Rhabdomyolysis', /rhabdo|long lie|crush/i), C('Tumor lysis', /tumou?r lysis|first dose/i), C('Refeeding', /refeeding|day 3 of feeding/i),
     C('Thyroid storm', /thyroid storm|thyrotox|atrial fibrillation and agitation/i), C('Myxedema', /myxo?edema|cold, slow/i),
-    C('Adrenal crisis', /adrenal (crisis|ha?emorrhage|failure)|addison|missed steroid|sodium 122 and potassium/i), C('Phaeochromocytoma', /pha?eochromocytoma/i),
+    C('Adrenal crisis', /adrenal (crisis|ha?emorrhage|failure)|addison|missed steroid|sodium 122 and potassium/i), C('Pheochromocytoma', /pha?eochromocytoma/i),
     C('Heart attack', /\bN?STEMI\b|\bACS\b|myocardial infarction|unstable angina|acute coronary|troponin|wellens|de winter|after (large )?(anterior )?MI\b|after MI/i),
     C('Cardiogenic shock', /cardiogenic shock/i), C('Bleeding shock', /ha?emorrhagic shock|massive transfusion|hypovola?emic shock|pelvic fracture ha?emorrhage|class III/i),
     C('Pulmonary embolism', /pulmonary embol|\bPE\b|long flight|normal chest film/i), C('DVT', /\bDVT\b|deep vein thrombosis|iliofemoral|phlegmasia|effort thrombosis|may.thurner/i),

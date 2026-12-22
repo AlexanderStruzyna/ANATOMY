@@ -1,6 +1,7 @@
-import {MORE} from './cases2.js?v=282';
-import {MORE3} from './cases3.js?v=282';
-import {MORE4} from './cases4.js?v=282';
+import {MORE} from './cases2.js?v=360';
+import {MORE3} from './cases3.js?v=360';
+import {MORE4} from './cases4.js?v=360';
+import {MORE5, GROUP5} from './cases5.js?v=360';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;
 // org = liver/pancreas/gallbladder/spleen look; les = lesions; asc = ascites 0..1; jaund = jaundice 0..1; dev = devices),
@@ -245,8 +246,8 @@ export const CASES = [
     mgmt:['Resectable: Whipple (pancreaticoduodenectomy) with chemotherapy (FOLFIRINOX)', 'Biliary stent for cholangitis or before delayed surgery', 'Palliative care, pancreatic enzymes, celiac plexus block for pain'],
     pearl:'Only about 15 to 20% are resectable at diagnosis.'},
   // ---------------- obstruction and ischaemia ----------------
-  {id:'sbo', g:'Obstruction and ischemia', n:'Adhesive small bowel obstruction', sum:'Colicky pain, vomiting and distension years after an appendicectomy.',
-    story:'52-year-old woman (school librarian) with a previous hysterectomy and appendicectomy: 24 h of colicky central pain, bilious vomiting, distension, no flatus. Tinkling bowel sounds. No peritonitis.',
+  {id:'sbo', g:'Obstruction and ischemia', n:'Adhesive small bowel obstruction', sum:'Colicky pain, vomiting and distension years after an appendectomy.',
+    story:'52-year-old woman (school librarian) with a previous hysterectomy and appendectomy: 24 h of colicky central pain, bilious vomiting, distension, no flatus. Tinkling bowel sounds. No peritonitis.',
     v:v({hr:104, sbp:118, dbp:70}), g2:{hr:82}, lab:{K:'3.0', Cl:'94', HCO3:'31', Cr:'1.4', Lactate:'1.4'},
     fx:[{from:'d1', to:0.56, type:1, amt:1.2}, {from:0.56, to:0.565, type:6, amt:1}, {from:0.565, to:'rec', type:6, amt:0.3}], les:[{t:'twist', at:'ile', r:0.9, n:[1, 0.2, 0.3], key:'Adhesion band (transition point)'}], peri:2.2, view:'sb', hl:['Ileum'], img:'sbo',
     find:['Colicky pain, vomiting, distension, obstipation', 'High-pitched tinkling sounds early; silence later', 'Danger signs of strangulation: constant pain, fever, tachycardia, peritonitis, raised lactate, poor enhancement on CT'],
@@ -306,7 +307,7 @@ export const CASES = [
     fx:[{from:0.655, to:0.672, type:2, amt:0.7}], org:{}, les:[{t:'mass', at:'app', s:[0.8, 0.5, 0.6], mat:'fluid', key:'Inflamed appendix'}], view:'app', hl:['Appendix', 'Cecum'], keys:['Appendicular artery'], img:'appy',
     find:['Visceral pain (T10, periumbilical) then parietal pain (right iliac fossa)', 'McBurney, Rovsing, psoas (retrocecal) and obturator (pelvic) signs', 'Alvarado score helps'],
     dx:['CT in adults (appendix over 6 mm, wall thickening, fat stranding, appendicolith)', 'Ultrasound first in children and pregnancy (MRI if unclear)'],
-    mgmt:['Antibiotics and laparoscopic appendicectomy', 'Perforated with abscess: antibiotics and percutaneous drainage, then decide', 'Non-operative antibiotics for selected uncomplicated cases (higher recurrence)'],
+    mgmt:['Antibiotics and laparoscopic appendectomy', 'Perforated with abscess: antibiotics and percutaneous drainage, then decide', 'Non-operative antibiotics for selected uncomplicated cases (higher recurrence)'],
     pearl:'The appendicular artery is an end artery: obstruction leads quickly to gangrene and perforation (often within 24 to 72 h).',
     tx:{steps:[['ctap'], ['analg'], ['abx'], ['appy']], harm:{lopera:'No role.'}}},
   {id:'diverticulitis', g:'Inflammation and infection', n:'Diverticulitis with abscess', sum:'Left lower quadrant pain and fever; 5 cm pericolic abscess.',
@@ -415,6 +416,7 @@ export const CASES = [
     mgmt:['Give thiamine before and during feeding', 'Slow feeds to 10 to 20 kcal/kg/day and increase over 4 to 7 days', 'Replace phosphate, potassium and magnesium (IV if severe)'],
     pearl:'At-risk: BMI under 16, little intake for 10 days, weight loss over 15%, low K, PO4 or Mg before feeding, alcohol, chemotherapy, anorexia.',
     tx:{steps:[['thiamine'], ['lyte'], ['slowfeed']], harm:{feednow:'Full calories worsen the shift of phosphate into cells.', dextrose:'Glucose without thiamine can precipitate Wernicke encephalopathy and worsens refeeding.'}}},
-];CASES.push(...MORE, ...MORE3, ...MORE4);
+];CASES.push(...MORE, ...MORE3, ...MORE4, ...MORE5);
+GROUPS.splice(GROUPS.indexOf('Spleen'), 0, GROUP5);
 
 export const caseById = id => CASES.find(c => c.id === id);
