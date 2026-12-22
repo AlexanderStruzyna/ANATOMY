@@ -369,6 +369,8 @@ body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #to
     if (S.kind === 'sah') l.push({n: 'Suprasellar cistern', t: 'White star on CT'}, {n: 'Left Sylvian', title: 'Sylvian fissure', t: 'Blood tracks along it'});
     else if (y < -2.4) l.push({n: 'Fourth ventricle', t: I.m.hydro > .1 ? 'Squeezed' : 'CSF outflow'}, {n: 'Pons'}, {n: sn + ' temporal lobe'});
     else l.push({n: sn + ' lateral ventricle', t: Math.abs(I.m.shift) > .2 ? 'Squeezed' : ''}, {n: (I.side < 0 ? 'Left' : 'Right') + ' lateral ventricle'}, {n: sn + ' thalamus'}, {n: 'Falx cerebri', p: () => v3(0, y, 3.6), t: Math.abs(I.m.shift) > .2 ? 'Midline pushed across' : 'Midline'});
+    if (S.kind === 'ich' && typeof PM !== 'undefined' && PM.ede && PM.ede.scale.x > .05) l.push({n: 'Swelling', title: 'Swelling (edema)', p: () => (hemP() || I.L).clone().add(v3(0, 0, -PM.ede.scale.x * .9)), t: 'Tan ring: fluid leaking into the brain around the clot', key: 1});
+    if (y < -2.4 && I.infra) l.push({n: (I.side < 0 ? 'Left' : 'Right') + ' cerebellar hemisphere', title: 'Cerebellum', t: 'Folded gray and white layers'});
     if (/ischemic|watershed|venous/.test(S.kind)) l.unshift(...I.defs.slice(0, 2).map(d => ({n: d.name.replace(/^./, c => c.toUpperCase()), p: () => regAt(REG.findIndex(r => (r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1) === d.name)), key: 1})));
     const near = l.filter(Boolean).filter(x => { const p = typeof x.p === 'function' ? x.p() : at(x.n); return p && (x.key || Math.abs(p.y - y) < 1.5); });
     return {view: v, segs: [grow(I, .02, 1, 'The same slice as the picture, seen from the feet like a CT', 7), {d: 3, t: [I.sp[1], I.sp[1]], amp: [1, 1], say: 'Patient\'s left is on your right'}], labels: near.map((x, i) => Object.assign(x, {at: 1.6 + i * .5})), arrows: I.side && Math.abs(I.m.shift) > .3 && !I.infra ? [{at: 4, a: () => I.L.clone().multiplyScalar(.55).setZ(0), b: () => v3(-I.side * 1, 0, 0)}] : null};
@@ -486,8 +488,10 @@ body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #speed,body.s3on #to
     const lt = (now - st.t0) / 1000, [s, k, from] = segAt(a, lt);
     if (s !== st.seg) { if (st.seg && s.view) { look(s.view); if (a.noflow && G.flow) setLayer('flow', false); camTo(s.view, 2); clearFx(); st.fx = []; st.vw = s.view; } else if (!st.seg) st.vw = a.view; st.seg = s; st.force = 1; }
     const [t, amp] = clock(s, k);
-    const moved = Math.abs(t - st.g.t) > 1e-6 || Math.abs(amp - st.amp) > 1e-4, gap = phone() ? 130 : 85;
-    if ((moved || st.force) && now - st.drawn > Math.min(400, Math.max(gap, (st.cost || 0) * 2.5))) { st.g.t = t; st.amp = amp; const c0 = performance.now(); redo(!!st.force); st.cost = performance.now() - c0; st.force = 0; look2(st.vw || a.view); if (st.act.noflow && G.flow) G.flow.visible = false; }
+    const moved = Math.abs(t - st.g.t) > 1e-6 || Math.abs(amp - st.amp) > 1e-4, gap = phone() ? 60 : 33;
+    // while things are moving, redraw without rebuilding the shading (four times cheaper), then one full redraw when they come to rest
+    if (!moved && !st.force && st.rough && now - st.drawn > 120) st.force = 1;
+    if ((moved || st.force) && (st.force || now - st.drawn > Math.min(300, Math.max(gap, (st.cost || 0) * 1.6)))) { st.g.t = t; st.amp = amp; const c0 = performance.now(), fast = moved && !st.force; window.__massFast = fast ? 1 : 0; st.rough = fast; try { redo(!!st.force); } finally { window.__massFast = 0; } st.cost = performance.now() - c0; st.force = 0; look2(st.vw || a.view); if (st.act.noflow && G.flow) G.flow.visible = false; }
     if (clipFlip && !clipPlane.normal.equals(clipFlip[0])) clipPlane.set(...clipFlip);
     camTick(dt); camUpdate(); camera.updateMatrixWorld(); for (const f of st.fx) safe(() => f(lt, dt)); strip(a, s, lt); drawLabels(a, lt, s);
   })();
