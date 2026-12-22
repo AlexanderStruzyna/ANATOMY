@@ -6,7 +6,7 @@ import * as FX from './fx.js?v=282';
 import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=282';
 import {INFO} from './anatomy.js?v=282';
 import {STRUCT} from './struct.js?v=282';
-import {BANK} from './quizbank.js?v=282';
+import {BANK} from './quizbank.js?v=381';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Bedside care', crit:'Acute care and management'};

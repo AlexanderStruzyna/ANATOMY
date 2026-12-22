@@ -24,7 +24,8 @@
   // ---------- question pool ----------
   // unified question: {id, t: topic, q, o: [correct, ...wrong], why, ww: {index in o: why wrong}, img: {src, cap, credit}, from}
   let POOL = null, loading = null;
-  const mk = (t, q, o, why, ww, img, from) => (Array.isArray(ww) && (ww = Object.fromEntries(ww.map((w, i) => [i + 1, w]))), {id: hash(q + '|' + o[0]), t: t || 'General', q, o: o.slice(0, 4), why: why || '', ww: ww || {}, img: typeof img === 'string' ? {src: img, cap: '', credit: ''} : img || null, from});
+  const qid = h => (window.EXAMX_IDS || {})[h] || h;   // reworded questions keep their old id, so saved progress still counts
+  const mk = (t, q, o, why, ww, img, from) => (Array.isArray(ww) && (ww = Object.fromEntries(ww.map((w, i) => [i + 1, w]))), {id: qid(hash(q + '|' + o[0])), t: t || 'General', q, o: o.slice(0, 4), why: why || '', ww: ww || {}, img: typeof img === 'string' ? {src: img, cap: '', credit: ''} : img || null, from});
   const fromArr = (b, from) => b.filter(x => Array.isArray(x) && x[2] && x[2].length >= 4).map(x => mk(x[0], x[1], x[2], x[3], x[4], x[5], from));
   const fromQB = (b, from) => b.filter(x => x && x.a && x.a.length >= 4).map(x => mk(x.t, x.q, x.a, x.why, null, null, from));
   const MSKT = {anat: 'Anatomy', patho: 'Pathophysiology', nurse: 'Bedside care', crit: 'Acute care'};
