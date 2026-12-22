@@ -67,6 +67,8 @@ Models: `cd tools && npm i meshoptimizer@1.3.0 && node surgery/build.mjs` (packs
 - `cases.js` patient, decisions and complications per operation; `instruments.js` instrument guide; `pinfo.js` structure cards;
   `qx.js` exam questions; `ui.js` the page.
 
+`notes.js` holds extra technical detail for single steps, keyed by operation id and step title (shown under the step as "In detail"). New operations should carry that level of detail in the step text itself, as in `ops7.js`.
+
 Direction arguments `d` are in field coordinates [right, up, toward the surgeon], not body coordinates. A part takes at most two box or plane cuts. A state key `vis.<part>` between 0 and 1 draws that part see-through (used to show a cage inside the disk space).
 
 A tool moves with every soft handle at its place. Give the operation `ton`, or a step `on`, the key of a part so tools follow only the handles that move that part.
