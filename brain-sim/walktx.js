@@ -6,6 +6,8 @@
 //   t_fever    fever control: thermostat in the hypothalamus, oxygen demand per degree, cooling (or heat made by muscle)
 //   t_radiation  focused beams (srs), tumor bed with temozolomide (rt), whole brain with the hippocampi shielded (wbrt)
 //   t_watch    watch and rescan: the aneurysm or tumor measured on each scan, with the plan
+//   t_points   a list of points beside the part of the brain they are about
+//   t_drug     how one drug works, drawn where it acts (statin, thiamine, dantrolene, acyclovir, targeted drugs, vorasidenib, anti-amyloid and anti-CD20 antibodies)
 // All draw on the 1000 x 600 canvas of casewalk.js with its kit G (G.lt = seconds since the step opened).
 (() => {
   'use strict';
@@ -242,6 +244,8 @@
   }
   // words broken into lines that fit a width (sizes are estimated: the kit has no measure call)
   const lines = (t, maxW, fs) => { const out = []; let cur = ''; for (const w of String(t).split(' ')) { if ((cur + ' ' + w).trim().length * fs * .54 > maxW && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) out.push(cur); return out; };
+  // the largest text size (down to 3 steps smaller) at which every point of a list fits the room under it, so none is dropped on a small screen
+  const fitFs = (G, items, w, room, fs) => { const k = tk(G); for (let d = 0; d <= 3; d++) { const f = (fs - d) * k, h = items.reduce((a, it) => a + 32 + Math.min(3, lines(it, w - 26, f).length) * f * 1.25, 0); if (h <= room || d === 3) return fs - d; } return fs; };
   // a list of points in boxes, each appearing in turn
   const rows = (G, x, y, w, items, tOn, o = {}) => { const c = G.ctx, k = tk(G), fs = (o.fs || 14.5) * k; let yy = y; items.forEach((it, i) => { const L = lines(it, w - 26, fs).slice(0, 3), h = 22 + L.length * fs * 1.25, a = .3 + .7 * ez(tOn(i)); c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.9)'; c.strokeStyle = o.col && i === items.length - 1 ? o.col : '#3a5566'; c.lineWidth = 1.5; rr(c, x, yy, w, h, 8); c.fill(); c.stroke(); c.restore(); L.forEach((t, j) => G.text(x + 13, yy + 11 + fs * .62 + j * fs * 1.25, t, {fs, al: 'left', a, col: '#e6eef4', raw: 1})); yy += h + 10; }); return yy; };
 
@@ -302,7 +306,7 @@
     // the scans along the bottom
     const x0 = 50, x1 = W - 30, ty = 552; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, ty); c.lineTo(x1, ty); c.stroke();
     SC.forEach((sc, i) => { const x = mix(x0, x1, i / 3), cur = i === i0 + (u > .9 ? 1 : 0) || (i === 3 && i0 === 3); c.fillStyle = i <= i0 ? (i === 3 ? '#ff8a7a' : '#ffe066') : '#3a4a58'; c.beginPath(); c.arc(x, ty, cur ? 9 : 6, 0, TAU); c.fill(); if (G.lab && (!nar || i === 0 || i === 3 || cur)) G.text(cl(x, 70, W - 60), ty + 24, sc[0], {fs: 13 * tk(G), col: i <= i0 ? '#e6eef4' : '#8194a4', raw: 1}); });
-    const it = (p.items || []).slice(0, nar ? 3 : 5), px = W + 30; rows(G, px, nar ? 96 : 90, 1000 - px - 14, it, i => (G.lt - .6 - i * .9) / .8, {fs: nar ? 13.5 : 14.5});
+    const it = (p.items || []).slice(0, 5), px = W + 30; rows(G, px, nar ? 96 : 90, 1000 - px - 14, it, i => (G.lt - .6 - i * .9) / .8, {fs: fitFs(G, it, 1000 - px - 14, nar ? 430 : 440, nar ? 13.5 : 14.5)});
     if (G.lab) G.title(p.tt || p.title || 'Watch and rescan');
   };
 
@@ -310,9 +314,297 @@
   A.t_points = (G, p) => {
     const fk = G.fk || 1, nar = fk > 1.3; G.bg('#16222c', '#070b10');
     const hot = (p.hot || [['cortex']]).map(h => typeof h === 'string' ? [h, '#ffb040'] : h), at = head(G, nar ? -10 : 16, 52, .8, {hot}), q = at.spot(hot[0][0]);
-    const it = (p.items || []).slice(0, nar ? 3 : 5), px = nar ? 400 : 440; rows(G, px, nar ? 100 : 92, 1000 - px - 14, it, i => (G.lt - .5 - i * .9) / .8, {fs: nar ? 13.5 : 14.5});
+    const it = (p.items || []).slice(0, 5), px = nar ? 400 : 440; rows(G, px, nar ? 100 : 92, 1000 - px - 14, it, i => (G.lt - .5 - i * .9) / .8, {fs: fitFs(G, it, 1000 - px - 14, nar ? 486 : 496, nar ? 13.5 : 14.5)});
     if (G.lab) { if (q && p.cap) G.label(q[0], q[1], nar && p.capS ? p.capS : p.cap, nar ? 210 : 200, q[1] < 250 ? 62 : 576, {}); G.title(p.tt || p.title || ''); }
   };
+
+  // ---------------------------------------------------------------- how one drug works, drawn where it acts (p.m picks the scene)
+  //   statin (liver cell, LDL receptors, plaque), thiamine (fuel gate of the neuron; p.mg = the magnesium partner), dantro (calcium release in muscle),
+  //   acy (viral DNA chain), target (targeted and immune drugs at a metastasis), idh (mutant IDH and 2-HG), abeta (antibody, plaque, microglia), cd20 (B cells and myelin),
+  //   asa (thromboxane in the platelet), dvt (calf sleeves and vein valves), terat (teratoma, antibody, NMDA receptors)
+  const Yab = (c, x, y, col, a = 1, rot = 0, s = 1) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha *= a; c.strokeStyle = col; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 15); c.lineTo(0, 0); c.lineTo(-9, -13); c.moveTo(0, 0); c.lineTo(9, -13); c.stroke(); c.restore(); };
+  const lab2 = (G, x, y, long, short, tx, ty, a = 1) => { if (!G.lab || a <= .03) return; G.label(x, y, (G.fk || 1) > 1.3 ? (short || long) : long, tx, ty, {a}); };
+  const hsh = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  // an enzyme with a pocket (mouth), facing ang
+  const enz = (c, x, y, r, col, ang = 0, mouth = .55) => { c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, mouth, TAU - mouth); c.closePath(); c.fill(); c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 2; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, r * .68, 3.5, 4.9); c.stroke(); c.restore(); };
+  const hexa = (c, x, y, r, col, a = 1, rot = 0) => { c.save(); c.globalAlpha *= a; c.fillStyle = col; c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i < 6; i++) { const q = rot + i * TAU / 6; i ? c.lineTo(x + Math.cos(q) * r, y + Math.sin(q) * r) : c.moveTo(x + Math.cos(q) * r, y + Math.sin(q) * r); } c.closePath(); c.fill(); c.stroke(); c.restore(); };
+  const badge = (G, x, y, t, col, r = 15, a = 1) => { const c = G.ctx; c.save(); c.globalAlpha *= a; c.shadowColor = col; c.shadowBlur = 10; c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.restore(); G.text(x, y + 1, t, {fs: r * .95, col: '#10151c', w: 800, raw: 1, a}); };
+  const cross = (c, x, y, r, a = 1) => { c.save(); c.globalAlpha *= a; c.strokeStyle = '#ff5050'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - r, y - r); c.lineTo(x + r, y + r); c.moveTo(x + r, y - r); c.lineTo(x - r, y + r); c.stroke(); c.restore(); };
+  const DR = {};
+
+  // statin: the liver cell makes less cholesterol, puts out more LDL receptors and clears LDL from the blood; the plaque cap thickens
+  DR.statin = (G, p, nar) => {
+    const c = G.ctx, k1 = G.k(1, 2.6), f = G.k(2.4, 7); G.bg('#1c1418', '#07060a');
+    const vy = nar ? 182 : 150, vr = 44; G.tube(30, 970, vy, vr, {wt: 12});
+    const px = 770, pw = 150, ph = 40 - 5 * f, capT = 5 + 8 * f;
+    c.fillStyle = '#efe2c0'; c.beginPath(); c.moveTo(px - pw, vy + vr + 2); c.quadraticCurveTo(px, vy + vr - ph * 2, px + pw, vy + vr + 2); c.closePath(); c.fill();
+    c.fillStyle = '#e8b83a'; c.beginPath(); c.moveTo(px - pw + 34, vy + vr + 2); c.quadraticCurveTo(px, vy + vr - Math.max(4, ph * 2 - capT * 2.6), px + pw - 34, vy + vr + 2); c.closePath(); c.fill();
+    const lane = (x, i) => { const yo = hsh(i * 3.7 + 1) * 64 - 32, bump = ph * Math.exp(-(((x - px) / 95) ** 2)); return vy + Math.min(yo, vr - 12 - bump); };
+    G.flow(7, 11, (u, i) => { const x = 30 + u * 940; return [x, lane(x, i + 40)]; }, .07, (x, y, i) => G.rbc(x, y, 12, G.t + i));
+    G.flow(Math.round(30 - 20 * f), 3, (u, i) => { const x = 30 + u * 940; return [x, lane(x, i)]; }, .055, (x, y) => G.dot(x, y, 8, '#ffcf4a', 6));
+    // the liver cell with its LDL receptors along the top
+    const cx = 330, cy = nar ? 440 : 430, rx = 270, ry = 112, top = x => cy - ry * Math.sqrt(Math.max(0, 1 - ((x - cx) / rx) ** 2)) + 3;
+    G.cell(cx, cy, rx, ry, {fill: '#b9805e', edge: '#6a3e2a', nx: .5, ny: .1, nr: .34, wob: .02});
+    const nR = Math.round(3 + 6 * f); for (let i = 0; i < 9; i++) { const x = cx - 190 + i * 47, y = top(x), on = (i * 5 % 9) < nR; if (!on) continue; c.strokeStyle = '#7fd0ff'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y + 8); c.lineTo(x, y - 8); c.moveTo(x - 9, y - 18); c.quadraticCurveTo(x, y - 2, x + 9, y - 18); c.stroke();
+      const u = (G.t * .35 + i * .31) % 1; if (f > .08) G.dot(x, mix(vy + vr + 16, y - 14, ez(u)), 7, '#ffcf4a', 5, u < .9 ? 1 : 1 - (u - .9) * 10); }
+    // inside: the enzyme that makes cholesterol, blocked by the statin
+    const ex = cx - 120, ey = cy + 26; enz(c, ex, ey, 28, '#d8a0d8', 0, .2 + .4 * (1 - k1));
+    G.flow(Math.round(9 * (1 - .9 * k1)), 6, u => [ex + 30 + u * 150, ey + Math.sin(u * 9) * 10], .25, (x, y) => G.dot(x, y, 4, '#fff0b0', 3, .9));
+    G.flow(k1 < 1 ? 5 : 0, 8, u => [40 + u * (ex - 40), 560 - u * (560 - ey)], .3, (x, y) => G.dot(x, y, 6, '#7af0a0', 6)); if (k1 > .7) { G.dot(ex + 14, ey, 7, '#7af0a0', 8); cross(c, ex + 14, ey, 9, k1); }
+    G.text(cx + 170, cy + 56, 'Liver cell', {fs: 15 * tk(G), col: '#3a1e10', w: 700, raw: 1});
+    gauge(G, nar ? 900 : 905, nar ? 384 : 390, 34, 150, {min: 40, max: 180, lo: 40, hi: 70, v: mix(142, 62, f), name: 'LDL|mg/dL', band: ''});
+    lab2(G, ex, ey, 'Statin blocks the liver cell\'s own cholesterol making', 'Statin blocks this enzyme', nar ? 300 : 250, nar ? 566 : 572, k1);
+    lab2(G, cx + 45, top(cx + 45) - 14, 'So the cell puts out more LDL receptors and pulls LDL out of the blood', 'More LDL receptors', nar ? 330 : 400, nar ? 292 : 262, f);
+    lab2(G, px, vy + vr - ph + 6, 'Plaque: the cap thickens, so it is less likely to crack', 'Plaque cap thickens', nar ? 700 : 700, nar ? 292 : 300, f);
+  };
+
+  // thiamine (and its partner magnesium): the gate that lets fuel into the mitochondrion
+  DR.thiamine = (G, p, nar) => {
+    const c = G.ctx, mg = !!p.mg, kB = G.k(1.4, 2.8), kM = mg ? G.k(3.6, 5) : 1, open = mg ? kB * .2 + kM * .8 * kB : kB, f = ez((G.lt - (mg ? 4.2 : 2.4)) / 2.6); G.bg('#17181f', '#07070b');
+    const top = nar ? 150 : 118; c.fillStyle = 'rgba(120,110,190,.13)'; rr(c, 252, top + 10, 738, 566 - top - 14, 22); c.fill(); G.membrane(250, top, 990, top, {});
+    const at = head(G, nar ? -24 : -10, nar ? 190 : 150, .5, {hot: [['mamm'], ['thalamus', '#8fd0ff']]}), qm = at.spot('mamm');
+    const gx = 330, py = top + 212, px = 440, ex = 598, mx = 800;
+    G.channel(gx, top, {col: '#4aa8d8', open: 1});
+    G.flow(6, 2, u => [gx + Math.sin(u * 7) * 4, top - 90 + u * 190], .22, (x, y, i) => hexa(c, x, y, 11, '#ffd9a0', 1, i));
+    G.flow(6, 4, u => [gx + u * (px - gx), top + 100 + u * (py - top - 100)], .3, (x, y) => G.dot(x, y, 6, '#ffd9a0', 3));
+    G.text(px - 6, py - 46, 'Pyruvate', {fs: 13 * tk(G), col: '#ffd9a0', raw: 1});
+    // the gate enzyme: two halves that part when thiamine (and magnesium) sit on it
+    const gap = 5 + 20 * open; c.fillStyle = '#9a8ad8'; c.strokeStyle = '#3a2a70'; c.lineWidth = 2.5; for (const s of [-1, 1]) { c.beginPath(); c.arc(ex, py + s * gap, 44, s > 0 ? 0 : Math.PI, s > 0 ? Math.PI : TAU); c.closePath(); c.fill(); c.stroke(); }
+    badge(G, mix(ex + 120, ex, ez(kB)), mix(top - 70, py - gap - 62, ez(kB)), 'B1', '#ffe066', 18);
+    if (mg) badge(G, mix(ex + 170, ex, ez(kM)), mix(566, py + gap + 62, ez(kM)), 'Mg', '#8fd0ff', 18); else badge(G, ex, py + gap + 62, 'Mg', '#8fd0ff', 15, .85);
+    G.flow(Math.round(2 + 7 * open), 5, u => [px + u * (mx - 100 - px), py + Math.sin(u * 6) * 3 * open], .3 * (.25 + open), (x, y) => { if (x < ex - 40 || open > .5) G.dot(x, y, 6, '#ffd9a0', 3); });
+    // fuel that cannot pass turns into lactic acid
+    G.flow(Math.round(8 * (1 - open)), 7, u => [px - 10 + Math.sin(u * 5) * 8, py + u * 130], .22, (x, y) => G.dot(x, y, 6, '#ff7a6a', 4));
+    G.swarm(Math.round(30 * (1 - .85 * f)), 9, px - 80, py + 118, 150, 60, (x, y) => G.dot(x, y, 6, '#ff7a6a', 3, .9), 4);
+    // mitochondrion with its cycle turning
+    c.save(); c.translate(mx, py); c.fillStyle = '#a8553a'; c.strokeStyle = '#e8a080'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 0, 124, 76, 0, 0, TAU); c.fill(); c.stroke(); c.strokeStyle = 'rgba(255,200,170,.55)'; c.lineWidth = 2.5; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * 31, -60 + Math.abs(i) * 7); c.quadraticCurveTo(i * 31 + 12, 0, i * 31, 28 - Math.abs(i) * 5); c.stroke(); }
+    c.rotate(G.t * 2.2 * open); c.strokeStyle = G.rgba('#ffe066', .35 + .65 * open); c.lineWidth = 6; c.setLineDash([18, 10]); c.beginPath(); c.arc(0, 0, 36, 0, TAU); c.stroke(); c.setLineDash([]); c.restore();
+    G.flow(Math.round(13 * open * f + 1), 3, (u, i) => { const q = -1.1 + (i % 6) * .44; return [mx + Math.cos(q) * (96 + u * 70), py + Math.sin(q) * (70 + u * 90)]; }, .35, (x, y) => G.dot(x, y, 5, '#7af0a0', 6, open));
+    bar(G, nar ? 936 : 940, top + 290, 30, 120, .16 + .78 * f * open, '#7af0a0', 'ATP');
+    lab2(G, gx, top - 40, 'Glucose enters the neuron', 'Glucose', nar ? 440 : 420, nar ? top - 42 : top - 38);
+    lab2(G, ex, py - 10, mg ? 'The gate enzyme needs thiamine and magnesium together' : 'The gate enzyme only works with thiamine on it', mg ? 'Needs B1 and magnesium' : 'Gate needs thiamine (B1)', nar ? 660 : 640, top + 62);
+    lab2(G, px, py + 150, 'Without it the fuel piles up as lactic acid', 'Lactic acid', nar ? 440 : 470, nar ? 566 : 560, 1 - .5 * f);
+    lab2(G, mx, py + 60, 'Mitochondrion: the fuel is burned for energy', 'Energy returns', nar ? 800 : 800, nar ? 566 : py + 130, open);
+    if (qm) lab2(G, qm[0], qm[1], 'Mamillary bodies and inner thalamus are hit first', 'Injured first', nar ? 120 : 150, nar ? 150 : 540);
+  };
+
+  // dantrolene: the calcium store of the muscle fiber stops leaking, the filaments let go and the heat falls
+  DR.dantro = (G, p, nar) => {
+    const c = G.ctx, f = G.k(2.6, 6.2), hot = 1 - f, y0 = nar ? 190 : 160, y1 = 520, x0 = 40, x1 = 850; G.bg('#1d1414', '#080606');
+    G.glow(450, (y0 + y1) / 2, 440, '#ff5a2a', .3 * hot * (.8 + .2 * G.pulse(1.2)));
+    c.fillStyle = '#7a2f34'; rr(c, x0, y0, x1 - x0, y1 - y0, 40); c.fill(); c.strokeStyle = '#c9858a'; c.lineWidth = 4; c.stroke();
+    c.save(); rr(c, x0 + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6, 38); c.clip();
+    const sp = mix(58, 94, f), ya = y0 + 112, yb = y1 - 14, sh = Math.sin(G.t * 31) * 1.6 * hot;
+    for (let x = x0 - 20, i = 0; x < x1 + sp; x += sp, i++) { const X = x + sh * (i % 2 ? 1 : -1); c.strokeStyle = '#f0d0c8'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(X, ya); c.lineTo(X, yb); c.stroke();
+      for (let y = ya + 10; y < yb - 4; y += 17) { c.strokeStyle = 'rgba(255,190,190,.75)'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(X - 25, y); c.lineTo(X + 25, y); c.stroke(); c.strokeStyle = '#4a1418'; c.lineWidth = 5.5; c.beginPath(); c.moveTo(X + sp / 2 - 21, y + 8); c.lineTo(X + sp / 2 + 21, y + 8); c.stroke(); } }
+    c.restore();
+    // the calcium store with its release channels
+    const sy = y0 + 18, shh = 62; c.fillStyle = '#1f5a66'; c.strokeStyle = '#7fd6e8'; c.lineWidth = 3; rr(c, x0 + 34, sy, x1 - x0 - 68, shh, 30); c.fill(); c.stroke();
+    G.swarm(Math.round(22 + 56 * f), 4, x0 + 60, sy + 12, x1 - x0 - 120, shh - 24, (x, y) => G.dot(x, y, 4, '#ffe066', 3), 3);
+    const CH = [230, 450, 670]; CH.forEach((x, j) => { G.channel(x, sy + shh, {col: '#9a8ad8', open: hot, h: 32, w: 40});
+      G.flow(Math.round(12 * hot), 5 + j, (u, i) => [x + (hsh(i + j * 9) - .5) * 190 * u, sy + shh + 14 + u * (yb - sy - shh - 30)], .5, (xx, yy) => G.dot(xx, yy, 4, '#ffe066', 4));
+      const u = ez(cl((G.lt - 1.4 - j * .35) / 1.6)); c.save(); c.translate(mix(-30, x, u), mix(y0 - 60 + j * 14, sy + shh + 2, u)); c.rotate(Math.PI / 4); c.fillStyle = '#ffb040'; c.shadowColor = '#ffb040'; c.shadowBlur = 8; c.fillRect(-7, -7, 14, 14); c.restore(); });
+    G.swarm(Math.round(64 * hot), 12, x0 + 30, ya, x1 - x0 - 60, yb - ya, (x, y) => G.dot(x, y, 3.5, '#ffe066', 3, .9), 5);
+    gauge(G, 912, nar ? 300 : 262, 34, 200, {min: 36, max: 42, lo: 36, hi: 38, v: mix(41.2, 38.2, f), name: 'Temp', fmt: v => v.toFixed(1) + ' °C', band: ''});
+    lab2(G, 560, sy + 22, 'Calcium store inside the muscle fiber', 'Calcium store', nar ? 640 : 640, y0 - 26);
+    lab2(G, CH[0], sy + shh + 4, 'Release channel: dantrolene closes it', 'Dantrolene closes the channel', nar ? 250 : 240, y0 - 26, cl(G.lt - 1.2));
+    lab2(G, 450, (ya + yb) / 2 + 30, 'With less calcium the filaments let go: less heat, less muscle breakdown', 'Muscle lets go: less heat', nar ? 440 : 450, nar ? 566 : 560, f);
+  };
+
+  // acyclovir: switched on only inside infected cells, then it ends the copy of the viral DNA
+  DR.acy = (G, p, nar) => {
+    const c = G.ctx, kAct = G.k(1.8, 3.2), tS = 4.6, grow = cl(G.lt / tS), kS = G.k(tS, tS + .6), top = nar ? 250 : 220; G.bg('#181522', '#07060b');
+    G.cell(290, top, 240, 118, {fill: '#8a5a78', edge: '#c07a9a', nx: .5, ny: .15, nr: .36, wob: .03}); G.cell(790, top, 170, 110, {fill: '#6a6a94', edge: '#9a9ad0', nx: .25, nr: .36, wob: .03});
+    const nV = Math.round(3 + 6 * grow); for (let i = 0; i < nV; i++) { const x = 120 + hsh(i * 2 + 5) * 230, y = top - 70 + hsh(i * 7 + 1) * 130; hexa(c, x + Math.sin(G.t + i) * 3, y + Math.cos(G.t * .8 + i) * 3, 13, '#ff7a5a', .95, i); G.dot(x + Math.sin(G.t + i) * 3, y + Math.cos(G.t * .8 + i) * 3, 4, '#5a1420'); }
+    // the viral enzyme that switches the drug on
+    const ex = 250, ey = top + 10; enz(c, ex, ey, 24, '#ffd34a', -1.2 + Math.sin(G.t * 4) * .15, .5);
+    G.flow(7, 3, u => [150 + u * 100, top - 190 + u * 190], .3, (x, y, i, u) => G.dot(x, y, 6, '#c88aff', u > .85 ? 10 : 2, u > .85 ? 1 : .55));
+    G.flow(6, 6, u => [740 + u * 60 + Math.sin(u * 9) * 20, top - 190 + u * 230], .28, (x, y) => G.dot(x, y, 6, '#c88aff', 0, .5));
+    G.swarm(7, 13, 700, top - 60, 190, 120, (x, y) => G.dot(x, y, 6, '#c88aff', 0, .4), 5);
+    G.flow(Math.round(5 * kAct * (1 - kS)), 9, u => [ex + 10 + u * 60, ey + 20 + u * (nar ? 185 : 200)], .4, (x, y) => G.dot(x, y, 6, '#d8a8ff', 10));
+    // the viral DNA being copied: template below, new strand built bead by bead until acyclovir goes in
+    const dy = nar ? 470 : 470, dx0 = 70, st = 31, N = 22, stop = 13, nb = Math.min(stop, Math.floor(grow * (stop + .99)));
+    c.strokeStyle = '#6a7a9a'; c.lineWidth = 5; c.beginPath(); c.moveTo(dx0 - 14, dy + 18); c.lineTo(dx0 + N * st, dy + 18); c.stroke();
+    for (let i = 0; i < N; i++) { const x = dx0 + i * st; c.strokeStyle = 'rgba(150,170,200,.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, dy + 18); c.lineTo(x, dy + 6); c.stroke(); if (i < nb) G.dot(x, dy - 2, 10, ['#7ad0ff', '#7af0a0', '#ffd34a', '#ff9a7a'][i * 7 % 4]); else if (i === stop && kS > 0) G.dot(x, dy - 2, 11, '#c88aff', 12, kS); else { c.strokeStyle = 'rgba(150,170,200,.3)'; c.setLineDash([3, 4]); c.beginPath(); c.arc(x, dy - 2, 9, 0, TAU); c.stroke(); c.setLineDash([]); } }
+    c.strokeStyle = '#e6eef4'; c.lineWidth = 3; c.beginPath(); c.moveTo(dx0 - 4, dy - 2); c.lineTo(dx0 + Math.max(0, nb - 1 + kS) * st, dy - 2); c.globalAlpha = .35; c.stroke(); c.globalAlpha = 1;
+    const hx = dx0 + (nb + (kS > 0 ? 1 : 0)) * st + 4; c.fillStyle = kS > .5 ? '#6a7480' : '#5fe08a'; c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 2; c.beginPath(); c.ellipse(hx + 14, dy + 2, 26, 30, 0, 0, TAU); c.globalAlpha = .9; c.fill(); c.stroke(); c.globalAlpha = 1; if (kS > .5) cross(c, hx + 14, dy + 2, 11, kS);
+    bar(G, 936, nar ? 452 : 440, 30, 100, .12 + .8 * grow * (1 - .92 * G.k(tS, tS + 2)), '#ff7a5a', 'New|virus');
+    lab2(G, ex, ey, 'A viral enzyme switches the drug on: only in infected cells', 'Virus enzyme switches it on', nar ? 300 : 290, nar ? 118 : 96, kAct);
+    lab2(G, 800, top + 40, 'Healthy cell: no viral enzyme, so the drug stays off', 'Healthy cell: drug stays off', nar ? 680 : 700, nar ? 404 : 376);
+    lab2(G, dx0 + stop * st, dy - 2, 'Acyclovir goes in and the chain ends: no more viral DNA', 'Chain ends: copying stops', nar ? 430 : 470, nar ? 566 : 556, kS);
+    if (G.lab && kS < .3) lab2(G, dx0 + 2 * st, dy + 18, 'Viral DNA being copied', 'Viral DNA', 150, nar ? 566 : 556, 1 - kS * 3);
+  };
+
+  // targeted and immune therapy at a brain metastasis
+  DR.target = (G, p, nar) => {
+    const c = G.ctx, f = G.k(2.4, 6), kI = G.k(3.2, 6.6), vy = nar ? 176 : 138; G.bg('#161a20', '#06080b');
+    G.tube(30, 970, vy, 32, {wt: 14});
+    G.flow(8, 11, (u, i) => [30 + u * 940, vy + (hsh(i) - .5) * 40], .07, (x, y, i) => G.rbc(x, y, 11, G.t + i));
+    G.flow(14, 4, (u, i) => [30 + u * 940, vy + (hsh(i * 3) - .5) * 48], .06, (x, y) => G.dot(x, y, 6, '#7af0a0', 6));
+    // tumor cells with a growth switch stuck on
+    const T = [[130, 452, 74], [318, 486, 66], [262, 352, 62]], sc = 1 - .3 * f;
+    T.forEach((q, i) => { G.cell(q[0], q[1], q[2] * sc, q[2] * sc * .9, {fill: '#8a5aa8', edge: '#4a2a68', nr: .42, seed: i + 2}); const sx = q[0] + (i === 2 ? 0 : (i ? 30 : -10)), sy = q[1] - q[2] * sc * .9; c.fillStyle = '#ffd34a'; rr(c, sx - 6, sy - 16, 12, 26, 4); c.fill(); c.strokeStyle = '#7a5a10'; c.lineWidth = 1.5; c.stroke();
+      const on = (1 - f) * (.5 + .5 * Math.sin(G.t * 9 + i * 2)); G.glow(sx, sy + 12, 34, '#ffe066', .7 * on); if (f > .35) { G.dot(sx, sy - 18, 7, '#7af0a0', 8); } });
+    G.flow(9, 9, (u, i) => { const q = T[i % 3], sx = q[0] + (i % 3 === 2 ? 0 : (i % 3 ? 30 : -10)); return [mix(140 + (i % 5) * 50, sx, ez(u)), mix(vy + 46, q[1] - q[2] * sc * .9 - 18, ez(u))]; }, .22, (x, y) => G.dot(x, y, 6, '#7af0a0', 6));
+    // a T cell held back by a brake; an antibody takes the brake off
+    const tx = 660, ty = nar ? 456 : 440, ta = 1 - .65 * G.k(4.6, 7); c.save(); c.globalAlpha = ta; G.cell(tx + 116, ty, 92 * (1 - .2 * G.k(4.6, 7)), 82 * (1 - .2 * G.k(4.6, 7)), {fill: '#8a5aa8', edge: '#4a2a68', nr: .42, seed: 9}); c.restore();
+    G.wbc(tx - 54 + 10 * kI, ty, 44);
+    c.save(); c.globalAlpha = 1 - kI; c.strokeStyle = '#ff5a5a'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(tx - 8, ty); c.lineTo(tx + 22, ty); c.stroke(); c.restore();
+    Yab(c, mix(tx + 10, tx + 6, kI), mix(vy + 60, ty - 30, ez(kI)), '#7fd0ff', cl(G.lt - 2.4), Math.PI, 1.3);
+    G.flow(Math.round(10 * G.k(4.2, 5.6)), 13, (u, i) => [tx + u * 70, ty + (hsh(i) - .5) * 50 * u], .7, (x, y) => G.dot(x, y, 4, '#ffe066', 5));
+    lab2(G, 420, vy + 30, 'Small targeted drugs cross from the blood into the brain', 'Drug crosses into the brain', nar ? 560 : 560, nar ? 262 : 222);
+    lab2(G, T[2][0], T[2][1] - T[2][2] * sc * .9 - 4, 'Growth switch stuck on (EGFR, ALK, BRAF, HER2): the drug turns it off', 'Growth switch turned off', nar ? 290 : 330, nar ? 566 : 566, f);
+    lab2(G, tx + 6, ty - 8, 'Immune therapy takes the brake off the T cell, which attacks', 'Brake off: the T cell attacks', nar ? 700 : 700, nar ? 340 : 330, kI);
+  };
+
+  // vorasidenib: the mutant IDH enzyme stops making 2-HG
+  DR.idh = (G, p, nar) => {
+    const c = G.ctx, kD = G.k(1.4, 3), f = G.k(2.8, 6.4), cy = nar ? 380 : 350, cx = 520; G.bg('#171a16', '#060806');
+    const vy = nar ? 150 : 112; G.tube(20, 400, vy, 24, {wt: 11}); G.flow(4, 11, (u, i) => [20 + u * 380, vy + (hsh(i) - .5) * 26], .08, (x, y, i) => G.rbc(x, y, 9, G.t + i)); G.flow(7, 4, (u, i) => [20 + u * 380, vy + (hsh(i * 3) - .5) * 30], .07, (x, y) => G.dot(x, y, 5, '#7af0a0', 5));
+    // the tumor cell with its arms
+    c.strokeStyle = '#6a5a8a'; c.lineCap = 'round'; [[-1, -.5], [-.95, .55], [.2, 1], [1, .4], [.9, -.75], [-.1, -1]].forEach((d, i) => { c.lineWidth = 26; c.beginPath(); c.moveTo(cx + d[0] * 220, cy + d[1] * 120); c.quadraticCurveTo(cx + d[0] * 360 + Math.sin(i) * 20, cy + d[1] * 190, cx + d[0] * 470, cy + d[1] * 230 + Math.cos(i) * 20); c.stroke(); });
+    G.cell(cx, cy, 300, 160, {fill: '#7a6a9a', edge: '#b8a8d8', nx: .48, ny: .05, nr: .4, wob: .04});
+    const ex = cx - 150, ey = cy + 6, nx = cx + .48 * 300, ny = cy + 8;
+    enz(c, ex, ey, 30, '#ff7a6a', 0, .25 + .35 * (1 - kD));
+    G.flow(Math.round(7 * (1 - .8 * f)), 5, u => [ex - 130 + u * 110, ey - 40 + u * 40], .35, (x, y) => G.dot(x, y, 5, '#7ad0ff', 3));
+    G.flow(Math.round(14 * (1 - .93 * f)), 7, (u, i) => [ex + 30 + u * (nx - ex - 70), ey + Math.sin(u * 7 + i) * 26], .3, (x, y) => G.dot(x, y, 5, '#ff5a5a', 5));
+    G.swarm(Math.round(44 * (1 - .93 * f)), 5, nx - 100, ny - 80, 200, 160, (x, y) => G.dot(x, y, 5, '#ff5a5a', 4, .9), 6);
+    // marks on the DNA that keep the cell from maturing
+    c.save(); c.globalAlpha = 1 - .85 * f; for (let i = 0; i < 9; i++) { const a = i * .7 + 1, r = 22 + (i % 3) * 12; c.fillStyle = '#1a0a0a'; c.beginPath(); c.arc(nx + Math.cos(a) * r, ny + Math.sin(a) * r * .8, 5, 0, TAU); c.fill(); } c.restore();
+    G.flow(kD < 1 ? 5 : 2, 8, u => [mix(200, ex + 16, ez(u)), mix(vy + 30, ey, ez(u))], .3, (x, y) => G.dot(x, y, 6, '#7af0a0', 6)); if (kD > .7) { G.dot(ex + 16, ey, 8, '#7af0a0', 8); cross(c, ex + 16, ey, 10, kD); }
+    bar(G, 936, nar ? 250 : 230, 30, 130, 1 - .93 * f, '#ff5a5a', '2-HG');
+    lab2(G, ex - 8, ey - 22, 'Mutant IDH enzyme turns normal fuel into 2-HG', 'Mutant IDH makes 2-HG', nar ? 180 : 170, nar ? 566 : 560, 1 - .5 * f);
+    lab2(G, nx, ny - 40, '2-HG piles up and keeps the cell young and dividing', '2-HG keeps it growing', nar ? 700 : 700, nar ? 240 : 170, 1 - f);
+    lab2(G, nx, ny - 40, 'With 2-HG gone the cell can mature: growth slows', 'Growth slows', nar ? 720 : 700, nar ? 240 : 170, G.k(5.6, 7));
+    if (f > .85) pill(G, nar ? 900 : 915, (nar ? 250 : 230) + 156, nar ? '90% less' : 'over 90% less', '#8fe6ae', 13);
+    lab2(G, ex + 16, ey, 'Vorasidenib enters the brain and blocks the enzyme', 'Vorasidenib blocks it', nar ? 660 : 650, nar ? 566 : 560, f);
+  };
+
+  // anti-amyloid antibody: it tags the plaque, microglia clear it; amyloid in the vessel wall can leak (ARIA)
+  DR.abeta = (G, p, nar) => {
+    const c = G.ctx, kT = G.k(1.4, 3.2), kM = G.k(2.6, 4.8), f = G.k(3.6, 7.4), kL = G.k(5.6, 7.4), vy = nar ? 176 : 138; G.bg('#1c1814', '#080705');
+    G.glow(720, vy + 70, 120, '#6ab0ff', .5 * kL); G.tube(30, 970, vy, 30, {wt: 14});
+    for (let i = 0; i < 16; i++) G.dot(650 + i * 9.5, vy + 30 + 7 + (i % 2) * 4, 4.5, '#e8a040', 0, 1 - .6 * f);
+    G.flow(Math.round(8 * kL), 12, (u, i) => [660 + (i % 6) * 24, vy + 46 + u * 70], .3, (x, y, i, u) => G.dot(x, y, 4, '#8fd0ff', 3, 1 - u));
+    G.flow(7, 11, (u, i) => [30 + u * 940, vy + (hsh(i) - .5) * 36], .07, (x, y, i) => G.rbc(x, y, 10, G.t + i));
+    G.flow(10, 4, (u, i) => [30 + u * 940, vy + (hsh(i * 3) - .5) * 40], .06, (x, y, i) => Yab(c, x, y, '#8fd0ff', .95, i, .8));
+    [[110, 520], [470, 540], [900, 520]].forEach((q, i) => { c.strokeStyle = '#8a6a8a'; c.lineWidth = 5; c.lineCap = 'round'; for (let j = 0; j < 5; j++) { const a = j * 1.3 + i; c.beginPath(); c.moveTo(q[0], q[1]); c.quadraticCurveTo(q[0] + Math.cos(a) * 50, q[1] + Math.sin(a) * 30 - 20, q[0] + Math.cos(a + .3) * 95, q[1] + Math.sin(a + .3) * 60 - 30); c.stroke(); } G.cell(q[0], q[1], 34, 30, {fill: '#b08aa8', edge: '#6a4a6a', seed: i + 1}); });
+    const P = [[250, nar ? 400 : 380, 58], [585, nar ? 420 : 400, 70], [800, nar ? 386 : 360, 46]], s = 1 - .72 * f;
+    P.forEach((q, i) => { for (let j = 0; j < 70; j++) { const a = hsh(j * 3 + i) * TAU, r = Math.sqrt(hsh(j * 7 + i * 3)) * q[2] * s; G.dot(q[0] + Math.cos(a) * r, q[1] + Math.sin(a) * r * .85, 5 + hsh(j) * 4, j % 5 ? '#e8a040' : '#b87020', 0, .9); }
+      for (let j = 0; j < 5; j++) { const a = j * 1.26 + i, r = q[2] * s + 8; Yab(c, q[0] + Math.cos(a) * r, q[1] + Math.sin(a) * r * .85, '#8fd0ff', kT, a + Math.PI / 2 + Math.PI, .9); }
+      // a microglial cell moves in and eats
+      const a0 = 2.4 + i * 1.9, d = mix(q[2] + 130, q[2] * s * .75 + 8, kM), mx = q[0] + Math.cos(a0) * d, my = q[1] + Math.sin(a0) * d * .8; c.strokeStyle = '#7fae8a'; c.lineWidth = 4; c.lineCap = 'round'; for (let j = 0; j < 7; j++) { const a = j * .9 + Math.sin(G.t * 1.5 + j) * .2; c.beginPath(); c.moveTo(mx, my); c.lineTo(mx + Math.cos(a) * 44, my + Math.sin(a) * 40); c.stroke(); }
+      G.cell(mx, my, 24, 21, {fill: '#7fae8a', edge: '#3a6a4a', seed: i + 5, nr: .4}); for (let j = 0; j < Math.round(5 * f); j++) G.dot(mx + (hsh(j + i) - .5) * 22, my + (hsh(j * 3 + i) - .5) * 18, 3.5, '#e8a040'); });
+    G.flow(Math.round(6 * (1 - kT)) + 1, 9, (u, i) => { const q = P[i % 3]; return [mix(q[0] - 60 + (i % 4) * 40, q[0], u), mix(vy + 44, q[1] - q[2] * s, u)]; }, .25, (x, y, i) => Yab(c, x, y, '#8fd0ff', .9, i, .8));
+    bar(G, 40, nar ? 300 : 280, 30, 120, 1 - .72 * f, '#e8a040', 'Amyloid');
+    lab2(G, P[0][0] + 20, P[0][1] - P[0][2] * s, 'The antibody sticks to the amyloid plaque', 'Antibody tags the plaque', nar ? 330 : 330, nar ? 290 : 250, kT);
+    lab2(G, P[1][0] + Math.cos(4.3) * (P[1][2] * s * .75 + 8), P[1][1] + Math.sin(4.3) * (P[1][2] * s * .75 + 8) * .8, 'Microglia eat the tagged amyloid', 'Microglia clear it', nar ? 520 : 470, nar ? 566 : 566, kM);
+    lab2(G, 720, vy + 40, 'Amyloid in vessel walls can leak as it is pulled out: ARIA on MRI', 'Vessel wall can leak: ARIA', nar ? 700 : 760, nar ? 290 : 250, kL);
+  };
+
+  // anti-CD20 antibody: B cells are removed, the attacks on myelin stop
+  DR.cd20 = (G, p, nar) => {
+    const c = G.ctx, kT = G.k(1.2, 2.8), f = G.k(3, 6.6), top = nar ? 150 : 110; G.bg('#141a22', '#06090d');
+    c.fillStyle = 'rgba(120,24,34,.3)'; c.strokeStyle = '#b5555f'; c.lineWidth = 6; rr(c, 24, top, 440, 560 - top, 26); c.fill(); c.stroke();
+    G.swarm(9, 4, 50, top + 20, 380, 540 - top - 40, (x, y, i) => G.rbc(x, y, 10, G.t + i, '#c8242c', .5), 8);
+    const B = [[110, top + 80], [250, top + 60], [370, top + 120], [150, top + 210], [300, top + 240], [390, top + 330]];
+    B.forEach((q, i) => { const a = 1 - f * (.9 + .1 * hsh(i)), x = q[0] + Math.sin(G.t * .8 + i) * 5, y = q[1] + Math.cos(G.t * .7 + i * 2) * 5; if (a < .04) return; c.save(); c.globalAlpha = a; c.strokeStyle = '#ffd34a'; c.lineWidth = 3; for (let j = 0; j < 6; j++) { const q2 = j * TAU / 6 + i; c.beginPath(); c.moveTo(x + Math.cos(q2) * 28, y + Math.sin(q2) * 28); c.lineTo(x + Math.cos(q2) * 38, y + Math.sin(q2) * 38); c.stroke(); G.dot(x + Math.cos(q2) * 40, y + Math.sin(q2) * 40, 4, '#ffd34a'); }
+      G.cell(x, y, 30, 29, {fill: '#7f8fe0', edge: '#3a4a9a', nr: .6, seed: i + 1}); for (let j = 0; j < 3; j++) { const q2 = (j * 2) * TAU / 6 + i; Yab(c, x + Math.cos(q2) * 54, y + Math.sin(q2) * 54, '#7af0e0', kT, q2 - Math.PI / 2, .85); } c.restore(); });
+    [[90, top + 330], [230, top + 370], [320, top + 150]].forEach((q, i) => G.cell(q[0] + Math.sin(G.t * .6 + i) * 4, q[1], 22, 21, {fill: '#6ac08a', edge: '#2a6a4a', nr: .6, seed: i + 7}));
+    G.flow(Math.round(7 * (1 - kT)), 6, (u, i) => [mix(-10, B[i % 6][0], u), mix(top - 30 + i * 30, B[i % 6][1] - 50, u)], .3, (x, y, i) => Yab(c, x, y, '#7af0e0', .9, i));
+    // a nerve fiber with its myelin: one old scar, and attacks that die away
+    const ay = nar ? 440 : 420; c.strokeStyle = '#e8d8a0'; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(520, ay); c.lineTo(980, ay); c.stroke();
+    for (let i = 0; i < 4; i++) { const x = 528 + i * 113, sc = i === 1; c.fillStyle = sc ? 'rgba(242,234,210,.35)' : '#f2ead2'; c.strokeStyle = '#a89a70'; c.lineWidth = 2; rr(c, x, ay - 34, 100, 68, 30); c.fill(); if (sc) c.setLineDash([5, 6]); c.stroke(); c.setLineDash([]); if (!sc) { c.strokeStyle = 'rgba(168,154,112,.5)'; c.lineWidth = 1.5; for (const d of [10, 20]) { rr(c, x + d * .6, ay - 34 + d * .55, 100 - d * 1.2, 68 - d * 1.1, 24); c.stroke(); } } }
+    G.flow(Math.round(9 * (1 - f)), 12, (u, i) => [mix(470, 620 + (i % 4) * 90, u), mix(top + 60 + (i % 3) * 60, ay - 34, u)], .25, (x, y, i) => G.wbc(x, y, 12, .95, i % 2 ? '#b8c0f0' : '#b8e8c8'));
+    G.glow(700, ay, 110, '#ff6a4a', .35 * (1 - f) * (.7 + .3 * G.pulse(1)));
+    bar(G, 936, nar ? 220 : 200, 30, 120, 1 - .95 * f, '#ff8a5a', 'New|lesions');
+    lab2(G, B[1][0] + 34, B[1][1] - 20, 'B cells carry the CD20 marker', 'B cells: CD20 marker', nar ? 250 : 250, nar ? 124 : 84, 1 - f);
+    lab2(G, B[3][0], B[3][1], 'The antibody tags them and they are removed for months', 'Tagged and removed', nar ? 250 : 250, nar ? 574 : 574, f);
+    lab2(G, 690, ay - 40, 'Far fewer attacks on myelin: almost no new lesions', 'Attacks on myelin stop', nar ? 730 : 740, nar ? 330 : 290, f);
+    lab2(G, 528 + 113 + 50, ay + 30, 'Old scars stay, so it is started early', 'Old scars stay', nar ? 740 : 740, nar ? 530 : 510);
+    lab2(G, 230, top + 370, 'T cells are spared', 'T cells stay', nar ? 250 : 250, nar ? 520 : 520, f);
+  };
+
+  // aspirin: the enzyme inside the platelet that makes thromboxane is switched off, so fewer platelets pile onto a cracked plaque
+  DR.asa = (G, p, nar) => {
+    const c = G.ctx, kP = G.k(.4, 2.4), kA = G.k(1.8, 3.2), f = G.k(2.8, 6.4), vy = nar ? 186 : 152, vr = 48, px = 640; G.bg('#1c1418', '#07060a');
+    G.tube(30, 970, vy, vr, {wt: 12});
+    // the plaque with a crack in its cap
+    c.fillStyle = '#efe2c0'; c.beginPath(); c.moveTo(px - 150, vy + vr + 2); c.quadraticCurveTo(px, vy + vr - 62, px + 150, vy + vr + 2); c.closePath(); c.fill();
+    c.fillStyle = '#e8b83a'; c.beginPath(); c.moveTo(px - 112, vy + vr + 2); c.quadraticCurveTo(px, vy + vr - 44, px + 112, vy + vr + 2); c.closePath(); c.fill();
+    c.strokeStyle = '#5a1418'; c.lineWidth = 3; c.beginPath(); c.moveTo(px - 8, vy + vr - 31); c.lineTo(px + 2, vy + vr - 20); c.lineTo(px - 4, vy + vr - 10); c.stroke();
+    G.flow(8, 11, (u, i) => { const x = 30 + u * 940, yo = hsh(i * 3.7) * 60 - 34; return [x, vy + Math.min(yo, vr - 44 * Math.exp(-(((x - px) / 100) ** 2)) - 14)]; }, .08, (x, y, i) => G.rbc(x, y, 12, G.t + i));
+    G.flow(12, 5, (u, i) => { const x = 30 + u * 940, yo = hsh(i * 5.1) * 66 - 36; return [x, vy + Math.min(yo, vr - 44 * Math.exp(-(((x - px) / 100) ** 2)) - 12)]; }, .07, (x, y) => G.platelet(x, y, 7, .15 * (1 - f)));
+    const nP = Math.round(5 + 13 * kP * (1 - .6 * f)); for (let i = 0; i < nP; i++) { const a = hsh(i * 3 + 2) * Math.PI, r = Math.sqrt(hsh(i * 7 + 1)) * (16 + i * 2.2); G.platelet(px - 4 + Math.cos(a) * r * 1.5, vy + vr - 34 - Math.sin(a) * r * .8, 7.5, .9 * (1 - .7 * f)); }
+    G.flow(Math.round(12 * kP * (1 - f)), 9, (u, i) => { const a = Math.PI * (1.1 + hsh(i) * .8); return [px + Math.cos(a) * u * 150, vy + vr - 36 + Math.sin(a) * u * 60]; }, .5, (x, y, i, u) => G.dot(x, y, 3.5, '#ff9a3a', 5, 1 - u));
+    // one platelet, enlarged: the enzyme, its thromboxane, and aspirin going in
+    const bx = 280, by = nar ? 440 : 420; G.cell(bx, by, 190, 104, {fill: '#d9c088', edge: '#8a6a2a', nuc: false, wob: .05});
+    for (let i = 0; i < 9; i++) G.dot(bx - 140 + hsh(i * 3) * 280, by - 60 + hsh(i * 5 + 2) * 120, 7, '#a06a9a', 0, .7);
+    const ex = bx - 40, ey = by; enz(c, ex, ey, 32, '#d8a0d8', 0, .2 + .4 * (1 - kA));
+    G.flow(Math.round(10 * (1 - .95 * f)), 6, (u, i) => [ex + 34 + u * 190, ey + (hsh(i) - .5) * 70 * u], .35, (x, y) => G.dot(x, y, 5, '#ff9a3a', 5));
+    const ax = mix(30, ex + 16, ez(kA)), ay = mix(by + 120, ey, ez(kA)); badge(G, ax, ay, 'A', '#f2f2f2', 11); if (kA > .8) cross(c, ex + 16, ey, 13, kA);
+    bar(G, nar ? 936 : 940, nar ? 420 : 400, 30, 120, 1 - .95 * f, '#ff9a3a', 'Thrombo-|xane');
+    lab2(G, px - 4, vy + vr - 50, 'Cracked plaque: platelets stick and call for more with thromboxane', 'Platelets pile on the plaque', nar ? 620 : 600, nar ? 292 : 262, 1 - .6 * f);
+    lab2(G, ex, ey, 'Aspirin switches off the enzyme that makes thromboxane, for the life of the platelet', 'Aspirin blocks this enzyme', nar ? 330 : 360, nar ? 566 : 562, kA);
+    lab2(G, px + 30, vy + vr - 30, 'Fewer platelets join: the clot stops growing', 'The clot stops growing', nar ? 700 : 760, nar ? 350 : 310, f);
+    G.text(bx + 60, by - 122, 'One platelet, enlarged', {fs: 14 * tk(G), col: '#d9c9a0', w: 600, raw: 1});
+  };
+
+  // clot prevention in a weak leg: sleeves squeeze the calf in turn and push the pooled blood up past the valves
+  DR.dvt = (G, p, nar) => {
+    const c = G.ctx, kC = G.k(.8, 2.4), kP = G.k(2.6, 3.6), kW = G.k(3.4, 5), vy = nar ? 380 : 350, x0 = 60, x1 = 940; G.bg('#161a22', '#06080c');
+    const wave = (G.t * .45) % 1, CH = [0, 1, 2].map(j => ({a: x0 + 60 + j * 268, b: x0 + 60 + j * 268 + 246, on: kP * ez(cl(1 - Math.abs(wave - (.2 + j * .25)) / .2))}));
+    const sq = x => CH.reduce((m, h) => Math.max(m, h.on * ez(cl(Math.min(x - h.a, h.b - x) / 50))), 0), R = x => 27 - 13 * sq(x);
+    // the calf cut lengthwise: skin, fat, muscle, the bone above, the deep vein in the middle
+    const bulge = x => Math.sin(cl((x - x0) / (x1 - x0)) * Math.PI), tp = x => vy - 130 - 30 * bulge(x) + 10 * sq(x), bt = x => vy + 112 + 54 * bulge(x) - 10 * sq(x);
+    const shape = d => { c.beginPath(); for (let x = x0; x <= x1; x += 10) x === x0 ? c.moveTo(x, tp(x) + d) : c.lineTo(x, tp(x) + d); for (let x = x1; x >= x0; x -= 10) c.lineTo(x, bt(x) - d); c.closePath(); };
+    c.fillStyle = '#ecd9a0'; shape(0); c.fill(); c.save(); shape(0); c.clip(); c.strokeStyle = SKIN; c.lineWidth = 14; shape(0); c.stroke(); c.strokeStyle = SKIND; c.lineWidth = 3; shape(0); c.stroke();
+    const mg = c.createLinearGradient(0, vy - 150, 0, vy + 170); mg.addColorStop(0, '#b85858'); mg.addColorStop(.5, '#a04248'); mg.addColorStop(1, '#7c3038'); c.fillStyle = mg; shape(17); c.fill();
+    shape(17); c.clip(); c.strokeStyle = 'rgba(70,14,24,.32)'; c.lineWidth = 1.6; for (let k = -6; k < 12; k++) { c.beginPath(); for (let x = x0; x <= x1; x += 20) { const y = vy - 110 + k * 22 + (k < 5 ? -1 : 1) * bulge(x) * (6 + Math.abs(k - 5) * 5); x === x0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+    const bg = c.createLinearGradient(0, vy - 124, 0, vy - 80); bg.addColorStop(0, '#f4efe0'); bg.addColorStop(.5, '#e2d7bd'); bg.addColorStop(1, '#cbbd9c'); c.fillStyle = bg; c.strokeStyle = '#a89878'; c.lineWidth = 2; c.beginPath(); for (let x = x0 - 10; x <= x1 + 10; x += 10) { const y = tp(x) + 34; x === x0 - 10 ? c.moveTo(x, y) : c.lineTo(x, y); } for (let x = x1 + 10; x >= x0 - 10; x -= 10) c.lineTo(x, tp(x) + 72); c.closePath(); c.fill(); c.stroke(); c.restore();
+    // the deep vein, squeezed under an inflated chamber, with its valves
+    const vg = c.createLinearGradient(0, vy - 28, 0, vy + 28); vg.addColorStop(0, '#5a2a52'); vg.addColorStop(.5, '#3a1436'); vg.addColorStop(1, '#4a2046'); c.fillStyle = vg; c.beginPath(); for (let x = x0; x <= x1; x += 8) x === x0 ? c.moveTo(x, vy - R(x)) : c.lineTo(x, vy - R(x)); for (let x = x1; x >= x0; x -= 8) c.lineTo(x, vy + R(x)); c.closePath(); c.fill(); c.strokeStyle = '#8a9ae0'; c.lineWidth = 4; c.stroke();
+    const VX = [x0 + 190, x0 + 458, x0 + 726]; VX.forEach((x, j) => { const push = CH[j].on, open = Math.max(.1, kP ? push : .28), r = R(x); c.strokeStyle = '#d8dcff'; c.lineWidth = 3.5; c.lineCap = 'round'; for (const sgn of [-1, 1]) { c.beginPath(); c.moveTo(x, vy + sgn * r); c.quadraticCurveTo(x + 10, vy + sgn * r * (.35 + .55 * open), x + 34, vy + sgn * r * (.06 + .72 * open)); c.stroke(); } });
+    const cells = (n, sp, a, seed) => G.flow(n, seed, (u, i) => { const x = x0 + u * (x1 - x0); return [x, vy + (hsh(i * 3 + seed) - .5) * R(x) * 1.3]; }, sp, (x, y, i) => G.rbc(x, y, 8, G.t + i, '#8a2a4a', a));
+    cells(20, .012, 1 - kP, 4); cells(20, .2, kP, 9);
+    // a clot starting in the pocket behind a valve, washed away once the blood moves
+    const ca = kC * (1 - kW); if (ca > .03) { c.save(); c.globalAlpha = ca; c.fillStyle = '#2a060c'; c.beginPath(); c.ellipse(VX[1] + 16, vy + R(VX[1]) - 8, 16 * kC, 8 * kC, -.3, 0, TAU); c.fill(); c.restore(); }
+    // the sleeve: three chambers that fill one after another from the ankle up
+    CH.forEach((h, j) => { for (const top of [1, 0]) { const hh = 20 + 16 * h.on; c.fillStyle = G.mix('#3d566e', '#7fb8ea', h.on); c.strokeStyle = '#a8c8e8'; c.lineWidth = 2; c.beginPath(); for (let x = h.a; x <= h.b; x += 10) { const y = top ? tp(x) - 4 : bt(x) + 4; x === h.a ? c.moveTo(x, y) : c.lineTo(x, y); } for (let x = h.b; x >= h.a; x -= 10) c.lineTo(x, top ? tp(x) - 4 - hh : bt(x) + 4 + hh); c.closePath(); c.globalAlpha = .35 + .65 * kP; c.fill(); c.stroke(); c.globalAlpha = 1; } });
+    CH.forEach(h => { if (h.on > .25) for (let i = 0; i < 3; i++) { const x = h.b + 16 + i * 16; c.strokeStyle = G.rgba('#8fd0ff', h.on * (1 - i * .28)); c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 6, vy - 8); c.lineTo(x, vy); c.lineTo(x - 6, vy + 8); c.stroke(); } });
+    bar(G, 950, nar ? 150 : 110, 26, 90, .1 + .85 * kP, '#8fd0ff', 'Flow');
+    G.text(x0 + 6, bt(x0) + 62, 'Ankle', {fs: 14 * tk(G), col: '#b9c8d4', al: 'left', raw: 1}); G.text(x1 - 6, bt(x1) + 62, 'Knee', {fs: 14 * tk(G), col: '#b9c8d4', al: 'right', raw: 1});
+    lab2(G, VX[1] + 16, vy + R(VX[1]) - 8, 'A weak leg does not pump: blood pools behind the valves and starts to clot', 'Blood pools and clots', nar ? 480 : 480, nar ? 566 : 566, 1 - kP);
+    lab2(G, CH[0].a + 120, tp(CH[0].a + 120) - 20, 'Sleeves squeeze the calf in turn, from the ankle up', 'Sleeves squeeze in turn', nar ? 300 : 300, nar ? 130 : 96, kP);
+    lab2(G, VX[2] + 20, vy - R(VX[2]) * .4, 'Valves let the blood go up only', 'Valves: one way up', nar ? 660 : 700, nar ? 566 : 566, kP);
+  };
+
+  // the teratoma behind anti-NMDA receptor encephalitis: its nerve tissue starts the antibody, removing it stops the supply
+  DR.terat = (G, p, nar) => {
+    const c = G.ctx, kAb = G.k(1, 3), f = G.k(3.8, 6.6), tx = 210, ty = nar ? 380 : 350, my = nar ? 470 : 450; G.bg('#1a161c', '#070609');
+    // the teratoma: fat, hair, a tooth and a patch of nerve tissue
+    c.save(); c.globalAlpha = 1 - .82 * f; G.cell(tx, ty, 160, 136, {fill: '#c9a58a', edge: '#7a5a3a', nuc: false, wob: .05});
+    for (let i = 0; i < 6; i++) G.dot(tx - 90 + hsh(i * 3) * 90, ty + 10 + hsh(i * 5) * 80, 16, '#f0d878', 0, .9);
+    c.strokeStyle = '#3a2a20'; c.lineWidth = 2; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(tx - 100 + i * 12, ty - 70); c.bezierCurveTo(tx - 80 + i * 14, ty - 20, tx - 120 + i * 10, ty - 10, tx - 70 + i * 12, ty + 20); c.stroke(); }
+    c.fillStyle = '#f7f3e6'; c.strokeStyle = '#b9ad94'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(tx + 10, ty + 50); c.quadraticCurveTo(tx + 30, ty + 30, tx + 50, ty + 50); c.lineTo(tx + 44, ty + 96); c.lineTo(tx + 30, ty + 70); c.lineTo(tx + 16, ty + 96); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#e8a9b6'; c.strokeStyle = '#a85a70'; c.lineWidth = 2; c.beginPath(); c.ellipse(tx + 60, ty - 50, 64, 44, .2, 0, TAU); c.fill(); c.stroke(); for (let i = 0; i < 3; i++) G.channel(tx + 22 + i * 38, ty - 60 + i * 6, {col: '#4aa8d8', open: .6, h: 26, w: 26});
+    c.restore(); if (f > .3) { c.save(); c.globalAlpha = f; c.strokeStyle = '#8fd0ff'; c.lineWidth = 2.5; c.setLineDash([8, 8]); c.beginPath(); c.ellipse(tx, ty, 166, 142, 0, 0, TAU); c.stroke(); c.setLineDash([]); c.restore(); }
+    // an immune cell meets the nerve tissue and makes the antibody
+    const bx = 430, by = nar ? 280 : 240; G.cell(bx, by, 34, 32, {fill: '#7f8fe0', edge: '#3a4a9a', nr: .6, seed: 3, alpha: 1 - .5 * f});
+    G.flow(Math.round(12 * kAb * (1 - .85 * f)), 5, (u, i) => [mix(bx + 30, 620 + (i % 5) * 70, u), mix(by, my - 40, u) - Math.sin(u * Math.PI) * 60], .22, (x, y, i) => Yab(c, x, y, '#ff6a7a', .95, i));
+    // a synapse in the brain: the antibody caps the receptors and they are pulled inside
+    G.membrane(560, my, 980, my, {}); const cap = kAb * (1 - .8 * f);
+    for (let i = 0; i < 5; i++) { const x = 620 + i * 72, hit = i < Math.round(5 * cap); G.channel(x, my + (hit ? 18 : 0), {col: '#4aa8d8', open: hit ? .05 : .7 + .3 * Math.sin(G.t * 3 + i), alpha: hit ? .55 : 1}); if (hit) Yab(c, x, my - 30, '#ff6a7a', 1, Math.PI); else G.flow(2, i + 3, u => [x, my - 60 + u * 110], .6, (xx, yy) => G.dot(xx, yy, 3.5, '#ffe066', 3)); }
+    bar(G, 940, nar ? 250 : 200, 30, 120, kAb * (1 - .8 * f), '#ff6a7a', 'Antibody');
+    lab2(G, tx + 60, ty - 50, 'Teratoma: it holds nerve tissue with NMDA receptors', 'Tumor with nerve tissue', nar ? 250 : 240, nar ? 150 : 110, 1 - f);
+    lab2(G, tx, ty, 'Tumor removed: the trigger is gone', 'Tumor removed', nar ? 250 : 240, nar ? 150 : 110, f);
+    lab2(G, bx, by, 'Immune cells make an antibody against those receptors', 'Antibody is made', nar ? 560 : 560, nar ? 204 : 150, kAb * (1 - f));
+    lab2(G, 620 + 72, my - 30, 'In the brain the antibody caps the same receptors and they are pulled inside', 'Brain receptors capped', nar ? 700 : 660, nar ? 566 : 562, cap);
+    lab2(G, 620 + 72 * 3, my, 'Receptors return as the antibody falls', 'Receptors return', nar ? 740 : 780, nar ? 350 : 330, G.k(5.4, 6.8));
+  };
+
+  A.t_drug = (G, p) => { const nar = (G.fk || 1) > 1.3, f = DR[p.m]; if (!f) { const g = window.CaseWalk && window.CaseWalk.anims.tx_generic; if (g) g(G, p); return; }
+    f(G, p, nar); if (G.lab) { G.title(p.tt || p.title || ''); if (p.sub) note(G, 500, nar ? 66 : 50, p.sub, '#ffe9a8'); } };
 
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();

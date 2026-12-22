@@ -128,6 +128,18 @@ T('acyA','Acyclovir and antibiotics until infection is excluded','Acyclovir and 
 T('ivmpA','Methylprednisolone 30 mg/kg IV daily (maximum 1 g)','Day 1 of 5. Many children start to wake up within 2 to 3 days.',['b_ab',{tx:'ster',target:'Myelin around the nerve fibers',title:'Methylprednisolone quiets the attack on myelin'},'<b>Methylprednisolone 30 mg/kg a day, maximum 1 g, for 3 to 5 days</b>, then prednisone tapered over 4 to 6 weeks. A shorter taper is linked to relapse.','Watch glucose, blood pressure, sleep and mood.']);
 T('ivigA','IVIG 2 g/kg in total','IVIG over 2 to 5 days.',['b_ab',{tx:'ivig',target:'Myelin around the nerve fibers',title:'IVIG: donor antibodies calm the attack'},'Second choice when steroids are not enough or cannot be given.']);
 T('plexA','Plasma exchange','Five exchanges over 10 days for the severe case.',['b_ab',{tx:'plex',target:'Myelin around the nerve fibers'},'For a child or adult who keeps getting worse in spite of steroids. It removes the antibodies against myelin directly.','If IVIG was just given, exchange washes it out: choose the order.']);
+/* the checklist steps that are about one place show that place in the head (t_points in walktx.js); the others keep the plain list */
+const HOT={csfV:[[['vent']],'Infected CSF inside the ventricles','Infected CSF'],
+ ivtV:[[['vent']],'The drug goes straight into the ventricle','Into the ventricle'],
+ pcrT:[[['midbrain'],['csf','#8fd0ff']],'Thick exudate at the base of the brain','Exudate at the base'],
+ cragC:[[['csf'],['meninges']],'Yeast and its capsule fill the CSF','Yeast in the CSF'],
+ mriT:[[['thalamus']],'Ring-shaped abscesses in the deep gray matter','Deep abscesses'],
+ artT:[[['thalamus']],'The parasite stays in cysts for life','Cysts stay for life'],
+ biopL:[[['callosum'],['vent','#8fd0ff']],'Mass beside the ventricle, crossing the corpus callosum','Mass at the corpus callosum'],
+ workL:[[['callosum'],['csf','#8fd0ff']],'By definition only in the brain, eyes, CSF or cord','Brain, eyes, CSF'],
+ csfA:[[['thalamus'],['medulla','#8fd0ff']],'Inflamed patches: white matter, thalamus, spinal cord','Inflamed patches'],
+ acyA:[[['thalamus'],['meninges']],'On day 1 infection and ADEM look the same','Infection or ADEM?']};
+for(const k in HOT){const r=W.wtx[k];if(r&&r[0]==='b_check'){r[0]='t_points';Object.assign(r[1],{hot:HOT[k][0],cap:HOT[k][1],capS:HOT[k][2]})}}
 
 /* ---------- drawn scenes for Step by step ---------- */
 const TAU=Math.PI*2,cl=x=>Math.max(0,Math.min(1,x)),rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
