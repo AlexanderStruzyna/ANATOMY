@@ -3,7 +3,7 @@
      /tools/casewalk/brainanim.html?a=b_hob&t=5&p={}   a = animation name in walkbrain.js, t = seconds into the step, p = its params (JSON), fk = phone text scale -->
 <canvas id="c" width="1000" height="600"></canvas>
 <script src="../../animlook.js"></script><script src="../../cellview.js"></script><script src="../../casewalk.js"></script>
-<script src="../../brain-sim/cellscn.js"></script><script src="../../brain-sim/walkbrain.js"></script>
+<script src="../../brain-sim/cellscn.js"></script><script src="../../brain-sim/walkbrain.js"></script><script src="../../brain-sim/walktx.js"></script>
 <script>
 const q = new URLSearchParams(location.search), cv = document.getElementById('c'), ctx = cv.getContext('2d'), ease = u => (u = Math.max(0, Math.min(1, u)), u * u * (3 - 2 * u));
 window.__draw = (a, t, p, fk) => { const G = window.CellView.kit(ctx); G.lt = t; G.t = t; G.lab = true; G.fk = fk || 1; G.p = p || {}; G.k = (x, y) => ease((G.lt - x) / (y - x)); G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
