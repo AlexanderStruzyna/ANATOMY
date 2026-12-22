@@ -300,7 +300,14 @@ function buildCases() {
   const sel = el('select', {'aria-label':'Choose a case', id:'csel'});
   for (const g of GROUPS) { const og = el('optgroup', {label:g}); SCEN.filter(s => s.g === g).forEach(s => og.append(el('option', {value:s.id}, s.title))); sel.append(og); }
   sel.onchange = () => loadCase(sel.value);
-  p.append(sel, el('div', {id:'cbody'}));
+  // the same case list as the other simulators: groups that open, one button per case (the menu above stays in the
+  // page, hidden, because the search box and other shared code pick cases through it)
+  const list = el('div', {id:'clist'});
+  for (const g of GROUPS) { const cs = SCEN.filter(s => s.g === g); if (!cs.length) continue;
+    const box = el('div', {class:'cll'});
+    cs.forEach(s => box.append(el('button', {class:'btn clb', type:'button', 'data-c':s.id, 'aria-pressed':'false', on:{click:() => loadCase(s.id)}}, s.title)));
+    list.append(el('details', {class:'gbox'}, el('summary', {}, g, el('span', {class:'gn'}, String(cs.length))), box)); }
+  p.append(sel, list, el('div', {id:'cbody'}));
 }
 // a new patient starts clean: nothing from the last case (blood flow, extra devices, a PA catheter, pacing, a picked part,
 // focus rings, open menus or an old picture) is carried over to sit on top of the new heart
@@ -321,7 +328,7 @@ function loadCase(id, first) {
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   if (!first && mon) clearForNewCase();
   if (G.on && G.id !== id) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
-  const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; window.CaseWalk?.caseChanged(sc.id); curTx = -1; $('#csel').value = sc.id; patName = null; live12R = 0;
+  const sc = SCEN.find(s => s.id === id) || SCEN[0]; cur = sc; window.CaseWalk?.caseChanged(sc.id); curTx = -1; $('#csel').value = sc.id; document.querySelectorAll('#clist [data-c]').forEach(b => { const on = b.dataset.c === sc.id; b.setAttribute('aria-pressed', on); if (on) b.closest('details').open = true; }); patName = null; live12R = 0;
   clearTimeout(seqTimer); if (CL.isOn()) { clotStop(); CL.setOn(false); clotWide = null; }
   applyState(stateOf(sc, -1), true);
   const b = $('#cbody'); b.innerHTML = '';

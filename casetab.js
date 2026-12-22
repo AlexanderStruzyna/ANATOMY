@@ -13,7 +13,7 @@
   // list: the picker parts of the Cases pane; kase: the open-case parts ('*' = everything that is not list or dock);
   // title: the heading that names the open case (none = no case open)
   const CFG = {
-    heart: {list: '.csf,#csel', kase: '#cbody', title: '#cbody>h2'},
+    heart: {list: '.csf,#csel,#clist', kase: '#cbody', title: '#cbody>h2'},
     lungs: {list: '.cpick,.csf', kase: '*', title: ':scope>h2'},
     vascular: {list: 'h2,p.small,.csf,#caseList', kase: '#caseBody', title: '#caseBody>h2'},
     digestive: {list: '#allcases,.csf,#caselist', kase: '#casebox', title: '#casebox>h2'},
@@ -32,6 +32,33 @@
     '.tabs>.ctab{font-weight:700}';
   document.head.appendChild(css);
 
+  // ---------------------------------------------------------------- a picked case opens at the TOP of the side menu
+  // (Alex, 2026-12-21: "it starts halfway down the page where it should start in the side menu at the top, by the Step
+  // by step button"). The pane and the side menu scroll to their top; where the side menu sits under the 3D view and the
+  // page itself scrolls (phones, narrow windows), the page moves so the tabs are the first thing on screen. Boxes that
+  // other scripts add a moment later push things around, so it settles a few more times, and stops as soon as the person
+  // scrolls or taps.
+  let hands = 0, pinT = [];
+  for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(ev, () => { hands = Date.now(); }, {capture: true, passive: true});
+  const stacked = (aside) => { const st = document.querySelector('#stage,.stage'); if (!st || !aside) return innerWidth <= 960;
+    const a = aside.getBoundingClientRect(), b = st.getBoundingClientRect(); return a.top >= b.bottom - 4 && getComputedStyle(aside).position !== 'fixed'; };
+  function topNow(pane, bar) {
+    const aside = (bar && bar.closest('aside')) || (pane && pane.closest('aside'));
+    for (let e = pane; e && e !== document.body; e = e.parentElement) { if (e.scrollTop) e.scrollTop = 0; if (e === aside) break; }
+    if (!bar || !stacked(aside)) return;
+    // nav.js pads the tab row on phones so the floating 🏠 Simulators button never covers a tab; only a small breathing gap here
+    const gap = 6, r = bar.getBoundingClientRect();
+    // a short case on a phone: the page ends before the tabs can reach the top, so give the menu the room
+    const room = document.documentElement.scrollHeight - innerHeight - scrollY;
+    if (aside && r.top - gap > room + 3) aside.style.minHeight = Math.ceil(aside.getBoundingClientRect().height + (r.top - gap - room)) + 'px';
+    if (Math.abs(r.top - gap) > 3) window.scrollBy(0, r.top - gap);
+  }
+  function settle(pane, bar, still) {
+    pinT.forEach(clearTimeout); pinT = [];
+    const t0 = Date.now() + 60; topNow(pane, bar);
+    for (const ms of [90, 250, 500, 900, 1400]) pinT.push(setTimeout(() => { if (hands < t0 && (!still || still())) topNow(pane, bar); }, ms));
+  }
+
   // ---------------------------------------------------------------- brain and bones: rename the Clinical tab
   if (SIM === 'brain-sim' || SIM === 'musculoskeletal') {
     const BR = SIM === 'brain-sim';
@@ -40,10 +67,23 @@
       const tab = document.querySelector(BR ? '.tabs button[data-t=clin]' : '.tab[data-p=pD]'); if (!tab) return;
       let t = BR ? (document.getElementById('ttl')?.textContent || '') : (document.querySelector('#pD>h2')?.textContent || '');
       if (BR && /^\s*(Healthy brain|Scenario)?\s*$/i.test(t)) t = '';
-      if (t === last && tab.dataset.ct) return; last = t; tab.dataset.ct = '1';
+      if (t === last && tab.dataset.ct) { go(tab, t, false); return; } const first = last === null, was = last; last = t; tab.dataset.ct = '1';
       tab.classList.toggle('ctab', !!t); tab.textContent = t ? label(t, 1) : 'Clinical'; tab.title = t ? 'This case: ' + t : '';
+      // a newly picked case: the sim has already switched to this tab; show it from its top
+      const sel = tab.classList.contains('on') || tab.getAttribute('aria-selected') === 'true';
+      want = t && t !== was ? t : ''; go(tab, t, first && fromUrl0);
     };
+    // the title can change a moment before the sim switches to the tab, so keep trying for a few seconds
+    let want = '';
+    const go = (tab, t, url) => {
+      if (!want || want !== t) return; if (!url && Date.now() - hands > 12000) { want = ''; return; }
+      const sel = tab.classList.contains('on') || tab.getAttribute('aria-selected') === 'true'; if (!sel) return;
+      want = ''; settle(document.querySelector(BR ? '#p-clin' : '#pD'), tab.parentElement, () => last === t);
+    };
+    let fromUrl0 = false; try { const u = new URLSearchParams(location.search); fromUrl0 = !!(u.get('case') || u.get('c')) || /^#./.test(location.hash); } catch (e) {}
     setInterval(tick, 700); addEventListener('load', tick);
+    // a slow phone can take seconds to build a case: look again straight after every tap, not only on the timer
+    addEventListener('click', () => { for (const ms of [60, 300, 900, 2000]) setTimeout(tick, ms); }, true);
     return;
   }
 
@@ -73,22 +113,13 @@
   }
   const paneShown = () => pane.classList.contains('on') || (pane.offsetParent !== null && getComputedStyle(pane).display !== 'none');
   function setMode(m) { mode = m; pane.classList.toggle('ct-case', m === 'case'); pane.classList.toggle('ct-list', m === 'list'); }
-  function toTop() {
-    pane.scrollTop = 0; const a = pane.closest('aside'); if (a) a.scrollTop = 0;
-    // phones: the side menu sits under the 3D view and the page itself scrolls; bring the tabs and the case name into view
-    const bar = casesTab.parentElement, r = bar.getBoundingClientRect();
-    if (r.top < 0 || r.top > innerHeight * 0.6) bar.scrollIntoView({block: 'start'});
-  }
+  function toTop() { settle(pane, casesTab.parentElement, () => mode === 'case' && ctab.getAttribute('aria-selected') === 'true'); }
   function showCase() {
     if (!curTitle) return;
     internal = true; try { casesTab.click(); } finally { internal = false; }
     setMode('case');
     casesTab.parentElement.querySelectorAll('.tab,[role=tab]').forEach(t => t.setAttribute('aria-selected', t === ctab ? 'true' : 'false'));
-    toTop();
-    // boxes that other scripts add a moment later (differential, other simulators) push the page: settle again
-    clearTimeout(showCase.t1); clearTimeout(showCase.t2);
-    const again = () => { if (mode === 'case' && ctab.getAttribute('aria-selected') === 'true') toTop(); };
-    showCase.t1 = setTimeout(again, 350); showCase.t2 = setTimeout(again, 1200);
+    hands = 0; toTop();
   }
   function showList() { internal = true; try { casesTab.click(); } finally { internal = false; } setMode('list'); }
 
@@ -97,7 +128,7 @@
     const t = titleNow();
     if (t === curTitle) return;
     const had = curTitle; curTitle = t;
-    if (t) { ctab.textContent = label(t, SIM !== 'endocrine'); ctab.title = 'This case: ' + t; ctab.style.display = ''; }
+    if (t) { ctab.textContent = label(t, true); ctab.title = 'This case: ' + t; ctab.style.display = ''; }
     else { ctab.style.display = 'none'; if (mode === 'case') { const onCase = ctab.getAttribute('aria-selected') === 'true'; setMode('list'); if (onCase) showList(); } return; }
     // jump to the case tab when the person picked it (or it came in from a link), never when a case changes
     // in the background while they are working in another tab
@@ -105,7 +136,7 @@
     const linked = fromUrl && had === null;
     const fromList = touched && paneShown() && mode === 'list';
     if (picked || linked || fromList) showCase();
-    else if (mode === 'case' && paneShown()) toTop();
+    else if (mode === 'case' && paneShown() && Date.now() - hands < 12000) toTop();
   }
 
   function init() {

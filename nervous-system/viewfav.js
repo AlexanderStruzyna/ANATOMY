@@ -137,7 +137,7 @@
       const on = isOn(b); if (c.classList.contains('on') !== on) c.classList.toggle('on', on);
       if (c.getAttribute('aria-pressed') !== String(on)) c.setAttribute('aria-pressed', String(on));
     }
-    const txt = '▾ ' + (bar.ml || (bar.extra ? 'More' : 'More views')) + (hid ? ' (' + hid + ')' : '');
+    const txt = '▾ ' + (bar.ml || 'More views') + (hid ? ' (' + hid + ')' : '');
     if (bar.more.textContent !== txt) bar.more.textContent = txt;
     if (popR === bar) popRender();
   }

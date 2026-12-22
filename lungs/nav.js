@@ -288,23 +288,38 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   if (document.readyState === 'complete') setTimeout(check, 2500); else addEventListener('load', function () { setTimeout(check, 2500); });
 })();
 
-// Study dock: "🔬 Organ parts" and "📝 Exam review" sit at the top of each simulator's clinical tab
-// (brain: Clinical tab; most sims: Cases; skeletal: Scenario) instead of floating over the 3D view.
+// Study dock: the study tools ("🧭 Start here", "🔬 Anatomy and physiology", "📝 Exam review", and the buttons other
+// shared scripts add: 3D molecules, What's happening, Insertion cutaways, ECMO types, More 3D anatomy) sit in ONE row right
+// under the side menu's tabs in every simulator, on every tab (2026-12-21, same place everywhere; the heart's own
+// .studyrow already sat there). The row is open on the Cases list, where a session starts, and folds to one line
+// ("📚 Study tools (8) ▾") on every other tab and while a case is open, so the case name stays at the top of the menu.
+// Tapping the line opens or folds it, and that choice is remembered per simulator.
 // The floating #opbtn / #exbtn stay in the page (hidden) so every other way of opening the panels still works.
 (function () {
-  var SIMS = {'brain-sim': '#p-clin', 'lungs': '#p-cases', 'musculoskeletal': '#pD', 'nervous-system': '#p-cases',
-    'vascular': '#p-cases', 'digestive': '#p-cases', 'renal': '#p-cases', 'reproductive': '#p-cases', 'endocrine': '#p-cases', 'blood': '#p-cases'};
-  var here = Object.keys(SIMS).find(function (s) { return location.pathname.indexOf('/' + s + '/') >= 0; });
-  if (!here) return; // heart keeps its own study row above the tabs
-  var sel = SIMS[here];
+  if (window.__sdock) return; window.__sdock = 1;
+  var SIMS = ['brain-sim', 'heart', 'lungs', 'musculoskeletal', 'nervous-system', 'vascular', 'digestive', 'renal', 'reproductive', 'endocrine', 'blood'];
+  var here = SIMS.find(function (s) { return location.pathname.indexOf('/' + s + '/') >= 0; });
+  if (!here) return;
   var st = document.createElement('style');
   st.textContent = '#opbtn,#exbtn{display:none!important}' +
-    '.sdock{display:flex;gap:6px;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid rgba(120,150,170,.25)}' +
+    '.sdock{display:flex;gap:6px;margin:8px 0 8px;padding:0 0 8px;border-bottom:1px solid rgba(120,150,170,.25)}' +
     '.sdock button{flex:1 1 0;min-width:0;min-height:36px;border-radius:9px;background:#10202a;color:#e6eef4;border:1px solid #2bc4e0;' +
     'font:600 13.5px system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;padding:6px 8px}' +
     '.sdock{flex-wrap:wrap}.sdock button{flex:1 1 auto;min-width:max-content}' +
-    '.sdock button.ex{border-color:#f0b54a}.sdock button:hover{background:#163244}.sdock button.ex:hover{background:#3a2c12}';
+    '.sdock button.ex{border-color:#f0b54a}.sdock button:hover{background:#163244}.sdock button.ex:hover{background:#3a2c12}' +
+    // the row is a direct child of the side menu, between the tabs and the open tab's content
+    'aside>.sdock{flex:0 0 auto;margin:8px 12px 0;padding-bottom:8px}aside.panel>.sdock{margin:10px 0 2px}' +
+    // fold line
+    '.sdock>.tdtg,.studyrow>.tdtg{flex:1 1 100%!important;width:100%;background:transparent!important;border:1px dashed #3a5063!important;color:#a9bccb!important;border-radius:9px;padding:6px 10px;cursor:pointer;font:600 13px/1.2 system-ui,-apple-system,sans-serif;text-align:left;min-height:34px;margin:0}' +
+    '.sdock>.tdtg:hover,.studyrow>.tdtg:hover{border-color:#2bc4e0!important;color:#e6eef4!important}' +
+    '.tddock:not(.tdf)>.tdtg{flex:0 0 auto!important;width:auto;border-style:solid!important;font-weight:400;font-size:12px;padding:3px 8px;min-height:0}' +
+    '.tddock.tdf>*:not(.tdtg){display:none!important}.tddock.tdf{padding-bottom:6px}' +
+    // the same button order in every simulator, whatever order the scripts that add them load in
+    '.tddock>.tdtg{order:0}.tddock>.gd{order:1}.tddock>.op,.studyrow>button:not([class]){order:2}.tddock>.ex{order:3}.tddock>.cv{order:4}.tddock>.m3{order:5}.tddock>.cutdock{order:6}.tddock>.ecbtn{order:7}.tddock>.x3btn{order:8}';
   document.head.appendChild(st);
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function vis(e) { return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; }
   function make() {
     var d = document.createElement('div'); d.className = 'sdock';
     d.innerHTML = '<button type="button" class="op" title="Every organ broken into parts, layers and cells, plus how it all works (physiology), with real images">🔬 Anatomy and physiology</button>' +
@@ -313,19 +328,43 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     d.querySelector('.ex').onclick = function () { var b = document.getElementById('exbtn'); if (b) b.click(); else if (window.ExamX) window.ExamX.open(); };
     return d;
   }
-  var dock = null;
+  var dock = null, own = false;
   function place() {
-    var p = document.querySelector(sel); if (!p) return;
-    if (!dock) dock = make();
-    dock.querySelector('.op').style.display = window.OrganParts || document.getElementById('opbtn') ? '' : 'none';
-    dock.querySelector('.ex').style.display = window.ExamX || document.getElementById('exbtn') ? '' : 'none';
-    if (p.firstElementChild !== dock) p.insertBefore(dock, p.firstChild);
+    var tabs = document.querySelector('aside .tabs'); if (!tabs) return;
+    if (!dock) { dock = document.querySelector('aside > .studyrow'); own = !!dock; if (!dock) dock = make(); }
+    if (!own) {
+      dock.querySelector('.op').style.display = window.OrganParts || document.getElementById('opbtn') ? '' : 'none';
+      dock.querySelector('.ex').style.display = window.ExamX || document.getElementById('exbtn') ? '' : 'none';
+      if (tabs.nextElementSibling !== dock) tabs.after(dock);
+    }
+    fold();
   }
+  // open on the Cases list (and during the Start here tour, which points at these buttons); one line everywhere else
+  function onList() {
+    if (document.querySelector('aside .ctab[aria-selected=true], aside .tabs .ctab.on')) return false;
+    return !!document.querySelector('aside .tab[data-p=cases][aria-selected=true], aside .tab[data-p=pS][aria-selected=true], aside .tabs button[data-t=scen].on');
+  }
+  var KEY = 'studydock:' + here;
+  function fold() {
+    if (!dock) return;
+    var tg = dock.querySelector(':scope > .tdtg');
+    if (!tg) { tg = document.createElement('button'); tg.type = 'button'; tg.className = 'tdtg'; dock.classList.add('tddock'); dock.insertBefore(tg, dock.firstChild);
+      tg.onclick = function (e) { e.stopPropagation(); put(KEY, dock.classList.contains('tdf') ? '0' : '1'); mem = dock.classList.contains('tdf') ? '0' : '1'; fold(); }; }
+    else if (dock.firstElementChild !== tg) dock.insertBefore(tg, dock.firstChild);
+    var pref = get(KEY) || mem, n = 0, kids = dock.children;
+    for (var i = 0; i < kids.length; i++) if (kids[i] !== tg && kids[i].style.display !== 'none') n++;
+    var f = !vis(document.getElementById('gdcard')) && n > 1 && (pref == null ? !onList() : pref === '1');
+    if (dock.classList.contains('tdf') !== f) dock.classList.toggle('tdf', f);
+    var t = f ? '📚 Study tools (' + n + ') ▾' : '▴ Fold';
+    if (tg.textContent !== t) { tg.textContent = t; tg.title = f ? 'Start here, Anatomy and physiology, Exam review, 3D molecules, cutaways and What\'s happening' : 'Fold the study tools to one line'; }
+    tg.setAttribute('aria-expanded', f ? 'false' : 'true');
+  }
+  var mem = null;
   function start() {
-    place(); var n = 0, iv = setInterval(function () { place(); if (++n > 40 || (window.OrganParts && window.ExamX)) { clearInterval(iv); setTimeout(place, 2000); } }, 1000);
-    var p = document.querySelector(sel);
-    if (p) new MutationObserver(function () { if (p.firstElementChild !== dock) place(); }).observe(p, {childList: true});
+    place(); setInterval(place, 400);
+    addEventListener('click', function () { setTimeout(fold, 30); }, true);
   }
+  window.StudyDock = {fold: fold, get el() { return dock; }};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
@@ -649,6 +688,18 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   addEventListener('pointerdown', function (e) { var t = e.target; if (t.closest && t.closest('.winbig') && t.closest('.hd,.cph,.grip') && !t.closest('button,select')) e.stopImmediatePropagation(); }, true);
   addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var p = document.querySelector('.winbig'); if (p) { set(p, false); e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   window.__winBig = {set: set};
+})();
+
+// Case buttons look and sit the same in every simulator (2026-12-21): "🎬 Step by step" is the filled main button
+// straight under the case name, "🎯 Jump to treat" the outlined one beside it.
+(function () {
+  if (window.__casebtn) return; window.__casebtn = 1;
+  var st = document.createElement('style'); st.id = 'casebtncss';
+  st.textContent = 'aside .cwbtn,aside .stepgo,aside .tlstart{display:inline-block;width:auto;margin:0 6px 8px 0!important;padding:.4em .85em!important;font-size:.9em!important;font-weight:700!important;' +
+    'background:#2bc4e0!important;color:#04141b!important;border:1px solid #2bc4e0!important;border-radius:9px;cursor:pointer;min-height:32px}' +
+    'aside .cwbtn:hover,aside .stepgo:hover,aside .tlstart:hover{background:#5fd6ec!important}' +
+    'aside .jumptx{display:inline-block;margin:0 6px 8px 0!important;padding:.4em .85em!important;font-size:.9em!important;min-height:32px;border-radius:9px}';
+  (document.head || document.documentElement).appendChild(st);
 })();
 
 // ---------------------------------------------------------------- Placeholder fit
