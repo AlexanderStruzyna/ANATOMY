@@ -8,8 +8,8 @@ import * as THREE from './three.module.min.js';
 import {OrbitControls} from './OrbitControls.js';
 import {unpackMesh} from './meshpack.js';
 import {tune} from './perf.js';
-import {tissue, depthMat, defP, G, NH} from './tissue.js';
-import {makeTool, M as TM} from './tools3d.js';
+import {tissue, depthMat, defP, G, NH} from './tissue.js?v=3';
+import {makeTool, M as TM} from './tools3d.js?v=3';
 const V3 = THREE.Vector3, V4 = THREE.Vector4, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t;
 const v3 = a => a.isVector3 ? a.clone() : new V3(a[0], a[1], a[2]);
 const VER = '1';
@@ -92,7 +92,7 @@ export class Stage {
     const skin = PACK.skin[0], R = f.R || Math.max(f.L / 2 + (f.m ?? 6), f.T || 10) + 6; const s0 = this.raster([skin], -R, R, -R, R, 96, 96, f.nmin ?? -14);
     const c0 = Stage.at(Stage.fill(s0, .9), 0, 0); this.O.addScaledVector(this.F.N, c0); for (let i = 0; i < s0.h.length; i++) s0.h[i] -= c0; this.skinH = Stage.blur(s0, 2);
     if (f.c[1] < 92 && Math.abs(f.c[0]) < 3 && this.F.N.z > .6) { const s = this.skinH, w = Stage.blur(Stage.fill({...s, h:s.h.slice()}, .6), 16); for (let j = 0; j < s.ny; j++) for (let i = 0; i < s.nx; i++) { const q = j * s.nx + i, y = this.O.y + lerp(s.x0, s.x1, i / (s.nx - 1)) * this.F.U.y + lerp(s.y0, s.y1, j / (s.ny - 1)) * this.F.V.y; s.h[q] = lerp(s.h[q], w.h[q], clamp((87 - y) / 5, 0, 1)); } } // soft, plain skin below a bikini cut
-    G.uO.value.copy(this.O); G.uN.value.copy(this.F.N); G.uDeep.value = f.deep || 12; G.uScope.value = 0;
+    G.uO.value.copy(this.O); G.uN.value.copy(this.F.N); G.uBr.value.copy(this.F.N).multiplyScalar(/belly|chest|pelvis/.test((op.packs || []).join()) && !op.lap ? .09 : 0); G.uBeat.value = 1; G.uDeep.value = f.deep || 12; G.uScope.value = 0;
     const a = (f.a || 0) * Math.PI / 180; this.sd = [Math.sin(a), Math.cos(a)]; this.td = [Math.cos(a), -Math.sin(a)];   // along the incision, across it (0 = head to foot)
     this.buildParts(op); this.buildLayers(op); this.sheet = this.cap = null; this.buildRoom(op); this.puffC = null; this.ins = 0; if (op.lap) this.buildDome(op); this.buildObjs(op); this.setLights(op);
     this.keys0 = {drape:0, ...Object.fromEntries(Object.keys(this.parts).map(k => ['vis.' + k, 1])), ...(op.init || {})};
@@ -335,7 +335,7 @@ export class Stage {
   loop(now) {
     requestAnimationFrame(this.loop); if (document.hidden || !this.op) return; const dt = Math.min(.05, (now - (this.last || now)) / 1000); this.last = now; if (this.paused) return; this.time = (this.time || 0) + dt; G.uTime.value = this.time; this.o.onTick && this.o.onTick(dt);
     if (this.tw) { const w = this.tw; w.t += dt / 1.3; const k = ease(w.t); this.cam.position.lerpVectors(w.p0, w.p1, k); this.ctl.target.lerpVectors(w.a0, w.a1, k); this.cam.up.lerpVectors(w.u0, w.u1, k).normalize(); if (w.t >= 1) this.tw = null; this.dirty = 2; }
-    this.ctl.update(); const live = this.playing || (this.op.beat && (this.state.beat ?? 1) > 0) || (this.moving.length && Object.values(this.obj).some(o => o.live && o.v > .02)); if (live && this.step >= 0) { this.beat = this.op.beat; this.apply(); this.dirty = Math.max(1, this.dirty); }
+    this.ctl.update(); G.uBeat.value = this.op.beat ? clamp(this.state.beat ?? 1) : 1; const live = this.playing || (this.op.beat && (this.state.beat ?? 1) > 0) || (this.moving.length && Object.values(this.obj).some(o => o.live && o.v > .02)); if (live && this.step >= 0) { this.beat = this.op.beat; this.apply(); this.dirty = Math.max(1, this.dirty); }
     if (this.dirty > 0) { this.dirty--; this.render(); }
   }
   render() { const far = this.cam.position.distanceTo(this.ctl.target), w = this.inside ? 0 : clamp((far - 80) / 80, 0, 1); if (this.lamp) this.lamp.visible = far > 150; if (!this.inside) { this.hemi.intensity = .5 + 1.3 * w; this.fill.intensity = .55 + 1.1 * w; } // the whole room is lit when seen from far away

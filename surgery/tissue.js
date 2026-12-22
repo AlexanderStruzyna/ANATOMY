@@ -7,7 +7,7 @@ export const NH = 10;
 const V3 = THREE.Vector3, V4 = THREE.Vector4;
 export const G = {                                   // uniforms shared by all soft tissue
   uHc:{value:Array.from({length:NH}, () => new V4(0, 0, 0, 0))}, uHv:{value:Array.from({length:NH}, () => new V4())}, uHn:{value:0},
-  uO:{value:new V3()}, uN:{value:new V3(0, 0, 1)}, uDeep:{value:12}, uTime:{value:0}, uScope:{value:0},
+  uBr:{value:new V3()}, uBeat:{value:1}, uO:{value:new V3()}, uN:{value:new V3(0, 0, 1)}, uDeep:{value:12}, uTime:{value:0}, uScope:{value:0},
 };
 // c1, c2 = two shades; pat: 0 mottled 1 serosa with vessels 2 fibres 3 lobules 4 bone 5 lung 6 cloth 7 skin 8 mesh 9 brain
 const T = {
@@ -74,7 +74,7 @@ const T = {
   eye:{c:'#f2eee8', c2:'#e0cfc6', pat:1, f:5, rough:.15, coat:1, bump:.02, inner:'#3a2420', ves:.6},
   fetus:{c:'#d79a80', c2:'#c27f68', pat:7, f:1, rough:.5, coat:.35, bump:.12, inner:'#c08070'},
   diaph:{c:'#a8463a', c2:'#8a322a', pat:2, f:1.2, rough:.3, coat:.6, bump:.3, inner:'#a04438'},
-  clot:{c:'#4a0b10', c2:'#2b0508', pat:3, f:2, rough:.32, coat:.7, bump:.45, inner:'#3a080c', solid:1},
+  clot:{c:'#4a0b10', c2:'#23040a', pat:0, f:1.6, rough:.5, coat:.25, bump:.3, inner:'#3a080c', solid:1},
   pus:{c:'#d8cf8c', c2:'#b9a85c', pat:0, f:2, rough:.2, coat:.9, bump:.2, inner:'#c8bc78', solid:1},
   plaque:{c:'#ecd58e', c2:'#b98a4a', pat:3, f:4.5, rough:.45, coat:.4, bump:.8, inner:'#e0c070', solid:1},
   stone:{c:'#a88a4a', c2:'#6e5426', pat:3, f:6, rough:.45, coat:.4, bump:.6, inner:'#8a6c36', solid:1},
@@ -100,11 +100,13 @@ float sgH(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.
 float sgN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(sgH(i),sgH(i+vec3(1,0,0)),f.x),mix(sgH(i+vec3(0,1,0)),sgH(i+vec3(1,1,0)),f.x),f.y),mix(mix(sgH(i+vec3(0,0,1)),sgH(i+vec3(1,0,1)),f.x),mix(sgH(i+vec3(0,1,1)),sgH(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float sgF(vec3 p){return sgN(p)*.55+sgN(p*2.03+7.1)*.3+sgN(p*4.1+3.3)*.15;}
 vec2 sgW(vec3 x){vec3 i=floor(x),f=fract(x);float a=8.,b=8.;for(int k=-1;k<=1;k++)for(int j=-1;j<=1;j++)for(int l=-1;l<=1;l++){vec3 g=vec3(l,j,k);vec3 h=i+g;vec3 o=vec3(sgH(h),sgH(h+11.3),sgH(h+27.7));vec3 r=g+o-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(vec2(a,b));}
-float sgV(vec3 p){vec3 w=vec3(sgN(p*.9+3.),sgN(p*.9+17.),sgN(p*.9+31.));float a=abs(sgN(p*.8+w*1.9)-.5);float b=abs(sgN(p*2.1+w*2.6+9.)-.5);return max(1.-smoothstep(.0,.035,a),(1.-smoothstep(.0,.05,b))*.6);}
+float sgV(vec3 p){vec3 w=vec3(sgN(p*.8+3.),sgN(p*.8+17.),sgN(p*.8+31.))-.5;vec3 q=p*.42+w*.55;vec2 a=sgW(q);float e=a.y-a.x,m=smoothstep(.36,.6,sgN(p*.3+40.));float t=mix(.02,.075,m);
+ float big=(1.-smoothstep(t*.35,t,e))*m;vec2 b=sgW(q*2.6+w*.5+5.);float e2=b.y-b.x,m2=smoothstep(.3,.62,sgN(p*.7+60.))*(.35+.65*m);float sm=(1.-smoothstep(.01,.06,e2))*m2*.5;
+ return max(big,sm)+(1.-smoothstep(0.,t*3.2,e))*m*.16;}
 `;
 const VDEF = `
 uniform vec4 uHc[${NH}];uniform vec4 uHv[${NH}];uniform float uHw[${NH}];uniform int uHn;
-uniform vec4 uPc[3];uniform vec4 uPd[3];uniform vec4 uPa[3];
+uniform vec4 uPc[3];uniform vec4 uPd[3];uniform vec4 uPa[3];uniform vec3 uBr;uniform float uTime,uPul,uBeat;
 #ifdef SG_REST
 attribute vec3 rest;
 #endif
@@ -112,7 +114,7 @@ attribute float aG;varying float vG;varying vec3 vP;varying vec3 vW;
 vec3 sgDef(vec3 o){vec3 p=o;
  for(int i=0;i<3;i++){if(uPa[i].w>0.){vec3 q=p-uPc[i].xyz;float d=dot(q,uPd[i].xyz);if(length(q)<uPd[i].w){float f=(1.-smoothstep(uPc[i].w*.35,uPc[i].w,abs(d)))*uPa[i].w;p-=uPa[i].xyz*dot(q,uPa[i].xyz)*f*.93;}}}
  for(int i=0;i<uHn;i++){float w=uHw[i];if(uHc[i].w>0.&&w>0.){vec3 q=o-uHc[i].xyz;float d=length(q)/uHc[i].w;if(d<1.){float f=1.-d*d;f*=f*w;p+=uHv[i].w>.5?q*uHv[i].x*f:uHv[i].xyz*f;}}}
- return p;}
+ return p+uBr*(sin(uTime*1.3)*.5+.5);}
 `;
 const FCLIP = `
 varying float vG;varying vec3 vP;varying vec3 vW;uniform float uGrow;
@@ -124,7 +126,7 @@ void sgClip(){if(vG>uGrow)discard;
 `;
 export function ownUniforms() {
   return {uHw:{value:new Array(NH).fill(1)}, uPc:{value:[0, 1, 2].map(() => new V4())}, uPd:{value:[0, 1, 2].map(() => new V4())}, uPa:{value:[0, 1, 2].map(() => new V4())}, uGrow:{value:2},
-    uCp:{value:Array.from({length:12}, () => new V4())}, uCs:{value:[new V4(), new V4()]}, uCm:{value:new THREE.Vector2()}, uCw:{value:new THREE.Vector2(.06, 0)}, uCapN:{value:new V3(0, 0, 1)}, uDirF:{value:new V3(0, 1, 0)}, uTint:{value:new V4(0, 0, 0, 0)}, uGlow:{value:0}, uVes:{value:1}};
+    uCp:{value:Array.from({length:12}, () => new V4())}, uCs:{value:[new V4(), new V4()]}, uCm:{value:new THREE.Vector2()}, uCw:{value:new THREE.Vector2(.06, 0)}, uCapN:{value:new V3(0, 0, 1)}, uDirF:{value:new V3(0, 1, 0)}, uTint:{value:new V4(0, 0, 0, 0)}, uGlow:{value:0}, uVes:{value:1}, uPul:{value:0}};
 }
 function hookVertex(sh) {
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VDEF)
@@ -138,22 +140,26 @@ function hookVertex(sh) {
 #else
  vP=position;
 #endif
- vG=aG;`)
+ vG=aG;
+#ifndef FLAT_SHADED
+ if(uPul>0.){float bt=fract(uTime*1.15);transformed+=normalize(objectNormal)*uPul*uBeat*(smoothstep(0.,.12,bt)*(1.-smoothstep(.12,.55,bt)));}
+#endif`)
     .replace('#include <project_vertex>', '#include <project_vertex>\n vW=(modelMatrix*vec4(transformed,1.)).xyz;');
   if (!/vW=\(modelMatrix/.test(sh.vertexShader)) throw new Error('tissue shader: hook missed');
 }
 export function tissue(name, o = {}) {
   const t = T[name] || T.muscle, u = ownUniforms();
-  const m = new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:t.rough, clearcoat:t.coat, clearcoatRoughness:.22, metalness:0, side:o.side ?? THREE.DoubleSide, envMapIntensity:t.dry ? .5 : .55, transparent:!!o.op, opacity:o.op || 1, depthWrite:!o.op});
+  const m = new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:t.rough, clearcoat:t.coat, clearcoatRoughness:.16, metalness:0, side:o.side ?? THREE.DoubleSide, envMapIntensity:t.dry ? .5 : .42, transparent:!!o.op, opacity:o.op || 1, depthWrite:!o.op});
   const c1 = new THREE.Color(o.color || t.c), c2 = new THREE.Color(o.color2 || t.c2), c3 = new THREE.Color(o.inner || t.inner);
   if (o.rest) m.defines = {...m.defines, SG_REST:1};
   m.userData = {u, tis:name, c1, c2, c3};
+  if (/^(artery|coronary|aneurysm)$/.test(name)) u.uPul.value = .045;
   const pat = t.pat, solid = t.solid && !o.hollow ? 1 : 0;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, G, u, {uC1:{value:c1}, uC2:{value:c2}, uC3:{value:c3}, uF:{value:t.f}, uB:{value:t.bump}, uV:{value:t.ves ?? 0}, uFat:{value:t.fatty || 0}});
     hookVertex(sh);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + NOISE + FCLIP + `
-uniform vec3 uC1,uC2,uC3,uDirF,uCapN,uO,uN;uniform float uF,uB,uV,uFat,uDeep,uTime,uScope,uGlow,uVes;uniform vec4 uTint;float sgHt;float sgRough;
+uniform vec3 uC1,uC2,uC3,uDirF,uCapN,uO,uN;uniform float uF,uB,uV,uFat,uDeep,uScope,uGlow,uVes;uniform vec4 uTint;float sgHt;float sgRough;
 vec3 sgCol(vec3 p){vec3 q=p*uF;float n=sgF(q);vec3 c=mix(uC1,uC2,smoothstep(.25,.75,n));sgHt=n;sgRough=0.;
  #if SG_PAT==2
  vec3 d=normalize(uDirF);vec3 r=q-d*dot(q,d)*.93;float k=1.-smoothstep(.12,.55,length(fwidth(r))*4.),k2=1.-smoothstep(.12,.5,length(fwidth(r))*9.);float s=mix(.5,sgN(r*4.),k)*.6+mix(.5,sgN(r*9.),k2)*.4;c=mix(uC1,uC2,smoothstep(.2,.8,s*.75+n*.25));sgHt=s;
@@ -162,18 +168,21 @@ vec3 sgCol(vec3 p){vec3 q=p*uF;float n=sgF(q);vec3 c=mix(uC1,uC2,smoothstep(.25,
  #elif SG_PAT==4
  float s=sgN(q*vec3(7.));c=mix(uC1,uC2,smoothstep(.35,.95,n*.8+s*.25));c=mix(c,vec3(.62,.28,.22),smoothstep(.62,.9,sgN(q*1.7+5.))*.22);sgHt=n*.6+s*.25;
  #elif SG_PAT==5
- vec2 w=sgW(q*.95);float e=1.-smoothstep(.0,.09,w.y-w.x);c=mix(c,vec3(.33,.2,.24),e*.42);c=mix(c,vec3(.3,.22,.27),smoothstep(.68,.85,sgN(q*3.4))*.45);sgHt=n-e*.3;
+ vec2 w=sgW(q*1.7+vec3(sgN(q*2.),sgN(q*2.+9.),sgN(q*2.+21.))*.5);float kl=1.-smoothstep(.3,1.2,length(fwidth(q))*4.);float e=(1.-smoothstep(.0,.05,w.y-w.x))*kl*smoothstep(.3,.6,sgN(q*.8+7.));c=mix(c,vec3(.30,.22,.27),e*.3);c=mix(c,vec3(.34,.27,.32),smoothstep(.6,.9,sgN(q*3.4))*.32);c=mix(c,c*vec3(1.08,.9,.9),smoothstep(.4,.7,sgN(q*.5+3.))*.5);sgHt=n*.7-e*.1;
  #elif SG_PAT==6
  float a=sin(p.x*62.*uF*.35)*sin(p.y*62.*uF*.35);c=mix(uC1,uC2,.5+.3*a+.4*(n-.5));sgHt=n*.6+a*.05;sgRough=.0;
  #elif SG_PAT==7
- float k=1.-smoothstep(.15,.6,length(fwidth(q))*9.);float s=mix(.5,sgN(q*9.),k);float t=mix(.5,sgN(q*22.),k*k);c=mix(uC1,uC2,smoothstep(.25,1.05,sgF(q*.35)*.8+(s-.5)*.22));c=mix(c,uC1*vec3(1.04,.86,.82),smoothstep(.5,.85,sgN(q*.9+4.))*.3);sgHt=s*.3+t*.3;
+ float k=1.-smoothstep(.08,.35,length(fwidth(q))*14.);float s=mix(.5,sgN(q*9.),k);float t=mix(.5,sgN(q*22.),k*k*k);c=mix(uC1,uC2,smoothstep(.25,1.05,sgF(q*.35)*.8+(s-.5)*.22));c=mix(c,uC1*vec3(1.04,.86,.82),smoothstep(.5,.85,sgN(q*.9+4.))*.3);sgHt=s*.2+t*.1;
  #elif SG_PAT==8
  vec2 g=abs(fract(p.xy*uF*1.9)-.5);float a=smoothstep(.27,.33,max(g.x,g.y));if(a<.5)discard;sgHt=a;
  #elif SG_PAT==9
  c=mix(uC1,uC2,smoothstep(.3,.75,n)*.7);
  #endif
  if(uFat>0.){float f=smoothstep(.5,.62,sgF(p*.55+4.));vec2 w=sgW(p*2.6);c=mix(c,mix(vec3(.80,.52,.16),vec3(.95,.74,.32),smoothstep(0.,.35,w.y-w.x)),f*.85);sgHt+=f*.25*(1.-w.x);}
- if(uV>0.){float v=sgV(p*uF*.8);c=mix(c,vec3(.58,.09,.10),v*uV*.5*uVes);sgHt+=v*.12;}
+ if(uV>0.){float kv=1.-smoothstep(.5,1.6,length(fwidth(p))*uF*4.);float v=sgV(p*uF*.8)*kv;c=mix(c,mix(vec3(.50,.07,.09),vec3(.36,.10,.22),smoothstep(.45,.6,sgN(p*uF*.5+80.))),min(1.,v)*uV*.62*uVes);sgHt+=min(1.,v)*.05;}
+ #ifndef SG_DRY
+ {float kg=1.-smoothstep(.1,.5,length(fwidth(p))*26.);sgHt+=(sgN(p*26.)-.5)*.035*kg+(sgN(p*7.3+3.)-.5)*.05;c*=.93+.14*sgN(p*2.7+11.);}
+ #endif
  return c;}
 vec3 sgBump(vec3 vp,vec3 n,float h){vec3 sx=dFdx(vp),sy=dFdy(vp);vec3 r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);vec2 dh=vec2(dFdx(h),dFdy(h));dh=clamp(dh,-.06,.06);vec3 g=sign(det)*(dh.x*r1+dh.y*r2);vec3 q=abs(det)*n-g;return dot(q,q)<1e-14?n:normalize(q);}
 `)
@@ -195,12 +204,15 @@ vec3 sgBump(vec3 vp,vec3 n,float h){vec3 sx=dFdx(vp),sy=dFdy(vp);vec3 r1=cross(s
       .replace('#include <opaque_fragment>', `
  float sgD=dot(uO-vW,uN);float sgK=mix(1.-.62*smoothstep(1.5,uDeep,sgD),1.,uScope);
  outgoingLight*=sgK;outgoingLight+=diffuseColor.rgb*vec3(.10,.028,.02)*(1.-uScope*.5);
+ #ifndef SG_DRY
+ {float fr=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.5);outgoingLight+=diffuseColor.rgb*vec3(.55,.16,.12)*fr*.4*sgK;}
+ #endif
  outgoingLight+=vec3(.15,.75,.95)*uGlow*(.35+.65*pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.));
  #include <opaque_fragment>`);
     if (!/sgA=mix\(sgA,uTint/.test(sh.fragmentShader) || !/sgK=mix/.test(sh.fragmentShader) || !/sgClip\(\);/.test(sh.fragmentShader)) throw new Error('tissue shader: fragment hook missed');
   };
-  m.defines = {...m.defines, SG_PAT:pat, SG_SOLID:solid};
-  m.customProgramCacheKey = () => 'sg' + pat + solid + (o.rest ? 'r' : '');
+  m.defines = {...m.defines, SG_PAT:pat, SG_SOLID:solid}; if (t.dry || name === 'skin' || name === 'bone') m.defines.SG_DRY = 1;
+  m.customProgramCacheKey = () => 'sg' + pat + solid + (o.rest ? 'r' : '') + (m.defines.SG_DRY ? 'd' : '');
   return m;
 }
 export function depthMat(mat) {                      // shadows follow the same deformation, cuts and growth
