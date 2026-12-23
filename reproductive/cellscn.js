@@ -65,8 +65,7 @@ S.push({id: 'fert', sim: 'reproductive', lv: 'Cell', title: 'Fertilization and i
       G.swarm(10, 3, x - 100, y - 100, 200, 200, (px, py) => G.ion(px, py, 'hCG', '#7af0a0', 14, .9)); }
     if (st <= 1) { G.flow(12, 3, (u, i) => [x - 300 + u * 260 + (st === 1 && i === 0 ? 0 : 0), y + ((i * 31) % 120 - 60) * (1 - u)], .3, (px, py, i, u) => { if (st === 1 && i === 0 && u > .7) return; ctx.strokeStyle = '#e8f0ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 24, py + Math.sin(G.t * 20 + i) * 5); ctx.stroke(); G.dot(px, py, 5, '#e8f0ff'); }); }
     G.label(x, y - zr - 8, ['Egg (oocyte) in its zona', 'Zygote: one sperm got in', 'Morula → blastocyst', 'Blastocyst implanting'][st], x, 70, {fs: 13});
-    
-    const day = ['Day 0', 'Day 0–1', 'Days 2–5', 'Days 6–10'][st]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 520, 160, 60); G.text(100, 550, day + ' after ovulation', {fs: 13});
+    const day = ['Day 0', 'Day 0–1', 'Days 2–5', 'Days 6–10'][st]; G.readout(20, 520, 160, [[day + ' after ovulation']], 13);
   }});
 S.push({id: 'placenta', sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how mother and baby exchange', zout: 'aortocaval',
   kw: /placent|villi|fetal|fetal|umbilical cord|abruption|previa|praevia|preeclamp|pre-eclamp|iugr|fgr|magnesium|gestational diabet|hba|fetal hemoglobin/i,
@@ -94,7 +93,7 @@ S.push({id: 'placenta', sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how
     if (pe > .05) { G.swarm(10, 11, 300, 380, 400, 80, (x, y) => G.ion(x, y, 'sFlt', '#ff8060', 13, pe)); G.label(500, 400, 'Anti-angiogenic factors → mother\'s endothelium', 520, 330, {fs: 13, col: '#ffb090', a: pe}); }
     if (G.tx > .05) G.swarm(6, 13, 40, 440, 160, 60, (x, y) => G.ion(x, y, 'Mg', '#7af0a0', 11, G.tx));
     const bp = pe > .3 ? Math.round(166 - G.tx * 26) + '/' + Math.round(112 - G.tx * 16) : '112/70';
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(770, 430, 215, 80); G.text(785, 458, 'Maternal BP ' + bp, {al: 'left', fs: 16, col: pe > .3 ? '#ff6060' : '#5fe08a'}); G.text(785, 488, 'Fetal SpO₂ ~' + Math.round(70 - pe * 15) + '% (normal for HbF)', {al: 'left', fs: 12});
+    G.readout(770, 430, 215, [['Maternal BP ' + bp, pe > .3 ? '#ff6060' : '#5fe08a'], ['Fetal SpO₂ ~' + Math.round(70 - pe * 15) + '% (normal for HbF)']], 16);
   }});
 S.push({id: 'aortocaval', sim: 'reproductive', lv: 'Organ', title: 'Cutaway: the pregnant uterus pressing on the IVC and aorta', zin: 'placenta',
   kw: /aortocaval|supine|ivc|vena cava|aorta|pregnan|third trimester|uterine displacement|left lateral|maternal cardiac arrest|perimortem|hypotension|blood volume|cardiac output/i,
@@ -152,7 +151,7 @@ S.push({id: 'oxytocin', sim: 'reproductive', lv: 'Cell', title: 'Labor: oxytocin
     if (con > .05 || sq > .1) G.swarm(30, 7, 60, 100, 880, 400, (x, y) => G.dot(x, y, 4, '#ffd84a', 6, sq));
     if (G.on(3) > .05) { for (const vx of [260, 620]) { const w = 18 * (1 - sq * .8); ctx.strokeStyle = '#d02a30'; ctx.lineWidth = Math.max(2, w); ctx.beginPath(); ctx.moveTo(vx, 600); ctx.quadraticCurveTo(vx + 30, 540, vx, 480); ctx.stroke(); if (aton > .3) G.flow(6, vx, u => [vx + Math.sin(u * 6) * 10, 480 - u * 80], .6, (x, y) => G.rbc(x, y, 8, 0, '#c02030', aton)); }
       G.label(260, 520, aton > .3 ? 'Spiral artery still open: bleeding' : 'Spiral artery squeezed shut', 500, 570, {fs: 13, col: aton > .3 ? '#ffb0a0' : '#a0f0b0'}); }
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 500, 225, 85); G.text(775, 525, 'Uterine tone', {al: 'left', fs: 12, col: '#9fb3c2'});
+    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 500, 225, 85); G.text(775, 520, 'Uterine tone', {al: 'left', fs: 13, col: '#9fb3c2'});
     G.wave(775, 575, 195, 40, u => G.on(3) ? (1 - aton) * .8 : G.on(2) ? Math.max(0, Math.sin(u * 3 * Math.PI)) : .1, '#f0d050', 2.5);
   }});
 })();

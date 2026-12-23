@@ -96,8 +96,7 @@ S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrho
     if (vs > .1) { G.label(ox - 28, 140, 'Esophageal varices', 860, 30, {fs: 13, col: '#a0b0ff', a: vs}); if (G.step === 3 && dec < .5) G.flow(6, 2, u => [ox - 10 + u * 10, 210 + u * 200], .5, (x, y) => G.rbc(x, y, 8, 0, '#c02030', vs)); }
     if (dec > .05) for (let i = 0; i < 5; i++) { ctx.strokeStyle = G.rgba('#7af0a0', dec); ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ox - 28 + (i % 2) * 56, 140 + i * 70, 12, 6, 0, 0, G.TAU); ctx.stroke(); }
     const hvpg = Math.round(5 + inj * 3 + cir * 9 + comp * 5 - dec * 8 * cir);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(700, 500, 285, 85); G.text(715, 525, 'Portal pressure gradient ' + hvpg, {al: 'left', fs: 16, col: hvpg >= 12 ? '#ff6060' : hvpg >= 10 ? '#ffb03a' : '#5fe08a'});
-    G.text(715, 555, comp > .3 ? 'Ascites · ammonia ↑ · albumin ↓' : cir > .3 ? 'Collaterals opening' : 'Normal', {al: 'left', fs: 14});
+    G.readout(700, 500, 285, [['Portal pressure gradient ' + hvpg, hvpg >= 12 ? '#ff6060' : hvpg >= 10 ? '#ffb03a' : '#5fe08a'], [comp > .3 ? 'Ascites · ammonia ↑ · albumin ↓' : cir > .3 ? 'Collaterals opening' : 'Normal']], 16);
   }});
 S.push({id: 'pancreatitis', sim: 'digestive', lv: 'Cell', title: 'Acute pancreatitis: the gland digests itself', zout: null,
   kw: /pancrea|lipase|amylase|gallstone|trypsin|necrotiz|necrotis|alcohol/i,
@@ -119,6 +118,6 @@ S.push({id: 'pancreatitis', sim: 'digestive', lv: 'Cell', title: 'Acute pancreat
     if (trig > .05) { G.flow(10, 3, (u, i) => [420 + Math.cos(i) * 260 * (1 - u * .5), 300 + Math.sin(i) * 260 * (1 - u * .5)], .4, (x, y) => G.ion(x, y, 'Ca', '#e8c04a', 9, trig * (1 - G.tx * .5))); }
     if (act > .05) G.swarm(30, 5, 160, 40, 520, 520, (x, y) => G.dot(x, y, 4, '#ff7040', 6, act * (1 - G.tx * .5)));
     if (inf > .05) { G.swarm(8, 9, 60, 60, 120, 480, (x, y) => G.wbc(x, y, 16, inf)); G.swarm(6, 11, 760, 380, 200, 180, (x, y) => G.cell(x, y, 26, 26, {fill: '#f8f0d0', edge: '#c0b080', nuc: false, alpha: inf})); G.label(840, 460, 'Fat necrosis (binds calcium)', 820, 580, {fs: 13, a: inf}); }
-    const lip = Math.round(40 + act * 1800 + inf * 600 - G.tx * 400); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 220, 70); G.text(35, 45, 'Lipase ' + lip + ' U/L', {al: 'left', fs: 17, col: lip > 180 ? '#ff6060' : '#5fe08a'}); G.text(35, 75, 'Normal < 60', {al: 'left', fs: 13, col: '#9fb3c2'});
+    const lip = Math.round(40 + act * 1800 + inf * 600 - G.tx * 400); G.readout(20, 20, 220, [['Lipase ' + lip + ' U/L', lip > 180 ? '#ff6060' : '#5fe08a'], ['Normal < 60', '#9fb3c2']], 17);
   }});
 })();

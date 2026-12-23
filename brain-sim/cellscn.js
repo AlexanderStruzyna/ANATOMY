@@ -44,8 +44,8 @@ S.push({id: 'stroke-cell', sim: 'brain-sim', lv: 'Cell', title: 'Ischemic stroke
     G.label(880, 330, 'Normal neuron', 880, 220, {fs: 13});
     if (exc > .2) G.label(400, 360, 'Glutamate', 430, 560, {fs: 13, col: '#c0ff9a'});
     // timer
-    if (G.on(4) > .05) { const m = Math.floor(G.t * 4 % 60); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 500, 220, 80);
-      G.text(870, 525, G.tx > .5 ? 'Flow restored' : 'Minutes without flow: ' + m, {fs: 15, col: G.tx > .5 ? '#7af0a0' : '#ffb03a'}); G.text(870, 556, G.tx > .5 ? 'Penumbra recovering' : '≈' + (m * 1.9).toFixed(0) + ' million neurons lost', {fs: 14}); }
+    if (G.on(4) > .05) { const m = Math.floor(G.t * 4 % 60);
+       G.readout(760, 500, 220, [[G.tx > .5 ? 'Flow restored' : 'Minutes without flow: ' + m, G.tx > .5 ? '#7af0a0' : '#ffb03a'], [G.tx > .5 ? 'Penumbra recovering' : '≈' + (m * 1.9).toFixed(0) + ' million neurons lost']], 15); }
   }});
 S.push({id: 'bbb-tissue', sim: 'brain-sim', lv: 'Tissue', title: 'Blood-brain barrier and the two kinds of brain swelling', zout: 'icp-organ', zin: 'stroke-cell',
   kw: /edema|edema|blood.brain|tumou?r|metasta|dexameth|hypertonic|mannitol|swelling|abscess|bbb/i,
@@ -81,7 +81,7 @@ S.push({id: 'bbb-tissue', sim: 'brain-sim', lv: 'Tissue', title: 'Blood-brain ba
     if (osm > .05) { G.flow(24, 21, (u, i) => { const a = i / 24 * G.TAU; return [cx + Math.cos(a) * (330 - u * 220), cy + Math.sin(a) * (300 - u * 200)]; }, .35, (x, y) => G.dot(x, y, 4, '#6ac0ff', 6, osm));
       G.ion(cx - 30, cy + 40, 'Na', '#4aa8e8', 10, osm); G.ion(cx + 30, cy + 40, 'Na', '#4aa8e8', 10, osm); G.label(cx, cy + 40, 'Salty plasma pulls water in', cx, cy + 240, {fs: 13, col: '#9ae0ff', a: osm}); }
     const icp = Math.round(10 + cyt * 8 + vas * 14 - osm * 8);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 530, 180, 56); G.text(110, 558, 'ICP ' + icp + ' mmHg', {fs: 20, col: icp > 22 ? '#ff6060' : icp > 15 ? '#ffb03a' : '#5fe08a'});
+    G.readout(20, 530, 180, [['ICP ' + icp + ' mmHg', icp > 22 ? '#ff6060' : icp > 15 ? '#ffb03a' : '#5fe08a']], 18);
   }});
 S.push({id: 'icp-organ', sim: 'brain-sim', lv: 'Organ', title: 'Cutaway: a growing bleed, rising pressure and herniation', zin: 'bbb-tissue',
   kw: /icp|intracranial|hernia|midline|shift|hematoma|hematoma|bleed|hemorrhag|hemorrhag|sdh|edh|ich|sah|evd|ventric|cushing|uncal|subfalcine|mannitol|hypertonic/i,

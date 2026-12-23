@@ -34,9 +34,7 @@ S.push({id: 'insulin-dka', sim: 'endocrine', lv: 'Cell', title: 'Insulin at the 
       G.flow(6, 2, u => [230 + u * 400, 480 - u * 30], .3, (x, y) => G.dot(x, y, 5, '#f0e070', 4, lack)); }
     if (ket > .05) { G.swarm(16, 11, 30, 40, 940, 110, (x, y) => G.ion(x, y, 'Ket', '#ff8060', 12, ket)); G.label(700, 90, 'Ketone acids in blood', 700, 20, {fs: 13, col: '#ffb090', a: ket}); }
     const bg = Math.round(100 + G.on(2) * 380 * (1 - G.tx * .6)), hco3 = Math.round(24 - ket * 16 + G.tx * 6 * G.on(3)), k = (4.2 + ket * 1.2 - G.tx * .9 * G.on(2)).toFixed(1);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 450, 225, 130);
-    G.text(775, 478, 'Glucose ' + bg + ' mg/dL', {al: 'left', fs: 17, col: bg > 250 ? '#ff6060' : '#5fe08a'}); G.text(775, 508, 'HCO₃⁻ ' + hco3 + '  gap ' + Math.round(10 + ket * 18), {al: 'left', fs: 16, col: hco3 < 18 ? '#ff6060' : '#5fe08a'});
-    G.text(775, 538, 'K⁺ ' + k, {al: 'left', fs: 16, col: k > 5.2 || k < 3.5 ? '#ffb03a' : '#5fe08a'}); G.text(775, 565, ket > .3 ? 'Kussmaul breathing' : ' ', {al: 'left', fs: 13, col: '#ffb090'});
+    G.readout(760, 450, 225, [['Glucose ' + bg + ' mg/dL', bg > 250 ? '#ff6060' : '#5fe08a'], ['HCO₃⁻ ' + hco3 + '  gap ' + Math.round(10 + ket * 18), hco3 < 18 ? '#ff6060' : '#5fe08a'], ['K⁺ ' + k, k > 5.2 || k < 3.5 ? '#ffb03a' : '#5fe08a'], [ket > .3 ? 'Kussmaul breathing' : ' ', '#ffb090']], 17);
   }});
 S.push({id: 'beta-cell', sim: 'endocrine', lv: 'Cell', title: 'Pancreatic beta cell: how glucose releases insulin', zin: 'insulin-dka',
   kw: /beta cell|islet|sulfonylurea|glipizide|glyburide|pancrea|insulin secretion|incretin|glp|c-peptide/i,
@@ -61,7 +59,7 @@ S.push({id: 'beta-cell', sim: 'endocrine', lv: 'Cell', title: 'Pancreatic beta c
     ctx.fillStyle = '#5a1a20'; ctx.fillRect(0, 560, 1000, 40); G.text(120, 580, 'Capillary', {fs: 13});
     if (ca > .05) G.flow(10, 9, u => [u * 1000, 580], .2, (x, y) => G.dot(x, y, 5, '#40e0a0', 4, ca));
     if (G.tx > .05) { G.swarm(5, 13, 440, 60, 120, 40, (x, y) => G.dot(x, y, 6, '#7af0a0', 8, G.tx)); }
-    const v = Math.round(-70 + katp * 40); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 470, 200, 60); G.text(35, 500, 'Membrane ' + v + ' mV', {al: 'left', fs: 16, col: v > -50 ? '#ffb03a' : '#cfdbe4'});
+    const v = Math.round(-70 + katp * 40); G.readout(20, 470, 200, [['Membrane ' + v + ' mV', v > -50 ? '#ffb03a' : '#cfdbe4']], 16);
   }});
 S.push({id: 'thyroid', sim: 'endocrine', lv: 'Tissue', title: 'Thyroid follicle: making T4 and T3', zout: 'hpa-organ',
   kw: /thyroid|t4|t3|tsh|graves|hashimoto|hyperthyr|hypothyr|thyrotox|thyroid storm|myxedema|myxedema|methimazole|ptu|propylthiouracil|levothyrox|iodine|goiter|goiter/i,
@@ -85,8 +83,8 @@ S.push({id: 'thyroid', sim: 'endocrine', lv: 'Tissue', title: 'Thyroid follicle:
     if (tpo > .05) { for (let i = 0; i < n; i += 2) { const a = i / n * G.TAU; G.glow(cx + Math.cos(a) * (R - 40), cy + Math.sin(a) * (R - 40), 20, '#ffe060', .8 * tpo); } G.label(cx + R - 40, cy, 'TPO iodinating thyroglobulin', 780, 120, {fs: 13, a: tpo}); }
     if (G.tx > .05) for (let i = 0; i < n; i += 2) { const a = i / n * G.TAU; G.dot(cx + Math.cos(a) * (R - 44), cy + Math.sin(a) * (R - 44), 5, '#7af0a0', 6, G.tx); }
     if (rel > .05) G.flow(16, 9, (u, i) => { const a = i / 16 * G.TAU + .2; return [cx + Math.cos(a) * (R - 30 + u * 280), cy + Math.sin(a) * (R - 30 + u * 280)]; }, .3, (x, y, i) => G.ion(x, y, i % 5 ? 'T4' : 'T3', i % 5 ? '#f0a040' : '#ff6040', 10, rel));
-    const t4 = (1.2 * (1 + rel * 2.2)).toFixed(1); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(770, 470, 215, 100);
-    G.text(785, 498, 'Free T4 ' + t4 + ' ng/dL', {al: 'left', fs: 16, col: t4 > 1.8 ? '#ff6060' : '#5fe08a'}); G.text(785, 528, 'TSH ' + (rel > .5 ? '< 0.01' : '1.5'), {al: 'left', fs: 16, col: rel > .5 ? '#ffb03a' : '#5fe08a'}); G.text(785, 556, rel > .5 ? 'HR 128, tremor, heat' : ' ', {al: 'left', fs: 13, col: '#ffb090'});
+    const t4 = (1.2 * (1 + rel * 2.2)).toFixed(1);
+      G.readout(770, 470, 215, [['Free T4 ' + t4 + ' ng/dL', t4 > 1.8 ? '#ff6060' : '#5fe08a'], ['TSH ' + (rel > .5 ? '< 0.01' : '1.5'), rel > .5 ? '#ffb03a' : '#5fe08a'], [rel > .5 ? 'HR 128, tremor, heat' : ' ', '#ffb090']], 16);
   }});
 S.push({id: 'hpa-organ', sim: 'endocrine', lv: 'Organ', title: 'Cutaway: the stress axis, cortisol and adrenal crisis', zin: 'thyroid',
   kw: /adrenal|cortisol|addison|crisis|hydrocortisone|acth|crh|cushing|hypothalam|pituitar|feedback|steroid|dexameth|stress dose/i,
@@ -119,8 +117,6 @@ S.push({id: 'hpa-organ', sim: 'endocrine', lv: 'Organ', title: 'Cutaway: the str
     G.label(vx, vy - vr, crisis > .3 ? 'Vessels unresponsive to pressors' : 'Vessel tone normal', 120, 380, {fs: 12, col: crisis > .3 ? '#ffb0a0' : undefined});
     if (G.tx > .05) G.flow(6, 9, u => [400 + u * 200, 540], .4, (x, y) => G.ion(x, y, 'HC', '#7af0a0', 12, G.tx));
     const map = Math.round(85 - crisis * 35), na = Math.round(140 - crisis * 12), k = (4.2 + crisis * 1.6).toFixed(1), glu = Math.round(100 - crisis * 40);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(220, 470, 210, 115);
-    G.text(235, 495, 'MAP ' + map + (crisis > .3 ? ' on norepi' : ''), {al: 'left', fs: 16, col: map < 65 ? '#ff6060' : '#5fe08a', box: [224, 481, 428, 508]}); G.text(235, 523, 'Na⁺ ' + na + '  K⁺ ' + k, {al: 'left', fs: 16, col: crisis > .3 ? '#ffb03a' : '#5fe08a', box: [224, 509, 428, 536]});
-    G.text(235, 551, 'Glucose ' + glu, {al: 'left', fs: 16, col: glu < 70 ? '#ff6060' : '#5fe08a', box: [224, 537, 428, 564]}); G.text(235, 576, 'ACTH ' + (crisis > .3 ? 'very high (primary)' : 'normal'), {al: 'left', fs: 13, box: [224, 562, 428, 589]});
+    G.readout(220, 470, 210, [['MAP ' + map + (crisis > .3 ? ' on norepi' : ''), map < 65 ? '#ff6060' : '#5fe08a'], ['Na⁺ ' + na + '  K⁺ ' + k, crisis > .3 ? '#ffb03a' : '#5fe08a'], ['Glucose ' + glu, glu < 70 ? '#ff6060' : '#5fe08a'], ['ACTH ' + (crisis > .3 ? 'very high (primary)' : 'normal')]], 16);
   }});
 })();

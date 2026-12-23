@@ -132,7 +132,7 @@ S.push({id: 'dialysis', sim: SIM, lv: 'Tissue', title: 'Hemodialysis: across the
     // dialysate above and below, blood in the middle
     ctx.fillStyle = '#0e2a3a'; ctx.fillRect(0, 70, 1000, 130); ctx.fillRect(0, 380, 1000, 110);
     ctx.fillStyle = '#3a0c14'; ctx.fillRect(0, 210, 1000, 160);
-    G.text(20, 88, 'DIALYSATE  →→→', {fs: 13, al: 'left', col: '#7fd6e8'}); G.text(20, 472, 'DIALYSATE  →→→', {fs: 13, al: 'left', col: '#7fd6e8'});
+    G.text(20, 88, 'DIALYSATE  →→→', {fs: 13, al: 'left', col: '#7fd6e8'}); G.text(980, 472, 'DIALYSATE  →→→', {fs: 13, al: 'right', col: '#7fd6e8'});
     G.text(980, 228, '←←←  BLOOD', {fs: 13, al: 'right', col: '#ff9090'});
     for (const y of [205, 375]) { ctx.strokeStyle = '#d8e4ec'; ctx.lineWidth = 6; ctx.setLineDash([16, 6]); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1000, y); ctx.stroke(); ctx.setLineDash([]); }
     G.label(860, 205, 'Membrane (pores pass small molecules only)', 700, 40, {fs: 13});
