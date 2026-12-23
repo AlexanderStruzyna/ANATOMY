@@ -26,7 +26,7 @@ if(typeof nihss==='function'){const _n=nihss;nihss=function(sym){const o=_n.appl
 
 /* ---------- 2. patient line and summary ---------- */
 function who(r){const a=r[0],s=r[1]==='F'?(a<13?'girl':'woman'):(a<13?'boy':'man');
-  const age=a<1?Math.round(a*12)+'-month-old':a+'-year-old';return `${age} ${a<1?'baby '+(r[1]==='F'?'girl':'boy'):s}`}
+  const age=a<2&&a%1?Math.round(a*12)+'-month-old':a+'-year-old';return `${age} ${a<1?'baby '+(r[1]==='F'?'girl':'boy'):s}`}
 function summaryFor(id){const r=P[id];const S=SC;if(r&&r[11])return r[11];return S&&S.ai&&S.ai.summary||''}
 const FIX={moya:{sum:'Moyamoya: a slowly progressive, non-atherosclerotic narrowing of both distal ICAs. A fine net of fragile collaterals ("puff of smoke") keeps the brain going; symptoms come when she hyperventilates, gets dehydrated or her BP drops.',sten:{L_ICAt:0.72,R_ICAt:0.6}},
  rcvs:{sum:'Reversible cerebral vasoconstriction syndrome a week after delivery: many arteries clamp down in segments ("string of beads"), with thunderclap headaches. It is spasm, not plaque, and it resolves over weeks; the danger is small strokes and convexity SAH meanwhile.',sten:{L_M2s:0.45,R_M2s:0.4,L_P2:0.4,R_A2:0.35}}};
