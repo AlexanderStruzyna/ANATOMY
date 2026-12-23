@@ -135,8 +135,6 @@ S.push({id: 'mi-organ', sim: 'heart', lv: 'Organ', title: 'Cutaway: heart pumpin
     G.label(855, 100, oed > .3 ? 'Alveoli filling with fluid' : 'Alveoli (lungs)', 855, 60, {fs: 13});
     // monitor
     const ef = Math.round(60 - weak * 30 - G.on(3) * (1 - G.tx) * 12), map = Math.round(88 - weak * 10 - G.on(3) * (1 - G.tx) * 28);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 470, 230, 110);
-    G.text(35, 495, 'EF ' + ef + '%', {al: 'left', fs: 20, col: ef < 40 ? '#ffb03a' : '#5fe08a'}); G.text(35, 530, 'MAP ' + map + ' mmHg', {al: 'left', fs: 20, col: map < 65 ? '#ff5050' : '#5fe08a'});
-    G.text(35, 562, 'Lactate ' + (1 + G.on(3) * (1 - G.tx) * 5).toFixed(1), {al: 'left', fs: 16, col: '#cfdbe4'});
+    G.readout(20, 470, 230, [['EF ' + ef + '%', ef < 40 ? '#ffb03a' : '#5fe08a'], ['MAP ' + map + ' mmHg', map < 65 ? '#ff5050' : '#5fe08a'], ['Lactate ' + (1 + G.on(3) * (1 - G.tx) * 5).toFixed(1), '#cfdbe4']], 18);
   }});
 })();

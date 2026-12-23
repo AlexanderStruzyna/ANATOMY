@@ -36,7 +36,7 @@ function runSearch() {
   const res = search(IX, q, d => (!r || d.r === r) && (!k || d.k === k || (d.k2 || []).includes(k)) && (!a || d.a === a));
   if (!q.trim()) res.sort((x, y) => x.d.t.localeCompare(y.d.t));
   $('#cnt').textContent = `${res.length} of ${SCENARIOS.length} scenarios` + (q.trim() ? ` for "${q.trim()}"` : '');
-  $('#res').innerHTML = res.slice(0, 200).map(({d}) => `<li><button data-id="${esc(d.id)}"><span class="t">${highlight(d.t, res.terms)}</span><span class="s"><span class="tag ${d.a}">${ACU[d.a] || ''}</span><span class="tag">${esc(REGION_NAMES[d.r] || '')}</span>${highlight(d.sum, res.terms)}</span></button></li>`).join('') || '<li class="note">No match. Try fewer words, a body part (knee, wrist) or a type (fracture, tear).</li>';
+  $('#res').innerHTML = res.map(({d}) => `<li><button data-id="${esc(d.id)}"><span class="t">${highlight(d.t, res.terms)}</span><span class="s"><span class="tag ${d.a}">${ACU[d.a] || ''}</span><span class="tag">${esc(REGION_NAMES[d.r] || '')}</span>${highlight(d.sum, res.terms)}</span></button></li>`).join('') || '<li class="note">No match. Try fewer words, a body part (knee, wrist) or a type (fracture, tear).</li>';
 }
 $('#q').addEventListener('input', runSearch); [fR, fK, fA].forEach(s => s.onchange = runSearch);
 $('#res').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) openScenario(SCENARIOS.find(s => s.id === b.dataset.id)); };

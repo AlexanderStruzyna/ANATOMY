@@ -367,10 +367,10 @@
     } else if (kind === 'nerve') { c.fillStyle = '#060b10'; c.fillRect(60, 120, 880, 360); G.wave(80, 230, 840, 60, u => u > .15 && u < .3 ? Math.sin((u - .15) / .15 * TAU) : 0, '#5fd0ff', 3); G.wave(80, 380, 840, 60 * (1 - .6 * f), u => u > .15 + .15 * f && u < .3 + .15 * f ? Math.sin((u - .15 - .15 * f) / .15 * TAU) : 0, '#ffb04a', 3);
       if (G.lab) { G.text(120, 160, 'Normal nerve', {fs: 15, al: 'left', col: '#5fd0ff'}); G.text(120, 310, 'This patient: smaller and later', {fs: 15, al: 'left', col: '#ffb04a'}); }
     } else { // blood draw into tubes, then the analyzer reading out
-      const cols = ['#c8242c', '#7a3fa0', '#2a7ac8', '#f0c020', '#5a8a5a'];
-      cols.forEach((col, i) => { const x = 160 + i * 90, fill = clamp(f * 1.6 - i * .15); c.fillStyle = 'rgba(220,235,245,.25)'; c.fillRect(x, 160, 50, 240); c.fillStyle = col; c.fillRect(x, 160, 50, 30); c.fillStyle = '#8a1018'; c.fillRect(x + 4, 400 - 200 * fill, 42, 200 * fill); });
-      c.fillStyle = '#1c2a36'; c.fillRect(640, 140, 300, 300); c.fillStyle = '#0a1418'; c.fillRect(660, 160, 260, 160);
-      (p.lines || ['Results coming']).slice(0, 4).forEach((l, i) => G.text(670, 184 + i * 38, short(l, 60), {fs: 15, al: 'left', col: '#5fe08a', a: G.k(2 + i * .5, 2.6 + i * .5), box: [664, 165 + i * 38, 916, 202 + i * 38]}));
+      const cols = ['#c8242c', '#7a3fa0', '#2a7ac8', '#f0c020', '#5a8a5a'], big = (G.fk || 1) > 1.3, sx = big ? 40 : 160, dx = big ? 66 : 90, px = big ? 390 : 640, pw = big ? 580 : 300, rh = big ? 78 : 38, rows = (p.lines || ['Results coming']).slice(0, 4);   // on a phone the tubes move closer together and the results get the room
+      cols.forEach((col, i) => { const x = sx + i * dx, fill = clamp(f * 1.6 - i * .15); c.fillStyle = 'rgba(220,235,245,.25)'; c.fillRect(x, 160, 50, 240); c.fillStyle = col; c.fillRect(x, 160, 50, 30); c.fillStyle = '#8a1018'; c.fillRect(x + 4, 400 - 200 * fill, 42, 200 * fill); });
+      c.fillStyle = '#1c2a36'; c.fillRect(px, 140, pw, big ? 360 : 300); c.fillStyle = '#0a1418'; c.fillRect(px + 20, 160, pw - 40, rh * 4 + 8);
+      rows.forEach((l, i) => G.text(px + 30, 165 + rh * (i + .5), short(l, 60), {fs: 15, al: 'left', col: '#5fe08a', a: G.k(2 + i * .5, 2.6 + i * .5), box: [px + 24, 165 + i * rh, px + pw - 24, 164 + (i + 1) * rh]}));
     }
     if (G.lab) G.title(p.title || 'The test that confirms it');
   };
@@ -629,7 +629,7 @@
     const distress = (v.hr > 110 || v.sbp < 95 || v.rr > 24 || v.spo2 < 92) ? .6 : 0;
     const steps = [];
     // 1 the patient
-    steps.push({t: 'The patient', lv: 'The patient', anim: 'patient', p: {...mon, signs: (c.signs?.length ? c.signs : c.find || []).slice(0, 4).map(s => short(s, 240)), distress, o2: v.spo2 && v.spo2 < 92 ? 'nc' : null, posture: mon.rr > 24 ? 'semi' : null}, d: esc(c.story || ''), sy: {k: 'wide'}});
+    steps.push({t: 'The patient', lv: 'The patient', anim: 'patient', p: {...mon, signs: (c.signs?.length ? c.signs : c.find || []).slice(0, 4).map(s => short(s, 240)), distress, o2: v.spo2 && v.spo2 < 92 ? 'nc' : null, posture: mon.rr > 24 ? 'semi' : null}, d: esc(c.story || ''), ...(c.signs?.length && c.signs.join('').length > 330 ? {li: c.signs.map(esc)} : {}), sy: {k: 'wide'}});
     // 2-3 what goes wrong: the sim's own scenes first
     const ms = sentences(c.mech), sc = c.noScene ? [] : matchScenes(c.title, [c.mech, c.story].join(' '));
     // healing scenes belong after the treatment, not under "what goes wrong"

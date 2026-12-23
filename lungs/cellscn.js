@@ -39,8 +39,7 @@ S.push({id: 'alv-ards', sim: 'lungs', lv: 'Cell', title: 'Alveolus: gas exchange
     if (inj > .05) { for (let i = 0; i < 4; i++) G.wbc(200 + i * 120 + Math.sin(G.t + i) * 10, yC - 10 - inj * (40 + i * 20), 20, inj); G.label(320, yC - 50, 'Neutrophils crossing in', 160, 410, {fs: 13, a: inj}); }
     // panel
     const pf = Math.round(450 - inj * 170 - col * 150 + peep * 60 * col + peep * 30 * inj);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(790, 170, 195, 100); G.text(805, 200, 'P/F ratio ' + pf, {al: 'left', fs: 19, col: pf < 200 ? '#ff6060' : pf < 300 ? '#ffb03a' : '#5fe08a'});
-    G.text(805, 235, 'SpO₂ ' + Math.round(Math.min(99, 80 + pf / 25)) + '%', {al: 'left', fs: 17}); G.text(805, 260, peep > .5 ? 'PEEP 14' : 'PEEP 5', {al: 'left', fs: 14, col: '#9fb3c2'});
+    G.readout(790, 170, 195, [['P/F ratio ' + pf, pf < 200 ? '#ff6060' : pf < 300 ? '#ffb03a' : '#5fe08a'], ['SpO₂ ' + Math.round(Math.min(99, 80 + pf / 25)) + '%'], [peep > .5 ? 'PEEP 14' : 'PEEP 5', '#9fb3c2']], 18);
   }});
 S.push({id: 'bronchospasm', sim: 'lungs', lv: 'Tissue', title: 'Airway in asthma and COPD: spasm, mucus and inflammation', zout: 'vent-organ',
   kw: /asthma|copd|bronch|wheez|albuterol|albuterol|ipratropium|status asthmaticus|auto.?peep|air.?trap|steroid|methylpred|magnesium/i,
@@ -78,7 +77,7 @@ S.push({id: 'bronchospasm', sim: 'lungs', lv: 'Tissue', title: 'Airway in asthma
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(700, 300, 280, 200);
     G.text(840, 318, 'Expiratory flow vs time', {fs: 12, col: '#9fb3c2'});
     G.wave(715, 470, 250, 130, u => { const k = 1 + trap * 4; return Math.exp(-u * 8 / k) * (1 - trap * .5); }, '#5fe08a', 2.5);
-    if (trap > .2) { G.text(840, 485, 'Flow still going when next breath starts', {fs: 11, col: '#ffb03a'}); }
+    if (trap > .2) { G.text(840, 524, 'Flow still going when next breath starts', {fs: 12, col: '#ffb03a', box: [690, 504, 990, 560]}); }
     const pk = Math.round(22 + sp * 28), pl = Math.round(18 + trap * 4);
     G.text(715, 345, 'Peak ' + pk + '  Plateau ' + pl + '  cmH₂O', {al: 'left', fs: 14, col: pk > 40 ? '#ff6060' : '#cfdbe4'});
   }});
