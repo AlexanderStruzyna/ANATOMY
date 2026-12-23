@@ -8,9 +8,9 @@ import * as THREE from './three.module.min.js';
 import {OrbitControls} from './OrbitControls.js';
 import {unpackMesh} from './meshpack.js';
 import {tune} from './perf.js';
-import {tissue, depthMat, defP, G, NH} from './tissue.js?v=6';
+import {tissue, depthMat, defP, G, NH} from './tissue.js?v=7';
 import {makeTool, M as TM} from './tools3d.js?v=6';
-import {CutView} from './cutview.js?v=3';
+import {CutView} from './cutview.js?v=4';
 const V3 = THREE.Vector3, V4 = THREE.Vector4, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t;
 const v3 = a => a.isVector3 ? a.clone() : new V3(a[0], a[1], a[2]);
 const VER = '1';
@@ -333,7 +333,9 @@ export class Stage {
         const k = u.k, grasp = /forceps|adson|babcock|allis|grasper|maryland|kocher|russian|debakey/.test(k), burn = /bovie|hook|energy|bipolar|harmonic|ligasure/.test(k), cut = /scalpel|metz|mayo|scissors|knife/.test(k), clampK = /kelly|hemostat|right|clamp|satin|bulldog|clip|gia|^ta$|stapler/.test(k), push = /suction|sponge|deaver|richardson|malleable|finger|probe|peanut|kittner|retractor|army/.test(k);
         const amt = grasp ? .55 : burn ? -.18 : cut ? -.12 : clampK ? -.12 : push ? -.6 : -.16, r = grasp ? 1.3 : burn ? .9 : cut ? .8 : clampK ? 1.2 : push ? 1.9 : 1, live = u.o.still ? 1 : .8 + .2 * Math.sin(T * 5), on = Math.min(1, f * 8, (1 - f) * 8) * live, lp = lap ? .6 : 1;
         if ((burn || cut) && !lap) { const tr = u.trail || (u.trail = []); if (u.f0 !== undefined && f < u.f0 - .02) tr.length = 0; u.f0 = f; const l = tr[tr.length - 1]; if (!l || l.distanceTo(p) > .4) { tr.push(p.clone()); if (tr.length > 10) u.trail = tr.filter((q, i) => i % 2 === 1 || i === tr.length - 1); } u.mk = burn ? 1 : 2; }
-        G.uTc.value[nT].set(p.x, p.y, p.z, r * lp); G.uTv.value[nT].set(dir.x * amt * on * lp, dir.y * amt * on * lp, dir.z * amt * on * lp, burn ? 1 : grasp || clampK ? 2 : 0); nT++; if (amt < 0) p.addScaledVector(dir, amt * on * lp * .8); }
+        let ax = p.x, ay = p.y, az = p.z, gx = 0, gy = 0, gz = 0; if (grasp) {   // held tissue comes along with the jaws: the grip point stays where it was taken and stretches toward the tip, slipping once it is pulled about 1.5 cm
+          let g0 = u.grip; if (!g0 || (u.gf !== undefined && f < u.gf - .02) || g0.distanceTo(p) > 4) g0 = u.grip = p.clone(); u.gf = f; const dl = g0.distanceTo(p), mx = lap ? 1 : 1.5; if (dl > mx) g0.lerp(p, 1 - mx / dl); ax = g0.x; ay = g0.y; az = g0.z; gx = (p.x - ax) * on; gy = (p.y - ay) * on; gz = (p.z - az) * on; }
+        G.uTc.value[nT].set(ax, ay, az, r * lp * (grasp ? 1.25 : 1)); G.uTv.value[nT].set(gx + dir.x * amt * on * lp, gy + dir.y * amt * on * lp, gz + dir.z * amt * on * lp, burn ? 1 : grasp || clampK ? 2 : 0); nT++; if (amt < 0) p.addScaledVector(dir, amt * on * lp * .8); }
       u.g.position.copy(p); if (u.g.userData.buzz && f > 0 && f < 1) u.g.position.addScaledVector(this.F.V, Math.sin(T * 60) * .05); if (u.g.userData.spin && f > 0 && f < 1) u.g.userData.spin.rotation.z = T * 14;
       const jm = u.o.j || (/metz|mayo|lapscissors|kerrison/.test(u.k) ? 'snip' : /clip|gia|staple|kelly|hemostat|right|babcock|allis|kocher|clamp|satin|bulldog/.test(u.k) ? 'close' : /forceps|adson|grasper|maryland|robot|energy|russian|bipolar/.test(u.k) ? 'work' : ''); if (u.g.userData.jaw) u.g.userData.jaw(jm === 'snip' ? .5 + .5 * Math.sin(T * 6) : jm === 'close' ? clamp(1 - (f - .15) * 3) : jm === 'work' ? .35 + .35 * Math.sin(T * 2.6) : jm === 'open' ? clamp(f * 2) : typeof jm === 'number' ? jm : .1);
       if (u.sm && f > 0 && f < 1) { u.sm.visible = true; u.sm.children.forEach((s, i) => { const q = (T * .55 + i / 7) % 1; s.position.copy(p).addScaledVector(this.F.N, q * 5).addScaledVector(this.F.U, Math.sin(i * 2 + q * 3) * q * 1.3); s.scale.setScalar((.35 + q * 1.9) * (lap ? .5 : 1)); s.material.opacity = .2 * (1 - q); }); } }

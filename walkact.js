@@ -13,7 +13,6 @@
   function has(set, v) { return !!set && (set.has ? set.has(v) : set.indexOf(v) >= 0); }
   var PARTS = {
     digestive: function (S) { var f = S.focus; if (!f || !f.orgs) return []; var out = [], per = {}; (S.parts || []).forEach(function (p) { if (!p.mesh || !p.org || !has(f.orgs, p.org) || has(f.ghost, p.org)) return; per[p.org] = (per[p.org] || 0) + 1; out.push([p.mesh, p.n, per[p.org] === 1]); }); return out; },
-    endocrine: function (S) { var I = S.iso; if (!I || !I.g) return []; var out = [], per = {}; (S.parts || []).forEach(function (p) { if (!p.mesh || !p.g || !has(I.g, p.g) || !GLAND.test(p.g) || p.c === 'bone' || p.c === 'skin') return; per[p.g] = (per[p.g] || 0) + 1; out.push([p.mesh, p.n, per[p.g] === 1]); }); return out; },
     renal: function (S) { var f = S.focus, ks = f && (f.outline && f.outline.length ? f.outline : f.keys); if (!ks) return []; return [].concat(Array.from(ks)).slice(0, 4).map(function (k) { var p = S.byK && S.byK[k]; return p && p.mesh ? [p.mesh, p.n, true] : null; }).filter(Boolean); }
   };
   // [surface color, strength, swelling, what leaves the surface, its color]
@@ -28,7 +27,7 @@
   // only say what the case title clearly states; anything else gets a plain "this is the part" highlight
   var STRICT = [['bleed', /bleed|hemorrh|hematoma|ruptur|laceration/i], ['clot', /thromb|embol|infarct|ischemi|gangren|torsion|strangulat/i], ['infect', /infect|sepsis|septic|abscess|pyeloneph|cholangitis|osteomyelitis|cellulitis|peritonitis/i],
     ['obstruct', /obstruct|\bstones?\b|calcul|stricture|hydroneph|volvulus|urinary retention/i], ['injury', /fracture|contusion|trauma/i], ['inflam', /itis\b|inflam/i]];
-  function mechOf(title) { if (SIM === 'endocrine') return 'gland'; for (var i = 0; i < STRICT.length; i++) if (STRICT[i][1].test(title || '')) return STRICT[i][0]; return 'focus'; }
+  function mechOf(title) { for (var i = 0; i < STRICT.length; i++) if (STRICT[i][1].test(title || '')) return STRICT[i][0]; return 'focus'; }
   var GLAND = /^(hypothal|pituitary|pineal|thyroid|parathyroid|adrenal|pancreas|ovar|test|gonad)/;
   var X, T, items = [], les = [], lay, raf = 0, st = null, LVL = 0;
   function css() { if (document.getElementById('wacss')) return; var s = document.createElement('style'); s.id = 'wacss';
@@ -56,7 +55,7 @@
   var hooks = [];
   function hookBuild(kind) { hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = [];
     var H = window.__WALKACT, L = []; try { L = (H && H.labels && H.labels(kind)) || []; } catch (e) { console.warn('walkact', e); }
-    L.slice(0, 6).forEach(function (o) { var lb = mkLabel(o.name, o.col || '#ffd34a'); hooks.push({o: o, el: lb[0], ln: lb[1]}); }); }
+    L.slice(0, 6).forEach(function (o) { var lb = mkLabel(o.name, (typeof o.col === 'function' ? o.col() : o.col) || '#ffd34a'); hooks.push({o: o, el: lb[0], ln: lb[1]}); }); }
   function build(mech) {
     clear(); var L = LOOK[mech] || LOOK.inflam, fn = PARTS[SIM], list = fn ? fn(X.S || {}) : [], seen = new Set();
     list.forEach(function (pr) { var m = pr[0]; if (!m || !m.isMesh || seen.has(m) || items.length >= 14) return; seen.add(m);
@@ -81,8 +80,9 @@
       if (it.el) { v.copy(it.c); it.m.localToWorld(v); v.project(X.camera); rows.push({el: it.el, ln: it.ln, x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z, vis: it.m.visible, html: '<i></i>' + esc(it.name) + '<small>' + esc(say) + '</small>' + (it.pts && k !== 'after' && DOTS[L[3]] ? '<em>' + esc(DOTS[L[3]]) + '</em>' : '')}); } });
     les.forEach(function (l) { var g = k === 'cause' ? Math.min(1, .05 + el / 6) : 1; l.m.scale.copy(l.s0).multiplyScalar(g);
       if (l.el) { l.m.getWorldPosition(v); v.project(X.camera); rows.push({el: l.el, ln: l.ln, x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z, vis: l.m.visible, html: '<i></i>' + esc(l.key) + (k === 'cause' ? '<small>Forming now</small>' : '')}); } });
-    hooks.forEach(function (h) { var o = h.o, w = typeof o.at === 'function' ? o.at() : o.at; if (!w) return; v.copy(w).project(X.camera);
-      rows.push({el: h.el, ln: h.ln, x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z, vis: true, html: '<i></i>' + esc(o.name) + (o.say ? '<small>' + esc(o.say) + '</small>' : '')}); });
+    hooks.forEach(function (h) { var o = h.o, w = typeof o.at === 'function' ? o.at() : o.at, sy = typeof o.say === 'function' ? o.say() : o.say; if (!w) return;
+      if (typeof o.col === 'function') { var cc = o.col(); if (h.cc !== cc) { h.cc = cc; h.el.style.setProperty('--c', cc); h.ln.setAttribute('stroke', cc); } } v.copy(w).project(X.camera);
+      rows.push({el: h.el, ln: h.ln, x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z, vis: true, html: '<i></i>' + esc(o.name) + (sy ? '<small>' + esc(sy) + '</small>' : '')}); });
     // labels in a column on the free side of the 3D view, leader lines to the parts
     var pan = document.getElementById('cwpan'), pr = pan && pan.classList.contains('on') ? pan.getBoundingClientRect() : null, right = pr && pr.left > r.left + 200 ? Math.min(r.right, pr.left) : r.right;
     document.body.style.setProperty('--wax', Math.max(r.left + 8, right - 272) + 'px'); document.body.style.setProperty('--way', (r.top + (SIM === 'lungs' ? 54 : 10)) + 'px');
@@ -105,6 +105,6 @@
     setTimeout(function () { if (st && st.title === title) { try { hookBuild(kind); if (PARTS[SIM]) build(mech); } catch (e) { console.warn('walkact', e); } } }, 700);
     document.body.classList.add('waon'); if (!raf) raf = requestAnimationFrame(tick); return true;
   }
-  function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; clear(); hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = []; LVL = 0; }
+  function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; clear(); hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = []; LVL = 0; try { window.__WALKACT && window.__WALKACT.stop && window.__WALKACT.stop(); } catch (e) {} }
   window.WalkAct = {step: step, stop: stop, handles: function () { return !!PARTS[SIM]; }, state: function () { return {n: items.length, les: les.length, lvl: LVL}; }};
 })();
