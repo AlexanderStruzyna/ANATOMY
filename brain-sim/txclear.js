@@ -32,6 +32,9 @@ const T=t=>safe(()=>fmtT(t),String(t));
   case'pres':a.push('SBP '+o.sbp,'posterior edema '+P(o.ede),'GCS '+o.gcs);break;
   case'ods':a.push('sodium '+o.na,'pontine damage '+P(o.pons),'GCS '+o.gcs);break;
   case'bd':a.push('ICP '+Math.round(o.icp)+' mmHg','MAP '+o.map,'CPP '+Math.round(o.cpp),'urine '+o.uo+' mL/h');break;
+  /* the fluid you see on the 3D brain (bleedsize.js) */
+  case'sde':{const n=CASES6.X.sde.fluid(o,S.t);a.push('pus '+Math.round(n.th*10)+' mm','midline shift '+Math.round(n.shift*10)+' mm','ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs,'temp '+o.temp.toFixed(1)+' °C');break}
+  case'sih':{const n=CASES6.X.sih.fluid(o,S.t);a.push('subdural fluid '+Math.round(n.th*10)+' mm','headache on standing '+Math.round(9*o.sev)+' out of 10');break}
   default:return _tm.apply(this,arguments)}
  return a.join(', ')}}
 
@@ -139,7 +142,7 @@ function card(o){const d=q('#fxBan');if(!d)return;clearTimeout(typeof FXT!=='und
 
 /* ---------- 5. the treatment wrapper ---------- */
 const STACK=[];
-const EMJ={se:10,bmen:24,hsv:5,hyd:1,pres:24,ods:3,bd:2},EMTEST=/^(ct|mri|lp|cult|ceeg|exam|apnea|anc|opo|prereq|drop|glu)$/;
+const EMJ={se:10,bmen:24,hsv:5,hyd:1,pres:24,ods:3,bd:2,sde:12,sih:5},EMTEST=/^(ct|mri|lp|cult|ceeg|exam|apnea|anc|opo|prereq|drop|glu|lpE|aed|airway|mriS|myelS)$/;
 let MUTE=0;
 if(typeof fxShow==='function'){const _fx=fxShow;fxShow=function(){if(MUTE)return;return _fx.apply(this,arguments)}}
 const cnt=()=>SC?SC.events.length+(SC.dev?Object.keys(SC.dev).length:0):0;
