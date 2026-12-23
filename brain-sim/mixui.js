@@ -52,7 +52,7 @@ function head(l){const hk=PL+l;if(HEAD[hk])return HEAD[hk];const h=LEV[l],S=[],i
 const HU={air:-900,bone:950,csf:7,gm:39,wm:28,blood:66,old:20,ede:18,scalp:30};
 /* what blood of each age looks like; active bleeding leaves dark swirls of blood that has not clotted */
 const swirl=(x,y,z)=>{const n=nz(x*2.1+4,y*1.6,z*1.5)+0.35*nz(x*4.5,y*4,z*4);return n>0.72?-30:n>0.62?-14:0};
-function clotHU(p,x,y,z){const it=p.it,n=nz(x*1.4,y*2,z*1.4);if(it.k==='air')return HU.air;if(it.age==='hyg')return HU.csf+4;if(it.age==='sub')return 35+5*n;if(it.age==='chronic')return HU.old+6*n;if(it.age==='mixed'){const w=z+0.9*n<-1.4;return w?HU.blood-8+8*n:24+8*n}return HU.blood-10+16*n+(it.act?swirl(x,y,z):0)}
+function clotHU(p,x,y,z){const it=p.it,n=nz(x*1.4,y*2,z*1.4);if(it.k==='air')return HU.air;if(it.age==='hyg')return HU.csf+4;if(it.age==='sub')return 35+5*n;if(it.age==='chronic')return HU.old-6+5*n;if(it.age==='mixed'){const w=z+0.9*n<-1.4;return w?HU.blood-8+8*n:17+6*n}return HU.blood-10+16*n+(it.act?swirl(x,y,z):0)}
 function ctHU(l){const h=LEV[l],ax=PL==='ax',hd=head(l),A=new Float32Array(W*H),M=hd.M,mix=isMix(),S=SC,P=mix?pmGet(S):null,In=i=>M[i]>=3;ROOT.updateMatrixWorld(true);
  for(let i=0;i<A.length;i++)A[i]=[HU.air,HU.scalp,HU.bone,HU.csf,340+500*hsh(i%W>>2,(i/W|0)>>2,l)][M[i]];
  const sol=mix?MX.solids(S):[];if(sol.length)for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i;if(M[k]<3)continue;const[x,y,z]=un(X0+(i+0.5)*PX,h,Z0-(j+0.5)*PX);for(const o of sol)if((o.ct||o.inside)(x,y,z)){A[k]=clotHU(o.q,x,y,z);break}}
