@@ -63,6 +63,7 @@ html.wdon #pgrip,html.wdon #asplit{display:none!important}
 .wdk.wdsplit .cww{max-height:46%!important}
 html.wdwalk :is(#chip,#look,#pos,#key,#w3cap,#s3cap,#s3in,#bctrav,#w3lay .lb,#w3lay svg,.focuslbl){display:none!important}
 html.wdwalk:not(.wdimg) #inset{display:none!important}
+html.wdmenu #pnlTab{display:none!important}
 .wdin{margin-top:10px;padding:7px 10px;background:#0f1d27;border:1px solid #274352;border-radius:8px;font-size:13.5px;line-height:1.42}
 .wdin>b.h{display:block;color:#9fd8e8;font-size:13px;margin-bottom:2px}.wdin>div{margin-top:4px}.wdin b{color:#ffe08a}.wdin .small{font-size:13px;color:#b6c7d2}
 .wdin em{display:block;font-style:normal;margin-top:3px}.wdin .k{display:flex;flex-wrap:wrap;gap:3px 12px}.wdin .k>*{display:inline-flex;align-items:center}
