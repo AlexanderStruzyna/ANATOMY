@@ -89,5 +89,7 @@ Three checks live in `tools/surgery/` and run inside a Playwright page that load
 ## Skin, eyes, ears, nose and throat simulator (senses/)
 - `stage.js` shows one model at a time. Models: `eye.js`, `ear.js`, `throat.js`, `face.js` (skull from `../surgery/head.mpk`), `skin.js`, `body.js`. Each exports `build()` with numeric states (`def`), `set`, `tick`, named label points (`anc`) and views (`cams`).
 - Cases: `cases-eye.js`, `cases-ent.js`, `cases-skin.js`. A step names the model `m`, the view `cam`, state changes `s` (they add up on the same model; `prop` does not carry over) and labels `lb: [[text, point]]`. A label is dropped when its point is outside the view, so check each new step.
+- `images.js` + `img/`: real photos per case, `[file, caption, credit, page, license, short name]`; run `node tools/refs/build.mjs` after adding some.
+- `body.js`: one skin scan reshaped by `who` in the case's `base` (man, woman, child, teen, heavy, old), plus `top` (1 sports top, 2 T-shirt), `hair` color and `cut` (1 short, 2 long, 3 fringe). Painting uses the resting shape (`p0`), so rashes follow the body.
 - `info.js`: part cards, healthy lessons, labels per view. `qx.js`: questions. Differentials: `tools/ddx/src/senses.txt`.
 - After adding cases: `node tools/crosslink/build-index.js senses`, `node tools/ddx/build.js`, update the home card count.

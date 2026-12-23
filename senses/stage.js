@@ -3,7 +3,7 @@
 import {THREE, V, clamp, lerp} from './kit.js?v=413';
 import {OrbitControls} from '../surgery/OrbitControls.js';
 import {tune} from '../surgery/perf.js';
-const LOAD = {eye: () => import('./eye.js?v=413'), ear: () => import('./ear.js?v=413'), throat: () => import('./throat.js?v=413'), face: () => import('./face.js?v=413'), skin: () => import('./skin.js?v=413'), body: () => import('./body.js?v=413')};
+const LOAD = {eye: () => import('./eye.js?v=413'), ear: () => import('./ear.js?v=413'), throat: () => import('./throat.js?v=413'), face: () => import('./face.js?v=413'), skin: () => import('./skin.js?v=413'), body: () => import('./body.js?v=416')};
 function studio() { const s = new THREE.Scene(); s.background = new THREE.Color('#2a343c'); const p = (x, y, z, w, h, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(i, i * .97, i * .93), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; p(0, 7, 6, 5, 3, 8); p(7, 4, 4, 2, 4, 5); p(-7, 3, 4, 3, 2, 4); p(0, -8, 2, 9, 2, 1); p(6, -2, -6, 3, 6, 1.4); p(-6, 0, -6, 3, 6, 1.2); return s; }
 export class Stage {
   constructor(el, o = {}) {
