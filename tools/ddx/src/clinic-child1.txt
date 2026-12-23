@@ -1,0 +1,328 @@
+# Differentials for the clinic and child cases added 2026-12-23 (digestive, kidney, endocrine). US English, US units.
+
+## hepc | Raised liver enzymes with no symptoms
+@ digestive: hepc
+- Chronic hepatitis C | Antibody positive AND RNA positive; past injecting, transfusion before 1992, or no known risk at all.
+- Past hepatitis C, now cleared | Antibody positive, RNA negative. No treatment needed.
+- Fatty liver disease | Weight, diabetes, high triglycerides, bright liver on ultrasound. Often present at the same time.
+- !Hepatitis B | HBsAg positive. Must be checked before hepatitis C tablets, because it can flare.
+- Alcohol-related liver disease | AST about twice ALT, high GGT, big red cells.
+- Autoimmune hepatitis or hemochromatosis | High IgG with smooth muscle antibody, or high ferritin and transferrin saturation.
+= A positive HCV RNA test.
+* Everyone should be tested once in adult life.
+
+## gilbert | Yellow eyes with normal liver enzymes
+@ digestive: gilbert
+- Gilbert syndrome | Indirect bilirubin under about 4 mg/dL, worse with fasting or illness, everything else normal.
+- !Hemolysis | Anemia, high reticulocytes and LDH, low haptoglobin.
+- !Bile duct blockage | Direct bilirubin and ALP high, dark urine, pale stools.
+- Viral hepatitis | ALT in the hundreds or more, feeling ill.
+- Drugs | Rifampin, atazanavir and probenecid slow bilirubin uptake or processing.
+- Carotene | Yellow palms with WHITE eyes.
+= Indirect bilirubin high on repeat testing with normal enzymes, blood count and reticulocytes.
+* Ask for the direct and indirect split before ordering a scan.
+
+## lactose | Bloating and loose stools after eating
+@ digestive: lactose
+- Lactose intolerance | Within 2 hours of milk, dose-related, gone after two weeks without lactose.
+- !Celiac disease | Weight loss, iron deficiency, positive tTG-IgA. It also causes temporary lactose intolerance.
+- Irritable bowel syndrome | Pain eased by a bowel movement, not tied to one food.
+- !Inflammatory bowel disease | Blood, night-time stools, high calprotectin.
+- Giardia | Started after travel, camping or child care; greasy stools.
+- Cow's milk allergy | Hives, vomiting or wheeze, usually in a small child.
+= Better without lactose and worse again when it returns, or a rise in breath hydrogen.
+* Blood, fever, weight loss or waking at night are never lactose intolerance.
+
+## sibo | Bloating with greasy stools and low B12
+@ digestive: sibo
+- Bacterial overgrowth | A reason for slow or altered bowel, low B12 with HIGH folate, early rise on the breath test.
+- Celiac disease | Low iron AND low folate, positive tTG-IgA, flat villi.
+- Pancreatic insufficiency | Pancreatitis or heavy alcohol use, very low stool elastase, better with enzymes.
+- Pernicious anemia | Low B12 without gas or greasy stools; intrinsic factor antibodies.
+- !Small bowel stricture or tumor | Cramping, vomiting, weight loss; imaging shows the narrowing.
+- Bile acid diarrhea | After ileal disease, resection or gallbladder removal; watery and urgent.
+= Hydrogen rise of 20 ppm or more within 90 minutes, or bacteria in small bowel fluid, with a clear response to antibiotics.
+* Always ask why it happened, or it will be back.
+
+## giardia | Diarrhea lasting more than two weeks
+@ digestive: giardia
+- Giardia | Foul, floating, greasy stools, sulfur burps, no blood or fever.
+- !Amebiasis | Blood and mucus over 1 to 3 weeks after travel; antigen or PCR. Steroids can perforate the bowel.
+- Cryptosporidium or Cyclospora | Watery; pools or imported produce; severe with low immunity. Needs special stains or PCR.
+- !Inflammatory bowel disease | Blood, high calprotectin, no parasite on testing.
+- Celiac disease | No exposure story, iron deficiency.
+- C. difficile | Recent antibiotics or hospital stay.
+- Irritable bowel after infection | Tests negative, no weight loss, weeks after a gut infection.
+= Giardia antigen or PCR in stool.
+* Persistent diarrhea after travel is parasites first, bacteria second.
+
+## esostrict | Food sticking behind the breastbone
+@ digestive: esostrict
+- Reflux stricture | Solids only, slow over months, long history of heartburn, smooth ring just above the stomach.
+- !Esophageal cancer | Fast progress over weeks, weight loss, irregular edges. Biopsy decides.
+- Schatzki ring | On and off with steak or bread, thin ring at the junction.
+- Eosinophilic esophagitis | Younger, asthma or allergies, food getting stuck, stacked rings and furrows.
+- Achalasia | Solids AND liquids from the start, bird-beak on barium swallow.
+- Pill or caustic injury | Sudden pain after doxycycline, potassium or a bisphosphonate.
+= Endoscopy with biopsies.
+* Heartburn that fades as swallowing gets worse is a stricture, not a cure.
+
+## femhernia | A tender lump in the groin with vomiting
+@ digestive: femhernia
+- Strangulated femoral hernia | Below the inguinal ligament, beside the pubic tubercle, thin older woman, does not go back.
+- !Inguinal hernia | Above and toward the middle from the pubic tubercle; much more common in men.
+- Swollen lymph node | Moves, several of them, a wound or infection on the leg. No bowel obstruction.
+- !Femoral artery aneurysm | It pulses and expands. Never put a needle in it.
+- Varix of the saphenous vein | Soft, fills on standing, gone lying down.
+- Psoas abscess | Fever, hip held bent, pain when straightening it.
+= CT shows bowel in the femoral canal.
+* No scars and no hernia found means the groins were not looked at.
+
+## shortbowel | Huge stoma output and dehydration
+@ digestive: shortbowel
+- Short bowel syndrome | Less than 200 cm of small bowel left, output over 2 L a day, worse with plain water.
+- !C. difficile or bowel infection | New rise in output, fever, positive stool test. It can infect the small bowel too.
+- !Partial obstruction | Cramping, output swings between none and a flood.
+- Abdominal sepsis or abscess | Fever, high white cells; output rises with sepsis.
+- Sudden stop of steroids or opioids | Output jumps within days of the change.
+- !Adrenal insufficiency | Low sodium, high potassium, low pressure not fixed by salt.
+= Known bowel length, urine sodium under 20 mEq/L, and a fall in output with salt solution and loperamide.
+* A thirsty patient with a stoma should not be given water freely.
+
+## a1at | Emphysema in a young adult with liver disease
+@ digestive: a1at
+- Alpha-1 antitrypsin deficiency | Emphysema at the lung bases, under age 45, liver disease, low level with type ZZ.
+- Smoking-related COPD | Worst at the lung tops, usually 20 pack-years or more, normal level.
+- Asthma | Varies from day to day, improves with albuterol, normal CT.
+- Cystic fibrosis | Bronchiectasis, sinus disease, positive sweat test; can also scar the liver.
+- Hepatopulmonary syndrome | Low oxygen that is worse sitting up, with cirrhosis; lung tissue is normal.
+- Viral or fatty liver disease | Explains the liver but not the lungs.
+= Level under about 57 mg/dL with a severe genotype.
+* Test the brothers and sisters.
+
+## intussus | A baby who screams in waves
+@ digestive: intussus
+- Intussusception | Every 15 to 20 minutes, limp in between, vomiting, later bloody mucus; target sign on ultrasound.
+- Colic | Under 4 months, evenings, feeds and grows well, normal between crying.
+- Gastroenteritis | Diarrhea leads, contacts are sick.
+- !Malrotation with volvulus | Green vomiting, usually in the first weeks.
+- !Trapped hernia or twisted testicle | Take off the diaper and look.
+- !Meningitis or low glucose | Limp and sleepy without belly signs.
+- !Non-accidental injury | Story does not fit, bruises in a baby who cannot crawl.
+= Target sign on ultrasound.
+* Lethargy can be the only sign.
+
+## volvulusnb | Green vomit in a newborn
+@ digestive: volvulusnb
+- !Malrotation with volvulus | Fed well at first, then sudden green vomiting; shock and blood come late.
+- Duodenal atresia | From the first hours, double bubble with no gas beyond it; one third have trisomy 21.
+- Jejunal or ileal atresia | Big belly on day 1 to 2, several wide loops.
+- Meconium ileus | Swollen belly, no meconium, cystic fibrosis.
+- Hirschsprung disease | No meconium by 48 hours, tight rectum.
+- !Necrotizing enterocolitis | Preterm, blood in the stool, gas in the wall.
+- !Sepsis with ileus | Looks sick, no block on contrast study.
+= Upper GI contrast study: the duodenum does not reach the left side.
+* Green vomit gets a surgeon before it gets a scan.
+
+## hirsch | No meconium by 48 hours
+@ digestive: hirsch
+- Hirschsprung disease | Tight anus, burst of gas after the exam, narrow rectum with wide colon above.
+- Meconium ileus | Tiny unused colon, soap-bubble X-ray; test for cystic fibrosis.
+- Meconium plug or small left colon | Mother with diabetes or given magnesium; a contrast enema often clears it.
+- !Imperforate anus | Look: the opening is missing or in the wrong place.
+- Hypothyroidism | Quiet, floppy, jaundiced, big tongue; abnormal screen.
+- Functional constipation | Starts after age 1 to 2, large stools, soiling, normal first days of life.
+= Rectal biopsy without ganglion cells.
+* Fever plus foul, explosive stool is enterocolitis: treat as an emergency.
+
+## nec | Swollen belly in a preterm baby
+@ digestive: nec
+- Necrotizing enterocolitis | Weeks after birth on feeds, bloody stool, gas in the bowel wall.
+- !Spontaneous intestinal perforation | First week, very tiny baby, sudden blue belly, free gas without gas in the wall; linked to indomethacin with steroids.
+- !Sepsis with ileus | Same early signs, no gas in the wall; blood culture positive.
+- Feeding intolerance | Soft belly, well baby, no blood.
+- !Volvulus | Green vomiting, sudden, at any age.
+- Cow's milk protein allergy | Older and well, streaks of blood in the stool.
+- CPAP belly | Swollen but soft, on breathing support, normal X-ray.
+= Gas in the bowel wall or portal vein on X-ray.
+* A falling platelet count is the early warning of dead bowel.
+
+## bilatresia | Jaundice after two weeks of age
+@ digestive: bilatresia
+- !Biliary atresia | Pale stools, dark urine, thriving baby, high direct bilirubin and GGT.
+- Breast milk jaundice | INDIRECT bilirubin, yellow stools, growing well. Never raises the direct part.
+- !Infection of the urine or blood, or hepatitis from a virus | Unwell or feverish; can raise direct bilirubin.
+- !Galactosemia | Vomiting, low glucose, cataracts, E. coli sepsis; stop milk.
+- Hypothyroidism | Abnormal newborn screen, constipation, sleepy.
+- Alagille syndrome or alpha-1 antitrypsin deficiency | Heart murmur, butterfly vertebrae and typical face, or a low level.
+- Choledochal cyst | Ultrasound shows a dilated duct.
+- IV nutrition | A preterm baby fed by vein for weeks.
+= Ducts that do not fill on the X-ray taken at surgery.
+* Stool color cards save livers.
+
+## tef | Choking and blue spells with the first feed
+@ digestive: tef
+- Esophageal atresia with fistula | Foamy drool, tube stops at 9 to 12 cm, gas in the stomach.
+- Choanal atresia | Blue at rest, pink when crying; a tube will not pass through the nose.
+- !Heart defect | Blue without choking, low oxygen that does not rise with oxygen, murmur.
+- Laryngeal cleft or H-type fistula | Coughs with feeds but the tube passes.
+- Swallowing trouble from the brain or nerves | Floppy, weak suck and gag.
+- Small jaw (Robin sequence) | Tongue falls back; better face down.
+= A feeding tube coiled in the upper pouch on X-ray.
+* If you find one VACTERL defect, look for the rest.
+
+## gastrosch | Bowel or organs outside the belly at birth
+@ digestive: gastrosch
+- Gastroschisis | Right of the cord, no sac, bare thick bowel, young mother.
+- Omphalocele | Through the cord, in a sac, often with liver; heart or chromosome problems in half.
+- Umbilical hernia | Skin covers it; goes back easily.
+- !Ruptured omphalocele | Torn sac around the cord; the cord joins the defect.
+- Bladder or cloacal exstrophy | Low in the midline, open bladder, wide pubic bones.
+= Where the cord sits, and whether there is a sac.
+* The sac tells you where the danger is: none means bowel, present means heart.
+
+## kernict | Severe jaundice in a newborn
+@ digestive: kernict
+- !Blood group mismatch (ABO or Rh) | In the first 24 hours, Coombs positive, mother O or Rh negative.
+- G6PD deficiency | Boys, family from Africa, the Mediterranean, the Middle East or Asia; sudden steep rise, Coombs negative.
+- Not enough milk | Weight down over 10%, few wet diapers, high sodium.
+- !Sepsis | Unwell, unstable temperature, some direct bilirubin.
+- Bruising or cephalohematoma | Hard birth, swelling on the scalp.
+- Crigler-Najjar syndrome | Very high for weeks without hemolysis.
+- !Biliary atresia | DIRECT bilirubin high, pale stools.
+= Total bilirubin against the hour-based AAP chart, plus blood type, Coombs, G6PD and reticulocytes.
+* A yellow baby who is hard to wake is an emergency.
+
+## oab | Urgency and frequent trips to the bathroom
+@ renal: oab
+- Overactive bladder | Sudden strong urge, clean urine, empties well.
+- !Bladder infection | Burning, short history, positive urine.
+- !Bladder cancer | Blood in the urine, smoker, over 50, no answer to treatment.
+- Diabetes | Large volumes, thirst.
+- Prostate enlargement or poor emptying | Weak stream, over 150 to 200 mL left after voiding.
+- Stress incontinence | Leaks with cough or lifting, no urge.
+- !Spinal cord or cauda equina problem | New leg weakness, numb saddle area, bowel change.
+- Interstitial cystitis | Pain that builds with filling.
+= The story, a 3-day bladder diary, a clean urinalysis and a low volume after voiding.
+* Blood in the urine takes the case out of this box.
+
+## ic | Bladder pain with negative cultures
+@ renal: ic
+- Interstitial cystitis (bladder pain syndrome) | Over 6 weeks, worse when full, eased by voiding, cultures negative.
+- Recurrent infection | Positive cultures, clears with antibiotics.
+- !Bladder cancer or carcinoma in situ | Blood in the urine, smoker; cystoscopy and cytology.
+- Endometriosis | Pain with periods and sex; may involve the bladder.
+- Overactive bladder | Urgency from fear of leaking, no pain.
+- Pelvic floor muscle pain | Tender muscles on exam; often both at once.
+- Chlamydia, herpes or vaginitis | Discharge, sores, new partner.
+- Stone in the lower ureter or bladder | Blood, colic, seen on CT.
+= Symptoms over 6 weeks with infection, stone and cancer ruled out; Hunner lesions on cystoscopy when present.
+* Seven negative cultures are a diagnosis waiting to be made.
+
+## ckd3 | A falling eGFR with no symptoms
+@ renal: ckd3
+- Diabetic kidney disease | Years of diabetes, albumin in the urine, retinopathy, bland sediment.
+- Hypertensive kidney disease | Long hypertension, small kidneys, little albumin.
+- !Acute kidney injury | Change over days to weeks: repeat within 1 to 2 weeks if there is no old result.
+- !Obstruction | Prostate symptoms, swollen kidneys on ultrasound.
+- Glomerulonephritis | Blood AND protein in the urine, red cell casts.
+- Drugs | NSAIDs, PPIs, lithium, calcineurin inhibitors.
+- !Myeloma | Anemia, high calcium, back pain; dipstick shows little protein although the lab finds a lot.
+- Muscular build or creatine supplements | High creatinine with normal cystatin C.
+= eGFR under 60 or albumin over 30 mg/g for more than 3 months.
+* Diabetes without retinopathy, or blood in the urine, means think again about the cause.
+
+## igav | Purple spots on a child's legs
+@ renal: igav
+- IgA vasculitis | Raised spots on legs and buttocks, NORMAL platelets, sore joints, belly pain.
+- !Meningococcal sepsis | Fever, sick child, spots spreading by the hour. Antibiotics now, tests later.
+- Immune thrombocytopenia | Flat spots, bruises, platelets very low, child well.
+- !Leukemia | Pale, tired, bone pain, swollen nodes, abnormal blood count.
+- !Hemolytic uremic syndrome | After bloody diarrhea: anemia, low platelets, kidney injury.
+- Poststreptococcal glomerulonephritis | Red urine and swelling, low C3, no purpura.
+- !Non-accidental injury | Bruises in patterns or in odd places.
+= Raised purpura with a normal platelet count, plus joint, belly or kidney involvement.
+* The skin gets better by itself. The urine needs checking for six months.
+
+## puv | Swollen kidneys on both sides in a baby boy
+@ renal: puv
+- Posterior urethral valves | Boy, thick bladder, dribbling stream, both kidneys swollen.
+- Vesicoureteral reflux | Good stream, normal bladder wall; seen on the voiding study.
+- Blocked junction of kidney and ureter | One side, normal bladder.
+- !Nerve problem of the bladder | Look at the lower spine for a dimple, tuft or lump; check leg movement and anal tone.
+- Prune belly syndrome | Loose wrinkled belly wall, undescended testes, wide ureters.
+- Ureterocele | Balloon inside the bladder, more common in girls.
+= Voiding cystourethrogram: wide back urethra above a thin line.
+* A baby boy who has wet his diaper can still have valves.
+
+## subhypo | TSH a little high with a normal free T4
+@ endocrine: subhypo
+- Subclinical hypothyroidism | TSH 4.5 to 10 or more on two tests 2 to 3 months apart, free T4 normal.
+- Recovery from another illness | TSH rises for weeks after a hospital stay, then settles.
+- Normal aging | TSH up to about 7 is common over age 75.
+- Drugs | Lithium, amiodarone, immune checkpoint inhibitors, missed or poorly absorbed levothyroxine.
+- !Overt hypothyroidism | Free T4 low: treat.
+- !Adrenal insufficiency | Mildly high TSH that normalizes with hydrocortisone. Never start levothyroxine first.
+- Test interference | Biotin or antibodies; result does not fit the patient.
+= Two raised TSH values with normal free T4.
+* One mildly high TSH is a reason to repeat, not to treat.
+
+## lada | Diabetes in a lean adult that stops responding to tablets
+@ endocrine: lada
+- LADA (slow-onset type 1 diabetes) | Lean, GAD antibodies, low C-peptide, insulin needed within a few years.
+- Type 2 diabetes | Overweight, dark skin folds, high C-peptide, no antibodies.
+- !Pancreatic cancer | New diabetes after 50 with weight loss, back pain or jaundice: CT.
+- Diabetes from pancreas damage | Pancreatitis, surgery, cystic fibrosis, greasy stools.
+- MODY | Three generations, under 35, mild and steady, no antibodies.
+- Drugs | Steroids, antipsychotics, checkpoint inhibitors (sudden ketoacidosis).
+- !Hyperthyroidism | Weight loss with a fast pulse and tremor.
+= GAD, IA-2 or ZnT8 antibodies with a C-peptide that is low for the glucose.
+* Do not blame the diet until the antibodies are back.
+
+## aghd | Tired with belly fat after pituitary disease
+@ endocrine: aghd
+- Adult growth hormone deficiency | Pituitary surgery, radiation or injury, low IGF-1, low peak on testing.
+- !Cortisol replacement too low | Dizzy, nausea, low sodium. Check this before anything else.
+- Hypothyroidism under-replaced | Follow free T4, not TSH, when the pituitary is damaged.
+- Low testosterone | Low libido, morning level low.
+- Too much steroid replacement | Weight on the belly, thin skin, high glucose.
+- Depression or sleep apnea | Common after pituitary tumors; screen for both.
+- !Tumor regrowth | Headache, visual field loss, new hormone loss.
+= IGF-1 low with three other hormones missing, or a failed stimulation test.
+* A single growth hormone level means nothing.
+
+## trigs | Triglycerides over 1,000
+@ endocrine: trigs
+- Inherited tendency plus diabetes and alcohol | The usual story: several causes on top of each other.
+- !Acute pancreatitis | Belly pain; lipase may read falsely normal in milky blood.
+- Familial chylomicronemia | Since childhood, over 1,000 despite treatment, thin person, repeated pancreatitis.
+- Hypothyroidism, nephrotic syndrome, kidney failure | TSH, urine protein, creatinine.
+- Drugs | Oral estrogen, retinoids, steroids, propofol, protease inhibitors, asparaginase, antipsychotics.
+- Pregnancy | Third trimester in a woman with the tendency.
+- Not fasting | Repeat after 10 to 12 hours; rarely explains a value this high.
+= Fasting repeat, plus HbA1c, TSH, urine protein and a drug and alcohol history.
+* Milky blood falsely lowers the sodium.
+
+## dretino | Hemorrhages in the retina
+@ endocrine: dretino
+- Diabetic retinopathy | Both eyes, dots, exudates, cotton-wool spots, later new vessels.
+- !Hypertensive retinopathy | Very high pressure, flame hemorrhages, swollen discs.
+- !Retinal vein occlusion | One eye, sudden blur, hemorrhages in one sector or everywhere.
+- !Eye ischemia from carotid disease | One eye, dull ache, mid-outer dot hemorrhages.
+- Macular degeneration | Over 60, center of vision, yellow drusen.
+- !Leukemia or endocarditis | White-centered spots, sick patient.
+- Sickle cell or HIV retinopathy | Known disease; new vessels at the far edge, or cotton-wool spots alone.
+= Dilated eye exam with photographs and OCT.
+* 20/20 vision does not rule out disease that can blind in weeks.
+
+## conghypo | A quiet, yellow, constipated newborn
+@ endocrine: conghypo
+- Congenital hypothyroidism | High TSH and low T4 on the screen; most look normal.
+- Brief rise in TSH after birth | Sample taken before 24 to 48 hours; repeat is normal.
+- !Hypopituitarism | Low T4 with LOW or normal TSH (missed by TSH-only screening), low glucose, small penis, long jaundice. Check cortisol first.
+- Mother's antibodies or antithyroid drugs | Passes within weeks to months.
+- Iodine excess or lack | Iodine skin cleaner, amiodarone, or a region without iodized salt.
+- Trisomy 21 | Typical features; has a higher rate of true hypothyroidism.
+- !Sepsis | Sleepy and feeding badly, with unstable temperature.
+= Blood TSH and free T4 the same day.
+* Start levothyroxine by day 14. Waiting for a scan costs brain.

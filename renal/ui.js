@@ -27,7 +27,7 @@ import {initDevBest, devBest} from './devbest.js?v=384';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=384';
 import './casesmore.js?v=384';
 import './cases3.js?v=384';
-import './cases4.js?v=384';
+import './cases4.js?v=384'; import './cases5.js?v=384';
 import './tl1.js?v=384';
 import './tl2.js?v=384';
 import './tl3.js?v=384';
@@ -531,7 +531,7 @@ initSteps({UI, P, derive, popup, focusKey,
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'renal', host:'#ccard > h2', current:() => UI.caseId, get:id => caseById(id),
       norm:c => ({sc:c.sc, title:c.n, story:c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.temp},
-        mech:[c.sum, ...(TL[c.id] || []).slice(0, 3).map(s => Array.isArray(s) ? s[2] : s.x)].filter(Boolean).join(' '),
+        mech:[c.mech || c.sum, ...(TL[c.id] || []).slice(0, 3).map(s => Array.isArray(s) ? s[2] : s.x)].filter(Boolean).join(' '),
         find:c.find || [], signs:c.find || [], dx:c.dx || [], pearl:c.pearl,
         labs:Object.entries(c.lab || {}).map(([k, v]) => [({cr:'Creatinine', bun:'BUN', na:'Sodium', k:'Potassium', hco3:'HCO3', cl:'Chloride', glu:'Glucose', ca:'Calcium', phos:'Phosphate', mg:'Magnesium', hgb:'Hgb', ph:'pH', lac:'Lactate', ck:'CK', alb:'Albumin', wbc:'WBC', osm:'Osm', uo:'Urine mL/h'})[k] || k, v]),
         tx:(c.tx?.steps || []).map(s => s.filter(k => RTX[k])).filter(s => s.length).map(s => ({n:s.map(k => RTX[k].n).slice(0, 2).join(' or '), why:RTX[s[0]].why || '', k:s[0]}))}),

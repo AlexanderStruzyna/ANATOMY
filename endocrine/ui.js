@@ -873,7 +873,7 @@ function buildAbout() {
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'endocrine', host:'#cbody > h2', current:() => UI.caseId, get:id => caseById(id),
-      norm:c => ({title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
+      norm:c => ({sc:c.sc, title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
         signs:c.signs, find:c.signs, mech:c.path, labs:c.labs || [], pearl:c.pearl,
         dx:(c.labs || []).slice(0, 4).map(([n, v]) => n + ': ' + v),
         tx:(c.tx?.steps || []).map(s => ({n:s.tx.map(k => TX[k]?.n || k).slice(0, 2).join(' or '), why:s.why, k:s.tx[0]})),

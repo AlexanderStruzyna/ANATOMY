@@ -401,7 +401,7 @@ UI.txVisual = (k, p) => {
   if (k === 'perc') C.addDevice(c.id === 'abscess' ? 'ldrain' : 'pdrain', c.id === 'abscess' ? DEV.ldrain : DEV.pdrain);
   if (k === 'lapchole') { relist(l => !(l.t === 'stones' && /gb/.test(l.at))); S.hidden.add('gb'); C.applyLayers(); }
   if (k === 'appy') { relist(l => l.key !== 'Inflamed appendix'); S.hidden.add('app'); C.applyLayers(); }
-  if (['repair', 'detorsion', 'hernia', 'egdremove', 'lap', 'distpanc', 'hhrepair'].includes(k)) relist(l => !['perf', 'tear', 'twist', 'hernia', 'mass'].includes(l.t) || (l.t === 'mass' && !/bolus|Button|gallstone/i.test(l.key)));
+  if (['repair', 'detorsion', 'hernia', 'egdremove', 'lap', 'distpanc', 'hhrepair', 'airenema', 'ladd', 'silo', 'tefrepair'].includes(k)) relist(l => !['perf', 'tear', 'twist', 'hernia', 'mass'].includes(l.t) || (l.t === 'mass' && !/bolus|Button|gallstone/i.test(l.key)));
   if (k === 'lap' && c.id === 'gsileus') relist(l => l.key !== 'Gallstone in the ileum');
   if (['heparin', 'revasc'].includes(k)) relist(l => l.t !== 'clot' && l.t !== 'tvein');
   if (k === 'ngt' || k === 'rtube' || k === 'detorsion' || k === 'neostig' || k === 'colodecomp') S.fx.forEach(f => { if (f.type === 1) f.amt *= 0.6; });
