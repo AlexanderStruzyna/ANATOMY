@@ -240,7 +240,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 
 // offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
 (function () {
-  if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
+  if (!('serviceWorker' in navigator) || !/github\.io$|\.workers\.dev$|\.pages\.dev$|^localhost$|^127\./.test(location.hostname)) return;
   var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine|blood|surgery|senses)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
   function go() {
     navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
@@ -266,7 +266,10 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
       var secs = big ? (big.responseEnd - big.startTime) / 1000 : 0, mb = big ? (big.encodedBodySize || big.transferSize || 0) / 1e6 : 0;
       var fromCache = big && big.transferSize === 0;
       var slowNet = !fromCache && secs > 8, msg = [];
-      if (soft) msg.push('This browser is drawing 3D <b>without the graphics card</b> (software mode), so the 3D view will be slow. ' +
+      var light = window.__lite && window.__lite.on, none = rend === 'none';
+      if (none) msg.push('This browser cannot show 3D at all (WebGL is off), so the 3D view stays empty. The cases, questions and text still work. ' +
+        'Try Microsoft Edge or Chrome, and in Settings &rarr; System turn on <i>Use graphics acceleration when available</i>, then restart the browser. On a work computer IT may have to allow it.');
+      else if (soft) msg.push('This browser is drawing 3D <b>without the graphics card</b>. ' + (light ? 'Light mode is on: the picture moves more slowly and is a little softer while it moves, and is sharp when still.' : 'The 3D view will be slow.') + ' For smoother 3D, ' +
         'Chrome or Edge: Settings &rarr; System &rarr; turn on <i>Use graphics acceleration when available</i>, then restart the browser. On a work computer this may be locked by IT.');
       if (slowNet) msg.push('The 3D model (' + mb.toFixed(1) + ' MB) took <b>' + Math.round(secs) + ' s</b> to download (' + (mb / secs).toFixed(2) + ' MB/s), so the <b>network</b> is slow here (work networks often filter downloads). ' +
         'After the first visit it opens from this device&rsquo;s copy.');

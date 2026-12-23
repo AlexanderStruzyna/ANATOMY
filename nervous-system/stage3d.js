@@ -318,7 +318,7 @@ export function magInfo(c) {
 // called by the step box each time it paints: asks for the next picture and returns the last one
 export function picture(id, w, h, L, T, t) { if (!ST || ST.c.id !== id || !IN.mag) return null; Object.assign(PIC, {at:performance.now(), w, h, L, T, t}); if (PIC.id !== id) { PIC.id = id; PIC.ok = false; } return PIC.ok ? PIC : null; }
 S.before = renderer => {
-  if (!ST || !IN.mag || performance.now() - PIC.at > 400) return; const el = renderer.domElement, dpr = renderer.getPixelRatio(), W = el.clientWidth, H = el.clientHeight; let w = Math.min(PIC.w, W), h = w * PIC.h / PIC.w; if (h > H) { h = H; w = h * PIC.w / PIC.h; }
+  if (!ST || !IN.mag || performance.now() - PIC.at > 400 || (window.__lite && !window.__lite.ok(renderer))) return; const el = renderer.domElement, dpr = renderer.getPixelRatio(), W = el.clientWidth, H = el.clientHeight; let w = Math.min(PIC.w, W), h = w * PIC.h / PIC.w; if (h > H) { h = H; w = h * PIC.w / PIC.h; }
   IN.mag.up(PIC.t, PIC.L, PIC.T); const as = PIC.w / PIC.h, a = Math.sin(PIC.t * 0.35) * 0.16; IN.cam.aspect = as; IN.cam.updateProjectionMatrix(); IN.cam.position.copy(IN.base).applyAxisAngle(_y, a); IN.cam.lookAt(...(IN.mag.tgt.isVector3 ? IN.mag.tgt.toArray() : IN.mag.tgt));
   renderer.setViewport(0, H - h, w, h); renderer.render(IN.scene, IN.cam); renderer.setViewport(0, 0, W, H);
   const cv = PIC.cv || (PIC.cv = document.createElement('canvas')), pw = Math.round(w * dpr), ph = Math.round(h * dpr); if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; } cv.getContext('2d').drawImage(el, 0, 0, pw, ph, 0, 0, pw, ph);
