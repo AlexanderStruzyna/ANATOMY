@@ -2,10 +2,11 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {Sx, onVent, estPplat} from './phys.js?v=384';
+import {WHY7} from './cases7.js?v=400';
+import {Sx, onVent, estPplat} from './phys.js?v=400';
 import {VS} from './path.js?v=384';
-import {TX, ramp} from './tx.js?v=384';
-import {CASES, VENT_ACTIONS} from './cases.js?v=384';
+import {TX, ramp} from './tx.js?v=400';
+import {CASES, VENT_ACTIONS} from './cases.js?v=400';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -84,6 +85,7 @@ const WHY = {
   sbt:'Spontaneous breathing trial on low support: the test that decides extubation. Wait for the result (about a minute here) before extubating.',
   restsupport:'Failing the SBT: back to full support, rest and find the cause.',
 };
+Object.assign(WHY, WHY7);
 
 // surprise complications for Extreme: start() changes the patient, fixed() says when it is solved
 const EVENTS = {

@@ -1,26 +1,26 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
 import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=384';
-import {Sx, pbw, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=384';
+import * as Ph from './phys.js?v=400';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=400';
 import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=384';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=384';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=384';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=384';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=400';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=400';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=400';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=384';
 import {IMG} from './images.js?v=384';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=384';
-import {initVentConsole, openVentConsole} from './ventui.js?v=384';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=384';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=384';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=384';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=400';
+import {initVentConsole, openVentConsole} from './ventui.js?v=400';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=400';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=400';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=400';
 import {lookFor} from './focus.js?v=384';
 import {initDevBest} from './devbest.js?v=384';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=384';
-import {initAlveoli, openAlveoli} from './alv.js?v=384';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=400';
+import {initAlveoli, openAlveoli} from './alv.js?v=400';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -369,7 +369,7 @@ function casePicker({cur, onPick, filter = () => true, label = 'Choose a case'})
 function renderCase() {
   const c = CASE, p = $('#p-cases'); p.innerHTML = '';
   p.append(casePicker({cur:c.id, onPick:id => { loadCase(id); $('#p-cases').scrollTop = 0; }}));
-  p.append(h('h2', {}, esc(c.t)), h('p', {class:'sum'}, esc(c.sum)));
+  p.append(h('h2', {}, esc(c.t)), h('p', {class:'sum'}, esc(c.sum)), c.pat?.kid ? h('p', {class:'small'}, 'The 3D body is an adult: a child\'s airways are shorter and much narrower. Numbers and doses in this case are for the child. Other treatments in the general list show adult doses.') : '');
   if ((c.key || []).length) p.append(h('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', onclick:() => { tabTo('chal'); treatCase(c.id); }}, '🎯 Jump to treat'));
   p.append(h('h3', {}, 'Live numbers'));
   const tbl = h('table', {class:'hd', id:'livetab'}); p.append(tbl);
@@ -453,15 +453,15 @@ function sbtCheck() {
 // ---------------------------------------------------------------- live numbers and ABG
 function updateLive() {
   const t = $('#livetab'); if (!t) return;
-  const M = Ph.measure(), f = (v, d = 0) => isNaN(v) ? '--' : v.toFixed(d);
-  const rows = [['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90 ? 'lo' : '', '94–98%'], ['Resp rate', f(Sx.RRtot) + '/min', Sx.RRtot > 24 || Sx.RRtot < 10 ? 'hi' : '', '12–20'],
-    ['Tidal volume', Math.round(((onVent() ? Sx.vteLast : Sx.vtiLast) || 0) * 1000) + ' mL', '', '6–8 mL/kg'], ['Minute vent.', f(Sx.VE, 1) + ' L/min', '', '5–8'],
-    ['EtCO2', f(Sx.EtCO2) + ' mmHg', Sx.EtCO2 > 45 ? 'hi' : Sx.EtCO2 < 30 ? 'lo' : '', '35–45'], ['Heart rate', f(Sx.HR), Sx.HR > 110 ? 'hi' : Sx.HR < 50 ? 'lo' : '', '60–100'],
-    ['Blood pressure', `${f(Sx.SBP)}/${f(Sx.DBP)} (${f(Sx.MAP)})`, Sx.MAP < 65 ? 'lo' : Sx.MAP > 110 ? 'hi' : '', 'MAP ≥ 65'], ['Support', supportName(), '', 'FiO2 ' + Math.round(Sx.FiO2 * 100) + '%'],
+  const M = Ph.measure(), f = (v, d = 0) => isNaN(v) ? '--' : v.toFixed(d), KD = Sx.pat.kid?.norm;
+  const rows = [['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90 ? 'lo' : '', '94–98%'], ['Resp rate', f(Sx.RRtot) + '/min', (KD ? Sx.RRtot > 60 || Sx.RRtot < 20 : Sx.RRtot > 24 || Sx.RRtot < 10) ? 'hi' : '', KD?.rr || '12–20'],
+    ['Tidal volume', f(((onVent() ? Sx.vteLast : Sx.vtiLast) || 0) * 1000 * volK(), Sx.pat.kid ? 1 : 0) + ' mL', '', KD ? '4–6 mL/kg' : '6–8 mL/kg'], ['Minute vent.', f(Sx.VE * volK(), KD ? 2 : 1) + ' L/min', '', KD ? '0.2–0.3 per kg' : '5–8'],
+    ['EtCO2', f(Sx.EtCO2) + ' mmHg', Sx.EtCO2 > 45 ? 'hi' : Sx.EtCO2 < 30 ? 'lo' : '', '35–45'], ['Heart rate', f(Sx.HR), Sx.HR > (KD ? 160 : 110) ? 'hi' : Sx.HR < (KD ? 90 : 50) ? 'lo' : '', KD?.hr || '60–100'],
+    ['Blood pressure', `${f(Sx.SBP)}/${f(Sx.DBP)} (${f(Sx.MAP)})`, Sx.MAP < (KD ? 36 : 65) ? 'lo' : Sx.MAP > 110 ? 'hi' : '', KD ? 'MAP ' + KD.map : 'MAP ≥ 65'], ['Support', supportName(), '', 'FiO2 ' + Math.round(Sx.FiO2 * 100) + '%'],
     ['Position', POSNAME[VS.posture] || VS.posture, '', ''], ['Auto-PEEP', f(M.PEEPi, 1) + ' cmH2O', M.PEEPi > 3 ? 'hi' : '', '0']];
   t.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="${r[2]}">${r[1]}</td><td>${r[3]}</td></tr>`).join('');
 }
-function supportName() { if (onVent()) return 'Ventilator ' + Sx.vent.mode + (Sx.disconnected ? ' (off)' : ''); if (Sx.dev === 'niv') return `BiPAP ${Sx.devSet.IPAP}/${Sx.devSet.EPAP}`; const d = DEVICES[Sx.dev]; return d.n + (Sx.dev === 'nc' || Sx.dev === 'nrb' ? ' ' + Sx.devSet.L + ' L' : Sx.dev === 'hfnc' ? ` ${Sx.devSet.L} L ${Sx.devSet.F}%` : ''); }
+function supportName() { if (Sx.pat.kid && !Sx.intubated && Sx.dev !== 'ra') return {nc:'Nasal cannula', nrb:'Oxygen mask', venturi:'Oxygen', hfnc:'High flow 2 L/kg/min', niv:'CPAP ' + Sx.devSet.EPAP + ' cmH₂O', bvm:'Bag and mask'}[Sx.dev] || DEVICES[Sx.dev].n; if (Sx.dev === 'niv' && Sx.devSet.IPAP === Sx.devSet.EPAP) return 'CPAP ' + Sx.devSet.EPAP + ' cmH₂O'; if (onVent()) return 'Ventilator ' + Sx.vent.mode + (Sx.disconnected ? ' (off)' : ''); if (Sx.dev === 'niv') return `BiPAP ${Sx.devSet.IPAP}/${Sx.devSet.EPAP}`; const d = DEVICES[Sx.dev]; return d.n + (Sx.dev === 'nc' || Sx.dev === 'nrb' ? ' ' + Sx.devSet.L + ' L' : Sx.dev === 'hfnc' ? ` ${Sx.devSet.L} L ${Sx.devSet.F}%` : ''); }
 function showABG() {
   const pH = Sx.pH, co2 = Sx.PaCO2, o2 = Sx.PaO2, hco3 = Sx.HCO3, fio2 = Sx.FiO2, age = Sx.pat.age || 55;
   const PAO2 = fio2 * 713 - co2 / 0.8, Aa = PAO2 - o2, pf = o2 / fio2, be = (hco3 - 24.4) + 14.8 * (pH - 7.4);
@@ -512,12 +512,13 @@ function renderVent() {
   for (const [k, m] of Object.entries(MODES)) modes.append(h('button', {class:'btn', 'aria-pressed':v.mode === k, title:m.n, onclick:() => { v.mode = k; if (k === 'APRV') { v.Phigh = Math.max(v.Phigh, v.PEEP + 15); } renderVent(); }}, k));
   p.append(modes, h('p', {class:'small'}, '<b>' + esc(MODES[v.mode].n) + '.</b> ' + esc(MODES[v.mode].d)));
   const kn = h('div', {class:'knobs'});
-  for (const k of MODES[v.mode].k) { const K = KNOBS[k]; kn.append(knob(K.l, v[k], K.u, () => v[k], x => v[k] = Math.round(Math.max(K.min, Math.min(K.max, x)) * 100) / 100, K.st, k === 'VT' ? () => `${(v.VT / w).toFixed(1)} mL/kg PBW` : null)); }
+  for (const k of MODES[v.mode].k) { const K = Sx.pat.kid && k === 'RR' ? {...KNOBS[k], max:80} : KNOBS[k]; kn.append(knob(K.l, v[k], K.u, () => v[k], x => v[k] = Math.round(Math.max(K.min, Math.min(K.max, x)) * 100) / 100, K.st, k === 'VT' ? () => Sx.pat.kid ? `= ${(v.VT * volK()).toFixed(1)} mL for this child` : `${(v.VT / w).toFixed(1)} mL/kg PBW` : null)); }
   if (['VC', 'SIMV'].includes(v.mode)) kn.append(h('div', {class:'knob'}, `<div class="kl">Flow pattern</div><div class="kb"><button style="font-size:13px" aria-pressed="${!v.decel}">Square</button><button style="font-size:13px" aria-pressed="${v.decel}">Ramp</button></div>`));
   p.append(kn);
   kn.querySelectorAll('.knob:last-child .kb button').forEach((b, i) => { if (['VC', 'SIMV'].includes(v.mode)) b.onclick = () => { v.decel = i === 1; renderVent(); }; });
   p.append(h('details', {class:'vp-ref'}, `<summary>Patient: ${Sx.pat.sex === 'F' ? 'female' : 'male'}, ${Math.round(Sx.pat.ht)} cm, ${Math.round(Sx.pat.wt)} kg · PBW ${Math.round(w)} kg (6 mL/kg = ${Math.round(w * 6 / 10) * 10} mL) · tap to change</summary>`));
-  p.lastChild.append(patientBox(() => renderVent()));
+  if (Sx.pat.kid) p.lastChild.replaceWith(h('div', {class:'tid'}, `<b>Child, ${esc(Sx.pat.kid.age)}, ${Sx.pat.kid.wt} kg.</b> Tube ${esc(Sx.pat.kid.tube)} mm, about ${Sx.pat.kid.depth} cm at the lips. Aim for 4 to 6 mL/kg = ${(Sx.pat.kid.wt * 4).toFixed(0)} to ${(Sx.pat.kid.wt * 6).toFixed(0)} mL. Use pressure control here: the volume dial and the curves are drawn at adult scale; the measured volumes are true size.`));
+  else p.lastChild.append(patientBox(() => renderVent()));
   if (Sx.intubReason) p.append(h('div', {class:'small'}, 'Intubated for: <b>' + esc(({hypox:'can’t oxygenate', obstr:'can’t ventilate (narrowed airways)', hypovent:'can’t ventilate (weak breathing)', protect:'can’t protect the airway', upper:'airway closing', metab:'severe metabolic acidosis', shock:'shock or exhaustion', neuro:'brain injury'})[Sx.intubReason] || '') + '</b>'));
   p.append(h('h3', {}, 'Measured'), h('div', {class:'vnum', id:'vnum'}));
   const hb = h('div', {class:'bar'});
@@ -546,15 +547,15 @@ function knob(label, val, unit, get, set, st, sub) {
 function updateVentNums() {
   const el = $('#vnum'); if (!el) return;
   const M = Ph.measure(), v = Sx.vent, f = (x, d = 0) => x === undefined || x === null || isNaN(x) ? '--' : (+x).toFixed(d);
-  const vt = (Sx.vteLast || 0) * 1000, w = pbw(Sx.pat.sex, Sx.pat.ht);
+  const vt = (Sx.vteLast || 0) * 1000 * volK(), w = Sx.pat.kid?.wt || pbw(Sx.pat.sex, Sx.pat.ht), KD = Sx.pat.kid;
   const peep = onVent() ? (v.mode === 'APRV' ? v.Plow : v.PEEP) : 0;
   const pplat = M.Pplat, dp = pplat ? pplat - (M.PEEPtot || peep) : null, cst = pplat ? vt / Math.max(1, pplat - (M.PEEPtot || peep)) : null;
-  const rsbi = Sx.RRtot / Math.max(0.05, vt / 1000);
+  const rsbi = Sx.RRtot / Math.max(0.05, vt / 1000 / volK());
   const ti = v.mode === 'VC' || v.mode === 'SIMV' ? (v.VT / 1000) / (v.Flow / 60 * (v.decel ? 0.6 : 1)) + v.Pause : v.Ti, tot = 60 / Math.max(1, Sx.RRtot), te = tot - ti;
-  const cells = onVent() ? [['Ppeak', f(M.Ppeak, 0), M.Ppeak > 35], ['Pplat (hold)', pplat ? f(pplat, 0) : 'hold', pplat > 30], ['Driving P', dp ? f(dp, 0) : '--', dp > 15], ['Cstat mL/cm', cst ? f(cst, 0) : '--'],
-    ['Total PEEP', M.PEEPtot ? f(M.PEEPtot, 1) : 'hold'], ['Auto-PEEP', f(M.PEEPi, 1), M.PEEPi > 3], ['VTe', f(vt, 0) + ` (${(vt / w).toFixed(1)}/kg)`, vt / w > 8.5], ['RR total', f(Sx.RRtot, 0)],
-    ['VE L/min', f(Sx.VE, 1)], ['I:E', te > 0 ? '1:' + (te / ti).toFixed(1) : '--', te / ti < 2 && (Sx.dx.asthma || Sx.dx.copd)], ['RSBI', f(rsbi, 0), rsbi > 105], ['Missed triggers', f(M.missed, 0)]]
-    : [['RR', f(Sx.RRtot, 0), Sx.RRtot > 28], ['VT', f(vt, 0)], ['VE', f(Sx.VE, 1)], ['FiO2', Math.round(Sx.FiO2 * 100) + '%'], ['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90], ['EtCO2', f(Sx.EtCO2), Sx.EtCO2 > 50], ['RSBI', f(rsbi, 0), rsbi > 105], ['Effort', Sx.distress > 0.5 ? 'high' : Sx.distress > 0.15 ? 'raised' : 'normal', Sx.distress > 0.5]];
+  const cells = onVent() ? [['Ppeak', f(M.Ppeak, 0), M.Ppeak > 35], ['Pplat (hold)', pplat ? f(pplat, 0) : 'hold', pplat > 30], ['Driving P', dp ? f(dp, 0) : '--', dp > 15], ['Cstat mL/cm', cst ? f(cst, KD ? 2 : 0) : '--'],
+    ['Total PEEP', M.PEEPtot ? f(M.PEEPtot, 1) : 'hold'], ['Auto-PEEP', f(M.PEEPi, 1), M.PEEPi > 3], ['VTe', f(vt, KD ? 1 : 0) + ` (${(vt / w).toFixed(1)}/kg)`, vt / w > 8.5], ['RR total', f(Sx.RRtot, 0)],
+    ['VE L/min', f(Sx.VE * volK(), KD ? 2 : 1)], ['I:E', te > 0 ? '1:' + (te / ti).toFixed(1) : '--', te / ti < 2 && (Sx.dx.asthma || Sx.dx.copd)], ['RSBI', f(rsbi, 0), rsbi > 105], ['Missed triggers', f(M.missed, 0)]]
+    : [['RR', f(Sx.RRtot, 0), Sx.RRtot > (KD ? 60 : 28)], ['VT', f(vt, KD ? 1 : 0)], ['VE', f(Sx.VE * volK(), KD ? 2 : 1)], ['FiO2', Math.round(Sx.FiO2 * 100) + '%'], ['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90], ['EtCO2', f(Sx.EtCO2), Sx.EtCO2 > 50], ['RSBI', f(rsbi, 0), rsbi > 105], ['Effort', Sx.distress > 0.5 ? 'high' : Sx.distress > 0.15 ? 'raised' : 'normal', Sx.distress > 0.5]];
   el.innerHTML = cells.map(c => `<div class="${c[2] ? 'bad' : ''}"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('');
 }
 
@@ -638,6 +639,6 @@ initTreat(APP);
 if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=384').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=400').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);
