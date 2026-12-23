@@ -1725,5 +1725,6 @@ window.CASEINDEX = {
 ["dcl","Damage control laparotomy (part 1: stop, pack, leave open): Gunshot wound to the abdomen with shock: liver and small bowel injuries"],
 ["relook","Planned return after damage control (part 2: unpack, rebuild, close): Open abdomen 36 hours after damage control surgery, now warm and clotting"],
 ["ventral","Ventral hernia repair with mesh behind the muscle: 8 cm hernia through an old midline scar with bouts of bowel blockage"],
-["hemic","Decompressive hemicraniectomy for a swelling stroke: Large right middle cerebral artery stroke, day 2, drowsier with 7 mm of midline shift"]]
+["hemic","Decompressive hemicraniectomy for a swelling stroke: Large right middle cerebral artery stroke, day 2, drowsier with 7 mm of midline shift"],
+["ectopic","Ruptured ectopic pregnancy (open salpingectomy): Positive pregnancy test at 7 weeks, sudden right pelvic pain, fainting, and blood in the belly on ultrasound"]]
 };
