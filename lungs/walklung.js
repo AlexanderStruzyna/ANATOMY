@@ -707,9 +707,10 @@
   const OWNT = {'air-leak': 'A hole from the airways to the pleural space: part of every ventilator breath escapes through the drain', 'bronch-rupture': 'The torn bronchus pours air into the chest faster than the drain can take it out', 'ace-angio': 'Bradykinin makes the tongue and larynx leak and swell: the airway narrows', 'ludwig': 'Swelling of the floor of the mouth pushes the tongue up and back over the airway'};
   function mechOf(c) {
     const dx = c.dx || {};
-    let k = BYID[c.id];
+    const L7 = window.LUNG7, L7c = L7?.m[c.id]; let k = BYID[c.id];
     if (!k) k = dx.ards ? 'ards' : dx.pe ? 'pe' : dx.ptx ? (dx.ptx.tension ? 'tension' : 'ptx') : (dx.effusion != null || dx.hemothorax || dx.empyema) ? 'eff' : dx.edema ? 'edema' : dx.asthma ? 'asthma' : dx.copd ? 'copd' : dx.aspiration ? 'aspir' : dx.nm ? 'nm' : dx.opioid ? 'opioid' : dx.infection ? 'pna' : dx.plug != null ? 'plug' : 'normal';
-    const m = Object.assign({}, M[k]); m.key = k; m.ap = Object.assign({}, m.ap || {}); if (OWN[c.id]) m.d = OWN[c.id]; if (OWNT[c.id]) m.ap.title = OWNT[c.id]; if (c.id === 'ace-angio') m.ap.lb = 'Swollen larynx: bradykinin leak'; if (c.id === 'ludwig') m.ap.lb = 'Airway squeezed from above';
+    if (L7c) k = L7c.k;
+    const m = Object.assign({}, M[k] || {a: L7c?.a, comp: 0, vq: 'low', d: ''}); m.key = k; m.ap = Object.assign({}, m.ap || {}); if (OWN[c.id]) m.d = OWN[c.id]; if (OWNT[c.id]) m.ap.title = OWNT[c.id]; if (L7c) { for (const q of ['a', 'vq', 'comp', 'd']) if (L7c[q] !== undefined) m[q] = L7c[q]; Object.assign(m.ap, L7c.ap || {}); m.own = 1; return m; } if (c.id === 'ace-angio') m.ap.lb = 'Swollen larynx: bradykinin leak'; if (c.id === 'ludwig') m.ap.lb = 'Airway squeezed from above';
     // case-specific details for the cause animation
     if (k === 'eff') { m.ap.side = dx.badSide ?? (dx.effusion || 0); m.ap.fluid = dx.hemothorax ? 'blood' : dx.empyema ? 'pus' : dx.chyle ? 'chyle' : dx.malignant ? 'exud' : 'trans'; }
     if (k === 'ptx' || k === 'tension') m.ap.side = dx.ptx?.side ?? dx.badSide ?? 0;
@@ -791,13 +792,13 @@
     suction: 'Closed in-line suction clears secretions without breaking the circuit; pre-oxygenate and keep each pass short.', bronch: 'Flexible bronchoscopy can suction plugs, retrieve foreign bodies (rigid for larger objects), find the source of bleeding and take samples (BAL).', situp: 'Upright posture increases FRC and lowers preload; in pulmonary edema the patient often does it themselves (orthopnea).',
     epi: 'Epinephrine 0.5 mg IM (1 mg/mL) into the outer thigh, repeat every 5 minutes: alpha-1 reverses vasodilation and swelling, beta-1 supports the heart, beta-2 opens the airways and stops mast cells releasing more.', mag: 'Magnesium sulfate 2 g IV over 20 minutes in severe asthma: calcium-channel blocking relaxes smooth muscle.', ipra: 'Added to albuterol in severe asthma and COPD: blocks acetylcholine at M3 receptors in the airways.', insulin: 'DKA: fluids first, then insulin 0.1 units/kg/h once potassium is 3.5 or more; add dextrose when glucose falls under 250 mg/dL and continue until the anion gap closes.'};
   function txStep(c, k, i, n) {
-    const [anim, p0] = TXA[k] || ['tx_generic', {}]; const T = window.__sim?.APP?.TX?.[k];
+    const [anim, p0] = TXA[k] || window.LUNG7?.tx[k] || ['tx_generic', {}]; const T = window.__sim?.APP?.TX?.[k];
     const name = T?.n || (window.__sim?.APP?.VENT?.[k]?.n) || k;
     const p = Object.assign({}, p0);
     if (anim === 'tx_chesttube' && !p.needle && !p.kind) { const dx = c.dx || {}; p.kind = dx.hemothorax ? 'blood' : dx.empyema ? 'pus' : dx.chyle ? 'chyle' : dx.effusion != null ? 'trans' : 'air'; }
     if (anim === 'tx_niv' && (c.dx?.edema || c.dx?.chf)) p.edema = 1;
     const harm = c.harm?.[k];
-    return {t: `Treatment ${i + 1} of ${n}: ${name}`, lv: 'Treatment', anim, p, tx: k, d: (TXD[k] || TXD[k.replace(/[RL]$/, 'R')] || ''), tip: harm ? null : 'Watch the 3D lungs and the live numbers change as this treatment takes effect.', warn: harm ? '<b>Careful here:</b> ' + harm : null, three: 'Treatment applied to the 3D patient: ' + name};
+    return {t: `Treatment ${i + 1} of ${n}: ${name}`, lv: 'Treatment', anim, p, tx: k, d: (TXD[k] || TXD[k.replace(/[RL]$/, 'R')] || window.LUNGWHY7?.[k] || ''), tip: harm ? null : 'Watch the 3D lungs and the live numbers change as this treatment takes effect.', warn: harm ? '<b>Careful here:</b> ' + harm : null, three: 'Treatment applied to the 3D patient: ' + name};
   }
   // ---------------------------------------------------------------- build the walkthrough for a case
   function build(id) {
@@ -834,6 +835,6 @@
     if (y.vq) APP.vq?.(true); else APP.vq?.(false);
     if (y.focus) APP.focus?.(APP.case); else if (y.view) APP.view?.(y.view);
   }
-  const reg = () => window.CaseWalk && window.__sim?.APP ? (window.CaseWalk.register({sim: 'lungs', host: '#p-cases > h2', current: () => window.__sim?.APP?.case?.id, build, anims: A, sync, reset: () => { applied = []; caseAt = null; }, closed: () => { window.__sim?.APP?.vq?.(false); }}), true) : false;
+  const reg = () => window.CaseWalk && window.__sim?.APP ? (Object.assign(A, window.LUNG7?.anims({alv, cap, o2, lbl, clamp}) || {}), window.CaseWalk.register({sim: 'lungs', host: '#p-cases > h2', current: () => window.__sim?.APP?.case?.id, build, anims: A, sync, reset: () => { applied = []; caseAt = null; }, closed: () => { window.__sim?.APP?.vq?.(false); }}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();

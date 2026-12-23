@@ -3,8 +3,8 @@ import * as LES from './lesion3d.js?v=384';
 import * as __C from './core.js?v=384'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=384';
 import {RX, DX} from './explain.js?v=384';
-import {SCEN, GROUPS} from './scen.js?v=384';
-import {PT} from './patients.js?v=384';
+import {SCEN, GROUPS} from './scen.js?v=403';
+import {PT} from './patients.js?v=403';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
@@ -15,13 +15,13 @@ import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=384';
 import * as FLOW from './flow.js?v=384';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=384';
 import {IMG} from './images.js?v=175i1';
-import {STUDY} from './study.js?v=384';
+import {STUDY} from './study.js?v=403';
 import * as L3 from './leads3d.js?v=384';
 import {PEARL, together} from './pearls.js?v=384';
 import {LEADDIR, leadOf} from './rhythm.js?v=384';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=384';
 import * as CL from './clot.js?v=384';
-import * as HS from './sounds.js?v=384';
+import * as HS from './sounds.js?v=403';
 import * as DRP from './drips.js?v=384';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
@@ -441,6 +441,8 @@ function hdTable(st) {
     ['PA pressure', `${v.pas}/${v.pad}`, '15-30/4-12', v.pas > 30 ? 'hi' : ''], ['PAOP (wedge)', v.paop, '6-12', v.paop > 15 ? 'hi' : v.paop < 6 ? 'lo' : ''],
     ['Cardiac output', v.co ?? '', '4-8 L/min', v.co < 4 ? 'lo' : v.co > 8 ? 'hi' : ''], ['Cardiac index', v.ci, '2.5-4', v.ci < 2.2 ? 'lo' : v.ci > 4 ? 'hi' : ''],
     ['SVR', v.svr ?? '', '800-1200', v.svr > 1300 ? 'hi' : v.svr < 800 ? 'lo' : ''], ['SvO₂', (v.svo2 ?? '') + '%', '60-75', v.svo2 < 60 ? 'lo' : v.svo2 > 78 ? 'hi' : '']];
+  const kd = cur?.kid;   // a baby or child: usual ranges for the age, and no adult-size liters per minute
+  if (kd) { const [h0, h1] = kd.hr; Object.assign(rows[0], [rows[0][0], v.hr || '0', `${h0}-${h1}`, v.hr > h1 ? 'hi' : v.hr < h0 ? 'lo' : '']); Object.assign(rows[1], [rows[1][0], rows[1][1], `MAP ${kd.map}+`, map < kd.map ? 'lo' : '']); rows.splice(8, 1); rows.splice(6, 1); rows.push(['Breaths per minute', v.rr, kd.rr, v.rr > +kd.rr.split('-')[1] ? 'hi' : '']); }
   t.innerHTML = ''; rows.forEach(r => t.append(el('tr', {}, el('td', {}, r[0]), el('td', {class:r[3]}, String(r[1])), el('td', {}, r[2]))));
 }
 

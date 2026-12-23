@@ -25,6 +25,8 @@ export function basePatient() {
     hypoxicDrive:false, coPoison:false, ards:false,
   };
 }
+// volumes shown on screen: true size for a child (pat.kid.sz), unchanged for adults
+export const volK = () => Sx.pat.kid ? Sx.pat.kid.sz : 1;
 export function pbw(sex, ht) { return (sex === 'F' ? 45.5 : 50) + 0.91 * (ht - 152.4); }
 
 // ---------------------------------------------------------------- ventilator and oxygen devices
@@ -132,7 +134,7 @@ export function step(dt) {
   const D = effDrive();
   const B = BX();
   // opioids slow the rate more than they shrink each breath (Sx.medRate from drips.js)
-  Sx.effPeriod = 60 / clamp(p.RR0 * Math.pow(D, 0.8) * B.rr * (Sx.medRate ?? 1), 3, 50) * Sx.effJit;
+  Sx.effPeriod = 60 / clamp(p.RR0 * Math.pow(D, 0.8) * B.rr * (Sx.medRate ?? 1), 3, p.kid ? 90 : 50) * Sx.effJit;
   Sx.effTi = Math.min(1.8, Sx.effPeriod * clamp(B.ti || p.Tifrac, 0.25, 0.6));   // neural inspiratory time rarely exceeds 1.5-1.8 s
   Sx.effA = breathing() ? p.A0 * Math.pow(D, 0.45) * B.amp * (1 - 0.7 * p.weak) * (1 - 0.6 * p.fatigue) : 0;
   Sx.effT += dt;
@@ -390,7 +392,7 @@ export function gasStep(dtPhys, settle) {
   if (Sx.arrest && !Sx.cpr) spo2 = NaN;
   Sx.SpO2 = isNaN(spo2) ? NaN : Math.round(clamp(spo2, 30, 100));
   // acid-base: acute buffering of CO2, lactate, slow renal compensation
-  const tgtLact = clamp(p.lact + (Ca * CO * 10 < 450 ? (450 - Ca * CO * 10) / 60 : 0) + (Sx.MAP < 60 ? (60 - Sx.MAP) / 8 : 0), 0.5, 15);
+  const tgtLact = clamp(p.lact + (Ca * CO * 10 < 450 ? (450 - Ca * CO * 10) / 60 : 0) + (Sx.MAP < (p.kid ? 36 : 60) ? ((p.kid ? 36 : 60) - Sx.MAP) / 8 : 0), 0.5, 15);
   Sx.lact += (tgtLact - Sx.lact) * (settle ? 1 : 1 - Math.exp(-dtPhys / 180));
   const hco3 = p.HCO3 + p.renal + 0.1 * (Sx.PaCO2 - 40) - (Sx.lact - p.lact) * 0.9;
   Sx.HCO3 = clamp(hco3, 3, 50);
@@ -409,8 +411,8 @@ export function gasStep(dtPhys, settle) {
   const autoP = Sx.PEEPi = Math.max(0, estAutoPeep());
   let map = p.MAP0 * p.vasoTone - p.preload * 1.1 * Math.max(0, meanP - 7) - 45 * p.tension - p.preload * 3.2 * autoP + (Sx.mapDrug || 0) + 6 * Sx.distress + 8 * p.pain + 4 * p.anxiety - 2 * p.sedation + (Sx.medMAP || 0);
   if (Sx.SpO2 < 60) map -= (60 - Sx.SpO2) * 1.5;
-  map = clamp(map, 15, 160);
-  Sx.HR += (clamp(hr, 25, 190) - Sx.HR) * (settle ? 1 : 1 - Math.exp(-dtPhys / 15));
+  map = clamp(map, p.kid ? 29 : 15, 160);
+  Sx.HR += (clamp(hr, 25, p.kid ? 215 : 190) - Sx.HR) * (settle ? 1 : 1 - Math.exp(-dtPhys / 15));
   Sx.MAP += (map - Sx.MAP) * (settle ? 1 : 1 - Math.exp(-dtPhys / 10));
   const pp = 36 * (Sx.MAP / 90) * (1 - 0.3 * p.tension);
   Sx.SBP = Math.round(Sx.MAP + pp * 0.66); Sx.DBP = Math.round(Sx.MAP - pp * 0.34);
@@ -443,20 +445,20 @@ function recent(a) { while (a.length && Sx.t - a[0] > 60) a.shift(); return a.le
 function alarmsEval() {
   const al = [];
   for (const [m, a] of alarmsNow) { if (Sx.t - a.t < 6) al.push({m, lvl:a.lvl}); else alarmsNow.delete(m); }
-  const M = measure();
+  const M = measure(), kd = Sx.pat.kid;
   if (onVent()) {
     if (Sx.disconnected) al.push({m:'Circuit disconnect / low pressure', lvl:'hi'});
     if (M.VTe < 0.6 * Sx.vent.VT && ['VC', 'SIMV', 'PRVC'].includes(Sx.vent.mode) || (M.VTe < 250 && Sx.vent.mode !== 'APRV')) al.push({m:'Low exhaled tidal volume', lvl:'hi'});
-    if (Sx.VE < 3) al.push({m:'Low minute volume', lvl:'hi'}); else if (Sx.VE > 18) al.push({m:'High minute volume', lvl:'med'});
-    if (Sx.RRtot > 35) al.push({m:'High respiratory rate', lvl:'med'});
+    if (Sx.VE < 3 && !kd) al.push({m:'Low minute volume', lvl:'hi'}); else if (Sx.VE > 18 && !kd) al.push({m:'High minute volume', lvl:'med'});
+    if (Sx.RRtot > (kd ? 65 : 35)) al.push({m:'High respiratory rate', lvl:'med'});
     if (M.PEEPi > 2.5 || M.eeFlow < -8) al.push({m:'Flow not returning to zero: auto-PEEP', lvl:'med'});
     if (Sx.ett.cuff < 0.6) al.push({m:'Leak: VTe much lower than VTi', lvl:'med'});
     if (M.double >= 3) al.push({m:'Double triggering / breath stacking', lvl:'med'});
     if (Sx.ppeak > (Sx.vent.Plim - 2) && BX().bite * BX().biteOn > 0.3) al.push({m:'High pressure: tube being bitten', lvl:'hi'});
   }
   if (Sx.SpO2 < 88) al.push({m:'SpO2 ' + Sx.SpO2 + '%', lvl:Sx.SpO2 < 85 ? 'hi' : 'med'});
-  if (Sx.MAP < 65 && !Sx.arrest) al.push({m:'Low blood pressure', lvl:Sx.MAP < 55 ? 'hi' : 'med'});
-  if (Sx.HR > 130) al.push({m:'Tachycardia', lvl:'med'}); if (Sx.HR < 45 && !Sx.arrest) al.push({m:'Bradycardia', lvl:'hi'});
+  if (Sx.MAP < (kd ? 36 : 65) && !Sx.arrest) al.push({m:'Low blood pressure', lvl:Sx.MAP < (kd ? 32 : 55) ? 'hi' : 'med'});
+  if (Sx.HR > (kd ? 180 : 130)) al.push({m:'Tachycardia', lvl:'med'}); if (Sx.HR < (kd ? 80 : 45) && !Sx.arrest) al.push({m:'Bradycardia', lvl:'hi'});
   if (Sx.arrest) al.push({m:'NO PULSE: start CPR', lvl:'hi'});
   if (Sx.EtCO2 < 10 && onVent() && !Sx.arrest) al.push({m:'EtCO2 lost', lvl:'hi'});
   Sx.alarms = al;

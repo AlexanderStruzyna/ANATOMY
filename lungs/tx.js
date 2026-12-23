@@ -1,8 +1,9 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=384';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=384';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=384';
+import {Sx, pbw, baseVent} from './phys.js?v=403';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=403';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=403';
+import {makeTX7} from './cases7.js?v=403';
 import {VS} from './path.js?v=384';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -40,6 +41,8 @@ export const TX = {
   // ---- airway
   intubate:{n:'Rapid sequence intubation', grp:'Airway', fx() {
     if (Sx.intubated) return 'Already intubated.';
+    if (P().kid) { const K = P().kid; Sx.intubated = true; Sx.dev = 'vent'; Sx.trach = false; Sx.ett = {pos:'trach', depth:K.depth, cuff:1, size:7.5, obst:0, kink:0}; VS.dev.ett = 'trach'; Sx.vent = Object.assign(baseVent(), {mode:'PC', Pinsp:14, Ti:0.45, RR:40, PEEP:5, FiO2:60, Rise:0.05, Trig:1, Plim:35}); P().sedation = 0.7; P().upper = 0;
+      return `Child-size tube ${K.tube} mm, about ${K.depth} cm at the lips, for ${K.wt} kg. Pressure control, 5 to 6 mL/kg. Confirm with exhaled CO2 and a chest X-ray.`; }
     Sx.intubated = true; Sx.dev = 'vent'; Sx.trach = false; Sx.ett = {pos:'trach', depth:P().sex === 'F' ? 21 : 23, cuff:1, size:P().sex === 'F' ? 7.0 : 7.5, obst:0, kink:0};
     VS.dev.ett = 'trach'; const w = pbw(P().sex, P().ht);
     const sug = suggestReasons(), rid = REASONS[Sx.intubReason] ? Sx.intubReason : sug[0], R = REASONS[rid]; Sx.intubReason = rid;
@@ -246,6 +249,7 @@ export const TX = {
   cpr:{n:'CPR (start compressions)', grp:'Airway', fx() { if (!Sx.arrest) return {harm:'Patient has a pulse.'}; Sx.cpr = true; return 'CPR: high-quality compressions. EtCO2 during CPR shows quality (aim > 10–20 mmHg); a sudden jump suggests ROSC. Treat the cause: in respiratory arrests that is oxygen and ventilation.'; }},
   rosc:{n:'ROSC check / treat cause', grp:'Airway', fx() { if (!Sx.arrest) return 'Pulse present.'; if ((DX().pe || DX().air) && !DX().lysed) return {mid:DX().air ? 'No pulse: an air lock fills the right ventricle. Left side down, head down, aspirate the air.' : 'No pulse: the clot still blocks the pulmonary arteries. Give alteplase during CPR.'}; if (Sx.SpO2 > 70 || Sx.dev === 'bvm' || Sx.intubated) { Sx.arrest = false; Sx.cpr = false; Sx.HR = 110; Sx.MAP = 70; return 'Return of spontaneous circulation.'; } return {mid:'No pulse: the cause (hypoxia) is not fixed yet. Ventilate with oxygen.'}; }},
 };
+Object.assign(TX, makeTX7({Sx, VS, P, DX, ramp, after, setDev}));
 function setDev(dev, set) { if (Sx.intubated && dev !== 'vent') { return; } Sx.dev = dev; Object.assign(Sx.devSet, set || {}); }
 function needle(s) {
   const d = DX(); VS.dev.needle[s] = 1;

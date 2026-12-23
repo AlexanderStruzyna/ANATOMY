@@ -1,5 +1,5 @@
 // Bedside monitor (ECG, pleth, capnogram, numbers) and ventilator screen (pressure, flow, volume, loops, numbers).
-import {Sx, measure, onVent, MODES} from './phys.js?v=384';
+import {Sx, measure, onVent, MODES} from './phys.js?v=403';
 
 function fit(cv) {
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -124,13 +124,13 @@ export function drawVent(cv) {
   c.fillStyle = '#0a1820'; c.fillRect(x - 2 * d, 0, nw + 2 * d, h);
   const v = Sx.vent, row = (i, lab, val, col = '#e9fbff') => { const top = 30 * d, y = top + i * (h - top - 4 * d) / 7; c.fillStyle = '#7fb6c6'; c.font = `${10 * d}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, x + 4 * d, y);
     c.fillStyle = col; c.font = `700 ${Math.min(17 * d, ((h - 34 * d) / 7) * 0.7)}px system-ui`; c.textAlign = 'right'; c.fillText(val, x + nw - 6 * d, y); c.textAlign = 'left'; };
-  const modeName = onVent() ? v.mode : 'BiPAP';
+  const modeName = onVent() ? v.mode : Sx.devSet.IPAP === Sx.devSet.EPAP ? 'CPAP' : 'BiPAP';
   row(0, 'Mode', modeName, '#2bc4e0');
   row(1, 'Ppeak', f1(M.Ppeak), M.Ppeak > 35 ? '#ff8a7a' : '#ffd84a');
   row(2, 'Pplat (hold)', M.Pplat ? f1(M.Pplat) : '--', M.Pplat > 30 ? '#ff8a7a' : '#ffd84a');
   row(3, 'PEEP / total', onVent() ? `${v.mode === 'APRV' ? v.Plow : v.PEEP} / ${M.PEEPtot ? f1(M.PEEPtot) : '--'}` : Sx.devSet.EPAP + '');
-  row(4, 'VTe mL', M.VTe + '', M.VTe < 250 ? '#ff8a7a' : '#58c8ff');
+  row(4, 'VTe mL', Sx.pat.kid ? f1(M.VTe * Sx.pat.kid.sz) : M.VTe + '', M.VTe < 250 ? '#ff8a7a' : '#58c8ff');
   row(5, 'RR total', M.RR + '');
-  row(6, 'VE L/min', f1(Sx.VE), Sx.VE < 4 ? '#ff8a7a' : '#e9fbff');
+  row(6, 'VE L/min', Sx.pat.kid ? (Sx.VE * Sx.pat.kid.sz).toFixed(2) : f1(Sx.VE), Sx.VE < 4 ? '#ff8a7a' : '#e9fbff');
 }
 export {MODES};

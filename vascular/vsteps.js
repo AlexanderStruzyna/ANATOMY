@@ -10,7 +10,7 @@
 'use strict';
 const W = 600, H = 340, TAU = Math.PI * 2;
 let TX = {};
-import('./tx.js?v=384').then(m => { TX = m.TX || {}; }).catch(() => {});
+import('./tx.js?v=403').then(m => { TX = m.TX || {}; }).catch(() => {});
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -22,7 +22,7 @@ const short = n => String(n || '').replace(/^(Right|Left) /, '').replace(/ \(.*\
 const CAT = {pta:'endo', pci:'endo', venstent:'endo', tips:'endo', evar:'graft', tevar:'graft', tpa:'lysis', cdt:'lysis', embolect:'retrieve', mt:'retrieve', aspirate:'retrieve',
   heparin:'anticoag', lmwh:'anticoag', argatroban:'anticoag', antiplt:'anticoag', cilostazol:'anticoag', bypass:'bypass', cea:'cea', surgA:'repair', repair:'repair', lap:'repair', amput:'repair',
   coil:'coil', emboliz:'coil', thrombin:'coil', ablate:'coil', pressure:'press', tourniquet:'press', band:'press', compr:'press', binder:'press', reboa:'press', ivcf:'filter',
-  vasodil:'relax', ccb:'relax', nimod:'relax', iloprost:'relax', phentol:'relax', rewarm:'relax', stopInf:'relax', weanPress:'relax', stopTrig:'relax', fasciotomy:'fasc',
+  vasodil:'relax', ccb:'relax', nimod:'relax', iloprost:'relax', phentol:'relax', rewarm:'relax', warm7:'relax', stopInf:'relax', weanPress:'relax', stopTrig:'relax', fasciotomy:'fasc',
   ctA:'ct', ctHead:'ct', mra:'ct', duplex:'duplex', doppler:'duplex', abi:'abi', comp:'duplex'};
 const APPLIES = {endo:['sten', 'occl', 'compress', 'clotV', 'dissect', 'spasm'], graft:['aneur', 'dissect', 'bleed'], lysis:['occl', 'clotV'], retrieve:['occl', 'clotV'], bypass:['sten', 'occl', 'compress', 'aneur'], cea:['sten', 'occl'], repair:['bleed', 'aneur', 'dissect', 'compress', 'sten', 'occl'], coil:['aneur', 'bleed', 'clotV'], press:['bleed'], relax:['spasm', 'compress'], fasc:['occl', 'clotV', 'sten', 'compress', 'spasm', 'bleed', 'aneur', 'dissect', 'none']};
 const FIXES = new Set(['endo', 'graft', 'lysis', 'retrieve', 'bypass', 'cea', 'repair', 'coil', 'press', 'relax', 'fasc']);
@@ -51,6 +51,8 @@ const MECH = {
   aneur:'The wall loses elastin and collagen (inflammation, enzymes called matrix metalloproteinases, smoking, genetics) and balloons out. By Laplace\'s law wall tension equals pressure times radius, so the bigger it gets the faster it grows. Slow, swirling blood lays down layered (laminated) clot on the inside of the sac.',
   dissect:'A tear in the intima lets blood force its way into the middle layer (media) and split it, making a second channel, the false lumen. The torn inner layer (the flap) separates the true and false lumens. Each heartbeat drives the split further; the false lumen can squeeze the true lumen, cover branch openings or rupture outward.',
   spasm:'The smooth muscle in the media contracts hard and the vessel narrows although the wall is otherwise normal. Triggers include cold, vasopressors, cocaine, ergots, blood breakdown products after a brain bleed, and emotion in Raynaud\'s. Spasm reverses if relieved in time.',
+  varix:'The vein wall has weakened and stretched, so the cusps of its valves no longer meet. Blood falls back down with gravity between muscle squeezes, the pressure below stays high, and the vein becomes wide and twisted. This is not an arterial aneurysm: the danger is skin damage, ulcers, bleeding from the skin and surface clots, not rupture inside the body.',
+  none:'The vessel itself is normal.',
   bleed:'The wall is breached (trauma, a needle, erosion or rupture) and blood escapes with each heartbeat. Arterial bleeding pulses and is bright red; venous bleeding wells up steadily and is darker. A hematoma forms, and in a closed space it presses on everything around it.',
   compress:'The vessel itself is normal, but something outside squeezes it: a ligament, muscle, bone, another artery, a tumor or a swollen compartment. The narrowing may appear only in certain positions or with exercise.',
   rev:'A tight narrowing at the start of a vessel drops the pressure beyond it, so blood is stolen backward from a neighboring circulation, for example down the vertebral artery from the brain to the arm in subclavian steal.',
@@ -73,11 +75,13 @@ function lesType(l) {
   if (l.t === 'comp') return 'compress';
   return l.t;
 }
+// a widened surface vein of the leg is a varicose vein, not an aneurysm
+const leg = l => !!l && l.t === 'aneur' && /^(gsv|ssv|perfv)/.test(l.v);
 function downKind(c, l) {
   const t = lesType(l); const ven = l && S.vk[l.v] && S.vk[l.v].kind !== 'a';
   if ((c.les || []).some(x => x.t === 'bleed') && (t === 'bleed' || (c.v && c.v.sbp < 100))) return 'bleed';
   if ((c.les || []).some(x => x.t === 'rev')) return 'rev';
-  if (t === 'aneur') return 'aneur'; if (t === 'dissect') return 'dissect'; if (t === 'rev') return 'rev';
+  if (leg(l)) return 'cong'; if (t === 'aneur') return 'aneur'; if (t === 'dissect') return 'dissect'; if (t === 'rev') return 'rev';
   if (t === 'clotV' || ven) return 'cong'; if (t === 'bleed') return 'bleed';
   return 'isch';
 }
@@ -87,11 +91,11 @@ function build(c) {
   const vit = c.v || {};
   st.push({k:'pt', t:'The patient', txt:c.story, anim:'monitor', vit, cam:'focus'});
   if (l) {
-    const others = (c.les || []).filter(x => x !== l && S.vk[x.v]).map(x => `${{sten:'narrowing', occl:'block', clot:'clot', aneur:'aneurysm', dissect:'dissection', spasm:'spasm', bleed:'bleeding', compress:'compression', comp:'compression', rev:'reversed flow'}[x.t] || x.t} in the ${short(S.vk[x.v].name).toLowerCase()}`);
-    st.push({k:'where', t:'Where the problem is', txt:`The main problem is in the ${esc(ob.name.toLowerCase())}.` + (others.length ? ` Also: ${esc(others.join('; '))}.` : '') + ' The route shows how blood gets there' + (kind === 'a' ? ' from the heart.' : ' and back to the heart.'), anim:'route', l, cam:'lesion'});
-    st.push({k:'mech', t:'What is going wrong', txt:MECH[ty] || MECH.occl, list:(c.find || []).slice(0, 1), anim:'vessel', type:ty, kind, l, grow:true, cam:'lesion'});
+    const others = (c.les || []).filter(x => x !== l && S.vk[x.v]).map(x => `${leg(x) ? 'widened vein' : {sten:'narrowing', occl:'block', clot:'clot', aneur:'aneurysm', dissect:'dissection', spasm:'spasm', bleed:'bleeding', compress:'compression', comp:'compression', rev:'reversed flow'}[x.t] || x.t} in the ${short(S.vk[x.v].name).toLowerCase()}`);
+    st.push({k:'where', t:'Where the problem is', txt:`The main problem is in the ${esc(ob.name.toLowerCase())}.` + (others.length > 4 ? ` The same happens in ${others.length} other vessels.` : others.length ? ` Also: ${esc(others.join('; '))}.` : '') + ' The route shows how blood gets there' + (kind === 'a' ? ' from the heart.' : ' and back to the heart.'), anim:'route', l, cam:'lesion'});
+    st.push({k:'mech', t:'What is going wrong', txt:c.mech || (leg(l) ? MECH.varix : MECH[ty]) || MECH.occl, scene:c.scene, list:(c.find || []).slice(0, 1), anim:'vessel', type:ty, kind, l, grow:true, cam:'lesion'});
     const dk = downKind(c, l);
-    st.push({k:'down', t:'What it does downstream', txt:DOWN[dk], list:(c.find || []).slice(1, 3), anim:'down', dk, l, cam:'pulse'});
+    st.push({k:'down', t:'What it does downstream', txt:c.down || DOWN[dk], scene:c.scene, list:(c.find || []).slice(1, 3), anim:'down', dk, l, cam:'pulse'});
   }
   st.push({k:'exam', t:'At the bedside', list:(c.find || []).slice(l ? 3 : 0).concat(c.find && c.find.length <= 3 ? c.find.slice(-1) : []), txt:'Pulses on both sides, with the Doppler trace of the most affected one next to the normal side.', anim:'pulses', cam:'pulse'});
   st.push({k:'tests', t:'Tests', l, list:c.dx || [], anim:'test', mod:pickModality((c.dx || []).join(' '), ob, ty), type:ty, kind, cam:'lesion'});
@@ -104,7 +108,7 @@ function build(c) {
     // draw the treatment on the lesion it actually treats (a thrombectomy acts on the clot, not on the web behind it)
     let tl = l, tty = ty, tkind = kind;
     if (FIXES.has(cat) && !(APPLIES[cat] || []).includes(ty)) { const alt = (c.les || []).find(x => S.vk[x.v] && (APPLIES[cat] || []).includes(lesType(x))); if (alt) { tl = alt; tty = lesType(alt); tkind = S.vk[alt.v].kind === 'a' ? 'a' : 'v'; } else cat = 'support'; }
-    st.push({k:'tx', t:`Treat ${tn} of ${tot}: ${names.join(' + ')}`, list:keys.map(k => `${TX[k]?.n || k}: ${TX[k]?.why || ''}`), txt:CAT_TXT[cat] || '', anim:'tx', cat, type:tty, kind:tkind, l:tl, fx:FIXES.has(cat), cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[(tn - 1) / tot, tn / tot]});
+    st.push({k:'tx', t:`Treat ${tn} of ${tot}: ${names.join(' + ')}`, list:keys.map(k => `${TX[k]?.n || k}: ${TX[k]?.why || ''}`), txt:c.scene ? '' : CAT_TXT[cat] || '', anim:'tx', cat, type:tty, kind:tkind, l:tl, fx:FIXES.has(cat), scene:c.scene, keys, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[(tn - 1) / tot, tn / tot]});
   }
   else st.push({k:'tx', t:'Management', list:c.mgmt || [], txt:'', anim:'tx', cat:guessCat((c.mgmt || []).join(' ')), type:ty, kind, l, fx:true, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[0, 1]});
   st.push({k:'out', t:'Outcome and pearl', txt:c.pearl ? '<b>Pearl:</b> ' + esc(c.pearl) : '', list:groups ? (c.mgmt || []).slice(0, 3) : [], anim:'monitor', vit:{...vit, ...(c.g2 || {})}, cam:'focus', healed:true});
@@ -404,6 +408,54 @@ function drawBed(st, t) {
   if (isch) { const lac = lerp(1, 1 + 7 * (1 - q), k); text(300, 22, `Blood arriving: ${Math.round(qq * 100)}%   Lactate ↑ ${lac.toFixed(1)}`, {fs:18, bg:'rgba(6,12,18,.85)', col:qq < 0.5 ? '#ffb347' : '#e8eef5'}); }
   else text(300, 22, 'Venous pressure ↑: fluid leaks into the tissue (edema)', {fs:18, bg:'rgba(6,12,18,.85)', col:'#9fd8ff'});
 }
+// ---------------- drawings for single cases: leaking vein valves and lymph vessels ----------------
+function drawOwn(st, t) {
+  const keys = st.keys || [];
+  if (keys.some(k => ['duplex', 'abi', 'doppler'].includes(k))) return false;
+  if (st.scene === 'valve') { drawValves(st, t); return true; }
+  if (st.scene === 'lymph') { drawLymph(st, t); return true; }
+  return false;
+}
+function drawValves(st, t) {
+  // two upright veins: working valves on the left, this patient on the right; the calf squeezes once every 2.4 s
+  bg('#14121e', '#050508'); const tx = st.anim === 'tx', k = ease(clamp(((st.tt ?? stT) - 0.6) / 4)), comp = tx && (st.keys || []).includes('compr'), abl = tx && (st.keys || []).includes('ablate');
+  const ph = (t % 2.4) / 2.4, up = ph < 0.35, sq = up ? Math.sin(ph / 0.35 * Math.PI) : 0;
+  const one = (x, w, bad, name, col) => {
+    const wv = y => w * (1 + (bad ? 0.16 * Math.sin(y / 22) : 0)), mid = y => x + (bad ? 14 * Math.sin(y / 40) * (w / 40) : 0);
+    ctx.save(); ctx.lineJoin = 'round'; for (const [ex, c] of [[8, '#8c7a9a'], [3, '#5b4f92'], [0, '#1c1838']]) { ctx.fillStyle = c; ctx.beginPath(); for (let y = 44; y <= 300; y += 6) ctx.lineTo(mid(y) - wv(y) - ex, y); for (let y = 300; y >= 44; y -= 6) ctx.lineTo(mid(y) + wv(y) + ex, y); ctx.closePath(); ctx.fill(); } ctx.restore();
+    const shut = abl && bad ? k : 0;
+    for (let i = 0; i < 26 * (1 - shut); i++) { const net = bad ? (up ? 1 : -0.85) : (up ? 1 : 0), trav = bad ? 46 * (up ? Math.sin(ph / 0.35 * Math.PI / 2) : 1 - (ph - 0.35) / 0.65) : 64 * (up ? Math.sin(ph / 0.35 * Math.PI / 2) : 1) + 64 * Math.floor(t / 2.4); const y = 300 - ((hash(i) * 256 + trav) % 256), u = (hash(i + 7) - 0.5) * 1.5; rbc(mid(y) + u * wv(y), y, 6, i + net * 0.2, '#7a2a5a'); }
+    for (const y of [110, 180, 250]) { const op = up ? 0.75 * sq + 0.15 : bad ? 0.55 - (comp ? 0.4 * k : 0) : 0; ctx.save(); ctx.strokeStyle = bad && !comp ? '#ffb347' : '#f0e2c8'; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(mid(y) + s * wv(y), y + 16); ctx.quadraticCurveTo(mid(y) + s * wv(y) * 0.6, y - 4, mid(y) + s * wv(y) * op, y - 12); ctx.stroke(); } ctx.restore(); }
+    ctx.save(); ctx.fillStyle = 'rgba(190,80,80,' + (0.25 + 0.5 * sq) + ')'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * (w + 44 - 12 * sq), 262, 22, 44, 0, 0, TAU); ctx.fill(); } ctx.restore();
+    text(x, 322, name, {fs:16, w:700, col}); };
+  const w = 40 - (comp ? 12 * k : 0) - (abl ? 27 * k : 0);
+  one(140, 24, false, 'Working valves', '#5fe08a'); one(400, w, true, abl ? 'Closed by heat' : comp ? 'With a stocking' : 'Leaking valves', '#ffb347');
+  if (comp) { ctx.save(); ctx.strokeStyle = 'rgba(95,224,184,.85)'; ctx.lineWidth = 7; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(400 + s * (w + 62 - 6 * k), 60); ctx.lineTo(400 + s * (w + 62 - 6 * k), 300); ctx.stroke(); } ctx.restore(); }
+  if (abl) { const y = lerp(60, 292, k); ctx.save(); ctx.strokeStyle = '#dfe6ea'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(400 + 14 * Math.sin(1), 304); ctx.lineTo(402, y); ctx.stroke(); const g = ctx.createRadialGradient(402, y, 1, 402, y, 34); g.addColorStop(0, 'rgba(255,190,90,.95)'); g.addColorStop(1, 'rgba(255,120,40,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(402, y, 34, 0, TAU); ctx.fill(); ctx.restore(); }
+  const p = Math.round(up ? 60 - 20 * sq : 0); if (LAB) { text(400, 42, abl ? 'Blood now goes up the healthy deep veins' : up ? 'Calf squeezes: blood goes up' : bad2(comp, k), {fs:17, bg:'rgba(6,12,18,.85)', col:'#ffd166'}); text(554, 150, 'Ankle', {fs:15, col:'#cfe0ec'}); text(554, 172, `${Math.round(comp ? lerp(82, 52, k) : abl ? lerp(82, 30, k) : 82)} mmHg`, {fs:19, w:700, col:(comp || abl) && k > 0.6 ? '#5fe08a' : '#ff9a8a'}); text(554, 194, 'when walking', {fs:14, col:'#cfe0ec'}); text(40, 172, '28', {fs:19, w:700, col:'#5fe08a'}); }
+}
+function bad2(comp, k) { return comp && k > 0.6 ? 'Narrower vein: the cusps meet better' : 'Then it falls back through the open cusps'; }
+function drawLymph(st, t) {
+  // tissue with a blood capillary, first lymph vessels with their flap openings, a collecting vessel and the armpit nodes
+  bg('#17130f', '#060505'); const tx = st.anim === 'tx', k = ease(clamp(((st.tt ?? stT) - 0.6) / 4)), done = tx ? st.frac[0] : 0, fluid = tx ? 1 - 0.75 * lerp(st.frac[0], st.frac[1], k) : st.anim === 'down' ? 0.5 + 0.5 * k : 0.15 + 0.6 * k, firm = st.anim === 'down' ? k : 0.4;
+  ctx.save(); ctx.fillStyle = `rgba(110,170,235,${0.08 + 0.3 * fluid})`; ctx.fillRect(0, 40, 390, 270); ctx.restore();
+  for (let i = 0; i < 20; i++) { const x = 40 + (i % 5) * 76 + (i / 5 | 0) % 2 * 22 + (hash(i) - 0.5) * 26 * fluid, y = 92 + (i / 5 | 0) * 58 + (hash(i + 4) - 0.5) * 18 * fluid; ctx.save(); ctx.fillStyle = '#c98a78'; ctx.beginPath(); ctx.ellipse(x, y, 25, 14, hash(i) * 0.6 - 0.3, 0, TAU); ctx.fill(); ctx.fillStyle = '#6a3a48'; ctx.beginPath(); ctx.ellipse(x, y, 7, 5, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  if (st.anim === 'down') { ctx.save(); ctx.strokeStyle = `rgba(240,225,190,${0.7 * firm})`; ctx.lineWidth = 2.5; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(10 + i * 32, 66 + (i % 3) * 20); ctx.bezierCurveTo(40 + i * 28, 140, i * 34, 210, 30 + i * 30, 292); ctx.stroke(); } ctx.restore(); }
+  // blood capillary leaking fluid and protein
+  ctx.save(); ctx.strokeStyle = '#a83a46'; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(0, 60); ctx.bezierCurveTo(140, 44, 250, 76, 390, 58); ctx.stroke(); ctx.strokeStyle = '#3a0c12'; ctx.lineWidth = 16; ctx.stroke(); ctx.restore(); for (let i = 0; i < 10; i++) { const u = (hash(i) + t * 0.12) % 1; rbc(u * 390, 60 + 6 * Math.sin(u * 6), 7, 0, '#c8242c'); }
+  for (let i = 0; i < 10 + 26 * fluid; i++) { const u = (hash(i + 3) + t * 0.05) % 1, x = 20 + hash(i * 3) * 350, y = 78 + (i % 4 ? hash(i + 8) * 215 : u * 200); ctx.save(); ctx.fillStyle = i % 4 ? 'rgba(140,200,255,.8)' : '#ffd166'; ctx.beginPath(); ctx.arc(x + 3 * Math.sin(t + i), y + 3 * Math.cos(t * 0.8 + i), i % 4 ? 3 : 4.5, 0, TAU); ctx.fill(); ctx.restore(); }
+  // lymph vessel, green, with valves; nodes beyond it
+  const flow = tx ? 0.15 + 0.6 * lerp(st.frac[0], st.frac[1], k) : 0.12; ctx.save(); ctx.lineCap = 'round'; const P = () => { ctx.beginPath(); ctx.moveTo(110, 300); ctx.bezierCurveTo(180, 230, 300, 236, 430, 206); }; P(); ctx.strokeStyle = '#4f8f62'; ctx.lineWidth = 30; ctx.stroke(); P(); ctx.strokeStyle = '#123020'; ctx.lineWidth = 20; ctx.stroke(); ctx.restore();
+  const at2 = u => { const a = [110, 300], b = [180, 230], c = [300, 236], d = [430, 206], m = 1 - u; return [0, 1].map(j => m * m * m * a[j] + 3 * m * m * u * b[j] + 3 * m * u * u * c[j] + u * u * u * d[j]); };
+  for (let i = 0; i < 12; i++) { const u = (hash(i + 5) + t * 0.12 * (flow + 0.05)) % 1, [x, y] = at2(u); ctx.save(); ctx.fillStyle = i % 3 ? '#bfeccb' : '#ffd166'; ctx.beginPath(); ctx.arc(x, y + (hash(i) - 0.5) * 10, 4, 0, TAU); ctx.fill(); ctx.restore(); }
+  for (const u of [0.35, 0.65, 0.9]) { const [x, y] = at2(u); ctx.save(); ctx.strokeStyle = '#e4f4e4'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 6, y - 10); ctx.lineTo(x + 6, y - 2); ctx.moveTo(x - 6, y + 11); ctx.lineTo(x + 6, y + 4); ctx.stroke(); ctx.restore(); }
+  ctx.save(); ctx.setLineDash([7, 6]); ctx.strokeStyle = '#ff9a8a'; ctx.lineWidth = 3; for (const [x, y] of [[476, 190], [520, 226], [512, 164]]) { ctx.beginPath(); ctx.ellipse(x, y, 24, 17, 0.4, 0, TAU); ctx.stroke(); } ctx.setLineDash([]); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(436, 184); ctx.lineTo(456, 226); ctx.moveTo(456, 184); ctx.lineTo(436, 226); ctx.stroke(); ctx.restore();
+  if (tx) { // detour over the shoulder to working nodes
+    const a = (st.keys || []).includes('cdt7') ? k : 1; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#4f8f62'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(400, 214); ctx.bezierCurveTo(420, 100, 470, 90, 540, 84); ctx.stroke(); ctx.fillStyle = '#7fc08a'; ctx.beginPath(); ctx.ellipse(560, 84, 26, 18, 0.3, 0, TAU); ctx.fill(); ctx.restore(); for (let i = 0; i < 6; i++) { const u = (i / 6 + t * 0.2) % 1, m = 1 - u, q = j => m * m * m * [400, 214][j] + 3 * m * m * u * [420, 100][j] + 3 * m * u * u * [470, 90][j] + u * u * u * [540, 84][j]; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#e4ffe8'; ctx.beginPath(); ctx.arc(q(0), q(1), 4, 0, TAU); ctx.fill(); ctx.restore(); }
+    if (!(st.keys || []).includes('skin7')) { const pr = 6 * Math.sin(t * 2.4); ctx.save(); ctx.fillStyle = 'rgba(95,224,184,.35)'; ctx.fillRect(0, 296 - pr, 390, 20); ctx.fillStyle = '#5fe0b8'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(30 + i * 64, 292 - pr); ctx.lineTo(42 + i * 64, 292 - pr); ctx.lineTo(36 + i * 64, 278 - pr); ctx.fill(); } ctx.restore(); } }
+  if (LAB) { label(190, 26, 'Blood capillary leaks a little all day', 190, 52); label(470, 256, 'Nodes removed: road closed', 480, 206); label(250, 322, 'Lymph vessel', 250, 240); if (tx) label(520, 52, 'Detour to working nodes', 548, 74); else if (st.anim === 'down') label(490, 300, 'Trapped protein turns into scar', 340, 250); else label(490, 300, 'Yellow: protein that stays behind', 350, 180);
+    text(500, 128, `Arm volume +${Math.round(4 + 24 * fluid)}%`, {fs:18, w:700, col:fluid < 0.5 ? '#5fe08a' : '#ffb347', bg:'rgba(6,12,18,.85)'}); }
+}
 function drawVolume(st, t) {
   bg('#170a0e', '#050304'); const v0 = st.vit || {}, k = ease(clamp(st.tt / 5));
   const vol = lerp(100, 62, k), hr = Math.round(lerp(78, Math.max(110, v0.hr || 120), k)), sbp = Math.round(lerp(124, Math.min(96, v0.sbp || 85), k));
@@ -674,6 +726,7 @@ function frame(now) {
   try {
     if (st.anim === 'monitor') drawMonitor(st.vit, t);
     else if (st.anim === 'route') drawRoute(st, t);
+    else if (st.scene && ['vessel', 'down', 'tx'].includes(st.anim) && drawOwn(st, t)) { if (st.anim === 'tx' && follow && st.scene === 'valve') { const [a, b] = st.frac; lesionScale(1 - lerp(a, b, ease(clamp((stT - 0.6) / 5))) * 0.96); } }
     else if (st.anim === 'vessel') { const g = ease(clamp(stT / 5)); drawVessel({type:st.type, kind:st.kind, g, labels:LAB, embolus:st.type === 'clotV' && g > 0.95, compName:compName(cs)}, t, paused ? 0 : dt); if (follow) lesionScale(0.05 + 0.95 * g); }
     else if (st.anim === 'down') { if (st.type === 'clotV' || (st.dk === 'cong' && lesType(st.l) === 'clotV')) {} drawDown(st, t); }
     else if (st.anim === 'pulses') drawPulses(st, t);
@@ -708,7 +761,7 @@ if (qs) { const w = () => { if (window.ready && window.__sim) { const UIx = wind
 { const SAY = {occl:'Blocked: little or no blood gets past this point', sten:'Narrowed: less blood gets through', aneur:'Aneurysm: the wall is weak and bulges outward', dissect:'Dissection: blood has split the layers of the wall',
     clot:'Clot inside the vessel', clotA:'Clot blocking the artery', bleed:'Bleeding from the vessel', spasm:'Spasm: the vessel wall has clamped down', dil:'Widened vessel', comp:'Squeezed from the outside', compress:'Squeezed from the outside', rev:'Blood flows backward here'};
   window.__WALKACT = {labels:() => { const X = window.__X3D, S0 = X && X.S, out = []; if (!S0 || !S0.les) return out; const seen = new Set();
-    for (const l of S0.les) { const ob = S0.vk[l.v], say = SAY[l.t]; if (!ob || !say || !ob.P || seen.has(l.v + l.t)) continue; seen.add(l.v + l.t);
+    for (const l of S0.les) { const ob = S0.vk[l.v], say = l.say || (l.t === 'aneur' && /^(gsv|ssv|perfv)/.test(l.v) ? 'Varicose vein: stretched, its valves leak' : SAY[l.t]); if (!ob || !say || !ob.P || seen.has(l.v + l.t)) continue; seen.add(l.v + l.t);
       const c = Math.round((l.u || 0) * (ob.n - 1)), p = new X.THREE.Vector3(ob.P[c * 3], ob.P[c * 3 + 1], ob.P[c * 3 + 2]);
       out.push({name:ob.name || 'Vessel', say, col:/clot|occl/.test(l.t) ? '#b48aff' : '#ff6a5a', at:() => (ob.mesh ? ob.mesh.localToWorld(p.clone()) : p)}); }
     return out; }}; }
