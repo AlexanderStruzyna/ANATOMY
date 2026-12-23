@@ -10,7 +10,7 @@ import {MORE} from './cases2.js?v=384';
 import {MORE3} from './cases3.js?v=384';
 import {MORE4} from './cases4.js?v=384';
 import {MORE5} from './cases5.js?v=384';
-import {MORE6} from './cases6.js?v=404';
+import {MORE6} from './cases6.js?v=405';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labor', 'Early pregnancy', 'Gynecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================

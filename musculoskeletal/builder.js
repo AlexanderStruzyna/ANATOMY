@@ -1,6 +1,6 @@
 // Build-your-own scenario: combine any bone, pattern, displacement, joint, ligament grade or muscle into a playable scenario.
 import * as C from './core.js?v=282';
-import {LIGS, frameOf} from './fx.js?v=404';
+import {LIGS, frameOf} from './fx.js?v=405';
 import {esc} from './search.js?v=282';
 
 const $ = s => document.querySelector(s);

@@ -3,7 +3,7 @@
 import {TX3} from './cases3.js?v=384';
 import {TX4} from './cases4.js?v=384';
 import {TX5} from './cases5.js?v=384';
-import {TX6} from './cases6.js?v=404';
+import {TX6} from './cases6.js?v=405';
 export const TX = {
   // ---------- assess ----------
   abc:{n:'ABCs, O2, 2 large-bore IVs, monitor', cat:'Assess', why:'Airway, breathing, two 16–18G IVs and continuous monitoring come first in any unstable patient.'},

@@ -11,7 +11,7 @@
 //   {a:'spread',from:id, to:[ids], col}                 spread from one place to others (infection, cancer, blood)
 // Findings (overlays) also ease in and out between stages instead of jumping. Everything here is drawn on top of the
 // model (no depth test) so it is never hidden inside a cut organ, and it is cleared at every stage change.
-import * as C from './core.js?v=404';
+import * as C from './core.js?v=405';
 const {S, THREE} = C;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));

@@ -298,9 +298,9 @@ function mass7(S,c){const m=c.mm,t=S.t;const o={V:0,E:0,hydro:0,icp:10,shift:0,s
  const rel=relief(t,'hern')*(m.bil?0.5:1);const vf=42*Math.log(m.icp/7);
  o.V=V;o.E=E;o.f=f;o.fv=m.v[1]?V/m.v[1]:0;o.side=c.mid||m.bil?0:sd;
  o.veff=vf*f-rel;o.icp=icpOf(o.veff);o.shift=Math.max(0,m.shift/10*(f-(vf?rel*0.4/vf:0)*f));
- if(S.type==='edh')o.edh=o.fv<0.08?0:m.th*(0.35+0.65*o.fv);else{o.Tr=o.fv<0.08?0:(m.th||0)*(0.3+0.7*o.fv);o.T=Math.min(o.Tr,1.2)}/* thicker than this the folded surface of the model tears, so the picture stops there and the numbers go on (Tr) */
+ if(S.type==='edh')o.edh=o.fv<0.08?0:m.th*(0.35+0.65*o.fv);else{o.Tr=o.fv<0.08?0:(m.th||0)*(0.3+0.7*o.fv);o.T=o.Tr}
  if(c.pf){o.supra=0;o.hydro=sm(0.45,0.95,f)*(t>evdT()?0.2:1);o.upward=(m.upw||0)*sm(0.4,1,f);o.tonsil=(m.ton||0)*sm(0.5,1,f)}
- if(m.bil||m.bilW){const w=bilW(m.bil?'conv':'vert');o.atr={w,a:Math.min(1,m.bil||m.th*0.8)*(0.3+0.7*o.fv)*(o.fv<0.08?0:1),id:m.bil?71:72}}
+ if(m.bil||m.bilW){const w=window.BLEED?NOW:bilW(m.bil?'conv':'vert');/* the dents of both sides come from bleedsize.js */o.atr={w,a:Math.min(1,m.bil||m.th*0.8)*(0.3+0.7*o.fv)*(o.fv<0.08?0:1),id:m.bil?71:72}}
  tail(S,o,t);if(c.isch)o.effac=Math.max(o.effac||0,0.5*f);if(c.pf&&t>evT('evd')&&t<ts)o.upward=Math.max(o.upward,0.7);S._icp=o.icp;return o}
 /* the sinking flap: severity from low pressure; lying flat and cranioplasty fix it, ICP treatment makes it worse */
 function sink7(S){if(!S.dev)S.dev={};if(!S.dev.dhc)S.dev.dhc={t:-1000,side:S.side};const t=S.t,on=k=>t>=evT(k);const cp=!!(S.dev&&S.dev.cplasty);let s=0.45+0.35*sm(0,24,t);for(const k of['osm','hts','ld'])if(on(k))s+=0.25*sm(0,3,t-evT(k));if(on('hob'))s+=0.15;
@@ -349,9 +349,9 @@ function shellFor(S,pl){const k=S+pl;if(SW[k])return SW[k];const h=HEM[S],n=h.n,
  const pos=new Float32Array(n*3);for(let i=0;i<n*3;i++)pos[i]=h.base[i]+h.dir[i]*0.05;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(keep);g.computeVertexNormals();
  let cx=0,cy=0,cz=0,m=0;for(let i=0;i<n;i++)if(w[i]>0.3){cx+=h.base[i*3];cy+=h.base[i*3+1];cz+=h.base[i*3+2];m++}m=m||1;return SW[k]={w,geo:g,D,c:V(cx/m,cy/m,cz/m)}}
 const ORIG={L:{w:HEM.L.sdhW,g:PM.sdhL.geometry,D:HEM.L.sdhD},R:{w:HEM.R.sdhW,g:PM.sdhR.geometry,D:HEM.R.sdhD}};
-function shellSet(){const c=x();for(const S of['L','R']){const P=PM['sdh'+S],o=c&&c.loc==='SDH'&&SC.side===S?shellFor(S,c.w):null;HEM[S].sdhW=o?o.w:ORIG[S].w;HEM[S].sdhD=o?o.D:ORIG[S].D;const g=o?o.geo:ORIG[S].g;if(P.geometry!==g)P.geometry=g}}
+function shellSet(){const c=x();for(const S of['L','R']){const P=PM['sdh'+S],o=c&&c.loc==='SDH'?(SC.side===S?shellFor(S,c.w):null):window.BLEED?BLEED.sdh(S):null;/* size and place of this case's clot: bleedsize.js */HEM[S].sdhW=o?o.w:ORIG[S].w;HEM[S].sdhD=o?o.D:ORIG[S].D;const g=o?o.geo:ORIG[S].g;if(P.geometry!==g)P.geometry=g}}
 /* the same dent on both sides (bilateral subdurals, vertex epidural), through the per-vertex atrophy channel */
-const BW={};function bilW(k){if(BW[k])return BW[k];const r={};for(const S of['L','R']){const h=HEM[S],w=new Float32Array(h.n);for(let i=0;i<h.n;i++){let v;
+const NOW={};const BW={};function bilW(k){if(BW[k])return BW[k];const r={};for(const S of['L','R']){const h=HEM[S],w=new Float32Array(h.n);for(let i=0;i<h.n;i++){let v;
   if(k==='conv')v=ORIG[S].w[i]*0.85;else{const d=V(h.base[i*3],h.base[i*3+1],h.base[i*3+2]).sub(SKC).normalize(),a=Math.acos(clamp(d.y,-1,1))/(27*Math.PI/180);v=a<1?1-a*a:0}w[i]=v/(0.1+0.3*Math.max(0,h.gr[i]))}r[S]=w}return BW[k]=r}
 
 /* new aneurysm sites, and SAH without an aneurysm */
