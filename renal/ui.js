@@ -63,6 +63,12 @@ function buildLevels() {
   const bar = $('#lvbar');
   bar.innerHTML = Object.entries(C.LEVELS).map(([k, n]) => `<button class="btn" data-l="${k}" aria-pressed="${k === S.level}">${LVL_ICON[k]} ${n}</button>`).join('');
   bar.onclick = e => { const b = e.target.closest('[data-l]'); if (b) C.setLevel(b.dataset.l); };
+  // phones: the level buttons sit in their own row above the picture instead of on top of the 3D labels
+  const mq = matchMedia('(max-width:640px)'), home = () => { const st = $('#stage'), full = document.body.classList.contains('full');
+    if (mq.matches && !full) { if (bar.parentElement === st) { st.before(bar); bar.classList.add('lvout'); } }
+    else if (bar.parentElement !== st) { st.insertBefore(bar, $('#clock')); bar.classList.remove('lvout'); } };
+  home(); mq.addEventListener ? mq.addEventListener('change', home) : mq.addListener(home);
+  new MutationObserver(home).observe(document.body, {attributes: true, attributeFilter: ['class']});
 }
 C.on('focus', () => { if (S.level === 'body') buildTools(); });
 C.on('level', l => {
