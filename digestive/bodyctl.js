@@ -50,7 +50,7 @@
 #bctrav .bt-m::after{content:"";position:absolute;right:-8px;top:50%;width:6px;height:1px;background:#5f8796}
 #bctrav:hover .bt-m,#bctrav.bt-show .bt-m{opacity:1;pointer-events:auto}
 #bctrav .bt-m.on{color:#fff;background:rgba(30,90,110,.9)}
-#bctrav .bt-now{max-width:64px;text-align:center;font-size:10px;color:#bff3ff;min-height:12px}
+#bctrav .bt-now{max-width:68px;overflow-wrap:normal;text-align:center;font-size:10px;color:#bff3ff;min-height:12px}
 #bctrav .bt-kill{display:none}#bctrav.bt-fold .bt-kill{display:grid;position:absolute;top:-9px;right:-7px;width:17px;height:17px;border-radius:50%;background:#2a3a48;border:1px solid #5f8796;color:#cfe3ee;font-size:9px;line-height:1}
 .bt-tip{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:9;max-width:220px;padding:7px 10px;border-radius:9px;background:rgba(10,18,24,.95);border:1px solid #2bc4e0;color:#e6eef3;font:13px/1.35 system-ui,-apple-system,sans-serif}
 #bctrav.bt-fold .bt-rail,#bctrav.bt-fold .bt-up,#bctrav.bt-fold .bt-dn,#bctrav.bt-fold .bt-now,#bctrav.bt-fold .bt-t{display:none}
@@ -62,7 +62,7 @@
 #bctrav.bt-sm .bt-rail::before{left:9px;width:2px}
 #bctrav.bt-sm .bt-th{left:3px;width:14px;height:14px;margin-top:-7px;box-shadow:0 0 0 2px rgba(63,240,255,.25),0 1px 3px #000}
 #bctrav.bt-sm .bt-m{right:24px;font-size:10px}
-#bctrav.bt-sm .bt-now{max-width:52px;font-size:9px;min-height:10px}
+#bctrav.bt-sm .bt-now{max-width:72px;font-size:10px;min-height:10px}
 .bcv-ctl{position:absolute;top:4px;right:4px;z-index:5;display:flex;gap:4px}.bcv-ctl.bcv-up{top:auto;bottom:calc(100% + 3px)}.bcv-ctl.bcv-row{position:static;justify-content:flex-end;align-self:flex-end;margin:0 4px 3px auto;width:max-content}
 .bcv-ctl button,#bcvshow{all:unset;cursor:pointer;font:11px/1 system-ui,sans-serif;color:#cfe3ee;background:rgba(10,20,26,.82);border:1px solid rgba(120,160,180,.35);
   border-radius:8px;padding:4px 7px;white-space:nowrap}

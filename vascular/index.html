@@ -30,8 +30,8 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #chip:empty{display:none}
 #focusbar{display:none;position:absolute;left:10px;top:10px;z-index:4;max-width:calc(100% - 80px);flex-wrap:nowrap;align-items:center;gap:6px;justify-content:center;background:rgba(8,12,16,.86);border:1px solid #ffd166;border-radius:12px;padding:5px 8px;font-size:13px;color:#ffe9b0}
 #focusbar.on{display:flex}#focusbar .ph{display:none}#focusbar .fl{text-align:center}#focusbar .btn{margin:0}
-#focusbar .fl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#focusbar .fl b{display:inline-block;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
-@media(max-width:700px){#focusbar{left:8px;max-width:calc(100% - 70px);top:8px;font-size:12px;padding:4px 6px}#focusbar .fl b{max-width:11ch}#focusbar .lg{display:none}#focusbar .ph{display:inline}}
+#focusbar .fl{line-height:1.25;min-width:0}#focusbar .fl b{overflow-wrap:break-word}
+@media(max-width:700px){#focusbar{left:8px;max-width:calc(100% - 70px);top:8px;font-size:12px;padding:4px 6px}#focusbar .lg{display:none}#focusbar .ph{display:inline}}
 #labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .lbl{position:absolute;left:0;top:0;white-space:nowrap;font-size:12.5px;font-weight:600;color:#fff;background:rgba(8,12,16,.72);border:1px solid rgba(255,255,255,.18);padding:1px 6px;border-radius:7px;transform:translate(-50%,-130%)}
 .lbl .stem{position:absolute;left:50%;top:100%;width:2px;margin-left:-1px;height:40px;background:linear-gradient(#ffd166,rgba(255,209,102,.15));pointer-events:none}body.case .lbl:not(.les){opacity:.8}
@@ -147,7 +147,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
   #views,#tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   #views::-webkit-scrollbar,#tools::-webkit-scrollbar{display:none}
   #views .btn,#tools .btn{flex:none}
-  #chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  #chip{line-height:1.25;font-size:13px}
   #stage{height:min(58vh,520px)}.bar .lab{display:none}.tab{font-size:14px;padding:10px 8px}
   .lbl{font-size:11px}#key{font-size:11px}.mon{--mh:132px}
   #look{right:62px;bottom:52px;font-size:13px}

@@ -166,7 +166,7 @@ export function ecgAt(f, st) {
 // bedside monitor: scrolling ECG with the K-driven pattern, and the numbers that matter for the kidney
 export function drawMonitor(cv, t) {
   const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
-  if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
   const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#05080a'; g.fillRect(0, 0, W, H);
   const narrow = W < 520, ew = narrow ? W : W * 0.5, eh = narrow ? H * 0.42 : H;
   const st = ECG.state(), hr = P.hr || 70, sec = 4;

@@ -513,7 +513,7 @@ function vitNow() { return UI.vitNow || UI.vit; }
 function drawMonitor(dt) {
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio);
   if (!W) return;
-  if (mon.width !== Math.round(W * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.ecg = []; trace.art = []; trace.pleth = []; }
+  if (mon.width !== Math.round(W * dpr) || mon.height !== Math.round(H * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.ecg = []; trace.art = []; trace.pleth = []; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const v = vitNow(); S.hr = v.hr; S.sbp = v.sbp; S.dbp = v.dbp;
   const ph = S.beatPhase, wide = W > 560, nw = wide ? Math.min(250, W * 0.36) : Math.min(150, W * 0.4), tw = W - nw - 6;
@@ -531,7 +531,7 @@ function drawMonitor(dt) {
   line(trace.ecg, 0, '#3ef07a', x => 0.35 + x * 0.5);
   line(trace.art, 1, '#ff5a4a', x => clamp((x - 20) / 200, 0, 1) * 0.92 + 0.04);
   line(trace.pleth, 2, '#4fd8ff', x => 0.12 + x * 0.65);
-  g.font = '11px system-ui'; g.fillStyle = '#3ef07a'; g.fillText('II', 4, 12); g.fillStyle = '#ff5a4a'; g.fillText('ART', 4, rh + 12); g.fillStyle = '#4fd8ff'; g.fillText('SpO₂', 4, 2 * rh + 12);
+  g.font = '11px system-ui'; [['II', '#3ef07a'], ['ART', '#ff5a4a'], ['SpO₂', '#4fd8ff']].forEach(([n, c], i) => { g.fillStyle = 'rgba(5,8,10,.82)'; g.fillRect(0, i * rh + 1, g.measureText(n).width + 8, 15); g.fillStyle = c; g.fillText(n, 4, i * rh + 12); });   // the name stays readable over its wave
   // numbers
   const x0 = tw + 6; g.fillStyle = '#0b1116'; g.fillRect(x0, 0, nw, H);
   const map = Math.round(v.dbp + (v.sbp - v.dbp) / 3);

@@ -454,7 +454,7 @@ export class Monitor {
     const nx = this.plotW; ctx.fillStyle = '#080c10'; ctx.fillRect(nx, 0, this.numW, H);
     ctx.strokeStyle = '#1b252e'; ctx.beginPath(); ctx.moveTo(nx + 0.5, 0); ctx.lineTo(nx + 0.5, H); ctx.stroke();
     const nums = this.mode === 'ecg' ? ['ecg', 'art', 'cvp', 'pleth'] : this.list, nlh = H / nums.length;
-    this.list.forEach((k, i) => { const d = this.def(k); ctx.fillStyle = d.col; ctx.font = `600 ${Math.max(10, Math.min(13, lh * 0.24))}px system-ui,sans-serif`; ctx.textBaseline = 'top'; ctx.fillText(d.label, 6, i * lh + 3); });
+    this.list.forEach((k, i) => { const d = this.def(k); ctx.fillStyle = d.col; ctx.font = `600 ${Math.max(10, Math.min(13, lh * 0.24))}px system-ui,sans-serif`; ctx.textBaseline = 'top'; const lb = ctx.measureText(d.label).width; ctx.fillStyle = '#05080a'; ctx.fillRect(2, i * lh + 1, lb + 8, Math.max(13, Math.min(16, lh * 0.24 + 3))); ctx.fillStyle = d.col; ctx.fillText(d.label, 6, i * lh + 3); });   // wiped first: the name is drawn again on every frame
     const big = Math.min(28, nlh * 0.55), sm = Math.max(10, Math.min(13, nlh * 0.24));
     nums.forEach((k, i) => {
       const lh = nlh, d = this.def(k); const y = i * lh; ctx.fillStyle = d.col; ctx.font = `600 ${sm}px system-ui,sans-serif`; ctx.textBaseline = 'top';

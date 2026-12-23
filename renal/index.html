@@ -125,13 +125,13 @@ input[type=range]{accent-color:var(--acc);width:100%}
   #views,#tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   #views::-webkit-scrollbar,#tools::-webkit-scrollbar{display:none}
   #views .btn,#tools .btn{flex:none}
-  #chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  #chip{line-height:1.25;font-size:13px}
   #stage{height:min(58vh,520px)}.bar .lab{display:none}.tab{font-size:14px;padding:10px 8px}
   .lbl{font-size:11px}#key{font-size:11px}.mon{--mh:132px}
   #look{right:10px;bottom:52px;font-size:13px}
 }
 
-#labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:3px;flex:none}
+#labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:3px;flex:none}
 #labs div{background:#0b141a;border:1px solid #1a2c36;border-radius:7px;padding:2px 5px;line-height:1.15}#labs b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums}#labs span{font-size:10px;color:var(--mute);text-transform:uppercase}
 #labs .hi b{color:#ff8a7a}#labs .lo b{color:#8ac8ff}#labs .crit{border-color:#c0402a;background:#2c1412}
 .lvbar{position:absolute;left:10px;top:10px;z-index:4;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 150px)}
@@ -142,7 +142,7 @@ body.case #clock{display:block}
 .lbl.horm{border-color:#b59cff;color:#e2d8ff;white-space:normal;max-width:200px;width:max-content;font-weight:500;font-size:11.5px}.lbl.zone{border-color:#6a8a9a;color:#cfe3ee}
 .txsearch{display:flex;gap:6px;align-items:center;margin:6px 0}.txsearch input{flex:1}
 .chips{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}.chips .btn{min-height:30px;padding:3px 9px;font-size:12.5px}
-.txl{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto;padding-right:2px}.txl .btn{text-align:left;white-space:normal;width:100%}.txl .btn small{display:block;color:var(--mute);font-size:11.5px}
+.txl>*{flex:none}.txl{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto;padding-right:2px}.txl .btn{text-align:left;white-space:normal;width:100%}.txl .btn small{display:block;color:var(--mute);font-size:11.5px}
 .txl .btn.done{border-color:var(--ok);background:#143024}.txl .btn.harm{border-color:var(--bad);background:#2c1412}.txl .btn.hint{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.35)}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:6px}.calc label{font-size:13px;color:var(--mute);display:flex;flex-direction:column}.calc input,.calc select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px;font-size:15px;color:var(--ink)}
 .cellfig figcaption{font-size:12.5px;color:var(--mute);margin-top:4px}
@@ -186,7 +186,7 @@ body.novit #monbox,body.novit #labs{display:none}
 #labs button{background:#0b141a;border:1px solid #1a2c36;border-radius:7px;padding:2px 5px;line-height:1.15;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
 #labs button:hover{border-color:#3a6a80}
 #labs b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums}#labs b em{font-style:normal;font-size:10px;margin-left:2px}
-#labs small{display:block;font-size:9.5px;color:#6f8794;font-variant-numeric:tabular-nums}
+#labs small{display:block;white-space:nowrap;font-size:9.5px;color:#6f8794;font-variant-numeric:tabular-nums}
 #labs .hi b{color:#ff8a7a}#labs .lo b{color:#8ac8ff}#labs button.crit{border-color:#c0402a;background:#2c1412}
 .labnow{background:#0b141a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}.labnow b{font-size:24px}.labnow span{font-weight:700;margin-left:6px}
 .labnow.high b,.labnow.high span{color:#ff8a7a}.labnow.low b,.labnow.low span{color:#8ac8ff}.labnow.normal span{color:var(--ok)}

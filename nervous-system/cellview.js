@@ -56,7 +56,8 @@
       wrap('moveTo', (x, y) => B(x, y)); wrap('lineTo', (x, y) => B(x, y));
       wrap('quadraticCurveTo', (a, b, x, y) => { B(a, b); B(x, y); }); wrap('bezierCurveTo', (a, b, c, d, x, y) => { B(a, b); B(c, d); B(x, y); });
       wrap('arc', (x, y, r) => B(x, y, r)); wrap('ellipse', (x, y, rx, ry) => B(x, y, Math.max(rx, ry)));
-      wrap('rect', (x, y, w, h) => { B(x, y); B(x + w, y + h); }); wrap('roundRect', (x, y, w, h) => { B(x, y); B(x + w, y + h); });
+      wrap('rect', (x, y, w, h) => { B(x, y); B(x + w, y + h); G.sawBox && G.sawBox(x, y, w, h); }); wrap('roundRect', (x, y, w, h) => { B(x, y); B(x + w, y + h); G.sawBox && G.sawBox(x, y, w, h); });
+      wrap('fillRect', (x, y, w, h) => { G.sawBox && G.sawBox(x, y, w, h); }); wrap('strokeRect', (x, y, w, h) => { G.sawBox && G.sawBox(x, y, w, h); });
       const grain = () => { if (tex) return tex; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256);
         for (let i = 0; i < 260; i++) { const x = hash(i * 1.7) * 256, y = hash(i * 2.3) * 256, r = 6 + hash(i * 3.1) * 16;
           for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) { g.strokeStyle = `rgba(${i % 2 ? 40 : 230},${i % 2 ? 40 : 230},${i % 2 ? 40 : 230},.22)`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(x + ox, y + oy, r, r * .8, i, 0, TAU); g.stroke();
@@ -282,27 +283,95 @@
     // Small screens: the 1000 x 600 picture is drawn at well under half size on a phone, so the player can grow the words
     // (G.ts, set from the real canvas size). Words never run past the edge of the picture.
     G.ts = 1;
+    // Words that fit (2026-12-22, Alex: "a lot of text boxes that text wasn't fitting in perfectly"). The words grow on small
+    // pictures (o.k in Step by step, G.ts in What's happening), and grown words used to run out of the boxes drawn for them,
+    // over each other and off the picture. Every caption and label now takes the largest size at which it fits: whole size
+    // first, then on two or three lines, then a little higher or lower, and only then smaller. The choice is kept for the
+    // rest of the step (G.begin(key) starts a new one), so nothing jumps while the picture moves. A symbol of a few letters
+    // on a moving particle is left alone. Boxes count only once they stand still, so growing bars never squeeze a caption.
+    const fresh = key => ({on: true, key, pick: new Map(), put: [], box: [], was: new Set(), fixed: [], fixedNow: [], al: new Map(), hard: new Map(), free: new Set(), late: [], hush: false, m0: null, n: {}, at: 0});
+    let FIT = {on: false}, tick = 0; const FITS = new Map(), WIDE = new Map();
+    G.begin = key => {   // called before each picture is drawn; while one step fades into the next, both keep their own choices
+      FIT = FITS.get(key); if (!FIT) { FITS.set(key, FIT = fresh(key)); if (FITS.size > 3) { let old = null; for (const f of FITS.values()) if (f !== FIT && (!old || f.at < old.at)) old = f; FITS.delete(old.key); } }
+      FIT.at = ++tick; FIT.was = new Set(FIT.box.map(b => b.id)); FIT.box = []; FIT.put = []; FIT.late = []; FIT.fixed = FIT.fixedNow; FIT.fixedNow = []; FIT.n = {}; FIT.m0 = ctx.getTransform ? ctx.getTransform() : null;
+      if (WIDE.size > 3000) WIDE.clear();
+    };
+    // a point of the current drawing (which may be moved or scaled) in picture units; null when the drawing is turned
+    const toPic = () => { const m = ctx.getTransform(), a = FIT.m0; return Math.abs(m.b) > .01 || Math.abs(m.c) > .01 || !a || !a.a ? null : {x: (m.e - a.e) / a.a, y: (m.f - a.f) / a.d, kx: m.a / a.a, ky: m.d / a.d}; };
+    G.sawBox = (x, y, w, h) => {
+      if (!FIT.on || FIT.hush || FIT.box.length > 160 || Math.abs(w) < 24 || Math.abs(h) < 13 || !ctx.getTransform) return;
+      const q = toPic(); if (!q) return; let x0 = q.x + x * q.kx, y0 = q.y + y * q.ky, x1 = x0 + w * q.kx, y1 = y0 + h * q.ky; if (x1 < x0) [x0, x1] = [x1, x0]; if (y1 < y0) [y0, y1] = [y1, y0];
+      if (x1 - x0 < 24 || x1 - x0 > 560 || y1 - y0 < 13) return;
+      FIT.box.push({x0, y0, x1, y1, id: [x0, y0, x1, y1].map(Math.round).join()});
+    };
+    const wide = (font, t) => { const k = font + t; let v = WIDE.get(k); if (v == null) { ctx.font = font; v = ctx.measureText(t).width; WIDE.set(k, v); } return v; };
+    // words split into n lines of about the same length
+    const split = (t, n) => { if (n < 2) return [t]; const ws = t.split(' '), out = []; let left = t.length;
+      for (let i = n; i > 1 && ws.length > 1; i--) { const want = left / i; let ln = ws.shift(); while (ws.length > i - 1 && (ln + ' ' + ws[0]).length <= want + Math.min(5, ws[0].length / 2)) ln += ' ' + ws.shift(); out.push(ln); left -= ln.length + 1; }
+      if (ws.length) out.push(ws.join(' ')); return out; };
+    const CANDS = new Map();
+    const cands = K => { const id = K.toFixed(2); let C = CANDS.get(id); if (C) return C; C = []; const big = [], small = [.92, .85, .78, .7];
+      for (let k = K; k > 1.04; k -= .1) big.push(k); big.push(Math.min(1, K));
+      for (const k of big) for (const n of [1, 2, 3]) C.push([k, n, 0]);
+      for (const k of big) if (k >= K * .75) for (const d of [.8, -.8, 1.5, -1.5]) for (const n of [1, 2]) C.push([k, n, d]);
+      for (const k of small) for (const n of [1, 2, 3]) C.push([k, n, 0]);
+      for (const k of [1, .85]) for (const d of [.8, -.8, 1.5, -1.5, 2.2, -2.2]) for (const n of [1, 2, 3]) C.push([k, n, d]);
+      CANDS.set(id, C); return C; };
+    // where the words go: {ls lines, fs size, lh line step, x0 y0 x1 y1 the room they take}. pad = the frame of a label around its words
+    function fitWords(x, y, s, o, pad) {
+      const K = (o.k || 1) * G.ts, fs0 = o.fs || (pad ? 15 : 16), wt = o.w || (pad ? (o.b ? 700 : 600) : 600), al = pad ? 'center' : o.al || 'center', px = pad ? 7 : 0, py = pad ? 4.5 : 0;
+      const make = ([k, n, d]) => { const fs = Math.round(fs0 * k), font = `${wt} ${fs}px system-ui,sans-serif`, ls = split(s, n), lh = fs * 1.2, w = Math.max(...ls.map(l => wide(font, l))) + 2 * px, h = (ls.length - 1) * lh + fs * (pad ? 1 : 1.14) + (pad ? 9 : 0);
+        let x0 = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x, y0 = y + d * lh - h / 2;
+        if (w <= W - 8) x0 = clamp(x0, 4, W - w - 4); if (o.box) y0 = clamp(y0, o.box[1], Math.max(o.box[1], o.box[3] - h)); if (FIT.on || pad) y0 = clamp(y0, pad ? 4 : 1, H - h - (pad ? 4 : 1));
+        return {ls, fs, font, lh, w, h, x0, y0, x1: x0 + w, y1: y0 + h, al, px, n: ls.length}; };
+      const first = [K, 1, 0];
+      if (!FIT.on || o.raw || (s.length < 6 && !pad) || !ctx.getTransform) { const r = make(first); if (FIT.on && s.length > 5) keep(r, '', 1); return r; }
+      const q = toPic(); if (!q || Math.abs(q.kx - 1) > .01) return make(first);
+      const al1 = ctx.globalAlpha * (o.a ?? 1); let key = s.replace(/[\d.,]+/g, '#'); const nth = FIT.n[key] = (FIT.n[key] || 0) + 1; key += nth;
+      const before = FIT.al.get(key) ?? 0, going = al1 < before - .002; FIT.al.set(key, al1);
+      const P = r => ({x0: r.x0 + q.x, x1: r.x1 + q.x, y0: r.y0 + q.y, y1: r.y1 + q.y});
+      const base = P(make([1, 1, 0])), cx = (base.x0 + base.x1) / 2, cy = (base.y0 + base.y1) / 2, bw = base.x1 - base.x0, bh = base.y1 - base.y0; let home = o.box ? {x0: o.box[0] + q.x, y0: o.box[1] + q.y, x1: o.box[2] + q.x, y1: o.box[3] + q.y} : null;   // o.box = [left, top, right, bottom] names the box outright
+      if (!pad && !home && !FIT.free.has(key)) for (const b of FIT.box) { const w = b.x1 - b.x0, h = b.y1 - b.y0; if (!FIT.was.has(b.id) || cy < b.y0 || cy > b.y1 || h < bh * .85 || w < bw * .5) continue;
+        if (!((cx > b.x0 && cx < b.x1) || (al === 'left' && x + q.x >= b.x0 && x + q.x < b.x1 - 6))) continue; if (!home || w * h < (home.x1 - home.x0) * (home.y1 - home.y0)) home = b; }
+      const tall = o.box || home && base.y0 >= home.y0 - 1 && base.y1 <= home.y1 + 1;
+      const bad = r => { const p = P(r); let v = 0; if (r.w > W - 8) v += (r.w - W + 8) * 40;
+        if (home) { v += Math.max(0, home.x0 + 2 - p.x0) * 30 + Math.max(0, p.x1 - home.x1 + 2) * 30; if (tall) v += Math.max(0, home.y0 - p.y0) * 30 + Math.max(0, p.y1 - home.y1) * 30; }
+        const hit = u => { if (o.top || u.key === key) return; const ox = Math.min(u.x1, p.x1) - Math.max(u.x0, p.x0), oy = Math.min(u.y1, p.y1) - Math.max(u.y0, p.y0); if (ox > 2 && oy > Math.min(u.lh || 16, r.fs) * .06) v += ox * oy; };
+        FIT.put.forEach(hit); FIT.fixed.forEach(hit); FIT.hard.forEach(hit); return v; };
+      const C = cands(K); let c = FIT.pick.get(key), r = make(c ? C[c.i] : first);
+      if (!going && !(c && c.stuck && ++c.n % 45) && bad(r) > 0) {
+        let best = null; const seek = i0 => { for (let i = i0; i < C.length; i++) { const [, n, d] = C[i]; if ((n > 1 && s.length < 14 * n - 4) || (d && home)) continue; const t = make(C[i]); if (n > 1 && t.n < n) continue; const v = bad(t); if (home && !o.box && C[i][0] < .85) break; if (!best || v < best.v - 1) best = {v, i, t}; if (v <= 0) break; } };
+        seek(c && !c.stuck ? c.i : 0); if ((!best || best.v > 0) && home && !o.box) { home = null; best = null; FIT.free.add(key); seek(0); }   // no readable size fits that shape: it was not a text box
+        if (best) { r = best.t; c = {i: best.i, stuck: best.v > 0, n: 0}; FIT.pick.set(key, c); if (c.stuck && al1 > .5) FIT.hard.set(key, Object.assign(P(r), {key, lh: r.lh})); }
+      }
+      if (al1 > .2 && !going) keep(P(r), key, o.top, r.lh); return r;
+    }
+    function keep(p, key, fixed, lh) { const u = {x0: p.x0, x1: p.x1, y0: p.y0, y1: p.y1, key, lh}; FIT.put.push(u); if (fixed) FIT.fixedNow.push(u); }
+    // words a scene writes itself, straight onto the picture, are kept clear too
+    { const ft = ctx.fillText; ctx.fillText = function (t, x, y, mw) {
+      if (FIT.on && !FIT.hush && this.globalAlpha > .15 && String(t).length > 3 && ctx.getTransform) { const q = toPic(); if (q) { let w = this.measureText(t).width; if (mw != null) w = Math.min(w, mw); const fs = parseFloat((/([\d.]+)px/.exec(this.font) || [0, 14])[1]), al = this.textAlign, l = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x, b = this.textBaseline === 'middle' ? y + fs / 2 : y + fs * .2;
+        keep({x0: q.x + l * q.kx, x1: q.x + (l + w) * q.kx, y0: q.y + (b - fs) * q.ky, y1: q.y + b * q.ky}, '', 1, fs); } }
+      return mw == null ? ft.call(this, t, x, y) : ft.call(this, t, x, y, mw); }; }
+    // a panel a scene draws for its own words: captions keep clear of it
+    G.taken = (x, y, w, h) => { if (FIT.on) keep({x0: x, y0: y, x1: x + w, y1: y + h}, '', 1); };
+    const drawWords = (r, col) => { const hu = FIT.hush; FIT.hush = true; ctx.font = r.font; ctx.fillStyle = col; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; const top = r.y0 + (r.h - (r.ls.length - 1) * r.lh) / 2, iw = r.w - 2 * r.px;
+      r.ls.forEach((l, i) => { const lw = wide(r.font, l), lx = r.x0 + r.px + (r.al === 'left' || r.al === 'start' ? 0 : r.al === 'center' ? (iw - lw) / 2 : iw - lw); ctx.font = r.font; if (lw > W - 8) ctx.fillText(l, 4, top + i * r.lh, W - 8); else ctx.fillText(l, lx, top + i * r.lh + (r.px ? .5 : 0)); }); FIT.hush = hu; };
+    // labels are drawn last (G.done), so nothing in the drawing covers their words
     G._label = (x, y, text, tx, ty, o = {}) => {
-      const fs = Math.round((o.fs || 15) * G.ts);
-      ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.font = `${o.b ? 700 : 600} ${fs}px system-ui,sans-serif`;
-      const tw = ctx.measureText(text).width, px = 7, bh = fs + 9;
-      tx = tx ?? x; ty = ty ?? y;
-      if (tx !== x || ty !== y) { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); G.dot(x, y, 2.5, '#ffffff'); }
-      const bx = clamp(tx - tw / 2 - px, 4, Math.max(4, W - tw - 2 * px - 4)), by = clamp(ty - bh / 2, 4, H - bh - 4);
+      if (FIT.on && !FIT.hush && ctx.getTransform) FIT.late.push([ctx.getTransform(), ctx.globalAlpha, [x, y, text, tx, ty, o]]); else drawLabel(x, y, text, tx, ty, o);
+    };
+    G.done = () => { const L = FIT.late || []; FIT.late = []; for (const [m, a, v] of L) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = a; drawLabel(...v); ctx.restore(); } };
+    const drawLabel = (x, y, text, tx, ty, o) => {
+      ctx.save(); ctx.globalAlpha *= o.a ?? 1; text = String(text);
+      tx = tx ?? x; ty = ty ?? y; const r = fitWords(tx, ty, text, Object.assign({}, o, {a: 1}), true); FIT.hush = true;
+      if (tx !== x || ty !== y) { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(clamp(tx, r.x0 + 6, r.x1 - 6), clamp(ty, r.y0, r.y1)); ctx.stroke(); G.dot(x, y, 2.5, '#ffffff'); }
       ctx.fillStyle = o.bg || 'rgba(8,14,20,.82)'; ctx.strokeStyle = o.col || 'rgba(127,214,232,.8)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, tw + 2 * px, bh, 7) : ctx.rect(bx, by, tw + 2 * px, bh); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = o.col || '#e8f6fa'; ctx.textBaseline = 'middle'; ctx.fillText(text, bx + px, by + bh / 2 + .5); ctx.restore();
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(r.x0, r.y0, r.w, r.h, 7) : ctx.rect(r.x0, r.y0, r.w, r.h); ctx.fill(); ctx.stroke(); FIT.hush = false;
+      drawWords(r, o.col || '#e8f6fa'); ctx.restore();
     };
     G.text = (x, y, s, o = {}) => {
-      const fs = Math.round((o.fs || 16) * G.ts);
-      ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || '#e8eef5'; ctx.font = `${o.w || 600} ${fs}px system-ui,sans-serif`; ctx.textBaseline = 'middle';
-      const al = o.al || 'center', tw = ctx.measureText(s).width;
-      let l = al === 'center' ? x - tw / 2 : al === 'right' || al === 'end' ? x - tw : x;
-      if (tw <= W - 8) l = clamp(l, 4, W - tw - 4);                    // never cut by the edge of the picture
-      const yy = y;
-      ctx.textAlign = 'left';
-      if (tw > W - 8) ctx.fillText(s, 4, yy, W - 8); else ctx.fillText(s, l, yy);
-      ctx.restore();
+      s = String(s ?? ''); if (!s) return;
+      ctx.save(); ctx.globalAlpha *= o.a ?? 1; drawWords(fitWords(x, y, s, Object.assign({}, o, {a: 1}), false), o.col || '#e8eef5'); ctx.restore();
     };
     // particles flowing along a path f(u)->[x,y]; draw(x,y,i,u)
     G.flow = (n, seed, f, speed, draw) => { for (let i = 0; i < n; i++) { const u = ((hash(i + seed) + G.t * speed) % 1 + 1) % 1; const [x, y] = f(u, i); draw(x, y, i, u); } };
@@ -371,11 +440,12 @@
     };
     // dark readout box with lines [[text, colour], ...]
     G.readout = (x, y, w, lines, fs = 16) => { const rw = G._rw; G._rw = false;
-      ctx.fillStyle = 'rgba(5,10,14,.86)'; ctx.fillRect(x, y, w, 16 + lines.length * (fs + 12));
-      lines.forEach(([s, c], i) => G.text(x + 14, y + 22 + i * (fs + 12), s, {al: 'left', fs, col: c || '#e8eef5'})); G._rw = rw;
+      const ts = G.ts || 1; let f = Math.min(fs, fs * 1.25 / ts); for (const [t] of lines) { const lw = wide(`600 ${Math.round(f * ts)}px system-ui,sans-serif`, String(t)); if (lw > w - 24) f *= (w - 24) / lw; }   // the longest line sets the size, so none runs past the box
+      ctx.fillStyle = 'rgba(5,10,14,.86)'; ctx.fillRect(x, y, w, 16 + lines.length * (fs + 12)); G.taken(x, y, w, 16 + lines.length * (fs + 12));
+      lines.forEach(([t, c], i) => G.text(x + 14, y + 22 + i * (fs + 12), t, {al: 'left', fs: f, col: c || '#e8eef5', raw: 1})); G._rw = rw;
     };
     G.wave = (x, y, w, h, fn, col = '#5fe08a', lw = 2.5, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const u = i / 120, v = fn(u); i ? ctx.lineTo(x + u * w, y - v * h) : ctx.moveTo(x + u * w, y - v * h); } ctx.stroke(); ctx.restore(); };
-    G.bar = (x, y, w, h, v, col, lab) => { ctx.save(); ctx.fillStyle = 'rgba(8,14,20,.8)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = col; ctx.fillRect(x, y + h * (1 - clamp(v)), w, h * clamp(v)); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.strokeRect(x, y, w, h); ctx.restore(); if (lab) G.text(x + w / 2, y + h + 14, lab, {fs: 12}); };
+    G.bar = (x, y, w, h, v, col, lab) => { ctx.save(); ctx.fillStyle = 'rgba(8,14,20,.8)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = col; ctx.fillRect(x, y + h * (1 - clamp(v)), w, h * clamp(v)); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.strokeRect(x, y, w, h); ctx.restore(); G.taken(x, y, w, h); if (lab) G.text(x + w / 2, y + h + 14, lab, {fs: 12}); };
     return G;
   }
 
@@ -407,7 +477,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 .cvchip:hover{background:#173d26}
 .sdock button.cv,.studyrow button.cv{border-color:#5fd08a}.sdock button.cv:hover,.studyrow button.cv:hover{background:#173d26}
 @media(max-width:600px){#cvpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(80vh,640px)!important;height:min(80dvh,640px)!important;resize:none}
-#cvpan .cvw{flex:none;aspect-ratio:5/3;min-height:0}#cvpan .nar{max-height:none;flex:1 1 auto}#cvpan button{padding:6px 9px}}`;
+#cvpan .cvw{flex:none;aspect-ratio:5/3;min-height:0}#cvpan>.zm{position:static;flex-wrap:wrap;padding:7px 9px 0;flex:none}#cvpan>.zm:empty{display:none}#cvpan:not(.winbig) .hd{flex-wrap:wrap}#cvpan:not(.winbig) .hd select{order:9;flex:1 1 100%}#cvpan:not(.winbig) .hd .x{margin-left:auto}#cvpan .nar{max-height:none;flex:1 1 auto}#cvpan button{padding:6px 9px}}`;
 
   let pan, cv, ctx, G, cur = null, step = 0, sv = [], txOn = false, txv = 0, play = false, playT = 0, raf = 0, t0 = performance.now(), tPrev = 0, ctxHit = '';
   const scenes = () => SC.filter(s => !s.sim || s.sim === here);
@@ -489,14 +559,24 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     };
     tPrev = 0; raf = requestAnimationFrame(fr);
   }
+  // the zoom buttons: over the top right corner of the picture when it is wide (words keep clear of them), in their own row
+  // under it on an upright phone, where they would cover the words
+  function placeZoom() {
+    const zm = pan.querySelector('.zm'), row = innerWidth <= 600 && !document.documentElement.classList.contains('winside');
+    if (row !== (zm.parentElement === pan)) { if (row) pan.querySelector('.cvw').after(zm); else pan.querySelector('.cvw').appendChild(zm); }
+    if (row || !zm.children.length) return null;
+    const s = Math.min(cv.clientWidth / W, cv.clientHeight / H) || 1, w = (zm.offsetWidth + 10 - (cv.clientWidth - W * s) / 2) / s, h = (zm.offsetHeight + 10 - (cv.clientHeight - H * s) / 2) / s;
+    return w > 0 && h > 0 ? [W - w, 0, w, h] : null;
+  }
   function draw(t) {
-    const cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
+    const zr = placeZoom(), cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
     { const css = s / (window.devicePixelRatio || 1); G.ts = css < .6 ? Math.min(1.5, .6 / css) : 1; }
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
-    G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
+    G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
+    if (zr) G.taken(...zr);
+    G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false; G.done();
     try { G.post(); } catch (e) {}
     ctx.restore();
   }

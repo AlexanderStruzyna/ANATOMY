@@ -50,8 +50,9 @@
     const on = i => i < from ? 1 : i > cur ? 0 : ease((G.lt - (i - from) * per) / 1.1);
     G.step = cur; G.on = on; G.only = i => on(i) * (1 - on(i + 1)); G.n = n;
     G.tx = sc.tx && p.tx ? ease((G.lt - (p.txAt ?? 1.2)) / 2.5) : 0;
+    G.foot = G.lab ? 42 : 0;   // the caption strip at the bottom
     sc.draw(G);
-    if (G.lab) { const t = sc.steps[cur]?.t; if (t) { const c = G.ctx; c.save(); c.fillStyle = 'rgba(5,9,13,.78)'; c.fillRect(0, H - 40, W, 40); c.restore(); G.text(W / 2, H - 20, (cur + 1) + '/' + n + ' · ' + t + (G.tx > .5 ? ' · ' + sc.tx.on : ''), {fs: 16, w: 700, col: '#cfe8f2'}); } }
+    if (G.lab) { const t = sc.steps[cur]?.t; if (t) { const c = G.ctx; c.save(); c.fillStyle = 'rgba(5,9,13,.78)'; c.fillRect(0, H - 40, W, 40); c.restore(); G.taken(0, H - 40, W, 40); G.text(W / 2, H - 20, (cur + 1) + '/' + n + ' · ' + t + (G.tx > .5 ? ' · ' + sc.tx.on : ''), {fs: 16, w: 700, col: '#cfe8f2', box: [8, H - 40, W - 8, H], top: 1}); } }
   };
 
   // ---------------------------------------------------------------- mechanism animations (what goes wrong)
@@ -262,11 +263,11 @@
       c.save(); c.globalAlpha = G.k(.2 + j * .3, 1 + j * .3); c.fillStyle = o[6]; c.strokeStyle = '#ffd0c0'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, o[4] * k, o[5] * k, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); });
     // what it causes, appearing one by one, each joined to the involved part
     const [ox, oy] = hits.length ? at(hits[0][2] * (/shoulder|arm|elbow|forearm|hip|thigh|knee|leg/.test(hits[0][0]) ? side : 1), hits[0][3]) : at(0, -90);
-    const L = (p.lines || []).slice(0, nar ? 4 : 5), bx = nar ? 400 : 500, bw = 978 - bx, B = stack(G, L.map(t => short(t, 190)), bw - 28, 16, nar ? 100 : 78, 592, 10);
+    const L = (p.lines || []).slice(0, nar ? 4 : 5), bx = nar ? 400 : 500, bw = 978 - bx, B = stack(G, L.map(t => short(t, 420)), bw - 28, 16, nar ? 100 : 78, 592, 10);
     B.forEach((b, i) => { const a = G.k(1 + i * .9, 1.6 + i * .9), y = b.y, bh = b.bh;
       c.save(); c.globalAlpha = a * .8; c.strokeStyle = '#ff8a6a'; c.lineWidth = 2; c.setLineDash([6, 6]); c.lineDashOffset = -G.t * 20; c.beginPath(); c.moveTo(ox, oy); c.lineTo(bx, y + bh / 2); c.stroke(); c.restore();
       c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(30,18,20,.92)'; c.strokeStyle = '#8a4a3a'; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(bx, y, bw, bh, 10) : c.rect(bx, y, bw, bh); c.fill(); c.stroke(); c.restore();
-      drawLines(G, b.lines, bx + 14, b.ty, bw - 28, 16, '#ffe8dc', a, b.n); });
+      drawLines(G, b.lines, bx + 14, b.ty, bw - 28, b.fs, '#ffe8dc', a, b.n); });
     if (G.lab) G.title(p.title || 'Where it shows up in the body, and what it causes');
   };
   const whereOf = t => { const out = []; for (const o of ORG) if (o[1].test(t) && !out.includes(o[0])) out.push(o[0]); return out; };
@@ -274,15 +275,15 @@
   // ---------------------------------------------------------------- what you find, and the tests
   A.findings = (G, p) => { BG(G, '#121a22', '#05080c');
     const fk = G.fk || 1, signs = (p.signs || []).slice(0, fk > 1.3 ? 4 : 5), labs = (p.labs || []).slice(0, fk > 1.3 ? 6 : 7);
-    const lw = labs.length ? 520 : 940, B = stack(G, signs.map(t => short(t, 190)), lw - 72, 17, 64, 592, 12);
+    const lw = labs.length ? 520 : 940, B = stack(G, signs.map(t => short(t, 420)), lw - 72, 17, 64, 592, 12);
     B.forEach((b, i) => { const a = G.k(.3 + i * .6, .9 + i * .6), y = b.y, sh = b.bh;
       const c = G.ctx; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(20,40,52,.9)'; c.strokeStyle = '#3a6a80'; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(30, y, lw, sh, 10) : c.rect(30, y, lw, sh); c.fill(); c.stroke(); c.restore();
       G.dot(58, y + sh / 2, 10, '#7fd6e8', 8, a);
-      drawLines(G, b.lines, 84, b.ty, lw - 72, 17, '#e6eef4', a, b.n); });
+      drawLines(G, b.lines, 84, b.ty, lw - 72, b.fs, '#e6eef4', a, b.n); });
     if (labs.length) { const x = 580, c = G.ctx; c.save(); c.fillStyle = 'rgba(5,10,14,.9)'; c.strokeStyle = '#3a5566'; c.lineWidth = 2; c.fillRect(x, 60, 390, 50 + labs.length * (fk > 1.3 ? 70 : 60)); c.strokeRect(x, 60, 390, 50 + labs.length * (fk > 1.3 ? 70 : 60)); c.restore();
       G.text(x + 195, 86, 'Labs', {fs: 17, w: 800, col: '#9fd8e8'});
       labs.forEach(([n, v, fl], i) => { const a = G.k(.6 + i * .4, 1.1 + i * .4), y = 130 + i * (fk > 1.3 ? 70 : 60);
-        labRow(G, x + 18, y, 354, String(n), short(String(v), 26) + (fl === 'hi' ? ' ↑' : fl === 'lo' ? ' ↓' : ''), fl === 'hi' ? '#ff8a7a' : fl === 'lo' ? '#7fb8ff' : '#e6eef4', a); }); }
+        labRow(G, x + 18, y, 354, String(n), short(String(v), 44) + (fl === 'hi' ? ' ↑' : fl === 'lo' ? ' ↓' : ''), fl === 'hi' ? '#ff8a7a' : fl === 'lo' ? '#7fb8ff' : '#e6eef4', a); }); }
     if (G.lab) G.title(p.title || 'What you find at the bedside and in the blood', 2);
   };
   // Words wrapped into a box. The size is measured in the very font the words are then drawn in (same whole-pixel size): measured at a fractional size the
@@ -300,20 +301,25 @@
   // One lab: the number with its unit is never cut (it used to read "6.5…"). The name takes the room that is left and goes onto two lines when it is long.
   function labRow(G, x, y, w, n, v, col, a) {
     const c = G.ctx, k = (G.fk || 1) * (G.ts || 1); c.save(); c.globalAlpha *= a ?? 1; c.textBaseline = 'middle';
-    c.font = `800 ${Math.round(18 * k)}px system-ui,sans-serif`; const vm = w * .64, vw = Math.min(c.measureText(v).width, vm); c.textAlign = 'right'; c.fillStyle = col; c.fillText(v, x + w, y, vm);
-    const room = w - vw - 14, lh = 15 * 1.18 * (G.fk || 1); c.font = wfont(G, 15); c.textAlign = 'left'; c.fillStyle = '#c8d4de'; let L = [n];
-    if (c.measureText(n).width > room) { L = []; let ln = ''; for (const part of n.match(/[^ -]+[ -]*/g) || [n]) { if (ln && c.measureText((ln + part).trim()).width > room) { L.push(ln.trim()); ln = part; } else ln += part; } if (ln.trim()) L.push(ln.trim()); if (L.length > 2) L = [L[0], L.slice(1).join(' ')]; }
-    L.forEach((l, i) => { if (c.measureText(l).width > room / .74) { while (l.length > 3 && c.measureText(l + '…').width > room / .74) l = l.slice(0, -1); l = l.trim() + '…'; } c.fillText(l, x, y + (i - (L.length - 1) / 2) * lh, room); });
+    c.font = `800 ${Math.round(18 * k)}px system-ui,sans-serif`; const vm = w * (n.length > 16 ? .56 : .64); c.textAlign = 'right'; c.fillStyle = col; let V = [v], vw = c.measureText(v).width;
+    if (vw > vm) { const f = Math.round(18 * k * Math.max(.72, vm / vw)); c.font = `800 ${f}px system-ui,sans-serif`; vw = c.measureText(v).width;   // a long result gets a little smaller, then takes two lines
+      if (vw > vm && v.includes(' ')) { const ws = v.split(' '); let i = 1; while (i < ws.length - 1 && c.measureText(ws.slice(0, i + 1).join(' ')).width <= Math.max(vm * .6, vw / 2)) i++; V = [ws.slice(0, i).join(' '), ws.slice(i).join(' ')]; vw = Math.max(...V.map(q => c.measureText(q).width)); } vw = Math.min(vw, vm); V.forEach((q, i) => c.fillText(q, x + w, y + (i - (V.length - 1) / 2) * f * 1.12, vm)); } else c.fillText(v, x + w, y);
+    // the name: up to three lines beside the result, its size going down until the longest word fits
+    const room = w - vw - 14; let f = Math.round(15 * k), L; c.textAlign = 'left'; c.fillStyle = '#c8d4de';
+    for (;; f--) { c.font = `600 ${f}px system-ui,sans-serif`; L = []; let ln = ''; for (const part of n.match(/[^ -]+[ -]*/g) || [n]) { if (ln && c.measureText((ln + part).trim()).width > room) { L.push(ln.trim()); ln = part; } else ln += part; } if (ln.trim()) L.push(ln.trim());
+      if (f <= 11 || (L.length * f * 1.12 <= 62 && L.every(l => c.measureText(l).width <= room))) break; }
+    L.forEach((l, i) => c.fillText(l, x, y + (i - (L.length - 1) / 2) * f * 1.12, room));
     c.restore();
   }
   function wrapText(G, s, x, y, w, fs, col, a, max = 3) { drawLines(G, wrapLines(G, s, w, fs), x, y, w, fs, col, a, max); }
   // A column of text boxes: each box is as tall as its own words and all of them fit the height there is. Only when they cannot all fit are the longest
   // ones cut to fewer lines (they used to be two lines each, whatever the text, so most sentences ended in "…").
   function stack(G, texts, w, fs, y0, y1, gap) {
-    const lh = fs * 1.3 * (G.fk || 1), pad = Math.round(10 + 3 * (G.fk || 1)), L = texts.map(t => wrapLines(G, t, w, fs)); let cap = 6;
+    let L, lh, pad; const lay = () => { lh = fs * 1.3 * (G.fk || 1); pad = Math.round((10 + 3 * (G.fk || 1)) * (fs / 17)); L = texts.map(t => wrapLines(G, t, w, fs)); }; let cap = 9; lay();
     const tot = () => L.reduce((q, l) => q + Math.min(l.length, cap) * lh + 2 * pad, 0) + gap * (L.length - 1);
+    while (fs * (G.fk || 1) > 14.5 && tot() > y1 - y0) { fs -= .5; lay(); }   // slightly smaller words first, so sentences are shown whole
     while (cap > 1 && tot() > y1 - y0) cap--;
-    let y = y0; return L.map(l => { const n = Math.min(l.length, cap), bh = n * lh + 2 * pad, o = {y, bh, lines: l, n, ty: y + pad + lh / 2}; y += bh + gap; return o; });
+    let y = y0; return L.map(l => { const n = Math.min(l.length, cap), bh = n * lh + 2 * pad, o = {y, bh, lines: l, n, fs, ty: y + pad + lh / 2}; y += bh + gap; return o; });
   }
   // the test that confirms it: a scanner, ultrasound, X-ray, tracing, scope or lab tube, picked from the test's words
   A.tests = (G, p) => { BG(G, '#101820', '#04070a');
@@ -352,7 +358,7 @@
       const cols = ['#c8242c', '#7a3fa0', '#2a7ac8', '#f0c020', '#5a8a5a'];
       cols.forEach((col, i) => { const x = 160 + i * 90, fill = clamp(f * 1.6 - i * .15); c.fillStyle = 'rgba(220,235,245,.25)'; c.fillRect(x, 160, 50, 240); c.fillStyle = col; c.fillRect(x, 160, 50, 30); c.fillStyle = '#8a1018'; c.fillRect(x + 4, 400 - 200 * fill, 42, 200 * fill); });
       c.fillStyle = '#1c2a36'; c.fillRect(640, 140, 300, 300); c.fillStyle = '#0a1418'; c.fillRect(660, 160, 260, 160);
-      (p.lines || ['Results coming']).slice(0, 4).forEach((l, i) => G.text(672, 190 + i * 34, short(l, 26), {fs: 15, al: 'left', col: '#5fe08a', a: G.k(2 + i * .5, 2.6 + i * .5)}));
+      (p.lines || ['Results coming']).slice(0, 4).forEach((l, i) => G.text(670, 184 + i * 38, short(l, 60), {fs: 15, al: 'left', col: '#5fe08a', a: G.k(2 + i * .5, 2.6 + i * .5), box: [664, 165 + i * 38, 916, 202 + i * 38]}));
     }
     if (G.lab) G.title(p.title || 'The test that confirms it');
   };
@@ -503,7 +509,7 @@
   });
   T_('assess', (G, p) => { BG(G, '#111b22', '#05080c');
     window.CaseWalk && window.CaseWalk.monitor(G, 520, 80, 440, 320, p.v || {hr: 90, rr: 16, spo2: 97, bp: '120/75'});
-    (p.items || ['Airway', 'Breathing', 'Circulation', 'Labs drawn']).slice(0, 5).forEach((t, i) => { const a = G.k(.3 + i * .6, .8 + i * .6); G.ctx.save(); G.ctx.globalAlpha = a; G.ctx.fillStyle = 'rgba(20,40,52,.9)'; G.ctx.fillRect(40, 90 + i * 70, 430, 54); G.ctx.restore(); G.text(60, 117 + i * 70, '✓ ' + short(t, 34), {fs: 17, al: 'left', a, col: '#bff0cf'}); });
+    stack(G, (p.items || ['Airway', 'Breathing', 'Circulation', 'Labs drawn']).slice(0, 5).map(t => '✓ ' + t), 436, 17, 88, 588, 12).forEach((b, i) => { const a = G.k(.3 + i * .6, .8 + i * .6), c = G.ctx; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(20,40,52,.9)'; c.beginPath(); c.roundRect ? c.roundRect(30, b.y, 466, b.bh, 10) : c.rect(30, b.y, 466, b.bh); c.fill(); c.restore(); drawLines(G, b.lines, 46, b.ty, 436, b.fs, '#bff0cf', a, b.n); });
     if (G.lab) G.title(p.title || 'First: secure the basics, monitor closely and confirm the diagnosis');
   });
   T_('reverse', (G, p) => { BG(G, '#16161c', '#06060a');
@@ -583,7 +589,7 @@
   function txStep(t, i, ctx) {
     const k = txAnim(t.n, t.why), m = TXMAP[k], key = m ? m[0] : 'tx_' + k, p = Object.assign({drug: t.n, n: t.n}, m ? m[1] : {});
     if (k === 'electrolyte') { p.ion = ionOf(t.n + ' ' + (t.why || '')); p.down = /lower|shift|remove|binder|kayexalate|patiromer|zirconium|insulin|albuterol/i.test(t.n + ' ' + t.why) && !/replace|give potassium|add potassium|kcl/i.test(t.n); }
-    if (k === 'assess') { p.items = [t.n, ...(ctx.dx || []).slice(0, 3)].map(x => short(x, 40)); p.v = ctx.mon; }
+    if (k === 'assess') { p.items = [t.n, ...(ctx.dx || []).slice(0, 3)].map(x => short(x, 240)); p.v = ctx.mon; }
     if (k === 'fixation') p.kind = /arthroplast|replacement|hemiarthro/i.test(t.n) ? 'replace' : /fusion/i.test(t.n) ? 'fusion' : /nail|intramedullary|cephalomedullary|\bim\b/i.test(t.n) ? 'nail' : /pinning|k.?wire|\bpins?\b/i.test(t.n) ? 'wire' : /screw/i.test(t.n) && !/plate/i.test(t.n) ? 'screw' : 'plate';
     if (k === 'scope' || k === 'surgery' || k === 'fixation') p.title = short(t.n, 60) + ': ' + (k === 'scope' ? 'treated through the scope' : k === 'fixation' ? 'the pieces are held in place with metal' : 'the problem is removed or repaired');
     return {t: short(t.n, 70), lv: 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
@@ -611,7 +617,7 @@
     const distress = (v.hr > 110 || v.sbp < 95 || v.rr > 24 || v.spo2 < 92) ? .6 : 0;
     const steps = [];
     // 1 the patient
-    steps.push({t: 'The patient', lv: 'The patient', anim: 'patient', p: {...mon, signs: (c.signs?.length ? c.signs : c.find || []).slice(0, 4).map(s => short(s, 60)), distress, o2: v.spo2 && v.spo2 < 92 ? 'nc' : null, posture: mon.rr > 24 ? 'semi' : null}, d: esc(c.story || ''), sy: {k: 'wide'}});
+    steps.push({t: 'The patient', lv: 'The patient', anim: 'patient', p: {...mon, signs: (c.signs?.length ? c.signs : c.find || []).slice(0, 4).map(s => short(s, 240)), distress, o2: v.spo2 && v.spo2 < 92 ? 'nc' : null, posture: mon.rr > 24 ? 'semi' : null}, d: esc(c.story || ''), sy: {k: 'wide'}});
     // 2-3 what goes wrong: the sim's own scenes first
     const ms = sentences(c.mech), sc = c.noScene ? [] : matchScenes(c.title, [c.mech, c.story].join(' '));
     // healing scenes belong after the treatment, not under "what goes wrong"
@@ -636,7 +642,7 @@
     const labs = (c.labs || []).map(([n, val, f]) => [n, String(val).replace(/\s*\(.*$/, ''), f || flag(val, n)]);
     steps.push({t: 'What you find', lv: 'Exam and labs', anim: 'findings', p: {signs: (c.find?.length ? c.find : c.signs || []).slice(0, 5), labs: labs.slice(0, 7)}, li: (c.find?.length ? c.find : c.signs || []).slice(0, 6).map(esc), sy: {k: 'find', i: 1}});
     // 6 tests
-    if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 110)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
+    if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
     // 7.. treatments
     const ctx = {dx: c.dx, mon};
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
@@ -648,7 +654,7 @@
     if (hasV) {
       const S = []; const a = (n, k, col, lo, hi, unit = '') => { if (v[k] == null) return; const b = after[k] ?? (k === 'hr' ? 84 : k === 'sbp' ? 118 : k === 'rr' ? 16 : k === 'spo2' ? 97 : v[k]); if (Math.abs(b - v[k]) < 1) return; S.push({n, a: v[k], b, col, lo, hi, unit}); };
       a('HR', 'hr', '#5fe08a', 30, 180); a('SBP', 'sbp', '#ff9ab0', 40, 200); a('RR', 'rr', '#ffe066', 0, 50); a('SpO₂', 'spo2', '#5fd0ff', 60, 100, '%');
-      steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 18)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
+      steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 90)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     } else steps.push({t: 'Afterward', lv: 'Afterward', anim: 'heal', p: {what: c.heal ? 'Healing' : 'Function', stages: c.stages}, d: esc(c.watch || (c.comp?.length ? 'Watch for: ' + c.comp.slice(0, 3).join('; ') + '.' : '')), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     if (cfg.tune) try { cfg.tune(steps, c, raw); } catch (e) { console.warn('walkgen tune', e); }   // a simulator can swap in its own pictures
     // every step says which part of the 3D model it moves to

@@ -256,13 +256,13 @@ function drawLabels() {
   if (el.dataset.k !== st.k + R3.labels.length) { el.dataset.k = st.k + R3.labels.length; el.innerHTML = R3.labels.map(([t]) => `<div class="cl">${esc(t)}</div>`).join(''); }
   const used = [], ord = R3.labels.map((_, i) => i), isOn = i => !!(hl && hl.includes(R3.labels[i][0]));
   ord.sort((a, b) => isOn(b) - isOn(a) || a - b);   // highlighted labels get first pick of the space
-  const clash = (lx, ly, w) => used.some(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 + 2 && Math.abs(r[1] - ly) < 17);
+  const clash = (lx, ly, w, h) => used.some(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 + 2 && Math.abs(r[1] - ly) < (r[3] + h) / 2 + 1);
   for (const i of ord) { const [t, p, , alt] = R3.labels[i], d = el.children[i]; if (!d) continue; const on = isOn(i);
-    d.classList.toggle('hl', on); const w = Math.min(R3.w * 0.5, t.length * 6.4 + 14); let pos = null;
+    d.classList.toggle('hl', on); d.style.display = ''; const w = d.offsetWidth || Math.min(R3.w * 0.5, t.length * 6.4 + 14), h = d.offsetHeight || 17; let pos = null;
     for (const [q, side] of [[p, 1], ...(alt ? [[alt, -1]] : [])]) { const [x, y, ok] = project(q); if (!ok || x < -20 || x > R3.w + 20 || y < 8 || y > R3.h - 8) continue;
-      const lx = Math.max(w / 2 + 2, Math.min(R3.w - w / 2 - 2, x + side * (w / 2 + 6))); if (!clash(lx, y, w)) { pos = [lx, y]; break; } }
+      const lx = Math.max(w / 2 + 2, Math.min(R3.w - w / 2 - 2, x + side * (w / 2 + 6))); const ly = Math.max(h / 2 + 2, Math.min(R3.h - h / 2 - 2, y)); if (!clash(lx, ly, w, h)) { pos = [lx, ly]; break; } }
     if (!pos) { d.style.display = 'none'; continue; }
-    used.push([pos[0], pos[1], w]); d.style.display = ''; d.style.left = pos[0] + 'px'; d.style.top = pos[1] + 'px'; }
+    used.push([pos[0], pos[1], w, h]); d.style.display = ''; d.style.left = pos[0] + 'px'; d.style.top = pos[1] + 'px'; }
 }
 function pick(e) {
   if (st.body.active()) { st.body.pick(e); return; }
@@ -339,7 +339,7 @@ function cutCss() {
 .cutwrap{position:relative;aspect-ratio:4/3;max-height:58vh;border-radius:10px;overflow:hidden;background:#0b1218;touch-action:none}
 .cutwrap canvas{width:100%;height:100%;display:block}
 .cutlab{position:absolute;inset:0;pointer-events:none}
-.cutlab .cl{position:absolute;transform:translate(-50%,-50%);font:600 11.5px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.78);border:1px solid rgba(110,200,240,.45);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.cutlab .cl{position:absolute;transform:translate(-50%,-50%);font:600 11.5px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.78);border:1px solid rgba(110,200,240,.45);border-radius:6px;padding:1px 6px;width:max-content;max-width:48%;text-align:center}
 .cutlab .cl.hl{background:#1d4a5a;border-color:#ffd166;color:#fff3c4}
 .cuthint{position:absolute;left:8px;bottom:6px;color:#9ab;pointer-events:none}
 .cutnav{margin:6px 0;align-items:center;flex-wrap:wrap;gap:4px}#cutn{min-width:48px;text-align:center}

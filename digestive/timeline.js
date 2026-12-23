@@ -149,11 +149,14 @@ function go(i) {
 function trend() {
   const el = $('#tlTrend'); if (!el || !cur) return;
   const st = stagesOf(cur.br), pts = st.map(s => target(s).v), n = pts.length; if (n < 2) { el.innerHTML = ''; return; }
-  const W = 320, H = 92, x = i => 18 + i * (W - 30) / (n - 1), y = val => H - 14 - (Math.max(30, Math.min(170, val)) - 30) / 140 * (H - 26);
+  const W = 320, H = 92 + 9, slot = (W - 30) / (n - 1), fit = Math.max(6, Math.floor(slot / 4.5));
+  // stage names under the axis: whole words on up to two lines, inside the picture at both ends
+  const name = s => { const L = ['']; for (const w of String(s).split(' ')) { const q = L[L.length - 1]; if (!q || (q + ' ' + w).length <= fit) L[L.length - 1] = q ? q + ' ' + w : w; else L.push(w); } return L.length > 2 ? [L[0], L.slice(1).join(' ')] : L; };
+  const x = i => 18 + i * (W - 30) / (n - 1), y = val => H - 23 - (Math.max(30, Math.min(170, val)) - 30) / 140 * (H - 35);
   const line = (f, col) => `<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(f(p)).toFixed(1)}`).join(' ')}"/>` + pts.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(f(p)).toFixed(1)}" r="${i === cur.i ? 4.5 : 2.5}" fill="${col}"/>`).join('');
   const mapOf = p => p.dbp + (p.sbp - p.dbp) / 3;
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="tlsvg" role="img" aria-label="Heart rate and MAP over time"><line x1="12" x2="${W - 6}" y1="${y(65)}" y2="${y(65)}" stroke="#ff6a5a" stroke-dasharray="3 4" opacity=".45"/><text x="${W - 8}" y="${y(65) - 3}" fill="#ff8a7a" font-size="9" text-anchor="end">MAP 65</text>
-    ${cur.i >= 0 ? `<line x1="${x(cur.i)}" x2="${x(cur.i)}" y1="6" y2="${H - 12}" stroke="#ffd166" opacity=".5"/>` : ''}${line(p => p.hr, '#3ef07a')}${line(mapOf, '#ff6a5a')}
-    ${st.map((s, i) => `<text x="${x(i).toFixed(1)}" y="${H - 2}" fill="#94a3b2" font-size="8.5" text-anchor="middle">${esc(s.t.length > 9 ? s.t.slice(0, 8) + '…' : s.t)}</text>`).join('')}</svg>
+    ${cur.i >= 0 ? `<line x1="${x(cur.i)}" x2="${x(cur.i)}" y1="6" y2="${H - 21}" stroke="#ffd166" opacity=".5"/>` : ''}${line(p => p.hr, '#3ef07a')}${line(mapOf, '#ff6a5a')}
+    ${st.map((s, i) => { const e = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle', px = i === 0 ? 2 : i === n - 1 ? W - 2 : x(i); return name(s.t).map((l, j) => `<text x="${px.toFixed(1)}" y="${H - 11 + j * 9}" fill="#94a3b2" font-size="8" text-anchor="${e}"${l.length > fit + 1 ? ` textLength="${(slot - 4).toFixed(0)}" lengthAdjust="spacingAndGlyphs"` : ''}>${esc(l)}</text>`).join(''); }).join('')}</svg>
     <div class="legend"><span><i style="background:#3ef07a"></i>Heart rate</span><span><i style="background:#ff6a5a"></i>MAP</span></div>`;
 }

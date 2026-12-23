@@ -59,13 +59,13 @@ function calc() {
   if (dose < 20) warn.push(`<b style="color:#ffd166">Dose ${dose.toFixed(0)} mL/kg/h: under the 20-25 target</b> (prescribe about 25-30 to deliver 20-25 after downtime).`);
   if (dose > 35) warn.push(`Dose ${dose.toFixed(0)} mL/kg/h: higher doses (RENAL, ATN trials) did not improve survival and remove more phosphate, drugs and nutrients.`);
   $('#dout').innerHTML = `Effluent <b>${effl} mL/h</b> · delivered dose <b>${dose.toFixed(1)} mL/kg/h</b> (target 20-25) · filtration fraction <b>${ff.toFixed(0)}%</b> (keep under 20-25%) · net removal <b>${st.uf * 24 / 1000} L/day</b>${warn.length ? '<br>' + warn.join('<br>') : ''}`;
-  $('#dacn').innerHTML = {citrate:'Citrate infused before the filter binds calcium (no clotting in the circuit); calcium is replaced after. Longer filter life and less bleeding than heparin. Watch for citrate accumulation in liver failure (total/ionised Ca over 2.5) and for alkalosis.', heparin:'Systemic heparin: risks bleeding and HIT; monitor aPTT or anti-Xa.', none:'No anticoagulation: for bleeding patients; expect shorter filter life; maximize pre-dilution and Qb.'}[st.ac];
+  $('#dacn').innerHTML = {citrate:'Citrate infused before the filter binds calcium (no clotting in the circuit); calcium is replaced after. Longer filter life and less bleeding than heparin. Watch for citrate accumulation in liver failure (total/ionized Ca over 2.5) and for alkalosis.', heparin:'Systemic heparin: risks bleeding and HIT; monitor aPTT or anti-Xa.', none:'No anticoagulation: for bleeding patients; expect shorter filter life; maximize pre-dilution and Qb.'}[st.ac];
 }
 // animated circuit: catheter -> pump -> (citrate, pre-dilution) -> filter -> (post-dilution, calcium) -> air trap -> back
 function draw(t) {
   const cv = $('#crrtc'); if (!cv) return; requestAnimationFrame(draw);
   if (!cv.offsetParent) return;
-  const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
   const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
   const X = f => f * W, Y = f => f * H;
   const path = [[0.08, 0.5], [0.08, 0.18], [0.3, 0.18], [0.55, 0.18], [0.55, 0.82], [0.3, 0.82], [0.08, 0.82], [0.08, 0.5]];
@@ -82,7 +82,7 @@ function draw(t) {
   for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(X(0.51 + i * 0.016), Y(0.37)); g.lineTo(X(0.51 + i * 0.016), Y(0.65)); g.strokeStyle = '#356a7a'; g.stroke(); }
   // pump
   g.save(); g.translate(X(0.3), Y(0.18)); g.rotate(t / 1000 * st.qb / 40); g.strokeStyle = '#e7edf3'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 13, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-13, 0); g.lineTo(13, 0); g.stroke(); g.restore();
-  const lab = (x, y, s, c = '#cfe3ee') => { g.fillStyle = c; g.font = '600 11px system-ui'; g.fillText(s, X(x), Y(y)); };
+  const lab = (x, y, s, c = '#cfe3ee') => { g.fillStyle = c; g.font = '600 11px system-ui'; const w = g.measureText(s).width; g.fillText(s, Math.max(3, Math.min(X(x), W - w - 4)), Y(y)); };   // never past the edge
   lab(0.01, 0.46, 'Catheter'); lab(0.24, 0.1, `Blood pump ${st.qb} mL/min`); lab(0.62, 0.5, 'Filter');
   if (st.ac === 'citrate') lab(0.12, 0.27, '+ citrate', '#b7e4a0');
   if (st.qrPre) lab(0.38, 0.27, `+ pre ${st.qrPre}`, '#7fd3e6');

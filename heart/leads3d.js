@@ -137,7 +137,7 @@ function buildHud() {
 }
 function drawHud(r, tc) {
   const cv = hudCv, w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
-  const dpr = Math.min(devicePixelRatio, 2); if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const dpr = Math.min(devicePixelRatio, 2); if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
   const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
   const vals = r.S.map(s => leadOf(s.D, hudLead)), mx = Math.max(0.6, ...vals.map(Math.abs)), y0 = h * 0.55, k = h * 0.42 / mx;
   x.strokeStyle = 'rgba(255,255,255,.15)'; x.beginPath(); x.moveTo(0, y0); x.lineTo(w, y0); x.stroke();
