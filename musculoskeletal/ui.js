@@ -1,21 +1,21 @@
 import * as C from './core.js?v=282';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=282';
+import * as FX from './fx.js?v=405';
 import {buildIndex, search, esc, highlight} from './search.js?v=282';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=384';
-import {MSKPT} from './mskpatients.js?v=282';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=405';
+import {MSKPT} from './mskpatients.js?v=405';
 import {INFO, infoFor} from './anatomy.js?v=282';
-import {describe, story, viewsFor} from './views.js?v=282';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=282';
+import {describe, story, viewsFor} from './views.js?v=405';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=405';
 import {IMG, imgKey, imgFits} from './images.js?v=282';
-import {TXG} from './txguide.js?v=282';
+import {TXG} from './txguide.js?v=405';
 import {txPic} from './txpics.js?v=282';
 import {OIPIC} from './oipics.js?v=282';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=282';
+import {initBuilder} from './builder.js?v=405';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -44,7 +44,7 @@ $('#res').onclick = e => { const b = e.target.closest('button[data-id]'); if (b)
 // ---------- scenario view ----------
 // implants show best through see-through bone; casts and braces sit on the skin
 const INNER = new Set(['plate', 'nail', 'screws', 'kwire', 'exfix', 'arthro', 'rods', 'kypho', 'tkr']);
-const OUTER = new Set(['cast', 'splint', 'boot', 'sling', 'brace', 'harness', 'traction', 'rest', 'fasciotomy', 'drain', 'inject', 'arthroscopy', 'abx', 'factor']);
+const OUTER = new Set(['cast', 'splint', 'boot', 'sling', 'brace', 'harness', 'traction', 'rest', 'fasciotomy', 'drain', 'inject', 'arthroscopy', 'abx', 'factor', 'meds', 'meds2']);
 const PRESET = {
   implant:{skin:[false], muscle:[true, 0.08], connective:[true, 0.2], cartilage:[true, 0.5], bone:[true, 0.42]},
   skinFull:{skin:[true, 1], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
@@ -147,7 +147,8 @@ function renderDetail(s) {
   $$('[data-rel]').forEach(b => b.onclick = () => openScenario(SCENARIOS.find(x => x.id === b.dataset.rel)));
   $('#pD').scrollTop = 0;
 }
-const TXN = {inject:'Injection', arthroscopy:'Arthroscopy', brace:'Brace', traction:'Traction', harness:'Pavlik harness', tkr:'Knee replacement', factor:'Clotting factor', reduce:'Reduce', plate:'ORIF plate', nail:'IM nail', screws:'Screw fixation', kwire:'K-wires', exfix:'External fixator', cast:'Cast', splint:'Splint', boot:'Walking boot', sling:'Sling', arthro:'Hip replacement', rods:'Spinal fusion', kypho:'Kyphoplasty', fasciotomy:'Fasciotomy', repair:'Surgical repair', rest:'Rest, ice, elevation', drain:'Drain / washout', abx:'Antibiotics'};
+const TXN = {inject:'Injection', arthroscopy:'Arthroscopy', brace:'Brace', traction:'Traction', harness:'Pavlik harness', tkr:'Knee replacement', factor:'Clotting factor', reduce:'Reduce', plate:'ORIF plate', nail:'IM nail', screws:'Screw fixation', kwire:'K-wires', exfix:'External fixator', cast:'Cast', splint:'Splint', boot:'Walking boot', sling:'Sling', arthro:'Hip replacement', rods:'Spinal fusion', kypho:'Kyphoplasty', fasciotomy:'Fasciotomy', repair:'Surgical repair', rest:'Rest, ice, elevation', drain:'Drain / washout', abx:'Antibiotics', meds:'Medicine', meds2:'Second medicine'};
+const txName = (k, s = UI.scn) => s?.txn?.[k]?.[0] || TXG[k]?.n || TXN[k] || k, txWhy = (k, s = UI.scn) => s?.txn?.[k]?.[1] || TXG[k]?.why || '';   // a case can name its own treatments (txn)
 // treatments named in the management text get a visual too, so every scenario has some
 const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['cast', /\bcast(ing)?\b/], ['boot', /\bboot\b|walker/], ['sling', /\bsling\b/],
   ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
@@ -170,7 +171,7 @@ export function txFor(s) {
 UI.txFor = txFor;
 function renderTx(s) {
   const tx = txFor(s);
-  $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(TXN[k] || k)}</button>`).join('') : '';
+  $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(s.txn?.[k]?.[0] || TXN[k] || k)}</button>`).join('') : '';
   $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1);
     if (on && !C.S.xray) setPreset(INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : 'deep');
     TG.k = on ? b.dataset.tx : [...FX.state.tx].pop() || null; TG.p = on ? 0 : 1; renderGuide(); renderKey(); stageText(); renderInset(); });
@@ -183,9 +184,9 @@ function renderGuide() {
   el.hidden = false; const n = g.steps.length; const cur = TG.p >= 1 ? n : Math.min(n - 1, Math.floor(TG.p * n));
   el.classList.toggle('idle', TG.p >= 1);
   const act = [...FX.state.tx].filter(x => TXG[x]);
-  el.innerHTML = `${act.length > 1 ? `<div class="tg-tabs">${act.map(x => `<button data-tg="${x}" aria-pressed="${x === k}">${esc(TXG[x].n)}</button>`).join('')}</div>` : ''}
-    <div class="tg-h"><b>${esc(g.n)}</b><button class="btn" id="tgPlay">${TG.p < 1 ? 'Playing…' : 'Replay steps'}</button></div>
-    <p class="why">${esc(g.why)}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
+  el.innerHTML = `${act.length > 1 ? `<div class="tg-tabs">${act.map(x => `<button data-tg="${x}" aria-pressed="${x === k}">${esc(txName(x))}</button>`).join('')}</div>` : ''}
+    <div class="tg-h"><b>${esc(txName(k))}</b><button class="btn" id="tgPlay">${TG.p < 1 ? 'Playing…' : 'Replay steps'}</button></div>
+    <p class="why">${esc(txWhy(k))}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
     <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
     <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
     <details><summary>Bedside care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
@@ -259,7 +260,7 @@ function stageText() {
   renderInset();
   const st = s.stages || ['Uninjured', 'Injury developing', 'Full injury'];
   let txt = t < 0.02 ? st[0] : t < 0.98 ? st[1] : st[2];
-  if (FX.state.tx.size) txt += '. Treatment shown: ' + [...FX.state.tx].map(k => TXN[k] || k).join(', ');
+  if (FX.state.tx.size) txt += '. Treatment shown: ' + [...FX.state.tx].map(k => UI.scn?.txn?.[k]?.[0] || TXN[k] || k).join(', ');
   $('#tlab').textContent = txt;
 }
 function setT(t) { FX.setT(t); $('#tt').value = Math.round(t * 1000); stageText(); }
@@ -392,7 +393,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=282')).then(() => import('./quiz.js?v=384')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=282'));
+import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=405')).then(() => import('./quiz.js?v=405')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=405'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
@@ -412,7 +413,7 @@ import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => im
         else if (e.kind === 'wedge') add(nm(e.p), e.burst ? 'Burst fracture: the bone is crushed and spreads out' : 'Crushed at the front into a wedge shape', '#ff5a4a', mid(e.p));
       }
       for (const L of ST.ligs) if (L.g && L.mesh) add(L.spec?.n || 'Ligament', tx && ST.tx.has('repair') ? 'Repaired ligament' : L.g >= 3 ? 'Ligament torn through' : L.g === 2 ? 'Ligament partly torn' : 'Ligament stretched (sprain)', '#de8a74', () => L.mesh.getWorldPosition(new T3.Vector3()));
-      for (const k of ST.marks) add(k.m.userData.label || 'Finding', '', '#' + k.m.material.color.getHexString(), () => k.m.getWorldPosition(new T3.Vector3()));
+      for (const k of ST.marks) add(k.m.userData.label || 'Finding', '', '#' + (k.m.material.color || k.m.userData.mat?.color || new T3.Color('#ff8a4a')).getHexString(), () => k.m.getWorldPosition(new T3.Vector3()));
       for (const e of ST.effects) {
         if (e.kind === 'tear') add(nm(e.p), 'Torn muscle or tendon', '#d8434a', mid(e.p));
         else if (e.kind === 'color') add(nm(e.p), e.p.c === 'bone' ? 'Diseased bone' : e.p.c === 'cartilage' ? 'Damaged cartilage' : 'Inflamed or affected tissue', '#' + e.col.getHexString(), mid(e.p));
@@ -423,9 +424,10 @@ import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => im
       norm:s => { const pt = MSKPT[s.id];
         return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.sum].filter(Boolean).join(' '),
           signs:s.pres || [], find:[...(pt ? [pt[3]] : []), ...(s.pres || []), ...(s.exam || [])], dx:[s.img, s.cls].filter(Boolean),
-          tx:txFor(s).slice(0, 5).map(k => ({n:TXG[k]?.n || TXN[k] || k, why:TXG[k]?.why || '', k})), pearl:s.pearl, comp:s.comp, side:UI.side, heal:true,
-          mechKind:s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
+          tx:txFor(s).slice(0, 5).map(k => ({n:txName(k, s), why:txWhy(k, s), k})), sc:s.sc, pearl:s.pearl, comp:s.comp, side:UI.side, heal:true,
+          mechKind:s.sc ? null : s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
           stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
+      tune:(steps, c, raw) => window.MSK7?.tune(steps, c, raw),
       sync:(sy, s) => {
         if (UI.scn?.id !== s.id) return; const V = allViews(s);
         if (sy.k === 'wide') { txOn(null); xray(false); stopPlay(); applyView(s, V[0]); setT(0); }
