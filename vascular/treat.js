@@ -2,8 +2,8 @@
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
 import * as C from './core.js?v=384';
-import {TX, TX_CATS} from './tx.js?v=402';
-import {CASES, caseById} from './cases.js?v=402';
+import {TX, TX_CATS} from './tx.js?v=403';
+import {CASES, caseById} from './cases.js?v=403';
 import {DEV} from './devices.js?v=384';
 const {S} = C;
 const $ = s => document.querySelector(s);

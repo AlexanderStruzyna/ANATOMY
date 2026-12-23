@@ -3,7 +3,7 @@
 import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, infoFor} from './info.js?v=384';
-import {CASES, GROUPS, caseById} from './cases.js?v=402';
+import {CASES, GROUPS, caseById} from './cases.js?v=403';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -11,8 +11,8 @@ import {DEV, DEV_GROUPS} from './devices.js?v=384';
 import {initDevBest, devBest, devExit} from './devbest.js?v=384';
 import {drawXsec, stopXsec} from './xsec.js?v=384';
 import {playDoppler, dopplerKind} from './audio.js?v=384';
-import {initTreat} from './treat.js?v=402';
-import {initQuiz} from './quiz.js?v=402';
+import {initTreat} from './treat.js?v=403';
+import {initQuiz} from './quiz.js?v=403';
 import {partInfo} from './parts.js?v=384';
 import {IMG, IMGV} from './images.js?v=384';
 const {S, THREE} = C;

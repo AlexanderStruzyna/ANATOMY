@@ -202,7 +202,7 @@
 * Chronic subdurals come back in 10 to 20% after burr holes; middle meningeal artery embolization lowers that.
 
 ## tbi | Traumatic brain injury (contusion, diffuse injury, skull fracture)
-@ brain-sim: tcont tdai ttsah tbsf tdep tdif tanti ttsahw sis tconc
+@ brain-sim: tcont tdai ttsah tbsf tdep tdif tanti ttsahw sis tconc mxsah mxsdh mxbil mxedh mxfuji mxdai mxold mxpf
 - Intoxication alone | Cannot be assumed: CT first in anyone with a head injury and a reduced level.
 - Spontaneous hemorrhage that caused the fall | Bleed in a hypertensive site, history of collapse before the fall rather than tripping.
 - Hypoxic or hypoglycemic injury | Low saturation or glucose at the scene; CT normal early.
