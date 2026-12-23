@@ -344,7 +344,7 @@
         FIT.put.forEach(hit); FIT.fixed.forEach(hit); FIT.hard.forEach(hit); return v; };
       const C = cands(K); let c = FIT.pick.get(key), r = make(c ? C[c.i] : first);
       if (!going && !(c && c.stuck && ++c.n % 45) && bad(r) > 0) {
-        let best = null; const seek = i0 => { for (let i = i0; i < C.length; i++) { const [, n, d, e] = C[i]; if ((n > 1 && s.length < 14 * n - 4) || n > (o.ln || 3) || ((e != null) && !pad) || ((d || e) && home)) continue; const t = make(C[i]); if (n > 1 && t.n < n) continue; const v = bad(t); if (home && !o.box && C[i][0] < .85) break; if (!best || v < best.v - 1) best = {v, i, t}; if (v <= 0) break; } };
+        let best = null; const seek = i0 => { for (let i = i0; i < C.length; i++) { const [, n, d, e] = C[i]; if ((n > 1 && s.length < 14 * n - 4) || n > (o.ln || 3) || (e != null && !pad && !(s.length > 28 && e === 0 && Math.abs(d) < 4)) || ((d || e) && home)) continue; const t = make(C[i]); if (n > 1 && t.n < n) continue; const v = bad(t); if (home && !o.box && C[i][0] < .85) break; if (!best || v < best.v - 1) best = {v, i, t}; if (v <= 0) break; } };
         seek(c && !c.stuck ? c.i : 0); if ((!best || best.v > 0) && home && !o.box) { home = null; best = null; FIT.free.add(key); seek(0); }   // no readable size fits that shape: it was not a text box
         if (best) { r = best.t; c = {i: best.i, stuck: best.v > 0, n: 0}; FIT.pick.set(key, c); if (c.stuck && al1 > .5) FIT.hard.set(key, Object.assign(P(r), {key, lh: r.lh})); }
       }

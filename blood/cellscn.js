@@ -251,7 +251,7 @@
         G.flow(14, 15, u => [200 + u * 760, y - 20 - u * 120 + Math.sin(u * 8) * 18], .3, (x, yy, i, u) => {
           const a = G.on(3) * (1 - G.tx) * (1 - u * .4);
           G.dot(x, yy, 7, '#ffd166', 6, a);
-          if (i % 4 === 0) G.text(x, yy - 14, 'D-dimer', {fs: 11, col: '#ffd166', a: a * .9});
+          if (i % 4 === 0) G.text(x, yy - 14, 'D-dimer', {fs: 13, col: '#ffd166', a: a * .9, raw: 1});
         });
       }
       if (G.tx > .2 && G.step >= 3) {
@@ -332,10 +332,10 @@
       if (G.on(3) > .2) {
         const v = k => ({plt: .12, ldh: .95, hapt: .04, bili: .7})[k];
         const h = heal;
-        G.bar(60, 452, 40, 100, G.lerp(v('plt'), .55, h), '#ffd166', 'platelets');
-        G.bar(115, 452, 40, 100, G.lerp(v('ldh'), .3, h), '#ff8a8a', 'LDH');
-        G.bar(170, 452, 40, 100, G.lerp(v('hapt'), .6, h), '#7fd6e8', 'hapto');
-        G.text(135, 436, 'what the labs do', {fs: 13, col: '#cfe3ee'});
+        G.bar(50, 440, 40, 96, G.lerp(v('plt'), .55, h), '#ffd166', 'platelets');
+        G.bar(134, 440, 40, 96, G.lerp(v('ldh'), .3, h), '#ff8a8a', 'LDH');
+        G.bar(218, 440, 40, 96, G.lerp(v('hapt'), .6, h), '#7fd6e8', 'hapto');
+        G.text(154, 422, 'what the labs do', {fs: 13, col: '#cfe3ee'});
       }
       if (G.on(4) > .1) {
         for (const [x, lab] of [[250, 'brain: confusion'], [520, 'kidney: creatinine up'], [800, 'heart: troponin up']])
@@ -390,10 +390,10 @@
       // consumption bars
       if (G.on(2) > .05) {
         const d = G.on(2) * (1 - heal);
-        G.bar(60, 470, 44, 110, G.lerp(.8, .14, d), '#ffd166', 'platelets');
-        G.bar(118, 470, 44, 110, G.lerp(.8, .12, d), '#9ae6b4', 'fibrinogen');
-        G.bar(176, 470, 44, 110, G.lerp(.25, .85, d), '#ff8a8a', 'PT');
-        G.bar(234, 470, 44, 110, G.lerp(.1, .95, G.on(3) * (1 - heal * .6)), '#c9a8e8', 'D-dimer');
+        G.bar(46, 436, 44, 90, G.lerp(.8, .14, d), '#ffd166', 'platelets');
+        G.bar(142, 436, 44, 90, G.lerp(.8, .12, d), '#9ae6b4', 'fibrinogen');
+        G.bar(238, 436, 44, 90, G.lerp(.25, .85, d), '#ff8a8a', 'PT');
+        G.bar(334, 436, 44, 90, G.lerp(.1, .95, G.on(3) * (1 - heal * .6)), '#c9a8e8', 'D-dimer');
       }
       // oozing
       if (G.on(3) > .2 && heal < .5) {
@@ -535,7 +535,7 @@
       }
       if (G.on(5) > .1) {
         chip(G, 210, 470, 'kidney: NH\u2084\u207a out, HCO\u2083\u207b back', {a: G.on(5), col: '#2f5f7a', edge: '#8fd4e8'});
-        G.text(210, 500, 'days, not minutes', {fs: 13, col: '#8fd4e8', a: G.on(5)});
+        G.text(170, 514, 'days, not minutes', {fs: 13, al: 'left', box: [164, 498, 420, 530], col: '#8fd4e8', a: G.on(5)});
       }
       if (heal > .3) G.text(500, 44, 'Cause treated \u00b7 ketones burned back to bicarbonate \u00b7 gap closing', {fs: 16, col: '#7fe0a0', a: heal});
     }
@@ -939,8 +939,8 @@
       const anc = G.on(4) > .2 ? G.lerp(1.1, 0.2, G.on(4)) : G.lerp(6, 18, G.on(3));
       G.text(500, 36, 'neutrophils ' + anc.toFixed(1) + ' \u00d7 10\u2079/L', {fs: 20, col: anc < .5 ? '#ff8a8a' : anc > 12 ? '#ffd166' : '#e8f6fa'});
       if (G.on(4) > .2) {
-        G.text(680, 48, 'under 0.5: febrile neutropenia \u00b7 antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4), al: 'left', box: [676, 8, 992, 84]});
-        if (G.tx > .3) chip(G, 840, 110, 'antibiotics in', {a: G.tx, col: '#2f6f55', edge: '#9ae6b4', glow: true});
+        G.text(694, 58, 'under 0.5: febrile neutropenia \u00b7 antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4), al: 'left', box: [690, 4, 994, 114], ln: 3});
+        if (G.tx > .3) chip(G, 840, 146, 'antibiotics in', {a: G.tx, col: '#2f6f55', edge: '#9ae6b4', glow: true});
       }
       if (G.on(5) > .1) G.text(500, 570, 'neutrophils bacterial \u00b7 lymphocytes viral \u00b7 eosinophils allergy, drugs, parasites \u00b7 monocytes chronic', {fs: 14.5, col: '#cfe3ee', a: G.on(5)});
     }
