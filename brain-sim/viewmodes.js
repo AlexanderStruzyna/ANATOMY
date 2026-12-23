@@ -99,7 +99,7 @@ const hex=c=>'#'+c.getHexString();
 const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};
 const strip=n=>n.replace(/\s*\([^)]*\)/g,'').trim();
 const secured=()=>SC&&(SC.secured||(typeof evT==='function'&&SC.t>=evT('secure')));
-function pathName(n){return /^aneurysm$/i.test(n)&&secured()?'Aneurysm (secured)':/subarachnoid blood/i.test(n)?'Blood in the cisterns':/^clot\b/i.test(n)?'Clot':/exudate/i.test(n)?'Pus':/edema/i.test(n)?'Edema (swelling)':/^(acute |chronic )?(subdural|epidural)/i.test(n)?strip(n):strip(n)}
+function pathName(n){return /^aneurysm$/i.test(n)&&secured()?'Aneurysm (secured)':/subarachnoid blood/i.test(n)&&!(window.MIX&&MIX.isMix(SC))?'Blood in the cisterns':/^clot\b/i.test(n)?'Clot':/exudate/i.test(n)?'Pus':/edema/i.test(n)?'Edema (swelling)':/^(acute |chronic )?(subdural|epidural)/i.test(n)?strip(n):strip(n)}
 const isBlood=n=>/blood|hematoma|hemorrhage/i.test(n)&&!/edema/i.test(n);
 let TIS=null;
 const PLAIN=[[/core infarct|^infarct/i,'Infarct (dead tissue)'],[/penumbra/i,'Penumbra (can be saved)'],[/ischemia/i,'Ischemia (tissue short of blood)'],[/oligemia/i,'Low flow, still working'],[/salvaged/i,'Saved tissue'],[/venous congestion/i,'Venous congestion']];

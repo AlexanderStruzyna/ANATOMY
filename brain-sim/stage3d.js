@@ -127,7 +127,8 @@
     if (S.kind === 'ich') { const s = ICHSITE[S.site]; o.L = warp(v3(s[0], s[1], s[2])); o.L.add(safe(() => dfV(o.L, s[4] ? 0 : 2), v3(0, 0, 0))); }
     o.r = S.kind === 'ich' ? Math.cbrt(3 * o.m.V / (4 * PI)) : 1.3;
     o.side = S.kind === 'ich' || S.kind === 'hern' ? o.m.side || 0 : S.side === 'L' ? 1 : S.side === 'R' ? -1 : S.occl && S.occl[0] && /^[LR]_/.test(S.occl[0]) ? (S.occl[0][0] === 'L' ? 1 : -1) : Math.abs(o.L.x) > .5 ? Math.sign(o.L.x) : 0;
-    o.infra = S.kind === 'ich' ? !o.m.supra : X7(S) && X7(S).pf ? true : S.type === 'pf' || S.type === 'vs' || (S.kind === 'ischemic' && /BA|SCA|PICA|AICA|VA|pon/.test((S.occl || []).join()));
+    if (S.type === 'mix') o.side = o.m.side || Math.sign(Math.abs(o.L.x) > .5 ? o.L.x : 0);
+    o.infra = S.type === 'mix' ? o.m.supra === 0 : S.kind === 'ich' ? !o.m.supra : X7(S) && X7(S).pf ? true : S.type === 'pf' || S.type === 'vs' || (S.kind === 'ischemic' && /BA|SCA|PICA|AICA|VA|pon/.test((S.occl || []).join()));
     o.defs = withG(() => safe(() => deficits(symNow()), [])).slice(0, 6);
     o.icp = o.m.icp || 10; o.pup = withG(() => safe(() => pupils(), null));
     [st.on, st.g, st.amp] = was; return IC = o;
@@ -341,7 +342,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   function clotP(I) { const P = [PM.sdhL, PM.sdhR].find(m => m.visible && m.geometry.userData.sdh); if (!P || typeof SDHC === 'undefined') return null; const U = P.geometry.userData.sdh, C = v3(SDHC[0], SDHC[1], SDHC[2]), q = (I.L ? I.L.clone() : v3(I.side * 5, 2, .5));
       if (typeof secActive === 'function' && SEC.on && secActive()) q.addScaledVector(clipPlane.normal, -(clipPlane.normal.dot(q) + clipPlane.constant)); const d = q.sub(C); d.x = I.side * Math.max(Math.abs(d.x), 2.5); d.y = Math.max(d.y, 1.5); if (typeof secActive === 'function' && SEC.on && secActive()) { const n = clipPlane.normal, c = C.clone().addScaledVector(n, -(n.dot(C) + clipPlane.constant)); d.addScaledVector(n, -n.dot(d)); const L = d.length() || 1; d.multiplyScalar(1 / L); let r = 9; for (let k = 0; k < 40 && r > 1; k++, r -= .2) { const x = c.x + d.x * r, y = c.y + d.y * r, z = c.z + d.z * r; if (Math.hypot(x - C.x, y - C.y, z - C.z) < U.env(x, y, z) - .12) return v3(x, y, z); } return null; }
       d.normalize(); const e = C.clone().addScaledVector(d, 5); return C.addScaledVector(d, U.env(e.x, e.y, e.z) - .1); }
-  function lesionLabel(I) { const S = I.S, n = {ich: 'Clot', hern: S.type === 'sink' ? 'Sunken flap' : S.type === 'edh' ? 'Epidural clot' : S.type === 'csdh' ? 'Old subdural blood' : 'Subdural clot', tumor: 'Tumor', tbi: 'Injury', venous: 'Congested brain', sah: 'Aneurysm', aneu: 'Aneurysm'}[S.kind]; 
+  function lesionLabel(I) { const S = I.S, n = {ich: 'Clot', hern: S.type === 'sink' ? 'Sunken flap' : S.type === 'edh' ? 'Epidural clot' : S.type === 'csdh' ? 'Old subdural blood' : 'Subdural clot', tumor: 'Tumor', tbi: S.type === 'mix' && window.MIX && MIX.mainQ(S) ? MIX.nameOf(MIX.mainQ(S).it) : 'Injury', venous: 'Congested brain', sah: 'Aneurysm', aneu: 'Aneurysm'}[S.kind]; 
     return n && S.type !== 'diffuse' ? {n, p: () => hemP() || (S.kind === 'hern' && clotP(I)) || (S.kind === 'hern' && !X7(S) ? v3(I.side * 6.0, 1.7, .7) : I.L), key: 1, t: ''} : null; }
   // the slice through the lesion that shows most: coronal above the tentorium, beside the midline below it
   function cutFor(I, half) {
@@ -411,6 +412,12 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     }
     if (S.kind === 'watershed') return {view: Object.assign(V.whole(I.L.x < 0 ? -.75 : .75, .95, 'art', 1), {cortv: 1, drift: .15}), segs: [{d: 2, t: [0, 0], amp: [1, 1], say: 'Blood pressure falls everywhere at once'}, {d: 8, t: [0, I.sp[1]], amp: [1, 1], say: 'The border zones between two arteries lie furthest downstream and fail first'}], labels: I.defs.slice(0, 3).map((d, i) => ({n: d.name.replace(/^./, c => c.toUpperCase()), p: () => regAt(REG.findIndex(r => (r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1) === d.name)), t: d.list[0], at: 5 + i * .5, cut: false}))};
     if (S.kind === 'hern' || (S.kind === 'tbi' && S.type === 'dai')) return pressAct(I, 'The whole brain swells inside a closed skull');
+    if (S.type === 'mix' && window.MIX) {   // several injuries: name each one at its own place, one after the other
+      const L = [], seen = new Set(); for (const q of MIX.parts(S)) { if (!q.c || seen.has(q.i)) continue; seen.add(q.i); L.push(q); }
+      const v = Object.assign(V.whole(I.L.x < -.5 ? -.7 : .7, 1.15, 'deep', .45), {drift: .3});
+      return {view: v, segs: [grow(I, 0, 1, L.length > 1 ? L.length + ' injuries from one blow, each growing at its own pace' : 'The injury develops over hours', 10)],
+        labels: L.slice(0, 7).map((q, i) => ({n: MIX.nameOf(q.it), p: () => q.c, t: MIX.sizeTxt(q.it) + ' on the first CT', key: i === 0 ? 1 : 0, cut: false, at: .8 + i * .9}))};
+    }
     if (WHERE[typeOf(S)] && !/tumor|tbi/.test(S.kind)) return whereAct(I, 'Where it happens');
     const v = V.close(I.L, 4.6, .14, WHERE[typeOf(S)] ? 'land deep' : 'deep'); v.drift = .25;
     return {view: v, segs: [grow(I, 0, 1, S.kind === 'tumor' ? 'The tumor grows and swelling spreads around it' : 'The injury develops over hours', 9)], labels: [Object.assign(lesionLabel(I) || {n: 'Lesion', p: () => I.L, key: 1}, {cut: false}), ...(targets(I) || []).slice(0, 3).map((x, i) => Object.assign(x, {at: 3 + i}))]};
