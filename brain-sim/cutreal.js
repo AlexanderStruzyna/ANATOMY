@@ -95,7 +95,7 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
   SF.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2 * SF.R, 2 * SF.R), new THREE.ShaderMaterial({uniforms: {map: {value: SF.tex}, realK: on, nrm, col: {value: new THREE.Color(0x5a0a14)}, kd: {value: null}, mixK: {value: 0}},
     vertexShader: 'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader: 'uniform sampler2D map,kd;uniform float mixK;uniform vec3 col;varying vec2 vU;varying vec3 vW;' + COMMON + `
-void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float q=texture2D(kd,vU).r;if(q>.75){gl_FragColor=vec4(.8,.88,.94,1.);return;}if(q>.25)c=vec3(.36,.23,.12);}vec3 base=c;if(realK<.5){gl_FragColor=vec4(c,1.);return;}
+void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float q=texture2D(kd,vU).r;if(q>.9){gl_FragColor=vec4(.8,.88,.94,1.);return;}if(q>.6)c=vec3(.62,.54,.34);else if(q>.4)c=vec3(.36,.23,.12);else if(q>.2)c=vec3(.42,.12,.07);}vec3 base=c;if(realK<.5){gl_FragColor=vec4(c,1.);return;}
  float k=hc(p),b=sin(k*24.);vec3 lo=base*.42,hi=base*1.05+vec3(.06,0.,0.);c=mix(lo,hi,smoothstep(.25,.75,k));c=mix(c,base*.66,smoothstep(.2,.9,b)*.55);c=mix(c,hi*1.35+vec3(.06,.03,.02),smoothstep(.72,.9,vn1(p*5.))*.3);
  gl_FragColor=vec4(wet(c,p,GRAD(hc,p,.05)*.1,.75),1.);}`, side: THREE.DoubleSide, depthTest: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8}));
   SF.mesh.renderOrder = 1008; SF.mesh.layers.set(SECL); SF.mesh.frustumCulled = false; SF.mesh.userData.sec = 1; SF.mesh.visible = false; SECG.add(SF.mesh);
