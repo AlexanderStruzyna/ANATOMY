@@ -1224,6 +1224,6 @@
   document.head.appendChild(css);
   // hide the button when no case is open; close the player when the case changes
   setInterval(() => { const S = safe(() => SC, null), id = S && S.pid; document.querySelectorAll('#p-clin>.cwbtn').forEach(b => { b.style.display = id ? '' : 'none'; }); if (window.CaseWalk) window.CaseWalk.caseChanged(id || ''); }, 900);
-  const reg = () => window.CaseWalk ? (window.CaseWalk.register({sim: 'brain-sim', host: '#ntbar', current: () => safe(() => SC && SC.pid, null), build, anims: A, sync, unfollow: () => { if (window.STAGE3D) window.STAGE3D.stop(); }, reset: () => {}, closed: () => { if (window.STAGE3D) window.STAGE3D.stop(); }}), true) : false;
+  const reg = () => window.CaseWalk ? (window.CaseWalk.register({sim: 'brain-sim', beside: '.stage' /* three across: 3D brain, the step window, the side menu with the vitals, ICP and CPP */, clear: '#pnlTab', host: '#ntbar', current: () => safe(() => SC && SC.pid, null), build, anims: A, sync, unfollow: () => { if (window.STAGE3D) window.STAGE3D.stop(); }, reset: () => {}, closed: () => { if (window.STAGE3D) window.STAGE3D.stop(); }}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();
