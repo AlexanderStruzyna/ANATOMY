@@ -8,7 +8,7 @@ import {TID} from './tidbits.js?v=384';
 import {IMG, imgsFor} from './images.js?v=384';
 import {popup} from './xsec.js?v=384';
 import {XCATS, XP} from './examdata.js?v=384';
-import * as STG from './stage3d.js?v=399';
+import * as STG from './stage3d.js?v=422';
 import {ACT} from './stagecases.js?v=399';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

@@ -4,6 +4,11 @@
    Supported bridges: window.webkit.messageHandlers.setAppIcon (WKWebView) or Capacitor Plugins.AppIcon. */
 (function () {
   var KEY = 'appIcon', ICONS = [{id: 'brain', n: 'Brain'}, {id: 'heart', n: 'Heart'}];
+  // read by lite.js in every simulator
+  var GFX = [{id: 'auto', n: 'Automatic', d: 'Switches to light mode by itself on computers that draw 3D slowly.'},
+    {id: 'full', n: 'Full', d: 'Always full detail and speed. Can feel slow on a work computer.'},
+    {id: 'light', n: 'Light', d: 'Same anatomy, drawn less often and a little softer while it moves. Sharp when still.'}];
+  function gfx() { var v = null; try { v = localStorage.getItem('anat.gfx'); } catch (e) {} return v === 'full' || v === 'light' ? v : 'auto'; }
   var st = document.createElement('style');
   st.textContent = '#gearbtn{width:32px;height:32px;padding:0;border-radius:50%;background:#12202b;border:1px solid #3a5a70;color:#e6eef3;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}#gearbtn:hover{background:#18303f}' +
     '#setbg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
@@ -34,8 +39,13 @@
       }).join('') + '</div><p id="icnote"></p>' +
       (sub() ? '<h3 style="margin-top:18px">Subscription</h3><div class="icrow"><button class="icopt subbtn" data-act="manage">Manage subscription</button><button class="icopt subbtn" data-act="restore">Restore purchases</button></div>' +
         '<p id="subnote" style="margin:10px 0 0;font-size:13px;color:#7f97a8">Change plan or cancel at least 24 hours before renewal. <a href="terms.html" style="color:#7cc4ff">Terms of use</a> · <a href="privacy.html" style="color:#7cc4ff">Privacy policy</a></p>' : '') +
+      '<h3 style="margin-top:18px">3D graphics</h3><div class="icrow">' + GFX.map(function (i) { return '<button class="icopt" data-gfx="' + i.id + '" aria-pressed="' + (gfx() === i.id) + '">' + i.n + '</button>'; }).join('') + '</div><p id="gfxnote" style="margin:10px 0 0;font-size:13px;color:#7f97a8">' + GFX.filter(function (i) { return i.id === gfx(); })[0].d + '</p>' +
       '</div>';
     document.body.appendChild(bg);
+    bg.querySelectorAll('[data-gfx]').forEach(function (b) { b.onclick = function () {
+      try { localStorage.setItem('anat.gfx', b.dataset.gfx); if (b.dataset.gfx === 'auto') localStorage.removeItem('anat.gfx.slow'); } catch (e) {}
+      bg.querySelectorAll('[data-gfx]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      bg.querySelector('#gfxnote').textContent = GFX.filter(function (i) { return i.id === b.dataset.gfx; })[0].d; }; });
     function close() { bg.remove(); }
     bg.onclick = function (e) { if (e.target === bg) close(); };
     bg.querySelector('h2 button').onclick = close;
