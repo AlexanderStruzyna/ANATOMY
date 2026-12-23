@@ -41,11 +41,11 @@
   function chip(G, x, y, txt, o = {}) {
     const ctx = G.ctx, a = o.a ?? 1; if (a < .03) return;
     ctx.save(); ctx.globalAlpha *= a;
-    ctx.font = '700 15px system-ui,sans-serif'; const w = Math.max(54, ctx.measureText(txt).width + 20);
-    const g = ctx.createLinearGradient(x - w / 2, y - 16, x - w / 2, y + 16);
+    const k = Math.min(1.28, (G.fk || 1) * (G.ts || 1)), h = 16 * k; ctx.font = `700 ${Math.round(15 * k)}px system-ui,sans-serif`; const w = Math.max(54, ctx.measureText(txt).width + 20); x = Math.max(w / 2 + 4, Math.min(996 - w / 2, x));   // a little larger on a phone
+    const g = ctx.createLinearGradient(x - w / 2, y - h, x - w / 2, y + h);
     g.addColorStop(0, G.mix(o.col || '#2f5f7a', '#ffffff', .18)); g.addColorStop(1, o.col || '#2f5f7a');
     ctx.fillStyle = g; ctx.strokeStyle = o.edge || '#8fd4e8'; ctx.lineWidth = o.lw || 1.6;
-    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - 16, w, 32, 9) : ctx.rect(x - w / 2, y - 16, w, 32); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - h, w, 2 * h, 9) : ctx.rect(x - w / 2, y - h, w, 2 * h); ctx.fill(); ctx.stroke();
     if (o.glow) { ctx.shadowColor = o.edge || '#8fd4e8'; ctx.shadowBlur = 14 * (.5 + .5 * Math.sin(G.t * 4)); ctx.stroke(); }
     ctx.shadowBlur = 0; ctx.fillStyle = '#f2fbff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(txt, x, y + .5); ctx.restore();
@@ -632,7 +632,7 @@
       if (push > .1) {
         G.flow(8, 51, u => [620 + u * 60, my - 120 + u * 200], .3, (x, y, i, u) => G.ion(x, y, 'K', '#c9a8e8', 11, push * (1 - Math.abs(u - .5) * .8)));
         chip(G, 760, 120, 'insulin + dextrose', {a: push, col: '#2f6f55', edge: '#9ae6b4', glow: true});
-        chip(G, 760, 170, 'salbutamol', {a: push * .8, col: '#2f6f55', edge: '#9ae6b4'});
+        chip(G, 760, 170, 'albuterol', {a: push * .8, col: '#2f6f55', edge: '#9ae6b4'});
         G.label(660, my - 20, 'shifted in, not removed', 700, 240, {a: push * .9, col: '#ffd166'});
       }
       // level read-out
@@ -939,7 +939,7 @@
       const anc = G.on(4) > .2 ? G.lerp(1.1, 0.2, G.on(4)) : G.lerp(6, 18, G.on(3));
       G.text(500, 36, 'neutrophils ' + anc.toFixed(1) + ' \u00d7 10\u2079/L', {fs: 20, col: anc < .5 ? '#ff8a8a' : anc > 12 ? '#ffd166' : '#e8f6fa'});
       if (G.on(4) > .2) {
-        G.text(660, 66, 'under 0.5: febrile neutropenia \u00b7 antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4)});
+        G.text(680, 48, 'under 0.5: febrile neutropenia \u00b7 antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4), al: 'left', box: [676, 8, 992, 84]});
         if (G.tx > .3) chip(G, 840, 110, 'antibiotics in', {a: G.tx, col: '#2f6f55', edge: '#9ae6b4', glow: true});
       }
       if (G.on(5) > .1) G.text(500, 570, 'neutrophils bacterial \u00b7 lymphocytes viral \u00b7 eosinophils allergy, drugs, parasites \u00b7 monocytes chronic', {fs: 14.5, col: '#cfe3ee', a: G.on(5)});
@@ -1005,7 +1005,7 @@
         G.text(700, 520, block > .4 ? 'urine output falling, creatinine climbing' : 'urine flowing', {fs: 15, col: block > .4 ? '#ff8a8a' : '#7fe0a0', al: 'left'});
       }
       if (heal > .2) {
-        chip(G, 500, 46, 'rasburicase: urate \u2192 allantoin', {a: heal, col: '#2f6f55', edge: '#9ae6b4', glow: true});
+        chip(G, 720, 74, 'rasburicase: urate \u2192 allantoin', {a: heal, col: '#2f6f55', edge: '#9ae6b4', glow: true});
         G.text(500, 86, 'check G6PD first \u00b7 fluids keep the tubules flushed', {fs: 14, col: '#9ae6b4', a: heal});
       } else if (G.on(4) > .1) {
         G.text(500, 46, 'Prevent it: fluids, allopurinol or rasburicase \u00b7 do not chase the calcium', {fs: 16, col: '#ffd166', a: G.on(4)});
@@ -1054,13 +1054,13 @@
       if (G.on(2) > .05) {
         const s = G.on(2) * (1 - stop * .5);
         ['fever and rigors', 'loin and chest pain', 'dark urine', 'hypotension', 'a feeling of doom'].forEach((t, i) =>
-          G.text(880, 120 + i * 30, t, {fs: 15, col: '#ff8a8a', a: s, al: 'right'}));
+          G.text(880, 100 + i * 34, t, {fs: 15, col: '#ff8a8a', a: s, al: 'right'}));
       }
       if (G.on(3) > .05) {
-        ['DIC and bleeding', 'acute kidney injury', 'hyperkalaemia'].forEach((t, i) =>
-          chip(G, 250 + i * 250, 520, t, {a: G.on(3) * (1 - stop * .6), col: '#7a2f3f', edge: '#ff9aa6'}));
+        ['DIC and bleeding', 'acute kidney injury', 'hyperkalemia'].forEach((t, i) =>
+          chip(G, 180 + i * 300, 490, t, {a: G.on(3) * (1 - stop * .6), col: '#7a2f3f', edge: '#ff9aa6'}));
       }
-      if (G.on(4) > .1) G.text(500, 570, 'fever alone: febrile \u00b7 wet and hypertensive: TACO \u00b7 white lungs, normal pressure: TRALI', {fs: 14.5, col: '#cfe3ee', a: G.on(4)});
+      if (G.on(4) > .1) G.text(500, 560, 'fever alone: febrile \u00b7 wet and hypertensive: TACO \u00b7 white lungs, normal pressure: TRALI', {fs: 14.5, col: '#cfe3ee', a: G.on(4)});
       if (stop > .3) G.text(500, 44, 'Unit stopped \u00b7 saline running \u00b7 bag and patient identity re-checked', {fs: 16, col: '#7fe0a0', a: stop});
     }
   });
