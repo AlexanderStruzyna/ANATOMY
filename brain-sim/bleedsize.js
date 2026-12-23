@@ -165,7 +165,22 @@ function filmMove(){for(const m of PG.visible?FI.children.concat(PG.children):FI
 /* these two types bring a mass effect although their kind (emerg) does not */
 {const has=MASSKINDS.has;MASSKINDS.has=function(k){return has.call(this,k)||k==='emerg'&&!!flu(SC)}}
 function inside(p,n){const S=SC,q=spec(S);if(!q)return p;const T=q.k==='edh'?ME.edh:q.fl&&q.both?massNow().fl:q.both?PM.sdhL.geometry.userData.sdh.T||0:ME.T;if(!(T>0.05))return p;const S1=q.mid?'M':q.both?(p.x>0?'L':'R'):q.side||S.side;if(S1!=='M'&&p.x*SG[S1]<0.3)return p;
- const F=form(q,S1),c=CEN.clone().addScaledVector(n,n.dot(p)-n.dot(CEN)),v=p.clone().sub(c),d=V(0,0,0);for(let i=0;i<24;i++){d.copy(p).sub(CEN);const r=d.length()||1;d.multiplyScalar(1/r);const w=F.w(d.x,d.y,d.z);if(!w)break;const R=F.env(p.x,p.y,p.z),f=DF(CEN.x+d.x*R,CEN.y+d.y*R,CEN.z+d.z*R,0,Math.sign(p.x)||1),in_=Math.max(0,-(f[0]*d.x+f[1]*d.y+f[2]*d.z));if(r<R-w*T*0.9-in_-0.45)break;v.multiplyScalar(0.95);p.copy(c).add(v)}return p}
-window.BLEED={gap:PG,film:filmMat,inside,spec,form,sdh,both,SPEC,C7};
+ const F=form(q,S1),c=CEN.clone().addScaledVector(n,n.dot(p)-n.dot(CEN)),v=p.clone().sub(c),d=V(0,0,0);for(let i=0;i<24;i++){d.copy(p).sub(CEN);const r=d.length()||1;d.multiplyScalar(1/r);const w=F.w(d.x,d.y,d.z);if(!w)break;const R=F.env(p.x,p.y,p.z),f=DF(CEN.x+d.x*R,CEN.y+d.y*R,CEN.z+d.z*R,0,Math.sign(p.x)||1),in_=Math.max(0,-(f[0]*d.x+f[1]*d.y+f[2]*d.z));if(r<R-w*(q.both||q.mid?T*0.9:q.k==='edh'?dentE(T,ME.shift):dentT(T,ME.shift))-in_-0.45)break;v.multiplyScalar(0.95);p.copy(c).add(v)}return p}
+/* how far the clot itself presses the brain in. The sideways shift also takes the outer surface along (about 0.27 of it, DF): without taking that off, the
+   gap on a cut was wider than the stated thickness */
+const dentT=(T,sh)=>Math.max(0.3*T,0.85*T-0.27*(sh||0)),dentE=(e,sh)=>Math.max(0.35*e,e-0.27*(sh||0));
+/* ---- the edge of the clot, for the ruler in thickview.js ---- */
+function thNow(q){return q.k==='edh'?ME.edh||0:q.fl&&q.both?massNow().fl||0:q.both?q.th*(0.3+0.7*massNow().fv)*(massNow().fv<0.08?0:1):ME.T||0}
+const sideOf=(q,S)=>q.mid?'M':q.both?'R':q.side||S.side;
+/* the thickest point of the whole clot: {th, dir, top (a point on its outer face), both, mid, fl} */
+function edge(S){const q=spec(S);if(!q||S.x7&&X7(S).loc==='SDH')return null;const F=form(q,sideOf(q,S)),T=thNow(q);if(!F.top){let bw=0;const d=V(0,0,0);for(let i=0;i<12;i++)for(let j=0;j<24;j++){F.dir(i/14,j/24*2*Math.PI,d);const w=F.w(d.x,d.y,d.z);if(w>bw+0.004){bw=w;F.top={d:d.clone(),w}}}if(!F.top)return null}
+ const d=F.top.d;return{th:T*F.top.w,dir:d,top:CEN.clone().addScaledVector(d,F.env(CEN.x+d.x*5,CEN.y+d.y*5,CEN.z+d.z*5)),both:!!q.both,mid:!!q.mid,fl:!!q.fl}}
+/* the thickest place on a flat cut (plane n.p + c = 0): a = outer face, b = brain side, len = length in the plane, th = true thickness */
+function edgeOn(S,n,c){const q=spec(S);if(!q)return null;const F=form(q,sideOf(q,S)),T=thNow(q);if(!(T>0.05))return null;const h=n.dot(CEN)+c,O=CEN.clone().addScaledVector(n,-h),u=Math.abs(n.y)>0.9?V(1,0,0):V(0,1,0).cross(n).normalize(),v=n.clone().cross(u),p=V(0,0,0);let B=null;
+ for(let i=0;i<240;i++){const f=i/240*2*Math.PI,e=u.clone().multiplyScalar(Math.cos(f)).addScaledVector(v,Math.sin(f));let r=5;for(let k=0;k<4;k++){p.copy(O).addScaledVector(e,r);const R=F.env(p.x,p.y,p.z);r=R>Math.abs(h)?Math.sqrt(R*R-h*h):0}if(!(r>1.5))continue;
+  p.copy(O).addScaledVector(e,r).sub(CEN);const R=p.length();p.multiplyScalar(1/R);const w=F.w(p.x,p.y,p.z);if(w>(B?B.w+0.004:0.12))B={w,e,r,k:R/r}}
+ if(!B)return null;const th=B.w*T,out=F.edh?0.1+th*0.04:0.05+OUT*th,len=th*B.k,at=x=>O.clone().addScaledVector(B.e,x).addScaledVector(n,-0.02);return{th,len,a:at(B.r+out*B.k),b:at(B.r+out*B.k-len)}}
+const thick=o=>{const S=SC,q=spec(S);return q&&(o===EDHM||o===PM.sdhL||o===PM.sdhR)?edge(S):null};
+window.BLEED={edge,edgeOn,thick,dentT,dentE,gap:PG,film:filmMat,inside,spec,form,sdh,both,SPEC,C7};
 if(SC){placePath();applyMass(true)}
 })();
