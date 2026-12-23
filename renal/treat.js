@@ -2,7 +2,7 @@
 // Easy: the next right step glows and the patient does not deteriorate. Medium: no glow (💡 Hint costs a little) and
 // the patient slowly worsens. Extreme: faster time, faster decline, surprise complications, bigger penalties.
 import * as C from './core.js?v=384';
-import {TX, TX_CATS} from './tx.js?v=384';
+import {TX, TX_CATS} from './tx.js?v=395';
 import {CASES, GROUPS, caseById} from './cases.js?v=384';
 import {P, step, ECG} from './phys.js?v=384';
 import {setNephState} from './nephron.js?v=384';
