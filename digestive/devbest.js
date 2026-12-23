@@ -1,7 +1,7 @@
 // Device best view for the digestive simulator: a "🎯 Device view" chip appears whenever a tube, stent or drain is in.
 // Tapping it frames the device with the anatomy needed to understand it, pins labels, makes the gut and liver
 // see-through and runs moving beads along the device (feed, blood, bile, pus, ascites). Uses shared devview.js.
-import * as C from './core.js?v=383';
+import * as C from './core.js?v=384';
 const {S} = C;
 const P = (k, dx = 0, dy = 0, dz = 0) => () => { const v = S.lm[k]; return v ? [v[0] + dx, v[1] + dy, v[2] + dz] : null; };
 // fit: landmark keys framed with the device; lab: [text, landmark getter or 'tip'/'start']; flow: bead direction (+1 in, -1 out) and colour

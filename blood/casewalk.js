@@ -112,11 +112,11 @@
   // trend of the numbers after treatment: lines drawn over time with the treatment markers
   A.trend = (G, p) => {
     G.bg('#111c25', '#05090d');
-    const c = G.ctx, x0 = 90, y0 = p.marks && p.marks.length && G.lab ? 124 : 70, w = 820, h = 470 - y0, u = G.k(.2, 5.5);
+    const c = G.ctx, x0 = 90, Z = (p.marks || []).some(m => m.n.length > 44) ? 172 : 112, y0 = p.marks && p.marks.length && G.lab ? Z + 12 : 70, w = 820, h = 470 - y0, u = G.k(.2, 5.5);
     c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(x0, y0 + h * i / 4); c.lineTo(x0 + w, y0 + h * i / 4); c.stroke(); }
     G.text(x0 + w / 2, y0 + h + 32, p.xlab || 'Time after treatment starts', {fs: 15, col: '#9fb3c2'});
     const marks = p.marks || [], xs = marks.map((m, i) => x0 + w * (m.at ?? (i + 1) / (marks.length + 1))), rows = Math.min(3, Math.max(1, ...marks.map((m, i) => i ? Math.ceil(175 / (xs[i] - xs[i - 1])) : 1)));   // treatments given close together: their names take turns on two or three rows
-    marks.forEach((m, i) => { const mx = x0 + w * (m.at ?? (i + 1) / (marks.length + 1)); if ((mx - x0) / w > u) return; c.strokeStyle = 'rgba(95,208,138,.6)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(mx, G.lab ? y0 - 112 : y0); c.lineTo(mx, y0 + h); c.stroke(); c.setLineDash([]); if (G.lab) { const at = xs[i], next = xs[i + rows] ?? x0 + w + 80, y1 = y0 - 116 + (i % rows) * 110 / rows; let l = at + 3, r = next - 4; if (r - l < 150) { r = x0 + w + 80; l = Math.min(l, r - 150); } G.text(l, y1 + 10, '💊\u00a0' + m.n, {fs: 13, al: 'left', col: '#8fe0a8', box: [l - 1, y1, r, y1 + 110 / rows - 2]}); } });
+    marks.forEach((m, i) => { const mx = x0 + w * (m.at ?? (i + 1) / (marks.length + 1)); if ((mx - x0) / w > u) return; c.strokeStyle = 'rgba(95,208,138,.6)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(mx, G.lab ? y0 - Z : y0); c.lineTo(mx, y0 + h); c.stroke(); c.setLineDash([]); if (G.lab) { const at = xs[i], next = xs[i + rows] ?? x0 + w + 80, y1 = y0 - Z - 4 + (i % rows) * (Z - 2) / rows; let l = at + 3, r = next - 4; if (r - l < 150) { r = x0 + w + 80; l = Math.min(l, r - 150); } G.text(l, y1 + 10, '💊\u00a0' + m.n, {fs: 13, al: 'left', col: '#8fe0a8', ln: 5, box: [l - 1, y1, r, y1 + (Z - 2) / rows - 2]}); } });
     const ends = [];
     for (const s of p.series || []) {
       c.strokeStyle = s.col; c.lineWidth = 4; c.beginPath();
@@ -160,7 +160,7 @@
     G.flow(60, 4, u => [330 + u * 630, 380 + (Math.sin(u * 40 + 3) * .6) * r * .7], .12 + .25 * f, (x, y, i) => G.rbc(x, y, 12, G.t + i, '#c8242c'));
     if (!p.blood) G.flow(30, 7, u => [330 + u * 630, 380 + Math.cos(u * 33) * r * .6], .14 + .25 * f, (x, y) => G.dot(x, y, 4, '#9fd8ff', 4, .8));
     G.bar(860, 90, 36, 160, .3 + .5 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) G.text(560, 70, p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise', {fs: 17, w: 700});
+    if (G.lab) G.text(560, 70, p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise', {fs: 17, w: 700, box: [212, 34, 850, 118]});
   };
   // vasopressor: alpha-1 receptors make the arteriole smooth muscle contract
   A.tx_pressor = (G, p) => {

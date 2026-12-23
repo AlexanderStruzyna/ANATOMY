@@ -4,7 +4,7 @@
 //   section (cut face of the cord, medulla, pons, midbrain) · axial (cut through a disc and the canal) · artery · ganglion
 // MAG[kind](mode, o) -> {g, title, labels:[{p, t, w}], up(t, L, T), cam:[x, y, z], tgt}
 //   L = how far the disease has gone (0 to 1), T = how far the treatment has worked (0 to 1); w: 'L' | 'T' = show label only then
-import {THREE, V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, paintTube, rgb, lerp3, many, glow, abGeo} from './stagekit.js?v=383';
+import {THREE, V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, paintTube, rgb, lerp3, many, glow, abGeo} from './stagekit.js?v=384';
 export const MAG = {};
 const Q = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
 const G = () => new THREE.Group();

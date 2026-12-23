@@ -49,7 +49,7 @@ S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shall
   kw: /pre.?eclamp|eclamp|hellp|gestational hypertension|magnesium|labetalol|hydralazine|nifedipine|proteinuria|spiral arter|sflt|headache.*pregnan|visual|epigastric|seizure.*pregnan/i,
   steps: [
     {t: 'Normal placenta', d: 'In early pregnancy, trophoblast cells invade the mother\'s <b>spiral arteries</b> and strip their muscle, turning narrow arteries into wide, floppy, low-resistance channels that flood the placenta with blood.'},
-    {t: 'Shallow invasion', d: 'In pre-eclampsia this remodelling is <b>incomplete</b>. The spiral arteries stay narrow and muscular. The placenta is under-perfused and stressed.'},
+    {t: 'Shallow invasion', d: 'In pre-eclampsia this remodeling is <b>incomplete</b>. The spiral arteries stay narrow and muscular. The placenta is under-perfused and stressed.'},
     {t: 'The placenta sends out signals', d: 'The stressed placenta releases <b>sFlt-1</b>, which mops up VEGF and PlGF that endothelium needs. Endothelium throughout the mother\'s body is damaged.'},
     {t: 'Whole-body disease (after 20 weeks)', d: 'Vessels constrict and leak: <b>hypertension</b> ≥ 140/90, protein in urine, swelling, kidney injury; headache, visual changes and <b>eclamptic seizures</b>; liver swelling (epigastric pain); HELLP (hemolysis, raised liver enzymes, low platelets); pulmonary edema; fetal growth restriction.'}],
   tx: {on: 'Magnesium, BP control, delivery', d: 'Only <b>delivery of the placenta</b> cures it (timing depends on severity and gestation; often at 37 weeks, earlier if severe). Treat severe BP (≥ 160/110) within 30–60 min with IV labetalol, hydralazine or oral nifedipine. <b>Magnesium sulfate</b> prevents and treats seizures (watch reflexes, breathing and urine output; calcium gluconate reverses toxicity). Low-dose aspirin from 12 weeks prevents it in high-risk women.', at: 2},
@@ -66,7 +66,7 @@ S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shall
     for (let k = 0; k < 3; k++) { const x0 = 150 + k * 260; const w = G.lerp(26, 8, shal); const pts = []; for (let j = 0; j <= 10; j++) pts.push([x0 + Math.sin(j * 1.3) * 26, 340 - j * 14]);
       G.duct(pts, w, {wall: G.mix('#c43a40', '#8a2030', shal), lum: '#7a0c14', wt: 4 + shal * 8});
       G.flow(Math.round(3 + (1 - shal) * 8), k, u => G.along(pts, u), .4 + (1 - shal) * .3, (x, y, i) => G.rbc(x, y, 6 - shal * 2, i)); }
-    G.label(150, 270, shal > .3 ? 'Narrow, muscular spiral artery' : 'Wide, remodelled spiral artery', 300, 380, {fs: 13});
+    G.label(150, 270, shal > .3 ? 'Narrow, muscular spiral artery' : 'Wide, remodeled spiral artery', 300, 380, {fs: 13});
     // sFlt
     const sf = sig * (1 - tx * .9);
     if (sf > .05) { G.flow(16, 3, (u, i) => [80 + hash(i) * 840, 160 + u * 240], .25, (x, y) => G.ion(x, y, 'sFlt-1', '#ff8060', 15, sf)); }

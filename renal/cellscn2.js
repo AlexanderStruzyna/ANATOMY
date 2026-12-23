@@ -40,7 +40,7 @@ S.push({id: 'glomerulus', sim: SIM, lv: 'Tissue', title: 'The glomerulus: filtra
       const eff = neph * (1 - tx * .7);
       for (let k = 0; k < 12; k++) { const fx = 620 + k * 30, w = 12 + eff * 18; ctx.fillStyle = '#e0b0d8'; ctx.beginPath(); ctx.ellipse(fx + 6, 150 + 8, w / 2, 10 - eff * 4, 0, 0, G.TAU); ctx.fill(); }
       ctx.fillStyle = '#e0b0d8'; ctx.beginPath(); ctx.ellipse(790, 220, 90, 40, 0, 0, G.TAU); ctx.fill(); G.dot(790, 220, 18, '#6a4a90');
-      G.text(612, 96, 'Endothelium', {fs: 11, al: 'left', col: '#ffe0e0'}); G.text(612, 126, 'Basement membrane (–)', {fs: 11, al: 'left', col: '#ffffff'}); G.text(880, 270, eff > .3 ? 'Foot processes flattened' : 'Podocyte foot processes', {fs: 12, col: eff > .3 ? '#ffb090' : '#e8eef5'});
+      G.text(612, 96, 'Endothelium', {fs: 11, al: 'left', col: '#ffe0e0'}); G.text(612, 126, 'Basement membrane (–)', {fs: 11, al: 'left', col: '#ffffff'}); G.text(790, 278, eff > .3 ? 'Foot processes flattened' : 'Podocyte foot processes', {fs: 12, col: eff > .3 ? '#ffb090' : '#e8eef5', box: [606, 262, 974, 292]});
       if (nit > .3) for (let k = 0; k < 3; k++) { G.wbc(660 + k * 120, 70, 12, nit * (1 - tx * .5)); }
       ctx.restore(); }
     const prot = (0.1 + leakA * 6 + leakR * 1.2).toFixed(1), alb = (4.2 - leakA * 2.2).toFixed(1);

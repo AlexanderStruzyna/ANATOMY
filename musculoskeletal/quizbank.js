@@ -76,8 +76,8 @@ export const BANK = [
 
   // ---------------- pathophysiology ----------------
   Q('patho', 'whole', 'What is the correct order of the stages of fracture healing?',
-    ['Hematoma, soft callus, hard callus, remodeling', 'The clot brings in inflammatory cells, fibrocartilage forms a soft callus by about 2 to 3 weeks, woven bone forms a hard callus, then remodelling to lamellar bone takes months to years.'],
-    [['Soft callus, hematoma, remodeling, hard callus', 'The hematoma always forms first, and remodelling is last.'], ['Hard callus, soft callus, hematoma, remodeling', 'Hard callus replaces soft callus, not the other way round.'], ['Remodeling, hematoma, soft callus, hard callus', 'Remodelling is the final, slowest stage.']]),
+    ['Hematoma, soft callus, hard callus, remodeling', 'The clot brings in inflammatory cells, fibrocartilage forms a soft callus by about 2 to 3 weeks, woven bone forms a hard callus, then remodeling to lamellar bone takes months to years.'],
+    [['Soft callus, hematoma, remodeling, hard callus', 'The hematoma always forms first, and remodeling is last.'], ['Hard callus, soft callus, hematoma, remodeling', 'Hard callus replaces soft callus, not the other way round.'], ['Remodeling, hematoma, soft callus, hard callus', 'Remodeling is the final, slowest stage.']]),
   Q('patho', 'thigh', 'Which triad is classic for fat embolism syndrome, 24 to 72 hours after a long bone fracture?',
     ['Hypoxemia, confusion and a petechial rash', 'Fat globules and the inflammatory reaction to them affect the lungs, brain and skin. The petechiae are typically on the chest, armpits and conjunctivae.'],
     [['Hypotension, raised neck veins and muffled heart sounds', 'This is Beck triad of cardiac tamponade.'], ['Fever, back pain and a neurological deficit', 'This is the classic triad of a spinal epidural abscess.'], ['Hypertension, bradycardia and irregular breathing', 'This is the Cushing triad of raised intracranial pressure.']], 'scn:fat-embolism'),

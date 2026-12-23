@@ -176,7 +176,7 @@ export default [
  pearl:'Night pain dramatically relieved by ibuprofen is a classic clue.',
  fx:[{mark:'tibia', at:{sl:[0.45,0.5], f:[0.5,0.5,1]}, k:'heat', r:[0.6,0.6,0.6]}, {mark:'tibia', at:{sl:[0.4,0.55], f:[0.5,0.5,0.95]}, k:'edema', r:[1.4,3,1]}], tx:['inject'], layers:'bone', view:'leg', related:['ewing','metatarsal-stress']},
 {id:'paget', t:'Paget disease of bone', r:'leg', k:'joint', a:'R', syn:'Paget disease osteitis deformans bowing saber tibia enlarged skull alkaline phosphatase older adult',
- sum:'Disordered, overactive bone remodelling makes bones bigger but weaker and bowed, usually in older adults.',
+ sum:'Disordered, overactive bone remodeling makes bones bigger but weaker and bowed, usually in older adults.',
  mech:'Overactive osteoclasts followed by chaotic new bone. Genetic factors (SQSTM1) and family history.',
  pres:['Often found by chance with a raised alkaline phosphatase', 'Bone pain, bowing of the tibia or femur, enlarging skull, hearing loss'],
  exam:['Warm skin over affected bone, bowing'],

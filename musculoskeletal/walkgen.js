@@ -24,7 +24,8 @@
   const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const A = {};
-  const short = (s, n = 90) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/[ ,;:.]+\S*$/, '') + '…' : s; };
+  // too long for a picture (the whole text is in the panel): stop after a full sentence or clause when there is one, else at a word with "…"
+  const short = (s, n = 90) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length > n) { const t = s.slice(0, n), i = Math.max(t.lastIndexOf('. '), t.lastIndexOf('; ')), j = i > n * .4 ? i : t.lastIndexOf(': ') > n * .55 ? t.lastIndexOf(': ') : -1; if (j > 0) return t.slice(0, j) + (t[j] === '.' && n > 100 ? '.' : ''); } return s.length > n ? s.slice(0, n - 1).replace(/[ ,;:.]+\S*$/, '') + '…' : s; };
   const sentences = s => String(s || '').replace(/->/g, '→').split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x => x.trim()).filter(Boolean);
 
   // ---------------------------------------------------------------- the sim's own cell scenes
@@ -159,7 +160,7 @@
     const n = hi ? 12 + Math.round(30 * f) : Math.max(1, 12 - Math.round(11 * f));
     G.flow(n, 5, u => [240 + u * 520, 160 + Math.sin(u * 20) * 20], .1, (x, y) => G.dot(x, y, 8, '#ffd34a', 10));
     for (let i = 0; i < 6; i++) { const a = -2.4 + i * .5, x = 780 + Math.cos(a) * 134, y = 300 + Math.sin(a) * 114; G.dot(x, y, 9, hi ? (G.pulse(2, i) > .5 ? '#ff7a3a' : '#ffd34a') : '#4a5a6a', 6); }
-    G.bar(900, 80, 34, 160, hi ? .5 + .45 * f : .5 - .4 * f, hi ? '#ff7a3a' : '#5fa0ff', 'Effect');
+    G.bar(952, 80, 34, 160, hi ? .5 + .45 * f : .5 - .4 * f, hi ? '#ff7a3a' : '#5fa0ff', 'Effect');
     if (G.lab) { G.label(500, 160, p.h || 'Hormone in the blood', 500, 80, {}); G.title(p.title || (hi ? 'Too much hormone: every target cell is pushed too hard' : 'Too little hormone: the target cells lose their signal and slow down')); }
   };
   M.metabolic = (G, p) => { BG(G, '#141a20', '#05080b');
@@ -280,10 +281,11 @@
       const c = G.ctx; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(20,40,52,.9)'; c.strokeStyle = '#3a6a80'; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(30, y, lw, sh, 10) : c.rect(30, y, lw, sh); c.fill(); c.stroke(); c.restore();
       G.dot(58, y + sh / 2, 10, '#7fd6e8', 8, a);
       drawLines(G, b.lines, 84, b.ty, lw - 72, b.fs, '#e6eef4', a, b.n); });
-    if (labs.length) { const x = 580, c = G.ctx; c.save(); c.fillStyle = 'rgba(5,10,14,.9)'; c.strokeStyle = '#3a5566'; c.lineWidth = 2; c.fillRect(x, 60, 390, 50 + labs.length * (fk > 1.3 ? 70 : 60)); c.strokeRect(x, 60, 390, 50 + labs.length * (fk > 1.3 ? 70 : 60)); c.restore();
-      G.text(x + 195, 86, 'Labs', {fs: 17, w: 800, col: '#9fd8e8'});
-      labs.forEach(([n, v, fl], i) => { const a = G.k(.6 + i * .4, 1.1 + i * .4), y = 130 + i * (fk > 1.3 ? 70 : 60);
-        labRow(G, x + 18, y, 354, String(n), short(String(v), 44) + (fl === 'hi' ? ' ↑' : fl === 'lo' ? ' ↓' : ''), fl === 'hi' ? '#ff8a7a' : fl === 'lo' ? '#7fb8ff' : '#e6eef4', a); }); }
+    if (labs.length) { const x = 580, c = G.ctx, val = ([, v, fl]) => short(String(v), 120) + (fl === 'hi' ? ' ↑' : fl === 'lo' ? ' ↓' : ''), base = fk > 1.3 ? 66 : 56;
+      let H = labs.map(l => Math.max(base, labFit(G, 354, String(l[0]), val(l)).h + 18)), sum = H.reduce((q, h) => q + h, 0); if (sum > 480) { H = H.map(h => h * 480 / sum); sum = 480; }   // a row is as tall as its words
+      c.save(); c.fillStyle = 'rgba(5,10,14,.9)'; c.strokeStyle = '#3a5566'; c.lineWidth = 2; c.fillRect(x, 60, 390, 52 + sum); c.strokeRect(x, 60, 390, 52 + sum); c.restore();
+      G.text(x + 195, 84, 'Labs', {fs: 17, w: 800, col: '#9fd8e8'}); let y = 106;
+      labs.forEach((l, i) => { const a = G.k(.6 + i * .4, 1.1 + i * .4), fl = l[2]; labRow(G, x + 18, y + H[i] / 2, 354, String(l[0]), val(l), fl === 'hi' ? '#ff8a7a' : fl === 'lo' ? '#7fb8ff' : '#e6eef4', a); y += H[i]; }); }
     if (G.lab) G.title(p.title || 'What you find at the bedside and in the blood', 2);
   };
   // Words wrapped into a box. The size is measured in the very font the words are then drawn in (same whole-pixel size): measured at a fractional size the
@@ -299,11 +301,17 @@
     c.restore();
   }
   // One lab: the number with its unit is never cut (it used to read "6.5…"). The name takes the room that is left and goes onto two lines when it is long.
+  // one result laid out: V its lines, f the letter size, vw how wide it is, h the height the row needs
+  function labFit(G, w, n, v) {
+    const c = G.ctx, k = (G.fk || 1) * (G.ts || 1); v = String(v).replace(/ ([↑↓])$/, '\u00a0$1'); c.save();
+    c.font = `600 ${Math.round(15 * k)}px system-ui,sans-serif`; const nw = c.measureText(n).width, vm = Math.max(w * (n.length > 16 ? .56 : .64), Math.min(w - nw - 16, w * .82)), W = () => Math.max(...V.map(q => c.measureText(q).width));
+    let f = Math.round(18 * k), V = [v]; const small = Math.max(12, Math.round(13 * k)); c.font = `800 ${f}px system-ui,sans-serif`;
+    if (W() > vm) for (; ; f--) { c.font = `800 ${f}px system-ui,sans-serif`; V = ['']; for (const q of v.split(' ')) { const l = V[V.length - 1], t = l ? l + ' ' + q : q; if (l && c.measureText(t).width > vm) V.push(q); else V[V.length - 1] = t; } if (f <= small || V.length <= (f > 16 * k ? 1 : 2) && W() <= vm) break; }   // a long result gets a little smaller, then takes more lines
+    const vw = Math.min(W(), vm); c.restore(); return {V, f, vw, vm, h: V.length * f * 1.12};
+  }
   function labRow(G, x, y, w, n, v, col, a) {
-    const c = G.ctx, k = (G.fk || 1) * (G.ts || 1); c.save(); c.globalAlpha *= a ?? 1; c.textBaseline = 'middle';
-    c.font = `800 ${Math.round(18 * k)}px system-ui,sans-serif`; const vm = w * (n.length > 16 ? .56 : .64); c.textAlign = 'right'; c.fillStyle = col; let V = [v], vw = c.measureText(v).width;
-    if (vw > vm) { const f = Math.round(18 * k * Math.max(.72, vm / vw)); c.font = `800 ${f}px system-ui,sans-serif`; vw = c.measureText(v).width;   // a long result gets a little smaller, then takes two lines
-      if (vw > vm && v.includes(' ')) { const ws = v.split(' '); let i = 1; while (i < ws.length - 1 && c.measureText(ws.slice(0, i + 1).join(' ')).width <= Math.max(vm * .6, vw / 2)) i++; V = [ws.slice(0, i).join(' '), ws.slice(i).join(' ')]; vw = Math.max(...V.map(q => c.measureText(q).width)); } vw = Math.min(vw, vm); V.forEach((q, i) => c.fillText(q, x + w, y + (i - (V.length - 1) / 2) * f * 1.12, vm)); } else c.fillText(v, x + w, y);
+    const c = G.ctx, k = (G.fk || 1) * (G.ts || 1), {V, f: vf, vw, vm} = labFit(G, w, n, v); c.save(); c.globalAlpha *= a ?? 1; c.textBaseline = 'middle';
+    c.font = `800 ${vf}px system-ui,sans-serif`; c.textAlign = 'right'; c.fillStyle = col; V.forEach((q, i) => c.fillText(q, x + w, y + (i - (V.length - 1) / 2) * vf * 1.12, vm));
     // the name: up to three lines beside the result, its size going down until the longest word fits
     const room = w - vw - 14; let f = Math.round(15 * k), L; c.textAlign = 'left'; c.fillStyle = '#c8d4de';
     for (;; f--) { c.font = `600 ${f}px system-ui,sans-serif`; L = []; let ln = ''; for (const part of n.match(/[^ -]+[ -]*/g) || [n]) { if (ln && c.measureText((ln + part).trim()).width > room) { L.push(ln.trim()); ln = part; } else ln += part; } if (ln.trim()) L.push(ln.trim());
@@ -654,7 +662,7 @@
     if (hasV) {
       const S = []; const a = (n, k, col, lo, hi, unit = '') => { if (v[k] == null) return; const b = after[k] ?? (k === 'hr' ? 84 : k === 'sbp' ? 118 : k === 'rr' ? 16 : k === 'spo2' ? 97 : v[k]); if (Math.abs(b - v[k]) < 1) return; S.push({n, a: v[k], b, col, lo, hi, unit}); };
       a('HR', 'hr', '#5fe08a', 30, 180); a('SBP', 'sbp', '#ff9ab0', 40, 200); a('RR', 'rr', '#ffe066', 0, 50); a('SpO₂', 'spo2', '#5fd0ff', 60, 100, '%');
-      steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 90)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
+      steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 150)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     } else steps.push({t: 'Afterward', lv: 'Afterward', anim: 'heal', p: {what: c.heal ? 'Healing' : 'Function', stages: c.stages}, d: esc(c.watch || (c.comp?.length ? 'Watch for: ' + c.comp.slice(0, 3).join('; ') + '.' : '')), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     if (cfg.tune) try { cfg.tune(steps, c, raw); } catch (e) { console.warn('walkgen tune', e); }   // a simulator can swap in its own pictures
     // every step says which part of the 3D model it moves to

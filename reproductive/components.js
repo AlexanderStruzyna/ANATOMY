@@ -16,7 +16,7 @@ window.ORGAN_PARTS = {
  ['Wall layers', [
   ['Endometrium, functional layer', 'Glands and stroma that thicken in the proliferative phase and secrete in the luteal phase; shed at menses.', 'Prepares for implantation.', 'Unopposed estrogen causes hyperplasia and endometrial cancer: postmenopausal bleeding needs assessment (endometrial thickness over 4 mm).', 'endometrium secretory phase histology'],
   ['Endometrium, basal layer', 'Deep layer kept at menses.', 'Regenerates the functional layer.'],
-  ['Spiral arteries', 'Coiled arteries in the endometrium; remodelled by trophoblast in pregnancy into wide low-resistance vessels.', 'Supply endometrium; feed the placenta.', 'Failed remodelling underlies pre-eclampsia and growth restriction.'],
+  ['Spiral arteries', 'Coiled arteries in the endometrium; remodeled by trophoblast in pregnancy into wide low-resistance vessels.', 'Supply endometrium; feed the placenta.', 'Failed remodeling underlies pre-eclampsia and growth restriction.'],
   ['Myometrium', 'Thick smooth muscle in interlacing layers.', 'Contractions in labor; the "living ligatures" squeeze vessels after delivery.', 'Atony is the commonest cause of postpartum hemorrhage: oxytocin, methylergonovine, carboprost, misoprostol, tranexamic acid.', 'myometrium histology'],
   ['Perimetrium', 'Serosa (peritoneum) over the fundus and body.', 'Covering.'],
   ['Adenomyosis and endometriosis', 'Endometrial tissue in the myometrium (adenomyosis) or outside the uterus (endometriosis).', 'Pathology.', 'Dysmenorrhea, heavy bleeding, pelvic pain, subfertility.'],
@@ -35,7 +35,7 @@ window.ORGAN_PARTS = {
   ['External os', 'Opening into the vagina: round in nulliparous, slit-like after vaginal birth.', 'Opening.', 'Dilation is measured here in labor.'],
   ['Endocervical canal', 'Lined by mucus-secreting columnar epithelium with branching crypts.', 'Mucus thin at ovulation (sperm pass), thick otherwise (progestogen contraception thickens it).', 'Nabothian cysts are blocked crypts (harmless).'],
   ['Internal os', 'Junction with the uterine isthmus.', 'Holds pregnancy.', 'Cervical insufficiency: painless dilation in the second trimester; cerclage.'],
-  ['Transformation zone', 'Area where columnar epithelium changes to squamous (metaplasia) at the squamocolumnar junction.', 'Normal remodelling.', 'HPV (types 16, 18) infects here: CIN and cervical cancer. HPV vaccination and screening (HPV testing, cytology, colposcopy).', 'cervical transformation zone colposcopy'],
+  ['Transformation zone', 'Area where columnar epithelium changes to squamous (metaplasia) at the squamocolumnar junction.', 'Normal remodeling.', 'HPV (types 16, 18) infects here: CIN and cervical cancer. HPV vaccination and screening (HPV testing, cytology, colposcopy).', 'cervical transformation zone colposcopy'],
   ['Cervical stroma', 'Mostly collagen with little muscle.', 'Firmness.', 'Ripening (collagen breakdown) before labor; prostaglandins ripen it for induction (Bishop score).'],
  ]],
 ]},

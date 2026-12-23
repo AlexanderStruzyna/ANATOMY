@@ -25,13 +25,33 @@ function tubeC(c, u0, u1, w, col, hi = 'rgba(255,255,255,.45)') { line(c, u0, u1
 function blob(pts, fill, stroke, lw = 0.4) { const c = curve([...pts, pts[0], pts[1]], 160); ctx.beginPath(); c.s.forEach((p, i) => i ? ctx.lineTo(X(p[0]), X(p[1])) : ctx.moveTo(X(p[0]), X(p[1]))); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.lineWidth = X(lw); ctx.strokeStyle = stroke; ctx.stroke(); } }
 function ell(x, y, rx, ry, fill, stroke, rot = 0, lw = 0.4) { ctx.beginPath(); ctx.ellipse(X(x), X(y), X(rx), X(ry), rot, 0, 7); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.lineWidth = X(lw); ctx.strokeStyle = stroke; ctx.stroke(); } }
 function dot(x, y, r, col) { ctx.beginPath(); ctx.arc(X(x), X(y), X(r), 0, 7); ctx.fillStyle = col; ctx.fill(); }
-function txt(s, x, y, col = '#e7edf3', sz = 2.4, al = 'center', b = false) { ctx.font = `${b ? 700 : 500} ${Math.max(10.5, X(sz))}px system-ui,sans-serif`; const w = ctx.measureText(s).width / K; if (al === 'right' && x - w < 0.8) { al = 'left'; x = 0.8; } else if (al === 'left' && x + w > 99.2) { al = 'right'; x = 99.2; } else if (al === 'center') x = cl(x, w / 2 + 0.8, 99.2 - w / 2); ctx.textAlign = al; ctx.lineWidth = X(0.6); ctx.strokeStyle = 'rgba(5,9,13,.85)'; ctx.strokeText(s, X(x), X(y)); ctx.fillStyle = col; ctx.fillText(s, X(x), X(y)); }
+// Words are collected while a scene draws and placed together at the end (words()): long ones take two or three lines, and
+// one that would land on another moves up or down to free space, so nothing overlaps or leaves the picture on a phone.
+let WQ = [], WY = {};
+function txt(s, x, y, col = '#e7edf3', sz = 2.4, al = 'center', b = false, o = {}) { if (s) WQ.push({s:String(s).replace(/ (?=(mm|cm|mL|kg|min)\b)/g, '\u00a0'), x, y, col, sz, al, b, a:ctx.globalAlpha, ...o}); }
+function words(key) {
+  const done = [], q = WQ; WQ = []; q.sort((m, n) => (n.top || 0) - (m.top || 0));
+  for (const w of q) {
+    const fs = Math.max(10.5, X(w.sz)), u = fs / K; ctx.font = `${w.b ? 700 : 500} ${fs}px system-ui,sans-serif`; const mw = q => ctx.measureText(q).width / K, max = w.bg ? 90 : w.top ? 86 : 46;
+    let L = [w.s]; if (mw(w.s) > max) { L = ['']; for (const p of w.s.split(' ')) { const l = L[L.length - 1], n = l ? l + ' ' + p : p; if (l && mw(n) > max) L.push(p); else L[L.length - 1] = n; } }
+    const W = Math.max(...L.map(mw)), pad = w.bg ? 2 : 0.4, lh = u * 1.18, h = lh * (L.length - 1) + u * (w.bg ? 1.7 : 1.05);
+    let x0 = w.al === 'right' ? w.x - W : w.al === 'left' ? w.x : w.x - W / 2; x0 = cl(x0, pad + 0.4, Math.max(pad + 0.4, 99.6 - pad - W));
+    const c0 = w.y - u * 0.36 + (w.y < 12 ? 1 : w.y > 63 ? -1 : 0) * lh * (L.length - 1) / 2, id = key + w.s, hit = c => done.some(d => x0 - pad < d[2] && x0 + W + pad > d[0] && c - h / 2 < d[3] && c + h / 2 > d[1]);
+    let dy = 0; const tries = [WY[id] || 0]; for (let i = 0; i < 34; i++) tries.push((i % 2 ? -1 : 1) * Math.ceil(i / 2) * u * 0.5);
+    for (const d of tries) { const c = c0 + d; if (c - h / 2 < 0.3 || c + h / 2 > 74.7) continue; if (!hit(c)) { dy = d; break; } }
+    WY[id] = dy; const c = cl(c0 + dy, h / 2 + 0.3, 74.7 - h / 2); done.push([x0 - pad, c - h / 2, x0 + W + pad, c + h / 2]);
+    ctx.save(); ctx.globalAlpha = w.a; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    if (w.bg) { ctx.fillStyle = w.bg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(X(x0 - pad), X(c - h / 2), X(W + 2 * pad), X(h), X(1)) : ctx.rect(X(x0 - pad), X(c - h / 2), X(W + 2 * pad), X(h)); ctx.fill(); }
+    L.forEach((l, i) => { const lx = x0 + (w.al === 'left' ? 0 : w.al === 'right' ? W - mw(l) : (W - mw(l)) / 2), ly = c + (i - (L.length - 1) / 2) * lh + u * 0.36; if (!w.bg) { ctx.lineWidth = X(0.6); ctx.strokeStyle = 'rgba(5,9,13,.85)'; ctx.lineJoin = 'round'; ctx.strokeText(l, X(lx), X(ly)); } ctx.fillStyle = w.col; ctx.fillText(l, X(lx), X(ly)); });
+    ctx.restore();
+  }
+}
 function tag(s, x, y, tx, ty, col = '#cfe3ee') { ctx.beginPath(); ctx.moveTo(X(x), X(y)); ctx.lineTo(X(tx), X(ty)); ctx.lineWidth = X(0.18); ctx.strokeStyle = 'rgba(207,227,238,.6)'; ctx.stroke(); dot(x, y, 0.4, col); txt(s, tx, ty + (ty < y ? -0.6 : 2), col, 2.1, tx < x ? 'right' : tx > x ? 'left' : 'center'); }
 function flowDots(c, t, n, speed, col, r = 0.45, u0 = 0, u1 = 1, rev = false) { for (let i = 0; i < n; i++) { let f = (i / n + t * speed) % 1; if (rev) f = 1 - f; const p = c.at(lerp(u0, u1, f)); dot(p[0], p[1], r, col); } }
 function arrow(x0, y0, x1, y1, col, w = 0.45) { ctx.beginPath(); ctx.moveTo(X(x0), X(y0)); ctx.lineTo(X(x1), X(y1)); ctx.strokeStyle = col; ctx.lineWidth = X(w); ctx.lineCap = 'round'; ctx.stroke(); const a = Math.atan2(y1 - y0, x1 - x0); ctx.beginPath(); ctx.moveTo(X(x1), X(y1)); ctx.lineTo(X(x1 - 1.6 * Math.cos(a - 0.45)), X(y1 - 1.6 * Math.sin(a - 0.45))); ctx.lineTo(X(x1 - 1.6 * Math.cos(a + 0.45)), X(y1 - 1.6 * Math.sin(a + 0.45))); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
-function warn(s, x = 50, y = 6) { ctx.font = `700 ${Math.max(11, X(2.5))}px system-ui`; const w = ctx.measureText(s).width / K + 4; ctx.fillStyle = 'rgba(160,20,20,.85)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(X(x - w / 2), X(y - 2.8), X(w), X(4), X(1)) : ctx.rect(X(x - w / 2), X(y - 2.8), X(w), X(4)); ctx.fill(); txt(s, x, y, '#fff', 2.5, 'center', true); }
-function note(s, x = 50, y = 72, col = '#9fe6f4') { txt(s, x, y, col, 2.3, 'center', true); }
-function clock(label, x = 90, y = 6) { txt(label, x, y, '#ffd166', 2.6, 'right', true); }
+function warn(s, x = 50, y = 6) { txt(s, x, y, '#fff', 2.5, 'center', true, {top:2, bg:'rgba(160,20,20,.88)'}); }
+function note(s, x = 50, y = 72, col = '#9fe6f4') { txt(s, x, y, col, 2.3, 'center', true, {top:1}); }
+function clock(label, x = 90, y = 6) { txt(label, x, y, '#ffd166', 2.6, 'right', true, {top:1}); }
 function bagD(x, y, fill, col, label = 'Bag') { ctx.fillStyle = 'rgba(220,235,245,.18)'; ctx.strokeStyle = '#9fb3c0'; ctx.lineWidth = X(0.3); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(X(x - 5), X(y - 7), X(10), X(14), X(1.5)) : ctx.rect(X(x - 5), X(y - 7), X(10), X(14)); ctx.fill(); ctx.stroke(); ctx.fillStyle = col; ctx.fillRect(X(x - 4.4), X(y + 6.4 - 13 * fill), X(8.8), X(13 * fill)); for (let i = 1; i < 5; i++) { ctx.fillStyle = '#cfd8e1'; ctx.fillRect(X(x - 4.4), X(y - 7 + i * 2.8), X(1.6), X(0.15)); } txt(label, x, y + 9.5, '#cfd8e1', 2); }
 function bg(title) { ctx.fillStyle = '#0b141a'; ctx.fillRect(0, 0, X(100), X(75)); if (title) txt(title, 2, 4, '#7fa3b8', 2.2, 'left', true); }
 
@@ -375,12 +395,12 @@ function loop(now) {
     // smooth hand-over between steps: the old scene keeps moving while the new one fades in over it
     const pv = st.prev, fade = pv ? cl((now - pv.at) / 550) : 1;
     if (pv && fade < 1) {
-      const ps = st.D.steps[pv.i], pt = (now - pv.t0) / 1000; try { st.D.draw(ps.p || {}, pt, cl(pt / (ps.d || 4))); } catch (e) {}
+      const ps = st.D.steps[pv.i], pt = (now - pv.t0) / 1000; WQ = []; try { st.D.draw(ps.p || {}, pt, cl(pt / (ps.d || 4))); } catch (e) {} words(st.k + pv.i);
       const off = st.off ||= document.createElement('canvas'); if (off.width !== cv.width || off.height !== cv.height) { off.width = cv.width; off.height = cv.height; }
       const main = ctx; ctx = off.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, off.width, off.height); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.translate((r.width - 100 * K) / 2, (r.height - 75 * K) / 2);
-      try { st.D.draw(s.p || {}, t, f); } catch (e) { console.warn(e); }
+      WQ = []; try { st.D.draw(s.p || {}, t, f); } catch (e) { console.warn(e); } words(st.k + st.i);
       ctx = main; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = ease(fade); ctx.drawImage(off, 0, 0); ctx.restore();
-    } else { st.prev = null; try { st.D.draw(s.p || {}, t, f); } catch (e) { console.warn(e); } }
+    } else { st.prev = null; WQ = []; try { st.D.draw(s.p || {}, t, f); } catch (e) { console.warn(e); } words(st.k + st.i); }
     ctx.globalAlpha = 1;
     // step timer while playing all
     if (st.play) { const need = Math.max(8, s.x.length / 22); ctx.fillStyle = 'rgba(159,230,244,.75)'; ctx.fillRect(0, X(75) - 3, X(100) * cl(t / need), 3); }

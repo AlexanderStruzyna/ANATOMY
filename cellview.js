@@ -312,9 +312,9 @@
     const CANDS = new Map();
     const cands = K => { const id = K.toFixed(2); let C = CANDS.get(id); if (C) return C; C = []; const big = [], small = [.92, .85, .78, .7];
       for (let k = K; k > 1.04; k -= .1) big.push(k); big.push(Math.min(1, K));
-      for (const k of big) for (const n of [1, 2, 3]) C.push([k, n, 0]);
+      for (const k of big) for (const n of [1, 2, 3, 4, 5]) C.push([k, n, 0]);
       for (const k of big) if (k >= K * .75) for (const d of [.8, -.8, 1.5, -1.5]) for (const n of [1, 2]) C.push([k, n, d]);
-      for (const k of small) for (const n of [1, 2, 3]) C.push([k, n, 0]);
+      for (const k of small) for (const n of [1, 2, 3, 4, 5]) C.push([k, n, 0]);
       for (const k of [1, .85]) for (const d of [.8, -.8, 1.5, -1.5, 2.2, -2.2]) for (const n of [1, 2, 3]) C.push([k, n, d]);
       CANDS.set(id, C); return C; };
     // where the words go: {ls lines, fs size, lh line step, x0 y0 x1 y1 the room they take}. pad = the frame of a label around its words
@@ -340,7 +340,7 @@
         FIT.put.forEach(hit); FIT.fixed.forEach(hit); FIT.hard.forEach(hit); return v; };
       const C = cands(K); let c = FIT.pick.get(key), r = make(c ? C[c.i] : first);
       if (!going && !(c && c.stuck && ++c.n % 45) && bad(r) > 0) {
-        let best = null; const seek = i0 => { for (let i = i0; i < C.length; i++) { const [, n, d] = C[i]; if ((n > 1 && s.length < 14 * n - 4) || (d && home)) continue; const t = make(C[i]); if (n > 1 && t.n < n) continue; const v = bad(t); if (home && !o.box && C[i][0] < .85) break; if (!best || v < best.v - 1) best = {v, i, t}; if (v <= 0) break; } };
+        let best = null; const seek = i0 => { for (let i = i0; i < C.length; i++) { const [, n, d] = C[i]; if ((n > 1 && s.length < 14 * n - 4) || n > (o.ln || 3) || (d && home)) continue; const t = make(C[i]); if (n > 1 && t.n < n) continue; const v = bad(t); if (home && !o.box && C[i][0] < .85) break; if (!best || v < best.v - 1) best = {v, i, t}; if (v <= 0) break; } };
         seek(c && !c.stuck ? c.i : 0); if ((!best || best.v > 0) && home && !o.box) { home = null; best = null; FIT.free.add(key); seek(0); }   // no readable size fits that shape: it was not a text box
         if (best) { r = best.t; c = {i: best.i, stuck: best.v > 0, n: 0}; FIT.pick.set(key, c); if (c.stuck && al1 > .5) FIT.hard.set(key, Object.assign(P(r), {key, lh: r.lh})); }
       }

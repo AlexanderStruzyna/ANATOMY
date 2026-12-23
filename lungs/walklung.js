@@ -287,8 +287,8 @@
     G.swarm(hps ? 10 : 4, 3, 330 - lum, 320 - lum * .6, lum * 1.6, lum * 1.2, (x, y, i) => G.rbc(x, y, 12, i, BLUE), 6);
     // right ventricle working against it
     const rv = 1 + .3 * f; G.cell(760, 330, 110 * rv, 90 * rv, {fill: '#a84040', edge: '#5a1418', nuc: false}); G.text(760, 330, 'RV', {fs: 20, w: 800});
-    G.bar(900, 120, 34, 160, hps ? .2 : .3 + .6 * f, '#ff7a6a', 'PA pressure');
-    if (G.lab) lbl(G, 330, 320 - (hps ? lum : lum + 60), hps ? 'Capillaries dilate: blood rushes past too fast to load O₂' : 'Wall thickens, lumen narrows (remodelling)', 330, 90, G.k(1, 2));
+    G.bar(915, 78, 34, 124, hps ? .2 : .3 + .6 * f, '#ff7a6a', 'PA pressure');
+    if (G.lab) lbl(G, 330, 320 - (hps ? lum : lum + 60), hps ? 'Capillaries dilate: blood rushes past too fast to load O₂' : 'Wall thickens, lumen narrows (remodeling)', 330, 90, G.k(1, 2));
     G.title(p.title || (hps ? 'Hepatopulmonary syndrome: liver disease dilates the lung capillaries (worst at the bases, so worse sitting up)' : 'Pulmonary hypertension: the small arteries thicken and narrow; the right ventricle strains, then dilates and fails'));
   };
   A.drive_low = (G, p) => {
@@ -495,7 +495,7 @@
     G.swarm(Math.round(4 + 10 * f * fio2 / 60), 3, 690, 160, 140, 120, (x, y) => G.ion(x, y, 'O₂', '#7fd8ff', 9), 6);
     G.tube(620, 900, 380, 22, {wall: '#b5555f', lum: '#3a1218', wt: 6}); G.flow(9, 5, u => [620 + u * 280, 380], .12, (x, y, i, u) => G.rbc(x, y, 11, i, G.mix(BLUE, RED, u * (1 + f))));
     G.readout(580, 450, 380, [[`FiO₂ ≈ ${fio2}%`, '#7fd8ff'], [p.note || '', '#cfe0ec']], 16);
-    if (d === 'hbo') G.text(760, 120, '2–3 atmospheres: CO half-life 300 → 20 min', {fs: 15, col: '#ffe9a0'});
+    if (d === 'hbo') G.text(780, 522, '2–3 atmospheres: CO half-life 300 → 20 min', {fs: 15, col: '#ffe9a0', box: [566, 496, 994, 552], top: 1});
     G.title(p.title || 'More oxygen in the alveoli means a bigger pressure gradient pushing it into the blood');
   };
   A.tx_niv = (G, p) => {

@@ -6,10 +6,10 @@ const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
 const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9.3], R_OV = [-4.35, 85.4, 7.5], L_OV = [4.35, 85.4, 7.5];
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (hemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
-import {MORE} from './cases2.js?v=383';
-import {MORE3} from './cases3.js?v=383';
-import {MORE4} from './cases4.js?v=383';
-import {MORE5} from './cases5.js?v=383';
+import {MORE} from './cases2.js?v=384';
+import {MORE3} from './cases3.js?v=384';
+import {MORE4} from './cases4.js?v=384';
+import {MORE5} from './cases5.js?v=384';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labor', 'Early pregnancy', 'Gynecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================
@@ -59,7 +59,7 @@ export const CASES = [
     preg:{week:37, plac:'fundal', infarct:1}, ov:[{t:'tint', ids:['FMA7204', 'FMA7205'], col:0xe8c040, a:0.4}, {t:'tint', ids:['FMA7197'], col:0xe8c040, a:0.25}], hl:['placenta'], view:'belly',
     find:['New-onset seizure in pre-eclampsia (can happen without proteinuria or before high BP is noticed, and up to 6 weeks postpartum)', 'Fetal bradycardia during and after the seizure that usually recovers within 3–10 minutes: do not rush to cesarean'],
     dx:['Clinical; CT or MRI if focal signs, atypical timing or no recovery (PRES: posterior white-matter edema)', 'Pre-eclampsia labs: platelets, creatinine, LFTs, protein'],
-    patho:'Abnormal placentation (shallow trophoblast invasion, unremodelled spiral arteries) leads to placental ischemia and release of anti-angiogenic factors (sFlt-1, soluble endoglin) that cause widespread maternal endothelial dysfunction: hypertension, proteinuria (glomerular endotheliosis), liver injury, low platelets and cerebral edema with loss of autoregulation (PRES) causing seizures.',
+    patho:'Abnormal placentation (shallow trophoblast invasion, unremodeled spiral arteries) leads to placental ischemia and release of anti-angiogenic factors (sFlt-1, soluble endoglin) that cause widespread maternal endothelial dysfunction: hypertension, proteinuria (glomerular endotheliosis), liver injury, low platelets and cerebral edema with loss of autoregulation (PRES) causing seizures.',
     mgmt:['Protect the airway, left lateral position, oxygen; do not try to stop the seizure with restraint', 'Magnesium sulfate 4–6 g IV load then 1–2 g/h (benzodiazepines only if magnesium fails or is unavailable)', 'Treat BP ≥ 160/110 within 30–60 minutes: IV labetalol, IV hydralazine or oral nifedipine', 'Stabilize then deliver (eclampsia is an indication for delivery; it does not by itself mandate cesarean)'],
     pearl:'Magnesium toxicity: loss of patellar reflexes (~8.5–12 mg/dL) comes before respiratory depression (~12–16) and cardiac arrest: treat with calcium gluconate.',
     tx:{steps:[['abc'], ['lud', 'oxygen'], ['mag'], ['labetalol', 'hydralazine', 'nifedipine'], ['labsPE'], ['ctg'], ['foley'], ['deliver']], harm:{methergine:'Ergots are contraindicated in hypertension.', csection:'Do not rush to the OR mid-seizure: stabilize the mother first; fetal bradycardia usually recovers.', wait:'Recurrent seizures and stroke risk.'}}},
