@@ -4,7 +4,7 @@
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
 import {scan, SIMS} from './scan.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const NAME = {'brain-sim':'Brain', heart:'Heart', lungs:'Lungs and ventilator', vascular:'Vascular', 'nervous-system':'Nervous system', musculoskeletal:'Musculoskeletal', digestive:'Digestive', endocrine:'Endocrine', renal:'Kidney and urinary', reproductive:'Reproductive', blood:'Blood and lab chemistry', surgery:'Surgery'};
+const NAME = {'brain-sim':'Brain', heart:'Heart', lungs:'Lungs and ventilator', vascular:'Vascular', 'nervous-system':'Nervous system', musculoskeletal:'Musculoskeletal', digestive:'Digestive', endocrine:'Endocrine', renal:'Kidney and urinary', reproductive:'Reproductive', blood:'Blood and lab chemistry', surgery:'Surgery', senses:'Skin, eyes, ears, nose and throat'};
 export function licence(credit) {
   const c = credit.replace(/\s+/g, ' ');
   let m = c.match(/CC[ -]?BY(?:[ -](?:NC|SA|ND))*(?:[ -]?\d\.\d)?(?: ?(?:Japan|JP|IGO))?/i);

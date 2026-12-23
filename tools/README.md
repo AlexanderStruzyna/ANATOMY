@@ -85,3 +85,9 @@ Three checks live in `tools/surgery/` and run inside a Playwright page that load
 
 ### Surgery simulator: tissue reacting to instruments
 `stage.js` passes up to four contact points per frame to the tissue shader (`G.uTc` centre and reach, `G.uTv` push or lift and kind). By instrument kind the tissue dents (suction, retractors), rises into the jaws (forceps, graspers), blanches (clamps, staplers) or darkens (cautery), and a pushing tip sinks with the dent. `S.noTouch = 1` turns it off for a side-by-side check.
+
+## Skin, eyes, ears, nose and throat simulator (senses/)
+- `stage.js` shows one model at a time. Models: `eye.js`, `ear.js`, `throat.js`, `face.js` (skull from `../surgery/head.mpk`), `skin.js`, `body.js`. Each exports `build()` with numeric states (`def`), `set`, `tick`, named label points (`anc`) and views (`cams`).
+- Cases: `cases-eye.js`, `cases-ent.js`, `cases-skin.js`. A step names the model `m`, the view `cam`, state changes `s` (they add up on the same model; `prop` does not carry over) and labels `lb: [[text, point]]`. A label is dropped when its point is outside the view, so check each new step.
+- `info.js`: part cards, healthy lessons, labels per view. `qx.js`: questions. Differentials: `tools/ddx/src/senses.txt`.
+- After adding cases: `node tools/crosslink/build-index.js senses`, `node tools/ddx/build.js`, update the home card count.

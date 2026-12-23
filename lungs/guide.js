@@ -114,6 +114,16 @@
       {el: tab('treat'), go: click(tab('treat')), t: '🎯 Operate', d: 'You are the surgeon: choose the next move and the right instrument, make the hard decisions, and tap the structures on the body. <b>Guided</b> names each step, <b>Expert</b> does not.'},
       {el: tab('quiz'), go: click(tab('quiz')), t: 'Questions', d: 'Exam-style questions on surgery, with an explanation for each answer.'},
       {t: 'A good way to work through a case', d: '<ol style="margin:4px 0 0 18px;padding:0"><li>Open <b>Cases</b> and read the story.</li><li>Watch it with <b>🎬 Step by step</b>.</li><li>Do it yourself in <b>🎯 Operate</b>.</li><li>Finish with the <b>Questions</b>.</li></ol>'}],
+    senses: [
+      {t: 'What this simulator is for', d: 'The eye, the ear, the nose and sinuses, the throat and the skin, cut open in 3D. Pick a patient and every step changes the model: what goes wrong, what you find, and what each treatment does.<br><br>This tour takes about a minute. Use <b>Next</b>, or tap <b>Show me</b> to open each part as we go. You can reopen it any time from <b>🧭 Start here</b>.'},
+      {el: sel('#cv'), t: 'The model', d: '<b>Drag</b> to turn it, <b>pinch or scroll</b> to zoom. <b>Tap any part or label</b> for a card with what it is and why it matters.'},
+      {el: sel('#play'), t: 'The steps', d: '<b>Next</b> and <b>Back</b> go through the case. The <b>colored bar</b> jumps to any step. <b>Auto</b> goes on by itself. <b>Without treatment</b> shows what happens if nothing is done.'},
+      {el: sel('#views'), t: 'Views', d: '<b>Best view</b> returns to the clearest angle for this step. The others look from outside, through the pupil or the otoscope, or close up. <b>Bigger</b> fills the screen.'},
+      {el: tab('cases'), go: click(tab('cases')), t: 'Cases', d: 'Pick a patient: eyes, ears, nose and sinuses, throat, or skin. The case card has the story, the findings, the tests and every step.'},
+      {el: tab('exp'), go: click(tab('exp')), t: 'Explore', d: 'Short lessons on how each organ works, and a search box for every part.'},
+      {el: tab('treat'), go: click(tab('treat')), t: '🎯 Treat', d: 'Choose the treatments for the open patient. Right ones play on the model, wrong ones tell you why.'},
+      {el: tab('quiz'), go: click(tab('quiz')), t: 'Questions', d: 'Exam-style questions with an explanation for each answer.'},
+      {t: 'A good way to work through a case', d: '<ol style="margin:4px 0 0 18px;padding:0"><li>Open <b>Cases</b> and read the story.</li><li>Go through it with <b>🎬 Step by step</b>.</li><li>Do it yourself in <b>🎯 Treat</b>.</li><li>Finish with the <b>Questions</b>.</li></ol>'}],
     blood: [
       {t: 'What this simulator is for', d: 'A laboratory, not a body: full blood results for real-style patients, the blood film under the microscope, every calculation, and the reasoning written out step by step.<br><br>This tour takes about a minute. Use <b>Next</b>, or tap <b>Show me</b> to open each part.'},
       {el: sel('[data-v="report"]'), go: click(sel('[data-v="report"]')), t: 'Lab report', d: 'The patient\'s results laid out like a real report. Abnormal values are colored; <b>tap any result</b> for what it means, common causes up and down, and the next test to order. <b>Only abnormal</b> hides the normal ones; the units button switches to SI units.'},

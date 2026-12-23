@@ -12,8 +12,9 @@
   SIMS.push(['reproductive', '🤰', 'Reproductive', 'Pregnancy, OB, gyn, urology']);
   SIMS.push(['blood', '🧪', 'Blood and labs', 'Panels, films, acid-base, clotting']);
   SIMS.push(['surgery', '🔪', 'Surgery', 'Operations step by step in 3D']);
+  SIMS.push(['senses', '👁️', 'Skin, eyes and ENT', 'Skin, eyes, ears, nose and throat']);
   // order chosen on the home page (simorder.js): favourites first, then the saved order; default brain, heart, lungs, kidneys, then the rest
-  const ORD = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive', 'surgery'];
+  const ORD = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive', 'surgery', 'senses'];
   const soRd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || []; } catch (e) { return []; } };
   const soO = soRd('simOrder'), FAV = soRd('simFavs');
   const soKey = d => (FAV.includes(d) ? 0 : 1000) + (soO.length ? (soO.includes(d) ? soO.indexOf(d) : 100 + ORD.indexOf(d)) : ORD.indexOf(d));
@@ -240,7 +241,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 // offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
 (function () {
   if (!('serviceWorker' in navigator) || !/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
-  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine|blood|surgery)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
+  var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine|blood|surgery|senses)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
   function go() {
     navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
       // first visit: the files this page already loaded were not seen by the cache yet, so hand it their addresses
@@ -299,7 +300,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 // The floating #opbtn / #exbtn stay in the page (hidden) so every other way of opening the panels still works.
 (function () {
   if (window.__sdock) return; window.__sdock = 1;
-  var SIMS = ['brain-sim', 'heart', 'lungs', 'musculoskeletal', 'nervous-system', 'vascular', 'digestive', 'renal', 'reproductive', 'endocrine', 'blood', 'surgery'];
+  var SIMS = ['brain-sim', 'heart', 'lungs', 'musculoskeletal', 'nervous-system', 'vascular', 'digestive', 'renal', 'reproductive', 'endocrine', 'blood', 'surgery', 'senses'];
   var here = SIMS.find(function (s) { return location.pathname.indexOf('/' + s + '/') >= 0; });
   if (!here) return;
   var st = document.createElement('style');
