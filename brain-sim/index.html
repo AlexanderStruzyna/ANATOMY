@@ -1931,14 +1931,14 @@ function tourSteps(){const S=SC;if(!S)return[];const K=S.kind,st=[];const U=S.un
   st.push({t:'Treat it',go:()=>{},x:()=>`Anticoagulate, even when there is hemorrhage from the venous congestion.`,acts:()=>[iv('ac','Anticoagulation',12,()=>`12 h later.`)]})}
  return st}
 function tourOpen(i){if(!SC)return;TOUR.steps=tourSteps();if(!TOUR.steps.length)return;TOUR.on=true;$('#tour').style.display='block';tourGo(i||0)}
-function tourClose(){TOUR.on=false;$('#tour').style.display='none';if(SC)$('#tourGo').style.display='inline-block'}
+function tourClose(){TOUR.on=false;$('#tour').style.display='none'}
 function tourGo(i){const st=TOUR.steps;if(!st.length)return;$('#tourGo').style.display='none';if(!$('#tour').classList.contains('tm'))$('#tour').style.top=($('.hud>div').offsetHeight+22)+'px';i=clamp(i,0,st.length-1);TOUR.i=i;const s=st[i];
  if(s.at!=null)setT(s.at);try{s.go&&s.go()}catch(e){console.error(e)}
  $('#tourT').textContent=s.t;$('#tourN').textContent=(i+1)+' / '+st.length;$('#tourP').textContent=typeof s.x==='function'?s.x():s.x;$('#tourR').textContent='';
  const A=s.acts?s.acts():[];$('#tourA').innerHTML=A.map((a,k)=>`<button data-k="${k}">${esc(a.label)}</button>`).join('');$$('#tourA button').forEach(b=>b.onclick=()=>{const r=A[+b.dataset.k].fn();$('#tourR').textContent=r||'Done.'});
  $('#tourD').innerHTML=st.map((_,k)=>`<i class="${k===i?'on':''}" data-k="${k}" title="${esc(st[k].t)}"></i>`).join('');$$('#tourD i').forEach(d=>d.onclick=()=>tourGo(+d.dataset.k));
  $('#tourB').disabled=i===0;$('#tourF').textContent=i===st.length-1?'Finish':'Next ▶';$('#tourF').onclick=i===st.length-1?tourClose:()=>tourGo(TOUR.i+1)}
-const _startT=start;start=function(o){_startT(o);if(o.type==='diffuse')$('#sub').textContent='No single mass: the whole brain swells, squeezing the ventricles and pushing the brainstem straight down.';if(o.sten&&!(o.occl||[]).length)$('#sub').textContent='A fixed narrowing (plaque), not a clot. Collaterals can keep the brain working until the blood pressure falls.';VXSIG='x';$('#tourGo').style.display='inline-block';if(!o.noTour)tourOpen(0)};
+const _startT=start;start=function(o){_startT(o);if(o.type==='diffuse')$('#sub').textContent='No single mass: the whole brain swells, squeezing the ventricles and pushing the brainstem straight down.';if(o.sten&&!(o.occl||[]).length)$('#sub').textContent='A fixed narrowing (plaque), not a clot. Collaterals can keep the brain working until the blood pressure falls.';VXSIG='x';/* the case opens on its suggested view (camera, time, what is shown), but the guide card itself stays closed: Step by step is the walkthrough now. ★ Suggested view opens the card */if(!o.noTour){tourOpen(0);tourClose()}};
 const _resetT=reset;reset=function(){_resetT();tourClose();setAngio(false);$('#tourGo').style.display='none';VXSIG='x';vxSync()};
 </script>
 <script type="text/x-brainwait">/* ===== mobile.js: enlarge button for slices, phone layout ===== */
@@ -2066,7 +2066,7 @@ function procSteps(k){const S=SC;if(!S)return[];const st=[];const side=S.side||(
 let PROCX=false;
 const _ivP=intervene;intervene=function(k){const S=SC;const cnt=()=>SC?SC.events.length+(SC.dev?Object.keys(SC.dev).length:0):0;const n=cnt();_ivP(k);if(!SC||cnt()===n||PROCX)return;
  let st=[];try{st=procSteps(k)}catch(e){console.error(e)}if(!st.length)return;st.forEach(s=>s.proc=true);
- if(TOUR.on&&TOUR.steps.length){const i=TOUR.i+1;TOUR.steps.splice(i,0,...st);setTimeout(()=>tourGo(i),30)}else{TOUR.steps=st;TOUR.on=true;$('#tour').style.display='block';setTimeout(()=>tourGo(0),30)}};
+ const quiet=!TOUR.on,i=TOUR.steps.length?TOUR.i+1:0;TOUR.steps.splice(i,0,...st);TOUR.on=true;setTimeout(()=>{tourGo(i);if(quiet)tourClose()},30)};
 </script>
 <script type="text/x-brainwait">/* ===== cn.js: cranial nerve atlas view, colour-coded nerves, full visual pathway, one-tap isolation ===== */
 const CN={on:false,lab:new THREE.Group(),path:new THREE.Group(),sel:null};
@@ -4149,7 +4149,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=305" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=384" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=395" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=370" data-sim="brain-sim" defer></script>
 <script src="../casetab.js?v=370" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="ddxdata.js?v=360" defer></script>
@@ -4161,7 +4161,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bpatients.js?v=360"></script>
 <script type="text/x-brainwait" src="bvitals.js?v=3"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
-<script type="text/x-brainwait" src="../casewalk.js?v=372"></script>
+<script type="text/x-brainwait" src="../casewalk.js?v=373"></script>
 <script type="text/x-brainwait" src="walkbrain.js?v=371"></script>
 <script type="text/x-brainwait" src="walktx.js?v=368"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=368"></script>

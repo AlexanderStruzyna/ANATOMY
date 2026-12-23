@@ -155,7 +155,7 @@
   M.hormone = (G, p) => { BG(G, '#17161f', '#06060a');
     const hi = p.dir !== 'low', f = G.k(.4, 5);
     G.cell(200, 300, 120, 100, {fill: '#d0a080', edge: '#7a4a3a', seed: 2}); G.text(200, 420, p.gland || 'Gland', {fs: 15, col: '#ffd8a8'});
-    G.cell(780, 300, 130, 110, {fill: '#a0a8c8', edge: '#4a5a7a', seed: 4}); G.text(780, 430, 'Target cells', {fs: 15, col: '#c8d8ff'});
+    G.cell(780, 300, 130, 110, {fill: '#a0a8c8', edge: '#4a5a7a', seed: 4}); G.text(780, 430, p.target || 'Target cells', {fs: 15, col: '#c8d8ff'});
     vessel(G, 160, 40);
     const n = hi ? 12 + Math.round(30 * f) : Math.max(1, 12 - Math.round(11 * f));
     G.flow(n, 5, u => [240 + u * 520, 160 + Math.sin(u * 20) * 20], .1, (x, y) => G.dot(x, y, 8, '#ffd34a', 10));
@@ -167,8 +167,8 @@
     const f = G.k(.5, 5), ion = p.ion || 'H';
     G.cell(500, 320, 300, 200, {fill: '#c09090', edge: '#7a4a4a', org: 8, seed: 3});
     G.membrane(200, 120, 800, 120, {th: 24});
-    G.swarm(10 + Math.round(30 * f), 3, 60, 20, 880, 80, (x, y, i) => G.ion(x, y, ion === 'H' ? 'H⁺' : ion, ion === 'K' ? '#b07aff' : ion === 'Na' ? '#ffd34a' : ion === 'Ca' ? '#e0e0e0' : '#ff6a5a', 9), 10);
-    G.swarm(8, 5, 300, 220, 400, 200, (x, y) => G.ion(x, y, ion === 'H' ? 'H⁺' : ion, ion === 'K' ? '#b07aff' : '#ffd34a', 8), 6);
+    G.swarm(10 + Math.round(30 * f), 3, 60, 20, 880, 80, (x, y, i) => G.ion(x, y, p.sym || (ion === 'H' ? 'H⁺' : ion), ion === 'K' ? '#b07aff' : ion === 'Na' ? '#ffd34a' : ion === 'Ca' ? '#e0e0e0' : '#ff6a5a', 9), 10);
+    G.swarm(8, 5, 300, 220, 400, 200, (x, y) => G.ion(x, y, p.sym || (ion === 'H' ? 'H⁺' : ion), ion === 'K' ? '#b07aff' : '#ffd34a', 8), 6);
     G.bar(900, 140, 34, 200, .3 + .6 * f, '#ff6a5a', p.gauge || (ion === 'H' ? 'Acid' : ion));
     if (G.lab) { G.title(p.title || 'The chemistry of the blood drifts off: the cells, nerves and heart all feel it'); }
   };
@@ -219,7 +219,11 @@
     G.swarm(Math.round(12 * f), 3, 200, 280, 600, 40, (x, y) => G.dot(x, y, 4, '#ffb050', 4, .8));
     if (G.lab) { G.label(500, 300, 'Cartilage thins, bone rubs and spurs grow', 500, 570, {}); G.title(p.title || 'Slow wear and tear: the cushioning wears away and the bone underneath reacts'); }
   };
-  A.mech = (G, p) => (M[p.m] || M.inflam)(G, p);
+  A.mech = (G, p) => {
+    const f = M[p.m] || M.inflam; if (!p.lb) return f(G, p);   // p.lb: the case's own words for the picture's labels, in drawing order
+    const o = G.label; let i = 0; G.label = (x, y, t, ...r) => o.call(G, x, y, p.lb[i++] || t, ...r);
+    try { return f(G, p); } finally { G.label = o; }
+  };
 
   // ---------------------------------------------------------------- where it shows up in the body
   // a figure with the organ or region involved glowing, and what it causes coming out of it one by one
@@ -630,10 +634,11 @@
     const ms = sentences(c.mech), sc = c.noScene ? [] : matchScenes(c.title, [c.mech, c.story].join(' '));
     // healing scenes belong after the treatment, not under "what goes wrong"
     const healS = c.sc ? null : sc.find(s => /heal|remodel|recover/i.test(s.title)), sc2 = c.mechKind ? [] : sc.filter(s => s !== healS);
-    // a case can name its own scenes: sc = {s: [cell scene id or null, organ scene id], k: mechanism kind, tx: 0 = leave out the scene's treatment}
+    // a case can name its own scenes: sc = {s: [cell scene id or null, organ scene id], k: mechanism kind, tx: 0 = leave out the scene's treatment,
+    // p: {title, lb: [labels], what, gland, target, h, gauge, dir} = the case's own words on the mechanism picture}
     const own = c.sc && c.sc.s, cellS = own ? sceneById(own[0]) : sc2.find(s => s.lv === 'Cell') || sc2[0], orgS = own ? sceneById(own[1]) : sc2.find(s => s !== cellS && s.lv !== 'Cell') || (sc2[1] !== cellS ? sc2[1] : null);
     const mp = {m: mt, ion: ionOf(text), dir: /hypo|deficien|insufficien|failure|low |too little|addison|myxedema|destroyed|after (thyroid|adrenal)|removed/i.test(c.title + ' ' + c.mech) ? 'low' : 'high',
-      fluid: /urin|ureter|bladder|kidney|renal|prostat/i.test(text) ? 'urine' : /bile|biliar|gallbladder|cholang|jaund/i.test(text) ? 'bile' : null, stone: /stone|calcul/i.test(text)};
+      fluid: /urin|ureter|bladder|kidney|renal|prostat/i.test(text) ? 'urine' : /bile|biliar|gallbladder|cholang|jaund/i.test(text) ? 'bile' : null, stone: /stone|calcul/i.test(text), ...(c.sc?.p || {})};
     const half = Math.max(1, Math.ceil(ms.length / 2));
     const cellD = esc(ms.slice(0, half).join(' ') || c.mech || c.title), orgD = esc(ms.slice(half).join(' ') || (c.find || []).slice(0, 2).join('. '));
     if (cellS) { const n = cellS.steps.length; steps.push({t: 'What goes wrong: ' + short(cellS.title, 60), lv: cellS.lv === 'Cell' ? 'Cell level' : cellS.lv + ' level', anim: 'scene', p: {id: cellS.id, from: 0, to: Math.max(0, Math.min(n - 1, Math.ceil(n * .6) - 1))}, d: cellD, sy: {k: 'cause'}}); }

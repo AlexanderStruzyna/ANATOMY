@@ -3,7 +3,7 @@
 // solid cut face (hollow ones a wall and a lumen, bones a cortex and marrow), and each of them is named.
 // Structures the operation itself does not show are taken from the same body models, as cut faces only.
 import * as THREE from './three.module.min.js';
-import {tissue, depthMat, G} from './tissue.js?v=6';
+import {tissue, depthMat, G} from './tissue.js?v=7';
 const V3 = THREE.Vector3;
 const WALL = {bowel:.22, colon:.24, stomach:.38, gb:.13, bladder:.32, eso:.3, airway:.16, artery:.15, aneurysm:.2, vein:.07, pa:.12, pv:.08, ureter:.08, duct:.06, bone:.16, vagina:.3, tube:.1};
 const FILL = {artery:'#8a1114', aneurysm:'#8a1114', coronary:'#8a1114', pv:'#8a1114', vein:'#431033', pa:'#431033', bone:'marrow', airway:'#120d0d', csf:'#9cc4dc'};

@@ -24,7 +24,7 @@
       '#w3lay .pn{position:fixed;transform:translate(-50%,-50%);font:600 13px/1.2 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.85);border:1px solid rgba(160,200,225,.55);border-radius:7px;padding:2px 7px;max-width:170px;text-align:center}' +
       '#w3lay svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible}' +
       // phones: the Step by step box right below already names the step, so only the color key stays, tucked above that box
-      '@media(max-width:600px){html body #w3lay .lb.lb{left:6px!important;top:auto!important;bottom:calc(66vh + 10px)!important;bottom:calc(66dvh + 10px)!important;max-width:72vw;padding:4px 8px}#w3lay .lb small,#w3lay .lb .tt{display:none}#w3lay .lb em{margin-top:0}#w3lay .lb:not(:has(em)){display:none!important}}' +
+      '@media(max-width:600px){html body #w3lay .lb.lb{left:6px!important;top:auto!important;bottom:calc(var(--cwh,66vh) + 12px)!important;max-width:72vw;padding:4px 8px}#w3lay .lb small,#w3lay .lb .tt{display:none}#w3lay .lb em{margin-top:0}#w3lay .lb:not(:has(em)){display:none!important}}' +
       '@keyframes w3p{0%,100%{transform:scale(.8);opacity:1}50%{transform:scale(1.25);opacity:.55}}' +
       '@media (prefers-reduced-motion:reduce){#w3lay .rg{animation:none}}';
     document.head.appendChild(s);

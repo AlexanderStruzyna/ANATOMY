@@ -80,7 +80,7 @@ export const MORE4 = [
     pearl:'After splenectomy: vaccinate against pneumococcus, meningococcus and Haemophilus influenzae type b, and give lifelong advice about fever.',
     tx:{steps:[['abc'], ['fast'], ['ctap'], ['embolize']], harm:{heparin:'Anticoagulation with an active splenic bleed.', nsaid:'NSAIDs impair platelets in a bleeding patient.'}}},
 
-  {id:'pyloric', g:'Esophagus and stomach', n:'5-week-old with projectile vomiting: pyloric stenosis', sum:'Hungry baby vomiting after every feed; hypochloremic, hypokalemic metabolic alkalosis.',
+  {id:'pyloric', g:'Newborn and child', n:'5-week-old with projectile vomiting: pyloric stenosis', sum:'Hungry baby vomiting after every feed; hypochloremic, hypokalemic metabolic alkalosis.',
     story:'5-week-old first-born boy. A week of forceful, non-bilious vomiting straight after feeds, then wanting to feed again at once. Fewer wet diapers, weight loss. An olive-shaped lump in the upper abdomen during a test feed.',
     v:v({hr:168, sbp:78, dbp:44, rr:40, t:36.8}), g2:{hr:140, sbp:84, dbp:50, rr:36}, lab:{Cl:'86 mEq/L', K:'3.0 mEq/L', HCO3:'34 mEq/L', pH:'7.52', Glucose:'68 mg/dL'},
     fx:[{from:'sto', to:'pylorus', type:1, amt:1.2}, {from:'pylorus', to:'d1', type:6, amt:0.9}],

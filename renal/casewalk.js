@@ -273,9 +273,11 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .nar .warn{margin-top:7px;background:#341818;border-left:3px solid #ff7a6a;padding:5px 8px;border-radius:4px}
 #cwpan .nar .three{margin-top:7px;font-size:12.5px;color:#9fd8e8}
 #cwpan .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3a5566 50%,#3a5566 60%,transparent 60%,transparent 70%,#3a5566 70%,#3a5566 80%,transparent 80%)}
-#cwpan.fold .cww,#cwpan.fold .nar{display:none}#cwpan.fold{height:auto!important;min-height:0}
+#cwpan .vm{display:none}#cwpan.fold .cww,#cwpan.fold .nar{display:none}#cwpan.fold{height:auto!important;min-height:0}
 .cwbtn{margin:0 6px 8px 0!important;padding:.3em .75em!important;font-size:.85em!important;border-color:#2bc4e0!important}
-@media(max-width:600px){#cwpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(66vh,620px)!important;height:min(66dvh,620px)!important}
+@media(max-width:600px){#cwpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:auto!important;max-height:min(66vh,620px)!important;max-height:min(66dvh,620px)!important}
+#cwpan .vm{display:flex;gap:5px;padding:5px 7px 0}#cwpan .vm button{flex:1;padding:5px 6px}#cwpan.fold .vm{display:none}
+#cwpan.nopic .cww{display:none}#cwpan.nopic .nar{max-height:30vh;max-height:30dvh}html.winside #cwpan .vm{display:none}html.winside #cwpan.nopic .cww{display:block}
 #cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}
 #cwpan .hd .tt{font-size:13.5px}
 #cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}
@@ -288,6 +290,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     pan = document.createElement('div'); pan.id = 'cwpan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'Case step by step');
     pan.innerHTML = `<div class="hd"><span class="tt">🎬 Step by step</span><button type="button" class="fd" title="Fold the box so you can see the 3D model">–</button><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
+<div class="vm" role="group" aria-label="What to watch"><button type="button" class="v3" title="Small box: watch the 3D model act out the step">🧊 3D model</button><button type="button" class="vp" title="Show the animated picture of this step">🎞 Picture</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀<span class="w"> Back</span></button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
 <button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
@@ -317,6 +320,12 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
       lines.slice(0, 3).forEach((l, i) => G.text(W / 2, y + 4 + (fs + 6) * (i + .5), l, {fs, w: 700, raw: 1})); };
     const q = s => pan.querySelector(s);
     q('.x').onclick = close;
+    // phones: the box is either small (words only, so the 3D model above stays in view) or shows the picture
+    const pmode = on => { pan.classList.toggle('nopic', !on); q('.v3').classList.toggle('on', !on); q('.vp').classList.toggle('on', on); q('.v3').setAttribute('aria-pressed', String(!on)); q('.vp').setAttribute('aria-pressed', String(on)); if (on) setTimeout(size, 30); };
+    q('.v3').onclick = () => { store('pmode', '3d'); pmode(false); show3d(); }; q('.vp').onclick = () => { store('pmode', 'pic'); pmode(true); };
+    pan._pmode = () => { const m = store('pmode'); pmode(innerWidth > 600 || (m ? m === 'pic' : !(follow && window.__X3D))); };
+    // tell the 3D labels how tall the box is, so they sit just above it
+    if (window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--cwh', (pan.classList.contains('on') ? pan.offsetHeight : 0) + 'px')).observe(pan);
     q('.fd').onclick = () => { pan.classList.toggle('fold'); q('.fd').textContent = pan.classList.contains('fold') ? '▢' : '–'; if (!pan.classList.contains('fold')) setTimeout(size, 30); };
     q('.bk').onclick = () => go(step - 1);
     q('.nx').onclick = () => go(step + 1);
@@ -415,7 +424,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   function open(id) {
     if (!window.CellView?.kit) { setTimeout(() => open(id), 300); return; }
     build(); id = id || (REG.current && REG.current()); if (!id) return;
-    pan.classList.add('on'); pan.classList.remove('fold'); pan.querySelector('.fd').textContent = '–';
+    pan.classList.add('on'); pan.classList.remove('fold'); pan.querySelector('.fd').textContent = '–'; pan._pmode();
     if (!cur || cur.id !== id) { if (!load(id)) { close(); return; } } else { ui(); doSync(); }
     // on a phone the 3D view comes to the top, above this box, so both can be seen
     show3d();

@@ -1,11 +1,11 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=384';
+import * as C from './core.js?v=389';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=384';
 import {AXES, axisByKey} from './axes.js?v=384';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=384';
-import {TX, TX_CATS} from './tx.js?v=384';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=395';
+import {TX, TX_CATS} from './tx.js?v=395';
 import {QB} from './qbank.js?v=384';
 import {IMG, GIMG} from './images.js?v=384';
 import {FX, mergeFX} from './casefx.js?v=384';
@@ -870,10 +870,44 @@ function buildAbout() {
 {
   const frameFind = (c, i) => { const F = UI.findsCase || []; if (!F.length) return caseView(c); const f = F[i % F.length], p = f.o.userData.part, g = p?.g && GLANDS[p.g] ? p.g : null;
     C.frameParts([{mesh:f.o}], (g && GLANDS[g].view) || c.fx?.dir || [0, 0.1, 1], f.kind === 'les' ? 4 : 2.4); };
+  // ---- the model acts out the case: hormone streams and gland states go from normal to what this case does ----
+  // Every case names its hormone axis and pattern (c.axis). "What goes wrong" first plays the normal streams, then
+  // switches to the case: streams thin out or swell with the real hormone levels and the glands change size and color.
+  const ACT = {id:null, phase:'', timer:0};
+  const patOf = c => { const a = c.axis ? axisByKey(c.axis[0]) : null, p = a?.pats?.[c.axis[1]]; return a && p ? {a, p} : null; };
+  const ancOf = n => S.anchors[n[3]] ? n[3] : anchorFor(n[3]);
+  const lvWord = lv => lv <= 0.15 ? 'almost none' : lv < 0.7 ? 'low' : lv <= 1.3 ? 'normal' : lv <= 2 ? 'high' : 'very high';
+  const streams = (a, lvOf, fbPos) => { C.clearFlows(); const nodes = Object.fromEntries(a.nodes.map(n => [n[0], n])), links = a.links || a.nodes.slice(0, -1).map((n, i) => [n[0], a.nodes[i + 1][0]]);
+    for (const [f, t] of links) { const lv = lvOf(f); if (lv > 0.05) C.addFlow(ancOf(nodes[f]), ancOf(nodes[t]), 0x66e0ff, {rate:clamp(lv / 1.5, 0.1, 1), speed:0.6 + 0.4 * lv}); }
+    for (const [f, t] of a.fb || []) { const lv = lvOf(f); if (lv > 0.05) C.addFlow(ancOf(nodes[f]), ancOf(nodes[t]), fbPos ? 0x8aff8a : 0xff6a5a, {neg:true, rate:clamp(lv / 1.5, 0.1, 1), side:1, bend:-1}); } };
+  const actPhase = (c, ph) => { if (ACT.id === c.id && ACT.phase === ph) return; ACT.id = c.id; ACT.phase = ph; const X = patOf(c);
+    if (ph === 'normal') { C.setState({}); if (X) streams(X.a, () => 1, false); }
+    else { C.setState(c.st || {}); if (X) streams(X.a, k => X.p.lv[k] ?? 1, X.p.fbPos); }
+    caseView(c, true); };
+  const gOf = k => k === 'adrenalR' || k === 'adrenalL' ? 'adrenal' : k === 'kidneyR' || k === 'kidneyL' ? 'kidney' : k;
+  // only the glands of this hormone loop and the case's own organs stay solid, so the streams are easy to follow
+  const actIso = c => { const X = patOf(c); if (!X) return; const gl = [...new Set([...X.a.nodes.map(n => gOf(n[3])).filter(g => S.glands[g]), ...caseGlands(c)])];
+    const I = S.iso || {}, arr = v => (v ? Array.from(v) : []);
+    UI.caseView = false; if (gl.length && S.isoOn !== false) C.setIso({g:[...new Set([...arr(I.g), ...gl])], n:arr(I.n), c:arr(I.c), ...(I.mode ? {mode:I.mode} : {})}, UI.outl); if (ACT.phase === 'normal') UI.finds = []; };
+  const actFrame = c => { const X = patOf(c); actIso(c);
+    const ps = X ? [...new Set(X.a.nodes.map(n => n[3]))].flatMap(g => glandParts(g === 'adrenalR' || g === 'adrenalL' ? 'adrenal' : g === 'kidneyR' || g === 'kidneyL' ? 'kidney' : g)).filter(q => q.mesh && !q.line) : [];
+    if (ps.length) C.frameParts(ps, [0.15, 0.08, 1], 1.15); else caseView(c); };
+  const actCause = c => { clearTimeout(ACT.timer); ACT.phase = ''; actPhase(c, 'normal'); actFrame(c);
+    ACT.timer = setTimeout(() => { if (UI.caseId === c.id) { actPhase(c, 'case'); actIso(c); } }, 3200); };
+  const actHold = c => { clearTimeout(ACT.timer); actPhase(c, 'case'); };
+  window.__WALKACT = {
+    labels:kind => { const c = caseById(UI.caseId), X = c && patOf(c), out = []; if (!X || kind === 'wide') return out;
+      const T3 = window.__X3D.THREE, seen = {};
+      for (const n of X.a.nodes) { const lvC = X.p.lv[n[0]] ?? 1, k = ancOf(n), a = S.anchors[k]; if (!a) continue; seen[k] = (seen[k] || 0) + 1; if (out.length >= 5) break;
+        out.push({name:n[1], col:() => ACT.phase === 'normal' ? '#7fe0a8' : lvC > 1.3 ? '#ff7a6a' : lvC < 0.7 ? '#6aa8ff' : '#7fe0a8',
+          say:() => n[2] + ': ' + (ACT.phase === 'normal' ? 'normal (how it should be)' : lvWord(lvC)),
+          at:() => { const v = new T3.Vector3(a[0], a[1], a[2]), r = S.flows[0]?.group.parent; return r ? r.localToWorld(v) : v; }}); }
+      return out; },
+    stop:() => { clearTimeout(ACT.timer); const c = caseById(UI.caseId); ACT.id = null; ACT.phase = ''; C.clearFlows(); if (c) C.setState(c.st || {}); }};
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'endocrine', host:'#cbody > h2', current:() => UI.caseId, get:id => caseById(id),
-      norm:c => ({title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
+      norm:c => ({sc:c.sc, title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
         signs:c.signs, find:c.signs, mech:c.path, labs:c.labs || [], pearl:c.pearl,
         dx:(c.labs || []).slice(0, 4).map(([n, v]) => n + ': ' + v),
         tx:(c.tx?.steps || []).map(s => ({n:s.tx.map(k => TX[k]?.n || k).slice(0, 2).join(' or '), why:s.why, k:s.tx[0]})),
@@ -881,8 +915,9 @@ function buildAbout() {
       sync:(sy, c) => {
         if (UI.caseId !== c.id) return;
         if (sy.k === 'wide') { UI.caseView = false; C.setIso(null, UI.outl); setView('body'); }
-        else if (sy.k === 'find' || sy.k === 'organ') frameFind(c, sy.k === 'organ' ? 0 : sy.i || 0);
-        else caseView(c);
+        else if (sy.k === 'cause') actCause(c);
+        else if (sy.k === 'find' || sy.k === 'organ') { actHold(c); frameFind(c, sy.k === 'organ' ? 0 : sy.i || 0); }
+        else { actHold(c); caseView(c); }
       }});
   };
   setup();
