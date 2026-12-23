@@ -305,7 +305,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
       try {
         const c = G.ctx, f = Math.round(fs * k), bw = w <= 420 ? Math.min(w * k, 430) : Math.min(w * k, 980); x = Math.max(8, Math.min(x, 992 - bw)); const out = [];
         c.save(); c.font = `600 ${f}px system-ui,sans-serif`;
-        for (const [t, col] of lines) { let ln = ''; for (const q of String(t).split(' ')) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
+        for (const [t, col] of lines) { let ln = ''; const ws = String(t).split(/ {2,}/).map(r => c.measureText(r).width <= bw - 30 ? [r] : r.split(' ')).flatMap((r, n) => n ? ['', ...r] : r);   // a value never leaves its name
+          for (const q of ws) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
         c.restore(); y = Math.max(4, Math.min(y, 596 - (G.foot || 0) - 16 - out.length * (f + 12))); rd0(x, y, bw, out, f);
       } finally { G.fk = k; } };
     // a heading across the top, wrapped onto two lines and shrunk to fit, on a dark band so it never clashes with the drawing
