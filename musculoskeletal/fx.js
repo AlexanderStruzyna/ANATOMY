@@ -979,8 +979,10 @@ function buildTx2(kind, side) {
     const fl = softMesh(new THREE.SphereGeometry(1.3, 16, 12), new THREE.MeshStandardMaterial({color:'#8e2b2b', roughness:0.4}), 'Drained fluid'); fl.position.copy(end).add(V(0, -2.3, 0)); fl.scale.set(1, 0.6, 1);
   } else if (kind === 'abx') ivLine('#f3e7a6', 'IV antibiotic bag', side);
   else if (kind === 'factor') ivLine('#f2c6cf', 'Clotting factor infusion', side);
+  else if (kind === 'meds') ivLine('#9fe0c8', 'Medicine reaching the tissue through the blood', side);
+  else if (kind === 'meds2') ivLine('#c3b0f0', 'Second medicine reaching the tissue through the blood', side);
 }
-const TX2 = new Set(['inject', 'arthroscopy', 'brace', 'traction', 'harness', 'tkr', 'sling', 'boot', 'rest', 'drain', 'abx', 'factor']);
+const TX2 = new Set(['inject', 'arthroscopy', 'brace', 'traction', 'harness', 'tkr', 'sling', 'boot', 'rest', 'drain', 'abx', 'factor', 'meds', 'meds2']);
 
 let CURTX = null, ANIM = null;
 export function toggleTx(kind, on) {

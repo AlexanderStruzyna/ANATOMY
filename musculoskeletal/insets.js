@@ -419,7 +419,7 @@ export function collagen(t, o) {
 // ---------- synovial joint ----------
 export function joint(t, o) {
   const mode = o.mode || 'effusion'; const tx = o.tx || new Set(); const k = sm(0.05, 0.9, t);
-  const calm = tx.has('drain') || tx.has('abx') || tx.has('inject') || tx.has('reduce') || tx.has('rest') || tx.has('arthro') || tx.has('tkr') ? 0.3 : 1;
+  const calm = tx.has('drain') || tx.has('abx') || tx.has('meds') || tx.has('inject') || tx.has('reduce') || tx.has('rest') || tx.has('arthro') || tx.has('tkr') ? 0.3 : 1;
   const out = mode === 'dislocation' ? k * (tx.has('reduce') ? 0 : 1) : 0;
   const fl = (mode === 'effusion' || mode === 'blood' || mode === 'pus' || mode === 'crystal' ? k : mode === 'synovitis' ? 0.6 * k : mode === 'arthritis' ? 0.3 * k : 0) * calm;
   const fcol = mode === 'blood' ? 'url(#gBlood)' : mode === 'pus' ? 'url(#gPus)' : 'url(#gFluid)';

@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=384';
+import * as C from './core.js?v=404';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, keyFor} from './info.js?v=384';
-import {CASES, GROUPS, caseById} from './cases.js?v=384';
+import {CASES, GROUPS, caseById} from './cases.js?v=404';
 import {EXAMS, REVIEW} from './exam.js?v=384';
 import {QB} from './qbank.js?v=384';
 import {IMG, IMGP} from './images.js?v=384';
-import {initTreat} from './treat.js?v=384';
+import {initTreat} from './treat.js?v=404';
 import {initLearn} from './learn.js?v=384';
-import * as PGX from './pregui.js?v=384';
-import './travel.js?v=384';
-import * as LAB from './labour.js?v=384';
-import * as TLM from './timeline.js?v=384';
+import * as PGX from './pregui.js?v=404';
+import './travel.js?v=404';
+import * as LAB from './labour.js?v=404';
+import * as TLM from './timeline.js?v=404';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -421,7 +421,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=384').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=404').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -479,7 +479,7 @@ function drawMonitor() {
   phase += dt * (v.hr || 0) / 60; const nw = Math.min(W > 560 ? 240 : 150, W * 0.38), tw = W - nw - 6;
   const ECG = p => arrest ? (Math.random() - 0.5) * 0.12 : p < 0.02 ? -0.1 : p < 0.04 ? 1 : p < 0.06 ? -0.25 : p > 0.25 && p < 0.35 ? 0.22 * Math.sin((p - 0.25) / 0.1 * Math.PI) : 0;
   const PL = p => arrest ? 0 : Math.exp(-(((p - 0.2) / 0.1) ** 2)) + 0.25 * Math.exp(-(((p - 0.45) / 0.08) ** 2));
-  const ctg = !!UI.fhr && S.preg && !S.preg.pp;
+  const ctg = !!UI.fhr && UI.fhr !== 'none' && S.preg && !S.preg.pp;
   const n = Math.max(1, Math.round(dt * 90));
   for (let i = n - 1; i >= 0; i--) { const p = ((phase - i * (v.hr || 60) / 60 / 90) % 1 + 1) % 1; tr.ecg.push(ECG(p)); tr.pl.push(PL(p)); }
   if (ctg) { fph += dt * 8; const s = fhrAt(fph, UI.fhr); tr.fhr.push(s.f); tr.toco.push(s.toco); }
