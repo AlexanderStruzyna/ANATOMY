@@ -102,7 +102,8 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
     const N = SF.N, R = SF.R, D = SF.data, C = SDHC; let any = 0;
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = -R + (i + .5) / N * 2 * R, b = -R + (j + .5) / N * 2 * R, x = c0.x + ax.x * a + ay.x * b, y = c0.y + ax.y * a + ay.y * b, z = c0.z + ax.z * a + ay.z * b; let v = 0;
       if (two) { U = (x > 0) === (U1.S === 'L') ? U1 : two; sd = x > 0 ? 1 : -1; }
-      if (x * sd > .1) { const dx = x - C[0], dy = y - C[1], dz = z - C[2], r = Math.hypot(dx, dy, dz) || 1, wd = U.wdir(x, y, z), ro = U.env(x, y, z) + .05 + (U.out || 0) * wd * T;
+      if (U.falx && y > 1.2 && x * sd > -.3 && x * sd < .7 && Math.hypot(x - C[0], y - C[1], z - C[2]) < U.env(x || .01 * sd, y, z) - .1) { v = 255; any++; }   // pus in the gap between the halves; the brain faces cover the rest
+      else if (x * sd > .1) { const dx = x - C[0], dy = y - C[1], dz = z - C[2], r = Math.hypot(dx, dy, dz) || 1, wd = U.wdir(x, y, z), ro = U.env(x, y, z) + .05 + (U.out || 0) * wd * T;
         if (r <= ro && r > ro - 4) { if (wd > U.thr) { const ex = dx / r, ey = dy / r, ez = dz / r, df = DF(C[0] + ex * ro, C[1] + ey * ro, C[2] + ez * ro, 0, sd), vac = wd * T * .85 + Math.max(0, -(df[0] * ex + df[1] * ey + df[2] * ez)); if (r > ro - vac - .5 - 1.6 * Math.min(1, wd * 4)) { v = 255; any++; if (SF.aoc) SF.kind[j * N + i] = z + .35 * Math.sin(x * 2.1 + y) > -.3 ? 127 : 0; } } } }
       D[j * N + i] = v; }
     SF.tex.needsUpdate = true; if (SF.aoc) SF.ktex.needsUpdate = true; return any > 0;
@@ -134,7 +135,7 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
       for (const o of L) if (o.inside(x, y, z)) { D[j * N + i] = 255; K[j * N + i] = o.kind * 127; any++; break; } }
     SF.tex.needsUpdate = SF.ktex.needsUpdate = true; SF.any = any; return any > 0;
   }
-  (function sl() { let a = false; if (SEC.on && secActive()) { try { SF.aoc = SF.aoc && !!(SC && SC.kind === 'hern'); a = mixFace() || sdhFace() || edhFace(); SF.mesh.material.uniforms.mixK.value = window.MIX && MIX.isMix(SC) || SF.aoc && (PM.sdhL.visible || PM.sdhR.visible) ? 1 : 0; } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
+  (function sl() { let a = false; if (window.BLEED && BLEED.gap && BLEED.gap.children[0]) BLEED.gap.children[0].visible = !(SEC.on && secActive()); if (SEC.on && secActive()) { try { SF.aoc = SF.aoc && !!(SC && SC.kind === 'hern'); a = mixFace() || sdhFace() || edhFace(); SF.mesh.material.uniforms.mixK.value = window.MIX && MIX.isMix(SC) || SF.aoc && (PM.sdhL.visible || PM.sdhR.visible) ? 1 : 0; } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
   if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = SF.mesh.visible; SF.mesh.visible = false; try { return _rs.apply(this, arguments); } finally { SF.mesh.visible = a; } }; }
   window.CUTREAL = {on() {}, set, sdh: true};
 })();
