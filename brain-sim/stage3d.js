@@ -471,7 +471,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
       const L = [], seen = new Set(); for (const q of MIX.parts(S)) { if (!q.c || seen.has(q.i)) continue; seen.add(q.i); L.push(q); }
       const v = Object.assign(V.whole(I.L.x < -.5 ? -.7 : .7, 1.15, 'deep', .45), {drift: .3});
       return {view: v, segs: [grow(I, 0, 1, L.length > 1 ? L.length + ' injuries from one blow, each growing at its own pace' : 'The injury develops over hours', 10)],
-        labels: L.slice(0, 7).map((q, i) => ({n: MIX.nameOf(q.it), p: () => q.c, t: MIX.sizeTxt(q.it) + ' on the first CT', key: i === 0 ? 1 : 0, cut: false, at: .8 + i * .9}))};
+        labels: L.slice(0, 7).map((q, i) => ({n: MIX.nameOf(q.it), p: () => q.c, t: MIX.sizeTxt(q.it) + (/^(vas|inf)$/.test(q.it.k) || q.it.v === 'del' ? '' : ' on the first CT'), key: i === 0 ? 1 : 0, cut: false, at: .8 + i * .9}))};
     }
     if (WHERE[typeOf(S)] && !/tumor|tbi/.test(S.kind)) return whereAct(I, 'Where it happens');
     const v = V.close(I.L, 4.6, .14, WHERE[typeOf(S)] ? 'land deep' : 'deep'); v.drift = .25;
@@ -480,10 +480,10 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   // one injury of a mix: fly to it, ring it, name it, and name its neighbors more quietly
   function mixOne(I, i) {
     const S = I.S, L = MIX.parts(S).filter(q => q.c), Q = L.filter(q => q.i === i); if (!Q.length) return whereAct(I, 'Where it is', {still: 1});
-    const q = Q[0], k = q.it.k, big = /sdh|dai|swell|ivh/.test(k) || q.it.s === 'B', mid = Q.length > 1 ? Q[0].c.clone().add(Q[1].c).multiplyScalar(.5) : q.c.clone(), bone = /^(fx|scalp)$/.test(k), base = /^(basal|base|sinus|cliv|orb)$/.test(q.it.p);
+    const q = Q[0], k = q.it.k, big = /sdh|dai|swell|ivh|pen|inf/.test(k) || q.it.s === 'B', mid = Q.length > 1 ? Q[0].c.clone().add(Q[1].c).multiplyScalar(.5) : q.c.clone(), bone = /^(fx|scalp)$/.test(k), base = /^(basal|base|sinus|cliv|orb|ica|va|ccf)$/.test(q.it.p);
     const v = base ? {th: (q.sg || 1) * .4, ph: q.it.p === 'sinus' ? 1.5 : 2.05, half: 6, tg: mid, op: bone ? 1 : .14, on: bone ? 'skull' : 'art'}
       : Q.length > 1 ? Object.assign(V.whole(q.it.p === 'occ' || q.it.p === 'post' ? 2.6 : .35, .95, bone ? 'skull' : '', bone || k === 'sah' ? 1 : .35), {half: 8.4})
-      : big ? Object.assign(V.whole((q.sg || 1) * (q.it.p === 'post' ? 2.2 : .95), 1.15, k === 'ivh' ? 'vent' : k === 'dai' ? 'deep' : '', k === 'sdh' ? 1 : .2), {half: 8})
+      : big ? Object.assign(V.whole((q.sg || 1) * (q.it.p === 'post' ? 2.2 : .95), 1.15, k === 'ivh' ? 'vent' : k === 'dai' ? 'deep' : k === 'pen' ? 'art' : '', k === 'sdh' || k === 'inf' ? 1 : .2), {half: 8})
       : V.close(mid, 5.6, bone || k === 'edh' || k === 'sah' ? 1 : .22, bone ? 'skull' : '');
     v.drift = .22; const nb = L.filter(p => p.i !== i && p.c.distanceTo(q.c) < 9).slice(0, 3);
     return {still: 1, view: v, segs: [{d: 8, t: [S.t, S.t], amp: [1, 1], say: MIX.nameOf(q.it)}], labels: [...Q.map(p => ({n: MIX.nameOf(Object.assign({}, p.it, {s: p.s})), p: () => p.c, key: 1, t: MIX.sizeTxt(p.it), cut: false, at: .4})), ...nb.map((p, j) => ({n: MIX.nameOf(p.it), p: () => p.c, cut: false, at: 2 + j * .6}))], fx: () => Q.map(p => halo(p.c, .7))};
