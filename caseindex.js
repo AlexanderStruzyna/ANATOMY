@@ -1726,5 +1726,6 @@ window.CASEINDEX = {
 ["relook","Planned return after damage control (part 2: unpack, rebuild, close): Open abdomen 36 hours after damage control surgery, now warm and clotting"],
 ["ventral","Ventral hernia repair with mesh behind the muscle: 8 cm hernia through an old midline scar with bouts of bowel blockage"],
 ["hemic","Decompressive hemicraniectomy for a swelling stroke: Large right middle cerebral artery stroke, day 2, drowsier with 7 mm of midline shift"],
-["ectopic","Ruptured ectopic pregnancy (open salpingectomy): Positive pregnancy test at 7 weeks, sudden right pelvic pain, fainting, and blood in the belly on ultrasound"]]
+["ectopic","Ruptured ectopic pregnancy (open salpingectomy): Positive pregnancy test at 7 weeks, sudden right pelvic pain, fainting, and blood in the belly on ultrasound"],
+["rygb","Roux-en-Y gastric bypass (open): Severe obesity (BMI 47) with type 2 diabetes and bad acid reflux, after two earlier open belly operations"]]
 };
