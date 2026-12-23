@@ -2,7 +2,7 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=384';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=399';
 import {popup} from './xsec.js?v=384';
 
 const $ = s => document.querySelector(s);
