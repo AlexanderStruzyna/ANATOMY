@@ -477,6 +477,17 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     const v = V.close(I.L, 4.6, .14, WHERE[typeOf(S)] ? 'land deep' : 'deep'); v.drift = .25;
     return {view: v, segs: [grow(I, 0, 1, S.kind === 'tumor' ? 'The tumor grows and swelling spreads around it' : 'The injury develops over hours', 9)], labels: [Object.assign(lesionLabel(I) || {n: 'Lesion', p: () => I.L, key: 1}, {cut: false}), ...(targets(I) || []).slice(0, 3).map((x, i) => Object.assign(x, {at: 3 + i}))]};
   }
+  // one injury of a mix: fly to it, ring it, name it, and name its neighbors more quietly
+  function mixOne(I, i) {
+    const S = I.S, L = MIX.parts(S).filter(q => q.c), Q = L.filter(q => q.i === i); if (!Q.length) return whereAct(I, 'Where it is', {still: 1});
+    const q = Q[0], k = q.it.k, big = /sdh|dai|swell|ivh/.test(k) || q.it.s === 'B', mid = Q.length > 1 ? Q[0].c.clone().add(Q[1].c).multiplyScalar(.5) : q.c.clone(), bone = /^(fx|scalp)$/.test(k), base = /^(basal|base|sinus|cliv|orb)$/.test(q.it.p);
+    const v = base ? {th: (q.sg || 1) * .4, ph: q.it.p === 'sinus' ? 1.5 : 2.05, half: 6, tg: mid, op: bone ? 1 : .14, on: bone ? 'skull' : 'art'}
+      : Q.length > 1 ? Object.assign(V.whole(q.it.p === 'occ' || q.it.p === 'post' ? 2.6 : .35, .95, bone ? 'skull' : '', bone || k === 'sah' ? 1 : .35), {half: 8.4})
+      : big ? Object.assign(V.whole((q.sg || 1) * (q.it.p === 'post' ? 2.2 : .95), 1.15, k === 'ivh' ? 'vent' : k === 'dai' ? 'deep' : '', k === 'sdh' ? 1 : .2), {half: 8})
+      : V.close(mid, 5.6, bone || k === 'edh' || k === 'sah' ? 1 : .22, bone ? 'skull' : '');
+    v.drift = .22; const nb = L.filter(p => p.i !== i && p.c.distanceTo(q.c) < 9).slice(0, 3);
+    return {still: 1, view: v, segs: [{d: 8, t: [S.t, S.t], amp: [1, 1], say: MIX.nameOf(q.it)}], labels: [...Q.map(p => ({n: MIX.nameOf(Object.assign({}, p.it, {s: p.s})), p: () => p.c, key: 1, t: MIX.sizeTxt(p.it), cut: false, at: .4})), ...nb.map((p, j) => ({n: MIX.nameOf(p.it), p: () => p.c, cut: false, at: 2 + j * .6}))], fx: () => Q.map(p => halo(p.c, .7))};
+  }
   function organAct(I) {
     const S = I.S, y = S.type === 'edh' && !X7(S) ? -.7 /* through the thick middle of the clot under the temple, not its thin upper rim */ : cl(S.kind === 'sah' && !(X7(S) && X7(S).sah) ? -3.2 : I.L.y, -6.2, 3.2), v = V.ax(y), l = [lesionLabel(I)], sn = I.side ? SN2(I.side) : 'Left';
     if (S.kind === 'sah') l.push({n: 'Suprasellar cistern', t: 'White star on CT'}, {n: 'Left Sylvian', title: 'Sylvian fissure', t: 'Blood tracks along it'});
@@ -563,6 +574,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     if (i === 0) return {still: 1, real: 1, view: Object.assign(V.whole(.85, 1.25, 'art', 1), {cortv: 1, drift: .35}), segs: [{d: 6, t: [0, 0], amp: [.01, .01], say: 'The brain before it happened'}]};
     if (s.tx) return txAct(I, s.tx, s.t) || tx3d(I, s.tx) || whereAct(I, 'Where this treatment works', {still: 1});
     if (s.role === 'cause') return causeAct(I);
+    if (s.role === 'mixone' && window.MIX) return mixOne(I, s.mi);
     if (s.role === 'organ') return organAct(I);
     if (s.role === 'press') return pressAct(I);
     if (s.role === 'exam') return examAct(I);

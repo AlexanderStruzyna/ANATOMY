@@ -770,6 +770,20 @@
       G.text(bx + 30, y + bh / 2, '✓', {fs: 24, col: '#5fe08a', a, w: 800}); L.forEach((l, j) => G.text(bx + 62, y + bh / 2 + lh * (j - (L.length - 1) / 2) + 1, l, {fs: F.fs, raw: 1, al: 'left', a, col: '#e6eef4'})); y += bh + gap; });
     title(G, p.title || '');
   };
+  // one injury of a mix on its own CT slices, two directions side by side. The slices are worked out from the open case (mixui.js) and kept until it changes
+  const MCT = new Map();
+  A.b_mixct = (G, p) => {
+    const c = G.ctx, M = window.MIX, S = safe(() => SC, null); G.bg('#07090c', '#020304'); if (!M || !M.ct || !S || !S.mix || !S.mix[p.i]) return;
+    const q = M.parts(S).find(x => x.i === p.i), it = S.mix[p.i]; if (!q || !q.c) return;
+    const base = S._mixk + '|' + S.t.toFixed(1) + '|' + p.i + '|', L = M.levels(q), win = it.k === 'fx' ? 'bone' : /sdh|sah|edh/.test(it.k) && it.z < 8 ? 'blood' : 'brain', two = /^(vert|tent|basal|third|mid|pons|cliv|vent)$/.test(it.p) ? ['cor', 'sag'] : it.k === 'scalp' || it.k === 'fx' ? ['ax', 'sag'] : ['ax', 'cor'];
+    const pos = {}, nar = G.fk > 1.2, hh = nar ? 440 : 470, y0 = 58; let x = 0, tot = 0; const box = two.map(pl => { const P = M.PLN[pl], w = Math.min(490, hh * P.W / P.H); tot += w; return [pl, w, w * P.H / P.W]; }); x = (1000 - tot - 24) / 2;
+    let made = false; for (const [pl, w, h] of box) { const k = base + pl; let cv = MCT.get(k);
+      if (!cv && G.lt > .35 && !made) { made = true; if (MCT.size > 24) MCT.clear(); cv = document.createElement('canvas'); safe(() => M.ct(cv, {pl, l: L[pl], win, tags: false, ring: p.i, ruler: true, sel: p.i}), null); MCT.set(k, cv); }
+      const y = y0 + (hh - h) / 2; c.fillStyle = '#000'; c.fillRect(x, y, w, h); if (cv && cv.width) { c.imageSmoothingEnabled = true; c.drawImage(cv, x, y, w, h);
+        const P = M.PLN[pl], f = P.fw(q.c), px = x + (f[0] - P.X0) / .055 / P.W * w, py = y + (P.Z0 - f[2]) / .055 / P.H * h, u = (G.t * .6) % 1; c.save(); c.strokeStyle = 'rgba(255,209,102,' + (.85 * (1 - u)).toFixed(2) + ')'; c.lineWidth = 3; c.beginPath(); c.arc(px, py, 20 + 30 * u, 0, 7); c.stroke(); c.restore(); }
+      G.text(x + w / 2, y0 + hh + 24, {ax: 'Axial', cor: 'Coronal', sag: 'Sagittal'}[pl], {fs: 17, raw: 1, col: '#a9c6d3'}); x += w + 24; }
+    title(G, p.title);
+  };
   // replay one of the existing close-up scenes (cellscn.js, devscn.js) up to step p.at; p.tx plays its treatment
   A.b_scn = (G, p) => {
     const s = (window.CellScenes || []).find(x => x.id === p.id); if (!s) return A.b_check(G, {icon: '🧠', items: p.items || [], title: p.title});
@@ -1181,7 +1195,8 @@
   function build(id) {
     const S = safe(() => SC, null); if (!S || !id || S.pid !== id) return null;
     const btns = [...document.querySelectorAll('#ivs .iv')];
-    if (cache.id === id && cache.n === btns.length && cache.v) return cache.v;
+    const rev = S.type === 'mix' ? S._mixk + '|' + S.anticoag + '|' + JSON.stringify(S.pt || 0) + '|' + S.t.toFixed(1) : '';
+    if (cache.id === id && cache.n === btns.length && cache.v && cache.rev === rev) return cache.v;
     const r = (window.BPAT || {})[id], V = safe(() => window.BVITALS.vitalsNow(), null) || {}, ai = S.ai || {}, T = S.title || 'This case';
     const o = own7(plan(S), S); if (!o.cause) return null;
     const finds = (ai.findings || []).slice(0, 6), teach = (ai.teaching || []).slice(0, 5), gcs = safe(() => gcsNow(), null), nih = S.kind === 'ischemic' ? safe(() => nihN(), null) : null;
@@ -1193,6 +1208,9 @@
     steps.push(Object.assign({lv: 'Cause', sync: B, three: tv}, o.cause, {role: 'cause'}));
     if (o.cell) steps.push(Object.assign({lv: 'Cell'}, o.cell, {role: 'cell'}));
     if (o.organ) steps.push({t: o.organ.t, lv: 'Brain', role: 'organ', anim: 'b_slice', p: o.organ.p, d: o.organ.d + ' <i>The slice is seen from the feet, like a CT: the patient\'s left is on your right.</i>', sync: B, three: tv});
+    // a mix: every injury gets its own step, not only the main one
+    if (S.type === 'mix' && window.MIXD) S.mix.slice(0, 14).forEach((it, i) => { const g = safe(() => window.MIXD.page(S, i), null); if (!g) return;
+      steps.push({t: 'Injury ' + (i + 1) + ' of ' + S.mix.length + ': ' + g.n, lv: 'Injury', role: 'mixone', mi: i, anim: 'b_mixct', p: {i, title: g.n}, sync: B, three: tv, d: '<b>' + g.size.replace(/^./, c => c.toUpperCase()) + (g.x ? ', ' + g.x : '') + '.</b> ' + g.how + (g.where ? ' ' + g.where : ''), li: ['On CT: ' + g.ct, 'Next: ' + g.next, g.act + (g.dp >= .5 ? ' It adds about ' + g.dp.toFixed(0) + ' mmHg of pressure.' : '')]}); });
     if (o.icpAt != null) steps.push({t: 'Pressure inside the skull', lv: 'Pressure', role: 'press', anim: 'b_icp', p: {at: o.icpAt}, d: 'The skull is a closed box holding brain, blood and CSF. A new mass is tolerated at first because CSF and venous blood are squeezed out. When that reserve is used up, a small extra volume gives a <b>large jump in pressure</b>. Perfusion pressure (MAP minus ICP) falls, and brain is pushed through the gaps in the dura: herniation.', li: ['Normal ICP 5 to 15 mmHg; treat above 22', 'Perfusion pressure goal 60 to 70 mmHg']});
     if (o.exam) { const ep = Object.assign({gcs, nihss: nih}, o.exam.p); if (finds.length >= 3 && !o.own) ep.signs = finds;
       steps.push({t: o.exam.t || 'What you find', lv: 'Bedside', role: 'exam', anim: 'b_exam', p: ep, d: o.exam.d, li: gcs != null ? ['Right now in this case: GCS ' + gcs + (nih != null ? ', NIHSS ' + nih : '')] : null}); }
@@ -1208,7 +1226,7 @@
       steps.push({t: 'Treatment: ' + lab, lv: 'Treatment', anim: x[0], p: pp, d: f(x[2]) + ' <button type="button" class="wbdo" data-i="' + k + '">▶ Show it on the 3D brain</button>', li: x[0] === 't_drug' && pp.items ? pp.items : null, warn, tx: k}); });
     const wl = teach.length ? teach : (DEFWATCH[S.kind] || DEFWATCH.emerg);
     steps.push(Object.assign({t: 'What to watch next', lv: 'Next hours', anim: 'trend', li: wl.slice(0, 5)}, o.watch || {p: TREND.icp, d: ''}));
-    cache = {id, n: btns.length, v: {title: T, steps}};
+    cache = {id, n: btns.length, rev, v: {title: T, steps}};
     return cache.v;
   }
   // the 3D brain follows the steps that are about the lesion itself
