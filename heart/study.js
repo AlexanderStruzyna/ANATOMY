@@ -1,6 +1,8 @@
 // Study notes per case: how the condition progresses over time (some stages change the 3D heart and monitor),
 // and which drugs to choose or avoid, with the reason. Typical adult teaching content; follow local protocols.
+import {STUDY6} from './scen6.js?v=384';
 export const STUDY = {
+  ...STUDY6,
   normal:{course:[
     {when:'Every beat', text:'Sinus node fires, atria contract (P wave), AV node delays about 0.1 s, ventricles contract (QRS), then relax (T wave). About 70 mL is ejected per beat, around 5 L/min.'},
     {when:'With age', text:'The LV stiffens and relies more on the atrial kick; the conduction system fibroses (rising risk of AF and heart block); the aortic valve may calcify.'}],

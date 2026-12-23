@@ -441,6 +441,8 @@ function hdTable(st) {
     ['PA pressure', `${v.pas}/${v.pad}`, '15-30/4-12', v.pas > 30 ? 'hi' : ''], ['PAOP (wedge)', v.paop, '6-12', v.paop > 15 ? 'hi' : v.paop < 6 ? 'lo' : ''],
     ['Cardiac output', v.co ?? '', '4-8 L/min', v.co < 4 ? 'lo' : v.co > 8 ? 'hi' : ''], ['Cardiac index', v.ci, '2.5-4', v.ci < 2.2 ? 'lo' : v.ci > 4 ? 'hi' : ''],
     ['SVR', v.svr ?? '', '800-1200', v.svr > 1300 ? 'hi' : v.svr < 800 ? 'lo' : ''], ['SvO₂', (v.svo2 ?? '') + '%', '60-75', v.svo2 < 60 ? 'lo' : v.svo2 > 78 ? 'hi' : '']];
+  const kd = cur?.kid;   // a baby or child: usual ranges for the age, and no adult-size liters per minute
+  if (kd) { const [h0, h1] = kd.hr; Object.assign(rows[0], [rows[0][0], v.hr || '0', `${h0}-${h1}`, v.hr > h1 ? 'hi' : v.hr < h0 ? 'lo' : '']); Object.assign(rows[1], [rows[1][0], rows[1][1], `MAP ${kd.map}+`, map < kd.map ? 'lo' : '']); rows.splice(8, 1); rows.splice(6, 1); rows.push(['Breaths per minute', v.rr, kd.rr, v.rr > +kd.rr.split('-')[1] ? 'hi' : '']); }
   t.innerHTML = ''; rows.forEach(r => t.append(el('tr', {}, el('td', {}, r[0]), el('td', {class:r[3]}, String(r[1])), el('td', {}, r[2]))));
 }
 

@@ -101,6 +101,8 @@
         case 'lowv': return beat(ph) * .35;
         case 'pea': return beat(ph);
         case 'bigem': return n % 2 ? beat(ph, {noP: true, wide: true, neg: true}) : beat(ph);
+        case 'bidir': return beat(ph, {noP: true, wide: true, neg: n % 2 === 1});
+        case 'pause': return n % 6 > 2 ? 0 : beat(ph);
         case 'inv': return beat(ph, {inv: true});
         default: return beat(ph);
       }
@@ -644,7 +646,9 @@
   const DEVK = {pacefail: 'pacefail', oversense: 'oversense', undersense: 'undersense', icdshocks: 'icd', tavrchb: 'tavrchb'};
   const ART = s => { const c = (s.vis?.clot || [])[0] || Object.entries(s.vis?.inf || {}).sort((a, b) => b[1] - a[1])[0]?.[0]; return {lad: 'LAD', lcx: 'Circumflex', rca: 'Right coronary'}[c] || 'Coronary'; };
   const TERR = {lad: [.2, 1.6], lcx: [-1.2, .2], rca: [1.4, 2.6]};
+  const H6 = window.HEART6 || {m: {}, stage: {}, pat: {}, chd: {}};
   function mechOf(s) {
+    const x = H6.m[s.id]; if (x) return {a: x.a, p: Object.assign({}, x.p), d: x.d, key: s.id};
     const key = BYID[s.id] || (s.g === 'Arrhythmias' ? 'af' : s.g === 'Cardiac arrest' ? 'pea' : s.g === 'Acute coronary syndromes' ? 'stemi' : 'pump');
     const [a, p0, d0] = MECH[key] || MECH.pump; const p = Object.assign({}, p0); let d = d0;
     if (a === 'cor_occl') p.art = ART(s);
@@ -660,9 +664,10 @@
     return {dil: v.dil || [0, 0, 0, 0], eff: v.eff || 0, col: v.col || 0, sept: v.sept || 0, inf: v.inf, kin, rvd: v.rvd || 0, rate: Math.min(160, (st?.vit?.hr ?? s.vit?.hr) || 75),
       jets: {as: v.sten, ms: v.mst, ar: v.areg, mr: v.mr || v.mvp}, vsd: v.vsd ? 1 : 0, clot: v.laa ? 'laa' : null, veg: v.vegao ? 'ao' : v.veg ? 'tv' : null, qa: v.qa, flow: (st?.vit?.co ?? s.vit?.co ?? 5) / 5};
   }
-  const PAT = id => ({afrvr: 'af', postopaf: 'af', holiday: 'af', storm: 'af', wpwaf: 'af', mat: 'af', ms: 'af', hfpef: 'af', aflutter: 'flutter', svt: 'svt', svtwpw: 'svt', vtpulse: 'vt', lvaneur: 'vt', arvc: 'vt', sarcoid: 'vt', icdshocks: 'vt', vf: 'vf', commotio: 'vf', pronearrest: 'vf', brugada: 'vf', pmvt: 'vf', tdp: 'tdp', asystole: 'asys', pea: 'pea', pregarrest: 'pea', hyperkarrest: 'peak', chb: 'chb', lyme: 'chb', tavrchb: 'chb', mob2: 'mob2', wenck: 'wenck', hyperk: 'peak', 'brady-drugs': 'peak', hypok: 'u', hypoca: 'longqt', lqt: 'longqt', hypercal: 'shortqt', digoxin: 'stdep', tca: 'lbbb', last: 'lbbb', tr: 'af', devinfect: 'paced', hypothermia: 'osborn', pacefail: 'nocap', undersense: 'paced', oversense: 'asys', pericarditis: 'stemi', bigeminy: 'bigem', wellens: 'inv', nstemi: 'stdep', type2mi: 'stdep', stableangina: 'stdep', sgarb: 'lbbb', amyloid: 'lowv', myxed: 'lowv', tamponade: 'lowv'})[id];
+  const PAT = id => H6.pat[id] || ({afrvr: 'af', postopaf: 'af', holiday: 'af', storm: 'af', wpwaf: 'af', mat: 'af', ms: 'af', hfpef: 'af', aflutter: 'flutter', svt: 'svt', svtwpw: 'svt', vtpulse: 'vt', lvaneur: 'vt', arvc: 'vt', sarcoid: 'vt', icdshocks: 'vt', vf: 'vf', commotio: 'vf', pronearrest: 'vf', brugada: 'vf', pmvt: 'vf', tdp: 'tdp', asystole: 'asys', pea: 'pea', pregarrest: 'pea', hyperkarrest: 'peak', chb: 'chb', lyme: 'chb', tavrchb: 'chb', mob2: 'mob2', wenck: 'wenck', hyperk: 'peak', 'brady-drugs': 'peak', hypok: 'u', hypoca: 'longqt', lqt: 'longqt', hypercal: 'shortqt', digoxin: 'stdep', tca: 'lbbb', last: 'lbbb', tr: 'af', devinfect: 'paced', hypothermia: 'osborn', pacefail: 'nocap', undersense: 'paced', oversense: 'asys', pericarditis: 'stemi', bigeminy: 'bigem', wellens: 'inv', nstemi: 'stdep', type2mi: 'stdep', stableangina: 'stdep', sgarb: 'lbbb', amyloid: 'lowv', myxed: 'lowv', tamponade: 'lowv'})[id];
   // ---------------------------------------------------------------- treatments: label → animation
   function txAnim(t, s) {
+    if (t.wa) return [t.wa[0], Object.assign({}, t.wa[1])];
     const L = t.label;
     const R = [
       [/PCI|stent|angiograph|cath lab/i, 'tx_pci', {}], [/thromboly|alteplase|tenecteplase/i, 'tx_lysis', {}],
@@ -698,7 +703,7 @@
     if (m.a === 'cor_occl' && !['stable', 'kawasaki'].includes(m.key)) { const c0 = (s.vis?.clot || [])[0] || Object.entries(s.vis?.inf || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'lad'; const tr = TERR[c0] || TERR.lad;
       steps.push({t: 'Inside the heart muscle', lv: 'Tissue level', anim: 'myo_isch', p: {a0: tr[0], a1: tr[1]}, d: 'Within seconds of losing flow the muscle switches to anaerobic metabolism: ATP falls, lactate and H⁺ build up and contraction stops (the wall goes still: hypokinesis). The Na/K pump fails, calcium floods in and, after about 20 to 40 minutes, cells start to die, first under the endocardium and then outward toward the epicardium over 3 to 6 hours. Dying cells leak troponin. Potassium leaking from injured cells changes the ST segment on the ECG.', three: 'The pale area on the 3D heart is the infarcting territory', sync: {tx: -1, focus: true, see: false}}); }
     const h4 = h4From(s);
-    steps.push({t: 'What it does to the heart as a pump', lv: 'Organ level', anim: 'heart4', p: Object.assign({}, h4, {title: 'The four chambers in this patient: ' + s.title.split('(')[0].trim(), side: [[`CO ${v.co ?? '--'} L/min (normal 4–8)`, '#ffd7a8'], [`CVP ${v.cvp ?? '--'} · PAOP ${v.paop ?? '--'} mmHg`, '#cfe0ec'], [`SVR ${v.svr || '--'} · SvO₂ ${v.svo2 ?? '--'}%`, '#cfe0ec']]}), d: 'Blue beads are deoxygenated blood (right heart to the lungs), red beads oxygenated blood (left heart to the body). ' + (s.find || []).slice(0, 2).join('. ') + '.', three: 'The 3D heart shows this step, with blood flow on', sync: {tx: -1, see: true, flow: true}});
+    steps.push({t: 'What it does to the heart as a pump', lv: 'Organ level', anim: 'heart4', p: Object.assign({}, h4, {title: 'The four chambers in this patient: ' + s.title.split('(')[0].trim(), side: [[s.kid ? `Cardiac index ${v.ci ?? '--'} L/min/m² (normal 2.5–4)` : `CO ${v.co ?? '--'} L/min (normal 4–8)`, '#ffd7a8'], [`CVP ${v.cvp ?? '--'} · PAOP ${v.paop ?? '--'} mmHg`, '#cfe0ec'], [s.kid ? `SvO₂ ${v.svo2 ?? '--'}% · SpO₂ ${v.spo2 ?? '--'}%` : `SVR ${v.svr || '--'} · SvO₂ ${v.svo2 ?? '--'}%`, '#cfe0ec']]}), d: 'Blue beads are deoxygenated blood (right heart to the lungs), red beads oxygenated blood (left heart to the body). ' + (s.find || []).slice(0, 2).join('. ') + '.', three: 'The 3D heart shows this step, with blood flow on', sync: {tx: -1, see: true, flow: true}});
     (sd.course || []).slice(0, 3).forEach((c, i) => steps.push({t: 'How it progresses: ' + c.when, lv: 'Over time', anim: i === 0 && m.a !== 'heart4' ? 'heart4' : 'heart4', p: Object.assign({}, h4From(s, c.set), {title: c.when + ': ' + c.text.split('.')[0]}), d: c.text, three: c.set ? 'The 3D heart and monitor change to this stage' : null, sync: {stage: i}}));
     const comp = /shock|tamponade|pe$|hypovol|septic|anaph|cshock/i.test(m.key + s.g + s.id) || (v.sbp && v.sbp < 95);
     if (comp || m.a === 'pump') steps.push({t: 'How the body reacts', lv: 'Whole body', anim: 'reflex', p: {sensor: 'Baroreceptors sense low pressure', hr: Math.min(150, v.hr || 100), vaso: !/septic|anaph|vasopleg|mediast/.test(s.id), breath: (v.spo2 || 98) < 94, title: /septic|anaph|vasopleg|mediast/.test(s.id) ? 'Baroreflex and the stress response try to hold BP while vessels stay dilated' : 'Baroreflex and neurohormones defend blood pressure, at a cost', lines: ['Sympathetic drive: faster, stronger heart; arterioles and veins constrict', 'Renin-angiotensin-aldosterone and ADH: kidneys hold salt and water', 'Helps BP short term; raises afterload and congestion if the pump is failing']},
@@ -709,6 +714,7 @@
     const last = s.tx?.length ? s.tx[Math.min(4, s.tx.length - 1)].set?.vit || {} : {};
     steps.push({t: 'What to watch, and which drugs to avoid', lv: 'Course', anim: 'trend', p: {series: [{n: 'HR', col: '#5fe08a', a: v.hr || 75, b: last.hr || Math.max(60, Math.min(100, v.hr || 75)), lo: 0, hi: 200}, {n: 'SBP', col: '#ff9ab0', a: v.sbp || 110, b: last.sbp || Math.max(100, Math.min(140, v.sbp || 110)), lo: 0, hi: 220}, {n: 'SpO₂', col: '#5fd0ff', a: v.spo2 || 97, b: last.spo2 || Math.max(94, v.spo2 || 97), lo: 50, hi: 100, unit: '%'}], marks: (s.tx || []).slice(0, 5).map((t, i, a) => ({n: t.label.split(/[,(]/)[0].trim(), at: (i + 1) / (a.length + 1.5)}))},
       d: (s.watch || []).length ? '<b>Watch for:</b>' : '', li: (s.watch || []).slice(0, 4).concat((sd.use || []).slice(0, 2).map(x => '✓ ' + x)), warn: (sd.avoid || []).length ? '<b>Avoid or use with care:</b><br>' + sd.avoid.slice(0, 3).join('<br>') : null, sync: {keep: true}});
+    if (H6.chd[id]) for (const st of steps) if (st.anim === 'heart4') { st.anim = 'chd6'; st.p = {kind: H6.chd[id], mode: 'open', title: st.p.title}; }
     return {title: s.title, steps};
   }
   // ---------------------------------------------------------------- move the 3D heart with the steps
@@ -723,6 +729,7 @@
   const ARTN = {LAD: ['lad', 'LAD'], RCA: ['rca', 'Right coronary artery'], LCx: ['lcx', 'Circumflex artery']};
   // How the 3D heart shows each kind of problem: which cutaway or view, which layers, what is labeled and what the colors mean.
   function stageOf(s, organ) {
+    if (H6.stage[s.id]) return H6.stage[s.id];
     const {a, p, key} = mechOf(s), k = p.kind, f = (cut, tags, cap, keys = FLOWK) => ({cut, flow: true, tags, cap, keys}), w = (tags, cap, view) => ({see: true, cond: true, view: view || 'front', tags, cap, keys: WIRE});
     const pump4 = f('4ch', [['cLV', 'Left ventricle'], ['cRV', 'Right ventricle']], 'Cut open from the front: right heart on the left of the picture, left heart on the right. Watch how far the walls move in.');
     if (a === 'cor_occl') { if (organ) return Object.assign(pump4, {cap: 'Cut open: the wall fed by the diseased artery squeezes less than the rest.', keys: [...FLOWK, [PALE, 'Muscle short of blood']]});
@@ -765,6 +772,7 @@
     if (y.focus) { const f = sim.focusKey?.(); if (f) sim.focusOn?.(f, null, true); else sim.goView(s.view || 'front'); } else if (y.view) sim.goView(y.view);
   }
   function closed() { const sim = window.__sim; sim?.callouts?.([]); sim?.caption?.(null); }
+  if (H6.anims) Object.assign(A, H6.anims({ecgFn, lbl, clamp}));
   const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, reset: () => {}, closed, unfollow: closed}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();
