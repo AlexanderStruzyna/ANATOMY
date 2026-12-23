@@ -256,6 +256,18 @@ P = {
 'xdavf': (62,'M','piano tuner','leg vein clot 2 years ago',144,82,78,15,98,36.7,109,''),
 'xpcnsl':(68,'F','retired botanist','well until 6 weeks ago; high blood pressure',136,78,80,15,97,36.8,112,''),
 'xadem': (7,'F','second-grader','cold 2 weeks ago, vaccines up to date, 51 lb (23 kg)',106,62,122,25,98,38.4,97,''),
+'xmigr': (29,'F','violin teacher','migraine since age 14; takes a combined estrogen pill',124,78,82,15,99,36.7,92,''),
+'xtens': (41,'M','tax accountant','none',124,80,74,14,99,36.6,95,''),
+'xclus': (36,'M','night baker','same attacks two springs ago; smokes half a pack a day',142,86,78,18,98,36.7,98,''),
+'xfoce': (26,'F','florist','40-minute seizure with fever at age 2',116,72,76,14,99,36.7,90,''),
+'xetre': (63,'F','choir director','father had shaking hands; mild asthma as a child',138,80,72,14,98,36.6,99,''),
+'xtga':  (61,'F','ceramics teacher','migraine in her thirties',158,86,80,16,98,36.5,104,''),
+'xsih':  (42,'F','warehouse supervisor','very flexible joints, otherwise well',122,76,82,15,99,36.7,94,''),
+'xchia': (24,'F','flight attendant','none',118,72,74,14,99,36.7,91,''),
+'xnarc': (19,'M','engineering student','flu 10 months ago',120,74,66,14,99,36.6,93,''),
+'xfebr': (1.5,'F','toddler','cold since this morning, vaccines up to date, 24 lb (11 kg); father had febrile seizures',102,60,172,36,91,39.6,108,''),
+'xabsn': (7,'F','second-grader','none; 53 lb (24 kg)',100,62,88,20,99,36.8,88,''),
+'xspas': (0.5,'M','infant','treated for reflux for 3 weeks; 17 lb (7.7 kg)',88,52,128,32,99,36.8,84,''),
 }
 import json, os, re
 here = os.path.dirname(os.path.abspath(__file__))

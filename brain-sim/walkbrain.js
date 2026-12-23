@@ -610,7 +610,7 @@
       if (s.at === 'enz') { c.save(); c.translate(780, 310); c.rotate(G.t * (1 - f) * 2); c.fillStyle = G.mix('#ff8a5a', '#6a7a8a', f); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 26, .5, TAU - .5); c.fill(); c.restore(); lbl(G, 780, 310, 'Clearing enzyme', 880, 230); }
       if (s.at === 'reup') for (const x of [290, 710]) { c.fillStyle = G.mix('#d8c070', '#6a7a8a', f); c.fillRect(x - 14, 228, 28, 30); } }
     G.bar(905, 215, 40, 130, fire, s.inh || fire < s.f0 ? G.mix('#ff5a5a', '#5fe08a', 1 - fire) : '#5fe08a', s.barl || 'Next cell fires');
-    lbl(G, 440, 140, s.nt + ' packed in vesicles', 150, 222); lbl(G, 500, 400, s.inh ? 'GABA-A receptor: a chloride channel' : s.recl || 'Receptors on the next neuron', 250, 520); if (s.note) lbl(G, 620, 470, s.note, 540, 580, f);
+    lbl(G, 440, 140, s.nt + ' packed in vesicles', 150, 222); lbl(G, 500, 400, s.inh ? 'GABA-A receptor: a chloride channel' : s.recl || 'Receptors on the next neuron', 250, 520); if (p.note ?? s.note) lbl(G, 620, 470, p.note ?? s.note, 540, 580, f);
     title(G, p.title || s.title);
   };
   // the gut makes ammonia; p.tx 'lact' traps and flushes it, 'rifx' thins out the bacteria that make it

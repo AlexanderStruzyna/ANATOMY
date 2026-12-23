@@ -3,13 +3,13 @@ import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=384';
 import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=384';
-import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=384';
+import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=399';
 import {TID} from './tidbits.js?v=384';
 import {IMG, imgsFor} from './images.js?v=384';
 import {popup} from './xsec.js?v=384';
 import {XCATS, XP} from './examdata.js?v=384';
-import * as STG from './stage3d.js?v=384';
-import {ACT} from './stagecases.js?v=384';
+import * as STG from './stage3d.js?v=399';
+import {ACT} from './stagecases.js?v=399';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
@@ -138,7 +138,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') stageOff(); else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=384').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=384').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') stageOff(); else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=399').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=399').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -173,7 +173,7 @@ export function loadCase(id, opts = {}) {
   setMap('none'); if (APP.cut && !opts.keepCut) setSpineCut(false);
   if (APP.tab !== 'exam') stageOn(c, {noView:opts.noView}); else if (c.view && !opts.noView) caseView(c);
   import('./xsec.js?v=384').then(m => m.refresh(APP));
-  if (APP.tab === 'chal') import('./treat.js?v=384').then(m => m.renderTreat(APP));
+  if (APP.tab === 'chal') import('./treat.js?v=399').then(m => m.renderTreat(APP));
   if (opts.jump) jumpToCase();
   import('./keys.js?v=384').then(m => m.refreshKey(APP)).catch(() => {});
 }
@@ -188,7 +188,7 @@ function renderCaseBox() {
     innerWidth <= 960 ? el('button', {class:'btn sm', on:{click:() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'})}}, '👁 See the body') : null,
     el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=384').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
-  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=384').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
+  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=399').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
     el('button', {class:'btn go', on:{click:() => { stageOn(c); if (innerWidth <= 960) $('#stage').scrollIntoView({block:'start', behavior:'smooth'}); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),

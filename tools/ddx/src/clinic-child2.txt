@@ -1,0 +1,314 @@
+# Differentials for the clinic and child cases added 2026-12-23 (nerves, mental health, brain). US English, US units.
+
+## depress | Tired, sleepless and low for months
+@ nervous-system: x8_mdd
+- Major depression | Two weeks or more of low mood or no pleasure plus four other signs, on most days.
+- !Bipolar depression | Past days of high energy with little need for sleep, early onset, family history. An antidepressant alone can trigger mania.
+- !Low thyroid | Cold, constipated, slow pulse, high TSH.
+- Sleep apnea | Snoring, waking unrefreshed, morning headache.
+- Anemia or vitamin B12 lack | Pale, short of breath on stairs, tingling feet; blood count and B12.
+- Grief | Comes in waves tied to the loss; self-worth is kept.
+- Early Parkinson disease or dementia | Slowness, small handwriting, lost smell, memory tested by someone else.
+= PHQ-9 with a direct talk, a normal TSH, and no past mania.
+* Always ask about suicide and about past highs before writing the prescription.
+
+## suirisk | "It would be easier not to wake up"
+@ nervous-system: x8_suic
+- Suicidal thoughts without a plan or intent | No method chosen, wants help, agrees to steps. A safety plan and early contact can be enough.
+- !Suicidal intent with a plan or a recent attempt | A method, a time, goodbye messages. Constant observation and urgent psychiatric care.
+- !Alcohol or drug intoxication | Lowers restraint within minutes. Reassess when sober, never discharge on the first answer.
+- !Delirium or psychosis | Confused, or voices giving orders. Needs a medical work-up and a safe room.
+- Wish for death in serious illness | Ready to die but no wish to act. Treat pain and depression, and talk about goals.
+- Self-injury without wish to die | Used to relieve tension. It still raises later suicide risk.
+= Direct questions about thoughts, plan, intent, past attempts and access to means.
+* In the US, call or text 988.
+
+## mania | High, sleepless and spending
+@ nervous-system: x8_mania
+- Bipolar mania | A week or more of high or irritable mood with little need for sleep, clear change from usual.
+- !Stimulant or cocaine use | Wide pupils, fast heart, positive drug screen, gone in days.
+- !Overactive thyroid | Tremor, weight loss, warm skin, low TSH.
+- !Steroid-induced mood change | Began days after high-dose prednisone.
+- !Delirium or encephalitis | Attention comes and goes, fever, seizures.
+- Schizophrenia | Voices and false beliefs also when the mood is normal.
+- ADHD | Lifelong and steady, not in episodes.
+= An episode with less NEED for sleep and a normal drug screen and TSH.
+* Stop the antidepressant first.
+
+## psychosis | Hearing voices for the first time
+@ nervous-system: x8_psychosis
+- Schizophrenia | Six months or more of decline, voices, false beliefs, awake and oriented.
+- Schizophreniform or brief psychotic disorder | The same picture for under 6 months or under 1 month.
+- !Drug-induced psychosis | Cannabis, stimulants, steroids or hallucinogens; clears in days to weeks.
+- !Autoimmune encephalitis (NMDA receptor) | Seizures, odd face movements, fever, unstable pulse; CSF antibodies.
+- !Delirium | Attention drifts, worse at night, sick body.
+- Bipolar disorder or depression with psychosis | Voices only during the mood episode, matching the mood.
+- HIV, syphilis, Wilson disease | Simple blood tests; tremor or liver disease in a young person.
+= Clear consciousness, months of change, and a clean medical and drug work-up.
+* Seizures, fever or strange movements: think encephalitis, not psychiatry.
+
+## panic | Racing heart and fear of dying
+@ nervous-system: x8_anx
+- Panic attacks with generalized anxiety | Peak in 10 minutes, tingling, worry between attacks, normal tests.
+- !Supraventricular tachycardia | Switches on and off like a light, regular, often over 150 a minute.
+- !Pulmonary embolism | Short of breath that stays, low oxygen, risk factors, painful leg.
+- !Acute coronary syndrome | With exertion, risk factors, ECG changes, troponin.
+- Overactive thyroid | Weight loss, tremor, low TSH.
+- Low glucose | Sweaty and hungry, on insulin or a sulfonylurea; better with sugar.
+- Pheochromocytoma | Headache, sweating, very high blood pressure in spells.
+- Alcohol or benzodiazepine withdrawal | Tremor, hours to days after the last dose.
+= One good normal work-up plus a story of fear that peaks and passes.
+* Repeated tests feed the fear.
+
+## ptsd | Nightmares after the ICU
+@ nervous-system: x8_ptsd
+- PTSD | More than a month of reliving, avoiding, dark mood and being on guard.
+- Acute stress disorder | The same within the first month.
+- Major depression | Low mood without flashbacks; often together with PTSD.
+- !Lasting delirium or brain injury | Poor attention and memory on testing.
+- Panic disorder | Attacks without a link to the memory.
+- Sleep apnea or REM sleep behavior disorder | Snoring, or acting out dreams by kicking and shouting.
+- Alcohol use | Taken to sleep, makes nightmares worse.
+= Symptoms tied to the event for over a month, PCL-5 about 31 to 33 or more.
+* A missed clinic visit can be avoidance.
+
+## oud | Asking for help with opioids
+@ nervous-system: x8_oud
+- Opioid use disorder | Two or more of 11 criteria: loss of control, craving, harm, use in spite of harm.
+- Physical dependence on prescribed opioids | Tolerance and withdrawal only, taken as directed. Not a use disorder.
+- Undertreated pain | Asking for more stops when the pain is treated.
+- !Withdrawal from alcohol or benzodiazepines | Tremor, confusion, seizures, fever. Dangerous; can run together.
+- !Infection from injecting | Fever, new murmur, back pain, hot swollen skin.
+- Depression or PTSD | Often underneath. Treat both.
+= DSM-5 criteria taken from a talk without judgment.
+* Start buprenorphine today; counseling can follow.
+
+## anorexia | A runner who fainted, pulse 34
+@ nervous-system: x8_an
+- Anorexia nervosa | Restricts food, fears weight gain, does not see the danger. Slow pulse, cold.
+- Athlete's slow pulse | Well fed, normal periods, normal blood pressure, pulse rises normally.
+- !Adrenal insufficiency | Dark skin, low sodium, HIGH potassium, low blood pressure.
+- !Diabetes type 1 | Weight loss with thirst and a high glucose. With skipped insulin: a dangerous eating disorder.
+- Celiac or Crohn disease | Diarrhea, belly pain, iron lack; wants to eat.
+- !Heart block | Pulse does not follow activity; ECG.
+- Overactive thyroid | Weight loss with a FAST pulse.
+= Weight loss with fear of gaining, a slow pulse and low temperature.
+* Normal blood tests do not mean she is safe.
+
+## catatonia | Silent, still and rigid
+@ nervous-system: x8_cat
+- Catatonia | Held postures, waxy limbs, echoing, mutism; wakes up with lorazepam.
+- !Nonconvulsive status epilepticus | Flickering eyelids, comes and goes; EEG.
+- !Neuroleptic malignant syndrome | Fever, lead-pipe rigidity, high CK, on an antipsychotic.
+- !NMDA receptor encephalitis | Young, seizures, face movements; CSF.
+- Locked-in state | Cannot move but answers with the eyes; MRI of the pons.
+- Severe Parkinson disease | Known disease, missed doses.
+- Quiet delirium | Poor attention, sleepy, no held postures.
+= Better within 10 minutes of lorazepam 1 to 2 mg IV.
+* No haloperidol: it can turn into neuroleptic malignant syndrome.
+
+## adhd | Bright child who cannot finish
+@ nervous-system: x8_adhd
+- ADHD | Since before age 12, at home and at school, for 6 months or more.
+- !Absence seizures | Stares for seconds, cannot be interrupted, in mid-sentence.
+- Poor sleep or sleep apnea | Snoring, tired, restless; ask about bedtime and screens.
+- Hearing or vision loss | Test both first.
+- Learning disorder | Trouble in one subject only.
+- Anxiety, trauma or bullying | Began after an event, worries, stomach aches.
+- Thyroid disease or lead | Fast pulse and weight loss; old house, eats paint.
+= Rating scales from two settings with normal hearing, vision and sleep.
+* Girls with the quiet form are missed for years.
+
+## bppv | Spinning on rolling over in bed
+@ nervous-system: x8_bppv
+- BPPV | Seconds, only on moving the head, positive Dix-Hallpike.
+- Vestibular neuritis | Constant for days, abnormal head impulse, no hearing loss.
+- Ménière disease | 20 minutes to 12 hours with roaring and hearing loss.
+- Vestibular migraine | Minutes to days with light sensitivity and a migraine past.
+- !Stroke of the cerebellum or brainstem | Cannot walk, new headache, double vision, eye beats in changing directions.
+- Low blood pressure on standing | Faint, not spinning; only on standing up.
+= Up-beating, twisting eye movements after a few seconds on Dix-Hallpike.
+* Down-beating eyes that do not tire: image the brain.
+
+## meniere | Hours of vertigo and a roaring ear
+@ nervous-system: x8_men
+- Ménière disease | Attacks of 20 minutes to 12 hours, low-pitch hearing loss, roaring, fullness on one side.
+- Vestibular migraine | Hearing stays the same; light and sound sensitivity.
+- !Vestibular schwannoma | Slow loss of hearing on one side; MRI.
+- !Brainstem TIA (AICA) | Sudden hearing loss and vertigo with other signs, vascular risk.
+- BPPV | Seconds with head movement.
+- Autoimmune inner ear disease or syphilis | Both ears, weeks to months.
+= Low-frequency loss on the audiogram on the side of the roaring.
+* One MRI for every one-sided hearing loss.
+
+## ssnhl | One ear suddenly deaf
+@ nervous-system: x8_ssnhl
+- Sudden sensorineural hearing loss | Normal eardrum, Weber to the GOOD ear.
+- Ear wax or fluid | Weber to the BLOCKED ear, bone louder than air; seen with an otoscope.
+- !Stroke in the AICA territory | Vertigo, weak face, unsteady, vascular risk.
+- !Shingles of the ear | Blisters in the ear, weak face, pain.
+- Vestibular schwannoma | Found in 1 to 3 of 100; MRI.
+- Noise or drug damage | After a concert or with aminoglycosides, cisplatin or high-dose loop diuretics.
+= Weber away from the deaf ear plus an audiogram loss of 30 dB in three neighboring pitches.
+* Steroids now, audiogram this week.
+
+## spinabif | Newborn with a sac on the lower back
+@ nervous-system: x8_sbif
+- Myelomeningocele | Open sac with nerves in it, weak feet, loose anus, full soft spot.
+- Meningocele | Skin-covered sac with fluid only; legs move normally.
+- Closed spina bifida | Dimple, hair tuft or fatty lump; often normal at birth.
+- Sacrococcygeal teratoma | Solid lump at the tailbone, legs normal, high AFP.
+- !Meningitis from a leaking sac | Fever, irritable, bulging soft spot.
+= An open defect with leg weakness below it.
+* Face down, moist sterile cover, no latex.
+
+## cp | Toddler on tiptoe
+@ nervous-system: x8_cp
+- Cerebral palsy | Early birth or early brain injury, stiff legs, never loses skills.
+- !Leukodystrophy or metabolic disease | LOSES skills, worse with each illness.
+- Hereditary spastic paraplegia | Family history, slowly worse, normal brain MRI.
+- !Tumor or lesion of the spinal cord | Bladder trouble, back pain, a level of lost feeling.
+- Dopa-responsive dystonia | Fine in the morning, worse in the evening; cured by levodopa.
+- Duchenne muscular dystrophy | Big calves, climbs up his own legs, high CK, low tone.
+- Habitual toe walking | Can put the heels down when asked; normal reflexes.
+= Fixed stiffness since infancy with an MRI that fits.
+* Lost skills are never cerebral palsy.
+
+## migraura | Zigzag lines, then headache
+@ brain-sim: xmigr
+- Migraine with aura | Spreads slowly over 5 to 60 minutes, shimmering, headache within the hour.
+- !TIA or stroke | Sudden loss, all at once, no shimmer.
+- !Occipital seizure | Colored circles, seconds to 2 minutes, many times.
+- !Artery dissection | Neck pain, small pupil, after a jerk of the neck.
+- !Venous sinus clot | New headache for days, estrogen or pregnancy, swollen discs.
+- Retinal detachment | Flashes and a curtain in ONE eye that stays.
+= Slow march of positive symptoms with a full return to normal.
+* First aura after age 40 to 50 or one that lasts over an hour: image it.
+
+## tensha | Tight band around the head
+@ brain-sim: xtens
+- Tension-type headache | Both sides, pressing, no nausea, not worse on stairs.
+- Migraine | Throbbing, nausea, light sensitive, wants to lie down.
+- Medication overuse headache | Painkillers on more than 10 to 15 days a month.
+- !Giant cell arteritis | Over age 50, jaw pain with chewing, tender temples, high ESR.
+- !Raised pressure or tumor | Worse on waking and lying down, vomiting, swollen discs.
+- !Carbon monoxide | Others at home have it too, better outdoors.
+- Sleep apnea | Dull headache on waking, snoring.
+= Typical story with a normal exam.
+* Ask how many days a month painkillers are taken.
+
+## cluster | Night pain behind one red eye
+@ brain-sim: xclus
+- Cluster headache | 15 minutes to 3 hours, same hour, red watering eye, cannot sit still.
+- !Acute angle-closure glaucoma | Hard eye, cloudy cornea, mid-wide pupil, halos.
+- !Carotid dissection | Constant pain, droopy lid and small pupil that stay.
+- Paroxysmal hemicrania | 2 to 30 minutes, over 5 a day, gone with indomethacin.
+- Trigeminal neuralgia | Electric shocks for seconds, set off by touch.
+- Migraine | Lies still in the dark; hours to days.
+= Restlessness plus tears on one side, in clusters.
+* Oxygen works in 15 minutes.
+
+## focalsz | Staring spells with lip smacking
+@ brain-sim: xfoce
+- Focal seizures from the temporal lobe | Same rising feeling each time, 1 to 2 minutes, confused after.
+- Absence seizures | Child, seconds, no confusion afterward.
+- Functional seizures | Eyes shut, long, waxing and waning, side-to-side shaking.
+- Panic attack | Awake, 10 to 20 minutes, remembers everything.
+- !Fainting or heart rhythm problem | Pale, on standing or exertion, back within seconds; ECG.
+- !Autoimmune encephalitis | New seizures with memory loss or face and arm jerks over weeks.
+- Low glucose | On insulin; sweaty.
+= A phone video plus an EEG with sharp waves.
+* A normal EEG does not rule it out.
+
+## esstrem | Hands that shake when pouring
+@ brain-sim: xetre
+- Essential tremor | Both hands, with action, better with alcohol, runs in families.
+- Parkinson disease | At rest, one side first, slow, small steps and handwriting.
+- !Overactive thyroid | Fine and fast, weight loss, low TSH.
+- Drug tremor | Albuterol, valproate, lithium, SSRIs, tacrolimus, steroids.
+- Cerebellar disease | Worse close to the target, unsteady walk, slurred speech.
+- !Wilson disease | Under age 40, liver disease, low ceruloplasmin.
+= Action tremor of both arms for over 3 years with nothing else.
+* Watch the hands in the lap and then with a cup.
+
+## tga | Same question every two minutes
+@ brain-sim: xtga
+- Transient global amnesia | Only new memory lost, knows who she is, under 24 hours.
+- !Stroke of the hippocampus or thalamus | Another sign, or memory does not return.
+- !Temporal lobe seizure | Under an hour, repeated, often on waking.
+- Low glucose | Check it first.
+- Concussion | A blow to the head.
+- Alcohol or sedative blackout | Drug or drink taken.
+- Psychological memory loss | Forgets own name, after stress.
+= A witness, normal exam, and return to normal within 24 hours.
+* MRI dots show after 24 to 72 hours.
+
+## csfleak | Headache only when upright
+@ brain-sim: xsih
+- Spontaneous CSF leak | Worse within minutes of standing, gone lying flat, muffled hearing.
+- Headache after lumbar puncture or epidural | Same pain with a clear cause.
+- POTS | Pulse rises by 30 or more on standing.
+- Chiari malformation | Cough headache; tonsils low without the other signs.
+- !Venous sinus clot | Constant, worse lying down; can also complicate a leak.
+- !Meningitis | Fever, stiff neck, ill.
+- !Subdural hematoma that needs surgery | Shift, thick, getting drowsy. Look for a leak in anyone young with fluid on both sides.
+= Bright thick dura and a low brain on contrast MRI, or a leak on spine imaging.
+* Lying down cures the headache: ask.
+
+## chiari | Cough headache at the back of the head
+@ brain-sim: xchia
+- Chiari malformation type I | Seconds after a cough, tonsils over 5 mm low, pointed.
+- Primary cough headache | Same pain, normal MRI, over age 40, helped by indomethacin.
+- !Tumor in the back of the skull | Vomiting, unsteady, swollen discs.
+- CSF leak | Low tonsils from sagging; upright headache.
+- Raised pressure without a tumor | Tonsils pushed down, swollen discs.
+- !Aneurysm or bleed | Sudden and worst ever.
+- Carpal tunnel syndrome | Hand tingling at night, no lost pain over the shoulders.
+= MRI of brain and spine with low tonsils and blocked flow.
+* Burns without pain: look for a syrinx.
+
+## narcolepsy | Knees give way when laughing
+@ brain-sim: xnarc
+- Narcolepsy type 1 | Sleepy for months, cataplexy, low orexin.
+- Too little sleep | Catches up on weekends, no cataplexy. By far the commonest.
+- Sleep apnea | Snoring, overweight, pauses in breathing.
+- Idiopathic hypersomnia | Long naps that do not refresh, no REM on the nap test.
+- !Fainting | Pale, loses awareness, on standing.
+- !Atonic seizures | Loses awareness, drops at any time.
+- Depression, sedating drugs, cannabis | History and drug screen.
+= Nap test: 8 minutes or less with REM in two naps.
+* Fully awake while collapsing: that is cataplexy.
+
+## febrsz | Seizure with a fever in a toddler
+@ brain-sim: xfebr
+- Simple febrile seizure | 6 months to 5 years, both sides, under 15 minutes, once in 24 hours, soon well.
+- !Bacterial meningitis | Stays drowsy, stiff neck, bulging soft spot, rash that does not fade.
+- !HSV encephalitis | One-sided seizure, strange behavior, does not wake up.
+- !Low glucose or low sodium | Check glucose during every seizure; watery formula.
+- Shaking chills | Awake and looks at you.
+- Epilepsy set off by fever | Long or one-sided seizures again and again (Dravet syndrome).
+- !Head injury, including abuse | Bruises, a story that does not fit.
+= A child who is playing again within an hour or so.
+* Look for the source of the fever.
+
+## absence | Child who switches off for seconds
+@ brain-sim: xabsn
+- Childhood absence epilepsy | 5 to 15 seconds, many a day, brought on by deep breathing.
+- Daydreaming or ADHD | Stops when touched or called; in boring moments.
+- Focal seizures | Over 30 seconds, lip smacking, confused after.
+- Juvenile myoclonic epilepsy | Teenager, morning jerks.
+- Tics | Awake, can hold them back for a time.
+- Glucose transporter deficiency | Starts before age 4, worse when fasting; low CSF glucose.
+= 3 per second spike and wave.
+* Three minutes of deep breathing in the office is a free test.
+
+## infspasm | "Colic" in clusters on waking
+@ brain-sim: xspas
+- !Infantile spasms | Clusters of sudden folding on waking, loses smiles, chaotic EEG.
+- Colic or reflux | Long crying after feeds, no clusters, develops normally.
+- Benign sleep jerks | Only asleep, stop on waking, arms and legs only.
+- Startle reflex | Set off by noise, gone by 4 to 6 months.
+- Shuddering spells | Like a chill, awake, normal EEG.
+- !Low calcium, low glucose or lack of vitamin B6 | Blood tests; pyridoxine trial if it does not settle.
+= Hypsarrhythmia or a recorded spasm on video EEG.
+* EEG within a day: weeks matter.
