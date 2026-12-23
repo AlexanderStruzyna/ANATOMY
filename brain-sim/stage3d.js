@@ -47,6 +47,54 @@
   const seciStale = () => { if (typeof SECI !== 'undefined') SECI.tk = ''; };
   { const _p = paint; paint = function () { if (!st.on) return _p(); withG(() => { _p(); if (SC.kind === 'sah') PM.sahMat.opacity *= st.amp; }); seciStale(); }; }
   { const _a = applyMass; applyMass = function (f) { if (!st.on) return _a(f); const sw = st.g && st.g.swell; if (sw) MASSKINDS.add('ischemic'); try { withG(() => _a(f)); } finally { if (sw) MASSKINDS.delete('ischemic'); } }; }
+  // ---------------------------------------------------------------- the side menu follows the step
+  // The side menu sits beside the walkthrough so the vitals, ICP and CPP can be watched. While an act plays a moment of the case (the strip under the brain
+  // shows its time and numbers), the Vitals boxes and the pupils line show that same moment. A still act (the patient, a treatment shown without the clock)
+  // leaves the open case's own numbers in place.
+  // How the numbers are read: the panel's own drawing code runs once on the ghost, into an empty stand-in for the panel, the way the trend chart reads its
+  // look-ahead (TRD.busy keeps that pass out of the trend). The real panel is lifted out for that moment and put back untouched, so nothing else in the side
+  // menu is redrawn (redrawing it made the chips under the case name blink off while a step played).
+  const VF = {sig: '', at: 0, n: 0, got: null, key: '', shown: false, chain: null};
+  const vfOn = () => st.on && !!st.g && !!st.act && !st.act.still && innerWidth > 900 && typeof TRD !== 'undefined' && !TRD.busy;
+  const vfSig = () => [VF.n, st.g.t.toFixed(4), st.amp.toFixed(2), st.g.swell ? 1 : 0].join();
+  function vfClear() { const el = $('#clin'); VF.shown = false; VF.key = ''; if (!el) return; el.querySelectorAll('.s3v,.s3vt').forEach(n => n.remove()); el.querySelectorAll('.s3h').forEach(n => n.classList.remove('s3h')); }
+  function vfRead() {
+    const el = $('#clin'); if (!el || !VF.chain) return;
+    const side = el.closest('aside') || el.parentNode, before = new Map(); side.querySelectorAll('*').forEach(n => before.set(n, [n.parentNode, n.nextSibling]));
+    const scr = []; for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollTop) scr.push([p, p.scrollTop]);
+    // the drawing code also writes the case line on the Cases tab (#scSum) and the small vitals bar (#cmini): they get a stand-in too
+    const act = document.activeElement, also = ['#scSum', '#cmini'].map(q => $(q)).filter(n => n && n.parentNode).map(n => [n, n.cloneNode(false)]), tmp = el.cloneNode(false);
+    VF.got = null; el.replaceWith(tmp); for (const [n, c] of also) n.replaceWith(c); TRD.busy = true;
+    try { withG(() => VF.chain()); const v = tmp.querySelector('.vit'), p = tmp.querySelector('.pup'), nt = tmp.querySelector('.bvnote');
+      if (v) VF.got = {v: v.innerHTML, p: p ? p.innerHTML : null, n: nt ? nt.outerHTML : '', t: st.g.swell ? 'Day ' + Math.round(1 + st.amp * 3) : withG(() => fmtT(Math.max(0, st.g.t)))}; }
+    catch (e) { if (window.__s3dbg) window.__s3dbg.push('vitals: ' + String(e && e.stack || e).slice(0, 240)); }
+    finally { TRD.busy = false;
+      // anything the pass borrowed from the page (the panel keeps a few buttons and moves them into each new drawing) goes back where it was
+      const took = []; for (const c of [tmp, ...also.map(x => x[1])]) c.querySelectorAll('*').forEach(n => { if (before.has(n) && !took.some(x => x.contains(n))) took.push(n); });
+      tmp.replaceWith(el); for (const [n, c] of also) if (c.parentNode) c.replaceWith(n);
+      for (const n of took) { const [par, nx] = before.get(n); try { par.insertBefore(n, nx && nx.parentNode === par ? nx : null); } catch (e) {} }
+      for (const [p, y] of scr) if (p.scrollTop !== y) p.scrollTop = y;
+      if (act && act !== document.activeElement && el.contains(act)) try { act.focus({preventScroll: true}); } catch (e) {} }
+  }
+  // The step's numbers go in a twin of the Vitals boxes placed after the real ones, which are only hidden: the tools that read the open case's vitals from the
+  // panel (the Neuro ICU readings, the trend chart) take the first match and so still get the real patient.
+  function vfShow() {
+    const g = VF.got, el = $('#clin'); if (!el) return; if (!g) { if (VF.shown) vfClear(); return; }
+    const key = g.v + '|' + g.p + '|' + g.n + '|' + g.t; if (VF.shown && key === VF.key && el.querySelector('.vit.s3v')) return;
+    vfClear(); const v = el.querySelector('.vit'); if (!v) return;
+    const twin = (real, html) => { const n = document.createElement('div'); n.className = real.className + ' s3v'; n.innerHTML = html; real.classList.add('s3h'); real.after(n); return n; };
+    const nt = el.querySelector('.bvnote'); if (nt) nt.classList.add('s3h'); const p = el.querySelector('.pup'); if (p && g.p != null) twin(p, g.p);
+    const gv = twin(v, g.v); if (g.n) { gv.insertAdjacentHTML('afterend', g.n); gv.nextElementSibling.classList.add('s3v'); }
+    // the note goes in the Vitals heading, not above the boxes: a line of its own would push the first row of numbers off the bottom of a laptop window
+    let h = v.previousElementSibling; while (h && h.tagName !== 'H2') h = h.previousElementSibling;
+    const tag = document.createElement(h ? 'span' : 'p'); tag.className = 's3vt'; tag.textContent = '🎬 at this step' + (g.t ? ' · ' + g.t : ''); tag.title = 'These numbers follow the step that Step by step is playing. Close Step by step to see the patient as they are now.';
+    if (h) h.appendChild(tag); else gv.insertBefore(tag, gv.firstChild);
+    VF.shown = true; VF.key = key;
+  }
+  const vfTick = now => { if (!vfOn()) { if (VF.shown || VF.got) { VF.got = null; safe(vfClear); } return; }
+    const sig = vfSig(); if (sig !== VF.sig && now - VF.at > 500) { VF.at = now; VF.sig = sig; safe(vfRead); safe(vfShow); } };
+  // when the panel is redrawn for its own reasons while an act plays, the twin goes back in
+  { const _c = VF.chain = clinical; clinical = function () { const r = _c.apply(this, arguments); VF.shown = false; if (vfOn() && VF.got) safe(vfShow); return r; }; }
   const coreMl = () => safe(() => REG.reduce((a, r, i) => a + (RT[i] ? r.vol * RC[i] / RT[i] : 0), 0), 0);
   const penMl = () => safe(() => REG.reduce((a, r, i) => a + (RT[i] ? r.vol * RP[i] / RT[i] : 0), 0), 0);
 
@@ -249,6 +297,10 @@
   const css = document.createElement('style'); css.textContent = `
 #s3lay{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif}
 #s3lay svg{position:absolute;inset:0;width:100%;height:100%}
+#clin .s3h{display:none!important}
+#clin .s3vt{padding:1px 8px;border-radius:999px;background:#11303f;border:1px solid #2c6a86;color:#bfe6f7;font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#clin h2 .s3vt{order:1;margin-left:6px}#clin h2 .bcv-ctl{order:2}#clin .vit>.s3vt{grid-column:1/-1;margin:0;justify-self:start}
+#clin .vit.s3v{outline:1px solid #2c6a86;outline-offset:5px;border-radius:9px}
 #s3lay .s3l{position:absolute;left:0;top:0;max-width:190px;background:rgba(8,14,20,.86);border:1px solid #35566a;border-radius:8px;padding:4px 8px;color:#dfe9f1;font-size:13px;line-height:1.25;opacity:0;transition:opacity .45s;box-sizing:border-box}
 #s3lay .s3l b{display:block;color:#fff;font-size:13.5px}#s3lay .s3l.key{border-color:#ff8a5a}#s3lay .s3l.key b{color:#ffc2a3}#s3lay .s3l.good{border-color:#4fbf86}#s3lay .s3l.good b{color:#a9f0c8}
 #s3lay .s3l.anat{padding:2px 7px;font-size:12.5px;line-height:1.15;background:rgba(8,14,20,.78)}#s3lay .s3l.anat b{font-size:13px}#s3lay .s3l.anat span{font-size:12px;opacity:.85}
@@ -534,7 +586,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     [st.on, st.g, st.amp] = was; const f = lt => R[Math.round(cl(lt / D, 0, 1) * N)]; f.infra = I.infra; f.g = g; f.peak = R[N]; TR = {S, f}; return f;
   }
   // case time and size of the lesion at a point k (0 to 1) of a stretch
-  function clock(s, k) { const e = k < 1 ? k * (2 - k) : 1; return [mix(s.t[0], s.t[1], s.d > 5 ? ez(k) * .5 + e * .5 : k), mix(s.amp[0], s.amp[1], e)]; }
+  function clock(s, k) { k = cl(k, 0, 1);   /* the first frame can carry a time stamp from just before the act began: the case clock must not run backward */ const e = k < 1 ? k * (2 - k) : 1; return [mix(s.t[0], s.t[1], s.d > 5 ? ez(k) * .5 + e * .5 : k), mix(s.amp[0], s.amp[1], e)]; }
 
   // ---------------------------------------------------------------- running an act
   const snapGet = () => ({lay: Object.fromEntries(LAYERS.filter(k => G[k]).map(k => [k, G[k].visible])), op: +$('#op').value, cut: CUT, cv: $('#cutv').value, orb: [ORB.th, ORB.ph, ORB.r, ORB.tg.clone()], cort: safe(() => E.filter(e => e.vor || e.deco).some(e => e.mesh.visible), true)});
@@ -546,7 +598,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     if (typeof FLY !== 'undefined') FLY = null; if (typeof anim !== 'undefined') anim = null;
     const I = info(S); let a = safe(() => direct(I, steps[i], i, steps.length), null) || {view: V.whole(), segs: [{d: 5, t: [I.sp[1], I.sp[1]], amp: [1, 1], say: ''}], still: 1};
     clearFx(); rs = 7; st.on = true; st.act = a; st.free = false; st.g = ghost(S, a.ev); if (a.swell) st.g.swell = 1; st.t0 = performance.now(); st.drawn = 0; st.seg = null; st.prev = 0; lastBar = '';
-    const s0 = a.segs[0]; st.g.t = s0.t[0]; st.amp = s0.amp[0]; LASTSIG = '?';
+    const s0 = a.segs[0]; st.g.t = s0.t[0]; st.amp = s0.amp[0]; LASTSIG = '?'; VF.n++; VF.sig = '';
     document.body.classList.add('s3on'); lay.style.display = '';
     look(a.view); redo(true); if (a.noflow && G.flow) setLayer('flow', false); look2(a.view); if (window.CUTREAL) window.CUTREAL.on(true);
     st.fx = safe(() => a.fx ? a.fx() : [], []) || []; mkLabels(a); st.f = freeRect(); camTo(a.view, 1.6);
@@ -555,7 +607,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   function look2(v) { const L = ' ' + (v.on || '') + ' '; for (const k of ['skull', 'dura', 'hern', 'labels', 'land']) if (G[k]) { const w = L.includes(' ' + k + ' '); if (G[k].visible !== w) setLayer(k, w); } if (G.dev) G.dev.visible = true; if (st.act && st.act.glassy) for (const e of st.act.glassy.list) e.mesh.visible = !st.act.glassOn; }
   function redo(force) { try { paint(); applyMass(!!force); if (force) paint(); if (clipFlip) clipPlane.set(...clipFlip); } catch (e) { console.warn('stage3d', e); } st.drawn = performance.now(); }
   function stop(o = {}) {
-    if (!st.on) return; st.on = false; st.act = null; st.g = null; st.amp = 1; st.fx = []; clearFx(); IC = {}; clipFlip = null; document.body.classList.remove('s3on'); lay.style.display = 'none';
+    if (!st.on) return; st.on = false; st.act = null; st.g = null; st.amp = 1; st.fx = []; clearFx(); IC = {}; VF.got = null; safe(vfClear); clipFlip = null; document.body.classList.remove('s3on'); lay.style.display = 'none';
     camera.clearViewOffset(); st.key = ''; st.off = [0, 0]; const s = st.snap; st.snap = null; if (window.CUTREAL) window.CUTREAL.on(false);
     for (const e of E) if (e.kind === 'art') e.mesh.visible = true;
     LASTSIG = '?'; safe(() => { applyMass(true); paint(); }); seciStale(); DIRTY = CLDIRTY = true;
@@ -573,7 +625,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     if (!moved && !st.force && st.rough && now - st.drawn > 120) st.force = 1;
     if ((moved || st.force) && (st.force || now - st.drawn > Math.min(300, Math.max(gap, (st.cost || 0) * 1.6)))) { st.g.t = t; st.amp = amp; const c0 = performance.now(), fast = moved && !st.force; window.__massFast = fast ? 1 : 0; st.rough = fast; try { redo(!!st.force); } finally { window.__massFast = 0; } st.cost = performance.now() - c0; st.force = 0; look2(st.vw || a.view); if (st.act.noflow && G.flow) G.flow.visible = false; }
     if (clipFlip && !clipPlane.normal.equals(clipFlip[0])) clipPlane.set(...clipFlip);
-    camTick(dt); camUpdate(); camera.updateMatrixWorld(); for (const f of st.fx) safe(() => f(lt, dt)); strip(a, s, lt); drawLabels(a, lt, s);
+    camTick(dt); camUpdate(); camera.updateMatrixWorld(); for (const f of st.fx) safe(() => f(lt, dt)); strip(a, s, lt); drawLabels(a, lt, s); vfTick(now);
   })();
   const loose = () => { if (st.on) { st.free = true; st.cam = null; } };
   canvas.addEventListener('pointerdown', loose); canvas.addEventListener('wheel', loose, {passive: true});
@@ -581,6 +633,6 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   { const _i = intervene; intervene = function (k) { stop({cam: false}); return _i(k); }; }
   { const _s = start; start = function (o) { stop({cam: false}); IC = {}; return _s(o); }; }
   document.addEventListener('click', e => { if (st.on && e.target.closest && e.target.closest('#views button,#cut .chip,#slice .chip,#ivs .iv,.vb,#lay input')) { if (!e.target.closest('#s3lay')) stop({cam: false}); } }, true);
-  window.STAGE3D = {track, sync: (steps, i) => { try { const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';   /* the camera is about to move: a hover note left on the screen would point at the wrong part */
+  window.STAGE3D = {vitals: {read: vfRead, show: vfShow, state: VF}, track, sync: (steps, i) => { try { const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';   /* the camera is about to move: a hover note left on the screen would point at the wrong part */
     run(steps, i); return st.on; } catch (e) { console.warn('stage3d', e); stop(); return false; } }, stop, get on() { return st.on; }, st, info, direct, find: at, halo, seek: s => { st.t0 = performance.now() - s * 1000; st.force = 1; if (st.cam) { st.cam.k = .999; } }};
 })();
