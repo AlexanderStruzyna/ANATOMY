@@ -103,9 +103,9 @@ S.push({id: 'myeloma', sim: SIM, lv: 'Tissue', title: 'Myeloma: one plasma cell 
     const cr = crab * (1 - tx * .7);
     ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.ellipse(170, 500, 140, 70, 0, 0, G.TAU); ctx.fill();
     for (let i = 0; i < 7; i++) { ctx.fillStyle = G.rgba('#1a1014', cr); ctx.beginPath(); ctx.arc(80 + hash(i) * 180, 470 + hash(i + 2) * 60, 8 + hash(i + 4) * 10, 0, G.TAU); ctx.fill(); }
-    G.text(170, 590, cr > .3 ? 'Skull: punched-out lytic lesions' : 'Skull', {fs: 12, col: cr > .3 ? '#ffb090' : '#9fb3c2'});
+    G.text(170, 584, cr > .3 ? 'Skull: punched-out lytic lesions' : 'Skull', {fs: 12, col: cr > .3 ? '#ffb090' : '#9fb3c2'});
     if (cr > .05) G.flow(8, 6, u => [260 + u * 120, 500 - u * 60], .3, (x, y) => G.ion(x, y, 'Ca', '#e8eef5', 10, cr));
-    G.duct([[400, 460], [520, 470], [560, 520]], 18, {wall: '#d8a0a0', lum: '#3a2a1a', wt: 8}); if (cr > .3) { ctx.fillStyle = G.rgba('#6a7ad0', cr); ctx.fillRect(470, 458, 50, 22); } G.text(480, 590, cr > .3 ? 'Light-chain casts in the tubule' : 'Kidney tubule', {fs: 12, col: cr > .3 ? '#ffb090' : '#9fb3c2'});
+    G.duct([[400, 460], [520, 470], [560, 520]], 18, {wall: '#d8a0a0', lum: '#3a2a1a', wt: 8}); if (cr > .3) { ctx.fillStyle = G.rgba('#6a7ad0', cr); ctx.fillRect(470, 458, 50, 22); } G.text(480, 584, cr > .3 ? 'Light-chain casts in the tubule' : 'Kidney tubule', {fs: 12, col: cr > .3 ? '#ffb090' : '#9fb3c2'});
     G.readout(600, 390, 380, [['Ca ' + ((2.4 + cr * .8) * 4).toFixed(1) + ' mg/dL   Cr ' + ((80 + cr * 160) / 88.4).toFixed(1) + ' mg/dL', cr > .3 ? '#ff6060' : '#5fe08a'], ['Hb ' + ((138 - c * 40) / 10).toFixed(1) + ' g/dL   ESR ' + Math.round(10 + c * 90), c > .3 ? '#ffb03a' : '#5fe08a']], 14);
   }});
 })();

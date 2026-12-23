@@ -32,7 +32,7 @@ S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture he
       ctx.strokeStyle = 'rgba(160,130,80,.6)'; ctx.lineWidth = 2; for (let i = 0; i < 20; i++) { ctx.beginPath(); ctx.moveTo(420 + hash(i) * 160, cy - 120 + hash(i + 1) * 240); ctx.lineTo(420 + hash(i + 2) * 160, cy - 120 + hash(i + 3) * 240); ctx.stroke(); } ctx.restore();
       for (let i = 0; i < 6; i++) G.cell(400 + i * 40, cy - 140 + (i % 2) * 280, 12, 9, {fill: '#a0e0b0', edge: '#40a060', nr: .4, alpha: hard * (1 - rem)}); G.label(420, cy - 140, 'Osteoblasts laying woven bone', 260, 560, {fs: 13, a: hard * (1 - rem)}); }
     if (rem > .05) { for (let i = 0; i < 4; i++) G.cell(440 + i * 40 + Math.sin(G.t + i) * 6, cy - 100 - (i % 2) * 20, 22, 14, {fill: '#d0a0e0', edge: '#8040a0', org: 0, nr: .18, alpha: rem}); G.label(480, cy - 110, 'Osteoclasts carving off extra callus', 300, 40, {fs: 13, a: rem}); }
-    const wk = [0, 1, 3, 8, 30][G.step]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(820, 500, 165, 80); G.text(902, 525, G.step === 4 ? 'Months to years' : 'Week ' + wk, {fs: 17}); G.text(902, 556, ['Hematoma', 'Inflammation', 'Soft callus', 'Hard callus', 'Remodeling'][G.step], {fs: 14, col: '#7fd6e8'});
+    const wk = [0, 1, 3, 8, 30][G.step]; G.readout(820, 500, 165, [[G.step === 4 ? 'Months to years' : 'Week ' + wk], [['Hematoma', 'Inflammation', 'Soft callus', 'Hard callus', 'Remodeling'][G.step], '#7fd6e8']], 17);
   }});
 S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone remodeling and osteoporosis', zout: 'fx-heal',
   kw: /osteopor|osteopen|bisphosph|alendron|zoledron|denosumab|osteoclast|osteoblast|fragility|hip fracture|compression fracture|vitamin d|calcium/i,
@@ -65,8 +65,8 @@ S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone rem
     if (G.tx > .05) { G.swarm(10, 7, 300, 200, 250, 60, (x, y) => G.dot(x, y, 5, '#7af0a0', 6, G.tx)); }
     if (obl > .05) { for (let i = 0; i < 6; i++) G.cell(320 + i * 40, 290 - Math.sin(i / 5 * Math.PI) * 10 + 46, 15, 12, {fill: '#a0e0b0', edge: '#40a060', nr: .4, alpha: obl * (1 - op * .6), seed: i}); G.label(560, 340, 'Osteoblasts laying new bone', 580, 560, {fs: 13, a: obl}); }
     // DEXA
-    const t = (-.5 - op * 2.3 + G.tx * op * .8).toFixed(1); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 510, 210, 70);
-    G.text(35, 535, 'DEXA T-score ' + t, {al: 'left', fs: 17, col: t <= -2.5 ? '#ff6060' : t < -1 ? '#ffb03a' : '#5fe08a'}); G.text(35, 562, t <= -2.5 ? 'Osteoporosis' : t < -1 ? 'Osteopenia' : 'Normal', {al: 'left', fs: 14});
+    const t = (-.5 - op * 2.3 + G.tx * op * .8).toFixed(1);
+    G.readout(20, 510, 210, [['DEXA T-score ' + t, t <= -2.5 ? '#ff6060' : t < -1 ? '#ffb03a' : '#5fe08a'], [t <= -2.5 ? 'Osteoporosis' : t < -1 ? 'Osteopenia' : 'Normal']], 17);
   }});
 S.push({id: 'compartment', sim: 'musculoskeletal', lv: 'Organ', title: 'Cutaway: compartment syndrome and rhabdomyolysis', zin: null,
   kw: /compartment|fasciotomy|rhabdo|crush|myoglobin|\bck\b|creatine kinase|tibia|forearm|ischemi|ischemi/i,
@@ -101,8 +101,6 @@ S.push({id: 'compartment', sim: 'musculoskeletal', lv: 'Organ', title: 'Cutaway:
     if (rh > .05) { G.flow(14, 4, (u, i) => [cx + 30 + Math.cos(i) * 60 + u * 400, cy - 120 + Math.sin(i) * 40 + u * 160], .3, (x, y, i, u) => G.dot(x, y, i % 3 ? 4 : 6, i % 3 ? '#8a3a20' : '#c080ff', 4, rh * (1 - u)));
       G.label(780, 330, 'Myoglobin, K⁺, CK into blood', 860, 300, {fs: 13, col: '#ffb0a0', a: rh}); }
     const cp = Math.round(8 + sw * 40 + occ * 10), dia = 70, dp = dia - cp;
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(745, 480, 240, 100);
-    G.text(760, 505, 'Compartment ' + cp + ' mmHg', {al: 'left', fs: 16, col: cp > 30 ? '#ff6060' : '#5fe08a'}); G.text(760, 532, 'Δp (diastolic − comp) ' + dp, {al: 'left', fs: 15, col: dp < 30 ? '#ff6060' : '#5fe08a'});
-    G.text(760, 560, 'CK ' + Math.round(150 + rh * 40000).toLocaleString() + '  K⁺ ' + (4.2 + rh * 2).toFixed(1), {al: 'left', fs: 14, col: rh > .3 ? '#ffb03a' : '#cfdbe4'});
+    G.readout(745, 480, 240, [['Compartment ' + cp + ' mmHg', cp > 30 ? '#ff6060' : '#5fe08a'], ['Δp (diastolic − comp) ' + dp, dp < 30 ? '#ff6060' : '#5fe08a'], ['CK ' + Math.round(150 + rh * 40000).toLocaleString() + '  K⁺ ' + (4.2 + rh * 2).toFixed(1), rh > .3 ? '#ffb03a' : '#cfdbe4']], 16);
   }});
 })();

@@ -265,7 +265,7 @@
     if (sp >= 0 && sp < .3) G.dot(SA[0] + (AV[0] - SA[0]) * sp / .3, SA[1] + (AV[1] - SA[1]) * sp / .3, 10, '#ffe14a', 12);
     if (!blocked && ph > .3 + (k === 'wenck' ? (n % 4) * .06 : 0) && ph < .6) { const u = (ph - .3) / .3; G.dot(HIS[0] + (250 - HIS[0]) * u, HIS[1] + (520 - HIS[1]) * u, 10, '#ffe14a', 12); G.dot(HIS[0] + (420 - HIS[0]) * u, HIS[1] + (520 - HIS[1]) * u, 10, '#ffe14a', 12); }
     if (blocked && k !== 'sss') { c.strokeStyle = '#ff4a4a'; c.lineWidth = 6; c.beginPath(); c.moveTo(AV[0] - 20, AV[1] + 20); c.lineTo(AV[0] + 20, AV[1] + 50); c.moveTo(AV[0] + 20, AV[1] + 20); c.lineTo(AV[0] - 20, AV[1] + 50); c.stroke(); }
-    if (k === 'chb') { const e = (G.t * 35 / 60) % 1; if (e < .3) G.glow(330, 500, 70, '#ff9a5a', .5); G.text(470, 470, 'Escape rhythm 20–40 (wide)', {fs: 14, col: '#ffd7a8', al: 'left'}); }
+    if (k === 'chb') { const e = (G.t * 35 / 60) % 1; if (e < .3) G.glow(330, 500, 70, '#ff9a5a', .5); G.text(280, 556, 'Escape rhythm 20–40 (wide)', {fs: 14, col: '#ffd7a8', box: [20, 540, 540, 592]}); }
     G.wave(560, 240, 410, 110, ecgFn(k === 'sss' || k === 'brady' ? 'nsr' : k, k === 'chb' ? 38 : k === 'brady' ? 42 : 72, G), '#5fe08a', 2.5);
     const L = {chb: ['Complete (3rd degree) block: nothing gets through', 'Atria and ventricles beat on their own (AV dissociation)', 'Slow wide escape: needs pacing'], mob2: ['Mobitz II: sudden dropped beats, fixed PR', 'Block below the AV node (His–Purkinje)', 'Can progress to complete block: pace'], wenck: ['Wenckebach (Mobitz I): PR lengthens, then a beat drops', 'Block in the AV node (often inferior MI, drugs, vagal)', 'Usually benign; atropine works'], sss: ['Sick sinus: the sinus node pauses or stops', 'Often alternates with fast AF (tachy-brady)', 'Pacemaker, then rate control drugs'], brady: ['Slow sinus rate: vagal tone or drugs', 'Lie flat, raise the legs', 'Atropine if needed']}[k] || [];
     G.readout(560, 380, 410, L.map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 14);
@@ -299,7 +299,7 @@
     const outN = k === 'hyperk' || k === 'hypercal' ? 30 : k === 'hypok' || k === 'hypoca' ? 6 : 14;
     G.swarm(outN, 3, 60, 70, 540, 100, (x, y) => G.ion(x, y, ch[0], ch[1], 10), 8);
     G.swarm(12, 7, 60, 230, 540, 110, (x, y) => G.ion(x, y, ch[0] === 'K⁺' ? 'K⁺' : 'Na⁺', ch[0] === 'K⁺' ? '#c08aff' : '#ffd34a', 9, .7), 8);
-    G.text(330, 60, 'Outside the cell', {fs: 13, col: '#9fb3c2'}); G.text(330, 360, 'Inside the heart muscle cell', {fs: 13, col: '#9fb3c2'});
+    G.text(330, G.fk > 1.3 ? 108 : 60, 'Outside the cell', {fs: 13, col: '#9fb3c2', ...(G.fk > 1.3 ? {top: 1} : {})}); G.text(330, 360, 'Inside the heart muscle cell', {fs: 13, col: '#9fb3c2'});
     // action potential
     const ap = u => { const L = {lqt: .7, hypok: .6, hypoca: .65, hypercal: .3, dig: .32}[k] || .45, up = {hyperk: .55, tca: .4, last: .35}[k] || 1; return u < .05 ? u / .05 * up : u < L ? up * (.85 - .1 * (u / L)) : u < L + .12 ? up * .75 * (1 - (u - L) / .12) : 0; };
     G.wave(640, 300, 320, 180, ap, '#ffe066', 3); G.text(800, 330, 'Action potential', {fs: 13, col: '#ffe9a0'});

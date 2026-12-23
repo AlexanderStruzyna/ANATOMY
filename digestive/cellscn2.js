@@ -343,7 +343,7 @@ S.push({id: 'appendicitis', sim: SIM, lv: 'Organ', title: 'Appendicitis: why the
     // pain marker
     const vis = blk * (1 - inf), som = inf * (1 - tx);
     if (vis > .05) { G.glow(umb[0], umb[1], 90, '#ffb040', .5 * vis); G.text(umb[0], umb[1] + 34, 'Dull visceral pain', {fs: 13, col: '#ffd090', a: vis}); }
-    if (som > .05) { G.glow(mcb[0], mcb[1], 70 + perf * 160, '#ff3030', .55 * som); G.dot(mcb[0], mcb[1], 6, '#ffffff'); G.text(mcb[0] - 20, mcb[1] + 40, perf > .5 ? 'Whole abdomen rigid' : 'Sharp pain at McBurney\'s point', {fs: 13, col: '#ff9090', a: som}); }
+    if (som > .05) { G.glow(mcb[0], mcb[1], 70 + perf * 160, '#ff3030', .55 * som); G.dot(mcb[0], mcb[1], 6, '#ffffff'); G.text(mcb[0] - 20, mcb[1] + 40, perf > .5 ? 'Whole abdomen rigid' : 'Sharp pain at McBurney\'s point', {fs: 13, col: '#ff9090', a: som, box: [100, mcb[1] + 22, 480, mcb[1] + 90]}); }
     G.text(280, 30, 'WHERE THE PATIENT FEELS IT', {fs: 13, col: '#9fb3c2'});
     // appendix zoom right
     G.text(760, 30, 'THE APPENDIX', {fs: 13, col: '#9fb3c2'});
