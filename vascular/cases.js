@@ -2,6 +2,7 @@ import {MORE} from './cases2.js?v=384';
 import {MORE4} from './cases4.js?v=384';
 import {MORE5} from './cases5.js?v=384';
 import {MORE6} from './cases6.js?v=384';
+import {MORE7} from './cases7.js?v=384';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
@@ -668,5 +669,5 @@ export const CASES = [
     pearl:'Claudication in a young athlete: popliteal entrapment, chronic exertional compartment syndrome or endofibrosis of the iliac artery (cyclists).',
     tx:{steps:[['abi'], ['duplex'], ['bypass']], harm:{cilostazol:'Drugs for atherosclerotic claudication do not fix an anatomical entrapment.'}}},
 ];
-CASES.push(...MORE, ...MORE4, ...MORE5, ...MORE6);
+CASES.push(...MORE, ...MORE4, ...MORE5, ...MORE6, ...MORE7);
 export const caseById = id => CASES.find(c => c.id === id);

@@ -1,0 +1,363 @@
+# Differentials for the clinic and child cases added 2026-12-23 (lungs, heart, vessels). US English, US units.
+
+## asthmactl | Cough and wheeze that keep coming back
+@ lungs: asthma-step
+- Asthma not under control | Symptoms vary by day and night, airflow opens by 12% and 200 mL or more after albuterol.
+- !COPD or overlap | Over 40 with a long smoking history; the obstruction stays after albuterol.
+- !Heart failure | Breathless lying flat, ankle swelling, high BNP, crackles rather than wheeze.
+- Vocal cord dysfunction | Sudden tightness in the throat, noise on breathing IN, normal spirometry between attacks.
+- Reflux or postnasal drip | Cough after meals, lying down or with a blocked nose.
+- Wrong inhaler technique or missed doses | The most common reason for "treatment failure". Watch the patient use it.
+= Spirometry before and after albuterol, plus watching the inhaler being used.
+* Before stepping up, check technique, adherence and triggers.
+
+## copdst | Breathless on hills, smoker's cough
+@ lungs: copd-stable
+- COPD | FEV1/FVC under 0.7 after a bronchodilator, slowly worse over years.
+- !Lung cancer | Weight loss, blood in the sputum, new finger clubbing. COPD does not cause clubbing.
+- !Heart failure | Breathless lying flat, swelling, high BNP. Often comes together with COPD.
+- Asthma | Younger, symptom-free periods, allergies, large change after albuterol.
+- Bronchiectasis | Cupfuls of sputum every day, repeated infections, wide airways on CT.
+- Alpha-1 antitrypsin deficiency | Under 45, little smoking, emphysema in the lower lungs, liver disease. Test everyone with COPD once.
+= Spirometry after a bronchodilator. An X-ray cannot make the diagnosis.
+* Offer the low-dose CT screening if he is 50 to 80 with 20 pack-years.
+
+## bronchit | Cough for two weeks after a cold
+@ lungs: bronchitis
+- Acute bronchitis | Normal vital signs and clear lungs or a few wheezes. Lasts 2 to 3 weeks, green sputum included.
+- !Pneumonia | Fever, fast breathing, pulse over 100 or crackles in one spot: get an X-ray.
+- !Whooping cough | Fits of coughing with vomiting or a whoop, over 2 weeks, contact with a baby.
+- !Pulmonary embolism | Sharp chest pain, breathlessness, leg swelling, no cold before it.
+- Asthma | Third "bronchitis" this year, wheeze, night cough.
+- Influenza or COVID-19 | Sudden fever and body aches; test if the result changes treatment.
+= Normal vital signs and lung exam. No test is needed.
+* Sputum color does not tell bacteria from virus.
+
+## sleepap | Snoring and sleepy by day
+@ lungs: osa
+- Obstructive sleep apnea | Loud snoring, pauses seen by a partner, wide neck, high blood pressure.
+- !Obesity hypoventilation | BMI over 30 with a daytime CO₂ over 45 or bicarbonate of 27 or higher.
+- !Central sleep apnea | Heart failure, stroke or opioids; pauses without effort to breathe.
+- Too little sleep or shift work | Catches up on days off, no snoring.
+- Narcolepsy | Young, sudden sleep, knees buckle with laughter.
+- Low thyroid or depression | Tired rather than falling asleep; check TSH and mood.
+= Sleep study: 15 or more events an hour, or 5 or more with symptoms.
+* Ask about falling asleep at the wheel on the first visit.
+
+## sarcoidl | Big lymph nodes at both lung roots
+@ lungs: sarcoid
+- Sarcoidosis | Both sides equal, young adult who often feels fairly well, red shin bumps, high calcium.
+- !Lymphoma | Night sweats, weight loss, nodes in the middle front of the chest or on one side.
+- !Tuberculosis | Exposure, fever, sweats, one-sided nodes, dead (caseating) center in the granuloma.
+- Fungal infection (histoplasmosis) | Ohio and Mississippi river valleys, caves, chicken coops; antigen test.
+- Beryllium disease | Works with aerospace metal, electronics or dental alloys. Looks identical; needs a blood test.
+- Lung cancer | Older smoker, one-sided mass.
+= Biopsy through the bronchoscope: granulomas without a dead center, and no germs on stains and cultures.
+* Rule out TB and fungus before giving steroids. Get an ECG and an eye exam.
+
+## nodulel | A lung nodule found by chance
+@ lungs: nodule
+- Early lung cancer | Spiky edge, upper lobe, over 8 mm, growing, older smoker.
+- !Single metastasis | Known cancer elsewhere (colon, kidney, breast, melanoma), smooth and round.
+- !Active tuberculosis | Upper lobe with a cavity, cough, sweats: isolate and send sputum.
+- Old granuloma | Solid, central or layered calcium, no change in 2 years.
+- Hamartoma | Fat or popcorn calcium inside, smooth edge.
+- Carcinoid | Round, near an airway, wheeze or flushing, low uptake on PET.
+= Compare with any old scan. No growth for 2 years in a solid nodule means benign.
+* Ask for old films before ordering new ones.
+
+## hpneum | Breathless pigeon keeper
+@ lungs: hp
+- Hypersensitivity pneumonitis | Birds, mold, hot tub or hay; mosaic pattern with trapped air; better away from home.
+- !Idiopathic pulmonary fibrosis | Over 60, honeycombing at the bases, no exposure found.
+- !Pneumonia | Days, not months; fever, one lobe, high procalcitonin.
+- Sarcoidosis | Big nodes at the lung roots, eye or skin signs.
+- Scleroderma or other autoimmune lung | Raynaud, tight skin, swallowing trouble, antibodies.
+- Drug injury | Nitrofurantoin, amiodarone, methotrexate.
+= Exposure history plus high-resolution CT, with many lymphocytes in the lavage.
+* Every patient with unexplained lung scarring should be asked about birds, mold and work.
+
+## silico | Young stone cutter who cannot climb stairs
+@ lungs: silicosis
+- Silicosis | Cuts engineered stone, sandblasting or mining; small nodules in the upper lungs, eggshell calcium in nodes.
+- !Tuberculosis | Silica raises the risk several times. Test everyone; new sweats or a cavity means sputum tests.
+- !Lung cancer | Silica is a cause; one growing mass.
+- Asbestosis | Shipyard, insulation; scarring in the LOWER lungs with pleural plaques.
+- Sarcoidosis | Looks similar on CT; no dust exposure.
+- Coal worker's lung | Mining, black dust.
+= Work history plus typical CT. Biopsy only when they do not fit.
+* Ask about coworkers: one case often means several.
+
+## mesoth | One-sided fluid and chest wall pain
+@ lungs: meso
+- Mesothelioma | Asbestos 20 to 50 years ago, thick lumpy pleura around the lung, lung pulled in.
+- !Lung cancer spread to the pleura | Lung mass, different stains on biopsy (TTF-1 positive).
+- !Infected fluid (empyema) | Fever, pus, low pH and glucose in the fluid.
+- !Tuberculous pleurisy | Lymphocytes and high adenosine deaminase in the fluid.
+- Benign asbestos pleurisy | Goes away by itself, no lumps; follow with scans.
+- Heart failure | Usually both sides, protein-poor fluid.
+= Pleural biopsy by camera. Fluid cells alone miss about half.
+* Blood-stained fluid that returns needs tissue.
+
+## croupdd | Barking cough and noisy breathing at night
+@ lungs: croup
+- Croup | 6 months to 3 years, runny nose first, seal-like bark, hoarse, low fever.
+- !Epiglottitis | High fever, drooling, leaning forward, no cough. Do not look in the throat; call anesthesia.
+- !Inhaled object | Sudden start while playing or eating, no fever.
+- !Bacterial tracheitis | Looks like croup, then high fever and gets worse in spite of epinephrine.
+- !Anaphylaxis | Hives, vomiting, swelling after food or a sting: IM epinephrine.
+- Abscess behind the throat | Stiff neck, will not look up, muffled voice.
+= The sound and the story. An X-ray is rarely needed.
+* Stridor at REST is what divides mild from moderate or severe.
+
+## bronchiol | Baby with a cold who is now wheezing
+@ lungs: bronchiolitis
+- Bronchiolitis | Under 2 years, first wheeze, winter, runny nose 2 to 3 days before, crackles and wheeze.
+- !Heart failure | Sweats with feeds, big liver, murmur, poor weight gain. Ask about feeding before the cold.
+- !Pneumonia | High fever, one-sided crackles, looks ill.
+- !Whooping cough | Coughing fits, blue spells, little wheeze, very high lymphocytes.
+- Asthma | Repeated wheeze, over 2 years, eczema, gets better with albuterol.
+- Inhaled object | Sudden, one-sided wheeze.
+= History and exam. A viral swab or X-ray does not change the care.
+* Worst on days 3 to 5: tell parents this before they go home.
+
+## pertuss | Small baby with coughing fits who turns blue
+@ lungs: pertussis
+- Whooping cough | Fits without a breath, vomiting, pauses in breathing, very high lymphocytes, coughing adult at home.
+- !Bronchiolitis with apnea (RSV) | Wheeze and crackles, winter, positive swab.
+- !Seizure | Stiff or jerking with no cough before it.
+- !Inhaled milk or an abnormal windpipe-gullet link | Cough with every feed.
+- Chlamydia pneumonia | 1 to 3 months, staccato cough, eye discharge, no fever, eosinophils.
+- Heart defect | Blue without coughing, murmur.
+= PCR swab from the back of the nose. Treat before the result.
+* A normal chest exam between fits is typical, and misleading.
+
+## rdsbaby | Preterm baby grunting from birth
+@ lungs: rds
+- Respiratory distress syndrome | Under 34 weeks, from the first minutes, small ground-glass lungs.
+- !Early-onset sepsis or pneumonia | Same X-ray. Fever in the mother, long rupture of membranes: give antibiotics until cultures are clean.
+- !Collapsed lung (pneumothorax) | Sudden worsening, one side bright on light test.
+- Wet lung (transient tachypnea) | Near term, cesarean, mild, gone in 1 to 3 days.
+- !Blocked anomalous lung veins | Wet lungs, small heart, worse after surfactant and oxygen: echo.
+- Diaphragmatic hernia | Flat belly, bowel sounds in the chest.
+= Gestational age plus X-ray, and a fast response to CPAP and surfactant.
+* Hazy lungs and no improvement: think of infection and the heart.
+
+## meconi | Term baby stained green and struggling
+@ lungs: meconium
+- Meconium aspiration with pulmonary hypertension | Post-term, stained, patchy over-blown lungs, hand SpO₂ higher than foot.
+- !Heart defect that depends on the duct | Oxygen does not help, murmur or weak leg pulses: echo.
+- !Pneumonia or sepsis (group B strep) | Risk factors in the mother, low pressure. Cannot be told apart at first.
+- !Pneumothorax | Sudden drop, one side louder.
+- Diaphragmatic hernia | Sunken belly, bowel in the chest on X-ray.
+- Wet lung | Mild, clears within a day or two.
+= X-ray plus echo, with SpO₂ on the right hand and a foot.
+* An echo is needed before calling it pulmonary hypertension.
+
+## cdhbaby | Blue newborn with a flat belly
+@ lungs: cdh
+- Diaphragmatic hernia | Sunken belly, heart sounds shifted to the right, bowel loops in the left chest.
+- !Tension pneumothorax | Sudden, no bowel loops, bright on light test. A needle into bowel does harm: get the film first if there is time.
+- !Heart defect | Normal lungs on X-ray.
+- Lung cyst (CPAM) | Cysts in one lobe, normal bowel pattern below the diaphragm.
+- Raised diaphragm (nerve injury) | Difficult delivery, weak arm on the same side.
+- Pneumonia with cysts | Later, fever.
+= X-ray with a stomach tube in place: its tip curls up in the chest.
+* Do not bag-mask: air in the bowel squeezes the lung. Intubate.
+
+## htndx | High readings in a person who feels well
+@ heart: htnnew
+- Primary hypertension | 30 to 60 years, slow rise, family history, normal potassium.
+- !Hypertensive emergency | Over 180/120 WITH chest pain, confusion, vision loss or kidney damage.
+- White-coat effect | Home or 24-hour readings are normal. About 1 in 5 with high office readings.
+- Primary aldosteronism | Low or low-normal potassium, resistant, atrial fibrillation young: aldosterone and renin.
+- Kidney or kidney artery disease | Creatinine up after an ACE inhibitor, belly bruit, protein in urine.
+- Sleep apnea | Snoring, wide neck, high at night.
+- Drug effect | NSAIDs, decongestants, stimulants, the pill, licorice.
+= Home readings over a week, 130/80 or higher on average.
+* He takes ibuprofen most days: stop it and measure again.
+
+## ortho | Dizzy and gray vision on standing
+@ heart: orthohypo
+- Nerve failure (neurogenic) | Pressure falls, pulse rises less than 0.5 beats per mmHg. Parkinson disease, diabetes, amyloidosis.
+- !Bleeding or dehydration | Pulse rises strongly; black stools, vomiting, diuretics.
+- !Heart rhythm problem or aortic stenosis | Faints sitting or on effort, murmur, abnormal ECG.
+- !Adrenal insufficiency | Weight loss, darker skin, low sodium, high potassium.
+- Drug effect | Alpha-blockers, nitrates, tricyclics, diuretics.
+- Inner ear dizziness (BPPV) | Spinning on rolling over in bed; pressure does not fall.
+= Lying and standing pressure AND pulse at 1 and 3 minutes.
+* A fall without a pulse rise is the nerve clue.
+
+## potsdx | Racing heart when upright
+@ heart: pots
+- POTS | Pulse up 30 or more within 10 minutes with steady pressure, for 3 months or longer.
+- !Bleeding, anemia or pregnancy | New, pale, heavy periods; blood count and pregnancy test.
+- !Pulmonary embolism | Sudden, breathless, also fast when lying down.
+- Overactive thyroid | Fast at night too, tremor, weight loss, low TSH.
+- Supraventricular tachycardia | Starts and stops like a switch, also at rest, often over 150.
+- Inappropriate sinus tachycardia | Over 100 at rest, also lying down.
+- Panic attacks | Fear first, not tied to posture.
+= 10-minute standing test with pulse and pressure each minute.
+* A normal pulse asleep argues against a rhythm problem.
+
+## carotids | Faints without warning in an older man
+@ heart: carsinus
+- Carotid sinus syndrome | Shaving, collar, head turning; massage gives a pause over 3 seconds WITH the symptoms.
+- !Heart block that comes and goes | Bundle branch block on the ECG, faints sitting or lying: loop recorder.
+- !Ventricular tachycardia | Old heart attack, weak heart, palpitations first.
+- !Aortic stenosis | On effort, harsh murmur to the neck.
+- Orthostatic hypotension | Only on standing; measure it.
+- Seizure | Confused for minutes afterward, bitten side of the tongue.
+- Vasovagal faint | Warm, sick, sweaty first; young.
+= Carotid sinus massage with ECG and pressure recording, after listening for a bruit.
+* Not after a stroke or TIA in the last 3 months.
+
+## bavdx | Click and murmur at a work physical
+@ heart: bav
+- Bicuspid aortic valve | Click at the apex that does not change with breathing, early diastolic murmur, wide aorta.
+- !Aortic dissection | Sudden tearing pain with a new leak: CT now.
+- Hypertrophic cardiomyopathy | Murmur LOUDER with Valsalva, no click.
+- Pulmonary valve stenosis | Left upper border, click softer on breathing in.
+- Mitral valve prolapse | Click in mid-systole that moves with standing.
+- Marfan syndrome | Tall, long fingers, lens problems, widest at the root.
+- Innocent murmur | Soft, short, changes with posture, no click.
+= Echo with a view of the valve from above, then CT or MR of the whole aorta.
+* A father who died suddenly at 50 lowers the size at which to operate.
+
+## rheumfev | Fever and joint pain that jumps, in a child
+@ heart: arf
+- Acute rheumatic fever | 5 to 15 years, 2 to 4 weeks after a sore throat, joints one after another, new murmur.
+- !Septic arthritis | One joint, will not move it, very high CRP: tap the joint.
+- !Infective endocarditis | Known valve problem, positive blood cultures, spleen, embolic spots.
+- !Leukemia | Bone pain at night, pale, bruises, abnormal blood count.
+- Reactive arthritis after strep | Within 10 days, stays in the same joints, poor response to aspirin, heart normal.
+- Juvenile arthritis | Over 6 weeks, morning stiffness, same joints.
+- Lyme disease | Knee swollen but little pain, tick area; long PR too.
+= Jones criteria plus proof of strep (ASO and anti-DNase B).
+* A negative throat culture does not rule it out: the germ is often gone.
+
+## cpvtdx | Healthy child who faints during exercise
+@ heart: cpvt
+- CPVT | Normal resting ECG and echo; two-way or polymorphic beats on the treadmill.
+- !Long QT syndrome (type 1) | Swimming too, but QTc is long at rest or in recovery.
+- !Hypertrophic cardiomyopathy | Murmur louder on standing, abnormal ECG and echo.
+- !Abnormal coronary artery | Chest pain with effort; needs CT angiography.
+- !Arrhythmogenic cardiomyopathy | Inverted T in V1 to V3, enlarged right ventricle.
+- Epilepsy | Confused afterward, not tied to effort. An abnormal rhythm can cause jerks too.
+- Vasovagal faint | AFTER stopping, with warning.
+= Exercise stress test.
+* A faint DURING exercise is a heart problem until proven otherwise.
+
+## graybaby | Gray, cold baby in the first week
+@ heart: hlhs
+- Hypoplastic left heart | Weak pulses everywhere, big liver, gray, no better on oxygen.
+- !Sepsis | Looks the same. Give antibiotics AND prostaglandin until the echo.
+- !Critical coarctation or interrupted aorta | Arm pulses good, leg pulses absent, pressure gap over 20.
+- !Adrenal crisis (CAH) | Low sodium, high potassium, low glucose; genitals may be virilized.
+- !Inborn error of metabolism | High ammonia, smell, after the first days of feeding.
+- SVT in a newborn | Rate over 220, no variation.
+= Echo. Before it: pulses and pressure in all four limbs, SpO₂ in hand and foot.
+* Prostaglandin should not wait for the echo.
+
+## bluebaby | Blue newborn, lungs clear, oxygen does not help
+@ heart: triatresia
+- Tricuspid atresia | LEFT axis on the ECG, small right ventricle.
+- !Transposition of the great arteries | Very blue within hours, no murmur, narrow top of the heart on X-ray.
+- !Pulmonary atresia or critical stenosis | Blue as the duct closes, dark lungs on X-ray.
+- Tetralogy of Fallot | Harsh murmur, right axis, boot-shaped heart.
+- !Persistent pulmonary hypertension | Hand higher than foot, after a hard birth, some response to oxygen.
+- Methemoglobinemia | Chocolate-colored blood, SpO₂ about 85%, normal PaO2.
+= Hyperoxia test (PaO2 stays under 100 mmHg), then echo.
+* ECG axis: left and blue means tricuspid atresia until the echo says otherwise.
+
+## ebsteind | Blue lips and a fast rhythm in a young adult
+@ heart: ebstein
+- Ebstein anomaly | Huge right atrium, split sounds, tricuspid leak, delta wave.
+- !Pre-excited atrial fibrillation | Irregular, wide, very fast: no AV node blockers.
+- !Pulmonary embolism | Sudden, clear lungs, no old signs.
+- Atrial septal defect | Fixed split S2, not blue until late.
+- Arrhythmogenic right ventricle | Family history, ventricular rather than atrial rhythm problems.
+- Severe tricuspid leak from other causes | Leaflets start at the normal level.
+= Echo: the septal leaflet sits 8 mm/m² or more below the mitral one.
+* Raised hemoglobin tells you the low oxygen is old.
+
+## truncdd | Breathless, sweaty baby with bounding pulses
+@ heart: truncus
+- Truncus arteriosus | Single loud S2, click, mild blueness, low calcium, no thymus.
+- !Large patent ductus | Machine-like murmur, not blue, preterm.
+- !Large ventricular septal defect | Not blue, split S2, heart failure at 4 to 8 weeks.
+- !Vein of Galen malformation | Bruit over the skull, heart failure from birth.
+- Aortopulmonary window | Bounding pulses, two valves, normal calcium.
+- Transposition with a hole | Bluer, normal pulses.
+= Echo, then a test for 22q11.2 deletion.
+* Twitching in a baby with a heart defect: check ionized calcium.
+
+## tapvrdd | Blue newborn with white lungs and a small heart
+@ heart: tapvr
+- Blocked anomalous lung veins | Day 1, term, small heart, worse with surfactant and nitric oxide.
+- !Respiratory distress syndrome | Preterm, better with CPAP and surfactant.
+- !Pneumonia or sepsis | Risk factors, low pressure, positive cultures.
+- !Persistent pulmonary hypertension | Clear lungs unless there is a cause; hand higher than foot.
+- Wet lung | Mild, clears in 1 to 3 days.
+- Hypoplastic left heart with a closed atrial wall | Very big liver, weak pulses.
+= Echo that shows where all four lung veins go.
+* Ask for the veins by name: they are easy to miss on a quick echo.
+
+## avcdd | Poor growth and fast breathing at 3 months
+@ heart: avcanal
+- Atrioventricular canal | Down syndrome, axis far to the left, leaking valve murmur.
+- !Large ventricular septal defect | Same picture, normal axis.
+- !Bronchiolitis on top of heart failure | Runny nose and wheeze; swab. The two often come together.
+- Patent ductus | Machine-like murmur, bounding pulses.
+- !Weak heart muscle or abnormal coronary artery | Poor squeeze, Q waves in I and aVL.
+- Poor feeding from low muscle tone or low thyroid | No fast breathing, normal heart; check TSH.
+= Echo. In Down syndrome it is done in every newborn, murmur or not.
+* Sweating with feeds is a baby's exertional breathlessness.
+
+## pulmsten | Harsh murmur with a click at the upper left chest
+@ heart: pvstenosis
+- Pulmonary valve stenosis | Click softer on breathing in, wide split, soft P2.
+- Atrial septal defect | FIXED split, soft murmur, no click.
+- Tetralogy of Fallot | Single S2, blue spells, no click.
+- Bicuspid aortic valve | Click at the apex, not changed by breathing; murmur to the neck.
+- Ventricular septal defect | Lower left border, through all of systole.
+- Innocent flow murmur | Soft, short, louder lying down, normal S2.
+- !Noonan syndrome | Same valve plus short stature and typical face: a balloon works less well.
+= Echo with the peak gradient.
+* The only right-sided sound that gets softer on breathing in is this click.
+
+## raynprim | White, numb fingers in the cold
+@ vascular: raynaudprim
+- Primary Raynaud | Teens or twenties, both hands, no ulcers, normal nailfold, negative ANA.
+- !Systemic sclerosis | Puffy or tight fingers, ulcers, reflux, wide or missing nailfold loops.
+- !Blocked artery | One hand or one finger, weak pulse: thoracic outlet, embolus, hammering at work.
+- Lupus or mixed connective tissue disease | Rash, joint pain, positive ANA.
+- Drug effect | Stimulants, ergots, beta-blockers, some chemotherapy.
+- Chilblains | Itchy red bumps that last for days.
+- Acrocyanosis | Always blue and sweaty, painless, no attacks.
+= Nailfold look plus ANA. Both normal: under 2% progress.
+* Look again each year for the first few years.
+
+## varidx | Aching, bulging leg veins
+@ vascular: varicose
+- Varicose veins from leaking valves | Worse by evening, better with the leg up, backward flow on duplex.
+- !Deep vein clot | New, one-sided swelling over days: ultrasound the same day.
+- !Surface clot near the groin | Hard, red, tender cord within 3 cm of the deep vein: anticoagulate.
+- Post-thrombotic syndrome | Old clot, whole leg heavy, deep valves leak.
+- Artery disease | Pain on WALKING, goes on standing still, weak pulses.
+- Lymphedema | Toes swollen too, skin fold cannot be pinched.
+- Pelvic congestion or blocked iliac vein | Veins on vulva or buttock, left leg.
+= Standing duplex: backward flow over 0.5 seconds.
+* Swelling of both legs is rarely from varicose veins: look at heart, liver, kidneys and drugs.
+
+## lymphdd | One arm slowly swelling after breast cancer
+@ vascular: lymphedema
+- Lymphedema | Slow, painless, hand included, Stemmer sign.
+- !Vein clot in the arm | Over days, blue, aching, port or catheter on that side: duplex.
+- !Cancer back in the armpit | Pain, weak or numb hand, hard lump.
+- !Cellulitis | Red, hot, fever, over hours. Common on top of lymphedema.
+- !Superior vena cava blockage | BOTH arms and face swollen.
+- Lipedema | Both legs, feet spared, bruises easily, tender fat.
+- Heart, liver or kidney swelling | Both sides, dents.
+= History and exam, with a duplex to rule out a clot.
+* Swelling that starts years later still needs a search for relapse.

@@ -1,4 +1,5 @@
 import {TX2} from './cases2.js?v=384';
+import {TX7} from './cases7.js?v=384';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
 // dev = device it places. Cases decide which steps are right, in what order, and which are harmful.
@@ -109,5 +110,5 @@ export const TX = {
   ldrain:{n:'Lumbar CSF drain', cat:'Surgery and procedures', why:'Spinal cord ischemia after aortic repair: draining CSF to a pressure of about 10 mmHg raises spinal cord perfusion pressure (MAP minus CSF pressure). Watch for headache, bleeding and over-drainage.'},
   iloprost:{n:'IV iloprost (prostacyclin)', cat:'Drugs', why:'Vasodilates and inhibits platelets in severe frostbite and critical digital ischemia; given within 72 hours of rewarming it lowers amputation rates.'},
 };
-Object.assign(TX, TX2);
+Object.assign(TX, TX2, TX7);
 export const TX_CATS = ['Assess', 'Fluids and blood', 'Drugs', 'Surgery and procedures'];
