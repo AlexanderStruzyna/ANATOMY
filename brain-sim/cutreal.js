@@ -93,18 +93,19 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
  gl_FragColor=vec4(wet(c,p,GRAD(hc,p,.05)*.1,.75),1.);}`, side: THREE.DoubleSide, depthTest: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8}));
   SF.mesh.renderOrder = 1008; SF.mesh.layers.set(SECL); SF.mesh.frustumCulled = false; SF.mesh.userData.sec = 1; SF.mesh.visible = false; SECG.add(SF.mesh);
   function sdhFace() {
-    const P = [PM.sdhL, PM.sdhR].find(m => m.visible && secVisUp(m) && m.geometry.userData.sdh); if (!P || !(ME.T > .02)) return false;
-    const U = P.geometry.userData.sdh, n = clipPlane.normal, d0 = -clipPlane.constant, T = ME.T;
+    const Ps = [PM.sdhL, PM.sdhR].filter(m => m.visible && secVisUp(m) && m.geometry.userData.sdh), P = Ps[0]; if (!P) return false; const two = Ps[1] && Ps[1].geometry.userData.sdh;   // old blood on both sides: each half of the plane reads its own clot
+    const U1 = P.geometry.userData.sdh, n = clipPlane.normal, d0 = -clipPlane.constant, T = ME.T > .02 ? ME.T : U1.T || 0; if (!(T > .02)) return false; let U = U1, sd = U1.S === 'L' ? 1 : -1;
     const key = P.geometry.uuid + n.toArray().map(x => x.toFixed(3)).join() + d0.toFixed(3) + '|' + T.toFixed(3) + '|' + (+ME.shift || 0).toFixed(3) + '|' + (+ME.uncal || 0).toFixed(2) + (+ME.central || 0).toFixed(2);
     const now = performance.now(); if (key === SF.key) return true; if (now - SF.t < 120) return SF.mesh.visible; SF.key = key; SF.t = now;
     const q = new THREE.Quaternion().setFromUnitVectors(SECZ, n), c0 = n.clone().multiplyScalar(d0 + .003), ax = new THREE.Vector3(1, 0, 0).applyQuaternion(q), ay = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
-    SF.mesh.quaternion.copy(q); SF.mesh.position.copy(c0); SF.mesh.updateMatrixWorld(); SF.mesh.material.uniforms.col.value.copy(P.material.color);
-    const N = SF.N, R = SF.R, D = SF.data, C = SDHC, sd = U.S === 'L' ? 1 : -1; let any = 0;
+    SF.mesh.quaternion.copy(q); SF.mesh.position.copy(c0); SF.mesh.updateMatrixWorld(); SF.mesh.material.uniforms.col.value.copy(P.material.color); SF.aoc = !!U.aoc; if (SF.aoc) SF.mesh.material.uniforms.col.value.setHex(0x5a0a14);   // old blood in front, fresh blood settled at the back
+    const N = SF.N, R = SF.R, D = SF.data, C = SDHC; let any = 0;
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = -R + (i + .5) / N * 2 * R, b = -R + (j + .5) / N * 2 * R, x = c0.x + ax.x * a + ay.x * b, y = c0.y + ax.y * a + ay.y * b, z = c0.z + ax.z * a + ay.z * b; let v = 0;
-      if (x * sd > .1) { const dx = x - C[0], dy = y - C[1], dz = z - C[2], r = Math.hypot(dx, dy, dz) || 1, ro = U.env(x, y, z) + .05;
-        if (r <= ro && r > ro - 4) { const wd = U.wdir(x, y, z); if (wd > U.thr) { const ex = dx / r, ey = dy / r, ez = dz / r, df = DF(C[0] + ex * ro, C[1] + ey * ro, C[2] + ez * ro, 0, sd), vac = wd * T * .85 + Math.max(0, -(df[0] * ex + df[1] * ey + df[2] * ez)); if (r > ro - vac - .5 - 1.6 * Math.min(1, wd * 4)) { v = 255; any++; } } } }
+      if (two) { U = (x > 0) === (U1.S === 'L') ? U1 : two; sd = x > 0 ? 1 : -1; }
+      if (x * sd > .1) { const dx = x - C[0], dy = y - C[1], dz = z - C[2], r = Math.hypot(dx, dy, dz) || 1, wd = U.wdir(x, y, z), ro = U.env(x, y, z) + .05 + (U.out || 0) * wd * T;
+        if (r <= ro && r > ro - 4) { if (wd > U.thr) { const ex = dx / r, ey = dy / r, ez = dz / r, df = DF(C[0] + ex * ro, C[1] + ey * ro, C[2] + ez * ro, 0, sd), vac = wd * T * .85 + Math.max(0, -(df[0] * ex + df[1] * ey + df[2] * ez)); if (r > ro - vac - .5 - 1.6 * Math.min(1, wd * 4)) { v = 255; any++; if (SF.aoc) SF.kind[j * N + i] = z + .35 * Math.sin(x * 2.1 + y) > -.3 ? 127 : 0; } } } }
       D[j * N + i] = v; }
-    SF.tex.needsUpdate = true; return any > 0;
+    SF.tex.needsUpdate = true; if (SF.aoc) SF.ktex.needsUpdate = true; return any > 0;
   }
   // An epidural clot is a lens with a known formula: the same point-by-point painting, measured from the middle of the skull.
   function edhFace() {
@@ -116,7 +117,7 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
     const N = SF.N, R = SF.R, D = SF.data, d = new THREE.Vector3(), cm = Math.cos(Math.min(3, U.A0)); let any = 0; const G = 64, oc = new Map();   // outer wall radius, cached by coarse direction
     const outerR = () => { const k = Math.round(d.x * G) + ',' + Math.round(d.y * G) + ',' + Math.round(d.z * G); let r = oc.get(k); if (r == null) { r = U.outer(d).distanceTo(SKC); oc.set(k, r); } return r; };
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = -R + (i + .5) / N * 2 * R, b = -R + (j + .5) / N * 2 * R; d.set(c0.x + ax.x * a + ay.x * b - SKC.x, c0.y + ax.y * a + ay.y * b - SKC.y, c0.z + ax.z * a + ay.z * b - SKC.z); let v = 0;
-      const r = d.length() || 1; d.multiplyScalar(1 / r); const cs = d.dot(U.C); if (cs > cm && r > 2) { const an = Math.acos(Math.min(1, cs)) / U.A0; if (an < 1) { const ro = outerR(); if (r <= ro && r >= ro - U.prof(an) - .04) { v = 255; any++; } } }
+      const r = d.length() || 1; d.multiplyScalar(1 / r); const cs = d.dot(U.C); if (cs > cm && r > 2) { const an = Math.acos(Math.min(1, cs)) / U.A0; if (an < 1) { const ro = outerR(); if (r <= ro + (U.w ? U.th * .08 : 0) && r >= ro - (U.w ? (w => w ? w * U.th * .95 + .6 * Math.min(1, w * 3) : -1)(U.w(d.x, d.y, d.z)) : U.prof(an)) - .04) { v = 255; any++; } } }
       D[j * N + i] = v; }
     SF.tex.needsUpdate = true; return any > 0;
   }
@@ -133,7 +134,7 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
       for (const o of L) if (o.inside(x, y, z)) { D[j * N + i] = 255; K[j * N + i] = o.kind * 127; any++; break; } }
     SF.tex.needsUpdate = SF.ktex.needsUpdate = true; SF.any = any; return any > 0;
   }
-  (function sl() { let a = false; if (SEC.on && secActive()) { try { SF.mesh.material.uniforms.mixK.value = window.MIX && MIX.isMix(SC) ? 1 : 0; a = mixFace() || sdhFace() || edhFace(); } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
+  (function sl() { let a = false; if (SEC.on && secActive()) { try { SF.aoc = SF.aoc && !!(SC && SC.kind === 'hern'); a = mixFace() || sdhFace() || edhFace(); SF.mesh.material.uniforms.mixK.value = window.MIX && MIX.isMix(SC) || SF.aoc && (PM.sdhL.visible || PM.sdhR.visible) ? 1 : 0; } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
   if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = SF.mesh.visible; SF.mesh.visible = false; try { return _rs.apply(this, arguments); } finally { SF.mesh.visible = a; } }; }
   window.CUTREAL = {on() {}, set, sdh: true};
 })();
