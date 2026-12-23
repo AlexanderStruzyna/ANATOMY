@@ -286,19 +286,24 @@ function buildPreg() {
   const clot = new THREE.Mesh(new THREE.BufferGeometry(), ownMat('placenta')); clot.material.color.set(0x3a0710); clot.userData.part = 'clot'; clot.visible = false;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.5, 12, 32), ownMat('cervix')); ring.userData.part = 'cervix_lab';
   ring.geometry.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(ring.geometry.attributes.position.count), 1));
+  // twins (two placentas): second fetus, second placenta and the membrane between the two sacs
+  const fet2 = new THREE.Mesh(S.fetusGeo, fet.material), plac2 = new THREE.Mesh(new THREE.BufferGeometry(), plac.material);
+  const memb = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({color:0xf0dfe6, roughness:0.35, transparent:true, opacity:0.34, side:THREE.DoubleSide, depthWrite:false})); memb.renderOrder = 3; memb.raycast = () => {};
+  for (const [m, id, n] of [[fet2, 'fetus', 'Twin B'], [plac2, 'placenta', 'Placenta of twin B'], [memb, 'gravid', 'Membrane between the twins']]) { m.userData.part = id; m.userData.p = {id, n, c:'preg'}; m.visible = false; g.add(m); }
   for (const m of [wall, plac, fet, cord, clot, ring]) { m.userData.p = {id:m.userData.part, n:{gravid:'Uterus (pregnant)', placenta:'Placenta', fetus:'Fetus', ucord:'Umbilical cord', clot:'Retroplacental clot', cervix_lab:'Cervix (in labor)'}[m.userData.part], c:'preg'}; g.add(m); }
-  PG = {g, wall, plac, fet, cord, clot, ring};
+  PG = {g, wall, plac, fet, cord, clot, ring, fet2, plac2, memb};
 }
 export const pregObjs = () => PG && PG.g.visible ? [PG.wall, PG.clot.visible ? PG.clot : null].filter(Boolean) : [];
 function pregFrame(P) {
   const w = P.week, pp = P.pp;   // pp: postpartum uterus (empty, at the umbilicus, firm or boggy)
-  const FH = pp ? (P.ppH ?? 19) : fundalHeight(w);
+  const FH = pp ? (P.ppH ?? 19) : fundalHeight(P.twins ? Math.min(39, w + 4) : w);
   const fy = SYMPH_TOP + FH, fz = Math.min(8.6 + 0.62 * (fy - 82), 18.5);
   const I = I0.clone(); I.y -= (P.station ?? -3) > -3 ? 0 : 0;
   const top = new THREE.Vector3(0, fy, fz), ax = top.clone().sub(I).normalize(), H = top.distanceTo(I);
   const X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3().crossVectors(X, ax).normalize();
   const t = clamp((w - 8) / 32, 0, 1);
   const rx = H * (pp ? 0.4 : mix(0.47, 0.37, t)), rz = H * (pp ? 0.34 : mix(0.42, 0.31, t));
+  if (P.twins && !pp) return {I, ax, H, X, Z, rx:rx * 1.18, rz:rz * 1.04};
   return {I, ax, H, X, Z, rx, rz};
 }
 function wallPt(fr, d, inset = 0) {   // d: local unit direction (x lateral, y along the axis, z anterior)
@@ -383,6 +388,22 @@ export function setPreg(P) {
       if (P.out) pos.add(new THREE.Vector3(0, -9 * P.out, 9 * P.out)); }
     PG.fet.position.copy(pos);
     navel = new THREE.Vector3(0, 15.5, 4.8).multiplyScalar(sc).applyQuaternion(q).add(pos);
+  }
+  // twin B lies beside twin A, bottom down (or as P.presB says), each a little smaller than a single baby
+  const tw = fv && !!P.twins; PG.fet2.visible = tw && !P.bornA; PG.plac2.visible = tw && PG.plac.visible; PG.memb.visible = tw && !P.bornA;
+  if (tw) {
+    const sc = Math.min(crl(P.week) * 0.8 / 33, fr.H * 0.72 / 33), off = fr.rx * 0.42;
+    if (P.bornA) PG.fet.visible = true;
+    const pl = (m, sx, br) => { const y = br ? fr.ax.clone().negate() : fr.ax.clone(), zz = new THREE.Vector3(-sx, 0, 0.25); zz.addScaledVector(y, -zz.dot(y)).normalize();
+      m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(y, zz), y, zz)); m.scale.setScalar(sc);
+      m.position.copy(fr.I).addScaledVector(fr.ax, br ? fr.H * (P.bornA ? 0.72 : 0.8) : 5 * sc + thick + 0.6 - (P.labor ? clamp(((P.station ?? -3) + 3) / 6, 0, 1) * 6 : 0)).addScaledVector(fr.X, sx * off * (br ? 1 : 0.62)); };
+    if (P.bornA) { pl(PG.fet, 0.25, P.presB !== 'ceph'); } else { pl(PG.fet, -1, false); pl(PG.fet2, 1, P.presB !== 'ceph'); }
+    navel = new THREE.Vector3(0, 15.5, 4.8).multiplyScalar(sc).applyQuaternion(PG.fet.quaternion).add(PG.fet.position);
+    const q0 = sphereDir(1.75, -0.35), qa = new THREE.Vector3().crossVectors(q0, new THREE.Vector3(0, 1, 0.2)).normalize(), qb = new THREE.Vector3().crossVectors(q0, qa).normalize();
+    PG.plac2.geometry.dispose(); PG.plac2.geometry = gridGeo(32, 24, (u, v) => { const t2 = v <= 0.5, r = (t2 ? v * 2 : 1 - (v - 0.5) * 2) * 0.5, a = u * 6.283, prof = Math.sqrt(Math.max(0, 1 - (r / 0.5) ** 2));
+      return wallPt(fr, q0.clone().multiplyScalar(Math.cos(r)).addScaledVector(qa, Math.sin(r) * Math.cos(a)).addScaledVector(qb, Math.sin(r) * Math.sin(a)).normalize(), thick * 0.9 + (t2 ? pth * (0.25 + 0.75 * prof) : 0)); });
+    PG.memb.geometry.dispose(); PG.memb.geometry = gridGeo(24, 24, (u, v) => { const phi = 0.35 + v * 2.55, z = (u - 0.5) * 2, p = wallPt(fr, sphereDir(phi, Math.PI / 2), thick), q = wallPt(fr, sphereDir(phi, -Math.PI / 2), thick);
+      return q.lerp(p, (z + 1) / 2 * 0.62).addScaledVector(fr.X, 0.7 * Math.sin(v * 7 + z * 2)); });
   }
   // umbilical cord: helix from the placenta to the navel; in prolapse it loops down through the cervix
   PG.cord.visible = fv && PG.plac.visible;
