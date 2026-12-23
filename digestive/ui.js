@@ -3,13 +3,13 @@
 import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO} from './parts.js?v=384';
-import {CASES, GROUPS, caseById} from './cases.js?v=384';
-import {TX, DEV} from './tx.js?v=384';
+import {CASES, GROUPS, caseById} from './cases.js?v=395';
+import {TX, DEV} from './tx.js?v=395';
 import {IMG} from './images.js?v=384';
 import {initDevBest} from './devbest.js?v=384';
-import {initTreat} from './treat.js?v=384';
-import {initQuiz} from './quiz.js?v=384';
-import {DEPTH} from './casedepth.js?v=384';
+import {initTreat} from './treat.js?v=395';
+import {initQuiz} from './quiz.js?v=395';
+import {DEPTH} from './casedepth.js?v=395';
 import {wallPanel, SEG_OF} from './wall.js?v=384';
 import {initTimeline} from './timeline.js?v=384';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -401,7 +401,7 @@ UI.txVisual = (k, p) => {
   if (k === 'perc') C.addDevice(c.id === 'abscess' ? 'ldrain' : 'pdrain', c.id === 'abscess' ? DEV.ldrain : DEV.pdrain);
   if (k === 'lapchole') { relist(l => !(l.t === 'stones' && /gb/.test(l.at))); S.hidden.add('gb'); C.applyLayers(); }
   if (k === 'appy') { relist(l => l.key !== 'Inflamed appendix'); S.hidden.add('app'); C.applyLayers(); }
-  if (['repair', 'detorsion', 'hernia', 'egdremove', 'lap', 'distpanc', 'hhrepair'].includes(k)) relist(l => !['perf', 'tear', 'twist', 'hernia', 'mass'].includes(l.t) || (l.t === 'mass' && !/bolus|Button|gallstone/i.test(l.key)));
+  if (['repair', 'detorsion', 'hernia', 'egdremove', 'lap', 'distpanc', 'hhrepair', 'airenema', 'ladd', 'silo', 'tefrepair'].includes(k)) relist(l => !['perf', 'tear', 'twist', 'hernia', 'mass'].includes(l.t) || (l.t === 'mass' && !/bolus|Button|gallstone/i.test(l.key)));
   if (k === 'lap' && c.id === 'gsileus') relist(l => l.key !== 'Gallstone in the ileum');
   if (['heparin', 'revasc'].includes(k)) relist(l => l.t !== 'clot' && l.t !== 'tvein');
   if (k === 'ngt' || k === 'rtube' || k === 'detorsion' || k === 'neostig' || k === 'colodecomp') S.fx.forEach(f => { if (f.type === 1) f.amt *= 0.6; });

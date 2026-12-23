@@ -18,8 +18,8 @@ import {INFO, infoKey, cellSVG} from './info.js?v=384';
 import {IMG, imgFig} from './images.js?v=384';
 import {initRail} from './rail.js?v=384';
 import {LABINFO} from './labinfo.js?v=384';
-import {initTreat} from './treat.js?v=384';
-import {initQuiz} from './quiz.js?v=384';
+import {initTreat} from './treat.js?v=395';
+import {initQuiz} from './quiz.js?v=395';
 import {initDial} from './dial.js?v=384';
 import {openDemo, DEMOS} from './devdemo.js?v=384';
 import {openCut, hasCut} from './cutaway.js?v=384';
@@ -27,7 +27,7 @@ import {initDevBest, devBest} from './devbest.js?v=384';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=384';
 import './casesmore.js?v=384';
 import './cases3.js?v=384';
-import './cases4.js?v=384';
+import './cases4.js?v=384'; import './cases5.js?v=395';
 import './tl1.js?v=384';
 import './tl2.js?v=384';
 import './tl3.js?v=384';
@@ -529,7 +529,7 @@ initSteps({UI, P, derive, popup, focusKey,
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  let RTX = {}; import('./tx.js?v=384').then(m => { RTX = m.TX; }).catch(() => {});
+  let RTX = {}; import('./tx.js?v=395').then(m => { RTX = m.TX; }).catch(() => {});
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };
@@ -569,7 +569,7 @@ initSteps({UI, P, derive, popup, focusKey,
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'renal', host:'#ccard > h2', current:() => UI.caseId, get:id => caseById(id),
       norm:c => ({sc:c.sc, title:c.n, story:c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.temp},
-        mech:[c.sum, ...(TL[c.id] || []).slice(0, 3).map(s => Array.isArray(s) ? s[2] : s.x)].filter(Boolean).join(' '),
+        mech:[c.mech || c.sum, ...(TL[c.id] || []).slice(0, 3).map(s => Array.isArray(s) ? s[2] : s.x)].filter(Boolean).join(' '),
         find:c.find || [], signs:c.find || [], dx:c.dx || [], pearl:c.pearl,
         labs:Object.entries(c.lab || {}).map(([k, v]) => [({cr:'Creatinine', bun:'BUN', na:'Sodium', k:'Potassium', hco3:'HCO3', cl:'Chloride', glu:'Glucose', ca:'Calcium', phos:'Phosphate', mg:'Magnesium', hgb:'Hgb', ph:'pH', lac:'Lactate', ck:'CK', alb:'Albumin', wbc:'WBC', osm:'Osm', uo:'Urine mL/h'})[k] || k, v]),
         tx:(c.tx?.steps || []).map(s => s.filter(k => RTX[k])).filter(s => s.length).map(s => ({n:s.map(k => RTX[k].n).slice(0, 2).join(' or '), why:RTX[s[0]].why || '', k:s[0]}))}),

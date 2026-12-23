@@ -4,8 +4,8 @@ import * as C from './core.js?v=389';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=384';
 import {AXES, axisByKey} from './axes.js?v=384';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=384';
-import {TX, TX_CATS} from './tx.js?v=384';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=395';
+import {TX, TX_CATS} from './tx.js?v=395';
 import {QB} from './qbank.js?v=384';
 import {IMG, GIMG} from './images.js?v=384';
 import {FX, mergeFX} from './casefx.js?v=384';
@@ -907,7 +907,7 @@ function buildAbout() {
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'endocrine', host:'#cbody > h2', current:() => UI.caseId, get:id => caseById(id),
-      norm:c => ({title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
+      norm:c => ({sc:c.sc, title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
         signs:c.signs, find:c.signs, mech:c.path, labs:c.labs || [], pearl:c.pearl,
         dx:(c.labs || []).slice(0, 4).map(([n, v]) => n + ': ' + v),
         tx:(c.tx?.steps || []).map(s => ({n:s.tx.map(k => TX[k]?.n || k).slice(0, 2).join(' or '), why:s.why, k:s.tx[0]})),
