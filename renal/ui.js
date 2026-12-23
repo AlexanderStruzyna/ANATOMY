@@ -18,8 +18,8 @@ import {INFO, infoKey, cellSVG} from './info.js?v=384';
 import {IMG, imgFig} from './images.js?v=384';
 import {initRail} from './rail.js?v=384';
 import {LABINFO} from './labinfo.js?v=384';
-import {initTreat} from './treat.js?v=384';
-import {initQuiz} from './quiz.js?v=384';
+import {initTreat} from './treat.js?v=395';
+import {initQuiz} from './quiz.js?v=395';
 import {initDial} from './dial.js?v=384';
 import {openDemo, DEMOS} from './devdemo.js?v=384';
 import {openCut, hasCut} from './cutaway.js?v=384';
@@ -27,7 +27,7 @@ import {initDevBest, devBest} from './devbest.js?v=384';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=384';
 import './casesmore.js?v=384';
 import './cases3.js?v=384';
-import './cases4.js?v=384'; import './cases5.js?v=384';
+import './cases4.js?v=384'; import './cases5.js?v=395';
 import './tl1.js?v=384';
 import './tl2.js?v=384';
 import './tl3.js?v=384';
@@ -529,7 +529,7 @@ initSteps({UI, P, derive, popup, focusKey,
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  let RTX = {}; import('./tx.js?v=384').then(m => { RTX = m.TX; }).catch(() => {});
+  let RTX = {}; import('./tx.js?v=395').then(m => { RTX = m.TX; }).catch(() => {});
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };
