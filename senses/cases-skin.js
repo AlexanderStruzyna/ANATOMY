@@ -1,6 +1,6 @@
 // Skin cases. Same format as cases-eye.js.
 window.SEN_CASES = (window.SEN_CASES || []).concat([
-{id: 'eczema', g: 'Skin', n: 'Itchy child who scratches all night: eczema', dx: 'Atopic dermatitis, moderate flare', base: {skin: '#7a5038', kind: 'eczema'},
+{id: 'eczema', g: 'Skin', n: 'Itchy child who scratches all night: eczema', dx: 'Atopic dermatitis, moderate flare', base: {skin: '#7a5038', kind: 'eczema', who: 'child', top: 2, hair: '#1a120d', cut: 2},
  story: 'Zuri Mbeki, 6, has had dry, itchy skin since she was a baby. This winter the folds of her elbows and knees are thick, dark and weeping, and she wakes three times a night to scratch. Her father has hay fever. She has asthma.',
  v: {Temp: '98.4 °F', HR: '94', 'Itch score': '8 of 10', Sleep: '5 h'},
  find: ['Dry, thick, scratched patches in the elbow and knee folds', 'On brown skin the redness looks purple-gray', 'No honey crusts, no punched-out blisters', 'Extra crease under the eyes, dry palms with many lines'],
@@ -19,7 +19,7 @@ window.SEN_CASES = (window.SEN_CASES || []).concat([
  wrong: [['Prednisone for two weeks', 'It clears, then comes back worse. Long-term it stunts growth.'], ['Remove milk, egg and wheat because of a blood panel', 'Positive tests are common without true allergy. She would lose food and could develop a real allergy.'], ['Diphenhydramine every night', 'It does not stop this itch, and sedates.']],
  key: ['Moisturize, then steroid for flares, then prevent.', 'On dark skin look for purple, gray and texture, not pink.'], src: 'American Academy of Dermatology guidelines on atopic dermatitis; AAAAI/ACAAI 2023 guideline.'},
 
-{id: 'psoriasis', g: 'Skin', n: 'Silver scales on elbows and knees with sore fingers: psoriasis', dx: 'Plaque psoriasis with early psoriatic arthritis', base: {skin: '#e4b999', kind: 'psoriasis'},
+{id: 'psoriasis', g: 'Skin', n: 'Silver scales on elbows and knees with sore fingers: psoriasis', dx: 'Plaque psoriasis with early psoriatic arthritis', base: {skin: '#e4b999', kind: 'psoriasis', who: 'heavy', hair: '#7a4326'},
  story: 'Declan O’Rourke, 38, an electrician, has had thick silver patches on his elbows, knees and scalp for 6 years. For 3 months two fingers are swollen like sausages and he is stiff for an hour each morning. He is heavier than he used to be and drinks most evenings.',
  v: {BP: '144/90', BMI: '33', 'Skin involved': '12%', A1c: '6.1%'},
  find: ['Raised, sharply edged plaques with silver scale', 'Tiny bleeding points when a scale is lifted', 'Pits and yellow-brown spots in the nails', 'Two sausage fingers'],
@@ -38,7 +38,7 @@ window.SEN_CASES = (window.SEN_CASES || []).concat([
  wrong: [['Prednisone by mouth', 'It works for days and rebounds, at times as widespread pustules.'], ['Antifungal cream', 'Ringworm has a clear center and a scaly edge. This does not.'], ['Lisinopril swapped for a beta blocker', 'Beta blockers, like lithium and antimalarials, can worsen psoriasis.']],
  key: ['Ask every patient with psoriasis about morning stiffness and swollen fingers.', 'Skin, joints, heart: one inflammation.'], src: 'American Academy of Dermatology and National Psoriasis Foundation guidelines.'},
 
-{id: 'hives', g: 'Skin', n: 'Itchy welts that come and go: hives', dx: 'Acute urticaria, not anaphylaxis', base: {skin: '#d8a27e', kind: 'hives'},
+{id: 'hives', g: 'Skin', n: 'Itchy welts that come and go: hives', dx: 'Acute urticaria, not anaphylaxis', base: {skin: '#d8a27e', kind: 'hives', who: 'woman', top: 1, hair: '#2a1a12', cut: 2},
  story: 'Camila Duarte, 28, a graduate student, broke out in itchy welts this morning. They move: one on her arm at 9 was gone by noon and new ones were on her belly. She had a cold last week. No new food or medicine. Her voice is normal and she breathes easily.',
  v: {BP: '118/74', HR: '88', RR: '16', SpO2: '99%', Temp: '98.6 °F'},
  find: ['Raised, pale-centered welts with a red edge', 'Each one gone within 24 hours, without a mark', 'No swelling of the tongue, no wheeze, no vomiting, not dizzy', 'Stroking the skin raises a line'],
@@ -57,7 +57,7 @@ window.SEN_CASES = (window.SEN_CASES || []).concat([
  wrong: [['Epinephrine now', 'Not for skin alone with normal breathing and pressure. Have it ready.'], ['Big allergy blood panel', 'Without a story it gives false alarms.'], ['Prednisone for a month', 'Harm without benefit. It comes back when stopped.']],
  key: ['Over 24 hours in one place, burning or bruising: not hives, think vasculitis.', 'Swelling WITHOUT hives in someone on an ACE inhibitor is bradykinin: epinephrine and antihistamines do little.'], src: 'International guideline on urticaria (EAACI/GA²LEN/EuroGuiDerm/APAAACI) and its 2026 update; 2023 anaphylaxis practice parameter.'},
 
-{id: 'melanoma', g: 'Skin', n: 'Mole on the calf that changed: melanoma', dx: 'Superficial spreading melanoma, 1.4 mm deep', base: {skin: '#f1cdb6', kind: 'melanoma'},
+{id: 'melanoma', g: 'Skin', n: 'Mole on the calf that changed: melanoma', dx: 'Superficial spreading melanoma, 1.4 mm deep', base: {skin: '#f1cdb6', kind: 'melanoma', who: 'woman', top: 1, hair: '#9a5a32', cut: 2},
  story: 'Fiona Gallagher, 47, a lifeguard supervisor with freckles, was told by her wife that a mole on her calf is new-looking: wider, with a blue-black part. It bled once when she shaved. Her uncle had melanoma. She used tanning beds in college.',
  v: {BP: '122/78', HR: '70', Mole: '11 mm', 'Lymph nodes': 'Not enlarged', LDH: 'Normal'},
  find: ['Asymmetric, ragged border, three colors, 11 mm, changing', 'Unlike her other moles (ugly duckling)', 'No lumps in the groin'],
@@ -77,7 +77,7 @@ window.SEN_CASES = (window.SEN_CASES || []).concat([
  wrong: [['Freeze it with liquid nitrogen', 'It may look gone while deeper cells travel, and there is nothing to examine.'], ['Take a photo and recheck in a year', 'It changed, bled and has several colors. Remove it now.'], ['PET scan before the biopsy', 'Depth comes first. Scans are not useful in thin melanoma without symptoms.']],
  key: ['Changing or different from the others: remove it whole.', 'Depth decides everything.'], src: 'NCCN Guidelines: Melanoma, Cutaneous; American Academy of Dermatology.'},
 
-{id: 'bcc', g: 'Skin', n: 'Pearly bump that will not heal: basal cell and squamous cell cancer', dx: 'Nodular basal cell carcinoma of the nose; compared with squamous cell carcinoma', base: {skin: '#edc3a8', kind: 'bcc'},
+{id: 'bcc', g: 'Skin', n: 'Pearly bump that will not heal: basal cell and squamous cell cancer', dx: 'Nodular basal cell carcinoma of the nose; compared with squamous cell carcinoma', base: {skin: '#edc3a8', kind: 'bcc', who: 'old', hair: '#b9b6b0', cut: 3},
  story: 'Stavros Papadakis, 72, a retired fisherman, has a shiny bump on the side of his nose that bleeds when he dries his face. It heals and opens again, for 10 months. His scalp and ears are rough. He takes tacrolimus for a kidney transplant.',
  v: {BP: '136/80', HR: '74', Bump: '9 mm', 'Lymph nodes': 'None'},
  find: ['Pearly dome with rolled edge and tiny branching vessels', 'Crust or ulcer in the middle', 'Rough sandpaper spots on scalp and ears (actinic keratoses)'],
@@ -97,7 +97,7 @@ window.SEN_CASES = (window.SEN_CASES || []).concat([
  wrong: [['Antibiotic ointment for 3 more months', 'A sore that has not healed in 4 weeks needs a biopsy.'], ['Freeze it without a biopsy', 'You would not know the type, and nests below would remain.'], ['Imiquimod cream for this one', 'Only for thin superficial tumors of low risk, not nodular on the nose.']],
  key: ['Heals and bleeds again: biopsy.', 'Basal destroys locally. Squamous can spread: feel the nodes.'], src: 'NCCN Guidelines: Basal Cell and Squamous Cell Skin Cancer; American Academy of Dermatology.'},
 
-{id: 'bullous', g: 'Skin', n: 'Tense blisters in an older adult: bullous pemphigoid (and pemphigus)', dx: 'Bullous pemphigoid; compared with pemphigus vulgaris', base: {skin: '#e7c0a5', kind: 'bullous'},
+{id: 'bullous', g: 'Skin', n: 'Tense blisters in an older adult: bullous pemphigoid (and pemphigus)', dx: 'Bullous pemphigoid; compared with pemphigus vulgaris', base: {skin: '#e7c0a5', kind: 'bullous', who: 'old', hair: '#d8d6d2', cut: 3},
  story: 'Irving Rosenthal, 81, who lives in assisted living with Parkinson disease, itched for 2 months. Now large firm blisters have come up on his belly and inner thighs. His mouth is fine. Sitagliptin was started 5 months ago.',
  v: {BP: '132/70', HR: '78', Temp: '98.4 °F', Eosinophils: '1,400/µL', Glucose: '148 mg/dL'},
  find: ['Tense blisters up to 1 inch, on red or normal skin', 'They do not break when pressed', 'Mouth clear', 'Rubbing normal skin does not peel it (Nikolsky negative)'],
@@ -117,7 +117,7 @@ window.SEN_CASES = (window.SEN_CASES || []).concat([
  wrong: [['Acyclovir for shingles', 'Shingles is on one side in one strip, and hurts more than it itches.'], ['Cephalexin alone', 'It is not bacterial. Antibiotics are for infected sores.'], ['Prednisone 1 mg/kg for 6 months', 'In the very old this kills more than the disease. Creams first.']],
  key: ['Tense = below the epidermis (pemphigoid). Floppy with mouth sores = within it (pemphigus).', 'Always two biopsies: one of the edge, one beside it for fluorescence.'], src: 'European (EADV) guideline on bullous pemphigoid; BLISTER trial; ADEPT trial of dupilumab.'},
 
-{id: 'scabies', g: 'Skin', n: 'Whole family itching at night: scabies', dx: 'Classic scabies', base: {skin: '#b67d58', kind: 'scabies'},
+{id: 'scabies', g: 'Skin', n: 'Whole family itching at night: scabies', dx: 'Classic scabies', base: {skin: '#b67d58', kind: 'scabies', hair: '#15100d'},
  story: 'Thanh Nguyen, 34, a home health aide, has itched for 3 weeks, so badly at night that he cannot sleep. His wife and baby now itch as well. He has small bumps between the fingers, at the wrists and around the waist. One of his clients has a "crusty rash".',
  v: {Temp: '98.6 °F', HR: '76', BP: '120/76', 'People at home': '4'},
  find: ['Thin wavy gray lines (burrows) in the finger webs and wrists', 'Scratched bumps at the waist, armpits, nipples and genitals', 'Head spared in adults, but not in babies'],
@@ -135,7 +135,7 @@ window.SEN_CASES = (window.SEN_CASES || []).concat([
  wrong: [['Hydrocortisone cream only', 'The itch eases and the mites thrive.'], ['Treat only the one who itches', 'His family is in the silent stage and will pass it back.'], ['Spray the house and throw out the mattress', 'Not needed: mites die off the body in 2 to 3 days.']],
  key: ['Night itch + webs + family = scabies.', 'Everyone, same day, twice.'], src: 'CDC clinical care of scabies.'},
 
-{id: 'tinea', g: 'Skin', n: 'Ring on the arm of a wrestler: ringworm', dx: 'Tinea corporis (ringworm)', base: {skin: '#5c3b29', kind: 'tinea'},
+{id: 'tinea', g: 'Skin', n: 'Ring on the arm of a wrestler: ringworm', dx: 'Tinea corporis (ringworm)', base: {skin: '#5c3b29', kind: 'tinea', who: 'teen', hair: '#120c09'},
  story: 'Marcus Bell, 15, a high school wrestler, has a round itchy patch on his arm that has grown for 2 weeks. A cream from a cousin, betamethasone with clotrimazole, took the redness away, but the ring is larger. Two teammates have the same.',
  v: {Temp: '98.4 °F', HR: '66', Ring: '2 inches (5 cm)', Rings: '2'},
  find: ['Ring with a raised, scaly edge and clearer center', 'Growing outward', 'No numbness in the patch', 'Feet: peeling between the toes'],

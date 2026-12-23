@@ -24,7 +24,7 @@ export function scan(sim) {
     if (Array.isArray(v)) {
       if (typeof v[0] === 'string' && /\.(jpe?g|png|gif|webp)$/i.test(v[0]) && typeof v[1] === 'string') {
         // [src, credit, page, cap] (partsreuse), [src, cap, credit, page, licence] (blood images.js) or [src, cap, credit] (exampics)
-        if (v.length === 5 && /^https?:/.test(v[3] || '')) add(v[0], {cap: v[1], credit: v[2], page: v[3], lic: v[4] || ''});
+        if (v.length >= 5 && /^https?:/.test(v[3] || '')) add(v[0], {cap: v[1], credit: v[2], page: v[3], lic: v[4] || ''});
         else if (LIC.test(v[1]) || /^https?:/.test(v[2] || '')) add(v[0], {credit: v[1], page: /^https?:/.test(v[2] || '') ? v[2] : '', cap: v[3] || ''});
         else if (typeof v[2] === 'string') add(v[0], {cap: v[1], credit: v[2]});
       }
@@ -40,7 +40,7 @@ export function scan(sim) {
   };
   for (const f of fs.readdirSync(dir)) if (DATA.test(f)) { const r = evalFile(path.join(dir, f)); if (r.err) errs.push(f + ': ' + r.err); walk(r.G); }
   // partsimg: slug -> [file, 'File:...'] (Wikimedia Commons, licence on the file page)
-  const pi = evalFile(path.join(dir, 'partsimg.js')).G.PARTS_IMG || {};
+  const pf = path.join(dir, 'partsimg.js'), pi = fs.existsSync(pf) ? evalFile(pf).G.PARTS_IMG || {} : {};
   // or [file, 'author, licence', source page, caption] (2026-12-20 onward)
   for (const k in pi) { const [f, t, u, c] = pi[k]; found.set('img/parts/' + f, /^File:/.test(t) ? {credit: 'Wikimedia Commons: ' + t.replace(/^File:/, ''), page: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_'))} : {credit: t, page: u || '', cap: c || ''}); }
   const files = []; const rec = d => { if (!fs.existsSync(d)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? rec(p) : files.push(path.relative(dir, p)); } };
