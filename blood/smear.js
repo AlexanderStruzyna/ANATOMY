@@ -15,6 +15,9 @@
     dic: {n: 'DIC', look: ['A few fragments, fewer than in TTP', 'Low platelets', 'Toxic changes in the neutrophils from the sepsis behind it'], rbc: {frag: 0.07, poly: 0.05}, wbc: ['toxic', 'band'], plt: 3},
     sphero: {n: 'Spherocytes', look: ['Small, round, densely stained cells with NO central pallor', 'Polychromasia: the marrow is answering', 'MCHC rises because the cell is packed'], rbc: {sphero: 0.3, size: 0.92, poly: 0.1}, wbc: ['neut'], plt: 12},
     thalmaj: {n: 'Beta thalassemia major', look: ['Tiny, very pale cells of every shape', 'Many target cells', 'Nucleated red cells: young cells pushed out too early', 'Teardrops and fragments'], rbc: {size: 0.72, pallor: 0.62, aniso: 0.34, target: 0.28, frag: 0.06, oval: 0.08, poly: 0.05, n: 0.7}, wbc: ['nrbc', 'neut', 'nrbc', 'nrbc', 'lymph'], plt: 16},
+    babesia: {n: 'Babesiosis, no spleen', look: ['Small rings inside the red cells, of different sizes and often several in one cell', 'Four together in a cross (Maltese cross): only Babesia does this', 'No brown pigment and no banana shapes, unlike malaria', 'Howell-Jolly bodies: the spleen is gone'], rbc: {para: 0.32, tetrad: 0.3, howell: 0.06, poly: 0.08, aniso: 0.1}, wbc: ['neut', 'mono'], plt: 4},
+    malaria: {n: 'Falciparum malaria', look: ['Thin rings inside the red cells, often at the edge, some with two dots', 'Several rings in one cell is typical of falciparum', 'Few platelets'], rbc: {para: 0.24, thin: 1, poly: 0.05}, wbc: ['neut', 'mono'], plt: 3},
+    histo: {n: 'Disseminated histoplasmosis', look: ['Monocytes packed with small oval yeasts, each with a clear halo', 'All three cell lines are thin', 'Seen in the blood only in severe disease; the marrow shows it more often'], rbc: {aniso: 0.12, n: 0.7}, wbc: ['yeast', 'neut', 'yeast', 'mono'], plt: 3},
     lead: {n: 'Lead poisoning with iron deficiency', look: ['Basophilic stippling: coarse blue dots spread through the red cell (leftover RNA)', 'Small, pale cells from the iron deficiency and blocked heme', 'A few pencil-shaped cells'], rbc: {size: 0.76, pallor: 0.58, aniso: 0.2, pencil: 0.05, stip: 0.22}, wbc: ['neut', 'lymph'], plt: 17},
     sickle: {n: 'Sickle cell disease', look: ['Sickled cells: long, curved, pointed', 'Target cells', 'Howell-Jolly bodies: the spleen is gone', 'Nucleated red cells when stressed'], rbc: {sickle: 0.18, target: 0.12, howell: 0.06, poly: 0.08}, wbc: ['neut', 'nrbc'], plt: 16},
     bite: {n: 'Oxidative hemolysis (G6PD)', look: ['Bite cells: a semicircle taken out of the edge', 'Blister cells with hemoglobin pushed to one side', 'Heinz bodies need a supravital stain to see'], rbc: {bite: 0.16, blister: 0.08, poly: 0.08}, wbc: ['neut'], plt: 12},
@@ -67,13 +70,18 @@
       if (kind === 'target') { g.beginPath(); g.arc(0, 0, pr * 0.45, 0, Math.PI * 2); g.fillStyle = base; g.fill(); }
     }
     if (o.stip) { g.fillStyle = '#3a4aa8'; for (let i = 0; i < 16; i++) { const a = R() * 6.283, q = Math.sqrt(R()) * r * 0.78; g.beginPath(); g.arc(Math.cos(a) * q, Math.sin(a) * q, Math.max(0.7, r * 0.075), 0, 6.283); g.fill(); } }
+    if (o.para) {   // parasites: rings with a chromatin dot, or four pears in a cross
+      const ring = (x, y, q) => { g.beginPath(); g.arc(x, y, q, 0, 6.283); g.lineWidth = Math.max(0.8, q * (o.para === 'thin' ? 0.28 : 0.42)); g.strokeStyle = '#4d58b8'; g.stroke(); g.lineWidth = 1; g.beginPath(); g.arc(x + q * 0.8, y - q * 0.55, q * 0.42, 0, 6.283); g.fillStyle = '#8a1f5c'; g.fill(); };
+      if (o.para === 'cross') for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * Math.PI / 2 + 0.4); g.beginPath(); g.ellipse(r * 0.34, 0, r * 0.26, r * 0.13, 0, 0, 6.283); g.fillStyle = '#5560bd'; g.fill(); g.beginPath(); g.arc(r * 0.52, 0, r * 0.1, 0, 6.283); g.fillStyle = '#8a1f5c'; g.fill(); g.restore(); }
+      else { const m = R() < 0.35 ? 2 : 1; for (let i = 0; i < m; i++) { const a = R() * 6.283, q = r * (o.para === 'thin' ? 0.55 : 0.4) * (m > 1 ? 1 : R()); ring(Math.cos(a) * q, Math.sin(a) * q, r * (o.para === 'thin' ? 0.22 : 0.17 + R() * 0.12)); } }
+    }
     if (o.howell) { g.beginPath(); g.arc(r * 0.35, -r * 0.3, r * 0.22, 0, Math.PI * 2); g.fillStyle = '#4b2a6b'; g.fill(); }
     g.restore();
   }
 
   function drawWBC(g, x, y, r, kind, R) {
     g.save(); g.translate(x, y);
-    const cyto = {neut: '#f2dce4', band: '#f2dce4', toxic: '#e8d2c6', eos: '#fbd9c2', baso: '#dcd2ee', lymph: '#bcd4ef', mono: '#cfe0ea',
+    const cyto = {neut: '#f2dce4', band: '#f2dce4', toxic: '#e8d2c6', eos: '#fbd9c2', baso: '#dcd2ee', lymph: '#bcd4ef', mono: '#cfe0ea', yeast: '#cfe0ea',
       blast: '#c8d8f0', blastauer: '#c8d8f0', faggot: '#e7cfcf', hyperseg: '#f2dce4', pelger: '#f2dce4', smudge: '#b9c9dd', haemophag: '#cfe0ea', nrbc: '#d8b8c8', bacteria: '#f2dce4'}[kind] || '#dde6f0';
     g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fillStyle = cyto; g.fill();
     g.strokeStyle = 'rgba(60,40,80,.25)'; g.lineWidth = 1; g.stroke();
@@ -81,8 +89,9 @@
     const lobe = (ox, oy, rr) => { g.beginPath(); g.arc(ox, oy, rr, 0, Math.PI * 2); g.fillStyle = nuc; g.fill(); };
     if (kind === 'lymph') { lobe(0, 0, r * 0.82); g.beginPath(); g.arc(0, 0, r * 0.82, 0, Math.PI * 2); g.strokeStyle = '#2a1c48'; g.stroke(); }
     else if (kind === 'smudge') { g.beginPath(); for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, rr = r * (0.7 + R() * 0.7); g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fillStyle = 'rgba(70,50,110,.75)'; g.fill(); }
-    else if (kind === 'mono' || kind === 'haemophag') {
+    else if (kind === 'mono' || kind === 'haemophag' || kind === 'yeast') {
       g.beginPath(); g.arc(0, 0, r * 0.78, 0.6, Math.PI * 1.7); g.quadraticCurveTo(0, 0, Math.cos(0.6) * r * 0.78, Math.sin(0.6) * r * 0.78); g.fillStyle = nuc; g.fill();
+      if (kind === 'yeast') for (let i = 0; i < 15; i++) { const a = R() * 6.283, q = r * (0.25 + 0.62 * Math.sqrt(R())); g.beginPath(); g.ellipse(Math.cos(a) * q, Math.sin(a) * q, r * 0.13, r * 0.105, a, 0, 6.283); g.fillStyle = '#eef5fa'; g.fill(); g.beginPath(); g.ellipse(Math.cos(a) * q, Math.sin(a) * q, r * 0.075, r * 0.055, a, 0, 6.283); g.fillStyle = '#6a2a72'; g.fill(); }
       if (kind === 'haemophag') { drawRBC(g, -r * 0.45, r * 0.45, r * 0.3, {pallor: 0.3}, R); }
     } else if (kind === 'blast' || kind === 'blastauer') {
       lobe(0, 0, r * 0.76); g.beginPath(); g.arc(-r * 0.2, -r * 0.18, r * 0.2, 0, Math.PI * 2); g.fillStyle = '#aeb6e8'; g.fill();
@@ -120,7 +129,7 @@
       let x = R() * W, y = R() * H, tries = 0;
       while (tries++ < 8 && spots.some(s => Math.hypot(s[0] - x, s[1] - y) < unit * 1.75)) { x = R() * W; y = R() * H; }
       spots.push([x, y]);
-      let kind = '', pallor = (o.pallor || 0.36) + (R() - 0.5) * 0.06, poly = false, howell = false; const stip = !!o.stip && R() < o.stip;
+      let kind = '', pallor = (o.pallor || 0.36) + (R() - 0.5) * 0.06, poly = false, howell = false; const stip = !!o.stip && R() < o.stip, para = o.para && R() < o.para ? (o.thin ? 'thin' : R() < (o.tetrad || 0) ? 'cross' : 'ring') : '';
       const pick = R();
       let acc = 0; const roll = (p, k) => { if (!p) return false; acc += p; return pick < acc ? (kind = k, true) : false; };
       roll(o.frag, 'frag') || roll(o.sickle, 'sickle') || roll(o.sphero, 'sphero') || roll(o.target, 'target') ||
@@ -133,7 +142,7 @@
         for (let j = 0; j < m; j++) drawRBC(g, x + Math.cos(a) * j * size * 0.75, y + Math.sin(a) * j * size * 0.75, size, {pallor, rot: a + Math.PI / 2, kind: 'oval'}, R);
         continue;
       }
-      drawRBC(g, x, y, size, {kind, pallor, poly, howell, stip, rot: R() * Math.PI * 2}, R);
+      drawRBC(g, x, y, size, {kind, pallor, poly, howell, stip, para, rot: R() * Math.PI * 2}, R);
     }
     // platelets
     for (let i = 0; i < (f.plt == null ? 12 : f.plt); i++) {
@@ -147,11 +156,11 @@
     (f.wbc || []).forEach((k, i) => {
       const cols = Math.ceil(Math.sqrt((f.wbc || []).length));
       const cx = W * ((i % cols) + 0.5 + (R() - 0.5) * 0.3) / cols, cy = H * (Math.floor(i / cols) + 0.5 + (R() - 0.5) * 0.3) / Math.ceil((f.wbc || []).length / cols);
-      const r = unit * (k === 'lymph' || k === 'nrbc' ? 1.5 : k === 'blast' || k === 'blastauer' || k === 'faggot' || k === 'mono' || k === 'haemophag' ? 2.3 : 1.9);
+      const r = unit * (k === 'lymph' || k === 'nrbc' ? 1.5 : k === 'blast' || k === 'blastauer' || k === 'faggot' || k === 'mono' || k === 'haemophag' ? 2.3 : k === 'yeast' ? 2.6 : 1.9);
       if (k === 'bacteria') { for (let j = 0; j < 40; j++) { g.beginPath(); g.ellipse(cx + (R() - 0.5) * unit * 7, cy + (R() - 0.5) * unit * 7, unit * 0.18, unit * 0.1, R() * 3, 0, Math.PI * 2); g.fillStyle = '#4b5bc0'; g.fill(); } labels.push([cx, cy, 'bacteria in the plasma']); return; }
       drawWBC(g, cx, cy, r, k, R);
       const nm = {neut: 'neutrophil', band: 'band (left shift)', toxic: 'toxic granulation', eos: 'eosinophil', baso: 'basophil', lymph: 'lymphocyte',
-        mono: 'monocyte', blast: 'blast', blastauer: 'blast with an Auer rod', faggot: 'bundled Auer rods (APL)', hyperseg: 'hypersegmented neutrophil', pelger: 'two-lobed neutrophil',
+        mono: 'monocyte', yeast: 'yeasts in a monocyte', blast: 'blast', blastauer: 'blast with an Auer rod', faggot: 'bundled Auer rods (APL)', hyperseg: 'hypersegmented neutrophil', pelger: 'two-lobed neutrophil',
         smudge: 'smudge cell', haemophag: 'macrophage eating a red cell', nrbc: 'nucleated red cell'}[k];
       if (nm) labels.push([cx, cy + r + 4, nm]);
     });
@@ -159,6 +168,7 @@
       g.font = '600 ' + Math.max(11, Math.round(unit * 0.95)) + 'px system-ui, sans-serif'; g.textAlign = 'center';
       labels.forEach(([x, y, t]) => {
         const w = g.measureText(t).width + 10;
+        x = Math.max(w / 2 + 3, Math.min(W - w / 2 - 3, x));
         g.fillStyle = 'rgba(8,12,16,.82)'; g.fillRect(x - w / 2, y, w, 18); g.strokeStyle = 'rgba(127,211,230,.5)'; g.strokeRect(x - w / 2, y, w, 18);
         g.fillStyle = '#cdf3fb'; g.fillText(t, x, y + 13);
       });
