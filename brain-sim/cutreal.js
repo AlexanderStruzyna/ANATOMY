@@ -79,7 +79,14 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
     for (let i = 0; i < h.length; i++) { const a = h[i], b = h[(i + 1) % h.length]; P(cx, cy); P(a[0], a[1]); P(b[0], b[1]); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setDrawRange(0, pos.length / 3);
   }
-  (function bl() { const a = SEC.on && secActive() && on.value > 0; BK.visible = a; if (a) { try { backing(); } catch (e) { BK.visible = false; } } requestAnimationFrame(bl); })();
+  // Seen straight on (a slice step) the sheet steps back and then goes: every gap then shows the brain surface that lies
+  // behind it (the underside of the frontal lobes on a low slice, the rim where the brain bulges past the cut). Right behind
+  // the cut it blacked those out as straight-edged wedges and blocks. Seen from the side it has to stay, close to the cut:
+  // further back it would cover the outer surface beyond the far edge.
+  const bkV = new THREE.Vector3(), BKS = {d: 2.5, k: 0};
+  (function bl() { let a = SEC.on && secActive() && on.value > 0;
+    if (a) { try { const f = Math.abs(camera.getWorldDirection(bkV).dot(clipPlane.normal)), t = Math.min(1, Math.max(0, (f - .985) / .013)); BKS.k = t * t * (3 - 2 * t); if (BKS.k > .97) a = false; else { backing(); BK.position.copy(clipPlane.normal).multiplyScalar(BKS.k * BKS.d); } } catch (e) { a = false; } }
+    BK.visible = a; requestAnimationFrame(bl); })();
   if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = BK.visible; BK.visible = false; try { return _rs.apply(this, arguments); } finally { BK.visible = a; } }; }
   // The cut face of a subdural clot over the convexity. The clot mesh is only its outer wall, so the face is worked out
   // point by point on the plane: inside the outer wall, in a direction the clot covers, and no deeper than the space the
@@ -137,5 +144,5 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
   }
   (function sl() { let a = false; if (window.BLEED && BLEED.gap && BLEED.gap.children[0]) BLEED.gap.children[0].visible = !(SEC.on && secActive()); if (SEC.on && secActive()) { try { SF.aoc = SF.aoc && !!(SC && SC.kind === 'hern'); a = mixFace() || sdhFace() || edhFace(); SF.mesh.material.uniforms.mixK.value = window.MIX && MIX.isMix(SC) || SF.aoc && (PM.sdhL.visible || PM.sdhR.visible) ? 1 : 0; } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
   if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = SF.mesh.visible; SF.mesh.visible = false; try { return _rs.apply(this, arguments); } finally { SF.mesh.visible = a; } }; }
-  window.CUTREAL = {on() {}, set, sdh: true};
+  window.CUTREAL = {on() {}, set, sdh: true, back: BKS};
 })();
