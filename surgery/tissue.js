@@ -110,7 +110,7 @@ float sgV(vec3 p){vec3 w=vec3(sgN(p*.8+3.),sgN(p*.8+17.),sgN(p*.8+31.))-.5;vec3 
 `;
 const VDEF = `
 uniform vec4 uHc[${NH}];uniform vec4 uHv[${NH}];uniform float uHw[${NH}];uniform int uHn;
-uniform vec4 uPc[3];uniform vec4 uPd[3];uniform vec4 uPa[3];uniform vec3 uBr;uniform float uTime,uPul,uBeat;uniform vec4 uTc[4];uniform vec4 uTv[4];
+uniform vec4 uPc[3];uniform vec4 uPd[3];uniform vec4 uPa[3];uniform vec3 uBr;uniform float uTime,uPul,uBeat;uniform vec4 uTc[4];uniform vec4 uTv[4];uniform vec4 uMk[10];
 #ifdef SG_REST
 attribute vec3 rest;
 #endif
@@ -119,6 +119,7 @@ vec3 sgDef(vec3 o){vec3 p=o;
  for(int i=0;i<3;i++){if(uPa[i].w>0.){vec3 q=p-uPc[i].xyz;float d=dot(q,uPd[i].xyz);if(length(q)<uPd[i].w){float f=(1.-smoothstep(uPc[i].w*.35,uPc[i].w,abs(d)))*uPa[i].w;p-=uPa[i].xyz*dot(q,uPa[i].xyz)*f*.93;}}}
  for(int i=0;i<uHn;i++){float w=uHw[i];if(uHc[i].w>0.&&w>0.){vec3 q=o-uHc[i].xyz;float d=length(q)/uHc[i].w;if(d<1.){float f=1.-d*d;f*=f*w;p+=uHv[i].w>.5?q*uHv[i].x*f:uHv[i].xyz*f;}}}
  for(int i=0;i<4;i++){if(uTc[i].w>0.){vec3 q=p-uTc[i].xyz;float d=length(q)/uTc[i].w;if(d<1.){float f=1.-d*d;p+=uTv[i].xyz*f*f;}}}
+ for(int i=0;i<10;i++){if(uMk[i].w>1.5){vec3 q=p-uMk[i].xyz;float d=length(q)/.6;if(d<1.&&d>.001){float f=1.-d;p+=normalize(q)*.13*f*f*min(1.,d*6.);}}}
  return p+uBr*(sin(uTime*1.3)*.5+.5);}
 `;
 const FCLIP = `
