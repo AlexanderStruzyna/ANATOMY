@@ -533,6 +533,38 @@ initSteps({UI, P, derive, popup, focusKey,
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };
+  // ---- the nephron acts out the case: "what goes wrong" first runs a normal nephron, then switches to this case's own
+  // state (c.neph): filtration slows, arterioles narrow or widen, casts form, crescents or white cells appear ----
+  const NACT = {id:null, phase:'', timer:0};
+  const MICRO = n => n && (n.atn || n.gn || n.ain || n.myo || n.rbc || n.wbc || n.aff != null || n.eff != null || n.glu || n.adh != null);
+  const nephPhase = (c, ph) => { NACT.id = c.id; NACT.phase = ph; setNephState(ph === 'normal' ? {} : (c.neph || {})); };
+  const nephCause = c => { clearTimeout(NACT.timer); if (!c.neph) { NACT.phase = ''; return; }
+    if (S.level !== 'nephron' && MICRO(c.neph)) C.setLevel('nephron', true);
+    if (S.level !== 'nephron') { nephPhase(c, 'case'); return; }
+    nephPhase(c, 'normal'); NACT.timer = setTimeout(() => { if (UI.caseId === c.id) nephPhase(c, 'case'); }, 3200); };
+  const nephHold = c => { clearTimeout(NACT.timer); if (c.neph && (NACT.id !== c.id || NACT.phase !== 'case')) nephPhase(c, 'case'); };
+  window.__WALKACT = {
+    labels:() => { const c = UI.case, n = c && c.neph, out = []; if (!n || S.level !== 'nephron' || !N.tuft) return out;
+      const T3 = window.__X3D.THREE, W = v => () => N.tuft.parent.localToWorld(v.clone()), norm = () => NACT.phase === 'normal';
+      const mid = m => { if (!m) return null; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); return m.localToWorld(m.geometry.boundingSphere.center.clone()); };
+      const seg = k => { const m = (N.segs[k] || [])[0]; return m ? () => mid(m) : null; };
+      const add = (name, say, col, at) => { if (at && out.length < 6) out.push({name, col:() => (norm() ? '#7fe0a8' : col), at, say:() => (norm() ? 'Normal here (how it should be)' : say)}); };
+      const g = n.gfr ?? 1;
+      add('Glomerulus (the filter)', g < 0.2 ? 'Filtration has almost stopped' : g < 0.75 ? 'Filtering less: fluid moves slowly down the tubule' : g > 1.15 ? 'Filtering more than normal (hyperfiltration)' : 'Filtering at a normal rate', g < 0.75 ? '#ff7a6a' : g > 1.15 ? '#ffb04a' : '#7fe0a8', W(N.glomC));
+      if (n.aff != null && n.aff !== 1) add('Afferent arteriole (blood in)', n.aff < 1 ? 'Narrowed: less blood reaches the filter' : 'Widened: more blood reaches the filter', '#ff7a6a', seg('aff'));
+      if (n.eff != null && n.eff !== 1) add('Efferent arteriole (blood out)', n.eff < 1 ? 'Constricted: holds the pressure in the filter up' : 'Widened: the pressure in the filter falls', '#ffb04a', seg('eff'));
+      if (n.gn) add('Bowman space', 'A crescent of cells grows here and squeezes the filter', '#ff5a4a', W(N.glomC.clone().add(new T3.Vector3(0.9, 0.9, 0))));
+      if (n.atn) add('Proximal tubule', 'Tubule cells die and slough off; the debris forms muddy brown casts', '#c9a06a', seg('pct'));
+      if (n.myo) add('Tubule', 'Dark pigment (myoglobin) casts block the tubule and injure its cells', '#b8703a', seg('pct'));
+      if (n.rbc) add('Tubule', 'Red cell casts: red cells leaked through the damaged filter', '#ff5a4a', seg('dct') || seg('pct'));
+      if (n.ain) add('Tissue between the tubules', 'White cells crowd in (interstitial nephritis)', '#e8e8ff', seg('tal') || seg('pct'));
+      else if (n.wbc) add('Tubule', 'White cell casts', '#e8e8ff', seg('dct') || seg('pct'));
+      if (n.obstruct) add('Collecting duct', 'Urine cannot drain: flow backs up and almost stops', '#ffb04a', seg('cd'));
+      if (n.glu) add('Tubule fluid (yellow)', 'Glucose spills into the urine and drags water with it', '#ffe14a', seg('pct'));
+      if (n.adh != null && n.adh >= 0.9) add('Collecting duct', 'ADH is high: water is pulled back and the urine is concentrated', '#6aa8ff', seg('cd'));
+      else if (n.adh != null && n.adh <= 0.1) add('Collecting duct', 'No ADH effect: water stays in the tubule and dilute urine pours out', '#6aa8ff', seg('cd'));
+      return out; },
+    stop:() => { clearTimeout(NACT.timer); const c = UI.case; if (c && NACT.phase === 'normal') setNephState(c.neph || {}); NACT.id = null; NACT.phase = ''; }};
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'renal', host:'#ccard > h2', current:() => UI.caseId, get:id => caseById(id),
@@ -542,9 +574,9 @@ initSteps({UI, P, derive, popup, focusKey,
         labs:Object.entries(c.lab || {}).map(([k, v]) => [({cr:'Creatinine', bun:'BUN', na:'Sodium', k:'Potassium', hco3:'HCO3', cl:'Chloride', glu:'Glucose', ca:'Calcium', phos:'Phosphate', mg:'Magnesium', hgb:'Hgb', ph:'pH', lac:'Lactate', ck:'CK', alb:'Albumin', wbc:'WBC', osm:'Osm', uo:'Urine mL/h'})[k] || k, v]),
         tx:(c.tx?.steps || []).map(s => s.filter(k => RTX[k])).filter(s => s.length).map(s => ({n:s.map(k => RTX[k].n).slice(0, 2).join(' or '), why:RTX[s[0]].why || '', k:s[0]}))}),
       sync:(sy, c) => {
-        if (UI.caseId !== c.id) return; const T = targets(c), first = re => T.find(g => re.test(g));
+        if (UI.caseId !== c.id) return; const T = targets(c), first = re => T.find(g => re.test(g)); if (sy.k !== 'cause') nephHold(c);
         if (sy.k === 'wide' || sy.k === 'after') { stopTravel(); C.setLevel('body', true); show(); if ((c.level || 'body') !== 'body') C.setLevel('body', true); }
-        else if (sy.k === 'cause') { const g = first(/^stop:/); if (!(g && stop(g.split(':')[1]))) { if (c.focus && stop(c.focus)) return; show(); } }
+        else if (sy.k === 'cause') { const g = first(/^stop:/); if (!(g && stop(g.split(':')[1])) && !(c.focus && stop(c.focus))) show(); nephCause(c); }
         else if (sy.k === 'organ') { const g = first(/^(k|lv):/); stopTravel(); if (g) { const [k, v] = g.split(':'); if (k === 'k') focusKey(v); else C.setLevel(v); } else { C.setLevel('kidney', true); } }
         else if (sy.k === 'test') { stopTravel(); C.setLevel('kidney', true); }
         else if (sy.k === 'tx') { const gs = T.filter(g => /^stop:/.test(g)); if (gs.length) stop(gs[(sy.i || 0) % gs.length].split(':')[1]); else show(); }

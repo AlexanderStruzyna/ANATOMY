@@ -495,7 +495,8 @@ export function setState(st = {}) {
     const sc = sub.scale ?? 1; p.mesh.scale.setScalar(sc);
     if (p.c === 'nucleus') continue;
     const m = p.mesh.material; m.userData.tone = sub.tone || null;
-    if (!m.userData.c0) m.userData.c0 = m.color.clone();
+    // a cloned material (solid copy in isolated views) carries c0 as a plain number: turn it back into a color
+    if (!m.userData.c0?.isColor) m.userData.c0 = typeof m.userData.c0 === 'number' ? new THREE.Color(m.userData.c0) : m.color.clone();
     m.color.copy(m.userData.c0);
     if (sub.tone === 'cold') m.color.lerp(new THREE.Color(0x8a8a90), 0.55);
     if (sub.tone === 'pale') m.color.lerp(new THREE.Color(0xf0e6dc), 0.5);
