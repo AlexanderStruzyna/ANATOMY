@@ -55,7 +55,7 @@ S.push({id: 'atn', sim: 'renal', lv: 'Cell', title: 'Acute tubular necrosis: why
     if (rec > .05) for (let i = 0; i < 4; i++) G.cell(130 + i * 276, cy + 140, 30, 50, {fill: '#a0e0b0', edge: '#40a060', nr: .3, alpha: rec, seed: i});
     if (rec > .3) G.label(130, cy + 140, 'New cells spreading to re-line the tubule', 600, 570, {fs: 13, col: '#a0f0b0', a: rec});
     const cr = (1 + (G.on(1) * 1.8 + G.on(2) * 2.2) * (1 - rec * .55) * (1 - G.tx * .3)).toFixed(1), uo = Math.round(60 - inj * 30 - sl * 25 + rec * 80);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 515, 225, 75); G.text(35, 540, 'Creatinine ' + cr + ' mg/dL', {al: 'left', fs: 16, col: cr > 2 ? '#ff6060' : '#5fe08a'}); G.text(35, 570, 'Urine ' + uo + ' mL/h' + (rec > .5 ? ' (polyuric)' : ''), {al: 'left', fs: 16, col: uo < 30 ? '#ff6060' : '#5fe08a'});
+    G.readout(20, 515, 225, [['Creatinine ' + cr + ' mg/dL', cr > 2 ? '#ff6060' : '#5fe08a'], ['Urine ' + uo + ' mL/h' + (rec > .5 ? ' (polyuric)' : ''), uo < 30 ? '#ff6060' : '#5fe08a']], 16);
   }});
 S.push({id: 'nephron-drugs', sim: 'renal', lv: 'Organ', title: 'Cutaway nephron: where each diuretic and ADH act', zin: 'atn',
   kw: /nephron|diuretic|furosemide|bumetanide|loop|thiazide|hydrochloro|chlorthal|spironolact|acetazolamide|mannitol|adh|vasopressin|siadh|diabetes insipidus|desmopressin|aquaporin|hyponat|hypernat/i,
@@ -71,7 +71,7 @@ S.push({id: 'nephron-drugs', sim: 'renal', lv: 'Organ', title: 'Cutaway nephron:
     // path of nephron
     const P = [[140, 120], [260, 110], [330, 160], [300, 220], [360, 270], [380, 520], [420, 560], [460, 520], [470, 300], [520, 200], [600, 180], [660, 230], [700, 280], [720, 560]];
     const seg = (a, b, col, w, hl) => { ctx.strokeStyle = hl ? '#ffe060' : col; ctx.lineWidth = w + (hl ? 4 : 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(...P[a]); for (let i = a + 1; i <= b; i++) ctx.lineTo(...P[i]); ctx.stroke(); };
-    ctx.fillStyle = 'rgba(255,200,150,.06)'; ctx.fillRect(0, 360, 1000, 240); G.text(940, 590, 'Medulla (salty)', {fs: 12, col: '#c0a080', al: 'right'}); G.text(940, 30, 'Cortex', {fs: 12, col: '#c0a080', al: 'right'});
+    ctx.fillStyle = 'rgba(255,200,150,.06)'; ctx.fillRect(0, 360, 1000, 240); G.text(940, 380, 'Medulla (salty)', {fs: 12, col: '#c0a080', al: 'right'}); G.text(940, 30, 'Cortex', {fs: 12, col: '#c0a080', al: 'right'});
     seg(1, 5, '#c07a8a', 22, st === 1); seg(5, 7, '#d0a0b0', 12, false); seg(7, 9, '#a06a7a', 20, st === 2); seg(9, 11, '#b07a8a', 18, st === 3); seg(11, 13, '#8a6aa0', 26, st === 4);
     // glomerulus
     ctx.fillStyle = '#c02030'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(130 + Math.cos(i) * 22, 125 + Math.sin(i * 1.7) * 20, 12, 0, G.TAU); ctx.fill(); }
@@ -90,6 +90,6 @@ S.push({id: 'nephron-drugs', sim: 'renal', lv: 'Organ', title: 'Cutaway nephron:
     const adh = G.only(4); for (let i = 0; i < 4; i++) { G.channel(712, 320 + i * 60, {col: '#40b0e0', open: 1, ang: 1.57, h: 20, w: 16, alpha: adh}); if (adh > .1) G.flow(2, i * 3, u => [720 + u * 80, 320 + i * 60], .6, (x, y) => G.dot(x, y, 5, '#6ac0ff', 4, adh)); }
     if (adh > .2) G.label(740, 320, 'Aquaporin-2 (inserted by ADH)', 860, 270, {fs: 12, a: adh});
     // urine
-    const uo = Math.round(60 + fu * 400); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(790, 460, 195, 80); G.text(805, 485, 'Urine ' + uo + ' mL/h', {al: 'left', fs: 17, col: fu > .5 ? '#7af0a0' : '#cfdbe4'}); G.text(805, 515, 'Filtered 7.5 L/h', {al: 'left', fs: 13, col: '#9fb3c2'});
+    const uo = Math.round(60 + fu * 400); G.readout(790, 460, 195, [['Urine ' + uo + ' mL/h', fu > .5 ? '#7af0a0' : '#cfdbe4'], ['Filtered 7.5 L/h', '#9fb3c2']], 17);
   }});
 })();

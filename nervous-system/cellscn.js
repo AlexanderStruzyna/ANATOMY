@@ -33,8 +33,8 @@ S.push({id: 'axon-gbs', sim: 'nervous-system', lv: 'Cell', title: 'Nerve signal 
       G.swarm(14, 3, 480, y - 180, 420, 60, (x, yy) => { ctx.save(); ctx.globalAlpha = atk; ctx.strokeStyle = '#ffd040'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, yy + 8); ctx.lineTo(x, yy); ctx.lineTo(x - 6, yy - 7); ctx.moveTo(x, yy); ctx.lineTo(x + 6, yy - 7); ctx.stroke(); ctx.restore(); });
       G.label(650, y - 130, 'Macrophages + antibodies stripping myelin', 680, 50, {fs: 13, col: '#ffe090', a: atk}); }
     if (G.tx > .05) G.swarm(14, 11, 460, y - 190, 440, 60, (x, yy) => G.dot(x, yy, 5, '#7af0a0', 6, G.tx));
-    const vc = Math.min(60, Math.round(60 - blk * 45 + G.tx * 10 * G.on(3))); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 470, 240, 60);
-    G.text(35, 500, 'Vital capacity ~' + vc + ' mL/kg', {al: 'left', fs: 16, col: vc < 20 ? '#ff6060' : vc < 30 ? '#ffb03a' : '#5fe08a'});
+    const vc = Math.min(60, Math.round(60 - blk * 45 + G.tx * 10 * G.on(3)));
+    G.readout(20, 470, 240, [['Vital capacity ~' + vc + ' mL/kg', vc < 20 ? '#ff6060' : vc < 30 ? '#ffb03a' : '#5fe08a']], 16);
   }});
 S.push({id: 'nmj-mg', sim: 'nervous-system', lv: 'Cell', title: 'Nerve-to-muscle junction and myasthenia gravis', zout: 'axon-gbs',
   kw: /neuromuscular|nmj|myasthen|acetylcholine|pyridostigmine|neostigmine|rocuronium|succinylcholine|sugammadex|paraly|botul/i,
@@ -69,8 +69,7 @@ S.push({id: 'nmj-mg', sim: 'nervous-system', lv: 'Cell', title: 'Nerve-to-muscle
     // contraction wave
     const strength = fire * (1 - mg * .6 + tx * mg * .45);
     if (fire > .05) G.glow(500, 470, 300 * strength + 40, '#ffe060', .35 * strength);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 470, 225, 110);
-    G.text(775, 495, 'Repeated twitches', {al: 'left', fs: 12, col: '#9fb3c2'});
+    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 470, 225, 110); G.text(775, 490, 'Repeated twitches', {al: 'left', fs: 13, col: '#9fb3c2'});
     for (let k = 0; k < 8; k++) { const h = fire * 60 * (mg > .3 ? Math.max(.15, 1 - k * .1) * (1 - mg * .4 + tx * .35) : 1); ctx.fillStyle = '#5fe08a'; ctx.fillRect(780 + k * 25, 570 - h, 14, h); }
   }});
 S.push({id: 'cord-organ', sim: 'nervous-system', lv: 'Organ', title: 'Cutaway: spinal cord injury, the first hours', zin: 'axon-gbs',
@@ -106,8 +105,6 @@ S.push({id: 'cord-organ', sim: 'nervous-system', lv: 'Organ', title: 'Cutaway: s
     if (sec > .05) { ctx.strokeStyle = G.rgba('#9ad0ff', sec * .7); ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(cx, cy, 170 * sw, 130 * sw, 0, 0, G.TAU); ctx.stroke(); G.label(cx + 160, cy + 60, 'Swelling spreads the injury', 760, 420, {fs: 13, col: '#9ad0ff', a: sec}); }
     if (G.tx > .05) G.flow(10, 7, (u, i) => [cx + Math.cos(i) * (230 - u * 120), cy + Math.sin(i) * (200 - u * 100)], .4, (x, y) => G.rbc(x, y, 9, 0, '#d02a30', G.tx));
     const map = Math.round(85 - ns * 30 + G.tx * 8), hr2 = Math.round(80 - ns * 32);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 470, 225, 110);
-    G.text(775, 500, 'MAP ' + map + ' mmHg', {al: 'left', fs: 19, col: map < 65 ? '#ff6060' : map < 85 ? '#ffb03a' : '#5fe08a'}); G.text(775, 532, 'HR ' + hr2, {al: 'left', fs: 19, col: hr2 < 55 ? '#ff6060' : '#5fe08a'});
-    G.text(775, 562, ns > .3 ? 'Skin warm and dry' : 'Skin normal', {al: 'left', fs: 14, col: '#cfdbe4'});
+    G.readout(760, 470, 225, [['MAP ' + map + ' mmHg', map < 65 ? '#ff6060' : map < 85 ? '#ffb03a' : '#5fe08a'], ['HR ' + hr2, hr2 < 55 ? '#ff6060' : '#5fe08a'], [ns > .3 ? 'Skin warm and dry' : 'Skin normal', '#cfdbe4']], 18);
   }});
 })();

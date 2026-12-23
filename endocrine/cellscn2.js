@@ -137,7 +137,7 @@ S.push({id: 'sodium-brain', sim: SIM, lv: 'Cell', title: 'Sodium and the brain: 
       if (adapt > .05 && fast < .3) G.flow(3, i + 3, u => [x + u * (r + 50), y + 20], .4, (px, py) => G.ion(px, py, 'Osm', '#e8c04a', 9, adapt));
       if (fast > .05) G.flow(5, i + 7, u => [x + u * (r + 70), y - 20], .5, (px, py) => G.ion(px, py, 'H₂O', '#60c0ff', 10, fast)); }
     G.label(230, 200, low > .3 && adapt < .5 ? 'Swollen brain cells' : adapt > .5 && fast < .3 ? 'Adapted: osmolytes pumped out' : fast > .3 ? 'Shrinking: myelin tears' : 'Brain cells', 230, 560, {fs: 13, col: fast > .3 ? '#ff9090' : undefined});
-    if (fast > .3) { ctx.fillStyle = 'rgba(8,12,18,.92)'; ctx.fillRect(740, 300, 240, 170); ctx.fillStyle = '#d8c8a0'; ctx.beginPath(); ctx.ellipse(860, 385, 70, 50, 0, 0, G.TAU); ctx.fill(); G.glow(860, 380, 40, '#ff4040', .7 * fast); G.text(860, 450, 'Pons: demyelination', {fs: 13, col: '#ff9090'}); }
+    if (fast > .3) { ctx.fillStyle = 'rgba(8,12,18,.92)'; ctx.fillRect(740, 300, 240, 170); ctx.fillStyle = '#d8c8a0'; ctx.beginPath(); ctx.ellipse(860, 385, 70, 50, 0, 0, G.TAU); ctx.fill(); G.glow(860, 380, 40, '#ff4040', .7 * fast); G.text(860, 452, 'Pons: demyelination', {fs: 13, col: '#ff9090', box: [744, 434, 976, 474]}); }
     // sodium timeline chart
     ctx.fillStyle = 'rgba(5,10,14,.88)'; ctx.fillRect(740, 60, 240, 220); G.text(860, 80, 'Sodium over days', {fs: 13, col: '#9fb3c2'});
     const py = v => 260 - (v - 110) * 5;

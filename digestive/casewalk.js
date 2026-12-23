@@ -87,10 +87,10 @@
     G.wave(x + 12, y + row * 2.75, tw, row * .4, rs, '#ffe066', 2);
     const nx = x + tw + 24, fs = Math.round(h / 8.5);
     const bad = (val, lo, hi) => val != null && (val < lo || val > hi) && Math.sin(G.t * 6) > 0;
-    const num = (yy, lab, val, col, lo, hi) => { G.text(nx, yy - fs * .55, lab, {fs: fs * .42, col: '#8aa0b0', al: 'left', w: 600}); const vt = val == null ? '--' : String(val); let vf = fs; c.font = `800 ${vf}px system-ui,sans-serif`; const vw = c.measureText(vt).width, vr = x + w - 8 - nx; if (vw > vr) vf = Math.floor(vf * vr / vw); G.text(nx, yy + fs * .2, vt, {raw: 1, fs: vf, col: bad(+String(val).split('/')[0], lo, hi) ? '#ff5a5a' : col, al: 'left', w: 800}); };
+    const num = (yy, lab, val, col, lo, hi) => { G.text(nx, yy - fs * (fk0 > 1.2 ? .68 : .55), lab, {fs: fk0 > 1.2 ? Math.max(18, fs * .42) : fs * .42, col: '#8aa0b0', al: 'left', w: 600}); const vt = val == null ? '--' : String(val); let vf = fs; c.font = `800 ${vf}px system-ui,sans-serif`; const vw = c.measureText(vt).width, vr = x + w - 8 - nx; if (vw > vr) vf = Math.floor(vf * vr / vw); G.text(nx, yy + fs * .2, vt, {raw: 1, fs: vf, col: bad(+String(val).split('/')[0], lo, hi) ? '#ff5a5a' : col, al: 'left', w: 800}); };
     num(y + row * .55, 'HR', v.flat || v.vf ? '--' : v.hr, '#5fe08a', 50, 120); num(y + row * 1.6, 'SpO₂', v.spo2 == null ? null : v.spo2 + '%', '#5fd0ff', 92, 101);
     num(y + row * 2.6, 'RR', v.rr, '#ffe066', 8, 26); num(y + row * 3.55, 'BP', v.bp || null, '#ff9ab0', 90, 180);
-    G.text(x + 12, y + h - 14, v.temp ? 'T ' + v.temp + ' °C' : '', {fs: fs * .45, col: '#c8d4de', al: 'left'});
+    G.text(x + 12, y + h - 14, v.temp ? 'T ' + v.temp + ' °C' : '', {fs: fk0 > 1.2 ? Math.max(18, fs * .45) : fs * .45, col: '#c8d4de', al: 'left'});
     c.restore(); G.fk = fk0; G._rw = rw;
   }
   A.patient = (G, p) => {
@@ -102,7 +102,8 @@
       // every sign in full: long ones take two or three lines, and the words get a little smaller before the boxes reach the patient
       const items = (p.signs || []).slice(0, 4).map(String), c = G.ctx, bw = 590; let fs = Math.round(15 * G.fk), L, tot;
       const lay = () => { c.font = `600 ${fs}px system-ui,sans-serif`; L = items.map(s => { const o = []; let ln = ''; for (const w of s.split(' ')) { const t = ln ? ln + ' ' + w : w; if (ln && c.measureText(t).width > bw - 26) { o.push(ln); ln = w; } else ln = t; } o.push(ln); return o; }); tot = L.reduce((q, l) => q + l.length * fs * 1.22 + fs * .75 + 7, 0); };
-      c.save(); for (lay(); tot > 262 && fs > 14; fs--, lay()); let y = 50;
+      c.save(); const ph = G.fk > 1.3, f0 = fs; for (lay(); tot > 262 && fs > 14; fs--, lay()) if (ph && fs < 19 && items.length > 2) { items.pop(); fs = f0 + 1; }   // on a phone fewer signs in readable letters: all of them are in the text below
+      let y = 50;
       L.forEach((ls, i) => { const a = G.k(.4 + i * .5, 1 + i * .5), lh = fs * 1.22, bh = ls.length * lh + fs * .75, tw = Math.min(bw, Math.max(...ls.map(l => c.measureText(l).width)) + 26);
         c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.85)'; c.strokeStyle = '#3a5566'; c.lineWidth = 1.5; c.fillRect(24, y, tw, bh); c.strokeRect(24, y, tw, bh);
         ls.forEach((l, j) => G.text(37, y + bh / 2 + (j - (ls.length - 1) / 2) * lh + 1, l, {fs, al: 'left', col: '#e6eef4', raw: 1})); y += bh + 7; });
@@ -112,11 +113,11 @@
   // trend of the numbers after treatment: lines drawn over time with the treatment markers
   A.trend = (G, p) => {
     G.bg('#111c25', '#05090d');
-    const c = G.ctx, x0 = 90, Z = (p.marks || []).some(m => m.n.length > 44) ? 172 : 112, y0 = p.marks && p.marks.length && G.lab ? Z + 12 : 70, w = 820, h = 470 - y0, u = G.k(.2, 5.5);
+    const c = G.ctx, x0 = 90, long = Math.max(0, ...(p.marks || []).map(m => m.n.length)), Z = long > 18 && G.fk > 1.3 ? 206 : long > 44 ? 172 : 112, y0 = p.marks && p.marks.length && G.lab ? Z + 12 : 70, w = 820, h = 470 - y0, u = G.k(.2, 5.5);
     c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(x0, y0 + h * i / 4); c.lineTo(x0 + w, y0 + h * i / 4); c.stroke(); }
     G.text(x0 + w / 2, y0 + h + 32, p.xlab || 'Time after treatment starts', {fs: 15, col: '#9fb3c2'});
-    const marks = p.marks || [], xs = marks.map((m, i) => x0 + w * (m.at ?? (i + 1) / (marks.length + 1))), rows = Math.min(3, Math.max(1, ...marks.map((m, i) => i ? Math.ceil(175 / (xs[i] - xs[i - 1])) : 1)));   // treatments given close together: their names take turns on two or three rows
-    marks.forEach((m, i) => { const mx = x0 + w * (m.at ?? (i + 1) / (marks.length + 1)); if ((mx - x0) / w > u) return; c.strokeStyle = 'rgba(95,208,138,.6)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(mx, G.lab ? y0 - Z : y0); c.lineTo(mx, y0 + h); c.stroke(); c.setLineDash([]); if (G.lab) { const at = xs[i], next = xs[i + rows] ?? x0 + w + 80, y1 = y0 - Z - 4 + (i % rows) * (Z - 2) / rows; let l = at + 3, r = next - 4; if (r - l < 150) { r = x0 + w + 80; l = Math.min(l, r - 150); } G.text(l, y1 + 10, '💊\u00a0' + m.n, {fs: 13, al: 'left', col: '#8fe0a8', ln: 5, box: [l - 1, y1, r, y1 + (Z - 2) / rows - 2]}); } });
+    const marks = p.marks || [], xs = marks.map((m, i) => x0 + w * (m.at ?? (i + 1) / (marks.length + 1))), rows = Math.min(3, Math.max(G.fk > 1.3 && marks.length > 1 && long > 18 ? 2 : 1, ...marks.map((m, i) => i ? Math.ceil(175 / (xs[i] - xs[i - 1])) : 1))), least = rows > 1 && G.fk > 1.3 ? 290 : 150;   // treatments given close together: their names take turns on two or three rows
+    marks.forEach((m, i) => { const mx = x0 + w * (m.at ?? (i + 1) / (marks.length + 1)); if ((mx - x0) / w > u) return; c.strokeStyle = 'rgba(95,208,138,.6)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(mx, G.lab ? y0 - Z - 4 + (i % rows) * (Z - 2) / rows : y0); c.lineTo(mx, y0 + h); c.stroke(); c.setLineDash([]); if (G.lab) { const at = xs[i], next = xs[i + rows] ?? x0 + w + 80, y1 = y0 - Z - 4 + (i % rows) * (Z - 2) / rows; let l = at + 3, r = next - 4; if (r - l < least) { r = Math.min(x0 + w + 80, l + least); l = Math.min(l, r - least); } G.text(l, y1 + 10, '💊\u00a0' + m.n, {fs: 13, al: 'left', col: '#8fe0a8', ln: 7, box: [l - 1, y1, r, y1 + (Z - 2) / rows - 2]}); } });
     const ends = [];
     for (const s of p.series || []) {
       c.strokeStyle = s.col; c.lineWidth = 4; c.beginPath();

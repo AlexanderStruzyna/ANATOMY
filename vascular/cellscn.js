@@ -90,7 +90,7 @@ S.push({id: 'sepsis-endo', sim: 'vascular', lv: 'Cell', title: 'Septic shock at 
       for (let i = 0; i < 3; i++) { const x = 300 + i * 220; for (let k = 0; k < 6; k++) G.platelet(x + hash(k + i) * 30, y - 20 + hash(k * 2 + i) * 40, 6, 1, leak); } }
     if (G.tx > .05) G.swarm(12, 21, 20, y - r - 80, 960, 30, (x, yy) => G.ion(x, yy, 'NE', '#7af0a0', 10, G.tx));
     const map = Math.round(82 - dil * 28 - leak * 6 + G.tx * 12), lac = (1 + leak * 4 * (1 - G.tx * .5)).toFixed(1);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 512, 190, 80); G.text(35, 537, 'MAP ' + map + ' mmHg', {al: 'left', fs: 18, col: map < 65 ? '#ff6060' : '#5fe08a'}); G.text(35, 570, 'Lactate ' + lac, {al: 'left', fs: 17, col: lac > 2 ? '#ffb03a' : '#5fe08a'});
+    G.readout(20, 512, 190, [['MAP ' + map + ' mmHg', map < 65 ? '#ff6060' : '#5fe08a'], ['Lactate ' + lac, lac > 2 ? '#ffb03a' : '#5fe08a']], 18);
   }});
 
 // ---------------- 2026-12-19: nine more detailed scenes ----------------
@@ -142,7 +142,7 @@ S.push({id: 'athero', sim: 'vascular', lv: 'Cell', title: 'Atherosclerosis: how 
       G.label(620, 285 - grow * 40, 'Foam cells (fat-filled macrophages)', 760, 250, {fs: 12, a: foam * (1 - cap * .5)}); }
     // stenosis meter
     const st = Math.round(grow * 72);
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 200, 60); G.text(35, 42, 'Narrowing ' + st + '%', {al: 'left', fs: 17, col: st > 69 ? '#ff7060' : st > 40 ? '#ffb03a' : '#5fe08a'}); G.text(35, 66, tx > .3 ? 'LDL target < 55 mg/dL' : 'Flow ' + (st > 69 ? 'limited on exertion' : 'normal at rest'), {al: 'left', fs: 13});
+    G.readout(20, 20, 200, [['Narrowing ' + st + '%', st > 69 ? '#ff7060' : st > 40 ? '#ffb03a' : '#5fe08a'], [tx > .3 ? 'LDL target < 55 mg/dL' : 'Flow ' + (st > 69 ? 'limited on exertion' : 'normal at rest')]], 17);
   }});
 S.push({id: 'plaque-rupture', sim: 'vascular', lv: 'Tissue', title: 'Plaque rupture: from a crack to a blocked artery', zin: 'athero', zout: null,
   kw: /rupture|thromb|occlusion|acute limb|ali\b|stroke|mca|embolus|stemi|acute coronary|aspirin|clopidogrel|platelet|stent|antiplatelet|blue toe|cholesterol embol/i,
@@ -178,7 +178,7 @@ S.push({id: 'plaque-rupture', sim: 'vascular', lv: 'Tissue', title: 'Plaque rupt
       for (let i = 0; i < 26; i++) G.rbc(340 + hash(i + 9) * 250, 330 - hash(i + 11) * (30 + occ * 240), 11, i, '#9a1420'); ctx.restore();
       G.label(470, 180, 'Fibrin traps red cells: red clot', 620, 120, {fs: 13, col: '#ffb0a0', a: fib * (1 - tx * .8)}); }
     if (tx > .05) { G.swarm(10, 33, 60, 60, 300, 200, (x, y, i) => G.ion(x, y, ['ASA', 'P2Y12', 'Hep'][i % 3], ['#7af0a0', '#80c8ff', '#ffd080'][i % 3], 15, tx)); }
-    const fl = Math.round(100 * (1 - occ * .95)); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 160, 56); G.text(35, 48, 'Flow ' + fl + '%', {al: 'left', fs: 20, col: fl < 30 ? '#ff6060' : fl < 70 ? '#ffb03a' : '#5fe08a'});
+    const fl = Math.round(100 * (1 - occ * .95)); G.readout(20, 20, 160, [['Flow ' + fl + '%', fl < 30 ? '#ff6060' : fl < 70 ? '#ffb03a' : '#5fe08a']], 18);
   }});
 S.push({id: 'dissect-wall', sim: 'vascular', lv: 'Tissue', title: 'Cutaway: aortic dissection splits the wall', zout: 'dissect-organ',
   kw: /dissect|intramural|false lumen|tear|marfan|imh|penetrating|ulcer|bpboth|tevar/i,
@@ -214,8 +214,8 @@ S.push({id: 'dissect-wall', sim: 'vascular', lv: 'Tissue', title: 'Cutaway: aort
       G.label(bx + 23, y0 - H - 40, mal * (1 - tx) > .4 ? 'Branch cut off: no flow (malperfusion)' : 'Branch artery (e.g. renal, SMA)', 640, 30, {fs: 12, col: mal * (1 - tx) > .4 ? '#ff9080' : '#e8f6fa'});
       if (mal * (1 - tx) < .4) G.flow(5, 12, u => [bx + 23, y0 - H - u * 80], .4, (x, y, i) => G.rbc(x, y, 8, i)); }
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.strokeStyle = '#c8d8e8'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]); ctx.strokeRect(150, y0 - H + 6, 380, 2 * H - 20); ctx.restore(); G.label(340, y0 - H + 30, 'Stent graft seals the entry tear', 340, 30, {fs: 13, col: '#c8f0ff', a: tx}); }
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 520, 230, 70); const hr = Math.round(108 - tx * 50), sb = Math.round(176 - tx * 62);
-    G.text(35, 545, 'HR ' + hr + '  SBP ' + sb, {al: 'left', fs: 18, col: hr > 60 ? '#ffb03a' : '#5fe08a'}); G.text(35, 574, tx > .5 ? 'Target: HR < 60, SBP 100–120' : 'Shear on the flap: high', {al: 'left', fs: 13});
+    const hr = Math.round(108 - tx * 50), sb = Math.round(176 - tx * 62);
+    G.readout(20, 520, 230, [['HR ' + hr + '  SBP ' + sb, hr > 60 ? '#ffb03a' : '#5fe08a'], [tx > .5 ? 'Target: HR < 60, SBP 100–120' : 'Shear on the flap: high']], 18);
   }});
 S.push({id: 'dissect-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: where a dissection goes (Stanford A and B)', zin: 'dissect-wall',
   kw: /dissect|stanford|debakey|type a|type b|aortic regurg|tamponade|tevar|malperfusion/i,
@@ -242,7 +242,7 @@ S.push({id: 'dissect-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: wher
       G.glow(420, 590, 90, '#ffd060', .3 * A * (1 - tx)); G.label(470, 600, 'Tamponade, AR, coronary', 700, 580, {fs: 12, col: '#ffd0a0', a: A * (1 - tx)}); }
     if (B > .02) { flap(.66, 1, B * (1 - tx)); G.label(660, 420, 'Type B: starts past the left subclavian', 820, 380, {fs: 14, b: 1, col: '#ffb0a0', a: B}); }
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.strokeStyle = '#c8d8e8'; ctx.lineWidth = 3; ctx.setLineDash([8, 5]); ctx.beginPath(); ctx.moveTo(640, 180); ctx.lineTo(655, 420); ctx.stroke(); ctx.restore(); G.label(655, 300, B > .5 ? 'TEVAR' : 'Graft replacement', 820, 250, {fs: 13, col: '#c8f0ff', a: tx}); }
-    if (arm > .02) { ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 20, 230, 70); G.text(35, 45, 'Right arm 168/94', {al: 'left', fs: 17}); G.text(35, 74, 'Left arm 132/76 (weak)', {al: 'left', fs: 17, col: '#ffb03a', a: arm});
+    if (arm > .02) { G.readout(20, 20, 230, [['Right arm 168/94'], ...(arm > .3 ? [['Left arm 132/76 (weak)', '#ffb03a']] : [])], 17);
       G.arrow(250, 60, 660, 60, '#ffb03a', 2, arm); }
   }});
 S.push({id: 'aaa-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: an abdominal aortic aneurysm grows and ruptures', zout: null,
@@ -273,8 +273,7 @@ S.push({id: 'aaa-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: an abdom
     if (weak > .05) { G.swarm(16, 11, cx + half(330) - 10, 250, 40, 160, (x, y) => G.dot(x, y, 4, '#c0ff60', 5, weak * (1 - lap * .5))); G.label(cx + half(330) + 10, 290, 'MMPs digest elastin', 780, 230, {fs: 12, col: '#d0ff90', a: weak}); }
     // Laplace readout
     const diam = (2 * (1 + bulge * 1.5)).toFixed(1), T = Math.round(100 * (1 + bulge * 1.5) / (1 - weak * .35));
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(740, 360, 240, 110); G.text(755, 388, 'Diameter ' + diam + ' cm', {al: 'left', fs: 18, col: diam >= 5.5 ? '#ff6060' : diam >= 3 ? '#ffb03a' : '#5fe08a'});
-    G.text(755, 420, 'Wall tension ' + T + '%', {al: 'left', fs: 16, a: lap > .05 ? 1 : .5}); G.text(755, 450, 'T = P × r ÷ wall', {al: 'left', fs: 14, col: '#9fb3c2'});
+    G.readout(740, 360, 240, [['Diameter ' + diam + ' cm', diam >= 5.5 ? '#ff6060' : diam >= 3 ? '#ffb03a' : '#5fe08a'], ['Wall tension ' + T + '%'], ['T = P × r ÷ wall', '#9fb3c2']], 18);
     // rupture
     if (rup > .02) { ctx.save(); ctx.globalAlpha = rup; ctx.fillStyle = '#8a0a14'; ctx.beginPath(); ctx.ellipse(cx + half(350) + 80, 380, 110 * rup, 70 * rup, .3, 0, G.TAU); ctx.fill(); ctx.restore();
       G.flow(10, 17, u => [cx + half(350) + u * 120, 360 + u * 30], .5, (x, y, i) => G.rbc(x, y, 9, i, '#d01a28', rup)); G.label(cx + half(350) + 120, 400, 'Retroperitoneal bleed', 820, 520, {fs: 13, col: '#ff9080', a: rup}); }
@@ -310,9 +309,7 @@ S.push({id: 'compartment', sim: 'vascular', lv: 'Tissue', title: 'Cross-section:
     if (sw > .05) for (let i = 0; i < 12; i++) G.arrow(cx + 110 + Math.cos(i / 12 * G.TAU) * 50, cy - 160 + Math.sin(i / 12 * G.TAU) * 36, cx + 110 + Math.cos(i / 12 * G.TAU) * 80, cy - 160 + Math.sin(i / 12 * G.TAU) * 60, '#ffd070', 2, sw * .7);
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(cx + 230, cy - 120); ctx.lineTo(cx + 250, cy + 30); ctx.moveTo(cx - 200, cy + 40); ctx.lineTo(cx - 190, cy + 180); ctx.stroke(); ctx.restore(); G.label(cx + 240, cy - 50, 'Fasciotomy incisions', 760, 300, {fs: 13, col: '#c8f0ff', a: tx}); }
     const cp = Math.round(8 + sw * 30 + ven * 12), dia = 74, dp = dia - cp;
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(740, 400, 240, 120); G.text(755, 428, 'Compartment ' + cp + ' mmHg', {al: 'left', fs: 17, col: cp > 30 ? '#ff6060' : '#5fe08a'});
-    G.text(755, 458, 'Diastolic BP ' + dia, {al: 'left', fs: 16}); G.text(755, 490, 'Delta P ' + dp + (dp < 30 ? '  → fasciotomy' : ''), {al: 'left', fs: 17, col: dp < 30 ? '#ff6060' : '#5fe08a'});
-    G.text(755, 512, 'Pulse ' + (dead > .5 ? 'often still present' : 'present'), {al: 'left', fs: 13, col: '#9fb3c2'});
+    G.readout(740, 400, 240, [['Compartment ' + cp + ' mmHg', cp > 30 ? '#ff6060' : '#5fe08a'], ['Diastolic BP ' + dia], ['Delta P ' + dp + (dp < 30 ? '  → fasciotomy' : ''), dp < 30 ? '#ff6060' : '#5fe08a'], ['Pulse ' + (dead > .5 ? 'often still present' : 'present'), '#9fb3c2']], 17);
   }});
 S.push({id: 'starling', sim: 'vascular', lv: 'Cell', title: 'Capillary: why fluid leaks out (edema)', zout: null,
   kw: /edema|edema|swell|starling|albumin|capillary|nephrotic|heart failure|venous hypert|cvi|venous ulcer|leak|lymph/i,
@@ -346,8 +343,8 @@ S.push({id: 'starling', sim: 'vascular', lv: 'Cell', title: 'Capillary: why flui
     // lymphatic
     ctx.strokeStyle = '#a8d878'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(100, 560); ctx.bezierCurveTo(400, 520, 600, 590, 950, 540); ctx.stroke(); G.label(800, 555, 'Lymphatic drains extra fluid', 820, 500, {fs: 12, col: '#d0f0a0'});
     G.text(160, 40, 'Arterial end', {fs: 14, col: '#ff9080'}); G.text(860, 40, 'Venous end', {fs: 14, col: '#a0a0ff'});
-    const P = Math.round(35 + hp * 15), O = Math.round(25 - alb * 12 - leak * 6); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(740, 360, 240, 90);
-    G.text(755, 385, 'Push out (Pc) ' + P + ' mmHg', {al: 'left', fs: 16, col: P > 40 ? '#ffb03a' : '#cfdbe4'}); G.text(755, 412, 'Pull in (πc) ' + O + ' mmHg', {al: 'left', fs: 16, col: O < 20 ? '#ffb03a' : '#cfdbe4'}); G.text(755, 438, (P - O > 14 ? 'Edema forming' : 'Balanced: lymph keeps up'), {al: 'left', fs: 14, col: P - O > 14 ? '#ff7060' : '#5fe08a'});
+    const P = Math.round(35 + hp * 15), O = Math.round(25 - alb * 12 - leak * 6);
+      G.readout(740, 360, 240, [['Push out (Pc) ' + P + ' mmHg', P > 40 ? '#ffb03a' : '#cfdbe4'], ['Pull in (πc) ' + O + ' mmHg', O < 20 ? '#ffb03a' : '#cfdbe4'], [(P - O > 14 ? 'Edema forming' : 'Balanced: lymph keeps up'), P - O > 14 ? '#ff7060' : '#5fe08a']], 16);
   }});
 S.push({id: 'vein-valve', sim: 'vascular', lv: 'Tissue', title: 'Calf muscle pump, failing valves and varicose veins', zout: null,
   kw: /varicose|venous insuff|venous ulcer|cvi|reflux|saphenous|thrombophleb|compression|post.?thrombotic|ablat/i,
@@ -379,7 +376,7 @@ S.push({id: 'vein-valve', sim: 'vascular', lv: 'Tissue', title: 'Calf muscle pum
       ctx.strokeStyle = G.rgba('#4a3a8a', skin); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(740, 250); for (let k = 0; k < 8; k++) ctx.quadraticCurveTo(760 + (k % 2 ? 40 : -10), 270 + k * 16, 750 + (k % 2 ? -10 : 30), 280 + k * 16); ctx.stroke(); }
     else G.text(830, 390, 'Healthy skin', {fs: 14});
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx * .5; ctx.fillStyle = '#c8d8e8'; for (let k = 0; k < 10; k++) ctx.fillRect(x - w0 - 140, 60 + k * 50, 2 * (w0 + 140), 6); ctx.restore(); G.label(x - w0 - 120, 520, 'Compression narrows the vein', 140, 560, {fs: 13, col: '#c8f0ff', a: tx}); }
-    const p = Math.round(up ? 30 : 30 + fail * 55); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(700, 30, 260, 60); G.text(715, 60, 'Ankle vein pressure ' + p, {al: 'left', fs: 17, col: p > 60 ? '#ff7060' : '#5fe08a'});
+    const p = Math.round(up ? 30 : 30 + fail * 55); G.readout(700, 30, 260, [['Ankle vein pressure ' + p, p > 60 ? '#ff7060' : '#5fe08a']], 17);
   }});
 S.push({id: 'gca-wall', sim: 'vascular', lv: 'Tissue', title: 'Giant cell arteritis: inflammation closes the artery', zout: null,
   kw: /giant cell|arteritis|temporal|takayasu|vasculitis|polyarteritis|jaw claud|polymyalgia|steroid/i,
@@ -406,8 +403,7 @@ S.push({id: 'gca-wall', sim: 'vascular', lv: 'Tissue', title: 'Giant cell arteri
     if (gc > .02) for (let i = 0; i < 6; i++) { const a = i / 6 * G.TAU + .3, x = cx + Math.cos(a) * (R - 110), y = cy + Math.sin(a) * (R - 110); G.cell(x, y, 22, 18, {fill: '#e8d8f0', edge: '#8a6ab0', nuc: false, alpha: gc, seed: i + 50}); for (let k = 0; k < 6; k++) G.dot(x - 12 + k * 5, y - 4 + (k % 2) * 8, 3.5, '#6a4aa0', 0, gc); }
     if (gc > .1) G.label(cx + Math.cos(.3) * (R - 110), cy + Math.sin(.3) * (R - 110), 'Giant cells', 760, 380, {fs: 12, col: '#e0d0ff', a: gc});
     const cr = Math.round(5 + inf * 95 * (1 - tx * .9)), esr = Math.round(10 + inf * 80 * (1 - tx * .7)), fl = Math.round(100 * (1 - clos * .85));
-    ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(720, 440, 260, 110); G.text(735, 468, 'CRP ' + cr + '  ESR ' + esr, {al: 'left', fs: 17, col: cr > 20 ? '#ffb03a' : '#5fe08a'});
-    G.text(735, 500, 'Lumen flow ' + fl + '%', {al: 'left', fs: 17, col: fl < 40 ? '#ff6060' : '#5fe08a'}); G.text(735, 530, fl < 40 ? 'Risk: sudden blindness' : 'Vision safe so far', {al: 'left', fs: 14, col: fl < 40 ? '#ff9080' : '#cfdbe4'});
+    G.readout(720, 440, 260, [['CRP ' + cr + '  ESR ' + esr, cr > 20 ? '#ffb03a' : '#5fe08a'], ['Lumen flow ' + fl + '%', fl < 40 ? '#ff6060' : '#5fe08a'], [fl < 40 ? 'Risk: sudden blindness' : 'Vision safe so far', fl < 40 ? '#ff9080' : '#cfdbe4']], 17);
   }});
 S.push({id: 'hit-cell', sim: 'vascular', lv: 'Cell', title: 'Heparin-induced thrombocytopenia: low platelets, more clots', zout: null,
   kw: /\bhit\b|heparin.?induced|thrombocytop|argatroban|pf4|4t score|platelet fall/i,
@@ -430,7 +426,7 @@ S.push({id: 'hit-cell', sim: 'vascular', lv: 'Cell', title: 'Heparin-induced thr
       ctx.save(); ctx.globalAlpha = thr; ctx.fillStyle = '#5a0a1a'; ctx.beginPath(); ctx.ellipse(760, 380, 150, 70, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#f4ecd8'; ctx.lineWidth = 1.5; for (let i = 0; i < 20; i++) { ctx.beginPath(); ctx.moveTo(640 + hash(i) * 220, 340 + hash(i + 2) * 70); ctx.lineTo(680 + hash(i + 4) * 200, 340 + hash(i + 6) * 80); ctx.stroke(); } ctx.restore();
       G.label(760, 380, 'Clot despite low platelets', 760, 550, {fs: 13, col: '#ffb0a0', a: thr}); }
     if (tx > .05) G.swarm(10, 15, 60, 100, 500, 300, (x, y) => G.ion(x, y, 'Arg', '#7af0a0', 13, tx));
-    const plt = Math.round(240 * (1 - G.on(2) * .6 * (1 - tx * .6))); ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(20, 520, 260, 70);
-    G.text(35, 546, 'Platelets ' + plt + ' ×10⁹/L', {al: 'left', fs: 18, col: plt < 150 ? '#ffb03a' : '#5fe08a'}); G.text(35, 574, 'Day ' + (5 + Math.round(G.on(1) * 3)) + ' of heparin', {al: 'left', fs: 14});
+    const plt = Math.round(240 * (1 - G.on(2) * .6 * (1 - tx * .6)));
+    G.readout(20, 520, 260, [['Platelets ' + plt + ' ×10⁹/L', plt < 150 ? '#ffb03a' : '#5fe08a'], ['Day ' + (5 + Math.round(G.on(1) * 3)) + ' of heparin']], 18);
   }});
 })();

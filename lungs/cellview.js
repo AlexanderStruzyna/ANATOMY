@@ -309,22 +309,25 @@
     const split = (t, n) => { if (n < 2) return [t]; const ws = t.split(' '), out = []; let left = t.length;
       for (let i = n; i > 1 && ws.length > 1; i--) { const want = left / i; let ln = ws.shift(); while (ws.length > i - 1 && (ln + ' ' + ws[0]).length <= want + Math.min(5, ws[0].length / 2)) ln += ' ' + ws.shift(); out.push(ln); left -= ln.length + 1; }
       if (ws.length) out.push(ws.join(' ')); return out; };
-    const CANDS = new Map();
+    const CANDS = new Map(), FAR = [[2.6, 0], [-2.6, 0], [0, .55], [0, -.55], [1.6, .55], [1.6, -.55], [-1.6, .55], [-1.6, -.55], [3.8, 0], [-3.8, 0], [0, 1.05], [0, -1.05], [3, .7], [3, -.7], [-3, .7], [-3, -.7], [5.2, 0], [-5.2, 0], [5, .8], [5, -.8], [-5, .8], [-5, -.8], [7, 0], [-7, 0], [0, 1.6], [0, -1.6], [7, 1], [7, -1], [-7, 1], [-7, -1]];   // [lines down, label widths to the right]
     const cands = K => { const id = K.toFixed(2); let C = CANDS.get(id); if (C) return C; C = []; const big = [], small = [.92, .85, .78, .7];
       for (let k = K; k > 1.04; k -= .1) big.push(k); big.push(Math.min(1, K));
-      for (const k of big) for (const n of [1, 2, 3, 4, 5]) C.push([k, n, 0]);
+      for (const k of big) if (k >= K * .75) for (const n of [1, 2, 3, 4, 5, 6, 7]) C.push([k, n, 0]);
       for (const k of big) if (k >= K * .75) for (const d of [.8, -.8, 1.5, -1.5]) for (const n of [1, 2]) C.push([k, n, d]);
-      for (const k of [Math.min(1, K), .9]) for (const d of [2.6, -2.6, 3.8, -3.8, 5.2, -5.2, 7, -7]) for (const n of [1, 2]) C.push([k, n, d]);   // labels with a pointer line only: further away rather than tiny
-      for (const k of small) for (const n of [1, 2, 3, 4, 5]) C.push([k, n, 0]);
+      // labels with a pointer line can move further, also sideways, so they do that at a readable size before they shrink
+      const read = [...new Set([K, K * .86, K * .72].map(k => Math.max(k, Math.min(1, K))))];
+      for (const k of read) for (const [d, e] of FAR) for (const n of [1, 2, 3]) C.push([k, n, d, e]);
+      for (const k of big) if (k < K * .75) for (const n of [1, 2, 3, 4, 5, 6, 7]) C.push([k, n, 0]);
+      for (const k of small) for (const n of [1, 2, 3, 4, 5, 6, 7]) C.push([k, n, 0]);
       for (const k of [1, .85]) for (const d of [.8, -.8, 1.5, -1.5, 2.2, -2.2]) for (const n of [1, 2, 3]) C.push([k, n, d]);
       CANDS.set(id, C); return C; };
     // where the words go: {ls lines, fs size, lh line step, x0 y0 x1 y1 the room they take}. pad = the frame of a label around its words
     function fitWords(x, y, s, o, pad) {
       const K = (o.k || 1) * G.ts, fs0 = o.fs || (pad ? 15 : 16), wt = o.w || (pad ? (o.b ? 700 : 600) : 600), al = pad ? 'center' : o.al || 'center', px = pad ? 7 : 0, py = pad ? 4.5 : 0;
-      const make = ([k, n, d]) => { const fs = Math.round(fs0 * k), font = `${wt} ${fs}px system-ui,sans-serif`, ls = split(s, n), lh = fs * 1.2, w = Math.max(...ls.map(l => wide(font, l))) + 2 * px, h = (ls.length - 1) * lh + fs * (pad ? 1 : 1.14) + (pad ? 9 : 0);
-        let x0 = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x, y0 = y + d * lh - h / 2;
+      const make = ([k, n, d, e = 0]) => { const fs = Math.round(fs0 * k), font = `${wt} ${fs}px system-ui,sans-serif`, ls = split(s, n), lh = fs * 1.2, w = Math.max(...ls.map(l => wide(font, l))) + 2 * px, h = (ls.length - 1) * lh + fs * (pad ? 1 : 1.14) + (pad ? 9 : 0);
+        let x0 = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x, y0 = y + d * lh - h / 2; x0 += e * w;
         if (w <= W - 8) x0 = clamp(x0, 4, W - w - 4); if (o.box) y0 = clamp(y0, o.box[1], Math.max(o.box[1], o.box[3] - h)); if (FIT.on || pad) y0 = clamp(y0, pad ? 4 : 1, H - h - (pad ? 4 : 1));
-        return {ls, fs, font, lh, w, h, x0, y0, x1: x0 + w, y1: y0 + h, al, px, n: ls.length}; };
+        return {ls, fs, font, lh, w, h, x0, y0, x1: x0 + w, y1: y0 + h, al, px, n: ls.length, far: e || Math.abs(d) > 2.3}; };
       const first = [K, 1, 0];
       if (!FIT.on || o.raw || (s.length < 6 && !pad) || !ctx.getTransform) { const r = make(first); if (FIT.on && s.length > 5) keep(r, '', 1); return r; }
       const q = toPic(); if (!q || Math.abs(q.kx - 1) > .01) return make(first);
@@ -341,7 +344,7 @@
         FIT.put.forEach(hit); FIT.fixed.forEach(hit); FIT.hard.forEach(hit); return v; };
       const C = cands(K); let c = FIT.pick.get(key), r = make(c ? C[c.i] : first);
       if (!going && !(c && c.stuck && ++c.n % 45) && bad(r) > 0) {
-        let best = null; const seek = i0 => { for (let i = i0; i < C.length; i++) { const [, n, d] = C[i]; if ((n > 1 && s.length < 14 * n - 4) || n > (o.ln || 3) || (Math.abs(d) > 2.3 && !pad) || (d && home)) continue; const t = make(C[i]); if (n > 1 && t.n < n) continue; const v = bad(t); if (home && !o.box && C[i][0] < .85) break; if (!best || v < best.v - 1) best = {v, i, t}; if (v <= 0) break; } };
+        let best = null; const seek = i0 => { for (let i = i0; i < C.length; i++) { const [, n, d, e] = C[i]; if ((n > 1 && s.length < 14 * n - 4) || n > (o.ln || 3) || ((e != null) && !pad) || ((d || e) && home)) continue; const t = make(C[i]); if (n > 1 && t.n < n) continue; const v = bad(t); if (home && !o.box && C[i][0] < .85) break; if (!best || v < best.v - 1) best = {v, i, t}; if (v <= 0) break; } };
         seek(c && !c.stuck ? c.i : 0); if ((!best || best.v > 0) && home && !o.box) { home = null; best = null; FIT.free.add(key); seek(0); }   // no readable size fits that shape: it was not a text box
         if (best) { r = best.t; c = {i: best.i, stuck: best.v > 0, n: 0}; FIT.pick.set(key, c); if (c.stuck && al1 > .5) FIT.hard.set(key, Object.assign(P(r), {key, lh: r.lh})); }
       }
@@ -365,7 +368,7 @@
     const drawLabel = (x, y, text, tx, ty, o) => {
       ctx.save(); ctx.globalAlpha *= o.a ?? 1; text = String(text);
       tx = tx ?? x; ty = ty ?? y; const r = fitWords(tx, ty, text, Object.assign({}, o, {a: 1}), true); FIT.hush = true;
-      if (tx !== x || ty !== y) { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(clamp(tx, r.x0 + 6, r.x1 - 6), clamp(ty, r.y0, r.y1)); ctx.stroke(); G.dot(x, y, 2.5, '#ffffff'); }
+      if (tx !== x || ty !== y || r.far) { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(clamp(tx, r.x0 + 6, r.x1 - 6), clamp(ty, r.y0, r.y1)); ctx.stroke(); G.dot(x, y, 2.5, '#ffffff'); }
       ctx.fillStyle = o.bg || 'rgba(8,14,20,.82)'; ctx.strokeStyle = o.col || 'rgba(127,214,232,.8)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(r.x0, r.y0, r.w, r.h, 7) : ctx.rect(r.x0, r.y0, r.w, r.h); ctx.fill(); ctx.stroke(); FIT.hush = false;
       drawWords(r, o.col || '#e8f6fa'); ctx.restore();
@@ -441,7 +444,10 @@
     };
     // dark readout box with lines [[text, colour], ...]
     G.readout = (x, y, w, lines, fs = 16) => { const rw = G._rw; G._rw = false;
-      const ts = G.ts || 1; let f = Math.min(fs, fs * 1.25 / ts); for (const [t] of lines) { const lw = wide(`600 ${Math.round(f * ts)}px system-ui,sans-serif`, String(t)); if (lw > w - 24) f *= (w - 24) / lw; }   // the longest line sets the size, so none runs past the box
+      const ts = G.ts || 1; let f = Math.min(fs, fs * 1.25 / ts);
+      if (ts > 1) { const need = Math.max(...lines.map(([t]) => wide(`600 ${Math.round(f * ts)}px system-ui,sans-serif`, String(t)))) + 28; w = Math.max(w, Math.min(need, w * 1.4)); x = Math.min(x, W - 8 - w); }   // on a phone the box widens for its words
+      y = Math.max(2, Math.min(y, H - 4 - 16 - lines.length * (fs + 12)));
+      for (const [t] of lines) { const lw = wide(`600 ${Math.round(f * ts)}px system-ui,sans-serif`, String(t)); if (lw > w - 24) f *= (w - 24) / lw; }   // the longest line sets the size, so none runs past the box
       ctx.fillStyle = 'rgba(5,10,14,.86)'; ctx.fillRect(x, y, w, 16 + lines.length * (fs + 12)); G.taken(x, y, w, 16 + lines.length * (fs + 12));
       lines.forEach(([t, c], i) => G.text(x + 14, y + 22 + i * (fs + 12), t, {al: 'left', fs: f, col: c || '#e8eef5', raw: 1})); G._rw = rw;
     };
@@ -573,7 +579,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const zr = placeZoom(), cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
-    { const css = s / (window.devicePixelRatio || 1); G.ts = css < .6 ? Math.min(1.5, .6 / css) : 1; }
+    { const css = s / (window.devicePixelRatio || 1); G.ts = css < .66 ? Math.min(1.75, .66 / css) : 1; }
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     if (zr) G.taken(...zr);
