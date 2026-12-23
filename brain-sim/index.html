@@ -3801,7 +3801,7 @@ const TRM=[['GCS','GCS','',8,'8 or less: protect the airway','v'],['NIHSS','NIHS
  ['Hematoma volume','Hematoma','mL',30,'30 mL or more adds to the ICH score','r'],['Midline shift','Midline shift','mm',5,'over 5 mm: significant','r']];
 function trNum(s){const m=String(s).match(/-?\d+(\.\d+)?/);return m?+m[0]:null}
 function trRead(){const el=$('#clin');if(!el||!SC)return null;const o={};
- el.querySelectorAll('.vit > div').forEach(d=>{const l=d.querySelector('small'),v=d.querySelector('strong');if(!l||!v)return;const n=trNum(v.textContent);if(n!=null)o[l.textContent.trim()]=n});
+ el.querySelectorAll('.vit > div').forEach(d=>{const l=d.querySelector('small'),v=d.querySelector('strong');if(!l||!v)return;const n=trNum(v.textContent);if(n!=null)o[l.textContent.trim().replace(/\s*\((est\.|estimated)\)$/,'')]=n});
  el.querySelectorAll('tr').forEach(r=>{const c=r.querySelectorAll('td');if(c.length<2)return;const k=c[0].textContent.trim();const n=trNum(c[1].textContent);if(n!=null&&!(k in o))o[k]=n});
  const pt=el.querySelector('.pup');if(pt){const tx=pt.textContent;const R=tx.match(/Right\s+([\d.]+)\s*mm/),L=tx.match(/Left\s+([\d.]+)\s*mm/);if(R&&L){o.PUP_R=+R[1];o.PUP_L=+L[1]}}
  return o}
@@ -4164,7 +4164,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="partwire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=370" defer></script>
 <script type="text/x-brainwait" src="bpatients.js?v=402"></script>
-<script type="text/x-brainwait" src="bvitals.js?v=399"></script>
+<script type="text/x-brainwait" src="bvitals.js?v=406"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=405"></script>
 <script type="text/x-brainwait" src="walkbrain.js?v=405"></script>
@@ -4173,7 +4173,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="caseplus.js?v=360"></script>
 <script type="text/x-brainwait" src="tidy.js?v=369"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=404"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=405"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=406"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=402"></script>
 <script type="module" src="mol3d.js?v=372" data-sim="brain-sim" data-three="../nervous-system/"></script>
 </body></html>

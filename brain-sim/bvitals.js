@@ -65,7 +65,12 @@ function patch(){const S=SC,el=document.querySelector('#clin');if(!S||!el)return
  const V=r&&S.kind!=='emerg'&&S.kind!=='degen'?vitalsNow():null;const have=new Set([...vit.querySelectorAll('small')].map(s=>s.textContent.trim()));
  const bpBox=[...vit.children].find(d=>{const s=d.querySelector('small');return s&&s.textContent.trim()==='BP'});
  if(V&&bpBox){const st=bpBox.querySelector('strong');st.textContent=V.sbp+'/'+V.dbp;const map=Math.round((V.sbp+2*V.dbp)/3);
-  bpBox.className=(V.sbp>=185||V.sbp<=100?'bad':V.sbp>=160?'warn':'')+' bvx';bpBox.insertAdjacentHTML('beforeend',`<em>MAP ${map}</em>`)}
+  bpBox.className=(V.sbp>=185||V.sbp<=100?'bad':V.sbp>=160?'warn':'')+' bvx';bpBox.insertAdjacentHTML('beforeend',`<em>MAP ${map}</em>`);
+  // CPP is MAP minus ICP. The box was worked out from a fixed MAP, so it did not agree with the patient's own BP shown beside it (MAP 104, ICP 11, "CPP 81").
+  // The Neuro ICU tools already take the MAP from this BP box.
+  const lab=d=>{const s=d.querySelector('small');return s?s.textContent.trim():''},cppBox=[...vit.children].find(d=>lab(d)==='CPP'),icpBox0=[...vit.children].find(d=>/^ICP/.test(lab(d)));
+  const icpN=icpBox0?parseFloat((icpBox0.querySelector('strong')||{}).textContent):NaN;
+  if(cppBox&&isFinite(icpN)){const cpp=map-Math.round(icpN);cppBox.querySelector('strong').textContent=cpp+' mmHg';cppBox.className=cpp<60?'bad':''}}
  const add=[];const rr0=r||[];
  const val=(i,v)=>V?v:rr0[i];
  if(r&&S.kind!=='degen'){
@@ -80,7 +85,10 @@ function patch(){const S=SC,el=document.querySelector('#clin');if(!S||!el)return
  if(icpBox){const mon=['icp','evd'].some(x=>ev(S,x)!=null&&S.t>=ev(S,x))||(S.dev&&(S.dev.evd||S.dev.bolt))||(S.secured&&S.kind==='sah');
   if(!mon){icpBox.querySelector('small').textContent='ICP (est.)';icpBox.title='No ICP monitor yet: this is what a bolt or EVD would read. Place one from the treatments.'}}
  if(V&&V.notes.length&&!el.querySelector('.bvnote'))vit.insertAdjacentHTML('afterend',`<p class="note bvnote">⚠ ${esc(V.notes.join('; '))}</p>`)}
-const _c=clinical;clinical=function(){const r=_c.apply(this,arguments);try{patch()}catch(e){console.warn('[bvitals]',e)}return r};
+// The trend chart reads its "now" point from these boxes, and it did so before the patient's own numbers were put in (its look-ahead points were read after):
+// record the point again now that the boxes are right, so the chart, the boxes and the look-ahead agree.
+const _c=clinical;clinical=function(){const r=_c.apply(this,arguments);try{patch()}catch(e){console.warn('[bvitals]',e)}
+ try{if(SC&&typeof TRD!=='undefined'&&!TRD.busy&&typeof trRec==='function'){trRec(false);if(typeof trDraw==='function')trDraw()}}catch(e){}return r};
 const css=document.createElement('style');css.textContent=`.bwho{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:13.5px;line-height:1.35}.bwho .bwi{font-size:16px}.bwho .bwn{font-weight:600;color:#e8eef5}#clin .vit:has(.bvx){grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
 #clin .vit .bvx em{display:block;font-style:normal;font-size:11px;color:#9fb3c2;margin-top:1px}.bvnote{color:#f5b36b!important;margin:4px 0 8px}`;document.head.appendChild(css);
 
