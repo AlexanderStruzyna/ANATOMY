@@ -1,6 +1,6 @@
 // Skin, eyes, ears, nose and throat simulator: wiring. The open case and step, the side menu (Explore, Cases, Treat,
 // Questions, About), the labels and the cards. Cases live in cases-eye.js, cases-ent.js and cases-skin.js.
-import {Stage} from './stage.js?v=1';
+import {Stage} from './stage.js?v=413';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const CASES = window.SEN_CASES, BY = Object.fromEntries(CASES.map(c => [c.id, c])), INFO = window.SEN_INFO, TOP = window.SEN_TOPICS, GR = ['Eyes', 'Ears', 'Nose and sinuses', 'Throat', 'Skin'];
 const KIND = {see: ['The patient', '#7f93a3'], why: ['What goes wrong', '#ef6a55'], find: ['What you find', '#e0a03a'], test: ['Tests', '#5fb4e8'], tx: ['Treatment', '#4fcf9a'], after: ['Afterward', '#8fd06a'], un: ['Without treatment', '#ff8a5a'], learn: ['How it works', '#b58af0']};
