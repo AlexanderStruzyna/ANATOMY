@@ -85,11 +85,11 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
   // point by point on the plane: inside the outer wall, in a direction the clot covers, and no deeper than the space the
   // brain has left (the clot's own dent plus the sideways shift). It is painted before the brain faces, which cover the rest.
   const SF = {N: 448, R: 9.2, key: '', t: 0}; SF.data = new Uint8Array(SF.N * SF.N); SF.tex = new THREE.DataTexture(SF.data, SF.N, SF.N, THREE.LuminanceFormat); SF.tex.magFilter = SF.tex.minFilter = THREE.LinearFilter;
-  SF.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2 * SF.R, 2 * SF.R), new THREE.ShaderMaterial({uniforms: {map: {value: SF.tex}, realK: on, nrm, col: {value: new THREE.Color(0x5a0a14)}},
+  SF.mesh = new THREE.Mesh(new THREE.PlaneGeometry(2 * SF.R, 2 * SF.R), new THREE.ShaderMaterial({uniforms: {map: {value: SF.tex}, realK: on, nrm, col: {value: new THREE.Color(0x5a0a14)}, kd: {value: null}, mixK: {value: 0}},
     vertexShader: 'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader: 'uniform sampler2D map;uniform vec3 col;varying vec2 vU;varying vec3 vW;' + COMMON + `
-void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c,1.);return;}
- float k=hc(p),b=sin(k*24.);float dk=dot(col,vec3(.6,.3,.1));vec3 lo=col*.42,hi=col*1.05+vec3(.06,0.,0.);c=mix(lo,hi,smoothstep(.25,.75,k));c=mix(c,col*.66,smoothstep(.2,.9,b)*.55);c=mix(c,hi*1.35+vec3(.06,.03,.02),smoothstep(.72,.9,vn1(p*5.))*.3);
+    fragmentShader: 'uniform sampler2D map,kd;uniform float mixK;uniform vec3 col;varying vec2 vU;varying vec3 vW;' + COMMON + `
+void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float q=texture2D(kd,vU).r;if(q>.75){gl_FragColor=vec4(.8,.88,.94,1.);return;}if(q>.25)c=vec3(.36,.23,.12);}vec3 base=c;if(realK<.5){gl_FragColor=vec4(c,1.);return;}
+ float k=hc(p),b=sin(k*24.);vec3 lo=base*.42,hi=base*1.05+vec3(.06,0.,0.);c=mix(lo,hi,smoothstep(.25,.75,k));c=mix(c,base*.66,smoothstep(.2,.9,b)*.55);c=mix(c,hi*1.35+vec3(.06,.03,.02),smoothstep(.72,.9,vn1(p*5.))*.3);
  gl_FragColor=vec4(wet(c,p,GRAD(hc,p,.05)*.1,.75),1.);}`, side: THREE.DoubleSide, depthTest: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8}));
   SF.mesh.renderOrder = 1008; SF.mesh.layers.set(SECL); SF.mesh.frustumCulled = false; SF.mesh.userData.sec = 1; SF.mesh.visible = false; SECG.add(SF.mesh);
   function sdhFace() {
@@ -120,7 +120,20 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(realK<.5){gl_Fr
       D[j * N + i] = v; }
     SF.tex.needsUpdate = true; return any > 0;
   }
-  (function sl() { let a = false; if (SEC.on && secActive()) { try { a = sdhFace() || edhFace(); } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
+  // Several clots and air pockets at once (mixlab.js): every collection says which points it holds; a second small map holds fresh, old or air.
+  SF.kind = new Uint8Array(SF.N * SF.N); SF.ktex = new THREE.DataTexture(SF.kind, SF.N, SF.N, THREE.LuminanceFormat); SF.ktex.magFilter = SF.ktex.minFilter = THREE.NearestFilter; SF.mesh.material.uniforms.kd.value = SF.ktex;
+  function mixFace() {
+    if (!window.MIX || !MIX.isMix(SC)) return false; const L = MIX.solids(SC); if (!L.length) return false;
+    const n = clipPlane.normal, d0 = -clipPlane.constant, key = 'm' + SC._mixk + L.map(o => o.q.T.toFixed(3)).join() + n.toArray().map(x => x.toFixed(3)).join() + d0.toFixed(3);
+    const now = performance.now(); if (key === SF.key) return SF.any > 0; if (now - SF.t < 160) return SF.mesh.visible; SF.key = key; SF.t = now;
+    const q = new THREE.Quaternion().setFromUnitVectors(SECZ, n), c0 = n.clone().multiplyScalar(d0 + .003), ax = new THREE.Vector3(1, 0, 0).applyQuaternion(q), ay = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+    SF.mesh.quaternion.copy(q); SF.mesh.position.copy(c0); SF.mesh.updateMatrixWorld(); SF.mesh.material.uniforms.col.value.setHex(0x5a0a14);
+    const N = SF.N, R = SF.R, D = SF.data, K = SF.kind; D.fill(0); let any = 0;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = -R + (i + .5) / N * 2 * R, b = -R + (j + .5) / N * 2 * R, x = c0.x + ax.x * a + ay.x * b, y = c0.y + ax.y * a + ay.y * b, z = c0.z + ax.z * a + ay.z * b;
+      for (const o of L) if (o.inside(x, y, z)) { D[j * N + i] = 255; K[j * N + i] = o.kind * 127; any++; break; } }
+    SF.tex.needsUpdate = SF.ktex.needsUpdate = true; SF.any = any; return any > 0;
+  }
+  (function sl() { let a = false; if (SEC.on && secActive()) { try { SF.mesh.material.uniforms.mixK.value = window.MIX && MIX.isMix(SC) ? 1 : 0; a = mixFace() || sdhFace() || edhFace(); } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
   if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = SF.mesh.visible; SF.mesh.visible = false; try { return _rs.apply(this, arguments); } finally { SF.mesh.visible = a; } }; }
   window.CUTREAL = {on() {}, set, sdh: true};
 })();

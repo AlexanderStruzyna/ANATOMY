@@ -747,7 +747,7 @@ for(const x of XS)if(!x.mesh.userData.def)defAdd(x.mesh,x.part,x.t);
 for(const d of DURET)defAdd(d.mesh,1);
 for(const v of VENT){v.userData.base=new Float32Array(v.geometry.attributes.position.array)}
 /* ---------- the displacement field ---------- */
-let ME={side:0,T:0,shift:0,uncal:0,central:0,tonsil:0,upward:0,effac:0,hydro:0,duret:0,bulge:0,dhcSide:0,edh:0,overdrain:0,lmS:0,atS:0};
+let ME={side:0,T:0,shift:0,uncal:0,central:0,tonsil:0,upward:0,effac:0,hydro:0,duret:0,bulge:0,dhcSide:0,edh:0,overdrain:0,lmS:0,atS:0,mx:0};
 /* local masses (tumors, contusions) and atrophy, set by path.js */
 let LM=[],ATR=null,LMOFF=false;
 const MASSKINDS=new Set(['ich','hern','tbi','tumor','degen']);
@@ -791,13 +791,14 @@ function defOne(e,lazy){e.stale=0;const g=e.mesh.geometry;if(g!==e.geo){defReg(e
   pa.needsUpdate=true;if(!lazy){if(e.part!==3&&!e.mesh.userData.edge)g.computeVertexNormals();g.computeBoundingSphere()}}
 function massCatch(){if(!MSTALE)return;let any=0;for(const e of DEF){if(!e.stale)continue;if(mShown(e.mesh))defOne(e,false);else any=1}MSTALE=any}
 let MASSNT=0;function massNormals(){MASSNT=0;for(const S in HEM){const g=HEM[S].geo;g.computeVertexNormals();g.computeBoundingSphere()}for(const e of DEF){if(e.stale)continue;const g=e.mesh.geometry;if(e.part!==3&&!e.mesh.userData.edge)g.computeVertexNormals();g.computeBoundingSphere()}}
-function applyMass(force){/* while the brain is moving (play, slider, Step by step) the shading normals are not rebuilt on every frame: that took most of the time; they are rebuilt once it rests */const lazy=!force||window.__massFast;const me={side:0,T:0,shift:0,uncal:0,central:0,tonsil:0,upward:0,effac:0,hydro:0,duret:0,bulge:0,dhcSide:0,edh:0,overdrain:0,lmS:0,atS:0};let lmN=[],atN=null;
+function applyMass(force){/* while the brain is moving (play, slider, Step by step) the shading normals are not rebuilt on every frame: that took most of the time; they are rebuilt once it rests */const lazy=!force||window.__massFast;const me={side:0,T:0,shift:0,uncal:0,central:0,tonsil:0,upward:0,effac:0,hydro:0,duret:0,bulge:0,dhcSide:0,edh:0,overdrain:0,lmS:0,atS:0,mx:0};let lmN=[],atN=null;
  if(SC&&MASSKINDS.has(SC.kind)){const m=massNow();for(const k in me)if(m[k]!=null)me[k]=m[k];lmN=m.lm||[];atN=m.atr||null;me.lmS=lmN.reduce((a,L)=>a+L.r*Math.cbrt(L.k)+0.01*L.x,0);me.atS=atN?atN.a+atN.id:0}
  const d=Object.keys(me).reduce((a,k)=>a+Math.abs(me[k]-ME[k]),0);if(!force&&d<0.015)return;ME=me;MEcur=me;LM=lmN;ATR=atN;
  for(const S in HEM){const h=HEM[S];const pa=h.geo.attributes.position;const s=h.s;const arr=pa.array;
   for(let i=0;i<h.n;i++){const i3=i*3;let x=h.base[i3],y=h.base[i3+1],z=h.base[i3+2];
    if(me.side&&me.T>0&&s===me.side&&h.sdhW){const w=h.sdhW[i]*me.T*0.85,D=h.sdhD||h.dir;x-=D[i3]*w;y-=D[i3+1]*w;z-=D[i3+2]*w}
    if(me.edh>0&&s===me.side){const W=EDHW(h,me.side);const w=W[i]*me.edh,D=h.rad||h.dir;x-=D[i3]*w;y-=D[i3+1]*w;z-=D[i3+2]*w}
+   if(window.MIXV&&MIXV[S]){const m=MIXV[S];x+=m[i3];y+=m[i3+1];z+=m[i3+2]}/* several clots at once (mixlab.js) */
    if(me.effac>0){const w=me.effac*0.1*h.gr[i];x+=h.dir[i3]*w;y+=h.dir[i3+1]*w;z+=h.dir[i3+2]*w}
    if(ATR&&ATR.w[S]){const w=ATR.w[S][i]*ATR.a;if(w){const k=w*(0.1+0.3*Math.max(0,h.gr[i]));x-=h.dir[i3]*k;y-=h.dir[i3+1]*k;z-=h.dir[i3+2]*k}}
    const q=DF(h.base[i3],h.base[i3+1],h.base[i3+2],0,s);arr[i3]=x+q[0];arr[i3+1]=y+q[1];arr[i3+2]=z+q[2]}
@@ -2675,7 +2676,7 @@ const IVL={tbi:{surg:{cont:'Evacuate the temporal contusion',dep:'Elevate fractu
 const _bivD=buildIVs;buildIVs=function(){const S=SC;if(!S||!S.ivk)return _bivD();const K=KIND[S.kind];const keep=K.iv;const lab=(IVL[S.kind]&&IVL[S.kind].surg&&IVL[S.kind].surg[S.type]);
  K.iv=S.ivk.map(k=>{const f=keep.find(x=>x[0]===k);return f?[k,k==='surg'&&lab?lab:f[1]]:[k,k]});try{_bivD()}finally{K.iv=keep}};
 {const _st=start;start=function(o){if(!NEWK.has(o.kind)){pxClear();LM=[];ATR=null}_st(o);const S=SC;if(!isNew())return;const T=S.type;
- const op={cont:0.45,dai:0.3,tsah:1,bsf:0.45,dep:0.55,conc:1,gbm:0.32,mets:0.32,men:0.6,pit:0.3,vs:0.3,pf:0.3,lgg:0.35,ad:1,ftd:1,vad:0.3,nph:0.35,pd:0.25,dlb:0.3,ms:0.3,hd:0.3}[T];setOpacity(op==null?0.5:op);
+ const op={cont:0.45,mix:0.5,dai:0.3,tsah:1,bsf:0.45,dep:0.55,conc:1,gbm:0.32,mets:0.32,men:0.6,pit:0.3,vs:0.3,pf:0.3,lgg:0.35,ad:1,ftd:1,vad:0.3,nph:0.35,pd:0.25,dlb:0.3,ms:0.3,hd:0.3}[T];setOpacity(op==null?0.5:op);
  if(S.kind==='tbi'||S.kind==='tumor'){setLayer('dura',true);setLayer('hern',true)}if(T==='bsf'||T==='dep')setLayer('skull',true);if(['nph','hd','ad','vad','ms'].includes(T))setLayer('vent',true);if(['hd','pd','dlb'].includes(T))setLayer('deep',true);
  if(T==='pit'||T==='vs')setLayer('land',true);DIRTY=CLDIRTY=true;legend();$('#sub').textContent=subFor(S)}}
 {const _rs=reset;reset=function(){_rs();pxClear();LM=[];ATR=null}}
@@ -4127,6 +4128,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cases7.js?v=384" defer></script>
 <script type="text/x-brainwait" src="cases8.js?v=384" defer></script>
 <script type="text/x-brainwait" src="cases9.js?v=399" defer></script>
+<script type="text/x-brainwait" src="mixlab.js?v=1" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
@@ -4148,6 +4150,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="ntimg.js?v=305" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
+<script type="text/x-brainwait" src="mixui.js?v=1" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=305" defer></script>
 <script type="text/x-brainwait" src="../caseindex.js?v=400" defer></script>
