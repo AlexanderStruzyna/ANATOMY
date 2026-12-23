@@ -40,7 +40,7 @@ export const MORE6 = [
     tx:{steps:[['abc', 'labs'], ['txa', 'blood'], ['calcium'], ['emboliz']], harm:{tpa:'Lysis in active hemorrhage is catastrophic.', heparin:'No indication while bleeding.', permissive:'Not trauma: restore circulating volume and clotting.'}}},
 
   {id:'rsh', g:'Access and line complications', n:'Painful lump in the belly wall on anticoagulation: rectus sheath hematoma', sum:'Tender firm mass in the right lower abdomen after a coughing fit.',
-    story:'79-year-old woman (retired bus dispatcher) on enoxaparin and aspirin after a heart attack, with a bad chest infection. After a coughing fit, sudden severe right lower abdominal pain and a tender, firm mass that does not cross the midline and is still there when she tenses her abdomen. Hb fell from 118 to 86.',
+    story:'79-year-old woman (retired bus dispatcher) on enoxaparin and aspirin after a heart attack, with a bad chest infection. After a coughing fit, sudden severe right lower abdominal pain and a tender, firm mass that does not cross the midline and is still there when she tenses her abdomen. Hb fell from 11.8 to 8.6 g/dL.',
     v:v({hr:112, sbp:98, dbp:58, rr:22, lac:2.4}), g2:{hr:88, sbp:118, dbp:70},
     les:[{t:'bleed', v:'iepi_R', u:0.55, off:[0, 0, 1.0], size:[2.4, 3.2, 1.3]}],
     view:'pelvis', hl:['iepi_R', 'eia_R'],

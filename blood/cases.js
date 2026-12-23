@@ -94,7 +94,7 @@
 
   // ---------------- bleeding and clotting ----------------
   add('Bleeding', {id: 'warfarin', n: 'Head injury on warfarin, INR 6.8', sex: 'F', age: 87,
-    story: 'An 87-year-old woman (retired court clerk) on warfarin for atrial fibrillation falls and hits their head. The CT shows a small subdural hematoma.',
+    story: 'An 87-year-old woman (retired court clerk) on warfarin for atrial fibrillation falls and hits her head. The CT shows a small subdural hematoma.',
     L: {inr: 6.8, pt: 84, aptt: 48, plt: 210, hgb: 11.8, fib: 290, cr: 1.1, mcv: 90, mch: 30, rbc: 3.9},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['INR 6.8 with intracranial bleeding', 'aPTT also long (high-intensity warfarin affects the common pathway)', 'Fibrinogen and platelets normal'],
@@ -130,7 +130,7 @@
     tx: ['factor8', 'emici', 'nonsaid'], bad: ['im'], smear: 'normo',
     next: [['Hour 0', 'Factor VIII first, imaging second: never delay replacement for a scan in a known bleeder.'], ['Day 1', 'No intramuscular injections, no NSAIDs, no aspirin.'], ['Month 1', 'Prophylaxis (factor or emicizumab) prevents the joint damage that disables.']]});
   add('Bleeding', {id: 'itp', n: 'Petechiae and a platelet count of 6', sex: 'F', age: 29,
-    story: 'A 29-year-old woman (bus dispatcher) notices a rash on the shins and bleeding gums a two weeks after a viral illness. Otherwise completely well.',
+    story: 'A 29-year-old woman (bus dispatcher) notices a rash on the shins and bleeding gums two weeks after a viral illness. Otherwise completely well.',
     L: {plt: 6, mpv: 12.8, hgb: 13.2, wbc: 7.2, inr: 1.0, aptt: 30, fib: 310, ldh: 190, hapto: 110, mcv: 89, mch: 30, rbc: 4.5},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Platelets 6 with everything else normal', 'Large platelets (MPV 12.8): young ones being pumped out', 'No schistocytes, normal clotting, no anemia'],
@@ -229,13 +229,13 @@
     story: 'A 38-year-old woman (civil engineer) has gum bleeding and bruises for a week. The film shows heavily granulated promyelocytes.',
     L: {wbc: 2.4, blast: 38, neut: 18, hgb: 8.2, plt: 18, inr: 1.9, aptt: 40, fib: 85, dd: 18, ldh: 640, mcv: 91, mch: 30, rbc: 2.7},
     man: ['rbc'], ctx: {sex: 'F'},
-    find: ['Promyelocytes with bundles of Auer rods (faggot cells)', 'Severe DIC: fibrinogen 85, D-dimer 18, INR 1.9', 'Platelets 18'],
+    find: ['Promyelocytes with bundles of Auer rods', 'Severe DIC: fibrinogen 85, D-dimer 18, INR 1.9', 'Platelets 18'],
     dx: 'Acute promyelocytic leukemia (APL) with DIC.',
     why: 'APL kills in the first days from bleeding, not from the leukemia. All-trans retinoic acid is started on suspicion, before the genetics return, and transfusion targets are higher than usual: fibrinogen over 150, platelets over 50.',
     tx: ['atra', 'cryo', 'plt', 'haemonc'], bad: ['wait'], smear: 'apl',
     next: [['Hour 0', 'Start ATRA on clinical suspicion; send PML-RARA.'], ['Hour 1', 'Support fibrinogen above 150 with cryoprecipitate and platelets above 50 while bleeding risk is high.'], ['Day 2', 'Watch for differentiation syndrome (fever, breathlessness, infiltrates, weight gain): dexamethasone.'], ['Week 4', 'With ATRA and arsenic, most are cured.']]});
   add('Marrow', {id: 'cll', n: 'Lymphocytes of 95 found by chance', sex: 'M', age: 73,
-    story: 'A 73-year-old man (retired office manager) has a routine count before a hernia repair: white cells 95 with lymphocytes 90%. They feel well.',
+    story: 'A 73-year-old man (retired office manager) has a routine count before a hernia repair: white cells 95 with lymphocytes 90%. He feels well.',
     L: {wbc: 95, lymph: 90, neut: 7, mono: 2, blast: 0, hgb: 12.8, plt: 180, ldh: 240, mcv: 90, mch: 30, rbc: 4.3},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Mature small lymphocytes with smudge cells on the film', 'No blasts', 'Normal hemoglobin and platelets: no marrow failure yet'],

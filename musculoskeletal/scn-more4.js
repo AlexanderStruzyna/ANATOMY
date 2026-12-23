@@ -76,7 +76,7 @@ export default [
  pres:['Paronychia: red, swollen, tender nail fold, sometimes with pus under it', 'Felon: throbbing, tense, swollen fingertip pulp after a splinter or prick', 'Herpetic whitlow: clear vesicles, no tense pulp (do NOT incise)'],
  exam:['Fluctuance at the nail fold or a tense pulp; check for flexor sheath signs (Kanavel) and joint involvement'],
  img:'X-ray for a retained foreign body or bone involvement in a felon.', cls:'',
- mgmt:['Early paronychia: warm soaks and oral antibiotics (nafcillin or cephalexin)', 'Pus: drain (lift the nail fold; incise a felon over the point of maximum tenderness, avoiding the pad)', 'Herpetic whitlow: antiviral, no incision'],
+ mgmt:['Early paronychia: warm soaks and oral antibiotics (dicloxacillin or cephalexin)', 'Pus: drain (lift the nail fold; incise a felon over the point of maximum tenderness, avoiding the pad)', 'Herpetic whitlow: antiviral, no incision'],
  comp:['Untreated felon: osteomyelitis of the distal phalanx, septic DIP joint, flexor tenosynovitis'],
  pearl:'Vesicles on a fingertip in a healthcare worker or a child who sucks fingers are herpes: an incision spreads it.',
  fx:[{mark:'distal phalanx of index finger', at:{f:[0.5,0.5,1]}, k:'pus', r:[0.45,0.6,0.45]}], tx:['drain','abx'], layers:'skin', view:'hand', related:['flexor-tenosynovitis','fight-bite']},

@@ -270,7 +270,7 @@ const HSY=[
   cq:[Q('Liver failure','In acute liver failure, cerebral edema is most linked with:','High arterial ammonia',['Low serum bilirubin','High albumin','Hypercalcemia'],'Ammonia is converted to glutamine in astrocytes, which swell osmotically. Full answer: High arterial ammonia (over 150 to 200).')]}],
  ['dkaed','Cerebral edema in a teenager with DKA',{kind:'hern',type:'diffuse',unitMin:60,tmax:72,sp:1,speeds:SLOW,ai:A('Several hours into DKA treatment a 15-year-old boy develops headache, slowing heart rate and confusion.',
   ['Headache, falling GCS, inappropriate slowing of heart rate, rising BP','Incontinence, vomiting, abnormal posturing'],
-  ['Treat at the first signs: mannitol 0.5 to 1 g/kg or 3% saline, reduce fluid rate, head up.','Risk factors: young age, new diagnosis, severe acidosis, low CO2, high urea, bicarbonate use.']),
+  ['Treat at the first signs: mannitol 0.5 to 1 g/kg or 3% saline, reduce fluid rate, head up.','Risk factors: young age, new diagnosis, severe acidosis, low CO2, high BUN, bicarbonate use.']),
   cq:[Q('DKA','A child in DKA becomes confused with bradycardia during treatment. First action?','Give mannitol or hypertonic saline now',['Increase the rate of IV fluid','Give sodium bicarbonate','Get an MRI of the brain first'],'Cerebral edema in DKA is treated clinically without waiting for imaging.')]}]
 ];
 
@@ -301,7 +301,7 @@ const _st=start;start=function(o){
 /* ---------------- case-specific quiz questions first ---------------- */
 if(typeof qzBuild==='function'){const _qb=qzBuild;qzBuild=function(){const base=_qb();const S=SC;if(!S||!S.cq||!S.cq.length)return base;
  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const mine=S.cq.map(q=>{const p=QZ.pos++%4;const opts=sh([...q[3]]);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}});
+ const mine=S.cq.map(q=>{const opts=sh([...q[3]]);const p=qzNext(opts.length+1);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}});
  return[...mine,...base.filter(b=>!mine.some(m=>m.q===b.q))].slice(0,Math.max(6,mine.length+5))}}
 window.CASES2={ISY,ISD,HEM,ANE,VEN2,HSY};
 })();

@@ -263,12 +263,12 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 
   // ---------- running ----------
   function deal(list) {
-    // spread topics (round-robin through topics in random order) and deal the correct letter round-robin
+    // spread topics (round-robin through topics in random order) and deal the correct letter evenly (deal.js)
     const by = {}; for (const q of shuf(list)) (by[q.t] = by[q.t] || []).push(q);
     const keys = shuf(Object.keys(by)), seq = []; let more = true;
     while (more) { more = false; for (const k of keys) if (by[k].length) { seq.push(by[k].pop()); more = true; } }
-    const off = Math.floor(Math.random() * 4), slots = shuf(seq.map((_, i) => (i + off) % 4));
-    return seq.map((q, i) => { const a = slots[i], wrong = shuf(q.o.slice(1).map((o, j) => [o, q.ww[j + 1] || q.ww[String(j + 1)] || ''])); const opts = wrong.slice(); opts.splice(a, 0, [q.o[0], null]);
+    const next = DEAL();
+    return seq.map(q => { const wrong = shuf(q.o.slice(1).map((o, j) => [o, q.ww[j + 1] || q.ww[String(j + 1)] || ''])); const a = next(wrong.length + 1), opts = wrong.slice(); opts.splice(a, 0, [q.o[0], null]);
       return {q, opts, a}; });
   }
   function start(list) {

@@ -1,4 +1,4 @@
-import {TX2} from './cases2.js?v=380';
+import {TX2} from './cases2.js?v=383';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
 // dev = device it places. Cases decide which steps are right, in what order, and which are harmful.
@@ -44,7 +44,7 @@ export const TX = {
   epiInf:{n:'Epinephrine infusion', cat:'Drugs', why:'Refractory anaphylactic shock after two or more IM doses and fluids.'},
   abx:{n:'Broad-spectrum antibiotics within 1 h', cat:'Drugs', why:'Every hour of delay in septic shock raises mortality. Cultures first if they do not delay it.'},
   steroid:{n:'High-dose steroids', cat:'Drugs', why:'Giant cell arteritis: start immediately (vision loss is irreversible); biopsy within 2 weeks still shows it.'},
-  steroidS:{n:'Hydrocortisone 200 mg/day', cat:'Drugs', why:'Septic shock needing escalating vasopressors.'},
+  steroidS:{n:'Hydrocortisone 200 mg/day', cat:'Drugs', why:'Septic shock that still needs a vasopressor.'},
   atropine:{n:'Atropine', cat:'Drugs', why:'Bradycardia from unopposed vagal tone (neurogenic shock, carotid sinus stretch).'},
   octreo:{n:'Octreotide infusion', cat:'Drugs', why:'Splanchnic vasoconstrictor that lowers portal pressure in variceal bleeding.'},
   ceftri:{n:'Ceftriaxone (prophylaxis)', cat:'Drugs', why:'Antibiotic prophylaxis in cirrhotic GI bleeding lowers infection, rebleeding and death.'},
@@ -83,7 +83,7 @@ export const TX = {
   leaveCath:{n:'Leave catheter in, call vascular', cat:'Surgery and procedures', why:'Arterial cannulation with a large dilator: do not pull it; surgery or endovascular removal.'},
   airpos:{n:'Left lateral, head down, 100% O2', cat:'Surgery and procedures', why:'Venous air embolism: traps the air in the right atrium apex away from the outflow tract; high O2 shrinks the bubbles.'},
   aspirate:{n:'Aspirate air through the line', cat:'Surgery and procedures', why:'If a central catheter is still in the right atrium, aspirate the air.'},
-  rewarm:{n:'Warm, protect, keep limb level', cat:'Surgery and procedures', why:'An ischemic limb is kept level or slightly dependent, padded and warm (not hot); never elevate it.'},
+  rewarm:{n:'Warm, protect, keep limb level', cat:'Surgery and procedures', why:'An ischemic limb is kept level or slightly dependent, padded and warm (not hot); never elevate it. Dry warm compresses also help after a vasopressor leaks into the tissue.'},
   elevate:{n:'Elevate the limb', cat:'Surgery and procedures', why:'Reduces swelling in venous congestion and extravasation; harmful for arterial ischemia and compartment syndrome.'},
   legs:{n:'Lie flat / raise legs', cat:'Surgery and procedures', why:'Passive leg raise returns blood to the heart: a quick fluid challenge.'},
   sitUp:{n:'Sit upright', cat:'Surgery and procedures', why:'Lowers venous pressure in the head and arms (SVC obstruction) and helps breathing.'},

@@ -1,7 +1,7 @@
-import {SCEN2} from './scen2.js?v=380';
-import {SCEN3} from './scen3.js?v=380';
-import {SCEN4} from './scen4.js?v=380';
-import {SCEN5} from './scen5.js?v=380';
+import {SCEN2} from './scen2.js?v=383';
+import {SCEN3} from './scen3.js?v=383';
+import {SCEN4} from './scen4.js?v=383';
+import {SCEN5} from './scen5.js?v=383';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -180,7 +180,7 @@ export const SCEN = [
  vit:V({hr:142, sbp:98, dbp:66, cvp:9, paop:16, ci:2.2, svo2:62}), lead:'II', vis:{qa:1, laa:1, dil:[0.05, 0, 0.12, 0]}, view:'left',
  sum:'The atria quiver instead of contracting. Ventricular rate is fast and irregular; blood stagnates in the left atrial appendage.',
  find:['Irregularly irregular, no P waves, fibrillatory baseline', 'Loss of the atrial kick drops output by up to 25%', 'Clot risk in the left atrial appendage'],
- mgmt:['Unstable: synchronized cardioversion (120 to 200 J biphasic)', 'Stable: rate control with diltiazem or a beta-blocker; amiodarone or digoxin if EF is low or BP is soft', 'Anticoagulate by CHA₂DS₂-VASc; if AF over 48 h and not anticoagulated, TEE before cardioversion'],
+ mgmt:['Unstable: synchronized cardioversion (at least 200 J biphasic)', 'Stable: rate control with diltiazem or a beta-blocker; amiodarone or digoxin if EF is low or BP is soft', 'Anticoagulate by CHA₂DS₂-VASc; if AF over 48 h and not anticoagulated, TEE before cardioversion'],
  watch:['Diltiazem in decompensated HFrEF; AF with WPW (avoid AV nodal blockers)'],
  tx:[{label:'Rate control (diltiazem)', set:{hr:88, vit:{hr:88, sbp:112, dbp:70, ci:2.6}}, note:'Still AF, but slower filling time improves output.'},
      {label:'Synchronized cardioversion', set:{rhythm:'nsr', hr:82, vit:{hr:82, sbp:118, dbp:72, ci:2.8}, vis:{qa:0, dil:[0,0,0.08,0]}}, note:'Sinus rhythm restored; the atria contract again. The appendage clot is why anticoagulation matters.'}]},
@@ -212,7 +212,7 @@ export const SCEN = [
  vis:{qa:0}, view:'front',
  sum:'The monitor shows an organized rhythm but the heart is not producing a pulse.',
  find:['Organized rhythm, no palpable pulse, flat arterial line'],
- mgmt:['CPR, epinephrine 1 mg every 3 to 5 min, no shock', 'Find the cause: hypovolemia, hypoxia, H+ (acidosis), hypo/hyperkalaemia, hypothermia; tension pneumothorax, tamponade, toxins, thrombosis (coronary, pulmonary)'],
+ mgmt:['CPR, epinephrine 1 mg every 3 to 5 min, no shock', 'Find the cause: hypovolemia, hypoxia, H+ (acidosis), hypo/hyperkalemia, hypothermia; tension pneumothorax, tamponade, toxins, thrombosis (coronary, pulmonary)'],
  watch:['Point-of-care ultrasound during pulse checks can find tamponade, a dilated RV or an empty heart'],
  tx:[{label:'Treat the cause and give epinephrine', set:{rhythm:'stach', hr:108, vit:{hr:108, sbp:90, dbp:56, spo2:93, ci:2.0, svo2:56}}, note:'ROSC.'}]},
 
@@ -302,8 +302,8 @@ export const SCEN = [
 {id:'lvad', g:'Cardiac surgery and devices', title:'LVAD patient (continuous-flow pump)', rhythm:'nsr', hr:84,
  vit:V({hr:84, sbp:88, dbp:76, spo2:97, cvp:8, paop:10, ci:2.5, svo2:66}), lead:'II', mods:{vad:true}, dev:['lvad'], vis:{dil:[0, 0.05, 0.05, 0.12], kin:{lad:0.3, lcx:0.3, rca:0.4}}, view:'front',
  sum:'A pump at the LV apex pulls blood continuously into the aorta. The patient may have no palpable pulse; BP is read as a mean with Doppler.',
- find:['Narrow pulse pressure or no pulse; MAP target 70 to 80 by Doppler', 'Pump speed, flow, power and pulsatility index on the controller', 'Suction events with low volume (low flow, arrhythmias)'],
- mgmt:['Unresponsive LVAD patient: check the pump (hum, alarms, driveline and power) before compressions; follow the device algorithm', 'Low flow: give fluid, check for RV failure, tamponade or thrombosis', 'Anticoagulation with warfarin; watch for GI bleeding and driveline infection'],
+ find:['Narrow pulse pressure or no pulse; MAP target 70 to 90 by Doppler', 'Pump speed, flow, power and pulsatility index on the controller', 'Suction events with low volume (low flow, arrhythmias)'],
+ mgmt:['Unresponsive LVAD patient with poor perfusion: start chest compressions while someone else checks the pump (hum, alarms, driveline and power)', 'Low flow: give fluid, check for RV failure, tamponade or thrombosis', 'Anticoagulation with warfarin; watch for GI bleeding and driveline infection'],
  watch:['SpO₂ and automated cuffs may not read with low pulsatility']},
 
 {id:'ecmo', g:'Cardiac surgery and devices', title:'VA-ECMO for refractory cardiogenic shock', rhythm:'stach', hr:110,
@@ -317,7 +317,7 @@ export const SCEN = [
 {id:'aflutter', g:'Arrhythmias', title:'Atrial flutter with 2:1 block', rhythm:'flutter', hr:150, vit:V({hr:150, sbp:104, dbp:68, ci:2.4}), lead:'II', vis:{qa:0.5}, view:'front', show:{cond:true},
  sum:'A large re-entry circuit around the tricuspid annulus drives the atria at about 300 per minute; every second wave conducts.',
  find:['Sawtooth flutter waves best in II, III, aVF; a regular rate near 150 should make you look for flutter'],
- mgmt:['Rate control, or synchronized cardioversion (often 50 to 100 J)', 'Anticoagulate as for AF', 'Catheter ablation of the cavotricuspid isthmus is often curative'], watch:['1:1 conduction can follow class IC drugs without an AV nodal blocker'],
+ mgmt:['Rate control, or synchronized cardioversion (200 J biphasic is a reasonable first shock)', 'Anticoagulate as for AF', 'Catheter ablation of the cavotricuspid isthmus is often curative'], watch:['1:1 conduction can follow class IC drugs without an AV nodal blocker'],
  tx:[{label:'Synchronized cardioversion', shock:true, set:{rhythm:'nsr', hr:78, vit:{hr:78, sbp:118, dbp:72, ci:2.8}, vis:{qa:0}}, note:'Sinus rhythm.'}]},
 
 {id:'wpwaf', g:'Arrhythmias', title:'Pre-excited atrial fibrillation (WPW)', rhythm:'af', hr:210, vit:V({hr:210, sbp:86, dbp:58, ci:1.8}), lead:'II', mods:{delta:true, wideQRS:true}, vis:{qa:1}, view:'front',
@@ -390,7 +390,7 @@ export const SCEN = [
  find:['Flat line: confirm in a second lead, check the leads are attached and turn up the gain (fine VF can look flat)', 'No pulse, no breathing', 'P waves alone (ventricular standstill) can respond to pacing'],
  mgmt:['High-quality CPR with as few pauses as possible', 'Epinephrine 1 mg IV/IO as soon as possible, then every 3 to 5 min', 'Not shockable: do not defibrillate', 'Look for and treat the Hs and Ts; consider when to stop if no reversible cause'],
  watch:['Atropine is no longer part of the arrest algorithm', 'Routine pacing in asystole does not help (except P-wave asystole or drug-induced block)'],
- tx:[{label:'CPR, epinephrine and treating the cause', set:{rhythm:'stach', hr:112, vit:{hr:112, sbp:86, dbp:52, spo2:92, cvp:10, ci:2.0, svo2:55, rr:16}}, note:'ROSC: start post-arrest care (MAP 65 or more, SpO₂ 92 to 98%, avoid fever, 12-lead ECG).'}]},
+ tx:[{label:'CPR, epinephrine and treating the cause', set:{rhythm:'stach', hr:112, vit:{hr:112, sbp:86, dbp:52, spo2:92, cvp:10, ci:2.0, svo2:55, rr:16}}, note:'ROSC: start post-arrest care (MAP 65 or more, SpO₂ 90 to 98%, avoid fever, 12-lead ECG).'}]},
 
 {id:'bbccb', g:'Electrolytes, drugs and pacing', title:'Beta-blocker and calcium channel blocker overdose', rhythm:'junc', hr:38,
  vit:V({hr:38, sbp:68, dbp:38, spo2:95, cvp:10, paop:14, ci:1.5, svo2:50, rr:16}), lead:'II', mods:{}, vis:{kin:{lad:0.6, lcx:0.6, rca:0.6}}, view:'front', show:{cond:true}, see:true,
@@ -561,7 +561,7 @@ export const SCEN = [
  vit:V({hr:112, sbp:84, dbp:50, spo2:91, cvp:12, pas:34, pad:18, paop:18, ci:1.8, svo2:52, rr:16}), lead:'II', st:'isch', vis:{kin:{lad:0.6, lcx:0.6, rca:0.6}}, view:'front',
  sum:'Pulses are back after 18 minutes of VF arrest. The next hours decide the outcome: the brain, heart and every other organ have been without flow (post-cardiac arrest syndrome), and the heart is stunned.',
  find:['Hypotension from myocardial stunning and vasodilation (an inflammatory, sepsis-like state)', 'Comatose; lactate high; ECG may show diffuse ischemia or a STEMI', 'Risk of re-arrest, seizures, fever and hypoxic brain injury'],
- mgmt:['Airway and ventilation: SpO₂ 92 to 98%, normal PaCO₂ (35 to 45); avoid hyperoxia and hyperventilation', 'MAP 65 or more (many aim higher), fluids then norepinephrine; dobutamine for low output', '12-lead ECG: emergency angiography for STEMI or a likely cardiac cause with shock', 'Temperature control: actively prevent fever (37.5°C or less) for at least 72 hours; some centers still use 33 to 36°C', 'Glucose 140 to 180; treat seizures; neuroprognosis no earlier than 72 hours after normothermia'],
+ mgmt:['Airway and ventilation: SpO₂ 90 to 98%, normal PaCO₂ (35 to 45); avoid hyperoxia and hyperventilation', 'MAP 65 or more (many aim higher), fluids then norepinephrine; dobutamine for low output', '12-lead ECG: emergency angiography for STEMI or a likely cardiac cause with shock', 'Temperature control: actively prevent fever (37.5°C or less) for at least 36 hours, longer if still unresponsive; some centers cool to 33 to 36°C', 'Glucose 140 to 180; treat seizures; neuroprognosis no earlier than 72 hours after normothermia'],
  watch:['Hypotension and hypoxia after ROSC worsen brain injury', 'Shivering during temperature control raises oxygen demand'],
  tx:[{label:'Norepinephrine, ventilate to targets', set:{hr:98, vit:{hr:98, sbp:110, dbp:64, spo2:96, ci:2.2, svo2:62}}, note:'MAP above 65 and normal oxygen and CO₂.'},
      {label:'Angiography and recovery of stunning', set:{rhythm:'nsr', hr:86, st:null, vis:{kin:{lad:0.85, lcx:0.85, rca:0.85}}, vit:{hr:86, sbp:118, dbp:70, spo2:97, ci:2.7, svo2:68}}, note:'Stunned muscle recovers over 24 to 72 hours.'}]},
@@ -686,7 +686,7 @@ export const SCEN = [
  vit:V({hr:168, sbp:54, dbp:22, spo2:91, cvp:5, pas:40, pad:20, paop:9, ci:3.6, rr:62}), lead:'II', vis:{dil:[0, 0.05, 0.22, 0.18]}, view:'front', flow:true,
  sum:'A 27-week preterm baby on CPAP at day 5 needs more oxygen. The ductus arteriosus (aorta to pulmonary artery) has stayed open, so blood shunts from the aorta into the lungs, flooding them and stealing flow from the gut and kidneys.',
  find:['Continuous "machinery" murmur under the left clavicle (may be only systolic when the shunt is big)', 'Bounding pulses and a wide pulse pressure (blood runs off into the lungs in diastole)', 'Enlarged LA and LV (they handle the extra returning blood); LA:Ao ratio over 1.5 on echo', 'Risks: pulmonary hemorrhage, necrotizing enterocolitis, kidney injury, intraventricular hemorrhage'],
- mgmt:['Echo to confirm a significant shunt', 'Fluid restriction; PEEP', 'IV ibuprofen, indomethacin or acetaminophen (acetaminophen) to close the duct (prostaglandin inhibition)', 'Catheter device closure or surgical ligation if drugs fail'],
+ mgmt:['Echo to confirm a significant shunt', 'Fluid restriction; PEEP', 'IV ibuprofen, indomethacin or acetaminophen to close the duct (prostaglandin inhibition)', 'Catheter device closure or surgical ligation if drugs fail'],
  watch:['Never close the duct in a duct-dependent lesion (transposition, critical coarctation, pulmonary atresia): those babies need prostaglandin E1 to keep it OPEN', 'Ibuprofen and indomethacin: kidney injury, bleeding, gut perforation'],
  tx:[{label:'IV ibuprofen: duct closes', set:{hr:150, vis:{dil:[0, 0.02, 0.05, 0.04]}, vit:{hr:150, sbp:56, dbp:34, spo2:96, pas:26, pad:12}}, note:'Diastolic pressure rises as the run-off into the lungs stops.'}]},
 

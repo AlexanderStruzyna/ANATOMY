@@ -1,7 +1,7 @@
-import {MORE} from './cases2.js?v=380';
-import {MORE3} from './cases3.js?v=380';
-import {MORE4} from './cases4.js?v=380';
-import {MORE5, GROUP5} from './cases5.js?v=380';
+import {MORE} from './cases2.js?v=383';
+import {MORE3} from './cases3.js?v=383';
+import {MORE4} from './cases4.js?v=383';
+import {MORE5, GROUP5} from './cases5.js?v=383';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;
 // org = liver/pancreas/gallbladder/spleen look; les = lesions; asc = ascites 0..1; jaund = jaundice 0..1; dev = devices),
@@ -103,8 +103,8 @@ export const CASES = [
     story:'58-year-old woman (police dispatcher) with alcohol-related cirrhosis and ascites; creatinine 0.8 to 2.4 over a week, urine output falling. No shock, no nephrotoxins, normal kidney ultrasound, bland urine.',
     v:v({hr:88, sbp:96, dbp:54}), g2:{sbp:112, dbp:62}, lab:{Cr:'2.4 mg/dL', 'Urine Na':'under 10 mEq/L', Na:'127', Bili:'5.2'},
     org:CIRR, asc:0.7, jaund:0.55, view:'abd', img:'ascites',
-    find:['Functional kidney failure from splanchnic vasodilation and intense renal vasoconstriction', 'Low urine sodium, bland sediment, no response to 2 days of albumin'],
-    dx:['Exclude other causes: shock, nephrotoxins, obstruction, glomerular disease', 'Volume challenge: stop diuretics, albumin 1 g/kg for 2 days'],
+    find:['Functional kidney failure from splanchnic vasodilation and intense renal vasoconstriction', 'Low urine sodium, bland sediment, no response to stopping diuretics and a 24-hour albumin challenge'],
+    dx:['Exclude other causes: shock, nephrotoxins, obstruction, glomerular disease', 'Volume challenge: stop diuretics, albumin 1 g/kg, then reassess at 24 hours'],
     mgmt:['Terlipressin with albumin (or norepinephrine with albumin in the ICU)', 'Treat infection, avoid nephrotoxins', 'Refer for liver transplant: the definitive treatment'],
     pearl:'The kidneys are structurally normal: a transplanted HRS kidney works in a new host.',
     tx:{steps:[['stopdrug'], ['albumin'], ['terli', 'norepi'], ['txref']], harm:{diur:'Furosemide worsens kidney perfusion.', nsaid:'NSAIDs remove prostaglandin support of kidney blood flow.', ltp:'Big taps without albumin worsen circulatory dysfunction.'}}},
@@ -364,7 +364,7 @@ export const CASES = [
     pearl:'Glucagon rarely works and delays endoscopy; meat tenderizer can perforate the esophagus.',
     tx:{steps:[['abc'], ['egdremove'], ['ppi']], harm:{noemesis:'Inducing vomiting risks perforation and aspiration.', ngt:'Pushing a blind NG tube against the bolus can perforate.'}}},
   {id:'battery', g:'Esophagus and stomach', n:'Button battery in the esophagus', sum:'Toddler swallowed a coin battery: double-ring halo on X-ray.',
-    story:'2-year-old girl was seen putting a 20 mm lithium coin battery in their mouth 1 hour ago; now drooling and refusing food. X-ray: round object with a double ring (halo) at the thoracic inlet.',
+    story:'2-year-old girl was seen putting a 20 mm lithium coin battery in her mouth 1 hour ago; now drooling and refusing food. X-ray: round object with a double ring (halo) at the thoracic inlet.',
     v:v({hr:140, sbp:96, dbp:58, rr:30}), lab:{},
     les:[{t:'mass', at:[0.85, 135.5, 8.6], s:[1.0, 1.0, 0.25], mat:'metal', key:'Button battery'}], view:'eso', hl:['Cervical esophagus'],
     img:'battery', find:['A battery generates hydroxide at the negative pole: liquefactive burn within 2 hours', 'Late complications: tracheo-esophageal and aorto-esophageal fistula (massive bleeding)'],

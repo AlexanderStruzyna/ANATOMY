@@ -3,10 +3,10 @@
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
 import * as C from './core.js?v=282';
 import * as FX from './fx.js?v=282';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=282';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=383';
 import {INFO} from './anatomy.js?v=282';
 import {STRUCT} from './struct.js?v=282';
-import {BANK} from './quizbank.js?v=381';
+import {BANK} from './quizbank.js?v=383';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Bedside care', crit:'Acute care and management'};
@@ -151,10 +151,10 @@ const LS = 'msk.quiz';
 const store = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
 const save = o => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(store(), o))); } catch (e) {} };
 function pool() { return allQuestions().filter(q => Z.tracks.has(q.tr) && (!Z.region || q.r === Z.region) && (Z.src === 'mix' || (Z.src === 'core' ? q.src === 'core' : q.src !== 'core'))); }
-// options: the right answer goes in slot A, B, C, D in turn (shuffled in blocks of 4) so answers are spread evenly
+// options: the right answer is spread evenly over A to D with no pattern (../deal.js)
 function build(list) {
-  let perm = [];
-  return list.map((q, i) => { if (i % 4 === 0) perm = shuffle([0, 1, 2, 3]); const slot = perm[i % 4];
+  const next = DEAL();
+  return list.map(q => { const slot = next(4);
     const wrong = shuffle(q.w), opts = []; let wi = 0;
     for (let j = 0; j < 4; j++) opts.push(j === slot ? {t:q.a[0], why:q.a[1], ok:true} : {t:wrong[wi][0], why:wrong[wi++][1], ok:false});
     return {...q, opts, slot}; });

@@ -69,7 +69,7 @@ export const MORE3 = [
 {id:'hf-effusions', grp:'Pleura and chest wall', t:'Bilateral effusions from heart failure', sum:'91-year-old man with heart failure (ejection fraction 30%). Ran out of furosemide 2 weeks ago. Breathless on lying flat and swollen to the knees.',
   exam:['RR 24, SpO2 91% on room air, HR 96 (irregular), BP 148/86', 'Dull to percussion at both bases, right more than left; fine crackles above the dullness', 'JVP raised to the earlobes, pitting edema to the knees'],
   cxr:'Bilateral effusions (right larger), cardiomegaly, upper lobe venous diversion and Kerley B lines.',
-  labs:'NT-proBNP 8,400. Creatinine 1.4 (baseline 1.2). Albumin 36.',
+  labs:'NT-proBNP 8,400. Creatinine 1.4 (baseline 1.2). Albumin 3.6 g/dL.',
   pat:{age:91, drive:1.35, shunt:0.14, C:0.05, HR0:96, MAP0:100, preload:0.9, crackles:0.4, fracR:0.25}, start:{}, vs:{flu:[900, 600], fluT:[1, 1], edema:0.35, lob:[0, 0, 0.35, 0, 0.25], posture:'upright'},
   dx:{edema:true, overload:true, chf:true, effusion:0}, img:'effusion',
   key:['lasix', 'situp', 'nc'], harm:{ctubeR:'Transudates from heart failure settle with diuretics; a chest drain risks infection and protein loss.', ctubeL:'Not needed: treat the heart failure.', fluids:'Already overloaded.'},

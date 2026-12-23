@@ -1,6 +1,6 @@
 // Real-structure 🧬 3D molecule scenes for every simulator (template: mol3dtpl.js; structures: tools/mol3d/specs.py).
 // The labeled pocket amino acids are read from each structure (the residues closest to the bound drug), not typed by hand.
-import {drugScene, ION} from './mol3dtpl.js?v=380';
+import {drugScene, ION} from './mol3dtpl.js?v=383';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const GCYC = [['Ligand binds', 0, .2], ['G protein docked', .2, .5], ['Gα and Gβγ split', .5, .88], ['Reset', .88, 1]];
 const gph = (lig, ga, eff) => [[0, .2, `① <b>${lig}</b> settles into the pocket from outside the cell.`], [.2, .5, `② The receptor's helices shift; on the inside, helix 6 swings out and the G protein swaps its <b>GDP for GTP</b>.`], [.5, .88, `③ <b>${ga}-GTP</b> and <b>Gβγ</b> separate and move along the membrane. ${eff}`], [.88, 1, `④ ${ga} cuts GTP to GDP and the pieces come back together.`]];

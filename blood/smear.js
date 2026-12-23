@@ -18,7 +18,7 @@
     bite: {n: 'Oxidative hemolysis (G6PD)', look: ['Bite cells: a semicircle taken out of the edge', 'Blister cells with hemoglobin pushed to one side', 'Heinz bodies need a supravital stain to see'], rbc: {bite: 0.16, blister: 0.08, poly: 0.08}, wbc: ['neut'], plt: 12},
     itp: {n: 'Immune thrombocytopenia', look: ['Red cells and white cells entirely normal', 'Platelets very few but LARGE', 'No fragments: that is what makes it ITP and not microangiopathy'], rbc: {}, wbc: ['neut', 'lymph'], plt: 2, bigplt: 1},
     auer: {n: 'Acute myeloid leukemia', look: ['Large blasts: pale blue cytoplasm, fine open chromatin, visible nucleoli', 'Auer rods: pink needles in the cytoplasm, diagnostic of a myeloid blast', 'Normal cells crowded out'], rbc: {aniso: 0.15, n: 0.6}, wbc: ['blast', 'blastauer', 'blast', 'blastauer'], plt: 3},
-    apl: {n: 'Acute promyelocytic leukemia', look: ['Heavily granulated promyelocytes', 'Faggot cells: bundles of Auer rods together', 'Bleeding picture: low platelets'], rbc: {aniso: 0.12, n: 0.7}, wbc: ['faggot', 'blastauer', 'faggot'], plt: 2},
+    apl: {n: 'Acute promyelocytic leukemia', look: ['Heavily granulated promyelocytes', 'Bundles of Auer rods in one cell', 'Bleeding picture: low platelets'], rbc: {aniso: 0.12, n: 0.7}, wbc: ['faggot', 'blastauer', 'faggot'], plt: 2},
     cll: {n: 'Chronic lymphocytic leukemia', look: ['Sheets of small MATURE lymphocytes: round dense nucleus, little cytoplasm', 'Smudge (basket) cells: fragile nuclei crushed by the spreader', 'No blasts'], rbc: {n: 0.65}, wbc: ['lymph', 'lymph', 'smudge', 'lymph', 'smudge', 'lymph'], plt: 10},
     neutropenia: {n: 'Neutropenia', look: ['Almost no neutrophils in the whole field', 'The lymphocytes left behind make the differential look lymphocytic', 'The absolute neutrophil count, not the percentage, is what matters'], rbc: {n: 0.9}, wbc: ['lymph'], plt: 8},
     toxic: {n: 'Severe bacterial infection', look: ['Toxic granulation: coarse dark granules', 'D\u00f6hle bodies: pale blue patches at the edge', 'Band forms (left shift) and vacuoles'], rbc: {}, wbc: ['toxic', 'band', 'toxic', 'band'], plt: 11},
@@ -148,7 +148,7 @@
       if (k === 'bacteria') { for (let j = 0; j < 40; j++) { g.beginPath(); g.ellipse(cx + (R() - 0.5) * unit * 7, cy + (R() - 0.5) * unit * 7, unit * 0.18, unit * 0.1, R() * 3, 0, Math.PI * 2); g.fillStyle = '#4b5bc0'; g.fill(); } labels.push([cx, cy, 'bacteria in the plasma']); return; }
       drawWBC(g, cx, cy, r, k, R);
       const nm = {neut: 'neutrophil', band: 'band (left shift)', toxic: 'toxic granulation', eos: 'eosinophil', baso: 'basophil', lymph: 'lymphocyte',
-        mono: 'monocyte', blast: 'blast', blastauer: 'blast with an Auer rod', faggot: 'faggot cell (APL)', hyperseg: 'hypersegmented neutrophil', pelger: 'two-lobed neutrophil',
+        mono: 'monocyte', blast: 'blast', blastauer: 'blast with an Auer rod', faggot: 'bundled Auer rods (APL)', hyperseg: 'hypersegmented neutrophil', pelger: 'two-lobed neutrophil',
         smudge: 'smudge cell', haemophag: 'macrophage eating a red cell', nrbc: 'nucleated red cell'}[k];
       if (nm) labels.push([cx, cy + r + 4, nm]);
     });

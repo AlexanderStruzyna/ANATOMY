@@ -1,7 +1,7 @@
 // What each vessel is, what it supplies or drains, and why it matters at the bedside. Keys are vessel keys without the
 // _R / _L side suffix. g = group for the Explore list.
-import {INFO2, TIDBIT} from './info2.js?v=380';
-import {INFO3} from './info3.js?v=380';
+import {INFO2, TIDBIT} from './info2.js?v=383';
+import {INFO3} from './info3.js?v=383';
 export const INFO = {
   asc:{g:'Aorta', d:'Leaves the left ventricle through the aortic valve. Its first branches are the right and left coronary arteries from the sinuses just above the valve.', c:'Type A dissection starts here (most often just above the valve): surgery is an emergency because it can tear back into the coronaries, the pericardium (tamponade) or the aortic valve (acute regurgitation).'},
   arch:{g:'Aorta', d:'Curves up, back and to the left over the left main bronchus. Gives off the brachiocephalic trunk, left common carotid and left subclavian arteries.', c:'Arch involvement in dissection threatens the brain. The ligamentum arteriosum just beyond the left subclavian is where blunt deceleration tears the aorta (traumatic transection). Arch vessel blood pressures can differ by more than 20 mmHg in dissection.'},
@@ -64,7 +64,7 @@ export const INFO = {
   axv:{g:'Arm veins', d:'Formed by the basilic and brachial veins at teres major; receives the cephalic vein and becomes the subclavian vein at the first rib.', c:'Ultrasound-guided axillary vein central lines are an alternative to subclavian lines.'},
   ceph:{g:'Arm veins', d:'Superficial vein on the lateral (thumb) side of the forearm and arm, through the deltopectoral groove into the axillary vein.', c:'Large, easy peripheral IV site in the forearm ("intern\'s vein" at the wrist). Used for pacemaker lead cutdown and radiocephalic AV fistulas for dialysis.'},
   bas:{g:'Arm veins', d:'Superficial vein on the medial (little finger) side; dives deep halfway up the arm to join the brachial veins.', c:'Preferred vein for PICC lines: large, straight route to the central veins, away from the brachial artery and median nerve.'},
-  mcv:{g:'Arm veins', d:'Crosses the cubital fossa linking the cephalic and basilic veins, above the bicipital aponeurosis which protects the brachial artery and median nerve.', c:'Classic venepuncture site. Antecubital IVs kink when the elbow bends.'},
+  mcv:{g:'Arm veins', d:'Crosses the cubital fossa linking the cephalic and basilic veins, above the bicipital aponeurosis which protects the brachial artery and median nerve.', c:'Classic venipuncture site. Antecubital IVs kink when the elbow bends.'},
   brv:{g:'Arm veins', d:'Paired deep veins (venae comitantes) beside the brachial artery.', c:'Arm DVT is usually catheter-related (PICC, port): arm swelling and pain; anticoagulate and remove the line if it is no longer needed.'},
   ivc:{g:'Abdomen veins', d:'Formed by the common iliac veins at L5, runs up to the right of the aorta, receives the renal and hepatic veins and passes through the diaphragm at T8 into the right atrium.', c:'IVC filters go just below the renal veins. Ultrasound of IVC diameter and collapse with breathing is a rough guide to volume status. Compression by a gravid uterus causes supine hypotension: left lateral tilt.'},
   rv:{g:'Abdomen veins', d:'The left renal vein is long and crosses in front of the aorta under the SMA; it receives the left gonadal and adrenal veins. The right is short.', c:'Left varicocele with a left renal tumor that blocks the vein. Nutcracker syndrome: compression between the SMA and aorta.'},

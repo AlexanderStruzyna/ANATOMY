@@ -42,9 +42,9 @@ export const MORE4 = [
     v:v({hr:96, sbp:146, dbp:80, t:37.1}), g2:{hr:78}, lab:{Na:'134', K:'3.3', Ca:'9.6 mg/dL', TSH:'normal', Cr:'1.3'},
     fx:[{from:'sig', to:'rec', type:1, amt:0.9}, {from:'asc', to:'sf', type:1, amt:0.45}], les:[{t:'mass', at:'rec', off:[0, 0, 0], s:[1.4, 1.8, 1.4], key:'Hard fecal mass'}],
     view:'rec', hl:['Rectum', 'Sigmoid colon'], img:'megacolon',
-    find:['Liquid stool from higher up seeps around the impacted mass: "overflow" that looks like diarrhea', 'Causes: opioids, anticholinergics, immobility, dehydration, low calcium intake... and high calcium, low potassium, hypothyroidism', 'Complications: delirium, urinary retention, stercoral ulcer and perforation'],
+    find:['Liquid stool from higher up seeps around the impacted mass: "overflow" that looks like diarrhea', 'Causes: opioids, anticholinergics, immobility, dehydration, low fiber intake, high calcium, low potassium, hypothyroidism', 'Complications: delirium, urinary retention, stercoral ulcer and perforation'],
     dx:['Rectal exam; abdominal X-ray if the rectum is empty but impaction higher up is suspected', 'Calcium, potassium, thyroid'],
-    mgmt:['Clear the rectum: glycerin or phosphate enema, then manual disimpaction if needed (with analgesia)', 'Then an osmotic laxative (macrogol) and a stimulant; stop constipating drugs', 'Catheterize the retained bladder; treat delirium causes'],
+    mgmt:['Clear the rectum: glycerin suppository, tap water or mineral oil enema (avoid sodium phosphate enemas in older adults: dangerous phosphate and calcium shifts), then manual disimpaction if needed (with analgesia)', 'Then an osmotic laxative (polyethylene glycol) and a stimulant; stop constipating drugs', 'Catheterize the retained bladder; treat delirium causes'],
     pearl:'Never give an antidiarrheal to an older adult with "diarrhea" until you have done a rectal exam.',
     tx:{steps:[['axr'], ['stopdrug'], ['fibre']], harm:{lopera:'Loperamide for overflow worsens the impaction.', analg:'More opioid worsens constipation; choose a non-constipating analgesic.'}}},
 
@@ -65,7 +65,7 @@ export const MORE4 = [
     view:'col', hl:['Sigmoid colon', 'Descending colon', 'Transverse colon'], img:'',
     find:['Rome IV: recurrent abdominal pain at least 1 day a week for 3 months, related to defecation and to a change in stool frequency or form', 'A disorder of gut-brain interaction: visceral hypersensitivity, altered motility, microbiome changes; often after gastroenteritis', 'Red flags that need more tests: age over 50 at onset, bleeding, weight loss, anemia, nocturnal symptoms, family history of colon cancer or IBD'],
     dx:['Blood count, CRP, celiac serology, fecal calprotectin (to exclude IBD)', 'Colonoscopy only if red flags or age-appropriate screening'],
-    mgmt:['Explain the diagnosis; regular meals, soluble fiber (psyllium), low FODMAP diet with a dietitian', 'Antispasmodic for pain; loperamide for diarrhea, macrogol for constipation; low-dose tricyclic as a gut-brain neuromodulator', 'Gut-directed CBT or hypnotherapy'],
+    mgmt:['Explain the diagnosis; regular meals, soluble fiber (psyllium), low FODMAP diet with a dietitian', 'Antispasmodic for pain; loperamide for diarrhea, polyethylene glycol for constipation; low-dose tricyclic as a gut-brain neuromodulator', 'Gut-directed CBT or hypnotherapy'],
     pearl:'IBS is a positive diagnosis: a normal calprotectin and celiac test spare most patients a colonoscopy.',
     tx:{steps:[['labs'], ['fibre']], harm:{analg:'Opioids worsen pain over time (narcotic bowel) and constipation.', colectomy:'No structural disease.'}}},
 

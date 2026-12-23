@@ -2,7 +2,7 @@
 // febrile UTI in a toddler with reflux, normal anion gap acidosis, tenofovir Fanconi syndrome, CKD mineral bone disease,
 // stress incontinence, magnesium toxicity in pre-eclampsia, methanol, a falsely high potassium, Wilms tumour).
 // Same format as cases.js; appended to CASES. Next-step timelines are built automatically for these cases.
-import {CASES} from './cases.js?v=380';
+import {CASES} from './cases.js?v=383';
 CASES.push(
   {id:'cystitis', g:'Infection', n:'Burning and frequency in a young woman: uncomplicated cystitis', sum:'Lower UTI with no fever or flank pain: short antibiotic course, no imaging.',
     story:'24-year-old woman (police dispatcher), sexually active, 2 days of burning on passing urine, frequency, urgency and suprapubic discomfort. No fever, no flank pain, no vaginal discharge. Not pregnant.',
@@ -10,7 +10,7 @@ CASES.push(
     vis:{kid:{side:'both'}, urine:'#e0c890', urineA:0.85}, level:'bladder', focus:'b_wall', img:'pyuria',
     find:['E. coli from the bowel flora climbs the short female urethra; sex, spermicides and low estrogen after menopause raise the risk', 'Dysuria plus frequency without vaginal discharge makes cystitis very likely (over 90%)', 'Fever, rigors, flank pain or vomiting mean pyelonephritis, not simple cystitis'],
     dx:['Clinical diagnosis; a urine dip is optional; send a culture if recurrent, failed treatment, pregnancy, or a man'],
-    mgmt:['Nitrofurantoin for 5 days, or fosfomycin single dose, or trimethoprim/trimethoprim-sulfamethoxazole for 3 days where resistance is low', 'Avoid fluoroquinolones for simple cystitis (side effects, resistance)', 'Recurrent (3 a year): post-coital or daily prophylaxis, vaginal estrogen after menopause'],
+    mgmt:['Nitrofurantoin for 5 days, or fosfomycin single dose, or trimethoprim-sulfamethoxazole for 3 days where resistance is low', 'Avoid fluoroquinolones for simple cystitis (side effects, resistance)', 'Recurrent (3 a year): post-coital or daily prophylaxis, vaginal estrogen after menopause'],
     pearl:'Nitrofurantoin works only in the bladder: never use it for pyelonephritis, and avoid it if eGFR is under 30.',
     tx:{steps:[['ua'], ['abx']], harm:{ctcon:'Imaging is not needed for simple cystitis.', foley:'A catheter adds infection risk and has no role.'}}},
 
@@ -19,7 +19,7 @@ CASES.push(
     v:{hr:168, sbp:90, dbp:54, rr:34, temp:39.6}, lab:{cr:0.3, wbc:21}, p:{vol:-0.8, sepsis:0.3, gfrT:0.95, dx:'normal'},
     vis:{kid:{side:'R', pyelo:0.8, swell:0.6}, hydro:'R', urine:'#d8c890', urineA:0.9}, level:'kidney', focus:'k_cortex', img:'pyelo_ct',
     find:['Young children with UTI often have only fever, vomiting or poor feeding; the urine must be tested in any febrile infant without a clear source', 'Vesicoureteric reflux: a short tunnel of ureter through the bladder wall lets urine flow back up to the kidney with each void', 'Repeated pyelonephritis scars the growing kidney (later hypertension and CKD)'],
-    dx:['Urine by catheter or clean catch (not a bag) for culture', 'Ultrasound of the kidneys and bladder after a first febrile UTI; micturating cystourethrogram (MCUG) after a second or an abnormal ultrasound; DMSA scan later for scarring'],
+    dx:['Urine by catheter or clean catch (not a bag) for culture', 'Ultrasound of the kidneys and bladder after a first febrile UTI; voiding cystourethrogram (VCUG) after a second or an abnormal ultrasound; DMSA scan later for scarring'],
     mgmt:['Antibiotics for 7 to 10 days: oral if well enough (e.g. cephalexin or amoxicillin-clavulanate by local resistance), IV if under 3 months or unwell', 'Antibiotic prophylaxis for high-grade reflux with recurrent UTIs; treat constipation and voiding problems (bladder and bowel dysfunction)', 'Most low-grade reflux resolves as the child grows; surgery (endoscopic injection or reimplantation) for persistent high-grade reflux with breakthrough infections'],
     pearl:'Fever with no source in a child under 2: check the urine.',
     tx:{steps:[['ua'], ['cultures'], ['abx'], ['us']], harm:{ctcon:'Avoid CT radiation in children: ultrasound first.'}}},
@@ -30,7 +30,7 @@ CASES.push(
     vis:{kid:{side:'both'}}, level:'nephron', focus:'pct', img:'',
     find:['0.9% saline has 154 mEq/L of chloride, much more than plasma (about 100): large volumes dilute bicarbonate and the extra chloride lowers the strong ion difference', 'Normal anion gap (hyperchloremic) acidosis causes: diarrhea, saline, renal tubular acidosis, ureteric diversions, carbonic anhydrase inhibitors, early CKD', 'The urine anion gap (Na + K - Cl) is negative when the kidney is excreting acid normally (diarrhea, saline) and positive in distal RTA'],
     dx:['Blood gas; anion gap corrected for albumin', 'Urine anion gap or urine osmolal gap to separate gut loss from kidney causes'],
-    mgmt:['Switch to a balanced crystalloid (Hartmann, Plasma-Lyte): SMART and BaSICS suggest fewer kidney events with balanced fluids', 'Usually corrects on its own as the kidney excretes the chloride', 'Bicarbonate only if severe (pH under 7.2) with kidney injury (BICAR-ICU)'],
+    mgmt:['Switch to a balanced crystalloid (lactated Ringer, Plasma-Lyte): SMART and BaSICS suggest fewer kidney events with balanced fluids', 'Usually corrects on its own as the kidney excretes the chloride', 'Bicarbonate only if severe (pH under 7.2) with kidney injury (BICAR-ICU)'],
     pearl:'An acidosis that appears AFTER the lactate clears is usually the saline, not new sepsis: check the gap before chasing a new cause.',
     tx:{steps:[['abg', 'bmp'], ['lr']], harm:{ns:'More saline adds more chloride and deepens the acidosis.'}}},
 
@@ -68,7 +68,7 @@ CASES.push(
     story:'32-year-old woman (HR manager), 6 hours after delivery, on IV magnesium sulfate for severe pre-eclampsia. Urine output has dropped to 10 mL/h. She is drowsy, her knee reflexes are absent, respiratory rate 8. Magnesium level 11.7 mg/dL.',
     v:{hr:62, sbp:132, dbp:84, rr:8, spo2:91}, lab:{mg:11.7, cr:1.5, k:4.6, ca:8.4}, p:{gfrT:0.45, dx:'atn', vol:0.5, cr0:0.6},
     vis:{kid:{side:'both', pale:0.4}}, neph:{gfr:0.45}, level:'nephron', focus:'tal', img:'',
-    find:['Therapeutic range for seizure prophylaxis 4 to 7 mg/dL', 'Toxicity in order: loss of deep tendon reflexes (over 8.5 mg/dL), respiratory depression (over 5), cardiac conduction block and arrest (over 7)', 'Magnesium is cleared only by the kidney: falling urine output (pre-eclampsia kidney injury) makes it accumulate'],
+    find:['Therapeutic range for seizure prophylaxis 4.8 to 8.4 mg/dL', 'Toxicity in order: loss of deep tendon reflexes (about 8.5 to 12 mg/dL), respiratory depression (about 12 to 16), heart block (about 18), cardiac arrest (about 30)', 'Magnesium is cleared only by the kidney: falling urine output (pre-eclampsia kidney injury) makes it accumulate'],
     dx:['Hourly reflexes, respiratory rate and urine output while on magnesium; levels if concerned'],
     mgmt:['Stop the infusion', 'IV calcium gluconate 1 g (10 mL of 10%) over 10 minutes: antagonizes magnesium at the neuromuscular junction and heart', 'Support breathing (bag-mask, ventilation if needed); furosemide with fluids or dialysis if the kidneys cannot clear it'],
     pearl:'Check the knee jerk before every magnesium top-up: if it has gone, stop and get a level.',

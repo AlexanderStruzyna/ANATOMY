@@ -1,9 +1,9 @@
 // Exam review quiz: the question bank plus questions written from the cases (diagnosis from the story, and which
 // treatment would do harm). One question at a time, rationale after every answer (including why the option you
 // picked is wrong), score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
-import {BANK} from './qbank.js?v=381';
-import {CASES} from './cases.js?v=380';
-import {TX} from './tx.js?v=380';
+import {BANK} from './qbank.js?v=383';
+import {CASES} from './cases.js?v=383';
+import {TX} from './tx.js?v=383';
 
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -29,10 +29,10 @@ function caseQuestions() {
 }
 
 function deck(list) {
-  // spread the correct answer round-robin over A–D, starting from a random letter
-  const start = Math.floor(Math.random() * 4);
-  return shuf(list).map((q, i) => {
-    const slot = (start + i) % 4, idx = [1, 2, 3].slice(0, q.opts.length - 1);
+  // spread the correct answer evenly over A–D with no pattern (../deal.js)
+  const next = DEAL();
+  return shuf(list).map(q => {
+    const slot = next(q.opts.length), idx = [1, 2, 3].slice(0, q.opts.length - 1);
     const order = shuf(idx); order.splice(Math.min(slot, order.length), 0, 0);
     return {...q, order, slot:order.indexOf(0)};
   });

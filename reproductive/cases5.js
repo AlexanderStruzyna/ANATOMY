@@ -16,15 +16,15 @@ export const MORE5 = [
     pearl:'Post-coital bleeding in a young woman: test for chlamydia and check the cervical screening history.',
     tx:{steps:[['speculum'], ['naat'], ['doxy']], harm:{wait:'Untreated chlamydia can ascend and scar the tubes.'}}},
 
-  {id:'cin', g:'Gynecology', sex:'F', n:'Abnormal cervical screening: HPV-positive with high-grade changes', sum:'High-risk HPV with high-grade dyskaryosis: colposcopy and an excision cures the pre-cancer.',
-    story:'32-year-old with no symptoms. Routine screening: high-risk HPV (type 16) positive, cytology shows high-grade dyskaryosis. Colposcopy: dense acetowhite area with mosaic vessels at the transformation zone. Biopsy: CIN 3.',
+  {id:'cin', g:'Gynecology', sex:'F', n:'Abnormal cervical screening: HPV-positive with high-grade changes', sum:'High-risk HPV with high-grade cell changes (HSIL): colposcopy and an excision cures the pre-cancer.',
+    story:'32-year-old with no symptoms. Routine screening: high-risk HPV (type 16) positive, cytology shows high-grade cell changes (HSIL). Colposcopy: dense acetowhite area with mosaic vessels at the transformation zone. Biopsy: CIN 3.',
     v:v({}), g2:{},
     ov:[{t:'tint', ids:['cervix'], col:0xf0f0e0, a:0.55, pulse:1}], hl:['cervix', 'cervix_lab'], view:'pelvis',
     find:['Persistent infection with high-risk HPV (16 and 18 cause about 70% of cervical cancers) is the cause of almost all cervical cancer', 'CIN 1 usually clears; CIN 3 has about a 30% chance of becoming invasive over 30 years if untreated', 'Smoking and immune suppression make HPV more likely to persist'],
     dx:['HPV primary screening then cytology triage', 'Colposcopy: acetic acid makes abnormal cells white; biopsy the worst area'],
     patho:'HPV E6 and E7 proteins switch off p53 and Rb in the cells of the transformation zone, where columnar epithelium is changing to squamous: unchecked division gives dysplasia, graded by how much of the epithelium is abnormal (CIN 1 lower third to CIN 3 full thickness).',
-    mgmt:['Large loop excision of the transformation zone (LLETZ) under local anesthetic', 'Test of cure with HPV testing at 6 months', 'HPV vaccination (ideally before sexual debut) prevents most cases; still screen vaccinated women'],
-    pearl:'Excision can weaken the cervix: a larger LLETZ slightly raises the risk of preterm birth later.',
+    mgmt:['Loop electrosurgical excision (LEEP) under local anesthetic', 'Test of cure with HPV testing at 6 months', 'HPV vaccination (ideally before sexual debut) prevents most cases; still screen vaccinated women'],
+    pearl:'Excision can weaken the cervix: a larger LEEP slightly raises the risk of preterm birth later.',
     tx:{steps:[['colpo'], ['lletz']], harm:{hyst:'A hysterectomy is far too much for a curable pre-cancer.', wait:'CIN 3 needs treatment.'}}},
 
   {id:'poi', g:'Hormones and fertility', sex:'F', n:'Periods stopped at 34 with hot flashes: premature ovarian insufficiency', sum:'High FSH and low estradiol before 40; hormone replacement protects bones and heart.',
@@ -100,7 +100,7 @@ export const MORE5 = [
     find:['About 1 in 10 to 1 in 7 women; onset in pregnancy or within a year after birth', '"Baby blues" (days 3 to 10, mild, resolves within 2 weeks) is different; postpartum psychosis (confusion, mania, delusions, in the first 2 weeks) is an emergency', 'Risk: previous depression or anxiety, poor support, traumatic birth, stressful life events'],
     dx:['Ask at every postnatal contact (Whooley questions, Edinburgh Postnatal Depression Scale)', 'Always ask about thoughts of self-harm and of harming the baby; check thyroid and anemia'],
     patho:'The fall in estrogen and progesterone after birth, sleep loss, inflammation and psychosocial stress act on a vulnerable brain; suicide is a leading cause of maternal death in the year after birth.',
-    mgmt:['Same-day mental health review if there are thoughts of self-harm; safety plan', 'Talking therapies (CBT, interpersonal therapy) for mild to moderate; SSRI (sertraline is preferred while breastfeeding) for moderate to severe', 'Brexanolone or zuranolone (neurosteroids) where available; perinatal mental health team; support with sleep and feeding'],
+    mgmt:['Same-day mental health review if there are thoughts of self-harm; safety plan', 'Talking therapies (CBT, interpersonal therapy) for mild to moderate; SSRI (sertraline is preferred while breastfeeding) for moderate to severe', 'Zuranolone by mouth for 14 days (a neurosteroid; IV brexanolone is no longer sold in the US); perinatal mental health team; support with sleep and feeding'],
     pearl:'Suicidal thoughts in the postnatal period are never "just tiredness": ask directly and act the same day.',
     tx:{steps:[['screen'], ['psych'], ['ssri']], harm:{wait:'Untreated postnatal depression harms mother and baby and carries a risk of suicide.'}}},
 
@@ -117,5 +117,5 @@ export const MORE5 = [
 ];
 export const TX5 = {
   doxy:{n:'Doxycycline 100 mg twice daily for 7 days', cat:'Medicines', why:'First-line for chlamydia (more effective than single-dose azithromycin, especially for rectal infection). Avoid in pregnancy: use azithromycin.'},
-  lletz:{n:'Large loop excision of the transformation zone (LLETZ)', cat:'Procedures', why:'Removes the abnormal transformation zone under local anesthetic, treating CIN and giving tissue for diagnosis.'},
+  lletz:{n:'Loop electrosurgical excision (LEEP)', cat:'Procedures', why:'Removes the abnormal transformation zone under local anesthetic, treating CIN and giving tissue for diagnosis.'},
 };

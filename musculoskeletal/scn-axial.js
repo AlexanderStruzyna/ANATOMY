@@ -32,7 +32,7 @@ export default [
  fx:[{dis:'fifth cervical vertebra', above:5, d:{ant:1.1}, ang:[0,'ant'], tilt:[10,'lat']}, {nv:['cord']}], tx:['reduce','rods'], rodLevels:['fourth cervical vertebra','fifth cervical vertebra','sixth cervical vertebra'], mon:[['Heart rate',78,46,'/min',64],['MAP',88,58,'mmHg',85]], cut:['x',0.02], layers:'bone', view:'cspine', dir:'left', related:['central-cord','hangman','neurogenic-shock']},
 {id:'hangman', t:"Hangman's fracture (C2 traumatic spondylolisthesis)", r:'cspine', k:'fracture', a:'E', syn:'hangman fracture C2 pars hyperextension',
  sum:'Fracture of both pars interarticularis of C2, with C2 sliding forward on C3.',
- mech:'Hyperextension and axial load (head striking a windscreen).', pres:['Neck pain; often neurologically intact because the canal widens'], exam:['Neurological exam'],
+ mech:'Hyperextension and axial load (head striking a windshield).', pres:['Neck pain; often neurologically intact because the canal widens'], exam:['Neurological exam'],
  img:'CT.', cls:'Levine-Edwards I to III.', mgmt:['Collar or halo for stable types; fusion for unstable'], comp:['Cord injury in severe types'],
  fx:[{fr:'axis', at:{f:[0.5,0.5,0.45]}, n:{ant:1}, d:{ant:0.6}, ang:[8,'ant'], above:2, carry:false}], tx:['rods'], rodLevels:['axis','third cervical vertebra'], cut:['x',0.02], layers:'bone', view:'cspine', dir:'left', related:['odontoid','jefferson']},
 {id:'odontoid', t:'Odontoid (dens) fracture, type II', r:'cspine', k:'fracture', a:'E', syn:'odontoid dens peg fracture C2 older fall',

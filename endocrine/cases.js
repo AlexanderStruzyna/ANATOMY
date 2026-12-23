@@ -2,10 +2,10 @@
 // numbers (v), the lab picture (labs), the pathophysiology, and the Treat game plan: ordered steps (any of the listed
 // treatments counts) with their effect on the numbers, and harmful choices with what they do.
 // Units (US conventional): glucose mg/dL, Na/K/HCO3 mEq/L, Ca = total corrected calcium mg/dL, ket = beta-hydroxybutyrate mmol/L.
-import {MORE} from './cases2.js?v=380';
-import {MORE3} from './cases3.js?v=380';
-import {MORE4} from './cases4.js?v=380';
-import {MORE5} from './cases5.js?v=380';
+import {MORE} from './cases2.js?v=383';
+import {MORE3} from './cases3.js?v=383';
+import {MORE4} from './cases4.js?v=383';
+import {MORE5} from './cases5.js?v=383';
 const N = {hr:78, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const CASE_GROUPS = ['Diabetes emergencies', 'Adrenal', 'Thyroid', 'Pituitary and water', 'Calcium and bone', 'Critical care endocrinology', 'Outpatient: diabetes and metabolism', 'Outpatient: thyroid', 'Outpatient: adrenal and pituitary', 'Reproductive', 'Rare and genetic'];
@@ -21,8 +21,8 @@ export const CASES = [
     tx:{steps:[
       {tx:['abc', 'vbg', 'poc_glu', 'monitor'], eff:{}, why:'Confirm DKA (gas, ketones, potassium) and put on a monitor: potassium will swing.'},
       {tx:['ns_bolus', 'bal_cryst'], eff:{hr:-14, sbp:14, dbp:8, glu:-72, uop:40, gcs:1}, why:'Fluids first: restore volume; glucose falls with dilution and better kidney flow.'},
-      {tx:['ins_fixed'], eff:{glu:-144, ket:-3, ph:0.15, hco3:8, k:-1.4, rr:-10}, why:'Fixed-rate insulin 0.1 unit/kg/h once K ≥3.3: stops ketone production. Potassium falls as it moves into cells.'},
-      {tx:['kcl'], eff:{k:0.6}, why:'Add potassium to the fluids once K is under 5.0-5.3 mEq/L and urine is flowing.'},
+      {tx:['ins_fixed'], eff:{glu:-144, ket:-3, ph:0.15, hco3:8, k:-1.4, rr:-10}, why:'Fixed-rate insulin 0.1 unit/kg/h once K ≥3.5: stops ketone production. Potassium falls as it moves into cells.'},
+      {tx:['kcl'], eff:{k:0.6}, why:'Add potassium to the fluids once K is 3.5 to 5.0 mEq/L and urine is flowing.'},
       {tx:['dextrose_add'], eff:{glu:18, ket:-2.5, ph:0.12, hco3:7, gcs:1}, why:'Glucose under 250 mg/dL: add dextrose and keep the insulin going until ketones clear.'},
       {tx:['basal_overlap'], eff:{ket:-0.6, hco3:2}, why:'Resolved (pH >7.3, ketones <0.6, eating): overlap subcut basal insulin before stopping IV insulin.'},
       {tx:['education', 'endo_ref'], eff:{}, why:'New type 1 diabetes: insulin teaching, sick-day rules, diabetes team.'}],
@@ -67,7 +67,7 @@ export const CASES = [
     tx:{steps:[{tx:['poc_glu', 'abc'], eff:{}, why:'Check glucose in every confused patient.'}, {tx:['d50', 'glucagon'], eff:{glu:108, gcs:5, hr:-18, sbp:-18}, why:'IV dextrose (or IM glucagon if no access). Rapid recovery.'},
       {tx:['thiamine'], eff:{}, why:'Alcohol use: thiamine.'}, {tx:['oral_gluc', 'dex_infusion'], eff:{glu:27}, why:'Then complex carbohydrate or a dextrose infusion: the insulin is still working.'}, {tx:['education'], eff:{}, why:'Review doses, alcohol advice, glucagon kit, CGM.'}],
       harm:{oral_gluc:{msg:'GCS 9: nothing by mouth (aspiration risk). Give IV dextrose or IM glucagon.', eff:{}, when:v => v.gcs < 13}, ins_fixed:{msg:'Insulin given to a hypoglycemic patient!', eff:{glu:-18, gcs:-4}}}},
-    goal:{hr:84, sbp:128, gcs:15, glu:126}, pearl:'Hypoglycemia levels: 1 = 70 mg/dL; 2 = under 3.0 (54); 3 = severe, needs another person\'s help.'},
+    goal:{hr:84, sbp:128, gcs:15, glu:126}, pearl:'Hypoglycemia levels: 1 = under 70 mg/dL; 2 = under 54 mg/dL; 3 = severe, needs another person\'s help.'},
   {id:'su', g:'Diabetes emergencies', n:'Sulfonylurea overdose (recurrent hypoglycemia)', who:'70-year-old woman (retired mail carrier), CKD stage 4, on glyburide', axis:['glu', 'su'],
     story:'Glucose 36 mg/dL; better after dextrose but low again twice in four hours.',
     signs:['Recurrent hypoglycemia after each dextrose dose'], labs:[['Glucose', '36 mg/dL'], ['Insulin and C-peptide', 'both high'], ['eGFR', '22']],
@@ -136,7 +136,7 @@ export const CASES = [
   {id:'myx', g:'Thyroid', n:'Myxedema coma', who:'74-year-old woman (retired secretary), stopped levothyroxine months ago', axis:['hpt', 'p_hypo'], img:['myx_echo', 'myx_echo', 'myxedema_face'],
     story:'Found drowsy in a cold house in winter. Temperature 32.8 °C, HR 44, BP 86/50, slow breathing, puffy face, cool dry skin. Given morphine for a fall.',
     signs:['Hypothermia, bradycardia, hypotension', 'Hypoventilation (CO2 retention)', 'Non-pitting edema, macroglossia, delayed reflex relaxation', 'Hyponatremia, hypoglycemia', 'Pericardial effusion'],
-    labs:[['TSH', '68 mU/L'], ['Free T4', '<3 pmol/L'], ['Na', '121'], ['Glucose', '61 mg/dL'], ['pCO2', '68 mmHg'], ['CK', 'high']],
+    labs:[['TSH', '68 mU/L'], ['Free T4', '<0.2 ng/dL'], ['Na', '121'], ['Glucose', '61 mg/dL'], ['pCO2', '68 mmHg'], ['CK', 'high']],
     path:'Long-standing severe hypothyroidism decompensated by cold, infection, drugs (sedatives, opioids), or stroke. Low metabolic rate, reduced ventilatory drive, high ADH (low sodium), low cardiac output. Mortality 20 to 50%.',
     st:{thyroid:{scale:0.8, tone:'cold'}}, v:V({hr:44, sbp:86, dbp:50, t:32.8, rr:7, spo2:88, gcs:9, glu:61, na:121, ph:7.24, hco3:28}),
     tx:{steps:[{tx:['airway', 'o2'], eff:{spo2:8, rr:7, ph:0.1}, why:'Ventilate if hypercapnic: hypoventilation kills.'}, {tx:['hydrocort100'], eff:{sbp:8}, why:'Hydrocortisone BEFORE thyroxine (coexisting adrenal insufficiency).'},
@@ -166,7 +166,7 @@ export const CASES = [
   {id:'apoplexy', g:'Pituitary and water', n:'Pituitary apoplexy', who:'55-year-old man (civil engineer), undiagnosed macroadenoma', axis:['hpa', 'secondary'], img:['apoplexy'],
     story:'Sudden "worst ever" headache, vomiting, double vision and blurred vision after starting anticoagulation for AF.',
     signs:['Thunderclap headache (mimics subarachnoid hemorrhage)', 'Visual loss, bitemporal field defect', 'Ophthalmoplegia: CN III (most common), IV, VI in the cavernous sinus', 'Low BP from acute ACTH loss'],
-    labs:[['Na', '128'], ['Cortisol', '90 nmol/L'], ['Prolactin', 'low'], ['MRI', 'hemorrhagic macroadenoma']],
+    labs:[['Na', '128'], ['Cortisol', '3.3 µg/dL'], ['Prolactin', 'low'], ['MRI', 'hemorrhagic macroadenoma']],
     path:'Sudden bleeding or infarction of a pituitary tumor -> rapid expansion -> compression of the chiasm and cavernous sinus, and acute loss of ACTH. Triggers: anticoagulation, surgery, dopamine agonists, pregnancy, dynamic testing.',
     st:{pituitary:{scale:2.3, tone:'bleed'}}, v:V({hr:104, sbp:92, dbp:54, gcs:14, na:128, glu:72}),
     tx:{steps:[{tx:['hydrocort100'], eff:{sbp:18, hr:-12, na:2}, why:'Hydrocortisone 100 mg IV immediately: secondary adrenal crisis.'}, {tx:['ct_head', 'pit_mri'], eff:{}, why:'MRI shows a bleed in the adenoma.'},
@@ -190,7 +190,7 @@ export const CASES = [
       harm:{fluid_restrict:{msg:'Fluid restriction in DI: dangerous hypernatremia.', eff:{na:6}}}},
     goal:{hr:84, sbp:118, na:143, uop:90, gcs:15}, pearl:'If they can drink to thirst, sodium usually stays normal; the danger is when thirst or access fails.'},
   {id:'csw', img:['sah_ct', 'sah_ct'], g:'Pituitary and water', n:'Cerebral salt wasting after subarachnoid hemorrhage', who:'49-year-old woman (social worker), day 6 after aneurysmal SAH', axis:['water', 'siadh'],
-    story:'Sodium falling from 138 to 127; urine output high, weight down, CVP low, positive fluid balance turned negative.', signs:['HYPOvolaemia: low CVP, tachycardia, weight loss', 'High urine sodium'],
+    story:'Sodium falling from 138 to 127; urine output high, weight down, CVP low, positive fluid balance turned negative.', signs:['HYPOvolemia: low CVP, tachycardia, weight loss', 'High urine sodium'],
     labs:[['Na', '127'], ['Urine Na', '140'], ['Urine osm', '560'], ['Fluid balance', '-2.4 L']], path:'Natriuretic peptides from the injured brain cause renal salt loss -> volume depletion. Looks like SIADH but volume is LOW. Hypovolemia raises the risk of delayed cerebral ischemia (vasospasm).',
     st:{}, v:V({hr:112, sbp:104, dbp:60, na:127, uop:180, gcs:14}),
     tx:{steps:[{tx:['osm_labs'], eff:{}, why:'High urine Na with low volume.'}, {tx:['salt_tabs', 'ns_bolus'], eff:{na:3, hr:-14, sbp:12}, why:'Replace salt and volume (isotonic or hypertonic saline).'}, {tx:['fludro'], eff:{na:2, uop:-60}, why:'Fludrocortisone reduces salt loss.'}, {tx:['na_check'], eff:{}, why:'Monitor sodium.'}],
@@ -264,7 +264,7 @@ export const CASES = [
     story:'Routine 75 g OGTT at 26 weeks.', signs:['Usually no symptoms'], labs:[['Fasting glucose', '101 mg/dL'], ['2 h glucose', '166 mg/dL']],
     path:'Placental hormones (hPL, progesterone, cortisol, prolactin) cause insulin resistance that peaks in the third trimester; GDM occurs when the beta cells cannot compensate. Risks: big baby, shoulder dystocia, neonatal hypoglycemia, later type 2 diabetes (about 50% within 10 years).',
     st:{uterus:{scale:1.6}}, v:V({hr:88, glu:101}), sex:'f',
-    tx:{steps:[{tx:['ogtt'], eff:{}, why:'IADPSG criteria: fasting ≥92, 1 h ≥180, 2 h ≥153 mg/dL (one value is enough). NICE uses fasting ≥5.6 or 2 h ≥7.8.'}, {tx:['diet'], eff:{glu:-7}, why:'Diet and activity, home glucose monitoring.'}, {tx:['ins_preg', 'metformin'], eff:{glu:-11}, why:'Insulin (or metformin) if targets are not met.'}, {tx:['education'], eff:{}, why:'Postpartum OGTT/HbA1c and lifelong screening.'}],
+    tx:{steps:[{tx:['ogtt'], eff:{}, why:'IADPSG criteria: fasting ≥92, 1 h ≥180, 2 h ≥153 mg/dL (one value is enough).'}, {tx:['diet'], eff:{glu:-7}, why:'Diet and activity, home glucose monitoring.'}, {tx:['ins_preg', 'metformin'], eff:{glu:-11}, why:'Insulin (or metformin) if targets are not met.'}, {tx:['education'], eff:{}, why:'Postpartum OGTT/HbA1c and lifelong screening.'}],
       harm:{sglt2:{msg:'SGLT2 inhibitors are not used in pregnancy.', eff:{}}, glp1:{msg:'GLP-1 agonists are not used in pregnancy.', eff:{}}}},
     goal:{glu:86}, pearl:'Neonatal hypoglycemia: fetal hyperinsulinemia continues after the cord is cut.'},
   {id:'insulinoma', g:'Outpatient: diabetes and metabolism', n:'Insulinoma', who:'45-year-old woman (high school teacher)', axis:['glu', 'insulinoma'], img:['insulinoma'],
@@ -276,7 +276,7 @@ export const CASES = [
   // ---------------- outpatient: thyroid ----------------
   {id:'graves', g:'Outpatient: thyroid', n:'Graves disease', who:'32-year-old woman (graphic designer)', axis:['hpt', 'p_hyper'], img:['tsh_adenoma', 'pretibial'],
     story:'Weight loss despite good appetite, heat intolerance, palpitations, anxiety, staring eyes, swelling in the neck.', signs:['Diffuse goiter with bruit', 'Exophthalmos, lid lag and retraction (Graves only)', 'Pretibial myxedema, thyroid acropachy (Graves only)', 'Tremor, tachycardia, warm moist skin'],
-    labs:[['TSH', '<0.01'], ['Free T4', '42 pmol/L'], ['TRAb', 'positive'], ['Uptake', 'diffuse, high']], path:'TSH-receptor stimulating antibodies drive the gland and orbital fibroblasts (eye disease, worse in smokers).',
+    labs:[['TSH', '<0.01'], ['Free T4', '3.3 ng/dL'], ['TRAb', 'positive'], ['Uptake', 'diffuse, high']], path:'TSH-receptor stimulating antibodies drive the gland and orbital fibroblasts (eye disease, worse in smokers).',
     st:{thyroid:{scale:1.45, tone:'hot'}}, v:V({hr:118, sbp:142, dbp:64, t:37.4, rh:'sinus'}),
     tx:{steps:[{tx:['tft'], eff:{}, why:'Confirm; TRAb positive.'}, {tx:['propranolol'], eff:{hr:-30}, why:'Beta-blocker for symptoms.'}, {tx:['mmi'], eff:{hr:-8, sbp:-10}, why:'Methimazole for 12 to 18 months (PTU in the first trimester). Warn about agranulocytosis.'},
       {tx:['rai', 'thyroidectomy'], eff:{}, why:'Definitive: RAI or surgery if relapse or patient choice. Stop smoking (eye disease).'}],
@@ -284,7 +284,7 @@ export const CASES = [
     goal:{hr:80, sbp:124, dbp:74, t:36.9}, pearl:'Fever or sore throat on methimazole or PTU: stop the drug and check a full blood count (agranulocytosis).'},
   {id:'hashi', g:'Outpatient: thyroid', n:'Hashimoto hypothyroidism', who:'47-year-old woman (pharmacy technician)', axis:['hpt', 'p_hypo'], img:['hashi_us', 'hashi_us', 'hashimoto_hist'],
     story:'Tired, cold, constipated, weight up 6 kg, heavy periods, dry skin, hair thinning.', signs:['Firm, bumpy goiter or small gland', 'Slow-relaxing reflexes, bradycardia', 'Dry coarse skin, periorbital puffiness'],
-    labs:[['TSH', '24 mU/L'], ['Free T4', '7 pmol/L'], ['Anti-TPO', 'positive'], ['Cholesterol', 'high'], ['CK', 'mildly high']], path:'Autoimmune (T cells, anti-TPO antibodies) destruction of follicles with lymphocytes and germinal centers; risk of thyroid lymphoma is slightly higher.',
+    labs:[['TSH', '24 mU/L'], ['Free T4', '0.5 ng/dL'], ['Anti-TPO', 'positive'], ['Cholesterol', 'high'], ['CK', 'mildly high']], path:'Autoimmune (T cells, anti-TPO antibodies) destruction of follicles with lymphocytes and germinal centers; risk of thyroid lymphoma is slightly higher.',
     st:{thyroid:{scale:1.2, tone:'fibro'}}, v:V({hr:56, sbp:134, dbp:88, t:36.3}),
     tx:{steps:[{tx:['tft'], eff:{}, why:'High TSH, low free T4.'}, {tx:['levo_po'], eff:{hr:14, t:0.5}, why:'Levothyroxine about 1.6 µg/kg; lower start in older or cardiac patients.'}, {tx:['education'], eff:{}, why:'Take on an empty stomach; recheck TSH in 6 to 8 weeks; increase dose in pregnancy.'}],
       harm:{mmi:{msg:'Antithyroid drug in hypothyroidism!', eff:{hr:-6}}}},
@@ -315,7 +315,7 @@ export const CASES = [
   {id:'cushing', g:'Outpatient: adrenal and pituitary', n:'Cushing disease', who:'38-year-old woman (small business owner)', axis:['hpa', 'cush_pit'], img:['cushing_face'],
     story:'Weight gain around the middle and face, wide purple stretch marks, easy bruising, weak thighs (hard to stand from a chair), new diabetes and hypertension, irregular periods.',
     signs:['Moon face, plethora, dorsocervical fat pad', 'Purple striae over 1 cm wide', 'Proximal myopathy, thin skin, bruising', 'Hypertension, diabetes, osteoporosis, infections, depression'],
-    labs:[['24 h urine cortisol', '3 x upper limit'], ['Late-night salivary cortisol', 'high'], ['1 mg dex test', 'cortisol 260 nmol/L (not suppressed)'], ['ACTH', '78 pg/mL'], ['MRI', '6 mm pituitary microadenoma']],
+    labs:[['24 h urine cortisol', '3 x upper limit'], ['Late-night salivary cortisol', 'high'], ['1 mg dex test', 'cortisol 9.4 µg/dL (not suppressed)'], ['ACTH', '78 pg/mL'], ['MRI', '6 mm pituitary microadenoma']],
     path:'Commonest cause of Cushing syndrome overall: exogenous steroids. Of endogenous causes, about 70% are pituitary (Cushing disease), 10 to 20% adrenal, about 10% ectopic.',
     st:{pituitary:{scale:1.3, tone:'hot', mass:{f:[0.5, 0.4, 0.9], r:0.18}}, adrenal:{scale:1.3}}, v:V({hr:84, sbp:158, dbp:98, glu:166, k:3.6}),
     tx:{steps:[{tx:['meds_review'], eff:{}, why:'Exclude steroid use (including creams, inhalers, injections).'}, {tx:['dex_test'], eff:{}, why:'Two first-line tests positive (dex test, late-night saliva or 24 h urine).'}, {tx:['pit_mri'], eff:{}, why:'ACTH not suppressed -> pituitary MRI (IPSS if lesion under 6 mm or unclear).'},
@@ -330,14 +330,14 @@ export const CASES = [
       {tx:['adx'], eff:{sbp:-30, dbp:-16, k:1.0, hco3:-5, ph:-0.05}, why:'Unilateral: laparoscopic adrenalectomy (hypertension cured or better in most).'}, {tx:['spiro'], eff:{sbp:-6}, why:'Bilateral or not a surgical candidate: spironolactone/eplerenone.'}]},
     goal:{sbp:132, dbp:84, k:4.1, hco3:25, ph:7.4}, pearl:'Screen for primary aldosteronism: resistant hypertension, hypertension with low K, adrenal incidentaloma, AF without cause, sleep apnea, family history of early stroke.'},
   {id:'incid', g:'Outpatient: adrenal and pituitary', n:'Adrenal incidentaloma', who:'62-year-old man (preschool teacher), CT for kidney stones', axis:['hpa', 'normal'], img:['adrenal_adenoma'],
-    story:'Incidental 2.3 cm right adrenal nodule; BP 138/86, no symptoms.', signs:['None'], labs:[['CT', '2.3 cm, smooth, 6 HU unenhanced (lipid-rich adenoma)'], ['1 mg dex test', 'cortisol 42 nmol/L (suppressed)'], ['Metanephrines', 'normal']],
+    story:'Incidental 2.3 cm right adrenal nodule; BP 138/86, no symptoms.', signs:['None'], labs:[['CT', '2.3 cm, smooth, 6 HU unenhanced (lipid-rich adenoma)'], ['1 mg dex test', 'cortisol 1.5 µg/dL (suppressed)'], ['Metanephrines', 'normal']],
     path:'Most are benign non-functioning adenomas. Under 10 HU unenhanced and under 4 cm: almost certainly benign. Large (over 4 cm), heterogeneous, high HU, growing: think adrenocortical carcinoma or pheochromocytoma.',
     st:{adrenal:{only:['Right'], mass:{f:[0.5, 0.5, 0.5], r:1.15, col:0xf0c868}}}, v:V({sbp:138, dbp:86}),
     tx:{steps:[{tx:['dex_test'], eff:{}, why:'1 mg dex test for autonomous cortisol.'}, {tx:['metaneph'], eff:{}, why:'Metanephrines (unless clearly lipid-rich adenoma, where some guidelines allow skipping).'}, {tx:['arr'], eff:{}, why:'ARR if hypertensive or low K.'}, {tx:['endo_ref'], eff:{}, why:'Benign and non-functioning: no further imaging needed.'}]},
     goal:{}, pearl:'Biopsy of an adrenal mass is rarely indicated, and never before excluding pheochromocytoma.'},
   {id:'prolactinoma', g:'Outpatient: adrenal and pituitary', n:'Prolactinoma', who:'28-year-old woman (photographer)', axis:['prl', 'prlom'], img:['pit_adenoma'], sex:'f',
     story:'No periods for 8 months, milky nipple discharge, negative pregnancy test.', signs:['Amenorrhea, galactorrhea, infertility', 'Headache or visual field loss if large'],
-    labs:[['Prolactin', '180 ng/mL (3800 mU/L)'], ['hCG', 'negative'], ['TSH', 'normal'], ['MRI', '7 mm microadenoma']], path:'Lactotroph adenoma; prolactin suppresses GnRH -> low LH/FSH -> low estradiol (bone loss).',
+    labs:[['Prolactin', '180 ng/mL'], ['hCG', 'negative'], ['TSH', 'normal'], ['MRI', '7 mm microadenoma']], path:'Lactotroph adenoma; prolactin suppresses GnRH -> low LH/FSH -> low estradiol (bone loss).',
     st:{pituitary:{scale:1.3, mass:{f:[0.6, 0.5, 0.8], r:0.25}}}, v:V({}),
     tx:{steps:[{tx:['prl_test'], eff:{}, why:'Exclude pregnancy, drugs, hypothyroidism, CKD.'}, {tx:['pit_mri'], eff:{}, why:'MRI pituitary.'}, {tx:['cabergoline'], eff:{}, why:'Cabergoline: normalizes prolactin and restores periods in most.'}],
       harm:{tss:{msg:'Surgery is not first-line for prolactinomas.', eff:{}}}},
@@ -349,7 +349,7 @@ export const CASES = [
     tx:{steps:[{tx:['igf1_test'], eff:{}, why:'IGF-1 then OGTT.'}, {tx:['pit_mri', 'visual_fields'], eff:{}, why:'MRI and visual fields.'}, {tx:['tss'], eff:{sbp:-14, glu:-29}, why:'Transsphenoidal surgery.'}, {tx:['ssa', 'pegviso'], eff:{glu:-7}, why:'Medical therapy if not cured.'}]},
     goal:{sbp:134, dbp:84, glu:108}, pearl:'Colonoscopy at diagnosis; echo for cardiomyopathy.'},
   {id:'phpt', g:'Calcium and bone', n:'Primary hyperparathyroidism', who:'61-year-old woman (paralegal)', axis:['ca', 'phpt'], img:['sestamibi', 'brown_tumor'],
-    story:'Kidney stone, low mood, tiredness. Calcium 2.85 on routine bloods.', signs:['Often none (found on screening)', 'Stones, bone loss, polyuria, constipation, depression'],
+    story:'Kidney stone, low mood, tiredness. Calcium 11.4 mg/dL on routine blood tests.', signs:['Often none (found on screening)', 'Stones, bone loss, polyuria, constipation, depression'],
     labs:[['Calcium', '11.4 mg/dL'], ['PTH', '128 pg/mL'], ['Phosphate', '2.2 mg/dL'], ['24 h urine calcium', 'high'], ['DEXA', 'T-score -2.7 (forearm)']],
     path:'A single parathyroid adenoma in about 85%. PTH-driven bone resorption (cortical bone, e.g. distal radius, hit hardest) and hypercalciuria.',
     st:{parathyroid:{only:['right inferior'], scale:3, tone:'hot'}}, v:V({ca:11.4}),
@@ -357,7 +357,7 @@ export const CASES = [
       harm:{cinacalcet:{msg:'Cinacalcet is for people who cannot have surgery; surgery is indicated here.', eff:{}}}},
     goal:{ca:9.4}, pearl:'Lithium and thiazides raise calcium: re-check off thiazides.'},
   {id:'osteop', img:['vcf_xray', 'vcf_xray'], g:'Calcium and bone', n:'Osteoporosis after a fragility fracture', who:'71-year-old woman, wrist fracture from a fall from standing', axis:['ca', 'normal'],
-    story:'Postmenopausal, smoker, on prednisone 7.5 mg for polymyalgia for a year.', signs:['Height loss, kyphosis'], labs:[['DEXA', 'T-score -3.1 (spine)'], ['Calcium, vitamin D', '25-OH D 28 nmol/L (low)'], ['TSH, PTH, renal', 'normal']],
+    story:'Postmenopausal, smoker, on prednisone 7.5 mg for polymyalgia for a year.', signs:['Height loss, kyphosis'], labs:[['DEXA', 'T-score -3.1 (spine)'], ['Calcium, vitamin D', '25-OH D 11 ng/mL (low)'], ['TSH, PTH, renal', 'normal']],
     path:'Estrogen loss and glucocorticoids increase bone resorption and reduce formation.', st:{ovary:{scale:0.6, tone:'pale'}}, v:V({}), sex:'f',
     tx:{steps:[{tx:['dexa', 'calc_labs'], eff:{}, why:'DEXA, secondary causes.'}, {tx:['vitd'], eff:{}, why:'Replace vitamin D (and calcium if intake is low) first.'}, {tx:['bisphos_po', 'zoledronic'], eff:{}, why:'Bisphosphonate (or denosumab; anabolic agents if very high risk).'}, {tx:['education'], eff:{}, why:'Falls prevention, stop smoking.'}]},
     goal:{}, pearl:'Do not stop denosumab without starting a bisphosphonate: rebound vertebral fractures.'},
@@ -370,7 +370,7 @@ export const CASES = [
     goal:{glu:94}, pearl:'Screen for diabetes (OGTT or HbA1c) in PCOS.'},
   {id:'hypog', img:['klinefelter_kt', 'klinefelter_kt'], g:'Reproductive', n:'Male hypogonadism (Klinefelter)', who:'33-year-old man (chef), 2 years trying to conceive', axis:['hpg', 'klin'],
     story:'Tall, little body hair, small firm testes, mild gynecomastia.', signs:['Small firm testes (under 4 mL)', 'Gynecomastia, eunuchoid proportions'],
-    labs:[['Testosterone', '6 nmol/L'], ['LH / FSH', '22 / 38 IU/L'], ['Semen', 'azoospermia'], ['Karyotype', '47,XXY']], path:'Seminiferous tubule hyalinization (low inhibin -> high FSH) and Leydig failure (low testosterone -> high LH).',
+    labs:[['Testosterone', '170 ng/dL'], ['LH / FSH', '22 / 38 IU/L'], ['Semen', 'azoospermia'], ['Karyotype', '47,XXY']], path:'Seminiferous tubule hyalinization (low inhibin -> high FSH) and Leydig failure (low testosterone -> high LH).',
     st:{testis:{scale:0.5}}, v:V({}),
     tx:{steps:[{tx:['karyo'], eff:{}, why:'Karyotype.'}, {tx:['endo_ref'], eff:{}, why:'Fertility first: micro-TESE sperm retrieval before testosterone (testosterone suppresses spermatogenesis).'}, {tx:['testo_rx'], eff:{}, why:'Then testosterone replacement; DEXA.'}]},
     goal:{}, pearl:'Klinefelter: higher risk of breast cancer, VTE, osteoporosis.'},

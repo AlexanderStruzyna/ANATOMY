@@ -2,8 +2,8 @@
 // Easy: one correct first-line treatment fixes it. Medium: several correct steps. Extreme: many drips,
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
-import {MEDS, MED_GROUPS} from './meds.js?v=380';
-import {PEARL} from './pearls.js?v=380';
+import {MEDS, MED_GROUPS} from './meds.js?v=383';
+import {PEARL} from './pearls.js?v=383';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [
@@ -105,7 +105,7 @@ export const CH = {
   afrvr:{goal:'Rate under 110, stroke risk addressed.',
     easy:[s(['dilt', 'verap', 'meto', 'esmolol', 'cardiovert'], 'Rate control, or cardioversion if unstable.')],
     medium:[s(['dilt', 'verap', 'meto', 'esmolol'], 'Rate control with a calcium channel blocker or beta-blocker.'), s(['hep'], 'Anticoagulate by CHA₂DS₂-VASc score; mandatory around cardioversion.')],
-    extreme:[s(['cardiovert'], 'Hypotensive: synchronized cardioversion (120 to 200 J biphasic).'), s(['hep'], 'Anticoagulation.'), s(['amio'], 'Amiodarone to keep sinus rhythm.', 0), s(['elec'], 'Replace K and Mg.')],
+    extreme:[s(['cardiovert'], 'Hypotensive: synchronized cardioversion (at least 200 J biphasic).'), s(['hep'], 'Anticoagulation.'), s(['amio'], 'Amiodarone to keep sinus rhythm.', 0), s(['elec'], 'Replace K and Mg.')],
     harmX:Object.assign(harmAll(['dilt', 'verap', 'meto', 'esmolol'], {msg:'At this blood pressure a nodal blocker drops it further. Shock instead.', dmg:1.3}), {defib:{msg:'An unsynchronized shock in an organized rhythm can land on the T wave.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}}),
     harm:{defib:{msg:'An unsynchronized shock in an organized rhythm can land on the T wave.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}},
     tx:0, txX:1},

@@ -37,7 +37,7 @@ export const SCEN2 = [
 
 {id:'uremicperi', g:'Pericardium, valves and muscle', title:'Kidney failure with a pericardial rub: uremic pericarditis', rhythm:'nsr', hr:96,
  vit:V({hr:96, sbp:142, dbp:84, cvp:12, svo2:66}), lead:'II', vis:{eff:0.5}, view:'front', layers:{peri:true},
- sum:'A 58-year-old with end-stage kidney disease who has missed dialysis for a week has chest discomfort and a scratchy rub. Urea is 134 mg/dL (BUN about 135 mg/dL).',
+ sum:'A 58-year-old with end-stage kidney disease who has missed dialysis for a week has chest discomfort and a scratchy rub. BUN is about 135 mg/dL.',
  find:['Pericardial friction rub, moderate effusion on echo', 'Often NO typical ST elevation (the inflammation does not reach the epicardium as much)', 'Raised urea and potassium; often bloody effusion'],
  mgmt:['Intensive dialysis (daily) for uremic pericarditis; heparin-free if the effusion is large', 'Drain (pericardiocentesis) for tamponade', 'Avoid NSAIDs in kidney failure'],
  watch:['Tamponade can develop during dialysis as the fluid volume falls'],

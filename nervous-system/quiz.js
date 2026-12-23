@@ -1,8 +1,8 @@
 // Quiz tab: Exam review questions from the cases, the muscle and reflex tables, the dermatome key points and a
 // hand-written core bank. Instant feedback with a rationale, correct answers spread evenly across A to D, score by
 // topic, and retry of the missed questions.
-import {CASES, GROUPS} from './cases.js?v=360';
-import {MUSC, NERVES, REFLEX, ROOT_INFO, CRANIAL} from './data.js?v=360';
+import {CASES, GROUPS} from './cases.js?v=383';
+import {MUSC, NERVES, REFLEX, ROOT_INFO, CRANIAL} from './data.js?v=383';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -101,7 +101,7 @@ function all() {
   return ALL;
 }
 
-const Z = {topic:'all', n:15, list:[], i:0, ans:{}, missed:[], done:false, slots:[]};
+const Z = {topic:'all', n:15, list:[], i:0, ans:{}, missed:[], done:false};
 const STORE = 'ns.quiz';
 const saved = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
 function newQuiz(keys) {
@@ -110,9 +110,9 @@ function newQuiz(keys) {
   const pri = q => /^b|:dx|:q/.test(q.key) ? 0 : 1;
   Z.list = keys ? keys.map(k => all().find(q => q.key === k)).filter(Boolean) : shuffle(pool).sort((a, b) => pri(a) - pri(b) || 0).slice(0, Math.ceil(Z.n * 0.65)).concat(shuffle(pool.filter(q => pri(q))).slice(0, Z.n)).slice(0, Z.n);
   Z.list = shuffle(Z.list);
-  // spread correct letters evenly: each block of 4 questions uses A, B, C, D once in random order
-  Z.slots = []; while (Z.slots.length < Z.list.length) Z.slots.push(...shuffle([0, 1, 2, 3]));
-  Z.opts = Z.list.map((q, i) => { const w = shuffle(q.w).slice(0, 3); const o = [...w]; o.splice(Z.slots[i] % (w.length + 1), 0, [q.a, null, true]); return o; });
+  // spread correct letters evenly over A to D with no pattern (../deal.js)
+  const next = DEAL();
+  Z.opts = Z.list.map(q => { const w = shuffle(q.w).slice(0, 3); const o = [...w]; o.splice(next(w.length + 1), 0, [q.a, null, true]); return o; });
   Z.i = 0; Z.ans = {}; Z.done = false;
 }
 export function renderQuiz(APP) {

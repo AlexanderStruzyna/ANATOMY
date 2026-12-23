@@ -26,7 +26,7 @@ export const TL2 = {
   hrs:{st:[
     S('Baseline', 'Splanchnic vasodilation', 'Portal hypertension releases nitric oxide: the gut vessels dilate, so effective arterial volume falls even though total body water is high.', {k:0.7, cam:'abd', v:{sbp:108, dbp:62}}),
     S('Week -1', 'Kidneys clamp down', 'RAAS, sympathetic tone and ADH all switch on: sodium and water are kept, the kidney arterioles constrict and GFR falls.', {k:0.85, lab:{Cr:'1.3', 'Urine Na':'under 20'}}),
-    S('Arrival', 'HRS-AKI', 'Creatinine rises with bland urine, low urine sodium, no response to 2 days of albumin, no shock, no nephrotoxins. The kidneys are structurally normal.', {k:1}),
+    S('Arrival', 'HRS-AKI', 'Creatinine rises with bland urine, low urine sodium, no response to a 24-hour albumin challenge, no shock, no nephrotoxins. The kidneys are structurally normal.', {k:1}),
     U('Week 2', 'Anuria', 'Without treatment, median survival is weeks.', {k:1.2, v:{sbp:86, dbp:46}, lab:{Cr:'4.6', K:'6.0'}}),
     T('Days 1 to 3', 'Terlipressin plus albumin', 'Terlipressin constricts the splanchnic bed and returns blood to the kidneys; albumin fills the circulation. Norepinephrine is an ICU alternative. Watch for fluid overload and ischemia.', {k:0.9, v:{sbp:112, dbp:62}, lab:{Cr:'1.6'}}),
     T('Definitive', 'Liver transplant', 'Only a new liver reverses the cause.', {k:0.2, org:{liv:{uC:0, uSc:1}, spl:{uSc:1}}, asc:0, jaund:0, v:{hr:78, sbp:122, dbp:74}, lab:{Cr:'1.0'}}),
@@ -104,7 +104,7 @@ export const TL2 = {
     S('Years before', 'Autoimmune attack on small bile ducts', 'Mostly in middle-aged women. AMA-positive T cells destroy the small intrahepatic bile ducts (florid duct lesion). Bile acids back up into the liver.', {k:0.3, cam:'liv', lab:{ALP:'160'}}),
     S('Diagnosis', 'Fatigue, itch, high ALP', 'Often found on routine blood tests: cholestatic LFTs (ALP and GGT high) plus a positive AMA. Itch, fatigue, dry eyes and mouth, high cholesterol with xanthelasma.', {k:1}),
     U('10 to 20 years', 'Ductopenia and cirrhosis', 'Ducts disappear (ductopenia), fibrosis bridges between portal tracts, then cirrhosis with jaundice, portal hypertension and fat-soluble vitamin deficiency and osteoporosis.', {k:1.5, org:{liv:{uC:0.9, uSc:0.9}}, jaund:0.5, asc:0.3, lab:{Bili:'4.2', ALP:'520', Alb:'2.9'}}),
-    T('Lifelong', 'Ursodeoxycholic acid', 'UDCA 13 to 15 mg/kg/day makes bile less toxic and slows progression in most. Poor response at 1 year: add obeticholic acid or a fibrate (elafibranor, seladelpar). Cholestyramine for itch, bone protection.', {k:0.6, lab:{ALP:'180'}}),
+    T('Lifelong', 'Ursodeoxycholic acid', 'UDCA 13 to 15 mg/kg/day makes bile less toxic and slows progression in most. Poor response at 1 year: add a PPAR agonist (elafibranor or seladelpar). Cholestyramine for itch, bone protection.', {k:0.6, lab:{ALP:'180'}}),
   ]},
 
   hh:{st:[

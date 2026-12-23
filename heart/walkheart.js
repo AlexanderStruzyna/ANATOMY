@@ -285,7 +285,7 @@
     const k = p.kind || 'pea';
     heart4(G, 330, 330, .8, {rate: k === 'asys' ? 1 : 60, kin: .05, flow: 0, nolab: false});
     G.wave(640, 220, 330, 100, ecgFn(k === 'asys' ? 'asys' : 'pea', 60, G), '#5fe08a', 2.5);
-    G.readout(640, 340, 330, [['Hs: hypoxia, hypovolemia, H⁺ (acidosis),', '#ffd34a'], ['hypo/hyperkalaemia, hypothermia', '#ffd34a'], ['Ts: tension pneumothorax, tamponade,', '#9fe0ff'], ['toxins, thrombosis (coronary, PE)', '#9fe0ff']], 14);
+    G.readout(640, 340, 330, [['Hs: hypoxia, hypovolemia, H⁺ (acidosis),', '#ffd34a'], ['hypo/hyperkalemia, hypothermia', '#ffd34a'], ['Ts: tension pneumothorax, tamponade,', '#9fe0ff'], ['toxins, thrombosis (coronary, PE)', '#9fe0ff']], 14);
     G.title(p.title || (k === 'asys' ? 'Asystole: no electrical activity at all; not shockable: CPR, epinephrine, find the cause' : 'PEA: organized electrical activity but no pulse; find and fix the cause (Hs and Ts)'));
   };
   A.ion = (G, p) => {
@@ -666,7 +666,7 @@
     const L = t.label;
     const R = [
       [/PCI|stent|angiograph|cath lab/i, 'tx_pci', {}], [/thromboly|alteplase|tenecteplase/i, 'tx_lysis', {}],
-      [/defibrillat/i, 'tx_shock', {from: PAT(s.id) === 'tdp' ? 'tdp' : 'vf'}], [/cardioversion/i, 'tx_shock', {sync: true, from: PAT(s.id) || 'af', j: /flutter|svt/i.test(s.id) ? '50–100 J synchronized' : /vt|sarcoid|arvc|lvaneur/i.test(s.id) ? '100 J synchronized' : '200 J synchronized'}],
+      [/defibrillat/i, 'tx_shock', {from: PAT(s.id) === 'tdp' ? 'tdp' : 'vf'}], [/cardioversion/i, 'tx_shock', {sync: true, from: PAT(s.id) || 'af', j: /svt|vt|sarcoid|arvc|lvaneur/i.test(s.id) ? '100 J synchronized' : '200 J synchronized'}],
       [/transcutaneous/i, 'tx_pace', {kind: 'tc'}], [/permanent pacemaker|dual-chamber pacemaker/i, 'tx_pace', {kind: 'ppm'}], [/pacing|Increase output|epicardial/i, 'tx_pace', {kind: 'tv'}], [/Reprogram|Magnet/i, 'device', {kind: s.id}],
       [/Adenosine|Valsalva/i, 'tx_adenosine', {}], [/Atropine|Isoproterenol/i, 'tx_ratectl', {kind: 'atropine', pat: 'wenck'}],
       [/diltiazem/i, 'tx_ratectl', {kind: 'ccb'}], [/beta-?blocker|esmolol|propranolol|nadolol|Rate control/i, 'tx_ratectl', {kind: 'bb', pat: PAT(s.id) === 'af' ? 'af' : 'nsr'}],

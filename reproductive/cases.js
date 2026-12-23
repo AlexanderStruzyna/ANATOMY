@@ -6,10 +6,10 @@ const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
 const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9.3], R_OV = [-4.35, 85.4, 7.5], L_OV = [4.35, 85.4, 7.5];
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (hemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
-import {MORE} from './cases2.js?v=380';
-import {MORE3} from './cases3.js?v=380';
-import {MORE4} from './cases4.js?v=380';
-import {MORE5} from './cases5.js?v=380';
+import {MORE} from './cases2.js?v=383';
+import {MORE3} from './cases3.js?v=383';
+import {MORE4} from './cases4.js?v=383';
+import {MORE5} from './cases5.js?v=383';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labor', 'Early pregnancy', 'Gynecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================
@@ -61,7 +61,7 @@ export const CASES = [
     dx:['Clinical; CT or MRI if focal signs, atypical timing or no recovery (PRES: posterior white-matter edema)', 'Pre-eclampsia labs: platelets, creatinine, LFTs, protein'],
     patho:'Abnormal placentation (shallow trophoblast invasion, unremodelled spiral arteries) leads to placental ischemia and release of anti-angiogenic factors (sFlt-1, soluble endoglin) that cause widespread maternal endothelial dysfunction: hypertension, proteinuria (glomerular endotheliosis), liver injury, low platelets and cerebral edema with loss of autoregulation (PRES) causing seizures.',
     mgmt:['Protect the airway, left lateral position, oxygen; do not try to stop the seizure with restraint', 'Magnesium sulfate 4–6 g IV load then 1–2 g/h (benzodiazepines only if magnesium fails or is unavailable)', 'Treat BP ≥ 160/110 within 30–60 minutes: IV labetalol, IV hydralazine or oral nifedipine', 'Stabilize then deliver (eclampsia is an indication for delivery; it does not by itself mandate cesarean)'],
-    pearl:'Magnesium toxicity: loss of patellar reflexes (~7–10 mEq/L) comes before respiratory depression (~12) and cardiac arrest: treat with calcium gluconate.',
+    pearl:'Magnesium toxicity: loss of patellar reflexes (~8.5–12 mg/dL) comes before respiratory depression (~12–16) and cardiac arrest: treat with calcium gluconate.',
     tx:{steps:[['abc'], ['lud', 'oxygen'], ['mag'], ['labetalol', 'hydralazine', 'nifedipine'], ['labsPE'], ['ctg'], ['foley'], ['deliver']], harm:{methergine:'Ergots are contraindicated in hypertension.', csection:'Do not rush to the OR mid-seizure: stabilize the mother first; fetal bradycardia usually recovers.', wait:'Recurrent seizures and stroke risk.'}}},
   {id:'hellp', g:'Obstetric emergencies', sex:'F', n:'HELLP syndrome', sum:'Epigastric pain, low platelets and high liver enzymes at 33 weeks.',
     story:'36-year-old at 33 weeks with right upper quadrant and epigastric pain and nausea for a day, thought to be "reflux". BP 154/100. Labs: platelets 68,000, AST 310, ALT 280, LDH 820, schistocytes on smear.',
@@ -158,8 +158,8 @@ export const CASES = [
     story:'On magnesium 2 g/h for pre-eclampsia for 20 hours. Urine output has fallen to 10 mL/h. Now drowsy, RR 8, no patellar reflexes.',
     v:v({hr:64, sbp:128, dbp:80, rr:8, spo2:90}), g2:{rr:16, spo2:98, hr:80}, fhr:'minimal',
     preg:{week:36, plac:'fundal'}, ov:[{t:'tint', ids:['FMA7204', 'FMA7205'], col:0xc04030, a:0.4}], hl:['FMA7204', 'FMA7205'], view:'belly',
-    find:['Loss of deep tendon reflexes (~7–10 mEq/L), respiratory depression (~12), cardiac arrest (> 25)', 'Oliguria (magnesium is renally cleared)'],
-    dx:['Serum magnesium (therapeutic ~4–7 mEq/L, ~5–8 mg/dL)'],
+    find:['Loss of deep tendon reflexes (~8.5–12 mg/dL), respiratory depression (~12–16), cardiac arrest (~30)', 'Oliguria (magnesium is renally cleared)'],
+    dx:['Serum magnesium (therapeutic 4.8–8.4 mg/dL, 4–7 mEq/L)'],
     patho:'Magnesium blocks calcium at the neuromuscular junction and in smooth and cardiac muscle. Pre-eclamptic kidney injury lowers clearance so levels climb.',
     mgmt:['Stop the infusion', 'Calcium gluconate 1 g IV over 3–10 minutes', 'Support breathing (bag-mask, intubation if needed)', 'Check levels and renal function; diuretics or dialysis if severe'],
     pearl:'Check reflexes, breathing rate and urine output every hour on magnesium.',
@@ -247,7 +247,7 @@ export const CASES = [
     find:['Bleeding, uterus large for dates, very high hCG, hyperemesis, early pre-eclampsia (< 20 weeks), hyperthyroidism (hCG stimulates the TSH receptor), theca-lutein cysts'],
     dx:['Ultrasound "snowstorm" with no fetus; histology: complete mole 46,XX (both sets paternal), no fetal tissue, diffuse trophoblast proliferation'],
     patho:'A complete mole forms when an empty egg is fertilized by one sperm that duplicates (or two sperm): all paternal DNA, so no embryo, swollen villi and excess trophoblast. Partial moles are triploid (69,XXY) with some fetal parts. 15–20% of complete moles become persistent gestational trophoblastic neoplasia.',
-    mgmt:['Suction curettage (oxytocin after dilation to limit bleeding); Rh immune globulin', 'Treat hyperthyroidism (beta-blocker) and BP', 'Weekly hCG until normal 3 times, then monthly; reliable contraception during follow-up', 'Rising or plateauing hCG = nitroglycerin: methotrexate'],
+    mgmt:['Suction curettage (oxytocin after dilation to limit bleeding); Rh immune globulin', 'Treat hyperthyroidism (beta-blocker) and BP', 'Weekly hCG until normal 3 times, then monthly; reliable contraception during follow-up', 'Rising or plateauing hCG = gestational trophoblastic neoplasia: methotrexate'],
     pearl:'Pre-eclampsia before 20 weeks: think mole.',
     tx:{steps:[['hcg'], ['tvus'], ['labsOB'], ['dc'], ['antiD'], ['progestin', 'coc']], harm:{misoprostol:'Medical evacuation of a mole increases bleeding and trophoblast embolization; suction is the treatment.'}}},
   {id:'miscarriage', g:'Early pregnancy', sex:'F', n:'Incomplete miscarriage with heavy bleeding', sum:'Cramping, open os and tissue in the cervix at 9 weeks.',
@@ -440,7 +440,7 @@ export const CASES = [
     ov:[{t:'tint', ids:['FMA18256'], col:0xe83020, a:0.6, pulse:1}, {t:'xf', ids:['FMA18256'], s:[1.5, 1.3, 1.5]}], hl:['FMA18256'], view:'scrotum',
     find:['Gradual onset, dysuria, discharge, fever; tender posterior epididymis; Prehn sign may be positive; cremasteric reflex present'],
     dx:['NAAT (first-void urine), urinalysis and culture; Doppler ultrasound shows increased flow if torsion is a concern'],
-    patho:'Ascending infection along the vas: chlamydia/gonorrhoea in younger men; E. coli and enteric bacteria in older men with outflow obstruction or after instrumentation or insertive anal sex.',
+    patho:'Ascending infection along the vas: chlamydia/gonorrhea in younger men; E. coli and enteric bacteria in older men with outflow obstruction or after instrumentation or insertive anal sex.',
     mgmt:['STI-likely: ceftriaxone 500 mg IM + doxycycline 100 mg twice daily for 10 days', 'Enteric-likely: levofloxacin for 10 days', 'Scrotal support, ice, NSAIDs; partner treatment'],
     pearl:'Epididymitis in a child should prompt evaluation for urinary tract anomalies.',
     tx:{steps:[['ua'], ['naat'], ['doppScr'], ['abxGC'], ['ice']], harm:{explore:'Not needed when torsion is confidently excluded.'}}},
@@ -538,7 +538,7 @@ export const CASES = [
     find:['Swollen glans with a tight ring of retracted foreskin; risk of glans ischemia'],
     dx:['Clinical'], patho:'The retracted foreskin acts as a tourniquet; venous and lymphatic congestion swell the glans further.',
     mgmt:['Analgesia (penile block), compress the edema, manual reduction', 'Dorsal slit if it fails; later circumcision', 'Always replace the foreskin after catheterization or cleaning'],
-    pearl:'A preventable complication of nursing care.',
+    pearl:'A preventable complication of catheter care: always put the foreskin back.',
     tx:{steps:[['analgesia'], ['reducePhim']], harm:{wait:'Glans ischemia.'}}},
   {id:'urethral', g:'Male and urology', sex:'M', n:'Urethral injury with pelvic fracture', sum:'Blood at the meatus and unable to void after a crash.',
     story:'30-year-old motorcyclist with an unstable pelvic fracture, blood at the urethral meatus, a distended bladder and a high-riding prostate on DRE.',

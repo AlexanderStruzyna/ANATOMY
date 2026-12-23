@@ -1,7 +1,7 @@
 // Floating diagrams: spinal cord cross-section (tracts, somatotopy, lesion overlay by syndrome) and the
 // brachial / lumbosacral plexus map (roots, trunks, divisions, cords, branches; affected parts lit up).
 // Both live in draggable, resizable popups and follow the loaded case.
-import {ROOTS, ri, NERVES} from './data.js?v=360';
+import {ROOTS, ri, NERVES} from './data.js?v=383';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -229,7 +229,7 @@ function lesionOverlay(g, APP, P, poly, cord, W, H) {
     hatch(geom.paths.awc[0][0]); g.fillStyle = '#1a3550'; g.fill(p); g.strokeStyle = '#7fb6e6'; g.lineWidth = 2; g.stroke(p);
     if (f) note(g, W, H, 'Fluid cavity (syrinx) cutting the crossing pain fibers.');
     return;
-  } else { // incomplete: patchy, centred anteriorly with sacral (lateral) fibres often spared
+  } else { // incomplete: patchy, centred anteriorly with sacral (lateral) fibers often spared
     const sev = APP.st.lesions.find(l => l.type === 'cord')?.sev ?? 0.6; const p = new Path2D();
     const n = 18; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, r = (0.45 + 0.35 * sev) * (1 + 0.18 * Math.sin(a * 3 + 1) + 0.1 * Math.cos(a * 5)); const x = geom.cx + Math.cos(a) * geom.rx * r, y = geom.cy + geom.ry * 0.12 + Math.sin(a) * geom.ry * r * 0.9; i ? p.lineTo(x, y) : p.moveTo(x, y); }
     hatch(p, 0.45);
