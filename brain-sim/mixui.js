@@ -86,7 +86,7 @@ const PMAP={sdh:{front:'front',temp:'temp',par:'conv',occ:'post',falx:'falx',int
 const SIDE=/\b(bilateral|bilat|both|b\/l|left|right|lt|rt|l|r)\b/,SZW={trace:0.3,tiny:0.4,minimal:0.4,punctate:0.5,small:0.55,thin:0.5,mild:0.6,minor:0.5,moderate:1.2,large:1.8,big:1.8,thick:1.7,extensive:1.8,severe:2,massive:2.4};
 function parse(txt){const res=[],miss=[];let thinner=null,shift=null;const t0=' '+txt.toLowerCase().replace(/[’']/g,"'").replace(/(\d),(\d)/g,'$1.$2').replace(/\bwth\b|\bw\/(?!o)/g,'with ').replace(/\s+/g,' ')+' ';
  const dr=t0.match(/apixaban|eliquis|rivaroxaban|xarelto|warfarin|coumadin|dabigatran|pradaxa/);if(dr)thinner={eliquis:'apixaban',xarelto:'rivaroxaban',coumadin:'warfarin',pradaxa:'dabigatran'}[dr[0]]||dr[0];
- const ms=t0.match(/(\d+(?:\.\d+)?)\s*mm[^.;]{0,30}(?:midline )?shift|shift[^.;\d]{0,24}(\d+(?:\.\d+)?)\s*mm/);if(ms)shift=+(ms[1]||ms[2]);
+ const ms=t0.match(/(\d+(?:\.\d+)?)\s*mm(?:(?!\d)[^.;]){0,30}shift|shift[^.;\d]{0,24}(\d+(?:\.\d+)?)\s*mm/);if(ms)shift=+(ms[1]||ms[2]);
  for(const sent of t0.split(/(?<!\d)\.|\.(?!\d)|[;\n]/)){if(!/[a-z]/.test(sent))continue;const hit=[];for(const[k,re]of RK){re.lastIndex=0;let m;while((m=re.exec(sent)))hit.push({k,a:m.index,b:m.index+m[0].length,w:m[0]})}hit.sort((a,b)=>a.a-b.a||b.b-a.b);
   const H=hit.filter((h,i)=>!hit.some((o,j)=>j!==i&&o.a<=h.a&&o.b>=h.b&&(o.b-o.a>h.b-h.a||j<i)));
   if(!H.length){if(!/\b(no|normal|without|patient|history|comparison|technique|ct|intact|clear|unremarkable|patent)\b/.test(sent)&&!/shift/.test(sent)&&sent.trim().split(' ').length>1)miss.push(sent.trim());continue}
@@ -127,7 +127,8 @@ const css=document.createElement('style');css.textContent=`
 #ntw .mxp{margin:4px 0;padding-left:20px}#ntw .mxp li{margin:7px 0;line-height:1.4}#ntw .mxp em{font-style:normal;font-weight:700;font-size:12px}#ntw .mxi{border-left:3px solid #2bc4e0;padding:2px 0 2px 9px;margin:7px 0;line-height:1.4}`;document.head.appendChild(css);
 const list=()=>isMix()?SC.mix.map(i=>Object.assign({},i)):[];
 let NOTE={},MSG='';
-function apply(L,o){const was=isMix();MX.set(L,o);if(!was||o&&o.title)UI.key='';}
+/* a changed ready-made patient is no longer that patient: the old story and its numbers go, the injuries stay */
+function apply(L,o){if(isMix()&&!SC.pid)MX.set(L,o);else{const S=isMix()?SC:null;begin(Object.assign({mix:L,anticoag:S?S.anticoag:'none',room:S?S.room:0},o||{}))}UI.key='';ttl()}
 function opts(o,v){return Object.entries(o).map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${E(b.charAt(0).toUpperCase()+b.slice(1))}</option>`).join('')}
 function card(it,i){const Z=K[it.k].z,mid=MX.midP(it.k,it.p),one=Object.keys(K[it.k].pl).length<2;return`<div class="mxc${UI.sel===i?' sel':''}" data-i="${i}"><div class="t"><span class="no">${i+1}</span><b>${K[it.k].i} ${E(MX.nameOf(it))}</b><button class="mxb" data-a="show" title="Show it on the brain and the CT">🎯 Show</button><button class="mxb" data-a="del" aria-label="Remove">✕</button></div>
  ${NOTE[i]?`<div class="nt">⚠ ${E(NOTE[i])}: check it</div>`:''}<div class="mxrow">${mid?'':`<select data-f="s" aria-label="Side">${opts({L:'Left',R:'Right',B:'Both sides'},it.s)}</select>`}${one?'':`<select data-f="p" aria-label="Place">${opts(K[it.k].pl,it.p)}</select>`}${it.k==='sdh'?`<select data-f="age" aria-label="Age">${opts({'':'Fresh blood',chronic:'Old blood (weeks)'},it.age||'')}</select>`:''}</div>
@@ -160,12 +161,12 @@ let TM=0;
 function goLevel(i){const p=MX.parts(SC).find(p=>p.i===i);if(p&&p.c){UI.l=levOf(p.it.k==='sdh'&&p.it.p==='conv'?2:p.c.y);const s=q('#mxL',BODY);if(s)s.value=UI.l}return p}
 function read(add){const v=q('#mxt',BODY).value;UI.txt=v;if(!v.trim())return;const r=parse(v),base=add?list():[];const L=base.concat(r.list.map(({note,...i})=>i));
  if(!r.list.length){UI.rep='<p class="warn">I found no injury in this text. Try words such as "left frontal contusion 12 mm" or "right subdural 8 mm".</p>';NT.render();return}
- NOTE={};r.list.forEach((i,k)=>{if(i.note)NOTE[base.length+k]=i.note});UI.sel=-1;const nw=!isMix();apply(L,Object.assign({anticoag:r.thinner||(add&&SC&&SC.anticoag)||'none'},nw?{title:'My mix'}:{title:'My mix'}));
+ NOTE={};r.list.forEach((i,k)=>{if(i.note)NOTE[base.length+k]=i.note});UI.sel=-1;const ac={anticoag:r.thinner||(add&&SC&&SC.anticoag)||'none'};if(add)apply(L,ac);else begin(Object.assign({mix:L,room:0},ac));
  const m=massNow();UI.rep=`<p class="ok">Built ${r.list.length} ${r.list.length===1?'injury':'injuries'}${r.thinner?' on '+E(r.thinner):''}.</p>`+(r.shift!=null?`<p>The report says ${r.shift} mm of shift, the model gives ${(m.shift*10).toFixed(0)} mm.</p>`:'')+(r.miss.length?`<p class="warn">Not drawn: ${r.miss.map(E).join(' · ')}</p>`:'');ttl();goMain();NT.render()}
 function goMain(){const p=isMix()&&MX.mainQ(SC);if(p)goLevel(p.i)}
-function ttl(){if(isMix()&&!SC.pid||SC&&SC.title==='My mix'){$('#ttl').textContent=SC.title}}
+function ttl(){if(isMix()&&!SC.pid)$('#ttl').textContent=SC.title}
 function wire(b){b.onclick=e=>{const t=e.target.closest('button');if(!t||!b.contains(t))return;const d=t.dataset,c=t.closest('.mxc'),i=c?+c.dataset.i:-1,L=list();
-  if(d.add){NOTE={};const z=K[d.add].z[2],p=Object.keys(K[d.add].pl),used=L.filter(x=>x.k===d.add).map(x=>x.p),pl=p.find(x=>!used.includes(x))||p[0];if(L.length>=14){MSG='14 injuries is the most one head can hold here.';NT.render();return}L.push(MX.norm({k:d.add,s:'L',p:pl,z}));UI.sel=L.length-1;apply(L,isMix()?null:{title:'My mix'});ttl();const q1=goLevel(UI.sel);if(q1)MX.look(q1);NT.render();setTimeout(()=>{const x=q('.mxc.sel',BODY);if(x)x.scrollIntoView({block:'nearest'})},30);return}
+  if(d.add){NOTE={};const z=K[d.add].z[2],p=Object.keys(K[d.add].pl),used=L.filter(x=>x.k===d.add).map(x=>x.p),pl=p.find(x=>!used.includes(x))||p[0];if(L.length>=14){MSG='14 injuries is the most one head can hold here.';NT.render();return}L.push(MX.norm({k:d.add,s:'L',p:pl,z}));UI.sel=L.length-1;apply(L);const q1=goLevel(UI.sel);if(q1)MX.look(q1);NT.render();setTimeout(()=>{const x=q('.mxc.sel',BODY);if(x)x.scrollIntoView({block:'nearest'})},30);return}
   if(d.a==='del'){NOTE={};L.splice(i,1);UI.sel=-1;apply(L);NT.render();return}
   if(d.a==='show'){UI.sel=i;const p=goLevel(i);if(p)MX.look(p);b.querySelectorAll('.mxc').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));draw();if(NT.phone()){const w=q('#ntw .mn');if(w&&!q('#ntw').classList.contains('min'))w.click()}else q('.mxct',b).scrollIntoView({block:'nearest'});return}
   if(d.w){UI.win=d.w;b.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===t));draw();return}
@@ -181,7 +182,8 @@ function wire(b){b.onclick=e=>{const t=e.target.closest('button');if(!t||!b.cont
  b.onchange=e=>{const t=e.target,c=t.closest('.mxc');if(t.id==='mxac'){apply(list(),{anticoag:t.value});live(b);return}if(t.id==='mxrm'){apply(list(),{room:+t.value});live(b);return}if(!c||t.type==='range')return;const i=+c.dataset.i,L=list();if(t.dataset.f==='age')L[i].age=t.value||undefined;else L[i][t.dataset.f]=t.value;delete NOTE[i];if(L[i].s==='M')L[i].s='L';L[i]=MX.norm(L[i]);UI.sel=i;apply(L);const p=goLevel(i);if(p)MX.look(p);NT.render()};
  b.oninput=e=>{const t=e.target;if(t.id==='mxt'){UI.txt=t.value;return}if(t.id==='mxL'){UI.l=+t.value;draw();return}if(t.type!=='range')return;const c=t.closest('.mxc'),i=+c.dataset.i;q('.v',c).textContent=MX.sizeTxt(Object.assign({},SC.mix[i],{z:+t.value}));clearTimeout(TM);TM=setTimeout(()=>{if(!isMix())return;const L=list();if(!L[i])return;L[i].z=+t.value;apply(L);live(b)},90)};
  const cv=q('.mxct',b);if(cv)cv.addEventListener('wheel',e=>{e.preventDefault();UI.l=cl(UI.l+(e.deltaY>0?-1:1),0,LEV.length-1);q('#mxL',b).value=UI.l;draw()},{passive:false})}
-function fresh(m,a,n,r){document.querySelectorAll('.chip[data-p].on').forEach(x=>x.classList.remove('on'));start({kind:'tbi',type:'mix',title:n||'My mix',mix:m.map(i=>Object.assign({},i)),anticoag:a||'none',room:r||0,ivk:MX.IVK()});goMain();setTimeout(()=>NT.show('mix'),60)}
+function begin(o){document.querySelectorAll('.chip[data-p].on').forEach(x=>x.classList.remove('on'));start(Object.assign({kind:'tbi',type:'mix',title:'My mix',ivk:MX.IVK()},o,{mix:o.mix.map(i=>Object.assign({},i))}))}
+function fresh(m,a,n,r){begin({title:n||'My mix',mix:m,anticoag:a||'none',room:r||0});goMain();setTimeout(()=>NT.show('mix'),60)}
 const enc=(m,a,r)=>encodeURIComponent(m.map(i=>[i.k,i.s,i.p,i.z].join('.')+(i.age?'.c':'')).join('_')+'~'+(a||'none')+(r?'~'+r:''));
 const dec=s=>{const[a,b,r]=s.split('~');return{m:a.split('_').map(x=>{const[k,s2,p,z,c]=x.split('.');return MX.norm({k,s:s2,p,z:+z,age:c?'chronic':undefined})}).filter(Boolean).slice(0,14),a:/^(apixaban|rivaroxaban|warfarin|dabigatran)$/.test(b)?b:'none',r:+r===50?50:0}};
 MX.open=f=>{NOTE={};if(isMix())goMain();NT.show('mix')};MX.parse=parse;MX.ct=ctDraw;MX.LEV=LEV;MX.UI=UI;MX.fresh=fresh;
