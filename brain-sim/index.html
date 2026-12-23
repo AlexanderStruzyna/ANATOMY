@@ -3339,14 +3339,14 @@ renderSlice=function(){if(SLICE==='off')return;const st=$('.stage');const W=st.c
    Fill it with white matter: the 2D convex hull of every deep structure and ventricle where the plane passes, drawn under the nuclei. */
 const SECHM=new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(SECCOL.wm)},grain:{value:0.035}},vertexShader:SECPV,fragmentShader:SECPF,side:THREE.DoubleSide,depthTest:true,depthWrite:true,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8});
 const SECH=new THREE.Mesh(new THREE.BufferGeometry(),SECHM);SECH.renderOrder=1000+7*3+2;SECH.layers.set(SECL);SECH.frustumCulled=false;SECH.userData.sec=1;SECG.add(SECH);
-const SECHC=new Map();function secHull(){const hk=clipPlane.normal.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+(SC?SC.t:0)+'|'+(SC&&SC.log?SC.log.length:0);const cc=SECHC.get(hk);if(cc){SECH.geometry=cc;return}if(SECHC.size>12)SECHC.clear();SECH.geometry=new THREE.BufferGeometry();SECHC.set(hk,SECH.geometry);const n=clipPlane.normal.clone().normalize(),d0=-clipPlane.constant,u=Math.abs(n.x)<0.9?V(1,0,0):V(0,1,0);u.addScaledVector(n,-n.dot(u)).normalize();const w=new THREE.Vector3().crossVectors(n,u);
+const SECHC=new Map();function secHull(){const hk=clipPlane.normal.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+(SC?SC.t:0)+'|'+(SC&&SC.log?SC.log.length:0)+'|'+(SC?SC.pid||SC.x7||SC.title||'':'')+(ME.T||0).toFixed(2)+(ME.edh||0).toFixed(2)+(ME.shift||0).toFixed(2);const cc=SECHC.get(hk);if(cc){SECH.geometry=cc;return}if(SECHC.size>12)SECHC.clear();SECH.geometry=new THREE.BufferGeometry();SECHC.set(hk,SECH.geometry);const n=clipPlane.normal.clone().normalize(),d0=-clipPlane.constant,u=Math.abs(n.x)<0.9?V(1,0,0):V(0,1,0);u.addScaledVector(n,-n.dot(u)).normalize();const w=new THREE.Vector3().crossVectors(n,u);
  const pts=[],v=new THREE.Vector3();const ms=[...SIM.slice(4).map(s=>s.mesh),...VENT];for(const m of ms){const a=m.geometry.attributes.position;m.updateMatrixWorld();for(let i=0;i<a.count;i+=2){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);const dd=v.dot(n)-d0;if(dd>-0.35&&dd<0.35)pts.push([v.dot(u),v.dot(w)])}}
  const g=SECH.geometry;if(pts.length<8){g.setDrawRange(0,0);return}
  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],hi=[];for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(hi.length>=2&&cr(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p)}
  const h=lo.slice(0,-1).concat(hi.slice(0,-1));const o=n.clone().multiplyScalar(d0+0.006);let cx=0,cy=0;for(const p of h){cx+=p[0];cy+=p[1]}cx/=h.length;cy/=h.length;for(const p of h){const dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy)||1;p[0]+=dx/L*0.7;p[1]+=dy/L*0.7}
- const pos=[];const P=(x,y)=>{const q=o.clone().addScaledVector(u,x).addScaledVector(w,y);pos.push(q.x,q.y,q.z)};for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];P(cx,cy);P(a[0],a[1]);P(b[0],b[1])}
+ const pos=[];const P=(x,y)=>{const q=o.clone().addScaledVector(u,x).addScaledVector(w,y);if(window.BLEED)BLEED.inside(q,n);pos.push(q.x,q.y,q.z)};for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length],m=window.BLEED?5:1;for(let k=0;k<m;k++){const e=k/m,f=(k+1)/m;P(cx,cy);P(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e);P(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f)}}
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setDrawRange(0,pos.length/3);g.computeBoundingSphere()}
-SEC.hkey='';(function hl(){if(SEC.on){const k=clipPlane.normal.toArray().join()+clipPlane.constant.toFixed(3)+(SC?SC.t:0);if(k!==SEC.hkey){SEC.hkey=k;secHull()}}requestAnimationFrame(hl)})();
+SEC.hkey='';(function hl(){if(SEC.on){const k=clipPlane.normal.toArray().join()+clipPlane.constant.toFixed(3)+(SC?SC.t+(SC.pid||''):0)+(ME.T||0).toFixed(2)+(ME.edh||0).toFixed(2)+(ME.shift||0).toFixed(2);if(k!==SEC.hkey){SEC.hkey=k;secHull()}}requestAnimationFrame(hl)})();
 
 /* Stroke damage on the cut face: the cortex and deep nuclei carry the infarct colours per vertex (core, penumbra, oligemia...).
    A voxel grid maps every point of the brain to its nearest coloured vertex, and a texture on the cut plane shows that colour
@@ -4125,10 +4125,11 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cases4.js?v=384" defer></script>
 <script type="text/x-brainwait" src="cases5.js?v=382" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
-<script type="text/x-brainwait" src="cases7.js?v=402" defer></script>
+<script type="text/x-brainwait" src="cases7.js?v=404" defer></script>
 <script type="text/x-brainwait" src="cases8.js?v=384" defer></script>
 <script type="text/x-brainwait" src="cases9.js?v=399" defer></script>
-<script type="text/x-brainwait" src="mixlab.js?v=402" defer></script>
+<script type="text/x-brainwait" src="mixlab.js?v=404" defer></script>
+<script type="text/x-brainwait" src="bleedsize.js?v=404" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
@@ -4147,7 +4148,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="module" src="cutaway.js?v=330" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script type="text/x-brainwait" src="nt.js?v=2" defer></script>
 <script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
-<script type="text/x-brainwait" src="ntimg.js?v=305" defer></script>
+<script type="text/x-brainwait" src="ntimg.js?v=404" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="mixui.js?v=402" defer></script>
@@ -4166,12 +4167,12 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bvitals.js?v=399"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=401"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=402"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=404"></script>
 <script type="text/x-brainwait" src="walktx.js?v=399"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=368"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=360"></script>
 <script type="text/x-brainwait" src="tidy.js?v=369"></script>
-<script type="text/x-brainwait" src="cutreal.js?v=402"></script>
+<script type="text/x-brainwait" src="cutreal.js?v=404"></script>
 <script type="text/x-brainwait" src="stage3d.js?v=402"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=402"></script>
 <script type="module" src="mol3d.js?v=372" data-sim="brain-sim" data-three="../nervous-system/"></script>
