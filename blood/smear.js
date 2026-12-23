@@ -14,6 +14,8 @@
     schisto: {n: 'Microangiopathy (TTP, HUS)', look: ['Schistocytes: fragments, helmet cells and triangles', 'Almost no platelets to be seen', 'Polychromasia: big bluish young cells'], rbc: {frag: 0.14, poly: 0.08, aniso: 0.2}, wbc: ['neut'], plt: 1},
     dic: {n: 'DIC', look: ['A few fragments, fewer than in TTP', 'Low platelets', 'Toxic changes in the neutrophils from the sepsis behind it'], rbc: {frag: 0.07, poly: 0.05}, wbc: ['toxic', 'band'], plt: 3},
     sphero: {n: 'Spherocytes', look: ['Small, round, densely stained cells with NO central pallor', 'Polychromasia: the marrow is answering', 'MCHC rises because the cell is packed'], rbc: {sphero: 0.3, size: 0.92, poly: 0.1}, wbc: ['neut'], plt: 12},
+    thalmaj: {n: 'Beta thalassemia major', look: ['Tiny, very pale cells of every shape', 'Many target cells', 'Nucleated red cells: young cells pushed out too early', 'Teardrops and fragments'], rbc: {size: 0.72, pallor: 0.62, aniso: 0.34, target: 0.28, frag: 0.06, oval: 0.08, poly: 0.05, n: 0.7}, wbc: ['nrbc', 'neut', 'nrbc', 'nrbc', 'lymph'], plt: 16},
+    lead: {n: 'Lead poisoning with iron deficiency', look: ['Basophilic stippling: coarse blue dots spread through the red cell (leftover RNA)', 'Small, pale cells from the iron deficiency and blocked heme', 'A few pencil-shaped cells'], rbc: {size: 0.76, pallor: 0.58, aniso: 0.2, pencil: 0.05, stip: 0.22}, wbc: ['neut', 'lymph'], plt: 17},
     sickle: {n: 'Sickle cell disease', look: ['Sickled cells: long, curved, pointed', 'Target cells', 'Howell-Jolly bodies: the spleen is gone', 'Nucleated red cells when stressed'], rbc: {sickle: 0.18, target: 0.12, howell: 0.06, poly: 0.08}, wbc: ['neut', 'nrbc'], plt: 16},
     bite: {n: 'Oxidative hemolysis (G6PD)', look: ['Bite cells: a semicircle taken out of the edge', 'Blister cells with hemoglobin pushed to one side', 'Heinz bodies need a supravital stain to see'], rbc: {bite: 0.16, blister: 0.08, poly: 0.08}, wbc: ['neut'], plt: 12},
     itp: {n: 'Immune thrombocytopenia', look: ['Red cells and white cells entirely normal', 'Platelets very few but LARGE', 'No fragments: that is what makes it ITP and not microangiopathy'], rbc: {}, wbc: ['neut', 'lymph'], plt: 2, bigplt: 1},
@@ -64,6 +66,7 @@
       g.fillStyle = kind === 'blister' ? 'rgba(250,235,230,.95)' : o.pallor > 0.55 ? '#f6ded8' : '#e8b0a6'; g.fill();
       if (kind === 'target') { g.beginPath(); g.arc(0, 0, pr * 0.45, 0, Math.PI * 2); g.fillStyle = base; g.fill(); }
     }
+    if (o.stip) { g.fillStyle = '#3a4aa8'; for (let i = 0; i < 16; i++) { const a = R() * 6.283, q = Math.sqrt(R()) * r * 0.78; g.beginPath(); g.arc(Math.cos(a) * q, Math.sin(a) * q, Math.max(0.7, r * 0.075), 0, 6.283); g.fill(); } }
     if (o.howell) { g.beginPath(); g.arc(r * 0.35, -r * 0.3, r * 0.22, 0, Math.PI * 2); g.fillStyle = '#4b2a6b'; g.fill(); }
     g.restore();
   }
@@ -117,7 +120,7 @@
       let x = R() * W, y = R() * H, tries = 0;
       while (tries++ < 8 && spots.some(s => Math.hypot(s[0] - x, s[1] - y) < unit * 1.75)) { x = R() * W; y = R() * H; }
       spots.push([x, y]);
-      let kind = '', pallor = (o.pallor || 0.36) + (R() - 0.5) * 0.06, poly = false, howell = false;
+      let kind = '', pallor = (o.pallor || 0.36) + (R() - 0.5) * 0.06, poly = false, howell = false; const stip = !!o.stip && R() < o.stip;
       const pick = R();
       let acc = 0; const roll = (p, k) => { if (!p) return false; acc += p; return pick < acc ? (kind = k, true) : false; };
       roll(o.frag, 'frag') || roll(o.sickle, 'sickle') || roll(o.sphero, 'sphero') || roll(o.target, 'target') ||
@@ -130,7 +133,7 @@
         for (let j = 0; j < m; j++) drawRBC(g, x + Math.cos(a) * j * size * 0.75, y + Math.sin(a) * j * size * 0.75, size, {pallor, rot: a + Math.PI / 2, kind: 'oval'}, R);
         continue;
       }
-      drawRBC(g, x, y, size, {kind, pallor, poly, howell, rot: R() * Math.PI * 2}, R);
+      drawRBC(g, x, y, size, {kind, pallor, poly, howell, stip, rot: R() * Math.PI * 2}, R);
     }
     // platelets
     for (let i = 0; i < (f.plt == null ? 12 : f.plt); i++) {

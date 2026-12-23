@@ -3,6 +3,7 @@
 import {TX3} from './cases3.js?v=384';
 import {TX4} from './cases4.js?v=384';
 import {TX5} from './cases5.js?v=384';
+import {TX6} from './cases6.js?v=405';
 export const TX = {
   // ---------- assess ----------
   abc:{n:'ABCs, O2, 2 large-bore IVs, monitor', cat:'Assess', why:'Airway, breathing, two 16–18G IVs and continuous monitoring come first in any unstable patient.'},
@@ -147,5 +148,5 @@ export const TX = {
   breastsurg:{n:'Breast surgery (breast-conserving with radiotherapy, or mastectomy)', cat:'Procedures', why:'Removes the tumor with clear margins; sentinel node biopsy stages the axilla for invasive cancer.'},
   wait:{n:'Watch and wait / discharge', cat:'Assess', why:'Reassurance is right only when serious causes are excluded.'},
 };
-Object.assign(TX, TX3, TX4, TX5);
+Object.assign(TX, TX3, TX4, TX5, TX6);
 export const TX_CATS = ['Assess', 'Resuscitation', 'Uterotonics and obstetric drugs', 'Antibiotics', 'Medicines', 'Procedures'];

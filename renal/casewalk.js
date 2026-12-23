@@ -404,27 +404,49 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     drawStep(s, (now - stepT0) / 1000, prev && fadeT < 1 ? ease(fadeT) : 1, now);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); try { G.post && G.post(); } catch (e) {} ctx.restore();
   }
+  // Where the window stands when it opens on a computer, until the user moves it.
+  // - a simulator that registers `beside: '<3D stage selector>'` (brain) gets three across: 3D view, this window, side panel. The panel's vitals stay in
+  //   view while the steps play, and the simulator fits its model into the part of the stage that is left.
+  // - otherwise exactly over the side panel, so the 3D view stays free.
+  let userPos = false;
+  function home() {
+    if (!pan || userPos || innerWidth <= 900 || pan.classList.contains('winbig')) return;
+    const st = pan.style, a = document.querySelector('aside'), r = a && a.getBoundingClientRect(), side = r && r.width >= 330 && r.left > innerWidth * .45;
+    const sg = REG.beside && document.querySelector(REG.beside), s = sg && sg.getBoundingClientRect();
+    // the stage changes size as the simulator makes room for the walkthrough (the brain hides its timeline): the window follows it
+    if (sg && !sg.__cwRO && window.ResizeObserver) { sg.__cwRO = 1; new ResizeObserver(() => { if (pan.classList.contains('on')) home(); }).observe(sg); }
+    if (s && s.width >= 700 && s.height >= 420) {
+      const w = clamp(Math.round(s.width * .45), 350, 420), h = Math.min(680, Math.round(s.height - 20));
+      // a control on that edge of the stage (the brain's Hide panel tab) stays in reach
+      const tb = REG.clear && document.querySelector(REG.clear), q = tb && tb.offsetWidth ? tb.getBoundingClientRect() : null, x1 = q && q.right > s.right - 60 && q.left < s.right ? q.left : s.right;
+      Object.assign(st, {left: Math.round(x1 - w - 4) + 'px', top: Math.round(s.top + 10) + 'px', right: 'auto', bottom: 'auto', width: w + 'px', height: h + 'px'}); return;
+    }
+    Object.assign(st, {left: '', top: '', right: '', height: ''});
+    if (side) st.width = Math.min(560, Math.round(innerWidth - r.left - 12)) + 'px';
+  }
   function drag() {
     const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip');
-    const key = 'cw:pos:' + here; let sx, sy, ox, oy, ow, oh, mode = '';
-    try { const p = JSON.parse(localStorage.getItem(key) || 'null'); if (p && innerWidth > 600) Object.assign(pan.style, {left: clamp(p.l, 0, innerWidth - 120) + 'px', top: clamp(p.t, 0, innerHeight - 60) + 'px', right: 'auto', width: p.w + 'px', height: p.h + 'px'}); } catch (e) {}
-    // first time: exactly over the side panel, so the 3D view stays free
-    if (!pan.style.width && innerWidth > 900) { const a = document.querySelector('aside'), r = a && a.getBoundingClientRect(); if (r && r.width >= 330 && r.left > innerWidth * .45) pan.style.width = Math.min(560, Math.round(innerWidth - r.left - 12)) + 'px'; }
-    const save = () => { try { const r = pan.getBoundingClientRect(); localStorage.setItem(key, JSON.stringify({l: r.left, t: r.top, w: r.width, h: r.height})); } catch (e) {} };
-    const down = (e, m) => { if (innerWidth <= 600 && m === 'move') return; if (e.target.closest('button')) return; mode = m; const r = pan.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; ow = r.width; oh = r.height; pan.style.right = 'auto'; e.target.setPointerCapture?.(e.pointerId); e.preventDefault(); };
+    let sx, sy, ox, oy, ow, oh, mode = '', moved = false;
+    // The window opens in the same place on every visit (see home()). A spot it was once dragged to used to be remembered for good, so it opened
+    // differently from one computer and one day to the next. A move or resize now lasts until the page is reloaded.
+    try { localStorage.removeItem('cw:pos:' + here); } catch (e) {}
+    addEventListener('resize', () => { if (pan.classList.contains('on')) home(); });
+    const down = (e, m) => { if (innerWidth <= 600 && m === 'move') return; if (e.target.closest('button')) return; mode = m; moved = false; const r = pan.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; ow = r.width; oh = r.height; e.target.setPointerCapture?.(e.pointerId); e.preventDefault(); };
     const mv = e => {
       if (!mode) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+      // a plain click on the title bar is not a move: the window lets go of its place only once it is really dragged
+      if (!moved) { if (Math.abs(dx) + Math.abs(dy) < 4) return; moved = userPos = true; pan.style.left = ox + 'px'; pan.style.top = oy + 'px'; pan.style.right = 'auto'; }
       if (mode === 'move') { pan.style.left = clamp(ox + dx, 4 - ow + 80, innerWidth - 80) + 'px'; pan.style.top = clamp(oy + dy, 0, innerHeight - 40) + 'px'; }
       else { pan.style.width = Math.max(300, ow + dx) + 'px'; pan.style.height = Math.max(200, oh + dy) + 'px'; }
     };
-    const up = () => { if (mode) { mode = ''; save(); } };
+    const up = () => { mode = ''; };
     hd.addEventListener('pointerdown', e => down(e, 'move')); grip.addEventListener('pointerdown', e => down(e, 'size'));
     addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   }
   function open(id) {
     if (!window.CellView?.kit) { setTimeout(() => open(id), 300); return; }
     build(); id = id || (REG.current && REG.current()); if (!id) return;
-    pan.classList.add('on'); pan.classList.remove('fold'); pan.querySelector('.fd').textContent = '–'; pan._pmode();
+    pan.classList.add('on'); pan.classList.remove('fold'); pan.querySelector('.fd').textContent = '–'; pan._pmode(); home();
     if (!cur || cur.id !== id) { if (!load(id)) { close(); return; } } else { ui(); doSync(); }
     // on a phone the 3D view comes to the top, above this box, so both can be seen
     show3d();

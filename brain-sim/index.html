@@ -2912,7 +2912,7 @@ function effT(k){const S=SC;return(S.type==='bsf'&&k==='ld'?38*60:S.type==='bsf'
  trBadge('after');setTimeout(()=>{if(!TREAT.cmp)trBadge(null)},3500);CLDIRTY=DIRTY=true}}
 /* ---------- 4. global search ---------- */
 (()=>{const w=document.createElement('div');w.id='gs';w.innerHTML='<input id="gsq" type="search" placeholder="Search scenarios, structures, views, treatments…" autocomplete="off"><div id="gsr"></div>';const box=$('#sugbox');box.parentNode.insertBefore(w,box);
- const st=document.createElement('style');st.textContent=`#gs{position:relative;margin:0 0 10px}#gsq{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:inherit;font:inherit;font-size:16px}
+ const st=document.createElement('style');st.textContent=`/* the floating Simulators button sits on the end of the search box while the 3D view's own top bar is hidden (Step by step): the words stop before it */@media(min-width:961px){body:has(#simnavfl.on) #gsq{padding-right:130px}}#gs{position:relative;margin:0 0 10px}#gsq{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:inherit;font:inherit;font-size:16px}
 #gsr{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:52vh;overflow:auto;background:var(--bg,#111820);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0006}
 #gsr button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;padding:9px 12px;cursor:pointer;min-height:40px}#gsr button:hover,#gsr button:focus{background:var(--chip)}#gsr small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}`;document.head.appendChild(st)})();
 const XVN={whole:'Whole brain',med:'Medial surface, midline cut (left)',medR:'Medial surface, midline cut (right)',base:'Base of the brain and cranial nerves',deep:'Deep structures',bscb:'Brainstem and cerebellum',vess:'Vessels and sinuses',hern:'Herniation view'};
@@ -4126,10 +4126,10 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="cases5.js?v=382" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
 <script type="text/x-brainwait" src="cases7.js?v=404" defer></script>
-<script type="text/x-brainwait" src="cases8.js?v=405" defer></script>
-<script type="text/x-brainwait" src="cases9.js?v=405" defer></script>
+<script type="text/x-brainwait" src="cases8.js?v=406" defer></script>
+<script type="text/x-brainwait" src="cases9.js?v=406" defer></script>
 <script type="text/x-brainwait" src="mixlab.js?v=404" defer></script>
-<script type="text/x-brainwait" src="bleedsize.js?v=405" defer></script>
+<script type="text/x-brainwait" src="bleedsize.js?v=406" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
@@ -4142,7 +4142,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="qzcount.js?v=382" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="txclear.js?v=405" defer></script>
+<script type="text/x-brainwait" src="txclear.js?v=406" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=241" defer></script>
 <script type="text/x-brainwait" src="devinfo.js?v=242" defer></script>
 <script type="module" src="cutaway.js?v=330" data-sim="brain-sim" data-three="../nervous-system/"></script>
@@ -4154,7 +4154,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="mixui.js?v=402" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=305" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=403" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=405" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=370" data-sim="brain-sim" defer></script>
 <script src="../casetab.js?v=370" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="ddxdata.js?v=402" defer></script>
@@ -4166,14 +4166,14 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="bpatients.js?v=402"></script>
 <script type="text/x-brainwait" src="bvitals.js?v=399"></script>
 <script type="text/x-brainwait" src="clinplus.js?v=305"></script>
-<script type="text/x-brainwait" src="../casewalk.js?v=401"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=404"></script>
+<script type="text/x-brainwait" src="../casewalk.js?v=405"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=405"></script>
 <script type="text/x-brainwait" src="walktx.js?v=399"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=368"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=360"></script>
 <script type="text/x-brainwait" src="tidy.js?v=369"></script>
-<script type="text/x-brainwait" src="cutreal.js?v=405"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=402"></script>
+<script type="text/x-brainwait" src="cutreal.js?v=406"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=405"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=402"></script>
 <script type="module" src="mol3d.js?v=372" data-sim="brain-sim" data-three="../nervous-system/"></script>
 </body></html>
