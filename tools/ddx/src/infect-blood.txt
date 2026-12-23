@@ -1,0 +1,70 @@
+# Whole-body infections in the blood simulator (2026-12-23)
+## feverplt | Fever and low platelets after the tropics
+@ blood: dengue
+- !Falciparum malaria | Do a film in everyone. Hemolysis, low glucose, no rise in hematocrit.
+- Typhoid fever | Fever for over a week in steps, slow pulse, normal hematocrit.
+- Chikungunya | Severe joint pain in hands and feet, platelets nearly normal, no leak.
+- !Leptospirosis | Flood water, red eyes, sore calves, jaundice and kidney injury.
+- !Bacterial sepsis | High procalcitonin, high neutrophils, a source.
+- !Viral hemorrhagic fever | Outbreak area within 21 days: isolate first.
+= NS1 antigen or PCR, with a hematocrit that rises as platelets fall.
+* The danger begins when the fever ends.
+## longfever | Fever for two weeks after South Asia
+@ blood: typhoid
+- !Malaria | Fever can be daily; films three times.
+- Dengue | Over within a week, low platelets, rash.
+- Hepatitis A or E | ALT in the thousands, jaundice.
+- !Tuberculosis | Weeks to months, weight loss, night sweats; chest film.
+- Amebic liver abscess | Pain under the right ribs, high neutrophils, one hole in the liver.
+- Rickettsial disease | Eschar or rash; responds to doxycycline in 2 days.
+= Salmonella Typhi in blood or marrow culture.
+* Normal white cells, no eosinophils and a slow pulse in someone very ill.
+## batbite | Bat, raccoon or dog contact
+@ blood: rabies
+- Bat in another room, or an adult awake and sure of no contact | No exposure. No treatment.
+- Healthy dog or cat that bit | Watch the animal for 10 days before deciding.
+- Bite infection | Cat bites swell within a day (Pasteurella): amoxicillin-clavulanate.
+- !Tetanus | Jaw and back spasms with a clear mind; vaccine status.
+- !Encephalitis from herpes | Fever, confusion, seizures without fear of water: acyclovir at once.
+= A bat with a sleeping person, a child or someone who cannot tell counts as exposure unless the bat tests negative.
+* There is no useful blood test before symptoms.
+## vhf | Fever after an outbreak area
+@ blood: ebola
+- !Malaria | The most common cause; test at the same time.
+- Typhoid fever | Slower start, constipation more than diarrhea.
+- !Marburg virus disease | Same picture; caves and fruit bats. The Ebola antibodies do not work.
+- Lassa fever | West Africa, rodents, sore throat, later deafness; ribavirin is used.
+- !Meningococcal sepsis | Purple rash in hours; ceftriaxone now.
+- Cholera or severe gastroenteritis | Watery loss without fever or bleeding.
+= PCR on blood taken 72 hours or more after the first symptom.
+* Identify, isolate, inform, before the first tube of blood.
+## livercyst | Cyst in the liver
+@ blood: hydatid
+- Simple cyst | Thin wall, clear, no walls inside; no treatment.
+- !Bacterial abscess | Fever, high CRP, pain, irregular wall.
+- Amebic abscess | Fever, travel, one cavity with brown fluid; metronidazole.
+- Cystic tumor | Thick walls and solid parts, usually a woman over 40.
+- Polycystic liver | Many cysts, also in the kidneys, in the family.
+- !Alveolar echinococcosis | Solid, ragged mass like a cancer; fox tapeworm, Alaska and the Midwest.
+= Daughter cysts or a floating membrane on ultrasound, with antibodies.
+* Do not needle it before you have thought of this.
+## feverpancyto | Fever with low counts and weak immunity
+@ blood: histo
+- !Miliary tuberculosis | Same picture; test for both, especially on a TNF blocker.
+- !Hemophagocytic lymphohistiocytosis | Low fibrinogen, high triglycerides; can be triggered by this infection.
+- !Lymphoma or leukemia | Blasts, nodes, marrow biopsy.
+- Methotrexate toxicity | Mouth sores, big red cells, poor kidney function.
+- Blastomycosis | Lung with warty skin sores and bone; broad-based buds. Great Lakes and Mississippi.
+- Coccidioidomycosis | Arizona and California deserts; eosinophils, sore shins, meningitis.
+= Histoplasma antigen, or yeasts inside macrophages.
+* Ask three questions: where have you lived, what have you cleaned out, what do you take?
+## tickhemo | Fever and hemolysis in tick season
+@ blood: babesia
+- !Malaria | Travel; pigment and banana shapes on the film.
+- Anaplasmosis or ehrlichiosis | Low white cells and platelets, high liver tests, no hemolysis; doxycycline.
+- !TTP | Fragments on the film, mind affected, no parasites.
+- Autoimmune hemolysis | Spherocytes, direct antiglobulin test positive, no fever.
+- !Sepsis without a spleen | Hours, not days; ceftriaxone at once.
+- Clostridial hemolysis | Falls within hours, gas, near-zero hemoglobin.
+= Rings or a Maltese cross inside red cells, or PCR.
+* Same tick, three germs: look for Lyme and anaplasmosis too.
