@@ -4,9 +4,9 @@
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {THREE} from './core.js?v=383';
-import {OrbitControls} from './OrbitControls.js?v=383';
-import {CUT} from './cutspecs.js?v=383';
+import {THREE} from './core.js?v=384';
+import {OrbitControls} from './OrbitControls.js?v=384';
+import {CUT} from './cutspecs.js?v=384';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
@@ -232,10 +232,10 @@ function drawLabels() {
   if (el.dataset.k !== st.k + R3.labels.length) { el.dataset.k = st.k + R3.labels.length; el.innerHTML = R3.labels.map(([t]) => `<div class="cl">${esc(t)}</div>`).join(''); }
   const used = [];
   R3.labels.forEach(([t, p], i) => { const d = el.children[i]; if (!d) return; const [x, y, ok] = project(p); const on = hl && hl.includes(t);
-    d.classList.toggle('hl', !!on); const w = Math.min(R3.w * 0.5, t.length * 6.4 + 14);
-    let lx = Math.max(w / 2 + 2, Math.min(R3.w - w / 2 - 2, x + w / 2 + 6)), ly = y;
-    if (!ok || x < -20 || x > R3.w + 20 || y < 8 || y > R3.h - 8 || used.some(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 && Math.abs(r[1] - ly) < 17)) { d.style.display = 'none'; return; }
-    used.push([lx, ly, w]); d.style.display = ''; d.style.left = lx + 'px'; d.style.top = ly + 'px'; });
+    d.classList.toggle('hl', !!on); d.style.display = ''; const w = d.offsetWidth || Math.min(R3.w * 0.5, t.length * 6.4 + 14), h = d.offsetHeight || 17;
+    let lx = Math.max(w / 2 + 2, Math.min(R3.w - w / 2 - 2, x + w / 2 + 6)), ly = Math.max(h / 2 + 2, Math.min(R3.h - h / 2 - 2, y));
+    if (!ok || x < -20 || x > R3.w + 20 || y < 8 || y > R3.h - 8 || used.some(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 + 2 && Math.abs(r[1] - ly) < (r[3] + h) / 2 + 1)) { d.style.display = 'none'; return; }
+    used.push([lx, ly, w, h]); d.style.display = ''; d.style.left = lx + 'px'; d.style.top = ly + 'px'; });
 }
 function pick(e) {
   if (st.body.active()) { st.body.pick(e); return; }
@@ -288,7 +288,7 @@ export function openCut(k, popup) {
 .cutwrap{position:relative;aspect-ratio:4/3;max-height:58vh;border-radius:10px;overflow:hidden;background:#0b1218;touch-action:none}
 .cutwrap canvas{width:100%;height:100%;display:block}
 .cutlab{position:absolute;inset:0;pointer-events:none}
-.cutlab .cl{position:absolute;transform:translate(-50%,-50%);font:600 11.5px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.78);border:1px solid rgba(110,200,240,.45);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.cutlab .cl{position:absolute;transform:translate(-50%,-50%);font:600 11.5px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.78);border:1px solid rgba(110,200,240,.45);border-radius:6px;padding:1px 6px;width:max-content;max-width:48%;text-align:center}
 .cutlab .cl.hl{background:#1d4a5a;border-color:#ffd166;color:#fff3c4}
 .cuthint{position:absolute;left:8px;bottom:6px;color:#9ab;pointer-events:none}
 .cutnav{margin:6px 0;align-items:center;flex-wrap:wrap;gap:4px}#cutn{min-width:48px;text-align:center}

@@ -158,6 +158,12 @@ aside.panel>#gs{order:-3}aside.panel>.tabs{order:-2}aside.panel>.sdock{order:-1}
 #p-clin.on>#clin>*{order:5;flex:0 0 100%;max-width:100%;min-width:0}
 #p-clin.on>#clin>.sum:first-child{order:-1;margin:2px 0 12px}
 #sugbox.sgf{padding:5px 8px!important;margin:8px 0 0!important}#sugbox.sgf .sgh{flex-wrap:nowrap!important;font-size:12.5px!important;gap:6px!important}
-#sugbox.sgf .sgh>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sugbox.sgf .sgh button{flex:none;white-space:nowrap}
+/* the slice box: its name sits above the picture on as many lines as it needs; scan buttons wrap inside the picture */
+#sllab{top:auto!important;bottom:calc(100% + 4px);max-width:calc(100% - 98px)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2;color:#dbe6ee!important;background:rgba(8,12,16,.78);border-radius:6px;padding:1px 6px;box-sizing:border-box}
+#imgrow{max-width:calc(100% - 8px);flex-wrap:wrap!important}
+/* part info box: never taller than the picture area, and full width on phones */
+#selbar{box-sizing:border-box;max-height:calc(100% - 70px);overflow-y:auto}
+@media(max-width:600px){#selbar:not([data-rw]):not([data-moved]){left:8px!important;right:8px!important;width:auto!important;max-width:none!important;transform:none!important;top:48px!important;max-height:calc(100% - 56px)}#slbox #sllab{max-width:calc(100vw - 90px)!important;width:max-content}#slbox #slBig{top:4px!important;right:auto!important;left:calc(100% + 6px)}}
+#sugbox.sgf .sgh>span{flex:1 1 auto;min-width:0;line-height:1.25}#sugbox.sgf .sgh button{flex:none;white-space:nowrap}
 `;document.head.appendChild(css);
 })();

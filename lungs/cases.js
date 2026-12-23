@@ -1,8 +1,8 @@
-import {MORE} from './cases2.js?v=383';
-import {MORE3} from './cases3.js?v=383';
-import {MORE4} from './cases4.js?v=383';
-import {MORE5} from './cases5.js?v=383';
-import {MORE6} from './cases6.js?v=383';
+import {MORE} from './cases2.js?v=384';
+import {MORE3} from './cases3.js?v=384';
+import {MORE4} from './cases4.js?v=384';
+import {MORE5} from './cases5.js?v=384';
+import {MORE6} from './cases6.js?v=384';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).

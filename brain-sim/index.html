@@ -69,7 +69,7 @@ textarea:focus,input:focus-visible,select:focus-visible,button:focus-visible{out
 .vit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .vit div{background:var(--chip);border-radius:10px;padding:8px 10px}
 .vit small{display:block;font-size:12px;color:var(--mute)}
-.vit strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vit strong{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:break-word}.vit strong.lt{font-size:14.5px}
 .vit .bad strong{color:#e0475b}.vit .warn strong{color:#d98a12}
 .pup{display:flex;gap:18px;align-items:center;margin-top:8px;font-size:13px;color:var(--mute)}
 .pup span{display:flex;align-items:center;gap:6px}
@@ -1158,7 +1158,7 @@ function deficits(sym){const out=[];for(let r=0;r<RN;r++){const s=sym[r];if(s<0.
 const mL=x=>x<10?x.toFixed(1):x.toFixed(0);
 function fmtT(t){const S=SC;if(!S)return'';if(S.unitMin===1){const h=Math.floor(t/60),m=Math.round(t%60);return(h?h+' h ':'')+m+' min'}if(S.unitMin===60)return(Math.round(t*10)/10)+' h';return'Day '+(Math.round(t*10)/10)}
 function flag(ok,txt){return`<span class="flag ${ok===true?'ok':ok===false?'no':'mid'}">${esc(txt)}</span>`}
-function vitBox(lbl,val,cls){return`<div class="${cls||''}"><small>${esc(lbl)}</small><strong>${esc(val)}</strong></div>`}
+function vitBox(lbl,val,cls){return`<div class="${cls||''}"><small>${esc(lbl)}</small><strong${String(val).length>13?' class="lt"':''}>${esc(val)}</strong></div>`}
 function pupils(){const S=SC;let L=3,R=3,rl='reactive',rr='reactive';if(!S)return[L,R,rl,rr];const sym=symNow();
  if(S.kind==='hern'||S.kind==='ich'){const m=massNow();const ip=m.side===1?'L':'R';if(m.central>0.35){L=R=4.5;rl=rr='mid-position, fixed'}else if(m.central>0.12){L=R=2.5;rl=rr='small, reactive'}
   if(m.uncal>0.15&&m.side){const big=m.uncal>0.45;if(ip==='L'){L=big?6.5:4.5;rl=big?'fixed (CN III)':'sluggish (CN III)'}else{R=big?6.5:4.5;rr=big?'fixed (CN III)':'sluggish (CN III)'}}
@@ -1942,8 +1942,8 @@ const _startT=start;start=function(o){_startT(o);if(o.type==='diffuse')$('#sub')
 const _resetT=reset;reset=function(){_resetT();tourClose();setAngio(false);$('#tourGo').style.display='none';VXSIG='x';vxSync()};
 </script>
 <script type="text/x-brainwait">/* ===== mobile.js: enlarge button for slices, phone layout ===== */
-(()=>{const b=document.createElement('button');b.className='vb sm';b.id='slBig';b.textContent='⤢ Enlarge';b.style.cssText='position:absolute;right:0;top:-32px;pointer-events:auto';
- b.onclick=()=>{SLBIG=!SLBIG;b.textContent=SLBIG?'⤡ Smaller':'⤢ Enlarge'};$('#slbox').appendChild(b);$('#sllab').style.maxWidth='calc(100% - 100px)';$('#sllab').style.overflow='hidden';
+(()=>{const b=document.createElement('button');b.className='vb sm';b.id='slBig';b.textContent='⤢ Enlarge';b.style.cssText='position:absolute;right:0;top:-32px;pointer-events:auto;white-space:nowrap';
+ b.onclick=()=>{SLBIG=!SLBIG;b.textContent=SLBIG?'⤡ Smaller':'⤢ Enlarge'};$('#slbox').appendChild(b);
  const st=document.createElement('style');st.textContent=`
 @media(max-width:600px){
  .viewer{height:auto!important;min-height:0!important}
@@ -4111,7 +4111,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="partsimg.js?v=1i9" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../organparts.js?v=241" defer></script>
-<script type="text/x-brainwait" src="qx.js?v=383" defer></script>
+<script type="text/x-brainwait" src="qx.js?v=384" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=214i1" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=214" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=332" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=382" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=214" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
@@ -4119,13 +4119,13 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases2.js?v=383" defer></script>
+<script type="text/x-brainwait" src="cases2.js?v=384" defer></script>
 <script type="text/x-brainwait" src="cases3.js?v=382" defer></script>
-<script type="text/x-brainwait" src="cases4.js?v=383" defer></script>
+<script type="text/x-brainwait" src="cases4.js?v=384" defer></script>
 <script type="text/x-brainwait" src="cases5.js?v=382" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
-<script type="text/x-brainwait" src="cases7.js?v=383" defer></script>
-<script type="text/x-brainwait" src="cases8.js?v=383" defer></script>
+<script type="text/x-brainwait" src="cases7.js?v=384" defer></script>
+<script type="text/x-brainwait" src="cases8.js?v=384" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
@@ -4149,7 +4149,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=305" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=383" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=384" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=370" data-sim="brain-sim" defer></script>
 <script src="../casetab.js?v=370" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="ddxdata.js?v=360" defer></script>

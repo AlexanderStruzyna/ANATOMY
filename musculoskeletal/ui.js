@@ -2,7 +2,7 @@ import * as C from './core.js?v=282';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=282';
 import {buildIndex, search, esc, highlight} from './search.js?v=282';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=383';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=384';
 import {MSKPT} from './mskpatients.js?v=282';
 import {INFO, infoFor} from './anatomy.js?v=282';
 import {describe, story, viewsFor} from './views.js?v=282';
@@ -392,7 +392,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=282')).then(() => import('./quiz.js?v=383')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=282'));
+import('./explore.js?v=282').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=282')).then(() => import('./quiz.js?v=384')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=282'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

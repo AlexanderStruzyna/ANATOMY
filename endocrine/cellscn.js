@@ -120,7 +120,7 @@ S.push({id: 'hpa-organ', sim: 'endocrine', lv: 'Organ', title: 'Cutaway: the str
     if (G.tx > .05) G.flow(6, 9, u => [400 + u * 200, 540], .4, (x, y) => G.ion(x, y, 'HC', '#7af0a0', 12, G.tx));
     const map = Math.round(85 - crisis * 35), na = Math.round(140 - crisis * 12), k = (4.2 + crisis * 1.6).toFixed(1), glu = Math.round(100 - crisis * 40);
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(220, 470, 210, 115);
-    G.text(235, 495, 'MAP ' + map + (crisis > .3 ? ' on norepi' : ''), {al: 'left', fs: 16, col: map < 65 ? '#ff6060' : '#5fe08a'}); G.text(235, 523, 'Na⁺ ' + na + '  K⁺ ' + k, {al: 'left', fs: 16, col: crisis > .3 ? '#ffb03a' : '#5fe08a'});
-    G.text(235, 551, 'Glucose ' + glu, {al: 'left', fs: 16, col: glu < 70 ? '#ff6060' : '#5fe08a'}); G.text(235, 576, 'ACTH ' + (crisis > .3 ? 'very high (primary)' : 'normal'), {al: 'left', fs: 13});
+    G.text(235, 495, 'MAP ' + map + (crisis > .3 ? ' on norepi' : ''), {al: 'left', fs: 16, col: map < 65 ? '#ff6060' : '#5fe08a', box: [224, 481, 428, 508]}); G.text(235, 523, 'Na⁺ ' + na + '  K⁺ ' + k, {al: 'left', fs: 16, col: crisis > .3 ? '#ffb03a' : '#5fe08a', box: [224, 509, 428, 536]});
+    G.text(235, 551, 'Glucose ' + glu, {al: 'left', fs: 16, col: glu < 70 ? '#ff6060' : '#5fe08a', box: [224, 537, 428, 564]}); G.text(235, 576, 'ACTH ' + (crisis > .3 ? 'very high (primary)' : 'normal'), {al: 'left', fs: 13, box: [224, 562, 428, 589]});
   }});
 })();

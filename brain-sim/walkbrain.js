@@ -494,13 +494,12 @@
     if (p.tube) { c.strokeStyle = '#e8f4ff'; c.lineWidth = 9; c.beginPath(); c.moveTo(hx + 6, hy + 78); c.quadraticCurveTo(hx + 60, hy + 110, hx + 150, hy + 100); c.stroke(); }
     if (p.neck) { c.strokeStyle = '#ffe066'; c.lineWidth = 4; c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(hx - 60 + i * 24, 352 + (i % 2 ? 10 : -10)); c.stroke(); }
     if (G.lab) { G.text(hx - 150, 70, 'Patient\'s right', {fs: 13, col: '#8fa0b0'}); G.text(hx + 150, 70, 'Patient\'s left', {fs: 13, col: '#8fa0b0'});
-      if (p.say) { const nar = (G.fk || 1) > 1.2, sw = Math.max(230, String(p.say).length * 8.4 * (G.fk || 1) + 28), sh = 30 + 14 * (G.fk || 1), sx = nar ? Math.max(16, hx - sw / 2) : hx + 60, sy = nar ? hy + 172 : hy + 100; c.fillStyle = 'rgba(240,244,248,.94)'; c.beginPath(); c.roundRect ? c.roundRect(sx, sy, sw, sh, 12) : c.rect(sx, sy, sw, sh); c.fill(); G.text(sx + sw / 2, sy + sh / 2 + 1, p.say, {fs: 15, col: '#18222c'}); }
+      if (p.say) { const nar = (G.fk || 1) > 1.2, sw = Math.min(560, Math.max(230, String(p.say).length * 8.4 * (G.fk || 1) + 28)), sh = 30 + 14 * (G.fk || 1), sx = nar ? Math.max(16, hx - sw / 2) : hx + 60, sy = nar ? hy + 172 : hy + 100; c.fillStyle = 'rgba(240,244,248,.94)'; c.beginPath(); c.roundRect ? c.roundRect(sx, sy, sw, sh, 12) : c.rect(sx, sy, sw, sh); c.fill(); G.text(sx + sw / 2, sy + sh / 2 + 1, p.say, {fs: 15, col: '#18222c'}); }
       if (p.neck) G.text(hx, 404, 'Stiff neck', {fs: 14, col: '#ffe066'});
-      const fk = G.fk || 1, bx = fk > 1.2 ? 505 : 560, bw = 985 - bx, maxc = Math.max(18, Math.floor((bw - 26) / (14.5 * fk * .5))), maxl = fk > 1.2 ? 3 : 2, lh = 18.5 * fk; let yy = 96;
-      (p.signs || []).slice(0, 6).forEach((s, i) => { const lines = ['']; for (const w of String(s).split(' ')) { const L = lines[lines.length - 1]; if (!L || (L + ' ' + w).length <= maxc) lines[lines.length - 1] = L ? L + ' ' + w : w; else lines.push(w); }
-        if (lines.length > maxl) { lines.length = maxl; lines[maxl - 1] = lines[maxl - 1].slice(0, maxc - 1) + '…'; } const bh = lines.length * lh + 14; if (yy + bh > 548) return;
+      const fk = G.fk || 1, bx = fk > 1.2 ? 505 : 560, bw = 985 - bx, F = fitRows(G, (p.signs || []).slice(0, 6), bw - 26, 14.5, 452, 24), lh = F.lh; let yy = 96;
+      F.rows.forEach((lines, i) => { const bh = lines.length * lh + 14;
         const a = G.k(.5 + i * .45, 1 + i * .45); c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.88)'; c.strokeStyle = '#3a5566'; c.fillRect(bx, yy, bw, bh); c.strokeRect(bx, yy, bw, bh); c.restore();
-        lines.forEach((l, j) => G.text(bx + 13, yy + 7 + lh * (j + .5), l, {fs: 14.5, al: 'left', a, col: '#e6eef4'})); yy += bh + 10; });
+        lines.forEach((l, j) => G.text(bx + 13, yy + 7 + lh * (j + .5), l, {fs: F.fs, raw: 1, al: 'left', a, col: '#e6eef4'})); yy += bh + 10; });
       const sc = []; if (p.gcs != null) sc.push('GCS ' + p.gcs); if (p.nihss != null) sc.push('NIHSS ' + p.nihss); if (sc.length) G.text(hx, 560, sc.join('   ·   '), {fs: 22, col: '#ffe066', w: 800});
       title(G, p.title || 'What you find at the bedside'); }
   };
@@ -757,16 +756,18 @@
     if ((G.fk || 1) <= 1.2) G.text(500, 566, 'Re-level a drain or pressure transducer to the ear every time the bed moves', {fs: 15, col: '#b9c9d6', a: G.k(3.6, 4.6)});
     title(G, 'Head of bed ' + deg + '°, head in the midline');
   };
+  // rows of words for a list of boxes: whole sentences, the size going down until all of them fit the height (nothing cut, no box left out)
+  const fitRows = (G, items, w, fs, h, pad) => { const c = G.ctx; let f = Math.round(fs * (G.fk || 1)), rows; c.save();
+    for (;; f--) { c.font = `600 ${f}px system-ui,sans-serif`; rows = items.map(s => { const L = []; let ln = ''; for (const q of String(s).split(' ')) { const t = ln ? ln + ' ' + q : q; if (ln && c.measureText(t).width > w) { L.push(ln); ln = q; } else ln = t; } L.push(ln); return L; }); if (f <= 12 || rows.reduce((a, L) => a + L.length * f * 1.26 + pad, 0) <= h) break; }
+    c.restore(); return {rows, fs: f, lh: f * 1.26}; };
   // a care bundle or a test: big icon and steps ticking in. p.icon, p.items [..], p.title
   A.b_check = (G, p) => {
     const c = G.ctx, items = (p.items || []).slice(0, 5), fk = G.fk || 1, nar = fk > 1.2, bx = nar ? 235 : 340, bw = 975 - bx - (nar ? 0 : 15), ix = nar ? 118 : 170; G.bg('#141c26', '#06090d');
     G.text(ix, 290, p.icon || '✅', {fs: nar ? 150 : 130, raw: 1}); G.glow(ix, 290, nar ? 130 : 170, '#5fd0ff', .18 + .08 * G.pulse(.5));
-    const maxc = Math.max(20, Math.floor((bw - 78) / (15.5 * fk * .5))), lh = 20 * fk;
-    const wrap = maxl => items.map(s => { const L = ['']; for (const w of String(s).split(' ')) { const q = L[L.length - 1]; if (!q || (q + ' ' + w).length <= maxc) L[L.length - 1] = q ? q + ' ' + w : w; else L.push(w); } if (L.length > maxl) { L.length = maxl; L[maxl - 1] = L[maxl - 1].slice(0, maxc - 1) + '…'; } return L; });
-    let rows = wrap(nar ? 3 : 2); const tot = r => r.reduce((a, L) => a + L.length * lh + 26, 0); if (tot(rows) > 470) rows = wrap(2);
-    const gap = nar ? 10 : Math.max(10, Math.min(18, (470 - tot(rows)) / Math.max(1, rows.length - 1) + 10)); let y = nar ? 96 : 120;
-    rows.forEach((L, i) => { const a = G.k(.5 + i * .8, 1.1 + i * .8), bh = Math.max(nar ? 0 : 70, L.length * lh + 16); if (y + bh > 590) return; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.88)'; c.strokeStyle = '#3a5566'; c.fillRect(bx, y, bw, bh); c.strokeRect(bx, y, bw, bh); c.restore();
-      G.text(bx + 30, y + bh / 2, '✓', {fs: 24, col: '#5fe08a', a, w: 800}); L.forEach((l, j) => G.text(bx + 62, y + bh / 2 + lh * (j - (L.length - 1) / 2) + 1, l, {fs: 15.5, al: 'left', a, col: '#e6eef4'})); y += bh + gap; });
+    const F = fitRows(G, items, bw - 78, 15.5, 494, 26), rows = F.rows, lh = F.lh, used = rows.reduce((a, L) => a + L.length * lh + 26, 0);
+    const gap = Math.max(6, Math.min(18, (494 - used) / Math.max(1, rows.length - 1))); let y = nar ? 92 : 96;
+    rows.forEach((L, i) => { const a = G.k(.5 + i * .8, 1.1 + i * .8), bh = L.length * lh + 20; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.88)'; c.strokeStyle = '#3a5566'; c.fillRect(bx, y, bw, bh); c.strokeRect(bx, y, bw, bh); c.restore();
+      G.text(bx + 30, y + bh / 2, '✓', {fs: 24, col: '#5fe08a', a, w: 800}); L.forEach((l, j) => G.text(bx + 62, y + bh / 2 + lh * (j - (L.length - 1) / 2) + 1, l, {fs: F.fs, raw: 1, al: 'left', a, col: '#e6eef4'})); y += bh + gap; });
     title(G, p.title || '');
   };
   // replay one of the existing close-up scenes (cellscn.js, devscn.js) up to step p.at; p.tx plays its treatment

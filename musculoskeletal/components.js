@@ -6,7 +6,7 @@ window.ORGAN_PARTS = {
  groups:[
  ['Gross parts', [
   ['Diaphysis', 'Shaft: a tube of thick compact bone around the medullary cavity.', 'Resists bending and torsion.', 'Femoral shaft fractures can lose 1 to 1.5 L of blood; fat embolism after long-bone fractures.'],
-  ['Metaphysis', 'Flared zone between shaft and growth plate, rich in trabecular bone and vessels.', 'Growth and remodelling.', 'Commonest site of osteomyelitis in children and of primary bone tumors (osteosarcoma).'],
+  ['Metaphysis', 'Flared zone between shaft and growth plate, rich in trabecular bone and vessels.', 'Growth and remodeling.', 'Commonest site of osteomyelitis in children and of primary bone tumors (osteosarcoma).'],
   ['Epiphysis', 'End of the bone under articular cartilage.', 'Forms the joint.', 'Avascular necrosis of the femoral head after intracapsular hip fracture.'],
   ['Physis (growth plate)', 'Cartilage disc between epiphysis and metaphysis until skeletal maturity.', 'Lengthens bone by endochondral ossification.', 'Salter-Harris fractures; slipped capital femoral epiphysis in adolescents.', 'growth plate histology'],
   ['Periosteum', 'Fibrous outer layer and inner cambium of bone-forming cells; richly innervated.', 'Supplies blood, forms callus, anchors tendons.', 'Very pain-sensitive: why fractures hurt; thick in children (greenstick fractures, fast healing). Subperiosteal abscess.'],
@@ -16,7 +16,7 @@ window.ORGAN_PARTS = {
  ]],
  ['Microscopic structure', [
   ['Compact (cortical) bone', 'Dense bone, about 80% of skeletal mass.', 'Strength.', 'Thins with age and steroids.'],
-  ['Osteon (Haversian system)', 'Concentric lamellae around a central canal with a vessel and nerve.', 'Structural unit of compact bone.', 'Remodelling units replace osteons after microdamage (stress fractures when outpaced).', 'osteon'],
+  ['Osteon (Haversian system)', 'Concentric lamellae around a central canal with a vessel and nerve.', 'Structural unit of compact bone.', 'Remodeling units replace osteons after microdamage (stress fractures when outpaced).', 'osteon'],
   ['Volkmann canals', 'Transverse channels linking Haversian canals and periosteum.', 'Carry vessels across.'],
   ['Trabecular (cancellous) bone', 'Lattice of struts aligned along stress lines (Wolff law), filled with marrow.', 'Light strength; high turnover.', 'Lost first in osteoporosis: vertebral compression and distal radius fractures.', 'trabecular bone'],
   ['Lamellae and lacunae', 'Layers of collagen and hydroxyapatite with small spaces holding osteocytes.', 'Composite strength.'],
@@ -25,7 +25,7 @@ window.ORGAN_PARTS = {
  ]],
  ['Cells', [
   ['Osteoblasts', 'Cuboidal cells on bone surfaces.', 'Lay down osteoid and mineralize it; make alkaline phosphatase.', 'Raised ALP in healing fractures, Paget disease and metastases; teriparatide stimulates them.'],
-  ['Osteocytes', 'Osteoblasts trapped in lacunae; the most numerous bone cells.', 'Sense strain, control remodelling (sclerostin, RANKL), regulate phosphate (FGF23).', 'Romosozumab blocks sclerostin.'],
+  ['Osteocytes', 'Osteoblasts trapped in lacunae; the most numerous bone cells.', 'Sense strain, control remodeling (sclerostin, RANKL), regulate phosphate (FGF23).', 'Romosozumab blocks sclerostin.'],
   ['Osteoclasts', 'Large multinucleated cells in resorption pits (Howship lacunae), from monocytes.', 'Resorb bone with acid and enzymes.', 'Bisphosphonates and denosumab (anti-RANKL) inhibit them; giant cell tumor; hypercalcemia of malignancy.', 'osteoclast histology'],
   ['Hematopoietic stem cells', 'In red marrow.', 'Make all blood cells.', 'Marrow failure, leukemia; G-CSF mobilizes stem cells.'],
  ]],
@@ -33,7 +33,7 @@ window.ORGAN_PARTS = {
   ['Hematoma and inflammation', 'Days 0 to 5.', 'Clot and inflammatory cells start repair.', 'NSAIDs may slow healing slightly; smoking and diabetes delay union.'],
   ['Soft callus', 'Weeks 1 to 3: fibrocartilage bridges the gap.', 'Stabilizes the fracture.'],
   ['Hard callus', 'Weeks 3 to 12: woven bone replaces cartilage.', 'Clinical union.', 'Visible on X-ray; non-union if no progress by about 6 months.'],
-  ['Remodelling', 'Months to years: woven bone becomes lamellar bone.', 'Restores shape.', 'Children remodel angulation well.'],
+  ['Remodeling', 'Months to years: woven bone becomes lamellar bone.', 'Restores shape.', 'Children remodel angulation well.'],
  ]],
 ]},
 

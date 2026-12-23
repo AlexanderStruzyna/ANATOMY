@@ -149,7 +149,7 @@
       const ctx = G.ctx;
       // platelet surface along the bottom
       G.membrane(60, 520, 940, 520, {th: 28, core: 'rgba(230,200,120,.25)', head: '#e0b45a'});
-      G.text(500, 566, 'activated platelet surface \u00b7 phospholipid + calcium', {fs: 14, col: '#c8b78a'});
+      G.text(500, 566, 'activated platelet surface \u00b7 phospholipid + calcium', {fs: 14, col: '#c8b78a', a: 1 - G.on(5)});
       const A = G.on(0), B = G.on(1), C = G.on(2), D = G.on(3), E = G.on(4), F = G.on(5);
       // initiation
       chip(G, 150, 120, 'TF + VIIa', {a: A, col: '#6b3f8a', edge: '#c9a8e8', glow: G.step === 0});
@@ -581,7 +581,7 @@
       if (G.step === 1) G.flow(10, 3, u => [700 + G.hash(u * 30) * 120, 60 + u * 180], .4, (x, y, i, u) => G.ion(x, y, 'A', '#ffd166', 9, 1 - u));
       if (G.step === 2) G.flow(10, 5, u => [500 + G.hash(u * 30) * 120, 60 + u * 180], .4, (x, y, i, u) => G.ion(x, y, 'Cl', '#8fd4e8', 10, 1 - u));
       G.text(500, 70, 'Na ' + na + ' \u2212 Cl ' + cl + ' \u2212 HCO\u2083 ' + hco3 + '  =  gap ' + gap, {fs: 22, col: '#e8f6fa'});
-      G.text(500, 104, mode === 'gap' ? 'wide gap: an acid came in and left its anion behind' :
+      G.text(500, 520, mode === 'gap' ? 'wide gap: an acid came in and left its anion behind' :
         mode === 'cl' ? 'normal gap: bicarbonate was lost and chloride filled the space' : 'normal: the gap is mostly albumin', {fs: 16, col: mode === 'gap' ? '#ffd166' : '#cfe3ee'});
       if (G.on(3) > .1) {
         chip(G, 160, 520, 'albumin 2 g/dL', {a: G.on(3), col: '#4a4a6a', edge: '#b0b0e8'});
@@ -872,11 +872,11 @@
       }
       if (G.on(4) > .1) {
         G.bar(60, 300, 34, 150, G.tx > .3 ? .8 : .12, '#7fd6e8', 'retics');
-        G.text(500, 46, 'A marrow that can answer lifts the reticulocytes in 3 to 5 days', {fs: 16, col: '#7fd6e8', a: G.on(4)});
+        G.text(540, 34, 'A marrow that can answer lifts the reticulocytes in 3 to 5 days', {fs: 16, col: '#7fd6e8', a: G.on(4)});
       }
       if (G.on(5) > .1) {
         G.swarm(16, 21, 120, 250, 760, 120, (x, y, i) => G.cell(x, y, 26, 24, {fill: '#5f5f8a', edge: '#b0b0e8', nr: .6, alpha: G.on(5) * .9, wob: .07, seed: i}));
-        G.text(500, 46, 'crowded out: blasts fill the marrow and all three lines fall', {fs: 17, col: '#c9a8e8', a: G.on(5)});
+        G.text(540, 66, 'crowded out: blasts fill the marrow and all three lines fall', {fs: 17, col: '#c9a8e8', a: G.on(5)});
       }
     }
   });
@@ -939,7 +939,7 @@
       const anc = G.on(4) > .2 ? G.lerp(1.1, 0.2, G.on(4)) : G.lerp(6, 18, G.on(3));
       G.text(500, 36, 'neutrophils ' + anc.toFixed(1) + ' \u00d7 10\u2079/L', {fs: 20, col: anc < .5 ? '#ff8a8a' : anc > 12 ? '#ffd166' : '#e8f6fa'});
       if (G.on(4) > .2) {
-        G.text(500, 66, 'under 0.5: febrile neutropenia \u00b7 antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4)});
+        G.text(660, 66, 'under 0.5: febrile neutropenia \u00b7 antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4)});
         if (G.tx > .3) chip(G, 840, 110, 'antibiotics in', {a: G.tx, col: '#2f6f55', edge: '#9ae6b4', glow: true});
       }
       if (G.on(5) > .1) G.text(500, 570, 'neutrophils bacterial \u00b7 lymphocytes viral \u00b7 eosinophils allergy, drugs, parasites \u00b7 monocytes chronic', {fs: 14.5, col: '#cfe3ee', a: G.on(5)});
@@ -1206,7 +1206,7 @@
       // liver
       const lx = 500, ly = 230;
       G.cell(lx, ly, 120, 86, {fill: '#7a4a2a', edge: '#d8a070', nuc: false, wob: .05});
-      G.text(lx, ly + 110, 'hepatocyte', {fs: 15, col: '#d8a070'});
+      G.text(lx, ly - 102, 'hepatocyte', {fs: 15, col: '#d8a070'});
       if (G.on(1) > .05) {
         chip(G, lx, ly - 2, 'UGT1A1 + glucuronic acid', {a: G.on(1), col: '#5a4a2a', edge: '#e8c48a'});
         G.text(lx, ly + 44, 'now water-soluble', {fs: 13.5, col: '#e8c48a', a: G.on(1)});

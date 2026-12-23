@@ -40,7 +40,7 @@ S.push({id: 'glomerulus', sim: SIM, lv: 'Tissue', title: 'The glomerulus: filtra
       const eff = neph * (1 - tx * .7);
       for (let k = 0; k < 12; k++) { const fx = 620 + k * 30, w = 12 + eff * 18; ctx.fillStyle = '#e0b0d8'; ctx.beginPath(); ctx.ellipse(fx + 6, 150 + 8, w / 2, 10 - eff * 4, 0, 0, G.TAU); ctx.fill(); }
       ctx.fillStyle = '#e0b0d8'; ctx.beginPath(); ctx.ellipse(790, 220, 90, 40, 0, 0, G.TAU); ctx.fill(); G.dot(790, 220, 18, '#6a4a90');
-      G.text(612, 96, 'Endothelium', {fs: 11, al: 'left', col: '#ffe0e0'}); G.text(612, 126, 'Basement membrane (–)', {fs: 11, al: 'left', col: '#ffffff'}); G.text(880, 270, eff > .3 ? 'Foot processes flattened' : 'Podocyte foot processes', {fs: 12, col: eff > .3 ? '#ffb090' : '#e8eef5'});
+      G.text(612, 96, 'Endothelium', {fs: 11, al: 'left', col: '#ffe0e0'}); G.text(612, 126, 'Basement membrane (–)', {fs: 11, al: 'left', col: '#ffffff'}); G.text(790, 278, eff > .3 ? 'Foot processes flattened' : 'Podocyte foot processes', {fs: 12, col: eff > .3 ? '#ffb090' : '#e8eef5', box: [606, 262, 974, 292]});
       if (nit > .3) for (let k = 0; k < 3; k++) { G.wbc(660 + k * 120, 70, 12, nit * (1 - tx * .5)); }
       ctx.restore(); }
     const prot = (0.1 + leakA * 6 + leakR * 1.2).toFixed(1), alb = (4.2 - leakA * 2.2).toFixed(1);
@@ -163,8 +163,8 @@ S.push({id: 'adh-water', sim: SIM, lv: 'Cell', title: 'ADH and aquaporins: SIADH
   draw(G) { const {ctx} = G; G.bg('#101418', '#040608');
     const adh = G.on(1), si = G.only(2), di = G.on(3), tx = G.tx;
     const eff = Math.max(0, adh + si * .3 - di) * (1 - tx * si * .8) * (di > .5 ? 0 : 1);
-    G.text(110, 34, 'URINE IN THE DUCT', {fs: 13, col: '#e8d890'}); G.text(880, 34, 'BLOOD / MEDULLA', {fs: 13, col: '#ff9090'});
     ctx.fillStyle = '#2a2814'; ctx.fillRect(0, 0, 220, 600); ctx.fillStyle = '#2a0c14'; ctx.fillRect(780, 0, 220, 600);
+    G.text(110, 34, 'URINE IN THE DUCT', {fs: 13, col: '#e8d890'}); G.text(880, 34, 'BLOOD / MEDULLA', {fs: 13, col: '#ff9090'});
     G.cell(500, 300, 270, 230, {fill: '#d8a8b0', edge: '#904050', nr: .25, nx: .3, ny: .3, seed: 5});
     // V2 receptor on blood side
     G.channel(760, 220, {col: '#e8c04a', open: 1, w: 26, h: 40}); G.label(760, 220, 'V2 receptor', 880, 120, {fs: 13});
@@ -172,7 +172,7 @@ S.push({id: 'adh-water', sim: SIM, lv: 'Cell', title: 'ADH and aquaporins: SIADH
     // aquaporin vesicles moving to luminal membrane
     for (let i = 0; i < 6; i++) { const y = 150 + i * 60, x = G.lerp(420, 242, eff);
       if (eff > .7) G.channel(236, y, {col: '#60c0ff', open: 1, h: 30, w: 20}); else { ctx.strokeStyle = '#d8eef8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 18, 0, G.TAU); ctx.stroke(); G.channel(x, y, {col: '#60c0ff', open: .3, h: 18, w: 14}); } }
-    G.label(260, 300, eff > .6 ? 'Aquaporin-2 in the membrane' : 'Aquaporin-2 stored in vesicles', 400, 570, {fs: 13});
+    G.label(260, 300, eff > .6 ? 'Aquaporin-2 in the membrane' : 'Aquaporin-2 stored in vesicles', 420, 400, {fs: 13});
     // water flow through cell
     G.flow(Math.round(2 + eff * 18), 4, (u, i) => [120 + u * 760, 150 + (i % 6) * 60 + Math.sin(u * 9) * 6], .35, (x, y) => G.ion(x, y, 'H₂O', '#60c0ff', 10));
     // urine column concentration

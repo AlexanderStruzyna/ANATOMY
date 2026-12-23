@@ -1,13 +1,13 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=383';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=383';
-import {MAG} from './stagemag.js?v=383';
-import {STAGE, ACT} from './stagecases.js?v=383';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=383';
-import {OV} from './stageact.js?v=383';
-import {MUSC, CRANIAL} from './data.js?v=383';
+import * as C from './core.js?v=384';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=384';
+import {MAG} from './stagemag.js?v=384';
+import {STAGE, ACT} from './stagecases.js?v=384';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=384';
+import {OV} from './stageact.js?v=384';
+import {MUSC, CRANIAL} from './data.js?v=384';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -247,7 +247,8 @@ function inset() {
   if (!sm && !big && ST && ST.at === 'wide') { const bs = bodySpan(f, rlim(f)); if (bs) { const room = f.x + f.w - rx - bs[1] - 8; if (room >= 200 && room < w) { w = room; h = w * 0.68; } } }
   IN.r = {x:f.x + f.w - w - rx, y:f.y + f.h - h - by, w, h, f};
   if (!boxes) return; const e = boxes.inn, on = IN.on && !!IN.mag && f.h > (sm ? 330 : 170) && performance.now() - PIC.at > 400;   // not twice: the step box may already show it
-  document.body.classList.toggle('s3strip', sm && f.h < 330); IN.vis = on; e.style.display = on ? 'block' : 'none'; if (on) { e.style.transform = `translate(${IN.r.x}px,${IN.r.y}px)`; e.style.width = w + 'px'; e.style.height = h + 'px'; e.classList.toggle('sm', w < 250); const t = IN.mag.title; const hb = e.querySelector('b'); if (hb.textContent !== t) hb.textContent = t; }
+  document.body.classList.toggle('s3strip', sm && f.h < 330); IN.vis = on; e.style.display = on ? 'block' : 'none'; if (on) { e.style.transform = `translate(${IN.r.x}px,${IN.r.y}px)`; e.style.width = w + 'px'; e.style.height = h + 'px'; e.classList.toggle('sm', w < 250); const t = IN.mag.title; const hb = e.querySelector('b'); if (hb.textContent !== t) { hb.textContent = t; IN.hw = 0; }
+    if (IN.hw !== w || performance.now() - IN.ht > 800) { IN.hw = w; IN.ht = performance.now(); IN.hh = Math.max(24, Math.min(56, hb.scrollHeight)); e.style.setProperty('--hh', IN.hh + 'px'); } }   // a long title takes two lines and the picture starts lower
   const cp = boxes.cap.style, bs = !sm && ST && ST.at === 'wide' ? bodySpan(f, rlim(f)) : null; let cw = on && !sm ? IN.r.x - f.x - 22 : f.w - (sm && f.h < 330 ? 58 : 20); if (bs && bs[0] - f.x - 26 >= 200) cw = Math.min(cw, bs[0] - f.x - 26);   /* whole-body view: the caption stays beside the legs */ cp.maxWidth = Math.max(180, Math.min(560, cw)) + 'px'; cp.left = f.x + 10 + 'px'; const bt = f.HH - (f.y + f.h) + 10 + (on && sm ? h + 10 : 0); cp.bottom = bt + 'px';
 }
 // labels stand left and right of the model with a thin line to the part, and push each other apart
@@ -297,7 +298,7 @@ C.onFrame(dt => {
   camera.updateMatrixWorld(); labels();
 });
 S.after = (renderer) => {
-  if (!ST || !IN.vis || !IN.mag) return; const r = IN.r, H0 = renderer.domElement.clientHeight, hd = 0, top = r.y + 24, h = r.h - 24, tan = r.w / h;
+  if (!ST || !IN.vis || !IN.mag) return; const r = IN.r, H0 = renderer.domElement.clientHeight, hd = 0, hh = IN.hh || 24, top = r.y + hh, h = r.h - hh, tan = r.w / h;
   if (Math.abs(IN.cam.aspect - tan) > 0.01) { IN.cam.aspect = tan; IN.cam.updateProjectionMatrix(); } const a = Math.sin(HU.uTime.value * 0.35) * 0.16; IN.cam.position.copy(IN.base).applyAxisAngle(_y, a); IN.cam.lookAt(...(IN.mag.tgt.isVector3 ? IN.mag.tgt.toArray() : IN.mag.tgt));
   const ss = renderer.getScissorTest(); renderer.setScissorTest(true); renderer.setScissor(r.x, H0 - top - h, r.w, h); renderer.setViewport(r.x, H0 - top - h, r.w, h); renderer.render(IN.scene, IN.cam); renderer.setScissorTest(ss); renderer.setViewport(0, 0, renderer.domElement.clientWidth, H0); renderer.setScissor(0, 0, renderer.domElement.clientWidth, H0);
   const it = []; if (IN.big || r.w >= 250) for (const l of IN.mag.labels || []) { if (l.w === 'L' && ST.L * (1 - ST.T) < 0.35 || l.w === 'T' && ST.T < 0.15) continue; if (it.length >= (IN.big ? 5 : r.w < 420 ? 2 : 3)) break; const p = _v.copy(typeof l.p === 'function' ? l.p() : l.p).applyMatrix4(IN.mag.g.matrixWorld).project(IN.cam); it.push({x:(p.x + 1) / 2 * r.w, y:(1 - p.y) / 2 * h, t:l.t, c:'m'}); }

@@ -1,5 +1,5 @@
 // Bedside monitor (ECG, pleth, capnogram, numbers) and ventilator screen (pressure, flow, volume, loops, numbers).
-import {Sx, measure, onVent, MODES} from './phys.js?v=383';
+import {Sx, measure, onVent, MODES} from './phys.js?v=384';
 
 function fit(cv) {
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -38,14 +38,14 @@ function trace(c, arr, x0, y0, w, h, lo, hi, col, lw = 1.6) {
   c.stroke();
 }
 function num(c, x, y, lab, val, unit, col, big, w) {
-  const lf = Math.round(big * 0.34);
+  const lf = Math.max(Math.round(big * 0.34), Math.round(9.5 * Math.min(devicePixelRatio || 1, 2))), vy = Math.max(big * 0.36, lf * 1.02);   // small names stay readable
   c.fillStyle = col; c.font = `600 ${lf}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, x, y);
   const lw = c.measureText(lab).width;
-  c.font = `700 ${big}px system-ui`; c.fillText(val, x, y + big * 0.36);
+  c.font = `700 ${big}px system-ui`; c.fillText(val, x, y + vy);
   const vw = c.measureText(val).width;
   if (unit) {
     c.font = `500 ${Math.round(big * 0.3)}px system-ui`; c.globalAlpha = 0.8; const uw = c.measureText(unit).width;
-    if (vw + 5 + uw <= w - 4) c.fillText(unit, x + vw + 5, y + big * 0.36 + big * 0.55);   // beside the number
+    if (vw + 5 + uw <= w - 4) c.fillText(unit, x + vw + 5, y + vy + big * 0.55);   // beside the number
     else c.fillText(unit, x + lw + 5, y + (lf - big * 0.3) / 2);                            // beside the label when narrow
     c.globalAlpha = 1;
   }
@@ -55,13 +55,14 @@ export function drawMonitor(cv) {
   c.fillStyle = '#04070a'; c.fillRect(0, 0, w, h);
   const nw = Math.max(Math.min(w * 0.36, 230 * d), 150 * d), tw = w - nw - 8 * d, rh = h / 3;
   c.font = `600 ${11 * d}px system-ui`; c.textBaseline = 'top';
-  c.fillStyle = '#41e07a'; c.fillText('II', 6 * d, 4 * d); c.fillStyle = '#3fd5f0'; c.fillText('Pleth', 6 * d, rh + 4 * d); c.fillStyle = '#ffd84a'; c.fillText('CO₂', 6 * d, rh * 2 + 4 * d);
+  const names = () => [['II', '#41e07a'], ['Pleth', '#3fd5f0'], ['CO₂', '#ffd84a']].forEach(([n, col], i) => { c.font = `600 ${10.5 * d}px system-ui`; c.textBaseline = 'top'; c.fillStyle = 'rgba(6,16,22,.82)'; c.fillRect(2 * d, i * rh + 2 * d, c.measureText(n).width + 8 * d, 14 * d); c.fillStyle = col; c.fillText(n, 6 * d, i * rh + 4 * d); });
   trace(c, ECG.buf, 4 * d, 6 * d, tw, rh - 12 * d, -0.45, 1.15, '#41e07a', 1.6 * d);
   trace(c, ECG.pl, 4 * d, rh + 8 * d, tw, rh - 14 * d, -0.05, 1.1, '#3fd5f0', 1.6 * d);
   const coMax = Math.max(50, Math.ceil((Math.max(...ECG.co, 10) + 5) / 25) * 25);
   c.strokeStyle = 'rgba(255,216,74,.18)'; c.lineWidth = d; c.beginPath(); c.moveTo(4 * d, rh * 3 - 6 * d); c.lineTo(4 * d + tw, rh * 3 - 6 * d); c.stroke();
   trace(c, ECG.co, 4 * d, rh * 2 + 6 * d, tw, rh - 12 * d, 0, coMax, '#ffd84a', 1.6 * d);
   c.fillStyle = 'rgba(255,216,74,.6)'; c.font = `${10 * d}px system-ui`; c.fillText(coMax + '', tw - 18 * d, rh * 2 + 4 * d);
+  names();   // on top of the waves, so they stay readable
   // numbers
   const x = w - nw + 2 * d, big = Math.min(rh * 0.58, 34 * d), col2 = x + nw * 0.52;
   c.fillStyle = '#0a1015'; c.fillRect(w - nw - 2 * d, 0, nw + 2 * d, h);

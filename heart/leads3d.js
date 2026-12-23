@@ -1,8 +1,8 @@
 // 12-lead ECG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
 // A live arrow shows the heart's electrical vector (the same vector the ECG is calculated from), with a trail
 // that draws the P, QRS and T loops. Leads that face injury light red (ST elevation) or blue (ST depression).
-import {THREE, get, project, S as CS} from './core.js?v=383';
-import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=383';
+import {THREE, get, project, S as CS} from './core.js?v=384';
+import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=384';
 
 export const WALL = {
   inferior:{col:0xffb347, css:'#ffb347', leads:['II', 'III', 'aVF'], art:'RCA in about 80% of people (circumflex in the rest)'},
@@ -137,7 +137,7 @@ function buildHud() {
 }
 function drawHud(r, tc) {
   const cv = hudCv, w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
-  const dpr = Math.min(devicePixelRatio, 2); if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const dpr = Math.min(devicePixelRatio, 2); if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
   const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
   const vals = r.S.map(s => leadOf(s.D, hudLead)), mx = Math.max(0.6, ...vals.map(Math.abs)), y0 = h * 0.55, k = h * 0.42 / mx;
   x.strokeStyle = 'rgba(255,255,255,.15)'; x.beginPath(); x.moveTo(0, y0); x.lineTo(w, y0); x.stroke();

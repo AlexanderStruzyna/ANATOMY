@@ -310,7 +310,7 @@ function env(e, t) {
 }
 export function drawPhono(cv, eng, sec = 3) {
   const dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
-  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = '#05080b'; c.fillRect(0, 0, w, h);
   const t1 = eng.t, t0 = t1 - sec, X = t => (t - t0) / sec * w, eh = h * 0.34, py = eh + (h - eh) * 0.52, ph = (h - eh) * 0.4;
   c.strokeStyle = '#123'; c.lineWidth = 1; for (let s = Math.ceil(t0 * 5) / 5; s < t1; s += 0.2) { c.beginPath(); c.moveTo(X(s), 0); c.lineTo(X(s), h); c.stroke(); }

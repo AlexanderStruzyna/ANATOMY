@@ -1,20 +1,20 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=383';
+import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, infoFor} from './info.js?v=383';
-import {CASES, GROUPS, caseById} from './cases.js?v=383';
+import {INFO, infoFor} from './info.js?v=384';
+import {CASES, GROUPS, caseById} from './cases.js?v=384';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=383';
-import {initDevBest, devBest, devExit} from './devbest.js?v=383';
-import {drawXsec, stopXsec} from './xsec.js?v=383';
-import {playDoppler, dopplerKind} from './audio.js?v=383';
-import {initTreat} from './treat.js?v=383';
-import {initQuiz} from './quiz.js?v=383';
-import {partInfo} from './parts.js?v=383';
-import {IMG, IMGV} from './images.js?v=383';
+import {DEV, DEV_GROUPS} from './devices.js?v=384';
+import {initDevBest, devBest, devExit} from './devbest.js?v=384';
+import {drawXsec, stopXsec} from './xsec.js?v=384';
+import {playDoppler, dopplerKind} from './audio.js?v=384';
+import {initTreat} from './treat.js?v=384';
+import {initQuiz} from './quiz.js?v=384';
+import {partInfo} from './parts.js?v=384';
+import {IMG, IMGV} from './images.js?v=384';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -513,7 +513,7 @@ function vitNow() { return UI.vitNow || UI.vit; }
 function drawMonitor(dt) {
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio);
   if (!W) return;
-  if (mon.width !== Math.round(W * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.ecg = []; trace.art = []; trace.pleth = []; }
+  if (mon.width !== Math.round(W * dpr) || mon.height !== Math.round(H * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.ecg = []; trace.art = []; trace.pleth = []; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const v = vitNow(); S.hr = v.hr; S.sbp = v.sbp; S.dbp = v.dbp;
   const ph = S.beatPhase, wide = W > 560, nw = wide ? Math.min(250, W * 0.36) : Math.min(150, W * 0.4), tw = W - nw - 6;
@@ -531,7 +531,7 @@ function drawMonitor(dt) {
   line(trace.ecg, 0, '#3ef07a', x => 0.35 + x * 0.5);
   line(trace.art, 1, '#ff5a4a', x => clamp((x - 20) / 200, 0, 1) * 0.92 + 0.04);
   line(trace.pleth, 2, '#4fd8ff', x => 0.12 + x * 0.65);
-  g.font = '11px system-ui'; g.fillStyle = '#3ef07a'; g.fillText('II', 4, 12); g.fillStyle = '#ff5a4a'; g.fillText('ART', 4, rh + 12); g.fillStyle = '#4fd8ff'; g.fillText('SpO₂', 4, 2 * rh + 12);
+  g.font = '11px system-ui'; [['II', '#3ef07a'], ['ART', '#ff5a4a'], ['SpO₂', '#4fd8ff']].forEach(([n, c], i) => { g.fillStyle = 'rgba(5,8,10,.82)'; g.fillRect(0, i * rh + 1, g.measureText(n).width + 8, 15); g.fillStyle = c; g.fillText(n, 4, i * rh + 12); });   // the name stays readable over its wave
   // numbers
   const x0 = tw + 6; g.fillStyle = '#0b1116'; g.fillRect(x0, 0, nw, H);
   const map = Math.round(v.dbp + (v.sbp - v.dbp) / 3);
@@ -785,7 +785,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=383').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=384').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

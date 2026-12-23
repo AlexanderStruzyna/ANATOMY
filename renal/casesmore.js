@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=383';
+import {CASES} from './cases.js?v=384';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',
@@ -80,7 +80,7 @@ CASES.push(
     story:'70-year-old woman (retired secretary) with heart failure (EF 30%) and CKD 3b admitted 8 kg over dry weight. On furosemide 80 mg IV twice a day for 3 days: urine output only 900 mL a day, spot urine Na 35 mEq/L 2 hours after the dose. Creatinine 1.9 (baseline 1.6).',
     v:{hr:96, sbp:118, dbp:70, rr:24, spo2:91}, lab:{cr:1.9, bun:48, na:133, k:4.1, hco3:28, cl:94}, p:{vol:6, gfrB:40, gfrT:0.9, frac:0.01, uE:40, dx:'prerenal', cr0:1.6},
     vis:{kid:{side:'both', cong:0.6}}, neph:{gfr:0.6}, level:'nephron', focus:'tal', img:'chf',
-    find:['Furosemide must reach the lumen: less is secreted when GFR and renal blood flow are low', 'Braking: after each dose the kidney avidly reclaims Na until the next one (post-diuretic Na retention)', 'Distal remodelling: the DCT grows and reclaims the Na escaping the loop', 'Spot urine Na under about 50-70 mEq/L 2 hours after a dose = inadequate response'],
+    find:['Furosemide must reach the lumen: less is secreted when GFR and renal blood flow are low', 'Braking: after each dose the kidney avidly reclaims Na until the next one (post-diuretic Na retention)', 'Distal remodeling: the DCT grows and reclaims the Na escaping the loop', 'Spot urine Na under about 50-70 mEq/L 2 hours after a dose = inadequate response'],
     dx:['Spot urine Na 2 hours after a loop dose; hourly urine output in the first 6 hours', 'Daily weight, strict fluid balance, electrolytes'],
     mgmt:['Double the IV loop dose (ceiling about 200-400 mg furosemide a day split, or an infusion) rather than repeating a dose that failed', 'Sequential nephron blockade: add a thiazide (metolazone, chlorthalidone) or acetazolamide (ADVOR) or an SGLT2 inhibitor', 'Watch K, Mg and Na closely; ultrafiltration if still refractory'],
     pearl:'If a loop dose did not work, give a bigger dose, not the same dose more often: below the threshold there is no effect at all.',

@@ -51,7 +51,7 @@ add('Fertilization, implantation and early pregnancy', {kind: 'phys', aka: ['Fer
   p('Cleavage and blastocyst', 'Morula by day 3 to 4, blastocyst with inner cell mass and trophoblast by day 5.', 'Prepares for implantation.', 'IVF embryos are usually transferred at blastocyst stage.'),
   p('Implantation', 'Day 6 to 10 after fertilization; syncytiotrophoblast invades the decidua.', 'Anchors the pregnancy and starts hCG production.', 'Implantation bleeding can be mistaken for a period.'),
   p('Human chorionic gonadotrophin (hCG)', 'From syncytiotrophoblast; LH-like.', 'Rescues the corpus luteum until the placenta takes over progesterone at about 8 to 10 weeks.', 'Doubles about every 48 hours early on; intrauterine pregnancy usually visible on transvaginal scan when hCG is over about 1500 to 3500 IU/L. Very high hCG in molar pregnancy and twins; it can cause hyperemesis and hyperthyroidism (TSH-like).', 'Peaks at about 10 weeks'),
-  p('Trophoblast invasion of spiral arteries', 'Extravillous trophoblast remodels maternal spiral arteries into wide low-resistance vessels by about 20 weeks.', 'Secures placental blood flow.', 'Poor remodelling underlies pre-eclampsia and fetal growth restriction. Too-deep invasion into scar tissue causes placenta accreta spectrum.'),
+  p('Trophoblast invasion of spiral arteries', 'Extravillous trophoblast remodels maternal spiral arteries into wide low-resistance vessels by about 20 weeks.', 'Secures placental blood flow.', 'Poor remodeling underlies pre-eclampsia and fetal growth restriction. Too-deep invasion into scar tissue causes placenta accreta spectrum.'),
  ]],
  ]});
 

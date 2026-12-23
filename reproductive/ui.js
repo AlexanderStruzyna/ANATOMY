@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=383';
+import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=383';
-import {CASES, GROUPS, caseById} from './cases.js?v=383';
-import {EXAMS, REVIEW} from './exam.js?v=383';
-import {QB} from './qbank.js?v=383';
-import {IMG, IMGP} from './images.js?v=383';
-import {initTreat} from './treat.js?v=383';
-import {initLearn} from './learn.js?v=383';
-import * as PGX from './pregui.js?v=383';
-import './travel.js?v=383';
-import * as LAB from './labour.js?v=383';
-import * as TLM from './timeline.js?v=383';
+import {INFO, keyFor} from './info.js?v=384';
+import {CASES, GROUPS, caseById} from './cases.js?v=384';
+import {EXAMS, REVIEW} from './exam.js?v=384';
+import {QB} from './qbank.js?v=384';
+import {IMG, IMGP} from './images.js?v=384';
+import {initTreat} from './treat.js?v=384';
+import {initLearn} from './learn.js?v=384';
+import * as PGX from './pregui.js?v=384';
+import './travel.js?v=384';
+import * as LAB from './labour.js?v=384';
+import * as TLM from './timeline.js?v=384';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -285,10 +285,13 @@ function drawCycle(cv, day) {
 function drawMale(cv) {
   if (!cv) return; const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, devicePixelRatio); cv.width = W * dpr; cv.height = H * dpr;
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0b1014'; g.fillRect(0, 0, W, H); g.font = '13px system-ui'; g.textAlign = 'center';
-  const box = (x, y, t, c) => { g.fillStyle = c; g.fillRect(x - 58, y - 13, 116, 26); g.fillStyle = '#071014'; g.fillText(t, x, y + 4); };
-  box(W / 2, 20, 'Hypothalamus: GnRH', '#9fd8e8'); box(W / 2, 64, 'Pituitary: LH, FSH', '#ffd166'); box(W * 0.27, 120, 'Leydig: testosterone', '#ff9a7a'); box(W * 0.73, 120, 'Sertoli: sperm, inhibin', '#7fe0a8');
-  g.strokeStyle = '#cfd8e1'; g.beginPath(); g.moveTo(W / 2, 33); g.lineTo(W / 2, 51); g.moveTo(W / 2 - 20, 77); g.lineTo(W * 0.27, 107); g.moveTo(W / 2 + 20, 77); g.lineTo(W * 0.73, 107); g.stroke();
-  g.fillStyle = '#ef8a7a'; g.fillText('− feedback', W * 0.15, 80); g.fillText('− feedback', W * 0.85, 80); g.fillStyle = '#94a3b2'; g.fillText('testosterone → hypothalamus and pituitary · inhibin B → FSH', W / 2, 158);
+  const xl = W * 0.27, xr = W * 0.73, room = Math.min(W * 0.44, 190);
+  // each box is as wide as its words; long ones take two lines
+  const box = (x, y, t, c) => { let L = [t]; if (g.measureText(t).width > room - 14) L = t.split(': ').map((q, i, a) => i < a.length - 1 ? q + ':' : q); const w = Math.max(...L.map(q => g.measureText(q).width)) + 14, h = 10 + 16 * L.length; g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, 5) : g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.fillStyle = '#071014'; L.forEach((q, i) => g.fillText(q, x, y + 5 + (i - (L.length - 1) / 2) * 16)); };
+  g.strokeStyle = '#cfd8e1'; g.beginPath(); g.moveTo(W / 2, 20); g.lineTo(W / 2, 64); g.lineTo(xl, 114); g.moveTo(W / 2, 64); g.lineTo(xr, 114); g.stroke();
+  box(W / 2, 20, 'Hypothalamus: GnRH', '#9fd8e8'); box(W / 2, 62, 'Pituitary: LH, FSH', '#ffd166'); box(xl, 114, 'Leydig: testosterone', '#ff9a7a'); box(xr, 114, 'Sertoli: sperm, inhibin', '#7fe0a8');
+  g.fillStyle = '#ef8a7a'; g.fillText('− feedback', W * 0.14, 74); g.fillText('− feedback', W * 0.86, 74); g.fillStyle = '#94a3b2'; g.font = '12px system-ui';
+  const n1 = 'testosterone → hypothalamus and pituitary', n2 = 'inhibin B → FSH'; if (g.measureText(n1 + ' · ' + n2).width < W - 12) g.fillText(n1 + ' · ' + n2, W / 2, 156); else { g.fillText(n1, W / 2, 148); g.fillText(n2, W / 2, 163); }
 }
 
 // ---------------- Cases ----------------
@@ -418,7 +421,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=383').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=384').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -469,7 +472,7 @@ function fhrAt(t, pat) {   // fetal heart rate at time t (s) for a pattern; cont
 }
 function drawMonitor() {
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio); if (!W) return;
-  if (mon.width !== Math.round(W * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); for (const k in tr) tr[k] = []; }
+  if (mon.width !== Math.round(W * dpr) || mon.height !== Math.round(H * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); for (const k in tr) tr[k] = []; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
   const v = UI.vitNow || UI.vit, arrest = v.hr === 0;
@@ -490,11 +493,11 @@ function drawMonitor() {
     g.fillStyle = '#94a3b2'; g.font = '11px system-ui'; g.fillText('Fetal HR (110–160 shaded)', 4, 16); g.fillText('Contractions (toco)', 4, h1 + 24);
   } else { line(tr.ecg, 8, H * 0.45, '#4fe08a', -0.4, 1.1); line(tr.pl, H * 0.55, H * 0.4, '#7fd3e6', 0, 1.3); }
   const x0 = tw + 6; g.fillStyle = '#0a1116'; g.fillRect(x0, 0, nw, H);
-  const big = (t, val, col, y, sz = 26) => { g.fillStyle = '#94a3b2'; g.font = '11px system-ui'; g.fillText(t, x0 + 6, y - sz + 8); g.fillStyle = col; g.font = `700 ${sz}px system-ui`; g.fillText(val, x0 + 6, y + 4); };
+  const rh = H / 4, big = (t, val, col, i, sz = 20) => { const y = i * rh, fs = Math.min(H > 170 ? sz * 1.4 : sz, rh - 15); g.fillStyle = '#94a3b2'; g.font = '11px system-ui'; g.fillText(t, x0 + 6, y + 12); g.fillStyle = col; g.font = `700 ${fs}px system-ui`; g.fillText(val, x0 + 6, y + 13 + fs * .82); };   // four even rows: name, then its number
   const lastF = tr.fhr.length ? Math.round(tr.fhr[tr.fhr.length - 1]) : null;
-  big('HR', arrest ? '0' : Math.round(v.hr), '#4fe08a', 30); big('BP', arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff8a7a', 64, 20);
-  big('SpO₂', arrest ? '--' : Math.round(v.spo2) + '%', '#7fd3e6', 96, 20);
-  if (ctg && H > 120) big('FHR', lastF, '#ffd166', 128, 20); else if (H > 120) big('RR · T', `${Math.round(v.rr)} · ${(+v.t).toFixed(1)}°`, '#cfd8e1', 128, 18);
+  big('HR', arrest ? '0' : Math.round(v.hr), '#4fe08a', 0, 26); big('BP', arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff8a7a', 1);
+  big('SpO₂', arrest ? '--' : Math.round(v.spo2) + '%', '#7fd3e6', 2);
+  if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(+v.t).toFixed(1)}°`, '#cfd8e1', 3, 18);
   const al = $('#alarm'); const msg = arrest ? 'NO PULSE' : v.sbp < 90 ? 'LOW BP' : v.sbp >= 160 ? 'BP ≥ 160 (severe range)' : v.spo2 < 92 ? 'LOW SpO₂' : ctg && (lastF < 110 || lastF > 160) ? 'FETAL HR ' + lastF : v.rr <= 10 ? 'LOW RESP RATE' : '';
   al.textContent = msg; al.className = msg ? 'on ' + (arrest || v.sbp < 90 || lastF < 100 ? 'hi' : 'med') : '';
 }

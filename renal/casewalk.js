@@ -87,7 +87,7 @@
     G.wave(x + 12, y + row * 2.75, tw, row * .4, rs, '#ffe066', 2);
     const nx = x + tw + 24, fs = Math.round(h / 8.5);
     const bad = (val, lo, hi) => val != null && (val < lo || val > hi) && Math.sin(G.t * 6) > 0;
-    const num = (yy, lab, val, col, lo, hi) => { G.text(nx, yy - fs * .55, lab, {fs: fs * .42, col: '#8aa0b0', al: 'left', w: 600}); G.text(nx, yy + fs * .2, val == null ? '--' : String(val), {fs, col: bad(+String(val).split('/')[0], lo, hi) ? '#ff5a5a' : col, al: 'left', w: 800}); };
+    const num = (yy, lab, val, col, lo, hi) => { G.text(nx, yy - fs * .55, lab, {fs: fs * .42, col: '#8aa0b0', al: 'left', w: 600}); const vt = val == null ? '--' : String(val); let vf = fs; c.font = `800 ${vf}px system-ui,sans-serif`; const vw = c.measureText(vt).width, vr = x + w - 8 - nx; if (vw > vr) vf = Math.floor(vf * vr / vw); G.text(nx, yy + fs * .2, vt, {raw: 1, fs: vf, col: bad(+String(val).split('/')[0], lo, hi) ? '#ff5a5a' : col, al: 'left', w: 800}); };
     num(y + row * .55, 'HR', v.flat || v.vf ? '--' : v.hr, '#5fe08a', 50, 120); num(y + row * 1.6, 'SpO₂', v.spo2 == null ? null : v.spo2 + '%', '#5fd0ff', 92, 101);
     num(y + row * 2.6, 'RR', v.rr, '#ffe066', 8, 26); num(y + row * 3.55, 'BP', v.bp || null, '#ff9ab0', 90, 180);
     G.text(x + 12, y + h - 14, v.temp ? 'T ' + v.temp + ' °C' : '', {fs: fs * .45, col: '#c8d4de', al: 'left'});
@@ -99,21 +99,24 @@
     bed(G, 412, 400, 1.05, p);
     monitor(G, 640, 60, 330, 250, p);
     if (G.lab) {
-      const items = (p.signs || []).slice(0, 4);
-      const k = G.fk, fs = Math.round(15 * k) /* a whole number: the words are drawn at a rounded size, and measured at a fractional one they came out longer than their box on some computers */, gap = 44 * k, bh = 34 * k, y0 = 56;
-      items.forEach((s, i) => { const a = G.k(.4 + i * .5, 1 + i * .5), c = G.ctx; c.save(); c.font = `600 ${fs}px system-ui,sans-serif`;
-        let t = String(s); if (c.measureText(t).width > 560) { while (t.length > 8 && c.measureText(t + '…').width > 560) t = t.slice(0, -1); t += '…'; }
-        const tw = c.measureText(t).width + 24; c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.85)'; c.strokeStyle = '#3a5566'; c.fillRect(24, y0 + i * gap, tw, bh); c.strokeRect(24, y0 + i * gap, tw, bh); c.restore();
-        G.text(36, y0 + i * gap + bh / 2 + 1, t, {fs, al: 'left', a, col: '#e6eef4', raw: 1}); });
+      // every sign in full: long ones take two or three lines, and the words get a little smaller before the boxes reach the patient
+      const items = (p.signs || []).slice(0, 4).map(String), c = G.ctx, bw = 590; let fs = Math.round(15 * G.fk), L, tot;
+      const lay = () => { c.font = `600 ${fs}px system-ui,sans-serif`; L = items.map(s => { const o = []; let ln = ''; for (const w of s.split(' ')) { const t = ln ? ln + ' ' + w : w; if (ln && c.measureText(t).width > bw - 26) { o.push(ln); ln = w; } else ln = t; } o.push(ln); return o; }); tot = L.reduce((q, l) => q + l.length * fs * 1.22 + fs * .75 + 7, 0); };
+      c.save(); for (lay(); tot > 262 && fs > 14; fs--, lay()); let y = 50;
+      L.forEach((ls, i) => { const a = G.k(.4 + i * .5, 1 + i * .5), lh = fs * 1.22, bh = ls.length * lh + fs * .75, tw = Math.min(bw, Math.max(...ls.map(l => c.measureText(l).width)) + 26);
+        c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.85)'; c.strokeStyle = '#3a5566'; c.lineWidth = 1.5; c.fillRect(24, y, tw, bh); c.strokeRect(24, y, tw, bh);
+        ls.forEach((l, j) => G.text(37, y + bh / 2 + (j - (ls.length - 1) / 2) * lh + 1, l, {fs, al: 'left', col: '#e6eef4', raw: 1})); y += bh + 7; });
+      c.restore();
     }
   };
   // trend of the numbers after treatment: lines drawn over time with the treatment markers
   A.trend = (G, p) => {
     G.bg('#111c25', '#05090d');
-    const c = G.ctx, x0 = 90, y0 = 70, w = 820, h = 400, u = G.k(.2, 5.5);
+    const c = G.ctx, x0 = 90, Z = (p.marks || []).some(m => m.n.length > 44) ? 172 : 112, y0 = p.marks && p.marks.length && G.lab ? Z + 12 : 70, w = 820, h = 470 - y0, u = G.k(.2, 5.5);
     c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(x0, y0 + h * i / 4); c.lineTo(x0 + w, y0 + h * i / 4); c.stroke(); }
     G.text(x0 + w / 2, y0 + h + 32, p.xlab || 'Time after treatment starts', {fs: 15, col: '#9fb3c2'});
-    const marks = p.marks || []; marks.forEach((m, i) => { const mx = x0 + w * (m.at ?? (i + 1) / (marks.length + 1)); if ((mx - x0) / w > u) return; c.strokeStyle = 'rgba(95,208,138,.6)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(mx, y0); c.lineTo(mx, y0 + h); c.stroke(); c.setLineDash([]); if (G.lab) G.text(mx + 4, y0 + 14 + (i % 3) * 20, '💊 ' + m.n, {fs: 13, al: 'left', col: '#8fe0a8'}); });
+    const marks = p.marks || [], xs = marks.map((m, i) => x0 + w * (m.at ?? (i + 1) / (marks.length + 1))), rows = Math.min(3, Math.max(1, ...marks.map((m, i) => i ? Math.ceil(175 / (xs[i] - xs[i - 1])) : 1)));   // treatments given close together: their names take turns on two or three rows
+    marks.forEach((m, i) => { const mx = x0 + w * (m.at ?? (i + 1) / (marks.length + 1)); if ((mx - x0) / w > u) return; c.strokeStyle = 'rgba(95,208,138,.6)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(mx, G.lab ? y0 - Z : y0); c.lineTo(mx, y0 + h); c.stroke(); c.setLineDash([]); if (G.lab) { const at = xs[i], next = xs[i + rows] ?? x0 + w + 80, y1 = y0 - Z - 4 + (i % rows) * (Z - 2) / rows; let l = at + 3, r = next - 4; if (r - l < 150) { r = x0 + w + 80; l = Math.min(l, r - 150); } G.text(l, y1 + 10, '💊\u00a0' + m.n, {fs: 13, al: 'left', col: '#8fe0a8', ln: 5, box: [l - 1, y1, r, y1 + (Z - 2) / rows - 2]}); } });
     const ends = [];
     for (const s of p.series || []) {
       c.strokeStyle = s.col; c.lineWidth = 4; c.beginPath();
@@ -123,7 +126,7 @@
       if (G.lab) { const val = s.f ? s.f(u) : s.a + (s.b - s.a) * ease(u * 1.3); ends.push({x: lx, y: ly - 14, far: lx > x0 + w * .55, col: s.col, t: s.n + ' ' + (Math.abs(val) < 10 && (s.hi - s.lo) < 20 ? val.toFixed(1) : Math.round(val)) + (s.unit || '')}); }
     }
     // labels: near the right edge they sit to the left of the point so they are never cut off; lines that end close together get their labels spread apart
-    ends.sort((a, b) => a.y - b.y); const gap = 22 * Math.max(1, G.fk || 1); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gap) ends[i].y = ends[i - 1].y + gap;
+    ends.sort((a, b) => a.y - b.y); const gap = 22 * Math.max(1, G.fk || 1); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gap) ends[i].y = Math.max(ends[i - 1].y + gap, ends[i].y + 14 + gap * .7);   // pushed below its own line, not onto it
     const over = ends.length ? ends[ends.length - 1].y - (y0 + h + 4) : 0; if (over > 0) for (const e of ends) e.y -= over;
     for (const e of ends) G.text(e.x + (e.far ? -10 : 10), e.y, e.t, {fs: 15, al: e.far ? 'right' : 'left', col: e.col, w: 700});
   };
@@ -157,7 +160,7 @@
     G.flow(60, 4, u => [330 + u * 630, 380 + (Math.sin(u * 40 + 3) * .6) * r * .7], .12 + .25 * f, (x, y, i) => G.rbc(x, y, 12, G.t + i, '#c8242c'));
     if (!p.blood) G.flow(30, 7, u => [330 + u * 630, 380 + Math.cos(u * 33) * r * .6], .14 + .25 * f, (x, y) => G.dot(x, y, 4, '#9fd8ff', 4, .8));
     G.bar(860, 90, 36, 160, .3 + .5 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) G.text(560, 70, p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise', {fs: 17, w: 700});
+    if (G.lab) G.text(560, 70, p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise', {fs: 17, w: 700, box: [212, 34, 850, 118]});
   };
   // vasopressor: alpha-1 receptors make the arteriole smooth muscle contract
   A.tx_pressor = (G, p) => {
@@ -253,7 +256,7 @@ min-width:300px;min-height:200px;max-width:calc(100vw - 8px);max-height:calc(100
 border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);font:14px/1.45 system-ui,-apple-system,sans-serif;overflow:hidden}
 #cwpan.on{display:flex}
 #cwpan .hd{display:flex;align-items:center;gap:6px;padding:7px 9px;background:#13222d;border-bottom:1px solid #253542;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
-#cwpan .hd .tt{flex:1;min-width:0;font:700 14.5px system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cwpan .hd .tt{flex:1;min-width:0;font:700 14.5px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
 #cwpan button{background:#1c2c38;color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 10px;font:13.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 #cwpan button:hover{background:#24404f}#cwpan button.on{background:#14394a;border-color:#2bc4e0}#cwpan button:disabled{opacity:.4;cursor:default}
 #cwpan .cww{position:relative;flex:0 1 auto;width:100%;aspect-ratio:5/3;max-height:64%;min-height:140px;background:#05090d}
@@ -273,7 +276,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 .cwbtn{margin:0 6px 8px 0!important;padding:.3em .75em!important;font-size:.85em!important;border-color:#2bc4e0!important}
 @media(max-width:600px){#cwpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(66vh,620px)!important;height:min(66dvh,620px)!important}
 #cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}
-#cwpan .hd .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+#cwpan .hd .tt{font-size:13.5px}
 #cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}
 #cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}`;
 
@@ -295,15 +298,16 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     G.k = (a, b) => ease((G.lt - a) / (b - a));
     // on a narrow canvas (phones) the words in the drawing are scaled up so they stay readable
     G.fk = 1; const tx0 = G.text, lb0 = G.label, rd0 = G.readout;
-    G.text = (x, y, s, o = {}) => tx0(x, y, s, G.fk === 1 || o.raw ? o : Object.assign({}, o, {fs: (o.fs || 16) * G.fk}));
-    G.label = (x, y, s, tx, ty, o = {}) => lb0(x, y, s, tx, ty, G.fk === 1 ? o : Object.assign({}, o, {fs: (o.fs || 15) * G.fk}));
+    G.text = (x, y, s, o = {}) => tx0(x, y, s, G.fk === 1 || o.raw ? o : Object.assign({}, o, {k: G.fk}));
+    G.label = (x, y, s, tx, ty, o = {}) => lb0(x, y, s, tx, ty, G.fk === 1 ? o : Object.assign({}, o, {k: G.fk}));
     G.readout = (x, y, w, lines, fs = 16) => { const k = G.fk; G.fk = 1;
       // the box grows with the words, moves left rather than off the edge, and long lines wrap
       try {
         const c = G.ctx, f = Math.round(fs * k), bw = w <= 420 ? Math.min(w * k, 430) : Math.min(w * k, 980); x = Math.max(8, Math.min(x, 992 - bw)); const out = [];
         c.save(); c.font = `600 ${f}px system-ui,sans-serif`;
-        for (const [t, col] of lines) { let ln = ''; for (const q of String(t).split(' ')) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
-        c.restore(); y = Math.max(4, Math.min(y, 596 - 16 - out.length * (f + 12))); rd0(x, y, bw, out, f);
+        for (const [t, col] of lines) { let ln = ''; const ws = String(t).split(/ {2,}/).map(r => c.measureText(r).width <= bw - 30 ? [r] : r.split(' ')).flatMap((r, n) => n ? ['', ...r] : r);   // a value never leaves its name
+          for (const q of ws) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
+        c.restore(); y = Math.max(4, Math.min(y, 596 - (G.foot || 0) - 16 - out.length * (f + 12))); rd0(x, y, bw, out, f);
       } finally { G.fk = k; } };
     // a heading across the top, wrapped onto two lines and shrunk to fit, on a dark band so it never clashes with the drawing
     G.title = (s, y = 8) => { if (!G.lab || !s) return; const c = G.ctx; let fs = Math.round(18 * G.fk), lines;
@@ -377,8 +381,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   function drawStep(s, lt, alpha, now) {
     const f = REG.anims[s.anim] || REG.anims.tx_generic; if (!f) return;
     ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
-    G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
+    G.begin((cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0) + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
+    G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false; try { G.done(); } catch (e) {}
     ctx.restore();
   }
   function draw(now) {

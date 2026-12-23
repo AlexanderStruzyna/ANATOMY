@@ -24,12 +24,12 @@
     surgery: {list: 'h2,p.small,.csf,#caselist', kase: '#casebox', title: '#casebox>h2'},
     blood: {split: true},                                       // case lines come first, then an <hr>, then the list
   };
-  const short = t => { t = (t || '').replace(/\s+/g, ' ').trim(); return t.length > 26 ? t.slice(0, 24).replace(/[\s,(-]+\S*$/, '') + '…' : t; };
+  const short = t => { t = (t || '').replace(/\s+/g, ' ').trim(); return t.length > 60 ? t.slice(0, 58).replace(/[\s,(-]+\S*$/, '') + '…' : t; };
   const label = (t, on) => (on ? '📋 ' : '') + short(t);
 
   const css = document.createElement('style');
   css.textContent = '#p-cases.ct-case>[data-ct=list],#p-cases.ct-case>[data-ct=dock],#p-cases.ct-list>[data-ct=case]{display:none!important}' +
-    '.tabs>.tab.ctab,.tabs>button.ctab{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.tabs>.tab.ctab,.tabs>button.ctab{min-width:0!important;max-width:min(100%,250px)!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.2;text-align:center}' +   // the whole case name, on two lines when it is long
     '.tabs>.ctab{font-weight:700}';
   document.head.appendChild(css);
 

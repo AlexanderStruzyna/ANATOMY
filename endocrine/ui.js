@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=383';
+import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=383';
-import {AXES, axisByKey} from './axes.js?v=383';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=383';
-import {TX, TX_CATS} from './tx.js?v=383';
-import {QB} from './qbank.js?v=383';
-import {IMG, GIMG} from './images.js?v=383';
-import {FX, mergeFX} from './casefx.js?v=383';
-import {mountScene} from './cellanim.js?v=383';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=383';
-import {CIMG} from './cellimgs.js?v=383';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=384';
+import {AXES, axisByKey} from './axes.js?v=384';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=384';
+import {TX, TX_CATS} from './tx.js?v=384';
+import {QB} from './qbank.js?v=384';
+import {IMG, GIMG} from './images.js?v=384';
+import {FX, mergeFX} from './casefx.js?v=384';
+import {mountScene} from './cellanim.js?v=384';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=384';
+import {CIMG} from './cellimgs.js?v=384';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -742,7 +742,7 @@ function renderGame() {
 const mon = $('#mon'); const trace = []; let ph = 0, afT = 0, nextBeat = 0;
 C.on('frame', dt => {
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio); if (!W) return;
-  if (mon.width !== Math.round(W * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.length = 0; }
+  if (mon.width !== Math.round(W * dpr) || mon.height !== Math.round(H * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.length = 0; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const v = UI.vit || {hr:76, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.4, hco3:24, ket:0.1, uop:60, rh:'sinus'};
   const wide = W > 560, nw = wide ? Math.min(300, W * 0.42) : Math.min(170, W * 0.46), tw = W - nw - 6;
@@ -766,7 +766,7 @@ C.on('frame', dt => {
   const x0 = tw + 6, cells = [['HR', Math.round(hr), '#3cff7a', v.hr > 110 || v.hr < 50], ['BP', `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff6a6a', v.sbp < 90 || v.sbp > 180], ['SpO2', Math.round(v.spo2), '#5ad8ff', v.spo2 < 92], ['T °C', (v.t ?? 37).toFixed(1), '#e0e0e0', v.t > 38.3 || v.t < 35],
     ['Glu', Math.round(v.glu), '#ffd166', v.glu < 70 || v.glu > 250], ['Na', Math.round(v.na), '#c9b3ff', v.na < 133 || v.na > 147], ['K', v.k.toFixed(1), '#ffa04a', v.k < 3.5 || v.k > 5.5], ['Ca', v.ca.toFixed(1), '#9fe6f4', v.ca < 8.4 || v.ca > 10.8]];
   const cols = wide ? 4 : 2, rows = Math.ceil(cells.length / cols), cw = nw / cols, ch = H / rows;
-  cells.forEach(([nm, val, c, bad], i) => { const cx = x0 + (i % cols) * cw, cy = Math.floor(i / cols) * ch; g.fillStyle = bad && (S.t * 2 % 2 < 1.3) ? '#ff5a46' : c; g.font = '600 10.5px system-ui'; g.fillText(nm, cx + 4, cy + 13); g.font = `700 ${Math.min(22, ch * 0.42, cw * 0.24)}px system-ui`; g.fillText(val, cx + 4, cy + ch - 8); });
+  cells.forEach(([nm, val, c, bad], i) => { const cx = x0 + (i % cols) * cw, cy = Math.floor(i / cols) * ch; g.fillStyle = bad && (S.t * 2 % 2 < 1.3) ? '#ff5a46' : c; g.font = '600 10.5px system-ui'; g.fillText(nm, cx + 4, cy + 13); const fs = Math.min(30, ch * 0.42, cw * 0.24); g.font = `700 ${fs}px system-ui`; g.fillText(val, cx + 4, Math.min(cy + ch - 8, cy + 20 + fs)); });
   const al = $('#alarm'), bad = [];
   if (v.k > 6) bad.push('K ' + v.k.toFixed(1)); if (v.k < 3) bad.push('K ' + v.k.toFixed(1)); if (v.glu < 54) bad.push('Glucose ' + Math.round(v.glu)); if (v.sbp < 85) bad.push('BP ' + Math.round(v.sbp)); if (v.na < 125 || v.na > 155) bad.push('Na ' + Math.round(v.na)); if (v.t > 39.5) bad.push('T ' + v.t.toFixed(1));
   al.textContent = bad.join(' · '); al.className = bad.length ? 'on hi' : '';

@@ -1,7 +1,7 @@
 // Case timelines (1 of 3): acute kidney injury, obstruction and stones, infection.
 // Each step: [when, title, what is happening, what it causes next, where to look, labs/vitals at that moment].
 // Where to look: 'case' | 'stop:<travel stop>' | 'k:<structure>' | 'lv:<level>' | 'cell:<cell>' | 'demo:<device>' | 'drug:<drug>' | 'dev:<device>'.
-import {addTL} from './casestep.js?v=383';
+import {addTL} from './casestep.js?v=384';
 addTL({
   prerenal:[
     ["Day 0", "Fluid lost from the gut", "Three days of vomiting and diarrhea remove several liters of salt and water. Plasma volume falls and so does cardiac output.", "Baroreceptors fire: sympathetic tone, renin, angiotensin II, aldosterone and ADH all rise.", "case", {hr:104, sbp:104, cr:1.2}],
@@ -84,7 +84,7 @@ addTL({
   loopres:[
     ["Day 0", "Furosemide must reach the lumen", "Furosemide is albumin-bound and must be secreted by OAT in the proximal tubule. Low renal blood flow and uremic anions reduce secretion.", "Less drug at NKCC2.", "drug:furosemide", {cr:1.9}],
     ["Day 1", "Below threshold, nothing happens", "Loop diuretics have a steep threshold: under it no natriuresis at all. Repeating a failed dose does nothing.", "Spot urine Na 35 at 2 h: inadequate response.", "stop:tal_m", {uo:40}],
-    ["Day 2", "Braking and distal remodelling", "Between doses the nephron reclaims Na avidly; chronic loop use makes the DCT grow and reclaim what escapes the loop.", "Weight stays up; breathlessness persists.", "stop:dct", {spo2:91}],
+    ["Day 2", "Braking and distal remodeling", "Between doses the nephron reclaims Na avidly; chronic loop use makes the DCT grow and reclaim what escapes the loop.", "Weight stays up; breathlessness persists.", "stop:dct", {spo2:91}],
     ["Day 3", "Bigger dose plus a second site", "Double the loop dose; add a thiazide (DCT), acetazolamide (proximal) or SGLT2 inhibitor.", "Sequential nephron blockade: brisk diuresis; watch K and Na.", "drug:thiazide", {uo:250, k:3.5, na:131}],
     ["Day 6", "Euvolemic", "Weight down 6 kg, oxygen off. Creatinine may rise slightly, which is acceptable.", "Discharge on a dose that keeps the weight stable.", null, {cr:2.0, spo2:96}]],
   colic:[

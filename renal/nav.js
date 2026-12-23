@@ -229,6 +229,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   var st = document.createElement('style'); st.id = 'fitcss';
   st.textContent = 'aside .btn,aside button:not(.tab):not([role=tab]){white-space:normal;overflow-wrap:break-word;max-width:100%}' +
     'aside li,aside p,aside h2,aside h3,aside h4,aside td,aside th,aside label,aside summary{overflow-wrap:break-word}' +
+    'body.drawer aside{overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}body.drawer aside>.tabs{position:sticky;top:0;z-index:4;background:var(--panel,#0e151b)}' +   // full view on a phone: the menu drawer scrolls
     'details.grp summary{flex-wrap:wrap}details.grp summary>*{min-width:0}' +
     'aside .tabs{flex-wrap:wrap;overflow-x:visible;row-gap:0}aside .tabs>button,aside .tabs>.tab{flex:1 0 auto;white-space:nowrap}' +  // tabs wrap to a second row rather than hiding off the edge
 
@@ -309,7 +310,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     '.sdock{flex-wrap:wrap}.sdock button{flex:1 1 auto;min-width:max-content}' +
     '.sdock button.ex{border-color:#f0b54a}.sdock button:hover{background:#163244}.sdock button.ex:hover{background:#3a2c12}' +
     // the row is a direct child of the side menu, between the tabs and the open tab's content
-    'aside>.sdock{flex:0 0 auto;margin:8px 12px 0;padding-bottom:8px}aside.panel>.sdock{margin:10px 0 2px}' +
+    'aside>.sdock{flex:0 0 auto;margin:8px 12px 0;padding-bottom:8px}aside.panel>.sdock{margin:10px 10px 2px}' +
     // fold line
     '.sdock>.tdtg,.studyrow>.tdtg{flex:1 1 100%!important;width:100%;background:transparent!important;border:1px dashed #3a5063!important;color:#a9bccb!important;border-radius:9px;padding:6px 10px;cursor:pointer;font:600 13px/1.2 system-ui,-apple-system,sans-serif;text-align:left;min-height:34px;margin:0}' +
     '.sdock>.tdtg:hover,.studyrow>.tdtg:hover{border-color:#2bc4e0!important;color:#e6eef4!important}' +
@@ -466,21 +467,50 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   }
   // ---- 4. 3D name labels never pile on top of each other: when two overlap, the less important one hides until there is room ----
   var lx = document.createElement('style'); lx.textContent = '#labels>.__lbx{visibility:hidden!important}'; (document.head || document.documentElement).appendChild(lx);
+  // buttons, color keys and message cards that float over the 3D view: a name label under one of them is hidden instead of
+  // showing half its words (2026-12-22). The list is refreshed every second, the boxes are measured each time.
+  var over = [], overAt = 0;
+  function overlays(box) {
+    if (Date.now() - overAt > 1000) {
+      overAt = Date.now(); over = []; var st = box.parentElement;
+      if (st) for (var i = 0; i < st.children.length; i++) (function dig(e, d) {
+        if (e === box || e.id === 'labels' || /^(CANVAS|SVG|STYLE|SCRIPT)$/i.test(e.tagName) || !e.getClientRects().length) return;
+        var cs = getComputedStyle(e), w = e.offsetWidth, h = e.offsetHeight; if (cs.visibility === 'hidden' || +cs.opacity < .3) return;
+        var solid = /^(BUTTON|SELECT|INPUT)$/.test(e.tagName) || (!/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) && !/rgba\([^)]*, 0?\.[0-3]\d*\)/.test(cs.backgroundColor));
+        if (solid && w > 14 && h > 12 && !(w > st.clientWidth * .92 && h > st.clientHeight * .8)) { over.push(e); return; }
+        if (d < 4) for (var j = 0; j < e.children.length; j++) dig(e.children[j], d + 1);
+      })(st.children[i], 0);
+    }
+    return over.filter(function (e) { return e.isConnected && e.getClientRects().length; }).map(function (e) { return e.getBoundingClientRect(); });
+  }
   setInterval(function () {
     var box = document.getElementById('labels'); if (!box || document.hidden) return;
     var ls = [], kids = box.children;
     for (var i = 0; i < kids.length; i++) { var e = kids[i]; if (e.style.display === 'none' || e.offsetParent === null) { e.classList.remove('__lbx'); continue; } ls.push(e); }
-    if (ls.length < 2) { ls.forEach(function (e) { e.classList.remove('__lbx'); }); return; }
     // pinned, selected, lesion and device labels first, then page order
     var imp = function (e) { return /\b(pin|sel|on|les|dev|hot|cur)\b/.test(e.className) ? 0 : 1; };
     ls.sort(function (a, b) { return imp(a) - imp(b); });
-    var kept = [];
+    if (!ls.length) return; var kept = overlays(box), vw = box.getBoundingClientRect();
     ls.forEach(function (e) {
       var r = e.getBoundingClientRect(), hit = false;
       for (var k = 0; k < kept.length && !hit; k++) { var q = kept[k]; hit = r.left < q.right - 2 && r.right > q.left + 2 && r.top < q.bottom - 1 && r.bottom > q.top + 1; }
+      if (r.right > vw.left && r.left < vw.right && r.bottom > vw.top && r.top < vw.bottom && (r.left < vw.left - 3 || r.right > vw.right + 3 || r.top < vw.top - 3 || r.bottom > vw.bottom + 3)) hit = true;   // half outside the view
       e.classList.toggle('__lbx', hit); if (!hit) kept.push(r);
     });
   }, 250);
+  // the note, color key and clock over the 3D view sit below the button rows instead of under them (rows wrap on small screens)
+  setInterval(function () {
+    var st = document.getElementById('stage') || (document.getElementById('chip') || {}).parentElement; if (!st || document.hidden) return;
+    var S = st.getBoundingClientRect(); if (S.width < 50 || S.bottom < 0 || S.top > innerHeight) return;
+    var bs = [].filter.call(st.querySelectorAll('button,select,#focusbar'), function (b) { return b.offsetParent && !b.closest('#labels,#chip,#key,#clock,#pick,[role=dialog]') && b.getBoundingClientRect().top < S.top + S.height * .5; }).map(function (b) { return b.getBoundingClientRect(); });
+    ['clock', 'chip', 'key'].forEach(function (id) {
+      var e = document.getElementById(id); if (!e || e.dataset.moved || !st.contains(e) || !e.getClientRects().length || getComputedStyle(e).position !== 'absolute') return;
+      var was = e.style.top; e.style.removeProperty('top'); var r = e.getBoundingClientRect(), t = r.top, h = r.height, go = true;
+      if (r.width < 4 || r.top > S.top + S.height * .5) { return; }
+      for (var n = 0; go && n < 8; n++) { go = false; bs.forEach(function (q) { if (r.left < q.right - 1 && r.right > q.left + 1 && t < q.bottom - 1 && t + h > q.top + 1) { t = q.bottom + 5; go = true; } }); }
+      if (t !== r.top && t + h < S.top + S.height * .7) { var v = Math.round(e.offsetTop + t - r.top) + 'px'; e.style.setProperty('top', v, 'important'); bs.push({left: r.left, right: r.right, top: t, bottom: t + h}); } else bs.push(r);
+    });
+  }, 400);
   window.__readable = {set: set, get: get, refresh: all};
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
   var n = 0, iv = setInterval(function () { if (addMenu() || ++n > 20) clearInterval(iv); }, 500);
@@ -510,8 +540,26 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     'aside pre,[role=dialog] pre{white-space:pre-wrap;overflow-wrap:anywhere}';
   (document.head || document.documentElement).appendChild(st);
   function vis(e) { return e.offsetParent !== null || getComputedStyle(e).position === 'fixed'; }
+  // a closed drop-down shows the whole name of what is chosen: it widens as far as its row allows, then its words shrink a little
+  var mx = document.createElement('canvas').getContext('2d');
+  function fitSelects() {
+    var ss = document.querySelectorAll('select:not([multiple]):not([size])');
+    for (var i = 0; i < ss.length; i++) {
+      var s = ss[i], o = s.options[s.selectedIndex]; if (!o || !s.clientWidth) continue;
+      var key = o.text + '|' + s.clientWidth + '|' + (s.parentElement && s.parentElement.clientWidth); if (s.__fk === key) continue;
+      s.style.removeProperty('min-width'); s.style.removeProperty('font-size'); s.style.removeProperty('white-space'); s.style.removeProperty('height');
+      var cs = getComputedStyle(s), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) + 2, fs = parseFloat(cs.fontSize);
+      mx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var need = Math.ceil(mx.measureText(o.text).width + pad);
+      if (need > s.offsetWidth) {
+        var p = s.parentElement, ps = getComputedStyle(p), room = p.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight), wraps = !/flex/.test(ps.display) || ps.flexWrap !== 'nowrap' || p.children.length === 1;
+        if (wraps && !s.closest('#stage,.stage')) s.style.setProperty('min-width', Math.min(need, room) + 'px', 'important');
+        var w = s.offsetWidth; if (need > w) { var k = (w - pad) / (need - pad); s.style.setProperty('font-size', Math.max(fs * .88, 11, fs * k) + 'px', 'important'); if (k < .88) { s.title = o.text; s.style.setProperty('white-space', 'normal', 'important'); s.style.setProperty('height', 'auto', 'important'); } }   // still too long: it takes two lines
+      }
+      s.__fk = o.text + '|' + s.clientWidth + '|' + (s.parentElement && s.parentElement.clientWidth);
+    }
+  }
   function fit() {
-    var boxes = document.querySelectorAll(BOX), i, j;
+    fitSelects(); var boxes = document.querySelectorAll(BOX), i, j;
     // a toolbar rule makes button rows wrap; a box that stacks its content top to bottom (bones Explore box) must not
     // wrap, or its content jumps into a second column outside the box
     var cols = document.querySelectorAll('#views,#cuts,#tools,#travel,#lvbar,#lens,#cutrow,#monrow,#qtx');
@@ -542,7 +590,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     }
   }
   var t = 0; function later() { clearTimeout(t); t = setTimeout(fit, 150); }
-  addEventListener('resize', later); addEventListener('click', function () { setTimeout(later, 60); }, true);
+  addEventListener('resize', later); addEventListener('click', function () { setTimeout(later, 60); }, true); addEventListener('change', later, true);
   if (window.ResizeObserver) { var ro = new ResizeObserver(later); var watch = function () { var bx = document.querySelectorAll(BOX); for (var k = 0; k < bx.length; k++) if (!bx[k].__fitro) { bx[k].__fitro = 1; ro.observe(bx[k]); } }; setInterval(watch, 2000); setTimeout(watch, 500); }
   var go = function () { fit(); setTimeout(fit, 1500); setInterval(function () { if (!document.hidden) fit(); }, 2500); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();

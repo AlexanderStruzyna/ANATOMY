@@ -1,14 +1,14 @@
 // Skeletal close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture healing: hematoma to remodelled bone', zout: null, zin: 'bone-remodel',
+S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture healing: hematoma to remodeled bone', zout: null, zin: 'bone-remodel',
   kw: /fracture|break|callus|union|nonunion|orif|cast|splint|reduction|fixation|bone heal|broken/i,
   steps: [
     {t: 'The break (day 0)', d: 'A long bone shaft (diaphysis) breaks. The vessels in the bone, marrow and <b>periosteum</b> tear and bleed into the gap, forming a <b>fracture hematoma</b>. Bone at the edges dies back a little because it lost its blood supply.'},
     {t: 'Inflammation (days 1–7)', d: 'Platelets and immune cells release growth factors (PDGF, TGF-β, BMPs). New capillaries grow in and stem cells from the periosteum and marrow are recruited. This phase is why NSAIDs in high doses can slow healing.'},
     {t: 'Soft callus (weeks 1–3)', d: 'Stem cells become <b>chondrocytes</b> and fibroblasts that bridge the gap with cartilage and fibrous tissue. The bone is "sticky" but not yet strong, so it still needs protecting.'},
     {t: 'Hard callus (weeks 3–12)', d: 'Osteoblasts lay down woven bone and the cartilage calcifies and is replaced (like growth-plate ossification). The callus is visible on X-ray and the fracture is clinically united.'},
-    {t: 'Remodelling (months to years)', d: '<b>Osteoclasts</b> carve away excess callus and osteoblasts lay down organized lamellar bone along the lines of stress (Wolff\'s law). The marrow cavity reopens.'}],
+    {t: 'Remodeling (months to years)', d: '<b>Osteoclasts</b> carve away excess callus and osteoblasts lay down organized lamellar bone along the lines of stress (Wolff\'s law). The marrow cavity reopens.'}],
   tx: {on: 'Reduce and fix the fracture', d: 'Reduction lines the ends up; a cast, splint, nail or plate holds them still. With rigid fixation (compression plate) bone heals directly with little callus; with relative stability (cast, nail) it heals through the callus shown here. Smoking, diabetes, poor blood supply and movement at the gap delay union.', at: 0},
   draw(G) { const {ctx} = G; G.bg('#16120e', '#060504');
     const inf = G.on(1), soft = G.on(2), hard = G.on(3), rem = G.on(4), red = G.tx;
@@ -32,9 +32,9 @@ S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture he
       ctx.strokeStyle = 'rgba(160,130,80,.6)'; ctx.lineWidth = 2; for (let i = 0; i < 20; i++) { ctx.beginPath(); ctx.moveTo(420 + hash(i) * 160, cy - 120 + hash(i + 1) * 240); ctx.lineTo(420 + hash(i + 2) * 160, cy - 120 + hash(i + 3) * 240); ctx.stroke(); } ctx.restore();
       for (let i = 0; i < 6; i++) G.cell(400 + i * 40, cy - 140 + (i % 2) * 280, 12, 9, {fill: '#a0e0b0', edge: '#40a060', nr: .4, alpha: hard * (1 - rem)}); G.label(420, cy - 140, 'Osteoblasts laying woven bone', 260, 560, {fs: 13, a: hard * (1 - rem)}); }
     if (rem > .05) { for (let i = 0; i < 4; i++) G.cell(440 + i * 40 + Math.sin(G.t + i) * 6, cy - 100 - (i % 2) * 20, 22, 14, {fill: '#d0a0e0', edge: '#8040a0', org: 0, nr: .18, alpha: rem}); G.label(480, cy - 110, 'Osteoclasts carving off extra callus', 300, 40, {fs: 13, a: rem}); }
-    const wk = [0, 1, 3, 8, 30][G.step]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(820, 500, 165, 80); G.text(902, 525, G.step === 4 ? 'Months to years' : 'Week ' + wk, {fs: 17}); G.text(902, 556, ['Hematoma', 'Inflammation', 'Soft callus', 'Hard callus', 'Remodelling'][G.step], {fs: 14, col: '#7fd6e8'});
+    const wk = [0, 1, 3, 8, 30][G.step]; ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(820, 500, 165, 80); G.text(902, 525, G.step === 4 ? 'Months to years' : 'Week ' + wk, {fs: 17}); G.text(902, 556, ['Hematoma', 'Inflammation', 'Soft callus', 'Hard callus', 'Remodeling'][G.step], {fs: 14, col: '#7fd6e8'});
   }});
-S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone remodelling and osteoporosis', zout: 'fx-heal',
+S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone remodeling and osteoporosis', zout: 'fx-heal',
   kw: /osteopor|osteopen|bisphosph|alendron|zoledron|denosumab|osteoclast|osteoblast|fragility|hip fracture|compression fracture|vitamin d|calcium/i,
   steps: [
     {t: 'Trabecular bone', d: 'Spongy bone inside vertebrae and the hip is a lattice of struts (trabeculae). It is constantly renewed: about <b>10% of the skeleton</b> is replaced each year.'},

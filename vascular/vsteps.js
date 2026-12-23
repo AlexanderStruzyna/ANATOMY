@@ -10,7 +10,7 @@
 'use strict';
 const W = 600, H = 340, TAU = Math.PI * 2;
 let TX = {};
-import('./tx.js?v=383').then(m => { TX = m.TX || {}; }).catch(() => {});
+import('./tx.js?v=384').then(m => { TX = m.TX || {}; }).catch(() => {});
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -133,9 +133,15 @@ function plt(x, y, r, act, a = 1) {
   else ctx.ellipse(x, y, r, r * 0.6, 0.4, 0, TAU);
   ctx.fill(); ctx.restore();
 }
-function text(x, y, s, o = {}) { ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || '#e8eef5'; ctx.font = `${o.w || 700} ${o.fs || 21}px system-ui,-apple-system,sans-serif`; ctx.textAlign = o.al || 'center'; ctx.textBaseline = 'middle';
-  if (o.bg) { const m = ctx.measureText(s), w = m.width + 12, hh = (o.fs || 21) + 8; let x0 = o.al === 'left' ? x - 6 : o.al === 'right' ? x - w + 6 : x - w / 2; const sh = clamp(x0, 2, W - 2 - w) - x0; x0 += sh; x += sh; ctx.fillStyle = o.bg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y - hh / 2, w, hh, 6) : ctx.rect(x0, y - hh / 2, w, hh); ctx.fill(); ctx.fillStyle = o.col || '#e8eef5'; }
-  ctx.fillText(s, x, y); ctx.restore(); }
+// Words always fit the picture: a line wider than the room (o.mw, or the picture) takes two or three lines, then gets a little
+// smaller; words near an edge move in instead of being cut off by it.
+function text(x, y, s, o = {}) { s = String(s); if (!s) return; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || '#e8eef5'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const room = Math.min(o.mw || W - 12, W - 12); let fs = o.fs || 21, L, w;
+  for (;; fs--) { ctx.font = `${o.w || 700} ${fs}px system-ui,-apple-system,sans-serif`; L = ['']; for (const q of s.split(' ')) { const l = L[L.length - 1], t = l ? l + ' ' + q : q; if (l && ctx.measureText(t).width > room) L.push(q); else L[L.length - 1] = t; }
+    w = Math.max(...L.map(l => ctx.measureText(l).width)); if (fs <= 11 || (w <= room && L.length <= (o.ml || 3))) break; }
+  const lh = fs * 1.2, pad = o.bg ? 6 : 0, h = (L.length - 1) * lh + fs + (o.bg ? 8 : 0); if (o.up) y -= h / 2; if (o.dn) y += h / 2; let x0 = o.al === 'left' ? x : o.al === 'right' ? x - w : x - w / 2; x0 = clamp(x0, 3 + pad, Math.max(3 + pad, W - 3 - pad - w)); y = clamp(y, h / 2 + 1, H - h / 2 - 1);
+  if (o.bg) { ctx.fillStyle = o.bg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0 - 6, y - h / 2, w + 12, h, 6) : ctx.rect(x0 - 6, y - h / 2, w + 12, h); ctx.fill(); ctx.fillStyle = o.col || '#e8eef5'; }
+  L.forEach((l, i) => { const lw = ctx.measureText(l).width; ctx.fillText(l, x0 + (o.al === 'left' ? 0 : o.al === 'right' ? w - lw : (w - lw) / 2), y + (i - (L.length - 1) / 2) * lh); }); ctx.restore(); }
 function label(x, y, s, tx, ty, o = {}) {   // text at (x,y) with a leader to (tx,ty)
   if (!LAB) return; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.strokeStyle = o.lc || 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
   ctx.fillStyle = o.lc || '#fff'; ctx.beginPath(); ctx.arc(tx, ty, 3, 0, TAU); ctx.fill(); ctx.restore();
@@ -347,7 +353,7 @@ function drawMonitor(v, t) {
   box(30, 'HR', String(v.hr), '#5fe08a', v.hr > 110 || v.hr < 50);
   box(110, 'ABP (MAP ' + map + ')', `${v.sbp}/${v.dbp}`, '#ff5a5a', map < 65 || v.sbp > 180);
   box(190, 'SpO₂', v.spo2 + '%', '#5ad0ff', v.spo2 < 92);
-  text(440, 290, `RR ${v.rr ?? '–'}   T ${v.t ?? '–'}°`, {al:'left', fs:16, col:'#d8e6ee'}); text(440, 316, `Lactate ${v.lac ?? '–'}   Urine ${v.uop ?? '–'} mL/h`, {al:'left', fs:16, col:v.lac > 2 || v.uop < 30 ? '#ffb347' : '#d8e6ee'});
+  text(440, 284, `RR ${v.rr ?? '–'}   T ${v.t ?? '–'}°`, {al:'left', fs:16, col:'#d8e6ee'}); text(440, 306, `Lactate ${v.lac ?? '–'}`, {al:'left', fs:16, col:v.lac > 2 ? '#ffb347' : '#d8e6ee'}); text(440, 326, `Urine ${v.uop ?? '–'} mL/h`, {al:'left', fs:16, col:v.uop < 30 ? '#ffb347' : '#d8e6ee'});
   if (ph < 0.08) glow(560, 50, 20, '#5fe08a', 0.5);
 }
 function chainOf(ob) { const ch = []; let o = ob, n = 0; while (o && n++ < 12) { ch.unshift(o); o = o.p; } return ch; }
@@ -357,13 +363,13 @@ function drawRoute(st, t) {
   const nodes = ven ? [...ch.slice().reverse().map(o => o.name), 'Heart (right atrium)'] : ['Heart (left ventricle)', ...ch.map(o => o.name)];
   const kids = (ob.children || []).slice(0, 3).map(c => short(c.name));
   const n = nodes.length, li = ven ? 0 : n - 1;
-  const pos = nodes.map((_, i) => { const cols = Math.min(n, 4); const r = Math.floor(i / cols), cI = i % cols, x = r % 2 ? W - 80 - cI * ((W - 160) / Math.max(1, cols - 1)) : 80 + cI * ((W - 160) / Math.max(1, cols - 1)); return [cols === 1 ? W / 2 : x, 70 + r * 110]; });
+  const pos = nodes.map((_, i) => { const cols = Math.min(n, 4); const r = Math.floor(i / cols), cI = i % cols, x = r % 2 ? W - 80 - cI * ((W - 160) / Math.max(1, cols - 1)) : 80 + cI * ((W - 160) / Math.max(1, cols - 1)); return [cols === 1 ? W / 2 : x, 88 + r * 120]; });
   ctx.save(); ctx.strokeStyle = ven ? '#5a6ab8' : '#b8323c'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); pos.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore();
   // a drop of blood travelling the route, stopping at the lesion
   const tot = pos.length - 1, u = Math.min(tot, (t * 0.8) % (tot + 1.5)); const i0 = Math.min(tot - 1, Math.floor(u)), f = u - i0;
   const dp = tot > 0 ? [lerp(pos[i0][0], pos[i0 + 1][0], Math.min(1, f)), lerp(pos[i0][1], pos[i0 + 1][1], Math.min(1, f))] : pos[0];
   pos.forEach((p, i) => { const les = i === li; if (les) glow(p[0], p[1], 46, '#ffd166', 0.35 + 0.25 * Math.sin(t * 4)); ctx.save(); ctx.fillStyle = les ? '#ffd166' : '#1c2a33'; ctx.strokeStyle = '#9fd8ea'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], les ? 13 : 9, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore();
-    const nm = short(nodes[i]); text(p[0], p[1] + (i % 2 ? -30 : 32), nm.length > 26 ? nm.slice(0, 25) + '…' : nm, {fs:17, bg:'rgba(6,12,18,.85)', col:les ? '#ffe9b0' : '#e8eef5'}); });
+    const nm = short(nodes[i]); text(p[0], p[1] + (i % 2 ? -17 : 17), nm, {fs:16, up:i % 2, dn:!(i % 2), mw:nodes.length > 4 ? 150 : 200, bg:'rgba(6,12,18,.85)', col:les ? '#ffe9b0' : '#e8eef5'}); });
   rbc(dp[0], dp[1], 11, t * 2, ven ? '#7a1a3a' : '#e0303a');
   if (kids.length && !ven) text(W / 2, H - 16, 'Branches beyond: ' + kids.join(', '), {fs:15, col:'#b8c8d2', bg:'rgba(6,12,18,.85)'});
   title(ven ? 'Route back to the heart' : 'Route from the heart');

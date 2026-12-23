@@ -73,7 +73,7 @@ export const MORE5 = [
     signs:['Large, irregular, nodular goiter; no bruit', 'Tremor, AF at 112', 'No eye disease (rules against Graves)', 'Trachea slightly deviated'],
     labs:[['TSH', '<0.01 mU/L'], ['Free T4', '2.2 ng/dL'], ['Free T3', '6.2 pg/mL'], ['TSH receptor antibodies', 'negative'], ['Uptake scan', 'several hot nodules with suppressed tissue between']],
     path:'Over decades, nodules in a goiter gain autonomy (TSH receptor or G-protein activating mutations) and make hormone regardless of TSH. An iodine load (contrast, amiodarone) feeds the autonomous nodules (Jod-Basedow effect). Unlike Graves disease, it does not remit.',
-    st:{thyroid:{scale:1.5, tone:'hot', nodules:3}}, v:V({hr:112, sbp:146, dbp:72, rh:'af'}),
+    st:{thyroid:{scale:1.5, tone:'hot', nodules:[{f:[0.45, 0.35, 0.85], r:0.4, col:0xe8dcc8}, {f:[0.6, 0.6, 0.75], r:0.32, col:0xe8dcc8}, {f:[0.4, 0.72, 0.8], r:0.28, col:0xe8dcc8}]}}, v:V({hr:112, sbp:146, dbp:72, rh:'af'}),
     tx:{steps:[{tx:['tft', 'uptake'], eff:{}, why:'Confirm thyrotoxicosis; antibodies and uptake scan separate toxic nodules from Graves and thyroiditis.'},
       {tx:['propranolol'], eff:{hr:-26}, why:'Beta-blocker for rate and symptoms; anticoagulation decision for the AF.'},
       {tx:['mmi'], eff:{hr:-6}, why:'Antithyroid drug to make her euthyroid.'},
