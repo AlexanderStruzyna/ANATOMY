@@ -206,10 +206,12 @@ function sceneFor(c, s) {
   let best = null, bn = 0; for (const sc of CellView.scenes()) { if (!sc.kw) continue; const m = txt.match(new RegExp(sc.kw.source, 'gi')); if (m && m.length > bn) { bn = m.length; best = sc.id; } }
   return best;
 }
+let cellAuto = {c:'', sc:''};
+function cellOff() { if (!cellAuto.sc) return; cellAuto = {c:'', sc:''}; const x = document.querySelector('#cvpan.on [aria-label^="Close"]'); if (x) x.click(); }
 function bar(on, s, i, n) {
   let b = $('#tlbar');
   document.body.classList.toggle('tlon', !!on);
-  if (!on) { if (b) b.classList.remove('on'); return; }
+  if (!on) { if (b) { b.classList.remove('on'); cellOff(); } return; }
   if (!b) {
     b = document.createElement('div'); b.id = 'tlbar';
     b.innerHTML = `<div class="tbh"><span class="tbg" title="Drag to move">⠿</span><span class="tbt"></span><span class="tbsp"></span>
@@ -221,7 +223,7 @@ function bar(on, s, i, n) {
     b.querySelector('[data-a=next]').onclick = () => { pause(); if (cur.i >= stages().length - 1) return stop(); go(cur.i + 1); };
     b.querySelector('[data-a=play]').onclick = () => playT ? pause() : play();
     b.querySelector('[data-a=min]').onclick = () => { b.classList.toggle('min'); b.querySelector('[data-a=min]').textContent = b.classList.contains('min') ? '+' : '–'; };
-    b.querySelector('[data-a=x]').onclick = () => { pause(); FX.clear(); b.classList.remove('on'); document.body.classList.remove('tlon'); };
+    b.querySelector('[data-a=x]').onclick = () => { pause(); FX.clear(); b.classList.remove('on'); document.body.classList.remove('tlon'); cellOff(); };
     b.querySelector('[data-a=cell]').onclick = () => { const id = b.dataset.cell; if (id && window.CellView) CellView.open(id); };
     // drag by the header (mouse and touch); size by the corner (CSS resize)
     const hd = b.querySelector('.tbh'); let sx, sy, ox, oy, dr = false;
@@ -232,7 +234,7 @@ function bar(on, s, i, n) {
   b.classList.add('on');
   b.querySelector('.tbt').innerHTML = `<b>${i + 1}/${n}</b> <span class="tlt ${s.br || ''}">${esc(s.t)}</span>`;
   b.querySelector('.tbhd').textContent = s.h;
-  b.querySelector('.tbd').textContent = sentences(s.d).slice(0, 2).join(' ');
+  b.querySelector('.tbd').textContent = innerWidth > 740 ? s.d : sentences(s.d).slice(0, 2).join(' ');   // in its own column (tidyall.js) there is room for the whole text
   b.querySelector('.tbw').textContent = s.w ? '👁 ' + s.w : '';
   const hasBr = cur.tl.st.some(x => x.br) && s.br;
   b.querySelector('.tbbr').innerHTML = hasBr ? `<span class="seg"><button class="btn sm" data-br="t" aria-pressed="${cur.br === 't'}">With treatment</button><button class="btn sm" data-br="u" aria-pressed="${cur.br === 'u'}">If untreated</button></span>` : '';
@@ -240,5 +242,7 @@ function bar(on, s, i, n) {
   b.querySelector('[data-a=next]').textContent = i >= n - 1 ? 'Done ✓' : 'Next ▶';
   b.querySelector('[data-a=prev]').disabled = i === 0;
   const sc = sceneFor(cur.c, s); b.dataset.cell = sc || ''; b.querySelector('[data-a=cell]').style.display = sc ? '' : 'none';
+  // on computers and tablets the magnified picture of this step plays right under the text, in the same column; closed by hand it stays closed for this case
+  if (sc && innerWidth > 740 && innerHeight > 480 && window.CellView) { const cv = document.getElementById('cvpan'), up = cv && cv.classList.contains('on'); if (cellAuto.c !== cur.c.id) cellAuto = {c:cur.c.id, sc:''}; if (cellAuto.sc !== sc && (up || !cellAuto.sc)) { cellAuto.sc = sc; CellView.open(sc); } }
   syncPlay();
 }
