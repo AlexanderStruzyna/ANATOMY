@@ -1,0 +1,199 @@
+# Skin, eyes, ears, nose and throat simulator (senses/)
+## sen-acg | Acute angle-closure glaucoma
+@ senses: acg
+- Migraine or cluster headache | Eye pressure and cornea are normal. Cluster attacks last under 3 hours with a watery eye and a drooping lid.
+- Anterior uveitis | Small pupil and cells in the chamber; pressure is normal or low.
+- !Giant cell arteritis | Over 50, scalp and jaw pain, high ESR and CRP. The eye is not red.
+- !Subarachnoid hemorrhage | Worst headache with vomiting, but no hazy cornea and normal eye pressure.
+- Bacterial conjunctivitis | Discharge, normal vision, normal pupil.
+= Eye pressure over 40 mmHg with a closed angle on gonioscopy.
+* Vomiting with a red eye is an eye problem until the pressure has been measured.
+## sen-oag | Primary open-angle glaucoma
+@ senses: oag
+- Normal cup of a large disc | Large cup in both eyes, healthy rim and a full visual field that does not change.
+- Ocular hypertension | Pressure over 21 with a normal nerve and field.
+- !Compression of the optic nerve | The rim is pale rather than hollow, color vision fades early, or the field loss stops at the midline: MRI.
+- Old ischemic optic neuropathy | Sudden loss in the past, pale disc, loss of the upper or lower half.
+- Secondary glaucoma | Steroid use, old injury, pigment or flakes on the lens.
+= Growing cup with matching loss of the visual field and an open angle.
+* Pressure can be normal. The nerve makes the diagnosis.
+## sen-rd | Retinal detachment
+@ senses: rd
+- Posterior vitreous detachment | Flashes and floaters without a shadow or loss of vision. Still needs a dilated exam: about 1 in 10 has a tear.
+- Vitreous hemorrhage | Many dark spots or a red haze, often with diabetes. Ultrasound shows blood in the gel.
+- !Central retinal artery occlusion | Whole vision goes in seconds without pain; pale retina with a cherry red spot. Stroke pathway.
+- Migraine aura | Shimmering zigzag in both eyes that spreads and is gone in under an hour.
+- Central retinal vein occlusion | Blurred over hours; many hemorrhages in the retina.
+= Dilated exam or ultrasound shows a lifted, waving retina.
+* Ask one thing: is the center still clear? If so, surgery is a matter of hours to a day.
+## sen-amd | Wet macular degeneration
+@ senses: amd
+- Dry macular degeneration | Slow, over years; drusen and thinning, no fluid on OCT.
+- Diabetic macular edema | Long diabetes, microaneurysms and hard exudates.
+- Macular hole or pucker | Wavy lines too, but OCT shows a hole or a wrinkled membrane.
+- Central serous retinopathy | Age 30 to 50, stress or steroids; clear fluid without new vessels.
+- !Retinal detachment | Shadow from the side, flashes and floaters.
+= OCT with fluid under or in the macula, with new vessels on angiography.
+* Give every patient with drusen an Amsler grid.
+## sen-conj | Viral conjunctivitis
+@ senses: conj
+- Bacterial conjunctivitis | Thick pus all day that comes back after wiping. Sudden floods of pus: gonorrhea, same-day treatment.
+- Allergic conjunctivitis | Itch is the main complaint, both eyes, with sneezing.
+- !Keratitis | Pain, light sensitivity, less vision, a spot that stains. Contact lens wearer until proven otherwise.
+- !Acute angle closure | Hazy cornea, fixed pupil, vomiting.
+- Anterior uveitis | Redness around the cornea, small pupil, light hurts even when shone in the other eye.
+= Watery discharge, follicles, tender node in front of the ear, normal vision and pupil.
+* Vision, pupil, pain: if all three are fine, it can be treated in the office.
+## sen-uve | Acute anterior uveitis
+@ senses: uveitis
+- Conjunctivitis | Discharge, no real pain, normal pupil.
+- !Acute angle closure | Mid-size fixed pupil, hazy cornea, very high pressure.
+- !Keratitis, including herpes | Stains with fluorescein; a branching line is herpes simplex, where steroid drops alone are dangerous.
+- Scleritis | Deep boring pain, violet color, tender to touch; rheumatoid arthritis or vasculitis.
+- !Endophthalmitis | After eye surgery or injection: pain, pus layer, rapid loss of vision.
+= White cells and flare in the front chamber at the slit lamp.
+* Second attack or both eyes: look for HLA-B27 disease, sarcoid, syphilis and TB.
+## sen-cor | Bacterial corneal ulcer
+@ senses: cornea
+- Corneal abrasion | Stains, but the cornea is clear, without a white spot, and heals in 1 to 3 days.
+- !Herpes simplex keratitis | Branching line with end bulbs, less feeling in the cornea.
+- !Acanthamoeba | Pain far beyond what is seen; lenses rinsed in tap water or worn in a hot tub; a ring later.
+- Fungal ulcer | Injury with plant material; feathery edges.
+- Sterile infiltrate | Small, near the edge, little pain, no stain.
+= White spot with a defect that stains, and germs in the scraping.
+* No patch and no steroid drops at first.
+## sen-orb | Orbital cellulitis
+@ senses: orbit
+- Preseptal cellulitis | Red swollen lid only. Eye moves freely without pain, vision normal.
+- !Cavernous sinus thrombosis | Second eye becomes involved, several eye nerves fail, very ill.
+- !Mucormycosis | Ketoacidosis or low white cells, numb face, black tissue.
+- Thyroid eye disease | Both eyes, weeks to months, lid pulled back, no fever.
+- Orbital tumor (rhabdomyosarcoma) | A child with fast bulging and little fever.
+= CT with contrast shows infection behind the septum, often with a full ethmoid sinus.
+* Test vision, color and pupils every few hours: they decide on surgery.
+## sen-aom | Acute otitis media
+@ senses: aom
+- Otitis media with effusion | Fluid without bulging, fever or strong pain.
+- Otitis externa | Pain on pulling the ear, swollen canal, normal drum.
+- Red drum from crying or a cold | Pink but not bulging, and moves with air.
+- !Mastoiditis | Red, sore swelling behind the ear that pushes it forward.
+- Referred pain | Normal ear: teething, tooth or throat.
+= A bulging drum, or new drainage that is not from the canal.
+* Under 3 months with fever, look for a serious infection whatever the ear shows.
+## sen-aoe | Acute otitis externa
+@ senses: aoe
+- Otitis media with a hole in the drum | Pain stopped when the drainage began. Pulling the ear does not hurt.
+- !Malignant otitis externa | Diabetes or weak immunity, pain at night, raw tissue in the canal, facial palsy.
+- Fungal infection of the canal | Itch more than pain; white or black fuzz; often after many antibiotic drops.
+- Contact dermatitis | Itch and rash on the outer ear, often from neomycin drops or hearing aids.
+- !Ramsay Hunt syndrome | Blisters in the ear with a drooping face: acyclovir and steroids.
+= Tender tragus and ear flap with a swollen, wet canal.
+* No better after 3 days of drops: did they get past the swelling?
+## sen-sin | Acute bacterial sinusitis
+@ senses: sinus
+- Common cold | Under 10 days and getting better.
+- Allergic rhinitis | Itch, sneezing, clear discharge, seasons.
+- Migraine | One-sided throbbing with nausea and light sensitivity. Most "sinus headaches" without discharge are migraine.
+- Tooth abscess | One tooth hurts when tapped; foul smell on one side.
+- !Orbital or brain complication | Swollen eye, double vision, severe headache, stiff neck, confusion.
+= Discharge with blockage or face pain for 10 days, or better and then worse.
+* Green mucus is not a reason for antibiotics.
+## sen-str | Streptococcal pharyngitis
+@ senses: strep
+- Viral pharyngitis | Cough, runny nose, hoarse voice, mouth sores.
+- Infectious mononucleosis | Teenager, glands at the back of the neck, weeks of fatigue, large spleen.
+- !Peritonsillar abscess | One side, muffled voice, jaw spasm, uvula pushed over.
+- !Epiglottitis | Drooling, leaning forward, throat looks almost normal.
+- Acute HIV or gonorrhea | Sexual exposure; rash and mouth sores in HIV. Ask, and test.
+= Positive rapid test, PCR or culture in someone with a fitting picture.
+* Diphtheria leaves a gray membrane that bleeds when lifted: ask about vaccines and travel.
+## sen-pta | Peritonsillar abscess
+@ senses: pta
+- Tonsillitis or peritonsillar cellulitis | Both sides alike, or swelling without pus on the needle or ultrasound.
+- !Epiglottitis | High-pitched breathing, drooling, normal-looking throat.
+- !Retropharyngeal abscess | Stiff neck, will not look up; wide space before the spine on X-ray or CT.
+- !Ludwig angina | Hard floor of the mouth and a lifted tongue, after a bad tooth.
+- Tumor of the tonsil | Large tonsil on one side for weeks, without fever.
+= Pus from the needle, or a pocket on ultrasound or CT.
+* Pain along the neck and chills after this: scan for a clot in the jugular vein.
+## sen-muc | Rhino-orbital mucormycosis
+@ senses: mucor
+- !Bacterial orbital cellulitis | No black tissue or numbness; better within 48 hours of antibiotics.
+- !Invasive aspergillosis | Mostly with very low neutrophils; thin threads with walls at 45°. Voriconazole works.
+- !Cavernous sinus thrombosis from bacteria | Both eyes and several nerves; biopsy without fungus.
+- Granulomatosis with polyangiitis | Weeks to months of crusts and bleeding, kidney and lung signs, ANCA.
+- Bacterial sinusitis | Pain and discharge, normal feeling and normal eye.
+= Biopsy with wide ribbon threads without walls that grow into vessels.
+* A normal CT does not rule it out early. Look inside the nose.
+## sen-ecz | Atopic dermatitis
+@ senses: eczema
+- Contact dermatitis | Only where something touched the skin: nickel, fragrance, plants. Sharp edges.
+- Psoriasis | Sharp plaques with silver scale on the outer sides; little weeping.
+- Scabies | Burrows, webs of the fingers, others itch.
+- Seborrheic dermatitis | Greasy yellow scale on scalp, brows and beside the nose; itches little.
+- !Eczema herpeticum | Punched-out sores of one size, pain and fever.
+= Itch, typical places, long course, and asthma or hay fever in the family.
+* New "eczema" in an adult over 50: biopsy for skin lymphoma.
+## sen-pso | Plaque psoriasis
+@ senses: psoriasis
+- Eczema | Folds, blurred edges, weeping, strong itch.
+- Ringworm | Clear center; KOH is positive.
+- Pityriasis rosea | Herald patch, then a "Christmas tree" on the trunk; gone in 6 to 8 weeks.
+- Secondary syphilis | Copper spots with scale on palms and soles: blood test.
+- Skin lymphoma (mycosis fungoides) | Thin patches in areas covered by a bathing suit; biopsy.
+= Sharp plaques with silver scale in typical places, plus nail pits.
+* A shower of small drops 2 weeks after a sore throat is guttate psoriasis.
+## sen-hiv | Acute urticaria
+@ senses: hives
+- !Anaphylaxis | Hives with trouble breathing, vomiting, faintness or low pressure.
+- !Angioedema from an ACE inhibitor | Swollen lips or tongue without hives or itch.
+- Urticarial vasculitis | Each spot lasts over 24 hours, burns, leaves a bruise.
+- Erythema multiforme | Fixed target spots on hands and feet for days, often after herpes.
+- Insect bites | Grouped, with a central point, and last for days.
+= Welts that come and go within 24 hours and leave no mark.
+* Draw a line around one and look again tomorrow.
+## sen-mel | Melanoma
+@ senses: melanoma
+- Atypical mole | Uneven too, but stable, and like the person's other moles.
+- Seborrheic keratosis | Waxy, stuck on, with small plugs.
+- Pigmented basal cell carcinoma | Pearly, with branching vessels.
+- Dermatofibroma | Firm, small, dimples when pinched; often on the leg.
+- Bleeding under a nail or the skin | Follows an injury and grows out in weeks. A dark band that widens or stains the fold is melanoma until biopsied.
+= Biopsy of the whole lesion.
+* The ugly duckling, the mole unlike the others, is worth more than any letter of ABCDE.
+## sen-bcc | Basal cell carcinoma
+@ senses: bcc
+- !Squamous cell carcinoma | Firm, scaly or horny, tender, grows in weeks to months.
+- !Melanoma without color | Pink, fast-growing, bleeds: biopsy.
+- Sebaceous hyperplasia | Small yellow bumps with a central dip, many, stable.
+- Actinic keratosis | Flat, rough like sandpaper.
+- !Merkel cell carcinoma | Firm red-violet lump, painless, doubles in weeks, older or immune-suppressed.
+= Biopsy with nests of basal cells.
+* A sore that has not healed after 4 weeks needs a biopsy.
+## sen-bul | Bullous pemphigoid
+@ senses: bullous
+- !Pemphigus vulgaris | Floppy blisters that break, mouth sores, skin peels when rubbed.
+- !Stevens-Johnson syndrome or TEN | Days after a new drug: painful skin, target spots, mouth and eyes raw.
+- Dermatitis herpetiformis | Small, very itchy blisters on elbows and buttocks; celiac disease.
+- Bullous impetigo | Children, thin blisters with honey crust; staph.
+- Diabetic, pressure or friction blisters | No redness and no itch; feet or pressure points.
+= Split below the epidermis and a line of IgG and C3 on immunofluorescence.
+* Months of itch without blisters in an older adult can be the first stage: test BP180.
+## sen-sca | Scabies
+@ senses: scabies
+- Eczema | Folds, long history, no burrows.
+- Bed bugs | Lines of bites on skin that was not covered; no burrows.
+- Body or pubic lice | Lice and eggs in seams or hair.
+- Contact dermatitis | Follows an exposure and its outline.
+- Itch from liver, kidney or blood disease | No rash apart from scratch marks: check bilirubin, creatinine, blood count.
+= Mite, egg or droppings under the microscope, or typical burrows with contacts who itch.
+* Thick crusts with little itch in a frail person: crusted scabies, isolate.
+## sen-tin | Ringworm (tinea corporis)
+@ senses: tinea
+- Nummular eczema | Coin shapes, scaly all over, no clear center, KOH negative.
+- Granuloma annulare | Smooth ring without scale, on hands and feet.
+- Psoriasis | Thick silver scale, several places, nails.
+- Erythema migrans (Lyme) | Smooth, grows fast, no scale, after a tick or in tick country.
+- Leprosy | Numb patch.
+= Branching threads on KOH from the edge.
+* Any "eczema" that spreads under steroid cream: scrape it.
