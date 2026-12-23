@@ -179,7 +179,7 @@
     find: ['Thrombocytopenia with fever after travel: think of this first', 'Hemolysis: high LDH and bilirubin, low haptoglobin, raised retic', 'Hypoglycemia, lactic acidosis and kidney injury: markers of severe disease'],
     dx: 'Severe falciparum malaria.',
     why: 'Fever plus thrombocytopenia after travel to an endemic area is malaria until three thick and thin films say otherwise. Severity is defined by the organ picture, not the parasite count alone: impaired consciousness, acidosis, hypoglycemia, renal failure, anemia, parasitemia above 2%.',
-    tx: ['blood_film', 'organs', 'fluids', 'glucose2', 'monitorq6'], bad: ['steroid', 'waitlab'], smear: 'normo',
+    tx: ['blood_film', 'organs', 'fluids', 'glucose2', 'monitorq6'], bad: ['steroid', 'waitlab'], smear: 'malaria',
     next: [['Now', 'Thick and thin films or a rapid antigen test urgently; treat on suspicion while waiting.'], ['1 h', 'Intravenous artesunate for severe disease; it beats quinine on mortality.'], ['6 h', 'Hourly glucose: both the disease and quinine cause hypoglycemia.'], ['Day 3', 'Watch for a delayed post-artesunate hemolysis a week or two later: check the hemoglobin again.']]});
 
   add('Infection', {id: 'ebv', n: 'A sore throat with 60% lymphocytes', sex: 'F', age: 19,

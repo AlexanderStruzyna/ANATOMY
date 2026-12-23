@@ -31,14 +31,21 @@ const SPEC={
  edhkid:{v:[8,42],th:1.7,sh:0.6,c:[1,0.42,-0.35]}};
 const C7={mls3:{c:[1,0.6,0.15]},mls6:{c:[1,0.35,0.3]},mls12:{c:[1,0.2,0.05]},mls18:{c:[1,0.25,0]},mlsswl:{c:[1,0.15,0.4],asp:1.5},mlsbil:{c:[1,0.6,0.15]},sdhaoc:{c:[1,0.4,-0.05],aoc:1}};
 for(const g in PRE)for(const p of PRE[g])if(SPEC[p[0]]&&p[2]&&p[2].kind==='hern'&&!p[2].x7)p[2].clot=Object.assign({id:p[0]},SPEC[p[0]]);
+/* fluid under the dura that is not blood (cases8.js, cases9.js): how thick it is and how far the brain is pushed come from the type itself (X.sde.fluid,
+   X.sih.fluid), so the Clinical tab and the 3D show the same number. v = mL at thickness th. */
+const FLUID={
+ sde:{v:[70,70],th:1.2,side:'R',c:[1,0.42,0.3],asp:1.6,falx:1,col:[0xa08a4c,0x1c1606],name:'Pus under the dura (subdural empyema)',info:'Thick yellow pus between the dura and the brain. Nothing in this space holds it back, so it spreads as a layer over the hemisphere and into the gap between the halves. Antibiotics cannot reach it: it has to be washed out.'},
+ sih:{v:[50,50],th:0.5,both:true,c:[1,0.6,0.2],asp:1.5,col:[0x8fb9cc,0x14262e],name:'Thin subdural fluid, both sides (low-pressure headache)',info:'Clear or straw-colored fluid that fills the space left when the brain sags. It is a result of the CSF leak in the spine, not the target: it usually goes away once the leak is closed.'}};
+const flu=S=>S&&S.kind==='emerg'&&FLUID[S.type]||null,fluNow=S=>CASES6.X[S.type].fluid(emState(S.t),S.t);
 /* the size of the clot of any hern case: {id, v, th, c, asp, k: sdh | edh, both, mid} or null */
-function spec(S){if(!S||S.kind!=='hern'||S.type==='diffuse'||S.type==='sink')return null;const c=X7(S),k=S.type==='edh'?'edh':'sdh';
+function spec(S){if(flu(S))return Object.assign({id:S.type,k:'sdh',fl:1},flu(S));if(!S||S.kind!=='hern'||S.type==='diffuse'||S.type==='sink')return null;const c=X7(S),k=S.type==='edh'?'edh':'sdh';
  if(c){if(!c.mm||c.isch||c.loc==='SDH'||c.pf)return null;return Object.assign({id:S.x7,k,v:c.mm.v,th:c.mm.bil||c.mm.th,both:!!c.mm.bil,mid:!!c.mid},c.loc==='EDH'?{c:[Math.abs(c.dir[0]),c.dir[1],c.dir[2]],asp:1}:C7[S.x7])}
  if(S.clot)return Object.assign({k},S.clot);
  /* a case the user described in words */return Object.assign({id:'any'+k+(S.type||''),k},k==='edh'?SPEC.edh:S.type==='csdh'?SPEC.csdh:SPEC.sdh)}
 
 /* generic cases: the volume, thickness and shift of the spec along the engine's own time course; ICP and what follows from it stay as they were */
 {const _mn=massNow;massNow=function(){const o=_mn.apply(this,arguments),S=SC;if(!o||!S||X7(S))return o;const q=spec(S);if(!q)return o;
+ if(q.fl){const n=fluNow(S);o.fl=n.th;o.V=q.v[1]*n.th/q.th;if(q.both)o.atr={w:{},a:n.th,id:73};else{o.side=SG[q.side];o.T=n.th;o.shift=n.shift||0}return o}
  const t=S.t,R=S.type==='edh'?[14,80,4]:S.type==='csdh'?[78,108,10]:[20,90,6],op=t>Math.min(evT('surg'),evT('burr'))&&o.V<R[0]-0.01;
  let V=op?q.v[1]*o.V/R[1]:q.v[0]+(q.v[1]-q.v[0])*clamp((o.V-R[0])/(R[1]-R[0]),0,1);const f=V/q.v[1];
  o.shift*=q.sh/({edh:1.01,csdh:0.97}[S.type]||1.18);o.V=V;
@@ -81,7 +88,7 @@ function sheet(F){if(F.geo)return F.geo;const N=46,M=120,pos=[],nor=[],aw=[],ix=
  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*M+j,b=i*M+(j+1)%M;ix.push(a,a+M,b,b,a+M,b+M)}
  const p=pos,A=ix[0],B=ix[1],q=M*20,t=[q,q+M,q+1].map(k=>V(p[k*3],p[k*3+1],p[k*3+2])),nn=t[1].clone().sub(t[0]).cross(t[2].clone().sub(t[0]));if(nn.dot(t[0].clone().sub(CEN))<0)for(let i=0;i<ix.length;i+=3){const k=ix[i+1];ix[i+1]=ix[i+2];ix[i+2]=k}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('aW',new THREE.Float32BufferAttribute(aw,1));g.setIndex(ix);{const R=F.env(CEN.x+F.C.x*5,CEN.y+F.C.y*5,CEN.z+F.C.z*5);g.boundingSphere=new THREE.Sphere(CEN.clone().addScaledVector(F.C,R),16)}/* its center is where the name of the clot points */
- g.userData.sdh={aoc:!!F.q.aoc,S:F.S,thr:0.03,out:OUT,env:F.env,wdir:(x,y,z)=>{const dx=x-CEN.x,dy=y-CEN.y,dz=z-CEN.z,l=Math.hypot(dx,dy,dz)||1;return F.w(dx/l,dy/l,dz/l)}};return F.geo=g}
+ g.userData.sdh={aoc:!!F.q.aoc,falx:!!F.q.falx,S:F.S,thr:0.03,out:OUT,env:F.env,wdir:(x,y,z)=>{const dx=x-CEN.x,dy=y-CEN.y,dz=z-CEN.z,l=Math.hypot(dx,dy,dz)||1;return F.w(dx/l,dy/l,dz/l)}};return F.geo=g}
 /* blood seen through its own thickness: a thin layer lets the brain show, a thick one is dark and closed */
 function filmMat(){const m=clotMat(),base=m.onBeforeCompile,U={uT:{value:1},uO:{value:OUT},uAoc:{value:0}};m.userData.U=U;/* front side only: the inner side of the wall would paint over the cut face */
  m.onBeforeCompile=sh=>{base(sh);Object.assign(sh.uniforms,U);sh.vertexShader='attribute float aW;uniform float uT,uO;varying float vTh;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTh=aW*uT;transformed+=normal*(vTh*uO);');
@@ -92,9 +99,9 @@ for(const S of['L','R']){const P=PM['sdh'+S];P.material=filmMat();P.renderOrder=
 /* shells that are not built here (falx, tentorium): the same paint needs their thickness too */
 function withW(geo,w){if(!geo.getAttribute('aW'))geo.setAttribute('aW',new THREE.BufferAttribute(Float32Array.from(w),1));return geo}
 /* read by shellSet in cases7.js before the brain is moved */
-function sdh(S){const q=spec(SC);if(!q||q.k!=='sdh'||!(q.both||SC.side===S))return null;const F=form(q,S);return{w:dent(F,S),D:sdhRad(S),geo:sheet(F)}}
+function sdh(S){const q=spec(SC);if(!q||q.k!=='sdh'||!(q.both||(q.side||SC.side)===S))return null;const F=form(q,S);return{w:dent(F,S),D:sdhRad(S),geo:sheet(F)}}
 /* clots that press on both halves at once; read by dents in mixlab.js */
-let BK='',BV=null;function both(S){const q=spec(S);if(!q||!(q.both||q.mid)){BK='';return null}const m=massNow(),T=Math.round((q.both?q.th*(0.3+0.7*m.fv)*(m.fv<0.08?0:1):m.edh)*50)/50,key=q.id+T;if(key===BK)return BV;BK=key;BV={};
+let BK='',BV=null;function both(S){const q=spec(S);if(!q||!(q.both||q.mid)){BK='';return null}const m=massNow(),T=Math.round((q.fl?m.fl||0:q.both?q.th*(0.3+0.7*m.fv)*(m.fv<0.08?0:1):m.edh)*50)/50,key=q.id+T;if(key===BK)return BV;BK=key;BV={};
  for(const h of['L','R']){const F=form(q,q.mid?'M':h),w=dent(F,h),R=sdhRad(h),D=new Float32Array(w.length*3);for(let i=0;i<w.length;i++)for(let a=0;a<3;a++)D[i*3+a]=-R[i*3+a]*w[i]*T*0.9;BV[h]=D}return BV}
 
 /* ================= 3. epidurals ================= */
@@ -133,8 +140,15 @@ function sahFit(){const S=SC,own=!!(S&&S.kind==='sah'),c=X7(S),k=own&&!MIX.isMix
   g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.BufferAttribute(col,4));g.setIndex(f.tri.slice());g.userData.sdh={mix:1};
   const m=new THREE.Mesh(g,FM);m.frustumCulled=false;m.userData={name:'Subarachnoid blood',info:PM.sah.userData.info,film:1,f,u:0.03+0.17*K*h};FI.add(m)}filmMove()}
 const FM=MT.filmS.clone();
+/* pus in the gap between the halves (subdural empyema) */
+const PG=new THREE.Group();PG.visible=false;G.path.add(PG);
+function pusFit(){const S=SC,on=!!(S&&S.kind==='emerg'&&S.type==='sde'),n=on?fluNow(S).th:0;PG.visible=n>0.05;if(!PG.visible)return;
+ if(!PG.children.length){const f=MIX.film('R','inter'),k=f.vi.length,g=new THREE.BufferGeometry(),col=new Float32Array(k*4);f.al.forEach((a,i)=>{col[i*4]=col[i*4+1]=col[i*4+2]=1;col[i*4+3]=a});
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(k*3),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(k*3),3));g.setAttribute('color',new THREE.BufferAttribute(col,4));g.setIndex(f.tri.slice());g.userData.sdh={mix:1};
+  const mt=MT.filmS.clone();mt.color.setHex(0xb09a58);mt.emissive.setHex(0x1c1606);const m=new THREE.Mesh(g,mt);m.frustumCulled=false;m.userData={name:FLUID.sde.name,info:FLUID.sde.info,film:1,f,u:0};PG.add(m)}
+ const m=PG.children[0];m.userData.u=0.25*n;m.material.opacity=clamp(0.35+0.6*n,0,0.95)}
 /* the films ride on the brain surface */
-function filmMove(){for(const m of FI.children){const{f,u}=m.userData,h=HEM[f.S],a=h.geo.attributes.position.array,nn=h.geo.attributes.normal.array,p=m.geometry.attributes.position,n=m.geometry.attributes.normal;f.vi.forEach((v,i)=>{const t=0.02+u*f.up[i];for(let c=0;c<3;c++){p.array[i*3+c]=a[v*3+c]+h.dir[v*3+c]*t;n.array[i*3+c]=nn[v*3+c]}});p.needsUpdate=n.needsUpdate=true}}
+function filmMove(){for(const m of PG.visible?FI.children.concat(PG.children):FI.children){const{f,u}=m.userData,h=HEM[f.S],a=h.geo.attributes.position.array,nn=h.geo.attributes.normal.array,p=m.geometry.attributes.position,n=m.geometry.attributes.normal;f.vi.forEach((v,i)=>{const t=0.02+u*f.up[i];for(let c=0;c<3;c++){p.array[i*3+c]=a[v*3+c]+h.dir[v*3+c]*t;n.array[i*3+c]=nn[v*3+c]}});p.needsUpdate=n.needsUpdate=true}}
 
 /* ================= 6. hooks ================= */
 {const _pp=placePath;placePath=function(){const r=_pp.apply(this,arguments),S=SC;sahFit();FI.visible=false;
@@ -142,13 +156,31 @@ function filmMove(){for(const m of FI.children){const{f,u}=m.userData,h=HEM[f.S]
  if(S&&S.kind==='ich'&&PM.hem.visible){const g=hemGeo(S);if(PM.hem.geometry!==g.h){PM.hem.geometry=g.h;PM.ede.geometry=g.e}}else if(PM.hem.geometry!==H0){PM.hem.geometry=H0;PM.ede.geometry=E0}
  return r}}
 {const _am=applyMass;applyMass=function(){const r=_am.apply(this,arguments);const S=SC,q=spec(S);
- for(const s of['L','R']){const P=PM['sdh'+s];if(!P.visible)continue;const c=X7(S),U=P.material.userData.U,m=q&&q.both?massNow():null;U.uT.value=m?q.th*(0.3+0.7*m.fv):ME.T;P.geometry.userData.sdh&&(P.geometry.userData.sdh.T=U.uT.value);U.uO.value=q?OUT:0;U.uAoc.value=q&&q.aoc?1:0;if(c&&c.loc==='SDH')withW(P.geometry,HEM[s].sdhW);
+ if(q&&q.fl){const n=fluNow(S).th;for(const s of['L','R']){const P=PM['sdh'+s];P.visible=n>0.05&&(q.both||q.side===s);P.material.color.setHex(q.col[0]);P.material.emissive.setHex(q.col[1]);P.userData.name=q.name;P.userData.info=q.info}}pusFit();
+ for(const s of['L','R']){const P=PM['sdh'+s];if(!P.visible)continue;const c=X7(S),U=P.material.userData.U,m=q&&q.both?massNow():null;U.uT.value=m?(q.fl?m.fl:q.th*(0.3+0.7*m.fv)):ME.T;P.geometry.userData.sdh&&(P.geometry.userData.sdh.T=U.uT.value);U.uO.value=q?OUT:0;U.uAoc.value=q&&q.aoc?1:0;if(c&&c.loc==='SDH')withW(P.geometry,HEM[s].sdhW);
   P.userData.info=P.userData.info.replace(/ Here .*$/,'')+` Here about ${(U.uT.value*10).toFixed(0)} mm thick, ${((m?0.5:1)*massNow().V).toFixed(0)} mL.`}
  if(EDHM.visible)EDHM.userData.info=EDHM.userData.info.replace(/ Here .*$/,'')+` Here about ${(ME.edh*10).toFixed(0)} mm thick, ${massNow().V.toFixed(0)} mL.`;
- if(FI.children.length)filmMove();return r}}
+ if(FI.children.length||PG.visible)filmMove();return r}}
 /* a point of the white matter filler on a cut (secHull, index.html) that would lie in the clot moves back, in the plane of the cut, to where the brain now ends */
-function inside(p,n){const S=SC,q=spec(S);if(!q)return p;const T=q.k==='edh'?ME.edh:q.both?PM.sdhL.geometry.userData.sdh.T||0:ME.T;if(!(T>0.05))return p;const S1=q.mid?'M':q.both?(p.x>0?'L':'R'):S.side;if(S1!=='M'&&p.x*SG[S1]<0.3)return p;
- const F=form(q,S1),c=CEN.clone().addScaledVector(n,n.dot(p)-n.dot(CEN)),v=p.clone().sub(c),d=V(0,0,0);for(let i=0;i<24;i++){d.copy(p).sub(CEN);const r=d.length()||1;d.multiplyScalar(1/r);const w=F.w(d.x,d.y,d.z);if(!w)break;const R=F.env(p.x,p.y,p.z),f=DF(CEN.x+d.x*R,CEN.y+d.y*R,CEN.z+d.z*R,0,Math.sign(p.x)||1),in_=Math.max(0,-(f[0]*d.x+f[1]*d.y+f[2]*d.z));if(r<R-w*T*0.9-in_-0.45)break;v.multiplyScalar(0.95);p.copy(c).add(v)}return p}
-window.BLEED={film:filmMat,inside,spec,form,sdh,both,SPEC,C7};
+/* these two types bring a mass effect although their kind (emerg) does not */
+{const has=MASSKINDS.has;MASSKINDS.has=function(k){return has.call(this,k)||k==='emerg'&&!!flu(SC)}}
+function inside(p,n){const S=SC,q=spec(S);if(!q)return p;const T=q.k==='edh'?ME.edh:q.fl&&q.both?massNow().fl:q.both?PM.sdhL.geometry.userData.sdh.T||0:ME.T;if(!(T>0.05))return p;const S1=q.mid?'M':q.both?(p.x>0?'L':'R'):q.side||S.side;if(S1!=='M'&&p.x*SG[S1]<0.3)return p;
+ const F=form(q,S1),c=CEN.clone().addScaledVector(n,n.dot(p)-n.dot(CEN)),v=p.clone().sub(c),d=V(0,0,0);for(let i=0;i<24;i++){d.copy(p).sub(CEN);const r=d.length()||1;d.multiplyScalar(1/r);const w=F.w(d.x,d.y,d.z);if(!w)break;const R=F.env(p.x,p.y,p.z),f=DF(CEN.x+d.x*R,CEN.y+d.y*R,CEN.z+d.z*R,0,Math.sign(p.x)||1),in_=Math.max(0,-(f[0]*d.x+f[1]*d.y+f[2]*d.z));if(r<R-w*(q.both||q.mid?T*0.9:q.k==='edh'?dentE(T,ME.shift):dentT(T,ME.shift))-in_-0.45)break;v.multiplyScalar(0.95);p.copy(c).add(v)}return p}
+/* how far the clot itself presses the brain in. The sideways shift also takes the outer surface along (about 0.27 of it, DF): without taking that off, the
+   gap on a cut was wider than the stated thickness */
+const dentT=(T,sh)=>Math.max(0.3*T,0.85*T-0.27*(sh||0)),dentE=(e,sh)=>Math.max(0.35*e,e-0.27*(sh||0));
+/* ---- the edge of the clot, for the ruler in thickview.js ---- */
+function thNow(q){return q.k==='edh'?ME.edh||0:q.fl&&q.both?massNow().fl||0:q.both?q.th*(0.3+0.7*massNow().fv)*(massNow().fv<0.08?0:1):ME.T||0}
+const sideOf=(q,S)=>q.mid?'M':q.both?'R':q.side||S.side;
+/* the thickest point of the whole clot: {th, dir, top (a point on its outer face), both, mid, fl} */
+function edge(S){const q=spec(S);if(!q||S.x7&&X7(S).loc==='SDH')return null;const F=form(q,sideOf(q,S)),T=thNow(q);if(!F.top){let bw=0;const d=V(0,0,0);for(let i=0;i<12;i++)for(let j=0;j<24;j++){F.dir(i/14,j/24*2*Math.PI,d);const w=F.w(d.x,d.y,d.z);if(w>bw+0.004){bw=w;F.top={d:d.clone(),w}}}if(!F.top)return null}
+ const d=F.top.d;return{th:T*F.top.w,dir:d,top:CEN.clone().addScaledVector(d,F.env(CEN.x+d.x*5,CEN.y+d.y*5,CEN.z+d.z*5)),both:!!q.both,mid:!!q.mid,fl:!!q.fl}}
+/* the thickest place on a flat cut (plane n.p + c = 0): a = outer face, b = brain side, len = length in the plane, th = true thickness */
+function edgeOn(S,n,c){const q=spec(S);if(!q)return null;const F=form(q,sideOf(q,S)),T=thNow(q);if(!(T>0.05))return null;const h=n.dot(CEN)+c,O=CEN.clone().addScaledVector(n,-h),u=Math.abs(n.y)>0.9?V(1,0,0):V(0,1,0).cross(n).normalize(),v=n.clone().cross(u),p=V(0,0,0);let B=null;
+ for(let i=0;i<240;i++){const f=i/240*2*Math.PI,e=u.clone().multiplyScalar(Math.cos(f)).addScaledVector(v,Math.sin(f));let r=5;for(let k=0;k<4;k++){p.copy(O).addScaledVector(e,r);const R=F.env(p.x,p.y,p.z);r=R>Math.abs(h)?Math.sqrt(R*R-h*h):0}if(!(r>1.5))continue;
+  p.copy(O).addScaledVector(e,r).sub(CEN);const R=p.length();p.multiplyScalar(1/R);const w=F.w(p.x,p.y,p.z);if(w>(B?B.w+0.004:0.12))B={w,e,r,k:R/r}}
+ if(!B)return null;const th=B.w*T,out=F.edh?0.1+th*0.04:0.05+OUT*th,len=th*B.k,at=x=>O.clone().addScaledVector(B.e,x).addScaledVector(n,-0.02);return{th,len,a:at(B.r+out*B.k),b:at(B.r+out*B.k-len)}}
+const thick=o=>{const S=SC,q=spec(S);return q&&(o===EDHM||o===PM.sdhL||o===PM.sdhR)?edge(S):null};
+window.BLEED={edge,edgeOn,thick,dentT,dentE,gap:PG,film:filmMat,inside,spec,form,sdh,both,SPEC,C7};
 if(SC){placePath();applyMass(true)}
 })();
