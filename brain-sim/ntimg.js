@@ -14,6 +14,7 @@ const MODN={CT:'Non-contrast CT',CTA:'CT angiogram',CTP:'CT perfusion (Tmax)',DW
 const EX=[['case','This case'],['L_MCA','Left MCA stroke'],['R_MCA','Right MCA stroke'],['L_MCAsup','Left MCA superior division'],['R_ACA','Right ACA stroke'],['L_PCA','Left PCA stroke'],['L_lac','Left lacunar stroke'],['M_pons','Basilar: pons'],['R_cbl','Right cerebellar stroke'],['ws','Watershed (low flow)'],['ich_L_put','Left putaminal hemorrhage'],['ich_R_thal','Right thalamic hemorrhage'],['ich_L_lobar','Left lobar hemorrhage'],['ich_R_cbl','Right cerebellar hemorrhage'],['sah','Subarachnoid hemorrhage (ACom)'],['sdh_R','Right subdural hematoma'],['edh_R','Right epidural hematoma']];
 const ST={mode:'seq',t:2,mod:'DWI',ex:'case',reperf:false};
 /* ---------- which lesion ---------- */
+/* thickness and shift of this case's clot (bleedsize.js); 1 unit is about 9 cm */const ofClot=(S,k)=>S.clot?{th:S.clot.th*(k==='edh'?0.085:0.1),mm:Math.round(S.clot.sh*10)}:{};
 function fromCase(){const S=SC;if(!S)return null;if(S.im)return S.im;/* cases7.js says where its blood lies and how far the midline moves */
  if(S.kind==='ischemic'){const oc=S.occl||[];const f=re=>oc.find(id=>re.test(id));let id;
   if((id=f(/ICAt/)))return{ty:'isch',side:id[0],terr:'MCAACA',lvl:'g',big:1,clot:'MCA'};if((id=f(/ICA|M1/)))return{ty:'isch',side:id[0],terr:'MCA',lvl:'g',big:1,clot:'MCA'};
@@ -24,7 +25,7 @@ function fromCase(){const S=SC;if(!S)return null;if(S.im)return S.im;/* cases7.j
  if(S.kind==='watershed')return{ty:'ws',side:'B',terr:'ws',lvl:'g'};
  if(S.kind==='ich'){const s=S.site||'L_put';const sd=s[0]==='L'||s[0]==='R'?s[0]:'M';return{ty:'ich',side:sd,site:s.replace(/^[LR]_/,''),lvl:/cbl|pons/.test(s)?'p':'g',ivh:!!S.ivh||/thal|caud/.test(s)}}
  if(S.kind==='sah')return{ty:'sah',side:'M',lvl:'g'};
- if(S.kind==='hern'&&S.type==='edh')return{ty:'edh',side:S.side||'R',lvl:'g'};if(S.kind==='hern'&&S.type!=='diffuse')return{ty:'sdh',side:S.side||'R',lvl:'g',chronic:S.type==='csdh'};
+ if(S.kind==='hern'&&S.type==='edh')return Object.assign({ty:'edh',side:S.side||'R',lvl:'g'},ofClot(S,'edh'));if(S.kind==='hern'&&S.type!=='diffuse')return Object.assign({ty:'sdh',side:S.side||'R',lvl:'g',chronic:S.type==='csdh'},ofClot(S,'sdh'));
  return null}
 function fromEx(k){if(k==='ws')return{ty:'ws',side:'B',terr:'ws',lvl:'g'};if(k==='sah')return{ty:'sah',side:'M',lvl:'g'};
  let m=k.match(/^(sdh|edh)_([LR])$/);if(m)return{ty:m[1],side:m[2],lvl:'g'};m=k.match(/^ich_([LR])_(\w+)$/);if(m)return{ty:'ich',side:m[1],site:m[2],lvl:m[2]==='cbl'?'p':'g',ivh:m[2]==='thal'};
@@ -90,7 +91,7 @@ function shade(mod,L,x,y,h,rp){const sx=L.side==='L'?1:L.side==='R'?-1:0;
  if(L.ty==='sdh'&&L.falx){if(cls!=='bone'&&cls!=='scalp'&&cls!=='bg'&&rhOf(x,y)<0.99&&(y<-0.3||y>0.45)&&x*sx>-0.006&&x*sx<0.012+(y>0?0.05:0.028)*Math.sin(cl(y>0?(y-0.45)/0.5:(y+0.95)/0.65,0,1)*Math.PI))return blood(mod,h,cls)}
  else if(L.ty==='sdh'&&L.tent){const xs=x*sx,q=y-(0.8-0.75*xs);if(cls!=='bone'&&cls!=='scalp'&&cls!=='bg'&&rh<1&&xs>0.05&&xs<0.62&&q>-0.02&&q<0.13)v=lerp(blood(mod,h,cls),v,smo(0.0,0.13,q))}
  else if(L.ty==='sdh'||L.ty==='edh'){const rhx=rhOf(x,y);const s1=L.side==='B'?(x<0?-1:1):sx;const side=L.ang==null?x*s1>0.05:x*s1>-0.3;const a=Math.atan2(y,x*s1)*180/Math.PI-(L.ang||0);
-  const thick=L.ty==='sdh'?(Math.abs(a)<100?(L.th||0.1)*Math.cos(a*Math.PI/200):0):(a>-50&&a<50?0.14*Math.cos(a*Math.PI/100):0);
+  const thick=L.ty==='sdh'?(Math.abs(a)<100?(L.th||0.1)*Math.cos(a*Math.PI/200):0):(a>-50&&a<50?(L.th||0.14)*Math.cos(a*Math.PI/100):0);
   if(side&&thick>0&&rhx<1.0&&rhx>1-thick){return blood(mod,L.ty==='sdh'&&L.chronic&&!(L.aoc&&y>0.12+(fbm(x*9,2)-0.5)*0.05)?h+700:h,cls)}}
  if(mod==='CTP'){/* colour returned as negative code handled by caller */}
  if(L.ty==='isch'||L.ty==='ws'){let m=terrMask(L,xx,y,rh,deep);if(cls==='csf'||cls==='bone'||cls==='scalp'||cls==='bg')m=0;
