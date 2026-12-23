@@ -99,12 +99,12 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
     const now = performance.now(); if (key === SF.key) return true; if (now - SF.t < 120) return SF.mesh.visible; SF.key = key; SF.t = now;
     const q = new THREE.Quaternion().setFromUnitVectors(SECZ, n), c0 = n.clone().multiplyScalar(d0 + .003), ax = new THREE.Vector3(1, 0, 0).applyQuaternion(q), ay = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
     SF.mesh.quaternion.copy(q); SF.mesh.position.copy(c0); SF.mesh.updateMatrixWorld(); SF.mesh.material.uniforms.col.value.copy(P.material.color); SF.aoc = !!U.aoc; if (SF.aoc) SF.mesh.material.uniforms.col.value.setHex(0x5a0a14);   // old blood in front, fresh blood settled at the back
-    const N = SF.N, R = SF.R, D = SF.data, C = SDHC; let any = 0;
+    const N = SF.N, R = SF.R, D = SF.data, C = SDHC, dn = window.BLEED && BLEED.dentT && !two ? BLEED.dentT(T, ME.shift) : T * .85; let any = 0;
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = -R + (i + .5) / N * 2 * R, b = -R + (j + .5) / N * 2 * R, x = c0.x + ax.x * a + ay.x * b, y = c0.y + ax.y * a + ay.y * b, z = c0.z + ax.z * a + ay.z * b; let v = 0;
       if (two) { U = (x > 0) === (U1.S === 'L') ? U1 : two; sd = x > 0 ? 1 : -1; }
       if (U.falx && y > 1.2 && x * sd > -.3 && x * sd < .7 && Math.hypot(x - C[0], y - C[1], z - C[2]) < U.env(x || .01 * sd, y, z) - .1) { v = 255; any++; }   // pus in the gap between the halves; the brain faces cover the rest
       else if (x * sd > .1) { const dx = x - C[0], dy = y - C[1], dz = z - C[2], r = Math.hypot(dx, dy, dz) || 1, wd = U.wdir(x, y, z), ro = U.env(x, y, z) + .05 + (U.out || 0) * wd * T;
-        if (r <= ro && r > ro - 4) { if (wd > U.thr) { const ex = dx / r, ey = dy / r, ez = dz / r, df = DF(C[0] + ex * ro, C[1] + ey * ro, C[2] + ez * ro, 0, sd), vac = wd * T * .85 + Math.max(0, -(df[0] * ex + df[1] * ey + df[2] * ez)); if (r > ro - vac - .5 - 1.6 * Math.min(1, wd * 4)) { v = 255; any++; if (SF.aoc) SF.kind[j * N + i] = z + .35 * Math.sin(x * 2.1 + y) > -.3 ? 127 : 0; } } } }
+        if (r <= ro && r > ro - 4) { if (wd > U.thr) { const ex = dx / r, ey = dy / r, ez = dz / r, df = DF(C[0] + ex * ro, C[1] + ey * ro, C[2] + ez * ro, 0, sd), vac = wd * dn + Math.max(0, -(df[0] * ex + df[1] * ey + df[2] * ez)); if (r > ro - vac - .5 - 1.6 * Math.min(1, wd * 4)) { v = 255; any++; if (SF.aoc) SF.kind[j * N + i] = z + .35 * Math.sin(x * 2.1 + y) > -.3 ? 127 : 0; } } } }
       D[j * N + i] = v; }
     SF.tex.needsUpdate = true; if (SF.aoc) SF.ktex.needsUpdate = true; return any > 0;
   }
