@@ -1754,5 +1754,6 @@ window.CASEINDEX = {
 ["ventral","Ventral hernia repair with mesh behind the muscle: 8 cm hernia through an old midline scar with bouts of bowel blockage"],
 ["hemic","Decompressive hemicraniectomy for a swelling stroke: Large right middle cerebral artery stroke, day 2, drowsier with 7 mm of midline shift"],
 ["ectopic","Ruptured ectopic pregnancy (open salpingectomy): Positive pregnancy test at 7 weeks, sudden right pelvic pain, fainting, and blood in the belly on ultrasound"],
-["rygb","Roux-en-Y gastric bypass (open): Severe obesity (BMI 47) with type 2 diabetes and bad acid reflux, after two earlier open belly operations"]]
+["rygb","Roux-en-Y gastric bypass (open): Severe obesity (BMI 47) with type 2 diabetes and bad acid reflux, after two earlier open belly operations"],
+["nissen","Hiatal hernia repair and Nissen fundoplication (open): Severe reflux with a 4 cm hiatal hernia, not controlled by a proton pump inhibitor, after an earlier open stomach operation"]]
 };
