@@ -29,17 +29,17 @@ let KEY='',R=null,SIG='';
 function hide(){TV.on=false;set(P,'display','none');set(W,'display','none');SIG=''}
 function draw(){const S=SC;if(!S||CUT!=='cor'&&CUT!=='ax'||typeof SLICE!=='undefined'&&SLICE!=='off'||typeof ANG!=='undefined'&&ANG.on)return hide();
  const n=clipPlane.normal,k=[S.pid||S.title,S.t,CUT,clipPlane.constant.toFixed(3),(ME.T||0).toFixed(2),(ME.edh||0).toFixed(2),S.events?S.events.length:0].join('|');
- if(k!==KEY){KEY=k;R=BLEED.edge(S)?BLEED.edgeOn(S,n,clipPlane.constant):null}
+ if(k!==KEY){KEY=k;const e=BLEED.edge(S);R=e?BLEED.edgeOn(S,n,clipPlane.constant):null;if(R)R.max=e.th}
  if(!R||R.th<0.1)return hide();const w=stage.clientWidth,h=stage.clientHeight,v=camera.position.clone().sub(R.a);
  if(v.dot(n)>0)return hide();/* looking at the back of the cut: the clot face is not in sight */
  const scr=p=>{const q=p.clone().project(camera);return[(q.x+1)/2*w,(1-q.y)/2*h]},a=scr(R.a),b=scr(R.b),L=Math.hypot(b[0]-a[0],b[1]-a[1]);
  if(L<3||a[0]<0||a[0]>w||a[1]<0||a[1]>h)return hide();TV.on=true;set(P,'display','');set(W,'display','');
- const cm=L/R.len,sg=a[0].toFixed(1)+a[1].toFixed(1)+b[0].toFixed(1)+b[1].toFixed(1)+mm(R.th)+w+h;if(sg===SIG)return;SIG=sg;
+ const cm=L/R.len,sg=a[0].toFixed(1)+a[1].toFixed(1)+b[0].toFixed(1)+b[1].toFixed(1)+mm(R.th)+w+h+(document.body.classList.contains('s3on')?Math.floor(performance.now()/400):'')/* the labels of Step by step arrive one by one */;if(sg===SIG)return;SIG=sg;
  const ux=(a[0]-b[0])/L,uy=(a[1]-b[1])/L,t=13,f=x=>x.toFixed(1),tick=q=>`M${f(q[0]-uy*t)} ${f(q[1]+ux*t)}L${f(q[0]+uy*t)} ${f(q[1]-ux*t)}`,o=[a[0]+ux*16,a[1]+uy*16],d=tick(a)+tick(b)+`M${f(b[0])} ${f(b[1])}L${f(o[0])} ${f(o[1])}`;PT.forEach(x=>x.setAttribute('d',d));
- const tx=mm(R.th)+' thick';if(B.textContent!==tx)B.textContent=tx;I.style.width=Math.max(4,cm).toFixed(1)+'px';
+ const tx=({edh:'Epidural',csdh:'Old subdural',sde:'Pus',sih:'Fluid'}[S.type]||'Subdural')+': '+(R.max-R.th>0.1?mm(R.th)+' here, '+mm(R.max)+' at most':mm(R.th)+' thick');if(B.textContent!==tx)B.textContent=tx;I.style.width=Math.max(4,cm).toFixed(1)+'px';
  /* the readout stands past the outer end of the ruler, or beside it where a tool box is in the way */
- const pw=P.offsetWidth,ph=P.offsetHeight,s0=stage.getBoundingClientRect(),BX=[...document.querySelectorAll('#bctrav,#cwpan,#tour,#legend,#views,.hud>div:first-child,#s3bar,#selbar,.casebtns')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4).map(r=>[r.left-s0.left,r.top-s0.top,r.right-s0.left,r.bottom-s0.top]);
- const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],C=[[o[0]+ux*pw/2,o[1]+uy*ph/2],[m[0]-uy*(pw/2+22),m[1]+ux*(ph/2+22)],[m[0]+uy*(pw/2+22),m[1]-ux*(ph/2+22)],[b[0]-ux*(pw/2+12),b[1]-uy*(ph/2+12)]];let x=0,y=0,bs=1e9;
+ const pw=P.offsetWidth,ph=P.offsetHeight,s0=stage.getBoundingClientRect(),BX=[...document.querySelectorAll('#bctrav,#cwpan,#tour,#legend,#views,.hud>div:first-child,#s3bar,#selbar,#s3lay .s3l')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4&&r.height>4).map(r=>[r.left-s0.left,r.top-s0.top,r.right-s0.left,r.bottom-s0.top]);
+ const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],C=[[o[0]+ux*pw/2,o[1]+uy*ph/2],[m[0]-uy*(pw/2+22),m[1]+ux*(ph/2+22)],[m[0]+uy*(pw/2+22),m[1]-ux*(ph/2+22)],[b[0]-ux*(pw/2+12),b[1]-uy*(ph/2+12)],[o[0]+ux*pw/2,o[1]-ph-14],[o[0]+ux*pw/2,o[1]+ph+14],[o[0]+ux*pw/2,o[1]-2*ph-20]];let x=0,y=0,bs=1e9;
  C.forEach((c,i)=>{const X=clamp(c[0]-pw/2,4,w-pw-4),Y=clamp(c[1]-ph/2,4,h-ph-4);let s=i*30+Math.hypot(X+pw/2-c[0],Y+ph/2-c[1])*3;for(const r of BX)s+=2*Math.max(0,Math.min(X+pw,r[2])-Math.max(X,r[0]))*Math.max(0,Math.min(Y+ph,r[3])-Math.max(Y,r[1]))/20;if(s<bs){bs=s;x=X;y=Y}});
  P.style.transform=`translate(${f(x)}px,${f(y)}px)`}
 {const _rs=renderSlice;renderSlice=function(){const r=_rs.apply(this,arguments);try{draw()}catch(e){if(!TV.err){TV.err=e;console.warn('thickview',e)}hide()}return r}}
