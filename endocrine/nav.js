@@ -267,7 +267,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
       var fromCache = big && big.transferSize === 0;
       var slowNet = !fromCache && secs > 8, msg = [];
       var light = window.__lite && window.__lite.on, none = rend === 'none';
-      if (none) msg.push('This browser cannot show 3D at all (WebGL is off), so the 3D view stays empty. The cases, questions and text still work. ' +
+      if (none) msg.push('This browser cannot show 3D at all (WebGL is off), so this simulator cannot open here. ' +
         'Try Microsoft Edge or Chrome, and in Settings &rarr; System turn on <i>Use graphics acceleration when available</i>, then restart the browser. On a work computer IT may have to allow it.');
       else if (soft) msg.push('This browser is drawing 3D <b>without the graphics card</b>. ' + (light ? 'Light mode is on: the picture moves more slowly and is a little softer while it moves, and is sharp when still.' : 'The 3D view will be slow.') + ' For smoother 3D, ' +
         'Chrome or Edge: Settings &rarr; System &rarr; turn on <i>Use graphics acceleration when available</i>, then restart the browser. On a work computer this may be locked by IT.');
@@ -279,15 +279,15 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
       var d = document.createElement('div'), open = false;
       d.setAttribute('role', 'status');
       d.style.cssText = 'position:fixed;left:8px;' + (innerWidth <= 600 ? 'bottom:calc(env(safe-area-inset-bottom,0px) + 8px);' : 'top:calc(env(safe-area-inset-top,0px) + 6px);') + 'max-width:min(420px,calc(100vw - 170px));z-index:99999;background:rgba(29,38,51,.96);color:#e8eef5;border:1px solid #f2a33a;border-radius:999px;padding:4px 30px 4px 10px;font:12.5px/1.35 system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer';
-      var head = document.createElement('div'); head.innerHTML = '<b style="color:#f2a33a">&#9888; Slow ' + (soft ? '3D' : 'download') + '</b> <u style="opacity:.8">why?</u>';
+      var head = document.createElement('div'); head.innerHTML = '<b style="color:#f2a33a">&#9888; ' + (none ? 'No 3D' : 'Slow ' + (soft ? '3D' : 'download')) + '</b> <u style="opacity:.8">why?</u>';
       var body = document.createElement('div'); body.style.cssText = 'display:none;margin-top:6px;max-height:50vh;overflow:auto';
       body.innerHTML = msg.join('<br><br>') + '<div style="opacity:.6;font-size:11px;margin-top:6px">Graphics: ' + String(rend).replace(/[<>&]/g, '') + '</div>';
       d.appendChild(head); d.appendChild(body);
-      setTimeout(function () { if (open || !d.isConnected) return; head.innerHTML = '<b style="color:#f2a33a">&#9888;</b>'; d.title = 'Slow ' + (soft ? '3D' : 'download') + ': tap to read why'; d.style.padding = '3px 22px 3px 7px'; d.style.top = 'auto'; d.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 6px)'; d.style.left = '6px'; d.style.opacity = '.8'; d.style.zIndex = '70'; head.onclick = null; d.addEventListener('click', function () { if (open) head.innerHTML = '<b style="color:#f2a33a">&#9888; Slow ' + (soft ? '3D' : 'download') + '</b>'; }); }, 6000);
+      setTimeout(function () { if (open || !d.isConnected) return; head.innerHTML = '<b style="color:#f2a33a">&#9888;</b>'; d.title = 'Slow ' + (soft ? '3D' : 'download') + ': tap to read why'; d.style.padding = '3px 22px 3px 7px'; d.style.top = 'auto'; d.style.bottom = 'calc(env(safe-area-inset-bottom,0px) + 6px)'; d.style.left = '6px'; d.style.opacity = '.8'; d.style.zIndex = '70'; head.onclick = null; d.addEventListener('click', function () { if (open) head.innerHTML = '<b style="color:#f2a33a">&#9888; ' + (none ? 'No 3D' : 'Slow ' + (soft ? '3D' : 'download')) + '</b>'; }); }, 6000);
       d.onclick = function (ev) { if (ev.target === x) return; open = !open; body.style.display = open ? 'block' : 'none'; d.style.borderRadius = open ? '10px' : '999px'; d.style.padding = open ? '8px 30px 10px 12px' : '4px 30px 4px 10px'; d.style.maxWidth = open ? 'min(420px,calc(100vw - 16px))' : 'min(420px,calc(100vw - 170px))'; d.style.opacity = '1'; };
       var x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Dismiss');
       x.style.cssText = 'position:absolute;top:0;right:4px;background:none;border:0;color:#e8eef5;font-size:19px;line-height:26px;cursor:pointer;padding:0 4px';
-      x.onclick = function () { try { localStorage.setItem('anat.slownote', soft ? 'gpu' : 'net'); } catch (e) {} d.remove(); }; d.appendChild(x); document.body.appendChild(d);
+      x.onclick = function () { try { localStorage.setItem('anat.slownote', soft ? 'gpu' : 'net'); } catch (e) {} d.remove(); }; d.appendChild(x); document.body.appendChild(d); if (none) d.onclick({target: d});
       setTimeout(function () { if (!open && d.parentNode) { d.style.transition = 'opacity .6s'; d.style.opacity = '.55'; } }, 8000);
     } catch (e) {}
   }
