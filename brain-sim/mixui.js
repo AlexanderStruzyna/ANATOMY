@@ -1,4 +1,4 @@
-/* ===== mixui.js: 🧩 Injury mix, a tab in the Neuro ICU tools page (nt.js). Needs mixlab.js (window.MIX), which holds the injuries and the model.
+/* ===== mixui.js: 🧩 Build a brain injury, a fold-out section in the Cases tab (not a pop-up). Needs mixlab.js (window.MIX), which holds the injuries and the model.
    1. CT: an axial slice worked out from the 3D model as it is right now (shift, dents, swelling and time included), in Hounsfield units,
       with brain, blood and bone windows.
    2. parse(): reads a CT report typed in plain words into a list of injuries. Works offline; says what it did not draw.
@@ -117,14 +117,26 @@ function parse(txt){const res=[],miss=[];let thinner=null,shift=null;const t0=' 
 
 /* ================= 3. the builder ================= */
 const css=document.createElement('style');css.textContent=`
-#ntw .mxl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:4px 0 8px}#ntw .mxl div{background:#13202a;border:1px solid #253645;border-radius:8px;padding:4px 6px;min-width:0}#ntw .mxl small{display:block;color:#8fa3b4;font-size:12px}#ntw .mxl strong{font-size:16px;overflow-wrap:anywhere}#ntw .mxl .bad{border-color:#b0503f;background:#331a18}#ntw .mxl .bad strong{color:#ff9d8e}#ntw .mxl .warn strong{color:#f0b04a}
-#ntw .mxct{position:relative;background:#000;border-radius:10px;overflow:hidden;border:1px solid #253645}#ntw .mxct canvas{width:auto;max-width:100%;height:min(46vh,420px);margin:0 auto;border-radius:0;background:#000;touch-action:pan-y}
-#ntw .mxrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}#ntw .mxrow>span{color:#93a6b6;font-size:13px}#ntw .mxrow input[type=range]{flex:1 1 120px;min-width:0;accent-color:#2bc4e0;height:30px}
-#ntw .mxb{background:#1b2c39;border:1px solid #35506a;color:#e3edf4;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:13px;min-height:34px;line-height:1.25;text-align:left}#ntw .mxb:hover{border-color:#2bc4e0}#ntw .mxb.on{background:#1d5568;border-color:#2bc4e0;color:#fff}#ntw .mxb.go{background:#1d4a2e;border-color:#3fae6a}
-#ntw .mxc{border:1px solid #2a3f4f;border-radius:10px;background:#121d26;padding:7px 9px;margin:7px 0}#ntw .mxc.sel{border-color:#ffd166}#ntw .mxc .t{display:flex;gap:7px;align-items:center}#ntw .mxc .t b{flex:1;min-width:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}#ntw .mxc .no{flex:none;width:23px;height:23px;border-radius:50%;background:#15323f;border:1px solid #2bc4e0;display:grid;place-items:center;font-size:12.5px;font-weight:700}
-#ntw .mxc .t button{flex:none}#ntw .mxc select{flex:1 1 90px;min-width:0;min-height:34px}#ntw .mxc .v{flex:none;min-width:92px;text-align:right;color:#eaf7fc;font-weight:600}#ntw .mxc .nt{color:#f0b04a;font-size:12.5px}
-#ntw #mxt{width:100%;box-sizing:border-box;min-height:84px;background:#0b141b;color:#e3edf4;border:1px solid #35506a;border-radius:8px;padding:8px;font:14px/1.4 system-ui,sans-serif;resize:vertical}
-#ntw .mxp{margin:4px 0;padding-left:20px}#ntw .mxp li{margin:7px 0;line-height:1.4}#ntw .mxp em{font-style:normal;font-weight:700;font-size:12px}#ntw .mxi{border-left:3px solid #2bc4e0;padding:2px 0 2px 9px;margin:7px 0;line-height:1.4}`;document.head.appendChild(css);
+#mixbox .mxl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:4px 0 8px}#mixbox .mxl div{background:#13202a;border:1px solid #253645;border-radius:8px;padding:4px 6px;min-width:0}#mixbox .mxl small{display:block;color:#8fa3b4;font-size:12px}#mixbox .mxl strong{font-size:16px;overflow-wrap:anywhere}#mixbox .mxl .bad{border-color:#b0503f;background:#331a18}#mixbox .mxl .bad strong{color:#ff9d8e}#mixbox .mxl .warn strong{color:#f0b04a}
+#mixbox .mxct{position:relative;background:#000;border-radius:10px;overflow:hidden;border:1px solid #253645}#mixbox .mxct canvas{width:auto;max-width:100%;height:min(46vh,420px);margin:0 auto;border-radius:0;background:#000;touch-action:pan-y}
+#mixbox .mxrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}#mixbox .mxrow>span{color:#93a6b6;font-size:13px}#mixbox .mxrow input[type=range]{flex:1 1 120px;min-width:0;accent-color:#2bc4e0;height:30px}
+#mixbox .mxb{background:#1b2c39;border:1px solid #35506a;color:#e3edf4;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:13px;min-height:34px;line-height:1.25;text-align:left}#mixbox .mxb:hover{border-color:#2bc4e0}#mixbox .mxb.on{background:#1d5568;border-color:#2bc4e0;color:#fff}#mixbox .mxb.go{background:#1d4a2e;border-color:#3fae6a}
+#mixbox .mxc{border:1px solid #2a3f4f;border-radius:10px;background:#121d26;padding:7px 9px;margin:7px 0}#mixbox .mxc.sel{border-color:#ffd166}#mixbox .mxc .t{display:flex;gap:7px;align-items:center}#mixbox .mxc .t b{flex:1;min-width:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}#mixbox .mxc .no{flex:none;width:23px;height:23px;border-radius:50%;background:#15323f;border:1px solid #2bc4e0;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+#mixbox .mxc .t button{flex:none}#mixbox .mxc select{flex:1 1 90px;min-width:0;min-height:34px}#mixbox .mxc .v{flex:none;min-width:92px;text-align:right;color:#eaf7fc;font-weight:600}#mixbox .mxc .nt{color:#f0b04a;font-size:12.5px}
+#mixbox #mxt{width:100%;box-sizing:border-box;min-height:124px;background:#0b141b;color:#e3edf4;border:1px solid #35506a;border-radius:8px;padding:8px;font:14px/1.4 system-ui,sans-serif;resize:vertical}
+#mixbox .mxp{margin:4px 0;padding-left:20px}#mixbox .mxp li{margin:7px 0;line-height:1.4}#mixbox .mxp em{font-style:normal;font-weight:700;font-size:12px}#mixbox .mxi{border-left:3px solid #2bc4e0;padding:2px 0 2px 9px;margin:7px 0;line-height:1.4}`;document.head.appendChild(css);
+css.textContent+=`
+#mixgo::after{content:'▾';float:right;margin-top:-1.3em}#mixgo[aria-expanded=true]::after{content:'▴'}#mixgo{scroll-margin-top:64px}#mixbox{display:none;border:1px solid #2bc4e0;border-top:0;border-radius:0 0 10px 10px;margin:-6px 0 12px;padding:8px 10px 12px;background:#0f161d;color:#dbe5ee;font:13.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}#mixbox.on{display:block}#mixgo[aria-expanded=true]{border-radius:10px 10px 0 0!important}
+#mixbox h3{margin:14px 0 5px;font-size:14.5px;color:#e9f1f7}#mixbox p{margin:4px 0}#mixbox .note{color:#93a6b6;font-size:12.5px}#mixbox .ok{color:#6fe39a}#mixbox .warn{color:#f0b04a}#mixbox canvas{display:block}#mixbox .cs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}#mixbox .cs b{flex:1 1 140px;min-width:0;font-size:14px;overflow-wrap:anywhere}
+#mixbox select,#mixbox input[type=text]{background:#0b141b;color:#e3edf4;border:1px solid #35506a;border-radius:6px;padding:4px 5px;font-size:13px;max-width:100%}#mixbox details{border:1px solid #243340;border-radius:8px;padding:4px 8px;margin:8px 0;background:#101a22}#mixbox summary{cursor:pointer;font-weight:600}`;
+/* the section itself: it opens under its button in the Cases tab and stays there while the injuries change */
+const GO=q('#mixgo'),BX=document.createElement('div');BX.id='mixbox';BX.innerHTML='<div class="mxin"></div>';GO.after(BX);
+const INN=BX.firstChild,shown=()=>BX.classList.contains('on'),stay=()=>showTab('scen');
+const sig=()=>SC?(isMix()?SC._mixk:'')+'|'+(SC.title||''):'';
+let SG0='',SG1='';
+const redraw=()=>{if(!shown())return;SG0=sig();INN.style.minHeight=INN.offsetHeight+'px';B.render(INN);INN.style.minHeight=''};
+const fold=on=>{BX.classList.toggle('on',on);GO.setAttribute('aria-expanded',on);if(on)redraw()};
+GO.setAttribute('aria-expanded',false);GO.onclick=()=>{if(shown())fold(false);else MX.open()};
 const list=()=>isMix()?SC.mix.map(i=>Object.assign({},i)):[];
 let NOTE={},MSG='';
 /* a changed ready-made patient is no longer that patient: the old story and its numbers go, the injuries stay */
@@ -135,9 +147,9 @@ function card(it,i){const Z=K[it.k].z,mid=MX.midP(it.k,it.p),one=Object.keys(K[i
  <div class="mxrow"><input type="range" data-f="z" min="${Z[0]}" max="${Z[1]}" step="${Z[3]}" value="${it.z}" aria-label="Size"><span class="v">${E(MX.sizeTxt(it))}</span></div></div>`}
 const EX='Example: Scattered SAH in the bilateral frontal and left temporal lobes. Punctate contusions in the left temporal lobe. Small frontal pneumocephalus. 6 mm right subdural.';
 let BODY=null;
-NT.reg('mix','🧩 Injury mix',{order:0.5,
+const B={
  render(b){BODY=b;const M=isMix(),L=list(),sv=get('mix.saved')||[];
-  b.innerHTML=(M?`<div class="mxl"></div><div class="mxct"><canvas></canvas></div><div class="mxrow"><span>Level</span><input type="range" id="mxL" min="0" max="${LEV.length-1}" value="${UI.l}" aria-label="CT level, from the base to the top"></div>
+  b.innerHTML=(M?`<div class="cs"><b>${E(SC.title||'My mix')}</b><button class="mxb" data-a="clin">📋 Vitals and treatment</button></div><div class="mxl"></div><div class="mxct"><canvas></canvas></div><div class="mxrow"><span>Level</span><input type="range" id="mxL" min="0" max="${LEV.length-1}" value="${UI.l}" aria-label="CT level, from the base to the top"></div>
    <div class="mxrow">${[['brain','Brain'],['blood','Blood'],['bone','Bone']].map(([a,n])=>`<button class="mxb${UI.win===a?' on':''}" data-w="${a}">${n}</button>`).join('')}<button class="mxb${UI.tags?' on':''}" data-a="tags">Numbers</button></div>
    <div class="mxrow"><span>Time</span>${[[0,'First CT'],[6,'6 h'],[24,'24 h'],[48,'48 h']].map(([h,n])=>`<button class="mxb" data-t="${h}">${n}</button>`).join('')}</div>
    <p class="note">Drawn from the 3D model, so it moves with the mix. The patient's left is on your right. A teaching picture, not a real scan.</p>
@@ -150,8 +162,10 @@ NT.reg('mix','🧩 Injury mix',{order:0.5,
   ${M?`<details${sv.length?' open':''}><summary>Patient, save and share</summary><div class="mxrow"><span>Blood thinner</span><select id="mxac">${opts({none:'None',apixaban:'Apixaban',rivaroxaban:'Rivaroxaban',warfarin:'Warfarin',dabigatran:'Dabigatran'},SC.anticoag||'none')}</select></div><div class="mxrow"><span>Brain</span><select id="mxrm">${opts({0:'Normal size',50:'Shrunken with age: more spare room'},String(SC.room||0))}</select></div><div class="mxrow"><input type="text" id="mxn" placeholder="Name this mix" style="flex:1 1 130px;min-height:32px"><button class="mxb" data-a="save">Save</button><button class="mxb" data-a="link">Copy link</button><button class="mxb" data-a="clear">Remove all</button></div><div class="mxrow">${sv.map((s,i)=>`<button class="mxb" data-sv="${i}">${E(s.n)}</button><button class="mxb" data-dv="${i}" aria-label="Delete ${E(s.n)}">✕</button>`).join('')}</div></details>`
    :sv.length?`<h3>Your saved mixes</h3><div class="mxrow">${sv.map((s,i)=>`<button class="mxb" data-sv="${i}">${E(s.n)}</button>`).join('')}</div>`:''}`;
   MSG='';UI.key='';wire(b);live(b)},
- update(b){live(b)},
- tick(){if(BODY&&isMix()&&performance.now()-(UI.at||0)>250){UI.at=performance.now();draw()}}});
+};
+/* follow the case and the clock; nothing runs while the section is folded or another tab is open */
+setInterval(()=>{if(!shown()||!INN.offsetParent)return;if(sig()!==SG0){if(!INN.contains(document.activeElement)||!/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName))redraw();return}
+ if(!isMix())return;const k=SC.t.toFixed(2)+'|'+SC.events.length;if(k!==SG1){SG1=k;live(INN)}else draw()},300);
 function live(b){if(!isMix())return;const n=q('.mxl',b);if(!n)return;const m=massNow(),g=gcsNow(),[pl,pr]=pupils(),icp=Math.round(m.icp),sh=(m.shift*10).toFixed(0);const x=(l,v,c)=>`<div class="${c||''}"><small>${l}</small><strong>${v}</strong></div>`;
  n.innerHTML=x('ICP est.',icp,icp>22?'bad':icp>15?'warn':'')+x('Shift',sh+' mm',sh>5?'bad':sh>2?'warn':'')+x('GCS',g,g<9?'bad':g<14?'warn':'')+x('Pupils R/L',pr+'/'+pl,Math.abs(pl-pr)>=1||pl>5.5?'bad':'')+x('Blood',m.V.toFixed(0)+' mL',m.V>50?'bad':m.V>25?'warn':'');
  const A=MX.advice(SC),C=['','#8fd0ff','#f0b04a','#ff7d6e'],D=['','Keep in mind','Today','Now'];q('#mxadv',b).innerHTML=A.list.length?`<h3>What matters most</h3><ol class="mxp">${A.list.map(a=>`<li><b>${a.i!=null&&!a.t.startsWith(MX.nameOf(SC.mix[a.i]))?`(${a.i+1}) `:''}${E(a.t)}</b> <em style="color:${C[a.lv]}">${D[a.lv]}</em><br>${E(a.d)}</li>`).join('')}</ol>${A.inter.length?`<h3>What they do to each other</h3>${A.inter.map(a=>`<div class="mxi"><b>${E(a.t)}.</b> ${E(a.d)}</div>`).join('')}`:''}`:'';
@@ -160,32 +174,33 @@ function draw(){const c=BODY&&q('.mxct canvas',BODY);if(!c||!isMix()||!c.isConne
 let TM=0;
 function goLevel(i){const p=MX.parts(SC).find(p=>p.i===i);if(p&&p.c){UI.l=levOf(p.it.k==='sdh'&&p.it.p==='conv'?2:p.c.y);const s=q('#mxL',BODY);if(s)s.value=UI.l}return p}
 function read(add){const v=q('#mxt',BODY).value;UI.txt=v;if(!v.trim())return;const r=parse(v),base=add?list():[];const L=base.concat(r.list.map(({note,...i})=>i));
- if(!r.list.length){UI.rep='<p class="warn">I found no injury in this text. Try words such as "left frontal contusion 12 mm" or "right subdural 8 mm".</p>';NT.render();return}
+ if(!r.list.length){UI.rep='<p class="warn">I found no injury in this text. Try words such as "left frontal contusion 12 mm" or "right subdural 8 mm".</p>';redraw();return}
  NOTE={};r.list.forEach((i,k)=>{if(i.note)NOTE[base.length+k]=i.note});UI.sel=-1;const ac={anticoag:r.thinner||(add&&SC&&SC.anticoag)||'none'};if(add)apply(L,ac);else begin(Object.assign({mix:L,room:0},ac));
- const m=massNow();UI.rep=`<p class="ok">Built ${r.list.length} ${r.list.length===1?'injury':'injuries'}${r.thinner?' on '+E(r.thinner):''}.</p>`+(r.shift!=null?`<p>The report says ${r.shift} mm of shift, the model gives ${(m.shift*10).toFixed(0)} mm.</p>`:'')+(r.miss.length?`<p class="warn">Not drawn: ${r.miss.map(E).join(' · ')}</p>`:'');ttl();goMain();NT.render()}
+ const m=massNow();UI.rep=`<p class="ok">Built ${r.list.length} ${r.list.length===1?'injury':'injuries'}${r.thinner?' on '+E(r.thinner):''}.</p>`+(r.shift!=null?`<p>The report says ${r.shift} mm of shift, the model gives ${(m.shift*10).toFixed(0)} mm.</p>`:'')+(r.miss.length?`<p class="warn">Not drawn: ${r.miss.map(E).join(' · ')}</p>`:'');ttl();goMain();redraw()}
 function goMain(){const p=isMix()&&MX.mainQ(SC);if(p)goLevel(p.i)}
 function ttl(){if(isMix()&&!SC.pid)$('#ttl').textContent=SC.title}
 function wire(b){b.onclick=e=>{const t=e.target.closest('button');if(!t||!b.contains(t))return;const d=t.dataset,c=t.closest('.mxc'),i=c?+c.dataset.i:-1,L=list();
-  if(d.add){NOTE={};const z=K[d.add].z[2],p=Object.keys(K[d.add].pl),used=L.filter(x=>x.k===d.add).map(x=>x.p),pl=p.find(x=>!used.includes(x))||p[0];if(L.length>=14){MSG='14 injuries is the most one head can hold here.';NT.render();return}L.push(MX.norm({k:d.add,s:'L',p:pl,z}));UI.sel=L.length-1;apply(L);const q1=goLevel(UI.sel);if(q1)MX.look(q1);NT.render();setTimeout(()=>{const x=q('.mxc.sel',BODY);if(x)x.scrollIntoView({block:'nearest'})},30);return}
-  if(d.a==='del'){NOTE={};L.splice(i,1);UI.sel=-1;apply(L);NT.render();return}
-  if(d.a==='show'){UI.sel=i;const p=goLevel(i);if(p)MX.look(p);b.querySelectorAll('.mxc').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));draw();if(NT.phone()){const w=q('#ntw .mn');if(w&&!q('#ntw').classList.contains('min'))w.click()}else q('.mxct',b).scrollIntoView({block:'nearest'});return}
+  if(d.add){NOTE={};const z=K[d.add].z[2],p=Object.keys(K[d.add].pl),used=L.filter(x=>x.k===d.add).map(x=>x.p),pl=p.find(x=>!used.includes(x))||p[0];if(L.length>=14){MSG='14 injuries is the most one head can hold here.';redraw();return}L.push(MX.norm({k:d.add,s:'L',p:pl,z}));UI.sel=L.length-1;apply(L);const q1=goLevel(UI.sel);if(q1)MX.look(q1);redraw();setTimeout(()=>{const x=q('.mxc.sel',BODY);if(x)x.scrollIntoView({block:'nearest'})},30);return}
+  if(d.a==='clin'){showTab('clin');return}
+  if(d.a==='del'){NOTE={};L.splice(i,1);UI.sel=-1;apply(L);redraw();return}
+  if(d.a==='show'){UI.sel=i;const p=goLevel(i);if(p)MX.look(p);b.querySelectorAll('.mxc').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));draw();if(NT.phone()){const st=q('#stage,.stage');if(st)st.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(d.w){UI.win=d.w;b.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===t));draw();return}
   if(d.a==='tags'){UI.tags=!UI.tags;t.classList.toggle('on',UI.tags);draw();return}
   if(d.t){setT(+d.t);live(b);return}
   if(d.a==='read')return read(0);if(d.a==='readadd')return read(1);
-  if(d.pre){NOTE={};UI.sel=-1;UI.rep='';const ch=document.querySelector(`.chip[data-p="${d.pre}"]`);if(ch)ch.click();setTimeout(()=>{goMain();NT.show('mix')},60);return}
-  if(d.a==='clear'){NOTE={};UI.sel=-1;UI.rep='';apply([]);NT.render();return}
-  if(d.a==='save'){const n=q('#mxn',b).value.trim()||'Mix '+((get('mix.saved')||[]).length+1),s=(get('mix.saved')||[]).filter(x=>x.n!==n);s.push({n,m:SC.mix,a:SC.anticoag||'none',r:SC.room||0});put('mix.saved',s.slice(-30));MSG='Saved on this device: '+E(n);NT.render();return}
-  if(d.a==='link'){const u=location.origin+location.pathname+'?mix='+enc(SC.mix,SC.anticoag,SC.room);const ok=()=>{t.textContent='✓ Link copied'};if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>{UI.rep='<p style="overflow-wrap:anywhere">'+E(u)+'</p>';NT.render()});else{UI.rep='<p style="overflow-wrap:anywhere">'+E(u)+'</p>';NT.render()}return}
+  if(d.pre){NOTE={};UI.sel=-1;UI.rep='';const ch=document.querySelector(`.chip[data-p="${d.pre}"]`);if(ch)ch.click();stay();goMain();redraw();return}
+  if(d.a==='clear'){NOTE={};UI.sel=-1;UI.rep='';apply([]);redraw();return}
+  if(d.a==='save'){const n=q('#mxn',b).value.trim()||'Mix '+((get('mix.saved')||[]).length+1),s=(get('mix.saved')||[]).filter(x=>x.n!==n);s.push({n,m:SC.mix,a:SC.anticoag||'none',r:SC.room||0});put('mix.saved',s.slice(-30));MSG='Saved on this device: '+E(n);redraw();return}
+  if(d.a==='link'){const u=location.origin+location.pathname+'?mix='+enc(SC.mix,SC.anticoag,SC.room);const ok=()=>{t.textContent='✓ Link copied'};if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>{UI.rep='<p style="overflow-wrap:anywhere">'+E(u)+'</p>';redraw()});else{UI.rep='<p style="overflow-wrap:anywhere">'+E(u)+'</p>';redraw()}return}
   if(d.sv){const s=(get('mix.saved')||[])[+d.sv];if(s){NOTE={};UI.sel=-1;UI.rep='';fresh(s.m,s.a,s.n,s.r)}return}
-  if(d.dv){const s=get('mix.saved')||[];s.splice(+d.dv,1);put('mix.saved',s);NT.render()}};
- b.onchange=e=>{const t=e.target,c=t.closest('.mxc');if(t.id==='mxac'){apply(list(),{anticoag:t.value});live(b);return}if(t.id==='mxrm'){apply(list(),{room:+t.value});live(b);return}if(!c||t.type==='range')return;const i=+c.dataset.i,L=list();if(t.dataset.f==='age')L[i].age=t.value||undefined;else L[i][t.dataset.f]=t.value;delete NOTE[i];if(L[i].s==='M')L[i].s='L';L[i]=MX.norm(L[i]);UI.sel=i;apply(L);const p=goLevel(i);if(p)MX.look(p);NT.render()};
- b.oninput=e=>{const t=e.target;if(t.id==='mxt'){UI.txt=t.value;return}if(t.id==='mxL'){UI.l=+t.value;draw();return}if(t.type!=='range')return;const c=t.closest('.mxc'),i=+c.dataset.i;q('.v',c).textContent=MX.sizeTxt(Object.assign({},SC.mix[i],{z:+t.value}));clearTimeout(TM);TM=setTimeout(()=>{if(!isMix())return;const L=list();if(!L[i])return;L[i].z=+t.value;apply(L);live(b)},90)};
+  if(d.dv){const s=get('mix.saved')||[];s.splice(+d.dv,1);put('mix.saved',s);redraw()}};
+ b.onchange=e=>{const t=e.target,c=t.closest('.mxc');if(t.id==='mxac'){apply(list(),{anticoag:t.value});live(b);return}if(t.id==='mxrm'){apply(list(),{room:+t.value});live(b);return}if(!c||t.type==='range')return;const i=+c.dataset.i,L=list();if(t.dataset.f==='age')L[i].age=t.value||undefined;else L[i][t.dataset.f]=t.value;delete NOTE[i];if(L[i].s==='M')L[i].s='L';L[i]=MX.norm(L[i]);UI.sel=i;apply(L);const p=goLevel(i);if(p)MX.look(p);redraw()};
+ b.oninput=e=>{const t=e.target;if(t.id==='mxt'){UI.txt=t.value;return}if(t.id==='mxL'){UI.l=+t.value;draw();return}if(t.type!=='range')return;const c=t.closest('.mxc'),i=+c.dataset.i;q('.v',c).textContent=MX.sizeTxt(Object.assign({},SC.mix[i],{z:+t.value}));clearTimeout(TM);TM=setTimeout(()=>{if(!isMix())return;const L=list();if(!L[i])return;L[i].z=+t.value;apply(L);SG0=sig();live(b)},90)};
  const cv=q('.mxct',b);if(cv)cv.addEventListener('wheel',e=>{e.preventDefault();UI.l=cl(UI.l+(e.deltaY>0?-1:1),0,LEV.length-1);q('#mxL',b).value=UI.l;draw()},{passive:false})}
-function begin(o){document.querySelectorAll('.chip[data-p].on').forEach(x=>x.classList.remove('on'));start(Object.assign({kind:'tbi',type:'mix',title:'My mix',ivk:MX.IVK()},o,{mix:o.mix.map(i=>Object.assign({},i))}))}
-function fresh(m,a,n,r){begin({title:n||'My mix',mix:m,anticoag:a||'none',room:r||0});goMain();setTimeout(()=>NT.show('mix'),60)}
+function begin(o){document.querySelectorAll('.chip[data-p].on').forEach(x=>x.classList.remove('on'));start(Object.assign({kind:'tbi',type:'mix',title:'My mix',ivk:MX.IVK()},o,{mix:o.mix.map(i=>Object.assign({},i))}));if(shown())stay()}
+function fresh(m,a,n,r){begin({title:n||'My mix',mix:m,anticoag:a||'none',room:r||0});MX.open()}
 const enc=(m,a,r)=>encodeURIComponent(m.map(i=>[i.k,i.s,i.p,i.z].join('.')+(i.age?'.c':'')).join('_')+'~'+(a||'none')+(r?'~'+r:''));
 const dec=s=>{const[a,b,r]=s.split('~');return{m:a.split('_').map(x=>{const[k,s2,p,z,c]=x.split('.');return MX.norm({k,s:s2,p,z:+z,age:c?'chronic':undefined})}).filter(Boolean).slice(0,14),a:/^(apixaban|rivaroxaban|warfarin|dabigatran)$/.test(b)?b:'none',r:+r===50?50:0}};
-MX.open=f=>{NOTE={};if(isMix())goMain();NT.show('mix')};MX.parse=parse;MX.ct=ctDraw;MX.LEV=LEV;MX.UI=UI;MX.fresh=fresh;
+MX.open=()=>{NOTE={};if(isMix())goMain();stay();fold(true);const g=()=>GO.scrollIntoView({block:'start'});g();setTimeout(g,120)};MX.parse=parse;MX.ct=ctDraw;MX.LEV=LEV;MX.UI=UI;MX.fresh=fresh;
 {const u=new URLSearchParams(location.search).get('mix');if(u)setTimeout(()=>{const d=dec(u);if(d.m.length)fresh(d.m,d.a,'Shared mix',d.r)},400)}
 })();
