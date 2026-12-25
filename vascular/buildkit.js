@@ -676,6 +676,7 @@
         rxMul: m => /week/.test(m[0]) ? 7 : 1, words: [[0, 'recovery room|pacu|same day|just out of surgery|hours after'], [1, 'next day|yesterday|overnight']]});
       const closed = CLOSED.includes(spec.clo || O.clo[0]);
       f.push({k: 'comp', n: 'What has happened', type: 'pick', def: 'none', opts: O.comps.filter(c => !(COMP[c].closed && !closed) && !(COMP[c].open && closed)).map(v => ({v, n: COMP[v].n, al: COMP[v].al, d: COMP[v].d}))});
+      if (spec.comp && spec.comp !== 'none') f.push({k: 'also', n: 'Also going on (stack more complications)', type: 'multi', stack: 1, max: 2, def: [], hint: 'Each one adds its own findings, reports and changes to the wound.', opts: O.comps.filter(c => c !== 'none' && c !== spec.comp && !(COMP[c].closed && !closed) && !(COMP[c].open && closed)).map(v => ({v, n: COMP[v].n, al: COMP[v].al, d: COMP[v].d}))});
     } else {
       const K = KIND[w];
       f.push({k: 'site', n: w === 'dvt' ? 'Which vein' : 'Which artery', type: 'pick', def: K.sites[0], opts: K.sites.map(v => ({v, n: SITE[v].n, al: SITE[v].al}))});
@@ -713,8 +714,17 @@
     return f;
   }
   function fit(spec, pt) { if (spec.what === 'avf' && !pt.cond.includes('hd')) pt.cond.push('hd'); }
+  const alsoOf = spec => isOp(spec.what) && spec.comp && spec.comp !== 'none' && Array.isArray(spec.also) ? spec.also.filter(k => COMP[k] && k !== spec.comp && k !== 'none' && OPS[spec.what].comps.includes(k)).slice(0, 2) : [];
+  // several complications at once: the wound shows all of them, findings and plans are joined, and each vital sign takes the worse value
+  function stackParts(p, more) { if (!more.length) return p; const out = {...p, wmod: {...(p.wmod || {})}, les: [...(p.les || [])], find: [...p.find], dx: [...(p.dx || [])], mgmt: [...(p.mgmt || [])], v: {...p.v}, g2: {...(p.g2 || {})}};
+    const UPK = /^(hr|rr|t|cvp|lac)$/, uniq = (a, b) => { for (const x of b || []) if (!a.includes(x)) a.push(x); };
+    for (const q of more) { for (const k in q.wmod || {}) if (out.wmod[k] == null || (typeof q.wmod[k] === 'number' && q.wmod[k] > out.wmod[k])) out.wmod[k] = q.wmod[k]; uniq(out.find, q.find); uniq(out.dx, q.dx); uniq(out.mgmt, q.mgmt); for (const l of q.les || []) if (!out.les.some(z => JSON.stringify(z) === JSON.stringify(l))) out.les.push(l);
+      for (const k in q.v || {}) { const a = out.v[k], b = q.v[k]; out.v[k] = typeof a !== 'number' || typeof b !== 'number' ? (a == null ? b : a) : UPK.test(k) ? Math.max(a, b) : Math.min(a, b); } out.g2 = {...q.g2, ...out.g2};
+      out.sum = out.sum.replace(/\.$/, '') + ', and ' + q.sum.replace(/^Day \d+ after [^:]*:\s*/, '').replace(/^./, c => c.toLowerCase()); out.bit += ' At the same time: ' + q.bit; out.mech = [out.mech, q.mech].filter(Boolean).join(' Also: '); out.down = [out.down, q.down].filter(Boolean).join(' Also: ');
+      for (const k of ['glob', 'shock', 'skin', 'org']) if (q[k] && !out[k]) out[k] = q[k]; if (q.noRepairFlow) out.noRepairFlow = 1; if (q.noFist) out.noFist = 1; }
+    out.pearl = (out.pearl ? out.pearl + ' ' : '') + 'With several complications at once, treat the one that threatens life or limb first.'; return out; }
   function name(spec, pt, H) {
-    if (isOp(spec.what)) { const O = OPS[spec.what], c = COMP[spec.comp] || COMP.none; return `${spec.pod === 0 ? 'Same day' : 'Day ' + spec.pod} after ${O.noSide ? '' : sn(spec.side) + ' '}${O.n.charAt(0).toLowerCase() + O.n.slice(1)}, ${CLO[spec.clo].n.toLowerCase().replace(/ \(.*\)/, '')}: ${spec.comp === 'none' ? 'routine check' : c.n.replace(/ \(.*\)/, '').replace(/:.*/, '').toLowerCase()}`; }
+    if (isOp(spec.what)) { const O = OPS[spec.what], c = COMP[spec.comp] || COMP.none; return `${spec.pod === 0 ? 'Same day' : 'Day ' + spec.pod} after ${O.noSide ? '' : sn(spec.side) + ' '}${O.n.charAt(0).toLowerCase() + O.n.slice(1)}, ${CLO[spec.clo].n.toLowerCase().replace(/ \(.*\)/, '')}: ${spec.comp === 'none' ? 'routine check' : c.n.replace(/ \(.*\)/, '').replace(/:.*/, '').toLowerCase()}${alsoOf(spec).map(k => ' + ' + COMP[k].n.replace(/ \(.*\)/, '').replace(/:.*/, '').toLowerCase()).join('')}`; }
     try { return lesionParts(ctxOf(spec, pt, H)).n; } catch (e) { return KIND[spec.what].n; }
   }
   const ctxOf = (spec, pt, H) => ({kind: spec.what, Z: SITE[spec.site], s: spec.side || 'L', spec, pt, H});
@@ -729,7 +739,7 @@
       return c;
     }
     const O = OPS[spec.what], C = CLO[spec.clo], s = spec.side || 'L', pod = spec.pod;
-    const x = {op: spec.what, O, s, clo: spec.clo, C, pod, pt, H}, p = compParts(spec.comp, x), wm = p.wmod || {};
+    const x = {op: spec.what, O, s, clo: spec.clo, C, pod, pt, H}, p = stackParts(compParts(spec.comp, x), alsoOf(spec).map(k => compParts(k, x))), wm = p.wmod || {};
     const closed = CLOSED.includes(spec.clo);
     const wounds = O.wounds(s).map((w, i) => { const o = {...w, clo: spec.clo, pod, w: O.w || (O.site === 'groin' ? 2.6 : 3)};
       if (!closed) { o.base = wm.base || (O.site === 'leg' && spec.what !== 'svh' || O.site === 'arm' && spec.what !== 'avf' ? 'muscle' : 'fat'); }
@@ -765,6 +775,6 @@
       '67 yo man afib sudden cold right leg 5 hours, foot numb and weak',
       'ruptured 7.2 cm AAA in an 81 year old',
       '34F pregnant swollen left leg, iliofemoral dvt'],
-    fields, fit, name, make, OPS, CLO, COMP, SITE, KIND, CLOSED, OUT, isOp, sn, sx, ctxOf, lesionParts, compParts,
+    fields, fit, name, make, alsoOf, OPS, CLO, COMP, SITE, KIND, CLOSED, OUT, isOp, sn, sx, ctxOf, lesionParts, compParts,
   };
 })();

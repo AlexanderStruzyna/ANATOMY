@@ -212,14 +212,15 @@
           continue;
         }
         if (!f.opts) continue;
-        const hits = bestOpt(f, T);
+        let hits = bestOpt(f, T);
+        if (f.stack || f.sub) { hits = []; for (const o of f.opts) { let b = null; for (const a of optNames(o)) { const h = findAlias(a, T); if (h && !h.fuzzy && !h.neg && h.at.every(i => !claimed.has(i)) && (!b || h.sc > b.sc)) b = h; } if (b) hits.push({o, ...b}); } hits.sort((a, b) => b.sc - a.sc); }   // stacked problems read only words that nothing else used
         if (f.type === 'multi') {
-          const on = hits.filter(h => !h.neg && !h.fuzzy && !(f.stack && h.at.some(i => claimed.has(i)))); hits.forEach(claim);   // a stacked problem must be named in words the main problem did not use
+          const on = hits.filter(h => !h.neg && !h.fuzzy && !(f.stack && h.at.some(i => claimed.has(i)))); if (!f.stack) hits.forEach(claim);   // a stacked problem must be named in words the main problem did not use
           if (on.length) { spec[f.k] = on.map(h => h.o.v); got[f.k] = 1; news = true; }
           for (const h of hits.filter(h => h.fuzzy && !h.neg)) maybe.push({f, o: h.o});
           continue;
         }
-        const sure = hits.find(h => !h.neg && !h.fuzzy), neg = hits.find(h => h.neg), fz = hits.find(h => !h.neg && h.fuzzy);
+        const sure = hits.find(h => !h.neg && !h.fuzzy && !(f.sub && h.at.some(i => claimed.has(i)))), neg = hits.find(h => h.neg), fz = hits.find(h => !h.neg && h.fuzzy && !f.sub);   // a stacked problem's own choice is read only from words nothing else used
         if (sure) { spec[f.k] = sure.o.v; got[f.k] = 1; claim(sure); news = true; if (f.k === 'what') break; }   // the other fields depend on the problem: read them on the next round
         else if (neg && f.opts.find(o => o.not === neg.o.v)) { spec[f.k] = f.opts.find(o => o.not === neg.o.v).v; got[f.k] = 1; claim(neg); news = true; }
         else if (fz) { claim(fz); if (!maybe.some(x => x.f.k === f.k)) maybe.push({f, o: fz.o}); }
