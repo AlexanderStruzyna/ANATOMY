@@ -10,7 +10,7 @@ const OPS = window.SURG_OPS, CASES = window.SURG_CASES, TI = window.SURG_TOOLS, 
 const PH = {'Set up':'#7f93a3', Open:'#e0a03a', Expose:'#c9c04a', Control:'#ef6a55', Dissect:'#5fb4e8', Resect:'#b58af0', Repair:'#4fcf9a', Rebuild:'#4fcf9a', Check:'#2bc4e0', Close:'#8fd06a', After:'#7f93a3'};
 const phone = () => innerWidth <= 860;
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-window.__simBuild = {ready: () => true, get: id => CASES[id] && Object.assign(CASES[id], {n: BY[id].n}), cur: () => A.op && A.op.id, list: () => OPS.map(o => o.id), load(id) { openCase(id); }};
+window.__simBuild = {ready: () => true, get: id => CASES[id] && Object.assign(CASES[id], {n: BY[id].n}), cur: () => A.op && A.op.id, list: () => OPS.map(o => o.id), load(id) { const c = CASES[id]; openCase(id, c && c.cbstep === 'last' ? BY[id].steps.length - 1 : 0, c && c.cbstep ? 1 : 0); }};
 window.__simCases = () => OPS.map(o => [o.id, o.n + ': ' + o.dx]);
 window.CASEFIND_TEXT = id => { const o = BY[id], c = CASES[id]; return [o.n, o.dx, o.g, c.story, c.why].join(' '); };
 
