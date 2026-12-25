@@ -195,7 +195,10 @@
         for (const f of kit.fields({...defaults(), what: o.v})) { if (f.k === 'what' || f.k === 'side' || f.noRead) continue;
           if (f.type === 'range') { if ((f.rx || []).some(rx => rx.test(raw))) n++; } else if (f.opts && bestOpt(f, T).some(h => !h.neg && !h.fuzzy)) n++; }
         if (n > bn) { bn = n; bv = o.v; } }
-      if (bv) { spec.what = bv; got.what = 1; }
+      if (wf.opts.some(o => o.v === 'ready') && window.SMARTFIND) {   // nothing the builder can compute: one of the simulator's ready-made cases by name
+        const cf = kit.fields({...defaults(), what: 'ready'}).find(f => f.k === 'case'), q = raw.replace(/\b\d{1,3}\s*-?\s*(?:y\/?o|yo|yrs?|years?)[\s-]*(?:old)?\b/g, ' ').replace(/\b(?:a|an|the|with|and|who|has|had|have|is|in|of|for|on|man|woman|male|female|lady|gentleman|boy|girl|patient|pt|year|old|case|his|her|he|she)\b/g, ' ').replace(/\s+/g, ' ').trim();
+        if (cf && q.length > 2) { let r = []; try { r = window.SMARTFIND.rank(q, cf.opts, o => o.n) || []; } catch (e) {} if (r.length && !r.partial) { spec.what = 'ready'; spec.case = r[0].v; got.what = got.case = 1; T.forEach((t, i) => claimed.add(i)); } else if (r.length && !bv) maybe.push({f: {...cf, k: 'case', ready: 1}, o: r[0]}); } }
+      if (bv && !spec.what) { spec.what = bv; got.what = 1; }
     }
     for (let pass = 0; pass < 4; pass++) {
       let news = false;
@@ -226,6 +229,9 @@
     }
     // words nobody used: look them up everywhere (synonyms and lay words included) and offer the closest choices
     const left = T.filter((t, i) => !claimed.has(i) && !FILL.has(t.w) && !NEG.has(t.w) && !/^\d/.test(t.w) && t.w.length > 2 && !COND.some(c => c.al.includes(t.w))).map(t => t.w);
+    // a problem the builder computes plus words it does not know ("takotsubo with a massive PE"): if those words name a ready-made case, start from that case and stack the computed problem on it
+    if (SF && left.length && spec.what && spec.what !== 'ready' && wf && wf.opts.some(o => o.v === 'ready')) { const cf = kit.fields({...defaults(), what: 'ready'}).find(f => f.k === 'case'); let r = []; try { r = cf ? SF.rank([...new Set(left)].join(' '), cf.opts, o => o.n) || [] : []; } catch (e) {}
+      if (r.length && !r.partial && !r.fuzzy) { const old = spec.what, al = spec.also || [], moved = {what: 'ready', case: r[0].v, also: [old, ...al].slice(0, 3)}; for (const k in spec) if (k !== 'what' && k !== 'also') moved[al.some(a => k.startsWith(a + '_')) ? k : old + '_' + k] = spec[k]; for (const k in spec) delete spec[k]; Object.assign(spec, moved); got.case = 1; left.length = 0; } }
     const full = {...defaults(), ...spec};
     if (SF && left.length) {
       const pool = []; for (const f of kit.fields(full)) if (f.opts && !f.noRead) for (const o of f.opts) pool.push({f, o, text: optNames(o).join(' ')});
@@ -371,7 +377,7 @@
     if (a === 'reset') { S = fresh(); $('textarea', box).value = ''; save(); draw(); return; }
     if (a === 'link') { const u = location.origin + location.pathname + '?build=' + encodeURIComponent(enc(S.spec, S.pt)); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => msg('Link copied.'), () => msg(u)); return; }
     if (a === 'build') return build();
-    if (b.dataset.may != null) { const x = S.read.maybe[+b.dataset.may]; if (!x) return; if (x.f.type === 'multi') { const cur = new Set(S.spec[x.f.k] || []); cur.add(x.o.v); S.spec[x.f.k] = [...cur]; } else S.spec[x.f.k] = x.o.v; S.got[x.f.k] = 1; S.read.maybe.splice(+b.dataset.may, 1); S.spec = clean(S.spec, S.pt); save(); draw(true); return; }
+    if (b.dataset.may != null) { const x = S.read.maybe[+b.dataset.may]; if (!x) return; if (x.f.type === 'multi') { const cur = new Set(S.spec[x.f.k] || []); cur.add(x.o.v); S.spec[x.f.k] = [...cur]; } else { if (x.f.ready) S.spec.what = 'ready'; S.spec[x.f.k] = x.o.v; } S.got[x.f.k] = 1; S.read.maybe.splice(+b.dataset.may, 1); S.spec = clean(S.spec, S.pt); save(); draw(true); return; }
     if (b.dataset.case) { const id = b.dataset.case; if (window.__simBuild && window.__simBuild.load) window.__simBuild.load(id); return; }
     if (b.dataset.sex) { S.pt.sex = b.dataset.sex; if (S.pt.sex !== 'F') S.pt.cond = S.pt.cond.filter(k => k !== 'preg'); save(); draw(true); return; }
     if (b.dataset.cond) { const k = b.dataset.cond, i = S.pt.cond.indexOf(k); if (i < 0) S.pt.cond.push(k); else S.pt.cond.splice(i, 1); save(); draw(true); return; }
