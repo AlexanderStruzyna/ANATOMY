@@ -211,7 +211,7 @@ function cellOff() { if (!cellAuto.sc) return; cellAuto = {c:'', sc:''}; const x
 function bar(on, s, i, n) {
   let b = $('#tlbar');
   document.body.classList.toggle('tlon', !!on);
-  if (!on) { if (b) { b.classList.remove('on'); cellOff(); } return; }
+  if (!on) { try { window.CWSPLIT && window.CWSPLIT.unpin('pin'); } catch (e) {} if (b) { b.classList.remove('on'); cellOff(); } return; }
   if (!b) {
     b = document.createElement('div'); b.id = 'tlbar';
     b.innerHTML = `<div class="tbh"><span class="tbg" title="Drag to move">⠿</span><span class="tbt"></span><span class="tbsp"></span>
@@ -223,7 +223,7 @@ function bar(on, s, i, n) {
     b.querySelector('[data-a=next]').onclick = () => { pause(); if (cur.i >= stages().length - 1) return stop(); go(cur.i + 1); };
     b.querySelector('[data-a=play]').onclick = () => playT ? pause() : play();
     b.querySelector('[data-a=min]').onclick = () => { b.classList.toggle('min'); b.querySelector('[data-a=min]').textContent = b.classList.contains('min') ? '+' : '–'; };
-    b.querySelector('[data-a=x]').onclick = () => { pause(); FX.clear(); b.classList.remove('on'); document.body.classList.remove('tlon'); cellOff(); };
+    b.querySelector('[data-a=x]').onclick = () => { try { window.CWSPLIT && window.CWSPLIT.unpin('pin'); } catch (e) {} pause(); FX.clear(); b.classList.remove('on'); document.body.classList.remove('tlon'); cellOff(); };
     b.querySelector('[data-a=cell]').onclick = () => { const id = b.dataset.cell; if (id && window.CellView) CellView.open(id); };
     // drag by the header (mouse and touch); size by the corner (CSS resize)
     const hd = b.querySelector('.tbh'); let sx, sy, ox, oy, dr = false;
@@ -231,7 +231,7 @@ function bar(on, s, i, n) {
     hd.addEventListener('pointermove', e => { if (!dr) return; const pr = b.parentElement.getBoundingClientRect(); b.style.left = Math.max(0, Math.min(pr.width - 60, ox + e.clientX - sx)) + 'px'; b.style.top = Math.max(0, Math.min(pr.height - 30, oy + e.clientY - sy)) + 'px'; b.style.right = 'auto'; });
     hd.addEventListener('pointerup', () => { dr = false; });
   }
-  b.classList.add('on');
+  b.classList.add('on'); /* phones held upright: the 3D stays at the top of the screen with this bar right under it */ try { const SP = window.CWSPLIT; if (SP && SP.phone() && !SP.off) SP.pin(b, {h: 44}); } catch (e) {};
   b.querySelector('.tbt').innerHTML = `<b>${i + 1}/${n}</b> <span class="tlt ${s.br || ''}">${esc(s.t)}</span>`;
   b.querySelector('.tbhd').textContent = s.h;
   b.querySelector('.tbd').textContent = innerWidth > 740 ? s.d : sentences(s.d).slice(0, 2).join(' ');   // in its own column (tidyall.js) there is room for the whole text
