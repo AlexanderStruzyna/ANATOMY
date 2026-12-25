@@ -431,7 +431,7 @@ const RD = (n, kind, reg, path, r, info, more = {}) => ({n, kind, reg, amb:1, pt
 const blob = (n, reg, at, r, sq, info, more = {}) => RD(n, BURSA, reg, [at], r, info, {dots:1, sq, op:0.6, ...more});
 // articular cartilage: a thin shell over the joint surface, lifted off the bone along its surface normals
 function shell(p, ok, th) {
-  const a = verts(p), nr = p.geo.attributes.normal.array, ix = p.geo.index.array, keep = new Int32Array(a.length / 3).fill(-1), out = [], idx = [];
+  const a = verts(p), nr = p.geo.attributes.normal.array, ix = p.geo.index ? p.geo.index.array : Uint32Array.from({length: a.length / 3}, (_, i) => i), keep = new Int32Array(a.length / 3).fill(-1), out = [], idx = [];
   for (let t = 0; t < ix.length; t += 3) { const A3 = ix[t], B3 = ix[t+1], C3 = ix[t+2]; if (!ok[A3] || !ok[B3] || !ok[C3]) continue;
     for (const v of [A3, B3, C3]) { if (keep[v] < 0) { keep[v] = out.length; out.push({p, base:V(a[v*3] + nr[v*3] * th, a[v*3+1] + nr[v*3+1] * th, a[v*3+2] + nr[v*3+2] * th)}); } idx.push(keep[v]); } }
   return out.length > 8 ? {pts:out, idx} : null;

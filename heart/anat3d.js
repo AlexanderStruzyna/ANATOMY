@@ -279,6 +279,7 @@
     HOLDERS.forEach(function (h, parent) {
       if (parent === X.scene) { h.matrix.identity(); h.visible = true; }
       else { parent.updateWorldMatrix(true, false); h.matrix.copy(parent.matrixWorld); h.visible = visChain(parent); }
+      if (window.__anat3dCover) h.visible = false;   // a simulator is showing solid skin with nothing under it (a built wound case)
       h.matrixWorldNeedsUpdate = true;
     });
     // while the simulator shows a few parts on their own (a case close-up), extras stay only where their own organ is still solid:

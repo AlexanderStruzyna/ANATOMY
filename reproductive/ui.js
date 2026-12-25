@@ -356,7 +356,7 @@ TLM.initTimeline(UI);
 function renderCase(c) {
   const im = c.cbuilt ? null : IMG[c.id];
   $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><button class="btn sm go tlstart" id="tlgo" title="Watch this case unfold step by step, animated on the model">🎬 Step by step</button>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}<p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>
-    <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
+    <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145', none:'Absent'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
     <div class="bar"><button class="btn go" id="ctreat">🎯 Treat this patient</button><button class="btn" id="cshow">👁 Show the problem</button></div>
     <div id="tlbox"></div>
     ${fig(im)}

@@ -286,7 +286,7 @@
 
   // ---------------------------------------------------------------- watch and rescan: the lesion measured on each scan (p.kind 'aneu' or a tumor), with the points of the plan
   A.t_watch = (G, p) => {
-    const c = G.ctx, an = p.kind === 'aneu', T = G.lt % 16, fk = G.fk || 1, nar = fk > 1.3; G.bg('#141c24', '#06090d');
+    const c = G.ctx, an = p.kind === 'aneu', T = Math.max(0, G.lt || 0) % 16, fk = G.fk || 1, nar = fk > 1.3; G.bg('#141c24', '#06090d');
     const SC = an ? [['Now', 4], ['6 to 12 months', 4], ['2 years', 4.2], ['4 years', 5.6]] : [['Now', 18], ['3 to 6 months', 18], ['1 year', 19], ['2 years', 24]], seg = 3.6, i0 = Math.min(3, Math.floor(T / seg)), u = ez((T - i0 * seg - seg * .55) / (seg * .45)), mm = i0 < 3 ? mix(SC[i0][1], SC[i0 + 1][1], u) : SC[3][1], grew = mm > SC[0][1] * 1.2;
     const W = nar ? 460 : 470, cx = W / 2 + 10, cy = 280;
     if (an) {

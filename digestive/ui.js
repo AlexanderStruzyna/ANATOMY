@@ -530,7 +530,7 @@ boot().catch(e => showErr(e.message || e));
         if (sy.k === 'wide') caseTour(0);
         else if (sy.k === 'cause') caseTour(1);
         else if (sy.k === 'test') caseTour(2);
-        else if (sy.k === 'organ') { caseTour(1); C.setGlass(false); const t = (UI.lesLab || [])[0]; if (t) C.framePoint(t.c, Math.min(12, t.r * 3.4), [-0.75, 0.35, 0.7]); look(`<b>The organ and its neighbors:</b> ${esc([...(c.hl || []), ...(c.keys || [])].join(', '))}.`); }
+        else if (sy.k === 'organ') { caseTour(1); C.setGlass(false); const t = (UI.lesLab || [])[0]; if (t) C.framePoint(t.c, Math.min(12, t.r * 3.4), [-0.75, 0.35, 0.7]); const nb = [...(c.hl || []), ...(c.keys || [])].join(', '); look(nb ? `<b>The organ and its neighbors:</b> ${esc(nb)}.` : '<b>The organ on its own.</b> Turn it to see every side.'); }
         else if (sy.k === 'find') { caseTour(0); const t = (UI.lesLab || [])[(sy.i || 0) % Math.max(1, (UI.lesLab || []).length)]; if (t) { C.framePoint(t.c, Math.min(14, t.r * 4.2), [0.5, 0.15, 1]); UI.pin = [t.key, t.c]; } }
         else if (sy.k === 'tx') { caseTour(1); if (sy.tx && UI.txVisual) try { UI.txVisual(sy.tx, 1); } catch (e) {} }
         else caseTour(0);
