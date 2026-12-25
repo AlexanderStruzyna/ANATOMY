@@ -29,13 +29,13 @@ window.PARTS_IMG = {
 "haemodynamics-and-flow-poiseuille-law.jpg",
 "Fantik Achromatic, CC0",
 "https://commons.wikimedia.org/wiki/File:Poiseuille_flow.svg",
-""
+"Laminar flow in a tube: fastest in the center and still at the wall"
 ],
 "haemostasis-and-clotting-fibrin-formation": [
 "haemostasis-and-clotting-fibrin-formation.jpg",
 "Victdomi, CC BY-SA 3.0",
 "https://commons.wikimedia.org/wiki/File:Blood_clot_formation.svg",
-""
+"Clot formation: platelets stick to exposed collagen, clotting factors activate, and fibrinogen becomes a fibrin mesh"
 ],
 "lymphatic-system-cortex-and-follicles": [
 "lymphatic-system-cortex-and-follicles.jpg",

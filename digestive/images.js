@@ -22,7 +22,7 @@ export const IMG = {
  "panc": {
   "src": "img/panc.jpg",
   "cap": "Non-contrast CT: bulky pancreas with peripancreatic fluid and fat stranding (acute pancreatitis)",
-  "credit": "Clinical Case Reports, CC BY",
+  "credit": "Nepali A et al., Clinical Case Reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10920306"
  },
  "necpanc": {
@@ -92,10 +92,10 @@ export const IMG = {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6003802"
  },
  "crohn": {
-  "src": "img/crohn.jpg",
-  "cap": "CT: segmental wall thickening of the terminal ileum in Crohn disease",
-  "credit": "Cureus, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10767475"
+  "src": "img/crohn-ti.jpg",
+  "cap": "MRI with contrast (top) and CT (bottom): thick-walled, enhancing terminal ileum in long-standing Crohn disease",
+  "credit": "Hellerhoff, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ileitis_terminalis_bei_langjaehrigem_Morbus_Crohn_63W_-_CT_und_MRT_-_001.jpg"
  },
  "hcc": {
   "src": "img/hcc.jpg",
@@ -104,10 +104,10 @@ export const IMG = {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7567178"
  },
  "abscess": {
-  "src": "img/abscess.jpg",
-  "cap": "CT: 5 cm low-density liver abscess",
-  "credit": "Lin K et al., Cureus, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5690289"
+  "src": "img/abscess-liver.jpg",
+  "cap": "CT: large liver abscess made of several low-density pockets (arrow), thought to have spread from appendicitis",
+  "credit": "James Heilman, MD, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LargeHepaticAbscessMark.png"
  },
  "budd": {
   "src": "img/budd.jpg",
@@ -130,24 +130,24 @@ export const IMG = {
  "boerh": {
   "src": "img/boerh.jpg",
   "cap": "CT: pneumomediastinum and contrast leaking into a left pleural effusion from esophageal perforation (Boerhaave)",
-  "credit": "CRSLS : MIS Case Reports from SLS, CC BY",
+  "credit": "Redan JA et al., CRSLS : MIS Case Reports from SLS, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10880586"
  },
  "achal": {
-  "src": "img/achal.jpg",
-  "cap": "Barium swallow: narrowing at the GE junction in achalasia",
-  "credit": "Issac AG et al., ACG case reports journal, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10090788"
+  "src": "img/achal-beak.jpg",
+  "cap": "Barium swallow: dilated esophagus holding a column of barium, with a bird beak taper at the GE junction (achalasia)",
+  "credit": "Farrokhi F and Vaezi MF, CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Acha.JPG"
  },
  "impact": {
   "src": "img/impact.jpg",
   "cap": "Endoscopy: dilated esophagus with impacted food",
-  "credit": "The Korean Journal of Gastroenterology, CC BY",
+  "credit": "Koh SH et al., The Korean Journal of Gastroenterology, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12285297"
  },
  "pdac": {
   "src": "img/pdac.jpg",
-  "cap": "CT: hypovascular mass in the head of the pancreas (adenocarcinoma)",
+  "cap": "CT: hypovascular mass in the head of the pancreas (arrows). In this patient it was a distal bile duct cancer, which looks and presents like pancreatic cancer",
   "credit": "Suzuki A et al., Surgical case reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12206597"
  },
@@ -176,14 +176,14 @@ export const IMG = {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3745848"
  },
  "celiac": {
-  "src": "img/celiac.jpg",
-  "cap": "Histology: duodenum with villous atrophy and increased intraepithelial lymphocytes (the pattern of celiac disease)",
-  "credit": "Corleto VD et al., BMC gastroenterology, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6215663"
+  "src": "img/celiac-bx.jpg",
+  "cap": "Histology: small bowel biopsy in celiac disease with flattened villi, deep crypts and many lymphocytes",
+  "credit": "Ed Uthman, CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Celiac_Sprue,_Small_Bowel_Biopsy_(5709845147).jpg"
  },
  "ngt": {
   "src": "img/ngt.jpg",
-  "cap": "Chest X-ray: nasogastric tube tip in the LEFT CHEST (misplaced)",
+  "cap": "Chest X-ray: nasogastric tube tip over the LEFT CHEST (arrow). In this child the stomach itself was in the chest through a diaphragmatic hernia",
   "credit": "Zefov VN et al., Journal of medical case reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4688985"
  },
@@ -202,13 +202,13 @@ export const IMG = {
  "gallileus": {
   "src": "img/gallileus.jpg",
   "cap": "CT: Rigler triad (pneumobilia, distended stomach and an ectopic gallstone at the DJ flexure)",
-  "credit": "International Journal of Surgery Case Reports, CC BY",
+  "credit": "Atri S et al., International Journal of Surgery Case Reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10944084"
  },
  "emphchole": {
   "src": "img/emphchole.jpg",
   "cap": "CT: gas in the gallbladder (emphysematous cholecystitis)",
-  "credit": "Radiology Case Reports, CC BY",
+  "credit": "Asgari Mehr M, Radiology Case Reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10883781"
  },
  "hepenc": {
@@ -218,10 +218,10 @@ export const IMG = {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8015439"
  },
  "zenker": {
-  "src": "img/zenker.jpg",
-  "cap": "Barium swallow: Zenker diverticulum, a pouch behind the upper esophagus",
-  "credit": "Samargandy S et al., Case reports in gastrointestinal medicine, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6662433"
+  "src": "img/zenker-ap.jpg",
+  "cap": "Contrast swallow, front view: Zenker diverticulum, a pouch filled with contrast (arrow) behind the upper esophagus",
+  "credit": "James Heilman, MD, CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zenker1.JPG"
  },
  "ogilvie": {
   "src": "img/ogilvie.jpg",
@@ -279,7 +279,7 @@ export const IMG = {
  },
  "battery": {
   "src": "img/battery.jpg",
-  "cap": "X-ray: button battery in the upper esophagus showing the double-ring (halo) sign",
+  "cap": "X-ray: what looks like the double ring (halo) of a button battery was three stacked coins. The two can look the same, so treat it as a battery until proven otherwise",
   "credit": "Moreno Alfonso JC et al., Colombia medica (Cali, Colombia), CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9067907"
  },
@@ -289,7 +289,7 @@ export const IMG = {
   "credit": "Mohammed AA et al., Annals of medicine and surgery (2012), CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7191313"
  },
- "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary edema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
+ "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary edema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Gallegos Koyner FJ et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
 "gca": {
  "src": "img/gca.jpg",
  "cap": "Endoscopy: ulcerated, infiltrating gastric cancer on the lesser curvature at the angle",

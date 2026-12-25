@@ -11,7 +11,7 @@ export const IMG = {
  "ain": {
   "src": "img/ain.jpg",
   "cap": "Kidney biopsy in drug-induced interstitial nephritis: inflammatory cells in the interstitium around tubules (PAS)",
-  "credit": "Internal Medicine, CC BY-NC-ND",
+  "credit": "Tsuyuki T et al., Internal Medicine, CC BY-NC-ND",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11671189"
  },
  "rhabdo": {
@@ -143,7 +143,7 @@ export const IMG = {
  "emph": {
   "src": "img/emph.jpg",
   "cap": "CT: emphysematous pyelonephritis, gas within the kidney (circled)",
-  "credit": "European Journal of Case Reports in Internal Medicine, CC BY-NC-ND",
+  "credit": "Komagamine J and Kano Y, European Journal of Case Reports in Internal Medicine, CC BY-NC-ND",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10783457"
  },
  "psgn": {
