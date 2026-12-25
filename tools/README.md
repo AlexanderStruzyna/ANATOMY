@@ -114,3 +114,18 @@ it (`S.woundOn` in core.js, `window.__anat3dCover` for anat3d.js).
 Check after any change: `/mnt/project-files/case-tools/build-sweep.js <sim> all` builds every combination the form offers,
 runs every report and cutaway drawing and prints text with `undefined`/`NaN`, marks off the picture and page errors.
 `build-gallery.js <sim> <out> <list.json>` saves the pictures of chosen builds for looking at.
+
+### Other simulators: casekit.js (a build rides on an existing case)
+
+Every simulator except vascular uses the small engine `casekit.js`: `CaseKit.define({title, intro, examples, native(x, sum),
+what: {key: {n, al, side, f, calc, base, title, story, find, plan, pearl, patch, reports, cut}}})`. A build names one of the
+simulator's own cases as `base` and returns `patch`, the fields to change (vital signs, the 3D state, the diagnosis
+flags). `casebuild.js` changes them in place and puts them back when another case is opened (`loadCase` calls
+`window.__cbLeave()`), so Step by step, treatments and the differential of the base case keep working. The simulator
+hook is `window.__simBuild = {ready(), get(id), cur(), list(), load(id)}`.
+
+Shared pictures: `caseimg.js` (CT, duplex, limb X-ray, head) and `caseimg2.js` (`cxr` chest X-ray, `ecg` 12-lead from
+rhythm, rate and ST changes, `echo`). `CaseKit.pic(kind, seed, draw, opts)` returns `{draw, A, ratio, M}`: `M('anchor',
+name, text)` makes a numbered mark at an anchor point the drawing returned. Kits: `heart/buildkit*.js` (heart attack,
+tamponade, heart failure, valves, rhythms, potassium, lung clot, after heart surgery), `lungs/buildkit*.js` (pneumothorax,
+effusion, pneumonia, ARDS, asthma and COPD). Check with `/mnt/project-files/case-tools/build-sweep.js <sim> all`.

@@ -401,23 +401,39 @@
     S.spec = clean(S.spec, S.pt); if (kit.fit) kit.fit(S.spec, S.pt, S.got);
     const code = enc(S.spec, S.pt), id = 'cb' + hash(code).toString(36);
     let c;
+    restore();
     try { c = kit.make(JSON.parse(JSON.stringify(S.spec)), JSON.parse(JSON.stringify(S.pt)), {...H, seed: code, id}); } catch (e) { console.error(e); msg('This mix could not be built: ' + e.message); return null; }
-    c.id = id; c.built = 1;
-    built = {id, spec: {...S.spec}, pt: {...S.pt, cond: [...S.pt.cond]}, code, tab: 0};
-    save(); sb.put(c);
+    if (c.base) {
+      // overlay kits: the build rides on one of the simulator's own cases, so that the 3D model, Step by step, the differential
+      // and everything else keyed to that case keep working. Its fields are changed in place and put back when the case is left.
+      const obj = sb.get && sb.get(c.base); if (!obj) { msg('This simulator could not find the case to build on (' + c.base + ').'); return null; }
+      patchOn = {obj, keep: {}, had: {}}; for (const k in (c.patch || {})) { patchOn.had[k] = k in obj; patchOn.keep[k] = obj[k]; obj[k] = c.patch[k]; }
+      built = {id: c.base, spec: {...S.spec}, pt: {...S.pt, cond: [...S.pt.cond]}, code, tab: 0, over: c};
+      save();
+    } else {
+      c.id = id; c.built = 1;
+      built = {id, spec: {...S.spec}, pt: {...S.pt, cond: [...S.pt.cond]}, code, tab: 0};
+      save(); sb.put(c);
+    }
     try { history.replaceState(null, '', location.pathname + '?build=' + encodeURIComponent(code)); } catch (e) {}
-    sb.load(id);
+    own = 1; try { sb.load(built.id); } finally { own = 0; }
+    if (c.after) try { c.after(sb); } catch (e) { console.error(e); }
     try { history.replaceState(null, '', location.pathname + '?build=' + encodeURIComponent(code)); } catch (e) {}
     if (rbox) renderResult();   // a second build: the box under the case name must show the new case, not the last one
     for (const ms of [60, 400, 1200]) setTimeout(placeResult, ms);
     if (!quiet) msg('');
     return c;
   }
-  let rbox = null, rmo = null;
+  let rbox = null, rmo = null, patchOn = null;
+  function restore() { if (!patchOn) return; const {obj, keep, had} = patchOn; for (const k in keep) { if (had[k]) obj[k] = keep[k]; else delete obj[k]; } patchOn = null; }
+  // leaving a built overlay: the simulator's loadCase calls window.__cbLeave(), so that any case picked from the list (also
+  // the same one) shows the simulator's own case again
+  let own = 0; window.__cbLeave = () => { if (!own && patchOn) { restore(); setTimeout(placeResult, 300); } };
   const curId = () => (window.__simBuild && window.__simBuild.cur) ? window.__simBuild.cur() : (built && built.id);
   function placeResult() {
     const pane = $(me.dataset.casepane || PANE); if (!pane) return;
-    if (!built || curId() !== built.id) { if (rbox) { rbox.remove(); } return; }
+    if (built && built.over && patchOn && curId() !== built.id) restore();
+    if (!built || curId() !== built.id || (built.over && !patchOn)) { if (rbox) { rbox.remove(); } return; }
     if (!rbox) { rbox = document.createElement('div'); rbox.className = 'cbr'; rbox.addEventListener('click', onResult); renderResult(); }
     const w = pane.querySelector('.cxwrap'), h = w || [...pane.querySelectorAll(me.dataset.title || 'h2')].find(x => !x.closest('.cbx,.cbr,.sdock,.ddxb,.pvb') && x.getClientRects().length);
     if (h) { let a = h, n; const BTN = '.cwbtn,.jumptx,#jumptx,#stepgo,.stepgo,#tlgo,.tlstart,.opfold,.sub,.tags,.meta,button,.btn,.cxwrap';
@@ -445,12 +461,16 @@
     if (!rbox || !built) return; const kit = KIT(), hp = {...H, seed: built.code, id: built.id};
     const reps = (kit.reports ? kit.reports(built.spec, built.pt, hp) : []) || [], cut = kit.cut ? kit.cut(built.spec, built.pt, hp) : null;
     const notes = [...(kit.notes ? kit.notes(built.spec, built.pt, hp) || [] : []), ...built.pt.cond.filter(k => CK[k] && CK[k].d).map(k => [CK[k].n, CK[k].d])];
-    const tabs = [...reps.map(r => ['🩻 ' + r.n, 'rep']), ...(cut ? [['🔪 Cutaway', 'cut']] : []), ...(notes.length ? [['👤 This patient', 'pt']] : [])];
+    const ov = built.over && built.over.sum;
+    const tabs = [...(ov ? [['🧱 This build', 'ov']] : []), ...reps.map(r => ['🩻 ' + r.n, 'rep']), ...(cut ? [['🔪 Cutaway', 'cut']] : []), ...(notes.length ? [['👤 This patient', 'pt']] : [])];
     if (built.tab >= tabs.length) built.tab = 0;
     rbox.innerHTML = `<div class="rh"><b>🧱 Built case: worked out from your choices</b><button type="button" class="cbbtn q" data-a="edit">✏️ Change the build</button><button type="button" class="cbbtn q" data-a="link">🔗 Link</button></div>` +
       `<div class="rt" role="tablist">${tabs.map((t, i) => chip(i === built.tab ? 'on' : '', `data-tab="${i}" role="tab" aria-selected="${i === built.tab}"`, esc(t[0]))).join('')}</div><div class="rp"></div>`;
     const rp = $('.rp', rbox), t = tabs[built.tab]; if (!t) return;
-    if (t[1] === 'rep') { const r = reps[built.tab];
+    if (t[1] === 'ov') { rp.innerHTML = `<div class="pn"><div><b>${esc(ov.n)}</b></div>${ov.story ? `<div>${esc(ov.story)}</div>` : ''}${(ov.lines || []).map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b)}</div>`).join('')}</div>` +
+      (ov.find && ov.find.length ? `<h5>What you would find</h5><ul>${ov.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + (ov.plan && ov.plan.length ? `<h5>What to do</h5><ol class="imp">${ov.plan.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '') +
+      (ov.pearl ? `<div class="note">${esc(ov.pearl)}</div>` : '') + `<div class="note">Built on the simulator's case "${esc(ov.baseName || '')}": the 3D model and Step by step are that case's, and this box shows what your choices change.</div>`;
+    } else if (t[1] === 'rep') { const r = reps[built.tab - (ov ? 1 : 0)];
       let mk = r.marks || [];
       if (r.draw) { const c = canvasFor((ctx, W, Hh) => { r.draw(ctx, W, Hh); marks(ctx, W, Hh, mk); }, r.ratio); c.cv.setAttribute('role', 'img'); c.cv.setAttribute('aria-label', r.n + ' picture worked out from the build'); rp.appendChild(c.cv); }
       rp.insertAdjacentHTML('beforeend', markList(mk) + (r.tech ? `<h5>How it was done</h5><div class="tech">${esc(r.tech)}</div>` : '') + `<h5>Findings</h5><ul>${r.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h5>Impression</h5><ol class="imp">${r.imp.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` +

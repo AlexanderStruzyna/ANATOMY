@@ -324,7 +324,11 @@ function clearForNewCase() {
 }
 
 window.__simCases = () => SCEN.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+// case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and changes its fields while it is open
+window.__simBuild = {ready: () => !!cur, get: id => SCEN.find(s => s.id === id), cur: () => cur && cur.id, list: () => SCEN.map(s => s.id),
+  load(id) { document.querySelector('.tab[data-p=cases]')?.click(); loadCase(id); document.querySelector('#cbody')?.scrollIntoView({block:'start'}); }};
 function loadCase(id, first) {
+  window.__cbLeave && window.__cbLeave();
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   if (!first && mon) clearForNewCase();
   if (G.on && G.id !== id) { clearInterval(G.timer); G.on = false; setTimeout(chRender, 0); }
@@ -333,7 +337,7 @@ function loadCase(id, first) {
   applyState(stateOf(sc, -1), true);
   const b = $('#cbody'); b.innerHTML = '';
   b.append(el('h2', {}, sc.title), el('p', {class:'sum'}, sc.sum));
-  const pt = PT[sc.id];
+  const pt = sc.cbpt || PT[sc.id];
   if (pt) { const row = (k, v) => v ? el('p', {}, el('b', {}, k + ': '), v) : null;
     const box = el('details', {class:'ptbox', open:''}, el('summary', {}, el('span', {}, '🧑 The patient: '), el('b', {}, pt.who)),
       ...[row('What happened', pt.story), row('History and medicines', pt.hx), row('Exam', pt.ex), row('Labs', pt.labs), row('ECG and imaging', pt.img)].filter(Boolean));

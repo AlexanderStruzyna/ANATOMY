@@ -155,7 +155,7 @@ function clearLens() {
 function wholeLung() { clearLens(); C.setView('front'); look(''); chip('Whole lung: every structure back, no slice, front view.'); }
 function applyFocus(c) {
   clearLens();
-  const f = lookFor(c.id);
+  const f0 = lookFor(c.id), f = c.cbfocus ? {...(f0 || {}), ...c.cbfocus} : f0;   // cbfocus: set by the case builder for a built case
   if (!f) { setView(c.view || 'front'); look(''); return; }
   if (f.see) setTool('see', true);
   if (f.mus) setTool('mus', true);
@@ -332,7 +332,11 @@ LBL[LBL.length - 1].e.textContent = 'ETT tip';
 function lesionsFor(c) { return (c.vs?.les || []).map((l, i) => ({id:c.id + i, p:l.p || lobePoint(l.lobe, l.dir, Math.min(1.2, l.r * 0.3)), r:l.r, ty:l.ty, k:1})); }
 
 window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+// case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and changes its fields while it is open
+window.__simBuild = {ready: () => !!CASE, get: id => CASES.find(c => c.id === id), cur: () => CASE && CASE.id, list: () => CASES.map(c => c.id),
+  load(id) { document.querySelector('.tab[data-p=cases]')?.click(); loadCase(id); const p = document.querySelector('#p-cases'); if (p) p.scrollTop = 0; }};
 function loadCase(id) {
+  window.__cbLeave && window.__cbLeave();
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx(); behReset(); window.CaseWalk?.caseChanged(c.id);
   const pat = patientFromCase(c, Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {}))));
