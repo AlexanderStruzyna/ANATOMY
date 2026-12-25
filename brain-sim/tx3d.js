@@ -127,7 +127,7 @@
     // ---- sympathetic storms after brain injury
     sepsisP: E('Infection, clot and withdrawal look the same and are ruled out first', STORM),
     trigP: E('Touch, suction and pain set off a storm', STORM),
-    propP: E('Propranolol blocks the adrenaline surge at the heart and in the brain', STORM),
+    propP: E('Propranolol blocks the epinephrine surge at the heart and in the brain', STORM),
     gabaP: E('Gabapentin damps the overactive incoming signals', STORM),
     clonP: E('Clonidine and dexmedetomidine turn down norepinephrine release', STORM.slice(0, 3).concat([['$ locus coeruleus', 'Norepinephrine source: these drugs quiet it']])),
     morP: E('Morphine blunts a storm set off by pain', STORM),

@@ -10,7 +10,7 @@ import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=405';
 import {IMG, imgKey, imgFits} from './images.js?v=282';
 import {TXG} from './txguide.js?v=405';
 import {txPic} from './txpics.js?v=282';
-import {OIPIC} from './oipics.js?v=458';
+import {OIPIC} from './oipics.js?v=462';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);

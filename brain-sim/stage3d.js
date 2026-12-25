@@ -298,7 +298,7 @@
 #s3lay{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif}
 #s3lay svg{position:absolute;inset:0;width:100%;height:100%}
 #clin .s3h{display:none!important}
-#clin .s3vt{padding:1px 8px;border-radius:999px;background:#11303f;border:1px solid #2c6a86;color:#bfe6f7;font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#clin .s3vt{padding:1px 8px;border-radius:12px;background:#11303f;border:1px solid #2c6a86;color:#bfe6f7;font-size:13px;font-weight:500;line-height:1.5;white-space:normal;min-width:0}
 #clin h2 .s3vt{order:1;margin-left:6px}#clin h2 .bcv-ctl{order:2}#clin .vit>.s3vt{grid-column:1/-1;margin:0;justify-self:start}
 #clin .vit.s3v{outline:1px solid #2c6a86;outline-offset:5px;border-radius:9px}
 #s3lay .s3l{position:absolute;left:0;top:0;max-width:190px;background:rgba(8,14,20,.86);border:1px solid #35566a;border-radius:8px;padding:4px 8px;color:#dfe9f1;font-size:13px;line-height:1.25;opacity:0;transition:opacity .45s;box-sizing:border-box}

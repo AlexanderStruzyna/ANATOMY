@@ -7,7 +7,7 @@ import {AXES, axisByKey} from './axes.js?v=384';
 import {CASES, CASE_GROUPS, caseById} from './cases.js?v=395';
 import {TX, TX_CATS} from './tx.js?v=395';
 import {QB} from './qbank.js?v=384';
-import {IMG, GIMG} from './images.js?v=458';
+import {IMG, GIMG} from './images.js?v=462';
 import {FX, mergeFX} from './casefx.js?v=384';
 import {mountScene} from './cellanim.js?v=384';
 import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=384';
@@ -620,7 +620,7 @@ function caseView(c, keepCam) {
   // labels for each finding
   const finds = [];
   for (const m of lesions) if (m.userData.mass.lab) finds.push({t:m.userData.mass.lab, o:m, kind:'les'});
-  for (const g of sick) { const t = fx.find?.[g] || (toneWords(st[g]) && GLANDS[g].n.split(' (')[0] + ': ' + toneWords(st[g])); const p = sideParts(g, st[g].only)[0]; if (t && p) finds.push({t, o:p.mesh, kind:'gl'}); }
+  for (const g of sick) { const t = fx.find?.[g] || (toneWords(st[g]) && (g === 'uterus' && !/pregnan|gestation|postpartum|placent/i.test((c.n || '') + ' ' + (c.who || '')) ? 'Uterus' : GLANDS[g].n.split(' (')[0]) + ': ' + toneWords(st[g])); const p = sideParts(g, st[g].only)[0]; if (t && p) finds.push({t, o:p.mesh, kind:'gl'}); }
   for (const [g, t] of Object.entries(fx.find || {})) if (!sick.includes(g)) { const p = glandParts(g).find(q => !q.line); if (p) finds.push({t, o:p.mesh, kind:'gl'}); }
   for (const [n, t] of Object.entries(st.hlLab || {})) { const p = hl.find(q => q.n === n) || S.parts.find(q => q.n === n); if (p?.mesh) finds.push({t, o:p.mesh, kind:'hl'}); }
   if (st.gone?.length) { const p = S.parts.find(q => q.n === 'Trachea'); if (p) finds.push({t:'Thyroid removed (' + st.gone.join(', ') + ')', o:p.mesh, kind:'gl'}); }
