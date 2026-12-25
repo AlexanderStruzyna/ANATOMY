@@ -114,5 +114,101 @@ window.NEUROCUT = (() => {
     ln(c, [[40, 96], [600, 96]], '#6fd3ff', 1.5); poly(c, [[600, 96], [588, 90], [588, 102]], '#6fd3ff'); A.dir = [520, 96];
     return A;
   }
-  return {mriSag, cordAx, discAx, ncs, tunnel, regionOf};
+  // o: {mode: 'demy' (patchy stripping along the whole length) | 'axon' (fibers broken up) | 'length' (dying back from the far end), sev}
+  function fibers(c, o = {}) {
+    c.fillStyle = BG; c.fillRect(0, 0, 640, 360); const A = {}, sev = o.sev == null ? 0.6 : o.sev, mode = o.mode || 'demy', r = rng('fb' + mode);
+    c.fillStyle = '#f4e6b0'; c.fillRect(0, 96, 640, 200); ln(c, [[0, 96], [640, 96]], '#b89a4a', 3); ln(c, [[0, 296], [640, 296]], '#b89a4a', 3);
+    for (let i = 0; i < 8; i++) { const y = 112 + i * 24, reach = mode === 'length' ? 640 * (1 - sev * (0.3 + r() * 0.5)) : 640, gone = mode === 'axon' && r() < sev * 0.8, from = 60 + r() * 120;
+      for (let x = 6; x < 640; x += 22) {
+        if (x > reach || (gone && x > from)) { if (r() < 0.45) el(c, x + 10, y + (r() - 0.5) * 5, 4, 3, '#8a7a5a'); if (!A.dead) A.dead = [x + 30, y]; continue; }
+        ln(c, [[x, y], [x + 22, y]], '#c9a04a', 1.5);
+        if (mode === 'demy' && r() < sev * 0.6) { if (!A.bare && x > 80) A.bare = [x + 11, y]; if (r() < 0.35) { el(c, x + 11, y - 7, 7, 5, '#b48ad8', 0, '#7a52a8', 1); if (!A.mac && x > 220) A.mac = [x + 11, y - 7]; } }
+        else { el(c, x + 11, y, 9, 4.2, '#fff6d8', 0, '#c9a04a', 1); if (!A.myelin && x < 60 && i > 4) A.myelin = [x + 11, y]; } } }
+    A.nerve = [330, 104]; ln(c, [[40, 70], [600, 70]], '#6fd3ff', 1.5); poly(c, [[600, 70], [588, 64], [588, 76]], '#6fd3ff'); A.dir = [520, 70];
+    c.fillStyle = '#9fb3c8'; c.font = '20px system-ui'; c.textAlign = 'left'; c.fillText('spinal cord end', 14, 330); c.textAlign = 'right'; c.fillText(mode === 'length' ? 'toes' : 'muscle end', 626, 330); c.textAlign = 'left';
+    return A;
+  }
+
+  // o: {kind: 'mg'|'lems'|'botulism'|'op'}: ten shocks at 3 a second; second row = the same again straight after 10 seconds of hard effort
+  function rns(c, o = {}) {
+    c.fillStyle = '#0c1218'; c.fillRect(0, 0, 640, 360); const A = {}, k = o.kind || 'mg';
+    c.strokeStyle = 'rgba(90,130,150,.25)'; c.lineWidth = 1; for (let x = 20; x < 640; x += 30) { c.beginPath(); c.moveTo(x, 20); c.lineTo(x, 340); c.stroke(); } for (let y = 20; y < 350; y += 30) { c.beginPath(); c.moveTo(20, y); c.lineTo(620, y); c.stroke(); }
+    const train = (y, amps, col, key) => amps.forEach((a, i) => { const x = 70 + i * 56; c.beginPath(); for (let d = -18; d <= 30; d += 2) { const v = a * (Math.exp(-(d * d) / 40) - 0.5 * Math.exp(-((d - 13) ** 2) / 70)); d === -18 ? c.moveTo(x + d, y - v * 84) : c.lineTo(x + d, y - v * 84); } c.strokeStyle = col; c.lineWidth = 2.4; c.stroke(); if (i === 0) A[key + '1'] = [x, y - a * 84]; if (i === 3) A[key + '4'] = [x, y - a * 84]; });
+    const rest = {mg: [1, .86, .76, .7, .7, .72, .74, .76, .77, .78], lems: [.2, .18, .17, .16, .16, .16, .17, .17, .17, .17], botulism: [.3, .29, .28, .27, .27, .27, .27, .27, .27, .27], op: [1, .78, .68, .7, .78, .85, .9, .93, .95, .96]}[k] || [];
+    const after = {mg: [1, .96, .92, .9, .9, .9, .91, .91, .92, .92], lems: rest.map(() => .78), botulism: rest.map(() => .46)}[k];
+    train(150, rest, '#ffb04a', 'a'); if (after) train(320, after, '#7ee0a0', 'b');
+    c.fillStyle = '#9fb3c8'; c.font = '20px system-ui'; c.textAlign = 'left'; c.fillText('At rest, 3 shocks a second', 30, 44); if (after) c.fillText('Straight after 10 seconds of hard effort', 30, 214);
+    return A;
+  }
+
+  // o: {kind: 'mg'|'lems'|'botulism'|'op'}: one nerve ending (top) on its muscle fiber (bottom)
+  function junction(c, o = {}) {
+    c.fillStyle = BG; c.fillRect(0, 0, 640, 360); const A = {}, k = o.kind || 'mg', r = rng('nj' + k);
+    const Y = (x, y, col, up) => { const d = up ? -1 : 1; ln(c, [[x, y], [x, y + 9 * d]], col, 2.5); ln(c, [[x, y + 9 * d], [x - 6, y + 16 * d]], col, 2.5); ln(c, [[x, y + 9 * d], [x + 6, y + 16 * d]], col, 2.5); };
+    // nerve ending
+    c.fillStyle = '#f4e6b0'; c.strokeStyle = '#b89a4a'; c.lineWidth = 3; c.beginPath(); c.moveTo(270, 0); c.lineTo(270, 34); c.quadraticCurveTo(110, 40, 110, 110); c.quadraticCurveTo(110, 172, 180, 172); c.lineTo(460, 172); c.quadraticCurveTo(530, 172, 530, 110); c.quadraticCurveTo(530, 40, 370, 34); c.lineTo(370, 0); c.closePath(); c.fill(); c.stroke(); A.end = [320, 20];
+    // muscle with folds
+    c.fillStyle = '#c96a5a'; c.fillRect(0, 232, 640, 128); c.fillStyle = BG; for (let x = 96; x < 560; x += 44) c.fillRect(x + 28, 232, 10, 30); A.musc = [60, 300];
+    c.strokeStyle = 'rgba(120,40,30,.5)'; c.lineWidth = 2; for (let y = 286; y < 360; y += 22) { c.beginPath(); c.moveTo(0, y); c.lineTo(640, y); c.stroke(); }
+    // calcium channels on the ending
+    for (let x = 170; x <= 470; x += 100) { c.fillStyle = k === 'lems' ? '#77808a' : '#ffd24a'; c.fillRect(x - 7, 164, 14, 12); if (k === 'lems') { Y(x, 180, '#ff7a7a', false); if (!A.ab) A.ab = [x, 190]; } if (!A.ca) A.ca = [x, 168]; }
+    // vesicles
+    for (let i = 0; i < 12; i++) { const x = 150 + (i % 6) * 68 + (r() - 0.5) * 14, y = 74 + (i / 6 | 0) * 44 + (r() - 0.5) * 10; el(c, x, y, 12, 12, '#6fd3ff', 0, '#2a7fa8', 1.5); if (i === 1) A.ves = [x, y]; }
+    const fused = k === 'botulism' ? 0 : k === 'lems' ? 1 : 3;
+    for (let i = 0; i < 3; i++) { const x = 220 + i * 100; if (i < fused) { c.fillStyle = '#6fd3ff'; c.beginPath(); c.arc(x, 172, 12, Math.PI, 0); c.fill(); if (!A.rel) A.rel = [x, 168]; } else { el(c, x, 156, 12, 12, '#6fd3ff', 0, '#2a7fa8', 1.5); if (k === 'botulism') { ln(c, [[x - 9, 166], [x + 9, 184]], '#ff5a4a', 3); ln(c, [[x + 9, 166], [x - 9, 184]], '#ff5a4a', 3); if (!A.cutp) A.cutp = [x, 176]; } } }
+    // acetylcholine in the gap
+    const n = {mg: 42, lems: 10, botulism: 0, op: 130}[k] || 42; for (let i = 0; i < n; i++) el(c, 150 + r() * 340, 182 + r() * 42, 2.6, 2.6, '#e8f6ff'); A.cleft = [560, 204];
+    // the enzyme that clears it
+    for (let x = 140; x < 520; x += 88) { poly(c, [[x, 214], [x + 7, 221], [x, 228], [x - 7, 221]], k === 'op' ? '#77808a' : '#c79bff'); if (k === 'op') { ln(c, [[x - 8, 213], [x + 8, 229]], '#ff5a4a', 3); } if (!A.ache) A.ache = [x, 221]; }
+    // receptors on the crests of the folds
+    let j = 0; for (let x = 96; x < 560; x += 44) for (const dx of [6, 20]) { const lost = k === 'mg' && j++ % 3 !== 0; if (lost) { Y(x + dx, 232, '#ff7a7a', true); if (!A.ab) A.ab = [x + dx, 222]; } else { c.fillStyle = '#7ee0a0'; c.fillRect(x + dx - 4, 226, 8, 10); if (!A.rec && x > 180) A.rec = [x + dx, 230]; } }
+    return A;
+  }
+
+  // The patient faces you, so the patient's RIGHT is on the LEFT of the picture.
+  // o: {cn: 3|4|5|6|7|12, side: 'R'|'L', pupil (third nerve: pupil blown)}
+  function face(c, o = {}) {
+    c.fillStyle = BG; c.fillRect(0, 0, 640, 360); const A = {}, cn = o.cn || 7, q = o.side === 'L' ? 1 : -1, SK = '#e0b89a', SD = '#a8826a';
+    el(c, 320, 176, 150, 172, SK, 0, SD, 2); el(c, 168, 180, 16, 34, SK, 0, SD, 2); el(c, 472, 180, 16, 34, SK, 0, SD, 2);
+    for (const s of [-1, 1]) { const bad = s === q, x = 320 + s * 64, y = 150; let dx = 0, dy = 0, pr = 6, ry = 17, lid = 0;
+      if (bad && cn === 3) { dx = s * 15; dy = 6; pr = o.pupil ? 11 : 6; lid = 0.58; }
+      if (bad && cn === 4) { dy = -7; dx = -s * 3; }
+      if (bad && cn === 6) dx = -s * 16;
+      if (bad && cn === 7) ry = 21;
+      el(c, x, y, 34, ry, '#fbfbf6', 0, SD, 1.5); c.save(); c.beginPath(); c.ellipse(x, y, 34, ry, 0, 0, TAU); c.clip(); el(c, x + dx, y + dy, 13, 13, '#5a7a9a'); el(c, x + dx, y + dy, pr, pr, '#0a0a0a');
+      if (lid) { c.fillStyle = SK; c.fillRect(x - 36, y - ry - 2, 72, ry * 2 * lid + 2); ln(c, [[x - 34, y - ry + ry * 2 * lid], [x + 34, y - ry + ry * 2 * lid]], SD, 2); } c.restore();
+      if (bad) { A.eye = [x + s * 50, y]; if (lid) A.lid = [x + s * 48, y - 16]; if (cn === 3) { A.pupil = [x + s * 48, y + 16]; delete A.eye; } }
+      else A.okeye = [x + s * 50, y];
+      const flat = bad && cn === 7; ln(c, [[x - 34, y - (flat ? 30 : 36)], [x, y - (flat ? 34 : 44)], [x + 34, y - (flat ? 30 : 36)]], '#6a4a3a', 5);
+      if (!flat) for (const yy of [64, 80]) ln(c, [[x - 30, yy], [x, yy - 4], [x + 30, yy]], SD, 1.6); else A.brow = [x, 72]; }
+    ln(c, [[320, 160], [308, 222], [332, 222]], SD, 2);
+    const yl = 268 + (cn === 7 ? (q === -1 ? 14 : -6) : 0), yr = 268 + (cn === 7 ? (q === 1 ? 14 : -6) : 0);
+    if (cn === 12) { el(c, 320, 272, 46, 22, '#5a1f24', 0, '#8a3a3a', 3); c.fillStyle = '#e07a86'; c.beginPath(); c.moveTo(296, 270); c.quadraticCurveTo(300 + q * 20, 318, 320 + q * 34, 326); c.quadraticCurveTo(346 + q * 30, 312, 344, 270); c.closePath(); c.fill(); c.strokeStyle = '#a84a58'; c.lineWidth = 2; c.stroke(); A.tongue = [320 + q * 30, 318]; for (let i = 0; i < 4; i++) ln(c, [[320 + q * (6 + i * 6), 282 + i * 6], [320 + q * (10 + i * 6), 290 + i * 6]], '#a84a58', 1.5); A.waste = [320 + q * 16, 294]; }
+    else { c.strokeStyle = '#8a3a3a'; c.lineWidth = 5; c.beginPath(); c.moveTo(262, yl); c.quadraticCurveTo(320, 284, 378, yr); c.stroke(); if (cn === 7) { A.mouth = [320 + q * 58, q === -1 ? yl : yr]; ln(c, [[320 - q * 76, 226], [320 - q * 66, 262]], SD, 1.6); A.fold = [320 + q * 70, 240]; } }
+    if (cn === 5) { c.globalAlpha = 0.45; blob(c, 320 + q * 78, 214, 46, 34, '#ff5a4a', 'tn', 0.12); c.globalAlpha = 1; A.zone = [320 + q * 78, 214]; ln(c, [[320 + q * 60, 190], [320 + q * 74, 206], [320 + q * 64, 212], [320 + q * 84, 236]], '#ffe14a', 3); A.trig = [320 + q * 44, 236]; el(c, 320 + q * 44, 236, 5, 5, '#ffe14a'); }
+    c.fillStyle = '#9fb3c8'; c.font = '20px system-ui'; c.textAlign = 'left'; c.fillText("Patient's right", 12, 348); c.textAlign = 'right'; c.fillText("Patient's left", 628, 348); c.textAlign = 'left';
+    return A;
+  }
+
+  // o: {part: 'upper'|'lower'|'pan'|'lumbar', avulsion}: the plexus as a wiring diagram, spinal cord on the left
+  function plex(c, o = {}) {
+    c.fillStyle = BG; c.fillRect(0, 0, 640, 360); const A = {}, part = o.part || 'upper', OKC = '#f4e6b0', BAD = '#ff6a5a', WK = '#ffb04a';
+    c.fillStyle = '#d8c8a0'; c.fillRect(14, 20, 30, 320); A.cord = [29, 180];
+    const lum = part === 'lumbar';
+    const roots = lum ? ['L2', 'L3', 'L4', 'L5', 'S1', 'S2'] : ['C5', 'C6', 'C7', 'C8', 'T1'], ry = i => lum ? 46 + i * 54 : 50 + i * 65;
+    const mids = lum ? {lp: [300, 110], ls: [300, 270]} : {ut: [220, 82], mt: [220, 180], lt: [220, 278], lc: [400, 110], pc: [400, 180], mc: [400, 250]};
+    const ends = lum ? {fem: [590, 70], obt: [590, 150], sci: [590, 270]} : {musc: [590, 60], ax: [590, 120], rad: [590, 180], med: [590, 240], uln: [590, 300]};
+    const W = lum ? [['L2', 'lp'], ['L3', 'lp'], ['L4', 'lp'], ['L4', 'ls'], ['L5', 'ls'], ['S1', 'ls'], ['S2', 'ls'], ['lp', 'fem'], ['lp', 'obt'], ['ls', 'sci']]
+      : [['C5', 'ut'], ['C6', 'ut'], ['C7', 'mt'], ['C8', 'lt'], ['T1', 'lt'], ['ut', 'lc'], ['ut', 'pc'], ['mt', 'lc'], ['mt', 'pc'], ['lt', 'mc'], ['lt', 'pc'], ['lc', 'musc'], ['lc', 'med'], ['pc', 'ax'], ['pc', 'rad'], ['mc', 'med'], ['mc', 'uln']];
+    const badR = new Set(lum ? roots : part === 'upper' ? ['C5', 'C6'] : part === 'lower' ? ['C8', 'T1'] : roots), st = {};
+    roots.forEach(k => st[k] = badR.has(k) ? 2 : 0);
+    if (lum) { st.lp = 2; st.ls = 2; } else if (part === 'upper') st.ut = 2; else if (part === 'lower') st.lt = 2; else for (const k in mids) st[k] = 2;
+    for (let pass = 0; pass < 3; pass++) for (const [a, b] of W) if (st[a] && !st[b]) st[b] = 1;
+    const P = k => roots.includes(k) ? [60, ry(roots.indexOf(k))] : mids[k] || ends[k], col = k => st[k] === 2 ? BAD : st[k] === 1 ? WK : OKC;
+    for (const [a, b] of W) { const p = P(a), q = P(b); c.strokeStyle = st[a] === 2 ? (st[b] === 2 ? BAD : WK) : st[a] === 1 && st[b] ? WK : OKC; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(p[0], p[1]); c.bezierCurveTo((p[0] + q[0]) / 2, p[1], (p[0] + q[0]) / 2, q[1], q[0], q[1]); c.stroke(); }
+    roots.forEach((k, i) => { const y = ry(i), b = badR.has(k); if (b && o.avulsion) { ln(c, [[44, y], [50, y - 6], [54, y + 6], [60, y]], BAD, 3); if (!A.avul) A.avul = [52, y]; } else ln(c, [[44, y], [60, y]], b ? BAD : OKC, 8); el(c, 60, y, 7, 7, col(k)); c.fillStyle = '#e8f0f8'; c.font = '20px system-ui'; c.textAlign = 'left'; c.fillText(k, 70, y - 12); if (b && !A.root) A.root = [60, y]; });
+    for (const k in mids) { el(c, mids[k][0], mids[k][1], 9, 9, col(k)); A[k] = mids[k]; } for (const k in ends) { el(c, ends[k][0], ends[k][1], 9, 9, col(k)); A[k] = [ends[k][0] - 4, ends[k][1]]; }
+    return A;
+  }
+  return {mriSag, cordAx, discAx, ncs, tunnel, regionOf, fibers, rns, junction, face, plex};
 })();
