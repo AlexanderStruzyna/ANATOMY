@@ -1,7 +1,7 @@
 // Surgery simulator: wiring. Holds the open operation and step, plays it, and fills the side menu:
 // Cases (the patient and the steps), Explore (find any structure or incision), Instruments, Operate (do it yourself), About.
 import * as THREE from './three.module.min.js';
-import {Stage, nameIndex, studio} from './stage.js?v=16';
+import {Stage, nameIndex, studio} from './stage.js?v=442';
 import {makeTool} from './tools3d.js?v=6';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -108,7 +108,7 @@ const LB = new Map(); let lastL = [], HID = new Set(), hidT = 0;
 const rest = () => { clearTimeout(hidT); hidT = setTimeout(() => { if (!S || !A.ready || A.play || S.tw || document.hidden) return; try { HID = S.hidden(); } catch (e) { console.error(e); } S.dirty = 1; }, 380); };
 function drawLabels(L) {
   if (cut.on && L.length && L[0].cut) return drawCut(L); if (drawCut.on) { drawCut.on = 0; drawCut.sig = ''; $('#cutleg').innerHTML = ''; $$('#lay .num').forEach(x => x.remove()); }
-  { const cw = A.op && CASES[A.op.id] && CASES[A.op.id].cbwound; if (cw && L.length && !L[0].cut && A.i === A.op.steps.length - 1 && !L.some(l => l.cb)) L = [{name: '\u26a0 ' + cw, x: L[0].x, y: L[0].y, ref: 'cb', cb: 1}, ...L]; }   // a built after-surgery case: say on the wound what is wrong with it
+  { const cw = A.op && CASES[A.op.id] && CASES[A.op.id].cbwound; if (cw && L.length && !L[0].cut && A.i === A.op.steps.length - 1 && !L.some(l => l.cb)) { const w0 = L.find(l => /staple|closure|stitch|suture|skin|glue/i.test(l.name)) || L[0]; L = [{name: '\u26a0 ' + cw, x: w0.x, y: w0.y, ref: 'cb', cb: 1}, ...L]; } }   // a built after-surgery case: say on the wound what is wrong with it
   lastL = L; const sig = L.map(l => l.name + (l.x | 0) + ',' + (l.y | 0)).join(); if (sig !== drawLabels.s) { drawLabels.s = sig; if (HID.size) HID = new Set(); rest(); } const box = $('#lay'), svg = box.firstElementChild, on = A.lab && A.ready && !(A.om && (A.om.ask || A.om.tap)); if (!on) L = [];
   const W = box.clientWidth, H = box.clientHeight, small = W < 520, use = L.slice(0, small ? 5 : 9), seen = new Set(), rows = [];
   for (const l of use) { const id = l.name + (typeof l.ref === 'string' ? l.ref : ''); if (seen.has(id)) continue; seen.add(id); let e = LB.get(id); if (!e) { const d = document.createElement('div'); d.className = 'lb'; d.textContent = l.name; d.onclick = () => partCard(l.name, l.ref); box.append(d); e = {d, w:d.offsetWidth, h:d.offsetHeight}; LB.set(id, e); } if (!e.w) { e.w = e.d.offsetWidth; e.h = e.d.offsetHeight; } if (e.side == null || Math.abs(l.x - W / 2) > W * .12) e.side = l.x < W / 2 ? -1 : 1; rows.push({l, e}); }
@@ -173,9 +173,21 @@ const DSEC = [['p', '🧬 What went wrong in the body'], ['ph', '🫀 Physiology
 function deepPart(d, k) { const v = d[k]; if (!v) return ''; if (k === 'p') return `<ol class="chain">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; if (k === 'ph') return `<p>${esc(v)}</p>`; if (k === 'te') return `<ol class="chain">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; return v.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${k === 'ba' ? '<span class="small">What to do:</span> ' : ''}${esc(r[1])}</div>`).join(''); }
 function deepHtml(id, open) { const d = DEEP[id]; if (!d) return ''; return DSEC.map(([k, n], i) => `<details class="grp dp"${open === k || (open === undefined && i === 0) ? ' open' : ''}><summary>${n}</summary>${deepPart(d, k)}</details>`).join(''); }
 function deepCard(k) { if (!A.op || !DEEP[A.op.id]) return; card('Deeper: ' + A.op.n, deepHtml(A.op.id, k || 'te')); }
+// a built after-surgery case draws its complication on the closed wound: swelling, redness, pus, blood or leaking fluid
+function cbFx(o, c) {
+  const last = o.steps[o.steps.length - 1]; if (o.cbk) { for (const k of o.cbk) delete o.objs[k]; last.a = last.a.filter(x => !o.cbk.includes(x[0])); o.cbk = null; }
+  const k = c && c.cbfx; if (!k || !o.f) return; const L = o.f.L || 8, a = o.f.a || 0, add = (key, s) => { o.objs = o.objs || {}; o.objs[key] = s; last.a = last.a.concat([[key, 1, 0, .02]]); (o.cbk = o.cbk || []).push(key); };
+  const tone = new THREE.Color((o.tone || o.f.tone || ['#c98f72'])[0]), mix = (hex, f) => '#' + tone.clone().lerp(new THREE.Color(hex), f).getHexString();
+  const sw = (hex, f, th, h, nm) => add('cb_sw', {ty:'patch', at:{f:[0, 0, 0]}, w:L + 4.5, h, a:a + 90, skin:0, dome:1, tis:'skin', color:mix(hex, f), color2:mix(hex, f * .8), o:.03, th, op:.82, fade:.2, nm});
+  const drop = (key, u, v, w, h, col, nm, op) => { const r = (a + 90) * Math.PI / 180, x = u * Math.cos(r) - v * Math.sin(r), y = u * Math.sin(r) + v * Math.cos(r); add(key, {ty:'patch', at:{f:[x, y, 0]}, w, h, a:a + 90, skin:0, round:1, edge:.5, tis:'tendon', dome:1, color:col, color2:col, o:.12, th:.14, op:op || .97, fade:.8, nm}); };
+  if (k === 'bleed') { sw('#5a2260', .6, 1.3, 8, 'Tense swelling: blood collecting under the wound'); drop('cb_d1', L * .22, .2, 2, .9, '#5a0508', 'Dark blood oozing between the stitches'); }
+  else if (k === 'ssi' || k === 'deep') { sw('#c8281e', .5, k === 'deep' ? .9 : .45, k === 'deep' ? 10 : 8, k === 'deep' ? 'Red, swollen, tender skin over a deep collection' : 'Red, hot, swollen skin (cellulitis)'); drop('cb_d1', -L * .18, .15, 2.4, 1.1, '#d6c982', 'Pus coming through the wound'); drop('cb_d2', L * .25, -.1, 1.3, .7, '#d6c982', 'Pus coming through the wound'); }
+  else if (k === 'gut') { sw('#b8382a', .35, .45, 8, 'Red, swollen wound edges'); drop('cb_d1', L * .3, .15, 2.6, 1.3, '#7a6a22', 'Bowel content or bile leaking through the wound'); }
+  else if (k === 'csf') { drop('cb_d1', 0, .2, 2.8, 1.6, '#bcd6e0', 'Clear spinal fluid leaking through the wound', .5); }
+}
 function openCase(id, i, t) {
   window.__cbLeave && window.__cbLeave();
-  const o = BY[id], c = CASES[id]; if (!o) return; if (A.om) omQuit(); setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
+  const o = BY[id], c = CASES[id]; if (!o) return; if (A.om) omQuit(); cbFx(o, c); setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   $('#casebox').innerHTML = `<h2>${esc(c.cbn || o.n)}</h2><button type="button" class="cwbtn" id="goSteps">🎬 Step by step</button><button type="button" class="btn jumptx" id="goOm">🎯 Operate it yourself</button><p><b>${esc(c.pt)}</b><br>${esc(c.cbdx || o.dx)}</p>${kv(c.v)}<p>${esc(c.story)}</p><h3>On examination</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Tests</h3><ul>${c.tests.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${deepHtml(id)}<h3>Why operate</h3><p>${esc(c.why)}</p><h3>Other choices</h3><p>${esc(c.alt)}</p><h3>The operation</h3>${stepList(o)}<h3>What can go wrong afterward</h3>${c.risk.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${esc(r[1])}<br><span class="small">What to do:</span> ${esc(r[2])}</div>`).join('')}`;
   document.title = o.n + ' \u2013 Surgery simulator'; tab('cases'); return openOp(id, i || 0, {t});
 }
