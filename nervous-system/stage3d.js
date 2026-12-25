@@ -5,8 +5,8 @@ import * as C from './core.js?v=384';
 import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=384';
 import {MAG} from './stagemag.js?v=399';
 import {STAGE, ACT} from './stagecases.js?v=399';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=399';
-import {OV} from './stageact.js?v=399';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=434';
+import {OV} from './stageact.js?v=434';
 import {MUSC, CRANIAL} from './data.js?v=384';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
@@ -62,7 +62,7 @@ const SPN = /^(disc|sten|hw|epi|leak|discitis|burst|cord|ant|stab|syrinx|vmet|fi
 export function start(app, c, hooks, opts = {}) {
   APP = app; H = hooks; stop(true); looks();
   if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=282').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
-  const def = STAGE[c.id]; if (!def) return;
+  const def = c.cbstage ? {...STAGE[c.id], ...c.cbstage} : STAGE[c.id];   // cbstage: a built case (buildkit.js) rewords the line if (!def) return;
   const {root} = C.get(), g = new THREE.Group(); root.add(g);
   const reg = def.o.some(o => SPN.test(o[0])) && !isHead(c) && c.id !== 'x4_lepto' || c.id === 'x4_lepto' ? 'spine' : def.o.some(o => o[0] === 'tract') && !isHead(c) && !def.o.some(o => o[0] === 'horn') || c.les.some(l => l.type === 'brain') && !/^(uncal|dejer|mg_mg|weber)$/.test(c.id) && !def.o.some(o => o[0] === 'bs') ? 'brain' : isHead(c) && !/^(mg|x5_mg|tick|botulism|op)$/.test(c.id) || def.o.some(o => o[0] === 'cnv' || o[0] === 'bs') ? 'head' : 'limb';
   ST = {c, def, g, reg, obs:[], labs:[], L:1, T:0, L0:1, L1:1, T0:0, T1:0, ph:0, dur:0.01, t:0, phase:'open', weak:weakList(), ov:null, side:c.side, sg:c.side === 'L' ? 1 : -1, clip:null, mode:0, fire:0, sig:1, heroAll:false, extra:new Set(), hidden:new Set(), wide:null, focus:null, sway:0, painted:false};
@@ -311,7 +311,7 @@ const PIC = {at:-1e9, cv:null, w:0, h:0, L:0, T:0, t:0, id:null};
 // title and treatment line of a case's magnified view (built once per case)
 const INFO = {};
 export function magInfo(c) {
-  if (INFO[c.id]) return INFO[c.id]; const def = STAGE[c.id]; if (!def) return null; const [k, mode] = def.m.split('.'); if (!MAG[k]) return null;
+  if (INFO[c.id]) return INFO[c.id]; const def = c.cbstage ? {...STAGE[c.id], ...c.cbstage} : STAGE[c.id];   // cbstage: a built case (buildkit.js) rewords the line if (!def) return null; const [k, mode] = def.m.split('.'); if (!MAG[k]) return null;
   let m = null, own = false; if (ST?.c === c && IN.mag) m = IN.mag; else { const mo = {side:c.side, ...(def.mo || {})}; if (mo.side === 'B') delete mo.side; m = MAG[k](mode, mo); own = true; if (mo.title) m.title = mo.title; (mo.labs || []).forEach((t, i) => { if (m.labels[i]) m.labels[i].t = t; }); }
   const l = m.labels.find(x => x.w === 'T' && x.t), r = INFO[c.id] = {title:m.title, heal:l ? l.t : '', rec:def.r, cap:def.c}; if (own) drop(m.g); return r;
 }
