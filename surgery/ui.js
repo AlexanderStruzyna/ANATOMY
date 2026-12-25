@@ -10,6 +10,7 @@ const OPS = window.SURG_OPS, CASES = window.SURG_CASES, TI = window.SURG_TOOLS, 
 const PH = {'Set up':'#7f93a3', Open:'#e0a03a', Expose:'#c9c04a', Control:'#ef6a55', Dissect:'#5fb4e8', Resect:'#b58af0', Repair:'#4fcf9a', Rebuild:'#4fcf9a', Check:'#2bc4e0', Close:'#8fd06a', After:'#7f93a3'};
 const phone = () => innerWidth <= 860;
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+window.__simBuild = {ready: () => true, get: id => CASES[id] && Object.assign(CASES[id], {n: BY[id].n}), cur: () => A.op && A.op.id, list: () => OPS.map(o => o.id), load(id) { openCase(id); }};
 window.__simCases = () => OPS.map(o => [o.id, o.n + ': ' + o.dx]);
 window.CASEFIND_TEXT = id => { const o = BY[id], c = CASES[id]; return [o.n, o.dx, o.g, c.story, c.why].join(' '); };
 
@@ -172,8 +173,9 @@ function deepPart(d, k) { const v = d[k]; if (!v) return ''; if (k === 'p') retu
 function deepHtml(id, open) { const d = DEEP[id]; if (!d) return ''; return DSEC.map(([k, n], i) => `<details class="grp dp"${open === k || (open === undefined && i === 0) ? ' open' : ''}><summary>${n}</summary>${deepPart(d, k)}</details>`).join(''); }
 function deepCard(k) { if (!A.op || !DEEP[A.op.id]) return; card('Deeper: ' + A.op.n, deepHtml(A.op.id, k || 'te')); }
 function openCase(id, i, t) {
+  window.__cbLeave && window.__cbLeave();
   const o = BY[id], c = CASES[id]; if (!o) return; if (A.om) omQuit(); setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
-  $('#casebox').innerHTML = `<h2>${esc(o.n)}</h2><button type="button" class="cwbtn" id="goSteps">🎬 Step by step</button><button type="button" class="btn jumptx" id="goOm">🎯 Operate it yourself</button><p><b>${esc(c.pt)}</b><br>${esc(o.dx)}</p>${kv(c.v)}<p>${esc(c.story)}</p><h3>On examination</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Tests</h3><ul>${c.tests.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${deepHtml(id)}<h3>Why operate</h3><p>${esc(c.why)}</p><h3>Other choices</h3><p>${esc(c.alt)}</p><h3>The operation</h3>${stepList(o)}<h3>What can go wrong afterward</h3>${c.risk.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${esc(r[1])}<br><span class="small">What to do:</span> ${esc(r[2])}</div>`).join('')}`;
+  $('#casebox').innerHTML = `<h2>${esc(c.cbn || o.n)}</h2><button type="button" class="cwbtn" id="goSteps">🎬 Step by step</button><button type="button" class="btn jumptx" id="goOm">🎯 Operate it yourself</button><p><b>${esc(c.pt)}</b><br>${esc(c.cbdx || o.dx)}</p>${kv(c.v)}<p>${esc(c.story)}</p><h3>On examination</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Tests</h3><ul>${c.tests.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${deepHtml(id)}<h3>Why operate</h3><p>${esc(c.why)}</p><h3>Other choices</h3><p>${esc(c.alt)}</p><h3>The operation</h3>${stepList(o)}<h3>What can go wrong afterward</h3>${c.risk.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${esc(r[1])}<br><span class="small">What to do:</span> ${esc(r[2])}</div>`).join('')}`;
   document.title = o.n + ' \u2013 Surgery simulator'; tab('cases'); return openOp(id, i || 0, {t});
 }
 document.addEventListener('click', e => {
