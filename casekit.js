@@ -14,7 +14,15 @@
   if (window.CaseKit) return;
   const SIDE = {k: 'side', n: 'Side', type: 'pick', def: 'L', opts: [{v: 'L', n: 'Left', al: ['left', 'lt', 'l'], not: 'right'}, {v: 'R', n: 'Right', al: ['right', 'rt', 'r'], not: 'left'}]};
   function define(D) {
-    const WH = D.what, keys = Object.keys(WH), first = D.def || keys[0];
+    const WH = D.what, first = D.def || Object.keys(WH)[0];
+    // every ready-made case of the simulator can be the starting point: stack more problems on it and set the patient's conditions
+    const nameOf = c => c ? String(c[D.nameKey || 'n'] || c.title || c.t || c.name || c.label || c.id || '') : '';
+    let readyList = null; const ready = () => { if (readyList && readyList.length) return readyList; const sb = window.__simBuild; let ids = []; try { ids = (sb && sb.list && sb.list()) || []; } catch (e) {} readyList = ids.map(id => ({v: id, n: nameOf(sb.get(id)) || id})).filter(o => o.n); return readyList; };
+    if (!D.noReady) WH.ready = {n: 'Start from a ready-made case', g: 'Ready-made cases', d: 'Any case from this simulator\u2019s list. Stack more problems on top of it below.', keep: 1,
+      f: () => { const L = ready(); return L.length ? [{k: 'case', n: 'Which ready-made case', type: 'find', def: L[0].v, hint: 'Search the simulator\u2019s own cases.', opts: L}] : []; },
+      base: x => x.spec.case || (ready()[0] || {}).v, title: x => (ready().find(o => o.v === x.spec.case) || {}).n || 'Ready-made case',
+      mech: 'This is the simulator\u2019s own case, unchanged: its story, findings, 3D model and Step by step are the ones written for it. Anything you stack on it is added on top.'};
+    const keys = Object.keys(WH);
     const Wf = (W, spec) => (typeof W.f === 'function' ? W.f(spec) : W.f) || [];
     function fields(spec) {
       const f = [{k: 'what', n: D.ask || 'What is going on', type: 'find', def: first, hint: D.hint || 'Pick a problem, or describe the patient above.', opts: keys.map(v => ({v, n: WH[v].n, g: WH[v].g, al: WH[v].al, d: WH[v].d}))}];
@@ -61,15 +69,15 @@
     const extra = (spec, pt, H) => alsoOf(spec).map(a => { const x2 = ctx(sub(spec, a), pt, H); x2.also = a; return x2; });
     const call = (f, x, d) => { if (typeof f !== 'function') return f == null ? d : f; const r = f(x); return r == null ? d : r; };
     const K = {title: D.title, intro: D.intro, examples: D.examples, fields, _D: D,
-      fit(spec, pt, got) { const W = WH[spec.what] || WH[first]; if (W.fit) W.fit(spec, pt, got); if (D.fit) D.fit(spec, pt, got); },
+      fit(spec, pt, got) { const W = WH[spec.what] || WH[first]; for (const a of alsoOf(spec)) if (WH[a].fit) WH[a].fit(sub(spec, a), pt, got || {}); if (W.fit) W.fit(spec, pt, got); if (D.fit) D.fit(spec, pt, got); },
       name(spec, pt, H) { const x = ctx(spec, pt, H); return call(x.W.title, x, x.W.n); },
       make(spec, pt, H) {
         const x = ctx(spec, pt, H), W = x.W, base = call(W.base, x), sb = window.__simBuild, bo = sb && sb.get && sb.get(base), xs = extra(spec, pt, H);
-        const sum = {n: call(W.title, x, W.n), story: H.cap(x.who) + '. ' + call(W.story, x, ''), lines: call(W.lines, x, []), mech: call(W.mech, x, ''), find: call(W.find, x, []).filter(Boolean), plan: call(W.plan, x, []).filter(Boolean), pearl: call(W.pearl, x, ''),
+        const sum = {n: call(W.title, x, W.n), story: W.keep ? 'The ready-made case as it was written.' : H.cap(x.who) + '. ' + call(W.story, x, ''), lines: call(W.lines, x, []), mech: call(W.mech, x, ''), find: call(W.find, x, []).filter(Boolean), plan: call(W.plan, x, []).filter(Boolean), pearl: call(W.pearl, x, ''),
           baseName: bo ? (bo[D.nameKey || 'n'] || bo.title || bo.t || bo.name || bo.label || base) : base};
         x.base = bo; x.sum = sum;
         const also = [];
-        let patch = {...(D.native ? D.native(x, sum) : {}), ...call(W.patch, x, {})};
+        let patch = {...(D.native && !W.keep ? D.native(x, sum) : {}), ...call(W.patch, x, {})};
         for (const x2 of xs) { const W2 = x2.W, t2 = call(W2.title, x2, W2.n), b2 = call(W2.base, x2); x2.base = sb && sb.get && sb.get(b2);
           const s2 = {n: t2, story: call(W2.story, x2, ''), lines: call(W2.lines, x2, []), mech: call(W2.mech, x2, ''), find: call(W2.find, x2, []).filter(Boolean), plan: call(W2.plan, x2, []).filter(Boolean), pearl: call(W2.pearl, x2, '')}; x2.sum = s2;
           sum.n += ' + ' + low(t2); if (s2.story) also.push(s2.story); sum.lines = sum.lines.concat(s2.lines.map(([a, b]) => [W2.n + ': ' + a, b]));
@@ -77,14 +85,14 @@
           patch = merge(patch, call(W2.patch, x2, {})); }
         if (also.length) { const [m, r] = oneVitals(sum.story, also); sum.story = m + r.filter(Boolean).map(t => ' At the same time: ' + t).join(''); }
         if (xs.length) sum.find = oneVitLine(sum.find);
-        if (xs.length) { if (D.native) patch = {...patch, ...D.native(x, sum)}; if (D.stack) patch = D.stack(patch, x, xs) || patch; sum.pearl = (sum.pearl ? sum.pearl + ' ' : '') + 'Stacked problems: treat the one that will kill first, and check that the treatment of one does not harm the other.'; }
+        if (xs.length) { if (D.native && !W.keep) patch = {...patch, ...D.native(x, sum)}; if (D.stack) patch = D.stack(patch, x, xs) || patch; sum.pearl = (sum.pearl ? sum.pearl + ' ' : '') + 'Stacked problems: treat the one that will kill first, and check that the treatment of one does not harm the other.'; }
         return {base, sum, patch, after: W.after ? sbb => W.after(x, sbb) : null};
       },
       reports(spec, pt, H) { const x = ctx(spec, pt, H), out = (call(x.W.reports, x, []) || []).filter(Boolean);
         for (const x2 of extra(spec, pt, H)) { for (const r of (call(x2.W.reports, x2, []) || []).filter(Boolean)) { const same = out.find(q => q.n === r.n); out.push(same ? {...r, k: x2.also + '_' + r.k, n: r.n + ' (' + low(x2.W.n.replace(/\s*\(.*\)$/, '')) + ')'} : {...r, k: x2.also + '_' + r.k}); }
           const c2 = call(x2.W.cut, x2, null) || (D.cut ? D.cut(x2) : null); if (c2) out.push({...c2, k: x2.also + '_cut', n: 'Cutaway: ' + low(x2.W.n.replace(/\s*\(.*\)$/, '')), isCut: 1, title: c2.n}); }
         return out; },
-      cut(spec, pt, H) { const x = ctx(spec, pt, H); return call(x.W.cut, x, null) || (D.cut ? D.cut(x) : null); },
+      cut(spec, pt, H) { const x = ctx(spec, pt, H); return call(x.W.cut, x, null) || (D.cut && !x.W.keep ? D.cut(x) : null); },
       notes(spec, pt, H) { const x = ctx(spec, pt, H); return [...call(x.W.notes, x, []), ...extra(spec, pt, H).flatMap(x2 => call(x2.W.notes, x2, [])), ...(D.notes ? D.notes(x) : [])]; }};
     window.CASEBUILD_KIT = K; return K;
   }
