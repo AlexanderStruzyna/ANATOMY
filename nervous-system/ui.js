@@ -8,7 +8,7 @@ import {TID} from './tidbits.js?v=384';
 import {IMG, imgsFor} from './images.js?v=384';
 import {popup} from './xsec.js?v=384';
 import {XCATS, XP} from './examdata.js?v=384';
-import * as STG from './stage3d.js?v=422';
+import * as STG from './stage3d.js?v=434';
 import {ACT} from './stagecases.js?v=399';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -162,7 +162,10 @@ function filterCases(q) {
 }
 
 window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+// case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and replaces its lesion while it is open
+window.__simBuild = {ready: () => true, get: id => byId[id], cur: () => APP.case?.id, list: () => CASES.map(c => c.id), load(id) { loadCase(id); }};
 export function loadCase(id, opts = {}) {
+  window.__cbLeave && window.__cbLeave();
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = byId[id]; if (!c) return;
   APP.case = c; c.side = c.les[0]?.side === 'L' ? 'L' : 'R';
