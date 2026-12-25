@@ -160,7 +160,7 @@
   const optNames = o => [...(/^\s*(yes|no|none|neither)\b/i.test(o.n) ? [] : [o.n.replace(/\(.*?\)/g, ' ').replace(/[:,].*$/, '')]), ...(o.al || [])];   // a bare Yes or No is not a word to look for
   function bestOpt(f, T) {
     const hits = [];
-    for (const o of f.opts) { let b = null; for (const a of optNames(o)) { const h = findAlias(a, T); if (h && (!b || h.neg < b.neg || (h.neg === b.neg && h.sc > b.sc))) b = h; } if (b) hits.push({o, ...b}); }   // an alias that itself says "no pulse" beats a negated "pulseless"
+    for (const o of f.opts) { let b = null; for (const a of optNames(o)) { const h = findAlias(a, T); if (h && (!b || h.neg < b.neg || (h.neg === b.neg && (!h.fuzzy && b.fuzzy || !!h.fuzzy === !!b.fuzzy && h.sc > b.sc)))) b = h; } if (b) hits.push({o, ...b}); }   // an exact alias beats a near miss; an alias that itself says "no pulse" beats a negated "pulseless"
     hits.sort((a, b) => (a.neg - b.neg) || (b.sc - a.sc));
     return hits;
   }
@@ -197,7 +197,8 @@
         if (n > bn) { bn = n; bv = o.v; } }
       if (wf.opts.some(o => o.v === 'ready') && window.SMARTFIND) {   // nothing the builder can compute: one of the simulator's ready-made cases by name
         const cf = kit.fields({...defaults(), what: 'ready'}).find(f => f.k === 'case'), q = raw.replace(/\b\d{1,3}\s*-?\s*(?:y\/?o|yo|yrs?|years?)[\s-]*(?:old)?\b/g, ' ').replace(/\b(?:a|an|the|with|and|who|has|had|have|is|in|of|for|on|man|woman|male|female|lady|gentleman|boy|girl|patient|pt|year|old|case|his|her|he|she)\b/g, ' ').replace(/\s+/g, ' ').trim();
-        if (cf && q.length > 2) { let r = []; try { r = window.SMARTFIND.rank(q, cf.opts, o => o.n) || []; } catch (e) {} if (r.length && !r.partial) { spec.what = 'ready'; spec.case = r[0].v; got.what = got.case = 1; T.forEach((t, i) => claimed.add(i)); } else if (r.length && !bv) maybe.push({f: {...cf, k: 'case', ready: 1}, o: r[0]}); } }
+        if (cf && q.length > 2) { let r = []; try { r = window.SMARTFIND.rank(q, cf.opts, o => o.n) || []; } catch (e) {} const nm0 = r.length ? ' ' + String(r[0].n).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ' : '', strong = !bv || T.some(t => t.w.length >= 6 && nm0.includes(' ' + t.w) && cf.opts.filter(o => (' ' + String(o.n).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + t.w)).length <= 3);   // over a guess from the details, a ready-made case wins only on a rare term of its name
+          if (r.length && !r.partial && strong) { spec.what = 'ready'; spec.case = r[0].v; got.what = got.case = 1; T.forEach((t, i) => claimed.add(i)); } else if (r.length && !bv) maybe.push({f: {...cf, k: 'case', ready: 1}, o: r[0]}); } }
       if (bv && !spec.what) { spec.what = bv; got.what = 1; }
     }
     for (let pass = 0; pass < 4; pass++) {
@@ -231,8 +232,11 @@
     // words nobody used: look them up everywhere (synonyms and lay words included) and offer the closest choices
     const left = T.filter((t, i) => !claimed.has(i) && !FILL.has(t.w) && !NEG.has(t.w) && !/^\d/.test(t.w) && t.w.length > 2 && !COND.some(c => c.al.includes(t.w))).map(t => t.w);
     // a problem the builder computes plus words it does not know ("takotsubo with a massive PE"): if those words name a ready-made case, start from that case and stack the computed problem on it
-    if (SF && left.length && spec.what && spec.what !== 'ready' && wf && wf.opts.some(o => o.v === 'ready')) { const cf = kit.fields({...defaults(), what: 'ready'}).find(f => f.k === 'case'); let r = []; try { r = cf ? SF.rank([...new Set(left)].join(' '), cf.opts, o => o.n) || [] : []; } catch (e) {}
-      if (r.length && !r.partial && !r.fuzzy) { const old = spec.what, al = spec.also || [], moved = {what: 'ready', case: r[0].v, also: [old, ...al].slice(0, 3)}; for (const k in spec) if (k !== 'what' && k !== 'also') moved[al.some(a => k.startsWith(a + '_')) ? k : old + '_' + k] = spec[k]; for (const k in spec) delete spec[k]; Object.assign(spec, moved); got.case = 1; left.length = 0; } }
+    if (SF && left.length && spec.what && spec.what !== 'ready' && wf && wf.opts.some(o => o.v === 'ready')) { const cf = kit.fields({...defaults(), what: 'ready'}).find(f => f.k === 'case'), vocab = new Set(); for (const f of [wf, ...kit.fields({...defaults(), ...spec})]) for (const o of f.opts || []) for (const nm of optNames(o)) for (const w of String(nm).toLowerCase().split(/[^a-z0-9]+/)) vocab.add(w);
+      const names = cf ? cf.opts.map(o => ' ' + String(o.n).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ') : [], rare = w => w.length >= 6 && !vocab.has(w) && names.filter(nm => nm.includes(' ' + w)).length <= 2, lw = [...new Set(left)].filter(w => w.length > 3 && !vocab.has(w));
+      // strict on purpose: the leftover words must be ones the builder has no choice for, all must stand in the case's own name, and one must be a rare term (6 letters or more, in at most two case names)
+      const r = cf && lw.length && lw.some(rare) ? cf.opts.filter(o => { const nm = ' ' + String(o.n).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' '; return lw.every(w => nm.includes(' ' + w)); }).sort((a, b) => a.n.length - b.n.length) : [];
+      if (r.length) { const old = spec.what, al = spec.also || [], moved = {what: 'ready', case: r[0].v, also: [old, ...al].slice(0, 3)}; for (const k in spec) if (k !== 'what' && k !== 'also') moved[al.some(a => k.startsWith(a + '_')) ? k : old + '_' + k] = spec[k]; for (const k in spec) delete spec[k]; Object.assign(spec, moved); got.case = 1; left.length = 0; } }
     const full = {...defaults(), ...spec};
     if (SF && left.length) {
       const pool = []; for (const f of kit.fields(full)) if (f.opts && !f.noRead) for (const o of f.opts) pool.push({f, o, text: optNames(o).join(' ')});
