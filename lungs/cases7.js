@@ -63,7 +63,7 @@ export const MORE7 = [
   dx:{osa:true, clinic:true}, img:'ohs', key:['cpap7', 'wt7', 'drive7'],
   harm:{nc:'Oxygen alone hides the drops but not the pauses: they can last longer and CO₂ can rise. It is not a treatment for sleep apnea.', sedate:'Sedatives and alcohol relax the throat further.', trach:'It cures the obstruction but is kept for very severe disease when nothing else works.', supine:'On his back is the worst position: the tongue falls backward.'},
   pearls:['Awake, muscles hold the throat open. Asleep they relax, and a throat already narrowed by fat or a small jaw closes. Oxygen falls until the brain briefly wakes and he gasps. He never remembers it.',
-    'Each pause sends a surge of adrenaline. Repeated hundreds of times a night this drives resistant high blood pressure, atrial fibrillation, stroke and crashes.',
+    'Each pause sends a surge of epinephrine. Repeated hundreds of times a night this drives resistant high blood pressure, atrial fibrillation, stroke and crashes.',
     'STOP-BANG: Snoring, Tired, Observed pauses, blood Pressure, BMI over 35, Age over 50, Neck large, Gender male. He scores 7: screen anyone with 3 or more.',
     'Home testing suits a likely moderate to severe case without heart failure, lung disease, neuromuscular disease or opioid use. Those need a lab study: they may have central apnea.',
     'CPAP is first choice. Alternatives: a mouthpiece that brings the jaw forward (mild to moderate), side sleeping, weight loss (tirzepatide is approved for moderate to severe sleep apnea with obesity), or a tongue nerve stimulator if CPAP fails and BMI and throat anatomy fit.',

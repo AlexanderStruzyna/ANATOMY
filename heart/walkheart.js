@@ -384,7 +384,7 @@
   A.auto = (G, p) => {
     G.bg('#141822', '#05070c');
     const k = p.kind || 'vaso', f = G.k(.5, 5);
-    A.reflex(G, k === 'vaso' ? {sensor: 'Trigger: needle, pain, standing', hr: 40, vaso: false, kidney: false, title: 'Vasovagal: a reflex surge of vagal tone slows the heart and widens the vessels; the brain loses perfusion briefly', lines: ['Vagus → slow heart (cardioinhibitory)', 'Sympathetic withdrawal → vessels dilate (vasodepressor)', 'Lie flat, legs up: recovers in seconds']} : {sensor: 'Tumor releases epinephrine', hr: 140, vaso: true, title: 'Pheochromocytoma: bursts of catecholamines from an adrenal tumor: spells of headache, sweating, palpitations, very high BP', lines: ['Alpha-1 → severe vasoconstriction (hypertensive crisis)', 'Beta-1 → fast, strong heart; catecholamine cardiomyopathy', 'Alpha-block FIRST, beta-block only after']});
+    (A.reflex || window.CaseWalk.anims.reflex)(G, k === 'vaso' ? {sensor: 'Trigger: needle, pain, standing', hr: 40, vaso: false, kidney: false, title: 'Vasovagal: a reflex surge of vagal tone slows the heart and widens the vessels; the brain loses perfusion briefly', lines: ['Vagus → slow heart (cardioinhibitory)', 'Sympathetic withdrawal → vessels dilate (vasodepressor)', 'Lie flat, legs up: recovers in seconds']} : {sensor: 'Tumor releases epinephrine', hr: 140, vaso: true, title: 'Pheochromocytoma: bursts of catecholamines from an adrenal tumor: spells of headache, sweating, palpitations, very high BP', lines: ['Alpha-1 → severe vasoconstriction (hypertensive crisis)', 'Beta-1 → fast, strong heart; catecholamine cardiomyopathy', 'Alpha-block FIRST, beta-block only after']});
   };
   A.ecg = (G, p) => {
     G.bg('#06100a', '#020604');

@@ -2,7 +2,7 @@
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
 import * as C from './core.js?v=282';
 import * as FX from './fx.js?v=405';
-import {STRUCT} from './struct.js?v=282';
+import {STRUCT} from './struct.js?v=458';
 import {LIGS, NVS} from './fx.js?v=405';
 import {moreRegions, EXTRA} from './regmore.js?v=282';
 const {THREE} = C;
