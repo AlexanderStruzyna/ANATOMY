@@ -12,7 +12,7 @@ import {TXG} from './txguide.js?v=405';
 import {txPic} from './txpics.js?v=282';
 import {OIPIC} from './oipics.js?v=282';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
-const insetList = s => [...(OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
+const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
 import {initBuilder} from './builder.js?v=405';
@@ -63,9 +63,11 @@ function setPreset(name) {
   C.applyLayers(); renderLayers();
 }
 
+window.__simBuild = {ready: () => !!(C.S.parts && C.S.parts.length), get: id => SCENARIOS.find(c => c.id === id), cur: () => UI.scn && UI.scn.id, list: () => SCENARIOS.map(c => c.id), load(id) { const c = SCENARIOS.find(q => q.id === id); if (c) openScenario(c); }};   // ../casebuild.js
 window.__simCases = () => SCENARIOS.map(c => [c.id, (c.n || c.label || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function openScenario(s, opts = {}) {
   if (!s) return;
+  window.__cbLeave && window.__cbLeave();
   setTimeout(() => window.CrossSim && window.CrossSim.open(s.id), 0);
   UI.scn = s; UI.side = s.side || 'R';
   C.showAll(); C.pick(null); stopPlay(); $('#zoneSel').value = '';
@@ -127,7 +129,7 @@ function applyView(s, v, btn) {
 function sec(h, v) { if (!v) return ''; const items = Array.isArray(v) ? v : [v]; return `<h4>${esc(h)}</h4>` + (items.length > 1 ? '<ul>' + items.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(items[0])}</p>`); }
 function renderDetail(s) {
   $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
-   ${(() => { const p = MSKPT[s.id]; return p ? `<details class="ptbox" open><summary>🧑 The patient: <b>${esc(p[0])}</b></summary><p><b>What happened:</b> ${esc(p[1])}</p><p><b>History:</b> ${esc(p[2])}</p><p><b>In this patient:</b> ${esc(p[3])}</p></details>` : ''; })()}
+   ${(() => { const p = s.cbpt || MSKPT[s.id]; return p ? `<details class="ptbox" open><summary>🧑 The patient: <b>${esc(p[0])}</b></summary><p><b>What happened:</b> ${esc(p[1])}</p><p><b>History:</b> ${esc(p[2])}</p><p><b>In this patient:</b> ${esc(p[3])}</p></details>` : ''; })()}
    ${txFor(s).length ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to the treatments">🎯 Jump to treat</button>` : ''}
    <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recentre view</button>` : ''}</div>
    <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>

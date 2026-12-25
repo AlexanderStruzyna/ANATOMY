@@ -158,7 +158,7 @@
   const optNames = o => [o.n.replace(/\(.*?\)/g, ' ').replace(/[:,].*$/, ''), ...(o.al || [])];
   function bestOpt(f, T) {
     const hits = [];
-    for (const o of f.opts) { let b = null; for (const a of optNames(o)) { const h = findAlias(a, T); if (h && (!b || h.sc > b.sc)) b = h; } if (b) hits.push({o, ...b}); }
+    for (const o of f.opts) { let b = null; for (const a of optNames(o)) { const h = findAlias(a, T); if (h && (!b || h.neg < b.neg || (h.neg === b.neg && h.sc > b.sc))) b = h; } if (b) hits.push({o, ...b}); }   // an alias that itself says "no pulse" beats a negated "pulseless"
     hits.sort((a, b) => (a.neg - b.neg) || (b.sc - a.sc));
     return hits;
   }
