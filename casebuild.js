@@ -211,13 +211,13 @@
         if (!f.opts) continue;
         const hits = bestOpt(f, T);
         if (f.type === 'multi') {
-          const on = hits.filter(h => !h.neg && !h.fuzzy); hits.forEach(claim);
+          const on = hits.filter(h => !h.neg && !h.fuzzy && !(f.stack && h.at.some(i => claimed.has(i)))); hits.forEach(claim);   // a stacked problem must be named in words the main problem did not use
           if (on.length) { spec[f.k] = on.map(h => h.o.v); got[f.k] = 1; news = true; }
           for (const h of hits.filter(h => h.fuzzy && !h.neg)) maybe.push({f, o: h.o});
           continue;
         }
         const sure = hits.find(h => !h.neg && !h.fuzzy), neg = hits.find(h => h.neg), fz = hits.find(h => !h.neg && h.fuzzy);
-        if (sure) { spec[f.k] = sure.o.v; got[f.k] = 1; claim(sure); news = true; }
+        if (sure) { spec[f.k] = sure.o.v; got[f.k] = 1; claim(sure); news = true; if (f.k === 'what') break; }   // the other fields depend on the problem: read them on the next round
         else if (neg && f.opts.find(o => o.not === neg.o.v)) { spec[f.k] = f.opts.find(o => o.not === neg.o.v).v; got[f.k] = 1; claim(neg); news = true; }
         else if (fz) { claim(fz); if (!maybe.some(x => x.f.k === f.k)) maybe.push({f, o: fz.o}); }
         if (neg) claim(neg);
@@ -474,7 +474,7 @@
     const reps = (kit.reports ? kit.reports(built.spec, built.pt, hp) : []) || [], cut = kit.cut ? kit.cut(built.spec, built.pt, hp) : null;
     const notes = [...(kit.notes ? kit.notes(built.spec, built.pt, hp) || [] : []), ...built.pt.cond.filter(k => CK[k] && CK[k].d).map(k => [CK[k].n, CK[k].d])];
     const ov = built.over && built.over.sum;
-    const tabs = [...(ov ? [['🧱 This build', 'ov']] : []), ...reps.map(r => ['🩻 ' + r.n, 'rep']), ...(cut ? [['🔪 Cutaway', 'cut']] : []), ...(notes.length ? [['👤 This patient', 'pt']] : [])];
+    const tabs = [...(ov ? [['🧱 This build', 'ov']] : []), ...reps.map(r => [(r.isCut ? '🔪 ' : '🩻 ') + r.n, 'rep']), ...(cut ? [['🔪 Cutaway', 'cut']] : []), ...(notes.length ? [['👤 This patient', 'pt']] : [])];
     if (built.tab >= tabs.length) built.tab = 0;
     rbox.innerHTML = `<div class="rh"><b>🧱 Built case: worked out from your choices</b><button type="button" class="cbbtn q" data-a="edit">✏️ Change the build</button><button type="button" class="cbbtn q" data-a="link">🔗 Link</button></div>` +
       `<div class="rt" role="tablist">${tabs.map((t, i) => chip(i === built.tab ? 'on' : '', `data-tab="${i}" role="tab" aria-selected="${i === built.tab}"`, esc(t[0]))).join('')}</div><div class="rp"></div>`;
@@ -484,6 +484,7 @@
       (ov.pearl ? `<div class="note">${esc(ov.pearl)}</div>` : '') + `<div class="note">Built on the simulator's case "${esc(ov.baseName || '')}": the 3D model and Step by step are that case's, and this box shows what your choices change.</div>`;
     } else if (t[1] === 'rep') { const r = reps[built.tab - (ov ? 1 : 0)];
       let mk = r.marks || [];
+      if (r.isCut) { const c = canvasFor((ctx, W, Hh) => { r.draw(ctx, W, Hh); marks(ctx, W, Hh, mk); }, r.ratio); c.cv.setAttribute('role', 'img'); c.cv.setAttribute('aria-label', r.title || r.n); rp.appendChild(c.cv); rp.insertAdjacentHTML('beforeend', `<h5>${esc(r.title || r.n)}</h5>` + markList(mk) + (r.note ? `<div class="note">${esc(r.note)}</div>` : '')); return; }
       if (r.draw) { const c = canvasFor((ctx, W, Hh) => { r.draw(ctx, W, Hh); marks(ctx, W, Hh, mk); }, r.ratio); c.cv.setAttribute('role', 'img'); c.cv.setAttribute('aria-label', r.n + ' picture worked out from the build'); rp.appendChild(c.cv); }
       rp.insertAdjacentHTML('beforeend', markList(mk) + (r.tech ? `<h5>How it was done</h5><div class="tech">${esc(r.tech)}</div>` : '') + `<h5>Findings</h5><ul>${r.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h5>Impression</h5><ol class="imp">${r.imp.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` +
         (r.next ? `<h5>What the report should make you do</h5><ul>${r.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + `<div class="note">${r.draw ? 'The picture is a drawing computed from this build, not a real scan. ' : ''}The report is written from the same numbers as the 3D model, so the two always agree.</div>`);
