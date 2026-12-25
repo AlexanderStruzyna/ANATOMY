@@ -384,7 +384,7 @@ function renderCase() {
   p.append(h('h3', {}, 'Examination'), h('ul', {}, (c.exam || []).map(x => '<li>' + esc(x) + '</li>').join('')));
   if (c.cxr) p.append(h('h3', {}, 'Imaging'), h('p', {}, esc(c.cxr)));
   if (c.labs) p.append(h('p', {class:'small'}, esc(c.labs)));
-  const im = IMG[c.img] || IMG[c.id];
+  const im = c.cbuilt ? null : IMG[c.img] || IMG[c.id];
   if (im) for (const one of [].concat(im)) {
     const f = h('figure', {class:'cimg'}); const img = h('img', {src:one.src, alt:one.cap, loading:'lazy'}); img.onclick = () => f.classList.toggle('zoom'); f.onclick = e => { if (e.target === f) f.classList.remove('zoom'); };
     f.append(img, h('figcaption', {}, `<b>${esc(one.cap)}</b><br>${esc(one.credit)}${one.page ? ` · <a href="${one.page}" target="_blank" rel="noopener">source</a>` : ''}`)); p.append(f);

@@ -419,7 +419,7 @@
       // overlay kits: the build rides on one of the simulator's own cases, so that the 3D model, Step by step, the differential
       // and everything else keyed to that case keep working. Its fields are changed in place and put back when the case is left.
       const obj = sb.get && sb.get(c.base); if (!obj) { msg('This simulator could not find the case to build on (' + c.base + ').'); return null; }
-      patchOn = {obj, keep: {}, had: {}}; for (const k in (c.patch || {})) { patchOn.had[k] = k in obj; patchOn.keep[k] = obj[k]; obj[k] = c.patch[k]; }
+      patchOn = {obj, keep: {}, had: {}}; for (const k in (c.patch || {})) { patchOn.had[k] = k in obj; patchOn.keep[k] = obj[k]; obj[k] = c.patch[k]; } if (!('cbuilt' in obj)) { patchOn.had.cbuilt = false; patchOn.keep.cbuilt = undefined; obj.cbuilt = 1; }   // lets a simulator hide the base case's own photos
       built = {id: c.base, spec: {...S.spec}, pt: {...S.pt, cond: [...S.pt.cond]}, code, tab: 0, over: c};
       save();
     } else {

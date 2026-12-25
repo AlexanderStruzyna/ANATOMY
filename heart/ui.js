@@ -343,7 +343,7 @@ function loadCase(id, first) {
       ...[row('What happened', pt.story), row('History and medicines', pt.hx), row('Exam', pt.ex), row('Labs', pt.labs), row('ECG and imaging', pt.img)].filter(Boolean));
     b.append(box); }
   if (CH[sc.id]) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { document.querySelector('.tab[data-p=chal]')?.click(); chStart(sc.id, curLvl()); $('#p-chal')?.scrollTo?.(0, 0); }}}, '🎯 Jump to treat'));
-  const im = IMG[sc.id];
+  const im = sc.cbuilt ? null : IMG[sc.id];
   if (im) { const img = el('img', {src:im.src, alt:im.cap, loading:'lazy', on:{click:() => openImg(im)}});
     const fig = el('figure', {class:'cimg'}, img, el('figcaption', {}, el('b', {}, im.cap), el('br'), 'Real image: ', el('a', {href:im.page, target:'_blank', rel:'noopener'}, im.credit), ' (Wikimedia Commons). Tap the picture to open it in a box you can move and resize.'));
     b.append(fig); }

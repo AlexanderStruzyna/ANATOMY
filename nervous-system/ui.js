@@ -163,7 +163,8 @@ function filterCases(q) {
 
 window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 // case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and replaces its lesion while it is open
-window.__simBuild = {ready: () => true, get: id => byId[id], cur: () => APP.case?.id, list: () => CASES.map(c => c.id), load(id) { loadCase(id); }};
+let cbReady = false;
+window.__simBuild = {ready: () => cbReady, get: id => byId[id], cur: () => APP.case?.id, list: () => CASES.map(c => c.id), load(id) { loadCase(id); }};
 export function loadCase(id, opts = {}) {
   window.__cbLeave && window.__cbLeave();
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
@@ -733,6 +734,7 @@ C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {
   renderExplore(); renderExam();
   if (Q.get('layers')) for (const kv of Q.get('layers').split(',')) { const [k, v] = kv.split(':'); C.setLayer(k, v === '1'); }
   if (Q.get('see')) C.setSee(1); if (Q.get('ghost')) C.setGhost(1);
+  cbReady = true;
   if (Q.get('case')) loadCase(Q.get('case'), {noView:!!Q.get('view')});
   if (Q.get('map')) setMap(Q.get('map'));
   if (Q.get('cut')) setSpineCut(true);
