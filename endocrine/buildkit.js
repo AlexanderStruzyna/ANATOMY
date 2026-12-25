@@ -11,7 +11,7 @@
   const WH = {};
 
   // ---------------- glucose emergencies ----------------
-  const GL = {dka: ['Diabetic ketoacidosis', 'dka|ketoacidosis|kussmaul|fruity|ran out of insulin|type 1', 'dka'], hhs: ['Hyperosmolar state (HHS)', 'hhs|hyperosmolar|honk|glucose 900|glucose 1000|very high sugar', 'hhs'], edka: ['Ketoacidosis with near-normal glucose (SGLT2 drug)', 'euglycemic|sglt2|empagliflozin|dapagliflozin|canagliflozin|jardiance|farxiga', 'edka'], hypo: ['Low glucose', 'hypoglycemia|low sugar|low glucose|too much insulin|sweaty and confused', 'hypo']};
+  const GL = {dka: ['Diabetic ketoacidosis', 'dka|ketoacidosis|kussmaul|fruity|ran out of insulin|type 1', 'dka'], hhs: ['Hyperosmolar state (HHS)', 'hhs|hyperosmolar|honk|glucose 700|glucose 800|glucose 900|glucose 1000|glucose 1100|glucose 1200|glucose 1300|glucose 1400|glucose 1500|sugar over 1000|very high sugar|no ketones', 'hhs'], edka: ['Ketoacidosis with near-normal glucose (SGLT2 drug)', 'euglycemic|sglt2|empagliflozin|dapagliflozin|canagliflozin|jardiance|farxiga', 'edka'], hypo: ['Low glucose', 'hypoglycemia|low sugar|low glucose|too much insulin|sweaty and confused', 'hypo']};
   WH.glu = {n: 'Glucose emergency', g: 'Diabetes', al: ['diabetes', 'diabetic', 'glucose', 'sugar', 'insulin'], d: 'Pick the emergency and how severe. The gas, gaps, corrected sodium, fluid loss and the order of treatment follow.',
     f: [pick('kind', 'Emergency', 'dka', Object.entries(GL).map(([v, a]) => [v, a[0], a[1]])), SEV('Mild', 'Moderate', 'Severe')],
     fit(spec, pt) { if (!pt.cond.includes('dm')) pt.cond.push('dm'); },

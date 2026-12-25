@@ -63,7 +63,7 @@ function setPreset(name) {
   C.applyLayers(); renderLayers();
 }
 
-window.__simBuild = {ready: () => !!(C.S.parts && C.S.parts.length), get: id => SCENARIOS.find(c => c.id === id), cur: () => UI.scn && UI.scn.id, list: () => SCENARIOS.map(c => c.id), load(id) { const c = SCENARIOS.find(q => q.id === id); if (c) openScenario(c); }};   // ../casebuild.js
+window.__simBuild = {ready: () => !!(C.S.parts && C.S.parts.length && C.get().fxGroup), get: id => SCENARIOS.find(c => c.id === id), cur: () => UI.scn && UI.scn.id, list: () => SCENARIOS.map(c => c.id), load(id) { const c = SCENARIOS.find(q => q.id === id); if (c) openScenario(c); }};   // ../casebuild.js
 window.__simCases = () => SCENARIOS.map(c => [c.id, (c.n || c.label || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function openScenario(s, opts = {}) {
   if (!s) return;
