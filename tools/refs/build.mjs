@@ -13,6 +13,7 @@ export function licence(credit) {
   if (/public domain|\bPDM\b/i.test(c)) return 'Public domain';
   if (/GFDL/i.test(c)) return 'GFDL';
   if (/MedPix/i.test(c)) return 'MedPix (NLM)';
+  if (/free use with attribution/i.test(c)) return 'Free use with attribution';
   if (/open access/i.test(c)) return 'Open access (CC)';
   return 'See source';
 }
@@ -27,8 +28,6 @@ function evalG(files) {
 }
 // licences checked by hand on the source page where the stored credit did not name one (2026-12-10)
 const FIX = {
-  'digestive img/parts/oral-cavity-and-tongue-circumvallate-papillae.jpg': {credit: 'Jpogi (Wikipedia), Wikimedia Commons, Public domain', lic: 'Public domain'},
-  'digestive img/parts/oral-cavity-and-tongue-pic-0.jpg': {credit: 'National Institutes of Health (NIDCR), Detecting Oral Cancer, 2013, Wikimedia Commons, Public domain', lic: 'Public domain'},
   'musculoskeletal img/parts/oi-rhabdo.jpg': {credit: 'Salter B, Jessome M, Tarnopolsky M, Yousuf H, CMAJ 2022;194(7):E252-6, CC BY-NC-ND 4.0', lic: 'CC BY-NC-ND 4.0'},
 };
 // Open-i gives MedPix teaching cases short ids that are not PubMed Central articles: link MedPix itself
@@ -49,9 +48,9 @@ for (const s of SIMS) {
 // digestive: each case's mechanism and the guidelines/trials it was checked against
 {
   const d = path.join(root, 'digestive');
-  const G = evalG(['cases2.js', 'cases.js', 'casedepth.js'].map(f => path.join(d, f)));
+  const G = evalG(['cases2.js', 'cases3.js', 'cases4.js', 'cases5.js', 'cases6.js', 'cases.js', 'casedepth.js'].map(f => path.join(d, f)));
   const names = Object.fromEntries([...(G.CASES || []), ...(G.MORE || [])].map(c => [c.id, c.n]));
-  const depth = {...(G.MORE_DEPTH || {}), ...(G.DEPTH || {})};
+  const depth = G.DEPTH || {};
   for (const [id, v] of Object.entries(depth)) if (v.s) out.lit.push(['digestive', names[id] || id, v.s]);
   out.lit.sort((a, b) => a[1].localeCompare(b[1]));
 }

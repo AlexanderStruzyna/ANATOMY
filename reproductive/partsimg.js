@@ -5,13 +5,13 @@ window.PARTS_IMG = {
 "labour-and-birth-physiology-cervical-ripening.jpg",
 "US Government (vector: Pixelsquid), Public domain",
 "https://commons.wikimedia.org/wiki/File:Illu_cervix.svg",
-""
+"Uterus from the front with the cervix circled, the part that softens and thins before labor"
 ],
 "labour-and-birth-physiology-oxytocin-and-contractions": [
 "labour-and-birth-physiology-oxytocin-and-contractions.jpg",
 "Calvero, Public domain",
 "https://commons.wikimedia.org/wiki/File:Oxytocin.svg",
-""
+"Chemical structure of oxytocin, a chain of nine amino acids"
 ],
 "maternal-changes-in-pregnancy-cardiac-output": [
 "maternal-changes-in-pregnancy-cardiac-output.jpg",

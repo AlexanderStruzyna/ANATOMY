@@ -30,7 +30,7 @@ CASES.push(
     vis:{kid:{side:'both'}}, level:'nephron', focus:'pct', img:'',
     find:['0.9% saline has 154 mEq/L of chloride, much more than plasma (about 100): large volumes dilute bicarbonate and the extra chloride lowers the strong ion difference', 'Normal anion gap (hyperchloremic) acidosis causes: diarrhea, saline, renal tubular acidosis, ureteric diversions, carbonic anhydrase inhibitors, early CKD', 'The urine anion gap (Na + K - Cl) is negative when the kidney is excreting acid normally (diarrhea, saline) and positive in distal RTA'],
     dx:['Blood gas; anion gap corrected for albumin', 'Urine anion gap or urine osmolal gap to separate gut loss from kidney causes'],
-    mgmt:['Switch to a balanced crystalloid (lactated Ringer, Plasma-Lyte): SMART and BaSICS suggest fewer kidney events with balanced fluids', 'Usually corrects on its own as the kidney excretes the chloride', 'Bicarbonate only if severe (pH under 7.2) with kidney injury (BICAR-ICU)'],
+    mgmt:['Switch to a balanced crystalloid (lactated Ringer, Plasma-Lyte): SMART and BaSICS suggest fewer kidney events with balanced fluids', 'Usually corrects on its own as the kidney excretes the chloride', 'Bicarbonate only if severe (pH 7.2 or less) with moderate to severe kidney injury: fewer patients need dialysis, but survival is unchanged (BICARICU-2, 2025)'],
     pearl:'An acidosis that appears AFTER the lactate clears is usually the saline, not new sepsis: check the gap before chasing a new cause.',
     tx:{steps:[['abg', 'bmp'], ['lr']], harm:{ns:'More saline adds more chloride and deepens the acidosis.'}}},
 

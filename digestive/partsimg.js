@@ -39,11 +39,15 @@ window.PARTS_IMG = {
 ],
 "oral-cavity-and-tongue-circumvallate-papillae": [
 "oral-cavity-and-tongue-circumvallate-papillae.jpg",
-"File:Circuvallate papilla.JPG"
+"Jpogi (Wikipedia), Public domain",
+"https://commons.wikimedia.org/wiki/File:Circuvallate_papilla.JPG",
+"Histology of the tongue: circumvallate papillae"
 ],
 "oral-cavity-and-tongue-pic-0": [
 "oral-cavity-and-tongue-pic-0.jpg",
-"File:NIH DOC 8 TongueDorsum.jpg"
+"National Institutes of Health (NIDCR), Detecting Oral Cancer, 2013, Public domain",
+"https://commons.wikimedia.org/wiki/File:NIH_DOC_8_TongueDorsum.jpg",
+"Top surface (dorsum) of the tongue"
 ],
 "oral-cavity-and-tongue-sublingual-gland": [
 "oral-cavity-and-tongue-sublingual-gland.jpg",

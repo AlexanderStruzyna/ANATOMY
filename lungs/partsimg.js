@@ -11,7 +11,7 @@ window.PARTS_IMG = {
 "lung-defences-and-non-breathing-functions-airway-immunity.jpg",
 "Myszor IT and Gudmundsson GH, CC BY 4.0",
 "https://commons.wikimedia.org/wiki/File:Innate_immunity_components_of_the_human_respiratory_epithelium_in_the_distal_part_of_the_respiratory_tract.jpg",
-""
+"Airway lining: mucus and cilia trap and move bacteria, and tight junctions, immune receptors and defense peptides (HDPs) protect the cells"
 ],
 "lung-volumes-and-capacities-tidal-volume": [
 "lung-volumes-and-capacities-tidal-volume.jpg",

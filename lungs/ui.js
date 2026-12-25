@@ -11,7 +11,7 @@ import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=403';
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=384';
-import {IMG} from './images.js?v=384';
+import {IMG} from './images.js?v=458';
 import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=403';
 import {initVentConsole, openVentConsole} from './ventui.js?v=403';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=403';

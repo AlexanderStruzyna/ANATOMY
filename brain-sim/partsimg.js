@@ -3,7 +3,7 @@
 window.PARTS_IMG = {
 "barriers-and-the-neurovascular-unit-astrocyte-endfeet": [
 "barriers-and-the-neurovascular-unit-astrocyte-endfeet.jpg",
-"Lka (French Wikipedia), Attribution",
+"Lka (French Wikipedia), free use with attribution",
 "https://commons.wikimedia.org/wiki/File:Astrocyte.jpg",
 "Astrocyte endfeet"
 ],
@@ -41,13 +41,13 @@ window.PARTS_IMG = {
 "deep-grey-matter-amygdala.jpg",
 "Daniel Sabinasz, CC BY-SA 4.0",
 "https://commons.wikimedia.org/wiki/File:Amygdala_dorsal_slice.png",
-""
+"Amygdala on both sides (green) on a horizontal slice"
 ],
 "deep-grey-matter-caudate-nucleus": [
 "deep-grey-matter-caudate-nucleus.jpg",
 "Woutergroen, Public domain",
 "https://commons.wikimedia.org/wiki/File:Caudate_nucleus.jpg",
-""
+"Heads of the caudate nuclei (striped) beside the front horns of the lateral ventricles, on MRI"
 ],
 "neurons-synapses-and-transmitters-glutamate": [
 "neurons-synapses-and-transmitters-glutamate.jpg",
