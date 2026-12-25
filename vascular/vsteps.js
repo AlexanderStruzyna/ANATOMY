@@ -668,7 +668,8 @@ function css() {
 #vstp .vrz{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#2bc4e0 50%)}
 #vstp.min .vb,#vstp.min .vc,#vstp.min .vrz{display:none}
 .stepgo{margin:0 0 8px;padding:.35em .8em;font-size:.9em;background:#2bc4e0!important;color:#04141b!important;border-color:#2bc4e0!important;font-weight:700}
-@media (max-width:640px){#vstp{left:6px!important;right:6px!important;width:auto!important;top:auto!important;bottom:6px;max-height:62vh}#vstp .vh b{font-size:13px}}`;
+@media (max-width:640px){#vstp{left:6px!important;right:6px!important;width:auto!important;top:auto!important;bottom:6px;max-height:62vh}#vstp .vh b{font-size:13px}}
+html.cwsplit #vstp.cwdock{left:0!important;right:0!important;top:var(--cwtop)!important;bottom:0!important;width:auto!important;max-height:none!important;border-radius:0;z-index:9995;overflow-y:auto}`;
   document.head.appendChild(s);
 }
 function makePanel() {
@@ -749,9 +750,11 @@ function open(c) {
   restore3D(); cs = UI.case || c; steps = build(cs); save3D();
   pan.classList.add('on'); pan.classList.remove('min'); document.getElementById('look')?.classList.remove('on');
   if (innerWidth > 640) { const sg = document.getElementById('stage'); if (sg && !pan.dataset.moved) { const r = sg.getBoundingClientRect(); pan.style.left = (r.left + 10) + 'px'; pan.style.top = (r.top + 56) + 'px'; } }
+  // phones held upright: 3D body on the top part of the screen, this box on the rest
+  try { const SP = window.CWSPLIT; if (SP && SP.phone()) { SP.unpin(); if (SP.pin(pan, {mode: 'walk'})) pan.classList.add('cwdock'); } } catch (e) {}
   go(0); if (!raf) raf = requestAnimationFrame(frame);
 }
-function close() { if (pan) pan.classList.remove('on'); restore3D(); try { window.Walk3D && window.Walk3D.stop(); } catch (e) {} if (raf) { cancelAnimationFrame(raf); raf = 0; } lastNow = 0; }
+function close() { try { window.CWSPLIT && window.CWSPLIT.unpin('walk'); } catch (e) {} if (pan) pan.classList.remove('on', 'cwdock'); restore3D(); try { window.Walk3D && window.Walk3D.stop(); } catch (e) {} if (raf) { cancelAnimationFrame(raf); raf = 0; } lastNow = 0; }
 document.addEventListener('case', e => { if (pan && pan.classList.contains('on') && (!e.detail || e.detail.id !== cs?.id)) close(); });
 window.VSteps = {open, close, steps:() => steps, go:i => go(i), cur:() => cur};
 // deep link: ?steps=<case id>

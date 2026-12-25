@@ -486,6 +486,14 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
       : big ? Object.assign(V.whole((q.sg || 1) * (q.it.p === 'post' ? 2.2 : .95), 1.15, k === 'ivh' ? 'vent' : k === 'dai' ? 'deep' : k === 'pen' ? 'art' : '', k === 'sdh' || k === 'inf' ? 1 : .2), {half: 8})
       : V.close(mid, 5.6, bone || k === 'edh' || k === 'sah' ? 1 : .22, bone ? 'skull' : '');
     v.drift = .22; const nb = L.filter(p => p.i !== i && p.c.distanceTo(q.c) < 9).slice(0, 3);
+    // one clot on one side: cut the head through its thickest part, so the step shows how thick it is and what it presses on
+    if (Q.length === 1 && !bone && !base && q.it.s !== 'B' && /^(sdh|edh|ich|cont)$/.test(k) && q.it.p !== 'tent') {
+      const c = q.c, surf = /sdh|edh/.test(k), cv = surf ? V.cor(c.z, 6.6, v3(c.x * .35, cl(c.y * .5, -2.4, 1.2), c.z)) : V.ax(cl(c.y, -6.2, 3.2), 6.8, v3(c.x * .35, c.y, c.z * .35));
+      const shift = Math.abs(I.m.shift) > .2;
+      return {view: cv, segs: [{d: 8, t: [S.t, S.t], amp: [1, 1], say: surf ? 'Cut from ear to ear through the clot, seen from the front' : 'Cut through the clot, seen from the feet like a CT'}, {d: 3, t: [S.t, S.t], amp: [1, 1], say: MIX.nameOf(q.it) + ': ' + MIX.sizeTxt(q.it)}],
+        labels: [{n: MIX.nameOf(q.it), p: () => c, key: 1, t: MIX.sizeTxt(q.it), at: .6}, {n: 'Falx cerebri', p: () => surf ? v3(0, 3.2, c.z) : v3(0, cv.y, 3.6), t: shift ? 'Midline pushed across' : 'Midline', key: 1, at: 1.4}, ...nb.filter(p => Math.abs(surf ? p.c.z - c.z : p.c.y - c.y) < 1.6).map((p, j) => ({n: MIX.nameOf(p.it), p: () => p.c, key: 1, at: 2.2 + j * .6}))],
+        arrows: shift && Math.abs(c.x) > 1 ? [{at: 4, a: () => c.clone().multiplyScalar(.55), b: () => v3(-Math.sign(c.x), surf ? c.y * .5 : c.y, surf ? c.z : 0)}] : null};
+    }
     return {still: 1, view: v, segs: [{d: 8, t: [S.t, S.t], amp: [1, 1], say: MIX.nameOf(q.it)}], labels: [...Q.map(p => ({n: MIX.nameOf(Object.assign({}, p.it, {s: p.s})), p: () => p.c, key: 1, t: MIX.sizeTxt(p.it), cut: false, at: .4})), ...nb.map((p, j) => ({n: MIX.nameOf(p.it), p: () => p.c, cut: false, at: 2 + j * .6}))], fx: () => Q.map(p => halo(p.c, .7))};
   }
   function organAct(I) {

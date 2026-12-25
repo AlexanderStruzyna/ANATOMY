@@ -57,6 +57,8 @@ function draw(msg){const p=P.find(q=>q[0]===N.k);
  BX.querySelector('#nibbd').onclick=()=>build(true)}
 function build(show){const p=P.find(q=>q[0]===N.k),pre=find(p[1]);if(!pre)return false;
  const o=JSON.parse(JSON.stringify(pre[2]));delete o.ai;delete o.cq;
+ /* the engine reads the patient, the vital signs and the Step by step from the chip that is marked: mark this problem's own */
+ try{document.querySelectorAll('.chip[data-p].on').forEach(c=>c.classList.remove('on'));const ch=document.querySelector('.chip[data-p="'+pre[0]+'"]');if(ch)ch.classList.add('on')}catch(e){}
  const cm=TUM(N.k)?N.cm:0;start(Object.assign({title:p[2]+': '+ST[N.st][0].toLowerCase()+(cm?', '+cm+' cm':''),nib:N.k+'.'+N.st+(cm?'.'+cm:'')},o));
  let size='';try{const t=when(N.k,N.st,SC);setT(t);if(TUM(N.k)){let l=lesMain();if(cm&&l&&l.V>0){const want=4/3*Math.PI*Math.pow(cm/2,3),f=want/l.V;for(const x of pmGet(SC).les){x.v0*=f;if(x.cap)x.cap=Math.max(x.cap*f,x.v0)}setT(Math.max(0,t-0.01));setT(t);l=lesMain()}if(l&&l.V>0)size=' Main tumor now about '+dOf(l.V).toFixed(1)+' cm across ('+Math.round(l.V)+' mL).'}}catch(e){console.warn(e)}
  if(show){const keep=()=>{try{showTab('scen');BX.classList.add('on');GO.setAttribute('aria-expanded','true');if(window.CWSPLIT&&!CWSPLIT.off&&CWSPLIT.phone())CWSPLIT.pin(BX)}catch(e){}};keep();setTimeout(keep,60);setTimeout(()=>{keep();const r=BX.querySelector('#nibres');if(r)r.scrollIntoView({block:'nearest'})},450)}
