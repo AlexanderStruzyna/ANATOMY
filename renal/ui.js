@@ -324,6 +324,7 @@ export function loadCase(id, opt = {}) {
   UI.caseFocusLock = true;
   if (c.focus && c.level === 'kidney') setTimeout(() => { C.home(); const m = C.findMesh(KEYMESH[c.focus] || c.focus); C.highlight(m && !C.findings().length ? m : null); }, 30);
   else if (c.focus && c.level === 'bladder') setTimeout(() => focusKey(c.focus), 30);
+  if (c.cbuilt && (c.level || 'body') === 'body') setTimeout(() => { const all = C.findings(), st = all.filter(o => /stone|clot|mass|tumou?r/i.test(String(o.userData.info && (o.userData.info.n || o.userData.info[0]) || ''))), f = st.length ? st : all; if (f.length) C.frameObjects(f, [0, 0.1, 1], 2.4, 20); }, 1600);   // a built case: bring its stone or clot into view
   else if (c.focus && c.level === 'body' && !cf) setTimeout(() => focusKey(c.focus), 30);
   setTimeout(() => { UI.caseFocusLock = false; }, 200);
   if (c.level === 'body') setTimeout(() => caseFrame(c, cf), 60);

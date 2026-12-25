@@ -143,6 +143,9 @@ export function build() {
   { const t = tube([V(2.6, 4.5, -2.6), V(1.2, 4.3, -0.8), V(0.2, 4.0, 0.3), V(-1.2, 4.2, -0.2), V(-2.7, 4.1, -1.3), V(-3.7, 3.6, -2.2)], 0.42, clotMat, 60);
     const c = V(-0.4, 4.1, -0.6); t.geometry.translate(-c.x, -c.y, -c.z); t.position.copy(c); peG.add(t); }
   tag(peG, 'Saddle pulmonary embolus'); X.pe = peG;
+  // a smaller clot in one lung artery only (built cases: vis.peSide 'L' | 'R'); the patient's left is +x
+  X.peSide = {};
+  for (const [k, pts, n] of [['L', [V(2.6, 4.5, -2.6), V(1.8, 4.4, -1.6), V(1.2, 4.3, -0.8)], 'Clot in the left pulmonary artery'], ['R', [V(-1.6, 4.2, -0.4), V(-2.7, 4.1, -1.3), V(-3.7, 3.6, -2.2)], 'Clot in the right pulmonary artery']]) { const g = group(n); g.add(tube(pts, 0.38, clotMat, 30)); tag(g, n); X.peSide[k] = g; }
   // left atrial appendage thrombus
   const laaG = group('Left atrial appendage thrombus');
   { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 2), clotMat); m.position.copy(findLAA()); laaG.add(m); }
@@ -195,6 +198,7 @@ export function flashClot(g) { if (g?.userData?.ring) g.userData.t0 = performanc
 export function showVis(vis) {
   for (const [k, g] of Object.entries(X.clot || {})) g.visible = !!vis.clot?.includes(k) && S.layer.dev;
   for (const [k, g] of Object.entries(X.stent || {})) g.visible = !!vis.stent?.includes(k) && S.layer.dev;
+  if (X.peSide) for (const k in X.peSide) X.peSide[k].visible = vis.peSide === k && S.layer.dev;
   if (X.pe) { X.pe.visible = (vis.pe || 0) > 0 && S.layer.dev; X.pe.children[0].scale.setScalar(Math.max(0.25, vis.pe || 0)); }
   if (X.laa) X.laa.visible = !!vis.laa && S.layer.dev;
   if (X.vegao) X.vegao.visible = !!vis.vegao && S.layer.dev; if (X.mvrclot) X.mvrclot.visible = !!vis.pvclot && S.layer.dev; if (X.msfunnel) X.msfunnel.visible = !!vis.mst && S.layer.dev;
