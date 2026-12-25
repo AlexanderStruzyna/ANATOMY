@@ -50,6 +50,8 @@
       d: 'Thick fat has a poor blood supply: more wound infection, fluid collections and wound separation. Ultrasound sees less; weight-based doses need care.'},
     {k: 'preg', n: 'Pregnant', t: 'pregnant', sex: 'F', al: ['pregnant', 'pregnancy', 'gravid', 'weeks gestation', 'weeks pregnant', 'g2p1', 'g1p0'],
       d: 'Ultrasound first, then MRI without gadolinium; CT when life is at risk. Tilt to the left after 20 weeks. Low molecular weight heparin is the blood thinner of choice: warfarin and the newer tablets cross the placenta.'},
+    {k: 'asthma', n: 'Asthma', t: 'asthma', al: ['asthma', 'asthmatic', 'reactive airways', 'uses an inhaler'],
+      d: 'Avoid drugs that tighten the airways: non-selective beta blockers (labetalol, propranolol), carboprost, and aspirin or anti-inflammatory painkillers in those sensitive to them. Ask about inhaler use and recent attacks before sedation or an operation.'},
     {k: 'copd', n: 'COPD', t: 'COPD', al: ['copd', 'emphysema', 'chronic bronchitis', 'home oxygen'],
       d: 'Less breathing reserve under sedation and after an operation. Oxygen target 88 to 92% when carbon dioxide is retained.'},
     {k: 'hf', n: 'Heart failure', t: 'heart failure', al: ['heart failure', 'chf', 'hfref', 'low ef', 'cardiomyopathy', 'ef 20', 'ef 25', 'ef 30'],
@@ -185,6 +187,16 @@
     for (const c of COND) { let b = null; for (const a of [c.n, ...c.al]) { const h = findAlias(a, T); if (h && !h.fuzzy && (!b || h.sc > b.sc)) b = h; } if (b) { claim(b); if (!b.neg) pt.cond.push(c.k); } }
     if (pt.cond.includes('preg')) pt.sex = 'F';
     // the simulator's own fields; later fields can depend on earlier ones, so go round until nothing new turns up
+    // no problem named ("31 weeks, BP 178/112, headache"): take the problem whose own details the text mentions most
+    const wf = kit.fields({...defaults(), ...spec}).find(f => f.k === 'what' && f.opts);
+    if (wf && !bestOpt(wf, T).some(h => !h.neg && !h.fuzzy)) {
+      let bv = null, bn = 0;
+      for (const o of wf.opts) { let n = 0;
+        for (const f of kit.fields({...defaults(), what: o.v})) { if (f.k === 'what' || f.k === 'side' || f.noRead) continue;
+          if (f.type === 'range') { if ((f.rx || []).some(rx => rx.test(raw))) n++; } else if (f.opts && bestOpt(f, T).some(h => !h.neg && !h.fuzzy)) n++; }
+        if (n > bn) { bn = n; bv = o.v; } }
+      if (bv) { spec.what = bv; got.what = 1; }
+    }
     for (let pass = 0; pass < 4; pass++) {
       let news = false;
       for (const f of kit.fields({...defaults(), ...spec})) {

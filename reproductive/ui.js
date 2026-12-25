@@ -298,7 +298,9 @@ function drawMale(cv) {
 function clearCase() { UI.tlStop?.(); UI.caseId = null; C.setFocus(null); UI.focusObjs = null; UI.focusCtx = null; C.clearOverlays(); UI.vit = {...NORMAL}; UI.vitNow = null; UI.fhr = null; look(''); setLabels([]); document.body.classList.remove('case'); }
 
 window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+window.__simBuild = {ready: () => !!document.querySelector('#cq'), get: id => caseById(id), cur: () => UI.caseId, list: () => CASES.map(c => c.id), load(id) { loadCase(id); }};   // ../casebuild.js
 export function loadCase(id, opt = {}) {
+  window.__cbLeave && window.__cbLeave();
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = caseById(id); if (!c) return; clearCase(); UI.caseId = id;
   if (c.sex !== 'B' && S.sex !== c.sex) { C.setSex(c.sex); buildExplore(); }
