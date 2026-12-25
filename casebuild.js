@@ -468,7 +468,7 @@
       `<div class="rt" role="tablist">${tabs.map((t, i) => chip(i === built.tab ? 'on' : '', `data-tab="${i}" role="tab" aria-selected="${i === built.tab}"`, esc(t[0]))).join('')}</div><div class="rp"></div>`;
     const rp = $('.rp', rbox), t = tabs[built.tab]; if (!t) return;
     if (t[1] === 'ov') { rp.innerHTML = `<div class="pn"><div><b>${esc(ov.n)}</b></div>${ov.story ? `<div>${esc(ov.story)}</div>` : ''}${(ov.lines || []).map(([a, b]) => `<div><b>${esc(a)}:</b> ${esc(b)}</div>`).join('')}</div>` +
-      (ov.find && ov.find.length ? `<h5>What you would find</h5><ul>${ov.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + (ov.plan && ov.plan.length ? `<h5>What to do</h5><ol class="imp">${ov.plan.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '') +
+      (ov.mech ? `<h5>What is happening</h5><div>${esc(ov.mech)}</div>` : '') + (ov.find && ov.find.length ? `<h5>What you would find</h5><ul>${ov.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + (ov.plan && ov.plan.length ? `<h5>What to do</h5><ol class="imp">${ov.plan.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '') +
       (ov.pearl ? `<div class="note">${esc(ov.pearl)}</div>` : '') + `<div class="note">Built on the simulator's case "${esc(ov.baseName || '')}": the 3D model and Step by step are that case's, and this box shows what your choices change.</div>`;
     } else if (t[1] === 'rep') { const r = reps[built.tab - (ov ? 1 : 0)];
       let mk = r.marks || [];

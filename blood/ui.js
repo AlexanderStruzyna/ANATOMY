@@ -9,7 +9,10 @@
 
   // ---------- state ----------
   window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+  // case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and replaces its lab values while it is open
+  window.__simBuild = {ready: () => true, get: id => CASES.find(x => x.id === id), cur: () => S.caseId, list: () => CASES.map(c => c.id), load(id) { setCase(id); }};
   function setCase(id) {
+    window.__cbLeave && window.__cbLeave();
     setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
     const c = CASES.find(x => x.id === id);
     S.caseId = c ? id : null; S.man = {}; S.given = []; S.undo = []; S.shown = {};
