@@ -25,18 +25,18 @@
     const keys = Object.keys(WH);
     const Wf = (W, spec) => (typeof W.f === 'function' ? W.f(spec) : W.f) || [];
     function fields(spec) {
-      const f = [{k: 'what', n: D.ask || 'What is going on', type: 'find', def: first, hint: D.hint || 'Pick a problem, or describe the patient above.', opts: keys.map(v => ({v, n: WH[v].n, g: WH[v].g, al: WH[v].al, d: WH[v].d}))}];
+      const f = [{k: 'what', n: D.ask || 'What is going on', type: 'find', def: first, hint: D.hint || 'Pick a problem, or describe the patient above.', opts: keys.filter(v => !WH[v].alsoOnly).map(v => ({v, n: WH[v].n, g: WH[v].g, al: WH[v].al, d: WH[v].d}))}];
       const W = WH[spec.what] || WH[first];
       if (W.side) f.push(typeof W.side === 'object' ? {...SIDE, ...W.side} : SIDE);
       let out = f.concat(Wf(W, spec));
       // stacking: more problems of this simulator on the same patient, each with its own settings (keys carry the problem's key in front)
-      const main = WH[spec.what] ? spec.what : first, others = keys.filter(v => v !== main && !WH[v].solo && !W.solo && !(W.stk && WH[v].stk && W.stk !== WH[v].stk));   // solo: never stacked; stk: only with the same group (a pregnancy problem never stacks with a scrotal one)
+      const main = WH[spec.what] ? spec.what : first, others = keys.filter(v => v !== main && !WH[v].solo && !W.solo && !(WH[v].alsoOnly && WH[v].alsoOnly !== main) && !(W.stk && WH[v].stk && W.stk !== WH[v].stk));   // solo: never stacked; stk: only with the same group (a pregnancy problem never stacks with a scrotal one)
       if (others.length) { out.push({k: 'also', n: 'Also going on (stack more problems)', type: 'multi', stack: 1, max: 3, def: [], hint: 'Each one adds its own findings, reports and cutaway.', opts: others.map(v => ({v, n: WH[v].n, al: WH[v].al, d: WH[v].d}))});
-        for (const a of alsoOf(spec)) { const W2 = WH[a], s2 = sub(spec, a); const f2 = (W2.side ? [typeof W2.side === 'object' ? {...SIDE, ...W2.side} : SIDE] : []).concat(Wf(W2, s2)); for (const q of f2) out.push({...q, k: a + '_' + q.k, n: W2.n.replace(/\s*\(.*\)$/, '') + ': ' + q.n}); } }
+        for (const a of alsoOf(spec)) { const W2 = WH[a], s2 = sub(spec, a); const f2 = (W2.side ? [typeof W2.side === 'object' ? {...SIDE, ...W2.side} : SIDE] : []).concat(Wf(W2, s2)); for (const q of f2) out.push({...q, k: a + '_' + q.k, n: W2.n.replace(/\s*\(.*\)$/, '') + ': ' + q.n, sub: 1}); } }
       return out;
     }
     const alsoOf = spec => (Array.isArray(spec.also) ? spec.also : []).filter(a => WH[a] && a !== (WH[spec.what] ? spec.what : first)).slice(0, 3);
-    function sub(spec, a) { const s2 = {what: a}; for (const k in spec) if (k.startsWith(a + '_')) s2[k.slice(a.length + 1)] = spec[k]; const W2 = WH[a]; for (let i = 0; i < 3; i++) for (const q of Wf(W2, s2)) if (!(q.k in s2)) s2[q.k] = typeof q.def === 'function' ? q.def(s2) : q.def !== undefined ? q.def : q.type === 'multi' ? [] : q.type === 'range' ? q.min : q.opts && q.opts[0] ? q.opts[0].v : undefined; if (W2.side && !s2.side) s2.side = spec.side || (typeof W2.side === 'object' && W2.side.def) || 'L'; return s2; }
+    function sub(spec, a) { const s2 = {what: a}; for (const k in spec) if (k.startsWith(a + '_')) s2[k.slice(a.length + 1)] = spec[k]; const W2 = WH[a]; for (const k of W2.inherit || []) if (spec[k] !== undefined) s2[k] = spec[k]; for (let i = 0; i < 3; i++) for (const q of Wf(W2, s2)) if (!(q.k in s2)) s2[q.k] = typeof q.def === 'function' ? q.def(s2) : q.def !== undefined ? q.def : q.type === 'multi' ? [] : q.type === 'range' ? q.min : q.opts && q.opts[0] ? q.opts[0].v : undefined; if (W2.side && !s2.side) s2.side = spec.side || (typeof W2.side === 'object' && W2.side.def) || 'L'; return s2; }
     // two patches into one: objects merge, lists join, and for a single value the main problem wins
     // two patches into one: objects merge, lists join; a vital sign or lab takes the worse of the two; for any other single value the main problem wins
     const UP = /^(hr|hr0|rr|t|temp|shunt|drive|vq|pain|lact|lactate|k|cr|creat|bun|wbc|trop|glu|glucose|peep|fio2|paco2|pco2|cvp|pcwp|pap|icp)$/i, DOWN = /^(sbp|dbp|map|map0|c|preload|spo2|sat|sao2|o2|ph|pao2|po2|hb|hgb|plt|ef|co|ci|gcs|uo|urine|hco3|bicarb|na|ca|cpp)$/i, num = v => typeof v === 'number' ? v : typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v.trim()) ? +v : null;
@@ -47,9 +47,9 @@
         if (/^(bp|abp)$/i.test(key) && typeof a === 'string' && typeof b === 'string') { const sa = parseFloat(a), sb2 = parseFloat(b); if (sa > 0 && sb2 > 0) return sb2 < sa ? b : a; } }
       return a; }
     // the findings list keeps one line of vital signs with the worst of each
-    function oneVitLine(list) { const isV = t => /\bHR \d+/.test(t) && /\bBP \d+\/\d+/.test(t), v = list.filter(isV); if (v.length < 2) return list; const all = v.join(' '), best = (rx, f) => [...all.matchAll(rx)].map(m => m.slice(1).map(Number)).reduce(f);
-      const hr = best(/\bHR (\d+)/g, (p, q) => q[0] > p[0] ? q : p), bp = best(/\bBP (\d+)\/(\d+)/g, (p, q) => q[0] < p[0] ? q : p); let m = v[0].replace(/\bHR \d+/, 'HR ' + hr[0]).replace(/\bBP \d+\/\d+/, 'BP ' + bp[0] + '/' + bp[1]);
-      for (const [rx, f, w] of [[/\bbreathing (\d+)/g, (p, q) => q[0] > p[0] ? q : p, v => 'breathing ' + v], [/\boxygen (\d+)%/g, (p, q) => q[0] < p[0] ? q : p, v => 'oxygen ' + v + '%'], [/\b[Tt]emperature (\d+(?:\.\d+)?)/g, (p, q) => q[0] > p[0] ? q : p, null]]) { const got = [...all.matchAll(rx)]; if (got.length > 1 && w) { const b = got.map(g => [+g[1]]).reduce(f); m = m.replace(new RegExp(rx.source), w(b[0])); } }
+    function oneVitLine(list) { const HRx = /\b(HR|[Hh]eart rate) (\d+)/, BPx = /\b(BP|[Bb]lood pressure) (\d+)\/(\d+)/, isV = t => HRx.test(t) && BPx.test(t), v = list.filter(isV); if (v.length < 2) return list; let m = v[0];
+      const W = [[HRx, 1, (a, b) => b > a], [BPx, 2, (a, b) => b < a], [/\b(breathing) (\d+)/, 1, (a, b) => b > a], [/\b(oxygen) (\d+)(?=%)/, 1, (a, b) => b < a], [/\b([Tt]emperature) (\d+(?:\.\d+)?)/, 1, (a, b) => b > a]];
+      for (const [rx, n, worse] of W) { let best = null; for (const t of v) { const g = t.match(rx); if (g && (!best || worse(+best[2], +g[2]))) best = g; } if (best && rx.test(m)) m = m.replace(rx, g0 => g0.replace(/\d[\d./]*$/, best.slice(2, 2 + n).join('/'))); }
       return list.filter(t => !isV(t) || t === v[0]).map(t => t === v[0] ? m : t); }
     // one set of vital signs in the story: the stacked stories lose theirs and the main one takes the worst of each
     function oneVitals(main, rest) { const all = [main, ...rest].join(' '), grab = (rx, f) => { const v = [...all.matchAll(rx)].map(m => m.slice(1).map(Number)); return v.length > 1 ? v.reduce(f) : null; };
@@ -81,7 +81,7 @@
         for (const x2 of xs) { const W2 = x2.W, t2 = call(W2.title, x2, W2.n), b2 = call(W2.base, x2); x2.base = sb && sb.get && sb.get(b2);
           const s2 = {n: t2, story: call(W2.story, x2, ''), lines: call(W2.lines, x2, []), mech: call(W2.mech, x2, ''), find: call(W2.find, x2, []).filter(Boolean), plan: call(W2.plan, x2, []).filter(Boolean), pearl: call(W2.pearl, x2, '')}; x2.sum = s2;
           sum.n += ' + ' + low(t2); if (s2.story) also.push(s2.story); sum.lines = sum.lines.concat(s2.lines.map(([a, b]) => [W2.n + ': ' + a, b]));
-          if (s2.mech) sum.mech += ' ' + W2.n + ': ' + s2.mech; sum.find = sum.find.concat(s2.find.filter(f => !sum.find.includes(f))); sum.plan = sum.plan.concat(s2.plan.filter(f => !sum.plan.includes(f)));
+          if (s2.mech) sum.mech += ' ' + (W2.alsoOnly ? H.cap(t2) : W2.n) + ': ' + s2.mech; sum.find = sum.find.concat(s2.find.filter(f => !sum.find.includes(f))); sum.plan = sum.plan.concat(s2.plan.filter(f => !sum.plan.includes(f)));
           patch = merge(patch, call(W2.patch, x2, {})); }
         if (also.length) { const [m, r] = oneVitals(sum.story, also); sum.story = m + r.filter(Boolean).map(t => ' At the same time: ' + t).join(''); }
         if (xs.length) sum.find = oneVitLine(sum.find);

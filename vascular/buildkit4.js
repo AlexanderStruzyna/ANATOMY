@@ -328,7 +328,9 @@
     return out;
   }
 
-  K.reports = (spec, pt, H) => { try { return isOp(spec.what) ? opReports({...spec}, pt, H) : lesReports(spec, pt, H); } catch (e) { console.error('reports', e); return []; } };
+  K.reports = (spec, pt, H) => { try { if (!isOp(spec.what)) return lesReports(spec, pt, H); const out = opReports({...spec}, pt, H) || [], sig = r => JSON.stringify([r.n, r.find, r.imp]);
+      for (const k of (K.alsoOf ? K.alsoOf(spec) : [])) for (const r of opReports({...spec, comp: k, also: []}, pt, H) || []) { if (out.some(q => sig(q) === sig(r))) continue; out.push(out.some(q => q.n === r.n) ? {...r, k: k + '_' + r.k, n: r.n + ' (' + K.COMP[k].n.replace(/ \(.*\)/, '').replace(/:.*/, '').toLowerCase() + ')'} : {...r, k: k + '_' + r.k}); }   // each stacked complication brings its own tests
+      return out; } catch (e) { console.error('reports', e); return []; } };
   K.notes = (spec, pt, H) => { const n = [], thin = H.bleeder(pt), op = isOp(spec.what);
     if (op && thin) n.push(['Blood-thinning drugs', spec.comp === 'hematoma' || spec.comp === 'bleed' || spec.comp === 'bleed2' ? 'These made the bleeding more likely and larger. Whether to pause or reverse them is decided with the surgeon: the new repair can clot without them.' : 'Expect more bruising. Check the wound and any drain every hour for the first 6 hours.']);
     if (op && H.slowHeal && H.slowHeal(pt)) n.push(['Slow healing', 'Diabetes, steroids, kidney failure, smoking and poor nutrition all slow healing: staples and stitches stay in a few days longer, and infection and wounds coming apart are more common.']);
