@@ -261,11 +261,14 @@
     else if (reg === 'heart') f = has(/effusion|tamponade|pericard/) ? 'fluid' : '';
     else if (reg === 'abd' || reg === 'bowel' || reg === 'spleen' || reg === 'adrenal' || reg === 'app' || reg === 'panc' || reg === 'pelvis')
       f = reg === 'panc' ? 'panc' : reg === 'app' ? 'app' : reg === 'adrenal' ? 'adrenal' : reg === 'spleen' && !has(/rupture|lacerat|trauma/) ? 'spleen' : has(/perforat|free air/) ? 'air' : has(/mesenteric|ischem/) ? 'isch' : has(/obstruct|ileus|volvul|megacolon|distension|distention/) ? 'bowel' : has(/bleed|hemorrh|rupture|lacerat|trauma|hemoperiton/) ? 'bleed' : has(/ascites|fluid|periton/) ? 'fluid' : has(/mass|tumou?r|cancer|carcinoma|lymphoma/) ? 'mass' : reg === 'bowel' ? 'bowel' : '';
-    return {reg, fnd: f};
+    // which bone or joint the X-ray should show
+    const part = reg !== 'limb' ? undefined : [[/shoulder|rotator|clavic|collarbone|scapul|glenoid/, 'sho'], [/elbow|olecranon|radial head|supracondylar|epicondyl/, 'elb'], [/humer|upper arm/, 'hum'], [/wrist|colles|smith|distal radi|forearm|radius|ulna|galeazzi|monteggia|hand|finger|scaphoid|metacarp|carpal/, 'arm'], [/femoral shaft|femur|thigh/, 'fem'], [/knee|patell|tibial plateau|menisc|\bacl\b/, 'kne'], [/tibia|fibula|shin|lower leg|ankle|foot|calcane|achilles/, 'tib']].reduce((q, [re, k]) => q || (re.test(a) ? k : ''), '') || undefined;
+    return {reg, fnd: f, part};
   }
   const TAG = {ct: 'CT', mri: 'MRI', us: 'Ultrasound', xray: 'X-ray'};
   const CACHE = {};
-  function img(kind, reg, f) {
+  function img(kind, reg, f, part) {
+    const real = window.RealScan && kind !== 'us' ? window.RealScan.walk(kind, reg, f, part) : null; if (real) return real;   // a real scan when it has loaded (realscan.js)
     const key = [kind, reg, f].join('|'); if (CACHE[key]) return CACHE[key];
     let o;
     if (kind === 'us') { const sc = reg === 'neck' ? 'thyroid' : reg === 'limb' || reg === 'spine' || reg === 'hip' ? 'soft' : reg === 'abd' || reg === 'bowel' || reg === 'spleen' || reg === 'adrenal' || reg === 'chest' || reg === 'head' ? (f === 'cirr' ? 'liver' : 'fast') : reg; o = usImg(sc, sc === 'fast' && f !== 'bleed' ? 'fluid' : f); }

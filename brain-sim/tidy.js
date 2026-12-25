@@ -112,7 +112,7 @@ function result(){const f=q('#fxBan'),t=q('#tour');
 
 /* ---------- 4. one big window at a time ---------- */
 const on=id=>()=>{const e=q('#'+id);if(e)e.classList.add('on')};
-const WIN={cwpan:0,cvpan:0,m3pan:0,oppanel:on('oppanel'),expanel:on('expanel'),popCut:on('popCut'),symf:0,artv:0,h2d:0,devc:0,ntw:()=>NT.show(NT.cur)};
+const WIN={cwpan:0,cvpan:0,m3pan:0,scpan:0,oppanel:on('oppanel'),expanel:on('expanel'),popCut:on('popCut'),symf:0,artv:0,h2d:0,devc:0,ntw:()=>NT.show(NT.cur)};
 let shown=[];const back={};
 const isOpen=id=>{const e=q('#'+id);return vis(e)&&!(id==='ntw'&&e.classList.contains('dock'))};
 function shut(id){const e=q('#'+id);if(id==='ntw')return NT.close();if(id==='oppanel'||id==='expanel'||id==='popCut'){e.classList.remove('on');return}

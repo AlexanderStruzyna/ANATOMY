@@ -311,7 +311,8 @@ const PIC = {at:-1e9, cv:null, w:0, h:0, L:0, T:0, t:0, id:null};
 // title and treatment line of a case's magnified view (built once per case)
 const INFO = {};
 export function magInfo(c) {
-  if (INFO[c.id]) return INFO[c.id]; const def = c.cbstage ? {...STAGE[c.id], ...c.cbstage} : STAGE[c.id];   // cbstage: a built case (buildkit.js) rewords the line if (!def) return null; const [k, mode] = def.m.split('.'); if (!MAG[k]) return null;
+  if (INFO[c.id]) return INFO[c.id]; const def = c.cbstage ? {...STAGE[c.id], ...c.cbstage} : STAGE[c.id];   // cbstage: a built case (buildkit.js) rewords the line
+  if (!def) return null; const [k, mode] = def.m.split('.'); if (!MAG[k]) return null;
   let m = null, own = false; if (ST?.c === c && IN.mag) m = IN.mag; else { const mo = {side:c.side, ...(def.mo || {})}; if (mo.side === 'B') delete mo.side; m = MAG[k](mode, mo); own = true; if (mo.title) m.title = mo.title; (mo.labs || []).forEach((t, i) => { if (m.labels[i]) m.labels[i].t = t; }); }
   const l = m.labels.find(x => x.w === 'T' && x.t), r = INFO[c.id] = {title:m.title, heal:l ? l.t : '', rec:def.r, cap:def.c}; if (own) drop(m.g); return r;
 }

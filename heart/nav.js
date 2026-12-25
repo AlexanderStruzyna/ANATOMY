@@ -527,7 +527,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 (function () {
   if (window.__panelFit) return; window.__panelFit = 1;
   var ARROW = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239fc3d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")";
-  var BOX = 'aside,[role=dialog],.pop,#tlbar,#oppanel,#cvpan,#expanel,#m3pan,#cwpan,#ddxbox,#pvbox,.hbox,.drag,.card';
+  var BOX = 'aside,[role=dialog],.pop,#tlbar,#oppanel,#cvpan,#expanel,#m3pan,#scpan,#cwpan,#ddxbox,#pvbox,.hbox,.drag,.card';
   var st = document.createElement('style'); st.id = 'panelfit';
   st.textContent =
     // drop-downs: one arrow, always inside the box, text never runs under it
@@ -691,7 +691,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   // a box that opens taller than the space below it slides up, and one taller than the screen scrolls inside itself
   function keepIn() {
     if (cur) return;
-    var L = document.querySelectorAll('body>div,body>section,body>aside~div,body>div>div,' + 'aside~*,[role=dialog],.pop,.float,.hbox,#cvpan,#cwpan,#m3pan,#ddxbox,#pvbox,#oppanel,#expanel');
+    var L = document.querySelectorAll('body>div,body>section,body>aside~div,body>div>div,' + 'aside~*,[role=dialog],.pop,.float,.hbox,#cvpan,#cwpan,#m3pan,#scpan,#ddxbox,#pvbox,#oppanel,#expanel');
     for (var i = 0; i < L.length; i++) {
       var B = L[i]; if (B.dataset.moved || B.closest('aside,header')) continue;
       var cs = getComputedStyle(B); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
@@ -709,7 +709,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 // that fills the screen with the picture and puts it back. On a wide screen the words sit beside the picture.
 (function () {
   if (window.__winBig) return; window.__winBig = 1;
-  var W = {cwpan: '.hd', cvpan: '.hd', m3pan: '.hd', popCut: '.cph'}, ids = Object.keys(W);
+  var W = {cwpan: '.hd', cvpan: '.hd', m3pan: '.hd', scpan: '.hd', popCut: '.cph'}, ids = Object.keys(W);
   var st = document.createElement('style');
   st.textContent = ids.map(function (i) { return '#' + i + '.winbig'; }).join(',') + '{position:fixed!important;left:8px!important;top:8px!important;right:8px!important;bottom:8px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;z-index:10020!important;resize:none!important}' +
     '.winbig .grip{display:none!important}.wbig{flex:none}#popCut .wbig{width:auto!important;padding:0 8px;font-size:13px!important;white-space:nowrap}' +

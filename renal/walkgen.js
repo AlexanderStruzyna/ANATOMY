@@ -336,7 +336,7 @@
   // the test that confirms it: a scanner, ultrasound, X-ray, tracing, scope or lab tube, picked from the test's words
   A.tests = (G, p) => { BG(G, '#101820', '#04070a');
     const kind = p.kind || 'lab', c = G.ctx, f = G.k(.3, 4);
-    const SC = window.WalkScan && /^(ct|mri|us|xray)$/.test(kind) ? (() => { try { return window.WalkScan.img(kind, p.reg || 'abd', p.fnd || ''); } catch (e) { return null; } })() : null;
+    const SC = window.WalkScan && /^(ct|mri|us|xray)$/.test(kind) ? (() => { try { return window.WalkScan.img(kind, p.reg || 'abd', p.fnd || '', p.part); } catch (e) { return null; } })() : null;
     if (SC) { // a monitor with the picture for this case's region and finding; the small drawing on the left shows how it is taken
       const ph = (G.fk || 1) > 1.2, S = ph ? 470 : 440, X0 = ph ? 500 : 520, Y0 = ph ? 84 : 96, k = S / 420;
       c.save(); c.fillStyle = '#0c1117'; c.strokeStyle = '#2b3a47'; c.lineWidth = 3; c.beginPath(); c.roundRect(X0 - 14, Y0 - 14, S + 28, S + 28, 12); c.fill(); c.stroke(); c.fillStyle = '#000'; c.fillRect(X0, Y0, S, S);
