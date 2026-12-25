@@ -211,5 +211,89 @@
     lab(c, 'mmHg', 580, y + 108, '#9fb3c8', 'right'); lab(c, 'Red zone: within 30 mmHg of the diastolic pressure', 320, 322, '#ff9d94');
     return {pr: [X(o.pr), y + 22], dbp: [X(o.dbp), y + 22], zone: [X(o.dbp - 15), y + 22]};
   }
-  window.MSKCUT = {xr, sec, secInfo, joint, gauge};
+  // ---- pictures for infection, crystal and soft tissue builds ----
+  const E2 = (c, x, y, rx, ry, fill, stroke, lw, rot) => { c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1.5; c.stroke(); } };
+  const rnd = seed => { let s = 0; for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
+  // fluid(c, o) joint fluid under the microscope. o = {kind: 'septic'|'gout'|'pseudo'|'pji'|'clear', wbc (cells per microliter), germs}
+  function fluid(c, o) {
+    const r = rnd('fl' + o.kind), A = {}, n = Math.round(Math.min(90, 6 + Math.sqrt(o.wbc || 500) / 4.2)), pol = o.kind === 'gout' || o.kind === 'pseudo';
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360); c.save(); c.beginPath(); c.arc(320, 180, 170, 0, TAU); c.clip(); c.fillStyle = pol ? '#7a2f6a' : '#efe6d2'; c.fillRect(0, 0, 640, 360);
+    for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 158, x = 320 + Math.cos(a) * d, y = 180 + Math.sin(a) * d; E2(c, x, y, 11, 11, pol ? 'rgba(235,215,235,.8)' : '#e9c6d8', pol ? '#c9a6c9' : '#b888a8', 1.2); for (let j = 0; j < 3; j++) E2(c, x + (j - 1) * 5, y + (j % 2 ? -3 : 3), 3.6, 3.6, pol ? '#5a2a6a' : '#5a3a8a'); if (i === 2) A.cell = [x, y]; }
+    if (o.kind === 'gout') for (let i = 0; i < 16; i++) { const x = 220 + r() * 200, y = 80 + r() * 200, a = r() * Math.PI, L = 26 + r() * 16, par = Math.abs(Math.cos(a - 0.6)) > 0.7; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = par ? '#ffe14a' : '#4aa8ff'; c.beginPath(); c.moveTo(-L, 0); c.lineTo(0, -2.4); c.lineTo(L, 0); c.lineTo(0, 2.4); c.closePath(); c.fill(); c.restore(); if (par && !A.cry) A.cry = [x, y]; if (!par && !A.cry2) A.cry2 = [x, y]; }
+    if (o.kind === 'pseudo') for (let i = 0; i < 14; i++) { const x = 220 + r() * 200, y = 80 + r() * 200, a = r() * Math.PI, par = Math.abs(Math.cos(a - 0.6)) > 0.7; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = par ? '#6ab8ff' : '#e8d86a'; c.globalAlpha = 0.85; c.beginPath(); c.moveTo(-9, -5); c.lineTo(11, -5); c.lineTo(9, 5); c.lineTo(-11, 5); c.closePath(); c.fill(); c.restore(); if (par && !A.cry) A.cry = [x, y]; }
+    if (o.germs) for (let i = 0; i < 7; i++) { const x = 200 + r() * 240, y = 70 + r() * 220; for (let j = 0; j < 7; j++) E2(c, x + (r() - 0.5) * 14, y + (r() - 0.5) * 14, 2.8, 2.8, '#3a1f7a'); if (i === 0) A.germ = [x, y]; }
+    c.restore(); c.strokeStyle = '#3a4a5a'; c.lineWidth = 6; c.beginPath(); c.arc(320, 180, 170, 0, TAU); c.stroke();
+    if (pol) { c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.setLineDash([8, 6]); c.beginPath(); c.moveTo(540 - 50, 300 + 34); c.lineTo(540 + 50, 300 - 34); c.stroke(); c.setLineDash([]); A.axis = [540, 300]; }
+    return A;
+  }
+  // kneecut(c, o) the knee cut front to back. o = {kind: 'septic'|'gout'|'pseudo'|'pji'}
+  function kneecut(c, o) {
+    const A = {}, k = o.kind, r = rnd('kn' + k), FL = {septic: '#c9c26a', pji: '#c9c26a', gout: '#e9e3c2', pseudo: '#e9e3c2'}[k] || '#f0e8b8';
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360);
+    c.fillStyle = '#e8b89a'; c.beginPath(); c.moveTo(150, 0); c.lineTo(470, 0); c.quadraticCurveTo(560, 150, 500, 360); c.lineTo(190, 360); c.quadraticCurveTo(120, 180, 150, 0); c.closePath(); c.fill(); A.skin = [506, 300];
+    if (k !== 'pseudo') { c.fillStyle = 'rgba(230,70,50,.35)'; c.beginPath(); c.ellipse(468, 150, 40, 118, 0, 0, TAU); c.fill(); A.red = [494, 250]; }
+    // joint space swollen with fluid
+    c.fillStyle = FL; c.beginPath(); c.moveTo(300, 20); c.quadraticCurveTo(520, 40, 500, 190); c.quadraticCurveTo(480, 250, 400, 236); c.lineTo(250, 228); c.quadraticCurveTo(200, 180, 240, 120); c.closePath(); c.fill(); c.strokeStyle = k === 'pseudo' ? '#d98f6b' : '#e0503a'; c.lineWidth = 7; c.stroke(); A.fluid = [452, 78]; A.lining = [498, 190];
+    // bones
+    c.fillStyle = '#e6dfc8'; c.beginPath(); c.moveTo(230, 0); c.lineTo(370, 0); c.lineTo(384, 90); c.quadraticCurveTo(400, 170, 320, 176); c.quadraticCurveTo(232, 172, 240, 96); c.closePath(); c.fill(); A.femur = [300, 50];
+    c.beginPath(); c.moveTo(240, 360); c.lineTo(244, 262); c.quadraticCurveTo(250, 214, 320, 212); c.quadraticCurveTo(398, 214, 396, 262); c.lineTo(384, 360); c.closePath(); c.fill(); A.tibia = [310, 320];
+    c.beginPath(); c.ellipse(452, 150, 24, 44, 0.12, 0, TAU); c.fill(); A.patella = [452, 150];
+    // cartilage
+    const cart = (col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(244, 110); c.quadraticCurveTo(240, 174, 320, 178); c.quadraticCurveTo(392, 174, 386, 110); c.stroke(); c.beginPath(); c.moveTo(250, 222); c.quadraticCurveTo(320, 204, 392, 222); c.stroke(); };
+    if (k === 'pji') { c.fillStyle = '#b8c4d0'; c.beginPath(); c.moveTo(236, 104); c.quadraticCurveTo(232, 186, 320, 188); c.quadraticCurveTo(404, 184, 396, 104); c.lineTo(372, 104); c.quadraticCurveTo(372, 160, 320, 162); c.quadraticCurveTo(262, 160, 260, 104); c.closePath(); c.fill(); c.fillRect(246, 214, 150, 12); c.fillRect(308, 226, 24, 70); c.fillStyle = '#f4f4f0'; c.fillRect(250, 198, 142, 16); A.metal = [250, 140]; A.poly = [372, 206]; c.strokeStyle = '#6a8a3a'; c.lineWidth = 4; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(236, 104); c.quadraticCurveTo(232, 186, 320, 188); c.quadraticCurveTo(404, 184, 396, 104); c.stroke(); c.setLineDash([]); A.film = [392, 150]; }
+    else { cart('#8fc7e8', 9); A.cart = [262, 160]; if (k === 'septic') { c.strokeStyle = '#10161c'; c.lineWidth = 9; c.setLineDash([10, 16]); c.beginPath(); c.moveTo(280, 170); c.quadraticCurveTo(330, 184, 380, 150); c.stroke(); c.setLineDash([]); A.eaten = [352, 172]; }
+      if (k === 'pseudo') { c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); c.moveTo(262, 200); c.quadraticCurveTo(320, 190, 380, 200); c.stroke(); A.chondro = [320, 195]; } }
+    for (let i = 0; i < (k === 'septic' || k === 'pji' ? 46 : 22); i++) { const x = 400 + r() * 90, y = 40 + r() * 180; if (k === 'gout') { c.save(); c.translate(x, y); c.rotate(r() * 3); c.fillStyle = '#fff'; c.fillRect(-6, -0.8, 12, 1.6); c.restore(); if (!A.cry) A.cry = [x, y]; } else E2(c, x, y, 2.4, 2.4, k === 'pseudo' ? '#fff' : '#8a8a3a'); }
+    if (k === 'gout') { E2(c, 396, 232, 12, 8, '#fdfdf6', '#c8c8b0', 1.5); A.tophus = [396, 232]; }
+    return A;
+  }
+  // bonecut(c, o) a long bone cut lengthwise with infection inside. o = {kind: 'osteo'|'dfo', days}
+  function bonecut(c, o) {
+    const A = {}, late = (o.days || 5) > 10 || o.kind === 'dfo';
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360); c.fillStyle = '#e8b89a'; c.fillRect(0, 40, 640, 290); c.fillStyle = '#c96a5a'; c.fillRect(0, 76, 640, 218); A.muscle = [60, 96]; A.skin = [60, 54];
+    c.fillStyle = '#e6dfc8'; c.fillRect(0, 130, 640, 110); c.fillStyle = '#f2d9a0'; c.fillRect(0, 152, 640, 66); A.cortex = [90, 141]; A.marrow = [90, 185];
+    c.strokeStyle = '#d98f6b'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 128); c.lineTo(250, 128); c.quadraticCurveTo(340, 70, 440, 128); c.lineTo(640, 128); c.stroke(); c.beginPath(); c.moveTo(0, 242); c.lineTo(640, 242); c.stroke(); A.peri = [560, 128];
+    c.fillStyle = '#c9c26a'; c.beginPath(); c.moveTo(252, 128); c.quadraticCurveTo(340, 74, 438, 128); c.closePath(); c.fill(); A.sub = [345, 108];
+    c.beginPath(); c.ellipse(340, 185, 86, 30, 0, 0, TAU); c.fill(); A.pus = [300, 190];
+    c.fillStyle = '#c9c26a'; c.fillRect(332, 128, 14, 26); A.track = [339, 142];
+    c.fillStyle = 'rgba(230,70,50,.4)'; c.beginPath(); c.ellipse(340, 100, 150, 30, 0, 0, TAU); c.fill();
+    if (late) { c.fillStyle = '#fbfbf2'; c.beginPath(); c.moveTo(360, 176); c.lineTo(400, 172); c.lineTo(406, 190); c.lineTo(366, 196); c.closePath(); c.fill(); c.strokeStyle = '#9a9a8a'; c.lineWidth = 1.5; c.stroke(); A.seq = [384, 184]; c.strokeStyle = '#fbfbf2'; c.lineWidth = 5; c.beginPath(); c.moveTo(244, 122); c.quadraticCurveTo(340, 60, 446, 122); c.stroke(); A.invol = [410, 96]; }
+    if (o.kind === 'dfo') { c.fillStyle = '#10161c'; c.beginPath(); c.moveTo(300, 330); c.lineTo(316, 244); c.lineTo(364, 244); c.lineTo(380, 330); c.closePath(); c.fill(); c.fillStyle = '#c9c26a'; c.fillRect(316, 236, 48, 10); A.ulcer = [340, 300]; A.probe = [340, 240]; c.strokeStyle = '#b8c4d0'; c.lineWidth = 3; c.beginPath(); c.moveTo(352, 352); c.lineTo(342, 242); c.stroke(); }
+    return A;
+  }
+  // deepcut(c, o) skin to muscle with a spreading infection of the deep layer. o = {gas}
+  function deepcut(c, o) {
+    const A = {}, r = rnd('nf');
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360);
+    c.fillStyle = '#e8b89a'; c.fillRect(0, 30, 640, 40); c.fillStyle = '#b06a8a'; c.fillRect(170, 30, 330, 40); A.skin = [60, 50]; A.dusky = [330, 46];
+    for (const x of [250, 380]) { E2(c, x, 30, 26, 12, '#5a3a5a', '#3a2a3a', 2); } A.blister = [250, 26];
+    c.fillStyle = '#f2d98a'; c.fillRect(0, 70, 640, 90); A.fat = [60, 110]; for (let i = 0; i < 60; i++) E2(c, r() * 640, 76 + r() * 78, 9, 7, null, '#d8b85a', 1);
+    c.fillStyle = '#e8e4dc'; c.fillRect(0, 160, 640, 22); c.fillStyle = '#7a7a6a'; c.fillRect(90, 158, 490, 26); A.fascia = [40, 171]; A.dead = [330, 171];
+    c.fillStyle = 'rgba(180,170,120,.8)'; c.fillRect(90, 184, 490, 8); A.dish = [520, 188];
+    c.fillStyle = '#c96a5a'; c.fillRect(0, 192, 640, 168); c.strokeStyle = 'rgba(120,40,30,.5)'; c.lineWidth = 2; for (let y = 214; y < 360; y += 24) { c.beginPath(); c.moveTo(0, y); c.lineTo(640, y); c.stroke(); } A.muscle = [60, 290];
+    for (const x of [200, 430]) { c.strokeStyle = '#3a1a2a'; c.lineWidth = 7; c.beginPath(); c.moveTo(x, 184); c.lineTo(x + 10, 70); c.stroke(); } A.clot = [206, 120];
+    if (o.gas) for (let i = 0; i < 18; i++) { const x = 110 + r() * 440, y = 150 + r() * 50; E2(c, x, y, 5 + r() * 5, 5 + r() * 5, '#10161c', '#6a7a8a', 1.5); if (!A.gas) A.gas = [x, y]; }
+    c.strokeStyle = '#ffb04a'; c.lineWidth = 3; c.setLineDash([8, 6]); for (const [x0, x1] of [[90, 30], [580, 630]]) { c.beginPath(); c.moveTo(x0, 171); c.lineTo(x1, 171); c.stroke(); } c.setLineDash([]); A.spread = [606, 171];
+    return A;
+  }
+  // tear(c, o) a band of fibers between its two anchors. o = {kind: 'lig'|'tendon'|'meniscus', grade: 1|2|3}
+  function tear(c, o) {
+    const A = {}, g = o.grade || 3, r = rnd('tr' + o.kind + g), ten = o.kind === 'tendon';
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360);
+    if (o.kind === 'meniscus') { c.fillStyle = '#e6dfc8'; c.beginPath(); c.moveTo(0, 0); c.lineTo(640, 0); c.lineTo(640, 80); c.quadraticCurveTo(320, 190, 0, 80); c.closePath(); c.fill(); c.fillRect(0, 262, 640, 98); A.femur = [320, 50]; A.tibia = [320, 320];
+      c.strokeStyle = '#8fc7e8'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 84); c.quadraticCurveTo(320, 194, 640, 84); c.stroke(); c.beginPath(); c.moveTo(0, 258); c.lineTo(640, 258); c.stroke(); A.cart = [320, 258];
+      for (const s of [-1, 1]) { const x0 = 320 + s * 300, x1 = 320 + s * 110; c.fillStyle = '#d8cfa8'; c.beginPath(); c.moveTo(x0, 250); c.lineTo(x0, 110); c.quadraticCurveTo(320 + s * 190, 190, x1, 250); c.closePath(); c.fill(); c.strokeStyle = '#a89a6a'; c.lineWidth = 2; c.stroke(); if (s === -1) { A.men = [x0 + 40, 214]; c.fillStyle = 'rgba(224,80,58,.5)'; c.fillRect(x0, 110, 34, 140); A.redz = [x0 + 16, 150]; c.strokeStyle = '#10161c'; c.lineWidth = g >= 3 ? 7 : 4; c.beginPath(); if (g === 1) { c.moveTo(x0 + 60, 226); c.lineTo(x0 + 110, 236); } else if (g === 2) { c.moveTo(x0 + 70, 178); c.lineTo(x0 + 76, 250); } else { c.moveTo(x0 + 30, 200); c.lineTo(x0 + 150, 240); } c.stroke(); A.tear = [x0 + (g === 3 ? 90 : 74), g === 1 ? 232 : 220]; } }
+      return A; }
+    c.fillStyle = '#e6dfc8'; c.beginPath(); c.moveTo(0, 90); c.lineTo(110, 110); c.quadraticCurveTo(150, 180, 110, 250); c.lineTo(0, 270); c.closePath(); c.fill(); A.boneA = [50, 180];
+    if (ten) { c.fillStyle = '#c96a5a'; c.beginPath(); c.moveTo(640, 80); c.lineTo(520, 110); c.quadraticCurveTo(470, 180, 520, 250); c.lineTo(640, 280); c.closePath(); c.fill(); A.muscle = [580, 180]; } else { c.beginPath(); c.moveTo(640, 90); c.lineTo(530, 110); c.quadraticCurveTo(490, 180, 530, 250); c.lineTo(640, 270); c.closePath(); c.fill(); A.boneB = [590, 180]; }
+    const x0 = 124, x1 = ten ? 500 : 510, gap = g === 3 ? (ten ? 70 : 40) : 0, mid = ten ? 250 : 320, N = 14;
+    for (let i = 0; i < N; i++) { const y = 128 + i * 8, torn = g === 3 || (g === 2 && i > 3 && i < 11), j = (r() - 0.5) * 22; c.strokeStyle = i % 2 ? '#f4ecd0' : '#e2d6ac'; c.lineWidth = 6; c.lineCap = 'round';
+      if (!torn) { c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); if (g === 1 && i % 3 === 0) { c.strokeStyle = '#e0503a'; c.lineWidth = 2; c.beginPath(); c.moveTo(mid - 14 + j, y - 3); c.lineTo(mid + 6 + j, y + 3); c.stroke(); if (!A.micro) A.micro = [mid + j, y]; } }
+      else { const a = mid - gap / 2 - 8 + j, b = mid + gap / 2 + 8 + j; c.beginPath(); c.moveTo(x0, y); c.lineTo(a, y); c.quadraticCurveTo(a + 8, y + (r() - 0.5) * 16, a + 4, y + (r() - 0.5) * 10); c.stroke(); c.beginPath(); c.moveTo(x1, y); c.lineTo(b, y); c.quadraticCurveTo(b - 8, y + (r() - 0.5) * 16, b - 4, y + (r() - 0.5) * 10); c.stroke(); } }
+    c.lineCap = 'butt'; A.band = [ten ? 420 : 430, 124];
+    if (g >= 2) { c.fillStyle = 'rgba(200,40,40,.55)'; c.beginPath(); c.ellipse(mid, 182, 30 + gap / 2, g === 3 ? 66 : 40, 0, 0, TAU); c.fill(); A.blood = [mid, 236]; A.gap = [mid, 180]; }
+    c.strokeStyle = '#6fd3ff'; c.lineWidth = 2; for (const s of [-1, 1]) { const x = 320 + s * 250; c.beginPath(); c.moveTo(320 + s * 190, 312); c.lineTo(x, 312); c.stroke(); c.beginPath(); c.moveTo(x, 312); c.lineTo(x - s * 12, 306); c.lineTo(x - s * 12, 318); c.closePath(); c.fillStyle = '#6fd3ff'; c.fill(); } A.pull = [320, 312];
+    return A;
+  }
+  window.MSKCUT = {xr, sec, secInfo, joint, gauge, fluid, kneecut, bonecut, deepcut, tear};
 })();
