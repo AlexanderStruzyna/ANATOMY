@@ -3,7 +3,7 @@
 // device is delivered up a catheter and clamps the septum. The septum is measured on the mesh, on the four-chamber plane, so
 // that view slices straight through the middle of the hole.
 import {THREE, S, U, get} from './core.js?v=384';
-import {OV as X} from './extras.js?v=384';
+import {OV as X} from './extras.js?v=441';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), L = k => V(...S.lmk[k]);
 const PLANES = () => window.__X3D.clip;

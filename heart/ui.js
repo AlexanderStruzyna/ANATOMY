@@ -1,5 +1,5 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=384';
-import * as LES from './lesion3d.js?v=384';
+import * as LES from './lesion3d.js?v=441';
 import * as __C from './core.js?v=384'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=384';
 import {RX, DX} from './explain.js?v=384';
@@ -9,10 +9,10 @@ window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=384';
-import * as DV2 from './devices2.js?v=384';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=384';
-import * as FLOW from './flow.js?v=384';
+import * as EX from './extras.js?v=441';
+import * as DV2 from './devices2.js?v=441';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=441';
+import * as FLOW from './flow.js?v=441';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=384';
 import {IMG} from './images.js?v=175i1';
 import {STUDY} from './study.js?v=403';
@@ -20,7 +20,7 @@ import * as L3 from './leads3d.js?v=384';
 import {PEARL, together} from './pearls.js?v=384';
 import {LEADDIR, leadOf} from './rhythm.js?v=384';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=384';
-import * as CL from './clot.js?v=384';
+import * as CL from './clot.js?v=441';
 import * as HS from './sounds.js?v=403';
 import * as DRP from './drips.js?v=384';
 
@@ -1784,6 +1784,7 @@ function buildDefects() {
     defTags.push({g, tag:e, at:() => { if (g.userData.at) return g.userData.at; const b = new THREE.Box3().setFromObject(ms[0]); return b.getCenter(new THREE.Vector3()); }}); };
   for (const [k, col, name] of DEFECTS) add(X[k], col, name);
   for (const [k, g] of Object.entries(X.clot || {})) add(g, 0xff4a3d, 'Clot (' + k.toUpperCase() + ')');
+  for (const [k, g] of Object.entries(X.peSide || {})) add(g, 0xff4a3d, k === 'L' ? 'Clot, left lung artery' : 'Clot, right lung artery');
 }
 function defectFrame() {
   if (!defTags.length) buildDefects();
