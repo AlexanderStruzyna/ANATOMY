@@ -751,8 +751,13 @@ export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers')
 export function applyLayers() {
   // focus mode (S.iso = set of vessel keys): only those vessels, a faint skeleton for orientation, and any part layers in S.isoKeep
   const iso = S.iso, keep = S.isoKeep || new Set(['bone']);
-  for (const p of S.parts) if (p.mesh) p.mesh.visible = !!S.layer[p.layer] && !(p.c === 'skin' && S.see === 2) && (!iso || (keep.has(p.layer) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
-  for (const ob of S.ves) ob.mesh.visible = !!S.layer[ob.layer] && (!iso || iso.has(ob.k));
+  const cover = !!S.woundOn && S.see === 0 && !iso;   // see below
+  for (const p of S.parts) if (p.mesh) p.mesh.visible = (!cover || p.c === 'skin') && !!S.layer[p.layer] && !(p.c === 'skin' && S.see === 2) && (!iso || (keep.has(p.layer) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
+  // a surgical wound looked at on solid skin (built cases): nothing under the skin is drawn, because the limb vessels lie close
+  // enough to the surface of this skin model to poke through it
+  for (const ob of S.ves) ob.mesh.visible = !cover && !!S.layer[ob.layer] && (!iso || iso.has(ob.k));
+  if (lesGroup) lesGroup.visible = !cover; for (const g of Object.values(S.dev || {})) if (g) g.visible = !cover;
+  window.__anat3dCover = cover;   // read by anat3d.js: the extra 3D parts are hidden too
   MAT.bone.opacity = iso ? 0.13 : 0.32; MAT.cart.opacity = iso ? 0.14 : 0.4;
   // skin: 0 solid, 1 see-through, 2 hidden
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;

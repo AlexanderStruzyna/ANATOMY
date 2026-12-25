@@ -1,18 +1,19 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=384';
+import * as C from './core.js?v=428';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, infoFor} from './info.js?v=384';
 import {CASES, GROUPS, caseById} from './cases.js?v=403';
+import {setWounds} from './wound.js?v=428';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 import {DEV, DEV_GROUPS} from './devices.js?v=384';
-import {initDevBest, devBest, devExit} from './devbest.js?v=384';
-import {drawXsec, stopXsec} from './xsec.js?v=384';
+import {initDevBest, devBest, devExit} from './devbest.js?v=428';
+import {drawXsec, stopXsec} from './xsec.js?v=428';
 import {playDoppler, dopplerKind} from './audio.js?v=384';
-import {initTreat} from './treat.js?v=403';
-import {initQuiz} from './quiz.js?v=403';
+import {initTreat} from './treat.js?v=428';
+import {initQuiz} from './quiz.js?v=428';
 import {partInfo} from './parts.js?v=384';
 import {IMG, IMGV} from './images.js?v=384';
 const {S, THREE} = C;
@@ -248,7 +249,7 @@ function focusOn(keys, o = {}) {
   focusBar();
 }
 function unfocus(quiet) { C.setIso(null); UI.focus = null; focusBar();
-  const c = UI.case; if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
+  const c = UI.case; if (c && c.wounds && UI.wounds?.length && !quiet) { C.setSee(0); syncSkin(); } else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
 UI.unfocus = q => unfocus(q); UI.goView = (k, keep) => goView(k, keep);
 UI.focusProblem = () => { const c = UI.case; if (!c) return false; const f = caseFocus(c); if (!f) return false;
   const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, wins:f.wins, dir:v?.d, why:c.n}); return true; };
@@ -320,7 +321,7 @@ UI.labelMode = 'auto';
 function updLabels() {
   const host = $('#labels'); const want = new Set(); const c = UI.case, mode = UI.labelMode;
   const lesK = new Set((c?.les || []).map(l => l.v).filter(k => S.vk[k]));
-  if (mode !== 'off') {
+  if (mode !== 'off' && !(mode === 'auto' && UI.wounds?.length && S.see === 0)) {   // a wound seen on solid skin: no vessel names over it
     if (c && mode === 'auto') { for (const k of lesK) want.add(k); for (const k of S.hl) if (want.size < 4) want.add(k); }
     else { if (UI.focus) { for (const k of UI.focus.core) want.add(k); for (const k of UI.focus.keys) if (want.size < 16) want.add(k); } else for (const k of LBL[UI.view] || LBL.body) want.add(k); for (const k of S.hl) want.add(k); }
   }
@@ -569,22 +570,33 @@ export function loadCase(id, opts = {}) {
   C.clearDevices(); varicesOn = false;
   S.global = c?.glob ? {...c.glob} : {};
   S.shock = {mottle:0, pale:0, flush:0, cyan:0, ...(c?.shock || {})};
-  S.skinFx = buildSkinFx(c?.skin);
-  if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); }   // show mottling, swelling and bruising
+  // surgical wounds (built cases): drawn on the skin, which is then shown solid; the skin round them can be red or bruised
+  const wi = setWounds(c?.wounds); UI.wounds = wi; S.woundOn = wi.length > 0;
+  let sk = c?.skin;
+  if (wi.length) { const w0 = wi.find(x => x.w.red || x.w.bruise) || wi[0]; sk = {...(sk || {})}; if (w0.w.red) sk.red = [...w0.mid, w0.w.red]; if (w0.w.bruise) sk.bruise = [...w0.mid, w0.w.bruise]; if (w0.w.swell) sk.lump = [...w0.mid, w0.w.swell[0], w0.w.swell[1]];
+    // frame every wound; when they are far apart (groin and knee) frame the one the case is about
+    const far = wi.length > 1 && Math.abs(wi[0].mid[1] - wi[1].mid[1]) > 18, fr = far ? [w0] : wi;
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const x of fr) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], x.lo[i]); hi[i] = Math.max(hi[i], x.hi[i]); }
+    const pad = Math.max(2.2, (hi[1] - lo[1]) * 0.12), n = fr[0].n; VIEWS._w = {n:'The wound', b:[[lo[0] - pad, lo[1] - pad, lo[2] - pad], [hi[0] + pad, hi[1] + pad, hi[2] + pad]], d:c.wdir || [n[0] * 0.9, 0.12, n[2] * 0.9 + 0.35]}; }
+  S.skinFx = buildSkinFx(sk);
+  if (wi.length) { if (S.iso) unfocus(true); C.setSee(0); syncSkin(); }
+  else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); }   // show mottling, swelling and bruising
   const cf = c?.cor || [1, 1, 1]; for (let i = 0; i < 3; i++) C.CORF[i] = cf[i];
   const lf = c?.lobe || [1, 1, 1, 1, 1, 1]; for (let i = 0; i < 6; i++) C.LOBEF[i] = lf[i];
   C.setLesions(c?.les || []);
   for (const d of c?.dev || []) C.addDevice(d, DEV[d]);
+  for (const [k, sp] of Object.entries(c?.devx || {})) C.addDevice(k, sp);   // a built case's own repair (patch, bypass, graft)
   if (c?.emb) C.addDevice('emboli', {items:c.emb.map(e => ({sphere:e, mat:'clot'}))});
   if (c?.air) C.addDevice('air', {items:[[-1.6, 123.6, 12.4, 0.55], [-1.2, 123.0, 13.0, 0.4], [0.8, 122.0, 15.0, 0.45], [1.4, 126.8, 14.0, 0.35]].map(s => ({sphere:s, mat:'balloon'}))});
   if (c?.varices) addVarices();
+  if (wi.length) C.applyLayers();
   S.arrest = false;
   setVitals(c ? c.v : {hr:76, sbp:122, dbp:74, spo2:98, rr:15, t:36.9, cvp:7, lac:1.1, uop:60});
-  UI.caseHl = c?.hl || []; C.setHighlight(UI.caseHl);
+  UI.caseHl = c?.hl || []; C.setHighlight(wi.length ? [] : UI.caseHl);   // a wound is looked at on solid skin: nothing lit through it
   $('#chip').textContent = c ? c.n : ''; document.body.classList.toggle('case', !!c);
   if (S.iso) unfocus(true);
-  if (!opts.keepView) goView(c?.view || 'body');
-  if (c && !opts.keepView && !opts.noFocus) UI.focusProblem(); else focusBar();
+  if (!opts.keepView) goView(wi.length ? '_w' : c?.view || 'body');
+  if (c && !opts.keepView && !opts.noFocus && !wi.length) UI.focusProblem(); else focusBar();
   keyBox(); gradePulses(); renderCase(); renderPulses();
   if (c && !opts.quiet) look(c);
   else $('#look').classList.remove('on');
@@ -592,14 +604,22 @@ export function loadCase(id, opts = {}) {
   document.dispatchEvent(new CustomEvent('case', {detail:c}));
 }
 UI.loadCase = loadCase;
+// built cases (../casebuild.js + buildkit.js): one home-made case at a time lives in CASES and opens like any other
+window.__simBuild = {wounds: () => (UI.wounds || []).map(w => ({len: w.len, staples: w.staples, gap: w.w.gap || null, tag: w.w.tag || ''})), put(c) { for (let i = CASES.length - 1; i >= 0; i--) if (CASES[i].built) CASES.splice(i, 1); CASES.push(c); }, load(id) { selTab('cases'); loadCase(id); const el = $('#caseBody'); if (el) el.scrollIntoView({block:'start'}); },
+  cur:() => UI.caseId, list() { selTab('cases'); }, ready:() => !!S.skin && S.ves.length > 0};
 function buildSkinFx(sk) {
   if (!sk) return {};
   const fx = {...sk};
+  let reg = null;
   if (sk.swell) {
     const pos = S.skin.geo.attributes.position.array;
-    const R = {legR:[[-16, 0], [0, 45]], legL:[[0, 0], [16, 45]], armR:[[-33, 82], [-18, 112]], armL:[[18, 82], [33, 112]]}[sk.swell]; if (!R) return fx;
-    fx.swell = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; const cy = (R[0][1] + R[1][1]) / 2, hy = (R[1][1] - R[0][1]) / 2; return 0.45 * Math.max(0, 1 - ((y - cy) / hy) ** 2); };
+    const R = {legR:[[-16, 0], [0, 45]], legL:[[0, 0], [16, 45]], armR:[[-33, 82], [-18, 112]], armL:[[18, 82], [33, 112]]}[sk.swell];
+    if (R) reg = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; const cy = (R[0][1] + R[1][1]) / 2, hy = (R[1][1] - R[0][1]) / 2; return 0.45 * Math.max(0, 1 - ((y - cy) / hy) ** 2); };
   }
+  // a lump under a wound (a collection of blood or fluid): [x, y, z, radius, height]
+  const L = sk.lump, pos2 = S.skin.geo.attributes.position.array;
+  const lump = L ? i => { const d = Math.hypot(pos2[i * 3] - L[0], pos2[i * 3 + 1] - L[1], pos2[i * 3 + 2] - L[2]); return d < L[3] ? L[4] * (0.5 + 0.5 * Math.cos(Math.PI * d / L[3])) : 0; } : null;
+  if (reg || lump) fx.swell = i => (reg ? reg(i) : 0) + (lump ? lump(i) : 0); else delete fx.swell;
   return fx;
 }
 function addVarices() {
@@ -785,7 +805,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=384').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=428').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

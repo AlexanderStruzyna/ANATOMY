@@ -97,14 +97,14 @@
     const kids = [...pane.children];
     if (C.split) {                                              // blood
       const hr = kids.findIndex(k => k.tagName === 'HR');
-      kids.forEach((k, i) => { const v = k.classList.contains('sdock') ? 'dock' : hr < 0 ? 'list' : i < hr ? 'case' : 'list'; if (k.dataset.ct !== v) k.dataset.ct = v; });
+      kids.forEach((k, i) => { const v = k.classList.contains('sdock') ? 'dock' : k.classList.contains('cbx') ? 'list' : hr < 0 ? 'list' : i < hr ? 'case' : 'list'; if (k.dataset.ct !== v) k.dataset.ct = v; });
       if (hr >= 0) kids.forEach(k => { if (k.matches(EXTRA)) k.dataset.ct = 'case'; });
       return;
     }
     for (const k of kids) {
       let v = '';
       if (k.classList.contains('sdock')) v = 'dock';
-      else if (k.matches(C.list)) v = 'list';
+      else if (k.matches(C.list) || k.classList.contains('cbx')) v = 'list';   // .cbx = the 🧱 Build a case section (../casebuild.js)
       else if (C.kase === '*' || k.matches(C.kase) || k.matches(EXTRA)) v = 'case';
       if (v) { if (k.dataset.ct !== v) k.dataset.ct = v; } else if (k.dataset.ct) delete k.dataset.ct;
     }

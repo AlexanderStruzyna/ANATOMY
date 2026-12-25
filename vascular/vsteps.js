@@ -10,7 +10,7 @@
 'use strict';
 const W = 600, H = 340, TAU = Math.PI * 2;
 let TX = {};
-import('./tx.js?v=403').then(m => { TX = m.TX || {}; }).catch(() => {});
+import('./tx.js?v=428').then(m => { TX = m.TX || {}; }).catch(() => {});
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -90,6 +90,7 @@ function build(c) {
   const st = [];
   const vit = c.v || {};
   st.push({k:'pt', t:'The patient', txt:c.story, anim:'monitor', vit, cam:'focus'});
+  for (const x of c.xsteps || []) st.push({k:'own', t:x.t, txt:x.txt, list:x.list, anim:'own', draw:x.draw, cam:'focus'});   // a built case's own drawings (buildkit.js)
   if (l) {
     const others = (c.les || []).filter(x => x !== l && S.vk[x.v]).map(x => `${leg(x) ? 'widened vein' : {sten:'narrowing', occl:'block', clot:'clot', aneur:'aneurysm', dissect:'dissection', spasm:'spasm', bleed:'bleeding', compress:'compression', comp:'compression', rev:'reversed flow'}[x.t] || x.t} in the ${short(S.vk[x.v].name).toLowerCase()}`);
     st.push({k:'where', t:'Where the problem is', txt:`The main problem is in the ${esc(ob.name.toLowerCase())}.` + (others.length > 4 ? ` The same happens in ${others.length} other vessels.` : others.length ? ` Also: ${esc(others.join('; '))}.` : '') + ' The route shows how blood gets there' + (kind === 'a' ? ' from the heart.' : ' and back to the heart.'), anim:'route', l, cam:'lesion'});
@@ -724,7 +725,8 @@ function frame(now) {
   const t = performance.now() / 1000 * (paused ? 0 : 1) + (paused ? (st._tp ||= performance.now() / 1000) : 0); if (!paused) st._tp = 0;
   HR = (cs.v && cs.v.hr) || 76; st.tt = stT; st._dt = paused ? 0 : dt;
   try {
-    if (st.anim === 'monitor') drawMonitor(st.vit, t);
+    if (st.anim === 'own') { ctx.save(); ctx.scale(W / 640, H / 363); st.draw(ctx, 640, 363, t); ctx.restore(); }
+    else if (st.anim === 'monitor') drawMonitor(st.vit, t);
     else if (st.anim === 'route') drawRoute(st, t);
     else if (st.scene && ['vessel', 'down', 'tx'].includes(st.anim) && drawOwn(st, t)) { if (st.anim === 'tx' && follow && st.scene === 'valve') { const [a, b] = st.frac; lesionScale(1 - lerp(a, b, ease(clamp((stT - 0.6) / 5))) * 0.96); } }
     else if (st.anim === 'vessel') { const g = ease(clamp(stT / 5)); drawVessel({type:st.type, kind:st.kind, g, labels:LAB, embolus:st.type === 'clotV' && g > 0.95, compName:compName(cs)}, t, paused ? 0 : dt); if (follow) lesionScale(0.05 + 0.95 * g); }

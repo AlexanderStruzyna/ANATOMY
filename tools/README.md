@@ -93,3 +93,24 @@ Three checks live in `tools/surgery/` and run inside a Playwright page that load
 - `body.js`: one skin scan reshaped by `who` in the case's `base` (man, woman, child, teen, heavy, old), plus `top` (1 sports top, 2 T-shirt), `hair` color and `cut` (1 short, 2 long, 3 fringe). Painting uses the resting shape (`p0`), so rashes follow the body.
 - `info.js`: part cards, healthy lessons, labels per view. `qx.js`: questions. Differentials: `tools/ddx/src/senses.txt`.
 - After adding cases: `node tools/crosslink/build-index.js senses`, `node tools/ddx/build.js`, update the home card count.
+
+## Case builder (casebuild.js + `<sim>/buildkit*.js`)
+
+"🧱 Build a case" unfolds inside the Cases tab (never a pop-up). The shared part is `casebuild.js` (form, the reader
+for loosely typed descriptions, the patient, the result box with reports, cutaway and patient notes, `?build=` links).
+Each simulator adds:
+
+- `<sim>/buildkit.js`: sets `window.CASEBUILD_KIT = {title, intro, examples, fields(spec), fit, name, make, reports, cut, notes}`.
+  `make()` returns a case in that simulator's OWN case format, so the 3D model, Step by step, the monitor and the
+  treatments follow it with no special code. The header of `casebuild.js` lists the field types.
+- a hook in its `ui.js`: `window.__simBuild = {put(case), load(id), cur(), list(), ready()}`.
+- in `index.html`: the kit scripts, then `../casebuild.js` with `data-sim`, `data-pane`, `data-before`, `data-title`.
+
+Vascular: `buildkit.js` (operations, closures, complications, vessel problems, all the text), `wound.js` (incisions and
+closures drawn on the skin from a case's `wounds` list), `buildkit2.js` (picture drawing: CT slices, duplex, X-ray),
+`buildkit3.js` (cutaways), `buildkit4.js` (report text). A case with `wounds` is shown on solid skin with nothing under
+it (`S.woundOn` in core.js, `window.__anat3dCover` for anat3d.js).
+
+Check after any change: `/mnt/project-files/case-tools/build-sweep.js <sim> all` builds every combination the form offers,
+runs every report and cutaway drawing and prints text with `undefined`/`NaN`, marks off the picture and page errors.
+`build-gallery.js <sim> <out> <list.json>` saves the pictures of chosen builds for looking at.
