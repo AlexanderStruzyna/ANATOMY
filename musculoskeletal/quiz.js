@@ -5,7 +5,7 @@ import * as C from './core.js?v=282';
 import * as FX from './fx.js?v=405';
 import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=405';
 import {INFO} from './anatomy.js?v=282';
-import {STRUCT} from './struct.js?v=282';
+import {STRUCT} from './struct.js?v=458';
 import {BANK} from './quizbank.js?v=384';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
