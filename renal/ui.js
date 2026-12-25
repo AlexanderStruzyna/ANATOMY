@@ -307,7 +307,11 @@ function buildCases() {
 }
 
 window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
+// case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and changes its fields while it is open
+window.__simBuild = {ready: () => true, get: id => caseById(id), cur: () => UI.caseId, list: () => CASES.map(c => c.id),
+  load(id) { selTab('cases'); loadCase(id); }};
 export function loadCase(id, opt = {}) {
+  window.__cbLeave && window.__cbLeave();
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = caseById(id); if (!c) return;
   UI.caseId = id; UI.case = c; document.body.classList.add('case'); closeSteps();
