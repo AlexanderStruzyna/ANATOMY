@@ -92,5 +92,71 @@
     if (k > 0.5 && !o.hole) for (const x of [214, 426]) arrow([[x, 290], [x, 250 - lift * 0.5]], '#ffd27f');
     return {cornea: [320, 122], iris: [222, 240 - lift * 0.5], lens: [320, 296], drain: [166, 226], cil: [150, 264], pupil: [320, 240], hole: o.hole ? [211, 236 - lift * 0.4] : null, back: [214, 286], drain2: [474, 226]};
   }
-  window.SENCUT = {skin, mole, throat, strip, drum, angle};
+  // eyefront(c, o) the eye from the front. o = {kind: 'viral'|'bact'|'allergic'|'uveitis'|'ulcer'|'abrasion'|'preseptal'|'orbital'}
+  function eyefront(c, o) {
+    bg(c); const k = o.kind, A = {}, r = rnd(7 + k.length), dif = k === 'viral' || k === 'bact' || k === 'allergic', swl = k === 'preseptal' || k === 'orbital';
+    el(c, 320, 180, 300, 170, '#e3b99a'); A.lid = [120, 80];
+    if (swl) { el(c, 320, 150, 250, 120, '#d8706a'); A.swollen = [140, 130]; }
+    c.save(); c.beginPath(); c.moveTo(70, 190); c.quadraticCurveTo(320, swl ? 110 : 30, 570, 190); c.quadraticCurveTo(320, swl ? 270 : 330, 70, 190); c.closePath(); c.clip();
+    c.fillStyle = '#f6f3ee'; c.fillRect(0, 0, 640, 360);
+    // redness: spread over the white (conjunctivitis) or a ring at the cornea edge (uveitis, ulcer)
+    c.strokeStyle = 'rgba(214,52,44,.75)'; c.lineWidth = 2.2;
+    if (dif || k === 'orbital') for (let i = 0; i < 90; i++) { const a = r() * TAU, d0 = 150 + r() * 130, d1 = 104 + r() * 20; c.beginPath(); c.moveTo(320 + Math.cos(a) * d0, 180 + Math.sin(a) * d0 * 0.6); c.quadraticCurveTo(320 + Math.cos(a + 0.1) * (d0 + d1) / 2, 180 + Math.sin(a + 0.1) * (d0 + d1) / 2 * 0.8, 320 + Math.cos(a) * d1, 180 + Math.sin(a) * d1); c.stroke(); }
+    if (k === 'uveitis' || k === 'ulcer' || k === 'abrasion') { const g = c.createRadialGradient(320, 180, 96, 320, 180, 170); g.addColorStop(0, 'rgba(190,30,60,.85)'); g.addColorStop(1, 'rgba(190,30,60,0)'); c.fillStyle = g; c.fillRect(0, 0, 640, 360); A.flush = [440, 180]; } else if (dif) A.red = [500, 190];
+    if (k === 'allergic') { c.fillStyle = 'rgba(255,230,200,.5)'; c.beginPath(); c.ellipse(320, 180, 240, 130, 0, 0, TAU); c.fill(); A.chem = [520, 150]; }
+    el(c, 320, 180, 96, 96, '#6b4a2c'); for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; c.strokeStyle = 'rgba(40,24,10,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(320 + Math.cos(a) * 34, 180 + Math.sin(a) * 34); c.lineTo(320 + Math.cos(a) * 94, 180 + Math.sin(a) * 94); c.stroke(); } A.iris = [380, 130];
+    const pr = k === 'uveitis' ? 20 : 34; if (k === 'uveitis') { c.fillStyle = '#0a0a0a'; c.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * TAU, rr = pr + (i % 8 === 0 ? -5 : i % 8 === 4 ? 3 : 0); c.lineTo(320 + Math.cos(a) * rr, 180 + Math.sin(a) * rr); } c.fill(); } else el(c, 320, 180, pr, pr, '#0a0a0a'); A.pupil = [320, 180];
+    if (k === 'uveitis') { c.fillStyle = 'rgba(240,240,230,.22)'; c.beginPath(); c.arc(320, 180, 96, 0, TAU); c.fill(); for (let i = 0; i < 16; i++) el(c, 290 + r() * 60, 210 + r() * 50, 3, 3, '#f4efe0'); A.kp = [320, 240]; }
+    if (k === 'ulcer') { c.fillStyle = 'rgba(235,235,225,.45)'; c.beginPath(); c.arc(320, 180, 96, 0, TAU); c.fill(); el(c, 352, 160, 22, 18, '#f4f0e2'); ring(c, 352, 160, 30, 26, 'rgba(240,240,230,.5)', 8); A.ulcer = [352, 160]; c.fillStyle = '#f2ecc0'; c.beginPath(); c.moveTo(250, 250); c.quadraticCurveTo(320, 288, 390, 250); c.quadraticCurveTo(320, 262, 250, 250); c.fill(); A.hypo = [320, 264]; }
+    if (k === 'abrasion') { c.fillStyle = 'rgba(120,255,120,.75)'; c.beginPath(); c.moveTo(296, 140); c.lineTo(350, 150); c.lineTo(342, 186); c.lineTo(300, 176); c.closePath(); c.fill(); A.stain = [322, 162]; }
+    if (k === 'bact') { c.fillStyle = '#e6dc8a'; c.beginPath(); c.moveTo(120, 214); c.quadraticCurveTo(320, 322, 520, 214); c.quadraticCurveTo(320, 296, 120, 214); c.fill(); el(c, 110, 200, 16, 10, '#e6dc8a'); A.pus = [320, 300]; }
+    if (k === 'viral') { c.fillStyle = 'rgba(200,225,245,.6)'; c.beginPath(); c.moveTo(130, 216); c.quadraticCurveTo(320, 318, 510, 216); c.quadraticCurveTo(320, 300, 130, 216); c.fill(); A.water = [320, 302]; }
+    el(c, 290, 150, 12, 8, 'rgba(255,255,255,.7)', -0.5);
+    c.restore(); c.strokeStyle = '#8a5a48'; c.lineWidth = 5; c.beginPath(); c.moveTo(70, 190); c.quadraticCurveTo(320, swl ? 110 : 30, 570, 190); c.quadraticCurveTo(320, swl ? 270 : 330, 70, 190); c.stroke();
+    if (k === 'orbital') { c.strokeStyle = '#6fd3ff'; c.lineWidth = 3; for (const [x0, x1] of [[236, 196], [404, 444]]) { c.beginPath(); c.moveTo(x0, 180); c.lineTo(x1, 180); c.stroke(); c.beginPath(); c.moveTo(x0 - 8, 172); c.lineTo(x0 + 8, 188); c.moveTo(x0 + 8, 172); c.lineTo(x0 - 8, 188); c.stroke(); } A.stuck = [426, 180]; }
+    return A;
+  }
+  // fundus(c, o) the back of the eye through the pupil. o = {det: 0 to 1 share detached (from above), mac: macula off, tear}
+  function fundus(c, o) {
+    bg(c); const A = {}, d = o.det == null ? 0.4 : o.det, r = rnd(31);
+    c.save(); c.beginPath(); c.arc(320, 180, 170, 0, TAU); c.clip(); const g = c.createRadialGradient(320, 180, 20, 320, 180, 180); g.addColorStop(0, '#e8703a'); g.addColorStop(1, '#a83a1c'); c.fillStyle = g; c.fillRect(0, 0, 640, 360);
+    el(c, 236, 180, 26, 30, '#f8e0a0'); A.disc = [236, 180]; el(c, 380, 184, 30, 26, 'rgba(120,30,10,.55)'); el(c, 380, 184, 6, 6, '#7a1a08'); A.mac = [380, 184];
+    const ves = (col, w, dy) => { for (const s of [-1, 1]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(236, 180); c.bezierCurveTo(260, 180 + s * (70 + dy), 380, 180 + s * (120 + dy), 500, 180 + s * (90 + dy)); c.stroke(); c.beginPath(); c.moveTo(236, 180); c.bezierCurveTo(220, 180 + s * 80, 180, 180 + s * 110, 150, 180 + s * (120 + dy)); c.stroke(); } };
+    ves('#7a1418', 5, 0); ves('#d8362a', 3, 14); A.vessel = [440, 268];
+    // detached retina: a gray, wrinkled sheet coming down from the top right
+    const yb = 10 + d * 330; c.fillStyle = 'rgba(190,196,200,.88)'; c.beginPath(); c.moveTo(150, 0); c.lineTo(640, 0); c.lineTo(640, yb + 40); for (let x = 640; x >= 150; x -= 20) c.lineTo(x, yb + 40 - (640 - x) * 0.34 + Math.sin(x / 22) * 9); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(110,118,124,.8)'; c.lineWidth = 2; for (let i = 0; i < 6; i++) { const y0 = 20 + i * (yb / 6); c.beginPath(); for (let x = 200; x <= 520; x += 16) { const y = y0 - (520 - x) * 0.2 + Math.sin(x / 26 + i) * 8; x === 200 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); } A.det = [440, Math.max(40, yb * 0.5)]; A.edge = [330, yb - 62 + 36];
+    if (o.tear !== 0) { c.fillStyle = '#c8421c'; c.beginPath(); c.moveTo(430, 52); c.quadraticCurveTo(452, 30, 474, 52); c.quadraticCurveTo(452, 46, 430, 52); c.fill(); c.strokeStyle = '#f0f0f0'; c.lineWidth = 2; c.stroke(); A.tear = [452, 44]; }
+    c.restore(); ring(c, 320, 180, 170, 170, '#3a4a5a', 6);
+    return A;
+  }
+  // wheal(c, o) skin block during an allergic reaction, with the airway beside it. o = {sev: 0 hives only, 1 anaphylaxis, 2 shock}
+  function wheal(c, o) {
+    bg(c); const A = {}, s = o.sev || 0, r = rnd(53);
+    c.fillStyle = '#f0c8a8'; c.fillRect(20, 120, 360, 200); c.fillStyle = '#f6d9c0'; c.beginPath(); c.moveTo(20, 120); c.lineTo(110, 120); c.quadraticCurveTo(200, 60, 290, 120); c.lineTo(380, 120); c.lineTo(380, 150); c.lineTo(20, 150); c.closePath(); c.fill(); c.strokeStyle = '#c98a6a'; c.lineWidth = 3; c.beginPath(); c.moveTo(20, 120); c.lineTo(110, 120); c.quadraticCurveTo(200, 60, 290, 120); c.lineTo(380, 120); c.stroke(); A.wheal = [200, 96]; A.epi = [50, 134];
+    c.fillStyle = 'rgba(160,210,255,.55)'; c.beginPath(); c.ellipse(200, 150, 96, 40, 0, 0, TAU); c.fill(); A.fluid = [150, 156];
+    c.strokeStyle = '#d8362a'; c.lineWidth = 12; c.beginPath(); c.moveTo(20, 250); c.bezierCurveTo(120, 220, 280, 280, 380, 240); c.stroke(); c.strokeStyle = '#ff8a7a'; c.lineWidth = 5; c.stroke(); A.vessel = [340, 250];
+    for (let i = 0; i < 6; i++) { const x = 60 + i * 56, y = 205 + (i % 2) * 14; el(c, x, y, 13, 11, '#8a5ac8'); for (let j = 0; j < 9; j++) el(c, x + (r() - 0.5) * (i % 2 ? 60 : 18), y + (r() - 0.5) * (i % 2 ? 50 : 16), 2.4, 2.4, '#3a1a6a'); if (i === 1) A.mast = [x, y]; if (i === 3) A.hist = [x + 22, y - 18]; }
+    for (let i = 0; i < 5; i++) { const x = 90 + i * 60; c.strokeStyle = '#6fd3ff'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, 240); c.lineTo(x, 196); c.stroke(); } A.leak = [270, 200];
+    // airway in cross-section
+    const cx = 510, cy = 180, open = s === 0 ? 52 : s === 1 ? 26 : 12; el(c, cx, cy, 96, 96, '#e8b0a0'); ring(c, cx, cy, 96, 96, '#c98a6a', 4); el(c, cx, cy, 78, 78, s ? '#f2a090' : '#f6c8b8'); el(c, cx, cy, open, open, '#10161c'); A.airway = [cx, cy]; A.wall = [cx + 60, cy - 30];
+    return A;
+  }
+  // sinus(c, o) the face sliced front-on through the cheek sinuses. o = {sev: 0 clear | 1 thick lining | 2 fluid level, side: 'R'|'L'|'B', orbit: pus next to the eye}
+  function sinus(c, o) {
+    bg(c); const A = {}, s = o.sev == null ? 2 : o.sev;
+    el(c, 320, 180, 250, 178, '#b8b0a4'); el(c, 320, 180, 236, 164, '#5a5650');
+    for (const d of [-1, 1]) { const bad = o.side === 'B' || (o.side === 'L') === (d === 1), ox = 320 + d * 110; el(c, ox, 110, 62, 54, '#2a2a2a'); el(c, ox, 110, 40, 40, '#8a8a86'); if (d === -1) A.eye = [ox, 110];
+      c.fillStyle = '#b8b0a4'; c.beginPath(); c.moveTo(320 + d * 44, 176); c.lineTo(320 + d * 190, 176); c.lineTo(320 + d * 170, 290); c.lineTo(320 + d * 60, 300); c.closePath(); c.fill();
+      c.fillStyle = '#0c0c0c'; c.beginPath(); c.moveTo(320 + d * 56, 186); c.lineTo(320 + d * 176, 186); c.lineTo(320 + d * 160, 280); c.lineTo(320 + d * 70, 288); c.closePath(); c.fill(); if (!bad || s === 0) { if (!A.clear) A.clear = [320 + d * 116, 230]; }
+      if (bad && s >= 1) { c.strokeStyle = '#8c8c88'; c.lineWidth = 14; c.beginPath(); c.moveTo(320 + d * 62, 192); c.lineTo(320 + d * 170, 192); c.lineTo(320 + d * 156, 276); c.lineTo(320 + d * 74, 284); c.closePath(); c.stroke(); A.lining = [320 + d * 164, 220]; }
+      if (bad && s >= 2) { c.fillStyle = '#9a9a96'; c.beginPath(); c.moveTo(320 + d * 62, 236); c.lineTo(320 + d * 166, 236); c.lineTo(320 + d * 158, 278); c.lineTo(320 + d * 72, 286); c.closePath(); c.fill(); A.level = [320 + d * 114, 236]; A.pus = [320 + d * 110, 262]; }
+      if (bad && o.orbit) { c.fillStyle = '#9a9a96'; c.beginPath(); c.ellipse(ox - d * 44, 124, 12, 30, 0, 0, TAU); c.fill(); A.abscess = [ox - d * 44, 124]; }
+      if (bad) { c.fillStyle = '#8c8c88'; c.fillRect(320 + d * 44 - 6, 150, 12, 34); A.drain = [320 + d * 44, 166]; } }
+    c.fillStyle = '#0c0c0c'; c.beginPath(); c.moveTo(296, 150); c.lineTo(344, 150); c.lineTo(362, 290); c.lineTo(278, 290); c.closePath(); c.fill(); c.fillStyle = '#b8b0a4'; c.fillRect(316, 140, 8, 160); A.septum = [320, 270];
+    for (const d of [-1, 1]) { el(c, 320 + d * 22, 210, 12, 22, '#8a8a86'); el(c, 320 + d * 24, 262, 14, 20, '#8a8a86'); } A.turb = [344, 262];
+    lab(c, 'R', 86, 340, '#9fd6ff'); lab(c, 'L', 554, 340, '#9fd6ff');
+    return A;
+  }
+  window.SENCUT = {skin, mole, throat, strip, drum, angle, eyefront, fundus, wheal, sinus};
 })();
