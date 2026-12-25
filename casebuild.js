@@ -128,7 +128,7 @@
     'day days hour hours hr hrs week weeks month months year years old yo y/o after post op postop status s/p sp pod about around approximately approx over under into onto up out off per his/her new acute ' +
     'mr mrs ms male female man woman boy girl gentleman lady m f age aged side sided done got went underwent having feels feeling looks looking there here just only more less than like due because so ' +
     'closed closure fast slow quickly suddenly sudden getting became become started starting gets worse worsening better bad badly big small little lot much many really pretty still again back home hospital admitted icu ward bed nurse doctor surgeon surgery operation procedure wound incision site area place around near over since during before earlier later last first second two three one').split(' '));
-  const toks = s => { const out = []; const re = /[a-z0-9][a-z0-9./%+'-]*/g; let m; const t = String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); while ((m = re.exec(t))) out.push({w: m[0].replace(/[.,']+$/, '').replace(/'s$/, 's'), i: m.index}); return out; };
+  const toks = s => { const out = []; const re = /[a-z0-9][a-z0-9./%+'-]*/g; let m; const t = String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); let end = 0, tail = false; while ((m = re.exec(t))) { out.push({w: m[0].replace(/[.,']+$/, '').replace(/'s$/, 's'), i: m.index, p: tail || /[,;:.!?]/.test(t.slice(end, m.index))}); tail = /[.,]$/.test(m[0]); end = m.index + m[0].length; } return out; };   // p: punctuation stands before this word
   const stem = w => w.length > 4 ? w.replace(/(ies)$/, 'y').replace(/(es|s|ed|ing)$/, '') : w;
   const dist = (a, b, cap) => { if (Math.abs(a.length - b.length) > cap) return 9; const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; } for (let j = 1; j <= b.length; j++) d[0][j] = j;
     for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 9); return d[a.length][b.length]; };
@@ -153,11 +153,11 @@
       if (!best || sc > best.sc) best = {sc, fuzzy, lo, hi, at: [...used]};
     }
     if (!best) return null;
-    let neg = false; for (let j = Math.max(0, best.lo - 3); j < best.lo; j++) if (NEG.has(T[j].w)) neg = true;
+    let neg = false; for (let j = best.lo - 1; j >= Math.max(0, best.lo - 3); j--) { if (T[j + 1].p) break; if (NEG.has(T[j].w)) neg = true; }   // "no cough, penicillin allergy": a negation does not reach across a comma
     if (best.lo > 0 && /^(wo|w\/o)$/.test(T[best.lo - 1].w)) neg = true;
     return {...best, neg};
   }
-  const optNames = o => [o.n.replace(/\(.*?\)/g, ' ').replace(/[:,].*$/, ''), ...(o.al || [])];
+  const optNames = o => [...(/^\s*(yes|no|none|neither)\b/i.test(o.n) ? [] : [o.n.replace(/\(.*?\)/g, ' ').replace(/[:,].*$/, '')]), ...(o.al || [])];   // a bare Yes or No is not a word to look for
   function bestOpt(f, T) {
     const hits = [];
     for (const o of f.opts) { let b = null; for (const a of optNames(o)) { const h = findAlias(a, T); if (h && (!b || h.neg < b.neg || (h.neg === b.neg && h.sc > b.sc))) b = h; } if (b) hits.push({o, ...b}); }   // an alias that itself says "no pulse" beats a negated "pulseless"
