@@ -402,7 +402,7 @@ html.cwsplit body{overflow:hidden}`;
   }
   function load(id) {
     const w = REG.build && REG.build(id); if (!w || !w.steps?.length) return false;
-    cur = Object.assign({id}, w); step = 0; prev = null; fadeT = 1; t0 = stepT0 = performance.now(); playT = 0;
+    cur = Object.assign({id}, w); try { window.Angio && window.Angio.addStep(cur); } catch (e) { console.warn('angiogram step', e); } step = 0; prev = null; fadeT = 1; t0 = stepT0 = performance.now(); playT = 0;
     pan.querySelector('.tt').textContent = '🎬 ' + (w.title || 'Step by step');
     REG.reset && REG.reset(cur);
     ui(); doSync(); return true;

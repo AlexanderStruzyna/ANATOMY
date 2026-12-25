@@ -21,8 +21,9 @@
   function film(ctx, W, Hh, seed, draw, o = {}) {
     const hh = o.h || 360, cv = document.createElement('canvas'); cv.width = 640; cv.height = hh; const c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, 640, hh);
     if (hh !== 360) { c.save(); c.scale(1, hh / 360); draw(c); c.restore(); } else draw(c);   // o.h: a taller film (chest X-ray); the drawing is stretched to it
-    if (o.soft !== 0) { const k = o.soft || 1.7, s = document.createElement('canvas'); s.width = Math.round(640 / k); s.height = Math.round(hh / k); s.getContext('2d').drawImage(cv, 0, 0, s.width, s.height); c.imageSmoothingEnabled = true; c.drawImage(s, 0, 0, 640, hh); }
-    const r = rng(seed + 'g'), a = o.grain == null ? 0.09 : o.grain; for (let i = 0; i < (o.n || 5200); i++) { c.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${a * r()})`; c.fillRect(r() * 640, r() * hh, 2, 2); }
+    if (o.soft !== 0 && !c.__real) { const k = o.soft || 1.7, s = document.createElement('canvas'); s.width = Math.round(640 / k); s.height = Math.round(hh / k); s.getContext('2d').drawImage(cv, 0, 0, s.width, s.height); c.imageSmoothingEnabled = true; c.drawImage(s, 0, 0, 640, hh); }
+    const r = rng(seed + 'g'), a = o.grain == null ? 0.09 : o.grain; if (!c.__real) for (let i = 0; i < (o.n || 5200); i++) { c.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${a * r()})`; c.fillRect(r() * 640, r() * hh, 2, 2); }
+    if (c.__real) txt(c, c.__real === 'scan' ? 'Real scan' : 'Real scan, finding added', 320, 352, {align: 'center', size: 16, w: 500, color: '#b9c7d2'});
     if (o.over) { if (hh !== 360) { c.save(); c.translate(0, 0); o.over(c, hh); c.restore(); } else o.over(c); }
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, Hh); ctx.drawImage(cv, 0, (Hh - hh) / 2, 640, hh);
   }
@@ -38,8 +39,11 @@
 
   // =================================================================== CT slices
   function staplesAx(c, x, y, n = 1) { for (let i = 0; i < n; i++) { el(c, x + i * 7, y, 3, 2.2, 255); c.save(); c.globalAlpha = 0.35; for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI + 0.3; ln(c, [[x - Math.cos(a) * 26, y - Math.sin(a) * 26], [x + Math.cos(a) * 26, y + Math.sin(a) * 26]], k % 2 ? 235 : 0, 1.2); } c.restore(); } }
+  // real slices (realscan.js) take the place of these drawings as soon as they have loaded; same options, same anchors
+  const real = (k, c, o) => window.RealScan ? window.RealScan[k](c, o) : null;
   // neck at the level of the thyroid; 21 px = 1 cm
   function ctNeck(c, o) {
+    const R = real('neck', c, o); if (R) return R;
     const s = o.side, sh = (o.shift || 0) * 2.1 * (s === 'L' ? -1 : 1);   // the windpipe is pushed away from the side of the blood
     el(c, 320, 185, 150, 128, 62, 0, 150, 3);                                   // skin and fat
     for (const d of [-1, 1]) { el(c, 320 + d * 78, 150, 30, 50, 118, d * 0.5); el(c, 320 + d * 62, 262, 54, 28, 112, d * -0.2); el(c, 320 + d * 100, 228, 26, 40, 110, d * 0.3); }   // sternocleidomastoid, deep neck muscles
@@ -58,6 +62,7 @@
   }
   // belly below the kidney arteries; 10.5 px = 1 cm
   function ctAbd(c, o) {
+    const R = real('abd', c, o); if (R) return R;
     const A = {};
     el(c, 320, 185, 190, 132, 58, 0, 150, 3); el(c, 320, 185, 168, 112, 112); el(c, 320, 183, 156, 101, 52);                   // skin, fat, muscle wall, fat inside
     if (o.upper) { blob(c, 222, 150, 86, 70, 128, 'liv', 0.1, -0.2); blob(c, 432, 170, 30, 46, 126, 'spl', 0.1, 0.3); el(c, 388, 132, 44, 26, 96, 0.2, 130, 3); el(c, 388, 132, 34, 17, 24, 0.2); }
@@ -92,6 +97,7 @@
   }
   // chest at the level where the lung artery divides; 9.5 px = 1 cm
   function ctChest(c, o) {
+    const R = real('chest', c, o); if (R) return R;
     const A = {};
     el(c, 320, 185, 196, 130, 60, 0, 150, 3); el(c, 320, 185, 178, 114, 116);
     for (const d of [-1, 1]) { blob(c, 320 + d * 96, 182, 72, 94, 6, 'lung' + d, 0.06, d * 0.1); const r = rng('lv' + d); for (let i = 0; i < 26; i++) { const a = r() * TAU, q = r() * 0.85; el(c, 320 + d * 96 + Math.cos(a) * 60 * q, 182 + Math.sin(a) * 80 * q, 1 + r() * 2.2, 1 + r() * 1.4, 150); } }
@@ -113,6 +119,7 @@
   }
   // one thigh at the groin crease, or lower; 17 px = 1 cm. `s` decides which way the inner side faces
   function ctThigh(c, o) {
+    const R = real('thigh', c, o); if (R) return R;
     const A = {}, m = o.side === 'L' ? -1 : 1, X = d => 320 + m * d;        // m: the inner side of a LEFT thigh is toward the middle of the picture (its left)
     el(c, 320, 190, 196, 148, 60, 0, 150, 3);
     blob(c, X(-18), 200, 150, 112, 114, 'th', 0.06);                           // muscle mass
@@ -133,6 +140,7 @@
   }
   // head: 'ct' or 'dwi'
   function head(c, o) {
+    const R = real('head', c, o); if (R) return R;
     const A = {}, mri = o.mode === 'dwi', s = o.side, d = s === 'L' ? 1 : -1;
     if (!mri) el(c, 320, 182, 132, 160, 240, 0, 255, 3);
     el(c, 320, 182, mri ? 128 : 122, mri ? 156 : 150, mri ? 58 : 104);

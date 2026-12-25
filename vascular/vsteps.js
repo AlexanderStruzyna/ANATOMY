@@ -100,6 +100,8 @@ function build(c) {
   }
   st.push({k:'exam', t:'At the bedside', list:(c.find || []).slice(l ? 3 : 0).concat(c.find && c.find.length <= 3 ? c.find.slice(-1) : []), txt:'Pulses on both sides, with the Doppler trace of the most affected one next to the normal side.', anim:'pulses', cam:'pulse'});
   st.push({k:'tests', t:'Tests', l, list:c.dx || [], anim:'test', mod:pickModality((c.dx || []).join(' '), ob, ty), type:ty, kind, cam:'lesion'});
+  // the catheter angiogram as its own step, when one fits this case (../angio.js)
+  if (st[st.length - 1].mod !== 'dsa') { const q = {k:'tests', l, anim:'test', mod:'dsa', type:ty, kind, cam:'lesion'}, m = realAngio(q, c); if (m) st.push({...q, t:m.title, list:[], txt:esc(m.say) + (m.open ? ' The second run shows the vessel after treatment.' : '')}); }
   const groups = c.tx && c.tx.steps ? c.tx.steps : null;
   let tn = 0; const tot = groups ? groups.length : 0;
   if (groups) for (const g of groups) {
@@ -542,6 +544,19 @@ function drawPulses(st, t) {
 // test views
 let speckle = null;
 function getSpeckle() { if (speckle) return speckle; const c = document.createElement('canvas'); c.width = 300; c.height = 170; const x = c.getContext('2d'), d = x.createImageData(300, 170); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() ** 2 * 150; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return speckle = c; }
+// a real angiogram or a real CT slice for the vessel in this case, when there is one (../angio.js, ../realscan.js)
+const REALV = [[/abdominal aorta/i, {aneur: 'abdominal aortic aneurysm', occl: 'leriche'}], [/superior mesenteric artery/i, {occl: 'acute mesenteric ischemia', sten: 'chronic mesenteric ischemia', dissect: 'sma dissection'}], [/(right|left) renal artery/i, {occl: 'SIDE renal artery occlusion', sten: 'SIDE renal artery stenosis'}], [/(right|left) (common|external) iliac artery/i, {occl: 'SIDE acute iliac occlusion', sten: 'SIDE iliac stenosis'}],
+  [/(right|left) (internal|common) carotid/i, {occl: 'SIDE carotid occlusion', sten: 'SIDE carotid stenosis', dissect: 'SIDE carotid dissection'}], [/(right|left) middle cerebral/i, {occl: 'SIDE mca stroke', spasm: 'vasospasm'}], [/basilar/i, {occl: 'basilar occlusion', sten: 'basilar stenosis'}]];
+function realAngio(st, c = cs) {
+  if (st._ra !== undefined) return st._ra; const A = window.Angio; if (!A) return null; const nm = st.l ? S.vk[st.l.v]?.name || '' : '';
+  let m = null; for (const [re, k] of REALV) { const q = nm.match(re); if (q && k[st.type]) { m = A.match(k[st.type].replace('SIDE', (q[1] || '').toLowerCase())); break; } } if (!m && c) m = A.match(c.title || c.t || c.n || ''); if (m) A.load(m.tree).catch(() => {}); return st._ra = m || null;
+}
+function realCT(st) {
+  const R = window.RealScan, nm = st.l ? S.vk[st.l.v]?.name || '' : '', ty = st.type, ti = String(cs && (cs.title || cs.t) || ''); if (!R) return null; let k = null;
+  if (/aorta/i.test(nm)) { const ab = /abdom/i.test(nm); if (ty === 'aneur') k = ab ? (/rupture/i.test(ti) ? 'ct|aaar' : 'ct|aaa') : /descend/i.test(nm) ? 'ct|taa' : null; else if (ty === 'dissect' && !ab) k = /ascend/i.test(nm) || /type a/i.test(ti) ? 'ct|dissA' : 'ct|dissB'; }
+  else if (/pulmonary (artery|trunk)/i.test(nm) && /occl|clotV/.test(ty)) k = 'ct|pe'; else if (/superior mesenteric artery/i.test(nm) && ty === 'occl') k = 'ct|isch';
+  return k && R.get(k);
+}
 function drawTest(st, t) {
   const m = st.mod, ty = st.type, ven = st.kind === 'v', vname = st.l ? short(S.vk[st.l.v]?.name).toLowerCase() : 'vessel';
   if (m === 'duplex') {
@@ -564,6 +579,7 @@ function drawTest(st, t) {
     title('Duplex ultrasound: ' + vname); return;
   }
   if (m === 'dsa') {
+    const ra = realAngio(st); if (ra) { const A = window.Angio, u = (st.tt || 0) % A.CYC, n = Math.floor((st.tt || 0) / A.CYC), T = A.TREES[ra.tree]; A.paint(ctx, 0, 0, W, H, {...A.strip(ra), t: u, clock: st.tt, open: !!ra.open && n % 2 === 1, names: LAB, fs: 15, yaw: (ra.yaw ?? T.yaw) + Math.sin((st.tt || 0) * .35) * .3, res: 460}); text(10, 18, (n % 2 && ra.open ? 'After treatment' : 'Angiogram') + ', arteries from a real scan', {al: 'left', fs: 16, col: '#202020'}); return; }
     ctx.fillStyle = '#d8d8d4'; ctx.fillRect(0, 0, W, H); const fill = clamp((t % 5) / 2.2);
     const path = u => [lerp(40, 560, u), 170 + Math.sin(u * 3) * 30];
     ctx.save(); ctx.strokeStyle = '#151515'; ctx.lineCap = 'round';
@@ -584,7 +600,8 @@ function drawTest(st, t) {
     const ph = beat(t); ctx.save(); ctx.fillStyle = '#2a3a46'; ctx.fillRect(60, 250, 180, 34); ctx.fillStyle = '#5ad0ff'; ctx.fillRect(60, 250, 180 * (0.5 + 0.5 * Math.sin(t)), 34); ctx.restore(); text(150, 300, 'Cuff and hand-held Doppler', {fs:15, col:'#9fb3bf'});
     title('Ankle-brachial index'); return;
   }
-  // CT angiogram axial slice
+  // CT angiogram axial slice: a real one when there is one for this vessel
+  const rc = realCT(st); if (rc && rc.cv) { bg('#000', '#000'); const k = H / 300, dx = W / 2 - 210 * k, dy = H / 2 - 205 * k; ctx.drawImage(rc.cv, dx, dy, 420 * k, 420 * k); const X = dx + rc.fx * k, Y = dy + rc.fy * k; ctx.save(); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(X, Y, 34, 0, TAU); ctx.stroke(); ctx.restore(); text(W / 2, H - 16, rc.lab, {fs: 15, col: '#ffe3a0', bg: 'rgba(0,0,0,.75)'}); text(10, 18, rc.src ? 'CT, real scan' : 'CT, real scan, finding added', {al: 'left', fs: 15, col: '#c6d4de', bg: 'rgba(0,0,0,.6)'}); return; }
   bg('#000', '#000'); ctx.save(); ctx.fillStyle = '#5a5a5a'; ctx.beginPath(); ctx.ellipse(300, 180, 250, 150, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#3c3c3c'; ctx.beginPath(); ctx.ellipse(300, 180, 236, 136, 0, 0, TAU); ctx.fill();
   ctx.fillStyle = '#e8e8e8'; ctx.beginPath(); ctx.ellipse(300, 268, 40, 32, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#7a7a7a'; ctx.beginPath(); ctx.arc(300, 268, 16, 0, TAU); ctx.fill();
   const cx = 290, cy = 200; const fill = clamp((t % 6) / 2);
