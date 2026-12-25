@@ -36,7 +36,7 @@
       name(spec, pt, H) { const x = ctx(spec, pt, H); return call(x.W.title, x, x.W.n); },
       make(spec, pt, H) {
         const x = ctx(spec, pt, H), W = x.W, base = call(W.base, x), sb = window.__simBuild, bo = sb && sb.get && sb.get(base);
-        const sum = {n: call(W.title, x, W.n), story: H.cap(x.who) + '. ' + call(W.story, x, ''), lines: call(W.lines, x, []), find: call(W.find, x, []).filter(Boolean), plan: call(W.plan, x, []).filter(Boolean), pearl: call(W.pearl, x, ''),
+        const sum = {n: call(W.title, x, W.n), story: H.cap(x.who) + '. ' + call(W.story, x, ''), lines: call(W.lines, x, []), mech: call(W.mech, x, ''), find: call(W.find, x, []).filter(Boolean), plan: call(W.plan, x, []).filter(Boolean), pearl: call(W.pearl, x, ''),
           baseName: bo ? (bo[D.nameKey || 'n'] || bo.title || bo.t || bo.name || bo.label || base) : base};
         x.base = bo; x.sum = sum;
         return {base, sum, patch: {...(D.native ? D.native(x, sum) : {}), ...call(W.patch, x, {})}, after: W.after ? sbb => W.after(x, sbb) : null};
