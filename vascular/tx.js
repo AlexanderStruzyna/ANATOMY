@@ -109,6 +109,16 @@ export const TX = {
   stopTrig:{n:'Stop the trigger drug', cat:'Drugs', why:'Vasoconstrictors (triptans, ergots, decongestants, cocaine, SSRIs in RCVS; estrogen in clotting) keep the disease going until they are stopped.'},
   ldrain:{n:'Lumbar CSF drain', cat:'Surgery and procedures', why:'Spinal cord ischemia after aortic repair: draining CSF to a pressure of about 10 mmHg raises spinal cord perfusion pressure (MAP minus CSF pressure). Watch for headache, bleeding and over-drainage.'},
   iloprost:{n:'IV iloprost (prostacyclin)', cat:'Drugs', why:'Vasodilates and inhibits platelets in severe frostbite and critical digital ischemia; given within 72 hours of rewarming it lowers amputation rates.'},
+  // wounds after vascular operations (built cases, buildkit.js)
+  woundChk:{n:'Inspect the wound and mark the edge of the redness', cat:'Assess', why:'Look, feel and smell at every shift. Redness that spreads past a pen mark, new swelling, drainage that soaks through, or pain that grows instead of easing are the early signs of trouble.'},
+  openWound:{n:'Open the wound at the bedside (staples or stitches out)', cat:'Surgery and procedures', why:'A collection under a closed wound is let out by removing the staples or stitches over it. In the neck this saves a life: releasing the blood lets the airway open again.', cures:['bleedS']},
+  washout:{n:'Operating room: washout, cut back dead tissue, look again', cat:'Surgery and procedures', why:'Dead and infected tissue has no blood supply, so antibiotics cannot reach it. It is cut back to tissue that bleeds and contracts, and looked at again in 24 to 48 hours.'},
+  npwt:{n:'Negative pressure (vacuum) dressing', cat:'Surgery and procedures', why:'Foam under a sealed drape at about 125 mmHg of suction removes fluid, shrinks the swelling and draws the edges together. Never straight onto an exposed vessel, graft or bowel: a non-stick layer goes in between.'},
+  moistDress:{n:'Moist dressing changes', cat:'Surgery and procedures', why:'An open wound heals from the bottom up when it is kept moist, clean and loosely packed. A dry wound bed dies; a soaked one breaks down the skin around it.'},
+  stapleOut:{n:'Remove staples or stitches on schedule', cat:'Surgery and procedures', why:'Neck 5 to 7 days, trunk and arm 7 to 10 days, leg 10 to 14 days; later with diabetes, steroids or a wound under tension. Out too early the wound opens; left too long they leave track marks and collect bacteria.'},
+  rhabdoFl:{n:'High-volume IV fluid for muscle breakdown', cat:'Fluids and blood', why:'Myoglobin from dead muscle blocks and poisons the kidney tubules. Crystalloid to a urine output of 200 to 300 mL/h until the CK is falling; watch potassium, calcium and for fluid overload.'},
+  coverWet:{n:'Cover with saline-soaked sterile towels, nothing by mouth', cat:'Surgery and procedures', why:'Bowel showing through an abdominal wound dries and is injured within minutes. Keep it moist and covered, do not push it back, lay the patient flat with knees bent and call the surgeon.'},
+  hob:{n:'Head of bed up, calm, ice-free neck', cat:'Assess', why:'Sitting up lowers venous pressure in the neck and makes breathing easier while help arrives.'},
 };
 Object.assign(TX, TX2, TX7);
 export const TX_CATS = ['Assess', 'Fluids and blood', 'Drugs', 'Surgery and procedures'];
