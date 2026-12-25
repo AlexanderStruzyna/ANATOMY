@@ -27,7 +27,7 @@ export const IMG = {
  "cushing_face": {
   "src": "img/cushing_face.jpg",
   "cap": "Cushing syndrome: central obesity, moon face, plethora, buffalo hump and supraclavicular fat pads",
-  "credit": "JCEM Case Reports, CC BY",
+  "credit": "Salva H and Ustay O, JCEM Case Reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11771427"
  },
  "pheo": {
@@ -163,10 +163,10 @@ export const IMG = {
  "sah_ct": {"src": "img/sah_ct.jpg", "cap": "CT head: subarachnoid blood in the basal cisterns and fissures", "credit": "Patel S et al., International journal of emergency medicine 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8117305"},
  "sheehan_mri": {"src": "img/sheehan_mri.jpg", "cap": "Sagittal MRI: empty sella in Sheehan syndrome (pituitary infarction after postpartum hemorrhage)", "credit": "Singhania P et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12268321"},
  "bd_cta": {"src": "img/bd_cta.jpg", "cap": "CT angiography in brain death: no contrast filling of the intracranial arteries", "credit": "Sawicki M et al., Polish journal of radiology 2014, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4237071"},
- "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary edema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Authors et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
+ "refeed_cxr": {"src": "img/refeed_cxr.jpg", "cap": "Chest X-ray: bilateral pulmonary edema during refeeding (fluid and sodium retention, phosphate-depleted heart)", "credit": "Gallegos Koyner FJ et al., Cureus, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10859126"},
  "cah": {"src": "img/cah.jpg", "cap": "Ambiguous genitalia in a 46,XX infant with 21-hydroxylase deficiency (virilized by excess adrenal androgens)", "credit": "Al-Jurayyan NA et al., Annals of Saudi medicine, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3119970"},
  "hashi_us": {"src": "img/hashi_us.jpg", "cap": "Ultrasound: diffusely hypoechoic, heterogeneous thyroid with fibrous bands (\"giraffe\" pattern) in lymphocytic thyroiditis", "credit": "Almahari SA et al., Journal of thyroid research 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10292943"},
- "subacute_us": {"src": "img/subacute_us.jpg", "cap": "Ultrasound in subacute (de Quervain) thyroiditis: ill-defined hypoechoic areas with little blood flow", "credit": "Authors et al., Case Reports in Acute Medicine, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8339010"},
+ "subacute_us": {"src": "img/subacute_us.jpg", "cap": "Ultrasound in subacute (de Quervain) thyroiditis: ill-defined hypoechoic areas with little blood flow", "credit": "Kong M and La Porte S, Case Reports in Acute Medicine, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8339010"},
  "vcf_xray": {"src": "img/vcf_xray.jpg", "cap": "Lateral X-ray: osteoporotic vertebral compression fracture (loss of vertebral height)", "credit": "Liu H et al., Medicine 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8913109"},
  "klinefelter_kt": {"src": "img/klinefelter_kt.jpg", "cap": "Karyotype 47,XXY: Klinefelter syndrome (the extra X is arrowed)", "credit": "Kang BS et al., Korean circulation journal 2012, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3438267"},
  "gdm_us": {"src": "img/gdm_us.jpg", "cap": "Ultrasound in diabetic pregnancy: measuring fetal fat (subscapular, abdominal wall, thigh) and liver length, markers of macrosomia", "credit": "Stanirowski PJ et al., Diabetology & metabolic syndrome 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7893855"},
@@ -174,7 +174,7 @@ export const IMG = {
  "germinoma": {"src": "img/germinoma.jpg", "cap": "MRI with contrast, axial and sagittal: enhancing pineal region germinoma pressing on the brainstem and blocking the aqueduct (hydrocephalus)", "credit": "Al-Saiari S et al., Surgical neurology international 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8813610"},
  "carotid_body": {"src": "img/carotid_body.jpg", "cap": "Carotid body paraganglioma: T2 MRI (arrowhead) and carotid angiography showing the vascular tumor at the bifurcation", "credit": "Yamamoto K et al., Journal of neuroendovascular therapy 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11883440"},
  "paraganglioma": {"src": "img/paraganglioma.jpg", "cap": "CT: paraganglioma of the organ of Zuckerkandl (1), a para-aortic mass that mimicked a pancreatic tail cancer", "credit": "Zongo N et al., International journal of surgery case reports 2019, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6584908"},
- "tio": {"src": "img/tio.jpg", "cap": "X-rays in FGF23-related hypophosphatemic rickets: widened, frayed growth plates at the knees", "credit": "Clinical Case Reports 2024, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10784849"},
+ "tio": {"src": "img/tio.jpg", "cap": "X-rays in FGF23-related hypophosphatemic rickets: widened, frayed growth plates at the knees", "credit": "Tabei Y et al., Clinical Case Reports 2024, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10784849"},
  "salt_pepper": {"src": "img/salt_pepper.jpg", "cap": "Skull X-ray: \"salt and pepper\" skull from bone resorption in hyperparathyroidism", "credit": "Kaur G et al., Indian journal of endocrinology and metabolism 2013, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3830302"},
  "nelson": {"src": "img/nelson.jpg", "cap": "Skin hyperpigmentation from very high ACTH, before, during and after treatment", "credit": "Desai PD et al., Cureus 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10501167"},
  "kallmann": {"src": "img/kallmann.jpg", "cap": "Kallmann syndrome MRI: small pituitary (sagittal) and absent olfactory bulbs (coronal, arrows)", "credit": "Hilman S et al., Radiology case reports 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9842794"},

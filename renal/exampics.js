@@ -1,6 +1,6 @@
 // Real images this simulator already ships, for the image questions in examx.js (made by tools/examx/pics.mjs).
 window.EXAMX_PICS = [["img/muddy.jpg","Urine sediment: muddy brown granular casts of acute tubular necrosis","Jahnke VS et al., Jornal brasileiro de nefrologia, CC BY"],
-["img/ain.jpg","Kidney biopsy in drug-induced interstitial nephritis: inflammatory cells in the interstitium around tubules (PAS)","Internal Medicine, CC BY-NC-ND"],
+["img/ain.jpg","Kidney biopsy in drug-induced interstitial nephritis: inflammatory cells in the interstitium around tubules (PAS)","Tsuyuki T et al., Internal Medicine, CC BY-NC-ND"],
 ["img/rhabdo.jpg","Kidney biopsy: myoglobin-stained pigment casts in tubules after rhabdomyolysis","Gupta A et al., The Ulster medical journal 2021, CC BY-NC-SA 4.0"],
 ["img/staghorn.jpg","CT coronal: large left staghorn calculus with hydroureteronephrosis","Nawaz A et al., Clinical practice and cases in emergency medicine 2025, CC BY"],
 ["img/crescent.jpg","Biopsy: a cellular crescent filling Bowman space (arrows), rapidly progressive GN (PAS)","Suyambulingam A et al., Cureus 2025, CC BY 4.0"],
@@ -22,7 +22,7 @@ window.EXAMX_PICS = [["img/muddy.jpg","Urine sediment: muddy brown granular cast
 ["img/stone_ct.jpg","CT: proximal ureteric stone with staghorn calculus in the other kidney","Birowo P et al., Research and reports in urology 2020, CC BY-NC 3.0"],
 ["img/hydro_us.jpg","Ultrasound: marked hydronephrosis, dilated pelvis and calyces with thinned cortex","AlMousa SS et al., The American journal of case reports 2025, CC BY-NC-ND"],
 ["img/pyelo_ct.jpg","Contrast CT: acute pyelonephritis with a striated nephrogram","Srinivasan S et al., Cureus 2025, CC BY 4.0"],
-["img/emph.jpg","CT: emphysematous pyelonephritis, gas within the kidney (circled)","European Journal of Case Reports in Internal Medicine, CC BY-NC-ND"],
+["img/emph.jpg","CT: emphysematous pyelonephritis, gas within the kidney (circled)","Komagamine J and Kano Y, European Journal of Case Reports in Internal Medicine, CC BY-NC-ND"],
 ["img/psgn.jpg","Biopsy: endocapillary proliferative glomerulonephritis typical of post-streptococcal GN","Inoue D et al., BMC nephrology 2022, CC BY"],
 ["img/ecg_hypok.jpg","ECG: prominent U waves after shallow T waves in severe hypokalemia","Im D et al., JACC. Case reports 2025, CC BY-NC-ND 4.0"],
 ["img/ras.jpg","CT angiogram: left renal artery stenosis","Vigneshwaran B et al., Journal of pharmacy & bioallied sciences 2025, CC BY-NC-SA 4.0"],

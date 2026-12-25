@@ -148,13 +148,13 @@ export const IMG = {
   "credit": "National Heart Lung and Blood Institute (NIH), Public domain / PDM",
   "page": "https://commons.wikimedia.org/wiki/File:Tracheostomy_NIH.jpg"
  },
- "pcp": {"src": "img/pcp.jpg", "cap": "CT: bilateral ground-glass opacities of Pneumocystis pneumonia", "credit": "Authors et al., Tanaffos, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11016925"},
+ "pcp": {"src": "img/pcp.jpg", "cap": "CT: bilateral ground-glass opacities of Pneumocystis pneumonia", "credit": "Hadavand F et al., Tanaffos, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11016925"},
  "hemoptysis": {"src": "img/hemoptysis.jpg", "cap": "Bronchial artery angiography for massive hemoptysis: hypertrophied bronchial arteries before embolization", "credit": "Joshi S et al., Respiratory medicine case reports 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7797904"},
  "opioid": {"src": "img/opioid.jpg", "cap": "Chest X-ray: bilateral pulmonary edema after naloxone reversal of an opioid overdose", "credit": "Grout S et al., Journal of the American College of Emergency Physicians open 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9127350"},
  "mg": {"src": "img/mg.jpg", "cap": "CT: thymoma in the anterior mediastinum in a patient with myasthenia gravis", "credit": "Popa GA et al., Journal of medicine and life, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6880226"},
  "epiglottitis": {"src": "img/epiglottitis.jpg", "cap": "Lateral neck X-ray: swollen epiglottis, the \"thumb sign\" (arrow)", "credit": "Khorrami A et al., International journal of emergency medicine 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10481551"},
 "chylo": {"src": "img/chylo.jpg", "cap": "Chylothorax: milky drain fluid collecting in the chest drainage system", "credit": "Agustin M et al., Case reports in pulmonology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7057015"},
-"bronchiect": {"src": "img/bronchiect.jpg", "cap": "Contrast CT: a dilated bronchus wider than the pulmonary artery beside it (bronchiectasis)", "credit": "Li W et al., Medicine 2018, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6024479"},
+"bronchiect": {"src": "img/bronchiect-ll.jpg", "cap": "Chest X-ray and CT: widened, thick-walled airways in both lower lobes (bronchiectasis from repeated infections)", "credit": "Hellerhoff, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bronchiektasen_67W_-_CR_pa_und_CT_-_001.jpg"},
 "dah": {"src": "img/dah.jpg", "cap": "Diffuse alveolar hemorrhage: chest X-ray on admission and 24 hours later with spreading bilateral airspace shadowing", "credit": "Pereira CV et al., Journal of translational autoimmunity 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8914560"},
 "hape": {"src": "img/hape.jpg", "cap": "Chest X-ray in high-altitude pulmonary edema: patchy shadowing in the right mid and lower zones with a normal-sized heart", "credit": "Shrestha P et al., Extreme physiology & medicine 2014, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3984695"}
 };

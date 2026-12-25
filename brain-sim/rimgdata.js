@@ -66,7 +66,7 @@ window.RIMGDATA = {
   },
   "sah": {
    "src": "img/rad/sah.jpg",
-   "cap": "Subarachnoid hemorrhage: blood in the basal cisterns and sylvian fissures, with extension into the third ventricle.",
+   "cap": "Subarachnoid hemorrhage: blood in the basal cisterns and sylvian fissures, with extension into the third ventricle. This bleed followed a car crash but has the pattern of a burst aneurysm, so CT angiography is still needed.",
    "mod": "CT",
    "credit": "El Mohamad AR et al., Trauma case reports 2023, CC BY",
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10616423"
@@ -89,7 +89,7 @@ window.RIMGDATA = {
    "src": "img/rad/edh.jpg",
    "cap": "Epidural hematoma: biconvex (lens-shaped) blood that does not cross suture lines.",
    "mod": "CT",
-   "credit": " et al., Cureus , CC BY",
+   "credit": "Liao HC et al., Cureus, CC BY",
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10917467"
   },
   "sdh": {
@@ -103,7 +103,7 @@ window.RIMGDATA = {
    "src": "img/rad/sdh2.jpg",
    "cap": "Right subdural hematoma with midline shift on a coronal CT.",
    "mod": "CT coronal",
-   "credit": " et al., Clinical Case Reports , CC BY",
+   "credit": "Lugata J et al., Clinical Case Reports, CC BY",
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10847387"
   },
   "csdh": {
@@ -156,11 +156,11 @@ window.RIMGDATA = {
    "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5937221"
   },
   "meningioma": {
-   "src": "img/rad/meningioma.jpg",
-   "cap": "Meningioma: a homogeneously enhancing, dural-based extra-axial mass.",
+   "src": "img/rad/meningioma-tent.jpg",
+   "cap": "Meningioma on the tentorium: an evenly enhancing mass outside the brain, attached to the dura with a dural tail (T2, then T1 with contrast in three planes).",
    "mod": "MRI with contrast",
-   "credit": "Hong CS et al., Case reports in radiology 2014, CC BY",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3972933"
+   "credit": "Hellerhoff, CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Meningeom_am_Tentorium_mit_dural_tail_53W_-_MR_-_001.jpg"
   },
   "dissect": {
    "src": "img/rad/dissect.jpg",

@@ -5,10 +5,10 @@ import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX
 import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=384';
 import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=399';
 import {TID} from './tidbits.js?v=384';
-import {IMG, imgsFor} from './images.js?v=384';
+import {IMG, imgsFor} from './images.js?v=462';
 import {popup} from './xsec.js?v=384';
 import {XCATS, XP} from './examdata.js?v=384';
-import * as STG from './stage3d.js?v=459';
+import * as STG from './stage3d.js?v=463';
 import {ACT} from './stagecases.js?v=399';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -717,7 +717,7 @@ function renderAbout() {
   <li>Dermatomes follow the ASIA/ISNCSCI key points with Keegan and Garrett / Foerster style limb bands; cutaneous fields follow Gray's. Real maps overlap and vary by a level between people.</li>
   <li>Muscle roots and nerves follow the MRC "Aids to the examination of the peripheral nervous system" and standard texts.</li></ul>
   <h3>How the findings are made</h3><p>Each case is a list of lesions. A small rules engine works out which muscles, reflexes and skin areas each lesion affects (by root, tract, nerve branch order and side), and every test in the Exam tab reads from it. Impulses travel along the drawn nerves and stop at a lesion.</p>
-  <h3>Guidance used</h3><p>ISNCSCI 2019; AANS/CNS 2013 and AO Spine 2017 acute spinal cord injury guidance (MAP 85 to 90 for 7 days, early decompression, no routine high-dose methylprednisolone); NICE NG234 spinal metastases; GIRFT cauda equina pathway; EAN/PNS 2023 GBS guideline; AAO-HNS Bell palsy guideline.</p>`;
+  <h3>Guidance used</h3><p>ISNCSCI 2019; AANS/CNS 2013 and AO Spine 2017 and 2024 acute spinal cord injury guidance (MAP 85 to 90 for up to 7 days; the 2024 update accepts 75 to 80 as the floor and 90 to 95 as the ceiling, early decompression, no routine high-dose methylprednisolone); NICE NG234 spinal metastases; GIRFT cauda equina pathway; EAN/PNS 2023 GBS guideline; AAO-HNS Bell palsy guideline.</p>`;
 }
 
 // ---------------- reset and start ----------------

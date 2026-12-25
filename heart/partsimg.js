@@ -21,7 +21,7 @@ window.PARTS_IMG = {
 ],
 "cardiac-output-and-its-determinants-heart-rate": [
 "cardiac-output-and-its-determinants-heart-rate.jpg",
-"George Billman, Attribution",
+"George Billman, free use with attribution",
 "https://commons.wikimedia.org/wiki/File:Heart_rate_variability_ECG.jpg",
 "Heart rate"
 ],

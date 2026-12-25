@@ -75,7 +75,7 @@ export const IMG = {
  },
  "toa": {
   "src": "img/toa.jpg",
-  "cap": "Tubo-ovarian abscess at surgery, before and after drainage",
+  "cap": "Ovarian abscess at surgery, before and after drainage. This rare one was caused by tuberculosis; the usual tubo-ovarian abscess follows pelvic infection",
   "credit": "Gudu W et al., Journal of ovarian research 2018, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6249878"
  },
@@ -147,7 +147,7 @@ export const IMG = {
  },
  "prostatitis": {
   "src": "img/prostatitis.jpg",
-  "cap": "CT: prostatic abscess",
+  "cap": "CT: prostatic abscess. In this patient biopsies later showed an underlying prostate cancer",
   "credit": "Hafiani H et al., BMC urology 2025, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12023537"
  },
@@ -196,7 +196,7 @@ export const IMG = {
  "infert": {
   "src": "img/infert.jpg",
   "cap": "Hysterosalpingogram: bilateral tubal blockage",
-  "credit": "Authors, Cureus, CC BY",
+  "credit": "Kasbe MN et al., Cureus, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10993101"
  },
  "pid": {

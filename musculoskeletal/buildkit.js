@@ -70,7 +70,7 @@
       if (x.on('warf')) P.push('On warfarin: INR now; vitamin K 5 to 10 mg IV, and 4-factor prothrombin complex concentrate if bleeding is serious or surgery cannot wait. Aim for an INR under about 1.5 before the operation');
       if (x.on('doac')) P.push(`On a direct oral anticoagulant: note the time of the last dose and the kidney function${x.on('ckd') ? ' (clearance is slower here)' : ''}. Most hip and limb surgery can go ahead about 24 hours after the last dose; reversal agents are kept for life-threatening bleeding`);
       if (x.on('dm')) P.push('Diabetes: higher risk of infection and slow union. Keep glucose under about 180 mg/dL around surgery; check foot sensation' + (sp.site === 'ank' ? ', and protect from weight for longer (often twice as long)' : ''));
-      if (x.on('preg')) P.push('Pregnant: the X-rays needed for a limb fracture are safe with shielding; left tilt on the table after 20 weeks');
+      if (x.on('preg')) P.push('Pregnant: the X-rays needed for a limb fracture are safe (the dose to the baby is tiny, and a lead shield is no longer advised); left tilt on the table after 20 weeks');
       if (S.cs) P.push('Compartment checks: pain out of proportion or on passive stretch means measure the pressure or go to fasciotomy. Do not raise the leg above the heart');
       if (S.fat && c.d >= 1) P.push('Early fixation (within 24 hours) lowers the risk of fat embolism and lung failure');
       return P; },

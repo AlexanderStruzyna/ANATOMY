@@ -232,10 +232,10 @@ export const IMG = {
 "title": "Coronary Artery Bypass Graft, Quadruple Bypass.jpg"
 },
 "hcm": {
-"src": "img/hcm.jpg",
-"cap": "Cardiac MRI: severe asymmetric septal hypertrophy (measured) in hypertrophic cardiomyopathy",
-"credit": "Rind J et al., Global cardiology science & practice 2018, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6062763"
+"src": "img/hcm-septum.jpg",
+"cap": "Normal heart beside hypertrophic cardiomyopathy: the thick septum bulges under the aortic valve and narrows the outflow tract (illustration)",
+"credit": "Npatchett and BruceBlaus, CC BY-SA 3.0 (placed side by side)",
+"page": "https://commons.wikimedia.org/wiki/File:Hypertrophic_obstructive_cardiomyopathy.png"
 },
 "ar": {
 "src": "img/ar.jpg",
@@ -250,10 +250,10 @@ export const IMG = {
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11227267"
 },
 "svt": {
-"src": "img/svt.jpg",
-"cap": "ECG: regular narrow-complex tachycardia (AV nodal re-entry) with no visible P waves before the QRS",
-"credit": "Raina A et al., Frontiers in cardiovascular medicine 2023, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10235778"
+"src": "img/svt-avnrt.jpg",
+"cap": "ECG: AV nodal re-entrant tachycardia at 181/min, regular and narrow, with small retrograde P waves just after the QRS",
+"credit": "Ewingdo, CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:ECG_AVNRT_181_bpm.jpg"
 },
 "pah": {
 "src": "img/pah.jpg",

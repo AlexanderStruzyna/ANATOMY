@@ -5,7 +5,7 @@ const P = {
  "oi_kneedis": {"src": "img/oi_kneedis.jpg", "cap": "Knee dislocation with popliteal artery transection: contrast stops at the knee.", "credit": "Constantinescu D et al., Annals of medicine and surgery (2012) 2022, CC BY-SA", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8977930"},
  "oi_brach": {"src": "img/oi_brach.jpg", "cap": "Brachial artery occlusion (arrows) with slow flow through collaterals, then the artery after treatment.", "credit": "Giusca S et al., European heart journal. Case reports 2022, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9278330"},
  "oi_vsah": {"src": "img/oi_vsah.jpg", "cap": "Subarachnoid hemorrhage with ventricular extension and acute hydrocephalus, and the aneurysm on 3D CT angiography.", "credit": "Ugwuanyi U et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9029750"},
- "oi_gca": {"src": "img/oi_gca.jpg", "cap": "Temporal artery biopsy in giant cell arteritis: multinucleated giant cells (arrows) in an inflamed arterial wall.", "credit": " et al., Cureus , CC BY-NC-SA", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10915712"},
+ "oi_gca": {"src": "img/oi_gca.jpg", "cap": "Temporal artery biopsy in giant cell arteritis: multinucleated giant cells (arrows) in an inflamed arterial wall.", "credit": "Wan L et al., Cureus, CC BY-NC-SA", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10915712"},
  "oi_ami": {"src": "img/oi_ami.jpg", "cap": "Acute mesenteric ischemia: filling defect in the superior mesenteric artery (arrows) on CT angiography.", "credit": "Ennab RM et al., International journal of surgery case reports 2020, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"},
  "oi_ami2": {"src": "img/oi_ami2.jpg", "cap": "SMA angiogram during endovascular treatment: partial occlusion, then restored flow.", "credit": "Ennab RM et al., International journal of surgery case reports 2020, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"},
  "oi_uedvt": {"src": "img/oi_uedvt.jpg", "cap": "Axillary and subclavian vein thrombosis on color Doppler: no flow in the clotted vein.", "credit": "Rosen T et al., Critical ultrasound journal 2012, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3397657"},
@@ -40,7 +40,7 @@ const P = {
  "taaa": {
   "src": "img/taaa.jpg",
   "cap": "CT 3D reconstruction: thoracoabdominal aortic aneurysm from the left subclavian to the infrarenal aorta",
-  "credit": "European Heart Journal: Case Reports, CC BY",
+  "credit": "Jena A et al., European Heart Journal: Case Reports, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10766067"
  },
  "coarct": {
@@ -56,10 +56,10 @@ const P = {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4530922"
  },
  "cli": {
-  "src": "img/cli.jpg",
-  "cap": "Dry gangrene of the toes: critical limb ischemia",
-  "credit": "Kumari S et al., Clinical case reports 2026, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12789933"
+  "src": "img/cli-toe.jpg",
+  "cap": "Dry gangrene of the fourth toe: black, dry, dead tissue where blood supply has failed",
+  "credit": "DrGnu, CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dry_gangrene_4th_toe.jpg"
  },
  "compart": {
   "src": "img/compart.jpg",
@@ -146,10 +146,10 @@ const P = {
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7066424"
  },
  "pe": {
-  "src": "img/pe.jpg",
-  "cap": "CT pulmonary angiogram: extensive filling defects of a saddle pulmonary embolism (A)",
-  "credit": "Elajami MK et al., Diseases (Basel, Switzerland) 2022, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9778154"
+  "src": "img/pe-saddle.jpg",
+  "cap": "CT pulmonary angiogram: saddle embolus across both main pulmonary arteries (arrows)",
+  "credit": "Carlcl (French Wikipedia), CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Embolie_CT.jpg"
  },
  "hit": {
   "src": "img/hit.jpg",

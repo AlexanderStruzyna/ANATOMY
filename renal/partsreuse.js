@@ -1,6 +1,6 @@
 // Organ components linked to images this simulator already ships (tools/partsimg/reuse.mjs). slug: [src, credit, page]
 window.PARTS_IMG2 = {"kidney-proximal-convoluted-tubule":["img/muddy.jpg","Jahnke VS et al., Jornal brasileiro de nefrologia, CC BY","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9518616","Urine sediment: muddy brown granular casts of acute tubular necrosis"],
-"kidney-renal-interstitium":["img/ain.jpg","Internal Medicine, CC BY-NC-ND","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11671189","Kidney biopsy in drug-induced interstitial nephritis: inflammatory cells in the interstitium around tubules (PAS)"],
+"kidney-renal-interstitium":["img/ain.jpg","Tsuyuki T et al., Internal Medicine, CC BY-NC-ND","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11671189","Kidney biopsy in drug-induced interstitial nephritis: inflammatory cells in the interstitium around tubules (PAS)"],
 "kidney-bowman-capsule":["img/crescent.jpg","Suyambulingam A et al., Cureus 2025, CC BY 4.0","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12422400","Biopsy: a cellular crescent filling Bowman space (arrows), rapidly progressive GN (PAS)"],
 "kidney-mesangial-cells":["img/iga.jpg","Khan M et al., Medicine 2025, CC BY","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12746982","Immunofluorescence: IgA deposits in the mesangium, IgA nephropathy"],
 "kidney-glomerulus":["img/psgn.jpg","Inoue D et al., BMC nephrology 2022, CC BY","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8818228","Biopsy: endocapillary proliferative glomerulonephritis typical of post-streptococcal GN"],
