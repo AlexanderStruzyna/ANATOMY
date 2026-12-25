@@ -130,5 +130,46 @@
     if (tor || epi) el(c, bx, 314, 74, 10, 'rgba(150,200,240,.5)');
     return {bad: [bx, ty], good: [gx, 232], cord: [bx - 6, tor ? 82 : 90], epi: [bx - 44 * Math.cos(rot), ty - 4 - 44 * Math.sin(rot)], app: o.bad === 'app' ? [bx + 18, 168] : null, cord2: [gx + 4, 90], fluid: tor || epi ? [bx + 40, 314] : null};
   }
-  window.REPCUT = {us, uterus, tubes, spiral, scrotum};
+  // placenta(c, o) the pregnant uterus cut front to back, mother facing right. o = {kind: 'previa'|'abruption'|'vasa'|'rupture', hid: 0 to 1 hidden clot}
+  function placenta(c, o) {
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360); const k = o.kind, A = {};
+    el(c, 320, 170, 214, 150, '#c9786a'); el(c, 320, 170, 190, 128, '#bfe0ee'); A.wall = [118, 170]; A.fluid = [250, 110];
+    // cervix at the bottom
+    c.fillStyle = '#c9786a'; c.beginPath(); c.moveTo(280, 296); c.lineTo(360, 296); c.lineTo(346, 356); c.lineTo(294, 356); c.closePath(); c.fill(); c.fillStyle = '#10161c'; c.fillRect(314, 300, 12, 60); A.cervix = [320, 338];
+    // baby, head down
+    el(c, 320, 238, 46, 44, '#e8c0a8'); el(c, 330, 150, 60, 78, '#e8c0a8', 0.2); A.baby = [330, 150];
+    const pl = (x, y, rx, ry, rot) => { el(c, x, y, rx, ry, '#7a2a3a', rot); el(c, x, y, rx - 6, ry - 5, '#9a3a4a', rot); };
+    if (k === 'previa') { pl(320, 286, 86, 20, 0); A.plac = [262, 286]; c.fillStyle = '#e0261c'; c.fillRect(314, 300, 12, 60); A.bleed = [320, 328]; }
+    else if (k === 'vasa') { pl(210, 250, 22, 62, -0.5); A.plac = [200, 240]; c.strokeStyle = '#e0261c'; c.lineWidth = 5; c.beginPath(); c.moveTo(232, 290); c.quadraticCurveTo(320, 312, 400, 280); c.stroke(); c.strokeStyle = '#3a5ad0'; c.lineWidth = 4; c.beginPath(); c.moveTo(236, 282); c.quadraticCurveTo(320, 302, 396, 272); c.stroke(); A.vasa = [352, 296]; el(c, 408, 274, 12, 16, '#9a3a4a'); A.lobe = [408, 274]; }
+    else { pl(486, 120, 22, 74, 0.5); A.plac = [500, 96];
+      if (k === 'abruption') { el(c, 508, 132, 12, 52 + (o.hid || 0.5) * 20, '#3a0a10', 0.5); A.clot = [514, 140]; c.strokeStyle = '#7a1018'; c.lineWidth = 5; c.setLineDash([8, 6]); c.beginPath(); c.moveTo(488, 200); c.quadraticCurveTo(440, 290, 330, 300); c.stroke(); c.setLineDash([]); A.track = [430, 276]; c.strokeStyle = '#ffb04a'; c.lineWidth = 3; for (const a of [0.6, 2.2, 3.6, 5.2]) { c.beginPath(); c.arc(320 + Math.cos(a) * 226, 170 + Math.sin(a) * 162, 10, a - 1.2, a + 1.2); c.stroke(); } A.tense = [320 + Math.cos(3.6) * 226, 170 + Math.sin(3.6) * 162]; }
+      if (k === 'rupture') { c.fillStyle = '#10161c'; c.beginPath(); c.moveTo(470, 268); c.lineTo(520, 240); c.lineTo(510, 262); c.lineTo(486, 290); c.closePath(); c.fill(); A.tear = [494, 264]; el(c, 560, 290, 50, 30, '#a01820'); A.blood = [566, 292]; el(c, 520, 220, 22, 18, '#e8c0a8'); A.part = [524, 218]; } }
+    return A;
+  }
+  // pelvic(c, o) uterus, tubes and ovaries from the front (her right is on the left of the picture). o = {kind: 'torsion'|'cyst'|'pid'|'toa', side}
+  function pelvic(c, o) {
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360); const k = o.kind, sd = o.side === 'R' ? -1 : 1, A = {}, hot = k === 'pid' || k === 'toa';
+    for (const d of [-1, 1]) { const bad = d === sd || k === 'pid'; c.strokeStyle = hot && bad ? '#e0503a' : '#d99a8a'; c.lineWidth = hot && bad ? 20 : 13; c.lineCap = 'round'; c.beginPath(); c.moveTo(320 + d * 56, 120); c.quadraticCurveTo(320 + d * 150, 70, 320 + d * 212, 150); c.stroke(); if (bad && k === 'pid') { c.strokeStyle = '#e6dc8a'; c.lineWidth = 6; c.beginPath(); c.moveTo(320 + d * 100, 96); c.quadraticCurveTo(320 + d * 150, 78, 320 + d * 200, 134); c.stroke(); A.pus = [320 + d * 150, 88]; } if (bad) A.tube = [320 + d * 110, 100]; else A.tube2 = [320 + d * 110, 100];
+      const ox = 320 + d * 204, oy = 204;
+      if (d === sd && k === 'torsion') { c.strokeStyle = '#7a2a4a'; c.lineWidth = 9; c.beginPath(); for (let i = 0; i <= 30; i++) { const t = i / 30, x = 320 + d * (70 + t * 110) , y = 150 + t * 30 + Math.sin(t * 16) * 9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); A.twist = [320 + d * 126, 166]; el(c, ox, oy + 12, 62, 54, '#4a1a3a'); for (let i = 0; i < 7; i++) el(c, ox + Math.cos(i) * 46, oy + 12 + Math.sin(i) * 38, 7, 7, '#1a0a14'); A.ovary = [ox, oy + 12]; A.foll = [ox + Math.cos(2) * 46, oy + 12 + Math.sin(2) * 38]; }
+      else if (d === sd && k === 'cyst') { el(c, ox, oy, 34, 26, '#e8d0b8'); el(c, ox + d * 8, oy + 6, 22, 16, '#7a1a24'); c.fillStyle = '#7a1a24'; c.beginPath(); c.moveTo(ox, oy + 20); c.lineTo(ox + d * 20, oy + 22); c.lineTo(ox + d * 6, oy + 60); c.closePath(); c.fill(); A.ovary = [ox - d * 16, oy - 8]; A.cyst = [ox + d * 8, oy + 6]; }
+      else if (d === sd && k === 'toa') { el(c, ox - d * 10, oy - 16, 70, 58, '#b85a3a'); el(c, ox - d * 10, oy - 16, 56, 44, '#d8cc7a'); el(c, ox - d * 34, oy - 26, 16, 12, '#b85a3a'); A.abscess = [ox - d * 10, oy - 16]; A.rim = [ox - d * 10 + 60, oy - 40]; }
+      else { el(c, ox, oy, 30, 22, '#e8d0b8'); for (let i = 0; i < 4; i++) el(c, ox - 14 + i * 9, oy - 2 + (i % 2) * 6, 4, 4, '#b89a8a'); if (d !== sd) A.ovary2 = [ox, oy]; else A.ovary = [ox, oy]; } }
+    c.fillStyle = hot ? '#d8705a' : '#d98a7a'; c.beginPath(); c.moveTo(252, 96); c.quadraticCurveTo(320, 60, 388, 96); c.quadraticCurveTo(376, 220, 346, 270); c.lineTo(294, 270); c.quadraticCurveTo(264, 220, 252, 96); c.closePath(); c.fill(); c.fillStyle = '#7a2a34'; c.beginPath(); c.moveTo(288, 118); c.lineTo(352, 118); c.lineTo(324, 230); c.lineTo(316, 230); c.closePath(); c.fill(); A.uterus = [270, 150]; A.cav = [320, 150];
+    c.fillStyle = '#d98a7a'; c.fillRect(296, 268, 48, 50); A.cervix = [320, 300]; if (hot) { el(c, 320, 322, 16, 8, '#e6dc8a'); A.disch = [320, 322]; }
+    if (k === 'cyst' || k === 'torsion') { const n = k === 'cyst' ? 1 : 0.25; el(c, 320, 338, 150 * n + 30, 18, 'rgba(160,24,32,.9)'); A.blood = [240, 340]; }
+    return A;
+  }
+  // early(c, o) the uterus in early pregnancy cut front to back. o = {kind: 'threat'|'incomplete'|'mole'}
+  function early(c, o) {
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, 640, 360); const k = o.kind, A = {}, r = rnd(91), big = k === 'mole' ? 1.25 : 1;
+    el(c, 300, 160, 190 * big, 124 * big, '#c9786a', -0.15); el(c, 300, 160, 150 * big, 88 * big, k === 'mole' ? '#3a1a22' : '#8a3a44', -0.15); A.wall = [130, 110]; A.lining = [220, 110];
+    c.fillStyle = '#c9786a'; c.beginPath(); c.moveTo(450, 176); c.lineTo(590, 210); c.lineTo(590, 260); c.lineTo(440, 236); c.closePath(); c.fill(); A.cervix = [540, 216];
+    const open = k !== 'threat'; c.strokeStyle = '#10161c'; c.lineWidth = open ? 16 : 3; c.beginPath(); c.moveTo(446, 206); c.lineTo(592, 236); c.stroke(); A.os = [580, 234];
+    if (k === 'threat') { el(c, 300, 150, 70, 52, '#0c1016'); ring(c, 300, 150, 70, 52, '#e8e0d0', 4); el(c, 312, 160, 22, 12, '#e8c0a8', 0.4); el(c, 330, 150, 9, 9, '#e8c0a8'); A.sac = [250, 124]; A.embryo = [312, 160]; el(c, 304, 158, 4, 4, '#ff5a5a'); A.heart = [304, 158]; el(c, 384, 190, 30, 10, '#6a1018', 0.5); A.bleedb = [384, 190]; c.strokeStyle = '#c01820'; c.lineWidth = 3; c.beginPath(); c.moveTo(446, 206); c.lineTo(592, 236); c.stroke(); }
+    if (k === 'incomplete') { el(c, 270, 160, 50, 30, '#5a1a24'); A.clot = [270, 160]; el(c, 500, 218, 34, 12, '#b04a5a', 0.2); A.tissue = [500, 218]; c.strokeStyle = '#e0261c'; c.lineWidth = 7; c.beginPath(); c.moveTo(540, 228); c.lineTo(630, 250); c.stroke(); A.bleed = [616, 246]; }
+    if (k === 'mole') { for (let i = 0; i < 90; i++) { const a = r() * TAU, d = Math.sqrt(r()); el(c, 300 + Math.cos(a) * d * 170, 160 + Math.sin(a) * d * 96 - Math.cos(a) * d * 20, 7 + r() * 8, 7 + r() * 8, 'rgba(215,230,240,.82)'); } A.grapes = [300, 150]; c.strokeStyle = '#7a1018'; c.lineWidth = 5; c.beginPath(); c.moveTo(540, 228); c.lineTo(630, 250); c.stroke(); A.bleed = [616, 246]; }
+    return A;
+  }
+  window.REPCUT = {us, uterus, tubes, spiral, scrotum, placenta, pelvic, early};
 })();
