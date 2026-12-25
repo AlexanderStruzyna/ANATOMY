@@ -10,6 +10,48 @@
 (() => {
   if (window.CaseWalk) return;
   const W = 1000, H = 600, TAU = Math.PI * 2;
+
+  // Phones: keep the 3D model on the top part of the screen while something below it is being read or changed
+  // (Step by step on the lower half; the brain builders use pin(owner) so the model stays in view while the form scrolls).
+  const SPLIT = (() => {
+    let host = null, ph = null, old = '', owner = null, tm = 0, mode = '', btn = null;
+    const phone = () => innerWidth <= 600 && innerHeight > innerWidth && !document.documentElement.classList.contains('winside');
+    const find = () => {
+      if (window.CW_SPLIT_HOST) { const h = document.querySelector(window.CW_SPLIT_HOST); if (h) return h; }
+      let best = null, ba = 0;
+      for (const c of document.querySelectorAll('canvas')) {
+        if (c.closest('#cwpan,aside,[role=dialog]')) continue; const r = c.getBoundingClientRect(), a = r.width * r.height;
+        if (r.width < innerWidth * .6 || r.height < 150 || getComputedStyle(c).visibility === 'hidden') continue;
+        if (a > ba) { ba = a; best = c; }
+      }
+      return best && best.parentElement;
+    };
+    const fit = () => { try { dispatchEvent(new Event('resize')); } catch (e) {} };
+    function pin(own, o) {
+      o = o || {}; if (!phone()) return false;
+      if (host) { owner = own || owner; mode = o.mode || mode; return true; }
+      const h = find(); if (!h) return false;
+      host = h; owner = own || null; mode = o.mode || 'pin'; old = h.getAttribute('style') || '';
+      const r = h.getBoundingClientRect(); ph = document.createElement('div'); ph.className = 'cwsph'; ph.style.cssText = 'height:' + Math.round(r.height) + 'px;flex:none';
+      h.parentNode.insertBefore(ph, h);
+      const hh = o.h || (mode === 'walk' ? 46 : 38);
+      h.style.cssText = old + ';position:fixed!important;left:0!important;top:0!important;right:0!important;width:100vw!important;max-width:none!important;height:' + hh + 'vh!important;height:' + hh + 'dvh!important;min-height:0!important;margin:0!important;z-index:9990!important;border-radius:0!important;background:#05090d;box-shadow:0 4px 14px rgba(0,0,0,.6)';
+      const R = document.documentElement; R.classList.add('cwpin'); R.classList.toggle('cwsplit', mode === 'walk'); R.style.setProperty('--cwtop', hh + 'dvh'); R.style.scrollPaddingTop = hh + 'vh';
+      if (mode !== 'walk') {
+        btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cwunpin'; btn.textContent = '✕ Unpin 3D'; btn.title = 'Put the 3D model back in its place on the page';
+        btn.onclick = e => { e.stopPropagation(); SPLIT.off = 1; unpin(); }; h.appendChild(btn);
+      }
+      clearInterval(tm); tm = setInterval(() => { if (!host) return; if (!phone() || (owner && (!owner.isConnected || !owner.getClientRects().length))) unpin(); }, 500);
+      fit(); setTimeout(fit, 120); return true;
+    }
+    function unpin(onlyMode) {
+      if (!host || (onlyMode && mode !== onlyMode)) return; clearInterval(tm);
+      if (old) host.setAttribute('style', old); else host.removeAttribute('style'); btn && btn.remove(); btn = null; ph && ph.remove(); ph = null; host = null; owner = null;
+      const R = document.documentElement; R.classList.remove('cwpin', 'cwsplit', 'cwpt'); R.style.scrollPaddingTop = ''; fit(); setTimeout(fit, 120);
+    }
+    return {phone, pin, unpin, get on() { return !!host; }, get mode() { return host ? mode : ''; }, off: 0};
+  })();
+  window.CWSPLIT = SPLIT;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
@@ -281,7 +323,15 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}
 #cwpan .hd .tt{font-size:13.5px}
 #cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}
-#cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}`;
+#cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}
+.cwunpin{position:absolute;left:6px;top:70px;z-index:60;background:rgba(10,15,21,.86);color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 9px;font:13px system-ui,sans-serif}
+#cwpan .vm .vt{display:none}
+html.cwsplit #cwpan{min-height:0!important;left:0!important;right:0!important;top:var(--cwtop)!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:0;border-width:1px 0 0}
+html.cwsplit #cwpan .vm .vt{display:block}html.cwsplit #cwpan .grip,html.cwsplit #cwpan .fd{display:none}
+html.cwsplit #cwpan .nar{flex:1 1 0;max-height:none!important}html.cwsplit #cwpan .cww{max-height:46%}
+html.cwsplit.cwpt #cwpan{bottom:auto!important}html.cwsplit.cwpt #cwpan .cww,html.cwsplit.cwpt #cwpan .ctl,html.cwsplit.cwpt #cwpan .nar{display:none}
+html.cwsplit.cwpt aside{position:fixed!important;left:0!important;right:0!important;top:calc(var(--cwtop) + var(--cwhd,84px))!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;z-index:9994!important;overflow-y:auto!important;background:#0a0f15;transform:none!important;display:block!important}
+html.cwsplit body{overflow:hidden}`;
 
   let pan, cv, ctx, G, cur = null, step = 0, t0 = 0, stepT0 = 0, prev = null, prevT0 = 0, fadeT = 1, play = false, playT = 0, raf = 0, tPrev = 0, syncTimer = 0;
   let follow = store('follow') !== '0';
@@ -290,7 +340,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     pan = document.createElement('div'); pan.id = 'cwpan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'Case step by step');
     pan.innerHTML = `<div class="hd"><span class="tt">🎬 Step by step</span><button type="button" class="fd" title="Fold the box so you can see the 3D model">–</button><button type="button" class="x" aria-label="Close" title="Close">✕</button></div>
-<div class="vm" role="group" aria-label="What to watch"><button type="button" class="v3" title="Small box: watch the 3D model act out the step">🧊 3D model</button><button type="button" class="vp" title="Show the animated picture of this step">🎞 Picture</button></div>
+<div class="vm" role="group" aria-label="What to watch"><button type="button" class="v3" title="Small box: watch the 3D model act out the step">🧊 3D model</button><button type="button" class="vp" title="Show the animated picture of this step">🎞 Picture</button><button type="button" class="vt" title="Show the patient, the vital signs and the rest of the case menu on this half of the screen">📋 Patient, vitals</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀<span class="w"> Back</span></button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
 <button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
@@ -321,7 +371,9 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const q = s => pan.querySelector(s);
     q('.x').onclick = close;
     // phones: the box is either small (words only, so the 3D model above stays in view) or shows the picture
-    const pmode = on => { pan.classList.toggle('nopic', !on); q('.v3').classList.toggle('on', !on); q('.vp').classList.toggle('on', on); q('.v3').setAttribute('aria-pressed', String(!on)); q('.vp').setAttribute('aria-pressed', String(on)); if (on) setTimeout(size, 30); };
+    const ptab = on => { const R = document.documentElement; R.classList.toggle('cwpt', !!on && SPLIT.mode === 'walk'); if (on) { const m = () => R.style.setProperty('--cwhd', pan.offsetHeight + 'px'); m(); requestAnimationFrame(m); setTimeout(m, 150); } const b = q('.vt'); b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', String(!!on)); if (on) { q('.v3').classList.remove('on'); q('.vp').classList.remove('on'); const a = document.querySelector('aside'); if (a) a.scrollTop = 0; } };
+    q('.vt').onclick = () => ptab(true); pan._ptab = ptab;
+    const pmode = on => { ptab(false); pan.classList.toggle('nopic', !on); q('.v3').classList.toggle('on', !on); q('.vp').classList.toggle('on', on); q('.v3').setAttribute('aria-pressed', String(!on)); q('.vp').setAttribute('aria-pressed', String(on)); if (on) setTimeout(size, 30); };
     q('.v3').onclick = () => { store('pmode', '3d'); pmode(false); show3d(); }; q('.vp').onclick = () => { store('pmode', 'pic'); pmode(true); };
     pan._pmode = () => { const m = store('pmode'); pmode(innerWidth > 600 || (m ? m === 'pic' : !(follow && window.__X3D))); };
     // tell the 3D labels how tall the box is, so they sit just above it
@@ -356,7 +408,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     ui(); doSync(); return true;
   }
   function show3d() {
-    if (innerWidth > 600 || !follow || !window.__X3D) return; const c = window.__X3D.renderer.domElement, r = c.getBoundingClientRect();
+    if (SPLIT.on || innerWidth > 600 || !follow || !window.__X3D) return; const c = window.__X3D.renderer.domElement, r = c.getBoundingClientRect();
     if (r.top < -30 || r.top > innerHeight * .25) c.scrollIntoView({block: 'start'});
   }
   function go(i) {
@@ -447,12 +499,14 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     if (!window.CellView?.kit) { setTimeout(() => open(id), 300); return; }
     build(); id = id || (REG.current && REG.current()); if (!id) return;
     pan.classList.add('on'); pan.classList.remove('fold'); pan.querySelector('.fd').textContent = '–'; pan._pmode(); home();
+    // phones held upright: the 3D model takes the top half, this box the lower half
+    if (SPLIT.phone()) { SPLIT.unpin(); if (SPLIT.pin(pan, {mode: 'walk'})) { pan.style.left = pan.style.top = ''; pan.querySelector('.v3').textContent = '🎬 Steps'; } }
     if (!cur || cur.id !== id) { if (!load(id)) { close(); return; } } else { ui(); doSync(); }
     // on a phone the 3D view comes to the top, above this box, so both can be seen
     show3d();
     size(); loop(); pan.querySelector('.nx').focus({preventScroll: true});
   }
-  function close() { pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; const b = pan?.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶ Auto'; } REG.closed && REG.closed(); window.Walk3D && window.Walk3D.stop(); }
+  function close() { SPLIT.unpin('walk'); pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; const b = pan?.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶ Auto'; } REG.closed && REG.closed(); window.Walk3D && window.Walk3D.stop(); }
   // the button sits under the case title, beside "🎯 Jump to treat"
   function addBtn() {
     if (!REG.host) return;
