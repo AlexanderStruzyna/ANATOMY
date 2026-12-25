@@ -129,3 +129,7 @@ rhythm, rate and ST changes, `echo`). `CaseKit.pic(kind, seed, draw, opts)` retu
 name, text)` makes a numbered mark at an anchor point the drawing returned. Kits: `heart/buildkit*.js` (heart attack,
 tamponade, heart failure, valves, rhythms, potassium, lung clot, after heart surgery), `lungs/buildkit*.js` (pneumothorax,
 effusion, pneumonia, ARDS, asthma and COPD). Check with `/mnt/project-files/case-tools/build-sweep.js <sim> all`.
+
+
+### Brain: non-injury builder
+`brain-sim/nibuild.js` (loaded after `mixui.js`) adds a second builder under the injury builder in the Cases tab: 10 problems (7 tumors, bacterial meningitis, HSV encephalitis, acute hydrocephalus) at 3 stages. A build calls `start()` with the engine's own preset (found by id in `PRE`) and `setT()` to the stage; lesion places are fixed by the engine. Link `?nib=<problem>.<0-2>`, test hook `window.NIBUILD`.
