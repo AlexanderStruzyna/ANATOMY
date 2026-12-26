@@ -203,7 +203,8 @@ function go(i) {
 function sceneFor(c, s) {
   if (!window.CellView) return null; const txt = c.n + ' ' + (c.sum || '') + ' ' + s.h + ' ' + s.d;
   if (s.cell) return s.cell;
-  let best = null, bn = 0; for (const sc of CellView.scenes()) { if (!sc.kw) continue; const m = txt.match(new RegExp(sc.kw.source, 'gi')); if (m && m.length > bn) { bn = m.length; best = sc.id; } }
+  if (c.id === 'ec' || c.id === 'contramig') return 'contra';
+  let best = null, bn = 0; for (const sc of CellView.scenes()) { if (!sc.kw || sc.own) continue; const m = txt.match(new RegExp(sc.kw.source, 'gi')); if (m && m.length > bn) { bn = m.length; best = sc.id; } }
   return best;
 }
 let cellAuto = {c:'', sc:''};
