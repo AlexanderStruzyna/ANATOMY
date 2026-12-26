@@ -26,6 +26,7 @@ const joint = (G, o) => { const {ctx} = G, T = G.TAU, cx = 380, gap = 26 - o.thi
 
 S.push({id: 'oa-joint', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Osteoarthritis: a joint wears faster than it can repair', zin: 'bone-remodel', zout: null,
   kw: /osteoarthrit|\boa\b|arthrit|cartilage|degenerat|wear|joint replacement|arthroplasty|spur|osteophyte|meniscus|nsaid/i,
+  src: [['American College of Rheumatology osteoarthritis guideline, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11488261/'], ['Joint lining in osteoarthritis, review 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5289060/']],
   steps: [
     {t: 'A healthy joint', d: 'Two caps of <b>cartilage</b> glide on a film of thick fluid, smoother than ice on ice. Cartilage has no nerves and no blood vessels, so early damage does not hurt and heals poorly.'},
     {t: 'The surface frays', d: 'Injury, age, extra weight, a bowed leg or inherited weakness change the few cartilage cells. They release <b>enzymes</b> that break collagen. The surface softens and cracks.'},
@@ -43,6 +44,7 @@ S.push({id: 'oa-joint', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Os
 
 S.push({id: 'septic-joint', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Infected joint: why hours matter', zin: 'bone-remodel', zout: null,
   kw: /septic|infect|osteomyel|abscess|pus|arthrocent|joint aspirat|washout|staph|gonococ|prosthetic joint|antibiotic/i,
+  src: [['European native joint infection guideline (SANJO), 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9901514/'], ['Septic arthritis, review 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8191206/']],
   steps: [
     {t: 'Bacteria slip into the joint', d: 'The lining of a joint is full of small vessels and has <b>no protective membrane</b>. Bacteria from the blood, a needle or a wound pass straight in. Damaged, artificial and rheumatoid joints are easier targets. <b>Staph aureus</b> is the usual germ.'},
     {t: 'White cells pour in', d: 'Bacteria double in under an hour. Neutrophils follow in huge numbers: the fluid turns to <b>pus</b>, often over 50,000 white cells per µL. The joint is hot, swollen and hurts with every small movement.'},
@@ -63,11 +65,12 @@ S.push({id: 'septic-joint', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title:
 
 S.push({id: 'tendon-heal', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Tendon: overload, tear and slow repair', zin: null, zout: null,
   kw: /tendon|tendin|achilles|rotator cuff|epicondyl|patellar|biceps|tear|rupture|sprain|ligament|fluoroquinolone/i,
+  src: [['Dutch Achilles tendinopathy guideline, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8479731/'], ['Achilles rupture, review 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7804867/'], ['Tendon healing, review 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9396922/']],
   steps: [
     {t: 'A healthy tendon', d: 'A rope of <b>collagen</b> fibers, wavy at rest and straight under load. Few cells, few vessels: strong, but slow to repair.'},
     {t: 'Overload', d: 'When load rises faster than repair, fibers fray. The body lays down thin, tangled collagen, and new vessels and <b>nerves</b> grow in. This is wear with failed healing, not true inflammation, so anti-inflammatory drugs do not fix it.'},
     {t: 'The tear', d: 'Weak fibers give way under one strong pull. Steroids, fluoroquinolones, diabetes and kidney failure make this easier. The muscle pulls the upper end away and a <b>gap</b> can be felt.'},
-    {t: 'Repair', d: 'Clot fills the gap in days, cells lay soft collagen for 6 weeks, then fibers line up <b>along the direction of load</b> for up to a year. The tendon ends up about 80% as strong as before.'}],
+    {t: 'Repair', d: 'Clot fills the gap in days, cells lay soft collagen for 6 weeks, then fibers line up <b>along the direction of load</b> for up to a year. After an Achilles tear, calf strength often stays <b>10 to 30%</b> lower.'}],
   tx: {on: 'Load it, step by step', d: '<b>Slow, heavy exercise</b> tells the cells to build and line up fibers: the main treatment for a sore tendon, for at least 12 weeks. A full tear is stitched or held with its ends together, then moved early. Avoid steroid injection into or around weight-bearing tendons.', at: 1},
   draw(G) { const {ctx} = G, T = G.TAU; G.bg('#161214', '#050405'); const tx = G.tx, ov = G.on(1), tear = G.on(2), rep = G.on(3), pull = G.pulse(.45), mess = ov * (1 - rep * .45) * (1 - tx * .75), gap = tear * (1 - rep) * 120 + tear * rep * 26;
     G.tissue(0, 0, 780, 90, '#8a3a40', 4, 60, .4); G.tissue(0, 510, 780, 90, '#8a3a40', 7, 60, .4);

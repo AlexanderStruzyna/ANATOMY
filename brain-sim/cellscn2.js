@@ -3,6 +3,7 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 S.push({id: 'seizure-syn', sim: 'brain-sim', lv: 'Cell', title: 'Seizure: when the brakes of the brain fail', zout: 'icp-organ', zin: 'stroke-cell',
   kw: /seiz|epilep|status|convuls|lorazepam|midazolam|levetiracetam|phenytoin|valproate|\bgaba|glutamate|benzodiazepine|postictal/i,
+  src: [['American Epilepsy Society guideline, 2016', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/'], ['Status epilepticus, review 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9491413/'], ['GABA receptors leave the surface, 2008', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2880323/']],
   steps: [
     {t: 'Gas and brake in balance', d: '<b>Glutamate</b> excites the next cell by letting sodium and calcium in. <b>GABA</b> calms it by letting chloride in. Normally the two are balanced and cells fire one by one.'},
     {t: 'A group of cells fires together', d: 'A scar, tumor, low sodium, low sugar, fever or alcohol withdrawal tips the balance. Many cells fire in <b>one rhythm</b> and pull their neighbors along: a seizure.'},
@@ -37,11 +38,12 @@ S.push({id: 'seizure-syn', sim: 'brain-sim', lv: 'Cell', title: 'Seizure: when t
 
 S.push({id: 'aneurysm', sim: 'brain-sim', lv: 'Organ', title: 'Aneurysm: a weak spot, a rupture and the spasm that follows', zout: 'icp-organ', zin: 'bbb-tissue',
   kw: /aneurysm|subarachnoid|\bsah\b|vasospasm|nimodipine|coil|clip|thunderclap|hydroceph|delayed cerebral/i,
+  src: [['AHA/ASA subarachnoid hemorrhage guideline, 2023', 'https://pubmed.ncbi.nlm.nih.gov/37212182/'], ['Intensive care of aneurysm bleeding, review 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11078858/']],
   steps: [
     {t: 'A weak spot at a fork', d: 'Where arteries of the circle of Willis divide, blood hits the wall hard. Smoking, high pressure and family risk thin the muscle layer. The wall bulges into a <b>sac with a neck</b>.'},
     {t: 'The sac tears', d: 'The dome bursts and blood at arterial pressure fills the <b>subarachnoid space</b>: the worst headache of life, within a minute. Pressure in the head jumps and the patient may pass out. The clot that seals it can fail: rebleeding is most likely in the <b>first 24 hours</b>.'},
     {t: 'Blood blocks the drains', d: 'Red cells plug the granulations that absorb spinal fluid. The ventricles swell (<b>hydrocephalus</b>): sleepy, slow, eyes looking down. A drain treats it.'},
-    {t: 'Day 3 to 14: arteries tighten', d: 'As red cells break down, free hemoglobin removes nitric oxide and the arteries <b>narrow</b>. Brain tissue beyond gets too little blood: new weakness or confusion days after the bleed (delayed cerebral ischemia).'}],
+    {t: 'Day 4 to 14: arteries tighten', d: 'As red cells break down, free hemoglobin removes nitric oxide and the arteries <b>narrow</b>. Brain tissue beyond gets too little blood: new weakness or confusion days after the bleed (delayed cerebral ischemia).'}],
   tx: {on: 'Coil or clip early, nimodipine for 21 days', d: 'Closing the sac by <b>coils</b> or a <b>clip</b>, best within 24 hours, prevents rebleeding. <b>Nimodipine</b> 60 mg every 4 hours for 21 days improves outcome. Keep blood volume normal. For spasm with symptoms: raise the blood pressure, then open the artery by balloon or drug through a catheter.', at: 1},
   draw(G) { const {ctx} = G, T = G.TAU; G.bg('#1a1216', '#060406');
     const tear = G.on(1), hyd = G.on(2) * (1 - G.tx * .8), sp = G.on(3) * (1 - G.tx * .8), pu = G.pulse(1.2);
@@ -64,6 +66,6 @@ S.push({id: 'aneurysm', sim: 'brain-sim', lv: 'Organ', title: 'Aneurysm: a weak 
     if (tear < .5) { G.label(sx - 50, sy, 'Aneurysm', 110, 60, {fs: 13}); G.label(sx + 16, 345, 'Neck', 500, 440, {fs: 13}); } if (sp > .3) G.label(470, 270, 'Narrowed artery', 600, 440, {fs: 13, col: '#ffc0a0', a: sp});
     // ventricles inset
     ctx.fillStyle = 'rgba(5,10,14,.92)'; ctx.fillRect(735, 20, 252, 250); ctx.fillStyle = '#c0888e'; ctx.beginPath(); ctx.ellipse(861, 140, 98, 88, 0, 0, T); ctx.fill(); ctx.strokeStyle = '#e8e0d0'; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = '#1a2c48'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(861 + s * (20 + hyd * 12), 128, 10 + hyd * 20, 34 + hyd * 18, s * .28, 0, T); ctx.fill(); } ctx.beginPath(); ctx.ellipse(861, 172, 4 + hyd * 9, 14 + hyd * 6, 0, 0, T); ctx.fill(); G.text(861, 252, hyd > .3 ? 'Ventricles swollen' : 'Ventricles normal', {fs: 14, col: hyd > .3 ? '#ffb03a' : '#9fb3c2'});
-    const icp = Math.round(9 + G.only(1) * 22 * (1 - G.tx * .5) + hyd * 17 + sp * 3), fl = Math.round(52 - sp * 30); G.readout(735, 300, 252, [['ICP ' + icp + ' mmHg', icp > 22 ? '#ff6060' : '#5fe08a'], ['Flow beyond ' + fl + ' mL/100 g/min', fl < 25 ? '#ff6060' : '#5fe08a'], [G.step === 3 ? 'Day 3 to 14' : G.step === 2 ? 'Day 1 to 3' : G.step === 1 ? 'First minutes' : 'Before', '#cfdbe4']], 14);
+    const icp = Math.round(9 + G.only(1) * 22 * (1 - G.tx * .5) + hyd * 17 + sp * 3), fl = Math.round(52 - sp * 30); G.readout(735, 300, 252, [['ICP ' + icp + ' mmHg', icp > 22 ? '#ff6060' : '#5fe08a'], ['Flow beyond ' + fl + ' mL/100 g/min', fl < 25 ? '#ff6060' : '#5fe08a'], [G.step === 3 ? 'Day 4 to 14' : G.step === 2 ? 'Day 1 to 3' : G.step === 1 ? 'First minutes' : 'Before', '#cfdbe4']], 14);
   }});
 })();
