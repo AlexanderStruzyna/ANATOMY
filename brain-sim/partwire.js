@@ -19,13 +19,19 @@
     };
     window.start.__cs = 1;
   }
-  var id = new URLSearchParams(location.search).get('case');
-  if (id) {
-    var tries = 0;
-    (function go() {
-      var hit = allCases().find(function (x) { return x[0] === id; });
-      if (hit && typeof SC !== 'undefined') { try { document.querySelectorAll('.chip[data-p]').forEach(function (c) { c.classList.toggle('on', c.dataset.p === id); }); window.start(Object.assign({title: hit[1]}, JSON.parse(JSON.stringify(hit[2])))); } catch (e) { console.warn('[partwire] case', e); } return; }
-      if (++tries < 40) setTimeout(go, 250);
-    })();
-  }
+  // Open the case only when every add-on file has run: bvitals.js gives a case its patient and its id (SC.pid), and without
+  // that id there is no "🎬 Step by step" button and no vitals. The add-ons wait in the page as text/x-brainwait until their turn.
+  var id = new URLSearchParams(location.search).get('case'), tries = 0;
+  (function go() {
+    var ready = window.BVITALS && window.CaseWalk && !document.querySelector('script[type="text/x-brainwait"]');
+    if (!ready && ++tries < 240) { setTimeout(go, 250); return; }
+    if (typeof SC === 'undefined') return;
+    try {
+      // a case picked by hand while the page was still loading is opened again, now with its patient
+      if (SC) { var on = document.querySelector('.chip[data-p].on'); if (!SC.pid && on) on.click(); return; }
+      var hit = id && allCases().find(function (x) { return x[0] === id; }); if (!hit) return;
+      document.querySelectorAll('.chip[data-p]').forEach(function (c) { c.classList.toggle('on', c.dataset.p === id); });
+      window.start(Object.assign({title: hit[1]}, JSON.parse(JSON.stringify(hit[2]))));
+    } catch (e) { console.warn('[partwire] case', e); }
+  })();
 })();
