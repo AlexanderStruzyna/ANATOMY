@@ -175,7 +175,7 @@ export const MORE8 = [
 
   C8('x8_an', 'psych', 'Anorexia nervosa with a heart rate of 34', {
     sum:'Starvation slows the heart and shrinks its muscle; monitor, feed stepwise, watch phosphate, involve the family',
-    story:'A 17-year-old girl (cross-country runner) fainted at practice. Over 8 months she has cut out food groups, runs twice a day and has not had a period for 5 months. She feels fine and does not see a problem. Heart rate 34 lying down and 78 standing, blood pressure 84/50, temperature 35.4 °C. Potassium 3.2 mEq/L.',
+    story:'A 17-year-old girl (cross-country runner) fainted at practice. Over 8 months she has cut out food groups, runs twice a day and has not had a period for 5 months. She feels fine and does not see a problem. Heart rate 34 lying down and 78 standing, blood pressure 84/50, temperature 95.7 °F (35.4 °C). Potassium 3.2 mEq/L.',
     les:sx('Restricting food, strong fear of weight gain, distorted view of the body or no sense of danger', 'Slow pulse, low blood pressure, cold hands, fine body hair, no periods', 'If vomiting: swollen cheek glands, worn teeth, low potassium, high bicarbonate', 'Routine blood tests are often NORMAL in serious illness'), view:'body',
     key:['Without fuel the body turns itself down: vagal tone rises, thyroid and sex hormones fall and the heart muscle thins. A pulse of 34 is not "athletic" when the person is starved.',
       'Reasons to admit: heart rate under 50 awake in a teenager (under 40 in an adult), a pulse rise of over 20 on standing (over 30 in some guides), low blood pressure or temperature, low potassium, phosphate or glucose, long QTc, fainting, refusing food, suicidal thoughts.',
@@ -188,7 +188,7 @@ export const MORE8 = [
 
   C8('x8_cat', 'psych', 'Catatonia: silent, rigid and staring', {
     sum:'A treatable syndrome, not stubbornness; lorazepam test dose, then ECT, and no haloperidol',
-    story:'A 52-year-old man (church organist) with bipolar disorder has not spoken or eaten for 3 days. He sits with one arm raised, resists being moved and copies the examiner\'s gestures. When his arm is lifted it stays there. Temperature 37.2 °C, heart rate 96, CK 640 U/L. An EEG shows no seizure.',
+    story:'A 52-year-old man (church organist) with bipolar disorder has not spoken or eaten for 3 days. He sits with one arm raised, resists being moved and copies the examiner\'s gestures. When his arm is lifted it stays there. Temperature 99 °F (37.2 °C), heart rate 96, CK 640 U/L. An EEG shows no seizure.',
     les:sx('Three or more of: stupor, mutism, held postures, waxy limbs, resisting, staring, echoing words or movements, odd repeated movements', 'Can also look agitated without purpose', 'Causes: mood disorder most often, schizophrenia, and medical illness in about 1 in 5', 'Malignant catatonia: fever, unstable pulse and pressure, rigidity. An emergency'), view:'body',
     key:['The motor and drive circuits between the frontal lobe and basal ganglia stall. Too little GABA activity seems to be central: that is why lorazepam can bring a person back within minutes.',
       'The test dose is also the diagnosis: 1 to 2 mg IV, and look again in 5 to 10 minutes. Up to 4 in 5 improve with regular doses.',
@@ -197,7 +197,7 @@ export const MORE8 = [
       'What else could it be? Nonconvulsive seizures (EEG), NMDA receptor encephalitis, neuroleptic malignant syndrome, serotonin syndrome, locked-in state, stroke, severe Parkinson disease, delirium.'],
     tx:{steps:['bfcrs', 'lorCh', 'ect'], ok:['immob', 'medPsy'], harm:['apCat']},
     q:[{q:'What is the best first test and treatment in one?', a:['Haloperidol 5 mg IM', 'Naloxone', 'Lorazepam 1 to 2 mg IV', 'Physostigmine'], c:2, why:'A clear response within minutes supports the diagnosis and starts the treatment.'},
-      {q:'He develops 39.5 °C, rigidity and swings in blood pressure. What now?', a:['ECT and intensive care without delay, no antipsychotics', 'Add olanzapine', 'Wait a week', 'Oral antibiotics only'], c:0, why:'Malignant catatonia is deadly without treatment and responds to ECT. Look for infection at the same time.'}]}),
+      {q:'He develops 103.1 °F (39.5 °C), rigidity and swings in blood pressure. What now?', a:['ECT and intensive care without delay, no antipsychotics', 'Add olanzapine', 'Wait a week', 'Oral antibiotics only'], c:0, why:'Malignant catatonia is deadly without treatment and responds to ECT. Look for infection at the same time.'}]}),
 
   C8('x8_adhd', 'psych', 'ADHD in an 8-year-old: bright, dreamy and falling behind', {
     sum:'Inattention or overactivity in two settings since before age 12; school support plus a stimulant',
@@ -254,7 +254,7 @@ export const MORE8 = [
   C8('x8_sbif', 'cord', 'Newborn with open spina bifida (myelomeningocele)', {
     sum:'The spine did not close by day 28 of pregnancy; protect the sac, close it early, watch the head, bladder and latex',
     story:'A newborn boy, 38 weeks, has a 4 cm thin-walled sac over the lower back that leaks clear fluid. He bends his hips and straightens his knees, but his feet do not move and the anus does not tighten when touched. The soft spot is full. His mother had no prenatal care and takes valproate for epilepsy.',
-    les:[{type:'cord', level:'L4', syn:'incomplete', sev:0.8, signs:['Movement ends at the level of the opening: hips and knees move, feet do not', 'No feeling around the anus, dribbling urine', 'Full soft spot: hydrocephalus in most', 'Weak cry, choking or pauses in breathing: brainstem squeezed (Chiari II)']}], view:'spine',
+    les:[{type:'cord', level:'L4', syn:'incomplete', sev:0.8, lmn:1, signs:['Movement ends at the level of the opening: hips and knees move, feet do not', 'No feeling around the anus, dribbling urine', 'Full soft spot: hydrocephalus in most', 'Weak cry, choking or pauses in breathing: brainstem squeezed (Chiari II)']}], view:'spine',
     key:['The neural plate fails to roll into a tube by day 28, often before the pregnancy is known. The open cord is then damaged by amniotic fluid and touch.',
       'First minutes: face down, moist sterile cover, no latex, no pressure on the sac, antibiotics if it leaks. Close within 72 hours to prevent meningitis.',
       'Most have Chiari II: the hindbrain is pulled down and fluid cannot leave. Repair before birth lowers the need for a shunt from about 8 in 10 to 4 in 10 and improves walking, with a higher risk of early birth.',

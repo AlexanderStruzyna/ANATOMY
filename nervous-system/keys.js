@@ -69,7 +69,7 @@ const MRC = [
   [1, 'Flicker or trace', 'A flicker of contraction is seen or felt, but the joint does not move.', 'Severe axon loss; early recovery after nerve repair.'],
   [2, 'Active movement with gravity removed', 'Moves through range only when the limb is supported (slide on the bed).', 'Cannot lift the limb off the bed; needs help with that movement.'],
   [3, 'Active movement against gravity', 'Full range against gravity, but no added resistance.', 'Lifts the arm or leg off the bed but gives way to any push. The ISNCSCI motor level is the lowest key muscle of at least 3 with all above it 5.'],
-  [4, 'Against gravity and some resistance', 'Full range against resistance, but weaker than normal. Often split 4-, 4, 4+ (slight, moderate, strong resistance).', 'The commonest abnormal grade; compare with the other side.'],
+  [4, 'Against gravity and some resistance', 'Full range against resistance, but weaker than normal. Often split 4-, 4, 4+ (slight, moderate, strong resistance).', 'The most common abnormal grade; compare with the other side.'],
   [5, 'Normal power', 'Full strength against full resistance, for the patient\'s age and build.', ''],
 ];
 function secMrc() {
