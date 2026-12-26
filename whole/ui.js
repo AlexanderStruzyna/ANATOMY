@@ -1,9 +1,10 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
-import {Stage, VIEWS} from './stage.js?v=471';
-import {Monitor} from './monitor.js?v=471';
-import {panes} from './ui2.js?v=471';
-import {SHOT, PV, turn, sig} from './shots.js?v=471';
+import {Stage, VIEWS} from './stage.js?v=472';
+import {Monitor} from './monitor.js?v=472';
+import {panes} from './ui2.js?v=472';
+import {SHOT, PV, turn, sig} from './shots.js?v=472';
+import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=472';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
@@ -176,7 +177,10 @@ function planShots() {
 function go(i, now) {
   const n = A.steps.length; i = Math.max(0, Math.min(n - 1, i)); A.i = i; const st = A.steps[i], c = A.c, Tx = st.id && T[st.id];
   const fo = stepFocus(st); A.focus = fo.focus; const pid = fo.pid, view = fo.view;
-  A.noRev = false; const sh = A.shots && A.shots[i]; show(st.s, {pid: sh ? sh.pid : pid, tx: st.id, now, view, shot: sh});
+  A.noRev = false; const sh = A.shots && A.shots[i]; A.vpid = undefined;
+  const acute = q => q && P[q] && !P[q].chronic && WB.viewOf(st.s, q), finds = [...new Set([...(st.res || []).map(r => r.p), ...(st.for || []), st.pid])].filter(acute).slice(0, 4), fv = st.kind === 'test' && FINDV.has(st.id) && (st.res || []).map(r => r.p).find(acute);
+  if (fv) { A.vpid = fv; let tv; try { const pv = PV(fv, st.s.probs.find(q => q.id === fv)); tv = turn(pv || WB.viewOf(st.s, fv).view, 1 + (i % 2), VIEWS); } catch (e) { } show(st.s, {pid: fv, now, view: tv || undefined}); } else show(st.s, {pid: sh ? sh.pid : pid, tx: st.id, now, view, shot: sh});
+  chips(st, finds, fv, sh, {pid: sh ? sh.pid : pid, tx: st.id, view, shot: sh});
   let h = `<h2><span class="ph" style="--c:${PHC[st.ph]}">${PHN[st.ph]}</span>${st.kind === 'avoid' ? 'Not for this patient: ' : st.kind === 'hold' ? 'Not yet: ' : ''}${esc(st.n)}</h2>`;
   if (st.kind === 'start') h += `<p>${esc(who(c))}. ${esc(c.who)}</p><p><b>On arrival:</b> ${esc(A.vline(st.o))}.</p><p class="small">The next steps show each problem on the body, then the care in the order it should happen, with this patient’s own numbers at every step.</p>`;
   else if (st.kind === 'hx') h += st.chron.map(p => `<p><b>${esc(A.plabel(p))}.</b> ${esc(P[p.id].what)}</p>`).join('') + `<div class="prob">${st.chron.map(p => `<button type="button" class="btn sm ch" data-prob="${p.id}"><i>${sysOf(p.id)[1]}</i>${esc(pname(p.id))}</button>`).join('')}</div>`;
@@ -185,21 +189,33 @@ function go(i, now) {
   else if (st.kind === 'avoid' || st.kind === 'hold') h += `<div class="no"><b>${st.kind === 'avoid' ? 'The usual treatment is wrong here.' : 'Right treatment, wrong moment.'}</b> ${esc(st.no)}</div>${st.why && st.why.length ? `<p class="small">Normally given for: ${st.for.map(pname).map(esc).join(', ')}.</p>` : ''}${st.alt && T[st.alt] ? `<p class="why"><b>Instead:</b> ${esc(T[st.alt].n)}.</p>` : ''}<p>${esc(Tx.txt)}</p>`;
   else if (st.kind === 'tx' || st.kind === 'test') {
     h += `<p class="small">${tclock(st.o.t)} after arrival${st.for && st.for.length ? ' · for ' + [...new Set(st.for)].map(pname).map(esc).join(', ') : ''}${Tx.wait ? ` · takes about ${Tx.wait} minutes` : ''}</p><p>${esc(Tx.txt)}</p>`;
+    if (st.kind === 'test' && READ[st.id]) h += `<details class="read" open><summary>How to read it</summary><p>${esc(READ[st.id])}</p></details>`;
     if (st.why && st.why.length) h += `<p class="why"><b>Here:</b> ${[...new Set(st.why)].map(esc).join('; ')}.</p>`;
     if (st.note) h += `<div class="warn">${esc(st.note)}</div>`;
     if (st.warn && st.warn.length) h += `<div class="warn"><b>Because of this patient’s other problems:</b><ul>${st.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
-    if (st.res && st.res.length) h += `<div class="res">${st.res.map(r => `<p><b>${esc(r.n)}:</b> ${esc(r.txt)}</p>`).join('')}</div>`;
+    if (st.res && st.res.length) h += `<div class="res"><p class="small" style="margin:0 0 4px">In this patient:</p>${st.res.map(r => `<p><b>${esc(r.n)}:</b> ${esc(tidy(r.txt))}</p>`).join('')}</div>`; else if (st.kind === 'test') h += `<div class="res"><p>Nothing abnormal in this patient at this moment. A normal result still counts: it rules out what the test was done for.</p></div>`;
+    if (st.kind === 'test') h += table(st.id, st.o) + (hasPictures(st.id) ? `<div id="scans" class="scans"><p class="small">Making the picture from this patient’s body…</p></div>` : '');
     if (st.d && st.d.length) h += `<p class="small" style="margin:8px 0 0">What changed:</p>${dl(st.d)}`; else if (st.kind === 'tx') h += `<p class="small">No large change in the numbers from this step alone.</p>`;
   } else if (st.kind === 'time' || st.kind === 'end') { const s = st.s, o = st.o; h += `<p>${esc(A.vline(o))}.</p>${dl(st.d)}<p>${st.kind === 'end' ? outcome(s, o) : 'The bleeding and breathing problems are dealt with. Now the organs that went without blood, and the fluid that was given, show what they cost.'}</p>`; }
   else if (st.kind === 'arrest') h += `<div class="no">The heart stopped: ${esc((st.s.arrest.why || []).join(', '))}.</div>`;
   if (st.rules && st.rules.length && !['link'].includes(st.kind)) h += rulesH(st.rules);
-  $('#nar').innerHTML = h; $('#nar').scrollTop = 0; $('#hud small').textContent = c.n; $('#hud b').textContent = `${i + 1}/${n} · ${st.n}`;
+  $('#nar').innerHTML = h; $('#nar').scrollTop = 0; clearTimeout(A.scanT); if (st.kind === 'test' && hasPictures(st.id) && S && S.ready) A.scanT = setTimeout(() => { const host = $('#scans'); if (!host || A.steps[A.i] !== st) return; try { if (!pictures(st.id, st, S, A.scene, host)) host.remove(); } catch (e) { console.warn(e); host.remove(); } }, now ? 60 : 1500); $('#hud small').textContent = c.n; $('#hud b').textContent = `${i + 1}/${n} · ${st.n}`;
   $('#segs').innerHTML = A.steps.map((x, k) => `<button type="button" data-i="${k}" class="${k === i ? 'on' : ''}${x.kind === 'avoid' || x.kind === 'hold' ? ' av' : ''}" style="--c:${PHC[x.ph]};--f:${k <= i ? 100 : 0}%" aria-label="Step ${k + 1}: ${esc(x.n)}"></button>`).join('');
   $$('.stp button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('#bUn').hidden = !(st.kind === 'tx' && !T[st.id].test && i > 0);
   $('#bPrev').disabled = i === 0; $('#bNext').disabled = i === n - 1; A.onStep && A.onStep(st);
   if (!c.built) { const u = new URL(location.href); u.search = '?case=' + c.id + (i ? '&step=' + (i + 1) : ''); history.replaceState(null, '', u); }
 }
 A.go = go;
+// imaging steps open on the finding itself; every step offers the other findings and the wider views as buttons
+const FINDV = new Set(['cxr', 'pxr', 'xr', 'ctpan', 'cthead', 'cthead2', 'cta', 'fast', 'rug']);
+function chips(st, finds, cur, sh, base) {
+  const el = $('#vch'); if (!el) return; const own = sh && sh.pid, L = [];
+  if (!cur || (sh && !finds.includes(own))) L.push(['step', st.kind === 'test' ? 'Test area' : 'This step']);
+  for (const q of finds) L.push([q, pname(q)]); L.push(['whole', 'Whole body']);
+  const on = cur || (finds.includes(own) && sh && !sh.tx && !sh.lb ? own : 'step');
+  el.classList.remove('open'); el.innerHTML = L.length > 2 || cur ? `<button type="button" class="tg" data-tg="1">Views (${L.length})</button>` + L.map(([k, n]) => `<button type="button" class="${k === on ? 'on' : ''}" data-v="${k}">${esc(n)}</button>`).join('') : ''; el.hidden = !el.innerHTML;
+  el.onclick = e => { if (e.target.closest('[data-tg]')) { el.classList.toggle('open'); return; } const b = e.target.closest('[data-v]'); if (!b) return; el.classList.remove('open'); stopAuto(); const k = b.dataset.v; A.noRev = false; if (k === 'step') show(st.s, {...base, now: false}); else if (k === 'whole') show(st.s, {now: false, view: 'whole'}); else show(st.s, {pid: k, now: false}); el.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); };
+}
 $('#rev').onclick = () => { A.noRev = !A.noRev; const st = A.mode === 'steps' && A.steps && A.steps[A.i], sh = st && A.shots && A.shots[A.i]; if (st) show(st.s, {pid: sh ? sh.pid : A.focus, tx: st.id, now: true, shot: sh, stay: true}); else if (A.s) show(A.s, {pid: A.focus, now: true, stay: true}); };
 function outcome(s, o) { const L = []; if (s.sbi > 12) L.push('The brain went short of blood or oxygen for long enough to leave lasting damage.'); else if (s.tbi) L.push('The injured brain was kept supplied throughout.'); if (s.aki > .5 && s.gfr0 > .1) L.push('The kidneys were injured and may need dialysis for days to weeks.'); if (s.water > .25) L.push('The lungs are still wet.'); if (s.edema > 4) L.push(`About ${r0(s.edema)} liters of fluid sit in the tissues and have to come off over the next days.`); if (o.lact < 2 && o.map >= 65) L.push('The circulation has recovered: lactate is normal.'); else L.push('The circulation has not fully recovered.'); L.push(`Given in total: ${f1(s.given.cryst / 1000)} L of salt solution, ${s.given.prbc + s.given.wb} units of red cells, ${s.given.ffp} of plasma, ${s.given.plt} of platelets. Blood lost: about ${f1(s.lost / 1000)} L.`); return L.map(esc).join(' '); }
 A.outcome = outcome;

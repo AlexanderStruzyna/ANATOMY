@@ -12,7 +12,7 @@
 //   blob    a collection: blood, clot, pus, air, edema fluid     tint  a whole part changes color
 //   bleed   outside bleeding that drips                           gravid  pregnant uterus
 //   dev     devices: ett, ctube, needle, binder, tq, collar, splint, exfix, icp, evd, cvc, aline, io, foley, ngt, reboa, pads, drape
-import {THREE, G, NL, BIT, tissue, ghost} from './body.js?v=471';
+import {THREE, G, NL, BIT, tissue, ghost} from './body.js?v=472';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const KIND = {bruise: 1, blood: 2, pale: 3, burn: 4, dusky: 5, pus: 6, swell: 7, red: 8, gray: 9};
 const MASK = on => (on || ['skin']).reduce((s, k) => s + (BIT[k] || 0), 0);

@@ -150,8 +150,8 @@
     warn: s => W((has(s, 'aorta') || has(s, 'htx') || has(s, 'tamp')) && 'Bleeding above the balloon (chest, aorta) gets worse.', brain(s) && 'The pressure above the balloon can overshoot and enlarge a brain bleed.', (has(s, 'ckd') || has(s, 'esrd')) && 'Kidneys and gut get no blood while it is up.')});
   // ---------------------------------------------------------------- tests
   test('fast', 'Ultrasound of the chest and abdomen (eFAST)', 'fast', 3, 'Blood around the heart, in the abdomen and chest, and air in the chest, at the bedside in 3 minutes.');
-  test('cxr', 'Chest X-ray', 'cxr', 5, 'Done in the resuscitation room.');
-  test('pxr', 'Pelvis X-ray', 'pxr', 5, 'Done in the resuscitation room.');
+  test('cxr', 'Chest X-ray', 'cxr', 5, 'One front view on the trauma bed, without moving the patient. It finds what kills in minutes (air or blood around a lung, a wide upper chest) and shows where every tube and line ended up.');
+  test('pxr', 'Pelvis X-ray', 'pxr', 5, 'One front view on the trauma bed. An open pelvic ring explains shock that the chest and the abdomen do not, and decides on the binder, packing or angiography.');
   test('xr', 'X-rays of the limbs', 'xr', 15, 'Every painful or deformed limb, including the joints above and below.');
   test('ecg', '12-lead ECG', 'ecg', 3, 'Rhythm, ischemia and potassium.');
   test('abg', 'Blood gas with lactate', 'abg', 3, 'Acid, oxygen, CO2, lactate, hemoglobin and potassium in two minutes.');
