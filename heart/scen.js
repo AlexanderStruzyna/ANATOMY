@@ -3,6 +3,7 @@ import {SCEN3} from './scen3.js?v=384';
 import {SCEN4} from './scen4.js?v=384';
 import {SCEN5} from './scen5.js?v=384';
 import {SCEN6} from './scen6.js?v=458';
+import {deepen} from './scen-deep.js?v=479';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -736,3 +737,4 @@ export const SCEN = [
  tx:[{label:'Reprogram the sensitivity', set:{rhythm:'vpace', hr:70, vit:{hr:70}}, note:'The device now senses the own beats and only paces when needed.'}]},
 ];
 SCEN.push(...SCEN2, ...SCEN3, ...SCEN4, ...SCEN5, ...SCEN6);
+deepen(SCEN);
