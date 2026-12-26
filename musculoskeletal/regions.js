@@ -1,10 +1,10 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
-import * as C from './core.js?v=282';
-import * as FX from './fx.js?v=405';
-import {STRUCT} from './struct.js?v=458';
-import {LIGS, NVS} from './fx.js?v=405';
-import {moreRegions, EXTRA} from './regmore.js?v=282';
+import * as C from './core.js?v=490';
+import * as FX from './fx.js?v=490';
+import {STRUCT} from './struct.js?v=490';
+import {LIGS, NVS} from './fx.js?v=490';
+import {moreRegions, EXTRA} from './regmore.js?v=490';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -293,7 +293,7 @@ const P3 = new THREE.Vector3();
 // slide the picture over so the close-up sits in the part of the view the guide card does not cover
 let shifted = null;
 function shiftView(camera, W, H) {
-  const el = $('#rgCard'); let sx = 0, sy = 0;
+  const el = cur ? $('#rgCard') : $('#inset.over:not(.big)'); let sx = 0, sy = 0;   // the guide card, or the picture box of an open case
   if (el && !el.hidden && W > 0 && el.parentNode === $('#stage')) { const pr = el.offsetParent?.getBoundingClientRect(), r = el.getBoundingClientRect();
     if (pr) { const L = r.left - pr.left, Rr = r.right - pr.left, T = r.top - pr.top, B = r.bottom - pr.top;
       if (r.width > W * 0.7) { if (B > H * 0.6) sy = (B - T) / 2; else if (T < H * 0.4) sy = -(B - T) / 2; }
@@ -305,9 +305,9 @@ function shiftView(camera, W, H) {
 }
 function tick() {
   requestAnimationFrame(tick);
-  if (!cur) { if (labs.length) { labHost().innerHTML = ''; labs = []; } if (shifted) { const {camera} = C.get(); camera.clearViewOffset(); shifted = null; C.redraw(); } return; }
+  if (!cur && labs.length) { labHost().innerHTML = ''; labs = []; }
   const {camera, renderer} = C.get(), cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
-  shiftView(camera, W, H);
+  shiftView(camera, W, H); if (!cur) return;
   if (labelsDirty) buildLabels(); if (!labs.length) return;
   const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
   if (key === lastKey) return; lastKey = key; clearTimeout(occT); occT = setTimeout(occlusion, 260);

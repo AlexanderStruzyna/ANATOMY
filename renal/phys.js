@@ -115,7 +115,7 @@ export function step(dtMin = 1) {
   P.hr = clamp((P.hr0 ?? 78) - bpVol * 0.6 + P.sepsis * 18 + (P.k > 7.5 && P.membrane <= 0 ? -28 : 0), 30, 170);
   // oedema and SpO2 with volume overload
   P.spo2 = clamp((P.spo20 ?? 98) - Math.max(0, P.vol - 3) * 2.2, 70, 100);
-  P.rr = clamp((P.rr0 ?? 15) + Math.max(0, 22 - P.hco3) * 0.7 * (P.vent ? 0 : 1) + Math.max(0, P.vol - 3) * 1.5, 8, 44);
+  P.rr = clamp((P.rr0 ?? 15) + Math.max(0, 22 - P.hco3) * 0.7 * (P.vent ? 0 : 1) + Math.max(0, P.vol - 3) * 1.5, 8, 70);
   P.uoH.push(P.uo); if (P.uoH.length > 120) P.uoH.shift(); P.cum += uoL * 1000;
   derive();
 }

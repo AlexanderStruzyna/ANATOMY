@@ -130,7 +130,7 @@ export const AXES = [
       su:{n:'Sulfonylurea', lv:{gl:2.6, al:0.5, liv:0.3, glu:0.35}, lab:[['Glucose', '41 mg/dL', 'LL'], ['Insulin', 'high', 'H'], ['C-peptide', 'high', 'H'], ['Sulfonylurea screen', 'POSITIVE', 'H']], why:'Same lab picture as insulinoma, so always send a drug screen. Long-acting: watch for recurrent hypoglycemia for at least 24 h; octreotide blocks further insulin release.'},
     }},
   {k:'water', n:'Water balance: ADH', ic:'🚰', nodes:[['osm', 'Osmoreceptors (OVLT)', 'Plasma osmolality', 'hypothal'], ['hyp', 'Hypothalamus -> posterior pituitary', 'ADH', 'pituitary'], ['kid', 'Collecting duct (V2)', 'Aquaporin-2', 'kidneyR'], ['tis', 'Body water', 'Na and osmolality fall', 'vessels']],
-    links:[['osm', 'hyp'], ['hyp', 'kid'], ['kid', 'tis']], fb:[['tis', 'osm']], tip:'Plasma osmolality is about 2 x Na + glucose + urea (all in mmol/L), normal 275 to 295 mOsm/kg. In mg/dL: 2 x Na + glucose/18 + BUN/2.8.',
+    links:[['osm', 'hyp'], ['hyp', 'kid'], ['kid', 'tis']], fb:[['tis', 'osm']], tip:'Plasma osmolality is about 2 x Na + glucose/18 + BUN/2.8 (sodium in mEq/L, glucose and BUN in mg/dL), normal 275 to 295 mOsm/kg.',
     pats:{
       normal:{n:'Normal', lv:{osm:1, hyp:1, kid:1, tis:1}, lab:[['Na', '135–145 mEq/L', 'N'], ['Serum osm', '275–295 mOsm/kg', 'N'], ['Urine osm', '50–1200 (follows need)', 'N']]},
       siadh:{n:'SIADH', lv:{osm:0.6, hyp:2.6, kid:2.6, tis:2.2}, lab:[['Na', '121 mEq/L', 'LL'], ['Serum osm', '255 mOsm/kg', 'L'], ['Urine osm', '480 mOsm/kg', 'H'], ['Urine Na', '55 mEq/L', 'H'], ['Volume', 'euvolemic', 'N']],

@@ -32,7 +32,7 @@ window.ORGAN_PARTS = {
  ['Healing', [
   ['Hematoma and inflammation', 'Days 0 to 5.', 'Clot and inflammatory cells start repair.', 'NSAIDs may slow healing slightly; smoking and diabetes delay union.'],
   ['Soft callus', 'Weeks 1 to 3: fibrocartilage bridges the gap.', 'Stabilizes the fracture.'],
-  ['Hard callus', 'Weeks 3 to 12: woven bone replaces cartilage.', 'Clinical union.', 'Visible on X-ray; non-union if no progress by about 6 months.'],
+  ['Hard callus', 'Weeks 3 to 12: woven bone replaces cartilage.', 'Clinical union.', 'Visible on X-ray; nonunion if no progress by about 6 months.'],
   ['Remodeling', 'Months to years: woven bone becomes lamellar bone.', 'Restores shape.', 'Children remodel angulation well.'],
  ]],
 ]},

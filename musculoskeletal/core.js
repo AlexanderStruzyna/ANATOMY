@@ -250,7 +250,7 @@ export function applyLayers() {
     if (!o.isMesh) return;
     const L = S.layer[o.userData.layer || 'fx'];
     o.visible = !!(L && L.on) && !o.userData.off;
-    const bs = o.userData.bones; if (bs && o.visible && (S.iso ? !bs.some(id => S.iso.has(id)) : bs.every(id => S.hidden.has(id)))) o.visible = false;
+    const bs = o.userData.bones; if (bs && o.visible && (S.iso ? !bs.some(id => S.iso.has(id)) : bs.every(id => S.hidden.has(id)) || (S.way && o.userData.amb && !o.userData.hi && bs.filter(id => S.way.has(id)).length > bs.length * S.way.min))) o.visible = false;
     if (o.userData.mat) {
       if (S.xray) o.material = o.userData.hw ? xrayHw : o.userData.layer === 'bone' ? xrayBone : /muscle|cartilage|bursa|organ/.test(o.userData.layer) ? xraySoft : (o.userData.xr ||= xrayMat(o.userData.layer === 'lig' ? 0.18 : 0.35, o.userData.layer === 'lig' ? 0xcfe0ea : 0xff8f7a));
       else { o.material = o.userData.mat; setMatOpacity(o.material, Math.min(L ? L.op : 1, o.userData.op ?? 1)); }

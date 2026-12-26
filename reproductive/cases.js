@@ -113,7 +113,7 @@ export const CASES = [
     patho:'The fundus folds into and through the cervix, usually from cord traction on a fundal placenta that has not separated, or fundal pressure. The ring of the cervix then contracts around it.',
     mgmt:['Call for help; stop uterotonics', 'Immediately push the fundus back up (Johnson maneuver), leaving the placenta attached', 'Uterine relaxant (terbutaline, nitroglycerin or general anesthesia) if it will not go back', 'Once replaced: uterotonics and bimanual compression; then remove the placenta', 'Resuscitate; surgery (Huntington or Haultain) if manual replacement fails'],
     pearl:'The sooner it is replaced the easier: the cervical ring tightens within minutes.',
-    tx:{steps:[['abc'], ['stopUtero'], ['johnson'], ['terbutaline'], ['oxytocin'], ['manualPl'], ['mtp', 'fluids']], harm:{pullcord:'This is what causes inversion.', manualPl:'Do not remove the placenta first: it increases bleeding before the uterus is replaced.'}}},
+    tx:{steps:[['abc'], ['stopUtero'], ['johnson'], ['terbutaline'], ['oxytocin'], ['manualPl'], ['mtp', 'fluids']], harm:{pullcord:'This is what causes inversion. Removing the placenta before the uterus is back up also increases the bleeding.'}}},
   {id:'afe', g:'Obstetric emergencies', sex:'F', n:'Amniotic fluid embolism', sum:'Sudden hypoxia, collapse and bleeding in labor.',
     story:'38-year-old in labor at 39 weeks just after rupture of membranes: sudden breathlessness, agitation, SpO₂ 78%, BP unrecordable, then oozing from IV sites and heavy vaginal bleeding.',
     v:v({hr:142, sbp:60, dbp:30, spo2:76, rr:34}), g2:{hr:110, sbp:96, dbp:58, spo2:94}, fhr:'brady',

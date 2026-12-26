@@ -2,7 +2,7 @@
 // OB[name](cx, ...args) -> {f focus point, R size of the close-up, labs, up(t, L, T, D, dist), paint(), off()} or a list of these.
 import * as C from './core.js?v=384';
 import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=384';
-import {SITE_U} from './lesion.js?v=527';
+import {SITE_U} from './lesion.js?v=530';
 import {NERVES} from './data.js?v=384';
 const {THREE, S} = C, UP = V(0, 1, 0);
 export const OB = {};

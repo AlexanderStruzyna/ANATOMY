@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=384';
+import {CASES} from './cases.js?v=527';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',
@@ -106,7 +106,7 @@ CASES.push(
   {id:'cystin', g:'Obstruction and stones', n:'Cystinuria with recurrent stones', sum:'19-year-old with a third stone: hexagonal crystals in the urine.',
     story:'19-year-old man (community college student) with his third episode of renal colic since age 14. CT shows a 9 mm stone in the right renal pelvis and several smaller ones. Urine microscopy: flat hexagonal crystals. His brother has kidney stones.',
     v:{hr:96, sbp:136, dbp:80}, lab:{cr:1.0}, p:{dx:'normal'},
-    vis:{stones:[{at:'upj', side:'R', type:'struvite'}], hydro:'R', kid:{side:'R'}}, level:'kidney', focus:'k_cal', img:'stone_ct',
+    vis:{stones:[{at:'upj', side:'R', type:'cystine'}], hydro:'R', kid:{side:'R'}}, level:'kidney', focus:'k_cal', img:'stone_ct',
     find:['Autosomal recessive defect of the proximal tubule transporter for cystine, ornithine, lysine and arginine (COLA)', 'Cystine is poorly soluble in acid urine and forms hexagonal crystals and stones from childhood', 'Stones are faint on X-ray (sulfur gives a ground-glass look) and hard to break'],
     dx:['Urine microscopy (hexagonal crystals), cyanide-nitroprusside test, 24-hour urine cystine', 'Stone analysis'],
     mgmt:['Drink to make over 3 L of urine a day, including at night', 'Alkalinize urine to pH 7-7.5 with potassium citrate; less salt and animal protein', 'Thiol drugs (tiopronin, penicillamine) if still forming stones; urology for the current stone'],
