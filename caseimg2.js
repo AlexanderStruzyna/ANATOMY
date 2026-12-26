@@ -13,6 +13,7 @@
   //     white: s (whole lung white, shift toward = collapse, away = fluid: set shift), shift (+ toward patient's left, in px),
   //     ett: 'ok' | 'deep' | 'high', cvc, ng, tube: s (chest drain), wires, pacer, ribs: s (broken ribs), emph (air under the skin), mass: {s, z, r}, bowel: s}
   function cxr(c, o) {
+    const F = window.RealScan && window.RealScan.cxr && window.RealScan.cxr(c, o); if (F) return F;   // a real film with the findings added
     const A = {}, r = rng((o.seed || 'x') + 'cxr');
     const ten = o.ptx && o.ptx.tension ? 1 : 0, shift = (o.shift || 0) + (ten ? -sx(o.ptx.s) * 26 : 0), hyp = o.hyper ? 1 : 0;
     const cx = 320 + shift * 0.5, hx = 320 + shift;
