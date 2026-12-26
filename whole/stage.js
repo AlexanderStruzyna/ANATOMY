@@ -1,10 +1,10 @@
 // Whole-patient simulator: the 3D stage. One body, layers that can be solid, see-through or off, a camera that flies to
 // regions, labels, picking, and the living parts: the heart beats at the patient's rate, the lungs move at the breathing
 // rate. Injuries and devices are drawn by fx.js from a list the page hands over (Stage.apply).
-import {THREE, G, load, ghost} from './body.js?v=468';
+import {THREE, G, load, ghost} from './body.js?v=470';
 import {OrbitControls} from '../surgery/OrbitControls.js';
 import {tune} from '../surgery/perf.js';
-import {FX} from './fx.js?v=468';
+import {FX} from './fx.js?v=470';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, t) => a + (b - a) * t;
 // region views: centre, width and height of what must fit (cm), and the direction the camera looks from
 export const VIEWS = {
@@ -33,9 +33,12 @@ export class Stage {
     let dn = null; r.domElement.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; }); r.domElement.addEventListener('pointerup', e => { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6) this.pick(e); dn = null; });
     this.go('whole', true);
   }
-  async init(v = '') { const b = await load(this.o.onLoad, v); this.B = b; this.P = b.P; this.scene.add(b.root); this.fx = new FX(this, b); this.layers(this.L); this.ready = true; return this; }
-  size() { const w = this.el.clientWidth || 300, h = this.el.clientHeight || 300; this.w = w; this.h = h; this.r.setSize(w, h, false); this.r.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none'; this.cam.aspect = w / h; const pr = Math.min(this.padR || 0, w * .6); if (pr) this.cam.setViewOffset(w, h, pr / 2, 0, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix(); if (this.view && !this.user) this.go(this.view, true); }
-  pad(r) { r = Math.round(r || 0); if (r === (this.padR || 0)) return; this.padR = r; this.size(); }
+  async init(v = '') { const b = await load(this.o.onLoad, v); this.B = b; this.P = b.P; this.scene.add(b.root); this.fx = new FX(this, b); this.layers(this.L); this.ready = true; setTimeout(() => this.warm(), 400); return this; }
+  // build the see-through and the solid drawing program of every tissue once, right after loading, so the first step that
+  // clears a part out of the way does not stall on a phone
+  warm() { try { const was = []; for (const id in this.P) { const p = this.P[id]; was.push([p, p.mat.userData.u.uGhost.value, p.mesh.visible]); ghost(p.mat, was[was.length - 1][1] ? 0 : 1); p.mesh.visible = true; } this.r.compile(this.scene, this.cam); for (const [p, g, v] of was) { ghost(p.mat, g); p.mesh.visible = v; } } catch (e) {} }
+  size() { const w = this.el.clientWidth || 300, h = this.el.clientHeight || 300; this.w = w; this.h = h; this.r.setSize(w, h, false); this.r.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none'; this.cam.aspect = w / h; const pr = Math.min(this.padR || 0, w * .6), pt = Math.min(this.padT || 0, h * .4); if (pr || pt) this.cam.setViewOffset(w, h, pr / 2, -pt / 2, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix(); if (this.view && !this.user) this.go(this.view, true); }
+  pad(r, t) { r = Math.round(r || 0); t = Math.round(t || 0); if (r === (this.padR || 0) && t === (this.padT || 0)) return; this.padR = r; this.padT = t; this.size(); }
   // layers: 0 off, 1 see-through, 2 solid. see = part ids forced see-through, hide = part ids forced off (for one step)
   layers(L, see, hide) {
     Object.assign(this.L, L || {}); if (see) this.see = new Set(see); if (hide) this.hide = new Set(hide); if (!this.P) return;
@@ -47,8 +50,7 @@ export class Stage {
   apply(list, now) { if (this.fx) this.fx.apply(list || [], now); }
   phys(p) { Object.assign(this.ph, p); G.uSkin.value.set(p.pallor ?? G.uSkin.value.x, p.cyan ?? G.uSkin.value.y, p.mottle ?? G.uSkin.value.z); if (p.water) G.uWater.value.set(p.water[0], p.water[1]); if (p.perf !== undefined) G.uPerf.value = p.perf; if (p.jaun !== undefined) G.uJaun.value = p.jaun; }
   go(view, now) {
-    const c = typeof view === 'string' ? VIEWS[view] : view; if (!c) return; this.view = view; this.user = false; const t = V(...c.c), d = V(...c.d).normalize(), fov = this.cam.fov * Math.PI / 180, a = (this.w - Math.min(this.padR || 0, this.w * .6)) / this.h || 1;
-    const dist = Math.max(c.h / 2 / Math.tan(fov / 2), c.w / 2 / (Math.tan(fov / 2) * a)) * 1.12, p = t.clone().addScaledVector(d, dist);
+    const q = this.pose(view); if (!q) return; this.view = view; this.user = false; const {p, t} = q;
     if (now) { this.cam.position.copy(p); this.ctl.target.copy(t); this.fly = null; this.ctl.update(); } else this.fly = {k: 0, p0: this.cam.position.clone(), t0: this.ctl.target.clone(), p, t};
   }
   // fit a list of parts or points
@@ -75,7 +77,7 @@ export class Stage {
   }
   point(a) { if (Array.isArray(a)) return V(...a); if (this.anch && this.anch.has(a)) return this.anch.get(a).clone(); const p = this.P && this.P[a]; if (p) return p.center.clone().add(p.mesh.position); return this.fx ? this.fx.point(a) : null; }
   // where the camera will stand for a view (same arithmetic as go)
-  pose(view) { const c = typeof view === 'string' ? VIEWS[view] : view; if (!c) return null; const t = V(...c.c), d = V(...c.d).normalize(), fov = this.cam.fov * Math.PI / 180, a = (this.w - Math.min(this.padR || 0, this.w * .6)) / this.h || 1; return {t, p: t.clone().addScaledVector(d, Math.max(c.h / 2 / Math.tan(fov / 2), c.w / 2 / (Math.tan(fov / 2) * a)) * 1.12)}; }
+  pose(view) { const c = typeof view === 'string' ? VIEWS[view] : view; if (!c) return null; const t = V(...c.c), d = V(...c.d).normalize(), tf = Math.tan(this.cam.fov * Math.PI / 360), fw = this.w - Math.min(this.padR || 0, this.w * .6), fh = this.h - Math.min(this.padT || 0, this.h * .4), a = this.w / this.h || 1; return {t, p: t.clone().addScaledVector(d, Math.max(c.h / 2 / tf * this.h / fh, c.w / 2 / (tf * a) * this.w / fw) * 1.12)}; }
   // a point ON a part, on the side that faces the camera: the label line ends on the structure itself, not at the middle of its box
   surf(id, from) {
     const q = this.P[id]; if (!q) return null; const c = q.center.clone().add(q.mesh.position), dir = c.clone().sub(from), len = dir.length(); dir.multiplyScalar(1 / len); const vis = q.mesh.visible; q.mesh.visible = true; q.mesh.updateMatrixWorld(); this.ray.set(from, dir); this.ray.far = len * 2; const h = this.ray.intersectObject(q.mesh, false); q.mesh.visible = vis; this.ray.far = Infinity; if (h.length) return h[0].point.clone();
@@ -84,7 +86,7 @@ export class Stage {
   // every solid part the line from the camera to a point passes through, nearest first (the vessel trees are thin and are left alone)
   hits(pt, from, self) {
     const dir = pt.clone().sub(from), len = dir.length(); dir.multiplyScalar(1 / len); this.ray.set(from, dir); this.ray.far = len + 2; const out = [];
-    for (const id in this.P) { const q = this.P[id]; if (id === self || q.v !== 2 || !q.mesh.visible || ['art', 'vein', 'coronary'].includes(id)) continue; const h = this.ray.intersectObject(q.mesh, false); if (h.length) out.push({id, d: len - h[0].distance, pt: h[0].point, ly: q.mesh.userData.layer}); }
+    for (const id in this.P) { const q = this.P[id]; if (id === self || q.v !== 2 || !q.mesh.visible || ['art', 'vein', 'coronary'].includes(id)) continue; if (!q.bx) q.bx = q.box.clone().expandByScalar(2.5); if (!this.ray.ray.intersectsBox(q.bx)) continue; const h = this.ray.intersectObject(q.mesh, false); if (h.length) out.push({id, d: len - h[0].distance, pt: h[0].point, ly: q.mesh.userData.layer}); }
     if (this.fx) for (const [id, f] of this.fx.on) { if (f.k !== 'dev' || !f.g || id === self) continue; const v = f.g.visible; f.g.visible = true; const h = this.ray.intersectObject(f.g, true); f.g.visible = v; if (h.length) out.push({id, d: len - h[0].distance, pt: h[0].point, ly: 'dev', n: f.n}); }
     this.ray.far = Infinity; return out.sort((a, b) => b.d - a.d);
   }
