@@ -1224,7 +1224,7 @@ function clinical(){const S=SC;const el=$('#clin');if(!S){el.innerHTML='<p class
  if(S.kind==='sah')h+='<ul class="l"><li>Thunderclap "worst headache of my life", neck stiffness, photophobia, vomiting'+(S.site.endsWith('PCom')?'; '+sideWord(S.site[0])+' CN III palsy with a dilated pupil (aneurysm compresses the nerve)':'')+'</li></ul>';
  if(S.ai&&S.ai.findings&&S.ai.findings.length)h+=`<ul class="l">${S.ai.findings.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  h+=`<h2>NIHSS estimate: ${nih.total}</h2><table>${ITEMS.map(([k,l])=>`<tr class="${nih[k]?'':'z'}"><td>${esc(l)}</td><td class="n">${nih[k]}</td></tr>`).join('')}</table>`;
- h+=`<h2>Treatment</h2><ul class="l">${tx.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ h+=`<h2>Treatment</h2><ul class="l">${(window.FITCASE?FITCASE.clin(S,tx,{gcs,nih:nih.total}):tx).map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(S.ai&&S.ai.teaching&&S.ai.teaching.length)h+=`<h2>Teaching points</h2><ul class="l">${S.ai.teaching.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
  if(S.log.length)h+=`<h2>Event log</h2><div class="log">${S.log.slice().sort((a,b)=>a[0]-b[0]).map(([tt,x])=>`<div><b>${esc(fmtT(tt))}</b> ${esc(x)}</div>`).join('')}</div>`;
  el.innerHTML=h;const sum=$('#scSum');sum.innerHTML=`<div class="sum"><b>${esc(S.title||'')}</b>${S.ai&&S.ai.summary?esc(S.ai.summary):''}<div class="note">NIHSS ${nih.total} · GCS ${gcs} · ${esc(fmtT(t))}</div></div>`}
@@ -2343,7 +2343,7 @@ const NOTES=[
 /* ventricles and CSF */
 [/lateral ventricle|frontal horn|temporal horn|occipital horn|atrium/,{f:'Largest CSF spaces, with choroid plexus making CSF (about 500 mL a day; about 150 mL circulating).',bs:'Choroid plexus: anterior and posterior choroidal arteries.',d:'Enlargement of the temporal horns is an early sign of hydrocephalus. Blood here (IVH) can block CSF flow.',a:'Signs of hydrocephalus: headache, vomiting, drowsiness, up-gaze palsy. EVD output and color.'}],
 [/third ventricle|foramen of monro|interventricular/,{f:'Midline slit between the thalami; receives CSF from both lateral ventricles through the foramina of Monro.',bs:'Choroid plexus from posterior choroidal arteries.',d:'Colloid cyst at the foramen of Monro can cause sudden obstructive hydrocephalus. Foramen of Monro is the zero reference for ICP (level with the tragus).',a:'Level the EVD or transducer to the tragus.'}],
-[/aqueduct/,{f:'Narrow channel through the midbrain from the third to the fourth ventricle.',bs:'Not applicable (CSF channel).',d:'The commonest site of obstruction: aqueductal stenosis, pineal tumor, midbrain compression. Gives enlarged lateral and third ventricles with a normal fourth.',a:'Hydrocephalus signs; up-gaze palsy (sunset eyes).'}],
+[/aqueduct/,{f:'Narrow channel through the midbrain from the third to the fourth ventricle.',bs:'Not applicable (CSF channel).',d:'The most common site of obstruction: aqueductal stenosis, pineal tumor, midbrain compression. Gives enlarged lateral and third ventricles with a normal fourth.',a:'Hydrocephalus signs; up-gaze palsy (sunset eyes).'}],
 [/fourth ventricle/,{f:'CSF space between the brainstem and cerebellum, draining into the subarachnoid space through the foramina of Magendie and Luschka.',bs:'Choroid plexus from PICA and AICA.',d:'Blocked by cerebellar swelling or bleeding: acute obstructive hydrocephalus.',a:'Hourly neuro checks in posterior fossa lesions.'}],
 [/ventricle|choroid plexus/,{f:'CSF cushions the brain, removes waste and buffers pressure changes.',bs:'Choroid plexus arteries.',d:'Hydrocephalus when flow or absorption is blocked.',a:'Headache, vomiting, drowsiness, papilledema; EVD output.'}],
 /* arteries */
@@ -2745,7 +2745,7 @@ const _clinD=clinical;clinical=function(){_clinD();const S=SC;if(!isNew())return
  const sizeOf=l=>(2*rOf(l.V)*10).toFixed(0)+' mm';
  if(S.kind==='tbi'||S.kind==='tumor'){const cush=m.icp>32;const map=cush?Math.round(Math.min(150,m.icp+60)):90;let hr=cush?Math.round(88-clamp((m.icp-32)/18,0,1)*40):84;let bp=cush?(map+48)+'/'+(map-25):'136/78',temp='37.1';
   if(T==='dai'&&t>24&&!done('psh')){hr=132;bp='172/94';temp='39.2'}
-  vit.push(vitBox('GCS',gcs,gcs<9?'bad':gcs<14?'warn':''),vitBox(S.kind==='tumor'&&S.unitMin>=D1?'ICP (estimated)':'ICP',m.icp.toFixed(0)+' mmHg',m.icp>22?'bad':m.icp>15?'warn':''),vitBox('CPP',(map-m.icp).toFixed(0)+' mmHg',map-m.icp<60?'bad':''),vitBox('BP',bp,cush||bp.startsWith('172')?'bad':''),vitBox('Heart rate',hr,hr<60||hr>120?'bad':''),vitBox(T==='dai'?'Temp':'Breathing',T==='dai'?temp+' °C':m.icp>45?'irregular / apneic':m.icp>32?'irregular':'regular',(T==='dai'&&temp>'38')||m.icp>32?'bad':''));
+  vit.push(vitBox('GCS',gcs,gcs<9?'bad':gcs<14?'warn':''),vitBox(S.kind==='tumor'&&S.unitMin>=D1?'ICP (estimated)':'ICP',m.icp.toFixed(0)+' mmHg',m.icp>22?'bad':m.icp>15?'warn':''),vitBox('CPP',(map-m.icp).toFixed(0)+' mmHg',map-m.icp<60?'bad':''),vitBox('BP',bp,cush||bp.startsWith('172')?'bad':''),vitBox('Heart rate',hr,hr<60||hr>120?'bad':''),vitBox(T==='dai'?'Temp':'Breathing',T==='dai'?(temp*9/5+32).toFixed(1)+' °F':m.icp>45?'irregular / apneic':m.icp>32?'irregular':'regular',(T==='dai'&&temp>'38')||m.icp>32?'bad':''));
   if(cush)notes.push("Cushing's triad: hypertension with a widening pulse pressure, bradycardia and irregular breathing. A late sign of herniation.")}
  if(S.kind==='tbi'){const sev=gcs<=8?'severe':gcs<=12?'moderate':'mild';img.push(['TBI severity (GCS)',sev+' ('+gcs+')']);
   if(T==='cont'||T==='tsah'||T==='dep'){for(const l of P.les)img.push([l.name.replace(/Hemorrhagic contusion, /,'Contusion, '),l.V.toFixed(0)+' mL'+(l.E>0.5?', edema '+l.E.toFixed(0)+' mL':'')])}
@@ -3625,13 +3625,13 @@ function emPup(st){const T=SC.type;if(T==='bd')return st.flow<0.3?[6,6,'fixed','
 {const _c=clinical;clinical=function(){if(!isEm())return _c();try{_c()}catch(e){}const S=SC,T=S.type,t=S.t,st=emState(t);const el=$('#clin');const vit=[],img=[],tx=[],notes=[],def=[];
  const map=st.map||Math.round(st.sbp*0.7+18);
  vit.push(vitBox('BP',st.sbp+'/'+Math.round(st.sbp*0.58),st.sbp>180||st.sbp<95?'bad':''),vitBox('GCS',st.gcs,st.gcs<9?'bad':st.gcs<14?'warn':''));
- if(T==='se'){vit.push(vitBox('Temp',st.temp.toFixed(1)+' °C',st.temp>38.3?'warn':''));img.push(['Seizure duration',Math.round(st.dur)+' min'+(st.sz?' and counting':' (stopped)')],['Phase',st.sz?(st.dur<5?'Impending':st.dur<30&&!(emT('benz')<Infinity&&st.dur>10)?'Established status':'Refractory status'):'Post-ictal'],['Heart rate',st.hr+' /min'],['Lactate',st.lact.toFixed(1)+' mmol/L'],['Neuronal injury risk',st.inj>0.5?'high (hippocampus)':st.inj>0.1?'rising':'low']);
+ if(T==='se'){vit.push(vitBox('Temp',(st.temp*9/5+32).toFixed(1)+' °F',st.temp>38.3?'warn':''));img.push(['Seizure duration',Math.round(st.dur)+' min'+(st.sz?' and counting':' (stopped)')],['Phase',st.sz?(st.dur<5?'Impending':st.dur<30&&!(emT('benz')<Infinity&&st.dur>10)?'Established status':'Refractory status'):'Post-ictal'],['Heart rate',st.hr+' /min'],['Lactate',st.lact.toFixed(1)+' mmol/L'],['Neuronal injury risk',st.inj>0.5?'high (hippocampus)':st.inj>0.1?'rising':'low']);
   tx.push('0 to 5 min: ABCs, oxygen, glucose, IV access, time the seizure.','5 to 20 min: benzodiazepine (lorazepam 0.1 mg/kg IV, max 4 mg per dose, may repeat once; or midazolam 10 mg IM).','20 to 40 min: one second-line drug: levetiracetam 60 mg/kg (max 4500 mg), fosphenytoin 20 PE/kg, or valproate 40 mg/kg.','After that: intubate, midazolam or propofol infusion, continuous EEG.');
   if(st.subtle)notes.push('Movements have faded but the patient is not waking: think nonconvulsive status. Only an EEG can tell.');def.push('Generalized tonic-clonic activity starting in the left temporal lobe','Rhabdomyolysis, lactic acidosis, hyperthermia and aspiration if prolonged','Todd paralysis (temporary right-sided weakness) after it stops')}
- if(T==='bmen'){vit.push(vitBox('Temp',st.temp.toFixed(1)+' °C',st.temp>38.3?'bad':''),vitBox('ICP',Math.round(st.icp)+' mmHg',st.icp>22?'bad':st.icp>15?'warn':''));img.push(['CPP',Math.round(map-st.icp)+' mmHg'],['Heart rate',st.hr+' /min'],['CSF opening pressure',Math.round(st.icp*1.36)+' cm H2O'],['CSF white cells','2400 /µL, 90% neutrophils'],['CSF glucose','18 mg/dL (CSF:serum 0.15)'],['CSF protein','280 mg/dL'],['Time to antibiotics',st.ta<Infinity?fmtT(st.ta):'not given yet']);
+ if(T==='bmen'){vit.push(vitBox('Temp',(st.temp*9/5+32).toFixed(1)+' °F',st.temp>38.3?'bad':''),vitBox('ICP',Math.round(st.icp)+' mmHg',st.icp>22?'bad':st.icp>15?'warn':''));img.push(['CPP',Math.round(map-st.icp)+' mmHg'],['Heart rate',st.hr+' /min'],['CSF opening pressure',Math.round(st.icp*1.36)+' cm H2O'],['CSF white cells','2400 /µL, 90% neutrophils'],['CSF glucose','18 mg/dL (CSF:serum 0.15)'],['CSF protein','280 mg/dL'],['Time to antibiotics',st.ta<Infinity?fmtT(st.ta):'not given yet']);
   tx.push('Give antibiotics within 1 hour; do not wait for CT or LP.','Dexamethasone 10 mg IV every 6 h for 4 days, starting with or just before the first antibiotic.','Ceftriaxone 2 g every 12 h + vancomycin; add ampicillin for Listeria if over 50, pregnant or immunocompromised.','Droplet precautions for 24 h; prophylaxis for close contacts of meningococcal cases.');
   if(st.ta>1&&t>1)notes.push('No antibiotics yet: mortality rises with every hour of delay.');def.push('Fever, headache, neck stiffness, confusion (all three classic signs in under half of patients)','Kernig and Brudzinski signs','Complications: hearing loss, seizures, hydrocephalus, cerebral edema, venous and arterial infarcts')}
- if(T==='hsv'){vit.push(vitBox('Temp',st.temp.toFixed(1)+' °C',st.temp>38.3?'warn':''));img.push(['CSF','lymphocytes 150 /µL, red cells, glucose normal'],['HSV PCR',t>2?'positive':'pending'],['EEG','left temporal periodic discharges'],['Started acyclovir',st.ta<Infinity?fmtT(st.ta):'not yet']);
+ if(T==='hsv'){vit.push(vitBox('Temp',(st.temp*9/5+32).toFixed(1)+' °F',st.temp>38.3?'warn':''));img.push(['CSF','lymphocytes 150 /µL, red cells, glucose normal'],['HSV PCR',t>2?'positive':'pending'],['EEG','left temporal periodic discharges'],['Started acyclovir',st.ta<Infinity?fmtT(st.ta):'not yet']);
   tx.push('Start acyclovir 10 mg/kg IV every 8 h as soon as encephalitis is suspected, for 14 to 21 days.','Hydrate and dose by kidney function; check creatinine.','Treat seizures; watch for swelling of the temporal lobe (herniation).');def.push('Fever, confusion, personality change, aphasia (left temporal)','Seizures, often focal','Memory loss later (hippocampal damage)')}
  if(T==='hyd'){vit.push(vitBox('ICP',Math.round(st.icp)+' mmHg',st.icp>22?'bad':st.icp>15?'warn':''),vitBox('HR',st.hr,st.hr<60?'bad':''));img.push(['CPP',Math.round(map-st.icp)+' mmHg'],['Ventricle size',Math.round((st.vent-1)*100)+'% larger than normal'],['Cushing triad',st.icp>32?'present: act now':'not yet']);
   tx.push('Emergency EVD: the fastest way to lower ICP from obstructive hydrocephalus.','EVD care: level at the tragus (foramen of Monro), set height as ordered, hourly CSF output and color, clamp for moving, sterile handling, watch for over-drainage.','Definitive: remove the cyst, or endoscopic third ventriculostomy, or a shunt.');
@@ -3641,8 +3641,8 @@ function emPup(st){const T=SC.type;if(T==='bd')return st.flow<0.3?[6,6,'fixed','
  if(T==='ods'){vit.push(vitBox('Na',st.na+' mEq/L',st.na<125?'warn':''));img.push(['Sodium at admission','108 mEq/L'],['Rise in the first 24 h',Math.round(st.over+8)+' mEq/L'+(st.over>0?' (limit 8)':'')],['Pontine lesion',st.pons>0.05?Math.round(st.pons*100)+'%':'none yet']);
   tx.push('Chronic hyponatremia: raise sodium no more than 10 to 12 mEq/L in any 24 h, or 8 mEq/L in high-risk patients (sodium 105 or less, alcohol use, malnutrition, low potassium, liver disease).','If it overshoots: re-lower with D5W and desmopressin.','A desmopressin clamp with controlled hypertonic saline keeps the rise predictable.');
   def.push('Days 2 to 6 after correction: dysarthria, dysphagia, then weakness of all four limbs','Severe: locked-in syndrome (awake, only vertical eye movements)')}
- if(T==='bd'){vit.push(vitBox('ICP',Math.round(st.icp)+' mmHg',st.icp>22?'bad':''),vitBox('Temp',st.temp.toFixed(1)+' °C',st.temp<36?'warn':''));img.push(['CPP',Math.max(0,Math.round(map-st.icp))+' mmHg'],['Intracranial flow',st.flow<0.1?'none':Math.round(st.flow*100)+'%'],['Urine output',st.uo+' mL/h'+(st.uo>300?' (diabetes insipidus)':'')]);
-  tx.push('Prerequisites: known cause, core temp 36 °C or more, SBP 100 or more (MAP 60+), no sedatives, paralytics or severe metabolic problems.','Exam: coma, no brainstem reflexes (pupils, corneal, oculocephalic, oculovestibular, gag, cough), no motor response to pain except spinal reflexes.','Apnea test: no breaths with PaCO2 60 or more and 20 above baseline.','Ancillary test (flow scan, angiography) when the exam or apnea test cannot be completed.','Notify the organ procurement organization early; keep supporting the organs (DI, hypotension, hypothermia).');
+ if(T==='bd'){vit.push(vitBox('ICP',Math.round(st.icp)+' mmHg',st.icp>22?'bad':''),vitBox('Temp',(st.temp*9/5+32).toFixed(1)+' °F',st.temp<36?'warn':''));img.push(['CPP',Math.max(0,Math.round(map-st.icp))+' mmHg'],['Intracranial flow',st.flow<0.1?'none':Math.round(st.flow*100)+'%'],['Urine output',st.uo+' mL/h'+(st.uo>300?' (diabetes insipidus)':'')]);
+  tx.push('Prerequisites: known cause, core temp 96.8 °F (36 °C) or more, SBP 100 or more (MAP 60+), no sedatives, paralytics or severe metabolic problems.','Exam: coma, no brainstem reflexes (pupils, corneal, oculocephalic, oculovestibular, gag, cough), no motor response to pain except spinal reflexes.','Apnea test: no breaths with PaCO2 60 or more and 20 above baseline.','Ancillary test (flow scan, angiography) when the exam or apnea test cannot be completed.','Notify the organ procurement organization early; keep supporting the organs (DI, hypotension, hypothermia).');
   def.push('Coma with no brainstem reflexes once flow stops','Spinal reflexes (triple flexion, Lazarus sign) can still occur and do not rule out brain death')}
  const[pl,pr,rl,rr]=emPup(st);let h=`<div class="sum"><b>${esc(S.title)}</b><span class="note">${esc(fmtT(t))} ${S.unitMin<1440?'since onset':''}</span></div>`;
  h+=`<h2>Vitals</h2><div class="vit">${vit.join('')}</div>`;h+=`<div class="pup"><span><span class="eye"><i style="width:${pr*3.4}px;height:${pr*3.4}px"></i></span>Right ${pr} mm, ${esc(rr)}</span><span><span class="eye"><i style="width:${pl*3.4}px;height:${pl*3.4}px"></i></span>Left ${pl} mm, ${esc(rl)}</span></div>`;
@@ -4013,7 +4013,7 @@ Object.assign(QBT,{
   ['PRES','A common drug trigger of PRES is:','Tacrolimus or cyclosporine',['Acetaminophen','Metformin','Furosemide'],'Calcineurin inhibitors, chemotherapy, eclampsia, kidney failure and severe hypertension are typical causes.']],
  ods:[['Sodium','In chronic hyponatremia with high risk of osmotic demyelination (sodium 105 or less, alcohol use, malnutrition), sodium should rise by no more than:','8 mEq/L in 24 hours',['20 mEq/L in 24 hours','2 mEq/L per hour for 24 hours','Any rate if symptoms improve'],'Faster correction risks osmotic demyelination, especially with alcohol use, malnutrition, low potassium or liver disease.'],
   ['Sodium','Osmotic demyelination usually appears:','2 to 6 days after the correction',['Within minutes','After 6 months','Only if sodium falls again'],'Dysarthria and dysphagia come first, then quadriparesis; severe cases are locked in.']],
- bd:[['Brain death','Which is NOT a prerequisite before a brain death exam?','A normal EEG',['Core temperature 36 °C or more','Systolic BP 100 or more','No sedative or paralytic effect'],'The exam needs a known cause and no confounders. EEG is not required; ancillary tests are only used when the exam cannot be completed.'],
+ bd:[['Brain death','Which is NOT a prerequisite before a brain death exam?','A normal EEG',['Core temperature 96.8 °F (36 °C) or more','Systolic BP 100 or more','No sedative or paralytic effect'],'The exam needs a known cause and no confounders. EEG is not required; ancillary tests are only used when the exam cannot be completed.'],
   ['Brain death','During the apnea test, a positive result is no breathing with PaCO2 of at least:','60 mmHg and 20 above baseline',['40 mmHg','45 mmHg and 5 above baseline','100 mmHg'],'Preoxygenate, give oxygen during the test, and stop if the patient becomes unstable.'],
   ['Brain death','Sudden polyuria with rising sodium in a patient progressing to brain death suggests:','Central diabetes insipidus',['SIADH','Cerebral salt wasting','Acute kidney injury'],'Loss of pituitary ADH. Treat with desmopressin or vasopressin to protect the organs.']]});
 </script>
@@ -4111,7 +4111,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script src="../deal.js?v=1"></script><script type="text/x-brainwait" src="../nav.js?v=464" defer></script>
+<script src="../deal.js?v=1"></script><script type="text/x-brainwait" src="../nav.js?v=490" defer></script>
 <script type="text/x-brainwait" src="components.js?v=214" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=243" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=462i9" defer></script>
@@ -4125,17 +4125,17 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases2.js?v=384" defer></script>
-<script type="text/x-brainwait" src="cases3.js?v=382" defer></script>
-<script type="text/x-brainwait" src="cases4.js?v=384" defer></script>
-<script type="text/x-brainwait" src="cases5.js?v=382" defer></script>
-<script type="text/x-brainwait" src="cases6.js?v=360" defer></script>
+<script type="text/x-brainwait" src="cases2.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases3.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases4.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases5.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases6.js?v=526" defer></script>
 <script type="text/x-brainwait" src="cases7.js?v=404" defer></script>
-<script type="text/x-brainwait" src="cases8.js?v=406" defer></script>
-<script type="text/x-brainwait" src="cases9.js?v=406" defer></script>
+<script type="text/x-brainwait" src="cases8.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases9.js?v=526" defer></script>
 <script type="text/x-brainwait" src="mixinfo.js?v=427" defer></script>
 <script type="text/x-brainwait" src="mixlab.js?v=427" defer></script>
-<script type="text/x-brainwait" src="mixdeep.js?v=427" defer></script>
+<script type="text/x-brainwait" src="mixdeep.js?v=526" defer></script>
 <script type="text/x-brainwait" src="bleedsize.js?v=414" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
@@ -4145,7 +4145,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="viewfav.js?v=350" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="casedeep.js?v=402" defer></script>
+<script type="text/x-brainwait" src="casedeep.js?v=526" defer></script>
 <script type="text/x-brainwait" src="qzcount.js?v=382" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
@@ -4173,20 +4173,21 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="../patientvar.js?v=2" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="partwire.js?v=467" defer></script>
 <script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=464" defer></script>
-<script type="text/x-brainwait" src="bpatients.js?v=402"></script>
-<script type="text/x-brainwait" src="bvitals.js?v=415"></script>
-<script type="text/x-brainwait" src="clinplus.js?v=305"></script>
+<script type="text/x-brainwait" src="bpatients.js?v=526"></script>
+<script type="text/x-brainwait" src="bvitals.js?v=526"></script>
+<script type="text/x-brainwait" src="clinplus.js?v=526"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=463"></script>
-<script type="text/x-brainwait" src="slicereal.js?v=483"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=483"></script>
-<script type="text/x-brainwait" src="walktx.js?v=458"></script>
+<script type="text/x-brainwait" src="slicereal.js?v=526"></script>
+<script type="text/x-brainwait" src="fitcase.js?v=526"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=526"></script>
+<script type="text/x-brainwait" src="walktx.js?v=526"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=458"></script>
-<script type="text/x-brainwait" src="caseplus.js?v=458"></script>
+<script type="text/x-brainwait" src="caseplus.js?v=526"></script>
 <script type="text/x-brainwait" src="tidy.js?v=463"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=423"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=458"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=526"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=427"></script>
 <script type="text/x-brainwait" src="thickview.js?v=417"></script>
-<script type="module" src="mol3d.js?v=476" data-sim="brain-sim" data-three="../nervous-system/"></script>
+<script type="module" src="mol3d.js?v=526" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=485" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../angio.js?v=463" defer></script><script src="../scanview.js?v=463" defer></script>
 </body></html>

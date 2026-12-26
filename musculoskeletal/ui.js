@@ -1,21 +1,21 @@
-import * as C from './core.js?v=282';
+import * as C from './core.js?v=490';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=405';
+import * as FX from './fx.js?v=490';
 import {buildIndex, search, esc, highlight} from './search.js?v=282';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=478';
-import {MSKPT} from './mskpatients.js?v=405';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=490';
+import {MSKPT} from './mskpatients.js?v=490';
 import {INFO, infoFor} from './anatomy.js?v=282';
-import {describe, story, viewsFor} from './views.js?v=405';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=405';
-import {IMG, imgKey, imgFits} from './images.js?v=282';
+import {describe, story, viewsFor, sideDir} from './views.js?v=490';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=490';
+import {IMG, imgKey, imgFits} from './images.js?v=490';
 import {TXG} from './txguide.js?v=405';
 import {txPic} from './txpics.js?v=282';
-import {OIPIC} from './oipics.js?v=477';
+import {OIPIC} from './oipics.js?v=490';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=405';
+import {initBuilder} from './builder.js?v=490';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -73,7 +73,7 @@ export function openScenario(s, opts = {}) {
   C.showAll(); C.pick(null); stopPlay(); $('#zoneSel').value = '';
   FX.state.t = 0; $('#tt').value = 0;
   $('#tlab').textContent = 'Preparing the injury on the 3D body...';
-  $('#chip').innerHTML = `<b>${esc(s.t)}</b> · ${UI.side === 'L' ? 'left' : UI.side === 'R' ? 'right' : ''} ${esc(REGION_NAMES[s.r] || '').toLowerCase()}`;
+  $('#chip').innerHTML = `<b>${esc(s.t)}</b> · ${sideless(s) ? '' : UI.side === 'L' ? 'left ' : 'right '}${esc(REGION_NAMES[s.r] || '').toLowerCase()}`;
   UI.inset.list = insetList(s); UI.inset.i = 0; UI.inset.pi = 0;
   renderDetail(s); $('#viewcap').hidden = true; $('#txbar').innerHTML = ''; $('#mon').innerHTML = '';
   if (!opts.stay) tab('pD');
@@ -81,22 +81,55 @@ export function openScenario(s, opts = {}) {
   if (!opts.sync) { setTimeout(() => { if (token === UI.token) finishOpen(s, opts); }, 40); return; }
   finishOpen(s, opts);
 }
+// the spine, head and whole body have no left or right version; a chest or pelvis case only when it changes a one-sided part
+function sideless(s) { return /^(cspine|tlspine|head|whole)$/.test(s.r) || (/^(chest|pelvis)$/.test(s.r) && !(s.fx || []).some(f => /rib|clavicle|scapula|hip bone|femur|costal/.test(String(f.fr || f.dis || f.mark || '')))); }
 function finishOpen(s, opts) {
   FX.load(s, UI.side);
   setPreset(s.layers || (s.k === 'fracture' || s.k === 'dislocation' ? 'bone' : 'muscle'));
   if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
   if (s.hideZones && C.S.zoneMap) { const tg = new Set(s.hideZones.map(z => z + '.' + UI.side)); for (const p of C.S.parts) if ((C.S.zoneMap[p.id] || []).some(t => tg.has(t))) C.S.hidden.add(p.id); }
   if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (s.hideBoth || q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
+  clearWay(s);
   if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
   C.applyLayers();
   if (s.isolate) C.isolate(C.S.parts.filter(p => new RegExp(s.isolate).test(p.base)).map(p => p.id));
-  focusScn(s, s.dir, s.zoom || 1);
+  focusScn(s, sideDir(s, UI.side), s.zoom || 1);
   renderTx(s); renderInset();
   $('#tlab').textContent = 'Uninjured. Drag the slider or press Play.';
   try { if (s.id && !s.custom) history.replaceState(null, '', '#' + s.id); } catch (e) {}
   if (opts.play !== false) setTimeout(() => play(), 250);
 }
 UI.open = openScenario;
+// Take the parts of the body that only get in the way off the picture: the thigh behind a wrist, the hand in front of a thigh.
+// A limb case keeps its own limb and every body part the case itself changes; "Show the whole body" brings the rest back.
+const TRUNK = ['chest', 'abdomen', 'back', 'pelvis', 'neck', 'head', 'skull', 'face', 'shoulder', 'hip', 'thigh', 'leg', 'foot'];   // the arms hang over the ribs, spine and pelvis
+const WAY = {hand:['arm', 'forearm', 'hand'], wrist:['arm', 'forearm', 'hand'], forearm:['arm', 'forearm', 'hand'], elbow:['shoulder', 'arm', 'forearm', 'hand'], arm:['shoulder', 'arm', 'forearm', 'hand'],
+  thigh:['pelvis', 'abdomen', 'hip', 'thigh', 'leg', 'foot'], hip:['pelvis', 'abdomen', 'back', 'hip', 'thigh', 'leg', 'foot'], knee:['thigh', 'leg', 'foot'], leg:['thigh', 'leg', 'foot'], ankle:['leg', 'foot'], foot:['leg', 'foot'],
+  chest:TRUNK, pelvis:TRUNK, tlspine:TRUNK};
+const WAY2 = new Set(['hip', 'thigh', 'chest', 'pelvis', 'tlspine']);   // both legs stay for these, so the two sides can be compared
+const UPPER = /axillary|brachi|ulnar|subclavian|radial|median nerve/i, ARMR = /^(hand|wrist|forearm|elbow|arm)$/;
+let wayX = null;   // the extra drawn nerves and vessels of ../anat3d.js follow the same rule
+function wayExtras(on) {
+  if (!on) { if (wayX) for (const [x, was] of wayX) { x.on = was; x.mesh.visible = was; } wayX = null; return; }
+  const A = window.Anat3D?.items?.(); if (!A || !A.length || wayX) return;
+  const s = UI.scn, r = s.view && WAY[s.view] ? s.view : s.r, up = ARMR.test(r), trunk = /chest|spine/.test(r), sd = UI.side === 'L' ? /^left /i : /^right /i; wayX = [];
+  for (const x of A) { const n = x.n || x.mesh.name || '', cut = s.hideZones && s.hideZones.includes('leg') && /popliteal|fibular/i.test(n); if (!cut && (UPPER.test(n) && !(trunk && /subclavian/i.test(n))) === up && (sd.test(n) || WAY2.has(r))) continue; wayX.push([x, x.on]); x.on = false; x.mesh.visible = false; }
+  C.redraw();
+}
+function clearWay(s) {
+  UI.way = null; C.S.way = null; wayExtras(false); const wr = s.view && WAY[s.view] ? s.view : s.r, keep = wr === 'foot' && s.dir === 'top' ? ['foot'] : WAY[wr]; const zm = C.S.zoneMap;
+  if (!keep || !zm || s.view === 'whole' || s.r === 'whole') return;
+  const sd = UI.side === 'L' ? 'L' : 'R', two = WAY2.has(s.view && WAY[s.view] ? s.view : s.r), tags = new Set();
+  for (const z of keep) { tags.add(z); tags.add(z + '.' + sd); if (two) tags.add(z + '.' + (sd === 'R' ? 'L' : 'R')); }
+  for (const e of FX.state.effects || []) for (const t of (e.p && zm[e.p.id]) || []) tags.add(t);
+  UI.way = C.S.parts.filter(p => p.c !== 'skin' && zm[p.id] && zm[p.id].length && (!zm[p.id].some(t => tags.has(t)) || keep === TRUNK && /pronator teres/.test(p.base)) && !C.S.hidden.has(p.id)).map(p => p.id);
+  if (!UI.way.length) { UI.way = null; return; }
+  for (const id of UI.way) C.S.hidden.add(id); waySet();
+  wayExtras(true); if (!wayX) setTimeout(() => { if (UI.scn === s && UI.way && !UI.wayOff) wayExtras(true); }, 2500);   // still loading
+}
+// a drawn nerve or vessel that mostly runs over hidden bones goes as well, so no loose ends hang in the air
+function waySet() { const s = UI.scn; C.S.way = new Set([...UI.way, ...(s.hideZones ? C.S.hidden : [])]); C.S.way.min = s.dir === 'top' ? 0 : 0.32; }
+function restBody() { const b = $('#restBtn'); if (!UI.way) return; UI.wayOff = !UI.wayOff; for (const id of UI.way) UI.wayOff ? C.S.hidden.delete(id) : C.S.hidden.add(id); UI.wayOff ? C.S.way = null : waySet(); wayExtras(!UI.wayOff); C.applyLayers(); if (b) b.textContent = UI.wayOff ? 'Hide the rest of the body' : 'Show the rest of the body'; }
 // frame the injury itself rather than the whole region, a little closer than the region view
 function focusScn(s, dir, zoom = 1) {
   const R = C.REGIONS[s.view || s.r]; const c = s.r !== 'whole' && s.view !== 'whole' && R ? FX.injuryCenter() : null;
@@ -131,7 +164,7 @@ function renderDetail(s) {
   $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
    ${(() => { const p = s.cbpt || MSKPT[s.id]; return p ? `<details class="ptbox" open><summary>🧑 The patient: <b>${esc(p[0])}</b></summary><p><b>What happened:</b> ${esc(p[1])}</p><p><b>History:</b> ${esc(p[2])}</p><p><b>In this patient:</b> ${esc(p[3])}</p></details>` : ''; })()}
    ${txFor(s).length ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to the treatments">🎯 Jump to treat</button>` : ''}
-   <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recentre view</button>` : ''}</div>
+   <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recenter view</button>` : ''}${WAY[s.view && WAY[s.view] ? s.view : s.r] ? `<button class="btn" id="restBtn">Show the rest of the body</button>` : ''}</div>
    <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>
    <ul class="res views">${allViews(s).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
    ${(() => { const d = describe(s); return d.length ? `<h4>What the 3D model shows</h4><ul>${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
@@ -142,7 +175,8 @@ function renderDetail(s) {
   const VW = allViews(s);
   $$('[data-view]').forEach(b => b.onclick = () => applyView(s, VW[+b.dataset.view], b));
   const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
-  const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, s.dir, s.zoom || 1);
+  UI.wayOff = false; const rb = $('#restBtn'); if (rb) rb.onclick = restBody;
+  const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, sideDir(s, UI.side), s.zoom || 1);
   const jb = $('#jumptx'); if (jb) jb.onclick = () => { const bar = $('#txbar'); if (!bar) return; bar.scrollIntoView({block:'nearest', behavior:'smooth'});
     if (!bar.querySelector('[data-tx][aria-pressed=true]')) bar.querySelector('[data-tx]')?.click();   // show the first treatment straight away
     bar.animate?.([{boxShadow:'0 0 0 3px #ffd27f'}, {boxShadow:'0 0 0 0 transparent'}], {duration:1400}); };
@@ -279,7 +313,7 @@ $('#play').onclick = () => UI.playing ? stopPlay() : play();
 // ---------- view bar ----------
 $$('[data-v]').forEach(b => b.onclick = () => C.view(b.dataset.v));
 $('#bX').onclick = () => { C.setXray(!C.S.xray); $('#bX').setAttribute('aria-pressed', C.S.xray); };
-$('#bWhole').onclick = () => { if (C.S.zone) setZone(''); C.focus('whole'); };
+$('#bWhole').onclick = () => { if (UI.way && !UI.wayOff) restBody(); if (C.S.zone) setZone(''); C.focus('whole'); };
 // ---------- body-part filter and muscle colours ----------
 function zoneOptions() {
   return '<option value="">Whole body</option>' + C.ZONES.map(z => `<optgroup label="${esc(z.n)}">${z.subs.length > 1 ? `<option value="${z.k}">All of ${esc(z.n.toLowerCase())}</option>` : ''}${z.subs.map(s => `<option value="${z.k}${z.subs.length > 1 ? ':' + s[0] : ''}">${esc(s[1])}</option>`).join('')}</optgroup>`).join('');
@@ -394,7 +428,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=405')).then(() => import('./quiz.js?v=478')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=405'));
+import('./explore.js?v=490').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=490')).then(() => import('./quiz.js?v=490')).then(() => import('./bodymap.js?v=490')).then(() => import('./regions.js?v=490'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

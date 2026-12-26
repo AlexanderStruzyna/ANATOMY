@@ -28,9 +28,9 @@ add('Hip in detail', {aka: ['Hip joint', 'Femoral head', 'Acetabulum', 'Femoral 
  groups: [
  ['Parts', [
   p('Acetabulum and labrum', 'Cup made by ilium, ischium and pubis (meeting at the triradiate cartilage) with a fibrocartilage labrum.', 'Deep socket for stability.', 'Acetabular fractures in high-energy trauma; labral tears in young athletes with impingement.'),
-  p('Femoral head blood supply', 'Mainly the medial circumflex femoral artery via retinacular vessels along the neck; small contribution from the artery of the ligamentum teres.', 'Keeps the head alive.', 'Displaced intracapsular neck fractures tear the retinacular vessels: avascular necrosis and non-union, so older patients get arthroplasty rather than fixation.'),
+  p('Femoral head blood supply', 'Mainly the medial circumflex femoral artery via retinacular vessels along the neck; small contribution from the artery of the ligamentum teres.', 'Keeps the head alive.', 'Displaced intracapsular neck fractures tear the retinacular vessels: avascular necrosis and nonunion, so older patients get arthroplasty rather than fixation.'),
   p('Capsule and ligaments', 'Iliofemoral (Y ligament of Bigelow, strongest in the body), pubofemoral, ischiofemoral.', 'Limit extension and keep the head seated.', 'Posterior hip dislocation (dashboard injury): leg shortened, flexed, adducted, internally rotated; sciatic nerve risk; reduce within 6 hours to reduce avascular necrosis.'),
-  p('Femoral neck and angles', 'Neck-shaft angle about 125 to 135 degrees; anteversion about 10 to 15 degrees.', 'Offsets the shaft from the pelvis for leverage.', 'Hip fractures: intracapsular (neck) vs extracapsular (intertrochanteric, subtrochanteric). Surgery within 36 to 48 hours lowers mortality; one-year mortality about 20 to 30 percent.'),
+  p('Femoral neck and angles', 'Neck-shaft angle about 125 to 135 degrees; anteversion about 10 to 15 degrees.', 'Offsets the shaft from the pelvis for leverage.', 'Hip fractures: intracapsular (neck) vs extracapsular (intertrochanteric, subtrochanteric). Surgery within 24 to 48 hours lowers mortality; one-year mortality about 20 to 30 percent.'),
   p('Hip abductors', 'Gluteus medius and minimus (superior gluteal nerve).', 'Keep the pelvis level when standing on one leg.', 'Trendelenburg sign: pelvis drops on the opposite side when the abductors are weak.'),
  ]],
  ]});
@@ -47,7 +47,7 @@ add('Knee in detail', {aka: ['Knee', 'Cruciate ligaments', 'ACL', 'Menisci', 'Me
  ]],
  ['Extensor mechanism and popliteal fossa', [
   p('Extensor mechanism', 'Quadriceps, quadriceps tendon, patella, patellar tendon to the tibial tuberosity.', 'Knee extension; the patella increases leverage.', 'Inability to straight leg raise after a fall means extensor mechanism rupture: needs surgery.'),
-  p('Popliteal fossa', 'Diamond behind the knee containing (deep to superficial) popliteal artery, vein and tibial nerve, with the common fibular nerve laterally.', 'Neurovascular corridor to the leg.', 'Knee dislocation tears the popliteal artery in about a third: ankle-brachial index under 0.9 needs CT angiography. Baker cyst can rupture and mimic DVT.'),
+  p('Popliteal fossa', 'Diamond behind the knee containing (deep to superficial) popliteal artery, vein and tibial nerve, with the common fibular nerve laterally.', 'Neurovascular corridor to the leg.', 'Knee dislocation injures the popliteal artery in roughly 1 in 5: ankle-brachial index under 0.9 needs CT angiography. Baker cyst can rupture and mimic DVT.'),
  ]],
  ]});
 
@@ -56,7 +56,7 @@ add('Wrist, hand, ankle and foot', {aka: ['Scaphoid', 'Carpal bones', 'Hand tend
  groups: [
  ['Wrist and hand', [
   p('Carpal bones', 'Proximal row: scaphoid, lunate, triquetrum, pisiform. Distal row: trapezium, trapezoid, capitate, hamate.', 'Allow wrist motion and form the carpal tunnel floor.', 'Perilunate and lunate dislocations are easy to miss on X-ray (broken arcs of Gilula); acute median nerve compression.'),
-  p('Scaphoid blood supply', 'Enters distally (dorsal carpal branch of the radial artery) and flows backwards to the proximal pole.', 'Keeps the scaphoid alive.', 'Proximal pole fractures risk avascular necrosis and non-union. Snuffbox tenderness after a fall: immobilize and re-image even if the first X-ray is normal.'),
+  p('Scaphoid blood supply', 'Enters distally (dorsal carpal branch of the radial artery) and flows backwards to the proximal pole.', 'Keeps the scaphoid alive.', 'Proximal pole fractures risk avascular necrosis and nonunion. Snuffbox tenderness after a fall: immobilize and re-image even if the first X-ray is normal.'),
   p('Flexor tendons and zones', 'FDS and FDP to each finger through fibro-osseous sheaths with pulleys; zone II ("no man\'s land") where both lie in the sheath.', 'Finger flexion.', 'Any palm or finger laceration needs testing of FDS and FDP separately; zone II repairs are difficult. Flexor sheath infection: Kanavel signs, surgical emergency.'),
   p('Extensor compartments', 'Six dorsal compartments under the extensor retinaculum.', 'Wrist and finger extension.', 'First compartment (APL, EPB): De Quervain tenosynovitis. Mallet finger: terminal extensor tendon avulsion.'),
  ]],
@@ -79,10 +79,10 @@ add('Limb compartments', {aka: ['Compartment syndrome', 'Fascial compartments', 
  ]});
 
 // ---------------- physiology ----------------
-add('Bone metabolism and remodelling', {kind: 'phys', aka: ['Bone remodelling', 'Osteoporosis', 'RANKL', 'Bone mineral density', 'Calcium store'],
+add('Bone metabolism and remodeling', {kind: 'phys', aka: ['Bone remodeling', 'Osteoporosis', 'RANKL', 'Bone mineral density', 'Calcium store'],
  sum: 'Bone is constantly broken down and rebuilt (about 10 percent of the skeleton each year), coupled through osteocyte and hormone signals.',
  groups: [
- ['Remodelling', [
+ ['Remodeling', [
   p('Basic multicellular unit', 'Osteoclasts dig a cavity (about 2 to 4 weeks), osteoblasts refill it (about 3 to 4 months).', 'Repairs microdamage and supplies calcium.', 'Immobilization in the ICU tips the balance to resorption: hypercalcemia (especially young trauma and spinal cord injury) and rapid bone loss.'),
   p('RANKL and osteoprotegerin', 'Osteoblasts and osteocytes express RANKL to activate osteoclasts; osteoprotegerin is the decoy that blocks it.', 'Controls resorption.', 'Denosumab blocks RANKL (osteoporosis, hypercalcemia of malignancy); rebound fractures if stopped without follow-on therapy.'),
   p('Sclerostin and mechanical loading', 'Osteocytes sense load; unloading raises sclerostin, which blocks bone formation.', 'Bone adapts to load (Wolff law).', 'Romosozumab blocks sclerostin. Weight-bearing exercise builds bone.'),
@@ -118,10 +118,10 @@ add('Healing of tissues', {kind: 'phys', aka: ['Wound healing', 'Tendon healing'
  ['Phases', [
   p('Hemostasis and inflammation', 'Platelets and clot, then neutrophils (first 1 to 2 days) and macrophages (days 2 to 5).', 'Clean the wound and release growth factors.', 'Steroids, diabetes and malnutrition blunt this phase and delay healing.'),
   p('Proliferation', 'Fibroblasts lay down type III collagen, new capillaries form granulation tissue, epithelium migrates over.', 'Fill and cover the wound (days 3 to 21).', 'Needs oxygen, protein, vitamin C and zinc. Negative pressure wound therapy boosts granulation.'),
-  p('Remodelling', 'Type III collagen is replaced by stronger type I collagen and cross-linked, for up to a year or more.', 'Gains strength.', 'Scar reaches only about 80 percent of original strength.', 'About 20 percent strength at 3 weeks'),
+  p('Remodeling', 'Type III collagen is replaced by stronger type I collagen and cross-linked, for up to a year or more.', 'Gains strength.', 'Scar reaches only about 80 percent of original strength.', 'About 20 percent strength at 3 weeks'),
  ]],
  ['Tissue speeds', [
-  p('Tendon and ligament healing', 'Poor blood supply; slow collagen remodelling.', 'Regain strength over months.', 'Tendon repairs are weakest around days 7 to 10; protected early motion prevents adhesions.'),
+  p('Tendon and ligament healing', 'Poor blood supply; slow collagen remodeling.', 'Regain strength over months.', 'Tendon repairs are weakest around days 7 to 10; protected early motion prevents adhesions.'),
   p('Cartilage healing', 'Hyaline cartilage has no blood vessels; chondrocytes barely divide.', 'Almost no repair; defects fill with weaker fibrocartilage.', 'Basis of osteoarthritis after joint injury; septic arthritis destroys cartilage within days, so wash out urgently.'),
   p('Pressure injury physiology', 'Pressure above capillary closing pressure over bone, plus shear and moisture.', 'Ischemia of skin and deep tissue, deep tissue fails first.', 'Turn at least every 2 hours, pressure-redistributing surfaces, protect heels, sacrum and device sites (tubes, masks). Stage 1 to 4, unstageable, deep tissue injury.', 'Capillary closing pressure about 32 mmHg'),
  ]],
@@ -134,6 +134,6 @@ window.PARTS_ALIAS = Object.assign(window.PARTS_ALIAS || {}, {
 "wrist-hand-ankle-and-foot-lateral-ankle-ligaments": "tendons-ligaments-and-cartilage-enthesis",
 "wrist-hand-ankle-and-foot-achilles-tendon": "tendons-ligaments-and-cartilage-tenocytes",
 "limb-compartments-leg-compartments": "skeletal-muscle-epimysium-and-deep-fascia",
-"bone-metabolism-and-remodelling-osteoporosis": "long-bone-trabecular-cancellous-bone",
+"bone-metabolism-and-remodeling-osteoporosis": "long-bone-trabecular-cancellous-bone",
 "muscle-contraction-and-energy-rhabdomyolysis": "skeletal-muscle-muscle-fibre-cell"
 });

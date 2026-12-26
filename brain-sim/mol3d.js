@@ -14,7 +14,7 @@ import {KIDNEY} from './mol3dkid.js?v=260';   // real-structure kidney scenes (e
 import {ALL, SUGGEST2} from './mol3dall.js?v=260';   // real-structure scenes for every simulator (template: mol3dtpl.js)
 import {ALL2, SUGGEST3} from './mol3dall2.js?v=260';   // batch 3
 import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=462';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
-import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=476';   // batch 5: more everyday US medicines
+import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=526';   // batch 5: more everyday US medicines
 import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=260';   // physiology scenes: the cardiac action potential and EKG
 const SCENES = [NAK, ...KIDNEY, ...PHYS, ...ALL, ...ALL2, ...ALL4, ...ALL5, ...S1.filter(s => s.id !== 'nak')];
 for (const k in SUGGEST2) SUGGEST[k] = [...new Set([...SUGGEST2[k], ...(SUGGEST3[k] || []), ...(SUGGEST[k] || [])])];
@@ -311,6 +311,7 @@ const count = (re, t) => (t.match(re) || []).length;
 function related(panel) {   // the scene that best fits an animation panel, or null
   const c = panel.cloneNode(true); c.querySelectorAll('select,button,.ctl,canvas').forEach(e => e.remove());
   const title = [...panel.querySelectorAll('select')].map(s => s.selectedOptions[0]?.textContent || '').join(' ') + ' ' + [...c.querySelectorAll('h3,h4,.title,.ti,.nm,b.st')].map(e => e.textContent).join(' ');
+  if (/\bthrombolysis\b|thrombectomy|tenecteplase|alteplase/i.test(title)) return null;   // no scene shows a clot being dissolved; the text only mentions heparin and warfarin as reasons not to give it
   const body = c.textContent || '', pref = SUGGEST[SIM] || []; let best = null, bs = 0;
   for (const s of SCENES) { const re = KW[s.id]; if (!re) continue; let sc = count(re, title) * 4 + Math.min(4, count(re, body)) + (pref.includes(s.id) ? .5 : 0); { const at = body.search(new RegExp(re.source, 'i')); if (sc && at >= 0) sc += 1.5 * (1 - Math.min(1, at / 400)); }   // what the text names first counts more
     if (sc >= 1 && sc > bs) { bs = sc; best = s; } }

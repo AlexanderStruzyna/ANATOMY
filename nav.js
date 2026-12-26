@@ -767,7 +767,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
       if (!el.clientWidth || /checkbox|radio|range/.test(el.type)) continue;
       if (!full.has(el)) full.set(el, el.placeholder);
       const cs = getComputedStyle(el), f = full.get(el); let t = f;
-      for (const cut of [/\s*\(e\.g\..*$/i, /\s*[:(].*$/, /\s*(e\.g\.|such as|like)\s.*$/i, /,.*$/]) { if (!wide(el, t, cs)) break; const s = f.replace(cut, '').replace(/[\s….]+$/, ''); if (s.length >= 6 && s.length < t.length) t = s; }
+      for (const cut of [/\s*\(e\.g\..*$/i, /\s*[:(].*$/, /\s*(e\.g\.|such as|like)\s.*$/i, /,.*$/]) { if (!wide(el, t, cs)) break; const s = f.replace(cut, '').replace(/[\s….,;:]+$/, ''); if (s.length >= 6 && s.length < t.length) t = s; }
       if (el.placeholder !== t) el.placeholder = t;
     }
   }

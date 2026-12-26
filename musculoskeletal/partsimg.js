@@ -1,7 +1,7 @@
 // Entries are [file in img/parts, "author, licence" or a Commons title, source page, caption]. 2026-12-20 added real images for the Anatomy and physiology topics (Wikimedia Commons, all free for commercial use).
 // Real images for components.js (made by tools/partsimg/fetch.py). slug: [file in img/parts, Wikimedia Commons file page]
 window.PARTS_IMG = {
-"bone-metabolism-and-remodelling-fat-embolism-syndrome": [
+"bone-metabolism-and-remodeling-fat-embolism-syndrome": [
 "bone-metabolism-and-remodelling-fat-embolism-syndrome.jpg",
 "Yale Rosen, MD, CC BY-SA 2.0",
 "https://commons.wikimedia.org/wiki/File:Lung_-_Fat_embolism.jpg",
