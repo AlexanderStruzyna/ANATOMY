@@ -2,7 +2,7 @@ import * as C from './core.js?v=282';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=405';
 import {buildIndex, search, esc, highlight} from './search.js?v=282';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=476';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=477';
 import {MSKPT} from './mskpatients.js?v=405';
 import {INFO, infoFor} from './anatomy.js?v=282';
 import {describe, story, viewsFor} from './views.js?v=405';
@@ -135,7 +135,7 @@ function renderDetail(s) {
    <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>
    <ul class="res views">${allViews(s).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
    ${(() => { const d = describe(s); return d.length ? `<h4>What the 3D model shows</h4><ul>${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; })()}
-   ${sec('Mechanism', s.mech)}${sec('Presentation', s.pres)}${sec('Examination', s.exam)}${sec('Imaging and tests', s.img)}${sec('Classification', s.cls)}${sec('Management', s.mgmt)}${sec('Complications', s.comp)}
+   ${sec('Mechanism', s.mech)}${sec('Inside the tissue', s.how)}${sec('Presentation', s.pres)}${sec('Examination', s.more ? [...[].concat(s.exam || []), ...s.more] : s.exam)}${sec('Imaging and tests', s.img)}${sec('Classification', s.cls)}${sec('Management', s.mgmt)}${sec('Treatment in order', s.plan)}${sec('Recovery', s.rec)}${sec('Complications', s.comp)}
    ${s.pearl ? `<div class="pearl"><b>Clinical pearl.</b> ${esc(s.pearl)}</div>` : ''}
    ${s.related ? `<h4>Related</h4><div class="grid2">${s.related.map(id => SCENARIOS.find(x => x.id === id)).filter(Boolean).map(x => `<button class="btn" data-rel="${esc(x.id)}">${esc(x.t)}</button>`).join('')}</div>` : ''}
    <p class="note" style="margin-top:14px">Deformation is illustrative. Drawn ligaments and nerve paths are approximate.</p>`;
@@ -395,7 +395,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=405')).then(() => import('./quiz.js?v=476')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=405'));
+import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=405')).then(() => import('./quiz.js?v=477')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=405'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
@@ -422,11 +422,14 @@ import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => im
         else if (e.kind === 'swell') add(nm(e.p), 'Swollen tissue', '#c98a7a', mid(e.p));
       }
       return out; }};
+    // treatment sentences in the patient text belong after the treatment steps, not under "What you find"
+    const CARE = /^(Needs|Cast and|Emergency (reduc|fascio)|Splint|Surgery|Surgical|Usually (improves|managed)|Thumb spica|Steroid inj|Activity change|Repair|Fasciotomy|Removable|Reduction (under|with|in)|Gentle red|Traction|Cefazolin|Reduce|Vascular (surgery|repair)|Hinged|Functional rehab|Boot|External fix|Walking boot|Calf and plantar|Washout|Non-weight|Binder|Fixation|Analgesia|Fluids started|Supportive|Needle fasc|Wide shoes|Cushion|Ponseti|Pelvic belt|Physical therapy|Hard to heal|Total contact|Rest from|Drainage|Dexamethasone|Incision|Slower return)\b/;
+    const cut = t => { const a = [], b = []; for (const x of String(t || '').split(/(?<=[.!?])\s+(?=[A-Z"0-9])/)) (CARE.test(x) ? b : a).push(x); return a.length ? [a.join(' '), b.join(' ')] : [t, '']; };
     window.WalkGen.setup({sim:'musculoskeletal', host:'#pD > h2', current:() => UI.scn?.id, get:id => byIdS(id),
-      norm:s => { const pt = MSKPT[s.id];
-        return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.sum].filter(Boolean).join(' '),
-          signs:s.pres || [], find:[...(pt ? [pt[3]] : []), ...(s.pres || []), ...(s.exam || [])], dx:[s.img, s.cls].filter(Boolean),
-          tx:txFor(s).slice(0, 5).map(k => ({n:txName(k, s), why:txWhy(k, s), k})), sc:s.sc, pearl:s.pearl, comp:s.comp, side:UI.side, heal:true,
+      norm:s => { const pt = MSKPT[s.id], [seen, care] = pt ? cut(pt[3]) : ['', ''], comp = [].concat(s.comp || []);
+        return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.how || s.sum].filter(Boolean).join(' '),
+          signs:s.pres || [], find:[...(seen ? [seen] : []), ...(s.pres || []), ...(s.exam || []), ...(s.more || [])], dx:[s.img, s.cls].filter(Boolean),
+          tx:txFor(s).slice(0, 5).map(k => ({n:txName(k, s), why:txWhy(k, s), k})), sc:s.sc, bedside:/^clinical\b/i.test(s.img || ''), plan:s.plan, pearl:s.pearl, comp:s.comp, watch:care || s.rec ? [care, s.rec, comp.length ? 'Watch for: ' + comp.slice(0, 4).join('; ') + '.' : ''].filter(Boolean).join(' ') : undefined, side:UI.side, heal:true,
           mechKind:s.sc ? null : s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
           where:({knee:['knee'], tlspine:['spine'], leg:['leg'], hand:['forearm'], hip:['hip'], cspine:['neck'], shoulder:['shoulder'], elbow:['elbow'], thigh:['thigh'], foot:['leg'], wrist:['forearm'], ankle:['leg'], pelvis:['pelvis'], chest:['lungs'], head:['brain'], forearm:['forearm'], arm:['arm']})[s.r],
           stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
