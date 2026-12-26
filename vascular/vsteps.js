@@ -98,7 +98,7 @@ function build(c) {
     const dk = downKind(c, l);
     st.push({k:'down', t:'What it does downstream', txt:c.down || DOWN[dk], scene:c.scene, list:(c.find || []).slice(1, 3), anim:'down', dk, l, cam:'pulse'});
   }
-  st.push({k:'exam', t:'At the bedside', list:(c.find || []).slice(l ? 3 : 0).concat(c.find && c.find.length <= 3 ? c.find.slice(-1) : []), txt:'Pulses on both sides, with the Doppler trace of the most affected one next to the normal side.', anim:'pulses', cam:'pulse'});
+  st.push({k:'exam', t:'At the bedside', list:(c.find || []).slice(l ? 3 : 0).concat(c.find && c.find.length <= 3 ? c.find.slice(-1) : []), txt:'Pulses on both sides, with the Doppler trace of the most affected one next to the normal side.', anim:'pulses', cam:'pulse', diff:/(different|unequal|lower|higher)[^.;]*(BP|pressure)|(BP|pressure)[^.;]*(differ|unequal|lower in|higher in)/i.test((c.find || []).join('; '))});
   st.push({k:'tests', t:'Tests', l, list:c.dx || [], anim:'test', mod:pickModality((c.dx || []).join(' '), ob, ty), type:ty, kind, cam:'lesion'});
   // the catheter angiogram as its own step, when one fits this case (../angio.js)
   if (st[st.length - 1].mod !== 'dsa') { const q = {k:'tests', l, anim:'test', mod:'dsa', type:ty, kind, cam:'lesion'}, m = realAngio(q, c); if (m) st.push({...q, t:m.title, list:[], txt:esc(m.say) + (m.open ? ' The second run shows the vessel after treatment.' : '')}); }
@@ -111,7 +111,7 @@ function build(c) {
     // draw the treatment on the lesion it actually treats (a thrombectomy acts on the clot, not on the web behind it)
     let tl = l, tty = ty, tkind = kind;
     if (FIXES.has(cat) && !(APPLIES[cat] || []).includes(ty)) { const alt = (c.les || []).find(x => S.vk[x.v] && (APPLIES[cat] || []).includes(lesType(x))); if (alt) { tl = alt; tty = lesType(alt); tkind = S.vk[alt.v].kind === 'a' ? 'a' : 'v'; } else cat = 'support'; }
-    st.push({k:'tx', t:`Treat ${tn} of ${tot}: ${names.join(' + ')}`, list:keys.map(k => `${TX[k]?.n || k}: ${TX[k]?.why || ''}`), txt:c.scene ? '' : CAT_TXT[cat] || '', anim:'tx', cat, type:tty, kind:tkind, l:tl, fx:FIXES.has(cat), scene:c.scene, keys, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[(tn - 1) / tot, tn / tot]});
+    st.push({k:'tx', t:`Treat ${tn} of ${tot}: ${names.join(' + ')}`, list:keys.map(k => `${TX[k]?.n || k}: ${TX[k]?.why || ''}`), txt:c.scene || (cat === 'support' && keys.some(k => TX[k]?.why)) ? '' : CAT_TXT[cat] || '', anim:'tx', cat, type:tty, kind:tkind, l:tl, fx:FIXES.has(cat), scene:c.scene, keys, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[(tn - 1) / tot, tn / tot]});
   }
   else st.push({k:'tx', t:'Management', list:c.mgmt || [], txt:'', anim:'tx', cat:guessCat((c.mgmt || []).join(' ')), type:ty, kind, l, fx:true, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[0, 1]});
   st.push({k:'out', t:'Outcome and pearl', txt:c.pearl ? '<b>Pearl:</b> ' + esc(c.pearl) : '', list:groups ? (c.mgmt || []).slice(0, 3) : [], anim:'monitor', vit:{...vit, ...(c.g2 || {})}, cam:'focus', healed:true});
@@ -538,7 +538,7 @@ function drawPulses(st, t) {
     const o = worst.s === 'R' ? 'L' : 'R', go = C.pulseGrade(worst.pl.k, o);
     spec(300, 40, 290, 110, go >= 2 ? 'tri' : go === 1 ? 'mono' : 'none', `${o === 'R' ? 'Right' : 'Left'} ${worst.pl.n.toLowerCase()}: ${go >= 2 ? 'triphasic (normal)' : go ? 'damped' : 'absent'}`);
     spec(300, 200, 290, 110, worst.g === 1 ? 'mono' : 'none', `${worst.s === 'R' ? 'Right' : 'Left'} ${worst.pl.n.toLowerCase()}: ${worst.g ? 'monophasic, damped' : 'no signal'}`);
-  } else { spec(300, 40, 290, 110, 'tri', 'Doppler: triphasic in every limb'); text(445, 250, 'Pulses are equal: the problem', {fs:16}); text(445, 274, 'is not a limb artery block', {fs:16}); }
+  } else { spec(300, 40, 290, 110, 'tri', 'Doppler: triphasic in every limb'); const T2 = st.diff ? ['Pulses can be felt in every limb, but', 'the pressure differs: cuff both arms and a leg'] : ['Pulses are equal: the problem', 'is not a limb artery block']; text(445, 250, T2[0], {fs:15}); text(445, 274, T2[1], {fs:15}); }
   st._worst = worst;
 }
 // test views

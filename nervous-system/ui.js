@@ -7,6 +7,7 @@ import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=399';
 import {TID} from './tidbits.js?v=384';
 import {IMG, imgsFor} from './images.js?v=462';
 import {popup} from './xsec.js?v=384';
+import {CASEMORE, TXWHY} from './casemore.js?v=476';
 import {XCATS, XP} from './examdata.js?v=384';
 import * as STG from './stage3d.js?v=463';
 import {ACT} from './stagecases.js?v=399';
@@ -202,6 +203,8 @@ function renderCaseBox() {
   b.append(row);
   if (imgsFor('case:' + c.id).length) { const pi = el('div', {class:'pimg'}); b.append(el('h3', {}, '🩻 Real imaging'), pi); showImgs(pi, 'case:' + c.id); }
   b.append(el('h3', {}, 'What to know'), el('ul', {}, ...c.key.map(k => el('li', {}, k))));
+  const dm = CASEMORE[c.id];
+  if (dm) b.append(el('h3', {}, 'How it happens'), el('p', {}, dm.m), el('h3', {}, 'On examination'), el('ul', {}, ...dm.ex.map(k => el('li', {}, k))), el('h3', {}, 'What to expect'), el('p', {}, dm.co));
   b.append(el('h3', {}, 'Findings'), findings());
   if (c.brain) b.append(el('p', {class:'small'}, 'For the brain itself (stroke, bleeds, herniation) open the Brain simulator from the Simulators menu.'));
 }
@@ -750,6 +753,17 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
 {
   // real tests only (a treatment such as "elective intubation" is not a test); the right ones for this case come first
   const isTest = k => /^(scan|ncs|lp|us|angio|blood|biopsy|monitor|vc|pressure|exam)$/.test(ACT[k] || '');
+  // teaching points mix what the disease does with how it is treated: treatment sentences belong at the end of the walkthrough, not under "Where it shows up"
+  const CARE = /\b(treat(ed|ment|ing)?|splint|surger(y|ies)|surgical|decompress(ion)?|inject(ion|ions)?|steroids?|prednisone|methylprednisolone|IVIG|plasma exchange|antivirals?|antibiotics?|physiotherapy|reassure|relocate|repair|pad and|avoid|give|start|image|intubate|recover(s|y)?|prevent|MAP goal|raise MAP|reverse|first line|options:|monitor|radiotherapy|watch for|stop|replace(ment)?|orthosis|carbamazepine)\b/i;
+  const splitCare = key => { const say = [], care = []; for (const s of key.flatMap(k => k.split(/(?<=[.!?])\s+(?=[A-Z"0-9])/))) (CARE.test(s) ? care : say).push(s); return say.length ? [say, care] : [key, []]; };
+  // the part of the body figure that lights up: from the lesion itself, never guessed from words in the text
+  const NWH = {n_lt:['shoulder'], n_ax:['shoulder', 'arm'], n_ss:['shoulder'], n_musc:['arm', 'forearm'], n_rad:['arm', 'forearm'], n_pin:['elbow', 'forearm'], n_srad:['forearm'], n_ain:['elbow', 'forearm'], n_med:['elbow', 'forearm'], n_med1:['forearm'], n_uln:['elbow', 'forearm'],
+    n_cfn:['knee', 'leg'], n_dfn:['leg'], n_sfn:['leg'], n_tib:['leg'], n_saph:['leg'], n_sci:['hip', 'thigh', 'leg'], n_fem:['hip', 'thigh'], n_lfcn:['hip', 'thigh'], n_sgl:['hip'], n_obt:['hip', 'thigh'], n_pud:['pelvis'], n_iin:['hip']};
+  const NWI = {rln:['neck'], acdfrln:['neck'], cn11:['neck', 'shoulder'], phrenic:['neck', 'lungs'], bell:['brain'], cn3c:['eye', 'brain'], cn3d:['eye'], cn4:['eye'], cn6:['eye', 'brain'], optn:['eye'], cavs:['eye', 'brain'], ino:['eye', 'brain'], zostV1:['eye', 'brain'], x4_crps:['forearm'], x5_morton:['leg'], x5_rls:['leg'], x4_sfn:['leg'], dpn:['leg', 'forearm'], cipn:['leg', 'forearm'], x5_alcneur:['leg', 'forearm'], x4_cmt:['leg', 'forearm'], dlrpn:['spine', 'hip', 'thigh'], lyme:['brain', 'spine'], x7_iron:['stomach', 'liver'], als:['brain', 'spine', 'forearm']};
+  const nWhere = c => { const l = c.les[0] || {}, v = String(l.level || ''); if (NWI[c.id]) return NWI[c.id]; if (l.k && NWH[l.k]) return NWH[l.k]; if (l.nerves) return NWH[l.nerves[0]];
+    if (c.g === 'cn' || c.g === 'umn' || c.g === 'tox' || c.g === 'psych') return ['brain']; if (c.g === 'ce') return ['spine', 'pelvis']; if (c.g === 'plex') return l.roots || l.part === 'lumbar' ? ['pelvis', 'leg'] : ['shoulder', 'arm', 'forearm'];
+    if (l.type === 'cord') return /^C/.test(v) ? ['neck'] : ['spine']; if (/^C5/.test(v)) return ['neck', 'shoulder']; if (/^C/.test(v)) return ['neck', 'forearm']; if (/^L[1-3]/.test(v)) return ['spine', 'thigh']; if (/^(L|S)/.test(v)) return ['spine', 'leg']; if (/^T/.test(v) || l.type === 'roots') return ['spine'];
+    return ['arm', 'thigh', 'leg']; };
   const tests = c => [...new Set([...(c.tx?.steps || []), ...(c.tx?.ok || [])])].filter(isTest).map(k => NTX[k] || k);
   // the step box shows the same magnified 3D view as the model, not a stock picture of another disease
   const mag = (G, p) => {
@@ -774,7 +788,7 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
       if (s.sy.k === 'test' && first) testPic(s, first); if (s.sy.k !== 'tx' || !s.sy.tx) continue; const k = s.sy.tx, a = ACT[k] || 'drug', name = NTX[k] || k; if (isTest(k)) { testPic(s, k); s.lv = 'Tests'; s.three = 'What the test looks at'; continue; }
       const i = heals.indexOf(k), T0 = i / heals.length * m.rec, T1 = (i + 1) / heals.length * m.rec;
       if (a === 'decomp' && !/^(rt|onc)$/.test(k)) Object.assign(s, {anim:'tx_surgery', p:{title:name}}); else if (k === 'lysis') Object.assign(s, {anim:'tx_anticoag', p:{lysis:1, title:name}});
-      else if (/^tx_(assess|generic|surgery|drain|fluids)$/.test(s.anim) || /^(turn|sit|eye|bedrest|foot|swim|coil|orth|mortT|vRehab|mdt|ttbRx|pud2|mob|hemin|pam|naRe|reduce|hipR|sling|plex)$/.test(k) || /^(stop|exam|care|gas|cool|inj)$/.test(a)) full(s, name, {T0, T1});
+      else if (/^tx_(assess|generic|surgery|drain|fluids|splint)$/.test(s.anim) && !(s.anim === 'tx_splint' && c.les.some(l => l.type === 'cord')) || /^(turn|sit|eye|bedrest|foot|swim|coil|orth|mortT|vRehab|mdt|ttbRx|pud2|mob|hemin|pam|naRe|reduce|hipR|sling|plex)$/.test(k) || /^(stop|exam|care|gas|cool|inj)$/.test(a)) full(s, name, {T0, T1});
     }
     if (m.heal && tx > 0) steps.splice(tx + 1, 0, {t:'Up close: what treatment changes', lv:'Magnified', anim:'mag', p:{id:c.id, title:m.title, full:1, T0:0, T1:Math.max(m.rec, .55)}, d:m.heal + '.', tx:true, sy:{k:'heal'}});
   };
@@ -782,10 +796,11 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.anims.mag = mag;
     window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id],
-      norm:c => ({title:c.t, story:c.story, mech:[c.sum + '.', ...(c.key || [])].join(' '), find:c.key || [], signs:[c.sum, ...(c.key || []).slice(0, 2)],
-        dx:tests(c),
-        tx:(c.tx?.steps || []).map(k => ({n:NTX[k] || k, why:'', k})), pearl:(c.key || [])[0] || '', heal:false, noScene:true,
-        stages:['Day 1', 'Week 1', 'Week 4', 'Month 3', 'Month 6']}),
+      norm:c => { const m = CASEMORE[c.id], [say, care] = splitCare(c.key || []);
+        return {title:c.t, where:nWhere(c), side:c.les[0]?.side, story:c.story, mech:[c.sum + '.', m?.m, ...say].filter(Boolean).join(' '), find:m ? m.ex : say, signs:[c.sum, ...(m ? m.ex : say).slice(0, 2)],
+        watch:[...care, m?.co].filter(Boolean).join(' '), dx:tests(c),
+        tx:(c.tx?.steps || []).map(k => ({n:NTX[k] || k, why:TXWHY[k] || '', k})), pearl:(c.key || [])[0] || '', heal:false, noScene:true,
+        stages:['Day 1', 'Week 1', 'Week 4', 'Month 3', 'Month 6']}; },
       sync:(sy, c, i, step) => { if (APP.case?.id !== c.id) return; if (!STG.active()) stageOn(c, {noView:true}); STG.act(sy, step, c); },
       tune, unfollow:() => STG.rest(), close:() => STG.rest()});
   };

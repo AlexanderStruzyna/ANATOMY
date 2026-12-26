@@ -402,6 +402,10 @@
   });
   T_('splint', (G, p) => { BG(G, '#151a20', '#05080b');
     const f = G.k(.6, 5), c = G.ctx; const off = 30 * (1 - f);
+    if (p.soft) {   // nothing is broken: the sore tendon, ligament or joint is rested, and calms down
+      c.fillStyle = '#efe6d2'; c.fillRect(80, 318, 385, 56); c.fillRect(505, 318, 415, 56); c.fillStyle = '#e8dcc8'; c.beginPath(); c.moveTo(80, 262); c.quadraticCurveTo(500, 236, 920, 262); c.lineTo(920, 290); c.quadraticCurveTo(500, 268, 80, 290); c.fill();
+      G.glow(500, 268, 90, '#ff5a3a', .55 * (1 - .8 * f)); c.fillStyle = G.rgba('#f0f0f0', .3 * f); c.fillRect(60, 200, 880, 200); c.strokeStyle = G.rgba('#ffffff', .6 * f); c.lineWidth = 3; for (let x = 70; x < 940; x += 36) { c.beginPath(); c.moveTo(x, 200); c.lineTo(x + 20, 400); c.stroke(); }
+      if (G.lab) { G.label(500, 268, 'Sore tissue rests and calms down', 500, 500, {}); G.title(p.title || 'Splint, sling, brace or boot: takes the strain off while the soft tissue heals'); } return; }
     c.fillStyle = '#efe6d2'; c.fillRect(80, 270, 400, 60); c.save(); c.translate(720, 300 + off); c.rotate(.1 * (1 - f)); c.fillRect(-200, -30, 400, 60); c.restore();
     c.fillStyle = G.rgba('#f0f0f0', .35 * f); c.fillRect(60, 200, 880, 200); c.strokeStyle = G.rgba('#ffffff', .7 * f); c.lineWidth = 3; for (let x = 70; x < 940; x += 36) { c.beginPath(); c.moveTo(x, 200); c.lineTo(x + 20, 400); c.stroke(); }
     G.glow(500, 300, 60 + 20 * G.pulse(.5), '#5fe08a', .3 * clamp(G.k(4, 7)));
@@ -603,6 +607,7 @@
     if (k === 'electrolyte') { p.ion = ionOf(t.n + ' ' + (t.why || '')); p.down = /lower|shift|remove|binder|kayexalate|patiromer|zirconium|insulin|albuterol/i.test(t.n + ' ' + t.why) && !/replace|give potassium|add potassium|kcl/i.test(t.n); }
     if (k === 'assess') { p.items = [t.n, ...(ctx.dx || []).slice(0, 3)].map(x => short(x, 240)); p.v = ctx.mon; }
     if (k === 'fixation') p.kind = /arthroplast|replacement|hemiarthro/i.test(t.n) ? 'replace' : /fusion/i.test(t.n) ? 'fusion' : /nail|intramedullary|cephalomedullary|\bim\b/i.test(t.n) ? 'nail' : /pinning|k.?wire|\bpins?\b/i.test(t.n) ? 'wire' : /screw/i.test(t.n) && !/plate/i.test(t.n) ? 'screw' : 'plate';
+    if (k === 'splint' && ctx.mt && !/fracture|dislocate/.test(ctx.mt)) p.soft = 1;
     if (k === 'scope' || k === 'surgery' || k === 'fixation') p.title = short(t.n, 60) + ': ' + (k === 'scope' ? 'treated through the scope' : k === 'fixation' ? 'the pieces are held in place with metal' : 'the problem is removed or repaired');
     return {t: short(t.n, 70), lv: 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
   }
@@ -659,7 +664,7 @@
     // 6 tests
     if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
     // 7.. treatments
-    const ctx = {dx: c.dx, mon};
+    const ctx = {dx: c.dx, mon, mt};
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
     // the scene's treatment switch, when the cell scene has one: show the treatment working at cell level
     if (cellS?.tx && c.sc?.tx !== 0 && (c.tx || []).length) { let at = steps.findIndex(s => s.tx && s.anim !== 'tx_assess'); if (at < 0) at = steps.findIndex(s => s.tx); steps.splice(at + 1, 0, {t: 'Inside the cells: ' + short(cellS.tx.on, 50), lv: 'Cell level', anim: 'scene', p: {id: cellS.id, from: Math.max(0, cellS.tx.at ?? cellS.steps.length - 1), tx: 1}, d: cellS.tx.d, tx: true, sy: {k: 'tx', i: 0, tx: c.tx[0]?.k}}); }

@@ -123,7 +123,7 @@ export const ALL5 = [TR, H1R, CYSLT, A2D, DHFR, TXA, NEP, TUB, CN, CYP];
 export const SUGGEST5 = {endocrine: ['tr'], lungs: ['cyslt1', 'h1r'], 'nervous-system': ['a2d'], 'brain-sim': ['a2d', 'txa'], blood: ['txa', 'dhfr', 'cyp3a4'], heart: ['nep', 'tubulin'], vascular: ['txa', 'nep'],
   musculoskeletal: ['tubulin', 'dhfr', 'a2d'], renal: ['cn', 'nep'], digestive: ['cyp3a4', 'cn'], reproductive: ['txa', 'dhfr']};
 export const KW5 = {ap: /action potential|depolariz|repolariz|\bekg\b|\becg\b|qt interval|long qt|torsades|arrhythmi|antiarrhythmic|amiodarone|sotalol|flecainide|hyperkalemia/gi,
-  tr: /thyroid hormone|levothyroxine|hypothyroid|hyperthyroid|myxedema|thyroid storm|\btsh\b|\bt3\b|\bt4\b|graves|hashimoto/gi, h1r: /histamine|antihistamine|diphenhydramine|cetirizine|loratadine|hydroxyzine|urticaria|hives|anaphyla|allergic rhinitis/gi,
+  tr: /thyroid hormone|levothyroxine|hypothyroid|hyperthyroid|myxedema|thyroid storm|\btsh\b|graves|hashimoto/gi, h1r: /histamine|antihistamine|diphenhydramine|cetirizine|loratadine|hydroxyzine|urticaria|hives|anaphyla|allergic rhinitis/gi,
   cyslt1: /leukotriene|montelukast|zafirlukast|aspirin.exacerbated/gi, a2d: /gabapentin|pregabalin|neuropathic pain|postherpetic|diabetic neuropathy/gi, dhfr: /methotrexate|folate|folic acid|trimethoprim|megaloblastic|leucovorin/gi,
   txa: /tranexamic|\btxa\b|fibrinolysis|plasmin|aminocaproic|postpartum hemorrhage|hyperfibrinoly/gi, nep: /neprilysin|sacubitril|entresto|natriuretic peptide|\bbnp\b|\banp\b/gi, tubulin: /colchicine|tubulin|gout flare|pericarditis|vincristine|paclitaxel/gi,
   cn: /tacrolimus|cyclosporine|calcineurin|transplant rejection|immunosuppress/gi, cyp3a4: /cyp3a4|cytochrome p450|drug interaction|grapefruit|rifampin|ketoconazole|ritonavir/gi};
