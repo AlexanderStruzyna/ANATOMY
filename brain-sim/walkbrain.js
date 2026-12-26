@@ -9,13 +9,14 @@
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   let LB = {t: -1, b: []};
   // labels: on narrow (phone) canvases the text is drawn larger, so labels that would overlap are moved apart and kept below the title
-  const lbl = (G, x, y, t, tx, ty, a = 1) => {
+  const lbl = (G, x, y, t, tx, ty, a = 1, ar) => {
     const fk = G.fk || 1;
     if (fk > 1.2 && G.lab && a >= .05) { if (LB.t !== G.t) LB = {t: G.t, b: []};
       const fs = 15 * fk, w = Math.min(990, String(t).length * fs * .52 + 14), h = fs + 9; let bx = Math.max(4, Math.min(996 - w, tx - w / 2)), by = Math.max(90, Math.min(592 - h, ty - h / 2));
       const hit = () => LB.b.find(q => bx < q[0] + q[2] && bx + w > q[0] && by < q[1] + q[3] + 3 && by + h + 3 > q[1]);
       for (let n = 0, q; n < 6 && (q = hit()); n++) by = q[1] + q[3] + 4 <= 592 - h ? q[1] + q[3] + 4 : Math.max(90, q[1] - h - 4);
       LB.b.push([bx, by, w, h]); tx = bx + w / 2; ty = by + h / 2; }
+    if (ar && G.lab && window.SCANMARK) { if (a > .02) window.SCANMARK.arrow(G.ctx, tx, ty, x, y, {a, col: window.SCANMARK.COL[ar] || ar, lw: 2.6 * Math.min(1.5, fk), head: 15 * Math.min(1.5, fk)}); x = tx; y = ty; }   // on a scan: an arrow to the finding
     G.label(x, y, t, tx, ty, {a}); };
   const A = {};
 
@@ -168,14 +169,15 @@
     const B = window.BRAINSLICE; if (!B || B.failed) return false; G.bg('#000000', '#000000'); G.ctx.fillStyle = '#000'; G.ctx.fillRect(0, 0, 1000, 600); if (!B.ready) { B.load(); G.text(500, 300, 'Loading the scan…', {fs: 18, col: '#9fb0c0'}); return true; }
     const sx = p.side === 'L' ? 1 : p.side === 'R' ? -1 : 0, g = G.k(.6, 4), txk = p.tx ? G.k(1.5, 5) : 0, evd = p.tx === 'evd', pf = p.level === 'pf', grow = g * (1 - txk * (evd ? .25 : .85)), sh = (p.shift || 0) * 46 * grow * (p.tx === 'dhc' ? .5 : 1);
     const c = G.ctx, m = B.draw(c, p, {g, grow, txk, sh: sh * .73, hyd: clamp((p.hyd || 0) * g * (1 - txk * (evd ? .9 : .5)))}); if (!m) return false; const {X, Y} = m, mx = -sx * sh * .73, mri = B.kind(p) === 'mri';
+    if (G.lab && m.ol && window.SCANMARK) { const SM = window.SCANMARK, C = {core: 'core', pen: 'risk', ed: 'info'}, a = G.k(1, 2.4); for (const [k, l] of m.ol) SM.outline(c, l, m.U, m.V, {col: SM.COL[C[k] || 'main'], lw: 2.2 * Math.min(1.4, G.fk || 1), a: a * (p.tx && k !== 'core' ? 1 - txk * .6 : 1), off: -G.t * 8}); }
     if (p.spot && p.les === 'ich' && txk < .3) G.dot(X((pf ? [0, 92] : [0, {deep: 78, lobar: 140, temp: 165, thal: 34, front: 104}[p.terr] || 92])[1] * (sx || 1) + 8), Y((pf ? 92 : {deep: 4, lobar: 110, temp: 50, thal: 40, front: -150}[p.terr] ?? -10) - 6), 4, '#ffffff', 10, G.pulse(1)); if (p.site && p.les === 'sah') G.dot(X(sx * 34), Y(-88), 8, '#ff5a5a', 12, G.pulse(1.1));
     if (evd) G.flow(6, 3, u => [X(-24 + mx - 106 * u), Y(-76 - 209 * u)], .3, (x, y) => G.dot(x, y, 4, '#7fd0ff'));
-    if (sh > 8 && !pf) { const x = X(sx * 30), y = Y(-20); G.arrow(x, y, x - sx * (24 + sh * .8), y, '#ffe066', 4); lbl(G, X(mx), Y(-150), 'Midline pushed ' + Math.round(sh / 4.6) + ' mm', 500 - sx * 230, 66, clamp(sh / 20)); }
+    if (sh > 8 && !pf) { const x = X(sx * 30), y = Y(-20); G.arrow(x, y, x - sx * (24 + sh * .8), y, '#ffe066', 4); lbl(G, X(mx), Y(-150), 'Midline pushed ' + Math.round(sh / 4.6) + ' mm', 500 - sx * 230, 66, clamp(sh / 20), 'shift'); }
     G.text(262, 575, 'R', {fs: 18, col: '#b9c4cf', w: 700}); G.text(738, 575, 'L', {fs: 18, col: '#b9c4cf', w: 700});
     if (G.lab && (G.fk || 1) <= 1.2) (mri ? ['Real MRI (FLAIR), finding added', 'Damaged brain bright,', 'fluid dark'] : ['Real CT, finding added', 'Bone white, fresh blood bright,', 'fluid dark']).forEach((s, i) => G.text(16, 546 + 19 * i, s, {fs: i ? 12.5 : 13, al: 'left', col: i ? '#8494a3' : '#9fb0c0', ...(i ? {} : {w: 700})}));
-    const at = p.hd ? [40, -70] : {mca: [150, -10], aca: [36, -160], pca: [70, 180], lac: [70, 10], deep: [78, 4], thal: [36, 40], lobar: [150, 105], front: [120, -150], temp: [180, 45], ins: [160, -10]}[p.terr] || (p.les === 'tumor' || p.les === 'ich' ? [92, -10] : p.les === 'cont' ? [146, -158] : p.les === 'venous' ? [74, -150] : [150, -10]), les0 = pf && {pons: [(sx || 0) * 18, -18], med: [(sx || 0) * 16, -14], verm: [0, 90], cbl: [(sx || 1) * 88, 92]}[p.pf || (p.les === 'ich' ? 'cbl' : 'pons')], q = p.les === 'air' ? [-60, -220] : p.capAt || (pf ? /infarct|ich/.test(p.les) ? les0 : [(sx || 1) * 60, 60] : [(sx || 1) * at[0], at[1]]);
-    if (p.cap) lbl(G, X(q[0]), Y(q[1]), p.cap, sx >= 0 ? 160 : 840, 110, G.k(.8, 1.8));
-    if (p.cap2) lbl(G, p.les === 'cont' ? X(-(sx || 1) * 148) : X(mx), p.les === 'cont' ? Y(144) : Y(20), p.cap2, sx > 0 ? 170 : 830, 500, G.k(2.2, 3.2));
+    const at = p.hd ? [40, -70] : {mca: [150, -10], aca: [36, -160], pca: [70, 180], lac: [70, 10], deep: [78, 4], thal: [36, 40], lobar: [150, 105], front: [120, -150], temp: [180, 45], ins: [160, -10]}[p.terr] || (p.les === 'tumor' || p.les === 'ich' ? [92, -10] : p.les === 'cont' ? [146, -158] : p.les === 'venous' ? [74, -150] : [150, -10]), les0 = pf && {pons: [(sx || 0) * 18, -18], med: [(sx || 0) * 16, -14], verm: [0, 90], cbl: [(sx || 1) * 88, 92]}[p.pf || (p.les === 'ich' ? 'cbl' : 'pons')], q = p.les === 'men' ? [176, -128] : p.les === 'sah' && p.capAt && p.capAt[0] === 0 && !pf ? [-8, -46] : p.les === 'air' ? [-60, -220] : p.les === 'watershed' ? [(sx || 1) * 82, -160] : /^Blood in the ventricles/.test(p.cap || '') ? [-16, -66] : p.les === 'hydro' && !p.capAt && !pf ? [-18, -66] : p.les === 'sah' && !p.capAt && !pf && !sx ? [-16, -74] : p.capAt || (pf ? /infarct|ich/.test(p.les) ? les0 : [(sx || 1) * 60, 60] : [(sx || 1) * at[0], at[1]]);
+    if (p.cap) lbl(G, X(q[0]), Y(q[1]), p.cap, q[0] > 20 ? 840 : 160, 110, G.k(.8, 1.8), 'main');
+    if (p.cap2) lbl(G, p.les === 'cont' ? X(-(sx || 1) * 148) : X(mx + (/^Ventricle squeezed/.test(p.cap2) ? sx * 20 : 0)), p.les === 'cont' ? Y(144) : /^Ventricle squeezed/.test(p.cap2) ? Y(-52) : Y(20), p.cap2, p.les === 'cont' ? (sx > 0 ? 170 : 830) : sx > 0 ? 830 : 170, 500, G.k(2.2, 3.2), 'risk');
     title(G, p.title || (pf ? 'Slice through the brainstem and cerebellum' : 'Axial slice, seen from the feet like a CT')); return true;
   }
   if (window.BRAINSLICE) setTimeout(() => window.BRAINSLICE.load(), 4000);
@@ -820,7 +822,7 @@
     const n = S.mix.length, more = S.mix.length > 6 ? [...S.mix.slice(0, 5).map(i => M.nameOf(i) + ': ' + M.sizeTxt(i)), 'and ' + (n - 5) + ' more'] : S.mix.map(i => M.nameOf(i) + ': ' + M.sizeTxt(i));
     return [{anim: 'b_check', lv: 'Head', t: n > 1 ? 'One blow, ' + n + ' injuries' : 'The injury', p: {icon: '🧩', title: 'Everything on this CT', items: more}, d: 'A blow moves the skull, the brain and the vessels in different ways at the same moment, so injuries come together. Name every one of them with its <b>side, place and size</b>, then ask which one can kill first.'},
       has(/cont|punc|ich|sdh|edh/) ? {t: 'Bleeding that can go on', anim: 'b_cell', p: {mode: 'blood'}, d: 'Small torn vessels keep oozing and injured tissue swells. Bruises that look minor on the first scan can be much larger at 24 to 72 hours.' + (S.anticoag && S.anticoag !== 'none' ? ' On <b>' + S.anticoag + '</b> every one of them bleeds more and for longer.' : '')} : has(/dai/) ? {t: 'Fibers stretched and torn', anim: 'b_cell', p: {mode: 'shear'}, d: 'The head rotates sharply and the long fibers stretch and tear.'} : {t: 'Small surface vessels tear', anim: 'b_cell', p: {mode: 'csf'}, d: 'Blood from small vessels on the surface enters the CSF.'},
-      {les: ls, side: sd, vol: ls === 'ich' ? Math.max(4, q ? q.V : 8) : undefined, chronic: ls === 'sdh' && /chronic|hyg/.test(q && q.it.age || '') ? 1 : undefined, cap: q ? M.nameOf(q.it) + ' matters most here' : 'The injuries together', capAt: [0, -40]}, 2];
+      {les: ls, side: sd, vol: ls === 'ich' ? Math.max(4, q ? q.V : 8) : undefined, chronic: ls === 'sdh' && /chronic|hyg/.test(q && q.it.age || '') ? 1 : undefined, cap: q ? M.nameOf(q.it) + ' matters most here' : 'The injuries together', capAt: q && /^(sdh|edh|ich)$/.test(k) && sd ? undefined : [0, -40]}, 2];
   }
   function mixExam(S) {
     const M = window.MIX, q = M.mainQ(S), f = S.ai && S.ai.findings, sd = mixSide(q);
