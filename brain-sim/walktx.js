@@ -215,13 +215,13 @@
     // acetaminophen: resets the thermostat (fever only)
     if (!mus && T > 3.2) { const a = k(3.2, 4) * (1 - k(6.4, 7.4)), q = at(248, 238), u = k(3.4, 5.4), x = mix(mx, q[0] + 14, u), y = mix(300, q[1], u); c.save(); c.globalAlpha = a; c.fillStyle = '#f4f7fa'; c.strokeStyle = '#aab6c2'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 15, 8, -.5, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x - 4, y - 7); c.lineTo(x + 4, y + 7); c.stroke(); c.restore(); if (G.lab) note(G, mx + 10, 270, nar ? 'Acetaminophen' : 'Acetaminophen resets the thermostat', '#e6eef4', a); }
     // thermometer and the oxygen the brain needs
-    const gx = nar ? 660 : 690, dx = gx + 170, mid = (gx + dx + 44) / 2, dem = mix(1, mus ? 1.45 : 1.18, hot); gauge(G, gx, 150, 44, 320, {name: 'Temperature', v: temp, min: 36, max: mus ? 42 : 40, lo: 36.5, hi: 37.5, fmt: v => v.toFixed(1) + ' °C', band: 'normal'});
+    const gx = nar ? 660 : 690, dx = gx + 170, mid = (gx + dx + 44) / 2, dem = mix(1, mus ? 1.45 : 1.18, hot); gauge(G, gx, 150, 44, 320, {name: 'Temperature', v: temp, min: 36, max: mus ? 42 : 40, lo: 36.5, hi: 37.5, fmt: v => (v * 9 / 5 + 32).toFixed(1) + ' °F', band: 'normal'});
     bar(G, dx, 150, 44, 320, (dem - .9) / .6, G.mix('#5fe08a', '#ff7a3a', hot), 'Oxygen the|brain needs', .1 / .6);
     if (G.lab) {
       const h = at(248, 238); G.label(h[0], h[1], mus ? (nar ? 'Thermostat is not the problem' : 'Thermostat is not the problem here') : (nar ? 'Thermostat set too high' : 'Hypothalamus: thermostat set too high'), nar ? 300 : 440, nar ? 62 : 70, {});
       if (mus) G.label(mx, my + 88, nar ? 'Rigid muscle makes heat' : 'Rigid muscle makes the heat', mx, 560, {});
-      if (nar) note(G, mid, 516, mus ? 'Acetaminophen will not help' : 'About 7% more oxygen per °C', '#ffd08a');
-      else { note(G, mid, 500, mus ? 'Acetaminophen does not work here' : 'Each °C adds about 7% to oxygen use', '#ffd08a'); note(G, mid, 524, mus ? 'Over 41 °C: paralyze, intubate, cool' : 'Find the cause: lungs, urine, lines, clot'); }
+      if (nar) note(G, mid, 516, mus ? 'Acetaminophen will not help' : 'About 4% more oxygen per °F', '#ffd08a');
+      else { note(G, mid, 500, mus ? 'Acetaminophen does not work here' : 'Each °F adds about 4% to oxygen use', '#ffd08a'); note(G, mid, 524, mus ? 'Over 106 °F: paralyze, intubate, cool' : 'Find the cause: lungs, urine, lines, clot'); }
       G.title(p.tt || (mus ? 'The heat comes from muscle, not from the thermostat: cool from outside and relax the muscle' : 'Fever makes injured brain use more oxygen than it can get: treat it and find the cause'));
     }
   };

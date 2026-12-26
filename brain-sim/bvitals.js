@@ -25,7 +25,7 @@ if(typeof nihss==='function'){const _n=nihss;nihss=function(sym){const o=_n.appl
   o.total=ITEMS.reduce((a,[k])=>a+(o[k]||0),0)}catch(e){}return o}}
 
 /* ---------- 2. patient line and summary ---------- */
-function who(r){const a=r[0],s=r[1]==='F'?(a<13?'girl':'woman'):(a<13?'boy':'man');
+function who(r){const a=r[0],s=r[1]==='F'?(a<18?'girl':'woman'):(a<18?'boy':'man');
   const age=a<2&&a%1?Math.round(a*12)+'-month-old':a+'-year-old';return `${age} ${a<1?'baby '+(r[1]==='F'?'girl':'boy'):s}`}
 function summaryFor(id){const r=P[id];const S=SC;if(r&&r[11])return r[11];return S&&S.ai&&S.ai.summary||''}
 const FIX={moya:{sum:'Moyamoya: a slowly progressive, non-atherosclerotic narrowing of both distal ICAs. A fine net of fragile collaterals ("puff of smoke") keeps the brain going; symptoms come when she hyperventilates, gets dehydrated or her BP drops.',sten:{L_ICAt:0.72,R_ICAt:0.6}},

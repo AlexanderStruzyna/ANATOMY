@@ -532,7 +532,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   }
   const BEFORE = d => ({d, say: 'Before treatment'});
   function txAct(I, k, lab) {
-    const S = I.S, u = S.unitMin, tw = I.sp[1], pre = {d: 2.6, t: [tw, tw], amp: [1, 1], say: 'Before'}; const name = lab.replace(/^Treatment: /, '');
+    const S = I.S, u = S.unitMin, tw = I.sp[1], pre = {d: 2.6, t: [tw, tw], amp: [1, 1], say: 'Before'}; const name = lab.replace(/^(Treatment|If needed): /, '');
     const after = (min, say, d = 6.5) => ({d, t: [tw, Math.min(S.tmax, tw + min / u)], amp: [1, 1], say, ev: 1});
     const p = () => pressLabels(I);
     if ((k === 'tpa' || k === 'evt') && S.kind === 'ischemic' && (S.occl || []).length) {
@@ -581,6 +581,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     const S = I.S;
     if (i === 0) return {still: 1, real: 1, view: Object.assign(V.whole(.85, 1.25, 'art', 1), {cortv: 1, drift: .35}), segs: [{d: 6, t: [0, 0], amp: [.01, .01], say: 'The brain before it happened'}]};
     if (s.tx) return txAct(I, s.tx, s.t) || tx3d(I, s.tx) || whereAct(I, 'Where this treatment works', {still: 1});
+    if (s.role === 'more') return whereAct(I, 'Where the problem is', {still: 1});
     if (s.role === 'cause') return causeAct(I);
     if (s.role === 'mixone' && window.MIX) return mixOne(I, s.mi);
     if (s.role === 'organ') return organAct(I);
