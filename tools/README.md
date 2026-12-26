@@ -18,7 +18,7 @@ Root `organparts.js` (copied into each sim folder; brain uses `../`) adds the �
 Simulators menu. Data per sim: `components.js` (organs → groups → parts with description, function, clinical note and an
 optional Commons image search), `partsimg.js` (images fetched by `tools/partsimg/fetch.py`, Wikimedia Commons, slow because
 of rate limits) and `partsreuse.js` (parts linked to images the sim already ships: edit `tools/partsimg/reuse-map.json`,
-run `node tools/partsimg/reuse.mjs <sim>`; MSK Open-i sprite panels are cropped by `tools/partsimg/oicrop.py`).
+run `node tools/partsimg/reuse.mjs <sim>`; MSK pictures are single files in `musculoskeletal/img/oi`, so the old sprite cropper `tools/partsimg/oicrop.py` is no longer needed. Check a picture's license in the article record, `license_code` in the PMC open-data bucket: only CC BY, CC BY-SA and CC0).
 After editing organparts.js copy it into every sim folder and bump its `?v=`.
 
 ## Forgiving search (smartfind.js)

@@ -3,9 +3,9 @@
 export const IMG = {
  "varices": {
   "src": "img/varices.jpg",
-  "cap": "Endoscopy: three columns of esophageal varices with red wale signs (a sign of high bleeding risk)",
-  "credit": "Torrico JC et al., Acta medica Philippina, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12106095"
+  "cap": "Endoscopy: esophageal varices with red wale marks (a, white arrows) and a cherry red spot (b), signs of high bleeding risk. The stomach shows portal hypertensive gastropathy (c, d, black arrows)",
+  "credit": "Morioka D et al., Clinical Journal of Gastroenterology 2020, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7519904/"
  },
  "pud": {
   "src": "img/pud.jpg",
@@ -21,15 +21,15 @@ export const IMG = {
  },
  "panc": {
   "src": "img/panc.jpg",
-  "cap": "Non-contrast CT: bulky pancreas with peripancreatic fluid and fat stranding (acute pancreatitis)",
-  "credit": "Nepali A et al., Clinical Case Reports, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10920306"
+  "cap": "Contrast CT: acute pancreatitis with fluid and fat stranding around the pancreas (arrow)",
+  "credit": "Babajide O et al., Cureus 2022, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8815725/"
  },
  "necpanc": {
   "src": "img/necpanc.jpg",
-  "cap": "CT: walled-off pancreatic necrosis (other panels show unrelated findings in this patient)",
-  "credit": "Jaan A et al., Journal of community hospital internal medicine perspectives, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10589035"
+  "cap": "CT: walled-off pancreatic necrosis, a large collection with a clear wall around the pancreas (arrows)",
+  "credit": "Yagi S et al., Cureus 2024, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10849867/"
  },
  "ascites": {
   "src": "img/ascites.jpg",
@@ -39,27 +39,27 @@ export const IMG = {
  },
  "sbo": {
   "src": "img/sbo.jpg",
-  "cap": "Coronal CT: small bowel obstruction with a transition point and feces-like contents in the distal ileum (small bowel feces sign)",
-  "credit": "Chan DL et al., International journal of surgery case reports, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5742011"
+  "cap": "CT: small bowel obstruction with dilated small bowel loops",
+  "credit": "Wen T et al., Endoscopy 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12602098/"
  },
  "volv": {
   "src": "img/volv.jpg",
   "cap": "X-ray: hugely distended inverted-U sigmoid loop (coffee-bean sign) of sigmoid volvulus",
-  "credit": "Gohsman Z et al., Global pediatric health, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8330459"
+  "credit": "Madhavnarayan Totadri V et al., Cureus 2022, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9506677/"
  },
  "mesisch": {
   "src": "img/mesisch.jpg",
-  "cap": "CT angiogram: partial SMA occlusion (acute mesenteric ischemia)",
-  "credit": "Ennab RM et al., International journal of surgery case reports, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7550828"
+  "cap": "CT angiogram: clot in the superior mesenteric artery (white circle) and unenhanced bowel wall (red arrow), acute mesenteric ischemia",
+  "credit": "Perpar A et al., Radiology and Oncology 2015, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4387995/"
  },
  "pneumat": {
   "src": "img/pneumat.jpg",
-  "cap": "CT: portal venous gas in the liver and pneumatosis of the terminal ileum (bowel ischemia)",
-  "credit": "Nevins EJ et al., International journal of surgery case reports, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4932613"
+  "cap": "X-ray (A) and CT (B): gas in the bowel wall, pneumatosis (arrows), and portal venous gas in the liver (arrowhead)",
+  "credit": "Aboona MB et al., BMC Gastroenterology 2022, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9210687/"
  },
  "mrcp": {
   "src": "img/mrcp.jpg",
@@ -129,9 +129,9 @@ export const IMG = {
  },
  "boerh": {
   "src": "img/boerh.jpg",
-  "cap": "CT: pneumomediastinum and contrast leaking into a left pleural effusion from esophageal perforation (Boerhaave)",
-  "credit": "Redan JA et al., CRSLS : MIS Case Reports from SLS, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10880586"
+  "cap": "CT: thickened, perforated lower esophagus (red arrow) with air in the mediastinum (yellow arrow), Boerhaave syndrome",
+  "credit": "Wiggins B et al., Cureus 2022, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9224768/"
  },
  "achal": {
   "src": "img/achal-beak.jpg",
@@ -141,9 +141,9 @@ export const IMG = {
  },
  "impact": {
   "src": "img/impact.jpg",
-  "cap": "Endoscopy: dilated esophagus with impacted food",
-  "credit": "Koh SH et al., The Korean Journal of Gastroenterology, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12285297"
+  "cap": "Endoscopy: a meat bolus stuck tight in the esophagus",
+  "credit": "Fujii Y et al., Cureus 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12744918/"
  },
  "pdac": {
   "src": "img/pdac.jpg",
@@ -153,15 +153,15 @@ export const IMG = {
  },
  "angio": {
   "src": "img/angio.jpg",
-  "cap": "Colonoscopy: angiodysplasia, flat red lesions with fern-like vessels",
-  "credit": "Zhang C et al., Surgical laparoscopy, endoscopy & percutaneous techniques, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10065816"
+  "cap": "Endoscopy: angiodysplasia of the colon, a flat bright red patch with fine branching vessels",
+  "credit": "Tabone T et al., Journal of Clinical Medicine 2021, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8199426/"
  },
  "hernia": {
   "src": "img/hernia.jpg",
-  "cap": "CT: incarcerated right inguinal hernia containing small bowel",
-  "credit": "Shaban Y et al., International journal of surgery case reports, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5994736"
+  "cap": "CT: incarcerated left inguinal hernia",
+  "credit": "Sabra H et al., International Journal of Surgery Case Reports 2020, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7298337/"
  },
  "gerd": {
   "src": "img/gerd.jpg",
@@ -195,9 +195,9 @@ export const IMG = {
  },
  "ischcol": {
   "src": "img/ischcol.jpg",
-  "cap": "Endoscopy: ischemic colitis with denuded, friable, necrotic sigmoid mucosa",
-  "credit": "Kim HS et al., The Korean journal of gastroenterology = Taehan Sohwagi Hakhoe chi, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12285423"
+  "cap": "Endoscopy: ischemic colitis, pale and red fragile mucosa with ulcers and bleeding under the surface",
+  "credit": "Khalil Z et al., Cureus 2024, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11335034/"
  },
  "gallileus": {
   "src": "img/gallileus.jpg",
@@ -213,9 +213,9 @@ export const IMG = {
  },
  "hepenc": {
   "src": "img/hepenc.jpg",
-  "cap": "MRI brain in acute hepatic encephalopathy: symmetric high signal changes",
-  "credit": "Al Jasser AN et al., Neurosciences (Riyadh, Saudi Arabia), CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8015439"
+  "cap": "MRI (diffusion) in severe hepatic encephalopathy: bright cortex in the insula and the inner frontal lobes on both sides (arrows). Low oxygen can look the same",
+  "credit": "Burk A et al., Cureus 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12456101/"
  },
  "zenker": {
   "src": "img/zenker-ap.jpg",
@@ -231,27 +231,27 @@ export const IMG = {
  },
  "pseudocyst": {
   "src": "img/pseudocyst.jpg",
-  "cap": "CT: pancreatic pseudocyst",
-  "credit": "Namazi MR et al., BMC pulmonary medicine, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC362879"
+  "cap": "Coronal CT: large pancreatic pseudocyst (arrow) pushing on the organs next to it",
+  "credit": "Weissman B et al., Cureus 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11896006/"
  },
  "caustic": {
   "src": "img/caustic.jpg",
-  "cap": "Endoscopy: extensive esophageal necrosis after caustic ingestion (Zargar IIIb), with CT",
-  "credit": "Methasate A et al., World journal of gastrointestinal endoscopy, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6198306"
+  "cap": "Endoscopy: grade IIB esophageal burn with dark submucosal bleeding after swallowing ammonia",
+  "credit": "Gelu-Simeon M et al., BMC Gastroenterology 2018, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6011402/"
  },
  "cholangioca": {
   "src": "img/cholangioca.jpg",
-  "cap": "MRCP: dilated ducts with a filling defect at the hilar confluence (cholangiocarcinoma)",
-  "credit": "Gyawali S et al., International journal of surgery case reports, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8219770"
+  "cap": "MRCP: hilar cholangiocarcinoma (Klatskin tumor). The duct confluence is narrowed (arrow), the ducts above are wide and the common bile duct is normal",
+  "credit": "Hennedige TP et al., Cancer Imaging 2014, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4331820/"
  },
  "uc": {
   "src": "img/uc.jpg",
-  "cap": "Colonoscopy: ulcerative colitis graded from normal to severe (oozing, ulcerated mucosa)",
-  "credit": "Mitsuishi T et al., JGH open : an open access journal of gastroenterology and hepatology, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6487820"
+  "cap": "Colonoscopy: ulcerative colitis, continuous red, bleeding mucosa with exudate all the way around",
+  "credit": "Adeniyi OF et al., Cureus 2020, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7253077/"
  },
  "megacolon": {
   "src": "img/megacolon.jpg",
@@ -267,21 +267,21 @@ export const IMG = {
  },
  "eoe": {
   "src": "img/eoe.jpg",
-  "cap": "Endoscopy: eosinophilic esophagitis, edema, exudates, furrows, rings and stricture",
-  "credit": "Yang EJ et al., Clinical endoscopy, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11837575"
+  "cap": "Endoscopy: eosinophilic esophagitis. A edema, B rings, C furrows, D exudates, E stricture, F normal-looking lining",
+  "credit": "Fujiwara Y, Journal of Gastroenterology 2020, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7452936/"
  },
  "fattyliver": {
   "src": "img/fattyliver.jpg",
-  "cap": "Unenhanced CT: normal liver (brighter than spleen) beside a fatty liver (darker than spleen)",
-  "credit": "Lee DH et al., Clinical and molecular hepatology, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5760010"
+  "cap": "Unenhanced CT: severe fatty liver. The liver (-23 HU) is much darker than the spleen (43 HU); normally it is slightly brighter",
+  "credit": "Jang W et al., Diagnostics 2023, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10252963/"
  },
  "battery": {
   "src": "img/battery.jpg",
-  "cap": "X-ray: what looks like the double ring (halo) of a button battery was three stacked coins. The two can look the same, so treat it as a battery until proven otherwise",
-  "credit": "Moreno Alfonso JC et al., Colombia medica (Cali, Colombia), CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9067907"
+  "cap": "X-ray: button battery stuck in the esophagus (arrow) with the double ring (halo) sign. This is an emergency",
+  "credit": "Telo M et al., Cureus 2023, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10731626/"
  },
  "caput": {
   "src": "img/caput.jpg",
@@ -310,15 +310,15 @@ export const IMG = {
 },
 "wilson": {
  "src": "img/wilson.jpg",
- "cap": "Slit lamp: Kayser-Fleischer ring, a brown ring of copper at the edge of the cornea (arrow)",
- "credit": "Sethi M et al., Saudi journal of ophthalmology : official journal of the Saudi Ophthalmological Society 2022, CC BY",
- "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8982938"
+ "cap": "Kayser-Fleischer ring, a brown ring of copper at the edge of the cornea (arrow)",
+ "credit": "João Soares R et al., Cureus 2023, CC BY 3.0",
+ "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10461780/"
 },
 "splrup": {
  "src": "img/splrup.jpg",
- "cap": "CT: ruptured spleen with a heterogeneous hematoma and free blood (hemoperitoneum)",
- "credit": "Hajri A et al., Annals of medicine and surgery (2012) 2021, CC BY",
- "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8121875"
+ "cap": "CT: ruptured spleen with a large subcapsular hematoma (blue arrow) and free blood in the abdomen",
+ "credit": "Louis M et al., Cureus 2025, CC BY 4.0",
+ "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11981545/"
 },
 "microcol": {
  "src": "img/microcol.jpg",
@@ -346,9 +346,9 @@ export const IMG = {
 },
 "fissure": {
  "src": "img/fissure.jpg",
- "cap": "Chronic anal fissure with a hypertrophied papilla (fibroma, star) and a sentinel tag",
- "credit": "Fritz S et al., Techniques in coloproctology 2026, CC BY",
- "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12775085"
+ "cap": "Chronic anal fissure with a sentinel skin tag",
+ "credit": "Wollina U, Journal of Cutaneous and Aesthetic Surgery 2008, CC BY 2.0",
+ "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2840903/"
 },
 "perianal": {
  "src": "img/perianal.jpg",
