@@ -1,9 +1,9 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
-import {Stage, VIEWS} from './stage.js?v=470';
-import {Monitor} from './monitor.js?v=470';
-import {panes} from './ui2.js?v=470';
-import {SHOT, PV, turn, sig} from './shots.js?v=470';
+import {Stage, VIEWS} from './stage.js?v=471';
+import {Monitor} from './monitor.js?v=471';
+import {panes} from './ui2.js?v=471';
+import {SHOT, PV, turn, sig} from './shots.js?v=471';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
