@@ -2,7 +2,7 @@
 // febrile UTI in a toddler with reflux, normal anion gap acidosis, tenofovir Fanconi syndrome, CKD mineral bone disease,
 // stress incontinence, magnesium toxicity in pre-eclampsia, methanol, a falsely high potassium, Wilms tumour).
 // Same format as cases.js; appended to CASES. Next-step timelines are built automatically for these cases.
-import {CASES} from './cases.js?v=384';
+import {CASES} from './cases.js?v=486';
 CASES.push(
   {id:'cystitis', g:'Infection', n:'Burning and frequency in a young woman: uncomplicated cystitis', sum:'Lower UTI with no fever or flank pain: short antibiotic course, no imaging.',
     story:'24-year-old woman (police dispatcher), sexually active, 2 days of burning on passing urine, frequency, urgency and suprapubic discomfort. No fever, no flank pain, no vaginal discharge. Not pregnant.',

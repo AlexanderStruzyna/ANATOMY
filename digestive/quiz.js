@@ -2,8 +2,8 @@
 // treatment would do harm). One question at a time, rationale after every answer (including why the option you
 // picked is wrong), score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
 import {BANK} from './qbank.js?v=384';
-import {CASES} from './cases.js?v=475';
-import {TX} from './tx.js?v=395';
+import {CASES} from './cases.js?v=486';
+import {TX} from './tx.js?v=486';
 
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
