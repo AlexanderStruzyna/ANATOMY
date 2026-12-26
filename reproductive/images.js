@@ -15,9 +15,9 @@ export const IMG = {
  },
  "hellp": {
   "src": "img/hellp.jpg",
-  "cap": "CT after delivery: right subcapsular liver hematoma (HELLP syndrome)",
-  "credit": "Villart A et al., Case reports in women's health 2023, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10637892"
+  "cap": "CT: large blood collection under the liver capsule, 16 cm, as in HELLP syndrome",
+  "credit": "Luhning K et al., Journal of Medical Case Reports 2021, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8684064/"
  },
  "rupture": {
   "src": "img/rupture.jpg",
@@ -39,9 +39,9 @@ export const IMG = {
  },
  "accreta": {
   "src": "img/accreta.jpg",
-  "cap": "Hysterectomy specimen: placenta percreta growing through the uterine wall",
-  "credit": "Pan XY et al., Chinese medical journal 2015, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4717972"
+  "cap": "Surgery for placenta accreta spectrum: the uterus with the placenta still inside, just before hysterectomy",
+  "credit": "Birendra R et al., Cureus 2023, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10552932/"
  },
  "mole": {
   "src": "img/mole.jpg",
@@ -51,15 +51,15 @@ export const IMG = {
  },
  "ectopic": {
   "src": "img/ectopic.jpg",
-  "cap": "Ultrasound: mass in the left fallopian tube consistent with ectopic pregnancy",
-  "credit": "Fei H et al., International journal of women's health 2024, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11129747"
+  "cap": "Ultrasound: right tubal ectopic pregnancy at 6 weeks, a gestational sac beside the ovary",
+  "credit": "Helmy S et al., PLoS ONE 2015, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4489732/"
  },
  "ectstable": {
   "src": "img/ectstable.jpg",
-  "cap": "Transvaginal ultrasound: gestational sac in the left tube beside the ovary",
-  "credit": "Waheed H et al., Radiology case reports 2022, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8904177"
+  "cap": "Ultrasound: right tubal ectopic pregnancy at 6 weeks, a gestational sac beside the ovary",
+  "credit": "Helmy S et al., PLoS ONE 2015, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4489732/"
  },
  "miscarriage": {
   "src": "img/miscarriage.jpg",
@@ -81,9 +81,9 @@ export const IMG = {
  },
  "endometriosis": {
   "src": "img/endometriosis.jpg",
-  "cap": "Ultrasound: unilocular cyst with ground-glass echoes, typical of an endometrioma",
-  "credit": "Van Holsbeke C et al., Facts, views & vision in ObGyn 2009, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4251283"
+  "cap": "Ultrasound: ovarian endometrioma with a ground-glass look (arrows)",
+  "credit": "Văduva CC et al., Life 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856244/"
  },
  "pcos": {
   "src": "img/pcos.jpg",
@@ -93,39 +93,39 @@ export const IMG = {
  },
  "ovca": {
   "src": "img/ovca.jpg",
-  "cap": "CT: large pelvic ovarian mass",
-  "credit": "Mhand M et al., Annals of medicine and surgery (2012) 2022, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9486698"
+  "cap": "Coronal CT: very large mixed ovarian tumor filling the pelvis (arrow)",
+  "credit": "Moukhtari A et al., Cureus 2026, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13375093/"
  },
  "prolapse": {
   "src": "img/prolapse.jpg",
-  "cap": "Uterine procidentia: the uterus and an ulcerated cervix lie outside the introitus (here with a cervical tumor)",
-  "credit": "Dawkins JC et al., Gynecologic oncology reports 2018, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6106706"
+  "cap": "Complete uterine prolapse: the cervix lies outside the vagina (a). The bladder has come down with it, a large cystocele on the X-ray (b)",
+  "credit": "Maeda A et al., Cureus 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12776221/"
  },
  "syphilis": {
   "src": "img/syphilis.jpg",
-  "cap": "Primary syphilis: painless chancre",
-  "credit": "Kaur R et al., Indian journal of sexually transmitted diseases and AIDS 2023, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10343136"
+  "cap": "Primary syphilis: hard, painless chancres on the glans and foreskin (A) and a cord-like lesion behind the glans (B). Shown in men; the sore looks the same on the vulva or cervix",
+  "credit": "Talhari C et al., Anais Brasileiros de Dermatologia 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234196/"
  },
  "brca": {
   "src": "img/brca.jpg",
-  "cap": "Breast ultrasound: irregular mass with indistinct margins (carcinoma)",
-  "credit": "Harada TL et al., European journal of radiology open 2019, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6796500"
+  "cap": "Breast ultrasound: dark, irregular mass with spiky margins and a shadow behind it (invasive ductal carcinoma)",
+  "credit": "Moradi G et al., Cancer Reports 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12313355/"
  },
  "ttorsion": {
   "src": "img/ttorsion.jpg",
-  "cap": "CT: enlarged right spermatic cord and reduced testicular enhancement from torsion",
-  "credit": "Alrabeeah K et al., Journal of surgical case reports 2017, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5534010"
+  "cap": "Power Doppler: no blood flow in the left testicle (torsion), normal flow in the right",
+  "credit": "Mariz J et al., Internal and Emergency Medicine 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12130081/"
  },
  "epididymitis": {
   "src": "img/epididymitis.jpg",
-  "cap": "Doppler ultrasound: enlarged, hypervascular left epididymis (epididymitis)",
-  "credit": "Phong K et al., Radiology case reports 2025, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11787552"
+  "cap": "Doppler ultrasound: greatly increased blood flow in the head of the left epididymis (epididymitis)",
+  "credit": "Mariz J et al., Internal and Emergency Medicine 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12130081/"
  },
  "tca": {
   "src": "img/tca.jpg",
@@ -135,9 +135,9 @@ export const IMG = {
  },
  "varicocele": {
   "src": "img/varicocele.jpg",
-  "cap": "Color Doppler: dilated pampiniform veins around the left testis (varicocele)",
-  "credit": "Ravikanth R et al., Journal of medical ultrasound 2018, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6314089"
+  "cap": "Color Doppler: dilated veins of the pampiniform plexus (varicocele)",
+  "credit": "Arif C et al., Case Reports in Urology 2018, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6311255/"
  },
  "hernia": {
   "src": "img/hernia.jpg",
@@ -147,21 +147,21 @@ export const IMG = {
  },
  "prostatitis": {
   "src": "img/prostatitis.jpg",
-  "cap": "CT: prostatic abscess. In this patient biopsies later showed an underlying prostate cancer",
-  "credit": "Hafiani H et al., BMC urology 2025, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12023537"
+  "cap": "MRI: prostate abscess (red arrow) spreading outside the gland (blue arrow)",
+  "credit": "Rana N et al., Cureus 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12661608/"
  },
  "fournier": {
   "src": "img/fournier.jpg",
-  "cap": "Fournier gangrene of the scrotum at emergency debridement",
-  "credit": "Makino Y et al., Plastic and reconstructive surgery. Global open 2020, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7544251"
+  "cap": "CT: Fournier gangrene, swelling and gas (arrowheads) in the tissues of the scrotum, penis and perineum",
+  "credit": "Pistoia F et al., Journal of Clinical Medicine 2026, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13207358/"
  },
  "paraphimosis": {
   "src": "img/paraphimosis.jpg",
   "cap": "Paraphimosis: retracted foreskin trapped behind the glans with distal swelling",
-  "credit": "Kessler CS et al., The western journal of emergency medicine 2009, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2791735"
+  "credit": "Drvgaikwad, CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Paraphimosis.jpg"
  },
  "urethral": {
   "src": "img/urethral.jpg",
@@ -171,9 +171,9 @@ export const IMG = {
  },
  "penfx": {
   "src": "img/penfx.jpg",
-  "cap": "Surgery for penile fracture: repair of the tear in the corpus cavernosum",
-  "credit": "Lachkar S et al., IJU case reports 2024, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11531884"
+  "cap": "Penile fracture: swelling and bruising (\"eggplant\" deformity) from a tear in the corpus cavernosum",
+  "credit": "Gazzah W et al., International Journal of Surgery Case Reports 2024, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11033179/"
  },
  "dystocia": {
   "src": "img/dystocia.jpg",
@@ -189,9 +189,9 @@ export const IMG = {
  },
  "labour": {
   "src": "img/labour.jpg",
-  "cap": "Transvaginal ultrasound: measuring cervical length",
-  "credit": "Peixoto AB et al., Obstetrics & gynecology science 2016, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4958676"
+  "cap": "Transvaginal ultrasound: measuring cervical length (dotted line), 3.29 cm with a closed cervix",
+  "credit": "Huang JT et al., Diagnostics 2024, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674699/"
  },
  "infert": {
   "src": "img/infert.jpg",
@@ -201,9 +201,9 @@ export const IMG = {
  },
  "pid": {
   "src": "img/pid.jpg",
-  "cap": "Transvaginal ultrasound: hydrosalpinx beside the left ovary, a late result of PID",
-  "credit": "Na ED et al., Clinical and experimental reproductive medicine 2012, CC BY",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3548078"
+  "cap": "Transvaginal ultrasound: a swollen, folded tube filled with fluid or pus (hydrosalpinx or pyosalpinx), a result of PID",
+  "credit": "Patel RM et al., Cureus 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12832570/"
  },
  "abruption": {"src": "img/abruption.jpg", "cap": "Couvelaire uterus at cesarean: blood has tracked into the myometrium after a severe placental abruption", "credit": "Figueroa J et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12476899"},
  "preeclampsia": {"src": "img/preeclampsia.jpg", "cap": "MRI (FLAIR, DWI, ADC): posterior reversible encephalopathy (PRES) with vasogenic edema in severe pre-eclampsia", "credit": "Mai H et al., BMC pregnancy and childbirth 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8487467"},
@@ -212,11 +212,11 @@ export const IMG = {
  "gdm": {"src": "img/gdm.jpg", "cap": "Ultrasound in diabetic pregnancy: measuring fetal fat (subscapular, abdominal wall, thigh) and liver length, markers of macrosomia", "credit": "Stanirowski PJ et al., Diabetology & metabolic syndrome 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7893855"},
  "hg": {"src": "img/hg.jpg", "cap": "MRI FLAIR: medial thalamic hyperintensity of Wernicke encephalopathy after hyperemesis gravidarum", "credit": "Jdidia NB et al., The Pan African medical journal 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8817192"},
  "fibroids": {"src": "img/fibroids.jpg", "cap": "Cut surface of uterine leiomyomas: firm, whorled, well-circumscribed nodules", "credit": "Barry L et al., Case reports in endocrinology 2021, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8445707"},
- "pmb": {"src": "img/pmb.jpg", "cap": "Transvaginal ultrasound: thickened, heterogeneous endometrium with an endometrial tumor", "credit": "Siu WYS et al., World journal of clinical cases 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10424008"},
+ "pmb": {"src": "img/pmb.jpg", "cap": "Transvaginal ultrasound: endometrial cancer growing deep into the uterine wall", "credit": "Chacón E et al., Diagnostics 2023, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9914064/"},
  "cxca": {"src": "img/cxca.jpg", "cap": "MRI (T2 and diffusion): cervical cancer seen as an intermediate-signal mass in the cervix", "credit": "Jeong SY et al., Cancers 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8750208"},
- "bph": {"src": "img/bph.jpg", "cap": "Ultrasound: enlarged prostate median lobe bulging into the bladder (intravesical prostatic protrusion)", "credit": "Thekumpadam Puthenveetil R et al., Asian journal of urology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5730744"},
+ "bph": {"src": "img/bph.jpg", "cap": "MRI: giant prostate median lobe bulging up into the bladder", "credit": "Duijn M et al., Urology Case Reports 2022, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9272338/"},
  "prca": {"src": "img/prca.jpg", "cap": "Prostate cancer bone metastases: bone scan (A) and PSMA PET (B) with fused pelvic images (C, D)", "credit": "Uslu-Beşli L et al., Turkish journal of medical sciences 2019, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7350868"},
- "hypog": {"src": "img/hypog.jpg", "cap": "Karyotype 47,XXY: Klinefelter syndrome (the extra X is arrowed)", "credit": "Kang BS et al., Korean circulation journal 2012, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3438267"},
+ "hypog": {"src": "img/hypog.jpg", "cap": "Karyotype 47,XXY: Klinefelter syndrome (two X chromosomes and a Y)", "credit": "Nami-ja, Public domain", "page": "https://commons.wikimedia.org/wiki/File:Human_chromosomesXXY01.png"},
  "hydrocele": {"src": "img/hydrocele.jpg", "cap": "Large hydrocele: clinical view, the opened tunica vaginalis at surgery, and ultrasound of the anechoic fluid around the testis", "credit": "Korrapati B et al., Cureus 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11911711"},
  "chorio": {"src": "img/chorio.jpg", "cap": "Fetal membranes in chorioamnionitis (right) versus normal (left): neutrophils flooding the chorion and decidua", "credit": "Cappelletti M et al., Frontiers in immunology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7177011"},
  "pphhtn": {"src": "img/pph.jpg", "cap": "Balloon tamponade inside the uterus controlling postpartum hemorrhage", "credit": "Ida A et al., Case reports in obstetrics and gynecology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4410535"}

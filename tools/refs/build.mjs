@@ -27,9 +27,7 @@ function evalG(files) {
   return G;
 }
 // licences checked by hand on the source page where the stored credit did not name one (2026-12-10)
-const FIX = {
-  'musculoskeletal img/parts/oi-rhabdo.jpg': {credit: 'Salter B, Jessome M, Tarnopolsky M, Yousuf H, CMAJ 2022;194(7):E252-6, CC BY-NC-ND 4.0', lic: 'CC BY-NC-ND 4.0'},
-};
+const FIX = {};
 // Open-i gives MedPix teaching cases short ids that are not PubMed Central articles: link MedPix itself
 const fixPage = (page, credit) => /MedPix/i.test(credit) && /articles\/PMC\d{1,4}\/?$/.test(page) ? 'https://medpix.nlm.nih.gov/' : page.replace(/^https:\/\/www\.ncbi\.nlm\.nih\.gov\/pmc\/articles\/(PMC\d+)\/?$/, 'https://pmc.ncbi.nlm.nih.gov/articles/$1/');
 const out = {sims: NAME, img: [], lit: []};

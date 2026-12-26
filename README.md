@@ -6,7 +6,7 @@ The home page counts each simulator's cases and searches every case and structur
 
 - **Brain simulator** (stroke, hemorrhage, trauma and herniation, infection, MS, dementia): https://alexanderstruzyna.github.io/ANATOMY/brain-sim/ It is a single self-contained HTML file and runs fully offline in a desktop or mobile browser.
 
-- **Musculoskeletal injury simulator**: https://alexanderstruzyna.github.io/ANATOMY/musculoskeletal/ Full-body bones, muscles, tendons and ligaments with 212 searchable injury and disease scenarios, real published images (NLM Open-i, Creative Commons, credited in the app) and a build-your-own tool.
+- **Musculoskeletal injury simulator**: https://alexanderstruzyna.github.io/ANATOMY/musculoskeletal/ Full-body bones, muscles, tendons and ligaments with 212 searchable injury and disease scenarios, real published images (PubMed Central open-access articles, licenses that allow paid use, credited in the app) and a build-your-own tool.
 
 - **Heart simulator**: https://alexanderstruzyna.github.io/ANATOMY/heart/ Real 3D heart with a live ECG and haemodynamic monitor, 40 ICU cases with treatments and real case images, blood flow, cardioversion, a medications tab, open heart surgery and CABG, solid cutaways, conduction system, lines, drains and devices.
 - **Lung and ventilator simulator**: https://alexanderstruzyna.github.io/ANATOMY/lungs/ Real 3D lungs that breathe, a live monitor and a working ventilator (modes, waveforms and loops, holds, alarms, ABGs), 36 ICU lung cases with treatments, a Treat game with three difficulty levels, CT-style slices, chest drains, tubes and lines.

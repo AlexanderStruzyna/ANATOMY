@@ -10,7 +10,7 @@ import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=405';
 import {IMG, imgKey, imgFits} from './images.js?v=282';
 import {TXG} from './txguide.js?v=405';
 import {txPic} from './txpics.js?v=282';
-import {OIPIC} from './oipics.js?v=462';
+import {OIPIC} from './oipics.js?v=477';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
@@ -226,9 +226,8 @@ function renderInset() {
   if (cur.k === 'photo') { const P = OIPIC[s.id] || []; const j = Math.min(I.pi || 0, P.length - 1); const im = P[j];
     el.querySelector('.ins-tabs').innerHTML = I.list.map((x, i) => `<button data-ins="${i}" aria-pressed="${i === I.i}">${esc(tabN(x))}</button>`).join('') + `<button class="x" data-ins="x" aria-label="Hide close-up">×</button>`;
     el.querySelector('.ins-mode').innerHTML = P.length > 1 ? `<button data-pg="-1" aria-label="Previous image">‹</button><span class="pg">${j + 1} of ${P.length}</span><button data-pg="1" aria-label="Next image">›</button><button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>` : `<button data-big="1">${el.classList.contains('big') ? 'Smaller' : 'Enlarge'}</button>`;
-    const pos = im.H > im.h ? im.y / (im.H - im.h) * 100 : 0; // one picture sheet per condition; show this tile
-    el.querySelector('.ins-svg').innerHTML = `<div class="oi" role="img" aria-label="${esc(im.d)}"><div class="oit" style="--r:${(512 / im.h).toFixed(4)};aspect-ratio:512/${im.h};background-image:url('${esc(im.src)}');background-position:0 ${pos.toFixed(3)}%"></div></div>`;
-    el.querySelector('.ins-cap').innerHTML = `${im.what ? `<b>${esc(im.what)}.</b> ` : ''}${esc(im.d)} <span class="credit">Source: ${esc(im.a)}. <i>${esc(im.j)}</i>. <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}</a>, via NLM Open-i.</span>`;
+    el.querySelector('.ins-svg').innerHTML = `<div class="oi" role="img" aria-label="${esc(im.d)}"><div class="oit" style="--r:${(im.w / im.h).toFixed(4)};aspect-ratio:${im.w}/${im.h};background-image:url('${esc(im.src)}')"></div></div>`;
+    el.querySelector('.ins-cap').innerHTML = `${im.what ? `<b>${esc(im.what)}.</b> ` : ''}${esc(im.d)} <span class="credit">Source: ${esc(im.a)}. <i>${esc(im.j)}</i>. <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}</a>.</span>`;
     el.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { I.pi = (j + +b.dataset.pg + P.length) % P.length; renderInset(); });
     el.querySelectorAll('[data-big]').forEach(b => b.onclick = () => { el.classList.toggle('big'); renderInset(); });
     el.querySelector('.ins-svg .oi').onclick = () => { el.classList.toggle('big'); renderInset(); };

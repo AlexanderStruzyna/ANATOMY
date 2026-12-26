@@ -7,11 +7,11 @@ import {AXES, axisByKey} from './axes.js?v=384';
 import {CASES, CASE_GROUPS, caseById} from './cases.js?v=475';
 import {TX, TX_CATS} from './tx.js?v=395';
 import {QB} from './qbank.js?v=384';
-import {IMG, GIMG} from './images.js?v=462';
+import {IMG, GIMG} from './images.js?v=477';
 import {FX, mergeFX} from './casefx.js?v=384';
 import {mountScene} from './cellanim.js?v=384';
 import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=384';
-import {CIMG} from './cellimgs.js?v=384';
+import {CIMG} from './cellimgs.js?v=477';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
