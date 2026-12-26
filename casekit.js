@@ -105,7 +105,7 @@
   // -> {draw(ctx, W, H), A (the anchor points the drawing returned, for numbered marks), ratio, M(key | [x, y], name, text)}
   function pic(kind, seed, fn, o = {}) {
     const I = window.CASEIMG, h = o.h || 360, RS = window.RealScan, real = !!(RS && RS.ready); let A = {};
-    try { const cv = document.createElement('canvas'); cv.width = 640; cv.height = 360; A = fn(cv.getContext('2d')) || {}; } catch (e) { console.error(e); }
+    try { const cv = document.createElement('canvas'); cv.width = 640; cv.height = h; const k = cv.getContext('2d'); if (h !== 360) k.scale(1, h / 360); A = fn(k) || {}; } catch (e) { console.error(e); }
     const tags = c => { if (o.a) I.txt(c, o.a, 10, 26, {w: 700}); if (o.b) I.txt(c, o.b, 630, 26, {align: 'right', color: '#ffe08a'}); if (o.rl) { I.txt(c, 'R', 10, h - 8, {color: '#9fd6ff'}); I.txt(c, 'L', 630, h - 8, {align: 'right', color: '#9fd6ff'}); } };
     // the marks were placed on the picture as it was then (a real slice, or the drawing while the slices load), so the picture keeps that kind
     const pinned = f => { if (RS) RS.pin = real; try { f(); } finally { if (RS) RS.pin = null; } };

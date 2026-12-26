@@ -1,6 +1,7 @@
 // Whole-patient simulator: what a test step shows beyond one line. How to read the test, this patient's numbers as a
 // table, and the pictures (scan.js) made from this patient's own body at this step.
 import {xray, ct, us} from './scan.js?v=484';
+import {film, limb, trunk, bodyReady} from './realpix.js?v=485';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const READ = {
@@ -69,15 +70,20 @@ export function pictures(id, st, S, sc, host) {
   const s = st.s, M = marksOf(S, sc, s), xm = M.filter(m => m.bone || (m.coll && !/abdomen/i.test(m.n))), figs = [], probs = (st.res || []).map(r => r.p).filter(Boolean);
   const lvl = pid => { const m = M.find(m => m.own === pid); return m ? m.at : null; };
   const axial = (y, name, o) => { const head = y > 143, cv = ct(S, {axis: 'y', at: y, cx: 0, cz: head ? 9 : 9.5, half: head ? 11.5 : y > 136 ? 13 : 19}, M, o); figs.push(fig(cv, `Cut across the body ${name}, seen from the feet.`, o && o.plain ? 'CT, no contrast' : 'CT')); };
-  if (id === 'cxr') figs.push(fig(xray(S, {x0: -21, x1: 21, y0: 99, y1: 143}, xm), 'Front view, lying down.', 'Chest X-ray'));
+  const T = cv => cv.added ? ' Real scan, finding added.' : ' Real scan.', f0 = film(id, s, sc);
+  if (f0) figs.push(fig(f0, (id === 'cxr' ? 'Front view, lying down.' : 'Front view.') + T(f0), id === 'cxr' ? 'Chest X-ray' : 'Pelvis X-ray'));
+  else if (id === 'cxr') figs.push(fig(xray(S, {x0: -21, x1: 21, y0: 99, y1: 143}, xm), 'Front view, lying down.', 'Chest X-ray'));
   else if (id === 'pxr') figs.push(fig(xray(S, {x0: -21, x1: 21, y0: 66, y1: 102}, xm), 'Front view.', 'Pelvis X-ray'));
-  else if (id === 'xr') { const done = []; for (const m of M.filter(m => m.bone && (m.at[1] < 96 || Math.abs(m.at[0]) > 14))) { if (done.some(d => Math.abs(d[0] - m.at[0]) < 12 && Math.abs(d[1] - m.at[1]) < 20)) continue; done.push(m.at); if (done.length > 3) break; figs.push(fig(xray(S, {x0: m.at[0] - 12, x1: m.at[0] + 12, y0: m.at[1] - 21, y1: m.at[1] + 21}, xm), 'Front view of the injured limb.', 'X-ray')); } }
+  else if (id === 'xr') { const done = [], own = [], bones = M.filter(m => m.bone && (m.at[1] < 96 || Math.abs(m.at[0]) > 14)); for (const m of bones) { if (own.includes(m.own)) continue; const rl = limb(m, s, sc); if (!rl) continue; own.push(m.own); done.push(m.at); figs.push(fig(rl, `Front view of the ${rl.side === 'R' ? 'right' : 'left'} ${/shin/.test(rl.marks[0]) ? 'lower leg' : 'thigh'}.` + T(rl), 'X-ray')); }
+    for (const m of bones) { if (own.includes(m.own) || own.length && m.own === 'pelvis') continue; if (done.some(d => Math.abs(d[0] - m.at[0]) < 12 && Math.abs(d[1] - m.at[1]) < 20)) continue; done.push(m.at); if (done.length > 3) break; figs.push(fig(xray(S, {x0: m.at[0] - 12, x1: m.at[0] + 12, y0: m.at[1] - 21, y1: m.at[1] + 21}, xm), 'Front view of the injured limb.', 'X-ray')); } }
   else if (id === 'cthead' || id === 'cthead2') { const a = HEADP.map(lvl).find(Boolean), y = a ? Math.max(148, Math.min(161, a[1])) : 156, rl = headReal(sc, s); if (rl) figs.push(fig(rl, 'Axial slice, seen from the feet. ' + (headProbs(s).length ? 'Real scan, finding added.' : 'Real scan.'), 'CT, no contrast')); else axial(y, 'through the injury', {plain: 1}); if (!rl) axial(y >= 157 ? y - 5 : y + 4, y >= 157 ? 'lower, at the fluid spaces' : 'higher, toward the top of the head', {plain: 1}); const cv = ct(S, {axis: 'z', at: a ? Math.max(2, Math.min(16, a[2])) : 9, x0: -11.5, x1: 11.5, y0: 142, y1: 166}, M.map(m => ({...m, tol: 4})), {plain: 1}); figs.push(fig(cv, 'Cut from ear to ear through this patient’s own 3D body, seen from the front.', 'CT, no contrast')); }
   else if (id === 'ctpan' || id === 'cta') {
-    const z = (probs.map(lvl).find(a => a && a[1] < 143) || [0, 0, 9.5])[2]; figs.push(fig(ct(S, {axis: 'z', at: Math.max(4, Math.min(14, z)), ...TORSO}, M.map(m => ({...m, tol: 5}))), 'Cut from side to side through the whole trunk, seen from the front.', 'CT with contrast'));
-    const lv = []; for (const pid of [...probs, ...s.probs.filter(p => !p.gone).map(p => p.id)]) { const a = lvl(pid); if (!a || a[1] < 66 || lv.some(y => Math.abs(y - a[1]) < 4)) continue; lv.push(a[1]); if (lv.length >= 4) break; }
+    // real slices first, one for each region that is hurt; the cut through the 3D body then maps them on this patient
+    const rl = trunk(s, sc, id) || [], hd = headProbs(s), hr = hd.length && headReal(sc, s); if (hr) figs.push(fig(hr, 'Slice through the head, seen from the feet. Real scan, finding added.', 'CT, no contrast')); for (const [cv, cap] of rl) figs.push(fig(cv, cap.replace(/^(Slice through [^,.]*)/, '$1, seen from the feet') + T(cv), 'CT with contrast'));
+    const z = (probs.map(lvl).find(a => a && a[1] < 143) || [0, 0, 9.5])[2]; figs.push(fig(ct(S, {axis: 'z', at: Math.max(4, Math.min(14, z)), ...TORSO}, M.map(m => ({...m, tol: 5}))), 'Cut from side to side through the whole trunk of this patient’s own 3D body, seen from the front.', 'CT with contrast'));
+    const lv = []; for (const pid of [...probs, ...s.probs.filter(p => !p.gone).map(p => p.id)]) { const a = lvl(pid); if (rl.length && a && a[1] < 134 && a[1] > 66 && !s.probs.some(p => p.id === pid && /^(preg|abruption|ur)$/.test(p.id)) || hr && a && a[1] > 143) continue; if (!a || a[1] < 66 || lv.some(y => Math.abs(y - a[1]) < 4)) continue; lv.push(a[1]); if (lv.length >= 4) break; }
     for (const y of lv) axial(y, y > 143 ? 'through the head' : y > 136 ? 'through the neck' : y > 113 ? 'through the chest' : y > 92 ? 'through the upper abdomen' : y > 84 ? 'through the lower abdomen' : 'through the pelvis');
-    if (!lv.length) axial(109, 'through the upper abdomen');
+    if (!lv.length && !rl.length && !hr) axial(109, 'through the upper abdomen');
   }
   else if (id === 'fast' || id === 'echo') {
     const wins = id === 'fast' ? [['Right upper abdomen: liver and right kidney', {axis: 'z', at: 6.5, cx: -10.5, cy: 107, half: 11, rot: 1}], ['Left upper abdomen: spleen and left kidney', {axis: 'z', at: 6.5, cx: 10.5, cy: 109, half: 11, rot: -1}], ['Pelvis: just above the bladder', {axis: 'y', at: 85, cx: 0, cz: 8, half: 10}], ['Heart and the sac around it', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}]] : [['Heart, cut across', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}], ['Heart, cut front to back', {axis: 'z', at: 12, cx: 2, cy: 123, half: 10}]];
@@ -85,7 +91,9 @@ export function pictures(id, st, S, sc, host) {
   }
   else if (id === 'ecg') figs.push(fig(ecgStrip(st.o), 'Lead II on top, chest lead V2 below. Small squares are 0.04 seconds.', 'ECG'));
   host.replaceChildren(...figs);
-  if (/^cthead/.test(id) && RS() && RS().loadHead && !headReady() && headProbs(s).length < 2 && !host._wait) { host._wait = 1; RS().loadHead().then(() => { host._wait = 0; if (headReady() && host.isConnected && host.firstChild === figs[0]) pictures(id, st, S, sc, host); }); }
+  // the real scans load on first use: draw again once they are here
+  const need = []; if (/^ct/.test(id) && headProbs(s).length < 2 && (/^cthead/.test(id) || headProbs(s).length) && !headReady() && RS() && RS().loadHead) need.push(RS().loadHead()); if (/^(cxr|pxr|xr|ctpan|cta)$/.test(id) && !bodyReady() && RS() && RS().trunk) need.push(RS().load());
+  if (need.length && !host._wait) { host._wait = 1; Promise.all(need).then(() => { host._wait = 0; if ((headReady() || bodyReady()) && host.isConnected && host.firstChild === figs[0]) pictures(id, st, S, sc, host); }).catch(() => { host._wait = 0; }); }
   return figs.length;
 }
 export const hasPictures = id => ['cxr', 'pxr', 'xr', 'cthead', 'cthead2', 'ctpan', 'cta', 'fast', 'echo', 'ecg'].includes(id);

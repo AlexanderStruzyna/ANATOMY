@@ -41,6 +41,7 @@ window.GICUT = (() => {
 
   // ---------- CT across the belly ----------
   function ctAx(c, o = {}) {
+    const F = window.RealScan && window.RealScan.ctax && window.RealScan.ctax(c, o); if (F) return F;   // a real slice with the findings added
     const A = {}, r = rng(o.seed || 'c'), fat = 52;
     el(c, 320, 185, 196, 138, fat, 0, 150, 3); el(c, 320, 185, 176, 120, 112); el(c, 320, 183, 164, 109, fat);
     el(c, 320, 272, 32, 25, 226, 0, 250, 3); poly(c, [[303, 292], [337, 292], [346, 310], [320, 326], [294, 310]], 216); el(c, 320, 302, 9, 7, 66);
@@ -92,6 +93,7 @@ window.GICUT = (() => {
 
   // ---------- plain abdominal X-ray ----------
   function axr(c, o = {}) {
+    const F = window.RealScan && window.RealScan.axr && window.RealScan.axr(c, o); if (F) return F;
     const A = {}, r = rng(o.seed || 'x'), K = o.kind || 'normal';
     const body = c.createLinearGradient(140, 0, 500, 0); body.addColorStop(0, gy(30)); body.addColorStop(0.2, gy(78)); body.addColorStop(0.5, gy(96)); body.addColorStop(0.8, gy(78)); body.addColorStop(1, gy(30)); c.fillStyle = body; c.fillRect(150, 0, 340, 360);
     c.save(); c.shadowBlur = 6; c.shadowColor = gy(150);
