@@ -8,7 +8,7 @@
 // Needs Playwright (preinstalled in the cloud sessions: NODE_PATH=$(npm root -g)). Re-run after adding cases or parts.
 const {chromium} = require('playwright');
 const fs = require('fs');
-const SIMS = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive', 'surgery', 'senses'];
+const SIMS = ['brain-sim', 'heart', 'lungs', 'renal', 'blood', 'nervous-system', 'vascular', 'digestive', 'endocrine', 'musculoskeletal', 'reproductive', 'surgery', 'senses', 'whole'];
 (async () => {
   const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
   const out = {}, find = {}, only = process.argv.slice(2);

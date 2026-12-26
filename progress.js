@@ -9,7 +9,7 @@
 // 16 days); a wrong one sends it back to box 0. Answers here also count in the simulator's own exam stats.
 (() => {
   const SIMS = {'brain-sim': ['🧠', 'Brain'], heart: ['🫀', 'Heart'], lungs: ['🫁', 'Lungs and ventilator'], renal: ['🫘', 'Kidney and urinary'], blood: ['🧪', 'Blood and labs'],
-    'nervous-system': ['⚡', 'Nervous system'], vascular: ['🩸', 'Vascular'], digestive: ['🍽️', 'Digestive'], endocrine: ['🦋', 'Endocrine'], musculoskeletal: ['🦴', 'Musculoskeletal'], reproductive: ['🤰', 'Reproductive'], surgery: ['🔪', 'Surgery'], senses: ['👁️', 'Skin, eyes and ENT']};
+    'nervous-system': ['⚡', 'Nervous system'], vascular: ['🩸', 'Vascular'], digestive: ['🍽️', 'Digestive'], endocrine: ['🦋', 'Endocrine'], musculoskeletal: ['🦴', 'Musculoskeletal'], reproductive: ['🤰', 'Reproductive'], surgery: ['🔪', 'Surgery'], senses: ['👁️', 'Skin, eyes and ENT'], whole: ['🧍', 'Whole patient']};
   const GAP = [0, 1, 3, 7, 16], DAY = 864e5, SRK = 'examx:srs', L = 'ABCD';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (_) { return null; } };

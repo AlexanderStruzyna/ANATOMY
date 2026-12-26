@@ -133,3 +133,15 @@ effusion, pneumonia, ARDS, asthma and COPD). Check with `/mnt/project-files/case
 
 ### Brain: non-injury builder
 `brain-sim/nibuild.js` (loaded after `mixui.js`) adds a second builder under the injury builder in the Cases tab: 10 problems (7 tumors, bacterial meningitis, HSV encephalitis, acute hydrocephalus) at 3 stages. A build calls `start()` with the engine's own preset (found by id in `PRE`) and `setT()` to the stage; lesion places are fixed by the engine. Link `?nib=<problem>.<0-2>`, test hook `window.NIBUILD`.
+
+## Whole-patient simulator (whole/)
+Many problems in one body. Nothing in a case is scripted: a case is only a patient plus a list of problems, and everything shown is worked out from that.
+- `engine.js`: one shared physiology (`WB.start`, `WB.run`, `WB.give`, `WB.stop`): blood volume, heart, vessels, lungs, skull, kidneys, clotting, temperature. Plain script, also runs in node.
+- `lib-trauma.js`, `lib-med.js`: the problems (`WB.P`, added with `add(id, {...})`): names, aliases for the builder, options, `init`, `fx` (what it does to the shared numbers each step), `vis` (what is drawn on the body), `view`, labels, findings, tests, and `tx` = `[[treatment id, phase 0-4, note]]`. `chronic: 1` marks a long-term condition.
+- `tx.js`: treatments and tests (`WB.T`): effects, duration, devices drawn, `warn(s)` for this patient.
+- `sim.js`: `WB.RULES` (system to system interactions, each with a test on the state), `WB.no` / `WB.unneeded` (when a usual treatment is wrong or not needed in this patient), `WB.plan`, `WB.walk(case)` (the ideal plan run through the engine: the steps of Step by step), `WB.scene(s)` (state to pictures).
+- `cases.js`: `WB.CASES` `{id, g, n, pt, who, hx, pr, t}` and `WB.GROUPS`. Adding a case = adding one entry; check it with a node sweep (walk every case, no arrest, no NaN).
+- `body.js` (tissue shaders), `stage.js` (scene, views, layers, labels, picking), `fx.js` (injuries, blood, air, devices), `monitor.js` (bedside monitor), `ui.js` (page, cases, step player), `ui2.js` (Explore, Build, Systems map, Treat, About), `info.js` (part cards), `qx.js` (questions).
+- Body model: `node tools/whole/build.mjs` writes `whole/body.mpk` + `body.json` from the BodyParts3D meshes (89 parts). Coordinates are cm, y up, +x is the patient's LEFT.
+- Stage is padded on the right for the monitor (`S.pad(px)`); on phones the monitor is a strip of numbers on top.
+- After adding cases: `node tools/crosslink/build-index.js whole`, update the home card count.
