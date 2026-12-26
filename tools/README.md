@@ -149,3 +149,6 @@ Many problems in one body. Nothing in a case is scripted: a case is only a patie
 - Body model: `node tools/whole/build.mjs` writes `whole/body.mpk` + `body.json` from the BodyParts3D meshes (89 parts). Coordinates are cm, y up, +x is the patient's LEFT.
 - Stage is padded on the right for the monitor (`S.pad(px)`); on phones the monitor is a strip of numbers on top.
 - After adding cases: `node tools/crosslink/build-index.js whole`, update the home card count.
+
+## Step by step scenes per case (casescn.js)
+Blood, digestive, endocrine and renal pick the "What goes wrong" pictures and the "Inside the cells" treatment from the table in `casescn.js` (format in its header), or from the case's own `sc`. A case with no line gets a drawn mechanism picture and no scene. Add a line for each new case, and use the star only when the scene's treatment is right for that case.
