@@ -164,12 +164,12 @@
     if (G.lab) { G.label(500, 160, p.h || 'Hormone in the blood', 500, 80, {}); G.title(p.title || (hi ? 'Too much hormone: every target cell is pushed too hard' : 'Too little hormone: the target cells lose their signal and slow down')); }
   };
   M.metabolic = (G, p) => { BG(G, '#141a20', '#05080b');
-    const f = G.k(.5, 5), ion = p.ion || 'H';
+    const f = G.k(.5, 5), ion = p.ion || 'H', low = p.low;   // low: the level falls instead of rising
     G.cell(500, 320, 300, 200, {fill: '#c09090', edge: '#7a4a4a', org: 8, seed: 3});
     G.membrane(200, 120, 800, 120, {th: 24});
-    G.swarm(10 + Math.round(30 * f), 3, 60, 20, 880, 80, (x, y, i) => G.ion(x, y, p.sym || (ion === 'H' ? 'H⁺' : ion), ion === 'K' ? '#b07aff' : ion === 'Na' ? '#ffd34a' : ion === 'Ca' ? '#e0e0e0' : '#ff6a5a', 9), 10);
+    G.swarm(low ? Math.round(34 - 28 * f) : 10 + Math.round(30 * f), 3, 60, 20, 880, 80, (x, y, i) => G.ion(x, y, p.sym || (ion === 'H' ? 'H⁺' : ion), ion === 'K' ? '#b07aff' : ion === 'Na' ? '#ffd34a' : ion === 'Ca' ? '#e0e0e0' : '#ff6a5a', 9), 10);
     G.swarm(8, 5, 300, 220, 400, 200, (x, y) => G.ion(x, y, p.sym || (ion === 'H' ? 'H⁺' : ion), ion === 'K' ? '#b07aff' : '#ffd34a', 8), 6);
-    G.bar(900, 140, 34, 200, .3 + .6 * f, '#ff6a5a', p.gauge || (ion === 'H' ? 'Acid' : ion));
+    G.bar(900, 140, 34, 200, low ? .7 - .55 * f : .3 + .6 * f, low ? '#5fa0ff' : '#ff6a5a', p.gauge || (ion === 'H' ? 'Acid' : ion));
     if (G.lab) { G.title(p.title || 'The chemistry of the blood drifts off: the cells, nerves and heart all feel it'); }
   };
   M.toxin = (G, p) => { BG(G, '#18171a', '#060608');
@@ -622,6 +622,8 @@
     const raw = cfg.get(id); if (!raw) return null;
     let c; try { c = cfg.norm(raw); } catch (e) { console.warn('walkgen norm', e); return null; }
     if (!c) return null;
+    // casescn.js names the scenes of every case; where a simulator has that table, a case without a line gets no scene (never a keyword guess)
+    const tbl = (window.CASE_SCN || {})[cfg.sim]; if (tbl && !c.sc) c.sc = tbl[c.id || id] || tbl[raw.base] || {s: [], tx: 0};
     const text = [c.title, c.story, c.mech, (c.find || []).join(' '), (c.signs || []).join(' ')].join(' ');
     const mt = c.mechKind || c.sc?.k || mechOf([c.title, c.mech].join(' ')) , v = c.v || {};
     const hasV = v.hr != null || v.sbp != null;
@@ -636,15 +638,15 @@
     const healS = c.sc ? null : sc.find(s => /heal|remodel|recover/i.test(s.title)), sc2 = c.mechKind ? [] : sc.filter(s => s !== healS);
     // a case can name its own scenes: sc = {s: [cell scene id or null, organ scene id], k: mechanism kind, tx: 0 = leave out the scene's treatment,
     // p: {title, lb: [labels], what, gland, target, h, gauge, dir} = the case's own words on the mechanism picture}
-    const own = c.sc && c.sc.s, cellS = own ? sceneById(own[0]) : sc2.find(s => s.lv === 'Cell') || sc2[0], orgS = own ? sceneById(own[1]) : sc2.find(s => s !== cellS && s.lv !== 'Cell') || (sc2[1] !== cellS ? sc2[1] : null);
+    const own = c.sc && c.sc.s, rng = c.sc?.r || [], cellS = own ? sceneById(own[0]) : sc2.find(s => s.lv === 'Cell') || sc2[0], orgS = own ? sceneById(own[1]) : sc2.find(s => s !== cellS && s.lv !== 'Cell') || (sc2[1] !== cellS ? sc2[1] : null);
     const mp = {m: mt, ion: ionOf(text), dir: /hypo|deficien|insufficien|failure|low |too little|addison|myxedema|destroyed|after (thyroid|adrenal)|removed/i.test(c.title + ' ' + c.mech) ? 'low' : 'high',
       fluid: /urin|ureter|bladder|kidney|renal|prostat/i.test(text) ? 'urine' : /bile|biliar|gallbladder|cholang|jaund/i.test(text) ? 'bile' : null, stone: /stone|calcul/i.test(text), ...(c.sc?.p || {})};
     const half = Math.max(1, Math.ceil(ms.length / 2));
     const cellD = esc(ms.slice(0, half).join(' ') || c.mech || c.title), orgD = esc(ms.slice(half).join(' ') || (c.find || []).slice(0, 2).join('. '));
-    if (cellS) { const n = cellS.steps.length; steps.push({t: 'What goes wrong: ' + short(cellS.title, 60), lv: cellS.lv === 'Cell' ? 'Cell level' : cellS.lv + ' level', anim: 'scene', p: {id: cellS.id, from: 0, to: Math.max(0, Math.min(n - 1, Math.ceil(n * .6) - 1))}, d: cellD, sy: {k: 'cause'}}); }
+    if (cellS) { const n = cellS.steps.length; steps.push({t: 'What goes wrong: ' + short(cellS.title, 60), lv: cellS.lv === 'Cell' ? 'Cell level' : cellS.lv + ' level', anim: 'scene', p: {id: cellS.id, from: rng[0]?.[0] ?? 0, to: rng[0]?.[1] ?? Math.max(0, Math.min(n - 1, Math.ceil(n * .6) - 1))}, d: cellD, sy: {k: 'cause'}}); }
     else steps.push({t: 'What goes wrong', lv: 'Cell level', anim: 'mech', p: {...mp}, d: cellD, sy: {k: 'cause'}});
-    if (orgS) steps.push({t: 'How it spreads: ' + short(orgS.title, 60), lv: orgS.lv + ' level', anim: 'scene', p: {id: orgS.id, from: 0}, d: orgD, sy: {k: 'organ'}});
-    else if (cellS && cellS.steps.length > 2) steps.push({t: 'How it spreads', lv: 'Tissue level', anim: 'scene', p: {id: cellS.id, from: Math.ceil(cellS.steps.length * .6) - 1}, d: orgD, sy: {k: 'organ'}});
+    if (orgS) steps.push({t: 'How it spreads: ' + short(orgS.title, 60), lv: orgS.lv + ' level', anim: 'scene', p: {id: orgS.id, from: rng[1]?.[0] ?? 0, to: rng[1]?.[1]}, d: orgD, sy: {k: 'organ'}});
+    else if (cellS && cellS.steps.length > 2 && !rng[0]) steps.push({t: 'How it spreads', lv: 'Tissue level', anim: 'scene', p: {id: cellS.id, from: Math.ceil(cellS.steps.length * .6) - 1}, d: orgD, sy: {k: 'organ'}});
     else steps.push({t: 'Where it shows up', lv: 'Organ level', anim: 'body', p: {where: c.where || whereOf(c.title + ' ' + c.mech), side: c.side, lines: (c.find?.length ? c.find : c.signs || []).slice(0, 4), title: short(c.title, 80) + ': where it is and what it causes'}, d: orgD, sy: {k: 'organ'}});
     // 4 the body's reaction, when the numbers show it
     if (hasV && (distress || v.temp >= 38 || v.hr > 100)) {

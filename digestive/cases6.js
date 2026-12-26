@@ -26,7 +26,7 @@ export const MORE6 = [
     pearl:'Raised bilirubin is only half a result. Ask for the split: all indirect with normal enzymes and normal blood count is Gilbert syndrome.',
     tx:{steps:[['lft'], ['labs'], ['reassure']], harm:{ercp:'The ducts are normal; ERCP risks pancreatitis for nothing.', pred:'No inflammation to treat.', udca:'No bile flow problem to treat.'}}},
 
-  {id:'lactose', sc:{s:['villus'], k:'metabolic', p:{gauge:'Gas and water', sym:'L'}}, g:'Inflammation and infection', n:'Bloating and loose stools after dairy: lactose intolerance', sum:'Gas, cramps and watery stool 30 minutes to 2 hours after milk, with normal weight and blood tests.',
+  {id:'lactose', sc:{s:['villus'], tx:0, k:'metabolic', p:{gauge:'Gas and water', sym:'L'}}, g:'Inflammation and infection', n:'Bloating and loose stools after dairy: lactose intolerance', sum:'Gas, cramps and watery stool 30 minutes to 2 hours after milk, with normal weight and blood tests.',
     story:'24-year-old woman (graduate student from Taipei) has had a year of bloating, rumbling and loose stools, worst after lattes and ice cream, never at night. Weight is steady. Yogurt and hard cheese are fine. Blood count, tissue transglutaminase IgA and stool calprotectin are normal.',
     v:v({hr:72, sbp:112, dbp:70}), g2:{hr:70}, lab:{Hb:'13.4 g/dL', 'tTG-IgA':'negative', Calprotectin:'22 µg/g', CRP:'under 3 mg/L'},
     fx:[{from:'ile', to:'tc', type:8, amt:0.6}], view:'sb', hl:['Jejunum', 'Ileum', 'Cecum'], img:'',
@@ -36,7 +36,7 @@ export const MORE6 = [
     pearl:'Intolerance is an enzyme running short; allergy is the immune system. Hives, wheeze or swelling after milk is not this.',
     tx:{steps:[['breath', 'lft'], ['lactfree'], ['lactase']], harm:{abx:'No infection.', budes:'No inflammation to treat.', tpn:'She absorbs everything else normally.'}}},
 
-  {id:'sibo', sc:{s:['villus'], k:'infect'}, g:'Inflammation and infection', n:'Bloating, B12 deficiency and scleroderma: bacterial overgrowth', sum:'Slow small bowel lets colon bacteria move in, eat the B12 and break up the bile.',
+  {id:'sibo', sc:{s:['villus'], tx:0, k:'infect'}, g:'Inflammation and infection', n:'Bloating, B12 deficiency and scleroderma: bacterial overgrowth', sum:'Slow small bowel lets colon bacteria move in, eat the B12 and break up the bile.',
     story:'62-year-old woman (retired court reporter) with systemic sclerosis has had 8 months of bloating within an hour of eating, pale greasy stools and an 8 kg weight loss. She takes omeprazole. Hemoglobin 10.6, MCV 104, B12 140 pg/mL, but folate is HIGH. Glucose breath test: hydrogen rises 34 parts per million at 45 minutes.',
     v:v({hr:88, sbp:108, dbp:64}), g2:{hr:78, sbp:114}, lab:{Hb:'10.6 g/dL', MCV:'104', B12:'140 pg/mL', Folate:'over 20 ng/mL', Albumin:'3.1 g/dL'},
     fx:[{from:'d3', to:'ile', type:1, amt:0.6}, {from:'jej', to:'ile', type:8, amt:0.7}], view:'sb', hl:['Jejunum', 'Ileum'], img:'',
@@ -46,7 +46,7 @@ export const MORE6 = [
     pearl:'Low B12 with HIGH folate: bacteria are living where they should not.',
     tx:{steps:[['breath'], ['rifax'], ['b12'], ['metoclo']], harm:{lopera:'Slowing an already slow bowel feeds the overgrowth.', ppi:'Less acid lets more bacteria survive into the small bowel.', nsaid:'NSAIDs add small bowel ulcers and strictures.'}}},
 
-  {id:'giardia', sc:{s:['villus'], k:'inflam'}, g:'Inflammation and infection', n:'Greasy diarrhea after a backpacking trip: Giardia', sum:'Three weeks of foul, floating stools and sulfur burps after drinking from a stream.',
+  {id:'giardia', sc:{s:['villus'], tx:0, k:'inflam'}, g:'Inflammation and infection', n:'Greasy diarrhea after a backpacking trip: Giardia', sum:'Three weeks of foul, floating stools and sulfur burps after drinking from a stream.',
     story:'33-year-old woman (park ranger) drank untreated stream water on a hike. Ten days later she developed watery, then pale, greasy, foul stools, cramps and burps that smell of rotten eggs. It has lasted 3 weeks and she has lost 4 kg. No blood, no fever. Stool antigen test: Giardia positive.',
     v:v({hr:84, sbp:112, dbp:68}), g2:{hr:74}, lab:{'Stool antigen':'Giardia positive', WBC:'7.2', Eosinophils:'normal', K:'3.5 mEq/L'},
     fx:[{from:'d1', to:'jej', type:2, amt:0.45}, {from:'jej', to:'ile', type:8, amt:0.4}], view:'duo', hl:['Duodenum D2 (descending)', 'Jejunum'], img:'',
@@ -77,7 +77,7 @@ export const MORE6 = [
     pearl:'Obstruction in a thin older woman with no scars on her belly: look below the groin crease.',
     tx:{steps:[['fluids'], ['ngt'], ['ctap'], ['abx'], ['hernia']], harm:{reduce:'Dead bowel pushed back into the belly perforates out of sight.', metoclo:'A prokinetic against a complete block causes pain and perforation.', wtloss:'Not a weight problem; she needs surgery today.'}}},
 
-  {id:'shortbowel', sc:{s:['villus'], k:'metabolic'}, g:'Tubes and nutrition', n:'High-output stoma after losing most of the small bowel: short bowel syndrome', sum:'Four liters a day out of a jejunostomy; the more water he drinks, the drier he gets.',
+  {id:'shortbowel', sc:{s:['villus'], tx:0, k:'metabolic'}, g:'Tubes and nutrition', n:'High-output stoma after losing most of the small bowel: short bowel syndrome', sum:'Four liters a day out of a jejunostomy; the more water he drinks, the drier he gets.',
     story:'49-year-old man (bus mechanic) lost all but 85 cm of small bowel to a clot in the mesenteric artery 5 weeks ago and has an end jejunostomy. The bag fills with 4 L a day. He is thirsty and drinks water and juice all day, yet he is dizzy, cramps, and passes little urine. BP 92/54. Magnesium 1.0, urine sodium under 10.',
     v:v({hr:112, sbp:92, dbp:54, rr:18}), g2:{hr:82, sbp:116, dbp:70}, lab:{Na:'130', K:'3.0 mEq/L', Mg:'1.0 mg/dL', Cr:'2.1 mg/dL', 'Urine Na':'under 10 mEq/L'},
     fx:[{from:0.4, to:'ile', type:3, amt:0.25}], view:'sb', hl:['Jejunum'], keys:['Superior mesenteric artery'], img:'',
@@ -98,7 +98,7 @@ export const MORE6 = [
     tx:{steps:[['a1level'], ['fib'], ['augment'], ['serol']], harm:{pred:'Steroids do not free the trapped protein.', nsaid:'NSAIDs risk bleeding and kidney injury with cirrhosis.', venesect:'That is for iron overload.'}}},
 
   // ---------------- newborn and child ----------------
-  {id:'intussus', sc:{s:['sbo'], k:'obstruct'}, g:GROUP6, n:'Crying in waves and red jelly stool: intussusception in an infant', sum:'A 9-month-old draws up the legs every 15 minutes, then goes limp and quiet between attacks.',
+  {id:'intussus', sc:{s:['sbo'], tx:0, k:'obstruct'}, g:GROUP6, n:'Crying in waves and red jelly stool: intussusception in an infant', sum:'A 9-month-old draws up the legs every 15 minutes, then goes limp and quiet between attacks.',
     story:'9-month-old boy had a cold last week. Since this morning he screams and pulls up his knees for a few minutes, every 15 to 20 minutes, and is pale and sleepy in between. He has vomited twice, now green. The last diaper held mucus mixed with blood. A sausage-shaped lump is felt in the right upper belly. Ultrasound: a target sign, 3 cm across.',
     v:v({hr:162, sbp:84, dbp:50, rr:38, t:37.8}), g2:{hr:128, sbp:90, dbp:54, rr:30, t:37.0}, lab:{Glucose:'72 mg/dL', Na:'134', HCO3:'18 mEq/L', Lactate:'2.2 mmol/L', Hb:'11.0 g/dL'},
     fx:[{from:'jej', to:'ile', type:1, amt:0.8}, {from:'caecum', to:'asc', type:2, amt:0.6}, {from:'asc', to:'tc', type:4, amt:0.4}], les:[{t:'mass', at:'asc', off:[0.3, 1.2, 1.0], s:[1.7, 2.6, 1.6], key:'Ileum telescoped into the colon'}],

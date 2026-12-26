@@ -27,7 +27,7 @@ import {initDevBest, devBest} from './devbest.js?v=384';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=384';
 import './casesmore.js?v=384';
 import './cases3.js?v=384';
-import './cases4.js?v=462'; import './cases5.js?v=395';
+import './cases4.js?v=462'; import './cases5.js?v=475';
 import './tl1.js?v=384';
 import './tl2.js?v=384';
 import './tl3.js?v=384';

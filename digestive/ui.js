@@ -3,13 +3,13 @@
 import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO} from './parts.js?v=384';
-import {CASES, GROUPS, caseById} from './cases.js?v=462';
+import {CASES, GROUPS, caseById} from './cases.js?v=475';
 import {TX, DEV} from './tx.js?v=395';
 import {IMG} from './images.js?v=462';
 import {initDevBest} from './devbest.js?v=384';
-import {initTreat} from './treat.js?v=462';
-import {initQuiz} from './quiz.js?v=462';
-import {DEPTH} from './casedepth.js?v=462';
+import {initTreat} from './treat.js?v=475';
+import {initQuiz} from './quiz.js?v=475';
+import {DEPTH} from './casedepth.js?v=475';
 import {wallPanel, SEG_OF} from './wall.js?v=384';
 import {initTimeline} from './timeline.js?v=384';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis

@@ -3,7 +3,7 @@
 const N = {hr:76, sbp:124, dbp:76, t:36.8, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const MORE6 = [
-  {id:'subhypo', sc:{s:['thyroid'], k:'autoimmune'}, g:'Outpatient: thyroid', n:'TSH a little high, free T4 normal: subclinical hypothyroidism', who:'68-year-old woman (retired seamstress)', axis:['hpt', 'p_hypo'], img:['hashi_us'],
+  {id:'subhypo', sc:{s:['thyroid'], k:'autoimmune', tx:0}, g:'Outpatient: thyroid', n:'TSH a little high, free T4 normal: subclinical hypothyroidism', who:'68-year-old woman (retired seamstress)', axis:['hpt', 'p_hypo'], img:['hashi_us'],
     story:'A routine blood test shows TSH 6.8 with a normal free T4. She feels well apart from being "a bit tired since retiring". No neck swelling, no heart disease. A friend told her to ask for thyroid tablets.',
     signs:['Normal pulse, skin and reflexes', 'Thyroid not enlarged', 'No heart failure, no cholesterol deposits'],
     labs:[['TSH', '6.8 mU/L'], ['Free T4', '1.1 ng/dL (normal)'], ['TSH, 8 weeks later', '5.9 mU/L'], ['Anti-TPO', 'positive'], ['LDL', '128 mg/dL']],
@@ -15,7 +15,7 @@ export const MORE6 = [
       harm:{levo_po:{msg:'At 68 with TSH 6.8 there is no proven benefit, and overtreatment brings atrial fibrillation and bone loss. Treat when TSH stays at 10 or above, in pregnancy or when planning one, and consider it in younger people with symptoms.', eff:{hr:14}}, uptake:{msg:'An uptake scan is for an overactive gland. It adds nothing here.', eff:{}}}},
     goal:{hr:68, sbp:130}, pearl:'Treat the patient and the trend, not one TSH. Ten is the number that changes the plan.'},
 
-  {id:'lada', sc:{s:['beta-cell'], k:'autoimmune'}, g:'Outpatient: diabetes and metabolism', n:'Lean, 44, and tablets stopped working: LADA (slow-onset type 1 diabetes)', who:'44-year-old woman (yoga studio owner, BMI 22)', axis:['glu', 't1dka'], img:[],
+  {id:'lada', sc:{s:['beta-cell'], k:'autoimmune', tx:0}, g:'Outpatient: diabetes and metabolism', n:'Lean, 44, and tablets stopped working: LADA (slow-onset type 1 diabetes)', who:'44-year-old woman (yoga studio owner, BMI 22)', axis:['glu', 't1dka'], img:[],
     story:'Diagnosed with type 2 diabetes 14 months ago. Metformin and glipizide worked for half a year. Now HbA1c is 10.4%, she has lost 5 kg without trying, and passes urine all night. Her sister has Hashimoto disease. She has been asked whether she is really following the diet.',
     signs:['Lean, no dark velvety skin folds', 'Blood pressure and lipids normal', 'Alert, not vomiting, normal breathing'],
     labs:[['Glucose', '312 mg/dL'], ['HbA1c', '10.4%'], ['GAD antibodies', 'over 250 IU/mL (high)'], ['C-peptide', '0.7 ng/mL (low for this glucose)'], ['Ketones', '0.5 mmol/L'], ['TSH', '2.1 mU/L']],

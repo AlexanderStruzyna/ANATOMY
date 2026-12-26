@@ -24,7 +24,7 @@ CASES.push(
     pearl:'Repeated "UTIs" with negative cultures are not UTIs. Stop the antibiotics and ask what filling the bladder does.',
     tx:{steps:[['ua'], ['cultures'], ['triggers'], ['pelvicpt'], ['amitrip']], harm:{abx:'Seven courses have not helped. Long-term antibiotics are advised against.', foley:'A catheter makes the pain worse.', steroid:'Long-term steroid tablets do more harm than good.'}}},
 
-  {id:'ckd3', sc:{s:['ckd'], k:'degen'}, g:'CKD, dialysis and transplant', n:'eGFR 48 on a routine check: stage 3 chronic kidney disease', sum:'No symptoms, albumin in the urine, and four treatments that slow the loss.',
+  {id:'ckd3', sc:{s:['ckd'], k:'degen', tx:0}, g:'CKD, dialysis and transplant', n:'eGFR 48 on a routine check: stage 3 chronic kidney disease', sum:'No symptoms, albumin in the urine, and four treatments that slow the loss.',
     mech:'Years of high glucose and high pressure make each filter work too hard. The filters leak albumin, scar over, and drop out, which leaves the rest working harder still. ACE inhibitors, SGLT2 inhibitors and finerenone lower that pressure and calm the scarring.',
     story:'61-year-old man (high school principal) with type 2 diabetes and hypertension feels well. His eGFR was 71 four years ago, 54 six months ago, and is 48 now. Urine albumin to creatinine ratio is 340 mg/g. He takes metformin, amlodipine, and ibuprofen for his knees. BP 148/88, potassium 4.6, HbA1c 7.8%.',
     v:{hr:76, sbp:148, dbp:88}, lab:{cr:1.6, bun:28, k:4.6, hco3:22, hgb:12.4, phos:3.9, glu:158}, p:{gfrB:48, dx:'normal'},
