@@ -1,6 +1,6 @@
 // Whole-patient simulator: what a test step shows beyond one line. How to read the test, this patient's numbers as a
 // table, and the pictures (scan.js) made from this patient's own body at this step.
-import {xray, ct} from './scan.js?v=472';
+import {xray, ct, us} from './scan.js?v=473';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const READ = {
@@ -58,6 +58,26 @@ export function pictures(id, st, S, sc, host) {
     for (const y of lv) axial(y, y > 143 ? 'through the head' : y > 136 ? 'through the neck' : y > 113 ? 'through the chest' : y > 92 ? 'through the upper abdomen' : y > 84 ? 'through the lower abdomen' : 'through the pelvis');
     if (!lv.length) axial(109, 'through the upper abdomen');
   }
+  else if (id === 'fast' || id === 'echo') {
+    const wins = id === 'fast' ? [['Right upper abdomen: liver and right kidney', {axis: 'z', at: 6.5, cx: -10.5, cy: 107, half: 11, rot: 1}], ['Left upper abdomen: spleen and left kidney', {axis: 'z', at: 6.5, cx: 10.5, cy: 109, half: 11, rot: -1}], ['Pelvis: behind the bladder', {axis: 'y', at: 81, cx: 0, cz: 9, half: 10}], ['Heart and the sac around it', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}]] : [['Heart, cut across', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}], ['Heart, cut front to back', {axis: 'z', at: 12, cx: 2, cy: 123, half: 10}]];
+    for (const [name, w] of wins) { const cv = us(S, w), wet = cv.fluid > .012; figs.push(fig(cv, name + '. ' + (wet ? 'Black stripe of free fluid: this window is positive.' : ''), 'Ultrasound')); }
+  }
+  else if (id === 'ecg') figs.push(fig(ecgStrip(st.o), 'Lead II on top, chest lead V2 below. Small squares are 0.04 seconds.', 'ECG'));
   host.replaceChildren(...figs); return figs.length;
 }
-export const hasPictures = id => ['cxr', 'pxr', 'xr', 'cthead', 'cthead2', 'ctpan', 'cta'].includes(id);
+export const hasPictures = id => ['cxr', 'pxr', 'xr', 'cthead', 'cthead2', 'ctpan', 'cta', 'fast', 'echo', 'ecg'].includes(id);
+// two leads, 6 seconds, drawn from this patient's rhythm, rate, potassium and temperature
+const G = (x, m, s) => Math.exp(-((x - m) * (x - m)) / (2 * s * s));
+export function ecgStrip(o) {
+  const W = 720, H = 300, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), r = String(o.rhythm || ''), sec = 6, px = W / sec, sm = px * .04;
+  c.fillStyle = '#fff6f2'; c.fillRect(0, 0, W, H); for (let i = 0, x = 0; x < W; x += sm, i++) { c.strokeStyle = i % 5 ? 'rgba(230,120,110,.28)' : 'rgba(215,80,70,.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let i = 0, y = 0; y < H; y += sm, i++) { c.strokeStyle = i % 5 ? 'rgba(230,120,110,.28)' : 'rgba(215,80,70,.6)'; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  const hr = Math.max(20, o.hr || 60), af = /fibrillation|^af$/.test(r), vt = /ventricular tachycardia/.test(r), chb = /heart block/.test(r), paced = /^paced/.test(r), sine = /sine wave/.test(r), wide = /wide/.test(r) || o.k > 6.3 || vt || chb || paced ? 2.4 : 1, peak = /peaked/.test(r) || o.k > 5.9 ? 2.3 : o.k < 3.2 ? .45 : 1, inf = /inferior ST elevation/.test(r), ant = /anterior ST elevation/.test(r), dep = /ST depression/.test(r), j = /Osborn/.test(r) ? .3 : 0, ect = /ectopic/.test(r);
+  let seed = 11; const rn = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const beats = []; for (let t = .25; t < sec + 1;) { beats.push(t); t += 60 / hr * (af ? .68 + rn() * .64 : 1); }
+  const lead = (t, k) => { if (sine) return .7 * Math.sin(t * hr / 60 * 6.283); let y = 0; const st = k ? (ant ? .3 : inf ? -.08 : dep ? -.2 : 0) : (inf ? .28 : ant ? .04 : dep ? -.15 : 0);
+    if (af) y += .03 * Math.sin(t * 41) + .025 * Math.sin(t * 57); if (chb) for (let p = .1; p < sec + 1; p += .72) y += .1 * G(t, p, .028);
+    beats.forEach((b, i) => { const d = t - b, per = 60 / hr, e = ect && i % 5 === 4; if (d < -.3 || d > per + .2) return; if (vt || e) { y += (k ? -1 : 1) * (.9 * G(d, .06, .05) - .55 * G(d, .2, .075)); return; } if (!af && !chb && !paced) y += .11 * G(d, -.16, .025); if (paced && Math.abs(d + .03) < .004) y += 1.1;
+      y += (-.1 * G(d, -.028 * wide, .008 * wide) + (k ? .45 : 1) * G(d, 0, .011 * wide) - (k ? .9 : .25) * G(d, .028 * wide, .012 * wide)) * (paced && !k ? -1 : 1) + j * G(d, .06, .018) + st * (d > .03 && d < .24 ? Math.min(1, (d - .03) * 30) * Math.min(1, (.24 - d) * 12) : 0) + .22 * peak * G(d, .27, .045 / Math.sqrt(Math.max(1, peak))) + (o.k < 3.2 ? .08 * G(d, .42, .04) : 0); });
+    return y; };
+  [0, 1].forEach(k => { const y0 = H * (k ? .74 : .3), amp = H * .2; c.strokeStyle = '#111'; c.lineWidth = 1.8; c.lineJoin = 'round'; c.beginPath(); for (let x = 0; x <= W; x++) { const y = y0 - amp * lead(x / px, k); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.fillStyle = '#333'; c.font = '600 15px system-ui,sans-serif'; c.fillText(k ? 'V2' : 'II', 8, y0 - amp * 1.05); });
+  c.fillStyle = '#333'; c.font = '600 14px system-ui,sans-serif'; c.textAlign = 'right'; c.fillText(`${Math.round(hr)}/min · 25 mm/s`, W - 8, H - 8); return cv;
+}

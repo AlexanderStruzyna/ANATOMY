@@ -4,11 +4,11 @@
 //   xray(stage, box, marks)        front-to-back X-ray of a region: every tissue adds its own density
 //   ct(stage, plane, marks)        a cut through the body, solid inside every organ (stencil cap per part)
 // Both return a canvas. marks = [{at:[x,y,z], n}] are numbered on the picture when they lie in it.
-import {THREE} from './body.js?v=472';
+import {THREE} from './body.js?v=473';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // CT gray (0..255) per tissue class, roughly a soft-tissue window after IV contrast
-const CTG = {skin: 62, muscle: 104, bone: 250, brain: 120, stem: 112, csf: 38, eye: 74, cart: 112, air: 5, lung: 15, diaph: 104, heart: 176, cor: 222, art: 236, vein: 186, liver: 134, gb: 70, gut: 98, spleen: 142, panc: 120, kidney: 162, adr: 120, uro: 92, bowel: 92, colon: 84, uterus: 116, pros: 114, breast: 60};
+const CTG = {skin: 62, muscle: 104, bone: 250, brain: 120, stem: 112, csf: 38, eye: 74, cart: 112, air: 5, lung: 15, diaph: 104, heart: 176, cor: 222, art: 236, vein: 186, liver: 134, gb: 70, gut: 98, spleen: 142, panc: 120, kidney: 162, adr: 120, uro: 90, bowel: 92, colon: 84, uterus: 116, pros: 114, breast: 60};
 const CTO = ['skin', 'breast', 'muscle', 'diaph', 'lung', 'liver', 'spleen', 'kidney', 'panc', 'adr', 'gut', 'bowel', 'colon', 'gb', 'uro', 'uterus', 'pros', 'brain', 'stem', 'csf', 'eye', 'heart', 'vein', 'art', 'cor', 'cart', 'air', 'bone'];
 // X-ray: how much each tissue class adds per surface crossed (lungs take away)
 const XR = {skin: .016, muscle: .011, bone: .075, brain: .008, heart: .04, liver: .024, spleen: .02, kidney: .014, gut: .006, bowel: .006, colon: .005, diaph: .012, art: .016, vein: .006, lung: -.024, air: -.014, cart: .01, uterus: .014, breast: .014, panc: .006, uro: .005, stem: .005, eye: .005};
@@ -69,6 +69,7 @@ export function ct(stage, plane, marks = [], o = {}) {
   // inside of the body that no part claimed is fat: flood the outside black, everything else that is still black becomes fat
   const out = new Uint8Array(n * n), q = []; for (let k = 0; k < n; k++) q.push(k, (n - 1) * n + k, k * n, k * n + n - 1);
   while (q.length) { const k = q.pop(); if (out[k] || g[k] > 2) continue; out[k] = 1; const x = k % n; if (x) q.push(k - 1); if (x < n - 1) q.push(k + 1); if (k >= n) q.push(k - n); if (k < n * (n - 1)) q.push(k + n); }
+  if (o.raw) return {g, out, n};
   const W = 560, full = toCanvas(g, n, W, W, (v, k) => { if (out[k]) return 0; const b = v <= 2 ? 50 : v; return Math.max(0, Math.min(255, b + (rnd() - .5) * (b > 240 ? 4 : 20))); });
   let cv = full; if (plane.axis === 'z') { cv = document.createElement('canvas'); cv.width = Math.round(W * Math.min(1, w / h)); cv.height = Math.round(cv.width * h / w); const sc = cv.height / W * (2 * plane.hf / h); cv.getContext('2d').drawImage(full, (cv.width - W * sc) / 2, (cv.height - W * sc) / 2, W * sc, W * sc); }
   const c = cv.getContext('2d'), pts = [];
@@ -77,4 +78,19 @@ export function ct(stage, plane, marks = [], o = {}) {
     if (m.frac) { c.strokeStyle = 'rgba(20,20,20,.95)'; c.lineWidth = Math.max(1.5, .22 * s); c.beginPath(); c.moveTo(x - .5 * s, y - .9 * s); c.lineTo(x + .1 * s, y); c.lineTo(x - .3 * s, y + .9 * s); c.stroke(); }
     pts.push({...p, n: m.n}); }
   number(cv, pts); tag(cv, 'R', 'L'); cv.marks = pts.map(p => p.n); return cv;
+}
+
+// ultrasound window: the same solid cut, shown the way a probe sees it. Fluid and blood are black, organs gray with
+// speckle, bone and air bright. win = {axis, at, cx, cy|cz, half, rot}  rot = quarter turns so the probe is at the top
+export function us(stage, win) {
+  const pl = win.axis === 'y' ? {axis: 'y', at: win.at, cx: win.cx, cz: win.cz, half: win.half} : {axis: 'z', at: win.at, x0: win.cx - win.half, x1: win.cx + win.half, y0: win.cy - win.half, y1: win.cy + win.half};
+  const {g, out, n} = ct(stage, pl, [], {raw: 1}); let fluid = 0, tot = 0;
+  const echo = v => v === 86 || v === 70 || v === 90 || v === 38 ? 6 : v === 186 || v === 236 || v === 222 ? 12 : v === 176 ? 88 : v === 134 ? 118 : v === 142 ? 124 : v === 162 ? 100 : v === 104 ? 78 : v === 250 ? 236 : v === 15 ? 150 : v === 5 || v === 4 ? 205 : v <= 2 ? 66 : 98;
+  const src = document.createElement('canvas'); src.width = src.height = n; const sc = src.getContext('2d'), im = sc.createImageData(n, n);
+  for (let i = 0; i < n * n; i++) { const v = g[i]; let e = out[i] ? 30 : echo(v); if (!out[i]) { tot++; if (v === 86) fluid++; } e *= e < 20 ? 1 : .5 + rnd() * .95; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = e; im.data[i * 4 + 3] = 255; } sc.putImageData(im, 0, 0);
+  const W = 420, cv = document.createElement('canvas'); cv.width = W; cv.height = W; const c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, W, W);
+  c.save(); c.beginPath(); c.moveTo(W / 2, -W * .06); c.arc(W / 2, -W * .06, W * 1.02, Math.PI * .5 - .62, Math.PI * .5 + .62); c.closePath(); c.clip();
+  c.translate(W / 2, W / 2); c.rotate((win.rot || 0) * Math.PI / 2); c.filter = 'blur(1.3px) contrast(1.15)'; c.drawImage(src, -W / 2, -W / 2, W, W); c.restore();
+  const gr = c.createLinearGradient(0, 0, 0, W); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = gr; c.fillRect(0, 0, W, W);
+  cv.fluid = tot ? fluid / tot : 0; return cv;
 }
