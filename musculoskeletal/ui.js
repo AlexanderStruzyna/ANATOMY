@@ -2,7 +2,7 @@ import * as C from './core.js?v=282';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=405';
 import {buildIndex, search, esc, highlight} from './search.js?v=282';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=405';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=476';
 import {MSKPT} from './mskpatients.js?v=405';
 import {INFO, infoFor} from './anatomy.js?v=282';
 import {describe, story, viewsFor} from './views.js?v=405';
@@ -395,7 +395,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=405')).then(() => import('./quiz.js?v=405')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=405'));
+import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=405')).then(() => import('./quiz.js?v=476')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=405'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
@@ -411,7 +411,7 @@ import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => im
       const T3 = window.__X3D.THREE, nm = p => { const n = p.name || ''; return n.charAt(0).toUpperCase() + n.slice(1); }, mid = p => { const c = p.box.getCenter(new T3.Vector3()); return () => c; };
       for (const e of ST.effects) {
         if (e.kind === 'rigid' && e.e.fr) add(nm(e.p), heal ? 'The break has healed' : tx ? 'Broken bone, held in line by the treatment' : 'Broken: the pieces shift out of line', '#ff5a4a', () => FX.injuryCenter() || mid(e.p)());
-        else if (e.kind === 'rigid') add(nm(e.p), ST.scn?.k === 'dislocation' ? (heal ? 'Back in the joint' : tx ? 'Put back in the joint' : 'Out of joint (dislocated)') : (heal ? 'Back in its normal position' : 'Shifted out of its normal position'), '#ffb04a', () => FX.injuryCenter() || mid(e.p)());
+        else if (e.kind === 'rigid') add(nm(e.p), ST.scn?.k === 'dislocation' ? (heal ? 'Back in the joint' : tx ? 'Put back in the joint' : 'Out of joint (dislocated)') : ST.scn?.k === 'joint' ? 'Out of line because the joint surface is worn or damaged' : ST.scn?.k === 'nerve' ? 'Held in this position by the weak or numb muscles' : (heal ? 'Back in its normal position' : 'Shifted out of its normal position'), '#ffb04a', () => FX.injuryCenter() || mid(e.p)());
         else if (e.kind === 'wedge') add(nm(e.p), e.burst ? 'Burst fracture: the bone is crushed and spreads out' : 'Crushed at the front into a wedge shape', '#ff5a4a', mid(e.p));
       }
       for (const L of ST.ligs) if (L.g && L.mesh) add(L.spec?.n || 'Ligament', tx && ST.tx.has('repair') ? 'Repaired ligament' : L.g >= 3 ? 'Ligament torn through' : L.g === 2 ? 'Ligament partly torn' : 'Ligament stretched (sprain)', '#de8a74', () => L.mesh.getWorldPosition(new T3.Vector3()));
@@ -428,6 +428,7 @@ import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => im
           signs:s.pres || [], find:[...(pt ? [pt[3]] : []), ...(s.pres || []), ...(s.exam || [])], dx:[s.img, s.cls].filter(Boolean),
           tx:txFor(s).slice(0, 5).map(k => ({n:txName(k, s), why:txWhy(k, s), k})), sc:s.sc, pearl:s.pearl, comp:s.comp, side:UI.side, heal:true,
           mechKind:s.sc ? null : s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
+          where:({knee:['knee'], tlspine:['spine'], leg:['leg'], hand:['forearm'], hip:['hip'], cspine:['neck'], shoulder:['shoulder'], elbow:['elbow'], thigh:['thigh'], foot:['leg'], wrist:['forearm'], ankle:['leg'], pelvis:['pelvis'], chest:['lungs'], head:['brain'], forearm:['forearm'], arm:['arm']})[s.r],
           stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
       tune:(steps, c, raw) => window.MSK7?.tune(steps, c, raw),
       sync:(sy, s) => {

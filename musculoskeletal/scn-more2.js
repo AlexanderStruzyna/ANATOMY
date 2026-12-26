@@ -236,7 +236,7 @@ export default [
  comp:['Ulcers, infection, amputation'],
  pearl:'A hot swollen foot in a person with neuropathy is Charcot until proven otherwise. Do not mislabel it as cellulitis.',
  fx:[{dis:'medial cuneiform bone', d:{down:0.7}, with:['navicular bone of foot','intermediate cuneiform bone'], carry:false}, {mark:'navicular bone of foot', at:{f:[0.5,0.5,0.5]}, k:'heat', r:[2.4,1.4,2.4]}], tx:['cast','boot'], layers:'bone', view:'foot', dir:'right', related:['diabetic-foot','lisfranc']},
-{id:'pseudogout', t:'Pseudogout (CPPD) of the knee', r:'knee', k:'joint', a:'U', syn:'calcium pyrophosphate CPPD chondrocalcinosis older adult hot knee crystal',
+{id:'pseudogout', sc:{s:[], k:'inflam', p:{title:'Calcium crystals shed from the cartilage and white cells attack them', lb:['Joint lining leaks fluid: the knee swells', 'White cells swallow the crystals']}}, t:'Pseudogout (CPPD) of the knee', r:'knee', k:'joint', a:'U', syn:'calcium pyrophosphate CPPD chondrocalcinosis older adult hot knee crystal',
  sum:'Calcium pyrophosphate crystals shed into the knee cause a sudden hot, swollen joint, often in older adults.',
  mech:'Crystal deposition in cartilage (chondrocalcinosis). Triggers: surgery, illness, dehydration.',
  pres:['Acute hot, swollen knee or wrist', 'May have fever'],

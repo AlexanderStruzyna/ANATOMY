@@ -285,7 +285,7 @@ export default [
  img:'Clinical; ultrasound if unclear.', cls:'Clinical diagnosis.',
  mgmt:['Activity modification, eccentric exercises, counterforce brace', 'Most resolve within a year'], comp:['Chronic pain'],
  fx:[{col:['extensor carpi radialis brevis','extensor digitorum'], c:'#e0533c', k:0.7}, {mark:'humerus', at:{sl:[0,0.06], f:[0,0.5,0.5], snap:1}, k:'heat', r:[0.9,0.9,0.9]}], layers:'muscle', view:'elbow', dir:'right', related:['medial-epicondylitis']},
-{id:'medial-epicondylitis', t:"Medial epicondylitis (golfer's elbow)", r:'elbow', k:'overuse', a:'R', syn:'golfer elbow medial epicondylitis flexor pronator',
+{id:'medial-epicondylitis', sc:{s:[], k:'tear', p:{title:'Repeated load frays the tendon where it joins the bone faster than it can mend', lb:['Small tears in the tendon fibers']}}, t:"Medial epicondylitis (golfer's elbow)", r:'elbow', k:'overuse', a:'R', syn:'golfer elbow medial epicondylitis flexor pronator',
  sum:'Tendinopathy of the common flexor-pronator origin at the medial epicondyle.',
  mech:'Repetitive wrist flexion and pronation.', pres:['Medial elbow pain'], exam:['Pain on resisted wrist flexion and pronation; check the ulnar nerve'],
  img:'Clinical.', cls:'Clinical diagnosis.', mgmt:['Rest, physiotherapy, brace'], comp:['Ulnar neuritis'],
