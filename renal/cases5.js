@@ -1,6 +1,6 @@
 // Fifth set of kidney cases (2026-12-23): clinic problems (overactive bladder, interstitial cystitis, stage 3 chronic kidney
 // disease) and child problems (IgA vasculitis nephritis, posterior urethral valves). Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=384';
+import {CASES} from './cases.js?v=527';
 CASES.push(
   {id:'oab', sc:{s:[], k:'hormone', p:{title:'The bladder muscle is told to squeeze while it is still filling', gland:'Bladder nerves', target:'Bladder muscle', h:'Signals to squeeze, too early', dir:'high'}}, g:'Bladder and prostate', n:'Cannot make it to the bathroom in time: overactive bladder', sum:'Sudden strong urges, 14 trips a day and 3 a night, with a clean urine test and an empty bladder afterward.',
     mech:'The bladder should stay relaxed while it fills. Here its muscle squeezes too early, because its nerves are oversensitive or the brain\'s brake on the reflex is weak. Each squeeze is felt as a sudden urge. If the squeeze beats the sphincter, urine leaks.',
@@ -46,7 +46,7 @@ CASES.push(
     pearl:'Purpura that you can feel, with a normal platelet count, in a child who otherwise looks fairly well: check the urine today and for six months.',
     tx:{steps:[['ua'], ['smear'], ['us'], ['analgesia'], ['steroid'], ['ace']], harm:{abx:'Antibiotics do not treat it. (Fever, a sick child and spreading purpura are different: treat as meningococcus at once.)', plex:'Not for this level of kidney disease.', anticoag:'He has inflamed, leaking vessels.'}}},
 
-  {id:'puv', sc:{s:['stone'], k:'obstruct', tx:0}, g:'Obstruction and stones', n:'Newborn boy with a dribbling stream and swollen kidneys: posterior urethral valves', sum:'Flaps of tissue in the urethra block the bladder before birth; drain first, then fix the salts.',
+  {id:'puv', sc:{s:[], k:'obstruct', tx:0, p:{title:'Folds of tissue in the urethra block the bladder before birth', lb:['Valve in the back of the urethra closes when he pushes', 'Thick bladder, wide ureters, kidneys formed badly']}}, g:'Obstruction and stones', n:'Newborn boy with a dribbling stream and swollen kidneys: posterior urethral valves', sum:'Flaps of tissue in the urethra block the bladder before birth; drain first, then fix the salts.',
     mech:'Folds of tissue in the back of the urethra act like a valve that closes when the baby tries to void. Pressure backs up from about week 12 to 14 of pregnancy: the bladder wall thickens, the ureters widen, and the growing kidneys form badly. Little urine means little amniotic fluid, and lungs need that fluid to grow.',
     story:'2-day-old boy. The 30-week scan showed both kidneys swollen, a thick-walled bladder and little amniotic fluid. He dribbles urine and has a firm lump up to the belly button. Creatinine 2.4 (still rising after his mother\'s has washed out), potassium 6.4, bicarbonate 14.',
     v:{hr:158, sbp:78, dbp:48, rr:58, temp:36.8, spo2:94}, lab:{cr:2.4, bun:38, k:6.4, na:131, hco3:14}, p:{obstr:1, obstrSite:'bladder', gfrT:0.3, dx:'obstr', kLeak:0.2},

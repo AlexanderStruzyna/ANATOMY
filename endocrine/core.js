@@ -445,7 +445,7 @@ function isoKeep(p) {
   const I = S.iso; return I.g.has(p.g) || I.n.has(p.n) || I.n.has(p.id) || I.c.has(p.c);
 }
 // context kept in an isolated view is drawn solid (the whole-body view keeps it as glass so the glands show through)
-const SOLID = new Map(), GHOSTM = new THREE.MeshStandardMaterial({color:0xcfc4bc, roughness:0.7, transparent:true, opacity:0.08, depthWrite:false});
+const SOLID = new Map(), CTXM = new Map(), GHOSTM = new THREE.MeshStandardMaterial({color:0xcfc4bc, roughness:0.7, transparent:true, opacity:0.08, depthWrite:false});
 function solidify(p, keep, ghost) {
   solid0(p, keep, ghost);
   if (p.cutPlane && p.mesh.material.clippingPlanes?.[0] !== p.cutPlane) { p.mesh.material.clippingPlanes = [p.cutPlane]; p.mesh.material.needsUpdate = true; }
@@ -455,6 +455,14 @@ function solid0(p, keep, ghost) {
   const base = m.userData.mat0;
   if (ghost) { m.material = GHOSTM; return; }
   if (!keep || p.g && p.layer === 'gland' || !base.transparent || p.c === 'skin' || p.c === 'csf') { m.material = base; return; }
+  // a bulky neighbour kept only for context (bladder, bowel, liver...) stays see-through, or it hides the gland in front
+  // of it: the full bladder is wider than a uterus and would otherwise fill the pelvis view as a solid ball
+  if (!p.g && ['uro', 'gut', 'organ', 'male'].includes(p.c)) {
+    let cm = CTXM.get(base);
+    if (!cm) { cm = base.clone(); cm.onBeforeCompile = base.onBeforeCompile; cm.customProgramCacheKey = base.customProgramCacheKey;
+      cm.opacity = 0.3; cm.transparent = true; cm.depthWrite = false; CTXM.set(base, cm); }
+    m.material = cm; return;
+  }
   let sm = SOLID.get(base);
   if (!sm) { sm = base.clone(); sm.onBeforeCompile = base.onBeforeCompile; sm.customProgramCacheKey = base.customProgramCacheKey;
     sm.opacity = p.c === 'bone' || p.c === 'cart' ? 0.35 : p.c === 'lung' ? 0.35 : p.c === 'brain' ? 0.5 : 0.95; sm.transparent = sm.opacity < 1; sm.depthWrite = sm.opacity > 0.6; SOLID.set(base, sm); }

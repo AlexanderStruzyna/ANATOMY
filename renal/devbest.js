@@ -9,7 +9,7 @@
 // Context vessels come from vascular/vessels.json (devves.js) and context organs from the vascular model (devctx.js).
 import * as C from './core.js?v=384';
 import {VES} from './devves.js?v=384';
-import {P} from './phys.js?v=384';
+import {P} from './phys.js?v=527';
 const {THREE, S, G} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
