@@ -1,0 +1,17 @@
+# What the public site (alexanderstruzyna.github.io/ANATOMY/) serves. GitHub Pages builds it from this file on every push to main.
+# Only the pages the App Store listing and the app link to are public; everything else, simulators included, is left out.
+# It is an allow list: new files and folders stay private unless they are added to "include".
+# Do not add a .nojekyll file: GitHub Pages would then ignore this file and publish the whole repository again.
+# Names are matched by file name in any folder that is let through, so the pages in tools/public-site have unique names.
+exclude: ["*"]
+include:
+  - support.html
+  - terms.html
+  - privacy.html
+  - disclaimer.html
+  - tools
+  - public-site
+  - public-index.html
+  - public-references.html
+  - public-404.html
+  - public-sw.js
