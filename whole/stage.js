@@ -1,10 +1,10 @@
 // Whole-patient simulator: the 3D stage. One body, layers that can be solid, see-through or off, a camera that flies to
 // regions, labels, picking, and the living parts: the heart beats at the patient's rate, the lungs move at the breathing
 // rate. Injuries and devices are drawn by fx.js from a list the page hands over (Stage.apply).
-import {THREE, G, load, ghost} from './body.js?v=466';
+import {THREE, G, load, ghost} from './body.js?v=468';
 import {OrbitControls} from '../surgery/OrbitControls.js';
 import {tune} from '../surgery/perf.js';
-import {FX} from './fx.js?v=466';
+import {FX} from './fx.js?v=468';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, t) => a + (b - a) * t;
 // region views: centre, width and height of what must fit (cm), and the direction the camera looks from
 export const VIEWS = {
@@ -39,7 +39,7 @@ export class Stage {
   // layers: 0 off, 1 see-through, 2 solid. see = part ids forced see-through, hide = part ids forced off (for one step)
   layers(L, see, hide) {
     Object.assign(this.L, L || {}); if (see) this.see = new Set(see); if (hide) this.hide = new Set(hide); if (!this.P) return;
-    for (const id in this.P) { const p = this.P[id], ly = p.mesh.userData.layer; if (ly === 'space') continue; let v = this.L[ly] ?? 2; if (this.hide.has(id)) v = 0; else if (this.see.has(id)) v = Math.min(v, 1) || 1; if (p.gone) v = 0; if (p.sex && p.sex !== this.sex) v = 0; p.mesh.visible = v > 0; ghost(p.mat, v === 1 ? 1 : 0); p.mesh.renderOrder = v === 1 ? (ly === 'skin' ? 9 : 7) : 0; }
+    for (const id in this.P) { const p = this.P[id], ly = p.mesh.userData.layer; if (ly === 'space') continue; let v = this.L[ly] ?? 2; if (this.hide.has(id)) v = 0; else if (this.see.has(id)) v = Math.min(v, 1) || 1; if (p.gone) v = 0; if (p.sex && p.sex !== this.sex) v = 0; p.v = v; p.mesh.visible = v > 0; ghost(p.mat, v === 1 ? 1 : 0); p.mesh.renderOrder = v === 1 ? (ly === 'skin' ? 9 : 7) : 0; }
     if (this.fx) this.fx.layers();
   }
   setSex(s) { this.sex = s; if (!this.P) return; this.sex = s || 'M'; for (const [id, x] of [['uterus', 'F'], ['breast', 'F'], ['prostate', 'M']]) this.P[id].sex = x; this.layers(); }
@@ -73,7 +73,21 @@ export class Stage {
     for (const id of ['liver', 'stomach', 'spleen']) P[id].mesh.position.y = -.7 * br;
     if (this.fx) this.fx.tick(this.t, dt, br, sys);
   }
-  point(a) { if (Array.isArray(a)) return V(...a); const p = this.P && this.P[a]; if (p) return p.center.clone().add(p.mesh.position); return this.fx ? this.fx.point(a) : null; }
+  point(a) { if (Array.isArray(a)) return V(...a); if (this.anch && this.anch.has(a)) return this.anch.get(a).clone(); const p = this.P && this.P[a]; if (p) return p.center.clone().add(p.mesh.position); return this.fx ? this.fx.point(a) : null; }
+  // where the camera will stand for a view (same arithmetic as go)
+  pose(view) { const c = typeof view === 'string' ? VIEWS[view] : view; if (!c) return null; const t = V(...c.c), d = V(...c.d).normalize(), fov = this.cam.fov * Math.PI / 180, a = (this.w - Math.min(this.padR || 0, this.w * .6)) / this.h || 1; return {t, p: t.clone().addScaledVector(d, Math.max(c.h / 2 / Math.tan(fov / 2), c.w / 2 / (Math.tan(fov / 2) * a)) * 1.12)}; }
+  // a point ON a part, on the side that faces the camera: the label line ends on the structure itself, not at the middle of its box
+  surf(id, from) {
+    const q = this.P[id]; if (!q) return null; const c = q.center.clone().add(q.mesh.position), dir = c.clone().sub(from), len = dir.length(); dir.multiplyScalar(1 / len); const vis = q.mesh.visible; q.mesh.visible = true; q.mesh.updateMatrixWorld(); this.ray.set(from, dir); this.ray.far = len * 2; const h = this.ray.intersectObject(q.mesh, false); q.mesh.visible = vis; this.ray.far = Infinity; if (h.length) return h[0].point.clone();
+    const a = q.mesh.geometry.attributes.position, v = V(0, 0, 0), best = V(0, 0, 0); let bd = 1e9; for (let i = 0; i < a.count; i += 2) { v.fromBufferAttribute(a, i).applyMatrix4(q.mesh.matrixWorld); const along = v.clone().sub(from).dot(dir), off = v.clone().sub(from).addScaledVector(dir, -along).length(), sc = off * 3 + along * .15; if (sc < bd) { bd = sc; best.copy(v); } } return bd < 1e9 ? best : c;
+  }
+  // every solid part the line from the camera to a point passes through, nearest first (the vessel trees are thin and are left alone)
+  hits(pt, from, self) {
+    const dir = pt.clone().sub(from), len = dir.length(); dir.multiplyScalar(1 / len); this.ray.set(from, dir); this.ray.far = len + 2; const out = [];
+    for (const id in this.P) { const q = this.P[id]; if (id === self || q.v !== 2 || !q.mesh.visible || ['art', 'vein', 'coronary'].includes(id)) continue; const h = this.ray.intersectObject(q.mesh, false); if (h.length) out.push({id, d: len - h[0].distance, pt: h[0].point, ly: q.mesh.userData.layer}); }
+    if (this.fx) for (const [id, f] of this.fx.on) { if (f.k !== 'dev' || !f.g || id === self) continue; const v = f.g.visible; f.g.visible = true; const h = this.ray.intersectObject(f.g, true); f.g.visible = v; if (h.length) out.push({id, d: len - h[0].distance, pt: h[0].point, ly: 'dev', n: f.n}); }
+    this.ray.far = Infinity; return out.sort((a, b) => b.d - a.d);
+  }
   labels() {
     if (!this.o.onLabels || !this.P) return; const out = []; for (const l of this.lab) { const w = this.point(l[1]); if (!w) continue; const p = w.project(this.cam); if (p.z > 1 || Math.abs(p.x) > 1.02 || Math.abs(p.y) > 1.02) continue; out.push({txt: l[0], key: l[1], x: (p.x + 1) / 2 * this.w, y: (1 - p.y) / 2 * this.h}); } this.o.onLabels(out, this.w, this.h);
   }
