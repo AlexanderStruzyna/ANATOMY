@@ -406,7 +406,7 @@
     if (!$('#cbcss')) { const st = document.createElement('style'); st.id = 'cbcss'; st.textContent = CSS; document.head.appendChild(st); }
     if (!box) {
       box = document.createElement('div'); box.className = 'cbx'; box.dataset.ct = 'list';
-      box.innerHTML = `<button type="button" class="cbh" aria-expanded="false"><span>🧱 ${esc(KIT().title)}<small>${esc(KIT().intro)}</small></span><i>▸</i></button><div class="cbb"></div>`;
+      box.innerHTML = `<button type="button" class="cbh" aria-expanded="false"><span>🧱 ${esc(KIT().title.replace(/^🧱\s*/u, ''))}<small>${esc(KIT().intro)}</small></span><i>▸</i></button><div class="cbb"></div>`;
       box.addEventListener('click', onClick); box.addEventListener('input', onInput); box.addEventListener('change', onInput);
       box.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.tagName === 'TEXTAREA') readNow(); });
       try { const sv = JSON.parse(LS('cb:' + SIM) || 'null'); S = fresh(); if (sv && sv.spec) { S.spec = clean({...S.spec, ...sv.spec}, sv.pt || S.pt); S.pt = {...S.pt, ...(sv.pt || {})}; S.pt.cond = (S.pt.cond || []).filter(k => CK[k]); S.said = sv.said || ''; } } catch (e) { S = fresh(); }
