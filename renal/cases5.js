@@ -1,6 +1,6 @@
 // Fifth set of kidney cases (2026-12-23): clinic problems (overactive bladder, interstitial cystitis, stage 3 chronic kidney
 // disease) and child problems (IgA vasculitis nephritis, posterior urethral valves). Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=486';
+import {CASES} from './cases.js?v=527';
 CASES.push(
   {id:'oab', sc:{s:[], k:'hormone', p:{title:'The bladder muscle is told to squeeze while it is still filling', gland:'Bladder nerves', target:'Bladder muscle', h:'Signals to squeeze, too early', dir:'high'}}, g:'Bladder and prostate', n:'Cannot make it to the bathroom in time: overactive bladder', sum:'Sudden strong urges, 14 trips a day and 3 a night, with a clean urine test and an empty bladder afterward.',
     mech:'The bladder should stay relaxed while it fills. Here its muscle squeezes too early, because its nerves are oversensitive or the brain\'s brake on the reflex is weak. Each squeeze is felt as a sudden urge. If the squeeze beats the sphincter, urine leaks.',

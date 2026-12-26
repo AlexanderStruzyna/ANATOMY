@@ -1,9 +1,9 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=486';
+import * as C from './core.js?v=527';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=384';
-import {AXES, axisByKey} from './axes.js?v=486';
+import {AXES, axisByKey} from './axes.js?v=527';
 import {CASES, CASE_GROUPS, caseById} from './cases.js?v=475';
 import {TX, TX_CATS} from './tx.js?v=395';
 import {QB} from './qbank.js?v=384';

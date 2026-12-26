@@ -3,16 +3,16 @@
 import * as C from './core.js?v=405';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, keyFor} from './info.js?v=384';
-import {CASES, GROUPS, caseById} from './cases.js?v=486';
+import {CASES, GROUPS, caseById} from './cases.js?v=527';
 import {EXAMS, REVIEW} from './exam.js?v=384';
 import {QB} from './qbank.js?v=384';
 import {IMG, IMGP} from './images.js?v=477';
-import {initTreat} from './treat.js?v=486';
+import {initTreat} from './treat.js?v=527';
 import {initLearn} from './learn.js?v=384';
 import * as PGX from './pregui.js?v=405';
 import './travel.js?v=405';
 import * as LAB from './labour.js?v=405';
-import * as TLM from './timeline.js?v=486';
+import * as TLM from './timeline.js?v=527';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
