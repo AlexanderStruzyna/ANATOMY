@@ -3,7 +3,7 @@
 import {THREE, V, clamp, lerp} from './kit.js?v=413';
 import {OrbitControls} from '../surgery/OrbitControls.js';
 import {tune} from '../surgery/perf.js';
-const LOAD = {eye: () => import('./eye.js?v=413'), ear: () => import('./ear.js?v=413'), throat: () => import('./throat.js?v=413'), face: () => import('./face.js?v=413'), skin: () => import('./skin.js?v=413'), body: () => import('./body.js?v=416')};
+const LOAD = {eye: () => import('./eye.js?v=531'), ear: () => import('./ear.js?v=413'), throat: () => import('./throat.js?v=413'), face: () => import('./face.js?v=413'), skin: () => import('./skin.js?v=531'), body: () => import('./body.js?v=531')};
 function studio() { const s = new THREE.Scene(); s.background = new THREE.Color('#2a343c'); const p = (x, y, z, w, h, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(i, i * .97, i * .93), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; p(0, 7, 6, 5, 3, 8); p(7, 4, 4, 2, 4, 5); p(-7, 3, 4, 3, 2, 4); p(0, -8, 2, 9, 2, 1); p(6, -2, -6, 3, 6, 1.4); p(-6, 0, -6, 3, 6, 1.2); return s; }
 export class Stage {
   constructor(el, o = {}) {
@@ -22,7 +22,8 @@ export class Stage {
     const to = {...m.def, ...state}; this.from = {...this.state}; this.to = to; const jump = now || swap || (to.whole !== undefined && (to.whole > .5) !== (this.state.whole > .5)); this.k = jump ? 1 : 0; for (const q in to) if (typeof to[q] !== 'number') this.state[q] = to[q]; if (jump) { this.state = {...to}; m.set(this.state); } else m.set({...this.state}); 
     this.lab = labels || []; this.name = name; this.go(view || Object.keys(m.cams)[0], jump); return true;
   }
-  go(view, now) { const c = this.cur && this.cur.cams[view]; if (!c) return; this.view = view; const t = V(...c[1]), p = V(...c[0]), d = p.clone().sub(t), a = this.w / this.h, k = (c[2] || 0) ? 1 : Math.max(1, (c[3] || 1.25) / a) * (c[2] === 0 ? 1 : 1); p.copy(t).add(d.multiplyScalar(k)); this.wide = c[2] || 32; if (now) { this.cam.position.copy(p); this.ctl.target.copy(t); this.cam.fov = this.wide; this.cam.updateProjectionMatrix(); this.fly = null; this.ctl.update(); } else this.fly = {k: 0, p0: this.cam.position.clone(), t0: this.ctl.target.clone(), p, t, f0: this.cam.fov, f1: this.wide}; }
+  go(view, now) { const c = this.cur && this.cur.cams[view]; if (!c) return; this.view = view; const t = V(...c[1]), p = V(...c[0]), d = p.clone().sub(t), a = this.w / this.h, k = Math.max(1, c[2] ? Math.min(1.25, (c[3] || 1) / a) : 1.25 / a);   // a narrow screen steps back so that both sides stay in view
+    p.copy(t).add(d.multiplyScalar(k)); this.wide = c[2] || 32; if (now) { this.cam.position.copy(p); this.ctl.target.copy(t); this.cam.fov = this.wide; this.cam.updateProjectionMatrix(); this.fly = null; this.ctl.update(); } else this.fly = {k: 0, p0: this.cam.position.clone(), t0: this.ctl.target.clone(), p, t, f0: this.cam.fov, f1: this.wide}; }
   loop(n) {
     requestAnimationFrame(this.loop); const dt = Math.min(.1, (n - this.last) / 1000); this.last = n; if (document.hidden || !this.cur || this.pause) return; this.t += dt; this.step(dt);
   }
