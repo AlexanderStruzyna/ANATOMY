@@ -4,7 +4,7 @@
 <title>Whole-patient simulator</title>
 <script src="../lite.js?v=466"></script>
 <link rel="preload" href="body.mpk?m=1" as="fetch" crossorigin><link rel="preload" href="body.json?m=1" as="fetch" crossorigin>
-<link rel="modulepreload" href="../surgery/three.module.min.js"><link rel="modulepreload" href="stage.js?v=474"><link rel="modulepreload" href="body.js?v=474"><link rel="modulepreload" href="fx.js?v=474"><link rel="modulepreload" href="ui2.js?v=474"><link rel="modulepreload" href="monitor.js?v=474"><link rel="modulepreload" href="shots.js?v=474"><link rel="modulepreload" href="tests.js?v=485"><link rel="modulepreload" href="scan.js?v=484"><link rel="modulepreload" href="../nervous-system/meshpack.js?v=2"><link rel="modulepreload" href="../surgery/OrbitControls.js"><link rel="modulepreload" href="../surgery/perf.js">
+<link rel="modulepreload" href="../surgery/three.module.min.js"><link rel="modulepreload" href="stage.js?v=545"><link rel="modulepreload" href="body.js?v=474"><link rel="modulepreload" href="fx.js?v=545"><link rel="modulepreload" href="ui2.js?v=474"><link rel="modulepreload" href="monitor.js?v=474"><link rel="modulepreload" href="shots.js?v=474"><link rel="modulepreload" href="tests.js?v=485"><link rel="modulepreload" href="scan.js?v=484"><link rel="modulepreload" href="../nervous-system/meshpack.js?v=2"><link rel="modulepreload" href="../surgery/OrbitControls.js"><link rel="modulepreload" href="../surgery/perf.js">
 <style>
 /* Whole-patient simulator: the body on the left with the bedside monitor and the step player, the side menu on the right; stacked on phones */
 /* Skin, eyes and ENT simulator: the model on the left with a step player under it, the side menu on the right; stacked on phones */
@@ -111,15 +111,15 @@ body.big #simnav,body.big #simnavfl{display:none!important}
 
 #views{align-items:center}#views .sep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
 .btn.ly[data-v="0"]{opacity:.55}.btn.ly[data-v="1"]{border-style:dashed;border-color:#5aa6b8}.btn.ly[data-v="2"]{background:#0f2f2a;border-color:var(--acc);color:#c9fff3}
-#mon{position:absolute;right:8px;top:8px;width:min(300px,44%);background:rgba(2,6,8,.9);border:1px solid #25404a;border-radius:10px;z-index:2;overflow:hidden;font-variant-numeric:tabular-nums}
+#mon{position:absolute;right:8px;top:8px;width:min(336px,46%);background:rgba(2,6,8,.9);border:1px solid #25404a;border-radius:10px;z-index:2;overflow:hidden;font-variant-numeric:tabular-nums}
 #mon.big{width:min(520px,80%)}#mon.off canvas,#mon.off .mn{display:none}
 #mon .mh{display:flex;align-items:center;gap:6px;padding:2px 4px 2px 9px;font-size:13px;color:#9fb6c2;background:#08131a}
 #mon .mh span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mon .mh button{background:none;border:0;color:#cfe3ee;min-width:34px;min-height:30px;font-size:14px;cursor:pointer}
 #mon canvas{display:block;width:100%;height:118px}#mon.big canvas{height:170px}
 [hidden]{display:none!important}
 #mon{container-type:inline-size}@container (max-width:268px){#mon .mn{grid-template-columns:repeat(2,1fr)!important}#mon .mn div:nth-child(n+5){display:none}}
-#mon .mn{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#12222a}
-#mon .mn div{background:#02080b;padding:2px 6px 3px;min-width:0}#mon .mn small{display:block;font-size:13px;color:#8fa3ae;line-height:1.2;white-space:nowrap;overflow:hidden}
+#mon .mn{display:grid;grid-template-columns:.95fr 1.3fr 1fr .9fr;gap:1px;background:#12222a}
+#mon .mn div{background:#02080b;padding:2px 6px 3px;min-width:0;overflow:hidden}#mon .mn small{display:block;font-size:13px;color:#8fa3ae;line-height:1.2;white-space:nowrap;overflow:hidden}
 #mon .mn b{font-size:19px;line-height:1.15;white-space:nowrap}#mon.big .mn b{font-size:24px}
 #mon .mn .bad b{color:#ff6b57;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.55}}
 .c-hr b{color:#6dff8a}.c-bp b{color:#ff7a70}.c-sp b{color:#6fd8ff}.c-rr b{color:#ffe36e}.c-co b{color:#ffe36e}.c-t b{color:#e8e8e8}.c-icp b{color:#d7a6ff}.c-g b{color:#fff}
@@ -206,13 +206,13 @@ input[type=number],input[type=text]{width:100%;background:var(--chip);border:1px
   </aside>
 </div>
 <div class="pop" id="popI"><div class="eh"><span class="et"></span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script src="engine.js?v=474"></script><script src="lib-trauma.js?v=474"></script><script src="lib-med.js?v=474"></script><script src="tx.js?v=474"></script><script src="lib-comp.js?v=474"></script><script src="sim.js?v=474"></script><script src="cases.js?v=474"></script><script src="info.js?v=474"></script>
+<script src="engine.js?v=474"></script><script src="lib-trauma.js?v=545"></script><script src="lib-med.js?v=545"></script><script src="tx.js?v=545"></script><script src="lib-comp.js?v=545"></script><script src="sim.js?v=545"></script><script src="cases.js?v=545"></script><script src="info.js?v=474"></script>
 <script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=485" defer></script><script src="../realbuild.js?v=485" defer></script>
-<script type="module" src="ui.js?v=485"></script>
+<script type="module" src="ui.js?v=545"></script>
 <script src="guide.js?v=466" defer></script>
 <script src="nav.js?v=466" defer></script>
 <script src="../deeplink.js?v=466" defer></script><script src="../caseindex.js?v=466" defer></script><script src="../crosslink.js?v=466" data-sim="whole" defer></script><script src="../casetab.js?v=466" data-sim="whole" defer></script>
-<script src="qx.js?v=474" defer></script>
+<script src="qx.js?v=545" defer></script>
 <script src="examx.js?v=466" data-sim="whole" data-name="Whole patient" data-pane="#p-quiz" defer></script>
 <script src="../deal.js?v=466" defer></script><script src="../tidyall.js?v=466" data-sim="whole" defer></script>
 </body></html>

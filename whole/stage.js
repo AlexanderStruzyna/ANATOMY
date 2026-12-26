@@ -4,7 +4,7 @@
 import {THREE, G, load, ghost} from './body.js?v=474';
 import {OrbitControls} from '../surgery/OrbitControls.js';
 import {tune} from '../surgery/perf.js';
-import {FX} from './fx.js?v=474';
+import {FX} from './fx.js?v=545';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, t) => a + (b - a) * t;
 // region views: centre, width and height of what must fit (cm), and the direction the camera looks from
 export const VIEWS = {
