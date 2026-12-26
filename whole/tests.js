@@ -1,6 +1,6 @@
 // Whole-patient simulator: what a test step shows beyond one line. How to read the test, this patient's numbers as a
 // table, and the pictures (scan.js) made from this patient's own body at this step.
-import {xray, ct, us} from './scan.js?v=473';
+import {xray, ct, us} from './scan.js?v=474';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const READ = {
@@ -59,7 +59,7 @@ export function pictures(id, st, S, sc, host) {
     if (!lv.length) axial(109, 'through the upper abdomen');
   }
   else if (id === 'fast' || id === 'echo') {
-    const wins = id === 'fast' ? [['Right upper abdomen: liver and right kidney', {axis: 'z', at: 6.5, cx: -10.5, cy: 107, half: 11, rot: 1}], ['Left upper abdomen: spleen and left kidney', {axis: 'z', at: 6.5, cx: 10.5, cy: 109, half: 11, rot: -1}], ['Pelvis: behind the bladder', {axis: 'y', at: 81, cx: 0, cz: 9, half: 10}], ['Heart and the sac around it', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}]] : [['Heart, cut across', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}], ['Heart, cut front to back', {axis: 'z', at: 12, cx: 2, cy: 123, half: 10}]];
+    const wins = id === 'fast' ? [['Right upper abdomen: liver and right kidney', {axis: 'z', at: 6.5, cx: -10.5, cy: 107, half: 11, rot: 1}], ['Left upper abdomen: spleen and left kidney', {axis: 'z', at: 6.5, cx: 10.5, cy: 109, half: 11, rot: -1}], ['Pelvis: just above the bladder', {axis: 'y', at: 85, cx: 0, cz: 8, half: 10}], ['Heart and the sac around it', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}]] : [['Heart, cut across', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}], ['Heart, cut front to back', {axis: 'z', at: 12, cx: 2, cy: 123, half: 10}]];
     for (const [name, w] of wins) { const cv = us(S, w), wet = cv.fluid > .012; figs.push(fig(cv, name + '. ' + (wet ? 'Black stripe of free fluid: this window is positive.' : ''), 'Ultrasound')); }
   }
   else if (id === 'ecg') figs.push(fig(ecgStrip(st.o), 'Lead II on top, chest lead V2 below. Small squares are 0.04 seconds.', 'ECG'));

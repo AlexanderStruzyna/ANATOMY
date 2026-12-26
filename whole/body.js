@@ -78,6 +78,7 @@ for (int i = 0; i < ${NL}; i++) { float k = uLesK[i].x; if (k < .5 || k == 7. ||
   else if (k == 6.) c = mix(c, mix(vec3(.8, .72, .42), vec3(.7, .58, .3), n), m * .85);
   else if (k == 8.) c = mix(c, c * vec3(1.25, .6, .55) + vec3(.12, 0., 0.), m * .8);
   else if (k == 9.) c = mix(c, mix(vec3(.5, .5, .56), vec3(.33, .33, .4), n), m * .8);
+  else if (k == 10.) { float jag = (fbm(P * 1.7 + 9.) - .5) * 1.1; float q = uLesK[i].w > 1.5 ? abs(fbm(P * .9 + float(i)) - .5) * 9. : abs(P.x - uLes[i].x + jag); float ln = smoothstep(.42, .16, q) * step(d, 1.) * uLesK[i].y; c = mix(c, vec3(.34, .04, .05), smoothstep(1.5, .3, q) * step(d, 1.) * .55 * uLesK[i].y); c = mix(c, vec3(.03, .0, .0), ln); }
 }
 diffuseColor.rgb = c;
 `;

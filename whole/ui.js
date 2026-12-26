@@ -1,10 +1,11 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
-import {Stage, VIEWS} from './stage.js?v=473';
-import {Monitor} from './monitor.js?v=473';
-import {panes} from './ui2.js?v=473';
-import {SHOT, PV, turn, sig} from './shots.js?v=473';
-import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=473';
+import {Stage, VIEWS} from './stage.js?v=474';
+import {Monitor} from './monitor.js?v=474';
+import {panes} from './ui2.js?v=474';
+import {SHOT, PV, turn, sig} from './shots.js?v=474';
+import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=474';
+import {MORE} from './more.js?v=474';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
@@ -189,6 +190,7 @@ function go(i, now) {
   else if (st.kind === 'avoid' || st.kind === 'hold') h += `<div class="no"><b>${st.kind === 'avoid' ? 'The usual treatment is wrong here.' : 'Right treatment, wrong moment.'}</b> ${esc(st.no)}</div>${st.why && st.why.length ? `<p class="small">Normally given for: ${st.for.map(pname).map(esc).join(', ')}.</p>` : ''}${st.alt && T[st.alt] ? `<p class="why"><b>Instead:</b> ${esc(T[st.alt].n)}.</p>` : ''}<p>${esc(Tx.txt)}</p>`;
   else if (st.kind === 'tx' || st.kind === 'test') {
     h += `<p class="small">${tclock(st.o.t)} after arrival${st.for && st.for.length ? ' · for ' + [...new Set(st.for)].map(pname).map(esc).join(', ') : ''}${Tx.wait ? ` · takes about ${Tx.wait} minutes` : ''}</p><p>${esc(Tx.txt)}</p>`;
+    if (st.kind === 'tx' && MORE[st.id]) h += `<p class="more"><b>How:</b> ${esc(MORE[st.id][0])}</p><p class="more"><b>Watch for:</b> ${esc(MORE[st.id][1])}</p>`;
     if (st.kind === 'test' && READ[st.id]) h += `<details class="read" open><summary>How to read it</summary><p>${esc(READ[st.id])}</p></details>`;
     if (st.why && st.why.length) h += `<p class="why"><b>Here:</b> ${[...new Set(st.why)].map(esc).join('; ')}.</p>`;
     if (st.note) h += `<div class="warn">${esc(st.note)}</div>`;
