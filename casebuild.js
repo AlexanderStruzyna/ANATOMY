@@ -473,8 +473,8 @@
   function marks(ctx, W, Hh, list) {
     const k = window.innerWidth < 600 ? 1.45 : 1;   // bigger number badges where the picture is shown small
     ctx.save(); ctx.font = `700 ${17 * k}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    list.forEach((m, i) => { const x = m.x * W, y = m.y * Hh;
-      if (m.to) { ctx.strokeStyle = 'rgba(255,210,74,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(m.to[0] * W, m.to[1] * Hh); ctx.stroke(); ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.arc(m.to[0] * W, m.to[1] * Hh, 3.5, 0, 7); ctx.fill(); }
+    const put = []; list.forEach((m, i) => { let x = m.x * W, y = m.y * Hh; if (m.to) { for (let q = 0; q < 8 && put.some(o => Math.hypot(o[0] - x, o[1] - y) < 31 * k); q++) y += y < Hh / 2 ? -22 * k * (q % 2 ? -1 : 1) * (q + 1) / 1.5 : 22 * k * (q % 2 ? -1 : 1) * (q + 1) / 1.5; y = Math.max(16 * k, Math.min(Hh - 16 * k, y)); } put.push([x, y]);
+      if (m.to && window.SCANMARK) window.SCANMARK.arrow(ctx, x, y, m.to[0] * W, m.to[1] * Hh, {lw: 2.2 * k, head: 11 * k, col: '#ffd24a'}); else if (m.to) { ctx.strokeStyle = 'rgba(255,210,74,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(m.to[0] * W, m.to[1] * Hh); ctx.stroke(); ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.arc(m.to[0] * W, m.to[1] * Hh, 3.5, 0, 7); ctx.fill(); }
       ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#14110a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 14 * k, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#14110a'; ctx.fillText(String(i + 1), x, y + 1); });
     ctx.restore();
   }
