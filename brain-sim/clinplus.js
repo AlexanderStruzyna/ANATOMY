@@ -56,7 +56,10 @@ function reorder(){const S=SC,w=q('#ivs');if(!S||!w)return;const R=RANK[S.kind];
  const sec=S.kind==='sah'&&S.secured,FIRST=sec?['nimo','htn','ia','evd','ld']:S.type==='csdh'?['hob','burr']:null;
  const rk=b=>{const k=b.dataset.i;if(FIRST&&FIRST.includes(k))return FIRST.indexOf(k)-20;const i=R.indexOf(k);return i<0?-1:i};   /* a treatment only this case has (not in the list) is its main one: it goes first */const sorted=bs.map((b,i)=>[b,rk(b),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
  if(sorted.every((b,i)=>b===bs[i]))return;const more=w.querySelector('.ivmore');for(const b of sorted)w.insertBefore(b,more||null)}
-{const _b=buildIVs;buildIVs=function(){const r=_b.apply(this,arguments);safe(reorder);return r}}
+/* a case with its own list can use a treatment that its kind has no label for: never show the bare code */
+const RAW={airway:'Intubate: protect the airway',dhc:'Decompressive hemicraniectomy',osm:'Mannitol 0.25 to 1 g/kg',hts:'23.4% saline 30 mL',hob:'HOB 30°, head midline'};
+function labels(){document.querySelectorAll('#ivs .iv').forEach(b=>{const k=b.dataset.i;if(RAW[k]&&b.textContent.trim()===k)b.textContent=RAW[k]})}
+{const _b=buildIVs;buildIVs=function(){const r=_b.apply(this,arguments);safe(reorder);safe(labels);return r}}
 
 /* ---------- 1. Clinical tab order ---------- */
 const css=document.createElement('style');css.textContent=`
