@@ -290,7 +290,7 @@
       c.save(); c.fillStyle = 'rgba(5,10,14,.9)'; c.strokeStyle = '#3a5566'; c.lineWidth = 2; c.fillRect(x, 60, 390, 52 + sum); c.strokeRect(x, 60, 390, 52 + sum); c.restore();
       G.text(x + 195, 84, 'Labs', {fs: 17, w: 800, col: '#9fd8e8'}); let y = 106;
       labs.forEach((l, i) => { const a = G.k(.6 + i * .4, 1.1 + i * .4), fl = l[2]; labRow(G, x + 18, y + H[i] / 2, 354, String(l[0]), val(l), fl === 'hi' ? '#ff8a7a' : fl === 'lo' ? '#7fb8ff' : '#e6eef4', a); y += H[i]; }); }
-    if (G.lab) G.title(p.title || 'What you find at the bedside and in the blood', 2);
+    if (G.lab) G.title(p.title || p.title || 'What you find at the bedside and in the blood', 2);
   };
   // Words wrapped into a box. The size is measured in the very font the words are then drawn in (same whole-pixel size): measured at a fractional size the
   // lines came out longer than the box on some computers, ran past its edge and were pushed left onto their dot. Each line also has a hard width limit.
@@ -662,10 +662,15 @@
     const labs = (c.labs || []).map(([n, val, f]) => [n, String(val).replace(/\s*\(.*$/, ''), f || flag(val, n)]);
     steps.push({t: 'What you find', lv: 'Exam and labs', anim: 'findings', p: {signs: (c.find?.length ? c.find : c.signs || []).slice(0, 5), labs: labs.slice(0, 7)}, li: (c.find?.length ? c.find : c.signs || []).slice(0, 6).map(esc), sy: {k: 'find', i: 1}});
     // 6 tests
-    if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
+    // a diagnosis made from the story and the exam alone: no blood tubes or scan in the picture
+    const bed = c.bedside && c.dx?.length && (c.find || c.signs || []).length;
+    if (bed) steps.push({t: 'How the diagnosis is made', lv: 'Tests', anim: 'findings', p: {title: 'Made from the story and the exam', signs: (c.find?.length ? c.find : c.signs).slice(0, 4).map(x => short(x, 240)), labs: []}, li: c.dx.map(x => String(x).replace(/^clinical( diagnosis)?\b[.;]?\s*/i, '')).filter(Boolean).map(x => esc(x[0].toUpperCase() + x.slice(1))), d: 'The story and the exam are enough. A test is added only when something does not fit.', sy: {k: 'test'}});
+    else if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
     // 7.. treatments
     const ctx = {dx: c.dx, mon, mt};
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
+    // the whole treatment as an ordered list, when the case has one
+    if (c.plan?.length) { const at = steps.findIndex(s => s.tx); steps.splice(at < 0 ? steps.length : at, 0, {t: 'The treatment, in order', lv: 'Treatment', anim: 'findings', p: {title: 'The treatment, in order', signs: c.plan.map((x, i) => (i + 1) + '. ' + x), labs: []}, li: c.plan.map(esc), sy: {k: 'wide'}}); }
     // the scene's treatment switch, when the cell scene has one: show the treatment working at cell level
     if (cellS?.tx && c.sc?.tx !== 0 && (c.tx || []).length) { let at = steps.findIndex(s => s.tx && s.anim !== 'tx_assess'); if (at < 0) at = steps.findIndex(s => s.tx); steps.splice(at + 1, 0, {t: 'Inside the cells: ' + short(cellS.tx.on, 50), lv: 'Cell level', anim: 'scene', p: {id: cellS.id, from: Math.max(0, cellS.tx.at ?? cellS.steps.length - 1), tx: 1}, d: cellS.tx.d, tx: true, sy: {k: 'tx', i: 0, tx: c.tx[0]?.k}}); }
     if (healS) steps.push({t: 'Healing: ' + short(healS.title, 60), lv: healS.lv + ' level', anim: 'scene', p: {id: healS.id, from: 0, per: 3.6}, d: esc(healS.steps.map(x => x.t).join(' → ')), sy: {k: 'after'}});
