@@ -1,5 +1,6 @@
 // "Visual within a visual": close-up diagrams that play along with the 3D injury timeline.
 // Each inset returns {svg, cap} for a time t (0 uninjured .. 1 full injury) and the active treatments.
+import {EXTRA, EXTRA_NAMES, applyClose, extraKey, setup} from './closeups.js?v=480';
 const W = 320, H = 200;
 const C = {bone:'#eadfc4', cortex:'#f3ead3', canc:'#d9c29b', marrow:'#c9604a', cart:'#9fd0dc', muscle:'#b8443b', muscle2:'#9a3530', tendon:'#efe7d4', blood:'#8c1a26',
   fluid:'#e8d26a', pus:'#c9bf53', nerve:'#f0c94a', myelin:'#f7f0dc', art:'#d8323f', vein:'#4a6fc4', ink:'#e8edf2', mute:'#9aa7b4', bg:'#11161c', callus:'#a9c3d6', dead:'#5b6170', crystal:'#ffffff', cyst:'#7fc7ae', tumor:'#9b7fd0'};
@@ -383,10 +384,10 @@ export function muscle(t, o) {
 
 // ---------- tendon or ligament collagen ----------
 export function collagen(t, o) {
-  const g = o.grade || 3; const isLig = o.kind === 'ligament'; const tx = o.tx || new Set(); const fixed = tx.has('repair');
+  const g = o.grade ?? 3; const isLig = o.kind === 'ligament'; const tx = o.tx || new Set(); const fixed = tx.has('repair');
   const k = sm(0.05, 0.9, t); const N = 10; let b = `<rect width="${W}" height="${H}" fill="url(#gSoft)"/>`;
   const stretch = sm(0, 0.4, t); const amp = 5 * (1 - stretch);
-  const breakFrac = g >= 3 ? 1 : g === 2 ? 0.5 : 0.12; const nBreak = fixed ? 0 : Math.round(N * breakFrac * sm(0.35, 0.9, t));
+  const breakFrac = g >= 3 ? 1 : g === 2 ? 0.5 : g ? 0.12 : 0; const nBreak = fixed ? 0 : Math.round(N * breakFrac * sm(0.35, 0.9, t));
   b += `<rect x="0" y="36" width="34" height="138" fill="url(#gBone)"/><rect x="0" y="36" width="34" height="138" fill="url(#pTrab)" opacity="0.5"/><rect x="286" y="36" width="34" height="138" fill="${isLig ? 'url(#gBone)' : 'url(#pMus)'}"/>`;
   // fascicles: groups of wavy fibrils wrapped in a thin sheath
   for (let fsc = 0; fsc < 3; fsc++) { const y0 = 46 + fsc * 42; b += `<rect x="34" y="${y0 - 3}" width="252" height="38" rx="14" fill="#efe3c6" opacity="0.35" stroke="#c9b48c" stroke-opacity="0.6"/>`; }
@@ -815,12 +816,18 @@ export function axial(t, o) {
   return {svg:wrap(`<rect width="${W}" height="${H}" fill="url(#gSoft)"/>` + r.b + ttl(r.title), 'axial'), cap:t < 0.05 ? r.cap0 : r.cap};
 }
 
-export const KINDS = {fracture, bone, muscle, collagen, joint, compartment, nerve, spine, physis, axial};
+setup({W, H, C, sm, f1, lab, rnd, ttl, arrow, wrap, blob, bone, physis, joint});
+// a case can bring its own title and caption (closeups.js)
+const told = fn => (t, o = {}) => { const r = fn(o.soft ? t * 0.35 : t, o);
+  if (o.heel) r.svg = r.svg.replace('Patellar tendon', o.heel === 2 ? 'Forearm flexor tendon' : 'Achilles tendon').replace('Tibial tubercle', o.heel === 2 ? 'Inner side of elbow' : 'Back of the heel');
+  if (o.chalk) r.svg = r.svg.replace('</svg>', `<path d="${blob(160, 104, 40 * t + 1, 20 * t + 1, 11)}" fill="#fbfaf4" stroke="#cfc8b0"/></svg>`);
+  if (o.title && !/^(bonex|xjoint|layers|column|aai|cordx|pataxial)$/.test(fn.name)) { const n = ttl(o.title), i = r.svg.indexOf('<rect x="2" y="2" width="'); if (i > 0) { const j = r.svg.indexOf('</text>', i) + 7; r.svg = r.svg.slice(0, i) + n + r.svg.slice(j); } } if (o.cap && t >= 0.05 && !(fn.name === 'pataxial')) r.cap = o.cap; return r; };
+export const KINDS = Object.fromEntries(Object.entries({fracture, bone, muscle, collagen, joint, compartment, nerve, spine, physis, axial, ...EXTRA}).map(([k, f]) => [k, told(f)]));
 export const MODE_N = {dislocation:'Dislocation', effusion:'Joint fluid', blood:'Bleeding in joint', pus:'Infected joint', crystal:'Crystals', arthritis:'Cartilage wear', bursa:'Bursa', synovitis:'Joint lining', fracture:'Inside the bone', osteoporosis:'Bone density', bruise:'Bone bruise', infarct:'Dead bone', tumor:'Bone tumor', infection:'Bone infection', tear:'Muscle fibers tearing', swell:'Muscle swelling', atrophy:'Muscle wasting', necrosis:'Muscle breakdown', inflame:'Inflamed tissue', wedge:'Vertebra', burst:'Burst vertebra', chance:'Spine pulled apart', disc:'Disc and nerve root', listhesis:'Slipped vertebra', facet:'Facet dislocation', stenosis:'Narrow canal', scfe:'Growth plate slip', salter:'Growth plate', apophysis:'Growth center'};
 export const NAMES = {fracture:'Fracture type', bone:'Inside the bone', muscle:'Muscle fibers', collagen:'Tendon or ligament fibers', joint:'Joint close-up', compartment:'Compartment pressure', nerve:'Nerve', spine:'Spine close-up', physis:'Growth plate', axial:'Fracture close-up'};
 
 // Pick the close-ups that explain a scenario
-export const tabName = x => x.k === 'axial' ? 'Fracture close-up' : x.k === 'fracture' ? 'Fracture type' : x.k === 'collagen' ? (x.o.kind === 'ligament' ? 'Ligament fibers' : 'Tendon fibers') : (MODE_N[x.o.mode] || NAMES[x.k]);
+export const tabName = x => x.o.tab ? x.o.tab : EXTRA_NAMES[x.k] && !MODE_N[x.o.mode] ? EXTRA_NAMES[x.k] : x.k === 'axial' ? 'Fracture close-up' : x.k === 'fracture' ? 'Fracture type' : x.k === 'collagen' ? (x.o.kind === 'ligament' ? 'Ligament fibers' : 'Tendon fibers') : (MODE_N[x.o.mode] || NAMES[x.k]);
 export function insetsFor(s) {
   const out = []; const add = (k, o = {}) => { if (!out.some(x => x.k === k && x.o.mode === o.mode)) out.push({k, o}); };
   const fx = s.fx || []; const id = s.id || ''; const txt = (s.t + ' ' + (s.syn || '')).toLowerCase();
@@ -859,10 +866,11 @@ export function insetsFor(s) {
   if (/oa$|osteoarthritis/.test(id + txt)) add('joint', {mode:'arthritis'});
   if (out.some(x => x.k === 'axial')) for (let i = out.length - 1; i >= 0; i--) if (out[i].k === 'bone' && out[i].o.mode === 'bruise' || out[i].k === 'muscle' && out[i].o.mode === 'inflame') out.splice(i, 1);
   if (!out.length) add(/spine/.test(s.r) ? 'spine' : 'muscle', /spine/.test(s.r) ? {mode:'disc'} : {mode:'inflame'});
-  return out;
+  return applyClose(id, out);
 }
 // colour key for each close-up: [colour, name]
 export function insetKey(k, o = {}) {
+  if (EXTRA[k]) return extraKey(k, o);
   const m = o.mode || ''; const tx = o.tx || new Set(); const out = [];
   const A = (...x) => out.push(...x);
   const BONE = ['#f3e8cc', 'Compact bone (cortex)'], SPONGY = ['#e8d9b4', 'Spongy bone'], MAR = ['#a8402f', 'Red marrow'], YMAR = ['#d29454', 'Yellow (fatty) marrow'], CART = ['#bfe0ea', 'Cartilage'], BLOOD = [C.blood, 'Blood or hematoma'];

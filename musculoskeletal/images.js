@@ -131,7 +131,7 @@ export const IMG = {
 "leg",
 "knee"
 ],
-"m": "sarcoma|ewing|tumou?r|myeloma"
+"m": "sarcoma|ewing"
 },
 "bone-infection": {
 "src": "img/bone-infection.jpg",
@@ -304,7 +304,8 @@ export const IMG = {
 "u": "https://commons.wikimedia.org/wiki/File:L1_2_vertebral_fracture.jpg",
 "r": [
 "tlspine"
-]
+],
+"m": "compression|osteoporo|wedge"
 },
 "spine-chance": {
 "src": "img/spine-chance.jpg",
@@ -324,7 +325,8 @@ export const IMG = {
 "u": "https://commons.wikimedia.org/wiki/File:Blausen_0484_HerniatedLumbarDisc.png",
 "r": [
 "tlspine"
-]
+],
+"m": "l4l5|microdisc|sciatica|cauda"
 },
 "spine-listhesis": {
 "src": "img/spine-listhesis.jpg",

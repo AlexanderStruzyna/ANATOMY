@@ -72,10 +72,11 @@ export function describe(s) {
   const out = [];
   for (const e of s.fx || []) {
     if (e.fr) {
-      const where = e.f != null ? third(e.f) : 'at the injured end';
-      let t = `The ${nice(e.fr)} breaks ${where}, ${PAT[e.p] || 'across the bone'}.`;
+      const rib = / rib$/.test(e.fr), flat = /sternum|scapula|hip bone|sacrum|mandible|vertebra|clavicle|nasal|zygomatic|maxilla/.test(e.fr);   // these have no upper and lower end
+      const where = rib ? 'at the side of the chest' : e.f != null && !flat ? third(e.f) : /clavicle/.test(e.fr) && e.f != null ? (e.f < 0.36 ? 'near the breastbone end' : e.f < 0.67 ? 'in its middle third' : 'near its outer end') : '';
+      let t = `The ${nice(e.fr)} breaks${where ? ' ' + where + ',' : ''} ${PAT[e.p] || 'across the bone'}.`;
       const mo = motion(e);
-      const frag = e.mv === 'prox' ? 'upper fragment' : 'lower fragment';
+      const frag = rib ? 'front piece' : flat ? 'loose piece' : e.mv === 'prox' ? 'upper fragment' : 'lower fragment';
       if (mo) t += ` The ${frag} ${mo}.`;
       else if (e.p !== 'greenstick' && e.p !== 'buckle') t += ' The pieces stay roughly in line (undisplaced).';
       if (e.frag2) t += ' A second fragment breaks free.';
@@ -130,8 +131,12 @@ function focusWord(s) {
   return n.length ? list(n) : 'highlighted area';
 }
 
+// a case is written for the right side; on the left limb its side views are mirrored
+export function sideDir(s, side) { return side === 'L' && s.side !== 'L' && !/spine|head|whole/.test(s.r) ? ({left:'right', right:'left'}[s.dir] || s.dir) : s.dir; }
+
 // Suggested camera views. Each: {n, cap, layers, xray, cut, dir, zoom}
-export function viewsFor(s, side) {
+export function viewsFor(s0, side) {
+  const s = {...s0, dir:sideDir(s0, side)};
   const fxs = s.fx || [];
   const bony = fxs.some(e => e.fr || e.dis || e.wedge);
   const hasLig = fxs.some(e => e.lig), hasNv = fxs.some(e => e.nv);
@@ -140,7 +145,7 @@ export function viewsFor(s, side) {
   const latDir = side === 'L' ? 'left' : 'right';
   const def = s.layers || (bony ? 'bone' : 'muscle');
   const v = [];
-  v.push({n:'Injury close-up', layers:def, dir:s.dir || 'front', cap:`The main view, centered on the injured ${regionWord(s)}. ${describe(s)[0] || ''}`});
+  v.push({n:'Injury close-up', layers:def, dir:s.dir || 'front', zoom:s.zoom, cap:`The main view, centered on the injured ${regionWord(s)}. ${describe(s)[0] || ''}`});
   if (bony) {
     v.push({n:'Front view (like an AP X-ray)', layers:'bone', dir:'front', cap:'Looking from the front shows sideways shift (outward or inward) and angulation. This is the first of the two X-ray views every fracture needs.'});
     v.push({n:'Side view (like a lateral X-ray)', layers:'bone', dir:latDir, cap:'From the side you see forward or backward shift and tilt that the front view hides. A fracture can look normal on one view, which is why two views are always taken.'});
@@ -152,7 +157,7 @@ export function viewsFor(s, side) {
   v.push({n:'Tendons, ligaments and cartilage', layers:'tendon', dir:s.dir || 'front', cap:'Muscles almost transparent and bones faint, so the white connective tissue stands out: tendons, ligaments, fascia, joint cartilage and discs.'});
   if (s.dir !== 'back') v.push({n:'From behind', layers:def, dir:'back', cap:'The back of the injury: hamstrings, calf, back muscles, the back of joints and structures you cannot see from the front.'});
   else v.push({n:'From the front', layers:def, dir:'front', cap:'The front of the injury, to compare with the main view from behind.'});
-  v.push({n:'Inside side view', layers:def, dir:side === 'L' ? 'right' : 'left', cap:'The inner (medial) side of the limb, where many ligaments, nerves and vessels run.'});
+  if (!/spine|head|whole|chest/.test(s.r)) v.push({n:'Inside side view', layers:def, dir:side === 'L' ? 'right' : 'left', cap:'The inner (medial) side of the limb, where many ligaments, nerves and vessels run.'});
   if (bony || soft) v.push({n:'Muscles around the injury', layers:'deep', dir:s.dir || 'front', cap:'See-through muscles show which muscles pull on the fragments (the deforming forces) and which tissues are squeezed or stretched.'});
   if (soft) v.push({n:'Muscle layer', layers:'muscle', dir:s.dir === 'back' ? 'front' : 'back', cap:'The opposite side of the limb with full muscles, to see the whole length of the affected muscles and tendons.'});
   if (hasLig) v.push({n:'Ligaments only', layers:'bone', ligs:true, dir:s.dir || 'front', cap:'Muscles hidden so the ligaments that hold the joint together stand out. A torn ligament turns red and its ends pull apart.'});

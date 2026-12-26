@@ -92,9 +92,9 @@ export default [
  mgmt:['Splint ONLY the middle joint straight, day and night, for 6 weeks. If it bends once, the clock starts again', 'Bend the tip actively from day 1: this pulls the side bands back up', 'Night splint for 4 to 6 more weeks', 'Surgery for an open cut, a large bone chip that moved, or when splinting fails'],
  comp:['Stiff bent finger', 'Skin sores under the splint'],
  pearl:'Every jammed finger that hurts on the BACK of the middle joint gets an Elson test or a splint and a recheck in a week.',
- fx:[{dis:'middle phalanx of middle finger', d:{}, ang:[48,'ant'], digit:3}, {mark:'proximal phalanx of middle finger', at:{f:[0.5,0.02,0]}, k:'heat', r:[0.6,0.5,0.5], label:'Central slip torn off here'}], tx:['splint','repair'],
+ fx:[{dis:'middle phalanx of middle finger', d:{}, ang:[48,'ant'], digit:3}, {mark:'proximal phalanx of middle finger', at:{f:[0.5,0.08,0.62]}, k:'heat', r:[0.6,0.5,0.5], label:'Central slip torn off here'}], tx:['splint','repair'],
  txn:{splint:['Splint the middle joint straight, 6 weeks', 'Holds the torn ends together. The tip stays free, and bending it pulls the side bands back on top.'], repair:['Repair of the central slip', 'The tendon is stitched or anchored back to the bone. For open cuts, a moved bone chip, or a failed splint.']},
- pic:{cause:['finger7', {mode:'bad'}, 'The torn slip lets the bone pop through like a button'], tx:['finger7', {mode:'splint'}]}, layers:'bone', view:'hand', dir:'right', related:['mallet','ra-hand','pip-dislocation']},
+ pic:{cause:['finger7', {mode:'bad'}, 'The torn slip lets the bone pop through like a button'], tx:['finger7', {mode:'splint'}]}, layers:'bone', view:'hand', dir:'right', zoom:0.45, hide:['proximal phalanx of thumb', 'distal phalanx of thumb', 'proximal phalanx of index finger', 'middle phalanx of index finger', 'distal phalanx of index finger', 'first metacarpal bone'], related:['mallet','ra-hand','pip-dislocation']},
 
 {id:'jia', t:'Three-year-old limping every morning: juvenile idiopathic arthritis', r:'knee', k:'pediatric', k2:['joint'], a:'R', syn:'JIA juvenile rheumatoid arthritis oligoarticular uveitis ANA child swollen knee morning stiffness methotrexate',
  sum:'A swollen knee without much pain. The joint is only half of it: a silent eye inflammation can blind her.',
