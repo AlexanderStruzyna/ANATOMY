@@ -105,12 +105,14 @@
   // -> {draw(ctx, W, H), A (the anchor points the drawing returned, for numbered marks), ratio, M(key | [x, y], name, text)}
   function pic(kind, seed, fn, o = {}) {
     const I = window.CASEIMG, h = o.h || 360, RS = window.RealScan, real = !!(RS && RS.ready); let A = {};
-    try { const cv = document.createElement('canvas'); cv.width = 640; cv.height = 360; A = fn(cv.getContext('2d')) || {}; } catch (e) { console.error(e); }
+    try { const cv = document.createElement('canvas'); cv.width = 640; cv.height = h; const k = cv.getContext('2d'); if (h !== 360) k.scale(1, h / 360); A = fn(k) || {}; } catch (e) { console.error(e); }
     const tags = c => { if (o.a) I.txt(c, o.a, 10, 26, {w: 700}); if (o.b) I.txt(c, o.b, 630, 26, {align: 'right', color: '#ffe08a'}); if (o.rl) { I.txt(c, 'R', 10, h - 8, {color: '#9fd6ff'}); I.txt(c, 'L', 630, h - 8, {align: 'right', color: '#9fd6ff'}); } };
     // the marks were placed on the picture as it was then (a real slice, or the drawing while the slices load), so the picture keeps that kind
     const pinned = f => { if (RS) RS.pin = real; try { f(); } finally { if (RS) RS.pin = null; } };
     const draw = kind === 'film' ? (ctx, W, Hh) => pinned(() => I.film(ctx, W, Hh, seed, fn, {h, over: tags, ...(o.film || {})})) : (ctx, W, Hh) => { I.plain(ctx, W, Hh, o.bg || '#141a20', c => { fn(c); tags(c); }); };
-    const M = (k, n, d) => { let p = Array.isArray(k) ? k : A[k]; if (p && Array.isArray(p[0])) p = p[0]; return p ? {x: p[0] / 640, y: p[1] / 360, n, d} : null; };
+    const M = (k, n, d) => { let p = Array.isArray(k) ? k : A[k]; if (p && Array.isArray(p[0])) p = p[0]; if (!p) return null; if (kind !== 'film' || !real) return {x: p[0] / 640, y: p[1] / 360, n, d};
+      // on a scan the number stands beside the finding with an arrow, so it does not hide it
+      const dx = p[0] - 320, dy = p[1] - 180, l = Math.hypot(dx, dy), a = l < 26 ? -.7 : Math.atan2(dy, dx), x = Math.max(24, Math.min(616, p[0] + Math.cos(a) * 58)), y = Math.max(44, Math.min(336, p[1] + Math.sin(a) * 50)); return {x: x / 640, y: y / 360, to: [p[0] / 640, p[1] / 360], n, d}; };
     return {draw, A, ratio: h / 640, M};
   }
   const rep = (k, n, p, tech, find, imp, next, marks) => ({k, n, tech, find: (find || []).filter(Boolean), imp: (imp || []).filter(Boolean), next: next && next.filter(Boolean), ...(p ? {draw: p.draw, ratio: p.ratio} : {}), marks: (marks || []).filter(Boolean)});
