@@ -3,6 +3,7 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 S.push({id: 'pe-organ', sim: 'lungs', lv: 'Organ', title: 'Pulmonary embolism: a clot blocks the lung and strains the right heart', zin: 'alv-ards', zout: 'vent-organ',
   kw: /embol|\bpe\b|\bdvt\b|thromb|heparin|anticoag|alteplase|tenecteplase|dead space|right (heart|ventric)|d-?dimer|enoxaparin|apixaban/i,
+  src: [['AHA/ACC pulmonary embolism guideline, 2026', 'https://pubmed.ncbi.nlm.nih.gov/41712677/'], ['Pulmonary embolism, review 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11428250/']],
   steps: [
     {t: 'A clot forms in a leg vein', d: 'Slow flow, an injured vein wall or blood that clots easily (surgery, cancer, long travel, estrogen) lets a clot grow behind a valve in a deep vein. Often it gives no sign.'},
     {t: 'It breaks loose and travels', d: 'The clot floats up the inferior vena cava, through the right side of the heart, and <b>sticks where the lung arteries divide</b>.'},
@@ -40,12 +41,13 @@ S.push({id: 'pe-organ', sim: 'lungs', lv: 'Organ', title: 'Pulmonary embolism: a
 
 S.push({id: 'pneumonia', sim: 'lungs', lv: 'Cell', title: 'Pneumonia: an air sac fills with germs, white cells and fluid', zout: 'vent-organ', zin: null,
   kw: /pneumon|infect|bacteri|consolidat|aspirat|empyema|sputum|antibiotic|ceftriaxone|azithromycin|legionella|influenza|covid|vap\b|septic/i,
+  src: [['Pneumonia, Nature Reviews primer 2021', 'https://pubmed.ncbi.nlm.nih.gov/33833230/'], ['X-ray clearing after pneumonia, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11952742/'], ['X-ray clearing in older adults, 2004', 'https://pubmed.ncbi.nlm.nih.gov/14728631/']],
   steps: [
     {t: 'A clean air sac', d: 'Air and blood are separated by a wall thinner than a red cell. One <b>alveolar macrophage</b> patrols each sac and removes the few germs that get this far.'},
     {t: 'Germs get past the guards', d: 'After a virus, aspiration, smoking or with a breathing tube, bacteria reach the sac in numbers. The macrophage calls for help with <b>cytokines</b>, which also cause fever.'},
     {t: 'The sac fills', d: 'Capillaries open and leak. Protein-rich fluid, fibrin, red cells and <b>neutrophils</b> pour in. The lung turns solid: dull to tap, bronchial breath sounds, white on the X-ray.'},
     {t: 'Blood passes without oxygen', d: 'Blood still flows past a sac with no air: a <b>shunt</b>. It mixes with good blood and pulls the saturation down, and extra oxygen helps only partly. If germs enter the blood, sepsis follows.'}],
-  tx: {on: 'Antibiotics, oxygen and time', d: 'The right <b>antibiotic</b> early kills the bacteria. Macrophages then clear the debris and the wall heals, usually without a scar. Fever and heart rate settle in 2 to 3 days, the X-ray takes 4 to 6 weeks. Lying with the <b>good lung down</b> sends blood to the part that has air.', at: 1},
+  tx: {on: 'Antibiotics, oxygen and time', d: 'The right <b>antibiotic</b> early kills the bacteria. Macrophages then clear the debris and the wall heals, usually without a scar. Fever and heart rate settle in 2 to 3 days, the X-ray lags: clear in about two thirds by 4 weeks, slower in smokers and older people. Lying with the <b>good lung down</b> sends blood to the part that has air.', at: 1},
   draw(G) { const {ctx} = G, T = G.TAU; G.bg('#1a1014', '#070405');
     const bug = G.on(1) * (1 - G.tx * .92), fill = G.on(2) * (1 - G.tx * .8), sh = G.on(3) * (1 - G.tx * .85), cx = 420, cy = 260, br = 1 + .025 * Math.sin(G.t * 1.6) * (1 - fill);
     G.tissue(0, 0, 1000, 600, '#7a3a48', 9, 260, .45);

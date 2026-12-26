@@ -2,6 +2,7 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 S.push({id: 'hf-neuro', sim: 'heart', lv: 'Organ', title: 'Heart failure: a weak pump and the hormones that make it worse', zin: 'myo-ap', zout: 'mi-organ',
   kw: /heart failure|hfref|hfpef|cardiomyopathy|ejection fraction|furosemide|diuretic|sacubitril|spironolactone|sglt2|empagliflozin|dapagliflozin|bnp|congestion|pulmonary edema/i,
+  src: [['AHA/ACC/HFSA heart failure guideline, 2022', 'https://pubmed.ncbi.nlm.nih.gov/35363500/'], ['Neurohormones in heart failure, review 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5286912/']],
   steps: [
     {t: 'A healthy pump', d: 'The left ventricle empties more than half of its blood with each beat (ejection fraction 55 to 70%). The kidney sees good flow and lets salt and water go.'},
     {t: 'The muscle weakens', d: 'After an infarct, a virus, alcohol or years of high pressure the squeeze falls. The ventricle <b>stretches</b> to keep the stroke volume up, and the pressure in it rises.'},
@@ -41,6 +42,7 @@ S.push({id: 'hf-neuro', sim: 'heart', lv: 'Organ', title: 'Heart failure: a weak
 
 S.push({id: 'reentry', sim: 'heart', lv: 'Tissue', title: 'Re-entry: how one beat gets caught in a loop', zin: 'myo-ap', zout: 'mi-organ',
   kw: /re-?entry|svt|avnrt|flutter|wpw|accessory|ventricular tachycardia|\bvt\b|ablation|adenosine|cardioversion|fibrillation|scar/i,
+  src: [['ACC/AHA/HRS supraventricular tachycardia guideline, 2015', 'https://pubmed.ncbi.nlm.nih.gov/26409259/'], ['Atrial flutter circuit, review 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11262378/'], ['Ventricular tachycardia in scar, review 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10836816/']],
   steps: [
     {t: 'A normal beat goes both ways and dies out', d: 'The electrical wave splits around tissue that cannot conduct: a scar, a valve ring or two paths in the AV node. The two halves <b>meet on the far side and cancel</b>, because the cells behind them are still resting.'},
     {t: 'An early beat finds one side still asleep', d: 'One path recovers slowly. A premature beat arrives before it is ready and is <b>blocked</b> there. It can only travel down the other, slower path.'},

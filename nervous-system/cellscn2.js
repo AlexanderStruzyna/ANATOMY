@@ -3,12 +3,13 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 S.push({id: 'disc-root', sim: 'nervous-system', own: 1, lv: 'Organ', title: 'Slipped disc: how a disc presses on a nerve root', zin: 'nerve-squeeze', zout: 'cord-organ',
   kw: /disc|herniat|radiculopath|sciatica|root|lumbar|cervical spond|foraminal|cauda|discectomy|laminectomy/i,
+  src: [['Lumbar disc herniation, review 2010', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4799068/'], ['How a slipped disc shrinks, review 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9396855/']],
   steps: [
     {t: 'A healthy disc', d: 'Seen from above. A soft, wet core (<b>nucleus</b>) sits inside tough rings (<b>annulus</b>). Behind it are the nerve sac in the middle and one <b>root</b> on each side, leaving through its own opening.'},
     {t: 'The rings crack', d: 'With age the core dries and the rings split, usually at the back and to one side, where the long ligament is thin. This alone causes back or neck pain.'},
     {t: 'The core pushes out', d: 'The core squeezes through the crack and touches the root. It presses, and its proteins also <b>inflame</b> the root (TNF, interleukins). Pain shoots down the limb: the chemical part explains why pain can be severe with a small bulge.'},
     {t: 'The root stops working', d: 'With more pressure the root\'s small vessels close. First tingling, then <b>numbness, a lost reflex and weakness</b> in the area of that root. A very large central piece presses on all the roots at once: cauda equina syndrome, an emergency.'}],
-  tx: {on: 'Time and movement; surgery if weakness grows', d: 'In most people white cells <b>eat the loose piece</b> and it shrinks: about 9 in 10 improve within 6 to 12 weeks with activity and pain relief. A steroid injection calms the inflamed root for weeks. <b>Discectomy</b> removes the piece when weakness is growing or pain does not settle. Numb saddle or retained urine: surgery now.', at: 2},
+  tx: {on: 'Time and movement; surgery if weakness grows', d: 'In most people white cells <b>eat the loose piece</b> and it shrinks: seen on repeat scans in about 6 of 10. Pain usually settles in 4 to 6 weeks with activity and pain relief. A steroid injection calms the inflamed root for weeks. <b>Discectomy</b> removes the piece when weakness is growing or pain does not settle. Numb saddle or retained urine: surgery now.', at: 2},
   draw(G) { const {ctx} = G, T = G.TAU; G.bg('#1a1412', '#060404');
     const cr = G.on(1), out = G.on(2) * (1 - G.tx * .82), pr = G.on(3) * (1 - G.tx * .85), cx = 400, cy = 210;
     G.tissue(0, 330, 800, 270, '#7a2f34', 5, 200, .55);
@@ -33,6 +34,7 @@ S.push({id: 'disc-root', sim: 'nervous-system', own: 1, lv: 'Organ', title: 'Sli
 
 S.push({id: 'nerve-squeeze', sim: 'nervous-system', own: 1, lv: 'Cell', title: 'A squeezed nerve: lost insulation, lost fiber, and regrowth', zout: 'disc-root', zin: 'axon-gbs',
   kw: /carpal|tunnel|cubital|entrap|compress|neuropraxia|axonotmesis|neurotmesis|palsy|wrist drop|foot drop|peroneal|fibular|radial|ulnar|median|regenerat|wallerian|nerve injur/i,
+  src: [['Nerve injury in orthopedic surgery, review 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8419797/'], ['Nerve regrowth and muscle, review 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7697710/']],
   steps: [
     {t: 'A healthy fiber', d: 'Each long fiber (<b>axon</b>) is wrapped in fatty insulation (<b>myelin</b>), made by Schwann cells. The signal jumps from gap to gap at 50 to 60 meters a second.'},
     {t: 'Pressure strips the insulation', d: 'Pressure first closes the tiny vessels of the nerve, which causes tingling at night. If it lasts, the myelin under it thins and the signal <b>slows or stops at that point</b>. The fiber is alive: recovery takes days to 3 months.'},
