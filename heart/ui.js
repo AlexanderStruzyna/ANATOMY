@@ -3,7 +3,7 @@ import * as LES from './lesion3d.js?v=441';
 import * as __C from './core.js?v=384'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=384';
 import {RX, DX} from './explain.js?v=384';
-import {SCEN, GROUPS} from './scen.js?v=403';
+import {SCEN, GROUPS} from './scen.js?v=479';
 import {PT} from './patients.js?v=403';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -357,6 +357,7 @@ function loadCase(id, first) {
   b.append(el('button', {class:'btn', style:'margin-top:8px;margin-right:6px', on:{click:() => listenOpen()}}, '🩺 Listen to this heart'));
   if (['afrvr', 'postopaf', 'aflutter', 'wpwaf', 'antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id)) b.append(el('button', {class:'btn', style:'margin-top:8px', on:{click:() => { document.querySelector('.clotbox')?.setAttribute('open', ''); clotOpen(['antstemi', 'cshock', 'takotsubo', 'hfref'].includes(sc.id) ? 'lv' : 'laa'); }}}, '🩸 Watch a clot build up over time'));
   b.append(el('h3', {}, 'Monitor and hemodynamics'), el('table', {class:'hd', id:'hd'}));
+  if (sc.how) b.append(el('h3', {}, 'How it happens'), el('p', {}, sc.how));
   b.append(el('h3', {}, 'Key findings'), el('ul', {}, sc.find.map(f => el('li', {}, f))));
   b.append(el('h3', {}, 'Management'), el('ul', {}, sc.mgmt.map(f => el('li', {}, f))));
   if (sc.watch?.length) b.append(el('h3', {}, 'Watch for'), el('ul', {class:'watch'}, sc.watch.map(f => el('li', {}, f))));
