@@ -1,6 +1,6 @@
 // Whole-patient simulator: what a test step shows beyond one line. How to read the test, this patient's numbers as a
 // table, and the pictures (scan.js) made from this patient's own body at this step.
-import {xray, ct, us} from './scan.js?v=474';
+import {xray, ct, us} from './scan.js?v=484';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const READ = {
@@ -43,6 +43,27 @@ function marksOf(S, sc, s) {
 }
 const fig = (cv, cap, tag) => { const f = document.createElement('figure'); f.className = 'scan'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', cap); f.append(cv); const c = document.createElement('figcaption'); c.innerHTML = `<b>${esc(tag)}</b> ${esc(cap)}` + (cv.marks && cv.marks.length ? `<ol>${cv.marks.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : ''); f.append(c); return f; };
 const TORSO = {x0: -24, x1: 24, y0: 68, y1: 168};
+// Head CT on a real scan. The injury is painted at the size this patient has now. With two or more head injuries at once
+// the cut through this patient's own 3D body is used instead, because the painted slice holds one finding at a time.
+const headProbs = s => s.probs.filter(p => !p.gone && HEADP.includes(p.id));
+const RS = () => window.RealScan, headReady = () => RS() && window.BRAINMR && window.BRAINMR.ready && window.SCANMARK;
+function headReal(sc, s) {
+  const L = headProbs(s), p = L[0]; if (L.length > 1 || !headReady()) return null;
+  const fx = p && sc.fx.find(x => x.own === p.id && x.k === p.id), side = p && p.side || 'L', cv = document.createElement('canvas'), Z = .95; cv.width = cv.height = 560;
+  const c = cv.getContext('2d'), SM = window.SCANMARK, ends = []; c.fillStyle = '#000'; c.fillRect(0, 0, 560, 560); c.save();
+  if (p && /^(tsah|sah|stroke)$/.test(p.id)) {
+    const r = window.BRAINMR.scan(p.id === 'stroke' ? {ty: 'isch', side: 'L', terr: 'MCA'} : {ty: 'sah', sah: 'cvx', side}, 'CT', p.id === 'stroke' ? Math.max(1, p.age / 60) : 3), k = 560 / 520, x = q => 280 + (q - 220) * k, y = q => q * k; c.imageSmoothingQuality = 'high'; c.drawImage(r.cv, x(0), 0, 440 * k, 560);
+    const m = r.marks.find(m => m.k === 'core') || r.marks[0]; if (m) { if (m.paths) SM.outline(c, m.paths, x, y, {col: SM.COL.main, lw: 2}); ends.push([x(m.at[0]), y(m.at[1])]); }
+  } else {
+    const mm = !p ? 0 : p.id === 'sdh' ? 4 + p.ml / 9 : 4 + p.ml * .43, sh = fx && fx.shift || 0, q = !p ? {les: 'none'} : p.id === 'sdh' ? {les: 'sdh', side, th: mm / 11, shift: sh / 10} : p.id === 'edh' ? {les: 'edh', side, th: Math.min(1.9, mm / 19), shift: sh / 10} : p.id === 'contusion' ? {les: 'cont', side: 'L'} : p.id === 'dai' ? {les: 'dai'} : null; if (!q) return null;
+    c.setTransform(Z, 0, 0, Z, 280 - 500 * Z, -14); const m = window.BRAINSLICE.draw(c, q, {g: 1, grow: 1, txk: 0, sh: sh * 4.6 * .73, hyd: 0}); if (!m) return null;
+    if (m.ol) for (const [, l] of m.ol) SM.outline(c, l, m.U, m.V, {col: SM.COL.main, lw: 2.1});
+    const sx = side === 'L' ? 1 : -1, T = (x, y) => [280 + (m.X(x) - 500) * Z, m.Y(y) * Z - 14]; if (p && /dh$/.test(p.id)) ends.push(T(sx * (206 - mm * 1.6), -10)); if (p && p.id === 'contusion') ends.push(T(146, -158)); 
+  }
+  c.restore(); cv.marks = [];
+  for (const [x, y] of ends) { const sd = x < 280 ? -1 : 1, lx = x + sd * (Math.abs(x - 280) > 120 ? 70 : 190), ly = Math.max(30, y - 60); SM.arrow(c, Math.max(24, Math.min(536, lx)), ly, x, y, {lw: 2.6, head: 13}); c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(Math.max(24, Math.min(536, lx)), ly, 14, 0, 7); c.fill(); c.fillStyle = '#10151a'; c.font = '700 17px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(cv.marks.length + 1), Math.max(24, Math.min(536, lx)), ly + 1); cv.marks.push(tidy({sdh: 'Subdural hematoma', edh: 'Epidural hematoma', tsah: 'Blood in the subarachnoid space', sah: 'Blood in the subarachnoid space', stroke: 'Brain without blood flow', contusion: 'Bruised brain with small bleeds'}[p.id] + (/dh$/.test(p.id) ? ', about ' + Math.round(p.ml) + ' mL' : ''))); }
+  SM.letter(c, 'R', 18, 280, 18); SM.letter(c, 'L', 542, 280, 18); return cv;
+}
 // build the pictures for a test step into host. Returns how many were made.
 export function pictures(id, st, S, sc, host) {
   const s = st.s, M = marksOf(S, sc, s), xm = M.filter(m => m.bone || (m.coll && !/abdomen/i.test(m.n))), figs = [], probs = (st.res || []).map(r => r.p).filter(Boolean);
@@ -51,7 +72,7 @@ export function pictures(id, st, S, sc, host) {
   if (id === 'cxr') figs.push(fig(xray(S, {x0: -21, x1: 21, y0: 99, y1: 143}, xm), 'Front view, lying down.', 'Chest X-ray'));
   else if (id === 'pxr') figs.push(fig(xray(S, {x0: -21, x1: 21, y0: 66, y1: 102}, xm), 'Front view.', 'Pelvis X-ray'));
   else if (id === 'xr') { const done = []; for (const m of M.filter(m => m.bone && (m.at[1] < 96 || Math.abs(m.at[0]) > 14))) { if (done.some(d => Math.abs(d[0] - m.at[0]) < 12 && Math.abs(d[1] - m.at[1]) < 20)) continue; done.push(m.at); if (done.length > 3) break; figs.push(fig(xray(S, {x0: m.at[0] - 12, x1: m.at[0] + 12, y0: m.at[1] - 21, y1: m.at[1] + 21}, xm), 'Front view of the injured limb.', 'X-ray')); } }
-  else if (id === 'cthead' || id === 'cthead2') { const a = HEADP.map(lvl).find(Boolean), y = a ? Math.max(148, Math.min(161, a[1])) : 156; axial(y, 'through the injury', {plain: 1}); axial(y >= 157 ? y - 5 : y + 4, y >= 157 ? 'lower, at the fluid spaces' : 'higher, toward the top of the head', {plain: 1}); const cv = ct(S, {axis: 'z', at: a ? Math.max(2, Math.min(16, a[2])) : 9, x0: -11.5, x1: 11.5, y0: 142, y1: 166}, M.map(m => ({...m, tol: 4})), {plain: 1}); figs.push(fig(cv, 'Cut from ear to ear, seen from the front.', 'CT, no contrast')); }
+  else if (id === 'cthead' || id === 'cthead2') { const a = HEADP.map(lvl).find(Boolean), y = a ? Math.max(148, Math.min(161, a[1])) : 156, rl = headReal(sc, s); if (rl) figs.push(fig(rl, 'Axial slice, seen from the feet. ' + (headProbs(s).length ? 'Real scan, finding added.' : 'Real scan.'), 'CT, no contrast')); else axial(y, 'through the injury', {plain: 1}); if (!rl) axial(y >= 157 ? y - 5 : y + 4, y >= 157 ? 'lower, at the fluid spaces' : 'higher, toward the top of the head', {plain: 1}); const cv = ct(S, {axis: 'z', at: a ? Math.max(2, Math.min(16, a[2])) : 9, x0: -11.5, x1: 11.5, y0: 142, y1: 166}, M.map(m => ({...m, tol: 4})), {plain: 1}); figs.push(fig(cv, 'Cut from ear to ear through this patient’s own 3D body, seen from the front.', 'CT, no contrast')); }
   else if (id === 'ctpan' || id === 'cta') {
     const z = (probs.map(lvl).find(a => a && a[1] < 143) || [0, 0, 9.5])[2]; figs.push(fig(ct(S, {axis: 'z', at: Math.max(4, Math.min(14, z)), ...TORSO}, M.map(m => ({...m, tol: 5}))), 'Cut from side to side through the whole trunk, seen from the front.', 'CT with contrast'));
     const lv = []; for (const pid of [...probs, ...s.probs.filter(p => !p.gone).map(p => p.id)]) { const a = lvl(pid); if (!a || a[1] < 66 || lv.some(y => Math.abs(y - a[1]) < 4)) continue; lv.push(a[1]); if (lv.length >= 4) break; }
@@ -63,7 +84,9 @@ export function pictures(id, st, S, sc, host) {
     for (const [name, w] of wins) { const cv = us(S, w), wet = cv.fluid > .012; figs.push(fig(cv, name + '. ' + (wet ? 'Black stripe of free fluid: this window is positive.' : ''), 'Ultrasound')); }
   }
   else if (id === 'ecg') figs.push(fig(ecgStrip(st.o), 'Lead II on top, chest lead V2 below. Small squares are 0.04 seconds.', 'ECG'));
-  host.replaceChildren(...figs); return figs.length;
+  host.replaceChildren(...figs);
+  if (/^cthead/.test(id) && RS() && RS().loadHead && !headReady() && headProbs(s).length < 2 && !host._wait) { host._wait = 1; RS().loadHead().then(() => { host._wait = 0; if (headReady() && host.isConnected && host.firstChild === figs[0]) pictures(id, st, S, sc, host); }); }
+  return figs.length;
 }
 export const hasPictures = id => ['cxr', 'pxr', 'xr', 'cthead', 'cthead2', 'ctpan', 'cta', 'fast', 'echo', 'ecg'].includes(id);
 // two leads, 6 seconds, drawn from this patient's rhythm, rate, potassium and temperature
