@@ -162,7 +162,23 @@
   // then laid in row by row: each row is squeezed away from a clot under the skull and its middle is carried across by the
   // midline shift, so the falx stays fixed at the front and back, the ventricles move and flatten, and the cortex follows.
   let slCv = null, slG = null;
-  A.b_slice = (G, p) => { const rw = G._rw; G._rw = false; try { sliceCT(G, p); } finally { G._rw = rw; } };   // no rounded-body shading: it made the slice look like a tilted disc
+  A.b_slice = (G, p) => { const rw = G._rw; G._rw = false; try { if (!sliceReal(G, p)) sliceCT(G, p); } finally { G._rw = rw; } };   // no rounded-body shading: it made the slice look like a tilted disc
+  // the same picture on a real head CT (slicereal.js). false: the scan could not be loaded, so the drawing below is used
+  function sliceReal(G, p) {
+    const B = window.BRAINSLICE; if (!B || B.failed) return false; G.bg('#000000', '#000000'); G.ctx.fillStyle = '#000'; G.ctx.fillRect(0, 0, 1000, 600); if (!B.ready) { B.load(); G.text(500, 300, 'Loading the scan…', {fs: 18, col: '#9fb0c0'}); return true; }
+    const sx = p.side === 'L' ? 1 : p.side === 'R' ? -1 : 0, g = G.k(.6, 4), txk = p.tx ? G.k(1.5, 5) : 0, evd = p.tx === 'evd', pf = p.level === 'pf', grow = g * (1 - txk * (evd ? .25 : .85)), sh = (p.shift || 0) * 46 * grow * (p.tx === 'dhc' ? .5 : 1);
+    const c = G.ctx, m = B.draw(c, p, {g, grow, txk, sh: sh * .73, hyd: clamp((p.hyd || 0) * g * (1 - txk * (evd ? .9 : .5)))}); if (!m) return false; const {X, Y} = m, mx = -sx * sh * .73, mri = B.kind(p) === 'mri';
+    if (p.spot && p.les === 'ich' && txk < .3) G.dot(X((pf ? [0, 92] : [0, {deep: 78, lobar: 140, temp: 165, thal: 34, front: 104}[p.terr] || 92])[1] * (sx || 1) + 8), Y((pf ? 92 : {deep: 4, lobar: 110, temp: 50, thal: 40, front: -150}[p.terr] ?? -10) - 6), 4, '#ffffff', 10, G.pulse(1)); if (p.site && p.les === 'sah') G.dot(X(sx * 34), Y(-88), 8, '#ff5a5a', 12, G.pulse(1.1));
+    if (evd) G.flow(6, 3, u => [X(-24 + mx - 106 * u), Y(-76 - 209 * u)], .3, (x, y) => G.dot(x, y, 4, '#7fd0ff'));
+    if (sh > 8 && !pf) { const x = X(sx * 30), y = Y(-20); G.arrow(x, y, x - sx * (24 + sh * .8), y, '#ffe066', 4); lbl(G, X(mx), Y(-150), 'Midline pushed ' + Math.round(sh / 4.6) + ' mm', 500 - sx * 230, 66, clamp(sh / 20)); }
+    G.text(262, 575, 'R', {fs: 18, col: '#b9c4cf', w: 700}); G.text(738, 575, 'L', {fs: 18, col: '#b9c4cf', w: 700});
+    if (G.lab && (G.fk || 1) <= 1.2) (mri ? ['Real MRI (FLAIR), finding added', 'Damaged brain bright,', 'fluid dark'] : ['Real CT, finding added', 'Bone white, fresh blood bright,', 'fluid dark']).forEach((s, i) => G.text(16, 546 + 19 * i, s, {fs: i ? 12.5 : 13, al: 'left', col: i ? '#8494a3' : '#9fb0c0', ...(i ? {} : {w: 700})}));
+    const at = p.hd ? [40, -70] : {mca: [150, -10], aca: [36, -160], pca: [70, 180], lac: [70, 10], deep: [78, 4], thal: [36, 40], lobar: [150, 105], front: [120, -150], temp: [180, 45], ins: [160, -10]}[p.terr] || (p.les === 'tumor' || p.les === 'ich' ? [92, -10] : p.les === 'cont' ? [146, -158] : p.les === 'venous' ? [74, -150] : [150, -10]), les0 = pf && {pons: [(sx || 0) * 18, -18], med: [(sx || 0) * 16, -14], verm: [0, 90], cbl: [(sx || 1) * 88, 92]}[p.pf || (p.les === 'ich' ? 'cbl' : 'pons')], q = p.les === 'air' ? [-60, -220] : p.capAt || (pf ? /infarct|ich/.test(p.les) ? les0 : [(sx || 1) * 60, 60] : [(sx || 1) * at[0], at[1]]);
+    if (p.cap) lbl(G, X(q[0]), Y(q[1]), p.cap, sx >= 0 ? 160 : 840, 110, G.k(.8, 1.8));
+    if (p.cap2) lbl(G, p.les === 'cont' ? X(-(sx || 1) * 148) : X(mx), p.les === 'cont' ? Y(144) : Y(20), p.cap2, sx > 0 ? 170 : 830, 500, G.k(2.2, 3.2));
+    title(G, p.title || (pf ? 'Slice through the brainstem and cerebellum' : 'Axial slice, seen from the feet like a CT')); return true;
+  }
+  if (window.BRAINSLICE) setTimeout(() => window.BRAINSLICE.load(), 4000);
   function sliceCT(G0, p) {
     const C0 = G0.ctx, cx = 500, cy = 304, les = p.les || 'none', sx = p.side === 'L' ? 1 : p.side === 'R' ? -1 : 0, g = G0.k(.6, 4), txk = p.tx ? G0.k(1.5, 5) : 0;
     G0.bg('#07090c', '#020304');
@@ -800,11 +816,11 @@
   const mixSide = q => q && q.s !== 'M' ? q.s : null;
   function mixCause(S) {
     const M = window.MIX, q = M.mainQ(S), k = q ? q.it.k : 'cont', has = x => S.mix.some(i => x.test(i.k)), sd = mixSide(q);
-    const ls = {sdh: 'sdh', edh: 'edh', ich: 'ich', cont: 'cont', punc: 'cont', sah: 'sah', dai: 'dai', swell: 'diffuse', ivh: 'ich'}[k] || (has(/cont|punc/) ? 'cont' : has(/sah/) ? 'sah' : 'none');
+    const ls = {sdh: 'sdh', edh: 'edh', ich: 'ich', cont: 'cont', punc: 'cont', sah: 'sah', dai: 'dai', swell: 'diffuse', ivh: 'ich', air: 'air'}[k] || (has(/cont|punc/) ? 'cont' : has(/sah/) ? 'sah' : 'none');
     const n = S.mix.length, more = S.mix.length > 6 ? [...S.mix.slice(0, 5).map(i => M.nameOf(i) + ': ' + M.sizeTxt(i)), 'and ' + (n - 5) + ' more'] : S.mix.map(i => M.nameOf(i) + ': ' + M.sizeTxt(i));
     return [{anim: 'b_check', lv: 'Head', t: n > 1 ? 'One blow, ' + n + ' injuries' : 'The injury', p: {icon: '🧩', title: 'Everything on this CT', items: more}, d: 'A blow moves the skull, the brain and the vessels in different ways at the same moment, so injuries come together. Name every one of them with its <b>side, place and size</b>, then ask which one can kill first.'},
       has(/cont|punc|ich|sdh|edh/) ? {t: 'Bleeding that can go on', anim: 'b_cell', p: {mode: 'blood'}, d: 'Small torn vessels keep oozing and injured tissue swells. Bruises that look minor on the first scan can be much larger at 24 to 72 hours.' + (S.anticoag && S.anticoag !== 'none' ? ' On <b>' + S.anticoag + '</b> every one of them bleeds more and for longer.' : '')} : has(/dai/) ? {t: 'Fibers stretched and torn', anim: 'b_cell', p: {mode: 'shear'}, d: 'The head rotates sharply and the long fibers stretch and tear.'} : {t: 'Small surface vessels tear', anim: 'b_cell', p: {mode: 'csf'}, d: 'Blood from small vessels on the surface enters the CSF.'},
-      {les: ls, side: sd, vol: ls === 'ich' ? Math.max(4, q ? q.V : 8) : undefined, cap: q ? M.nameOf(q.it) + ' matters most here' : 'The injuries together', capAt: [0, -40]}, 2];
+      {les: ls, side: sd, vol: ls === 'ich' ? Math.max(4, q ? q.V : 8) : undefined, chronic: ls === 'sdh' && /chronic|hyg/.test(q && q.it.age || '') ? 1 : undefined, cap: q ? M.nameOf(q.it) + ' matters most here' : 'The injuries together', capAt: [0, -40]}, 2];
   }
   function mixExam(S) {
     const M = window.MIX, q = M.mainQ(S), f = S.ai && S.ai.findings, sd = mixSide(q);

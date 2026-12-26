@@ -14,9 +14,9 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nul
    ax and cor: patient left on the right. sag: front of the head on the left */
 const PX=0.055,lv=(a,b)=>{const o=[];for(let y=a;y<=b;y+=0.45)o.push(+y.toFixed(2));return o};
 const mat=(...e)=>new THREE.Matrix4().set(...e);
-const PLN={ax:{W:300,H:372,X0:-8.25,Z0:9.9,L:lv(-6.1,4.75),SW:mat(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1),un:(u,h,v)=>[u,h,v],fw:p=>[p.x,p.y,p.z]},
- cor:{W:300,H:300,X0:-8.25,Z0:7.5,L:lv(-7.3,6.7),SW:mat(1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,1),un:(u,h,v)=>[u,v,h],fw:p=>[p.x,p.z,p.y]},
- sag:{W:372,H:300,X0:-9.9,Z0:7.5,L:lv(-5.625,5.7),SW:mat(0,0,-1,0, 1,0,0,0, 0,1,0,0, 0,0,0,1),un:(u,h,v)=>[h,v,-u],fw:p=>[-p.z,p.x,p.y]}};
+const PLN={ax:{W:324,H:384,X0:-8.91,Z0:9.9,L:lv(-6.1,5.65),SW:mat(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1),un:(u,h,v)=>[u,h,v],fw:p=>[p.x,p.y,p.z]},
+ cor:{W:324,H:312,X0:-8.91,Z0:8.1,L:lv(-7.3,6.7),SW:mat(1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,1),un:(u,h,v)=>[u,v,h],fw:p=>[p.x,p.z,p.y]},
+ sag:{W:384,H:312,X0:-9.9,Z0:8.1,L:lv(-5.625,5.7),SW:mat(0,0,-1,0, 1,0,0,0, 0,1,0,0, 0,0,0,1),un:(u,h,v)=>[h,v,-u],fw:p=>[-p.z,p.x,p.y]}};
 let PL='ax',W,H,X0,Z0,LEV,SW,un,fw;const plane=k=>{PL=k;({W,H,X0,Z0,L:LEV,SW,un,fw}=PLN[k])};plane('ax');
 const ix=(x)=>(x-X0)/PX,iz=z=>(Z0-z)/PX;
 const IDX=new WeakMap();
@@ -53,6 +53,46 @@ const HU={air:-900,bone:950,csf:7,gm:39,wm:28,blood:66,old:20,ede:18,scalp:30};
 /* what blood of each age looks like; active bleeding leaves dark swirls of blood that has not clotted */
 const swirl=(x,y,z)=>{const n=nz(x*2.1+4,y*1.6,z*1.5)+0.35*nz(x*4.5,y*4,z*4);return n>0.72?-30:n>0.62?-14:0};
 function clotHU(p,x,y,z){const it=p.it,n=nz(x*1.4,y*2,z*1.4);if(it.k==='air')return HU.air;if(it.age==='hyg')return HU.csf+4;if(it.age==='sub')return 35+5*n;if(it.age==='chronic')return it.v==='sep'&&Math.abs(Math.sin(z*1.15+0.8*n+y*0.5))<0.13?54:HU.old-6+5*n;if(it.age==='mixed'){const w=z+0.9*n<-1.4;return w?HU.blood-8+8*n:17+6*n}return HU.blood-10+16*n+(it.act?swirl(x,y,z):0)}
+/* The base is a real head CT laid over the model (headct.js), pushed along with the brain. What the case adds is painted on a copy of it, its edges
+   are softened, and it gets the grain of a scan, so it sits in the picture. Until the scan is there, or if it cannot load, ctHU below draws the head. */
+function real(l){const HC=window.HEADCT,h=LEV[l],ax=PL==='ax',mix=isMix(),S=SC,P=mix?pmGet(S):null,pts=mix?MX.parts(S):[],N=W*H;ROOT.updateMatrixWorld(true);
+ const s=HC.slice({W,H,un,h,X0,Z0,PX,U:NT.safe(()=>HC.moves(fw,h,X0,Z0),null)}),M=s.M,VT=s.V,A=s.A,In=i=>M[i]===3,at=i=>un(X0+(i%W+0.5)*PX,h,Z0-((i/W|0)+0.5)*PX);
+ const csf=new Uint8Array(N),B=new Float32Array(N);for(let i=0;i<N;i++)if(M[i]===3){if(A[i]<20)csf[i]=1;else B[i]=1}
+ /* pressure closes the grooves; swelling takes the border between gray and white matter away */
+ const mm=mix?NT.safe(()=>massNow(),null):null,ef=mm?cl(mm.effac,0,1):0,hm=pts.find(p=>p.it.k==='swell'&&p.it.p==='hem'),hem=hm?hm.it.z/130:0,hs2=hm?hm.sg:0,cy=pts.find(p=>p.it.v==='cyto'),cz=cy?cy.it.z/100:0,hy=pts.some(p=>p.it.v==='hyp')?2:0;
+ if(ef>0.03||hem||cz||hy)for(let i=0;i<N;i++){if(M[i]!==3||VT[i])continue;const e=cl(ef+(hem&&at(i)[0]*hs2>0.3?hem:0),0,1);if(A[i]<30)A[i]+=(33-A[i])*0.92*e;else if(A[i]<60)A[i]+=(31-3*cz-A[i])*0.75*cz+hy}
+ const st=pts.filter(p=>p.it.k==='inf');if(st.length)strokes(st,A,B,h,1);
+ if(P)for(const e of P.les)if(e.mE&&e.E>0.3){const Q=new Float32Array(N);fill(mesh(e.mE,h),i=>{Q[i]=1});const q=blur(blur(Q,4),3);for(let i=0;i<N;i++)if(q[i]>0.02&&B[i])A[i]+=(HU.ede+1-A[i])*0.8*q[i]}
+ /* everything below is painted on a copy: K marks where */
+ const R=A.slice(),K=new Float32Array(N),Z=A,put=(i,v)=>{Z[i]=v;K[i]=1};for(let i=0;i<N;i++)if(s.E[i])put(i,30);
+ const sol=mix?MX.solids(S):[];if(sol.length){const g=new Float32Array(N);for(let i=0;i<N;i++){if(M[i]!==3)continue;const[x,y,z]=at(i);for(const o of sol)if((o.ct||o.inside)(x,y,z)){put(i,clotHU(o.q,x,y,z));g[i]=1;break}}
+  /* a clot under the skull touches the bone: loose islands are dropped */
+  if(!sol.some(o=>/falx|tent/.test(o.q.it.p))){const ok=new Uint8Array(N),q=[];for(let i=W+1;i<N-W-1;i++)if(g[i]&&(M[i-1]!==3||M[i+1]!==3||M[i-W]!==3||M[i+W]!==3)){ok[i]=1;q.push(i)}while(q.length){const i=q.pop();for(const d of[-1,1,-W,W])if(g[i+d]&&!ok[i+d]){ok[i+d]=1;q.push(i+d)}}for(let i=0;i<N;i++)if(g[i]&&!ok[i]){Z[i]=R[i];K[i]=0;g[i]=0}}
+  /* sheets on the falx and tentorium come on a coarse grid: round them off */
+  for(const o of sol)if(/falx|tent/.test(o.q.it.p)){const f=o.ct||o.inside,Q=new Float32Array(N);let any=0;for(let i=0;i<N;i++){if(M[i]!==3)continue;const[x,y,z]=at(i);if(f(x,y,z)){Q[i]=1;any=1}}if(!any)continue;const q=blur(blur(Q,3),2);for(let i=0;i<N;i++){if(M[i]!==3)continue;if(Q[i]&&q[i]<0.42){Z[i]=R[i];K[i]=0;g[i]=0}else if(!K[i]&&q[i]>0.5){const[x,y,z]=at(i);put(i,clotHU(o.q,x,y,z));g[i]=1}}}
+  /* the bone of a real skull is not perfectly smooth: a thin gap between clot and bone belongs to the clot */
+  const c0=PL==='ax'?[0,-0.5]:[0,0.6];for(let k=0;k<5;k++){const add=[];for(let i=W;i<N-W;i++){if(g[i]||M[i]!==3||VT[i])continue;const x=i%W-ix(c0[0]),y=(i/W|0)-iz(c0[1]),n=Math.hypot(x,y)||1,j=i-Math.round(x/n)-W*Math.round(y/n);if(!g[j])continue;let b=0;for(let q=1;q<8;q++){const u=i+Math.round(x/n*q)+W*Math.round(y/n*q);if(u>0&&u<N&&M[u]!==3){b=1;break}}if(b)add.push(i,Z[j])}for(let q=0;q<add.length;q+=2){put(add[q],add[q+1]);g[add[q]]=1}}}
+ for(const p of pts)if(p.it.k==='scalp'){const s=MX.scalp(p.it.p,p.s,p.it.z/10),cm=Math.cos(s.A0),v=new THREE.Vector3(),Q=new Float32Array(N);for(let i=0;i<N;i++){if(M[i]===3)continue;const[x,y,z]=at(i);v.set(x-MX.CEN.x,y-MX.CEN.y,z-MX.CEN.z);const r=v.length();v.multiplyScalar(1/r);const cs=v.dot(s.C);if(cs<cm)continue;Q[i]=s.prof(Math.acos(Math.min(1,cs))/s.A0)/PX}
+  /* the swelling lifts the skin: go inward until the bone is met */
+  for(let i=0;i<N;i++){if(!Q[i]||M[i]>=2)continue;const c=fw(MX.CEN),x=i%W-ix(c[0]),y=(i/W|0)-iz(c[2]),n=Math.hypot(x,y)||1;let d=0;for(let r=1;r<70;r++){const j=Math.round((i/W|0)-y/n*r)*W+Math.round(i%W-x/n*r);if(j<0||j>=N)break;if(M[j]>=2){d=r;break}}if(!d)continue;const sk=9,tk=Q[i];if(d<=tk){const[a,b,e]=at(i);put(i,p.it.v==='cut'&&Math.abs((b-MX.CEN.y)/Math.hypot(a-MX.CEN.x,b-MX.CEN.y,e-MX.CEN.z)-s.C.y)<0.022?-700:48+12*nz(a*2,b*2,e*2))}else if(d<=tk+sk)put(i,d>tk+sk-3?45:-60+60*nz(i%W*0.2,l,(i/W|0)*0.2))}}
+ for(const v of['lat','mid'])if(mix){let f=0,cast=0;const its=S.mix.filter(it=>it.k==='ivh'&&(it.p==='lat')===(v==='lat'));const air=v==='lat'?S.mix.find(it=>it.k==='air'&&it.p==='vent'):null,za=air?3.3-Math.min(3.2,air.z*0.16):99;if(!its.length&&!air)continue;
+  for(let i=0;i<N;i++){if(!VT[i])continue;const[x,y,z]=at(i),lat=Math.abs(x)>0.32||y>1||z>1.4;if(lat!==(v==='lat'))continue;f=0;cast=0;for(const it of its)if(v==='mid'||it.s==='B'||(it.s==='L'?x>0:x<0)){f=Math.max(f,it.z/100);if(it.v==='cast')cast=1}const zc=!f?-99:cast?99:v==='lat'?-6.2+f*9.5:f>0.25?99:-99;if(z>za)put(i,HU.air);else if(z<zc)put(i,HU.blood-6+6*nz(x*2,y*2,z*2))}}
+ if(P){for(const e of P.les){if(!(e.V>0.02))continue;const bl=[];for(const m of[e.mA,...(e.mS||[])])if(m)mesh(m,h,bl);const ct=e.q.it.k==='cont',vt=e.q.it.v,wc=e.mA.position,Q=new Float32Array(N);let any=0;fill(bl,i=>{Q[i]=1;any=1});if(!any)continue;
+   /* a clot has a smooth outline, and a thin dark rim of serum and squeezed brain around it */
+   const q=blur(blur(Q,ct?1:3),ct?1:2),rim=blur(blur(Q,4),3);for(let i=0;i<N;i++){if(!In(i))continue;if(q[i]<0.5){if(rim[i]>0.02&&B[i]&&vt!=='bland')R[i]=A[i]-=11*Math.min(1,rim[i]*2.2)*(ct?0.7:1);continue}const x=i%W,j=i/W|0;if(vt==='bland'){put(i,19+4*nz(x*0.13,l*3,j*0.13));continue}if(vt==='lev'){put(i,at(i)[2]-wc.z<0.1?HU.blood+4:22);continue}const k=nz(x*0.13,l*3,j*0.13),u=ct?cl((k-(vt==='burst'?0.32:0.22))/(vt==='burst'?0.16:0.3),vt==='burst'?0:0.12,1):1,s=e.q.it.act?swirl((x-W/2)*PX,h,(j-H/2)*PX):0;put(i,HU.gm-8+(ct?25+12*k:27+11*k)*u+s)}}
+  for(const m of P.dots){if(m.userData.nh)continue;const p=fw(m.position),r=Math.max(0.095,m.userData.r);if(Math.abs(p[1]-h)>m.userData.r+0.24)continue;const a=ix(p[0]),b=iz(p[2]),q=r/PX;for(let j=Math.floor(b-q);j<=b+q;j++)for(let x=Math.floor(a-q);x<=a+q;x++)if(Math.hypot(x+0.5-a,j+0.5-b)<q&&j>=0&&j<H&&In(j*W+x))put(j*W+x,HU.blood)}
+  for(const e of P.mx){if(e.t==='film'){const g=e.m.geometry,L=segs(g.attributes.position.array,g.index.array,new THREE.Matrix4(),h,[]),w=0.9+0.32*e.q.it.z;for(let i=0;i<L.length;i+=5){const x1=ix(L[i]),y1=iz(L[i+1]),x2=ix(L[i+2]),y2=iz(L[i+3]),n=Math.ceil(Math.hypot(x2-x1,y2-y1))+1;for(let k=0;k<=n;k++){const x=x1+(x2-x1)*k/n,y=y1+(y2-y1)*k/n;for(let b=Math.floor(y-w);b<=y+w;b++)for(let a=Math.floor(x-w);a<=x+w;a++){const i2=b*W+a;if(b>=0&&b<H&&In(i2)&&Math.hypot(a+0.5-x,b+0.5-y)<=w)put(i2,HU.blood-8)}}}}
+   else if(e.t==='bub'&&e.m.visible)fill(mesh(e.m,h),i=>{if(In(i))put(i,HU.air)});else if(e.t==='frag'||e.t==='chip'&&e.m.visible)fill(mesh(e.m,h),i=>put(i,HU.bone))
+   else if(e.t==='trk'&&e.m.visible)fill(mesh(e.m,h),(i,x,j)=>{if(M[i]>=2){const k=nz(x*0.2,l*3,j*0.2);put(i,k>0.86?-300:k<0.3?HU.gm-8:HU.blood-14+18*k)}})
+   else if(e.q.it.k==='vas'&&e.t==='fix'&&/sss|ts/.test(e.q.it.p))fill(mesh(e.m,h),i=>{if(In(i))put(i,HU.blood+8)})
+   else if(e.t==='fix'&&e.q.path&&!e.q._ct){const wd=e.q.it.v==='dia'?2:0;for(const p0 of e.q.path.concat(...(e.q.more||[]))){const p=fw(p0);if(Math.abs(p[1]-h)>0.3)continue;const d=[p[0],p[2]+(ax?0:1)],n=Math.hypot(d[0],d[1])||1;for(let k=-2;k<1.4;k+=PX/2){const a=Math.round(ix(p[0]+d[0]/n*k)+0.9*Math.sin(k*9)),b=Math.round(iz(p[2]+d[1]/n*k));for(let u=-1-wd;u<=wd;u++){const i=b*W+a+u;if(b>=0&&b<H&&M[i]===2)put(i,HU.scalp)}}}}}
+  /* blood under the arachnoid lies in the real grooves near the bleed, and as a thin film where the model has it */
+  if(PM.sah.visible){const t=[],q=new Float32Array(N);PM.sah.children.forEach(m=>{if(m.visible)mesh(m,h,t)});fill(t,i=>{if(M[i]===3)q[i]=1});const n=blur(blur(q,5),5),D=blur(blur(B,3),2);for(let i=0;i<N;i++){if(M[i]!==3||VT[i])continue;if(csf[i]&&n[i]>0.05)put(i,R[i]+(HU.blood-3-R[i])*cl(n[i]*6,0,1));else if(q[i]&&D[i]<0.97)put(i,R[i]+(HU.blood-6-R[i])*0.75)}}}
+ /* soften the edges of what was painted and give it grain */
+ const kb=blur(K,1),v=new Float32Array(N);for(let i=0;i<N;i++)v[i]=K[i]?Z[i]:0;const vb=blur(v,1),O=new Float32Array(N);for(let i=0;i<N;i++){const k=kb[i];if(k<0.01){O[i]=R[i];continue}const w=vb[i]/k,a=w<-200||w>300?K[i]:k;O[i]=M[i]!==3&&!K[i]&&w>-200?R[i]:R[i]*(1-a)+(w+(w>-200&&w<200?GR[i]:0))*a}
+ /* single bright points left at the edge of the bone after the brain has moved */
+ for(let i=W+1;i<N-W-1;i++)if(M[i]===3&&O[i]>66&&!K[i]){let n=0,s=0;for(const d of[-W-1,-W,-W+1,-1,1,W-1,W,W+1])if(O[i+d]>66)n++;else s+=O[i+d];if(n<4)O[i]=s/(8-n)}
+ if(P)metal(P,O,h);if(UI.cta)vessels(pts,O,M,h);return O}
 function ctHU(l){const h=LEV[l],ax=PL==='ax',hd=head(l),A=new Float32Array(W*H),M=hd.M,mix=isMix(),S=SC,P=mix?pmGet(S):null,In=i=>M[i]>=3;ROOT.updateMatrixWorld(true);
  for(let i=0;i<A.length;i++)A[i]=[HU.air,HU.scalp,HU.bone,HU.csf,340+500*hsh(i%W>>2,(i/W|0)>>2,l)][M[i]];
  const sol=mix?MX.solids(S):[];if(sol.length)for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i;if(M[k]<3)continue;const[x,y,z]=un(X0+(i+0.5)*PX,h,Z0-(j+0.5)*PX);for(const o of sol)if((o.ct||o.inside)(x,y,z)){A[k]=clotHU(o.q,x,y,z);break}}
@@ -85,9 +125,11 @@ function ctHU(l){const h=LEV[l],ax=PL==='ax',hd=head(l),A=new Float32Array(W*H),
  if(P)metal(P,A,h);if(UI.cta)vessels(pts,A,M,h);
  return A}
 /* a stroke: how much of the painted brain near each point belongs to the dead area. Dark after the first hours */
-function strokes(st,A,B,h){const t=SC.t,dk=3+15*NT.cl((t+(SC.pt?SC.pt.tsi:0)-3)/21,0,1),N1=new Float32Array(W*H),N2=new Float32Array(W*H);const want=new Map();for(const p of st)for(const[k,w]of MX.INFR[p.it.p]){const r=REGI[k+'_'+p.s];if(r!=null)want.set(r,Math.max(want.get(r)||0,MX.infOn(SC,p)*w))}
+function strokes(st,A,B,h,real){const t=SC.t,dk=3+15*NT.cl((t+(SC.pt?SC.pt.tsi:0)-3)/21,0,1),N1=new Float32Array(W*H),N2=new Float32Array(W*H);const want=new Map();for(const p of st)for(const[k,w]of MX.INFR[p.it.p]){const r=REGI[k+'_'+p.s];if(r!=null)want.set(r,Math.max(want.get(r)||0,MX.infOn(SC,p)*w))}
  for(const s of SIM){if(!s.reg)continue;const P=s.mesh.geometry.attributes.position.array,O=s.mesh.position;for(let i=0;i<s.n;i++){const f=fw({x:P[i*3]+O.x,y:P[i*3+1]+O.y,z:P[i*3+2]+O.z});if(Math.abs(f[1]-h)>0.55)continue;const a=ix(f[0])|0,b=iz(f[2])|0;if(a<0||b<0||a>=W||b>=H)continue;const k=b*W+a;N2[k]++;const w=want.get(s.reg[i]);if(w&&s.d[i]<w)N1[k]++}}
- const a=blur(blur(N1,12),12),b=blur(blur(N2,12),12);for(let i=0;i<A.length;i++)if(B[i]&&b[i]>1e-5){const f=NT.cl((a[i]/b[i]-0.42)/0.16,0,1);if(f>0)A[i]+=(HU.gm-3-dk-A[i])*f}}
+ const a=blur(blur(N1,12),12),b=blur(blur(N2,12),12);
+ if(real){/* a soft border that follows the scan */let F=new Float32Array(A.length);for(let i=0;i<F.length;i++)F[i]=b[i]>1e-6?sm(0.36,0.6,a[i]/b[i]):0;F=blur(blur(F,6),5);for(let i=0;i<A.length;i++){const f=sm(0.25,0.75,F[i]+0.05*(NOI[i]/5));if(B[i]&&f>0)A[i]+=((HU.gm-5-dk*0.85-A[i])*(0.45+0.01*dk)-0.22*dk)*f}return}
+ for(let i=0;i<A.length;i++)if(B[i]&&b[i]>1e-5){const f=NT.cl((a[i]/b[i]-0.42)/0.16,0,1);if(f>0)A[i]+=(HU.gm-3-dk-A[i])*f}}
 /* metal is far brighter than bone and throws bright and dark streaks across the slice */
 function metal(P,A,h){for(const e of P.mx){if(!(e.t==='met'||e.t==='nail')||!e.m.visible)continue;let sx=0,sy=0,n=0;fill(mesh(e.m,h),(i,x,j)=>{A[i]=3000;sx+=x;sy+=j;n++});if(n<8)continue;sx/=n;sy/=n;for(let a=0;a<18;a++){const t=a*0.349+0.13,k=(a%2?55:-45)*Math.min(1,n/60);for(let r=5;r<95;r+=0.7){const i=Math.round(sy+Math.sin(t)*r)*W+Math.round(sx+Math.cos(t)*r);if(A[i]>-200&&A[i]<200)A[i]+=k*Math.exp(-r/38)}}}}
 /* contrast in the vessels: every artery and sinus is bright, except where it is torn, narrowed or filled with clot */
@@ -98,7 +140,9 @@ const TG={};function vessels(pts,A,M,h){for(let i=0;i<A.length;i++)if((M[i]===2|
  for(const e of VEN){if(e.r<0.09||!near(e))continue;const v=V.find(p=>p.sin&&p.sin.includes(e.id));put(e.mesh,290);if(v)put(tube(e,0.02,0.98,e.r*(0.45+0.12*v.it.z)),62)}
  const P=pmGet(SC);for(const e of P.mx)if(e.t==='pch'&&e.m.visible||e.t==='fix'&&e.q.it.p==='ccf')put(e.m,340)}
 const WIN={cta:[420,150],brain:[80,38],blood:[180,70],bone:[2000,420]};
-const NOI=new Float32Array(372*372);for(let i=0;i<NOI.length;i++)NOI[i]=(hsh(i,1,2)+hsh(i,3,4)+hsh(i,5,6)-1.5)*5;
+const NOI=new Float32Array(384*384);for(let i=0;i<NOI.length;i++)NOI[i]=(hsh(i,1,2)+hsh(i,3,4)+hsh(i,5,6)-1.5)*5;
+/* grain for painted blood: noise with the coarseness of the scan's own */
+const GR=(()=>{const o=[W,H];[W,H]=[384,384];const a=blur(NOI,1);[W,H]=o;return a.map(v=>v*1.9)})();
 const UI={tab:'build',pl:'ax',L:{ax:14,cor:16,sag:14},win:'brain',tags:true,ruler:false,sel:-1,key:'',open:new Set()};
 let BUF=null;
 /* the ruler. Crescents and lenses: the thickest spot on this slice, measured straight in from the bone. Clots in the brain: longest diameter and the one across it */
@@ -106,8 +150,10 @@ function measure(l,i){const h=LEV[l],P=MX.parts(SC).filter(p=>p.i===i&&!p.op);le
    for(let a=0;a<360;a+=3){const dx=Math.cos(a*Math.PI/180),dy=Math.sin(a*Math.PI/180);let r0=null,r1=null;for(let r=2;r<10.5;r+=0.06){const[x,y,z]=un(c[0]+dx*r,h,c[1]+dy*r);if((o.ct||o.inside)(x,y,z)){if(r0==null)r0=r;r1=r}else if(r0!=null&&r>r1+0.15)break}if(r0!=null&&(!best||r1-r0+0.06>best.w))best={w:r1-r0+0.06,a:[c[0]+dx*r0,c[1]+dy*r0],b:[c[0]+dx*r1,c[1]+dy*r1],p}}}
   else if(/cont|ich/.test(p.it.k)){const P2=pmGet(SC).les.find(e=>e.q===p);if(!P2||!P2.mA)continue;const S=mesh(P2.mA,h),v=[];for(let k=0;k<S.length;k+=10)v.push([S[k],S[k+1]]);if(v.length<3)continue;let m=0,A,B;for(let a=0;a<v.length;a++)for(let b=a+1;b<v.length;b++){const d=Math.hypot(v[a][0]-v[b][0],v[a][1]-v[b][1]);if(d>m){m=d;A=v[a];B=v[b]}}const ux=(B[0]-A[0])/m,uy=(B[1]-A[1])/m;let lo=[9,A],hi=[-9,A];for(const k of v){const t=-(k[0]-A[0])*uy+(k[1]-A[1])*ux;if(t<lo[0])lo=[t,k];if(t>hi[0])hi=[t,k]}
    if(!best||m>best.w)best={w:m,a:A,b:B,w2:hi[0]-lo[0],a2:lo[1],n:[-uy,ux],p}}}return best}
-function ctDraw(c,o){const{pl='ax',l=14,win='brain',tags=true,sel=-1,ruler=false,ring=-1}=o||{};plane(pl);const c0=UI.cta;UI.cta=win==='cta';let A;try{A=ctHU(l)}finally{UI.cta=c0}const bl=blur(A,1);for(let i=0;i<A.length;i++)A[i]=(A[i]+bl[i])*0.5+NOI[i];const g=c.getContext('2d');c.width=W*2;c.height=H*2;if(!BUF)BUF=document.createElement('canvas');BUF.width=W;BUF.height=H;
- const bg=BUF.getContext('2d'),im=bg.createImageData(W,H),[ww,wl]=WIN[win];const VV=new Float32Array(A.length);for(let i=0;i<A.length;i++)VV[i]=cl((A[i]-wl+ww/2)/ww,0,1)*255;const VB=blur(VV,1);/* soften in display space too, so bone and fluid edges are not stair-stepped */for(let i=0;i<A.length;i++){const v=VV[i]*0.4+VB[i]*0.6;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}bg.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(BUF,0,0,W*2,H*2);
+const LATE=new Map();
+function ctDraw(c,o){const{pl='ax',l=14,win='brain',tags=true,sel=-1,ruler=false,ring=-1}=o||{};plane(pl);const c0=UI.cta;UI.cta=win==='cta';let A;const HC=window.HEADCT,rl=HC&&HC.ready;if(HC&&!rl&&!HC.failed){UI.cta=c0;LATE.set(c,o);HC.load().catch(()=>{}).then(()=>{const q=LATE.get(c);if(q){LATE.delete(c);ctDraw(c,q)}});c.width=W*2;c.height=H*2;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W*2,H*2);g.fillStyle='#8fb4c8';g.font='600 26px system-ui,sans-serif';g.textAlign='center';g.fillText('Loading the scan…',W,H);plane(UI.pl);return null}
+ try{A=rl?real(l):ctHU(l)}finally{UI.cta=c0}if(!rl){const bl=blur(A,1);for(let i=0;i<A.length;i++)A[i]=(A[i]+bl[i])*0.5+NOI[i]}const g=c.getContext('2d');c.width=W*2;c.height=H*2;if(!BUF)BUF=document.createElement('canvas');BUF.width=W;BUF.height=H;
+ const bg=BUF.getContext('2d'),im=bg.createImageData(W,H),[ww,wl]=WIN[win];const VV=new Float32Array(A.length);for(let i=0;i<A.length;i++)VV[i]=cl((A[i]-wl+ww/2)/ww,0,1)*255;const VB=blur(VV,1);/* soften in display space too, so bone and fluid edges are not stair-stepped */for(let i=0;i<A.length;i++){const v=rl?VV[i]*0.75+VB[i]*0.25:VV[i]*0.4+VB[i]*0.6;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}bg.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(BUF,0,0,W*2,H*2);
  const X=x=>ix(x)*2,Y=z=>iz(z)*2;g.font='600 22px system-ui,sans-serif';g.fillStyle='#8fb4c8';g.fillText(pl==='sag'?'Front':'R',10,H*2-14);g.textAlign='right';g.fillText(pl==='sag'?'Back':'L',W*2-10,H*2-14);g.textAlign='left';
  const m=SC?NT.safe(()=>massNow(),null):null,h=LEV[l],hd=head(l),line=(a,b,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(X(a[0]),Y(a[1]));g.lineTo(X(b[0]),Y(b[1]));g.stroke()},tag=(t,x,y,col)=>{g.font='700 23px system-ui,sans-serif';const w=g.measureText(t).width+14;x=cl(x,4,W*2-w-4);y=cl(y,30,H*2-8);g.fillStyle='rgba(5,10,14,.82)';g.fillRect(x,y-24,w,31);g.fillStyle=col;g.fillText(t,x+7,y);g.font='600 22px system-ui,sans-serif'};
  if(tags&&pl!=='sag'&&m&&m.shift>0.15&&(pl==='ax'?h>-1.5&&h<3:h>-4&&h<4)){const z=hd.inn.map(p=>p[1]),a=Math.max(...z),b=pl==='ax'?Math.min(...z):-1,x=-m.side*m.shift*0.9,y=pl==='ax'?0.9:0.8;g.setLineDash([8,8]);line([0,a],[0,b],'#7fd6ff',2);g.setLineDash([]);line([0,y],[x,y],'#ffd166',3);tag('Shift '+(m.shift*10).toFixed(0)+' mm',X(x)+(x<0?-170:8),Y(y)+8,'#ffd166')}
