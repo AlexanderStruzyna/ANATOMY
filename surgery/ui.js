@@ -188,16 +188,18 @@ function cbFx(o, c) {
 function openCase(id, i, t) {
   window.__cbLeave && window.__cbLeave();
   const o = BY[id], c = CASES[id]; if (!o) return; if (A.om) omQuit(); cbFx(o, c); setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
-  $('#casebox').innerHTML = `<h2>${esc(c.cbn || o.n)}</h2><button type="button" class="cwbtn" id="goSteps">🎬 Step by step</button><button type="button" class="btn jumptx" id="goOm">🎯 Operate it yourself</button><p><b>${esc(c.pt)}</b><br>${esc(c.cbdx || o.dx)}</p>${kv(c.v)}<p>${esc(c.story)}</p><h3>On examination</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Tests</h3><ul>${c.tests.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${deepHtml(id)}<h3>Why operate</h3><p>${esc(c.why)}</p><h3>Other choices</h3><p>${esc(c.alt)}</p><h3>The operation</h3>${stepList(o)}<h3>What can go wrong afterward</h3>${c.risk.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${esc(r[1])}<br><span class="small">What to do:</span> ${esc(r[2])}</div>`).join('')}`;
+  $('#casebox').innerHTML = `<h2>${esc(c.cbn || o.n)}</h2><button type="button" class="cwbtn" id="goSteps">▶ Play step by step</button><button type="button" class="btn jumptx" id="goOm">🎯 Operate it yourself</button><p><b>${esc(c.pt)}</b><br>${esc(c.cbdx || o.dx)}</p>${kv(c.v)}<p>${esc(c.story)}</p><h3>On examination</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Tests</h3><ul>${c.tests.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${deepHtml(id)}<h3>Why operate</h3><p>${esc(c.why)}</p><h3>Other choices</h3><p>${esc(c.alt)}</p><h3>The operation</h3>${stepList(o)}<h3>What can go wrong afterward</h3>${c.risk.map(r => `<div class="rk"><b>${esc(r[0])}</b><br>${esc(r[1])}<br><span class="small">What to do:</span> ${esc(r[2])}</div>`).join('')}`;
   document.title = o.n + ' \u2013 Surgery simulator'; tab('cases'); return openOp(id, i || 0, {t});
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-c]'), g = e.target.closest('[data-go]'), t = e.target.closest('[data-tool]');
   if (c && c.closest('#caselist')) return void openCase(c.dataset.c); if (t) return toolCard(t.dataset.tool);
   if (g) { const [o, i] = g.dataset.go.split('|'); if (A.om) omQuit(); const same = A.op && A.op.id === o && A.ready && $('#casebox').firstChild; if (!same) openCase(o, +i).then(ok => { if (ok) play(); }); else { stop(); show(+i); play(); } if (phone()) { if (g.closest('.pop')) closeCard(); up(); } return; }
-  if (e.target.closest('#goSteps')) { stop(); show(0); A.auto = true; auto(); play(); up(); }
+  if (e.target.closest('#goSteps')) { stop(); show(0); A.auto = true; auto(); play(); flash(); up(); }
   if (e.target.closest('#goOm')) { tab('treat'); omStart(A.op.id); }
 });
+// the player is always on screen, so a press of the Play button has to point at it
+const flash = () => { const p = $('#play'); p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); };
 const up = () => { if (phone()) $('.stagecol').scrollIntoView({behavior:'smooth', block:'start'}); };
 
 // Explore: incisions, and every structure the steps point at
