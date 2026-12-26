@@ -1,7 +1,8 @@
 /* ===== ntimg.js: 🖼 Imaging tab of the Neuro ICU tools (nt.js).
    The same lesion drawn as CT, CTA, CT perfusion, DWI, ADC, FLAIR, T1, T2 and SWI, side by side, at 1 h, 3 h, 6 h, 24 h,
    3 days, 7 days, 14 days and 3 months. Two layouts: every sequence at one time, or one sequence across time.
-   The slices are drawn (radiological convention: the patient's left is on the image right) from rules taken from
+   The slices are real scans with the lesion laid in (brainmr.js; radiological convention: the patient's left is on the image right); the
+   drawing below only stands in when the scans cannot load. How a lesion looks at each hour follows rules taken from
    standard neuroradiology: DWI bright within minutes, FLAIR only after about 4.5 h (DWI-FLAIR mismatch), ADC pseudonormal
    around day 7 to 10, CT fogging at 2 to 3 weeks, the five MRI stages of blood, SAH fading on CT. Real images follow. ===== */
 (function(){
@@ -12,7 +13,7 @@ const TIMES=[[1,'1 h'],[3,'3 h'],[6,'6 h'],[24,'24 h'],[72,'3 days'],[168,'7 day
 const MODS={tum:['CT','T1','T2','FLAIR','SWI'],isch:['CT','CTA','CTP','DWI','ADC','FLAIR','SWI'],ich:['CT','CTA','T1','T2','FLAIR','SWI'],sah:['CT','CTA','CTP','FLAIR','SWI'],sdh:['CT','T1','T2','FLAIR','SWI'],edh:['CT','T1','T2','SWI'],norm:['CT','T1','T2','FLAIR'],ws:['CT','CTP','DWI','ADC','FLAIR']};
 const MODN={CT:'Non-contrast CT',CTA:'CT angiogram',CTP:'CT perfusion (Tmax)',DWI:'MRI DWI',ADC:'MRI ADC map',FLAIR:'MRI FLAIR',T1:'MRI T1',T2:'MRI T2',SWI:'MRI SWI'};
 const EX=[['case','This case'],['L_MCA','Left MCA stroke'],['R_MCA','Right MCA stroke'],['L_MCAsup','Left MCA superior division'],['R_ACA','Right ACA stroke'],['L_PCA','Left PCA stroke'],['L_lac','Left lacunar stroke'],['M_pons','Basilar: pons'],['R_cbl','Right cerebellar stroke'],['ws','Watershed (low flow)'],['ich_L_put','Left putaminal hemorrhage'],['ich_R_thal','Right thalamic hemorrhage'],['ich_L_lobar','Left lobar hemorrhage'],['ich_R_cbl','Right cerebellar hemorrhage'],['sah','Subarachnoid hemorrhage (ACom)'],['sdh_R','Right subdural hematoma'],['edh_R','Right epidural hematoma']];
-const ST={mode:'seq',t:2,mod:'DWI',ex:'case',reperf:false};
+const ST={marks:true,mode:'seq',t:2,mod:'DWI',ex:'case',reperf:false};
 /* ---------- which lesion ---------- */
 /* thickness and shift of this case's clot (bleedsize.js); 1 unit is about 9 cm */const ofClot=(S,k)=>S.clot?{th:S.clot.th*(k==='edh'?0.085:0.1),mm:Math.round(S.clot.sh*10)}:{};
 function fromCase(){const S=SC;if(!S)return null;if(S.im)return S.im;/* cases7.js says where its blood lies and how far the midline moves */
@@ -138,7 +139,15 @@ function blood(mod,h,cls,d,x,y){d=d==null?0.5:d;const rim=d>0.75;
   case'T2':return h<24?0.8:h<72?0.12:h<168?0.15:h<1500?(rim&&h>500?0.1:0.85):(rim?0.04:0.9);
   case'FLAIR':return h<24?0.62:h<168?0.15:h<1500?(rim&&h>500?0.1:0.75):(rim?0.04:0.1);
   case'SWI':return h<24?(rim?0.06:0.35):0.05;case'DWI':return h<24?0.6:h<72?0.15:0.3;case'ADC':return h<72?0.15:0.4;default:return 0.4}}
-function render(cv,mod,L,h,rp){const dpr=Math.min(2,devicePixelRatio||1);const W=Math.round(Math.max(90,cv.clientWidth)*dpr);const H=Math.round(W*1.08);cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+/* the real slice (brainmr.js) with its markings. big: the enlarged view, with arrows and words */
+function real(cv,mod,L,h,rp,big){const B=window.BRAINMR,SM=window.SCANMARK;if(!B||!B.ready||!SM)return false;const r=B.scan(L,mod,h,rp);if(!r)return false;const dpr=Math.min(2,devicePixelRatio||1),pf=/pf$/.test(r.lv),cx=16,cy=pf?40:14,cw=408,ch=pf?470:484;
+ const W=Math.round(Math.max(90,cv.clientWidth)*dpr),wide=big&&W/dpr>560,sw=big?(wide?Math.min(W*.62,W-340*dpr):W*.74):W,k=sw/cw,sh=ch*k,H=Math.round(sh),ox=(W-sw)/2;cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(r.cv,cx,cy,cw,ch,ox,0,sw,sh);
+ const X=x=>ox+(x-cx)*k,Y=y=>(y-cy)*k,M=r.marks;if(ST.marks){for(const m of M){const col=SM.COL[B.COL[m.k]||'main'];if(m.paths)SM.outline(g,m.paths,X,Y,{col,lw:(big?1.8:1.2)*dpr});
+   if(m.mid){const y=Y(m.at[1]);g.save();g.setLineDash([4*dpr,4*dpr]);g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=dpr;g.beginPath();g.moveTo(X(m.mid[0]),Y(m.at[1]-62));g.lineTo(X(m.mid[0]),Y(m.at[1]+70));g.stroke();g.restore();const d=Math.sign(m.mid[1]);SM.arrow(g,X(m.mid[0])-d*26*dpr*(big?1.4:.8),y,X(m.at[0]),y,{col,lw:1.6*dpr,head:7*dpr})}
+   else if(!m.paths&&!big)SM.arrow(g,X(m.at[0])+(m.at[0]>220?-1:1)*26*dpr,Y(m.at[1])+22*dpr,X(m.at[0]),Y(m.at[1]),{col,lw:1.5*dpr,head:7*dpr})}
+  if(big)SM.labels(g,W,H,{x:ox,y:0,w:sw,h:sh},M.map(m=>{const s=m.at[0]>=220?W:0,q=m.paths?(SM.edge(m.paths,m.at[0]>=220?440:0,m.at[1])||m.at):m.at,a=m.k==='pen'||m.k==='ed'?q:[(q[0]+m.at[0])/2,(q[1]+m.at[1])/2];return{x:X(a[0]),y:Y(a[1]),t:m.t,col:SM.COL[B.COL[m.k]||'main']}}),{fs:(wide?15:13)*dpr,lw:1.6*dpr,top:24*dpr,bottom:8*dpr})}
+ SM.letter(g,'R',10*dpr,12*dpr,13*dpr);SM.letter(g,'L',W-10*dpr,12*dpr,13*dpr);return true}
+function render(cv,mod,L,h,rp){if(real(cv,mod,L,h,rp))return;const dpr=Math.min(2,devicePixelRatio||1);const W=Math.round(Math.max(90,cv.clientWidth)*dpr);const H=Math.round(W*1.08);cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
  const w=Math.max(80,Math.round(W*0.85)),hh=Math.round(w*1.08);const off=document.createElement('canvas');off.width=w;off.height=hh;const oc=off.getContext('2d');const img=oc.createImageData(w,hh);const D=img.data;const gr=mod==='CT'||mod==='CTA'?0.018:mod==='CTP'?0:0.03;
  for(let j=0;j<hh;j++){const y=(j/hh-0.5)*2.16;for(let i=0;i<w;i++){const x=(i/w-0.5)*2;/* image right = patient left */const v=shade(mod,L,x,y,h,rp);const o=(j*w+i)*4;
    if(v&&typeof v==='object'){D[o]=v.c[0];D[o+1]=v.c[1];D[o+2]=v.c[2]}else{const g=Math.round(cl(v+(v>0.03?(hsh(i,j)-0.5)*2*gr:0),0,1)*255);D[o]=D[o+1]=D[o+2]=g}D[o+3]=255}}
@@ -177,20 +186,22 @@ NT.reg('img','🖼 Imaging compare',{order:4,
  render(b){const L=lesion();const ci=caseTimeIdx();if(ci!=null&&ST.autoT!==false)ST.t=ci;const mods=MODS[L.ty]||MODS.isch;if(!mods.includes(ST.mod))ST.mod=mods.includes('DWI')?'DWI':'CT';
   const caseNote=ST.ex==='case'&&!fromCase()?'<p class="note">This case has no slice comparison yet, so a left MCA stroke is shown. Pick another example:</p>':'';
   b.innerHTML=`${caseNote}<div class="sub"><label class="note">Lesion <select id="imEx">${EX.map(([k,l])=>`<option value="${k}" ${ST.ex===k?'selected':''}>${E(l)}</option>`).join('')}</select></label>${L.ty==='isch'?`<label class="note ck" style="margin:0 6px"><input type="checkbox" id="imRp" ${ST.reperf?'checked':''}>Reperfused at 2 h</label>`:''}</div>
-  <div class="sub"><button data-m="seq" class="${ST.mode==='seq'?'on':''}">Every sequence at one time</button><button data-m="time" class="${ST.mode==='time'?'on':''}">One sequence over time</button></div>
+  <div class="sub"><button data-m="seq" class="${ST.mode==='seq'?'on':''}">Every sequence at one time</button><button data-m="time" class="${ST.mode==='time'?'on':''}">One sequence over time</button><button id="imMk" class="${ST.marks?'on':''}">Markings</button></div>
   <div class="sub">${ST.mode==='seq'?TIMES.map(([h,l],i)=>`<button data-t="${i}" class="${ST.t===i?'on':''}">${l}${ci===i?' •':''}</button>`).join(''):mods.map(m=>`<button data-md="${m}" class="${ST.mod===m?'on':''}">${m}</button>`).join('')}</div>
   <div id="imG" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${NT.phone()?132:150}px,1fr));gap:8px"></div>
   ${ci!=null?'<p class="note">• is the time of the case on screen.</p>':''}
-  <p class="note">Drawn teaching slices at the level of the basal ganglia${L.lvl==='p'?' (here: the posterior fossa)':''}. Image right is the patient's left, as on every scanner.</p>
+  <p class="note">Tap a picture to make it bigger and read its labels. These are real scans of two people without this illness, with the finding added by the computer. SWI, perfusion and the angiogram arteries are computed. Image right is the patient's left, as on every scanner.</p>
   <div id="imR"></div>
   <details><summary>Rules of thumb</summary><table><tr><th>Time</th><th>CT</th><th>DWI / ADC</th><th>FLAIR</th></tr><tr><td>0 to 6 h</td><td>normal or subtle; dense vessel</td><td>bright / dark</td><td>normal under ~4.5 h</td></tr><tr><td>6 to 24 h</td><td>low density appears</td><td>bright / dark</td><td>turns bright</td></tr><tr><td>Days 1 to 7</td><td>darkest, swelling peaks day 3 to 5</td><td>bright / dark, ADC pseudonormal day 7 to 10</td><td>bright</td></tr><tr><td>2 to 3 weeks</td><td>fogging (isodense)</td><td>fading / bright</td><td>bright</td></tr><tr><td>Months</td><td>CSF-dark scar</td><td>dark / bright</td><td>dark cavity, bright rim</td></tr></table>
   <p class="note">Blood on MRI: hyperacute T1 iso T2 bright; acute T1 iso T2 dark; early subacute T1 bright T2 dark; late subacute T1 bright T2 bright; chronic T1 dark T2 dark. Subdurals on CT: bright (days 0 to 3), isodense (about 3 days to 3 weeks), dark (after 3 weeks).</p></details>`;
   b.querySelector('#imEx').onchange=e=>{ST.ex=e.target.value;ST.autoT=true;this.render(b)};const rp=b.querySelector('#imRp');if(rp)rp.onchange=()=>{ST.reperf=rp.checked;this.draw(b)};
   b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{ST.mode=x.dataset.m;this.render(b)});b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{ST.t=+x.dataset.t;ST.autoT=false;this.render(b)});b.querySelectorAll('[data-md]').forEach(x=>x.onclick=()=>{ST.mod=x.dataset.md;this.render(b)});
+  b.querySelector('#imMk').onclick=()=>{ST.marks=!ST.marks;this.render(b)};
   const ims=realImgs(L);b.querySelector('#imR').innerHTML=ims.length?`<h3>Real images</h3><div class="imgrow">${ims.map(m=>`<figure><img src="${E(m.src)}" alt="${E(m.cap+' '+m.credit)}" loading="lazy"><figcaption><b>${E(m.mod||'')}</b> ${E(m.cap)} <i>${E(m.credit)}</i></figcaption></figure>`).join('')}</div>`:'';
   this.draw(b)},
- draw(b){const L=lesion();const mods=MODS[L.ty]||MODS.isch;const G=b.querySelector('#imG');if(!G)return;const items=ST.mode==='seq'?mods.map(m=>[m,TIMES[ST.t]]):TIMES.map(t=>[ST.mod,t]);
-  G.innerHTML=items.map(([m,[h,l]],i)=>`<figure style="margin:0"><canvas data-i="${i}"></canvas><figcaption style="font-size:11.5px;line-height:1.3;margin-top:3px"><b>${E(ST.mode==='seq'?MODN[m]:l)}</b><br><span class="note">${E(cap(m,L,ST.reperf&&L.ty==='isch'&&h>2?h:h))}</span></figcaption></figure>`).join('');
-  const cvs=G.querySelectorAll('canvas');let i=0;const next=()=>{if(i>=items.length||!G.isConnected)return;const[m,[h]]=items[i];safe(()=>render(cvs[i],m,L,h,ST.reperf),null);i++;setTimeout(next,0)};setTimeout(next,0)},
+ draw(b){const L=lesion();const mods=MODS[L.ty]||MODS.isch;const G=b.querySelector('#imG');if(!G)return;const BM=window.BRAINMR;if(BM&&!BM.ready&&!BM.failed){G.innerHTML='<p class="note">Loading the scans…</p>';BM.load().then(()=>{if(G.isConnected)this.draw(b)});return}const items=ST.mode==='seq'?mods.map(m=>[m,TIMES[ST.t]]):TIMES.map(t=>[ST.mod,t]);
+  G.innerHTML=items.map(([m,[h,l]],i)=>`<figure style="margin:0"><canvas data-i="${i}" role="button" tabindex="0" style="cursor:zoom-in" aria-label="${E(ST.mode==='seq'?MODN[m]:l)}, make bigger"></canvas><figcaption style="font-size:13px;line-height:1.35;margin-top:3px"><b>${E(ST.mode==='seq'?MODN[m]:l)}</b><br><span class="note">${E(cap(m,L,ST.reperf&&L.ty==='isch'&&h>2?h:h))}</span></figcaption></figure>`).join('');
+  const cvs=G.querySelectorAll('canvas');cvs.forEach((c,i)=>{const go=()=>this.big(b,items[i]);c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});let i=0;const next=()=>{if(i>=items.length||!G.isConnected)return;const[m,[h]]=items[i];safe(()=>render(cvs[i],m,L,h,ST.reperf),null);i++;setTimeout(next,0)};setTimeout(next,0)},
+ big(b,[m,[h,l]]){const L=lesion(),G=b.querySelector('#imG');if(!G||!window.BRAINMR||!window.BRAINMR.ready)return;G.style.display='block';G.innerHTML=`<div class="sub"><button id="imBk" class="on">◀ All pictures</button></div><figure style="margin:0"><canvas></canvas><figcaption style="font-size:14px;line-height:1.4;margin-top:5px"><b>${E(MODN[m])}, ${E(l)}</b><br><span class="note">${E(cap(m,L,h))}</span></figcaption></figure>`;G.querySelector('#imBk').onclick=()=>{G.style.display='grid';this.draw(b)};safe(()=>real(G.querySelector('canvas'),m,L,h,ST.reperf,true),null);G.scrollIntoView&&G.scrollIntoView({block:'nearest'})},
  update(b){/* only follow the case clock if the user has not picked a time */if(ST.ex!=='case')return;const ci=caseTimeIdx();const key=(SC&&SC.title)+'|'+ci;if(key!==this.k){this.k=key;this.render(b)}}});
 })();
