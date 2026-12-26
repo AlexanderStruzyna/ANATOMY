@@ -493,13 +493,28 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     var ls = [], kids = box.children;
     for (var i = 0; i < kids.length; i++) { var e = kids[i]; if (e.style.display === 'none' || e.offsetParent === null) { e.classList.remove('__lbx'); continue; } ls.push(e); }
     // pinned, selected, lesion and device labels first, then page order
-    var imp = function (e) { return /\b(pin|sel|on|les|dev|hot|cur)\b/.test(e.className) ? 0 : 1; };
+    var imp = function (e) { return /\b(pin|sel|on|les|dev|hot|cur|deftag|call|warn)\b/.test(e.className) ? 0 : 1; };
     ls.sort(function (a, b) { return imp(a) - imp(b); });
     if (!ls.length) return; var kept = overlays(box), vw = box.getBoundingClientRect();
+    // a label that runs off the edge of the 3D view is slid back inside (by its margin: the 3D code sets only the transform)
+    // instead of being hidden, so the name of the part a case is about stays readable on a phone (2026-12-26).
+    function slide(e, vw) {
+      if (e.dataset.nvm === undefined) e.dataset.nvm = parseFloat(getComputedStyle(e).marginLeft) || 0;
+      if (e.dataset.nvt === undefined) e.dataset.nvt = parseFloat(getComputedStyle(e).marginTop) || 0;
+      var bx = +e.dataset.nvm, by = +e.dataset.nvt;
+      e.style.marginLeft = bx + 'px'; e.style.marginTop = by + 'px';
+      var r = e.getBoundingClientRect(), dx = 0, dy = 0;
+      if (r.width < vw.width - 8) { if (r.left < vw.left + 4) dx = vw.left + 4 - r.left; else if (r.right > vw.right - 4) dx = vw.right - 4 - r.right; }
+      if (r.height < vw.height - 8) { if (r.top < vw.top + 2) dy = vw.top + 2 - r.top; else if (r.bottom > vw.bottom - 2) dy = vw.bottom - 2 - r.bottom; }
+      if (!dx && !dy) return r;
+      e.style.marginLeft = (bx + dx) + 'px'; e.style.marginTop = (by + dy) + 'px';
+      return e.getBoundingClientRect();
+    }
     ls.forEach(function (e) {
       var r = e.getBoundingClientRect(), hit = false;
+      if (r.right > vw.left && r.left < vw.right && r.bottom > vw.top && r.top < vw.bottom && (r.left < vw.left - 3 || r.right > vw.right + 3 || r.top < vw.top - 3 || r.bottom > vw.bottom + 3)) r = slide(e, vw);
       for (var k = 0; k < kept.length && !hit; k++) { var q = kept[k]; hit = r.left < q.right - 2 && r.right > q.left + 2 && r.top < q.bottom - 1 && r.bottom > q.top + 1; }
-      if (r.right > vw.left && r.left < vw.right && r.bottom > vw.top && r.top < vw.bottom && (r.left < vw.left - 3 || r.right > vw.right + 3 || r.top < vw.top - 3 || r.bottom > vw.bottom + 3)) hit = true;   // half outside the view
+      if (r.right > vw.left && r.left < vw.right && r.bottom > vw.top && r.top < vw.bottom && (r.left < vw.left - 3 || r.right > vw.right + 3 || r.top < vw.top - 3 || r.bottom > vw.bottom + 3)) hit = true;   // still half outside the view
       e.classList.toggle('__lbx', hit); if (!hit) kept.push(r);
     });
   }, 250);

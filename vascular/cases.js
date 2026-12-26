@@ -1,8 +1,8 @@
-import {MORE} from './cases2.js?v=384';
-import {MORE4} from './cases4.js?v=384';
+import {MORE} from './cases2.js?v=536';
+import {MORE4} from './cases4.js?v=536';
 import {MORE5} from './cases5.js?v=384';
-import {MORE6} from './cases6.js?v=384';
-import {MORE7} from './cases7.js?v=403';
+import {MORE6} from './cases6.js?v=536';
+import {MORE7} from './cases7.js?v=536';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
@@ -55,7 +55,7 @@ export const CASES = [
     pearl:'Do not chase a normal BP with crystalloid: it pops the clot holding the retroperitoneal bleed.',
     tx:{steps:[['abc'], ['labs'], ['blood'], ['permissive'], ['evar', 'surgA']], harm:{fluids:'Large crystalloid boluses raise the BP, dilute clotting factors and restart the bleeding.', heparin:'Full anticoagulation worsens the bleeding.', tpa:'Thrombolysis is lethal here.', ctA:'Unstable patients go to the OR, not the CT scanner.', norepi:'Vasopressors to a normal BP increase bleeding; blood is the fluid.'}}},
   {id:'transect', g:'Aorta', n:'Traumatic aortic injury', sum:'High-speed crash with a wide mediastinum.',
-    story:'24-year-old driver, head-on collision at 100 km/h. Chest pain, BP 96/60, HR 118. CXR: wide mediastinum, loss of the aortic knob, left hemothorax cap.',
+    story:'24-year-old driver, head-on collision at 60 mph. Chest pain, BP 96/60, HR 118. CXR: wide mediastinum, loss of the aortic knob, left hemothorax cap.',
     v:v({hr:118, sbp:96, dbp:60, rr:26, spo2:94, lac:3.6, uop:25}), g2:{hr:82, sbp:110, dbp:66, lac:1.8},
     les:[{t:'aneur', v:'arch', u:0.96, len:2.2, s:1.6}, {t:'bleed', v:'arch', u:0.95, off:[1.2, -1.2, -0.5], size:[2.2, 3.2, 2.2]}],
     glob:{perf:0.85}, shock:{pale:0.3},
@@ -76,7 +76,7 @@ export const CASES = [
     pearl:'Always feel the femoral pulse in a young person with high blood pressure.',
     tx:{steps:[['bpboth', 'abi'], ['ctA', 'echo'], ['pta']], harm:{tpa:'No clot to lyse.'}}},
   {id:'leriche', g:'Aorta', n:'Aortoiliac occlusion (Leriche syndrome)', sum:'Buttock claudication and absent femoral pulses.',
-    story:'61-year-old heavy smoker with cramping in both buttocks and thighs after walking 50 m, and erectile dysfunction. Femoral pulses absent on both sides.',
+    story:'61-year-old heavy smoker with cramping in both buttocks and thighs after walking 50 yards, and erectile dysfunction. Femoral pulses absent on both sides.',
     v:v({hr:80, sbp:150, dbp:86}), g2:{sbp:132, dbp:80},
     les:[{t:'occl', v:'desc', u:0.97, len:2, sev:1, coll:0.32}, {t:'sten', v:'cia_R', u:0.3, sev:0.7}, {t:'sten', v:'cia_L', u:0.3, sev:0.7}],
     view:'pelvis', hl:['desc', 'cia_R', 'cia_L'],
@@ -97,9 +97,9 @@ export const CASES = [
     pearl:'Paralysis and complete sensory loss mean muscle is dying: minutes count.',
     tx:{steps:[['doppler'], ['heparin'], ['opioid', 'rewarm'], ['ctA', 'ecg'], ['embolect']], harm:{elevate:'Elevating an ischemic limb lowers its perfusion pressure further.', tpa:'Systemic lysis has no role in acute limb ischemia; catheter-directed lysis is for some thromboses in viable limbs.', amput:'The limb is still salvageable (Rutherford IIa).', cilostazol:'Too slow: this is an emergency.'}}},
   {id:'pad', g:'Limb arteries', n:'Intermittent claudication (PAD)', sum:'Calf pain after walking two blocks, relieved by rest.',
-    story:'68-year-old man (retired chef) with diabetes and a 40 pack-year smoking history. Left calf cramp after walking about 200 m that goes away after standing still for 2 minutes. Shiny hairless shin, weak left foot pulses.',
+    story:'68-year-old man (retired chef) with diabetes and a 40 pack-year smoking history. Left calf cramp after walking about two blocks that goes away after standing still for 2 minutes. Shiny hairless shin, weak left foot pulses.',
     v:v({hr:76, sbp:152, dbp:84}), g2:{sbp:130, dbp:78},
-    les:[{t:'sten', v:'sfa_L', u:0.62, len:6, sev:0.82}],
+    les:[{t:'sten', v:'sfa_L', u:0.62, len:6, sev:0.88}],
     view:'legL', hl:['sfa_L'],
     find:['Reproducible exercise calf pain relieved within 10 minutes by rest (spinal stenosis needs sitting or bending forward)', 'Weak pedal pulses, hair loss, thin shiny skin, slow capillary refill', 'SFA in the adductor canal is the commonest site'],
     dx:['ABI 0.65 on the left (0.9–1.3 normal; under 0.9 = PAD)', 'Arterial duplex: long SFA stenosis'],
@@ -183,7 +183,7 @@ export const CASES = [
   {id:'radocc', g:'Limb arteries', n:'Radial artery occlusion after arterial line', sum:'Pale thumb after a radial A-line.',
     story:'Day 4 of a right radial arterial line. The A-line trace damped yesterday; today the thumb and index finger are pale and cool, capillary refill 5 seconds. The ulnar pulse is present.',
     v:v({hr:90, sbp:118, dbp:66}),
-    les:[{t:'occl', v:'rad_R', u:0.88, len:3, sev:1, coll:0.55}], dev:['art_rad'],
+    les:[{t:'occl', v:'rad_R', u:0.88, len:3, sev:1, coll:0.1}], dev:['art_rad'],
     view:'handR', hl:['rad_R', 'uln_R', 'spa_arch_R', 'dpa_arch_R'],
     find:['Radial occlusion is usually silent because the ulnar artery and the palmar arches compensate', 'Ischemia occurs when the collateral circulation is poor: check before cannulation'],
     dx:['Doppler of the radial and ulnar arteries and the palmar arch'],
@@ -401,7 +401,7 @@ export const CASES = [
     pearl:'Hemoglobin is normal in the first hour of bleeding: treat the patient, not the number.',
     tx:{steps:[['tourniquet'], ['abc'], ['blood'], ['txa'], ['calcium']], harm:{norepi:'Vasopressors do not replace blood volume.', fluids:'Large crystalloid volumes dilute clotting factors (trauma triad).'}}},
   {id:'pelvic', g:'Shock states', n:'Pelvic fracture hemorrhage', sum:'Open-book pelvis and hypotension after a fall.',
-    story:'52-year-old roofer fell 6 meters. Pelvis unstable on gentle compression, scrotal and perineal bruising. HR 136, BP 78/44. FAST negative for abdominal fluid.',
+    story:'52-year-old roofer fell 20 feet. Pelvis unstable on gentle compression, scrotal and perineal bruising. HR 136, BP 78/44. FAST negative for abdominal fluid.',
     v:v({hr:136, sbp:78, dbp:44, rr:30, lac:6.2, uop:5, cvp:1}), g2:{hr:100, sbp:104, dbp:62, lac:2.6, uop:30},
     les:[{t:'bleed', v:'iia_R', u:0.6, off:[-1.5, -1, -0.5], size:[4.5, 4, 4.5]}],
     glob:{perf:0.55, constrict:1, veinFlat:1}, shock:{pale:0.75, mottle:0.45}, skin:{bruise:[0, 74, 10, 9]},
@@ -570,7 +570,7 @@ export const CASES = [
   {id:'buerger', g:'Limb arteries', n:'Thromboangiitis obliterans (Buerger disease)', sum:'Young heavy smoker with painful toe ulcers and foot claudication.',
     story:'36-year-old man (call center worker) smoking 30 cigarettes a day. Cramping in the arch of the right foot when walking, rest pain at night, an ulcer on the right big toe and tender red streaks on the leg (migratory phlebitis). Fingers turn white in the cold.',
     v:v({hr:80, sbp:128, dbp:78}),
-    les:[{t:'occl', v:'ata_R', u:0.75, len:10, sev:1, coll:0.3}, {t:'occl', v:'pta_R', u:0.8, len:10, sev:1, coll:0.25}, {t:'occl', v:'dpa_R', u:0.5, len:3, sev:0.9, coll:0.3}, {t:'sten', v:'pta_L', u:0.85, len:6, sev:0.7}, {t:'spasm', v:'dig2_R', u:0.6, len:6, sev:0.6}],
+    les:[{t:'occl', v:'ata_R', u:0.75, len:10, sev:1, coll:0.1}, {t:'occl', v:'pta_R', u:0.8, len:10, sev:1, coll:0.1}, {t:'occl', v:'dpa_R', u:0.5, len:3, sev:0.95, coll:0.1}, {t:'sten', v:'pta_L', u:0.85, len:6, sev:0.7}, {t:'spasm', v:'dig2_R', u:0.6, len:6, sev:0.6}],
     view:'footR', hl:['ata_R', 'pta_R', 'dpa_R'],
     find:['Distal (below the knee and wrist) small and medium artery occlusions with "corkscrew" collaterals', 'Instep claudication, rest pain, toe ulcers; superficial migratory thrombophlebitis; Raynaud', 'Popliteal and femoral pulses normal; foot pulses absent'],
     dx:['Angiogram: segmental distal occlusions with corkscrew collaterals and normal proximal arteries', 'Exclude diabetes, embolic sources, autoimmune disease'],
@@ -609,7 +609,7 @@ export const CASES = [
     pearl:'Its arterial cousin is SMA syndrome: the same narrow angle compresses the duodenum.',
     tx:{steps:[['duplex', 'ctA'], ['venstent']], harm:{heparin:'There is no clot.', lap:'No bowel problem.'}}},
   {id:'mals', g:'Visceral', n:'Median arcuate ligament syndrome', sum:'Pain after eating and weight loss with a bruit, worse on breathing out.',
-    story:'35-year-old woman (pharmacy technician) with months of pain after meals, fear of eating and 8 kg weight loss. Epigastric bruit that gets louder on expiration.',
+    story:'35-year-old woman (pharmacy technician) with months of pain after meals, fear of eating and 18 pounds of weight loss. Epigastric bruit that gets louder on expiration.',
     v:v({hr:80}), g2:{},
     les:[{t:'compress', v:'celiac', u:0.2, len:1.5, sev:0.7}, {t:'sten', v:'celiac', u:0.2, len:1.2, sev:0.7}],
     view:'abdomen', hl:['celiac', 'sma', 'cha', 'spa', 'lga'],

@@ -1,18 +1,18 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=384';
-import * as LES from './lesion3d.js?v=441';
+import * as LES from './lesion3d.js?v=536';
 import * as __C from './core.js?v=384'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=384';
 import {RX, DX} from './explain.js?v=384';
-import {SCEN, GROUPS} from './scen.js?v=479';
-import {PT} from './patients.js?v=403';
+import {SCEN, GROUPS} from './scen.js?v=536';
+import {PT} from './patients.js?v=536';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=441';
-import * as DV2 from './devices2.js?v=441';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=441';
-import * as FLOW from './flow.js?v=441';
+import * as EX from './extras.js?v=536';
+import * as DV2 from './devices2.js?v=536';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=536';
+import * as FLOW from './flow.js?v=536';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=384';
 import {IMG} from './images.js?v=477';
 import {STUDY} from './study.js?v=403';
@@ -20,7 +20,7 @@ import * as L3 from './leads3d.js?v=384';
 import {PEARL, together} from './pearls.js?v=384';
 import {LEADDIR, leadOf} from './rhythm.js?v=384';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=384';
-import * as CL from './clot.js?v=441';
+import * as CL from './clot.js?v=536';
 import * as HS from './sounds.js?v=403';
 import * as DRP from './drips.js?v=384';
 
@@ -484,7 +484,7 @@ function buildRhythms() {
   const list = el('div', {class:'rl'});
   for (const [k, r] of Object.entries(RHYTHMS)) list.append(el('button', {class:'btn', 'data-r':k, on:{click:() => {
     eng.set({rhythm:k, hr:r.hr, st:{}, mods:k === 'pea' ? {} : {}});
-    const vit = {hr:r.hr, sbp:118, dbp:72, ci:2.9};
+    const vit = {hr:r.hr, sbp:118, dbp:72, cvp:6, pas:24, pad:10, paop:10, co:5.2, ci:2.9, svr:1100, svo2:72};
     if (['vf', 'asys', 'pea', 'tdp', 'pmvt'].includes(k)) Object.assign(vit, {sbp:20, dbp:10}); if (k === 'avb21') Object.assign(vit, {sbp:96, dbp:58}); if (k === 'chb') Object.assign(vit, {sbp:88, dbp:52}); if (k === 'vt') Object.assign(vit, {sbp:88, dbp:60});
     eng.setVitals(vit);
     target.qv = k === 'vf' ? 1 : k === 'tdp' || k === 'pmvt' ? 0.6 : 0; target.qa = k === 'af' || k === 'vf' ? 1 : 0;
@@ -1793,13 +1793,17 @@ function defectFrame() {
   for (const d of defTags) { let vis = d.g.visible; for (let o = d.g.parent; o && vis; o = o.parent) vis = o.visible;
     if (vis && S.cut.on && d.at && !d.g.userData.at && S.cut.n.dot(d.at()) + S.cut.d < -0.1) vis = false;   // cut away
     if (d.gh) { d.gh.visible = !window.__hlOff; d.gh.material.opacity = 0.25 + 0.4 * pulse; }
-    if (d.tag) { if (!vis || !labelsOn) { d.tag.style.display = 'none'; continue; } const p = project(d.at()), cv = get().renderer.domElement; if (p.behind || p.y < 46 || p.y > cv.clientHeight - 8 || p.x < 8 || p.x > cv.clientWidth - 40) { d.tag.style.display = 'none'; continue; }
+    if (d.tag) { if (!vis || !labelsOn) { d.tag.style.display = 'none'; continue; } const p = project(d.at()), cv = get().renderer.domElement; if (p.behind || p.y < 46 || p.y > cv.clientHeight - 8 || p.x < 8) { d.tag.style.display = 'none'; continue; }
       d.tag.style.display = '';
-      if (!d.g.userData.at) { d.tag.style.transform = `translate(${p.x + 18}px,${p.y - 40}px)`; continue; }
+      // keep the whole warning tag inside the view: slide it left rather than let it run off the edge or vanish
+      const lw = d.tag.parentElement.clientWidth || cv.clientWidth;   // the label layer, which can be narrower than the canvas
+      const tagW = (d.tag.dataset.w && +d.tag.dataset.w) || (d.tag.dataset.w = d.tag.offsetWidth || 150);
+      const tagX = Math.max(4, Math.min(p.x + 18, lw - tagW - 6));
+      if (!d.g.userData.at) { d.tag.style.transform = `translate(${tagX}px,${p.y - 40}px)`; continue; }
       // a real hole: keep the tag clear of it and point to it with a line
       { const L = LES.state(), n = [...d.tag.childNodes].find(q => q.nodeType === 3), t = L.closed && L.deploy > 6.5 && L.on === 'asd' ? 'Closed by the device' : (d.tag.dataset.t ||= n?.nodeValue || ''); if (n && t && n.nodeValue !== t) n.nodeValue = t; }
       let ln = d.tag.querySelector('i'); if (!ln) { ln = el('i', {class:'tagline'}); d.tag.append(ln); }
-      const w = d.tag.offsetWidth, tx = Math.min(p.x + 70, cv.clientWidth - w - 8), ty = Math.max(($('#w3cap')?.hidden === false ? $('#w3cap').offsetTop + $('#w3cap').offsetHeight : 88) + 8, p.y - 120);
+      const w = d.tag.offsetWidth, tx = Math.max(4, Math.min(p.x + 70, lw - w - 8)), ty = Math.max(($('#w3cap')?.hidden === false ? $('#w3cap').offsetTop + $('#w3cap').offsetHeight : 88) + 8, p.y - 120);
       d.tag.style.margin = '0'; d.tag.style.transform = `translate(${tx}px,${ty}px)`; const x0 = 16, y0 = 24, dx = p.x - tx - x0, dy = p.y - ty - y0;
       ln.style.cssText = `left:${x0}px;top:${y0}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`; } }
 }

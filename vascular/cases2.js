@@ -97,7 +97,7 @@ export const MORE = [
     tx:{steps:[['abc'], ['blood'], ['pta', 'surgA']], harm:{fluids:'Crystalloid alone dilutes clotting; give blood.', heparin:'Anticoagulation worsens the hemorrhage.'}}},
   // ---------------- visceral and nonspecific ----------------
   {id:'cmi', g:'Visceral', n:'Afraid to eat and losing weight: chronic mesenteric ischemia', sum:'Pain 30 minutes after meals, weight loss, smoker: gut angina.',
-    story:'66-year-old woman (real estate agent), heavy smoker, has lost 9 kg in 6 months. She gets cramping central pain 20 to 30 minutes after eating, so she eats less. Gastroscopy and colonoscopy were normal. An abdominal bruit is heard.',
+    story:'66-year-old woman (real estate agent), heavy smoker, has lost 20 pounds in 6 months. She gets cramping central pain 20 to 30 minutes after eating, so she eats less. Gastroscopy and colonoscopy were normal. An abdominal bruit is heard.',
     v:v({hr:80, sbp:148, dbp:84}), g2:{},
     les:[{t:'sten', v:'celiac', u:0.1, len:1.2, sev:0.8}, {t:'sten', v:'sma', u:0.08, len:1.5, sev:0.85}],
     view:'abdomen', hl:['celiac', 'sma', 'ima'],

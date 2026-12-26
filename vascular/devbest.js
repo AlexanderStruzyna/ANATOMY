@@ -2,7 +2,7 @@
 // Places the device if needed, lights up the vessels it runs through (everything else dims), adds the heart when the tip
 // sits in or near it, frames entry point to tip from the side it goes in, pins labels (skin entry, each vessel on the
 // route, where the tip must sit) and runs beads along the device to show which way fluid or blood moves.
-import * as C from './core.js?v=428';
+import * as C from './core.js?v=536';
 import {DEV} from './devices.js?v=384';
 const {THREE, S} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

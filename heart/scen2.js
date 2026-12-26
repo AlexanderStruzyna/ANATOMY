@@ -30,7 +30,7 @@ export const SCEN2 = [
  vit:V({hr:104, sbp:162, dbp:88, spo2:94, cvp:12, pas:44, pad:22, paop:22, ci:2.6, svo2:62, rr:22}), lead:'V5',
  mods:{lvh:true}, vis:{qa:1, sept:0.5, dil:[0.08, 0, 0.18, 0]}, view:'4ch',
  sum:'A 79-year-old woman with obesity, hypertension and diabetes is breathless on exertion and has swollen ankles. The LV is thick and stiff with a normal EF; the left atrium is large; she is now in AF.',
- find:['EF 55% or more, LV hypertrophy, enlarged left atrium, raised E/e\' on echo, raised BNP', 'Exercise breathlessness; AF and hypertension often tip it into decompensation', 'Stiff ventricle: filling depends on time and on the atrial kick'],
+ find:['EF 50% or more, LV hypertrophy, enlarged left atrium, raised E/e\' on echo, raised BNP', 'Exercise breathlessness; AF and hypertension often tip it into decompensation', 'Stiff ventricle: filling depends on time and on the atrial kick'],
  mgmt:['Diuretic for congestion; control BP and the heart rate in AF', 'SGLT2 inhibitor (empagliflozin or dapagliflozin) reduces heart failure hospitalization (EMPEROR-Preserved, DELIVER)', 'Weight loss; semaglutide improved symptoms in obesity-related HFpEF (STEP-HFpEF); finerenone helped in FINEARTS-HF'],
  watch:['Too much diuresis drops preload sharply in a stiff ventricle', 'Look for infiltrative causes (amyloid) when the wall is thick and the voltage is low'],
  tx:[{label:'Rate control and diuresis', set:{hr:78, vit:{hr:78, sbp:136, dbp:78, spo2:97, cvp:8, paop:15, ci:2.8}}, note:'Slower rate gives the stiff ventricle time to fill; congestion settles.'}]},
@@ -64,7 +64,7 @@ export const SCEN2 = [
  sum:'A 15-year-old has fainted twice: once when her alarm clock went off and once after a fright. Her cousin died suddenly while swimming. The QTc is 520 ms with notched T waves.',
  find:['QTc over 480 ms at rest (or over 460 with a typical story), notched or broad T waves', 'Triggers by type: LQT1 exercise and swimming, LQT2 sudden noise or emotion, LQT3 sleep', 'Faints are self-terminating torsades; one may not stop (sudden death)'],
  mgmt:['Non-selective beta-blocker (nadolol or propranolol) for LQT1 and LQT2', 'ICD after cardiac arrest or recurrent syncope despite beta-blockers', 'Avoid QT-prolonging drugs; keep potassium and magnesium normal; screen first-degree relatives and genetic testing'],
- watch:['"Seizures" triggered by noise or exercise can be torsades: always get an ECG after an unexplained faint or fit'],
+ watch:['"Seizures" triggered by noise or exercise can be torsades: always get an ECG after an unexplained faint or seizure'],
  tx:[{label:'Nadolol', set:{hr:56, vit:{hr:56, sbp:108, dbp:66}}, note:'The QT stays long, but beta-blockade blunts the adrenergic triggers and greatly lowers the risk of torsades.'}]},
 
 {id:'sarcoid', g:'Arrhythmias', title:'Heart block then VT in a 45-year-old: cardiac sarcoidosis', rhythm:'vt', hr:176,

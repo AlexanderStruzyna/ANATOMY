@@ -335,8 +335,21 @@ export function sat(po2) { po2 = Math.max(po2, 1); return 1 / (23400 / (po2 * po
 // arterial PO2 that carries a given O2 content (bound + dissolved)
 function po2FromContent(Ca, Hb, avail) { let lo = 1, hi = 700; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (1.34 * Hb * sat(m) * avail + 0.003 * m < Ca) lo = m; else hi = m; } return (lo + hi) / 2; }
 
+// "Titrate O2 to SpO2 88-92%" is a real titration, not one fixed setting: the oxygen is trimmed a little at a time
+// toward the target band, so a patient who drops too low gets some back (2026-12-26).
+function titrateO2(dtPhys) {
+  const g = Sx.o2tgt; if (!g || Sx.arrest || !(Sx.SpO2 > 0)) return;
+  const s = Sx.SpO2, k = dtPhys * (s < g[0] - 6 ? 1.6 : 0.5);   // well below target: catch up faster
+  if (s >= g[0] && s <= g[1]) return;
+  const up = s < g[0], d = Sx.devSet;
+  if (Sx.dev === 'nc') d.L = clamp((d.L || 2) + (up ? 1 : -0.6) * k, 0.5, 6);
+  else if (Sx.dev === 'venturi') d.F = clamp((d.F || 28) + (up ? 4 : -2) * k, 24, 60);
+  else if (Sx.dev === 'hfnc' || Sx.dev === 'niv') d.F = clamp((d.F || 40) + (up ? 6 : -3) * k, 21, 100);
+  else if (onVent()) Sx.vent.FiO2 = clamp((Sx.vent.FiO2 || 40) + (up ? 6 : -3) * k, 21, 100);
+}
 export function gasStep(dtPhys, settle) {
   const p = Sx.pat;
+  titrateO2(dtPhys);
   // minute and alveolar ventilation from the breaths actually delivered over the last 30 s
   const bs = Sx.lastBreaths.filter(b => Sx.t - b.t < 30);
   let VE = 0, VTavg = 0;

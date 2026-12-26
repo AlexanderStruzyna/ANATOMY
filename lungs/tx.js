@@ -1,8 +1,8 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=403';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=403';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=403';
+import {Sx, pbw, baseVent} from './phys.js?v=536';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=536';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=536';
 import {makeTX7} from './cases7.js?v=458';
 import {VS} from './path.js?v=384';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -35,7 +35,7 @@ export const TX = {
   nrb:{n:'Non-rebreather 15 L/min', grp:'Oxygen', fx() { setDev('nrb', {L:15}); return 'Non-rebreather: about 60–80% FiO2. A bridge, not a destination.'; }},
   hfnc:{n:'High-flow nasal cannula 50 L/min, 60%', grp:'Oxygen', fx() { setDev('hfnc', {L:50, F:60}); P().A0 *= 0.93; return 'HFNC: precise FiO2, washes out dead space in the upper airway and adds a little PEEP (about 1 cmH2O per 10 L/min with the mouth closed).'; }},
   niv:{n:'BiPAP 12/5, 50%', grp:'Oxygen', fx() { if (DX().vomit || P().gcs < 9) return {harm:'BiPAP with a low GCS or vomiting risks aspiration: protect the airway instead.'}; setDev('niv', {IPAP:12, EPAP:5, F:50}); if (DX().edema) ramp(VS, 'edema', VS.edema * 0.55, 25); P().fatigue = Math.max(0, P().fatigue - 0.3); return 'BiPAP: IPAP helps each breath (lowers CO2), EPAP holds alveoli open (raises PaO2) and, in pulmonary edema, lowers preload and afterload.'; }},
-  o2down:{n:'Titrate O2 to SpO2 88–92%', grp:'Oxygen', fx() { if (Sx.dev === 'nrb' || Sx.dev === 'ra') setDev('venturi', {F:28}); else if (Sx.dev === 'hfnc') Sx.devSet.F = 35; else if (Sx.dev === 'vent') Sx.vent.FiO2 = 35; else if (Sx.dev === 'niv') Sx.devSet.F = 30; else if (Sx.dev === 'nc') Sx.devSet.L = 1.5; return 'Oxygen titrated to a target of 88–92%: in CO2 retainers, too much oxygen raises CO2 (lost hypoxic vasoconstriction and the Haldane effect).'; }},
+  o2down:{n:'Titrate O2 to SpO2 88–92%', grp:'Oxygen', fx() { if (Sx.dev === 'nrb' || Sx.dev === 'ra') setDev('venturi', {F:28}); else if (Sx.dev === 'hfnc') Sx.devSet.F = 35; else if (Sx.dev === 'vent') Sx.vent.FiO2 = 35; else if (Sx.dev === 'niv') Sx.devSet.F = 30; else if (Sx.dev === 'nc') Sx.devSet.L = 1.5; Sx.o2tgt = [88, 92]; return 'Oxygen titrated to a target of 88–92%: in CO2 retainers, too much oxygen raises CO2 (lost hypoxic vasoconstriction and the Haldane effect).'; }},
   bvm:{n:'Bag-valve-mask with 100% O2', grp:'Airway', fx() { if (Sx.intubated) { Sx.disconnected = false; Sx.dev = 'bvm'; Sx.bagging = true; Sx.o2fail = false; after(15, () => { if (Sx.dev === 'bvm') { Sx.dev = 'vent'; Sx.bagging = false; } }); return 'Off the ventilator and bagging by hand with 100% O2: the first step of DOPE. It takes the ventilator and circuit out of the problem, and lets you feel how stiff the lungs are.'; }
     Sx.dev = 'bvm'; P().upper = Math.max(0, P().upper - 0.3); return 'Two-person bag-mask ventilation with an airway adjunct, 100% O2, about 10 breaths a minute.'; }},
   // ---- airway
@@ -250,7 +250,7 @@ export const TX = {
   rosc:{n:'ROSC check / treat cause', grp:'Airway', fx() { if (!Sx.arrest) return 'Pulse present.'; if ((DX().pe || DX().air) && !DX().lysed) return {mid:DX().air ? 'No pulse: an air lock fills the right ventricle. Left side down, head down, aspirate the air.' : 'No pulse: the clot still blocks the pulmonary arteries. Give alteplase during CPR.'}; if (Sx.SpO2 > 70 || Sx.dev === 'bvm' || Sx.intubated) { Sx.arrest = false; Sx.cpr = false; Sx.HR = 110; Sx.MAP = 70; return 'Return of spontaneous circulation.'; } return {mid:'No pulse: the cause (hypoxia) is not fixed yet. Ventilate with oxygen.'}; }},
 };
 Object.assign(TX, makeTX7({Sx, VS, P, DX, ramp, after, setDev}));
-function setDev(dev, set) { if (Sx.intubated && dev !== 'vent') { return; } Sx.dev = dev; Object.assign(Sx.devSet, set || {}); }
+function setDev(dev, set) { if (Sx.intubated && dev !== 'vent') { return; } Sx.o2tgt = null; Sx.dev = dev; Object.assign(Sx.devSet, set || {}); }
 function needle(s) {
   const d = DX(); VS.dev.needle[s] = 1;
   if (d.ptx && d.ptx.side === s) {

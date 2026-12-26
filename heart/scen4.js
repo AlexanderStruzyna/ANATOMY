@@ -35,7 +35,7 @@ export const SCEN4 = [
 
 {id:'burnshock', g:'Shock and hemodynamics', title:'Burn shock: 45% burn, 6 hours in', rhythm:'stach', hr:132, lead:'II',
  vit:V({hr:132, sbp:92, dbp:58, spo2:97, cvp:3, pas:18, pad:7, paop:6, ci:1.9, svo2:52, rr:26}), view:'front',
- sum:'A 48-year-old man with a 45% flame burn is 6 hours out from the injury. He weighs 85 kg. He has had 2 liters of fluid so far, less than half of what the formula calls for. He is cold, tachycardic and oliguric, and his lactate is rising.',
+ sum:'A 48-year-old man with a 45% flame burn is 6 hours out from the injury. He weighs 85 kg. He has had 1.2 liters of fluid so far, less than half of what the formula calls for. He is cold, tachycardic and oliguric, and his lactate is rising.',
  find:['Burn shock is hypovolemic AND distributive: plasma leaks out of burned and unburned capillaries for 24 to 48 hours, and inflammatory mediators depress the myocardium for the first 24 hours',
   'Numbers of a dry heart: low CVP and PAOP, low cardiac index, high SVR, low SvO2, urine output under 0.5 mL/kg/h',
   'A high hematocrit early in a burn means plasma has left the vessels (albumin leaks out with it and falls), not that the patient is well filled',

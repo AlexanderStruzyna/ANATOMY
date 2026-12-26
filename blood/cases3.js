@@ -27,7 +27,7 @@
     next: [['Now', 'BCR-ABL1 by PCR and cytogenetics. Fluids and urate control for the cell burden.'], ['Week 1', 'A tyrosine kinase inhibitor turns this from a fatal disease into a chronic one; most patients now have a normal life expectancy.'], ['Month 3', 'Molecular response at 3 and 12 months predicts outcome and guides changes of drug.'], ['Watch for', 'Hyperviscosity with counts over 100: priapism, visual change, confusion.']]});
 
   add('Marrow and myeloproliferative', {id: 'myelofib', n: 'Tear-drop cells and a huge spleen', sex: 'M', age: 71,
-    story: 'A 71-year-old man (retired secretary) has lost 8 kg, sweats at night and has a spleen filling the left side of the abdomen.',
+    story: 'A 71-year-old man (retired secretary) has lost 18 pounds, sweats at night and has a spleen filling the left side of the abdomen.',
     L: {hgb: 8.2, rbc: 2.7, wbc: 3.2, neut: 1.8, plt: 92, blast: 1, retic: 1.8, ldh: 980, alp: 150, uric: 8.4, ferr: 320, alb: 3.0, crp: 30},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Pancytopenia with a massive spleen', 'Tear-drop red cells and a leucoerythroblastic film: nucleated red cells and immature white cells together', 'High LDH, constitutional symptoms'],

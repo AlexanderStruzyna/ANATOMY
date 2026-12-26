@@ -1,5 +1,5 @@
-import {TX2} from './cases2.js?v=384';
-import {TX7} from './cases7.js?v=403';
+import {TX2} from './cases2.js?v=536';
+import {TX7} from './cases7.js?v=536';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
 // dev = device it places. Cases decide which steps are right, in what order, and which are harmful.

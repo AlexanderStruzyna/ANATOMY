@@ -3,9 +3,9 @@
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
 import {WHY7} from './cases7.js?v=458';
-import {Sx, onVent, estPplat} from './phys.js?v=403';
+import {Sx, onVent, estPplat} from './phys.js?v=536';
 import {VS} from './path.js?v=384';
-import {TX, ramp} from './tx.js?v=403';
+import {TX, ramp} from './tx.js?v=536';
 import {CASES, VENT_ACTIONS} from './cases.js?v=403';
 
 const $ = s => document.querySelector(s);

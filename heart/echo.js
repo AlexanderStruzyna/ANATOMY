@@ -52,7 +52,7 @@
       kin:{lad:kin.lad ?? 1, lcx:kin.lcx ?? 1, rca:kin.rca ?? 1}, sten:vis.sten || 0, areg:vis.areg || 0, mst:vis.mst || 0, mvp:vis.mvp || id === 'mvp',
       mr:m.kind === 'mr', flail:id === 'mrpap', tr:!!mods.tr || /pah|pe$|endocarditis/.test(id), vsd:dev.includes('vsd') && vis.vsd !== 0, asd:dev.includes('asd'),
       vegT:dev.includes('veg') || id === 'endocarditis', vegA:!!vis.vegao, tako:id === 'takotsubo', aneur:id === 'lvaneur', mccon:id === 'pe',
-      hcm:id === 'hcm', amyl:id === 'amyloid', diss:id === 'dissection', lead:dev.some(d => ['ppm', 'icd', 'pacer'].includes(d)) || /pace|chb|tavrchb/.test(st.rhythm || '') , lvad:dev.includes('lvad') || !!mods.vad, impella:dev.includes('impella'),
+      hcm:id === 'hcm', amyl:id === 'amyloid', diss:id === 'dissection', lead:dev.some(d => ['ppm', 'icd', 'pacer'].includes(d)) || /pace/.test(st.rhythm || ''), lvad:dev.includes('lvad'), cpb:dev.includes('cpb'), ecmo:dev.includes('ecmo'), impella:dev.includes('impella'),
       quiver:(st.rhythm === 'vf' || mods.pulseless === 'vf'), still:['asys'].includes(st.rhythm), pea:st.rhythm === 'pea' || !!mods.pulseless, ef:m.ef, arrest:m.arrest,
       cvp:+v.cvp || 6, pas:+v.pas || 24, rr:+v.rr || 14, hypov:/hypovol|anaphylaxis|septic/.test(id)};
     if (f.hcm) f.thick = Math.max(f.thick, 0.6); if (f.amyl) f.thick = Math.max(f.thick, 0.45);
@@ -277,11 +277,15 @@
   }
   // ------------------------------------------------------------ frame
   let ivcInfo = null;
+  let fitW = 0;
   function draw() {
     const f = F(); if (!f || !R0.size()) return;
     const W = R0.W, Hh = R0.H; if (off.width !== R0.c.width || off.height !== R0.c.height) { off.width = R0.c.width; off.height = R0.c.height; }
     const d = R0.c.width / W; G = octx; G.setTransform(d, 0, 0, d, 0, 0);
-    const half = 0.72, R = Math.min(Hh - 22, (W - 10) / (2 * Math.sin(half))); S0 = R; U = [W / 2, 8];
+    const half = 0.72, Rw = (W - 10) / (2 * Math.sin(half));
+    // a narrow box (phone) would leave an empty band under the sector: fit the canvas height to the sector
+    if (fitW !== Math.round(W)) { fitW = Math.round(W); R0.c.style.height = `min(56vh, 420px, ${Math.round(Rw + 34)}px)`; }
+    const R = Math.min(Hh - 22, Rw); S0 = R; U = [W / 2, 8];
     G.fillStyle = '#000'; G.fillRect(0, 0, W, Hh);
     // tissue background then the structures
     G.fillStyle = TS; G.fillRect(0, 0, W, Hh);
@@ -316,17 +320,67 @@
     const sig = [f.id, view, (f.ef * 100) | 0, f.cvp, f.eff.toFixed(3)].join('|');
     if (sig !== lastSig) { lastSig = sig; findings(f); }
   }
+  // What the echo shows in cases whose key finding is not one of the drawn features. Shown first in the list.
+  const NOTDRAWN = ' (described here; the moving picture shows the chambers and valves only)';
+  const OWN = {
+    constrict:'Septal bounce: the septum jerks toward the LV on breathing in. Mitral inflow varies over 25% with breathing, the pericardium is thick and bright, and the annulus moves briskly (e′ preserved).',
+    myxoma:'A mobile, stalked mass in the left atrium fixed to the atrial septum. It drops into the mitral valve in diastole and blocks filling' + NOTDRAWN + '.',
+    lvthrombus:'A rounded mass stuck to the akinetic apex: mural thrombus. Contrast echo shows it best' + NOTDRAWN + '.',
+    lvaneur:'Look in the aneurysm for mural thrombus.',
+    pvt:'The mechanical mitral disc barely moves and the gradient across it is high (mean well over 10 mmHg): the valve is blocked by clot. Transesophageal echo or cine fluoroscopy shows the stuck disc' + NOTDRAWN + '.',
+    pve:'This is a prosthetic valve: look for a vegetation, a rocking valve, a new leak beside the sewing ring and an abscess cavity at the root. Transthoracic echo misses many, so go on to transesophageal echo.',
+    devinfect:'Vegetations can sit on the leads as well as the tricuspid valve: transesophageal echo follows the whole lead.',
+    arvc:'The RV is dilated with thin, bulging (aneurysmal) segments of its free wall and outflow tract, and it squeezes poorly. The LV is usually spared early on.',
+    tr:'The tricuspid leaflets do not meet: a wide jet fills a large right atrium, the IVC and liver veins are distended and their flow reverses in systole.',
+    ebstein:'The septal tricuspid leaflet sits far down toward the apex, so part of the RV works as atrium ("atrialized"): a huge right atrium, a small working RV, severe tricuspid regurgitation' + NOTDRAWN + '.',
+    tof:'Four findings: a large VSD, an aorta that overrides it, a narrow RV outflow tract and a thick RV. The RV is thick rather than dilated' + NOTDRAWN + '.',
+    coarct:'Thick LV walls from the pressure load. From the notch above the breastbone: a narrow shelf just past the left subclavian artery with fast flow that continues into diastole ("diastolic tail"). Check for a bicuspid aortic valve.',
+    pda:'Color Doppler shows a continuous jet from the aorta into the pulmonary artery. The left atrium and LV are enlarged (LA to aorta ratio over 1.5) and flow in the descending aorta reverses in diastole' + NOTDRAWN + '.',
+    tga:'The two great arteries leave the heart side by side and parallel instead of crossing: the aorta from the RV in front, the pulmonary artery from the LV behind. Check the size of the atrial hole, the only place the blood mixes' + NOTDRAWN + '.',
+    hlhs:'A tiny, bright, barely working LV with a thread-like ascending aorta. The RV does all the work and feeds the body through the duct, and flow in the aortic arch runs backward' + NOTDRAWN + '.',
+    triatresia:'A solid bright plate where the tricuspid valve should be, a small RV, and all the venous blood crossing the atrial septum right to left' + NOTDRAWN + '.',
+    truncus:'One large artery sits over a VSD and gives off both the aorta and the pulmonary arteries; its valve often has more than three leaflets and may leak' + NOTDRAWN + '.',
+    tapvr:'A big right heart and a small left heart. No pulmonary veins enter the left atrium: they join behind it and drain elsewhere, and the atrial hole carries right-to-left flow' + NOTDRAWN + '.',
+    avcanal:'The center of the heart is missing: a low atrial hole and a high ventricular hole meet, with one common valve bridging both ventricles' + NOTDRAWN + '.',
+    pvstenosis:'The pulmonary valve leaflets are thick and dome in systole, with fast flow past them (peak gradient over 64 mmHg is severe) and a widened pulmonary artery beyond. The RV is thick.',
+    kawasaki:'Look at the coronary arteries from the short-axis view at the base: bright walls, loss of tapering or widening (z-score 2.5 or more is an aneurysm). Repeat at 1 to 2 and 4 to 6 weeks.',
+    bav:'Short axis at the base shows two leaflets with a fish-mouth opening (often a raphe). Measure the root and ascending aorta.',
+    arf:'Carditis shows as mitral regurgitation (and sometimes aortic) from swollen, poorly closing leaflets, even when no murmur is heard.',
+    sarcoid:'Patchy findings: a thin, bright basal septum, wall motion problems that do not follow one artery, sometimes an aneurysm. Echo can be normal: cardiac MRI or PET finds the granulomas.',
+    transplant:'A normal echo does not rule out rejection. Look for new wall thickening, a new effusion or a fall in ejection fraction, and compare with the last study.',
+    dissection:'Look for aortic regurgitation and blood in the pericardium: both mean the tear has reached the root.',
+    typeb:'The heart itself looks near normal (thick walls from high blood pressure). The tear is in the descending aorta: CT angiography shows it, not this echo.',
+    pericarditis:'Often normal. A small effusion supports the diagnosis; no effusion does not rule it out.',
+    amyloid:'Strain imaging shows the apex still moving while the base does not ("cherry on top").',
+    hcm:'The cavity is small and nearly empties. The outflow gradient rises with Valsalva or standing.',
+    as:'Peak velocity 4 m/s or more, mean gradient 40 mmHg or more, valve area 1.0 cm² or less means severe.',
+    ms:'Valve area 1.5 cm² or less is severe. Look in the left atrial appendage for clot before cardioversion or balloon valvotomy (needs transesophageal echo).',
+    pah:'The pulmonary artery is wide and the thick RV pushes the septum over in both systole and diastole.',
+    stabtampo:'After a stab wound the blood may be clotted and look gray rather than black.',
+    postopbleed:'After surgery the clot is often localized behind the heart and squeezes one chamber: a normal-looking front view does not rule it out. Transesophageal echo or reopening settles it.',
+    rupture:'Clot in the pericardial space, often over the infarcted wall.',
+    vsr:'Color Doppler shows the jet through the septum; the RV dilates and pulmonary flow is high.',
+    takotsubo:'The pattern crosses artery territories; the coronary arteries are open on angiography.',
+    pheo:'Catecholamine cardiomyopathy: globally weak or takotsubo-like, and it recovers once the tumor is blocked and removed.',
+    myocarditis:'Walls can look thick from swelling while the cavity is not yet dilated.',
+    endocarditis:'Measure the vegetation: over 10 mm and mobile carries a high embolic risk.',
+    lyme:'Structure and squeeze are usually normal: the problem is in the conduction system.',
+    asd:'Agitated saline ("bubble study") crossing to the left heart confirms the path a clot can take.'
+  };
   function findings(f) {
-    const L = [];
-    if (f.arrest) L.push(f.quiver ? 'Fibrillating ventricle: fine flicker, no coordinated squeeze. Shock it.' : f.pea ? 'Organized electrical activity but no effective contraction (true PEA) or a weak squeeze with no pulse (pseudo-PEA): look for tamponade, RV strain, an empty heart.' : 'Cardiac standstill: very low chance of survival when combined with prolonged arrest.');
+    const L = [], own = OWN[f.id];
+    if (own) (Array.isArray(own) ? own : [own]).forEach(x => L.push(x));
+    if (f.cpb) L.push('On bypass the heart is emptied and stopped on purpose with cardioplegia: a still, empty heart here is expected, not an arrest.');
+    else if (f.arrest) L.push(f.quiver ? 'Fibrillating ventricle: fine flicker, no coordinated squeeze. Shock it.' : f.pea ? 'Organized electrical activity but no effective contraction (true PEA) or a weak squeeze with no pulse (pseudo-PEA): look for tamponade, RV strain, an empty heart.' : 'Cardiac standstill: very low chance of survival when combined with prolonged arrest.');
     if (f.eff > 0.004) L.push(`Pericardial effusion (black stripe) about ${Math.round((f.vis.eff || 0) * 10) / 10} cm.` + (f.col ? ' RA collapses in systole and the RV free wall in early diastole: tamponade physiology.' : ''));
-    if (f.rv > 0.12 || f.rvd > 0.15) L.push('Dilated right ventricle' + (f.rvd > 0.15 ? ' with a flattened septum (D-shaped LV in PSAX): RV pressure overload.' : '.') + (f.mccon ? ' McConnell\'s sign: the RV free wall barely moves but the apex still squeezes (acute PE).' : ''));
+    if ((f.rv > 0.12 || f.rvd > 0.15) && f.id !== 'tof') L.push('Dilated right ventricle' + (f.rvd > 0.15 ? ' with a flattened septum (D-shaped LV in PSAX): RV pressure overload.' : '.') + (f.mccon ? ' McConnell\'s sign: the RV free wall barely moves but the apex still squeezes (acute PE).' : ''));
     if (f.lv > 0.2) L.push('Dilated left ventricle.');
     const terr = Object.entries(f.kin).filter(([, k]) => k < 0.7).map(([k]) => ({lad:'LAD (anterior wall, anterior septum, apex)', lcx:'circumflex (lateral wall)', rca:'RCA (inferior wall, inferior septum)'}[k]));
-    if (terr.length) L.push('Regional wall motion abnormality in the ' + terr.join(' and ') + ' territory.');
+    if (terr.length === 3 && !f.tako) L.push('Global hypokinesis: every wall squeezes weakly, not just one artery territory.');
+    else if (terr.length && !f.tako) L.push('Regional wall motion abnormality in the ' + terr.join(' and ') + ' territory.');
     if (f.tako) L.push('Apical ballooning: the apex bulges while the base squeezes (Takotsubo).');
     if (f.aneur) L.push('Apical aneurysm: the thin apex bulges outwards in systole (dyskinesis).');
-    if (!f.arrest) L.push(`LV ejection fraction looks about ${Math.round(f.ef * 20) * 5}% (normal 52 to 72%).`);
+    if (!f.arrest && !f.cpb && f.id !== 'hlhs') L.push(`LV ejection fraction looks about ${Math.round(f.ef * 20) * 5}% (normal 52 to 72%).` + (f.m.hr >= 150 && f.ef >= 0.25 ? ' At this rate the ventricle has no time to fill, so it is small and each beat ejects little.' : ''));
     if (f.thick > 0.3) L.push(f.amyl ? 'Thick, bright "sparkly" walls with large atria and a small effusion: infiltrative (amyloid) pattern.' : 'Thick walls' + (f.hcm ? ', especially the septum, with systolic anterior motion (SAM) of the mitral leaflet.' : '.'));
     if (f.sten) L.push('Thick, bright, calcified aortic valve that barely opens.');
     if (f.areg) L.push('Aortic regurgitation: a jet back into the LV in diastole on color Doppler.');
@@ -334,16 +388,16 @@
     if (f.mr || f.mvp || f.flail) L.push(f.flail ? 'Flail mitral leaflet whipping into the LA, with a wide jet of regurgitation.' : f.mvp ? 'Mitral leaflets sag back past the annulus into the LA in systole (prolapse).' : 'Mitral regurgitation jet into the LA in systole.');
     if (f.tr) L.push('Tricuspid regurgitation: use its peak velocity to estimate RV systolic pressure (4v² + RA pressure).');
     if (f.vegT || f.vegA) L.push('Mobile echo-bright mass on the ' + (f.vegT ? 'tricuspid' : 'aortic') + ' valve: vegetation. TEE if TTE is unclear.');
-    if (f.vsd) L.push('Septal defect with a turbulent left-to-right jet.'); if (f.asd) L.push('Atrial septal defect: color flow crossing the atrial septum, enlarged RA and RV.');
+    if (f.vsd) L.push(/tof|eisenmenger|truncus|triatresia/.test(f.id) ? 'Ventricular septal defect' + (f.id === 'eisenmenger' ? ' with slow, mostly right-to-left flow: the lung pressure now matches the body pressure.' : f.id === 'tof' ? ' under an aorta that sits over it. During a spell the flow is right to left.' : '.') : 'Septal defect with a turbulent left-to-right jet.'); if (f.asd) L.push('Atrial septal defect: color flow crossing the atrial septum, enlarged RA and RV.');
     if (f.diss) L.push('Dilated aortic root with a flapping intimal flap. TTE cannot rule dissection out: CT angiography or TEE.');
-    if (f.lead) L.push('Bright line in the RV: a pacing or defibrillator lead.'); if (f.lvad) L.push('LVAD inflow cannula at the apex: check the septum stays midline (suction if it bows left, underfilled; bowing right, overfilled or pump too slow).');
+    if (f.lead) L.push('Bright line in the RV: a pacing or defibrillator lead.'); if (f.ecmo) L.push('On VA-ECMO: watch that the aortic valve still opens and the LV does not swell or fill with slow "smoke". A valve that stays shut means the LV needs unloading.'); if (f.lvad) L.push('LVAD inflow cannula at the apex: check the septum stays midline (suction if it bows left, underfilled; bowing right, overfilled or pump too slow).');
     if (f.hypov) L.push('Small, hyperdynamic LV with walls nearly touching in systole ("kissing walls") and a small collapsing IVC.');
     if (f.cvp >= 12) L.push(`Plethoric IVC (about ${f.cvp <= 15 ? '2.2' : '2.6'} cm) with little collapse: RA pressure high (about ${f.cvp} mmHg).`); else if (f.cvp <= 4) L.push('Small IVC that collapses with breathing: low RA pressure, likely fluid responsive.');
-    if (L.length < 2) L.push('Normal chamber sizes, normal wall thickness and motion, thin leaflets that open fully, no fluid around the heart.');
+    if (L.length - (own ? (Array.isArray(own) ? own.length : 1) : 0) < 2 && !/^(tga|hlhs|triatresia|truncus|tapvr|avcanal|ebstein|tof|pda|myxoma|pvt|arvc|tr|constrict|coarct|pvstenosis|sarcoid|typeb|arf)$/.test(f.id)) L.push('Normal chamber sizes, normal wall thickness and motion, thin leaflets that open fully, no fluid around the heart.');
     find.innerHTML = ''; L.forEach(t => find.append(el('li', {}, t)));
     const tapse = f.arrest ? 0 : Math.round(22 * Math.min(1.1, (f.rvd > 0.15 || f.mccon || /infstemi|pah|arvc/.test(f.id) ? 0.55 : 1) * Math.max(0.6, f.glob)));
-    const rows = [['LVEF (eyeball)', f.arrest ? '–' : Math.round(f.ef * 100) + '%', '52-72%'], ['TAPSE (RV)', tapse ? tapse + ' mm' : '–', '17 mm or more'], ['RV:LV size', (0.6 * (1 + 0.75 * f.rv) / (1 + 0.6 * f.lv)).toFixed(1), 'under 0.6'],
-      ['RVSP (from TR)', f.pas + ' mmHg', 'under 35'], ['IVC', (f.cvp <= 3 ? 1.3 : f.cvp <= 8 ? 1.8 : f.cvp <= 15 ? 2.2 : 2.6) + ' cm', 'under 2.1 cm'], ['Effusion', f.eff > 0.004 ? (f.vis.eff || 0) + ' cm' : 'none', 'none']];
+    const rows = [['LVEF (eyeball)', f.arrest || f.cpb || f.id === 'hlhs' ? '–' : Math.round(f.ef * 100) + '%', '52-72%'], ['TAPSE (RV)', tapse ? tapse + ' mm' : '–', '17 mm or more'], ['RV:LV size', (0.6 * (1 + 0.75 * f.rv) / (1 + 0.6 * f.lv)).toFixed(1), 'under 0.6'],
+      ['RVSP (from TR)', (f.id === 'tof' ? Math.round(+f.v.sbp || 90) : f.id === 'pvstenosis' ? f.pas + 65 : f.pas) + ' mmHg', 'under 35'], ['IVC', (f.cvp <= 3 ? 1.3 : f.cvp <= 8 ? 1.8 : f.cvp <= 15 ? 2.2 : 2.6) + ' cm', 'under 2.1 cm'], ['Effusion', f.eff > 0.004 ? (f.vis.eff || 0) + ' cm' : 'none', 'none']];
     nums.innerHTML = ''; rows.forEach(r => nums.append(el('div', {class:'hcell'}, el('span', {}, r[0]), el('b', {}, r[1]), el('span', {}, 'normal ' + r[2]))));
   }
   H.add({id:'echobox', icon:'🔊', label:'Echo views', title:'Echo: bedside ultrasound of this heart', tip:'Parasternal, apical, subcostal and IVC ultrasound views of the case on screen, with color Doppler',
