@@ -11,12 +11,44 @@
   window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
   // case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and replaces its lab values while it is open
   window.__simBuild = {ready: () => true, get: id => CASES.find(x => x.id === id), cur: () => S.caseId, list: () => CASES.map(c => c.id), load(id) { setCase(id); }};
+  // The white cell differential is reported as a percentage, and the report adds up what the case gives
+  // to what a normal person has. Some cases were written with the absolute counts instead (neutrophils 1.7
+  // instead of 65%), and in others the parts given plus the normal rest came to more than 100%. Both are
+  // sorted out here before anything is worked out from them (2026-12-26).
+  const DIFFK = ['neut', 'band', 'lymph', 'mono', 'eos', 'baso', 'blast'];
+  function isCount(L, w) {
+    // Any value at or above the white cell count can only be a percentage, so the whole set is read as one.
+    if (DIFFK.some(k => typeof L[k] === 'number' && L[k] >= w * 0.96)) return false;
+    const g = DIFFK.filter(k => typeof L[k] === 'number' && L[k] > 0);
+    const s = g.reduce((a, k) => a + L[k], 0);
+    if (!g.length || s < w * 0.45 || s > w * 1.15) return false;
+    // A set that already adds up to 100 is percentages, even where the count happens to sit near 100 too.
+    return !(Math.abs(s - 100) <= 8 && Math.abs(s - w) > w * 0.15);
+  }
+  function diffToPercent(L) {
+    const w = L.wbc, has = DIFFK.filter(k => typeof L[k] === 'number');
+    if (!(w > 0.2) || !has.length) return L;
+    const out = Object.assign({}, L);
+    if (isCount(L, w)) for (const k of has) out[k] = Math.round(L[k] / w * 1000) / 10;
+    // Share what is left of 100% out among the parts the case did not give. Bands and blasts are only
+    // there when the case says so, and what is left over goes to the lymphocytes, as it does on a real count.
+    const rest = DIFFK.filter(k => !(k in out));
+    for (const k of rest) out[k] = (k === 'band' || k === 'blast') ? 0 : (B.NORMAL[k] || 0);
+    const got = has.reduce((a, k) => a + out[k], 0);
+    let pool = rest.reduce((a, k) => a + out[k], 0), r = 100 - got - pool;
+    if (r < 0 && pool > 0) { const f = Math.max(0, (pool + r) / pool); for (const k of rest) out[k] = Math.round(out[k] * f * 10) / 10; r = 0; }
+    else if (r > 0) { const t = rest.indexOf('lymph') >= 0 ? 'lymph' : rest.indexOf('mono') >= 0 ? 'mono' : null;
+      if (t) { out[t] = Math.round((out[t] + r) * 10) / 10; r = 0; } }
+    if (r !== 0 || got > 100) { const tot = DIFFK.reduce((a, k) => a + out[k], 0);
+      if (tot > 0 && Math.abs(tot - 100) > 0.5) { const f = 100 / tot; for (const k of DIFFK) out[k] = Math.round(out[k] * f * 10) / 10; } }
+    return out;
+  }
   function setCase(id) {
     window.__cbLeave && window.__cbLeave();
     setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
     const c = CASES.find(x => x.id === id);
     S.caseId = c ? id : null; S.man = {}; S.given = []; S.undo = []; S.shown = {};
-    S.raw = Object.assign({}, B.NORMAL, (c && c.L) || {});
+    S.raw = Object.assign({}, B.NORMAL, diffToPercent((c && c.L) || {}));
     (c && c.man || []).forEach(k => { S.man[k] = 1; });
     S.film = (c && c.smear) || 'normo';
     S.ordered = new Set(['bmp', 'cmp', 'lytes', 'cbc', 'diff', 'coag', 'abg']);

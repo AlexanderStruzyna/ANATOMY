@@ -1,6 +1,6 @@
-import {SCEN2} from './scen2.js?v=384';
-import {SCEN3} from './scen3.js?v=384';
-import {SCEN4} from './scen4.js?v=384';
+import {SCEN2} from './scen2.js?v=536';
+import {SCEN3} from './scen3.js?v=536';
+import {SCEN4} from './scen4.js?v=536';
 import {SCEN5} from './scen5.js?v=384';
 import {SCEN6} from './scen6.js?v=458';
 import {deepen} from './scen-deep.js?v=479';
@@ -20,7 +20,7 @@ const V = o => { const v = Object.assign({}, N, o);
 export const GROUPS = ['Baseline', 'Acute coronary syndromes', 'Shock and hemodynamics', 'Pericardium, valves and muscle', 'Cardiac surgery and devices', 'Arrhythmias', 'Cardiac arrest', 'Electrolytes, drugs and pacing', 'Congenital heart disease'];
 
 export const SCEN = [
-{id:'normal', g:'Baseline', title:'Normal heart', rhythm:'nsr', vit:V({}), vis:{}, view:'front',
+{id:'normal', g:'Baseline', title:'Normal heart', rhythm:'nsr', vit:V({co:5.6, ci:3.1}), vis:{}, view:'front',
  sum:'A healthy adult heart beating at rest. Use it as the reference for every other case: chambers, valves, coronary arteries and normal pressures.',
  find:['Normal sinus rhythm 60 to 100, PR 0.12 to 0.20 s, QRS under 0.12 s', 'CVP 2 to 8, PA 15-30/4-12, PAOP 6 to 12 mmHg', 'Cardiac output 4 to 8 L/min, cardiac index 2.5 to 4 L/min/m², SVR 800 to 1200', 'SvO₂ 60 to 75%'],
  mgmt:['Use Explore to cut the heart open and see each chamber and valve', 'Use Devices to float a PA catheter and watch the waveform change in each chamber'], watch:[]},
@@ -286,13 +286,13 @@ export const SCEN = [
  tx:[{label:'IABP and urgent surgery', set:{dev:['iabp'], mods:{}, vit:{sbp:104, dbp:62, spo2:93, paop:16, ci:2.4, svo2:62}, vis:{mr:0}}, note:'The balloon unloads the LV while the valve is replaced.'}]},
 
 {id:'vsr', g:'Acute coronary syndromes', title:'Ventricular septal rupture after MI', rhythm:'stach', hr:118,
- vit:V({hr:118, sbp:84, dbp:54, spo2:92, cvp:15, pas:48, pad:22, paop:20, co:5.8, ci:3.0, svr:1300, svo2:78, rr:28}), lead:'V2', st:'lad',
+ vit:V({hr:118, sbp:84, dbp:54, spo2:92, cvp:15, pas:48, pad:22, paop:20, co:3.4, ci:1.9, svr:1300, svo2:78, rr:28}), lead:'V2', st:'lad',
  vis:{inf:{lad:1}, kin:{lad:0.1}, vsd:1}, dev:['vsd'], see:true, flow:true, view:'4ch',
  sum:'The infarcted septum tears 3 to 5 days after MI. Blood shunts left to right, overloading the right heart and lungs.',
- find:['New harsh holosystolic murmur, often with a thrill', 'Oxygen step-up from RA to PA on the PA catheter (high PA SvO₂)', 'Thermodilution cardiac output reads falsely high'],
+ find:['New harsh holosystolic murmur, often with a thrill', 'Oxygen step-up from RA to PA on the PA catheter (high PA SvO₂)', 'Thermodilution cardiac output reads falsely high (about 6 L/min here): it measures the extra blood going round the lungs. The numbers shown are the true flow to the body'],
  mgmt:['Afterload reduction and mechanical support (IABP, Impella or ECMO)', 'Surgical or percutaneous closure'],
  watch:['Watch the blood flow: some red cells cross the septum into the RV in systole'],
- tx:[{label:'Surgical patch closure', set:{vis:{vsd:0}, dev:[], vit:{sbp:106, dbp:64, spo2:96, pas:32, pad:14, svo2:66}}, note:'The shunt is closed.'}]},
+ tx:[{label:'Surgical patch closure', set:{vis:{vsd:0}, dev:[], vit:{sbp:106, dbp:64, spo2:96, cvp:9, pas:32, pad:14, paop:12, ci:2.5, svo2:66}}, note:'The shunt is closed.'}]},
 
 {id:'takotsubo', g:'Pericardium, valves and muscle', title:'Takotsubo (stress) cardiomyopathy', rhythm:'stach', hr:108,
  vit:V({hr:108, sbp:96, dbp:62, cvp:9, paop:18, ci:2.2, svo2:60}), lead:'V3', st:'lad', mods:{invT:false},
@@ -738,3 +738,23 @@ export const SCEN = [
 ];
 SCEN.push(...SCEN2, ...SCEN3, ...SCEN4, ...SCEN5, ...SCEN6);
 deepen(SCEN);
+
+// Keep the hemodynamic numbers of every case, before and after each treatment, consistent with each other:
+// output follows the index, SVR = (MAP - CVP) x 80 / CO, SvO2 follows output when a case gives none (Fick, Hb 14),
+// and the wedge never sits above the PA diastolic pressure (except with the tall v waves of acute mitral regurgitation).
+export function balance(v, from) {
+  const o = Object.assign({}, v);
+  if (typeof o.ci !== 'number') return o;
+  if (from && o.ci !== from.ci && o.co === from.co) o.co = Math.round(o.ci * 18) / 10;
+  if (!(o.co >= 0.5)) { o.svr = ''; return o; }
+  // Fick with a hemoglobin of 14: the tissues take about 120 saturation points divided by the output
+  if (from ? o.svo2 === from.svo2 && o.ci !== from.ci : o.svo2 === N.svo2 && o.ci < 2.5)
+    o.svo2 = Math.round(Math.max(20, Math.min(78, o.spo2 - 120 / o.co)));
+  if (o.paop > o.pad) { o.pad = o.paop + 2; o.pas = Math.max(o.pas, o.pad + 12); }
+  o.svr = Math.max(0, Math.round(((o.sbp + 2 * o.dbp) / 3 - o.cvp) * 8 / o.co) * 10);
+  return o;
+}
+for (const s of SCEN) {
+  const raw = s.vit; s.vit = balance(raw);
+  for (const t of s.tx || []) if (t.set?.vit) t.set.vit = balance(Object.assign({}, raw, {svo2: s.vit.svo2}, t.set.vit), Object.assign({}, raw, {svo2: s.vit.svo2}));
+}

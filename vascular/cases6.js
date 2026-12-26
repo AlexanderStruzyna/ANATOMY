@@ -28,7 +28,7 @@ export const MORE6 = [
     tx:{steps:[['abc', 'oxy'], ['ctA'], ['txa'], ['emboliz']], harm:{tpa:'Lysis worsens the bleeding.', heparin:'Anticoagulation feeds the bleeding.'}}},
 
   {id:'pph', g:'Shock states', n:'Heavy bleeding after birth: postpartum hemorrhage', sum:'1.8 liters of blood loss 30 minutes after a vaginal delivery.',
-    story:'32-year-old woman, 40 minutes after a long induced labor and vaginal birth of a 4.3 kg baby. The uterus feels soft and boggy above the umbilicus. Continuous bleeding, estimated 1800 mL. Pale, clammy.',
+    story:'32-year-old woman, 40 minutes after a long induced labor and vaginal birth of a 9 pound 7 ounce baby. The uterus feels soft and boggy above the umbilicus. Continuous bleeding, estimated 1800 mL. Pale, clammy.',
     v:v({hr:132, sbp:84, dbp:48, rr:26, lac:4.4, uop:15, spo2:96}), g2:{hr:96, sbp:108, dbp:66, rr:18, lac:2.0, uop:40},
     les:[{t:'bleed', v:'ut_L', u:0.9, off:[-1, 0, 0.5], size:[2, 2.2, 2]}, {t:'bleed', v:'ut_R', u:0.9, off:[1, 0, 0.5], size:[2, 2.2, 2]}],
     shock:{pale:0.6, mottle:0.3},
@@ -129,7 +129,7 @@ export const MORE6 = [
     tx:{steps:[['stopTrig'], ['vasodil', 'heparin'], ['iloprost']], harm:{norepi:'A vasoconstrictor worsens the spasm.', bypass:'There is no fixed blockage to bypass.'}}},
 
   {id:'adventcyst', g:'Limb arteries', n:'Calf claudication in a 41-year-old: adventitial cystic disease', sum:'Calf pain on walking; pulses vanish when the knee is bent.',
-    story:'41-year-old man (bank teller), active, non-smoker, with 6 months of right calf pain after 200 m that eases with rest. Foot pulses are present at rest but disappear when the knee is sharply bent (Ishikawa sign).',
+    story:'41-year-old man (bank teller), active, non-smoker, with 6 months of right calf pain after about 200 yards that eases with rest. Foot pulses are present at rest but disappear when the knee is sharply bent (Ishikawa sign).',
     v:v({}), g2:{},
     les:[{t:'compress', v:'pop_R', u:0.5, len:2.5, sev:0.7}],
     view:'legR', hl:['pop_R', 'sfa_R', 'ata_R', 'pta_R'],

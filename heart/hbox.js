@@ -79,7 +79,22 @@
     if (vis.areg) { rf = Math.max(rf, Math.min(0.6, 0.25 + 0.4 * vis.areg)); kind = kind || 'ar'; }
     if (dev.includes('vsd') && vis.vsd !== 0) { rf = Math.max(rf, 0.45); kind = kind || 'vsd'; }
     let tsv = arrest ? 4 : fwd / (1 - rf);
-    if (tsv > edv - 25) edv = tsv + 25 + 20 * Math.max(0, dl);
+    if (dev.includes('lvad') || mods.vad) tsv = Math.min(tsv, 18);
+    // The ejection fraction this heart should show: set by how the muscle squeezes (wall motion, dilation, disease),
+    // not by the forward flow alone. A fast or underfilled heart is small, it is not weak.
+    if (!arrest) {
+      const kn = vis.kin || {}, k1 = x => Math.max(0, Math.min(1, x ?? 1));
+      const g = 0.45 * k1(kn.lad) + 0.25 * k1(kn.lcx) + 0.30 * k1(kn.rca);
+      let efT = 0.6 * g * (g < 0.95 ? 1 - 0.8 * Math.max(0, dl) : 1);
+      if (/hypovol|septic|anaphylaxis|^hcm$|burnshock|vasoplegia|^storm$|^pots$|orthohypo|type2mi|^dtaf$/.test(id) && g > 0.9) efT = 0.7;
+      if (/amyloid/.test(id)) efT = 0.5; if (id === 'tca') efT = 0.45; if (id === 'tdp' || id === 'pmvt') efT = Math.min(efT, 0.3);
+      if (kind === 'mr' && efT > 0.4) efT = Math.min(0.72, efT + 0.1);
+      const EFO = {hfref:0.2, icdshocks:0.25, peripartum:0.25, lvad:0.15, ecmo:0.15, cshock:0.2, takotsubo:0.3, myocarditis:0.2, hfpef:0.6, flash:0.55, sarcoid:0.4, lvthrombus:0.3, lvaneur:0.28};
+      if (EFO[id]) efT = EFO[id];
+      const want = tsv / Math.max(0.08, efT), lo = edv * (/hypovol|anaphylaxis|tamponade|burnshock|stabtampo|rupture|postopbleed/.test(id) ? 0.34 : 0.4), hi = rf > 0 ? Math.max(edv * 1.3, Math.min(300, want)) : edv * 1.3;
+      edv = Math.max(lo, Math.min(hi, want), tsv + V0 + 2);
+    }
+    if (tsv > edv - 14) edv = tsv + 14 + 20 * Math.max(0, dl);
     let grad = 0; if (vis.sten) grad = Math.round(25 + 55 * Math.min(1, vis.sten)); if (/^hcm$/.test(id)) grad = Math.max(grad, 50);
     let sbp = v.sbp || 0, dbp = v.dbp || 0;
     if (dev.includes('lvad') || mods.vad) { tsv = Math.min(tsv, 18); }

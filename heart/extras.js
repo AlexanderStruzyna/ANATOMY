@@ -247,10 +247,13 @@ export function drawLabels(on) {
     if (show && (l.kind === 'c') && !S.layer.cor) show = false;
     if (!show) { l.el.style.display = 'none'; continue; }
     const p = project(lp); if (p.behind) { l.el.style.display = 'none'; continue; }
-    const w = l.w || (l.w = l.text.length * 7.2 + 16), r = {x0:p.x - 30, x1:p.x - 30 + w, y0:p.y - 12, y1:p.y + 10};
+    const w = l.w || (l.w = l.text.length * 7.2 + 16), cw = l.el.parentElement.clientWidth;
+    // slide a name that would run off the side back inside the view instead of dropping it (phones are narrow)
+    const px = w + 6 < cw ? Math.max(34, Math.min(p.x, cw - w + 30 - 6)) : p.x;
+    const r = {x0:px - 30, x1:px - 30 + w, y0:p.y - 12, y1:p.y + 10};
     if (placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) { l.el.style.display = 'none'; continue; }
     placed.push(r);
-    if (p.y < 34 || p.y > l.el.parentElement.clientHeight - 8 || p.x < 20 || p.x > l.el.parentElement.clientWidth - 20) { l.el.style.display = 'none'; continue; }
-    l.el.style.display = ''; l.el.style.transform = `translate(${p.x}px,${p.y}px)`;
+    if (p.y < 34 || p.y > l.el.parentElement.clientHeight - 8 || px < 20 || px > cw - 20) { l.el.style.display = 'none'; continue; }
+    l.el.style.display = ''; l.el.style.transform = `translate(${px}px,${p.y}px)`;
   }
 }

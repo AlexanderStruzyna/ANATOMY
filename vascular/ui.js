@@ -1,19 +1,19 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=428';
+import * as C from './core.js?v=536';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, infoFor} from './info.js?v=384';
-import {CASES, GROUPS, caseById} from './cases.js?v=403';
-import {setWounds} from './wound.js?v=428';
+import {CASES, GROUPS, caseById} from './cases.js?v=536';
+import {setWounds} from './wound.js?v=536';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 import {DEV, DEV_GROUPS} from './devices.js?v=384';
-import {initDevBest, devBest, devExit} from './devbest.js?v=428';
-import {drawXsec, stopXsec} from './xsec.js?v=428';
+import {initDevBest, devBest, devExit} from './devbest.js?v=536';
+import {drawXsec, stopXsec} from './xsec.js?v=536';
 import {playDoppler, dopplerKind} from './audio.js?v=384';
-import {initTreat} from './treat.js?v=428';
-import {initQuiz} from './quiz.js?v=428';
+import {initTreat} from './treat.js?v=536';
+import {initQuiz} from './quiz.js?v=536';
 import {partInfo} from './parts.js?v=477';
 import {IMG, IMGV} from './images.js?v=477';
 const {S, THREE} = C;
@@ -805,7 +805,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=428').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=536').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

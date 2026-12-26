@@ -8,7 +8,7 @@
 //    pus: 1, drain: 1, ooze: 1, pod: days since the operation (older wounds are paler)}
 // setWounds(list) returns [{mid: [x, y, z], lo, hi, len, staples (how many were drawn)}] so the page can frame the wound and color the skin round it.
 import * as THREE from './three.module.min.js';
-import {S, get, vPoint} from './core.js?v=428';
+import {S, get, vPoint} from './core.js?v=536';
 
 let group = null, rayMesh = null;
 const M = {};

@@ -379,7 +379,10 @@ export function recompute() {
       for (const l of blocks[ob.k] || []) { const at = Math.round(l.u * (ob.n - 1)); if (i === at) f = Math.min(f, (l.t === 'sten' || l.t === 'comp') ? 1 - Math.max(0, (l.sev ?? 0.6) - 0.5) * 1.6 : l.t === 'spasm' ? 1 - (l.sev ?? 0.6) * 0.85 : l.t === 'dissect' ? (l.flow ?? 0.7) : (1 - (l.sev ?? 1)) + (l.coll ?? 0.08) * (l.sev ?? 1)); }
       ob.flowArr[i] = f;
     }
-    for (const c of ob.children) if (c.dir === 'out') walk(c, ob.flowArr[clamp(Math.round((c.tp ?? 1) * (ob.n - 1)), 0, ob.n - 1)]);
+    // A branch takes the flow of the parent where it leaves it, and also anything blocking the parent within half a
+    // centimeter downstream, because a block that close sits at the branch point itself (an aortic bifurcation
+    // occlusion starves both iliacs, even though it is drawn just past where they leave).
+    for (const c of ob.children) if (c.dir === 'out') walk(c, ob.flowArr[clamp(Math.round((c.tp ?? 1) * (ob.n - 1)) + 2, 0, ob.n - 1)]);
   };
   // global perfusion (shock) scales every artery
   const gp = g.perf ?? 1;
@@ -736,13 +739,17 @@ export function showPulses(v) { S.showPulses = v; for (const r of S.pulseMarks) 
 // palpation grade 0..3 (0 absent, 1 weak, 2 normal, 3 bounding) for a pulse point
 export function pulseGrade(pk, side) {
   const pl = PULSES.find(p => p.k === pk); const k = pl.v + '_' + side; const f = minFlow(k, 0) ;
-  const fl = Math.min(f, flowAt(k, pl.u)); const pp = (S.sbp - S.dbp);
+  const fl = Math.min(f, flowAt(k, pl.u)); const g0 = S.global || {};
+  const pp = (S.sbp - S.dbp), prop = S.sbp > 0 ? pp / S.sbp : 0;   // proportional pulse pressure: over about 0.45 = a wide, run-off pulse
   if (S.arrest) return 0;
   if (fl < 0.12 || S.sbp < 50) return 0;
   let g = fl < 0.45 ? 1 : 2;
   if (S.sbp < 80 && ['radial', 'dp', 'pt', 'ulnar', 'temporal', 'facial'].includes(pk)) g = Math.min(g, S.sbp < 65 ? 0 : 1);
-  if (S.sbp < 90) g = Math.min(g, 1) || (fl >= 0.45 ? 1 : 0);
-  if (pp > 70 && fl > 0.8 && g === 2) g = 3;
+  // A low pressure feels thready, unless the patient is vasodilated: in warm shock the pulse stays full or bounding
+  if (S.sbp < 90 && !g0.vasodil) g = Math.min(g, 1) || (fl >= 0.45 ? 1 : 0);
+  // Bounding needs a wide pulse pressure WITH a low diastolic (vasodilation, run-off): not stiff-artery hypertension,
+  // and not a clamped-down patient on a vasopressor
+  if (g === 2 && fl > 0.8 && prop > 0.45 && S.dbp < 60 && !g0.constrict) g = 3;
   return g;
 }
 

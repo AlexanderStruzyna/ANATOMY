@@ -466,7 +466,20 @@
     G.title(p.title || 'What it does to gas exchange');
   };
   // the chest X-ray with today's finding appearing
+  // The chest X-ray step: a real film with this case's findings added (cxrreal.js). The clean film shows first and the
+  // findings fade in. The drawn film below is only what shows until the real scans have loaded.
   A.cxr = (G, p) => {
+    const F = window.LungCXR && window.LungCXR.film(p);
+    if (!F) return cxrDrawn(G, p);
+    G.bg('#000', '#000');
+    const c = G.ctx, f = G.k(.8, 3.2), S = 540, x0 = 230, y0 = 54, k = S / 420;
+    c.save(); c.imageSmoothingQuality = 'high'; c.drawImage(F.base, x0, y0, S, S); if (!F.plain) { c.globalAlpha = f; c.drawImage(F.cv, x0, y0, S, S); } c.restore();
+    G.text(x0 + 34, y0 + 72, 'R', {fs: 24, w: 800, col: '#f2f2f2', al: 'left'});
+    G.text(x0 + S / 2, y0 + S - 30, F.plain ? 'Real chest X-ray' : 'Real chest X-ray, this patient\'s findings added', {fs: 12, col: '#9fb0bd'});
+    if (G.lab && p.note) { const q = F.at || [210, 200]; G.label(x0 + q[0] * k, y0 + q[1] * k, p.note, q[0] < 210 ? 120 : 880, 300, {a: G.k(1.5, 2.5)}); }
+    G.title(p.title || 'Chest X-ray');
+  };
+  function cxrDrawn(G, p) {
     G.bg('#000', '#000');
     chestXR(G, p);
     const f = G.k(.6, 3), c = G.ctx;
@@ -480,11 +493,11 @@
     if (p.mass != null) { const [x, y] = LP[p.mass]; c.save(); c.globalAlpha = f; c.fillStyle = 'rgba(235,235,235,.95)'; G.blobPath(x + 40, y + 30, 40, 36, 3, .2); c.fill(); c.restore(); }
     if (p.collapse != null) xrPatch(G, p.collapse, f, 'cons');
     if (p.lines) { c.save(); c.globalAlpha = f * .8; c.strokeStyle = '#ddd'; c.lineWidth = 2; for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(500 + s * 300, 420 + i * 12); c.lineTo(500 + s * 270, 420 + i * 12); c.stroke(); } c.restore(); }
-    if (p.ett) { c.save(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.beginPath(); c.moveTo(500, 40); c.lineTo(500 + (p.ett === 'deep' ? 60 : 0), p.ett === 'deep' ? 300 : 180); c.stroke(); c.restore(); }
+    if (p.ett) { c.save(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.beginPath(); c.moveTo(500, 40); c.lineTo(500 - (p.ett === 'deep' ? 60 : 0), p.ett === 'deep' ? 300 : 180); c.stroke(); c.restore(); }   // deep = right main bronchus, which is on the LEFT of the picture
     G.text(170, 70, 'R', {fs: 26, w: 800, col: '#eee', al: 'left'});
     if (G.lab && p.note) G.label(500, 300, p.note, 500, 560, {a: G.k(1.5, 2.5)});
     G.title(p.title || 'Chest X-ray');
-  };
+  }
   // ---------------------------------------------------------------- treatment animations
   A.tx_o2 = (G, p) => {
     G.bg('#142030', '#05090e');
@@ -760,9 +773,38 @@
     if (m.key === 'plug' || m.key === 'tumour' || m.key === 'mainstem') { const l = dx.plug ?? (dx.tumour != null ? 0 : null); if (l != null) p.collapse = l; if (m.key === 'tumour') p.mass = 0; if (m.key === 'mainstem') { p.ett = 'deep'; p.collapse = 3; } }
     if (m.key === 'pe' && c.id === 'pe-infarct') p.wedge = 0;
     if (c.start?.intubated || vs.dev?.ett) p.ett = p.ett || 'ok';
-    p.note = (c.cxr || '').split(/[.;:]/)[0].slice(0, 70);
+    if (m.key === 'eff' && !Array.isArray(p.eff)) p.shift = p.eff ? -1 : 1;        // a big effusion pushes the mediastinum away
+    if (p.ptx != null && !p.ptxSize) p.ptxSize = m.key === 'tension' ? .95 : .6;
+    const o = CXR_OWN[c.id]; if (o) for (const [k, v] of Object.entries(o)) { if (v === null) delete p[k]; else p[k] = v; }
+    p.note = (c.cxr || '').replace(/^(Do not wait for an X-ray|Not needed[^.:]*|Not done[^.:]*|Not routine[^.:]*)[.:]\s*(\(?If (taken|done):\s*)?/i, '').split(/\.(?=\s|$)|[;:]/)[0].replace(/^\(/, '').replace(/^(.{0,66}\S)\s.*$/, (s, h) => s.length > 70 ? h + ' …' : s);
     return p;
   }
+  // What the film of each case shows where the general rules above do not say it, written from the case's own X-ray
+  // report (c.cxr). null takes a finding away. Sides: 0 = right, 1 = left. Lobes: 0 RUL, 1 RML, 2 RLL, 3 LUL, 4 LLL.
+  const CXR_OWN = {
+    abscess: {cavity: 0}, fbody: {collapse: 2}, ohs: {lowvol: 1, bigHeart: 1},
+    'pe-massive': {wedge: null}, 'pe-submassive': {wedge: null, eff: 0, effBig: .22, shift: null}, 'pe-infarct': {wedge: 0, eff: 0, effBig: .2, shift: null},
+    cteph: {pa: 1}, pah: {pa: 1},
+    'septic-emboli': {cons: null, cavity: null, nod: {z: 'all', n: 16, r: 6.5, cav: 1}},
+    hemoptysis: {cavity: 0, mass: null}, mainstem: {collapse: null, lungdown: 1},
+    'dope-ptx': {ptxSize: .5}, 'dope-equip': {cons: null},
+    mg: {lowvol: 1, plate: 1}, 'gbs-lung': {lowvol: 1, plate: 1}, 'als-niv': {lowvol: 1}, atelect: {lowvol: 1, plate: 1}, 'opioid-pca': {lowvol: 1}, 'burn-eschar': {lowvol: 1},
+    ipf: {ggo: [2, 4], retic: 1, lowvol: 1}, 'comfort-wd': {retic: 1},
+    hape: {batwing: null, lines: null, ggo: [1, 2, 4]}, npe: {lines: null},
+    'reexp-edema': {batwing: null, lines: null, eff: 0, effBig: .2, shift: null},
+    'cf-exac': {hyp: 1, tram: 1}, 'wean-fail': {hyp: 1}, bronchiolitis: {hyp: 1},
+    cardiogenic: {eff: [0, 1], effBig: .2}, 'hf-orthop': {eff: [0, 1], effBig: .2}, 'hf-effusions': {bigHeart: 1, lines: 1, effBig: .42},
+    empyema: {shift: null}, 'eff-mal-left': {shift: null}, chylo: {effBig: .5, shift: null, drain: 1}, boerhaave: {effBig: .45, shift: null}, 'hemo-delayed': {shift: null},
+    hemothorax: {eff: null, veil: 0, shift: null}, 'hep-hydrothorax': {shift: null},
+    sarcoid: {mass: null, ggo: null, hila: 1, nod: {z: 'upper', n: 46, r: 1.7}},
+    silicosis: {mass: null, pmf: 1, hila: 1, nod: {z: 'upper', n: 54, r: 2.1}},
+    meso: {mass: null, pleural: 0, effBig: .4, shift: null}, nodule: {mass: null, nod1: [132, 112, 5]},
+    ipa: {cons: null, nod: {z: 'all', n: 7, r: 7}}, bronchiect: {cons: null, tram: 1},
+    rds: {ggo: [0, 1, 2, 3, 4], lowvol: 1}, cdh: {bowel: 1, shift: -1}, 'diaph-rupture': {bowel: 1},
+    iatroptx: {ptxSize: .3}, 'ptx-secondary': {ptxSize: .25}, 'ptx-primary': {ptxSize: .6}, 'bronch-rupture': {ptxSize: .9, drain: 0}, 'air-leak': {ptxSize: .2, drain: 0},
+    tension: {ptxSize: .95}, lungca: {mass: 0}, tb: {nod: {z: 'all', n: 12, r: 1.8}},
+    'trach-disp': {ett: 'trach'}, 'trach-block': {ett: 'trach'}, 'trach-bleed': {ett: 'trach'}, 'flu-ards-ecmo': {cons: [0, 1, 2, 3, 4]},
+  };
   // ---------------------------------------------------------------- treatments
   const TXA = {nc: ['tx_o2', {dev: 'nc'}], venturi: ['tx_o2', {dev: 'venturi', note: 'Fixed FiO₂: safe in CO₂ retainers'}], nrb: ['tx_o2', {dev: 'nrb'}], hfnc: ['tx_o2', {dev: 'hfnc', note: 'Warm, humid flow washes out dead space; a little PEEP'}], o2down: ['tx_o2', {dev: 'o2down', title: 'Less oxygen for CO₂ retainers: target SpO₂ 88–92% (too much worsens V/Q and the Haldane effect, CO₂ rises)'}], bvm: ['tx_o2', {dev: 'bvm', title: 'Bag-valve-mask with 100% oxygen: you breathe for the patient while you sort out the cause'}], hbo: ['tx_o2', {dev: 'hbo'}], fio2max: ['tx_vent', {kind: 'fio2'}],
     niv: ['tx_niv', {}], intubate: ['tx_intubate', {}], reintubate: ['tx_intubate', {title: 'Re-intubate: the tube is out or in the esophagus (no CO₂ trace means no tube in the trachea)'}], extubate: ['tx_vent', {kind: 'sbt', title: 'Extubation: when the cause is fixed, the patient is awake, coughs, and passed a breathing trial'}], trach: ['tx_ettfix', {kind: 'cuff', title: 'Tracheostomy: a shorter airway through the neck for long ventilation; easier weaning and mouth care'}],
@@ -813,7 +855,7 @@
     if (c.id === 'normal' || c.id === 'normal-vent') steps.push({t: 'Gas exchange', lv: 'Tissue level', anim: 'vq', p: {mode: 'none', title: 'Air and blood meet in equal amounts (V/Q about 0.8–1)'}, d: VQTXT.none + ' ' + (c.pearls || []).slice(0, 2).join(' '), sync: {view: 'front', vq: true}});
     else steps.push({t: 'What it does to oxygen and CO₂', lv: 'Tissue level', anim: 'vq', p: {mode: m.vq, fc: m.key === 'blood' ? 'rgba(150,20,30,.85)' : m.key === 'edema' ? 'rgba(150,200,255,.6)' : null, title: {shunt: 'Shunt: blood passes alveoli that hold no air', dead: 'Dead space: air reaches alveoli that get no blood', low: 'Low V/Q: too little air for the blood flowing past', diff: 'Diffusion: the barrier is too thick for oxygen to cross in time', hypo: 'Hypoventilation: too little fresh air overall', none: 'The lungs exchange gas normally'}[m.vq]}, d: VQTXT[m.vq], three: 'V/Q colors on the 3D lungs: green matched, red shunt, blue dead space', sync: {focus: true, vq: true}});
     if (m.comp) { const C = COMP[m.comp]; steps.push({t: 'How the body reacts', lv: 'Whole body', anim: 'reflex', p: Object.assign({}, C.p, {title: 'The body fights back: ' + {hypox: 'low oxygen drives breathing and the heart', hypercap: 'rising CO₂ and the struggle to clear it', sepsis: 'the response to infection', shockobs: 'protecting blood pressure when blood cannot get through'}[m.comp]}), d: C.d, sync: {view: c.view || 'front'}}); }
-    const cxp = cxrParams(c, m); cxp.title = 'Chest X-ray: ' + (c.cxr ? c.cxr.split('.')[0] : 'what you would see');
+    const cxp = cxrParams(c, m); cxp.title = /^(Do not wait|Not needed|Not done|Not routine)/i.test(c.cxr || '') ? 'Chest X-ray: not needed before acting. What it would show' : /^Lateral neck/i.test(c.cxr || '') ? 'Chest X-ray: clear lungs. The swollen epiglottis shows on a lateral neck film' : 'Chest X-ray: ' + (c.cxr ? c.cxr.split(/\.(?=\s|$)/)[0] : 'what you would see');
     steps.push({t: 'What you find', lv: 'Tests', anim: 'cxr', p: cxp, d: '<b>Imaging:</b> ' + (c.cxr || 'Normal.') + (c.labs ? '<br><b>Labs:</b> ' + c.labs : ''), li: (c.exam || []).slice(0, 4), three: 'The 3D view shows the same finding', sync: {focus: true}});
     const keys = (c.key || []).filter((k, i, a) => a.indexOf(k) === i).slice(0, 6);
     keys.forEach((k, i) => steps.push(txStep(c, k, i, keys.length)));
