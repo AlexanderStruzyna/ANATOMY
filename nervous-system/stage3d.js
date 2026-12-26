@@ -4,9 +4,9 @@
 import * as C from './core.js?v=384';
 import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=384';
 import {MAG} from './stagemag.js?v=399';
-import {STAGE, ACT} from './stagecases.js?v=399';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=434';
-import {OV} from './stageact.js?v=434';
+import {STAGE, ACT} from './stagecases.js?v=527';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=527';
+import {OV} from './stageact.js?v=527';
 import {MUSC, CRANIAL} from './data.js?v=384';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;

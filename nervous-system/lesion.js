@@ -91,31 +91,32 @@ export function evaluate(lesions = [], opts = {}) {
 }
 // ---------------- spinal cord syndromes ----------------
 function cord(L, st, setM, setR, sign, rule) {
-  const lvl = ri(L.level), syn = L.syn || 'complete', shock = st.phase === 'acute' && L.shock !== false, side = L.side || 'R', sev = L.sev ?? 1, bot = L.to ? ri(L.to) : 99;
+  const lvl = ri(L.level), syn = L.syn || 'complete', side = L.side || 'R', sev = L.sev ?? 1, heavy = syn === 'complete' || syn === 'anterior' || (syn === 'incomplete' && sev >= .6),   // heavy: enough of the cord is out for shock, breathing and bladder failure
+    shock = st.phase === 'acute' && L.shock !== false && !L.lmn && (heavy || syn === 'brown' || syn === 'conus'), bot = L.to ? ri(L.to) : 99;
   const below = r => { const i = ri(r); return i > lvl && i <= bot; };
   const atLevel = r => ri(r) === lvl;
-  st.cordVis = {level:L.level, syn, side, to:L.to};
-  const umnRx = (sides) => { for (const s of sides) { for (const [rk, rd] of Object.entries(REFLEX)) if (below(rd.roots[0]) && !['abd', 'crem', 'anal', 'bc', 'plantar'].includes(rk)) setR(rk, s, shock ? 0 : 3); st.plantar[s] = shock ? 'mute' : 'up'; st.umn[s] = 1; } };
+  st.cordVis = {level:L.level, syn, side, to:L.to}; if (shock && heavy) st.spinalShock = 1;
+  const umnRx = (sides) => { for (const s of sides) { for (const [rk, rd] of Object.entries(REFLEX)) if (below(rd.roots[0]) && !['abd', 'crem', 'anal', 'bc', 'plantar'].includes(rk)) setR(rk, s, shock || L.lmn ? 0 : 3); st.plantar[s] = shock || L.lmn ? 'mute' : 'up'; if (!L.lmn) st.umn[s] = 1; } };
   const upper = m => ['C5', 'C6', 'C7', 'C8', 'T1'].includes(MUSC[m].r[0]);
   for (const [m, d] of Object.entries(MUSC)) {
     const r0 = d.r[0]; if (!ROOTS.includes(r0)) continue;
     for (const s of ['R', 'L']) {
       let g = 5;
-      if (syn === 'complete') g = below(r0) ? 0 : atLevel(r0) ? 2 : 5;
-      else if (syn === 'incomplete') g = below(r0) ? Math.round(5 - 4 * sev) : atLevel(r0) ? 3 : 5;
+      if (syn === 'complete') g = below(r0) ? 0 : atLevel(r0) ? 4 : 5;   // the level is the lowest segment that still works
+      else if (syn === 'incomplete') g = below(r0) ? Math.round(5 - 4 * sev) : atLevel(r0) ? 4 : 5;
       else if (syn === 'central') g = below(r0) || atLevel(r0) ? (upper(m) ? (/inteross|digiti|pollicis|lumbrical|digitorum|carpi/.test(m) ? 1 : 2) : 4) : 5;
-      else if (syn === 'anterior') g = below(r0) ? 0 : atLevel(r0) ? 1 : 5;
+      else if (syn === 'anterior') g = below(r0) ? 0 : atLevel(r0) ? 4 : 5;
       else if (syn === 'brown') g = s === side && below(r0) ? 1 : s === side && atLevel(r0) ? 2 : 5;
       else if (syn === 'posterior') g = 5;
       else if (syn === 'syrinx') g = (atLevel(r0) || (below(r0) && ['C8', 'T1'].includes(r0))) && upper(m) && /inteross|digiti|pollicis|lumbrical/.test(m) ? 3 : 5;
       else if (syn === 'scd') g = ['L2', 'L3', 'L4', 'L5', 'S1', 'S2'].includes(r0) ? 4 : 5;
       else if (syn === 'conus') g = ['S1', 'S2', 'S3', 'S4'].includes(r0) ? 3 : 5;
-      if (g < 5) setM(m, s, g, !['syrinx', 'conus'].includes(syn) && !atLevel(r0));
+      if (g < 5) setM(m, s, g, !['syrinx', 'conus'].includes(syn) && !atLevel(r0) && !L.lmn);
     }
   }
   if (syn === 'complete' || syn === 'incomplete' || syn === 'anterior') {
     const keepLt = syn === 'anterior', inc = syn === 'incomplete';
-    rule((d, c, s) => isFace(d) ? null : below(DERM_ROOT(d)) ? {pt:inc ? (L.sacral ? (['S3', 'S4'].includes(DERM_ROOT(d)) ? 1 : 0) : 1) : 0, lt:keepLt ? 2 : inc ? 1 : 0, vp:keepLt ? 2 : inc ? 1 : 0} : atLevel(DERM_ROOT(d)) ? {pt:1, lt:1, vp:keepLt ? 2 : 1} : null);
+    rule((d, c, s) => isFace(d) ? null : below(DERM_ROOT(d)) ? {pt:inc ? (L.sacral ? (['S3', 'S4'].includes(DERM_ROOT(d)) ? 1 : 0) : 1) : 0, lt:keepLt ? 2 : inc ? 1 : 0, vp:keepLt ? 2 : inc ? 1 : 0} : null);
     umnRx(['R', 'L']);
     if (syn === 'complete') { sign('No sacral sparing: no S4-5 sensation, no anal squeeze (ASIA A)'); }
     if (inc && L.sacral) sign('Sacral sparing: perianal sensation preserved (incomplete injury, better prognosis)');
@@ -154,13 +155,15 @@ function cord(L, st, setM, setR, sign, rule) {
   }
   // autonomic and breathing consequences of the level
   if (['complete', 'incomplete', 'anterior', 'central'].includes(syn)) {
-    if (lvl <= ri('C4')) sign('Diaphragm weak or paralyzed (C3-5): ventilatory failure, needs early intubation');
-    else if (lvl <= ri('T1')) sign('Intercostals paralyzed: paradoxical breathing, VC falls; watch for fatigue in the first days');
-    if (lvl <= ri('T6') && shock) sign('Neurogenic shock: hypotension with bradycardia, warm dry peripheries (loss of sympathetic outflow T1-L2)');
-    if (lvl <= ri('T6') && !shock) sign('Risk of autonomic dysreflexia (lesion at or above T6)');
+    const acute = st.phase === 'acute', full = syn === 'complete';
+    if (lvl <= ri('C4') && heavy) sign(full ? 'Diaphragm weak or paralyzed (C3-5): ventilatory failure, needs early intubation' : 'Close to the diaphragm roots (C3-5): follow the vital capacity');
+    else if (lvl <= ri('T1') && heavy) sign(acute ? 'Intercostals paralyzed: paradoxical breathing, VC falls; watch for fatigue in the first days' : 'Intercostals paralyzed: weak cough, chest infections');
+    if (lvl <= ri('T6') && shock) sign(full ? 'Neurogenic shock: hypotension with bradycardia, warm dry skin (loss of sympathetic outflow T1-L2)' : 'Watch for low blood pressure with a slow pulse (neurogenic shock)');
+    if (lvl <= ri('T6') && !acute && heavy) sign('Risk of autonomic dysreflexia (lesion at or above T6)');
     if (shock) sign('Spinal shock: flaccid, areflexic, absent bulbocavernosus reflex below the lesion');
-    sign('Urinary retention: catheterize'); if (lvl <= ri('L1')) sign('Priapism may occur in complete cervical or thoracic injury');
-    for (const s of ['R', 'L']) { setR('anal', s, syn === 'complete' || syn === 'anterior' ? (shock ? 0 : 3) : 2); setR('bc', s, shock ? 0 : 3); }
+    if (heavy) sign(acute ? 'Urinary retention: catheterize' : 'Bladder does not empty by itself: regular catheters'); else if (syn === 'central' || sev >= .35) sign('Bladder: urgency, hesitancy or incomplete emptying; scan it after voiding');
+    if (full && acute && lvl <= ri('T12')) sign('Priapism can occur in men with a complete injury');
+    for (const s of ['R', 'L']) { setR('anal', s, syn === 'complete' || syn === 'anterior' ? (shock ? 0 : 3) : L.lmn ? 0 : 2); setR('bc', s, shock || L.lmn ? 0 : heavy ? 3 : 2); }
   }
 }
 // ---------------- peripheral nerve ----------------
@@ -207,7 +210,7 @@ function plexus(L, st, setM, setR, sign, rule) {
   for (const [rk, rd] of Object.entries(REFLEX)) if (roots.includes(rd.roots[0]) && !['abd', 'crem', 'anal', 'bc', 'plantar', 'jaw'].includes(rk)) setR(rk, side, sev > 0.7 ? 0 : 1);
   rule((d, c, s, dist) => s === side && roots.includes(DERM_ROOT(d)) && (dist > 0) ? {pt:sev > 0.8 ? 0 : 1, lt:sev > 0.8 ? 0 : 1, vp:1} : null);
   if (pre && roots.includes('T1')) sign('Horner syndrome (T1 root avulsion: preganglionic, poor prognosis)');
-  if (pre) sign('Root avulsion: serratus and rhomboids weak too, and sensory nerve action potentials are preserved despite numbness (lesion proximal to the ganglion)');
+  if (pre) sign('Root avulsion: ' + (roots.includes('C5') ? 'serratus and rhomboids weak too, and ' : '') + 'sensory nerve action potentials are preserved despite numbness (lesion proximal to the ganglion)');
   st.plexVis = {roots, side, part:L.part};
 }
 // ---------------- polyneuropathies ----------------

@@ -51,7 +51,7 @@ add('Dermatomes and myotomes', {aka: ['Dermatome', 'Myotome', 'Key muscles', 'Se
  groups: [
  ['Key sensory points', [
   p('C2 to C4', 'C2 back of the head; C3 neck; C4 top of the shoulder (acromioclavicular joint).', 'Neck and shoulder skin.', 'Injury at C4 or above threatens breathing (phrenic C3 to C5).'),
-  p('C5 to T1 (arm)', 'C5 lateral arm (badge area); C6 thumb; C7 middle finger; C8 little finger; T1 medial forearm/elbow.', 'Upper limb skin.', 'Cervical radiculopathy: pain and numbness follow these strips; C6 and C7 are commonest.'),
+  p('C5 to T1 (arm)', 'C5 lateral arm (badge area); C6 thumb; C7 middle finger; C8 little finger; T1 medial forearm/elbow.', 'Upper limb skin.', 'Cervical radiculopathy: pain and numbness follow these strips; C6 and C7 are the most common.'),
   p('Trunk landmarks', 'T4 nipple line; T6 xiphoid; T10 umbilicus; L1 inguinal ligament.', 'Quick sensory level checks.', 'Spinal and epidural block height: T4 to T6 needed for cesarean section. Hypotension and bradycardia when the block reaches T1 to T4 (cardioaccelerator fibers).'),
   p('L2 to S5 (leg and perineum)', 'L2 upper thigh; L3 medial knee; L4 medial malleolus; L5 dorsum of foot and big toe; S1 lateral foot and heel; S2 back of the thigh; S3 to S5 saddle (perianal).', 'Lower limb and perineal skin.', 'Sacral sparing (perianal sensation, voluntary anal contraction) means an incomplete cord injury with better recovery chances.'),
  ]],
@@ -128,7 +128,7 @@ add('Spinal cord injury physiology', {kind: 'phys', aka: ['Spinal shock', 'Neuro
  groups: [
  ['Phases and shock', [
   p('Spinal shock', 'Temporary loss of all reflexes below the injury, lasting days to weeks.', 'Flaccid paralysis and areflexia, later replaced by spasticity and brisk reflexes.', 'Return of the bulbocavernosus reflex usually marks its end; completeness of injury is judged after that.'),
-  p('Neurogenic shock', 'Loss of sympathetic outflow with injury above about T6.', 'Hypotension with warm peripheries and, above T1 to T4, bradycardia.', 'Rule out bleeding first. Fluids, then vasopressor with chronotropy (norepinephrine), atropine or pacing for bradycardia; keep MAP about 85 to 90 mmHg for 5 to 7 days per guideline suggestion.'),
+  p('Neurogenic shock', 'Loss of sympathetic outflow with injury above about T6.', 'Hypotension with warm hands and feet and, above T1 to T4, bradycardia.', 'Rule out bleeding first. Fluids, then vasopressor with chronotropy (norepinephrine), atropine or pacing for bradycardia; keep MAP about 85 to 90 mmHg for 5 to 7 days per guideline suggestion.'),
   p('Respiratory effects', 'Diaphragm (C3 to C5), intercostals (T1 to T11), abdominal muscles for cough (T6 to T12).', 'Breathing and cough strength depend on level.', 'C5 injury: vital capacity often falls under 1 L over the first days as fatigue and edema rise; secretions and atelectasis. Supine position can be better than upright in tetraplegia (abdominal contents push the diaphragm up).'),
   p('Autonomic dysreflexia', 'With injury at or above T6, a stimulus below the level (full bladder, constipation, pressure sore) triggers unopposed sympathetic surge.', 'Severe hypertension with bradycardia, headache, flushing and sweating above the level.', 'Sit up, loosen clothing, check and empty the bladder, check bowel; short-acting antihypertensive if SBP stays over 150. Risk of stroke and seizures.'),
  ]],

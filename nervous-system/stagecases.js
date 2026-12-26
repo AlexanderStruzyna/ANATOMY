@@ -251,5 +251,6 @@ g('scan', 'pumpChk mriE headUS hipX'); g('blood', 'labMood medPsy oudDx'); g('mo
 g('hold', 'sacCare smr splint afo sling reduce hipR pad loosen remove swim eye bedrest sit turn foot inline orth mortT pud2');
 g('cath', 'cicSB cath bacIT trig bladderS'); g('apheresis', 'plex'); g('vent', 'intub niv wean airwayO suppB ventN'); g('rehab', 'epley cpTher vRehab crps physio rehab mob bowel rtp tos');
 g('clot', 'lysis coil'); g('cool', 'coolAgg'); g('stop', 'stopAD waitE waitG avoidNalt wbi stopN2O avoid oxali stopStat stopMg nmba decon tick alc steroidTaper rev stopSerot'); g('gas', 'hbo');
+g('scan', 'mriR mriL'); g('ncs', 'ncsC'); g('blood', 'vitB pcW'); g('decomp', 'decompL decompE decompP fmd resect cpaTx jfTx ffemb'); g('hold', 'reduceF'); g('exam', 'oph4'); g('inj', 'csfd'); g('care', 'nblock'); g('vent', 'phrO');
 // a better side to look from, [toward the sick side, up, front]
 for (const [k, d] of Object.entries({sciatic:[.35, .1, -1], x4_pirif:[.35, .1, -1], tgait:[.35, .1, -1]})) STAGE[k].d = d;

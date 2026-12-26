@@ -2,8 +2,9 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=399';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=527';
 import {popup} from './xsec.js?v=384';
+import {whyTx} from './casefit.js?v=527';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -74,6 +75,7 @@ const WHY = {
   fasc:'Compartment syndrome needs fasciotomy.',
 };
 // why a wrong action is wrong
+const whyOf = k => whyTx(T.id, k, WHY[k]);
 const HARM = {
   mp:'High-dose methylprednisolone is not recommended for acute spinal cord injury or radiculopathy: no proven benefit, more infections and GI bleeding.',
   bed:'Strict bed rest delays recovery and risks clots and pressure sores.',
@@ -156,19 +158,19 @@ function tick(APP) {
 }
 function choose(APP, k) {
   if (!T || T.done) return;
-  if (T.ev && T.ev.k === k) { log('good', `✓ ${TX[k]}. ${WHY[k] || ''}`); T.evDone.add(k); T.ev = null; T.did.add(k); T.status = Math.min(100, T.status + 8); return after(APP); }
+  if (T.ev && T.ev.k === k) { log('good', `✓ ${TX[k]}. ${whyOf(k)}`); T.evDone.add(k); T.ev = null; T.did.add(k); T.status = Math.min(100, T.status + 8); return after(APP); }
   if (T.did.has(k)) { log('info', `Already done: ${TX[k]}.`); return after(APP); }
   if (T.harm.has(k)) { T.score -= 15; T.status = Math.max(0, T.status - (T.lvl === 'easy' ? 0 : 12)); log('bad', `✗ ${TX[k]}: ${HARM[k] || 'Not appropriate here and may cause harm.'}`); T.did.add(k); return after(APP); }
   const i = T.steps.indexOf(k);
   if (i >= 0) {
-    if (i === T.next) { log('good', `✓ ${TX[k]}. ${WHY[k] || ''}`); }
+    if (i === T.next) { log('good', `✓ ${TX[k]}. ${whyOf(k)}`); }
     else if (i > T.next) { T.score -= T.lvl === 'easy' ? 0 : 5; log('ok', `✓ ${TX[k]}, but something should come first (${T.steps.slice(T.next, i).filter(s => !T.did.has(s)).length} step${T.steps.slice(T.next, i).length > 1 ? 's' : ''} earlier).`); }
     T.did.add(k); while (T.next < T.steps.length && T.did.has(T.steps[T.next])) T.next++;
     T.status = Math.min(100, T.status + 6); T.last = Date.now();
     if (T.next >= T.steps.length) return finish(APP, 'All key steps done.');
     return after(APP);
   }
-  if (T.ok.has(k)) { log('ok', `✓ Reasonable: ${TX[k]}. ${WHY[k] || ''}`); T.did.add(k); return after(APP); }
+  if (T.ok.has(k)) { log('ok', `✓ Reasonable: ${TX[k]}. ${whyOf(k)}`); T.did.add(k); return after(APP); }
   T.score -= 5; log('bad', `✗ ${TX[k]}: not indicated in this case.`); T.did.add(k); after(APP);
 }
 function after(APP) { drawPop(APP); const lg = $('#tlogP'); if (lg) { lg.innerHTML = ''; for (const l of T.log) lg.append(logLine(l)); } }
@@ -176,7 +178,7 @@ function hint(APP) {
   if (!T || T.done) return;
   T.hints++; if (T.L.hintCost) T.score -= T.L.hintCost;
   const k = T.ev ? T.ev.k : T.steps[T.next];
-  log('hint', `💡 Next: ${TX[k]}. ${WHY[k] || ''}${T.L.hintCost ? ` (−${T.L.hintCost} points)` : ''}`);
+  log('hint', `💡 Next: ${TX[k]}. ${whyOf(k)}${T.L.hintCost ? ` (−${T.L.hintCost} points)` : ''}`);
   T.hintK = k; after(APP);
 }
 function finish(APP, why) {
