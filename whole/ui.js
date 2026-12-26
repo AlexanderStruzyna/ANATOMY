@@ -1,8 +1,9 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
-import {Stage, VIEWS} from './stage.js?v=466';
-import {Monitor} from './monitor.js?v=466';
-import {panes} from './ui2.js?v=466';
+import {Stage, VIEWS} from './stage.js?v=468';
+import {Monitor} from './monitor.js?v=468';
+import {panes} from './ui2.js?v=468';
+import {SHOT, PV, turn, sig} from './shots.js?v=468';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
@@ -15,7 +16,7 @@ A.plabel = p => pname(p.id) + sideTxt(p) + (p.id === 'burn' ? `, ${p.tbsa}% of t
 
 // ---------------------------------------------------------------- the body
 let S = null;
-try { S = window.__stage = new Stage($('#cv'), {onLabels: drawLabels, onPick: partCard, onLoad: (on, p) => { if (typeof on === 'number') { p = on; on = on < 1; } $('#load').style.display = on === false ? 'none' : 'flex'; if (p) $('#load i').style.setProperty('--p', r0(p * 100) + '%'); }}); S.init('?v=466').then(() => { $('#load').style.display = 'none'; S.setSex(A.c ? A.c.pt.sex : 'M'); S.layers(A.L); A.redraw && A.redraw(true); }).catch(e => { console.error(e); $('#load').innerHTML = '<span>The 3D body did not load. Check the connection and reload the page.</span>'; }); }
+try { S = window.__stage = new Stage($('#cv'), {onLabels: drawLabels, onPick: partCard, onLoad: (on, p) => { if (typeof on === 'number') { p = on; on = on < 1; } $('#load').style.display = on === false ? 'none' : 'flex'; if (p) $('#load i').style.setProperty('--p', r0(p * 100) + '%'); }}); S.init('?v=468').then(() => { $('#load').style.display = 'none'; S.setSex(A.c ? A.c.pt.sex : 'M'); S.layers(A.L); A.redraw && A.redraw(true); }).catch(e => { console.error(e); $('#load').innerHTML = '<span>The 3D body did not load. Check the connection and reload the page.</span>'; }); }
 catch (e) { $('#load').innerHTML = '<span>This device cannot show 3D graphics. The cases, steps and numbers still work.</span>'; console.error(e); }
 const mon = new Monitor($('#mon'));
 const padMon = () => { const m = $('#mon'), wide = innerWidth > 860; if (S) S.pad(wide && !m.hidden && !m.classList.contains('off') ? m.offsetWidth + 10 : 0); $('#hud').style.maxWidth = wide && !m.hidden ? `calc(100% - ${m.offsetWidth + 30}px)` : ''; };
@@ -73,13 +74,33 @@ function probCard(pid) {
 A.probCard = probCard;
 document.addEventListener('click', e => { const b = e.target.closest('[data-solo],[data-alone],[data-pv],[data-prob]'); if (!b) return; if (b.dataset.solo && S) { S.focus([b.dataset.solo]); } else if (b.dataset.alone && S) { const id = b.dataset.alone; const hide = Object.keys(S.P).filter(k => k !== id && S.P[k].mesh.userData.layer !== 'space'); S.layers(A.L, [], hide); S.focus([id]); A.alone = true; } else if (b.dataset.pv) { focusProb(b.dataset.pv); } else if (b.dataset.prob) { focusProb(b.dataset.prob); probCard(b.dataset.prob); } });
 // ---------------------------------------------------------------- showing a state on the body and the monitor
+// make see-through whatever solid part stands between the camera and the things the labels point at
+function reveal(vw, L, see, hide, lb, sc) {
+  const ps = S.pose(vw); if (!ps) return []; S.anch = new Map(); const block = new Set(), keep = new Set(), skinOn = L.skin === 2, rows = [], devN = new Map();
+  for (const l of lb) { const key = l[1]; let pt, slack = 1.2, own = null; const isPart = typeof key === 'string' && S.P[key];
+    if (isPart) { if (S.P[key].v === 0 || S.P[key].mesh.userData.layer === 'space') { rows.push({l, drop: 1}); continue; } pt = S.surf(key, ps.p); S.anch.set(key, pt); keep.add(key); slack = .8; }
+    else { pt = S.point(key); if (!pt) continue; const f = typeof key === 'string' && sc.fx.find(x => x.id === key); if (f && f.k === 'les') { slack = Math.min(Math.max(1.2, (f.r || 2) * .8), 5); own = f.on && f.on.length ? f.on : ['organ', 'bone', 'muscle', 'skin']; } else if (f) slack = 2.2; }
+    const H = S.hits(pt, ps.p, typeof key === 'string' ? key : null), B = []; for (const h of H) if (h.ly === 'dev') devN.set(h.id, h.n);
+    // a painted injury belongs to the nearest surface of its own layer in front of it: the label ends there and that part stays solid
+    if (own) { const o = H.filter(h => own.includes(h.ly) && h.d < 9).sort((a, b) => a.d - b.d)[0]; if (o) { keep.add(o.id); if (o.d > .3) S.anch.set(key, o.pt.clone()); for (const h of H) if (h.d > o.d + .3) B.push(h.id); } else for (const h of H) if (h.d > slack) B.push(h.id); }
+    else for (const h of H) if (h.d > slack) B.push(h.id);
+    rows.push({l, B}); }
+  // a label whose target sits behind another label's own part cannot be shown honestly in this view: leave it out
+  const out = []; for (const r of rows) { if (r.drop || r.B.some(id => keep.has(id))) continue; out.push(r.l); r.B.forEach(id => block.add(id)); }
+  if (out.length) lb.splice(0, lb.length, ...out, ...lb.filter(l => !rows.some(r => r.l === l)));
+  const all = [...block].filter(id => !keep.has(id) && !(skinOn && (id === 'skin' || id === 'breast'))), add = all.filter(id => S.P[id]), dev = all.filter(id => !S.P[id]); if (add.length) S.layers(L, [...see, ...add], hide); S.fx.mute(dev); A.revDev = dev.map(id => devN.get(id) || '').filter(Boolean); return add;
+}
+function revNote(hide) { const e = $('#rev'); if (!e) return; const ids = [...new Set([...(A.rev || []), ...(hide || [])])].filter(id => S.P[id] && S.P[id].mesh.userData.name), n = [...(A.revDev || []), ...ids.map(id => S.P[id].mesh.userData.name.split(' (')[0])]; e.hidden = !n.length && !A.noRev; e.innerHTML = A.noRev ? 'All parts shown. <u>Clear the view again</u>' : `Out of the way for this view: ${esc(n.slice(0, 4).join(', '))}${n.length > 4 ? ' and ' + (n.length - 4) + ' more' : ''}. <u>Show them</u>`; }
 function show(s, o = {}) {
   A.s = s; if (!s) { $('#mon').hidden = true; padMon(); return; } const sc = A.scene = WB.scene(s);
   const hp = sc.fx.filter(x => x.k === 'hperit'); if (hp.length > 1) { const big = hp.reduce((a, b) => (b.ml > a.ml ? b : a)); big.ml = hp.reduce((a, b) => a + (b.ml || 0), 0); sc.fx = sc.fx.filter(x => x.k !== 'hperit' || x === big); }
-  if (S && S.ready) { S.setSex(s.pt.sex); S.apply(sc.fx, o.now); S.phys(sc.phys); const v = o.pid ? WB.viewOf(s, o.pid) : null, L = {...A.L, ...(v && v.layers && !A.userL ? v.layers : {})}; S.layers(L, v ? v.see : [], v ? v.hide : []); A.alone = false;
-    const lb = v ? v.lb.slice() : []; for (const x of sc.fx) if (x.k === 'dev' && x.tx && (!o.pid || o.tx === x.tx)) lb.push([T[x.tx].n.split(' (')[0], x.id]); if (!o.pid) for (const p of s.probs) { if (P[p.id].chronic && s.probs.length > 4) continue; const w = WB.viewOf(s, p.id); if (w && w.lb[0]) lb.push([pname(p.id), w.lb[0][1]]); }
+  if (S && S.ready) { S.setSex(s.pt.sex); S.apply(sc.fx, o.now); S.phys(sc.phys); const v = o.pid ? WB.viewOf(s, o.pid) : null, sh = o.shot || {}, L = {...A.L, ...(v && v.layers && !A.userL ? v.layers : {}), ...(sh.L && !A.userL ? sh.L : {})}; let see = [...(sh.tx ? [] : v ? v.see : []), ...(sh.see || [])], hide = [...(sh.tx ? [] : v ? v.hide : []), ...(sh.hide || [])]; const pv = !sh.tx && o.pid ? PV(o.pid, s.probs.find(q => q.id === o.pid)) : null; if (pv && pv.see) see.push(...pv.see); if (A.noRev) { see = []; hide = []; } S.layers(L, see, hide); A.alone = false;
+    const lb = sh.lb ? sh.lb.slice() : v ? v.lb.slice() : []; for (const x of sc.fx) if (x.k === 'dev' && x.tx && (!o.pid && !sh.lb || o.tx === x.tx)) lb.push([T[x.tx].n.split(' (')[0], x.id]); if (!o.pid && !sh.lb) for (const p of s.probs) { if (P[p.id].chronic && s.probs.length > 4) continue; const w = WB.viewOf(s, p.id); if (w && w.lb[0]) lb.push([pname(p.id), w.lb[0][1]]); }
     if (!lb.length) for (const p of s.probs) { if (p.gone || P[p.id].chronic) continue; const w = WB.viewOf(s, p.id); if (w && w.lb[0]) lb.push([pname(p.id), w.lb[0][1]]); }
-    S.lab = lb; if (o.view !== false) { const vw = o.view || (v && v.view) || 'whole'; S.go(vw, o.now); markView(typeof vw === 'string' ? vw : ''); } }
+    S.lab = lb; S.anch = null; S.fx.mute([]); A.revDev = []; let vw = o.view === false ? null : sh.view || o.view || (v && (pv || v.view)) || 'whole';
+    if (vw && sh.dev) { const at = S.point(sh.dev); if (at) { const sd = at.x < -2 ? -1 : at.x > 2 ? 1 : .35; vw = turn({c: [at.x, at.y, at.z * .7 + 3], w: 30, h: 32, d: [sd * .75, .18, at.z < 4 ? -1 : 1]}, sh.n || 0); } }
+    A.rev = vw && sh.rev !== false && !(typeof vw === 'object' && vw.h > 100 && !(sh.L && sh.L.skin === 2)) && (o.pid || sh.lb || sh.dev) && !A.noRev ? reveal(vw, L, see, hide, lb, sc) : []; revNote([...hide, ...see]);
+    if (vw && !o.stay) { S.go(vw, o.now); markView(typeof vw === 'string' ? vw : ''); } }
   $('#mon').hidden = false; mon.set(s); padMon();
 }
 A.show = show;
@@ -116,7 +137,7 @@ function openCase(c, step) {
   $('#cStep').onclick = () => { stopAuto(); go(0); $('#bPlay').click(); const pl = $('#play'); pl.classList.remove('flash'); void pl.offsetWidth; pl.classList.add('flash'); if (innerWidth < 861) $('#stage').scrollIntoView({behavior: 'smooth'}); }; $('#cTreat').onclick = () => { tab('treat'); A.startTreat && A.startTreat(c); }; $('#cSys').onclick = () => tab('sys');
   $('#cShare').onclick = e => { const u = new URL(location.href); u.search = c.built ? '?build=' + c.built : '?case=' + c.id; navigator.clipboard && navigator.clipboard.writeText(u.href); e.target.textContent = '✓ Link copied'; };
   $$('#casebox .stp button').forEach(b => b.onclick = () => go(+b.dataset.i));
-  $('#play').hidden = false; A.mode = 'steps'; tab('cases'); go(step || 0, true); $('#casebox').scrollIntoView({block: 'start'}); A.onCase && A.onCase(c);
+  planShots(); $('#play').hidden = false; A.mode = 'steps'; tab('cases'); go(step || 0, true); $('#casebox').scrollIntoView({block: 'start'}); A.onCase && A.onCase(c);
   if (!c.built) { const u = new URL(location.href); u.search = '?case=' + c.id; history.replaceState(null, '', u); }
 }
 A.openCase = openCase;
@@ -128,12 +149,31 @@ A.dl = dl;
 const rulesH = R => R && R.length ? `<p class="small" style="margin-top:8px">Systems acting on each other now:</p>${R.map(r => `<div class="rule" style="--c:${WB.SYS[r.a][2]}"><span class="ab">${WB.SYS[r.a][1]} ${esc(WB.SYS[r.a][0])} → ${WB.SYS[r.b][1]} ${esc(WB.SYS[r.b][0])}</span><b>${esc(r.n)}</b><p>${esc(r.txt)}</p><em>${esc(r.fix)}</em></div>`).join('')}` : '';
 A.rulesH = rulesH;
 const TVIEW = {cxr: 'chest', ecg: 'heart', echo: 'heart', cthead: 'head', cthead2: 'head', pxr: 'pelvis', fast: 'abdomen', iapmon: 'abdomen', rug: 'pelvis', fhr: 'pelvis', cta: 'chest', tele: 'heart', devcheck: 'heart', pads: 'heart', tcpace: 'heart', amio: 'heart', leadrev: 'heart', ablate: 'heart', mcs: 'heart', digifab: 'heart', hdline: 'neck', crrtfix: 'neck', hob: 'side', collar: 'neck'};
-function go(i, now) {
-  const n = A.steps.length; i = Math.max(0, Math.min(n - 1, i)); A.i = i; const st = A.steps[i], c = A.c, Tx = st.id && T[st.id]; A.focus = st.pid || (st.for && st.for[0]) || null;
-  let pid = st.kind === 'start' || st.kind === 'link' || st.kind === 'end' || st.kind === 'time' ? null : A.focus, view;
-  if (!pid && (st.kind === 'tx' || st.kind === 'test' || st.kind === 'avoid' || st.kind === 'hold')) { const tv = TVIEW[st.id]; if (tv) view = tv; else if (Tx && st.kind !== 'test') { const live = st.s.probs.filter(p => !p.gone && !P[p.id].chronic), bl = live.filter(p => (p.rate || 0) > 0).sort((x, y) => y.rate - x.rate)[0]; pid = (['blood', 'fluid'].includes(Tx.cat) || ['txa', 'calcium', 'warm', 'permbp'].includes(st.id)) && bl ? bl.id : (live.sort((x, y) => 'ABCDE'.indexOf(P[x.id].pri) - 'ABCDE'.indexOf(P[y.id].pri))[0] || {}).id; A.focus = pid || null; } }
+function stepFocus(st) {
+  const Tx = st.id && T[st.id]; let focus = st.pid || (st.for && st.for[0]) || null, pid = st.kind === 'start' || st.kind === 'link' || st.kind === 'end' || st.kind === 'time' ? null : focus, view;
+  if (!pid && (st.kind === 'tx' || st.kind === 'test' || st.kind === 'avoid' || st.kind === 'hold')) { const tv = TVIEW[st.id]; if (tv) view = tv; else if (Tx && st.kind !== 'test') { const live = st.s.probs.filter(p => !p.gone && !P[p.id].chronic), bl = live.filter(p => (p.rate || 0) > 0).sort((x, y) => y.rate - x.rate)[0]; pid = (['blood', 'fluid'].includes(Tx.cat) || ['txa', 'calcium', 'warm', 'permbp'].includes(st.id)) && bl ? bl.id : (live.sort((x, y) => 'ABCDE'.indexOf(P[x.id].pri) - 'ABCDE'.indexOf(P[y.id].pri))[0] || {}).id; focus = pid || null; } }
   if (pid && P[pid].chronic && Tx) { const live = st.s.probs.filter(p => !p.gone && !P[p.id].chronic), brainB = live.find(p => ['sdh', 'edh', 'ich', 'sah', 'contusion'].includes(p.id)), bl = live.filter(p => (p.rate || 0) > 0).sort((x, y) => y.rate - x.rate)[0], top = live.slice().sort((x, y) => 'ABCDE'.indexOf(P[x.id].pri) - 'ABCDE'.indexOf(P[y.id].pri))[0]; const alt = P[pid].sys === 'blood' ? (brainB || bl || top) : P[pid].sys === P[(top || {id: pid}).id].sys ? top : null; if (alt) pid = alt.id; }
-  show(st.s, {pid, tx: st.id, now, view});
+  return {pid, view, focus};
+}
+// one picture per step: its own shot for every treatment and test, the problem's own view otherwise, and a new angle whenever a picture would repeat
+const WHOLE = {start: [.12, .08, 1], link: [-.55, .15, 1], time: [.6, .14, 1], end: [-.14, .12, 1], arrest: [.3, .3, 1]};
+function planShots() {
+  const used = new Map(); A.shots = A.steps.map(st => {
+    const fo = stepFocus(st), isTx = ['tx', 'test', 'avoid', 'hold'].includes(st.kind), sh = {pid: fo.pid}; let base, key;
+    if (WHOLE[st.kind]) { base = {...VIEWS.whole, d: WHOLE[st.kind]}; sh.rev = false; sh.pid = null; }
+    else if (isTx && st.kind !== 'avoid' && st.kind !== 'hold' && T[st.id].dev && WB.scene(st.s).fx.some(x => x.tx === st.id)) { const x = WB.scene(st.s).fx.find(x => x.tx === st.id); sh.dev = x.id; sh.tx = 1; sh.lb = []; key = 'dev:' + x.id; }
+    else if (isTx && SHOT[st.id]) { const q = SHOT[st.id]; base = {c: q.c, w: q.w, h: q.h, d: q.d}; sh.L = q.L; sh.see = q.see; sh.hide = q.hide; sh.lb = q.lb; sh.tx = 1; sh.pid = null; }
+    else if (fo.view) base = VIEWS[fo.view];
+    else if (fo.pid) { const v = WB.viewOf(st.s, fo.pid); base = v && (PV(fo.pid, st.s.probs.find(q => q.id === fo.pid)) || v.view); if (typeof base === 'string') base = VIEWS[base]; }
+    if (!base && !sh.dev) { base = VIEWS.whole; sh.rev = false; }
+    key = key || sig(base) + JSON.stringify(sh.L || 0); let n = used.get(key) || 0; used.set(key, n + 1);
+    if (sh.dev) sh.n = n; else { let v = turn(base, n, VIEWS), g = 0; while (used.has('v' + sig(v) + JSON.stringify(sh.L || 0)) && g++ < 9) v = turn(base, ++n, VIEWS); used.set('v' + sig(v) + JSON.stringify(sh.L || 0), 1); sh.view = v; }
+    return sh; });
+}
+function go(i, now) {
+  const n = A.steps.length; i = Math.max(0, Math.min(n - 1, i)); A.i = i; const st = A.steps[i], c = A.c, Tx = st.id && T[st.id];
+  const fo = stepFocus(st); A.focus = fo.focus; const pid = fo.pid, view = fo.view;
+  A.noRev = false; const sh = A.shots && A.shots[i]; show(st.s, {pid: sh ? sh.pid : pid, tx: st.id, now, view, shot: sh});
   let h = `<h2><span class="ph" style="--c:${PHC[st.ph]}">${PHN[st.ph]}</span>${st.kind === 'avoid' ? 'Not for this patient: ' : st.kind === 'hold' ? 'Not yet: ' : ''}${esc(st.n)}</h2>`;
   if (st.kind === 'start') h += `<p>${esc(who(c))}. ${esc(c.who)}</p><p><b>On arrival:</b> ${esc(A.vline(st.o))}.</p><p class="small">The next steps show each problem on the body, then the care in the order it should happen, with this patient’s own numbers at every step.</p>`;
   else if (st.kind === 'hx') h += st.chron.map(p => `<p><b>${esc(A.plabel(p))}.</b> ${esc(P[p.id].what)}</p>`).join('') + `<div class="prob">${st.chron.map(p => `<button type="button" class="btn sm ch" data-prob="${p.id}"><i>${sysOf(p.id)[1]}</i>${esc(pname(p.id))}</button>`).join('')}</div>`;
@@ -157,6 +197,7 @@ function go(i, now) {
   if (!c.built) { const u = new URL(location.href); u.search = '?case=' + c.id + (i ? '&step=' + (i + 1) : ''); history.replaceState(null, '', u); }
 }
 A.go = go;
+$('#rev').onclick = () => { A.noRev = !A.noRev; const st = A.mode === 'steps' && A.steps && A.steps[A.i], sh = st && A.shots && A.shots[A.i]; if (st) show(st.s, {pid: sh ? sh.pid : A.focus, tx: st.id, now: true, shot: sh, stay: true}); else if (A.s) show(A.s, {pid: A.focus, now: true, stay: true}); };
 function outcome(s, o) { const L = []; if (s.sbi > 12) L.push('The brain went short of blood or oxygen for long enough to leave lasting damage.'); else if (s.tbi) L.push('The injured brain was kept supplied throughout.'); if (s.aki > .5 && s.gfr0 > .1) L.push('The kidneys were injured and may need dialysis for days to weeks.'); if (s.water > .25) L.push('The lungs are still wet.'); if (s.edema > 4) L.push(`About ${r0(s.edema)} liters of fluid sit in the tissues and have to come off over the next days.`); if (o.lact < 2 && o.map >= 65) L.push('The circulation has recovered: lactate is normal.'); else L.push('The circulation has not fully recovered.'); L.push(`Given in total: ${f1(s.given.cryst / 1000)} L of salt solution, ${s.given.prbc + s.given.wb} units of red cells, ${s.given.ffp} of plasma, ${s.given.plt} of platelets. Blood lost: about ${f1(s.lost / 1000)} L.`); return L.map(esc).join(' '); }
 A.outcome = outcome;
 $('#segs').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { stopAuto(); go(+b.dataset.i); } };
