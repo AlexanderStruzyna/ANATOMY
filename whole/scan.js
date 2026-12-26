@@ -4,7 +4,7 @@
 //   xray(stage, box, marks)        front-to-back X-ray of a region: every tissue adds its own density
 //   ct(stage, plane, marks)        a cut through the body, solid inside every organ (stencil cap per part)
 // Both return a canvas. marks = [{at:[x,y,z], n}] are numbered on the picture when they lie in it.
-import {THREE} from './body.js?v=473';
+import {THREE} from './body.js?v=474';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // CT gray (0..255) per tissue class, roughly a soft-tissue window after IV contrast
@@ -16,7 +16,7 @@ let RT = null, RTN = 0, quad = null;
 const target = n => { if (!RT || RTN !== n) { if (RT) RT.dispose(); RT = new THREE.WebGLRenderTarget(n, n, {stencilBuffer: true, depthBuffer: true}); RTN = n; } return RT; };
 const basic = (g, o = {}) => new THREE.MeshBasicMaterial({color: new THREE.Color(g / 255, g / 255, g / 255), depthTest: false, depthWrite: false, toneMapped: false, ...o});
 
-function fxMeshes(stage) { const out = []; for (const [id, f] of stage.fx.on) { if (!f.g || !f.g.visible) continue; const soft = f.k === 'dev' && /collar|binder|splint|pads|tq|lap|fasc|dress|warm|mask|cover/.test(id + ' ' + ((f.to && f.to.d) || '')); if (soft) continue; f.g.traverse(o => { if (o.isMesh && o.visible) out.push({mesh: o, k: f.k, id}); }); } return out; }
+function fxMeshes(stage) { const out = []; for (const [id, f] of stage.fx.on) { if (!f.g || !f.g.visible) continue; const soft = f.k === 'dev' && /collar|binder|splint|pads|tq|lap|fasc|dress|warm|mask|cover/.test(id + ' ' + ((f.to && f.to.d) || '')); if (soft) continue; f.g.traverse(o => { if (o.isMesh && o.visible && !o.userData.aux) out.push({mesh: o, k: f.k, id}); }); } return out; }
 function begin(stage, n) { const r = stage.r, st = {rt: r.getRenderTarget(), ac: r.autoClear, cc: r.getClearColor(new THREE.Color()), ca: r.getClearAlpha(), cp: r.clippingPlanes, lc: r.localClippingEnabled}; r.setRenderTarget(target(n)); r.autoClear = false; r.clippingPlanes = []; r.setClearColor(0x000000, 1); r.clear(true, true, true); return st; }
 function end(stage, st, n, flipX) {
   const r = stage.r, buf = new Uint8Array(n * n * 4); r.readRenderTargetPixels(RT, 0, 0, n, n, buf); r.setRenderTarget(st.rt); r.autoClear = st.ac; r.setClearColor(st.cc, st.ca); r.clippingPlanes = st.cp;
@@ -63,12 +63,14 @@ export function ct(stage, plane, marks = [], o = {}) {
   const cap = (mesh, g) => { gl.clearStencil(); gl.clear(false, false, true); draw(stage, cam, mesh, sB); draw(stage, cam, mesh, sF); quad.material = fill(g); gl.render(quad, qcam); };
   const head = plane.axis === 'y' && plane.at > 143, parts = Object.values(stage.P).filter(p => !p.gone && !(p.sex && p.sex !== stage.sex) && CTG[p.c] !== undefined).sort((a, b) => CTO.indexOf(a.c) - CTO.indexOf(b.c));
   const fx = fxMeshes(stage), blood = fx.filter(f => ['htx', 'hperit', 'tamp', 'blob'].includes(f.k)), clot = fx.filter(f => ['edh', 'sdh', 'ich', 'sah'].includes(f.k)), air = fx.filter(f => f.k === 'ptx'), dev = fx.filter(f => f.k === 'dev');
-  let i = 0; for (const p of parts) { if (p.c === 'liver' && !i++) for (const f of blood) cap(f.mesh, 86); let g = p.id === 'wm' ? 106 : CTG[p.c]; if (o.plain && ['art', 'vein', 'cor', 'heart', 'kidney', 'spleen', 'liver'].includes(p.c)) g = p.c === 'heart' || p.c === 'art' || p.c === 'vein' || p.c === 'cor' ? 112 : 118; cap(p.mesh, g); if (p.c === 'csf' || p.id === 'vent') for (const f of clot) cap(f.mesh, 214); }
-  if (!i) for (const f of blood) cap(f.mesh, 86); for (const f of air) cap(f.mesh, 4); for (const f of dev) cap(f.mesh, 255);
+  const lev = []; const bl = () => blood.forEach((f, k) => { const gk = 86 + Math.min(k, 3), cpl = f.mesh.material.clippingPlanes; if (cpl && cpl[0]) lev.push([gk, cpl[0]]); cap(f.mesh, gk); });
+  let i = 0; for (const p of parts) { if (p.c === 'liver' && !i++) bl(); let g = p.id === 'wm' ? 106 : CTG[p.c]; if (o.plain && ['art', 'vein', 'cor', 'heart', 'kidney', 'spleen', 'liver'].includes(p.c)) g = p.c === 'heart' || p.c === 'art' || p.c === 'vein' || p.c === 'cor' ? 112 : 118; cap(p.mesh, g); if (p.c === 'csf' || p.id === 'vent') for (const f of clot) cap(f.mesh, 214); }
+  if (!i) bl(); for (const f of air) cap(f.mesh, 4); for (const f of dev) cap(f.mesh, 255);
   const g = end(stage, st, n); sB.dispose(); sF.dispose(); Object.values(fills).forEach(m => m.dispose());
   // inside of the body that no part claimed is fat: flood the outside black, everything else that is still black becomes fat
   const out = new Uint8Array(n * n), q = []; for (let k = 0; k < n; k++) q.push(k, (n - 1) * n + k, k * n, k * n + n - 1);
   while (q.length) { const k = q.pop(); if (out[k] || g[k] > 2) continue; out[k] = 1; const x = k % n; if (x) q.push(k - 1); if (x < n - 1) q.push(k + 1); if (k >= n) q.push(k - n); if (k < n * (n - 1)) q.push(k + n); }
+  if (lev.length) { const pt = V(0, 0, 0), hf = plane.axis === 'y' ? plane.half : plane.hf, cx = plane.axis === 'y' ? plane.cx : (plane.x0 + plane.x1) / 2, c2 = plane.axis === 'y' ? plane.cz : (plane.y0 + plane.y1) / 2; for (let k = 0; k < n * n; k++) { const v = g[k]; if (v < 86 || v > 89) continue; const L = lev.find(l => l[0] === v); if (!L) continue; const a = cx - hf + (k % n + .5) / n * 2 * hf, b = c2 + hf - (Math.floor(k / n) + .5) / n * 2 * hf; plane.axis === 'y' ? pt.set(a, plane.at, b) : pt.set(a, b, plane.at); if (L[1].distanceToPoint(pt) < 0) g[k] = 0; } }
   if (o.raw) return {g, out, n};
   const W = 560, full = toCanvas(g, n, W, W, (v, k) => { if (out[k]) return 0; const b = v <= 2 ? 50 : v; return Math.max(0, Math.min(255, b + (rnd() - .5) * (b > 240 ? 4 : 20))); });
   let cv = full; if (plane.axis === 'z') { cv = document.createElement('canvas'); cv.width = Math.round(W * Math.min(1, w / h)); cv.height = Math.round(cv.width * h / w); const sc = cv.height / W * (2 * plane.hf / h); cv.getContext('2d').drawImage(full, (cv.width - W * sc) / 2, (cv.height - W * sc) / 2, W * sc, W * sc); }
@@ -85,9 +87,9 @@ export function ct(stage, plane, marks = [], o = {}) {
 export function us(stage, win) {
   const pl = win.axis === 'y' ? {axis: 'y', at: win.at, cx: win.cx, cz: win.cz, half: win.half} : {axis: 'z', at: win.at, x0: win.cx - win.half, x1: win.cx + win.half, y0: win.cy - win.half, y1: win.cy + win.half};
   const {g, out, n} = ct(stage, pl, [], {raw: 1}); let fluid = 0, tot = 0;
-  const echo = v => v === 86 || v === 70 || v === 90 || v === 38 ? 6 : v === 186 || v === 236 || v === 222 ? 12 : v === 176 ? 88 : v === 134 ? 118 : v === 142 ? 124 : v === 162 ? 100 : v === 104 ? 78 : v === 250 ? 236 : v === 15 ? 150 : v === 5 || v === 4 ? 205 : v <= 2 ? 66 : 98;
+  const echo = v => (v >= 86 && v <= 89) || v === 70 || v === 90 || v === 38 ? 6 : v === 186 || v === 236 || v === 222 ? 12 : v === 176 ? 88 : v === 134 ? 118 : v === 142 ? 124 : v === 162 ? 100 : v === 104 ? 78 : v === 250 ? 236 : v === 15 ? 150 : v === 5 || v === 4 ? 205 : v <= 2 ? 66 : 98;
   const src = document.createElement('canvas'); src.width = src.height = n; const sc = src.getContext('2d'), im = sc.createImageData(n, n);
-  for (let i = 0; i < n * n; i++) { const v = g[i]; let e = out[i] ? 30 : echo(v); if (!out[i]) { tot++; if (v === 86) fluid++; } e *= e < 20 ? 1 : .5 + rnd() * .95; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = e; im.data[i * 4 + 3] = 255; } sc.putImageData(im, 0, 0);
+  for (let i = 0; i < n * n; i++) { const v = g[i]; let e = out[i] ? 30 : echo(v); if (!out[i]) { tot++; if (v >= 86 && v <= 89) fluid++; } e *= e < 20 ? 1 : .5 + rnd() * .95; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = e; im.data[i * 4 + 3] = 255; } sc.putImageData(im, 0, 0);
   const W = 420, cv = document.createElement('canvas'); cv.width = W; cv.height = W; const c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, W, W);
   c.save(); c.beginPath(); c.moveTo(W / 2, -W * .06); c.arc(W / 2, -W * .06, W * 1.02, Math.PI * .5 - .62, Math.PI * .5 + .62); c.closePath(); c.clip();
   c.translate(W / 2, W / 2); c.rotate((win.rot || 0) * Math.PI / 2); c.filter = 'blur(1.3px) contrast(1.15)'; c.drawImage(src, -W / 2, -W / 2, W, W); c.restore();
