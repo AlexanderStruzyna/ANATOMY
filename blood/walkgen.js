@@ -36,7 +36,7 @@
   const WEAK = /^(confus|vomiting|diarrh|alcohol|distension|distention|lactate|albumin|alt|ast|feeding|absorb|acid|overdose|endoscop|jaundice|bilirubin|shunt|pain|fever|liver|stomach|gastric|embol|af |fluid|swelling|weak|fatigue|nausea|thirst|bleed|infection|sepsis|shock)$/i;
   function matchScenes(title, rest = '') {
     const out = [];
-    for (const s of scenes()) { if (!s.kw) continue; const re = new RegExp(s.kw.source, 'gi');
+    for (const s of scenes()) { if (!s.kw || s.own) continue; /* own: only for cases that name it */ const re = new RegExp(s.kw.source, 'gi');
       const hits = t => { const all = String(t).match(re) || [], strong = new Set(all.map(w => w.toLowerCase()).filter(w => !WEAK.test(w))); return [all.length, strong.size]; };
       const [a, as] = hits(title), [b, bs] = hits(rest);
       const sc = a * 3 + Math.min(b, 4); if (as || bs >= 2 || (bs && a)) out.push([sc + (s.lv === 'Cell' ? .1 : 0), s]); }
