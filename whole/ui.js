@@ -1,8 +1,8 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
-import {Stage, VIEWS} from './stage.js?v=464';
-import {Monitor} from './monitor.js?v=464';
-import {panes} from './ui2.js?v=464';
+import {Stage, VIEWS} from './stage.js?v=466';
+import {Monitor} from './monitor.js?v=466';
+import {panes} from './ui2.js?v=466';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
@@ -15,7 +15,7 @@ A.plabel = p => pname(p.id) + sideTxt(p) + (p.id === 'burn' ? `, ${p.tbsa}% of t
 
 // ---------------------------------------------------------------- the body
 let S = null;
-try { S = window.__stage = new Stage($('#cv'), {onLabels: drawLabels, onPick: partCard, onLoad: (on, p) => { if (typeof on === 'number') { p = on; on = on < 1; } $('#load').style.display = on === false ? 'none' : 'flex'; if (p) $('#load i').style.setProperty('--p', r0(p * 100) + '%'); }}); S.init('?v=464').then(() => { $('#load').style.display = 'none'; S.setSex(A.c ? A.c.pt.sex : 'M'); S.layers(A.L); A.redraw && A.redraw(true); }).catch(e => { console.error(e); $('#load').innerHTML = '<span>The 3D body did not load. Check the connection and reload the page.</span>'; }); }
+try { S = window.__stage = new Stage($('#cv'), {onLabels: drawLabels, onPick: partCard, onLoad: (on, p) => { if (typeof on === 'number') { p = on; on = on < 1; } $('#load').style.display = on === false ? 'none' : 'flex'; if (p) $('#load i').style.setProperty('--p', r0(p * 100) + '%'); }}); S.init('?v=466').then(() => { $('#load').style.display = 'none'; S.setSex(A.c ? A.c.pt.sex : 'M'); S.layers(A.L); A.redraw && A.redraw(true); }).catch(e => { console.error(e); $('#load').innerHTML = '<span>The 3D body did not load. Check the connection and reload the page.</span>'; }); }
 catch (e) { $('#load').innerHTML = '<span>This device cannot show 3D graphics. The cases, steps and numbers still work.</span>'; console.error(e); }
 const mon = new Monitor($('#mon'));
 const padMon = () => { const m = $('#mon'), wide = innerWidth > 860; if (S) S.pad(wide && !m.hidden && !m.classList.contains('off') ? m.offsetWidth + 10 : 0); $('#hud').style.maxWidth = wide && !m.hidden ? `calc(100% - ${m.offsetWidth + 30}px)` : ''; };
@@ -107,13 +107,13 @@ function openCase(c, step) {
   A.steps = st.concat(w.steps.slice(1)); A.nIntro = st.length;
   const o = w.steps[0].o, pr = s0.probs;
   $('#casebox').innerHTML = `<h2>${esc(c.n)}</h2><p class="small">${esc(who(c))}</p><p>${esc(c.who)}</p>
-  <div class="chips"><button type="button" class="btn go" id="cStep">▶ Step by step</button><button type="button" class="btn" id="cTreat">🎯 Treat this patient yourself</button><button type="button" class="btn" id="cSys">🧩 How the systems affect each other</button><button type="button" class="btn sm" id="cShare">🔗 Copy link</button></div>
+  <div class="chips"><button type="button" class="btn go" id="cStep">▶ Play step by step</button><button type="button" class="btn" id="cTreat">🎯 Treat this patient yourself</button><button type="button" class="btn" id="cSys">🧩 How the systems affect each other</button><button type="button" class="btn sm" id="cShare">🔗 Copy link</button></div>
   <h3>On arrival</h3><p>${esc(A.vline(o))}.</p>
   <h3>Long-term conditions</h3><div class="prob">${chron.length ? chron.map(p => `<button type="button" class="btn sm ch" data-prob="${p.id}"><i>${sysOf(p.id)[1]}</i>${esc(A.plabel(p))}</button>`).join('') : '<span class="small">None known.</span>'}</div>
   <h3>What has happened now</h3><div class="prob">${acute.map(p => `<button type="button" class="btn sm" data-prob="${p.id}"><i>${sysOf(p.id)[1]}</i>${esc(A.plabel(p))}</button>`).join('')}</div><p class="small">Tap a problem to see it on the body.</p>
   <h3>What this case teaches</h3><ul>${(c.t || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <h3>The plan for this patient, in order</h3><ol class="stp">${A.steps.map((x, i) => i < A.nIntro ? '' : `<li><button type="button" data-i="${i}" style="--c:${PHC[x.ph] || '#888'}"><em>${i - A.nIntro + 1}</em><span>${x.kind === 'avoid' || x.kind === 'hold' ? '🚫 ' : ''}${esc(x.n)}</span></button></li>`).join('')}</ol>`;
-  $('#cStep').onclick = () => { go(0); if (innerWidth < 861) $('#stage').scrollIntoView({behavior: 'smooth'}); }; $('#cTreat').onclick = () => { tab('treat'); A.startTreat && A.startTreat(c); }; $('#cSys').onclick = () => tab('sys');
+  $('#cStep').onclick = () => { stopAuto(); go(0); $('#bPlay').click(); const pl = $('#play'); pl.classList.remove('flash'); void pl.offsetWidth; pl.classList.add('flash'); if (innerWidth < 861) $('#stage').scrollIntoView({behavior: 'smooth'}); }; $('#cTreat').onclick = () => { tab('treat'); A.startTreat && A.startTreat(c); }; $('#cSys').onclick = () => tab('sys');
   $('#cShare').onclick = e => { const u = new URL(location.href); u.search = c.built ? '?build=' + c.built : '?case=' + c.id; navigator.clipboard && navigator.clipboard.writeText(u.href); e.target.textContent = '✓ Link copied'; };
   $$('#casebox .stp button').forEach(b => b.onclick = () => go(+b.dataset.i));
   $('#play').hidden = false; A.mode = 'steps'; tab('cases'); go(step || 0, true); $('#casebox').scrollIntoView({block: 'start'}); A.onCase && A.onCase(c);
@@ -127,7 +127,7 @@ const dl = d => d && d.length ? `<div class="dl">${d.map(x => `<div class="${x.u
 A.dl = dl;
 const rulesH = R => R && R.length ? `<p class="small" style="margin-top:8px">Systems acting on each other now:</p>${R.map(r => `<div class="rule" style="--c:${WB.SYS[r.a][2]}"><span class="ab">${WB.SYS[r.a][1]} ${esc(WB.SYS[r.a][0])} → ${WB.SYS[r.b][1]} ${esc(WB.SYS[r.b][0])}</span><b>${esc(r.n)}</b><p>${esc(r.txt)}</p><em>${esc(r.fix)}</em></div>`).join('')}` : '';
 A.rulesH = rulesH;
-const TVIEW = {cxr: 'chest', ecg: 'heart', echo: 'heart', cthead: 'head', cthead2: 'head', pxr: 'pelvis', fast: 'abdomen', iapmon: 'abdomen', rug: 'pelvis', fhr: 'pelvis', cta: 'chest', tele: 'heart', hob: 'side', collar: 'neck'};
+const TVIEW = {cxr: 'chest', ecg: 'heart', echo: 'heart', cthead: 'head', cthead2: 'head', pxr: 'pelvis', fast: 'abdomen', iapmon: 'abdomen', rug: 'pelvis', fhr: 'pelvis', cta: 'chest', tele: 'heart', devcheck: 'heart', pads: 'heart', tcpace: 'heart', amio: 'heart', leadrev: 'heart', ablate: 'heart', mcs: 'heart', digifab: 'heart', hdline: 'neck', crrtfix: 'neck', hob: 'side', collar: 'neck'};
 function go(i, now) {
   const n = A.steps.length; i = Math.max(0, Math.min(n - 1, i)); A.i = i; const st = A.steps[i], c = A.c, Tx = st.id && T[st.id]; A.focus = st.pid || (st.for && st.for[0]) || null;
   let pid = st.kind === 'start' || st.kind === 'link' || st.kind === 'end' || st.kind === 'time' ? null : A.focus, view;

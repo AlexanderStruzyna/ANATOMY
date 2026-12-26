@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Whole-patient simulator</title>
-<script src="../lite.js?v=464"></script>
+<script src="../lite.js?v=466"></script>
 <style>
 /* Whole-patient simulator: the body on the left with the bedside monitor and the step player, the side menu on the right; stacked on phones */
 /* Skin, eyes and ENT simulator: the model on the left with a step player under it, the side menu on the right; stacked on phones */
@@ -36,6 +36,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
 #hud small{display:block;font-size:13px;color:#a8e8da;font-weight:600}#hud b{display:block;font-size:17px;line-height:1.25}
 #load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0c161b;color:#bcd;text-align:center;padding:20px;z-index:4}
 #load i{display:block;width:min(240px,60%);height:6px;border-radius:6px;background:#1c2c34;overflow:hidden}#load i::after{content:'';display:block;height:100%;width:var(--p,4%);background:var(--acc);transition:width .2s}
+#play.flash{animation:plflash 1.6s ease-out}@keyframes plflash{0%,40%{box-shadow:0 0 0 3px #2bc4e0;border-color:#2bc4e0}100%{box-shadow:0 0 0 0 transparent}}
 #play{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:7px}
 #segs{display:flex;gap:2px;height:16px}
 #segs button{flex:1;border:0;padding:0;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--f,0%),#24303c var(--f,0%));cursor:pointer;height:16px;opacity:.9}
@@ -142,7 +143,7 @@ input[type=number],input[type=text]{width:100%;background:var(--chip);border:1px
 #nar .warn{border-left:4px solid var(--warn);padding:2px 10px;margin:6px 0;color:#ffe2b8}#nar .no{border-left:4px solid var(--bad);padding:4px 10px;margin:6px 0;color:#ffd0c6;background:#24120f;border-radius:0 8px 8px 0}
 #segs button.av{background:repeating-linear-gradient(45deg,#7a2a22 0 5px,#3a1512 5px 10px)}
 @media (max-width:860px){#mon{left:0;right:0;top:0;width:auto;border-radius:0;border-width:0 0 1px}#mon .mh{display:none}#mon canvas{display:none}#mon.big canvas{display:block;height:84px}#mon .mn b{font-size:16px}#mon .mn div:nth-child(n+5){display:none}#mon.big .mn div{display:block}#hud{top:50px}#hud b{font-size:14px}#mon .mn{cursor:pointer}#mon .c-bp small[style]{display:none!important}aside .pane>h2{padding-right:46px}}
-</style><script src="smartfind.js?v=464"></script></head>
+</style><script src="smartfind.js?v=466"></script></head>
 <body>
 <header>
   <h1>Whole-patient simulator</h1>
@@ -196,12 +197,12 @@ input[type=number],input[type=text]{width:100%;background:var(--chip);border:1px
   </aside>
 </div>
 <div class="pop" id="popI"><div class="eh"><span class="et"></span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script src="engine.js?v=464"></script><script src="lib-trauma.js?v=464"></script><script src="lib-med.js?v=464"></script><script src="tx.js?v=464"></script><script src="sim.js?v=464"></script><script src="cases.js?v=465"></script><script src="info.js?v=464"></script>
-<script type="module" src="ui.js?v=464"></script>
-<script src="guide.js?v=464" defer></script>
-<script src="nav.js?v=464" defer></script>
-<script src="../deeplink.js?v=464" defer></script><script src="../caseindex.js?v=465" defer></script><script src="../crosslink.js?v=464" data-sim="whole" defer></script><script src="../casetab.js?v=464" data-sim="whole" defer></script>
-<script src="qx.js?v=464" defer></script>
-<script src="examx.js?v=464" data-sim="whole" data-name="Whole patient" data-pane="#p-quiz" defer></script>
-<script src="../deal.js?v=464" defer></script><script src="../tidyall.js?v=464" data-sim="whole" defer></script>
+<script src="engine.js?v=466"></script><script src="lib-trauma.js?v=466"></script><script src="lib-med.js?v=466"></script><script src="tx.js?v=466"></script><script src="lib-comp.js?v=466"></script><script src="sim.js?v=466"></script><script src="cases.js?v=466"></script><script src="info.js?v=466"></script>
+<script type="module" src="ui.js?v=466"></script>
+<script src="guide.js?v=466" defer></script>
+<script src="nav.js?v=466" defer></script>
+<script src="../deeplink.js?v=466" defer></script><script src="../caseindex.js?v=466" defer></script><script src="../crosslink.js?v=466" data-sim="whole" defer></script><script src="../casetab.js?v=466" data-sim="whole" defer></script>
+<script src="qx.js?v=466" defer></script>
+<script src="examx.js?v=466" data-sim="whole" data-name="Whole patient" data-pane="#p-quiz" defer></script>
+<script src="../deal.js?v=466" defer></script><script src="../tidyall.js?v=466" data-sim="whole" defer></script>
 </body></html>

@@ -137,6 +137,7 @@ effusion, pneumonia, ARDS, asthma and COPD). Check with `/mnt/project-files/case
 ## Whole-patient simulator (whole/)
 Many problems in one body. Nothing in a case is scripted: a case is only a patient plus a list of problems, and everything shown is worked out from that.
 - `engine.js`: one shared physiology (`WB.start`, `WB.run`, `WB.give`, `WB.stop`): blood volume, heart, vessels, lungs, skull, kidneys, clotting, temperature. Plain script, also runs in node.
+- `lib-comp.js` (loaded after `tx.js`): complications of heart failure, diabetes and kidney failure and of their devices (ICD, CRT pacemaker, CRRT). It adds problems, the treatments they need and system rules in one file; device `gen` in `fx.js` draws the generator and leads.
 - `lib-trauma.js`, `lib-med.js`: the problems (`WB.P`, added with `add(id, {...})`): names, aliases for the builder, options, `init`, `fx` (what it does to the shared numbers each step), `vis` (what is drawn on the body), `view`, labels, findings, tests, and `tx` = `[[treatment id, phase 0-4, note]]`. `chronic: 1` marks a long-term condition.
 - `tx.js`: treatments and tests (`WB.T`): effects, duration, devices drawn, `warn(s)` for this patient.
 - `sim.js`: `WB.RULES` (system to system interactions, each with a test on the state), `WB.no` / `WB.unneeded` (when a usual treatment is wrong or not needed in this patient), `WB.plan`, `WB.walk(case)` (the ideal plan run through the engine: the steps of Step by step), `WB.scene(s)` (state to pictures).
