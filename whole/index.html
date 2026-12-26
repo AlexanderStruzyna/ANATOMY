@@ -4,7 +4,7 @@
 <title>Whole-patient simulator</title>
 <script src="../lite.js?v=466"></script>
 <link rel="preload" href="body.mpk?m=1" as="fetch" crossorigin><link rel="preload" href="body.json?m=1" as="fetch" crossorigin>
-<link rel="modulepreload" href="../surgery/three.module.min.js"><link rel="modulepreload" href="stage.js?v=471"><link rel="modulepreload" href="body.js?v=471"><link rel="modulepreload" href="fx.js?v=471"><link rel="modulepreload" href="ui2.js?v=471"><link rel="modulepreload" href="monitor.js?v=471"><link rel="modulepreload" href="shots.js?v=471"><link rel="modulepreload" href="../nervous-system/meshpack.js?v=2"><link rel="modulepreload" href="../surgery/OrbitControls.js"><link rel="modulepreload" href="../surgery/perf.js">
+<link rel="modulepreload" href="../surgery/three.module.min.js"><link rel="modulepreload" href="stage.js?v=472"><link rel="modulepreload" href="body.js?v=472"><link rel="modulepreload" href="fx.js?v=472"><link rel="modulepreload" href="ui2.js?v=472"><link rel="modulepreload" href="monitor.js?v=472"><link rel="modulepreload" href="shots.js?v=472"><link rel="modulepreload" href="tests.js?v=472"><link rel="modulepreload" href="scan.js?v=472"><link rel="modulepreload" href="../nervous-system/meshpack.js?v=2"><link rel="modulepreload" href="../surgery/OrbitControls.js"><link rel="modulepreload" href="../surgery/perf.js">
 <style>
 /* Whole-patient simulator: the body on the left with the bedside monitor and the step player, the side menu on the right; stacked on phones */
 /* Skin, eyes and ENT simulator: the model on the left with a step player under it, the side menu on the right; stacked on phones */
@@ -142,6 +142,10 @@ body.big #simnav,body.big #simnavfl{display:none!important}
 .cmp td.w{color:#ffb3a3}.cmp td.g{color:#a8f0c6}
 textarea{width:100%;min-height:74px;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:16px;color:inherit}
 input[type=number],input[type=text]{width:100%;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:7px 10px;min-height:40px;font-size:16px}
+#vch{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:3}#vch button{pointer-events:auto;font:600 13px/1.2 inherit;font-family:inherit;color:#dbe9ee;background:rgba(7,14,18,.82);border:1px solid rgba(160,215,220,.4);border-radius:999px;padding:5px 10px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vch button.on{background:#12414d;border-color:#7fe0f2;color:#fff}#vch .tg{display:none}@media (max-width:860px){#vch .tg{display:block;background:#12414d;border-color:#7fe0f2;color:#fff}#vch:not(.open) [data-v]{display:none}#vch.open{background:rgba(7,14,18,.9);border-radius:12px;padding:6px}}
+#nar .read{margin:6px 0;border-left:3px solid #3d7f90;padding:2px 10px}#nar .read summary{cursor:pointer;color:#9fd8e8;font-weight:600}#nar .read p{margin:4px 0}
+#nar table.labs{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}#nar table.labs th{text-align:left;color:#8fa6b0;font-weight:600;font-size:13px;padding:3px 6px;border-bottom:1px solid #1a2c36}#nar table.labs td{padding:4px 6px;border-bottom:1px solid #132028}#nar table.labs tr.lo b,#nar table.labs tr.hi b{color:#ffb38a}
+#nar .scans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}#nar figure.scan{margin:0;background:#000;border:1px solid #1a2c36;border-radius:8px;overflow:hidden}#nar figure.scan canvas{display:block;width:100%;height:auto}#nar figure.scan figcaption{padding:6px 10px;font-size:13px;color:#cfe3ea;background:#0b141a}#nar figure.scan ol{margin:4px 0 0;padding-left:20px}#nar figure.scan li{margin:2px 0}#nar figure.scan li::marker{color:#ffd34d;font-weight:700}
 #nar .res{background:#0b141a;border:1px solid #1a2c36;border-radius:8px;padding:6px 10px;margin:6px 0}#nar .res b{color:#9fd8e8}
 #nar .warn{border-left:4px solid var(--warn);padding:2px 10px;margin:6px 0;color:#ffe2b8}#nar .no{border-left:4px solid var(--bad);padding:4px 10px;margin:6px 0;color:#ffd0c6;background:#24120f;border-radius:0 8px 8px 0}
 #segs button.av{background:repeating-linear-gradient(45deg,#7a2a22 0 5px,#3a1512 5px 10px)}
@@ -166,6 +170,7 @@ input[type=number],input[type=text]{width:100%;background:var(--chip);border:1px
       <div id="cv"></div>
       <div id="lay"><svg aria-hidden="true"></svg></div>
       <div id="hud"><small></small><b></b><em id="rev" hidden></em></div>
+      <div id="vch" hidden></div>
       <div id="mon" hidden><div class="mh"><span></span><button type="button" id="mBig" aria-label="Bigger monitor">⤢</button><button type="button" id="mOff" aria-label="Hide monitor">–</button></div><canvas width="660" height="236"></canvas><div class="mn"></div></div>
       <div id="load"><span>Loading the body…</span><i></i></div>
     </div>
@@ -200,12 +205,12 @@ input[type=number],input[type=text]{width:100%;background:var(--chip);border:1px
   </aside>
 </div>
 <div class="pop" id="popI"><div class="eh"><span class="et"></span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script src="engine.js?v=471"></script><script src="lib-trauma.js?v=471"></script><script src="lib-med.js?v=471"></script><script src="tx.js?v=471"></script><script src="lib-comp.js?v=471"></script><script src="sim.js?v=471"></script><script src="cases.js?v=471"></script><script src="info.js?v=471"></script>
-<script type="module" src="ui.js?v=471"></script>
+<script src="engine.js?v=472"></script><script src="lib-trauma.js?v=472"></script><script src="lib-med.js?v=472"></script><script src="tx.js?v=472"></script><script src="lib-comp.js?v=472"></script><script src="sim.js?v=472"></script><script src="cases.js?v=472"></script><script src="info.js?v=472"></script>
+<script type="module" src="ui.js?v=472"></script>
 <script src="guide.js?v=466" defer></script>
 <script src="nav.js?v=466" defer></script>
 <script src="../deeplink.js?v=466" defer></script><script src="../caseindex.js?v=466" defer></script><script src="../crosslink.js?v=466" data-sim="whole" defer></script><script src="../casetab.js?v=466" data-sim="whole" defer></script>
-<script src="qx.js?v=471" defer></script>
+<script src="qx.js?v=472" defer></script>
 <script src="examx.js?v=466" data-sim="whole" data-name="Whole patient" data-pane="#p-quiz" defer></script>
 <script src="../deal.js?v=466" defer></script><script src="../tidyall.js?v=466" data-sim="whole" defer></script>
 </body></html>

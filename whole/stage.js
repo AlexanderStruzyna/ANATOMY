@@ -1,10 +1,10 @@
 // Whole-patient simulator: the 3D stage. One body, layers that can be solid, see-through or off, a camera that flies to
 // regions, labels, picking, and the living parts: the heart beats at the patient's rate, the lungs move at the breathing
 // rate. Injuries and devices are drawn by fx.js from a list the page hands over (Stage.apply).
-import {THREE, G, load, ghost} from './body.js?v=471';
+import {THREE, G, load, ghost} from './body.js?v=472';
 import {OrbitControls} from '../surgery/OrbitControls.js';
 import {tune} from '../surgery/perf.js';
-import {FX} from './fx.js?v=471';
+import {FX} from './fx.js?v=472';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, t) => a + (b - a) * t;
 // region views: centre, width and height of what must fit (cm), and the direction the camera looks from
 export const VIEWS = {
