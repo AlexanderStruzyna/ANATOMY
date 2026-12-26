@@ -23,7 +23,7 @@
     if (hh !== 360) { c.save(); c.scale(1, hh / 360); draw(c); c.restore(); } else draw(c);   // o.h: a taller film (chest X-ray); the drawing is stretched to it
     if (o.soft !== 0 && !c.__real) { const k = o.soft || 1.7, s = document.createElement('canvas'); s.width = Math.round(640 / k); s.height = Math.round(hh / k); s.getContext('2d').drawImage(cv, 0, 0, s.width, s.height); c.imageSmoothingEnabled = true; c.drawImage(s, 0, 0, 640, hh); }
     const r = rng(seed + 'g'), a = o.grain == null ? 0.09 : o.grain; if (!c.__real) for (let i = 0; i < (o.n || 5200); i++) { c.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${a * r()})`; c.fillRect(r() * 640, r() * hh, 2, 2); }
-    if (c.__real) txt(c, c.__real === 'scan' ? 'Real scan' : 'Real scan, finding added', 320, 352, {align: 'center', size: 16, w: 500, color: '#b9c7d2'});
+    if (c.__real) txt(c, c.__real === 'scan' ? 'Real scan' : 'Real scan, finding added', 320, hh - 8, {align: 'center', size: 16, w: 500, color: '#b9c7d2'});
     if (o.over) { if (hh !== 360) { c.save(); c.translate(0, 0); o.over(c, hh); c.restore(); } else o.over(c); }
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, Hh); ctx.drawImage(cv, 0, (Hh - hh) / 2, 640, hh);
   }
