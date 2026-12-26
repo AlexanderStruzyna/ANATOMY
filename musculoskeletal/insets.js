@@ -1,6 +1,6 @@
 // "Visual within a visual": close-up diagrams that play along with the 3D injury timeline.
 // Each inset returns {svg, cap} for a time t (0 uninjured .. 1 full injury) and the active treatments.
-import {EXTRA, EXTRA_NAMES, applyClose, extraKey, setup} from './closeups.js?v=480';
+import {EXTRA, EXTRA_NAMES, applyClose, extraKey, setup} from './closeups.js?v=490';
 const W = 320, H = 200;
 const C = {bone:'#eadfc4', cortex:'#f3ead3', canc:'#d9c29b', marrow:'#c9604a', cart:'#9fd0dc', muscle:'#b8443b', muscle2:'#9a3530', tendon:'#efe7d4', blood:'#8c1a26',
   fluid:'#e8d26a', pus:'#c9bf53', nerve:'#f0c94a', myelin:'#f7f0dc', art:'#d8323f', vein:'#4a6fc4', ink:'#e8edf2', mute:'#9aa7b4', bg:'#11161c', callus:'#a9c3d6', dead:'#5b6170', crystal:'#ffffff', cyst:'#7fc7ae', tumor:'#9b7fd0'};

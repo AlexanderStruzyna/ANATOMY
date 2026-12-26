@@ -1,21 +1,21 @@
-import * as C from './core.js?v=282';
+import * as C from './core.js?v=490';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=405';
+import * as FX from './fx.js?v=490';
 import {buildIndex, search, esc, highlight} from './search.js?v=282';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=478';
-import {MSKPT} from './mskpatients.js?v=405';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=490';
+import {MSKPT} from './mskpatients.js?v=490';
 import {INFO, infoFor} from './anatomy.js?v=282';
-import {describe, story, viewsFor, sideDir} from './views.js?v=405';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=405';
-import {IMG, imgKey, imgFits} from './images.js?v=282';
+import {describe, story, viewsFor, sideDir} from './views.js?v=490';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=490';
+import {IMG, imgKey, imgFits} from './images.js?v=490';
 import {TXG} from './txguide.js?v=405';
 import {txPic} from './txpics.js?v=282';
-import {OIPIC} from './oipics.js?v=477';
+import {OIPIC} from './oipics.js?v=490';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=405';
+import {initBuilder} from './builder.js?v=490';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -122,7 +122,7 @@ function clearWay(s) {
   const sd = UI.side === 'L' ? 'L' : 'R', two = WAY2.has(s.view && WAY[s.view] ? s.view : s.r), tags = new Set();
   for (const z of keep) { tags.add(z); tags.add(z + '.' + sd); if (two) tags.add(z + '.' + (sd === 'R' ? 'L' : 'R')); }
   for (const e of FX.state.effects || []) for (const t of (e.p && zm[e.p.id]) || []) tags.add(t);
-  UI.way = C.S.parts.filter(p => p.c !== 'skin' && zm[p.id] && zm[p.id].length && !zm[p.id].some(t => tags.has(t)) && !C.S.hidden.has(p.id)).map(p => p.id);
+  UI.way = C.S.parts.filter(p => p.c !== 'skin' && zm[p.id] && zm[p.id].length && (!zm[p.id].some(t => tags.has(t)) || keep === TRUNK && /pronator teres/.test(p.base)) && !C.S.hidden.has(p.id)).map(p => p.id);
   if (!UI.way.length) { UI.way = null; return; }
   for (const id of UI.way) C.S.hidden.add(id); waySet();
   wayExtras(true); if (!wayX) setTimeout(() => { if (UI.scn === s && UI.way && !UI.wayOff) wayExtras(true); }, 2500);   // still loading
@@ -428,7 +428,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=405').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=405')).then(() => import('./quiz.js?v=478')).then(() => import('./bodymap.js?v=282')).then(() => import('./regions.js?v=405'));
+import('./explore.js?v=490').then(() => import('./drag.js?v=282')).then(() => import('./resize.js?v=282')).then(() => import('./exam.js?v=490')).then(() => import('./quiz.js?v=490')).then(() => import('./bodymap.js?v=490')).then(() => import('./regions.js?v=490'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
