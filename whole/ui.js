@@ -1,9 +1,9 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
-import {Stage, VIEWS} from './stage.js?v=468';
-import {Monitor} from './monitor.js?v=468';
-import {panes} from './ui2.js?v=468';
-import {SHOT, PV, turn, sig} from './shots.js?v=468';
+import {Stage, VIEWS} from './stage.js?v=470';
+import {Monitor} from './monitor.js?v=470';
+import {panes} from './ui2.js?v=470';
+import {SHOT, PV, turn, sig} from './shots.js?v=470';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
@@ -16,10 +16,10 @@ A.plabel = p => pname(p.id) + sideTxt(p) + (p.id === 'burn' ? `, ${p.tbsa}% of t
 
 // ---------------------------------------------------------------- the body
 let S = null;
-try { S = window.__stage = new Stage($('#cv'), {onLabels: drawLabels, onPick: partCard, onLoad: (on, p) => { if (typeof on === 'number') { p = on; on = on < 1; } $('#load').style.display = on === false ? 'none' : 'flex'; if (p) $('#load i').style.setProperty('--p', r0(p * 100) + '%'); }}); S.init('?v=468').then(() => { $('#load').style.display = 'none'; S.setSex(A.c ? A.c.pt.sex : 'M'); S.layers(A.L); A.redraw && A.redraw(true); }).catch(e => { console.error(e); $('#load').innerHTML = '<span>The 3D body did not load. Check the connection and reload the page.</span>'; }); }
+try { S = window.__stage = new Stage($('#cv'), {onLabels: drawLabels, onPick: partCard, onLoad: (on, p) => { if (typeof on === 'number') { p = on; on = on < 1; } $('#load').style.display = on === false ? 'none' : 'flex'; if (p) $('#load i').style.setProperty('--p', r0(p * 100) + '%'); }}); S.init('?m=1').then(() => { $('#load').style.display = 'none'; S.setSex(A.c ? A.c.pt.sex : 'M'); S.layers(A.L); A.redraw && A.redraw(true); }).catch(e => { console.error(e); $('#load').innerHTML = '<span>The 3D body did not load. Check the connection and reload the page.</span>'; }); }
 catch (e) { $('#load').innerHTML = '<span>This device cannot show 3D graphics. The cases, steps and numbers still work.</span>'; console.error(e); }
 const mon = new Monitor($('#mon'));
-const padMon = () => { const m = $('#mon'), wide = innerWidth > 860; if (S) S.pad(wide && !m.hidden && !m.classList.contains('off') ? m.offsetWidth + 10 : 0); $('#hud').style.maxWidth = wide && !m.hidden ? `calc(100% - ${m.offsetWidth + 30}px)` : ''; };
+const padMon = () => { const m = $('#mon'), wide = innerWidth > 860; if (S) S.pad(wide && !m.hidden && !m.classList.contains('off') ? m.offsetWidth + 10 : 0, wide || A.mode !== 'steps' ? 0 : $('#hud').offsetTop + 62); $('#hud').style.maxWidth = wide && !m.hidden ? `calc(100% - ${m.offsetWidth + 30}px)` : ''; };
 $('#mon .mn').onclick = () => { if (innerWidth <= 860) { $('#mon').classList.toggle('big'); mon.size(); } };
 $('#mBig').onclick = () => { $('#mon').classList.toggle('big'); mon.size(); padMon(); }; $('#mOff').onclick = () => { const o = $('#mon').classList.toggle('off'); $('#mOff').textContent = o ? '+' : '–'; padMon(); };
 // views and layers
@@ -39,11 +39,11 @@ $('#cv').addEventListener('dblclick', () => { A.L.skin = A.L.skin ? 0 : 1; A.use
 // labels with leader lines, kept apart
 const LB = new Map();
 function drawLabels(L) {
-  const box = $('#lay'), svg = box.firstElementChild, W = box.clientWidth, H = box.clientHeight, small = W < 520; if (!A.lab) L = []; L = L.slice(0, small ? 4 : 8); const seen = new Set(), rows = [];
+  const box = $('#lay'), svg = box.firstElementChild, W = box.clientWidth, H = box.clientHeight, small = W < 520; if (!A.lab) L = []; L = L.slice(0, small ? 3 : 8); const seen = new Set(), rows = [];
   for (const l of L) { seen.add(l.txt); let e = LB.get(l.txt); if (!e) { const d = document.createElement('div'); d.className = 'lb'; d.textContent = l.txt; d.onclick = () => partCard({id: l.key, name: l.txt}); box.append(d); e = {d, w: d.offsetWidth, h: d.offsetHeight}; LB.set(l.txt, e); } if (!e.w || e.W !== W) { e.w = e.d.offsetWidth; e.h = e.d.offsetHeight; e.W = W; e.side = null; } if (e.side == null || Math.abs(l.x - W / 2) > W * .14) e.side = l.x < W / 2 ? -1 : 1; rows.push({l, e}); }
   for (const [k, e] of LB) if (!seen.has(k)) { e.d.remove(); LB.delete(k); }
-  const monR = $('#mon').hidden ? 0 : $('#mon').offsetHeight + 14, hudH = $('#hud').offsetHeight + 16; let g = '';
-  for (const sd of [-1, 1]) { const top = sd < 0 ? hudH : Math.max(monR, 10); let R = rows.filter(r => r.e.side === sd).sort((a, b) => a.l.y - b.l.y), y = top; for (const r of R) { r.y = Math.max(y, r.l.y - r.e.h / 2); y = r.y + r.e.h + 5; } let ov = y - H + 8; for (let k = R.length - 1; k >= 0 && ov > 0; k--) { const mv = Math.min(ov, R[k].y - top); R[k].y -= mv; ov = k ? R[k - 1].y + R[k - 1].e.h + 5 - R[k].y : 0; }
+  const monR = $('#mon').hidden ? 0 : $('#mon').offsetHeight + 14, hudH = $('#hud').offsetTop + $('#hud').offsetHeight + 6; let g = '';
+  for (const sd of [-1, 1]) { const top = sd < 0 || small ? hudH : Math.max(monR, 10); let R = rows.filter(r => r.e.side === sd).sort((a, b) => a.l.y - b.l.y), y = top; for (const r of R) { r.y = Math.max(y, r.l.y - r.e.h / 2); y = r.y + r.e.h + 5; } let ov = y - H + 8; for (let k = R.length - 1; k >= 0 && ov > 0; k--) { const mv = Math.min(ov, R[k].y - top); R[k].y -= mv; ov = k ? R[k - 1].y + R[k - 1].e.h + 5 - R[k].y : 0; }
     for (const r of R) { const x = sd < 0 ? 8 : W - r.e.w - 8; r.e.d.style.transform = `translate(${r0(x)}px,${r0(r.y)}px)`; const ax = sd < 0 ? x + r.e.w : x, ay = r.y + r.e.h / 2; if (r.l.x > x && r.l.x < x + r.e.w && r.l.y > r.y && r.l.y < r.y + r.e.h) continue; g += `<path d="M${r0(ax)} ${r0(ay)}L${r0(r.l.x)} ${r0(r.l.y)}" stroke="#061016" stroke-opacity=".6" stroke-width="3.4"/><path d="M${r0(ax)} ${r0(ay)}L${r0(r.l.x)} ${r0(r.l.y)}" stroke="#dff" stroke-opacity=".9" stroke-width="1.3"/><circle cx="${r0(r.l.x)}" cy="${r0(r.l.y)}" r="3.2" fill="#dff" stroke="#061016"/>`; } }
   if (svg.__g !== g) { svg.innerHTML = g; svg.__g = g; }
 }
@@ -90,7 +90,7 @@ function reveal(vw, L, see, hide, lb, sc) {
   if (out.length) lb.splice(0, lb.length, ...out, ...lb.filter(l => !rows.some(r => r.l === l)));
   const all = [...block].filter(id => !keep.has(id) && !(skinOn && (id === 'skin' || id === 'breast'))), add = all.filter(id => S.P[id]), dev = all.filter(id => !S.P[id]); if (add.length) S.layers(L, [...see, ...add], hide); S.fx.mute(dev); A.revDev = dev.map(id => devN.get(id) || '').filter(Boolean); return add;
 }
-function revNote(hide) { const e = $('#rev'); if (!e) return; const ids = [...new Set([...(A.rev || []), ...(hide || [])])].filter(id => S.P[id] && S.P[id].mesh.userData.name), n = [...(A.revDev || []), ...ids.map(id => S.P[id].mesh.userData.name.split(' (')[0])]; e.hidden = !n.length && !A.noRev; e.innerHTML = A.noRev ? 'All parts shown. <u>Clear the view again</u>' : `Out of the way for this view: ${esc(n.slice(0, 4).join(', '))}${n.length > 4 ? ' and ' + (n.length - 4) + ' more' : ''}. <u>Show them</u>`; }
+function revNote(hide) { const e = $('#rev'); if (!e) return; const ids = [...new Set([...(A.rev || []), ...(hide || [])])].filter(id => S.P[id] && S.P[id].mesh.userData.name), n = [...(A.revDev || []), ...ids.map(id => S.P[id].mesh.userData.name.split(' (')[0])]; e.hidden = !n.length && !A.noRev; if (innerWidth <= 860) { e.innerHTML = A.noRev ? '<u>Clear the view again</u>' : `${n.length} part${n.length > 1 ? 's' : ''} moved aside · <u>Show</u>`; return; } e.innerHTML = A.noRev ? 'All parts shown. <u>Clear the view again</u>' : `Out of the way for this view: ${esc(n.slice(0, 4).join(', '))}${n.length > 4 ? ' and ' + (n.length - 4) + ' more' : ''}. <u>Show them</u>`; }
 function show(s, o = {}) {
   A.s = s; if (!s) { $('#mon').hidden = true; padMon(); return; } const sc = A.scene = WB.scene(s);
   const hp = sc.fx.filter(x => x.k === 'hperit'); if (hp.length > 1) { const big = hp.reduce((a, b) => (b.ml > a.ml ? b : a)); big.ml = hp.reduce((a, b) => a + (b.ml || 0), 0); sc.fx = sc.fx.filter(x => x.k !== 'hperit' || x === big); }
@@ -99,7 +99,10 @@ function show(s, o = {}) {
     if (!lb.length) for (const p of s.probs) { if (p.gone || P[p.id].chronic) continue; const w = WB.viewOf(s, p.id); if (w && w.lb[0]) lb.push([pname(p.id), w.lb[0][1]]); }
     S.lab = lb; S.anch = null; S.fx.mute([]); A.revDev = []; let vw = o.view === false ? null : sh.view || o.view || (v && (pv || v.view)) || 'whole';
     if (vw && sh.dev) { const at = S.point(sh.dev); if (at) { const sd = at.x < -2 ? -1 : at.x > 2 ? 1 : .35; vw = turn({c: [at.x, at.y, at.z * .7 + 3], w: 30, h: 32, d: [sd * .75, .18, at.z < 4 ? -1 : 1]}, sh.n || 0); } }
-    A.rev = vw && sh.rev !== false && !(typeof vw === 'object' && vw.h > 100 && !(sh.L && sh.L.skin === 2)) && (o.pid || sh.lb || sh.dev) && !A.noRev ? reveal(vw, L, see, hide, lb, sc) : []; revNote([...hide, ...see]);
+    const need = vw && sh.rev !== false && !(typeof vw === 'object' && vw.h > 100 && !(sh.L && sh.L.skin === 2)) && (o.pid || sh.lb || sh.dev) && !A.noRev, ck = need && o.shot ? [S.w, S.h, S.padR, S.padT, JSON.stringify(L), s.t].join() : '';
+    if (ck && sh.memo && sh.memo.k === ck) { const m = sh.memo; A.rev = m.add; A.revDev = m.revDev; S.anch = new Map(m.anch); lb.splice(0, lb.length, ...m.lb); if (m.add.length) S.layers(L, [...see, ...m.add], hide); S.fx.mute(m.dev); }
+    else { A.rev = need ? reveal(vw, L, see, hide, lb, sc) : []; if (ck) sh.memo = {k: ck, add: A.rev, revDev: A.revDev, anch: [...S.anch], lb: lb.slice(), dev: [...(S.fx.muted || [])]}; }
+    revNote([...hide, ...see]);
     if (vw && !o.stay) { S.go(vw, o.now); markView(typeof vw === 'string' ? vw : ''); } }
   $('#mon').hidden = false; mon.set(s); padMon();
 }
