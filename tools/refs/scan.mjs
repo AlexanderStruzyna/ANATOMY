@@ -1,7 +1,7 @@
 // Collects every image credit the simulators ship, by evaluating their data files and walking the values.
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-export const SIMS = ['brain-sim','heart','lungs','vascular','nervous-system','musculoskeletal','digestive','endocrine','renal','reproductive','blood','surgery','senses'];
+export const SIMS = ['brain-sim','heart','lungs','vascular','nervous-system','musculoskeletal','digestive','endocrine','renal','reproductive','blood','surgery','senses','whole'];
 const DATA = /^(images|partsimg|partsreuse|cellimgs|rimgdata|oipics|exampics|realimg|cellscn|cellscenes|cellanim|devinfo|structs|components|data|info|anatomy|learn|atlas|regions|closeups?|txpics)\.js$/;
 function evalFile(file) {
   let src = fs.readFileSync(file, 'utf8');

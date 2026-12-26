@@ -12,7 +12,7 @@
   const me = document.currentScript || [...document.scripts].find(s => /crosslink\.js/.test(s.src)) || {dataset: {}};
   const HERE = (me.dataset && me.dataset.sim) || (location.pathname.match(/\/([^/]+)\/(index\.html)?$/) || [])[1] || '';
   const SIMS = {'brain-sim': ['🧠', 'Brain'], heart: ['🫀', 'Heart'], lungs: ['🫁', 'Lungs'], renal: ['🫘', 'Kidneys'], blood: ['🧪', 'Blood and labs'],
-    'nervous-system': ['⚡', 'Nerves'], vascular: ['🩸', 'Vessels'], digestive: ['🍽️', 'Digestive'], endocrine: ['🦋', 'Endocrine'], musculoskeletal: ['🦴', 'Skeletal'], reproductive: ['🤰', 'Reproductive'], surgery: ['🔪', 'Surgery'], senses: ['👁️', 'Skin, eyes, ENT']};
+    'nervous-system': ['⚡', 'Nerves'], vascular: ['🩸', 'Vessels'], digestive: ['🍽️', 'Digestive'], endocrine: ['🦋', 'Endocrine'], musculoskeletal: ['🦴', 'Skeletal'], reproductive: ['🤰', 'Reproductive'], surgery: ['🔪', 'Surgery'], senses: ['👁️', 'Skin, eyes, ENT'], whole: ['🧍', 'Whole patient']};
   // where the links go: the clinical tab, just under the 🔬 / 📝 study buttons
   const PANEL = {'brain-sim': '#p-clin', musculoskeletal: '#pD'};
   const C = (label, re) => [label, re];
