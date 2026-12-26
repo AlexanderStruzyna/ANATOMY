@@ -3,7 +3,7 @@
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
 import * as C from './core.js?v=282';
 import * as FX from './fx.js?v=405';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=477';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=478';
 import {INFO} from './anatomy.js?v=282';
 import {STRUCT} from './struct.js?v=458';
 import {BANK} from './quizbank.js?v=384';

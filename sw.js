@@ -8,6 +8,8 @@ const CACHE = 'anatomy-v1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+  const c = await caches.open(CACHE);   // pictures keep their names when a better one replaces them: drop the saved copies once per new version of this file
+  for (const r of await c.keys()) if (/\/img\/.*\.(jpe?g|png|webp)$/.test(new URL(r.url).pathname)) await c.delete(r);
   await self.clients.claim();
 })()));
 async function put(req, res) {

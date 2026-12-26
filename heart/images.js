@@ -239,9 +239,9 @@ export const IMG = {
 },
 "ar": {
 "src": "img/ar.jpg",
-"cap": "Echocardiogram with color Doppler: aortic regurgitation jet (arrow) back into the left ventricle",
-"credit": "Authors et al., Anatolian Journal of Cardiology, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5336746"
+"cap": "Transesophageal echo with color Doppler: severe aortic regurgitation, the jet runs back into the left ventricle",
+"credit": "Kinthala S et al., Cureus 2021, CC BY 3.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8500339/"
 },
 "aoendo": {
 "src": "img/aoendo.jpg",
@@ -257,21 +257,21 @@ export const IMG = {
 },
 "pah": {
 "src": "img/pah.jpg",
-"cap": "Pulmonary hypertension: dilated pulmonary trunk and arteries on echo, CT and angiography (arrows)",
-"credit": "Jarocki M et al., Postepy w kardiologii interwencyjnej = Advances in interventional cardiology 2024, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11249871"
+"cap": "CT in idiopathic pulmonary arterial hypertension: the main pulmonary artery is much wider than the aorta beside it",
+"credit": "Fallah F, Global Journal of Health Science 2015, CC BY 3.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4802183/"
 },
 "pvt": {
 "src": "img/pvt.jpg",
-"cap": "Cine-fluoroscopy: mechanical aortic and mitral valves with stuck leaflets that barely open (valve thrombosis)",
-"credit": "McGuire C et al., European heart journal. Case reports 2023, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10476460"
+"cap": "Cine-fluoroscopy: mechanical valves with stuck leaflets that barely open. Here the likely cause was pannus (scar tissue); clot gives the same picture",
+"credit": "Sağlam MF et al., Journal of Clinical Medicine 2025, CC BY 4.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11765876/"
 },
 "brugada": {
 "src": "img/brugada.jpg",
-"cap": "Type 1 Brugada pattern: coved ST elevation of more than 2 mm with T-wave inversion in V1 and V2",
-"credit": "Kaur P et al., Journal of community hospital internal medicine perspectives 2020, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7671723"
+"cap": "Type 1 Brugada pattern: coved ST elevation followed by an inverted T wave in V1 to V3",
+"credit": "Tan JW et al., Cureus 2025, CC BY 4.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12358182/"
 },
 "dewinter": {
 "src": "img/dewinter.jpg",
@@ -287,9 +287,9 @@ export const IMG = {
 },
 "amyloid": {
 "src": "img/amyloid.jpg",
-"cap": "Cardiac MRI: diffuse, patchy late gadolinium enhancement of a thickened left ventricle in cardiac amyloidosis",
-"credit": "Magalhães GCM et al., American heart journal plus : cardiology research and practice 2024, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11395716"
+"cap": "Cardiac MRI in amyloidosis: thick left ventricle (blue stars) and late gadolinium enhancement running around the inner wall (yellow arrows)",
+"credit": "Tana M et al., Reviews in Cardiovascular Medicine 2023, CC BY 4.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11273132/"
 },
 "contusion": {
 "src": "img/contusion.jpg",
@@ -305,27 +305,27 @@ export const IMG = {
 },
 "asd": {
 "src": "img/asd.jpg",
-"cap": "Transesophageal echo: secundum atrial septal defect with left-to-right shunt on color Doppler",
-"credit": "Shah SH et al., European heart journal. Case reports 2019, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6601236"
+"cap": "Echo, short axis at the aortic valve: secundum atrial septal defect, with the rims in front and behind measured before closure",
+"credit": "Ibrahim IA et al., Cureus 2024, CC BY 4.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10874617/"
 },
 "wenck": {
 "src": "img/wenck.jpg",
-"cap": "Mobitz I (Wenckebach): PR interval lengthens beat by beat until a P wave is not conducted",
-"credit": "Korolewicz J et al., European heart journal. Case reports 2023, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10289141"
+"cap": "Mobitz I (Wenckebach): the PR interval (arrows) lengthens beat by beat until a QRS is dropped (circle)",
+"credit": "J. Tabouni M et al., Cureus 2025, CC BY 4.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11886456/"
 },
 "mat": {
 "src": "img/mat.jpg",
-"cap": "ECG: multifocal atrial tachycardia, at least three P-wave shapes with an irregular rate over 100",
-"credit": "Kim LK et al., Korean journal of anesthesiology 2010, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3030063"
+"cap": "ECG: multifocal atrial tachycardia, at least three P-wave shapes with an irregular fast rhythm",
+"credit": "Mawri S et al., Case Reports in Cardiology 2017, CC BY 4.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5474543/"
 },
 "pmvt": {
 "src": "img/pmvt.jpg",
-"cap": "Rhythm strip: polymorphic ventricular tachycardia (torsades de pointes) twisting around the baseline",
-"credit": "Panos G et al., The American journal of case reports 2016, CC BY",
-"page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4913753"
+"cap": "Polymorphic ventricular tachycardia (torsades de pointes) twisting around the baseline during a cardiac arrest",
+"credit": "Inayat F et al., Cureus 2019, CC BY 3.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6682340/"
 },
 "septic": {
 "src": "img/septic.jpg",
@@ -606,10 +606,9 @@ export const IMG = {
 },
 "lqt": {
 "src": "img/lqt.jpg",
-"cap": "Congenital long QT (type 2): a very long QT with T waves that alternate beat to beat, a sign of high risk of torsades",
-"credit": "Shashank P. Behere, CC BY-SA 3.0",
-"page": "https://commons.wikimedia.org/wiki/File:PMC4608198_Shashank_2015_Long_QT2_with_T-wave_alternans.jpg",
-"title": "PMC4608198 Shashank 2015 Long QT2 with T-wave alternans.jpg"
+"cap": "Congenital long QT syndrome (type 1): QTc 514 ms in a 37-year-old with dizziness and palpitations",
+"credit": "Zhao Y et al., Medicine 2021, CC BY 4.0",
+"page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7808457/"
 },
 "sarcoid": {
 "src": "img/sarcoid.jpg",

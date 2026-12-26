@@ -10,10 +10,10 @@ window.RIMGDATA = {
   },
   "mca2": {
    "src": "img/rad/mca2.jpg",
-   "cap": "Day after thrombolysis for a left MCA stroke: the hyperdense M2 \"dot\" is fading and new low density marks infarcted basal ganglia and insula.",
+   "cap": "Acute left MCA infarct: low density in the frontal, parietal and temporal lobes and the insula (box).",
    "mod": "CT",
-   "credit": "Loharia JJ et al., Neurosciences (Riyadh, Saudi Arabia) 2015, CC BY",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4727608"
+   "credit": "Deshmukh MS et al., Cureus 2024, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10858301/"
   },
   "basilar": {
    "src": "img/rad/basilar.jpg",
@@ -24,24 +24,17 @@ window.RIMGDATA = {
   },
   "pca": {
    "src": "img/rad/pca.jpg",
-   "cap": "Acute right PCA infarct: low density in the occipital and posterior temporal lobe (arrows).",
+   "cap": "Right PCA infarct: low density in the occipital lobe (arrow).",
    "mod": "CT",
-   "credit": "Shrestha B et al., The American journal of case reports 2022, CC BY-NC-ND",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8948441"
-  },
-  "pca2": {
-   "src": "img/rad/pca2.jpg",
-   "cap": "Same territory on diffusion MRI: bright restricted diffusion in the right PCA territory.",
-   "mod": "MRI DWI",
-   "credit": "Shrestha B et al., The American journal of case reports 2022, CC BY-NC-ND",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8948441"
+   "credit": "Zukić S et al., Case Reports in Neurological Medicine 2014, CC BY 3.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4235183/"
   },
   "wall": {
    "src": "img/rad/wall.jpg",
-   "cap": "Lateral medullary (Wallenberg) infarct: a small focus of restricted diffusion in the dorsolateral medulla (arrow).",
+   "cap": "Lateral medullary (Wallenberg) infarct: a small bright spot on diffusion MRI in the left side of the medulla.",
    "mod": "MRI",
-   "credit": "Khan U et al., Heliyon 2023, CC BY",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10665721"
+   "credit": "Garber L et al., Cureus 2025, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11910695/"
   },
   "percheron": {
    "src": "img/rad/percheron.jpg",
@@ -52,38 +45,38 @@ window.RIMGDATA = {
   },
   "thal": {
    "src": "img/rad/thal.jpg",
-   "cap": "Thalamic hemorrhage breaking into the ventricles (IVH), with later MRI of the same patient.",
-   "mod": "CT / MRI",
-   "credit": "Han JH et al., Journal of cerebrovascular and endovascular neurosurgery 2016, CC BY-NC",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5081494"
+   "cap": "Right thalamic hemorrhage breaking into the ventricles with obstructive hydrocephalus (a), and day 9 after an external ventricular drain and tPA into the ventricle (b).",
+   "mod": "CT",
+   "credit": "Natteru P et al., Case Reports in Neurological Medicine 2017, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5350322/"
   },
   "cblh": {
    "src": "img/rad/cblh.jpg",
-   "cap": "Large right cerebellar hemorrhage about 6 cm across: a surgical emergency because it compresses the fourth ventricle and brainstem.",
+   "cap": "Right cerebellar hemorrhage with mild pressure on the fourth ventricle. Larger bleeds here are a surgical emergency because they compress the brainstem.",
    "mod": "CT",
-   "credit": "Nomura S et al., Epilepsy & behavior case reports 2018, CC BY-NC-ND",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6226560"
+   "credit": "Obeng-Gyasi B et al., International Journal of Surgery Case Reports 2025, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12274848/"
   },
   "sah": {
    "src": "img/rad/sah.jpg",
-   "cap": "Subarachnoid hemorrhage: blood in the basal cisterns and sylvian fissures, with extension into the third ventricle. This bleed followed a car crash but has the pattern of a burst aneurysm, so CT angiography is still needed.",
+   "cap": "Subarachnoid hemorrhage: bright blood in the basal cisterns (A, arrow) and in front of the brainstem in the posterior fossa (B, arrow), axial and sagittal CT.",
    "mod": "CT",
-   "credit": "El Mohamad AR et al., Trauma case reports 2023, CC BY",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10616423"
+   "credit": "Becker P et al., Cureus 2026, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13135455/"
   },
   "acom": {
    "src": "img/rad/acom.jpg",
-   "cap": "Anterior communicating artery aneurysm on catheter angiography, then the roadmap and the result after coiling.",
-   "mod": "Angiogram",
-   "credit": "Mortazavi A et al., Surgical neurology international 2020, CC BY-NC-SA",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7110275"
+   "cap": "Anterior communicating artery aneurysm on 3D CT angiography.",
+   "mod": "CTA 3D",
+   "credit": "Aakef AJ et al., Cureus 2025, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805204/"
   },
   "acom2": {
    "src": "img/rad/acom2.jpg",
-   "cap": "3D CT angiogram: a saccular aneurysm arising from the anterior communicating artery and A2.",
-   "mod": "CTA 3D",
-   "credit": "Bunevicius A et al., Surgical neurology international 2016, CC BY-NC-SA",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4982348"
+   "cap": "Axial CT angiogram: an irregular aneurysm of the anterior communicating artery.",
+   "mod": "CTA",
+   "credit": "Aakef AJ et al., Cureus 2025, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805204/"
   },
   "edh": {
    "src": "img/rad/edh.jpg",
@@ -94,10 +87,10 @@ window.RIMGDATA = {
   },
   "sdh": {
    "src": "img/rad/sdh.jpg",
-   "cap": "Acute subdural hematoma: crescent of blood over the hemisphere with midline shift (MLS 11 mm here, thickness 6 mm).",
+   "cap": "Acute left subdural hematoma: a bright crescent over the hemisphere, pushing the brain across the midline (subfalcine herniation).",
    "mod": "CT",
-   "credit": "de Souza MR et al., Trauma surgery & acute care open 2021, CC BY-NC",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8144027"
+   "credit": "Sandouno TM et al., The Pan African Medical Journal 2021, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8464216/"
   },
   "sdh2": {
    "src": "img/rad/sdh2.jpg",
@@ -108,10 +101,10 @@ window.RIMGDATA = {
   },
   "csdh": {
    "src": "img/rad/csdh.jpg",
-   "cap": "Chronic subdural hematoma: a darker (hypodense) crescent with midline shift.",
+   "cap": "Chronic subdural hematoma on the left: a dark (hypodense) crescent over the hemisphere pushing the midline, axial and coronal CT.",
    "mod": "CT",
-   "credit": "Aygun A et al., Turkish journal of emergency medicine 2017, CC BY",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5459515"
+   "credit": "Lodewijkx R et al., Operative Neurosurgery 2023, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10389757/"
   },
   "cvst": {
    "src": "img/rad/cvst.jpg",
@@ -150,10 +143,10 @@ window.RIMGDATA = {
   },
   "gbm": {
    "src": "img/rad/gbm.jpg",
-   "cap": "Glioblastoma: an irregular ring-enhancing frontal mass with a necrotic center and surrounding edema.",
+   "cap": "Glioblastoma: a ring-enhancing mass with a dark necrotic center on contrast T1 MRI. The rim lights up because the blood-brain barrier is broken.",
    "mod": "MRI",
-   "credit": "Richard SA et al., Neurology international 2018, CC BY",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5937221"
+   "credit": "Tang PLY et al., Magma (New York, N.y.) 2022, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901515/"
   },
   "meningioma": {
    "src": "img/rad/meningioma-tent.jpg",
@@ -171,10 +164,10 @@ window.RIMGDATA = {
   },
   "skullfx": {
    "src": "img/rad/skullfx.jpg",
-   "cap": "Depressed skull fracture (45 mm wide, 6 mm deep) on axial CT, bone window and 3D reconstruction.",
-   "mod": "CT",
-   "credit": "Yu SH et al., Journal of trauma and injury 2025, CC BY-NC",
-   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12489151"
+   "cap": "Depressed skull fracture on 3D CT. This is the \"ping-pong\" type seen in infants: the soft bone dents inward. The wavy lines between the bones are normal sutures.",
+   "mod": "CT 3D",
+   "credit": "Bloom AS et al., Clinical Practice and Cases in Emergency Medicine 2018, CC BY 4.0",
+   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965156/"
   },
   "cn3": {
    "src": "img/rad/cn3.jpg",
@@ -290,8 +283,7 @@ window.RIMGDATA = {
    "mca",
    "rmca_dwi",
    "rmca_dwiadc",
-   "pca",
-   "pca2"
+   "pca"
   ],
   "lm1s": [
    "lmca_dense",
@@ -309,8 +301,7 @@ window.RIMGDATA = {
    "basilar"
   ],
   "lpca": [
-   "pca",
-   "pca2"
+   "pca"
   ],
   "wall": [
    "wall"

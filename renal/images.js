@@ -10,15 +10,15 @@ export const IMG = {
  },
  "ain": {
   "src": "img/ain.jpg",
-  "cap": "Kidney biopsy in drug-induced interstitial nephritis: inflammatory cells in the interstitium around tubules (PAS)",
-  "credit": "Tsuyuki T et al., Internal Medicine, CC BY-NC-ND",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11671189"
+  "cap": "Kidney biopsy (PAS) in interstitial nephritis: inflammatory cells between the tubules and entering a tubule (arrow); the glomeruli are normal",
+  "credit": "Petek T et al., Journal of Medical Case Reports 2021, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8417986/"
  },
  "rhabdo": {
   "src": "img/rhabdo.jpg",
-  "cap": "Kidney biopsy: myoglobin-stained pigment casts in tubules after rhabdomyolysis",
-  "credit": "Gupta A et al., The Ulster medical journal 2021, CC BY-NC-SA 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8278949"
+  "cap": "Kidney biopsy after rhabdomyolysis: casts in the tubules stain brown for myoglobin (A, arrows), with granular casts (B) and electron microscopy (C)",
+  "credit": "Tuan JJ et al., Journal of Medical Case Reports 2022, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9795945/"
  },
  "staghorn": {
   "src": "img/staghorn.jpg",
@@ -34,9 +34,9 @@ export const IMG = {
  },
  "membranous": {
   "src": "img/membranous.jpg",
-  "cap": "CT: renal vein thrombosis (arrows), a complication of membranous nephropathy",
-  "credit": "Shimada Y et al., Internal medicine (Tokyo, Japan) 2017, CC BY-NC-ND",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5635304"
+  "cap": "Contrast CT: clot in the left renal vein (arrow), a complication of membranous nephropathy",
+  "credit": "Asleson L et al., Cureus 2022, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588280/"
  },
  "lupus": {
   "src": "img/lupus.jpg",
@@ -58,9 +58,9 @@ export const IMG = {
  },
  "ods": {
   "src": "img/ods.jpg",
-  "cap": "MRI FLAIR: osmotic demyelination with high signal in the central pons",
-  "credit": "Elimam N et al., International medical case reports journal 2025, CC BY-NC 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12318515"
+  "cap": "MRI (T2): osmotic demyelination, a bright trident shape in the central pons",
+  "credit": "Itagaki H et al., Cureus 2026, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13477632/"
  },
  "nephrocalc": {
   "src": "img/nephrocalc.jpg",
@@ -76,33 +76,33 @@ export const IMG = {
  },
  "rug": {
   "src": "img/rug.jpg",
-  "cap": "Retrograde urethrogram and cystogram: urethral distraction defect after pelvic fracture",
-  "credit": "Osama M et al., Asian journal of urology 2025, CC BY-NC-ND 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12744763"
+  "cap": "Urethrogram from above and below: gap in the posterior urethra after a pelvic injury",
+  "credit": "Goel A et al., Indian Journal of Urology : IJU : Journal of the Urological Society of India 2009, CC BY 2.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2779975/"
  },
  "rcc": {
   "src": "img/rcc.jpg",
-  "cap": "CT: clear cell renal cell carcinoma in the upper pole",
-  "credit": "Al-Zubi M et al., International journal of general medicine 2024, CC BY-NC 3.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11055518"
+  "cap": "Coronal CT: renal cell carcinoma, several tumors in the kidneys (arrow). This patient has von Hippel-Lindau disease",
+  "credit": "Ghabbani HM et al., Cureus 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11785519/"
  },
  "acs": {
   "src": "img/acs.jpg",
-  "cap": "CT: abdominal compartment syndrome after trauma (raised intra-abdominal pressure)",
-  "credit": "Im JY et al., Journal of the Korean Society of Radiology 2025, CC BY-NC 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11973108"
+  "cap": "CT: large necrotic collection around the pancreas that caused abdominal compartment syndrome",
+  "credit": "Iacob A et al., Journal of Clinical Medicine 2026, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12841695/"
  },
  "crrt": {
   "src": "img/crrt.jpg",
-  "cap": "A CRRT machine (Prismaflex) with circuit, filter and fluid bags",
-  "credit": "Conroy PB et al., The American journal of case reports 2025, CC BY-NC-ND",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12046175"
+  "cap": "A patient connected to a hemofiltration (CRRT) machine with its filter, circuit and fluid bags",
+  "credit": "Spronk PE et al., Journal of Medical Case Reports 2007, CC BY 2.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1914084/"
  },
  "avf": {
   "src": "img/avf.jpg",
-  "cap": "Creating a radiocephalic arteriovenous fistula: cephalic vein joined to the radial artery",
-  "credit": "Xiaohe W et al., Journal of vascular surgery cases and innovative techniques 2021, CC BY-NC-ND 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8556484"
+  "cap": "3D CT of an arteriovenous fistula in the left upper arm: the brachial artery joins the wide cephalic vein. The sac near the join is a pseudoaneurysm, a complication of needling",
+  "credit": "Murphy EA et al., Cardiovascular Engineering and Technology 2017, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5573761/"
  },
  "pd": {
   "src": "img/pd.jpg",
@@ -118,21 +118,21 @@ export const IMG = {
  },
  "transplant": {
   "src": "img/transplant.jpg",
-  "cap": "Kidney transplant biopsy: T cells infiltrating tubules in acute T cell-mediated rejection",
-  "credit": "Salcido-Ochoa F et al., World journal of transplantation 2017, CC BY-NC",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5573898"
+  "cap": "Kidney transplant biopsy (PAS): white cells inside the wall of a tubule (arrow), early T cell-mediated rejection",
+  "credit": "Matarneh AS et al., Clinical Case Reports 2024, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11066189/"
  },
  "stone_ct": {
   "src": "img/stone_ct.jpg",
-  "cap": "CT: proximal ureteric stone with staghorn calculus in the other kidney",
-  "credit": "Birowo P et al., Research and reports in urology 2020, CC BY-NC 3.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7399460"
+  "cap": "CT: stone in the upper right ureter",
+  "credit": "Ye H et al., Medicine 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12187317/"
  },
  "hydro_us": {
   "src": "img/hydro_us.jpg",
-  "cap": "Ultrasound: marked hydronephrosis, dilated pelvis and calyces with thinned cortex",
-  "credit": "AlMousa SS et al., The American journal of case reports 2025, CC BY-NC-ND",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12199684"
+  "cap": "Ultrasound: severe hydronephrosis of the right kidney",
+  "credit": "Liu VS et al., Cureus 2024, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11381129/"
  },
  "pyelo_ct": {
   "src": "img/pyelo_ct.jpg",
@@ -142,9 +142,9 @@ export const IMG = {
  },
  "emph": {
   "src": "img/emph.jpg",
-  "cap": "CT: emphysematous pyelonephritis, gas within the kidney (circled)",
-  "credit": "Komagamine J and Kano Y, European Journal of Case Reports in Internal Medicine, CC BY-NC-ND",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10783457"
+  "cap": "Coronal CT: emphysematous pyelonephritis, gas in the left kidney",
+  "credit": "Nasr AA et al., Iranian Red Crescent Medical Journal 2013, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3955493/"
  },
  "psgn": {
   "src": "img/psgn.jpg",
@@ -154,21 +154,21 @@ export const IMG = {
  },
  "ecg_hypok": {
   "src": "img/ecg_hypok.jpg",
-  "cap": "ECG: prominent U waves after shallow T waves in severe hypokalemia",
-  "credit": "Im D et al., JACC. Case reports 2025, CC BY-NC-ND 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12441573"
+  "cap": "ECG in severe hypokalemia: ST depression (blue), inverted T waves (green) and prominent U waves (red)",
+  "credit": "Kallistrou E et al., Cureus 2021, CC BY 3.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817551/"
  },
  "ras": {
   "src": "img/ras.jpg",
-  "cap": "CT angiogram: left renal artery stenosis",
-  "credit": "Vigneshwaran B et al., Journal of pharmacy & bioallied sciences 2025, CC BY-NC-SA 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11888725"
+  "cap": "CT angiogram: left renal artery stenosis (arrows) with a small left kidney",
+  "credit": "Sayed MA et al., Journal of Nephrology 2025, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12630290/"
  },
  "infarct": {
   "src": "img/infarct.jpg",
-  "cap": "Contrast CT: renal infarct with a preserved cortical rim (cortical rim sign)",
-  "credit": "Hedhli H et al., Urology case reports 2021, CC BY-NC-ND 4.0",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8219745"
+  "cap": "Contrast CT: wedge-shaped dark area in the right kidney (arrow), an acute renal infarct",
+  "credit": "Sultana SS et al., Cureus 2026, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13355877/"
  },
  "adpkd": {
   "src": "img/adpkd.jpg",
@@ -178,31 +178,31 @@ export const IMG = {
  },
  "hypercal": {
   "src": "img/hypercal.jpg",
-  "cap": "ECG: short QT interval in hypercalcemia",
-  "credit": "Kelwade JV et al., Indian journal of endocrinology and metabolism, CC BY-NC-SA",
-  "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5105587"
+  "cap": "ECG: short QT interval (green, QTc 296 ms) in hypercalcemia",
+  "credit": "Lizardo KC et al., Cureus 2026, CC BY 4.0",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12949651/"
  },
  "hrs": {"src": "img/hrs.jpg", "cap": "CT abdomen: cirrhosis with large-volume ascites, the setting of hepatorenal syndrome", "credit": "Sun GR et al., Case reports in medicine 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4468343"},
  "haematuria": {"src": "img/haematuria.jpg", "cap": "Surgery for clot retention: a distended bladder opened to evacuate clot", "credit": "Mukendi AM et al., Clinical case reports 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10160424"},
  "hypok_ecg": {"src": "img/hypok_ecg.jpg", "cap": "ECG in hypokalemia: ST depression, flat T waves, prominent U waves and a long QT(U)", "credit": "Thu Kyaw M et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"},
  "brain_oedema": {"src": "img/brain_oedema.jpg", "cap": "CT then MRI: diffuse cerebral edema from acute water intoxication and hyponatremia (day 1) resolving by days 4 and 9", "credit": "Takenouchi H et al., Frontiers in endocrinology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8960374"},
- "hyperna": {"src": "img/hyperna.jpg", "cap": "CT brain in acute hypernatremia: the brain shrinks from the skull as water leaves the cells (day 1 and day 3)", "credit": "Sakamoto A et al., Acute medicine & surgery 2020, CC BY-NC", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7438811"},
+ "hyperna": {"src": "img/hyperna.jpg", "cap": "CT venogram: clot in the superior sagittal sinus (arrow). Severe hypernatremia with dehydration can cause this; in this patient the clot had another cause", "credit": "Bekal S et al., Cureus 2023, CC BY 3.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10400017/"},
  "di": {"src": "img/di.jpg", "cap": "MRI in central diabetes insipidus: thickened pituitary stalk and loss of the posterior pituitary bright spot (circled)", "credit": "Partenope C et al., Frontiers in endocrinology 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10151784"},
- "hypocal_ecg": {"src": "img/hypocal_ecg.jpg", "cap": "ECG in severe hypocalcemia: long QT with ST changes that resolved after IV calcium", "credit": "Barbur MCM et al., Archive of clinical cases 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9066581"},
+ "hypocal_ecg": {"src": "img/hypocal_ecg.jpg", "cap": "ECG in hypocalcemia: long QT (QTc 482 ms)", "credit": "Qassim MJ et al., Cureus 2026, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13133585/"},
  "peakedT": {"src": "img/peakedT.jpg", "cap": "ECG in hyperkalemia: tall, peaked T waves (arrows)", "credit": "Gaba S et al., Cureus 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"},
  "metalk": {"src": "img/metalk.jpg", "cap": "Gastric outlet obstruction from pyloric stenosis on CT, contrast study and endoscopy: the cause of vomiting-induced metabolic alkalosis", "credit": "Hattori A et al., JGH open : an open access journal of gastroenterology and hepatology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7857292"},
- "siadh": {"src": "img/siadh.jpg", "cap": "CT chest: large right hilar and mediastinal mass with SIADH as the first sign of lung cancer", "credit": "Iyer P et al., Respiratory medicine case reports 2017, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5565784"},
- "bph": {"src": "img/bph.jpg", "cap": "Ultrasound: enlarged prostate median lobe bulging into the bladder (intravesical prostatic protrusion)", "credit": "Thekumpadam Puthenveetil R et al., Asian journal of urology 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5730744"},
- "pericardial": {"src": "img/pericardial.jpg", "cap": "Echocardiogram (apical 4-chamber): large circumferential pericardial effusion (arrowheads); in uremia, look for this when a rub or hypotension appears", "credit": "Penaherrera CA et al., JCEM case reports 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12596697"},
- "papnec": {"src": "img/papnec.jpg", "cap": "CT urography: blunted calyx where a papilla has sloughed (arrow), papillary necrosis", "credit": "Khan U et al., Journal of community hospital internal medicine perspectives 2014, CC BY-NC-ND", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4246147"},
+ "siadh": {"src": "img/siadh.jpg", "cap": "CT chest: small cell lung cancer at the right hilum (arrow). This tumor is the classic cause of SIADH", "credit": "Malik J et al., Cureus 2025, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277093/"},
+ "bph": {"src": "img/bph.jpg", "cap": "MRI: giant prostate median lobe bulging up into the bladder", "credit": "Duijn M et al., Urology Case Reports 2022, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9272338/"},
+ "pericardial": {"src": "img/pericardial.jpg", "cap": "Echocardiogram: pericardial effusion all around the heart; in uremia, look for this when a rub or hypotension appears", "credit": "Hijam D et al., Cureus 2024, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11128089/"},
+ "papnec": {"src": "img/papnec.jpg", "cap": "Left retrograde pyelogram: filling defects at the ends of the calyces (arrows, \"lobster claw\" sign), papillary necrosis", "credit": "Tallai B et al., Case Reports in Urology 2021, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7805526/"},
  "abscess": {"src": "img/abscess.jpg", "cap": "CT: right perinephric abscess (arrow)", "credit": "Mehta K et al., Cureus 2024, CC BY 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11070210"},
- "myeloma": {"src": "img/myeloma.jpg", "cap": "Kidney biopsy: tubules dilated and filled with fractured, glassy light-chain casts (myeloma cast nephropathy)", "credit": "Subramanian KS et al., Indian journal of nephrology 2022, CC BY-NC-SA 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9872925"},
+ "myeloma": {"src": "img/myeloma.jpg", "cap": "Kidney biopsy (PAS): pale, fractured light-chain casts in the tubules (black arrow) with inflammation beside them (green arrow), myeloma cast nephropathy", "credit": "Memon W et al., Cureus 2021, CC BY 3.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8118091/"},
  "iga": {"src": "img/iga.jpg", "cap": "Immunofluorescence: IgA deposits in the mesangium, IgA nephropathy", "credit": "Khan M et al., Medicine 2025, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12746982"},
  "cholemb": {"src": "img/cholemb.jpg", "cap": "Kidney biopsy: interlobular artery blocked by cholesterol clefts and giant cells (cholesterol emboli)", "credit": "Strimaitis BJ et al., Kidney medicine 2025, CC BY 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12593602"},
- "sclero": {"src": "img/sclero.jpg", "cap": "Kidney biopsy in thrombotic microangiopathy: arteries almost closed by fibrointimal thickening, as in scleroderma renal crisis", "credit": "Hanna RM et al., SAGE open medical case reports 2020, CC BY-NC 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7443985"},
+ "sclero": {"src": "img/sclero.jpg", "cap": "Kidney biopsy in scleroderma renal crisis (H&E): \"onion skin\" thickening narrows the arterioles", "credit": "Shanmugam VK et al., International Journal of Rheumatology 2010, CC BY 3.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2933853/"},
  "bk": {"src": "img/bk.jpg", "cap": "Transplant biopsy: SV40 staining in tubular cell nuclei, BK polyomavirus nephropathy", "credit": "Gouvêa ALF et al., Journal of medical case reports 2017, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5442665"},
- "malobs": {"src": "img/malobs.jpg", "cap": "CT: bilateral hydronephrosis from a cervical mass compressing both ureters", "credit": "Krasnokutsky MK et al., MedPix Images, open access (CC license)", "page": "https://medpix.nlm.nih.gov/"},
- "salicyl": {"src": "img/salicyl.jpg", "cap": "Abdominal imaging: density in the stomach suspicious for an aspirin bezoar (arrow), which prolongs absorption", "credit": "Akshintala D et al., Journal of community hospital internal medicine perspectives 2018, CC BY-NC 4.0", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6292349"}
+ "malobs": {"src": "img/malobs.jpg", "cap": "Coronal CT: hydronephrosis on both sides, as when a pelvic tumor blocks both ureters", "credit": "Raza RA et al., Cureus 2025, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12313310/"},
+ "salicyl": {"src": "img/salicyl.jpg", "cap": "X-ray: a clump of tablets (pharmacobezoar) in the stomach. Aspirin can form one too, which prolongs absorption; these tablets were another drug", "credit": "von Düring S et al., Journal of Medical Case Reports 2019, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391823/"}
 };
 export function imgFig(k) {
   const m = IMG[k]; if (!m) return '';
