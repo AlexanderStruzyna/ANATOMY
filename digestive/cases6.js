@@ -140,7 +140,7 @@ export const MORE6 = [
     pearl:'In a preterm baby, a new swollen belly plus blood in the stool stops the feeds before the X-ray is back.',
     tx:{steps:[['npo'], ['ngt'], ['axr'], ['abx'], ['fluids'], ['tpn']], harm:{feed:'Feeds are the fuel: they must stop.', lopera:'It slows a dying bowel and hides the course.', nsaid:'NSAIDs (indomethacin, ibuprofen) reduce gut blood flow and are linked with perforation.'}}},
 
-  {id:'bilatresia', sc:{s:['gallstone'], k:'obstruct', tx:0}, g:GROUP6, n:'Still yellow at 5 weeks with pale stools: biliary atresia', sum:'A thriving baby with jaundice, white stools and a clock that runs out at about 60 days.',
+  {id:'bilatresia', sc:{s:[], k:'obstruct', tx:0, p:{title:'The bile ducts outside the liver scar shut, so bile cannot leave', lb:['Scarred, solid duct where the channel should be', 'Bile backs up and scars the liver from within']}}, g:GROUP6, n:'Still yellow at 5 weeks with pale stools: biliary atresia', sum:'A thriving baby with jaundice, white stools and a clock that runs out at about 60 days.',
     story:'5-week-old girl is breastfed and gaining weight. Her skin is still yellow and everyone has said it is breast milk jaundice. The diapers show clay-colored stools and dark urine. The liver edge is firm. Total bilirubin 9.2 mg/dL, direct 6.1. GGT 640. Ultrasound: no gallbladder seen.',
     v:v({hr:142, sbp:80, dbp:46, rr:38}), g2:{hr:136, sbp:82}, lab:{Bili:'9.2 mg/dL (direct 6.1)', GGT:'640 U/L', ALT:'118 U/L', Alb:'3.4 g/dL', INR:'1.3'},
     org:{liv:{uC:0.45}, gb:{uSc:0.45}}, jaund:0.6, view:'gb', hl:['Gallbladder'], keys:['Common bile duct', 'Common hepatic duct', 'Right hepatic duct', 'Left hepatic duct'], img:'',

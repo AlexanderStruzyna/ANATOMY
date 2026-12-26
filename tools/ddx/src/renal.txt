@@ -4,7 +4,7 @@
 @ renal: prerenal atn contrast vanc gentatn acyclo
 @ blood: aki_pre atn
 @ digestive: gastroaki
-- Prerenal | Low urine sodium (under 20 mmol/L), FENa under 1% (FEurea under 35% on diuretics), bland sediment, BUN to creatinine over 20, quick recovery with fluid.
+- Prerenal | Low urine sodium (under 20 mEq/L), FENa under 1% (FEurea under 35% on diuretics), bland sediment, BUN to creatinine over 20, quick recovery with fluid.
 - Acute tubular necrosis | Muddy brown granular casts, FENa over 2%, after shock, sepsis or a toxin; does not respond to fluid.
 - !Obstruction | Hydronephrosis on ultrasound or a big bladder on bladder scan; always exclude.
 - Acute interstitial nephritis | New drug (penicillins, PPIs, NSAIDs), rash, fever, white cell casts, eosinophils.
@@ -47,7 +47,7 @@
 - Obstruction | Hydronephrosis on ultrasound or a big bladder.
 - Contrast or drug injury | Recent contrast or new ACE inhibitor.
 = Worsening kidney function in decompensated heart failure from venous congestion and low output, which improves with decongestion (natriuresis) rather than fluid.
-* Check spot urine sodium 2 hours after a loop diuretic: under 50 to 70 mmol/L means the dose is too low.
+* Check spot urine sodium 2 hours after a loop diuretic: under 50 to 70 mEq/L means the dose is too low.
 
 ## acs | Abdominal compartment syndrome
 @ renal: acs
@@ -155,9 +155,9 @@
 - Euvolemic (SIADH) | Urine osmolality over 100 and sodium over 30 with normal volume; exclude hypothyroidism and adrenal insufficiency.
 - Hypervolemic | Heart failure, cirrhosis, kidney failure with edema.
 - Low solute intake (beer potomania, tea and toast) | Urine osmolality under 100; very high risk of overcorrection.
-- Pseudohyponatremia or hyperglycemia | Normal measured osmolality (lipids, protein) or high glucose (add 1.6 to 2.4 mmol/L per 100 mg/dL glucose).
+- Pseudohyponatremia or hyperglycemia | Normal measured osmolality (lipids, protein) or high glucose (add 1.6 to 2.4 mEq/L per 100 mg/dL glucose).
 = Low serum osmolality with urine osmolality, urine sodium and volume status sorting the cause.
-* Severe symptoms (seizure, coma): 100 to 150 mL of 3% saline bolus, repeat up to twice, aiming for a 4 to 6 mmol/L rise. Limit: no more than 8 mmol/L in 24 hours in high-risk patients and no more than 10 to 12 in others (8 is a safe target for everyone).
+* Severe symptoms (seizure, coma): 100 to 150 mL of 3% saline bolus, repeat up to twice, aiming for a 4 to 6 mEq/L rise. Limit: no more than 8 mEq/L in 24 hours in high-risk patients and no more than 10 to 12 in others (8 is a safe target for everyone).
 
 ## hypernat | Hypernatremia and diabetes insipidus
 @ renal: hyperna cdi lithium
@@ -168,8 +168,8 @@
 - Nephrogenic diabetes insipidus | Dilute urine that does not respond to desmopressin (lithium, high calcium, low potassium).
 - Osmotic diuresis | High glucose or urea; urine osmolality near plasma.
 - Salt gain | Hypertonic saline or bicarbonate.
-= Sodium over 145 mmol/L with urine volume and osmolality and a desmopressin trial telling the cause.
-* Lower chronic hypernatremia by no more than 10 mmol/L a day.
+= Sodium over 145 mEq/L with urine volume and osmolality and a desmopressin trial telling the cause.
+* Lower chronic hypernatremia by no more than 10 mEq/L a day.
 
 ## hypocal | Hypocalcemia
 @ renal: hypocal
@@ -194,10 +194,10 @@
 
 ## dka-k | DKA with low potassium
 @ renal: dkaK
-- Normal-potassium DKA | Potassium 3.5 to 5.0 mmol/L; insulin can start with potassium in the fluids.
+- Normal-potassium DKA | Potassium 3.5 to 5.0 mEq/L; insulin can start with potassium in the fluids.
 - HHS | Glucose over 600 mg/dL, little ketosis, very high osmolality.
 - Alcoholic ketoacidosis | Glucose normal or low.
-= DKA with potassium under 3.5 mmol/L: hold insulin and give potassium first, because insulin drives potassium into cells and can cause arrhythmias.
+= DKA with potassium under 3.5 mEq/L: hold insulin and give potassium first, because insulin drives potassium into cells and can cause arrhythmias.
 
 ## nagma | Normal anion gap metabolic acidosis
 @ renal: nagma rta1 rta4 fanconi
@@ -212,7 +212,7 @@
 ## alkalosis | Metabolic alkalosis
 @ renal: metalk gitelman
 @ blood: vomit
-- Vomiting or NG suction | Urine chloride under 20 mmol/L (saline responsive).
+- Vomiting or NG suction | Urine chloride under 20 mEq/L (saline responsive).
 - Diuretics | Urine chloride high while on the drug, low after.
 - Hyperaldosteronism | Hypertension, low potassium, urine chloride high.
 - Bartter or Gitelman | Normal BP, high urine chloride; Gitelman has low urine calcium and low magnesium.

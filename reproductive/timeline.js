@@ -220,9 +220,9 @@ function bar(on, s, i, n) {
       <button class="btn sm" data-a="cell" aria-label="Close-up of the cells">🔬</button><button class="btn sm" data-a="min" aria-label="Fold the step text">–</button><button class="btn sm" data-a="x" aria-label="Close the step bar">✕</button></div>
       <div class="tbb"><div class="tbbr"></div><b class="tbhd"></b><p class="tbd"></p><p class="tbw small"></p></div>`;
     $('#stage').appendChild(b);
-    b.querySelector('[data-a=prev]').onclick = () => { pause(); go(Math.max(0, cur.i - 1)); };
-    b.querySelector('[data-a=next]').onclick = () => { pause(); if (cur.i >= stages().length - 1) return stop(); go(cur.i + 1); };
-    b.querySelector('[data-a=play]').onclick = () => playT ? pause() : play();
+    b.querySelector('[data-a=prev]').onclick = () => { if (!cur) return; pause(); go(Math.max(0, cur.i - 1)); };
+    b.querySelector('[data-a=next]').onclick = () => { if (!cur) return; pause(); if (cur.i >= stages().length - 1) return stop(); go(cur.i + 1); };
+    b.querySelector('[data-a=play]').onclick = () => { if (!cur) return; playT ? pause() : play(); };
     b.querySelector('[data-a=min]').onclick = () => { b.classList.toggle('min'); b.querySelector('[data-a=min]').textContent = b.classList.contains('min') ? '+' : '–'; };
     b.querySelector('[data-a=x]').onclick = () => { try { window.CWSPLIT && window.CWSPLIT.unpin('pin'); } catch (e) {} pause(); FX.clear(); b.classList.remove('on'); document.body.classList.remove('tlon'); cellOff(); };
     b.querySelector('[data-a=cell]').onclick = () => { const id = b.dataset.cell; if (id && window.CellView) CellView.open(id); };

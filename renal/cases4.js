@@ -46,7 +46,7 @@ CASES.push(
 
   {id:'ckdmbd', g:'CKD, dialysis and transplant', n:'Itchy, aching bones on dialysis: high phosphate and secondary hyperparathyroidism', sum:'CKD mineral and bone disorder: phosphate up, calcium down, PTH very high.',
     story:'61-year-old man (bus dispatcher) on hemodialysis for 4 years, missing some sessions and not taking binders with meals. Severe itch, aching bones, red eyes. Phosphate 8.0 mg/dL, calcium 8.2 mg/dL, PTH 1,450 pg/mL (about 20 times normal).',
-    v:{hr:82, sbp:164, dbp:90}, lab:{phos:8.0, ca:8.2, cr:8.4, bun:62, k:5.4, hco3:20, hgb:9.6}, p:{gfrB:6, gfrT:1, phosLoad:1, dx:'normal', dial:null},
+    v:{hr:82, sbp:164, dbp:90}, lab:{phos:8.0, ca:8.2, cr:8.4, bun:62, k:5.4, hco3:20, hgb:9.6}, p:{gfrB:6, gfrT:1, phosLoad:0.2, dx:'normal', dial:null},
     vis:{kid:{side:'both', shrink:0.7, scar:0.8}}, level:'body', focus:'kidR', img:'ckd_us',
     find:['Failing kidneys excrete less phosphate and make less active vitamin D (calcitriol); FGF-23 rises, calcium falls and the parathyroids grow', 'Very high PTH drains calcium from bone (renal osteodystrophy) while calcium phosphate deposits in vessels, heart valves and skin (calciphylaxis risk)', 'Itch, bone pain, fractures, red eyes from calcium in the conjunctiva'],
     dx:['Calcium, phosphate, PTH, alkaline phosphatase, 25-OH vitamin D; lateral abdominal X-ray for vascular calcification'],
