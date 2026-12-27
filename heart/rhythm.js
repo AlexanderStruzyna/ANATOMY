@@ -47,7 +47,7 @@ const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, 
 const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
 const AVR_ST = nrm([-0.7, 0.6, 0]), DEW_ST = nrm([0.25, -0.35, 0.9]), DEW_T = nrm([0.2, -0.2, 0.95]);
 const F_AF = nrm([-0.3, -0.5, 0.8]), F_FL = nrm([0.1, 0.9, 0.45]);
-const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nrm([-0.55, 0.62, 0.7]), W_PVC = nrm([0.3, -0.85, -0.55]), W_ESC = nrm([0.6, -0.25, -0.7]);
+const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nrm([-0.55, 0.62, 0.7]), W_PVC = nrm([0.3, -0.85, -0.55]), W_ESC = nrm([0.6, -0.25, -0.7]), W_FASC = nrm([0.3, 0.8, 0.55]);
 // ST vectors: injury current points toward the injured wall, so leads facing it show elevation and opposite leads depression
 export const ST_SETS = {
   lad:{v:nrm([0.35, 0.15, 0.92]), m:0.34, name:'anterior (proximal LAD)'},
@@ -139,7 +139,7 @@ export class Engine {
     if (r === 'vt' || r === 'tdp' || r === 'pmvt') {
       if (r === 'vt' && this.nextP < this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 85; return; }
       const poly = r !== 'vt';
-      push({q:this.nextBeat, wide:true, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); this.nextP = this.nextBeat + 1; return;
+      push({q:this.nextBeat, wide:true, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : this.mods.rvot || this.mods.fasc ? 0.72 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); this.nextP = this.nextBeat + 1; return;
     }
     let pr = 0.16, q = this.nextBeat, hasP = true, drop = false, wide = false, stroke = 1, pace = 0;
     let next = rr + jit();
@@ -298,9 +298,10 @@ export class Engine {
     if (b.tdp && b.ax != null) { if (x < 0.24) add([Math.cos(b.ax), -Math.sin(b.ax) * 0.9, 0.6 * Math.sin(b.ax * 1.7)], 1.15 * b.am * Math.sin(2 * Math.PI * x / 0.24)); return; }   // ischaemic polymorphic VT: a new axis every beat, no spindle
     if (b.tdp) { const ph = t * 0.9, env = 0.35 + 0.75 * Math.abs(Math.sin(t * 1.3));
       if (x < 0.26) add([Math.cos(ph), -Math.sin(ph) * 0.9, 0.5 * Math.cos(ph * 0.7)], 1.2 * env * Math.sin(2 * Math.PI * x / 0.26)); return; }
-    const u = b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? W_VT : r === 'pvc' ? W_PVC : W_ESC;
+    const u = b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? (m.rvot ? W_PVC : m.fasc ? W_FASC : W_VT) : r === 'pvc' ? W_PVC : W_ESC;
     if (m.sine && !b.pace) { if (x < 0.5) add(u, 1.0 * Math.sin(2 * Math.PI * x / 0.5) * (x < 0.5 ? 1 : 0)); return; }
-    const s = m.wideQRS && !b.pace ? 1.25 : 1;
+    const s = m.wideQRS && !b.pace ? 1.25 : m.fasc ? 0.78 : 1;
+    if (m.retroP) add(P_RETRO, 0.16 * g(x, 0.21, 0.018));      // the paced beat travels back up through the AV node
     add(u, amp * 1.35 * (g(x, 0.06 * s, 0.03 * s) + 0.5 * g(x, 0.105 * s, 0.022 * s)));
     add(u, -0.4 * g(x, qt * 0.95, 0.07));                       // discordant T wave
   }
