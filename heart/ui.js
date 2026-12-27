@@ -1,26 +1,26 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=384';
-import * as LES from './lesion3d.js?v=536';
-import * as __C from './core.js?v=384'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=384';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=563';
+import * as LES from './lesion3d.js?v=563';
+import * as __C from './core.js?v=563'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=563';
 import {RX, DX} from './explain.js?v=384';
-import {SCEN, GROUPS} from './scen.js?v=536';
-import {PT} from './patients.js?v=536';
+import {SCEN, GROUPS} from './scen.js?v=563';
+import {PT} from './patients.js?v=563';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=536';
-import * as DV2 from './devices2.js?v=536';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=536';
-import * as FLOW from './flow.js?v=536';
+import * as EX from './extras.js?v=563';
+import * as DV2 from './devices2.js?v=563';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=563';
+import * as FLOW from './flow.js?v=563';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=384';
 import {IMG} from './images.js?v=477';
-import {STUDY} from './study.js?v=403';
-import * as L3 from './leads3d.js?v=384';
+import {STUDY} from './study.js?v=563';
+import * as L3 from './leads3d.js?v=563';
 import {PEARL, together} from './pearls.js?v=384';
-import {LEADDIR, leadOf} from './rhythm.js?v=384';
+import {LEADDIR, leadOf} from './rhythm.js?v=563';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=384';
-import * as CL from './clot.js?v=536';
+import * as CL from './clot.js?v=563';
 import * as HS from './sounds.js?v=403';
 import * as DRP from './drips.js?v=384';
 
@@ -92,7 +92,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=384').then(m => m.on('error', showErr));
+import('./core.js?v=563').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -148,11 +148,16 @@ import('./core.js?v=384').then(m => m.on('error', showErr));
   LES.build(cutDefs()['4ch']); setTimeout(warm, 1500);
   // nerves, outer vessels and lymph nodes around the heart stay out of cutaways and case views (their switch brings them back)
   window.__X3D.hideGroups = g => S.cut.on || walking() ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
-  window.__ex = EX; window.__sim = {setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, goPart:n => goPart(n), restore, shock, FLOW, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+  window.__ex = EX; window.__sim = {setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
-    get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:n => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
+    get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:(n, live) => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); if (live) { const mm = eng.mech(eng.t); mm.sys = mm.open > 0; flowStep(1 / 60, mm); } } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
 
+// which computed flow fits this heart: a leaking valve wins over a narrow one, because it changes the path of the blood
+function flowKind(v) { const o = eng.mods || {}, A = S.aortic || {};
+  return {L:v.mr || o.mr ? 'mr' : (A.regurg || 0) > 0.3 ? 'ar' : U.uMSt.value > 0.4 ? 'ms' : (A.stenosis || 0) > 0.4 ? 'as' : 'normal', R:o.tr || v.tr ? 'tr' : 'normal'}; }
+function flowStep(sdt, m) { if (!FLOW.isOn()) return; const v = lastState?.vis || {}, vt = eng.vit || {}, sv = vt.co && eng.hr ? vt.co * 1000 / eng.hr : 70;
+  FLOW.update(sdt, m, Object.assign({eng, stroke:Math.max(0.3, Math.min(1.3, sv / 70)), still:['vf', 'asys', 'pea'].includes(eng.rhythm)}, flowKind(v))); }
 // smooth transitions of the visible disease state
 const T = {inf:[0,0,0,0], kin:[1,1,1,1], dil:[0,0,0,0], eff:0, col:0, rvd:0, sept:0, qa:0, qv:0, swing:0, pe:0};
 let target = JSON.parse(JSON.stringify(T));
@@ -178,7 +183,7 @@ function frame(sdt, dt) {
   if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null, dt);
   live12Frame(); HS.tick(eng, playing, speed); if (LS.open) listenFrame();
   { const dv = new Set([...(lastState?.dev || []), ...devShown]); LES.frame(sdt, dt, {asd:dv.has('asd'), vsd:dv.has('vsd'), occ:dv.has('asdocc'), clot:cur?.id === 'asd', V:m.V}); }
-  if (FLOW.isOn()) { const v = lastState?.vis || {}, ci = eng.vit.ci ?? 2.8; FLOW.update(sdt, m, {stroke:Math.max(0.2, Math.min(1.2, ci / 2.8)), mr:!!(v.mr || eng.mods.mr), vsd:!!v.vsd, still:['vf', 'asys', 'pea'].includes(eng.rhythm)}); }
+  flowStep(sdt, m);
   tick(dt);
   EX.drawLabels(labelsOn);
   if (mon) mon.draw(sdt);
@@ -186,7 +191,7 @@ function frame(sdt, dt) {
 
 // ---------------------------------------------------------------- views and cutaways
 function cutDefs() {
-  const L = k => new THREE.Vector3(...S.lmk[k]), apex = L('apex'), mv = L('aL'), tv = L('aR'), av = L('AV'), avc = L('avc');
+  const L = k => new THREE.Vector3(...S.lmk[k]), apex = L('apex'), mv = L('aL'), tv = L('aR'), avc = L('avc'), avn = L('AVn').normalize(), av = new THREE.Vector3(...S.lmk.root.c).addScaledVector(avn, 1.2);
   const ax = avc.clone().sub(apex).normalize();
   const planeThrough = (a, b, c, wantCam) => { const n = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a)).normalize(); if (n.dot(wantCam) > 0) n.negate(); return {n, p:a.clone().add(b).add(c).divideScalar(3)}; };
   return {
@@ -194,6 +199,7 @@ function cutDefs() {
     lax:Object.assign(planeThrough(apex, mv, av, new THREE.Vector3(1, 0.1, 0.3)), {label:'Long axis (LVOT)', tip:'LV inflow and outflow: mitral valve, LV outflow tract and aortic valve, like the parasternal long-axis view.'}),
     sax:{n:ax.clone().negate(), p:apex.clone().lerp(avc, 0.5), label:'Short axis', tip:'A ring of LV muscle with the papillary muscles, and the crescent-shaped RV beside it. Slide to move from base to apex.'},
     valve:{n:L('avn').negate(), p:avc.clone().addScaledVector(L('avn'), 0.7), label:'Valve plane', tip:'The atria removed: look down on the tricuspid and mitral valves from above.'},
+    aov:{n:avn.clone().negate(), p:av.clone().addScaledVector(avn, 0.72), label:'Aortic valve', tip:'The aorta cut across just above its valve: look down on the three cusps as they open and close. They hang like pockets, and the coronary arteries leave from the sinuses behind two of them.'},
     open:{n:new THREE.Vector3(0, 0, -1), p:new THREE.Vector3(0, 0, 0.9), label:'Open front', tip:'A coronal cut through the front of the heart.'},
     axial:{n:new THREE.Vector3(0, 1, 0), p:new THREE.Vector3(0, -0.6, 0), label:'CT axial', tip:'A horizontal slice seen from the feet, as on CT. Slide to scroll up and down.'},
   };
@@ -217,7 +223,7 @@ function goView(k) {
   $('#cutd').value = 0; $('#cutname').textContent = cd.label + ' depth'; $('#cutrow').classList.add('on');
   const camDir = cd.cam ? cd.cam.clone() : cd.n.clone().negate(); if (k === 'axial') camDir.set(0, -1, 0.02);
   const centre = cd.p.clone().addScaledVector(cd.n, -cd.n.dot(cd.p) - d);
-  const zf = {sax:0.56, valve:0.7, axial:0.75, '4ch':0.66, lax:0.7}[k] || 1.0; flyTo(centre, camDir, defaultDist() * (get().camera.aspect < 0.8 ? Math.max(zf, 0.95) * 1.08 : zf));
+  const zf = {sax:0.56, aov:0.34, valve:0.7, axial:0.75, '4ch':0.66, lax:0.7}[k] || 1.0; flyTo(centre, camDir, defaultDist() * (get().camera.aspect < 0.8 ? (k === 'aov' ? 0.5 : Math.max(zf, 0.95) * 1.08) : zf));
   chip(cd.tip);
 }
 function chip(extra) { const c = cur ? cur.title : ''; $('#chip').textContent = c; $('#chip').title = extra || ''; }
@@ -275,8 +281,16 @@ function phaseHud(m) {
   let h = $('#phase'); if (!h) { h = el('div', {id:'phase'}); $('#stage').append(h); }
   const sys = m.V > 0.3, ej = m.open > 0.05, A = U.uAVo.value > 0.5;
   const ph = ej ? 'Systole: ejection' : sys ? 'Systole: isovolumic contraction' : m.A > 0.2 ? 'Diastole: atrial kick' : 'Diastole: filling';
-  h.innerHTML = `<b>${ph}</b><br><span class="${A ? 'op' : 'cl'}">Tricuspid and mitral ${A ? 'OPEN' : 'closed'}</span><br><span class="${ej ? 'op' : 'cl'}">Pulmonary and aortic ${ej ? 'OPEN' : 'closed'}</span>`;
+  let p = h.querySelector('.php'); if (!p) { p = el('div', {class:'php'}); const row = el('div', {class:'phl', role:'group', 'aria-label':'How to show the blood'}); h.append(p, row, el('div', {class:'phk'}));
+    for (const [k, n] of FLOW.LOOKS) row.append(el('button', {class:'btn', 'data-fl':k, 'aria-pressed':FLOW.getLook() === k ? 'true' : 'false', on:{click:() => flowLook(k)}}, n)); flowKey(); }
+  const html = `<b>${ph}</b><br><span class="${A ? 'op' : 'cl'}">Tricuspid and mitral ${A ? 'OPEN' : 'closed'}</span><br><span class="${ej ? 'op' : 'cl'}">Pulmonary and aortic ${ej ? 'OPEN' : 'closed'}</span>`;
+  if (p.dataset.h !== html) { p.dataset.h = html; p.innerHTML = html; }
 }
+// cells, speed colors, or color Doppler painted on the cut face (needs a cut, so it opens the four-chamber one)
+function flowLook(k) { FLOW.setLook(k); if (k === 'slice' && (!S.cut.on || S.see)) { if (S.see) toggleSee(false); goView('4ch'); }
+  document.querySelectorAll('#phase [data-fl]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fl === k)); flowKey(); }
+function flowKey() { const h = document.querySelector('#phase .phk'); if (!h) return; const k = FLOW.getLook();
+  h.innerHTML = k === 'speed' ? '<i style="background:linear-gradient(90deg,#2346b8,#2f9fd6,#3fcf7a,#f2d53c,#f07a2a,#fff)"></i><span>slow</span><span>100</span><span>300 cm/s</span>' : k === 'slice' ? '<i style="background:linear-gradient(90deg,#5ad9ff,#000d80,#0a0305,#730000,#ffcc26)"></i><span>away from apex</span><span>toward apex</span>' : '<em style="color:#8fa6ff">blue: low oxygen</em> <em style="color:#ff8f86">red: full of oxygen</em>'; }
 function showAllDev(list) { EX.showDev(list); DV2.show(list); }
 function setFlow(on, quiet) { FLOW.setOn(on); $('#bflow').setAttribute('aria-pressed', on); if (on && !S.see && !S.cut.on) toggleSee(true); const h = $('#phase'); if (h) h.style.display = on ? '' : 'none';
   if (on && !quiet) explain({title:'Blood flow', what:'Blue cells carry deoxygenated blood from the venae cavae through the right atrium, across the tricuspid valve into the right ventricle and out through the pulmonary valve to the lungs. Red cells return from the lungs through the pulmonary veins into the left atrium, across the mitral valve into the left ventricle and out through the aortic valve. Valves open passively when the pressure behind them is higher and snap shut when it reverses.', look:['Diastole: the tricuspid and mitral valves swing open into the ventricles and blood pours in; the atrial kick tops up filling at the end', 'Systole: the AV valves slam shut (S1), then the pulmonary and aortic valves open and blood is ejected', 'End of ejection: the semilunar valves close (S2)', 'The box in the corner of the heart view shows the phase and which valves are open'], sugg:{view:'4ch', see:false, slow:true, label:'four-chamber cut at half speed'}}); }
@@ -325,6 +339,39 @@ function clearForNewCase() {
 
 window.__simCases = () => SCEN.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 // case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and changes its fields while it is open
+// A still of the 3D heart as it is now, cut in view k, for the case builder: {cv, at: {part: [x, y]}} with x and y from 0 to 1.
+// The picture on screen is put back before the next frame, so nothing flickers.
+let snapRT = null;
+function snap(k, W, H, parts) {
+  // a still of the heart as it is now, in cut or view k, W x H pixels whatever size the 3D view has on screen. It is drawn into its own
+  // buffer, marked like a headset buffer so three.js gives it the same tone mapping and color space as the screen
+  const cd = cutDefs()[k], {renderer, scene, camera, controls} = get(); if (!renderer.capabilities.isWebGL2) return null;
+  const was = {p:camera.position.clone(), t:controls.target.clone(), q:camera.quaternion.clone(), on:S.cut.on, n:S.cut.n.clone(), d:S.cut.d, name:S.cut.name, see:S.see, f:!!focusSpr?.visible,
+    asp:camera.aspect, vw:camera.view && {...camera.view}};
+  const out = document.createElement('canvas'), at = {}, hid = []; out.width = W; out.height = H;
+  if (!snapRT || snapRT.width !== W || snapRT.height !== H) { snapRT && snapRT.dispose(); snapRT = new THREE.WebGLRenderTarget(W, H, {samples:4, depthBuffer:true, stencilBuffer:true});
+    renderer.setRenderTarget(snapRT); renderer.setRenderTarget(null); snapRT.texture.colorSpace = THREE.SRGBColorSpace; snapRT.isXRRenderTarget = true; }
+  try {
+    U.uInf.value.set(...target.inf); U.uKin.value.set(...target.kin); U.uDil.value.set(...target.dil); for (const [u, t] of [['uEff', 'eff'], ['uCol', 'col'], ['uRVd', 'rvd'], ['uSept', 'sept']]) U[u].value = target[t];
+    if (focusSpr) focusSpr.visible = false; S.see = false; let c = new THREE.Vector3(0, 0.9, 0), dir, tall = 13.5;
+    if (cd) { const d = -cd.n.dot(cd.p); setCut(true, cd.n, d, cd.label); defectFrame(); dir = cd.cam ? cd.cam.clone() : cd.n.clone().negate(); if (k === 'axial') dir.set(0, -1, 0.02); c = cd.p.clone(); tall = {sax:9.6, aov:5.6, valve:10.5, axial:12, '4ch':12.6, lax:13.4, open:13}[k] || 12; }
+    else { setCut(false); dir = new THREE.Vector3(...(VIEWS[k] || VIEWS.front).dir); tall = 15; }
+    camera.clearViewOffset(); camera.aspect = W / H; camera.updateProjectionMatrix();
+    const dist = tall / 2 / Math.tan(camera.fov * Math.PI / 360) * (1 + 0.08 * (target.eff || 0));
+    stopFly(); camera.position.copy(c).addScaledVector(dir.normalize(), dist); camera.lookAt(c); camera.updateMatrixWorld(); aimLight(c);
+    scene.traverse(o => { if (o.isMesh && o.visible && o.material && o.material.userData && o.material.userData.alOrig) { o.visible = false; hid.push(o); } });   // loose blood cells of a flow animation
+    renderer.setRenderTarget(snapRT); renderer.render(scene, camera); const px = new Uint8Array(W * H * 4); renderer.readRenderTargetPixels(snapRT, 0, 0, W, H, px); renderer.setRenderTarget(null);
+    const g = out.getContext('2d'), im = g.createImageData(W, H); let lit = 0; for (let y = 0; y < H; y++) im.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+    for (let i = 3; i < im.data.length; i += 4) im.data[i] = 255; for (let i = 0; i < im.data.length; i += 4001 * 4) lit += im.data[i]; if (!lit) return null;   // nothing was drawn
+    g.putImageData(im, 0, 0);
+    for (const q of parts || []) { let p = Array.isArray(q) ? new THREE.Vector3(...q) : focusPos(q); if (!p) continue; if (cd) { const d = S.cut.n.dot(p) + S.cut.d; p = p.clone().addScaledVector(S.cut.n, Math.max(0, 0.1 - d)); }
+      p = p.project(camera); const x = (p.x + 1) / 2, y = (1 - p.y) / 2; if (x > 0.03 && x < 0.97 && y > 0.04 && y < 0.96) at[q] = [x, y]; }
+  } finally {
+    for (const o of hid) o.visible = true; renderer.setRenderTarget(null); camera.aspect = was.asp; if (was.vw && was.vw.enabled) camera.setViewOffset(was.vw.fullWidth, was.vw.fullHeight, was.vw.offsetX, was.vw.offsetY, was.vw.width, was.vw.height); camera.updateProjectionMatrix();
+    S.see = was.see; setCut(was.on, was.n, was.d, was.name); camera.position.copy(was.p); controls.target.copy(was.t); camera.quaternion.copy(was.q); camera.updateMatrixWorld(); if (focusSpr) focusSpr.visible = was.f; frame(0, 0);
+    renderer.render(scene, camera); }
+  return {cv:out, at};
+}
 window.__simBuild = {ready: () => !!cur, get: id => SCEN.find(s => s.id === id), cur: () => cur && cur.id, list: () => SCEN.map(s => s.id),
   load(id) { document.querySelector('.tab[data-p=cases]')?.click(); loadCase(id); document.querySelector('#cbody')?.scrollIntoView({block:'start'}); }};
 function loadCase(id, first) {
@@ -380,7 +427,7 @@ function loadCase(id, first) {
   b.append(el('p', {class:'small'}, 'Doses and thresholds are typical adult values from current US guidelines (ACC/AHA, AHA ACLS, Surviving Sepsis). Always follow your local protocols.'));
   hdTable();
   if (!first || !new URLSearchParams(location.search).get('view')) goView(sc.view || 'front');
-  if (sc.flow) setFlow(true, true);
+  if (sc.flow) { setFlow(true, true); flowLook(sc.flow === 'slice' ? 'slice' : 'cells'); caseFlow = true; } else if (caseFlow) { setFlow(false); flowLook('cells'); caseFlow = false; }
   setTimeout(qtxRender, 0);
   if (!first) explain({title:sc.title, what:sc.sum, look:sc.find.slice(0, 3), pearls:PEARL.case[sc.id]?.tid, tip:sc.tx?.length ? 'Try the treatments under Treat and watch what changes.' : '', sugg:{view:sc.view || 'front', see:!!sc.see, flow:!!sc.flow, focus:PEARL.case[sc.id]?.focus, label:'where it happens'}});
   // open every case on the problem itself, not just the preset view: same as pressing "Show me"
@@ -393,6 +440,7 @@ function showStage(i) {
   const st = stateOf(cur, -1, c.set); applyState(st); hdTable(st);
   explain({title:cur.title + ': ' + c.when, what:c.text, sugg:PEARL.case[cur.id]?.focus ? {focus:PEARL.case[cur.id].focus, label:'where it happens'} : null});
 }
+let caseFlow = false;   // the case switched the blood flow on, so the next case without it switches it off again
 function stateOf(sc, i, extra) {
   const st = {see:sc.see, hide:sc.hide, rhythm:sc.rhythm, hr:sc.hr ?? RHYTHMS[sc.rhythm].hr, vit:Object.assign({}, sc.vit), st:sc.st || null, mods:Object.assign({}, sc.mods || {}), vis:JSON.parse(JSON.stringify(sc.vis || {})), dev:[...(sc.dev || [])], lead:sc.lead || 'II', layers:sc.layers || {}, show:sc.show || {}};
   if (i >= 0) { const s = sc.tx[i].set; for (const [k, v] of Object.entries(s)) {
@@ -663,7 +711,7 @@ function decorateDevices() {
     const idx = meshes.map(m => g.children.indexOf(m));
     meshes.forEach((m, i) => {
       const c = LEADCOL[k]?.[idx[i]] ?? col;
-      const gm = new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:0.6, depthTest:false, depthWrite:false, toneMapped:false});
+      const gm = new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:0.6, depthTest:false, depthWrite:false, toneMapped:false, clippingPlanes:window.__X3D?.clip || null});
       gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * 0.05;'); };
       const gh = new THREE.Mesh(m.geometry, gm); gh.renderOrder = 22; gh.raycast = () => {}; gh.userData = {ghost:true, base:0.4};
       gh.position.copy(m.position); gh.quaternion.copy(m.quaternion); gh.scale.copy(m.scale);
@@ -736,6 +784,8 @@ function buildFocus() {
   focusLbl = el('div', {class:'lbl focuslbl'}); focusLbl.style.display = 'none'; $('#labels').append(focusLbl);
 }
 function focusPos(k) {
+  if (k === 'AV' && S.aortic) return S.aortic.c.clone();
+  if (k === 'apex') return new THREE.Vector3(...S.lmk.apex).lerp(new THREE.Vector3(...S.lmk.cLV), 0.12);
   if (S.lmk[k]) return new THREE.Vector3(...S.lmk[k]);
   if (k === 'laa') { const m = EX.OV.laa?.children?.[0]; if (m) return m.position.clone(); }
   if (k === 'septum') return new THREE.Vector3(...S.lmk.cLV).lerp(new THREE.Vector3(...S.lmk.cRV), 0.5);
@@ -874,7 +924,7 @@ function refreshPicture(force) {
   for (const d of c.dev) sec('Device: ' + (DEVNAME[d] || d), '', PEARL.dev[d]?.tid, d === 'ppm' ? 'ppmV' : d);
   for (const id of c.meds) { const m = MEDS.find(x => x.id === id); sec('Drug: ' + m.name, m.dose, [m.use, ...(PEARL.med[id] || []), 'Watch for: ' + m.watch]); }
 }
-function suggLabel(g) { const v = {front:'front view', '4ch':'four-chamber cut', lax:'long-axis cut', sax:'short-axis cut', valve:'valve plane', open:'open front', axial:'CT slice', back:'back view', apex:'apex view', peview:'pulmonary arteries'}[g.view] || 'suggested view';
+function suggLabel(g) { const v = {front:'front view', '4ch':'four-chamber cut', lax:'long-axis cut', sax:'short-axis cut', valve:'valve plane', aov:'aortic valve from above', open:'open front', axial:'CT slice', back:'back view', apex:'apex view', peview:'pulmonary arteries'}[g.view] || 'suggested view';
   return [v, g.see ? 'see-through' : '', g.cond ? 'conduction system' : '', g.dev ? 'pacemaker leads' : '', g.slow ? 'half speed' : '', g.flow ? 'blood flow' : ''].filter(Boolean).join(', '); }
 // drag a popup by its header with mouse or finger; stays inside the window
 function makeDrag(box, handle) {
@@ -1781,6 +1831,7 @@ function buildDefects() {
     if (!g.userData.at) for (const m of ms) { const gm = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.5, depthTest:false, depthWrite:false, toneMapped:false});
       gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * 0.06;'); };
       const gh = new THREE.Mesh(m.geometry, gm); gh.userData.dghost = true; gh.renderOrder = 26; gh.raycast = () => {}; gh.position.copy(m.position); gh.quaternion.copy(m.quaternion); gh.scale.copy(m.scale); (m.parent || g).add(gh); defTags.push({g, gh}); }
+    if (name === 'Stenotic mitral valve') while (defTags.at(-1)?.g === g) defTags.pop().gh.removeFromParent();   // seen well enough in a cut, and the glow hid its shape
     const e = el('div', {class:'lbl deftag', style:'border-color:#' + col.toString(16).padStart(6, '0') + ';color:#' + col.toString(16).padStart(6, '0')}, '⚠ ' + name); e.style.display = 'none'; $('#labels').append(e);
     defTags.push({g, tag:e, at:() => { if (g.userData.at) return g.userData.at; const b = new THREE.Box3().setFromObject(ms[0]); return b.getCenter(new THREE.Vector3()); }}); };
   for (const [k, col, name] of DEFECTS) add(X[k], col, name);
@@ -1791,7 +1842,7 @@ function defectFrame() {
   if (!defTags.length) buildDefects();
   const t = performance.now() / 1000, pulse = 0.5 + 0.5 * Math.sin(t * 4);
   for (const d of defTags) { let vis = d.g.visible; for (let o = d.g.parent; o && vis; o = o.parent) vis = o.visible;
-    if (vis && S.cut.on && d.at && !d.g.userData.at && S.cut.n.dot(d.at()) + S.cut.d < -0.1) vis = false;   // cut away
+    if (vis && S.cut.on && d.at && !d.g.userData.at && (S.cut.n.dot(d.at()) + S.cut.d < -0.1 || (d.g === EX.OV.laa || Object.values(EX.OV.clot || {}).includes(d.g)) && !d.g.children[0].visible)) vis = false;   // cut away
     if (d.gh) { d.gh.visible = !window.__hlOff; d.gh.material.opacity = 0.25 + 0.4 * pulse; }
     if (d.tag) { if (!vis || !labelsOn) { d.tag.style.display = 'none'; continue; } const p = project(d.at()), cv = get().renderer.domElement; if (p.behind || p.y < 46 || p.y > cv.clientHeight - 8 || p.x < 8) { d.tag.style.display = 'none'; continue; }
       d.tag.style.display = '';
@@ -1806,6 +1857,8 @@ function defectFrame() {
       const w = d.tag.offsetWidth, tx = Math.max(4, Math.min(p.x + 70, lw - w - 8)), ty = Math.max(($('#w3cap')?.hidden === false ? $('#w3cap').offsetTop + $('#w3cap').offsetHeight : 88) + 8, p.y - 120);
       d.tag.style.margin = '0'; d.tag.style.transform = `translate(${tx}px,${ty}px)`; const x0 = 16, y0 = 24, dx = p.x - tx - x0, dy = p.y - ty - y0;
       ln.style.cssText = `left:${x0}px;top:${y0}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`; } }
+  // a cutaway leaves out the vessels away from the cut, so a clot in one of them would float in the air: show it only near the cut
+  for (const g of [...Object.values(EX.OV.clot || {}), EX.OV.laa]) { if (!g?.visible) continue; const on = !S.cut.on || S.see || Math.abs(S.cut.n.dot(g.children[0].position) + S.cut.d) < 0.7; for (const c of g.children) c.visible = on && (!c.userData.dghost || !window.__hlOff); }
 }
 
 // hide the side panel so the heart gets the whole width (button in the tools bar, tab on the right edge of the view), like the other simulators
