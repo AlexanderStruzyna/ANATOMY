@@ -9,8 +9,8 @@ import {OrbitControls} from './OrbitControls.js';
 import {unpackMesh} from './meshpack.js';
 import {tune} from './perf.js';
 import {tissue, depthMat, defP, G, NH} from './tissue.js?v=7';
-import {makeTool, M as TM} from './tools3d.js?v=535';
-import {CutView} from './cutview.js?v=4';
+import {makeTool, M as TM} from './tools3d.js?v=560';
+import {CutView} from './cutview.js?v=5';
 const V3 = THREE.Vector3, V4 = THREE.Vector4, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t;
 const v3 = a => a.isVector3 ? a.clone() : new V3(a[0], a[1], a[2]);
 const VER = '1';
@@ -48,6 +48,12 @@ const sn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g 
 export function studio() { const s = new THREE.Scene(); s.background = new THREE.Color('#5a6a73'); const p = (x, y, z, w, h, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(i, i * .97, i * .92), side:THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
     p(0, 3, 9, 4, 4, 9); p(6, 6, 5, 2.4, 2.4, 6); p(-7, 3, 4, 3, 1.4, 4); p(0, -8, 3, 9, 2, 1.2); p(8, -3, -4, 3, 6, 1.4); p(-8, -2, -4, 3, 6, 1.1);
   return s; }
+// op.noarm: the arms of the model hang beside the hips. For an incision in the flank or the side of the buttock they are out of the way: every skin point of an arm below the armpit is gathered inside the shoulder, so the skin stays closed
+const armOff = (x, y) => Math.abs(x) > (y < 91 ? 18.6 : y < 106 ? 16.2 : 16.8) && y > 58 && y < 116;
+const skinFor = op => { const s = PACK.skin[0]; if (!op.noarm) return s; if (s.bare) return s.bare; const p = s.pos.slice(), c = [[0, 0], [0, 0]];
+  for (let i = 0; i < p.length; i += 3) if (p[i + 1] > 115 && p[i + 1] < 118 && Math.abs(p[i]) > 17) { const k = c[p[i] > 0 ? 1 : 0]; k[0] += p[i + 2]; k[1]++; }
+  for (let i = 0; i < p.length; i += 3) if (armOff(p[i], p[i + 1])) { const l = p[i] > 0, k = c[l ? 1 : 0]; p[i] = l ? 19.5 : -19.5; p[i + 1] = 117; p[i + 2] = k[0] / Math.max(1, k[1]); }
+  return s.bare = {...s, pos:p, geo:null}; };
 export class Stage {
   constructor(el, o = {}) {
     this.el = el; this.o = o; const r = this.r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance'});
@@ -92,7 +98,7 @@ export class Stage {
     const tok = this.tok = {}; await loadPacks(op.packs || [], onP); if (tok !== this.tok) return false;
     this.dispose(); this.op = op; const f = op.f; this.F = this.frame(f); this.O = v3(f.c); this.cache = new Map(); this.user = false; this.lapOn = false;
     // the skin surface under the field, then the exact entry point on it
-    const skin = PACK.skin[0], R = f.R || Math.max(f.L / 2 + (f.m ?? 6), f.T || 10) + 6; const s0 = this.raster([skin], -R, R, -R, R, 96, 96, f.nmin ?? -14);
+    const skin = skinFor(op), R = f.R || Math.max(f.L / 2 + (f.m ?? 6), f.T || 10) + 6; const s0 = this.raster([skin], -R, R, -R, R, 96, 96, f.nmin ?? -14);
     const c0 = Stage.at(Stage.fill(s0, .9), 0, 0); this.O.addScaledVector(this.F.N, c0); for (let i = 0; i < s0.h.length; i++) s0.h[i] -= c0; this.skinH = Stage.blur(s0, 2);
     if (f.c[1] < 92 && Math.abs(f.c[0]) < 3 && this.F.N.z > .6) { const s = this.skinH, w = Stage.blur(Stage.fill({...s, h:s.h.slice()}, .6), 16); for (let j = 0; j < s.ny; j++) for (let i = 0; i < s.nx; i++) { const q = j * s.nx + i, y = this.O.y + lerp(s.x0, s.x1, i / (s.nx - 1)) * this.F.U.y + lerp(s.y0, s.y1, j / (s.ny - 1)) * this.F.V.y; s.h[q] = lerp(s.h[q], w.h[q], clamp((87 - y) / 5, 0, 1)); } } // soft, plain skin below a bikini cut
     G.uO.value.copy(this.O); G.uN.value.copy(this.F.N); G.uBr.value.copy(this.F.N).multiplyScalar(/belly|chest|pelvis/.test((op.packs || []).join()) && !op.lap ? .09 : 0); G.uBeat.value = 1; G.uDeep.value = f.deep || 12; G.uScope.value = 0;
@@ -166,7 +172,7 @@ export class Stage {
   }
   // ---------- room: the draped patient, table and floor ----------
   buildRoom(op) {
-    const f = op.f, F = this.F, up = v3(op.top || ({supine:[0, 0, 1], prone:[0, 0, -1], left:[1, 0, 0], right:[-1, 0, 0]})[op.pos] || F.N.toArray()).normalize(); this.up = up; let skin = PACK.skin[0]; const ins0 = this.ins;
+    const f = op.f, F = this.F, up = v3(op.top || ({supine:[0, 0, 1], prone:[0, 0, -1], left:[1, 0, 0], right:[-1, 0, 0]})[op.pos] || F.N.toArray()).normalize(); this.up = up; let skin = skinFor(op); const ins0 = this.ins;
     if (op.puff && (op.init || {}).insuf) { this.ins = op.init.insuf; const p = skin.pos.slice(); for (let i = 0; i < p.length; i += 3) { const x = p[i] - this.O.x, y = p[i + 1] - this.O.y, z = p[i + 2] - this.O.z, n = x * F.N.x + y * F.N.y + z * F.N.z; if (n < -9) continue; const q = this.toUV(v3([p[i], p[i + 1], p[i + 2]])), h = this.ins * this.puffAt(q[0], q[1]) * clamp((n + 9) / 9, 0, 1); p[i] += F.N.x * h; p[i + 1] += F.N.y * h; p[i + 2] += F.N.z * h; } skin = {...skin, pos:p, geo:null}; } // a pregnant belly
     const tone = op.tone || op.f.tone, sm = this.mat('skin', tone ? {color:tone[0], color2:tone[1]} : {}); this.skin = this.mesh(geoOf(skin), sm, {keep:1}); this.skin.userData.part = {name:'Skin', k:'skin'};
     const S = [F.U.clone().multiplyScalar(this.td[0]).addScaledVector(F.V, this.td[1]), F.U.clone().multiplyScalar(this.sd[0]).addScaledVector(F.V, this.sd[1])]; // across, along
@@ -281,7 +287,7 @@ export class Stage {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals();
     this.sheet = this.mesh(g, this.mat('sheet', {hollow:1, side:THREE.DoubleSide})); this.sheet.userData.drape = 1;
     if (fy < 145) { // a paper cap over the hair
-      const sg = geoOf(PACK.skin[0]), P = sg.attributes.position, Q = sg.attributes.normal, I = sg.index, cp = [], map = {}, ci = [], hair = i => P.getY(i) - 152.5 - P.getZ(i) * .5;
+      const sg = geoOf(skinFor(this.op)), P = sg.attributes.position, Q = sg.attributes.normal, I = sg.index, cp = [], map = {}, ci = [], hair = i => P.getY(i) - 152.5 - P.getZ(i) * .5;
       for (let t = 0; t < I.count; t += 3) { const v = [I.getX(t), I.getX(t + 1), I.getX(t + 2)]; if (v.some(i => hair(i) < 0)) continue; for (const i of v) { if (map[i] == null) { map[i] = cp.length / 3; const e = .12 + Math.min(1.5, hair(i) * .5) * (.75 + .45 * sn(P.getX(i) * .5 + 4, P.getZ(i) * .5)); cp.push(P.getX(i) + Q.getX(i) * e, P.getY(i) + Q.getY(i) * e, P.getZ(i) + Q.getZ(i) * e); } ci.push(map[i]); } }
       const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3)); h.setIndex(ci); h.computeVertexNormals(); this.cap = this.mesh(h, this.mat('drape2', {side:THREE.DoubleSide})); this.cap.userData.drape = 1;
     }
@@ -309,7 +315,7 @@ export class Stage {
         const mv = ease(v), to = v3(s.to || [0, 0, 0]), hasR = s.box || s.pl || s.sph; if (!hasR) { for (const m of P.meshes) { m.visible = v < .985 && m.visible; m.position.addScaledVector(to, mv); } continue; }
         const i = slot[o] = (slot[o] ?? -1) + 1; if (i > 1) throw new Error(op.id + ': only two cuts per part ' + o); const u = P.mat.userData.u; this.region(u, i, s); if (i) u.uCm.value.y = 1; else u.uCm.value.x = 1; if (s.cap) u.uCapN.value.set(...s.cap).normalize();
         if (!sp) { const mat = this.mat(P.tis || P.s.tis, P.o || {}); if (s.dead) { mat.userData.c1.set('#4a2430'); mat.userData.c2.set('#2a1420'); } this.region(mat.userData.u, 0, s); mat.userData.u.uCm.value.set(-1, 0); if (s.cap) mat.userData.u.uCapN.value.set(-s.cap[0], -s.cap[1], -s.cap[2]).normalize(); sp = C[k] = P.meshes.map(m => { const q = this.mesh(m.geometry, mat, {keep:1}); q.userData.part = {name:s.n || 'Specimen', k}; return q; }); }
-        const su = sp[0].material.userData.u; su.uHw.value = u.uHw.value; su.uPc.value = u.uPc.value; su.uPd.value = u.uPd.value; su.uPa.value = u.uPa.value; su.uTint.value = u.uTint.value; for (const m of sp) { m.visible = (v < .985 || !!s.keep) && (d >= 1 || this.see); m.position.copy(to).multiplyScalar(mv); if (s.rot) { const ax = v3(s.rot.n).normalize(), q = m.quaternion.setFromAxisAngle(ax, s.rot.a * Math.PI / 180 * mv), c = v3(s.rot.c); m.position.add(c).sub(c.clone().applyQuaternion(q)); } if (s.arc) m.position.addScaledVector(this.F.N, Math.sin(mv * 3.14159) * s.arc); } } }
+        const su = sp[0].material.userData.u; su.uHw.value = u.uHw.value; su.uPc.value = u.uPc.value; su.uPd.value = u.uPd.value; su.uPa.value = u.uPa.value; su.uTint.value = u.uTint.value; for (const m of sp) { m.visible = (v < .985 || !!s.keep) && (d >= 1 || this.see); m.position.copy(to).multiplyScalar(mv); if (s.rot) { const ax = v3(s.rot.n).normalize(), q = m.quaternion.setFromAxisAngle(ax, s.rot.a * Math.PI / 180 * mv), c = v3(s.rot.c); m.position.add(c).sub(c.clone().applyQuaternion(q)); } if (s.arc) m.position.addScaledVector(this.F.N, Math.sin(mv * 3.14159) * s.arc); if (s.sh) { const k = 1 - .7 * clamp((mv - .25) / .75), [p, q] = s.box; m.scale.setScalar(k); m.position.add(new V3((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2).multiplyScalar(1 - k)); } } } }
     this.useTools(); if (this.after) this.after(st); if (this.cv && this.cv.on) this.cv.sync(st);
   }
   region(u, i, s) { const pl = []; if (s.box) { const [a, b] = s.box; for (let k = 0; k < 3; k++) { const p = [0, 0, 0], q = [0, 0, 0]; p[k] = 1; q[k] = -1; pl.push([...p, b[k]], [...q, -a[k]]); } } for (const [p, n] of s.pl || []) { const N = v3(n).normalize(); pl.push([N.x, N.y, N.z, N.dot(this.P(p))]); } for (let k = 0; k < 6; k++) u.uCp.value[i * 6 + k].set(...(pl[k] || [0, 0, 0, 0])); if (s.sph) { const c = this.P(s.sph[0]); u.uCs.value[i].set(c.x, c.y, c.z, s.sph[1]); } else u.uCs.value[i].set(0, 0, 0, 0); u.uCw.value.x = s.rough ?? .05; }

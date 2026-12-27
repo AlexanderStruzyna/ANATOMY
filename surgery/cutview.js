@@ -74,7 +74,7 @@ export class CutView {
   // ---------- switching on and off ----------
   async set(mode, off = 0, load, keep) {
     const S = this.S; if (!mode) return this.stop(); const first = !this.on; this.mode = mode; this.off = off;
-    if (first) { this.packs = [...(S.op.packs || [])]; for (const p of [...this.packs]) for (const x of EXTRA[p] || []) if (!this.packs.includes(x)) this.packs.push(x); if (this.packs.includes('belly') && S.op.f.c[1] < 93 && !this.packs.includes('leg')) this.packs.push('leg'); const need = this.packs.filter(p => !this.PACK[p]); if (need.length && load) { try { await load(need); } catch (e) { } } this.packs = this.packs.filter(p => this.PACK[p]); if (S.cv !== this) return;
+    if (first) { this.packs = [...(S.op.packs || [])]; for (const p of [...this.packs]) for (const x of EXTRA[p] || []) if (!this.packs.includes(x)) this.packs.push(x); if (this.packs.includes('belly') && S.op.f.c[1] < 93 && !this.packs.includes('leg')) this.packs.push('leg'); if (this.packs.includes('spine') && S.op.f.c[1] > 110 && S.op.f.c[1] < 132 && !this.packs.includes('chest')) this.packs.push('chest'); const need = this.packs.filter(p => !this.PACK[p]); if (need.length && load) { try { await load(need); } catch (e) { } } this.packs = this.packs.filter(p => this.PACK[p]); if (S.cv !== this) return;
       this.build(); S.root.add(this.grp); S.r.localClippingEnabled = true; this.on = true; this.deep0 = G.uDeep.value; if (!this.lamp) { this.lamp = new THREE.DirectionalLight(0xfff4ea, 2.1); this.lamp.castShadow = false; } S.scene.add(this.lamp); S.scene.add(this.lamp.target); }
     this.place(); this.clip(true); S.apply(); if (!keep) this.view(first); S.dirty = 3;
   }

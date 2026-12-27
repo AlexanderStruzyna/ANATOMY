@@ -34,7 +34,7 @@ OP({id:'pcf', n:'Posterior cervical laminectomy and fusion (C3 to C6)', g:'Spine
   gR:{ty:'tube', pts:[[-2.75,144.8,7.35],[-2.8,143.2,7.3],[-2.8,141.8,7.1],[-2.75,140.6,6.9]], r:.24, tis:'marrow', bump:.7, grow:1, nm:'Bone graft on the facet joints'}, gL:{ty:'tube', pts:[[2.75,144.8,7.35],[2.8,143.2,7.3],[2.8,141.8,7.1],[2.75,140.6,6.9]], r:.24, tis:'marrow', bump:.7, grow:1, nm:'Bone graft on the facet joints'},
   ret:K.ret(.5,.45), ret2:K.ret(.5,-.45), dr:{ty:'tube', pts:[[.4,141,5.9],[1.3,139.4,4.6],[2.2,137.6,2.2],[3,136.2,-.8]], r:.12, tis:'plastic', nm:'Drain under the fascia'}, fa:K.fa(9), sk:K.sk()},
  hs:NHS,
- cuts:{l3:{of:'c3', box:[[-1.42,143,2],[1.42,147,7.35]], to:[0,1,-9], n:'C3 lamina and spinous process'}, l4:{of:'c4', box:[[-1.42,141,2],[1.42,145,7.35]], to:[0,0,-9], n:'C4 lamina and spinous process'}, l5:{of:'c5', box:[[-1.42,140,2],[1.42,144,7.3]], to:[0,-1,-9], n:'C5 lamina and spinous process'}, l6:{of:'c6', box:[[-1.42,139,2],[1.42,142,7.1]], to:[0,-2,-9], n:'C6 lamina and spinous process'}, lig:{of:'lf', to:[0,0,-9]}},
+ cuts:{l3:{of:'c3', box:[[-1.42,143,2],[1.42,147,7.35]], to:[0,1,-5], sh:1, n:'C3 lamina and spinous process'}, l4:{of:'c4', box:[[-1.42,141,2],[1.42,145,7.35]], to:[0,0,-5], sh:1, n:'C4 lamina and spinous process'}, l5:{of:'c5', box:[[-1.42,140,2],[1.42,144,7.3]], to:[0,-1,-5], sh:1, n:'C5 lamina and spinous process'}, l6:{of:'c6', box:[[-1.42,139,2],[1.42,142,7.1]], to:[0,-2,-5], sh:1, n:'C6 lamina and spinous process'}, lig:{of:'lf', to:[0,0,-2]}},
  init:{nR:1, nL:1, sacn:1, lf:1, r5R:1, r5L:1, r6R:1, r6L:1}, beat:{c:[0,142.6,7.3], r:3.4, a:.05},
  cams:{lam:{at:[0,142.4,5.8], d:18, el:78, az:0}, right:{at:[-1.8,142.7,6.4], d:12, el:66, az:-34}, left:{at:[1.8,142.7,6.4], d:12, el:66, az:34}, mic:{at:[0,142.6,6.6], d:11, el:76, az:-12}},
  steps:[
@@ -91,7 +91,7 @@ OP({id:'pcforam', n:'Posterior cervical foraminotomy (C6 to C7)', g:'Spine', pac
   ev:{ty:'tube', pts:[[.95,140.7,6.75],[1.4,140.3,6.75],[1.95,140,6.95]], r:.06, tis:'vein', grow:0, nm:'Veins around the root'},
   ret:K.ret(.42,.1), fa:K.fa(5), sk:K.sk(.4)},
  hs:{ml:{c:[1.5,140,4.4], r:7.5, v:[2.6,0,.6], only:['mL','nL']}, rtm:{c:[1.5,139.8,7], r:1, v:[0,.22,-.05], only:['rt']}},
- cuts:{k6:{of:'c6', pl:[], sph:[[1.5,139.85,6.75],.72], to:[3,1,-8], n:'Inner part of the C6 to C7 joint'}, k7:{of:'c7', sph:[[1.5,139.85,6.75],.72], to:[3,-1,-8]}, lig:{of:'lf', to:[2,0,-8]}, frag:{of:'hn', to:[3,-1,-8], n:'Disk piece'}},
+ cuts:{k6:{of:'c6', pl:[], sph:[[1.5,139.85,6.75],.72], to:[3,1,-8], n:'Inner part of the C6 to C7 joint'}, k7:{of:'c7', sph:[[1.5,139.85,6.75],.72], to:[3,-1,-8]}, lig:{of:'lf', to:[1,0,-2]}, frag:{of:'hn', to:[3,-1,-8], n:'Disk piece'}},
  init:{nR:1, nL:1, sacd:1, rt:1, hn:1, lf:1, ev:1},
  cams:{lam:{at:[1.2,140,5.8], d:13, el:74, az:8}, mic:{at:[1.35,140,6.6], d:8, el:76, az:6}},
  steps:[
@@ -200,7 +200,7 @@ OP({id:'chiari', n:'Chiari decompression (suboccipital craniectomy and C1 lamine
   gs:{ty:'sut', pts:[[0,151,4.05],[-.6,150.3,4.7],[-.78,149.3,5.35],[-.58,148.1,6.1],[0,147.3,6.55],[.58,148.1,6.1],[.78,149.3,5.35],[.6,150.3,4.7],[.05,151,4.05]], kind:'run', gap:.26, w:.14, h:.07, r:.022, nm:'Watertight running stitch'},
   ret:K.ret(.48,.15), fa:K.fa(8), sk:K.sk()},
  hs:{mr:{c:[-1.5,147.6,5], r:8, v:[-2.7,0,.4], only:['mR','nR']}, ml:{c:[1.5,147.6,5], r:8, v:[2.7,0,.4], only:['mL','nL']}},
- cuts:{occ:{of:'occ', box:[[-1.6,148.6,-1],[1.6,152.4,5.7]], to:[0,3,-9], n:'Window of occipital bone, 3 cm wide'}, arch:{of:'c1', box:[[-1.15,146.5,4],[1.15,149.5,6.75]], to:[0,-2,-9], n:'Back arch of C1'}, bnd:{of:'band', to:[0,0,-8]}, dop:{of:'dur', box:[[-.62,147.2,0],[.62,151.1,6.72]], to:[0,0,0]}},
+ cuts:{occ:{of:'occ', box:[[-1.6,148.6,-1],[1.6,152.4,5.7]], to:[0,3,-5], sh:1, n:'Window of occipital bone, 3 cm wide'}, arch:{of:'c1', box:[[-1.15,146.5,4],[1.15,149.5,6.75]], to:[0,-2,-5], sh:1, n:'Back arch of C1'}, bnd:{of:'band', to:[0,0,-2]}, dop:{of:'dur', box:[[-.62,147.2,0],[.62,151.1,6.72]], to:[0,0,0]}},
  init:{nR:1, nL:1, cord:1, dur:1, tR:1, tL:1, pcR:1, band:1},
  cams:{lam:{at:[0,149.3,5], d:16, el:76, az:0}, mic:{at:[0,149.2,5.4], d:10, el:78, az:-6}, low:{at:[0,148.6,5.8], d:8.5, el:70, az:-24}},
  steps:[

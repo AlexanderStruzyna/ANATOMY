@@ -34,7 +34,7 @@ OP({id:'tmet', n:'Separation surgery for a spinal metastasis (T8)', g:'Spine', p
   rR:K.rodOn(tm,-1,'Right rod'), rL:K.rodOn(tm,1,'Left rod'), jt:{ty:'jet', at:[-.9,121.2,3.2], dir:[-.3,.2,-1], v:1.6, g:3, sz:.6},
   ret:RET, dr:DR(117), fa:K.fa(12), sk:K.sk()}),
  hs:Object.assign(K.hsb(121.2,14,4.2)),
- cuts:{lam:{of:'t8', box:[[-1.05,116.5,-1],[1.05,122.6,3]], to:[0,-2,-9], n:'T8 lamina and spinous process'}, l7:{of:'t7', box:[[-1.05,118.5,-1],[1.05,122.6,2.3]], to:[0,2,-9], n:'Lower part of the T7 lamina'}, ped:{of:'t8', box:[[-2.3,119.9,1],[-.8,122.4,4.6]], to:[-4,0,-9], n:'Right T8 facet and pedicle'}, tum:{of:'tu', to:[-3,1,-8], n:'Epidural tumor'}, tbo:{of:'tb', to:[-3,-1,-8]}},
+ cuts:{lam:{of:'t8', box:[[-1.05,116.5,-1],[1.05,122.6,3]], to:[0,-2,-5], sh:1, n:'T8 lamina and spinous process'}, l7:{of:'t7', box:[[-1.05,118.5,-1],[1.05,122.6,2.3]], to:[0,2,-5], sh:1, n:'Lower part of the T7 lamina'}, ped:{of:'t8', box:[[-2.3,119.9,1],[-.8,122.4,4.6]], to:[-4,0,-5], sh:1, n:'Right T8 facet and pedicle'}, tum:{of:'tu', to:[-3,1,-8], n:'Epidural tumor'}, tbo:{of:'tb', to:[-3,-1,-8]}},
  init:{sacn:1, tu:1, tb:1},
  cams:{lam:{at:[0,121.2,1], d:25, el:78, az:0}, mic:{at:[-.2,121.2,2.4], d:12, el:76, az:-10}, win:{at:[-1,121.1,3], d:9.5, el:62, az:38}},
  steps:[
@@ -65,7 +65,7 @@ OP({id:'imen', n:'Removal of a tumor inside the dura (thoracic meningioma)', g:'
   pl:{ty:'pool', at:[0,123.8,2.3], r:.5, fl:'csf', nm:'Spinal fluid'},
   ret:RET, fa:K.fa(9), sk:K.sk()},
  hs:K.hsb(125.4,11,3.2),
- cuts:{l6:{of:'t6', box:[[-.95,121,-1.5],[.95,128.4,2.55]], to:[0,2,-9], n:'T6 lamina and spinous process'}, l7:{of:'t7', box:[[-.95,121.9,-1.5],[.95,126,2.45]], to:[0,-2,-9], n:'Upper T7 lamina'}, l5:{of:'t5', box:[[-.7,126,-1.5],[.7,128.3,2.7]], to:[0,3,-9], n:'Tip of the T5 spinous process'}, dop:{of:'dur', box:[[-.36,123.2,1],[.36,127.9,2.92]], to:[0,0,0]}, tum:{of:'tu', to:[2,1,-7], n:'Meningioma'}, d1:{of:'dl1', to:[0,0,0]}, d2:{of:'dl2', to:[0,0,0]}},
+ cuts:{l6:{of:'t6', box:[[-.95,121,-1.5],[.95,128.4,2.55]], to:[0,2,-5], sh:1, n:'T6 lamina and spinous process'}, l7:{of:'t7', box:[[-.95,121.9,-1.5],[.95,126,2.45]], to:[0,-2,-5], sh:1, n:'Upper T7 lamina'}, l5:{of:'t5', box:[[-.7,126,-1.5],[.7,128.3,2.7]], to:[0,3,-5], sh:1, n:'Tip of the T5 spinous process'}, dop:{of:'dur', box:[[-.36,123.2,1],[.36,127.9,2.92]], to:[0,0,0]}, tum:{of:'tu', to:[2,1,-7], n:'Meningioma'}, d1:{of:'dl1', to:[0,0,0]}, d2:{of:'dl2', to:[0,0,0]}},
  init:{cord:1, dur:1, tu:1, dl1:1, dl2:1},
  cams:{lam:{at:[0,125.4,1], d:19, el:78, az:0}, mic:{at:[0,125.5,2.5], d:8, el:80, az:-4}, in:{at:[.1,125.4,2.8], d:6, el:72, az:-24}},
  steps:[
@@ -92,7 +92,7 @@ OP({id:'scoli', n:'Scoliosis correction with screws and rods (T5 to L1)', g:'Spi
   gR:{ty:'tube', pts:[[-1.1,129,1.5],[-1.15,124,1],[-1.1,118,1.6],[-1.1,112,2.9],[-1.1,107,4.2]], r:.36, tis:'marrow', bump:.8, grow:1, nm:'Bone graft on the roughened laminae'}, gL:{ty:'tube', pts:[[1.1,129,1.5],[1.15,124,1],[1.1,118,1.6],[1.1,112,2.9],[1.1,107,4.2]], r:.36, tis:'marrow', bump:.8, grow:1, nm:'Bone graft on the roughened laminae'},
   ret:Object.assign({}, RET, {at:{e:1,s:.45,k:'fas'}}), ret2:Object.assign({}, RET, {at:{e:1,s:-.45,k:'fas'}}), dr:DR(108), fa:K.fa(18), sk:K.sk(.7)}),
  hs:Object.assign({c1:cv(120.6,14.5,-3.6), c2:cv(103,9,1.9), c3:cv(134.5,8,1.2)}, K.hsb(118,21,5.6)),
- cuts:{f7:{of:'t7', box:[[-1.1,119,-1.5],[1.1,121.7,2.1]], to:[0,1,-9], n:'Overlapping bone at T7 to T8'}, f8:{of:'t8', box:[[-1.1,116,-1.5],[1.1,118.9,2.4]], to:[0,0,-9], n:'Overlapping bone at T8 to T9'}, f9:{of:'t9', box:[[-1.1,113.5,-1.5],[1.1,116.2,2.9]], to:[0,-1,-9], n:'Overlapping bone at T9 to T10'}},
+ cuts:{f7:{of:'t7', box:[[-1.1,119,-1.5],[1.1,121.7,2.1]], to:[0,1,-5], sh:1, n:'Overlapping bone at T7 to T8'}, f8:{of:'t8', box:[[-1.1,116,-1.5],[1.1,118.9,2.4]], to:[0,0,-5], sh:1, n:'Overlapping bone at T8 to T9'}, f9:{of:'t9', box:[[-1.1,113.5,-1.5],[1.1,116.2,2.9]], to:[0,-1,-5], sh:1, n:'Overlapping bone at T9 to T10'}},
  init:{c1:1, c2:1, c3:1},
  cams:{lam:{at:[-.6,117.6,1], d:39, el:80, az:0}, apex:{at:[-3,120.4,1], d:20, el:72, az:16}, low:{at:[0,111,2.6], d:22, el:72, az:0}},
  steps:[
@@ -118,7 +118,7 @@ OP({id:'seabs', n:'Laminectomy for a spinal epidural abscess (T10 to T11)', g:'S
   ct:{ty:'tube', pts:[[.25,114.6,3.9],[.3,116.4,3.4],[.5,118,1.6],[.9,119.6,-1],[1.2,120.6,-3]], r:.08, tis:'plastic', nm:'Thin catheter for washing upward'},
   ret:RET, dr:DR(112), dr2:Object.assign(DR(112), {pts:[[-.5,112,3.2],[-1.6,113.6,2],[-2.8,115.2,0],[-4,116.4,-2]], nm:'Second drain'}), fa:K.fa(8), sk:{ty:'sut', inc:'skin', num:12, w:.3, nm:'Single skin stitches'}},
  hs:K.hsb(112.8,10,3.3,1),
- cuts:{l10:{of:'t10', box:[[-1,111,-1],[1,116.2,4]], to:[0,2,-9], n:'T10 lamina and spinous process'}, l11:{of:'t11', box:[[-1,109,-1],[1,113.7,4.8]], to:[0,-2,-9], n:'T11 lamina and spinous process'}, l9:{of:'t9', box:[[-.7,113,-1],[.7,116,3.2]], to:[0,3,-9]}, puo:{of:'pus', to:[0,0,-5]}, gno:{of:'gn', to:[1,-1,-8], n:'Infected tissue'}},
+ cuts:{l10:{of:'t10', box:[[-1,111,-1],[1,116.2,4]], to:[0,2,-5], sh:1, n:'T10 lamina and spinous process'}, l11:{of:'t11', box:[[-1,109,-1],[1,113.7,4.8]], to:[0,-2,-5], sh:1, n:'T11 lamina and spinous process'}, l9:{of:'t9', box:[[-.7,113,-1],[.7,116,3.2]], to:[0,3,-5], sh:1}, puo:{of:'pus', to:[0,0,-5]}, gno:{of:'gn', to:[1,-1,-8], n:'Infected tissue'}},
  init:{sacn:1, pus:1, gn:1}, beat:{c:[0,112.8,4.8], r:3, a:.05},
  cams:{lam:{at:[0,112.8,2.4], d:19, el:78, az:0}, mic:{at:[0,112.9,3.8], d:9.5, el:78, az:-6}},
  steps:[
@@ -145,7 +145,7 @@ OP({id:'burst', n:'Fixation of a burst fracture (L1)', g:'Spine', packs:['spine'
   gR:{ty:'tube', pts:[[-3.1,110,5],[-3.2,107,5.4],[-3.3,104,5.8],[-3.4,101,6.4]], r:.36, tis:'marrow', bump:.8, grow:1, nm:'Bone graft on the transverse processes'}, gL:{ty:'tube', pts:[[3.1,110,5],[3.2,107,5.4],[3.3,104,5.8],[3.4,101,6.4]], r:.36, tis:'marrow', bump:.8, grow:1, nm:'Bone graft on the transverse processes'},
   ret:RET, dr:DR(105), fa:K.fa(11), sk:K.sk()}),
  hs:Object.assign(K.hsb(106.6,13,4.5,2), {wdg:{c:[0,108.4,9.6], r:3, v:[0,-1.4,.3], only:['l1']}, tamp:{c:[0,107.3,7.3], r:3, v:[0,0,.85], only:['fr']}}),
- cuts:{lam:{of:'l1', box:[[-1.15,102,1],[1.15,107.9,6.15]], to:[0,-2,-9], n:'L1 lamina and spinous process'}, t12b:{of:'t12', box:[[-.8,105.8,1],[.8,108.1,5.4]], to:[0,2,-9], n:'Lower edge of T12'}, med:{of:'l1', box:[[-1.75,105.9,4],[-1.05,107.9,7.4]], to:[-3,0,-9], n:'Inner part of the right facet and pedicle'}},
+ cuts:{lam:{of:'l1', box:[[-1.15,102,1],[1.15,107.9,6.15]], to:[0,-2,-5], sh:1, n:'L1 lamina and spinous process'}, t12b:{of:'t12', box:[[-.8,105.8,1],[.8,108.1,5.4]], to:[0,2,-5], sh:1, n:'Lower edge of T12'}, med:{of:'l1', box:[[-1.75,105.9,4],[-1.05,107.9,7.4]], to:[-3,0,-5], sh:1, n:'Inner part of the right facet and pedicle'}},
  init:{sacn:1, fr:1, wdg:1, hem:1, fl:1},
  cams:{lam:{at:[0,106.6,3.4], d:23, el:78, az:0}, mic:{at:[-.1,107,6], d:9.5, el:76, az:8}, win:{at:[-.7,107.1,6.4], d:8, el:58, az:40}},
  steps:[
