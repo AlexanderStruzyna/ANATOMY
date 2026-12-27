@@ -1,11 +1,14 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
 import {Stage, VIEWS} from './stage.js?v=545';
+import {THREE} from './body.js?v=474';
 import {Monitor} from './monitor.js?v=474';
 import {panes} from './ui2.js?v=474';
 import {SHOT, PV, turn, sig} from './shots.js?v=474';
 import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=485';
 import {MORE} from './more.js?v=545';
+import {TX as DTX, PB as DPB} from './moreinfo.js?v=546';
+import {info as scnInfo, open as openScene} from './scenes.js?v=546';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
@@ -36,7 +39,7 @@ function drawLayers() { $('#views .ll').innerHTML = LY.map(([k, n]) => `<button 
 $('#views .ll').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const k = b.dataset.l; A.L[k] = (A.L[k] + 2) % 3; A.userL = true; drawLayers(); S && S.layers(A.L); });
 drawLayers();
 $('#bLab').onclick = e => { A.lab = !A.lab; e.target.setAttribute('aria-pressed', A.lab); S && S.labels(); };
-$('#bBig').onclick = e => { const o = document.body.classList.toggle('big'); e.target.setAttribute('aria-pressed', o); e.target.textContent = o ? '⤡ Smaller' : '⤢ Bigger'; setTimeout(() => { S && S.size(); mon.size(); }, 60); };
+$('#bBig').onclick = e => { const o = document.body.classList.toggle('big'); e.target.setAttribute('aria-pressed', o); e.target.textContent = o ? '⤡ Smaller' : '⤢ Bigger'; boxSet(); setTimeout(() => { S && S.size(); mon.size(); }, 60); };
 $('#cv').addEventListener('dblclick', () => { A.L.skin = A.L.skin ? 0 : 1; A.userL = true; drawLayers(); S && S.layers(A.L); });
 // labels with leader lines, kept apart
 const LB = new Map();
@@ -71,7 +74,7 @@ const partsOf = p => { const v = WB.viewOf(A.s, p.id); return v ? v.lb.map(l => 
 function fxCard(u) { const own = A.scene && (A.scene.fx.find(x => x.id === u.fx) || {}); const pid = own && own.own, tx = own && own.tx; if (tx) return card(T[tx].n, `<p>${esc(T[tx].txt)}</p>`); if (pid) return probCard(pid); if (u.name) card(u.name, '<p class="small">Part of what is shown for this patient.</p>'); }
 function probCard(pid) {
   const d = P[pid], p = A.s && A.s.probs.find(q => q.id === pid), sys = sysOf(pid), find = p ? WB.find(A.s, pid) : [];
-  card(p ? A.plabel(p) : d.n, `<p class="small">${sys[1]} ${esc(sys[0])}${d.chronic ? ' · long-term condition' : ''}</p><h3>What is happening</h3><p>${esc(d.what)}</p>${find.length ? `<h3>What you find now</h3><ul>${find.filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${(d.tx || []).length ? `<h3>What it needs</h3><ul>${d.tx.map(([id, ph, note]) => T[id] ? `<li>${esc(T[id].n)}${note ? ' <span class="small">(' + esc(note) + ')</span>' : ''}</li>` : '').join('')}</ul>` : ''}<div class="chips"><button type="button" class="btn sm" data-pv="${pid}">Show on the body</button></div>${deep(d.link && d.link[0], d.link && d.link[1])}`);
+  card(p ? A.plabel(p) : d.n, `<p class="small">${sys[1]} ${esc(sys[0])}${d.chronic ? ' · long-term condition' : ''}</p><h3>What is happening</h3><p>${esc(d.what)}</p>${find.length ? `<h3>What you find now</h3><ul>${find.filter(Boolean).map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${(d.tx || []).length ? `<h3>What it needs</h3><ul>${d.tx.map(([id, ph, note]) => T[id] ? `<li>${esc(T[id].n)}${note ? ' <span class="small">(' + esc(note) + ')</span>' : ''}</li>` : '').join('')}</ul>` : ''}<div class="chips"><button type="button" class="btn sm" data-pv="${pid}">Show on the body</button></div>${A.probMore(pid)}${deep(d.link && d.link[0], d.link && d.link[1])}`);
 }
 A.probCard = probCard;
 document.addEventListener('click', e => { const b = e.target.closest('[data-solo],[data-alone],[data-pv],[data-prob]'); if (!b) return; if (b.dataset.solo && S) { S.focus([b.dataset.solo]); } else if (b.dataset.alone && S) { const id = b.dataset.alone; const hide = Object.keys(S.P).filter(k => k !== id && S.P[k].mesh.userData.layer !== 'space'); S.layers(A.L, [], hide); S.focus([id]); A.alone = true; } else if (b.dataset.pv) { focusProb(b.dataset.pv); } else if (b.dataset.prob) { focusProb(b.dataset.prob); probCard(b.dataset.prob); } });
@@ -183,6 +186,7 @@ function go(i, now) {
   if (fv) { A.vpid = fv; let tv; try { const pv = PV(fv, st.s.probs.find(q => q.id === fv)); tv = turn(pv || WB.viewOf(st.s, fv).view, 1 + (i % 2), VIEWS); } catch (e) { } show(st.s, {pid: fv, now, view: tv || undefined}); } else show(st.s, {pid: sh ? sh.pid : pid, tx: st.id, now, view, shot: sh});
   chips(st, finds, fv, sh, {pid: sh ? sh.pid : pid, tx: st.id, view, shot: sh});
   let h = `<h2><span class="ph" style="--c:${PHC[st.ph]}">${PHN[st.ph]}</span>${st.kind === 'avoid' ? 'Not for this patient: ' : st.kind === 'hold' ? 'Not yet: ' : ''}${esc(st.n)}</h2>`;
+  const more = stepExtra(st); h += more[0];
   if (st.kind === 'start') h += `<p>${esc(who(c))}. ${esc(c.who)}</p><p><b>On arrival:</b> ${esc(A.vline(st.o))}.</p><p class="small">The next steps show each problem on the body, then the care in the order it should happen, with this patient’s own numbers at every step.</p>`;
   else if (st.kind === 'hx') h += st.chron.map(p => `<p><b>${esc(A.plabel(p))}.</b> ${esc(P[p.id].what)}</p>`).join('') + `<div class="prob">${st.chron.map(p => `<button type="button" class="btn sm ch" data-prob="${p.id}"><i>${sysOf(p.id)[1]}</i>${esc(pname(p.id))}</button>`).join('')}</div>`;
   else if (st.kind === 'prob') { const d = P[st.pid], f = WB.find(st.s, st.pid).filter(Boolean); h += `<p>${esc(d.what)}</p>${f.length ? `<p class="why"><b>What you find:</b> ${f.map(esc).join('. ')}.</p>` : ''}${deep(d.link && d.link[0], d.link && d.link[1])}`; }
@@ -201,13 +205,68 @@ function go(i, now) {
   } else if (st.kind === 'time' || st.kind === 'end') { const s = st.s, o = st.o; h += `<p>${esc(A.vline(o))}.</p>${dl(st.d)}<p>${st.kind === 'end' ? outcome(s, o) : 'The bleeding and breathing problems are dealt with. Now the organs that went without blood, and the fluid that was given, show what they cost.'}</p>`; }
   else if (st.kind === 'arrest') h += `<div class="no">The heart stopped: ${esc((st.s.arrest.why || []).join(', '))}.</div>`;
   if (st.rules && st.rules.length && !['link'].includes(st.kind)) h += rulesH(st.rules);
-  $('#nar').innerHTML = h; $('#nar').scrollTop = 0; clearTimeout(A.scanT); if (st.kind === 'test' && hasPictures(st.id) && S && S.ready) A.scanT = setTimeout(() => { const host = $('#scans'); if (!host || A.steps[A.i] !== st) return; try { if (!pictures(st.id, st, S, A.scene, host)) host.remove(); } catch (e) { console.warn(e); host.remove(); } }, now ? 60 : 1500); $('#hud small').textContent = c.n; $('#hud b').textContent = `${i + 1}/${n} · ${st.n}`;
+  h += more[1];
+  $('#nar').innerHTML = h; $('#nar').scrollTop = 0; fitOpen(); clearTimeout(A.scanT); if (st.kind === 'test' && hasPictures(st.id) && S && S.ready) A.scanT = setTimeout(() => { const host = $('#scans'); if (!host || A.steps[A.i] !== st) return; try { if (!pictures(st.id, st, S, A.scene, host)) host.remove(); } catch (e) { console.warn(e); host.remove(); } }, now ? 60 : 1500); $('#hud small').textContent = c.n; $('#hud b').textContent = `${i + 1}/${n} · ${st.n}`;
   $('#segs').innerHTML = A.steps.map((x, k) => `<button type="button" data-i="${k}" class="${k === i ? 'on' : ''}${x.kind === 'avoid' || x.kind === 'hold' ? ' av' : ''}" style="--c:${PHC[x.ph]};--f:${k <= i ? 100 : 0}%" aria-label="Step ${k + 1}: ${esc(x.n)}"></button>`).join('');
   $$('.stp button').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('#bUn').hidden = !(st.kind === 'tx' && !T[st.id].test && i > 0);
   $('#bPrev').disabled = i === 0; $('#bNext').disabled = i === n - 1; A.onStep && A.onStep(st);
   if (!c.built) { const u = new URL(location.href); u.search = '?case=' + c.id + (i ? '&step=' + (i + 1) : ''); history.replaceState(null, '', u); }
 }
 A.go = go;
+// ---------------------------------------------------------------- More info and cutaway scenes under every step (text: moreinfo.js, scenes: scenes.js)
+const XO = A.open2 = {info: false, cut: false};
+const scnBtns = refs => `<div class="scn">${refs.map(scnInfo).filter(Boolean).map(s => s.href ? `<a class="btn" href="${s.href}"><i>${s.icon}</i><span><b>${esc(s.t)}</b><small>${esc(s.sub)}</small></span></a>` : `<button type="button" class="btn" data-scn="${esc(s.ref)}"><i>${s.icon}</i><span><b>${esc(s.t)}</b><small>${esc(s.sub)}</small></span></button>`).join('')}</div>`;
+const infoH = (e, isP) => `<p><b>${isP ? 'Why the body reacts this way' : 'Why it works'}:</b> ${esc(e[0])}</p><p><b>Numbers to know:</b> ${esc(e[1])}</p><p class="dn"><b>${isP ? 'Easy to miss' : 'Easy mistakes'}:</b> ${esc(e[2])}</p>`;
+A.probMore = pid => DPB[pid] ? `<h3>More info</h3>${infoH(DPB[pid], 1)}<h3>Cutaway scenes</h3>${scnBtns(DPB[pid][3].split(' '))}` : '';
+// what belongs to a step: [heading, entry, is a problem]. A treatment also brings the problem it is given for.
+function stepParts(st) {
+  const L = [], prob = (id, n) => { if (DPB[id] && !L.some(x => x[1] === DPB[id])) L.push([n || pname(id), DPB[id], 1]); };
+  if (st.id && DTX[st.id]) { L.push([st.n, DTX[st.id], 0]); const why = (st.for || []).concat((st.res || []).map(r => r.p)).filter(id => DPB[id]); if (why[0]) prob(why[0]); }
+  else if (st.kind === 'prob') prob(st.pid); else if (st.kind === 'hx') st.chron.forEach(p => prob(p.id));
+  else st.s.probs.filter(p => !P[p.id].chronic && (!p.gone || st.kind === 'end')).slice(0, 5).forEach(p => prob(p.id));
+  return L;
+}
+function stepExtra(st) {
+  const L = stepParts(st); if (!L.length) return ['', '']; const refs = [...new Set(L.flatMap(x => x[1][3].split(' ')))].slice(0, 8);
+  return [`<div class="nx"><button type="button" class="btn sm" data-x="info" aria-expanded="${XO.info}">ⓘ More info</button><button type="button" class="btn sm" data-x="cut" aria-expanded="${XO.cut}">✂️ Cutaway scenes (${refs.length})</button></div>`,
+  `<div class="nxb" data-xb="info"${XO.info ? '' : ' hidden'}>${L.map(([n, e, isP], i) => (L.length > 1 ? `<h3>${i && st.id ? 'The problem behind it: ' : ''}${esc(n)}</h3>` : '') + infoH(e, isP)).join('')}</div>
+  <div class="nxb" data-xb="cut"${XO.cut ? '' : ' hidden'}>${scnBtns(refs)}</div>`];
+}
+$('#nar').addEventListener('click', e => {
+  const b = e.target.closest('[data-x]'); if (!b) return; const k = b.dataset.x, o = XO[k] = !XO[k]; stopAuto();
+  b.setAttribute('aria-expanded', o); $(`#nar [data-xb="${k}"]`).hidden = !o; fitOpen(); if (o) { const n = $('#nar'), x = $(`#nar [data-xb="${k}"]`); if (n.scrollHeight > n.clientHeight + 4) n.scrollTop += x.getBoundingClientRect().top - n.getBoundingClientRect().top - 50; }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-scn]'); if (!b) return; stopAuto(); b.classList.add('wait');
+  try { await openScene(b.dataset.scn); } catch (err) { console.error(err); card('Cutaway scene', '<p>This scene did not load. Check the connection and tap it again.</p>'); } b.classList.remove('wait');
+});
+// ---------------------------------------------------------------- the text box at the bottom moves up and down
+// Drag the bar over it, or use its arrows. Beside the menu and in the full view the text box gets taller and the 3D view
+// shorter; on a phone, where the page scrolls, the 3D view gets shorter and everything below it moves up. The place is kept.
+const BOX = {key: 'wb:box', nar: 0, st: 0, auto: 0}; try { Object.assign(BOX, JSON.parse(localStorage.getItem(BOX.key) || '{}'), {auto: 0}); } catch (e) { }
+const boxFlow = () => innerWidth <= 860 && !document.body.classList.contains('big');
+const boxLim = () => { if (boxFlow()) return [150, Math.round(innerHeight * .75)]; const n = $('#nar'), s = $('#stage'); return [46, Math.max(46, n.offsetHeight + s.offsetHeight - 150)]; };
+function boxSet() {
+  const n = $('#nar'), s = $('#stage'), fl = boxFlow(); n.style.height = n.style.maxHeight = n.style.minHeight = s.style.height = s.style.minHeight = '';
+  if (fl) { if (BOX.st) { s.style.minHeight = '0'; s.style.height = Math.min(BOX.st, Math.round(innerHeight * .75)) + 'px'; } return; }
+  const all = n.offsetHeight + s.offsetHeight, h = Math.max(BOX.nar, Math.min(BOX.auto, all - 285)); if (h < 46) return;   // opening text by itself leaves the monitor and the picture whole
+  s.style.minHeight = '150px'; const [a, b] = boxLim(); n.style.minHeight = '0'; n.style.maxHeight = 'none'; n.style.height = Math.max(a, Math.min(b, h)) + 'px';
+}
+// up = pixels to move the box up from where it was when the drag began (from = the size at that moment)
+function boxMove(up, from) { const [a, b] = boxLim(), v = Math.max(a, Math.min(b, from + (boxFlow() ? -up : up))); BOX.auto = 0; if (boxFlow()) BOX.st = v; else BOX.nar = v; boxSet(); }
+const boxNow = () => boxFlow() ? $('#stage').offsetHeight : $('#nar').offsetHeight, boxSave = () => { try { localStorage.setItem(BOX.key, JSON.stringify({nar: BOX.nar, st: BOX.st})); } catch (e) { } };
+// opened text needs room: the box grows to under half of the screen for as long as it is open
+function fitOpen() { const o = (XO.info || XO.cut) && !!$('#nar .nx') && !boxFlow(), v = o ? Math.round(innerHeight * .44) : 0; if (v !== BOX.auto && !(o && BOX.held)) { BOX.auto = v; boxSet(); } if (!o) BOX.held = 0; }
+{ const g = $('#narg'); let d = null;
+  g.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; e.preventDefault(); d = {y: e.clientY, from: boxNow()}; g.setPointerCapture(e.pointerId); g.classList.add('on'); });
+  g.addEventListener('pointermove', e => { if (d) { BOX.held = 1; boxMove(d.y - e.clientY, d.from); } });
+  const up = () => { if (d) { d = null; g.classList.remove('on'); boxSave(); } }; g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  const by = v => { BOX.held = 1; boxMove(v, boxNow()); boxSave(); }; $('#nUp').onclick = () => by(90); $('#nDn').onclick = () => by(-90);
+  g.addEventListener('dblclick', e => { if (e.target.closest('button')) return; BOX.nar = BOX.st = BOX.auto = 0; boxSet(); boxSave(); });
+  g.addEventListener('keydown', e => { const k = {ArrowUp: 40, ArrowDown: -40}[e.key]; if (k && e.target === g) { e.preventDefault(); by(k); } });
+  // a low 3D view keeps the monitor's numbers and drops its traces
+  new ResizeObserver(() => { const s = $('#stage'); s.classList.toggle('short', innerWidth > 860 && s.offsetHeight < 275); }).observe($('#stage'));
+  addEventListener('resize', boxSet); boxSet(); }
 // imaging steps open on the finding itself; every step offers the other findings and the wider views as buttons
 const FINDV = new Set(['cxr', 'pxr', 'xr', 'ctpan', 'cthead', 'cthead2', 'cta', 'fast', 'rug']);
 function chips(st, finds, cur, sh, base) {
@@ -238,5 +297,9 @@ panes({A, WB, P, T, S: () => S, $, $$, esc, r0, f1, tab, card, show, openCase, p
 const Q = new URLSearchParams(location.search);
 if (BY[Q.get('case')]) openCase(BY[Q.get('case')], Math.max(0, (+Q.get('step') || 1) - 1)); else if (Q.get('build') && A.fromCode) { const c = A.fromCode(Q.get('build')); if (c) openCase(c); else tab('build'); } else { $('#nar').innerHTML = '<h2>One body, many problems</h2><p>A patient with a head injury, a broken thigh and a weak heart is not three patients. The blood that is lost, the fluid that is given, the oxygen and the pressure are shared by every organ.</p><p>Pick a case on the right, or build your own patient. The body is see-through at the start: tap any part to read what it does for the whole patient.</p>'; }
 window.__sen = {A, show, openCase, tab};
+// the travel bar up and down the body and double-tap on the skin (shared ../bodyctl.js)
+if (S) window.__simAd = {THREE, camera: S.cam, scene: S.scene, canvas: S.r.domElement, getY: () => S.ctl.target.y, range: () => [2, 164],
+  shiftY(dy) { S.fly = null; S.user = true; S.cam.position.y += dy; S.ctl.target.y += dy; S.ctl.update(); markView(''); },
+  isCover: o => o.userData.layer === 'skin', coverOff: () => { A.L.skin = 0; A.userL = true; drawLayers(); S.layers(A.L); return 'Skin'; }};
 // home page search and ?find= links (deeplink.js): the parts of the 3D body by name
 window.PartFocus = {index: () => S && S.ready ? Object.values(S.P).map(p => ({label: p.n, id: p.id})) : [], focus: name => { if (!S || !S.ready) return false; const q = String(name).toLowerCase(), L = Object.values(S.P), p = L.find(x => x.n.toLowerCase() === q) || L.find(x => x.n.toLowerCase().includes(q)); if (!p) return false; try { S.focus([p.id]); } catch (e) { } partCard({id: p.id}); return true; }};
