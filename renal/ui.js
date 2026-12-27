@@ -573,6 +573,7 @@ initSteps({UI, P, derive, popup, focusKey,
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.setup({sim:'renal', host:'#ccard > h2', current:() => UI.caseId, get:id => caseById(id),
+      pics:c => window.StepScan?.pics([IMG[c.img]]),
       norm:c => ({sc:c.sc, title:c.n, story:c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.temp},
         mech:[c.mech || c.sum, ...(TL[c.id] || []).slice(0, 3).map(s => Array.isArray(s) ? s[2] : s.x)].filter(Boolean).join(' '),
         find:c.find || [], signs:c.find || [], dx:c.dx || [], pearl:c.pearl,
