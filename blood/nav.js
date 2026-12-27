@@ -241,7 +241,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 
 // offline cache (sw.js at the site root): repeat visits load from the phone instead of the network
 (function () {
-  if (!('serviceWorker' in navigator) || !/github\.io$|\.workers\.dev$|\.pages\.dev$|^localhost$|^127\./.test(location.hostname)) return;
+  if (!('serviceWorker' in navigator) || !/github\.io$|\.workers\.dev$|\.pages\.dev$|\.evbohealth\.com$|^localhost$|^127\./.test(location.hostname)) return;
   var root = location.pathname.replace(/\/(brain-sim|musculoskeletal|heart|lungs|nervous-system|vascular|reproductive|digestive|renal|endocrine|blood|surgery|senses|whole)(\/.*)?$/, '/').replace(/[^\/]*$/, '');
   function go() {
     navigator.serviceWorker.register(root + 'sw.js', {scope: root}).then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
