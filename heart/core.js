@@ -209,7 +209,7 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=4').then(r => r.json())]);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=4').then(r => r.json()), fetch('flow/outer.bin?v=1').then(r => r.ok ? r.arrayBuffer() : null).then(b => { S.outer = b && b.byteLength > 1000 ? new Uint8Array(b) : null; }).catch(() => {})]);   // outer.bin: which points of the wall are on the outside of the heart (tools/flow/outer.py)
   S.lmk = lmk;
   for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc','aR','nR','aL','nL']) U[k].value.copy(V3(lmk[k]));
   U.uTrim.value.set(U.avc.value.x, U.avc.value.y, U.avc.value.z, 0);
@@ -437,7 +437,8 @@ function buildDistTex() {
     const g = m.geometry, pos = g.attributes.position, nor = g.attributes.normal, aw = g.attributes.aw;
     for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i); let outer = 0, fat = 0;
       if (c === 'wall') { let best = 0, bd = 1e9; for (let k = 0; k < 4; k++) { const d = (x - cs[k].x) ** 2 + (y - cs[k].y) ** 2 + (z - cs[k].z) ** 2; if (d < bd) { bd = d; best = k; } }
-        const cc = cs[best]; outer = nor.getX(i) * (x - cc.x) + nor.getY(i) * (y - cc.y) + nor.getZ(i) * (z - cc.z) > 0 ? 1 : 0; fat = outer ? aw.getZ(i) : 0; }
+        const cc = cs[best]; outer = nor.getX(i) * (x - cc.x) + nor.getY(i) * (y - cc.y) + nor.getZ(i) * (z - cc.z) > 0 ? 1 : 0;
+        if (S.outer && pos.count >> 3 < S.outer.length) outer = S.outer[i >> 3] >> (i & 7) & 1; fat = outer ? aw.getZ(i) : 0; }
       P.push(x, y, z); F.push(fat); O.push(outer); } }
   distTex = makeField(P, F, O);
 }
@@ -593,15 +594,15 @@ function buildCaps() {
 let fluid = null;
 function buildFluid() {
   if (!distTex) return; if (!fluid) {
-    const m = new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.22, transparent:true, depthWrite:false, side:THREE.DoubleSide});
+    const m = new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.6, transparent:true, depthWrite:false, side:THREE.DoubleSide});
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, {uDist:{value:distTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}});
       sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vW = (modelMatrix*vec4(position,1.0)).xyz;');
       sh.fragmentShader = 'varying vec3 vW;\nuniform highp sampler3D uDist; uniform vec3 uDLo; uniform float uDSz;\n' + DEFORM.replace('attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;', 'vec4 aw = vec4(0.0);') + CAPFRAG + sh.fragmentShader
         .replace('#include <color_fragment>', `#include <color_fragment>
-        vec3 p = vW; for(int i=0;i<3;i++) p = vW - (deform(p) - p); vec4 dv = texture(uDist, (p-uDLo)/uDSz); float d = dv.r*0.9, T = min(0.8, 0.12 + uEff*0.6);
+        vec3 p = vW; for(int i=0;i<3;i++) p = vW - (deform(p) - p); vec3 q = (p-uDLo)/uDSz; if (any(lessThan(q,vec3(0.0))) || any(greaterThan(q,vec3(1.0)))) discard; vec4 dv = texture(uDist, q); float d = dv.r*0.9, T = min(0.8, 0.12 + uEff*0.6);
         if (dv.b < 0.5 || d > T || uEff < 0.08) discard; float sac = smoothstep(T-0.11, T-0.07, d);
         diffuseColor.rgb = mix(s2l(vec3(0.86,0.68,0.32))*(0.8+0.3*cn(p*2.0)), s2l(vec3(0.93,0.87,0.72)), sac); diffuseColor.a = mix(0.9, 1.0, sac);`); };
-    m.customProgramCacheKey = () => 'effusion'; fluid = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), m); fluid.renderOrder = 24; fluid.raycast = () => {}; scene.add(fluid); }
+    m.customProgramCacheKey = () => 'effusion'; fluid = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), m); fluid.renderOrder = 24; fluid.raycast = () => {}; scene.add(fluid); }
   fluid.visible = S.cut.on && !S.see;
 }
 function placeCaps() {
@@ -638,6 +639,7 @@ export function flyTo(target, dir, dist, now) {
   tween = {t:0, a, b, dth, t0:controls.target.clone(), t1:target.clone(), dur:Math.min(1.5, 0.6 + 0.3 * move)};
 }
 // a hand on the model always wins over a camera move that is still running
+export function aimLight(target) { dirL.position.copy(camera.position).add(new THREE.Vector3(6, 12, 4)); dirL.target.position.copy(target); dirL.target.updateMatrixWorld(); }
 export function stopFly() { tween = null; }
 export const flying = () => !!tween;
 let held = false;

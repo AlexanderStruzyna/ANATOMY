@@ -1,4 +1,4 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=384';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=384';
 import * as LES from './lesion3d.js?v=536';
 import * as __C from './core.js?v=384'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=384';
@@ -148,7 +148,7 @@ import('./core.js?v=384').then(m => m.on('error', showErr));
   LES.build(cutDefs()['4ch']); setTimeout(warm, 1500);
   // nerves, outer vessels and lymph nodes around the heart stay out of cutaways and case views (their switch brings them back)
   window.__X3D.hideGroups = g => S.cut.on || walking() ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
-  window.__ex = EX; window.__sim = {setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+  window.__ex = EX; window.__sim = {setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:(n, live) => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); if (live) { const mm = eng.mech(eng.t); mm.sys = mm.open > 0; flowStep(1 / 60, mm); } } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
@@ -339,6 +339,39 @@ function clearForNewCase() {
 
 window.__simCases = () => SCEN.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 // case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and changes its fields while it is open
+// A still of the 3D heart as it is now, cut in view k, for the case builder: {cv, at: {part: [x, y]}} with x and y from 0 to 1.
+// The picture on screen is put back before the next frame, so nothing flickers.
+let snapRT = null;
+function snap(k, W, H, parts) {
+  // a still of the heart as it is now, in cut or view k, W x H pixels whatever size the 3D view has on screen. It is drawn into its own
+  // buffer, marked like a headset buffer so three.js gives it the same tone mapping and color space as the screen
+  const cd = cutDefs()[k], {renderer, scene, camera, controls} = get(); if (!renderer.capabilities.isWebGL2) return null;
+  const was = {p:camera.position.clone(), t:controls.target.clone(), q:camera.quaternion.clone(), on:S.cut.on, n:S.cut.n.clone(), d:S.cut.d, name:S.cut.name, see:S.see, f:!!focusSpr?.visible,
+    asp:camera.aspect, vw:camera.view && {...camera.view}};
+  const out = document.createElement('canvas'), at = {}, hid = []; out.width = W; out.height = H;
+  if (!snapRT || snapRT.width !== W || snapRT.height !== H) { snapRT && snapRT.dispose(); snapRT = new THREE.WebGLRenderTarget(W, H, {samples:4, depthBuffer:true, stencilBuffer:true});
+    renderer.setRenderTarget(snapRT); renderer.setRenderTarget(null); snapRT.texture.colorSpace = THREE.SRGBColorSpace; snapRT.isXRRenderTarget = true; }
+  try {
+    U.uInf.value.set(...target.inf); U.uKin.value.set(...target.kin); U.uDil.value.set(...target.dil); for (const [u, t] of [['uEff', 'eff'], ['uCol', 'col'], ['uRVd', 'rvd'], ['uSept', 'sept']]) U[u].value = target[t];
+    if (focusSpr) focusSpr.visible = false; S.see = false; let c = new THREE.Vector3(0, 0.9, 0), dir, tall = 13.5;
+    if (cd) { const d = -cd.n.dot(cd.p); setCut(true, cd.n, d, cd.label); defectFrame(); dir = cd.cam ? cd.cam.clone() : cd.n.clone().negate(); if (k === 'axial') dir.set(0, -1, 0.02); c = cd.p.clone(); tall = {sax:9.6, aov:5.6, valve:10.5, axial:12, '4ch':12.6, lax:13.4, open:13}[k] || 12; }
+    else { setCut(false); dir = new THREE.Vector3(...(VIEWS[k] || VIEWS.front).dir); tall = 15; }
+    camera.clearViewOffset(); camera.aspect = W / H; camera.updateProjectionMatrix();
+    const dist = tall / 2 / Math.tan(camera.fov * Math.PI / 360) * (1 + 0.08 * (target.eff || 0));
+    stopFly(); camera.position.copy(c).addScaledVector(dir.normalize(), dist); camera.lookAt(c); camera.updateMatrixWorld(); aimLight(c);
+    scene.traverse(o => { if (o.isMesh && o.visible && o.material && o.material.userData && o.material.userData.alOrig) { o.visible = false; hid.push(o); } });   // loose blood cells of a flow animation
+    renderer.setRenderTarget(snapRT); renderer.render(scene, camera); const px = new Uint8Array(W * H * 4); renderer.readRenderTargetPixels(snapRT, 0, 0, W, H, px); renderer.setRenderTarget(null);
+    const g = out.getContext('2d'), im = g.createImageData(W, H); let lit = 0; for (let y = 0; y < H; y++) im.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+    for (let i = 3; i < im.data.length; i += 4) im.data[i] = 255; for (let i = 0; i < im.data.length; i += 4001 * 4) lit += im.data[i]; if (!lit) return null;   // nothing was drawn
+    g.putImageData(im, 0, 0);
+    for (const q of parts || []) { let p = Array.isArray(q) ? new THREE.Vector3(...q) : focusPos(q); if (!p) continue; if (cd) { const d = S.cut.n.dot(p) + S.cut.d; p = p.clone().addScaledVector(S.cut.n, Math.max(0, 0.1 - d)); }
+      p = p.project(camera); const x = (p.x + 1) / 2, y = (1 - p.y) / 2; if (x > 0.03 && x < 0.97 && y > 0.04 && y < 0.96) at[q] = [x, y]; }
+  } finally {
+    for (const o of hid) o.visible = true; renderer.setRenderTarget(null); camera.aspect = was.asp; if (was.vw && was.vw.enabled) camera.setViewOffset(was.vw.fullWidth, was.vw.fullHeight, was.vw.offsetX, was.vw.offsetY, was.vw.width, was.vw.height); camera.updateProjectionMatrix();
+    S.see = was.see; setCut(was.on, was.n, was.d, was.name); camera.position.copy(was.p); controls.target.copy(was.t); camera.quaternion.copy(was.q); camera.updateMatrixWorld(); if (focusSpr) focusSpr.visible = was.f; frame(0, 0);
+    renderer.render(scene, camera); }
+  return {cv:out, at};
+}
 window.__simBuild = {ready: () => !!cur, get: id => SCEN.find(s => s.id === id), cur: () => cur && cur.id, list: () => SCEN.map(s => s.id),
   load(id) { document.querySelector('.tab[data-p=cases]')?.click(); loadCase(id); document.querySelector('#cbody')?.scrollIntoView({block:'start'}); }};
 function loadCase(id, first) {
@@ -752,6 +785,7 @@ function buildFocus() {
 }
 function focusPos(k) {
   if (k === 'AV' && S.aortic) return S.aortic.c.clone();
+  if (k === 'apex') return new THREE.Vector3(...S.lmk.apex).lerp(new THREE.Vector3(...S.lmk.cLV), 0.12);
   if (S.lmk[k]) return new THREE.Vector3(...S.lmk[k]);
   if (k === 'laa') { const m = EX.OV.laa?.children?.[0]; if (m) return m.position.clone(); }
   if (k === 'septum') return new THREE.Vector3(...S.lmk.cLV).lerp(new THREE.Vector3(...S.lmk.cRV), 0.5);
