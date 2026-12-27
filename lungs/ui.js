@@ -6,13 +6,13 @@ import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=536';
 import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=571';
 import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=536';
 import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=571';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=571';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=574';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=384';
 import {IMG} from './images.js?v=477';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=571';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=574';
 import {initVentConsole, openVentConsole} from './ventui.js?v=536';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=536';
 import {initBehave, openBehave, behTick, behReset} from './behave.js?v=536';
@@ -468,7 +468,7 @@ function updateLive() {
   const t = $('#livetab'); if (!t) return;
   const M = Ph.measure(), f = (v, d = 0) => isNaN(v) ? '--' : v.toFixed(d), KD = Sx.pat.kid?.norm;
   const rows = [['SpO2', f(Sx.SpO2) + '%', Sx.SpO2 < 90 ? 'lo' : '', '94–98%'], ['Resp rate', f(Sx.RRtot) + '/min', (KD ? Sx.RRtot > 60 || Sx.RRtot < 20 : Sx.RRtot > 24 || Sx.RRtot < 10) ? 'hi' : '', KD?.rr || '12–20'],
-    ['Tidal volume', f(((onVent() ? Sx.vteLast : Sx.vtiLast) || 0) * 1000 * volK(), Sx.pat.kid ? 1 : 0) + ' mL', '', KD ? '4–6 mL/kg' : '6–8 mL/kg'], ['Minute vent.', f(Sx.VE * volK(), KD ? 2 : 1) + ' L/min', '', KD ? '0.2–0.3 per kg' : '5–8'],
+    ['Tidal volume', f(((onVent() ? Sx.vteLast : Sx.vtiLast) || Sx.VTavg || 0) * 1000 * volK(), Sx.pat.kid ? 1 : 0) + ' mL', '', KD ? '4–6 mL/kg' : '6–8 mL/kg'], ['Minute vent.', f(Sx.VE * volK(), KD ? 2 : 1) + ' L/min', '', KD ? '0.2–0.3 per kg' : '5–8'],
     ['EtCO2', f(Sx.EtCO2) + ' mmHg', Sx.EtCO2 > 45 ? 'hi' : Sx.EtCO2 < 30 ? 'lo' : '', '35–45'], ['Heart rate', f(Sx.HR), Sx.HR > (KD ? 160 : 110) ? 'hi' : Sx.HR < (KD ? 90 : 50) ? 'lo' : '', KD?.hr || '60–100'],
     ['Blood pressure', `${f(Sx.SBP)}/${f(Sx.DBP)} (${f(Sx.MAP)})`, Sx.MAP < (KD ? 36 : 65) ? 'lo' : Sx.MAP > 110 ? 'hi' : '', KD ? 'MAP ' + KD.map : 'MAP ≥ 65'], ['Support', supportName(), '', 'FiO2 ' + Math.round(Sx.FiO2 * 100) + '%'],
     ['Position', POSNAME[VS.posture] || VS.posture, '', ''], ['Auto-PEEP', f(M.PEEPi, 1) + ' cmH2O', M.PEEPi > 3 ? 'hi' : '', '0']];
