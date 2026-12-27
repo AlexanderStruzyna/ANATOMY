@@ -139,7 +139,7 @@ export function viewsFor(s0, side) {
   const s = {...s0, dir:sideDir(s0, side)};
   const fxs = s.fx || [];
   const bony = fxs.some(e => e.fr || e.dis || e.wedge);
-  const hasLig = fxs.some(e => e.lig), hasNv = fxs.some(e => e.nv);
+  const hasLig = fxs.some(e => e.lig || e.lt), hasNv = fxs.some(e => e.nv);
   const soft = fxs.some(e => e.tear || e.swell || e.col);
   const spine = /spine/.test(s.r) || fxs.some(e => e.wedge);
   const latDir = side === 'L' ? 'left' : 'right';

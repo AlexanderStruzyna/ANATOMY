@@ -807,7 +807,7 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
         tx:(c.tx?.steps || []).map(k => ({n:NTX[k] || k, why:whyTx(c.id, k), k})), pearl:(c.key || [])[0] || '', heal:false, noScene:true, sc:/^(c[5-8]|l[3-5]|s1)rad$|^redisc$|^x4_farlat$/.test(c.id) ? {s:['disc-root'], tx:0} : /^(cts|ulnar|guyon|tarsal|meralgia|saph|fibular|radial|crutch|x4_pronsyn)$/.test(c.id) ? {s:['nerve-squeeze']} : c.id === 'msmy' ? {s:['ms-plaque']} : /^(ino|optn)$/.test(c.id) ? {s:['ms-plaque'], tx:0} : c.id === 'sci_t4' ? {s:['dysreflexia']} : /^sci_c[34567]$/.test(c.id) ? {s:['spastic'], r:[[0, 1]], tx:0} : /^(x4_hsp|x8_cp|x7_baclofen)$/.test(c.id) ? {s:['spastic'], r:[[3, 3]], tx:0} : c.id === 'x5_phn' ? {s:['pain-sens']} : c.id === 'x4_crps' ? {s:['pain-sens'], tx:0} : undefined,
         stages:['Day 1', 'Week 1', 'Week 4', 'Month 3', 'Month 6']}; },
       sync:(sy, c, i, step) => { if (APP.case?.id !== c.id) return; if (!STG.active()) stageOn(c, {noView:true}); STG.act(sy, step, c); },
-      tune, unfollow:() => STG.rest(), close:() => STG.rest()});
+      tune:(steps, n, c) => { tune(steps, n, c); window.SpineScan?.tune(steps, c); }, unfollow:() => STG.rest(), close:() => STG.rest()});
   };
   setup();
 }

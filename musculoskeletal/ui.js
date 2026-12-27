@@ -197,6 +197,7 @@ export function txFor(s) {
     if (out.includes(k) || !re.test(txt)) continue;
     if (['plate', 'nail', 'screws', 'kwire', 'exfix', 'reduce'].includes(k) && !bony) continue;
     if (k === 'rods' && !/spine/.test(s.r)) continue;
+    if (k === 'screws' && s.scan && out.includes('rods')) continue;   // the fusion already names its screws
     if (k === 'nail' && /spine|hand|foot|wrist/.test(s.r)) continue;
     if (k === 'kypho' && !(s.fx || []).some(e => e.wedge)) continue;
     out.push(k);
@@ -447,11 +448,11 @@ import('./explore.js?v=490').then(() => import('./drag.js?v=282')).then(() => im
         else if (e.kind === 'rigid') add(nm(e.p), ST.scn?.k === 'dislocation' ? (heal ? 'Back in the joint' : tx ? 'Put back in the joint' : 'Out of joint (dislocated)') : ST.scn?.k === 'joint' ? 'Out of line because the joint surface is worn or damaged' : ST.scn?.k === 'nerve' ? 'Held in this position by the weak or numb muscles' : (heal ? 'Back in its normal position' : 'Shifted out of its normal position'), '#ffb04a', () => FX.injuryCenter() || mid(e.p)());
         else if (e.kind === 'wedge') add(nm(e.p), e.burst ? 'Burst fracture: the bone is crushed and spreads out' : 'Crushed at the front into a wedge shape', '#ff5a4a', mid(e.p));
       }
-      for (const L of ST.ligs) if (L.g && L.mesh) add(L.spec?.n || 'Ligament', tx && ST.tx.has('repair') ? 'Repaired ligament' : L.g >= 3 ? 'Ligament torn through' : L.g === 2 ? 'Ligament partly torn' : 'Ligament stretched (sprain)', '#de8a74', () => L.mesh.getWorldPosition(new T3.Vector3()));
+      for (const L of ST.ligs) if (L.g && L.mesh) add(L.spec?.n || 'Ligament', tx && ST.tx.has('repair') ? 'Repaired ligament' : L.g >= 3 ? 'Ligament torn through' : L.g === 2 ? 'Ligament partly torn' : 'Ligament stretched (sprain)', '#de8a74', () => { const g = L.mesh.geometry, at = FX.injuryCenter(); if (at && L.pts?.length > 3 && /spine/.test(ST.scn?.r)) return L.pts.reduce((m, x) => x.base.distanceTo(at) < m.distanceTo(at) ? x.base : m, L.pts[0].base).clone(); g.computeBoundingBox(); return L.mesh.localToWorld(g.boundingBox.getCenter(new T3.Vector3())); });
       for (const k of ST.marks) add(k.m.userData.label || 'Finding', '', '#' + (k.m.material.color || k.m.userData.mat?.color || new T3.Color('#ff8a4a')).getHexString(), () => k.m.getWorldPosition(new T3.Vector3()));
       for (const e of ST.effects) {
         if (e.kind === 'tear') add(nm(e.p), 'Torn muscle or tendon', '#d8434a', mid(e.p));
-        else if (e.kind === 'color') add(nm(e.p), e.p.c === 'bone' ? 'Diseased bone' : e.p.c === 'cartilage' ? 'Damaged cartilage' : 'Inflamed or affected tissue', '#' + e.col.getHexString(), mid(e.p));
+        else if (e.kind === 'color') add(nm(e.p), e.say || (e.p.c === 'bone' ? 'Diseased bone' : e.p.c === 'cartilage' ? 'Damaged cartilage' : 'Inflamed or affected tissue'), '#' + e.col.getHexString(), mid(e.p));
         else if (e.kind === 'swell') add(nm(e.p), 'Swollen tissue', '#c98a7a', mid(e.p));
       }
       return out; }};
@@ -470,7 +471,7 @@ import('./explore.js?v=490').then(() => import('./drag.js?v=282')).then(() => im
           mechKind:s.sc || BSC[s.id] ? null : s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
           where:({knee:['knee'], tlspine:['spine'], leg:['leg'], hand:['forearm'], hip:['hip'], cspine:['neck'], shoulder:['shoulder'], elbow:['elbow'], thigh:['thigh'], foot:['leg'], wrist:['forearm'], ankle:['leg'], pelvis:['pelvis'], chest:['lungs'], head:['brain'], forearm:['forearm'], arm:['arm']})[s.r],
           stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
-      tune:(steps, c, raw) => window.MSK7?.tune(steps, c, raw),
+      tune:(steps, c, raw) => { window.MSK7?.tune(steps, c, raw); window.SpineScan?.tune(steps, raw); },
       sync:(sy, s) => {
         if (UI.scn?.id !== s.id) return; const V = allViews(s);
         if (sy.k === 'wide') { txOn(null); xray(false); stopPlay(); applyView(s, V[0]); setT(0); }

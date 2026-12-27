@@ -64,7 +64,7 @@ function arrows(cx, p, dirs, len, col, out) { const m = mat(col, {em:.6, bump:0}
 // the frame every spine case shares: the bone behind the cord is cut away, the cord is see-through and its three big tracts run inside
 export function spine(cx, y) {
   const {c, st, ST, s} = cx, z = cz(y), dz = cz(y + 1.5) - cz(y - 1.5), n = V(0, dz / 3, -1).normalize().negate(), below = y < S.N.conusY + .5;   // keep what lies in front of a plane along the back of the cord
-  const p0 = V(0, y, z - (below ? .5 : cw(y).d * .55)); ST.clip = {n, d:-n.dot(p0)}; const out = {labs:[], f:null}; const cv = st.cordVis, tr = [];
+  const p0 = V(0, y, z - (below ? .5 : cw(y).d * .55)); ST.clip = ST.sag ? {n:V(-1, 0, 0), d:.02} : {n, d:-n.dot(p0)}; const out = {labs:[], f:null}; const cv = st.cordVis, tr = [];
   if (!below || cv) {
     const top = 149, bot = Math.max(S.N.conusY + .4, 105), pts = f => { const a = []; for (let q = top; q >= bot; q -= 1.6) { const w = cw(q); a.push(f(w, q)); } return a; };
     const syn = cv?.syn, ly = cv ? (c.stageY ?? y) : y, bl = 1 - (ly - bot) / (top - bot), dead = {cst:{complete:1, incomplete:1, central:.75, anterior:1, brown:1, scd:.7}[syn] || (/^x4_htlv$/.test(c.id) ? 1 : 0), dc:{complete:1, incomplete:.8, posterior:1, scd:1, brown:1}[syn] || 0, stt:{complete:1, incomplete:.8, anterior:1, brown:1, syrinx:.8}[syn] || 0};
@@ -93,11 +93,11 @@ OB.disc = (cx, v, side, how) => {
     paint:() => { if (!mid) redRoots(root, sd); }, up:(t, L, T, D) => { const k = ez(L) * (1 - .82 * T); neck.scale.setScalar(1); neck.geometry.setDrawRange(0, Math.floor(30 * k) * 84); m.userData.k(Math.max(.001, k > .3 ? (k - .3) / .7 : .001)); hot.material.opacity = D * (.45 + .3 * Math.sin(t * 5)); tear.visible = L > .1; }};
 };
 OB.epi = (cx, kind, a, b) => {
-  const y0 = vbY(a), y1 = vbY(b), y = (y0 + y1) / 2, H = Math.abs(y0 - y1) / 2 + .3, lum = a[0] === 'L', s = cx.s, front = kind === 'tumor', K = {abscess:'abscess', hema:'hema', fat:'fat', tumor:'tumor', mening:'mening', scar:'scar'}[kind];
+  const y0 = vbY(a), y1 = vbY(b), y = (y0 + y1) / 2, H = Math.abs(y0 - y1) / 2 + .3, lum = a[0] === 'L', s = cx.s, front = kind === 'tumor', K = {abscess:'abscess', hema:'hema', sub:'hema', fat:'fat', tumor:'tumor', mening:'mening', scar:'scar'}[kind];
   const pts = [], n = 9; for (let i = 0; i <= n; i++) { const q = y + H - i / n * 2 * H; pts.push(V(s * (kind === 'mening' ? .42 : front ? .5 : .46), q, cz(q) + (front ? .3 : -.18))); }
   const h = kind === 'mening' ? .55 : 1, m = kind === 'mening' ? lump(cx, 'mening', V(s * .52, y, cz(y)), .78, [.85, 1.35, .8], 6, .18) : tube(pts, u => (lum ? .62 : .46) * Math.sin(Math.PI * cl(u, .02, .98)) ** .45 * (.75 + .6 * noise(u * 7 + 2, 3, 1)), KIND[K](), cx.g, 70, 18); m.renderOrder = 2;
   const bug = kind === 'abscess' ? cells(cx, V(s * .5, y, cz(y) - .3), 1.1, 26, 0xf4f0d8, .06) : null; if (!lum) cordDef(y, H * .75, {sx:.72, sz:.8, dx:-s * .24, dz:front ? -.12 : .1});
-  const nm = {abscess:'Pus outside the dura', hema:'Blood outside the dura', fat:'Extra fat in the canal', tumor:'Tumor grown into the canal', mening:'Tumor beside the cord', scar:'Scar tissue around the root'}[kind];
+  const nm = {abscess:'Pus outside the dura', hema:'Blood outside the dura', sub:'Blood inside the dura, around the roots', fat:'Extra fat in the canal', tumor:'Tumor grown into the canal', mening:'Tumor beside the cord', scar:'Scar tissue around the root'}[kind];
   return {f:V(0, y, cz(y)), R:Math.max(lum ? 5 : 3.8, H * 1.25), labs:[lab(V(s * .75, y + H * .3 * h, cz(y) - .4), nm, {c:'r', d:1}), ...(lum ? [lab(V(-s * .45, y - .8, cz(y)), 'Nerve roots of the cauda equina', {at:'focus'})] : [lab(V(-s * .25, y + .8, cz(y)), 'Cord pushed aside', {c:'o', d:1, at:'focus'})])], up:(t, L, T, D) => { if (m.userData.k) m.userData.k(ez(L) * (1 - T) + .001); else { const k = Math.max(.02, ez(L) * (1 - .95 * T)); m.visible = k > .03; m.scale.set(1, 1, 1); for (let i = 0; i < 1; i++) m.geometry.setDrawRange(0, 1e9); squeeze(m, pts, k); } bug && bug(t, D); }};
 };
 // thickness of a tube that was built along pts, without rebuilding it
@@ -121,6 +121,23 @@ OB.cord = (cx, kind, a, b) => {
   cordDef(y, hh * .8, kind === 'rad' ? {sx:.86, sz:.86} : {sx:1.24, sz:1.2}); const bub = kind === 'gas' ? many(new THREE.SphereGeometry(1, 16, 12), mat(0xe8f6ff, {op:.7, r:.05, em:.3, bump:0}), 40, g) : null, rd = rng(3), q = [...Array(40)].map(() => [rd() * TAU, rd(), rd()]), imm = /inflam|long/.test(kind) ? cells(cx, V(0, y, cz(y)), .75, 24, 0xc8a0f0, .05) : null, v = V(0, 0, 0);
   return {f:V(0, y, cz(y)), R:Math.min(9, Math.max(3.2, hh * 1.15)), labs:[lab(V(0, y - hh * .25, cz(y)), nm, {c:'r'})], up:(t, L, T, D) => { squeeze(m, pts, Math.max(.02, ez(D))); squeeze(halo, pts, Math.max(.02, D)); halo.material.opacity = .16 + .1 * Math.sin(t * 2.4); imm && imm(t, D);
     if (bub) { for (let i = 0; i < 40; i++) { const u = (q[i][1] + t * .05) % 1, yy = y - 3 + u * 6; v.set(Math.cos(q[i][0]) * W.w * 1.05, yy, cz(yy) - Math.abs(Math.sin(q[i][0])) * W.d * 1.05); bub.set(i, v, D * (.05 + .09 * q[i][2])); } bub.done(); } }};
+};
+// front (anterior) and back (posterior) longitudinal ligaments across the disc below v. o: all, pll 0 whole, 1 partly torn, 2 torn through; slip: the space is torn open too
+OB.lig = (cx, v, o = {}) => {
+  const y = dY(v), D0 = dPart(v), b = box(D0), lum = v[0] === 'L', cer = v[0] === 'C', k = cer ? 1 : lum ? 1.7 : 1.3, H = cer ? 2.6 : 4, xm = 0, g = cx.g, parts = [], n = 7; cx.c.stageY = y; cx.ST.sag = 1;   // cut down the middle and seen from the side, like an MRI
+  const zAt = (front, q) => { return front ? b.max.z + .08 + .05 * Math.abs(q - y) : cz(q) + (cer ? .62 : .8); };
+  const band = (front, tear) => { const w = (front ? .16 : .11) * k; for (let i = 0; i < n; i++) { const x = xm + (.45 - i) * w, torn = tear > 1 || tear === 1 && i % 2 === 0; const run = (y0, y1, curl) => { const p = []; for (let j = 0; j <= 7; j++) { const u = j / 7, q = mix(y0, y1, u); p.push(V(x + (curl ? .12 * Math.sin(i * 2.3) * u * u : 0), q, zAt(front, q) + (curl ? (front ? .22 : -.1) * u ** 3 : 0))); } return p; };
+      const M = c => mat(c, {r:.35, cc:.5, em:.12}); if (!torn) { parts.push({m:mesh(tubeGeo(curve(run(y + H / 2, y - H / 2)), w * .46, 26, 7), M(0xe6ece8), null, g), d:0}); continue; }
+      for (const s of [1, -1]) parts.push({m:mesh(tubeGeo(curve(run(y + s * H / 2, y + s * .03, true)), w * .46, 26, 7), M(0xd8605a), null, g), d:s * (.16 + .07 * (i % 3)) * k}); } };
+  band(true, o.all || 0); band(false, o.pll || 0);
+  const bl = lump(cx, 'blood', V(0, y, b.max.z + .22), .5 * k, [1.7, o.all > 1 ? 1.9 : 1.2, .4], 5, .3), dk = o.slip ? lump(cx, 'blood', V(0, y, (b.min.z + b.max.z) / 2), k, [1.4, .35, 1.1], 9, .3) : null, T = ['', 'partly torn', 'torn through'];
+  return {f:V(0, y, cz(y) + .5), R:cer ? 3.6 : 4.8, d:[1, .06, .12], labs:[...(o.all ? [lab(V(0, y + .35, b.max.z + .3), 'Front ligament (ALL): ' + T[o.all], {c:'r'})] : []), ...(o.pll ? [lab(V(0, y + .1, cz(y) + (cer ? .62 : .8)), 'Back ligament (PLL): ' + T[o.pll], {c:'o', d:1})] : [])],
+    up:(t, L, T0, D) => { const e = ez(L) * (1 - .8 * T0); for (const p of parts) p.m.position.y = p.d * e; bl.userData.k(ez(L) * (o.all ? 1 : .001) * (1 - .8 * T0) + .001); dk && dk.userData.k(ez(L) * (1 - .8 * T0) + .001); }};
+};
+OB.bullet = (cx, v) => {   // a deformed bullet that stopped in the canal, with small splinters
+  const y = vbY(v), z = cz(y), g = cx.g, M = mat(0xb9a06a, {r:.28, cc:.6}), b = mesh(new THREE.CapsuleGeometry(.24, .42, 6, 16), M, null, g); b.position.set(.12, y + .1, z - .25); b.rotation.set(.5, .2, 1.1); b.scale.set(1.15, 1, .9); const r = rng(8);
+  for (let i = 0; i < 9; i++) { const c = mesh(new THREE.TetrahedronGeometry(.05 + .05 * r()), M, null, g); c.position.set(.12 + (r() - .3) * 1.7, y + .1 + (r() - .5) * 1.1, z - .1 + (r() - .5) * .6); c.rotation.set(r() * 3, r() * 3, 0); }
+  return {labs:[lab(V(.12, y + .1, z - .3), 'Bullet in the canal', {c:'y', d:1})], up:() => {}};
 };
 OB.syrinx = (cx, a, b) => { const p = S.N.seg[a].y, q = S.N.seg[b].y, y = (p + q) / 2, h = (p - q) / 2, pts = []; for (let i = 0; i <= 20; i++) { const k = p - i / 20 * 2 * h; pts.push(V(0, k, cz(k))); } const m = tube(pts, u => .36 * Math.sin(Math.PI * cl(u, .02, .98)) ** .5 * (.55 + .8 * noise(u * 11, 1, 1)), mat(0x5ab8ff, {r:.08, cc:1, em:.4}), cx.g, 90, 16); m.renderOrder = 1; cordDef(y, h * .9, {sx:1.35, sz:1.35});
   return {f:V(0, y, cz(y)), R:Math.min(6, h + 1), labs:[lab(V(0, y + h * .3, cz(y + h * .3)), 'Fluid-filled cavity (syrinx)', {c:'cy'}), lab(V(.3, y - h * .5, cz(y - h * .5)), 'Stretched cord', {c:'o', d:1})], up:(t, L, T, D) => squeeze(m, pts, Math.max(.02, D * (.92 + .08 * Math.sin(t * 3))))}; };
