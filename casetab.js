@@ -32,7 +32,10 @@
   const css = document.createElement('style');
   css.textContent = '#p-cases.ct-case>[data-ct=list],#p-cases.ct-case>[data-ct=dock],#p-cases.ct-list>[data-ct=case]{display:none!important}' +
     '.tabs>.tab.ctab,.tabs>button.ctab{min-width:0!important;max-width:min(100%,250px)!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.2;text-align:center}' +   // the whole case name, on two lines when it is long
-    '.tabs>.ctab{font-weight:700}';
+    '.tabs>.ctab{font-weight:700}' +
+    // when the tabs do not fit on one line: even rows, and the open case on its own full line under them, next to what it opens
+    '.tabs.ctwrap>.tab:not(.ctab){padding-left:5px!important;padding-right:5px!important}.tabs>.ctbrk{flex:0 0 100%;height:0;padding:0;margin:0}' +
+    '.tabs.ctwrap>.tab.ctab{flex:1 0 100%!important;order:9;max-width:none!important;border-top:1px solid var(--line,#24303c)}';
   document.head.appendChild(css);
 
   // ---------------------------------------------------------------- a picked case opens at the TOP of the side menu
@@ -132,7 +135,8 @@
     if (t === curTitle) return;
     const had = curTitle; curTitle = t;
     if (t) { ctab.textContent = label(t, true); ctab.title = 'This case: ' + t; ctab.style.display = ''; }
-    else { ctab.style.display = 'none'; if (mode === 'case') { const onCase = ctab.getAttribute('aria-selected') === 'true'; setMode('list'); if (onCase) showList(); } return; }
+    fitTabs();
+    if (!t) { ctab.style.display = 'none'; fitTabs(); if (mode === 'case') { const onCase = ctab.getAttribute('aria-selected') === 'true'; setMode('list'); if (onCase) showList(); } return; }
     // jump to the case tab when the person picked it (or it came in from a link), never when a case changes
     // in the background while they are working in another tab
     const picked = Date.now() - lastPick < 4000;
@@ -140,6 +144,22 @@
     const fromList = touched && paneShown() && mode === 'list';
     if (picked || linked || fromList) showCase();
     else if (mode === 'case' && paneShown() && Date.now() - hands < 12000) toTop();
+  }
+
+  // one line when everything fits; otherwise even lines (3 + 3, 4 + 3 ...) instead of one tab left alone on a line
+  let fitW = '';
+  function fitTabs(force) {
+    const bar = casesTab.parentElement, w = bar.clientWidth, T = [...bar.children].filter(e => e !== ctab && e.matches('.tab,[role=tab]') && e.offsetWidth), k = w + '|' + T.length + '|' + ctab.textContent + ctab.style.display;
+    if (!w || (k === fitW && !force)) return; fitW = k;
+    const lines = L => new Set(L.map(e => Math.round(e.offsetTop / 12))).size, clean = () => bar.querySelectorAll('.ctbrk').forEach(e => e.remove());
+    clean(); bar.classList.remove('ctwrap'); const tops = (ctab.offsetWidth ? [...T, ctab] : T).map(e => e.offsetTop + e.offsetHeight / 2);
+    if (T.length < 4 || Math.max(...tops) - Math.min(...tops) < 12) return;
+    bar.classList.add('ctwrap');
+    for (let n = 1; n <= 4; n++) {   // as few lines as possible
+      clean(); const per = Math.ceil(T.length / n);
+      for (let i = per; i < T.length; i += per) { const b = document.createElement('i'); b.className = 'ctbrk'; b.setAttribute('aria-hidden', 'true'); T[i].before(b); }
+      if (lines(T) <= n) break;
+    }
   }
 
   function init() {
@@ -156,6 +176,7 @@
     casesTab.addEventListener('click', () => { if (!internal) setMode('list'); });
     // any other tab: the case tab is no longer the selected one (some sims only update the tabs they knew at start)
     casesTab.parentElement.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.tab,[role=tab]'); if (t && t !== ctab && !internal) ctab.setAttribute('aria-selected', 'false'); }, true);
+    if (window.ResizeObserver) new ResizeObserver(() => fitTabs()).observe(casesTab.parentElement); setTimeout(() => fitTabs(true), 1500);
     setMode('list');
     addEventListener('pointerdown', () => { touched = true; }, true);
     addEventListener('keydown', () => { touched = true; }, true);
