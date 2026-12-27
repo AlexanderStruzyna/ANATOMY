@@ -11,7 +11,7 @@ const OPEN = new Set([
 ]);
 // What may be saved to an account: exam records, the review deck, quiz stats, the home page order and favorite views.
 const SAVED = /^(examx:[\w-]{1,40}(:opt)?|qzStats|qzPos|qzN|simOrder|simFavs|mix\.practice|vf:.{1,120})$/;
-const MAX_VALUE = 900_000, MAX_KEYS = 300, MAX_ADD = 200;
+const MAX_VALUE = 900_000, MAX_KEYS = 300, MAX_ADD = 500;
 const EMAIL = /^[^\s@<>"',;:\\()[\]]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const HOUR = 3600_000;
 
@@ -113,7 +113,14 @@ function addToHead(body, tag) {
 async function session(request) {
   if (!/anatomyplus\.session_token=/.test(request.headers.get('cookie') || '')) return null;
   const s = await auth().api.getSession({ headers: request.headers, query: { disableRefresh: true } });
-  return s ? { id: s.user.id, email: s.user.email, role: s.user.role } : null;
+  // the database is asked for the organization each time, so an end date works for people who are already signed in
+  return s && !await ended(s.user) ? { id: s.user.id, email: s.user.email, role: s.user.role } : null;
+}
+/** The name of this person's organization if its last day has passed (in every US time zone), else null. Admins always get in. */
+async function ended(user) {
+  if (user.role === 'admin') return null;
+  const o = await env.DB.prepare('SELECT o.name, o.endsOn FROM user u JOIN organization o ON o.id = u.orgId WHERE u.id = ? AND o.endsOn IS NOT NULL').bind(user.id).first();
+  return o && Date.now() >= Date.parse(o.endsOn + 'T00:00:00Z') + 36 * HOUR ? o.name : null;
 }
 const seen = new Map();
 async function recent(request) {
@@ -170,7 +177,12 @@ async function api(request, url, path) {
     if (!await allow('try-ip:' + ip, 300, HOUR) || !await allow('try:' + email, 30, HOUR)) return say('Too many tries. Wait an hour and try again.', 429);
     const r = await inner(request, '/sign-in/email-otp', { email, otp });
     if (!r.ok) return say('That code did not work. Check the email, or ask for a new code.', r.status >= 500 ? 500 : 400);
-    await env.DB.prepare('UPDATE user SET lastSignIn = ? WHERE email = ?').bind(new Date().toISOString(), email).run();
+    const user = await env.DB.prepare('UPDATE user SET lastSignIn = ? WHERE email = ? RETURNING id, role').bind(new Date().toISOString(), email).first();
+    const over = await ended(user);
+    if (over) {
+      await env.DB.prepare('DELETE FROM session WHERE userId = ?').bind(user.id).run();
+      return say(`Access for ${over} has ended. Ask your school or workplace, or write to support@evbohealth.com.`, 403);
+    }
     const res = json({ ok: true });
     for (const c of r.headers.getSetCookie()) res.headers.append('set-cookie', c);
     return res;
@@ -203,19 +215,26 @@ async function api(request, url, path) {
       return json({ user: me.id, items: results });
     }
     case 'PUT /api/progress': return save(me, body);
-    case 'GET /api/people': {
-      if (me.role !== 'admin') return say('Only admins can do this.', 403);
-      const { results } = await env.DB.prepare('SELECT id, email, role, createdAt, lastSignIn FROM user ORDER BY email').all();
-      return json({ me: me.id, people: results });
-    }
-    case 'POST /api/people': return me.role === 'admin' ? add(body) : say('Only admins can do this.', 403);
-    case 'PATCH /api/people': return me.role === 'admin' ? setRole(me, body) : say('Only admins can do this.', 403);
-    case 'DELETE /api/people': {
-      if (me.role !== 'admin') return say('Only admins can do this.', 403);
-      if (typeof body.id !== 'string') return say('Not allowed.', 400);
-      if (body.id === me.id) return say('You cannot remove yourself. Ask another admin.', 409);
-      await remove(body.id);
-      return json({ ok: true });
+  }
+  if (/ \/api\/(people|orgs)$/.test(route)) {
+    if (me.role !== 'admin') return say('Only admins can do this.', 403);
+    switch (route) {
+      case 'GET /api/people': {
+        const [people, orgs] = await env.DB.batch([
+          env.DB.prepare('SELECT id, email, role, orgId, createdAt, lastSignIn FROM user ORDER BY email'),
+          env.DB.prepare('SELECT id, name, seats, endsOn FROM organization ORDER BY name'),
+        ]);
+        return json({ me: me.id, people: people.results, orgs: orgs.results });
+      }
+      case 'POST /api/people': return add(body);
+      case 'PATCH /api/people': return 'orgId' in body ? move(body) : setRole(me, body);
+      case 'DELETE /api/people':
+        if (typeof body.id !== 'string') return say('Not allowed.', 400);
+        if (body.id === me.id) return say('You cannot remove yourself. Ask another admin.', 409);
+        await remove(body.id);
+        return json({ ok: true });
+      case 'POST /api/orgs': case 'PATCH /api/orgs': return saveOrg(body, request.method === 'POST');
+      case 'DELETE /api/orgs': return removeOrg(body);
     }
   }
   return say('Not found.', 404);
@@ -235,16 +254,69 @@ async function save(me, { key, value, base }) {
   return now ? json(now, 409) : say('Too many saved items.', 413);
 }
 
-async function add({ emails }) {
+const orgById = id => env.DB.prepare('SELECT id, name, seats, (SELECT COUNT(*) FROM user WHERE orgId = o.id) AS people FROM organization o WHERE id = ?').bind(id).first();
+const room = (org, wanted) => org.seats === null || org.people + wanted <= org.seats ? null
+  : say(`${org.name} has ${org.seats} seats and ${org.people} are used, so ${wanted === 1 ? 'one more does' : wanted + ' more do'} not fit. Nothing was changed.`, 409);
+
+/** Adds people, to an organization if one is given. Someone already on the list without one joins it; nobody is moved out of another. */
+async function add({ emails, orgId = null }) {
   if (!Array.isArray(emails) || !emails.length || emails.length > MAX_ADD) return say(`Add between 1 and ${MAX_ADD} emails at a time.`, 400);
+  const org = orgId === null ? null : typeof orgId === 'string' && await orgById(orgId);
+  if (orgId !== null && !org) return say('That organization is not there any more. Reload the page.', 404);
   const good = [], bad = [];
   for (const e of new Set(emails.map(x => String(x).trim().toLowerCase()).filter(Boolean))) (EMAIL.test(e) && e.length <= 254 ? good : bad).push(e.slice(0, 254));
-  const now = new Date().toISOString(); let added = 0;
-  if (good.length) {
-    const q = env.DB.prepare("INSERT INTO user (id, name, email, emailVerified, createdAt, updatedAt, role) VALUES (?, '', ?, 1, ?, ?, 'member') ON CONFLICT (email) DO NOTHING");
-    for (const r of await env.DB.batch(good.map(e => q.bind(crypto.randomUUID(), e, now, now)))) added += r.meta.changes;
+  const { results: had } = await env.DB.prepare('SELECT email, orgId FROM user WHERE email IN (SELECT value FROM json_each(?))').bind(JSON.stringify(good)).all();
+  const known = new Map(had.map(u => [u.email, u.orgId]));
+  const fresh = good.filter(e => !known.has(e)), joins = org ? good.filter(e => known.get(e) === null) : [];
+  const elsewhere = org ? good.filter(e => known.get(e) && known.get(e) !== org.id) : [];
+  const full = org && fresh.length + joins.length && room(org, fresh.length + joins.length);
+  if (full) return full;
+  const now = new Date().toISOString();
+  const q = env.DB.prepare("INSERT INTO user (id, name, email, emailVerified, createdAt, updatedAt, role, orgId) VALUES (?, '', ?, 1, ?, ?, 'member', ?) ON CONFLICT (email) DO NOTHING");
+  const work = fresh.map(e => q.bind(crypto.randomUUID(), e, now, now, org && org.id));
+  if (joins.length) work.push(env.DB.prepare('UPDATE user SET orgId = ? WHERE orgId IS NULL AND email IN (SELECT value FROM json_each(?))').bind(org.id, JSON.stringify(joins)));
+  if (work.length) await env.DB.batch(work);
+  return json({ added: fresh.length, joined: joins.length, elsewhere, already: good.length - fresh.length - joins.length - elsewhere.length, bad });
+}
+
+async function move({ id, orgId }) {
+  if (typeof id !== 'string' || (orgId !== null && typeof orgId !== 'string')) return say('Not allowed.', 400);
+  const u = await env.DB.prepare('SELECT orgId FROM user WHERE id = ?').bind(id).first();
+  if (!u) return say('Not found.', 404);
+  if (orgId !== null && orgId !== u.orgId) {
+    const org = await orgById(orgId);
+    if (!org) return say('Not found.', 404);
+    const full = room(org, 1);
+    if (full) return full;
   }
-  return json({ added, already: good.length - added, bad });
+  await env.DB.prepare('UPDATE user SET orgId = ? WHERE id = ?').bind(orgId, id).run();
+  return json({ ok: true });
+}
+
+async function saveOrg({ id, name, seats = null, endsOn = null }, isNew) {
+  name = typeof name === 'string' ? name.trim().replace(/\s+/g, ' ') : '';
+  if (!name || name.length > 120) return say('Give the organization a name of up to 120 letters.', 400);
+  if (seats !== null && !(Number.isInteger(seats) && seats >= 1 && seats <= 100000)) return say('Seats must be a whole number, or empty for no limit.', 400);
+  if (endsOn !== null && !(/^20\d\d-\d\d-\d\d$/.test(endsOn) && !isNaN(Date.parse(endsOn)))) return say('Check the last day of access.', 400);
+  const twin = await env.DB.prepare('SELECT id FROM organization WHERE name = ?').bind(name).first();
+  if (twin && twin.id !== id) return say('There is already an organization with that name.', 409);
+  if (isNew) {
+    id = crypto.randomUUID();
+    await env.DB.prepare('INSERT INTO organization (id, name, seats, endsOn, createdAt) VALUES (?, ?, ?, ?, ?)').bind(id, name, seats, endsOn, new Date().toISOString()).run();
+    return json({ id });
+  }
+  const org = typeof id === 'string' && await orgById(id);
+  if (!org) return say('Not found.', 404);
+  if (seats !== null && seats < org.people) return say(`${org.name} already has ${org.people} people. Remove some first, or allow more seats.`, 409);
+  await env.DB.prepare('UPDATE organization SET name = ?, seats = ?, endsOn = ? WHERE id = ?').bind(name, seats, endsOn, id).run();
+  return json({ id });
+}
+
+/** Only an empty organization can be removed, so nobody loses progress or keeps access by accident. */
+async function removeOrg({ id }) {
+  if (typeof id !== 'string') return say('Not allowed.', 400);
+  const r = await env.DB.prepare('DELETE FROM organization WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id).run();
+  return r.meta.changes ? json({ ok: true }) : say('It still has people. Move or remove them first, or set a last day to stop their access.', 409);
 }
 
 async function setRole(me, { id, role }) {
