@@ -34,6 +34,7 @@ const T=t=>safe(()=>fmtT(t),String(t));
   case'bd':a.push('ICP '+Math.round(o.icp)+' mmHg','MAP '+o.map,'CPP '+Math.round(o.cpp),'urine '+o.uo+' mL/h');break;
   /* the fluid you see on the 3D brain (bleedsize.js) */
   case'sde':{const n=CASES6.X.sde.fluid(o,S.t);a.push('pus '+Math.round(n.th*10)+' mm','midline shift '+Math.round(n.shift*10)+' mm','ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs,'temp '+o.temp.toFixed(1)+' °C');break}
+  case'hyg':{const n=CASES6.X.hyg.fluid(o,S.t);a.push('subdural fluid '+Math.round(n.th*10)+' mm','midline shift '+Math.round(n.shift*10)+' mm','headache '+Math.round(5*o.sev)+' out of 10');break}
   case'sih':{const n=CASES6.X.sih.fluid(o,S.t);a.push('subdural fluid '+Math.round(n.th*10)+' mm','headache on standing '+Math.round(9*o.sev)+' out of 10');break}
   default:return _tm.apply(this,arguments)}
  return a.join(', ')}}
@@ -64,7 +65,7 @@ function why(k,S,mWith,given,late){const T=S.type;
  if(k==='obs')return'Watching and waiting changes nothing by design: the disease keeps its natural course. It is there to compare with an active treatment (undo it and try one).';
  if(k==='nimo')return'Nimodipine does not open narrowed vessels on angiography and does not lower ICP, so nothing visible changes. It reduces poor outcome from delayed cerebral ischemia by about a third, probably through neuroprotection and small-vessel effects that a picture cannot show. Spasm itself starts around day 3 and peaks day 7 to 10.';
  if(k==='aed'||k==='aed2')return S.kind==='emerg'?'The second-line drug only stops a seizure that is still going and was started in time. Here it came too late or the seizure had already stopped.':'An antiseizure drug prevents or stops seizures. This patient is not seizing in the model, so no number moves; the benefit is avoiding seizure-related ICP spikes and extra brain injury.';
- if(k==='txa')return S.kind==='sah'?'Tranexamic acid only helps in the first hours, before a rebleed, as a short bridge to securing the aneurysm. At this point there is nothing left for it to prevent. (The ULTRA trial found no better outcome overall.)':'Tranexamic acid limits bleeding only when given within 3 hours of injury (CRASH-3). Given later, or with little bleeding, it changes nothing you can see.';
+ if(k==='txa')return S.kind==='sah'?'Tranexamic acid only helps in the first hours, before a rebleed, as a short bridge to securing the aneurysm. At this point there is nothing left for it to prevent. (The ULTRA trial found no better outcome overall.)':'Tranexamic acid limits bleeding only when given within 3 hours of injury (the CRASH-3 trial). Given later, or with little bleeding, it changes nothing you can see.';
  if(k==='bp')return S.kind==='sah'?'Lowering BP matters only before the aneurysm is secured and before the rebleed window passes. At this point it has nothing left to prevent.':'BP lowering limits hematoma growth only in the first hours, while the bleed is still active. This hematoma has already stopped growing, so its size does not change.';
  if(k==='htn'||k==='ia')return'This treats vasospasm. There is no spasm at this moment (it develops from about day 3 to 14), so there is nothing to reverse. Drag the timeline to day 5 to 10 and give it then.';
  if(k==='fd')return'A flow diverter works slowly: blood flow in the sac slows, the sac clots and shrinks over 6 to 12 months. On the day it is placed nothing visible changes, and a ruptured aneurysm stays at risk of rebleeding for weeks.';
@@ -142,7 +143,7 @@ function card(o){const d=q('#fxBan');if(!d)return;clearTimeout(typeof FXT!=='und
 
 /* ---------- 5. the treatment wrapper ---------- */
 const STACK=[];
-const EMJ={se:10,bmen:24,hsv:5,hyd:1,pres:24,ods:3,bd:2,sde:12,sih:5},EMTEST=/^(ct|mri|lp|cult|ceeg|exam|apnea|anc|opo|prereq|drop|glu|lpE|aed|airway|mriS|myelS)$/;
+const EMJ={se:10,bmen:24,hsv:5,hyd:1,pres:24,ods:3,bd:2,sde:12,sih:5,hyg:7},EMTEST=/^(ct|mri|lp|cult|ceeg|exam|apnea|anc|opo|prereq|drop|glu|lpE|aed|airway|mriS|myelS|mriY|holdY)$/;
 let MUTE=0;
 if(typeof fxShow==='function'){const _fx=fxShow;fxShow=function(){if(MUTE)return;return _fx.apply(this,arguments)}}
 const cnt=()=>SC?SC.events.length+(SC.dev?Object.keys(SC.dev).length:0):0;

@@ -1178,12 +1178,12 @@ function clinical(){const S=SC;const el=$('#clin');if(!S){el.innerHTML='<p class
   if(S.kind==='ischemic'){const lvo=(S.occl||[]).some(id=>LVO.has(id)),med=(S.occl||[]).some(id=>MEDVO.has(id));const tm=t*S.unitMin;const open=FL.occl.size===0;
    tx.push(`IV thrombolysis window: 4.5 h from last known well ${flag(tm<=270,tm<=270?'within window':'outside window')}<br><span class="note">Tenecteplase 0.25 mg/kg IV bolus (max 25 mg), or alteplase 0.9 mg/kg (max 90 mg): 10% bolus, rest over 60 min. Exclude hemorrhage first.</span>`);
    if(lvo||med){const ok=tm<=360||(tm<=1440&&core<70&&(core<1||(core+pen)/core>=1.8));const bas=(S.occl||[]).some(id=>id.startsWith('BA'));
-    tx.push(`Thrombectomy for ${lvo?'large vessel':'medium vessel'} occlusion ${flag(open?'mid':(bas?tm<=1440:ok),open?'reperfused':bas?(tm<=1440?'within 24 h (ATTENTION, BAOCHE)':'beyond 24 h'):(tm<=360?'0 to 6 h':ok?'6 to 24 h with mismatch (DAWN, DEFUSE-3)':'core too large or too late'))}<br><span class="note">${lvo?'Large-core trials (SELECT2, ANGEL-ASPECT) support thrombectomy even with ASPECTS 3 to 5.':'Medium or distal vessel occlusion: the 2025 trials (ESCAPE-MeVO, DISTAL) showed no benefit from routine thrombectomy, so IV thrombolysis is the main treatment; dominant proximal M2 occlusions are still often treated like an LVO.'}</span>`)}
+    tx.push(`Thrombectomy for ${lvo?'large vessel':'medium vessel'} occlusion ${flag(open?'mid':(bas?tm<=1440:ok),open?'reperfused':bas?(tm<=1440?'within 24 h (the ATTENTION and BAOCHE trials)':'beyond 24 h'):(tm<=360?'0 to 6 h':ok?'6 to 24 h with mismatch (the DAWN and DEFUSE-3 trials)':'core too large or too late'))}<br><span class="note">${lvo?'Large-core trials (SELECT2, ANGEL-ASPECT) support thrombectomy even with ASPECTS 3 to 5.':'Medium or distal vessel occlusion: the 2025 trials (ESCAPE-MeVO, DISTAL) showed no benefit from routine thrombectomy, so IV thrombolysis is the main treatment; dominant proximal M2 occlusions are still often treated like an LVO.'}</span>`)}
    tx.push('BP: up to 185/110 before lytics, keep 180/105 or lower for 24 h after. Without lytics or thrombectomy, permissive hypertension up to 220/120.',
     'Neuro checks every 15 min for 2 h, every 30 min for 6 h, then hourly to 24 h after lytics. New headache, vomiting, BP surge or worse exam: stop the infusion, stat CT.',
     'Glucose 140 to 180, treat fever, swallow screen before anything by mouth, aspirin within 24 to 48 h (24 h after lytics with a clear CT).');
    if(nih.total===0&&FL.occl.size)notes.push('No deficit: collateral flow through the circle of Willis is compensating (blue = oligemia). Set the circle of Willis to "Hypoplastic" to see what happens without it.');
-   if(core>100)notes.push('Malignant MCA edema risk: swelling peaks day 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (DESTINY, DECIMAL, HAMLET).');
+   if(core>100)notes.push('Malignant MCA edema risk: swelling peaks day 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (the DESTINY, DECIMAL and HAMLET trials).');
    if((S.occl||[]).some(id=>/BA|PICA|SCA|AICA|VA/.test(id)))notes.push('NIHSS underweights posterior circulation stroke (vertigo, dysphagia, gait ataxia). Cerebellar infarcts can swell and cause hydrocephalus or brainstem compression in 24 to 96 h.')}
   else tx.push('Restore perfusion first: fluids, vasopressors to MAP 65 or higher (higher after arrest), treat the cause (bleeding, sepsis, cardiogenic shock).','Classic deficits: "man in a barrel" (bilateral proximal arm weakness, ACA/MCA border), transcortical aphasias, cortical visual loss (MCA/PCA border).','Targeted temperature management and neuroprognostication after cardiac arrest (wait at least 72 h).')}
  else if(S.kind==='ich'){const m=massNow();const st=ICHSITE[S.site];const sbp=t>=evT('bp')?'142/80':'206/112';
@@ -1664,7 +1664,7 @@ const _clinical=clinical;clinical=function(){_clinical();const S=SC;if(!S||!S.de
  if(dv.bolt&&t>=dv.bolt.t)parts.push(`<li><b>ICP monitor (bolt)</b>: ICP ${m.icp.toFixed(0)} mmHg. ${m.icp>20?'P2 now taller than P1: the brain has lost compliance.':'P1 tallest: normal compliance.'} Treat ICP above 22 mmHg and keep CPP 60 to 70.${icpWave(m.icp)}</li>`);
  if(dv.ld&&t>=dv.ld.t)parts.push(`<li><b>Lumbar drain</b>: ${m.ldBad?'<span style="color:#ff8a7a">contraindicated here; it caused downward (tonsillar) herniation.</span>':'draining communicating hydrocephalus.'} Never use with mass effect or obstructive hydrocephalus.</li>`);
  if(dv.sdd&&t>=dv.sdd.t)parts.push('<li><b>Subdural drain</b>: bed flat, bag below head level, remove at about 48 h. Watch for recurrence (about 10 to 20%), seizures and pneumocephalus. Middle meningeal artery embolization lowers recurrence further (EMBOLIZE, MAGIC-MT, 2024).</li>');
- if(dv.dhc&&t>=dv.dhc.t)parts.push(`<li><b>Decompressive ${dv.dhc.side===0?'bifrontal craniectomy':'hemicraniectomy'}</b>${dv.cplasty?' (flap since replaced)':''}: helmet when out of bed, no pressure on the bone defect, watch for a tense or sunken flap. Lowers mortality in malignant MCA infarction (DESTINY, DECIMAL, HAMLET) and refractory ICP after trauma (RESCUEicp), with more survivors left disabled. Flap kept frozen or in an abdominal pocket.</li>`);
+ if(dv.dhc&&t>=dv.dhc.t)parts.push(`<li><b>Decompressive ${dv.dhc.side===0?'bifrontal craniectomy':'hemicraniectomy'}</b>${dv.cplasty?' (flap since replaced)':''}: helmet when out of bed, no pressure on the bone defect, watch for a tense or sunken flap. Lowers mortality in malignant MCA infarction (the DESTINY, DECIMAL and HAMLET trials) and refractory ICP after trauma (the RESCUEicp trial), with more survivors left disabled. Flap kept frozen or in an abdominal pocket.</li>`);
  if(dv.cplasty)parts.push('<li><b>Cranioplasty</b>: autologous bone or custom PEEK or titanium, fixed with mini-plates. Risks: infection, bone flap resorption, seizures. Can relieve sinking skin flap syndrome (headache, weakness that changes with position).</li>');
  if(parts.length){const d=document.createElement('div');d.innerHTML=`<h3 style="margin:16px 0 6px;font-size:15px">Drains, monitors and surgery</h3><ul style="margin:0;padding-left:18px;line-height:1.45">${parts.join('')}</ul>`;$('#clin').appendChild(d)}};
 /* apply after each mass update */
@@ -1893,7 +1893,7 @@ function tourSteps(){const S=SC;if(!S)return[];const K=S.kind,st=[];const U=S.un
   st.push({t:'Restore the pressure',go:()=>{},x:()=>`Watershed deficits fluctuate with blood pressure. Restoring perfusion pressure reverses ischemia that has not yet become infarct. This is why BP is not lowered aggressively in acute ischemic stroke.`,
    acts:()=>[iv('restore','Restore BP',30,()=>`30 min later: NIHSS ${nihN()}.`)]});
   st.push({t:'On the angiogram',go:()=>{vview(0.12);fly(0,1.45,26,V(0,-1.6,0.4));setAngio(true,/ICA/.test(id)?'lat':'ap','art',POSTRE.test(id)?'post':id[0])},x:()=>`A focal waist in the contrast column. For the carotid, NASCET grades it as 1 minus (narrowest diameter / normal distal diameter). A 70 to 99% symptomatic stenosis is the threshold for surgery.`});
-  st.push({t:'Fix it',go:()=>{vview(0.1);flyAt(p,14)},x:()=>`Carotid: endarterectomy or stenting, ideally within 2 weeks of symptoms. Intracranial: medical therapy wins (SAMMPRIS): dual antiplatelets for 90 days, high-intensity statin, BP control.`,
+  st.push({t:'Fix it',go:()=>{vview(0.1);flyAt(p,14)},x:()=>`Carotid: endarterectomy or stenting, ideally within 2 weeks of symptoms. Intracranial: medical therapy wins (the SAMMPRIS trial): dual antiplatelets for 90 days, high-intensity statin, BP control.`,
    acts:()=>[iv('stent','Stent / endarterectomy',40,()=>`The waist is gone and flow is back to normal. NIHSS ${nihN()}.`)]})}
  else if(K==='watershed'){st.push({t:'Suggested view: from above',at:120,go:()=>{tbase();fly(0,0.25,28,DEFT)},x:()=>`Shock or cardiac arrest drops perfusion everywhere. The border zones between arterial territories (the ends of the supply lines) fail first: a strip near the top of the brain between ACA and MCA, and between MCA and PCA at the back.`});
   st.push({t:'The arteries are open',go:()=>{tbase();fly(0,1.45,28,DEFT);setAngio(true,'ap','art')},x:()=>`The angiogram is normal: nothing is blocked. The problem is pressure, not a clot.`});
@@ -2708,7 +2708,7 @@ function tlook(k){const S=SC;if(k==='tpa'&&S&&S.kind==='ischemic'&&(S.occl||[]).
  if(k==='stent'&&S&&S.sten)return'Flow past the narrowing returns to 100%. The patient had no deficit, so the benefit is prevention: drop the BP afterwards and the brain no longer fails.';
  return TLOOK[k]}
 /* intervention messages for the new scenarios */
-const IVM={txa:t=>t<=3?'Tranexamic acid 1 g IV over 10 min, then 1 g over 8 h (CRASH-3: given within 3 h it reduces head injury death in mild to moderate TBI, and limits contusion growth).':'Tranexamic acid given more than 3 h after injury: no benefit and possible harm (CRASH-3). It will not limit growth here.',
+const IVM={txa:t=>t<=3?'Tranexamic acid 1 g IV over 10 min, then 1 g over 8 h (CRASH-3: given within 3 h it reduces head injury death in mild to moderate TBI, and limits contusion growth).':'Tranexamic acid given more than 3 h after injury: no benefit and possible harm (the CRASH-3 trial). It will not limit growth here.',
  aed:()=>'Levetiracetam (or phenytoin) for 7 days prevents early post-traumatic seizures; it does not prevent late epilepsy. In brain tumors it is for patients who have had a seizure, not routine prophylaxis.',abx:()=>'Open fracture: IV antibiotics and a tetanus booster. Prophylactic antibiotics are NOT recommended for a closed skull base fracture with CSF leak.',
  psh:()=>'Paroxysmal sympathetic hyperactivity treated: propranolol, gabapentin, opioid and dexmedetomidine; cool the patient, treat triggers (pain, full bladder, suctioning).',rtp:()=>'Relative rest for 24 to 48 h, then light activity. Return to learn first, then a 6-step return to play with at least 24 h per step, only when symptom free. Never back to play the same day.',
  dex:()=>'Dexamethasone 4 to 16 mg a day (with a PPI, glucose checks). It tightens leaky tumor vessels, so vasogenic edema shrinks within hours to days; the tumor itself is untouched. Avoid before biopsy if lymphoma is possible.',
@@ -2753,7 +2753,7 @@ const _clinD=clinical;clinical=function(){_clinD();const S=SC;if(!isNew())return
   if(T==='cont'){find.push('Confusion, agitation and disinhibition from the orbitofrontal contusions','Word-finding difficulty (left temporal, dominant side)','Loss of smell (olfactory nerves torn at the cribriform plate)','Decline over the first 1 to 3 days as the contusions blossom');
    notes.push('Coup and contrecoup: the back of the head hit the ground, so the coup is occipital and the brain then slides forward over the rough orbital roofs and sphenoid ridge, bruising the frontal and temporal poles (contrecoup). Contusions grow in about half of patients in the first 24 to 72 h: repeat the CT at about 6 h and with any decline.');
    if(S.anticoag)notes.push('On '+S.anticoag+': reverse immediately (4-factor PCC 50 units/kg for factor Xa inhibitors in the US; andexanet alfa was withdrawn there in December 2025). Until then the contusions keep growing much more.');
-   tx.push(`Tranexamic acid within 3 h of injury (CRASH-3) ${f(done('txa')&&evT('txa')<=3,done('txa')?(evT('txa')<=3?'given in time':'given too late'):'not given')}`,'Avoid secondary injury: SpO2 at least 90%, SBP at least 100 to 110, normal CO2 (35 to 45), normothermia, glucose 140 to 180, sodium 140 to 155.',`ICP monitor for severe TBI (GCS 3 to 8) with an abnormal CT; treat ICP above 22 and keep CPP 60 to 70 ${TS('icp')}`,
+   tx.push(`Tranexamic acid within 3 h of injury (the CRASH-3 trial) ${f(done('txa')&&evT('txa')<=3,done('txa')?(evT('txa')<=3?'given in time':'given too late'):'not given')}`,'Avoid secondary injury: SpO2 at least 90%, SBP at least 100 to 110, normal CO2 (35 to 45), normothermia, glucose 140 to 180, sodium 140 to 155.',`ICP monitor for severe TBI (GCS 3 to 8) with an abnormal CT; treat ICP above 22 and keep CPP 60 to 70 ${TS('icp')}`,
     'Tiered ICP care: HOB 30 and sedation, then hyperosmolar therapy and CSF drainage, then neuromuscular blockade or barbiturates, then decompressive craniectomy (RESCUEicp lowered mortality for refractory ICP, with more survivors severely disabled; early bifrontal DHC for diffuse injury did not help in DECRA).','Surgery for a frontal or temporal contusion over 20 mL with 5 mm or more of shift or cistern compression and GCS 6 to 8, or any lesion over 50 mL.',`Seizure prophylaxis for 7 days ${TS('aed')}. Steroids are harmful in TBI (CRASH).`)}
   if(T==='dai'){img.push(['CT','few petechiae; can look nearly normal'],['MRI (SWI/GRE)','microbleeds at gray-white junction, splenium and dorsolateral midbrain'],['Adams grade','III (brainstem involved)']);
    find.push('Coma from the moment of injury, with no lucid interval','Decerebrate or decorticate posturing to pain','After 1 to 2 days: storming episodes (fever, tachycardia, hypertension, sweating, posturing)','Slow recovery over weeks to months; amantadine speeds functional recovery');
@@ -3003,7 +3003,7 @@ PRE.isch.push(
   ['A painful Horner syndrome is a carotid dissection until proven otherwise: CTA or MRA of the neck.','Antithrombotic therapy (antiplatelet or anticoagulant) for 3 to 6 months; thrombolysis and thrombectomy are used as for other strokes.'])}],
  ['wake','Wake-up stroke: right M1, last seen 8 h ago',{kind:'ischemic',occl:['R_M1p'],lkw:480,ai:AI('Went to bed well and woke with a left hemiplegia. Last known well was 8 hours ago, so the clock starts then, not at waking.',
   ['Left hemiplegia, left neglect, right gaze deviation','Too late for standard thrombolysis by the clock'],
-  ['Thrombolysis can still be given if MRI shows a DWI lesion with no matching FLAIR change (WAKE-UP trial), or if CT perfusion shows salvageable tissue up to 9 h (EXTEND).','Thrombectomy up to 24 h with imaging selection (DAWN, DEFUSE 3); even large cores benefit (SELECT2, ANGEL-ASPECT).'])}]
+  ['Thrombolysis can still be given if MRI shows a DWI lesion with no matching FLAIR change (WAKE-UP trial), or if CT perfusion shows salvageable tissue up to 9 h (EXTEND).','Thrombectomy up to 24 h with imaging selection (the DAWN and DEFUSE 3 trials); even large cores benefit (the SELECT2 and ANGEL-ASPECT trials).'])}]
 );
 function preChips(g,el){el.innerHTML=PRE[g].map(([id,l])=>`<button class="chip" data-p="${id}">${esc(l)}</button>`).join('');
  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$$('.chip[data-p]').forEach(x=>x.classList.remove('on'));c.classList.add('on');const p=PRE[g].find(x=>x[0]===c.dataset.p);start(Object.assign({title:p[1]},JSON.parse(JSON.stringify(p[2]))))})}
@@ -3872,7 +3872,7 @@ const QB={
   ['Thrombolysis','During the alteplase infusion the patient develops a sudden severe headache and vomiting. First action?','Stop the infusion and get a stat non-contrast CT',['Slow the infusion and give acetaminophen','Finish the infusion, then reassess','Start a heparin drip and repeat the NIHSS in an hour'],'New headache, vomiting, a BP surge or a worse neuro exam suggests hemorrhage: stop the drug, call the team, stat CT, and send coags, fibrinogen and type and cross.'],
   ['Thrombolysis','Which result is required before thrombolysis in most patients without a known bleeding problem?','Blood glucose',['INR','Platelet count','Troponin'],'Hypoglycemia mimics stroke, so glucose is the one test needed first. Do not delay lytics for INR or platelets unless anticoagulant use or a coagulopathy is suspected.'],
   ['Bedside care','When can an acute stroke patient have anything by mouth?','After passing a bedside swallow screen',['After 24 hours of nothing by mouth','Once the NIHSS begins to improve','Right away if they are alert'],'Dysphagia is common after stroke and aspiration pneumonia is a leading complication. Keep NPO, including meds, until a swallow screen is passed.'],
-  ['Complications','Malignant edema after a large MCA infarct usually peaks:','Day 2 to 5',['Within the first 6 hours','After 2 weeks','Only after reperfusion'],'Space-occupying edema peaks around days 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (DESTINY, DECIMAL, HAMLET).'],
+  ['Complications','Malignant edema after a large MCA infarct usually peaks:','Day 2 to 5',['Within the first 6 hours','After 2 weeks','Only after reperfusion'],'Space-occupying edema peaks around days 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (the DESTINY, DECIMAL and HAMLET trials).'],
   ['Imaging','Which MRI sequence shows the infarct core within minutes of onset?','DWI',['FLAIR','T1','Susceptibility (SWI)'],'Diffusion-weighted imaging turns bright within minutes as cells swell (restricted diffusion). FLAIR takes about 4.5 h, which is why a DWI-FLAIR mismatch suggests a recent onset.'],
   ['Imaging','A patient woke up with a stroke. DWI is bright but FLAIR is still normal. This suggests:','Onset was probably within the last 4.5 h',['The stroke is older than 24 h','It is a stroke mimic such as migraine','There is hemorrhage'],'The DWI-FLAIR mismatch marks a lesion likely under 4.5 h old. The WAKE-UP trial used it to select wake-up strokes for thrombolysis.']],
  watershed:[
@@ -3904,7 +3904,7 @@ const QB={
   ['TBI care','In severe TBI, which single episode is most strongly linked with worse outcome?','Systolic BP below 90',['A temperature of 37.8','A sodium of 146 mEq/L','A heart rate of 105'],'Secondary injury from hypotension and hypoxia worsens outcome. Avoid both from the field onward. Full answer: Systolic BP below 90 or oxygen saturation below 90%.'],
   ['TBI care','A patient with a basilar skull fracture needs a gastric tube. Which route?','Oral (orogastric)',['Nasal','Either is fine','No tube for 2 weeks'],'A nasal tube can pass through the fractured cribriform plate into the brain. Watch for clear fluid from the nose or ear (halo sign) and Battle sign or raccoon eyes.'],
   ['TBI care','Seizure prophylaxis after severe TBI is usually given for:','7 days',['24 hours','6 months','Lifelong'],'Levetiracetam or phenytoin for 7 days lowers early seizures. It does not prevent late epilepsy.'],
-  ['TBI care','Tranexamic acid in TBI (CRASH-3) helps most when given:','Within 3 hours of injury',['After 24 hours','Only after surgery is finished','Only in children under 16'],'Benefit was seen in mild to moderate TBI when given early. After 3 h it may do harm.'],
+  ['TBI care','Tranexamic acid in TBI (the CRASH-3 trial) helps most when given:','Within 3 hours of injury',['After 24 hours','Only after surgery is finished','Only in children under 16'],'Benefit was seen in mild to moderate TBI when given early. After 3 h it may do harm.'],
   ['Concussion','After a concussion, the usual plan is:','Brief rest, then a graded return to activity',['Strict dark-room rest for 2 weeks','Return to play the same day if the CT is normal','Daily CT scans until the headache has gone'],'Early relative rest then gradual activity speeds recovery. No return to sport until symptom-free with a stepwise plan.']],
  tumor:[
   ['Tumor care','The most common source of brain metastases in adults is:','Lung cancer',['Prostate cancer','Thyroid cancer','Colon cancer'],'Lung, breast and melanoma are the leading sources. A few small lesions can be treated with stereotactic radiosurgery.'],
@@ -3949,7 +3949,7 @@ function qzLive(){const S=SC,out=[];if(!S)return out;const o=(typeof trRead==='f
   const side=(S.occl||[])[0]||'';if(/^[LR]_(M1|M2|ICA|ICAt)/.test(side)){const L=side[0]==='L';
    out.push(['Deficits',`This is a ${L?'left':'right'} MCA territory stroke in a right-handed patient. Which finding fits best?`,L?'Aphasia with right face and arm weakness':'Left-sided neglect with left face and arm weakness',[L?'Left-sided neglect with left arm weakness':'Aphasia with right arm weakness','Bilateral leg weakness only','Vertigo and ataxia only'],'Most right-handers have language in the left hemisphere. Left MCA: aphasia and right-sided weakness. Right MCA: neglect and left-sided weakness. Gaze deviates toward the lesion.'])}
   if((S.occl||[]).some(id=>LVO.has(id))){const core=o['Core (irreversible)'];const okE=tm<=360||(tm<=1440&&core!=null&&core<70);
-   out.push(['Thrombectomy',`Large vessel occlusion, ${ts} from onset${core!=null?', core about '+Math.round(core)+' mL':''}. Is thrombectomy reasonable?`,okE?'Yes':'Probably not on standard criteria',okE?['No, it is too late in every case','Only if thrombolysis was given first','Only for posterior circulation']:['Yes, there is no time limit','Yes, core size does not matter','Only if the BP is normal'],'Thrombectomy is standard within 6 h and up to 24 h when imaging shows salvageable tissue (DAWN, DEFUSE-3). Large-core trials extended it to some patients with bigger cores.'])}}
+   out.push(['Thrombectomy',`Large vessel occlusion, ${ts} from onset${core!=null?', core about '+Math.round(core)+' mL':''}. Is thrombectomy reasonable?`,okE?'Yes':'Probably not on standard criteria',okE?['No, it is too late in every case','Only if thrombolysis was given first','Only for posterior circulation']:['Yes, there is no time limit','Yes, core size does not matter','Only if the BP is normal'],'Thrombectomy is standard within 6 h and up to 24 h when imaging shows salvageable tissue (the DAWN and DEFUSE-3 trials). Large-core trials extended it to some patients with bigger cores.'])}}
  if(o.ICP!=null&&o.ICP>0){const map=o.CPP!=null?Math.round(o.CPP+o.ICP):90;const icp=Math.round(o.ICP),cpp=map-icp;
   out.push(['Neuro ICU',`MAP is ${map} mmHg and ICP is ${icp} mmHg. What is the CPP?`,cpp+' mmHg',[...new Set([map+icp,cpp+15,cpp-15,Math.round(map/2),icp])].filter(x=>x!==cpp).slice(0,3).map(x=>x+' mmHg'),'CPP = MAP - ICP. Aim for about 60 to 70 mmHg in TBI and treat ICP above 22.'])}
  if(o.PUP_L!=null&&Math.abs(o.PUP_L-o.PUP_R)>=1.5){const big=o.PUP_L>o.PUP_R?'left':'right';
@@ -4117,7 +4117,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="partsimg.js?v=462i9" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=477" defer></script>
 <script type="text/x-brainwait" src="../organparts.js?v=241" defer></script>
-<script type="text/x-brainwait" src="qx.js?v=384" defer></script>
+<script type="text/x-brainwait" src="qx.js?v=564" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=477" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=401" defer></script><script type="text/x-brainwait" src="cellscn2.js?v=482" defer></script><script type="text/x-brainwait" src="cellscn3.js?v=482" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=481" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=382" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=477" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
@@ -4125,18 +4125,19 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases2.js?v=526" defer></script>
-<script type="text/x-brainwait" src="cases3.js?v=526" defer></script>
-<script type="text/x-brainwait" src="cases4.js?v=526" defer></script>
-<script type="text/x-brainwait" src="cases5.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases2.js?v=564" defer></script>
+<script type="text/x-brainwait" src="cases3.js?v=564" defer></script>
+<script type="text/x-brainwait" src="cases4.js?v=564" defer></script>
+<script type="text/x-brainwait" src="cases5.js?v=564" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=526" defer></script>
 <script type="text/x-brainwait" src="cases7.js?v=404" defer></script>
 <script type="text/x-brainwait" src="cases8.js?v=526" defer></script>
 <script type="text/x-brainwait" src="cases9.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases10.js?v=564" defer></script>
 <script type="text/x-brainwait" src="mixinfo.js?v=427" defer></script>
 <script type="text/x-brainwait" src="mixlab.js?v=427" defer></script>
 <script type="text/x-brainwait" src="mixdeep.js?v=526" defer></script>
-<script type="text/x-brainwait" src="bleedsize.js?v=414" defer></script>
+<script type="text/x-brainwait" src="bleedsize.js?v=564" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
@@ -4145,49 +4146,49 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="viewfav.js?v=350" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="casedeep.js?v=526" defer></script>
+<script type="text/x-brainwait" src="casedeep.js?v=564" defer></script>
 <script type="text/x-brainwait" src="qzcount.js?v=382" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="txclear.js?v=406" defer></script>
+<script type="text/x-brainwait" src="txclear.js?v=564" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=241" defer></script>
-<script type="text/x-brainwait" src="devinfo.js?v=242" defer></script>
+<script type="text/x-brainwait" src="devinfo.js?v=564" defer></script>
 <script type="module" src="cutaway.js?v=330" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script type="text/x-brainwait" src="nt.js?v=2" defer></script>
-<script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
+<script type="text/x-brainwait" src="ntstroke.js?v=564" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=483" defer></script>
 <script type="text/x-brainwait" src="brainmr.js?v=483" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="headct.js?v=470" defer></script>
-<script type="text/x-brainwait" src="mixui.js?v=483" defer></script>
+<script type="text/x-brainwait" src="mixui.js?v=564" defer></script>
 <script type="text/x-brainwait" src="nibuild.js?v=457" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=414" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=563" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=564" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=562" data-sim="brain-sim" defer></script>
 <script src="../casetab.js?v=540" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="ddxdata.js?v=402" defer></script>
+<script type="text/x-brainwait" src="ddxdata.js?v=564" defer></script>
 <script type="text/x-brainwait" src="../ddx.js?v=215" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="pvardata.js?v=2" defer></script>
+<script type="text/x-brainwait" src="pvardata.js?v=564" defer></script>
 <script type="text/x-brainwait" src="../patientvar.js?v=2" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="partwire.js?v=467" defer></script>
 <script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=464" defer></script>
-<script type="text/x-brainwait" src="bpatients.js?v=526"></script>
+<script type="text/x-brainwait" src="bpatients.js?v=564"></script>
 <script type="text/x-brainwait" src="bvitals.js?v=526"></script>
-<script type="text/x-brainwait" src="clinplus.js?v=526"></script>
+<script type="text/x-brainwait" src="clinplus.js?v=564"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=540"></script>
 <script type="text/x-brainwait" src="slicereal.js?v=526"></script>
-<script type="text/x-brainwait" src="fitcase.js?v=526"></script>
+<script type="text/x-brainwait" src="fitcase.js?v=564"></script>
 <script type="text/x-brainwait" src="walkbrain.js?v=526"></script>
 <script type="text/x-brainwait" src="walktx.js?v=526"></script>
-<script type="text/x-brainwait" src="tx3d.js?v=458"></script>
+<script type="text/x-brainwait" src="tx3d.js?v=564"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=526"></script>
 <script type="text/x-brainwait" src="tidy.js?v=463"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=423"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=526"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=564"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=427"></script>
-<script type="text/x-brainwait" src="thickview.js?v=417"></script>
+<script type="text/x-brainwait" src="thickview.js?v=564"></script>
 <script type="module" src="mol3d.js?v=526" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=561" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../angio.js?v=463" defer></script><script src="../scanview.js?v=463" defer></script>
 </body></html>

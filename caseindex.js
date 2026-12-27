@@ -62,6 +62,7 @@ window.CASEINDEX = {
 ["tedh","Epidural hematoma: temporal fracture, lucid interval"],
 ["tsdh","Acute subdural hematoma (fall, torn bridging veins)"],
 ["tcsdh","Chronic subdural hematoma (older adult on aspirin)"],
+["xhyg","Hypodense right convexity subdural fluid (hygroma): dark on CT, 12 days after a fall"],
 ["tcont","Coup and contrecoup contusions that blossom"],
 ["tdai","Diffuse axonal injury (high-speed crash)"],
 ["ttsah","Traumatic subarachnoid hemorrhage"],
