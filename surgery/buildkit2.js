@@ -8,7 +8,8 @@
   const TAU = Math.PI * 2;
   const el = (c, x, y, rx, ry, col, rot = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, TAU); c.fill(); };
   const ring = (c, x, y, rx, ry, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.stroke(); };
-  const SITE = {thyroid: 'neck', cea: 'neck', acdf: 'neck', trach: 'neck', cric: 'neck', cabg: 'sternum', avr: 'sternum', lobectomy: 'ribs', edt: 'ribs', inguinal: 'groin', tha: 'joint', tka: 'joint', fasc: 'limb', embol: 'limb', ctr: 'limb', sdh: 'head', mening: 'head', hemic: 'head', disc: 'spine', lami: 'spine', tlif: 'spine'};
+  const SITE = {thyroid: 'neck', cea: 'neck', acdf: 'neck', trach: 'neck', cric: 'neck', cabg: 'sternum', avr: 'sternum', lobectomy: 'ribs', edt: 'ribs', inguinal: 'groin', tha: 'joint', tka: 'joint', fasc: 'limb', embol: 'limb', ctr: 'limb', sdh: 'head', mening: 'head', hemic: 'head', disc: 'spine', lami: 'spine', tlif: 'spine', corpec: 'neck', cda: 'neck', sifus: 'joint',
+    pcf: 'spine', lamplas: 'spine', pcforam: 'spine', harms: 'spine', chiari: 'spine', tmet: 'spine', imen: 'spine', scoli: 'spine', seabs: 'spine', burst: 'spine', kypho: 'spine', cauda: 'spine', scs: 'spine'};
   const site = id => SITE[id] || 'belly';
   // layers: [key, name, height, kind, note]; kinds: skin fat fascia muscle bone ribs perit dura mesh
   const LAY = {
