@@ -224,6 +224,18 @@ export const STAGE = {
   x7_opioidwd:A('synapse.opiow', [['auto', 'sym', 'fire']], 'The brainstem stress center fires freely and drives the sympathetic nerves.', 1),
   x7_iron:A('neuron.iron', [['auto', 'sym', 'fire']], 'Iron poisons the mitochondria of every organ; the sympathetic nerves race to hold the blood pressure.', .85),
   // ---- mental health, ears and childhood (cases8.js) ----
+  // spine and cord injuries (cases9.js)
+  x9_c34lig:A('section.central', [['lig', 'C3', {all:1, pll:1}], ['cord', 'edema']], 'Some fibers of the front and back ligaments at C3-C4 have pulled apart, and the cord between them is swollen. The bones are whole.', .85),
+  x9_contus:A('section.complete', [['cord', 'hem']], 'Blood fills the center of the cord at C5-C6 and swelling spreads around it.', .08),
+  x9_neurap:A('section.incomplete', [['cord', 'edema']], 'The cord was pinched for an instant. Its cells stopped firing and recharge within minutes; nothing is torn.', 1),
+  x9_ascend:A('section.complete', [['cord', 'long', 'C4', 'C8']], 'Swelling has climbed from C6 to C4 and is reaching the nerve cells of the diaphragm.', .3),
+  x9_disc:A('section.anterior', [['disc', 'C5', 'B', 'big'], ['cord', 'compress']], 'The C5-C6 disc has burst straight back and presses on the front of the cord. The back of the cord still works.', .65),
+  x9_gsw:A('section.complete', [['burst', 'T12'], ['cord', 'hem', 'T12'], ['bullet', 'T12'], ['bladder']], 'Metal and splinters of bone have crushed the end of the cord behind T12.', .05),
+  x9_sdh:A('axial.hema', [['epi', 'sub', 'L2', 'L4'], ['bladder']], 'Blood inside the dura wraps the nerve roots from L2 to L4 and squeezes them.', .75, {title:'Blood around the nerve roots'}),
+  x9_ptsyr:A('section.syrinx', [['syrinx', 'C5', 'T3']], 'Fluid forced up from the old scar has opened a cavity inside the cord, up into the neck.', .5),
+  x9_fce:A('section.anterior', [['ant', 'low']], 'A crumb of disc blocks the artery on the front of the cord. The front two thirds of the cord have no blood.', .45),
+  x9_l3burst:A('axial.frag', [['burst', 'L3'], ['bladder']], 'The burst L3 vertebra has pushed bone into the canal, where it squeezes the roots of the cauda equina.', .7, {side:'B'}),
+  x9_t67cut:A('section.complete', [['lig', 'T6', {all:2, pll:2, slip:1}], ['cord', 'hem'], ['symp', 'off']], 'All ligaments at T6-T7 are torn, the vertebra has slipped and the cord is cut.', .02),
   x8_mdd:A('synapse.sero0', [['bs', 'raphe0']], 'The mood circuits signal too weakly. Medicine lifts the signal in hours, but mood follows in weeks.', .9),
   x8_suic:A('synapse.symp', [['bs', 'lc']], 'Pain, loss and poor sleep keep the stress center firing. The crisis passes, so time and safety save lives.', .9, {title:'The stress signal runs high', labs:['Stress system releases norepinephrine', 'The crisis peaks, then passes', 'Thinking narrows: no way out is seen', 'Safety, people and treatment bring it down']}),
   x8_mania:A('synapse.dopahi', [['bs', 'vta']], 'The drive and reward system runs without a brake, so sleep is not missed and ideas race.', .95, {title:'The drive system runs without a brake', labs:['Dopamine cells fire too much', 'Dopamine and norepinephrine flood the gap', 'Receptors overdriven: no need for sleep, racing ideas', 'Lithium and an antipsychotic turn it down']}),
@@ -252,5 +264,6 @@ g('hold', 'sacCare smr splint afo sling reduce hipR pad loosen remove swim eye b
 g('cath', 'cicSB cath bacIT trig bladderS'); g('apheresis', 'plex'); g('vent', 'intub niv wean airwayO suppB ventN'); g('rehab', 'epley cpTher vRehab crps physio rehab mob bowel rtp tos');
 g('clot', 'lysis coil'); g('cool', 'coolAgg'); g('stop', 'stopAD waitE waitG avoidNalt wbi stopN2O avoid oxali stopStat stopMg nmba decon tick alc steroidTaper rev stopSerot'); g('gas', 'hbo');
 g('scan', 'mriR mriL'); g('ncs', 'ncsC'); g('blood', 'vitB pcW'); g('decomp', 'decompL decompE decompP fmd resect cpaTx jfTx ffemb'); g('hold', 'reduceF'); g('exam', 'oph4'); g('inj', 'csfd'); g('care', 'nblock'); g('vent', 'phrO');
+g('scan', 'ctFirst mriL9 syrMRI dwiC mriMetal'); g('hold', 'collarR carryF noStrain'); g('exam', 'hourly clearCT rtpC playNow'); g('vent', 'icuB'); g('decomp', 'subduralE untether bullet'); g('cath', 'cathR'); g('care', 'traumaS stepUp'); g('stop', 'revW'); g('lp', 'lpNow');
 // a better side to look from, [toward the sick side, up, front]
 for (const [k, d] of Object.entries({sciatic:[.35, .1, -1], x4_pirif:[.35, .1, -1], tgait:[.35, .1, -1]})) STAGE[k].d = d;
