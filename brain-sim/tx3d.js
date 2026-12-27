@@ -40,6 +40,7 @@
   const TBM = [['Interpeduncular cistern', 'Thick exudate collects here'], ['Suprasellar cistern', 'And around the optic chiasm'], ['$ oculomotor nerve', 'Caught in the exudate: double vision'], ['$ abducens nerve', 'And this one'], ['Basilar artery (upper)', 'Arteries passing through inflame and clot: strokes', 'Basilar artery']];
   const CRYPT = [['Subarachnoid space', 'Yeast and its capsule fill the CSF'], ['Superior sagittal sinus', 'CSF drains here: the capsule clogs the filters'], ['Optic nerves and chiasm', 'High pressure threatens vision'], ['Cisterna magna', 'Continuous with the lower back, where the needle goes']];
   const TOXO = [LES('Ring-shaped abscess with swelling', 'Toxoplasma abscess'), ['$ putamen', 'Favorite site: the deep gray matter', 'Basal ganglia'], ['$ thalamus', 'And here']];
+  const HYG = [['Subdural space', 'Clear fluid under the dura'], ['Superior sagittal sinus', 'Bridging veins run here, stretched'], LES('Pressed in from outside', 'Brain under the fluid')];
   const SDE = [['Subdural space', 'Pus spreads freely in this space'], ['Falx cerebri', 'Pus tracks along the midline'], ['Anterior cranial fossa', 'The source: the frontal sinus', 'Frontal sinus'], LES('Cortex under the pus: swelling, seizures, clotted veins', 'Brain under the pus')];
   const DAVF = [['$ transverse sinus', 'The fistula sits in its wall'], ['$ middle meningeal artery', 'Feeds it'], ['$ vein of Labb', 'Blood ran backward into cortical veins: the risk of a bleed', 'Vein of Labbé'], ['$ sigmoid sinus', 'The normal way out']];
   const PCNSL = [LES('Dense lymphoma, often beside a ventricle', 'Lymphoma'), ['$ lateral ventricle', 'It hugs the ventricle walls'], ['Corpus callosum', 'Often crosses here'], ['Optic nerves and chiasm', 'The eye is involved in about 1 in 5', 'Eyes']];
@@ -247,6 +248,10 @@
     artT: E('HIV treatment rebuilds the immune system that keeps the parasite asleep in its cysts', TOXO),
     craniE: E('Pus over the hemisphere and along the midline is washed out through a wide opening', SDE),
     abxE: E('The antibiotics cover the germs of the sinuses and mouth', SDE),
+    obsY: E('The fluid is watched: most of it is taken up again over weeks', HYG),
+    mriY: E('MRI tells clear fluid from old blood and from pus', HYG),
+    holdY: E('Stretched bridging veins bleed more easily on a blood thinner', HYG),
+    burrY: E('One small hole lets the clear fluid out and the brain comes back to the skull', HYG),
     dsaC: E('The angiogram is clean: blood moves through the caverns too slowly to show', CAVM, {art: 1}),
     obsC: E('Watching is often right: the bleed is small and at low pressure', CAVM),
     resC: E('The malformation comes out, with its iron-stained rim where that is safe', CAVM),

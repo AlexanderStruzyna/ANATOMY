@@ -125,7 +125,7 @@ const D=[
  ['Problems','In-stent thrombosis and stroke (especially if antiplatelets stop early), delayed aneurysm rupture, bleeding on antiplatelets, branch occlusion. The WEB device is a related mesh basket placed inside a wide-neck bifurcation aneurysm.']]},
 {id:'mt',g:'endo',i:'🎣',n:'Stent retriever and aspiration catheter (thrombectomy)',t:'Pulls the clot out of a blocked large artery in acute stroke.',d3:null,s:[
  ['What it is','Through a groin or wrist artery, a catheter is taken up to the clot. A stent retriever (a self-expanding mesh) is opened inside the clot and pulled back with it, and/or a large-bore aspiration catheter sucks the clot out.'],
- ['Used for','Large vessel occlusion (ICA, M1, often proximal M2, basilar). Strong benefit within 6 hours (MR CLEAN, HERMES) and up to 24 hours with favorable imaging (DAWN, DEFUSE 3). Large-core trials (SELECT2, ANGEL-ASPECT and others, 2023) extended it to bigger infarcts. Success is reperfusion of eTICI 2b to 3.'],
+ ['Used for','Large vessel occlusion (ICA, M1, often proximal M2, basilar). Strong benefit within 6 hours (MR CLEAN, HERMES) and up to 24 hours with favorable imaging (the DAWN and DEFUSE 3 trials). Large-core trials (SELECT2, ANGEL-ASPECT and others, 2023) extended it to bigger infarcts. Success is reperfusion of eTICI 2b to 3.'],
  ['After the procedure','Neuro checks, puncture site and distal pulses. Keep blood pressure under 180/105 mmHg; aiming lower than about 140 systolic after successful reperfusion did worse in trials (ENCHANTED2/MT, OPTIMAL-BP). Watch for hemorrhagic transformation and reocclusion.'],
  ['See it','Cases tab: ischemic stroke cases include thrombectomy in the treatments.']]}
 ];
