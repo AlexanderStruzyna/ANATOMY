@@ -55,7 +55,7 @@
 - Neurogenic or bleeding shock | Slow pulse and warm skin, or fast pulse and cold skin. Bleeding is assumed first.
 = A level-by-level strength and pinprick exam, CT for bone and metal, MRI for cord, disc and clot.
 
-## cord-vasc | Sudden or late cord trouble without a fresh fracture
+## spine-vasc | Sudden or late cord trouble without a fresh fracture
 @ nervous-system: x9_sdh x9_fce x9_ptsyr
 - !Epidural or subdural hematoma | Sudden back pain, then weakness over hours, blood thinner or recent needle.
 - !Epidural abscess | Fever, back pain, high CRP, diabetes or injected drugs; contrast MRI.

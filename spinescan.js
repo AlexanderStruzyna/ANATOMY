@@ -157,7 +157,11 @@
   // ------------------------------------------------------------ into the steps. raw.lig: settings of the drawing; raw.scan: {ct, mri: names of the pictures; ctT, mriT: titles}
   // cases written before these pictures existed
   const OLD = {sciwora: {mri: 'scord'}, syrinx: {mri: 'syr'}, spondylolysis: {ct: 'lys'}, 'down-aai': {ct: 'adi'}, whiplash: {ct: 'neckn', mri: 'neckn'}, 'central-cord': {mri: 'scord'}};
+  const OLDLIG = {   // older neck cases whose cause picture showed a ball joint or worn cartilage
+    'jumped-facets': {ligText: 'Both facet joints have jumped, so C5 rides about half a body width forward. The ligaments behind and the disc are torn, and the cord is pinched in the step.', lig: {lv: ['C5', 'C6'], all: 1, pll: 2, disc: 2, flav: 2, isp: 2, slip: .75, cord: 'press', title: 'Both facets have jumped: C5 slides forward and pinches the cord'}},
+    'central-cord': {ligText: 'The neck bends back, the canal narrows, and the yellow ligament and bone spurs pinch the cord. Its center, with the fibers for the hands, swells the most.', lig: {lv: ['C5', 'C6'], cord: 'edema', title: 'Bent back in a narrow canal: the center of the cord swells'}}};
   S.tune = (steps, raw) => {
+    if (OLDLIG[raw.id] && !raw.lig) { raw = {...raw, ...OLDLIG[raw.id]}; const s = steps.find(s => s.sy && s.sy.k === 'cause'); if (s) s.anim = 'mech'; }
     const sc = raw.scan || OLD[raw.id], n = steps.findIndex(s => s.sy && s.sy.k === 'cause');
     if (raw.lig && n >= 0) { const q = {t: 'Inside the spine, seen from the side', lv: 'Close-up', anim: raw.lig.pic || 'splig', p: {...raw.lig, title: raw.lig.title || raw.t}, d: raw.ligText || '', sy: {k: 'cause'}, three: 'Close-up on the problem'};
       if (raw.lig.pic) Object.assign(steps[n], {anim: q.anim, p: q.p, lv: q.lv}); else if (steps[n].anim === 'mech') steps[n] = {...q, t: steps[n].t, d: [steps[n].d, q.d].filter(Boolean).join('<br><br>')}; else steps.splice(n + 1, 0, q); }
