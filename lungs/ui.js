@@ -1,26 +1,27 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=384';
+import * as C from './core.js?v=571';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as Ph from './phys.js?v=536';
 import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=536';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=384';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=571';
 import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=536';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=536';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=403';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=571';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=571';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=384';
 import {IMG} from './images.js?v=477';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=536';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=571';
 import {initVentConsole, openVentConsole} from './ventui.js?v=536';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=536';
 import {initBehave, openBehave, behTick, behReset} from './behave.js?v=536';
 import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=536';
-import {lookFor} from './focus.js?v=384';
-import {initDevBest} from './devbest.js?v=384';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=536';
-import {initAlveoli, openAlveoli} from './alv.js?v=536';
+import {lookFor} from './focus.js?v=571';
+import {initDevBest} from './devbest.js?v=571';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=571';
+import {initAlveoli, openAlveoli} from './alv.js?v=571';
+import {setFlow, flowTick, flowState} from './flow.js?v=571';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -34,8 +35,8 @@ window.addEventListener('error', e => errBox('Error: ' + e.message));
 let CASE = null, speed = 1, paused = false, showLabels = true;
 export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase(), casePicker};
 // used by the 🎬 Step by step walkthrough (walklung.js): apply a treatment without the chooser, move the camera, V/Q colours
-Object.assign(APP, {TX, VENT:VENT_ACTIONS, act:k => applyAction(k, k === 'intubate' || k === 'reintubate' ? {reason:suggestReasons()[0]} : {}), focus:c => applyFocus(c), view:k => { clearLens(); setView(k); }, vq:on => setVQon(!!on)});
-window.__sim = {Sx, VS, APP, C, Ph, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
+Object.assign(APP, {setFlow, flowState, TX, VENT:VENT_ACTIONS, act:k => applyAction(k, k === 'intubate' || k === 'reintubate' ? {reason:suggestReasons()[0]} : {}), focus:c => applyFocus(c), view:k => { clearLens(); setView(k); }, vq:on => setVQon(!!on)});
+window.__sim = {Sx, VS, APP, C, Ph, flowRun:secs => { for (let t = 0; t < secs; t += 0.04) { simulate(0.04); updateVisuals(0.04, Ph.lungVolumes()); computeVQ(); flowTick(0.04); } }, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
   shot:(view, q = 0.85) => { if (view) C.setView(view, true); for (let i = 0; i < 30; i++) { updateVisuals(0.1, Ph.lungVolumes()); computeVQ(); } C.tick(1); updateLabels(); C.tick(0.001); return C.get().renderer.domElement.toDataURL('image/jpeg', q); }};
 
 try {
@@ -105,7 +106,7 @@ function setView(k) {
 }
 const CUTS = [['off', 'Off'], ['cor', 'Coronal'], ['ax', 'Axial (CT)'], ['sagR', 'Sagittal right'], ['sagL', 'Sagittal left']];
 for (const [k, n] of CUTS) $('#cuts').append(h('button', {class:'btn', 'data-k':k, 'aria-pressed':k === 'off', onclick:() => setCut(k)}, n));
-const ctBtn = h('button', {class:'btn', 'aria-pressed':'false', onclick:() => { S.ct = !S.ct; U.uCT.value = S.ct ? 1 : 0; ctBtn.setAttribute('aria-pressed', S.ct); chip(S.ct ? 'CT colors: air black, fluid and soft tissue gray, bone white. Consolidated lung turns gray with black air bronchograms.' : ''); }}, 'CT colors');
+const ctBtn = h('button', {class:'btn', 'aria-pressed':'false', onclick:() => { C.setCT(!S.ct); ctBtn.setAttribute('aria-pressed', S.ct); chip(S.ct ? 'CT picture: a flat slice like the scanner shows. Air black, fat dark gray, muscle, blood and fluid gray, bone white. Solid (consolidated) lung turns gray with black air-filled bronchi.' : ''); }}, 'CT colors');
 $('#cuts').append(ctBtn);
 function setCut(k, d) {
   $$('#cuts [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
@@ -129,6 +130,8 @@ const tools = [
   ['hl', window.__hlOff ? '◌ Highlights: off' : '✨ Highlights: on', () => setHL(!!window.__hlOff), !window.__hlOff],
   ['lab', 'Labels', () => { showLabels = !showLabels; return showLabels; }, true],
   ['see', 'See-through lungs', () => { S.see = !S.see; C.applyVis(); return S.see; }],
+  ['flowair', '💨 Air flow', () => { setFlow('air').then(on => { if (on) chip('Air flow: pale blue dots go in with each breath and amber dots come out. A lobe that is plugged, collapsed or solid gets almost none.'); }); return !flowState().air; }],
+  ['flowblood', '🩸 Blood flow', () => { setFlow('blood').then(on => { if (on) chip('Blood flow: blue blood leaves the heart through the pulmonary arteries and comes back red through the veins. Past a clot there is no flow. Blood that passed airless lung comes back dark.'); }); return !flowState().blood; }],
   ['teach', 'Teaching colors', () => { S.teach = !S.teach; C.applyVis(); if (S.teach) chip('Lobes colored: RUL orange, RML green, RLL blue, LUL yellow, LLL purple. Arteries blue, veins red.'); return S.teach; }],
   ['ribs', 'Ribs and spine', () => { S.layer.ribs = !S.layer.ribs; C.applyVis(); return S.layer.ribs; }],
   ['mus', 'Breathing muscles', () => { S.layer.acc = !S.layer.acc; S.layer.icm = S.layer.acc; C.applyVis(); if (S.layer.acc) chip('Accessory muscles (neck: sternocleidomastoid, scalenes; chest: pectoralis minor, serratus) glow red when they are working hard. Abdominal muscles glow on forced expiration.'); return S.layer.acc; }],
@@ -147,7 +150,9 @@ const DEF = {ribs:!!S.layer.ribs, mus:!!S.layer.acc};
 function setTool(k, on) { const b = $('#t-' + k); if (b && (b.getAttribute('aria-pressed') === 'true') !== !!on) b.click(); }
 function look(t) { $('#look').classList.toggle('on', !!t); $('#look .lt').innerHTML = t ? '<b>What to look at:</b> ' + esc(t) : ''; }
 function setVQon(on) { setVQ(on); $('#l-vq').setAttribute('aria-pressed', on); $('#vqkey').classList.toggle('on', on); }
+let autoFlow = null;
 function clearLens() {
+  if (autoFlow) { setFlow(autoFlow, false); autoFlow = null; }
   setCut('off'); if (S.iso || S.hidden.size) { S.iso = null; S.hidden.clear(); C.applyVis(); }
   setTool('see', false); setTool('ribs', DEF.ribs); setTool('mus', DEF.mus); setVQon(false);
   for (let i = 0; i < 5; i++) U.uHi.value[i] = 0;
@@ -158,6 +163,7 @@ function applyFocus(c) {
   const f0 = lookFor(c.id), f = c.cbfocus ? {...(f0 || {}), ...c.cbfocus} : f0;   // cbfocus: set by the case builder for a built case
   if (!f) { setView(c.view || 'front'); look(''); return; }
   if (f.see) setTool('see', true);
+  if (f.flow) { autoFlow = f.flow; setFlow(f.flow, true); }
   if (f.mus) setTool('mus', true);
   if (f.ribs) setTool('ribs', true);
   if (f.vq) setVQon(true);
@@ -381,9 +387,12 @@ function renderCase() {
   const bar = p.lastChild.previousSibling || p.lastChild;
   const abgB = h('button', {class:'btn go', onclick:showABG}, '🩸 Draw an ABG'), ventB = h('button', {class:'btn', onclick:() => tabTo('vent')}, '🫁 Oxygen and ventilator');
   const lastBar = h('div', {class:'bar', style:'margin-top:6px'}); lastBar.append(abgB, ventB); p.append(lastBar);
+  if (c.hx) p.append(h('h3', {}, 'History'), h('p', {}, esc(c.hx)));
   p.append(h('h3', {}, 'Examination'), h('ul', {}, (c.exam || []).map(x => '<li>' + esc(x) + '</li>').join('')));
   if (c.cxr) p.append(h('h3', {}, 'Imaging'), h('p', {}, esc(c.cxr)));
-  if (c.labs) p.append(h('p', {class:'small'}, esc(c.labs)));
+  if (c.labs) p.append(h('p', {class:c.hx ? '' : 'small'}, (c.hx ? '<b>Labs:</b> ' : '') + esc(c.labs)));
+  if (c.ct) p.append(h('h3', {}, 'CT and other tests'), h('p', {}, esc(c.ct)));
+  if (c.course) p.append(h('h3', {}, 'What happens next'), h('p', {}, esc(c.course)));
   const im = c.cbuilt ? null : IMG[c.img] || IMG[c.id];
   if (im) for (const one of [].concat(im)) {
     const f = h('figure', {class:'cimg'}); const img = h('img', {src:one.src, alt:one.cap, loading:'lazy'}); img.onclick = () => f.classList.toggle('zoom'); f.onclick = e => { if (e.target === f) f.classList.remove('zoom'); };
@@ -630,7 +639,7 @@ function frame(now) {
   if (now - lastR < minGap) return; lastR = now;
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (!paused) simulate(dt);
-  updateVisuals(dt, Ph.lungVolumes()); computeVQ();
+  updateVisuals(dt, Ph.lungVolumes()); computeVQ(); flowTick(paused ? 0 : dt);
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
@@ -643,6 +652,7 @@ initTreat(APP);
 if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
+if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
 if (q.get('beh')) setTimeout(() => import('./behave.js?v=536').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

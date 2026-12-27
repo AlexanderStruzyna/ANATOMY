@@ -283,7 +283,7 @@ function matFor(cat) {
   if (cat === 'pleura') { m.transparent = true; m.depthWrite = false; m.side = THREE.DoubleSide; m.clearcoat = 0.8; m.roughness = 0.15; m.sheen = 0; }
   return (MATS[cat] = m);
 }
-export {matFor, makeMat};
+export {matFor, makeMat, DEFORM};
 
 // ---------------------------------------------------------------- renderer, scene, loading
 let renderer, scene, camera, controls, root, dirL, envTex, capGroup;
@@ -435,10 +435,23 @@ void main(){
   else if(uKind<3.5){ col=mix(vec3(0.55,0.12,0.1),vec3(0.65,0.2,0.16),vn(p*8.0)); if(uCT>0.5) col=vec3(0.6); }   // heart muscle
   else if(uKind<4.5){ col=vec3(0.6,0.18,0.14)*(0.85+0.3*vn(p*6.0)); if(uCT>0.5) col=vec3(0.58); }    // muscle
   else if(uKind<5.5){ col=mix(vec3(0.93,0.88,0.76),vec3(0.7,0.45,0.35),smoothstep(0.3,0.7,vn(p*5.0))*0.4); if(uCT>0.5) col=vec3(0.97); }  // bone
+  else if(uKind>6.5){                                      // CT only: the rest of the chest (skin, fat, muscle, mediastinum, blood in the heart)
+    if(uCT<0.5) discard;
+    float y=p.y; float ax=mix(15.6,17.2,smoothstep(-14.0,6.0,y)); ax=mix(ax,21.5,smoothstep(9.5,14.5,y)); float bz=mix(11.8,12.6,smoothstep(-14.0,2.0,y)); bz=mix(bz,9.0,smoothstep(11.0,17.0,y));
+    float nk=smoothstep(15.0,19.0,y); ax=mix(ax,6.2,nk); bz=mix(bz,6.4,nk);
+    vec2 q=vec2(p.x/ax,(p.z-0.4)/bz); float e=pow(pow(abs(q.x),2.7)+pow(abs(q.y),2.7),1.0/2.7);
+    if(e>1.0 || y<-27.0 || y>24.0) discard;
+    float dIn=(1.0-e)*min(ax,bz);                          // rough depth under the skin, cm
+    float fat=smoothstep(0.25,0.45,dIn)*(1.0-smoothstep(1.1+0.5*vn(p*0.6),1.5+0.5*vn(p*0.6),dIn));
+    float g=0.56+0.05*(vn(p*2.5)-0.5);                      // muscle, mediastinum and unenhanced blood: soft tissue gray
+    g=mix(g,0.33,fat); g=mix(g,0.62,1.0-smoothstep(0.0,0.22,dIn));  // fat is darker, skin is a thin brighter line
+    float med=exp(-dot(p.xz-vec2(0.8,1.5),p.xz-vec2(0.8,1.5))/40.0)*smoothstep(8.5,5.0,y)*smoothstep(-6.5,-3.5,y); g=mix(g,0.6,med*0.5);
+    col=vec3(g+0.025*(hsh(floor(p*38.0))-0.5));            // a little scanner noise
+  }
   else {                                                   // pleural space: fluid, blood or air
     float lv=uSide<0.5?uFlu.x:uFlu.y; float h=dot(p,uG);
     if(lv>-90.0 && h<lv){ col= uFluT.x>1.5&&uSide<0.5 || uFluT.y>1.5&&uSide>0.5 ? vec3(0.45,0.05,0.07) : vec3(0.85,0.8,0.55); if(uCT>0.5) col=vec3(0.55); }
-    else if(uPTX>0.0){ col=vec3(0.03); if(uCT<0.5) col=vec3(0.06,0.08,0.1); }
+    else if(uPTX>0.0 || uCT>0.5){ col=vec3(0.03); if(uCT<0.5) col=vec3(0.06,0.08,0.1); }
     else discard;
   }
   if(uKind>0.5 && uKind<2.5 && uCT<0.5){ }
@@ -466,8 +479,15 @@ export function buildCaps() {
     const cap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), cm); cap.renderOrder = order + 30 + gi; cap.visible = false;
     capGroup.add(cap); caps.push({G, shadows, cap, meshes, kind});
   });
+  // the body outline for the flat CT slice: one plane with the chest drawn by formula, behind every other cut face
+  const bm = new THREE.ShaderMaterial({uniforms:Object.assign({}, U, {uCutP:U.uCut, uKind:{value:7}, uLobeI:{value:0}, uSide:{value:0}, uPTX:PTXU}),
+    vertexShader:'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+    fragmentShader:CAPFRAG, depthWrite:true, depthTest:true, polygonOffset:true, polygonOffsetFactor:3, polygonOffsetUnits:3});
+  bodyCap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), bm); bodyCap.renderOrder = 90; bodyCap.visible = false; capGroup.add(bodyCap);
 }
-const PTXU = {value:0};
+const PTXU = {value:0}; let bodyCap = null;
+// CT colors on a slice = a true flat CT picture: only the cut faces are drawn, with the chest wall and bones always in it
+export const flat = () => S.ct && S.cut.on;
 export function setCut(on, n, d, name) {
   S.cut.on = on; if (n) S.cut.n.copy(n); if (d !== undefined) S.cut.d = d; S.cut.name = name || S.cut.name;
   if (!caps.length) buildCaps();
@@ -478,19 +498,33 @@ export function setCut(on, n, d, name) {
   placeCaps(); syncCaps();
   emit('cut');
 }
+export function setCT(on) { S.ct = !!on; U.uCT.value = S.ct ? 1 : 0; if (caps.length) syncCaps(); emit('ct'); }
 export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
 function placeCaps() {
   const p = clipPlane.coplanarPoint(new THREE.Vector3());
   U.uCut.value.set(clipPlane.normal.x, clipPlane.normal.y, clipPlane.normal.z, clipPlane.constant);
   for (const c of caps) { c.cap.position.copy(p); c.cap.lookAt(p.clone().sub(clipPlane.normal)); }
+  if (bodyCap) { bodyCap.position.copy(p); bodyCap.lookAt(p.clone().sub(clipPlane.normal)); }
 }
 const pleuraOn = [false, false];
 export function syncCaps() {
+  const fl = flat();
   for (const c of caps) {
-    const vis = c.kind === 6 ? pleuraOn[c.G.side] : c.meshes.some(m => m.visible);
+    const wall = fl && (c.kind === 4 || c.kind === 5);
+    const vis = c.kind === 6 ? fl || pleuraOn[c.G.side] : wall || c.meshes.some(m => m.visible);
     c.cap.visible = S.cut.on && vis;
-    c.shadows.forEach(s => { s.visible = S.cut.on && (c.kind === 6 ? vis : s.userData.src.visible); });
+    c.shadows.forEach(s => { s.visible = S.cut.on && (c.kind === 6 ? vis : wall || s.userData.src.visible); });
   }
+  if (bodyCap) bodyCap.visible = fl;
+  hideExtras(fl);
+}
+// everything that is not part of the slice (extra 3D parts, tubes, clots, flow dots) is left out of the flat picture
+let flatN = 0;
+function hideExtras(fl) {
+  const own = new Set(Object.values(MATS));
+  scene.traverse(o => { if (!(o.isMesh || o.isLine || o.isPoints || o.isSprite) || own.has(o.material) || o.userData.src) return; let p = o; while (p && p !== capGroup) p = p.parent; if (p === capGroup) return;
+    if (fl) o.layers.disable(0); else o.layers.enable(0); });
+  for (const k in MATS) { const m = MATS[k]; m.colorWrite = !fl; m.depthWrite = !fl && !(k === 'lobe' && S.see) && !m.transparent; }
 }
 export function setPleuraCaps(flags, ptx) { pleuraOn[0] = !!flags[0]; pleuraOn[1] = !!flags[1]; PTXU.value = ptx; syncCaps(); }
 on('vis', () => { if (caps.length) syncCaps(); });
@@ -520,6 +554,7 @@ export function tick(dt) {
     if (tween.t >= 1) tween = null;
   }
   controls.update();
+  if (flat() && ++flatN % 25 === 0) hideExtras(true);
   dirL.position.copy(camera.position).add(new THREE.Vector3(8, 16, 6)); dirL.target.position.copy(controls.target);
   renderer.render(scene, camera);
 }

@@ -1,0 +1,247 @@
+# Differentials for the round 8 lung cases (2026-12-27, cases8.js). US English.
+
+## l8-postintub | Low blood pressure minutes after intubation
+@ lungs: postintub-crash
+- !Tension pneumothorax | One side silent and not sliding on ultrasound, high airway pressures, trachea pushed across. Here both lungs slide.
+- !Tube in the esophagus or right main bronchus | No capnography waveform, or one-sided chest movement. Here the waveform is good and both sides rise.
+- Trapped air from fast bagging (auto-PEEP) | Pressure returns within 30 seconds of disconnecting the bag. Often part of the picture in COPD or asthma.
+- Induction drug and loss of sympathetic drive | Starts within 1 to 3 minutes of the drug, with a soft, underfilled heart on ultrasound. Responds to a vasopressor.
+- Anaphylaxis to rocuronium or another drug | Wheeze, flushing or hives, very high airway pressures.
+- Heart attack or arrhythmia | New ECG changes or a new rhythm on the monitor.
+= A shock index over 0.8 before induction, a full dose of propofol, fast hand ventilation in COPD and a small squeezing heart on ultrasound: an empty circulation that lost its tone and its filling.
+* Start the vasopressor before the induction drug in anyone with a shock index over 0.8.
+
+## l8-acp | New shock after raising PEEP in ARDS
+@ lungs: ards-acp
+- !Pulmonary embolism | Sudden rather than after a ventilator change, often with a clot seen in the right heart or leg veins; CT angiogram when stable enough.
+- !Tension pneumothorax | One side not sliding, sudden rise in peak and plateau pressure.
+- Septic shock getting worse | Warm, vasodilated, a small or normal right ventricle, new fever or source.
+- Left heart failure or heart attack | A large poorly moving left ventricle, ECG changes, high wedge pressure.
+- Too little fluid | A small right ventricle and a collapsing vena cava. Here the CVP is 19 and the right ventricle is larger than the left.
+= Echo with a right ventricle larger than the left and a D-shaped septum, a wide PaCO2 to end-tidal CO2 gap, appearing after PEEP was raised.
+
+## l8-baro | Swollen neck and crackling skin on a ventilator
+@ lungs: baro-air
+- !Tension pneumothorax | Falling blood pressure, one silent side, trachea shifted. Needs a needle or finger decompression at once.
+- Tracheal or bronchial tear from intubation | Starts right after a difficult intubation, with air leak that does not stop and blood in the tube; bronchoscopy shows the tear.
+- Esophageal rupture | Vomiting or instrumentation before, chest pain, left effusion with food or high amylase.
+- Angioedema or anaphylaxis | Swelling is soft and does not crackle; lips and tongue involved.
+- Gas-forming neck infection | Fever, redness, pain and toxicity; air is local, not from jaw to chest.
+= Crackling under the skin with air outlining the mediastinum and a small pneumothorax in a patient with severe air trapping (auto-PEEP 14).
+
+## l8-acs | High plateau pressure with a tense abdomen
+@ lungs: abd-acs
+- !Tension pneumothorax | One-sided, sudden, with hyperresonance.
+- Worsening ARDS | Lungs white on the film with normal lung volumes; bladder pressure normal.
+- Mucus plug or blocked tube | The PEAK pressure rises with a normal plateau.
+- Large pleural effusions | Dull bases and fluid on ultrasound; pressure improves after drainage.
+- Fluid overload and lung edema | Lines on the film, good response to diuretics; abdomen soft.
+- !Bowel ischemia or perforation | Rising lactate, free air, peritonitis: may be the cause of the tight abdomen.
+= Bladder pressure 27 mmHg with no urine, small lungs with a high diaphragm, and a plateau that falls when the abdomen is decompressed.
+
+## l8-evali | Young vaper with fever, vomiting and white lungs
+@ lungs: evali
+- !Community-acquired pneumonia (including Legionella and Mycoplasma) | Often one lobe; cultures, urine antigens or PCR positive; procalcitonin usually higher.
+- !Flu or COVID-19 pneumonia | Positive swab. Always test.
+- !Pneumocystis pneumonia with new HIV | Slower onset, high LDH, positive HIV test and beta-D-glucan.
+- Acute eosinophilic pneumonia | Lavage eosinophils 25% or more; can itself be caused by vaping or new smoking.
+- Diffuse alveolar hemorrhage | Falling hemoglobin, blood in the lavage that gets redder with each sample.
+- Heart muscle inflammation with lung edema | Raised troponin and BNP, poor heart function on echo.
+= Vaping in the last 90 days, opacities in both lungs with subpleural sparing, a full negative search for infection, and fat-laden macrophages in the lavage.
+
+## l8-aep | Sudden respiratory failure in a new smoker
+@ lungs: aep
+- !Severe community-acquired pneumonia | Sputum, positive cultures or antigens, high procalcitonin; lavage shows neutrophils and organisms.
+- !Heart failure | Large heart, high BNP, poor function on echo. Here all three are normal despite Kerley lines and effusions.
+- ARDS from another cause | A trigger such as sepsis, aspiration or pancreatitis; lavage neutrophils.
+- EVALI | Vaping history; lavage shows fat-laden macrophages rather than eosinophils.
+- Parasites and drug reactions (daptomycin, minocycline) | Travel or a new drug; blood eosinophils high from the start.
+- Eosinophilic granulomatosis with polyangiitis | Asthma for years, sinus disease, nerve or skin lesions.
+= A healthy young adult who started smoking weeks ago, with 54% eosinophils in the lavage fluid and a normal heart.
+
+## l8-cop | Pneumonia that moves and does not answer antibiotics
+@ lungs: cop
+- !Lung cancer (adenocarcinoma that spreads along the alveoli, lymphoma) | Patches that do not move or clear; biopsy shows tumor.
+- Infection that needs other drugs (TB, fungi, Nocardia) | Cavities, night sweats, exposure; cultures and PCR positive.
+- Chronic eosinophilic pneumonia | Upper-lobe opacities at the edges ("photographic negative of edema"), blood eosinophils high, asthma.
+- Vasculitis (GPA) | Nodules or cavities, sinus disease, blood in urine, ANCA positive.
+- Repeated aspiration | Dependent segments, reflux or swallowing problem, food particles on biopsy.
+- Drug or connective tissue disease organizing pneumonia | Same picture with a cause: amiodarone, nitrofurantoin, myositis, rheumatoid arthritis.
+= Subpleural and peribronchial consolidation that moves over weeks, Masson bodies on biopsy, no cause found, and a fast response to prednisone.
+
+## l8-ici | New breathlessness on cancer immunotherapy
+@ lungs: ici-pneumonitis
+- !Pulmonary embolism | Common in cancer; sudden, clear lungs on the film. Excluded here by CT angiogram.
+- !Infection, including Pneumocystis | Fever, sputum, high procalcitonin or beta-D-glucan; organisms on lavage.
+- Tumor progression or lymphangitic spread | Thick beaded septa and nodules, growing tumor. Here the tumor has shrunk.
+- Radiation pneumonitis | A straight-edged patch that matches the radiation field, weeks to months after treatment.
+- Heart failure or immune heart muscle inflammation | High BNP and troponin, ECG changes.
+- COPD flare | Wheeze and sputum with an unchanged film.
+= New ground glass in both lungs away from a shrinking tumor, lymphocytes in the lavage, no infection or embolus, and another immune side effect (thyroid) at the same time.
+
+## l8-amio | Slow breathlessness on amiodarone
+@ lungs: amio-lung
+- !Heart failure | Responds to diuretics, BNP above his usual, large heart, leg swelling. Here he is not overloaded and two courses failed.
+- !Pneumonia | Sputum, fever, one lobe, response to antibiotics.
+- Idiopathic pulmonary fibrosis | Years of slow change, basal honeycombing, clubbing, no drug exposure.
+- Pulmonary embolism | Sudden, clear lungs, already on apixaban.
+- Lung cancer | A single mass, weight loss, smoking.
+- Thyrotoxicosis from amiodarone alone | Breathlessness from a fast heart and weak muscles with clear lungs.
+= Over a year of 400 mg a day, a DLCO that has halved, and high-attenuation consolidation in the lung with a bright liver on CT.
+
+## l8-pgd | White lungs in the first days after lung transplant
+@ lungs: lungtx-pgd
+- !Narrowed pulmonary vein join | Edema in one lung or lobe, high velocity through the vein on transesophageal echo. Needs surgery.
+- !Hyperacute (antibody) rejection | Within hours, with donor-specific antibodies and a positive crossmatch.
+- Fluid overload or left heart failure | High wedge pressure, poor left ventricle, clears with diuretics.
+- Pneumonia or aspiration (donor or recipient) | Pus at bronchoscopy, positive cultures.
+- Transfusion-related lung injury | Within 6 hours of plasma or platelets; cannot be told apart at the bedside and is treated the same way.
+- Bleeding into the lungs or chest | Falling hemoglobin, blood from the tube or drains.
+= Opacities in both grafts within 72 hours with P/F under 200, open vein joins on echo, clean airways, and negative antibodies.
+
+## l8-cao | Stridor and a swollen face in a smoker
+@ lungs: cao-tumor
+- Asthma or COPD | Many-pitched wheeze at the bases, response to bronchodilators, obstructive spirometry with normal loops.
+- !Angioedema or anaphylaxis | Minutes to hours, lip and tongue swelling, hives, a trigger.
+- !Epiglottitis or deep neck infection | Fever, sore throat, drooling, muffled voice.
+- Vocal cord paralysis on both sides | After thyroid or neck surgery; stridor with a normal chest film.
+- Goiter or lymphoma pressing on the trachea | Younger patient or a neck mass; biopsy decides.
+- Inhaled foreign body | Sudden onset with choking.
+= Three weeks of stridor in both phases that is worse lying flat, a fixed obstruction on the flow-volume loop, and a mediastinal mass narrowing the trachea to 4 mm with collateral veins on the chest.
+
+## l8-stenosis | Noisy breathing weeks after a long intubation
+@ lungs: trach-stenosis
+- Asthma | Variable, with cough and many-pitched wheeze at the bases, and it responds to inhalers.
+- Vocal cord dysfunction | Comes in attacks of minutes, inspiratory only, normal between attacks.
+- Vocal cord paralysis or scarring at the cords | Hoarse or weak voice; seen at laryngoscopy.
+- Tracheomalacia | The wall collapses on breathing out and coughing; a variable, not fixed, loop.
+- !Tumor in the trachea | Slow onset with blood in the sputum; no intubation history.
+- Granulation tissue at an old tracheostomy site | A scar on the neck; seen at bronchoscopy.
+= Sixteen days with a cuffed tube, onset 4 to 12 weeks later, flat inspiratory and expiratory loops, and a ring of scar 3 cm below the cords.
+
+## l8-vcd | Attacks of noisy breathing with normal oxygen
+@ lungs: vcd
+- Asthma | Expiratory wheeze from the chest, low peak flow, wakes at night, responds to albuterol. A third of patients have both.
+- Exercise-induced bronchoconstriction | Peaks 5 to 10 minutes AFTER stopping exercise and lasts half an hour.
+- !Anaphylaxis or angioedema | Hives, swelling, low blood pressure, an exposure.
+- !Fixed airway narrowing (stenosis, tumor) | Present all the time, both phases of the loop flat.
+- !Inhaled foreign body or epiglottitis | Sudden with choking, or fever with drooling.
+- Panic attack | Tingling and fast breathing without stridor; may trigger the cords too.
+= Stridor on breathing in that starts and stops within minutes, oxygen 100%, a flat inspiratory loop, and cords seen closing on inspiration at laryngoscopy.
+
+## l8-a1at | Emphysema in a young adult
+@ lungs: a1at
+- Smoking-related COPD | Older, 20 or more pack-years, emphysema in the upper lobes, normal alpha-1 level.
+- Asthma with fixed obstruction | Lifelong, allergic, normal DLCO and no emphysema on CT.
+- Cystic fibrosis or other bronchiectasis | Daily sputum, upper-lobe bronchiectasis, raised sweat chloride.
+- Emphysema from injected or smoked drugs (methylphenidate, cannabis, cocaine) | History; bullae at the apices or bases.
+- Bronchiolitis obliterans | After a transplant, toxic fumes or rheumatoid arthritis; air trapping without emphysema.
+- Connective tissue disorders (Marfan, cutis laxa) | Tall with joint and lens findings, pneumothoraces.
+= Lower-lobe panlobular emphysema at 41 with little smoking, a family history of emphysema and liver disease, a level of 22 mg/dL and PI*ZZ.
+
+## l8-abpa | Hard-to-control asthma with brown plugs
+@ lungs: abpa
+- Severe eosinophilic asthma | High eosinophils without very high IgE, Aspergillus sensitization or bronchiectasis.
+- Eosinophilic granulomatosis with polyangiitis | Nerve, skin, heart or kidney involvement, sinus disease, ANCA in some.
+- Cystic fibrosis | Starts in childhood with poor growth and bowel symptoms; sweat chloride high. ABPA can occur on top.
+- Chronic eosinophilic pneumonia | Peripheral consolidation, no mucus plugs, IgE modest.
+- !Bacterial pneumonia or TB | Fever, toxic, positive cultures; does not come and go with steroids.
+- !Chronic or invasive aspergillosis | Cavities and weight loss, or immune suppression; a different disease needing antifungal treatment as the main therapy.
+= Asthma with total IgE 2,850, Aspergillus-specific IgE and IgG, eosinophils 1,640, central bronchiectasis and high-attenuation mucus.
+
+## l8-ntm | Years of cough with nodules and bronchiectasis
+@ lungs: ntm-mac
+- !Tuberculosis | Upper-lobe cavities, positive PCR; needs isolation until excluded. Here the PCR is negative.
+- Bronchiectasis with Pseudomonas or other bacteria | Same symptoms; culture decides. Often present together.
+- !Lung cancer | A growing nodule or mass in a patient who is losing weight.
+- Chronic aspiration | Reflux, dependent segments.
+- Fungal infection (Aspergillus nodules, endemic fungi) | Serology, culture, travel.
+- Hot tub lung (hypersensitivity to MAC) | Younger, fever and ground glass throughout after hot tub use; improves on stopping exposure.
+- Colonization only | One positive sputum, no symptoms, no CT change: watch.
+= Symptoms, tree-in-bud nodules with bronchiectasis in the middle lobe and lingula, and two of three sputum cultures growing the same organism.
+
+## l8-cocci | Pneumonia after travel that fails antibiotics
+@ lungs: cocci
+- Bacterial community-acquired pneumonia | Responds within 72 hours to the right antibiotic; no eosinophilia or erythema nodosum.
+- !Tuberculosis | Longer history, upper lobe, cavities; sputum tests positive.
+- Histoplasmosis or blastomycosis | Ohio and Mississippi river valleys, caves, bird or bat droppings; urine antigen.
+- Sarcoidosis (Löfgren syndrome) | Erythema nodosum and hilar nodes on BOTH sides, no fever of this size, no exposure.
+- !Lung cancer or lymphoma | Hilar mass and weight loss without fever; biopsy.
+- Q fever, tularemia | Farm animals or rabbits; serology.
+= A dust storm in the Central Valley 1 to 3 weeks before, eosinophilia, erythema nodosum, hilar nodes and positive Coccidioides IgM and IgG.
+
+## l8-paraeff | Fever returning on antibiotics with a growing effusion
+@ lungs: para-eff
+- Simple parapneumonic effusion | Free-flowing, clear, pH above 7.2, glucose normal: antibiotics alone.
+- !Lung abscess | An air-fluid level INSIDE the lung with a thick wall, round, acute angles with the chest wall; treated with antibiotics, not a chest drain.
+- !Malignant effusion | No fever, lymphocytes, cancer cells on cytology.
+- Tuberculous pleurisy | Lymphocytes, high adenosine deaminase, weeks of symptoms.
+- Pulmonary embolism with effusion | Small, bloody, sudden pain; CT angiogram.
+- Esophageal rupture | Vomiting, left side, food or very high amylase in the fluid.
+- Wrong or resistant organism, drug fever | Free of fluid problems; cultures guide.
+= Loculated fluid with pH 7.08, glucose 28, LDH 1,840 and bacteria on Gram stain, with a split pleura sign on CT.
+
+## l8-trapped | Effusion that returns, with pain when it is drained
+@ lungs: trapped-lung
+- Malignant effusion with a lung that expands | Mediastinum pushed away, lung fills the chest on the film after drainage: pleurodesis possible.
+- !Blocked main bronchus | Collapse with the mediastinum pulled TOWARD the effusion; bronchoscopy.
+- Heart failure or low albumin | Both sides, transudate, responds to diuretics.
+- Chylothorax | Milky fluid, triglycerides over 110 mg/dL.
+- !Empyema | Fever, low pH and glucose with neutrophils.
+- Pneumothorax from a lung puncture | Air leak, lung edge with no thick pleura; pressure during the tap did not fall steeply.
+= Chest pain early in drainage, pleural pressure falling to −22 cmH2O, air above the fluid afterward with no leak, a central mediastinum and thick visceral pleura on CT.
+
+## l8-avm | Low oxygen that does not correct with oxygen
+@ lungs: avm-hht
+- !Hole in the heart with right-to-left flow | Bubbles reach the left heart within 3 beats; murmur, right heart strain.
+- Hepatopulmonary syndrome | Liver disease, spider veins; same late bubbles and orthodeoxia without a visible sac on CT.
+- !Pulmonary embolism | Sudden, corrects better with oxygen, no clubbing or polycythemia.
+- Methemoglobinemia | Saturation stuck near 85% with a normal PaO2; chocolate-brown blood.
+- Lung disease with V/Q mismatch | Corrects well with a little oxygen; abnormal film or spirometry.
+- Lung nodule or cancer | A nodule without feeding and draining vessels.
+= PaO2 of only 212 on 100% oxygen, late bubbles on echo, a sac with a feeding artery and draining vein on CT, and nosebleeds with telangiectasia in the family.
+
+## l8-afe | Sudden collapse around birth
+@ lungs: afe
+- !Pulmonary embolism | Risk factors, right heart strain, but no early bleeding or DIC.
+- !Massive hemorrhage (abruption, uterine rupture, atony) | Bleeding comes first, then shock; oxygen is normal at the start.
+- !Anaphylaxis | Hives, wheeze, a drug just given; no DIC.
+- High spinal block or local anesthetic toxicity | Just after an epidural dose: numb arms, slow heart, seizures or arrhythmia.
+- Eclampsia | Seizure with high blood pressure and protein in the urine.
+- Peripartum cardiomyopathy or heart attack | Days of breathlessness before; poor left ventricle from the start.
+- Septic shock | Fever, infected membranes, slower onset.
+- Air embolism | Mill-wheel murmur, during cesarean or with a central line.
+= Low oxygen, collapse and then DIC within minutes of rupture of the membranes, with no fever and a failing right ventricle on echo.
+
+## l8-op | Wet lungs, pinpoint pupils and twitching
+@ lungs: organophos
+- !Opioid overdose | Pinpoint pupils and slow breathing, but DRY skin and lungs; responds to naloxone.
+- Carbamate poisoning | Same signs, shorter course; treated with atropine.
+- Nerve agent | Same signs within seconds to minutes, several victims.
+- Heart failure with lung edema | Large heart, no pinpoint pupils, sweating or twitching; responds to diuretics.
+- Mushroom (muscarine) poisoning | Wet signs without muscle twitching or weakness.
+- !Brainstem stroke | Pinpoint pupils and coma with focal signs, dry.
+- Myasthenic or cholinergic crisis in a patient on pyridostigmine | Known myasthenia.
+= An insecticide container, the smell of solvent, every gland pouring, a slow heart, twitching muscles, and no response to 1 mg of atropine.
+
+## l8-phrenic | Failure to wean with the belly moving in
+@ lungs: phrenic
+- Ventilator-induced diaphragm weakness | Both sides thin and weak but moving the right way, after days of full support.
+- Critical illness weakness | Weak arms and legs too, after sepsis, steroids or paralysis.
+- !Heart failure during the breathing trial | Rising blood pressure and wedge pressure, crackles, improves with diuretics and nitrates.
+- Lung collapse or effusion alone | Raised diaphragm that still moves down on ultrasound.
+- Fluid, abscess or large liver under the diaphragm | Seen on ultrasound or CT below the dome.
+- !Myasthenia, Guillain-Barré or spinal cord injury | Other weakness, reflex or sensory changes.
+- Too much sedation or electrolyte problems | Low drive, low phosphate or magnesium.
+= After heart surgery with ice slush: abdominal paradox lying flat, a raised left dome that moves up on a sniff and does not thicken, and a 37% fall in vital capacity lying down.
+
+## l8-pedsasthma | A child with severe wheeze and distress
+@ lungs: peds-asthma
+- !Inhaled foreign body | Sudden while eating or playing, one-sided wheeze or air trapping, no cold symptoms.
+- !Anaphylaxis | Minutes after a food (he has a peanut allergy), with hives, lip swelling or vomiting: epinephrine first.
+- Pneumonia | Fever, one-sided crackles, less wheeze.
+- !Pneumothorax or a collapsed lobe from a plug | Sudden worsening, one side quiet.
+- Croup or bacterial tracheitis | Barking cough and stridor on breathing in.
+- Bronchiolitis | Under 2 years, first episode, crackles.
+- Heart failure or myocarditis | Large liver, gallop, large heart on the film.
+= Known asthma, a cold, the steroid inhaler run out, wheeze on both sides, and improvement with albuterol and steroid.
