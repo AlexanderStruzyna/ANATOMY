@@ -1,43 +1,81 @@
 (() => {
-  const $ = s => document.querySelector(s); let D = { people: [] };
-  const call = async (method, body) => {
+  const $ = s => document.querySelector(s); let D = { people: [], orgs: [] }, editing = null;
+  const call = async (method, body, path = 'people') => {
     try {
-      const r = await fetch('/api/people', { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) });
+      const r = await fetch('/api/' + path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) });
       if (r.status === 401) location.replace('/welcome/?next=/welcome/people');
       const d = await r.json(); return r.ok ? d : { error: d.error || 'Something went wrong.' };
     } catch { return { error: 'No connection. Check your internet and try again.' }; }
   };
-  const err = t => { const e = $('.err'); e.textContent = t || ''; e.hidden = !t; };
-  const day = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const button = (text, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.onclick = () => fn(b); return b; };
+  const err = (at, t) => { const e = $(at); e.textContent = t || ''; e.hidden = !t; };
+  const show = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const day = t => show(new Date(t));
+  const last = o => { const [y, m, d] = o.endsOn.split('-').map(Number); return new Date(y, m - 1, d); };   // a calendar day, the same in every time zone
+  const over = o => o.endsOn && new Date().setHours(0, 0, 0, 0) > last(o);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const button = (text, cls, fn, name) => { const b = el('button', text, cls); b.type = 'button'; if (name) b.setAttribute('aria-label', name); b.onclick = () => fn(b); return b; };
+  const twice = (text, warn, name, fn) => button(text, 'quiet danger', async x => {
+    if (!x.classList.contains('sure')) { x.classList.add('sure'); x.textContent = warn; setTimeout(() => { x.classList.remove('sure'); x.textContent = text; }, 6000); return; }
+    x.disabled = true; fn();
+  }, name);
+  const options = (sel, first, keep = sel.value) => { sel.replaceChildren(...[...first, ...D.orgs.map(o => [o.id, o.name])].map(([v, t]) => new Option(t, v))); sel.value = keep; if (sel.selectedIndex < 0) sel.selectedIndex = 0; };
+
+  function edit(o) {
+    editing = o; err('#orgerr'); $('#org').hidden = false; $('#orgt').textContent = o ? 'Edit ' + o.name : 'New organization';
+    $('#oname').value = o ? o.name : ''; $('#oseats').value = o && o.seats || ''; $('#oends').value = o && o.endsOn || ''; $('#oname').focus();
+  }
+  function drawOrgs() {
+    $('#none').hidden = D.orgs.length > 0;
+    $('#orglist').replaceChildren(...D.orgs.map(o => {
+      const n = D.people.filter(p => p.orgId === o.id).length, li = el('li'), who = el('div'), row = el('div', '', 'row');
+      who.append(el('b', o.name), el('small', [o.seats ? `${n} of ${o.seats} seats used` : n === 1 ? '1 person' : n + ' people', over(o) ? 'Access ended ' + show(last(o)) : o.endsOn ? 'Access until ' + show(last(o)) : 'No end date'].join('. ')));
+      row.append(button('Edit', 'quiet', () => edit(o), 'Edit ' + o.name),
+        button('Show people', 'quiet', () => { $('#only').value = o.id; $('#find').value = ''; draw(); $('#count').scrollIntoView(); }, 'Show people in ' + o.name));
+      if (!n) row.append(twice('Remove', 'Tap again to remove', '', async () => { err('#orgerr', (await call('DELETE', { id: o.id }, 'orgs')).error); load(); }));
+      li.append(who, row); return li;
+    }));
+    options($('#to'), [['', 'No organization']]);
+    options($('#only'), [['*', 'Everyone'], ['', 'No organization']]);
+  }
   function draw() {
-    const q = $('#find').value.trim().toLowerCase(), rows = D.people.filter(p => p.email.includes(q));
-    $('#count').textContent = D.people.length === 1 ? '1 person' : D.people.length + ' people';
+    const q = $('#find').value.trim().toLowerCase(), only = $('#only').value;
+    const rows = D.people.filter(p => p.email.includes(q) && (only === '*' || (p.orgId || '') === only));
+    $('#count').textContent = rows.length === 1 ? '1 person' : rows.length + ' people';
     $('#list').replaceChildren(...rows.map(p => {
-      const li = document.createElement('li'), who = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small'), row = document.createElement('div');
-      b.textContent = p.email; row.className = 'row';
-      s.textContent = (p.role === 'admin' ? 'Admin. ' : '') + (p.lastSignIn ? 'Last signed in ' + day(p.lastSignIn) : 'Has not signed in yet');
-      who.append(b, s); li.append(who, row);
+      const li = el('li'), who = el('div'), row = el('div', '', 'row');
+      const s = el('small', (p.role === 'admin' ? 'Admin. ' : '') + (p.lastSignIn ? 'Last signed in ' + day(p.lastSignIn) : 'Has not signed in yet'));
+      who.append(el('b', p.email), s); li.append(who, row);
+      if (D.orgs.length) {
+        const o = el('select'); o.setAttribute('aria-label', 'Organization of ' + p.email); options(o, [['', 'No organization']], p.orgId || '');
+        o.onchange = async () => { o.disabled = true; err('#perr', (await call('PATCH', { id: p.id, orgId: o.value || null })).error); load(); };
+        row.append(o);
+      }
       if (p.id === D.me) { s.textContent += '. This is you'; return li; }
       row.append(
-        button(p.role === 'admin' ? 'Remove as admin' : 'Make admin', 'quiet', async x => { x.disabled = true; const r = await call('PATCH', { id: p.id, role: p.role === 'admin' ? 'member' : 'admin' }); err(r.error); load(); }),
-        button('Remove', 'quiet danger', async x => {
-          if (!x.classList.contains('sure')) { x.classList.add('sure'); x.textContent = 'Tap again: erases their progress'; setTimeout(() => { x.classList.remove('sure'); x.textContent = 'Remove'; }, 6000); return; }
-          x.disabled = true; const r = await call('DELETE', { id: p.id }); err(r.error); load();
-        }));
+        button(p.role === 'admin' ? 'Remove as admin' : 'Make admin', 'quiet', async x => { x.disabled = true; err('#perr', (await call('PATCH', { id: p.id, role: p.role === 'admin' ? 'member' : 'admin' })).error); load(); }),
+        twice('Remove', 'Tap again: erases their progress', '', async () => { err('#perr', (await call('DELETE', { id: p.id })).error); load(); }));
       return li;
     }));
   }
-  async function load() { const d = await call('GET'); if (d.error) return err(d.error); D = d; draw(); }
+  async function load() { const d = await call('GET'); if (d.error) return err('#perr', d.error); D = d; drawOrgs(); draw(); }
   $('#site').textContent = location.host;
-  $('#find').oninput = draw;
+  $('#find').oninput = $('#only').onchange = draw;
+  $('#new').onclick = () => edit(null);
+  $('#cancel').onclick = () => { $('#org').hidden = true; err('#orgerr'); $('#new').focus(); };
+  $('#org').onsubmit = async e => {
+    e.preventDefault(); const b = $('#org .go'); b.disabled = true;
+    const r = await call(editing ? 'PATCH' : 'POST', { id: editing ? editing.id : undefined, name: $('#oname').value, seats: $('#oseats').value ? Number($('#oseats').value) : null, endsOn: $('#oends').value || null }, 'orgs');
+    b.disabled = false; err('#orgerr', r.error); if (r.error) return;
+    $('#org').hidden = true; await load(); if (!editing) $('#to').value = r.id;   // its people are usually added next
+  };
   $('#add').onsubmit = async e => {
     e.preventDefault(); const b = $('#add button'); b.disabled = true;
     // "Name <a@b.edu>; c@d.edu" as copied from a mail program works too
     const emails = $('#emails').value.split(/[\s,;]+/).map(x => x.replace(/^[<("']+|[>)"'.]+$/g, '')).filter(x => x.includes('@'));
-    const r = emails.length ? await call('POST', { emails }) : { error: 'No email address found.' };
-    b.disabled = false; const p = $('#said'); p.hidden = false; p.className = r.error || r.bad.length ? 'err' : 'ok';
-    p.textContent = r.error || [`Added ${r.added}.`, r.already ? `${r.already} already on the list.` : '', r.bad.length ? 'Not valid: ' + r.bad.join(', ') : ''].filter(Boolean).join(' ');
+    const r = emails.length ? await call('POST', { emails, orgId: $('#to').value || null }) : { error: 'No email address found.' };
+    b.disabled = false; const p = $('#said'); p.hidden = false; p.className = r.error || r.bad.length || r.elsewhere.length ? 'err' : 'ok';
+    p.textContent = r.error || [`Added ${r.added}.`, r.joined ? `${r.joined} already on the list, now in this organization.` : '', r.already ? `${r.already} already on the list.` : '',
+      r.elsewhere.length ? 'Left in another organization: ' + r.elsewhere.join(', ') + '.' : '', r.bad.length ? 'Not valid: ' + r.bad.join(', ') : ''].filter(Boolean).join(' ');
     if (!r.error) { $('#emails').value = r.bad.join('\n'); load(); }
   };
   load();

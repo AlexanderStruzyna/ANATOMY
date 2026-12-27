@@ -85,13 +85,43 @@ await post('/api/people', { id: gid }, { cookie: admin }, 'DELETE');
 ok((await req('/heart/', { headers: { cookie: gone, accept: 'text/html' } })).status === 302, 'a removed person is out at once');
 ok(!sql(`SELECT 1 FROM progress WHERE userId = '${gid}' UNION SELECT 1 FROM session WHERE userId = '${gid}' UNION SELECT 1 FROM user WHERE id = '${gid}'`).length, 'and nothing of theirs is left');
 
+// ---------- 3b. organizations ----------
+const org = (b, m = 'POST', c = admin) => post('/api/orgs', b, { cookie: c }, m), people = (b, m = 'POST') => post('/api/people', b, { cookie: admin }, m);
+const all = async () => (await req('/api/people', { headers: { cookie: admin } })).json();
+for (const m of ['POST', 'PATCH', 'DELETE']) ok((await org({ name: 'Mine', id: 'x' }, m, nurse)).status === 403, `a member cannot ${m} organizations`);
+ok((await post('/api/orgs', { name: 'x' })).status === 401, 'signed out cannot add organizations');
+const north = (await (await org({ name: ' North  College ', seats: 2 })).json()).id, south = (await (await org({ name: 'South Hospital' })).json()).id;
+ok(north && (await all()).orgs[0].name === 'North College', 'admin adds organizations');
+ok((await org({ name: 'north college' })).status === 409, 'the same name twice is refused');
+for (const b of [{ name: '' }, { name: 'a', seats: 0 }, { name: 'a', seats: 1.5 }, { name: 'a', seats: '5' }, { name: 'a', endsOn: '2027-13-01' }, { name: 'a', endsOn: 'soon' }, { name: { x: 1 } }]) ok((await org(b)).status === 400, 'refused: ' + JSON.stringify(b));
+let o1 = await (await people({ emails: ['nurse@example.edu', 'n1@example.edu'], orgId: north })).json();
+ok(o1.added === 1 && o1.joined === 1, 'adding to an organization takes in someone already on the list');
+ok((await people({ emails: ['n2@example.edu'], orgId: north })).status === 409 && !(await all()).people.some(p => p.email === 'n2@example.edu'), 'no more people than seats');
+o1 = await (await people({ emails: ['n1@example.edu', 's1@example.edu'], orgId: south })).json();
+ok(o1.added === 1 && o1.elsewhere[0] === 'n1@example.edu', 'nobody is taken out of another organization by adding');
+const s1 = (await all()).people.find(p => p.email === 's1@example.edu').id;
+ok((await people({ id: s1, orgId: north }, 'PATCH')).status === 409, 'moving into a full organization is refused');
+ok((await people({ id: s1, orgId: 'nope' }, 'PATCH')).status === 404, 'moving to an unknown organization is refused');
+ok((await org({ id: north, name: 'North College', seats: 1 }, 'PATCH')).status === 409, 'seats cannot go below the people there');
+ok((await org({ id: north }, 'DELETE')).status === 409, 'an organization with people cannot be removed');
+const inside = async () => (await req('/heart/index.html', { headers: { cookie: nurse, accept: 'text/html' } })).status;
+const dayFrom = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+await org({ id: north, name: 'North College', seats: 2, endsOn: dayFrom(0) }, 'PATCH'); ok(await inside() < 302 || await inside() === 307, 'still in on the last day');
+await org({ id: north, name: 'North College', seats: 2, endsOn: dayFrom(-3) }, 'PATCH'); ok(await inside() === 302, 'out after the last day, even if already signed in');
+const hadN = mails('nurse@example.edu').length; await post('/api/code', { email: 'nurse@example.edu' });
+const late = await post('/api/signin', { email: 'nurse@example.edu', code: await code('nurse@example.edu', hadN) });
+ok(late.status === 403 && /North College has ended/.test(await late.text()) && !late.headers.getSetCookie().length, 'signing in after the last day explains why');
+await org({ id: north, name: 'North College', seats: 2 }, 'PATCH');
+const nurse2 = await login('nurse@example.edu'); ok((await req('/heart/index.html', { headers: { cookie: nurse2, accept: 'text/html' } })).status !== 302, 'extending lets them back in');
+await people({ id: s1, orgId: null }, 'PATCH'); ok((await org({ id: south }, 'DELETE')).status === 200, 'an empty organization can be removed');
+
 // ---------- 4. saving ----------
-ok((await put(nurse, { key: 'evil', value: '1', base: 0 })).status === 400, 'unknown items refused');
-ok((await put(nurse, { key: 'qzN', value: 'x'.repeat(900001), base: 0 })).status === 413, 'huge items refused');
-ok((await (await put(nurse, { key: 'qzN', value: '10', base: 0 })).json()).rev === 1, 'item saved');
-const c409 = await put(nurse, { key: 'qzN', value: '20', base: 0 }); ok(c409.status === 409 && (await c409.json()).value === '10', 'an out-of-date save gets the newer copy back');
+ok((await put(nurse2, { key: 'evil', value: '1', base: 0 })).status === 400, 'unknown items refused');
+ok((await put(nurse2, { key: 'qzN', value: 'x'.repeat(900001), base: 0 })).status === 413, 'huge items refused');
+ok((await (await put(nurse2, { key: 'qzN', value: '10', base: 0 })).json()).rev === 1, 'item saved');
+const c409 = await put(nurse2, { key: 'qzN', value: '20', base: 0 }); ok(c409.status === 409 && (await c409.json()).value === '10', 'an out-of-date save gets the newer copy back');
 ok(!(await (await req('/api/progress', { headers: { cookie: admin } })).json()).items.length, 'people see only their own progress');
-const page = await (await req('/brain-sim/', { headers: { cookie: nurse, accept: 'text/html' } })).text(), src = fs.readFileSync(path.join(repo, 'brain-sim/index.html'), 'utf8');
+const page = await (await req('/brain-sim/', { headers: { cookie: nurse2, accept: 'text/html' } })).text(), src = fs.readFileSync(path.join(repo, 'brain-sim/index.html'), 'utf8');
 ok(page.replace(/<script src="\/welcome\/sync\.js[^>]*><\/script>/, '') === src && page !== src, 'a simulator page arrives whole, with only the saving script added');
 
 // ---------- 5. in a real browser ----------
@@ -130,8 +160,13 @@ ok(await A.evaluate(async () => !localStorage.length && !(await caches.keys()).l
 ok((await A.goto(B + '/heart/')).url().includes('/welcome/'), 'and the simulators are closed again');
 await P.reload(); ok((await get(P, 'examx:heart')).s.last, 'the last answers before sign-out were saved');
 await enter(A, 'admin@example.com'); ok(await get(A, 'examx:heart') === null, 'the next person does not get them');
-await A.goto(B + '/welcome/people'); await A.waitForSelector('#list li'); await A.fill('#emails', 'Dr Lee <lee@example.edu>; kim@example.edu\nadmin@example.com'); await A.click('#add .go'); await A.waitForSelector('#said:visible');
-ok((await A.textContent('#said')) === 'Added 2. 1 already on the list.', 'people page adds a pasted list'); await snap(A, 'people');
+await A.goto(B + '/welcome/people'); await A.waitForSelector('#list li');
+await A.click('#new'); await A.fill('#oname', 'Lakeside Nursing School'); await A.fill('#oseats', '40'); await A.fill('#oends', '2027-06-30'); await snap(A, 'org-form'); await A.click('#org .go'); await A.waitForSelector('#org', { state: 'hidden' });
+ok(/0 of 40 seats used. Access until Jun 30, 2027/.test(await A.textContent('#orglist')), 'people page adds an organization, with the right last day');
+ok((await A.locator('#to option:checked').textContent()) === 'Lakeside Nursing School', 'and picks it for adding people');
+await A.fill('#emails', 'Dr Lee <lee@example.edu>; kim@example.edu\nadmin@example.com'); await A.click('#add .go'); await A.waitForSelector('#said:visible');
+ok((await A.textContent('#said')) === 'Added 2. 1 already on the list, now in this organization.', 'people page adds a pasted list'); await A.waitForFunction(() => /3 of 40/.test(document.querySelector('#orglist').textContent));
+await A.selectOption('#only', { label: 'Lakeside Nursing School' }); ok((await A.textContent('#count')) === '3 people', 'the list can show one organization'); await A.selectOption('#only', '*'); await snap(A, 'people');
 await A.setViewportSize({ width: 390, height: 844 }); ok(await A.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'people page fits a phone'); await snap(A, 'people-phone');
 const li = A.locator('#list li', { hasText: 'student@example.edu' }); await li.locator('.danger').click(); await li.locator('.danger').click(); await A.waitForFunction(() => !document.querySelector('#list').textContent.includes('student@'));
 await P.goto(B + '/heart/'); ok(P.url().includes('/welcome/'), 'removed on the people page: the phone is signed out');
