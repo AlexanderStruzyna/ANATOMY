@@ -1,0 +1,241 @@
+## lmain | Left main ischemia: ST depression with ST elevation in aVR
+@ heart: lmain
+- !Aortic dissection | Tearing pain to the back, unequal arm pressures, wide mediastinum: CT angiography before heparin.
+- Severe anemia or shock from bleeding | Same ECG with open arteries: check hemoglobin and treat the cause.
+- Severe aortic stenosis | Late-peaking murmur and slow carotid pulse; echo shows the valve.
+- Fast AF or SVT | ST depression clears once the rate is controlled.
+= ST depression in six or more leads with ST elevation in aVR during pain: treat as left main or three-vessel disease until the angiogram says otherwise.
+
+## prinz | Vasospastic angina
+@ heart: prinz
+- !STEMI | ST elevation that stays after nitroglycerin: go to the cath lab.
+- Pericarditis | Pain that changes with position, ST elevation in most leads with PR depression, no change with nitroglycerin.
+- Esophageal spasm | Can also ease with nitroglycerin, but the ECG during pain is normal.
+- Cocaine or stimulant use | Same spasm with a trigger: ask and test.
+- Microvascular angina | Pain with exertion, no ST elevation, no spasm of the large artery on testing.
+= ST elevation in pain that disappears with nitroglycerin, open arteries on angiography and spasm with acetylcholine.
+
+## aaoca | Left coronary artery from the wrong sinus
+@ heart: aaoca
+- !Hypertrophic cardiomyopathy | Murmur that grows with standing, thick septum on echo.
+- Arrhythmogenic right ventricular cardiomyopathy | Inverted T waves in V1 to V3, epsilon wave, scar on MRI.
+- Long QT or CPVT | Collapse with swimming, noise or emotion; QT over 480 ms or two-way VT on exercise.
+- Commotio cordis | A blow to the chest right before the collapse.
+- Myocarditis | Recent virus, raised troponin that stays up, swelling on MRI.
+= Collapse with hard exercise and a coronary CT that shows the left main leaving the right sinus between the great arteries.
+
+## ecpr | Refractory VF
+@ heart: ecpr
+- !Pads too close or poor contact | Check first: change to front-to-back position.
+- Hyperkalemia | Dialysis patient or crush injury, wide sine-like waves: give calcium.
+- Torsades de pointes | Long QT before the arrest: magnesium, stop amiodarone.
+- Electrical storm from epinephrine | VF returns after each dose: hold it, consider esmolol.
+- Massive PE | Usually PEA, not VF; big right ventricle on ultrasound.
+= Still in VF after three shocks. An acute coronary blockage is the most likely cause that can be fixed.
+
+## harlequin | North-south syndrome on VA-ECMO
+@ heart: harlequin
+- !Oxygenator failure | Blood after the oxygenator is dark as well, and the whole body is blue.
+- Probe or line on a cold hand | Poor signal; the blood gas from the right radial artery is normal.
+- Low ECMO flow | Low oxygen in all limbs and a low venous saturation.
+- Methemoglobin | Probe stuck near 85% everywhere, normal PaO2, brown blood.
+= Low oxygen in the RIGHT hand with a normal foot, a strong pulse wave and bad lungs.
+
+## lvadsuction | LVAD suction from low volume
+@ heart: lvadsuction
+- !Tamponade | Low flow with a HIGH CVP and fluid on echo.
+- Right ventricular failure | High CVP, big right ventricle, small left ventricle.
+- Pump clot | HIGH power, dark urine, LDH over 2.5 times normal.
+- Bent outflow graft | Low flow that does not improve with fluid or speed; CT shows the kink.
+- High blood pressure | Mean pressure over 90 lowers flow: afterload, not volume.
+= Low flow, low pulsatility, low CVP and a small left ventricle on echo that improves with fluid and a lower speed.
+
+## rvfcrisis | Pulmonary hypertension crisis
+@ heart: rvfcrisis
+- !Pulmonary embolism | Sudden start; CT shows clot. A person with PAH can have both.
+- Septic shock from the line | Fever, warm hands early, positive cultures.
+- Left heart failure | Wedge over 15 and wet lungs.
+- Tamponade | Fluid on echo; draining it in severe PAH is risky.
+= High CVP, high lung pressure and a LOW wedge right after the prostacyclin infusion stopped.
+
+## dynlvoto | Dynamic outflow obstruction in shock
+@ heart: dynlvoto
+- !Septic shock needing more pressors | No new murmur, wide vessels, no gradient on echo: more norepinephrine helps.
+- Stress cardiomyopathy | Apex does not move; it can also cause outflow obstruction, so look for both.
+- Acute mitral leak from a torn cord | Leak without a gradient in the outflow tract.
+- Septic cardiomyopathy | Weak ventricle: here an inotrope would help.
+= Pressure FALLS as the inotrope goes up, with a new murmur, a small hard-squeezing ventricle and the leaflet touching the septum.
+
+## cardiorenal | Congested kidney in heart failure
+@ heart: cardiorenal
+- !Too dry from diuretics | Flat neck veins, low CVP, small collapsing IVC, weight below target.
+- Low output | Cold hands, low cardiac index, high lactate: needs an inotrope.
+- Blocked urine flow | Full bladder or swollen kidneys on ultrasound.
+- Acute tubular necrosis | Muddy brown casts, urine sodium over 40 without a diuretic.
+- Kidney artery narrowing | Creatinine jumps over 30% after an ACE inhibitor.
+= High CVP with a wide IVC and swelling: creatinine improves as the fluid comes off.
+
+## icimyo | Checkpoint inhibitor myocarditis
+@ heart: icimyo
+- !Heart attack | ST changes in one territory; angiography shows a blocked artery.
+- Myasthenia gravis alone | Droopy lids without raised troponin I or heart block.
+- Viral myocarditis | Recent infection, no immunotherapy.
+- Lyme carditis | Heart block in a young person after a tick bite, normal CK.
+- Statin myopathy | High CK, normal troponin I and ECG.
+= Recent checkpoint inhibitor, high troponin and CK, new conduction disease; MRI or biopsy confirms it.
+
+## gcm | Giant cell myocarditis
+@ heart: gcm
+- !Heart attack with shock | Angiography shows the blocked artery.
+- Cardiac sarcoidosis | Slower, over months, with tidy granulomas on biopsy and lung or lymph node disease.
+- Viral (lymphocytic) myocarditis | Often recovers in weeks; no giant cells.
+- Eosinophilic myocarditis | High eosinophils, new drug or parasite.
+- Peripartum cardiomyopathy | Late pregnancy or the months after.
+= Fast heart failure with VT or heart block that does not respond in 1 to 2 weeks: the biopsy shows giant cells and dead muscle.
+
+## lvnc | Left ventricular noncompaction
+@ heart: lvnc
+- !Stroke from AF | Irregular rhythm on longer monitoring; both can be present.
+- Dilated cardiomyopathy | Ridges are present but the ratio is under 2.
+- Apical hypertrophic cardiomyopathy | Spade-shaped cavity, giant inverted T waves, thick solid muscle.
+- Clot at the apex after a heart attack | Thin scar in one artery territory.
+- Normal extra ridges | Athlete or pregnancy with normal function and ECG.
+= Spongy layer over 2.3 times the solid layer on MRI, WITH weak function, scar, clot or family history.
+
+## hemochrom | Iron overload cardiomyopathy
+@ heart: hemochrom
+- !Alcohol-related cardiomyopathy | Heavy drinking for years, transferrin saturation normal.
+- Amyloidosis | Thick walls with low voltage, nerve problems, carpal tunnel.
+- Adrenal insufficiency | Dark skin too, but low sodium, high potassium and low pressure.
+- Ferritin raised by inflammation | High ferritin with a transferrin saturation under 45%.
+= Transferrin saturation over 45%, HFE gene change or many transfusions, and heart T2* under 20 ms.
+
+## chemo | Cardiotoxicity of cancer treatment
+@ heart: chemo
+- !Pulmonary embolism | Sudden breathlessness, one-sided leg swelling, big right ventricle.
+- Pneumonitis from radiation or drugs | Patches on CT in the treated area, normal BNP.
+- Anemia or low thyroid | Blood count and TSH.
+- Heart attack | Chest radiation speeds up artery disease: weak area in one territory.
+- Cancer spread to lung or pericardium | CT or echo shows it.
+= Ejection fraction down 10 points or more to under 50% after an anthracycline or HER2 drug, with no other cause.
+
+## effconst | Effusive-constrictive pericarditis
+@ heart: effconst
+- !Tamponade alone | Right atrial pressure returns to normal once the fluid is out.
+- Constriction alone | No real effusion, calcium on CT.
+- Restrictive cardiomyopathy | No septal bounce, BNP often very high, slow tissue speed on echo.
+- Cirrhosis | Belly fluid with low neck veins.
+= Sac pressure falls to zero after draining but right atrial pressure stays above 10 mmHg.
+
+## rejection | Acute rejection of a heart transplant
+@ heart: rejection
+- !Infection such as CMV | Fever, low white count, positive PCR; more immune drugs would harm.
+- Transplant coronary disease | Usually after the first year; narrowed arteries on angiography, no pain.
+- Antibody-mediated rejection | C4d on biopsy, donor-specific antibodies, shock out of proportion.
+- Tamponade | Effusion with paradoxical pulse.
+- Atrial flutter | ECG; itself a reason to look for rejection.
+= Biopsy with T cells and muscle damage (grade 2R or 3R) with a low tacrolimus level.
+
+## lflgas | Low-flow, low-gradient aortic stenosis
+@ heart: lflgas
+- !Pseudo-severe stenosis | With dobutamine the area opens above 1.0 cm² and the gradient stays under 40: treat the muscle.
+- Moderate stenosis with another cause of heart failure | Area over 1.0 cm², calcium score low.
+- Measuring error | Outflow tract measured too small: check with CT.
+- Ischemic cardiomyopathy alone | Valve opens well.
+= Dobutamine raises flow: area stays under 1.0 cm² and the mean gradient reaches 40 mmHg, or CT shows heavy calcium.
+
+## pvl | Leak beside an artificial valve
+@ heart: pvl
+- !Endocarditis of the valve | Fever, positive cultures, vegetation or abscess: always look.
+- Clot or tissue on the valve | Muffled clicks, high gradient, stuck disc.
+- Worn tissue valve | Leak THROUGH the valve; not possible with metal discs.
+- Other hemolysis | Positive direct antiglobulin test or low platelets, no murmur.
+= Jet outside the sewing ring on transesophageal echo with torn red cells and high LDH.
+
+## rvotvt | Right outflow tract VT
+@ heart: rvotvt
+- !Arrhythmogenic right ventricular cardiomyopathy | Inverted T waves V1 to V3 at rest, epsilon wave, scar on MRI, family history.
+- SVT with left bundle branch block | Same QRS shape as in normal rhythm.
+- Antidromic WPW tachycardia | Delta wave at rest.
+- VT from an old heart attack | Older patient with scar and a weak ventricle.
+- Brugada syndrome | Coved ST in V1 and V2, events at rest or with fever.
+= Left bundle shape with tall upright II, III and aVF in a person with a normal resting ECG and a normal MRI.
+
+## fascvt | Posterior fascicular VT
+@ heart: fascvt
+- !SVT with right bundle branch block | P wave tied to each QRS; stops with adenosine.
+- VT from scar or ischemia | QRS over 140 ms, weak ventricle or older patient: verapamil can kill.
+- Bidirectional VT from digoxin or CPVT | Axis flips with each beat.
+- Atrial flutter with a conduction block | Sawtooth waves appear when the AV node is slowed.
+= Young person, normal heart, right bundle shape with left axis, QRS under 140 ms, AV dissociation, stopped by verapamil.
+
+## tachycm | Tachycardia-induced cardiomyopathy
+@ heart: tachycm
+- !Sinus tachycardia from heart failure | Rate drifts with rest and sleep, normal P waves.
+- Dilated cardiomyopathy with flutter as a result | Function does not recover once the rhythm is fixed.
+- Coronary disease | One territory weak; CT or angiography shows it.
+- Overactive thyroid | TSH.
+- Alcohol or stimulant use | History and tests.
+= Fixed fast rate for weeks, then recovery of the ejection fraction within 1 to 6 months of a normal rhythm.
+
+## jet | Junctional ectopic tachycardia after surgery
+@ heart: jet
+- !Sinus tachycardia from low volume, pain or fever | P before each QRS on the atrial wire recording.
+- AV node or accessory pathway re-entry | Starts and stops suddenly; adenosine stops it.
+- Atrial flutter | Atrial rate FASTER than the ventricles.
+- VT | Wide QRS, different from the one before.
+- Tamponade | High CVP and falling pressure with fluid on echo.
+= Narrow QRS faster than the atria, slow warm-up, no response to adenosine, within 24 hours after surgery.
+
+## pmt | Pacemaker-mediated tachycardia
+@ heart: pmt
+- !Atrial flutter or fibrillation tracked by the device | A magnet slows the pacing but the atria stay fast.
+- Sinus tachycardia | Rate changes gradually; upright P waves before each spike.
+- VT | Wide beats without spikes.
+- Runaway pacemaker | Rare battery or circuit fault: rate above the programmed limit, needs surgery.
+= Steady pacing at the upper rate limit that stops the moment a magnet is placed.
+
+## leadperf | Pacemaker lead perforation
+@ heart: leadperf
+- !Pneumothorax | One-sided quiet breath sounds, air on X-ray, first hours after the implant.
+- Lead moved but still inside | Capture lost, no fluid, tip in another place in the heart.
+- Pulmonary embolism | Clear X-ray, big right ventricle.
+- Pericarditis after the implant | Pain and rub, but pacing works.
+- Phrenic nerve pacing from the left ventricular lead | Hiccups without pain or fluid; fixed by reprogramming.
+= Pain or hiccups plus loss of capture plus fluid around the heart in the days after an implant.
+
+## aefistula | Atrioesophageal fistula after ablation
+@ heart: aefistula
+- !Endocarditis | Vegetation and murmur, usually no recent ablation.
+- Stroke from AF | No fever, no air on CT.
+- Pericarditis after ablation | First days, sharp pain, no neurological signs.
+- Esophagitis or ulcer | Pain on swallowing without fever or stroke, but do NOT scope before CT.
+- Aspiration pneumonia | Cough and lung patch.
+= Fever, chest pain or stroke signs 1 to 8 weeks after ablation with air near the left atrium on CT.
+
+## protamine | Protamine reaction
+@ heart: protamine
+- !Air in the right coronary artery | Bottom wall of the heart stops, ST elevation, bubbles on echo.
+- Graft or valve problem | New wall motion problem or leak on echo.
+- Transfusion lung injury | Over 1 to 6 hours, with fluid in the lungs.
+- Anaphylaxis to an antibiotic or latex | Hives, wheeze, wide vessels, LOW lung pressure.
+- Weak heart coming off bypass | Slow decline, wedge high.
+= Sudden high lung artery pressure with a low wedge within minutes of starting protamine.
+
+## fontan | Failing Fontan from atrial re-entry
+@ heart: fontan
+- !Clot in the Fontan tunnel or lungs | Falling saturation in normal rhythm; CT or transesophageal echo.
+- Infection | Fever, warm skin.
+- Weak single ventricle | Low ejection fraction before the rhythm problem.
+- Protein-losing enteropathy | Swelling with a very low albumin and high stool alpha-1 antitrypsin.
+- Narrowed Fontan connection | Slow worsening; seen at catheterization.
+= A fast regular rhythm that does not vary in a Fontan patient is atrial re-entry until proven otherwise.
+
+## alcapa | Left coronary from the pulmonary artery
+@ heart: alcapa
+- !Viral myocarditis | Recent infection, no deep Q waves in I and aVL, both coronary openings in the right place.
+- Dilated cardiomyopathy | Same echo: exclude ALCAPA first in every baby.
+- Colic or reflux | Normal weight gain, no sweating, normal heart size.
+- Coarctation of the aorta | Weak leg pulses, lower leg pressure.
+- Kawasaki disease with aneurysm | Fever for 5 days or more and rash.
+= Deep Q waves in I and aVL with a wide right coronary and flow running backward in the left coronary.

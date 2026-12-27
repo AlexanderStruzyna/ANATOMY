@@ -5,12 +5,12 @@ import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX
 import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=530';
 import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=561';
 import {TID} from './tidbits.js?v=384';
-import {IMG, imgsFor} from './images.js?v=530';
+import {IMG, imgsFor} from './images.js?v=566';
 import {popup} from './xsec.js?v=384';
 import {CASEMORE} from './casemore.js?v=476';
 import {vitals, hasVitals, whyTx} from './casefit.js?v=561';
 import {XCATS, XP} from './examdata.js?v=530';
-import * as STG from './stage3d.js?v=561';
+import * as STG from './stage3d.js?v=563';
 import {ACT} from './stagecases.js?v=561';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -320,6 +320,7 @@ const stageHooks = {
     const on = !!m || !!rash; if (on !== S.layer.skin) { C.setLayer('skin', on); APP.skinAuto = on ? 1 : 0; syncLayerBoxes(); }
     C.skinGlass(on ? 1 : 0); if (on) C.setSee(true); if (m) paintAll(); else if (rash) paintRash(rash); else paintAll(); hud(); legend();
   },
+  key:() => import('./keys.js?v=530').then(m => m.openKey(APP, '3d')),
   top:() => { const h = $('#hud'), c = $('#chip'); return Math.max(h.offsetHeight ? h.offsetTop + h.offsetHeight : 0, c.offsetTop + c.offsetHeight); }
 };
 function paintRash([root, side, old]) {
@@ -776,6 +777,7 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
     const v = vitals(c), m = {hr:v.hr, rr:v.rr, spo2:v.spo2, bp:v.bp, temp:v.tempF.toFixed(1) + ' °F / ' + v.temp.toFixed(1)}, sick = v.hr > 115 || v.sbp < 92 || v.rr > 24 || v.spo2 < 92;
     for (const s of steps) { if (s.anim === 'patient') Object.assign(s.p, m, {distress:sick && !/^(x6_opioid|x7_benzo|x4_hmg)$/.test(c.id) ? .6 : 0, o2:v.spo2 < 92 ? 'nc' : null, posture:v.rr > 24 && !c.les.some(l => l.type === 'cord') ? 'semi' : null}); else if (s.p?.v?.bp) s.p.v = m; }
   };
+  const cut3d = (G, p) => { const c = G.ctx, pic = STG.cutPicture(p.id); G.bg('#0c141b', '#0c141b'); if (pic) c.drawImage(pic, 0, 0, 1000, 600); if (G.lab) G.title(pic ? p.title : 'Switch on 3D follows to see the cut on the body'); };
   const tune = (steps, n, c) => {
     ownVitals(steps, c);
     const m = STG.magInfo(c); if (!m) return; const at = steps.findIndex(s => s.sy.k === 'cause'); if (at < 0) return;
@@ -795,12 +797,15 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
       if (a === 'decomp' && !/^(rt|onc)$/.test(k)) Object.assign(s, {anim:'tx_surgery', p:{title:name}}); else if (k === 'lysis') Object.assign(s, {anim:'tx_anticoag', p:{lysis:1, title:name}});
       else if (/^tx_(assess|generic|surgery|drain|fluids|splint)$/.test(s.anim) && !(s.anim === 'tx_splint' && c.les.some(l => l.type === 'cord')) || /^(turn|sit|eye|bedrest|foot|swim|coil|orth|mortT|vRehab|mdt|ttbRx|pud2|mob|hemin|pam|naRe|reduce|hipR|sling|plex)$/.test(k) || /^(stop|exam|care|gas|cool|inj)$/.test(a)) full(s, name, {T0, T1});
     }
-    if (m.heal && tx > 0) steps.splice(tx + 1, 0, {t:'Up close: what treatment changes', lv:'Magnified', anim:'mag', p:{id:c.id, title:m.title, full:1, T0:0, T1:Math.max(m.rec, .55)}, d:m.heal + '.', tx:true, sy:{k:'heal'}});
+    // a real cut through the body at the problem, right after the close-up
+    steps.splice(at + 1, 0, {t:'Cut through at the problem', lv:'Gross anatomy', anim:'cut3d', p:{id:c.id, title:'The body cut open at the problem'}, d:'The 3D body is cut at the level of the problem, so you see what lies around it: skin, the fat under it, each muscle in cross-section, bone with its marrow, and the nerves that run through. Turn it with the ↺ ↻ buttons.', three:'A real cut through the body', sy:{k:'cut'}});
+    const tx2 = steps.map(isT).lastIndexOf(true);
+    if (m.heal && tx2 > 0) steps.splice(tx2 + 1, 0, {t:'Up close: what treatment changes', lv:'Magnified', anim:'mag', p:{id:c.id, title:m.title, full:1, T0:0, T1:Math.max(m.rec, .55)}, d:m.heal + '.', tx:true, sy:{k:'heal'}});
   };
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
-    window.WalkGen.anims.mag = mag;
-    window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id],
+    window.WalkGen.anims.mag = mag; window.WalkGen.anims.cut3d = cut3d;
+    window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id], pics:c => window.StepScan?.pics(imgsFor('case:' + c.id)),
       norm:c => { const m = CASEMORE[c.id], [say, care] = splitCare(c.key || []);
         return {title:c.t, where:nWhere(c), side:c.les[0]?.side, story:c.story, mech:[c.sum + '.', m?.m, ...say].filter(Boolean).join(' '), find:m ? m.ex : say, signs:[c.sum, ...(m ? m.ex : say).slice(0, 2)],
         watch:[...care, m?.co].filter(Boolean).join(' '), dx:tests(c),

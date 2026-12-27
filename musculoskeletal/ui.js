@@ -463,7 +463,7 @@ import('./explore.js?v=561').then(() => import('./drag.js?v=282')).then(() => im
     own('gout gout-knee', {s:['gout-joint']}); own('avn-hip', {s:['avn-head']}); own('ra-hand', {s:['ra-joint']}); own('ra-c1c2', {s:['ra-joint'], r:[[0, 3]], tx:0}); own('salter-harris', {s:['growth-plate']}); own('osteomyelitis', {s:['osteomyel']}); own('diabetic-foot', {s:['osteomyel'], r:[[1, 3]], tx:0});
     own('osteosarcoma', {s:['bone-tumor'], r:[[0, 1]], tx:0}); own('pathological-fracture spinal-mets myeloma', {s:['bone-tumor'], r:[[2, 3]], tx:0}); own('hip-oa knee-oa cmc-oa gh-oa hallux-rigidus', {s:['oa-joint']}); own('septic-knee pji-knee fight-bite', {s:['septic-joint']});
     own('achilles-tendinopathy patellar-tendinopathy lateral-epicondylitis medial-epicondylitis pttd', {s:['tendon-heal'], r:[[0, 1]], tx:0}); own('achilles quad-tendon patellar-tendon biceps-long-head distal-biceps triceps-rupture rotator-cuff-tear', {s:['tendon-heal'], r:[[0, 2]], tx:0});
-    window.WalkGen.setup({sim:'musculoskeletal', host:'#pD > h2', current:() => UI.scn?.id, get:id => byIdS(id),
+    window.WalkGen.setup({sim:'musculoskeletal', host:'#pD > h2', current:() => UI.scn?.id, get:id => byIdS(id), pics:s => (OIPIC[s.id] || []).map(x => ({src:x.src, what:x.what, cap:x.d, credit:[x.a, x.j, x.l].filter(Boolean).join(', '), page:x.u, w:x.w, h:x.h})),
       norm:s => { const pt = MSKPT[s.id], [seen, care] = pt ? cut(pt[3]) : ['', ''], comp = [].concat(s.comp || []);
         return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.how || s.sum].filter(Boolean).join(' '),
           signs:s.pres || [], find:[...(seen ? [seen] : []), ...(s.pres || []), ...(s.exam || []), ...(s.more || [])], dx:[s.img, s.cls].filter(Boolean),

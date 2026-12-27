@@ -3,6 +3,7 @@
 // come from the cache and are checked again at most every 6 hours, quietly, after the page has loaded: a new page asks for
 // new stamps anyway. Scripts without a stamp ask the network first (a quick "not changed" answer), so they always match the
 // page. When a file is cached, older copies of the same path with another ?v= are dropped.
+// 2026-12-27: saved pictures renewed once (a belly scan was replaced under the same name).
 // Runs on github.io and on the private Cloudflare address; Cloudflare's own sign-in paths (/cdn-cgi/) are never touched.
 const CACHE = 'anatomy-v1';
 self.addEventListener('install', () => self.skipWaiting());

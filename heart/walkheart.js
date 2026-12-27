@@ -772,7 +772,7 @@
     if (y.focus) { const f = sim.focusKey?.(); if (f) sim.focusOn?.(f, null, true); else sim.goView(s.view || 'front'); } else if (y.view) sim.goView(y.view);
   }
   function closed() { const sim = window.__sim; sim?.callouts?.([]); sim?.caption?.(null); }
-  if (H6.anims) Object.assign(A, H6.anims({ecgFn, lbl, clamp}));
+  if (H6.anims) Object.assign(A, H6.anims({ecgFn, lbl, clamp, heart4}));
   const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, reset: () => {}, closed, unfollow: closed}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();

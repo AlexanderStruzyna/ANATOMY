@@ -31,10 +31,11 @@ const SPEC={
  edhkid:{v:[8,42],th:1.7,sh:0.6,c:[1,0.42,-0.35]}};
 const C7={mls3:{c:[1,0.6,0.15]},mls6:{c:[1,0.35,0.3]},mls12:{c:[1,0.2,0.05]},mls18:{c:[1,0.25,0]},mlsswl:{c:[1,0.15,0.4],asp:1.5},mlsbil:{c:[1,0.6,0.15]},sdhaoc:{c:[1,0.4,-0.05],aoc:1}};
 for(const g in PRE)for(const p of PRE[g])if(SPEC[p[0]]&&p[2]&&p[2].kind==='hern'&&!p[2].x7)p[2].clot=Object.assign({id:p[0]},SPEC[p[0]]);
-/* fluid under the dura that is not blood (cases8.js, cases9.js): how thick it is and how far the brain is pushed come from the type itself (X.sde.fluid,
+/* fluid under the dura that is not blood (cases8.js, cases9.js, cases10.js): how thick it is and how far the brain is pushed come from the type itself (X.sde.fluid,
    X.sih.fluid), so the Clinical tab and the 3D show the same number. v = mL at thickness th. */
 const FLUID={
  sde:{v:[70,70],th:1.2,side:'R',c:[1,0.42,0.3],asp:1.6,falx:1,col:[0xa08a4c,0x1c1606],name:'Pus under the dura (subdural empyema)',info:'Thick yellow pus between the dura and the brain. Nothing in this space holds it back, so it spreads as a layer over the hemisphere and into the gap between the halves. Antibiotics cannot reach it: it has to be washed out.'},
+ hyg:{v:[55,55],th:1.0,side:'R',c:[1,0.5,0.15],asp:1.4,col:[0x8fb9cc,0x14262e],name:'Clear fluid under the dura (subdural hygroma)',info:'CSF that came through a small tear in the arachnoid. On CT it is as dark as the fluid in the ventricles (hypodense). It usually goes away by itself; some turn into a chronic subdural hematoma.'},
  sih:{v:[50,50],th:0.5,both:true,c:[1,0.6,0.2],asp:1.5,col:[0x8fb9cc,0x14262e],name:'Thin subdural fluid, both sides (low-pressure headache)',info:'Clear or straw-colored fluid that fills the space left when the brain sags. It is a result of the CSF leak in the spine, not the target: it usually goes away once the leak is closed.'}};
 const flu=S=>S&&S.kind==='emerg'&&FLUID[S.type]||null,fluNow=S=>CASES6.X[S.type].fluid(emState(S.t),S.t);
 /* the size of the clot of any hern case: {id, v, th, c, asp, k: sdh | edh, both, mid} or null */
