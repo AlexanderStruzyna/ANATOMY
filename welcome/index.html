@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anatomy+ · Learn the human body in 3D</title>
+<meta name="description" content="14 interactive 3D anatomy simulators and more than 2,000 patient cases.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="welcome.css?v=1">
+<script src="welcome.js?v=1" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/welcome/"><img src="icon.png" alt="" width="40" height="40">Anatomy+</a>
+<nav aria-label="On this page"><a href="#simulators">Simulators</a><a href="#classes">For classes</a></nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="pitch">
+<h1>Learn the human body in 3D</h1>
+<p>Turn it, cut it open, and treat the patient. 14 simulators and more than 2,000 cases.</p>
+</div>
+<div class="card" id="signin">
+<form id="ask">
+<h2>Sign in</h2>
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required maxlength="254">
+<p class="err" role="alert" hidden></p>
+<button type="submit">Email me a sign-in code</button>
+<p class="hint">No password to remember. New here? Use the email you were invited with.</p>
+</form>
+<form id="enter" hidden>
+<h2 tabindex="-1">Check your email</h2>
+<p>If <b id="to"></b> is on the list, a 6-digit code is on its way. It works for 10 minutes.</p>
+<label for="code">Sign-in code</label>
+<input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required maxlength="9">
+<p class="err" role="alert" hidden></p>
+<button type="submit">Sign in</button>
+<p class="hint">Nothing after a minute? Look in your spam folder. <button type="button" class="link" id="again">Send a new code</button> <button type="button" class="link" id="other">Use a different email</button></p>
+</form>
+<noscript><p>Signing in needs JavaScript turned on in your browser.</p></noscript>
+</div>
+</section>
+
+<section class="look">
+<div class="in">
+<h2>Watch what goes wrong, then try the treatment</h2>
+<div class="pics">
+<div><img src="s-brain.jpg" alt="3D brain during a stroke, with the dead area in red and the area that can still be saved in amber"><h3>Stroke, hour by hour</h3><p>Red tissue is lost. Amber can still be saved if flow returns in time.</p></div>
+<div><img src="s-heart.jpg" alt="3D heart with a clot marked in the left anterior descending artery"><h3>A blocked coronary artery</h3><p>See where the clot sits, and read the ECG and pressures beside it.</p></div>
+<div><img src="s-kidney.jpg" alt="3D kidney cut open with its parts labeled"><h3>Inside the kidney</h3><p>Go from the whole organ down to a single nephron, with the parts labeled.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sims" id="simulators">
+<div class="in">
+<div class="lead"><h2>14 simulators, head to toe</h2><p>Each one has its own patient cases, treatments and review questions.</p></div>
+<ul>
+<li><b>Brain</b><span>262 cases</span></li>
+<li><b>Heart</b><span>163 cases</span></li>
+<li><b>Lungs and ventilator</b><span>151 cases</span></li>
+<li><b>Kidney and urinary</b><span>124 cases</span></li>
+<li><b>Blood and lab chemistry</b><span>144 cases</span></li>
+<li><b>Nervous system</b><span>228 cases</span></li>
+<li><b>Vascular system</b><span>141 cases</span></li>
+<li><b>Digestive system</b><span>132 cases</span></li>
+<li><b>Endocrine system</b><span>105 cases</span></li>
+<li><b>Bones, muscles and joints</b><span>274 cases</span></li>
+<li><b>Reproductive system</b><span>145 cases</span></li>
+<li><b>Surgery</b><span>61 cases</span></li>
+<li><b>Skin, eyes, ears, nose, throat</b><span>22 cases</span></li>
+<li><b>Whole patient</b><span>125 cases</span></li>
+</ul>
+</div>
+</section>
+
+<section class="classes" id="classes">
+<div class="in">
+<div><h2>Teaching a course?</h2><p>Tell us what you teach and how many students you have. We'll help you try Anatomy+ with your class.</p></div>
+<a class="mail" href="mailto:support@evbohealth.com">support@evbohealth.com</a>
+</div>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Evidence Based Outcomes LLC. For education only, not medical advice.</p>
+<nav aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a><a href="/support">Support</a></nav>
+</footer>
+</body>
+</html>

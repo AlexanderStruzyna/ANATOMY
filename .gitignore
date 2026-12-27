@@ -1,2 +1,6 @@
 __pycache__/
 tools/node_modules
+
+node_modules/
+.wrangler/
+.dev.vars

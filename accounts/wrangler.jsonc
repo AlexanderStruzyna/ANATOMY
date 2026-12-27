@@ -1,0 +1,23 @@
+// Anatomy+ with its own welcome page, emailed sign-in codes, accounts and saved progress. See README.md in this folder.
+// This is a separate Worker from the one in ../wrangler.jsonc: it serves the same simulators but checks every request itself.
+{
+  "name": "anatomyplus",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../",
+    "binding": "ASSETS",
+    // every file goes through src/index.js first, so nothing is served without a session
+    "run_worker_first": true
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "anatomyplus", "migrations_dir": "migrations" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "BASE_URL": "https://anatomyplus.evbohealth.workers.dev",
+    "MAIL_FROM": "signin@mail.evbohealth.com"
+  }
+  // AUTH_SECRET is a secret, never in this file. Without it the Worker answers 503 to everything.
+}

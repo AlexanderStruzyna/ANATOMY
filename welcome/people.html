@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="welcome.css?v=1">
+<title>People · Anatomy+</title>
+<script src="people.js?v=1" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="icon.png" alt="" width="40" height="40">Anatomy+</a><nav><a href="/">Simulators</a><a href="account">Account</a></nav></header>
+<main class="page">
+<h1>People</h1>
+<form class="panel" id="add">
+<h2>Add people</h2>
+<label for="emails">Emails</label>
+<textarea id="emails" rows="4" autocapitalize="none" spellcheck="false" placeholder="One per line, or paste a list" required></textarea>
+<p>They can sign in right away with that email. Send them this address: <b id="site"></b></p>
+<div class="row"><button class="go" type="submit">Add</button></div>
+<p id="said" role="status" hidden></p>
+</form>
+<section class="panel">
+<h2 id="count">Loading</h2>
+<label for="find">Find an email</label>
+<input id="find" type="search" autocapitalize="none" spellcheck="false">
+<p class="err" role="alert" hidden></p>
+<ul class="people" id="list"></ul>
+</section>
+</main>
+</body>
+</html>
