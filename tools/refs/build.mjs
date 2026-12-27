@@ -4,7 +4,7 @@
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
 import {scan, SIMS} from './scan.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const NAME = {'brain-sim':'Brain', heart:'Heart', lungs:'Lungs and ventilator', vascular:'Vascular', 'nervous-system':'Nervous system', musculoskeletal:'Musculoskeletal', digestive:'Digestive', endocrine:'Endocrine', renal:'Kidney and urinary', reproductive:'Reproductive', blood:'Blood and lab chemistry', surgery:'Surgery', senses:'Skin, eyes, ears, nose and throat', whole:'Whole patient'};
+const NAME = {'brain-sim':'Brain', heart:'Heart', lungs:'Lungs and ventilator', vascular:'Vascular', 'nervous-system':'Nervous system', musculoskeletal:'Musculoskeletal', digestive:'Digestive', endocrine:'Endocrine', renal:'Kidney and urinary', reproductive:'Reproductive', blood:'Blood and lab chemistry', surgery:'Surgery', senses:'Skin, eyes, ears, nose and throat', whole:'Whole patient', scans:'Step by step scans (six simulators)'};
 export function licence(credit) {
   const c = credit.replace(/\s+/g, ' ');
   let m = c.match(/CC[ -]?BY(?:[ -](?:NC|SA|ND))*(?:[ -]?\d\.\d)?(?: ?(?:Japan|JP|IGO))?/i);
@@ -42,6 +42,11 @@ for (const s of SIMS) {
     count[lic] = (count[lic] || 0) + 1;
     out.img.push([s, f, (r.cap || '').replace(/\s+/g, ' ').trim(), r.credit.replace(/\s+/g, ' ').trim(), fixPage(r.page || '', r.credit), lic]);
   }
+}
+// steppics.js: the real patient pictures of the test steps (the entries that point into a simulator's folder are listed there already)
+{
+  const w = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'steppics.js'), 'utf8'), {window: w});
+  for (const q of Object.values(w.STEPPICS)) if (q.src.startsWith('scans/')) { const lic = licence(q.credit); count[lic] = (count[lic] || 0) + 1; out.img.push(['scans', q.src.slice(6), q.cap, q.credit, q.page, lic]); }
 }
 // digestive: each case's mechanism and the guidelines/trials it was checked against
 {

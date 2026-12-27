@@ -336,9 +336,11 @@
   // the test that confirms it: a scanner, ultrasound, X-ray, tracing, scope or lab tube, picked from the test's words
   A.tests = (G, p) => { BG(G, '#101820', '#04070a');
     const kind = p.kind || 'lab', c = G.ctx, f = G.k(.3, 4);
+    if (/^(ct|mri|us|xray)$/.test(kind)) { try { if (window.StepScan && window.StepScan.draw(G, p)) return; } catch (e) { console.warn('step scan', e); } }   // a real scan on a scanner screen (stepscan.js)
+    // only when the real scan could not be loaded: the drawn picture of the same region
     const SC = window.WalkScan && /^(ct|mri|us|xray)$/.test(kind) ? (() => { try { return window.WalkScan.img(kind, p.reg || 'abd', p.fnd || '', p.part); } catch (e) { return null; } })() : null;
-    if (SC) { // a monitor with the picture for this case's region and finding; the small drawing on the left shows how it is taken
-      const ph = (G.fk || 1) > 1.2, S = ph ? 470 : 440, X0 = ph ? 500 : 520, Y0 = ph ? 84 : 96, k = S / 420;
+    if (SC) { // a monitor with the picture for this case's region and finding
+      const ph = (G.fk || 1) > 1.2, S = ph ? 470 : 440, X0 = (W - S) / 2, Y0 = ph ? 84 : 96, k = S / 420;
       c.save(); c.fillStyle = '#0c1117'; c.strokeStyle = '#2b3a47'; c.lineWidth = 3; c.beginPath(); c.roundRect(X0 - 14, Y0 - 14, S + 28, S + 28, 12); c.fill(); c.stroke(); c.fillStyle = '#000'; c.fillRect(X0, Y0, S, S);
       c.beginPath(); c.rect(X0, Y0, S, kind === 'us' ? S : S * clamp(f * 1.25)); c.clip(); c.globalAlpha = kind === 'us' ? clamp(f * 2) : 1;
       if (kind === 'us') { const w = 1 + .004 * Math.sin(G.t * 5); c.drawImage(SC.cv, X0 - (w - 1) * S / 2, Y0, S * w, S * (2 - w)); c.globalAlpha = .05 + .04 * Math.sin(G.t * 31); c.fillStyle = '#fff'; c.fillRect(X0, Y0, S, S); }
@@ -350,15 +352,6 @@
       if (!/side/.test(SC.view || '') && (kind === 'ct' || (kind === 'mri' && p.reg !== 'spine' && p.reg !== 'limb'))) { if (window.SCANMARK) { window.SCANMARK.letter(c, 'R', X0 + 16, Y0 + S / 2, ph ? 26 : 20); window.SCANMARK.letter(c, 'L', X0 + S - 16, Y0 + S / 2, ph ? 26 : 20); } else { G.text(X0 + 12, Y0 + S / 2, 'R', {fs: 15, w: 800, col: '#ffd34a', raw: 1}); G.text(X0 + S - 12, Y0 + S / 2, 'L', {fs: 15, w: 800, col: '#ffd34a', raw: 1}); } }
       const fx = X0 + SC.fx * k, fy = Y0 + SC.fy * k, a = G.k(2.6, 3.4);
       if (a > 0) { const SM = window.SCANMARK, ty0 = Y0 + S + (ph ? 6 : 26); if (SM) { if (SC.ol) SM.outline(c, SC.ol, x => X0 + x * k, y => Y0 + y * k, {a, lw: 2.4, off: -G.t * 10}); if (G.lab) { const e = SC.ol && SC.ol.length ? SM.edge(SC.ol, 210, 460) : null, tx = e ? X0 + e[0] * k : fx, ty = e ? Y0 + e[1] * k : fy, sx = X0 + S / 2 + (tx < X0 + S / 2 ? -1 : 1) * Math.min(120, Math.abs(tx - X0 - S / 2)); SM.arrow(c, sx, ty0, tx, ty, {a, lw: 3, head: 16}); } } else { c.save(); c.globalAlpha = a; c.strokeStyle = '#ffd34a'; c.lineWidth = 3; c.setLineDash([7, 5]); c.lineDashOffset = -G.t * 14; c.beginPath(); c.arc(fx, fy, 30 + 3 * Math.sin(G.t * 3), 0, TAU); c.stroke(); c.restore(); } }
-      // how the picture is taken
-      if (kind === 'us') { c.fillStyle = '#c99a86'; c.beginPath(); c.ellipse(250, 360, 190, 120, 0, 0, TAU); c.fill(); c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(250, 392, 170, 84, 0, 0, TAU); c.fill();
-        const px = 250 + 26 * Math.sin(G.t * .8); c.save(); c.translate(px, 236); c.rotate(.12 * Math.sin(G.t * .8)); c.fillStyle = 'rgba(95,208,255,.16)'; c.beginPath(); c.moveTo(-16, 22); c.lineTo(16, 22); c.lineTo(84, 190); c.lineTo(-84, 190); c.fill(); c.fillStyle = '#e6ebf0'; c.beginPath(); c.roundRect(-22, -64, 44, 88, 10); c.fill(); c.fillStyle = '#5a6a78'; c.fillRect(-22, 12, 44, 12); c.strokeStyle = '#3a4650'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, -64); c.quadraticCurveTo(-30, -130, -120, -120); c.stroke(); c.restore();
-        if (G.lab && !ph) wrapText(G, 'Sound waves bounce back from each layer: fluid is black, stones and bone are bright', 40, 506, 440, 13, '#9fb0bd', 1, 3); }
-      else if (kind === 'xray') { c.fillStyle = '#39434d'; c.fillRect(120, 110, 60, 46); c.fillStyle = 'rgba(255,240,170,.13)'; c.beginPath(); c.moveTo(180, 133); c.lineTo(420, 190); c.lineTo(420, 470); c.fill(); c.fillStyle = '#a8b4bf'; c.beginPath(); c.ellipse(330, 330, 44, 120, 0, 0, TAU); c.fill(); c.beginPath(); c.arc(330, 186, 30, 0, TAU); c.fill(); c.fillStyle = '#20282f'; c.fillRect(414, 180, 14, 300);
-        if (G.lab && !ph) wrapText(G, 'X-rays pass through air (black) and are stopped by bone (white)', 40, 506, 440, 13, '#9fb0bd', 1, 3); }
-      else { const g = .62; c.save(); c.translate(70, 140); c.scale(g, g); c.fillStyle = '#d8dde2'; c.beginPath(); c.arc(330, 300, 200, 0, TAU); c.fill(); c.fillStyle = '#0a1016'; c.beginPath(); c.arc(330, 300, 110, 0, TAU); c.fill();
-        c.fillStyle = '#7a8a9a'; c.fillRect(60 + 260 * f, 330, 520, 26); c.fillStyle = '#7fa6c8'; c.beginPath(); c.ellipse(260 + 260 * f, 318, 170, 22, 0, 0, TAU); c.fill(); c.save(); c.translate(330, 300); c.rotate(G.t * 3); c.fillStyle = '#5fd0ff'; c.fillRect(100, -6, 18, 12); c.restore(); c.restore();
-        if (G.lab && !ph) wrapText(G, kind === 'mri' ? 'MRI: fluid and swelling are bright on this kind of picture' : 'CT: bone and contrast are white, fluid is dark gray, air is black', 40, 506, 440, 13, '#9fb0bd', 1, 3); }
       if (G.lab && a > 0) { const lx = X0 + S / 2, ly = Y0 + S + (ph ? 6 : 26); G.label(window.SCANMARK ? lx : fx, window.SCANMARK ? ly : fy, SC.lab, lx, ly, {}); }
     } else if (kind === 'ecg') { c.fillStyle = '#071008'; c.fillRect(60, 120, 880, 360); c.strokeStyle = 'rgba(255,80,80,.15)'; for (let x = 60; x < 940; x += 22) { c.beginPath(); c.moveTo(x, 120); c.lineTo(x, 480); c.stroke(); }
       G.wave(60, 300, 880 * f, 90, u => { const ph = (u * 6) % 1; return ph > .2 && ph < .24 ? 1 : ph > .24 && ph < .28 ? -.3 : ph > .4 && ph < .55 ? Math.sin((ph - .4) / .15 * Math.PI) * (p.peak ? .7 : .25) : 0; }, '#5fe08a', 3);
@@ -612,7 +605,7 @@
     return {t: short(t.n, 70), lv: 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
   }
   // which test to draw from the words
-  function testKind(s) { return /\bct\b|ct scan|cta\b|ct angio/i.test(s) ? 'ct' : /\bmri\b|mra\b/i.test(s) ? 'mri' : /ultrasound|\bus\b|echo|doppler|duplex|fast\b|pocus/i.test(s) ? 'us' : /x.?ray|radiograph|film|kub/i.test(s) ? 'xray' : /\becg\b|\bekg\b/i.test(s) ? 'ecg' : /endoscop|\begd\b|colonoscop|ercp|cystoscop|scope/i.test(s) ? 'scope' : /emg|nerve conduction|\bncs\b/i.test(s) ? 'nerve' : 'lab'; }
+  function testKind(s) { return /\bct\b|ct scan|cta\b|ct angio/i.test(s) ? 'ct' : /\bmri\b|mra\b/i.test(s) ? 'mri' : /ultrasound|\bus\b|echo|doppler|duplex|fast\b|pocus/i.test(s) ? 'us' : /x.?ray|radiograph|(plain|chest|abdominal|spine|skull|hip|pelvis|neck) films?\b|\bkub\b/i.test(s) ? 'xray' : /\becg\b|\bekg\b/i.test(s) ? 'ecg' : /endoscop|\begd\b|colonoscop|ercp|cystoscop|scope/i.test(s) ? 'scope' : /emg|nerve conduction|\bncs\b/i.test(s) ? 'nerve' : 'lab'; }
 
   // ---------------------------------------------------------------- building the steps for one case
   // reference ranges (US units) to flag a value high or low from its number
@@ -665,7 +658,7 @@
     // a diagnosis made from the story and the exam alone: no blood tubes or scan in the picture
     const bed = c.bedside && c.dx?.length && (c.find || c.signs || []).length;
     if (bed) steps.push({t: 'How the diagnosis is made', lv: 'Tests', anim: 'findings', p: {title: 'Made from the story and the exam', signs: (c.find?.length ? c.find : c.signs).slice(0, 4).map(x => short(x, 240)), labs: []}, li: c.dx.map(x => String(x).replace(/^clinical( diagnosis)?\b[.;]?\s*/i, '')).filter(Boolean).map(x => esc(x[0].toUpperCase() + x.slice(1))), d: 'The story and the exam are enough. A test is added only when something does not fit.', sy: {k: 'test'}});
-    else if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
+    else if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx.find(l => testKind(l) === k) || c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
     // 7.. treatments
     const ctx = {dx: c.dx, mon, mt};
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
@@ -682,6 +675,7 @@
       steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 150)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     } else steps.push({t: 'Afterward', lv: 'Afterward', anim: 'heal', p: {what: c.heal ? 'Healing' : 'Function', stages: c.stages}, d: esc(c.watch || (c.comp?.length ? 'Watch for: ' + c.comp.slice(0, 3).join('; ') + '.' : '')), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     if (cfg.tune) try { cfg.tune(steps, c, raw); } catch (e) { console.warn('walkgen tune', e); }   // a simulator can swap in its own pictures
+    if (window.StepScan) try { window.StepScan.fit(cfg.sim, steps, raw, cfg.pics && cfg.pics(raw)); } catch (e) { console.warn('step scans', e); }   // the right scan for this problem
     // every step says which part of the 3D model it moves to
     for (const s of steps) s.three = s.three || ({wide: 'The whole patient', cause: 'Close-up on the problem', organ: 'The organ around it', find: 'Where the findings are', test: 'What the test looks at', tx: 'The treatment on the model', heal: 'The problem as it heals', after: 'Back to the whole view'})[s.sy.k];
     return {title: c.title, steps, _c: c, _raw: raw};

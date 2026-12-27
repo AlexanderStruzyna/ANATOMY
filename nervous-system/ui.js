@@ -5,7 +5,7 @@ import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX
 import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=530';
 import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=561';
 import {TID} from './tidbits.js?v=384';
-import {IMG, imgsFor} from './images.js?v=530';
+import {IMG, imgsFor} from './images.js?v=566';
 import {popup} from './xsec.js?v=384';
 import {CASEMORE} from './casemore.js?v=476';
 import {vitals, hasVitals, whyTx} from './casefit.js?v=561';
@@ -805,7 +805,7 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.anims.mag = mag; window.WalkGen.anims.cut3d = cut3d;
-    window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id],
+    window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id], pics:c => window.StepScan?.pics(imgsFor('case:' + c.id)),
       norm:c => { const m = CASEMORE[c.id], [say, care] = splitCare(c.key || []);
         return {title:c.t, where:nWhere(c), side:c.les[0]?.side, story:c.story, mech:[c.sum + '.', m?.m, ...say].filter(Boolean).join(' '), find:m ? m.ex : say, signs:[c.sum, ...(m ? m.ex : say).slice(0, 2)],
         watch:[...care, m?.co].filter(Boolean).join(' '), dx:tests(c),
