@@ -6,7 +6,7 @@
       The treatment result card sits under (or beside) the guide card instead of in the middle of the brain.
    4. One big window at a time: opening another closes the last one. The parts list, the exam and the cutaway list come back
       when the window opened from them is closed.
-   5. Side menu: suggested views, Change the patient and the links to other simulators start folded to one line.
+   5. Side menu: Change the patient and the links to other simulators start folded to one line.
    Loaded last. A box the person has dragged stays where they put it. ===== */
 (function(){
 'use strict';
@@ -127,7 +127,6 @@ function windows(){const now=Object.keys(WIN).filter(isOpen),fresh=now.filter(id
 
 /* ---------- 5. side menu folds ---------- */
 q('#p-clin').addEventListener('click',e=>{const h=e.target.closest('.pvb>.ph,.xsim>.xh');if(h&&!e.target.closest('button'))h.parentElement.classList.toggle('tdo')});
-if(get('sugFold')==null){const b=q('#sugbox .sgfold');if(b)b.click();else{const t=setInterval(()=>{const f=q('#sugbox .sgfold');if(f){clearInterval(t);if(get('sugFold')==null)f.click()}},400)}}
 
 /* ---------- 6. phones: the eight tool tabs fold to the open one, so the tool itself gets the room ---------- */
 (function(){const W=q('#ntw');if(!W)return;const hd=W.querySelector('.nth'),tb=W.querySelector('.ntt'),mn=W.querySelector('.mn');if(!hd||!tb)return;
@@ -143,7 +142,7 @@ setInterval(tick,300);addEventListener('click',()=>setTimeout(tick,30));tick();
 /* ---------- 2026-12-21: the side menu reads top to bottom like every other simulator ----------
    search, tabs, the one-line study tools row, then the open tab. In a case the first things under the tabs are
    "🎬 Step by step" and "🧠 Neuro ICU tools" side by side under the case name (the name block is lifted out of the case text with
-   display:contents), then the rest of the case. The suggested views line sits under the tabs, on one line when folded. */
+   display:contents), then the rest of the case. */
 (function(){
 const css=document.createElement('style');css.textContent=`
 aside.panel>#gs{order:-3}aside.panel>.tabs{order:-2}aside.panel>.sdock{order:-1}
@@ -157,13 +156,11 @@ aside.panel>#gs{order:-3}aside.panel>.tabs{order:-2}aside.panel>.sdock{order:-1}
 #p-clin.on>#clin{display:contents}
 #p-clin.on>#clin>*{order:5;flex:0 0 100%;max-width:100%;min-width:0}
 #p-clin.on>#clin>.sum:first-child{order:-1;margin:2px 0 12px}
-#sugbox.sgf{padding:5px 8px!important;margin:8px 0 0!important}#sugbox.sgf .sgh{flex-wrap:nowrap!important;font-size:12.5px!important;gap:6px!important}
 /* the slice box: its name sits above the picture on as many lines as it needs; scan buttons wrap inside the picture */
 #sllab{top:auto!important;bottom:calc(100% + 4px);max-width:calc(100% - 98px)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2;color:#dbe6ee!important;background:rgba(8,12,16,.78);border-radius:6px;padding:1px 6px;box-sizing:border-box}
 #imgrow{max-width:calc(100% - 8px);flex-wrap:wrap!important}
 /* part info box: never taller than the picture area, and full width on phones */
 #selbar{box-sizing:border-box;max-height:calc(100% - 70px);overflow-y:auto}
 @media(max-width:600px){#selbar:not([data-rw]):not([data-moved]){left:8px!important;right:8px!important;width:auto!important;max-width:none!important;transform:none!important;top:48px!important;max-height:calc(100% - 56px)}#slbox #sllab{max-width:calc(100vw - 90px)!important;width:max-content}#slbox #slBig{top:4px!important;right:auto!important;left:calc(100% + 6px)}}
-#sugbox.sgf .sgh>span{flex:1 1 auto;min-width:0;line-height:1.25}#sugbox.sgf .sgh button{flex:none;white-space:nowrap}
 `;document.head.appendChild(css);
 })();

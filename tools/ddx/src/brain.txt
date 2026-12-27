@@ -201,6 +201,17 @@
 = CT shows a crescent of low or mixed density over the convexity in an older patient with falls, alcohol use or antithrombotics.
 * Chronic subdurals come back in 10 to 20% after burr holes; middle meningeal artery embolization lowers that.
 
+## hygroma | Dark (hypodense) subdural fluid on CT
+@ brain-sim: xhyg
+- Subdural hygroma | As dark as CSF (about 0 to 15 HU), days to weeks after an injury or operation; surface veins pushed in with the brain.
+- !Chronic subdural hematoma | About 20 HU or more, membranes or layers, older age, falls or blood thinners; bright on FLAIR MRI.
+- !Subdural empyema | Fever, sinusitis or recent surgery, seizures; bright on diffusion MRI with an enhancing rim.
+- Wide space over a shrunken brain | On both sides, surface veins cross the space, open grooves, no pressure on the brain.
+- Low-pressure fluid from a spinal CSF leak | On both sides, headache on standing, thick bright dura on MRI.
+- Arachnoid cyst | Rounded edge, thins the bone next to it, unchanged on old scans.
+= Density in HU and the position of the surface veins on CT; MRI with FLAIR, iron-sensitive and diffusion images settles it.
+* Clear fluid in an awake patient is watched. Repeat the CT: about 1 in 3 turned into a chronic subdural in one series.
+
 ## tbi | Traumatic brain injury (contusion, diffuse injury, skull fracture)
 @ brain-sim: tcont tdai ttsah tbsf tdep tdif tanti ttsahw sis tconc mxsah mxsdh mxbil mxedh mxfuji mxdai mxold mxpf
 - Intoxication alone | Cannot be assumed: CT first in anyone with a head injury and a reduced level.

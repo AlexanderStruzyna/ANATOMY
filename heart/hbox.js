@@ -89,7 +89,8 @@
       if (/hypovol|septic|anaphylaxis|^hcm$|burnshock|vasoplegia|^storm$|^pots$|orthohypo|type2mi|^dtaf$/.test(id) && g > 0.9) efT = 0.7;
       if (/amyloid/.test(id)) efT = 0.5; if (id === 'tca') efT = 0.45; if (id === 'tdp' || id === 'pmvt') efT = Math.min(efT, 0.3);
       if (kind === 'mr' && efT > 0.4) efT = Math.min(0.72, efT + 0.1);
-      const EFO = {hfref:0.2, icdshocks:0.25, peripartum:0.25, lvad:0.15, ecmo:0.15, cshock:0.2, takotsubo:0.3, myocarditis:0.2, hfpef:0.6, flash:0.55, sarcoid:0.4, lvthrombus:0.3, lvaneur:0.28};
+      const EFO = {hfref:0.2, icdshocks:0.25, peripartum:0.25, lvad:0.15, ecmo:0.15, cshock:0.2, takotsubo:0.3, myocarditis:0.2, hfpef:0.6, flash:0.55, sarcoid:0.4, lvthrombus:0.3, lvaneur:0.28,
+        lmain:0.35, prinz:0.5, harlequin:0.48, lvadsuction:0.15, dynlvoto:0.75, cardiorenal:0.3, icimyo:0.45, gcm:0.18, lvnc:0.32, hemochrom:0.35, chemo:0.36, rejection:0.45, lflgas:0.3, tachycm:0.25, fontan:0.48, alcapa:0.25};
       if (EFO[id]) efT = EFO[id];
       const want = tsv / Math.max(0.08, efT), lo = edv * (/hypovol|anaphylaxis|tamponade|burnshock|stabtampo|rupture|postopbleed/.test(id) ? 0.34 : 0.4), hi = rf > 0 ? Math.max(edv * 1.3, Math.min(300, want)) : edv * 1.3;
       edv = Math.max(lo, Math.min(hi, want), tsv + V0 + 2);

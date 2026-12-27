@@ -29,7 +29,7 @@ setInterval(tick,500);
 /* boxes that open over the 3D view sit above the travel bar and the Hide panel tab, not under them.
    The slice and angiogram insets are drawn on the 3D canvas, so a control can't go under them:
    while one of those insets reaches a control, that control steps aside (hidden) and comes back when the inset moves or closes. */
-(()=>{const st=document.createElement('style');st.textContent='#tour,#evdbox,#selbar,#sugfloat,#tip{z-index:8!important}#menuUp,#quiz,#fxBan{z-index:9!important}.__lfaway{visibility:hidden!important;pointer-events:none!important}';document.head.appendChild(st);
+(()=>{const st=document.createElement('style');st.textContent='#tour,#evdbox,#selbar,#tip{z-index:8!important}#menuUp,#quiz,#fxBan{z-index:9!important}.__lfaway{visibility:hidden!important;pointer-events:none!important}';document.head.appendChild(st);
  const q=s=>document.querySelector(s),vis=e=>e&&e.offsetParent!==null&&getComputedStyle(e).display!=='none';
  const hit=(a,b)=>{const r=a.getBoundingClientRect(),s=b.getBoundingClientRect();return r.width&&s.width&&r.right>s.left+2&&r.left<s.right-2&&r.bottom>s.top+2&&r.top<s.bottom-2};
  setInterval(()=>{const ins=['#slbox','#angbox'].map(q).filter(vis);for(const id of['#bctrav','#pnlTab']){const c=q(id);if(!c)continue;c.classList.remove('__lfaway');if(ins.some(b=>hit(b,c)))c.classList.add('__lfaway')}},400)})();
