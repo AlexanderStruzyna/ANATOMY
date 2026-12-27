@@ -270,6 +270,7 @@ P = {
 'xfoce': (26,'F','florist','40-minute seizure with fever at age 2',116,72,76,14,99,36.7,90,''),
 'xetre': (63,'F','choir director','father had shaking hands; mild asthma as a child',138,80,72,14,98,36.6,99,''),
 'xtga':  (61,'F','ceramics teacher','migraine in her thirties',158,86,80,16,98,36.5,104,''),
+'xhyg':  (66,'M','retired high school coach','aspirin on his own "to be safe"; fell from a step ladder 12 days ago',136,80,74,15,98,36.7,106,''),
 'xsih':  (42,'F','warehouse supervisor','very flexible joints, otherwise well',122,76,82,15,99,36.7,94,''),
 'xchia': (24,'F','flight attendant','none',118,72,74,14,99,36.7,91,''),
 'xnarc': (19,'M','engineering student','flu 10 months ago',120,74,66,14,99,36.6,93,''),

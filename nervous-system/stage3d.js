@@ -8,6 +8,7 @@ import {STAGE, ACT} from './stagecases.js?v=561';
 import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=561';
 import {OV} from './stageact.js?v=561';
 import {MUSC, CRANIAL} from './data.js?v=384';
+import {keyItems, nerveWord} from './stagekey.js?v=562';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -148,13 +149,17 @@ function free() {
   const st = $('#stage').getBoundingClientRect(); let r = {x:0, y:0, w:st.width, h:st.height}; const pan = document.getElementById('cwpan');
   if (pan && pan.classList.contains('on')) { const q = pan.getBoundingClientRect(), l = q.left - st.left, t = q.top - st.top, b = q.bottom - st.top, rr = q.right - st.left; const c = [{x:0, y:0, w:cl(l, 0, st.width), h:st.height}, {x:cl(rr, 0, st.width), y:0, w:st.width - cl(rr, 0, st.width), h:st.height}, {x:0, y:0, w:st.width, h:cl(t, 0, st.height)}, {x:0, y:cl(b, 0, st.height), w:st.width, h:st.height - cl(b, 0, st.height)}]; c.sort((a, b) => Math.min(b.w, b.h * 1.4) * b.h - Math.min(a.w, a.h * 1.4) * a.h); if (q.width && q.height && c[0].w > 90 && c[0].h > 90) r = c[0]; }
   // the page can be scrolled on a phone: only count what is on the screen
-  const top = Math.max(r.y, -st.top), bot = Math.min(r.y + r.h, innerHeight - st.top); if (bot - top > 120) { r.y = top; r.h = bot - top; } return {...r, W:st.width, HH:st.height};
+  const top = Math.max(r.y, -st.top), bot = Math.min(r.y + r.h, innerHeight - st.top); if (bot - top > 120) { r.y = top; r.h = bot - top; }
+  // the color key lies along the bottom edge: the picture, its labels and the caption end above it
+  if (KEY.h && r.x < KEY.w + 8 && r.y + r.h > st.height - KEY.h - 12 && st.height - KEY.h - 12 - r.y > 140) r.h = st.height - KEY.h - 12 - r.y;
+  return {...r, W:st.width, HH:st.height};
 }
 // The travel bar stands inside the stage at its right edge. Labels ran under it and the body was centered as if it were not there:
 // this is the right edge that the picture and its labels may use.
 function rlim(f) {
-  const tb = document.getElementById('bctrav'); if (!tb || !tb.offsetWidth || f.w < 620) return f.x + f.w;
-  const st = $('#stage').getBoundingClientRect(), x0 = tb.getBoundingClientRect().left - st.left; return x0 > f.x + f.w * 0.55 && x0 < f.x + f.w ? x0 - 6 : f.x + f.w;
+  const vw = boxes && boxes.view.offsetWidth && f.x + f.w > f.W - 10 ? boxes.view.offsetWidth + 8 : 0;   // the turn and zoom buttons stand at the right edge too
+  const tb = document.getElementById('bctrav'); if (!tb || !tb.offsetWidth || f.w < 620) return f.x + f.w - vw;
+  const st = $('#stage').getBoundingClientRect(), x0 = tb.getBoundingClientRect().left - st.left; return x0 > f.x + f.w * 0.55 && x0 < f.x + f.w ? x0 - 6 - vw : f.x + f.w - vw;
 }
 // the whole body as a span on the screen, in whole-body views only: labels and the magnified box stand beside it, not on it
 // The part of the stage a view is fitted into. In whole-body views the line with the vital signs keeps its own strip at the top,
@@ -165,7 +170,7 @@ function frame(f = free()) {
 const walking = () => document.documentElement.classList.contains('wdwalk');   // Step by step is open (tidyall.js)
 // The stage changes width when a window docks beside it, often after the camera has been set. Without a second fit the body stayed off center,
 // with the labels on top of it. A view the person has moved or picked is left alone.
-const fitKey = f => [f.W, f.HH, f.x, rlim(f)].map(Math.round).join();
+const fitKey = f => [f.W, f.HH, f.x, rlim(f), KEY.h].map(Math.round).join();
 function refit() {
   if (!ST.re || ST.still || performance.now() < ST.moveUntil) return; const k = fitKey(free());
   if (k !== ST.nk) { ST.nk = k; ST.nkAt = performance.now(); return; }
@@ -179,7 +184,7 @@ function bodySpan(f, lim, small) {
   return x0 > f.x + 60 && x1 < lim - 60 && x1 - x0 < (lim - f.x) * 0.6 ? [x0, x1] : null;   // only when the body stands free in the middle
 }
 function fit(p, R, dir, ms = 1100) {
-  const f = frame(), lim = rlim(f), {camera} = C.get(), pad = 0.82, px = Math.min(lim - f.x, f.h) * pad, tan = Math.tan(camera.fov * Math.PI / 360); const d = f.HH * R * 2 / (2 * tan * Math.max(80, px));
+  const f = frame(), lim = rlim(f), {camera} = C.get(), pad = ST.at === 'wide' ? 0.9 : 0.82, px = Math.min(lim - f.x, f.h) * pad, tan = Math.tan(camera.fov * Math.PI / 360); const d = f.HH * R * 2 / (2 * tan * Math.max(80, px));
   ST.off = [f.W / 2 - (f.x + lim) / 2, f.HH / 2 - (f.y + f.h / 2)]; ST.offT = 1; ST.dir = dir.clone(); ST.sway = 0; ST.still = false; ST.moveUntil = performance.now() + ms + 80; ST.fk = fitKey(free()); ST.fp = p.clone(); ST.re = () => fit(p, R, dir, 500); C.flyTo(p.clone(), Math.max(5.5, d), dir, ms);
 }
 function tallFit(b, dir, ms) { const f = frame(), c = b.getCenter(V(0, 0, 0)), s = b.getSize(V(0, 0, 0)); fit(c, Math.max(s.y, Math.max(s.x, s.z) * Math.min(1, f.h / Math.max(80, f.w))) / 2 * Math.min(f.w, f.h) / f.h * (f.w < f.h ? Math.max(1, s.x / s.y * f.h / f.w) : 1) + 1, dir, ms); ST.re = () => tallFit(b, dir, 500); }
@@ -241,11 +246,11 @@ function names(n) { const seen = new Set(), out = []; for (const w of [...ST.wea
 // ---------------- text on the screen ----------------
 let boxes = null;
 function dom() {
-  if (!boxes) { boxes = {lay:div('s3l'), cap:div('s3cap'), chips:div('s3chips'), inn:div('s3in', '<div class="h"><b></b><button title="Bigger or smaller">⤢</button><button title="Hide the magnified view">✕</button></div><div class="l"></div>')};
+  if (!boxes) { boxes = {lay:div('s3l'), cap:div('s3cap'), key:div('s3key'), view:viewBar(), chips:div('s3chips'), inn:div('s3in', '<div class="h"><b></b><button title="Bigger or smaller">⤢</button><button title="Hide the magnified view">✕</button></div><div class="l"></div>')};
     boxes.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); boxes.lay.append(boxes.svg); boxes.pool = []; boxes.ip = [];
     const [b1, b2] = boxes.inn.querySelectorAll('button'); b1.onclick = () => { IN.big = !IN.big; }; b2.onclick = () => { setMag(false); }; boxes.inn.querySelector('.l').onclick = () => { IN.big = !IN.big; };
     const el = C.get().renderer.domElement; for (const ev of ['pointerdown', 'wheel']) el.addEventListener(ev, () => { if (ST) ST.still = true; }, {passive:true}); }
-  document.body.classList.add('s3on'); ST.cap = ST.def.c; chips(); capt(); inset(true);
+  document.body.classList.add('s3on'); boxes.view.style.display = 'flex'; ST.cap = ST.def.c; chips(); capt(); inset(true);
 }
 const setMag = v => { IN.on = v; try { localStorage.setItem('ns:mag', v ? '1' : '0'); } catch (e) {} chips(); };
 function chips() {
@@ -280,8 +285,8 @@ function place(pool, host, svg, items, r) {
 const _v = V(0, 0, 0);
 function labels() {
   const f = IN.r.f, D = ST.L * (1 - ST.T), out = []; if (APP.labels) {
-    const src = []; if (ST.ov?.labs) src.push(...ST.ov.labs); const oc = ST.at === 'act' && ST.ov?.cam; for (const o of ST.obs) if (o.labs) for (const l of o.labs) if (!oc || (typeof l.p === 'function' ? l.p() : l.p).distanceTo(oc.p) < oc.R * .9) src.push(l); if (ST.at === 'wide') src.push(...weakLabs());
-    for (const l of src) { if (out.length >= (f.w < 520 ? 4 : 7)) break; if (l.at && l.at !== ST.at) continue; if (l.on && !l.on(ST.L, ST.T)) continue; if (l.d && D < 0.25) continue; if (out.some(o => o.t === l.t)) continue; if (l.c === 'w') { const nm = l.t.split(',')[0].toLowerCase(); if (out.some(o => o.t.toLowerCase().startsWith(nm))) continue; }   /* the case already names this muscle ("Diaphragm, weak") */
+    const src = []; if (ST.ov?.labs) src.push(...ST.ov.labs); const oc = ST.at === 'act' && ST.ov?.cam; for (const o of ST.obs) if (o.labs) for (const l of o.labs) if (!oc || (typeof l.p === 'function' ? l.p() : l.p).distanceTo(oc.p) < oc.R * .9) src.push(l); src.push(...nerveLabs()); if (ST.at === 'wide') src.push(...weakLabs());
+    for (const l of src) { if (out.length >= (innerWidth < 700 ? 4 : f.w < 520 || f.h < 420 ? 7 : 10)) break; if (l.at && l.at !== ST.at) continue; if (l.on && !l.on(ST.L, ST.T)) continue; if (l.d && D < 0.25) continue; if (out.some(o => o.t === l.t)) continue; if (l.c && l.c[0] === 'w') { const nm = l.t.split(',')[0].toLowerCase(); if (out.some(o => o.t.toLowerCase().startsWith(nm))) continue; }   /* the case already names this muscle ("Diaphragm, weak") */
       const p = C.project(typeof l.p === 'function' ? l.p() : l.p); if (p.behind || p.x < f.x - 5 || p.x > f.x + f.w + 5 || p.y < f.y - 5 || p.y > f.y + f.h + 5) continue; if (IN.vis && p.x > IN.r.x && p.y > IN.r.y) continue; out.push({x:p.x, y:p.y, t:l.t, c:l.c || ''}); } }
   const chipH = boxes.chips.offsetHeight ? boxes.chips.offsetTop + boxes.chips.offsetHeight : 0, ht = (chipH ? chipH + 6 : 10) + 'px';
   if (ST.ht !== ht) { ST.ht = ht; $('#hud').style.top = ht; }   // the vital signs stand under the buttons, or at the very top when there are none
@@ -297,7 +302,36 @@ const FIRST = [/^diaphragm/i, /deltoid/i, /rectus femoris/i, /tibialis anterior/
 const rare = p => { const i = FIRST.findIndex(r => r.test(p.base)); return i >= 0 ? i * 0.01 : KNOWN.test(p.base) ? 0.3 : 1.6; };
 function weakLabs() {
   if (ST.wl) return ST.wl; const used = new Set(), out = []; const L = [...ST.weak].sort((a, b) => a.g + rare(a.p) - b.g - rare(b.p));
-  for (const {p, g} of L) { const d = MUSC[p.base]; if (!d || used.has(d.n)) continue; if (L.length > 60 && used.size && [...used].length > 3) break; used.add(d.n); const b = p.geo.boundingBox; out.push({p:b.getCenter(V(0, 0, 0)), t:cap1(muscle(p.base)) + ', power ' + g + '/5', c:'w', d:1}); if (out.length >= 4) break; } return ST.wl = out;
+  for (const {p, g} of L) { const d = MUSC[p.base]; if (!d || used.has(d.n)) continue; if (L.length > 60 && used.size && [...used].length > 3) break; used.add(d.n); const b = p.geo.boundingBox; out.push({p:b.getCenter(V(0, 0, 0)), t:cap1(muscle(p.base)) + ', power ' + g + '/5', c:'w g' + Math.max(0, Math.min(4, Math.floor(g))), d:1}); if (out.length >= 6) break; } return ST.wl = out;
+}
+// the painted nerves by name, when the case is about a few nerves and not about all of them
+function nerveLabs() {
+  if (ST.nl) return ST.nl; const by = new Map(); for (const ob of S.nerveList) if (ob.state && ob.hero && ob.d.n && !/^(root|spinal)$/.test(ob.d.g)) { const q = by.get(ob.d.n); if (!q || ob.d.r > q.d.r) by.set(ob.d.n, ob); }
+  if (by.size > 6) return ST.nl = []; const cls = {dead:'', quiet:'', back:'pi', demy:'pi', fire:'o', press:'o', hurt:'r'};
+  return ST.nl = [...by.values()].sort((a, b) => b.d.r - a.d.r).slice(0, 4).map(ob => { const s = ob.state[ob.state.length - 1], u = Math.min(0.9, ((s.from || 0) + (s.to ?? 1)) / 2); return {p:ob.curve.getPointAt(u), t:ob.d.n.replace(/ \([^)]*\)$/, ''), c:cls[nerveWord(s.col, ST.fire)[0]], nv:1, d:1}; });
+}
+// ---------------- turn and zoom buttons ----------------
+// They stay on the picture while Step by step plays, when the four view buttons at the top are hidden. A step sets its own view again.
+function viewBar() {
+  const e = div('s3view'), add = (t, tip, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = t; b.title = tip; b.setAttribute('aria-label', tip); b.onclick = () => { if (ST) fn(); }; e.append(b); };
+  const move = (ang, k) => { const {camera, controls} = C.get(), q = camera.position.clone().sub(controls.target), d = q.length(); q.applyAxisAngle(_y, ang).normalize(); ST.still = true; C.flyTo(controls.target.clone(), Math.max(4, d * k), q, 350); };
+  add('↺', 'Turn the body to the left', () => move(-Math.PI / 4, 1)); add('↻', 'Turn the body to the right', () => move(Math.PI / 4, 1)); add('＋', 'Closer', () => move(0, 0.7)); add('－', 'Farther away', () => move(0, 1.4));
+  add('🎯', 'Close-up on the problem', () => go('focus', 600)); add('🧍', 'The whole body', () => go('wide', 600)); return e;
+}
+function viewPos() {
+  const e = boxes.view, W = $('#stage').clientWidth, tb = document.getElementById('bctrav'), r = tb && tb.offsetWidth && W >= 620 ? W - (tb.getBoundingClientRect().left - $('#stage').getBoundingClientRect().left) + 4 : 6;
+  if (e.style.right !== r + 'px') e.style.right = r + 'px';
+}
+// ---------------- the color key on the picture ----------------
+const KEY = {h:0, w:0, sig:'', at:0};
+function key() {
+  if (!boxes || !ST) return; const now = performance.now(); if (now - KEY.at < 350) return; KEY.at = now;
+  const e = boxes.key, W = $('#stage').clientWidth, sm = W < 620, D = ST.L * (1 - ST.T), tint = !!ST.musCol || !(ST.at === 'focus' && !ST.focus.body);
+  const it = keyItems(ST, S, {MRC, D, tint, max:innerWidth < 700 ? 4 : sm ? 7 : 9, short:W < 700, far:ST.at === 'wide' && !ST.focus.body}), bb = $('#bbig'), mw = Math.round((bb && bb.offsetHeight && bb.offsetLeft > W * 0.5 ? bb.offsetLeft : W) - 16), sig = mw + '|' + it.map(x => x.c + x.t).join('|');
+  if (sig !== KEY.sig) { KEY.sig = sig; e.innerHTML = ''; e.style.maxWidth = mw + 'px'; e.style.display = it.length ? 'flex' : 'none';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = '🎨 Key'; b.title = 'Open the full color and grading key'; b.onclick = () => H.key && H.key(); e.append(b);
+    for (const x of it) { const s = document.createElement('span'), i = document.createElement('i'); i.className = x.s; i.style.background = x.c; s.append(i, x.t); e.append(s); } }
+  KEY.h = it.length ? e.offsetHeight : 0; KEY.w = it.length ? e.offsetWidth : 0;
 }
 export const cap1 = s => s[0].toUpperCase() + s.slice(1);
 
@@ -312,7 +346,7 @@ C.onFrame(dt => {
   // shift the picture into the free part of the screen, and sway a little so depth is easy to read
   const el = C.get().renderer.domElement, W = el.clientWidth, h = el.clientHeight; if (ST.off) { const k = ST.ox ? [mix(ST.ox[0], ST.off[0], Math.min(1, dt * 5)), mix(ST.ox[1], ST.off[1], Math.min(1, dt * 5))] : ST.off; ST.ox = k; if (Math.abs(k[0]) + Math.abs(k[1]) > 1) camera.setViewOffset(W, h, k[0], k[1], W, h); else if (camera.view) camera.clearViewOffset(); }
   if (!ST.still && performance.now() > ST.moveUntil) { ST.sway += dt; const a = Math.cos(ST.sway * 0.5) * 0.09 * dt, q = _v.copy(camera.position).sub(controls.target), c = Math.cos(a), s = Math.sin(a); camera.position.set(controls.target.x + q.x * c + q.z * s, camera.position.y, controls.target.z - q.x * s + q.z * c); }
-  refit(); inset(); if (IN.vis) IN.mag.up(t, ST.L, ST.T);
+  key(); viewPos(); refit(); inset(); if (IN.vis) IN.mag.up(t, ST.L, ST.T);
   camera.updateMatrixWorld(); labels();
 });
 S.after = (renderer) => {
@@ -351,7 +385,7 @@ export function stop(quiet) {
   for (const [m, x] of saved) { m.material = x.mt; m.renderOrder = x.ro; } saved.clear(); for (const m of moved.keys()) m.position.set(0, 0, 0), m.scale.setScalar(1); moved.clear();
   for (const p of S.parts) if (p.c === 'muscle') { const mt = p.mesh.material, q = mt.userData.s3; if (q) { mt.opacity = q.o; mt.transparent = q.t; mt.needsUpdate = true; mt.depthWrite = true; delete mt.userData.s3; mt.color.copy(mOwn); } }
   C.get().root.remove(s.g); drop(s.g); if (s.clipOn) C.setCut(false); const {camera} = C.get(); if (!quiet && camera.view) camera.clearViewOffset(); if (IN.mag) { IN.scene.remove(IN.mag.g); drop(IN.mag.g); IN.mag = null; }
-  if (boxes) { for (const k of ['cap', 'inn']) boxes[k].style.display = 'none'; boxes.chips.innerHTML = ''; for (const q of boxes.pool) { q.e.style.display = 'none'; q.l.style.display = 'none'; } } document.body.classList.remove('s3on'); $('#hud').style.top = ''; C.applyLayers();
+  if (boxes) { for (const k of ['cap', 'inn', 'key', 'view']) boxes[k].style.display = 'none'; KEY.h = 0; KEY.sig = ''; boxes.chips.innerHTML = ''; for (const q of boxes.pool) { q.e.style.display = 'none'; q.l.style.display = 'none'; } } document.body.classList.remove('s3on'); $('#hud').style.top = ''; C.applyLayers();
 }
 // the player was closed or "3D follows" was switched off: show the finished picture of the case again
 export function rest() { if (!ST) return; clearOv(); hidemap(); ST.phase = 'open'; Object.assign(ST, {L0:1, L1:1, T0:0, T1:0, ph:1, cap:ST.def.c}); go('focus'); capt(); }

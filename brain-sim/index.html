@@ -96,10 +96,6 @@ ul.l{margin:6px 0;padding-left:18px}ul.l li{margin:3px 0}
 @media(prefers-reduced-motion:reduce){.play{transition:none}}
 </style><style>#p-scen>h2:first-of-type,#free,#p-scen .row:has(#go),#go,#aiState,.tabs button[data-t=ask],#p-ask{display:none!important}</style><style id="darkfix">/* keep every box dark on all devices (phones in light mode included) */
 html body #angov .al{background:#0e151ce0!important;color:#e6ebf1!important;border-color:#4a5d6c!important}
-html body #sugfloat{background:#141d27f2!important;color:#e6ebf1!important;border-color:#5a4a26!important}
-html body #sugfloat .chip,html body #sugfloat #hlrow button{background:#1d2935!important;color:#e6ebf1!important;border-color:#3a4a5a!important}
-html body #sugfloat .chip:hover,html body #sugfloat #hlrow button:hover{background:#26364a!important}
-html body #sugfloat .chip.on,html body #sugfloat #hlrow button.on{background:#1f8fa8!important;color:#fff!important;border-color:#1f8fa8!important}
 html body #trend .trw{background:#1a2633!important;color:#7fd6e8!important}
 html body #trend .trc{background:#141d27!important;border-color:#2e3c4a!important}
 html body #trend .trl{color:#e6ebf1!important}html body #trend .trl span{color:#93a0ae!important}
@@ -1178,12 +1174,12 @@ function clinical(){const S=SC;const el=$('#clin');if(!S){el.innerHTML='<p class
   if(S.kind==='ischemic'){const lvo=(S.occl||[]).some(id=>LVO.has(id)),med=(S.occl||[]).some(id=>MEDVO.has(id));const tm=t*S.unitMin;const open=FL.occl.size===0;
    tx.push(`IV thrombolysis window: 4.5 h from last known well ${flag(tm<=270,tm<=270?'within window':'outside window')}<br><span class="note">Tenecteplase 0.25 mg/kg IV bolus (max 25 mg), or alteplase 0.9 mg/kg (max 90 mg): 10% bolus, rest over 60 min. Exclude hemorrhage first.</span>`);
    if(lvo||med){const ok=tm<=360||(tm<=1440&&core<70&&(core<1||(core+pen)/core>=1.8));const bas=(S.occl||[]).some(id=>id.startsWith('BA'));
-    tx.push(`Thrombectomy for ${lvo?'large vessel':'medium vessel'} occlusion ${flag(open?'mid':(bas?tm<=1440:ok),open?'reperfused':bas?(tm<=1440?'within 24 h (ATTENTION, BAOCHE)':'beyond 24 h'):(tm<=360?'0 to 6 h':ok?'6 to 24 h with mismatch (DAWN, DEFUSE-3)':'core too large or too late'))}<br><span class="note">${lvo?'Large-core trials (SELECT2, ANGEL-ASPECT) support thrombectomy even with ASPECTS 3 to 5.':'Medium or distal vessel occlusion: the 2025 trials (ESCAPE-MeVO, DISTAL) showed no benefit from routine thrombectomy, so IV thrombolysis is the main treatment; dominant proximal M2 occlusions are still often treated like an LVO.'}</span>`)}
+    tx.push(`Thrombectomy for ${lvo?'large vessel':'medium vessel'} occlusion ${flag(open?'mid':(bas?tm<=1440:ok),open?'reperfused':bas?(tm<=1440?'within 24 h (the ATTENTION and BAOCHE trials)':'beyond 24 h'):(tm<=360?'0 to 6 h':ok?'6 to 24 h with mismatch (the DAWN and DEFUSE-3 trials)':'core too large or too late'))}<br><span class="note">${lvo?'Large-core trials (SELECT2, ANGEL-ASPECT) support thrombectomy even with ASPECTS 3 to 5.':'Medium or distal vessel occlusion: the 2025 trials (ESCAPE-MeVO, DISTAL) showed no benefit from routine thrombectomy, so IV thrombolysis is the main treatment; dominant proximal M2 occlusions are still often treated like an LVO.'}</span>`)}
    tx.push('BP: up to 185/110 before lytics, keep 180/105 or lower for 24 h after. Without lytics or thrombectomy, permissive hypertension up to 220/120.',
     'Neuro checks every 15 min for 2 h, every 30 min for 6 h, then hourly to 24 h after lytics. New headache, vomiting, BP surge or worse exam: stop the infusion, stat CT.',
     'Glucose 140 to 180, treat fever, swallow screen before anything by mouth, aspirin within 24 to 48 h (24 h after lytics with a clear CT).');
    if(nih.total===0&&FL.occl.size)notes.push('No deficit: collateral flow through the circle of Willis is compensating (blue = oligemia). Set the circle of Willis to "Hypoplastic" to see what happens without it.');
-   if(core>100)notes.push('Malignant MCA edema risk: swelling peaks day 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (DESTINY, DECIMAL, HAMLET).');
+   if(core>100)notes.push('Malignant MCA edema risk: swelling peaks day 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (the DESTINY, DECIMAL and HAMLET trials).');
    if((S.occl||[]).some(id=>/BA|PICA|SCA|AICA|VA/.test(id)))notes.push('NIHSS underweights posterior circulation stroke (vertigo, dysphagia, gait ataxia). Cerebellar infarcts can swell and cause hydrocephalus or brainstem compression in 24 to 96 h.')}
   else tx.push('Restore perfusion first: fluids, vasopressors to MAP 65 or higher (higher after arrest), treat the cause (bleeding, sepsis, cardiogenic shock).','Classic deficits: "man in a barrel" (bilateral proximal arm weakness, ACA/MCA border), transcortical aphasias, cortical visual loss (MCA/PCA border).','Targeted temperature management and neuroprognostication after cardiac arrest (wait at least 72 h).')}
  else if(S.kind==='ich'){const m=massNow();const st=ICHSITE[S.site];const sbp=t>=evT('bp')?'142/80':'206/112';
@@ -1664,7 +1660,7 @@ const _clinical=clinical;clinical=function(){_clinical();const S=SC;if(!S||!S.de
  if(dv.bolt&&t>=dv.bolt.t)parts.push(`<li><b>ICP monitor (bolt)</b>: ICP ${m.icp.toFixed(0)} mmHg. ${m.icp>20?'P2 now taller than P1: the brain has lost compliance.':'P1 tallest: normal compliance.'} Treat ICP above 22 mmHg and keep CPP 60 to 70.${icpWave(m.icp)}</li>`);
  if(dv.ld&&t>=dv.ld.t)parts.push(`<li><b>Lumbar drain</b>: ${m.ldBad?'<span style="color:#ff8a7a">contraindicated here; it caused downward (tonsillar) herniation.</span>':'draining communicating hydrocephalus.'} Never use with mass effect or obstructive hydrocephalus.</li>`);
  if(dv.sdd&&t>=dv.sdd.t)parts.push('<li><b>Subdural drain</b>: bed flat, bag below head level, remove at about 48 h. Watch for recurrence (about 10 to 20%), seizures and pneumocephalus. Middle meningeal artery embolization lowers recurrence further (EMBOLIZE, MAGIC-MT, 2024).</li>');
- if(dv.dhc&&t>=dv.dhc.t)parts.push(`<li><b>Decompressive ${dv.dhc.side===0?'bifrontal craniectomy':'hemicraniectomy'}</b>${dv.cplasty?' (flap since replaced)':''}: helmet when out of bed, no pressure on the bone defect, watch for a tense or sunken flap. Lowers mortality in malignant MCA infarction (DESTINY, DECIMAL, HAMLET) and refractory ICP after trauma (RESCUEicp), with more survivors left disabled. Flap kept frozen or in an abdominal pocket.</li>`);
+ if(dv.dhc&&t>=dv.dhc.t)parts.push(`<li><b>Decompressive ${dv.dhc.side===0?'bifrontal craniectomy':'hemicraniectomy'}</b>${dv.cplasty?' (flap since replaced)':''}: helmet when out of bed, no pressure on the bone defect, watch for a tense or sunken flap. Lowers mortality in malignant MCA infarction (the DESTINY, DECIMAL and HAMLET trials) and refractory ICP after trauma (the RESCUEicp trial), with more survivors left disabled. Flap kept frozen or in an abdominal pocket.</li>`);
  if(dv.cplasty)parts.push('<li><b>Cranioplasty</b>: autologous bone or custom PEEK or titanium, fixed with mini-plates. Risks: infection, bone flap resorption, seizures. Can relieve sinking skin flap syndrome (headache, weakness that changes with position).</li>');
  if(parts.length){const d=document.createElement('div');d.innerHTML=`<h3 style="margin:16px 0 6px;font-size:15px">Drains, monitors and surgery</h3><ul style="margin:0;padding-left:18px;line-height:1.45">${parts.join('')}</ul>`;$('#clin').appendChild(d)}};
 /* apply after each mass update */
@@ -1893,7 +1889,7 @@ function tourSteps(){const S=SC;if(!S)return[];const K=S.kind,st=[];const U=S.un
   st.push({t:'Restore the pressure',go:()=>{},x:()=>`Watershed deficits fluctuate with blood pressure. Restoring perfusion pressure reverses ischemia that has not yet become infarct. This is why BP is not lowered aggressively in acute ischemic stroke.`,
    acts:()=>[iv('restore','Restore BP',30,()=>`30 min later: NIHSS ${nihN()}.`)]});
   st.push({t:'On the angiogram',go:()=>{vview(0.12);fly(0,1.45,26,V(0,-1.6,0.4));setAngio(true,/ICA/.test(id)?'lat':'ap','art',POSTRE.test(id)?'post':id[0])},x:()=>`A focal waist in the contrast column. For the carotid, NASCET grades it as 1 minus (narrowest diameter / normal distal diameter). A 70 to 99% symptomatic stenosis is the threshold for surgery.`});
-  st.push({t:'Fix it',go:()=>{vview(0.1);flyAt(p,14)},x:()=>`Carotid: endarterectomy or stenting, ideally within 2 weeks of symptoms. Intracranial: medical therapy wins (SAMMPRIS): dual antiplatelets for 90 days, high-intensity statin, BP control.`,
+  st.push({t:'Fix it',go:()=>{vview(0.1);flyAt(p,14)},x:()=>`Carotid: endarterectomy or stenting, ideally within 2 weeks of symptoms. Intracranial: medical therapy wins (the SAMMPRIS trial): dual antiplatelets for 90 days, high-intensity statin, BP control.`,
    acts:()=>[iv('stent','Stent / endarterectomy',40,()=>`The waist is gone and flow is back to normal. NIHSS ${nihN()}.`)]})}
  else if(K==='watershed'){st.push({t:'Suggested view: from above',at:120,go:()=>{tbase();fly(0,0.25,28,DEFT)},x:()=>`Shock or cardiac arrest drops perfusion everywhere. The border zones between arterial territories (the ends of the supply lines) fail first: a strip near the top of the brain between ACA and MCA, and between MCA and PCA at the back.`});
   st.push({t:'The arteries are open',go:()=>{tbase();fly(0,1.45,28,DEFT);setAngio(true,'ap','art')},x:()=>`The angiogram is normal: nothing is blocked. The problem is pressure, not a clot.`});
@@ -1941,7 +1937,7 @@ function tourGo(i){const st=TOUR.steps;if(!st.length)return;$('#tourGo').style.d
  const A=s.acts?s.acts():[];$('#tourA').innerHTML=A.map((a,k)=>`<button data-k="${k}">${esc(a.label)}</button>`).join('');$$('#tourA button').forEach(b=>b.onclick=()=>{const r=A[+b.dataset.k].fn();$('#tourR').textContent=r||'Done.'});
  $('#tourD').innerHTML=st.map((_,k)=>`<i class="${k===i?'on':''}" data-k="${k}" title="${esc(st[k].t)}"></i>`).join('');$$('#tourD i').forEach(d=>d.onclick=()=>tourGo(+d.dataset.k));
  $('#tourB').disabled=i===0;$('#tourF').textContent=i===st.length-1?'Finish':'Next ▶';$('#tourF').onclick=i===st.length-1?tourClose:()=>tourGo(TOUR.i+1)}
-const _startT=start;start=function(o){_startT(o);if(o.type==='diffuse')$('#sub').textContent='No single mass: the whole brain swells, squeezing the ventricles and pushing the brainstem straight down.';if(o.sten&&!(o.occl||[]).length)$('#sub').textContent='A fixed narrowing (plaque), not a clot. Collaterals can keep the brain working until the blood pressure falls.';VXSIG='x';/* the case opens on its suggested view (camera, time, what is shown), but the guide card itself stays closed: Step by step is the walkthrough now. ★ Suggested view opens the card */if(!o.noTour){tourOpen(0);tourClose()}};
+const _startT=start;start=function(o){_startT(o);if(o.type==='diffuse')$('#sub').textContent='No single mass: the whole brain swells, squeezing the ventricles and pushing the brainstem straight down.';if(o.sten&&!(o.occl||[]).length)$('#sub').textContent='A fixed narrowing (plaque), not a clot. Collaterals can keep the brain working until the blood pressure falls.';VXSIG='x';/* the case opens on its first view (camera, time, what is shown), but the guide card itself stays closed: Step by step is the walkthrough now */if(!o.noTour){tourOpen(0);tourClose()}};
 const _resetT=reset;reset=function(){_resetT();tourClose();setAngio(false);$('#tourGo').style.display='none';VXSIG='x';vxSync()};
 </script>
 <script type="text/x-brainwait">/* ===== mobile.js: enlarge button for slices, phone layout ===== */
@@ -2385,31 +2381,25 @@ function noteHTML(name){const o=noteOf(name);if(!o)return'';const row=(k,t)=>o[k
  const upd=()=>{box.innerHTML=noteHTML($('#selname').textContent)};new MutationObserver(upd).observe($('#selname'),{childList:true,characterData:true,subtree:true});
  const xi=$('#xinfo');let busy=false;new MutationObserver(()=>{if(busy)return;const c=xi.querySelector('.card');if(!c||c.querySelector('.snotes'))return;const b=c.querySelector('b');if(!b)return;busy=true;const r=c.querySelector('.row');const h=noteHTML(b.textContent);if(h){r?r.insertAdjacentHTML('beforebegin',h):c.insertAdjacentHTML('beforeend',h)}busy=false}).observe(xi,{childList:true,subtree:true})})();
 </script>
-<script type="text/x-brainwait">/* ===== path.js: suggested view everywhere, medial views both sides, trauma, tumors, degenerative disease ===== */
+<script type="text/x-brainwait">/* ===== path.js: best view button, medial views both sides, trauma, tumors, degenerative disease ===== */
 /* ---------- 1. medial surface, both sides ---------- */
 XV.medR=()=>{viewReset();setOpacity(1);hideHemi('L');setLayer('deep',true);setLayer('vent',true);fly(Math.PI/2,1.52,23,V(0,-0.6,-0.4));return'Left hemisphere hidden: the medial surface of the right hemisphere with the corpus callosum, cingulate, cuneus and precuneus, and the brainstem in the midline.'};
 {const c=$('#xviews .chip[data-xv="med"]');if(c){c.textContent='Medial surface (left)';const b=document.createElement('button');b.className='chip';b.dataset.xv='medR';b.textContent='Medial surface (right)';c.after(b);
  b.onclick=()=>{$$('#xviews .chip').forEach(x=>x.classList.toggle('on',x===b));$('#xvnote').textContent=XV.medR()}}}
-/* ---------- 2. suggested view: always one tap away ---------- */
-(()=>{const vb=$('#views');const b=document.createElement('button');b.className='vb';b.id='sugBtn';b.textContent='★ Suggested view';b.style.display='none';vb.insertBefore(b,vb.firstChild);b.onclick=()=>sugOpen();
+/* ---------- 2. best view of the problem: always one tap away (the old list of suggested views is part of Step by step now, walkviews.js) ---------- */
+(()=>{const vb=$('#views');const b=document.createElement('button');b.className='vb';b.id='bestBtn';b.textContent='★ Best view';b.title='Bring the camera back to the problem in this case';b.style.display='none';vb.insertBefore(b,vb.firstChild);b.onclick=()=>{if(window.__bestview&&window.__bestview.focus)window.__bestview.focus();sugShowStage()};
  const vm=document.createElement('button');vm.className='vb';vm.id='medLBtn';vm.textContent='Medial L';vm.title='Medial surface of the left hemisphere';vm.onclick=()=>{XV.med()};
  const vr=document.createElement('button');vr.className='vb';vr.id='medRBtn';vr.textContent='Medial R';vr.title='Medial surface of the right hemisphere';vr.onclick=()=>{XV.medR()};
  const bk=vb.querySelector('[data-v="back"]');(bk||vb.lastChild).after(vm);vm.after(vr);
- const box=document.createElement('div');box.id='sugbox';box.style.display='none';const tabs=$('.panel .tabs');tabs.parentNode.insertBefore(box,tabs);
- const st=document.createElement('style');st.textContent=`#sugbox{border:1px solid var(--acc,#e0a040);border-radius:12px;padding:8px 10px;margin:0 0 10px;background:#211a10}
-#sugbox .sgh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700;font-size:14px;margin-bottom:6px}#sugbox .sgh button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--acc,#e0a040);background:var(--acc,#e0a040);color:#1a1206;font-weight:700;cursor:pointer}
-#sugbox .chips{display:flex;flex-wrap:wrap;gap:6px}#sugbox .chip{font-size:12.5px;padding:6px 9px;min-height:32px}#sugBtn{border-color:var(--acc,#e0a040)!important;color:var(--acc,#e0a040)}`;document.head.appendChild(st)})();
+ const st=document.createElement('style');st.textContent='#bestBtn{border-color:var(--acc,#e0a040)!important;color:var(--acc,#e0a040)}';document.head.appendChild(st)})();
 function sugShowStage(){const a=$('.app');if(a.classList.contains('full')&&a.classList.contains('drawer')){a.classList.remove('drawer');const m=$('#menuUp');if(m)m.textContent='☰ Menu'}
  if(innerWidth<=960&&!a.classList.contains('full')){const s=$('.stage');const r=s.getBoundingClientRect();if(r.top<-20||r.top>innerHeight*0.4)s.scrollIntoView({behavior:'smooth',block:'start'})}}
-function sugOpen(i){if(!SC)return;if(!TOUR.steps.length){tourOpen(i||0)}else{TOUR.on=true;$('#tour').style.display='block';tourGo(i==null?(TOUR.steps[TOUR.i]&&!TOUR.steps[TOUR.i].menu?TOUR.i:0):i)}sugShowStage()}
-function sugRender(){const b=$('#sugbox'),btn=$('#sugBtn');if(!b)return;const on=!!SC;btn.style.display=on?'':'none';if(!on){b.style.display='none';return}
- if(!TOUR.steps.length){try{TOUR.steps=tourSteps()}catch(e){TOUR.steps=[]}}const st=TOUR.steps;if(!st.length){b.style.display='none';return}b.style.display='block';
- b.innerHTML=`<div class="sgh"><span>Suggested views for this scenario</span><button id="sugGo">★ Go to suggested view</button></div><div class="chips">${st.map((s,k)=>`<button class="chip ${TOUR.on&&k===TOUR.i?'on':''}" data-sk="${k}">${k+1}. ${esc((x=>x.charAt(0).toUpperCase()+x.slice(1))(s.t.replace(/^Suggested view: /,'')))}</button>`).join('')}</div>`;
- $('#sugGo').onclick=()=>sugOpen();b.querySelectorAll('[data-sk]').forEach(c=>c.onclick=()=>sugOpen(+c.dataset.sk))}
-{const _tg=tourGo;tourGo=function(i){_tg(i);sugRender()}}
-{const _tc=tourClose;tourClose=function(){_tc();sugRender()}}
-{const _st=start;start=function(o){TOUR.steps=[];_st(o);sugRender()}}
-{const _rs=reset;reset=function(){_rs();TOUR.steps=[];sugRender()}}
+/* runs whenever a case opens or closes; the rows that belong to a case (highlight, angles) hook in here */
+function caseRow(){const btn=$('#bestBtn');if(btn)btn.style.display=SC?'':'none';if(SC&&!TOUR.steps.length){try{TOUR.steps=tourSteps()}catch(e){TOUR.steps=[]}}}
+{const _tg=tourGo;tourGo=function(i){_tg(i);caseRow()}}
+{const _tc=tourClose;tourClose=function(){_tc();caseRow()}}
+{const _st=start;start=function(o){TOUR.steps=[];_st(o);caseRow()}}
+{const _rs=reset;reset=function(){_rs();TOUR.steps=[];caseRow()}}
 $('#reset').onclick=reset;
 </script>
 <script type="text/x-brainwait">/* ===== dis.js: trauma, tumors and degenerative disease. Lesions push tissue (LM field), atrophy shrinks it (ATR) ===== */
@@ -2708,7 +2698,7 @@ function tlook(k){const S=SC;if(k==='tpa'&&S&&S.kind==='ischemic'&&(S.occl||[]).
  if(k==='stent'&&S&&S.sten)return'Flow past the narrowing returns to 100%. The patient had no deficit, so the benefit is prevention: drop the BP afterwards and the brain no longer fails.';
  return TLOOK[k]}
 /* intervention messages for the new scenarios */
-const IVM={txa:t=>t<=3?'Tranexamic acid 1 g IV over 10 min, then 1 g over 8 h (CRASH-3: given within 3 h it reduces head injury death in mild to moderate TBI, and limits contusion growth).':'Tranexamic acid given more than 3 h after injury: no benefit and possible harm (CRASH-3). It will not limit growth here.',
+const IVM={txa:t=>t<=3?'Tranexamic acid 1 g IV over 10 min, then 1 g over 8 h (CRASH-3: given within 3 h it reduces head injury death in mild to moderate TBI, and limits contusion growth).':'Tranexamic acid given more than 3 h after injury: no benefit and possible harm (the CRASH-3 trial). It will not limit growth here.',
  aed:()=>'Levetiracetam (or phenytoin) for 7 days prevents early post-traumatic seizures; it does not prevent late epilepsy. In brain tumors it is for patients who have had a seizure, not routine prophylaxis.',abx:()=>'Open fracture: IV antibiotics and a tetanus booster. Prophylactic antibiotics are NOT recommended for a closed skull base fracture with CSF leak.',
  psh:()=>'Paroxysmal sympathetic hyperactivity treated: propranolol, gabapentin, opioid and dexmedetomidine; cool the patient, treat triggers (pain, full bladder, suctioning).',rtp:()=>'Relative rest for 24 to 48 h, then light activity. Return to learn first, then a 6-step return to play with at least 24 h per step, only when symptom free. Never back to play the same day.',
  dex:()=>'Dexamethasone 4 to 16 mg a day (with a PPI, glucose checks). It tightens leaky tumor vessels, so vasogenic edema shrinks within hours to days; the tumor itself is untouched. Avoid before biopsy if lymphoma is possible.',
@@ -2753,7 +2743,7 @@ const _clinD=clinical;clinical=function(){_clinD();const S=SC;if(!isNew())return
   if(T==='cont'){find.push('Confusion, agitation and disinhibition from the orbitofrontal contusions','Word-finding difficulty (left temporal, dominant side)','Loss of smell (olfactory nerves torn at the cribriform plate)','Decline over the first 1 to 3 days as the contusions blossom');
    notes.push('Coup and contrecoup: the back of the head hit the ground, so the coup is occipital and the brain then slides forward over the rough orbital roofs and sphenoid ridge, bruising the frontal and temporal poles (contrecoup). Contusions grow in about half of patients in the first 24 to 72 h: repeat the CT at about 6 h and with any decline.');
    if(S.anticoag)notes.push('On '+S.anticoag+': reverse immediately (4-factor PCC 50 units/kg for factor Xa inhibitors in the US; andexanet alfa was withdrawn there in December 2025). Until then the contusions keep growing much more.');
-   tx.push(`Tranexamic acid within 3 h of injury (CRASH-3) ${f(done('txa')&&evT('txa')<=3,done('txa')?(evT('txa')<=3?'given in time':'given too late'):'not given')}`,'Avoid secondary injury: SpO2 at least 90%, SBP at least 100 to 110, normal CO2 (35 to 45), normothermia, glucose 140 to 180, sodium 140 to 155.',`ICP monitor for severe TBI (GCS 3 to 8) with an abnormal CT; treat ICP above 22 and keep CPP 60 to 70 ${TS('icp')}`,
+   tx.push(`Tranexamic acid within 3 h of injury (the CRASH-3 trial) ${f(done('txa')&&evT('txa')<=3,done('txa')?(evT('txa')<=3?'given in time':'given too late'):'not given')}`,'Avoid secondary injury: SpO2 at least 90%, SBP at least 100 to 110, normal CO2 (35 to 45), normothermia, glucose 140 to 180, sodium 140 to 155.',`ICP monitor for severe TBI (GCS 3 to 8) with an abnormal CT; treat ICP above 22 and keep CPP 60 to 70 ${TS('icp')}`,
     'Tiered ICP care: HOB 30 and sedation, then hyperosmolar therapy and CSF drainage, then neuromuscular blockade or barbiturates, then decompressive craniectomy (RESCUEicp lowered mortality for refractory ICP, with more survivors severely disabled; early bifrontal DHC for diffuse injury did not help in DECRA).','Surgery for a frontal or temporal contusion over 20 mL with 5 mm or more of shift or cistern compression and GCS 6 to 8, or any lesion over 50 mL.',`Seizure prophylaxis for 7 days ${TS('aed')}. Steroids are harmful in TBI (CRASH).`)}
   if(T==='dai'){img.push(['CT','few petechiae; can look nearly normal'],['MRI (SWI/GRE)','microbleeds at gray-white junction, splenium and dorsolateral midbrain'],['Adams grade','III (brainstem involved)']);
    find.push('Coma from the moment of injury, with no lucid interval','Decerebrate or decorticate posturing to pain','After 1 to 2 days: storming episodes (fever, tachycardia, hypertension, sweating, posturing)','Slow recovery over weeks to months; amantadine speeds functional recovery');
@@ -2913,7 +2903,7 @@ function effT(k){const S=SC;return(S.type==='bsf'&&k==='ld'?38*60:S.type==='bsf'
  fxShow(`<div style="font-weight:700;margin-bottom:3px">${esc(name)} given at ${esc(fmtT(t0))}</div><div style="color:#cfe9da;font-size:12.5px;margin-bottom:3px">${fmtT(t0)===fmtT(t1)?'This works within minutes, so you see the result right away.':'Treatments take time to work, so the clock skipped ahead to '+esc(fmtT(t1))+' to show the result. Drag the timeline back to compare.'}</div>${ch.length?'<div>Without → with treatment: '+ch.join(' · ')+'</div>':'<div>'+esc(fxFlat(k))+'</div>'}<div style="color:#b9e8cf;margin-top:3px">${esc(lk)}</div>`);
  trBadge('after');setTimeout(()=>{if(!TREAT.cmp)trBadge(null)},3500);CLDIRTY=DIRTY=true}}
 /* ---------- 4. global search ---------- */
-(()=>{const w=document.createElement('div');w.id='gs';w.innerHTML='<input id="gsq" type="search" placeholder="Search scenarios, structures, views, treatments…" autocomplete="off"><div id="gsr"></div>';const box=$('#sugbox');box.parentNode.insertBefore(w,box);
+(()=>{const w=document.createElement('div');w.id='gs';w.innerHTML='<input id="gsq" type="search" placeholder="Search scenarios, structures, views, treatments…" autocomplete="off"><div id="gsr"></div>';const tabs=$('.panel .tabs');tabs.parentNode.insertBefore(w,tabs);
  const st=document.createElement('style');st.textContent=`/* the floating Simulators button sits on the end of the search box while the 3D view's own top bar is hidden (Step by step): the words stop before it */@media(min-width:961px){body:has(#simnavfl.on) #gsq{padding-right:130px}}#gs{position:relative;margin:0 0 10px}#gsq{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:inherit;font:inherit;font-size:16px}
 #gsr{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;max-height:52vh;overflow:auto;background:var(--bg,#111820);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0006}
 #gsr button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;padding:9px 12px;cursor:pointer;min-height:40px}#gsr button:hover,#gsr button:focus{background:var(--chip)}#gsr small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}`;document.head.appendChild(st)})();
@@ -2921,7 +2911,7 @@ const XVN={whole:'Whole brain',med:'Medial surface, midline cut (left)',medR:'Me
 const GRPN={isch:'Ischemic stroke',hem:'Hemorrhage',hsy:'Herniation',oth:'Other',tra:'Trauma',onc:'Tumor',deg:'Degenerative'};
 function gsIndex(){const it=[];for(const g in PRE)for(const p of PRE[g])it.push({c:'Scenario · '+(GRPN[g]||g),n:p[1],go:()=>{$$('.chip[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p[0]));start(Object.assign({title:p[1]},JSON.parse(JSON.stringify(p[2]))))}});
  for(const k in XVN)if(XV[k])it.push({c:'View',n:XVN[k],go:()=>{const n=XV[k]();const x=$('#xvnote');if(x)x.textContent=n;sugShowStage()}});
- if(SC){TOUR.steps.forEach((s,i)=>it.push({c:'Suggested view (this scenario)',n:s.t.replace(/^Suggested view: /,''),go:()=>sugOpen(i)}));$$('#ivs .iv').forEach(b=>it.push({c:'Treatment (this scenario)',n:b.textContent,x:b.dataset.i+' '+(TRN[b.dataset.i]||''),go:()=>{txTap(b.dataset.i);sugShowStage()}}))}
+ if(SC){const cw=window.CaseWalk,ws=cw&&window.WALKBRAIN&&window.WALKBRAIN.build(SC.pid);if(ws)ws.steps.forEach((s,i)=>it.push({c:'Step by step (this scenario)',n:s.t,go:()=>{cw.open();cw.go(i);sugShowStage()}}));$$('#ivs .iv').forEach(b=>it.push({c:'Treatment (this scenario)',n:b.textContent,x:b.dataset.i+' '+(TRN[b.dataset.i]||''),go:()=>{txTap(b.dataset.i);sugShowStage()}}))}
  XE.forEach((e,i)=>it.push({c:'Structure · '+e.cat,n:e.name.charAt(0).toUpperCase()+e.name.slice(1),x:e.info||'',go:()=>{const pane=$('#xq').closest('.pane');if(pane)showTab(pane.id.replace(/^p-/,''));selectX(i);sugShowStage()}}));
  if(typeof CNDEF!=='undefined'&&window.cnView)it.push({c:'View',n:'Cranial nerves and eyes',go:()=>{cnView(true);sugShowStage()}});return it}
 function gsRun(){const q=$('#gsq').value.toLowerCase().trim();const r=$('#gsr');if(!q){r.style.display='none';return}const it=gsIndex();
@@ -3003,7 +2993,7 @@ PRE.isch.push(
   ['A painful Horner syndrome is a carotid dissection until proven otherwise: CTA or MRA of the neck.','Antithrombotic therapy (antiplatelet or anticoagulant) for 3 to 6 months; thrombolysis and thrombectomy are used as for other strokes.'])}],
  ['wake','Wake-up stroke: right M1, last seen 8 h ago',{kind:'ischemic',occl:['R_M1p'],lkw:480,ai:AI('Went to bed well and woke with a left hemiplegia. Last known well was 8 hours ago, so the clock starts then, not at waking.',
   ['Left hemiplegia, left neglect, right gaze deviation','Too late for standard thrombolysis by the clock'],
-  ['Thrombolysis can still be given if MRI shows a DWI lesion with no matching FLAIR change (WAKE-UP trial), or if CT perfusion shows salvageable tissue up to 9 h (EXTEND).','Thrombectomy up to 24 h with imaging selection (DAWN, DEFUSE 3); even large cores benefit (SELECT2, ANGEL-ASPECT).'])}]
+  ['Thrombolysis can still be given if MRI shows a DWI lesion with no matching FLAIR change (WAKE-UP trial), or if CT perfusion shows salvageable tissue up to 9 h (EXTEND).','Thrombectomy up to 24 h with imaging selection (the DAWN and DEFUSE 3 trials); even large cores benefit (the SELECT2 and ANGEL-ASPECT trials).'])}]
 );
 function preChips(g,el){el.innerHTML=PRE[g].map(([id,l])=>`<button class="chip" data-p="${id}">${esc(l)}</button>`).join('');
  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$$('.chip[data-p]').forEach(x=>x.classList.remove('on'));c.classList.add('on');const p=PRE[g].find(x=>x[0]===c.dataset.p);start(Object.assign({title:p[1]},JSON.parse(JSON.stringify(p[2]))))})}
@@ -3209,9 +3199,9 @@ function hlApply(){const S=SC;if(!S||HL==='off')return;const list=[];let any=0;
 {const _p=paint;paint=function(){_p();try{hlApply()}catch(e){console.warn(e)}}}
 (()=>{const st=document.createElement('style');st.textContent=`#hlrow{display:none;margin:0 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px}#hlrow b{display:block;font-size:13px;margin-bottom:6px}#hlrow .chips{display:flex;flex-wrap:wrap;gap:6px}#hlrow button{font-size:13px}`;document.head.appendChild(st);
  const w=document.createElement('div');w.id='hlrow';w.innerHTML='<b>Highlight the affected areas</b><div class="chips">'+[['off','Off'],['glow','Light up'],['outline','Outline'],['dim','Dim the rest']].map(([k,l])=>`<button class="chip" data-h="${k}">${l}</button>`).join('')+'</div>';
- const box=$('#sugbox');box.after(w);const sync=()=>{w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.h===HL));w.style.display=SC?'':'none'};
+ const tabs=$('.panel .tabs');tabs.parentNode.insertBefore(w,tabs);const sync=()=>{w.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('on',b.dataset.h===HL));w.style.display=SC?'':'none'};
  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{HL=b.dataset.h;try{localStorage.setItem('hlMode',HL)}catch(e){}sync();paint();DIRTY=true;if(typeof renderNow==='function')renderNow()});
- {const _sr=sugRender;sugRender=function(){_sr();sync()}}sync();window.hlSet=k=>{HL=k;sync();paint();DIRTY=true}})();
+ {const _sr=caseRow;caseRow=function(){_sr();sync()}}sync();window.hlSet=k=>{HL=k;sync();paint();DIRTY=true}})();
 {const _lg=legend;legend=function(){_lg();const S=SC;if(!S||(S.kind!=='aneu'&&S.kind!=='sah'))return;const sw=(c,l)=>`<span><i style="background:${c}"></i>${l}</span>`;const el=$('#legend');if(S.kind==='aneu')el.innerHTML=sw('#d0405a','Aneurysm sac')+sw('#d8dce2','Device')+sw('#5a2a22','Clotted sac');else el.innerHTML+=sw('#d8dce2','Device')}}
 </script>
 <script type="text/x-brainwait">/* ===== section.js: true cross-section faces for coronal, axial and sagittal cuts =====
@@ -3414,8 +3404,7 @@ setInterval(dragScan,400);dragScan();
 </script>
 <script type="text/x-brainwait">/* ===== ui2.js: more room for the 3D view =====
    1. The side panel can be minimized (button in the view row, plus an edge tab on wide screens).
-   2. While it is minimized, the suggested views float on the 3D view (draggable, can be folded).
-   3. Only the main view buttons and the first few treatments show; the rest sit behind "More" toggles. */
+   2. Only the main view buttons and the first few treatments show; the rest sit behind "More" toggles. */
 (()=>{const st=document.createElement('style');st.textContent=`
 body.pcol .app{grid-template-columns:minmax(0,1fr) 0!important}body.pcol .panel{display:none!important}
 #pnlTab{position:absolute;right:7px;top:26%;transform:translateY(-50%);z-index:7;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-radius:10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
@@ -3423,34 +3412,15 @@ body.pcol .app{grid-template-columns:minmax(0,1fr) 0!important}body.pcol .panel{
 #views.vless .xm:not(.on){display:none!important}
 #ivs.iless .iv.xm:not(.on):not(.done):not(.act){display:none!important}
 .ivmore{border-style:dashed!important}
-#sugfloat{position:absolute;right:12px;top:96px;z-index:6;width:min(300px,calc(100% - 24px));max-height:52%;overflow:auto;background:#fffaf0f2;color:#1d2a33;border:1px solid #e3c98a;border-radius:12px;box-shadow:0 6px 22px #0009;padding:8px 10px}
-#sugfloat .sfh{display:flex;align-items:center;gap:6px;font:700 13px/1.2 "Source Sans 3",sans-serif;margin-bottom:4px}#sugfloat .sfh button{margin-left:auto}
-#sugfloat.fold>*:not(.sfh):not(.dgrip){display:none!important}#sugfloat #sugbox{margin:0!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
-#sugfloat #hlrow{margin-top:6px}
-#views .vb:not(.on){background:#172230f2!important;border-color:#4a6577!important;color:#eef5fa!important}#views .vb{box-shadow:0 2px 8px #0008}
-#sugfloat{width:min(250px,calc(100% - 24px))!important;padding:6px 8px!important}
-#sugfloat .sgh{font-size:0!important;margin-bottom:4px!important}#sugfloat .sgh button{font-size:12.5px!important;padding:5px 9px!important}
-#sugfloat .chip,#sugfloat #hlrow button{background:#f4ede1!important;color:#1d2a33!important;border:1px solid #cdb68c!important;font-size:12px!important;padding:4px 8px!important;min-height:26px!important;opacity:1!important}
-#sugfloat .chip.on,#sugfloat #hlrow button.on{background:#1f8fa8!important;color:#fff!important;border-color:#1f8fa8!important}
-#sugfloat .chip:hover,#sugfloat #hlrow button:hover{background:#fff!important}
-#sugfloat .sfh{margin-bottom:0!important;position:absolute;left:8px;top:8px}#sugfloat:not(.fold){padding-top:8px!important}#sugfloat.fold{width:auto!important}#sugfloat.fold .sfh{position:static}
-#sugfloat:not(.fold) .sgh{padding-left:64px}
-@media(max-width:600px){#sugfloat{top:auto;bottom:8px;max-height:40%}}`;document.head.appendChild(st)})();
-const UI2={col:localStorage.getItem('pnlCol')==='1',vmore:localStorage.getItem('vMore')==='1',imore:localStorage.getItem('iMore')==='1',fold:localStorage.getItem('sfFold')?localStorage.getItem('sfFold')==='1':innerWidth<=600};
-/* ---- suggested views: float them on the stage while the panel is hidden ---- */
-const SUGF=(()=>{const f=document.createElement('div');f.id='sugfloat';f.style.display='none';f.innerHTML='<div class="sfh"><button class="vb sm" id="sfFold" title="Fold or open"></button></div>';$('.stage').appendChild(f);
- $('#sfFold').onclick=()=>{UI2.fold=!UI2.fold;localStorage.setItem('sfFold',UI2.fold?'1':'0');sugfSync()};return f})();
-function sugfSync(){const box=$('#sugbox'),hl=$('#hlrow');if(!box)return;const tabs=$('.panel .tabs');
- if(UI2.col){if(box.parentElement!==SUGF){SUGF.appendChild(box);if(hl)SUGF.appendChild(hl)}const has=box.style.display!=='none'&&box.textContent.trim().length>0;SUGF.style.display=has?'block':'none'}
- else if(box.parentElement===SUGF){tabs.parentNode.insertBefore(box,tabs);if(hl)tabs.parentNode.insertBefore(hl,tabs);SUGF.style.display='none'}
- SUGF.classList.toggle('fold',UI2.fold);const b=$('#sfFold');if(b)b.textContent=UI2.fold?'▸ Suggested views':'▾ Fold';if(typeof dragGrip==='function'&&SUGF.style.display!=='none'){dragGrip(SUGF);dragBind(SUGF,null)}}
+#views .vb:not(.on){background:#172230f2!important;border-color:#4a6577!important;color:#eef5fa!important}#views .vb{box-shadow:0 2px 8px #0008}`;document.head.appendChild(st)})();
+const UI2={col:localStorage.getItem('pnlCol')==='1',vmore:localStorage.getItem('vMore')==='1',imore:localStorage.getItem('iMore')==='1'};
 /* ---- side panel toggle ---- */
-function pnlSet(c){UI2.col=c;localStorage.setItem('pnlCol',c?'1':'0');document.body.classList.toggle('pcol',c);const t=c?'⇤ Show panel':'⇥ Hide panel';$('#pnlBtn').textContent=t;$('#pnlBtn').classList.toggle('on',c);$('#pnlTab').textContent=c?'‹ Show panel':'Hide panel ›';sugfSync();
+function pnlSet(c){UI2.col=c;localStorage.setItem('pnlCol',c?'1':'0');document.body.classList.toggle('pcol',c);const t=c?'⇤ Show panel':'⇥ Hide panel';$('#pnlBtn').textContent=t;$('#pnlBtn').classList.toggle('on',c);$('#pnlTab').textContent=c?'‹ Show panel':'Hide panel ›';
  setTimeout(()=>{window.dispatchEvent(new Event('resize'));if(typeof renderNow==='function')renderNow()},60)}
 (()=>{const v=$('#views');const b=document.createElement('button');b.className='vb';b.id='pnlBtn';b.title='Minimize or bring back the side panel';v.insertBefore(b,v.children[2]||null);b.onclick=()=>pnlSet(!UI2.col);
  const t=document.createElement('button');t.id='pnlTab';t.title='Minimize or bring back the side panel';$('.viewer').appendChild(t);t.onclick=()=>pnlSet(!UI2.col);
  /* main view buttons stay, the rest fold behind "More views" */
- const keep=new Set(['sugBtn','wholeBtn','pnlBtn','glass','sliceBtn','angBtn']);const keepTxt=/^(Front|Left|Right)$/;
+ const keep=new Set(['bestBtn','wholeBtn','pnlBtn','glass','sliceBtn','angBtn']);const keepTxt=/^(Front|Left|Right)$/;
  for(const x of v.querySelectorAll('.vb')){if(!(keep.has(x.id)||keepTxt.test(x.textContent.trim())))x.classList.add('xm')}
  const m=document.createElement('button');m.className='vb';m.id='vMore';v.appendChild(m);const ms=()=>{v.classList.toggle('vless',!UI2.vmore);m.textContent=UI2.vmore?'▴ Fewer views':'▾ More views ('+v.querySelectorAll('.xm').length+')'};
  m.onclick=()=>{UI2.vmore=!UI2.vmore;localStorage.setItem('vMore',UI2.vmore?'1':'0');ms()};ms();pnlSet(UI2.col)})();
@@ -3461,12 +3431,11 @@ function ivTidy(){const w=$('#ivs');if(!w)return;const N=innerWidth<=600?4:6;con
  if(!more){more=document.createElement('button');more.className='vb ivmore';more.type='button';more.onclick=()=>{UI2.imore=!UI2.imore;localStorage.setItem('iMore',UI2.imore?'1':'0');ivTidy()}}
  if(more!==w.lastElementChild)w.appendChild(more);more.textContent=UI2.imore?'▴ Fewer treatments':'▾ More treatments ('+k+')';w.classList.toggle('iless',!UI2.imore)}
 (()=>{const w=$('#ivs');if(!w)return;let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{ivTidy()}finally{busy=false}}).observe(w,{childList:true});ivTidy();addEventListener('resize',ivTidy)})();
-setInterval(sugfSync,500);
 </script>
-<script type="text/x-brainwait">/* ===== resize.js: the tidbit boxes (tour card, treatment banner, suggested views, selected part) get a resize corner.
+<script type="text/x-brainwait">/* ===== resize.js: the tidbit boxes (tour card, treatment banner, selected part) get a resize corner.
    Dragging the corner picks one text size for that box, which then stays the same. Double-click or double-tap the corner to reset. ===== */
 (()=>{const st=document.createElement('style');st.textContent='.drsz{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;z-index:2;border-radius:0 0 10px 0}.drsz::before{content:"";position:absolute;right:4px;bottom:4px;width:10px;height:10px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz::after{content:"";position:absolute;right:8px;bottom:8px;width:4px;height:4px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4;opacity:.85}.drsz:hover::before,.drsz:hover::after{border-color:#d6eef8}';document.head.appendChild(st)})();
-const RSZ={ids:['tour','fxBan','sugfloat','selbar'],busy:false};
+const RSZ={ids:['tour','fxBan','selbar'],busy:false};
 /* The text size is chosen once, while the corner is dragged, and then stays: the next step or result keeps the same size and
    scrolls inside the box if it is longer. (It used to refit for every new text, so the font jumped from step to step.) */
 function rszApply(el,z){const W=+el.dataset.rw,H=+el.dataset.rh;const s=(k,v)=>el.style.setProperty(k,v,'important');
@@ -3514,15 +3483,14 @@ const AVST={t:null,i:0};
 function angView(k){avStop();const f=focusPt();const e=AVIEWS.find(x=>x[0]===k);if(!e)return;try{e[2](f)}catch(er){console.warn(er)}AVST.cur=k;avMark()}
 function avStop(){if(AVST.t){clearInterval(AVST.t);AVST.t=null}avMark()}
 function avShow(){if(AVST.t){avStop();return}AVST.i=0;const f=focusPt();const go=()=>{const e=AVIEWS[AVST.i%AVIEWS.length];try{e[2](f)}catch(er){}AVST.cur=e[0];AVST.i++;avMark()};go();AVST.t=setInterval(go,4500);avMark()}
-function avMark(){document.querySelectorAll('#angrow [data-av]').forEach(b=>b.classList.toggle('on',b.dataset.av===AVST.cur&&!!SC));const s=document.getElementById('avShow');if(s)s.textContent=AVST.t?'■ Stop':'▶ Show all angles'}
-(()=>{const st=document.createElement('style');st.textContent='#angrow{margin-top:8px;border-top:1px dashed #d9c39a;padding-top:6px}#angrow .avh{font-size:12.5px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}#angrow .avh button{margin-left:auto;font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid #1f8fa8;background:#1f8fa8;color:#fff;cursor:pointer}#angrow .chips{display:flex;flex-wrap:wrap;gap:5px}#angrow .chip{font-size:12px;padding:4px 8px;min-height:26px}';document.head.appendChild(st)})();
-{const _sr=sugRender;sugRender=function(){_sr();const b=$('#sugbox');if(!b||b.style.display==='none'||!SC)return;if(b.querySelector('#angrow'))return;const d=document.createElement('div');d.id='angrow';
- d.innerHTML='<div class="avh">See it from every angle<button id="avShow" type="button">▶ Show all angles</button></div><div class="chips">'+AVIEWS.map(e=>`<button class="chip" data-av="${e[0]}">${e[1]}</button>`).join('')+'</div>';b.appendChild(d);
- d.querySelectorAll('[data-av]').forEach(x=>x.onclick=()=>angView(x.dataset.av));$('#avShow').onclick=avShow;avMark()}}
+function avMark(){const s=document.getElementById('avShow');if(s){s.textContent=AVST.t?'■ Stop':'All angles, one by one';s.classList.toggle('on',!!AVST.t);s.style.display=SC?'':'none'}}
+/* a button in the view row: close-up, three cuts, slices, see-through and angiogram of the problem, a few seconds each */
+(()=>{const b=document.createElement('button');b.className='vb xm';b.id='avShow';b.type='button';b.title='Show the problem from every angle, a few seconds each';b.onclick=avShow;const v=$('#views');v.insertBefore(b,$('#vMore'));avMark()})();
+{const _sr=caseRow;caseRow=function(){_sr();avMark()}}
 /* stop the slideshow as soon as the person takes over */
 canvas.addEventListener('pointerdown',()=>{if(AVST.t)avStop()});
 {const _st=start;start=function(o){avStop();AVST.cur=null;return _st(o)}}
-try{sugRender()}catch(e){}
+try{caseRow()}catch(e){}
 </script>
 <script type="text/x-brainwait">/* ===== emerg.js: neuro emergencies seen in the ICU. Status epilepticus, bacterial meningitis, HSV encephalitis,
    acute obstructive hydrocephalus, PRES, osmotic demyelination and brain death.
@@ -3872,7 +3840,7 @@ const QB={
   ['Thrombolysis','During the alteplase infusion the patient develops a sudden severe headache and vomiting. First action?','Stop the infusion and get a stat non-contrast CT',['Slow the infusion and give acetaminophen','Finish the infusion, then reassess','Start a heparin drip and repeat the NIHSS in an hour'],'New headache, vomiting, a BP surge or a worse neuro exam suggests hemorrhage: stop the drug, call the team, stat CT, and send coags, fibrinogen and type and cross.'],
   ['Thrombolysis','Which result is required before thrombolysis in most patients without a known bleeding problem?','Blood glucose',['INR','Platelet count','Troponin'],'Hypoglycemia mimics stroke, so glucose is the one test needed first. Do not delay lytics for INR or platelets unless anticoagulant use or a coagulopathy is suspected.'],
   ['Bedside care','When can an acute stroke patient have anything by mouth?','After passing a bedside swallow screen',['After 24 hours of nothing by mouth','Once the NIHSS begins to improve','Right away if they are alert'],'Dysphagia is common after stroke and aspiration pneumonia is a leading complication. Keep NPO, including meds, until a swallow screen is passed.'],
-  ['Complications','Malignant edema after a large MCA infarct usually peaks:','Day 2 to 5',['Within the first 6 hours','After 2 weeks','Only after reperfusion'],'Space-occupying edema peaks around days 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (DESTINY, DECIMAL, HAMLET).'],
+  ['Complications','Malignant edema after a large MCA infarct usually peaks:','Day 2 to 5',['Within the first 6 hours','After 2 weeks','Only after reperfusion'],'Space-occupying edema peaks around days 2 to 5. Decompressive hemicraniectomy within 48 h improves survival (the DESTINY, DECIMAL and HAMLET trials).'],
   ['Imaging','Which MRI sequence shows the infarct core within minutes of onset?','DWI',['FLAIR','T1','Susceptibility (SWI)'],'Diffusion-weighted imaging turns bright within minutes as cells swell (restricted diffusion). FLAIR takes about 4.5 h, which is why a DWI-FLAIR mismatch suggests a recent onset.'],
   ['Imaging','A patient woke up with a stroke. DWI is bright but FLAIR is still normal. This suggests:','Onset was probably within the last 4.5 h',['The stroke is older than 24 h','It is a stroke mimic such as migraine','There is hemorrhage'],'The DWI-FLAIR mismatch marks a lesion likely under 4.5 h old. The WAKE-UP trial used it to select wake-up strokes for thrombolysis.']],
  watershed:[
@@ -3904,7 +3872,7 @@ const QB={
   ['TBI care','In severe TBI, which single episode is most strongly linked with worse outcome?','Systolic BP below 90',['A temperature of 37.8','A sodium of 146 mEq/L','A heart rate of 105'],'Secondary injury from hypotension and hypoxia worsens outcome. Avoid both from the field onward. Full answer: Systolic BP below 90 or oxygen saturation below 90%.'],
   ['TBI care','A patient with a basilar skull fracture needs a gastric tube. Which route?','Oral (orogastric)',['Nasal','Either is fine','No tube for 2 weeks'],'A nasal tube can pass through the fractured cribriform plate into the brain. Watch for clear fluid from the nose or ear (halo sign) and Battle sign or raccoon eyes.'],
   ['TBI care','Seizure prophylaxis after severe TBI is usually given for:','7 days',['24 hours','6 months','Lifelong'],'Levetiracetam or phenytoin for 7 days lowers early seizures. It does not prevent late epilepsy.'],
-  ['TBI care','Tranexamic acid in TBI (CRASH-3) helps most when given:','Within 3 hours of injury',['After 24 hours','Only after surgery is finished','Only in children under 16'],'Benefit was seen in mild to moderate TBI when given early. After 3 h it may do harm.'],
+  ['TBI care','Tranexamic acid in TBI (the CRASH-3 trial) helps most when given:','Within 3 hours of injury',['After 24 hours','Only after surgery is finished','Only in children under 16'],'Benefit was seen in mild to moderate TBI when given early. After 3 h it may do harm.'],
   ['Concussion','After a concussion, the usual plan is:','Brief rest, then a graded return to activity',['Strict dark-room rest for 2 weeks','Return to play the same day if the CT is normal','Daily CT scans until the headache has gone'],'Early relative rest then gradual activity speeds recovery. No return to sport until symptom-free with a stepwise plan.']],
  tumor:[
   ['Tumor care','The most common source of brain metastases in adults is:','Lung cancer',['Prostate cancer','Thyroid cancer','Colon cancer'],'Lung, breast and melanoma are the leading sources. A few small lesions can be treated with stereotactic radiosurgery.'],
@@ -3949,7 +3917,7 @@ function qzLive(){const S=SC,out=[];if(!S)return out;const o=(typeof trRead==='f
   const side=(S.occl||[])[0]||'';if(/^[LR]_(M1|M2|ICA|ICAt)/.test(side)){const L=side[0]==='L';
    out.push(['Deficits',`This is a ${L?'left':'right'} MCA territory stroke in a right-handed patient. Which finding fits best?`,L?'Aphasia with right face and arm weakness':'Left-sided neglect with left face and arm weakness',[L?'Left-sided neglect with left arm weakness':'Aphasia with right arm weakness','Bilateral leg weakness only','Vertigo and ataxia only'],'Most right-handers have language in the left hemisphere. Left MCA: aphasia and right-sided weakness. Right MCA: neglect and left-sided weakness. Gaze deviates toward the lesion.'])}
   if((S.occl||[]).some(id=>LVO.has(id))){const core=o['Core (irreversible)'];const okE=tm<=360||(tm<=1440&&core!=null&&core<70);
-   out.push(['Thrombectomy',`Large vessel occlusion, ${ts} from onset${core!=null?', core about '+Math.round(core)+' mL':''}. Is thrombectomy reasonable?`,okE?'Yes':'Probably not on standard criteria',okE?['No, it is too late in every case','Only if thrombolysis was given first','Only for posterior circulation']:['Yes, there is no time limit','Yes, core size does not matter','Only if the BP is normal'],'Thrombectomy is standard within 6 h and up to 24 h when imaging shows salvageable tissue (DAWN, DEFUSE-3). Large-core trials extended it to some patients with bigger cores.'])}}
+   out.push(['Thrombectomy',`Large vessel occlusion, ${ts} from onset${core!=null?', core about '+Math.round(core)+' mL':''}. Is thrombectomy reasonable?`,okE?'Yes':'Probably not on standard criteria',okE?['No, it is too late in every case','Only if thrombolysis was given first','Only for posterior circulation']:['Yes, there is no time limit','Yes, core size does not matter','Only if the BP is normal'],'Thrombectomy is standard within 6 h and up to 24 h when imaging shows salvageable tissue (the DAWN and DEFUSE-3 trials). Large-core trials extended it to some patients with bigger cores.'])}}
  if(o.ICP!=null&&o.ICP>0){const map=o.CPP!=null?Math.round(o.CPP+o.ICP):90;const icp=Math.round(o.ICP),cpp=map-icp;
   out.push(['Neuro ICU',`MAP is ${map} mmHg and ICP is ${icp} mmHg. What is the CPP?`,cpp+' mmHg',[...new Set([map+icp,cpp+15,cpp-15,Math.round(map/2),icp])].filter(x=>x!==cpp).slice(0,3).map(x=>x+' mmHg'),'CPP = MAP - ICP. Aim for about 60 to 70 mmHg in TBI and treat ICP above 22.'])}
  if(o.PUP_L!=null&&Math.abs(o.PUP_L-o.PUP_R)>=1.5){const big=o.PUP_L>o.PUP_R?'left':'right';
@@ -3987,12 +3955,11 @@ function qzShow(){const box=qzEl();box.style.display='block';const el=box.queryS
 #quiz .qzt{width:100%;font-size:13.5px;border-collapse:collapse}#quiz .qzt td{padding:3px 2px;border-bottom:1px solid #efe5d2}#quiz .qzall{color:#6b7a86;font-size:12px;text-align:right}
 @media(max-width:600px){#quiz{top:8px;max-height:calc(100% - 16px)}}
 #qzBtn{margin:8px 0 2px;font:700 13.5px/1 "Source Sans 3",sans-serif;padding:8px 12px;border-radius:9px;border:1px solid #1f8fa8;background:#1f8fa8;color:#fff;cursor:pointer}`;document.head.appendChild(st)})();
-/* entry points: a button in the Clinical tab and a chip in the suggested views */
+/* entry point: a button in the Clinical tab */
 {const _c=clinical;clinical=function(){_c();const el=$('#clin');if(!el||!SC)return;let b=QZ.btn;if(!b){b=QZ.btn=document.createElement('button');b.id='qzBtn';b.type='button';b.textContent='🎓 Quiz me on this case';b.onclick=()=>qzStart()}
  const s=el.querySelector('.sum');if(s&&s.nextSibling!==b)s.parentNode.insertBefore(b,s.nextSibling)}}
-{const _sr=sugRender;sugRender=function(){_sr();const r=$('#angrow');if(!r||r.querySelector('#qzChip'))return;const c=document.createElement('button');c.className='chip';c.id='qzChip';c.type='button';c.textContent='🎓 Quiz me';c.onclick=()=>qzStart();const ch=r.querySelector('.chips');if(ch)ch.appendChild(c)}}
 {const _s=start;start=function(o){if(QZ.on){QZ.on=false;const el=$('#quiz');if(el)el.style.display='none'}return _s(o)}}
-try{sugRender()}catch(e){}
+try{caseRow()}catch(e){}
 (()=>{const el=qzEl();if(typeof dragBind==='function'){const g=typeof dragGrip==='function'?dragGrip(el):null;dragBind(el,g)}})();
 /* neuro emergencies (emerg.js) */
 QB.emerg=[['Neuro ICU','A patient on a neuro unit becomes suddenly unresponsive with no movements. Which test can show nonconvulsive status epilepticus?','EEG',['CT head','Lumbar puncture','Serum ammonia'],'Nonconvulsive status is common in comatose ICU patients and is invisible without EEG. Continuous EEG is often needed.']];
@@ -4033,19 +4000,12 @@ function slcKey(){const S=SC,lv=Object.keys(G).map(k=>G[k]&&G[k].visible?1:0).jo
  const W=$('.stage').clientWidth,H=$('.stage').clientHeight;renderer.setViewport(0,0,W,H);SLC.quad.material.uniforms.map.value=SLC.rt.texture;const ac=renderer.autoClear;renderer.autoClear=false;renderer.render(SLC.scene,SLC.cam);renderer.autoClear=ac;
  renderAngio()}}
 </script>
-<script type="text/x-brainwait">/* ===== panel2.js: the side panel scrolls as one piece, so the Suggested views box scrolls out of the way instead of
-   leaving a small window under it. The tabs stay pinned at the top, and the Suggested views box can be folded. ===== */
+<script type="text/x-brainwait">/* ===== panel2.js: the side panel scrolls as one piece, and the tabs stay pinned at the top. ===== */
 (()=>{const st=document.createElement('style');st.textContent=`
 .panel{overflow-y:auto!important;overscroll-behavior:contain}.panel>*{flex-shrink:0}
 .panel>.pane{overflow:visible!important;flex:none!important}
-.panel>.tabs{position:sticky;top:0;z-index:4;background:var(--panel)}
-#sugbox .sgfold{background:none!important;color:var(--ink)!important;border:1px solid #3a4d5c!important;font-weight:600!important;font-size:12px!important;padding:4px 8px!important}
-#sugbox.sgf>*:not(.sgh){display:none!important}#sugbox.sgf .sgh{margin-bottom:0}`;document.head.appendChild(st);
- let fold=localStorage.getItem('sugFold')==='1';
- const add=()=>{const b=$('#sugbox');if(!b)return;const h=b.querySelector('.sgh');if(!h)return;b.classList.toggle('sgf',fold);let f=h.querySelector('.sgfold');
-  if(!f){f=document.createElement('button');f.type='button';f.className='sgfold';h.appendChild(f);f.onclick=e=>{e.stopPropagation();fold=!fold;localStorage.setItem('sugFold',fold?'1':'0');add()}}
-  f.textContent=fold?'▸ Show list':'▾ Fold';f.title=fold?'Show the suggested views':'Fold the suggested views to make room'};
- const _r=sugRender;sugRender=function(){const r=_r.apply(this,arguments);add();return r};add()})();
+.panel>.tabs{position:sticky;top:0;z-index:4;background:var(--panel)}`;document.head.appendChild(st);
+})();
 /* ===== every treatment says what it did: the action's own note goes into the banner, and treatments that change
    the course without a before/after comparison (emergencies, tests, chronic drugs) still get a banner. ===== */
 const TIPX={hypo:'Shows why BP must not fall in acute stroke: the penumbra lives on collateral pressure, so a drop grows the core. Watch the orange penumbra turn magenta.',
@@ -4117,7 +4077,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="partsimg.js?v=462i9" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=477" defer></script>
 <script type="text/x-brainwait" src="../organparts.js?v=241" defer></script>
-<script type="text/x-brainwait" src="qx.js?v=384" defer></script>
+<script type="text/x-brainwait" src="qx.js?v=564" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=477" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=401" defer></script><script type="text/x-brainwait" src="cellscn2.js?v=482" defer></script><script type="text/x-brainwait" src="cellscn3.js?v=482" defer></script><script src="../animlook.js?v=300"></script><script type="text/x-brainwait" src="../cellview.js?v=481" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=214" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=382" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=477" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
@@ -4125,69 +4085,71 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=214" defer></script>
-<script type="text/x-brainwait" src="cases2.js?v=526" defer></script>
-<script type="text/x-brainwait" src="cases3.js?v=526" defer></script>
-<script type="text/x-brainwait" src="cases4.js?v=526" defer></script>
-<script type="text/x-brainwait" src="cases5.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases2.js?v=564" defer></script>
+<script type="text/x-brainwait" src="cases3.js?v=564" defer></script>
+<script type="text/x-brainwait" src="cases4.js?v=564" defer></script>
+<script type="text/x-brainwait" src="cases5.js?v=564" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=526" defer></script>
 <script type="text/x-brainwait" src="cases7.js?v=404" defer></script>
 <script type="text/x-brainwait" src="cases8.js?v=526" defer></script>
 <script type="text/x-brainwait" src="cases9.js?v=526" defer></script>
+<script type="text/x-brainwait" src="cases10.js?v=564" defer></script>
 <script type="text/x-brainwait" src="mixinfo.js?v=427" defer></script>
 <script type="text/x-brainwait" src="mixlab.js?v=427" defer></script>
 <script type="text/x-brainwait" src="mixdeep.js?v=526" defer></script>
-<script type="text/x-brainwait" src="bleedsize.js?v=414" defer></script>
+<script type="text/x-brainwait" src="bleedsize.js?v=564" defer></script>
 <script type="text/x-brainwait" src="scilink.js?v=1" defer></script>
 <script type="text/x-brainwait" src="structs.js?v=214" defer></script>
 <script type="text/x-brainwait" src="symfind.js?v=214" defer></script>
 <script type="text/x-brainwait" src="evd.js?v=215" defer></script>
 <script type="text/x-brainwait" src="casebar.js?v=4" defer></script>
-<script type="text/x-brainwait" src="viewfav.js?v=350" data-sim="brain-sim" defer></script>
+<script type="text/x-brainwait" src="viewfav.js?v=565" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="casedeep.js?v=526" defer></script>
+<script type="text/x-brainwait" src="casedeep.js?v=564" defer></script>
 <script type="text/x-brainwait" src="qzcount.js?v=382" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="txclear.js?v=406" defer></script>
+<script type="text/x-brainwait" src="txclear.js?v=564" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=241" defer></script>
-<script type="text/x-brainwait" src="devinfo.js?v=242" defer></script>
+<script type="text/x-brainwait" src="devinfo.js?v=564" defer></script>
 <script type="module" src="cutaway.js?v=330" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script type="text/x-brainwait" src="nt.js?v=2" defer></script>
-<script type="text/x-brainwait" src="ntstroke.js?v=1" defer></script>
+<script type="text/x-brainwait" src="ntstroke.js?v=564" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=483" defer></script>
 <script type="text/x-brainwait" src="brainmr.js?v=483" defer></script>
 <script type="text/x-brainwait" src="nttests.js?v=1" defer></script>
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="headct.js?v=470" defer></script>
-<script type="text/x-brainwait" src="mixui.js?v=483" defer></script>
+<script type="text/x-brainwait" src="mixui.js?v=564" defer></script>
 <script type="text/x-brainwait" src="nibuild.js?v=457" defer></script>
-<script type="text/x-brainwait" src="layoutfix.js?v=3" defer></script>
+<script type="text/x-brainwait" src="layoutfix.js?v=565" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=414" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=562" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=564" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=562" data-sim="brain-sim" defer></script>
 <script src="../casetab.js?v=540" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="ddxdata.js?v=402" defer></script>
+<script type="text/x-brainwait" src="ddxdata.js?v=564" defer></script>
 <script type="text/x-brainwait" src="../ddx.js?v=215" data-sim="brain-sim" defer></script>
-<script type="text/x-brainwait" src="pvardata.js?v=2" defer></script>
+<script type="text/x-brainwait" src="pvardata.js?v=564" defer></script>
 <script type="text/x-brainwait" src="../patientvar.js?v=2" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="partwire.js?v=467" defer></script>
 <script type="text/x-brainwait" src="../partfocus.js?v=214" defer></script><script type="text/x-brainwait" src="../deeplink.js?v=1" defer></script><script type="text/x-brainwait" src="../guide.js?v=464" defer></script>
-<script type="text/x-brainwait" src="bpatients.js?v=526"></script>
+<script type="text/x-brainwait" src="bpatients.js?v=564"></script>
 <script type="text/x-brainwait" src="bvitals.js?v=526"></script>
-<script type="text/x-brainwait" src="clinplus.js?v=526"></script>
+<script type="text/x-brainwait" src="clinplus.js?v=564"></script>
 <script type="text/x-brainwait" src="../casewalk.js?v=540"></script>
 <script type="text/x-brainwait" src="slicereal.js?v=526"></script>
-<script type="text/x-brainwait" src="fitcase.js?v=526"></script>
-<script type="text/x-brainwait" src="walkbrain.js?v=526"></script>
+<script type="text/x-brainwait" src="fitcase.js?v=564"></script>
+<script type="text/x-brainwait" src="walkviews.js?v=565"></script>
+<script type="text/x-brainwait" src="walkbrain.js?v=565"></script>
 <script type="text/x-brainwait" src="walktx.js?v=526"></script>
-<script type="text/x-brainwait" src="tx3d.js?v=458"></script>
+<script type="text/x-brainwait" src="tx3d.js?v=564"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=526"></script>
-<script type="text/x-brainwait" src="tidy.js?v=463"></script>
+<script type="text/x-brainwait" src="tidy.js?v=565"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=423"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=526"></script>
-<script type="text/x-brainwait" src="viewmodes.js?v=427"></script>
-<script type="text/x-brainwait" src="thickview.js?v=417"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=565"></script>
+<script type="text/x-brainwait" src="viewmodes.js?v=565"></script>
+<script type="text/x-brainwait" src="thickview.js?v=564"></script>
 <script type="module" src="mol3d.js?v=526" data-sim="brain-sim" data-three="../nervous-system/"></script>
-<script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=561" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../angio.js?v=463" defer></script><script src="../scanview.js?v=463" defer></script>
+<script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=561" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../angio.js?v=565" defer></script><script src="../scanview.js?v=463" defer></script>
 </body></html>

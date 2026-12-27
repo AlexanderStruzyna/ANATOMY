@@ -192,7 +192,7 @@ function collect(){const I=[],seen=new Set(),mode=VMD.labels,F=VMD.foc,tx=stepTe
  return I}
 
 /* ---------- layout and drawing ---------- */
-const BOXES='#tour,#legend,.hud>div:first-child,#views,#evdpill,#bctrav,#selbar,#fxBan,#angbox,#slbox,#sugfloat,#h2open,#trBadge,#bchl,#vmpan,#vmor,#quiz,#pshow,#zoomr,[data-simnav] button';
+const BOXES='#tour,#legend,.hud>div:first-child,#views,#evdpill,#bctrav,#selbar,#fxBan,#angbox,#slbox,#h2open,#trBadge,#bchl,#vmpan,#vmor,#quiz,#pshow,#zoomr,[data-simnav] button';
 let SIG='',LAST=null,OBS=[],prev=new Map(),lastC=0,lastK=0,FONT='600 13px "Source Sans 3",sans-serif';
 function gather(){const s=stage.getBoundingClientRect();OBS=[];const R=(e,pad)=>{const r=e.getBoundingClientRect();if(r.width>4&&r.height>4)OBS.push([r.left-s.left-pad,r.top-s.top-pad,r.right-s.left+pad,r.bottom-s.top+pad])};
  for(const e of document.querySelectorAll(BOXES))if(vis(e))R(e,4);

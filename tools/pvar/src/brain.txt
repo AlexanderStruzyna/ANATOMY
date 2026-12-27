@@ -341,3 +341,27 @@
 - avoid | A second IVIG course for patients who are simply slow to improve (no dip) did not help and caused more clots (SID-GBS trial).
 - test | Repeat nerve conduction studies and re-check breathing numbers as on day 1.
 * The timing of the second dip names the disease: early is a fluctuation, late or repeated is CIDP.
+
+## brain-sim xhyg
+### 💊 | 84 years old on apixaban, fluid measures 28 HU
+> The same report line in an 84-year-old on apixaban who has been slower for 3 weeks. The fluid measures 28 HU and has thin membranes.
+- ddx | 28 HU with membranes is old blood: a chronic subdural hematoma, not a hygroma.
+- tx | Hold the apixaban. With symptoms or clear pressure on the brain: burr hole drainage with a drain left in place; embolizing the middle meningeal artery lowers the chance that it comes back.
+- test | Kidney function and the time of the last dose before any operation.
+- avoid | Do not restart the blood thinner without a repeat CT and a decision with neurosurgery and the prescriber.
+* The words in the report are the same. The density, the membranes and the slow decline change the diagnosis and the plan.
+
+### 🤒 | Fever and sinusitis for a week
+> The same thin dark crescent in a 17-year-old with a week of sinusitis, 102.7 °F (39.3 °C) and a seizure this morning.
+- ddx | Subdural empyema until proven otherwise. On CT pus can look as dark as clear fluid.
+- test | MRI with contrast and diffusion now: pus is bright on diffusion and has an enhancing rim.
+- tx | Antibiotics at once and same-day surgery to wash it out, with drainage of the sinus.
+- avoid | No lumbar puncture with pressure on one side of the brain.
+* Fever turns a harmless-looking crescent into an emergency.
+
+### 🔧 | Two weeks after a craniectomy
+> The same fluid over the right side, 2 weeks after bone was removed for a severe head injury.
+- ddx | A hygroma from changed CSF flow after the bone was removed: common in the first weeks.
+- watch | New sleepiness or larger ventricles suggest hydrocephalus. Fever or a leaking wound suggests infection.
+- tx | Most shrink on their own or after the bone is put back. Fluid that presses may need a drain; hydrocephalus may need a shunt.
+* Here the fluid is a sign that CSF is not flowing normally, so look at the ventricles as well.

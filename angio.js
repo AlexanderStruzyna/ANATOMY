@@ -161,7 +161,7 @@
   }
   const st0 = c => (c.steps || []).slice(0, 3).map(s => [s.t, s.d]);
   function addStep(cur) {
-    if (!cur || !cur.steps || cur.steps.some(s => s.anim === 'angio')) return cur; const m = match(cur.title, '', JSON.stringify([cur.sub, cur.story, st0(cur)])); if (!m) return cur; if (window.CaseWalk) window.CaseWalk.anims.angio = anim; load(m.tree).catch(() => {});
+    if (!cur || !cur.steps || cur.ownAngio /* the sim has placed its own angiogram step */ || cur.steps.some(s => s.anim === 'angio')) return cur; const m = match(cur.title, '', JSON.stringify([cur.sub, cur.story, st0(cur)])); if (!m) return cur; if (window.CaseWalk) window.CaseWalk.anims.angio = anim; load(m.tree).catch(() => {});
     const st = cur.steps, i0 = st.findIndex(s => s.anim === 'tests' || s.role === 'exam'), k = i0 >= 0 ? i0 : st.findIndex(s => /test|scan|imaging|exam|find/i.test((s.lv || '') + ' ' + s.t)), at = k >= 0 ? k : Math.min(3, st.length - 2), src = st[at] || {};
     const step = {t: m.title, lv: 'Angiogram', anim: 'angio', p: {m}, d: m.say + (m.open ? ' The second run shows the vessel after treatment.' : ''), tip: `Real arteries: ${TREES[m.tree].real}. The ${m.aneu || m.sac ? 'aneurysm' : m.bleed ? 'leak' : 'blockage'} is added for teaching. Open 🩻 Real scans to turn it yourself.`};
     for (const q of ['sy', 'role', 'view', 'three']) if (src[q] != null) step[q] = src[q];

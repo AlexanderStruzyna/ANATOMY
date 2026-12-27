@@ -31,16 +31,16 @@ function eligible(){const S=SC;const tm=S.t*S.unitMin;const n=nihss(symNow());co
  add(w.done.glu?true:'mid',w.done.glu?'Glucose 128 mg/dL: not a hypoglycemic mimic (treat if under 50 before deciding).':'Check glucose first: it is the only lab needed before treatment unless a bleeding problem is suspected.');
  add(w.done.ct?true:'mid',w.done.ct?'CT: no hemorrhage'+(asp?`, ASPECTS ${asp.v}`:'')+'.':'Non-contrast CT not done yet.');
  add(sbp?(sbp<=185&&dbp<=110):'mid',sbp?`BP ${sbp}/${dbp}: ${sbp<=185&&dbp<=110?'under 185/110, OK to treat; keep under 180/105 for 24 h after.':'too high: labetalol 10 to 20 mg IV or nicardipine 5 mg/h first.'}`:'BP not read yet.');
- add(n.total>5?true:'mid',n.total>5?`NIHSS ${n.total}: disabling deficit.`:`NIHSS ${n.total}: if the deficit is not disabling, thrombolysis is not recommended (PRISMS, ARAMIS): dual antiplatelets instead.`);
+ add(n.total>5?true:'mid',n.total>5?`NIHSS ${n.total}: disabling deficit.`:`NIHSS ${n.total}: if the deficit is not disabling, thrombolysis is not recommended (the PRISMS and ARAMIS trials): dual antiplatelets instead.`);
  const ci=Object.keys(w.ci).filter(k=>w.ci[k]);add(ci.length?false:true,ci.length?'Contraindication ticked: no thrombolysis.':'No contraindication ticked.');
  const go=rows.every(r=>r[0]===true);return{rows,go,tm,n,asp}}
 function evtAdvice(){const S=SC;const tm=S.t*S.unitMin;const oc=S.occl||[];const asp=safe(()=>aspects(),null);const {c,p}=core();const n=nihss(symNow());const out=[];
  if(!oc.length)return['No occlusion on CTA: this is a stenosis or small vessel stroke. No thrombectomy target.'];
  const ant=oc.filter(id=>/ICA|M1/.test(id)),post=oc.filter(id=>/BA|VAd/.test(id)),m2=oc.filter(id=>/M2/.test(id)),med=oc.filter(id=>/A1|A2|P1|P2/.test(id));
- if(ant.length){const a=asp?asp.v:10;if(tm<=360)out.push(a>=6?`Anterior large vessel occlusion within 6 h, ASPECTS ${a}: thrombectomy recommended (MR CLEAN, ESCAPE, SWIFT PRIME, HERMES).`:a>=3?`Within 6 h with a large core (ASPECTS ${a}): thrombectomy is still recommended (SELECT2, ANGEL-ASPECT, RESCUE-Japan LIMIT, TENSION).`:`ASPECTS ${a}: very large core, evidence limited; individual decision.`);
+ if(ant.length){const a=asp?asp.v:10;if(tm<=360)out.push(a>=6?`Anterior large vessel occlusion within 6 h, ASPECTS ${a}: thrombectomy recommended (MR CLEAN, ESCAPE, SWIFT PRIME, HERMES).`:a>=3?`Within 6 h with a large core (ASPECTS ${a}): thrombectomy is still recommended (the SELECT2, ANGEL-ASPECT, RESCUE-Japan LIMIT and TENSION trials).`:`ASPECTS ${a}: very large core, evidence limited; individual decision.`);
   else if(tm<=1440)out.push(`6 to 24 h: thrombectomy if the brain is still salvageable. Core ${c.toFixed(0)} mL, penumbra ${p.toFixed(0)} mL, mismatch ratio ${c>0.5?((c+p)/c).toFixed(1):'high'}. DEFUSE-3 needs core under 70 mL and ratio 1.8 or more; DAWN uses age and NIHSS against core; large core trials allow ASPECTS 3 to 5.`+(c<70&&(c<0.5||(c+p)/c>=1.8)?' This patient qualifies.':' This patient may not qualify.'));
   else out.push('Beyond 24 h: outside the trial evidence.')}
- if(post.length)out.push(tm<=1440?`Basilar or vertebral occlusion within 24 h${n.total>=10?', NIHSS 10 or more':''}: thrombectomy recommended (ATTENTION, BAOCHE).`:'Basilar occlusion beyond 24 h: individual decision.');
+ if(post.length)out.push(tm<=1440?`Basilar or vertebral occlusion within 24 h${n.total>=10?', NIHSS 10 or more':''}: thrombectomy recommended (the ATTENTION and BAOCHE trials).`:'Basilar occlusion beyond 24 h: individual decision.');
  if(m2.length)out.push('M2 occlusion: thrombectomy may be reasonable for a proximal, dominant M2 with a disabling deficit; distal medium vessel occlusions did not benefit (ESCAPE-MeVO, DISTAL 2025).');
  if(med.length&&!ant.length&&!post.length)out.push('ACA, PCA or other medium vessel occlusion: routine thrombectomy did not help in ESCAPE-MeVO and DISTAL (2025). Best medical therapy, with lytics if eligible.');
  return out}
