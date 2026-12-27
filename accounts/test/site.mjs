@@ -31,7 +31,7 @@ const cookieOf = r => r.headers.getSetCookie().map(c => c.split(';')[0]).join(';
 const login = async email => { const had = mails(email).length; await post('/api/code', { email }); return cookieOf(await post('/api/signin', { email, code: await code(email, had) })); };
 
 // ---------- 1. nothing opens without an account ----------
-const openNames = new Set(['terms.html', 'privacy.html', 'disclaimer.html', 'support.html', 'sw.js', 'welcome/welcome.css', 'welcome/welcome.js', 'welcome/inter.woff2', 'welcome/icon.png', 'welcome/s-brain.jpg', 'welcome/s-heart.jpg', 'welcome/s-kidney.jpg', 'welcome/index.html']);
+const openNames = new Set(['terms.html', 'privacy.html', 'disclaimer.html', 'support.html', 'sw.js', 'welcome/welcome.css', 'welcome/welcome.js', 'welcome/inter.woff2', 'welcome/icon.png', 'welcome/s-brain.jpg', 'welcome/s-heart.jpg', 'welcome/s-lungs.jpg', 'welcome/s-kidney.jpg', 'welcome/index.html']);
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: repo, maxBuffer: 1e8 }).toString().trim().split('\n').filter(f => !openNames.has(f) || f === 'welcome/index.html');
 const leaks = []; let at = 0;
 await Promise.all(Array.from({ length: 24 }, async () => { while (at < files.length) {

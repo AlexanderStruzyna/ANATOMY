@@ -6,7 +6,7 @@ import { auth, keyed } from './auth.js';
 // Exact addresses that need no sign-in. Keep this a list of exact names, never a "starts with" test.
 const OPEN = new Set([
   '/welcome/', '/welcome/welcome.css', '/welcome/welcome.js', '/welcome/inter.woff2', '/welcome/icon.png',
-  '/welcome/s-brain.jpg', '/welcome/s-heart.jpg', '/welcome/s-kidney.jpg',
+  '/welcome/s-brain.jpg', '/welcome/s-heart.jpg', '/welcome/s-lungs.jpg', '/welcome/s-kidney.jpg',
   '/terms', '/terms.html', '/privacy', '/privacy.html', '/disclaimer', '/disclaimer.html', '/support', '/support.html', '/sw.js',
 ]);
 // What may be saved to an account: exam records, the review deck, quiz stats, the home page order and favorite views.
