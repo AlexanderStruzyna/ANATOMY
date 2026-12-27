@@ -37,7 +37,7 @@
     C('Subdural or epidural', /subdural|^(?!.*(spinal|spine|lumbar)).*epidural ha?ematoma|middle meningeal|lucid interval/i), C('Venous sinus thrombosis', /sinus thrombosis|cerebral venous|cortical vein thrombosis/i),
     C('Head injury', /head injury|\bTBI\b|diffuse axonal|skull fracture|contusion.*apixaban|coup and contrecoup|INR 6/i),
     C('Front-of-brain stroke', /\b(M1|M2|MCA|ICA|ACA|A2|carotid (T|occlusion|stenosis|dissection|web|endarterectomy)|anterior choroidal|lenticulostriate|broca|gerstmann|neglect|tandem)\b/i), C('Back-of-brain stroke', /\b(basilar|vertebral|PCA|P1|P2|PICA|AICA|SCA|wallenberg|lateral medullary|thalam\w*|percheron|locked-in|cerebell\w*|calcarine|pons|pontine|midbrain|weber)\b/i),
-    C('Raised ICP', /herniation|raised ICP|cerebral o?edema|hydrocephalus/i),
+    C('Raised ICP', /^(?!.*dis[ck] herniation).*herniation|raised ICP|cerebral o?edema|hydrocephalus/i),
     C('Spinal cord injury', /spinal cord injury|cord syndrome|complete injury|neurogenic shock|autonomic dysreflexia|spinal cord isch/i), C('Cauda equina', /cauda equina|conus medullaris/i),
     C('Guillain-Barré', /guillain|miller fisher/i), C('Myasthenia', /myasthen/i), C('Anaphylaxis', /anaphyla/i), C('Tamponade', /tamponade|pericardial effusion/i),
     C('Endocarditis', /endocarditis|new murmur|septic emboli|mycotic/i), C('Atrial fibrillation', /atrial fibrillation|\bAF\b|embolic showers/i),

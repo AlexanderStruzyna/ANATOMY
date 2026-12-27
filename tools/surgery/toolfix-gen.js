@@ -1,5 +1,5 @@
 // Surgery simulator: writes surgery/toolfix.js. Runs in a Playwright page that loads stage.js with all ops files and an empty toolfix.js; collect window.FIX from the three pages (see tools/README.md).
-const F='ops1,ops2,ops3,ops4,ops5,ops6,ops7,ops8'; for(const c of b.contexts())await c.close();
+const F='ops1,ops2,ops3,ops4,ops5,ops6,ops7,ops8,ops9,ops10,ops11,ops12'; for(const c of b.contexts())await c.close();
 const run=async k=>{const p=pages['v'+k]=await newPage({viewport:{width:640,height:460}});await p.goto('http://localhost:8765/surgery/_t.html?f='+F);await p.waitForFunction('window.ready',{timeout:60000});
 await p.evaluate(k=>{window.OUT=[];window.LOG=[];window.FIX={};S.noFix=1;(async()=>{const V=S.root.position.constructor;const L=SURG_OPS.filter((o,i)=>i%3===k);for(const o of L){try{await S.load(o)}catch(e){OUT.push(o.id+' LOAD '+e.message);continue}
 for(let i=0;i<o.steps.length;i++){const st=o.steps[i];if(!(st.u||[]).length)continue;const res=st.u.map(()=>new Array(15).fill(0));let any=0;
