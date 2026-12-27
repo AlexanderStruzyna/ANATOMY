@@ -149,7 +149,7 @@
       } else {
         const ax = 330, ay = 300, px = 520, py = 210; ring(ax, ay, 72 + sw, '#c0606a', '#8a141e', 'Aorta'); ring(px, py, 78 + sw, '#6d6fae', '#2c3a86', ''); G.text(px, py - 104, 'Pulmonary artery', {fs: 16, w: 700});
         const L0 = fix && k > .4 ? [[392, 336], [520, 372], [640, 350]] : [[590, 250], [620, 300], [640, 350]];
-        const rca = [[262, 330], [190, 420], [330, 530], [560, 540], [740, 500]], P1 = vessel(G, rca, 13, '#d8696f', '#5a0c14'), P0 = vessel(G, L0, 12, fix && k > .4 ? '#d8696f' : '#8a6aa0', '#3a1230'), P2 = vessel(G, [[640, 350], [760, 400], [740, 500]], 11, fix ? '#d8696f' : '#8a6aa0', '#3a1230'); vessel(G, [[640, 350], [780, 330], [900, 380]], 10, fix ? '#d8696f' : '#8a6aa0', '#3a1230');
+        const rca = [[262, 330], [190, 420], [330, 530], [560, 540], [740, 500]], P1 = vessel(G, rca, 13, '#d8696f', '#5a0c14'), P0 = vessel(G, L0, 12, fix && k > .4 ? '#d8696f' : '#8a6aa0', fix && k > .4 ? '#5a0c14' : '#3a1230'), P2 = vessel(G, [[640, 350], [760, 400], [740, 500]], 11, fix ? '#d8696f' : '#8a6aa0', fix ? '#5a0c14' : '#3a1230'); vessel(G, [[640, 350], [780, 330], [900, 380]], 10, fix ? '#d8696f' : '#8a6aa0', fix ? '#5a0c14' : '#3a1230');
         G.flow(14, 2, u => G.along(P1, u), .22, (x, y, i) => G.rbc(x, y, 8, i, '#ff5a50'));
         const back = !fix || k <= .4;
         G.flow(9, 5, u => G.along(P2, back ? 1 - u : u), .28, (x, y, i) => G.rbc(x, y, 8, i, back ? '#c8506a' : '#ff5a50')); G.flow(6, 8, u => G.along(P0, back ? 1 - u : u), .28, (x, y, i) => G.rbc(x, y, 8, i, back ? '#a8507a' : '#ff5a50'));
@@ -175,7 +175,7 @@
       const g = c.createRadialGradient(300, 470, 20, 320, 490, 130), be = Math.max(0, Math.sin(G.t * TAU * 1.5)) * (md === 'open' ? .3 + .7 * f : 1); g.addColorStop(0, sat(G, sHeart)); g.addColorStop(.42, '#3a0c12'); g.addColorStop(.5, '#b04a4e'); g.addColorStop(1, '#6a1f26'); c.fillStyle = g; c.beginPath(); c.moveTo(280, 385); c.bezierCurveTo(200 + 14 * be, 420, 250 + 10 * be, 560, 330, 585); c.bezierCurveTo(420 - 14 * be, 560, 430 - 10 * be, 430, 380, 385); c.closePath(); c.fill(); G.text(330, 500, 'Left ventricle', {fs: 15, w: 700});
       if (md === 'vv') lbl(G, 518, 520, 'No return line in the artery any more', 720, 540, G.k(2, 3)); else lbl(G, 518, 560, 'From the ECMO pump: fully red', 720, 545, G.k(.5, 1.5));
       const hand = Math.round(md === 'open' ? 98 - 19 * f : md === 'flow' ? 79 + 19 * f : md === 'vent' ? 79 + 12 * f : 79 + 16 * f);
-      G.readout(690, 170, 290, [['Right hand SpO₂ ' + hand + '%', hand < 88 ? '#ff8a7a' : '#7fe8a0'], ['Foot SpO₂ ' + (md === 'vv' ? hand : 99) + '%', '#7fe8a0'], [hand < 88 ? 'Brain and heart get dark blood' : 'Brain and heart get red blood', '#cfe0ec']], 16);
+      G.readout(690, 170, 290, [['Right hand SpO₂ ' + hand + '%', hand < 88 ? '#ff8a7a' : '#7fe8a0'], ['Foot SpO₂ ' + (md === 'vv' ? hand : 99) + '%', '#7fe8a0'], [hand < 88 ? 'Brain and heart get dark blood' : md === 'flow' ? 'The brain gets red blood again' : 'Brain and heart get redder blood', '#cfe0ec']], 16);
       G.title(p.title || {open: 'As the heart recovers it pushes dark blood down the aorta: the mixing point moves past the brain arteries', vent: 'Better lung settings: the blood the heart ejects gets redder', flow: 'More pump flow pushes the mixing point back toward the valve', vv: 'VV-ECMO adds oxygen before the lungs, so the heart itself ejects red blood'}[md]);
     };
     // ---------------------------------------------------------------- LVAD suction
@@ -309,7 +309,7 @@
     };
     // ---------------------------------------------------------------- hot spots and circuits on the real heart picture
     A.focus7 = (G, p) => {
-      G.bg('#171418', '#060506'); const c = G.ctx, abl = p.mode === 'abl', k = p.kind, done = abl ? G.k(3, 4) : 0, hr = done > .5 ? 72 : k === 'rvot' ? 190 : k === 'fasc' ? 176 : k === 'jet' ? 206 : 138;
+      G.bg('#171418', '#060506'); const c = G.ctx, abl = p.mode === 'abl', k = p.kind, done = abl ? G.k(3, 4) : 0, hr = done > .5 ? 72 : k === 'rvot' ? 168 : k === 'fasc' ? 172 : k === 'jet' ? 206 : 138;
       h4(G, {rate: Math.min(150, hr), dil: k === 'cti' ? [.12, .05, .1, .14] : k === 'jet' ? [.08, .06, 0, 0] : [0, 0, 0, 0], kin: k === 'cti' ? .45 : 1, qa: 0, flow: .5});
       c.fillStyle = 'rgba(6,5,8,.38)'; c.beginPath(); c.arc(X(0), Y(0), 292, 0, TAU); c.fill();
       const wave = (x, y, max, col) => { const u = (G.t * hr / 60) % 1; for (const d of [0, .12, .24]) if (u > d) { c.strokeStyle = G.rgba(col, (1 - (u - d)) * .8); c.lineWidth = 6 - d * 12; c.beginPath(); c.arc(x, y, 14 + (u - d) * max, 0, TAU); c.stroke(); } };
@@ -319,9 +319,9 @@
       if (done < .5) { if (ring) { line(c, ring, 'rgba(255,200,58,.35)', 12); const u = (G.t * (k === 'cti' ? 2.3 : 1.5)) % 1; for (let i = 0; i < 7; i++) { const q = G.along(ring, (u - i * .035 + 1) % 1); spark(G, q[0], q[1], 13 - i, 1 - i / 7); } } else { spark(G, s[0], s[1], 13 + 5 * Math.sin(G.t * hr / 60 * TAU)); wave(s[0], s[1], 190, '#ffd34a'); } }
       else { spark(G, sn[0], sn[1], 9 + 4 * Math.sin(G.t * hr / 60 * TAU)); wave(sn[0], sn[1], 120, '#7fe8a0'); lbl(G, sn[0], sn[1], 'Sinus node leads again', 130, 96, 1); }
       if (abl) { const t = G.k(.6, 2), top = k === 'fasc', a0 = top ? [X(42), Y(-300)] : [X(-78), Y(300)], P = smoothPath(top ? [a0, [X(40), Y(-140)], [X(48), Y(20)], s] : [a0, [X(-108), Y(60)], [X(-96), Y(-40)], s]), Q = P.slice(0, Math.max(2, Math.round(P.length * t))); line(c, Q, '#1c2a3a', 13); line(c, Q, '#5a9ad8', 9); const e = Q[Q.length - 1]; G.dot(e[0], e[1], 9, '#dfe8ee', 4); if (t >= 1 && done < 1) for (let i = 0; i < 5; i++) spark(G, s[0] + Math.sin(G.t * 9 + i) * 10, s[1] + Math.cos(G.t * 11 + i * 2) * 10, 8, .8); if (done > 0) { c.fillStyle = 'rgba(236,220,190,' + .9 * done + ')'; G.blobPath(s[0], s[1], k === 'cti' ? 26 : 15, 13, 3, .2); c.fill(); } lbl(G, s[0], s[1], done > .5 ? 'Small scar: no signal passes' : 'Catheter tip heats the spot', 720, 400, G.k(1.5, 2.5)); }
-      else lbl(G, s[0], s[1], name, 740, 380, G.k(.8, 1.8));
-      G.wave(610, 170, 370, 110, ecgFn(done > .5 ? 'nsr' : k === 'cti' ? 'flutter' : k === 'jet' ? 'svt' : 'vt', hr, G), '#5fe08a', 3); G.text(795, 255, 'Heart rate ' + hr, {fs: 18, w: 800, col: done > .5 ? '#7fe8a0' : '#ffd34a'});
-      if (!abl) G.text(780, 500, {rvot: 'Driven by adrenaline: starts with exercise, stops with rest or adenosine', fasc: 'Needs calcium channels: verapamil stops it', jet: 'One spot fires by itself: cooling and less epinephrine slow it', cti: 'Two waves per beat, always 138: the muscle never rests'}[k], {fs: 17, w: 700, max: 400, col: '#ffe08a'});
+      else lbl(G, s[0], s[1], name, 740, 400, G.k(.8, 1.8));
+      G.wave(610, 165, 370, 80, ecgFn(done > .5 ? 'nsr' : k === 'cti' ? 'flutter' : k === 'jet' ? 'svt' : 'vt', hr, G), '#5fe08a', 3); G.text(795, 292, 'Heart rate ' + hr, {fs: 18, w: 800, col: done > .5 ? '#7fe8a0' : '#ffd34a'});
+      if (!abl) G.text(770, 500, {rvot: 'Driven by adrenaline: starts with exercise, stops with rest or adenosine', fasc: 'Needs calcium channels: verapamil stops it', jet: 'One spot fires by itself: cooling and less epinephrine slow it', cti: 'Two waves per beat, always 138: the muscle never rests'}[k], {fs: 17, w: 700, max: 370, col: '#ffe08a'});
       G.title(p.title || (abl ? {rvot: 'Ablation: a few seconds of heat silence the spot for good', fasc: 'Ablation along the posterior bundle breaks the circuit', cti: 'A line of small burns closes the bridge: the wave has nowhere to go'}[k] : {rvot: 'Right outflow tract VT: a single spot fires faster than the sinus node', fasc: 'Fascicular VT: the current circles in the wiring of the left ventricle', jet: 'Junctional ectopic tachycardia: a bruised spot at the AV junction takes over', cti: 'Atrial flutter that never stops wears out the left ventricle'}[k]));
     };
     // ---------------------------------------------------------------- pacemaker-mediated tachycardia

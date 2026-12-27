@@ -158,7 +158,7 @@ export function build() {
     m.position.copy(c).addScaledVector(n, 0.75); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); msf.add(m);
     const lip = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.09, 10, 36), matU(0xf3e6c4, {roughness:0.9})); lip.scale.set(1.55, 0.55, 1); lip.rotation.x = Math.PI / 2;
     const lg = new THREE.Group(); lg.position.copy(c).addScaledVector(n, 1.4); lg.quaternion.setFromUnitVectors(V(0, 1, 0), n); lg.add(lip); msf.add(lg); }
-  tag(msf, 'Rheumatic mitral stenosis: fused, thickened leaflets (fish-mouth)'); X.msfunnel = msf;
+  tag(msf, 'Rheumatic mitral stenosis: fused, thickened leaflets (fish-mouth)'); X.msfunnel = msf; msf.traverse(o => { if (o.isMesh) { o.material.clippingPlanes = window.__X3D?.clip || null; o.material.color.setHex(0xcdb79a); } });
 }
 // mechanical valve leaflets: open ~80 degrees in diastole, shut in systole; a thrombosed leaflet barely moves
 export function valveFrame(open) {

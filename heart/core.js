@@ -29,7 +29,7 @@ const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 export const U = {
   uT:{value:0}, uA:{value:0}, uV:{value:0}, uVt:{value:new THREE.Vector4()}, uVr:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
   uEff:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
-  uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0},
+  uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0}, uTer:{value:null}, uTLo:{value:new THREE.Vector3(-7, -7, -7)},
   uSee:{value:0}, uSept:{value:0}, uCon:{value:1}, uPaceA:{value:new THREE.Vector4(0,0,0,99)}, uPaceV:{value:new THREE.Vector4(0,0,0,99)}, uPaceL:{value:new THREE.Vector4(0,0,0,99)}, uAVo:{value:1}, uSLo:{value:0}, uMRg:{value:0}, uTRg:{value:0}, uMSt:{value:0}, uMVP:{value:0}, uMVR:{value:0}, aR:{value:new THREE.Vector3()}, nR:{value:new THREE.Vector3()}, aL:{value:new THREE.Vector3()}, nL:{value:new THREE.Vector3()}, pvC:{value:new THREE.Vector3()}, pvN:{value:new THREE.Vector3()},
   cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
   uHoleA:{value:new THREE.Vector4()}, uHoleN:{value:new THREE.Vector4(1, 0, 0, 1)}, uTrim:{value:new THREE.Vector4(0, 0, 0, 0)},   // a real hole through a septum (centre + radius, axis + half depth); while cut, vessels end uTrim.w from the heart
@@ -97,7 +97,16 @@ const HOLE = `uniform vec4 uHoleA,uHoleN,uTrim;
 bool inHole(vec3 p){ if(uHoleA.w<=0.0) return false; vec3 r=p-uHoleA.xyz; float h=dot(r,uHoleN.xyz); return abs(h)<uHoleN.w && length(r-uHoleN.xyz*h)<uHoleA.w; }
 bool trimmed(vec3 p){ return uTrim.w>0.0 && distance(p,uTrim.xyz)>uTrim.w; }
 `;
-const FRAG_HEAD = HOLE + `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP;
+// Muscle that has lost its blood supply. uTer says how much each coronary artery feeds a point, so the damage has soft borders and
+// runs through the whole thickness of a cut wall: pale and mottled in the middle, dusky dark red where it borders healthy muscle.
+const INFARCT = `uniform highp sampler3D uTer; uniform vec3 uTLo;
+vec3 infarct(vec3 col, vec3 p, vec4 I, float mot, float fine){
+  if(I.y+I.z+I.w<=0.0) return col; vec3 t = texture(uTer, (p-uTLo)/14.0).rgb; float x = dot(t, I.yzw)/max(I.y,max(I.z,I.w)), a = max(I.y,max(I.z,I.w)); x += (mot-0.5)*0.34;
+  float core = smoothstep(0.5,0.78,x), edge = smoothstep(0.3,0.5,x)*(1.0-core);
+  vec3 pale = mix(vec3(0.36,0.17,0.15), vec3(0.22,0.075,0.095), smoothstep(0.35,0.8,mot))*(0.8+0.4*fine);
+  col = mix(col, vec3(0.13,0.018,0.028), edge*0.7*a); return mix(col, pale, core*min(1.0,0.35+0.6*a)); }
+`;
+const FRAG_HEAD = HOLE + INFARCT + `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP;
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
@@ -119,7 +128,7 @@ function heartMat(cat) {
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'valve' ? '\n transformed += valveMove(position);' : '') + (cat === 'peri' ? '\n transformed += normal*uEff;' : '') + (cat === 'wall' ? '\n transformed += objectNormal*smoothstep(0.55,0.95,aw.z)*0.035;' : ''));
     let body = `#include <color_fragment>
-      float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;` + (cat === 'wall' ? '\n if(inHole(vOP)) discard;' : ['aorta', 'cava', 'pa', 'pv'].includes(cat) ? '\n if(trimmed(vOP)) discard;' : '');
+      float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;` + (cat === 'wall' ? '\n if(inHole(vOP)) discard;' : ['pa', 'pv'].includes(cat) ? '\n if(trimmed(vOP) || length((vOP-uTrim.xyz-vec3(0.0,3.0,-1.2))*vec3(1.0,0.75,0.78))>5.2 || (vOP.x>2.4 && vOP.z>-0.8)) discard;' : ['aorta', 'cava'].includes(cat) ? '\n if(trimmed(vOP)) discard;' : '');   // lung vessels always end cleanly at the edge of the lung: their far branches are ragged in the scan
     if (cat === 'wall') body += `
       int ch = int(vAw.x*255.0+0.5), te = int(vAw.y*255.0+0.5);
       float fat = vAw.z;
@@ -140,8 +149,7 @@ function heartMat(cat) {
       if(!gl_FrontFacing){ diffuseColor.rgb = vec3(0.62,0.2,0.18)*(0.45+0.55*ao)*(0.85+0.3*nz);   // endocardium with trabeculae
         float tr = 0.5+0.5*sin(dot(vOP, vec3(2.0,9.0,3.0)) + 4.0*vn(vOP*2.5)); bumpH = tr*0.7 + 0.3*fine; bumpK = 0.06; diffuseColor.rgb *= 0.8 + 0.3*tr; }
       // infarct territory: pale, mottled, dusky edge
-      float inf = te==1?uInf.y: te==2?uInf.z: te==3?uInf.w: 0.0;
-      if(inf>0.0){ float mot = vn(vOP*5.0); vec3 ic = mix(vec3(0.62,0.46,0.42), vec3(0.42,0.24,0.3), mot); diffuseColor.rgb = mix(diffuseColor.rgb, ic*(0.5+0.5*ao), inf*0.85*(0.6+0.4*mot)); }
+      diffuseColor.rgb = mix(infarct(diffuseColor.rgb, vOP, uInf, vn(vOP*2.6)*0.65+vn(vOP*7.0)*0.35, vn(vOP*18.0)), diffuseColor.rgb, gl_FrontFacing ? fm*0.8 : 0.0);   // the fat on the surface keeps its color
       vec3 tc[4]; tc[0]=vec3(0.95,0.62,0.3); tc[1]=vec3(0.3,0.5,0.95); tc[2]=vec3(0.95,0.88,0.35); tc[3]=vec3(0.92,0.3,0.3);
       float hc = ch==0?uHiCh.x: ch==1?uHiCh.y: ch==2?uHiCh.z: uHiCh.w;
       if(uTeach>0.5) diffuseColor.rgb = mix(diffuseColor.rgb, tc[ch]*(0.45+0.55*ao), 0.75);
@@ -217,8 +225,10 @@ export async function init(stage, onProgress) {
     for (let i = 0; i < p.v * 3; i++) pos[i] = p.lo[i % 3] + q[i] * sc[i % 3];
     const aw = new Uint8Array(p.v * 4);
     for (let i = 0; i < p.v; i++) { if (p.a === 4) { aw[i*4] = A[i*4]; aw[i*4+1] = A[i*4+1]; aw[i*4+2] = A[i*4+2]; aw[i*4+3] = A[i*4+3]; } else aw[i*4+3] = A[i] ?? 255; }
+    if (p.c === 'wall') territories(pos, aw);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true));
+    if (p.n === 'Aortic arch') for (let i = 0; i < p.v; i++) if (pos[3 * i + 1] < 6.58 && pos[3 * i + 2] > -1.8) pos[3 * i + 1] -= 0.3;   // its lower rim overlaps the ascending aorta, so no gap shows
     let ix = I;
     if (p.n === 'Ascending aorta') {   // its first 1.5 cm doubles the root that is already part of the heart wall and would hide the valve in a cut
       const c = lmk.root.c, n = V3(lmk.AVn).normalize(), low = i => (pos[3 * i] - c[0]) * n.x + (pos[3 * i + 1] - c[1]) * n.y + (pos[3 * i + 2] - c[2]) * n.z < 1.5, keep = [];
@@ -273,6 +283,20 @@ function matFor(cat) {
   if (cat === 'lung') { m.transparent = true; m.opacity = 0.5; m.depthWrite = false; }
   m.clippingPlanes = PLANES;
   return (MATS[cat] = m);
+}
+// Which artery feeds which muscle, by the 17-segment map: LAD = front wall, front two thirds of the septum and the tip; circumflex =
+// side wall; right coronary = bottom wall, back third of the septum and the free wall of the right ventricle (set in the model data).
+function territories(pos, aw) {
+  const L = S.lmk, ap = V3(L.apex), ax = V3(L.MV).multiplyScalar(0.65).addScaledVector(V3(L.AV), 0.35).sub(ap), H = ax.length(); ax.normalize();
+  const sp = V3(L.cRV).sub(V3(L.cLV)); sp.addScaledVector(ax, -sp.dot(ax)).normalize(); const an = new THREE.Vector3().crossVectors(ax, sp), p = new THREE.Vector3(), n = pos.length / 3;
+  for (let i = 0; i < n; i++) { if (aw[4 * i] !== 3 || !aw[4 * i + 1]) continue; p.set(pos[3 * i], pos[3 * i + 1], pos[3 * i + 2]).sub(ap);
+    const h = p.dot(ax) / H, t = Math.atan2(p.dot(an), p.dot(sp)) * 180 / Math.PI; aw[4 * i + 1] = h < 0.15 || (t > (h < 0.35 ? -60 : -40) && t < 122) ? 1 : t <= -40 && t > -145 ? 3 : 2; }
+  const N = 48, vs = 14 / N, lo = U.uTLo.value, W = new Float32Array(N * N * N * 4), ix = (v, o) => Math.max(0, Math.min(N - 1, Math.floor((v - o) / vs)));
+  for (let i = 0; i < n; i++) { const j = 4 * ((ix(pos[3 * i + 2], lo.z) * N + ix(pos[3 * i + 1], lo.y)) * N + ix(pos[3 * i], lo.x)), t = aw[4 * i + 1]; if (t) W[j + t - 1]++; W[j + 3]++; }
+  for (let j = 0; j < W.length; j += 4) if (W[j + 3]) { for (let k = 0; k < 3; k++) W[j + k] /= W[j + 3]; W[j + 3] = 1; }
+  for (let q = 0; q < 3; q++) for (const st of [4, 4 * N, 4 * N * N]) { const w = W.slice(); for (let i = st; i < W.length - st; i++) W[i] = w[i - st] * 0.25 + w[i] * 0.5 + w[i + st] * 0.25; }
+  const D = new Uint8Array(W.length); for (let j = 0; j < W.length; j += 4) { const w = W[j + 3]; if (w > 1e-9) for (let k = 0; k < 3; k++) D[j + k] = 255 * W[j + k] / w; D[j + 3] = 255; }
+  const t = new THREE.Data3DTexture(D, N, N, N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; U.uTer.value = t;
 }
 export function addPart(p, g, matOverride) {
   const mat = matOverride || matFor(p.c);
@@ -448,7 +472,7 @@ function buildVesTex() { const P = [], F = [], O = [];
     for (let i = 0; i < pos.count; i++) { P.push(pos.getX(i), pos.getY(i), pos.getZ(i)); F.push(ART.has(c) ? 1 : 0); O.push(1); } }
   vesTex = makeField(P, F, O);
 }
-const CAPFRAG = `
+const CAPFRAG = INFARCT + `uniform vec4 uInf;
 float ch(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float cn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(ch(i),ch(i+vec3(1,0,0)),f.x),mix(ch(i+vec3(0,1,0)),ch(i+vec3(1,1,0)),f.x),f.y),mix(mix(ch(i+vec3(0,0,1)),ch(i+vec3(1,0,1)),f.x),mix(ch(i+vec3(0,1,1)),ch(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -473,6 +497,7 @@ vec3 capColour(vec3 w, inout float rough){
   vec3 fatc = s2l(vec3(0.95,0.80,0.45)) * (0.9 + 0.14*cn(p*13.0)) * (0.95 + 0.07*cn(p*40.0));
   col = mix(col, fatc, fb);
   col = mix(col, s2l(vec3(0.78,0.45,0.42)), outer*(1.0-smoothstep(0.01,0.04,d))*0.4);
+  col = mix(infarct(col, p, uInf, cn(p*2.6)*0.65+cn(p*7.0)*0.35, fib), col, fb);
   rough = mix(0.5, 0.3, max(fb, inner*(1.0-smoothstep(0.02,0.08,d))));
   return col;
 }

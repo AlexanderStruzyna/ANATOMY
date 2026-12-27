@@ -394,7 +394,7 @@ function loadCase(id, first) {
   b.append(el('p', {class:'small'}, 'Doses and thresholds are typical adult values from current US guidelines (ACC/AHA, AHA ACLS, Surviving Sepsis). Always follow your local protocols.'));
   hdTable();
   if (!first || !new URLSearchParams(location.search).get('view')) goView(sc.view || 'front');
-  if (sc.flow) setFlow(true, true);
+  if (sc.flow) { setFlow(true, true); flowLook(sc.flow === 'slice' ? 'slice' : 'cells'); caseFlow = true; } else if (caseFlow) { setFlow(false); flowLook('cells'); caseFlow = false; }
   setTimeout(qtxRender, 0);
   if (!first) explain({title:sc.title, what:sc.sum, look:sc.find.slice(0, 3), pearls:PEARL.case[sc.id]?.tid, tip:sc.tx?.length ? 'Try the treatments under Treat and watch what changes.' : '', sugg:{view:sc.view || 'front', see:!!sc.see, flow:!!sc.flow, focus:PEARL.case[sc.id]?.focus, label:'where it happens'}});
   // open every case on the problem itself, not just the preset view: same as pressing "Show me"
@@ -407,6 +407,7 @@ function showStage(i) {
   const st = stateOf(cur, -1, c.set); applyState(st); hdTable(st);
   explain({title:cur.title + ': ' + c.when, what:c.text, sugg:PEARL.case[cur.id]?.focus ? {focus:PEARL.case[cur.id].focus, label:'where it happens'} : null});
 }
+let caseFlow = false;   // the case switched the blood flow on, so the next case without it switches it off again
 function stateOf(sc, i, extra) {
   const st = {see:sc.see, hide:sc.hide, rhythm:sc.rhythm, hr:sc.hr ?? RHYTHMS[sc.rhythm].hr, vit:Object.assign({}, sc.vit), st:sc.st || null, mods:Object.assign({}, sc.mods || {}), vis:JSON.parse(JSON.stringify(sc.vis || {})), dev:[...(sc.dev || [])], lead:sc.lead || 'II', layers:sc.layers || {}, show:sc.show || {}};
   if (i >= 0) { const s = sc.tx[i].set; for (const [k, v] of Object.entries(s)) {
@@ -677,7 +678,7 @@ function decorateDevices() {
     const idx = meshes.map(m => g.children.indexOf(m));
     meshes.forEach((m, i) => {
       const c = LEADCOL[k]?.[idx[i]] ?? col;
-      const gm = new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:0.6, depthTest:false, depthWrite:false, toneMapped:false});
+      const gm = new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:0.6, depthTest:false, depthWrite:false, toneMapped:false, clippingPlanes:window.__X3D?.clip || null});
       gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * 0.05;'); };
       const gh = new THREE.Mesh(m.geometry, gm); gh.renderOrder = 22; gh.raycast = () => {}; gh.userData = {ghost:true, base:0.4};
       gh.position.copy(m.position); gh.quaternion.copy(m.quaternion); gh.scale.copy(m.scale);
@@ -750,6 +751,7 @@ function buildFocus() {
   focusLbl = el('div', {class:'lbl focuslbl'}); focusLbl.style.display = 'none'; $('#labels').append(focusLbl);
 }
 function focusPos(k) {
+  if (k === 'AV' && S.aortic) return S.aortic.c.clone();
   if (S.lmk[k]) return new THREE.Vector3(...S.lmk[k]);
   if (k === 'laa') { const m = EX.OV.laa?.children?.[0]; if (m) return m.position.clone(); }
   if (k === 'septum') return new THREE.Vector3(...S.lmk.cLV).lerp(new THREE.Vector3(...S.lmk.cRV), 0.5);
@@ -1795,6 +1797,7 @@ function buildDefects() {
     if (!g.userData.at) for (const m of ms) { const gm = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.5, depthTest:false, depthWrite:false, toneMapped:false});
       gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * 0.06;'); };
       const gh = new THREE.Mesh(m.geometry, gm); gh.userData.dghost = true; gh.renderOrder = 26; gh.raycast = () => {}; gh.position.copy(m.position); gh.quaternion.copy(m.quaternion); gh.scale.copy(m.scale); (m.parent || g).add(gh); defTags.push({g, gh}); }
+    if (name === 'Stenotic mitral valve') while (defTags.at(-1)?.g === g) defTags.pop().gh.removeFromParent();   // seen well enough in a cut, and the glow hid its shape
     const e = el('div', {class:'lbl deftag', style:'border-color:#' + col.toString(16).padStart(6, '0') + ';color:#' + col.toString(16).padStart(6, '0')}, '⚠ ' + name); e.style.display = 'none'; $('#labels').append(e);
     defTags.push({g, tag:e, at:() => { if (g.userData.at) return g.userData.at; const b = new THREE.Box3().setFromObject(ms[0]); return b.getCenter(new THREE.Vector3()); }}); };
   for (const [k, col, name] of DEFECTS) add(X[k], col, name);
@@ -1805,7 +1808,7 @@ function defectFrame() {
   if (!defTags.length) buildDefects();
   const t = performance.now() / 1000, pulse = 0.5 + 0.5 * Math.sin(t * 4);
   for (const d of defTags) { let vis = d.g.visible; for (let o = d.g.parent; o && vis; o = o.parent) vis = o.visible;
-    if (vis && S.cut.on && d.at && !d.g.userData.at && S.cut.n.dot(d.at()) + S.cut.d < -0.1) vis = false;   // cut away
+    if (vis && S.cut.on && d.at && !d.g.userData.at && (S.cut.n.dot(d.at()) + S.cut.d < -0.1 || (d.g === EX.OV.laa || Object.values(EX.OV.clot || {}).includes(d.g)) && !d.g.children[0].visible)) vis = false;   // cut away
     if (d.gh) { d.gh.visible = !window.__hlOff; d.gh.material.opacity = 0.25 + 0.4 * pulse; }
     if (d.tag) { if (!vis || !labelsOn) { d.tag.style.display = 'none'; continue; } const p = project(d.at()), cv = get().renderer.domElement; if (p.behind || p.y < 46 || p.y > cv.clientHeight - 8 || p.x < 8) { d.tag.style.display = 'none'; continue; }
       d.tag.style.display = '';
@@ -1820,6 +1823,8 @@ function defectFrame() {
       const w = d.tag.offsetWidth, tx = Math.max(4, Math.min(p.x + 70, lw - w - 8)), ty = Math.max(($('#w3cap')?.hidden === false ? $('#w3cap').offsetTop + $('#w3cap').offsetHeight : 88) + 8, p.y - 120);
       d.tag.style.margin = '0'; d.tag.style.transform = `translate(${tx}px,${ty}px)`; const x0 = 16, y0 = 24, dx = p.x - tx - x0, dy = p.y - ty - y0;
       ln.style.cssText = `left:${x0}px;top:${y0}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)`; } }
+  // a cutaway leaves out the vessels away from the cut, so a clot in one of them would float in the air: show it only near the cut
+  for (const g of [...Object.values(EX.OV.clot || {}), EX.OV.laa]) { if (!g?.visible) continue; const on = !S.cut.on || S.see || Math.abs(S.cut.n.dot(g.children[0].position) + S.cut.d) < 0.7; for (const c of g.children) c.visible = on && (!c.userData.dghost || !window.__hlOff); }
 }
 
 // hide the side panel so the heart gets the whole width (button in the tools bar, tab on the right edge of the view), like the other simulators

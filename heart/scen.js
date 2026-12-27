@@ -739,6 +739,9 @@ export const SCEN = [
 ];
 SCEN.push(...SCEN2, ...SCEN3, ...SCEN4, ...SCEN5, ...SCEN6, ...SCEN7);
 deepen(SCEN);
+// Problems inside the heart open on the cut that shows them, with the blood moving. flow 'slice' = color Doppler on the cut face.
+const OPEN = {lax:{slice:'as ar aoendo mrpap mvp bav lflgas', cells:'hcm'}, '4ch':{slice:'ms tr', cells:'vf asystole pea rosc arf lvthrombus hfpef cshock hfref'}};
+for (const [view, o] of Object.entries(OPEN)) for (const [k, ids] of Object.entries(o)) for (const id of ids.split(' ')) { const s = SCEN.find(q => q.id === id); if (s) Object.assign(s, {view, see:false, flow:k === 'slice' ? k : true}); }
 
 // Keep the hemodynamic numbers of every case, before and after each treatment, consistent with each other:
 // output follows the index, SVR = (MAP - CVP) x 80 / CO, SvO2 follows output when a case gives none (Fick, Hb 14),
