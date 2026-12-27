@@ -251,6 +251,7 @@ function rigidEffect(e, side) {
     for (let i = i0 - 1; i >= 0; i--) { const q = find1(SPINE[i], 'M'); if (!q) continue; const w = Math.max(0, 1 - (i0 - 1 - i) / e.above); if (w <= 0) break; touch(q); moving.set(q, w === 1 ? 1 : w); }
     if (i0 <= 7 && e.above >= i0) for (const q of S.parts) if (q.c === 'bone' && SKULL.test(q.base)) { touch(q); moving.set(q, 1); }
   }
+  if (e.skull) for (const q of S.parts) if (q.c === 'bone' && (SKULL.test(q.base) || /tooth|incisor|canine|molar/.test(q.base))) { touch(q); moving.set(q, 1); }   // the whole skull moves off C1
   const eff = {kind:'rigid', p, fr, pivot, xfs, moving, soft:[], e};
   ST.effects.push(eff);
   if (e.soft !== false && !/rib|sternum/.test(p.base)) skinSoft(eff, side);
@@ -314,7 +315,7 @@ function swellEffect(e, side) {
 }
 function colorEffect(e, side) {
   if (e.m[0] === '*') { for (const p of S.parts) if (p.c === (e.m[1] || 'muscle')) { touch(p); p.hl = true; ST.effects.push({kind:'color', p, col:new THREE.Color(e.col || '#e0533c'), k:e.k ?? 0.8}); } return; }
-  for (const nm of e.m) for (const p of find(nm, side, {loose:true})) { touch(p); p.hl = true; ST.effects.push({kind:'color', p, col:new THREE.Color(e.col || '#e0533c'), k:e.k ?? 0.8}); }
+  for (const nm of e.m) for (const p of find(nm, side, {loose:true})) { touch(p); p.hl = true; ST.effects.push({kind:'color', p, col:new THREE.Color(e.col || '#e0533c'), k:e.k ?? 0.8, say:e.say}); }
 }
 function wedgeEffect(e, side) {
   for (const nm of [].concat(e.b)) { const p = find1(nm, side) || find1(nm, 'M'); if (!p) continue; touch(p); ST.effects.push({kind:'wedge', p, k:e.k ?? 0.35, burst:!!e.burst, post:!!e.post, chance:!!e.chance}); }
@@ -387,6 +388,15 @@ function addDrawn(key, side, kind, amb) {
   get().fxGroup.add(mesh); (amb ? ST.amb : ST.ligs).push(L);
   return L;
 }
+// a long spine ligament torn at one level only: e.lt {ALL: 2, PLL: 3}, e.lv = the vertebra above the tear. The rest of the ligament stays healthy.
+function levelTear(key, g, lv, side) {
+  const a = find1(lv, 'M'), b = find1(SPINE[SPINE.indexOf(lv) + 1], 'M'); const L = addDrawn(key, side, 'lig'); if (!L || !a || !b) return;
+  const P = L.pts, ya = a.center.y, yb = b.center.y, ym = (ya + yb) / 2, h = Math.min(0.75, (ya - yb) * 0.34), at = y => { for (let i = 0; i < P.length - 1; i++) { const p = P[i].base, q = P[i + 1].base; if ((p.y - y) * (q.y - y) <= 0 && p.y !== q.y) return p.clone().lerp(q, (p.y - y) / (p.y - q.y)); } return null; };
+  const u = at(ym + h), d = at(ym - h); if (!u || !d) { L.g = g; return; }
+  const U = {p:a, base:u}, D = {p:b, base:d}, hi = P.filter(x => x.base.y > u.y + 0.1), lo = P.filter(x => x.base.y < d.y - 0.1);
+  if (hi.length && lo.length) L.paths = [[...hi, U], [D, ...lo]];
+  const S2 = addDrawn(key, side, 'lig'); S2.pts = [U, D]; S2.g = g; S2.part = g === 2; S2.spec = {...S2.spec, mid:null, r:S2.spec.r * 1.15}; S2.mesh.userData.label = L.spec.n + (g === 2 ? ': partly torn' : g > 2 ? ': torn through' : ': stretched'); S2.mesh.userData.torn = true;
+}
 function loftGeo(A, B, bulge) {
   const n = A.length, rows = 7, pos = [], idx = []; const cA = A.reduce((s, q) => s.add(q), V()).divideScalar(n), cB = B.reduce((s, q) => s.add(q), V()).divideScalar(n);
   for (let j = 0; j < rows; j++) { const t = j / (rows - 1), c = cA.clone().lerp(cB, t), b = 1 + bulge * Math.sin(Math.PI * t);
@@ -410,7 +420,12 @@ function rebuildDrawn(L, t) {
   let geo;
   const mk = (arr, rad) => { if (arr.length === 2) { const m = arr[0].clone().lerp(arr[1], 0.5); arr = [arr[0], m, arr[1]]; } const c = new THREE.CatmullRomCurve3(arr); return new THREE.TubeGeometry(c, Math.max(24, arr.length * 10), rad, rad > 0.6 ? 14 : 8, false); };
   const fixed = ST.tx.has('repair');
-  if (L.g >= 3 && t > 0.02 && !fixed) {
+  if (L.part && t > 0.02 && !fixed) {
+    // half of the fibers hold, the other half have pulled apart
+    const A = P[0], B = P[P.length - 1], s = V(r * 0.55, 0, 0), at = (k, o) => A.clone().lerp(B, k).add(o), gap = 0.16 + 0.2 * t, n = s.clone().negate();
+    const tube = (Q, rad) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q), 12, rad, 8, false);
+    geo = mergeGeos([tube([at(0, s), at(0.5, s), at(1, s)], r * 0.5), tube([at(0, n), at((0.5 - gap) / 2, n), at(0.5 - gap, n.clone().multiplyScalar(1.5))], r * 0.5), tube([at(1, n), at(1 - (0.5 - gap) / 2, n), at(0.5 + gap, n.clone().multiplyScalar(1.5))], r * 0.5)]);
+  } else if (L.g >= 3 && t > 0.02 && !fixed) {
     const c = new THREE.CatmullRomCurve3(P.length === 2 ? [P[0], P[0].clone().lerp(P[1], 0.5), P[1]] : P);
     const k = 0.5 - 0.34 * t;
     const a = [], b = [];
@@ -752,6 +767,7 @@ export function load(scn, side) {
     else if (e.col) colorEffect({...e, m:[].concat(e.col), col:e.c}, side);
     else if (e.wedge) wedgeEffect({...e, b:e.wedge}, side);
     else if (e.mark) addMarker({...e, b:e.mark}, side);
+    else if (e.lt) for (const [key, g] of Object.entries(e.lt)) levelTear(key, g, e.lv, side);
     else if (e.lig) for (const [key, g] of Object.entries(e.lig)) { const L = addDrawn(key, side, 'lig'); if (L) L.g = g; }
     else if (e.nv) for (const key of [].concat(e.nv)) { if (NV_ALIAS[key] && NV[NV_ALIAS[key]]) { ST.nvHi.push({key:NV_ALIAS[key], side}); continue; } if (key === 'cord') { ST.nvHi.push({key, side:'M'}); continue; } const L = addDrawn(key, side, 'nv'); if (L) { L.mesh.userData.mat.emissive = new THREE.Color(L.spec.col).multiplyScalar(0.45); } }
   }
@@ -792,6 +808,7 @@ function txTarget() {
 }
 // where the camera should look: the joint for a dislocation, the break for a fracture, else the treatment target
 export function injuryCenter() {
+  if (ST.scn?.look) { const p = find1(ST.scn.look, 'M'); if (p) return p.box.getCenter(V()); }   // look: the bone to aim the camera at
   const d = ST.effects.find(e => e.kind === 'rigid' && !e.e.fr && e.pivot);
   const f = ST.effects.find(e => e.kind === 'rigid' && e.e.fr);
   if (f) { const fr = boneFrame(f.p); return f.e.f != null ? fr.at(f.e.f) : f.pivot ? f.pivot.clone() : fr.at(0.5); }

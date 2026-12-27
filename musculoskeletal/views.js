@@ -1,6 +1,6 @@
 // Plain-language descriptions of what each scenario's 3D animation shows, the stage-by-stage story,
 // and the suggested camera views. Generated from the scenario's fx data, so every scenario gets them.
-import {LIGS, NVS} from './fx.js?v=490';
+import {LIGS, NVS} from './fx.js?v=561';
 
 const DIRW = {ant:'forward', post:'backward', lat:'outward (away from the midline)', med:'inward (toward the midline)', prox:'along the bone so the ends overlap (shortening)', dist:'away from the other end (distraction)', up:'upward', down:'downward', in:'inward'};
 const PAT = {
@@ -139,7 +139,7 @@ export function viewsFor(s0, side) {
   const s = {...s0, dir:sideDir(s0, side)};
   const fxs = s.fx || [];
   const bony = fxs.some(e => e.fr || e.dis || e.wedge);
-  const hasLig = fxs.some(e => e.lig), hasNv = fxs.some(e => e.nv);
+  const hasLig = fxs.some(e => e.lig || e.lt), hasNv = fxs.some(e => e.nv);
   const soft = fxs.some(e => e.tear || e.swell || e.col);
   const spine = /spine/.test(s.r) || fxs.some(e => e.wedge);
   const latDir = side === 'L' ? 'left' : 'right';
