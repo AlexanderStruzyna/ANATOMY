@@ -224,7 +224,7 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const parts = topics.filter(t => t.startsWith('Organ parts'));
     const row = t => { const n = pool.filter(q => q.t === t).length, p = topicPct(pool, t);
       return `<label class="tp"><input type="checkbox" value="${esc(t)}"${sel.has(t) ? ' checked' : ''}><span>${esc(t)}</span><em>${n} q${p == null ? '' : ' · ' + p + '%'}</em>${p == null ? '' : `<span class="bar"><i style="width:${p}%"></i></span>`}</label>`; };
-    bd.innerHTML = `<p class="muted">${pool.length} questions · ${seenN} answered on this device · ${missN} to review${last ? ` · last score ${last.c}/${last.n}` : ''}</p>
+    bd.innerHTML = `<p class="muted">${pool.length} questions · ${seenN} answered${window.ANATOMY_ACCOUNT ? '' : ' on this device'} · ${missN} to review${last ? ` · last score ${last.c}/${last.n}` : ''}</p>
 <h4>Mode</h4><div class="chips" data-k="mode">${[['study', 'Study: answer and rationale after each'], ['exam', 'Exam: results at the end']].map(([k, l]) => `<button class="chip${opt.mode === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>
 <div class="chips" style="margin-top:6px" data-k="timer"><button class="chip${opt.timer ? ' on' : ''}" data-v="t">⏱ Timed (72 s a question)</button></div>
 <h4>Questions</h4><div class="chips" data-k="n">${[10, 20, 40, 75, 0].map(n => `<button class="chip${opt.n === n ? ' on' : ''}" data-v="${n}">${n || 'All'}</button>`).join('')}</div>
@@ -234,7 +234,7 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 <div class="tps">${topics.filter(t => !t.startsWith('Organ parts')).map(row).join('')}${parts.length ? `<details style="margin-top:6px"><summary class="muted" style="cursor:pointer">Organ parts drills (${parts.length} organs)</summary>${parts.map(row).join('')}</details>` : ''}</div>
 <button class="go">Start</button>
 <a class="sec" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="${PROG}">📈 My progress across every simulator: weak topics and spaced review</a>
-<p class="muted">Correct answers are spread evenly across A–D. Progress is kept on this device only. ${ST.h.length ? '<button class="chip" data-reset="1" style="margin-left:4px">Reset my progress</button>' : ''}</p>`;
+<p class="muted">Correct answers are spread evenly across A–D. Progress is ${window.ANATOMY_ACCOUNT ? 'saved to your account' : 'kept on this device only'}. ${ST.h.length ? '<button class="chip" data-reset="1" style="margin-left:4px">Reset my progress</button>' : ''}</p>`;
     const go = bd.querySelector('.go');
     const count = () => { const qs = pick(pool); go.disabled = !qs.length; go.textContent = qs.length ? `Start ${Math.min(qs.length, opt.n || qs.length)} questions` : 'No questions match: choose more topics or another set'; };
     bd.querySelectorAll('.chips[data-k] .chip').forEach(c => c.onclick = () => {

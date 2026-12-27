@@ -1,0 +1,67 @@
+/* The Anatomy+ welcome page, the account page and the people page. */
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0a0b0d;color:#f3f6f8;font:17px/1.55 Inter,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+a{color:#e8eef2}a:hover{color:#54cfe6}
+button{font:inherit;cursor:pointer}button:disabled{opacity:.6;cursor:default}
+:is(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #54cfe6;outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}p{margin:0}
+h1{font-size:clamp(36px,5.4vw,68px);line-height:1.06;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.025em}
+h3{font-size:20px;line-height:1.3;margin-top:16px}
+.top,.hero,footer{max-width:calc(1240px + 10vw);margin:0 auto;padding-inline:max(5vw,20px)}
+.top{padding-block:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:16px;font-weight:500}
+.top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f3f6f8;font-weight:700;font-size:22px;letter-spacing:-.02em;min-height:44px}
+.brand img{width:40px;height:40px;border-radius:10px;border:1px solid #2b3138}
+.hero{padding-block:clamp(24px,6vw,80px) clamp(56px,8vw,104px);display:flex;flex-wrap:wrap;align-items:center;gap:32px 64px}
+.pitch{flex:1 1 400px;min-width:0;display:grid;gap:20px}
+.pitch p{color:#b4bec7;font-size:18px;max-width:30em}
+.card{flex:0 1 460px;width:100%;min-width:0;background:#f7f8f8;color:#14181c;border-radius:18px;padding:clamp(22px,3vw,32px);color-scheme:light}
+.card form{display:grid;gap:14px}
+.card h2{font-size:24px;line-height:1.2;letter-spacing:-.02em}.card h2:focus{outline:0}
+.card p{font-size:16px;color:#4d5861;overflow-wrap:anywhere}
+.card label{font-weight:600;font-size:16px;margin-bottom:-6px}
+input,textarea{font:inherit;color:#14181c;background:#fff;border:1px solid #76828c;border-radius:10px;padding:0 14px;width:100%}
+input{height:52px}textarea{padding:12px 14px;resize:vertical}
+#code{font-size:24px;letter-spacing:.2em;font-weight:600}
+.card button[type=submit],.go{font-weight:600;min-height:52px;border:0;border-radius:10px;background:#0b6b80;color:#fff;padding:0 22px}
+.card button[type=submit]:hover:enabled,.go:hover:enabled{background:#0d7d95}
+.card .hint{font-size:15px}
+.link{background:none;border:0;padding:4px 0;margin-right:14px;color:#0b6b80;text-decoration:underline;font-weight:500}
+.card .err,.err{color:#a3201a;font-weight:500}
+.in{max-width:1240px;margin:0 auto}
+.look,.sims,.classes{padding:72px max(5vw,20px)}
+.look{background:#111419}.look h2{max-width:20em}.look p{color:#b4bec7;margin-top:8px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 24px;margin-top:32px}
+.pics img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px}
+.sims{background:#dfaea3;color:#1d1110}
+.sims .in{display:flex;flex-wrap:wrap;gap:32px 64px}
+.lead{flex:1 1 280px;min-width:0}.lead p{margin-top:16px;max-width:24em}
+.sims ul{flex:2 1 520px;min-width:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));column-gap:40px}
+.sims li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid #a87268}
+.sims b{font-weight:600}.sims span{font-size:15px;white-space:nowrap}
+.classes{background:#f7f8f8;color:#14181c}
+.classes .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 64px}
+.classes .in>div{flex:1 1 420px;min-width:0}.classes p{margin-top:14px;max-width:34em;color:#3d474f}
+.mail{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:10px;background:#14181c;color:#fff;font-weight:600;text-decoration:none}
+footer{padding-block:36px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 48px;font-size:15px;color:#b4bec7}
+footer p{max-width:34em}footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+/* account and people pages */
+.page{max-width:900px;margin:0 auto;padding:24px max(5vw,20px) 72px;display:grid;gap:28px}
+.page h1{font-size:clamp(30px,4vw,42px)}
+.panel{background:#111419;border:1px solid #252b32;border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.panel h2{font-size:22px;letter-spacing:-.015em}.panel p{color:#b4bec7}.panel .err{color:#ff9b92}.panel .ok{color:#8fe0b4}
+.panel label{font-weight:600}.panel :is(input,textarea){background:#0a0b0d;color:#f3f6f8;border-color:#56616b}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.quiet{min-height:44px;border-radius:10px;border:1px solid #56616b;background:none;color:#f3f6f8;padding:0 16px;font-weight:500}
+.quiet:hover:enabled{background:#1b2027}
+.danger{border-color:#b4534c;color:#ffb1aa}.danger.sure{background:#b3261e;border-color:#b3261e;color:#fff}
+.people{list-style:none;margin:0;padding:0}
+.people li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding:14px 0;border-top:1px solid #252b32}
+.people div:first-child{flex:1 1 260px;min-width:0}.people b{font-weight:600;overflow-wrap:anywhere}.people small{display:block;color:#a3aeb8;font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

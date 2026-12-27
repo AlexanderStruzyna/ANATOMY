@@ -36,7 +36,7 @@ details.more summary{cursor:pointer;color:#9fc6e2;margin:6px 0}
 </style></head>
 <body><main>
 <div class="top"><a class="homeb" href="./" aria-label="Home">🏠 Home</a><h1>📈 My progress</h1></div>
-<p class="muted">Every exam you take in any simulator, in one place. Kept on this device only.</p>
+<p class="muted">Every exam you take in any simulator, in one place. <span id="kept">Kept on this device only.</span></p><script>if (window.ANATOMY_ACCOUNT) document.getElementById("kept").textContent = "Saved to your account.";</script>
 <div id="app"><p class="muted">Loading…</p></div>
 </main>
 <script src="nav.js?v=537" defer></script><script src="settings.js?v=422" defer></script><script src="deal.js?v=1" defer></script><script src="progress.js?v=464" defer></script>

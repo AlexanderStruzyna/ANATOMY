@@ -4,7 +4,8 @@
 // new stamps anyway. Scripts without a stamp ask the network first (a quick "not changed" answer), so they always match the
 // page. When a file is cached, older copies of the same path with another ?v= are dropped.
 // 2026-12-27: saved pictures renewed once (a belly scan was replaced under the same name).
-// Runs on github.io and on the private Cloudflare address; Cloudflare's own sign-in paths (/cdn-cgi/) are never touched.
+// Runs on github.io and on the private Cloudflare address; Cloudflare's own sign-in paths (/cdn-cgi/) are never touched,
+// nor are the sign-in, account and saved-progress paths of the version with accounts (/api/, /welcome/).
 const CACHE = 'anatomy-v1';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
@@ -30,7 +31,7 @@ self.addEventListener('message', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
-  if (req.method !== 'GET' || u.origin !== location.origin || req.headers.has('range') || u.pathname.endsWith('/sw.js') || u.pathname.startsWith('/cdn-cgi/')) return;
+  if (req.method !== 'GET' || u.origin !== location.origin || req.headers.has('range') || u.pathname.endsWith('/sw.js') || /^\/(cdn-cgi|api|welcome)\//.test(u.pathname)) return;
   const page = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
   if (page) {
     e.respondWith(fetch(req).then(res => { if (res.ok && res.type === 'basic' && !res.redirected) e.waitUntil(put(req, res.clone()).catch(() => {})); return res; })
