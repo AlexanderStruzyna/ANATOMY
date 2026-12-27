@@ -8,7 +8,7 @@ import {STAGE, ACT} from './stagecases.js?v=561';
 import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=561';
 import {OV} from './stageact.js?v=561';
 import {MUSC, CRANIAL} from './data.js?v=384';
-import {keyItems, nerveWord} from './stagekey.js?v=562';
+import {keyItems, nerveWord} from './stagekey.js?v=563';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -113,6 +113,7 @@ function vis(inner) {
     else if (p.layer === 'brain' && skullOff) { if (/gyr|wm/.test(p.c) || p.name === 'Corpus callosum') { x = M.brainGlass; if (R === 'head' && close && !ST.showBrain) v = false; } else if (p.c === 'cbl') x = M.brainGlass; else if (p.c === 'bs' && ST.showStemGlass) x = M.stem; else if (p.c === 'deep' && R === 'head') { v = v && !!ST.seeDeep; x = M.brainGlass; } else if (p.c === 'vent') v = R === 'brain' || !!ST.showVent; }
     else if (p.layer === 'brain' && R !== 'spine') { if (body && p.c === 'gyr') x = null; }
     if (p.layer === 'bone' && (body || !close && R !== 'spine') && !skullOff) x = M.bone;
+    if (ST.cutv && /^(skin|muscle|bone|brain)$/.test(p.layer)) { v = true; x = saved.get(m)?.mt || m.material; }   // a real cut: everything solid, so the cut face shows skin, fat, muscle and bone
     if (ST.solid?.has(p)) x = saved.get(m)?.mt || m.material;
     if (ST.xray?.has(p)) x = M.glass;
     if (ST.hidden.has(p)) v = false;
@@ -123,10 +124,39 @@ function vis(inner) {
   // muscles that matter
   const show = ST.showM || (ST.weak.length <= 60 || ['organ', 'find', 'wide', 'after'].includes(ph) ? ST.weak.map(w => w.p) : []);
   const op = close ? 0.3 : 0.95;
-  for (const p of S.parts) if (p.c === 'muscle') { const on = show.includes(p) || ST.mus?.has(p); if (!on) { if (!S.layer.muscle) p.mesh.visible = false; continue; } p.mesh.visible = !(R === 'spine' && ST.at !== 'wide'); const mt = p.mesh.material; if (!mt.userData.s3) mt.userData.s3 = {o:mt.opacity, t:mt.transparent}; const k = p.name === 'Diaphragm' ? 0.8 : ST.mus?.has(p) ? 0.85 : op; if (mt.transparent !== k < 1) { mt.transparent = k < 1; mt.needsUpdate = true; } mt.opacity = k; mt.depthWrite = k > 0.7; }
+  for (const p of S.parts) if (p.c === 'muscle') { const on = !!ST.cutv || show.includes(p) || ST.mus?.has(p); if (!on) { if (!S.layer.muscle) p.mesh.visible = false; continue; } p.mesh.visible = !!ST.cutv || !(R === 'spine' && ST.at !== 'wide'); const mt = p.mesh.material; if (!mt.userData.s3) mt.userData.s3 = {o:mt.opacity, t:mt.transparent}; const k = ST.cutv ? 1 : p.name === 'Diaphragm' ? 0.8 : ST.mus?.has(p) ? 0.85 : op; if (mt.transparent !== k < 1) { mt.transparent = k < 1; mt.needsUpdate = true; } mt.opacity = k; mt.depthWrite = k > 0.7; }
   ST.shown = show;
-  if (ST.clip) { const on = ST.at === 'focus' || ST.at === 'act' && ST.ov?.cam?.p.distanceTo(ST.focus.p) < 18;   // no cut when the step looks at another part of the body
+  if (ST.cutv) { if (ST.clipOn !== 'cut') { ST.clipOn = 'cut'; C.setCut(true, ST.cutv.n, ST.cutv.d); clipMore(true); } }
+  else if (ST.clipOn === 'cut') { ST.clipOn = false; C.setCut(false); clipMore(false); }
+  if (ST.clip && !ST.cutv) { const on = ST.at === 'focus' || ST.at === 'act' && ST.ov?.cam?.p.distanceTo(ST.focus.p) < 18;   // no cut when the step looks at another part of the body
     if (on !== ST.clipOn) { ST.clipOn = on; C.setCut(on, ST.clip.n, ST.clip.d); } }
+}
+// ---------------- a real cut through the body at the problem ----------------
+// Where the knife goes: across a limb or the trunk at the level of the problem, from ear to ear through the head, front to back through the trunk when the
+// whole body is sick. core.js clips the body and cutcap.js paints the cut faces; here the nerves and the lesion are cut by the same plane.
+const CPL = new THREE.Plane();
+function cutSpec() {
+  const f = ST.focus.p, s = ST.sg, R = ST.reg;
+  if (R === 'head' || R === 'brain') return {ax:'z', at:f.z, n:V(0, 0, -1), d:f.z, p:V(f.x * 0.5, f.y, f.z), R:11, dir:V(s * 0.25, 0.12, 1).normalize(), w:'from ear to ear through the head, seen from the front'};
+  if (ST.focus.body || ST.focus.R > 30) return {ax:'z', at:6, n:V(0, 0, -1), d:6, p:V(0, 112, 6), R:48, dir:V(s * 0.15, 0.05, 1).normalize(), w:'from side to side through the trunk, seen from the front'};
+  if (R === 'spine') return {ax:'y', at:f.y, n:V(0, -1, 0), d:f.y, p:V(0, f.y, f.z + 3), R:f.y > 138 ? 9 : 16, dir:V(s * 0.2, 0.8, -0.55).normalize(), w:`across the body at the ${vName(f.y)} level, seen from above and behind`};
+  return {ax:'y', at:f.y, n:V(0, -1, 0), d:f.y, p:f.clone(), R:Math.max(6, Math.min(11, ST.focus.R * 1.8)), dir:V(s * 0.25, 0.8, 0.55).normalize(), w:'across the limb at the problem, seen from above'};
+}
+function clipMore(on) {
+  if (on) CPL.set(ST.cutv.n, ST.cutv.d); const pl = on ? [CPL] : [];
+  for (const m of [M.hero, M.dim, M.root, M.cord, C.MAT.nerve, C.MAT.cord, C.MAT.drg]) if (m) m.clippingPlanes = pl;
+  ST.g.traverse(q => { const m = q.material; if (!m || q.isSprite) return; if (m.uniforms) { if (on) { q.userData.cv = q.visible; q.visible = false; } else if ('cv' in q.userData) { q.visible = q.userData.cv; delete q.userData.cv; } return; }   // light lines cannot be cut: they wait
+    if (on) { if (!('sd' in m.userData)) m.userData.sd = m.side; m.side = THREE.DoubleSide; } else if ('sd' in m.userData) { m.side = m.userData.sd; delete m.userData.sd; } m.clippingPlanes = pl; m.needsUpdate = true; });
+}
+// names on the cut face: the muscles and bones the knife went through, nearest the problem first
+function cutLabs() {
+  const cv = ST.cutv; if (cv.labs) return cv.labs; const i = cv.ax === 'y' ? 1 : 2, cand = [];
+  for (const p of S.parts) { if (!/^(muscle|bone)$/.test(p.layer) || !p.mesh.visible) continue; const b = p.geo.boundingBox; if (!b || b.min.getComponent(i) > cv.at - 0.3 || b.max.getComponent(i) < cv.at + 0.3) continue;
+    const a = p.geo.attributes.position.array; let x = 0, y = 0, z = 0, n = 0; for (let j = 0; j < a.length; j += 3) if (Math.abs(a[j + i] - cv.at) < 0.7) { x += a[j]; y += a[j + 1]; z += a[j + 2]; n++; } if (n < 4) continue;
+    const c = V(x / n, y / n, z / n); c.setComponent(i, cv.at); const d = c.distanceTo(cv.p); if (d < cv.R * 1.05) cand.push({p, c, d, n}); }
+  cand.sort((a, b) => a.d - b.d); const out = [], seen = new Set(); let nb = 0, nm = 0;
+  for (const q of cand) { const bone = q.p.layer === 'bone', t = cap1(bone ? q.p.name.replace(/^(Right|Left) /, '') : muscle(q.p.base || q.p.name)); if (seen.has(t) || (bone ? nb >= 2 : nm >= 4)) continue; seen.add(t); bone ? nb++ : nm++; out.push({p:q.c, t, c:bone ? '' : 'cu'}); }
+  return cv.labs = out;
 }
 function tintMuscles(D) {
   if (S.stageMap) return; for (const {p, g} of ST.weak) { if (!p.mesh.visible) continue; const tgt = ST.musCol ? ST.musCol(p, D) : MRC[Math.max(0, Math.min(4, Math.floor(g)))]; mCol.setHex(tgt); p.mesh.material.color.copy(mOwn).lerp(mCol, ST.musCol ? D : ST.at === 'focus' && !ST.focus.body ? 0 : ez(localK(p.geo.boundingBox, D))); }
@@ -190,7 +220,9 @@ function fit(p, R, dir, ms = 1100) {
 function tallFit(b, dir, ms) { const f = frame(), c = b.getCenter(V(0, 0, 0)), s = b.getSize(V(0, 0, 0)); fit(c, Math.max(s.y, Math.max(s.x, s.z) * Math.min(1, f.h / Math.max(80, f.w))) / 2 * Math.min(f.w, f.h) / f.h * (f.w < f.h ? Math.max(1, s.x / s.y * f.h / f.w) : 1) + 1, dir, ms); ST.re = () => tallFit(b, dir, 500); }
 export function go(at, ms) {
   if (!ST) return; ST.at = at;
-  if (at === 'wide') { if (!ST.wideB) ST.wideB = wideBox(); const s = ST.sg, back = ST.reg === 'spine' && ST.weak.length < 3; tallFit(ST.wideB, ST.reg === 'brain' ? V(-s * 0.25, 0.05, 1) : V(s * 0.28, 0.05, back ? -1 : 1).normalize(), ms); }
+  ST.cutv = at === 'cut' ? (ST.cut0 ||= cutSpec()) : null; if (at === 'cut') C.setSee(false);
+  if (at === 'cut') fit(ST.cutv.p, ST.cutv.R, ST.cutv.dir, ms);
+  else if (at === 'wide') { if (!ST.wideB) ST.wideB = wideBox(); const s = ST.sg, back = ST.reg === 'spine' && ST.weak.length < 3; tallFit(ST.wideB, ST.reg === 'brain' ? V(-s * 0.25, 0.05, 1) : V(s * 0.28, 0.05, back ? -1 : 1).normalize(), ms); }
   else { const f = ST.focus; fit(f.p, f.R, ST.clear, ms); }
   vis(); chips();
 }
@@ -209,6 +241,7 @@ export function act(sy, step, c) {
   const go2 = (l0, l1, t0, t1, dur) => { ST.L0 = l0; ST.L1 = l1; ST.T0 = t0; ST.T1 = t1; ST.ph = 0; ST.dur = dur; };
   const txs = (c.tx?.steps || []), heals = txs.filter(x => !/^(scan|ncs|lp|us|angio|blood|biopsy|monitor|vc|pressure|exam)$/.test(ACT[x] || 'drug')), rec = ST.def.r;
   if (k === 'wide') { go2(1, 1, 0, 0, 0.1); go('wide'); say('Colored: what this patient has lost. ' + weakLine()); }
+  else if (k === 'cut') { go2(1, 1, 0, 0, 0.1); go('cut'); say('A real cut ' + ST.cutv.w + '. On the cut face yellow is fat, red bundles are muscle, and bone shows its marrow.'); }
   else if (k === 'cause') { go2(0, 1, 0, 0, 5); go('focus'); say(ST.def.c); }
   else if (k === 'organ') { go2(ST.mode ? 0 : 0.25, 1, 0, 0, 6); go('wide'); say(signalLine()); }
   else if (k === 'find') { go2(1, 1, 0, 0, 0.1); go('wide'); say(findMap()); }
@@ -255,7 +288,7 @@ function dom() {
 const setMag = v => { IN.on = v; try { localStorage.setItem('ns:mag', v ? '1' : '0'); } catch (e) {} chips(); };
 function chips() {
   if (!boxes || !ST) return; const b = boxes.chips; b.innerHTML = ''; const add = (t, on, fn) => { const e = document.createElement('button'); e.className = 'btn'; const i = t.indexOf(' '); e.innerHTML = `<span>${t.slice(0, i)}</span><span class="w"> ${t.slice(i + 1)}</span>`; e.title = t.slice(i + 1); e.setAttribute('aria-label', e.title); e.setAttribute('aria-pressed', !!on); e.onclick = fn; b.append(e); };
-  add('🎯 The problem', ST.at === 'focus', () => { play('cause'); }); add('🧍 What it affects', ST.at === 'wide' && !ST.map, () => play('organ')); add('✋ What you find', !!ST.map, () => play('find')); add('🔬 Magnified', IN.on, () => setMag(!IN.on)); b.classList.toggle('pl', !!document.querySelector('#cwpan.on'));
+  add('🎯 The problem', ST.at === 'focus', () => { play('cause'); }); add('🧍 What it affects', ST.at === 'wide' && !ST.map, () => play('organ')); add('✋ What you find', !!ST.map, () => play('find')); add('🔪 Cut through', ST.at === 'cut', () => play('cut')); add('🔬 Magnified', IN.on, () => setMag(!IN.on)); b.classList.toggle('pl', !!document.querySelector('#cwpan.on'));
 }
 const play = k => { act({k}, null, ST.c); chips(); };
 function capt() { if (boxes) { boxes.cap.textContent = ST.cap || ''; boxes.cap.style.display = ST.cap ? 'block' : 'none'; } }
@@ -285,9 +318,10 @@ function place(pool, host, svg, items, r) {
 const _v = V(0, 0, 0);
 function labels() {
   const f = IN.r.f, D = ST.L * (1 - ST.T), out = []; if (APP.labels) {
-    const src = []; if (ST.ov?.labs) src.push(...ST.ov.labs); const oc = ST.at === 'act' && ST.ov?.cam; for (const o of ST.obs) if (o.labs) for (const l of o.labs) if (!oc || (typeof l.p === 'function' ? l.p() : l.p).distanceTo(oc.p) < oc.R * .9) src.push(l); src.push(...nerveLabs()); if (ST.at === 'wide') src.push(...weakLabs());
+    const src = []; if (ST.ov?.labs) src.push(...ST.ov.labs); const oc = ST.at === 'act' && ST.ov?.cam; for (const o of ST.obs) if (o.labs) for (const l of o.labs) if (!oc || (typeof l.p === 'function' ? l.p() : l.p).distanceTo(oc.p) < oc.R * .9) src.push(l); if (ST.cutv) src.push(...cutLabs()); src.push(...nerveLabs()); if (ST.at === 'wide') src.push(...weakLabs());
     for (const l of src) { if (out.length >= (innerWidth < 700 ? 4 : f.w < 520 || f.h < 420 ? 7 : 10)) break; if (l.at && l.at !== ST.at) continue; if (l.on && !l.on(ST.L, ST.T)) continue; if (l.d && D < 0.25) continue; if (out.some(o => o.t === l.t)) continue; if (l.c && l.c[0] === 'w') { const nm = l.t.split(',')[0].toLowerCase(); if (out.some(o => o.t.toLowerCase().startsWith(nm))) continue; }   /* the case already names this muscle ("Diaphragm, weak") */
-      const p = C.project(typeof l.p === 'function' ? l.p() : l.p); if (p.behind || p.x < f.x - 5 || p.x > f.x + f.w + 5 || p.y < f.y - 5 || p.y > f.y + f.h + 5) continue; if (IN.vis && p.x > IN.r.x && p.y > IN.r.y) continue; out.push({x:p.x, y:p.y, t:l.t, c:l.c || ''}); } }
+      const w = typeof l.p === 'function' ? l.p() : l.p; if (ST.cutv && ST.cutv.n.dot(w) + ST.cutv.d < -0.4) continue;   /* this part was cut away */
+      const p = C.project(w); if (p.behind || p.x < f.x - 5 || p.x > f.x + f.w + 5 || p.y < f.y - 5 || p.y > f.y + f.h + 5) continue; if (IN.vis && p.x > IN.r.x && p.y > IN.r.y) continue; out.push({x:p.x, y:p.y, t:l.t, c:l.c || ''}); } }
   const chipH = boxes.chips.offsetHeight ? boxes.chips.offsetTop + boxes.chips.offsetHeight : 0, ht = (chipH ? chipH + 6 : 10) + 'px';
   if (ST.ht !== ht) { ST.ht = ht; $('#hud').style.top = ht; }   // the vital signs stand under the buttons, or at the very top when there are none
   const top = Math.max(f.y + 8, f.y < 60 ? Math.max(chipH, H.top()) + 6 : f.y + 8), capT = boxes.cap.offsetHeight ? boxes.cap.offsetTop : f.y + f.h;
@@ -316,7 +350,7 @@ function viewBar() {
   const e = div('s3view'), add = (t, tip, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = t; b.title = tip; b.setAttribute('aria-label', tip); b.onclick = () => { if (ST) fn(); }; e.append(b); };
   const move = (ang, k) => { const {camera, controls} = C.get(), q = camera.position.clone().sub(controls.target), d = q.length(); q.applyAxisAngle(_y, ang).normalize(); ST.still = true; C.flyTo(controls.target.clone(), Math.max(4, d * k), q, 350); };
   add('↺', 'Turn the body to the left', () => move(-Math.PI / 4, 1)); add('↻', 'Turn the body to the right', () => move(Math.PI / 4, 1)); add('＋', 'Closer', () => move(0, 0.7)); add('－', 'Farther away', () => move(0, 1.4));
-  add('🎯', 'Close-up on the problem', () => go('focus', 600)); add('🧍', 'The whole body', () => go('wide', 600)); return e;
+  add('🔪', 'Cut through the body at the problem', () => ST.at === 'cut' ? go('focus', 600) : play('cut')); add('🎯', 'Close-up on the problem', () => go('focus', 600)); add('🧍', 'The whole body', () => go('wide', 600)); return e;
 }
 function viewPos() {
   const e = boxes.view, W = $('#stage').clientWidth, tb = document.getElementById('bctrav'), r = tb && tb.offsetWidth && W >= 620 ? W - (tb.getBoundingClientRect().left - $('#stage').getBoundingClientRect().left) + 4 : 6;
@@ -327,7 +361,7 @@ const KEY = {h:0, w:0, sig:'', at:0};
 function key() {
   if (!boxes || !ST) return; const now = performance.now(); if (now - KEY.at < 350) return; KEY.at = now;
   const e = boxes.key, W = $('#stage').clientWidth, sm = W < 620, D = ST.L * (1 - ST.T), tint = !!ST.musCol || !(ST.at === 'focus' && !ST.focus.body);
-  const it = keyItems(ST, S, {MRC, D, tint, max:innerWidth < 700 ? 4 : sm ? 7 : 9, short:W < 700, far:ST.at === 'wide' && !ST.focus.body}), bb = $('#bbig'), mw = Math.round((bb && bb.offsetHeight && bb.offsetLeft > W * 0.5 ? bb.offsetLeft : W) - 16), sig = mw + '|' + it.map(x => x.c + x.t).join('|');
+  const it = keyItems(ST, S, {MRC, D, tint, max:innerWidth < 700 ? 4 : sm ? 7 : 9, short:W < 700, far:ST.at === 'wide' && !ST.focus.body, cut:!!ST.cutv}), bb = $('#bbig'), mw = Math.round((bb && bb.offsetHeight && bb.offsetLeft > W * 0.5 ? bb.offsetLeft : W) - 16), sig = mw + '|' + it.map(x => x.c + x.t).join('|');
   if (sig !== KEY.sig) { KEY.sig = sig; e.innerHTML = ''; e.style.maxWidth = mw + 'px'; e.style.display = it.length ? 'flex' : 'none';
     const b = document.createElement('button'); b.type = 'button'; b.textContent = '🎨 Key'; b.title = 'Open the full color and grading key'; b.onclick = () => H.key && H.key(); e.append(b);
     for (const x of it) { const s = document.createElement('span'), i = document.createElement('i'); i.className = x.s; i.style.background = x.c; s.append(i, x.t); e.append(s); } }
@@ -350,6 +384,7 @@ C.onFrame(dt => {
   camera.updateMatrixWorld(); labels();
 });
 S.after = (renderer) => {
+  if (ST && ST.at === 'cut' && performance.now() - CUT.at < 400 && !(window.__lite && !window.__lite.ok(renderer))) snap(renderer);
   if (!ST || !IN.vis || !IN.mag) return; const r = IN.r, H0 = renderer.domElement.clientHeight, hd = 0, hh = IN.hh || 24, top = r.y + hh, h = r.h - hh, tan = r.w / h;
   if (Math.abs(IN.cam.aspect - tan) > 0.01) { IN.cam.aspect = tan; IN.cam.updateProjectionMatrix(); } const a = Math.sin(HU.uTime.value * 0.35) * 0.16; IN.cam.position.copy(IN.base).applyAxisAngle(_y, a); IN.cam.lookAt(...(IN.mag.tgt.isVector3 ? IN.mag.tgt.toArray() : IN.mag.tgt));
   const ss = renderer.getScissorTest(); renderer.setScissorTest(true); renderer.setScissor(r.x, H0 - top - h, r.w, h); renderer.setViewport(r.x, H0 - top - h, r.w, h); renderer.render(IN.scene, IN.cam); renderer.setScissorTest(ss); renderer.setViewport(0, 0, renderer.domElement.clientWidth, H0); renderer.setScissor(0, 0, renderer.domElement.clientWidth, H0);
@@ -378,13 +413,22 @@ S.before = renderer => {
   PIC.labs = (IN.mag.labels || []).filter(l => l.t && !(l.w === 'L' && PIC.L * (1 - PIC.T) < 0.35) && !(l.w === 'T' && PIC.T < 0.3) && !(l.w === '0' && PIC.L > 0.5)).slice(0, 3).map(l => { const p = _v.copy(typeof l.p === 'function' ? l.p() : l.p).applyMatrix4(IN.mag.g.matrixWorld).project(IN.cam); return {x:(p.x + 1) / 2, y:(1 - p.y) / 2, t:l.t}; }); PIC.ok = true;
 };
 
+// ---------------- the cut as the picture inside the step box ----------------
+const CUT = {at:-1e9, cv:null, ok:null, n:0};
+export function cutPicture(id) { if (!ST || ST.c.id !== id) return null; CUT.at = performance.now(); return ST.at === 'cut' && CUT.ok === id ? CUT.cv : null; }
+function snap(renderer) {
+  if (CUT.n++ % 3 && CUT.ok === ST.c.id) return; const el = renderer.domElement, k = el.width / el.clientWidth, f = free(), cv = CUT.cv || (CUT.cv = document.createElement('canvas')); if (cv.width !== 1000) { cv.width = 1000; cv.height = 600; }
+  let w = f.w, h = w * 0.6; if (h > f.h) { h = f.h; w = h / 0.6; } const x = f.x + (f.w - w) / 2, y = f.y + (f.h - h) / 2;
+  try { cv.getContext('2d').drawImage(el, x * k, y * k, w * k, h * k, 0, 0, 1000, 600); CUT.ok = ST.c.id; } catch (e) {}
+}
+
 // ---------------- leave ----------------
 // quiet: another case is about to open, so the camera and the maps are left alone
 export function stop(quiet) {
   if (!ST) return; const s = ST; clearOv(); hidemap(); for (const o of s.obs) o.off && o.off(); ST = null;
   for (const [m, x] of saved) { m.material = x.mt; m.renderOrder = x.ro; } saved.clear(); for (const m of moved.keys()) m.position.set(0, 0, 0), m.scale.setScalar(1); moved.clear();
   for (const p of S.parts) if (p.c === 'muscle') { const mt = p.mesh.material, q = mt.userData.s3; if (q) { mt.opacity = q.o; mt.transparent = q.t; mt.needsUpdate = true; mt.depthWrite = true; delete mt.userData.s3; mt.color.copy(mOwn); } }
-  C.get().root.remove(s.g); drop(s.g); if (s.clipOn) C.setCut(false); const {camera} = C.get(); if (!quiet && camera.view) camera.clearViewOffset(); if (IN.mag) { IN.scene.remove(IN.mag.g); drop(IN.mag.g); IN.mag = null; }
+  C.get().root.remove(s.g); drop(s.g); if (s.clipOn === 'cut') { ST = s; clipMore(false); ST = null; } if (s.clipOn) C.setCut(false); const {camera} = C.get(); if (!quiet && camera.view) camera.clearViewOffset(); if (IN.mag) { IN.scene.remove(IN.mag.g); drop(IN.mag.g); IN.mag = null; }
   if (boxes) { for (const k of ['cap', 'inn', 'key', 'view']) boxes[k].style.display = 'none'; KEY.h = 0; KEY.sig = ''; boxes.chips.innerHTML = ''; for (const q of boxes.pool) { q.e.style.display = 'none'; q.l.style.display = 'none'; } } document.body.classList.remove('s3on'); $('#hud').style.top = ''; C.applyLayers();
 }
 // the player was closed or "3D follows" was switched off: show the finished picture of the case again

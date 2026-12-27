@@ -53,7 +53,7 @@ function surface(mat, kind) {
   mat.customProgramCacheKey = () => 'ns-' + kind;
   return mat;
 }
-const MAT = {};
+export const MAT = {};
 function mats() {
   MAT.skin = surface(new THREE.MeshPhysicalMaterial({color:0xd9a88c, roughness:0.62, sheen:0.4, sheenColor:new THREE.Color(0xffd0c0), sheenRoughness:0.6, transparent:true, opacity:1, side:THREE.FrontSide}), 'skin');
   MAT.bone = surface(new THREE.MeshStandardMaterial({color:0xc9c0ad, roughness:0.75, metalness:0, transparent:true, opacity:1}), 'bone');

@@ -35,6 +35,7 @@ export function keyItems(ST, S, o) {
   for (const h in LINE) if (lines.has(h)) add('#' + h, LINE[h], 'dot');
   if ([...lines].some(h => LINE[h]) && o.D > 0.15) add('#666b85', o.short ? 'Signal stopped' : 'Gray line: the signal has stopped', 'dot');
   for (const h in THING) if (things.has(h)) add('#' + h, THING[h]);
+  if (o.cut) { add('#e8c77a', 'Cut face: fat under the skin'); add('#9c3f38', 'Cut face: muscle'); add('#e9dcc0', 'Cut face: bone and marrow'); }
   if (ST.map) { add('#e51a14', 'Skin: feeling absent'); add('#ff9e1a', 'Skin: feeling reduced'); }
   return out.slice(0, o.max || 9);
 }
