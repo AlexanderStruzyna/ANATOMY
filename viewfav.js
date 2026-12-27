@@ -17,7 +17,7 @@
      plain "off" states), keepRow leaves the row itself (for its sliders or lists) and only folds its buttons */
   const OFF = /^(off|plain|none|normal)\b/i;
   const CFG = {
-    'brain-sim': [{sel: '#views', name: 'Views', pin: '#sugBtn,#vMore', def: ['↺ Whole brain', 'Front', 'Slice'],
+    'brain-sim': [{sel: '#views', name: 'Views', pin: '#bestBtn,#vMore', def: ['↺ Whole brain', 'Front', 'Slice'],
       groups: [['Camera angles', /^(Whole brain|Front|Left|Right|Top|Base|Back|Medial)/i], ['Show inside', /^(See-through|Slice|Arteries|Angiogram|Nerves|.*Symptoms)/i], ['Screen', /./]]}],
     'heart': [{heart: true}],
     'lungs': [

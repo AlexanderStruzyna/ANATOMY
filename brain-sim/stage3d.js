@@ -188,7 +188,14 @@
   const LAYERS = ['cortex', 'cbl', 'bs', 'deep', 'vent', 'art', 'vein', 'flow', 'skull', 'men', 'dura', 'land', 'labels', 'dev', 'hern', 'path'];
   // a clot over the surface hides the brain under it: steps that point at the brain make it see-through
   function clotOp(o) { for (const P of [PM.sdhL, PM.sdhR]) if (P && P.material) { P.material.opacity = o; P.material.depthWrite = o > .5; } }
+  // a view borrowed from the case's guide: its own code sets the layers and the cut, and where it wanted to fly becomes the camera of the act
+  function lookRaw(v) {
+    safe(() => hideHemi(null)); clipFlip = null; clotOp(.92); safe(() => v.raw()); safe(() => cortVessels(!!v.cortv)); safe(() => setSlice('off')); safe(() => setAngio(false)); if (v.no) setLayer(v.no, false);
+    if (FLY) { v.th = FLY.th1; v.ph = FLY.ph1; v.tg = FLY.t1.clone(); v.half = FLY.r1 * Math.tan(17 * PI / 180) * .96; FLY = null; }
+    v.on = LAYERS.filter(k => G[k] && G[k].visible).join(' ');
+  }
   function look(v) {
+    if (v.raw) return lookRaw(v);
     const L = v.on || ''; const has = k => L.includes(k + ' ') || L.endsWith(k);
     safe(() => setSlice('off')); safe(() => setAngio(false)); safe(() => hideHemi(null));
     if (CUT !== 'none' && !v.cut) setCut('none');
@@ -577,7 +584,9 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     return {still: 1, view, segs: [{d: 7, t: [tw, tw], amp: [1, 1], say: e.say || 'Where this treatment works'}], labels: l.slice(0, 5).map((x, i) => Object.assign(x, {at: .7 + i * .7})), fx: () => ps.slice(0, 5).map(p => halo(p, .42))};
   }
 
-  function direct(I, s, i, n) {
+  // steps that came from the old suggested views have their own 3D view (walkviews.js)
+  function direct(I, s, i, n) { const W = window.WALKVIEWS; return W && s.vw && safe(() => W.act(I, s, {V, halo, at}, () => direct0(I, s, i, n)), null) || direct0(I, s, i, n); }
+  function direct0(I, s, i, n) {
     const S = I.S;
     if (i === 0) return {still: 1, real: 1, view: Object.assign(V.whole(.85, 1.25, 'art', 1), {cortv: 1, drift: .35}), segs: [{d: 6, t: [0, 0], amp: [.01, .01], say: 'The brain before it happened'}]};
     if (s.tx) return txAct(I, s.tx, s.t) || tx3d(I, s.tx) || whereAct(I, 'Where this treatment works', {still: 1});

@@ -1208,6 +1208,7 @@
 
   // ---------------------------------------------------------------- build the steps for the open case
   if (window.CASES8) { Object.assign(A, window.CASES8.anims); Object.assign(TX, window.CASES8.wtx); window.CASES8.lbl = lbl; }   // cases8.js
+  if (window.WALKVIEWS) Object.assign(A, window.WALKVIEWS.anims);   // walkviews.js: angiogram, circle of Willis, herniation
   const SKIP = new Set(['hypo', 'cplasty']);
   let cache = {id: null, n: -1, v: null};
   function build(id) {
@@ -1251,10 +1252,12 @@
       steps.push({t: 'Not for this patient, and why', lv: 'Treatment', role: 'more', anim: 'b_check', p: {icon: '🚫', mark: '✕', col: '#ff8a7a', title: 'Left out on purpose', items: not.slice(0, 5).map(x => sh(x[0]))}, d: 'These buttons exist for other patients with this kind of problem. Knowing why each one is left out is as useful as knowing what is given.', li: not.map(x => '<b>' + sh(x[0]) + '</b>: ' + x[1] + '.')}); }
     const wl = teach.length ? teach : (DEFWATCH[S.kind] || DEFWATCH.emerg);
     steps.push(Object.assign({t: 'What to watch next', lv: 'Next hours', anim: 'trend', li: wl.slice(0, 5)}, o.watch || {p: TREND.icp, d: ''}));
+    if (window.WALKVIEWS) { const w = safe(() => window.WALKVIEWS.add(S, steps), null); if (w) steps.splice(0, steps.length, ...w); }
     if (FC) steps.forEach(s => { s.d = FC.tF(s.d); if (s.li) s.li = s.li.map(FC.tF); if (s.p && s.p.signs) s.p = Object.assign({}, s.p, {signs: s.p.signs.map(FC.tF)}); if (s.p && s.p.items) s.p = Object.assign({}, s.p, {items: s.p.items.map(FC.tF)}); });
-    cache = {id, n: btns.length, rev, v: {title: T, steps}};
+    cache = {id, n: btns.length, rev, v: {title: T, steps, ownAngio: !!(window.WALKVIEWS && window.Angio)}};
     return cache.v;
   }
+  window.WALKBRAIN = {build};   // the search box lists the steps of the open case
   // the 3D brain follows the steps that are about the lesion itself
   function sync(steps, i) { if (window.STAGE3D && window.STAGE3D.sync(steps, i)) return;
     const s = steps[i]; if (s && s.sync && s.sync.best && window.__bestview && window.__bestview.focus) safe(() => window.__bestview.focus(), null); }
