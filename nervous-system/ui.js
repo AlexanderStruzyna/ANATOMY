@@ -800,7 +800,7 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     window.WalkGen.anims.mag = mag;
-    window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id],
+    window.WalkGen.setup({sim:'nervous-system', host:'#casebox > h2', current:() => APP.case?.id, get:id => byId[id], pics:c => window.StepScan?.pics(imgsFor('case:' + c.id)),
       norm:c => { const m = CASEMORE[c.id], [say, care] = splitCare(c.key || []);
         return {title:c.t, where:nWhere(c), side:c.les[0]?.side, story:c.story, mech:[c.sum + '.', m?.m, ...say].filter(Boolean).join(' '), find:m ? m.ex : say, signs:[c.sum, ...(m ? m.ex : say).slice(0, 2)],
         watch:[...care, m?.co].filter(Boolean).join(' '), dx:tests(c),

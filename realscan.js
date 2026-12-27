@@ -22,8 +22,11 @@
   }
   RS.decode = decode;
   async function unpack(url) { const b = await (await fetch(url)).arrayBuffer(), n = new Uint32Array(b, 0, 1)[0], h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); MAP = {...h.map, ...MAP};
-    const c = mk(N, N), x = c.getContext('2d', {willReadFrequently: true}); for (const [k, [o, l, t, pc]] of Object.entries(h.im)) { const im = await decode(new Uint8Array(b, 4 + n + o, l)); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, N, N).data, a = new Uint8Array(N * N); for (let i = 0; i < a.length; i++) a[i] = d[i * 4]; IM[k] = {a, t, pc}; } }
-  // a second file of slices, loaded only when a case needs it (spinescan.js)
+    const c = mk(N, N), x = c.getContext('2d', {willReadFrequently: true}); for (const [k, [o, l, t, pc]] of Object.entries(h.im)) { const im = await decode(new Uint8Array(b, 4 + n + o, l)); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, N, N).data, a = new Uint8Array(N * N); for (let i = 0; i < a.length; i++) a[i] = d[i * 4]; IM[k] = {a, t, pc}; }
+    if (h.sim) for (const [k, [f, y]] of Object.entries(h.sc)) { const [o, l] = h.sim[f]; try { RS.scout[k] = {im: SCI[f] = SCI[f] || await decode(new Uint8Array(b, 4 + n + o, l)), y}; } catch (e) { /* only the overview is missing then */ } } }
+  // overview pictures (scouts) by base slice: {im, y: height of the slice in the picture, 0 to 1}
+  const SCI = {}; RS.scout = {};
+  // a second file of slices, loaded only when a case needs it (spinescan.js, stepscan.js)
   RS.more = file => unpack(HERE + 'scans/' + file);
   RS.load = () => started || (started = (async () => {
     await unpack(HERE + 'scans/base.bin?v=' + V);
@@ -157,13 +160,16 @@
   // which entry fits; the region decides between findings that share a name
   RS.put = put;
   function pick(kind, reg, f, part) {
-    if (/^sp_/.test(f || '')) return S[kind + '|' + f] ? kind + '|' + f : null;
+    if (/^s[pt]_/.test(f || '')) return S[kind + '|' + f] ? kind + '|' + f : null;
     if (kind === 'ct') { const m = {head: {'': 'head', bleed: 'hbleed', mass: 'hmass'}, chest: {'': 'chest', fluid: 'cfluid'}, heart: {'': 'heart', fluid: 'hfluid'}, neck: {'': 'neck'}, kidney: {'': 'kidney', cyst: 'kidney', small: 'kidney'}, pelvis: {'': 'pelvis'}, gb: {'': 'gb', stone: 'gb', thick: 'gb'}, spine: {}, limb: {}, hip: {}}[reg]; if (reg === 'limb' || reg === 'hip' || reg === 'spine') return null; const k = (m && m[f]) || f || 'abd'; return S['ct|' + k] ? 'ct|' + k : S['ct|' + reg] ? 'ct|' + reg : null; }
     if (kind === 'mri') { const k = reg === 'head' ? ({'': 'head', bleed: 'hbleed', mass: 'hmass'}[f] || f) : reg === 'spine' ? (f || 'spine') : null; return k && S['mri|' + k] ? 'mri|' + k : null; }
     if (kind === 'xray') { const k = reg === 'chest' || reg === 'heart' || reg === 'neck' ? ({air: 'xair', fluid: 'xfluid', consol: 'xconsol'}[f] || 'chest') : f === 'air' ? 'xair' : reg === 'limb' ? (f === 'joint' ? 'joint' : LIMB[part] || 'tib') : reg === 'hip' ? 'hip' : reg === 'spine' ? (f === 'fracture' ? 'xvert' : 'xspine') : reg === 'head' ? 'xhead' : f === 'stone' ? 'xstone' : f === 'bowel' ? 'xbowel' : 'abd'; return S['xray|' + k] ? 'xray|' + k : null; }
     return null;
   }
-  RS.walk = (kind, reg, f, part) => { if (!RS.ready) { RS.load(); return null; } const k = pick(kind, reg, f, part); if (!k) return null; const hd = head(k); if (hd) return hd; if (CACHE[k]) return CACHE[k]; const o = S[k], cv = RS.make(o.b, o); if (!cv) return null;
+  RS.key = pick;   // name of the entry a step will show, or null when there is no real slice for it
+  RS.win = b => IM[b] && WIN[IM[b].t];
+  RS.walk = (kind, reg, f, part) => { if (!RS.ready) { RS.load(); return null; } const k = pick(kind, reg, f, part); return k ? RS.show(k) : null; };
+  RS.show = k => { if (!RS.ready) { RS.load(); return null; } if (!S[k]) return null; const kind = k.split('|')[0], hd = head(k); if (hd) return hd; if (CACHE[k]) return CACHE[k]; const o = S[k], cv = RS.make(o.b, o); if (!cv) return null;
     const src = o.src || (o.paint || o.brk || o.shift ? 'added' : 'scan'); return CACHE[k] = {cv, ol: cv.ol, arrow: !!o.brk, fx: o.at[0], fy: o.at[1], lab: o.lab, tag: KIND[kind] + (src === 'scan' ? ' · real scan' : ' · real scan, finding added'), real: 1, src, side: o.side, view: o.view}; };
   RS.get = k => { if (!RS.ready) { RS.load(); return null; } const o = S[k]; return o ? head(k) || CACHE[k] || (CACHE[k] = {cv: RS.make(o.b, o), arrow: !!o.brk, fx: o.at[0], fy: o.at[1], lab: o.lab, src: o.src}) : null; };
   RS.keys = () => Object.keys(S); RS.spec = S;

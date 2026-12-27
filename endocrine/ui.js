@@ -908,7 +908,7 @@ function buildAbout() {
     stop:() => { clearTimeout(ACT.timer); const c = caseById(UI.caseId); ACT.id = null; ACT.phase = ''; C.clearFlows(); if (c) C.setState(c.st || {}); }};
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
-    window.WalkGen.setup({sim:'endocrine', host:'#cbody > h2', current:() => UI.caseId, get:id => caseById(id),
+    window.WalkGen.setup({sim:'endocrine', host:'#cbody > h2', current:() => UI.caseId, get:id => caseById(id), pics:c => window.StepScan?.pics([].concat(c.img || []).map(k => IMG[k])),
       norm:c => ({sc:c.sc, title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
         signs:c.signs, find:c.signs, mech:c.path, labs:c.labs || [], pearl:c.pearl,
         dx:(c.labs || []).slice(0, 4).map(([n, v]) => n + ': ' + v),
