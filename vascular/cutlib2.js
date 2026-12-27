@@ -426,6 +426,7 @@ export const MAP2 = {
   'nervous-system':{isb:'isb', femblock:'femblock', epidural:'epidural', esi:'epidural', spinal:'spinal', lp:'lp', bloodpatch:'bloodpatch'},
   musculoskeletal:{traction:'traction', exfix:'exfix'},
   endocrine:{pump:'pump', cgm:'cgm'},
+  whole:{ij:'ij', ijdial:'ijdial', sc:'sc', fem:'fem', femdial:'femdial', art:'art', artfem:'artfem', sheath:'sheath', impella:'impella', iabp:'iabp', picc:'picc', io:'io', chest:'chest', chestfluid:'chestfluid', needle:'needle', pericard:'pericard', para:'para', pacer:'pacer', ijpace:'ijpace', ett:'ett', trach:'trach', ng:'ng', nglung:'nglung', minnesota:'minnesota', liverabs:'liverabs', chcy:'chcy', pancdrain:'pancdrain', evd:'evd', bolt:'bolt', lp:'lp', epidural:'epidural', femblock:'femblock', traction:'traction', exfix:'exfix', pump:'pump', cgm:'cgm'},   // opened by whole/scenes.js from the step text
   reproductive:{iud:'iud', epidural:'labourepi', cervballoon:'cervballoon', balloon:'bakri', bloodpatch:'bloodpatch'},
 };
 export const KW = {

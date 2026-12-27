@@ -26,6 +26,7 @@
     renal: {marks: BODY, vit: '#monbox', vit2: '#labs', travel: false, ownHide: true},   // own travel rail (rail.js) and ✕ Hide vitals
     digestive: {marks: BODY, vit: '#monbox', travel: false},   // own body map (bodymap.js)
     endocrine: {marks: BODY, vit: '#monbox'},
+    whole: {marks: [[155, 'Head'], [141, 'Neck'], [122, 'Chest'], [110, 'Upper abdomen'], [100, 'Navel'], [86, 'Pelvis'], [64, 'Thigh'], [45, 'Knee'], [24, 'Leg'], [6, 'Ankle and foot']], vit: null, small: true, clear: '#mon'},   // camera from whole/ui.js (__simAd)
     'brain-sim': {vit: 'brain', right: 30, small: true},   // compact bar (Alex 2026-12-10)   // clear of the brain's Hide panel tab
   };
   const cfg = CFG[SIM]; if (!cfg) return;
@@ -154,6 +155,13 @@ body.bcv-hide #bcvshow{display:block}body.bcv-hide .bcv-ctl{display:none}
       // narrow controls hugging the right edge (Hide panel tab, zoom/move column): slide the bar to their left
       const side = obs.filter(o => o.width < 60 && o.right > sr.right - 70 && o.top < r.bottom && o.bottom > r.top);
       if (side.some(o => over(o, {left: r.left - 2, right: r.right, top: r.top, bottom: r.bottom}))) { const L = Math.min(...side.map(o => o.left)); el.style.right = Math.round(sr.right - L + 4) + 'px'; r = el.getBoundingClientRect(); }
+      // a monitor box over the right side of the view (cfg.clear): stay under it when there is room, else to its left
+      const box = cfg.clear && document.querySelector(cfg.clear), c = box && box.offsetParent !== null ? box.getBoundingClientRect() : null; el.style.top = '';
+      if (c && c.right > sr.right - 60) {
+        const room = sr.bottom - c.bottom - 12, extra = folded ? r.height : r.height - rail.offsetHeight;
+        if (room >= extra + (folded ? 0 : 50)) { if (!folded) rail.style.height = Math.round(Math.min(parseFloat(rail.style.height) || 150, room - extra)) + 'px'; el.style.top = Math.round((c.bottom + sr.bottom) / 2 - sr.top) + 'px'; }
+        else el.style.right = Math.round(sr.right - c.left + 6) + 'px';
+      }
       if (folded) return;
       for (let i = 0; i < 14; i++) {
         r = el.getBoundingClientRect(); const hit = obs.filter(o => over(o, r)); if (!hit.length) break;
