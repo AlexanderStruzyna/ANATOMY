@@ -5,6 +5,7 @@ import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v
 import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=536';
 import {makeTX7} from './cases7.js?v=571';
 import {makeTX8} from './cases8.js?v=571';
+import {makeTX9} from './cases9.js?v=575';
 import {VS} from './path.js?v=571';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -252,6 +253,7 @@ export const TX = {
 };
 Object.assign(TX, makeTX7({Sx, VS, P, DX, ramp, after, setDev}));
 Object.assign(TX, makeTX8({Sx, VS, P, DX, ramp, after, setDev}));
+Object.assign(TX, makeTX9({Sx, VS, P, DX, ramp, after, setDev}));
 function setDev(dev, set) { if (Sx.intubated && dev !== 'vent') { return; } Sx.o2tgt = null; Sx.dev = dev; Object.assign(Sx.devSet, set || {}); }
 function needle(s) {
   const d = DX(); VS.dev.needle[s] = 1;
