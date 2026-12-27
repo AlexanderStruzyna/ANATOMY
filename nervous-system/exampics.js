@@ -54,7 +54,7 @@ window.EXAMX_PICS = [["img/clin/cn3.jpg","Posterior communicating artery aneurys
 ["img/clin/ulnar.jpg","Ulnar claw hand on both sides","Ghosh A et al., The Pan African Medical Journal 2024, CC BY 4.0"],
 ["img/clin/axillary.jpg","Wasting of the front of the deltoid in a young volleyball player: flattened shoulder contour","Porcellini G et al., Journal of Orthopaedics and Traumatology : Official Journal of the Italian Society of Orthopaedics and Traumatology 2025, CC BY 4.0"],
 ["img/clin/fibular.jpg","Common fibular (peroneal) nerve at the neck of the fibula during surgery, flattened by long compression: the cause of a foot drop","Schrednitzki D et al., Cureus 2026, CC BY 4.0"],
-["img/clin/femoral.jpg","CT: hematoma in the right iliacus muscle (red arrow) compressing the femoral nerve; normal left side (blue arrow)","Authors et al., Clinical Case Reports, CC BY"],
+["img/clin/femoral.jpg","CT: hematoma in the right iliacus muscle (red arrow) compressing the femoral nerve; normal left side (blue arrow)","Al F et al., Clinical Case Reports 2024, CC BY"],
 ["img/clin/meralgia.jpg","Ultrasound: the lateral femoral cutaneous nerve (LFCN) passing under the inguinal ligament (IL) next to the hip bone (ASIS), where it gets trapped","Zhu J et al., BMC Musculoskeletal Disorders 2012, CC BY 2.0"],
 ["img/clin/mfs.jpg","Miller Fisher syndrome: bilateral external ophthalmoplegia, eyes barely move in any direction of gaze","Ooi ST et al., Cureus 2022, CC BY"],
 ["img/clin/dpn.jpg","Monofilament test under the first metatarsal head: losing this sensation marks a foot at risk of ulcers","Taşcılar LN et al., Acta Orthopaedica et Traumatologica Turcica 2021, CC BY 4.0"],

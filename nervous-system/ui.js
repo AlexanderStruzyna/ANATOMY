@@ -5,7 +5,7 @@ import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX
 import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=530';
 import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=561';
 import {TID} from './tidbits.js?v=384';
-import {IMG, imgsFor} from './images.js?v=530';
+import {IMG, imgsFor} from './images.js?v=566';
 import {popup} from './xsec.js?v=384';
 import {CASEMORE} from './casemore.js?v=476';
 import {vitals, hasVitals, whyTx} from './casefit.js?v=561';
