@@ -201,7 +201,7 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=3').then(r => r.json())]);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=4').then(r => r.json())]);
   S.lmk = lmk;
   for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc','aR','nR','aL','nL']) U[k].value.copy(V3(lmk[k]));
   U.uTrim.value.set(U.avc.value.x, U.avc.value.y, U.avc.value.z, 0);
@@ -219,7 +219,12 @@ export async function init(stage, onProgress) {
     for (let i = 0; i < p.v; i++) { if (p.a === 4) { aw[i*4] = A[i*4]; aw[i*4+1] = A[i*4+1]; aw[i*4+2] = A[i*4+2]; aw[i*4+3] = A[i*4+3]; } else aw[i*4+3] = A[i] ?? 255; }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true));
-    g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
+    let ix = I;
+    if (p.n === 'Ascending aorta') {   // its first 1.5 cm doubles the root that is already part of the heart wall and would hide the valve in a cut
+      const c = lmk.root.c, n = V3(lmk.AVn).normalize(), low = i => (pos[3 * i] - c[0]) * n.x + (pos[3 * i + 1] - c[1]) * n.y + (pos[3 * i + 2] - c[2]) * n.z < 1.5, keep = [];
+      for (let t = 0; t < I.length; t += 3) if (!(low(I[t]) && low(I[t + 1]) && low(I[t + 2]))) keep.push(I[t], I[t + 1], I[t + 2]);
+      ix = new Uint16Array(keep); }
+    g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
     addPart(p, g);
   }
   addAorticValve();
@@ -279,46 +284,53 @@ export function addPart(p, g, matOverride) {
 }
 
 function addAorticValve() {
-  // BodyParts3D has no aortic valve, so three semilunar cusps are drawn at the measured aortic root.
-  const c = V3(S.lmk.AV), n = V3(S.lmk.AVn).normalize(), r = 1.05;
-  const g = new THREE.Group(); g.userData.drawn = true;
-  const u = new THREE.Vector3(1, 0, 0).cross(n).normalize(), w = new THREE.Vector3().crossVectors(n, u);
-  const cusps = [];
+  // BodyParts3D has no aortic valve, so three semilunar cusps are built inside the measured aortic root (lmk.json root): each hangs
+  // from a crown-shaped line on the wall, lowest in the middle and highest at the commissures where two cusps meet, forms a
+  // pocket that is open upward, and has real thickness with a small thickening (nodule) in the middle of its free edge.
+  const L = S.lmk.root, c = V3(L.c), n = V3(S.lmk.AVn).normalize(), u = new THREE.Vector3(1, 0, 0).cross(n).normalize(), w = new THREE.Vector3().crossVectors(n, u);
+  const wall = (a, h) => { const y = Math.max(0, Math.min(L.r.length - 1.001, (h - L.h0) / L.dh)), j = Math.floor(y), x = ((a / (2 * Math.PI) * 24) % 24 + 24) % 24, i = Math.floor(x), g = (q, k) => L.r[q][k % 24], f = x - i, e = y - j; return (g(j, i) * (1 - f) + g(j, i + 1) * f) * (1 - e) + (g(j + 1, i) * (1 - f) + g(j + 1, i + 1) * f) * e; };
+  const lo = 0.55, hi = 1.62, mid0 = Math.atan2(w.z, u.z), N = 28, M = 14, W1 = N + 1, H1 = M + 1, cusps = [];   // the right coronary cusp faces the front
   for (let k = 0; k < 3; k++) {
-    const a0 = k * 2 * Math.PI / 3, a1 = a0 + 2 * Math.PI / 3, N = 16, M = 8, pos = [], idx = [];
-    for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) {
-      const a = a0 + (a1 - a0) * i / N, t = j / M;                // t: 0 at the wall, 1 at the free edge (centre)
-      const belly = Math.sin(Math.PI * i / N);
-      const rr = r * (1 - t * (0.92 + 0.0 * belly));
-      const h = -0.55 * belly * Math.sin(Math.PI * t * 0.9) + 0.1 * t;   // pocket dips toward the ventricle
-      const p = c.clone().addScaledVector(u, Math.cos(a) * rr).addScaledVector(w, Math.sin(a) * rr).addScaledVector(n, h + 0.25);
-      pos.push(p.x, p.y, p.z);
-    }
-    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
-    const aw = new Uint8Array((N + 1) * (M + 1) * 4).fill(0); for (let i = 3; i < aw.length; i += 4) aw[i] = 200;
+    const a0 = mid0 - Math.PI / 3 + k * 2 * Math.PI / 3, at = (i, j, open) => {
+      const s = i / N, t = j / M, a = a0 + 2 * Math.PI / 3 * s, b = Math.sin(Math.PI * s), ha = hi - (hi - lo) * Math.pow(b, 0.75), rw = wall(a, ha) + 0.03;   // where the cusp grows out of the wall
+      if (open) { const h = ha + (hi + 0.1 - ha) * t, r = (rw + (wall(a, h) * 0.86 - rw) * Math.min(1, t * 2.2)) * (1 - 0.05 * Math.sin(Math.PI * 3 * s) * t); return [a, r, h]; }
+      // closed: the free edges run from each commissure straight to the middle and press together along their upper rim
+      const e = Math.abs(s - 0.5) * 2, af = s < 0.5 ? a0 : a0 + 2 * Math.PI / 3, rf = Math.max(0.03, wall(af, hi) * Math.pow(e, 0.9)), hf = hi - 0.24 * (1 - e * e) + 0.02, inset = 0.035;
+      const fx = Math.cos(af) * rf + Math.cos(a) * inset, fy = Math.sin(af) * rf + Math.sin(a) * inset, rx = Math.cos(a) * rw, ry = Math.sin(a) * rw;
+      const co = 0.72, m = Math.min(1, t / co), sag = Math.sin(Math.PI * m) * 0.3 * b, up = t > co ? (t - co) / (1 - co) : 0;   // the last part is the rim where the cusps touch
+      const x = rx + (fx - rx) * Math.pow(m, 1.15), y = ry + (fy - ry) * Math.pow(m, 1.15), hb = hf - 0.26 * b, h = ha + (hb - ha) * m - sag + (hf - hb) * up;
+      return [Math.atan2(y, x), Math.hypot(x, y), h]; };
+    const P = (i, j, o) => { const [a, r, h] = at(i, j, o); return c.clone().addScaledVector(u, Math.cos(a) * r).addScaledVector(w, Math.sin(a) * r).addScaledVector(n, h); };
+    const shell = o => {   // both faces of the cusp, offset along its normal
+      const pt = []; for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) pt.push(P(i, j, o));
+      const g = (i, j) => pt[Math.max(0, Math.min(N, i)) * H1 + Math.max(0, Math.min(M, j))], out = new Float32Array(W1 * H1 * 6);
+      for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) { const q = i * H1 + j, nn = g(i + 1, j).clone().sub(g(i - 1, j)).cross(g(i, j + 1).clone().sub(g(i, j - 1))).normalize();
+        const s = i / N, t = j / M, th = 0.022 + 0.016 * Math.pow(1 - t, 2) + (t > 0.93 ? 0.012 : 0) + 0.045 * Math.exp(-Math.pow((s - 0.5) / 0.045, 2) - Math.pow((t - 0.93) / 0.07, 2)), p = pt[q];
+        for (let f = 0; f < 2; f++) { const v = p.clone().addScaledVector(nn, f ? -th : th), z = (f * W1 * H1 + q) * 3; out[z] = v.x; out[z + 1] = v.y; out[z + 2] = v.z; } }
+      return out; };
+    const shut = shell(false), open = shell(true), idx = [], B = W1 * H1;
+    const quad = (a, b, d, e) => idx.push(a, b, e, b, d, e);
+    for (let i = 0; i < N; i++) { for (let j = 0; j < M; j++) { const a = i * H1 + j, b = a + H1; quad(a, b, b + 1, a + 1); quad(B + a, B + a + 1, B + b + 1, B + b); }
+      const a = i * H1 + M, b = a + H1, d = i * H1, e = d + H1; quad(a, b, B + b, B + a); quad(d, B + d, B + e, e); }
+    for (let j = 0; j < M; j++) { const z = N * H1; quad(j, j + 1, B + j + 1, B + j); quad(z + j, B + z + j, B + z + j + 1, z + j + 1); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(shut.slice(), 3)); geo.setIndex(idx);
+    const aw = new Uint8Array(B * 8).fill(0); for (let i = 3; i < aw.length; i += 4) aw[i] = 200;
     geo.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true)); geo.computeVertexNormals();
-    geo.userData.base = Float32Array.from(pos);
-    const mesh = addPart({id:'AVX' + k, n:'Aortic valve', c:'avx'}, geo);
-    cusps.push(mesh);
+    geo.userData.shut = shut; geo.userData.open = open; geo.userData.J = H1;
+    cusps.push(addPart({id:'AVX' + k, n:'Aortic valve', c:'avx'}, geo));
   }
-  S.aortic = {cusps, c, n, u, w, r, stenosis:0};
+  S.aortic = {cusps, c:c.clone().addScaledVector(n, 1.1), n, u, w, r:1.27, stenosis:0};
 }
-// open the aortic cusps toward the wall in systole (open 0..1), stiff and calcified with stenosis
+// open the aortic cusps toward the wall in systole (open 0..1). Stenosis: stiff, thick cusps with chalky lumps that open to a slit
 export function setAorticOpen(open) {
   const A = S.aortic; if (!A) return;
-  const o = Math.max(open * (1 - 0.8 * A.stenosis), 0.24 * (A.regurg || 0));   // regurgitant cusps never meet in the middle
+  const sten = A.stenosis || 0, o = Math.max(open * (1 - 0.74 * sten), 0.2 * (A.regurg || 0));   // leaking cusps never meet in the middle
   for (const m of A.cusps) {
-    const pos = m.geometry.attributes.position, b = m.geometry.userData.base;
-    for (let i = 0; i < pos.count; i++) {
-      const p = new THREE.Vector3(b[i*3], b[i*3+1], b[i*3+2]).sub(A.c);
-      const h = p.dot(A.n), rad = p.clone().addScaledVector(A.n, -h), rl = rad.length();
-      const t = 1 - rl / A.r;                                   // 0 at wall, ~1 at centre
-      const nr = rl + (A.r * 0.93 - rl) * o * Math.min(1, t * 1.6);
-      const nh = h + o * t * 0.9;
-      const q = rl > 1e-4 ? rad.multiplyScalar(nr / rl) : rad;
-      pos.setXYZ(i, A.c.x + q.x + A.n.x * nh, A.c.y + q.y + A.n.y * nh, A.c.z + q.z + A.n.z * nh);
-    }
+    const pos = m.geometry.attributes.position, P = pos.array, {shut:a, open:b, J} = m.geometry.userData, B = pos.count / 2;
+    for (let i = 0; i < P.length; i++) P[i] = a[i] + (b[i] - a[i]) * o;
+    if (sten > 0.05) for (let q = 0; q < B; q++) { const j = q % J, i = (q / J) | 0, t = j / (J - 1), z = (q + B) * 3, y = q * 3; if (t < 0.04) continue;
+      const k = 1 + sten * (1.6 + 3.2 * Math.max(0, Math.sin(i * 0.93 + j * 0.41 + 1.3)) * Math.max(0, Math.sin(j * 0.77 + i * 0.29)));
+      for (let e = 0; e < 3; e++) { const c = (P[y + e] + P[z + e]) / 2, d = (P[y + e] - P[z + e]) / 2 * k; P[y + e] = c + d; P[z + e] = c - d; } }
     pos.needsUpdate = true; m.geometry.computeVertexNormals();
   }
 }
@@ -490,14 +502,12 @@ function addBackCap(m) {
       vec3 col = pow(uCapCol, vec3(1.0)) * (0.88 + 0.24*vnz(w*6.0));
       if (uIsVes > 0.5) {
         vec4 dv = texture(uVes, (w - uDLo)/uDSz); float d = dv.r*0.9; float art = step(0.5, dv.g);
-        float thick = mix(0.07, 0.17, art);
-        vec3 wallC = mix(vec3(0.42,0.20,0.27), vec3(0.88,0.70,0.64), art) * (0.9 + 0.2*vnz(w*14.0));
-        vec3 lum = mix(vec3(0.20,0.035,0.06), vec3(0.34,0.03,0.035), art) * (0.85 + 0.3*vnz(w*3.0));
-        lum = mix(lum, lum*1.6 + 0.04, smoothstep(0.35, 0.0, abs(d - thick - 0.1)) * 0.5);   // glossy rim of blood against the intima
+        float thick = mix(0.07, 0.13, art);
+        vec3 wallC = mix(vec3(0.42,0.20,0.27), vec3(0.80,0.58,0.53), art) * (0.9 + 0.2*vnz(w*14.0));
         float k = smoothstep(thick - 0.02, thick + 0.02, d);
-        col = mix(wallC, lum, k);
-        col = mix(col, wallC*1.15, (1.0 - smoothstep(0.0, 0.03, d))*0.6);                       // adventitia line
-        col = pow(col, vec3(2.2));
+        if (k > 0.5) discard;                                                                     // the lumen stays open: you look at the far wall, the cusps and the blood
+        col = mix(wallC, wallC*0.72, smoothstep(0.55, 1.0, d/thick)*0.35);                      // the inner lining is a touch darker
+                col = pow(col, vec3(2.2));
       } else col = pow(col, vec3(2.2));
       diffuseColor.rgb = col;`);
   };
