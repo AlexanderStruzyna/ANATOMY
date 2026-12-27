@@ -10,7 +10,7 @@ import {popup} from './xsec.js?v=384';
 import {CASEMORE} from './casemore.js?v=476';
 import {vitals, hasVitals, whyTx} from './casefit.js?v=561';
 import {XCATS, XP} from './examdata.js?v=530';
-import * as STG from './stage3d.js?v=561';
+import * as STG from './stage3d.js?v=562';
 import {ACT} from './stagecases.js?v=561';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -320,6 +320,7 @@ const stageHooks = {
     const on = !!m || !!rash; if (on !== S.layer.skin) { C.setLayer('skin', on); APP.skinAuto = on ? 1 : 0; syncLayerBoxes(); }
     C.skinGlass(on ? 1 : 0); if (on) C.setSee(true); if (m) paintAll(); else if (rash) paintRash(rash); else paintAll(); hud(); legend();
   },
+  key:() => import('./keys.js?v=530').then(m => m.openKey(APP, '3d')),
   top:() => { const h = $('#hud'), c = $('#chip'); return Math.max(h.offsetHeight ? h.offsetTop + h.offsetHeight : 0, c.offsetTop + c.offsetHeight); }
 };
 function paintRash([root, side, old]) {
