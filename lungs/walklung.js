@@ -288,7 +288,7 @@
     // right ventricle working against it
     const rv = 1 + .3 * f; G.cell(760, 330, 110 * rv, 90 * rv, {fill: '#a84040', edge: '#5a1418', nuc: false}); G.text(760, 330, 'RV', {fs: 20, w: 800});
     G.bar(915, 78, 34, 124, hps ? .2 : .3 + .6 * f, '#ff7a6a', 'PA pressure');
-    if (G.lab) lbl(G, 330, 320 - (hps ? lum : lum + 60), hps ? 'Capillaries dilate: blood rushes past too fast to load O₂' : 'Wall thickens, lumen narrows (remodeling)', 330, 90, G.k(1, 2));
+    if (G.lab) lbl(G, 330, 320 - (hps ? lum : lum + 60), hps ? (p.lb || 'Capillaries dilate: blood rushes past too fast to load O₂') : 'Wall thickens, lumen narrows (remodeling)', 330, 90, G.k(1, 2));
     G.title(p.title || (hps ? 'Hepatopulmonary syndrome: liver disease dilates the lung capillaries (worst at the bases, so worse sitting up)' : 'Pulmonary hypertension: the small arteries thicken and narrow; the right ventricle strains, then dilates and fails'));
   };
   A.drive_low = (G, p) => {
@@ -782,6 +782,12 @@
   // What the film of each case shows where the general rules above do not say it, written from the case's own X-ray
   // report (c.cxr). null takes a finding away. Sides: 0 = right, 1 = left. Lobes: 0 RUL, 1 RML, 2 RLL, 3 LUL, 4 LLL.
   const CXR_OWN = {
+    'postintub-crash': {hyp: 1}, 'ards-acp': {}, 'baro-air': {hyp: 1, ptxSize: .3}, 'abd-acs': {lowvol: 1, plate: 1, eff: [0, 1], effBig: .15, shift: null},
+    evali: {ggo: [1, 2, 4]}, aep: {batwing: null, ggo: [0, 1, 2, 3, 4], lines: 1, eff: [0, 1], effBig: .15, shift: null}, cop: {cons: [2, 4], ggo: null},
+    'ici-pneumonitis': {ggo: [1, 2, 4], mass: 0}, 'amio-lung': {ggo: [0, 3], retic: 1, cons: [0]}, 'lungtx-pgd': {batwing: 1, lines: null, bigHeart: null},
+    'cao-tumor': {mass: 0, cons: null}, 'trach-stenosis': {}, vcd: {}, a1at: {hyp: 1}, abpa: {hyp: 1, tram: 1, ggo: [3], cons: null}, 'ntm-mac': {tram: 1, ggo: null, cons: null, nod: {z: 'mid', n: 14, r: 3}},
+    cocci: {eff: 0, effBig: .15, shift: null}, 'para-eff': {effBig: .45, shift: null}, 'trapped-lung': {effBig: .75, shift: null}, 'avm-hht': {cons: null, nod: {z: 'low', n: 1, r: 12}},
+    afe: {batwing: 1, lines: null}, organophos: {batwing: 1, lines: null, bigHeart: null}, phrenic: {lowvol: 1, plate: 1, eff: 1, effBig: .15, shift: null}, 'peds-asthma': {hyp: 1},
     abscess: {cavity: 0}, fbody: {collapse: 2}, ohs: {lowvol: 1, bigHeart: 1},
     'pe-massive': {wedge: null}, 'pe-submassive': {wedge: null, eff: 0, effBig: .22, shift: null}, 'pe-infarct': {wedge: 0, eff: 0, effBig: .2, shift: null},
     cteph: {pa: 1}, pah: {pa: 1},
