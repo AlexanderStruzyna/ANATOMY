@@ -209,7 +209,7 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=4').then(r => r.json()), fetch('flow/outer.bin?v=1').then(r => r.ok ? r.arrayBuffer() : null).then(b => { S.outer = b && b.byteLength > 1000 ? new Uint8Array(b) : null; }).catch(() => {})]);   // outer.bin: which points of the wall are on the outside of the heart (tools/flow/outer.py)
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=563').then(r => r.json()), fetch('flow/outer.bin?v=1').then(r => r.ok ? r.arrayBuffer() : null).then(b => { S.outer = b && b.byteLength > 1000 ? new Uint8Array(b) : null; }).catch(() => {})]);   // outer.bin: which points of the wall are on the outside of the heart (tools/flow/outer.py)
   S.lmk = lmk;
   for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc','aR','nR','aL','nL']) U[k].value.copy(V3(lmk[k]));
   U.uTrim.value.set(U.avc.value.x, U.avc.value.y, U.avc.value.z, 0);

@@ -1,0 +1,67 @@
+## spine-lig | Torn spinal ligaments with a normal-looking CT
+@ musculoskeletal: c34-ligtear c56-ext-rupture c56-plc t12l1-plc
+@ nervous-system: x9_c34lig
+- Neck or back strain | Sore muscles, normal strength and feeling, no midline tenderness, pain easing within days.
+- !Unstable injury that sprang back into line | CT looks normal or shows one wide space; MRI shows the ligament torn right through, or films show slipping.
+- !Epidural hematoma | Weakness that grows over hours, often on a blood thinner: MRI shows blood behind or in front of the cord.
+- Old wear with bone spurs | Irregular ligament lines without bright fluid on STIR; bone spurs, no swelling in front of the spine.
+- Normal variants in children | C2 may slide forward on C3 up to 4 mm; the line along the back arches (Swischuk line) stays normal.
+- Hardened back ligament (OPLL) | A strip of bone behind the vertebral bodies on CT, slow onset, often no injury at all.
+= STIR MRI within 48 to 72 hours: a bright gap in the dark line of the ligament (some fibers left = partial, none left = complete), with bright swelling in the cord if it was pinched.
+* Weak hands with a normal CT: keep the collar on and get the MRI.
+
+## neck-top | Injuries between skull, C1 and C2
+@ musculoskeletal: tal-rupture aod occ-condyle aars-child
+- !Skull pulled off the neck (atlanto-occipital dissociation) | High-speed crash, often a child; gap between condyle and C1 of 2 mm or more in adults (over 4 mm in children), blood at the skull base.
+- !Torn transverse ligament | Space in front of the dens above 3 mm in adults or 5 mm in children.
+- Jefferson fracture | Head-first load; the side masses of C1 overhang C2 by 7 mm or more in total.
+- Dens fracture | Older person, simple fall, line through the base of the dens.
+- Wryneck from muscle spasm | The head turns past the midline when helped; CT is normal.
+- !Deep neck infection | Fever, drooling, will not extend the neck: CT with contrast.
+- !Vertebral artery tear | Dizziness, double vision or Horner syndrome after a neck injury: CT angiogram.
+= Thin CT with the skull base included and measured, then MRI for the ligaments.
+
+## c-fx-low | Fractures and slips of the lower neck
+@ musculoskeletal: c2-ext-teardrop c5-flex-teardrop c67-unifacet c5-latmass c5-burst dish-fracture
+- Extension teardrop | Small, tall triangle at the lower front corner of C2, ligaments behind whole, usually no weakness.
+- !Flexion teardrop | Large front piece at C5 and the body pushed back into the canal; the spaces behind are open and the cord is often hurt.
+- Burst fracture | Crushed from above, back wall in the canal, facets still lined up.
+- One facet jumped | Slip of about a quarter of the body, vertebrae turned, one root affected.
+- !Both facets jumped | Slip of half the body or more, usually with a cord injury.
+- !Break in a stiff spine (DISH or ankylosing spondylitis) | Small fall, new pain in an always stiff neck: CT of the whole spine even if films look normal.
+= CT shows the bone pattern; MRI shows disc, ligaments and cord before or right after realignment.
+* A break through the side hole of the vertebra (foramen transversarium) calls for a CT angiogram of the vertebral artery.
+
+## tl-fx | Thoracic, lumbar and sacral spine injuries
+@ musculoskeletal: t12l1-fxdis tp-fracture sacral-u l4l5-annular
+@ nervous-system: x9_l3burst x9_t67cut
+- Compression fracture | Front of the body lower, back wall whole, no weakness.
+- !Burst fracture | Back wall pushed into the canal, pedicles spread apart.
+- !Flexion-distraction (seat belt) injury | Space between the spinous processes open; look for bowel injury.
+- !Fracture-dislocation | Vertebrae no longer line up, all ligaments torn, high rate of cord injury.
+- Transverse process fracture | Pain at the side, stable, but L5 hints at a pelvic break and several levels hint at kidney or spleen injury.
+- !U-shaped sacral fracture | Jump from a height, low back pain with a numb saddle; easily missed on a front view of the pelvis.
+- Disc rim tear | Pain in the back on sitting and bending, no leg weakness, no break.
+= CT of the whole spine (1 in 5 has a second break elsewhere), plus MRI for any weakness or numbness.
+
+## cord-bleed | Bruised, bleeding or climbing cord injury
+@ nervous-system: x9_contus x9_ascend x9_disc x9_neurap x9_gsw
+- Swelling only (edema) | Bright cord on T2 without a dark core; better outlook.
+- Blood in the cord | Dark center on gradient echo or T2 images; often a complete injury.
+- !Something still pressing | Disc, bone or an epidural clot on the cord: take it off within 24 hours.
+- !Climbing level | A lost level since the last exam: new swelling, clot, slipped fixation or low pressure. Repeat the MRI.
+- Short-lived cord block (neurapraxia) | Both sides affected, gone within minutes to 48 hours, normal MRI.
+- Stinger | One arm only, burning, seconds to minutes: a root or plexus stretch.
+- Neurogenic or bleeding shock | Slow pulse and warm skin, or fast pulse and cold skin. Bleeding is assumed first.
+= A level-by-level strength and pinprick exam, CT for bone and metal, MRI for cord, disc and clot.
+
+## spine-vasc | Sudden or late cord trouble without a fresh fracture
+@ nervous-system: x9_sdh x9_fce x9_ptsyr
+- !Epidural or subdural hematoma | Sudden back pain, then weakness over hours, blood thinner or recent needle.
+- !Epidural abscess | Fever, back pain, high CRP, diabetes or injected drugs; contrast MRI.
+- Cord stroke | Worst within minutes to hours, front of the cord; bright on diffusion.
+- Fibrocartilaginous embolism | Cord stroke in a healthy, often young person after a strain, with a flat disc next door.
+- Transverse myelitis | Builds over hours to 3 weeks, cells in the spinal fluid, spot takes up contrast.
+- Post-traumatic syrinx | Months to years after a cord injury: pain on coughing, lost pain and heat sense climbing into the arms.
+- !Aortic dissection | Tearing chest or back pain with leg weakness and unequal pulses.
+= MRI of the whole spine, with diffusion when the onset was sudden and contrast when infection or inflammation is possible.

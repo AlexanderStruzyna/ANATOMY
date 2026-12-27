@@ -4,9 +4,9 @@
 import * as C from './core.js?v=384';
 import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=384';
 import {MAG} from './stagemag.js?v=399';
-import {STAGE, ACT} from './stagecases.js?v=530';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=530';
-import {OV} from './stageact.js?v=530';
+import {STAGE, ACT} from './stagecases.js?v=561';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=561';
+import {OV} from './stageact.js?v=561';
 import {MUSC, CRANIAL} from './data.js?v=384';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
@@ -157,6 +157,21 @@ function rlim(f) {
   const st = $('#stage').getBoundingClientRect(), x0 = tb.getBoundingClientRect().left - st.left; return x0 > f.x + f.w * 0.55 && x0 < f.x + f.w ? x0 - 6 : f.x + f.w;
 }
 // the whole body as a span on the screen, in whole-body views only: labels and the magnified box stand beside it, not on it
+// The part of the stage a view is fitted into. In whole-body views the line with the vital signs keeps its own strip at the top,
+// so it never lies over the face.
+function frame(f = free()) {
+  if (ST.at !== 'wide' || f.y > 8 || f.h < 330) return f; const h = Math.min(H.top() + 4, f.h * 0.3); return h > f.y ? {...f, y:h, h:f.h - (h - f.y)} : f;
+}
+const walking = () => document.documentElement.classList.contains('wdwalk');   // Step by step is open (tidyall.js)
+// The stage changes width when a window docks beside it, often after the camera has been set. Without a second fit the body stayed off center,
+// with the labels on top of it. A view the person has moved or picked is left alone.
+const fitKey = f => [f.W, f.HH, f.x, rlim(f)].map(Math.round).join();
+function refit() {
+  if (!ST.re || ST.still || performance.now() < ST.moveUntil) return; const k = fitKey(free());
+  if (k !== ST.nk) { ST.nk = k; ST.nkAt = performance.now(); return; }
+  if (k === ST.fk || performance.now() - ST.nkAt < 250) return;
+  if (C.get().controls.target.distanceTo(ST.fp) > 0.5) { ST.re = null; return; } ST.re();
+}
 const _bc = V(0, 0, 0);
 function bodySpan(f, lim, small) {
   if (!ST || ST.at !== 'wide' || !S.skin || (f.w < 620 && !small)) return null; const g = S.skin.geo; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; let x0 = 1e9, x1 = -1e9;
@@ -164,10 +179,10 @@ function bodySpan(f, lim, small) {
   return x0 > f.x + 60 && x1 < lim - 60 && x1 - x0 < (lim - f.x) * 0.6 ? [x0, x1] : null;   // only when the body stands free in the middle
 }
 function fit(p, R, dir, ms = 1100) {
-  const f = free(), lim = rlim(f), {camera} = C.get(), pad = 0.82, px = Math.min(lim - f.x, f.h) * pad, tan = Math.tan(camera.fov * Math.PI / 360); const d = f.HH * R * 2 / (2 * tan * Math.max(80, px));
-  ST.off = [f.W / 2 - (f.x + lim) / 2, f.HH / 2 - (f.y + f.h / 2)]; ST.offT = 1; ST.dir = dir.clone(); ST.sway = 0; ST.still = false; ST.moveUntil = performance.now() + ms + 80; C.flyTo(p.clone(), Math.max(5.5, d), dir, ms);
+  const f = frame(), lim = rlim(f), {camera} = C.get(), pad = 0.82, px = Math.min(lim - f.x, f.h) * pad, tan = Math.tan(camera.fov * Math.PI / 360); const d = f.HH * R * 2 / (2 * tan * Math.max(80, px));
+  ST.off = [f.W / 2 - (f.x + lim) / 2, f.HH / 2 - (f.y + f.h / 2)]; ST.offT = 1; ST.dir = dir.clone(); ST.sway = 0; ST.still = false; ST.moveUntil = performance.now() + ms + 80; ST.fk = fitKey(free()); ST.fp = p.clone(); ST.re = () => fit(p, R, dir, 500); C.flyTo(p.clone(), Math.max(5.5, d), dir, ms);
 }
-function tallFit(b, dir, ms) { const f = free(), c = b.getCenter(V(0, 0, 0)), s = b.getSize(V(0, 0, 0)); fit(c, Math.max(s.y, Math.max(s.x, s.z) * Math.min(1, f.h / Math.max(80, f.w))) / 2 * Math.min(f.w, f.h) / f.h * (f.w < f.h ? Math.max(1, s.x / s.y * f.h / f.w) : 1) + 1, dir, ms); }
+function tallFit(b, dir, ms) { const f = frame(), c = b.getCenter(V(0, 0, 0)), s = b.getSize(V(0, 0, 0)); fit(c, Math.max(s.y, Math.max(s.x, s.z) * Math.min(1, f.h / Math.max(80, f.w))) / 2 * Math.min(f.w, f.h) / f.h * (f.w < f.h ? Math.max(1, s.x / s.y * f.h / f.w) : 1) + 1, dir, ms); ST.re = () => tallFit(b, dir, 500); }
 export function go(at, ms) {
   if (!ST) return; ST.at = at;
   if (at === 'wide') { if (!ST.wideB) ST.wideB = wideBox(); const s = ST.sg, back = ST.reg === 'spine' && ST.weak.length < 3; tallFit(ST.wideB, ST.reg === 'brain' ? V(-s * 0.25, 0.05, 1) : V(s * 0.28, 0.05, back ? -1 : 1).normalize(), ms); }
@@ -246,7 +261,7 @@ function inset() {
   // whole-body view: the box stands beside the body and not on its legs. It shrinks to the room there is; with less than 200 px it keeps its size.
   if (!sm && !big && ST && ST.at === 'wide') { const bs = bodySpan(f, rlim(f)); if (bs) { const room = f.x + f.w - rx - bs[1] - 8; if (room >= 200 && room < w) { w = room; h = w * 0.68; } } }
   IN.r = {x:f.x + f.w - w - rx, y:f.y + f.h - h - by, w, h, f};
-  if (!boxes) return; const e = boxes.inn, on = IN.on && !!IN.mag && f.h > (sm ? 330 : 170) && performance.now() - PIC.at > 400;   // not twice: the step box may already show it
+  if (!boxes) return; const e = boxes.inn, on = IN.on && !walking() && !!IN.mag && f.h > (sm ? 330 : 170) && performance.now() - PIC.at > 400;   // not twice: Step by step has the magnified picture as its own step (its frame was hidden there, but the picture was still drawn, over the legs)
   document.body.classList.toggle('s3strip', sm && f.h < 330); IN.vis = on; e.style.display = on ? 'block' : 'none'; if (on) { e.style.transform = `translate(${IN.r.x}px,${IN.r.y}px)`; e.style.width = w + 'px'; e.style.height = h + 'px'; e.classList.toggle('sm', w < 250); const t = IN.mag.title; const hb = e.querySelector('b'); if (hb.textContent !== t) { hb.textContent = t; IN.hw = 0; }
     if (IN.hw !== w || performance.now() - IN.ht > 800) { IN.hw = w; IN.ht = performance.now(); IN.hh = Math.max(24, Math.min(56, hb.scrollHeight)); e.style.setProperty('--hh', IN.hh + 'px'); } }   // a long title takes two lines and the picture starts lower
   const cp = boxes.cap.style, bs = !sm && ST && ST.at === 'wide' ? bodySpan(f, rlim(f)) : null; let cw = on && !sm ? IN.r.x - f.x - 22 : f.w - (sm && f.h < 330 ? 58 : 20); if (bs && bs[0] - f.x - 26 >= 200) cw = Math.min(cw, bs[0] - f.x - 26);   /* whole-body view: the caption stays beside the legs */ cp.maxWidth = Math.max(180, Math.min(560, cw)) + 'px'; cp.left = f.x + 10 + 'px'; const bt = f.HH - (f.y + f.h) + 10 + (on && sm ? h + 10 : 0); cp.bottom = bt + 'px';
@@ -268,9 +283,12 @@ function labels() {
     const src = []; if (ST.ov?.labs) src.push(...ST.ov.labs); const oc = ST.at === 'act' && ST.ov?.cam; for (const o of ST.obs) if (o.labs) for (const l of o.labs) if (!oc || (typeof l.p === 'function' ? l.p() : l.p).distanceTo(oc.p) < oc.R * .9) src.push(l); if (ST.at === 'wide') src.push(...weakLabs());
     for (const l of src) { if (out.length >= (f.w < 520 ? 4 : 7)) break; if (l.at && l.at !== ST.at) continue; if (l.on && !l.on(ST.L, ST.T)) continue; if (l.d && D < 0.25) continue; if (out.some(o => o.t === l.t)) continue; if (l.c === 'w') { const nm = l.t.split(',')[0].toLowerCase(); if (out.some(o => o.t.toLowerCase().startsWith(nm))) continue; }   /* the case already names this muscle ("Diaphragm, weak") */
       const p = C.project(typeof l.p === 'function' ? l.p() : l.p); if (p.behind || p.x < f.x - 5 || p.x > f.x + f.w + 5 || p.y < f.y - 5 || p.y > f.y + f.h + 5) continue; if (IN.vis && p.x > IN.r.x && p.y > IN.r.y) continue; out.push({x:p.x, y:p.y, t:l.t, c:l.c || ''}); } }
-  const chipH = boxes.chips.offsetHeight ? boxes.chips.offsetTop + boxes.chips.offsetHeight : 0, top = Math.max(f.y + 8, f.y < 60 ? Math.max(chipH, H.top()) + 6 : f.y + 8), capT = boxes.cap.style.display === 'none' ? f.y + f.h : boxes.cap.offsetTop;
+  const chipH = boxes.chips.offsetHeight ? boxes.chips.offsetTop + boxes.chips.offsetHeight : 0, ht = (chipH ? chipH + 6 : 10) + 'px';
+  if (ST.ht !== ht) { ST.ht = ht; $('#hud').style.top = ht; }   // the vital signs stand under the buttons, or at the very top when there are none
+  const top = Math.max(f.y + 8, f.y < 60 ? Math.max(chipH, H.top()) + 6 : f.y + 8), capT = boxes.cap.offsetHeight ? boxes.cap.offsetTop : f.y + f.h;
+  const bb = $('#bbig'), low = bb && bb.offsetHeight && f.x + f.w > bb.offsetLeft ? bb.offsetTop : 1e9;   // the right column ends above the Full view button
   const lim = rlim(f), bx = bodySpan(f, lim, true), room = bx ? Math.min(bx[0] - f.x, lim - bx[1]) - 18 : 0;
-  place(boxes.pool, boxes.lay, boxes.svg, out, {x:f.x, y:top, w:lim - f.x, h:f.y + f.h - top, gap:f.w < 520 ? 26 : 60, mw:Math.min(210, f.w * 0.36, room >= 100 ? room : 1e9), bx:room >= 100 ? bx : null, cut:IN.vis ? (f.w < 620 ? Math.min(IN.r.y, capT) : IN.r.y) : f.w < 620 ? capT : 0, cutL:capT});
+  place(boxes.pool, boxes.lay, boxes.svg, out, {x:f.x, y:top, w:lim - f.x, h:f.y + f.h - top, gap:f.w < 520 ? 26 : 60, mw:Math.min(210, f.w * 0.36, room >= 100 ? room : 1e9), bx:room >= 100 ? bx : null, cut:Math.min(low, f.y + f.h, IN.vis ? IN.r.y : 1e9, f.w < 620 ? capT : 1e9), cutL:capT});
 }
 const KNOWN = /deltoid|biceps brachii|triceps brachii|quadriceps|rectus femoris|vastus lateralis|tibialis anterior|gastrocnemius|gluteus|orbicularis|frontalis|trapezius|serratus|extensor digitorum|flexor digitorum|flexor pollicis|abductor pollicis|dorsal interosse|first dorsal|extensor hallucis|fibularis|extensor carpi|flexor carpi|biceps femoris|adductor magnus|levator palpebrae|lateral rectus|superior oblique|masseter|temporalis|genioglossus|sternocleido|infraspinatus|supraspinatus/i;
 // name the muscles people test first, not the deep ones. With everything at the same grade (a complete cord injury) the list used to start wherever the model's
@@ -294,7 +312,7 @@ C.onFrame(dt => {
   // shift the picture into the free part of the screen, and sway a little so depth is easy to read
   const el = C.get().renderer.domElement, W = el.clientWidth, h = el.clientHeight; if (ST.off) { const k = ST.ox ? [mix(ST.ox[0], ST.off[0], Math.min(1, dt * 5)), mix(ST.ox[1], ST.off[1], Math.min(1, dt * 5))] : ST.off; ST.ox = k; if (Math.abs(k[0]) + Math.abs(k[1]) > 1) camera.setViewOffset(W, h, k[0], k[1], W, h); else if (camera.view) camera.clearViewOffset(); }
   if (!ST.still && performance.now() > ST.moveUntil) { ST.sway += dt; const a = Math.cos(ST.sway * 0.5) * 0.09 * dt, q = _v.copy(camera.position).sub(controls.target), c = Math.cos(a), s = Math.sin(a); camera.position.set(controls.target.x + q.x * c + q.z * s, camera.position.y, controls.target.z - q.x * s + q.z * c); }
-  inset(); if (IN.vis) IN.mag.up(t, ST.L, ST.T);
+  refit(); inset(); if (IN.vis) IN.mag.up(t, ST.L, ST.T);
   camera.updateMatrixWorld(); labels();
 });
 S.after = (renderer) => {
@@ -333,7 +351,7 @@ export function stop(quiet) {
   for (const [m, x] of saved) { m.material = x.mt; m.renderOrder = x.ro; } saved.clear(); for (const m of moved.keys()) m.position.set(0, 0, 0), m.scale.setScalar(1); moved.clear();
   for (const p of S.parts) if (p.c === 'muscle') { const mt = p.mesh.material, q = mt.userData.s3; if (q) { mt.opacity = q.o; mt.transparent = q.t; mt.needsUpdate = true; mt.depthWrite = true; delete mt.userData.s3; mt.color.copy(mOwn); } }
   C.get().root.remove(s.g); drop(s.g); if (s.clipOn) C.setCut(false); const {camera} = C.get(); if (!quiet && camera.view) camera.clearViewOffset(); if (IN.mag) { IN.scene.remove(IN.mag.g); drop(IN.mag.g); IN.mag = null; }
-  if (boxes) { for (const k of ['cap', 'inn']) boxes[k].style.display = 'none'; boxes.chips.innerHTML = ''; for (const q of boxes.pool) { q.e.style.display = 'none'; q.l.style.display = 'none'; } } document.body.classList.remove('s3on'); C.applyLayers();
+  if (boxes) { for (const k of ['cap', 'inn']) boxes[k].style.display = 'none'; boxes.chips.innerHTML = ''; for (const q of boxes.pool) { q.e.style.display = 'none'; q.l.style.display = 'none'; } } document.body.classList.remove('s3on'); $('#hud').style.top = ''; C.applyLayers();
 }
 // the player was closed or "3D follows" was switched off: show the finished picture of the case again
 export function rest() { if (!ST) return; clearOv(); hidemap(); ST.phase = 'open'; Object.assign(ST, {L0:1, L1:1, T0:0, T1:0, ph:1, cap:ST.def.c}); go('focus'); capt(); }

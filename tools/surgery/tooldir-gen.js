@@ -1,4 +1,4 @@
-const F='ops1,ops2,ops3,ops4,ops5,ops6,ops7,ops8,ops9'; const MODE=globalThis.__dgmode||'measure'; for(const c of b.contexts())await c.close();
+const F='ops1,ops2,ops3,ops4,ops5,ops6,ops7,ops8,ops9,ops10,ops11,ops12'; const MODE=globalThis.__dgmode||'measure'; for(const c of b.contexts())await c.close();
 const run=async k=>{const p=pages['v'+k]=await newPage({viewport:{width:640,height:460}});await p.goto('http://localhost:8765/surgery/_t.html?f='+F);await p.waitForFunction('window.ready',{timeout:60000});
 await p.evaluate(([k,MODE])=>{window.OUT=[];window.LOG=[];window.DIR={};window.BAD=[];(async()=>{
 const T=await import('./three.module.min.js');const V=T.Vector3;const RET=/deaver|richardson|malleable|army|balfour|weitlaner|gelpi|bookwalter|ribspreader|senn|skinhook|hohmann|brainret|sponge|trocar|bag|foley|ett|trach$|jpdrain|scope|robotarm|hip|knee|cage|plate|rodimp|pedscrew|ring|anvil|neckplate|screw/;

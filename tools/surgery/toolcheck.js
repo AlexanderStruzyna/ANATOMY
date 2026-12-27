@@ -1,5 +1,5 @@
 // Surgery simulator check: finds moments where an instrument shaft passes through tissue. Runs inside a Playwright page that loads stage.js with all ops files (see tools/README.md, Surgery simulator).
-const F='ops1,ops2,ops3,ops4,ops5,ops6,ops7,ops8'; for(const c of b.contexts())await c.close();
+const F='ops1,ops2,ops3,ops4,ops5,ops6,ops7,ops8,ops9,ops10,ops11,ops12'; for(const c of b.contexts())await c.close();
 const run=async k=>{const p=pages['v'+k]=await newPage({viewport:{width:240,height:180}});await p.goto('http://localhost:8765/surgery/_t.html?f='+F);await p.waitForFunction('window.ready',{timeout:60000});
 await p.evaluate(k=>{window.OUT=[];window.LOG=[];(async()=>{const V=S.root.position.constructor;const L=SURG_OPS.filter((o,i)=>i%3===k);for(const o of L){try{await S.load(o)}catch(e){OUT.push(o.id+' LOAD '+e.message);continue}
 for(let i=0;i<o.steps.length;i++){const st=o.steps[i];if(!(st.u||[]).length)continue;const worst={};for(const t of [.15,.3,.45,.6,.75,.9]){try{S.beat=o.beat;S.time=1.3+t;S.seek(i,t,true);S.root.updateMatrixWorld(true);
